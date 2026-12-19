@@ -636,9 +636,9 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
             onClick={() => jumpToGuide("types")}
             className="text-left surface-elevated rounded-xl p-3 space-y-0.5 border border-[var(--border-subtle)] hover:border-[var(--accent-brand)]/65 card-interactive cursor-pointer animate-scroll-reveal stagger-1"
           >
-            <div className="flex items-center justify-between gap-1 text-[10.5px] text-[var(--text-muted)]">
+            <div className="flex items-center justify-between gap-1 text-xs text-[var(--text-muted)]">
               <span>能量類型 Type</span>
-              <span className="font-mono text-[9.5px] tone-brand">{userTypeGuide.populationShare}</span>
+              <span className="font-mono text-[11.5px] tone-brand">{userTypeGuide.populationShare}</span>
             </div>
             <div className="text-base font-serif-editorial font-bold tone-brand">{hd.type}</div>
             <div className="text-[11px] text-[var(--text-muted)] truncate">
@@ -650,9 +650,9 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
             onClick={() => jumpToGuide("types")}
             className="text-left surface-elevated rounded-xl p-3 space-y-0.5 border border-[var(--border-subtle)] hover:border-[var(--accent-gold)]/65 card-interactive cursor-pointer animate-scroll-reveal stagger-2"
           >
-            <div className="flex items-center justify-between gap-1 text-[10.5px] text-[var(--text-muted)]">
+            <div className="flex items-center justify-between gap-1 text-xs text-[var(--text-muted)]">
               <span>人生策略 Strategy</span>
-              <span className="text-[9.5px] text-[var(--text-muted)]">點看詳解</span>
+              <span className="text-[11.5px] text-[var(--text-muted)]">點看詳解</span>
             </div>
             <div className="text-sm font-bold">{hd.strategy}</div>
             <div className="text-[11px] tone-jade font-semibold">滿足訊號：{hd.signature}</div>
@@ -662,9 +662,9 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
             onClick={() => jumpToGuide("authorities")}
             className="text-left surface-elevated rounded-xl p-3 space-y-0.5 border border-[var(--border-subtle)] hover:border-[var(--accent-indigo)]/65 card-interactive cursor-pointer animate-scroll-reveal stagger-3"
           >
-            <div className="flex items-center justify-between gap-1 text-[10.5px] text-[var(--text-muted)]">
+            <div className="flex items-center justify-between gap-1 text-xs text-[var(--text-muted)]">
               <span>內在權威 Authority</span>
-              <span className="text-[9.5px] tone-indigo">七權威對照</span>
+              <span className="text-[11.5px] tone-indigo">七權威對照</span>
             </div>
             <div className="text-sm font-bold tone-indigo">{hd.authority}</div>
             <div className="text-[11px] tone-cinnabar font-semibold">非我警示：{hd.notSelf}</div>
@@ -674,9 +674,9 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
             onClick={() => jumpToGuide("lines")}
             className="text-left surface-elevated rounded-xl p-3 space-y-0.5 border border-[var(--border-subtle)] hover:border-[var(--accent-gold)]/65 card-interactive cursor-pointer animate-scroll-reveal stagger-4"
           >
-            <div className="flex items-center justify-between gap-1 text-[10.5px] text-[var(--text-muted)]">
+            <div className="flex items-center justify-between gap-1 text-xs text-[var(--text-muted)]">
               <span>人生角色 Profile</span>
-              <span className="text-[9.5px] tone-gold">六爻詳解</span>
+              <span className="text-[11.5px] tone-gold">六爻詳解</span>
             </div>
             <div className="text-base font-serif-editorial font-bold tone-gold">
               {hd.profile} {hd.profileName}
@@ -709,7 +709,7 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
         >
           {/* 2D Energy Layer Filter & Motion Control Toolbar */}
           <div className="w-full flex items-center justify-between gap-2 flex-wrap">
-            <div className="inline-flex p-0.5 rounded-lg segmented-track text-[10.5px]">
+            <div className="inline-flex p-0.5 rounded-lg segmented-track text-xs">
               {(
                 [
                   ["all", "全部回路"],
@@ -736,7 +736,7 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
               <button
                 type="button"
                 onClick={() => setShowGateNumbers((v) => !v)}
-                className={`inline-flex items-center gap-1 px-2 py-1 rounded-md text-[10.5px] font-semibold cursor-pointer transition-colors border ${
+                className={`inline-flex items-center gap-1 px-2 py-1 rounded-md text-xs font-semibold cursor-pointer transition-colors border ${
                   showGateNumbers
                     ? "btn-imperial border-transparent"
                     : "btn-secondary border-[var(--border-subtle)]"
@@ -749,7 +749,7 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
               <button
                 type="button"
                 onClick={() => setIsAnimPlaying((v) => !v)}
-                className="inline-flex items-center gap-1 px-2 py-1 rounded-md btn-secondary text-[10.5px] font-semibold cursor-pointer transition-colors"
+                className="inline-flex items-center gap-1 px-2 py-1 rounded-md btn-secondary text-xs font-semibold cursor-pointer transition-colors"
                 title={isAnimPlaying ? "暫停能量流動畫" : "播放能量流動畫"}
               >
                 {isAnimPlaying ? <Pause className="w-3 h-3 tone-brand" /> : <Play className="w-3 h-3 tone-jade" />}
@@ -1216,7 +1216,7 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
                     <span className="font-bold tone-cinnabar truncate">
                       通道 {activeChannelInspectMeta.id} · {activeChannelInspectMeta.name}
                     </span>
-                    <span className="hidden sm:inline text-[10px] px-1.5 py-0.5 rounded pill-indigo font-semibold shrink-0">
+                    <span className="hidden sm:inline text-[11.5px] px-1.5 py-0.5 rounded pill-indigo font-semibold shrink-0">
                       {activeChannelInspectMeta.circuit}
                     </span>
                   </div>
@@ -1224,7 +1224,7 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
                     <button
                       type="button"
                       onClick={() => setFocusedChannelId(null)}
-                      className="inline-flex items-center gap-0.5 text-[10px] text-[var(--text-muted)] hover:text-[var(--text-main)] shrink-0 cursor-pointer"
+                      className="inline-flex items-center gap-0.5 text-[11.5px] text-[var(--text-muted)] hover:text-[var(--text-main)] shrink-0 cursor-pointer"
                     >
                       <X className="w-3 h-3" />
                       清除
@@ -1238,11 +1238,11 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
                     <span className="font-bold truncate">
                       {(hoveredCenterMeta || focusedCenter).name}
                     </span>
-                    <span className="text-[10.5px] text-[var(--text-muted)] shrink-0">
+                    <span className="text-xs text-[var(--text-muted)] shrink-0">
                       · 已啟動 {centerGateCountMap[(hoveredCenterMeta || focusedCenter).key] || 0} 閘門
                     </span>
                   </div>
-                  <span className="text-[10px] font-mono text-[var(--text-muted)] shrink-0">
+                  <span className="text-[11.5px] font-mono text-[var(--text-muted)] shrink-0">
                     {hd.definedCenters.length}/9 定義 · {hd.channels.length} 通道
                   </span>
                 </>
@@ -1251,7 +1251,7 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
           </AnimatePresence>
 
           {/* Compact Dual-Color & Bridging Legend */}
-          <div className="flex flex-wrap items-center justify-center gap-3 text-[10.5px] text-[var(--text-muted)]">
+          <div className="flex flex-wrap items-center justify-center gap-3 text-xs text-[var(--text-muted)]">
             <span className="flex items-center gap-1">
               <span className="w-3 h-1 rounded-full bg-[#b83227] inline-block" />
               紅線・潛意識設計
@@ -1300,7 +1300,7 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
                   />
                   <span>{c.short}</span>
                   {(centerGateCountMap[c.key] || 0) > 0 && (
-                    <span className={`font-mono text-[9.5px] ${isSel ? "opacity-85" : "text-[var(--text-muted)]"}`}>
+                    <span className={`font-mono text-[11.5px] ${isSel ? "opacity-85" : "text-[var(--text-muted)]"}`}>
                       {centerGateCountMap[c.key]}
                     </span>
                   )}
@@ -1314,7 +1314,7 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
         <div className="lg:col-span-7 space-y-4">
           {/* Desktop 9-Center Quick Selector Rail (complements SVG click) */}
           <div className="hidden lg:flex flex-wrap items-center gap-1.5 surface-card rounded-xl p-2.5 border border-[var(--border-subtle)]">
-            <span className="text-[10.5px] font-bold text-[var(--text-muted)] px-1 mr-0.5">
+            <span className="text-xs font-bold text-[var(--text-muted)] px-1 mr-0.5">
               九大中心（有色 {hd.definedCenters.length} · 空白 {9 - hd.definedCenters.length}）：
             </span>
             {CENTERS_META.map((c) => {
@@ -1343,7 +1343,7 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
                   />
                   <span>{c.short}</span>
                   {(centerGateCountMap[c.key] || 0) > 0 && (
-                    <span className={`font-mono text-[9.5px] ${isSel ? "opacity-85" : "text-[var(--text-muted)]"}`}>
+                    <span className={`font-mono text-[11.5px] ${isSel ? "opacity-85" : "text-[var(--text-muted)]"}`}>
                       {centerGateCountMap[c.key]}
                     </span>
                   )}
@@ -1452,7 +1452,7 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
                   <strong className="tone-gold text-xs sm:text-[13px]">
                     輪迴交叉：{hd.incarnationCross}
                   </strong>
-                  <span className="text-[10px] opacity-80 font-mono text-[var(--text-muted)]">
+                  <span className="text-[11.5px] opacity-80 font-mono text-[var(--text-muted)]">
                     設計紅星 88°：{hd.designDateUtc}
                   </span>
                 </div>
@@ -1475,17 +1475,17 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
                   >
                     <div className="flex items-center justify-between gap-1.5 flex-wrap">
                       <span className="font-bold text-[11px] tone-cinnabar">{cp.role}</span>
-                      <span className="font-mono text-[10.5px] font-bold tone-gold">
+                      <span className="font-mono text-xs font-bold tone-gold">
                         閘門 {cp.gate}.{cp.line} · {cp.iching}
                       </span>
                     </div>
-                    <div className="text-[10.5px] text-[var(--text-muted)]">
+                    <div className="text-xs text-[var(--text-muted)]">
                       {cp.sphereTag} · {cp.lineTitle}（{cp.linePlainNote}）
                     </div>
                     <p className="text-[11px] leading-relaxed text-[var(--text-main)]/90">
                       <strong className="tone-jade">主軸天賦：</strong>{cp.gift}
                     </p>
-                    <p className="text-[10px] text-[var(--text-muted)] leading-snug">
+                    <p className="text-[11.5px] text-[var(--text-muted)] leading-snug">
                       《周易》大象：{cp.ichingXiangZhuan}
                     </p>
                   </button>
@@ -1519,7 +1519,7 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
                     >
                       <div className="flex items-center justify-between gap-1.5 text-[11px]">
                         <span className={`font-bold ${v.tone}`}>{v.label}</span>
-                        <span className="font-mono text-[10px] px-1.5 py-0.5 rounded surface-card text-[var(--text-muted)]">
+                        <span className="font-mono text-[11.5px] px-1.5 py-0.5 rounded surface-card text-[var(--text-muted)]">
                           {v.data.arrow === "L" ? "← 左箭頭" : "右箭頭 →"} · C{v.data.color}/T{v.data.tone}
                         </span>
                       </div>
@@ -1564,7 +1564,7 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
                       {hdStruct.islands.map((isl, idx) => (
                         <span
                           key={`island-${isl.id}`}
-                          className="tag-slip pill-neutral text-[10.5px]"
+                          className="tag-slip pill-neutral text-xs"
                         >
                           能量島 {idx + 1}：{isl.label}
                         </span>
@@ -1593,17 +1593,17 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
                               <span className="font-bold tone-indigo">
                                 橋接閘門 {bg.gate}（{bg.iching}）
                               </span>
-                              <span className="tag-slip pill-gold font-mono text-[10px]">
+                              <span className="tag-slip pill-gold font-mono text-[11.5px]">
                                 接通 {bg.channelId} {bg.channelName}
                               </span>
                             </div>
-                            <div className="text-[10.5px] text-[var(--text-muted)] leading-snug">
+                            <div className="text-xs text-[var(--text-muted)] leading-snug">
                               已有 {bg.hangingGate} 號（{bg.hangingIching}）→ 補上 {bg.gate} 號「{bg.theme}」・{bg.circuit}
                             </div>
                             <p className="text-[11.5px] leading-relaxed text-[var(--text-main)]/92">
                               {bg.whyAttracted}
                             </p>
-                            <div className="pt-1 border-t border-[var(--border-subtle)]/70 space-y-1 text-[10.5px] leading-relaxed">
+                            <div className="pt-1 border-t border-[var(--border-subtle)]/70 space-y-1 text-xs leading-relaxed">
                               <p className="text-[var(--text-secondary)]">
                                 <span className="font-semibold tone-cinnabar">非自己提醒：</span>
                                 {bg.notSelfTrap}
@@ -1628,7 +1628,7 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
                           <div className="flex items-center justify-between gap-1.5 flex-wrap">
                             <span className="font-bold tone-gold">{relay.title}</span>
                             {relay.channels.length > 0 && (
-                              <span className="tag-slip pill-neutral font-mono text-[10px]">
+                              <span className="tag-slip pill-neutral font-mono text-[11.5px]">
                                 {relay.channels.slice(0, 2).join(" / ")}
                               </span>
                             )}
@@ -1636,7 +1636,7 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
                           <p className="text-[11.5px] leading-relaxed text-[var(--text-main)]/92">
                             {relay.plainGuide}
                           </p>
-                          <p className="text-[10.5px] leading-relaxed text-[var(--text-muted)]">
+                          <p className="text-xs leading-relaxed text-[var(--text-muted)]">
                             <span className="font-semibold tone-gold">典籍理法：</span>
                             {relay.classicalNote}
                           </p>
@@ -1655,7 +1655,7 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
                     <Sparkles className="w-3.5 h-3.5 tone-gold" />
                     通道迴路能量分布（Circuitry）
                   </div>
-                  <span className="pill-gold text-[10.5px] px-2.5 py-0.5 font-bold">
+                  <span className="pill-gold text-xs px-2.5 py-0.5 font-bold">
                     主導：{hd.circuitrySummary.dominant}
                   </span>
                 </div>
@@ -1672,7 +1672,7 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
                     >
                       <div className="min-w-0">
                         <div className="font-bold text-[var(--text-main)] text-[11.5px]">{item.label}</div>
-                        <div className="text-[10px] text-[var(--text-muted)] truncate">{item.sub}</div>
+                        <div className="text-[11.5px] text-[var(--text-muted)] truncate">{item.sub}</div>
                       </div>
                       <span className="font-mono font-bold text-base tabular-nums tone-brand shrink-0">
                         {item.count}
@@ -1718,10 +1718,10 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
                         <MotionStaggerItem key={role}>
                           <div className="surface-elevated card-interactive rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-2 text-xs h-full">
                             <div className="flex items-center justify-between gap-1.5 flex-wrap">
-                              <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${pill}`}>
+                              <span className={`text-[11.5px] px-2 py-0.5 rounded-full font-bold ${pill}`}>
                                 {role}
                               </span>
-                              <span className="font-mono text-[10.5px] font-bold text-[var(--text-muted)]">
+                              <span className="font-mono text-xs font-bold text-[var(--text-muted)]">
                                 閘門 {act!.gate}.{act!.line} · {gk!.hexagramZh}卦
                               </span>
                             </div>
@@ -1733,7 +1733,7 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
                               <span className="tone-gold">{gk!.siddhiZh.split("（")[0]}</span>
                             </div>
                             {crossReading && (
-                              <div className="text-[10.5px] text-[var(--text-muted)]">
+                              <div className="text-xs text-[var(--text-muted)]">
                                 {crossReading.sphereLabel} · {crossReading.lineTitle}
                               </div>
                             )}
@@ -1741,7 +1741,7 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
                               {crossReading ? crossReading.tailoredGuidance : gk!.upgradePractice}
                             </p>
                             {crossReading && (
-                              <p className="text-[10.5px] text-[var(--text-muted)] leading-relaxed pt-1 border-t border-[var(--border-subtle)]/70">
+                              <p className="text-xs text-[var(--text-muted)] leading-relaxed pt-1 border-t border-[var(--border-subtle)]/70">
                                 <span className="font-semibold tone-gold">典籍脈絡：</span>
                                 {crossReading.classicalNote}
                               </p>

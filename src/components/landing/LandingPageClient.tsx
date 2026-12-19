@@ -145,7 +145,7 @@ const FLAGSHIP_TRIO = [
     pillClass: "pill-starlight",
     toneClass: "tone-starlight",
     title: "78 張經典偉特塔羅",
-    desc: "不用輸入出生時間，抽牌就能獲得清晰的現況解析與具體行動建議。",
+    desc: "免生日即可抽牌，亦支援實體桌牌錄入與榮格原型解析，迅速收斂具體行動建議。",
     href: "/tarot",
     tag: "免生日即抽",
   },
@@ -158,7 +158,7 @@ const FLAGSHIP_TRIO = [
     pillClass: "pill-cinnabar",
     toneClass: "tone-cinnabar",
     title: "真太陽時・子平八字",
-    desc: "依出生地自動校準時間，完整看懂你的五行喜忌、性格底色與未來 45 年運勢起伏。",
+    desc: "依出生地自動校準真太陽時，整合五派古法共識校驗與未來 45 年運勢起伏。",
     href: "/bazi",
     tag: "最多人使用",
   },
@@ -171,7 +171,7 @@ const FLAGSHIP_TRIO = [
     pillClass: "pill-plum",
     toneClass: "tone-plum",
     title: "紫微斗數・十二宮詳盤",
-    desc: "從命宮、事業、財帛到感情宮位，一次看懂先天格局與今年流年重點。",
+    desc: "從命宮、事業、財帛到感情十二宮，一次看懂先天飛星四化格局與今年流年重點。",
     href: "/ziwei",
     tag: "年度運勢必看",
   },
@@ -415,7 +415,7 @@ export function LandingPageClient() {
                     </span>
                   </h1>
 
-                  <p className="text-[14.5px] sm:text-[15.5px] text-[var(--text-secondary)] leading-[1.92] tracking-[0.01em] max-w-[54ch]">
+                  <p className="editorial-prose text-[14.5px] sm:text-[15.5px] text-[var(--text-secondary)] max-w-[54ch]">
                     輸入一次生日，即刻展開八字、紫微、西洋星盤、人類圖與塔羅十脈並觀。全由真太陽時與天文曆法實算，將古今原典轉譯為清晰可執行的年度節奏與生活指引。
                   </p>
                 </div>
@@ -459,7 +459,7 @@ export function LandingPageClient() {
                         idx > 0 ? "sm:border-l sm:border-[var(--border-subtle)]/80 sm:pl-4" : ""
                       }`}
                     >
-                      <div className="font-mono tabular-nums text-2xl sm:text-[26px] font-bold tracking-tight text-[var(--text-main)] leading-none">
+                      <div className="font-mono tabular-metrics text-2xl sm:text-[26px] font-bold tracking-tight text-[var(--text-main)] leading-none">
                         {m.value}
                         <span className="text-xs font-medium tone-gold ml-0.5">{m.unit}</span>
                       </div>
@@ -477,12 +477,12 @@ export function LandingPageClient() {
                     <img
                       src="/brand/landing-hero-day.jpg"
                       alt="GENSHU 玄樞 — 汝窯素宣與青瓷渾天儀星軌（陽面）"
-                      className="w-full h-full object-cover object-right brand-backdrop-day" loading="lazy" decoding="async" />
+                      className="w-full h-full object-cover object-right brand-backdrop-day" loading="eager" fetchPriority="high" decoding="async" />
                     <img
                       src="/brand/landing-hero-night.jpg"
                       alt="GENSHU 玄樞 — 松煙墨硯與銅金渾天儀星軌（陰面）"
-                      className="w-full h-full object-cover object-right brand-backdrop-night" loading="lazy" decoding="async" />
-                    <div className="absolute top-0 left-0 px-3 py-1.5 bg-[var(--bg-page)]/94 border-r border-b border-[var(--border-subtle)] rounded-br-lg text-[10px] font-mono tracking-[0.1em] text-[var(--text-secondary)]">
+                      className="w-full h-full object-cover object-right brand-backdrop-night" loading="eager" fetchPriority="high" decoding="async" />
+                    <div className="absolute top-0 left-0 px-3 py-1.5 bg-[var(--bg-page)]/94 border-r border-b border-[var(--border-subtle)] rounded-br-lg text-[11.5px] font-mono tracking-[0.1em] text-[var(--text-secondary)]">
                       依出生地自動校準太陽時間
                     </div>
                   </div>
@@ -505,27 +505,27 @@ export function LandingPageClient() {
                             <span className="font-serif-editorial text-sm font-bold text-[var(--text-main)] truncate">
                               {previewSnapshot.name || "你的專屬命盤"}
                             </span>
-                            <span className="text-[10px] px-1.5 py-0.5 rounded-md surface-elevated text-[var(--text-muted)] font-semibold">
+                            <span className="text-[11.5px] px-1.5 py-0.5 rounded-md surface-elevated text-[var(--text-muted)] font-semibold">
                               {previewSnapshot.gender === "male" ? "男性" : "女性"}
                             </span>
                           </div>
-                          <div className="text-[10.5px] font-mono text-[var(--text-muted)] truncate">
+                          <div className="text-xs font-mono text-[var(--text-muted)] truncate">
                             {previewSnapshot.dateLabel} · {previewSnapshot.timeLabel} · {previewSnapshot.cityLabel}
                           </div>
                         </div>
                       </div>
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded-full pill-jade font-bold shrink-0">
+                      <span className="text-[11.5px] font-mono px-2 py-0.5 rounded-full pill-jade font-bold shrink-0">
                         範例預覽 · 一致 92%
                       </span>
                     </div>
 
                     <div className="grid grid-cols-2 gap-2 text-[11px]">
                       <div className="rounded-xl px-3 py-2 surface-elevated border border-[var(--border-subtle)]">
-                        <div className="text-[10px] text-[var(--text-muted)]">東方看大環境與時機</div>
+                        <div className="text-[11.5px] text-[var(--text-muted)]">東方看大環境與時機</div>
                         <div className="font-mono font-bold tone-jade mt-0.5">84 分 · 順風推進期</div>
                       </div>
                       <div className="rounded-xl px-3 py-2 surface-elevated border border-[var(--border-subtle)]">
-                        <div className="text-[10px] text-[var(--text-muted)]">西方看內心與狀態</div>
+                        <div className="text-[11.5px] text-[var(--text-muted)]">西方看內心與狀態</div>
                         <div className="font-mono font-bold tone-gold mt-0.5">79 分 · 能量穩定</div>
                       </div>
                     </div>
@@ -626,7 +626,7 @@ export function LandingPageClient() {
                 >
                   <div className="flex items-baseline gap-2">
                     <span className="font-mono text-xl font-bold tone-gold">{s.step}</span>
-                    <span className="text-[10px] font-mono tracking-[0.18em] text-[var(--text-muted)]">
+                    <span className="text-[11.5px] font-mono tracking-[0.18em] text-[var(--text-muted)]">
                       {s.en}
                     </span>
                   </div>
@@ -650,7 +650,7 @@ export function LandingPageClient() {
                   <span className="text-[11px] font-mono tracking-[0.2em] uppercase tone-gold font-bold">
                     02 · 為什麼選擇玄樞
                   </span>
-                  <span className="text-[10.5px] px-2 py-0.5 rounded-full surface-card border border-[var(--border-subtle)] text-[var(--text-muted)] font-serif-editorial">
+                  <span className="text-xs px-2 py-0.5 rounded-full surface-card border border-[var(--border-subtle)] text-[var(--text-muted)] font-serif-editorial">
                     「{BRAND_IDENTITY.cisMotto}」
                   </span>
                 </div>
@@ -678,7 +678,7 @@ export function LandingPageClient() {
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-[var(--text-main)]">{ext.title}</span>
-                    <span className="font-mono text-[10px] tone-gold">{ext.code}</span>
+                    <span className="font-mono text-[11.5px] tone-gold">{ext.code}</span>
                   </div>
                   <p className="text-[11.5px] leading-relaxed text-[var(--text-muted)]">
                     {ext.body}
@@ -726,12 +726,12 @@ export function LandingPageClient() {
                         <div className="font-display-latin text-[11.5px] tracking-[0.16em] font-bold text-[var(--text-main)] truncate">
                           {item.brand}
                         </div>
-                        <div className="text-[10.5px] font-serif-editorial text-[var(--text-muted)] tracking-[0.08em] mt-0.5">
+                        <div className="text-xs font-serif-editorial text-[var(--text-muted)] tracking-[0.08em] mt-0.5">
                           {item.kilnName}
                         </div>
                       </div>
                     </div>
-                    <span className={`text-[10px] px-2 py-0.5 rounded-md font-semibold shrink-0 ${item.pillClass}`}>
+                    <span className={`text-[11.5px] px-2 py-0.5 rounded-md font-semibold shrink-0 ${item.pillClass}`}>
                       {item.tag}
                     </span>
                   </div>
@@ -832,7 +832,7 @@ export function LandingPageClient() {
                           {plan.name}
                         </span>
                         {plan.badge && (
-                          <span className="text-[10px] px-2.5 py-0.5 rounded-full pill-gold font-semibold">
+                          <span className="text-[11.5px] px-2.5 py-0.5 rounded-full pill-gold font-semibold">
                             {plan.badge}
                           </span>
                         )}
@@ -940,7 +940,7 @@ export function LandingPageClient() {
                       />
                     </button>
                     {isOpen && (
-                      <p className="mt-3 text-xs sm:text-sm leading-relaxed text-[var(--text-secondary)] pr-6">
+                      <p className="mt-3 editorial-prose text-xs sm:text-sm text-[var(--text-secondary)] pr-6">
                         {item.a}
                       </p>
                     )}
@@ -954,7 +954,7 @@ export function LandingPageClient() {
               <div className="song-hero-glaze" aria-hidden="true" />
               <CelestialArchivalBackdrop motif="celestial" className="opacity-30" />
               <div className="relative z-10 space-y-5">
-              <div className="text-[10.5px] font-mono tracking-[0.22em] uppercase tone-gold font-bold">
+              <div className="text-xs font-mono tracking-[0.22em] uppercase tone-gold font-bold">
                 GENSHU · 玄樞 · www.genshu.app
               </div>
               <h2 className="font-serif-editorial text-2xl sm:text-[32px] font-bold tracking-[0.03em] leading-snug text-[var(--text-main)]">

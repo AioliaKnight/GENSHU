@@ -131,18 +131,18 @@ export function ZiWeiPalaceInspector({
               {activePalace.earthlyBranch}）
             </span>
             {activePalace.isBodyPalace && (
-              <span className="text-[10px] px-1.5 py-0.5 rounded seal-stamp font-bold">身宮</span>
+              <span className="text-[11.5px] px-1.5 py-0.5 rounded seal-stamp font-bold">身宮</span>
             )}
             {activePalace.isOriginalPalace && (
-              <span className="text-[10px] px-1.5 py-0.5 rounded pill-gold font-bold" title="北派四化源頭宮位">
+              <span className="text-[11.5px] px-1.5 py-0.5 rounded pill-gold font-bold" title="北派四化源頭宮位">
                 來因宮
               </span>
             )}
-            <span className={`tag-slip font-bold text-[10px] ${verdictToneCls}`}>
+            <span className={`tag-slip font-bold text-[11.5px] ${verdictToneCls}`}>
               {activeSynthesis.headline}
             </span>
           </div>
-          <div className="flex flex-wrap items-center gap-1.5 text-[10.5px] text-[var(--text-muted)] mt-1 tabular-nums">
+          <div className="flex flex-wrap items-center gap-1.5 text-xs text-[var(--text-muted)] mt-1 tabular-nums">
             <span>{activePalace.decadalRange[0]}–{activePalace.decadalRange[1]}歲大限</span>
             <span>·</span>
             <span className="tone-gold font-semibold">
@@ -199,7 +199,7 @@ export function ZiWeiPalaceInspector({
             </span>
             {palaceOverlay && (
               <span
-                className={`text-[10px] px-2 py-0.5 rounded font-bold ${
+                className={`text-[11.5px] px-2 py-0.5 rounded font-bold ${
                   palaceOverlay.severity === "高壓疊忌"
                     ? "pill-cinnabar"
                     : palaceOverlay.severity === "祿忌交戰"
@@ -223,7 +223,7 @@ export function ZiWeiPalaceInspector({
               {palaceSelfHuas.slice(0, 2).map((sh, i) => (
                 <div key={`${sh.direction}-${sh.star}-${sh.mutagen}-${i}`} className="text-[11px] leading-relaxed text-[var(--text-secondary)]">
                   <span
-                    className={`inline-block mr-1.5 text-[10px] px-1.5 py-0.2 rounded font-bold ${
+                    className={`inline-block mr-1.5 text-[11.5px] px-1.5 py-0.2 rounded font-bold ${
                       sh.mutagen === "忌"
                         ? "pill-cinnabar"
                         : sh.mutagen === "祿"
@@ -244,7 +244,7 @@ export function ZiWeiPalaceInspector({
       )}
 
       {/* Interactive SanFang SiZheng Quick-Jump Chips */}
-      <div className="flex flex-wrap items-center gap-1 text-[10.5px]">
+      <div className="flex flex-wrap items-center gap-1 text-xs">
         <span className="text-[var(--text-muted)] font-semibold inline-flex items-center gap-0.5 mr-0.5">
           <TermExplain term="三方四正" className="font-bold tone-gold" />：
         </span>
@@ -274,7 +274,7 @@ export function ZiWeiPalaceInspector({
             <MessageCircle className="w-3.5 h-3.5" />
             白話看懂【{normalizePalaceKey(activePalace.name)}】
           </strong>
-          <TermExplain term="廟旺落陷" className="text-[10px] tone-indigo font-semibold" />
+          <TermExplain term="廟旺落陷" className="text-[11.5px] tone-indigo font-semibold" />
         </div>
         <p className="text-[12px] leading-[1.75] text-[var(--text-main)]/95">
           {activeSynthesis.plainSummary}
@@ -289,7 +289,7 @@ export function ZiWeiPalaceInspector({
               <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
               特別注意與避雷直斷【{normalizePalaceKey(activePalace.name)}】
             </strong>
-            <span className="text-[10px] px-2 py-0.5 rounded-full pill-cinnabar font-bold">
+            <span className="text-[11.5px] px-2 py-0.5 rounded-full pill-cinnabar font-bold">
               不打圓場 · {activeDirectRisk.items.length} 項提醒
             </span>
           </div>
@@ -307,11 +307,11 @@ export function ZiWeiPalaceInspector({
                     {item.title}
                   </span>
                   <div className="flex items-center gap-1.5 shrink-0">
-                    <span className="text-[9.5px] px-1.5 py-0.5 rounded-full border border-[var(--border-subtle)] text-[var(--text-muted)] font-semibold">
+                    <span className="text-[11.5px] px-1.5 py-0.5 rounded-full border border-[var(--border-subtle)] text-[var(--text-muted)] font-semibold">
                       {item.badge}
                     </span>
                     <span
-                      className={`text-[9.5px] px-1.5 py-0.5 rounded-full font-bold ${
+                      className={`text-[11.5px] px-1.5 py-0.5 rounded-full font-bold ${
                         item.severity === "高警戒" ? "pill-cinnabar" : "pill-gold"
                       }`}
                     >
@@ -360,7 +360,7 @@ export function ZiWeiPalaceInspector({
                     </strong>
                     {brightInfo && (
                       <span
-                        className={`text-[10.5px] px-1.5 py-0.5 rounded-full font-bold ${brightCls}`}
+                        className={`text-xs px-1.5 py-0.5 rounded-full font-bold ${brightCls}`}
                         title={brightInfo.plain}
                       >
                         {brightInfo.short}
@@ -368,7 +368,7 @@ export function ZiWeiPalaceInspector({
                     )}
                     {st.mutagen && (
                       <span
-                        className={`px-1.5 py-0.5 rounded text-[10.5px] font-bold ${
+                        className={`px-1.5 py-0.5 rounded text-xs font-bold ${
                           SIHUA_BADGE[st.mutagen] || "pill-cinnabar"
                         }`}
                       >
@@ -377,7 +377,7 @@ export function ZiWeiPalaceInspector({
                     )}
                   </div>
                   {starClassic && (
-                    <span className="text-[10.5px] text-[var(--text-muted)]">
+                    <span className="text-xs text-[var(--text-muted)]">
                       {starClassic.huaQi.split("（")[0]}
                     </span>
                   )}
@@ -389,7 +389,7 @@ export function ZiWeiPalaceInspector({
                     "核心主星能量進駐，主導本宮特質。"}
                 </p>
                 {st.mutagen && starClassic && (
-                  <div className="text-[10.5px] tone-indigo pt-1 border-t border-[var(--border-subtle)]/60">
+                  <div className="text-xs tone-indigo pt-1 border-t border-[var(--border-subtle)]/60">
                     <strong>白話四化提醒：</strong>
                     {starClassic.siHuaNote}
                   </div>
@@ -409,7 +409,7 @@ export function ZiWeiPalaceInspector({
             <span className="font-bold text-[11px] tone-gold">
               本宮吉輔・六煞・雜曜白話拆解
             </span>
-            <span className="text-[10px] text-[var(--text-muted)]">
+            <span className="text-[11.5px] text-[var(--text-muted)]">
               吉輔 {activeSynthesis.nativeBenefics.length} · 六煞 {activeSynthesis.nativeMalefics.length} · 雜曜 {activeSynthesis.nativeAdjectives.length}
             </span>
           </div>
@@ -457,14 +457,14 @@ export function ZiWeiPalaceInspector({
           {activeAdjGods.stars.length > 0 && (
             <div className="space-y-2 pt-1 border-t border-[var(--border-subtle)]/60">
               <div className="flex items-center justify-between gap-2 flex-wrap">
-                <span className="text-[10.5px] text-[var(--text-main)] font-bold">
+                <span className="text-xs text-[var(--text-main)] font-bold">
                   本宮雜曜（{activeAdjGods.stars.length} 顆 · 點擊任一星看本宮專屬解讀）
                 </span>
                 {activeAdjGods.stars.length > 1 && (
                   <button
                     type="button"
                     onClick={onToggleShowAllAdjectives}
-                    className="text-[10px] tone-indigo font-bold hover:underline cursor-pointer"
+                    className="text-[11.5px] tone-indigo font-bold hover:underline cursor-pointer"
                   >
                     {showAllAdjectives ? "收合全部 ▴" : "展開全部詳解 ▾"}
                   </button>
@@ -480,7 +480,7 @@ export function ZiWeiPalaceInspector({
                   {activeAdjGods.matchedCombos.map((cb) => (
                     <div
                       key={cb.id}
-                      className="rounded-lg px-2.5 py-1.5 surface-card border-l-2 border-[var(--accent-gold)] text-[10.5px] leading-relaxed"
+                      className="rounded-lg px-2.5 py-1.5 surface-card border-l-2 border-[var(--accent-gold)] text-xs leading-relaxed"
                     >
                       <strong className={getAdjectiveToneTextClass(cb.tone)}>
                         ✦ 雜曜聯動・{cb.name}：
@@ -499,14 +499,14 @@ export function ZiWeiPalaceInspector({
                       key={entry.name}
                       type="button"
                       onClick={() => onInspectAdjStar(isPicked ? null : entry.name)}
-                      className={`text-[10.5px] px-2 py-0.5 rounded-full font-semibold cursor-pointer transition-all border inline-flex items-center gap-1 ${
+                      className={`text-xs px-2 py-0.5 rounded-full font-semibold cursor-pointer transition-all border inline-flex items-center gap-1 ${
                         isPicked
                           ? "btn-imperial border-transparent"
                           : `surface-card border-[var(--border-subtle)] hover:border-[var(--accent-gold)] ${getAdjectiveToneTextClass(entry.tone)}`
                       }`}
                     >
                       <span>{entry.name}</span>
-                      <span className="text-[9.5px] opacity-75">· {entry.shortTag}</span>
+                      <span className="text-[11.5px] opacity-75">· {entry.shortTag}</span>
                     </button>
                   );
                 })}
@@ -519,14 +519,14 @@ export function ZiWeiPalaceInspector({
                       <strong className={getAdjectiveToneTextClass(activeAdjDetail.entry.tone)}>
                         {activeAdjDetail.entry.name}
                       </strong>
-                      <span className={`tag-slip text-[9.5px] font-bold ${getAdjectivePillClass(activeAdjDetail.entry.tone)}`}>
+                      <span className={`tag-slip text-[11.5px] font-bold ${getAdjectivePillClass(activeAdjDetail.entry.tone)}`}>
                         {activeAdjDetail.entry.category} · {activeAdjDetail.entry.shortTag}
                       </span>
                     </div>
                     <button
                       type="button"
                       onClick={() => onInspectAdjStar(null)}
-                      className="text-[10px] text-[var(--text-muted)] cursor-pointer"
+                      className="text-[11.5px] text-[var(--text-muted)] cursor-pointer"
                     >
                       ✕
                     </button>
@@ -535,11 +535,11 @@ export function ZiWeiPalaceInspector({
                     <strong>落入{activeAdjGods.palaceKey}解讀：</strong>
                     {activeAdjDetail.contextualReading}
                   </p>
-                  <p className="text-[10.5px] text-[var(--text-muted)]">
+                  <p className="text-xs text-[var(--text-muted)]">
                     <strong>古法原義：</strong>
                     {activeAdjDetail.entry.classicalEssence}
                   </p>
-                  <p className="text-[10.5px] tone-jade">
+                  <p className="text-xs tone-jade">
                     <strong>▸ 實戰建議：</strong>
                     {activeAdjDetail.entry.actionTip}
                   </p>
@@ -551,16 +551,16 @@ export function ZiWeiPalaceInspector({
                   {activeAdjGods.stars.map(({ entry, contextualReading }) => (
                     <div
                       key={entry.name}
-                      className="text-[10.5px] surface-card rounded-lg px-2.5 py-2 border border-[var(--border-subtle)]/70 leading-relaxed space-y-0.5"
+                      className="text-xs surface-card rounded-lg px-2.5 py-2 border border-[var(--border-subtle)]/70 leading-relaxed space-y-0.5"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <strong className={getAdjectiveToneTextClass(entry.tone)}>
                           {entry.name}（{entry.shortTag}）
                         </strong>
-                        <span className="text-[9.5px] text-[var(--text-muted)]">{entry.category}</span>
+                        <span className="text-[11.5px] text-[var(--text-muted)]">{entry.category}</span>
                       </div>
                       <p className="text-[var(--text-main)]/92">{contextualReading}</p>
-                      <p className="text-[10px] text-[var(--text-muted)]">▸ {entry.actionTip}</p>
+                      <p className="text-[11.5px] text-[var(--text-muted)]">▸ {entry.actionTip}</p>
                     </div>
                   ))}
                 </div>
@@ -574,7 +574,7 @@ export function ZiWeiPalaceInspector({
             activeAdjGods.gods.jiangqian ||
             activeAdjGods.gods.suiqian) && (
             <div className="pt-1.5 border-t border-[var(--border-subtle)]/60 space-y-1.5">
-              <span className="text-[10px] font-bold text-[var(--text-muted)]">
+              <span className="text-[11.5px] font-bold text-[var(--text-muted)]">
                 本宮四組十二神煞氣機（長生 · 博士 · 將前 · 歲前）
               </span>
               <div className="grid grid-cols-2 gap-1.5">
@@ -590,13 +590,13 @@ export function ZiWeiPalaceInspector({
                       key={`${g.group}-${g.name}`}
                       className="surface-card rounded-lg px-2 py-1.5 border border-[var(--border-subtle)]/70 space-y-0.5"
                     >
-                      <div className="flex items-center justify-between gap-1 text-[10px]">
+                      <div className="flex items-center justify-between gap-1 text-[11.5px]">
                         <span className="text-[var(--text-muted)]">{g.group.replace("十二神", "")}</span>
                         <strong className={getAdjectiveToneTextClass(g.tone)}>
                           {g.name} · {g.shortTag}
                         </strong>
                       </div>
-                      <p className="text-[10px] leading-snug text-[var(--text-secondary)]">
+                      <p className="text-[11.5px] leading-snug text-[var(--text-secondary)]">
                         {g.plainMeaning}
                       </p>
                     </div>
@@ -619,7 +619,7 @@ export function ZiWeiPalaceInspector({
               {activeSynthesis.clamps.map((cl) => (
                 <span
                   key={cl.label}
-                  className={`text-[10.5px] px-1.5 py-0.5 rounded font-bold ${
+                  className={`text-xs px-1.5 py-0.5 rounded font-bold ${
                     cl.isPositive ? "pill-jade" : "pill-cinnabar"
                   }`}
                 >
@@ -650,12 +650,12 @@ export function ZiWeiPalaceInspector({
       {activePalaceFly && (
         <div className="rounded-xl p-2.5 surface-elevated border border-[var(--border-subtle)] space-y-1.5 text-xs">
           <div className="flex items-center justify-between gap-2 flex-wrap">
-            <strong className="text-[10.5px] tone-cinnabar inline-flex items-center gap-1">
+            <strong className="text-xs tone-cinnabar inline-flex items-center gap-1">
               <span>✦ {shortPalaceLabel(activePalace.name)}干【{activePalace.heavenlyStem}】</span>
               <TermExplain term="飛星四化" className="font-bold tone-cinnabar" />
               <span className="font-normal text-[var(--text-muted)]">（{activePalaceFly.formula}）</span>
             </strong>
-            <span className="text-[10.5px] text-[var(--text-muted)]">點擊跳宮</span>
+            <span className="text-xs text-[var(--text-muted)]">點擊跳宮</span>
           </div>
           <div className="grid grid-cols-2 gap-1.5">
             {activePalaceFly.traces.map((tr) => {
@@ -679,14 +679,14 @@ export function ZiWeiPalaceInspector({
                   title={`${tr.classicalCue} — ${tr.actionTip}`}
                 >
                   <div className="flex items-center justify-between gap-1">
-                    <span className={`tag-slip ${badgeCls} text-[10.5px] font-bold`}>
+                    <span className={`tag-slip ${badgeCls} text-xs font-bold`}>
                       {tr.sihua.slice(1)}·{tr.star}
                     </span>
-                    <span className="font-mono text-[10px] font-bold text-[var(--text-main)]">
+                    <span className="font-mono text-[11.5px] font-bold text-[var(--text-main)]">
                       →{tr.targetPalaceShort}
                     </span>
                   </div>
-                  <div className="text-[10.5px] text-[var(--text-muted)] truncate">
+                  <div className="text-xs text-[var(--text-muted)] truncate">
                     {tr.isSelfTransform ? "本宮自化" : tr.clashPalace ? `沖${tr.clashPalace}` : tr.classicalCue}
                   </div>
                 </button>

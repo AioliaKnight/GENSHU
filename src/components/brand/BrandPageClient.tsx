@@ -111,7 +111,7 @@ export function BrandPageClient() {
             <Link href="/" className="flex items-center shrink-0 group">
               <BrandLockup size="md" variant="seal" interactive />
             </Link>
-            <span className="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-[10.5px] font-bold pill-gold whitespace-nowrap">
+            <span className="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold pill-gold whitespace-nowrap">
               品牌介紹
             </span>
           </div>
@@ -167,7 +167,7 @@ export function BrandPageClient() {
         <section className="relative overflow-hidden border-b border-[var(--border-subtle)]/80 py-16 sm:py-24">
           <CelestialArchivalBackdrop motif="sumi" className="opacity-30" />
           <div className="relative max-w-5xl mx-auto px-4 sm:px-6 text-center space-y-7">
-            <div className="inline-flex max-w-full items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full surface-card border border-[var(--border-subtle)] text-[10.5px] sm:text-[11px] font-mono tracking-[0.12em] sm:tracking-[0.18em] uppercase tone-gold font-bold">
+            <div className="inline-flex max-w-full items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full surface-card border border-[var(--border-subtle)] text-xs sm:text-[11px] font-mono tracking-[0.12em] sm:tracking-[0.18em] uppercase tone-gold font-bold">
               <BrandEmblem size={16} variant="seal" className="rounded" />
               <span>BRAND MANIFESTO · {BRAND_IDENTITY.fullName}</span>
             </div>
@@ -176,7 +176,7 @@ export function BrandPageClient() {
               <h1 className="font-serif-editorial text-3xl sm:text-5xl font-bold tracking-[0.04em] leading-[1.24] text-[var(--text-main)] text-balance max-w-3xl mx-auto">
                 {BRAND_IDENTITY.brandStory.headline}
               </h1>
-              <p className="text-sm sm:text-[16px] text-[var(--text-secondary)] leading-[1.95] max-w-2xl mx-auto">
+              <p className="editorial-prose text-sm sm:text-[16px] text-[var(--text-secondary)] max-w-2xl mx-auto">
                 {BRAND_IDENTITY.brandStory.subheadline}
               </p>
             </div>
@@ -260,7 +260,7 @@ export function BrandPageClient() {
                     >
                       {item.glyph}
                     </span>
-                    <span className="text-[10px] font-mono tracking-[0.16em] uppercase tone-gold font-bold">
+                    <span className="text-[11.5px] font-mono tracking-[0.16em] uppercase tone-gold font-bold">
                       {item.roman}
                     </span>
                   </div>
@@ -309,7 +309,7 @@ export function BrandPageClient() {
                       key={pillar.id}
                       className="rounded-xl p-4 surface-card border border-[var(--border-subtle)] space-y-1.5"
                     >
-                      <div className="text-[10.5px] font-mono font-bold tone-gold">
+                      <div className="text-xs font-mono font-bold tone-gold">
                         {pillar.code}
                       </div>
                       <div className="text-xs font-bold text-[var(--text-main)] leading-snug">
@@ -355,7 +355,7 @@ export function BrandPageClient() {
                         {stage.label}
                       </span>
                       <span
-                        className={`text-[9.5px] px-1.5 py-0.5 rounded font-bold ${
+                        className={`text-[11.5px] px-1.5 py-0.5 rounded font-bold ${
                           stage.tier === "先天主軸"
                             ? "pill-cinnabar"
                             : stage.tier === "後天調適"
@@ -371,7 +371,7 @@ export function BrandPageClient() {
                       {stage.meaning}
                     </p>
                   </div>
-                  <div className="pt-2 border-t border-[var(--border-subtle)]/60 text-[10px] text-[var(--text-muted)]">
+                  <div className="pt-2 border-t border-[var(--border-subtle)]/60 text-[11.5px] text-[var(--text-muted)]">
                     {stage.genshuMapping}
                   </div>
                 </div>
@@ -403,7 +403,7 @@ export function BrandPageClient() {
                   key={vow.code}
                   className="surface-card rounded-2xl p-4.5 border border-[var(--border-subtle)] space-y-2"
                 >
-                  <div className="text-[10.5px] font-mono font-bold tone-gold">{vow.code}</div>
+                  <div className="text-xs font-mono font-bold tone-gold">{vow.code}</div>
                   <h3 className="text-sm font-bold text-[var(--text-main)]">{vow.title}</h3>
                   <p className="text-xs leading-[1.8] text-[var(--text-secondary)]">
                     {vow.promise}
@@ -418,7 +418,7 @@ export function BrandPageClient() {
                   key={moat.code}
                   className="surface-elevated rounded-xl p-4 border border-[var(--border-subtle)] space-y-1.5"
                 >
-                  <div className="flex items-center justify-between text-[10px] font-mono text-[var(--text-muted)]">
+                  <div className="flex items-center justify-between text-[11.5px] font-mono text-[var(--text-muted)]">
                     <span className="tone-brand font-bold">MOAT {moat.code}</span>
                     <span>{moat.en}</span>
                   </div>
@@ -524,7 +524,7 @@ export function BrandPageClient() {
                             <h3 className="font-serif-editorial text-base font-bold text-[var(--text-main)]">
                               {m.nameZh}
                             </h3>
-                            <span className="text-[10px] font-mono uppercase tone-gold font-bold">
+                            <span className="text-[11.5px] font-mono uppercase tone-gold font-bold">
                               {m.nameEn}
                             </span>
                           </div>
@@ -553,7 +553,7 @@ export function BrandPageClient() {
                     className="surface-card rounded-2xl p-5 border border-[var(--border-subtle)] flex flex-col justify-between gap-4"
                   >
                     <div className="space-y-2">
-                      <div className="text-[10px] font-mono tracking-[0.16em] uppercase tone-gold">
+                      <div className="text-[11.5px] font-mono tracking-[0.16em] uppercase tone-gold">
                         {aud.english}
                       </div>
                       <h3 className="text-base font-bold text-[var(--text-main)]">{aud.label}</h3>
@@ -565,7 +565,7 @@ export function BrandPageClient() {
                       {aud.primaryModules.map((mod) => (
                         <span
                           key={mod}
-                          className="text-[10.5px] px-2 py-0.5 rounded-full tag-neutral"
+                          className="text-xs px-2 py-0.5 rounded-full tag-neutral"
                         >
                           {mod}
                         </span>

@@ -1,5 +1,12 @@
 # Changelog
 
+## [v12.77] - 2026-12-19 (`package.json` `12.1.67`)
+
+### Changed — Product Intro, Brand Story, Privacy & Remaining 12 Studio Panels UI/UX Polish
+- **Product Intro (`/`, `LandingPageClient.tsx`)**: Lifted all 13 micro-text labels (`10px–10.5px` → `11.5px–12px`), applied `.editorial-prose` and `.tabular-metrics` rhythm to Hero lead/metrics and FAQ answers, switched above-the-fold Hero armillary visuals to `loading="eager" fetchPriority="high"` for faster LCP, and refreshed the `FLAGSHIP_TRIO` copy to highlight physical Tarot spread input, five-school BaZi consensus audit, and ZiWei flying-star palace structure.
+- **Brand Story (`/brand`, `BrandPageClient.tsx`) & Privacy (`/privacy`)**: Lifted all remaining micro-text badges/captions (`9.5px–10.5px` → `11.5px–12px`) and applied `.editorial-prose` typography measure to the Brand Manifesto lead.
+- **Remaining 12 Heavy Studio Panels (`436` micro-text upgrades)**: Lifted sub-11px classes across `KabbalahTreeVisualizer`, `BaziPillarMatrixSection`, `GlossaryCanonsTab`, `ZiWeiPalaceCells` (compact `11px`/`11.5px` grid floor preserving 12-palace geometry), `CrossVerificationPanel`, `GlossaryCyclesAndSystemsTabs`, `TarotSpreadTable`, `ZiWeiPalaceInspector`, `HumanDesignPanel`, `LuopanInsightTabs`, `TarotReadingTabs`, and `MeihuaYishuStudio`.
+
 ## [v12.76] - 2026-12-19 — 全站 UI/UX 平面設計系統打磨（CIS v6.3 字階底線、徽章降噪、零投影純淨化與觸控人體工學）
 - **落地 CIS v6.3 編輯排版與行動觸控護欄（`src/app/globals.css`）**：新增 `.editorial-prose`（`65ch` 黃金閱讀行寬與 `1.78` 行高）、`.tabular-metrics`（等寬數字對齊）、`.meta-dot-strip`（純文字中點分隔屬性列，取代過密彩色膠囊）及 `@media (pointer: coarse)` 行動端 `40px` 最小點擊熱區保護。
 - **拉升 9 支高頻頁面微字級底線**：針對 `AppHomeClient.tsx`、`HomeLiveSkyStrip.tsx`、`DailyBriefingCard.tsx`、`CompanionDockCard.tsx`、`MasterOverviewPanel.tsx`、`DailySkyRitualCard.tsx`、`BaziPanel.tsx`、`BaziFiveSchoolAuditCard.tsx` 與 `NatalChartPanel.tsx`，全面消除 `9px–10.5px` 糊字微字級，提升繁體中文行動端閱讀清晰度。

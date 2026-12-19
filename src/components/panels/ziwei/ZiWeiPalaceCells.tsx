@@ -88,7 +88,7 @@ export function ZiWeiGridCell({
               <span
                 key={`${ft.mutagen}-${ft.star}`}
                 title={`${ft.isSelf ? "本宮自化" : "宮干飛化"}${ft.mutagen}（${ft.star}）`}
-                className={`inline-flex items-center px-1 py-[0.5px] rounded text-[9px] sm:text-[9.5px] font-bold leading-tight ${
+                className={`inline-flex items-center px-1 py-[0.5px] rounded text-[11px] sm:text-[11px] font-bold leading-tight ${
                   SIHUA_BADGE[ft.mutagen] || "pill-cinnabar"
                 }`}
               >
@@ -106,7 +106,7 @@ export function ZiWeiGridCell({
             return (
               <span
                 key={st.name}
-                className={`inline-flex items-center max-w-full text-[10.5px] sm:text-[11px] leading-tight px-1 sm:px-1.5 py-[1px] sm:py-0.5 rounded ${
+                className={`inline-flex items-center max-w-full text-[11.5px] sm:text-[11px] leading-tight px-1 sm:px-1.5 py-[1px] sm:py-0.5 rounded ${
                   st.borrowed
                     ? "border border-dashed border-[var(--accent-cyan)] tone-indigo bg-transparent font-bold"
                     : isBright
@@ -119,7 +119,7 @@ export function ZiWeiGridCell({
                 <span className="truncate">{st.name}</span>
                 {st.brightness && (
                   <span
-                    className={`text-[7.5px] sm:text-[10.5px] ml-[1px] sm:ml-0.5 shrink-0 ${
+                    className={`text-[7.5px] sm:text-[11.5px] ml-[1px] sm:ml-0.5 shrink-0 ${
                       isBright ? "tone-gold font-bold" : "opacity-75"
                     }`}
                   >
@@ -128,7 +128,7 @@ export function ZiWeiGridCell({
                 )}
                 {st.mutagen && (
                   <span
-                    className={`ml-[1.5px] sm:ml-0.5 px-[2.5px] sm:px-1 rounded text-[7.5px] sm:text-[10.5px] leading-tight font-bold shrink-0 ${
+                    className={`ml-[1.5px] sm:ml-0.5 px-[2.5px] sm:px-1 rounded text-[7.5px] sm:text-[11.5px] leading-tight font-bold shrink-0 ${
                       SIHUA_BADGE[st.mutagen] || "pill-cinnabar"
                     }`}
                   >
@@ -137,7 +137,7 @@ export function ZiWeiGridCell({
                 )}
                 {yMut && (
                   <span
-                    className={`ml-[1.5px] px-[2.5px] rounded text-[7.5px] sm:text-[10px] leading-tight font-bold shrink-0 ring-1 ring-white/60 ${
+                    className={`ml-[1.5px] px-[2.5px] rounded text-[7.5px] sm:text-[11.5px] leading-tight font-bold shrink-0 ring-1 ring-white/60 ${
                       SIHUA_BADGE[yMut]
                     }`}
                     title={`流年化${yMut}`}
@@ -146,7 +146,7 @@ export function ZiWeiGridCell({
                   </span>
                 )}
                 {st.borrowed && (
-                  <span className="text-[7.5px] sm:text-[10px] ml-[1px] opacity-80 shrink-0">借</span>
+                  <span className="text-[7.5px] sm:text-[11.5px] ml-[1px] opacity-80 shrink-0">借</span>
                 )}
               </span>
             );
@@ -168,17 +168,17 @@ export function ZiWeiGridCell({
               return (
                 <span
                   key={st.name}
-                  className={`text-[10px] sm:text-[10.5px] ${starTone} ${
+                  className={`text-[11.5px] sm:text-[11.5px] ${starTone} ${
                     i >= 3 && !yMut && !isMal ? "hidden sm:inline" : "inline"
                   }`}
                 >
                   {st.name}
                   {st.brightness && (
-                    <span className="text-[7.5px] sm:text-[10px] opacity-80">{st.brightness}</span>
+                    <span className="text-[7.5px] sm:text-[11.5px] opacity-80">{st.brightness}</span>
                   )}
                   {st.mutagen && (
                     <strong
-                      className={`ml-[1px] px-[2px] rounded text-[10px] ${
+                      className={`ml-[1px] px-[2px] rounded text-[11.5px] ${
                         SIHUA_BADGE[st.mutagen] || "tone-gold"
                       }`}
                     >
@@ -212,7 +212,7 @@ export function ZiWeiGridCell({
               return (
                 <span
                   key={adj}
-                  className={`text-[9px] sm:text-[10px] ${toneCls} ${
+                  className={`text-[11px] sm:text-[11.5px] ${toneCls} ${
                     idx >= 2 && !hit && densityMode !== "full" ? "hidden sm:inline" : "inline"
                   }`}
                   title={`${meta.name}（${meta.category}・${meta.shortTag}）`}
@@ -222,7 +222,7 @@ export function ZiWeiGridCell({
               );
             })}
             {p.adjectiveStars.length > adjLimit && (
-              <span className="hidden sm:inline text-[9.5px] text-[var(--text-muted)] opacity-70">
+              <span className="hidden sm:inline text-[11px] text-[var(--text-muted)] opacity-70">
                 +{p.adjectiveStars.length - adjLimit}
               </span>
             )}
@@ -233,7 +233,7 @@ export function ZiWeiGridCell({
       {/* Bottom Section: 12-Gods Strip (Full Mode), Age Range, Overlay Badge, Palace Name & Stem-Branch */}
       <div className="pt-1 sm:pt-1.5 mt-1 sm:mt-1.5 border-t border-[var(--border-subtle)]/80 space-y-0.5">
         {densityMode === "full" && (p.changsheng12 || p.boshi12 || p.suiqian12) && (
-          <div className="hidden sm:flex items-center justify-between gap-1 text-[9.5px] text-[var(--text-muted)] leading-none pb-0.5">
+          <div className="hidden sm:flex items-center justify-between gap-1 text-[11px] text-[var(--text-muted)] leading-none pb-0.5">
             <span className="truncate">
               {p.changsheng12 ? <span className="tone-gold font-medium">{p.changsheng12}</span> : null}
               {p.changsheng12 && p.boshi12 ? " · " : ""}
@@ -242,37 +242,37 @@ export function ZiWeiGridCell({
             {p.suiqian12 && <span className="opacity-75 shrink-0">{p.suiqian12}</span>}
           </div>
         )}
-        <div className="flex items-center justify-between gap-0.5 text-[10px] sm:text-[10.5px] font-mono text-[var(--text-muted)] leading-none">
+        <div className="flex items-center justify-between gap-0.5 text-[11.5px] sm:text-[11.5px] font-mono text-[var(--text-muted)] leading-none">
           <span className="tabular-nums">
             {p.decadalRange[0]}–{p.decadalRange[1]}
             <span className="hidden sm:inline">歲</span>
           </span>
           <div className="flex items-center gap-0.5">
             {overlay ? (
-              <span className={`px-1 py-[0.5px] rounded font-sans font-bold text-[10px] sm:text-[10.5px] ${overlay.tone}`}>
+              <span className={`px-1 py-[0.5px] rounded font-sans font-bold text-[11.5px] sm:text-[11.5px] ${overlay.tone}`}>
                 {overlay.label}
               </span>
             ) : (
               <>
                 {isYearly && (
-                  <span className="px-1 rounded bg-[var(--accent-jade)]/20 tone-jade font-sans font-bold text-[10px] sm:text-[10px]">
+                  <span className="px-1 rounded bg-[var(--accent-jade)]/20 tone-jade font-sans font-bold text-[11.5px] sm:text-[11.5px]">
                     流
                   </span>
                 )}
                 {isDecadal && (
-                  <span className="px-1 rounded bg-[var(--accent-gold)]/20 tone-gold font-sans font-bold text-[10px] sm:text-[10px]">
+                  <span className="px-1 rounded bg-[var(--accent-gold)]/20 tone-gold font-sans font-bold text-[11.5px] sm:text-[11.5px]">
                     限
                   </span>
                 )}
               </>
             )}
             {isOpp && (
-              <span className="px-1 rounded pill-gold font-sans font-bold text-[10px] sm:text-[10px]">
+              <span className="px-1 rounded pill-gold font-sans font-bold text-[11.5px] sm:text-[11.5px]">
                 對
               </span>
             )}
             {isTrine && (
-              <span className="px-1 rounded pill-indigo font-sans font-bold text-[10px] sm:text-[10px]">
+              <span className="px-1 rounded pill-indigo font-sans font-bold text-[11.5px] sm:text-[11.5px]">
                 合
               </span>
             )}
@@ -281,30 +281,30 @@ export function ZiWeiGridCell({
 
         <div className="flex items-end justify-between gap-0.5 leading-none">
           <div className="flex items-center gap-0.5 sm:gap-1 min-w-0">
-            <span className="text-[10.5px] sm:text-[11.5px] font-bold truncate">
+            <span className="text-[11.5px] sm:text-[11.5px] font-bold truncate">
               <span className="sm:hidden">{shortPalaceLabel(p.name)}</span>
               <span className="hidden sm:inline">{normalizePalaceKey(p.name)}</span>
             </span>
             {p.isBodyPalace && (
-              <span className="text-[9.5px] sm:text-[10px] px-1 py-[1px] rounded seal-stamp seal-stamp-glyph font-bold shrink-0">
+              <span className="text-[11px] sm:text-[11.5px] px-1 py-[1px] rounded seal-stamp seal-stamp-glyph font-bold shrink-0">
                 身
               </span>
             )}
             {p.isOriginalPalace && (
               <span
-                className="text-[9.5px] sm:text-[10px] px-1 py-[0.5px] rounded pill-gold font-bold shrink-0"
+                className="text-[11px] sm:text-[11.5px] px-1 py-[0.5px] rounded pill-gold font-bold shrink-0"
                 title="來因宮（生年天干同干之宮，北派四化源頭）"
               >
                 來因
               </span>
             )}
             {p.isEmptyPalace && (
-              <span className="hidden sm:inline text-[9.5px] px-1 rounded pill-indigo shrink-0">
+              <span className="hidden sm:inline text-[11px] px-1 rounded pill-indigo shrink-0">
                 空
               </span>
             )}
           </div>
-          <span className="text-[10.5px] sm:text-[10.5px] font-mono font-bold tone-gold shrink-0">
+          <span className="text-[11.5px] sm:text-[11.5px] font-mono font-bold tone-gold shrink-0">
             {p.heavenlyStem}
             {p.earthlyBranch}
           </span>
@@ -367,13 +367,13 @@ export function ZiWeiMobilePalaceCard({
           <span className="font-serif-editorial text-sm font-bold flex items-center gap-1 flex-wrap">
             {normalizePalaceKey(p.name)}
             {p.isBodyPalace && (
-              <span className="text-[10px] px-1 py-[1px] rounded seal-stamp seal-stamp-glyph font-bold shrink-0">身</span>
+              <span className="text-[11.5px] px-1 py-[1px] rounded seal-stamp seal-stamp-glyph font-bold shrink-0">身</span>
             )}
             {p.isOriginalPalace && (
-              <span className="text-[10px] px-1 rounded pill-gold font-bold">來因</span>
+              <span className="text-[11.5px] px-1 rounded pill-gold font-bold">來因</span>
             )}
             {overlay && (
-              <span className={`text-[10px] px-1.5 py-0.5 rounded font-sans font-bold ${overlay.tone}`}>
+              <span className={`text-[11.5px] px-1.5 py-0.5 rounded font-sans font-bold ${overlay.tone}`}>
                 {overlay.label}
               </span>
             )}
@@ -395,17 +395,17 @@ export function ZiWeiMobilePalaceCard({
               }`}
             >
               {st.name}
-              {st.brightness && <span className="text-[10.5px] opacity-80 ml-0.5">{st.brightness}</span>}
+              {st.brightness && <span className="text-[11.5px] opacity-80 ml-0.5">{st.brightness}</span>}
               {st.mutagen && (
                 <span
-                  className={`ml-0.5 px-1 rounded text-[10.5px] font-bold ${
+                  className={`ml-0.5 px-1 rounded text-[11.5px] font-bold ${
                     SIHUA_BADGE[st.mutagen] || "pill-cinnabar"
                   }`}
                 >
                   {st.mutagen}
                 </span>
               )}
-              {st.borrowed && <span className="text-[10.5px] ml-0.5 opacity-80">借</span>}
+              {st.borrowed && <span className="text-[11.5px] ml-0.5 opacity-80">借</span>}
             </span>
           ))}
         </div>
@@ -418,7 +418,7 @@ export function ZiWeiMobilePalaceCard({
               return (
                 <span
                   key={st.name}
-                  className={`text-[10px] ${
+                  className={`text-[11.5px] ${
                     isMal ? "tone-cinnabar font-semibold" : isBen ? "tone-jade font-semibold" : "text-[var(--text-muted)]"
                   }`}
                 >
@@ -438,7 +438,7 @@ export function ZiWeiMobilePalaceCard({
               return (
                 <span
                   key={adj}
-                  className={`text-[9.5px] ${
+                  className={`text-[11px] ${
                     hit
                       ? `${getAdjectivePillClass(meta.tone)} px-1 rounded font-bold`
                       : meta.category === "煞耗空曜"
@@ -454,7 +454,7 @@ export function ZiWeiMobilePalaceCard({
         )}
       </div>
 
-      <div className="pt-2 mt-2 border-t border-[var(--border-subtle)] flex items-center justify-between text-[10px] gap-1">
+      <div className="pt-2 mt-2 border-t border-[var(--border-subtle)] flex items-center justify-between text-[11.5px] gap-1">
         <span className="font-mono text-[var(--text-muted)] truncate tabular-nums">
           {p.decadalRange[0]}–{p.decadalRange[1]}歲
           {p.changsheng12 ? ` · ${p.changsheng12}` : ""}

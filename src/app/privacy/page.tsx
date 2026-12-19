@@ -86,7 +86,7 @@ export default function PrivacyPolicyPage() {
                 <h3 className="font-serif-editorial text-sm font-bold text-[var(--text-main)]">
                   {row.category}
                 </h3>
-                <span className="text-[10.5px] px-2 py-0.5 rounded-md pill-jade font-semibold">
+                <span className="text-xs px-2 py-0.5 rounded-md pill-jade font-semibold">
                   {row.sharedOrSold}
                 </span>
               </div>

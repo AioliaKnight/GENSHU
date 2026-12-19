@@ -179,7 +179,7 @@ export function LuopanInsightTabs({
               {/* Dual Meter: Long-Term Space vs Immediate Qimen Hour */}
               <div className="flex items-center gap-2 shrink-0">
                 <div className="surface-card rounded-xl px-2.5 py-1.5 border border-[var(--border-subtle)] text-center min-w-[70px]">
-                  <div className="text-[10.5px] text-[var(--text-muted)] font-semibold">長期空間</div>
+                  <div className="text-xs text-[var(--text-muted)] font-semibold">長期空間</div>
                   <div
                     className={`font-mono font-bold text-sm ${
                       spatialScore >= 72 ? "tone-jade" : spatialScore <= 52 ? "tone-cinnabar" : "tone-gold"
@@ -189,7 +189,7 @@ export function LuopanInsightTabs({
                   </div>
                 </div>
                 <div className="surface-card rounded-xl px-2.5 py-1.5 border border-[var(--border-subtle)] text-center min-w-[70px]">
-                  <div className="text-[10.5px] text-[var(--text-muted)] font-semibold">此刻奇門</div>
+                  <div className="text-xs text-[var(--text-muted)] font-semibold">此刻奇門</div>
                   <div
                     className={`font-mono font-bold text-sm ${
                       qimenScore >= 72 ? "tone-jade" : qimenScore <= 52 ? "tone-cinnabar" : "tone-gold"
@@ -208,7 +208,7 @@ export function LuopanInsightTabs({
             {/* 3-Column Practical Action Strip: 宜做 / 先避開 / 簡易佈置 */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
               <div className="surface-card rounded-xl p-3 border border-[var(--border-subtle)] space-y-1">
-                <div className="text-[10.5px] font-bold tone-jade flex items-center gap-1">
+                <div className="text-xs font-bold tone-jade flex items-center gap-1">
                   <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
                   這方位適合做什麼
                 </div>
@@ -217,7 +217,7 @@ export function LuopanInsightTabs({
                 </p>
               </div>
               <div className="surface-card rounded-xl p-3 border border-[var(--border-subtle)] space-y-1">
-                <div className="text-[10.5px] font-bold tone-cinnabar flex items-center gap-1">
+                <div className="text-xs font-bold tone-cinnabar flex items-center gap-1">
                   <ShieldAlert className="w-3.5 h-3.5 shrink-0" />
                   留意與避坑提醒
                 </div>
@@ -226,7 +226,7 @@ export function LuopanInsightTabs({
                 </p>
               </div>
               <div className="surface-card rounded-xl p-3 border border-[var(--border-subtle)] space-y-1">
-                <div className="text-[10.5px] font-bold tone-gold flex items-center gap-1">
+                <div className="text-xs font-bold tone-gold flex items-center gap-1">
                   <Sparkles className="w-3.5 h-3.5 shrink-0" />
                   簡單開運／化煞佈置
                 </div>
@@ -260,7 +260,7 @@ export function LuopanInsightTabs({
               <p className="text-[11.5px] leading-relaxed text-[var(--text-main)]/90">
                 {activeStarCombo.plainAdvice}
               </p>
-              <p className="text-[10.5px] text-[var(--text-muted)] italic border-t border-[var(--border-subtle)]/60 pt-1.5">
+              <p className="text-xs text-[var(--text-muted)] italic border-t border-[var(--border-subtle)]/60 pt-1.5">
                 {activeStarCombo.classicalHint}
               </p>
             </div>
@@ -314,13 +314,13 @@ export function LuopanInsightTabs({
                 <span className="text-[var(--text-main)] font-medium">{activePalace.personalNote}</span>
               </span>
               <div className="flex items-center gap-1 flex-wrap shrink-0">
-                <span className="text-[10.5px] text-[var(--text-muted)]">本命吉方：</span>
+                <span className="text-xs text-[var(--text-muted)]">本命吉方：</span>
                 {fengShui.bestDirections.map((bd) => (
                   <button
                     key={bd.direction}
                     type="button"
                     onClick={() => onAimAtDirection(bd.direction as FengShuiAnnualPalace["direction"])}
-                    className={`px-2 py-0.5 rounded-md font-bold cursor-pointer transition-all text-[10.5px] ${
+                    className={`px-2 py-0.5 rounded-md font-bold cursor-pointer transition-all text-xs ${
                       facingMountain.dir === bd.direction ? "btn-imperial" : "pill-gold hover:opacity-90"
                     }`}
                   >
@@ -373,7 +373,7 @@ export function LuopanInsightTabs({
                       onClick={() =>
                         onAimAtDirection(room.recommendedDir, `羅盤已轉向【${room.roomName}】建議方：${room.recommendedDir}`)
                       }
-                      className={`px-2.5 py-0.5 rounded-md text-[10.5px] font-bold cursor-pointer transition-all whitespace-nowrap shrink-0 ${
+                      className={`px-2.5 py-0.5 rounded-md text-xs font-bold cursor-pointer transition-all whitespace-nowrap shrink-0 ${
                         isAimed ? "btn-imperial" : "pill-indigo hover:opacity-90"
                       }`}
                     >
@@ -383,7 +383,7 @@ export function LuopanInsightTabs({
 
                   <div className="text-xs font-bold tone-gold">{room.verdict}</div>
                   <p className="text-[11.5px] leading-relaxed text-[var(--text-main)]/90">{room.actionSteps}</p>
-                  <div className="text-[10.5px] text-[var(--text-muted)] pt-1.5 border-t border-[var(--border-subtle)]/70 flex items-center justify-between gap-2 flex-wrap">
+                  <div className="text-xs text-[var(--text-muted)] pt-1.5 border-t border-[var(--border-subtle)]/70 flex items-center justify-between gap-2 flex-wrap">
                     <span>材質：{room.materialPalette}</span>
                     <span className="tone-cinnabar font-semibold shrink-0">避：{room.avoidDir}</span>
                   </div>
@@ -432,8 +432,8 @@ export function LuopanInsightTabs({
                     <span>{slot.label}</span>
                     <span className="font-mono tone-jade">{slot.score}分</span>
                   </div>
-                  <div className="text-[10px] text-[var(--text-muted)] font-mono">{slot.range}</div>
-                  <div className="text-[10.5px] font-bold tone-gold mt-0.5">
+                  <div className="text-[11.5px] text-[var(--text-muted)] font-mono">{slot.range}</div>
+                  <div className="text-xs font-bold tone-gold mt-0.5">
                     {slot.bestDoor}·{slot.bestDirection}
                   </div>
                 </button>
@@ -447,7 +447,7 @@ export function LuopanInsightTabs({
               <strong className="tone-cinnabar">
                 {activeSlot.label} {activeSlot.range} · {activeSlot.hourGanZhi}時
               </strong>
-              <span className="pill-jade px-2 py-0.5 rounded-full text-[10.5px] font-bold">
+              <span className="pill-jade px-2 py-0.5 rounded-full text-xs font-bold">
                 {activeSlot.score}分 · {activeSlot.yellowBlackGod}
               </span>
             </div>
@@ -477,17 +477,17 @@ export function LuopanInsightTabs({
                       {slot.label}
                     </span>
                     <span
-                      className={`text-[10.5px] font-mono font-bold px-1.5 rounded ${
+                      className={`text-xs font-mono font-bold px-1.5 rounded ${
                         slot.score >= 82 ? "pill-jade" : slot.score >= 68 ? "pill-gold" : "text-[var(--text-muted)]"
                       }`}
                     >
                       {slot.score}分
                     </span>
                   </div>
-                  <div className="text-[10px] font-mono text-[var(--text-muted)]">{slot.range}</div>
-                  <div className="text-[10.5px] font-bold tone-cinnabar flex items-center justify-between">
+                  <div className="text-[11.5px] font-mono text-[var(--text-muted)]">{slot.range}</div>
+                  <div className="text-xs font-bold tone-cinnabar flex items-center justify-between">
                     <span>{slot.bestDoor}·{slot.bestDirection}</span>
-                    <span className={`text-[10.5px] font-normal ${slot.isYellowRoad ? "tone-jade" : "text-[var(--text-muted)]"}`}>
+                    <span className={`text-xs font-normal ${slot.isYellowRoad ? "tone-jade" : "text-[var(--text-muted)]"}`}>
                       {slot.yellowBlackGod}
                     </span>
                   </div>
@@ -531,7 +531,7 @@ export function LuopanInsightTabs({
                 {monthlyChart.solarMonthLabel.slice(0, 2)} 雙星交會
               </button>
             </div>
-            <span className="text-[10.5px] text-[var(--text-muted)]">點擊任一宮聯動羅盤磁針</span>
+            <span className="text-xs text-[var(--text-muted)]">點擊任一宮聯動羅盤磁針</span>
           </div>
 
           {gridMode === "qimen" ? (
@@ -559,7 +559,7 @@ export function LuopanInsightTabs({
                           : "surface-elevated border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
                       }`}
                     >
-                      <div className="flex items-center justify-between text-[10px]">
+                      <div className="flex items-center justify-between text-[11.5px]">
                         <span className="font-bold tone-indigo">{qp.deity}</span>
                         <span className="text-[var(--text-muted)]">
                           {qp.direction}
@@ -571,19 +571,19 @@ export function LuopanInsightTabs({
                         <span className="font-serif-editorial font-bold text-xs sm:text-sm tone-cinnabar">
                           {qp.door}
                         </span>
-                        <span className="font-mono text-[10px] font-bold">
+                        <span className="font-mono text-[11.5px] font-bold">
                           {qp.heavenStem}/{qp.earthStem}
                         </span>
                       </div>
                       <div className="flex items-center justify-between gap-1">
-                        <span className="text-[10px] text-[var(--text-muted)] truncate">{qp.star}</span>
-                        <span className={`text-[10.5px] px-1.5 rounded-full font-bold shrink-0 ${badgeClass}`}>
+                        <span className="text-[11.5px] text-[var(--text-muted)] truncate">{qp.star}</span>
+                        <span className={`text-xs px-1.5 rounded-full font-bold shrink-0 ${badgeClass}`}>
                           {qp.isZhiShi ? "值使" : qp.rating.slice(0, 2)}
                         </span>
                       </div>
                       {pat81 && (
                         <div
-                          className={`text-[10.5px] font-bold truncate pt-0.5 border-t border-[var(--border-subtle)]/60 ${
+                          className={`text-xs font-bold truncate pt-0.5 border-t border-[var(--border-subtle)]/60 ${
                             pat81.tier === "大吉格"
                               ? "tone-jade"
                               : pat81.tier === "中吉格"
@@ -617,7 +617,7 @@ export function LuopanInsightTabs({
                         《奇門遁甲統宗》81 剋應格 · {activeQp.direction}宮（天盤{activeQp.heavenStem}＋地盤{activeQp.earthStem}）
                       </span>
                       <span
-                        className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${
+                        className={`text-[11.5px] px-2 py-0.5 rounded-full font-bold ${
                           activePat.tier === "大吉格"
                             ? "pill-jade"
                             : activePat.tier === "中吉格"
@@ -666,12 +666,12 @@ export function LuopanInsightTabs({
                   >
                     <div className="flex items-center justify-between text-xs">
                       <span className="font-serif-editorial font-bold">{p.direction}</span>
-                      <span className={`text-[10.5px] px-1.5 rounded-full font-bold ${naturePill}`}>
+                      <span className={`text-xs px-1.5 rounded-full font-bold ${naturePill}`}>
                         {p.starNumber}星
                       </span>
                     </div>
                     <div className="text-xs font-bold tone-gold truncate">{p.starName.slice(0, 4)}</div>
-                    <div className="text-[10px] text-[var(--text-muted)] truncate">
+                    <div className="text-[11.5px] text-[var(--text-muted)] truncate">
                       {p.personalMatch.split("（")[0]}
                     </div>
                   </button>
@@ -707,12 +707,12 @@ export function LuopanInsightTabs({
                   >
                     <div className="flex items-center justify-between text-xs">
                       <span className="font-serif-editorial font-bold">{p.direction}</span>
-                      <span className={`text-[10.5px] px-1.5 rounded-full font-bold ${comboPill}`}>
+                      <span className={`text-xs px-1.5 rounded-full font-bold ${comboPill}`}>
                         {p.starNumber}×{mp.starNum}
                       </span>
                     </div>
                     <div className="text-[11px] font-bold tone-gold truncate">{combo.title.split("・")[0]}</div>
-                    <div className="text-[10px] text-[var(--text-muted)] truncate">
+                    <div className="text-[11.5px] text-[var(--text-muted)] truncate">
                       月飛 {mp.shortName} · {combo.tier.slice(0, 2)}
                     </div>
                   </button>
