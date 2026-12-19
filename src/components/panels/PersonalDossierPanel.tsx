@@ -28,6 +28,7 @@ import {
   Users,
 } from "lucide-react";
 import type { TabKey } from "@/components/layout/MobileBottomNav";
+import { composeTopicConsensusBadge } from "@/lib/data/overviewAndDossierNarrativeDB";
 
 const TOPIC_ICONS: Record<PersonalTopicReading["key"], React.ComponentType<{ className?: string }>> = {
   personality: UserCheck,
@@ -213,8 +214,32 @@ export function PersonalDossierPanel({
   const [modalDecadeIdx, setModalDecadeIdx] = useState<number | null>(null);
   const [rhythmTab, setRhythmTab] = useState<"playbook" | "months" | "decades">("playbook");
 
-  const activeTopic = prof.topics.find((t) => t.key === activeTopicKey) || prof.topics[0];
+  const activeTopicIdx = Math.max(0, prof.topics.findIndex((t) => t.key === activeTopicKey));
+  const activeTopic = prof.topics[activeTopicIdx] || prof.topics[0];
   const isProTopic = activeTopic.key === "wealth" || activeTopic.key === "love";
+
+  const TOPIC_SHORT_LABELS: Record<PersonalTopicReading["key"], string> = {
+    personality: "性格操作手冊",
+    career: "事業與談薪",
+    wealth: "財富與風控",
+    love: "伴侶與關係",
+    health: "健康與精力",
+    social: "貴人與人際",
+  };
+  const radarScoreMap = new Map(data.masterSynthesis.radarAxes.map((ax) => [ax.key, ax.score]));
+  const topicCrossScore = (key: PersonalTopicReading["key"]): number | undefined => {
+    if (key === "personality") return radarScoreMap.get("foundation");
+    if (key === "career") return radarScoreMap.get("career");
+    if (key === "wealth") return radarScoreMap.get("wealth");
+    if (key === "love" || key === "social") return radarScoreMap.get("relationship");
+    if (key === "health") return radarScoreMap.get("resilience");
+    return undefined;
+  };
+  const sortedByScore = [...prof.topics].sort((a, b) => b.score - a.score);
+  const highestTopicKey = sortedByScore[0]?.key;
+  const lowestTopicKey = sortedByScore[sortedByScore.length - 1]?.key;
+  const prevTopicItem = activeTopicIdx > 0 ? prof.topics[activeTopicIdx - 1] : null;
+  const nextTopicItem = activeTopicIdx < prof.topics.length - 1 ? prof.topics[activeTopicIdx + 1] : null;
   const modalMonth: MonthlyFortuneItem | null =
     modalMonthIdx !== null ? prof.monthlyForecast[modalMonthIdx] || null : null;
   const modalDecade =
@@ -277,18 +302,16 @@ export function PersonalDossierPanel({
             const Icon = TOPIC_ICONS[topic.key] || UserCheck;
             const active = topic.key === activeTopicKey;
             const lockedHint = (topic.key === "wealth" || topic.key === "love") && tier === "free";
-            const shortTitle =
-              topic.key === "personality"
-                ? "性格操作手冊"
-                : topic.key === "career"
-                ? "事業與談薪"
-                : topic.key === "wealth"
-                ? "財富與風控"
-                : topic.key === "love"
-                ? "伴侶與關係"
-                : topic.key === "health"
-                ? "健康與精力"
-                : "貴人與人際";
+            const shortTitle = TOPIC_SHORT_LABELS[topic.key] || topic.title;
+            const isPeak = topic.key === highestTopicKey && prof.topics.length > 1;
+            const isWeak = topic.key === lowestTopicKey && prof.topics.length > 1 && highestTopicKey !== lowestTopicKey;
+            const barColor = active
+              ? "bg-white/80"
+              : topic.score >= 76
+              ? "bg-[var(--accent-jade)]"
+              : topic.score >= 64
+              ? "bg-[var(--accent-gold)]"
+              : "bg-[var(--accent-cinnabar)]";
             return (
               <button
                 key={topic.key}
@@ -296,14 +319,34 @@ export function PersonalDossierPanel({
                 role="tab"
                 aria-selected={active}
                 onClick={() => setActiveTopicKey(topic.key)}
-                className={`w-full min-h-[76px] rounded-xl p-2.5 sm:p-3 text-left transition-all cursor-pointer touch-manipulation border flex flex-col justify-between ${
+                className={`w-full min-h-[84px] rounded-xl p-2.5 sm:p-3 text-left transition-all cursor-pointer touch-manipulation border flex flex-col justify-between ${
                   active
                     ? "btn-imperial border-transparent"
                     : "surface-card border-[var(--border-subtle)] hover:border-[var(--accent-brand)]/45 btn-tactile"
                 }`}
               >
                 <div className="flex items-center justify-between gap-1.5 w-full">
-                  <Icon className={`w-4 h-4 shrink-0 ${active ? "text-[var(--btn-primary-text)]" : "tone-brand"}`} />
+                  <div className="flex items-center gap-1.5 min-w-0">
+                    <Icon className={`w-4 h-4 shrink-0 ${active ? "text-[var(--btn-primary-text)]" : "tone-brand"}`} />
+                    {isPeak && (
+                      <span
+                        className={`text-[9.5px] font-bold px-1.5 py-0.2 rounded ${
+                          active ? "bg-white/20 text-[var(--btn-primary-text)]" : "pill-jade"
+                        }`}
+                      >
+                        王牌
+                      </span>
+                    )}
+                    {isWeak && (
+                      <span
+                        className={`text-[9.5px] font-bold px-1.5 py-0.2 rounded ${
+                          active ? "bg-white/20 text-[var(--btn-primary-text)]" : "pill-cinnabar"
+                        }`}
+                      >
+                        修補
+                      </span>
+                    )}
+                  </div>
                   <span
                     className={`tag-metric px-2 py-0.5 text-[10.5px] font-mono tabular-nums shrink-0 ${
                       active ? "bg-black/22 text-[var(--btn-primary-text)] border border-white/15" : "tag-neutral"
@@ -312,12 +355,20 @@ export function PersonalDossierPanel({
                     {lockedHint ? "Pro" : `${topic.score}分`}
                   </span>
                 </div>
-                <div className="mt-2 min-w-0">
-                  <div className="font-serif-editorial font-bold text-[13px] leading-snug truncate">
-                    {shortTitle}
+                <div className="mt-2 min-w-0 space-y-1.5">
+                  <div>
+                    <div className="font-serif-editorial font-bold text-[13px] leading-snug truncate">
+                      {shortTitle}
+                    </div>
+                    <div className={`text-[10.5px] truncate mt-0.5 ${active ? "opacity-85" : "text-[var(--text-muted)]"}`}>
+                      {topic.subtitle.split("×")[0].split("・")[0]}
+                    </div>
                   </div>
-                  <div className={`text-[10.5px] truncate mt-0.5 ${active ? "opacity-85" : "text-[var(--text-muted)]"}`}>
-                    {topic.subtitle.split("×")[0].split("・")[0]}
+                  <div className={`h-1 w-full rounded-full overflow-hidden ${active ? "bg-black/20" : "bg-[var(--border-subtle)]/70"}`}>
+                    <div
+                      className={`h-full rounded-full transition-all ${barColor}`}
+                      style={{ width: `${Math.max(12, Math.min(100, topic.score))}%` }}
+                    />
                   </div>
                 </div>
               </button>
@@ -339,10 +390,28 @@ export function PersonalDossierPanel({
             ]}
             onUpgradeClick={onUpgradeClick}
           >
-            <TopicReadingCard topic={activeTopic} showNarrative={showNarrative} showProSignals={showProSignals} />
+            <TopicReadingCard
+              topic={activeTopic}
+              showNarrative={showNarrative}
+              showProSignals={showProSignals}
+              crossAxisScore={topicCrossScore(activeTopic.key)}
+              prevTopic={prevTopicItem ? { key: prevTopicItem.key, label: TOPIC_SHORT_LABELS[prevTopicItem.key] } : null}
+              nextTopic={nextTopicItem ? { key: nextTopicItem.key, label: TOPIC_SHORT_LABELS[nextTopicItem.key] } : null}
+              onSelectTopic={setActiveTopicKey}
+              onNavigate={onNavigate}
+            />
           </PaywallGate>
         ) : (
-          <TopicReadingCard topic={activeTopic} showNarrative={showNarrative} showProSignals={showProSignals} />
+          <TopicReadingCard
+            topic={activeTopic}
+            showNarrative={showNarrative}
+            showProSignals={showProSignals}
+            crossAxisScore={topicCrossScore(activeTopic.key)}
+            prevTopic={prevTopicItem ? { key: prevTopicItem.key, label: TOPIC_SHORT_LABELS[prevTopicItem.key] } : null}
+            nextTopic={nextTopicItem ? { key: nextTopicItem.key, label: TOPIC_SHORT_LABELS[nextTopicItem.key] } : null}
+            onSelectTopic={setActiveTopicKey}
+            onNavigate={onNavigate}
+          />
         )}
       </section>
 
@@ -847,12 +916,31 @@ function TopicReadingCard({
   topic,
   showNarrative = true,
   showProSignals = true,
+  crossAxisScore,
+  prevTopic,
+  nextTopic,
+  onSelectTopic,
+  onNavigate,
 }: {
   topic: PersonalTopicReading;
   showNarrative?: boolean;
   showProSignals?: boolean;
+  crossAxisScore?: number;
+  prevTopic?: { key: PersonalTopicReading["key"]; label: string } | null;
+  nextTopic?: { key: PersonalTopicReading["key"]; label: string } | null;
+  onSelectTopic?: (key: PersonalTopicReading["key"]) => void;
+  onNavigate?: (tab: TabKey) => void;
 }) {
   const [subTab, setSubTab] = useState<"core" | "stages" | "actions">("core");
+  const consensusBadge = composeTopicConsensusBadge(topic.key, crossAxisScore, topic.score);
+  const scoreToneClass =
+    topic.score >= 76 ? "pill-jade" : topic.score >= 64 ? "pill-gold" : "pill-cinnabar";
+  const scoreBarClass =
+    topic.score >= 76
+      ? "bg-[var(--accent-jade)]"
+      : topic.score >= 64
+      ? "bg-[var(--accent-gold)]"
+      : "bg-[var(--accent-cinnabar)]";
 
   return (
     <article className="surface-card rounded-xl p-5 sm:p-6 space-y-4">
@@ -861,12 +949,25 @@ function TopicReadingCard({
           <div className="flex items-center gap-2.5 flex-wrap">
             <h3 className="font-serif-editorial text-lg sm:text-xl font-bold tracking-[0.04em]">{topic.title}</h3>
             <span className="tag-verdict pill-cinnabar">{topic.archetypeBadge}</span>
+            {consensusBadge && (
+              <span className="px-2 py-0.5 rounded-full text-[10.5px] font-semibold surface-elevated border border-[var(--border-subtle)] text-[var(--text-secondary)]">
+                {consensusBadge}
+              </span>
+            )}
           </div>
           <p className="text-xs text-[var(--text-muted)] tracking-wide">{topic.subtitle}</p>
         </div>
-        <span className="tag-metric pill-gold text-[13px] px-3 py-1 font-mono">
-          維度指數 {topic.score}/100
-        </span>
+        <div className="flex flex-col items-end gap-1.5 shrink-0">
+          <span className={`tag-metric ${scoreToneClass} text-[13px] px-3 py-1 font-mono`}>
+            維度指數 {topic.score}/100
+          </span>
+          <div className="w-28 h-1.5 rounded-full bg-[var(--border-subtle)]/70 overflow-hidden">
+            <div
+              className={`h-full rounded-full ${scoreBarClass}`}
+              style={{ width: `${Math.max(12, Math.min(100, topic.score))}%` }}
+            />
+          </div>
+        </div>
       </div>
 
       {/* Classical & Astronomical Basis Citations */}
@@ -1120,6 +1221,43 @@ function TopicReadingCard({
               </span>
             ))}
           </div>
+        </div>
+      )}
+
+      {/* Bottom Quick-Navigation Bar across the 6 Topics & Master Overview */}
+      {(prevTopic || nextTopic || onNavigate) && (
+        <div className="pt-3.5 border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div className="flex items-center gap-2">
+            {prevTopic && onSelectTopic && (
+              <button
+                type="button"
+                onClick={() => onSelectTopic(prevTopic.key)}
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)]/45 font-semibold text-[var(--text-main)] cursor-pointer transition-colors"
+              >
+                <ChevronLeft className="w-3.5 h-3.5" />
+                上一專論：{prevTopic.label}
+              </button>
+            )}
+            {onNavigate && (
+              <button
+                type="button"
+                onClick={() => onNavigate("overview")}
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer transition-colors"
+              >
+                返回全盤總論
+              </button>
+            )}
+          </div>
+          {nextTopic && onSelectTopic && (
+            <button
+              type="button"
+              onClick={() => onSelectTopic(nextTopic.key)}
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)]/45 font-semibold tone-brand cursor-pointer transition-colors"
+            >
+              下一專論：{nextTopic.label}
+              <ChevronRight className="w-3.5 h-3.5" />
+            </button>
+          )}
         </div>
       )}
     </article>

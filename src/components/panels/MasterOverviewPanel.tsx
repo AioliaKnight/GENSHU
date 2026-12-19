@@ -611,6 +611,32 @@ export function MasterOverviewPanel({
                   </p>
                 )}
               </div>
+              {onNavigate && (
+                <div className="pt-2 mt-1.5 border-t border-[var(--border-subtle)]/60 flex items-center justify-between gap-2">
+                  <span className="text-[10.5px] text-[var(--text-muted)] truncate">
+                    對應專論：
+                    {activeAxis.key === "foundation"
+                      ? "性格操作手冊"
+                      : activeAxis.key === "career"
+                      ? "事業與談薪"
+                      : activeAxis.key === "wealth"
+                      ? "財富與風控"
+                      : activeAxis.key === "relationship"
+                      ? "伴侶與人際"
+                      : activeAxis.key === "resilience"
+                      ? "健康與精力"
+                      : "年度流月節奏"}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate("personal")}
+                    className="inline-flex items-center gap-1 text-[11px] font-bold tone-brand hover:underline cursor-pointer shrink-0"
+                  >
+                    進入專論深讀
+                    <ArrowRight className="w-3 h-3" />
+                  </button>
+                </div>
+              )}
             </div>
           </div>
         </div>

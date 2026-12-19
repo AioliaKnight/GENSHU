@@ -26,6 +26,11 @@ import { analyzeZiWeiFlyingStarMaster } from "./ziweiFlyingStarMasterEngine";
 import { computeDayMasterDampingProfile } from "./baziMultiYearEventEngine";
 import { buildRealLifeCalibrationReport } from "./baziRealLifeCalibrationEngine";
 import { composeTemporalLayerSynthesis } from "../data/temporalLayerNarrativeDB";
+import {
+  composeHonestVerdict,
+  composeOverviewCouplet,
+  composeOverviewPhaseSummary,
+} from "../data/overviewAndDossierNarrativeDB";
 import type {
   BaziResult,
   BirthRuneProfile,
@@ -550,27 +555,40 @@ export function buildMasterSynthesis(params: {
     cautionMonths,
   };
 
-  const currentPhaseSummary =
-    `${targetYear} 年（${annualGZ}・${ganTgProfile.yearTag}）定性為【${currentPhaseTag}】：${
-      currentPhaseTag === "順風擴張期"
-        ? `八字流年【${annualGanTenGod}】補益順勢（${annualScore}分）且紫微流年【${ziwei.targetYearInfo.yearlyPalace}】壓力可控（${pressureScore}/100），${ganTgProfile.favorablePlay}`
-        : currentPhaseTag === "結構突破期"
-        ? `機會與張力同步拉滿——八字流年動能達 ${annualScore} 分，但紫微流年壓力 ${pressureScore}/100${taiSuiTypes.length ? `且逢${taiSuiTypes[0]}` : ""}。贏家做法是收束戰線、只打「${ganTgProfile.careerFocus}」這場最核心硬仗。`
-        : currentPhaseTag === "穩健築底期"
-        ? `今年天時節奏偏向中速換檔（流年 ${annualScore}分・壓力 ${pressureScore}/100），${ganTgProfile.neutralPlay}`
-        : `八字流年逢【${annualGanTenGod}】考驗（${annualScore}分）疊加紫微流年壓力 ${pressureScore}/100，${ganTgProfile.cautionPlay}`
-    }`;
+  const currentPhaseSummary = composeOverviewPhaseSummary({
+    seed: synthSeed,
+    targetYear,
+    annualGZ,
+    yearTag: ganTgProfile.yearTag,
+    phaseTag: currentPhaseTag,
+    annualGanTenGod,
+    annualScore,
+    yearlyPalace: ziwei.targetYearInfo.yearlyPalace,
+    pressureScore,
+    taiSuiFirst: taiSuiTypes[0],
+    careerFocus: ganTgProfile.careerFocus,
+    favorablePlay: ganTgProfile.favorablePlay,
+    neutralPlay: ganTgProfile.neutralPlay,
+    cautionPlay: ganTgProfile.cautionPlay,
+    collisionLevel: annualCollision.severityLevel,
+  });
 
   // Classical Poetic Couplet (7-char x 2, dynamically rooted in actual pillars, stars & targetYear TenGod)
   const topMainStar = mingPalace.majorStars[0]?.name || "紫微";
   const topMainStarClassic = ZIWEI_STARS_DB[topMainStar];
   const xiMain = dm.xiYong[0] || "木";
   const hdShortAuth = humanDesign.authority.split("（")[0].slice(0, 2);
-  const coupletLine1 = `${dmMeta.image}成${dm.patternName.slice(0, 2)}，${topMainStar}入命曜中宮`;
-  const coupletLine2 =
-    currentPhaseTag === "順風擴張期" || currentPhaseTag === "結構突破期"
-      ? `${annualGZ}${annualGanTenGod}乘風起，守住${hdShortAuth}補${xiMain}通`
-      : `${annualGZ}藏鋒修內功，以${xiMain}為藥靜待龍`;
+  const [coupletLine1, coupletLine2] = composeOverviewCouplet({
+    seed: synthSeed,
+    dmImage: dmMeta.image,
+    patternShort: dm.patternName.slice(0, 2),
+    topMainStar,
+    annualGZ,
+    annualGanTenGod,
+    hdShortAuth,
+    xiMain,
+    phaseTag: currentPhaseTag,
+  });
 
   // --- 2. Four Master Editorial Commentary Chapters (Rich, Balanced, Candid Pros & Cons + Clear Conclusions!) ---
   const dmEd = getDayMasterEditorial(dm.gan);
@@ -586,25 +604,32 @@ export function buildMasterSynthesis(params: {
   const weakestCrossDim = [...crossDimensions].sort((a, b) => (a.weightedScore ?? 65) - (b.weightedScore ?? 65))[0];
   const strongestCrossDim = [...crossDimensions].sort((a, b) => (b.weightedScore ?? 65) - (a.weightedScore ?? 65))[0];
 
-  const honestVerdict = {
-    stanceLabel:
-      overallScore >= 80 && !highPressure
-        ? "中立直斷：高配順風局（但忌膨脹）"
-        : highPressure || isJiYear
-        ? "中立直斷：機會與摩擦並存（須控風險）"
-        : "中立直斷：潛力紮實、勝負全看紀律",
-    brightSide: `真正能幫你拉開差距的明牌有兩張：一是【${dm.gan}${dm.element}・${dmEd.archetype}】搭【${dm.patternName}】與紫微【${ziwei.patternBadges[0]}】——${patEd.upside} 二是 ${targetYear} 年在【${peakMonths.slice(0, 2).map((m) => `${m.monthName}${m.ganZhi}`).join("、") || "喜用旺月"}】能量高度集中，搭配人類圖【${humanDesign.type}】策略，能打出高溢價代表作。`,
-    hardTruth: `但把醜話說在前面：${dmEd.shadow} 加上格局本身暗傷——${patEd.downside} 今年（${targetYear}）還要直面忌神【${dm.jiShen.join("、")}】與紫微壓力 ${pressureScore}/100${taiSuiTypes.length ? `（並逢${taiSuiTypes[0]}）` : ""}${divergentCount > 0 ? `、以及跨體系 ${divergentCount} 項矛盾拉扯` : ""}；若順風時貪快擴張或在守成月硬扛，前功很容易吐回一半。${dampingProfile.isDamped ? ` 另經主從阻尼校準（${dampingProfile.calibratedTemperamentTag}）：${dampingProfile.pressureFlags.slice(0, 2).join("、")}，切忌因局部強勢星象而盲目放大風險或強行創業。` : ""}`,
-    decisiveConclusion: `最終總斷：${patEd.verdict.replace(/^直斷：/, "")} ${targetYear} 年定性為【${currentPhaseTag}】——${
-      currentPhaseTag === "順風擴張期"
-        ? "該攻就攻、主戰場別手軟，但每次獲利立刻抽三成落袋鎖利。"
-        : currentPhaseTag === "結構突破期"
-        ? "能破局但代價不小，只押注最核心一條賽道，把所有邊緣雜務與情緒內耗砍乾淨。"
-        : currentPhaseTag === "穩健築底期"
-        ? "別和市場比快，今年拼的是現金流厚度、作品品質與專業護城河，明年起自然收割。"
-        : "今年首要目標是『不犯致命大錯』：守住本金、睡眠與核心團隊，熬過壓力窗就是你的反彈主場。"
-    }`,
-  };
+  const dampingClause = dampingProfile.isDamped
+    ? ` 另經主從阻尼校準（${dampingProfile.calibratedTemperamentTag}）：${dampingProfile.pressureFlags.slice(0, 2).join("、")}，切忌因局部強勢星象而盲目放大風險或強行創業。`
+    : "";
+  const honestVerdict = composeHonestVerdict({
+    seed: synthSeed,
+    targetYear,
+    overallScore,
+    highPressure,
+    isJiYear,
+    dmLabel: `${dm.gan}${dm.element}`,
+    dmArchetype: dmEd.archetype,
+    patternName: dm.patternName,
+    ziweiBadge: ziwei.patternBadges[0],
+    patUpside: patEd.upside,
+    patDownside: patEd.downside,
+    patVerdictClean: patEd.verdict.replace(/^直斷：/, ""),
+    dmShadow: dmEd.shadow,
+    peakMonthsStr: peakMonths.slice(0, 2).map((m) => `${m.monthName}${m.ganZhi}`).join("、") || "喜用旺月",
+    hdType: humanDesign.type,
+    jiShenStr: dm.jiShen.join("、"),
+    pressureScore,
+    taiSuiFirst: taiSuiTypes[0],
+    divergentCount,
+    dampingClause,
+    phaseTag: currentPhaseTag,
+  });
 
   const chapters: MasterCommentaryChapter[] = [
     {

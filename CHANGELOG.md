@@ -1,5 +1,16 @@
 # Changelog
 
+## [v12.55] — 總論 × 人生專論演算法統一校準、敘事多樣性與 UI/UX 導流升級 (`12.1.45`)
+
+- **總論與專論跨系統分數校準整合 (`overviewAndDossierNarrativeDB.ts`, `personalProfileEngine.ts`, `multiSystemEngine.ts`)**：
+  - 新增 `calibrateTopicWithCrossScore` 變異保留校準器（`rawTopicScore × 0.72 + crossAxisScore × 0.28`，圍繞基準點 `61` 保留 `1.08×` 辨識度並對主從阻尼年份加計 `-4` 校準），讓人生六大專論分數與總論十脈加權驗證同步，同時維持跨盤 `>= 24` 分誠實離散度。
+  - 專論事業與財富結論同步整合 `analyzeZiWeiFlyingStarMaster` 飛星宮位疊加提示與年度阻尼狀態，消除總論喊守、專論喊衝的敘事落差。
+- **總論與專論敘事多樣性大幅擴充 (`overallSynthesisEngine.ts`, `overviewAndDossierNarrativeDB.ts`)**：
+  - 以命盤指紋 FNV-1a 決定性雜湊全面擴充總論七言對聯（`4×4` 組合）、階段摘要（每階段 3 組獨立編輯骨架）、誠實直斷三段式（`brightSide` / `hardTruth` / `decisiveConclusion` 各 3 組變體），以及專論 MBTI 類型映射與事業結論多變體語庫，並內建 `sanitizeOdZh` 徹底消除重複標點（`。。`）。
+- **總論 × 專論雙向導流與視覺階層升級 (`MasterOverviewPanel.tsx`, `PersonalDossierPanel.tsx`)**：
+  - 總論六維雷達軸詳情卡新增「對應專論一鍵深讀」導流按鈕，直接銜接對應人生專論主題。
+  - 專論六大主題選單卡新增色碼分數進度條與「王牌／修補」強弱域標籤；主題閱讀卡標頭整合「十脈共振同步／單域潛力偏強／單域風控校準」校準徽章與視覺分數條，底部新增「上一專論／返回全盤總論／下一專論」連續閱讀導覽列。
+
 ## [v12.54] - 2026-12-19
 
 ### 人類圖 UI/UX 深化升級 × 中心・通道・閘門互動視覺化重構

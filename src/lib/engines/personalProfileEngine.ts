@@ -13,8 +13,16 @@ import { findZiWeiPalace, formatZiWeiPalaceName } from "../data/ziweiSynthesisDB
 import { buildZiWeiSixDomainsV2 } from "../data/ziweiSixDomainsDB";
 import { getPalacePureStrengthWatchout, getPureStarInPalaceReading } from "../data/ziweiTwelvePalacesDB";
 import { describeMarsStressPattern } from "../data/astroLotsAndHousesDB";
+import { analyzeZiWeiFlyingStarMaster } from "./ziweiFlyingStarMasterEngine";
+import {
+  calibrateTopicWithCrossScore,
+  composeCareerVerdict,
+  composeMbtiStyleMapping,
+  sanitizeOdZh,
+} from "../data/overviewAndDossierNarrativeDB";
 import type {
   BaziResult,
+  CrossVerificationItem,
   ElementName,
   GoldenDecadeItem,
   HumanDesignResult,
@@ -158,8 +166,29 @@ export function buildPersonalDeepProfile(params: {
   natalChart: NatalChartResult;
   humanDesign: HumanDesignResult;
   nameology: NameologyResult;
+  crossDimensions?: CrossVerificationItem[];
+  isDampedCareer?: boolean;
 }): PersonalDeepProfile {
-  const { userName, targetYear, bazi, ziwei, natalChart, humanDesign, nameology } = params;
+  const {
+    userName,
+    targetYear,
+    bazi,
+    ziwei,
+    natalChart,
+    humanDesign,
+    nameology,
+    crossDimensions = [],
+    isDampedCareer = false,
+  } = params;
+
+  const crossScoreByDim = (dim: CrossVerificationItem["dimension"]): number | undefined =>
+    crossDimensions.find((d) => d.dimension === dim)?.weightedScore;
+  const zwFlying = analyzeZiWeiFlyingStarMaster(ziwei);
+  const flyingOverlayNote = (palaceName: string): string | undefined => {
+    const ov = zwFlying.layeredOverlays.find((o) => o.palaceName === palaceName);
+    if (!ov) return undefined;
+    return `${palaceName}見${ov.severity}`;
+  };
 
   const dm = bazi.dayMaster;
   const dayPillar = bazi.pillars[2];
@@ -294,14 +323,12 @@ export function buildPersonalDeepProfile(params: {
   const watchTcm = ELEMENT_TCM_WELLNESS[watchEl];
   const weakTcm = ELEMENT_TCM_WELLNESS[weakestEl];
 
-  const mbtiStyleMapping =
-    dominantAstroEl === "火"
-      ? "開創直覺行動型（偏 ENTJ / ENFP 節奏）"
-      : dominantAstroEl === "土"
-      ? "務實結構築底型（偏 ISTJ / ESTJ 節奏）"
-      : dominantAstroEl === "風"
-      ? "策略思辨連結型（偏 ENTP / INTJ 節奏）"
-      : "深度洞察共鳴型（偏 INFJ / INFP 節奏）";
+  const mbtiStyleMapping = composeMbtiStyleMapping({
+    seed: `${userName}|${dayPillar.ganZhi}|${humanDesign.type}|${dominantAstroEl}`,
+    dominantAstroEl,
+    hdType: humanDesign.type,
+    dmStrong: dm.strengthScore >= 50,
+  });
 
   const coreKeywords = [
     `${dayPillar.ganZhi}日柱・${jiazi?.archetype.split("・")[0] || dm.patternName}`,
@@ -372,17 +399,22 @@ export function buildPersonalDeepProfile(params: {
       key: "personality",
       title: "性格底色與內在情緒指南",
       subtitle: "外在給人的感覺 × 內在情緒開關 × 優勢與盲點提醒",
-      score: clampScore(
-        58 +
-          (dm.strengthScore >= 38 && dm.strengthScore <= 66 ? 7 : -6) +
-          (mingHasLuKe ? 7 : 0) -
-          (mingHasJi ? 11 : 0) -
-          (mingPalace.isEmptyPalace ? 5 : 0) +
-          Math.max(-11, Math.min(11, Math.round(aspectNet * 2.5))) +
-          (humanDesign.channels.length >= 3 ? 6 : humanDesign.channels.length === 0 ? -7 : 1),
-        32,
-        92
-      ),
+      score: calibrateTopicWithCrossScore({
+        rawTopicScore: clampScore(
+          58 +
+            (dm.strengthScore >= 38 && dm.strengthScore <= 66 ? 7 : -6) +
+            (mingHasLuKe ? 7 : 0) -
+            (mingHasJi ? 11 : 0) -
+            (mingPalace.isEmptyPalace ? 5 : 0) +
+            Math.max(-11, Math.min(11, Math.round(aspectNet * 2.5))) +
+            (humanDesign.channels.length >= 3 ? 6 : humanDesign.channels.length === 0 ? -7 : 1),
+          32,
+          92
+        ),
+        crossAxisScore: crossScoreByDim("天賦決策"),
+        min: 32,
+        max: 92,
+      }),
       archetypeBadge: `${dmEd.archetype} · ${humanDesign.type}`,
       summary: `${dmVern.buildPersonalitySummary(userName, natalChart.ascendantSign, mingMainStar, dmEd.archetype)} ${dmVern.everydayPortrait}`,
       pros: `${dmEd.gift} ${zwMingSW.strength} 搭配人類圖 ${humanDesign.channels.length} 條貫通通道，獨立成事與抗壓底盤相當鮮明。`,
@@ -414,23 +446,35 @@ export function buildPersonalDeepProfile(params: {
       key: "career",
       title: "職涯方向・談薪升遷與發展節奏",
       subtitle: "最適合你的工作模式 × 順風月份 × 避開職場內耗",
-      score: clampScore(
-        56 +
-          (bazi.patternAudit?.grade === "清純成格" ? 11 : bazi.patternAudit?.grade === "成格帶救" ? 3 : -9) +
-          (currentDaYun?.favorability === "喜用" ? 9 : currentDaYun?.favorability === "忌神" ? -9 : 0) +
-          (careerHasLuQuan ? 9 : 0) -
-          (careerHasJi ? 13 : 0) -
-          (careerPalace.isEmptyPalace ? 5 : 0) +
-          (dm.strengthScore >= 46 ? 4 : dm.strengthScore < 30 ? -6 : 0) +
-          Math.round((avgTopMonthScore - 68) * 0.25),
-        30,
-        92
-      ),
+      score: calibrateTopicWithCrossScore({
+        rawTopicScore: clampScore(
+          56 +
+            (bazi.patternAudit?.grade === "清純成格" ? 11 : bazi.patternAudit?.grade === "成格帶救" ? 3 : -9) +
+            (currentDaYun?.favorability === "喜用" ? 9 : currentDaYun?.favorability === "忌神" ? -9 : 0) +
+            (careerHasLuQuan ? 9 : 0) -
+            (careerHasJi ? 13 : 0) -
+            (careerPalace.isEmptyPalace ? 5 : 0) +
+            (dm.strengthScore >= 46 ? 4 : dm.strengthScore < 30 ? -6 : 0) +
+            Math.round((avgTopMonthScore - 68) * 0.25),
+          30,
+          92
+        ),
+        crossAxisScore: crossScoreByDim("事業官祿"),
+        isDampedCareer,
+        min: 30,
+        max: 92,
+      }),
       archetypeBadge: `${dm.patternName} × 天頂${natalChart.midheavenSign}`,
       summary: dmVern.buildCareerSummary(dm.patternName, natalChart.midheavenSign),
       pros: `${patEd.upside} 搭配喜用【${primaryXi}／${secondaryXi}】賽道與木星第 ${jupiter?.house || 10} 宮，極易靠「可公開驗證的代表作」拉出高於市場均價的報價。`,
       cons: `${patEd.downside} 加上【${dm.gan}${dm.element}】職場暗傷：${dmEd.careerTruth}`,
-      verdict: `${patEd.verdict} 今年把談薪、跳槽或新品發表鎖死在【${topMonths.map((m) => m.monthLabel).join("、")}】，其餘月份專心攢戰績。`,
+      verdict: composeCareerVerdict({
+        seed: `${profileSeedKey}|career`,
+        patVerdict: patEd.verdict,
+        topMonthsStr: topMonths.map((m) => m.monthLabel).join("、"),
+        isDamped: isDampedCareer,
+        careerOverlayNote: flyingOverlayNote("官祿宮"),
+      }),
       deepParagraphs: [
         `八字格局定為【${dm.patternName}】，勝率最高的職業定位在「${PATTERN_CAREER_TRACK[dm.patternName] || "複合專業壁壘與策略顧問"}」。順勢紅利最大的黃金產業落在：${ELEMENT_INDUSTRY[primaryXi]}；次選延伸戰場為：${ELEMENT_INDUSTRY[secondaryXi]}。`,
         `紫微官祿宮坐【${careerStars}】：${zwCareer?.summary || "以三方會照定事業節奏。"} ${zwCareer?.watchout || ""} 西洋天頂落【${natalChart.midheavenSign}】，說明你的長期護城河在於代表作與專業口碑，而不是單純累積工時。`,
@@ -453,19 +497,24 @@ export function buildPersonalDeepProfile(params: {
       key: "wealth",
       title: "財富體質・存錢節奏與風險提醒",
       subtitle: "主動進帳力 × 守財底盤 × 避開漏財破口",
-      score: clampScore(
-        55 +
-          (bazi.pillars.some((p) => p.tenGod.includes("財")) ? 7 : -3) +
-          (dm.strengthScore >= 50 ? 6 : dm.strengthScore < 34 ? -8 : 0) +
-          (wealthPalace.majorStars.some((s) => ["武曲", "天府", "太陰", "紫微"].includes(s.name)) ? 8 : -2) +
-          (wealthHasLu ? 9 : 0) -
-          (wealthHasJi ? 14 : 0) -
-          (wealthHasKongJie ? 8 : 0) +
-          (currentDaYun?.favorability === "喜用" ? 8 : currentDaYun?.favorability === "忌神" ? -10 : 0) +
-          Math.round((nameology.baziMatchScore - 68) * 0.22),
-        30,
-        92
-      ),
+      score: calibrateTopicWithCrossScore({
+        rawTopicScore: clampScore(
+          55 +
+            (bazi.pillars.some((p) => p.tenGod.includes("財")) ? 7 : -3) +
+            (dm.strengthScore >= 50 ? 6 : dm.strengthScore < 34 ? -8 : 0) +
+            (wealthPalace.majorStars.some((s) => ["武曲", "天府", "太陰", "紫微"].includes(s.name)) ? 8 : -2) +
+            (wealthHasLu ? 9 : 0) -
+            (wealthHasJi ? 14 : 0) -
+            (wealthHasKongJie ? 8 : 0) +
+            (currentDaYun?.favorability === "喜用" ? 8 : currentDaYun?.favorability === "忌神" ? -10 : 0) +
+            Math.round((nameology.baziMatchScore - 68) * 0.22),
+          30,
+          92
+        ),
+        crossAxisScore: crossScoreByDim("財運累積"),
+        min: 30,
+        max: 92,
+      }),
       archetypeBadge: `財帛${wealthStars} × 田宅${propertyStars}`,
       summary: composeWealthSummaryNarrative({
         seedKey: `${profileSeedKey}|wealth`,
@@ -504,18 +553,23 @@ export function buildPersonalDeepProfile(params: {
       key: "love",
       title: "親密關係・伴侶特質與相處默契",
       subtitle: "情感核心需求 × 容易踩雷的盲點 × 最合拍的相處方式",
-      score: clampScore(
-        60 +
-          (spouseHasLuKe ? 9 : 0) -
-          (spouseHasJi ? 15 : 0) -
-          (spousePalace.isEmptyPalace ? 6 : 0) -
-          (dayBranchClashed ? 10 : 0) +
-          (dayBranchCombined ? 5 : 0) +
-          (["正財", "正官", "食神", "正印"].includes(dayBranchTg) ? 6 : ["七殺", "傷官", "劫財"].includes(dayBranchTg) ? -5 : 0) +
-          Math.max(-9, Math.min(9, Math.round(aspectNet * 2.2))),
-        30,
-        92
-      ),
+      score: calibrateTopicWithCrossScore({
+        rawTopicScore: clampScore(
+          60 +
+            (spouseHasLuKe ? 9 : 0) -
+            (spouseHasJi ? 15 : 0) -
+            (spousePalace.isEmptyPalace ? 6 : 0) -
+            (dayBranchClashed ? 10 : 0) +
+            (dayBranchCombined ? 5 : 0) +
+            (["正財", "正官", "食神", "正印"].includes(dayBranchTg) ? 6 : ["七殺", "傷官", "劫財"].includes(dayBranchTg) ? -5 : 0) +
+            Math.max(-9, Math.min(9, Math.round(aspectNet * 2.2))),
+          30,
+          92
+        ),
+        crossAxisScore: crossScoreByDim("感情人際"),
+        min: 30,
+        max: 92,
+      }),
       archetypeBadge: `夫妻宮${spouseStars} × 金星${venus?.sign || natalChart.sunSign}`,
       summary: dmVern.buildLoveSummary(spouseStars, primaryXi),
       pros: `日支坐【${dayBranchTg}】配紫微夫妻宮【${spouseStars}】：${zwLove?.strength || "認定關係後重視承諾與實際共同經營。"}`,
@@ -547,16 +601,21 @@ export function buildPersonalDeepProfile(params: {
       key: "health",
       title: "健康精力・體質保養與抗壓修復",
       subtitle: "五行體質強弱 × 容易過勞的部位 × 日常回血建議",
-      score: clampScore(
-        71 -
-          Math.round((ziwei.targetYearInfo.pressureScore - 46) * 0.5) -
-          (strongestPct >= 42 ? 10 : strongestPct >= 34 ? 5 : -4) -
-          zeroElCount * 4 +
-          (bazi.elements[primaryXi]?.pct >= 12 ? 5 : -4) -
-          Math.min(9, Math.max(0, tensionAspects - 3) * 2.5),
-        30,
-        92
-      ),
+      score: calibrateTopicWithCrossScore({
+        rawTopicScore: clampScore(
+          71 -
+            Math.round((ziwei.targetYearInfo.pressureScore - 46) * 0.5) -
+            (strongestPct >= 42 ? 10 : strongestPct >= 34 ? 5 : -4) -
+            zeroElCount * 4 +
+            (bazi.elements[primaryXi]?.pct >= 12 ? 5 : -4) -
+            Math.min(9, Math.max(0, tensionAspects - 3) * 2.5),
+          30,
+          92
+        ),
+        crossAxisScore: crossScoreByDim("壓力健康"),
+        min: 30,
+        max: 92,
+      }),
       archetypeBadge: `重護${watchEl}（${watchTcm.organ.split("、")[0]}） × 補${weakestEl}`,
       summary: watchVern.buildSummary(watchTcm.organ, weakestEl, weakTcm.organ),
       pros: `${zwHealthSW.strength} 搭配原局喜用【${primaryXi}】調候節律，只要穩住睡眠與規律活動，復原速度相當有感。`,
@@ -588,20 +647,25 @@ export function buildPersonalDeepProfile(params: {
       key: "social",
       title: "貴人與人際・合夥篩選與互動界線",
       subtitle: "最能幫你的貴人特質 × 避開消耗型人脈 × 合作建議",
-      score: clampScore(
-        56 +
-          (friendsHasLuKe ? 9 : 0) -
-          (friendsHasJi ? 13 : 0) +
-          (socialGoodStars ? 6 : -3) -
-          (friendsPalace.isEmptyPalace ? 4 : 0) -
-          (travelPalace.isEmptyPalace ? 4 : 0) +
-          (hasTianYi ? 6 : -2) -
-          (hasLonelyStar ? 6 : 0) +
-          Math.max(-9, Math.min(9, Math.round(aspectNet * 2.2))) +
-          (nameology.fiveGrids.waiGe.luck.startsWith("大吉") ? 5 : nameology.fiveGrids.waiGe.luck.startsWith("平慎") ? -6 : 0),
-        30,
-        92
-      ),
+      score: calibrateTopicWithCrossScore({
+        rawTopicScore: clampScore(
+          56 +
+            (friendsHasLuKe ? 9 : 0) -
+            (friendsHasJi ? 13 : 0) +
+            (socialGoodStars ? 6 : -3) -
+            (friendsPalace.isEmptyPalace ? 4 : 0) -
+            (travelPalace.isEmptyPalace ? 4 : 0) +
+            (hasTianYi ? 6 : -2) -
+            (hasLonelyStar ? 6 : 0) +
+            Math.max(-9, Math.min(9, Math.round(aspectNet * 2.2))) +
+            (nameology.fiveGrids.waiGe.luck.startsWith("大吉") ? 5 : nameology.fiveGrids.waiGe.luck.startsWith("平慎") ? -6 : 0),
+          30,
+          92
+        ),
+        crossAxisScore: crossScoreByDim("感情人際"),
+        min: 30,
+        max: 92,
+      }),
       archetypeBadge: `遷移${travelStars} × 交友${friendsStars}`,
       summary: dmVern.buildSocialSummary(travelStars, friendsStars, primaryXi),
       pros: `${zwMigration?.strength || `遷移宮【${travelStars}】出外專業識別度高。`} ${zwFriendsSW.strength} 結合喜用【${primaryXi}／${secondaryXi}】磁場與木星第 ${jupiter?.house || 10} 宮，容易在專業圈層靠實力引來高質量引薦。`,
@@ -660,6 +724,11 @@ export function buildPersonalDeepProfile(params: {
         : `木星第${jupiter?.house || 10}宮×星盤相位淨值`;
     return {
       ...t,
+      summary: sanitizeOdZh(t.summary),
+      pros: t.pros ? sanitizeOdZh(t.pros) : t.pros,
+      cons: t.cons ? sanitizeOdZh(t.cons) : t.cons,
+      verdict: t.verdict ? sanitizeOdZh(t.verdict) : t.verdict,
+      deepParagraphs: t.deepParagraphs.map(sanitizeOdZh),
       deepDossier: composePersonalTopicDeepDossier({
         topicKey: t.key,
         score: t.score,

@@ -180,6 +180,8 @@ export function runUnifiedAnalysis(input: BirthInput): UnifiedAnalysisResponse {
     natalChart,
     humanDesign,
     nameology,
+    crossDimensions: crossVerification.dimensions,
+    isDampedCareer: Boolean(masterSynthesis.plainLanguageDigest?.pacingCalibration?.isDamped),
   });
 
   // Live Zero-Conflict Cross-System Consistency Audit (6 Deterministic Invariant Checks)
