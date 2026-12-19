@@ -4,13 +4,16 @@ import { Mail, RefreshCw, ShieldCheck } from "lucide-react";
 import { LegalPageShell } from "@/components/legal/LegalPageShell";
 import { LocalDataEraserCard } from "@/components/legal/LocalDataEraserCard";
 import { DATA_DELETION_STEPS, LEGAL_META, SUPPORT_FAQS } from "@/lib/legal";
-import { SITE_URL } from "@/lib/seoRoutes";
+import { buildSupportJsonLd, SITE_URL } from "@/lib/seoRoutes";
 
 export const metadata: Metadata = {
   title: "客服支援、常見問題與資料刪除中心（Support）",
   description:
     "GENSHU · 玄樞 官方支援中心：iOS App Store 與 Google Play 訂閱管理、回復購買指南、常見問題解答、客服信箱與一鍵本機資料永久刪除工具。",
-  alternates: { canonical: "/support" },
+  alternates: {
+    canonical: "/support",
+    languages: { "zh-Hant": "/support", "zh-TW": "/support", "x-default": "/support" },
+  },
   openGraph: {
     title: `支援與資料刪除中心｜${LEGAL_META.brandName}`,
     description:
@@ -21,8 +24,14 @@ export const metadata: Metadata = {
 };
 
 export default function SupportPage() {
+  const jsonLd = buildSupportJsonLd();
   return (
-    <LegalPageShell
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <LegalPageShell
       activePage="support"
       eyebrow="APP SUPPORT · 支援與資料刪除中心"
       title="客服支援、訂閱管理與資料刪除"
@@ -144,6 +153,7 @@ export default function SupportPage() {
           </Link>
         </div>
       </section>
-    </LegalPageShell>
+      </LegalPageShell>
+    </>
   );
 }

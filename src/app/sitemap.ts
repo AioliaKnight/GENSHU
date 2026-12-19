@@ -1,53 +1,66 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL, STUDIO_ROUTES } from "@/lib/seoRoutes";
 
+function withLangAlternates(path: string) {
+  const url = path === "/" ? `${SITE_URL}/` : `${SITE_URL}${path}`;
+  return {
+    url,
+    alternates: {
+      languages: {
+        "zh-Hant": url,
+        "zh-TW": url,
+      },
+    },
+  };
+}
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
   return [
     {
-      url: `${SITE_URL}/`,
+      ...withLangAlternates("/"),
       lastModified: now,
       changeFrequency: "daily",
       priority: 1.0,
     },
     {
-      url: `${SITE_URL}/home`,
+      ...withLangAlternates("/home"),
       lastModified: now,
       changeFrequency: "daily",
       priority: 0.92,
     },
     {
-      url: `${SITE_URL}/brand`,
+      ...withLangAlternates("/brand"),
       lastModified: now,
       changeFrequency: "weekly",
       priority: 0.85,
     },
     {
-      url: `${SITE_URL}/onboarding`,
+      ...withLangAlternates("/onboarding"),
       lastModified: now,
       changeFrequency: "weekly",
       priority: 0.88,
     },
     ...STUDIO_ROUTES.map((route) => ({
-      url: `${SITE_URL}${route.path}`,
+      ...withLangAlternates(route.path),
       lastModified: now,
       changeFrequency: route.changeFrequency,
       priority: route.priority,
     })),
     {
-      url: `${SITE_URL}/privacy`,
+      ...withLangAlternates("/privacy"),
       lastModified: now,
       changeFrequency: "monthly",
       priority: 0.6,
     },
     {
-      url: `${SITE_URL}/terms`,
+      ...withLangAlternates("/terms"),
       lastModified: now,
       changeFrequency: "monthly",
       priority: 0.6,
     },
     {
-      url: `${SITE_URL}/support`,
+      ...withLangAlternates("/support"),
       lastModified: now,
       changeFrequency: "monthly",
       priority: 0.65,

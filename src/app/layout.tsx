@@ -74,14 +74,35 @@ export const metadata: Metadata = {
     "北歐盧恩符文",
     "命理師工具",
     "十脈交叉驗證",
+    "活盤實驗室",
+    "30天運勢預測",
+    "心理測驗命盤校準",
     "GENSHU",
     "玄樞",
     "天機玄樞",
   ],
-  authors: [{ name: "GENSHU · 玄樞" }],
+  category: "lifestyle",
+  authors: [{ name: "GENSHU · 玄樞", url: SITE_URL }],
   creator: "GENSHU · 玄樞",
+  publisher: "GENSHU · 玄樞",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-snippet": -1,
+      "max-image-preview": "large",
+      "max-video-preview": -1,
+    },
+  },
   alternates: {
     canonical: "/",
+    languages: {
+      "zh-Hant": "/",
+      "zh-TW": "/",
+      "x-default": "/",
+    },
   },
   openGraph: {
     type: "website",
@@ -125,42 +146,93 @@ export const viewport: Viewport = {
 
 const JSON_LD = {
   "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  name: "GENSHU · 玄樞",
-  alternateName: "GENSHU",
-  applicationCategory: "LifestyleApplication",
-  operatingSystem: "Web, iOS, Android (PWA)",
-  inLanguage: "zh-Hant",
-  description: SITE_DESCRIPTION,
-  url: SITE_URL,
-  offers: [
+  "@graph": [
     {
-      "@type": "Offer",
-      name: "探索入門版",
-      price: "0",
-      priceCurrency: "TWD",
+      "@type": "Organization",
+      "@id": `${SITE_URL}#organization`,
+      name: "GENSHU · 玄樞",
+      alternateName: ["GENSHU", "玄樞", "天機玄樞"],
+      url: SITE_URL,
+      logo: {
+        "@type": "ImageObject",
+        url: `${SITE_URL}/icon-512.png`,
+        width: 512,
+        height: 512,
+      },
+      contactPoint: [
+        {
+          "@type": "ContactPoint",
+          contactType: "customer support",
+          email: "support@genshu.app",
+          availableLanguage: ["zh-Hant", "en"],
+        },
+      ],
+      knowsAbout: [
+        "子平八字真太陽時排盤",
+        "紫微斗數北派飛星四化",
+        "周易六十四卦與梅花易數",
+        "西洋占星 VSOP87 天文星曆",
+        "人類圖 BodyGraph 與基因天命",
+        "1910 偉特塔羅與卡巴拉生命之樹",
+        "活盤實驗室動態心理校準與 30 天節律預測",
+      ],
     },
     {
-      "@type": "Offer",
-      name: "深度覺察版 Pro",
-      price: "299",
-      priceCurrency: "TWD",
+      "@type": "WebSite",
+      "@id": `${SITE_URL}#website`,
+      name: "GENSHU · 玄樞",
+      alternateName: "GENSHU",
+      url: SITE_URL,
+      inLanguage: "zh-Hant",
+      description: SITE_DESCRIPTION,
+      publisher: { "@id": `${SITE_URL}#organization` },
     },
     {
-      "@type": "Offer",
-      name: "顧問旗艦版 Master",
-      price: "699",
-      priceCurrency: "TWD",
+      "@type": "SoftwareApplication",
+      "@id": `${SITE_URL}#app`,
+      name: "GENSHU · 玄樞",
+      alternateName: "GENSHU",
+      applicationCategory: "LifestyleApplication",
+      operatingSystem: "Web, iOS, Android (PWA)",
+      softwareVersion: "12.104",
+      inLanguage: "zh-Hant",
+      description: SITE_DESCRIPTION,
+      url: SITE_URL,
+      publisher: { "@id": `${SITE_URL}#organization` },
+      offers: [
+        {
+          "@type": "Offer",
+          name: "探索入門版",
+          price: "0",
+          priceCurrency: "TWD",
+          availability: "https://schema.org/InStock",
+        },
+        {
+          "@type": "Offer",
+          name: "深度覺察版 Pro",
+          price: "299",
+          priceCurrency: "TWD",
+          availability: "https://schema.org/InStock",
+        },
+        {
+          "@type": "Offer",
+          name: "顧問旗艦版 Master",
+          price: "699",
+          priceCurrency: "TWD",
+          availability: "https://schema.org/InStock",
+        },
+      ],
+      featureList: [
+        "東西十脈 6×10 加權交叉驗證與邏輯反證",
+        "活盤實驗室：30 日 3D 預測曲線、40 題心理量表校準與預測準度記分本",
+        "真太陽時子平八字（窮通寶鑑・滴天髓・三命通會・56 神煞）",
+        "紫微斗數三代疊宮、北派 48 飛星四化與 36 條古賦原典",
+        "VSOP87 高精度天文星曆西洋本命星盤與即時行運過境",
+        "78 張 1910 偉特塔羅原典・實圖三軸牌面互動・3D 卡巴拉生命之樹",
+        "京房六爻・梅花易數・大六壬指南・奇門遁甲 81 格・玄空飛星羅盤",
+        "100% 本機優先隱私架構與白話探索／專業命理師雙模式",
+      ],
     },
-  ],
-  featureList: [
-    "東西十脈 6×10 加權交叉驗證與邏輯反證",
-    "真太陽時子平八字（窮通寶鑑・滴天髓・三命通會）",
-    "紫微斗數三代疊宮與 36 條古賦原典",
-    "VSOP87 高精度天文星曆西洋本命星盤與即時行運過境",
-    "78 張 1910 偉特塔羅原典・實圖三軸牌面互動・3D 卡巴拉生命之樹",
-    "京房六爻・梅花易數・大六壬指南・奇門遁甲 81 格・玄空飛星羅盤",
-    "白話探索 × 專業命理師雙模式工作台與顧問級報告匯出",
   ],
 };
 
@@ -172,6 +244,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="zh-Hant" className={`${inter.variable} ${cormorant.variable} ${cinzel.variable} ${notoSansTc.variable} ${notoSerifTc.variable}`}>
       <head>
+        <link rel="alternate" type="text/plain" title="GENSHU · 玄樞 LLMs.txt" href="/llms.txt" />
+        <link rel="alternate" type="text/plain" title="GENSHU · 玄樞 LLMs-Full.txt" href="/llms-full.txt" />
         <script dangerouslySetInnerHTML={{ __html: PWA_BOOT_GUARD }} />
         <script dangerouslySetInnerHTML={{ __html: ANTI_COPY_GUARD }} />
       </head>

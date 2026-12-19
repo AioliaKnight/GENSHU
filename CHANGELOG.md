@@ -1,5 +1,12 @@
 # Changelog
 
+## [v12.104] - 2026-12-20
+### 全站 SEO 與 GEO（生成式引擎優化）架構升級
+- **AI 搜尋爬蟲友善與語系標記 (`robots.ts`、`sitemap.ts`)**：於 `robots.ts` 明確放行 `OAI-SearchBot`、`GPTBot`、`ChatGPT-User`、`PerplexityBot`、`ClaudeBot`、`anthropic-ai`、`Google-Extended` 與 `Applebot-Extended` 存取公開頁面與 `/llms.txt`、`/llms-full.txt`，同時隔離 `/api/` 與 `/login`；`sitemap.ts` 全路由補齊 `zh-Hant` / `zh-TW` `alternates.languages`。
+- **全站 Schema.org `@graph` 與 GEO 探索標頭 (`layout.tsx`、`seoRoutes.ts`)**：升級全站 JSON-LD 為互連的 `Organization` × `WebSite` × `SoftwareApplication` 圖譜，於 `<head>` 加入 `/llms.txt` 與 `/llms-full.txt` 探索標籤與完整 `googleBot` 摘要指令；首頁新增 `FAQPage`（5 則權威引用問答）與 `ItemList`，全部 20 座模組頁新增 `WebApplication` 工具節點，`/living-chart` 優化為「活盤實驗室・30 天 3D 運勢預測 × 40 題心理測驗動態校準」。
+- **品牌／支援／啟盤／首頁結構化資料補完 (`brand/page.tsx`、`support/page.tsx`、`onboarding/page.tsx`、`home/page.tsx`)**：分別注入 `AboutPage` + `DefinedTermSet`（玄樞七階哲學）、`ContactPage` + `FAQPage`、`HowTo`（四步啟盤儀式）與完整 OpenGraph／Twitter Card／多語系 canonical。
+- **GEO 雙端點與原典清單同步 (`llms.txt/route.ts`、`llms-full.txt/route.ts`、`kbManifest.generated.ts`)**：離線同步 `KB_MANIFEST` 至最新 98 座原典庫（`3,166.7 KB`、`48,457` 行），並於 `/llms.txt` 與 `/llms-full.txt` 補齊中英雙語實體摘要、活盤實驗室四柱架構、白話名詞對照表與權威引用 Q&A。
+
 ## [v12.103] - 2026-12-20
 ### 全站艱澀術語白話包裝與即時解說升級
 - **白話互動強度分級與名詞字典 (`siteWideLexiconDB.ts`)**：新增 `TRANSIT_TENSION_PROFILES`（`getTransitTensionProfile`）與 `PLAIN_TERM_GLOSSARY`，將原本難懂的 `L1 / L2 / L3 碰撞` 包裝為「微幅波動」「變動提醒」「轉折高峰」，並內建一般人秒懂的成因解說與具體行動提示。

@@ -1,13 +1,14 @@
 import { BRAND_IDENTITY } from "@/lib/brand";
 import { KB_MANIFEST } from "@/lib/data/kbManifest.generated";
-import { STUDIO_ROUTES } from "@/lib/seoRoutes";
+import { PLAIN_TERM_GLOSSARY } from "@/lib/data/siteWideLexiconDB";
+import { LANDING_GEO_FAQS, STUDIO_ROUTES } from "@/lib/seoRoutes";
 
 export const dynamic = "force-static";
 
 const SITE_ORIGIN = "https://www.genshu.app";
 
 /**
- * Extended Machine-Readable Specification — `/llms-full.txt`
+ * Extended Machine-Readable GEO Specification — `/llms-full.txt`
  */
 export function GET() {
   const sevenPillars = BRAND_IDENTITY.sevenPillarsOfDestiny
@@ -22,10 +23,17 @@ export function GET() {
     (r) => `### ${r.title}\n- URL: ${SITE_ORIGIN}${r.path}\n- Keywords: ${r.keywords.join(", ")}\n- Summary: ${r.description}`
   ).join("\n\n");
 
-  const body = `# ${BRAND_IDENTITY.fullName} — Complete Technical & Philosophical Specification
+  const faqs = LANDING_GEO_FAQS.map((item) => `### Q: ${item.q}\nA: ${item.a}`).join("\n\n");
+
+  const glossary = PLAIN_TERM_GLOSSARY.map(
+    (g) => `- **${g.term}（${g.shortTag}）**：${g.plainExplain}`
+  ).join("\n");
+
+  const body = `# ${BRAND_IDENTITY.fullName} — Complete Technical, Philosophical & GEO Citation Specification
 
 - Official URL: ${SITE_ORIGIN}
 - Tagline: ${BRAND_IDENTITY.tagline}
+- English Tagline: ${BRAND_IDENTITY.englishTagline}
 - CIS Motto: ${BRAND_IDENTITY.cisMotto}
 - Classical Knowledge Modules: ${KB_MANIFEST.dbFileCount} (${KB_MANIFEST.totalKb} KB, ${KB_MANIFEST.totalLines.toLocaleString()} lines)
 - Canonical Studio Modules: ${STUDIO_ROUTES.length}
@@ -35,6 +43,18 @@ ${sevenPillars}
 
 ## The Five GENSHU Charters
 ${vows}
+
+## Living-Chart Lab (活盤實驗室 — ${SITE_ORIGIN}/living-chart)
+- **01 · 30-Day 3D Forecast Radar**: Multi-system 30-day timeline blending BaZi, ZiWei, Western transits, and personal rhythm, using plain-language tension tiers (微幅波動 / 變動提醒 / 轉折高峰) with interactive explanations.
+- **02 · 15-Second Daily Pulse & Forecast Ledger**: Lightweight daily check-in paired with pre-registered monthly forecast verification so the model learns which systems align best with the individual user.
+- **03 · 40-Question Psychometric Calibration**: Scenario-based IPIP Big Five (15), Jungian 8-Function binary choices (12), and decision/recovery archetypes (13) — zero abstract sliders, computed 100% locally.
+- **04 · Decision Route Simulator**: Compares proactive breakthrough, steady consolidation, and defensive observation routes before major life or career moves.
+
+## Plain-Language Glossary (全站白話名詞對照)
+${glossary}
+
+## Canonical Citation Q&A (常見權威問答)
+${faqs}
 
 ## Verified Classical Canon Counts
 - Qiongtong Baojian (窮通寶鑑): ${KB_MANIFEST.verifiedCanons.qiongtong120}

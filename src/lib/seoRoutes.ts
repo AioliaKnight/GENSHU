@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import type { TabKey } from "./types";
+import { BRAND_IDENTITY } from "./brand";
 import { KB_MANIFEST } from "./data/kbManifest.generated";
+import { SUPPORT_FAQS } from "./legal";
 
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.genshu.app";
 export const SITE_BRAND = "GENSHU · 玄樞";
@@ -66,13 +68,22 @@ export const STUDIO_ROUTES: readonly StudioRouteConfig[] = [
     tab: "living-chart",
     slug: "living-chart",
     path: "/living-chart",
-    name: "計算命理・貝氏活盤",
-    title: "計算命理 × 現代心理學・貝氏活盤實驗室與 6D 行為向量校準",
+    name: "活盤實驗室",
+    title: "活盤實驗室・30 天 3D 運勢預測 × 40 題心理測驗動態校準",
     description:
-      "結合東西十脈先天先驗與大五人格（OCEAN）現代心理計量，透過共軛貝氏更新、人生里程碑共振日誌與反事實決策沙盤，建立隨你演化的個人活盤。",
-    keywords: ["計算命理", "貝氏活盤", "大五人格校準", "十脈行為向量", "反事實決策沙盤", "天機玄樞"],
-    priority: 0.93,
-    changeFrequency: "weekly",
+      "從靜態命盤升級為個人動態活盤：整合十脈本命底圖、40 題五大人格與榮格認知情境測驗、每日 15 秒體感驗證與 30 天 3D 預測曲線，建立越用越貼近真實生活的個人節律模型。",
+    keywords: [
+      "活盤實驗室",
+      "30天運勢預測",
+      "心理測驗命盤校準",
+      "五大人格",
+      "榮格八維",
+      "計算命理",
+      "動態活盤",
+      "GENSHU 玄樞",
+    ],
+    priority: 0.95,
+    changeFrequency: "daily",
   },
   {
     tab: "bazi",
@@ -329,7 +340,14 @@ export function buildLandingMetadata(): Metadata {
     title: { absolute: title },
     description,
     keywords: ["GENSHU", "玄樞", "天賦出廠手冊", "八字排盤", "紫微斗數", "偉特塔羅", "西洋星盤", "人類圖", "十脈交叉驗證"],
-    alternates: { canonical: "/" },
+    alternates: {
+      canonical: "/",
+      languages: {
+        "zh-Hant": "/",
+        "zh-TW": "/",
+        "x-default": "/",
+      },
+    },
     openGraph: {
       type: "website",
       locale: "zh_TW",
@@ -345,6 +363,29 @@ export function buildLandingMetadata(): Metadata {
     },
   };
 }
+
+export const LANDING_GEO_FAQS: ReadonlyArray<{ q: string; a: string }> = [
+  {
+    q: "GENSHU · 玄樞與一般免費排盤或 AI 算命網站有什麼不同？",
+    a: `GENSHU · 玄樞採確定性天文曆法實算（真太陽時、歷史夏令時間防呆、VSOP87 行星星曆）與 ${KB_MANIFEST.dbFileCount} 座古典原典庫交叉論證，輸入相同生辰 100% 重現一致結果，絕不靠隨機文字生成或誇大危機吸引點擊。`,
+  },
+  {
+    q: "什麼是「東西十脈 6×10 交叉論證」？",
+    a: "系統以八字與紫微斗數作為東方主底盤，對照西洋本命星盤、印度吠陀與人類圖等西方主軸，將十套體系映射到性格、事業、財富、情感、健康與流年六大維度，同時呈現高共識亮點與矛盾反證。",
+  },
+  {
+    q: "活盤實驗室如何讓靜態命盤變成個人化動態模型？",
+    a: "活盤實驗室以十脈本命盤作底圖，透過 40 題五大人格、榮格認知與決策情境選擇題，加上每日 15 秒體感驗證，動態校準未來 30 天的 3D 節律曲線，並在預測準度記分本中由你親自核對準確率。",
+  },
+  {
+    q: "我的出生年月日時與個人紀錄會被上傳或拿去追蹤廣告嗎？",
+    a: "不會。GENSHU · 玄樞採 100% 本機優先與零廣告追蹤架構，所有命造檔案、占卜日誌與活盤打卡預設皆僅儲存在你的個人瀏覽器裝置，無須註冊即可使用，並可隨時匯出 JSON 或一鍵清空。",
+  },
+  {
+    q: "免費入門版與 Pro／Master 訂閱版的主要差異是什麼？",
+    a: "探索入門版（免費）即可完成真太陽時八字、紫微斗數、西洋星盤、易經、塔羅與活盤基礎體驗；Pro 與 Master 版則解鎖深度多維報告、顧問級 PDF 命書匯出、無上限親友合盤檔案與專業工作台工具。",
+  },
+];
 
 /** Generate JSON-LD structured data for the official Brand Landing Page ("/") */
 export function buildLandingJsonLd() {
@@ -363,8 +404,34 @@ export function buildLandingJsonLd() {
         "@id": `${SITE_URL}#landing`,
         url: SITE_URL,
         name: "GENSHU · 玄樞｜你的天賦出廠手冊・東西十脈映照",
+        description: `天文實算 × ${KB_MANIFEST.dbFileCount} 座原典庫的東西十脈自我覺察與活盤實驗室平台。`,
         isPartOf: { "@id": `${SITE_URL}#website` },
         inLanguage: "zh-Hant",
+      },
+      {
+        "@type": "ItemList",
+        "@id": `${SITE_URL}#modules`,
+        name: "GENSHU · 玄樞核心專館目錄",
+        numberOfItems: STUDIO_ROUTES.length,
+        itemListElement: STUDIO_ROUTES.slice(0, 12).map((route, idx) => ({
+          "@type": "ListItem",
+          position: idx + 1,
+          name: route.name,
+          url: `${SITE_URL}${route.path}`,
+          description: route.description,
+        })),
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${SITE_URL}#faq`,
+        mainEntity: LANDING_GEO_FAQS.map((item) => ({
+          "@type": "Question",
+          name: item.q,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: item.a,
+          },
+        })),
       },
     ],
   };
@@ -381,6 +448,11 @@ export function buildRouteMetadata(tab: TabKey): Metadata {
     keywords: route.keywords,
     alternates: {
       canonical: route.path,
+      languages: {
+        "zh-Hant": route.path,
+        "zh-TW": route.path,
+        "x-default": route.path,
+      },
     },
     openGraph: {
       type: "website",
@@ -398,7 +470,7 @@ export function buildRouteMetadata(tab: TabKey): Metadata {
   };
 }
 
-/** Generate Schema.org WebPage + BreadcrumbList JSON-LD for a module route */
+/** Generate Schema.org WebPage + WebApplication + BreadcrumbList JSON-LD for a module route */
 export function buildRouteJsonLd(tab: TabKey): Record<string, unknown> {
   const route = getStudioRouteByTab(tab);
   const fullUrl = route.path === "/" ? SITE_URL : `${SITE_URL}${route.path}`;
@@ -412,12 +484,30 @@ export function buildRouteJsonLd(tab: TabKey): Record<string, unknown> {
         url: fullUrl,
         name: `${route.title}｜${SITE_BRAND}`,
         description: route.description,
+        keywords: route.keywords.join(", "),
         inLanguage: "zh-Hant",
         isPartOf: {
           "@id": `${SITE_URL}#website`,
           "@type": "WebSite",
           name: SITE_BRAND,
           url: SITE_URL,
+        },
+        mainEntity: { "@id": `${fullUrl}#tool` },
+      },
+      {
+        "@type": "WebApplication",
+        "@id": `${fullUrl}#tool`,
+        name: `${route.name}｜${SITE_BRAND}`,
+        url: fullUrl,
+        applicationCategory: "LifestyleApplication",
+        operatingSystem: "Web, iOS, Android (PWA)",
+        inLanguage: "zh-Hant",
+        description: route.description,
+        offers: {
+          "@type": "Offer",
+          price: "0",
+          priceCurrency: "TWD",
+          availability: "https://schema.org/InStock",
         },
       },
       {
@@ -439,6 +529,137 @@ export function buildRouteJsonLd(tab: TabKey): Record<string, unknown> {
                 },
               ]
             : []),
+        ],
+      },
+    ],
+  };
+}
+
+/** Generate Schema.org AboutPage + DefinedTermSet + BreadcrumbList JSON-LD for "/brand" */
+export function buildBrandJsonLd(): Record<string, unknown> {
+  const fullUrl = `${SITE_URL}/brand`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "AboutPage",
+        "@id": `${fullUrl}#about`,
+        url: fullUrl,
+        name: `品牌介紹｜${SITE_BRAND}`,
+        description: `${BRAND_IDENTITY.brandStory.headline} ${BRAND_IDENTITY.brandStory.subheadline}`,
+        inLanguage: "zh-Hant",
+        isPartOf: { "@id": `${SITE_URL}#website` },
+      },
+      {
+        "@type": "DefinedTermSet",
+        "@id": `${fullUrl}#seven-pillars`,
+        name: "GENSHU 玄樞七階哲學（一命二運三風水，四積陰德五讀書，六名七相）",
+        inLanguage: "zh-Hant",
+        hasDefinedTerm: BRAND_IDENTITY.sevenPillarsOfDestiny.map((s) => ({
+          "@type": "DefinedTerm",
+          name: `${s.label}（${s.role}）`,
+          description: `${s.meaning} GENSHU 對應：${s.genshuMapping}`,
+        })),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: SITE_BRAND, item: SITE_URL },
+          { "@type": "ListItem", position: 2, name: "品牌介紹", item: fullUrl },
+        ],
+      },
+    ],
+  };
+}
+
+/** Generate Schema.org FAQPage + ContactPage + BreadcrumbList JSON-LD for "/support" */
+export function buildSupportJsonLd(): Record<string, unknown> {
+  const fullUrl = `${SITE_URL}/support`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ContactPage",
+        "@id": `${fullUrl}#support`,
+        url: fullUrl,
+        name: `客服支援與資料刪除中心｜${SITE_BRAND}`,
+        inLanguage: "zh-Hant",
+        isPartOf: { "@id": `${SITE_URL}#website` },
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${fullUrl}#faq`,
+        mainEntity: SUPPORT_FAQS.map((item) => ({
+          "@type": "Question",
+          name: item.q,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: item.a,
+          },
+        })),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: SITE_BRAND, item: SITE_URL },
+          { "@type": "ListItem", position: 2, name: "客服支援與常見問題", item: fullUrl },
+        ],
+      },
+    ],
+  };
+}
+
+/** Generate Schema.org HowTo + BreadcrumbList JSON-LD for "/onboarding" */
+export function buildOnboardingJsonLd(): Record<string, unknown> {
+  const fullUrl = `${SITE_URL}/onboarding`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "HowTo",
+        "@id": `${fullUrl}#howto`,
+        name: "四步開啟你的 GENSHU · 玄樞天賦出廠手冊",
+        description: "依序設定出生日期、時刻與經緯真太陽時，即刻產出東西十脈交叉命盤與原廠字卡。",
+        inLanguage: "zh-Hant",
+        totalTime: "PT1M",
+        step: [
+          { "@type": "HowToStep", position: 1, name: "設定出生年月日", text: "選擇西曆或農曆出生日期作為天文曆法計算基準。" },
+          { "@type": "HowToStep", position: 2, name: "輸入出生時刻與性別", text: "精準定位四柱時柱、紫微命宮與星盤上升點，亦支援未知時辰模式。" },
+          { "@type": "HowToStep", position: 3, name: "校準出生地經緯真太陽時", text: "自動換算經度時差與均時差，並套用歷史夏令時間防呆。" },
+          { "@type": "HowToStep", position: 4, name: "領取原廠三印與進入工作台", text: "瀏覽專屬天賦字卡，並自由切換二十座東西方專館與活盤實驗室。" },
+        ],
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: SITE_BRAND, item: SITE_URL },
+          { "@type": "ListItem", position: 2, name: "四步啟盤儀式", item: fullUrl },
+        ],
+      },
+    ],
+  };
+}
+
+/** Generate Schema.org WebPage + BreadcrumbList JSON-LD for "/home" */
+export function buildHomeJsonLd(): Record<string, unknown> {
+  const fullUrl = `${SITE_URL}/home`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${fullUrl}#home`,
+        url: fullUrl,
+        name: `APP 首頁・今日覺察書房｜${SITE_BRAND}`,
+        description: `GENSHU · 玄樞隨身 APP 首頁，彙整今日塔羅、十二時辰吉時、15 秒活盤脈搏與 20 座專館（內建 ${KB_MANIFEST.dbFileCount} 座原典庫）。`,
+        inLanguage: "zh-Hant",
+        isPartOf: { "@id": `${SITE_URL}#website` },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: SITE_BRAND, item: SITE_URL },
+          { "@type": "ListItem", position: 2, name: "APP 首頁", item: fullUrl },
         ],
       },
     ],
