@@ -4,7 +4,7 @@ import React, { useMemo, useState } from "react";
 import { AnimatePresence, m } from "framer-motion";
 import type { HDCenterKey, HumanDesignResult } from "@/lib/types";
 import { HD_CHANNELS_DB, HD_GATES_DB } from "@/lib/data/astroAndHumanDesignDB";
-import { analyzeHumanDesignStructure, buildGateDeepInspection } from "@/lib/data/humanDesignBridgingDB";
+import { analyzeHumanDesignStructure } from "@/lib/data/humanDesignBridgingDB";
 import { composeCrossGeneKeyReading, lookupGeneKey } from "@/lib/data/geneKeys64DB";
 import { InfoExplainer } from "@/components/common/InfoExplainer";
 import { SongFolioHero } from "@/components/common/EditorialPrimitives";
@@ -13,9 +13,11 @@ import {
   HumanDesignGuideSection,
   type HDGuideSubTab,
 } from "@/components/panels/hd/HumanDesignGuideSection";
+import { HumanDesignCenterInspector } from "@/components/panels/hd/HumanDesignCenterInspector";
+import { HumanDesignGatesMatrix } from "@/components/panels/hd/HumanDesignGatesMatrix";
 import { HD_TYPE_GUIDES } from "@/lib/data/humanDesignGuideDB";
 import { MotionStaggerGrid, MotionStaggerItem } from "@/components/common/MotionPrimitives";
-import { Activity, Compass, Fingerprint, Layers, Pause, Play, Sparkles, X, Zap } from "lucide-react";
+import { Compass, Fingerprint, Hash, Layers, Pause, Play, Sparkles, X, Zap } from "lucide-react";
 
 type HDLayerFilter = "all" | "design" | "pers" | "complete";
 
@@ -236,6 +238,7 @@ function canonicalChannelId(a: number, b: number): string {
 export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
   const [layerFilter, setLayerFilter] = useState<HDLayerFilter>("all");
   const [isAnimPlaying, setIsAnimPlaying] = useState<boolean>(true);
+  const [showGateNumbers, setShowGateNumbers] = useState<boolean>(false);
   const [selectedCenter, setSelectedCenter] = useState<HDCenterKey>(
     hd.definedCenters[0] || "sacral"
   );
@@ -289,15 +292,6 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
   }, []);
 
   const focusedCenter = CENTERS_META.find((c) => c.key === selectedCenter) || CENTERS_META[0];
-  const isFocusedDefined = definedSet.has(focusedCenter.key);
-
-  // Active gates inside the currently focused center
-  const activeGatesInCenter = useMemo(() => {
-    const allActive = new Set([...designGateSet, ...persGateSet]);
-    return [...allActive]
-      .filter((g) => HD_GATES_DB[g]?.center === selectedCenter)
-      .sort((a, b) => a - b);
-  }, [designGateSet, persGateSet, selectedCenter]);
 
   const getGateMode = (g: number): "none" | "design" | "pers" | "both" => {
     const d = designGateSet.has(g);
@@ -738,15 +732,30 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
                 </button>
               ))}
             </div>
-            <button
-              type="button"
-              onClick={() => setIsAnimPlaying((v) => !v)}
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md btn-secondary text-[10.5px] font-semibold cursor-pointer transition-colors"
-              title={isAnimPlaying ? "暫停能量流動畫" : "播放能量流動畫"}
-            >
-              {isAnimPlaying ? <Pause className="w-3 h-3 tone-brand" /> : <Play className="w-3 h-3 tone-jade" />}
-              {isAnimPlaying ? "流動中" : "已暫停"}
-            </button>
+            <div className="inline-flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => setShowGateNumbers((v) => !v)}
+                className={`inline-flex items-center gap-1 px-2 py-1 rounded-md text-[10.5px] font-semibold cursor-pointer transition-colors border ${
+                  showGateNumbers
+                    ? "btn-imperial border-transparent"
+                    : "btn-secondary border-[var(--border-subtle)]"
+                }`}
+                title="在人體圖上顯示或隱藏已啟動閘門編號"
+              >
+                <Hash className="w-3 h-3" />
+                閘門號
+              </button>
+              <button
+                type="button"
+                onClick={() => setIsAnimPlaying((v) => !v)}
+                className="inline-flex items-center gap-1 px-2 py-1 rounded-md btn-secondary text-[10.5px] font-semibold cursor-pointer transition-colors"
+                title={isAnimPlaying ? "暫停能量流動畫" : "播放能量流動畫"}
+              >
+                {isAnimPlaying ? <Pause className="w-3 h-3 tone-brand" /> : <Play className="w-3 h-3 tone-jade" />}
+                {isAnimPlaying ? "流動中" : "已暫停"}
+              </button>
+            </div>
           </div>
 
           {/* Sacred Drafting Canvas Stage */}
@@ -1095,6 +1104,92 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
 
               {/* 9 Crystal-Cut Interactive Energy Centers */}
               {CENTERS_META.map((c) => renderShape(c))}
+
+              {/* Crisp Gate-Number Badges on Focused/Hovered Channels or when Gate Overlay is Enabled */}
+              {CHANNEL_TRACKS.map((tr) => {
+                const canonId = canonicalChannelId(tr.gateA, tr.gateB);
+                const isActiveInspect = focusedChannelId === canonId || hoveredChannelId === canonId;
+                const rawModeA = getGateMode(tr.gateA);
+                const rawModeB = getGateMode(tr.gateB);
+                const showA = isActiveInspect || (showGateNumbers && rawModeA !== "none");
+                const showB = isActiveInspect || (showGateNumbers && rawModeB !== "none");
+                if (!showA && !showB) return null;
+
+                const pa = CENTER_POS[tr.centerA];
+                const pb = CENTER_POS[tr.centerB];
+                const dx = pb.x - pa.x;
+                const dy = pb.y - pa.y;
+                const len = Math.hypot(dx, dy) || 1;
+                const nx = (-dy / len) * tr.offset;
+                const ny = (dx / len) * tr.offset;
+                const x1 = pa.x + nx;
+                const y1 = pa.y + ny;
+                const x2 = pb.x + nx;
+                const y2 = pb.y + ny;
+
+                const gxA = x1 + (x2 - x1) * 0.3;
+                const gyA = y1 + (y2 - y1) * 0.3;
+                const gxB = x1 + (x2 - x1) * 0.7;
+                const gyB = y1 + (y2 - y1) * 0.7;
+
+                const badgeFill = (m: "none" | "design" | "pers" | "both") =>
+                  m === "design"
+                    ? "#b83227"
+                    : m === "both"
+                    ? "#b9842c"
+                    : m === "pers"
+                    ? "#231c15"
+                    : "var(--bg-card)";
+
+                return (
+                  <g key={`gbadge-${tr.id}`} style={{ pointerEvents: "none" }}>
+                    {showA && (
+                      <g>
+                        <circle
+                          cx={gxA}
+                          cy={gyA}
+                          r={isActiveInspect ? 7.6 : 6.4}
+                          fill={badgeFill(rawModeA)}
+                          stroke={rawModeA === "none" ? "var(--border-strong)" : "#fdf8ee"}
+                          strokeWidth={isActiveInspect ? 1.3 : 1}
+                        />
+                        <text
+                          x={gxA}
+                          y={gyA + 2.7}
+                          textAnchor="middle"
+                          fontSize={isActiveInspect ? "7.6" : "6.8"}
+                          fontWeight="800"
+                          fill={rawModeA === "none" ? "var(--text-muted)" : "#fffaf0"}
+                        >
+                          {tr.gateA}
+                        </text>
+                      </g>
+                    )}
+                    {showB && (
+                      <g>
+                        <circle
+                          cx={gxB}
+                          cy={gyB}
+                          r={isActiveInspect ? 7.6 : 6.4}
+                          fill={badgeFill(rawModeB)}
+                          stroke={rawModeB === "none" ? "var(--border-strong)" : "#fdf8ee"}
+                          strokeWidth={isActiveInspect ? 1.3 : 1}
+                        />
+                        <text
+                          x={gxB}
+                          y={gyB + 2.7}
+                          textAnchor="middle"
+                          fontSize={isActiveInspect ? "7.6" : "6.8"}
+                          fontWeight="800"
+                          fill={rawModeB === "none" ? "var(--text-muted)" : "#fffaf0"}
+                        >
+                          {tr.gateB}
+                        </text>
+                      </g>
+                    )}
+                  </g>
+                );
+              })}
             </svg>
           </m.div>
 
@@ -1204,6 +1299,11 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
                     }}
                   />
                   <span>{c.short}</span>
+                  {(centerGateCountMap[c.key] || 0) > 0 && (
+                    <span className={`font-mono text-[9.5px] ${isSel ? "opacity-85" : "text-[var(--text-muted)]"}`}>
+                      {centerGateCountMap[c.key]}
+                    </span>
+                  )}
                 </button>
               );
             })}
@@ -1215,7 +1315,7 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
           {/* Desktop 9-Center Quick Selector Rail (complements SVG click) */}
           <div className="hidden lg:flex flex-wrap items-center gap-1.5 surface-card rounded-xl p-2.5 border border-[var(--border-subtle)]">
             <span className="text-[10.5px] font-bold text-[var(--text-muted)] px-1 mr-0.5">
-              九大中心速切：
+              九大中心（有色 {hd.definedCenters.length} · 空白 {9 - hd.definedCenters.length}）：
             </span>
             {CENTERS_META.map((c) => {
               const isDef = definedSet.has(c.key);
@@ -1242,151 +1342,42 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
                     }}
                   />
                   <span>{c.short}</span>
+                  {(centerGateCountMap[c.key] || 0) > 0 && (
+                    <span className={`font-mono text-[9.5px] ${isSel ? "opacity-85" : "text-[var(--text-muted)]"}`}>
+                      {centerGateCountMap[c.key]}
+                    </span>
+                  )}
                 </button>
               );
             })}
           </div>
 
-          {/* Selected Center Plain Explainer + Active Gates in this Center */}
-          <div
-            key={focusedCenter.key}
-            className="surface-card rounded-xl p-4 sm:p-5 border border-[var(--accent-gold)]/55 space-y-3 animate-scroll-reveal"
-          >
-            <div className="flex items-center justify-between gap-2 flex-wrap">
-              <div className="font-serif-editorial font-bold text-base sm:text-lg flex items-center gap-2">
-                <span
-                  className="w-3 h-3 rounded-sm inline-block shrink-0"
-                  style={{
-                    backgroundColor: isFocusedDefined ? focusedCenter.definedColor : "transparent",
-                    border: `2px solid ${focusedCenter.definedColor}`,
-                  }}
-                />
-                {focusedCenter.name}（{focusedCenter.en}）
-              </div>
-              <span
-                className={`text-xs px-2.5 py-0.5 rounded-full font-bold ${
-                  isFocusedDefined ? "pill-gold" : "pill-indigo"
-                }`}
-              >
-                {isFocusedDefined ? "● 有色（穩定定義）" : "○ 空白（開放智慧）"}
-              </span>
-            </div>
-
-            <p className="text-xs sm:text-sm leading-relaxed">
-              {isFocusedDefined ? focusedCenter.definedText : focusedCenter.undefinedText}
-            </p>
-
-            {/* Active Gates inside this Center */}
-            <div className="pt-2 border-t border-[var(--border-subtle)] space-y-1.5">
-              <div className="text-[11px] font-bold text-[var(--text-muted)]">
-                本中心已啟動閘門（點擊查看對應易經卦與天賦）：
-              </div>
-              {activeGatesInCenter.length > 0 ? (
-                <div className="flex flex-wrap gap-1.5">
-                  {activeGatesInCenter.map((g) => {
-                    const mode = getGateMode(g);
-                    const isSelG = selectedGate === g;
-                    return (
-                      <button
-                        key={g}
-                        type="button"
-                        onClick={() => setSelectedGate(g)}
-                        className={`text-[11px] px-2.5 py-1 rounded-full font-bold transition-all cursor-pointer flex items-center gap-1 border active:scale-95 ${
-                          isSelG
-                            ? "btn-imperial border-transparent"
-                            : mode === "design"
-                            ? "pill-cinnabar"
-                            : mode === "both"
-                            ? "pill-gold"
-                            : "surface-elevated border-[var(--border-strong)]"
-                        }`}
-                      >
-                        <span className="font-mono">{g}</span>
-                        <span>{HD_GATES_DB[g]?.theme.slice(0, 4)}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              ) : (
-                <span className="text-[11px] text-[var(--text-muted)]">
-                  本中心無固定啟動閘門（完全開放吸收中心，對外界環境高度敏銳）。
-                </span>
-              )}
-            </div>
-          </div>
-
-          {/* Connected Channels (Clickable to highlight on BodyGraph + Circuit Tag!) */}
-          <div className="surface-card rounded-xl p-4 sm:p-5 space-y-3">
-            <div className="flex items-center justify-between flex-wrap gap-2">
-              <h4 className="font-serif-editorial font-bold text-sm sm:text-base flex items-center gap-2">
-                <Activity className="w-4 h-4 tone-cinnabar" />
-                你已接通的天賦通道（共 {hd.channels.length} 條）
-              </h4>
-              <span className="text-[11px] text-[var(--text-muted)]">點擊通道即時在人體圖上發光高亮</span>
-            </div>
-
-            {hd.channels.length > 0 ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                {hd.channels.map((ch) => {
-                  const canon = canonicalChannelId(ch.gates[0], ch.gates[1]);
-                  const dbMeta = channelMetaMap.get(canon);
-                  const isFocus = focusedChannelId === canon;
-                  return (
-                    <button
-                      key={ch.id}
-                      type="button"
-                      onClick={() => {
-                        setFocusedChannelId(isFocus ? null : canon);
-                        setSelectedCenter(ch.centers[0]);
-                      }}
-                      className={`text-left rounded-xl p-3 text-xs space-y-1.5 transition-all cursor-pointer border active:scale-[0.99] ${
-                        isFocus
-                          ? "antique-frame border-[var(--accent-cinnabar)] "
-                          : "surface-elevated border-transparent hover:border-[var(--border-strong)]"
-                      }`}
-                    >
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="font-serif-editorial font-bold text-sm tone-cinnabar flex items-center gap-1">
-                          <Zap className="w-3.5 h-3.5 tone-gold shrink-0" />
-                          {ch.name}
-                        </span>
-                        <span className="font-mono text-[11px] px-2 py-0.5 rounded surface-card font-bold">
-                          {ch.id}
-                        </span>
-                      </div>
-                      {(ch.circuit || ch.channelType || dbMeta) && (
-                        <div className="flex items-center gap-1.5 flex-wrap text-[10px]">
-                          {(ch.circuit || dbMeta?.circuit) && (
-                            <span className="px-1.5 py-0.5 rounded pill-indigo font-bold">
-                              {ch.circuit || dbMeta?.circuit}
-                            </span>
-                          )}
-                          {ch.channelType && (
-                            <span className="px-1.5 py-0.5 rounded pill-gold font-bold">
-                              {ch.channelType}
-                            </span>
-                          )}
-                          {dbMeta?.centers && (
-                            <span className="text-[var(--text-muted)]">{dbMeta.centers}</span>
-                          )}
-                        </div>
-                      )}
-                      {ch.keynote && (
-                        <div className="text-[10.5px] font-medium text-[var(--text-main)]/85">
-                          核心主旨：{ch.keynote}
-                        </div>
-                      )}
-                      <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">{ch.theme}</p>
-                    </button>
-                  );
-                })}
-              </div>
-            ) : (
-              <p className="text-xs text-[var(--text-muted)]">
-                無固定接通通道（反映者格局），你的天賦會隨流日行星過境而多元流動。
-              </p>
-            )}
-          </div>
+          <HumanDesignCenterInspector
+            hd={hd}
+            hdStructure={hdStructure}
+            centersMeta={CENTERS_META}
+            definedSet={definedSet}
+            designGateSet={designGateSet}
+            persGateSet={persGateSet}
+            bridgingChannelSet={bridgingChannelSet}
+            selectedCenter={selectedCenter}
+            selectedGate={selectedGate}
+            focusedChannelId={focusedChannelId}
+            onSelectCenter={(key) => {
+              setSelectedCenter(key);
+              setFocusedChannelId(null);
+            }}
+            onSelectGate={(g) => setSelectedGate(g)}
+            onFocusChannel={(cid) => setFocusedChannelId(cid)}
+            onJumpToGatesTab={(g) => {
+              setSelectedGate(g);
+              setDeepTab("gates");
+              if (typeof document !== "undefined") {
+                document.getElementById("hd-deep-workbench")?.scrollIntoView({ behavior: "smooth", block: "start" });
+              }
+            }}
+            onJumpToCenterGuide={() => jumpToGuide("definitions")}
+          />
 
           {/* Profile & Incarnation Cross — moved into Unified 4-Tab Deep Workbench below */}
         </div>
@@ -1767,187 +1758,20 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
         )}
 
         {deepTab === "gates" && (
-          <div className="surface-card rounded-xl p-4 sm:p-5 space-y-3.5">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h4 className="font-serif-editorial font-bold text-sm sm:text-base flex items-center gap-2">
-            <Sparkles className="w-4 h-4 tone-gold" />
-            雙側 26 星閘門明細（紅星＝潛意識設計 ｜ 黑星＝意識個性）
-          </h4>
-          <span className="text-[11px] text-[var(--text-muted)]">點擊任一閘門查看對應易經卦與高低頻解說</span>
-        </div>
-
-        {(() => {
-          const insp = buildGateDeepInspection(hd, selectedGate);
-          if (!insp) return null;
-          return (
-            <div
-              key={`gate-${selectedGate}`}
-              className="surface-elevated rounded-xl p-4 border border-[var(--accent-gold)]/50 space-y-2.5 text-xs animate-scroll-reveal"
-            >
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <strong className="font-serif-editorial text-sm sm:text-[15px] tone-cinnabar">
-                  {insp.ichingUnicode} 第 {insp.gate} 號閘門 · {insp.theme}
-                </strong>
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="text-[10.5px] px-2 py-0.5 rounded-full pill-indigo font-bold">
-                    {insp.centerName}
-                  </span>
-                  <span className="text-[10.5px] px-2 py-0.5 rounded-full pill-gold font-bold">
-                    《周易・{insp.ichingName}》
-                  </span>
-                </div>
-              </div>
-
-              {insp.activations.length > 0 && (
-                <div className="space-y-1.5 pt-0.5">
-                  {insp.activations.map((act, i) => (
-                    <div
-                      key={`${act.side}-${act.planet}-${i}`}
-                      className="surface-card rounded-lg px-3 py-2 border border-[var(--border-subtle)] space-y-0.5"
-                    >
-                      <div className="flex flex-wrap items-center justify-between gap-1.5">
-                        <span className={`font-bold text-[11px] ${act.side === "設計紅星" ? "tone-cinnabar" : "tone-gold"}`}>
-                          {act.side} · {act.symbol} {act.planet}（{insp.gate}.{act.line}）
-                        </span>
-                        <span className="text-[10.5px] text-[var(--text-muted)] font-medium">
-                          {act.lineTitle}
-                        </span>
-                      </div>
-                      <p className="text-[11px] leading-relaxed text-[var(--text-secondary)]">
-                        {act.linePlainGuide}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              )}
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                <div className="rounded-lg px-3 py-2 pill-jade leading-relaxed">
-                  <strong>高頻天賦：</strong>
-                  {insp.gift}
-                </div>
-                <div className="rounded-lg px-3 py-2 pill-cinnabar leading-relaxed">
-                  <strong>低頻提醒：</strong>
-                  {insp.shadow}
-                </div>
-              </div>
-
-              {insp.channels.length > 0 && (
-                <div className="space-y-1">
-                  {insp.channels.map((ch) => (
-                    <div
-                      key={ch.channelId}
-                      className="rounded-lg px-3 py-2 surface-card border border-[var(--border-subtle)] text-[11px] leading-relaxed space-y-0.5"
-                    >
-                      <div className="flex flex-wrap items-center justify-between gap-1.5">
-                        <span className="font-bold text-[var(--text-main)]">
-                          所屬通道：{ch.channelId} {ch.channelName}（{ch.circuit}・{ch.channelType}）
-                        </span>
-                        <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${ch.isComplete ? "pill-jade" : "pill-neutral"}`}>
-                          {ch.isComplete ? "本命已完整接通" : `懸掛閘門・對岸第 ${ch.partnerGate} 號（${ch.partnerIching}）`}
-                        </span>
-                      </div>
-                      <p className="text-[var(--text-muted)]">{ch.keynote}</p>
-                    </div>
-                  ))}
-                </div>
-              )}
-
-              {insp.geneKey && (
-                <div className="rounded-lg px-3 py-2 surface-card border border-[var(--border-subtle)] space-y-1 text-[11px]">
-                  <div className="flex flex-wrap items-center gap-1.5 font-serif-editorial font-bold">
-                    <span className="text-[var(--text-muted)] font-sans text-[10.5px]">基因天命光譜：</span>
-                    <span className="tone-cinnabar">{insp.geneKey.shadowZh.split("（")[0]}</span>
-                    <span className="opacity-50">→</span>
-                    <span className="tone-jade">{insp.geneKey.giftZh.split("（")[0]}</span>
-                    <span className="opacity-50">→</span>
-                    <span className="tone-gold">{insp.geneKey.siddhiZh.split("（")[0]}</span>
-                  </div>
-                  <p className="text-[var(--text-secondary)] leading-relaxed">{insp.geneKey.upgradePractice}</p>
-                </div>
-              )}
-
-              <div className="pt-1.5 border-t border-[var(--border-subtle)]/80 space-y-0.5 text-[10.5px] leading-relaxed text-[var(--text-muted)]">
-                <p>
-                  <span className="font-semibold tone-gold">周易原典：</span>
-                  卦辭「{insp.ichingGuaCi}」｜大象「{insp.ichingXiangZhuan}」
-                </p>
-                <p>
-                  <span className="font-semibold tone-indigo">典籍出處：</span>
-                  {insp.classicalProvenance}
-                </p>
-              </div>
-            </div>
-          );
-        })()}
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="space-y-1.5">
-            <div className="text-xs font-bold tone-cinnabar">設計 Design（紅 · 出生前 88°）</div>
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5 text-xs">
-              {hd.design.map((a) => {
-                const isSel = selectedGate === a.gate;
-                return (
-                  <button
-                    key={`d-${a.planet}`}
-                    type="button"
-                    onClick={() => {
-                      setSelectedGate(a.gate);
-                      const c = HD_GATES_DB[a.gate]?.center;
-                      if (c) setSelectedCenter(c);
-                    }}
-                    className={`rounded-lg px-2.5 py-1.5 flex items-center justify-between cursor-pointer border transition-all active:scale-95 ${
-                      isSel
-                        ? "bg-[var(--accent-cinnabar-bg)] border-[var(--accent-cinnabar)]"
-                        : "surface-elevated border-transparent hover:border-[var(--border-strong)]"
-                    }`}
-                  >
-                    <span className="text-[var(--text-muted)]">
-                      {a.symbol} {a.planet}
-                    </span>
-                    <span className="font-mono font-bold tone-cinnabar">
-                      {a.gate}.{a.line}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div className="space-y-1.5">
-            <div className="text-xs font-bold tone-gold">個性 Personality（黑 · 出生當下）</div>
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5 text-xs">
-              {hd.personality.map((a) => {
-                const isSel = selectedGate === a.gate;
-                return (
-                  <button
-                    key={`p-${a.planet}`}
-                    type="button"
-                    onClick={() => {
-                      setSelectedGate(a.gate);
-                      const c = HD_GATES_DB[a.gate]?.center;
-                      if (c) setSelectedCenter(c);
-                    }}
-                    className={`rounded-lg px-2.5 py-1.5 flex items-center justify-between cursor-pointer border transition-all active:scale-95 ${
-                      isSel
-                        ? "bg-[var(--accent-gold-bg)] border-[var(--accent-gold)]"
-                        : "surface-elevated border-transparent hover:border-[var(--border-strong)]"
-                    }`}
-                  >
-                    <span className="text-[var(--text-muted)]">
-                      {a.symbol} {a.planet}
-                    </span>
-                    <span className="font-mono font-bold tone-gold">
-                      {a.gate}.{a.line}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      </div>
-
+          <HumanDesignGatesMatrix
+            hd={hd}
+            selectedGate={selectedGate}
+            designGateSet={designGateSet}
+            persGateSet={persGateSet}
+            onSelectGate={(g) => setSelectedGate(g)}
+            onSelectCenter={(c) => setSelectedCenter(c)}
+            onFocusChannel={(cid) => {
+              setFocusedChannelId(cid);
+              if (typeof document !== "undefined") {
+                document.getElementById("hd-bodygraph-stage")?.scrollIntoView({ behavior: "smooth", block: "start" });
+              }
+            }}
+          />
         )}
 
         {deepTab === "transits" && <HumanDesignTransitCard hd={hd} />}
