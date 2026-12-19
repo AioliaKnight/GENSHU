@@ -1,5 +1,10 @@
 # Changelog
 
+## [v12.87] - 2026-12-20 (`package.json` `12.1.77`)
+### Fixed & Verified — 全庫 86 套資料庫完整度稽核補齊與 `kb:audit` 永久護欄升級
+- **補齊易經摘要計數（`unifiedKnowledgeRegistry.ts`）**：將《卜筮正宗・黃金策》6 分科與《焦氏易林》16 意象（+22 條）正式計入 `getUnifiedKnowledgeSummary()` 之 `iching64` 總表，確保全數 18 組新擴充資料表 100% 納入統計與 `⌘K` 檢索。
+- **升級 `scripts/sync-knowledge-db.mjs`（`npm run kb:audit`）**：新增 `v12.82`–`v12.86` 全部 10 套新原典庫的精準筆數與結構斷言（子平神峰 28、希臘化點星 24、紫微雙星 24、吠陀瑜伽 22、中州星系 72、盲派淵海 17、占星五書飛宮 22、傑米尼 14、黃金策易林 22、協紀三要 20），並確認全站 0 孤立資料庫檔、0 重複 ruleId。
+
 ## [v12.86] - 2026-12-19 (`package.json` `12.1.76`)
 ### Added — 六大東西方經典原典全面建庫（80 → 86 套資料庫）並實戰接入全站面板與四幕敘事
 - **王亭之《中州派六十星系》（`ziweiSixtyStarSystemsDB.ts`）**：完整 60 組星系（`ZZ60-01`–`ZZ60-60`）三階段演化劇本與喜忌輔星矩陣，實戰接入 `ZiWeiClassicsAndSiHuaSection.tsx` 與四幕合參敘事。

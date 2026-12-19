@@ -195,11 +195,13 @@ export function getKnowledgeBaseStats(): KnowledgeBaseStats {
     { key: "runes24", label: "古弗薩克 24 盧恩符文石", count: ELDER_FUTHARK_24.length, domain: "盧恩" },
     {
       key: "iching64",
-      label: "《周易》64卦・《大象傳》・《增刪卜易》16法・《大六壬指南》12天將與9宗門",
+      label: "《周易》64卦・《大象傳》・《增刪卜易》16法・《黃金策》6科・《焦氏易林》16象・《大六壬指南》12將9門",
       count:
         Object.keys(ICHING_64_DB).length +
         Object.keys(ZHOUYI_DAXIANG_64_DB).length +
         ZENGSHAN_BUYI_16_RULES.length +
+        HUANGJINCE_6_DOMAINS_DB.length +
+        JIAOSHI_YILIN_16_IMAGES_DB.length +
         DALIUREN_12_GENERALS_DB.length +
         DALIUREN_9_METHODS_DB.length,
       domain: "易經六壬",

@@ -453,6 +453,75 @@ async function auditLocalDatabases() {
     );
   }
 
+  // v12.82-v12.86 expanded classical DB structural audits
+  const zpTxt = fs.readFileSync(path.join(DATA_DIR, "baziZipingShenfengCanonDB.ts"), "utf8");
+  const zpCount = (zpTxt.match(/ruleId:\s*"ZPZQ-\d+"/g) || []).length;
+  const sfCount = (zpTxt.match(/ruleId:\s*"SFTK-\d+"/g) || []).length;
+  if (zpCount !== 18 || sfCount !== 10) {
+    throw new Error(`Expected 18 Ziping + 10 Shenfeng canons, found ${zpCount}/${sfCount}`);
+  }
+
+  const helTxt = fs.readFileSync(path.join(DATA_DIR, "astroHellenisticCanonDB.ts"), "utf8");
+  const lotCount = (helTxt.match(/code:\s*"LOT-\d+"/g) || []).length;
+  const royalStarCount = (helTxt.match(/code:\s*"STAR-\d+"/g) || []).length;
+  if (lotCount !== 12 || royalStarCount !== 12) {
+    throw new Error(`Expected 12 Hermetic Lots + 12 Classical Fixed Stars, found ${lotCount}/${royalStarCount}`);
+  }
+
+  const zwDualTxt = fs.readFileSync(path.join(DATA_DIR, "ziweiDualStar24DB.ts"), "utf8");
+  const zwDualCount = (zwDualTxt.match(/ruleId:\s*"ZWDS-\d+"/g) || []).length;
+  if (zwDualCount !== 24) {
+    throw new Error(`Expected 24 Ziwei Dual-Star Pairs, found ${zwDualCount}`);
+  }
+
+  const vyTxt = fs.readFileSync(path.join(DATA_DIR, "vedicClassicalYogasDB.ts"), "utf8");
+  const vy22Count = (vyTxt.match(/ruleId:\s*"JYOGA-\d+"/g) || []).length;
+  if (vy22Count !== 22) {
+    throw new Error(`Expected 22 Vedic BPHS Classical Yogas, found ${vy22Count}`);
+  }
+
+  const zzTxt = fs.readFileSync(path.join(DATA_DIR, "ziweiSixtyStarSystemsDB.ts"), "utf8");
+  const zzPairCount = (zzTxt.match(/branches:\s*\["[^"]+",\s*"[^"]+"\]/g) || []).length;
+  if (zzPairCount < 30) {
+    throw new Error(`Expected >= 30 Zhongzhou branch pairs (>=60 star systems), found ${zzPairCount}`);
+  }
+
+  const mpTxt = fs.readFileSync(path.join(DATA_DIR, "baziMangpaiZuogongCanonDB.ts"), "utf8");
+  const mpCount = (mpTxt.match(/ruleId:\s*"MPZG-\d+"/g) || []).length;
+  const yhCount = (mpTxt.match(/ruleId:\s*"YHZP-\d+"/g) || []).length;
+  if (mpCount !== 5 || yhCount !== 12) {
+    throw new Error(`Expected 5 Mangpai Zuogong + 12 Yuanhai/Qianli verses, found ${mpCount}/${yhCount}`);
+  }
+
+  const dlTxt = fs.readFileSync(path.join(DATA_DIR, "astroDorotheusLillyCanonDB.ts"), "utf8");
+  const doroCount = (dlTxt.match(/ruleId:\s*"DORO-\d+"/g) || []).length;
+  const lillyCount = (dlTxt.match(/ruleId:\s*"LILLY-\d+"/g) || []).length;
+  const bonattiCount = (dlTxt.match(/ruleId:\s*"BONATTI-\d+"/g) || []).length;
+  if (doroCount !== 4 || lillyCount !== 12 || bonattiCount !== 6) {
+    throw new Error(`Expected 4 Dorotheus + 12 Lilly + 6 Bonatti records, found ${doroCount}/${lillyCount}/${bonattiCount}`);
+  }
+
+  const jmTxt = fs.readFileSync(path.join(DATA_DIR, "vedicJaiminiKarakasDB.ts"), "utf8");
+  const jmRoleCount = (jmTxt.match(/ruleId:\s*"JAIMINI-\d+"/g) || []).length;
+  const akCount = (jmTxt.match(/ruleId:\s*"AK-[A-Z]+"/g) || []).length;
+  if (jmRoleCount !== 7 || akCount !== 7) {
+    throw new Error(`Expected 7 Jaimini Karakas + 7 AK lessons, found ${jmRoleCount}/${akCount}`);
+  }
+
+  const hjcTxt = fs.readFileSync(path.join(DATA_DIR, "ichingHuangjinceYilinDB.ts"), "utf8");
+  const hjcCount = (hjcTxt.match(/ruleId:\s*"HJC-\d+"/g) || []).length;
+  const yilinCount = (hjcTxt.match(/ruleId:\s*"YILIN-\d+"/g) || []).length;
+  if (hjcCount !== 6 || yilinCount !== 16) {
+    throw new Error(`Expected 6 Huangjince domains + 16 Yilin images, found ${hjcCount}/${yilinCount}`);
+  }
+
+  const xjTxt = fs.readFileSync(path.join(DATA_DIR, "fengShuiXiejiSanyaoDB.ts"), "utf8");
+  const xjCount = (xjTxt.match(/ruleId:\s*"XIEJI-\d+"/g) || []).length;
+  const syCount = (xjTxt.match(/ruleId:\s*"SANYAO-\d+"/g) || []).length;
+  if (xjCount !== 12 || syCount !== 8) {
+    throw new Error(`Expected 12 Xieji Jianchu + 8 Yangzhai Sanyao rules, found ${xjCount}/${syCount}`);
+  }
+
   const totalBytes = fileStats.reduce((s, f) => s + f.bytes, 0);
   const totalLines = fileStats.reduce((s, f) => s + f.lines, 0);
 
@@ -482,6 +551,16 @@ async function auditLocalDatabases() {
       baziLifeStages12: lsCount,
       geneKeys64: gkCount,
       tarot78Cards: tarotTotalCount,
+      zipingShenfeng28: zpCount + sfCount,
+      hellenisticLotsStars24: lotCount + royalStarCount,
+      ziweiDualStars24: zwDualCount,
+      vedicYogas22: vy22Count,
+      zhongzhouSystems72: zzPairCount * 2,
+      mangpaiYuanhai17: mpCount + yhCount,
+      dorotheusLillyBonatti22: doroCount + lillyCount + bonattiCount,
+      jaiminiKarakas14: jmRoleCount + akCount,
+      huangjinceYilin22: hjcCount + yilinCount,
+      xiejiSanyao20: xjCount + syCount,
     },
     files: fileStats,
   };
@@ -501,7 +580,7 @@ async function main() {
     `✓ Audited ${audit.dbFileCount} classical DB modules (${(audit.totalBytes / 1024).toFixed(1)} KB, ${audit.totalLines.toLocaleString()} lines).`,
   );
   console.log(
-    `✓ Verified classical book counts: 窮通=${audit.verifiedCanons.qiongtong120}, 三命日時=${audit.verifiedCanons.sanmingRishi120}, 滴天髓=${audit.verifiedCanons.ditiansui10}, 八字神煞=${audit.verifiedCanons.baziShenSha24}, 紫微古賦=${audit.verifiedCanons.ziweiClassics}, 紫微飛星四化=${audit.verifiedCanons.ziweiFlyingSiHua48}, 奇門81格=${audit.verifiedCanons.qimen81Patterns}, 大六壬=${audit.verifiedCanons.daliurenGenerals12}+${audit.verifiedCanons.daliurenMethods9}, 周易大象=${audit.verifiedCanons.zhouyiDaxiang64}, 增刪=${audit.verifiedCanons.zengshanRules16}, 黃道旬度=${audit.verifiedCanons.zodiacDecans}, 貝赫尼亞恆星=${audit.verifiedCanons.behenianFixedStars}, 吠陀大運=${audit.verifiedCanons.vedicDasha9}, 基因天命=${audit.verifiedCanons.geneKeys64}, 偉特塔羅=${audit.verifiedCanons.tarot78Cards}`,
+    `✓ Verified classical book counts: 窮通=${audit.verifiedCanons.qiongtong120}, 三命日時=${audit.verifiedCanons.sanmingRishi120}, 滴天髓=${audit.verifiedCanons.ditiansui10}, 八字神煞=${audit.verifiedCanons.baziShenSha24}, 紫微古賦=${audit.verifiedCanons.ziweiClassics}, 紫微飛星四化=${audit.verifiedCanons.ziweiFlyingSiHua48}, 奇門81格=${audit.verifiedCanons.qimen81Patterns}, 大六壬=${audit.verifiedCanons.daliurenGenerals12}+${audit.verifiedCanons.daliurenMethods9}, 周易大象=${audit.verifiedCanons.zhouyiDaxiang64}, 增刪=${audit.verifiedCanons.zengshanRules16}, 黃道旬度=${audit.verifiedCanons.zodiacDecans}, 貝赫尼亞恆星=${audit.verifiedCanons.behenianFixedStars}, 吠陀大運=${audit.verifiedCanons.vedicDasha9}, 基因天命=${audit.verifiedCanons.geneKeys64}, 偉特塔羅=${audit.verifiedCanons.tarot78Cards}, 子平神峰=${audit.verifiedCanons.zipingShenfeng28}, 希臘化點星=${audit.verifiedCanons.hellenisticLotsStars24}, 紫微雙星=${audit.verifiedCanons.ziweiDualStars24}, 吠陀瑜伽=${audit.verifiedCanons.vedicYogas22}, 中州星系=${audit.verifiedCanons.zhongzhouSystems72}, 盲派淵海=${audit.verifiedCanons.mangpaiYuanhai17}, 占星五書飛宮=${audit.verifiedCanons.dorotheusLillyBonatti22}, 傑米尼=${audit.verifiedCanons.jaiminiKarakas14}, 黃金策易林=${audit.verifiedCanons.huangjinceYilin22}, 協紀三要=${audit.verifiedCanons.xiejiSanyao20}`,
   );
 
   if (MODE === "audit") {
