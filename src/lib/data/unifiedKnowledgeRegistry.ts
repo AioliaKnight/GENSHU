@@ -90,6 +90,10 @@ import { ASTRO_MODERN_PSYCH_TRANSIT_20_DB } from "./astroModernPsychTransitDB";
 import { TAROT_MODERN_GREER_WEN_20_DB } from "./tarotModernGreerWenDB";
 import { HD_GENEKEYS_MODERN_18_DB } from "./humanDesignGeneKeysModernDB";
 import { FENGSHUI_TAKASHIMA_VEDIC_MODERN_18_DB } from "./fengShuiShenTakashimaVedicModernDB";
+import { BAZI_LANJIANG_YUZHAO_24_DB } from "./baziLanjiangYuzhaoCanonDB";
+import { ZIWEI_DOUSHU_GUJI_20_DB } from "./ziweiDoushuGujiCanonDB";
+import { ASTRO_FIRMICUS_MANILIUS_18_DB } from "./astroFirmicusManiliusCanonDB";
+import { BAZI_TEMPORAL_HARD_RULES } from "./baziTemporalHardRulesDB";
 import { VEDIC_NAVAMSHA_12_DB, VEDIC_SADE_SATI_PHASES_DB, VEDIC_TITHI_30_DB, VEDIC_YOGA_27_DB } from "./vedicPanchangDB";
 import { TWELVE_LIFE_STAGES_DB } from "./baziTwelveStagesDB";
 import { ZIWEI_CLASSICS_36_DB } from "./ziweiClassicsCanonDB";
@@ -242,7 +246,7 @@ export function getKnowledgeBaseStats(): KnowledgeBaseStats {
         MANGPAI_FIVE_ZUOGONG_DB.length +
         YUANHAI_QIANLI_12_VERSES.length +
         QIANLI_10_TENGOD_CANONS.length +
-        ZAOHUA_10_DAYMASTER_CANONS.length + BAZI_LIANG_MANGPAI_MODERN_20_DB.length,
+        ZAOHUA_10_DAYMASTER_CANONS.length + BAZI_LIANG_MANGPAI_MODERN_20_DB.length + BAZI_LANJIANG_YUZHAO_24_DB.length + BAZI_TEMPORAL_HARD_RULES.length,
       domain: "八字經典原典",
     },
     {
@@ -270,7 +274,7 @@ export function getKnowledgeBaseStats(): KnowledgeBaseStats {
         Object.keys(ZIWEI_SIHUA_48_DB).length +
         ZIWEI_DUAL_STAR_24_DB.length +
         ZIWEI_SIXTY_STAR_SYSTEMS_DB.length +
-        TAIWEI_GUSUI_20_CANONS.length + ZIWEI_QINTIAN_ZIHUA_MODERN_20_DB.length,
+        TAIWEI_GUSUI_20_CANONS.length + ZIWEI_QINTIAN_ZIHUA_MODERN_20_DB.length + ZIWEI_DOUSHU_GUJI_20_DB.length,
       domain: "紫微古賦",
     },
     {
@@ -326,7 +330,7 @@ export function getKnowledgeBaseStats(): KnowledgeBaseStats {
         DOROTHEUS_TRIPLICITY_4_DB.length +
         LILLY_HOUSE_RULER_12_DB.length +
         BONATTI_6_CONSIDERATIONS_DB.length +
-        VALENS_BONATTI_18_CANONS.length + ASTRO_MODERN_PSYCH_TRANSIT_20_DB.length + HD_GENEKEYS_MODERN_18_DB.length,
+        VALENS_BONATTI_18_CANONS.length + ASTRO_MODERN_PSYCH_TRANSIT_20_DB.length + HD_GENEKEYS_MODERN_18_DB.length + ASTRO_FIRMICUS_MANILIUS_18_DB.length,
       domain: "星盤與人類圖",
     },
     {
@@ -1579,6 +1583,94 @@ export function searchUnifiedKnowledge(rawQuery: string, limit = 18): UnifiedSea
         subtitle: ftv.modernApplication,
         snippet: `${ftv.corePrinciple} ${ftv.practicalStep}`,
         targetTab: ftv.domain === "高島商戰易斷" ? "iching" : ftv.domain === "白話吠陀大運" ? "numhd" : "iching",
+      });
+    }
+  }
+
+  for (const lj of BAZI_LANJIANG_YUZHAO_24_DB) {
+    if (
+      lj.ruleId.toLowerCase().includes(q) ||
+      lj.title.includes(q) ||
+      lj.sourceBook.includes(q) ||
+      lj.originalVerse.includes(q) ||
+      lj.keywords.some((k) => k.includes(q)) ||
+      q.includes("攔江網") ||
+      q.includes("玉照定真經")
+    ) {
+      hits.push({
+        id: `lj-${lj.ruleId}`,
+        source: `${lj.sourceBook} ${lj.ruleId}`,
+        title: `${lj.title}（${lj.precedenceTier}）`,
+        subtitle: lj.originalVerse,
+        snippet: `${lj.plainReadings[0]} 轉圜：${lj.mitigationCondition}`,
+        targetTab: "jiazi",
+      });
+    }
+  }
+
+  for (const dz of ZIWEI_DOUSHU_GUJI_20_DB) {
+    if (
+      dz.ruleId.toLowerCase().includes(q) ||
+      dz.title.includes(q) ||
+      dz.sourceBook.includes(q) ||
+      dz.originalVerse.includes(q) ||
+      dz.starTags.some((k) => k.includes(q)) ||
+      q.includes("斗數準繩") ||
+      q.includes("斗數發微論")
+    ) {
+      hits.push({
+        id: `dz-${dz.ruleId}`,
+        source: `${dz.sourceBook} ${dz.ruleId}`,
+        title: `${dz.title}（${dz.precedenceTier}）`,
+        subtitle: dz.originalVerse,
+        snippet: `${dz.plainReadings[0]} 轉圜：${dz.mitigationCondition}`,
+        targetTab: "ziwei",
+      });
+    }
+  }
+
+  for (const fm of ASTRO_FIRMICUS_MANILIUS_18_DB) {
+    if (
+      fm.ruleId.toLowerCase().includes(q) ||
+      fm.title.toLowerCase().includes(q) ||
+      fm.sourceBook.toLowerCase().includes(q) ||
+      fm.originalPrinciple.toLowerCase().includes(q) ||
+      fm.matchKeys.some((k) => k.toLowerCase().includes(q)) ||
+      q.includes("mathesis") ||
+      q.includes("tetrabiblos") ||
+      q.includes("christian astrology") ||
+      q.includes("數學八書") ||
+      q.includes("四書")
+    ) {
+      hits.push({
+        id: `fm-${fm.ruleId}`,
+        source: `${fm.sourceBook} ${fm.ruleId}`,
+        title: `${fm.title}（${fm.precedenceTier}）`,
+        subtitle: fm.originalPrinciple,
+        snippet: `${fm.plainReadings[0]} 轉圜：${fm.mitigationCondition}`,
+        targetTab: "numhd",
+      });
+    }
+  }
+
+  for (const bq of BAZI_TEMPORAL_HARD_RULES) {
+    if (
+      bq.ruleId.toLowerCase().includes(q) ||
+      bq.title.includes(q) ||
+      bq.classicBasis.includes(q) ||
+      bq.arbitrationRule.includes(q) ||
+      q.includes("baziqa") ||
+      q.includes("時序硬規則") ||
+      q.includes("歲運並臨") ||
+      q.includes("真太陽時")
+    ) {
+      hits.push({
+        id: `bq-${bq.ruleId}`,
+        source: `BaziQA v2.3.0 ${bq.ruleId} · ${bq.category}`,
+        title: bq.title,
+        subtitle: bq.classicBasis,
+        snippet: `${bq.arbitrationRule} 反事實檢核：${bq.counterfactualCheck}`,
+        targetTab: "jiazi",
       });
     }
   }

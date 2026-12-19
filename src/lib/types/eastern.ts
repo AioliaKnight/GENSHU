@@ -520,6 +520,17 @@ export interface ZiWeiResult {
     pressureScore: number;
   };
   patternBadges: string[];
+  /** 《斗數準繩 × 斗數發微論 × 骨髓賦補遺》動態匹配條文（v12.137） */
+  doushuGujiCitations?: {
+    ruleId: string;
+    sourceBook: string;
+    title: string;
+    originalVerse: string;
+    precedenceTier: string;
+    mitigationCondition: string;
+    plainReading: string;
+    modernAction: string;
+  }[];
 }
 
 export interface LiuYaoLine {

@@ -6,6 +6,7 @@ import type { BirthInput, ZiWeiPalaceView, ZiWeiResult } from "../types";
 import { computeTrueSolarTime } from "./trueSolarTime";
 
 import { ZIWEI_SIHUA_ZHONGZHOU as TEN_STEM_SIHUA } from "@/lib/engines/classicalConstants";
+import { lookupDoushuGujiCanons } from "../data/ziweiDoushuGujiCanonDB";
 
 export function calculateZiWei(input: BirthInput): ZiWeiResult {
   const trueSolar = computeTrueSolarTime(
@@ -354,5 +355,10 @@ export function calculateZiWei(input: BirthInput): ZiWeiResult {
       pressureScore: Math.max(20, Math.min(95, pressureScore)),
     },
     patternBadges: patternBadges.slice(0, 4),
+    doushuGujiCitations: lookupDoushuGujiCanons(
+      mingPalace.majorStars.map((s) => s.name),
+      `${astrolabe.chineseDate}|${mingPalace.earthlyBranch}|${astrolabe.fiveElementsClass}`,
+      2
+    ),
   };
 }

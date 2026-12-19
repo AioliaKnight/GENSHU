@@ -1,6 +1,7 @@
 import { evaluateBaziSihe } from "./baziSiheEngine";
 import { auditQiongtongAndDitiansui } from "../data/baziQiongtongDitiansuiDB";
 import { lookupSanmingRishi } from "../data/sanmingRishi120DB";
+import { lookupLanjiangYuzhaoCanons } from "../data/baziLanjiangYuzhaoCanonDB";
 import { Solar } from "lunar-typescript";
 import type { AnnualTransitProfile, BaziFacetItem, BaziResult, BirthInput, ClassicalCitation, DaYunItem, ElementName, FortuneKLinePoint, MonthlyTransitItem, PillarDetail, StartLuckInfo, TenGodClusterItem } from "../types";
 import { SIXTY_JIAZI_DB } from "../data/baziSixtyJiazi";
@@ -618,6 +619,18 @@ export function calculateBazi(input: BirthInput): BaziResult {
       plainTranslation: `白話講，這張【${dayGan}${GAN_ELEMENT[dayGan]}】盤最拿手的變現路徑是【${mangPaiWork.primaryType}】——把天生本事轉成實際成果靠這條主線；中晚年心境與生活重心則會逐步靠向身宮【${shenGongGZ}】的節奏。`,
       basis: `胎元${taiYuanGZ}｜胎息${taiXiGZ}｜命宮${mingGongGZ}｜身宮${shenGongGZ}`,
     },
+    ...lookupLanjiangYuzhaoCanons(
+      dayGan,
+      `${pillars[0].ganZhi}-${pillars[1].ganZhi}-${pillars[2].ganZhi}-${pillars[3].ganZhi}`,
+      2
+    ).map((c) => ({
+      book: c.sourceBook,
+      topic: `${c.title}（${c.ruleId} · ${c.precedenceTier}）`,
+      excerpt: `「${c.originalVerse}」`,
+      interpretation: `${c.plainReading} 轉圜條件：${c.mitigationCondition}`,
+      plainTranslation: c.actionGuidance,
+      basis: `${c.sourceBook} ${c.ruleId}｜優先層級：${c.precedenceTier}`,
+    })),
   ];
 
   // DaYun calculation via lunar-typescript (exact solar-term 3-day = 1-year 起運算法)

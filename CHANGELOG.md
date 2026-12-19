@@ -1,5 +1,13 @@
 # Changelog
 
+## [v12.137] — 2026-12-19 · Classical Canons Expansion (62 New Canons) & Narrative Diversity Upgrade
+- **3 New Classical Canon Databases (+62 Canons, 102 Audited Modules Total)**:
+  - `src/lib/data/baziLanjiangYuzhaoCanonDB.ts`: 24 canons from 《攔江網》(`LJ-01..12`) & 《玉照定真經》(`YZ-01..12`), each with 3 diversified plain-language variants, BaziQA `precedenceTier`, and `mitigationCondition`.
+  - `src/lib/data/ziweiDoushuGujiCanonDB.ts`: 20 canons from 《斗數準繩》《斗數發微論》《斗數骨髓賦補遺》(`DZ-01..20`), wired into `ziweiEngine.ts` (`doushuGujiCitations`).
+  - `src/lib/data/astroFirmicusManiliusCanonDB.ts`: 18 canons from Firmicus Maternus *Mathesis*, Ptolemy *Tetrabiblos*, and William Lilly *Christian Astrology* (`FM-01..18`).
+- **Deterministic Narrative Diversification Bank Expansion**: Expanded `src/lib/data/narrativeDiversificationDB.ts` to 14 BaZi mechanism openings, 12 closings, 5 `plainInsights` + 5 `modernActions` per mechanism pack, and 10 aligned + 10 divergent Dual-Oracle openings to eliminate boilerplate repetition across charts.
+- **Live Engine, Unified KB Search & Audit Integration**: Wired `lookupLanjiangYuzhaoCanons` into `baziEngine.ts` (`citations`), `lookupDoushuGujiCanons` into `ziweiEngine.ts` (`doushuGujiCitations`), indexed all 62 new canons + 12 BaziQA temporal rules in `unifiedKnowledgeRegistry.ts` (`searchUnifiedKnowledge`), updated `scripts/sync-knowledge-db.mjs` + `kbManifest.generated.ts`, and added regression Test 84 in `scripts/tests/01-classic-engines.mjs`.
+
 ## [v12.136] — 2026-12-20
 ### Added
 - **BaziQA v2.3.0 Three-Convention Time Engine (`src/lib/types/core.ts`, `src/lib/engines/trueSolarTime.ts`, `src/lib/engines/baziEngine.ts`, `src/lib/engines/ziweiEngine.ts`)**:

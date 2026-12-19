@@ -2364,4 +2364,84 @@ export async function run(ctx) {
       assert.notEqual(s.fullName, "歐陽靜");
     }
   });
+
+  await test("84. Classical Canons Expansion (Lanjiang/Yuzhao 24, Doushu Guji 20, Firmicus/Ptolemy/Lilly 18) & Narrative Diversity Bank", async () => {
+    const { BAZI_LANJIANG_YUZHAO_24_DB, lookupLanjiangYuzhaoCanons } = await import("@/lib/data/baziLanjiangYuzhaoCanonDB");
+    const { ZIWEI_DOUSHU_GUJI_20_DB, lookupDoushuGujiCanons } = await import("@/lib/data/ziweiDoushuGujiCanonDB");
+    const { ASTRO_FIRMICUS_MANILIUS_18_DB, lookupFirmicusManiliusCanons } = await import("@/lib/data/astroFirmicusManiliusCanonDB");
+    const {
+      BAZI_MECHANISM_OPENINGS,
+      BAZI_MECHANISM_CLOSINGS,
+      CLASSICAL_MECHANISM_VARIANT_BANK,
+      DUAL_ORACLE_VERDICT_OPENINGS,
+    } = await import("@/lib/data/narrativeDiversificationDB");
+    const { searchUnifiedKnowledge } = await import("@/lib/data/unifiedKnowledgeRegistry");
+    const { calculateBazi } = await import("@/lib/engines/baziEngine");
+    const { calculateZiWei } = await import("@/lib/engines/ziweiEngine");
+
+    assert.equal(BAZI_LANJIANG_YUZHAO_24_DB.length, 24, "BAZI_LANJIANG_YUZHAO_24_DB must contain 24 canons");
+    assert.equal(ZIWEI_DOUSHU_GUJI_20_DB.length, 20, "ZIWEI_DOUSHU_GUJI_20_DB must contain 20 canons");
+    assert.equal(ASTRO_FIRMICUS_MANILIUS_18_DB.length, 18, "ASTRO_FIRMICUS_MANILIUS_18_DB must contain 18 canons");
+
+    for (const c of BAZI_LANJIANG_YUZHAO_24_DB) {
+      assert.equal(c.plainReadings.length, 3, `${c.ruleId} must provide 3 diversified plainReadings`);
+      assert.ok(c.mitigationCondition.length >= 8, `${c.ruleId} must define mitigationCondition`);
+    }
+    for (const c of ZIWEI_DOUSHU_GUJI_20_DB) {
+      assert.equal(c.plainReadings.length, 3, `${c.ruleId} must provide 3 diversified plainReadings`);
+      assert.ok(c.modernAction.length >= 8, `${c.ruleId} must define modernAction`);
+    }
+    for (const c of ASTRO_FIRMICUS_MANILIUS_18_DB) {
+      assert.equal(c.plainReadings.length, 3, `${c.ruleId} must provide 3 diversified plainReadings`);
+      assert.ok(c.modernPractice.length >= 8, `${c.ruleId} must define modernPractice`);
+    }
+
+    // Verify expanded narrative diversification bank
+    assert.ok(BAZI_MECHANISM_OPENINGS.length >= 14, "BAZI_MECHANISM_OPENINGS must have >= 14 variants");
+    assert.ok(BAZI_MECHANISM_CLOSINGS.length >= 12, "BAZI_MECHANISM_CLOSINGS must have >= 12 variants");
+    assert.ok(DUAL_ORACLE_VERDICT_OPENINGS.aligned.length >= 10, "DUAL_ORACLE_VERDICT_OPENINGS.aligned must have >= 10 variants");
+    assert.ok(DUAL_ORACLE_VERDICT_OPENINGS.divergent.length >= 10, "DUAL_ORACLE_VERDICT_OPENINGS.divergent must have >= 10 variants");
+    for (const [k, pack] of Object.entries(CLASSICAL_MECHANISM_VARIANT_BANK)) {
+      assert.ok(pack.plainInsights.length >= 5, `Mechanism pack ${k} must provide >= 5 plainInsights`);
+      assert.ok(pack.modernActions.length >= 5, `Mechanism pack ${k} must provide >= 5 modernActions`);
+    }
+
+    // Verify deterministic cross-seed prose diversity
+    const ljTexts = new Set(
+      ["seed-alpha-1", "seed-beta-2", "seed-gamma-3", "seed-delta-4", "seed-epsilon-5", "seed-zeta-6"]
+        .map((s) => lookupLanjiangYuzhaoCanons("甲", s, 2).map((x) => x.plainReading).join("|"))
+    );
+    assert.ok(ljTexts.size >= 3, "Lanjiang/Yuzhao lookup must diversify prose across distinct seeds");
+
+    const dzTexts = new Set(
+      ["zw-a", "zw-b", "zw-c", "zw-d", "zw-e", "zw-f"]
+        .map((s) => lookupDoushuGujiCanons(["紫微", "天府"], s, 2).map((x) => x.plainReading).join("|"))
+    );
+    assert.ok(dzTexts.size >= 3, "Doushu Guji lookup must diversify prose across distinct seeds");
+
+    const fmTexts = new Set(
+      ["fm-1", "fm-2", "fm-3", "fm-4", "fm-5", "fm-6"]
+        .map((s) => lookupFirmicusManiliusCanons(["日生", "夜生", "命主"], s, 2).map((x) => x.plainReading).join("|"))
+    );
+    assert.ok(fmTexts.size >= 3, "Firmicus/Ptolemy/Lilly lookup must diversify prose across distinct seeds");
+
+    // Verify live engine wiring
+    const bz = calculateBazi(sampleInput);
+    assert.ok(
+      bz.citations.some((c) => c.book.includes("攔江網") || c.book.includes("玉照定真經")),
+      "BaZi engine citations must include live Lanjiang/Yuzhao canons"
+    );
+    const zw = calculateZiWei(sampleInput);
+    assert.ok(
+      Array.isArray(zw.doushuGujiCitations) && zw.doushuGujiCitations.length >= 1,
+      "ZiWei engine must populate doushuGujiCitations"
+    );
+
+    // Verify unified KB search hits
+    assert.ok(searchUnifiedKnowledge("攔江網", 10).some((h) => h.id.startsWith("lj-")), "KB search must index 攔江網");
+    assert.ok(searchUnifiedKnowledge("玉照定真經", 10).some((h) => h.id.startsWith("lj-")), "KB search must index 玉照定真經");
+    assert.ok(searchUnifiedKnowledge("斗數準繩", 10).some((h) => h.id.startsWith("dz-")), "KB search must index 斗數準繩");
+    assert.ok(searchUnifiedKnowledge("Mathesis", 10).some((h) => h.id.startsWith("fm-")), "KB search must index Mathesis");
+    assert.ok(searchUnifiedKnowledge("BaziQA", 10).some((h) => h.id.startsWith("bq-")), "KB search must index BaziQA temporal rules");
+  });
 }
