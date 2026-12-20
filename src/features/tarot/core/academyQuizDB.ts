@@ -38,6 +38,9 @@ export interface AcademyComboQuestion {
   question: string;
   options: string[];
   correctIndex: number;
+  /** Optional index of a reasonable single-card / partial link that should NOT be marked wrong */
+  partialIndex?: number;
+  partialNote?: string;
   explanation: string;
 }
 
@@ -806,6 +809,8 @@ export const ACADEMY_COMBO_BANK: AcademyComboQuestion[] = [
       "兩張牌元素完全抵銷，事件無任何進展，因此讀牌時應把焦點放在外在資源與他人承諾，而非內在動機的變化",
     ],
     correctIndex: 1,
+    partialIndex: 0,
+    partialNote: "你確實讀出了《高塔》帶來的劇烈崩解與失落感，切入合理不算錯！只是接續《星星》後，破壞往往成為重新校準希望的起點。",
     explanation: "《高塔》拆掉虛假安全感後緊接著《星星》的赤誠與希望，重點不是強撐舊牆，而是順勢清理後穩定復原。",
   },
   {
@@ -822,6 +827,8 @@ export const ACADEMY_COMBO_BANK: AcademyComboQuestion[] = [
       "象徵完全不必改變任何舊規矩，顯示外在環境與他人立場才是決定成敗的主因，個人調整的影響相對有限",
     ],
     correctIndex: 1,
+    partialIndex: 0,
+    partialNote: "你抓到了《死神》結束舊結構的衝擊，方向合理；若同時把《錢幣十》的長線根基連起來，會看見「重組後反而能延續傳承」。",
     explanation: "《死神》搭配《錢幣十》常見於企業交棒、組織重整或資產結構重新配置：唯有結束舊機制，長線價值才能傳承。",
   },
   {
@@ -839,6 +846,8 @@ export const ACADEMY_COMBO_BANK: AcademyComboQuestion[] = [
       "顯示問題出在他人刻意阻撓，與自己心態無關，反映當事人目前最缺的是果斷放手的勇氣，而不是再花時間補充細節與準備，宜持續留意後續變數",
     ],
     correctIndex: 1,
+    partialIndex: 0,
+    partialNote: "你讀出了《寶劍八》依然存在的受困感，合理不算錯！但搭配《惡魔逆位》一起看，其實已經出現「準備鬆綁、踏出第一步」的轉機。",
     explanation: "《惡魔》逆位代表鬆綁意願浮現，《寶劍八》指出殘留的心智盲點；兩牌並讀強調『門已開，只是還在適應光線』。",
   },
 ];
@@ -1520,6 +1529,9 @@ export interface AcademyTripleQuestion {
   question: string;
   options: [string, string, string, string];
   correctIndex: number;
+  /** Optional index of a reasonable single-card / partial link that should NOT be marked wrong */
+  partialIndex?: number;
+  partialNote?: string;
   explanation: string;
 }
 
@@ -1527,17 +1539,21 @@ export interface AcademyTripleQuestion {
 export function shuffleOptionsDeterministic<T>(
   options: readonly T[],
   correctIndex: number,
-  seed: number
-): { options: T[]; correctIndex: number } {
+  seed: number,
+  partialIndex?: number
+): { options: T[]; correctIndex: number; partialIndex?: number } {
   const indexed = options.map((opt, idx) => ({
     opt,
     isCorrect: idx === correctIndex,
+    isPartial: partialIndex !== undefined && idx === partialIndex,
     weight: ((idx + 1) * 2654435761 + seed * 1597334677) >>> 0,
   }));
   indexed.sort((a, b) => a.weight - b.weight);
+  const nextPartial = indexed.findIndex((item) => item.isPartial);
   return {
     options: indexed.map((item) => item.opt),
     correctIndex: indexed.findIndex((item) => item.isCorrect),
+    partialIndex: nextPartial >= 0 ? nextPartial : undefined,
   };
 }
 
@@ -1561,6 +1577,8 @@ export const ACADEMY_TRIPLE_BANK: AcademyTripleQuestion[] = [
       "過去曾因意見不合陷入僵局，現在大家選擇各自退讓保持沉默，未來只適合維持低調不再擴張專案。",
     ],
     correctIndex: 0,
+    partialIndex: 1,
+    partialNote: "你抓到了《權杖五》的衝突張力，方向合理不算錯！只是少了把最後一張《權杖六》的「磨合後勝出」連起來，整合起來會更全面。",
     explanation: "《錢幣三》建立專業分工基礎，轉入《權杖五》的良性或失序磨合，最後走向《權杖六》的公開勝利——關鍵是把摩擦導向建設性競賽。",
   },
   {
@@ -1581,6 +1599,8 @@ export const ACADEMY_TRIPLE_BANK: AcademyTripleQuestion[] = [
       "提醒問題純粹來自外在環境干擾，只要安排一次浪漫旅行轉移焦點，雙方原本的心結便會自動消失。",
     ],
     correctIndex: 1,
+    partialIndex: 0,
+    partialNote: "你抓到了《聖杯五》仍在沉澱與等待的一面，切入合理不算錯！若能進一步把建議位《寶劍一》的「主動說清楚、立界線」串進來，解讀會更完整。",
     explanation: "《聖杯五》提醒別只盯著打翻的杯子；《寶劍一》在建議位要求『說清楚、下界線』，才能通往《聖杯二》的平等交流。",
   },
   {
@@ -1601,6 +1621,8 @@ export const ACADEMY_TRIPLE_BANK: AcademyTripleQuestion[] = [
       "提醒過去的錯誤決定導致信心崩盤，必須趁現在立刻提出辭職並徹底放棄目前的專業設計領域。",
     ],
     correctIndex: 2,
+    partialIndex: 3,
+    partialNote: "你讀出了《寶劍九》內心的深層挫敗感，不算錯誤；不過搭配《寶劍四》時，牌面傾向「先休息修復」而非立刻做劇烈離職決定。",
     explanation: "《寶劍九》（失眠焦慮）疊加《權杖十》（背負過重），指向典型的過勞循環；《寶劍四》明確開出『暫停與修復』的藥方。",
   },
   {
@@ -1621,6 +1643,8 @@ export const ACADEMY_TRIPLE_BANK: AcademyTripleQuestion[] = [
       "過去經歷一段懸置與視角重整，目前在藍圖規劃上仍猶豫不決，但一旦決定方向便會迎來高速推進。",
     ],
     correctIndex: 3,
+    partialIndex: 0,
+    partialNote: "你留意到了《權杖二逆位》的阻礙與放慢腳步，方向合理；只是後面接著速度極快的《權杖八》，代表停頓後其實會迎來推進轉機。",
     explanation: "《吊人》的等待蓄勢進入《權杖二逆位》的猶豫縮手，但後續是速度極快的《權杖八》——顯示真正卡關的是下決心，而非外在條件。",
   },
   {
@@ -1641,6 +1665,8 @@ export const ACADEMY_TRIPLE_BANK: AcademyTripleQuestion[] = [
       "顯示這間公司已無法提供任何成長空間，與其花時間準備數據談判，不如直接裸辭尋找全新跑道。",
     ],
     correctIndex: 0,
+    partialIndex: 2,
+    partialNote: "你抓到了《聖杯四》現階段的觀望與保守心態，合理不算錯！但若連上《錢幣國王》在建議位的訊號，更能看出「主動整理數據談條件」的積極出口。",
     explanation: "《錢幣八》證明實力已紮實，真正的阻礙是《聖杯四》的消極提不起勁；《錢幣國王》建議用成熟的商業價值觀上桌談判。",
   },
   {
@@ -1661,6 +1687,8 @@ export const ACADEMY_TRIPLE_BANK: AcademyTripleQuestion[] = [
       "顯示這次合作從頭到尾都缺乏實質動機，雙方只是禮貌性交換名片，建議直接刪除此專案免得浪費。",
     ],
     correctIndex: 1,
+    partialIndex: 3,
+    partialNote: "你確實感受到《寶劍二》僵局帶來的停滯感，切入合理；不過前有《權杖一》的真實動機、後有《錢幣四》的保守控管，讀成「轉趨謹慎而非全無動機」會更貼近三牌全貌。",
     explanation: "能量從《權杖一》的熱烈點燃，經《寶劍二》的平衡觀望與不表態，冷卻成《錢幣四》的緊縮守成——需提前確認預算承諾。",
   },
   {
@@ -1681,6 +1709,8 @@ export const ACADEMY_TRIPLE_BANK: AcademyTripleQuestion[] = [
       "顯示過去的結構其實不需要任何改變，只要把現有的計畫重新包裝上市，下個月就能見到顯著成果。",
     ],
     correctIndex: 2,
+    partialIndex: 1,
+    partialNote: "你精準捕捉了《隱者》需要退一步獨處沉澱的氛圍，不算錯！只是再結合《錢幣七》的建議，會發現不需要完全斷聯，而是邊評估邊調整長期節奏。",
     explanation: "《高塔》拆解舊框架後接《隱者》的獨處校準，最後以《錢幣七》收尾——提醒別急著追求短期暴利，先把長期根基評估清楚。",
   },
   {
@@ -1701,6 +1731,8 @@ export const ACADEMY_TRIPLE_BANK: AcademyTripleQuestion[] = [
       "你重視邏輯數據而對方重視感受認同，建議回歸『共同核心價值與選擇』的對話，才能找到雙贏共識。",
     ],
     correctIndex: 3,
+    partialIndex: 1,
+    partialNote: "你確實讀出了《寶劍國王》與《聖杯皇后》之間「冷熱頻道差異」，判斷合理！若再把建議位《戀人》的「共同核心價值對話」補上，就能從對立走向雙贏。",
     explanation: "《寶劍國王》（理性原則）遇上《聖杯皇后》（同理感受），語言頻道不同；《戀人》提醒先確認共同價值，再決定方案。",
   },
   {
@@ -1721,6 +1753,8 @@ export const ACADEMY_TRIPLE_BANK: AcademyTripleQuestion[] = [
       "暗示當事人過度依賴家人金援，唯有徹底斷絕現有人脈與客戶關係，才能看清這個市場的真實需求。",
     ],
     correctIndex: 0,
+    partialIndex: 1,
+    partialNote: "你警覺到了隱藏位《月亮》的迷霧與不安，這個直覺不算錯！不過搭配《寶劍三逆位》看，重心比較偏向「揭開自我懷疑後逐步療癒」，而非絕對的外部背叛。",
     explanation: "《錢幣九》代表實力成熟獨立，《月亮》揭露尚未明朗的焦慮或資訊迷霧，《寶劍三逆位》則指出『正視後正在療癒釋放』。",
   },
   {
@@ -1741,6 +1775,8 @@ export const ACADEMY_TRIPLE_BANK: AcademyTripleQuestion[] = [
       "顯示這次轉職完全由直覺與情緒主導，建議放慢步調轉向純粹的內在療癒，暫時擱置所有職涯規劃。",
     ],
     correctIndex: 1,
+    partialIndex: 2,
+    partialNote: "你注意到多張強烈牌面並列時的張力，切入不算錯；但在元素尊貴中火（權杖騎士）與風（寶劍騎士）其實相互助燃，重點是「控制煞車與傾聽」而非彼此抵銷。",
     explanation: "《權杖騎士》（火）×《戰車》（雙向駕馭）×《寶劍騎士》（風）是火風助燃的極速組合，成敗關鍵不在速度，而在『煞車與校準』。",
   },
 ];

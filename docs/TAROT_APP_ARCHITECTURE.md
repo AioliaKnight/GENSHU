@@ -153,3 +153,6 @@ export default config;
 ### v12.209 CIS v7.5 宋瓷品牌色校準與「逆位解讀九式」
 - **色彩一致化**：全面以 `BRAND_CIS.md` 官方 `GENSHU · TAROT` 釉色（官窯深花青靛 `#284664`、古茶金 `#c9a66b`、宣箋米白 `#f7f2e8`、汝窯天青 `#3c6e67`、鈞窯淡朱 `#b04038`）取代舊版偏深藍灰 `#182635`。
 - **學院教材擴充**：`AcademyView.tsx` 實作「逆位解讀九式」九格結構化學習卡；`academyQuizDB.ts` 新增 4 題逆位九式實戰題（精編題庫總數 **90 題**）。
+
+### v12.211 公正三階評分機制（合理但未全面不算錯）
+- **三階判定架構**（`academyQuizDB.ts`、`TripleSpreadQuizPanel.tsx`、`AcademyView.tsx`）：區分 `exact`（最佳整合）、`partial`（合理單牌串連，保留連對且不入錯題／SRS）、`wrong`（偏離牌義），完整體現真實塔羅多義解讀的教學精神。

@@ -21,12 +21,18 @@ export function TripleSpreadQuizPanel({
   question: AcademyTripleQuestion;
   seed: number;
   selectedIndex: number | null;
-  onSelect: (chosenIdx: number, isCorrect: boolean, primaryCardId: string) => void;
+  onSelect: (chosenIdx: number, grade: "exact" | "partial" | "wrong", primaryCardId: string) => void;
   onNext: () => void;
   onOpenAtlas: (cardId: string) => void;
 }) {
   const shuffled = useMemo(
-    () => shuffleOptionsDeterministic(question.options, question.correctIndex, seed * 31 + 7),
+    () =>
+      shuffleOptionsDeterministic(
+        question.options,
+        question.correctIndex,
+        seed * 31 + 7,
+        question.partialIndex
+      ),
     [question, seed]
   );
 
@@ -93,12 +99,22 @@ export function TripleSpreadQuizPanel({
         {shuffled.options.map((opt, idx) => {
           const chosen = selectedIndex === idx;
           const isRight = idx === shuffled.correctIndex;
+          const isPartial =
+            shuffled.partialIndex !== undefined && idx === shuffled.partialIndex;
+          const grade: "exact" | "partial" | "wrong" = isRight
+            ? "exact"
+            : isPartial
+            ? "partial"
+            : "wrong";
           let cls =
             "border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[var(--text-main)] hover:border-[var(--border-strong)]";
           if (selectedIndex !== null) {
             if (isRight) {
               cls =
                 "border-[var(--accent-jade)] bg-[var(--accent-jade-bg)] text-[var(--text-main)]";
+            } else if (isPartial && chosen) {
+              cls =
+                "border-[#c9a66b] bg-[#c9a66b]/15 text-[var(--text-main)]";
             } else if (chosen) {
               cls =
                 "border-[var(--accent-cinnabar)] bg-[var(--accent-cinnabar-bg)] text-[var(--text-main)]";
@@ -108,7 +124,7 @@ export function TripleSpreadQuizPanel({
             <button
               key={idx}
               type="button"
-              onClick={() => onSelect(idx, isRight, question.cards[1].cardId)}
+              onClick={() => onSelect(idx, grade, question.cards[1].cardId)}
               className={`text-left px-3.5 py-3 min-h-[48px] rounded-xl border text-[13.5px] leading-[1.7] transition-colors touch-manipulation flex items-start justify-between gap-2.5 ${cls}`}
             >
               <div className="flex items-start gap-2.5">
@@ -120,7 +136,10 @@ export function TripleSpreadQuizPanel({
               {selectedIndex !== null && isRight && (
                 <CheckCircle2 className="w-4 h-4 text-[var(--accent-jade)] shrink-0 mt-1" />
               )}
-              {selectedIndex !== null && chosen && !isRight && (
+              {selectedIndex !== null && chosen && isPartial && (
+                <Award className="w-4 h-4 text-[#9c7838] shrink-0 mt-1" />
+              )}
+              {selectedIndex !== null && chosen && !isRight && !isPartial && (
                 <XCircle className="w-4 h-4 text-[var(--accent-cinnabar)] shrink-0 mt-1" />
               )}
             </button>
@@ -128,12 +147,26 @@ export function TripleSpreadQuizPanel({
         })}
       </div>
 
-      {selectedIndex !== null && (
-        <div className="rounded-xl bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)] p-4 space-y-3">
+      {selectedIndex !== null && (() => {
+        const pickedPartial =
+          shuffled.partialIndex !== undefined && selectedIndex === shuffled.partialIndex;
+        return (
+        <div
+          className={`rounded-xl border p-4 space-y-3 ${
+            pickedPartial
+              ? "border-[#c9a66b]/65 bg-[#c9a66b]/10"
+              : "border-[var(--border-subtle)] bg-[var(--bg-card-elevated)]"
+          }`}
+        >
+          {pickedPartial && question.partialNote && (
+            <div className="text-[13px] leading-[1.7] text-[#7a5a26] dark:text-[#e3c995] font-medium border-l-2 border-[#c9a66b] pl-2.5">
+              合理但未全面（不算錯 · 保留連對）：{question.partialNote}
+            </div>
+          )}
           <div className="flex items-start gap-2.5 text-[13.5px] leading-[1.75] text-[var(--text-secondary)]">
             <Award className="w-4 h-4 text-[var(--accent-gold)] shrink-0 mt-1" />
             <span>
-              <strong className="text-[var(--text-main)]">三牌敘事解析：</strong>
+              <strong className="text-[var(--text-main)]">最全面整合解析：</strong>
               {question.explanation}
             </span>
           </div>
@@ -156,7 +189,8 @@ export function TripleSpreadQuizPanel({
             </button>
           </div>
         </div>
-      )}
+        );
+      })()}
     </div>
   );
 }

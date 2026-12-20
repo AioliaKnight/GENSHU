@@ -1001,7 +1001,7 @@ export function AcademyView() {
               </div>
               <div className="flex flex-wrap items-center justify-between gap-2 text-[12px] text-[var(--text-muted)] pt-0.5">
                 <span>{activeModeMeta.desc}</span>
-                <span className="text-[11px] opacity-80">選項已啟用心理計量長度平衡與隨機洗牌</span>
+                <span className="text-[11px] opacity-80">長度平衡＋洗牌｜合理單牌串連不算錯（僅標示不夠全面）</span>
               </div>
             </div>
 
@@ -1621,9 +1621,31 @@ export function AcademyView() {
                 question={tripleQuiz}
                 seed={quizSeed}
                 selectedIndex={selectedChoice !== null ? Number(selectedChoice) : null}
-                onSelect={(chosenIdx, isCorrect, primaryCardId) =>
-                  handleChooseAnswer(String(chosenIdx), isCorrect, primaryCardId)
-                }
+                onSelect={(chosenIdx, grade, primaryCardId) => {
+                  if (grade === "partial") {
+                    // Treat reasonable single-card link as NOT wrong: keep streak & skip mistake notebook
+                    if (selectedChoice) return;
+                    setSelectedChoice(String(chosenIdx));
+                    recordQuizAnswer(true);
+                    syncAchievements(
+                      (p) => ({
+                        ...p,
+                        dailyQuizCount: p.dailyQuizCount + 1,
+                        modesTried: p.modesTried.includes("triple")
+                          ? p.modesTried
+                          : [...p.modesTried, "triple"],
+                      }),
+                      {
+                        quizAnsweredDelta: 1,
+                        quizCorrectDelta: 1,
+                        bestStreak: quizStats.streak + 1,
+                      }
+                    );
+                    if (settings.enableSound) platform.playTone("flip");
+                    return;
+                  }
+                  handleChooseAnswer(String(chosenIdx), grade === "exact", primaryCardId);
+                }}
                 onNext={handleNextQuestion}
                 onOpenAtlas={(cardId) => openAtlasCard(cardId)}
               />
