@@ -17,6 +17,7 @@ import {
   SiteMasthead,
 } from "@/components/layout/SiteMasthead";
 import { BRAND_IDENTITY } from "@/lib/brand";
+import { LOGO_COLORWAY_SPECS, type LogoColorwayId } from "@/lib/palette";
 import { GENSHU_MASCOT_TRIO, type MascotId } from "@/lib/mascot/genshuTrioProfile";
 import { STORAGE_KEYS } from "@/lib/storage";
 import {
@@ -76,6 +77,7 @@ export function BrandPageClient() {
   const [isYin, setIsYin] = useState(false);
   const [activeSection, setActiveSection] = useState<BrandSectionId>("etymology");
   const [openBrandFaq, setOpenBrandFaq] = useState<number | null>(0);
+  const [previewColorway, setPreviewColorway] = useState<LogoColorwayId>("celadon");
 
   useEffect(() => {
     try {
@@ -686,6 +688,97 @@ export function BrandPageClient() {
                     <span className="px-2 py-1 rounded bg-[#211f1b] border border-[#c8b08a]/20 font-mono">#3C6E67 青絲暗扣</span>
                   </div>
                 </div>
+              </div>
+
+              {/* CIS v7.1 Interactive Page-Adaptive LOGO Colorway Matrix */}
+              <div className="antique-frame rounded-2xl p-5 sm:p-6 space-y-4 bg-[var(--bg-card)]">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="space-y-0.5">
+                    <div className="text-[11px] font-mono uppercase tracking-[0.18em] tone-brand font-bold">
+                      CIS v7.1 · PAGE-ADAPTIVE LOGO MATRIX
+                    </div>
+                    <h3 className="font-serif-editorial text-base sm:text-lg font-bold text-[var(--text-main)]">
+                      一頁一釉・跨頁面配色自動適配標誌系統
+                    </h3>
+                  </div>
+                  <span className="text-[11px] font-mono text-[var(--text-muted)]">
+                    原太極幾何不變 · 隨頁面與陰陽模式換釉
+                  </span>
+                </div>
+
+                {/* 7 Colorway Selector Pills */}
+                <div className="flex flex-wrap gap-1.5">
+                  {(Object.keys(LOGO_COLORWAY_SPECS) as LogoColorwayId[]).map((cid) => {
+                    const spec = LOGO_COLORWAY_SPECS[cid];
+                    const active = previewColorway === cid;
+                    return (
+                      <button
+                        key={cid}
+                        type="button"
+                        onClick={() => setPreviewColorway(cid)}
+                        className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer border transition-colors ${
+                          active
+                            ? "surface-card border-[var(--accent-brand)] text-[var(--text-main)]"
+                            : "surface-elevated border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                        }`}
+                      >
+                        <span
+                          className="w-2.5 h-2.5 rounded-full shrink-0 border border-black/15"
+                          style={{ backgroundColor: spec.yangTile }}
+                          aria-hidden="true"
+                        />
+                        <span>{spec.zhName}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Live Dual-Mode Preview for Selected Page Colorway */}
+                {(() => {
+                  const activeSpec = LOGO_COLORWAY_SPECS[previewColorway];
+                  return (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div className="rounded-xl overflow-hidden border border-[var(--border-subtle)] bg-[#f7f2e8] text-[#211e1b]">
+                        <div
+                          data-logo-colorway={previewColorway}
+                          className="header-brand-hairline-adaptive w-full"
+                          aria-hidden="true"
+                        />
+                        <div className="p-4 flex flex-col items-center gap-3">
+                          <span className="text-[10.5px] font-mono uppercase tracking-[0.14em] text-[#595249]">
+                            陽版（宣紙）· {activeSpec.zhName}
+                          </span>
+                          <BrandLockup size="md" variant="seal" colorway={previewColorway} />
+                          <span className="text-[11px] text-[#595249]">
+                            適用頁面：{activeSpec.routesLabel}
+                          </span>
+                        </div>
+                      </div>
+
+                      <div className="theme-ink rounded-xl overflow-hidden border border-[#c8b08a]/25 bg-[#11100e] text-[#f0ebe2]">
+                        <div
+                          data-logo-colorway={previewColorway}
+                          className="header-brand-hairline-adaptive w-full"
+                          aria-hidden="true"
+                        />
+                        <div className="p-4 flex flex-col items-center gap-3">
+                          <span className="text-[10.5px] font-mono uppercase tracking-[0.14em] text-[#aba397]">
+                            陰版（松煙墨硯）· {activeSpec.enName}
+                          </span>
+                          <BrandLockup size="md" variant="seal" colorway={previewColorway} />
+                          <a
+                            href={activeSpec.svgAsset}
+                            download
+                            className="text-[11px] text-[#c8b08a] hover:underline inline-flex items-center gap-1"
+                          >
+                            <Download className="w-3 h-3" />
+                            <span>下載此釉色標誌 SVG</span>
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })()}
               </div>
 
               {/* Official Vector SVG Asset Downloads */}

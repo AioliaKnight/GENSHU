@@ -1,5 +1,12 @@
 # Changelog
 
+## [v12.150] — 2026-12-20
+### CIS v7.1 一頁一釉・跨頁面與陰陽模式自動適配 LOGO 系統
+- **跨頁釉色矩陣 (`src/lib/palette.ts`, `src/app/globals.css`)**：升級至 `GENSHU_CIS_VERSION = "v7.1"`，建立 `LOGO_COLORWAY_SPECS` 七大宋窯釉色（汝窯天青、鈞窯海棠、紫檀星靛、官窯星夜、建窯赤陶、哥窯古銅、松煙黑金）與 `resolvePageLogoColorway(pathname)` 路由解析函式；透過 `[data-logo-colorway]` CSS 變數實現零閃爍 SSR 與陽／陰深色模式自動換釉（深色主站自動轉為松煙黑金特仕標誌）。
+- **標誌與頁首聯動升級 (`BrandEmblem.tsx`, `SiteMasthead.tsx`, `StudioHeader.tsx`, `WikiEncyclopediaClient.tsx`)**：完整保留原太極硃砂幾何與 `Cinzel` × `Noto Serif TC` 原字體，讓八字（鈞窯海棠）、紫微（紫檀星靛）、星盤／塔羅（官窯星夜）、合盤／人類圖（建窯赤陶）、易經／奇門／典籍百科（哥窯古銅）與主站（汝窯天青／松煙黑金）皆自動適配對應配色的 LOGO、分隔豎線與頂部 2px 釉色細線。
+- **新增五款宋窯釉色官方向量標誌 (`public/brand/`)**：補齊 `genshu-mark-cinnabar.svg`、`genshu-mark-plum.svg`、`genshu-mark-starlight.svg`、`genshu-mark-terracotta.svg`、`genshu-mark-bronze.svg`。
+- **`/brand` 跨頁適配互動預覽器 (`BrandPageClient.tsx`)**：新增七色宋窯標誌即時切換模擬器，可同屏檢視各頁面在陽版宣紙與陰版松煙墨硯下的 LOGO 與頁首細線適配效果，並支援各釉色 SVG 直接下載。
+
 ## [v12.149] — 2026-12-20
 ### 全站核心轉換與分享場景 VI 升級（黑金特仕金句卡、Master 黑金 VIP 方案卡、登入頁置中典藏標與宋版 A4 列印頁首）
 - **命格金句分享卡引擎 (`src/lib/renderers/shareCardRenderer.ts`, `DestinyShareCardModal.tsx`)**：將舊版近似圓環全面升級為真實向量 `Path2D` 原版太極硃砂標誌與 CIS v7.0 案 01 橫式細豎線字標（`Cinzel` `GENSHU` | `Noto Serif TC` `玄樞`），深色款升級為「特仕・松煙黑金」典藏配色並補上右下角「玄樞之印」硃砂方章。

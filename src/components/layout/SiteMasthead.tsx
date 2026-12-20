@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import type { LogoColorwayId } from "@/lib/palette";
 
 export interface CoreStudioQuickLink {
   href: string;
@@ -73,6 +74,8 @@ interface SiteMastheadProps {
   right: React.ReactNode;
   /** Optional bottom chrome (e.g. ScrollProgressBar) */
   bottom?: React.ReactNode;
+  /** CIS v7.1 page-adaptive top hairline glaze colorway */
+  accentColorway?: LogoColorwayId;
 }
 
 /**
@@ -87,6 +90,7 @@ export function SiteMasthead({
   center,
   right,
   bottom,
+  accentColorway,
 }: SiteMastheadProps) {
   const isScrolled = useHeaderScrolled(12);
 
@@ -95,7 +99,7 @@ export function SiteMasthead({
       data-scrolled={isScrolled ? "true" : undefined}
       className={`header-gallery sticky top-0 ${zIndexClass} isolate pt-[env(safe-area-inset-top)] border-b border-[var(--border-subtle)]/85 bg-[var(--bg-page)]/92 backdrop-blur-xl select-none no-print`}
     >
-      <div className="header-brand-hairline w-full" aria-hidden="true" />
+      <div data-logo-colorway={accentColorway} className={`${accentColorway ? "header-brand-hairline-adaptive" : "header-brand-hairline"} w-full`} aria-hidden="true" />
       <div
         className={`${maxWidthClass} mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-4`}
       >

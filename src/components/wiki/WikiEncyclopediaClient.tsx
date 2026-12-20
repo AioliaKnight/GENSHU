@@ -112,10 +112,11 @@ export function WikiEncyclopediaClient({ catalog }: { catalog: CatalogData }) {
       <SiteMasthead
         maxWidthClass="max-w-6xl"
         zIndexClass="z-40"
+        accentColorway="bronze"
         left={
           <>
             <Link href="/" className="flex items-center shrink-0 group">
-              <BrandLockup size="md" variant="seal" interactive />
+              <BrandLockup size="md" variant="seal" colorway="bronze" interactive />
             </Link>
             <span className="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-lg text-[11px] font-bold pill-gold whitespace-nowrap">
               典籍百科
@@ -420,7 +421,7 @@ export function WikiEncyclopediaClient({ catalog }: { catalog: CatalogData }) {
           <footer className="pt-6 pb-8 space-y-4">
             <SongColophonRule caption="GENSHU | 玄樞 · 典籍知識圖譜百科 · GENSHU.APP" />
             <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-[var(--text-muted)]">
-              <BrandLockup size="sm" variant="seal" />
+              <BrandLockup size="sm" variant="seal" colorway="bronze" />
               <div className="flex items-center gap-4">
                 <Link href="/brand" className="hover:text-[var(--text-main)]">
                   品牌識別

@@ -1,5 +1,5 @@
 import React from "react";
-import { SUB_BRAND_KILN_PALETTE, type SubBrandKilnSpec } from "@/lib/palette";
+import { SUB_BRAND_KILN_PALETTE, type LogoColorwayId, type SubBrandKilnSpec } from "@/lib/palette";
 
 export type BrandKilnId = SubBrandKilnSpec["id"];
 
@@ -22,6 +22,8 @@ interface BrandEmblemProps {
    * - "ziwei": Starlight Plum-Indigo × Enso + North-Dipper Star Axis
    */
   kiln?: BrandKilnId;
+  /** CIS v7.1 page-adaptive glaze colorway (auto-adapts Yang/Yin via CSS vars) */
+  colorway?: LogoColorwayId;
   className?: string;
 }
 
@@ -47,19 +49,23 @@ export function BrandEmblem({
   size = 34,
   variant = "seal",
   kiln = "flagship",
+  colorway,
   className = "",
 }: BrandEmblemProps) {
   const isSolidSeal = variant === "seal";
-  const isObsidian = variant === "obsidian";
+  const isObsidian = variant === "obsidian" || colorway === "obsidian";
   const isSubBrandKiln = kiln !== "flagship";
   const kilnSpec = SUB_BRAND_KILN_PALETTE[kiln];
+  const resolvedColorway: LogoColorwayId | undefined = isSubBrandKiln
+    ? undefined
+    : isObsidian
+    ? "obsidian"
+    : colorway ?? (isSolidSeal ? "celadon" : undefined);
 
   const frameClass = isSubBrandKiln
     ? "border-black/15"
-    : isObsidian
-    ? "bg-[#161513] text-[#c8b08a] border-[#c8b08a]/35"
-    : isSolidSeal
-    ? "bg-[#3a6d66] text-[#f8f5ee] border-transparent"
+    : resolvedColorway
+    ? "transition-colors duration-200"
     : variant === "gold"
     ? "bg-[var(--bg-card)] text-[var(--accent-gold)] border-[var(--border-strong)]"
     : "bg-[var(--bg-card)] text-[var(--accent-brand)] border-[var(--border-strong)]";
@@ -71,28 +77,33 @@ export function BrandEmblem({
         backgroundColor: kilnSpec.tileHex,
         color: kilnSpec.lineHex,
       }
+    : resolvedColorway
+    ? {
+        width: size,
+        height: size,
+        backgroundColor: "var(--logo-tile-bg)",
+        color: "var(--logo-enso-fg)",
+        borderColor: "var(--logo-border)",
+      }
     : { width: size, height: size };
 
   const yangEyeFill = isSubBrandKiln
     ? kilnSpec.pivotHex
-    : isObsidian
-    ? "#dc6046"
+    : resolvedColorway
+    ? "var(--logo-pivot-fg)"
     : variant === "gold"
     ? "var(--accent-brand)"
-    : isSolidSeal
-    ? "#dc6046"
     : "var(--accent-cinnabar)";
 
   const cutoutFill = isSubBrandKiln
     ? kilnSpec.tileHex
-    : isObsidian
-    ? "#161513"
-    : isSolidSeal
-    ? "#3a6d66"
+    : resolvedColorway
+    ? "var(--logo-tile-bg)"
     : "var(--bg-card)";
 
   return (
     <span
+      data-logo-colorway={resolvedColorway}
       className={`inline-flex items-center justify-center shrink-0 rounded-lg border ${frameClass} ${className}`}
       style={frameStyle}
       aria-hidden="true"
@@ -219,6 +230,8 @@ export interface BrandLockupProps {
   variant?: "seal" | "outline" | "gold" | "obsidian";
   /** CIS v7.0 lockup layout: horizontal (Proposal 01) or stacked monograph (Proposal 02) */
   layout?: "horizontal" | "stacked";
+  /** CIS v7.1 page-adaptive glaze colorway */
+  colorway?: LogoColorwayId;
   badge?: string;
   subtitle?: string;
   interactive?: boolean;
@@ -236,12 +249,16 @@ export function BrandLockup({
   size = "md",
   variant = "seal",
   layout = "horizontal",
+  colorway,
   badge,
   subtitle,
   interactive = false,
   className = "",
 }: BrandLockupProps) {
-  const isObsidian = variant === "obsidian";
+  const isObsidian = variant === "obsidian" || colorway === "obsidian";
+  const resolvedColorway: LogoColorwayId = isObsidian
+    ? "obsidian"
+    : colorway ?? "celadon";
   const emblemSize =
     layout === "stacked"
       ? size === "lg"
@@ -276,6 +293,7 @@ export function BrandLockup({
         <BrandEmblem
           size={emblemSize}
           variant={variant}
+          colorway={resolvedColorway}
           className={`${size === "sm" ? "rounded-lg" : "rounded-xl"} ${
             interactive
               ? "ring-1 ring-[var(--accent-gold)]/25 group-hover:scale-[1.04] group-active:scale-95 transition-transform"
@@ -313,10 +331,11 @@ export function BrandLockup({
   }
 
   return (
-    <span className={`inline-flex items-center gap-2 sm:gap-2.5 min-w-0 ${className}`}>
+    <span data-logo-colorway={resolvedColorway} className={`inline-flex items-center gap-2 sm:gap-2.5 min-w-0 ${className}`}>
       <BrandEmblem
         size={emblemSize}
         variant={variant}
+        colorway={resolvedColorway}
         className={`${size === "sm" ? "rounded-md" : "rounded-lg"} ${
           interactive
             ? "ring-1 ring-[var(--accent-gold)]/22 group-hover:scale-[1.04] group-active:scale-95 transition-transform"
@@ -331,7 +350,7 @@ export function BrandLockup({
             GENSHU
           </span>
           <span
-            className={isObsidian ? "cis-divider-obsidian" : "cis-divider-celadon"}
+            className="cis-divider-adaptive"
             aria-hidden="true"
           />
           <span
