@@ -125,7 +125,7 @@ function TarotAppShellInner() {
     <div
       className={`w-full ${
         mode === "standalone"
-          ? "h-[100dvh] overflow-hidden flex flex-col bg-[var(--bg-page)] text-[var(--text-main)] md:h-auto md:min-h-dvh md:overflow-visible"
+          ? "fixed inset-0 overflow-hidden overscroll-none flex flex-col bg-[var(--bg-page)] text-[var(--text-main)] md:static md:inset-auto md:h-auto md:min-h-dvh md:overflow-visible"
           : ""
       }`}
     >
@@ -138,7 +138,7 @@ function TarotAppShellInner() {
         className={
           mode === "standalone"
             ? "shrink-0 md:sticky md:top-0 z-40 w-full border-b border-[var(--border-subtle)] border-t-2 border-t-[var(--accent-starlight)] bg-[var(--bg-card)]/95 backdrop-blur-md"
-            : "antique-frame border-t-2 border-t-[var(--accent-starlight)] bg-[var(--bg-card)] px-3.5 py-2.5 sm:px-5 sm:py-3 mb-4 rounded-2xl flex items-center justify-between gap-2"
+            : "antique-frame border-t-2 border-t-[var(--accent-starlight)] bg-[var(--bg-card)] px-3.5 py-2.5 sm:px-5 sm:py-3 mb-4 rounded-2xl flex flex-col gap-2"
         }
         style={
           mode === "standalone"
@@ -339,10 +339,39 @@ function TarotAppShellInner() {
             </button>
           </div>
         </div>
+
+        {/* Embedded Mode Mobile 5-Tab Strip (Avoids colliding with parent Studio MobileBottomNav) */}
+        {mode === "embedded" && (
+          <nav
+            aria-label="塔羅工坊分頁導覽"
+            className="md:hidden grid grid-cols-5 gap-1 pt-2 border-t border-[var(--border-subtle)]"
+          >
+            {NAV_ITEMS.map((item) => {
+              const Icon = item.icon;
+              const active = activeTab === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setActiveTab(item.id)}
+                  aria-current={active ? "page" : undefined}
+                  className={`flex flex-col items-center justify-center gap-0.5 min-h-[42px] py-1 rounded-xl text-[11.5px] leading-none transition-colors touch-manipulation ${
+                    active
+                      ? "bg-[#284664] text-[#f7f2e8] font-semibold border border-[#c9a66b]/45"
+                      : "bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] font-medium border border-transparent"
+                  }`}
+                >
+                  <Icon className="w-4 h-4" />
+                  <span>{item.label}</span>
+                </button>
+              );
+            })}
+          </nav>
+        )}
       </header>
       )}
 
-      {/* Main Content Area — Dedicated App-Shell Scroll on Mobile Standalone (Prevents iOS 26 Safari Fixed Bottom-Nav Float Bug) */}
+      {/* Main Content Area — Dedicated App-Shell Scroll on Mobile Standalone (Prevents iOS Safari Fixed Bottom-Nav Float Gap) */}
       <main
         id={mode === "standalone" ? "tarot-app-scroll-container" : undefined}
         className={`${
@@ -350,13 +379,7 @@ function TarotAppShellInner() {
             ? "flex-1 min-h-0 overflow-y-auto overscroll-y-contain md:overflow-visible w-full max-w-6xl mx-auto px-3 sm:px-6 pt-3.5 sm:pt-5"
             : ""
         } ${
-          mode === "standalone"
-            ? ambientPlaying
-              ? "pb-20 md:pb-20"
-              : "pb-6 md:pb-10"
-            : ambientPlaying
-              ? "pb-[calc(8.5rem+env(safe-area-inset-bottom))] md:pb-20"
-              : "pb-[calc(5.25rem+env(safe-area-inset-bottom))] md:pb-10"
+          ambientPlaying ? "pb-16 md:pb-20" : "pb-4 md:pb-10"
         }`}
       >
         {activeTab === "today" && <TodayView />}
@@ -386,7 +409,13 @@ function TarotAppShellInner() {
       {ambientPlaying && (
         <div
           aria-label="正在播放療癒聲景"
-          className="fixed z-40 left-3 right-3 bottom-[calc(68px+env(safe-area-inset-bottom))] md:left-auto md:right-6 md:bottom-6 md:w-auto"
+          className={`fixed z-40 left-3 right-3 md:left-auto md:right-6 md:bottom-6 md:w-auto ${
+            mode === "standalone"
+              ? focusMode
+                ? "bottom-[calc(0.75rem+clamp(0px,calc(env(safe-area-inset-bottom,0px)*0.55),18px))]"
+                : "bottom-[calc(58px+clamp(0px,calc(env(safe-area-inset-bottom,0px)*0.55),18px))]"
+              : "bottom-[calc(4.75rem+env(safe-area-inset-bottom,0px))]"
+          }`}
         >
           <div className="mx-auto max-w-md md:max-w-none rounded-2xl border border-[#c9a66b]/45 bg-[#284664]/95 text-[#f7f2e8] backdrop-blur-md px-3 py-2 flex items-center justify-between gap-2">
             <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar min-w-0">
@@ -438,16 +467,17 @@ function TarotAppShellInner() {
         </div>
       )}
 
-      {/* Mobile Native-Feel Bottom 5-Tab Navigation Bar */}
-      {!focusMode && (
+      {/* Mobile Native-Feel Bottom 5-Tab Navigation Bar (Standalone Only — Tight Vertical Rhythm & Calibrated Safe-Area) */}
+      {mode === "standalone" && !focusMode && (
       <nav
         aria-label="行動端塔羅導覽"
-        className={`md:hidden z-50 border-t border-[var(--border-strong)] bg-[var(--bg-card)]/96 backdrop-blur-md ${
-          mode === "standalone" ? "shrink-0 w-full" : "fixed bottom-0 inset-x-0"
-        }`}
-        style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
+        className="md:hidden shrink-0 w-full z-50 border-t border-[var(--border-strong)] bg-[var(--bg-card)]/96 backdrop-blur-md"
+        style={{
+          paddingBottom:
+            "clamp(0px, calc(env(safe-area-inset-bottom, 0px) * 0.55), 18px)",
+        }}
       >
-        <div className="grid grid-cols-5 h-[60px] px-1">
+        <div className="max-w-lg mx-auto grid grid-cols-5 h-[52px] px-1">
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
             const active = activeTab === item.id;
@@ -457,7 +487,7 @@ function TarotAppShellInner() {
                 type="button"
                 onClick={() => setActiveTab(item.id)}
                 aria-current={active ? "page" : undefined}
-                className={`relative flex flex-col items-center justify-center gap-1 touch-manipulation transition-colors ${
+                className={`relative flex flex-col items-center justify-center gap-0.5 pt-1 pb-0.5 touch-manipulation transition-colors ${
                   active
                     ? "text-[var(--accent-starlight)]"
                     : "text-[var(--text-muted)] active:text-[var(--text-main)]"
@@ -465,12 +495,12 @@ function TarotAppShellInner() {
               >
                 {active && (
                   <span
-                    className="absolute top-0 inset-x-3 h-[2.5px] rounded-b-full bg-[#b04038]"
+                    className="absolute top-0 left-1/2 -translate-x-1/2 w-7 h-[2px] rounded-b-full bg-[#b04038]"
                     aria-hidden="true"
                   />
                 )}
                 <span
-                  className={`inline-flex items-center justify-center w-9 h-6 rounded-full transition-colors ${
+                  className={`inline-flex items-center justify-center w-9 h-[22px] rounded-full transition-colors ${
                     active ? "bg-[var(--accent-starlight-bg)]" : ""
                   }`}
                 >

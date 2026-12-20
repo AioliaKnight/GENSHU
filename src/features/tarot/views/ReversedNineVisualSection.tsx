@@ -1,0 +1,613 @@
+"use client";
+
+import React, { useMemo, useState } from "react";
+import { getTarotArtworkPath, TAROT_78_DECK } from "../core";
+import {
+  DIGNITY_ELEMENTS,
+  evaluateElementalDignity,
+  REVERSED_NINE_VISUAL_GUIDE,
+  type DignityElement,
+  type ReversedDiagramKind,
+  type ReversedMethodCategory,
+  type ReversedNineMethodItem,
+} from "../core/academyCurriculumDB";
+import { ELEMENT_SYNERGY_GUIDE } from "../core/academyQuizDB";
+import { useTarotApp } from "../app/TarotProvider";
+import {
+  ArrowRight,
+  BookOpen,
+  Compass,
+  Eye,
+  HelpCircle,
+  RotateCw,
+  ShieldAlert,
+  Sparkles,
+} from "lucide-react";
+
+const CATEGORY_FILTERS: Array<{
+  id: "all" | ReversedMethodCategory;
+  label: string;
+}> = [
+  { id: "all", label: "全部九式" },
+  { id: "inner", label: "心理與內在" },
+  { id: "intensity", label: "程度與時間" },
+  { id: "visual", label: "圖像與脈絡" },
+];
+
+/** Pure-flat CIS v7.5 geometric energy diagram for each of the 9 Reversed Methods */
+function ReversedEnergyDiagram({
+  kind,
+  isReversed,
+}: {
+  kind: ReversedDiagramKind;
+  isReversed: boolean;
+}) {
+  const strokePrimary = isReversed ? "#b04038" : "#284664";
+  const strokeAccent = "#c9a66b";
+  const strokeSubtle = "currentColor";
+
+  return (
+    <svg
+      viewBox="0 0 40 40"
+      className="w-9 h-9 shrink-0 text-[var(--border-strong)]"
+      aria-hidden="true"
+      fill="none"
+    >
+      <rect
+        x="1"
+        y="1"
+        width="38"
+        height="38"
+        rx="8"
+        stroke={strokeSubtle}
+        strokeWidth="1"
+        strokeOpacity="0.55"
+      />
+      {kind === "repress" && (
+        <>
+          <circle cx="20" cy="22" r="9" stroke={strokePrimary} strokeWidth="1.6" strokeDasharray="3 2" />
+          <path d="M20 8v10m0 0-3.5-3.5M20 18l3.5-3.5" stroke={strokeAccent} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M12 31h16" stroke={strokePrimary} strokeWidth="1.6" strokeLinecap="round" />
+        </>
+      )}
+      {kind === "latent" && (
+        <>
+          <circle cx="20" cy="20" r="10" stroke={strokePrimary} strokeWidth="1.5" />
+          <path d="M20 10a10 10 0 0 1 0 20V10z" fill={strokeAccent} fillOpacity="0.32" />
+          <circle cx="20" cy="20" r="3" fill={strokePrimary} />
+        </>
+      )}
+      {kind === "scale" && (
+        <>
+          <path d="M11 29V18M20 29V11M29 29V22" stroke={strokePrimary} strokeWidth="2.2" strokeLinecap="round" />
+          <circle cx="20" cy="11" r="2.2" fill={strokeAccent} />
+          <path d="M8 29h24" stroke={strokeSubtle} strokeWidth="1.2" strokeLinecap="round" />
+        </>
+      )}
+      {kind === "balance" && (
+        <>
+          <path d="M9 22l22-6" stroke={strokePrimary} strokeWidth="1.6" strokeLinecap="round" />
+          <path d="M20 19v11M15 30h10" stroke={strokeSubtle} strokeWidth="1.5" strokeLinecap="round" />
+          <circle cx="11" cy="25" r="3" stroke={strokeAccent} strokeWidth="1.5" />
+          <circle cx="29" cy="13" r="3" fill={strokePrimary} fillOpacity="0.28" stroke={strokePrimary} strokeWidth="1.5" />
+        </>
+      )}
+      {kind === "timing" && (
+        <>
+          <path d="M13 10h14M13 30h14M14 10c0 6 6 7 6 10s-6 4-6 10M26 10c0 6-6 7-6 10s6 4 6 10" stroke={strokePrimary} strokeWidth="1.5" strokeLinecap="round" />
+          <circle cx="20" cy="25" r="2" fill={strokeAccent} />
+        </>
+      )}
+      {kind === "misuse" && (
+        <>
+          <path d="M10 28l9-9 4 4 7-11" stroke={strokePrimary} strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M25 12h5v5" stroke={strokeAccent} strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+        </>
+      )}
+      {kind === "mirror" && (
+        <>
+          <path d="M14 11v18m0-18-3.5 3.5M14 11l3.5 3.5" stroke={strokePrimary} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M26 29V11m0 18-3.5-3.5M26 29l3.5-3.5" stroke={strokeAccent} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+        </>
+      )}
+      {kind === "invert" && (
+        <>
+          <rect x="14" y="9" width="12" height="22" rx="2" stroke={strokePrimary} strokeWidth="1.5" />
+          <path d="M8 20a12 12 0 0 1 4-9M32 20a12 12 0 0 1-4 9" stroke={strokeAccent} strokeWidth="1.6" strokeLinecap="round" />
+          <circle cx="20" cy={isReversed ? 25 : 15} r="2.3" fill={strokeAccent} />
+        </>
+      )}
+      {kind === "preceding" && (
+        <>
+          <rect x="8" y="13" width="9" height="14" rx="1.8" stroke={strokeAccent} strokeWidth="1.5" />
+          <rect x="23" y="13" width="9" height="14" rx="1.8" stroke={strokePrimary} strokeWidth="1.5" />
+          <path d="M21 20h-4m0 0 2-2m-2 2 2 2" stroke={strokePrimary} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+        </>
+      )}
+    </svg>
+  );
+}
+
+function ReversedMethodVisualCard({
+  item,
+  globalReversed,
+  onOpenCard,
+}: {
+  item: ReversedNineMethodItem;
+  globalReversed: boolean;
+  onOpenCard: (cardId: string) => void;
+}) {
+  const [localOverride, setLocalOverride] = useState<boolean | null>(null);
+  const [showcaseIdx, setShowcaseIdx] = useState(0);
+  const [showTips, setShowTips] = useState(false);
+
+  const isReversed = localOverride ?? globalReversed;
+  const activeShowcase = item.showcaseCards?.[showcaseIdx];
+  const displayCardId = activeShowcase?.cardId ?? item.primaryCardId;
+  const displayCardLabel = activeShowcase?.label ?? item.primaryCardLabel;
+  const displayVisualCue = activeShowcase
+    ? isReversed
+      ? activeShowcase.reversedVisualCue
+      : activeShowcase.uprightCue
+    : item.visualCue;
+
+  const isPrecedingMethod = Boolean(item.precedingCardId);
+
+  return (
+    <article className="rounded-2xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-4 flex flex-col justify-between gap-3.5">
+      {/* Header Row */}
+      <div className="space-y-2">
+        <div className="flex items-start justify-between gap-2.5">
+          <div className="flex items-start gap-2.5 min-w-0">
+            <ReversedEnergyDiagram kind={item.diagram} isReversed={isReversed} />
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="text-[11px] font-mono font-semibold text-[#c9a66b] bg-[#284664] px-1.5 py-0.5 rounded shrink-0">
+                  {item.num}
+                </span>
+                <span className="tag-slip text-[11px] shrink-0">{item.tag}</span>
+              </div>
+              <h4 className="text-[15px] font-serif-editorial font-semibold text-[var(--text-main)] leading-snug mt-1">
+                {item.title}
+              </h4>
+              <p className="text-[11px] font-display-latin tracking-wider text-[var(--text-muted)]">
+                {item.enTitle}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <p className="text-[13px] leading-[1.7] text-[var(--text-secondary)]">
+          {item.desc}
+        </p>
+      </div>
+
+      {/* Visual Card Stage: Real 1909 RWS Full-Bleed Artwork with Interactive 180° Flip */}
+      <div className="rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)] p-3 space-y-2.5">
+        {isPrecedingMethod && item.precedingCardId ? (
+          <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
+            {/* Preceding Card (Upright Lesson) */}
+            <button
+              type="button"
+              onClick={() => onOpenCard(item.precedingCardId!)}
+              className="group flex flex-col items-center gap-1.5 text-center touch-manipulation"
+              title={`檢視前位牌：${item.precedingCardLabel}`}
+            >
+              <div className="w-[74px] sm:w-[82px] aspect-[2/3] rounded-lg overflow-hidden bg-[#0e0d0b]">
+                <img
+                  src={getTarotArtworkPath(item.precedingCardId)}
+                  alt={item.precedingCardLabel || "前位牌"}
+                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                />
+              </div>
+              <span className="text-[11.5px] font-medium text-[var(--accent-gold)] leading-tight">
+                {item.precedingCardLabel}
+              </span>
+            </button>
+
+            <div className="flex flex-col items-center gap-1 text-[var(--accent-starlight)]">
+              <span className="text-[10.5px] font-mono text-[var(--text-muted)]">前課</span>
+              <ArrowRight className="w-4 h-4" />
+              <span className="text-[10.5px] font-mono text-[#b04038]">回修</span>
+            </div>
+
+            {/* Current Reversed Card */}
+            <div className="flex flex-col items-center gap-1.5 text-center">
+              <button
+                type="button"
+                onClick={() => setLocalOverride(!isReversed)}
+                className="w-[74px] sm:w-[82px] aspect-[2/3] rounded-lg overflow-hidden bg-[#0e0d0b] cursor-pointer touch-manipulation"
+                title="點擊翻轉正逆位對照"
+              >
+                <img
+                  src={getTarotArtworkPath(displayCardId)}
+                  alt={displayCardLabel}
+                  className={`w-full h-full object-cover transition-transform duration-500 ${
+                    isReversed ? "rotate-180" : "rotate-0"
+                  }`}
+                />
+              </button>
+              <span className="text-[11.5px] font-semibold text-[var(--text-main)] leading-tight">
+                {isReversed ? "XIX 太陽（逆位）" : "XIX 太陽（轉正）"}
+              </span>
+            </div>
+          </div>
+        ) : (
+          <div className="flex items-start gap-3">
+            {/* Click-to-Flip Borderless Card */}
+            <div className="flex flex-col items-center gap-1.5 shrink-0">
+              <button
+                type="button"
+                onClick={() => setLocalOverride(!isReversed)}
+                aria-label={`翻轉 ${displayCardLabel} 觀察${isReversed ? "正位" : "逆位"}`}
+                className="w-[82px] sm:w-[88px] aspect-[2/3] rounded-lg overflow-hidden bg-[#0e0d0b] cursor-pointer touch-manipulation"
+              >
+                <img
+                  src={getTarotArtworkPath(displayCardId)}
+                  alt={displayCardLabel}
+                  className={`w-full h-full object-cover transition-transform duration-500 ${
+                    isReversed ? "rotate-180" : "rotate-0"
+                  }`}
+                />
+              </button>
+              <span
+                className={`text-[11px] font-semibold px-2 py-0.5 rounded-full ${
+                  isReversed
+                    ? "bg-[#b04038]/12 text-[#b04038] border border-[#b04038]/30"
+                    : "bg-[#3c6e67]/12 text-[#3c6e67] border border-[#3c6e67]/30"
+                }`}
+              >
+                {isReversed ? "逆位 180°" : "正位原貌"}
+              </span>
+            </div>
+
+            {/* Visual Cue & Quick Controls */}
+            <div className="min-w-0 flex-1 space-y-2">
+              <div className="flex flex-wrap items-center justify-between gap-1">
+                <span className="text-[13px] font-semibold text-[var(--text-main)]">
+                  {displayCardLabel}
+                </span>
+                <div className="flex items-center gap-1">
+                  <button
+                    type="button"
+                    onClick={() => setLocalOverride(!isReversed)}
+                    className="inline-flex items-center gap-1 px-2 py-1 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] text-[11.5px] font-medium text-[var(--text-main)] hover:border-[var(--accent-starlight)] transition-colors touch-manipulation"
+                  >
+                    <RotateCw className="w-3 h-3 text-[var(--accent-starlight)]" />
+                    翻轉
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onOpenCard(displayCardId)}
+                    className="inline-flex items-center gap-1 px-2 py-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[11.5px] text-[var(--text-secondary)] hover:text-[var(--accent-starlight)] transition-colors touch-manipulation"
+                  >
+                    <BookOpen className="w-3 h-3" />
+                    牌典
+                  </button>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-1.5 text-[12px] leading-[1.65] text-[var(--text-secondary)]">
+                <Eye className="w-3.5 h-3.5 text-[var(--accent-gold)] shrink-0 mt-0.5" />
+                <span>{displayVisualCue}</span>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Method 08 Multi-Card Visual Switcher */}
+        {item.showcaseCards && item.showcaseCards.length > 1 && (
+          <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-[var(--border-subtle)]">
+            <span className="text-[11px] text-[var(--text-muted)] mr-0.5">切換範例：</span>
+            {item.showcaseCards.map((sc, idx) => (
+              <button
+                key={sc.cardId}
+                type="button"
+                onClick={() => setShowcaseIdx(idx)}
+                className={`px-2 py-1 rounded-lg text-[11.5px] font-medium border transition-colors touch-manipulation ${
+                  showcaseIdx === idx
+                    ? "bg-[#284664] text-[#f7f2e8] border-[#c9a66b]/45"
+                    : "bg-[var(--bg-reading-well)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
+                }`}
+              >
+                {sc.label}
+              </button>
+            ))}
+          </div>
+        )}
+
+        {/* Method 09 Visual Cue Footer */}
+        {isPrecedingMethod && (
+          <div className="flex items-start gap-1.5 pt-2 border-t border-[var(--border-subtle)] text-[12px] leading-[1.65] text-[var(--text-secondary)]">
+            <Eye className="w-3.5 h-3.5 text-[var(--accent-gold)] shrink-0 mt-0.5" />
+            <span>{displayVisualCue}</span>
+          </div>
+        )}
+      </div>
+
+      {/* Upright vs Reversed Contrast Strip */}
+      <div className="grid grid-cols-2 gap-2 text-[12px] leading-[1.55]">
+        <div
+          className={`rounded-xl p-2.5 border transition-colors ${
+            !isReversed
+              ? "border-[#3c6e67]/45 bg-[#3c6e67]/8"
+              : "border-[var(--border-subtle)] bg-[var(--bg-card)]/60"
+          }`}
+        >
+          <div className="text-[11px] font-semibold text-[#3c6e67] mb-0.5">正位基準</div>
+          <p className="text-[var(--text-secondary)]">{item.uprightBaseline}</p>
+        </div>
+        <div
+          className={`rounded-xl p-2.5 border transition-colors ${
+            isReversed
+              ? "border-[#b04038]/45 bg-[#b04038]/8"
+              : "border-[var(--border-subtle)] bg-[var(--bg-card)]/60"
+          }`}
+        >
+          <div className="text-[11px] font-semibold text-[#b04038] mb-0.5">逆位轉化</div>
+          <p className="text-[var(--text-secondary)]">{item.reversedShift}</p>
+        </div>
+      </div>
+
+      {/* Diagnostic Question & Common Pitfall (Expandable to keep grid crisp) */}
+      <div className="pt-1.5 border-t border-[var(--border-subtle)] space-y-2">
+        <button
+          type="button"
+          onClick={() => setShowTips((v) => !v)}
+          className="w-full flex items-center justify-between gap-2 text-[12px] font-medium text-[var(--accent-starlight)] hover:opacity-85 transition-opacity touch-manipulation"
+        >
+          <span className="inline-flex items-center gap-1.5">
+            <HelpCircle className="w-3.5 h-3.5" />
+            {showTips ? "收合判讀自問與常見誤區" : "展開判讀自問與常見誤區"}
+          </span>
+          <span className="text-[11px] text-[var(--text-muted)]">
+            {showTips ? "收合" : "實戰心法"}
+          </span>
+        </button>
+
+        {showTips && (
+          <div className="space-y-2 pt-1 text-[12px] leading-[1.65]">
+            <div className="rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)] p-2.5">
+              <div className="font-semibold text-[var(--text-main)] mb-0.5">
+                實戰判讀自問
+              </div>
+              <p className="text-[var(--text-secondary)]">{item.diagnosticQuestion}</p>
+            </div>
+            <div className="rounded-lg bg-[#b04038]/6 border border-[#b04038]/25 p-2.5 flex items-start gap-2">
+              <ShieldAlert className="w-3.5 h-3.5 text-[#b04038] shrink-0 mt-0.5" />
+              <div>
+                <span className="font-semibold text-[#b04038]">常見誤區：</span>
+                <span className="text-[var(--text-secondary)]">{item.pitfall}</span>
+              </div>
+            </div>
+            <p className="text-[11.5px] text-[var(--text-muted)]">
+              更多舉例：{item.example}
+            </p>
+          </div>
+        )}
+      </div>
+    </article>
+  );
+}
+
+export function ReversedNineVisualSection() {
+  const { openAtlasCard } = useTarotApp();
+  const [category, setCategory] = useState<"all" | ReversedMethodCategory>("all");
+  const [globalReversed, setGlobalReversed] = useState(true);
+
+  // Interactive Golden Dawn Elemental Dignity Triplet Calculator
+  const [leftEl, setLeftEl] = useState<DignityElement>("火");
+  const [centerEl, setCenterEl] = useState<DignityElement>("水");
+  const [rightEl, setRightEl] = useState<DignityElement>("土");
+
+  const filteredMethods = useMemo(() => {
+    if (category === "all") return REVERSED_NINE_VISUAL_GUIDE;
+    return REVERSED_NINE_VISUAL_GUIDE.filter((m) => m.category === category);
+  }, [category]);
+
+  const dignityReport = useMemo(
+    () => evaluateElementalDignity(leftEl, centerEl, rightEl),
+    [leftEl, centerEl, rightEl]
+  );
+
+  const getCardName = (id: string) =>
+    TAROT_78_DECK.find((c) => c.id === id)?.name ?? id;
+
+  return (
+    <div className="space-y-4">
+      {/* Part 1: Visual 9 Reversed Methods */}
+      <section className="surface-card rounded-2xl p-4 sm:p-5 space-y-4">
+        <div className="space-y-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 className="text-[16.5px] font-serif-editorial font-semibold text-[var(--text-main)]">
+                逆位解讀九式・實圖視覺對照
+              </h3>
+              <p className="text-[12px] text-[var(--text-muted)] mt-0.5">
+                點擊任一張 1909 偉特牌面即可 180° 翻轉對照，直觀感受能量與畫面變化
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setGlobalReversed((v) => !v)}
+              className="inline-flex items-center gap-1.5 px-3 min-h-[38px] rounded-xl bg-[#284664] text-[#f7f2e8] border border-[#c9a66b]/45 text-[12.5px] font-medium hover:bg-[#315477] transition-colors touch-manipulation shrink-0"
+            >
+              <RotateCw className="w-3.5 h-3.5 text-[#c9a66b]" />
+              {globalReversed ? "全部翻回正位對照" : "全部轉為逆位觀察"}
+            </button>
+          </div>
+
+          <p className="text-[13.5px] leading-[1.75] text-[var(--text-secondary)] border-l-2 border-[#b04038] pl-3">
+            逆位不是「壞牌」，而是正位能量在內化、延遲、過度或未完成前課時的立體變化。先看正位原貌，再翻轉對照以下九式，就能讀出層次分明的建議。
+          </p>
+
+          {/* Filter Pills (Wrapped, Zero Horizontal Clipping) */}
+          <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+            {CATEGORY_FILTERS.map((f) => {
+              const active = category === f.id;
+              return (
+                <button
+                  key={f.id}
+                  type="button"
+                  onClick={() => setCategory(f.id)}
+                  className={`px-3 py-1.5 rounded-xl text-[12px] font-medium border transition-colors touch-manipulation ${
+                    active
+                      ? "bg-[#284664] text-[#f7f2e8] border-[#c9a66b]/45"
+                      : "bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
+                  }`}
+                >
+                  {f.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5">
+          {filteredMethods.map((item) => (
+            <ReversedMethodVisualCard
+              key={item.num}
+              item={item}
+              globalReversed={globalReversed}
+              onOpenCard={openAtlasCard}
+            />
+          ))}
+        </div>
+      </section>
+
+      {/* Part 2: Interactive Golden Dawn 3-Card Elemental Dignity Lab */}
+      <section className="surface-card rounded-2xl p-4 sm:p-5 space-y-4">
+        <div className="flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <div className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-[var(--accent-starlight)]">
+              <Compass className="w-3.5 h-3.5" />
+              黃金黎明元素尊貴實驗室
+            </div>
+            <h3 className="text-[16px] font-serif-editorial font-semibold text-[var(--text-main)] mt-0.5">
+              三牌並排互動試算器（左牌 × 主牌 × 右牌）
+            </h3>
+            <p className="text-[13px] text-[var(--text-secondary)] mt-1 leading-[1.7]">
+              黃金黎明體系主張「單張牌的吉凶取決於左右鄰牌的元素支持或相剋」。自由切換三張牌的元素，即時觀察中間主牌如何被強化或削弱。
+            </p>
+          </div>
+          <span className="pill-gold text-[11.5px] shrink-0">火風友善 · 水土友善 · 火水/風土相剋</span>
+        </div>
+
+        {/* 3 Element Selectors */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          {(
+            [
+              { slot: "左側影響牌", val: leftEl, set: setLeftEl },
+              { slot: "中間核心主牌", val: centerEl, set: setCenterEl },
+              { slot: "右側影響牌", val: rightEl, set: setRightEl },
+            ] as const
+          ).map(({ slot, val, set }, idx) => (
+            <div
+              key={slot}
+              className={`rounded-xl p-3 border space-y-2 ${
+                idx === 1
+                  ? "bg-[var(--bg-card)] border-[var(--accent-starlight)]/55"
+                  : "bg-[var(--bg-reading-well)] border-[var(--border-subtle)]"
+              }`}
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[12px] font-semibold text-[var(--text-main)]">
+                  {slot}
+                </span>
+                <span className="text-[11px] text-[var(--text-muted)]">
+                  {DIGNITY_ELEMENTS.find((e) => e.id === val)?.suitLabel}
+                </span>
+              </div>
+              <div className="grid grid-cols-4 gap-1">
+                {DIGNITY_ELEMENTS.map((el) => {
+                  const active = val === el.id;
+                  return (
+                    <button
+                      key={el.id}
+                      type="button"
+                      onClick={() => set(el.id)}
+                      className={`min-h-[38px] rounded-lg text-[12.5px] font-semibold border transition-colors touch-manipulation ${
+                        active
+                          ? "bg-[#284664] text-[#f7f2e8] border-[#c9a66b]/55"
+                          : "bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
+                      }`}
+                    >
+                      {el.id}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Live Triplet Visual Preview + Verdict */}
+        <div className="rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-4 space-y-3.5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="inline-flex items-center gap-1.5 text-[14.5px] font-serif-editorial font-semibold text-[var(--text-main)]">
+              <Sparkles className="w-4 h-4 text-[var(--accent-gold)] shrink-0" />
+              {dignityReport.verdict}
+            </div>
+            <div className="flex items-center gap-1.5 text-[11.5px]">
+              <span className="tag-slip">左→中：{dignityReport.leftRelation}</span>
+              <span className="tag-slip">右→中：{dignityReport.rightRelation}</span>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-3 gap-2.5 max-w-md mx-auto">
+            {dignityReport.sampleTripletIds.map((cardId, idx) => (
+              <button
+                key={`${cardId}-${idx}`}
+                type="button"
+                onClick={() => openAtlasCard(cardId)}
+                className="group flex flex-col items-center gap-1.5 text-center touch-manipulation"
+              >
+                <div
+                  className={`w-full max-w-[96px] aspect-[2/3] rounded-lg overflow-hidden bg-[#0e0d0b] ${
+                    idx === 1 ? "ring-2 ring-[#c9a66b]" : ""
+                  }`}
+                >
+                  <img
+                    src={getTarotArtworkPath(cardId)}
+                    alt={getCardName(cardId)}
+                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                  />
+                </div>
+                <span className="text-[11.5px] font-medium text-[var(--text-main)] leading-tight">
+                  {idx === 1 ? `主牌 · ${getCardName(cardId)}` : getCardName(cardId)}
+                </span>
+              </button>
+            ))}
+          </div>
+
+          <div className="space-y-1.5 text-[13px] leading-[1.75]">
+            <p className="text-[var(--text-main)]">{dignityReport.summary}</p>
+            <p className="text-[var(--text-secondary)] border-l-2 border-[var(--accent-gold)] pl-3">
+              解牌要領：{dignityReport.readingAdvice}
+            </p>
+          </div>
+        </div>
+
+        {/* Reference 4-Pair Summary */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+          {ELEMENT_SYNERGY_GUIDE.map((item) => (
+            <div
+              key={item.pair}
+              className="rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)] p-3.5 space-y-1"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-1.5">
+                <span className="text-[13.5px] font-semibold text-[var(--text-main)]">
+                  {item.pair}
+                </span>
+                <span className="tag-slip text-[11px]">{item.dynamic}</span>
+              </div>
+              <p className="text-[12.5px] leading-[1.7] text-[var(--text-secondary)]">
+                {item.readingTip}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}

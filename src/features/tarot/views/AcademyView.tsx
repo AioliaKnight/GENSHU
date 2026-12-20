@@ -13,7 +13,6 @@ import {
   buildDynamicCardQuestion,
   buildSprintExam,
   COURT_ROLES_GUIDE,
-  ELEMENT_SYNERGY_GUIDE,
   getAcademyMasteryTitle,
   MINOR_NUMEROLOGY_GUIDE,
   type AcademyDifficulty,
@@ -25,6 +24,12 @@ import { FlashcardLabSection } from "./FlashcardLabSection";
 import { AchievementsSection } from "./AchievementsSection";
 import { LightningQuizPanel } from "./LightningQuizPanel";
 import { TripleSpreadQuizPanel } from "./TripleSpreadQuizPanel";
+import { ReversedNineVisualSection } from "./ReversedNineVisualSection";
+import {
+  AcademyStudyResourcesSection,
+  RwsSymbolMotifsSection,
+  TarotBirthCardLab,
+} from "./AcademyResourcesLab";
 import { enqueueCardMistakeInSRS } from "../core/flashcardSRS";
 import {
   buildAchievementContext,
@@ -66,7 +71,7 @@ const SECTION_TABS: Array<{
   icon: React.ComponentType<{ className?: string }>;
 }> = [
   { id: "structure", label: "牌組結構", icon: Layers },
-  { id: "spreads", label: "提問牌陣", icon: Compass },
+  { id: "spreads", label: "牌陣資源", icon: Compass },
   { id: "practice", label: "正逆心法", icon: Sparkles },
   { id: "flashcards", label: "記憶翻卡", icon: BrainCircuit },
   { id: "quiz", label: "互動測驗", icon: HelpCircle },
@@ -163,16 +168,19 @@ const FOOL_STAGES = [
     range: "0 – VII",
     title: "外在世界與自我建立",
     desc: "從愚者的純真出發，歷經魔術師、女祭司、皇帝與戀人，到戰車建立掌控現實的意志。",
+    sampleIds: ["major-0", "major-1", "major-7"],
   },
   {
     range: "VIII – XIV",
     title: "向內探索與轉折淬鍊",
     desc: "從力量與隱者向內收斂，經命運之輪、吊人、死神與節制，學習臣服、放下與內在重整。",
+    sampleIds: ["major-8", "major-12", "major-13"],
   },
   {
     range: "XV – XXI",
     title: "破執覺醒與圓滿整合",
     desc: "直面惡魔與高塔的執念瓦解，在星星、月亮與太陽中重建澄明，最終抵達世界圓滿。",
+    sampleIds: ["major-16", "major-17", "major-21"],
   },
 ];
 
@@ -210,78 +218,6 @@ const SPREAD_GUIDE_CARDS: Array<{
     countLabel: "6 張牌",
     whenToUse: "剖析曖昧、伴侶或重要合作對象的雙向心態、阻礙點與外在變數。",
     sampleQuestion: "這段重要關係目前的真實狀態、溝通盲點與相處建議？",
-  },
-];
-
-const REVERSED_NINE_METHODS: Array<{
-  num: string;
-  title: string;
-  tag: string;
-  desc: string;
-  example: string;
-}> = [
-  {
-    num: "01",
-    title: "被壓抑或否認的情緒",
-    tag: "心理覺察",
-    desc: "當事人不願承認、接受，或極力壓抑的心理狀態。",
-    example: "死神逆位：不願接受痛苦的結束；審判逆位：拒絕接受某種召喚。",
-  },
-  {
-    num: "02",
-    title: "內在或隱性的潛能",
-    tag: "轉正顯化",
-    desc: "取自 Gail Fairfield《Choice-Centered Tarot》，指外人看不出甚至連本人也未察覺的隱藏性格面，可透過轉正練習將隱性化為顯性。",
-    example: "聖杯騎士逆位：內心藏有浪漫、滿懷理想的一面。",
-  },
-  {
-    num: "03",
-    title: "減弱或增強",
-    tag: "程度微調",
-    desc: "意義仍與正位相同，但附加了強度減弱或增強的訊息，通常不構成嚴重失衡。",
-    example: "太陽逆位仍好但程度減輕；塔逆位減輕驟變痛苦；寶劍三逆位減輕悲傷。",
-  },
-  {
-    num: "04",
-    title: "過度或不足",
-    tag: "失衡警訊",
-    desc: "與「減弱或增強」類似但程度更重——「太多」或「太少」已會構成明顯困擾。",
-    example: "聖杯三原本歡欣慶祝，若過度則轉為樂極生悲。",
-  },
-  {
-    num: "05",
-    title: "時間點的差異",
-    tag: "節奏演進",
-    desc: "正位多表示運作中且顯而易見；逆位可能代表「才剛開始」「快要結束」或「延遲」。",
-    example: "聖杯九逆位願望仍達但稍晚；權杖十逆位即將放下負擔；靜態等待小牌（聖杯四、寶劍四、錢幣七、聖杯七、寶劍八）逆位常代表即將離開等待、開始行動。",
-  },
-  {
-    num: "06",
-    title: "濫用或誤用",
-    tag: "特定牌卡",
-    desc: "代表能量「不恰當的使用」，通常僅出現在特定牌卡上。",
-    example: "皇帝／力量逆位：權力濫用；魔術師逆位：聰明才智用錯地方；錢幣六逆位：亂花錢或不恰當的施捨寬容。",
-  },
-  {
-    num: "07",
-    title: "相反義",
-    tag: "謹慎少用",
-    desc: "直接在原牌義前加一個「不」字，但在實務解牌中其實較少使用，宜謹慎判斷。",
-    example: "力量逆位：不勇敢、不自信；權杖六逆位：變得不成功。",
-  },
-  {
-    num: "08",
-    title: "牌面演繹",
-    tag: "圖像直覺",
-    desc: "將牌的圖像視為一幅畫，直接把畫面顛倒過來看與正位狀態有什麼具體變化。",
-    example: "吊人逆位喪失不同角度智慧；塔逆位雷從下方劈上（驟變來自內心）；聖杯顛倒傾倒；寶劍三劍尖朝向對方；錢幣四錢幣掉落。",
-  },
-  {
-    num: "09",
-    title: "前位法",
-    tag: "大牌脈絡",
-    desc: "因塔羅具前後連貫性，逆位可能表示當事人還沒解決上一張牌的課題（較適用於大牌）。",
-    example: "太陽逆位：尚未在月亮牌中放下恐懼、識破幻象，因此成功暫被烏雲籠罩。",
   },
 ];
 
@@ -601,7 +537,7 @@ export function AcademyView() {
               塔羅學院・系統知識與高階實戰測驗
             </h2>
             <p className="text-[13.5px] text-[var(--text-secondary)] mt-1 leading-[1.7]">
-              結合 Leitner 5 箱 3D 記憶翻卡、整合「逆位解讀九式」、90 題長度平衡防猜題庫（含三牌敘事）、無縫 AI 療癒聲景與 24 枚勳章殿堂。
+              結合 1909 偉特圖像化「逆位解讀九式」、黃金黎明三牌元素尊貴試算、本命性格牌、Leitner 5 箱 3D 記憶翻卡、90 題認證題庫與精選經典書單。
             </p>
           </div>
           <div className="inline-flex items-center gap-2 rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] px-3 py-2 shrink-0">
@@ -688,21 +624,53 @@ export function AcademyView() {
               {FOOL_STAGES.map((stage) => (
                 <div
                   key={stage.range}
-                  className="rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-4 space-y-1.5"
+                  className="rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-4 flex flex-col justify-between gap-3"
                 >
-                  <div className="text-[11.5px] font-mono text-[var(--accent-starlight)] tracking-wider">
-                    {stage.range}
+                  <div className="space-y-1.5">
+                    <div className="text-[11.5px] font-mono text-[var(--accent-starlight)] tracking-wider">
+                      {stage.range}
+                    </div>
+                    <div className="text-[14.5px] font-semibold text-[var(--text-main)]">
+                      {stage.title}
+                    </div>
+                    <p className="text-[13.5px] leading-[1.75] text-[var(--text-secondary)]">
+                      {stage.desc}
+                    </p>
                   </div>
-                  <div className="text-[14.5px] font-semibold text-[var(--text-main)]">
-                    {stage.title}
+                  <div className="grid grid-cols-3 gap-1.5 pt-2 border-t border-[var(--border-subtle)]">
+                    {stage.sampleIds.map((cid) => {
+                      const card = getCardById(cid);
+                      return (
+                        <button
+                          key={cid}
+                          type="button"
+                          onClick={() => openAtlasCard(cid)}
+                          className="group flex flex-col items-center gap-1 touch-manipulation"
+                        >
+                          <div className="w-full max-w-[60px] aspect-[2/3] rounded-md overflow-hidden bg-[#0e0d0b]">
+                            <img
+                              src={getTarotArtworkPath(cid)}
+                              alt={card.name}
+                              className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+                            />
+                          </div>
+                          <span className="text-[11px] text-[var(--text-muted)] group-hover:text-[var(--accent-starlight)] truncate max-w-full">
+                            {card.name}
+                          </span>
+                        </button>
+                      );
+                    })}
                   </div>
-                  <p className="text-[13.5px] leading-[1.75] text-[var(--text-secondary)]">
-                    {stage.desc}
-                  </p>
                 </div>
               ))}
             </div>
           </section>
+
+          {/* Interactive Birth Card (Personality, Soul & Year Card) */}
+          <TarotBirthCardLab />
+
+          {/* 1909 Rider-Waite Visual Symbol Motifs */}
+          <RwsSymbolMotifsSection />
 
           <section className="surface-card rounded-2xl p-4 sm:p-5 space-y-3">
             <h3 className="text-[15.5px] font-serif-editorial font-semibold text-[var(--text-main)]">
@@ -827,79 +795,16 @@ export function AcademyView() {
               ))}
             </div>
           </section>
+
+          {/* 5-Step Protocol, 4-Stage Learning Roadmap & Classical/Open-Source Resources */}
+          <AcademyStudyResourcesSection
+            onJumpSection={(target) => setSection(target)}
+          />
         </div>
       )}
 
-      {/* Section 3: Reversed & Element Synergy Principles */}
-      {section === "practice" && (
-        <div className="space-y-4">
-          <section className="surface-card rounded-2xl p-4 sm:p-5 space-y-4">
-            <div className="space-y-2">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="text-[16.5px] font-serif-editorial font-semibold text-[var(--text-main)]">
-                  逆位解讀九式
-                </h3>
-                <span className="pill-gold text-[11px]">大牌與宮廷牌差異最顯著</span>
-              </div>
-              <p className="text-[13.5px] leading-[1.75] text-[var(--text-secondary)] border-l-2 border-[#b04038] pl-3">
-                逆位仍是正位能量的變化與補充，不會變成完全不同的另一張牌。建議初學階段先熟練正位，再依語境從以下九式中靈活選用。
-              </p>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-              {REVERSED_NINE_METHODS.map((item) => (
-                <div
-                  key={item.num}
-                  className="rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-3.5 sm:p-4 space-y-2 flex flex-col justify-between"
-                >
-                  <div className="space-y-1.5">
-                    <div className="flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-2 min-w-0">
-                        <span className="text-[11px] font-mono font-semibold text-[#c9a66b] bg-[#284664] px-1.5 py-0.5 rounded shrink-0">
-                          {item.num}
-                        </span>
-                        <span className="text-[14.5px] font-semibold text-[var(--text-main)] truncate">
-                          {item.title}
-                        </span>
-                      </div>
-                      <span className="tag-slip text-[10.5px] shrink-0">{item.tag}</span>
-                    </div>
-                    <p className="text-[13px] leading-[1.7] text-[var(--text-secondary)]">
-                      {item.desc}
-                    </p>
-                  </div>
-                  <p className="text-[12px] leading-[1.65] text-[var(--text-muted)] pt-1.5 border-t border-[var(--border-subtle)]">
-                    例：{item.example}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          <section className="surface-card rounded-2xl p-4 sm:p-5 space-y-3.5">
-            <h3 className="text-[15.5px] font-serif-editorial font-semibold text-[var(--text-main)]">
-              多張牌並排：四元素交互相生與張力
-            </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {ELEMENT_SYNERGY_GUIDE.map((item) => (
-                <div
-                  key={item.pair}
-                  className="rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-4 space-y-1.5"
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-1.5">
-                    <span className="text-[14.5px] font-semibold text-[var(--text-main)]">
-                      {item.pair}
-                    </span>
-                    <span className="tag-slip text-[11.5px]">{item.dynamic}</span>
-                  </div>
-                  <p className="text-[13.5px] leading-[1.75] text-[var(--text-secondary)]">
-                    {item.readingTip}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </section>
-        </div>
-      )}
+      {/* Section 3: Visual 9 Reversed Methods & Interactive Elemental Dignity Lab */}
+      {section === "practice" && <ReversedNineVisualSection />}
 
       {/* Section 4: 3D Spaced-Repetition Flashcard Lab (Leitner 5-Box SRS) */}
       {section === "flashcards" && (

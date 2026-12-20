@@ -163,3 +163,6 @@ export default config;
 - **v12.213 (SW v48)**: 修復 `academyQuizDB.ts` 內 7 處非標準小阿爾克那 ID（改回 `1–14` 編號），消除三牌敘事與情境題退回 `major-0`（愚者）並產生重複牌面的顯示錯誤。
 
 - **v12.214 (SW v49)**: 行動端獨立模式改為 `h-[100dvh] overflow-hidden flex flex-col` + `<main>` 內部捲動容器架構，底部 5 分頁導覽列改為 `shrink-0` 緊貼視窗底緣，消除 iOS 26 Safari 膠囊網址列收合導致的 `fixed bottom-0` 懸浮空白錯位。
+- **v12.215 (SW v50)**:
+  - **底部導覽列零多餘空白優化**：獨立模式外層升級為 `fixed inset-0 overscroll-none` 精準鎖定視窗底緣、導覽列收斂為 `h-[52px]` 搭配 `max-w-lg mx-auto` 與校正安全區 `clamp(0px, calc(env(safe-area-inset-bottom, 0px) * 0.55), 18px)`；內嵌模式行動端改為標頭內 5 格導覽列，徹底避免與母站 `MobileBottomNav` 重疊及雙重底部留白。
+  - **圖像化逆位九式與學院學習資源升級**（`academyCurriculumDB.ts`、`ReversedNineVisualSection.tsx`、`AcademyResourcesLab.tsx`）：為逆位九式加入純平面幾何能量圖與 1909 偉特實圖 180° 互動翻轉（含第 08 式三案例切換與第 09 式前位雙牌並排），並整合參考 GitHub 開源生態的黃金黎明三牌元素尊貴試算器、本命性格／靈魂／流年主牌試算器、八大偉特圖像符號跨牌庫、五步解牌檢核表、四階路線圖與經典書單／開源資源庫。

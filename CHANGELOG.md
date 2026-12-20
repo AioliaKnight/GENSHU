@@ -1,5 +1,22 @@
 # Changelog
 
+## [v12.215] - 2026-12-21
+### Added
+- **「逆位解讀九式」1909 偉特實圖視覺對照與互動翻轉（`academyCurriculumDB.ts`、`ReversedNineVisualSection.tsx`）**：
+  - 為全部 9 式配置純平面 CIS v7.5 幾何能量向量圖示與對應 1909 偉特滿版實圖，支援**單卡／全局一鍵 180° 正逆翻轉對照**、正位基準 vs 逆位轉化雙欄解析、圖像觀察重點、實戰判讀自問、常見誤區與一鍵直達牌典。
+  - **第 08 式「牌面演繹」**支援三張經典案例（《吊人》《高塔》《錢幣四》）即時切換 180° 倒置構圖演繹；**第 09 式「前位法」**並排呈現前位課題牌（《月亮 XVIII》）→ 逆位現況牌（《太陽 XIX》）序列脈絡。
+- **參考 GitHub 開源塔羅生態全面升級學院教材與學習資源（`AcademyResourcesLab.tsx`、`AcademyView.tsx`）**：
+  - **黃金黎明三牌元素尊貴互動試算器**（參考 `mdnm/kaabalah` 與 Golden Dawn *Book T*）：自由組合左牌 × 主牌 × 右牌四元素，即時計算強化／友善／削弱／拉鋸結論並顯示對應三張實圖與解牌要領。
+  - **本命性格牌 × 靈魂牌 × 當年度流年主牌試算器**（參考 Mary K. Greer 與 `Tarot-LP-BC-Calculator`）：純離線動態推算個人大阿爾克那原型，直連牌典研讀。
+  - **1909 偉特八大高頻圖像符號跨牌對照庫**（參考 `ctrlaltjakub/Toth-Tarot-Handbook` 與 `Tarotoo-com/tarotoo-tarot-dataset`）：白紅玫瑰、雙柱帷幔、無限符號、明黃天空、流動水域、動物象徵、蒙眼夜色與月桂花環，各附 3 張可點擊對照牌卡；同步為愚人之旅三階段加入代表牌卡縮圖。
+  - **五步實戰解牌檢核表、四階進修路線圖與經典書單 × GitHub 開源譜系**：整合 Waite／Pollack／Greer／Fairfield／Wen 經典原典書目與五大開源塔羅專案索引，於「牌陣資源」分頁一站呈現。
+
+### Fixed
+- **優化塔羅 APP 行動端下方導覽欄多餘空白與內嵌重疊問題（`TarotAppShell.tsx`）**：
+  - **獨立模式外層精準鎖定視窗**：改採 `fixed inset-0 overflow-hidden overscroll-none flex flex-col`（桌面端維持 `md:static md:min-h-dvh`），避免 iOS Safari 工具列伸縮或頁面回彈露出底部空白畫布。
+  - **收斂底部導覽列內部與安全區留白**：5 分頁列收斂為 `h-[52px]` 搭配置中細朱紅指示條與 `max-w-lg mx-auto`，底部安全區校準為 `clamp(0px, calc(env(safe-area-inset-bottom, 0px) * 0.55), 18px)`（Face ID 機型縮減約 24px 空白下巴同時保留充足 Home Indicator 間距）；同步對齊浮動聲景條高度。
+  - **消除內嵌模式雙重底部導覽與重複留白**：於母站內嵌模式（`mode="embedded"`）行動端改為標頭內 5 格分頁列，不再與母站 `MobileBottomNav` 重疊並移除重複底部安全區留白（`SW v50`）。
+
 ## [v12.214] - 2026-12-21
 ### Fixed
 - **修正 iOS 26 Safari 底部導航欄懸浮錯位與空白斷層**：將獨立版行動端 `TarotAppShell` 改為 App-Shell 固定視窗架構（外層 `h-[100dvh] overflow-hidden flex flex-col`、頂部與底部導航列改為 `shrink-0` 常駐流內元素、`<main id="tarot-app-scroll-container">` 採獨立內部捲動 `flex-1 min-h-0 overflow-y-auto overscroll-y-contain`），徹底根治 iOS 26 Safari 精簡膠囊網址列收合時 `position: fixed; bottom: 0` 往上偏移並露出底部大塊空白的 WebKit 錯位問題；同步調整 `TarotProvider` 切換分頁歸零捲動與 `AtlasView` 搜尋列吸頂高度，並更新 Service Worker 至 `v49`。
