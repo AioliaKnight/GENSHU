@@ -120,43 +120,47 @@ export function BrandEmblem({
     >
       <svg
         viewBox="0 0 40 40"
-        width={Math.round(size * (isSubBrandKiln ? 0.82 : 0.84))}
-        height={Math.round(size * (isSubBrandKiln ? 0.82 : 0.84))}
+        width={kiln === "tarot" ? size : Math.round(size * (isSubBrandKiln ? 0.82 : 0.84))}
+        height={kiln === "tarot" ? size : Math.round(size * (isSubBrandKiln ? 0.82 : 0.84))}
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         className="select-none pointer-events-none"
       >
         {kiln === "tarot" ? (
           <>
-            {/* Elongated Song-proportion Tarot card frame */}
-            <rect
-              x="9.5"
-              y="4.5"
-              width="21"
-              height="31"
-              rx="3"
-              stroke="currentColor"
-              strokeWidth="1.6"
-              strokeOpacity="0.92"
-            />
-            {/* Upper waxing crescent */}
+            {/* Outer Tarot Card Frame + Inner Corner Bezel Brackets */}
+            <rect x="7.4" y="3.5" width="25.2" height="33" rx="2.5" stroke={yangEyeFill} strokeWidth="1.15" />
             <path
-              d="M 22.4 10.1 A 3.4 3.4 0 1 0 22.4 15.5 A 2.6 2.6 0 1 1 22.4 10.1 Z"
+              d="M9.6 8.0V5.7H11.9 M30.4 8.0V5.7H28.1 M9.6 32.0V34.3H11.9 M30.4 32.0V34.3H28.1"
+              stroke={yangEyeFill}
+              strokeWidth="0.8"
+              strokeLinecap="square"
+            />
+            {/* Upper Crescent Moon */}
+            <path
+              d="M21.45 6.45 A2.15 2.15 0 1 0 21.45 10.15 A1.68 1.68 0 1 1 21.45 6.45 Z"
+              fill={yangEyeFill}
+            />
+            {/* Official GENSHU Sculptural Enso Halo */}
+            <g transform="translate(9.2 9.4) scale(0.54)">
+              <path d={GENSHU_ENSO_PATH} fill="currentColor" />
+            </g>
+            {/* Gold-Rimmed Circular Crimson Ruby Pivot Eye (Pure-Flat) */}
+            <circle cx="20" cy="20.2" r="5.73" stroke={yangEyeFill} strokeWidth="0.58" opacity="0.85" />
+            <circle cx="20" cy="20.2" r="4.95" fill="#b82931" />
+            <path d="M16.50 23.70 A4.95 4.95 0 0 0 23.50 16.70 Z" fill="#871b22" />
+            <polygon
+              points="22.82,21.37 21.17,23.02 18.83,23.02 17.18,21.37 17.18,19.03 18.83,17.38 21.17,17.38 22.82,19.03"
+              fill="#b82931"
+            />
+            <polygon points="16.85,18.55 18.75,16.75 20.45,17.65 18.15,19.65" fill="#e8949a" opacity="0.88" />
+            <polygon
+              points="20.00,18.65 20.32,19.88 21.55,20.20 20.32,20.52 20.00,21.75 19.68,20.52 18.45,20.20 19.68,19.88"
               fill="currentColor"
-              fillOpacity="0.92"
             />
-            {/* Central Ensō open ring */}
-            <path
-              d="M 26.2 21.8 A 6.4 6.4 0 1 1 24.1 18.7"
-              stroke="currentColor"
-              strokeWidth="1.7"
-              strokeLinecap="round"
-            />
-            {/* Antique Tea-Gold pivot dot */}
-            <circle cx="20" cy="23.2" r="1.8" fill={yangEyeFill} />
-            {/* Lower four-point guiding star */}
-            <path
-              d="M 20 29.8 L 20.85 31.65 L 22.7 32.5 L 20.85 33.35 L 20 35.2 L 19.15 33.35 L 17.3 32.5 L 19.15 31.65 Z"
+            {/* Lower 8-Point Tarot Star */}
+            <polygon
+              points="20.00,30.00 20.35,31.50 21.66,30.69 20.85,32.00 22.35,32.35 20.85,32.70 21.66,34.01 20.35,33.20 20.00,34.70 19.65,33.20 18.34,34.01 19.15,32.70 17.65,32.35 19.15,32.00 18.34,30.69 19.65,31.50"
               fill={yangEyeFill}
             />
           </>

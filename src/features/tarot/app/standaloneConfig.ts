@@ -10,8 +10,8 @@ export const TAROT_APP_CONFIG = {
   appId: "app.genshu.tarot",
   standalonePath: "/tarot-app",
   manifestPath: "/tarot-app/manifest.webmanifest",
-  themeColor: "#284664",
-  surfaceDark: "#141D29",
+  themeColor: "#182635",
+  surfaceDark: "#182635",
   accentGold: "#C9A66B",
   accentIvory: "#F7F3EB",
   icons: {

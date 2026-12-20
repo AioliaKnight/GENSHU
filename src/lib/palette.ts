@@ -373,9 +373,9 @@ export const SUB_BRAND_KILN_PALETTE: Record<SubBrandKilnSpec["id"], SubBrandKiln
   },
   tarot: {
     id: "tarot",
-    lockupName: "GENSHU · TAROT",
-    kilnName: "官窯深花青靛",
-    tileHex: "#284664",
+    lockupName: "GENSHU | TAROT",
+    kilnName: "星夜深靛",
+    tileHex: "#182635",
     pivotHex: "#c9a66b",
     lineHex: "#f7f3eb",
     canvasHex: "#e3dcd0",

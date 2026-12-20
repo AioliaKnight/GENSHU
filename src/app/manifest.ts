@@ -94,11 +94,11 @@ export default function manifest(): ExtendedManifest {
         icons: [{ src: "/icon-192.png", sizes: "192x192", type: "image/png" }],
       },
       {
-        name: "偉特塔羅・實圖三軸占卜",
-        short_name: "偉特塔羅",
-        description: "78 張實圖塔羅抽牌與 3D 卡巴拉投影",
+        name: "GENSHU | TAROT・玄樞塔羅",
+        short_name: "玄樞塔羅",
+        description: "78 張 1909 偉特原典塔羅、今日一牌、牌典與占卜日誌",
         url: "/tarot",
-        icons: [{ src: "/icon-192.png", sizes: "192x192", type: "image/png" }],
+        icons: [{ src: "/tarot/brand/app-icon-192.png", sizes: "192x192", type: "image/png" }],
       },
       {
         name: "專屬擇吉・黃曆吉時",

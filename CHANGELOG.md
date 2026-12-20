@@ -1,5 +1,10 @@
 # Changelog
 
+## [v12.194] - 2026-12-20
+- **主 APP 首頁、落地頁與 PWA 捷徑全面連動新版 GENSHU | TAROT 圓形紅寶石標誌**：
+  - 升級共用元件 `BrandEmblem`（`kiln="tarot"`）與 `SUB_BRAND_KILN_PALETTE.tarot`（`#182635` 星夜深靛 × `GENSHU | TAROT`），自動連動更新主 APP 首頁子品牌專館入口（`AppHomeClient.tsx`）與行銷首頁 APP 04 卡片（`LandingPageClient.tsx`）。
+  - 同步升級主 APP 首頁「今日行動捷徑列」的塔羅捷徑（改掛新版圓形紅寶石 `BrandEmblem` 圖示與「玄樞塔羅／今日一牌與占卜」文案）、主站 PWA `src/app/manifest.ts` 桌面長按捷徑圖示（指向 `/tarot/brand/app-icon-192.png`）與 `standaloneConfig.ts` 狀態列主題色（`#182635`、`SW v29`）。
+
 ## [v12.193] - 2026-12-20
 - **GENSHU | TAROT 品牌標誌定案（方案 B 優化版：金框圓形紅寶石樞眼）**：
   - 採用星夜深靛（`#182635`）底色與茶金四角細線塔羅牌框，外環保留母站書法刀筆圓相光環（`GENSHU_ENSO_PATH`），搭配頂部上弦月與底部八芒星；中央核心升級為純平面 **金框圓形切面紅寶石樞眼（`#b82931` / `#871b22` / `#e8949a` 八邊冠面切面 ＋ 中心四芒星芒，零漸層零陰影）**。

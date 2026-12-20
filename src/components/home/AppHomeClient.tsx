@@ -328,8 +328,8 @@ const FLAGSHIP_TILES = [
   {
     kiln: "tarot" as const,
     href: "/tarot",
-    title: "偉特塔羅",
-    sub: "三軸牌陣",
+    title: "玄樞塔羅",
+    sub: "今日與占卜",
   },
 ] as const;
 
@@ -1391,13 +1391,15 @@ export function AppHomeClient() {
                   {
                     href: "/tarot",
                     icon: Wand2,
-                    title: "今日塔羅",
-                    sub: "靜心抽一牌",
+                    useTarotEmblem: true,
+                    title: "玄樞塔羅",
+                    sub: "今日一牌與占卜",
                     tone: "tone-gold",
                   },
                   {
                     href: "/timing",
                     icon: Calendar,
+                    useTarotEmblem: false,
                     title: "今日吉時",
                     sub: "時辰與方位",
                     tone: "tone-brand",
@@ -1405,6 +1407,7 @@ export function AppHomeClient() {
                   {
                     href: "/living-chart",
                     icon: Activity,
+                    useTarotEmblem: false,
                     title: "活盤脈搏",
                     sub: hydrated && emaDaysCount > 0 ? `已記 ${emaDaysCount} 天` : "15 秒打卡",
                     tone: "tone-jade",
@@ -1417,9 +1420,13 @@ export function AppHomeClient() {
                       href={item.href}
                       className="rounded-xl surface-elevated px-3 py-2.5 border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] transition-colors flex items-center gap-2.5 group min-w-0"
                     >
-                      <span className="w-8 h-8 rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)] flex items-center justify-center shrink-0">
-                        <Icon className={`w-4 h-4 ${item.tone}`} />
-                      </span>
+                      {item.useTarotEmblem ? (
+                        <BrandEmblem size={32} kiln="tarot" />
+                      ) : (
+                        <span className="w-8 h-8 rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)] flex items-center justify-center shrink-0">
+                          <Icon className={`w-4 h-4 ${item.tone}`} />
+                        </span>
+                      )}
                       <div className="min-w-0">
                         <div className="font-serif-editorial font-bold text-xs text-[var(--text-main)] group-hover:text-[var(--accent-brand)] transition-colors truncate">
                           {item.title}
