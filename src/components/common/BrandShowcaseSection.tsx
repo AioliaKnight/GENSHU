@@ -221,28 +221,6 @@ export function BrandShowcaseSection({
         </div>
       </div>
 
-      {/* 3.5 CIS v7.2 Tri-Ground Visual Identity Strip (青瓷底 × 白底 × 黑底) */}
-      <div className="pt-4 border-t border-[var(--border-subtle)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="space-y-0.5">
-          <div className="text-[11px] font-bold tracking-[0.1em] tone-brand">
-            CIS v7.2 品牌三基底視覺系統・青瓷底 × 白底 × 黑底
-          </div>
-          <p className="text-[11px] text-[var(--text-muted)]">
-            共用原創圓相太極與唯一硃砂印眼，依日常介面、紙本印刷與典藏儀式自動切換。
-          </p>
-        </div>
-        <Link
-          href="/brand#cis"
-          className="inline-flex items-center gap-2.5 px-3 py-2 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)]/45 transition-colors shrink-0"
-        >
-          <BrandEmblem size={24} variant="celadon-ground" className="rounded-md" />
-          <BrandEmblem size={24} variant="white" className="rounded-md" />
-          <BrandEmblem size={24} variant="obsidian" className="rounded-md" />
-          <span className="text-[11px] font-semibold text-[var(--text-secondary)]">檢視 VI 規範</span>
-          <ArrowRight className="w-3 h-3 text-[var(--text-muted)]" />
-        </Link>
-      </div>
-
       {/* 4. Quiet Craft & Privacy Promises */}
       <div className="pt-3.5 border-t border-[var(--border-subtle)] grid grid-cols-2 sm:grid-cols-4 gap-3 text-[11px]">
         <div className="flex items-start gap-2">

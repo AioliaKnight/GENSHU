@@ -292,7 +292,7 @@ GENSHU 尊重傳統五術的清醒位階——**「一命二運三風水，四�
 ### 4.2 三大編輯核心準則（Automated Editorial Standards）
 1. **零 Emoji 編輯準則（Zero-Emoji Editorial Policy · Test #62）**：全站原始碼與介面文案**不使用任何彩色繪文字（Pictorial Emoji）**。所有視覺引導改以宋版文字書簽、極簡單色幾何線框圖示或傳統典藏符號取代，守護美術館典籍般的恆久純淨度。
 2. **零宿命恐嚇 × 不諱言直斷準則（Anti-Fatalism & Honest Risk Policy · Test #23）**：杜絕「必然破產、注定離婚、剋夫剋妻、血光死劫」等宿命恐嚇；同時堅守「**不報喜不報憂**」立場，針對原局忌神、刑沖破害、化忌、六煞星與落陷結構**絕不含糊帶過**，須以直白具體的語言點出「容易踩的坑」與「具體避雷法」，將選擇權交回使用者手中。
-3. **零開發術語洩漏準則（Consumer-Facing Purity · Test #25 & #69）**：消費者介面與典籍彈窗不暴露內部版本號（如 `v8.3`、`v12`）、開源套件或儲存庫名稱、程式碼檔名、底層技術名詞（如 `CSPRNG`、`WebGL`、`IndexedDB`、`PWA`、`Seed`）以及無意義的 Unicode 編碼（如 `U+16CB`）。
+3. **零開發與內部 VI 規範外洩準則（Consumer-Facing Purity · Test #25 & #69）**：消費端前台（`/`、`/home`、`/brand` 與各彈窗）不暴露原始內部 CIS 版本號、Pantone 色號、安全淨空／印刷公差、色票表或官方 SVG 下載套件（此類規範僅留存於內部 `BRAND_CIS.md`）；同時消費者介面與典籍彈窗不暴露內部版本號（如 `v8.3`、`v12`）、開源套件或儲存庫名稱、程式碼檔名、底層技術名詞（如 `CSPRNG`、`WebGL`、`IndexedDB`、`PWA`、`Seed`）以及無意義的 Unicode 編碼（如 `U+16CB`）。
 
 ### 4.3 語氣對照表（Tone of Voice: Do / Don't）
 

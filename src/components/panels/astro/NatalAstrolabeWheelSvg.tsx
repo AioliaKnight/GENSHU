@@ -326,7 +326,7 @@ export function NatalAstrolabeWheelSvg({
                 ? "border-[#dfc79a]/45 bg-[#dfc79a]/12 text-[#dfc79a]"
                 : "surface-elevated border-transparent text-[var(--text-muted)]"
             }`}
-            title="切換 CIS v7.4 黑底鎏金星盤展台或日間素宣紙盤"
+            title="切換黑金星盤或日間素宣星盤"
           >
             {isObsidianStage ? "黑金星盤" : "素宣星盤"}
           </button>

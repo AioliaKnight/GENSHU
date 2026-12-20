@@ -122,7 +122,7 @@ export function CommercialInfoModal({
                     onClick={onClose}
                     className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-brand)]/45 text-[10.5px] font-mono tracking-[0.06em] text-[var(--text-secondary)] hover:text-[var(--text-main)] transition-colors"
                   >
-                    <span>CIS v7.2 青瓷 × 白底 × 黑金</span>
+                    <span>探索品牌理念</span>
                   </Link>
                 </div>
                 <div className="text-[11px] font-bold tracking-[0.14em] tone-gold flex items-center gap-1.5">
