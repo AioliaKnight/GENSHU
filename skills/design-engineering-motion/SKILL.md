@@ -3,7 +3,7 @@ name: design-engineering-motion
 description: >-
   GENSHU · 玄樞 Design Engineering, Purposeful Web Motion & Interaction Craft Skill (v1.0.0).
   Synthesizes emilkowalski/skills (emil-design-eng & review-animations) and vercel-labs/agent-skills
-  (web-animation-design & view-transitions) tailored to GENSHU Song-Edition CIS v7.2 restraint.
+  (web-animation-design & view-transitions) tailored to GENSHU Song-Edition CIS v7.5 restraint.
   Use whenever adding, auditing, or refactoring UI transitions, popovers, drawers, gestures, or hover states.
 metadata:
   version: "1.0.0"
