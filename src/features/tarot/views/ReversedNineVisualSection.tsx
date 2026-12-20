@@ -527,7 +527,7 @@ export function ReversedNineVisualSection() {
               三牌並排互動試算器（左牌 × 主牌 × 右牌）
             </h3>
             <p className="text-[13px] text-[var(--text-secondary)] mt-1 leading-[1.7]">
-              黃金黎明體系主張「單張牌的吉凶取決於左右鄰牌的元素支持或相剋」。自由切換三張牌的元素，即時觀察中間主牌如何被強化或削弱。
+              黃金黎明體系主張「單張牌的能量狀態取決於左右鄰牌的元素支持或牽制」。自由切換三張牌的元素，即時觀察中間主牌的能量如何被強化或削弱。
             </p>
           </div>
           <span className="pill-gold text-[11.5px] shrink-0">火風友善 · 水土友善 · 火水/風土相剋</span>

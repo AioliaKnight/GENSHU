@@ -101,7 +101,7 @@ export const REVERSED_NINE_VISUAL_GUIDE: ReversedNineMethodItem[] = [
     visualCue:
       "《太陽》正位炙陽高懸上方照亮孩童；逆位時太陽移至下方，光與暖意仍在，但需要撥開表層顧慮才能全然享受。",
     diagnosticQuestion: "「這份好運或壓力，目前是比想像中溫和，還是被某些小顧慮打了折扣？」",
-    pitfall: "《太陽》《高塔》《寶劍三》逆位常屬程度微調，切忌把太陽逆位一口咬定為大凶。",
+    pitfall: "《太陽》《高塔》《寶劍三》逆位常屬能量強度微調，切忌把太陽逆位一口咬定為負面能量。",
     example: "太陽逆位：仍順利但喜悅感略打折；高塔逆位：驟變的破壞力與痛感減輕；寶劍三逆位：心痛逐漸緩和。",
     primaryCardId: "major-19",
     primaryCardLabel: "XIX 太陽",

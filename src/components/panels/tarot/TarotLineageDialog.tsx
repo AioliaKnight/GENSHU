@@ -55,7 +55,7 @@ export function TarotLineageDialog({ open, onOpenChange }: TarotLineageDialogPro
             <div className="surface-card rounded-xl px-2.5 py-2 border border-[var(--border-subtle)]">
               <div className="font-bold tone-gold">隱藏暗牌與靈數（≤15%）</div>
               <p className="text-[var(--text-muted)] text-xs mt-0.5">
-                如同背景配樂，僅補充潛意識氛圍，絕不翻轉主牌陣吉凶結論。
+                如同背景配樂，僅補充潛意識氛圍，絕不翻轉主牌陣的核心能量狀態結論。
               </p>
             </div>
             <div className="surface-card rounded-xl px-2.5 py-2 border border-[var(--border-subtle)]">
