@@ -1,6 +1,6 @@
 /**
  * GENSHU | TAROT — Sub-brand & Standalone Packaging Configuration (CIS v7.5)
- * Official Tarot Kiln Glaze: Guan-Kiln Deep Indigo (#284664) × Xuan Ivory (#f7f3eb) × Antique Tea-Gold (#c9a66b)
+ * Palette: Starry Deep Indigo (#182635) × Xuan Ivory (#f7f3eb) × Antique Tea-Gold (#c9a66b) × Crimson Ruby (#b82931)
  */
 
 export const TAROT_APP_CONFIG = {
@@ -24,6 +24,8 @@ export const TAROT_APP_CONFIG = {
   storageKeys: {
     settings: "genshu_tarot_app_settings_v1",
     journal: "genshu_tarot_app_journal_v1",
+    favorites: "genshu_tarot_app_favorites_v1",
+    quizStats: "genshu_tarot_app_quiz_v1",
     splashSeenSession: "genshu_tarot_splash_seen_v1",
   },
 } as const;

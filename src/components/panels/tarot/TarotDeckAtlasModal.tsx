@@ -116,7 +116,7 @@ export function TarotDeckAtlasModal({
                 value={atlasQuery}
                 onChange={(e) => setAtlasQuery(e.target.value)}
                 placeholder="搜尋牌名、英文、星象或關鍵字（如：星星、權杖三、土星）"
-                className="w-full rounded-xl pl-8 pr-8 py-2 text-xs surface-elevated border border-[var(--border-subtle)] focus:outline-none focus:ring-1 focus:ring-[var(--accent-gold)]"
+                className="w-full rounded-xl pl-8 pr-8 py-2 text-[16px] sm:text-xs surface-elevated border border-[var(--border-subtle)] focus:outline-none focus:ring-1 focus:ring-[var(--accent-gold)]"
               />
               {atlasQuery && (
                 <button
@@ -178,10 +178,10 @@ export function TarotDeckAtlasModal({
           </div>
         </div>
 
-        <div className="flex-1 min-h-0 grid grid-cols-1 md:grid-cols-12 overflow-hidden">
+        <div className="flex-1 min-h-0 flex flex-col md:grid md:grid-cols-12 overflow-hidden">
           <div
             className={`${
-              atlasMobileView === "list" ? "flex" : "hidden"
+              atlasMobileView === "list" ? "flex flex-1" : "hidden"
             } md:flex md:col-span-4 flex-col min-h-0 border-r border-[var(--border-subtle)] bg-[var(--bg-card-elevated)]/45`}
           >
             <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain tarot-atlas-scroll p-3 space-y-1.5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
@@ -241,7 +241,7 @@ export function TarotDeckAtlasModal({
             return (
               <div
                 className={`${
-                  atlasMobileView === "detail" ? "flex" : "hidden"
+                  atlasMobileView === "detail" ? "flex flex-1" : "hidden"
                 } md:flex md:col-span-8 flex-col min-h-0 bg-[var(--bg-card)]`}
               >
                 <div className="px-4 py-2 border-b border-[var(--border-subtle)] flex items-center justify-between gap-2 shrink-0 bg-[var(--bg-card-elevated)]/60">

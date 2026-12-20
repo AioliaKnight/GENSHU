@@ -9,9 +9,11 @@ import React, {
   useState,
 } from "react";
 import type { TarotSpreadId } from "@/lib/types";
+import type { TarotSuit } from "../core";
 import { TAROT_APP_CONFIG } from "./standaloneConfig";
 import { createTarotPlatformAdapter } from "../platform/webAdapter";
 import {
+  DEFAULT_TAROT_QUIZ_STATS,
   DEFAULT_TAROT_SETTINGS,
   type TarotAppMode,
   type TarotAppSettings,
@@ -19,6 +21,7 @@ import {
   type TarotHostBridge,
   type TarotJournalEntry,
   type TarotPlatformAdapter,
+  type TarotQuizStats,
   type TarotSoundscapeId,
 } from "../platform/types";
 
@@ -28,10 +31,19 @@ export interface TarotQuickStartPreset {
   nonce: number;
 }
 
+export interface TarotAtlasTarget {
+  cardId?: string;
+  suit?: "all" | TarotSuit;
+  openSheetOnMobile?: boolean;
+  nonce: number;
+}
+
 interface TarotContextValue {
   mode: TarotAppMode;
   activeTab: TarotAppTab;
   setActiveTab: (tab: TarotAppTab) => void;
+  isInkTheme: boolean;
+  toggleTheme: () => void;
   settings: TarotAppSettings;
   updateSettings: (patch: Partial<TarotAppSettings>) => void;
   ambientPlaying: boolean;
@@ -46,6 +58,15 @@ interface TarotContextValue {
   ) => void;
   deleteJournalEntry: (id: string) => void;
   replaceJournalEntries: (entries: TarotJournalEntry[]) => void;
+  favoriteCardIds: string[];
+  toggleFavoriteCard: (cardId: string) => void;
+  quizStats: TarotQuizStats;
+  recordQuizAnswer: (isCorrect: boolean) => void;
+  resetQuizStats: () => void;
+  atlasTarget: TarotAtlasTarget | null;
+  openAtlasCard: (cardId: string) => void;
+  openAtlasSuit: (suit: "all" | TarotSuit) => void;
+  consumeAtlasTarget: () => void;
   quickStartPreset: TarotQuickStartPreset | null;
   launchQuickDivination: (spreadId: TarotSpreadId, question: string) => void;
   consumeQuickStartPreset: () => void;
@@ -70,21 +91,33 @@ export function TarotProvider({
 }) {
   const platform = useMemo(() => createTarotPlatformAdapter(), []);
   const [activeTab, setActiveTabState] = useState<TarotAppTab>(initialTab);
+  const [isInkTheme, setIsInkTheme] = useState(false);
   const [settings, setSettings] = useState<TarotAppSettings>(DEFAULT_TAROT_SETTINGS);
   const [ambientPlaying, setAmbientPlaying] = useState(false);
   const [journal, setJournal] = useState<TarotJournalEntry[]>([]);
+  const [favoriteCardIds, setFavoriteCardIds] = useState<string[]>([]);
+  const [quizStats, setQuizStats] = useState<TarotQuizStats>(DEFAULT_TAROT_QUIZ_STATS);
+  const [atlasTarget, setAtlasTarget] = useState<TarotAtlasTarget | null>(null);
   const [quickStartPreset, setQuickStartPreset] =
     useState<TarotQuickStartPreset | null>(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
 
-  // Hydrate persisted settings & journal through TarotPlatformAdapter (Web or Capacitor Preferences)
+  // Sync initial theme state from documentElement
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+    setIsInkTheme(document.documentElement.classList.contains("theme-ink"));
+  }, []);
+
+  // Hydrate persisted settings, journal, favorites & quiz stats via TarotPlatformAdapter
   useEffect(() => {
     let active = true;
     platform.configureStatusBarDark().catch(() => {});
     (async () => {
-      const [rawSettings, rawJournal] = await Promise.all([
+      const [rawSettings, rawJournal, rawFavorites, rawQuiz] = await Promise.all([
         platform.getItem(TAROT_APP_CONFIG.storageKeys.settings),
         platform.getItem(TAROT_APP_CONFIG.storageKeys.journal),
+        platform.getItem(TAROT_APP_CONFIG.storageKeys.favorites),
+        platform.getItem(TAROT_APP_CONFIG.storageKeys.quizStats),
       ]);
       if (!active) return;
       if (rawSettings) {
@@ -105,6 +138,26 @@ export function TarotProvider({
           // Ignore malformed storage
         }
       }
+      if (rawFavorites) {
+        try {
+          const parsed = JSON.parse(rawFavorites);
+          if (Array.isArray(parsed)) {
+            setFavoriteCardIds(
+              parsed.filter((x): x is string => typeof x === "string").slice(0, 78)
+            );
+          }
+        } catch {
+          // Ignore malformed storage
+        }
+      }
+      if (rawQuiz) {
+        try {
+          const parsed = JSON.parse(rawQuiz) as Partial<TarotQuizStats>;
+          setQuizStats((prev) => ({ ...prev, ...parsed }));
+        } catch {
+          // Ignore malformed storage
+        }
+      }
     })();
     return () => {
       active = false;
@@ -112,14 +165,29 @@ export function TarotProvider({
     };
   }, [platform]);
 
+  const toggleTheme = useCallback(() => {
+    if (typeof document === "undefined") return;
+    const nextInk = !document.documentElement.classList.contains("theme-ink");
+    document.documentElement.classList.toggle("theme-ink", nextInk);
+    setIsInkTheme(nextInk);
+    try {
+      window.localStorage.setItem("genshu_theme_mode", nextInk ? "ink" : "paper");
+    } catch {
+      // Ignore storage restrictions
+    }
+  }, []);
+
   const setActiveTab = useCallback(
     (tab: TarotAppTab) => {
       setActiveTabState(tab);
       if (settings.enableHaptics) {
         platform.haptic("selection").catch(() => {});
       }
+      if (mode === "standalone" && typeof window !== "undefined") {
+        window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+      }
     },
-    [platform, settings.enableHaptics]
+    [mode, platform, settings.enableHaptics]
   );
 
   const updateSettings = useCallback(
@@ -228,6 +296,72 @@ export function TarotProvider({
     [persistJournal]
   );
 
+  const toggleFavoriteCard = useCallback(
+    (cardId: string) => {
+      if (settings.enableHaptics) {
+        platform.haptic("light").catch(() => {});
+      }
+      setFavoriteCardIds((prev) => {
+        const exists = prev.includes(cardId);
+        const next = exists ? prev.filter((id) => id !== cardId) : [cardId, ...prev];
+        platform
+          .setItem(TAROT_APP_CONFIG.storageKeys.favorites, JSON.stringify(next))
+          .catch(() => {});
+        return next;
+      });
+    },
+    [platform, settings.enableHaptics]
+  );
+
+  const recordQuizAnswer = useCallback(
+    (isCorrect: boolean) => {
+      setQuizStats((prev) => {
+        const nextStreak = isCorrect ? prev.streak + 1 : 0;
+        const next: TarotQuizStats = {
+          answered: prev.answered + 1,
+          correct: prev.correct + (isCorrect ? 1 : 0),
+          streak: nextStreak,
+          bestStreak: Math.max(prev.bestStreak, nextStreak),
+        };
+        platform
+          .setItem(TAROT_APP_CONFIG.storageKeys.quizStats, JSON.stringify(next))
+          .catch(() => {});
+        return next;
+      });
+    },
+    [platform]
+  );
+
+  const resetQuizStats = useCallback(() => {
+    setQuizStats(DEFAULT_TAROT_QUIZ_STATS);
+    platform
+      .setItem(
+        TAROT_APP_CONFIG.storageKeys.quizStats,
+        JSON.stringify(DEFAULT_TAROT_QUIZ_STATS)
+      )
+      .catch(() => {});
+  }, [platform]);
+
+  const openAtlasCard = useCallback(
+    (cardId: string) => {
+      setAtlasTarget({ cardId, openSheetOnMobile: true, nonce: Date.now() });
+      setActiveTab("atlas");
+    },
+    [setActiveTab]
+  );
+
+  const openAtlasSuit = useCallback(
+    (suit: "all" | TarotSuit) => {
+      setAtlasTarget({ suit, openSheetOnMobile: false, nonce: Date.now() });
+      setActiveTab("atlas");
+    },
+    [setActiveTab]
+  );
+
+  const consumeAtlasTarget = useCallback(() => {
+    setAtlasTarget(null);
+  }, []);
+
   const launchQuickDivination = useCallback(
     (spreadId: TarotSpreadId, question: string) => {
       if (settings.enableSound) {
@@ -248,6 +382,8 @@ export function TarotProvider({
       mode,
       activeTab,
       setActiveTab,
+      isInkTheme,
+      toggleTheme,
       settings,
       updateSettings,
       ambientPlaying,
@@ -259,6 +395,15 @@ export function TarotProvider({
       updateJournalEntry,
       deleteJournalEntry,
       replaceJournalEntries,
+      favoriteCardIds,
+      toggleFavoriteCard,
+      quizStats,
+      recordQuizAnswer,
+      resetQuizStats,
+      atlasTarget,
+      openAtlasCard,
+      openAtlasSuit,
+      consumeAtlasTarget,
       quickStartPreset,
       launchQuickDivination,
       consumeQuickStartPreset,
@@ -271,6 +416,8 @@ export function TarotProvider({
       mode,
       activeTab,
       setActiveTab,
+      isInkTheme,
+      toggleTheme,
       settings,
       updateSettings,
       ambientPlaying,
@@ -282,6 +429,15 @@ export function TarotProvider({
       updateJournalEntry,
       deleteJournalEntry,
       replaceJournalEntries,
+      favoriteCardIds,
+      toggleFavoriteCard,
+      quizStats,
+      recordQuizAnswer,
+      resetQuizStats,
+      atlasTarget,
+      openAtlasCard,
+      openAtlasSuit,
+      consumeAtlasTarget,
       quickStartPreset,
       launchQuickDivination,
       consumeQuickStartPreset,

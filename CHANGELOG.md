@@ -1,5 +1,16 @@
 # Changelog
 
+## [v12.197] - 2026-12-20
+- **GENSHU | TAROT（`/tarot-app`）行動優先全站 UI/UX 重構、文字排版升級與牌典捲動修復**：
+  - **徹底修復牌典查詢手機捲動陷阱（`AtlasView.tsx` + `TarotDeckAtlasModal.tsx`）**：移除手機端 `max-h-[680px] overflow-y-auto` 巢狀捲動框，改為自然文件流捲動搭配吸頂搜尋篩選列；行動端點擊任一牌面即彈出全高獨立捲動牌義面板（`overscroll-contain` + 背景鎖定 + 上／下一張快速切換 + 一鍵發起占卜），並新增元素篩選、收藏牌庫與格狀／清單雙檢視；桌面端則保留 `lg:sticky` 雙欄對照閱讀；同時修正 `TarotDeckAtlasModal` 行動端 flex 高度與 iOS 輸入框 `16px` 防自動縮放。
+  - **行動端原生手感外框與文字排版全面升級（`TarotAppShell.tsx`、`AppSwitcherMenu.tsx`、`SettingsDrawer.tsx`）**：改採 `min-h-dvh` 與單列吸頂頂欄（360px 窄螢幕零換行擠壓）、`60px + safe-area` 底部 5 分頁導覽列與紅寶石頂部指示條；正文字級統一提升至 `14px`（行高 `1.75`–`1.85`）、所有觸控熱區達 `40px`–`48px`；設定抽屜新增 CIS 晝夜主題（汝窯素宣／松煙墨硯）快速切換與捲動鎖定。
+  - **完善五大分頁互動功能（`TarotProvider.tsx`、`TodayView.tsx`、`DailyTarotCard.tsx`、`AcademyView.tsx`、`JournalView.tsx`）**：新增持久化牌面收藏、學院認牌測驗統計（作答數／正確率／連對紀錄與牌組範圍篩選）、跨頁直達牌典詳解（從每日一牌、日誌牌面或學院結構卡片一鍵跳轉）、每日一牌一鍵存入占卜日誌、12 秒收心呼吸視覺進度條，以及占卜日誌關鍵字搜尋、狀態篩選、原生分享／複製摘要與兩段式防誤刪確認（`SW v32`）。
+
+## [v12.196] - 2026-12-20
+- **GENSHU ↔ GENSHU | TAROT 母子 APP 切換體驗重設計與 Google 帳號登入整合**：
+  - **母子 APP 無縫切換器（`AppSwitcherMenu.tsx`）**：於 `TarotAppShell` 頁首整合點擊式子品牌切換選單，顯示當前使用模式（內嵌於主站／獨立全螢幕），支援一鍵在 `/tarot` 與 `/tarot-app` 之間切換，並可直達玄樞母站「每日書房（`/home`）」、「十脈總覽（`/overview`）」與八字、紫微、西洋星盤、活盤實驗室等核心專館；獨立模式頁首亦附「玄樞主站」快捷返回鈕。
+  - **原生 Google 帳號登入與雲端同步整合**：`TarotAppShell` 與 `SettingsDrawer` 直接串接母站共享 `useAuthSession` 與 `AccountCloudDialog`（`/api/auth/google?returnTo=...`），於 `/tarot-app` 獨立頁首與設定抽屜皆可一鍵以 Google 登入、檢視頭像／連線狀態、進行 Google Drive 雲端備份還原或登出，且與母站共享登入態零重複驗證（`SW v31`）。
+
 ## [v12.195] - 2026-12-20
 - **GENSHU | TAROT 療癒心靈音樂音效引擎上線與設定精簡**：
   - **刪除多餘設定**：移除 `SettingsDrawer.tsx` 與 `TarotProvider.tsx` 中無實用意義的「顯示啟動動畫」開關與「預覽重播啟動動畫」按鈕，啟動頁僅於獨立全螢幕 `/tarot-app` 首次進入時靜默呈現一次。

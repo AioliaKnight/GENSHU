@@ -1,15 +1,65 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
+import { toast } from "sonner";
 import { useTarotApp } from "../app/TarotProvider";
 import { TAROT_APP_CONFIG } from "../app/standaloneConfig";
 import { TAROT_SOUNDSCAPE_CATALOG } from "../platform/soundscapeEngine";
 import { TarotLogo } from "../brand/TarotLogo";
-import { ExternalLink, Music, Smartphone, Volume2, VolumeX, X } from "lucide-react";
+import { BrandEmblem } from "@/components/common/BrandEmblem";
+import { notifyAuthSessionChanged, type AuthSessionState } from "@/lib/useAuthSession";
+import {
+  Cloud,
+  Home,
+  LogOut,
+  Maximize2,
+  Moon,
+  Music,
+  Smartphone,
+  Sun,
+  Volume2,
+  VolumeX,
+  X,
+} from "lucide-react";
 
-export function SettingsDrawer() {
+interface SettingsDrawerProps {
+  authSession: AuthSessionState;
+  onOpenAccountDialog: () => void;
+  onRefreshAuth: () => Promise<void>;
+}
+
+function GoogleMarkIcon({ className = "w-4 h-4" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+      <path
+        fill="#4285F4"
+        d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"
+      />
+      <path
+        fill="#34A853"
+        d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"
+      />
+      <path
+        fill="#FBBC05"
+        d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"
+      />
+      <path
+        fill="#EA4335"
+        d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"
+      />
+    </svg>
+  );
+}
+
+export function SettingsDrawer({
+  authSession,
+  onOpenAccountDialog,
+  onRefreshAuth,
+}: SettingsDrawerProps) {
   const {
     mode,
+    isInkTheme,
+    toggleTheme,
     settings,
     updateSettings,
     ambientPlaying,
@@ -21,7 +71,46 @@ export function SettingsDrawer() {
     platform,
   } = useTarotApp();
 
+  const [signingOut, setSigningOut] = useState(false);
+
+  // Lock background scroll while drawer is open
+  useEffect(() => {
+    if (!settingsOpen || typeof document === "undefined") return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSettingsOpen(false);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prev;
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [settingsOpen, setSettingsOpen]);
+
   if (!settingsOpen) return null;
+
+  const handleGoogleSignIn = () => {
+    const returnTo =
+      typeof window !== "undefined"
+        ? `${window.location.pathname}${window.location.search}`
+        : TAROT_APP_CONFIG.standalonePath;
+    window.location.href = `/api/auth/google?returnTo=${encodeURIComponent(returnTo)}`;
+  };
+
+  const handleSignOut = async () => {
+    setSigningOut(true);
+    try {
+      await fetch("/api/auth/logout", { method: "POST", credentials: "same-origin" });
+      notifyAuthSessionChanged(null);
+      await onRefreshAuth();
+      toast.success("已登出 Google 帳號");
+    } catch {
+      toast.error("登出失敗，請稍後再試");
+    } finally {
+      setSigningOut(false);
+    }
+  };
 
   return (
     <div
@@ -33,46 +122,162 @@ export function SettingsDrawer() {
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-sm h-full bg-[var(--bg-card)] text-[var(--text-main)] border-l border-[var(--border-strong)] p-5 flex flex-col justify-between overflow-y-auto"
-        style={{ paddingBottom: "max(1.25rem, env(safe-area-inset-bottom))" }}
+        className="w-full max-w-[390px] h-dvh bg-[var(--bg-card)] text-[var(--text-main)] border-l border-[var(--border-strong)] flex flex-col overflow-hidden"
+        style={{
+          paddingTop: "env(safe-area-inset-top)",
+          paddingBottom: "env(safe-area-inset-bottom)",
+        }}
       >
-        <div className="space-y-5">
-          <div className="flex items-center justify-between gap-2 pb-3.5 border-b border-[var(--border-subtle)]">
-            <TarotLogo variant="compact" size="sm" />
-            <button
-              type="button"
-              onClick={() => setSettingsOpen(false)}
-              aria-label="關閉設定"
-              className="p-1.5 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card-elevated)] transition-colors"
-            >
-              <X className="w-4 h-4" />
-            </button>
+        {/* Fixed Drawer Header */}
+        <div className="px-5 py-3.5 border-b border-[var(--border-subtle)] flex items-center justify-between gap-2 shrink-0">
+          <TarotLogo variant="compact" size="sm" />
+          <button
+            type="button"
+            onClick={() => setSettingsOpen(false)}
+            aria-label="關閉設定"
+            className="w-9 h-9 rounded-xl inline-flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card-elevated)] transition-colors touch-manipulation"
+          >
+            <X className="w-5 h-5" />
+          </button>
+        </div>
+
+        {/* Scrollable Drawer Body */}
+        <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-5 py-4 space-y-5">
+          {/* Google Account & Cloud Sync Card */}
+          <div className="rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-4 space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[var(--text-main)]">
+                <Cloud className="w-4 h-4 text-[var(--accent-starlight)]" />
+                Google 帳號與跨裝置同步
+              </span>
+              {authSession.user && (
+                <span className="text-[11.5px] font-medium text-[var(--accent-jade)]">
+                  已連線
+                </span>
+              )}
+            </div>
+
+            {authSession.user ? (
+              <div className="space-y-3">
+                <div className="flex items-center gap-3">
+                  {authSession.user.picture ? (
+                    <img
+                      src={authSession.user.picture}
+                      alt={authSession.user.name}
+                      referrerPolicy="no-referrer"
+                      className="w-10 h-10 rounded-full object-cover border border-[var(--border-strong)] shrink-0"
+                    />
+                  ) : (
+                    <span className="w-10 h-10 rounded-full bg-[#182635] text-[#f7f3eb] text-[14px] font-semibold flex items-center justify-center shrink-0">
+                      {(authSession.user.name || "G").slice(0, 1).toUpperCase()}
+                    </span>
+                  )}
+                  <div className="min-w-0">
+                    <div className="text-[14px] font-semibold text-[var(--text-main)] truncate">
+                      {authSession.user.name}
+                    </div>
+                    <div className="text-[12px] text-[var(--text-muted)] truncate">
+                      {authSession.user.email}
+                    </div>
+                  </div>
+                </div>
+                <div className="flex gap-2">
+                  <button
+                    type="button"
+                    onClick={onOpenAccountDialog}
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 min-h-[42px] rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card)] text-[13px] font-medium text-[var(--text-main)] hover:border-[var(--accent-starlight)] transition-colors"
+                  >
+                    管理雲端備份
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleSignOut}
+                    disabled={signingOut}
+                    className="inline-flex items-center justify-center gap-1.5 px-3.5 min-h-[42px] rounded-xl border border-[var(--border-subtle)] text-[13px] text-[var(--text-muted)] hover:text-[var(--accent-cinnabar)] disabled:opacity-50 transition-colors"
+                  >
+                    <LogOut className="w-4 h-4" />
+                    登出
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <div className="space-y-3">
+                <p className="text-[13px] leading-[1.65] text-[var(--text-secondary)]">
+                  與玄樞主站共用同一組 Google 帳號，登入後可將塔羅日誌與命盤資料安全備份至您的 Google Drive。
+                </p>
+                <button
+                  type="button"
+                  onClick={handleGoogleSignIn}
+                  className="w-full inline-flex items-center justify-center gap-2 min-h-[44px] rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card)] text-[13.5px] font-medium text-[var(--text-main)] hover:border-[var(--accent-starlight)] transition-colors"
+                >
+                  <GoogleMarkIcon className="w-4 h-4" />
+                  使用 Google 帳號登入
+                </button>
+              </div>
+            )}
+          </div>
+
+          {/* Theme Appearance Switcher (Dedicated for Mobile Comfort) */}
+          <div className="space-y-2">
+            <span className="text-[13px] font-semibold text-[var(--text-main)]">
+              介面色調（CIS 晝夜主題）
+            </span>
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  if (isInkTheme) toggleTheme();
+                }}
+                className={`inline-flex items-center justify-center gap-2 min-h-[44px] rounded-xl border text-[13px] font-medium transition-colors ${
+                  !isInkTheme
+                    ? "bg-[#182635] text-[#f7f3eb] border-[#c9a66b]/45"
+                    : "bg-[var(--bg-reading-well)] text-[var(--text-secondary)] border-[var(--border-subtle)]"
+                }`}
+              >
+                <Sun className="w-4 h-4" />
+                汝窯素宣
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  if (!isInkTheme) toggleTheme();
+                }}
+                className={`inline-flex items-center justify-center gap-2 min-h-[44px] rounded-xl border text-[13px] font-medium transition-colors ${
+                  isInkTheme
+                    ? "bg-[#182635] text-[#f7f3eb] border-[#c9a66b]/45"
+                    : "bg-[var(--bg-reading-well)] text-[var(--text-secondary)] border-[var(--border-subtle)]"
+                }`}
+              >
+                <Moon className="w-4 h-4" />
+                松煙墨硯
+              </button>
+            </div>
           </div>
 
           {/* Healing Soundscape Section */}
           <div className="space-y-2.5">
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[var(--text-main)]">
-                <Music className="w-3.5 h-3.5 text-[var(--accent-starlight)]" />
-                療癒心靈聲景（純離線合成）
+              <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[var(--text-main)]">
+                <Music className="w-4 h-4 text-[var(--accent-starlight)]" />
+                療癒心靈聲景（離線合成）
               </span>
               <button
                 type="button"
                 onClick={toggleAmbient}
-                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11.5px] font-medium border transition-colors ${
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[12px] font-medium border transition-colors ${
                   ambientPlaying
-                    ? "bg-[#284664] text-[#f7f3eb] border-[#c9a66b]/40"
+                    ? "bg-[#182635] text-[#f7f3eb] border-[#c9a66b]/45"
                     : "bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] border-[var(--border-subtle)]"
                 }`}
               >
                 {ambientPlaying ? (
                   <>
-                    <Volume2 className="w-3 h-3" />
+                    <Volume2 className="w-3.5 h-3.5" />
                     播放中
                   </>
                 ) : (
                   <>
-                    <VolumeX className="w-3 h-3" />
+                    <VolumeX className="w-3.5 h-3.5" />
                     已靜音
                   </>
                 )}
@@ -87,23 +292,23 @@ export function SettingsDrawer() {
                     key={track.id}
                     type="button"
                     onClick={() => selectAmbientTrack(track.id)}
-                    className={`text-left rounded-xl p-3 border transition-colors ${
+                    className={`text-left rounded-xl p-3.5 border transition-colors ${
                       selected
                         ? "border-[var(--accent-starlight)] bg-[var(--accent-starlight-bg)]"
                         : "border-[var(--border-subtle)] bg-[var(--bg-reading-well)] hover:border-[var(--border-strong)]"
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[12.5px] font-semibold text-[var(--text-main)]">
+                      <span className="text-[13.5px] font-semibold text-[var(--text-main)]">
                         {track.label}
                       </span>
                       {selected && ambientPlaying && (
-                        <span className="text-[10.5px] font-medium text-[var(--accent-starlight)]">
+                        <span className="text-[11.5px] font-medium text-[var(--accent-starlight)]">
                           聆聽中
                         </span>
                       )}
                     </div>
-                    <p className="text-[11.5px] text-[var(--text-muted)] mt-0.5 leading-snug">
+                    <p className="text-[12.5px] text-[var(--text-muted)] mt-0.5 leading-relaxed">
                       {track.desc}
                     </p>
                   </button>
@@ -112,10 +317,12 @@ export function SettingsDrawer() {
             </div>
 
             {/* Volume Slider */}
-            <div className="rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] px-3 py-2.5">
-              <div className="flex items-center justify-between text-[11.5px] text-[var(--text-secondary)] mb-1.5">
+            <div className="rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] px-3.5 py-3">
+              <div className="flex items-center justify-between text-[12.5px] text-[var(--text-secondary)] mb-2">
                 <span>聲景音量</span>
-                <span className="tabular-nums">{Math.round(settings.ambientVolume * 100)}%</span>
+                <span className="tabular-nums font-medium">
+                  {Math.round(settings.ambientVolume * 100)}%
+                </span>
               </div>
               <input
                 type="range"
@@ -124,7 +331,7 @@ export function SettingsDrawer() {
                 step={5}
                 value={Math.round(settings.ambientVolume * 100)}
                 onChange={(e) => setAmbientVolume(Number(e.target.value) / 100)}
-                className="w-full accent-[#284664] cursor-pointer"
+                className="w-full accent-[#182635] cursor-pointer"
                 aria-label="療癒聲景音量"
               />
             </div>
@@ -155,30 +362,39 @@ export function SettingsDrawer() {
             />
           </div>
 
-          {/* Standalone Route Switch */}
-          {mode === "embedded" && (
+          {/* Parent / Child Seamless Switch Action */}
+          {mode === "embedded" ? (
             <a
               href={TAROT_APP_CONFIG.standalonePath}
-              className="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-xl bg-[#284664] text-[#f7f3eb] border border-[#c9a66b]/40 text-[12.5px] font-medium hover:bg-[#1f3750] transition-colors"
+              className="w-full inline-flex items-center justify-center gap-2 min-h-[46px] rounded-xl bg-[#182635] text-[#f7f3eb] border border-[#c9a66b]/45 text-[13.5px] font-medium hover:bg-[#1f3246] transition-colors"
             >
-              <ExternalLink className="w-3.5 h-3.5" />
-              開啟獨立全螢幕 APP（/tarot-app）
+              <Maximize2 className="w-4 h-4" />
+              切換至獨立全螢幕 APP（/tarot-app）
+            </a>
+          ) : (
+            <a
+              href="/home"
+              className="w-full inline-flex items-center justify-center gap-2 min-h-[46px] rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] text-[13.5px] font-medium text-[var(--text-main)] hover:border-[var(--accent-brand)] transition-colors"
+            >
+              <BrandEmblem size={20} kiln="flagship" />
+              <Home className="w-4 h-4 text-[var(--accent-brand)]" />
+              返回玄樞主站・每日書房
             </a>
           )}
-        </div>
 
-        {/* Runtime & Capacitor Status */}
-        <div className="pt-4 mt-6 border-t border-[var(--border-subtle)] text-[11.5px] text-[var(--text-muted)] space-y-1">
-          <div className="inline-flex items-center gap-1.5 text-[var(--text-secondary)] font-medium">
-            <Smartphone className="w-3.5 h-3.5 text-[var(--accent-starlight)]" />
-            執行環境：
-            {platform.isNative
-              ? `Capacitor 原生 (${platform.runtime})`
-              : "Web / PWA（100% 離線引擎就緒）"}
+          {/* Runtime & Capacitor Status */}
+          <div className="pt-4 border-t border-[var(--border-subtle)] text-[12px] text-[var(--text-muted)] space-y-1">
+            <div className="inline-flex items-center gap-1.5 text-[var(--text-secondary)] font-medium">
+              <Smartphone className="w-4 h-4 text-[var(--accent-starlight)]" />
+              執行環境：
+              {platform.isNative
+                ? `Capacitor 原生 (${platform.runtime})`
+                : "Web / PWA（離線引擎就緒）"}
+            </div>
+            <p className="text-[11.5px] text-[var(--text-muted)]">
+              App ID：{TAROT_APP_CONFIG.appId} · 78 張 1909 偉特原典牌面
+            </p>
           </div>
-          <p className="text-[11px] text-[var(--text-muted)]">
-            App ID：{TAROT_APP_CONFIG.appId} · 78 張 1909 偉特原典牌面
-          </p>
         </div>
       </div>
     </div>
@@ -197,16 +413,16 @@ function ToggleRow({
   onChange: (next: boolean) => void;
 }) {
   return (
-    <label className="flex items-start justify-between gap-3 rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-3 cursor-pointer hover:border-[var(--border-strong)] transition-colors">
-      <div>
-        <div className="text-[13px] font-medium text-[var(--text-main)]">{label}</div>
-        <div className="text-[11.5px] text-[var(--text-muted)] mt-0.5 leading-snug">{desc}</div>
+    <label className="flex items-center justify-between gap-3 rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-3.5 min-h-[56px] cursor-pointer hover:border-[var(--border-strong)] transition-colors">
+      <div className="min-w-0">
+        <div className="text-[13.5px] font-medium text-[var(--text-main)]">{label}</div>
+        <div className="text-[12px] text-[var(--text-muted)] mt-0.5 leading-snug">{desc}</div>
       </div>
       <input
         type="checkbox"
         checked={checked}
         onChange={(e) => onChange(e.target.checked)}
-        className="mt-1 h-4 w-4 accent-[#284664] shrink-0"
+        className="h-5 w-5 accent-[#182635] shrink-0"
       />
     </label>
   );

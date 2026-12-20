@@ -37,6 +37,20 @@ export const DEFAULT_TAROT_SETTINGS: TarotAppSettings = {
   ambientVolume: 0.45,
 };
 
+export interface TarotQuizStats {
+  answered: number;
+  correct: number;
+  streak: number;
+  bestStreak: number;
+}
+
+export const DEFAULT_TAROT_QUIZ_STATS: TarotQuizStats = {
+  answered: 0,
+  correct: 0,
+  streak: 0,
+  bestStreak: 0,
+};
+
 export interface TarotJournalCardSnapshot {
   cardId: string;
   name: string;

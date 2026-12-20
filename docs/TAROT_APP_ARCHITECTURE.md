@@ -30,7 +30,8 @@ src/features/tarot/
 │   └── SettingsDrawer.tsx     # 偏好設定：三款療癒聲景與音量滑桿、抽牌音效、觸覺回饋與逆位開關（已移除多餘啟動動畫設定）
 └── app/
     ├── standaloneConfig.ts    # 子品牌常數、Icon 路徑與 Capacitor 打包配置
-    ├── TarotProvider.tsx      # 設定、占卜日誌、五分頁導覽與 PlatformAdapter Context
+    ├── AppSwitcherMenu.tsx    # 母子 APP 流暢切換選單（內嵌／獨立模式切換與玄樞母站核心專館直達）
+    ├── TarotProvider.tsx      # 設定、占卜日誌、療癒聲景、五分頁導覽與 PlatformAdapter Context
     └── TarotAppShell.tsx      # 完整五分頁 APP 殼層（桌面側欄／行動底部 5-Tab＋Safe Area）
 ```
 
@@ -102,3 +103,8 @@ export default config;
 - **Phase 2（`v12.190`）**：升級三步引導式占卜工作流、提問教練、3D 正反面翻牌動效與 `9:16`／`4:5` 典藏分享圖卡匯出。
 - **Phase 3（`v12.191`）**：充實 `AcademyView` 六大系統教學模組、大阿爾克那「愚人之旅」互動軸、四元素／宮廷牌矩陣與互動認牌測驗。
 - **Phase 4（`v12.192`）**：充實 `JournalView` 復盤筆記、應驗標記、近 30 天元素與常抽牌統計、JSON 匯出／匯入備份與獨立抽離腳本定型。
+
+## Mobile-First UI/UX & Feature Architecture (`v12.197`)
+- **Shell & Safe-Area Ergonomics**: `TarotAppShell` uses `min-h-dvh`, a sticky single-row header (`56px + env(safe-area-inset-top)`) that never wraps on 360px viewports, and a fixed `60px + env(safe-area-inset-bottom)` 5-tab bar (`今日` / `占卜` / `牌典` / `學院` / `日誌`).
+- **Atlas Master-Detail Scrolling**: `AtlasView` eliminates nested mobile scroll containers. On `< lg`, the 78-card collection scrolls natively with a sticky search/suit/element/favorites toolbar (`16px` input font to prevent iOS Safari auto-zoom), and tapping any card opens a full-height sheet (`overscroll-contain`, body scroll lock, prev/next card steppers, upright/reversed flip, bookmarking, and direct divination CTA). On `lg+`, the detail inspector remains sticky beside the collection.
+- **Cross-Tab Persistence & Features**: `TarotProvider` persists bookmarked cards (`genshu_tarot_app_favorites_v1`) and Academy quiz statistics (`genshu_tarot_app_quiz_v1`) via `TarotPlatformAdapter`, and exposes `openAtlasCard` / `openAtlasSuit` for seamless cross-tab navigation across `TodayView`, `DailyTarotCard`, `AcademyView`, and `JournalView`.
