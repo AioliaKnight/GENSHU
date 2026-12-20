@@ -150,7 +150,7 @@ export function LivingChartPsychCompletionCeremony({
             <div className="flex flex-wrap items-center gap-2">
               <span className="pill-jade text-[11px] px-2.5 py-0.5 rounded-full font-bold inline-flex items-center gap-1">
                 <Sparkles className="w-3 h-3" />
-                40 題全維度校準封緘完成
+                {evaluation.irt.totalQuestions} 題全維度校準封緘完成
               </span>
               <span className="text-[11px] font-mono text-[var(--accent-gold)] font-bold">
                 IRT 清晰度 +{evaluation.irt.precisionGainPct}%

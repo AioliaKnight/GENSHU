@@ -142,7 +142,6 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
   const [activeTab, setActiveTab] = useState<UnifiedLabTab>("radar");
   const [showOnboarding, setShowOnboarding] = useState(false);
   const [showPsychModal, setShowPsychModal] = useState(false);
-  const psychAutoTriggeredRef = useRef(false);
   const [heroPulseSignal, setHeroPulseSignal] = useState(0);
   const [pulseSubTab, setPulseSubTab] = useState<"daily" | "solar" | "ledger" | "all">("daily");
   const [checkupSubTab, setCheckupSubTab] = useState<"psych" | "structure" | "wellbeing" | "all">("psych");
@@ -373,33 +372,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
     [psychSuiteAnswers, analysis]
   );
 
-  // Auto-surface immersive psychometric ritual modal when quiz is incomplete (once per session, never colliding with onboarding)
-  useEffect(() => {
-    if (hydratedKey !== storageKey) return;
-    if (psychAutoTriggeredRef.current) return;
-    if (showOnboarding) return;
-    if (psychSuiteEval.irt.answeredTotal >= psychSuiteEval.irt.totalQuestions) return;
-
-    let snoozed = false;
-    try {
-      snoozed = window.sessionStorage.getItem(PSYCH_MODAL_SNOOZE_SESSION_KEY) === "1";
-    } catch {
-      snoozed = false;
-    }
-    if (snoozed) return;
-
-    psychAutoTriggeredRef.current = true;
-    const timer = window.setTimeout(() => {
-      setShowPsychModal(true);
-    }, 550);
-    return () => window.clearTimeout(timer);
-  }, [
-    hydratedKey,
-    storageKey,
-    showOnboarding,
-    psychSuiteEval.irt.answeredTotal,
-    psychSuiteEval.irt.totalQuestions,
-  ]);
+  // Never auto-popup LivingChartPsychModal on entry; users open it intentionally after reading the guide.
 
   const effectivePsyScores = useMemo<Partial<AxisVector>>(() => {
     const merged: Partial<AxisVector> = { ...manualPsyScores };

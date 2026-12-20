@@ -1298,7 +1298,7 @@ export function LivingChartTheoryWhitepaper({
 
   const eightModules = [
     { code: "M1", name: "多系統符號編碼與 DS 衝突檢定", formula: "μ₀ = Σ wₘ x₀⁽ᵐ⁾ · 衝突質量 K > 0.35 標記張力區", desc: "將十脈命盤投影至六維行為空間，保留系統分歧不和稀泥。" },
-    { code: "M2", name: "40 題自適應心理計量（2PL-IRT / EAP）", formula: "Iⱼ(θ) = aⱼ² Pⱼ(θ)(1 - Pⱼ(θ))", desc: "15 題五大人格＋12 題榮格八維＋13 題決策抗壓，單調收斂推估誤差。" },
+    { code: "M2", name: "52 題混合心理計量（21 節點 IRT-EAP × MBTI 四題型）", formula: "Iⱼ(θ) = aⱼ² Pⱼ(θ)(1 - Pⱼ(θ))", desc: "15 題五大人格＋24 題 MBTI 榮格四題型＋13 題決策抗壓，雙向貝氏收斂後驗誤差。" },
     { code: "M3", name: "連續時間貝氏狀態濾波（OU + Kalman）", formula: "zₜ = ẑₜ|ₜ₋₁ + Kₜ(yₜ - ẑₜ|ₜ₋₁)", desc: "處理非等距打卡與情緒回復慣性，兼顧先天底色與近況實測。" },
     { code: "M4", name: "玄學本體動力學（五行 ODE + Kuramoto）", formula: "Rₜ = | (1/N) Σ exp(iθⱼ(t)) |", desc: "追蹤五行生剋流轉、喜用神偏移與節氣相位共振窗口。" },
     { code: "M5", name: "線上專家集成權重（Online Hedge）", formula: "wₜ₊₁,ₘ ∝ wₜ,ₘ exp(-η ℓₜ,ₘ) · Regret ≤ √(2T ln M)", desc: "依個人歷史回測損失，自動收斂對你最準的跨體系權重配方。" },
@@ -1512,7 +1512,7 @@ export function LivingChartTheoryWhitepaper({
       problem:
         "手動拖拉分數滑桿容易受主觀印象偏差影響，且單純靜態命盤無法即時反映你歷經歲月後的真實進化。",
       howItWorks:
-        "整合 40 題結構化心理選擇題（15 題五大人格＋12 題榮格八維＋13 題決策抗壓），全程於本機進行 IRT-EAP 運算並直接校準活盤六維後驗。",
+        "整合 52 題結構化心理選擇題（15 題五大人格＋24 題 MBTI 榮格八維四題型＋13 題決策抗壓），全程於本機進行 21 節點 IRT-EAP 與混合 MBTI 運算並直接校準活盤六維後驗。",
     },
   ];
 
@@ -1652,7 +1652,7 @@ export function LivingChartTheoryWhitepaper({
             </div>
             <div className="rounded-xl reading-well p-3.5 text-xs text-[var(--text-muted)] leading-relaxed">
               <strong className="text-[var(--text-main)]">三階段誠實成熟度治理：</strong>
-              階段一（0–2 天實測）明確標示為先天先驗預覽；階段二（3–6 天或心理作答 ≥ 10 題）啟用 40 題 IRT-EAP 精準度增益與貝氏偏移；階段三（7 天以上實測）全線解鎖 OU 慣性、Cosinor、Online Hedge 個人權重與月度 Brier 回測帳本。
+              階段一（0–2 天實測）明確標示為先天先驗預覽；階段二（3–6 天或心理作答 ≥ 10 題）啟用 52 題 IRT-EAP 精準度增益與貝氏偏移；階段三（7 天以上實測）全線解鎖 OU 慣性、Cosinor、Online Hedge 個人權重與月度 Brier 回測帳本。
             </div>
           </section>
 

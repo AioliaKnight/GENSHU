@@ -2,9 +2,13 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import {
+  ArrowLeft,
   ArrowRight,
+  BookOpen,
   Brain,
   CheckCircle2,
+  Clock,
+  ShieldCheck,
   Sparkles,
   Target,
   Wind,
@@ -13,6 +17,7 @@ import {
 import {
   DECISION_ITEMS,
   JUNG8_ITEMS,
+  MBTI_QUESTION_TYPE_META,
   OCEAN_ITEMS,
   type PsychSuiteAnswers,
   type PsychSuiteEvaluation,
@@ -79,6 +84,7 @@ export function LivingChartPsychModal({
   onGoExplore,
   onPulseAstrolabe,
 }: LivingChartPsychModalProps) {
+  const [phase, setPhase] = useState<"intro" | "quiz">("intro");
   const [lastFeedback, setLastFeedback] = useState<string | null>(null);
   const [milestoneBanner, setMilestoneBanner] = useState<{
     title: string;
@@ -90,7 +96,15 @@ export function LivingChartPsychModal({
   const totalQuestions = evaluation.irt.totalQuestions;
   const progressPct = Math.round((answeredTotal / Math.max(1, totalQuestions)) * 100);
 
-  // Keyboard shortcuts (Esc to close, 1-5 / A-B / 1-4 to answer effortlessly)
+  // Always start on the calm introduction briefing when modal opens (unless 100% complete)
+  useEffect(() => {
+    if (open) {
+      setPhase(pointer.test === "complete" ? "quiz" : "intro");
+      setMilestoneBanner(null);
+    }
+  }, [open, pointer.test]);
+
+  // Keyboard shortcuts (Esc to close; 1-5 / A-B / 1-4 active only during quiz phase)
   useEffect(() => {
     if (!open) return;
     const onKeyDown = (e: KeyboardEvent) => {
@@ -98,6 +112,7 @@ export function LivingChartPsychModal({
         onClose();
         return;
       }
+      if (phase !== "quiz") return;
       if (pointer.test === "ocean" && ["1", "2", "3", "4", "5"].includes(e.key)) {
         const val = Number(e.key) as 1 | 2 | 3 | 4 | 5;
         handleSelectOcean(OCEAN_ITEMS[pointer.index].id, OCEAN_ITEMS[pointer.index].domain, val);
@@ -123,14 +138,14 @@ export function LivingChartPsychModal({
         nextTest === "ocean"
           ? "第一幕・五大人格校準完成"
           : nextTest === "jung8"
-          ? "第二幕・榮格八維校準完成"
+          ? "第二幕・MBTI × 榮格八維校準完成"
           : "第三幕・決策原型校準完成";
       const detail =
         nextTest === "ocean"
-          ? "已完成你的五大人格微調，接下來進入榮格認知二選一。"
+          ? "已完成五大人格微調，接下來進入 MBTI 四題型與榮格八維情境二選一。"
           : nextTest === "jung8"
-          ? "已鎖定核心認知功能軸線，最後進入決策與修復情境題。"
-          : "全部 40 題校準已完成，正在展開你的專屬活盤封緘儀式。";
+          ? "已鎖定 MBTI 四維極性與認知功能軸線，最後進入決策與修復情境題。"
+          : `全部 ${totalQuestions} 題校準已完成，正在展開你的專屬活盤封緘儀式。`;
       setMilestoneBanner({ title: label, detail });
     } else {
       setMilestoneBanner(null);
@@ -149,7 +164,7 @@ export function LivingChartPsychModal({
     const nextJung = { ...answers.jung8, [itemId]: choice };
     onChangeAnswers({ ...answers, jung8: nextJung });
     onPulseAstrolabe();
-    setLastFeedback(`已捕捉認知傾向 ${fnCode} · 榮格星圖即時更新`);
+    setLastFeedback(`已捕捉認知傾向 ${fnCode} · MBTI 四維與榮格星圖同步更新`);
     checkMilestone("jung8", Object.keys(nextJung).length, JUNG8_ITEMS.length);
   };
 
@@ -164,10 +179,12 @@ export function LivingChartPsychModal({
   };
 
   const actLabel =
-    pointer.test === "ocean"
+    phase === "intro"
+      ? "測前導引與結構說明"
+      : pointer.test === "ocean"
       ? "第一幕 · 五大人格傾向"
       : pointer.test === "jung8"
-      ? "第二幕 · 榮格八維認知"
+      ? "第二幕 · MBTI × 榮格八維"
       : pointer.test === "decision"
       ? "第三幕 · 決策與抗壓情境"
       : "全維度封緘完成";
@@ -179,25 +196,27 @@ export function LivingChartPsychModal({
       aria-label="活盤沉浸式心理校準儀式"
       className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/55 backdrop-blur-md overflow-y-auto"
     >
-      <div className="relative w-full max-w-2xl my-auto rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-page)] shadow-2xl overflow-hidden">
-        <div className="lab-holo-beam w-full" aria-hidden="true" />
+      <div className="relative w-full max-w-2xl my-auto rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-page)] overflow-hidden">
+        <div className="header-brand-hairline w-full" aria-hidden="true" />
 
         {/* Serene Top Bar */}
         <div className="px-4 py-3.5 sm:px-6 sm:py-4 border-b border-[var(--border-subtle)] bg-[var(--bg-card)] flex items-center justify-between gap-3">
           <div className="space-y-0.5 min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="pill-indigo text-[11px] px-2.5 py-0.5 rounded-full font-bold inline-flex items-center gap-1">
+              <span className="pill-brand text-[11px] px-2.5 py-0.5 rounded-full font-bold inline-flex items-center gap-1">
                 <Wind className="w-3 h-3" />
                 {actLabel}
               </span>
               <span className="text-[11px] font-mono text-[var(--text-muted)] tabular-nums">
-                總進度 {answeredTotal} / {totalQuestions} 題（{progressPct}%）· 清晰度 +{evaluation.irt.precisionGainPct}%
+                進度 {answeredTotal} / {totalQuestions} 題（{progressPct}%）· 清晰度 +{evaluation.irt.precisionGainPct}%
               </span>
             </div>
             <div className="text-xs text-[var(--text-muted)]">
-              {pointer.test === "complete"
-                ? "你已完成全部 40 題心理校準，系統已全面更新你的六維活盤權重。"
-                : "深呼吸後憑第一直覺作答即可，無對錯之分；亦可用鍵盤數字鍵快速選擇。"}
+              {phase === "intro"
+                ? "先認識三幕測評與演算法原理，準備好再依自己步調開始作答。"
+                : pointer.test === "complete"
+                ? `你已完成全部 ${totalQuestions} 題心理校準，系統已全面更新六維活盤權重。`
+                : "憑第一直覺作答即可，無對錯之分；進度自動儲存，亦可用鍵盤快選。"}
             </div>
           </div>
 
@@ -205,7 +224,7 @@ export function LivingChartPsychModal({
             type="button"
             onClick={onClose}
             aria-label="暫時關閉心理校準視窗"
-            className="inline-flex items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] hover:border-[var(--border-strong)] p-2 text-[var(--text-secondary)] hover:text-[var(--text-main)] transition-colors cursor-pointer shrink-0"
+            className="inline-flex items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] hover:border-[var(--border-strong)] p-2 text-[var(--text-secondary)] hover:text-[var(--text-main)] transition-colors duration-200 cursor-pointer shrink-0"
           >
             <X className="w-4 h-4" />
           </button>
@@ -214,188 +233,302 @@ export function LivingChartPsychModal({
         {/* Continuous Progress Bar */}
         <div className="h-1.5 w-full bg-[var(--border-subtle)] overflow-hidden">
           <div
-            className="h-full bg-[var(--accent-brand)] transition-all duration-300"
+            className="h-full bg-[var(--accent-brand)] transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
             style={{ width: `${progressPct}%` }}
           />
         </div>
 
         {/* Body */}
-        <div className="p-4 sm:p-6 space-y-4 max-h-[78dvh] overflow-y-auto">
-          {milestoneBanner && pointer.test !== "complete" && (
-            <div className="rounded-xl border border-[var(--accent-jade)]/45 bg-[var(--accent-brand-bg)] px-4 py-3 flex items-start gap-2.5">
-              <CheckCircle2 className="w-4 h-4 tone-jade shrink-0 mt-0.5" />
-              <div className="space-y-0.5">
-                <div className="text-xs font-bold text-[var(--text-main)]">{milestoneBanner.title}</div>
-                <div className="text-[11.5px] text-[var(--text-secondary)]">{milestoneBanner.detail}</div>
-              </div>
-            </div>
-          )}
-
-          {pointer.test === "complete" ? (
-            <LivingChartPsychCompletionCeremony
-              evaluation={evaluation}
-              priorVector={priorVector}
-              posteriorVector={posteriorVector}
-              onPulseAstrolabe={onPulseAstrolabe}
-              onGoForecast={() => {
-                onClose();
-                onGoForecast();
-              }}
-              onGoExplore={() => {
-                onClose();
-                onGoExplore();
-              }}
-            />
-          ) : (
+        <div className="p-4 sm:p-6 space-y-5 max-h-[78dvh] overflow-y-auto">
+          {phase === "intro" ? (
+            /* ================= CALM INTRODUCTION & METHODOLOGY BRIEFING ================= */
             <div className="space-y-5">
-              {/* OCEAN Question */}
-              {pointer.test === "ocean" && (() => {
-                const item = OCEAN_ITEMS[pointer.index];
-                return (
-                  <div className="space-y-4">
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="inline-flex items-center gap-1.5 font-mono font-bold tone-brand">
-                        <Sparkles className="w-3.5 h-3.5" />
-                        五大人格・第 {pointer.index + 1} / {OCEAN_ITEMS.length} 題（維度 {item.domain}）
-                      </span>
-                      <span className="text-[11px] font-mono text-[var(--text-muted)]">鍵盤 1–5 快選</span>
-                    </div>
-                    <h3 className="font-serif-editorial text-lg sm:text-xl font-bold text-[var(--text-main)] leading-relaxed">
-                      「{item.prompt}」
-                    </h3>
-                    <div className="grid grid-cols-5 gap-2">
-                      {LIKERT_OPTIONS.map((opt) => (
-                        <button
-                          key={opt.val}
-                          type="button"
-                          onClick={() => handleSelectOcean(item.id, item.domain, opt.val)}
-                          className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card)] hover:border-[var(--accent-brand)] hover:bg-[var(--accent-brand-bg)] px-2 py-3 text-center transition-all cursor-pointer active:scale-95"
-                        >
-                          <div className="font-mono text-base font-bold text-[var(--accent-brand)]">
-                            {opt.val}
-                          </div>
-                          <div className="text-[11px] text-[var(--text-secondary)] mt-1">
-                            {opt.label}
-                          </div>
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                );
-              })()}
-
-              {/* JUNG 8 Question */}
-              {pointer.test === "jung8" && (() => {
-                const item = JUNG8_ITEMS[pointer.index];
-                return (
-                  <div className="space-y-4">
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="inline-flex items-center gap-1.5 font-mono font-bold tone-brand">
-                        <Brain className="w-3.5 h-3.5" />
-                        榮格八維・第 {pointer.index + 1} / {JUNG8_ITEMS.length} 題（二選一）
-                      </span>
-                      <span className="text-[11px] font-mono text-[var(--text-muted)]">鍵盤 A / B 快選</span>
-                    </div>
-                    <h3 className="font-serif-editorial text-lg sm:text-xl font-bold text-[var(--text-main)] leading-relaxed">
-                      {item.prompt}
-                    </h3>
-                    <div className="grid grid-cols-1 gap-2.5">
-                      {(["A", "B"] as const).map((choice) => {
-                        const opt = choice === "A" ? item.optionA : item.optionB;
-                        return (
-                          <button
-                            key={choice}
-                            type="button"
-                            onClick={() => handleSelectJung(item.id, choice, opt.fn)}
-                            className="text-left rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card)] hover:border-[var(--accent-brand)] hover:bg-[var(--accent-brand-bg)] p-4 transition-all cursor-pointer active:scale-[0.99]"
-                          >
-                            <div className="flex items-center justify-between gap-2">
-                              <span className="text-sm font-bold text-[var(--text-main)]">
-                                {choice}. {opt.label}
-                              </span>
-                              <span className="rounded-md px-2 py-0.5 font-mono text-[11px] font-bold bg-[var(--accent-brand-bg)] tone-brand shrink-0">
-                                {opt.fn}
-                              </span>
-                            </div>
-                            <p className="text-xs text-[var(--text-muted)] mt-1 leading-relaxed">
-                              {opt.sub}
-                            </p>
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-                );
-              })()}
-
-              {/* DECISION Question */}
-              {pointer.test === "decision" && (() => {
-                const item = DECISION_ITEMS[pointer.index];
-                return (
-                  <div className="space-y-4">
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="inline-flex items-center gap-1.5 font-mono font-bold tone-brand">
-                        <Target className="w-3.5 h-3.5" />
-                        決策原型・第 {pointer.index + 1} / {DECISION_ITEMS.length} 題
-                      </span>
-                      <span className="text-[11px] font-mono text-[var(--text-muted)]">鍵盤 1–4 快選</span>
-                    </div>
-                    <h3 className="font-serif-editorial text-lg sm:text-xl font-bold text-[var(--text-main)] leading-relaxed">
-                      {item.prompt}
-                    </h3>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                      {item.options.map((opt) => (
-                        <button
-                          key={opt.value}
-                          type="button"
-                          onClick={() => handleSelectDecision(item.id, item.dimension, opt.value)}
-                          className="text-left rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card)] hover:border-[var(--accent-brand)] hover:bg-[var(--accent-brand-bg)] p-3.5 transition-all cursor-pointer active:scale-[0.99]"
-                        >
-                          <div className="text-xs sm:text-sm font-bold text-[var(--text-main)]">
-                            {opt.value}. {opt.label}
-                          </div>
-                          <p className="text-[11.5px] text-[var(--text-muted)] mt-1 leading-relaxed">
-                            {opt.detail}
-                          </p>
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                );
-              })()}
-
-              {/* Instant Micro-Feedback Ribbon */}
-              {lastFeedback && (
-                <div className="rounded-xl reading-well px-3.5 py-2 flex items-center gap-2 text-xs text-[var(--text-secondary)]">
-                  <Sparkles className="w-3.5 h-3.5 tone-gold shrink-0" />
-                  <span>{lastFeedback}</span>
+              <div className="space-y-2">
+                <div className="text-[11px] font-mono uppercase tracking-[0.16em] tone-brand font-bold">
+                  PSYCHOMETRIC CALIBRATION BRIEFING
                 </div>
-              )}
+                <h2 className="font-serif-editorial text-xl sm:text-2xl font-bold text-[var(--text-main)] leading-snug">
+                  為什麼活盤需要心理校準？
+                </h2>
+                <p className="text-xs sm:text-[13px] text-[var(--text-secondary)] leading-relaxed">
+                  十脈本命描繪的是你出廠時的「先天格局底圖」，而真實人生會隨成長環境、工作歷練與壓力習慣產生位移。透過這套 {totalQuestions} 題結構化情境測評，系統會以 **21 節點 IRT-EAP 貝氏演算法** 與 **MBTI × 榮格八維混合引擎**，把你的後天性格與決策步調校準進活盤模型，讓未來 30 天的節奏建議更貼近真實的你。
+                </p>
+              </div>
 
-              {/* Footer Actions */}
-              <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[var(--border-subtle)]">
+              {/* 3-Act Structure Overview */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-3.5 space-y-1.5">
+                  <div className="flex items-center justify-between text-xs font-mono font-bold tone-brand">
+                    <span>第一幕</span>
+                    <span>{OCEAN_ITEMS.length} 題</span>
+                  </div>
+                  <div className="text-sm font-bold text-[var(--text-main)]">IPIP 五大人格</div>
+                  <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
+                    量測開放探索、秩序盡責、外向動能、關係宜人與情緒敏銳度，建立性格座標。
+                  </p>
+                </div>
+
+                <div className="rounded-xl border border-[var(--accent-brand)]/45 bg-[var(--accent-brand-bg)]/55 p-3.5 space-y-1.5">
+                  <div className="flex items-center justify-between text-xs font-mono font-bold tone-brand">
+                    <span>第二幕・核心升級</span>
+                    <span>{JUNG8_ITEMS.length} 題</span>
+                  </div>
+                  <div className="text-sm font-bold text-[var(--text-main)]">MBTI × 榮格八維</div>
+                  <p className="text-[11.5px] text-[var(--text-secondary)] leading-relaxed">
+                    涵蓋能量節律、感知直覺、思考價值與高壓陰影四大題型，交叉驗證 16 型與認知軸。
+                  </p>
+                </div>
+
+                <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-3.5 space-y-1.5">
+                  <div className="flex items-center justify-between text-xs font-mono font-bold tone-gold">
+                    <span>第三幕</span>
+                    <span>{DECISION_ITEMS.length} 題</span>
+                  </div>
+                  <div className="text-sm font-bold text-[var(--text-main)]">決策與抗壓原型</div>
+                  <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
+                    透過職場、資源配置與壓力回彈情境，自動設定你的行動護欄與停損提醒。
+                  </p>
+                </div>
+              </div>
+
+              {/* Practical Reassurance */}
+              <div className="rounded-xl reading-well border border-[var(--border-subtle)] p-3.5 grid grid-cols-1 sm:grid-cols-3 gap-3 text-[11.5px] text-[var(--text-secondary)]">
+                <div className="flex items-start gap-2">
+                  <Clock className="w-3.5 h-3.5 tone-brand mt-0.5 shrink-0" />
+                  <span>全程約 3–5 分鐘，支援隨時中斷，下次開啟自動從斷點續答。</span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <BookOpen className="w-3.5 h-3.5 tone-gold mt-0.5 shrink-0" />
+                  <span>沒有標準答案；選最貼近你「真實習慣」而非「理想樣子」的選項即可。</span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <ShieldCheck className="w-3.5 h-3.5 tone-jade mt-0.5 shrink-0" />
+                  <span>所有作答與分析 100% 留存於你的本機瀏覽器，不會上傳外部伺服器。</span>
+                </div>
+              </div>
+
+              {/* Explicit User Consent Actions */}
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 pt-1">
+                <button
+                  type="button"
+                  onClick={() => setPhase("quiz")}
+                  className="btn-imperial btn-tactile min-h-[46px] px-5 py-2.5 rounded-xl text-sm font-bold inline-flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <span>
+                    {answeredTotal > 0
+                      ? `繼續作答（第 ${answeredTotal + 1} / ${totalQuestions} 題）`
+                      : "我了解了，開始第一題"}
+                  </span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+
                 <button
                   type="button"
                   onClick={onSnoozeSession}
-                  className="text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer"
+                  className="min-h-[44px] px-4 py-2 rounded-xl surface-card border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)] transition-colors duration-200 cursor-pointer"
                 >
-                  稍後再做（本次不自動提醒）
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    onClose();
-                    onOpenFullSuite();
-                  }}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] hover:border-[var(--accent-brand)] px-3 py-1.5 text-xs font-semibold text-[var(--text-main)] transition-colors cursor-pointer"
-                >
-                  <span>切換至完整 3D 星圖介面</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-[var(--accent-brand)]" />
+                  稍後再測，先逛活盤
                 </button>
               </div>
             </div>
+          ) : (
+            /* ================= ACTIVE QUIZ / COMPLETION CEREMONY ================= */
+            <>
+              {milestoneBanner && pointer.test !== "complete" && (
+                <div className="rounded-xl border border-[var(--accent-jade)]/45 bg-[var(--accent-brand-bg)] px-4 py-3 flex items-start gap-2.5">
+                  <CheckCircle2 className="w-4 h-4 tone-jade shrink-0 mt-0.5" />
+                  <div className="space-y-0.5">
+                    <div className="text-xs font-bold text-[var(--text-main)]">{milestoneBanner.title}</div>
+                    <div className="text-[11.5px] text-[var(--text-secondary)]">{milestoneBanner.detail}</div>
+                  </div>
+                </div>
+              )}
+
+              {pointer.test === "complete" ? (
+                <LivingChartPsychCompletionCeremony
+                  evaluation={evaluation}
+                  priorVector={priorVector}
+                  posteriorVector={posteriorVector}
+                  onPulseAstrolabe={onPulseAstrolabe}
+                  onGoForecast={() => {
+                    onClose();
+                    onGoForecast();
+                  }}
+                  onGoExplore={() => {
+                    onClose();
+                    onGoExplore();
+                  }}
+                />
+              ) : (
+                <div className="space-y-5">
+                  {/* OCEAN Question */}
+                  {pointer.test === "ocean" && (() => {
+                    const item = OCEAN_ITEMS[pointer.index];
+                    return (
+                      <div className="space-y-4">
+                        <div className="flex items-center justify-between text-xs">
+                          <span className="inline-flex items-center gap-1.5 font-mono font-bold tone-brand">
+                            <Sparkles className="w-3.5 h-3.5" />
+                            五大人格・第 {pointer.index + 1} / {OCEAN_ITEMS.length} 題（維度 {item.domain}）
+                          </span>
+                          <span className="text-[11px] font-mono text-[var(--text-muted)]">鍵盤 1–5 快選</span>
+                        </div>
+                        <h3 className="font-serif-editorial text-lg sm:text-xl font-bold text-[var(--text-main)] leading-relaxed">
+                          「{item.prompt}」
+                        </h3>
+                        <div className="grid grid-cols-5 gap-2">
+                          {LIKERT_OPTIONS.map((opt) => (
+                            <button
+                              key={opt.val}
+                              type="button"
+                              onClick={() => handleSelectOcean(item.id, item.domain, opt.val)}
+                              className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card)] hover:border-[var(--accent-brand)] hover:bg-[var(--accent-brand-bg)] px-2 py-3 text-center transition-colors duration-200 cursor-pointer active:scale-95"
+                            >
+                              <div className="font-mono text-base font-bold text-[var(--accent-brand)]">
+                                {opt.val}
+                              </div>
+                              <div className="text-[11px] text-[var(--text-secondary)] mt-1">
+                                {opt.label}
+                              </div>
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    );
+                  })()}
+
+                  {/* MBTI x JUNG 8 Question */}
+                  {pointer.test === "jung8" && (() => {
+                    const item = JUNG8_ITEMS[pointer.index];
+                    const qMeta = MBTI_QUESTION_TYPE_META[item.questionType];
+                    return (
+                      <div className="space-y-4">
+                        <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <span className="inline-flex items-center gap-1.5 font-mono font-bold tone-brand">
+                              <Brain className="w-3.5 h-3.5" />
+                              MBTI × 榮格八維・第 {pointer.index + 1} / {JUNG8_ITEMS.length} 題
+                            </span>
+                            <span className="pill-gold text-[10.5px] px-2 py-0.5 rounded-full font-semibold">
+                              {qMeta.badge}
+                            </span>
+                          </div>
+                          <span className="text-[11px] font-mono text-[var(--text-muted)]">鍵盤 A / B 快選</span>
+                        </div>
+                        <h3 className="font-serif-editorial text-lg sm:text-xl font-bold text-[var(--text-main)] leading-relaxed">
+                          {item.prompt}
+                        </h3>
+                        <div className="grid grid-cols-1 gap-2.5">
+                          {(["A", "B"] as const).map((choice) => {
+                            const opt = choice === "A" ? item.optionA : item.optionB;
+                            return (
+                              <button
+                                key={choice}
+                                type="button"
+                                onClick={() => handleSelectJung(item.id, choice, opt.fn)}
+                                className="text-left rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card)] hover:border-[var(--accent-brand)] hover:bg-[var(--accent-brand-bg)] p-4 transition-colors duration-200 cursor-pointer active:scale-[0.99]"
+                              >
+                                <div className="flex items-center justify-between gap-2">
+                                  <span className="text-sm font-bold text-[var(--text-main)]">
+                                    {choice}. {opt.label}
+                                  </span>
+                                  <span className="rounded-md px-2 py-0.5 font-mono text-[11px] font-bold bg-[var(--accent-brand-bg)] tone-brand shrink-0">
+                                    {opt.fn} · {opt.pole}
+                                  </span>
+                                </div>
+                                <p className="text-xs text-[var(--text-muted)] mt-1 leading-relaxed">
+                                  {opt.sub}
+                                </p>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    );
+                  })()}
+
+                  {/* DECISION Question */}
+                  {pointer.test === "decision" && (() => {
+                    const item = DECISION_ITEMS[pointer.index];
+                    return (
+                      <div className="space-y-4">
+                        <div className="flex items-center justify-between text-xs">
+                          <span className="inline-flex items-center gap-1.5 font-mono font-bold tone-brand">
+                            <Target className="w-3.5 h-3.5" />
+                            決策與修復・第 {pointer.index + 1} / {DECISION_ITEMS.length} 題
+                          </span>
+                          <span className="text-[11px] font-mono text-[var(--text-muted)]">鍵盤 1–4 快選</span>
+                        </div>
+                        <h3 className="font-serif-editorial text-lg sm:text-xl font-bold text-[var(--text-main)] leading-relaxed">
+                          {item.prompt}
+                        </h3>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                          {item.options.map((opt) => (
+                            <button
+                              key={opt.value}
+                              type="button"
+                              onClick={() => handleSelectDecision(item.id, item.dimension, opt.value)}
+                              className="text-left rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card)] hover:border-[var(--accent-brand)] hover:bg-[var(--accent-brand-bg)] p-3.5 transition-colors duration-200 cursor-pointer active:scale-[0.99]"
+                            >
+                              <div className="text-xs sm:text-sm font-bold text-[var(--text-main)]">
+                                {opt.value}. {opt.label}
+                              </div>
+                              <div className="text-[11.5px] text-[var(--text-muted)] mt-1 leading-relaxed">
+                                {opt.detail}
+                              </div>
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    );
+                  })()}
+
+                  {/* Live Micro Feedback */}
+                  {lastFeedback && (
+                    <div className="rounded-xl reading-well px-3.5 py-2 text-[11.5px] text-[var(--text-secondary)] flex items-center gap-2">
+                      <CheckCircle2 className="w-3.5 h-3.5 tone-brand shrink-0" />
+                      <span>{lastFeedback}</span>
+                    </div>
+                  )}
+                </div>
+              )}
+            </>
           )}
         </div>
+
+        {/* Footer Controls */}
+        {phase === "quiz" && pointer.test !== "complete" && (
+          <div className="px-4 py-3 sm:px-6 border-t border-[var(--border-subtle)] bg-[var(--bg-card)] flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={() => setPhase("intro")}
+                className="inline-flex items-center gap-1 text-[var(--text-muted)] hover:text-[var(--text-main)] transition-colors duration-200 cursor-pointer"
+              >
+                <ArrowLeft className="w-3.5 h-3.5" />
+                <span>回看測驗說明</span>
+              </button>
+              <button
+                type="button"
+                onClick={onSnoozeSession}
+                className="text-[var(--text-muted)] hover:text-[var(--text-main)] transition-colors duration-200 cursor-pointer"
+              >
+                稍後再測
+              </button>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                onClose();
+                onOpenFullSuite();
+              }}
+              className="inline-flex items-center gap-1 font-semibold tone-brand hover:underline cursor-pointer"
+            >
+              <span>切至完整測驗室檢視即時星圖</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { ArrowRight, Brain, CheckCircle2, RotateCcw, Sparkles, Target, Wind } from "lucide-react";
+import { ArrowRight, BookOpen, Brain, CheckCircle2, RotateCcw, Sparkles, Target, Wind } from "lucide-react";
 import { Pillar3DOrbBadge, Tilt3DGlassCard } from "./LivingChart3DPrimitives";
 import { PsychConstellationCanvas, type PsychConstellationNode } from "./PsychConstellationCanvas";
 import type { UnifiedAnalysisResponse } from "@/lib/types";
@@ -10,6 +10,7 @@ import { LivingChartPsychCompletionCeremony } from "./LivingChartPsychCompletion
 import {
   DECISION_ITEMS,
   JUNG8_ITEMS,
+  MBTI_QUESTION_TYPE_META,
   OCEAN_ITEMS,
   evaluatePsychometricSuite,
   type PsychSuiteAnswers,
@@ -52,6 +53,13 @@ export function LivingChartPsychSuiteCard({
 }: LivingChartPsychSuiteCardProps) {
   const [activeTest, setActiveTest] = useState<PsychTestId>("ocean");
   const [pulseKey, setPulseKey] = useState(0);
+  const [showBriefing, setShowBriefing] = useState<boolean>(
+    () =>
+      Object.keys(answers.ocean).length +
+        Object.keys(answers.jung8).length +
+        Object.keys(answers.decision).length ===
+      0
+  );
   const [stepIndex, setStepIndex] = useState<Record<PsychTestId, number>>({
     ocean: 0,
     jung8: 0,
@@ -81,8 +89,8 @@ export function LivingChartPsychSuiteCard({
     },
     {
       id: "jung8",
-      title: "榮格八維認知",
-      subtitle: "12 題二選一情境・鎖定核心認知軸",
+      title: "MBTI × 榮格八維",
+      subtitle: "24 題四大題型・四維極性與八維混合評分",
       done: evalResult.jung8.completedCount,
       total: evalResult.jung8.totalCount,
       icon: Brain,
@@ -178,6 +186,14 @@ export function LivingChartPsychSuiteCard({
         </div>
 
         <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={() => setShowBriefing((v) => !v)}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card)] hover:border-[var(--accent-brand)] px-3 py-2 text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-main)] transition-colors duration-200 cursor-pointer"
+          >
+            <BookOpen className="w-3.5 h-3.5 tone-brand" />
+            <span>{showBriefing ? "收合測驗說明" : "測驗與演算法說明"}</span>
+          </button>
           {onOpenImmersiveModal && (
             <button
               type="button"
@@ -203,6 +219,49 @@ export function LivingChartPsychSuiteCard({
 
       {/* 3-Test Selector Strip */}
       <div className="p-4 sm:p-6 space-y-5">
+        {/* Serene Upfront Briefing & Algorithm Guide (Never ambush with Question 1 without explanation) */}
+        {showBriefing && (
+          <div className="rounded-2xl border border-[var(--accent-brand)]/35 bg-[var(--bg-card-elevated)] p-4 sm:p-5 space-y-3.5">
+            <div className="flex flex-wrap items-start justify-between gap-2">
+              <div className="space-y-1">
+                <div className="text-[11px] font-mono uppercase tracking-[0.14em] tone-brand font-bold">
+                  METHODOLOGY &amp; MBTI 4-TYPE ARCHITECTURE
+                </div>
+                <h3 className="font-serif-editorial text-sm sm:text-base font-bold text-[var(--text-main)]">
+                  測前說明：如何用 {evalResult.irt.totalQuestions} 題情境問答校準你的活盤？
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowBriefing(false)}
+                className="text-xs font-semibold tone-brand hover:underline cursor-pointer shrink-0"
+              >
+                收合說明
+              </button>
+            </div>
+
+            <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+              這套測評不靠主觀滑桿，而是透過三幕真實生活情境（五大人格 {OCEAN_ITEMS.length} 題 × MBTI 榮格八維 {JUNG8_ITEMS.length} 題 × 決策抗壓 {DECISION_ITEMS.length} 題），以 <strong>21 節點 IRT-EAP 貝氏演算法</strong> 與 <strong>65% 八維餘弦 × 35% 四維極性混合模型</strong> 計算你的後天認知習慣，並自動融合進十脈本命底圖。隨時可中斷，作答 100% 留存本機。
+            </p>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+              {(["energy_axis", "perception_axis", "judgment_axis", "stress_shadow"] as const).map((qt) => {
+                const meta = MBTI_QUESTION_TYPE_META[qt];
+                return (
+                  <div
+                    key={qt}
+                    className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-3 space-y-1"
+                  >
+                    <div className="text-[10.5px] font-mono font-bold tone-gold">{meta.badge}</div>
+                    <div className="text-xs font-bold text-[var(--text-main)]">{meta.label}</div>
+                    <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">{meta.desc}</p>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
           {tabs.map((tab) => {
             const Icon = tab.icon;
@@ -286,7 +345,7 @@ export function LivingChartPsychSuiteCard({
                       : `第三幕完成・決策原型鎖定為「${evalResult.decision.archetypeTitle}」`}
                   </div>
                   <p className="text-[11.5px] text-[var(--text-secondary)]">
-                    繼續完成其餘幕次即可解鎖完整 40 題校準封緘儀式與三張專屬行動籤卡。
+                    繼續完成其餘幕次即可解鎖完整 {evalResult.irt.totalQuestions} 題校準封緘儀式與三張專屬行動籤卡。
                   </p>
                 </div>
               </div>
@@ -450,9 +509,14 @@ export function LivingChartPsychSuiteCard({
             <div className="lg:col-span-6 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4 sm:p-5 flex flex-col justify-between gap-4">
               <div className="space-y-3">
                 <div className="flex items-center justify-between gap-2 text-xs">
-                  <span className="font-mono font-bold text-[var(--accent-brand)]">
-                    情境 {currentJungIdx + 1} / {JUNG8_ITEMS.length} · 榮格八維二選一
-                  </span>
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="font-mono font-bold text-[var(--accent-brand)]">
+                      情境 {currentJungIdx + 1} / {JUNG8_ITEMS.length}
+                    </span>
+                    <span className="pill-gold text-[10.5px] px-2 py-0.5 rounded-full font-semibold">
+                      {MBTI_QUESTION_TYPE_META[JUNG8_ITEMS[currentJungIdx].questionType].badge}
+                    </span>
+                  </div>
                   {evalResult.jung8.completedCount > 0 && (
                     <button
                       type="button"
@@ -501,7 +565,7 @@ export function LivingChartPsychSuiteCard({
                               selected ? "bg-white/20 text-white" : "bg-[var(--accent-brand-bg)] text-[var(--accent-brand)]"
                             }`}
                           >
-                            {opt.fn}
+                            {opt.fn} · {opt.pole}
                           </span>
                         </div>
                         <div className={`text-[11px] mt-1 ${selected ? "text-white/85" : "text-[var(--text-muted)]"}`}>
@@ -537,11 +601,48 @@ export function LivingChartPsychSuiteCard({
               </div>
             </div>
 
-            <div className="lg:col-span-6 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4 sm:p-5 space-y-3.5">
-              <div className="text-xs font-mono uppercase tracking-[0.12em] text-[var(--accent-gold)] font-bold">
-                最貼近你的三大思維原型
+            <div className="lg:col-span-6 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4 sm:p-5 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="text-xs font-mono uppercase tracking-[0.12em] text-[var(--accent-gold)] font-bold">
+                  MBTI 四維極性 × 三大思維原型
+                </div>
+                {evalResult.jung8.completedCount > 0 && (
+                  <span className="text-[11px] font-mono text-[var(--text-muted)]">
+                    軸線一致度 {evalResult.jung8.axisConsistencyPct}% · 領先幅度 +{evalResult.jung8.confidenceMarginPct}%
+                  </span>
+                )}
               </div>
 
+              {/* MBTI 4-Dichotomy Continuous Polarity Bars */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {evalResult.jung8.mbtiAxes.map((ax) => (
+                  <div
+                    key={ax.key}
+                    className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-2.5 space-y-1.5"
+                  >
+                    <div className="flex items-center justify-between text-[11px]">
+                      <span className="font-semibold text-[var(--text-main)]">
+                        {ax.title}（{ax.dominantPole}）
+                      </span>
+                      <span className="font-mono text-[10.5px] tone-brand font-semibold">
+                        {ax.clarityLabel}
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between text-[10.5px] font-mono text-[var(--text-muted)]">
+                      <span>{ax.leftLabel} {ax.leftPct}%</span>
+                      <span>{ax.rightPct}% {ax.rightLabel}</span>
+                    </div>
+                    <div className="h-1.5 w-full rounded-full bg-[var(--border-subtle)] overflow-hidden flex">
+                      <div
+                        className="h-full bg-[var(--accent-brand)] transition-[width] duration-300"
+                        style={{ width: `${ax.leftPct}%` }}
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Top 3 Hybrid MBTI Matches */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                 {evalResult.jung8.topMatches.map((m, i) => (
                   <div
@@ -557,11 +658,34 @@ export function LivingChartPsychSuiteCard({
                       <span>{m.similarityPct}%</span>
                     </div>
                     <div className="text-xs font-bold text-[var(--text-main)] mt-1">{m.title}</div>
-                    <div className="text-[11.5px] font-mono text-[var(--text-muted)] mt-1">
+                    <div className="text-[11px] font-mono text-[var(--text-muted)] mt-1">
                       {m.stack.join(" → ")}
                     </div>
                   </div>
                 ))}
+              </div>
+
+              {/* 4 MBTI Question-Type Diagnostic Breakdown */}
+              <div className="space-y-2">
+                <div className="text-[11px] font-mono uppercase tracking-[0.12em] tone-brand font-bold">
+                  四大 MBTI 題型剖析
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  {evalResult.jung8.questionTypeBreakdown.map((qt) => (
+                    <div
+                      key={qt.type}
+                      className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-2.5 space-y-1"
+                    >
+                      <div className="flex items-center justify-between gap-1 text-[11px]">
+                        <span className="font-bold text-[var(--text-main)]">{qt.label}</span>
+                        <span className="font-mono text-[10.5px] tone-gold font-semibold">
+                          {qt.answered}/{qt.total} · {qt.dominantSignal}
+                        </span>
+                      </div>
+                      <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">{qt.insight}</p>
+                    </div>
+                  ))}
+                </div>
               </div>
 
               <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-3 text-xs leading-relaxed text-[var(--text-secondary)] space-y-1.5">

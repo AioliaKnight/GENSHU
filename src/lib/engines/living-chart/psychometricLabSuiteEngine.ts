@@ -1,14 +1,14 @@
 /**
- * GENSHU · 玄樞 — Next-Gen Psychometric Lab Suite & IRT-EAP Adaptive Calibration Engine
+ * GENSHU · 玄樞 — Next-Gen Psychometric Lab Suite & Hybrid IRT-EAP Adaptive Calibration Engine (v2.0)
  *
  * Open-source psychometric methodologies integrated (100% deterministic, DOM-free, Next.js-free):
- * 1. IPIP-OCEAN Five-Factor Quick Inventory (reverse-keyed 1<->5, 0-100 normalization, L/M/H bands;
- *    inspired by KatherineGuoGuo/bigfive-open & Goldberg 1992/2006).
- * 2. Jung/Beebe 8-Cognitive Function Vector Space & Cosine Similarity Stack Matcher
- *    (inspired by Chrstm/mbti-jung & felmonon/jungian-typology-assessment).
- * 3. Decision & Stress Recovery Scenario Battery (zero-slider scenario calibration).
- * 4. IRT 2PL/3PL Expected A Posteriori (EAP) Latent Trait Estimator & Fisher Information Gain
- *    (inspired by geekie/irt-js) bridging psychometric answers directly into the 6D Living-Chart AxisVector.
+ * 1. IPIP-OCEAN Five-Factor Quick Inventory (15 items, reverse-keyed 1<->5, 0-100 normalization, L/M/H bands).
+ * 2. Hybrid MBTI 4-Dichotomy × Jung/Beebe 8-Cognitive Function Engine (24 items across 4 question types:
+ *    energy_axis, perception_axis, judgment_axis, stress_shadow) combining Laplace-smoothed 8D Grant-Brownsword
+ *    stack cosine similarity (65%) with 4-dichotomy polarity alignment (35%), cross-axis consistency & confidence margin.
+ * 3. Decision & Stress Recovery Scenario Battery (13 items, zero-slider scenario calibration).
+ * 4. 21-Node Log-Sum-Exp IRT 2PL Expected A Posteriori (EAP) Latent Trait Estimator with Posterior Standard Error (SE),
+ *    Bidirectional MBTI/Jung Evidence, and Fisher Information Gain bridging directly into the 6D Living-Chart AxisVector.
  */
 
 import type { UnifiedAnalysisResponse } from "../../types";
@@ -18,6 +18,15 @@ export type PsychTestId = "ocean" | "jung8" | "decision";
 
 export type OceanDomain = "O" | "C" | "E" | "A" | "N";
 export type JungFunction = "Ni" | "Ne" | "Si" | "Se" | "Ti" | "Te" | "Fi" | "Fe";
+
+export type MbtiQuestionType =
+  | "energy_axis"
+  | "perception_axis"
+  | "judgment_axis"
+  | "stress_shadow";
+
+export type MbtiDichotomyKey = "EI" | "SN" | "TF" | "JP";
+export type MbtiPole = "E" | "I" | "S" | "N" | "T" | "F" | "J" | "P";
 
 export interface OceanItem {
   id: string;
@@ -30,9 +39,12 @@ export interface OceanItem {
 
 export interface JungScenarioItem {
   id: string;
+  questionType: MbtiQuestionType;
+  dichotomy: MbtiDichotomyKey;
+  weight?: number;
   prompt: string;
-  optionA: { label: string; fn: JungFunction; sub: string };
-  optionB: { label: string; fn: JungFunction; sub: string };
+  optionA: { label: string; fn: JungFunction; pole: MbtiPole; sub: string };
+  optionB: { label: string; fn: JungFunction; pole: MbtiPole; sub: string };
 }
 
 export interface DecisionScenarioItem {
@@ -73,11 +85,35 @@ export interface OceanTestResult {
   actionAdvice: string;
 }
 
+export interface MbtiDichotomyScore {
+  key: MbtiDichotomyKey;
+  title: string;
+  leftPole: MbtiPole;
+  rightPole: MbtiPole;
+  leftLabel: string;
+  rightLabel: string;
+  leftPct: number; // 0-100
+  rightPct: number; // 100 - leftPct
+  dominantPole: MbtiPole;
+  clarityLabel: string;
+}
+
+export interface MbtiQuestionTypeAnalysis {
+  type: MbtiQuestionType;
+  label: string;
+  badge: string;
+  answered: number;
+  total: number;
+  dominantSignal: string;
+  insight: string;
+}
+
 export interface JungStackMatch {
   code: string;
   title: string;
   stack: [JungFunction, JungFunction, JungFunction, JungFunction];
   similarityPct: number;
+  dichotomyMatchPct: number;
 }
 
 export interface JungTestResult {
@@ -85,6 +121,11 @@ export interface JungTestResult {
   totalCount: number;
   isComplete: boolean;
   functionScores: Record<JungFunction, number>; // 0-100
+  mbtiCode: string;
+  mbtiAxes: MbtiDichotomyScore[];
+  questionTypeBreakdown: MbtiQuestionTypeAnalysis[];
+  confidenceMarginPct: number;
+  axisConsistencyPct: number;
   topMatches: JungStackMatch[];
   dominantFn: JungFunction;
   inferiorGripFn: JungFunction;
@@ -107,7 +148,8 @@ export interface DecisionTestResult {
 }
 
 export interface IrtCalibrationSummary {
-  thetaMap: Record<BehaviorAxisId, number>; // [-2.5, +2.5]
+  thetaMap: Record<BehaviorAxisId, number>; // [-3.0, +3.0]
+  posteriorSeMap: Record<BehaviorAxisId, number>; // Posterior SD per axis
   calibratedVector: Partial<AxisVector>; // 0-100 mapped directly for Bayesian Living Chart
   fisherInformationTotal: number;
   precisionGainPct: number; // 0-100
@@ -126,7 +168,33 @@ export interface PsychSuiteEvaluation {
 
 export const PSYCH_SUITE_STORAGE_KEY = "genshu_living_psych_suite_v1";
 
-/** 10-item IPIP-inspired OCEAN battery (2 items per domain: 1 forward, 1 reverse-keyed) */
+export const MBTI_QUESTION_TYPE_META: Record<
+  MbtiQuestionType,
+  { label: string; badge: string; desc: string }
+> = {
+  energy_axis: {
+    label: "能量與生活節律",
+    badge: "E/I × J/P 節律題",
+    desc: "辨識社交充電方向（外傾／內傾）與行動收斂節奏（計劃定案／開放彈性）。",
+  },
+  perception_axis: {
+    label: "資訊感知與直覺",
+    badge: "S/N 感知題",
+    desc: "剖析你優先捕捉眼前實證細節（Si/Se），或直接透視趨勢與跨界關聯（Ni/Ne）。",
+  },
+  judgment_axis: {
+    label: "思考與價值判斷",
+    badge: "T/F 判斷題",
+    desc: "衡量決策時偏重結構自洽與效率產出（Ti/Te），或內在價值與人際共振（Fi/Fe）。",
+  },
+  stress_shadow: {
+    label: "高壓劣勢與陰影",
+    badge: "Grip 壓力題",
+    desc: "偵測長期過勞或衝突邊界時最易觸發的第四功能反噬（Grip）與防禦盲點。",
+  },
+};
+
+/** 15-item IPIP-inspired OCEAN battery (3 items per domain with reverse-keying) */
 export const OCEAN_ITEMS: readonly OceanItem[] = [
   { id: "o1", domain: "O", reverse: false, prompt: "面對未知的新領域或抽象概念時，我會主動探索並聯想跨界可能。", discriminationA: 1.45, difficultyB: -0.2 },
   { id: "o2", domain: "O", reverse: true, prompt: "我傾向沿用已驗證的既有流程，對打破常規的實驗性作法較為保守。", discriminationA: 1.35, difficultyB: 0.3 },
@@ -145,83 +213,233 @@ export const OCEAN_ITEMS: readonly OceanItem[] = [
   { id: "n3", domain: "N", reverse: false, prompt: "收到模糊評價或重要訊息久未回覆時，我心裡容易反覆猜測是否哪裡出了錯。", discriminationA: 1.46, difficultyB: 0.0 },
 ];
 
-/** 8-item Jungian Cognitive Function forced-choice scenarios */
+/**
+ * 24-item MBTI × Jungian 8-Cognitive Function Battery across 4 Question Types
+ * (Preserves j1–j12 IDs for 100% localStorage backward compatibility + adds j13–j24).
+ */
 export const JUNG8_ITEMS: readonly JungScenarioItem[] = [
+  // --- j1..j12 (Existing IDs enriched with MBTI questionType & dichotomy poles) ---
   {
     id: "j1",
+    questionType: "perception_axis",
+    dichotomy: "JP",
+    weight: 1.15,
     prompt: "拿到一個複雜的新專案，你大腦第一個自動啟動的動作是？",
-    optionA: { label: "先收斂出背後唯一的主線與終局方向", fn: "Ni", sub: "內傾直覺・穿透本質" },
-    optionB: { label: "先發散出五種以上跨界玩法與可能性", fn: "Ne", sub: "外傾直覺・跨域聯想" },
+    optionA: { label: "先收斂出背後唯一的主線與終局方向", fn: "Ni", pole: "J", sub: "內傾直覺・穿透本質" },
+    optionB: { label: "先發散出五種以上跨界玩法與可能性", fn: "Ne", pole: "P", sub: "外傾直覺・跨域聯想" },
   },
   {
     id: "j2",
+    questionType: "perception_axis",
+    dichotomy: "JP",
+    weight: 1.1,
     prompt: "評估一個機會值不值得投入，你最信任哪種訊號？",
-    optionA: { label: "過往可驗證的經驗、細節紀錄與歷史規律", fn: "Si", sub: "內傾實感・經驗校準" },
-    optionB: { label: "當下現場的真實體感、即時數據與反應速度", fn: "Se", sub: "外傾實感・臨場捕捉" },
+    optionA: { label: "過往可驗證的經驗、細節紀錄與歷史規律", fn: "Si", pole: "J", sub: "內傾實感・經驗校準" },
+    optionB: { label: "當下現場的真實體感、即時數據與反應速度", fn: "Se", pole: "P", sub: "外傾實感・臨場捕捉" },
   },
   {
     id: "j3",
+    questionType: "judgment_axis",
+    dichotomy: "JP",
+    weight: 1.15,
     prompt: "面對邏輯爭論或系統瓶頸時，你更在意什麼？",
-    optionA: { label: "底層模型是否自洽、推理有沒有任何漏洞", fn: "Ti", sub: "內傾思考・嚴密解構" },
-    optionB: { label: "方案能否落地、指標是否可量化且提升產出", fn: "Te", sub: "外傾思考・效率執行" },
+    optionA: { label: "底層模型是否自洽、推理有沒有任何漏洞", fn: "Ti", pole: "P", sub: "內傾思考・嚴密解構" },
+    optionB: { label: "方案能否落地、指標是否可量化且提升產出", fn: "Te", pole: "J", sub: "外傾思考・效率執行" },
   },
   {
     id: "j4",
+    questionType: "judgment_axis",
+    dichotomy: "EI",
+    weight: 1.15,
     prompt: "做人生重大取捨時，內心真正的最後一票投給誰？",
-    optionA: { label: "是否忠於我內在不可妥協的個人價值與真誠感", fn: "Fi", sub: "內傾情感・核心價值" },
-    optionB: { label: "是否能照顧團隊氛圍、關係和諧與共同體需求", fn: "Fe", sub: "外傾情感・關係共振" },
+    optionA: { label: "是否忠於我內在不可妥協的個人價值與真誠感", fn: "Fi", pole: "I", sub: "內傾情感・核心價值" },
+    optionB: { label: "是否能照顧團隊氛圍、關係和諧與共同體需求", fn: "Fe", pole: "E", sub: "外傾情感・關係共振" },
   },
   {
     id: "j5",
+    questionType: "perception_axis",
+    dichotomy: "SN",
+    weight: 1.2,
     prompt: "當你進入高度心流狀態時，通常是哪一種畫面？",
-    optionA: { label: "安靜獨處，把零碎線索壓縮成一個洞見或理論", fn: "Ni", sub: "深度聚焦收斂" },
-    optionB: { label: "在現場快速調整動作，直接把想法做成實物", fn: "Se", sub: "即時行動反饋" },
+    optionA: { label: "安靜獨處，把零碎線索壓縮成一個洞見或理論", fn: "Ni", pole: "N", sub: "深度聚焦收斂" },
+    optionB: { label: "在現場快速調整動作，直接把想法做成實物", fn: "Se", pole: "S", sub: "即時行動反饋" },
   },
   {
     id: "j6",
+    questionType: "judgment_axis",
+    dichotomy: "TF",
+    weight: 1.25,
     prompt: "同事丟來一個混亂的提案，你的第一反應是？",
-    optionA: { label: "拆出框架、訂出分工與截止日，讓它立刻動起來", fn: "Te", sub: "結構化推進" },
-    optionB: { label: "先問清楚大家的感受與顧慮，再重新凝聚共識", fn: "Fe", sub: "群體情緒協調" },
+    optionA: { label: "拆出框架、訂出分工與截止日，讓它立刻動起來", fn: "Te", pole: "T", sub: "結構化推進" },
+    optionB: { label: "先問清楚大家的感受與顧慮，再重新凝聚共識", fn: "Fe", pole: "F", sub: "群體情緒協調" },
   },
   {
     id: "j7",
+    questionType: "energy_axis",
+    dichotomy: "SN",
+    weight: 1.15,
     prompt: "週末充電時，哪種狀態讓你覺得「終於活過來了」？",
-    optionA: { label: "隨興逛新展、聊新點子，不設限地探索未知", fn: "Ne", sub: "開放探索刺激" },
-    optionB: { label: "回到熟悉安心的節奏，整理空間或重溫經典", fn: "Si", sub: "秩序安定修復" },
+    optionA: { label: "隨興逛新展、聊新點子，不設限地探索未知", fn: "Ne", pole: "N", sub: "開放探索刺激" },
+    optionB: { label: "回到熟悉安心的節奏，整理空間或重溫經典", fn: "Si", pole: "S", sub: "秩序安定修復" },
   },
   {
     id: "j8",
+    questionType: "judgment_axis",
+    dichotomy: "TF",
+    weight: 1.25,
     prompt: "當你對某件事感到抗拒時，通常是因為它踩到了哪條線？",
-    optionA: { label: "邏輯說不通、規則雙標或設計缺乏精確度", fn: "Ti", sub: "理性結構底線" },
-    optionB: { label: "違背良心原則、讓人覺得虛偽或失去自我真實感", fn: "Fi", sub: "內在真實底線" },
+    optionA: { label: "邏輯說不通、規則雙標或設計缺乏精確度", fn: "Ti", pole: "T", sub: "理性結構底線" },
+    optionB: { label: "違背良心原則、讓人覺得虛偽或失去自我真實感", fn: "Fi", pole: "F", sub: "內在真實底線" },
   },
   {
     id: "j9",
+    questionType: "perception_axis",
+    dichotomy: "JP",
+    weight: 1.1,
     prompt: "在資訊嚴重不足的關鍵時刻必須做方向判斷，你更仰賴什麼？",
-    optionA: { label: "抽離細節，憑長期趨勢直覺抓出最關鍵的轉折點", fn: "Ni", sub: "遠景格局預判" },
-    optionB: { label: "同時列出三條平行路徑，保留彈性邊走邊看回饋", fn: "Ne", sub: "多線創意佈局" },
+    optionA: { label: "抽離細節，憑長期趨勢直覺抓出最關鍵的轉折點", fn: "Ni", pole: "J", sub: "遠景格局預判" },
+    optionB: { label: "同時列出三條平行路徑，保留彈性邊走邊看回饋", fn: "Ne", pole: "P", sub: "多線創意佈局" },
   },
   {
     id: "j10",
+    questionType: "stress_shadow",
+    dichotomy: "JP",
+    weight: 1.15,
     prompt: "當團隊陷入突發危機、時間只剩兩小時，你最自然接手的角色是？",
-    optionA: { label: "迅速盤點過往 SOP 與檢查清單，穩住不出低級失誤", fn: "Si", sub: "穩健經驗護欄" },
-    optionB: { label: "直接跳進第一線處理最燙手的現場狀況，當場止血", fn: "Se", sub: "臨場危機反應" },
+    optionA: { label: "迅速盤點過往 SOP 與檢查清單，穩住不出低級失誤", fn: "Si", pole: "J", sub: "穩健經驗護欄" },
+    optionB: { label: "直接跳進第一線處理最燙手的現場狀況，當場止血", fn: "Se", pole: "P", sub: "臨場危機反應" },
   },
   {
     id: "j11",
+    questionType: "judgment_axis",
+    dichotomy: "EI",
+    weight: 1.1,
     prompt: "回顧一個失敗的專案，你第一時間最想弄清楚的是？",
-    optionA: { label: "核心假設與推理邏輯究竟在哪個節點出現盲區", fn: "Ti", sub: "原理根因剖析" },
-    optionB: { label: "資源配置、時程控管或執行指標哪一環沒落實到位", fn: "Te", sub: "流程績效復盤" },
+    optionA: { label: "核心假設與推理邏輯究竟在哪個節點出現盲區", fn: "Ti", pole: "I", sub: "原理根因剖析" },
+    optionB: { label: "資源配置、時程控管或執行指標哪一環沒落實到位", fn: "Te", pole: "E", sub: "流程績效復盤" },
   },
   {
     id: "j12",
+    questionType: "judgment_axis",
+    dichotomy: "EI",
+    weight: 1.1,
     prompt: "面對一段讓你開始覺得勉強的人際或合作關係，你如何決定去留？",
-    optionA: { label: "安靜傾聽內心真實感受，若已偏離自我初心便果斷淡出", fn: "Fi", sub: "自我真誠校準" },
-    optionB: { label: "先考量雙方長期默契與共同體影響，積極溝通修復橋樑", fn: "Fe", sub: "關係整體維繫" },
+    optionA: { label: "安靜傾聽內心真實感受，若已偏離自我初心便果斷淡出", fn: "Fi", pole: "I", sub: "自我真誠校準" },
+    optionB: { label: "先考量雙方長期默契與共同體影響，積極溝通修復橋樑", fn: "Fe", pole: "E", sub: "關係整體維繫" },
+  },
+
+  // --- j13..j24 (New MBTI-dedicated items across Energy/Rhythm, Perception, Stress/Shadow) ---
+  {
+    id: "j13",
+    questionType: "energy_axis",
+    dichotomy: "EI",
+    weight: 1.3,
+    prompt: "在跨部門工作坊或陌生社交場域中，你的思考與發言節奏偏向？",
+    optionA: { label: "邊說邊想，在即興對話與互動碰撞中越聊越清晰", fn: "Ne", pole: "E", sub: "外傾互動激發" },
+    optionB: { label: "先安靜觀察並在腦中整理完整脈絡，確定後再精準開口", fn: "Ni", pole: "I", sub: "內傾沉澱輸出" },
+  },
+  {
+    id: "j14",
+    questionType: "energy_axis",
+    dichotomy: "EI",
+    weight: 1.3,
+    prompt: "連續三天高強度工作後，哪種安排更能幫你快速恢復精神？",
+    optionA: { label: "約三五好友聚餐聊天或去熱鬧場域換換空氣", fn: "Fe", pole: "E", sub: "外傾場域回充" },
+    optionB: { label: "關掉通知獨處閱讀、聽音樂或待在安靜角落放空", fn: "Fi", pole: "I", sub: "內傾靜謐回充" },
+  },
+  {
+    id: "j15",
+    questionType: "energy_axis",
+    dichotomy: "JP",
+    weight: 1.3,
+    prompt: "安排一趟五天四夜的自由行，你最舒服的準備狀態是？",
+    optionA: { label: "出發前定好交通、住宿與每日主軸，心裡踏實才出門", fn: "Te", pole: "J", sub: "定案秩序安心" },
+    optionB: { label: "只訂機票與大方向，保留大量空白隨當天心情與偶遇調整", fn: "Se", pole: "P", sub: "開放彈性隨興" },
+  },
+  {
+    id: "j16",
+    questionType: "energy_axis",
+    dichotomy: "JP",
+    weight: 1.25,
+    prompt: "面對一項兩週後才截止的任務，你的推進曲線通常長什麼樣子？",
+    optionA: { label: "前期就拆好進度並提前完成，討厭被死線追著跑", fn: "Si", pole: "J", sub: "穩健前移收斂" },
+    optionB: { label: "前期先廣泛蒐集靈感，越接近截止日爆發力與專注度越強", fn: "Ne", pole: "P", sub: "壓線靈感衝刺" },
+  },
+  {
+    id: "j17",
+    questionType: "energy_axis",
+    dichotomy: "EI",
+    weight: 1.2,
+    prompt: "當你剛學會一套很實用的新方法或新見解時，你傾向？",
+    optionA: { label: "立刻找人分享、實際演練，從他人反饋裡邊用邊優化", fn: "Se", pole: "E", sub: "外向實測擴散" },
+    optionB: { label: "先獨自反覆咀嚼驗證，等內化成完整體系後才對外說", fn: "Ti", pole: "I", sub: "內向深度消化" },
+  },
+  {
+    id: "j18",
+    questionType: "perception_axis",
+    dichotomy: "SN",
+    weight: 1.3,
+    prompt: "閱讀一份陌生產業的研究報告時，你的目光通常最先停留在哪裡？",
+    optionA: { label: "具體案例、財務數字、操作步驟與可落地的檢核細節", fn: "Si", pole: "S", sub: "實證細節導向" },
+    optionB: { label: "背後的結構隱喻、跨產業趨勢與三年後的典範轉移", fn: "Ni", pole: "N", sub: "抽象趨勢導向" },
+  },
+  {
+    id: "j19",
+    questionType: "perception_axis",
+    dichotomy: "SN",
+    weight: 1.25,
+    prompt: "向朋友描述一場印象深刻的旅行或體驗時，你更自然的說法是？",
+    optionA: { label: "還原當下的光線、氣味、食物口感與發生的具體片段", fn: "Se", pole: "S", sub: "感官臨場記憶" },
+    optionB: { label: "談這趟旅程帶來的象徵意義、靈感聯想與人生視角轉換", fn: "Ne", pole: "N", sub: "概念意象詮釋" },
+  },
+  {
+    id: "j20",
+    questionType: "stress_shadow",
+    dichotomy: "TF",
+    weight: 1.25,
+    prompt: "好友正面臨職涯低潮向你傾訴，你內心第一秒最想給對方的是？",
+    optionA: { label: "先幫他客觀拆解問題結構、盤點選項與最有效的解方", fn: "Te", pole: "T", sub: "理性解題支援" },
+    optionB: { label: "先安靜陪伴並接住他的委屈與壓力，讓他感到被理解", fn: "Fe", pole: "F", sub: "情緒共鳴承接" },
+  },
+  {
+    id: "j21",
+    questionType: "stress_shadow",
+    dichotomy: "SN",
+    weight: 1.2,
+    prompt: "長期超載疲憊到臨界點時，你比較容易出現哪一種失衡狀態？",
+    optionA: { label: "突然過度執著於小細節或感官放縱（暴食、狂滑、過度採買）", fn: "Se", pole: "N", sub: "直覺型之 Se 劣勢反噬" },
+    optionB: { label: "腦中不停冒出災難化最壞假設，覺得未來每個選項都很危險", fn: "Ne", pole: "S", sub: "實感型之 Ne 劣勢反噬" },
+  },
+  {
+    id: "j22",
+    questionType: "stress_shadow",
+    dichotomy: "TF",
+    weight: 1.2,
+    prompt: "當你在團隊裡被誤解或遭受不公評價，壓力炸鍋時你的防禦反應更接近？",
+    optionA: { label: "變得格外冷硬尖銳，用條理與證據逐條反駁、懶得顧及顏面", fn: "Ti", pole: "T", sub: "理性冷硬防禦" },
+    optionB: { label: "內心湧起強烈委屈或自我否定，覺得對方根本不懂我的善意", fn: "Fi", pole: "F", sub: "價值受傷內縮" },
+  },
+  {
+    id: "j23",
+    questionType: "stress_shadow",
+    dichotomy: "JP",
+    weight: 1.15,
+    prompt: "若計畫被外部因素一再打亂、所有人都手忙腳亂時，你最受不了的是？",
+    optionA: { label: "缺乏清楚秩序與責任歸屬，進度失控讓我非常焦躁", fn: "Te", pole: "J", sub: "失序控制焦慮" },
+    optionB: { label: "有人強行用死板規則綁死大家，不准臨場彈性變通", fn: "Ne", pole: "P", sub: "受限窒息反彈" },
+  },
+  {
+    id: "j24",
+    questionType: "stress_shadow",
+    dichotomy: "EI",
+    weight: 1.15,
+    prompt: "遇到重大挫敗、心情跌到谷底的那幾天，你本能的止血模式是？",
+    optionA: { label: "立刻找信任的人把情緒說出來，或用行動轉移注意力", fn: "Fe", pole: "E", sub: "外向宣洩校準" },
+    optionB: { label: "暫時與外界斷聯，躲回自己房間把整件事從頭想透", fn: "Ni", pole: "I", sub: "內向閉關重整" },
   },
 ];
 
-/** 6-item Decision & Stress Recovery scenario battery (replaces manual sliders) */
+/** 13-item Decision & Stress Recovery scenario battery (replaces manual sliders) */
 export const DECISION_ITEMS: readonly DecisionScenarioItem[] = [
   {
     id: "d1",
@@ -452,18 +670,30 @@ function getOceanBand(score: number): { level: "low" | "medium" | "high"; levelL
   return { level: "medium", levelLabel: "均衡彈性" };
 }
 
+function getAxisClarityLabel(pct: number): string {
+  const margin = Math.abs(pct - 50);
+  if (margin >= 24) return "鮮明傾向";
+  if (margin >= 12) return "中度傾向";
+  return "彈性邊界";
+}
+
 /**
- * IRT 2PL Expected A Posteriori (EAP) estimator over 11 Gaussian quadrature nodes [-2.5, +2.5].
- * Adapted from open-source IRT EAP methodology (geekie/irt-js).
+ * Upgraded 21-Node Log-Sum-Exp IRT 2PL Expected A Posteriori (EAP) Estimator
+ * Computes latent trait theta in [-3.0, +3.0], posterior standard error (SE), and Fisher Information.
+ * Uses log-sum-exp stabilization to prevent numerical underflow even with 50+ items.
  */
 function estimateLatentThetaEap(
   observations: Array<{ a: number; b: number; y: number }> // y in [0, 1]
-): { theta: number; fisherInfo: number } {
-  if (observations.length === 0) return { theta: 0, fisherInfo: 0 };
+): { theta: number; posteriorSe: number; fisherInfo: number } {
+  if (observations.length === 0) return { theta: 0, posteriorSe: 1.0, fisherInfo: 0 };
 
-  const nodes = [-2.5, -2.0, -1.5, -1.0, -0.5, 0, 0.5, 1.0, 1.5, 2.0, 2.5];
-  let weightedSum = 0;
-  let normConst = 0;
+  const nodes: number[] = [];
+  for (let i = -10; i <= 10; i += 1) {
+    nodes.push(Number((i * 0.3).toFixed(1)));
+  }
+
+  const logWeights: number[] = [];
+  let maxLogW = -Infinity;
 
   for (const theta of nodes) {
     // Standard normal prior density N(0, 1)
@@ -472,12 +702,30 @@ function estimateLatentThetaEap(
       const p = clamp(1 / (1 + Math.exp(-obs.a * (theta - obs.b))), 0.001, 0.999);
       logWeight += obs.y * Math.log(p) + (1 - obs.y) * Math.log(1 - p);
     }
-    const w = Math.exp(logWeight);
-    weightedSum += theta * w;
+    logWeights.push(logWeight);
+    if (logWeight > maxLogW) maxLogW = logWeight;
+  }
+
+  let weightedSum = 0;
+  let normConst = 0;
+  const weights: number[] = [];
+
+  for (let i = 0; i < nodes.length; i += 1) {
+    const w = Math.exp(logWeights[i] - maxLogW);
+    weights.push(w);
+    weightedSum += nodes[i] * w;
     normConst += w;
   }
 
-  const thetaHat = normConst > 0 ? clamp(weightedSum / normConst, -2.5, 2.5) : 0;
+  const thetaHat = normConst > 0 ? clamp(weightedSum / normConst, -3.0, 3.0) : 0;
+
+  // Posterior variance & standard error
+  let varianceSum = 0;
+  for (let i = 0; i < nodes.length; i += 1) {
+    const diff = nodes[i] - thetaHat;
+    varianceSum += weights[i] * diff * diff;
+  }
+  const posteriorSe = normConst > 0 ? Math.sqrt(varianceSum / normConst) : 1.0;
 
   // Fisher Information I(thetaHat) = sum(a^2 * p * (1 - p))
   let fisherInfo = 0;
@@ -488,6 +736,7 @@ function estimateLatentThetaEap(
 
   return {
     theta: Number(thetaHat.toFixed(2)),
+    posteriorSe: Number(posteriorSe.toFixed(2)),
     fisherInfo: Number(fisherInfo.toFixed(2)),
   };
 }
@@ -501,7 +750,9 @@ export function evaluatePsychometricSuite(
   const sunSign = analysis.natalChart?.sunSign || "太陽星座";
   const moonSign = analysis.natalChart?.moonSign || "月亮星座";
   const hdType = analysis.humanDesign?.type || "生產者";
-  const zwMing = analysis.ziwei?.palaces?.find((p) => p.name.includes("命"))?.majorStars?.map((s) => s.name).join("・") || "命宮主星";
+  const zwMing =
+    analysis.ziwei?.palaces?.find((p) => p.name.includes("命"))?.majorStars?.map((s) => s.name).join("・") ||
+    "命宮主星";
 
   // 1. Evaluate IPIP-OCEAN (with reverse-keying 1<->5)
   const oceanCompleted = OCEAN_ITEMS.filter((it) => typeof answers.ocean[it.id] === "number").length;
@@ -551,26 +802,122 @@ export function evaluatePsychometricSuite(
         : "呈現互補張力，建議善用後天優勢去平衡先天盲區"
   }。`;
 
-  // 2. Evaluate Jungian 8-Cognitive Functions via 8D Cosine Similarity (Chrstm/mbti-jung model)
-  const jungCompleted = JUNG8_ITEMS.filter((it) => answers.jung8[it.id] === "A" || answers.jung8[it.id] === "B").length;
-  const fnCounts: Record<JungFunction, number> = { Ni: 0, Ne: 0, Si: 0, Se: 0, Ti: 0, Te: 0, Fi: 0, Fe: 0 };
-  const fnOpportunities: Record<JungFunction, number> = { Ni: 0, Ne: 0, Si: 0, Se: 0, Ti: 0, Te: 0, Fi: 0, Fe: 0 };
+  // 2. Hybrid MBTI 4-Dichotomy × Jungian 8-Cognitive Function Engine
+  const jungCompleted = JUNG8_ITEMS.filter(
+    (it) => answers.jung8[it.id] === "A" || answers.jung8[it.id] === "B"
+  ).length;
+
+  const fnWeightedHits: Record<JungFunction, number> = {
+    Ni: 0, Ne: 0, Si: 0, Se: 0, Ti: 0, Te: 0, Fi: 0, Fe: 0,
+  };
+  const fnWeightedOpp: Record<JungFunction, number> = {
+    Ni: 0, Ne: 0, Si: 0, Se: 0, Ti: 0, Te: 0, Fi: 0, Fe: 0,
+  };
+
+  const poleScores: Record<MbtiPole, number> = {
+    E: 0, I: 0, S: 0, N: 0, T: 0, F: 0, J: 0, P: 0,
+  };
+
+  const typeBuckets: Record<MbtiQuestionType, { answered: number; total: number; poles: Record<string, number>; fns: Record<string, number> }> = {
+    energy_axis: { answered: 0, total: 0, poles: {}, fns: {} },
+    perception_axis: { answered: 0, total: 0, poles: {}, fns: {} },
+    judgment_axis: { answered: 0, total: 0, poles: {}, fns: {} },
+    stress_shadow: { answered: 0, total: 0, poles: {}, fns: {} },
+  };
 
   for (const item of JUNG8_ITEMS) {
-    fnOpportunities[item.optionA.fn] += 1;
-    fnOpportunities[item.optionB.fn] += 1;
+    const w = item.weight ?? 1.0;
+    typeBuckets[item.questionType].total += 1;
     const ans = answers.jung8[item.id];
-    if (ans === "A") fnCounts[item.optionA.fn] += 1;
-    if (ans === "B") fnCounts[item.optionB.fn] += 1;
+    if (ans !== "A" && ans !== "B") continue;
+
+    typeBuckets[item.questionType].answered += 1;
+    fnWeightedOpp[item.optionA.fn] += w;
+    fnWeightedOpp[item.optionB.fn] += w;
+
+    const picked = ans === "A" ? item.optionA : item.optionB;
+    fnWeightedHits[picked.fn] += w;
+    poleScores[picked.pole] += w;
+
+    typeBuckets[item.questionType].poles[picked.pole] =
+      (typeBuckets[item.questionType].poles[picked.pole] ?? 0) + w;
+    typeBuckets[item.questionType].fns[picked.fn] =
+      (typeBuckets[item.questionType].fns[picked.fn] ?? 0) + w;
   }
 
+  // Gentle cross-validation prior from OCEAN when answered (small regularization weight = 0.6)
+  if (oceanCompleted > 0) {
+    const priorW = 0.6 * (oceanCompleted / OCEAN_ITEMS.length);
+    poleScores.E += (oMap.E / 100) * priorW;
+    poleScores.I += ((100 - oMap.E) / 100) * priorW;
+    poleScores.N += (oMap.O / 100) * priorW;
+    poleScores.S += ((100 - oMap.O) / 100) * priorW;
+    poleScores.F += (oMap.A / 100) * priorW;
+    poleScores.T += ((100 - oMap.A) / 100) * priorW;
+    poleScores.J += (oMap.C / 100) * priorW;
+    poleScores.P += ((100 - oMap.C) / 100) * priorW;
+  }
+
+  // Laplace-smoothed 8-function scores (prevents 0%/100% cliff on partial answers)
+  const PRIOR_ALPHA = 0.75;
   const functionScores = {} as Record<JungFunction, number>;
   for (const fn of JUNG_FN_ORDER) {
-    const opp = Math.max(1, fnOpportunities[fn]);
-    functionScores[fn] = jungCompleted > 0 ? Math.round((fnCounts[fn] / opp) * 100) : 50;
+    if (jungCompleted === 0) {
+      functionScores[fn] = 50;
+    } else {
+      const ratio = (fnWeightedHits[fn] + PRIOR_ALPHA) / (fnWeightedOpp[fn] + PRIOR_ALPHA * 2);
+      functionScores[fn] = Math.round(clamp(ratio * 100, 8, 96));
+    }
   }
 
-  // Center user vector around 50 -> [-1, +1] for true cosine direction matching
+  // Build 4 continuous MBTI dichotomies
+  const buildAxis = (
+    key: MbtiDichotomyKey,
+    title: string,
+    leftPole: MbtiPole,
+    rightPole: MbtiPole,
+    leftLabel: string,
+    rightLabel: string
+  ): MbtiDichotomyScore => {
+    const l = poleScores[leftPole];
+    const r = poleScores[rightPole];
+    const total = l + r;
+    const leftPct = total > 0 ? Math.round((l / total) * 100) : 50;
+    const rightPct = 100 - leftPct;
+    const dominantPole = leftPct >= 50 ? leftPole : rightPole;
+    return {
+      key,
+      title,
+      leftPole,
+      rightPole,
+      leftLabel,
+      rightLabel,
+      leftPct,
+      rightPct,
+      dominantPole,
+      clarityLabel: getAxisClarityLabel(leftPct),
+    };
+  };
+
+  const mbtiAxes: MbtiDichotomyScore[] = [
+    buildAxis("EI", "能量方向", "E", "I", "E 外傾展開", "I 內傾沉澱"),
+    buildAxis("SN", "資訊感知", "S", "N", "S 實感實證", "N 直覺洞見"),
+    buildAxis("TF", "決策判斷", "T", "F", "T 理性邏輯", "F 價值共鳴"),
+    buildAxis("JP", "生活節律", "J", "P", "J 秩序定案", "P 彈性探索"),
+  ];
+
+  const axisPctMap: Record<MbtiPole, number> = {
+    E: mbtiAxes[0].leftPct,
+    I: mbtiAxes[0].rightPct,
+    S: mbtiAxes[1].leftPct,
+    N: mbtiAxes[1].rightPct,
+    T: mbtiAxes[2].leftPct,
+    F: mbtiAxes[2].rightPct,
+    J: mbtiAxes[3].leftPct,
+    P: mbtiAxes[3].rightPct,
+  };
+
+  // Hybrid 16-Type Matcher: 65% 8D Grant-Brownsword Cosine + 35% 4-Dichotomy Alignment
   const userVec = JUNG_FN_ORDER.map((fn) => (functionScores[fn] - 50) / 50);
   const userNorm = Math.sqrt(userVec.reduce((s, v) => s + v * v, 0)) || 1;
   const STACK_WEIGHTS = [1.0, 0.72, 0.42, 0.15];
@@ -586,13 +933,87 @@ export function evaluatePsychometricSuite(
     const typeNorm = Math.sqrt(typeVec.reduce((s, v) => s + v * v, 0)) || 1;
     const dot = userVec.reduce((s, v, idx) => s + v * typeVec[idx], 0);
     const cos = dot / (userNorm * typeNorm);
-    const similarityPct = Math.round(((cos + 1) / 2) * 100);
-    return { code: t.code, title: t.title, stack: t.stack, similarityPct };
+    const cosinePct = ((cos + 1) / 2) * 100;
+
+    const letters = t.code.split("") as MbtiPole[];
+    const dichotomyMatchPct = Math.round(
+      letters.reduce((sum, pole) => sum + axisPctMap[pole], 0) / 4
+    );
+
+    const hybridPct =
+      jungCompleted === 0
+        ? 50
+        : Math.round(clamp(cosinePct * 0.65 + dichotomyMatchPct * 0.35, 10, 99));
+
+    return {
+      code: t.code,
+      title: t.title,
+      stack: t.stack,
+      similarityPct: hybridPct,
+      dichotomyMatchPct,
+    };
   }).sort((a, b) => b.similarityPct - a.similarityPct);
 
   const topJung = stackMatches[0];
+  const secondJung = stackMatches[1];
+  const confidenceMarginPct = Math.max(0, topJung.similarityPct - (secondJung?.similarityPct ?? topJung.similarityPct));
+
+  // Cross-axis consistency: how well the 4-dichotomy code agrees with the hybrid 8-function winner
+  const directDichotomyCode = mbtiAxes.map((ax) => ax.dominantPole).join("");
+  let matchingLetters = 0;
+  for (let i = 0; i < 4; i += 1) {
+    if (directDichotomyCode[i] === topJung.code[i]) matchingLetters += 1;
+  }
+  const axisConsistencyPct =
+    jungCompleted === 0 ? 0 : Math.round((matchingLetters / 4) * 70 + (topJung.dichotomyMatchPct * 0.3));
+
   const dominantFn = topJung.stack[0];
   const inferiorGripFn = topJung.stack[3];
+
+  // Per-question-type analysis (4 MBTI question categories)
+  const questionTypeBreakdown: MbtiQuestionTypeAnalysis[] = (
+    ["energy_axis", "perception_axis", "judgment_axis", "stress_shadow"] as MbtiQuestionType[]
+  ).map((qt) => {
+    const b = typeBuckets[qt];
+    const meta = MBTI_QUESTION_TYPE_META[qt];
+    if (b.answered === 0) {
+      return {
+        type: qt,
+        label: meta.label,
+        badge: meta.badge,
+        answered: 0,
+        total: b.total,
+        dominantSignal: "待作答",
+        insight: meta.desc,
+      };
+    }
+    const topFn = Object.entries(b.fns).sort((a, x) => x[1] - a[1])[0]?.[0] as JungFunction | undefined;
+    const topPole = Object.entries(b.poles).sort((a, x) => x[1] - a[1])[0]?.[0] ?? "";
+    const dominantSignal = topFn ? `${topFn}（${topPole} 傾向）` : topPole;
+    const insight =
+      qt === "energy_axis"
+        ? `在能量與節律題型中偏向 ${mbtiAxes[0].dominantPole === "E" ? "外傾互動展開" : "內傾靜思回充"} × ${
+            mbtiAxes[3].dominantPole === "J" ? "結構定案推進" : "彈性開放探索"
+          }。`
+        : qt === "perception_axis"
+          ? `資訊接收以 ${topFn ? JUNG_FN_LABELS[topFn] : mbtiAxes[1].dominantPole} 為主軸，傾向先抓${
+              mbtiAxes[1].dominantPole === "N" ? "抽象趨勢與深層關聯" : "實證細節與現場體感"
+            }。`
+          : qt === "judgment_axis"
+            ? `做關鍵取捨時優先啟動 ${topFn ? JUNG_FN_LABELS[topFn] : mbtiAxes[2].dominantPole}，核心看重${
+                mbtiAxes[2].dominantPole === "T" ? "邏輯自洽與執行效率" : "內在真誠與關係共鳴"
+              }。`
+            : `高壓臨界點較易牽動 ${topFn ? JUNG_FN_LABELS[topFn] : JUNG_FN_LABELS[inferiorGripFn]}，建議在過載前以主導功能 ${JUNG_FN_LABELS[dominantFn]} 穩住節奏。`;
+    return {
+      type: qt,
+      label: meta.label,
+      badge: meta.badge,
+      answered: b.answered,
+      total: b.total,
+      dominantSignal,
+      insight,
+    };
+  });
 
   // 3. Evaluate Decision & Stress Recovery Battery
   const decCompleted = DECISION_ITEMS.filter((it) => typeof answers.decision[it.id] === "number").length;
@@ -639,7 +1060,7 @@ export function evaluatePsychometricSuite(
               guardrail: "每季鎖定 1–2 項不可動搖的核心里程碑，避免過度回應短期變化而分散焦點。",
             };
 
-  // 4. IRT-EAP Bayesian Latent Trait Estimation -> Automatic 6D Living-Chart AxisVector Calibration
+  // 4. 21-Node IRT-EAP Bayesian Latent Trait Estimation (with Bidirectional MBTI/Jung Evidence)
   const axisObs: Record<BehaviorAxisId, Array<{ a: number; b: number; y: number }>> = {
     O: [],
     C: [],
@@ -670,33 +1091,47 @@ export function evaluatePsychometricSuite(
     if (item.dimension === "recovery") axisObs.S.push({ a: 1.45, b: 0, y: normY });
   }
 
+  // Bidirectional MBTI / Jung evidence mapped cleanly onto the 6 Living Chart axes
   for (const item of JUNG8_ITEMS) {
     const ans = answers.jung8[item.id];
     if (ans !== "A" && ans !== "B") continue;
-    const pickedFn = ans === "A" ? item.optionA.fn : item.optionB.fn;
-    if (pickedFn === "Ne" || pickedFn === "Ni") axisObs.O.push({ a: 1.2, b: -0.1, y: 0.85 });
-    if (pickedFn === "Te" || pickedFn === "Si") axisObs.C.push({ a: 1.2, b: -0.1, y: 0.85 });
-    if (pickedFn === "Se" || pickedFn === "Te") axisObs.E.push({ a: 1.15, b: 0, y: 0.82 });
-    if (pickedFn === "Fe" || pickedFn === "Fi") axisObs.A.push({ a: 1.2, b: 0, y: 0.82 });
-    if (pickedFn === "Se" || pickedFn === "Ne") axisObs.R.push({ a: 1.1, b: 0.1, y: 0.78 });
+    const picked = ans === "A" ? item.optionA : item.optionB;
+    const wA = 1.15 * (item.weight ?? 1.0);
+
+    if (picked.pole === "N") axisObs.O.push({ a: wA, b: -0.05, y: 0.84 });
+    if (picked.pole === "S") axisObs.O.push({ a: wA, b: 0.05, y: 0.24 });
+
+    if (picked.pole === "J") axisObs.C.push({ a: wA, b: -0.05, y: 0.84 });
+    if (picked.pole === "P") axisObs.C.push({ a: wA, b: 0.05, y: 0.26 });
+
+    if (picked.pole === "E") axisObs.E.push({ a: wA, b: 0, y: 0.84 });
+    if (picked.pole === "I") axisObs.E.push({ a: wA, b: 0, y: 0.24 });
+
+    if (picked.pole === "F") axisObs.A.push({ a: wA, b: 0, y: 0.82 });
+    if (picked.pole === "T") axisObs.A.push({ a: wA, b: 0, y: 0.28 });
+
+    if (picked.fn === "Se" || picked.fn === "Ne") axisObs.R.push({ a: 1.05, b: 0.1, y: 0.78 });
+    if (picked.fn === "Si" || picked.fn === "Ni") axisObs.R.push({ a: 1.05, b: -0.1, y: 0.32 });
   }
 
   const thetaMap = {} as Record<BehaviorAxisId, number>;
+  const posteriorSeMap = {} as Record<BehaviorAxisId, number>;
   const calibratedVector: Partial<AxisVector> = {};
   let fisherInformationTotal = 0;
 
   (Object.keys(axisObs) as BehaviorAxisId[]).forEach((ax) => {
-    const { theta, fisherInfo } = estimateLatentThetaEap(axisObs[ax]);
+    const { theta, posteriorSe, fisherInfo } = estimateLatentThetaEap(axisObs[ax]);
     thetaMap[ax] = theta;
+    posteriorSeMap[ax] = posteriorSe;
     fisherInformationTotal += fisherInfo;
     if (axisObs[ax].length > 0) {
-      calibratedVector[ax] = Math.round(clamp(50 + theta * 18, 12, 95));
+      calibratedVector[ax] = Math.round(clamp(50 + theta * 16, 12, 95));
     }
   });
 
   const answeredTotal = oceanCompleted + jungCompleted + decCompleted;
   const totalQuestions = OCEAN_ITEMS.length + JUNG8_ITEMS.length + DECISION_ITEMS.length;
-  const precisionGainPct = Math.min(98, Math.round((fisherInformationTotal / 12) * 100));
+  const precisionGainPct = Math.min(98, Math.round((fisherInformationTotal / 18) * 100));
 
   return {
     ocean: {
@@ -717,11 +1152,16 @@ export function evaluatePsychometricSuite(
       totalCount: JUNG8_ITEMS.length,
       isComplete: jungCompleted === JUNG8_ITEMS.length,
       functionScores,
+      mbtiCode: topJung.code,
+      mbtiAxes,
+      questionTypeBreakdown,
+      confidenceMarginPct,
+      axisConsistencyPct,
       topMatches: stackMatches.slice(0, 3),
       dominantFn,
       inferiorGripFn,
       gripWarning: `當你長期過勞或處於高壓邊界時，第四功能「${JUNG_FN_LABELS[inferiorGripFn]}」容易出現反噬（Grip）——建議透過主導功能「${JUNG_FN_LABELS[dominantFn]}」回到清晰的思考與行動節奏。`,
-      eastWestResonance: `8 維認知餘弦最貼近「${topJung.code}・${topJung.title}」（相似度 ${topJung.similarityPct}%），與紫微命宮「${zwMing}」及人類圖「${hdType}」交互映照：主導功能 ${JUNG_FN_LABELS[dominantFn]} 正是你把先天格局轉化為日常決策優勢的槓桿點。`,
+      eastWestResonance: `混合演算法（65% 榮格八維餘弦 × 35% MBTI 四維極性）最貼近「${topJung.code}・${topJung.title}」（綜合契合 ${topJung.similarityPct}%，軸線一致度 ${axisConsistencyPct}%），與紫微命宮「${zwMing}」及人類圖「${hdType}」交互映照：主導功能 ${JUNG_FN_LABELS[dominantFn]} 正是你把先天格局轉化為日常決策優勢的槓桿點。`,
     },
     decision: {
       completedCount: decCompleted,
@@ -734,10 +1174,11 @@ export function evaluatePsychometricSuite(
       archetypeTitle: decArchetype.title,
       archetypeSummary: decArchetype.summary,
       guardrailAdvice: decArchetype.guardrail,
-      eastWestResonance: `決策原型「${decArchetype.title}」（風險承受 ${riskScore}・時間格局 ${horizonScore}・自主度 ${autonomyScore}）結合「${dmStem}${dmElement}日主」氣場，已自動經由 IRT-EAP 演算法注入活盤六維權重，無需手動拖拉滑桿微調。`,
+      eastWestResonance: `決策原型「${decArchetype.title}」（風險承受 ${riskScore}・時間格局 ${horizonScore}・自主度 ${autonomyScore}）結合「${dmStem}${dmElement}日主」氣場，已自動經由 21 節點 IRT-EAP 演算法注入活盤六維權重，無需手動拖拉滑桿微調。`,
     },
     irt: {
       thetaMap,
+      posteriorSeMap,
       calibratedVector,
       fisherInformationTotal: Number(fisherInformationTotal.toFixed(2)),
       precisionGainPct,
@@ -750,7 +1191,7 @@ export function evaluatePsychometricSuite(
         : `${oceanArchetype.title} × ${topJung.code} ${topJung.title} × ${decArchetype.title}`,
     synthesisBody:
       answeredTotal === 0
-        ? "透過下方三套情境問答（免拖拉滑桿），系統會把你的真實性格與決策習慣融合進活盤 3D 軌道模型。"
-        : `已完成 ${answeredTotal}/${totalQuestions} 題校準（辨識度增益 ${fisherInformationTotal.toFixed(1)}，個人精準度提升 +${precisionGainPct}%），你的心理特質已自動同步至活盤模型。`,
+        ? "先閱讀下方測驗說明，再依自己的節奏啟動三幕情境問答（五大人格 × MBTI 榮格八維 × 決策抗壓），系統會把真實認知習慣融合進活盤模型。"
+        : `已完成 ${answeredTotal}/${totalQuestions} 題校準（IRT 訊息量 ${fisherInformationTotal.toFixed(1)}，個人精準度提升 +${precisionGainPct}%），你的心理特質已自動同步至活盤模型。`,
   };
 }

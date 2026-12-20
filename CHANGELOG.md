@@ -1,5 +1,11 @@
 # Changelog
 
+## [v12.159] - 2026-12-20
+- **活盤實驗室導引、心理測驗體驗與 MBTI 混合演算法全面升級（40 題 → 52 題）**：
+  - **消除突兀自動彈窗並建立測前導引（`LivingChartLabPanel.tsx` / `LivingChartPsychModal.tsx` / `LivingChartPsychSuiteCard.tsx`）**：全面移除進入活盤 550ms 後強制跳出心理測驗的自動彈窗；於沉浸式視窗與測驗室首屏皆新增「測前說明與三幕結構導引」，清楚交代測驗目的、四題型設計、預估時長與本機隱私原則，由使用者主動點擊開始。
+  - **擴充 MBTI 題庫至 24 題並建立四大題型分析（`psychometricLabSuiteEngine.ts`）**：保留既有 `j1–j12` 向下相容並新增 `j13–j24`，完整劃分為「能量與生活節律（E/I × J/P）」、「資訊感知與直覺（S/N）」、「思考與價值判斷（T/F）」與「高壓劣勢與陰影（Grip）」四大 MBTI 題型，於介面即時呈現四維連續極性條、軸線一致度、領先幅度與分題型診斷卡片。
+  - **心理計量演算法架構重構**：導入 **65% 榮格八維拉普拉斯平滑餘弦 × 35% MBTI 四維極性對齊** 混合評分器，並將 IRT-EAP 潛在特質估計升級為 **21 節點 Log-Sum-Exp 數值穩定版**，加入雙向 MBTI/榮格證據與各軸後驗標準誤（SE），同時同步更新 `LivingChartOnboardingGuide.tsx`、`LivingChartPsychCompletionCeremony.tsx` 與 `LivingChartExperimentalSections.tsx`。
+
 ## [v12.158] - 2026-12-20
 - **帳號登入 UI/UX 與 CIS v7.2 三基底視覺全面重構**：
   - **宋版雙欄畫廊扉頁（`LoginScreenClient.tsx`）**：全面換用統一 `SiteMasthead` 頁首，並改為桌機雙欄 × 手機直式響應式扉頁；左側品牌識別面依陰陽主題嚴格對齊 CIS v7.2 **青瓷底（`#3A6D66` × 宣白 `#F8F5EE` × 茶金細線 `#D8C29D`）** 與 **黑底鎏金（`#161513` × 香檳金 `#C8B08A`）**，內嵌官方 `BrandLockup`（提案 01 垂直細線 `GENSHU | 玄樞`）、雙軌渾天儀圓相徽章與三大隱私信任條目。
