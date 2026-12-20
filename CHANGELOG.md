@@ -1,5 +1,9 @@
 # Changelog
 
+## [v12.212] - 2026-12-20
+- **全三軌療癒聲景 100% 升級為 AI 生成原聲母帶（新增《Paper, Rain, and Ink》→ `soft_rain.mp3`）**：
+  - 以 Lyria 3.5 創作約 **2 分 53 秒（1.4 MB）** 的「細雨書房」純器樂冥想原聲，融合木窗細雨與溫潤弱音鋼琴，完成 `singing_bowl.mp3`、`starlight_pad.mp3`、`soft_rain.mp3` **三軌全 AI 原聲雙軌無縫自動連播循環**（`SW v47`）。
+
 ## [v12.211] - 2026-12-20
 - **導入「合理牌義串連不算錯」公正評分機制（三階回饋：`最佳整合 / 合理但未全面 / 偏離牌義`）**：
   - **尊重塔羅多義性與牌義串連邏輯（`academyQuizDB.ts`）**：為全部 **10 題三牌敘事（`tr-1`–`tr-10`）** 與核心反差雙牌組合（`cb-11`–`cb-13`）建立 `partialIndex` 與 `partialNote`，同步升級 `shuffleOptionsDeterministic` 以支援洗牌追蹤。

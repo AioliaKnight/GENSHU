@@ -156,3 +156,6 @@ export default config;
 
 ### v12.211 公正三階評分機制（合理但未全面不算錯）
 - **三階判定架構**（`academyQuizDB.ts`、`TripleSpreadQuizPanel.tsx`、`AcademyView.tsx`）：區分 `exact`（最佳整合）、`partial`（合理單牌串連，保留連對且不入錯題／SRS）、`wrong`（偏離牌義），完整體現真實塔羅多義解讀的教學精神。
+
+### v12.212 全三軌 AI 原聲療癒配樂完結
+- `public/tarot/audio/` 全數升級為真實 AI 原聲母帶：`singing_bowl.mp3`（頌缽靜心）、`starlight_pad.mp3`（《Midnight Arcana》星夜弦音）、`soft_rain.mp3`（《Paper, Rain, and Ink》細雨書房）與 `sfx-chime.mp3`，總體積僅 **3.5 MB**，支援雙軌 3.5 秒等功率無縫自動連播與鎖屏控制。

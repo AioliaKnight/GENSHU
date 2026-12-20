@@ -27,9 +27,9 @@ export const TAROT_SOUNDSCAPE_CATALOG: Array<{
   {
     id: "soft_rain",
     label: "細雨書房",
-    desc: "柔密窗雨白噪與清脆水滴泛音（離線合成引擎），專注閱讀與書寫日誌",
+    desc: "AI 創作《Paper, Rain, and Ink》細雨敲窗與溫潤弱音鋼琴原聲（2 分 53 秒）",
     audioUrl: "/tarot/audio/soft_rain.mp3",
-    aiMastered: false,
+    aiMastered: true,
   },
 ];
 
