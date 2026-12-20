@@ -10,7 +10,7 @@ import type { ElementName } from "./types";
  * - 金 (Metal): 定窯月銀 Platinum Silver (Cool Achromatic Silver) — unmistakably Silver-White, zero clash with Earth!
  * - 水 (Water): 官窯花青 Mineral Indigo-Blue (Hue 208°) — unmistakably Blue
  */
-export const GENSHU_CIS_VERSION = "v6.0" as const;
+export const GENSHU_CIS_VERSION = "v7.0" as const;
 
 export const GENSHU_PALETTE = {
   yang: {
@@ -60,6 +60,18 @@ export const GENSHU_PALETTE = {
     starlight: "#8bb4db",     // 官窯星藍 Luminous Nocturnal Indigo
     terracotta: "#e49c82",    // 暖陶柔橘 Luminous Terracotta Clay
     celadonDeep: "#79b7ad",   // 龍泉秘青 Luminous Longquan Celadon
+  },
+  obsidianGold: {
+    canvas: "#141311",        // 松煙玄墨 Obsidian Matte Ground (Special Collector Edition)
+    card: "#1a1917",          // 暖黑典藏盒 Warm Obsidian Collector Surface
+    elevated: "#23201c",      // 墨金微階 Recessed Obsidian Well
+    ink: "#f0ebe2",           // 宣紙象牙白 Ivory Editorial Ink
+    gold: "#c8b08a",          // 香檳鎏金 Champagne Bronze-Gold Foil
+    goldDeep: "#9f8458",      // 古銅暗金 Deep Antique Bronze
+    cinnabar: "#dc6046",      // 硃砂樞點 Single Cinnabar Pivot Dot
+    celadonRibbon: "#3c6e67", // 汝窯青暗扣 Signature Ru-Celadon Ribbon Accent
+    borderHairline: "rgba(200, 176, 138, 0.28)",
+    borderSoft: "rgba(200, 176, 138, 0.16)",
   },
 } as const;
 

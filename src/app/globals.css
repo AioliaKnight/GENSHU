@@ -3162,3 +3162,75 @@ html {
     contain-intrinsic-size: auto 320px;
   }
 }
+
+/* =========================================================================
+   CIS v7.0 — Dual-System Design Language (Song Ru-Celadon × Obsidian Gold)
+   Preserves original Cinzel + Noto Serif TC typography and exact Enso-Taiji
+   ========================================================================= */
+.surface-obsidian-gold {
+  background-color: #161513;
+  color: #f0ebe2;
+  border: 1px solid rgba(200, 176, 138, 0.28);
+  position: relative;
+}
+
+.surface-obsidian-gold::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(200, 176, 138, 0.13);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.cis-divider-celadon {
+  display: inline-block;
+  width: 1px;
+  height: 0.92em;
+  background-color: color-mix(in srgb, var(--accent-brand) 52%, transparent);
+  align-self: center;
+  flex-shrink: 0;
+}
+
+.cis-divider-obsidian {
+  display: inline-block;
+  width: 1px;
+  height: 0.92em;
+  background-color: rgba(220, 96, 70, 0.72);
+  align-self: center;
+  flex-shrink: 0;
+}
+
+.cis-divider-gold {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.cis-divider-gold::before,
+.cis-divider-gold::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  max-width: 56px;
+  background: linear-gradient(90deg, transparent, rgba(200, 176, 138, 0.65), transparent);
+}
+
+.btn-obsidian-gold {
+  background-color: #161513;
+  color: #c8b08a;
+  border: 1px solid rgba(200, 176, 138, 0.42);
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 120ms ease;
+}
+
+.btn-obsidian-gold:hover {
+  background-color: #211f1b;
+  border-color: rgba(200, 176, 138, 0.72);
+  color: #e4d1b0;
+}
+
+.btn-obsidian-gold:active {
+  transform: scale(0.98);
+}

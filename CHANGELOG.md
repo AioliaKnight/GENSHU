@@ -1,5 +1,13 @@
 # Changelog
 
+## [v12.147] — 2026-12-20
+### CIS v7.0 品牌識別雙色系統（日常汝窯素宣 × 特仕松煙黑金）與 UI/UX 設計語言升級
+- **品牌色票與設計語言 (`src/lib/palette.ts`, `src/app/globals.css`)**：升級至 `GENSHU_CIS_VERSION = "v7.0"`，新增 `obsidianGold` 特仕黑金典藏色票（玄墨 `#161513` × 香檳鎏金 `#C8B08A` × 唯一硃砂樞點 `#DC6046` × 汝窯青暗扣 `#3C6E67`），並建立 `.surface-obsidian-gold`、`.cis-divider-celadon`、`.cis-divider-obsidian`、`.cis-divider-gold` 與 `.btn-obsidian-gold` 全站設計語彙。
+- **官方向量識別套件 (`public/brand/`)**：完整保留原始太極硃砂標誌幾何與原始 `Cinzel` × `Noto Serif TC` 字體，升級 `genshu-lockup-yang.svg`、`genshu-lockup-yin.svg` 為案 01 橫式汝窯青細豎線主標，並新增 `genshu-mark-gold.svg`、`genshu-lockup-gold.svg`、`genshu-lockup-stacked-yang.svg`、`genshu-lockup-stacked-gold.svg` 四款向量資產。
+- **全站標誌元件升級 (`src/components/common/BrandEmblem.tsx`, `src/app/opengraph-image.tsx`)**：`BrandEmblem` 新增 `"obsidian"` 黑金特仕樣式；`BrandLockup` 統一改採 CIS v7.0 橫式細豎線區隔（英文 `GENSHU` 為主、中文 `玄樞` 為輔）並新增 `layout="stacked"` 置中雙層典藏模式，同步精修動態 Open Graph 預覽圖。
+- **命格印卡雙版本匯出 (`src/components/panels/PersonalDossierPanel.tsx`)**：重構 `generateAntiqueShareCardPng`，改以真實向量 `Path2D` 繪製原版太極硃砂標誌與右下角「玄樞之印」硃砂方章，提供「宣紙命格印卡 (PNG)」與「黑金特仕印卡 (PNG)」一鍵雙款式下載。
+- **品牌識別專區 (`/brand`, `src/components/brand/BrandPageClient.tsx`)**：新增「視覺識別（CIS v7.0）」互動展廳，並列呈現日常汝窯素宣版與特仕黑金典藏版預覽，並開放六款官方 SVG 向量檔直接下載。
+
 ## [v12.146] — 2026-12-20 · 83 ZiWei Patterns, Historical DST & Second-Level DaYun, Counter-Evidence Audit, 28 Mansions & /wiki SEO Encyclopedia
 - **83 Classical ZiWei Patterns & Break/Remedy Engine (`src/lib/data/ziwei83PatternsDB.ts` in `ZiWeiChartPostureCard.tsx`)**: Added all 83 classical ZiWei patterns (`P01..P83`) with `純格成局` / `帶煞有破` / `空劫折損` / `借星成格` / `險格警訊` live verification, breaking malefic detection, and classical/modern remedies.
 - **Historical DST & Second-Level DaYun Onset (`src/lib/engines/historicalDstAndDaYunEngine.ts` in `baziEngine.ts`)**: Added official Taiwan (1945–1961, 1974–1975, 1979) and PRC (1986–1991) Daylight Saving Time detection plus canonical 120× second-level JieQi-to-DaYun onset calculation (`出生後 X 歲 X 個月 X 天 X 小時起運`).

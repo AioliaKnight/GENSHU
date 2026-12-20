@@ -11,8 +11,9 @@ interface BrandEmblemProps {
    * - "seal": Flat Song Ru-Celadon tile (#3c6e67 Yang / #386961 Yin) + Ivory Enso-Taiji + single antique cinnabar pivot dot
    * - "outline": Flat paper tile with Song Ru-Celadon Enso-Taiji & 1px hairline border
    * - "gold": Flat paper tile with Tea-Bronze Enso-Taiji & Ru-Celadon pivot dot
+   * - "obsidian": Special Collector Edition Matte Obsidian (#161513) tile with Champagne Gold (#c8b08a) Enso-Taiji & Cinnabar pivot dot
    */
-  variant?: "seal" | "outline" | "gold";
+  variant?: "seal" | "outline" | "gold" | "obsidian";
   /**
    * Same-Kiln, Distinct-Glaze product matrix emblem (BRAND_CIS.md §2.5 & §6.4):
    * - "flagship" (default): Ru-Ware Celadon Enso-Taiji
@@ -49,11 +50,14 @@ export function BrandEmblem({
   className = "",
 }: BrandEmblemProps) {
   const isSolidSeal = variant === "seal";
+  const isObsidian = variant === "obsidian";
   const isSubBrandKiln = kiln !== "flagship";
   const kilnSpec = SUB_BRAND_KILN_PALETTE[kiln];
 
   const frameClass = isSubBrandKiln
     ? "border-black/15"
+    : isObsidian
+    ? "bg-[#161513] text-[#c8b08a] border-[#c8b08a]/35"
     : isSolidSeal
     ? "bg-[#3a6d66] text-[#f8f5ee] border-transparent"
     : variant === "gold"
@@ -71,6 +75,8 @@ export function BrandEmblem({
 
   const yangEyeFill = isSubBrandKiln
     ? kilnSpec.pivotHex
+    : isObsidian
+    ? "#dc6046"
     : variant === "gold"
     ? "var(--accent-brand)"
     : isSolidSeal
@@ -79,6 +85,8 @@ export function BrandEmblem({
 
   const cutoutFill = isSubBrandKiln
     ? kilnSpec.tileHex
+    : isObsidian
+    ? "#161513"
     : isSolidSeal
     ? "#3a6d66"
     : "var(--bg-card)";
@@ -208,7 +216,9 @@ export function BrandEmblem({
 export interface BrandLockupProps {
   /** Lockup scale: sm (footer/compact), md (landing header/drawer), lg (studio masthead) */
   size?: "sm" | "md" | "lg";
-  variant?: "seal" | "outline" | "gold";
+  variant?: "seal" | "outline" | "gold" | "obsidian";
+  /** CIS v7.0 lockup layout: horizontal (Proposal 01) or stacked monograph (Proposal 02) */
+  layout?: "horizontal" | "stacked";
   badge?: string;
   subtitle?: string;
   interactive?: boolean;
@@ -216,38 +226,91 @@ export interface BrandLockupProps {
 }
 
 /**
- * GENSHU · 玄樞 — Official Horizontal Brand Lockup (CIS v6.2 Single Source of Truth)
+ * GENSHU | 玄樞 — Official Brand Lockup (CIS v7.0 Single Source of Truth)
  *
- * Unifies emblem scale, Cinzel uppercase wordmark (`GENSHU`), antique Tea-Gold middot (`·`),
- * and Song serif CJK signature (`玄樞`) across Landing Page, Studio Masthead, Drawer, and Footers.
+ * Preserves original Cinzel (`GENSHU` primary) and Noto Serif TC (`玄樞` secondary) typography
+ * with a crisp Ru-celadon vertical hairline separator (horizontal) or tapered bronze-gold rule (stacked),
+ * supporting both everyday Song Ru-Celadon and special-occasion Obsidian & Gold editions.
  */
 export function BrandLockup({
   size = "md",
   variant = "seal",
+  layout = "horizontal",
   badge,
   subtitle,
   interactive = false,
   className = "",
 }: BrandLockupProps) {
-  const emblemSize = size === "lg" ? 36 : size === "sm" ? 22 : 30;
+  const isObsidian = variant === "obsidian";
+  const emblemSize =
+    layout === "stacked"
+      ? size === "lg"
+        ? 52
+        : size === "sm"
+        ? 32
+        : 42
+      : size === "lg"
+      ? 36
+      : size === "sm"
+      ? 22
+      : 30;
   const enClass =
     size === "lg"
-      ? "text-[13.5px] sm:text-[17.5px] tracking-[0.16em] sm:tracking-[0.22em]"
+      ? "text-[14px] sm:text-[18px] tracking-[0.18em] sm:tracking-[0.24em]"
       : size === "sm"
       ? "text-[11px] tracking-[0.18em] sm:tracking-[0.22em]"
-      : "text-[13px] sm:text-[16px] tracking-[0.15em] sm:tracking-[0.22em]";
-  const dotClass =
-    size === "lg"
-      ? "text-[12.5px] sm:text-[13.5px]"
-      : size === "sm"
-      ? "text-[11px]"
-      : "text-[12px] sm:text-[13px]";
+      : "text-[13px] sm:text-[16px] tracking-[0.17em] sm:tracking-[0.23em]";
   const zhClass =
     size === "lg"
-      ? "text-[13px] sm:text-[16px] tracking-[0.12em] sm:tracking-[0.18em]"
+      ? "text-[12.5px] sm:text-[15.5px] tracking-[0.14em] sm:tracking-[0.2em]"
       : size === "sm"
-      ? "text-[11.5px] tracking-[0.12em] sm:tracking-[0.14em]"
-      : "text-[12.5px] sm:text-[15px] tracking-[0.12em] sm:tracking-[0.16em]";
+      ? "text-[11px] tracking-[0.12em] sm:tracking-[0.16em]"
+      : "text-[12px] sm:text-[14.5px] tracking-[0.14em] sm:tracking-[0.18em]";
+
+  const enColorClass = isObsidian ? "text-[#c8b08a]" : "text-[var(--text-main)]";
+  const zhColorClass = isObsidian ? "text-[#f0ebe2]" : "text-[var(--text-secondary)]";
+
+  if (layout === "stacked") {
+    return (
+      <span className={`inline-flex flex-col items-center text-center gap-2 ${className}`}>
+        <BrandEmblem
+          size={emblemSize}
+          variant={variant}
+          className={`${size === "sm" ? "rounded-lg" : "rounded-xl"} ${
+            interactive
+              ? "ring-1 ring-[var(--accent-gold)]/25 group-hover:scale-[1.04] group-active:scale-95 transition-transform"
+              : ""
+          }`}
+        />
+        <span
+          className={`font-display-latin font-semibold uppercase leading-none ${enColorClass} ${enClass}`}
+        >
+          GENSHU
+        </span>
+        <span className="cis-divider-gold" aria-hidden="true">
+          <span
+            className={`w-1 h-1 rotate-45 shrink-0 ${
+              isObsidian ? "bg-[#c8b08a]" : "bg-[var(--accent-gold)]/75"
+            }`}
+          />
+        </span>
+        <span
+          className={`font-serif-editorial font-semibold leading-none ${zhColorClass} ${zhClass}`}
+        >
+          玄樞
+        </span>
+        {subtitle && (
+          <span
+            className={`text-[11px] tracking-[0.14em] leading-none mt-0.5 ${
+              isObsidian ? "text-[#a8987e]" : "text-[var(--text-muted)]"
+            }`}
+          >
+            {subtitle}
+          </span>
+        )}
+      </span>
+    );
+  }
 
   return (
     <span className={`inline-flex items-center gap-2 sm:gap-2.5 min-w-0 ${className}`}>
@@ -261,31 +324,33 @@ export function BrandLockup({
         }`}
       />
       <span className="min-w-0 flex flex-col">
-        <span className="inline-flex items-baseline gap-1.5 sm:gap-2 min-w-0">
+        <span className="inline-flex items-center gap-2 sm:gap-2.5 min-w-0">
           <span
-            className={`font-display-latin font-bold uppercase text-[var(--text-main)] leading-none shrink-0 ${enClass}`}
+            className={`font-display-latin font-semibold uppercase leading-none shrink-0 ${enColorClass} ${enClass}`}
           >
             GENSHU
           </span>
           <span
-            className={`tone-gold opacity-80 font-serif-editorial leading-none shrink-0 ${dotClass}`}
+            className={isObsidian ? "cis-divider-obsidian" : "cis-divider-celadon"}
             aria-hidden="true"
-          >
-            ·
-          </span>
+          />
           <span
-            className={`font-serif-editorial font-semibold text-[var(--text-secondary)] leading-none truncate ${zhClass}`}
+            className={`font-serif-editorial font-semibold leading-none truncate ${zhColorClass} ${zhClass}`}
           >
             玄樞
           </span>
           {badge && (
-            <span className="hidden xl:inline-flex items-center px-1.5 py-0.5 rounded text-[11.5px] font-serif-editorial tracking-[0.12em] bg-[var(--accent-brand-bg)] tone-brand border border-[var(--accent-brand)]/25 leading-none self-center shrink-0">
+            <span className="hidden xl:inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-serif-editorial tracking-[0.12em] bg-[var(--accent-brand-bg)] tone-brand border border-[var(--accent-brand)]/25 leading-none self-center shrink-0">
               {badge}
             </span>
           )}
         </span>
         {subtitle && (
-          <span className="text-[11.5px] sm:text-[11.5px] text-[var(--text-muted)] tracking-[0.08em] truncate mt-1 leading-none md:hidden">
+          <span
+            className={`text-[11.5px] tracking-[0.08em] truncate mt-1 leading-none md:hidden ${
+              isObsidian ? "text-[#a8987e]" : "text-[var(--text-muted)]"
+            }`}
+          >
             {subtitle}
           </span>
         )}

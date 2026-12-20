@@ -23,6 +23,7 @@ import {
   ArrowRight,
   ChevronDown,
   Compass,
+  Download,
   Home,
   Layers,
   ShieldCheck,
@@ -36,6 +37,7 @@ const BRAND_SECTIONS = [
   { id: "vows", label: "五大原則" },
   { id: "how-it-helps", label: "實際用途" },
   { id: "companions", label: "書房靈獸" },
+  { id: "cis", label: "視覺識別" },
   { id: "faq", label: "常見問答" },
 ] as const;
 
@@ -622,7 +624,104 @@ export function BrandPageClient() {
             </div>
 
             {/* Brand FAQ Accordion */}
-            <div id="faq" className="scroll-mt-24 pt-4 space-y-5">
+                        {/* CIS v7.0 Dual-System Visual Identity Showcase */}
+            <div id="cis" className="scroll-mt-24 space-y-5">
+              <div className="space-y-1.5">
+                <div className="text-[11px] font-mono uppercase tracking-[0.2em] tone-brand font-bold">
+                  CIS v7.0 · VISUAL IDENTITY SYSTEM
+                </div>
+                <h2 className="font-serif-editorial text-xl sm:text-2xl font-bold text-[var(--text-main)]">
+                  雙色系品牌識別與原創字韻規範
+                </h2>
+                <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-[1.85] max-w-2xl">
+                  全站沿用原創汝窯太極硃砂標誌，搭配 <span className="font-display-latin font-semibold">Cinzel</span> 英文主標與思源宋體（<span className="font-serif-editorial font-semibold">Noto Serif TC</span>）「玄樞」輔標；以日常「汝窯素宣」與特殊場合「松煙黑金」雙系統貫穿數位介面、紙本命書與典藏禮盒。
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {/* Everyday Song Ru-Celadon Edition */}
+                <div className="antique-frame rounded-2xl p-6 space-y-5 bg-[var(--bg-card)]">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[11px] font-mono uppercase tracking-[0.16em] tone-brand font-bold">
+                      EVERYDAY · 汝窯素宣標準版
+                    </span>
+                    <span className="text-[11px] px-2 py-0.5 rounded pill-brand font-semibold">
+                      日常主系統
+                    </span>
+                  </div>
+                  <div className="py-5 px-4 rounded-xl bg-[#f7f2e8] border border-[#3c6e67]/25 flex flex-col items-center justify-center gap-5">
+                    <BrandLockup size="md" variant="seal" />
+                    <div className="w-full border-t border-[#3c6e67]/15 pt-4 flex justify-center">
+                      <BrandLockup size="sm" variant="seal" layout="stacked" subtitle="GENSHU.APP" />
+                    </div>
+                  </div>
+                  <div className="flex flex-wrap gap-2 text-[11px] text-[var(--text-muted)]">
+                    <span className="px-2 py-1 rounded bg-[var(--bg-elevated)] font-mono">#F7F2E8 宣紙</span>
+                    <span className="px-2 py-1 rounded bg-[var(--bg-elevated)] font-mono">#3C6E67 汝窯青</span>
+                    <span className="px-2 py-1 rounded bg-[var(--bg-elevated)] font-mono">#211E1B 松煙墨</span>
+                    <span className="px-2 py-1 rounded bg-[var(--bg-elevated)] font-mono">#DC6046 硃砂點</span>
+                  </div>
+                </div>
+
+                {/* Special Collector Obsidian & Gold Edition */}
+                <div className="surface-obsidian-gold rounded-2xl p-6 space-y-5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[11px] font-mono uppercase tracking-[0.16em] text-[#c8b08a] font-bold">
+                      SPECIAL EDITION · 松煙黑金典藏版
+                    </span>
+                    <span className="text-[11px] px-2 py-0.5 rounded border border-[#c8b08a]/40 text-[#c8b08a] bg-[#c8b08a]/10 font-semibold">
+                      特殊場合專用
+                    </span>
+                  </div>
+                  <div className="py-5 px-4 rounded-xl bg-[#11100e] border border-[#c8b08a]/25 flex flex-col items-center justify-center gap-5">
+                    <BrandLockup size="md" variant="obsidian" />
+                    <div className="w-full border-t border-[#c8b08a]/15 pt-4 flex justify-center">
+                      <BrandLockup size="sm" variant="obsidian" layout="stacked" subtitle="SPECIAL EDITION" />
+                    </div>
+                  </div>
+                  <div className="flex flex-wrap gap-2 text-[11px] text-[#a8987e]">
+                    <span className="px-2 py-1 rounded bg-[#211f1b] border border-[#c8b08a]/20 font-mono">#161513 玄墨</span>
+                    <span className="px-2 py-1 rounded bg-[#211f1b] border border-[#c8b08a]/20 font-mono">#C8B08A 香檳金</span>
+                    <span className="px-2 py-1 rounded bg-[#211f1b] border border-[#c8b08a]/20 font-mono">#DC6046 硃砂點</span>
+                    <span className="px-2 py-1 rounded bg-[#211f1b] border border-[#c8b08a]/20 font-mono">#3C6E67 青絲暗扣</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Official Vector SVG Asset Downloads */}
+              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="space-y-0.5">
+                  <div className="text-xs font-semibold text-[var(--text-main)]">
+                    官方向量識別套件（SVG 原始檔）
+                  </div>
+                  <div className="text-[11px] text-[var(--text-muted)]">
+                    涵蓋陽版、陰版、特仕黑金版，以及橫式典籍主標與置中雙層典藏標。
+                  </div>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {[
+                    { href: "/brand/genshu-lockup-yang.svg", label: "陽版橫式" },
+                    { href: "/brand/genshu-lockup-yin.svg", label: "陰版橫式" },
+                    { href: "/brand/genshu-lockup-gold.svg", label: "黑金橫式" },
+                    { href: "/brand/genshu-lockup-stacked-yang.svg", label: "宣紙置中" },
+                    { href: "/brand/genshu-lockup-stacked-gold.svg", label: "黑金置中" },
+                    { href: "/brand/genshu-mark-gold.svg", label: "黑金單標" },
+                  ].map((asset) => (
+                    <a
+                      key={asset.href}
+                      href={asset.href}
+                      download
+                      className="text-[11px] px-2.5 py-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] hover:border-[var(--accent-brand)]/50 text-[var(--text-secondary)] hover:text-[var(--text-main)] inline-flex items-center gap-1 transition-colors"
+                    >
+                      <Download className="w-3 h-3 tone-brand" />
+                      <span>{asset.label}</span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+<div id="faq" className="scroll-mt-24 pt-4 space-y-5">
               <div className="space-y-1.5">
                 <div className="text-[11px] font-mono tracking-[0.2em] uppercase tone-brand font-bold">
                   07 · 常見問答

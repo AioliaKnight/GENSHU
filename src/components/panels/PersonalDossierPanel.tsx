@@ -7,6 +7,7 @@ import { PaywallGate } from "@/components/common/PaywallGate";
 import { AppDialog } from "@/components/common/AppDialog";
 import { MonthlyDetailModalBody } from "@/components/common/MonthlyDetailModalBody";
 import { SongFolioHero } from "@/components/common/EditorialPrimitives";
+import { GENSHU_ENSO_PATH, GENSHU_TAIJI_PATH } from "@/components/common/BrandEmblem";
 import {
   Activity,
   AlertTriangle,
@@ -38,157 +39,291 @@ const TOPIC_ICONS: Record<PersonalTopicReading["key"], React.ComponentType<{ cla
   social: Users,
 };
 
-function generateAntiqueShareCardPng(data: UnifiedAnalysisResponse, userName: string) {
+type ShareCardEdition = "xuan" | "obsidian";
+
+function drawOriginalEnsoEmblem(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  boxSize: number,
+  edition: ShareCardEdition
+) {
+  const isObsidian = edition === "obsidian";
+  ctx.save();
+  ctx.beginPath();
+  ctx.roundRect(x, y, boxSize, boxSize, 18);
+  ctx.fillStyle = isObsidian ? "#1f1d1a" : "#3a6d66";
+  ctx.fill();
+  if (isObsidian) {
+    ctx.strokeStyle = "rgba(200, 176, 138, 0.42)";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+  }
+
+  const pad = boxSize * 0.1;
+  const scale = (boxSize - pad * 2) / 40;
+  ctx.translate(x + pad, y + pad);
+  ctx.scale(scale, scale);
+
+  const ensoColor = isObsidian ? "#c8b08a" : "#f8f5ee";
+  const cutoutColor = isObsidian ? "#1f1d1a" : "#3a6d66";
+  ctx.fillStyle = ensoColor;
+  ctx.fill(new Path2D(GENSHU_ENSO_PATH));
+  ctx.fill(new Path2D(GENSHU_TAIJI_PATH));
+
+  ctx.beginPath();
+  ctx.arc(21.55, 15.24, 2.22, 0, Math.PI * 2);
+  ctx.fillStyle = "#dc6046";
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.arc(18.45, 24.76, 1.7, 0, Math.PI * 2);
+  ctx.fillStyle = cutoutColor;
+  ctx.fill();
+  ctx.restore();
+}
+
+function generateAntiqueShareCardPng(
+  data: UnifiedAnalysisResponse,
+  userName: string,
+  edition: ShareCardEdition = "xuan"
+) {
   const canvas = document.createElement("canvas");
   canvas.width = 1080;
   canvas.height = 1350;
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
 
+  const isObsidian = edition === "obsidian";
   const syn = data.masterSynthesis;
   const prof = data.personalProfile;
 
-  // 1. Flat Warm Xuan Paper Background (GENSHU Song Ru-Celadon CIS v3.1)
-  ctx.fillStyle = "#e3dcd0";
+  const palette = isObsidian
+    ? {
+        outerBg: "#11100e",
+        cardBg: "#161513",
+        wellBg: "#1f1d1a",
+        borderOuter: "rgba(200, 176, 138, 0.42)",
+        borderInner: "rgba(200, 176, 138, 0.18)",
+        accentLine: "#c8b08a",
+        accentSubtle: "rgba(200, 176, 138, 0.16)",
+        titleInk: "#c8b08a",
+        bodyInk: "#f0ebe2",
+        mutedInk: "#a8987e",
+        brandTone: "#c8b08a",
+        dividerTone: "rgba(220, 96, 70, 0.78)",
+        barTrack: "#2a2621",
+        barHigh: "#c8b08a",
+        barMid: "#87bcb2",
+        barLow: "#dc6046",
+      }
+    : {
+        outerBg: "#e3dcd0",
+        cardBg: "#f7f2e8",
+        wellBg: "#ece5d8",
+        borderOuter: "rgba(60, 110, 103, 0.34)",
+        borderInner: "rgba(130, 96, 45, 0.22)",
+        accentLine: "#3c6e67",
+        accentSubtle: "rgba(31, 30, 28, 0.12)",
+        titleInk: "#211e1b",
+        bodyInk: "#211e1b",
+        mutedInk: "#595249",
+        brandTone: "#3c6e67",
+        dividerTone: "rgba(60, 110, 103, 0.58)",
+        barTrack: "#dfd8ca",
+        barHigh: "#2e5b55",
+        barMid: "#8b6f47",
+        barLow: "#9c3d32",
+      };
+
+  // 1. Canvas & Song-Edition Double-Rule Frame (CIS v7.0)
+  ctx.fillStyle = palette.outerBg;
   ctx.fillRect(0, 0, 1080, 1350);
 
-  // Song-Edition Woodblock Double-Rule Frame
-  ctx.fillStyle = "#f7f2e8";
+  ctx.fillStyle = palette.cardBg;
   ctx.fillRect(42, 42, 996, 1266);
-  ctx.strokeStyle = "rgba(31, 30, 28, 0.24)";
-  ctx.lineWidth = 2.5;
+  ctx.strokeStyle = palette.borderOuter;
+  ctx.lineWidth = 2.2;
   ctx.strokeRect(42, 42, 996, 1266);
-  ctx.strokeStyle = "rgba(31, 30, 28, 0.10)";
-  ctx.lineWidth = 1.5;
+  ctx.strokeStyle = palette.borderInner;
+  ctx.lineWidth = 1.2;
   ctx.strokeRect(54, 54, 972, 1242);
 
-  // Single-Tone Song Ru-Celadon Top Hairline
-  ctx.fillStyle = "#3c6e67";
-  ctx.fillRect(92, 74, 96, 3);
-  ctx.fillStyle = "rgba(31, 30, 28, 0.12)";
-  ctx.fillRect(188, 75, 800, 1.5);
+  // Subtle top signature hairline (Ru-Celadon or Champagne Gold + Celadon ribbon tick)
+  ctx.fillStyle = palette.accentLine;
+  ctx.fillRect(92, 74, 110, 3);
+  if (isObsidian) {
+    ctx.fillStyle = "#3c6e67";
+    ctx.fillRect(208, 74, 28, 3);
+  }
+  ctx.fillStyle = palette.accentSubtle;
+  ctx.fillRect(isObsidian ? 242 : 208, 75, isObsidian ? 746 : 780, 1.5);
 
-  // Song Ru-Ware Celadon Seal Tile top-left
-  ctx.fillStyle = "#3c6e67";
-  ctx.fillRect(92, 96, 86, 86);
-  ctx.strokeStyle = "rgba(251, 249, 244, 0.35)";
-  ctx.lineWidth = 1.5;
-  ctx.strokeRect(98, 102, 74, 74);
-  ctx.fillStyle = "#f7f2e8";
-  ctx.font = "bold 30px serif";
-  ctx.textAlign = "center";
-  ctx.fillText("玄樞", 135, 150);
+  // Authentic Original Vector Enso-Taiji Logo
+  drawOriginalEnsoEmblem(ctx, 92, 96, 86, edition);
 
-  // Brand Header
+  // Brand Header — Proposal 01 Horizontal Lockup (Cinzel GENSHU | Noto Serif TC 玄樞)
   ctx.textAlign = "left";
-  ctx.fillStyle = "#211e1b";
-  ctx.font = "bold 44px serif";
-  ctx.fillText("GENSHU · 玄樞命格印卡", 204, 140);
-  ctx.fillStyle = "#595249";
-  ctx.font = "24px sans-serif";
-  ctx.fillText(`命造：${userName} ｜ ${data.meta.targetYear} 流年卷 ｜ ${syn.overallGrade}`, 204, 178);
+  ctx.fillStyle = palette.titleInk;
+  ctx.font = "600 40px 'Cinzel', 'Cormorant Garamond', Georgia, serif";
+  ctx.fillText("G E N S H U", 204, 136);
+
+  // Vertical hairline divider
+  ctx.fillStyle = palette.dividerTone;
+  ctx.fillRect(490, 105, 2, 34);
+
+  ctx.fillStyle = palette.bodyInk;
+  ctx.font = "600 34px 'Noto Serif TC', Georgia, serif";
+  ctx.fillText(isObsidian ? "玄樞 · 典藏黑金卷" : "玄樞 · 命格印卡", 512, 135);
+
+  ctx.fillStyle = palette.mutedInk;
+  ctx.font = "500 22px 'Noto Sans TC', sans-serif";
+  ctx.fillText(`命造：${userName} ｜ ${data.meta.targetYear} 流年卷 ｜ ${syn.overallGrade}`, 204, 176);
 
   // Divider
-  ctx.strokeStyle = "rgba(31, 30, 28, 0.12)";
+  ctx.strokeStyle = palette.accentSubtle;
   ctx.lineWidth = 1.5;
   ctx.beginPath();
-  ctx.moveTo(92, 222);
-  ctx.lineTo(988, 222);
+  ctx.moveTo(92, 218);
+  ctx.lineTo(988, 218);
   ctx.stroke();
 
   // Overall Score Pill & Archetype Title
-  ctx.fillStyle = "#3c6e67";
-  ctx.font = "bold 28px sans-serif";
-  ctx.fillText(`全盤綜合氣場 ${syn.overallScore} / 100 · ${syn.currentPhaseTag}`, 92, 278);
+  ctx.fillStyle = palette.brandTone;
+  ctx.font = "bold 27px 'Noto Sans TC', sans-serif";
+  ctx.fillText(`全盤綜合氣場 ${syn.overallScore} / 100 · ${syn.currentPhaseTag}`, 92, 274);
 
-  ctx.fillStyle = "#211e1b";
-  ctx.font = "bold 54px serif";
-  ctx.fillText(syn.archetypeTitle, 92, 355);
+  ctx.fillStyle = palette.bodyInk;
+  ctx.font = "bold 52px 'Noto Serif TC', Georgia, serif";
+  ctx.fillText(syn.archetypeTitle, 92, 350);
 
   // Classical Poetic Couplet Box
-  ctx.fillStyle = "#e8e0d2";
-  ctx.fillRect(92, 392, 896, 134);
-  ctx.fillStyle = "#3c6e67";
-  ctx.fillRect(92, 392, 6, 134);
-  ctx.fillStyle = "#8b6f47";
-  ctx.font = "bold 22px sans-serif";
-  ctx.fillText("典籍判詞 · 命格詩批", 126, 434);
-  ctx.fillStyle = "#211e1b";
-  ctx.font = "bold 35px serif";
-  ctx.fillText(`${syn.poeticCouplet[0]}，${syn.poeticCouplet[1]}。`, 126, 492);
+  ctx.fillStyle = palette.wellBg;
+  ctx.fillRect(92, 388, 896, 134);
+  ctx.fillStyle = palette.accentLine;
+  ctx.fillRect(92, 388, 6, 134);
+  ctx.fillStyle = isObsidian ? "#c8b08a" : "#82602d";
+  ctx.font = "bold 21px 'Noto Sans TC', sans-serif";
+  ctx.fillText("典籍判詞 · 命格詩批", 126, 430);
+  ctx.fillStyle = palette.bodyInk;
+  ctx.font = "bold 34px 'Noto Serif TC', Georgia, serif";
+  ctx.fillText(`${syn.poeticCouplet[0]}，${syn.poeticCouplet[1]}。`, 126, 488);
 
   // 4-System Identity Cards (2x2)
   const badges = [
-    { k: "子平八字", v: `${data.bazi.pillars[2].ganZhi}日柱 · ${data.bazi.dayMaster.patternName}`, sub: `${data.bazi.dayMaster.strengthLabel} · 喜用${data.bazi.dayMaster.xiYong.join("、")}`, col: "#8b6f47" },
-    { k: "紫微斗數", v: data.ziwei.patternBadges[0], sub: `${data.ziwei.fiveElementsClass} · 流年壓力 ${data.ziwei.targetYearInfo.pressureScore}/100`, col: "#9c3d32" },
-    { k: "西洋星盤", v: `☉${data.natalChart.sunSign} · ☽${data.natalChart.moonSign}`, sub: `上升${data.natalChart.ascendantSign} · 天頂${data.natalChart.midheavenSign}`, col: "#465d6e" },
-    { k: "人類圖設計", v: `${data.humanDesign.type} ${data.humanDesign.profile}`, sub: `${data.humanDesign.authority.split("（")[0]} · ${data.humanDesign.channels.length}條通道`, col: "#2e5b55" },
+    {
+      k: "子平八字",
+      v: `${data.bazi.pillars[2].ganZhi}日柱 · ${data.bazi.dayMaster.patternName}`,
+      sub: `${data.bazi.dayMaster.strengthLabel} · 喜用${data.bazi.dayMaster.xiYong.join("、")}`,
+      col: isObsidian ? "#c8b08a" : "#8b6f47",
+    },
+    {
+      k: "紫微斗數",
+      v: data.ziwei.patternBadges[0],
+      sub: `${data.ziwei.fiveElementsClass} · 流年壓力 ${data.ziwei.targetYearInfo.pressureScore}/100`,
+      col: isObsidian ? "#e8847a" : "#9c3d32",
+    },
+    {
+      k: "西洋星盤",
+      v: `☉${data.natalChart.sunSign} · ☽${data.natalChart.moonSign}`,
+      sub: `上升${data.natalChart.ascendantSign} · 天頂${data.natalChart.midheavenSign}`,
+      col: isObsidian ? "#8bb4db" : "#465d6e",
+    },
+    {
+      k: "人類圖設計",
+      v: `${data.humanDesign.type} ${data.humanDesign.profile}`,
+      sub: `${data.humanDesign.authority.split("（")[0]} · ${data.humanDesign.channels.length}條通道`,
+      col: isObsidian ? "#87bcb2" : "#2e5b55",
+    },
   ];
 
   badges.forEach((b, idx) => {
     const col = idx % 2;
     const row = Math.floor(idx / 2);
     const x = 92 + col * 462;
-    const y = 562 + row * 158;
-    ctx.fillStyle = "#e8e0d2";
+    const y = 556 + row * 158;
+    ctx.fillStyle = palette.wellBg;
     ctx.fillRect(x, y, 434, 136);
-    ctx.strokeStyle = "rgba(31, 30, 28, 0.12)";
-    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = palette.borderInner;
+    ctx.lineWidth = 1.4;
     ctx.strokeRect(x, y, 434, 136);
 
-    ctx.fillStyle = "#595249";
-    ctx.font = "bold 20px sans-serif";
+    ctx.fillStyle = palette.mutedInk;
+    ctx.font = "bold 20px 'Noto Sans TC', sans-serif";
     ctx.fillText(b.k, x + 24, y + 38);
     ctx.fillStyle = b.col;
-    ctx.font = "bold 30px serif";
+    ctx.font = "bold 30px 'Noto Serif TC', Georgia, serif";
     ctx.fillText(b.v.slice(0, 14), x + 24, y + 82);
-    ctx.fillStyle = "#595249";
-    ctx.font = "20px sans-serif";
+    ctx.fillStyle = palette.mutedInk;
+    ctx.font = "20px 'Noto Sans TC', sans-serif";
     ctx.fillText(b.sub.slice(0, 22), x + 24, y + 116);
   });
 
   // 6-Dimension Bar Summary
-  ctx.fillStyle = "#211e1b";
-  ctx.font = "bold 28px serif";
-  ctx.fillText("六維盤勢能量指數", 92, 922);
+  ctx.fillStyle = palette.bodyInk;
+  ctx.font = "bold 27px 'Noto Serif TC', Georgia, serif";
+  ctx.fillText("六維盤勢能量指數", 92, 916);
 
   syn.radarAxes.forEach((ax, i) => {
     const col = i % 2;
     const row = Math.floor(i / 2);
     const x = 92 + col * 462;
-    const y = 955 + row * 68;
-    ctx.fillStyle = "#211e1b";
-    ctx.font = "bold 22px sans-serif";
+    const y = 948 + row * 66;
+    ctx.fillStyle = palette.bodyInk;
+    ctx.font = "bold 21px 'Noto Sans TC', sans-serif";
     ctx.fillText(`${ax.label}`, x, y + 22);
-    ctx.fillStyle = "#3c6e67";
+    ctx.fillStyle = palette.brandTone;
     ctx.textAlign = "right";
     ctx.fillText(`${ax.score} 分`, x + 434, y + 22);
     ctx.textAlign = "left";
 
-    ctx.fillStyle = "#dfd8ca";
-    ctx.fillRect(x, y + 34, 434, 12);
-    ctx.fillStyle = ax.score >= 80 ? "#2e5b55" : ax.score >= 65 ? "#8b6f47" : "#9c3d32";
-    ctx.fillRect(x, y + 34, (434 * ax.score) / 100, 12);
+    ctx.fillStyle = palette.barTrack;
+    ctx.fillRect(x, y + 34, 434, 11);
+    ctx.fillStyle =
+      ax.score >= 80 ? palette.barHigh : ax.score >= 65 ? palette.barMid : palette.barLow;
+    ctx.fillRect(x, y + 34, (434 * ax.score) / 100, 11);
   });
 
   // Best Months & Lucky Guide Footer
-  ctx.fillStyle = "#e8e0d2";
-  ctx.fillRect(92, 1168, 896, 86);
-  ctx.fillStyle = "#3c6e67";
-  ctx.font = "bold 22px sans-serif";
-  ctx.fillText(`★ ${prof.bestMonthsSummary}`, 118, 1204);
-  ctx.fillStyle = "#8b6f47";
-  ctx.font = "20px sans-serif";
-  ctx.fillText(`開運喜用：${syn.luckyElementsGuide.xiYong.join("、")} ｜ 奇門利方：${data.qimen.auspiciousDirection}`, 118, 1238);
+  ctx.fillStyle = palette.wellBg;
+  ctx.fillRect(92, 1158, 792, 86);
+  ctx.fillStyle = palette.brandTone;
+  ctx.font = "bold 21px 'Noto Sans TC', sans-serif";
+  ctx.fillText(`★ ${prof.bestMonthsSummary}`, 116, 1194);
+  ctx.fillStyle = isObsidian ? "#c8b08a" : "#82602d";
+  ctx.font = "19px 'Noto Sans TC', sans-serif";
+  ctx.fillText(
+    `開運喜用：${syn.luckyElementsGuide.xiYong.join("、")} ｜ 奇門利方：${data.qimen.auspiciousDirection}`,
+    116,
+    1228
+  );
 
-  // Watermark
-  ctx.fillStyle = "#595249";
-  ctx.font = "19px sans-serif";
+  // Lower-right Cinnabar Hanko Chop Seal (玄樞之印)
+  ctx.save();
+  ctx.strokeStyle = isObsidian ? "#dc6046" : "#b04038";
+  ctx.lineWidth = 2.4;
+  ctx.strokeRect(904, 1162, 78, 78);
+  ctx.fillStyle = isObsidian ? "#dc6046" : "#b04038";
+  ctx.font = "bold 24px 'Noto Serif TC', serif";
   ctx.textAlign = "center";
-  ctx.fillText("GENSHU · 玄樞 ｜ 你的天賦出廠手冊（僅供自我探索參考）", 540, 1292);
+  ctx.fillText("玄樞", 943, 1196);
+  ctx.fillText("之印", 943, 1228);
+  ctx.restore();
+
+  // Watermark Colophon
+  ctx.fillStyle = palette.mutedInk;
+  ctx.font = "18px 'Cinzel', 'Noto Sans TC', sans-serif";
+  ctx.textAlign = "center";
+  ctx.fillText(
+    isObsidian
+      ? "GENSHU | 玄樞 · SPECIAL OBSIDIAN EDITION · GENSHU.APP"
+      : "GENSHU | 玄樞 · 天文實算 × 東西十脈自我覺察書房 · GENSHU.APP",
+    540,
+    1286
+  );
 
   const link = document.createElement("a");
-  link.download = `genshu-card-${userName}-${data.meta.targetYear}.png`;
+  link.download = `genshu-${edition}-${userName}-${data.meta.targetYear}.png`;
   link.href = canvas.toDataURL("image/png");
   link.click();
 }
@@ -255,12 +390,20 @@ export function PersonalDossierPanel({
         actions={
           <div className="flex flex-wrap items-center gap-2">
             <button
-            type="button"
-            onClick={() => generateAntiqueShareCardPng(data, userName)}
-            className="text-xs px-3.5 py-1.5 rounded-md btn-secondary font-semibold inline-flex items-center gap-1.5 cursor-pointer"
-          >
-            <Download className="w-3.5 h-3.5 tone-brand" />
-            下載古風命格印卡 (PNG)
+              type="button"
+              onClick={() => generateAntiqueShareCardPng(data, userName, "xuan")}
+              className="text-xs px-3.5 py-1.5 rounded-md btn-secondary font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+            >
+              <Download className="w-3.5 h-3.5 tone-brand" />
+              宣紙命格印卡 (PNG)
+            </button>
+            <button
+              type="button"
+              onClick={() => generateAntiqueShareCardPng(data, userName, "obsidian")}
+              className="text-xs px-3.5 py-1.5 rounded-md btn-obsidian-gold font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+            >
+              <Download className="w-3.5 h-3.5 text-[#c8b08a]" />
+              黑金特仕印卡 (PNG)
             </button>
           </div>
         }

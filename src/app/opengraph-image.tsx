@@ -75,12 +75,12 @@ export default function OpenGraphImage() {
               </svg>
             </div>
             <div style={{ display: "flex", flexDirection: "column" }}>
-              <div style={{ display: "flex", alignItems: "baseline", gap: "12px" }}>
-                <span style={{ fontSize: "34px", fontWeight: 900, letterSpacing: "6px", color: GENSHU_PALETTE.yang.ink }}>
+              <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
+                <span style={{ fontSize: "34px", fontWeight: 700, letterSpacing: "7px", color: GENSHU_PALETTE.yang.ink }}>
                   GENSHU
                 </span>
-                <span style={{ fontSize: "28px", fontWeight: 600, color: GENSHU_PALETTE.yang.gold }}>·</span>
-                <span style={{ fontSize: "30px", fontWeight: 700, letterSpacing: "5px", color: GENSHU_PALETTE.yang.secondaryInk }}>
+                <div style={{ width: "1.5px", height: "28px", background: GENSHU_PALETTE.yang.brand, opacity: 0.65, display: "flex" }} />
+                <span style={{ fontSize: "29px", fontWeight: 600, letterSpacing: "5px", color: GENSHU_PALETTE.yang.secondaryInk }}>
                   玄樞
                 </span>
               </div>
