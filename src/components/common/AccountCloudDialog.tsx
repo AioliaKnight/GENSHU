@@ -20,6 +20,7 @@ import {
   Upload,
 } from "lucide-react";
 import { AppDialog } from "@/components/common/AppDialog";
+import { BrandEmblem } from "@/components/common/BrandEmblem";
 import { notifyAuthSessionChanged } from "@/lib/useAuthSession";
 import {
   exportDivinationJournalMarkdown,
@@ -290,7 +291,7 @@ export function AccountCloudDialog({
       }}
       title="Google 帳號與資料備份還原中心"
       description="選用連結個人 Google 帳號同步備份至專屬雲端空間，或隨時使用離線檔案匯出還原"
-      icon={<Cloud className="w-4 h-4" />}
+      icon={<BrandEmblem size={22} variant="celadon-ground" />}
       maxWidthClass="sm:max-w-2xl"
       contentClassName="max-h-[90dvh]"
     >
@@ -545,9 +546,11 @@ export function AccountCloudDialog({
                   <button
                     type="button"
                     onClick={handleGoogleSignIn}
-                    className="shrink-0 min-h-[44px] px-4 py-2.5 rounded-xl surface-card border border-[var(--border-strong)] hover:border-[var(--accent-brand)] text-xs font-bold text-[var(--text-main)] inline-flex items-center justify-center gap-2 cursor-pointer btn-tactile"
+                    className="shrink-0 min-h-[46px] px-4 py-2.5 rounded-xl btn-imperial text-xs font-bold inline-flex items-center justify-center gap-2.5 cursor-pointer transition-colors duration-200 btn-tactile"
                   >
-                    <GoogleMarkIcon className="w-4 h-4 shrink-0" />
+                    <span className="w-6 h-6 rounded-full bg-white flex items-center justify-center shrink-0">
+                      <GoogleMarkIcon className="w-3.5 h-3.5" />
+                    </span>
                     <span>使用 Google 帳號登入</span>
                   </button>
                 </div>

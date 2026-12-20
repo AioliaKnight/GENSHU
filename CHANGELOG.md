@@ -1,5 +1,11 @@
 # Changelog
 
+## [v12.158] - 2026-12-20
+- **帳號登入 UI/UX 與 CIS v7.2 三基底視覺全面重構**：
+  - **宋版雙欄畫廊扉頁（`LoginScreenClient.tsx`）**：全面換用統一 `SiteMasthead` 頁首，並改為桌機雙欄 × 手機直式響應式扉頁；左側品牌識別面依陰陽主題嚴格對齊 CIS v7.2 **青瓷底（`#3A6D66` × 宣白 `#F8F5EE` × 茶金細線 `#D8C29D`）** 與 **黑底鎏金（`#161513` × 香檳金 `#C8B08A`）**，內嵌官方 `BrandLockup`（提案 01 垂直細線 `GENSHU | 玄樞`）、雙軌渾天儀圓相徽章與三大隱私信任條目。
+  - **主次層級與去噪收斂**：重新校正登入頁視覺焦點——將「使用 Google 帳號登入」升級為旗艦青瓷／鎏金主按鈕（搭配純白圓底 Google G 徽標兼顧品牌識別與高對比），「先不登入・直接進入」退為從容次級按鈕，並將「離線本機備份檔」改為預設收合的漸進式展開抽屜，保持首屏留白純淨。
+  - **全站帳號入口視覺一致化**：`AccountCloudDialog.tsx` 標題圖示換用官方青瓷底 `BrandEmblem` 並同步升級 Google 登入主按鈕樣式；`AccountStatusPill.tsx` 強化天青微光懸停回饋。
+
 ## [v12.157] - 2026-12-20
 - **品牌識別回歸純淨三基底：移除七大宋窯「一頁一釉」跨頁變色系統（保留至未來拆分獨立 APP 再啟用）**：
   - **刪除 5 件分釉 SVG 與路由變色邏輯**：移除 `public/brand/genshu-mark-{cinnabar,plum,starlight,terracotta,bronze}.svg`、`src/lib/palette.ts` 之 `resolvePageLogoColorway()` 與 5 組分頁釉色定義，以及 `src/app/globals.css` 對應的 5 組 `[data-logo-colorway]` CSS 區塊，僅保留官方 **青瓷底（原色）× 白底 × 黑底** 三大基底。

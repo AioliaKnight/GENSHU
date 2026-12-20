@@ -89,7 +89,7 @@ export function AccountStatusPill({
   return (
     <Link
       href={loginHref}
-      className={`${radiusClass} inline-flex items-center gap-1.5 px-3 py-1.5 surface-card border border-[var(--border-strong)] hover:border-[var(--accent-brand)] text-xs font-semibold text-[var(--text-main)] transition-colors btn-tactile`}
+      className={`${radiusClass} inline-flex items-center gap-1.5 px-3 py-1.5 surface-card border border-[var(--border-strong)] hover:border-[var(--accent-brand)] hover:bg-[var(--accent-brand-bg)] text-xs font-semibold text-[var(--text-main)] transition-colors duration-200 btn-tactile`}
     >
       <LogIn className="w-3.5 h-3.5 tone-brand shrink-0" />
       <span>登入</span>

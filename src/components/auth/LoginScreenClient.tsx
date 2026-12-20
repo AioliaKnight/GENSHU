@@ -8,16 +8,25 @@ import { toast } from "sonner";
 import {
   ArrowRight,
   CheckCircle2,
+  ChevronDown,
+  Cloud,
   CloudDownload,
   CloudUpload,
   Download,
   HardDrive,
   Home,
+  Lock,
   LogOut,
+  ShieldCheck,
   Upload,
 } from "lucide-react";
-import { BrandEmblem, CelestialArchivalBackdrop } from "@/components/common/BrandEmblem";
+import {
+  BrandEmblem,
+  BrandLockup,
+  CelestialArchivalBackdrop,
+} from "@/components/common/BrandEmblem";
 import { TaijiThemeToggle } from "@/components/common/TaijiThemeToggle";
+import { SiteMasthead } from "@/components/layout/SiteMasthead";
 import {
   STORAGE_KEYS,
   exportMingliVault,
@@ -56,86 +65,80 @@ function GoogleMarkSvg({ className = "w-4 h-4" }: { className?: string }) {
 }
 
 /**
- * Minimal Song-Edition Animated Celestial Armillary Medallion
- * Dual counter-rotating orbital hairlines framing the official Enso-Taiji BrandEmblem.
+ * CIS v7.2 Song-Edition Celestial Armillary Medallion
+ * Harmonized for Flagship Celadon (#3A6D66) in Yang mode and Obsidian Gold (#161513) in Yin mode.
  */
 function CelestialLoginMedallion({ isYin }: { isYin: boolean }) {
   const prefersReduced = useReducedMotion();
+  const outerStroke = isYin ? "rgba(200, 176, 138, 0.36)" : "rgba(216, 194, 157, 0.42)";
+  const tickStroke = isYin ? "#c8b08a" : "#d8c29d";
+  const innerStroke = isYin ? "rgba(240, 235, 226, 0.32)" : "rgba(248, 245, 238, 0.44)";
 
   return (
-    <div className="relative w-44 h-44 sm:w-52 sm:h-52 mx-auto flex items-center justify-center select-none">
-      {/* Outer Soft Breathing Aura */}
-      <m.div
-        aria-hidden="true"
-        className="absolute inset-4 rounded-full pointer-events-none"
-        style={{
-          background:
-            "radial-gradient(circle, color-mix(in srgb, var(--accent-brand) 14%, transparent) 0%, transparent 72%)",
-        }}
-        animate={prefersReduced ? undefined : { scale: [0.96, 1.06, 0.96], opacity: [0.65, 1, 0.65] }}
-        transition={{ duration: 6.5, repeat: Infinity, ease: "easeInOut" }}
-      />
-
+    <div className="relative w-32 h-32 lg:w-44 lg:h-44 mx-auto flex items-center justify-center select-none">
       {/* Outer Slow-Orbit Armillary Ring */}
       <m.svg
         aria-hidden="true"
         viewBox="0 0 220 220"
         className="absolute inset-0 w-full h-full pointer-events-none"
         animate={prefersReduced ? undefined : { rotate: 360 }}
-        transition={{ duration: 54, repeat: Infinity, ease: "linear" }}
+        transition={{ duration: 60, repeat: Infinity, ease: "linear" }}
       >
         <circle
           cx="110"
           cy="110"
           r="102"
           fill="none"
-          stroke="var(--border-strong)"
+          stroke={outerStroke}
           strokeWidth="0.9"
-          strokeDasharray="3 5"
+          strokeDasharray="3 6"
         />
-        {/* Four Cardinal Ticks */}
-        <line x1="110" y1="3" x2="110" y2="13" stroke="var(--accent-gold)" strokeWidth="1.2" />
-        <line x1="110" y1="207" x2="110" y2="217" stroke="var(--accent-gold)" strokeWidth="1.2" />
-        <line x1="3" y1="110" x2="13" y2="110" stroke="var(--accent-gold)" strokeWidth="1.2" />
-        <line x1="207" y1="110" x2="217" y2="110" stroke="var(--accent-gold)" strokeWidth="1.2" />
-        {/* Tea-Gold Solar Orbital Node */}
-        <circle cx="110" cy="8" r="3.4" fill="var(--accent-gold)" />
+        <line x1="110" y1="3" x2="110" y2="12" stroke={tickStroke} strokeWidth="1.2" />
+        <line x1="110" y1="208" x2="110" y2="217" stroke={tickStroke} strokeWidth="1.2" />
+        <line x1="3" y1="110" x2="12" y2="110" stroke={tickStroke} strokeWidth="1.2" />
+        <line x1="208" y1="110" x2="217" y2="110" stroke={tickStroke} strokeWidth="1.2" />
+        <circle cx="110" cy="8" r="3" fill={tickStroke} />
       </m.svg>
 
-      {/* Inner Counter-Rotating Ru-Celadon Orbit */}
+      {/* Inner Counter-Rotating Celestial Track */}
       <m.svg
         aria-hidden="true"
         viewBox="0 0 220 220"
         className="absolute inset-0 w-full h-full pointer-events-none"
         animate={prefersReduced ? undefined : { rotate: -360 }}
-        transition={{ duration: 34, repeat: Infinity, ease: "linear" }}
+        transition={{ duration: 38, repeat: Infinity, ease: "linear" }}
       >
         <circle
           cx="110"
           cy="110"
           r="76"
           fill="none"
-          stroke="var(--accent-brand)"
-          strokeOpacity="0.42"
-          strokeWidth="1"
-          strokeDasharray="24 10 6 10"
+          stroke={innerStroke}
+          strokeWidth="0.95"
+          strokeDasharray="22 10 5 10"
         />
-        {/* Cinnabar Nodal Dot */}
-        <circle cx="186" cy="110" r="2.8" fill="var(--accent-cinnabar)" />
+        <circle cx="186" cy="110" r="2.8" fill="#dc6046" />
       </m.svg>
 
-      {/* Center Medallion & Official Enso-Taiji Emblem */}
-      <m.div
-        className="relative z-10 w-24 h-24 sm:w-28 sm:h-28 rounded-full surface-card border border-[var(--border-strong)] flex items-center justify-center"
-        animate={prefersReduced ? undefined : { y: [0, -3.5, 0] }}
-        transition={{ duration: 5.2, repeat: Infinity, ease: "easeInOut" }}
+      {/* Center Archival Medallion */}
+      <div
+        className={`relative z-10 w-20 h-20 lg:w-24 lg:h-24 rounded-full flex items-center justify-center border ${
+          isYin
+            ? "bg-[#1b1916] border-[#c8b08a]/40"
+            : "bg-[#325f59] border-[#d8c29d]/45"
+        }`}
       >
         <div
           aria-hidden="true"
-          className="absolute inset-1.5 rounded-full border border-[var(--border-subtle)] pointer-events-none"
+          className={`absolute inset-1.5 rounded-full border pointer-events-none ${
+            isYin ? "border-[#c8b08a]/20" : "border-[#f8f5ee]/20"
+          }`}
         />
-        <BrandEmblem size={56} kiln="flagship" />
-      </m.div>
+        <BrandEmblem
+          size={48}
+          variant={isYin ? "obsidian" : "celadon-ground"}
+        />
+      </div>
     </div>
   );
 }
@@ -167,6 +170,7 @@ export function LoginScreenClient() {
   const [busy, setBusy] = useState<null | "backup" | "restore" | "logout">(null);
   const [localProfileCount, setLocalProfileCount] = useState<number>(0);
   const [avatarBroken, setAvatarBroken] = useState(false);
+  const [showLocalVault, setShowLocalVault] = useState(false);
   const importInputRef = useRef<HTMLInputElement | null>(null);
 
   const loadSessionAndCloud = useCallback(async () => {
@@ -220,10 +224,10 @@ export function LoginScreenClient() {
       }
       const authStatus = sp.get("auth");
       if (authStatus) {
-        if (authStatus === "connected") setNoticeText("已登入 Google 帳號");
-        else if (authStatus === "cancelled") setNoticeText("已取消登入");
-        else if (authStatus === "unconfigured") setNoticeText("本機離線模式");
-        else setNoticeText("驗證未完成，請重試");
+        if (authStatus === "connected") setNoticeText("已連結 Google 帳號");
+        else if (authStatus === "cancelled") setNoticeText("已取消登入流程");
+        else if (authStatus === "unconfigured") setNoticeText("目前為本機離線模式");
+        else setNoticeText("登入驗證未完成，請再試一次");
 
         sp.delete("auth");
         const cleanQuery = sp.toString();
@@ -274,9 +278,9 @@ export function LoginScreenClient() {
         return;
       }
       setCloudMeta(data.metadata || null);
-      toast.success("已備份至雲端");
+      toast.success("已備份至個人 Google 雲端空間");
     } catch {
-      toast.error("連線異常");
+      toast.error("連線異常，請稍後再試");
     } finally {
       setBusy(null);
     }
@@ -288,19 +292,19 @@ export function LoginScreenClient() {
       const res = await fetch("/api/cloud/backup", { cache: "no-store" });
       const data = await res.json();
       if (!res.ok || !data.hasBackup || !data.snapshot) {
-        toast.info("尚無雲端備份");
+        toast.info("雲端空間尚未建立備份");
         return;
       }
       const imported = importMingliVault(JSON.stringify(data.snapshot), "merge");
       if (imported.ok) {
         const refreshed = readStorage<unknown[]>(STORAGE_KEYS.SAVED_PROFILES, []);
         setLocalProfileCount(Array.isArray(refreshed) ? refreshed.length : 0);
-        toast.success("已從雲端還原");
+        toast.success("已從雲端合併還原");
       } else {
         toast.error(imported.message);
       }
     } catch {
-      toast.error("連線異常");
+      toast.error("連線異常，請稍後再試");
     } finally {
       setBusy(null);
     }
@@ -313,9 +317,9 @@ export function LoginScreenClient() {
       setUser(null);
       setCloudMeta(null);
       notifyAuthSessionChanged(null);
-      toast.success("已登出");
+      toast.success("已安全登出（本機檔案皆完整保留）");
     } catch {
-      toast.error("登出失敗");
+      toast.error("登出失敗，請稍後再試");
     } finally {
       setBusy(null);
     }
@@ -361,262 +365,400 @@ export function LoginScreenClient() {
     <div className={isYin ? "theme-ink min-h-[100dvh]" : "min-h-[100dvh]"}>
       <div className="min-h-[100dvh] flex flex-col justify-between bg-[var(--bg-page)] text-[var(--text-main)] relative overflow-hidden">
         {/* Serene Ambient Ink Backdrop */}
-        <CelestialArchivalBackdrop motif="sumi" className="opacity-28" />
+        <CelestialArchivalBackdrop motif="sumi" className="opacity-22" />
 
-        {/* Top Brand Hairline + Whisper-Quiet Masthead */}
-        <div className="header-brand-hairline w-full relative z-20" aria-hidden="true" />
-        <header className="relative z-20 pt-[env(safe-area-inset-top)]">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-3">
-            <Link
-              href={homeHref}
-              className="min-h-[36px] px-3 py-1.5 rounded-xl surface-card border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-main)] inline-flex items-center gap-1.5 transition-colors btn-tactile"
-            >
-              <Home className="w-3.5 h-3.5 tone-gold" />
-              <span>{isAppContext ? "APP 首頁" : "產品介紹"}</span>
+        {/* Unified Song-Edition Masthead */}
+        <SiteMasthead
+          maxWidthClass="max-w-5xl"
+          zIndexClass="z-30"
+          left={
+            <Link href={homeHref} className="flex items-center min-w-0 group">
+              <BrandLockup size="sm" variant="seal" interactive />
             </Link>
+          }
+          right={
+            <div className="flex items-center gap-2">
+              <Link
+                href={homeHref}
+                className="min-h-[36px] px-3 py-1.5 rounded-xl surface-card border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-main)] inline-flex items-center gap-1.5 transition-colors duration-200 btn-tactile"
+              >
+                <Home className="w-3.5 h-3.5 tone-brand" />
+                <span>{isAppContext ? "APP 首頁" : "返回首頁"}</span>
+              </Link>
+              <TaijiThemeToggle isYin={isYin} onToggle={handleToggleTheme} />
+            </div>
+          }
+        />
 
-            <TaijiThemeToggle isYin={isYin} onToggle={handleToggleTheme} />
-          </div>
-        </header>
-
-        {/* Centered Visual Stage */}
+        {/* Centered Song-Edition Split Folio Stage */}
         <main
           id="main-content"
-          className="relative z-10 flex-1 flex flex-col items-center justify-center px-6 py-8"
+          className="relative z-10 flex-1 flex items-center justify-center px-4 sm:px-6 py-8 sm:py-12"
         >
           <m.div
-            initial={prefersReduced ? false : { opacity: 0, y: 14 }}
+            initial={prefersReduced ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, ease: SONG_EASE }}
-            className="w-full max-w-[340px] flex flex-col items-center text-center space-y-7"
+            transition={{ duration: 0.3, ease: SONG_EASE }}
+            className={`w-full max-w-[440px] lg:max-w-[880px] rounded-[24px] overflow-hidden border grid grid-cols-1 lg:grid-cols-12 ${
+              isYin
+                ? "border-[#c8b08a]/28 bg-[#161513]"
+                : "border-[var(--border-strong)]/80 bg-[var(--bg-card)]"
+            }`}
           >
-            {/* Animated Orbital Celestial Medallion */}
-            <CelestialLoginMedallion isYin={isYin} />
-
-            {/* CIS v7.0 Proposal 02 Stacked Monograph Wordmark */}
-            <div className="w-full max-w-[240px] space-y-2">
-              <h1
-                className={`font-display-latin text-2xl sm:text-[27px] font-semibold tracking-[0.26em] leading-none ${
-                  isYin ? "text-[#c8b08a]" : "text-[var(--text-main)]"
+            {/* Left Showcase Panel — Official CIS v7.2 Celadon Ground (Yang) / Obsidian Gold (Yin) */}
+            <section
+              aria-label="GENSHU 玄樞品牌識別"
+              className={`lg:col-span-5 relative p-6 sm:p-8 lg:p-9 flex flex-col justify-between gap-6 ${
+                isYin
+                  ? "bg-[#161513] text-[#f0ebe2] border-b lg:border-b-0 lg:border-r border-[#c8b08a]/20"
+                  : "bg-[#3a6d66] text-[#f8f5ee]"
+              }`}
+            >
+              {/* Subtle Archival Inner Hairline Frame */}
+              <div
+                aria-hidden="true"
+                className={`pointer-events-none absolute inset-3 rounded-[16px] border ${
+                  isYin ? "border-[#c8b08a]/18" : "border-[#d8c29d]/28"
                 }`}
-              >
-                GENSHU
-              </h1>
-              <div className="cis-divider-gold" aria-hidden="true">
+              />
+
+              <div className="relative z-10 flex items-center justify-between gap-2">
                 <span
-                  className={`w-1.5 h-1.5 rotate-45 shrink-0 ${
-                    isYin ? "bg-[#c8b08a]" : "bg-[var(--accent-gold)]/75"
+                  className={`text-[10.5px] font-mono uppercase tracking-[0.2em] font-semibold ${
+                    isYin ? "text-[#c8b08a]" : "text-[#d8c29d]"
                   }`}
+                >
+                  GENSHU ARCHIVE
+                </span>
+                <span
+                  className={`w-1.5 h-1.5 rounded-full bg-[#dc6046]`}
+                  aria-hidden="true"
                 />
               </div>
-              <div className="font-serif-editorial text-lg font-semibold tracking-[0.26em] text-[var(--text-main)] leading-none">
-                玄樞
-              </div>
-              <p className="text-[11.5px] tracking-[0.16em] text-[var(--text-muted)] pt-0.5">
-                天文實算 × 東西十脈自我覺察書房
-              </p>
-            </div>
 
-            {/* Compact Status Pill (only when triggered by OAuth callback) */}
-            {noticeText && (
-              <div
-                role="status"
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full pill-jade text-[11px] font-medium"
+              <div className="relative z-10 flex flex-col items-center text-center space-y-4 py-1 lg:py-2">
+                <CelestialLoginMedallion isYin={isYin} />
+                <BrandLockup
+                  size="md"
+                  variant={isYin ? "obsidian" : "celadon-ground"}
+                />
+                <p
+                  className={`text-xs leading-relaxed max-w-[260px] ${
+                    isYin ? "text-[#c4bbb0]" : "text-[#f8f5ee]/82"
+                  }`}
+                >
+                  天文曆法實算，東西十脈映照。把命盤檔案與日常覺察，安靜收進自己的書房。
+                </p>
+              </div>
+
+              {/* Three Calm Trust Pillars (Desktop) */}
+              <ul
+                className={`relative z-10 hidden lg:flex flex-col gap-2.5 pt-4 border-t text-[11.5px] ${
+                  isYin
+                    ? "border-[#c8b08a]/18 text-[#d6cec3]"
+                    : "border-[#f8f5ee]/16 text-[#f8f5ee]/88"
+                }`}
               >
-                <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
-                <span>{noticeText}</span>
-              </div>
-            )}
+                <li className="flex items-start gap-2.5">
+                  <ShieldCheck
+                    className={`w-3.5 h-3.5 mt-0.5 shrink-0 ${
+                      isYin ? "text-[#c8b08a]" : "text-[#d8c29d]"
+                    }`}
+                  />
+                  <span>最小權限授權，備份僅存個人 Google Drive 隱藏空間</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <Cloud
+                    className={`w-3.5 h-3.5 mt-0.5 shrink-0 ${
+                      isYin ? "text-[#c8b08a]" : "text-[#d8c29d]"
+                    }`}
+                  />
+                  <span>跨手機與電腦同步命造清單、占卜日誌與活盤紀錄</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <Lock
+                    className={`w-3.5 h-3.5 mt-0.5 shrink-0 ${
+                      isYin ? "text-[#c8b08a]" : "text-[#d8c29d]"
+                    }`}
+                  />
+                  <span>免註冊亦可離線排盤，資料主導權始終歸你</span>
+                </li>
+              </ul>
+            </section>
 
-            {/* Clean Action Stack */}
-            <div className="w-full space-y-3 pt-1">
-              {!sessionLoaded ? (
-                <div className="h-12 flex items-center justify-center">
-                  <div className="w-5 h-5 rounded-full border-2 border-[var(--accent-brand)] border-t-transparent animate-spin" />
-                </div>
-              ) : user ? (
-                <>
-                  {/* Compact Signed-In Identity Pill */}
-                  <div className="rounded-2xl surface-card border border-[var(--border-subtle)] px-3.5 py-2.5 flex items-center justify-between gap-2.5 text-left">
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      {user.picture && !avatarBroken ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img
-                          src={user.picture}
-                          alt={user.name}
-                          referrerPolicy="no-referrer"
-                          onError={() => setAvatarBroken(true)}
-                          className="w-9 h-9 rounded-full border border-[var(--border-strong)] object-cover shrink-0" loading="lazy" decoding="async" />
-                      ) : (
-                        <div className="w-9 h-9 rounded-full bg-[var(--accent-brand-bg)] tone-brand font-serif-editorial font-bold flex items-center justify-center text-sm shrink-0">
-                          {(user.name || "G").slice(0, 1)}
-                        </div>
-                      )}
-                      <div className="min-w-0">
-                        <div className="text-xs font-bold text-[var(--text-main)] truncate">
-                          {user.name}
-                        </div>
-                        <div className="text-xs font-mono text-[var(--text-muted)] truncate">
-                          {cloudMeta?.modifiedTime
-                            ? `雲端同步 ${formatShortTime(cloudMeta.modifiedTime)}`
-                            : user.email}
+            {/* Right Action Folio — Parchment Surface (Yang) / Deep Ink Surface (Yin) */}
+            <section
+              aria-label="帳號登入與雲端同步操作"
+              className={`lg:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col justify-center ${
+                isYin ? "bg-[#191714]" : "bg-[var(--bg-card)]"
+              }`}
+            >
+              <div className="w-full max-w-[380px] mx-auto space-y-6">
+                {/* Compact Status Pill (only when triggered by OAuth callback) */}
+                {noticeText && (
+                  <div
+                    role="status"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full pill-jade text-xs font-medium"
+                  >
+                    <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                    <span>{noticeText}</span>
+                  </div>
+                )}
+
+                {!sessionLoaded ? (
+                  <div className="py-16 flex flex-col items-center justify-center gap-3">
+                    <div className="w-6 h-6 rounded-full border-2 border-[var(--accent-brand)] border-t-transparent animate-spin" />
+                    <span className="text-xs text-[var(--text-muted)]">正在確認登入狀態…</span>
+                  </div>
+                ) : user ? (
+                  /* ================= SIGNED-IN FOLIO ================= */
+                  <div className="space-y-5">
+                    <div className="space-y-1.5">
+                      <div className="text-[11px] font-mono uppercase tracking-[0.18em] tone-brand font-bold">
+                        CLOUD VAULT CONNECTED
+                      </div>
+                      <h1 className="font-serif-editorial text-2xl font-bold tracking-[0.04em] text-[var(--text-main)]">
+                        歡迎回到玄樞書房
+                      </h1>
+                      <p className="text-xs text-[var(--text-muted)] leading-relaxed">
+                        您的帳號已連結個人 Google 雲端隱藏空間，可隨時備份或跨裝置合併還原。
+                      </p>
+                    </div>
+
+                    {/* Signed-In Identity Card */}
+                    <div className="rounded-2xl surface-elevated border border-[var(--border-subtle)] p-4 flex items-center justify-between gap-3">
+                      <div className="flex items-center gap-3 min-w-0">
+                        {user.picture && !avatarBroken ? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img
+                            src={user.picture}
+                            alt={user.name}
+                            referrerPolicy="no-referrer"
+                            onError={() => setAvatarBroken(true)}
+                            className="w-10 h-10 rounded-full border border-[var(--accent-brand)]/45 object-cover shrink-0"
+                            loading="lazy"
+                            decoding="async"
+                          />
+                        ) : (
+                          <div className="w-10 h-10 rounded-full bg-[var(--accent-brand-bg)] border border-[var(--accent-brand)]/35 tone-brand font-serif-editorial font-bold flex items-center justify-center text-sm shrink-0">
+                            {(user.name || "G").slice(0, 1)}
+                          </div>
+                        )}
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-1.5">
+                            <span className="text-sm font-bold text-[var(--text-main)] truncate">
+                              {user.name}
+                            </span>
+                            <span
+                              className="w-2 h-2 rounded-full bg-[var(--accent-jade)] shrink-0"
+                              title="已連結"
+                            />
+                          </div>
+                          <div className="text-xs font-mono text-[var(--text-muted)] truncate mt-0.5">
+                            {user.email}
+                          </div>
                         </div>
                       </div>
-                    </div>
-                    <button
-                      type="button"
-                      disabled={busy !== null}
-                      onClick={handleLogout}
-                      aria-label="登出 Google 帳號"
-                      title="登出"
-                      className="min-h-[34px] min-w-[34px] rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--border-strong)] flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer shrink-0"
-                    >
-                      <LogOut className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-
-                  <Link
-                    href={returnTo}
-                    className="w-full min-h-[48px] px-5 py-3 rounded-2xl btn-imperial text-sm font-bold inline-flex items-center justify-center gap-2 btn-tactile"
-                  >
-                    <span>進入玄樞書房</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </Link>
-
-                  {/* Unified Cloud + Local Vault Backup Panel */}
-                  <div className="rounded-2xl surface-card border border-[var(--border-subtle)] p-3.5 space-y-2.5 text-left">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.06em] text-[var(--text-secondary)]">
-                        <HardDrive className="w-3.5 h-3.5 tone-brand" />
-                        <span>資料備份與還原</span>
-                      </span>
-                      <span className="text-xs font-mono text-[var(--text-muted)]">
-                        本機 {localProfileCount} 筆命造
-                      </span>
-                    </div>
-
-                    <div className="grid grid-cols-2 gap-2">
                       <button
                         type="button"
                         disabled={busy !== null}
-                        onClick={handleBackupNow}
-                        className="min-h-[40px] px-3 py-2 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] text-xs font-semibold text-[var(--text-main)] inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                        onClick={handleLogout}
+                        aria-label="登出 Google 帳號"
+                        title="安全登出"
+                        className="min-h-[36px] px-2.5 rounded-xl surface-card border border-[var(--border-subtle)] hover:border-[var(--border-strong)] inline-flex items-center gap-1 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)] cursor-pointer transition-colors duration-200 shrink-0"
                       >
-                        <CloudUpload className="w-3.5 h-3.5 tone-brand" />
-                        <span>{busy === "backup" ? "備份中…" : "備份雲端"}</span>
-                      </button>
-                      <button
-                        type="button"
-                        disabled={busy !== null || !cloudMeta}
-                        onClick={handleRestoreMerge}
-                        className="min-h-[40px] px-3 py-2 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-xs font-semibold text-[var(--text-main)] inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
-                      >
-                        <CloudDownload className="w-3.5 h-3.5 tone-gold" />
-                        <span>{busy === "restore" ? "還原中…" : "雲端還原"}</span>
+                        <LogOut className="w-3.5 h-3.5" />
+                        <span className="hidden sm:inline">登出</span>
                       </button>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-2 pt-0.5">
-                      <button
-                        type="button"
-                        onClick={handleLocalExport}
-                        className="min-h-[36px] px-2.5 py-1.5 rounded-xl border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-[11.5px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)] inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
-                      >
-                        <Download className="w-3.5 h-3.5" />
-                        <span>匯出本機檔</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => importInputRef.current?.click()}
-                        className="min-h-[36px] px-2.5 py-1.5 rounded-xl border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-[11.5px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)] inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
-                      >
-                        <Upload className="w-3.5 h-3.5" />
-                        <span>匯入本機檔</span>
-                      </button>
+                    {/* Primary Enter CTA */}
+                    <Link
+                      href={returnTo}
+                      className={`w-full min-h-[50px] px-5 py-3 rounded-2xl text-sm font-bold inline-flex items-center justify-center gap-2 transition-colors duration-200 btn-tactile ${
+                        isYin
+                          ? "bg-[#c8b08a] text-[#161513] hover:bg-[#d8c29d]"
+                          : "btn-imperial"
+                      }`}
+                    >
+                      <span>進入玄樞書房</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </Link>
+
+                    {/* Cloud Sync Controls */}
+                    <div className="rounded-2xl surface-elevated border border-[var(--border-subtle)] p-4 space-y-3">
+                      <div className="flex items-center justify-between gap-2 text-xs">
+                        <span className="inline-flex items-center gap-1.5 font-semibold text-[var(--text-main)]">
+                          <Cloud className="w-3.5 h-3.5 tone-brand" />
+                          <span>雲端同步</span>
+                        </span>
+                        <span className="text-[11px] font-mono text-[var(--text-muted)]">
+                          {cloudMeta?.modifiedTime
+                            ? `上次同步 ${formatShortTime(cloudMeta.modifiedTime)}`
+                            : `本機 ${localProfileCount} 筆命造`}
+                        </span>
+                      </div>
+
+                      <div className="grid grid-cols-2 gap-2.5">
+                        <button
+                          type="button"
+                          disabled={busy !== null}
+                          onClick={handleBackupNow}
+                          className="min-h-[42px] px-3 py-2 rounded-xl surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] text-xs font-semibold text-[var(--text-main)] inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors duration-200"
+                        >
+                          <CloudUpload className="w-3.5 h-3.5 tone-brand" />
+                          <span>{busy === "backup" ? "備份中…" : "立即備份"}</span>
+                        </button>
+                        <button
+                          type="button"
+                          disabled={busy !== null || !cloudMeta}
+                          onClick={handleRestoreMerge}
+                          className="min-h-[42px] px-3 py-2 rounded-xl surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-xs font-semibold text-[var(--text-main)] inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed transition-colors duration-200"
+                        >
+                          <CloudDownload className="w-3.5 h-3.5 tone-gold" />
+                          <span>{busy === "restore" ? "還原中…" : "雲端還原"}</span>
+                        </button>
+                      </div>
                     </div>
                   </div>
-                </>
-              ) : (
-                <>
-                  {configured && (
+                ) : (
+                  /* ================= SIGNED-OUT FOLIO ================= */
+                  <div className="space-y-6">
+                    <div className="space-y-2">
+                      <div className="text-[11px] font-mono uppercase tracking-[0.18em] tone-brand font-bold">
+                        ACCOUNT &amp; CLOUD SYNC
+                      </div>
+                      <h1 className="font-serif-editorial text-2xl sm:text-[26px] font-bold tracking-[0.04em] text-[var(--text-main)]">
+                        登入玄樞書房
+                      </h1>
+                      <p className="text-xs sm:text-[13px] text-[var(--text-muted)] leading-relaxed">
+                        使用 Google 帳號啟用個人雲端空間同步，換裝置也能完整保留命盤與占卜日誌；無須額外記憶密碼。
+                      </p>
+                    </div>
+
+                    <div className="space-y-3">
+                      {configured ? (
+                        <button
+                          type="button"
+                          onClick={handleGoogleSignIn}
+                          className={`w-full min-h-[52px] px-5 py-3 rounded-2xl text-sm font-bold inline-flex items-center justify-center gap-3 cursor-pointer transition-colors duration-200 btn-tactile ${
+                            isYin
+                              ? "bg-[#c8b08a] text-[#161513] hover:bg-[#d8c29d]"
+                              : "bg-[#3a6d66] text-[#f8f5ee] hover:bg-[#315d57]"
+                          }`}
+                        >
+                          <span className="w-7 h-7 rounded-full bg-white flex items-center justify-center shrink-0">
+                            <GoogleMarkSvg className="w-4 h-4" />
+                          </span>
+                          <span>使用 Google 帳號登入</span>
+                        </button>
+                      ) : (
+                        <div className="rounded-xl surface-elevated border border-[var(--border-subtle)] px-4 py-3 text-xs text-[var(--text-secondary)] leading-relaxed">
+                          目前環境為本機優先離線模式，免登入即可直接進入書房使用全部排盤功能。
+                        </div>
+                      )}
+
+                      {/* Quiet Editorial Divider */}
+                      <div className="flex items-center gap-3 py-0.5" aria-hidden="true">
+                        <span className="flex-1 h-px bg-[var(--border-subtle)]" />
+                        <span className="text-[11px] font-mono text-[var(--text-muted)]">或</span>
+                        <span className="flex-1 h-px bg-[var(--border-subtle)]" />
+                      </div>
+
+                      {/* Secondary Guest Entry (Apple 5.1.1(v) Compliant) */}
+                      <Link
+                        href={returnTo}
+                        className="w-full min-h-[48px] px-5 py-3 rounded-2xl surface-elevated border border-[var(--border-strong)]/80 hover:border-[var(--accent-brand)] text-sm font-semibold text-[var(--text-main)] inline-flex items-center justify-center gap-2 transition-colors duration-200 btn-tactile"
+                      >
+                        <span>先不登入・直接進入</span>
+                        <ArrowRight className="w-4 h-4 tone-brand" />
+                      </Link>
+                    </div>
+
+                    {/* Concise Privacy Assurance */}
+                    <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed flex items-start gap-2">
+                      <ShieldCheck className="w-3.5 h-3.5 tone-brand mt-0.5 shrink-0" />
+                      <span>
+                        資料僅存於本機與您個人的 Google Drive 應用程式隱藏空間，本站伺服器不留存生辰資料。
+                      </span>
+                    </p>
+                  </div>
+                )}
+
+                {/* Progressive Disclosure: Local Offline Backup (Quiet by default) */}
+                {sessionLoaded && (
+                  <div className="pt-3 border-t border-[var(--border-subtle)]">
                     <button
                       type="button"
-                      onClick={handleGoogleSignIn}
-                      className="w-full min-h-[48px] px-5 py-3 rounded-2xl surface-card border border-[var(--border-strong)] hover:border-[var(--accent-brand)] text-sm font-bold text-[var(--text-main)] inline-flex items-center justify-center gap-2.5 cursor-pointer transition-colors btn-tactile"
+                      onClick={() => setShowLocalVault((v) => !v)}
+                      aria-expanded={showLocalVault}
+                      className="w-full flex items-center justify-between gap-2 text-xs text-[var(--text-muted)] hover:text-[var(--text-main)] py-1 cursor-pointer transition-colors duration-200"
                     >
-                      <GoogleMarkSvg className="w-4 h-4 shrink-0" />
-                      <span>使用 Google 帳號登入</span>
-                    </button>
-                  )}
-
-                  <Link
-                    href={returnTo}
-                    className="w-full min-h-[48px] px-5 py-3 rounded-2xl btn-imperial text-sm font-bold inline-flex items-center justify-center gap-2 btn-tactile"
-                  >
-                    <span>先不登入・直接進入</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </Link>
-
-                  {/* Local Vault Backup & Restore Card for Guest Users */}
-                  <div className="rounded-2xl surface-card border border-[var(--border-subtle)] p-3.5 space-y-2.5 text-left">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.06em] text-[var(--text-secondary)]">
+                      <span className="inline-flex items-center gap-1.5 font-medium">
                         <HardDrive className="w-3.5 h-3.5 tone-gold" />
-                        <span>本機資料備份</span>
+                        <span>離線本機備份檔（本機 {localProfileCount} 筆命造）</span>
                       </span>
-                      <span className="text-xs font-mono text-[var(--text-muted)]">
-                        本機 {localProfileCount} 筆命造
-                      </span>
-                    </div>
-                    <div className="grid grid-cols-2 gap-2">
-                      <button
-                        type="button"
-                        onClick={handleLocalExport}
-                        className="min-h-[38px] px-2.5 py-1.5 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] text-xs font-semibold text-[var(--text-main)] inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
-                      >
-                        <Download className="w-3.5 h-3.5 tone-brand" />
-                        <span>匯出本機檔</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => importInputRef.current?.click()}
-                        className="min-h-[38px] px-2.5 py-1.5 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-xs font-semibold text-[var(--text-main)] inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
-                      >
-                        <Upload className="w-3.5 h-3.5 tone-gold" />
-                        <span>匯入本機檔</span>
-                      </button>
-                    </div>
-                  </div>
-                </>
-              )}
+                      <ChevronDown
+                        className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                          showLocalVault ? "rotate-180" : ""
+                        }`}
+                      />
+                    </button>
 
-              <input
-                ref={importInputRef}
-                type="file"
-                accept="application/json,.json"
-                onChange={handleLocalImport}
-                className="hidden"
-              />
-            </div>
+                    {showLocalVault && (
+                      <div className="grid grid-cols-2 gap-2.5 pt-2.5">
+                        <button
+                          type="button"
+                          onClick={handleLocalExport}
+                          className="min-h-[38px] px-3 py-2 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)] inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors duration-200"
+                        >
+                          <Download className="w-3.5 h-3.5 tone-brand" />
+                          <span>匯出本機檔</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => importInputRef.current?.click()}
+                          className="min-h-[38px] px-3 py-2 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)] inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors duration-200"
+                        >
+                          <Upload className="w-3.5 h-3.5 tone-gold" />
+                          <span>匯入本機檔</span>
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                <input
+                  ref={importInputRef}
+                  type="file"
+                  accept="application/json,.json"
+                  onChange={handleLocalImport}
+                  className="hidden"
+                />
+              </div>
+            </section>
           </m.div>
         </main>
 
         {/* Minimal Single-Line Legal Footer */}
         <footer className="relative z-20 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-4 px-5 text-center">
           <div className="flex flex-wrap items-center justify-center gap-3 text-[11px] text-[var(--text-muted)]">
-            <Link href="/brand" className="hover:text-[var(--text-main)] transition-colors">
+            <Link href="/brand" className="hover:text-[var(--text-main)] transition-colors duration-200">
               品牌介紹
             </Link>
             <span aria-hidden="true" className="opacity-35">·</span>
-            <Link href="/terms" className="hover:text-[var(--text-main)] transition-colors">
+            <Link href="/terms" className="hover:text-[var(--text-main)] transition-colors duration-200">
               服務條款
             </Link>
             <span aria-hidden="true" className="opacity-35">·</span>
-            <Link href="/privacy" className="hover:text-[var(--text-main)] transition-colors">
+            <Link href="/privacy" className="hover:text-[var(--text-main)] transition-colors duration-200">
               隱私權政策
             </Link>
             <span aria-hidden="true" className="opacity-35">·</span>
-            <Link href="/support#data-deletion" className="hover:text-[var(--text-main)] transition-colors">
+            <Link
+              href="/support#data-deletion"
+              className="hover:text-[var(--text-main)] transition-colors duration-200"
+            >
               資料刪除
             </Link>
           </div>
