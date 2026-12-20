@@ -8,7 +8,6 @@ import {
   BookOpen,
   CheckCircle2,
   Compass,
-  Download,
   HeartPulse,
   LayoutGrid,
   Radar,
@@ -443,18 +442,10 @@ export function LivingChartWorkspaceNav({
               <ShieldCheck className="w-4 h-4 text-[var(--accent-brand)] shrink-0" />
               <span>
                 <strong className="text-[var(--text-main)]">本機隱私保存：</strong>
-                所有打卡、心理作答與校準權重僅存於此裝置瀏覽器，支援隨時匯出 JSON 備份或還原。
+                所有打卡、心理作答與校準權重僅存於此裝置瀏覽器，保障個人隱私安全。
               </span>
             </div>
             <div className="flex flex-wrap items-center gap-1.5">
-              <button
-                type="button"
-                onClick={onExportBackup}
-                className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-main)] hover:border-[var(--accent-brand)] transition-colors cursor-pointer"
-              >
-                <Download className="w-3 h-3 text-[var(--accent-brand)]" />
-                匯出 JSON
-              </button>
               {onTriggerImportBackup && (
                 <button
                   type="button"

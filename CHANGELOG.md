@@ -1,5 +1,11 @@
 # Changelog
 
+## [v12.156] - 2026-12-20
+- **介面極簡去噪：移除消費端無用下載、列印、JSON 輸出與「跨脈核驗 8/8」內部檢核標籤**：
+  - **總論與工作台淨化**：`MasterOverviewPanel.tsx` 移除「跨脈核驗 8/8」按鈕與「PDF」列印按鈕；`ProWorkbenchBar.tsx` 移除「8/8 一致」、「四參合 %」、「原典庫數」與「匯出命書 (.md)／JSON／署名 PDF」按鈕，保留純淨的命造座標與「筆記／署名」本機紀錄抽屜。
+  - **十脈論證與 K 線去噪**：`CrossVerificationPanel.tsx` 移除頁首「匯出完整 JSON」按鈕、分頁「8/8」徽章（改為「十脈權重配置」）與底部「系統交叉校驗檢核紀錄」內部折疊區；`FortuneKLineChart.tsx` 移除「下載 JSON」按鈕。
+  - **命盤摘要卡與活盤工具列簡化**：`AiChartExportCard.tsx` 移除「下載 JSON 檔」、「複製結構化 JSON」與內部版本標籤（保留純淨的一鍵複製命盤摘要）；`LivingChartWorkspaceNav.tsx` 移除內嵌「匯出 JSON」按鈕。
+
 ## [v12.155] - 2026-12-20
 - **吸收 2026 GitHub 熱門開源專案與 Agent Skills 深度優化（動效工藝 × 手術級 TDD × 元件組合架構）**：
   - **設計工程與動效實戰優化（取經 `emilkowalski/skills` × `vercel-labs/agent-skills`）**：將 `globals.css` 卡片懸停隔離升級為 `@media (hover: hover) and (pointer: fine)` 消除觸控殘留；並全面將 `RunesPanel.tsx`、`DailyPulsePwaWidget.tsx`、`DailySkyRitualCard.tsx`、`DailyTarotCard.tsx`、`TarotSpreadTable.tsx` 與 `LivingChartPsychCompletionCeremony.tsx` 中超過 300ms 的 `transition-all duration-500` 收斂為精準作用域（`transition-[width]` / `transition-transform`）與宋版 `duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]`。

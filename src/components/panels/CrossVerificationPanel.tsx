@@ -24,7 +24,6 @@ import {
   CheckCircle2,
   ChevronDown,
   Compass,
-  Download,
   Grid3X3,
   Heart,
   HelpCircle,
@@ -1144,25 +1143,10 @@ export function CrossVerificationPanel({
   );
   const [lifeBookExpanded, setLifeBookExpanded] = useState<boolean>(false);
   const [signalFilter, setSignalFilter] = useState<"all" | "strong" | "divergent">("all");
-  const [auditExpanded, setAuditExpanded] = useState(false);
   const [selectedCell, setSelectedCell] = useState<{
     dimension: string;
     vote: CrossSystemVote;
   } | null>(null);
-
-  const downloadFullJson = () => {
-    if (!canExport) {
-      onUpgradeClick();
-      return;
-    }
-    const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `genshu-cross-verification-${data.meta.targetYear}.json`;
-    a.click();
-    URL.revokeObjectURL(url);
-  };
 
   const handleJumpToDimension = (dimIndex: number) => {
     setActiveDialecticIdx(dimIndex);
@@ -1241,11 +1225,8 @@ export function CrossVerificationPanel({
     },
     {
       id: "systems",
-      label: "十脈權重與檢核",
+      label: "十脈權重配置",
       icon: <ShieldCheck className="w-3.5 h-3.5" />,
-      badge: cv.consistencyAudit
-        ? `${cv.consistencyAudit.passedCount}/${cv.consistencyAudit.totalChecks}`
-        : undefined,
     },
   ];
 
@@ -1263,16 +1244,6 @@ export function CrossVerificationPanel({
             : "東西十脈交叉論證總覽"
         }
         subtitle="東方五脈 × 西方五脈實盤並排，快速對照共識與行動步調。"
-        actions={
-          <button
-            type="button"
-            onClick={downloadFullJson}
-            className="px-3.5 py-1.5 rounded-md text-xs font-semibold btn-secondary transition-colors inline-flex items-center gap-1.5 cursor-pointer"
-          >
-            <Download className="w-3.5 h-3.5 tone-brand" />
-            {canExport ? "匯出完整 JSON" : "升級匯出 JSON"}
-          </button>
-        }
       >
         {data.meta.unknownTimeNotice && (
           <div className="editorial-callout callout-cinnabar text-xs flex items-start gap-2 leading-relaxed">
@@ -2027,79 +1998,7 @@ export function CrossVerificationPanel({
               />
             </div>
 
-            {cv.consistencyAudit && (
-              <section className="surface-card rounded-xl p-5 space-y-3">
-                <button
-                  type="button"
-                  onClick={() => setAuditExpanded((prev) => !prev)}
-                  className="w-full flex items-center justify-between gap-3 text-left cursor-pointer"
-                  aria-expanded={auditExpanded}
-                >
-                  <div className="flex items-center gap-2.5 flex-wrap">
-                    <ShieldCheck className="w-4 h-4 tone-jade shrink-0" />
-                    <span className="font-serif-editorial font-bold text-base">
-                      系統交叉校驗檢核紀錄
-                    </span>
-                    <span className="text-[11px] px-2.5 py-0.5 rounded-full pill-jade font-mono font-bold">
-                      {cv.consistencyAudit.passedCount} / {cv.consistencyAudit.totalChecks} 項通過
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-1.5 text-xs text-[var(--text-muted)]">
-                    <span>{auditExpanded ? "收合明細" : "展開檢核明細"}</span>
-                    <ChevronDown
-                      className={`w-4 h-4 transition-transform duration-200 ${
-                        auditExpanded ? "rotate-180" : ""
-                      }`}
-                    />
-                  </div>
-                </button>
 
-                <AnimatePresence initial={false}>
-                  {auditExpanded && (
-                    <m.div
-                      initial={{ opacity: 0, height: 0 }}
-                      animate={{ opacity: 1, height: "auto" }}
-                      exit={{ opacity: 0, height: 0 }}
-                      transition={{ duration: 0.2 }}
-                      className="overflow-hidden"
-                    >
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 pt-2">
-                        {cv.consistencyAudit.checks.map((chk) => (
-                          <div
-                            key={chk.key}
-                            className="surface-elevated rounded-xl p-3 border border-[var(--border-subtle)] space-y-1 text-xs"
-                          >
-                            <div className="flex items-center justify-between gap-2">
-                              <span className="font-bold text-[var(--text-main)] inline-flex items-center gap-1.5">
-                                <CheckCircle2 className="w-3.5 h-3.5 tone-jade shrink-0" />
-                                {chk.label}
-                              </span>
-                              <span
-                                className={`text-[11.5px] px-2 py-0.5 rounded-full font-bold ${
-                                  chk.passed ? "pill-jade" : "pill-cinnabar"
-                                }`}
-                              >
-                                {chk.passed ? "通過" : "校準中"}
-                              </span>
-                            </div>
-                            <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">
-                              {chk.detail}
-                            </p>
-                          </div>
-                        ))}
-                      </div>
-                    </m.div>
-                  )}
-                </AnimatePresence>
-
-                <div className="pt-2 border-t border-[var(--border-subtle)] text-[11px] text-[var(--text-muted)] flex items-center justify-between flex-wrap gap-2">
-                  <span>
-                    本次推算已同步核對 {data.meta.integratedSkills.length} 套東西方曆法與命理核心模組
-                  </span>
-                  <span>全站統一排盤基準</span>
-                </div>
-              </section>
-            )}
           </div>
         )}
       </div>

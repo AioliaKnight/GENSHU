@@ -9,7 +9,7 @@ import { AppDialog } from "@/components/common/AppDialog";
 import { SongFolioHero } from "@/components/common/EditorialPrimitives";
 import { analyzeFortuneKLine } from "@/lib/engines/klineQuantEngine";
 import { composeKLineYearDeepReading } from "@/lib/data/studioDeepNarrativeDB";
-import { ChevronLeft, ChevronRight, Download, TrendingUp } from "lucide-react";
+import { ChevronLeft, ChevronRight, TrendingUp } from "lucide-react";
 
 export function FortuneKLineChart({
   data,
@@ -77,16 +77,6 @@ export function FortuneKLineChart({
   const bearColor = asiaColors ? "var(--accent-jade)" : "var(--accent-cinnabar)";
   const flatColor = "var(--text-muted)";
 
-  const downloadJson = () => {
-    const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `fortune-kline-${targetYear}.json`;
-    a.click();
-    URL.revokeObjectURL(url);
-  };
-
   return (
     <div className="space-y-5">
       <PaywallGate
@@ -97,7 +87,7 @@ export function FortuneKLineChart({
         bullets={[
           "完整 45 年逐年 OHLC 蠟燭圖（支援紅漲綠跌／綠漲紅跌切換）",
           "逐年標記「喜用大運」「沖日支波動」與十神關鍵標籤",
-          "一鍵匯出完整運勢數據，方便個人年度覆盤與長期典藏",
+          "支援 10 年／25 年／45 年視窗與均線 MA5/10 切換，直觀對照流年波段",
         ]}
         onUpgradeClick={onUpgradeClick}
       >
@@ -143,14 +133,6 @@ export function FortuneKLineChart({
                 className="text-xs px-3 py-1.5 rounded-md btn-secondary font-semibold cursor-pointer"
               >
                 {asiaColors ? "紅漲綠跌" : "綠漲紅跌"}
-              </button>
-              <button
-                type="button"
-                onClick={downloadJson}
-                className="text-xs px-3 py-1.5 rounded-md btn-secondary font-semibold flex items-center gap-1.5 cursor-pointer"
-              >
-                <Download className="w-3.5 h-3.5 tone-brand" />
-                下載 JSON
               </button>
               <InfoExplainer
                 compact
