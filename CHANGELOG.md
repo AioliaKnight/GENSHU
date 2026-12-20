@@ -1,5 +1,9 @@
 # Changelog
 
+## [v12.214] - 2026-12-21
+### Fixed
+- **修正 iOS 26 Safari 底部導航欄懸浮錯位與空白斷層**：將獨立版行動端 `TarotAppShell` 改為 App-Shell 固定視窗架構（外層 `h-[100dvh] overflow-hidden flex flex-col`、頂部與底部導航列改為 `shrink-0` 常駐流內元素、`<main id="tarot-app-scroll-container">` 採獨立內部捲動 `flex-1 min-h-0 overflow-y-auto overscroll-y-contain`），徹底根治 iOS 26 Safari 精簡膠囊網址列收合時 `position: fixed; bottom: 0` 往上偏移並露出底部大塊空白的 WebKit 錯位問題；同步調整 `TarotProvider` 切換分頁歸零捲動與 `AtlasView` 搜尋列吸頂高度，並更新 Service Worker 至 `v49`。
+
 ## [v12.213] - 2026-12-20
 ### Fixed
 - **塔羅學院題庫無效卡牌 ID 修復（修正三牌陣出現重複「愚者」Bug）**：全面稽核 `src/features/tarot/core/academyQuizDB.ts`，將 7 處誤用英文名稱（`cups-knight`、`pentacles-king`、`wands-ace`、`swords-king`、`cups-queen`、`wands-knight`、`swords-knight`）導致查無卡牌並退回 `TAROT_78_DECK[0]`（愚者）的 ID 統一修正為標準數字編號（`cups-12`、`pentacles-14`、`wands-1`、`swords-14`、`cups-13`、`wands-12`、`swords-12`），解決三牌敘事第 8 題同時顯示兩張「愚者」等錯置問題，並更新 Service Worker 至 `v48`。

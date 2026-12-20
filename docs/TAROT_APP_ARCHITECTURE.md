@@ -161,3 +161,5 @@ export default config;
 - `public/tarot/audio/` 全數升級為真實 AI 原聲母帶：`singing_bowl.mp3`（頌缽靜心）、`starlight_pad.mp3`（《Midnight Arcana》星夜弦音）、`soft_rain.mp3`（《Paper, Rain, and Ink》細雨書房）與 `sfx-chime.mp3`，總體積僅 **3.5 MB**，支援雙軌 3.5 秒等功率無縫自動連播與鎖屏控制。
 
 - **v12.213 (SW v48)**: 修復 `academyQuizDB.ts` 內 7 處非標準小阿爾克那 ID（改回 `1–14` 編號），消除三牌敘事與情境題退回 `major-0`（愚者）並產生重複牌面的顯示錯誤。
+
+- **v12.214 (SW v49)**: 行動端獨立模式改為 `h-[100dvh] overflow-hidden flex flex-col` + `<main>` 內部捲動容器架構，底部 5 分頁導覽列改為 `shrink-0` 緊貼視窗底緣，消除 iOS 26 Safari 膠囊網址列收合導致的 `fixed bottom-0` 懸浮空白錯位。

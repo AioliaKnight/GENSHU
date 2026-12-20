@@ -228,6 +228,10 @@ export function TarotProvider({
         platform.haptic("selection").catch(() => {});
       }
       if (mode === "standalone" && typeof window !== "undefined") {
+        const scroller = document.getElementById("tarot-app-scroll-container");
+        if (scroller) {
+          scroller.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+        }
         window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
       }
     },

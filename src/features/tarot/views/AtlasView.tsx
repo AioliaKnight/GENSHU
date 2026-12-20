@@ -661,7 +661,7 @@ export function AtlasView() {
       <div
         className={`surface-card rounded-2xl p-3.5 sm:p-4 space-y-3 ${
           mode === "standalone"
-            ? "sticky top-[calc(58px+env(safe-area-inset-top))] sm:top-[64px] z-20"
+            ? "sticky top-0 md:top-[64px] z-20"
             : ""
         }`}
       >

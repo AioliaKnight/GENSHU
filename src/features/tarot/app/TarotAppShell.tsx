@@ -125,7 +125,7 @@ function TarotAppShellInner() {
     <div
       className={`w-full ${
         mode === "standalone"
-          ? "min-h-dvh flex flex-col bg-[var(--bg-page)] text-[var(--text-main)]"
+          ? "h-[100dvh] overflow-hidden flex flex-col bg-[var(--bg-page)] text-[var(--text-main)] md:h-auto md:min-h-dvh md:overflow-visible"
           : ""
       }`}
     >
@@ -137,7 +137,7 @@ function TarotAppShellInner() {
       <header
         className={
           mode === "standalone"
-            ? "sticky top-0 z-40 w-full border-b border-[var(--border-subtle)] border-t-2 border-t-[var(--accent-starlight)] bg-[var(--bg-card)]/95 backdrop-blur-md"
+            ? "shrink-0 md:sticky md:top-0 z-40 w-full border-b border-[var(--border-subtle)] border-t-2 border-t-[var(--accent-starlight)] bg-[var(--bg-card)]/95 backdrop-blur-md"
             : "antique-frame border-t-2 border-t-[var(--accent-starlight)] bg-[var(--bg-card)] px-3.5 py-2.5 sm:px-5 sm:py-3 mb-4 rounded-2xl flex items-center justify-between gap-2"
         }
         style={
@@ -342,16 +342,21 @@ function TarotAppShellInner() {
       </header>
       )}
 
-      {/* Main Content Area — Natural Document Scroll, Safe Bottom Clearance */}
+      {/* Main Content Area — Dedicated App-Shell Scroll on Mobile Standalone (Prevents iOS 26 Safari Fixed Bottom-Nav Float Bug) */}
       <main
+        id={mode === "standalone" ? "tarot-app-scroll-container" : undefined}
         className={`${
           mode === "standalone"
-            ? "flex-1 w-full max-w-6xl mx-auto px-3 sm:px-6 pt-3.5 sm:pt-5"
+            ? "flex-1 min-h-0 overflow-y-auto overscroll-y-contain md:overflow-visible w-full max-w-6xl mx-auto px-3 sm:px-6 pt-3.5 sm:pt-5"
             : ""
         } ${
-          ambientPlaying
-            ? "pb-[calc(8.5rem+env(safe-area-inset-bottom))] md:pb-20"
-            : "pb-[calc(5.25rem+env(safe-area-inset-bottom))] md:pb-10"
+          mode === "standalone"
+            ? ambientPlaying
+              ? "pb-20 md:pb-20"
+              : "pb-6 md:pb-10"
+            : ambientPlaying
+              ? "pb-[calc(8.5rem+env(safe-area-inset-bottom))] md:pb-20"
+              : "pb-[calc(5.25rem+env(safe-area-inset-bottom))] md:pb-10"
         }`}
       >
         {activeTab === "today" && <TodayView />}
@@ -437,7 +442,9 @@ function TarotAppShellInner() {
       {!focusMode && (
       <nav
         aria-label="行動端塔羅導覽"
-        className="md:hidden fixed bottom-0 inset-x-0 z-50 border-t border-[var(--border-strong)] bg-[var(--bg-card)]/96 backdrop-blur-md"
+        className={`md:hidden z-50 border-t border-[var(--border-strong)] bg-[var(--bg-card)]/96 backdrop-blur-md ${
+          mode === "standalone" ? "shrink-0 w-full" : "fixed bottom-0 inset-x-0"
+        }`}
         style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
       >
         <div className="grid grid-cols-5 h-[60px] px-1">
