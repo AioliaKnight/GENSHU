@@ -73,6 +73,10 @@ import {
   saveCompanionStats,
   saveDailyCompanionQuota,
   saveUnlockedAchievementIds,
+  countUnclaimedAchievementRewards,
+  loadClaimedAchievementIds,
+  saveClaimedAchievementIds,
+  recordVisitAndComputeGapDays,
   type CompanionInteractionStats,
   type DailyCompanionQuota,
   type MascotBondXpMap,
@@ -81,6 +85,7 @@ import {
 } from "@/lib/mascot/companionAchievements";
 import { GENSHU_MASCOT_TRIO, type MascotId } from "@/lib/mascot/genshuTrioProfile";
 import { MASCOT_LEVEL_UP_QUOTES, resolveCompanionBondTier } from "@/lib/mascot/mascotCompanionBank";
+import type { MascotOccasionBirthInfo, MascotOccasionMatch } from "@/lib/mascot/mascotOccasionBank";
 import { GenshuMascotScene, type MascotBubblePayload } from "@/components/common/GenshuMascotScene";
 import {
   buildDailyNotificationCopy,
@@ -461,6 +466,8 @@ export function AppHomeClient() {
   const dailyQuotaRef = useRef<DailyCompanionQuota>(dailyQuota);
   dailyQuotaRef.current = dailyQuota;
   const unlockedIdsRef = useRef<string[]>([]);
+  const [claimedAchievementIds, setClaimedAchievementIds] = useState<string[]>([]);
+  const [daysSinceLastVisit, setDaysSinceLastVisit] = useState<number>(0);
   const [selectedSignId, setSelectedSignId] = useState<ZodiacSignId>("leo");
   const [hasCustomSign, setHasCustomSign] = useState(false);
   const [notifSettings, setNotifSettings] = useState<DailyReminderSettings>({
@@ -556,8 +563,23 @@ export function AppHomeClient() {
         if (parsed && typeof parsed.count === "number") setSealStreak(parsed.count);
       }
       setSettlingLog(loadSettlingLog());
-      setCompanionStats(loadCompanionStats());
+      const loadedStats = loadCompanionStats();
+      const nowLocal = new Date();
+      const todayLocalKey = `${nowLocal.getFullYear()}-${String(nowLocal.getMonth() + 1).padStart(2, "0")}-${String(nowLocal.getDate()).padStart(2, "0")}`;
+      const gapDays = recordVisitAndComputeGapDays(todayLocalKey);
+      setDaysSinceLastVisit(gapDays);
+      const hr = nowLocal.getHours();
+      let updatedStats = loadedStats;
+      if (hr >= 23 || hr < 5) {
+        updatedStats = { ...loadedStats, nightVisits: loadedStats.nightVisits + 1 };
+        saveCompanionStats(updatedStats);
+      } else if (hr >= 5 && hr < 9) {
+        updatedStats = { ...loadedStats, morningVisits: loadedStats.morningVisits + 1 };
+        saveCompanionStats(updatedStats);
+      }
+      setCompanionStats(updatedStats);
       unlockedIdsRef.current = loadUnlockedAchievementIds();
+      setClaimedAchievementIds(loadClaimedAchievementIds());
     } catch {
       // ignore
     }
@@ -604,6 +626,15 @@ export function AppHomeClient() {
     if (!hydrated || !activeForm?.month || !activeForm?.day) return null;
     return resolveSunSignFromBirth(activeForm.month, activeForm.day);
   }, [hydrated, activeForm?.month, activeForm?.day]);
+
+  const activeBirth = useMemo<MascotOccasionBirthInfo | null>(() => {
+    if (!hydrated || !activeForm?.month || !activeForm?.day) return null;
+    return {
+      month: activeForm.month,
+      day: activeForm.day,
+      calendarType: activeForm.calendarType === "lunar" ? "lunar" : "solar",
+    };
+  }, [hydrated, activeForm?.month, activeForm?.day, activeForm?.calendarType]);
 
   const userChineseZodiac = useMemo(
     () => (hydrated && activeForm?.year ? resolveChineseZodiacFromYear(activeForm.year) : "龍"),
@@ -670,12 +701,19 @@ export function AppHomeClient() {
         stats: companionStats,
         bondXp,
         maxMascotXp: trioResonance.maxMascotXp,
+        trioMinLevel: trioResonance.minLevel,
+        claimedIds: claimedAchievementIds,
       }),
-    [settlingMetrics, companionStats, bondXp, trioResonance.maxMascotXp]
+    [settlingMetrics, companionStats, bondXp, trioResonance.maxMascotXp, trioResonance.minLevel, claimedAchievementIds]
   );
 
   const unlockedAchievementCount = useMemo(
     () => evaluatedAchievements.filter((a) => a.unlocked).length,
+    [evaluatedAchievements]
+  );
+
+  const unclaimedRewards = useMemo(
+    () => countUnclaimedAchievementRewards(evaluatedAchievements),
     [evaluatedAchievements]
   );
 
@@ -819,6 +857,84 @@ export function AppHomeClient() {
     handleAddBondXp(COMBO_X5_DAILY_BONUS_XP, activeMascot);
     return COMBO_X5_DAILY_BONUS_XP;
   }, [activeMascot, dailyBriefing.dateKey, handleAddBondXp]);
+
+  const handleClaimOccasionBonus = useCallback(
+    (occasion: MascotOccasionMatch): number => {
+      if (occasion.bonusXp <= 0) return 0;
+      const curr =
+        dailyQuotaRef.current.dateKey === dailyBriefing.dateKey
+          ? dailyQuotaRef.current
+          : loadDailyCompanionQuota(dailyBriefing.dateKey);
+      if (curr.occasionBonusClaimed) return 0;
+      const nextQuota: DailyCompanionQuota = {
+        ...curr,
+        dateKey: dailyBriefing.dateKey,
+        occasionBonusClaimed: true,
+        xpEarnedToday: curr.xpEarnedToday + occasion.bonusXp,
+      };
+      dailyQuotaRef.current = nextQuota;
+      setDailyQuota(nextQuota);
+      saveDailyCompanionQuota(nextQuota);
+      handleAddBondXp(occasion.bonusXp, activeMascot);
+      setCompanionStats((prev) => {
+        const next: CompanionInteractionStats = {
+          ...prev,
+          birthdaysCelebrated: prev.birthdaysCelebrated + (occasion.kind === "birthday" ? 1 : 0),
+          holidaysCelebrated: prev.holidaysCelebrated + (occasion.kind === "holiday" ? 1 : 0),
+          solarTermsVisited: prev.solarTermsVisited + (occasion.kind === "solar_term" ? 1 : 0),
+          occasionsCelebrated: prev.occasionsCelebrated + 1,
+        };
+        saveCompanionStats(next);
+        return next;
+      });
+      toast.success(`已收下「${occasion.title}」書房賀禮，默契 +${occasion.bonusXp} XP。`);
+      return occasion.bonusXp;
+    },
+    [activeMascot, dailyBriefing.dateKey, handleAddBondXp]
+  );
+
+  const handleTrackCompanionActivity = useCallback(
+    (kind: "chat" | "skit" | "talisman" | "pose" | "combo_x5") => {
+      setCompanionStats((prev) => {
+        const next: CompanionInteractionStats = {
+          ...prev,
+          chats: prev.chats + (kind === "chat" ? 1 : 0),
+          skits: prev.skits + (kind === "skit" ? 1 : 0),
+          talismans: prev.talismans + (kind === "talisman" ? 1 : 0),
+          posesCycled: prev.posesCycled + (kind === "pose" ? 1 : 0),
+          comboTriggers: prev.comboTriggers + (kind === "combo_x5" ? 1 : 0),
+        };
+        saveCompanionStats(next);
+        return next;
+      });
+    },
+    []
+  );
+
+  const handleClaimAchievementReward = useCallback(
+    (achievementId: string, rewardXp: number) => {
+      if (claimedAchievementIds.includes(achievementId)) return;
+      const nextClaimed = Array.from(new Set([...claimedAchievementIds, achievementId]));
+      setClaimedAchievementIds(nextClaimed);
+      saveClaimedAchievementIds(nextClaimed);
+      handleAddBondXp(rewardXp, activeMascot);
+      toast.success(`已領取成就獎勵 +${rewardXp} XP！`);
+    },
+    [claimedAchievementIds, activeMascot, handleAddBondXp]
+  );
+
+  const handleClaimAllAchievementRewards = useCallback(() => {
+    const claimable = evaluatedAchievements.filter((a) => a.unlocked && !a.claimed);
+    if (claimable.length === 0) return;
+    const totalXp = claimable.reduce((sum, item) => sum + item.def.rewardXp, 0);
+    const nextClaimed = Array.from(
+      new Set([...claimedAchievementIds, ...claimable.map((item) => item.def.id)])
+    );
+    setClaimedAchievementIds(nextClaimed);
+    saveClaimedAchievementIds(nextClaimed);
+    handleAddBondXp(totalXp, activeMascot);
+    toast.success(`已一鍵領取 ${claimable.length} 項成就獎勵，共 +${totalXp} XP！`);
+  }, [evaluatedAchievements, claimedAchievementIds, activeMascot, handleAddBondXp]);
 
   const handleCompleteSettlingRitual = useCallback(
     (modeLabel: string, modeId: SettlingModeId) => {
@@ -1434,7 +1550,12 @@ export function AppHomeClient() {
                   recent7Days={recent7Days}
                   unlockedAchievementCount={unlockedAchievementCount}
                   totalAchievementCount={evaluatedAchievements.length}
+                  unclaimedAchievementCount={unclaimedRewards.count}
                   activeName={activeName || undefined}
+                  activeBirth={activeBirth}
+                  daysSinceLastVisit={daysSinceLastVisit}
+                  onClaimOccasionBonus={handleClaimOccasionBonus}
+                  onTrackCompanionActivity={handleTrackCompanionActivity}
                 />
                 </div>
               </div>
@@ -1485,7 +1606,12 @@ export function AppHomeClient() {
                       recent7Days={recent7Days}
                       unlockedAchievementCount={unlockedAchievementCount}
                       totalAchievementCount={evaluatedAchievements.length}
+                      unclaimedAchievementCount={unclaimedRewards.count}
                       activeName={activeName || undefined}
+                      activeBirth={activeBirth}
+                      daysSinceLastVisit={daysSinceLastVisit}
+                      onClaimOccasionBonus={handleClaimOccasionBonus}
+                      onTrackCompanionActivity={handleTrackCompanionActivity}
                     />
                   </m.div>
                 )}
@@ -2026,6 +2152,9 @@ export function AppHomeClient() {
           sealedToday={sealedToday}
           onStartSettlingRitual={() => setShowSettlingModal(true)}
           initialTab={achievementsModalTab}
+          activeMascotName={GENSHU_MASCOT_TRIO[activeMascot]?.nameZh}
+          onClaimAchievementReward={handleClaimAchievementReward}
+          onClaimAllAchievementRewards={handleClaimAllAchievementRewards}
         />
 
         {showNotifModal && (

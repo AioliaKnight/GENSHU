@@ -2,13 +2,15 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
-import { Award, CalendarDays, Check, Flame, Sparkles, Wind, X } from "lucide-react";
+import { Award, CalendarDays, Check, Flame, Gift, Lock, Sparkles, Wind, X } from "lucide-react";
 import { GENSHU_MASCOT_TRIO } from "@/lib/mascot/genshuTrioProfile";
 import { resolveCompanionBondTier } from "@/lib/mascot/mascotCompanionBank";
 import {
+  ACHIEVEMENT_RARITY_META,
+  buildRecentStampCalendar,
+  countUnclaimedAchievementRewards,
   getEffectiveDailyLimits,
   getEffectiveMaxDailyBondXp,
-  buildRecentStampCalendar,
   type AchievementCategory,
   type DailyCompanionQuota,
   type EvaluatedAchievement,
@@ -30,6 +32,9 @@ export interface SettlingAchievementsModalProps {
   sealedToday: boolean;
   onStartSettlingRitual: () => void;
   initialTab?: "checkin" | "achievements";
+  activeMascotName?: string;
+  onClaimAchievementReward?: (achievementId: string, rewardXp: number) => void;
+  onClaimAllAchievementRewards?: () => void;
 }
 
 function formatTimeShort(ts: number): string {
@@ -56,6 +61,9 @@ export function SettlingAchievementsModal({
   sealedToday,
   onStartSettlingRitual,
   initialTab = "checkin",
+  activeMascotName,
+  onClaimAchievementReward,
+  onClaimAllAchievementRewards,
 }: SettlingAchievementsModalProps) {
   const prefersReduced = useReducedMotion();
   const [activeTab, setActiveTab] = useState<"checkin" | "achievements">(initialTab);
@@ -70,6 +78,16 @@ export function SettlingAchievementsModal({
     [achievements]
   );
 
+  const unclaimedSummary = useMemo(
+    () => countUnclaimedAchievementRewards(achievements),
+    [achievements]
+  );
+
+  const completionPct = useMemo(
+    () => (achievements.length > 0 ? Math.round((unlockedCount / achievements.length) * 100) : 0),
+    [unlockedCount, achievements.length]
+  );
+
   const calendarDays = useMemo(
     () => buildRecentStampCalendar(log, todayKey, 14),
     [log, todayKey]
@@ -81,6 +99,9 @@ export function SettlingAchievementsModal({
         ? achievements
         : achievements.filter((a) => a.def.category === categoryFilter);
     return [...list].sort((a, b) => {
+      const aClaimable = a.unlocked && !a.claimed ? 1 : 0;
+      const bClaimable = b.unlocked && !b.claimed ? 1 : 0;
+      if (aClaimable !== bClaimable) return bClaimable - aClaimable;
       if (a.unlocked !== b.unlocked) return a.unlocked ? -1 : 1;
       return b.progressPct - a.progressPct;
     });
@@ -120,13 +141,16 @@ export function SettlingAchievementsModal({
                   src="/mascot/emblems/achievement-medallion.svg"
                   alt=""
                   aria-hidden="true"
-                  className="w-9 h-9 object-contain shrink-0 select-none" loading="lazy" decoding="async" />
+                  className="w-9 h-9 object-contain shrink-0 select-none"
+                  loading="lazy"
+                  decoding="async"
+                />
                 <div className="min-w-0">
                   <h2 className="font-serif-editorial text-base font-bold text-[var(--text-main)] leading-tight">
                     定心打卡與成就錄
                   </h2>
                   <p className="text-[11px] text-[var(--text-muted)] mt-0.5">
-                    已解鎖 {unlockedCount} / {achievements.length} 枚書房徽章 · Lv.{tier.level}{" "}
+                    已解鎖 {unlockedCount} / {achievements.length} 枚書房徽章（{completionPct}%）· Lv.{tier.level}{" "}
                     {tier.title}
                   </p>
                 </div>
@@ -204,6 +228,17 @@ export function SettlingAchievementsModal({
                   <span>
                     書房成就 ({unlockedCount}/{achievements.length})
                   </span>
+                  {unclaimedSummary.count > 0 && (
+                    <span
+                      className={`px-1.5 py-0.5 rounded-full text-[10px] font-mono font-bold leading-none ${
+                        activeTab === "achievements"
+                          ? "bg-white/25 text-white"
+                          : "bg-[var(--accent-cinnabar)] text-white"
+                      }`}
+                    >
+                      {unclaimedSummary.count}
+                    </span>
+                  )}
                 </button>
               </div>
             </div>
@@ -220,7 +255,10 @@ export function SettlingAchievementsModal({
                           src="/mascot/emblems/study-tea-cup.svg"
                           alt=""
                           aria-hidden="true"
-                          className="w-4 h-4 object-contain select-none" loading="lazy" decoding="async" />
+                          className="w-4 h-4 object-contain select-none"
+                          loading="lazy"
+                          decoding="async"
+                        />
                         <span className="font-serif-editorial text-xs font-bold text-[var(--text-main)]">
                           今日互動默契額度（午夜重置）
                         </span>
@@ -298,7 +336,10 @@ export function SettlingAchievementsModal({
                               <img
                                 src="/mascot/emblems/cinnabar-seal-hanko.svg"
                                 alt="已落印"
-                                className="w-6 h-6 object-contain select-none" loading="lazy" decoding="async" />
+                                className="w-6 h-6 object-contain select-none"
+                                loading="lazy"
+                                decoding="async"
+                              />
                             ) : (
                               <span className="w-6 h-6 rounded-md border border-[var(--border-subtle)]/80 flex items-center justify-center text-[11px] font-mono text-[var(--text-muted)]">
                                 {day.dayNum}
@@ -330,7 +371,10 @@ export function SettlingAchievementsModal({
                           src="/mascot/emblems/celadon-lantern.svg"
                           alt=""
                           aria-hidden="true"
-                          className="w-10 h-10 mx-auto object-contain opacity-85" loading="lazy" decoding="async" />
+                          className="w-10 h-10 mx-auto object-contain opacity-85"
+                          loading="lazy"
+                          decoding="async"
+                        />
                         <p className="text-xs font-medium text-[var(--text-secondary)]">
                           尚未留下定心打卡紀錄
                         </p>
@@ -351,7 +395,10 @@ export function SettlingAchievementsModal({
                                 <img
                                   src={mascot.avatarSrc}
                                   alt={mascot.nameZh}
-                                  className="w-8 h-8 object-contain shrink-0 select-none" loading="lazy" decoding="async" />
+                                  className="w-8 h-8 object-contain shrink-0 select-none"
+                                  loading="lazy"
+                                  decoding="async"
+                                />
                                 <div className="min-w-0">
                                   <div className="text-xs font-bold text-[var(--text-main)] truncate">
                                     {entry.modeLabel}
@@ -373,7 +420,31 @@ export function SettlingAchievementsModal({
                 </>
               ) : (
                 <>
-                  {/* 4-Category Filter Pills */}
+                  {/* Claimable Achievement XP Banner */}
+                  {unclaimedSummary.count > 0 && onClaimAllAchievementRewards && (
+                    <div className="rounded-xl pill-gold border border-[var(--accent-gold)]/65 px-3.5 py-2.5 flex items-center justify-between gap-2.5">
+                      <div className="flex items-center gap-2 min-w-0">
+                        <Gift className="w-4 h-4 tone-cinnabar shrink-0" />
+                        <div className="min-w-0">
+                          <p className="text-xs font-serif-editorial font-bold text-[var(--text-main)] truncate">
+                            有 {unclaimedSummary.count} 枚成就獎勵待領取（+{unclaimedSummary.totalXp} XP）
+                          </p>
+                          <p className="text-[11px] text-[var(--text-secondary)] truncate">
+                            將全數注入目前值守的{activeMascotName || "書房靈獸"}默契值
+                          </p>
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={onClaimAllAchievementRewards}
+                        className="px-3 py-1.5 rounded-lg bg-[var(--accent-cinnabar)] text-white text-[11px] font-serif-editorial font-bold hover:opacity-90 transition-opacity cursor-pointer shrink-0"
+                      >
+                        一鍵領取
+                      </button>
+                    </div>
+                  )}
+
+                  {/* 5-Category Filter Pills */}
                   <div className="flex items-center gap-1.5 flex-wrap">
                     {(
                       [
@@ -381,6 +452,7 @@ export function SettlingAchievementsModal({
                         { id: "settling", label: "定心打卡" },
                         { id: "companion", label: "靈獸互動" },
                         { id: "study", label: "書房雅趣" },
+                        { id: "occasion", label: "歲時奇遇" },
                         { id: "milestone", label: "養成里程碑" },
                       ] as const
                     ).map((cat) => {
@@ -404,68 +476,106 @@ export function SettlingAchievementsModal({
 
                   {/* Achievement Cards */}
                   <div className="space-y-2">
-                    {filteredAchievements.map((item) => (
-                      <div
-                        key={item.def.id}
-                        className={`rounded-xl border p-3 flex items-start gap-3 transition-colors ${
-                          item.unlocked
-                            ? "surface-elevated border-[var(--accent-gold)]/55"
-                            : "surface-elevated border-[var(--border-subtle)] opacity-85"
-                        }`}
-                      >
+                    {filteredAchievements.map((item) => {
+                      const rarityMeta = ACHIEVEMENT_RARITY_META[item.def.rarity];
+                      const isSecretLocked = Boolean(item.def.hidden && !item.unlocked);
+                      const canClaim = item.unlocked && !item.claimed && Boolean(onClaimAchievementReward);
+
+                      return (
                         <div
-                          className={`w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 ${
-                            item.unlocked
-                              ? "pill-gold border-[var(--accent-gold)]/50"
-                              : "bg-[var(--bg-card)] border-[var(--border-subtle)] grayscale opacity-60"
+                          key={item.def.id}
+                          className={`rounded-xl border p-3 flex items-start gap-3 transition-colors ${
+                            canClaim
+                              ? "pill-gold border-[var(--accent-cinnabar)]/60"
+                              : item.unlocked
+                              ? "surface-elevated border-[var(--accent-gold)]/55"
+                              : "surface-elevated border-[var(--border-subtle)] opacity-85"
                           }`}
                         >
-                          <img
-                            src={item.def.emblemSrc}
-                            alt=""
-                            aria-hidden="true"
-                            className="w-7 h-7 object-contain select-none" loading="lazy" decoding="async" />
-                        </div>
-
-                        <div className="min-w-0 flex-1 space-y-1">
-                          <div className="flex items-center justify-between gap-2">
-                            <div className="flex items-center gap-1.5 min-w-0">
-                              <span className="font-serif-editorial text-xs font-bold text-[var(--text-main)] truncate">
-                                {item.def.title}
-                              </span>
-                              <span className="text-[11px] px-1.5 py-0.5 rounded bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-muted)] shrink-0">
-                                {item.def.categoryLabel}
-                              </span>
-                            </div>
-                            {item.unlocked ? (
-                              <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md pill-gold text-[11px] font-bold shrink-0">
-                                <Check className="w-2.5 h-2.5" />
-                                已解鎖
-                              </span>
+                          <div
+                            className={`w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 ${
+                              item.unlocked
+                                ? "pill-gold border-[var(--accent-gold)]/50"
+                                : "bg-[var(--bg-card)] border-[var(--border-subtle)] grayscale opacity-60"
+                            }`}
+                          >
+                            {isSecretLocked ? (
+                              <Lock className="w-4 h-4 text-[var(--text-muted)]" />
                             ) : (
-                              <span className="text-[11px] font-mono text-[var(--text-muted)] shrink-0">
-                                {item.progress}/{item.target} {item.def.unit}
-                              </span>
+                              <img
+                                src={item.def.emblemSrc}
+                                alt=""
+                                aria-hidden="true"
+                                className="w-7 h-7 object-contain select-none"
+                                loading="lazy"
+                                decoding="async"
+                              />
                             )}
                           </div>
 
-                          <p className="text-[11px] text-[var(--text-secondary)] leading-snug">
-                            {item.def.desc}
-                          </p>
+                          <div className="min-w-0 flex-1 space-y-1">
+                            <div className="flex items-center justify-between gap-2">
+                              <div className="flex items-center gap-1.5 min-w-0 flex-wrap">
+                                <span className="font-serif-editorial text-xs font-bold text-[var(--text-main)] truncate">
+                                  {isSecretLocked ? "隱藏奇遇徽章" : item.def.title}
+                                </span>
+                                <span
+                                  className={`text-[10.5px] px-1.5 py-0.5 rounded font-serif-editorial font-bold shrink-0 ${rarityMeta.pillClass}`}
+                                >
+                                  {rarityMeta.label}
+                                </span>
+                                <span className="text-[10.5px] px-1.5 py-0.5 rounded bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-muted)] shrink-0">
+                                  {item.def.categoryLabel}
+                                </span>
+                              </div>
+                              {canClaim ? (
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    onClaimAchievementReward?.(item.def.id, item.def.rewardXp)
+                                  }
+                                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[var(--accent-cinnabar)] text-white text-[11px] font-mono font-bold hover:opacity-90 transition-opacity cursor-pointer shrink-0"
+                                >
+                                  <Gift className="w-3 h-3" />
+                                  <span>+{item.def.rewardXp} XP</span>
+                                </button>
+                              ) : item.unlocked ? (
+                                <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md pill-gold text-[11px] font-bold shrink-0">
+                                  <Check className="w-2.5 h-2.5" />
+                                  {item.claimed ? "已領獎" : "已解鎖"}
+                                </span>
+                              ) : (
+                                <span className="text-[11px] font-mono text-[var(--text-muted)] shrink-0">
+                                  {item.progress}/{item.target} {item.def.unit}
+                                </span>
+                              )}
+                            </div>
 
-                          <div className="w-full h-1.5 rounded-full bg-[var(--border-subtle)] overflow-hidden">
-                            <div
-                              className={`h-full transition-all duration-300 ${
-                                item.unlocked
-                                  ? "bg-[var(--accent-gold)]"
-                                  : "bg-[var(--accent-brand)]"
-                              }`}
-                              style={{ width: `${item.progressPct}%` }}
-                            />
+                            <p className="text-[11px] text-[var(--text-secondary)] leading-snug">
+                              {isSecretLocked
+                                ? item.def.hiddenHint ?? "在特定時節或機緣下探索書房解鎖。"
+                                : item.def.desc}
+                            </p>
+
+                            <div className="flex items-center gap-2 pt-0.5">
+                              <div className="flex-1 h-1.5 rounded-full bg-[var(--border-subtle)] overflow-hidden">
+                                <div
+                                  className={`h-full transition-all duration-300 ${
+                                    item.unlocked
+                                      ? "bg-[var(--accent-gold)]"
+                                      : "bg-[var(--accent-brand)]"
+                                  }`}
+                                  style={{ width: `${item.progressPct}%` }}
+                                />
+                              </div>
+                              <span className="text-[10.5px] font-mono text-[var(--text-muted)] shrink-0">
+                                +{item.def.rewardXp} XP
+                              </span>
+                            </div>
                           </div>
                         </div>
-                      </div>
-                    ))}
+                      );
+                    })}
                   </div>
                 </>
               )}

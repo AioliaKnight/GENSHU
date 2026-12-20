@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, m, useAnimationControls, useReducedMotion } from "framer-motion";
 import {
   Award,
@@ -8,6 +8,7 @@ import {
   Check,
   ChevronRight,
   Flame,
+  Gift,
   MessageCircle,
   HelpCircle,
   Lock,
@@ -52,6 +53,11 @@ import {
   type TrioSkitDialogue,
 } from "@/lib/mascot/mascotCompanionBank";
 import {
+  resolveActiveMascotOccasion,
+  type MascotOccasionBirthInfo,
+  type MascotOccasionMatch,
+} from "@/lib/mascot/mascotOccasionBank";
+import {
   DAILY_INTERACTION_XP,
   getEffectiveDailyLimits,
   getEffectiveMaxDailyBondXp,
@@ -92,7 +98,12 @@ export interface CompanionDockCardProps {
   recent7Days: CalendarStampDay[];
   unlockedAchievementCount: number;
   totalAchievementCount: number;
+  unclaimedAchievementCount?: number;
   activeName?: string;
+  activeBirth?: MascotOccasionBirthInfo | null;
+  daysSinceLastVisit?: number;
+  onClaimOccasionBonus?: (occasion: MascotOccasionMatch) => number;
+  onTrackCompanionActivity?: (kind: "chat" | "skit" | "talisman" | "pose" | "combo_x5") => void;
 }
 
 export function CompanionDockCard({
@@ -109,7 +120,12 @@ export function CompanionDockCard({
   recent7Days,
   unlockedAchievementCount,
   totalAchievementCount,
+  unclaimedAchievementCount = 0,
   activeName,
+  activeBirth,
+  daysSinceLastVisit = 0,
+  onClaimOccasionBonus,
+  onTrackCompanionActivity,
 }: CompanionDockCardProps) {
   const prefersReduced = useReducedMotion();
   const mascot = GENSHU_MASCOT_TRIO[activeMascot];
@@ -122,6 +138,16 @@ export function CompanionDockCard({
   const effectiveMaxXp = getEffectiveMaxDailyBondXp(tier.level);
   const trioResonance = resolveTrioResonance(mascotBondXp);
   const vitality = resolveCompanionVitality(dailyQuota, sealedToday);
+  const activeOccasion = useMemo(
+    () =>
+      resolveActiveMascotOccasion({
+        birth: activeBirth,
+        userName: activeName,
+        streakCount,
+        daysSinceLastVisit,
+      }),
+    [activeBirth, activeName, streakCount, daysSinceLastVisit]
+  );
 
   const [poseKey, setPoseKey] = useState<MascotPoseKey>("idle");
   const [showDossier, setShowDossier] = useState(false);
@@ -158,6 +184,7 @@ export function CompanionDockCard({
   const jokeCursorRef = useRef<Record<MascotId, number>>({ xuanhu: 0, shuhe: 0, yaoni: 0 });
   const talismanCursorRef = useRef<Record<MascotId, number>>({ xuanhu: 0, shuhe: 0, yaoni: 0 });
   const lv5CursorRef = useRef<Record<MascotId, number>>({ xuanhu: 0, shuhe: 0, yaoni: 0 });
+  const occasionCursorRef = useRef<Record<MascotId, number>>({ xuanhu: 0, shuhe: 0, yaoni: 0 });
   const chatCursorRef = useRef<Record<MascotId, number>>({
     xuanhu: Math.floor(Date.now() / 60_000) % 15,
     shuhe: Math.floor(Date.now() / 60_000) % 15,
@@ -223,15 +250,23 @@ export function CompanionDockCard({
 
   // Refresh greeting line & reset transient mini-stage when switching active mascot
   useEffect(() => {
+    setActiveTalisman(null);
+    setComboCount(0);
+    if (activeOccasion) {
+      const occPool = activeOccasion.linesByMascot[activeMascot];
+      const occLine = occPool[new Date().getHours() % occPool.length] || occPool[0];
+      setPoseKey(activeOccasion.kind === "scenario" ? "idle" : activeOccasion.pose);
+      setSpeechTag(`${activeOccasion.kindLabel} · ${activeOccasion.title}`);
+      setSpeechLine(occLine);
+      return;
+    }
     const period = resolveShichenPeriod();
     const whispers = MASCOT_SHICHEN_WHISPERS[period][activeMascot];
     const line = whispers[new Date().getDate() % whispers.length] || MASCOT_POKE_BANTER[activeMascot][0];
     setPoseKey("idle");
-    setActiveTalisman(null);
-    setComboCount(0);
     setSpeechTag(`${mascot.nameZh} · Lv.${tier.level} ${tier.title}`);
     setSpeechLine(line);
-  }, [activeMascot, mascot.nameZh, tier.level, tier.title]);
+  }, [activeMascot, mascot.nameZh, tier.level, tier.title, activeOccasion]);
 
   const triggerBounce = (
     style: "pet" | "combo" | "snack" | "joke" | "slip" | "mood" | "full" | "chat" | "skit" | "talisman" | "inspire"
@@ -383,6 +418,7 @@ export function CompanionDockCard({
 
     // Combo x5 super blush or x3 blush trigger — works even after quota full for pure interactive fun!
     if (nextCombo >= 5 && nextCombo % 5 === 0) {
+      onTrackCompanionActivity?.("combo_x5");
       const comboBonus = onClaimComboBonus ? onClaimComboBonus() : 0;
       const totalGain = (earnedXp ? DAILY_INTERACTION_XP.pet : 0) + comboBonus;
       const pool = MASCOT_COMBO_REACTIONS[activeMascot].x5;
@@ -525,6 +561,7 @@ export function CompanionDockCard({
 
   // --- Free-Play 1-on-1 Casual Chat (45 Dialogues, 15 per Mascot) ---
   const handleCasualChat = () => {
+    onTrackCompanionActivity?.("chat");
     const pool = MASCOT_CHAT_DIALOGUES[activeMascot];
     const idx = chatCursorRef.current[activeMascot] % pool.length;
     chatCursorRef.current[activeMascot] = idx + 1;
@@ -571,6 +608,7 @@ export function CompanionDockCard({
   };
 
   const handleCyclePose = () => {
+    onTrackCompanionActivity?.("pose");
     const curIdx = POSE_SHOWCASE_ORDER.indexOf(poseKey);
     const nextPose = POSE_SHOWCASE_ORDER[(curIdx + 1) % POSE_SHOWCASE_ORDER.length];
     const nextLabel = POSE_LABELS[nextPose];
@@ -599,6 +637,7 @@ export function CompanionDockCard({
 
   // --- Lv.1-Unlocked Categorized Trio Mini-Theater (36 Episodes) ---
   const handlePlayTrioSkit = (forcedCategory?: "全部" | TrioSkitCategory) => {
+    onTrackCompanionActivity?.("skit");
     const targetCategory = forcedCategory ?? skitCategory;
     if (forcedCategory) {
       setSkitCategory(forcedCategory);
@@ -631,6 +670,7 @@ export function CompanionDockCard({
       showLockedPerkFeedback(4, "靈獸御守錦囊");
       return;
     }
+    onTrackCompanionActivity?.("talisman");
     const pool = MASCOT_BLESSING_TALISMANS[activeMascot];
     const idx = talismanCursorRef.current[activeMascot] % pool.length;
     talismanCursorRef.current[activeMascot] += 1;
@@ -645,6 +685,37 @@ export function CompanionDockCard({
     spawnBurst(burst.particles, burst.ripples);
     triggerBounce("talisman");
     showToastBadge("親批御守", "gold");
+  };
+
+  const handleOccasionInteract = () => {
+    if (!activeOccasion) return;
+    const pool = activeOccasion.linesByMascot[activeMascot];
+    const idx = occasionCursorRef.current[activeMascot] % pool.length;
+    occasionCursorRef.current[activeMascot] += 1;
+    const line = pool[idx];
+
+    const canClaimGift = activeOccasion.bonusXp > 0 && !dailyQuota.occasionBonusClaimed;
+    const gained = canClaimGift && onClaimOccasionBonus ? onClaimOccasionBonus(activeOccasion) : 0;
+
+    setActiveSkit(null);
+    setDrawnSlip(null);
+    setActiveTalisman(null);
+    setPoseKey(gained > 0 ? "celebrate" : activeOccasion.pose);
+    setSpeechTag(
+      gained > 0
+        ? `${activeOccasion.kindLabel} · 已收下賀禮 +${gained} XP`
+        : `${activeOccasion.kindLabel} · ${activeOccasion.title}`
+    );
+    setSpeechLine(line);
+    if (gained > 0) {
+      const burst = createActionSparkBurst("levelup");
+      spawnBurst(burst.particles, burst.ripples);
+      triggerBounce("combo");
+      showToastBadge(`${activeOccasion.title} +${gained} XP`, "gold");
+    } else {
+      triggerBounce("chat");
+      showToastBadge(activeOccasion.title, activeOccasion.tone === "cinnabar" ? "cinnabar" : "brand");
+    }
   };
 
   const handleReadLevelFiveWhisper = () => {
@@ -1137,7 +1208,61 @@ export function CompanionDockCard({
         )}
       </AnimatePresence>
 
-      {/* Mascot Multi-Pose Stage (10 Poses incl. Inspire & Blush Combo + Heart Burst Engine + Lv.4 Orbital Aura) + Live Speech Bubble */}
+      {/* Contextual Occasion Ribbon (Birthday / Holiday / Solar Term / Life Scenario) */}
+      {activeOccasion && (
+        <div
+          className={`rounded-xl border px-3 py-2 flex items-center justify-between gap-2.5 ${
+            activeOccasion.tone === "cinnabar"
+              ? "pill-cinnabar border-[var(--accent-cinnabar)]/55"
+              : activeOccasion.tone === "gold"
+              ? "pill-gold border-[var(--accent-gold)]/60"
+              : "surface-elevated border-[var(--accent-brand)]/45"
+          }`}
+        >
+          <div className="flex items-center gap-2 min-w-0">
+            <span
+              className={`px-1.5 py-0.5 rounded-md text-[10.5px] font-serif-editorial font-bold shrink-0 ${
+                activeOccasion.tone === "cinnabar"
+                  ? "bg-[var(--accent-cinnabar)] text-white"
+                  : activeOccasion.tone === "gold"
+                  ? "bg-[var(--accent-gold)] text-white"
+                  : "bg-[var(--accent-brand)] text-white"
+              }`}
+            >
+              {activeOccasion.kindLabel}
+            </span>
+            <div className="min-w-0">
+              <p className="font-serif-editorial text-xs font-bold text-[var(--text-main)] truncate">
+                {activeOccasion.title}
+              </p>
+              <p className="text-[11px] text-[var(--text-secondary)] truncate">
+                {activeOccasion.subtitle}
+              </p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={handleOccasionInteract}
+            className={`px-2.5 py-1 rounded-lg text-[11px] font-serif-editorial font-bold inline-flex items-center gap-1 transition-opacity hover:opacity-90 cursor-pointer shrink-0 ${
+              activeOccasion.bonusXp > 0 && !dailyQuota.occasionBonusClaimed
+                ? "bg-[var(--accent-cinnabar)] text-white"
+                : "bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-main)]"
+            }`}
+          >
+            {activeOccasion.bonusXp > 0 && !dailyQuota.occasionBonusClaimed ? (
+              <>
+                <Gift className="w-3 h-3" />
+                <span>收下賀禮 +{activeOccasion.bonusXp} XP</span>
+              </>
+            ) : (
+              <span>再聽一句</span>
+            )}
+          </button>
+        </div>
+      )}
+
+            {/* Mascot Multi-Pose Stage (10 Poses incl. Inspire & Blush Combo + Heart Burst Engine + Lv.4 Orbital Aura) + Live Speech Bubble */}
       <div className="flex items-start gap-3.5 rounded-xl surface-elevated border border-[var(--border-subtle)] p-3.5">
         <div className="relative shrink-0">
           {/* Lv.4+ Unlocked Song-Kiln Rotating Star-Orbit Aura Ring */}
@@ -1801,6 +1926,11 @@ export function CompanionDockCard({
           <span>
             打卡與成就 ({unlockedAchievementCount}/{totalAchievementCount})
           </span>
+          {unclaimedAchievementCount > 0 && (
+            <span className="px-1.5 py-0.5 rounded-full bg-[var(--accent-cinnabar)] text-white text-[10px] font-mono font-bold leading-none">
+              待領 {unclaimedAchievementCount}
+            </span>
+          )}
           <ChevronRight className="w-3 h-3 opacity-80" />
         </button>
       </div>

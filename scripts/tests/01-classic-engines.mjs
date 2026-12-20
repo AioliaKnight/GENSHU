@@ -2817,4 +2817,88 @@ export async function run(ctx) {
       assert.ok(checks.size >= 4, `5-year ${dom} falsifiableChecks must be diversified (>=4 unique, got ${checks.size})`);
     }
   });
+
+  await test("93. Mascot Occasion Bank (Birthday, 12 Holidays, 24 Solar Terms, 7 Scenarios) & 32-Achievement Reward System", async () => {
+    const {
+      resolveActiveMascotOccasion,
+      MASCOT_HOLIDAY_BANK,
+      MASCOT_SCENARIO_BANK,
+    } = await import("../../src/lib/mascot/mascotOccasionBank.ts");
+    const {
+      COMPANION_ACHIEVEMENTS,
+      DEFAULT_COMPANION_STATS,
+      evaluateAchievements,
+      countUnclaimedAchievementRewards,
+    } = await import("../../src/lib/mascot/companionAchievements.ts");
+
+    assert.equal(Object.keys(MASCOT_HOLIDAY_BANK).length, 12, "Must define all 12 holiday occasion sets");
+    assert.equal(Object.keys(MASCOT_SCENARIO_BANK).length, 7, "Must define all 7 life scenario sets");
+
+    // Solar Birthday priority over Christmas
+    const bday = resolveActiveMascotOccasion({
+      now: new Date(2026, 11, 25, 10, 0),
+      birth: { month: 12, day: 25, calendarType: "solar" },
+      userName: "玄友",
+    });
+    assert.ok(bday && bday.kind === "birthday" && bday.bonusXp === 8, "Solar birthday must take highest priority with +8 XP");
+    assert.ok(bday.linesByMascot.xuanhu[0].includes("玄友"), "Birthday quote must interpolate user name");
+
+    // Christmas holiday detection
+    const xmas = resolveActiveMascotOccasion({ now: new Date(2026, 11, 25, 10, 0) });
+    assert.ok(xmas && xmas.kind === "holiday" && xmas.title === "冬夜聖禮" && xmas.bonusXp === 5, "Christmas must resolve cleanly");
+
+    // Lunar New Year 2026 (2026-02-17 = 正月初一)
+    const cny = resolveActiveMascotOccasion({ now: new Date(2026, 1, 17, 10, 0) });
+    assert.ok(cny && cny.kind === "holiday" && cny.title === "新春開泰", "Lunar New Year 2026-02-17 must resolve cleanly");
+
+    // Winter Solstice 2026 (2026-12-22 = 冬至)
+    const solstice = resolveActiveMascotOccasion({ now: new Date(2026, 11, 22, 10, 0) });
+    assert.ok(solstice && solstice.kind === "solar_term" && solstice.title.includes("冬至"), "Solar term 冬至 must resolve cleanly");
+
+    // Comeback scenario
+    const comeback = resolveActiveMascotOccasion({
+      now: new Date(2026, 5, 10, 14, 0),
+      daysSinceLastVisit: 5,
+    });
+    assert.ok(comeback && comeback.kind === "scenario" && comeback.title === "久別重逢", "Comeback scenario must trigger after >=3 days away");
+
+    // Zero-Emoji hygiene across all holiday & scenario quotes
+    const emojiRe = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;
+    for (const def of [...Object.values(MASCOT_HOLIDAY_BANK), ...Object.values(MASCOT_SCENARIO_BANK)]) {
+      for (const id of ["xuanhu", "shuhe", "yaoni"]) {
+        assert.ok(def.lines[id].length >= 2, `${def.id}.${id} must have >=2 quotes`);
+        for (const line of def.lines[id]) {
+          assert.equal(emojiRe.test(line), false, `Zero-Emoji violation in ${def.id}.${id}: ${line}`);
+        }
+      }
+    }
+
+    // 32-Achievement System & Claimable Rewards
+    assert.equal(COMPANION_ACHIEVEMENTS.length, 32, "Must have 32 achievements across 5 categories");
+    const uniqueIds = new Set(COMPANION_ACHIEVEMENTS.map((a) => a.id));
+    assert.equal(uniqueIds.size, 32, "All 32 achievement IDs must be unique");
+    const cats = new Set(COMPANION_ACHIEVEMENTS.map((a) => a.category));
+    assert.equal(cats.size, 5, "Must cover all 5 achievement categories including occasion");
+
+    const evaluated = evaluateAchievements({
+      metrics: { totalSessions: 1, uniqueDays: 1, currentStreak: 1, bestStreak: 1, todayCount: 1 },
+      stats: {
+        ...DEFAULT_COMPANION_STATS,
+        pets: 5,
+        comboTriggers: 1,
+        birthdaysCelebrated: 1,
+        occasionsCelebrated: 1,
+      },
+      bondXp: 20,
+      maxMascotXp: 20,
+      trioMinLevel: 1,
+      claimedIds: ["first_seal"],
+    });
+    const bdayAch = evaluated.find((a) => a.def.id === "birthday_wish");
+    const firstSeal = evaluated.find((a) => a.def.id === "first_seal");
+    assert.ok(bdayAch && bdayAch.unlocked && !bdayAch.claimed, "birthday_wish must unlock and remain claimable");
+    assert.ok(firstSeal && firstSeal.unlocked && firstSeal.claimed, "first_seal must reflect claimed state");
+    const unclaimed = countUnclaimedAchievementRewards(evaluated);
+    assert.ok(unclaimed.count >= 3 && unclaimed.totalXp >= 35, `Expected >=3 unclaimed rewards (>=35 XP), got ${unclaimed.count} / ${unclaimed.totalXp}`);
+  });
 }
