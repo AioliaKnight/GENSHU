@@ -6,6 +6,8 @@ export type AcademyQuizMode =
   | "combo"
   | "scenario"
   | "symbol"
+  | "position"
+  | "court"
   | "sprint";
 
 export type AcademyDifficulty = "standard" | "advanced" | "master";
@@ -31,6 +33,19 @@ export interface AcademyComboQuestion {
   cardAReversed?: boolean;
   cardBId: string;
   cardBReversed?: boolean;
+  question: string;
+  options: string[];
+  correctIndex: number;
+  explanation: string;
+}
+
+export interface AcademyMasteryQuestion {
+  id: string;
+  difficulty: "advanced" | "master";
+  category: string;
+  cardId: string;
+  reversed?: boolean;
+  contextBox?: string;
   question: string;
   options: string[];
   correctIndex: number;
@@ -392,6 +407,78 @@ export const ACADEMY_SCENARIO_BANK: AcademyScenarioQuestion[] = [
     correctIndex: 1,
     explanation:
       "《力量》頭頂的無限符號與溫柔合上獅口的手勢，代表真正的定力不是強硬壓制，也不是卑微退讓，而是溫柔而不可動搖的內在穩態。",
+  },
+  {
+    id: "sc-17",
+    difficulty: "master",
+    category: "職場博弈",
+    scenario: "個案詢問「同事總是搶功勞，我該正面攤牌嗎？」，抽到《寶劍七》正位。",
+    cardId: "swords-7",
+    reversed: false,
+    question: "這張牌在職場應對上，提醒最務實的策略是什麼？",
+    options: [
+      "在全員大會上直接情緒化揭發對方，不必保留證據",
+      "保持清醒的策略意識與紀錄留存，避免把核心方案毫無保留交出，並懂得用聰明迂迴的方式保護成果",
+      "主動把自己的功勞全部讓給對方以維持表面和平",
+      "立刻遞交辭呈離開公司，不必進行任何交接",
+    ],
+    correctIndex: 1,
+    explanation:
+      "《寶劍七》象徵單兵潛行與策略保留。它提醒在資訊不透明的場合，光靠單純坦率容易吃虧，保留書面紀錄並謹慎分享關鍵資訊是必要的自我保護。",
+  },
+  {
+    id: "sc-18",
+    difficulty: "advanced",
+    category: "生活節奏",
+    scenario: "詢問「為什麼我明明條件不錯，卻對新機會提不起勁？」，抽到《聖杯四》正位。",
+    cardId: "cups-4",
+    reversed: false,
+    question: "牌面人物抱胸低頭忽略雲中伸出的第四只聖杯，揭示的核心狀態是？",
+    options: [
+      "目前身邊完全沒有任何機會出現",
+      "因長期麻木、比較或未消化的倦怠而陷入情緒冷感，視線只盯著眼前的乏味而漏看了身邊新伸出的契機",
+      "代表已經達成人生最高成就，可以永遠休息",
+      "象徵必須立刻搬家才能改善心情",
+    ],
+    correctIndex: 1,
+    explanation:
+      "《聖杯四》不是「沒機會」，而是「心門半關」。先誠實覺察是累了還是對舊模式感到麻木，抬起頭才能看見那只新遞來的聖杯。",
+  },
+  {
+    id: "sc-19",
+    difficulty: "master",
+    category: "關係邊界",
+    scenario: "個案問「這段長期關係是不是該繼續下去？」，在『結果』位抽到《審判》正位。",
+    cardId: "major-20",
+    reversed: false,
+    question: "《審判》在此代表哪一種關鍵轉折？",
+    options: [
+      "一定會遭到外人嚴厲批評而徹底分開",
+      "迎來一段「真相水落石出、必須做出成熟召喚與決定」的時刻——無論是翻篇重生還是告別舊劇本，都需憑覺醒後的真心作答",
+      "只需繼續維持原狀假裝沒問題，時間會解決一切",
+      "純粹代表需要簽署一筆房屋買賣合約",
+    ],
+    correctIndex: 1,
+    explanation:
+      "《審判》吹響號角召喚沉睡者起身。它問的是「經過這一切，你真正醒過來了嗎？」代表無法再逃避內心答案，必須誠實迎接下一階段的召喚。",
+  },
+  {
+    id: "sc-20",
+    difficulty: "advanced",
+    category: "財富心態",
+    scenario: "剛失去一筆收入或計畫喊停，詢問「我該去哪裡找支持？」，抽到《錢幣五》正位。",
+    cardId: "pentacles-5",
+    reversed: false,
+    question: "1909 偉特《錢幣五》雪夜教堂彩繪玻璃的細節，提醒個案什麼？",
+    options: [
+      "教堂大門永遠上鎖，任何求助都是徒勞的",
+      "困頓時容易低頭專注在眼前的風雪與匱乏，反而忽略了近在咫尺的溫暖庇護、同盟或可尋求協助的窗口",
+      "代表應該立刻向銀行借入最大額度的信用貸款",
+      "表示完全不能讓任何人知道自己的難處",
+    ],
+    correctIndex: 1,
+    explanation:
+      "《錢幣五》的彩繪玻璃就在兩人頭頂發光，象徵「支援其實就在身邊，只是困頓讓人不敢抬頭求助」。放下過度硬撐的自尊，正是走出寒冬的第一步。",
   },
 ];
 
@@ -763,6 +850,351 @@ export const ACADEMY_SYMBOL_BANK: AcademySymbolQuestion[] = [
     explanation:
       "《世界》雙杖呼應《魔術師》的單杖，代表創造力已達陰陽平衡；花環既是桂冠成就，也是通往更高一層《愚者》新起點的門戶。",
   },
+  {
+    id: "sy-13",
+    difficulty: "master",
+    category: "卡巴拉與數字",
+    cardId: "major-1",
+    question: "《愚者》（0）到《世界》（XXI）之外，若將大阿爾克那 1–21 號分成三列（每列 7 張），第 1 列（1–7）、第 2 列（8–14）、第 3 列（15–21）在心理旅程中分別對應什麼層次？",
+    options: [
+      "分別對應春、夏、秋三個季節",
+      "意識與世俗自我建立（1–7）、內在心靈與命運淬鍊（8–14）、靈性覺醒與宇宙整合（15–21）",
+      "分別對應火、水、風三種元素，沒有土元素",
+      "僅為印刷排版方便，無任何象徵結構",
+    ],
+    correctIndex: 1,
+    explanation:
+      "經典 3×7 矩陣（愚人之旅）將 1–7 視為「個體化與外在成長」，8–14 視為「內省與蛻變」，15–21 視為「破執與超個人覺醒」。",
+  },
+  {
+    id: "sy-14",
+    difficulty: "advanced",
+    category: "圖像象徵",
+    cardId: "major-4",
+    question: "《皇帝》寶座四角刻有四顆羊頭，袍下卻隱約露出紅色盔甲，這組對比象徵什麼？",
+    options: [
+      "代表他毫無防備之心，極易受人擺布",
+      "羊頭呼應牡羊座的開創決斷，紅袍盔甲顯示秩序與邊界背後具備隨時捍衛立場的行動力與紀律",
+      "象徵他即將退位並放棄所有責任",
+      "純粹代表對戶外畜牧業的興趣",
+    ],
+    correctIndex: 1,
+    explanation:
+      "《皇帝》對應牡羊座與火星守護，四羊頭強調穩定架構與開創意志；內著盔甲代表真正的界線必須由清晰的執行力來守護。",
+  },
+  {
+    id: "sy-15",
+    difficulty: "master",
+    category: "星象對應",
+    cardId: "major-14",
+    question: "《節制》天使雙足一腳立於大地、一腳踏入水中，在黃金黎明占星對應中屬於哪個星座？",
+    options: [
+      "金牛座",
+      "射手座——以遠大的願景與整合視角，將對立的水火元素調和為高階煉金",
+      "天蠍座",
+      "巨蟹座",
+    ],
+    correctIndex: 1,
+    explanation:
+      "《節制》對應射手座（火象變動），天使將兩杯流體斜向反覆傾倒，象徵透過不斷試錯校準，在現實與靈感之間調出最適合自己的中道比例。",
+  },
+  {
+    id: "sy-16",
+    difficulty: "master",
+    category: "卡巴拉與數字",
+    cardId: "pentacles-1",
+    question: "四張小阿爾克那「王牌（Ace）」在卡巴拉生命之樹中，共同對應頂端的哪一個質點？",
+    options: [
+      "Kether（王冠）——代表四大元素尚未分化、最純粹的原始種子與源頭潛能",
+      "Malkuth（王國）——代表完全落地的物質終點",
+      "Yesod（基礎）——代表夢境與潛意識反映",
+      "Hod（榮耀）——代表理性分析與語言邏輯",
+    ],
+    correctIndex: 0,
+    explanation:
+      "四張 Ace 皆對應第一質點 Kether（王冠），象徵火、水、風、土四股力量在源頭湧現的純粹起點；十號牌則對應最底層的 Malkuth（王國）。",
+  },
+];
+
+/** 8 Spread Position & Elemental Dignity Questions (real certification exam syllabus) */
+export const ACADEMY_POSITION_BANK: AcademyMasteryQuestion[] = [
+  {
+    id: "pos-1",
+    difficulty: "master",
+    category: "牌位語境",
+    cardId: "major-19",
+    contextBox: "同為《太陽》正位，卻出現在牌陣的『阻礙／挑戰』位置。",
+    question: "這張普遍被視為極正向的牌，在阻礙位時最精準的讀法是什麼？",
+    options: [
+      "因為是好牌，所以阻礙位等於完全沒有阻礙",
+      "可能反映出過度樂觀、曝光過頭、忽略陰影細節，或太急著追求外界掌聲而失去耐心",
+      "代表這件事註定會徹底失敗並陷入憂鬱",
+      "代表抽牌順序出錯，應將《太陽》移到未來結果位",
+    ],
+    correctIndex: 1,
+    explanation:
+      "進階解牌的核心是「牌位決定語境」。極陽的《太陽》落入阻礙位，常代表過度自信、曬傷般的精力透支，或只看表面亮眼卻漏看潛在風險。",
+  },
+  {
+    id: "pos-2",
+    difficulty: "advanced",
+    category: "元素尊貴",
+    cardId: "wands-8",
+    contextBox: "三牌時間流：左《權杖八》（火） × 中《寶劍騎士》（風） × 右《戰車》（水／火張力）。",
+    question: "在「元素尊貴（Elemental Dignity）」規則中，火與風並鄰會產生什麼效應？",
+    options: [
+      "彼此強烈削弱，事情將徹底停擺",
+      "相互強化助燃——整體節奏極快、資訊密集，但需留意衝過頭而缺乏煞車與細節確認",
+      "毫無任何交互作用，各自獨立解讀即可",
+      "代表純粹的情感內耗，與行動速度無關",
+    ],
+    correctIndex: 1,
+    explanation:
+      "火與風同屬陽性主動元素，並排時彼此放大動能，事件往往迅速推進，但也容易因急躁而遺漏重要條款或他人感受。",
+  },
+  {
+    id: "pos-3",
+    difficulty: "master",
+    category: "元素尊貴",
+    cardId: "cups-2",
+    contextBox: "牌陣核心：左《聖杯二》（水） × 中《寶劍五》（風） × 右《權杖四》（火）。",
+    question: "當水元素（情感）與火元素（行動／熱情）夾住中央的風元素時，牌勢提醒我們什麼？",
+    options: [
+      "只要情緒夠強烈，衝突自然會消失",
+      "溫柔連結（水）與穩定熱情（火）正包夾著尖銳衝突（風），若能放下輸贏之爭並回到共同目標，就能化解摩擦",
+      "代表完全無法溝通，必須立即結束合作",
+      "顯示這組牌沒有任何情緒議題",
+    ],
+    correctIndex: 1,
+    explanation:
+      "元素尊貴觀察的是「張力所在」。水火對立但兩側皆具連結與安定意圖，唯有中間《寶劍五》在執著贏得爭辯，因此化解關鍵在於鬆開對錯執念。",
+  },
+  {
+    id: "pos-4",
+    difficulty: "advanced",
+    category: "牌位語境",
+    cardId: "swords-4",
+    contextBox: "在『未來三個月發展結果』位置抽到《寶劍四》正位。",
+    question: "個案期待升遷或突破，卻在結果位看見《寶劍四》，最誠實且有幫助的詮釋是？",
+    options: [
+      "代表三個月內會迎來爆炸性業績成長與連續晉升",
+      "表示短期內不會立刻大躍進，反而會進入一段休養、整理思緒與重蓄能量的平穩期，不宜強求速成",
+      "表示肯定會被公司解雇",
+      "代表必須立刻去醫院接受手術治療",
+    ],
+    correctIndex: 1,
+    explanation:
+      "《寶劍四》是休戰與復原。落在未來位並不代表永遠失敗，而是說明下個階段的核心功課是「先恢復清明與體力」，下一波衝刺才會更穩。",
+  },
+  {
+    id: "pos-5",
+    difficulty: "master",
+    category: "牌位語境",
+    cardId: "major-16",
+    contextBox: "在『行動建議』位置抽到《高塔》正位。",
+    question: "《高塔》通常被視為被動事件，若它落在『主動建議』位，代表個案該怎麼做？",
+    options: [
+      "靜靜等待災難降臨，什麼都不做",
+      "與其等舊框架自己崩塌，不如主動打破已經失靈的慣性、誠實攤牌並重建更真實的結構",
+      "故意激怒身邊所有人製造混亂",
+      "把所有積蓄投入高風險市場",
+    ],
+    correctIndex: 1,
+    explanation:
+      "建議位的《高塔》是「主動拆違建」。自己動手調整不再適合的規則、職責或關係模式，遠比等到被迫崩盤來得從容且有主導權。",
+  },
+  {
+    id: "pos-6",
+    difficulty: "advanced",
+    category: "大牌佔比",
+    cardId: "major-10",
+    contextBox: "一次五張牌陣中，共出現 4 張大阿爾克那與僅 1 張小阿爾克那。",
+    question: "這種牌組結構比例，在專業解牌中傳達了什麼整體訊號？",
+    options: [
+      "純粹是洗牌不均勻，建議全部重抽",
+      "這件事正觸及生命主軸與不可輕忽的深層轉折，外在事件與內在課題的連動極強，難以單靠日常小技巧草率帶過",
+      "代表這只是一件微不足道的日常瑣事",
+      "表示完全沒有個人選擇空間",
+    ],
+    correctIndex: 1,
+    explanation:
+      "大阿爾克那比例過半時，代表當前處於「高權重生命章節」或重大轉捩點；相反若全為小牌，則代表掌控權多在當事人日常行動與具體細節上。",
+  },
+  {
+    id: "pos-7",
+    difficulty: "master",
+    category: "元素缺位",
+    cardId: "pentacles-4",
+    contextBox: "一份六張創業規劃牌陣中，出現 3 張權杖（火）、2 張寶劍（風）、1 張聖杯（水），完全沒有錢幣（土）。",
+    question: "在解盤收尾時，「缺乏土元素（錢幣）」揭示了哪一個最關鍵的盲點？",
+    options: [
+      "團隊缺乏熱情與創意點子",
+      "熱情、構想與願景都到位，但極度缺乏現金流試算、落地時程、法務架構與日常執行紀律",
+      "團隊溝通效率過低且情緒過度敏感",
+      "這個事業不需要任何財務規劃就能自然獲利",
+    ],
+    correctIndex: 1,
+    explanation:
+      "「缺失元素」往往是牌陣裡最珍貴的診斷線索。缺土＝缺少落地與資源根基；缺水＝忽略情感溫度；缺風＝欠缺客觀思辨；缺火＝行動力不足。",
+  },
+  {
+    id: "pos-8",
+    difficulty: "master",
+    category: "牌底暗牌",
+    cardId: "major-18",
+    contextBox: "翻開牌面後，若檢視整副牌最底下的『牌底暗牌（Shadow Card）』，發現是《月亮》正位。",
+    question: "在專業解讀規範中，應如何正確拿捏牌底暗牌的權重？",
+    options: [
+      "用牌底暗牌直接推翻桌面所有正牌的結論",
+      "將其視為潛藏的背景氛圍與未說出口的內心顧慮（低權重輔助），補充表層牌面沒明講的潛意識動機",
+      "只有在抽到壞牌時才看牌底暗牌",
+      "牌底暗牌只用來預測三年後的財運",
+    ],
+    correctIndex: 1,
+    explanation:
+      "牌底暗牌提供「隱性底色」，說明案主在問這個問題時心底隱約的不安或渴望（如《月亮》代表迷惘或恐懼），但核心結論仍以桌面主牌位為準。",
+  },
+];
+
+/** 8 Court Card Psychology & Interpersonal Archetype Questions */
+export const ACADEMY_COURT_BANK: AcademyMasteryQuestion[] = [
+  {
+    id: "ct-1",
+    difficulty: "advanced",
+    category: "宮廷階級",
+    cardId: "wands-11",
+    contextBox: "四張權杖宮廷牌：侍者、騎士、皇后、國王，共同流淌火元素。",
+    question: "若案件出現《權杖侍者》正位，他與《權杖騎士》最大的行動差異是什麼？",
+    options: [
+      "《權杖侍者》是充滿好奇心的新鮮靈感與試水溫起步；《權杖騎士》則是已確立熱忱後全速衝鋒的執行爆發力",
+      "《權杖侍者》比《權杖國王》更擅長管理大型企業",
+      "兩者完全沒有差別，只差在年齡大小",
+      "《權杖侍者》代表完全放棄行動",
+    ],
+    correctIndex: 0,
+    explanation:
+      "侍者負責「接收火花與探索」，尚未承擔長期結果；騎士則具備強烈的推進與闖勁，但也更容易因衝太快而忽略續航。",
+  },
+  {
+    id: "ct-2",
+    difficulty: "master",
+    category: "情感原型",
+    cardId: "cups-13",
+    contextBox: "比較《聖杯皇后》與《聖杯國王》在親密關係中的成熟展現。",
+    question: "《聖杯皇后》能深層同理卻不至於失控，她在牌面上的哪個細節反映出「情緒邊界」？",
+    options: [
+      "她手持一把鋒利長劍戒備所有來訪者",
+      "她凝視著一只密閉精緻的雙耳聖杯，象徵先在內在澄明感受再溫柔回應，而非把所有情緒無邊界地倒給他人",
+      "她背對大海拒絕感受任何情緒",
+      "她身邊堆滿金幣代表只看重物質條件",
+    ],
+    correctIndex: 1,
+    explanation:
+      "四位皇后中唯獨《聖杯皇后》手持「有蓋的聖杯」。這代表高階共情需要「容器與蓋子」——能感受、能滋養，也能保護內在直覺不受混濁情緒淹沒。",
+  },
+  {
+    id: "ct-3",
+    difficulty: "master",
+    category: "職涯領導",
+    cardId: "pentacles-14",
+    contextBox: "在創業合夥人選擇中，抽到《錢幣國王》正位。",
+    question: "這張宮廷牌最擅長在團隊中扮演哪一種不可替代的角色？",
+    options: [
+      "負責臨場即興演講與製造短期話題熱度",
+      "擔任穩健掌舵者——精通資源調度、風險控管、品質標準與長期資產守護",
+      "專注探索抽象哲學與夢境解讀",
+      "擅長快速推翻所有既有流程重新開始",
+    ],
+    correctIndex: 1,
+    explanation:
+      "《錢幣國王》坐在長滿葡萄藤的石座上，象徵「把理想變成穩定永續的現實帝國」。他雖不愛冒無把握的險，卻是最值得託付長期資源的掌舵者。",
+  },
+  {
+    id: "ct-4",
+    difficulty: "advanced",
+    category: "思辨風格",
+    cardId: "swords-13",
+    contextBox: "在『面對複雜談判時應展現的態度』位抽到《寶劍皇后》正位。",
+    question: "《寶劍皇后》與冷漠無情的區別在於？",
+    options: [
+      "她完全不在乎他人感受，只在乎贏得辯論",
+      "她歷經人生考驗後學會用澄明智慧與幽默劃清界線——能一眼看穿敷衍，但不帶惡意報復，只求真相與尊嚴",
+      "她會用哭泣與情緒勒索爭取條件",
+      "她傾向逃避所有需要表態的對話",
+    ],
+    correctIndex: 1,
+    explanation:
+      "《寶劍皇后》一手舉劍直指真相、一手向前攤開邀請誠實對話。她的俐落不是刻薄，而是歷經風雨後換來的清醒與自尊。",
+  },
+  {
+    id: "ct-5",
+    difficulty: "master",
+    category: "逆位宮廷",
+    cardId: "cups-12",
+    reversed: true,
+    contextBox: "詢問曖昧對象的行為模式，抽到《聖杯騎士》逆位。",
+    question: "逆位《聖杯騎士》在感情互動中最需要留意的特質是？",
+    options: [
+      "性格極度務實保守，完全不懂得浪漫表達",
+      "擅長營造心動氛圍與甜言蜜語，但情緒起伏大、容易逃避現實承諾，或在關係中缺乏穩定續航力",
+      "代表對方正在認真規劃長期婚姻與置產",
+      "完全沒有任何感情意願",
+    ],
+    correctIndex: 1,
+    explanation:
+      "《聖杯騎士》正位是溫柔浪漫的追求者；逆位時「水元素過載失衡」，容易停留在曖昧劇本與不切實際的想像裡，遇到責任就退縮。",
+  },
+  {
+    id: "ct-6",
+    difficulty: "advanced",
+    category: "行動比較",
+    cardId: "swords-12",
+    contextBox: "比較《權杖騎士》與《寶劍騎士》兩位高速騎士。",
+    question: "同樣極速前進，驅動這兩位騎士的核心動力有何不同？",
+    options: [
+      "《權杖騎士》由熱情、榮耀感與冒險本能驅動；《寶劍騎士》由邏輯目標、求真渴望與解決問題的急迫感驅動",
+      "《寶劍騎士》比《權杖騎士》更重視身體享受與財富",
+      "《權杖騎士》行動極為緩慢謹慎",
+      "兩者對應相同的元素",
+    ],
+    correctIndex: 0,
+    explanation:
+      "火騎士（權杖）衝的是「想不想贏、好不好玩」，容易半途轉移興趣；風騎士（寶劍）衝的是「對不對、快不快」，容易言詞過利忽略情緒。",
+  },
+  {
+    id: "ct-7",
+    difficulty: "master",
+    category: "宮廷內在化",
+    cardId: "pentacles-11",
+    contextBox: "抽到《錢幣侍者》正位，提問與個人轉職學習有關（非詢問特定他人）。",
+    question: "當宮廷牌代表「個案自己此刻應展現的態度」時，《錢幣侍者》建議怎麼做？",
+    options: [
+      "立刻辭職創業並招募十人團隊",
+      "放下過早追求大成果的焦躁，以謙遜踏實的初學者心態投入一項能長期變現的新技能或認證學習",
+      "完全依賴他人替自己安排進修計畫",
+      "只靠口頭承諾，不必做出具體作品",
+    ],
+    correctIndex: 1,
+    explanation:
+      "宮廷牌不一定是「某個人」，更是「一種處事角色」。《錢幣侍者》捧著星幣專注凝視，是最適合跨領域起步、紮實打地基的學習原型。",
+  },
+  {
+    id: "ct-8",
+    difficulty: "master",
+    category: "宮廷能量",
+    cardId: "wands-13",
+    contextBox: "《權杖皇后》正位出現在『個人魅力與事業定位』位。",
+    question: "她身邊端坐著一隻黑貓，手中同時握著權杖與向日葵，象徵什麼特質？",
+    options: [
+      "代表應該隱藏自己的光芒，低調退居幕後",
+      "既擁有如向日葵般大方燦爛的領導感染力，也保有如黑貓般敏銳獨立的直覺判斷，溫暖而絕不軟弱",
+      "表示完全不適合擔任團隊領導者",
+      "代表過度依賴外界認可才能建立自信",
+    ],
+    correctIndex: 1,
+    explanation:
+      "《權杖皇后》是火元素中「向內成熟又向外發光」的典範——她的自信不必靠打壓別人獲得，而是自帶溫度、幽默感與清楚主見。",
+  },
 ];
 
 export function getAcademyMasteryTitle(correct: number): {
@@ -897,8 +1329,8 @@ export function buildSprintExam(seed: number): SprintExamQuestion[] {
     });
   }
 
-  // 2 Reversed nuance questions
-  for (let i = 0; i < 2; i++) {
+  // 1 Reversed nuance question (exact 10 across 7 certification areas)
+  for (let i = 0; i < 1; i++) {
     const q = buildDynamicCardQuestion("reversed", TAROT_78_DECK, seed + i * 11 + 4, "advanced");
     out.push({
       uid: `sp-rev-${i}`,
@@ -947,19 +1379,45 @@ export function buildSprintExam(seed: number): SprintExamQuestion[] {
     });
   }
 
-  // 2 Symbolism / Astrology / Kabbalah questions
-  for (let i = 0; i < 2; i++) {
-    const sy = ACADEMY_SYMBOL_BANK[(shift + i * 4) % ACADEMY_SYMBOL_BANK.length];
-    out.push({
-      uid: `sp-sy-${i}`,
-      badge: sy.category,
-      cardId: sy.cardId,
-      prompt: sy.question,
-      options: sy.options,
-      correctIndex: sy.correctIndex,
-      explanation: sy.explanation,
-    });
-  }
+  // 1 Symbolism / Astrology / Kabbalah question
+  const sy = ACADEMY_SYMBOL_BANK[shift % ACADEMY_SYMBOL_BANK.length];
+  out.push({
+    uid: "sp-sy-0",
+    badge: sy.category,
+    cardId: sy.cardId,
+    prompt: sy.question,
+    options: sy.options,
+    correctIndex: sy.correctIndex,
+    explanation: sy.explanation,
+  });
 
-  return out;
+  // 1 Spread Position & Elemental Dignity question
+  const pos = ACADEMY_POSITION_BANK[shift % ACADEMY_POSITION_BANK.length];
+  out.push({
+    uid: "sp-pos-0",
+    badge: pos.category,
+    cardId: pos.cardId,
+    cardReversed: pos.reversed,
+    contextBox: pos.contextBox,
+    prompt: pos.question,
+    options: pos.options,
+    correctIndex: pos.correctIndex,
+    explanation: pos.explanation,
+  });
+
+  // 1 Court Card Archetype question
+  const ct = ACADEMY_COURT_BANK[shift % ACADEMY_COURT_BANK.length];
+  out.push({
+    uid: "sp-ct-0",
+    badge: ct.category,
+    cardId: ct.cardId,
+    cardReversed: ct.reversed,
+    contextBox: ct.contextBox,
+    prompt: ct.question,
+    options: ct.options,
+    correctIndex: ct.correctIndex,
+    explanation: ct.explanation,
+  });
+
+  return out.slice(0, 10);
 }

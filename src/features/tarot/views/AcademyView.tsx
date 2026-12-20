@@ -4,6 +4,8 @@ import React, { useEffect, useMemo, useState } from "react";
 import { getTarotArtworkPath, TAROT_78_DECK, type TarotSuit } from "../core";
 import {
   ACADEMY_COMBO_BANK,
+  ACADEMY_COURT_BANK,
+  ACADEMY_POSITION_BANK,
   ACADEMY_SCENARIO_BANK,
   ACADEMY_SYMBOL_BANK,
   buildDynamicCardQuestion,
@@ -17,12 +19,14 @@ import {
   type SprintExamQuestion,
 } from "../core/academyQuizDB";
 import { useTarotApp } from "../app/TarotProvider";
+import { FlashcardLabSection } from "./FlashcardLabSection";
 import type { TarotSpreadId } from "@/lib/types";
 import {
   ArrowRight,
   Award,
   Bookmark,
   BookOpen,
+  BrainCircuit,
   CheckCircle2,
   Compass,
   Flame,
@@ -36,7 +40,7 @@ import {
   XCircle,
 } from "lucide-react";
 
-type AcademySection = "structure" | "spreads" | "practice" | "quiz";
+type AcademySection = "structure" | "spreads" | "practice" | "flashcards" | "quiz";
 type QuizPool = "all" | "major" | "minor";
 
 const MISTAKE_STORAGE_KEY = "genshu_tarot_academy_mistakes_v1";
@@ -49,6 +53,7 @@ const SECTION_TABS: Array<{
   { id: "structure", label: "牌組結構", icon: Layers },
   { id: "spreads", label: "提問牌陣", icon: Compass },
   { id: "practice", label: "正逆心法", icon: Sparkles },
+  { id: "flashcards", label: "記憶翻卡", icon: BrainCircuit },
   { id: "quiz", label: "互動測驗", icon: HelpCircle },
 ];
 
@@ -60,9 +65,11 @@ const QUIZ_MODE_TABS: Array<{
   { id: "visual", label: "盲牌認圖", desc: "從 1909 偉特構圖辨識牌名" },
   { id: "reversed", label: "逆位辨析", desc: "辨別逆位核心提醒與失衡徵兆" },
   { id: "combo", label: "雙牌組合", desc: "兩張牌並排時的張力與交互解讀" },
-  { id: "scenario", label: "個案實戰", desc: "16 題高混淆真實占卜案例" },
-  { id: "symbol", label: "象徵星象", desc: "12 題偉特符號、占星與卡巴拉" },
-  { id: "sprint", label: "10 題段位考", desc: "混合全題型 10 題模擬檢定" },
+  { id: "scenario", label: "個案實戰", desc: "20 題高混淆真實占卜案例" },
+  { id: "symbol", label: "象徵星象", desc: "16 題偉特符號、占星與卡巴拉" },
+  { id: "position", label: "牌位尊貴", desc: "8 題牌位語境與元素尊貴交互" },
+  { id: "court", label: "宮廷人物", desc: "8 題侍者／騎士／皇后／國王原型" },
+  { id: "sprint", label: "10 題段位考", desc: "橫跨 7 大維度 10 題模擬檢定" },
 ];
 
 const DIFFICULTY_OPTIONS: Array<{
@@ -316,6 +323,30 @@ export function AcademyView() {
     return filteredSymbols[(quizSeed - 1) % filteredSymbols.length];
   }, [quizMode, quizSeed, filteredSymbols]);
 
+  const filteredPositions = useMemo(() => {
+    if (difficulty === "master") {
+      return ACADEMY_POSITION_BANK.filter((q) => q.difficulty === "master");
+    }
+    return ACADEMY_POSITION_BANK;
+  }, [difficulty]);
+
+  const filteredCourts = useMemo(() => {
+    if (difficulty === "master") {
+      return ACADEMY_COURT_BANK.filter((q) => q.difficulty === "master");
+    }
+    return ACADEMY_COURT_BANK;
+  }, [difficulty]);
+
+  const positionQuiz = useMemo(() => {
+    if (quizMode !== "position") return null;
+    return filteredPositions[(quizSeed - 1) % filteredPositions.length];
+  }, [quizMode, quizSeed, filteredPositions]);
+
+  const courtQuiz = useMemo(() => {
+    if (quizMode !== "court") return null;
+    return filteredCourts[(quizSeed - 1) % filteredCourts.length];
+  }, [quizMode, quizSeed, filteredCourts]);
+
   const sprintQuestions = useMemo(() => buildSprintExam(sprintSeed), [sprintSeed]);
   const currentSprintQ = sprintQuestions[sprintIdx];
   const sprintFinished = sprintResults.length >= sprintQuestions.length;
@@ -397,7 +428,7 @@ export function AcademyView() {
               塔羅學院・系統知識與高階實戰測驗
             </h2>
             <p className="text-[13.5px] text-[var(--text-secondary)] mt-1 leading-[1.7]">
-              涵蓋 78 張牌組結構、雙牌組合推演、1909 偉特象徵星象與 10 題綜合段位檢定。
+              結合 Leitner 間隔記憶 3D 翻卡、62 題精編題庫（含牌位尊貴／宮廷人物）與 7 維度 10 題段位檢定。
             </p>
           </div>
           <div className="inline-flex items-center gap-2 rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] px-3 py-2 shrink-0">
@@ -413,8 +444,8 @@ export function AcademyView() {
           </div>
         </div>
 
-        {/* 4 Mobile-Friendly Section Tabs */}
-        <div className="grid grid-cols-4 gap-1.5 rounded-xl bg-[var(--bg-card-elevated)] p-1 border border-[var(--border-subtle)]">
+        {/* 5 Mobile-Friendly Section Tabs */}
+        <div className="grid grid-cols-5 gap-1 rounded-xl bg-[var(--bg-card-elevated)] p-1 border border-[var(--border-subtle)]">
           {SECTION_TABS.map((t) => {
             const Icon = t.icon;
             const active = section === t.id;
@@ -676,7 +707,10 @@ export function AcademyView() {
         </div>
       )}
 
-      {/* Section 4: 6-Mode, 3-Tier High-Difficulty Quiz & Sprint Exam */}
+      {/* Section 4: 3D Spaced-Repetition Flashcard Lab (Leitner 5-Box SRS) */}
+      {section === "flashcards" && <FlashcardLabSection />}
+
+      {/* Section 5: 8-Mode, 3-Tier High-Difficulty Quiz & 7-Dimension Sprint Exam */}
       {section === "quiz" && (
         <section className="space-y-4">
           {/* Stats & Mastery Strip */}
@@ -708,7 +742,7 @@ export function AcademyView() {
           </div>
 
           <div className="surface-card rounded-2xl p-4 sm:p-6 space-y-4">
-            {/* 6 Quiz Mode Selector */}
+            {/* 8 Quiz Mode Selector */}
             <div className="space-y-2">
               <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
                 {QUIZ_MODE_TABS.map((m) => (
@@ -828,6 +862,18 @@ export function AcademyView() {
                     <span className="text-[12px] text-[var(--text-muted)] tabular-nums ml-1">
                       第 {((quizSeed - 1) % filteredSymbols.length) + 1} /{" "}
                       {filteredSymbols.length} 題
+                    </span>
+                  )}
+                  {quizMode === "position" && (
+                    <span className="text-[12px] text-[var(--text-muted)] tabular-nums ml-1">
+                      第 {((quizSeed - 1) % filteredPositions.length) + 1} /{" "}
+                      {filteredPositions.length} 題
+                    </span>
+                  )}
+                  {quizMode === "court" && (
+                    <span className="text-[12px] text-[var(--text-muted)] tabular-nums ml-1">
+                      第 {((quizSeed - 1) % filteredCourts.length) + 1} /{" "}
+                      {filteredCourts.length} 題
                     </span>
                   )}
                 </div>
@@ -1052,7 +1098,7 @@ export function AcademyView() {
               );
             })()}
 
-            {/* Mode 4: Real-Life High-Difficulty Scenario Quiz (16 curated questions) */}
+            {/* Mode 4: Real-Life High-Difficulty Scenario Quiz (20 curated questions) */}
             {scenarioQuiz && (() => {
               const card = getCardById(scenarioQuiz.cardId);
               return (
@@ -1230,7 +1276,105 @@ export function AcademyView() {
               );
             })()}
 
-            {/* Mode 6: 10-Question Mixed Mastery Sprint Exam */}
+            {/* Mode 6 & 7: Spread Position / Elemental Dignity & Court Archetype Psychology */}
+            {(positionQuiz || courtQuiz) && (() => {
+              const activeQ = positionQuiz || courtQuiz!;
+              const isCourt = Boolean(courtQuiz);
+              const card = getCardById(activeQ.cardId);
+              return (
+                <div className="flex flex-col sm:flex-row gap-5 items-center sm:items-start">
+                  <div className="w-40 shrink-0 text-center space-y-1.5">
+                    <img
+                      src={getTarotArtworkPath(card.id)}
+                      alt={card.name}
+                      className={`w-full aspect-[2/3] rounded-xl object-cover bg-[#0e0d0b] ${
+                        activeQ.reversed ? "rotate-180" : ""
+                      }`}
+                    />
+                    <div className="text-[12.5px] font-semibold text-[var(--text-main)]">
+                      {card.roman} · {card.name}
+                      {activeQ.reversed ? "（逆位）" : ""}
+                    </div>
+                  </div>
+
+                  <div className="flex-1 w-full space-y-3">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className={`${isCourt ? "pill-gold" : "pill-indigo"} text-[11.5px]`}>
+                        {activeQ.category}
+                      </span>
+                      <span
+                        className={`text-[11.5px] ${
+                          activeQ.difficulty === "master" ? "pill-cinnabar" : "tag-slip"
+                        }`}
+                      >
+                        {activeQ.difficulty === "master" ? "大師檢定題" : "進階實戰"}
+                      </span>
+                    </div>
+                    {activeQ.contextBox && (
+                      <div className="rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-3.5 text-[14px] leading-[1.75] text-[var(--text-secondary)]">
+                        {activeQ.contextBox}
+                      </div>
+                    )}
+                    <p className="text-[15.5px] font-serif-editorial font-semibold text-[var(--text-main)] leading-relaxed">
+                      {activeQ.question}
+                    </p>
+                    <div className="grid grid-cols-1 gap-2">
+                      {activeQ.options.map((opt, idx) => {
+                        const key = String(idx);
+                        const chosen = selectedChoice === key;
+                        const isRight = idx === activeQ.correctIndex;
+                        let cls =
+                          "border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[var(--text-main)] hover:border-[var(--border-strong)]";
+                        if (selectedChoice) {
+                          if (isRight) {
+                            cls =
+                              "border-[var(--accent-jade)] bg-[var(--accent-jade-bg)] text-[var(--text-main)]";
+                          } else if (chosen) {
+                            cls =
+                              "border-[var(--accent-cinnabar)] bg-[var(--accent-cinnabar-bg)] text-[var(--text-main)]";
+                          }
+                        }
+                        return (
+                          <button
+                            key={key}
+                            type="button"
+                            onClick={() => handleChooseAnswer(key, isRight, activeQ.cardId)}
+                            className={`text-left px-3.5 py-3 min-h-[48px] rounded-xl border text-[13.5px] leading-[1.7] transition-colors touch-manipulation flex items-start justify-between gap-2.5 ${cls}`}
+                          >
+                            <div className="flex items-start gap-2.5">
+                              <span className="w-6 h-6 mt-0.5 rounded-full bg-[var(--bg-card)] border border-[var(--border-strong)] text-[11.5px] font-mono font-semibold flex items-center justify-center shrink-0">
+                                {OPTION_LETTERS[idx]}
+                              </span>
+                              <span>{opt}</span>
+                            </div>
+                            {selectedChoice && isRight && (
+                              <CheckCircle2 className="w-4 h-4 text-[var(--accent-jade)] shrink-0 mt-1" />
+                            )}
+                            {selectedChoice && chosen && !isRight && (
+                              <XCircle className="w-4 h-4 text-[var(--accent-cinnabar)] shrink-0 mt-1" />
+                            )}
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    {selectedChoice && (
+                      <QuizFeedbackBox
+                        cardId={card.id}
+                        title={`${card.name}・${activeQ.category}重點`}
+                        explanation={activeQ.explanation}
+                        isFavorite={favoriteCardIds.includes(card.id)}
+                        onToggleFavorite={() => toggleFavoriteCard(card.id)}
+                        onNext={handleNextQuestion}
+                        onOpenAtlas={() => openAtlasCard(card.id)}
+                      />
+                    )}
+                  </div>
+                </div>
+              );
+            })()}
+
+            {/* Mode 8: 10-Question 7-Dimension Mixed Mastery Sprint Exam */}
             {quizMode === "sprint" && (
               <div className="space-y-4">
                 {!sprintFinished && currentSprintQ ? (

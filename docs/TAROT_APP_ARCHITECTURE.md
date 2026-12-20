@@ -129,3 +129,7 @@ export default config;
 
 ## Full-Bleed Raw Redrawn 78-Card Deck (`v12.203`)
 - **Unframed Full-Bleed Artwork**: Replaced all 78 front card images in `public/tarot/*.jpg` with the original borderless redrawn (`raw`) artwork standardized to `800×1200` (`2:3` progressive JPEG, including clean full-bleed trim on `major-2` and `major-12`), bumped cache busting to `?v=12203` and `SW v38` while preserving the custom `card-back.png`.
+
+### v12.204 學院間隔記憶（SRS）與 62 題認證級題庫
+- **間隔記憶翻卡系統**（`src/features/tarot/core/flashcardSRS.ts`、`FlashcardLabSection.tsx`）：實作 5 箱 Leitner/SM-2 排程演算法（`genshu_tarot_srs_v1`），搭配 3D 無框滿版 raw 牌面翻轉、盲卡／逆位切換與五大牌組熟練度統計。
+- **8 模式測驗與 7 維度段位考**（`academyQuizDB.ts`、`AcademyView.tsx`）：精編題庫擴充至 62 題（個案實戰 20、象徵星象 16、雙牌組合 10、牌位尊貴 8、宮廷人物 8），並整合 78 張動態盲測與錯題本。
