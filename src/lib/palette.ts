@@ -400,14 +400,7 @@ export const SUB_BRAND_KILN_PALETTE: Record<SubBrandKilnSpec["id"], SubBrandKiln
   },
 };
 
-export type LogoColorwayId =
-  | "celadon"
-  | "cinnabar"
-  | "plum"
-  | "starlight"
-  | "terracotta"
-  | "bronze"
-  | "obsidian";
+export type LogoColorwayId = "celadon" | "obsidian";
 
 export interface LogoColorwaySpec {
   id: LogoColorwayId;
@@ -425,16 +418,16 @@ export interface LogoColorwaySpec {
 }
 
 /**
- * CIS v7.1 Page-Adaptive LOGO Colorway Matrix (一頁一釉・原標誌幾何跨頁適配系統)
- * Preserves the exact original Enso-Taiji mark geometry and Cinzel + Noto Serif TC typography
- * while adapting tile/stroke/pivot glaze colors to each page's visual domain & Yang/Yin theme.
+ * CIS v7.2 Official Core LOGO Colorways (原色青瓷 / 松煙黑金)
+ * Multi-glaze per-route switching was retired in v12.157 to preserve visual calm;
+ * vertical app glaze differentiation is deferred until future app unbundling.
  */
 export const LOGO_COLORWAY_SPECS: Record<LogoColorwayId, LogoColorwaySpec> = {
   celadon: {
     id: "celadon",
     zhName: "汝窯天青",
     enName: "Ru-Ware Celadon",
-    routesLabel: "首頁・總論・活盤・品牌",
+    routesLabel: "全站旗艦原色",
     yangTile: "#3a6d66",
     yangEnso: "#f8f5ee",
     yangPivot: "#dc6046",
@@ -442,77 +435,7 @@ export const LOGO_COLORWAY_SPECS: Record<LogoColorwayId, LogoColorwaySpec> = {
     yinEnso: "#c8b08a",
     yinPivot: "#dc6046",
     hairlineHex: "#3c6e67",
-    svgAsset: "/brand/genshu-mark-yang.svg",
-  },
-  cinnabar: {
-    id: "cinnabar",
-    zhName: "鈞窯海棠",
-    enName: "Jun-Kiln Cinnabar",
-    routesLabel: "八字・流年大運・擇日",
-    yangTile: "#8f3b35",
-    yangEnso: "#f8f5ee",
-    yangPivot: "#d1b582",
-    yinTile: "#1d1413",
-    yinEnso: "#e8a89a",
-    yinPivot: "#d1b582",
-    hairlineHex: "#9c3d32",
-    svgAsset: "/brand/genshu-mark-cinnabar.svg",
-  },
-  plum: {
-    id: "plum",
-    zhName: "紫檀星靛",
-    enName: "Starlight Plum-Indigo",
-    routesLabel: "紫微斗數・卡巴拉",
-    yangTile: "#543d66",
-    yangEnso: "#f8f5ee",
-    yangPivot: "#d1b582",
-    yinTile: "#18141f",
-    yinEnso: "#d2bce8",
-    yinPivot: "#d1b582",
-    hairlineHex: "#5d446e",
-    svgAsset: "/brand/genshu-mark-plum.svg",
-  },
-  starlight: {
-    id: "starlight",
-    zhName: "官窯星夜",
-    enName: "Guan-Kiln Starlight",
-    routesLabel: "西洋星盤・塔羅・盧恩・吠陀",
-    yangTile: "#284664",
-    yangEnso: "#f8f5ee",
-    yangPivot: "#d1b582",
-    yinTile: "#121820",
-    yinEnso: "#9bc2e6",
-    yinPivot: "#d1b582",
-    hairlineHex: "#284664",
-    svgAsset: "/brand/genshu-mark-starlight.svg",
-  },
-  terracotta: {
-    id: "terracotta",
-    zhName: "建窯赤陶",
-    enName: "Jian-Kiln Terracotta",
-    routesLabel: "雙人合盤・人類圖・基因天命",
-    yangTile: "#8e472f",
-    yangEnso: "#f8f5ee",
-    yangPivot: "#d1b582",
-    yinTile: "#1e1613",
-    yinEnso: "#e6b39d",
-    yinPivot: "#d1b582",
-    hairlineHex: "#9e4f34",
-    svgAsset: "/brand/genshu-mark-terracotta.svg",
-  },
-  bronze: {
-    id: "bronze",
-    zhName: "哥窯古銅",
-    enName: "Ge-Kiln Antique Bronze",
-    routesLabel: "易經・奇門・大六壬・風水・百科",
-    yangTile: "#7a5928",
-    yangEnso: "#f8f5ee",
-    yangPivot: "#dc6046",
-    yinTile: "#1b1711",
-    yinEnso: "#d9bf8e",
-    yinPivot: "#dc6046",
-    hairlineHex: "#82602d",
-    svgAsset: "/brand/genshu-mark-bronze.svg",
+    svgAsset: "/brand/genshu-mark-celadon.svg",
   },
   obsidian: {
     id: "obsidian",
@@ -529,34 +452,6 @@ export const LOGO_COLORWAY_SPECS: Record<LogoColorwayId, LogoColorwaySpec> = {
     svgAsset: "/brand/genshu-mark-gold.svg",
   },
 };
-
-export function resolvePageLogoColorway(pathname?: string | null): LogoColorwayId {
-  if (!pathname) return "celadon";
-  const p = pathname.toLowerCase();
-  if (p.startsWith("/bazi") || p.startsWith("/timing") || p.startsWith("/kline")) return "cinnabar";
-  if (p.startsWith("/ziwei") || p.startsWith("/kabbalah")) return "plum";
-  if (
-    p.startsWith("/natal") ||
-    p.startsWith("/tarot") ||
-    p.startsWith("/vedic") ||
-    p.startsWith("/runes")
-  ) {
-    return "starlight";
-  }
-  if (p.startsWith("/compat") || p.startsWith("/humandesign") || p.startsWith("/genekeys")) {
-    return "terracotta";
-  }
-  if (
-    p.startsWith("/iching") ||
-    p.startsWith("/qimen") ||
-    p.startsWith("/liuren") ||
-    p.startsWith("/fengshui") ||
-    p.startsWith("/wiki")
-  ) {
-    return "bronze";
-  }
-  return "celadon";
-}
 
 export type TriGroundId = "celadon" | "white" | "obsidian";
 

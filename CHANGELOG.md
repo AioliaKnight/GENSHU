@@ -1,5 +1,11 @@
 # Changelog
 
+## [v12.157] - 2026-12-20
+- **品牌識別回歸純淨三基底：移除七大宋窯「一頁一釉」跨頁變色系統（保留至未來拆分獨立 APP 再啟用）**：
+  - **刪除 5 件分釉 SVG 與路由變色邏輯**：移除 `public/brand/genshu-mark-{cinnabar,plum,starlight,terracotta,bronze}.svg`、`src/lib/palette.ts` 之 `resolvePageLogoColorway()` 與 5 組分頁釉色定義，以及 `src/app/globals.css` 對應的 5 組 `[data-logo-colorway]` CSS 區塊，僅保留官方 **青瓷底（原色）× 白底 × 黑底** 三大基底。
+  - **全站頁首、動態 OG 卡與品牌頁視覺收斂**：`StudioHeader.tsx`、`LegalPageShell.tsx`、`WikiEncyclopediaClient.tsx` 移除分頁換釉參數回歸純粹汝窯天青／黑金；`[module]/opengraph-image.tsx` 改為統一旗艦青瓷原色標誌與提案 01 垂直細線；`BrandPageClient.tsx` 移除「CIS v7.1 一頁一釉」預覽矩陣，聚焦三大官方基底展示。
+  - **內部文件全面同步**：同步更新 `BRAND_CIS.md`、`AGENTS.md`、`.agent/rules/genshu-core.md`、`.agent/workflows/security-and-cis-audit.md`、`skills/cis-editorial-design/SKILL.md`、`docs/README.md` 與 `README.md`。
+
 ## [v12.156] - 2026-12-20
 - **介面極簡去噪：移除消費端無用下載、列印、JSON 輸出與「跨脈核驗 8/8」內部檢核標籤**：
   - **總論與工作台淨化**：`MasterOverviewPanel.tsx` 移除「跨脈核驗 8/8」按鈕與「PDF」列印按鈕；`ProWorkbenchBar.tsx` 移除「8/8 一致」、「四參合 %」、「原典庫數」與「匯出命書 (.md)／JSON／署名 PDF」按鈕，保留純淨的命造座標與「筆記／署名」本機紀錄抽屜。

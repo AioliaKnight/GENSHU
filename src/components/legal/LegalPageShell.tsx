@@ -68,10 +68,9 @@ export function LegalPageShell({
       <SiteMasthead
         maxWidthClass="max-w-4xl"
         zIndexClass="z-30"
-        accentColorway="bronze"
         left={
           <Link href="/" className="flex items-center min-w-0 group" title="返回 GENSHU · 玄樞產品介紹">
-            <BrandLockup size="md" variant="seal" colorway="bronze" interactive />
+            <BrandLockup size="md" variant="seal" interactive />
           </Link>
         }
         center={
@@ -191,7 +190,7 @@ export function LegalPageShell({
         </div>
         <div className="max-w-4xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[var(--text-muted)]">
           <div className="flex items-center gap-2.5 flex-wrap">
-            <BrandLockup size="sm" variant="seal" colorway="bronze" />
+            <BrandLockup size="sm" variant="seal" />
             <span className="opacity-40">·</span>
             <span>{LEGAL_META.operatorName}</span>
           </div>

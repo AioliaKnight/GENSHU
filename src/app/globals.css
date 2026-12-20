@@ -3256,7 +3256,7 @@ html {
 }
 
 /* =========================================================================
-   CIS v7.1 — Page-Adaptive LOGO & Header Glaze Variables (Zero-Flicker Yang/Yin)
+   CIS v7.2 — Tri-Ground Core LOGO Variables (Celadon / Obsidian)
    ========================================================================= */
 [data-logo-colorway="celadon"] {
   --logo-tile-bg: #3a6d66;
@@ -3273,91 +3273,6 @@ html {
   --logo-border: rgba(200, 176, 138, 0.36);
   --logo-divider: rgba(200, 176, 138, 0.58);
   --logo-hairline: #c8b08a;
-}
-
-[data-logo-colorway="cinnabar"] {
-  --logo-tile-bg: #8f3b35;
-  --logo-enso-fg: #f8f5ee;
-  --logo-pivot-fg: #d1b582;
-  --logo-border: transparent;
-  --logo-divider: rgba(156, 61, 50, 0.56);
-  --logo-hairline: #9c3d32;
-}
-.theme-ink [data-logo-colorway="cinnabar"] {
-  --logo-tile-bg: #1d1413;
-  --logo-enso-fg: #e8a89a;
-  --logo-pivot-fg: #d1b582;
-  --logo-border: rgba(232, 168, 154, 0.34);
-  --logo-divider: rgba(232, 132, 122, 0.55);
-  --logo-hairline: #e8847a;
-}
-
-[data-logo-colorway="plum"] {
-  --logo-tile-bg: #543d66;
-  --logo-enso-fg: #f8f5ee;
-  --logo-pivot-fg: #d1b582;
-  --logo-border: transparent;
-  --logo-divider: rgba(93, 68, 110, 0.56);
-  --logo-hairline: #5d446e;
-}
-.theme-ink [data-logo-colorway="plum"] {
-  --logo-tile-bg: #18141f;
-  --logo-enso-fg: #d2bce8;
-  --logo-pivot-fg: #d1b582;
-  --logo-border: rgba(210, 188, 232, 0.34);
-  --logo-divider: rgba(195, 166, 219, 0.55);
-  --logo-hairline: #c3a6db;
-}
-
-[data-logo-colorway="starlight"] {
-  --logo-tile-bg: #284664;
-  --logo-enso-fg: #f8f5ee;
-  --logo-pivot-fg: #d1b582;
-  --logo-border: transparent;
-  --logo-divider: rgba(40, 70, 100, 0.56);
-  --logo-hairline: #284664;
-}
-.theme-ink [data-logo-colorway="starlight"] {
-  --logo-tile-bg: #121820;
-  --logo-enso-fg: #9bc2e6;
-  --logo-pivot-fg: #d1b582;
-  --logo-border: rgba(155, 194, 230, 0.34);
-  --logo-divider: rgba(139, 180, 219, 0.55);
-  --logo-hairline: #8bb4db;
-}
-
-[data-logo-colorway="terracotta"] {
-  --logo-tile-bg: #8e472f;
-  --logo-enso-fg: #f8f5ee;
-  --logo-pivot-fg: #d1b582;
-  --logo-border: transparent;
-  --logo-divider: rgba(158, 79, 52, 0.56);
-  --logo-hairline: #9e4f34;
-}
-.theme-ink [data-logo-colorway="terracotta"] {
-  --logo-tile-bg: #1e1613;
-  --logo-enso-fg: #e6b39d;
-  --logo-pivot-fg: #d1b582;
-  --logo-border: rgba(230, 179, 157, 0.34);
-  --logo-divider: rgba(228, 156, 130, 0.55);
-  --logo-hairline: #e49c82;
-}
-
-[data-logo-colorway="bronze"] {
-  --logo-tile-bg: #7a5928;
-  --logo-enso-fg: #f8f5ee;
-  --logo-pivot-fg: #dc6046;
-  --logo-border: transparent;
-  --logo-divider: rgba(130, 96, 45, 0.56);
-  --logo-hairline: #82602d;
-}
-.theme-ink [data-logo-colorway="bronze"] {
-  --logo-tile-bg: #1b1711;
-  --logo-enso-fg: #d9bf8e;
-  --logo-pivot-fg: #dc6046;
-  --logo-border: rgba(217, 191, 142, 0.34);
-  --logo-divider: rgba(209, 181, 130, 0.55);
-  --logo-hairline: #d1b582;
 }
 
 [data-logo-colorway="obsidian"] {

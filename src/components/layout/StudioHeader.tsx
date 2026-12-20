@@ -17,7 +17,6 @@ import {
   SiteMasthead,
 } from "@/components/layout/SiteMasthead";
 import { BRAND_IDENTITY } from "@/lib/brand";
-import { resolvePageLogoColorway } from "@/lib/palette";
 import { KB_MANIFEST } from "@/lib/data/kbManifest.generated";
 import { STUDIO_ROUTES } from "@/lib/seoRoutes";
 
@@ -58,7 +57,6 @@ export function StudioHeader({
   onToggleTheme,
 }: StudioHeaderProps) {
   const pathname = usePathname();
-  const pageColorway = resolvePageLogoColorway(pathname);
   const [avatarBroken, setAvatarBroken] = useState(false);
 
   useEffect(() => {
@@ -69,14 +67,13 @@ export function StudioHeader({
     <SiteMasthead
       maxWidthClass="max-w-[1380px]"
       zIndexClass="z-30"
-      accentColorway={pageColorway}
       left={
         <button
           type="button"
           onClick={onNavigateOverview}
           className="flex items-center gap-2.5 sm:gap-3 min-w-0 cursor-pointer group text-left"
         >
-          <BrandLockup size="md" variant="seal" colorway={pageColorway} interactive />
+          <BrandLockup size="md" variant="seal" interactive />
           <span className="hidden 2xl:inline-block h-5 w-px bg-[var(--border-strong)]/80" />
           <div className="hidden 2xl:flex flex-col justify-center min-w-0">
             <span className="text-[11px] tracking-[0.08em] text-[var(--text-secondary)] font-medium truncate leading-snug">

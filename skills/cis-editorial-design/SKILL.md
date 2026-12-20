@@ -21,7 +21,7 @@ metadata:
   1. **Celadon Ground (`variant="celadon-ground"`, `#3A6D66`)**: `#F8F5EE` ivory Enso-Taiji & wordmark, `#D8C29D` tea-gold hairline, `#DC6046` cinnabar pivot dot — use for flagship banners, App Icons, PWA install cards, and modal headers.
   2. **White Ground (`variant="white"`, `#FFFFFF` / `#F7F2E8`)**: frameless `#3C6E67` Ru-celadon mark + `#211E1B` pine-soot wordmark — use for A4/legal `@media print` letterheads, stationery, and clean light documents.
   3. **Obsidian Gold (`variant="obsidian"`, `#161513`)**: `#C8B08A` champagne gold mark/Latin + `#F0EBE2` ivory Chinese + `#DC6046` vertical hairline & pivot dot — use for dark/Yin cards, Master paywall folios (`.surface-obsidian-gold`), and foil-stamped collector covers.
-- **Page-Adaptive 7-Glaze System (CIS v7.1)**: Use `resolvePageLogoColorway(pathname)` and `LOGO_COLORWAY_SPECS` (`celadon`, `cinnabar`, `plum`, `starlight`, `terracotta`, `bronze`, `obsidian`) across `SiteMasthead`, `BrandLockup`, and dynamic module OG cards; always preserve original `GENSHU_ENSO_PATH` / `GENSHU_TAIJI_PATH` geometry and Proposal 01 vertical hairline (`GENSHU | 玄樞`).
+- **Pure Tri-Ground Discipline (v12.157)**: Keep all pages, mastheads (`SiteMasthead`), and dynamic module OG cards unified on the three official grounds (Celadon / White / Obsidian) with original `GENSHU_ENSO_PATH` / `GENSHU_TAIJI_PATH` geometry and Proposal 01 vertical hairline (`GENSHU | 玄樞`). Multi-glaze per-route switching is deferred until future vertical app unbundling.
 
 Never generate generic SaaS gradients, purple-pink neon cards, glassmorphism drop shadows, or emoji-studded headings. Every screen must read like a **Song Dynasty Ru-Ware Celadon archival folio × Kyoto gallery monograph**:
 
