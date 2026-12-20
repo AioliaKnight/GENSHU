@@ -817,3 +817,263 @@ export const ACADEMY_CURATED_RESOURCES: CuratedLearningResource[] = [
     url: "https://github.com/wanderwildwood/tarot",
   },
 ];
+
+
+/* =========================================================================
+   Extended Elemental Interaction Curriculum
+   - 6 Golden Dawn Triplet Presets
+   - Complete 10-Pair Dual-Element Matrix (4 Same + 2 Friendly + 2 Hostile + 2 Neutral)
+   - Spread Elemental Excess vs. Deficit Diagnostic
+   - 16 Court Cards Dual-Element Fusion Matrix (Rank Sub-Element x Suit Element)
+   ========================================================================= */
+
+export interface DignityPresetScenario {
+  id: string;
+  label: string;
+  elements: [DignityElement, DignityElement, DignityElement];
+  tagline: string;
+}
+
+export const DIGNITY_PRESET_SCENARIOS: DignityPresetScenario[] = [
+  {
+    id: "fire-water-fire",
+    label: "雙火蒸乾水",
+    elements: ["火", "水", "火"],
+    tagline: "主牌情感被兩側急切行動力雙面夾擊",
+  },
+  {
+    id: "water-earth-water",
+    label: "水潤豐饒局",
+    elements: ["水", "土", "水"],
+    tagline: "真誠情感雙側滋養務實基礎，收成最穩",
+  },
+  {
+    id: "air-earth-air",
+    label: "思慮阻落地",
+    elements: ["風", "土", "風"],
+    tagline: "過度分析與擔憂反讓務實執行原地打轉",
+  },
+  {
+    id: "fire-air-fire",
+    label: "風火衝刺局",
+    elements: ["火", "風", "火"],
+    tagline: "靈感決策獲雙火助燃，推進極快須防過熱",
+  },
+  {
+    id: "fire-water-earth",
+    label: "情緒轉落地",
+    elements: ["火", "水", "土"],
+    tagline: "左側火水拉扯，借右側土元素漸歸踏實",
+  },
+  {
+    id: "air-water-fire",
+    label: "理智疏衝突",
+    elements: ["風", "水", "火"],
+    tagline: "右側水火衝撞，透過左側客觀溝通化解",
+  },
+];
+
+export type ElementPairCategory = "same" | "friendly" | "hostile" | "neutral";
+
+export interface ElementPairInteraction {
+  id: string;
+  pair: string;
+  elements: [DignityElement, DignityElement];
+  category: ElementPairCategory;
+  categoryLabel: string;
+  dynamic: string;
+  lifeExpression: string;
+  readingTip: string;
+  sampleCards: [string, string];
+}
+
+export const ELEMENT_TEN_PAIRS_MATRIX: ElementPairInteraction[] = [
+  {
+    id: "fire-air",
+    pair: "火（權杖）× 風（寶劍）",
+    elements: ["火", "風"],
+    category: "friendly",
+    categoryLabel: "友善相助",
+    dynamic: "風助火勢・點子立刻變行動",
+    lifeExpression: "創意企劃遇上俐落決策，溝通說服力與執行速度同步倍增，最適合談判、提案與啟動新計畫。",
+    readingTip: "趨勢明快且積極，但須提醒當事人保留檢核點，避免衝太快而忽略情感感受或現實預算。",
+    sampleCards: ["wands-3", "swords-1"],
+  },
+  {
+    id: "water-earth",
+    pair: "水（聖杯）× 土（錢幣）",
+    elements: ["水", "土"],
+    category: "friendly",
+    categoryLabel: "友善相助",
+    dynamic: "水潤沃土・情感化為長久承諾",
+    lifeExpression: "感情不再只停留在浪漫想像，而是落實成陪伴、共同生活與長期財務規劃；工作則因熱愛而深耕。",
+    readingTip: "極佳的穩定成長組合，節奏偏慢卻最經得起時間考驗，鼓勵耐心澆灌而非急求速效。",
+    sampleCards: ["cups-2", "pentacles-10"],
+  },
+  {
+    id: "fire-water",
+    pair: "火（權杖）× 水（聖杯）",
+    elements: ["火", "水"],
+    category: "hostile",
+    categoryLabel: "對立張力",
+    dynamic: "冷熱蒸騰・熱情與感受拉扯",
+    lifeExpression: "一邊渴望立刻行動突破，一邊又放不下情緒顧慮或關係牽絆，容易忽冷忽熱或陷入內心焦灼。",
+    readingTip: "先看哪個元素牌數多或位居主導；提醒當事人先安頓情緒再啟動行動，水火調和便能化為創造蒸汽。",
+    sampleCards: ["wands-8", "cups-4"],
+  },
+  {
+    id: "air-earth",
+    pair: "風（寶劍）× 土（錢幣）",
+    elements: ["風", "土"],
+    category: "hostile",
+    categoryLabel: "對立張力",
+    dynamic: "理想現實・藍圖與進度摩擦",
+    lifeExpression: "腦中方案反覆推演卻遲遲無法落地，或現實條件限制了自由想法，造成「想太多、動太慢」的卡頓。",
+    readingTip: "把宏大策略拆成今天就能執行的最小步驟，以小步實測驗證想法，就能化解風土對立。",
+    sampleCards: ["swords-2", "pentacles-7"],
+  },
+  {
+    id: "fire-earth",
+    pair: "火（權杖）× 土（錢幣）",
+    elements: ["火", "土"],
+    category: "neutral",
+    categoryLabel: "中性轉化",
+    dynamic: "烈火鍛土・熱情落地耐力考驗",
+    lifeExpression: "開局充滿幹勁，但很快進入需要反覆打磨與長期耕耘的階段；火給方向、土給成果，兩者節奏不同。",
+    readingTip: "鼓勵把一開始的三分鐘熱度轉為固定節律，既不因慢而放棄，也不因急而破壞既有根基。",
+    sampleCards: ["wands-1", "pentacles-8"],
+  },
+  {
+    id: "water-air",
+    pair: "水（聖杯）× 風（寶劍）",
+    elements: ["水", "風"],
+    category: "neutral",
+    categoryLabel: "中性轉化",
+    dynamic: "水氣成雲・直覺與理智並行",
+    lifeExpression: "同時具備細膩共情力與清晰表達力，但也容易在「心裡捨不得」與「理智早知道」之間反覆權衡。",
+    readingTip: "最適合心理諮商、創作寫作與真誠對話；把內在感受轉成溫和清晰的語言說出來，就能打通局勢。",
+    sampleCards: ["cups-6", "swords-6"],
+  },
+  {
+    id: "fire-fire",
+    pair: "火（權杖）× 火（權杖）",
+    elements: ["火", "火"],
+    category: "same",
+    categoryLabel: "同源強化",
+    dynamic: "全速燃燒・高昂企圖與過熱警訊",
+    lifeExpression: "意志高度集中、行動力爆發，極具開創與競爭優勢；若過度堆疊則易焦躁冒進、精力透支或引發爭執。",
+    readingTip: "善用這股推力攻克關鍵里程碑，同時主動安排降溫休息，別把所有燃料在第一週燒完。",
+    sampleCards: ["wands-6", "wands-9"],
+  },
+  {
+    id: "water-water",
+    pair: "水（聖杯）× 水（聖杯）",
+    elements: ["水", "水"],
+    category: "same",
+    categoryLabel: "同源強化",
+    dynamic: "深水共鳴・濃厚情感與情緒溢流",
+    lifeExpression: "感受力、同理心與直覺異常敏銳，關係互動充滿溫度；但過度放大時容易多愁善感、界線模糊或陷入幻想。",
+    readingTip: "肯定這份真摯連結，同時補上一點「土」的現實界線或「風」的客觀事實，避免被情緒浪潮淹沒。",
+    sampleCards: ["cups-3", "cups-9"],
+  },
+  {
+    id: "air-air",
+    pair: "風（寶劍）× 風（寶劍）",
+    elements: ["風", "風"],
+    category: "same",
+    categoryLabel: "同源強化",
+    dynamic: "思辨銳利・精準洞察與過度內耗",
+    lifeExpression: "邏輯清晰、分析透徹、溝通直接，能快速看穿問題盲點；過旺時則易陷入焦慮失眠、過度批判或疏離冷漠。",
+    readingTip: "把停在腦中的念頭寫成清單並選定唯一優先項，避免在十個假設裡反覆空轉。",
+    sampleCards: ["swords-3", "swords-9"],
+  },
+  {
+    id: "earth-earth",
+    pair: "土（錢幣）× 土（錢幣）",
+    elements: ["土", "土"],
+    category: "same",
+    categoryLabel: "同源強化",
+    dynamic: "穩如磐石・扎實積累與慣性僵固",
+    lifeExpression: "重視安全感、財務穩健與長期成果，一步一腳印最能累積實質財富；過旺時則可能墨守成規、過度保守抗拒改變。",
+    readingTip: "肯定目前已建立的可靠基礎，適時引入一點「火」的新嘗試，讓穩健不至於演變成停滯。",
+    sampleCards: ["pentacles-3", "pentacles-9"],
+  },
+];
+
+export interface ElementalBalanceEntry {
+  element: DignityElement;
+  suitLabel: string;
+  excessSign: string;
+  deficitSign: string;
+  rebalanceAction: string;
+  anchorCardId: string;
+}
+
+export const ELEMENTAL_BALANCE_GUIDE: ElementalBalanceEntry[] = [
+  {
+    element: "火",
+    suitLabel: "權杖（熱情行動）",
+    excessSign: "急躁搶快、過度承諾、容易與人正面衝突或燃燒殆盡。",
+    deficitSign: "缺乏動力、提不起勁、光想不動或把主導權拱手讓人。",
+    rebalanceAction: "過旺時練習「延遲 24 小時再回覆」；缺失時為今天定一件 15 分鐘內可完成的小行動點火。",
+    anchorCardId: "wands-1",
+  },
+  {
+    element: "水",
+    suitLabel: "聖杯（情感直覺）",
+    excessSign: "過度敏感、情緒起伏大、逃避現實界線或過度迎合他人。",
+    deficitSign: "過度理性抽離、忽略內心真正感受、關係顯得冷淡疏離。",
+    rebalanceAction: "過旺時把感受轉寫成具體事實清單；缺失時暫停效率指標，誠實問自己「這件事讓我開心嗎」。",
+    anchorCardId: "cups-1",
+  },
+  {
+    element: "風",
+    suitLabel: "寶劍（思辨溝通）",
+    excessSign: "過度分析、焦慮失眠、言語犀利傷人或陷入紙上談兵。",
+    deficitSign: "逃避關鍵對話、界線不清、不願面對明顯事實或缺乏規劃。",
+    rebalanceAction: "過旺時透過散步或手作回到身體感知；缺失時把現況優缺點寫在一張紙上，主動開口說清楚。",
+    anchorCardId: "swords-1",
+  },
+  {
+    element: "土",
+    suitLabel: "錢幣（務實資源）",
+    excessSign: "過度執著安全感、物質焦慮、死守舊習慣而不願冒必要風險。",
+    deficitSign: "計畫漂浮不落地、忽略預算與體力負荷、缺乏收尾耐性。",
+    rebalanceAction: "過旺時刻意嘗試一件跳脫慣例的小體驗；缺失時先盤點時間、金錢與睡眠三個基本盤。",
+    anchorCardId: "pentacles-1",
+  },
+];
+
+export interface CourtElementCell {
+  cardId: string;
+  name: string;
+  suitElement: DignityElement;
+  rankElement: DignityElement;
+  rankLabel: "侍者" | "騎士" | "皇后" | "國王";
+  fusionLabel: string;
+  trait: string;
+}
+
+/** Golden Dawn 16 Court Cards Dual-Element Fusion (Rank Sub-Element of Suit Element) */
+export const COURT_ELEMENT_MATRIX: CourtElementCell[] = [
+  // Wands (火)
+  { cardId: "wands-11", name: "權杖侍者", suitElement: "火", rankElement: "土", rankLabel: "侍者", fusionLabel: "火中之土", trait: "好奇探索新點子，充滿熱忱的啟程學徒" },
+  { cardId: "wands-12", name: "權杖騎士", suitElement: "火", rankElement: "火", rankLabel: "騎士", fusionLabel: "火中之火", trait: "說走就走的行動派，敢衝敢闖但須防急躁" },
+  { cardId: "wands-13", name: "權杖皇后", suitElement: "火", rankElement: "水", rankLabel: "皇后", fusionLabel: "火中之水", trait: "自信溫暖具感染力，以真誠魅力凝聚人心" },
+  { cardId: "wands-14", name: "權杖國王", suitElement: "火", rankElement: "風", rankLabel: "國王", fusionLabel: "火中之風", trait: "遠見卓識的開創領袖，兼具戰略與號召力" },
+  // Cups (水)
+  { cardId: "cups-11", name: "聖杯侍者", suitElement: "水", rankElement: "土", rankLabel: "侍者", fusionLabel: "水中之土", trait: "細膩敏感的傾聽者，帶來溫柔靈感與善意訊號" },
+  { cardId: "cups-12", name: "聖杯騎士", suitElement: "水", rankElement: "火", rankLabel: "騎士", fusionLabel: "水中之火", trait: "懷抱理想的浪漫追夢者，以心意打動世界" },
+  { cardId: "cups-13", name: "聖杯皇后", suitElement: "水", rankElement: "水", rankLabel: "皇后", fusionLabel: "水中之水", trait: "深邃共情與高敏直覺，溫柔包容的療癒核心" },
+  { cardId: "cups-14", name: "聖杯國王", suitElement: "水", rankElement: "風", rankLabel: "國王", fusionLabel: "水中之風", trait: "情緒穩定且富同理心，在風浪中從容掌舵" },
+  // Swords (風)
+  { cardId: "swords-11", name: "寶劍侍者", suitElement: "風", rankElement: "土", rankLabel: "侍者", fusionLabel: "風中之土", trait: "機警求真的觀察者，擅長蒐集資訊與提問" },
+  { cardId: "swords-12", name: "寶劍騎士", suitElement: "風", rankElement: "火", rankLabel: "騎士", fusionLabel: "風中之火", trait: "思維迅捷直言快語，快速切入核心但易衝撞" },
+  { cardId: "swords-13", name: "寶劍皇后", suitElement: "風", rankElement: "水", rankLabel: "皇后", fusionLabel: "風中之水", trait: "歷經淬鍊的清明洞察，溫和而堅守清晰界線" },
+  { cardId: "swords-14", name: "寶劍國王", suitElement: "風", rankElement: "風", rankLabel: "國王", fusionLabel: "風中之風", trait: "客觀公正的策略家，以純粹理性與原則定奪" },
+  // Pentacles (土)
+  { cardId: "pentacles-11", name: "錢幣侍者", suitElement: "土", rankElement: "土", rankLabel: "侍者", fusionLabel: "土中之土", trait: "專注踏實的研習者，一步步打磨專業基本功" },
+  { cardId: "pentacles-12", name: "錢幣騎士", suitElement: "土", rankElement: "火", rankLabel: "騎士", fusionLabel: "土中之火", trait: "極具耐力的長期執行者，雖慢卻絕不半途而廢" },
+  { cardId: "pentacles-13", name: "錢幣皇后", suitElement: "土", rankElement: "水", rankLabel: "皇后", fusionLabel: "土中之水", trait: "富足溫暖的照顧者，把生活與資源經營得井井有條" },
+  { cardId: "pentacles-14", name: "錢幣國王", suitElement: "土", rankElement: "風", rankLabel: "國王", fusionLabel: "土中之風", trait: "穩健長遠的資產建築師，兼顧格局與務實回報" },
+];

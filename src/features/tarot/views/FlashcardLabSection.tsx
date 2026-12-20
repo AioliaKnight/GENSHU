@@ -12,7 +12,41 @@ import {
   type SRSStore,
 } from "../core/flashcardSRS";
 import { useTarotApp } from "../app/TarotProvider";
-import { BookOpen, Eye, EyeOff, RotateCw } from "lucide-react";
+import { BookOpen, Eye, EyeOff, ListOrdered, RotateCw, Shuffle } from "lucide-react";
+
+const RANDOM_PREF_KEY = "genshu_tarot_srs_random_v1";
+
+function deterministicHash(str: string, seed: number): number {
+  let h = (2166136261 ^ seed) >>> 0;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619) >>> 0;
+  }
+  return h >>> 0;
+}
+
+function shuffleWithSeed<T extends { id: string }>(items: readonly T[], seed: number): T[] {
+  const arr = [...items];
+  let s = (seed || 1) >>> 0;
+  const nextRand = () => {
+    s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
+    return s / 0x100000000;
+  };
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(nextRand() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function makeFreshSeed(): number {
+  if (typeof window !== "undefined" && window.crypto?.getRandomValues) {
+    const buf = new Uint32Array(1);
+    window.crypto.getRandomValues(buf);
+    return (buf[0] % 0x7fffffff) + 1;
+  }
+  return ((Date.now() ^ Math.floor(Math.random() * 0xfffffff)) >>> 0) || 1;
+}
 
 type SRSDeckFilter = "due" | "all" | TarotSuit;
 
@@ -71,32 +105,72 @@ export function FlashcardLabSection({
   const [deckFilter, setDeckFilter] = useState<SRSDeckFilter>("due");
   const [blindMode, setBlindMode] = useState(true);
   const [includeReversed, setIncludeReversed] = useState(true);
+  const [randomOrder, setRandomOrder] = useState(false);
+  const [shuffleSeed, setShuffleSeed] = useState(1);
   const [flipped, setFlipped] = useState(false);
   const [cursor, setCursor] = useState(0);
   const [sessionDone, setSessionDone] = useState(0);
 
   useEffect(() => {
     setStore(loadSRSStore());
+    try {
+      const savedRandom = window.localStorage.getItem(RANDOM_PREF_KEY);
+      if (savedRandom === "1") {
+        setRandomOrder(true);
+        setShuffleSeed(makeFreshSeed());
+      }
+    } catch {
+      // ignore storage errors
+    }
   }, []);
+
+  const toggleRandomOrder = () => {
+    const next = !randomOrder;
+    setRandomOrder(next);
+    setCursor(0);
+    setFlipped(false);
+    if (next) {
+      setShuffleSeed(makeFreshSeed());
+      if (settings.enableSound) platform.playTone("shuffle");
+    }
+    try {
+      window.localStorage.setItem(RANDOM_PREF_KEY, next ? "1" : "0");
+    } catch {
+      // ignore
+    }
+  };
+
+  const handleReshuffle = () => {
+    setShuffleSeed(makeFreshSeed());
+    setCursor(0);
+    setFlipped(false);
+    if (settings.enableSound) platform.playTone("shuffle");
+    if (settings.enableHaptics) platform.haptic("light").catch(() => {});
+  };
 
   const summary = useMemo(() => getSRSSummary(store), [store]);
 
   const queue = useMemo(() => {
     const now = Date.now();
-    if (deckFilter === "due") {
-      return TAROT_78_DECK.filter((c) => {
-        const prog = store[c.id];
-        return !prog || prog.dueAt <= now;
-      });
-    }
-    if (deckFilter === "all") return TAROT_78_DECK;
-    return TAROT_78_DECK.filter((c) => c.suit === deckFilter);
-  }, [deckFilter, store]);
+    const base =
+      deckFilter === "due"
+        ? TAROT_78_DECK.filter((c) => {
+            const prog = store[c.id];
+            return !prog || prog.dueAt <= now;
+          })
+        : deckFilter === "all"
+          ? TAROT_78_DECK
+          : TAROT_78_DECK.filter((c) => c.suit === deckFilter);
+
+    return randomOrder ? shuffleWithSeed(base, shuffleSeed) : base;
+  }, [deckFilter, store, randomOrder, shuffleSeed]);
 
   const currentCard = queue.length > 0 ? queue[cursor % queue.length] : null;
   const isReversedPreview =
     includeReversed && currentCard
-      ? ((currentCard.number + cursor) % 3 === 1)
+      ? randomOrder
+        ? deterministicHash(currentCard.id, shuffleSeed + cursor) % 5 < 2
+        : (currentCard.number + cursor) % 3 === 1
       : false;
   const currentProgress = currentCard ? store[currentCard.id] : undefined;
 
@@ -151,7 +225,7 @@ export function FlashcardLabSection({
       <div className="surface-card rounded-2xl p-4 sm:p-6 space-y-5">
         {/* Filter Pills + Study Options */}
         <div className="space-y-2.5 pb-3 border-b border-[var(--border-subtle)]">
-          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+          <div className="flex flex-wrap items-center gap-1.5 pb-0.5">
             {DECK_FILTER_TABS.map((t) => (
               <button
                 key={t.id}
@@ -160,8 +234,9 @@ export function FlashcardLabSection({
                   setDeckFilter(t.id);
                   setCursor(0);
                   setFlipped(false);
+                  if (randomOrder) setShuffleSeed(makeFreshSeed());
                 }}
-                className={`px-3 py-1.5 rounded-xl text-[12.5px] font-medium whitespace-nowrap border transition-colors touch-manipulation shrink-0 ${
+                className={`px-3 py-1.5 rounded-xl text-[12.5px] font-medium whitespace-nowrap border transition-colors touch-manipulation ${
                   deckFilter === t.id
                     ? "bg-[#284664] text-[#f7f2e8] border-[#c9a66b]/45"
                     : "bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] border-[var(--border-subtle)]"
@@ -172,31 +247,67 @@ export function FlashcardLabSection({
             ))}
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setBlindMode((v) => !v)}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[12px] font-medium border transition-colors touch-manipulation ${
-                blindMode
-                  ? "border-[var(--accent-starlight)] bg-[var(--accent-starlight-bg)] text-[var(--accent-starlight)]"
-                  : "border-[var(--border-subtle)] text-[var(--text-muted)]"
-              }`}
-            >
-              {blindMode ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
-              {blindMode ? "盲卡模式（正面隱藏牌名）" : "顯示正面牌名"}
-            </button>
-            <button
-              type="button"
-              onClick={() => setIncludeReversed((v) => !v)}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[12px] font-medium border transition-colors touch-manipulation ${
-                includeReversed
-                  ? "border-[var(--accent-gold)]/60 bg-[var(--bg-reading-well)] text-[var(--text-main)]"
-                  : "border-[var(--border-subtle)] text-[var(--text-muted)]"
-              }`}
-            >
-              <RotateCw className="w-3.5 h-3.5" />
-              {includeReversed ? "含逆位練習" : "僅正位練習"}
-            </button>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={toggleRandomOrder}
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[12px] font-medium border transition-colors touch-manipulation ${
+                  randomOrder
+                    ? "bg-[#284664] text-[#f7f2e8] border-[#c9a66b]/55"
+                    : "border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]"
+                }`}
+              >
+                {randomOrder ? (
+                  <Shuffle className="w-3.5 h-3.5 text-[#c9a66b]" />
+                ) : (
+                  <ListOrdered className="w-3.5 h-3.5" />
+                )}
+                {randomOrder ? "隨機出現（已開啟）" : "順序出現（點此切換隨機）"}
+              </button>
+
+              {randomOrder && queue.length > 1 && (
+                <button
+                  type="button"
+                  onClick={handleReshuffle}
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[12px] font-medium border border-[var(--border-strong)] bg-[var(--bg-reading-well)] text-[var(--text-main)] hover:border-[var(--accent-starlight)] transition-colors touch-manipulation"
+                >
+                  <Shuffle className="w-3.5 h-3.5 text-[var(--accent-starlight)]" />
+                  重新洗牌
+                </button>
+              )}
+
+              <button
+                type="button"
+                onClick={() => setBlindMode((v) => !v)}
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[12px] font-medium border transition-colors touch-manipulation ${
+                  blindMode
+                    ? "border-[var(--accent-starlight)] bg-[var(--accent-starlight-bg)] text-[var(--accent-starlight)]"
+                    : "border-[var(--border-subtle)] text-[var(--text-muted)]"
+                }`}
+              >
+                {blindMode ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+                {blindMode ? "盲卡模式" : "顯示正面牌名"}
+              </button>
+              <button
+                type="button"
+                onClick={() => setIncludeReversed((v) => !v)}
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[12px] font-medium border transition-colors touch-manipulation ${
+                  includeReversed
+                    ? "border-[var(--accent-gold)]/60 bg-[var(--bg-reading-well)] text-[var(--text-main)]"
+                    : "border-[var(--border-subtle)] text-[var(--text-muted)]"
+                }`}
+              >
+                <RotateCw className="w-3.5 h-3.5" />
+                {includeReversed ? "含逆位練習" : "僅正位練習"}
+              </button>
+            </div>
+
+            {queue.length > 0 && (
+              <span className="text-[11.5px] font-mono text-[var(--text-muted)] tabular-nums">
+                {randomOrder ? "隨機洗牌" : "順序排程"} · {(cursor % queue.length) + 1} / {queue.length}
+              </span>
+            )}
           </div>
         </div>
 

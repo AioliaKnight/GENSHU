@@ -3,26 +3,54 @@
 import React, { useMemo, useState } from "react";
 import { getTarotArtworkPath, TAROT_78_DECK } from "../core";
 import {
+  COURT_ELEMENT_MATRIX,
   DIGNITY_ELEMENTS,
+  DIGNITY_PRESET_SCENARIOS,
+  ELEMENT_TEN_PAIRS_MATRIX,
+  ELEMENTAL_BALANCE_GUIDE,
   evaluateElementalDignity,
   REVERSED_NINE_VISUAL_GUIDE,
   type DignityElement,
+  type ElementPairCategory,
   type ReversedDiagramKind,
   type ReversedMethodCategory,
   type ReversedNineMethodItem,
 } from "../core/academyCurriculumDB";
-import { ELEMENT_SYNERGY_GUIDE } from "../core/academyQuizDB";
 import { useTarotApp } from "../app/TarotProvider";
 import {
   ArrowRight,
   BookOpen,
   Compass,
+  Crown,
   Eye,
   HelpCircle,
   RotateCw,
+  Scale,
   ShieldAlert,
   Sparkles,
 } from "lucide-react";
+
+const PAIR_CATEGORY_FILTERS: Array<{
+  id: "all" | ElementPairCategory;
+  label: string;
+}> = [
+  { id: "all", label: "全部 10 組" },
+  { id: "friendly", label: "友善相助（2）" },
+  { id: "hostile", label: "對立張力（2）" },
+  { id: "neutral", label: "中性轉化（2）" },
+  { id: "same", label: "同源強化（4）" },
+];
+
+const COURT_SUIT_FILTERS: Array<{
+  id: "all" | DignityElement;
+  label: string;
+}> = [
+  { id: "all", label: "全部 16 張" },
+  { id: "火", label: "權杖 · 火" },
+  { id: "水", label: "聖杯 · 水" },
+  { id: "風", label: "寶劍 · 風" },
+  { id: "土", label: "錢幣 · 土" },
+];
 
 const CATEGORY_FILTERS: Array<{
   id: "all" | ReversedMethodCategory;
@@ -399,11 +427,23 @@ export function ReversedNineVisualSection() {
   const [leftEl, setLeftEl] = useState<DignityElement>("火");
   const [centerEl, setCenterEl] = useState<DignityElement>("水");
   const [rightEl, setRightEl] = useState<DignityElement>("土");
+  const [pairFilter, setPairFilter] = useState<"all" | ElementPairCategory>("all");
+  const [courtFilter, setCourtFilter] = useState<"all" | DignityElement>("all");
 
   const filteredMethods = useMemo(() => {
     if (category === "all") return REVERSED_NINE_VISUAL_GUIDE;
     return REVERSED_NINE_VISUAL_GUIDE.filter((m) => m.category === category);
   }, [category]);
+
+  const filteredPairs = useMemo(() => {
+    if (pairFilter === "all") return ELEMENT_TEN_PAIRS_MATRIX;
+    return ELEMENT_TEN_PAIRS_MATRIX.filter((p) => p.category === pairFilter);
+  }, [pairFilter]);
+
+  const filteredCourts = useMemo(() => {
+    if (courtFilter === "all") return COURT_ELEMENT_MATRIX;
+    return COURT_ELEMENT_MATRIX.filter((c) => c.suitElement === courtFilter);
+  }, [courtFilter]);
 
   const dignityReport = useMemo(
     () => evaluateElementalDignity(leftEl, centerEl, rightEl),
@@ -491,6 +531,40 @@ export function ReversedNineVisualSection() {
             </p>
           </div>
           <span className="pill-gold text-[11.5px] shrink-0">火風友善 · 水土友善 · 火水/風土相剋</span>
+        </div>
+
+        {/* 6 Classic Golden Dawn Triplet Presets */}
+        <div className="space-y-1.5">
+          <div className="text-[11.5px] font-medium text-[var(--text-muted)]">
+            經典三牌劇本一鍵試算：
+          </div>
+          <div className="flex flex-wrap items-center gap-1.5">
+            {DIGNITY_PRESET_SCENARIOS.map((preset) => {
+              const active =
+                leftEl === preset.elements[0] &&
+                centerEl === preset.elements[1] &&
+                rightEl === preset.elements[2];
+              return (
+                <button
+                  key={preset.id}
+                  type="button"
+                  onClick={() => {
+                    setLeftEl(preset.elements[0]);
+                    setCenterEl(preset.elements[1]);
+                    setRightEl(preset.elements[2]);
+                  }}
+                  title={preset.tagline}
+                  className={`px-2.5 py-1.5 rounded-xl text-[12px] font-medium border transition-colors touch-manipulation ${
+                    active
+                      ? "bg-[#284664] text-[#f7f2e8] border-[#c9a66b]/55"
+                      : "bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
+                  }`}
+                >
+                  {preset.label}（{preset.elements.join("·")}）
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         {/* 3 Element Selectors */}
@@ -588,23 +662,219 @@ export function ReversedNineVisualSection() {
           </div>
         </div>
 
-        {/* Reference 4-Pair Summary */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-          {ELEMENT_SYNERGY_GUIDE.map((item) => (
-            <div
-              key={item.pair}
-              className="rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)] p-3.5 space-y-1"
-            >
-              <div className="flex flex-wrap items-center justify-between gap-1.5">
-                <span className="text-[13.5px] font-semibold text-[var(--text-main)]">
-                  {item.pair}
-                </span>
-                <span className="tag-slip text-[11px]">{item.dynamic}</span>
-              </div>
-              <p className="text-[12.5px] leading-[1.7] text-[var(--text-secondary)]">
-                {item.readingTip}
+        {/* Complete 10-Pair Dual-Element Interaction Matrix */}
+        <div className="space-y-3 pt-2 border-t border-[var(--border-subtle)]">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h4 className="text-[15px] font-serif-editorial font-semibold text-[var(--text-main)]">
+                完整 10 組雙元素交互全圖鑑（含同源、相助、對立與中性轉化）
+              </h4>
+              <p className="text-[12px] text-[var(--text-muted)] mt-0.5">
+                涵蓋四元素全部 10 種組合，點擊右側實圖可直達牌典對照
               </p>
             </div>
+            <div className="flex flex-wrap items-center gap-1.5">
+              {PAIR_CATEGORY_FILTERS.map((f) => (
+                <button
+                  key={f.id}
+                  type="button"
+                  onClick={() => setPairFilter(f.id)}
+                  className={`px-2.5 py-1 rounded-xl text-[11.5px] font-medium border transition-colors touch-manipulation ${
+                    pairFilter === f.id
+                      ? "bg-[#284664] text-[#f7f2e8] border-[#c9a66b]/45"
+                      : "bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
+                  }`}
+                >
+                  {f.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            {filteredPairs.map((item) => (
+              <div
+                key={item.id}
+                className="rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-3.5 space-y-2.5 flex flex-col justify-between"
+              >
+                <div className="space-y-1.5">
+                  <div className="flex flex-wrap items-center justify-between gap-1.5">
+                    <span className="text-[14px] font-semibold text-[var(--text-main)]">
+                      {item.pair}
+                    </span>
+                    <span
+                      className={`text-[11px] font-semibold px-2 py-0.5 rounded-full border ${
+                        item.category === "friendly"
+                          ? "bg-[#3c6e67]/12 text-[#3c6e67] border-[#3c6e67]/35"
+                          : item.category === "hostile"
+                            ? "bg-[#b04038]/12 text-[#b04038] border-[#b04038]/35"
+                            : item.category === "same"
+                              ? "bg-[#284664]/12 text-[var(--accent-starlight)] border-[var(--accent-starlight)]/35"
+                              : "pill-gold"
+                      }`}
+                    >
+                      {item.categoryLabel}
+                    </span>
+                  </div>
+                  <div className="text-[12.5px] font-medium text-[var(--accent-starlight)]">
+                    {item.dynamic}
+                  </div>
+                  <p className="text-[12.5px] leading-[1.7] text-[var(--text-secondary)]">
+                    {item.lifeExpression}
+                  </p>
+                </div>
+
+                <div className="pt-2 border-t border-[var(--border-subtle)] flex items-end justify-between gap-3">
+                  <p className="text-[12px] leading-[1.65] text-[var(--text-muted)] flex-1 min-w-0">
+                    解牌提醒：{item.readingTip}
+                  </p>
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    {item.sampleCards.map((cid) => (
+                      <button
+                        key={cid}
+                        type="button"
+                        onClick={() => openAtlasCard(cid)}
+                        title={`查閱 ${getCardName(cid)}`}
+                        className="w-10 aspect-[2/3] rounded-md overflow-hidden bg-[#0e0d0b] hover:opacity-90 transition-opacity touch-manipulation"
+                      >
+                        <img
+                          src={getTarotArtworkPath(cid)}
+                          alt={getCardName(cid)}
+                          className="w-full h-full object-cover"
+                        />
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Part 3: Spread Elemental Excess vs. Deficit Diagnostic */}
+      <section className="surface-card rounded-2xl p-4 sm:p-5 space-y-3.5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-[var(--accent-starlight)]">
+              <Scale className="w-3.5 h-3.5" />
+              全景牌陣掃描心法
+            </div>
+            <h3 className="text-[15.5px] font-serif-editorial font-semibold text-[var(--text-main)] mt-0.5">
+              四元素「過旺 vs 缺失」實戰診斷表
+            </h3>
+            <p className="text-[12.5px] text-[var(--text-secondary)] mt-0.5">
+              抽完多張牌陣先點算四元素分布：出現 3 張以上為過旺、完全缺席（0 張）往往直指當下盲點。
+            </p>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          {ELEMENTAL_BALANCE_GUIDE.map((entry) => (
+            <div
+              key={entry.element}
+              className="rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-3.5 space-y-2.5"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <span className="w-7 h-7 rounded-lg bg-[#284664] text-[#f7f2e8] border border-[#c9a66b]/45 flex items-center justify-center text-[13px] font-semibold shrink-0">
+                    {entry.element}
+                  </span>
+                  <span className="text-[14px] font-semibold text-[var(--text-main)]">
+                    {entry.suitLabel}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => openAtlasCard(entry.anchorCardId)}
+                  className="text-[11.5px] text-[var(--accent-starlight)] hover:underline touch-manipulation"
+                >
+                  看代表王牌
+                </button>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[12px] leading-[1.6]">
+                <div className="rounded-lg bg-[#b04038]/8 border border-[#b04038]/25 p-2.5">
+                  <div className="font-semibold text-[#b04038] mb-0.5">過旺（3 張以上）</div>
+                  <p className="text-[var(--text-secondary)]">{entry.excessSign}</p>
+                </div>
+                <div className="rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)] p-2.5">
+                  <div className="font-semibold text-[var(--accent-starlight)] mb-0.5">缺失（0 張缺席）</div>
+                  <p className="text-[var(--text-secondary)]">{entry.deficitSign}</p>
+                </div>
+              </div>
+
+              <p className="text-[12px] leading-[1.65] text-[var(--text-muted)] border-l-2 border-[#3c6e67] pl-2.5">
+                平衡建議：{entry.rebalanceAction}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Part 4: Golden Dawn 16 Court Cards Dual-Element Fusion Matrix */}
+      <section className="surface-card rounded-2xl p-4 sm:p-5 space-y-3.5">
+        <div className="flex flex-wrap items-start justify-between gap-2.5">
+          <div>
+            <div className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-[var(--accent-starlight)]">
+              <Crown className="w-3.5 h-3.5" />
+              進階雙重元素融合（階級子元素 × 牌組主元素）
+            </div>
+            <h3 className="text-[15.5px] font-serif-editorial font-semibold text-[var(--text-main)] mt-0.5">
+              16 張宮廷牌雙元素交互矩陣
+            </h3>
+            <p className="text-[12.5px] text-[var(--text-secondary)] mt-0.5 leading-[1.65]">
+              黃金黎明系統以「侍者＝土、騎士＝火、皇后＝水、國王＝風」疊加牌組元素，一秒讀懂每張宮廷牌獨特性格張力（例如「權杖皇后＝火中之水」「寶劍騎士＝風中之火」）。
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-1.5">
+            {COURT_SUIT_FILTERS.map((f) => (
+              <button
+                key={f.id}
+                type="button"
+                onClick={() => setCourtFilter(f.id)}
+                className={`px-2.5 py-1 rounded-xl text-[11.5px] font-medium border transition-colors touch-manipulation ${
+                  courtFilter === f.id
+                    ? "bg-[#284664] text-[#f7f2e8] border-[#c9a66b]/45"
+                    : "bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
+                }`}
+              >
+                {f.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+          {filteredCourts.map((cell) => (
+            <button
+              key={cell.cardId}
+              type="button"
+              onClick={() => openAtlasCard(cell.cardId)}
+              className="group text-left rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] hover:border-[var(--accent-starlight)] p-3 flex items-start gap-2.5 transition-colors touch-manipulation"
+            >
+              <div className="w-12 aspect-[2/3] rounded-md overflow-hidden bg-[#0e0d0b] shrink-0">
+                <img
+                  src={getTarotArtworkPath(cell.cardId)}
+                  alt={cell.name}
+                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+                />
+              </div>
+              <div className="min-w-0 flex-1 space-y-1">
+                <div className="flex items-center justify-between gap-1">
+                  <span className="text-[13.5px] font-semibold text-[var(--text-main)] truncate">
+                    {cell.name}
+                  </span>
+                </div>
+                <span className="pill-gold text-[10.5px] inline-block">
+                  {cell.fusionLabel}（{cell.rankLabel}·{cell.rankElement}）
+                </span>
+                <p className="text-[11.5px] leading-[1.55] text-[var(--text-secondary)]">
+                  {cell.trait}
+                </p>
+              </div>
+            </button>
           ))}
         </div>
       </section>
