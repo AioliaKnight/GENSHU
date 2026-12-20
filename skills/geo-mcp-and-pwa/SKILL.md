@@ -18,3 +18,6 @@ description: Guidelines for maintaining GENSHU's GEO AI discovery endpoints (/ll
 - Preserve `display: "standalone"` and high-frequency shortcuts (`/overview`, `/bazi`, `/ziwei`, `/tarot`, `/timing`).
 - When expanding local storage beyond `localStorage` limits (e.g. multi-year Living-Chart logs or large multi-profile archives), migrate cleanly to versioned IndexedDB (`Dexie.js`) with JSON export/import checksums.
 - **Proactive Zero-Server Retention (`v12.75`)**: Pair RFC 5545 90-day New/Full Moon & Solar Term `.ics` export (`src/lib/utils/celestialIcsExporter.ts`, surfaced in `HomeLiveSkyStrip.tsx` & `PwaNotificationCenterModal.tsx`) with PWA App Badging (`navigator.setAppBadge` / `clearAppBadge` in `public/sw.js` and `AppHomeClient.tsx`) so iOS/Android standalone users receive timely celestial nudges without server push infrastructure.
+- **PWA Auth & Foreground Resume Hygiene (`v12.225–v12.227`)**:
+  - `public/sw.js` MUST bypass `/api/` and `/auth/` (never intercept `/auth/callback`) and keep `/login` in `NO_CACHE_NAV_PATHS`.
+  - Debounce `offline` listener events by `1500ms` (re-verifying `!navigator.onLine`) in `PwaInstallBanner.tsx` so iOS/Android standalone PWAs returning from external OAuth sheets never flash false offline/online toasts; keep a dismiss `×` control on the SW update-ready bar.

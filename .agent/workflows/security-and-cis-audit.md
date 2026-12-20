@@ -7,8 +7,9 @@ description: Pre-release security, local-first privacy, CIS v7.5 visual & Tri-Gr
 **Load Bundle**: `playwright-e2e-and-tdd` + `cis-editorial-design` + `monorepo-and-monetization`
 
 ## Steps
-1. **Privacy & Secret Hygiene**:
-   - Confirm zero secrets or `SUPABASE_SERVICE_ROLE_KEY` in `NEXT_PUBLIC_*` or client bundles.
+1. **Privacy, CSP & Secret Hygiene**:
+   - Confirm zero secrets (`SUPABASE_SECRET_KEY` / `SUPABASE_SERVICE_ROLE_KEY`) in `NEXT_PUBLIC_*` or client bundles, and verify `.env.local` & `supabase/.temp/` are gitignored.
+   - Verify `next.config.ts` CSP `connect-src` allows `https://*.supabase.co wss://*.supabase.co` and `public/sw.js` bypasses `/api/` and `/auth/`.
    - Verify all API routes in `src/app/api/` use `apiGuard.ts` validation, rate limiting, and `AbortSignal.timeout(...)` on outbound fetches.
 2. **CIS v7.5 Tri-Ground VI, Script Purity & Consumer-Facing VI Confidentiality**:
    - Verify zero raw internal CIS version numbers, Pantone codes, WCAG ratios, hex swatch tables, print tolerances, or SVG download kits appear on consumer-facing frontend routes (`/`, `/home`, `/brand`, modals, tooltips); all raw VI specs live strictly in `BRAND_CIS.md` and `src/lib/palette.ts`.
@@ -22,6 +23,7 @@ description: Pre-release security, local-first privacy, CIS v7.5 visual & Tri-Gr
    - Zero `overflow-x-auto` on studio `role="tablist"` / feature menus (Test #70).
    - Zero `100vh` (use `dvh`), `>= 44px` primary CTA touch targets, and ethical `PaywallGate` / `PricingModal` (zero fake countdowns or dark patterns).
 4. **Execute Full Verification Ladder**:
+   - `npm run tarot:audit`
    - `npm run kb:audit`
    - `npm run typecheck`
    - `npm run verify`

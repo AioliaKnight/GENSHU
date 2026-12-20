@@ -2,12 +2,12 @@
 name: monorepo-and-monetization
 description: >
   GENSHU · 玄樞 Single-Core Multi-App Monorepo, Supabase RLS Multi-SKU Entitlements,
-  Capacitor + RevenueCat Dual-Store IAP, and next-intl i18n Skill (v1.0.0).
+  Capacitor + RevenueCat Dual-Store IAP, and next-intl i18n Skill (v1.1.0).
   Synthesizes `vercel/turborepo`, `supabase/agent-skills`, `RevenueCat/purchases-capacitor`,
   and `amannn/next-intl` for vertical app unbundling and flagship rebundling.
 ---
 
-# GENSHU Monorepo & Monetization Skill v1.0.0
+# GENSHU Monorepo & Monetization Skill v1.1.0
 
 > Synthesizes **`vercel/turborepo`**, **`supabase/agent-skills` (`supabase-postgres-best-practices`)**, **`RevenueCat/purchases-capacitor`**, and **`amannn/next-intl`** for `GENSHU · 玄樞` (`mingli-studio`).
 
@@ -19,10 +19,10 @@ Never fork `mingli-studio` into separate repositories for `GENSHU · TAROT`, `GE
 
 ```text
 packages/core/          <- src/lib/data/ + src/lib/utils/ + src/lib/engines/ + src/lib/types/ (ZERO DOM / Next.js)
-packages/ui/            <- src/components/common/ + CIS v6.2 tokens (globals.css, palette.ts, BrandEmblem, EditorialPrimitives)
+packages/ui/            <- src/components/common/ + CIS v7.5 tokens (globals.css, palette.ts, BrandEmblem, EditorialPrimitives)
 packages/entitlements/  <- src/lib/entitlements.ts (Multi-SKU matrix + Flagship downward unlock)
-apps/web-flagship/      <- Full 6-layer 19-module GENSHU · 玄樞 Web/PWA
-apps/app-tarot/         <- Vertical shell: GENSHU · TAROT (en + zh-TW first)
+apps/web-flagship/      <- Full 6-layer 20-module GENSHU · 玄樞 Web/PWA
+apps/app-tarot/         <- Vertical shell already isolated in src/features/tarot/ (/tarot-app, 5-layer zero-API)
 apps/app-bazi/          <- Vertical shell: GENSHU · BAZI (Bazi + K-Line + Nameology)
 apps/app-ziwei/         <- Vertical shell: GENSHU · ZIWEI (ZiWeiGrid + SiHua + Horoscope)
 ```
@@ -37,18 +37,25 @@ apps/app-ziwei/         <- Vertical shell: GENSHU · ZIWEI (ZiWeiGrid + SiHua + 
 
 ## 2. Single GENSHU ID & Multi-SKU Ledger (`supabase/agent-skills`)
 
-All vertical apps and the flagship share **one Supabase Auth identity** and **one `user_profiles` birth-chart vault** so users never re-enter birth data when upgrading.
+All vertical apps and the flagship share **one Supabase Auth identity** (`src/lib/supabase/*`, `src/proxy.ts`, `/auth/callback`) and **one RLS-protected PostgreSQL schema** (`supabase/migrations/`: `user_profiles`, `user_vault_snapshots`, `user_entitlements`) so users never re-enter birth data or lose Tarot journals when upgrading.
 
-### Mandatory Postgres & RLS Invariants
-1. **Multi-SKU Entitlement Table (`user_entitlements`)**:
-   - Use `(user_id, product_id)` composite unique key where `product_id IN ('tarot', 'bazi', 'ziwei', 'flagship')` and `tier IN ('free', 'pro', 'master')`.
+### Mandatory Postgres, Auth & RLS Invariants
+1. **Modern Key Discipline & Zero Secret Leaks**:
+   - Browser/client code uses ONLY `NEXT_PUBLIC_SUPABASE_URL` + `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (`sb_publishable_*`).
+   - Privileged admin operations (`DELETE /api/account/delete`, billing webhooks) use server-only `SUPABASE_SECRET_KEY` (`sb_secret_*`) via `createSupabaseAdminClient()` — NEVER expose in `NEXT_PUBLIC_*`, NEVER read/commit `.env.local` or `supabase/.temp/`.
+2. **Next.js 16 SSR Callback & Provider Auto-Detection**:
+   - Refresh sessions via `src/proxy.ts` (`@supabase/ssr`).
+   - In `src/app/auth/callback/route.ts`, write `setAll` cookies directly onto the `NextResponse.redirect(...)` object, honor `x-forwarded-host`, strip residual `auth`/`authError` query params, and check `supabase.auth.getUser()` before failing on a double-hit `code`.
+   - Always check live enabled providers via `useSupabaseAuthProviders()` (`GET /auth/v1/settings`) so unconfigured OAuth buttons (e.g., Apple before `.p8` setup) stay hidden and never trigger `400 Unsupported provider`.
+   - Always allow `https://*.supabase.co wss://*.supabase.co` in `next.config.ts` CSP `connect-src`!
+3. **Multi-SKU Entitlement Table (`user_entitlements`) & Vault (`user_vault_snapshots`)**:
+   - Use `(user_id, product_id)` composite primary key where `product_id IN ('flagship', 'tarot', 'bazi', 'ziwei')` and `tier IN ('free', 'pro', 'master')`.
    - **Flagship Downward Unlock**: `GET /api/me/entitlements` must treat an active `flagship` (`pro`/`master`) row as unlocking all vertical apps automatically.
-2. **Row-Level Security (RLS) Everywhere**:
-   - Enable RLS (`ALTER TABLE ... ENABLE ROW LEVEL SECURITY`) on every `public.*` table.
-   - Scope policies with `(SELECT auth.uid()) = user_id` (initPlan cached) and add B-tree/composite indexes on `user_id` and `(user_id, product_id)` so RLS predicates never trigger sequential scans.
-   - `user_entitlements`: authenticated users get `SELECT` only; `INSERT / UPDATE` are strictly restricted to backend `service_role` after cryptographic webhook verification (`billing_events` idempotent log).
+   - `user_vault_snapshots` keys on `(user_id, app_scope)` (`src/lib/supabase/vaultSync.ts`), enabling cross-device backup/restore per app under strict `auth.uid() = user_id` RLS.
+4. **Row-Level Security (RLS) Everywhere**:
+   - Enable RLS (`ALTER TABLE ... ENABLE ROW LEVEL SECURITY`) on every `public.*` table and attach `ON DELETE CASCADE` to `auth.users(id)` so `DELETE /api/account/delete` satisfies Apple Guideline 5.1.1(v) cleanly.
+   - `user_entitlements`: authenticated users get `SELECT` only; `INSERT / UPDATE` are strictly restricted to backend `SUPABASE_SECRET_KEY` after cryptographic webhook verification (`billing_events` idempotent log).
    - Never use `email` as a primary key (Apple Private Relay `@privaterelay.appleid.com` compatibility); always join on `auth.users.id` UUID.
-   - Never expose `SUPABASE_SERVICE_ROLE_KEY` in `NEXT_PUBLIC_*` or client bundles.
 
 ---
 
