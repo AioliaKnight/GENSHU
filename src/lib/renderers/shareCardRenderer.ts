@@ -1,5 +1,6 @@
 import type { UnifiedAnalysisResponse } from "../types";
 import { GENSHU_PALETTE } from "../palette";
+import { GENSHU_ENSO_PATH, GENSHU_TAIJI_PATH } from "@/components/common/BrandEmblem";
 
 export type ShareCardTheme = "parchment" | "obsidian";
 
@@ -53,7 +54,7 @@ function wrapText(
   return lines;
 }
 
-/** Draw the pure flat GENSHU Enso-Taiji Pivot Emblem directly on HTML5 Canvas */
+/** Draw the authentic original GENSHU calligraphic Enso-Taiji Vector Emblem directly on HTML5 Canvas (CIS v7.0) */
 function drawGenshuEmblem(
   ctx: CanvasRenderingContext2D,
   x: number,
@@ -62,54 +63,35 @@ function drawGenshuEmblem(
   tileBg: string,
   strokeInk: string,
   cinnabar: string,
-  gold: string
+  borderStroke: string
 ) {
-  drawRoundedRect(ctx, x, y, size, size, 14);
+  ctx.save();
+  drawRoundedRect(ctx, x, y, size, size, 16);
   ctx.fillStyle = tileBg;
   ctx.fill();
-  ctx.lineWidth = 2;
-  ctx.strokeStyle = gold;
+  ctx.lineWidth = 1.6;
+  ctx.strokeStyle = borderStroke;
   ctx.stroke();
 
-  const cx = x + size / 2;
-  const cy = y + size / 2;
-  const outerR = size * 0.34;
-  const innerR = size * 0.21;
+  const pad = size * 0.1;
+  const scale = (size - pad * 2) / 40;
+  ctx.translate(x + pad, y + pad);
+  ctx.scale(scale, scale);
 
-  // Outer Enso open circle
-  ctx.strokeStyle = strokeInk;
-  ctx.lineWidth = 3.2;
-  ctx.lineCap = "round";
-  ctx.beginPath();
-  ctx.arc(cx, cy, outerR, -0.31, Math.PI * 2 - 0.91, false);
-  ctx.stroke();
-
-  // Inner Taiji bounding circle
-  ctx.lineWidth = 1.8;
-  ctx.beginPath();
-  ctx.arc(cx, cy, innerR, 0, Math.PI * 2);
-  ctx.stroke();
-
-  // Filled Yin half
   ctx.fillStyle = strokeInk;
-  ctx.beginPath();
-  ctx.arc(cx, cy, innerR, -Math.PI / 2, Math.PI / 2, false);
-  ctx.arc(cx, cy + innerR / 2, innerR / 2, Math.PI / 2, -Math.PI / 2, false);
-  ctx.arc(cx, cy - innerR / 2, innerR / 2, Math.PI / 2, -Math.PI / 2, true);
-  ctx.closePath();
-  ctx.fill();
+  ctx.fill(new Path2D(GENSHU_ENSO_PATH));
+  ctx.fill(new Path2D(GENSHU_TAIJI_PATH));
 
-  // Upper Yang Pivot Dot (cinnabar)
+  ctx.beginPath();
+  ctx.arc(21.55, 15.24, 2.22, 0, Math.PI * 2);
   ctx.fillStyle = cinnabar;
-  ctx.beginPath();
-  ctx.arc(cx, cy - innerR / 2, size * 0.042, 0, Math.PI * 2);
   ctx.fill();
 
-  // Lower Yin Pivot Dot (tile cutout)
-  ctx.fillStyle = tileBg;
   ctx.beginPath();
-  ctx.arc(cx, cy + innerR / 2, size * 0.038, 0, Math.PI * 2);
+  ctx.arc(18.45, 24.76, 1.7, 0, Math.PI * 2);
+  ctx.fillStyle = tileBg;
   ctx.fill();
+  ctx.restore();
 }
 
 /**
@@ -129,7 +111,19 @@ export function renderDestinyShareCardDataUrl(
   if (!ctx) throw new Error("瀏覽器不支援 Canvas 2D 繪圖");
 
   const isDark = options.theme === "obsidian";
-  const pal = isDark ? GENSHU_PALETTE.yin : GENSHU_PALETTE.yang;
+  const og = GENSHU_PALETTE.obsidianGold;
+  const pal = isDark
+    ? {
+        ...GENSHU_PALETTE.yin,
+        canvas: og.canvas,
+        card: og.card,
+        elevated: og.elevated,
+        ink: og.ink,
+        gold: og.gold,
+        cinnabar: og.cinnabar,
+        borderSubtle: og.borderSoft,
+      }
+    : GENSHU_PALETTE.yang;
 
   // 1. Pure Flat Mineral Canvas (Zero blurry glow orbs)
   ctx.fillStyle = pal.canvas;
@@ -176,27 +170,38 @@ export function renderDestinyShareCardDataUrl(
   ctx.fillStyle = topGlaze;
   ctx.fillRect(108, 92, W - 216, 3);
 
-  // 3. Top Header: Authentic CIS v6.2 GENSHU Enso-Taiji Seal + Bilingual Lockup
+  // 3. Top Header: Authentic CIS v7.0 GENSHU Enso-Taiji Seal + Proposal 01 Bilingual Lockup
   drawGenshuEmblem(
     ctx,
     108,
-    126,
-    72,
-    isDark ? "#161817" : "#3a6d66",
-    isDark ? "#8ec2b8" : "#f8f5ee",
-    isDark ? "#dc6850" : "#dc6046",
-    isDark ? "rgba(215, 180, 114, 0.45)" : "rgba(58, 109, 102, 0.2)"
+    124,
+    74,
+    isDark ? "#1f1d1a" : "#3a6d66",
+    isDark ? "#c8b08a" : "#f8f5ee",
+    "#dc6046",
+    isDark ? "rgba(200, 176, 138, 0.45)" : "rgba(58, 109, 102, 0.24)"
   );
 
   ctx.textAlign = "left";
   ctx.textBaseline = "alphabetic";
   ctx.fillStyle = pal.gold;
-  ctx.font = '700 18px ui-monospace, SFMono-Regular, Menlo, monospace';
-  ctx.fillText("GENSHU  ·  ARCHIVAL DESTINY FOLIO", 204, 146);
+  ctx.font = '600 17px "Cinzel", Georgia, serif';
+  ctx.fillText(
+    isDark ? "SPECIAL OBSIDIAN EDITION  ·  DESTINY FOLIO" : "SONG RU-CELADON  ·  ARCHIVAL DESTINY FOLIO",
+    204,
+    144
+  );
+
+  ctx.fillStyle = isDark ? "#c8b08a" : pal.ink;
+  ctx.font = '600 32px "Cinzel", Georgia, serif';
+  ctx.fillText("G E N S H U", 204, 188);
+
+  ctx.fillStyle = isDark ? "rgba(220, 96, 70, 0.78)" : "rgba(60, 110, 103, 0.62)";
+  ctx.fillRect(436, 162, 2, 28);
 
   ctx.fillStyle = pal.ink;
-  ctx.font = '700 34px "Noto Serif TC", serif';
-  ctx.fillText("GENSHU · 玄樞 · 東西十脈命格金句卡", 204, 188);
+  ctx.font = '600 30px "Noto Serif TC", serif';
+  ctx.fillText("玄樞 · 命格金句卡", 456, 187);
 
   ctx.fillStyle = pal.muted;
   ctx.font = '500 20px "Noto Sans TC", sans-serif';
@@ -349,13 +354,25 @@ export function renderDestinyShareCardDataUrl(
   ctx.stroke();
 
   ctx.fillStyle = pal.gold;
-  ctx.font = '700 22px "Noto Serif TC", serif';
-  ctx.fillText("GENSHU · 玄樞", 108, 1244);
+  ctx.font = '600 22px "Cinzel", "Noto Serif TC", serif';
+  ctx.fillText("GENSHU | 玄樞", 108, 1242);
 
   ctx.textAlign = "right";
   ctx.fillStyle = pal.muted;
   ctx.font = '500 18px "Noto Sans TC", sans-serif';
-  ctx.fillText("你的天賦出廠手冊 · 僅供文化研究與自我覺察", W - 108, 1244);
+  ctx.fillText("GENSHU.APP · 天文實算 × 東西十脈自我覺察書房", W - 188, 1242);
+
+  // Authentic Cinnabar Hanko Chop Seal (玄樞之印)
+  ctx.save();
+  ctx.strokeStyle = isDark ? "#dc6046" : "#b04038";
+  ctx.lineWidth = 2;
+  ctx.strokeRect(W - 166, 1204, 58, 58);
+  ctx.fillStyle = isDark ? "#dc6046" : "#b04038";
+  ctx.font = '700 18px "Noto Serif TC", serif';
+  ctx.textAlign = "center";
+  ctx.fillText("玄樞", W - 137, 1229);
+  ctx.fillText("之印", W - 137, 1252);
+  ctx.restore();
 
   return canvas.toDataURL("image/png");
 }

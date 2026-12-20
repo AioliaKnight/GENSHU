@@ -59,7 +59,7 @@ function GoogleMarkSvg({ className = "w-4 h-4" }: { className?: string }) {
  * Minimal Song-Edition Animated Celestial Armillary Medallion
  * Dual counter-rotating orbital hairlines framing the official Enso-Taiji BrandEmblem.
  */
-function CelestialLoginMedallion() {
+function CelestialLoginMedallion({ isYin }: { isYin: boolean }) {
   const prefersReduced = useReducedMotion();
 
   return (
@@ -391,15 +391,29 @@ export function LoginScreenClient() {
             className="w-full max-w-[340px] flex flex-col items-center text-center space-y-7"
           >
             {/* Animated Orbital Celestial Medallion */}
-            <CelestialLoginMedallion />
+            <CelestialLoginMedallion isYin={isYin} />
 
-            {/* Minimal Brand Wordmark */}
-            <div className="space-y-1.5">
-              <h1 className="font-serif-editorial text-2xl sm:text-[28px] font-bold tracking-[0.14em] text-[var(--text-main)]">
-                GENSHU · 玄樞
+            {/* CIS v7.0 Proposal 02 Stacked Monograph Wordmark */}
+            <div className="w-full max-w-[240px] space-y-2">
+              <h1
+                className={`font-display-latin text-2xl sm:text-[27px] font-semibold tracking-[0.26em] leading-none ${
+                  isYin ? "text-[#c8b08a]" : "text-[var(--text-main)]"
+                }`}
+              >
+                GENSHU
               </h1>
-              <p className="text-xs tracking-[0.18em] text-[var(--text-muted)]">
-                東西方命理與自我覺察書房
+              <div className="cis-divider-gold" aria-hidden="true">
+                <span
+                  className={`w-1.5 h-1.5 rotate-45 shrink-0 ${
+                    isYin ? "bg-[#c8b08a]" : "bg-[var(--accent-gold)]/75"
+                  }`}
+                />
+              </div>
+              <div className="font-serif-editorial text-lg font-semibold tracking-[0.26em] text-[var(--text-main)] leading-none">
+                玄樞
+              </div>
+              <p className="text-[11.5px] tracking-[0.16em] text-[var(--text-muted)] pt-0.5">
+                天文實算 × 東西十脈自我覺察書房
               </p>
             </div>
 

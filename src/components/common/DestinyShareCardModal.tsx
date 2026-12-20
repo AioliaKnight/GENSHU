@@ -45,7 +45,7 @@ export function DestinyShareCardModal({
     if (!previewUrl) return;
     const link = document.createElement("a");
     link.href = previewUrl;
-    link.download = `GENSHU · 玄樞-命格金句卡-${analysis.meta.targetYear}.png`;
+    link.download = `genshu-quote-${theme}-${analysis.meta.targetYear}.png`;
     link.click();
     toast.success("已下載高解析命格金句分享卡 PNG");
   };
@@ -96,8 +96,8 @@ export function DestinyShareCardModal({
                   : "text-[var(--text-muted)]"
               }`}
             >
-              <Moon className="w-3.5 h-3.5 tone-brand" />
-              陰・松煙墨硯
+              <Moon className="w-3.5 h-3.5 text-[#c8b08a]" />
+              特仕・松煙黑金
             </button>
             <button
               type="button"

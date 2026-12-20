@@ -116,7 +116,7 @@ export function PricingModal({
       onOpenChange={(next) => {
         if (!next) onClose();
       }}
-      title="GENSHU · 玄樞｜會員與顧問方案"
+      title="GENSHU | 玄樞 · 會員與顧問方案"
       description="基礎功能免費開放。需要更長遠的時間軸推演、深度合盤與顧問工具時，再依需求升級。"
       icon={<BrandEmblem size={22} variant="seal" />}
       maxWidthClass="sm:max-w-4xl"
@@ -212,7 +212,7 @@ export function PricingModal({
           </div>
         )}
 
-        {/* CIS v5.0 Plan Cards (Song Ru-Ware Celadon for Pro, Tea-Gold for Master) */}
+        {/* CIS v7.0 Plan Cards (Song Ru-Ware Celadon for Pro, Special Obsidian & Gold for Master) */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {PRICING_PLANS.map((plan) => {
             const isCurrent = currentTier === plan.tier;
@@ -236,11 +236,11 @@ export function PricingModal({
                   isPro
                     ? "antique-frame archival-corner-frame border-2 border-[var(--accent-brand)] bg-[var(--bg-card)]"
                     : isMaster
-                    ? "antique-frame border border-[var(--accent-gold)]/55"
+                    ? "surface-obsidian-gold"
                     : "surface-elevated border-[var(--border-subtle)]"
                 }`}
               >
-                {(isPro || isMaster) && <div className="song-hero-glaze" aria-hidden="true" />}
+                {isPro && <div className="song-hero-glaze" aria-hidden="true" />}
                 <div className="relative z-10 space-y-3">
                   <div className="space-y-1.5">
                     <div className="min-h-[24px] flex items-center justify-between gap-2">
@@ -249,7 +249,7 @@ export function PricingModal({
                           className={`text-xs px-2.5 py-0.5 rounded-md font-bold whitespace-nowrap ${
                             isPro
                               ? "bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)]"
-                              : "pill-gold"
+                              : "bg-[#c8b08a]/15 text-[#c8b08a] border border-[#c8b08a]/40"
                           }`}
                         >
                           {plan.badge}
@@ -259,25 +259,54 @@ export function PricingModal({
                           免費體驗
                         </span>
                       )}
-                      {isMaster && <Crown className="w-4 h-4 tone-gold shrink-0" />}
+                      {isMaster && (
+                        <span className="inline-flex items-center gap-1.5">
+                          <BrandEmblem size={20} variant="obsidian" />
+                          <Crown className="w-4 h-4 text-[#c8b08a] shrink-0" />
+                        </span>
+                      )}
                     </div>
-                    <h4 className="font-serif-editorial font-bold text-base tracking-[0.03em] text-[var(--text-main)] leading-snug">
+                    <h4
+                      className={`font-serif-editorial font-bold text-base tracking-[0.03em] leading-snug ${
+                        isMaster ? "text-[#c8b08a]" : "text-[var(--text-main)]"
+                      }`}
+                    >
                       {plan.name}
                     </h4>
                   </div>
-                  <p className="text-xs text-[var(--text-muted)] leading-relaxed">{plan.tagline}</p>
+                  <p
+                    className={`text-xs leading-relaxed ${
+                      isMaster ? "text-[#d6cfc3]" : "text-[var(--text-muted)]"
+                    }`}
+                  >
+                    {plan.tagline}
+                  </p>
 
                   <div className="pt-1">
                     <div className="flex items-baseline gap-1">
-                      <span className="text-2xl font-mono font-bold text-[var(--text-main)]">
+                      <span
+                        className={`text-2xl font-mono font-bold ${
+                          isMaster ? "text-[#f0ebe2]" : "text-[var(--text-main)]"
+                        }`}
+                      >
                         {displayPrice}
                       </span>
                       {plan.monthlyPriceTwd > 0 && (
-                        <span className="text-xs text-[var(--text-muted)]">{priceUnit}</span>
+                        <span
+                          className={`text-xs ${
+                            isMaster ? "text-[#a8987e]" : "text-[var(--text-muted)]"
+                          }`}
+                        >
+                          {priceUnit}
+                        </span>
                       )}
                     </div>
                     {plan.monthlyPriceTwd > 0 && (
-                      <div className="text-[11px] text-[var(--text-muted)] mt-0.5">
+                      <div
+                        className={`text-[11px] mt-0.5 ${
+                          isMaster ? "text-[#a8987e]" : "text-[var(--text-muted)]"
+                        }`}
+                      >
                         {billing === "yearly"
                           ? `平均約 NT$ ${monthlyEquiv} / 月（現省 NT$ ${(
                               plan.monthlyPriceTwd * 12 -
@@ -288,12 +317,18 @@ export function PricingModal({
                     )}
                   </div>
 
-                  <ul className="space-y-2 pt-3 border-t border-[var(--border-subtle)] text-xs text-[var(--text-secondary)]">
+                  <ul
+                    className={`space-y-2 pt-3 border-t text-xs ${
+                      isMaster
+                        ? "border-[#c8b08a]/20 text-[#e6dfd2]"
+                        : "border-[var(--border-subtle)] text-[var(--text-secondary)]"
+                    }`}
+                  >
                     {plan.highlights.map((h) => (
                       <li key={h} className="flex items-start gap-2">
                         <Check
                           className={`w-3.5 h-3.5 shrink-0 mt-0.5 ${
-                            isMaster ? "tone-gold" : "tone-brand"
+                            isMaster ? "text-[#c8b08a]" : "tone-brand"
                           }`}
                         />
                         <span className="leading-snug">{h}</span>
@@ -306,13 +341,15 @@ export function PricingModal({
                   type="button"
                   disabled={processingTier !== null}
                   onClick={() => handleCheckout(plan.tier)}
-                  className={`w-full py-2.5 px-4 rounded-xl text-xs font-bold cursor-pointer transition-colors active:scale-[0.98] ${
+                  className={`relative z-10 w-full py-2.5 px-4 rounded-xl text-xs font-bold cursor-pointer transition-colors active:scale-[0.98] ${
                     isCurrent
-                      ? "bg-[var(--accent-brand-bg)] tone-brand border border-[var(--accent-brand)]/40"
+                      ? isMaster
+                        ? "bg-[#c8b08a]/20 text-[#c8b08a] border border-[#c8b08a]/50"
+                        : "bg-[var(--accent-brand-bg)] tone-brand border border-[var(--accent-brand)]/40"
                       : isPro
                       ? "btn-imperial"
                       : isMaster
-                      ? "surface-card border border-[var(--accent-gold)]/60 tone-gold hover:bg-[var(--accent-gold-bg)]"
+                      ? "btn-obsidian-gold"
                       : "surface-card border border-[var(--border-strong)] text-[var(--text-main)] hover:border-[var(--accent-brand)]"
                   }`}
                 >

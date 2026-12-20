@@ -1,5 +1,12 @@
 # Changelog
 
+## [v12.149] — 2026-12-20
+### 全站核心轉換與分享場景 VI 升級（黑金特仕金句卡、Master 黑金 VIP 方案卡、登入頁置中典藏標與宋版 A4 列印頁首）
+- **命格金句分享卡引擎 (`src/lib/renderers/shareCardRenderer.ts`, `DestinyShareCardModal.tsx`)**：將舊版近似圓環全面升級為真實向量 `Path2D` 原版太極硃砂標誌與 CIS v7.0 案 01 橫式細豎線字標（`Cinzel` `GENSHU` | `Noto Serif TC` `玄樞`），深色款升級為「特仕・松煙黑金」典藏配色並補上右下角「玄樞之印」硃砂方章。
+- **會員與顧問方案視窗 (`src/components/common/PricingModal.tsx`)**：Master 顧問旗艦版全面升級為「特仕黑金典藏 VIP 卡（`.surface-obsidian-gold` ＋ `<BrandEmblem variant="obsidian" />` ＋ `.btn-obsidian-gold`）」，在轉換頁面直接呈現黑金特仕識別。
+- **帳號登入與雲端同步頁 (`src/components/auth/LoginScreenClient.tsx`)**：升級為 CIS v7.0 案 02 置中雙層典藏字標，於深色模式下自動將軌道星儀徽章切換為松煙黑金特仕標誌。
+- **專業工作台 A4 列印頁首 (`src/components/common/ProWorkbenchBar.tsx`)**：無論是否填寫自訂工作室署名，列印或另存 PDF 皆自動呈現宋版 A4 命書頁首（`BrandLockup` ＋ `NATAL MONOGRAPH · REPORT 本命星紀` ＋ 汝窯青底線與 `GENSHU.APP` 落款）。
+
 ## [v12.148] — 2026-12-20
 ### 全站 VI 場景深度延伸（PWA 黑金自動啟動頁、雙款式每日黃曆簽卡、典籍百科頁首、錯誤頁與宋版 A4 列印樣式）
 - **行動端 PWA 啟動頁 (`src/components/common/MobileSplashLoader.tsx`)**：升級為 CIS v7.0 案 02 置中雙層典藏標（`Cinzel` `GENSHU` → 鎏金菱形分隔線 → `Noto Serif TC` `玄樞` ＋ 硃砂「開卷」印），並自動偵測陰版深色模式切換「松煙黑金特仕啟動頁」。

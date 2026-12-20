@@ -6,6 +6,7 @@ import type { UnifiedAnalysisResponse } from "@/lib/types";
 import { hasFeatureAccess, type PlanTier } from "@/lib/entitlements";
 import { buildMarkdownDossier, triggerFileDownload } from "@/lib/reportExporter";
 import { KB_MANIFEST } from "@/lib/data/kbManifest.generated";
+import { BrandLockup } from "@/components/common/BrandEmblem";
 import {
   Briefcase,
   ChevronDown,
@@ -81,15 +82,25 @@ export function ProWorkbenchBar({
 
   return (
     <>
-      {/* Print-Only Branded Practitioner Letterhead */}
-      {studioSignature.trim() && (
-        <div className="hidden print:block mb-4 pb-2 border-b-2 border-[#8c5a14]">
-          <div className="font-serif-editorial text-lg font-bold">{studioSignature.trim()}</div>
-          <div className="text-xs text-[#655340]">
-            專屬命理顧問報告 · 命造：{userName} · {data.meta.targetYear} 流年卷
+      {/* Print-Only Song-Edition A4 Monograph Letterhead (CIS v7.0 VI Scene 2) */}
+      <div className="hidden print:flex items-center justify-between gap-4 mb-5 pb-3 border-b border-[#3c6e67]/45">
+        <div className="space-y-1">
+          <BrandLockup size="md" variant="seal" />
+          <div className="text-[11px] font-serif-editorial text-[#595249] tracking-[0.08em]">
+            {studioSignature.trim()
+              ? `${studioSignature.trim()} · 專屬命理顧問卷宗`
+              : "NATAL MONOGRAPH · REPORT 本命星紀"}
           </div>
         </div>
-      )}
+        <div className="text-right space-y-0.5">
+          <div className="font-serif-editorial text-sm font-bold text-[#211e1b]">
+            命造：{userName} · {data.meta.targetYear} 流年卷
+          </div>
+          <div className="text-[10.5px] font-mono text-[#595249]">
+            日柱 {dayPillar} · {data.ziwei.fiveElementsClass} · GENSHU.APP
+          </div>
+        </div>
+      </div>
 
       <section className="antique-frame rounded-xl p-3.5 sm:p-4 space-y-3 no-print border-[var(--accent-brand)]/35">
         <div className="flex flex-wrap items-center justify-between gap-2.5">
