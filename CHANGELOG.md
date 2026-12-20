@@ -1,5 +1,10 @@
 # Changelog
 
+## [v12.154] - 2026-12-20
+- **CIS v7.2 三大官方基底 LOGO 與 VI 規範全面整合寫入專案內部文件**：
+  - **`BRAND_CIS.md` 正式升級至 CIS v7.2**：重構 §3.1 完整收錄原創幾何與提案 01 垂直細線鎖定（`GENSHU | 玄樞`）、**青瓷底（`#3A6D66`）× 白底（`#FFFFFF`/`#F7F2E8`）× 黑底（`#161513` × `#C8B08A`）** 三大官方基底 HEX/CMYK/Pantone/WCAG/元件變體與 9 件核心 SVG 規格表、CIS v7.1 七大宋窯「一頁一釉」對照矩陣、1X 安全淨空／最小縮放降級門檻／六大視覺禁忌，並同步更新 §6.1 三基底印卡、§6.3 A4 白底列印與三基底實體工藝及 §7.1 全 19 件官方 SVG 資產目錄。
+  - **AI 開發契約與內部規範全面同步**：同步升級 `AGENTS.md`（新增第 14 條 CIS v7.1/v7.2 守衛）、`.agent/rules/genshu-core.md`、`.agent/workflows/security-and-cis-audit.md`、`skills/cis-editorial-design/SKILL.md`（v1.2.0）、`docs/README.md` 與 `README.md`，消除跨文件版本落差。
+
 ## [v12.153] - 2026-12-20
 - **全站細節 VI 深度覆蓋（OG 預覽圖 × 引導專刊 × PWA × 法務列印 × 指令面板）**：
   - **22+ 模組動態 OpenGraph 預覽圖一頁一釉適配**：`src/app/[module]/opengraph-image.tsx` 改由 `resolvePageLogoColorway()` 與 `LOGO_COLORWAY_SPECS` 動態套用七大宋窯釉色至圖章底磚、太極眼鏤空與垂直細線，並統一升級字標為 CIS v7.2 提案 01 垂直細線（`GENSHU | 玄樞`）。

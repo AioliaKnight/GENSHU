@@ -1,8 +1,8 @@
 ---
-description: Pre-release security, local-first privacy, CIS v6.2 visual purity, and mobile UX audit.
+description: Pre-release security, local-first privacy, CIS v7.2 visual & Tri-Ground LOGO purity, and mobile UX audit.
 ---
 
-# Workflow: Security & CIS v6.2 Pre-Release Audit
+# Workflow: Security & CIS v7.2 Pre-Release Audit
 
 **Load Bundle**: `playwright-e2e-and-tdd` + `cis-editorial-design` + `monorepo-and-monetization`
 
@@ -10,7 +10,9 @@ description: Pre-release security, local-first privacy, CIS v6.2 visual purity, 
 1. **Privacy & Secret Hygiene**:
    - Confirm zero secrets or `SUPABASE_SERVICE_ROLE_KEY` in `NEXT_PUBLIC_*` or client bundles.
    - Verify all API routes in `src/app/api/` use `apiGuard.ts` validation, rate limiting, and `AbortSignal.timeout(...)` on outbound fetches.
-2. **CIS v6.2 & Editorial Purity**:
+2. **CIS v7.2 Tri-Ground VI & Editorial Purity**:
+   - Verify all 9 Tri-Ground SVGs (`public/brand/genshu-{mark,lockup,lockup-stacked}-{celadon,white,gold}.svg`) and 5 glaze marks exist and stay synced with `TRI_GROUND_VI_SPECS` / `LOGO_COLORWAY_SPECS` in `src/lib/palette.ts`.
+   - Confirm print headers (`ProWorkbenchBar.tsx`, `LegalPageShell.tsx`) use `variant="white"`, Master/dark folios use `variant="obsidian"`, PWA/modals use `variant="celadon-ground"`, and `[module]/opengraph-image.tsx` uses `resolvePageLogoColorway()`.
    - Zero pictorial emojis in `src/` (Test #62).
    - Zero hardcoded Tailwind rainbow classes or heavy drop shadows (Test #35).
    - Zero legacy `天機玄樞` in active consumer UI (permitted only in SEO `keywords`/`alternateName` and historical `CHANGELOG.md`).

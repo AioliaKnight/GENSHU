@@ -13,7 +13,7 @@
 | **實機瀏覽器與雙主題渲染驗證** | `npm run test:e2e`（[`scripts/smoke-e2e.mjs`](../scripts/smoke-e2e.mjs)） | Playwright 實測 20 個 `/[module]` 專館 ＋ `/`・`/home`・`/brand` 三層入口 ＋ `/privacy`・`/terms`・`/support` 雙平台合規頁 × Desktop/Mobile × Yang/Yin |
 | **正式上線網域（Production Domain）** | `https://www.genshu.app/`（`.env.example` · `src/lib/seoRoutes.ts`） | 旗艦主站唯一權威網域（Canonical / Sitemap / Robots / OG / OAuth 基準） |
 | **正式路由、SEO 與雙平台法務定義** | [`src/lib/seoRoutes.ts`](../src/lib/seoRoutes.ts) · [`src/lib/legal.ts`](../src/lib/legal.ts) | 定義 `/` 產品介紹、`/home` APP 首頁、`/brand` 品牌頁、20 個 `/[module]` 專館與 `/privacy`、`/terms`、`/support` 商店合規靜態路由 |
-| **品牌色彩、字型與商品分級權益** | [`src/lib/palette.ts`](../src/lib/palette.ts) · [`src/lib/brand.ts`](../src/lib/brand.ts) · [`docs/BRAND_VOICE_AND_TONE.md`](./BRAND_VOICE_AND_TONE.md) · [`src/lib/entitlements.ts`](../src/lib/entitlements.ts) | CIS v6.2 程式端權威實作 |
+| **品牌色彩、三大基底 LOGO、七釉適配與商品分級權益** | [`src/lib/palette.ts`](../src/lib/palette.ts) · [`src/components/common/BrandEmblem.tsx`](../src/components/common/BrandEmblem.tsx) · [`src/lib/brand.ts`](../src/lib/brand.ts) · [`docs/BRAND_VOICE_AND_TONE.md`](./BRAND_VOICE_AND_TONE.md) · [`src/lib/entitlements.ts`](../src/lib/entitlements.ts) | CIS v7.2 青瓷底 × 白底 × 黑底三大官方 LOGO（`TRI_GROUND_VI_SPECS`）＋ v7.1 七釉跨頁適配（`LOGO_COLORWAY_SPECS`）程式端權威實作 |
 | **書房三靈獸陪伴、宋窯器物圖檔與定心打卡成就** | [`src/lib/mascot/genshuTrioProfile.ts`](../src/lib/mascot/genshuTrioProfile.ts) · [`src/lib/mascot/mascotCompanionBank.ts`](../src/lib/mascot/mascotCompanionBank.ts) · [`src/lib/mascot/companionAchievements.ts`](../src/lib/mascot/companionAchievements.ts) · `public/mascot/emblems/` | 三靈獸 51 款動作圖（9 態含害羞連擊）、18 組宋窯器物 SVG、三靈各自獨立五階等級與被動、閒聊話匣（45 則主題對話）、Lv.1 分類三靈小劇場（36 齣）、36 句四時辰問候、撫摸連擊 Combo（24 則）、138 則笑話／48 餵點心／48 一言籤與頁面玩法說明、3 模式定心儀式與 20 項成就唯一實作 |
 | **BaziQA 200 題寫實人生校準（流年事件領域／早年／婚姻四型／身心偏枯）** | [`src/lib/engines/baziRealLifeCalibrationEngine.ts`](../src/lib/engines/baziRealLifeCalibrationEngine.ts) · [`src/components/panels/overview/RealLifeCalibrationCard.tsx`](../src/components/panels/overview/RealLifeCalibrationCard.tsx) | `v12.41` 零 LLM 逆向推演指定年份 Top 5 有感領域、0–24 歲早年大運與學習風格、五行偏枯非醫療負荷提醒與婚姻四型現實分類，並於 `v12.42` 補齊平淡現實基準線（Anti-Drama Guardrail）、港澳 1941–1945 戰時夏令時與十二長生／旬空白話導讀 |
 | **確定性多年份事件激發、日主阻尼與 v2.4 分層匯出** | [`src/lib/engines/baziMultiYearEventEngine.ts`](../src/lib/engines/baziMultiYearEventEngine.ts) · [`src/lib/engines/aiChartExportEngine.ts`](../src/lib/engines/aiChartExportEngine.ts) · [`src/lib/engines/overallSynthesisEngine.ts`](../src/lib/engines/overallSynthesisEngine.ts) | `v12.39` 零 LLM 多年份流年 `+rel.` 碰撞 × 紫微三層疊宮評分（`eventActivationScore`）、日主承壓阻尼與 Tier 1 (`65%`) / Tier 2 (`25%`) / Tier 3 (`10%`) `genshu-ai-chart-pack/v2.4` 協議（含 `v12.43` 雙時辰紫微命宮對照與五行失衡雙向體質提示），並於 `v12.40` 整合全盤白話導讀（`plainLanguageDigest`）、互動式術語白話翻譯與近三年轉折雷達（`PlainNarrativeCompanionCard.tsx`） |
@@ -38,7 +38,7 @@
 | 文件 | 職責與何時閱讀 |
 | :--- | :--- |
 | [`.agent/CATALOG.md`](../.agent/CATALOG.md) · [`.agent/workflows/`](../.agent/workflows/) | **Google Antigravity 代理中樞**：12 套 Skill 角色套件包、`.agent/rules/genshu-core.md` 自動載入規則與 4 條可執行工作流（交付／演算法 TDD／單品拆包／資安稽核） |
-| [`AGENTS.md`](../AGENTS.md) | **AI 代理最高契約**：不可違反的工程不變量、CIS v6.2 規則、變更路由對照表與歷史踩坑速查 |
+| [`AGENTS.md`](../AGENTS.md) | **AI 代理最高契約**：不可違反的工程不變量、CIS v7.2 三基底與七釉規則、變更路由對照表與歷史踩坑速查 |
 | [`docs/AI_DEVELOPER_GUIDE.md`](./AI_DEVELOPER_GUIDE.md) | **完整程式碼圖譜與操作手冊**：5 層單向依賴、6 層 20 頁「UI ↔ Engine ↔ DB」對照矩陣、模組化 `types/` 與拆檔目錄、16 支 API 契約、Playbooks |
 | [`docs/NARRATIVE_AND_CONFLICT_ARCHITECTURE.md`](./NARRATIVE_AND_CONFLICT_ARCHITECTURE.md) | **敘事策展 × 跨派系衝突仲裁 × 三層時間縱深規格**：確定性四幕敘事、14 組具名派系衝突裁決協議與本命／大運／流年三層模型 |
 | [`docs/ALGORITHM_SPEC_ATLAS.md`](./ALGORITHM_SPEC_ATLAS.md) | **確定性演算法與公式規格圖譜**：端對端運算管線、東西十脈＋活盤核心公式、硬性數學／古法不變量，以及每項演算法對應的回歸測試編號 |
@@ -49,7 +49,7 @@
 | [`skills/mingli-unified/SKILL.md`](../skills/mingli-unified/SKILL.md) | **十脈推演領域 Skill**：確定性排盤原則、塔羅四層無衝突流派、MCP 與 API 操作規約 |
 | [`skills/metaphysics-algorithms/SKILL.md`](../skills/metaphysics-algorithms/SKILL.md) | **命理演算法工程與安全演進 Skill**：演算法修改 TDD 工作流、評分防膨脹校準、反套版規則與跨體系零衝突守則 |
 | [`skills/react-nextjs-perf/SKILL.md`](../skills/react-nextjs-perf/SKILL.md) | **Next.js 16 / React 19 效能與打包 Skill**：內化自 Vercel `vercel-react-best-practices`（Bundle 隔離、`LazyMotion`、`startTransition`、`.cv-auto`、零瀑布流） |
-| [`skills/cis-editorial-design/SKILL.md`](../skills/cis-editorial-design/SKILL.md) | **CIS v6.2 編輯美學與 A11y 驗證 Skill**：內化自 Anthropic `frontend-design` × Vercel `web-design-guidelines` × Superpowers 驗證紀律 |
+| [`skills/cis-editorial-design/SKILL.md`](../skills/cis-editorial-design/SKILL.md) | **CIS v7.2 三基底 VI、編輯美學與 A11y 驗證 Skill**：涵蓋青瓷底 × 白底 × 黑底官方規範，內化自 Anthropic `frontend-design` × Vercel `web-design-guidelines` × Superpowers 驗證紀律 |
 | [`skills/mobile-ux-and-a11y/SKILL.md`](../skills/mobile-ux-and-a11y/SKILL.md) | 手機優先觸控 UX、零隱藏導覽與 WCAG 2.2 無障礙規範（整合 `vercel-labs/agent-skills` 與 `ui-ux-pro-max-skill`） |
 | [`skills/playwright-e2e-and-tdd/SKILL.md`](../skills/playwright-e2e-and-tdd/SKILL.md) | 系統化除錯、Playwright 20 路由 E2E 與防回歸 TDD 驗證階梯（整合 `obra/superpowers` 與 `playwright-skill`） |
 | [`skills/monorepo-and-monetization/SKILL.md`](../skills/monorepo-and-monetization/SKILL.md) | **單一核心多應用 Monorepo 與訂閱變現 Skill**：整合 `vercel/turborepo`、`supabase/agent-skills`、`RevenueCat/purchases-capacitor` 與 `next-intl` |
@@ -67,7 +67,7 @@
 
 | 文件 | 職責與何時閱讀 |
 | :--- | :--- |
-| [`BRAND_CIS.md`](../BRAND_CIS.md) | **CIS v6.2 品牌識別指南與設計系統**：MI/BI/VI/EI 規範、汝窯天青與宣紙松煙色票、宋五窯五行色、書腰聯名規範 |
+| [`BRAND_CIS.md`](../BRAND_CIS.md) | **CIS v7.2 品牌識別指南與設計系統**：青瓷底 × 白底 × 黑底三大官方 LOGO 與 9 件 SVG 規範、七大宋窯一頁一釉適配、MI/BI/VI/EI、宋五窯五行色與書腰聯名規範 |
 | [`docs/APP_STORE_COMPLIANCE.md`](./APP_STORE_COMPLIANCE.md) | **雙平台 App 上線合規規範書（Apple App Store × Google Play）**：`/privacy`、`/terms`、`/support` 網址總表、Apple Privacy Nutrition Labels、Google Play Data Safety 填報基準與 3.1.2 / 5.1.1(v) 檢查清單 |
 | [`docs/PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md`](./PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md) | **全平台帳號、金流、雙系統 App 與台灣營運落地規劃**：Supabase Auth Schema/RLS、藍新/綠界/Paddle/RevenueCat 匯流與台灣稅務主體評估 |
 | [`docs/BUSINESS_BLUEPRINT.md`](./BUSINESS_BLUEPRINT.md) | **完整商業藍圖與募資計畫書（v3.1）**：2025–2026 全球市場規模（TAM/SAM/SOM）、7 大具名競品深度基準比較、完整 SWOT × TOWS 戰略矩陣、五級變現與單品拆包匯流模型、三情境財務敏感度、階梯募資與 2026–2029 四軌路線圖 |

@@ -1,21 +1,27 @@
 ---
 name: cis-editorial-design
 description: >-
-  GENSHU · 玄樞 CIS v6.2 Editorial Aesthetics, Web Design Guidelines & Verification Discipline Skill (v1.1.0).
+  GENSHU · 玄樞 CIS v7.2 Tri-Ground Official LOGO, Editorial Aesthetics, Web Design Guidelines & Verification Discipline Skill (v1.2.0).
   Synthesizes Anthropic frontend-design anti-AI-slop principles, Vercel web-design-guidelines A11y/UX rules,
-  and Superpowers verification-before-completion discipline tailored to GENSHU Song Ru-Ware Celadon CIS v6.2.
-  Use whenever creating or polishing UI components, typography, themes, copy, modals, or responsive layouts.
+  and Superpowers verification-before-completion discipline tailored to GENSHU Song Ru-Ware Celadon CIS v7.2.
+  Use whenever creating or polishing UI components, brand logos, share cards, typography, themes, copy, modals, or responsive layouts.
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
-# GENSHU CIS v6.2 Editorial Design & Verification Skill (v1.1.0)
+# GENSHU CIS v7.2 Editorial Design, Tri-Ground VI & Verification Skill (v1.2.0)
 
 > Synthesizes `anthropics/skills` (`frontend-design`), `vercel-labs/agent-skills` (`web-design-guidelines`), and `obra/superpowers` (`verification-before-completion`) for `GENSHU · 玄樞`.
 
 ---
 
-## 1. Anti-"AI Slop" Aesthetic Identity (CIS v6.2)
+## 1. Tri-Ground Official LOGO & Anti-"AI Slop" Identity (CIS v7.2)
+
+- **Three Official LOGO Grounds (`TRI_GROUND_VI_SPECS` in `src/lib/palette.ts`)**:
+  1. **Celadon Ground (`variant="celadon-ground"`, `#3A6D66`)**: `#F8F5EE` ivory Enso-Taiji & wordmark, `#D8C29D` tea-gold hairline, `#DC6046` cinnabar pivot dot — use for flagship banners, App Icons, PWA install cards, and modal headers.
+  2. **White Ground (`variant="white"`, `#FFFFFF` / `#F7F2E8`)**: frameless `#3C6E67` Ru-celadon mark + `#211E1B` pine-soot wordmark — use for A4/legal `@media print` letterheads, stationery, and clean light documents.
+  3. **Obsidian Gold (`variant="obsidian"`, `#161513`)**: `#C8B08A` champagne gold mark/Latin + `#F0EBE2` ivory Chinese + `#DC6046` vertical hairline & pivot dot — use for dark/Yin cards, Master paywall folios (`.surface-obsidian-gold`), and foil-stamped collector covers.
+- **Page-Adaptive 7-Glaze System (CIS v7.1)**: Use `resolvePageLogoColorway(pathname)` and `LOGO_COLORWAY_SPECS` (`celadon`, `cinnabar`, `plum`, `starlight`, `terracotta`, `bronze`, `obsidian`) across `SiteMasthead`, `BrandLockup`, and dynamic module OG cards; always preserve original `GENSHU_ENSO_PATH` / `GENSHU_TAIJI_PATH` geometry and Proposal 01 vertical hairline (`GENSHU | 玄樞`).
 
 Never generate generic SaaS gradients, purple-pink neon cards, glassmorphism drop shadows, or emoji-studded headings. Every screen must read like a **Song Dynasty Ru-Ware Celadon archival folio × Kyoto gallery monograph**:
 
