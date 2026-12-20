@@ -169,7 +169,7 @@ export function SettingsDrawer({
                       className="w-10 h-10 rounded-full object-cover border border-[var(--border-strong)] shrink-0"
                     />
                   ) : (
-                    <span className="w-10 h-10 rounded-full bg-[#182635] text-[#f7f3eb] text-[14px] font-semibold flex items-center justify-center shrink-0">
+                    <span className="w-10 h-10 rounded-full bg-[#284664] text-[#f7f2e8] text-[14px] font-semibold flex items-center justify-center shrink-0">
                       {(authSession.user.name || "G").slice(0, 1).toUpperCase()}
                     </span>
                   )}
@@ -233,7 +233,7 @@ export function SettingsDrawer({
                 }}
                 className={`inline-flex items-center justify-center gap-2 min-h-[44px] rounded-xl border text-[13px] font-medium transition-colors ${
                   !isInkTheme
-                    ? "bg-[#182635] text-[#f7f3eb] border-[#c9a66b]/45"
+                    ? "bg-[#284664] text-[#f7f2e8] border-[#c9a66b]/45"
                     : "bg-[var(--bg-reading-well)] text-[var(--text-secondary)] border-[var(--border-subtle)]"
                 }`}
               >
@@ -247,7 +247,7 @@ export function SettingsDrawer({
                 }}
                 className={`inline-flex items-center justify-center gap-2 min-h-[44px] rounded-xl border text-[13px] font-medium transition-colors ${
                   isInkTheme
-                    ? "bg-[#182635] text-[#f7f3eb] border-[#c9a66b]/45"
+                    ? "bg-[#284664] text-[#f7f2e8] border-[#c9a66b]/45"
                     : "bg-[var(--bg-reading-well)] text-[var(--text-secondary)] border-[var(--border-subtle)]"
                 }`}
               >
@@ -269,7 +269,7 @@ export function SettingsDrawer({
                 onClick={toggleAmbient}
                 className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[12px] font-medium border transition-colors ${
                   ambientPlaying
-                    ? "bg-[#182635] text-[#f7f3eb] border-[#c9a66b]/45"
+                    ? "bg-[#284664] text-[#f7f2e8] border-[#c9a66b]/45"
                     : "bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] border-[var(--border-subtle)]"
                 }`}
               >
@@ -334,7 +334,7 @@ export function SettingsDrawer({
                 step={5}
                 value={Math.round(settings.ambientVolume * 100)}
                 onChange={(e) => setAmbientVolume(Number(e.target.value) / 100)}
-                className="w-full accent-[#182635] cursor-pointer"
+                className="w-full accent-[#284664] cursor-pointer"
                 aria-label="療癒聲景音量"
               />
             </div>
@@ -370,7 +370,7 @@ export function SettingsDrawer({
             (mode === "embedded" ? (
               <a
                 href={TAROT_APP_CONFIG.standaloneFromParentPath}
-                className="w-full inline-flex items-center justify-center gap-2 min-h-[46px] rounded-xl bg-[#182635] text-[#f7f3eb] border border-[#c9a66b]/45 text-[13.5px] font-medium hover:bg-[#1f3246] transition-colors"
+                className="w-full inline-flex items-center justify-center gap-2 min-h-[46px] rounded-xl bg-[#284664] text-[#f7f2e8] border border-[#c9a66b]/45 text-[13.5px] font-medium hover:bg-[#315477] transition-colors"
               >
                 <Maximize2 className="w-4 h-4" />
                 切換至獨立全螢幕 APP
@@ -426,7 +426,7 @@ function ToggleRow({
         type="checkbox"
         checked={checked}
         onChange={(e) => onChange(e.target.checked)}
-        className="h-5 w-5 accent-[#182635] shrink-0"
+        className="h-5 w-5 accent-[#284664] shrink-0"
       />
     </label>
   );

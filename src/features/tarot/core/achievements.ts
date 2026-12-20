@@ -605,7 +605,7 @@ export function rarityMeta(rarity: AchievementRarity): {
     case "mythic":
       return {
         label: "傳說",
-        badgeCls: "border-[#b82931]/55 bg-[#b82931]/12 text-[#b82931]",
+        badgeCls: "border-[#b04038]/55 bg-[#b04038]/12 text-[#b04038]",
       };
     case "gold":
       return {

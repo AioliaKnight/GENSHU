@@ -26,12 +26,12 @@ const TAROT_LOGO_COLORWAYS: Record<
     border: string;
   }
 > = {
-  // Primary: Starry Deep Indigo (#182635) × Tea-Gold (#c9a66b) × Circular Crimson Ruby (#b82931)
+  // Primary: Starry Deep Indigo (#284664) × Tea-Gold (#c9a66b) × Circular Crimson Ruby (#b04038)
   indigo: {
-    tile: "#182635",
-    enso: "#f7f3eb",
+    tile: "#284664",
+    enso: "#f7f2e8",
     gold: "#c9a66b",
-    rubyMain: "#b82931",
+    rubyMain: "#b04038",
     rubyDark: "#871b22",
     rubyLight: "#e8949a",
     border: "rgba(201, 166, 107, 0.42)",

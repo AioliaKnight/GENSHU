@@ -57,7 +57,7 @@ const GRADE_BUTTONS: Array<{
   {
     grade: "easy",
     label: "非常熟練",
-    tone: "border-[#c9a66b]/55 bg-[#182635] text-[#f7f3eb]",
+    tone: "border-[#c9a66b]/55 bg-[#284664] text-[#f7f2e8]",
   },
 ];
 
@@ -163,7 +163,7 @@ export function FlashcardLabSection({
                 }}
                 className={`px-3 py-1.5 rounded-xl text-[12.5px] font-medium whitespace-nowrap border transition-colors touch-manipulation shrink-0 ${
                   deckFilter === t.id
-                    ? "bg-[#182635] text-[#f7f3eb] border-[#c9a66b]/45"
+                    ? "bg-[#284664] text-[#f7f2e8] border-[#c9a66b]/45"
                     : "bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] border-[var(--border-subtle)]"
                 }`}
               >
@@ -211,7 +211,7 @@ export function FlashcardLabSection({
             <button
               type="button"
               onClick={() => setDeckFilter("all")}
-              className="mt-2 px-4 min-h-[40px] rounded-xl bg-[#182635] text-[#f7f3eb] border border-[#c9a66b]/45 text-[13px] font-medium"
+              className="mt-2 px-4 min-h-[40px] rounded-xl bg-[#284664] text-[#f7f2e8] border border-[#c9a66b]/45 text-[13px] font-medium"
             >
               瀏覽全部 78 張記憶卡
             </button>
@@ -247,7 +247,7 @@ export function FlashcardLabSection({
                   />
                   {!blindMode && (
                     <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent pt-8 pb-3 px-3 text-center">
-                      <div className="font-serif-editorial text-[16px] font-bold text-[#f7f3eb]">
+                      <div className="font-serif-editorial text-[16px] font-bold text-[#f7f2e8]">
                         {currentCard.roman} · {currentCard.name}
                       </div>
                       <div className="text-[11.5px] text-[#e8d5b3]">
@@ -320,7 +320,7 @@ export function FlashcardLabSection({
                 <button
                   type="button"
                   onClick={handleFlip}
-                  className="w-full min-h-[44px] rounded-xl bg-[#182635] text-[#f7f3eb] border border-[#c9a66b]/45 text-[14px] font-medium touch-manipulation"
+                  className="w-full min-h-[44px] rounded-xl bg-[#284664] text-[#f7f2e8] border border-[#c9a66b]/45 text-[14px] font-medium touch-manipulation"
                 >
                   翻面查看答案
                 </button>
@@ -377,7 +377,7 @@ export function FlashcardLabSection({
                 </div>
                 <div className="h-2 rounded-full bg-[var(--bg-reading-well)] overflow-hidden">
                   <div
-                    className="h-full bg-[#182635] transition-all duration-300"
+                    className="h-full bg-[#284664] transition-all duration-300"
                     style={{ width: `${pct}%` }}
                   />
                 </div>

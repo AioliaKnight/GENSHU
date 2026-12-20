@@ -161,7 +161,7 @@ function CardDetailContent({
                 previewReversed ? "rotate-180" : ""
               }`}
             />
-            <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#182635]/90 text-[11.5px] text-[#f7f3eb]">
+            <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#284664]/90 text-[11.5px] text-[#f7f2e8]">
               <ZoomIn className="w-3.5 h-3.5" />
               原畫放大
             </span>
@@ -181,7 +181,7 @@ function CardDetailContent({
               onClick={onToggleFavorite}
               className={`inline-flex items-center justify-center gap-1.5 min-h-[40px] rounded-xl text-[12.5px] font-medium border transition-colors touch-manipulation ${
                 isFavorite
-                  ? "border-[#b82931]/55 bg-[var(--accent-cinnabar-bg)] text-[var(--accent-cinnabar)]"
+                  ? "border-[#b04038]/55 bg-[var(--accent-cinnabar-bg)] text-[var(--accent-cinnabar)]"
                   : "border-[var(--border-strong)] bg-[var(--bg-card-elevated)] text-[var(--text-main)] hover:border-[var(--accent-starlight)]"
               }`}
             >
@@ -269,7 +269,7 @@ function CardDetailContent({
 
           {/* Classical Pull-Quote */}
           {card.classicalEssence && (
-            <blockquote className="border-l-[3px] border-l-[#b82931] pl-4 py-1 font-serif-editorial text-[15px] leading-[1.9] text-[var(--text-main)]">
+            <blockquote className="border-l-[3px] border-l-[#b04038] pl-4 py-1 font-serif-editorial text-[15px] leading-[1.9] text-[var(--text-main)]">
               {card.classicalEssence}
             </blockquote>
           )}
@@ -411,7 +411,7 @@ function CardDetailContent({
         <div className="flex justify-end">
           <button
             type="submit"
-            className="px-4 min-h-[38px] rounded-xl bg-[#182635] text-[#f7f3eb] border border-[#c9a66b]/45 text-[12.5px] font-medium hover:bg-[#1f3246] transition-colors touch-manipulation"
+            className="px-4 min-h-[38px] rounded-xl bg-[#284664] text-[#f7f2e8] border border-[#c9a66b]/45 text-[12.5px] font-medium hover:bg-[#315477] transition-colors touch-manipulation"
           >
             儲存此牌筆記
           </button>
@@ -706,7 +706,7 @@ export function AtlasView() {
               aria-label="格狀檢視"
               className={`w-8 h-8 rounded-lg inline-flex items-center justify-center transition-colors ${
                 viewMode === "grid"
-                  ? "bg-[#182635] text-[#f7f3eb]"
+                  ? "bg-[#284664] text-[#f7f2e8]"
                   : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
               }`}
             >
@@ -718,7 +718,7 @@ export function AtlasView() {
               aria-label="清單檢視"
               className={`w-8 h-8 rounded-lg inline-flex items-center justify-center transition-colors ${
                 viewMode === "list"
-                  ? "bg-[#182635] text-[#f7f3eb]"
+                  ? "bg-[#284664] text-[#f7f2e8]"
                   : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
               }`}
             >
@@ -736,7 +736,7 @@ export function AtlasView() {
               onClick={() => setSuitFilter(t.id)}
               className={`px-3.5 py-2 rounded-xl text-[13px] font-medium whitespace-nowrap transition-colors border touch-manipulation shrink-0 ${
                 suitFilter === t.id
-                  ? "bg-[#182635] text-[#f7f3eb] border-[#c9a66b]/45"
+                  ? "bg-[#284664] text-[#f7f2e8] border-[#c9a66b]/45"
                   : "bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:border-[var(--border-strong)] hover:text-[var(--text-main)]"
               }`}
             >
@@ -768,7 +768,7 @@ export function AtlasView() {
               onClick={() => setFavoritesOnly((v) => !v)}
               className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[12px] font-medium whitespace-nowrap border transition-colors touch-manipulation ${
                 favoritesOnly
-                  ? "border-[#b82931]/55 bg-[var(--accent-cinnabar-bg)] text-[var(--accent-cinnabar)]"
+                  ? "border-[#b04038]/55 bg-[var(--accent-cinnabar-bg)] text-[var(--accent-cinnabar)]"
                   : "border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
               }`}
             >
@@ -818,7 +818,7 @@ export function AtlasView() {
                 <button
                   type="button"
                   onClick={resetAllFilters}
-                  className="px-4 py-2 rounded-xl text-[13px] font-medium bg-[#182635] text-[#f7f3eb] border border-[#c9a66b]/45"
+                  className="px-4 py-2 rounded-xl text-[13px] font-medium bg-[#284664] text-[#f7f2e8] border border-[#c9a66b]/45"
                 >
                   顯示全部 78 張牌
                 </button>
@@ -855,7 +855,7 @@ export function AtlasView() {
                         <div className="absolute top-2 right-2 flex items-center gap-1">
                           {hasNote && (
                             <span
-                              className="w-6 h-6 rounded-full bg-[#182635]/85 text-[#c9a66b] flex items-center justify-center"
+                              className="w-6 h-6 rounded-full bg-[#284664]/85 text-[#c9a66b] flex items-center justify-center"
                               aria-label="已有個人筆記"
                             >
                               <NotebookPen className="w-3 h-3" />
@@ -863,7 +863,7 @@ export function AtlasView() {
                           )}
                           {isFav && (
                             <span
-                              className="w-6 h-6 rounded-full bg-[#182635]/85 text-[#e8949a] flex items-center justify-center"
+                              className="w-6 h-6 rounded-full bg-[#284664]/85 text-[#e8949a] flex items-center justify-center"
                               aria-label="已收藏"
                             >
                               <Bookmark className="w-3.5 h-3.5 fill-current" />
@@ -921,7 +921,7 @@ export function AtlasView() {
                           <NotebookPen className="w-3.5 h-3.5 text-[var(--accent-gold)] shrink-0" />
                         )}
                         {isFav && (
-                          <Bookmark className="w-3.5 h-3.5 text-[#b82931] fill-current shrink-0" />
+                          <Bookmark className="w-3.5 h-3.5 text-[#b04038] fill-current shrink-0" />
                         )}
                       </div>
                       <div className="text-[12px] text-[var(--text-muted)] truncate mt-0.5">
@@ -1019,7 +1019,7 @@ export function AtlasView() {
               aria-label={favoriteCardIds.includes(activeCard.id) ? "取消收藏" : "收藏此牌"}
               className={`w-10 h-10 rounded-xl inline-flex items-center justify-center touch-manipulation ${
                 favoriteCardIds.includes(activeCard.id)
-                  ? "text-[#b82931] bg-[var(--accent-cinnabar-bg)]"
+                  ? "text-[#b04038] bg-[var(--accent-cinnabar-bg)]"
                   : "text-[var(--text-secondary)] hover:bg-[var(--bg-card-elevated)]"
               }`}
             >
@@ -1073,7 +1073,7 @@ export function AtlasView() {
             <button
               type="button"
               onClick={() => handleStepCard(1)}
-              className="flex-1 h-11 rounded-xl bg-[#182635] text-[#f7f3eb] border border-[#c9a66b]/45 inline-flex items-center justify-center gap-1 text-[13.5px] font-medium touch-manipulation"
+              className="flex-1 h-11 rounded-xl bg-[#284664] text-[#f7f2e8] border border-[#c9a66b]/45 inline-flex items-center justify-center gap-1 text-[13.5px] font-medium touch-manipulation"
             >
               下一張
               <ChevronRight className="w-4 h-4" />
@@ -1107,7 +1107,7 @@ export function AtlasView() {
               previewReversed ? "rotate-180" : ""
             }`}
           />
-          <p className="mt-3 text-[15px] font-serif-editorial font-medium text-[#f7f3eb]">
+          <p className="mt-3 text-[15px] font-serif-editorial font-medium text-[#f7f2e8]">
             {activeCard.roman} · {activeCard.name}（{activeCard.nameEn}）
           </p>
         </div>

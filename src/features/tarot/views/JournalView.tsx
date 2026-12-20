@@ -229,7 +229,7 @@ export function JournalView() {
                   onClick={() => setStatusFilter(st.id)}
                   className={`px-3 py-1.5 rounded-xl text-[12.5px] font-medium whitespace-nowrap border transition-colors touch-manipulation ${
                     statusFilter === st.id
-                      ? "bg-[#182635] text-[#f7f3eb] border-[#c9a66b]/45"
+                      ? "bg-[#284664] text-[#f7f2e8] border-[#c9a66b]/45"
                       : "bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] border-[var(--border-subtle)]"
                   }`}
                 >
@@ -309,7 +309,7 @@ export function JournalView() {
           <button
             type="button"
             onClick={() => setActiveTab("divination")}
-            className="px-5 min-h-[44px] rounded-xl text-[13.5px] font-medium bg-[#182635] text-[#f7f3eb] border border-[#c9a66b]/45 hover:bg-[#1f3246] transition-colors touch-manipulation"
+            className="px-5 min-h-[44px] rounded-xl text-[13.5px] font-medium bg-[#284664] text-[#f7f2e8] border border-[#c9a66b]/45 hover:bg-[#315477] transition-colors touch-manipulation"
           >
             開始第一次占卜
           </button>
@@ -453,7 +453,7 @@ export function JournalView() {
                           updateJournalEntry(entry.id, { note: draftNote.trim() });
                           setEditingId(null);
                         }}
-                        className="px-4 min-h-[40px] rounded-xl text-[13px] font-medium bg-[#182635] text-[#f7f3eb] border border-[#c9a66b]/45 hover:bg-[#1f3246] transition-colors touch-manipulation"
+                        className="px-4 min-h-[40px] rounded-xl text-[13px] font-medium bg-[#284664] text-[#f7f2e8] border border-[#c9a66b]/45 hover:bg-[#315477] transition-colors touch-manipulation"
                       >
                         儲存筆記
                       </button>

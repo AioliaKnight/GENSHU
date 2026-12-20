@@ -149,3 +149,7 @@ export default config;
 ### v12.208 AI 原聲擴充與雙軌無縫連續播放引擎
 - **雙 AI 療癒母帶**（`public/tarot/audio/`）：`singing_bowl.mp3`（頌缽靜心）＋新增 `starlight_pad.mp3`（《Midnight Arcana》3 分鐘五聲豎琴弦樂冥想原聲）。
 - **無縫播放架構**（`soundscapeEngine.ts`、`TarotProvider.tsx`）：雙 `<audio>` A/B Ping-Pong 3.5 秒等功率交叉淡入淡出、`navigator.mediaSession` 鎖屏控制、`visibilitychange` 防中斷自動恢復與自動連播狀態同步。
+
+### v12.209 CIS v7.5 宋瓷品牌色校準與「逆位解讀九式」
+- **色彩一致化**：全面以 `BRAND_CIS.md` 官方 `GENSHU · TAROT` 釉色（官窯深花青靛 `#284664`、古茶金 `#c9a66b`、宣箋米白 `#f7f2e8`、汝窯天青 `#3c6e67`、鈞窯淡朱 `#b04038`）取代舊版偏深藍灰 `#182635`。
+- **學院教材擴充**：`AcademyView.tsx` 實作「逆位解讀九式」九格結構化學習卡；`academyQuizDB.ts` 新增 4 題逆位九式實戰題（精編題庫總數 **90 題**）。

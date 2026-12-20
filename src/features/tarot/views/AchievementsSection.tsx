@@ -113,7 +113,7 @@ export function AchievementsSection({
       <div className="surface-card rounded-2xl p-4 sm:p-5 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
-            <div className="w-16 h-16 rounded-2xl bg-[#182635] border border-[#c9a66b]/55 text-[#c9a66b] flex flex-col items-center justify-center shrink-0">
+            <div className="w-16 h-16 rounded-2xl bg-[#284664] border border-[#c9a66b]/55 text-[#c9a66b] flex flex-col items-center justify-center shrink-0">
               <span className="text-[10.5px] font-display-latin tracking-widest opacity-85">
                 LEVEL
               </span>
@@ -176,7 +176,7 @@ export function AchievementsSection({
                   type="button"
                   onClick={() => onTogglePin?.(pid)}
                   title="點擊取消置頂"
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#182635] text-[#c9a66b] border border-[#c9a66b]/55 text-[11.5px] font-medium"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#284664] text-[#c9a66b] border border-[#c9a66b]/55 text-[11.5px] font-medium"
                 >
                   <Trophy className="w-3 h-3" />
                   {def.title}
@@ -190,7 +190,7 @@ export function AchievementsSection({
         <div className="space-y-1.5">
           <div className="h-2 rounded-full bg-[var(--bg-reading-well)] overflow-hidden">
             <div
-              className="h-full bg-[#182635] transition-all duration-500"
+              className="h-full bg-[#284664] transition-all duration-500"
               style={{ width: `${levelInfo.progressPct}%` }}
             />
           </div>
@@ -273,7 +273,7 @@ export function AchievementsSection({
                   <div className="h-1.5 rounded-full bg-[var(--bg-card)] overflow-hidden">
                     <div
                       className={`h-full transition-all duration-300 ${
-                        q.completed ? "bg-[var(--accent-jade)]" : "bg-[#182635]"
+                        q.completed ? "bg-[var(--accent-jade)]" : "bg-[#284664]"
                       }`}
                       style={{ width: `${pct}%` }}
                     />
@@ -306,7 +306,7 @@ export function AchievementsSection({
                 onClick={() => setCat(f.id)}
                 className={`px-3 py-1.5 rounded-lg text-[12px] font-medium whitespace-nowrap border transition-colors touch-manipulation ${
                   cat === f.id
-                    ? "bg-[#182635] text-[#f7f3eb] border-[#c9a66b]/45"
+                    ? "bg-[#284664] text-[#f7f2e8] border-[#c9a66b]/45"
                     : "bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] border-[var(--border-subtle)]"
                 }`}
               >
@@ -337,7 +337,7 @@ export function AchievementsSection({
                     <div
                       className={`w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 ${
                         isUnlocked
-                          ? "bg-[#182635] text-[#c9a66b] border-[#c9a66b]/55"
+                          ? "bg-[#284664] text-[#c9a66b] border-[#c9a66b]/55"
                           : "bg-[var(--bg-card)] text-[var(--text-muted)] border-[var(--border-subtle)]"
                       }`}
                     >
@@ -372,7 +372,7 @@ export function AchievementsSection({
                   <div className="h-1.5 rounded-full bg-[var(--bg-card)] overflow-hidden">
                     <div
                       className={`h-full transition-all duration-300 ${
-                        isUnlocked ? "bg-[#c9a66b]" : "bg-[#182635]/60"
+                        isUnlocked ? "bg-[#c9a66b]" : "bg-[#284664]/60"
                       }`}
                       style={{ width: `${isUnlocked ? 100 : pct}%` }}
                     />
@@ -425,11 +425,11 @@ export function AchievementsSection({
               學習中
             </span>
             <span className="inline-flex items-center gap-1">
-              <span className="w-2.5 h-2.5 rounded-sm bg-[#182635]" />
+              <span className="w-2.5 h-2.5 rounded-sm bg-[#284664]" />
               熟練 (Box 3–4)
             </span>
             <span className="inline-flex items-center gap-1">
-              <span className="w-2.5 h-2.5 rounded-sm bg-[#2b6b59]" />
+              <span className="w-2.5 h-2.5 rounded-sm bg-[#3c6e67]" />
               精通 (Box 5)
             </span>
           </div>
@@ -450,9 +450,9 @@ export function AchievementsSection({
                     let cls =
                       "bg-[var(--bg-reading-well)] border-[var(--border-subtle)] text-[var(--text-muted)]";
                     if (box >= 5) {
-                      cls = "bg-[#2b6b59] border-[#2b6b59] text-[#f7f3eb]";
+                      cls = "bg-[#3c6e67] border-[#3c6e67] text-[#f7f2e8]";
                     } else if (box >= 3) {
-                      cls = "bg-[#182635] border-[#c9a66b]/45 text-[#f7f3eb]";
+                      cls = "bg-[#284664] border-[#c9a66b]/45 text-[#f7f2e8]";
                     } else if (box >= 0 && prog && prog.reviews > 0) {
                       cls = "bg-[#c9a66b]/35 border-[#c9a66b]/55 text-[var(--text-main)]";
                     }

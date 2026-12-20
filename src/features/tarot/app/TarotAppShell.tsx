@@ -201,7 +201,7 @@ function TarotAppShellInner() {
                   onClick={() => setActiveTab(item.id)}
                   className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-[13px] font-medium transition-colors ${
                     active
-                      ? "bg-[#182635] text-[#f7f3eb] border border-[#c9a66b]/45"
+                      ? "bg-[#284664] text-[#f7f2e8] border border-[#c9a66b]/45"
                       : "text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card)] border border-transparent"
                   }`}
                 >
@@ -237,7 +237,7 @@ function TarotAppShellInner() {
               )}
               {ambientPlaying && (
                 <span
-                  className="sm:hidden absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-[#b82931]"
+                  className="sm:hidden absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-[#b04038]"
                   aria-hidden="true"
                 />
               )}
@@ -265,7 +265,7 @@ function TarotAppShellInner() {
                         className="w-6 h-6 rounded-full object-cover border border-[var(--border-strong)]"
                       />
                     ) : (
-                      <span className="w-6 h-6 rounded-full bg-[#182635] text-[#f7f3eb] text-[11px] font-semibold flex items-center justify-center">
+                      <span className="w-6 h-6 rounded-full bg-[#284664] text-[#f7f2e8] text-[11px] font-semibold flex items-center justify-center">
                         {userInitial}
                       </span>
                     )}
@@ -381,7 +381,7 @@ function TarotAppShellInner() {
           aria-label="正在播放療癒聲景"
           className="fixed z-40 left-3 right-3 bottom-[calc(68px+env(safe-area-inset-bottom))] md:left-auto md:right-6 md:bottom-6 md:w-auto"
         >
-          <div className="mx-auto max-w-md md:max-w-none rounded-2xl border border-[#c9a66b]/45 bg-[#182635]/95 text-[#f7f3eb] backdrop-blur-md px-3 py-2 flex items-center justify-between gap-2">
+          <div className="mx-auto max-w-md md:max-w-none rounded-2xl border border-[#c9a66b]/45 bg-[#284664]/95 text-[#f7f2e8] backdrop-blur-md px-3 py-2 flex items-center justify-between gap-2">
             <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar min-w-0">
               <Volume2 className="w-4 h-4 text-[#c9a66b] shrink-0" />
               {TAROT_SOUNDSCAPE_CATALOG.map((track) => {
@@ -393,8 +393,8 @@ function TarotAppShellInner() {
                     onClick={() => selectAmbientTrack(track.id)}
                     className={`px-2.5 py-1 rounded-lg text-[12px] font-medium whitespace-nowrap transition-colors touch-manipulation ${
                       active
-                        ? "bg-[#c9a66b]/22 text-[#f7f3eb] border border-[#c9a66b]/55"
-                        : "text-[#f7f3eb]/70 hover:text-[#f7f3eb] border border-transparent"
+                        ? "bg-[#c9a66b]/22 text-[#f7f2e8] border border-[#c9a66b]/55"
+                        : "text-[#f7f2e8]/70 hover:text-[#f7f2e8] border border-transparent"
                     }`}
                   >
                     {track.label}
@@ -406,7 +406,7 @@ function TarotAppShellInner() {
               type="button"
               onClick={toggleAmbient}
               aria-label="停止背景聲景"
-              className="w-7 h-7 rounded-lg inline-flex items-center justify-center text-[#f7f3eb]/75 hover:text-[#f7f3eb] hover:bg-white/10 shrink-0 touch-manipulation"
+              className="w-7 h-7 rounded-lg inline-flex items-center justify-center text-[#f7f2e8]/75 hover:text-[#f7f2e8] hover:bg-white/10 shrink-0 touch-manipulation"
             >
               <X className="w-4 h-4" />
             </button>
@@ -423,7 +423,7 @@ function TarotAppShellInner() {
           <button
             type="button"
             onClick={toggleFocusMode}
-            className="inline-flex items-center gap-1.5 px-3.5 h-10 rounded-full bg-[#182635]/95 text-[#f7f3eb] border border-[#c9a66b]/55 text-[12.5px] font-medium backdrop-blur-md touch-manipulation"
+            className="inline-flex items-center gap-1.5 px-3.5 h-10 rounded-full bg-[#284664]/95 text-[#f7f2e8] border border-[#c9a66b]/55 text-[12.5px] font-medium backdrop-blur-md touch-manipulation"
           >
             <EyeOff className="w-3.5 h-3.5 text-[#c9a66b]" />
             退出沉浸模式
@@ -456,7 +456,7 @@ function TarotAppShellInner() {
               >
                 {active && (
                   <span
-                    className="absolute top-0 inset-x-3 h-[2.5px] rounded-b-full bg-[#b82931]"
+                    className="absolute top-0 inset-x-3 h-[2.5px] rounded-b-full bg-[#b04038]"
                     aria-hidden="true"
                   />
                 )}

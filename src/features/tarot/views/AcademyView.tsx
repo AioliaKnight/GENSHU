@@ -82,7 +82,7 @@ const QUIZ_MODE_TABS: Array<{
   { id: "reversed", label: "逆位辨析", desc: "辨別逆位核心提醒與失衡徵兆" },
   { id: "combo", label: "雙牌組合", desc: "13 題兩張牌張力與逆轉解讀" },
   { id: "triple", label: "三牌敘事", desc: "10 題過去／現況／未來三牌整合" },
-  { id: "scenario", label: "個案實戰", desc: "24 題高混淆真實占卜案例" },
+  { id: "scenario", label: "個案實戰", desc: "28 題高混淆案例（含逆位九式）" },
   { id: "symbol", label: "象徵星象", desc: "19 題偉特符號、旬度與卡巴拉" },
   { id: "position", label: "牌位尊貴", desc: "12 題三牌夾擊與元素尊貴交互" },
   { id: "court", label: "宮廷人物", desc: "8 題侍者／騎士／皇后／國王原型" },
@@ -213,22 +213,75 @@ const SPREAD_GUIDE_CARDS: Array<{
   },
 ];
 
-const REVERSED_PRINCIPLES = [
+const REVERSED_NINE_METHODS: Array<{
+  num: string;
+  title: string;
+  tag: string;
+  desc: string;
+  example: string;
+}> = [
   {
-    title: "能量內化",
-    desc: "原本向外展現的特質轉向內心感受，例如還沒說出口的情緒、仍在醞釀中的想法。",
+    num: "01",
+    title: "被壓抑或否認的情緒",
+    tag: "心理覺察",
+    desc: "當事人不願承認、接受，或極力壓抑的心理狀態。",
+    example: "死神逆位：不願接受痛苦的結束；審判逆位：拒絕接受某種召喚。",
   },
   {
+    num: "02",
+    title: "內在或隱性的潛能",
+    tag: "轉正顯化",
+    desc: "取自 Gail Fairfield《Choice-Centered Tarot》，指外人看不出甚至連本人也未察覺的隱藏性格面，可透過轉正練習將隱性化為顯性。",
+    example: "聖杯騎士逆位：內心藏有浪漫、滿懷理想的一面。",
+  },
+  {
+    num: "03",
+    title: "減弱或增強",
+    tag: "程度微調",
+    desc: "意義仍與正位相同，但附加了強度減弱或增強的訊息，通常不構成嚴重失衡。",
+    example: "太陽逆位仍好但程度減輕；塔逆位減輕驟變痛苦；寶劍三逆位減輕悲傷。",
+  },
+  {
+    num: "04",
     title: "過度或不足",
-    desc: "可能表現為太急太滿，或反過來因猶豫而退縮，關鍵是看見失衡的方向。",
+    tag: "失衡警訊",
+    desc: "與「減弱或增強」類似但程度更重——「太多」或「太少」已會構成明顯困擾。",
+    example: "聖杯三原本歡欣慶祝，若過度則轉為樂極生悲。",
   },
   {
-    title: "延遲與阻力",
-    desc: "事情未必不會成功，而是提醒目前仍有前置條件未成熟，需要先清障再推進。",
+    num: "05",
+    title: "時間點的差異",
+    tag: "節奏演進",
+    desc: "正位多表示運作中且顯而易見；逆位可能代表「才剛開始」「快要結束」或「延遲」。",
+    example: "聖杯九逆位願望仍達但稍晚；權杖十逆位即將放下負擔；靜態等待小牌（聖杯四、寶劍四、錢幣七、聖杯七、寶劍八）逆位常代表即將離開等待、開始行動。",
   },
   {
-    title: "提醒覺察",
-    desc: "逆位不是厄運判決，而是牌面把盲點翻到檯面上，讓你有機會主動調整做法。",
+    num: "06",
+    title: "濫用或誤用",
+    tag: "特定牌卡",
+    desc: "代表能量「不恰當的使用」，通常僅出現在特定牌卡上。",
+    example: "皇帝／力量逆位：權力濫用；魔術師逆位：聰明才智用錯地方；錢幣六逆位：亂花錢或不恰當的施捨寬容。",
+  },
+  {
+    num: "07",
+    title: "相反義",
+    tag: "謹慎少用",
+    desc: "直接在原牌義前加一個「不」字，但在實務解牌中其實較少使用，宜謹慎判斷。",
+    example: "力量逆位：不勇敢、不自信；權杖六逆位：變得不成功。",
+  },
+  {
+    num: "08",
+    title: "牌面演繹",
+    tag: "圖像直覺",
+    desc: "將牌的圖像視為一幅畫，直接把畫面顛倒過來看與正位狀態有什麼具體變化。",
+    example: "吊人逆位喪失不同角度智慧；塔逆位雷從下方劈上（驟變來自內心）；聖杯顛倒傾倒；寶劍三劍尖朝向對方；錢幣四錢幣掉落。",
+  },
+  {
+    num: "09",
+    title: "前位法",
+    tag: "大牌脈絡",
+    desc: "因塔羅具前後連貫性，逆位可能表示當事人還沒解決上一張牌的課題（較適用於大牌）。",
+    example: "太陽逆位：尚未在月亮牌中放下恐懼、識破幻象，因此成功暫被烏雲籠罩。",
   },
 ];
 
@@ -548,7 +601,7 @@ export function AcademyView() {
               塔羅學院・系統知識與高階實戰測驗
             </h2>
             <p className="text-[13.5px] text-[var(--text-secondary)] mt-1 leading-[1.7]">
-              結合 Leitner 5 箱 3D 記憶翻卡、86 題長度平衡防猜題庫（含三牌敘事）、60 秒閃電考、段位考與 24 枚成就勳章殿堂。
+              結合 Leitner 5 箱 3D 記憶翻卡、整合「逆位解讀九式」、90 題長度平衡防猜題庫（含三牌敘事）、無縫 AI 療癒聲景與 24 枚勳章殿堂。
             </p>
           </div>
           <div className="inline-flex items-center gap-2 rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] px-3 py-2 shrink-0">
@@ -576,7 +629,7 @@ export function AcademyView() {
                 onClick={() => setSection(t.id)}
                 className={`inline-flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 py-2 px-1.5 rounded-lg text-[12px] sm:text-[13px] font-medium transition-colors touch-manipulation ${
                   active
-                    ? "bg-[#182635] text-[#f7f3eb] border border-[#c9a66b]/45"
+                    ? "bg-[#284664] text-[#f7f2e8] border border-[#c9a66b]/45"
                     : "text-[var(--text-secondary)] hover:text-[var(--text-main)] border border-transparent"
                 }`}
               >
@@ -661,7 +714,7 @@ export function AcademyView() {
                   key={item.num}
                   className="rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-3.5 flex items-start gap-3"
                 >
-                  <span className="w-10 h-10 rounded-lg bg-[#182635] text-[#f7f3eb] border border-[#c9a66b]/45 flex items-center justify-center font-mono text-[12.5px] font-semibold shrink-0">
+                  <span className="w-10 h-10 rounded-lg bg-[#284664] text-[#f7f2e8] border border-[#c9a66b]/45 flex items-center justify-center font-mono text-[12.5px] font-semibold shrink-0">
                     {item.num}
                   </span>
                   <div className="min-w-0">
@@ -765,7 +818,7 @@ export function AcademyView() {
                   <button
                     type="button"
                     onClick={() => launchQuickDivination(sp.spreadId, sp.sampleQuestion)}
-                    className="inline-flex items-center justify-center gap-1.5 px-4 min-h-[42px] rounded-xl bg-[#182635] text-[#f7f3eb] border border-[#c9a66b]/45 text-[13px] font-medium hover:bg-[#1f3246] transition-colors touch-manipulation"
+                    className="inline-flex items-center justify-center gap-1.5 px-4 min-h-[42px] rounded-xl bg-[#284664] text-[#f7f2e8] border border-[#c9a66b]/45 text-[13px] font-medium hover:bg-[#315477] transition-colors touch-manipulation"
                   >
                     立即使用此牌陣占卜
                     <ArrowRight className="w-4 h-4" />
@@ -780,21 +833,42 @@ export function AcademyView() {
       {/* Section 3: Reversed & Element Synergy Principles */}
       {section === "practice" && (
         <div className="space-y-4">
-          <section className="surface-card rounded-2xl p-4 sm:p-5 space-y-3.5">
-            <h3 className="text-[15.5px] font-serif-editorial font-semibold text-[var(--text-main)]">
-              正逆位四維解讀心法
-            </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {REVERSED_PRINCIPLES.map((item) => (
+          <section className="surface-card rounded-2xl p-4 sm:p-5 space-y-4">
+            <div className="space-y-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="text-[16.5px] font-serif-editorial font-semibold text-[var(--text-main)]">
+                  逆位解讀九式
+                </h3>
+                <span className="pill-gold text-[11px]">大牌與宮廷牌差異最顯著</span>
+              </div>
+              <p className="text-[13.5px] leading-[1.75] text-[var(--text-secondary)] border-l-2 border-[#b04038] pl-3">
+                逆位仍是正位能量的變化與補充，不會變成完全不同的另一張牌。建議初學階段先熟練正位，再依語境從以下九式中靈活選用。
+              </p>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              {REVERSED_NINE_METHODS.map((item) => (
                 <div
-                  key={item.title}
-                  className="rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-4 space-y-1.5"
+                  key={item.num}
+                  className="rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-3.5 sm:p-4 space-y-2 flex flex-col justify-between"
                 >
-                  <div className="text-[14.5px] font-semibold text-[var(--text-main)]">
-                    {item.title}
+                  <div className="space-y-1.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2 min-w-0">
+                        <span className="text-[11px] font-mono font-semibold text-[#c9a66b] bg-[#284664] px-1.5 py-0.5 rounded shrink-0">
+                          {item.num}
+                        </span>
+                        <span className="text-[14.5px] font-semibold text-[var(--text-main)] truncate">
+                          {item.title}
+                        </span>
+                      </div>
+                      <span className="tag-slip text-[10.5px] shrink-0">{item.tag}</span>
+                    </div>
+                    <p className="text-[13px] leading-[1.7] text-[var(--text-secondary)]">
+                      {item.desc}
+                    </p>
                   </div>
-                  <p className="text-[13.5px] leading-[1.75] text-[var(--text-secondary)]">
-                    {item.desc}
+                  <p className="text-[12px] leading-[1.65] text-[var(--text-muted)] pt-1.5 border-t border-[var(--border-subtle)]">
+                    例：{item.example}
                   </p>
                 </div>
               ))}
@@ -887,7 +961,7 @@ export function AcademyView() {
             </div>
           </div>
 
-          <div className="surface-card rounded-2xl p-4 sm:p-6 space-y-4">
+          <div className="surface-card rounded-2xl p-3.5 sm:p-6 space-y-4">
             {/* 10-Mode Grouped Quiz Navigation Hub (no horizontal clipping) */}
             <div className="space-y-2.5">
               <div className="space-y-2">
@@ -914,7 +988,7 @@ export function AcademyView() {
                           }}
                           className={`px-3 py-1.5 rounded-xl text-[12.5px] font-medium border transition-colors touch-manipulation ${
                             active
-                              ? "bg-[#182635] text-[#f7f3eb] border-[#c9a66b]/45"
+                              ? "bg-[#284664] text-[#f7f2e8] border-[#c9a66b]/45"
                               : "bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
                           }`}
                         >
@@ -948,7 +1022,7 @@ export function AcademyView() {
                         }}
                         className={`px-2.5 py-1 rounded-md text-[12px] font-medium transition-colors touch-manipulation ${
                           difficulty === d.id
-                            ? "bg-[#182635] text-[#f7f3eb]"
+                            ? "bg-[#284664] text-[#f7f2e8]"
                             : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
                         }`}
                       >
@@ -1597,7 +1671,7 @@ export function AcademyView() {
                       </div>
                       <div className="h-1.5 rounded-full bg-[var(--bg-reading-well)] overflow-hidden">
                         <div
-                          className="h-full bg-[#182635] transition-all duration-300"
+                          className="h-full bg-[#284664] transition-all duration-300"
                           style={{
                             width: `${((sprintIdx + (sprintChoice !== null ? 1 : 0)) / sprintQuestions.length) * 100}%`,
                           }}
@@ -1684,7 +1758,7 @@ export function AcademyView() {
                             <button
                               type="button"
                               onClick={handleSprintNext}
-                              className="inline-flex items-center justify-center gap-1.5 px-4 min-h-[42px] rounded-xl bg-[#182635] text-[#f7f3eb] border border-[#c9a66b]/45 text-[13px] font-medium touch-manipulation"
+                              className="inline-flex items-center justify-center gap-1.5 px-4 min-h-[42px] rounded-xl bg-[#284664] text-[#f7f2e8] border border-[#c9a66b]/45 text-[13px] font-medium touch-manipulation"
                             >
                               {sprintIdx + 1 < sprintQuestions.length
                                 ? "進入下一題"
@@ -1716,7 +1790,7 @@ export function AcademyView() {
                       <div className="space-y-4 py-2">
                         <div className="rounded-2xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
                           <div className="flex items-center gap-4">
-                            <div className="w-16 h-16 rounded-2xl bg-[#182635] text-[#c9a66b] border border-[#c9a66b]/55 flex flex-col items-center justify-center shrink-0">
+                            <div className="w-16 h-16 rounded-2xl bg-[#284664] text-[#c9a66b] border border-[#c9a66b]/55 flex flex-col items-center justify-center shrink-0">
                               <Trophy className="w-4 h-4 mb-0.5" />
                               <span className="font-display-latin text-[22px] font-bold leading-none">
                                 {grade}
@@ -1735,7 +1809,7 @@ export function AcademyView() {
                           <button
                             type="button"
                             onClick={handleRestartSprint}
-                            className="inline-flex items-center justify-center gap-1.5 px-4 min-h-[42px] rounded-xl bg-[#182635] text-[#f7f3eb] border border-[#c9a66b]/45 text-[13px] font-medium touch-manipulation shrink-0"
+                            className="inline-flex items-center justify-center gap-1.5 px-4 min-h-[42px] rounded-xl bg-[#284664] text-[#f7f2e8] border border-[#c9a66b]/45 text-[13px] font-medium touch-manipulation shrink-0"
                           >
                             <RefreshCw className="w-4 h-4" />
                             再挑戰一輪新題組
@@ -1800,7 +1874,7 @@ export function AcademyView() {
       {unlockToast && (() => {
         const r = rarityMeta(unlockToast.rarity);
         return (
-          <div className="fixed bottom-20 sm:bottom-6 right-4 left-4 sm:left-auto sm:w-[340px] z-50 rounded-2xl border border-[#c9a66b]/65 bg-[#182635] text-[#f7f3eb] shadow-2xl p-4 flex items-start gap-3 animate-in fade-in slide-in-from-bottom-4 duration-300">
+          <div className="fixed bottom-20 sm:bottom-6 right-4 left-4 sm:left-auto sm:w-[340px] z-50 rounded-2xl border border-[#c9a66b]/65 bg-[#284664] text-[#f7f2e8] shadow-2xl p-4 flex items-start gap-3 animate-in fade-in slide-in-from-bottom-4 duration-300">
             <div className="w-10 h-10 rounded-xl bg-[#c9a66b]/20 border border-[#c9a66b]/55 text-[#c9a66b] flex items-center justify-center shrink-0">
               <Trophy className="w-5 h-5" />
             </div>
@@ -1816,7 +1890,7 @@ export function AcademyView() {
               <div className="text-[14.5px] font-serif-editorial font-semibold leading-snug">
                 {unlockToast.title}
               </div>
-              <p className="text-[12px] text-[#f7f3eb]/80 leading-relaxed">
+              <p className="text-[12px] text-[#f7f2e8]/80 leading-relaxed">
                 {unlockToast.desc}
               </p>
               <button
@@ -1866,7 +1940,7 @@ function QuizFeedbackBox({
         <button
           type="button"
           onClick={onNext}
-          className="inline-flex items-center justify-center gap-1.5 px-4 min-h-[40px] rounded-xl bg-[#182635] text-[#f7f3eb] border border-[#c9a66b]/45 text-[13px] font-medium touch-manipulation"
+          className="inline-flex items-center justify-center gap-1.5 px-4 min-h-[40px] rounded-xl bg-[#284664] text-[#f7f2e8] border border-[#c9a66b]/45 text-[13px] font-medium touch-manipulation"
         >
           下一題
           <ArrowRight className="w-4 h-4" />
@@ -1884,7 +1958,7 @@ function QuizFeedbackBox({
           onClick={onToggleFavorite}
           className={`inline-flex items-center justify-center gap-1.5 px-3.5 min-h-[40px] rounded-xl border text-[13px] font-medium touch-manipulation ${
             isFavorite
-              ? "border-[#b82931]/55 bg-[var(--accent-cinnabar-bg)] text-[var(--accent-cinnabar)]"
+              ? "border-[#b04038]/55 bg-[var(--accent-cinnabar-bg)] text-[var(--accent-cinnabar)]"
               : "border-[var(--border-strong)] bg-[var(--bg-card)] text-[var(--text-secondary)]"
           }`}
         >

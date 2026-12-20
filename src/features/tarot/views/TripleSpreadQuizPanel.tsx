@@ -141,7 +141,7 @@ export function TripleSpreadQuizPanel({
             <button
               type="button"
               onClick={onNext}
-              className="inline-flex items-center justify-center gap-1.5 px-4 min-h-[40px] rounded-xl bg-[#182635] text-[#f7f3eb] border border-[#c9a66b]/45 text-[13px] font-medium touch-manipulation"
+              className="inline-flex items-center justify-center gap-1.5 px-4 min-h-[40px] rounded-xl bg-[#284664] text-[#f7f2e8] border border-[#c9a66b]/45 text-[13px] font-medium touch-manipulation"
             >
               下一題
               <ArrowRight className="w-4 h-4" />

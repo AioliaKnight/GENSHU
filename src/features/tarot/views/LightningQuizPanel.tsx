@@ -90,7 +90,7 @@ export function LightningQuizPanel({
   if (phase === "idle") {
     return (
       <div className="rounded-2xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-6 text-center space-y-4">
-        <div className="w-14 h-14 mx-auto rounded-2xl bg-[#182635] border border-[#c9a66b]/55 text-[#c9a66b] flex items-center justify-center">
+        <div className="w-14 h-14 mx-auto rounded-2xl bg-[#284664] border border-[#c9a66b]/55 text-[#c9a66b] flex items-center justify-center">
           <Zap className="w-6 h-6" />
         </div>
         <div className="space-y-1.5 max-w-md mx-auto">
@@ -109,7 +109,7 @@ export function LightningQuizPanel({
         <button
           type="button"
           onClick={start}
-          className="inline-flex items-center justify-center gap-2 px-6 min-h-[46px] rounded-xl bg-[#182635] text-[#f7f3eb] border border-[#c9a66b]/45 text-[14px] font-medium touch-manipulation hover:bg-[#1f3246] transition-colors"
+          className="inline-flex items-center justify-center gap-2 px-6 min-h-[46px] rounded-xl bg-[#284664] text-[#f7f2e8] border border-[#c9a66b]/45 text-[14px] font-medium touch-manipulation hover:bg-[#315477] transition-colors"
         >
           <Play className="w-4 h-4" />
           立即開始計時
@@ -123,7 +123,7 @@ export function LightningQuizPanel({
     const acc = answered > 0 ? Math.round((score / answered) * 100) : 0;
     return (
       <div className="rounded-2xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-6 text-center space-y-4">
-        <div className="w-16 h-16 mx-auto rounded-2xl bg-[#182635] border border-[#c9a66b]/55 text-[#c9a66b] flex items-center justify-center">
+        <div className="w-16 h-16 mx-auto rounded-2xl bg-[#284664] border border-[#c9a66b]/55 text-[#c9a66b] flex items-center justify-center">
           <Trophy className="w-7 h-7" />
         </div>
         <div className="space-y-1">
@@ -138,7 +138,7 @@ export function LightningQuizPanel({
         <button
           type="button"
           onClick={start}
-          className="inline-flex items-center justify-center gap-2 px-5 min-h-[44px] rounded-xl bg-[#182635] text-[#f7f3eb] border border-[#c9a66b]/45 text-[13.5px] font-medium touch-manipulation"
+          className="inline-flex items-center justify-center gap-2 px-5 min-h-[44px] rounded-xl bg-[#284664] text-[#f7f2e8] border border-[#c9a66b]/45 text-[13.5px] font-medium touch-manipulation"
         >
           <RotateCcw className="w-4 h-4" />
           再戰 60 秒
@@ -172,7 +172,7 @@ export function LightningQuizPanel({
         <div className="h-2 rounded-full bg-[var(--bg-reading-well)] overflow-hidden">
           <div
             className={`h-full transition-all duration-1000 linear ${
-              timeLeft <= 10 ? "bg-[var(--accent-cinnabar)]" : "bg-[#182635]"
+              timeLeft <= 10 ? "bg-[var(--accent-cinnabar)]" : "bg-[#284664]"
             }`}
             style={{ width: `${pct}%` }}
           />

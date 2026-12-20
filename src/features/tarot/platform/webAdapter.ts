@@ -128,7 +128,7 @@ export function createTarotPlatformAdapter(): TarotPlatformAdapter {
       if (statusBar) {
         try {
           await statusBar.setStyle({ style: "DARK" });
-          await statusBar.setBackgroundColor({ color: "#182635" });
+          await statusBar.setBackgroundColor({ color: "#284664" });
         } catch {
           // Ignore
         }

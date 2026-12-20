@@ -81,7 +81,7 @@ function LunarGlyph({ phaseIndex }: { phaseIndex: number }) {
       aria-hidden="true"
       className="shrink-0"
     >
-      <circle cx="18" cy="18" r="16.5" fill="#182635" stroke="#c9a66b" strokeWidth="1" />
+      <circle cx="18" cy="18" r="16.5" fill="#284664" stroke="#c9a66b" strokeWidth="1" />
       {phaseIndex === 0 && (
         <circle cx="18" cy="18" r="8.5" stroke="#c9a66b" strokeWidth="1.2" opacity="0.7" />
       )}
@@ -195,7 +195,7 @@ export function TodayView() {
   return (
     <div className="space-y-4 sm:space-y-5">
       {/* 1. Compact Sanctuary Header + Collapsible 12s Breathing & Soundscape Bar */}
-      <section className="antique-frame rounded-2xl bg-[var(--bg-card)] border-l-[3px] border-l-[#b82931] p-4 sm:p-5 space-y-3.5">
+      <section className="antique-frame rounded-2xl bg-[var(--bg-card)] border-l-[3px] border-l-[#b04038] p-4 sm:p-5 space-y-3.5">
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-start gap-3 min-w-0">
             <LunarGlyph phaseIndex={lunar.phaseIndex} />
@@ -228,7 +228,7 @@ export function TodayView() {
               onClick={handleToggleBreath}
               className={`inline-flex items-center gap-1.5 px-3 min-h-[38px] rounded-xl text-[12.5px] font-medium border transition-colors touch-manipulation ${
                 breathing
-                  ? "bg-[#182635] text-[#f7f3eb] border-[#c9a66b]/45"
+                  ? "bg-[#284664] text-[#f7f2e8] border-[#c9a66b]/45"
                   : "bg-[var(--bg-reading-well)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:border-[var(--border-strong)] hover:text-[var(--text-main)]"
               }`}
             >
@@ -240,7 +240,7 @@ export function TodayView() {
               onClick={toggleAmbient}
               className={`inline-flex items-center gap-1.5 px-3 min-h-[38px] rounded-xl text-[12.5px] font-medium border transition-colors touch-manipulation ${
                 ambientPlaying
-                  ? "bg-[#182635] text-[#f7f3eb] border-[#c9a66b]/45"
+                  ? "bg-[#284664] text-[#f7f2e8] border-[#c9a66b]/45"
                   : "bg-[var(--bg-reading-well)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:border-[var(--border-strong)] hover:text-[var(--text-main)]"
               }`}
             >
@@ -261,7 +261,7 @@ export function TodayView() {
             onClick={handleToggleBreath}
             className={`sm:hidden inline-flex items-center gap-1.5 px-3 min-h-[36px] rounded-xl text-[12.5px] font-medium border whitespace-nowrap shrink-0 transition-colors touch-manipulation ${
               breathing
-                ? "bg-[#182635] text-[#f7f3eb] border-[#c9a66b]/45"
+                ? "bg-[#284664] text-[#f7f2e8] border-[#c9a66b]/45"
                 : "bg-[var(--bg-reading-well)] text-[var(--text-secondary)] border-[var(--border-subtle)]"
             }`}
           >
@@ -279,7 +279,7 @@ export function TodayView() {
                 }
                 className={`inline-flex items-center gap-1.5 px-3 min-h-[36px] rounded-xl text-[12.5px] font-medium border whitespace-nowrap transition-colors touch-manipulation shrink-0 ${
                   active
-                    ? "bg-[#182635] text-[#f7f3eb] border-[#c9a66b]/45"
+                    ? "bg-[#284664] text-[#f7f2e8] border-[#c9a66b]/45"
                     : "bg-[var(--bg-reading-well)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:border-[var(--border-strong)] hover:text-[var(--text-main)]"
                 }`}
               >
@@ -310,7 +310,7 @@ export function TodayView() {
                   backgroundColor: "rgba(24, 38, 53, 0.14)",
                 }}
               />
-              <span className="relative w-10 h-10 rounded-full flex items-center justify-center border bg-[#182635] text-[#f7f3eb] border-[#c9a66b]/65">
+              <span className="relative w-10 h-10 rounded-full flex items-center justify-center border bg-[#284664] text-[#f7f2e8] border-[#c9a66b]/65">
                 <span className="text-[14px] font-semibold tabular-nums">
                   {breathSecLeft}
                 </span>
@@ -394,7 +394,7 @@ export function TodayView() {
                 onClick={() => setSelectedSpreadId(item.id)}
                 className={`text-left rounded-xl border px-3 py-2.5 transition-colors touch-manipulation ${
                   active
-                    ? "bg-[#182635] text-[#f7f3eb] border-[#c9a66b]/55"
+                    ? "bg-[#284664] text-[#f7f2e8] border-[#c9a66b]/55"
                     : "bg-[var(--bg-reading-well)] text-[var(--text-main)] border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
                 }`}
               >

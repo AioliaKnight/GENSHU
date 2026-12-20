@@ -247,7 +247,7 @@ export function TarotSplashLoader({
         <div
           className="relative w-[112px] h-[112px] rounded-2xl flex items-center justify-center border overflow-hidden"
           style={{
-            backgroundColor: "#182635",
+            backgroundColor: "#284664",
             borderColor: "rgba(201, 166, 107, 0.58)",
             animation: "gtTileRise 0.62s cubic-bezier(0.22,1,0.36,1) 0.08s both",
           }}
@@ -304,7 +304,7 @@ export function TarotSplashLoader({
               }}
             >
               <g transform="translate(9.2 9.4) scale(0.54)">
-                <path d={GENSHU_ENSO_PATH} fill="#f7f3eb" />
+                <path d={GENSHU_ENSO_PATH} fill="#f7f2e8" />
               </g>
             </g>
 
@@ -337,14 +337,14 @@ export function TarotSplashLoader({
                 opacity="0.88"
               />
               <g clipPath={`url(#${clipId})`}>
-                <circle cx="20" cy="20.2" r="4.95" fill="#b82931" />
+                <circle cx="20" cy="20.2" r="4.95" fill="#b04038" />
                 <path d="M15.8 24.0 L23.8 16.0 L26.0 26.2 Z" fill="#871b22" />
-                <polygon points={RUBY_OCTAGON_TABLE} fill="#b82931" />
+                <polygon points={RUBY_OCTAGON_TABLE} fill="#b04038" />
                 <polygon points={RUBY_SPECULAR_FACET} fill="#e8949a" opacity="0.88" />
               </g>
               <polygon
                 points={RUBY_CENTER_SPARK}
-                fill="#f7f3eb"
+                fill="#f7f2e8"
                 style={{
                   transformOrigin: "20px 20.2px",
                   animation: "gtSparkTwinkle 0.45s ease-out 0.68s both",
