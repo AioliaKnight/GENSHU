@@ -98,7 +98,7 @@ export function TarotCardInspector({
                   isReversed: activeCard.isReversed,
                 })
               }
-              className="w-36 md:w-full max-w-[186px] aspect-[2/3] rounded-2xl overflow-hidden border-2 border-[var(--accent-gold)]/75 relative group cursor-pointer focus:outline-none"
+              className="w-44 md:w-full max-w-[208px] aspect-[2/3] rounded-xl overflow-hidden bg-[#0e0d0b] relative group cursor-pointer focus:outline-none"
               title="點擊放大鑑賞原畫"
             >
               <img

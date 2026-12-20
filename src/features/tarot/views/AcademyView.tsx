@@ -294,7 +294,7 @@ export function AcademyView() {
                   <img
                     src={getTarotArtworkPath(p.sampleId)}
                     alt={p.title}
-                    className="w-16 aspect-[2/3] rounded-lg object-cover border border-[var(--border-strong)] shrink-0"
+                    className="w-18 aspect-[2/3] rounded-lg object-cover bg-[#0e0d0b] shrink-0"
                   />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-2">
@@ -601,7 +601,7 @@ export function AcademyView() {
                   <img
                     src={getTarotArtworkPath(dynamicQuiz.target.id)}
                     alt="認牌題目"
-                    className="w-36 sm:w-40 aspect-[2/3] rounded-xl object-cover border border-[var(--border-strong)] shrink-0"
+                    className="w-44 sm:w-44 aspect-[2/3] rounded-xl object-cover bg-[#0e0d0b] shrink-0"
                   />
                 )}
                 <div className="flex-1 w-full space-y-3">
@@ -700,11 +700,11 @@ export function AcademyView() {
               const card = getCardById(scenarioQuiz.cardId);
               return (
                 <div className="flex flex-col sm:flex-row gap-5 items-center sm:items-start">
-                  <div className="w-32 shrink-0 text-center space-y-1.5">
+                  <div className="w-40 shrink-0 text-center space-y-1.5">
                     <img
                       src={getTarotArtworkPath(card.id)}
                       alt={card.name}
-                      className={`w-full aspect-[2/3] rounded-xl object-cover border border-[var(--border-strong)] ${
+                      className={`w-full aspect-[2/3] rounded-xl object-cover bg-[#0e0d0b] ${
                         scenarioQuiz.reversed ? "rotate-180" : ""
                       }`}
                     />

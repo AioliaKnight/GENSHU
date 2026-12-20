@@ -607,7 +607,7 @@ export function TarotDivinationWorkspace({
                   subtitle: `本命靈魂牌 · ${natalTarot.soulCard.element}象 · ${natalTarot.soulCard.astro}`,
                 })
               }
-              className="w-18 sm:w-22 aspect-[2/3] rounded-xl overflow-hidden border border-[var(--border-strong)] shrink-0 relative group cursor-pointer focus:outline-none"
+              className="w-20 sm:w-24 aspect-[2/3] rounded-lg overflow-hidden bg-[#0e0d0b] shrink-0 relative group cursor-pointer focus:outline-none"
               title="點擊放大鑑賞原畫"
             >
               <img
@@ -655,7 +655,7 @@ export function TarotDivinationWorkspace({
                   subtitle: `${targetYear || new Date().getFullYear()} 流年年度牌 · ${natalTarot.yearCard.element}象 · ${natalTarot.yearCard.astro}`,
                 })
               }
-              className="w-18 sm:w-22 aspect-[2/3] rounded-xl overflow-hidden border border-[var(--border-strong)] shrink-0 relative group cursor-pointer focus:outline-none"
+              className="w-20 sm:w-24 aspect-[2/3] rounded-lg overflow-hidden bg-[#0e0d0b] shrink-0 relative group cursor-pointer focus:outline-none"
               title="點擊放大鑑賞原畫"
             >
               <img

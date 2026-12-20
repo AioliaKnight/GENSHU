@@ -284,7 +284,7 @@ export function JournalView() {
                   <img
                     src={getTarotArtworkPath(cid)}
                     alt={info.name}
-                    className="w-6 h-9 rounded object-cover border border-[var(--border-subtle)]"
+                    className="w-7 aspect-[2/3] rounded object-cover bg-[#0e0d0b]"
                   />
                   <span className="text-[13px] font-medium text-[var(--text-main)]">
                     {info.name} ×{info.count}
@@ -416,12 +416,12 @@ export function JournalView() {
                       key={`${c.cardId}-${idx}`}
                       type="button"
                       onClick={() => openAtlasCard(c.cardId)}
-                      className="shrink-0 w-[76px] text-center group touch-manipulation"
+                      className="shrink-0 w-[88px] text-center group touch-manipulation"
                     >
                       <img
                         src={getTarotArtworkPath(c.cardId)}
                         alt={c.name}
-                        className={`w-[76px] h-[114px] rounded-xl object-cover border border-[var(--border-strong)] group-hover:border-[var(--accent-starlight)] transition-colors ${
+                        className={`w-[88px] aspect-[2/3] rounded-lg object-cover bg-[#0e0d0b] transition-transform group-hover:scale-[1.03] ${
                           c.reversed ? "rotate-180" : ""
                         }`}
                       />

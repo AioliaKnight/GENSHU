@@ -122,7 +122,7 @@ export function TarotFullSpreadReadingCard({
                   <button
                     type="button"
                     onClick={() => onSelectCard(idx)}
-                    className="w-12 sm:w-14 aspect-[2/3] rounded-lg overflow-hidden border border-[var(--border-strong)] shrink-0 cursor-pointer relative group"
+                    className="w-14 sm:w-16 aspect-[2/3] rounded-lg overflow-hidden bg-[#0e0d0b] shrink-0 cursor-pointer relative group"
                     title={`聚焦第 ${card.positionIndex} 位：${card.name}`}
                   >
                     <img

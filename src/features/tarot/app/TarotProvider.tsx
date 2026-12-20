@@ -54,6 +54,10 @@ interface TarotContextValue {
   setAmbientVolume: (volume: number) => void;
   journal: TarotJournalEntry[];
   addJournalEntry: (entry: Omit<TarotJournalEntry, "id" | "createdAt">) => void;
+  upsertDailyJournalEntry: (
+    dateKey: string,
+    entry: Omit<TarotJournalEntry, "id" | "createdAt">
+  ) => void;
   updateJournalEntry: (
     id: string,
     patch: Partial<Pick<TarotJournalEntry, "note" | "verifiedStatus">>
@@ -299,6 +303,30 @@ export function TarotProvider({
     [persistJournal]
   );
 
+  const upsertDailyJournalEntry = useCallback(
+    (dateKey: string, entry: Omit<TarotJournalEntry, "id" | "createdAt">) => {
+      const dailyId = `gt_daily_${dateKey}`;
+      setJournal((prev) => {
+        const exists = prev.some((item) => item.id === dailyId);
+        const next = exists
+          ? prev.map((item) =>
+              item.id === dailyId ? { ...item, ...entry } : item
+            )
+          : [
+              {
+                ...entry,
+                id: dailyId,
+                createdAt: new Date().toISOString(),
+              },
+              ...prev,
+            ].slice(0, 120);
+        persistJournal(next);
+        return next;
+      });
+    },
+    [persistJournal]
+  );
+
   const updateJournalEntry = useCallback(
     (
       id: string,
@@ -473,6 +501,7 @@ export function TarotProvider({
       setAmbientVolume,
       journal,
       addJournalEntry,
+      upsertDailyJournalEntry,
       updateJournalEntry,
       deleteJournalEntry,
       replaceJournalEntries,
@@ -512,6 +541,7 @@ export function TarotProvider({
       setAmbientVolume,
       journal,
       addJournalEntry,
+      upsertDailyJournalEntry,
       updateJournalEntry,
       deleteJournalEntry,
       replaceJournalEntries,

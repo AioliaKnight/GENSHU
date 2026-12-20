@@ -230,7 +230,7 @@ export function TarotDeckPicker({
                 ease: SONG_EASE,
                 delay: Math.abs(offset) * 0.035,
               }}
-              className="absolute w-24 aspect-[2/3] rounded-xl overflow-hidden border-2 border-[var(--accent-gold)]/85 will-change-transform"
+              className="absolute w-28 aspect-[2/3] rounded-xl overflow-hidden bg-[#0e0d0b] will-change-transform"
               style={{ zIndex: 12 - Math.abs(offset) }}
             >
               <img
@@ -339,7 +339,7 @@ export function TarotDeckPicker({
                   {/* Stacked 3D deck illusion */}
                   <div className="absolute w-22 aspect-[2/3] rounded-xl bg-[#1f1d1a] border border-[var(--accent-gold)]/50 translate-x-2 translate-y-2" />
                   <div className="absolute w-22 aspect-[2/3] rounded-xl bg-[#282521] border border-[var(--accent-gold)]/65 translate-x-1 translate-y-1" />
-                  <div className="relative w-22 aspect-[2/3] rounded-xl overflow-hidden border-2 border-[var(--accent-gold)] group-hover:border-[var(--accent-cinnabar)] transition-colors">
+                  <div className="relative w-22 aspect-[2/3] rounded-xl overflow-hidden bg-[#0e0d0b] transition-transform group-hover:-translate-y-0.5">
                     <img
                       src={TAROT_CARD_BACK_IMG}
                       alt={pile.title}
@@ -429,12 +429,12 @@ export function TarotDeckPicker({
                         ? `translate3d(0, -26px, 0) rotate(${-angle}deg) scale(1.16)`
                         : "translate3d(0, 0, 0) scale(1)",
                     }}
-                    className={`w-full h-full rounded-lg overflow-hidden border transition-transform duration-200 ease-out will-change-transform ${
+                    className={`w-full h-full rounded-lg overflow-hidden bg-[#0e0d0b] transition-transform duration-200 ease-out will-change-transform ${
                       isPicked
-                        ? "opacity-0 border-transparent"
+                        ? "opacity-0"
                         : isHovered
-                        ? "border-2 border-[var(--accent-cinnabar)] ring-2 ring-[var(--accent-gold)]/75"
-                        : "border-[var(--accent-gold)]/75"
+                        ? "ring-2 ring-[var(--accent-cinnabar)]"
+                        : ""
                     }`}
                   >
                     <img
@@ -645,10 +645,10 @@ export function TarotDeckPicker({
                   }`}
                 >
                   <div
-                    className={`w-full h-full rounded-xl overflow-hidden border-2 transition-transform duration-200 ease-out will-change-transform ${
+                    className={`w-full h-full rounded-xl overflow-hidden bg-[#0e0d0b] transition-transform duration-200 ease-out will-change-transform ${
                       isPicked
-                        ? "opacity-0 border-transparent -translate-y-8 scale-75"
-                        : "border-[var(--accent-gold)]/85 sm:hover:-translate-y-5 sm:hover:scale-105 sm:hover:border-[var(--accent-cinnabar)] active:-translate-y-4 active:scale-105"
+                        ? "opacity-0 -translate-y-8 scale-75"
+                        : "sm:hover:-translate-y-5 sm:hover:scale-105 active:-translate-y-4 active:scale-105"
                     }`}
                   >
                     <img

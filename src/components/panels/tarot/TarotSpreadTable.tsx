@@ -192,7 +192,7 @@ export function TarotSpreadTable({
             }`}
           >
             {/* BACK FACE */}
-            <div className="tarot-face tarot-shimmer border-2 border-[var(--accent-gold)]/75 group-hover:scale-[1.02] transition-transform">
+            <div className="tarot-face tarot-shimmer bg-[#0e0d0b] group-hover:scale-[1.02] transition-transform">
               <img
                 src={TAROT_CARD_BACK_IMG}
                 alt="塔羅牌背"
@@ -209,7 +209,7 @@ export function TarotSpreadTable({
             </div>
 
             {/* FRONT FACE */}
-            <div className="tarot-face tarot-face-front border-2 border-[var(--border-strong)] bg-[#fbf9f4]">
+            <div className="tarot-face tarot-face-front bg-[#0e0d0b]">
               <img
                 src={artSrc}
                 alt={c.name}
@@ -305,7 +305,7 @@ export function TarotSpreadTable({
                       : "ring-1 ring-[var(--accent-cinnabar)]/55 rounded-[1rem]"
                   }`}
                 >
-                  <div className="tarot-face tarot-face-front border-2 border-[var(--accent-cinnabar)]/80 bg-[#fbf9f4]">
+                  <div className="tarot-face tarot-face-front bg-[#0e0d0b]">
                     <img
                       src={artSrc}
                       alt={cl.name}

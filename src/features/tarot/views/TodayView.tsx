@@ -13,9 +13,7 @@ import { useTarotApp } from "../app/TarotProvider";
 import type { TarotSpreadId } from "@/lib/types";
 import {
   ArrowRight,
-  BookOpen,
   Compass,
-  GraduationCap,
   Heart,
   NotebookPen,
   Scale,
@@ -25,45 +23,45 @@ import {
   Wind,
 } from "lucide-react";
 
-const QUICK_SCENARIOS: Array<{
-  title: string;
-  subtitle: string;
-  spreadId: TarotSpreadId;
-  question: string;
+const INTENT_SPREADS: Array<{
+  id: TarotSpreadId;
+  label: string;
   badge: string;
-  icon: "heart" | "scale" | "compass" | "sparkles";
+  placeholder: string;
+  defaultQuestion: string;
+  icon: "sparkles" | "compass" | "scale" | "heart";
 }> = [
   {
-    title: "感情與關係洞察",
-    subtitle: "雙方真實心境、互動盲點與關係走向",
-    spreadId: "love_bond",
-    question: "我與對方目前的互動核心是什麼？接下來該如何調整相處節奏？",
-    badge: "關係十字 · 6 牌",
-    icon: "heart",
+    id: "single",
+    label: "單牌快占",
+    badge: "1 牌",
+    placeholder: "例如：面對眼前的這件事，我現在最該採取什麼態度？",
+    defaultQuestion: "此刻我最需要覺察的內在狀態與具體行動提醒是什麼？",
+    icon: "sparkles",
   },
   {
-    title: "關鍵抉擇二選一",
-    subtitle: "並排比較兩條路徑的代價、收穫與變數",
-    spreadId: "choice_two",
-    question: "面對眼前兩個選項（A 與 B），各自會帶來什麼發展與提醒？",
-    badge: "二選一 · 5 牌",
-    icon: "scale",
-  },
-  {
-    title: "時間軸局勢推演",
-    subtitle: "釐清過去成因、當下核心與近期演化",
-    spreadId: "three_time",
-    question: "我目前關注的這件事，核心瓶頸與未來三個月的發展趨勢為何？",
-    badge: "三牌時間流",
+    id: "three_time",
+    label: "時間流推演",
+    badge: "3 牌",
+    placeholder: "例如：這個合作或計畫接下來三個月會如何發展？",
+    defaultQuestion: "我目前關注的這件事，過去成因、當下關鍵與未來三個月的發展趨勢為何？",
     icon: "compass",
   },
   {
-    title: "當下覺察一牌提點",
-    subtitle: "聚焦此刻最該看見的內在狀態與行動建議",
-    spreadId: "single",
-    question: "此刻我最需要覺察的內在狀態與具體行動提醒是什麼？",
-    badge: "單牌快占",
-    icon: "sparkles",
+    id: "choice_two",
+    label: "抉擇二選一",
+    badge: "5 牌",
+    placeholder: "例如：選項 A（維持現狀）與選項 B（轉型嘗試）各自會帶來什麼結果？",
+    defaultQuestion: "面對眼前兩個選項（A 與 B），各自會帶來什麼發展與提醒？",
+    icon: "scale",
+  },
+  {
+    id: "love_bond",
+    label: "關係十字",
+    badge: "6 牌",
+    placeholder: "例如：我們之間目前的真實心態與接下來該如何調整相處節奏？",
+    defaultQuestion: "我與對方目前的互動核心是什麼？接下來該如何調整相處節奏？",
+    icon: "heart",
   },
 ];
 
@@ -74,7 +72,6 @@ const BREATH_PHASES = [
 ] as const;
 
 function LunarGlyph({ phaseIndex }: { phaseIndex: number }) {
-  // Pure flat CIS v7.5 gold lunar icon (0=New, 4=Full)
   return (
     <svg
       viewBox="0 0 36 36"
@@ -122,7 +119,6 @@ export function TodayView() {
   const {
     hostBridge,
     journal,
-    favoriteCardIds,
     dailyStreak,
     recordDailyRitual,
     settings,
@@ -131,7 +127,7 @@ export function TodayView() {
     selectAmbientTrack,
     setActiveTab,
     openAtlasCard,
-    addJournalEntry,
+    upsertDailyJournalEntry,
     launchQuickDivination,
     platform,
   } = useTarotApp();
@@ -139,6 +135,8 @@ export function TodayView() {
   const [breathing, setBreathing] = useState(false);
   const [breathStep, setBreathStep] = useState(0);
   const [breathSecLeft, setBreathSecLeft] = useState<number>(BREATH_PHASES[0].sec);
+  const [selectedSpreadId, setSelectedSpreadId] = useState<TarotSpreadId>("three_time");
+  const [customQuestion, setCustomQuestion] = useState("");
 
   const lunar = useMemo(() => getCurrentLunarPhase(), []);
   const sanctuaryTime = useMemo(() => getSanctuaryTimeContext(), []);
@@ -179,13 +177,25 @@ export function TodayView() {
   };
 
   const userSeed = `${hostBridge.natalTarot?.soulCard?.number ?? "0"}|${hostBridge.natalTarot?.yearCard?.number ?? "0"}|${hostBridge.natalChart?.sunSign ?? "genshu-tarot"}`;
-  const latestEntry = journal[0];
   const currentPhase = BREATH_PHASES[breathStep];
+  const activeIntent =
+    INTENT_SPREADS.find((s) => s.id === selectedSpreadId) || INTENT_SPREADS[1];
+
+  const pendingEntry = useMemo(
+    () => journal.find((item) => (item.verifiedStatus || "pending") === "pending") || journal[0],
+    [journal]
+  );
+
+  const handleLaunchIntent = (e: React.FormEvent) => {
+    e.preventDefault();
+    const q = customQuestion.trim() || activeIntent.defaultQuestion;
+    launchQuickDivination(activeIntent.id, q);
+  };
 
   return (
     <div className="space-y-4 sm:space-y-5">
-      {/* Immersive Sanctuary Time-of-Day & Live Lunar Phase Header */}
-      <section className="antique-frame rounded-2xl bg-[var(--bg-card)] border-l-[3px] border-l-[#b82931] p-4 sm:p-5">
+      {/* 1. Compact Sanctuary Header + Collapsible 12s Breathing & Soundscape Bar */}
+      <section className="antique-frame rounded-2xl bg-[var(--bg-card)] border-l-[3px] border-l-[#b82931] p-4 sm:p-5 space-y-3.5">
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-start gap-3 min-w-0">
             <LunarGlyph phaseIndex={lunar.phaseIndex} />
@@ -212,122 +222,52 @@ export function TodayView() {
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={toggleAmbient}
-            className={`hidden sm:inline-flex items-center gap-1.5 px-3.5 min-h-[40px] rounded-xl text-[12.5px] font-medium border shrink-0 transition-colors touch-manipulation ${
-              ambientPlaying
-                ? "bg-[#182635] text-[#f7f3eb] border-[#c9a66b]/45"
-                : "bg-[var(--bg-reading-well)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:border-[var(--border-strong)] hover:text-[var(--text-main)]"
-            }`}
-          >
-            {ambientPlaying ? (
-              <Volume2 className="w-3.5 h-3.5 text-[#c9a66b]" />
-            ) : (
-              <VolumeX className="w-3.5 h-3.5" />
-            )}
-            {ambientPlaying ? "聲景聆聽中" : "開啟靜心聲景"}
-          </button>
-        </div>
-      </section>
-
-      {/* Daily Tarot Ritual Hero with 3D Tactile Flip */}
-      <DailyTarotCard
-        userSeed={userSeed}
-        onRevealSound={() => {
-          recordDailyRitual();
-          if (settings.enableSound) platform.playTone("flip");
-          if (settings.enableHaptics) platform.haptic("medium").catch(() => {});
-        }}
-        onInspectCard={(cardId) => openAtlasCard(cardId)}
-        onAskCard={(cardName, mantra) =>
-          launchQuickDivination(
-            "three_time",
-            `今日指引牌為《${cardName}》（${mantra}），這張牌想提醒我今天在現實中留意什麼轉折？`
-          )
-        }
-        onSaveToJournal={(payload) => {
-          addJournalEntry({
-            question: `今日一牌指引（${payload.dateStr}）`,
-            spreadId: "single",
-            spreadName: "每日一牌",
-            cards: [
-              {
-                cardId: payload.cardId,
-                name: payload.name,
-                nameEn: payload.nameEn,
-                positionLabel: "今日定心",
-                reversed: payload.reversed,
-                element: payload.element,
-              },
-            ],
-            note: `${payload.mantra} — ${payload.coreMessage}`,
-            verifiedStatus: "pending",
-          });
-          toast.success(`已將《${payload.name}》存入占卜日誌`);
-        }}
-      />
-
-      {/* Immersive Breathing Sanctuary Ring & Healing Soundscape Strip */}
-      <section className="surface-card rounded-2xl p-4 sm:p-5 space-y-3.5">
-        <div className="flex items-center gap-3.5">
-          {/* Interactive Concentric Breathing Ring */}
-          <button
-            type="button"
-            onClick={handleToggleBreath}
-            className="relative w-14 h-14 flex items-center justify-center shrink-0 touch-manipulation focus:outline-none"
-            aria-label={breathing ? "結束靜心呼吸" : "開始 12 秒抽牌前靜心呼吸"}
-          >
-            <span
-              className="absolute inset-0 rounded-full border border-[#c9a66b]/55 transition-transform duration-1000 ease-in-out"
-              style={{
-                transform: breathing ? `scale(${currentPhase.scale})` : "scale(1)",
-                backgroundColor: breathing
-                  ? "rgba(24, 38, 53, 0.14)"
-                  : "var(--bg-reading-well)",
-              }}
-            />
-            <span
-              className={`relative w-10 h-10 rounded-full flex items-center justify-center border transition-colors ${
+          <div className="hidden sm:flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={handleToggleBreath}
+              className={`inline-flex items-center gap-1.5 px-3 min-h-[38px] rounded-xl text-[12.5px] font-medium border transition-colors touch-manipulation ${
                 breathing
-                  ? "bg-[#182635] text-[#f7f3eb] border-[#c9a66b]/65"
-                  : "bg-[var(--bg-card)] text-[var(--accent-starlight)] border-[var(--border-strong)]"
+                  ? "bg-[#182635] text-[#f7f3eb] border-[#c9a66b]/45"
+                  : "bg-[var(--bg-reading-well)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:border-[var(--border-strong)] hover:text-[var(--text-main)]"
               }`}
             >
-              {breathing ? (
-                <span className="text-[14px] font-semibold tabular-nums">
-                  {breathSecLeft}
-                </span>
+              <Wind className="w-3.5 h-3.5" />
+              {breathing ? `${currentPhase.label} ${breathSecLeft}s` : "12 秒收心"}
+            </button>
+            <button
+              type="button"
+              onClick={toggleAmbient}
+              className={`inline-flex items-center gap-1.5 px-3 min-h-[38px] rounded-xl text-[12.5px] font-medium border transition-colors touch-manipulation ${
+                ambientPlaying
+                  ? "bg-[#182635] text-[#f7f3eb] border-[#c9a66b]/45"
+                  : "bg-[var(--bg-reading-well)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:border-[var(--border-strong)] hover:text-[var(--text-main)]"
+              }`}
+            >
+              {ambientPlaying ? (
+                <Volume2 className="w-3.5 h-3.5 text-[#c9a66b]" />
               ) : (
-                <Wind className="w-4 h-4" />
+                <VolumeX className="w-3.5 h-3.5" />
               )}
-            </span>
-          </button>
-
-          <div className="min-w-0 flex-1">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="text-[15.5px] font-serif-editorial font-semibold text-[var(--text-main)] leading-snug">
-                {breathing
-                  ? `${currentPhase.label} · 剩餘 ${breathSecLeft} 秒`
-                  : "抽牌前 12 秒收心呼吸與療癒聲景"}
-              </h2>
-              <button
-                type="button"
-                onClick={handleToggleBreath}
-                className="text-[13px] font-medium text-[var(--accent-starlight)] hover:underline touch-manipulation"
-              >
-                {breathing ? "結束引導" : "開始呼吸引導"}
-              </button>
-            </div>
-            <p className="text-[13.5px] text-[var(--text-secondary)] mt-1 leading-[1.7]">
-              {breathing
-                ? currentPhase.hint
-                : "搭配 432Hz 頌缽、星夜弦音或細雨書房聲景，讓心緒安定後再展開抽牌。"}
-            </p>
+              {ambientPlaying ? "聲景中" : "靜心聲景"}
+            </button>
           </div>
         </div>
 
+        {/* Mobile compact ritual controls + Soundscape pills */}
         <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+          <button
+            type="button"
+            onClick={handleToggleBreath}
+            className={`sm:hidden inline-flex items-center gap-1.5 px-3 min-h-[36px] rounded-xl text-[12.5px] font-medium border whitespace-nowrap shrink-0 transition-colors touch-manipulation ${
+              breathing
+                ? "bg-[#182635] text-[#f7f3eb] border-[#c9a66b]/45"
+                : "bg-[var(--bg-reading-well)] text-[var(--text-secondary)] border-[var(--border-subtle)]"
+            }`}
+          >
+            <Wind className="w-3.5 h-3.5" />
+            {breathing ? `${currentPhase.label} ${breathSecLeft}s` : "12 秒收心"}
+          </button>
           {TAROT_SOUNDSCAPE_CATALOG.map((track) => {
             const active = ambientPlaying && settings.ambientTrack === track.id;
             return (
@@ -337,7 +277,7 @@ export function TodayView() {
                 onClick={() =>
                   active ? toggleAmbient() : selectAmbientTrack(track.id)
                 }
-                className={`inline-flex items-center gap-1.5 px-3.5 min-h-[40px] rounded-xl text-[13px] font-medium border whitespace-nowrap transition-colors touch-manipulation shrink-0 ${
+                className={`inline-flex items-center gap-1.5 px-3 min-h-[36px] rounded-xl text-[12.5px] font-medium border whitespace-nowrap transition-colors touch-manipulation shrink-0 ${
                   active
                     ? "bg-[#182635] text-[#f7f3eb] border-[#c9a66b]/45"
                     : "bg-[var(--bg-reading-well)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:border-[var(--border-strong)] hover:text-[var(--text-main)]"
@@ -353,161 +293,221 @@ export function TodayView() {
             );
           })}
         </div>
+
+        {/* Expandable Concentric Breathing Ring (appears only while active) */}
+        {breathing && (
+          <div className="flex items-center gap-4 rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-3.5">
+            <button
+              type="button"
+              onClick={handleToggleBreath}
+              className="relative w-14 h-14 flex items-center justify-center shrink-0 touch-manipulation focus:outline-none"
+              aria-label="結束靜心呼吸"
+            >
+              <span
+                className="absolute inset-0 rounded-full border border-[#c9a66b]/60 transition-transform duration-1000 ease-in-out"
+                style={{
+                  transform: `scale(${currentPhase.scale})`,
+                  backgroundColor: "rgba(24, 38, 53, 0.14)",
+                }}
+              />
+              <span className="relative w-10 h-10 rounded-full flex items-center justify-center border bg-[#182635] text-[#f7f3eb] border-[#c9a66b]/65">
+                <span className="text-[14px] font-semibold tabular-nums">
+                  {breathSecLeft}
+                </span>
+              </span>
+            </button>
+            <div className="min-w-0 flex-1">
+              <div className="text-[14.5px] font-serif-editorial font-semibold text-[var(--text-main)]">
+                {currentPhase.label} · 剩餘 {breathSecLeft} 秒
+              </div>
+              <p className="text-[13px] text-[var(--text-secondary)] mt-0.5 leading-[1.6]">
+                {currentPhase.hint}
+              </p>
+            </div>
+          </div>
+        )}
       </section>
 
-      {/* Guided Quick-Start Scenarios */}
-      <section className="surface-card rounded-2xl p-4 sm:p-5 space-y-3.5">
+      {/* 2. Daily Tarot Ritual Hero with Borderless 2:3 Card & Inline Reflection */}
+      <DailyTarotCard
+        userSeed={userSeed}
+        onRevealSound={() => {
+          recordDailyRitual();
+          if (settings.enableSound) platform.playTone("flip");
+          if (settings.enableHaptics) platform.haptic("medium").catch(() => {});
+        }}
+        onInspectCard={(cardId) => openAtlasCard(cardId)}
+        onSaveReflection={(payload) => {
+          const noteParts = [
+            payload.mood ? `【${payload.mood}】` : "",
+            payload.reflection,
+          ].filter(Boolean);
+          upsertDailyJournalEntry(payload.dateKey, {
+            question: `今日一牌覺察（${payload.dateStr}）`,
+            spreadId: "single",
+            spreadName: "每日一牌",
+            cards: [
+              {
+                cardId: payload.cardId,
+                name: payload.name,
+                nameEn: payload.nameEn,
+                positionLabel: "今日定心",
+                reversed: payload.reversed,
+                element: payload.element,
+              },
+            ],
+            note: noteParts.join(" "),
+            verifiedStatus: "pending",
+          });
+          toast.success("已同步今日覺察筆記至占卜日誌");
+        }}
+      />
+
+      {/* 3. Direct Intent-to-Spread Launcher (User enters real question + picks spread) */}
+      <section className="surface-card rounded-2xl p-4 sm:p-5 space-y-4">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
             <p className="text-[11px] uppercase tracking-[0.2em] font-display-latin text-[var(--accent-starlight)]">
-              GUIDED DIVINATION
+              START A READING
             </p>
             <h2 className="text-[17px] font-serif-editorial font-semibold text-[var(--text-main)] mt-0.5 leading-snug">
-              依你此刻的疑問，直接進入牌陣
+              帶著你的問題，直接進入占卜牌桌
             </h2>
           </div>
           <button
             type="button"
             onClick={() => setActiveTab("divination")}
-            className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[var(--accent-starlight)] hover:underline touch-manipulation"
+            className="inline-flex items-center gap-1 text-[13px] font-medium text-[var(--accent-starlight)] hover:underline touch-manipulation"
           >
-            完整占卜牌桌
+            瀏覽全部 10 種牌陣
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          {QUICK_SCENARIOS.map((item) => (
-            <button
-              key={item.title}
-              type="button"
-              onClick={() => launchQuickDivination(item.spreadId, item.question)}
-              className="group text-left rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] hover:border-[var(--accent-starlight)] p-4 transition-colors touch-manipulation"
-            >
-              <div className="flex items-center justify-between gap-2 mb-1.5">
-                <span className="inline-flex items-center gap-2 text-[15px] font-semibold text-[var(--text-main)]">
-                  {item.icon === "heart" && (
-                    <Heart className="w-4 h-4 text-[var(--accent-cinnabar)] shrink-0" />
-                  )}
-                  {item.icon === "scale" && (
-                    <Scale className="w-4 h-4 text-[var(--accent-gold)] shrink-0" />
-                  )}
-                  {item.icon === "compass" && (
-                    <Compass className="w-4 h-4 text-[var(--accent-starlight)] shrink-0" />
-                  )}
-                  {item.icon === "sparkles" && (
-                    <Sparkles className="w-4 h-4 text-[var(--accent-jade)] shrink-0" />
-                  )}
-                  {item.title}
-                </span>
-                <span className="tag-slip text-[11.5px] shrink-0">{item.badge}</span>
-              </div>
-              <p className="text-[13.5px] leading-[1.7] text-[var(--text-secondary)]">
-                {item.subtitle}
-              </p>
-            </button>
-          ))}
-        </div>
-      </section>
-
-      {/* Two-Column Companion Row: Recent Journal & Academy/Atlas Shortcuts */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="surface-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4">
-          <div>
-            <div className="flex items-center justify-between gap-2 mb-2">
-              <span className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[var(--text-secondary)]">
-                <NotebookPen className="w-4 h-4 text-[var(--accent-gold)]" />
-                最近占卜日誌
-              </span>
-              <span className="text-[12px] text-[var(--text-muted)] tabular-nums">
-                共 {journal.length} 筆紀錄
-              </span>
-            </div>
-            {latestEntry ? (
-              <div className="mt-1 space-y-2.5">
-                <div>
-                  <p className="text-[15px] font-serif-editorial font-semibold text-[var(--text-main)] line-clamp-1">
-                    {latestEntry.question}
-                  </p>
-                  <p className="text-[12px] text-[var(--text-muted)] mt-0.5 tabular-nums">
-                    {latestEntry.spreadName} ·{" "}
-                    {new Date(latestEntry.createdAt).toLocaleDateString("zh-TW")}
-                  </p>
-                </div>
-                <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-                  {latestEntry.cards.slice(0, 6).map((c, idx) => (
-                    <button
-                      key={`${c.cardId}-${idx}`}
-                      type="button"
-                      onClick={() => openAtlasCard(c.cardId)}
-                      title={`在牌典查看 ${c.name}`}
-                      className="shrink-0 touch-manipulation"
-                    >
-                      <img
-                        src={getTarotArtworkPath(c.cardId)}
-                        alt={c.name}
-                        className={`w-11 h-[66px] rounded-lg object-cover border border-[var(--border-strong)] ${
-                          c.reversed ? "rotate-180" : ""
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          {INTENT_SPREADS.map((item) => {
+            const active = selectedSpreadId === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setSelectedSpreadId(item.id)}
+                className={`text-left rounded-xl border px-3 py-2.5 transition-colors touch-manipulation ${
+                  active
+                    ? "bg-[#182635] text-[#f7f3eb] border-[#c9a66b]/55"
+                    : "bg-[var(--bg-reading-well)] text-[var(--text-main)] border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
+                }`}
+              >
+                <div className="flex items-center justify-between gap-1">
+                  <span className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold">
+                    {item.icon === "sparkles" && (
+                      <Sparkles
+                        className={`w-3.5 h-3.5 ${
+                          active ? "text-[#c9a66b]" : "text-[var(--accent-jade)]"
                         }`}
                       />
-                    </button>
-                  ))}
+                    )}
+                    {item.icon === "compass" && (
+                      <Compass
+                        className={`w-3.5 h-3.5 ${
+                          active ? "text-[#c9a66b]" : "text-[var(--accent-starlight)]"
+                        }`}
+                      />
+                    )}
+                    {item.icon === "scale" && (
+                      <Scale
+                        className={`w-3.5 h-3.5 ${
+                          active ? "text-[#c9a66b]" : "text-[var(--accent-gold)]"
+                        }`}
+                      />
+                    )}
+                    {item.icon === "heart" && (
+                      <Heart
+                        className={`w-3.5 h-3.5 ${
+                          active ? "text-[#e8949a]" : "text-[var(--accent-cinnabar)]"
+                        }`}
+                      />
+                    )}
+                    {item.label}
+                  </span>
+                  <span
+                    className={`text-[11px] font-mono ${
+                      active ? "text-[#e8d5b3]" : "text-[var(--text-muted)]"
+                    }`}
+                  >
+                    {item.badge}
+                  </span>
                 </div>
-              </div>
-            ) : (
-              <p className="mt-1.5 text-[13.5px] leading-[1.75] text-[var(--text-secondary)]">
-                尚未有占卜紀錄。完成抽牌或將今日一牌存入日誌後，系統會自動保存牌陣、正逆位與復盤筆記。
-              </p>
-            )}
-          </div>
-          <div>
-            <button
-              type="button"
-              onClick={() => setActiveTab("journal")}
-              className="inline-flex items-center gap-1.5 text-[13.5px] font-medium text-[var(--accent-starlight)] hover:underline touch-manipulation"
-            >
-              前往占卜日誌與能量統計
-              <ArrowRight className="w-4 h-4" />
-            </button>
-          </div>
+              </button>
+            );
+          })}
         </div>
 
-        <div className="surface-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4">
-          <div>
-            <div className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[var(--accent-starlight)] mb-1.5">
-              <GraduationCap className="w-4 h-4" />
-              塔羅學院與 78 張牌典
+        <form onSubmit={handleLaunchIntent} className="flex flex-col sm:flex-row gap-2.5">
+          <input
+            type="text"
+            value={customQuestion}
+            onChange={(e) => setCustomQuestion(e.target.value)}
+            placeholder={activeIntent.placeholder}
+            className="flex-1 min-h-[46px] px-4 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-reading-well)] text-[16px] sm:text-[14px] text-[var(--text-main)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent-starlight)]"
+          />
+          <button
+            type="submit"
+            className="inline-flex items-center justify-center gap-1.5 px-5 min-h-[46px] rounded-xl btn-imperial text-[14px] font-bold cursor-pointer touch-manipulation shrink-0"
+          >
+            開始洗牌抽牌
+            <ArrowRight className="w-4 h-4" />
+          </button>
+        </form>
+      </section>
+
+      {/* 4. Contextual Review Strip (Only shown when user actually has a journal reading to revisit) */}
+      {pendingEntry && (
+        <section className="surface-card rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="flex items-center gap-3.5 min-w-0">
+            <div className="flex items-center -space-x-2 shrink-0">
+              {pendingEntry.cards.slice(0, 3).map((c, idx) => (
+                <button
+                  key={`${c.cardId}-${idx}`}
+                  type="button"
+                  onClick={() => openAtlasCard(c.cardId)}
+                  title={`在牌典查看 ${c.name}`}
+                  className="shrink-0 touch-manipulation"
+                >
+                  <img
+                    src={getTarotArtworkPath(c.cardId)}
+                    alt={c.name}
+                    className={`w-11 aspect-[2/3] rounded-md object-cover bg-[#0e0d0b] ${
+                      c.reversed ? "rotate-180" : ""
+                    }`}
+                  />
+                </button>
+              ))}
             </div>
-            <h3 className="text-[16px] font-serif-editorial font-semibold text-[var(--text-main)] leading-snug">
-              從 1909 偉特象徵到看圖認牌練習
-            </h3>
-            <p className="mt-1.5 text-[13.5px] leading-[1.75] text-[var(--text-secondary)]">
-              完整收錄 22 張大阿爾克那與四元素小牌架構、正逆位原則與互動認牌測驗
-              {favoriteCardIds.length > 0
-                ? `；目前已收藏 ${favoriteCardIds.length} 張重點牌面。`
-                : "。"}
-            </p>
+            <div className="min-w-0">
+              <div className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[var(--accent-gold)]">
+                <NotebookPen className="w-3.5 h-3.5" />
+                上次占卜待復盤 · {pendingEntry.spreadName}
+              </div>
+              <p className="text-[14.5px] font-serif-editorial font-semibold text-[var(--text-main)] line-clamp-1 mt-0.5">
+                {pendingEntry.question}
+              </p>
+              <p className="text-[12px] text-[var(--text-muted)] mt-0.5 tabular-nums">
+                {new Date(pendingEntry.createdAt).toLocaleDateString("zh-TW")} · 共 {journal.length} 筆日誌紀錄
+              </p>
+            </div>
           </div>
-          <div className="flex flex-wrap gap-2">
-            <button
-              type="button"
-              onClick={() => setActiveTab("atlas")}
-              className="inline-flex items-center justify-center gap-1.5 px-4 min-h-[42px] rounded-xl text-[13px] font-medium bg-[#182635] text-[#f7f3eb] border border-[#c9a66b]/45 hover:bg-[#1f3246] transition-colors touch-manipulation"
-            >
-              <BookOpen className="w-4 h-4" />
-              瀏覽 78 張牌典
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveTab("academy")}
-              className="inline-flex items-center justify-center gap-1.5 px-4 min-h-[42px] rounded-xl text-[13px] font-medium border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] text-[var(--text-main)] hover:border-[var(--accent-starlight)] transition-colors touch-manipulation"
-            >
-              開始學習與測驗
-              <ArrowRight className="w-4 h-4" />
-            </button>
-          </div>
-        </div>
-      </div>
+
+          <button
+            type="button"
+            onClick={() => setActiveTab("journal")}
+            className="inline-flex items-center justify-center gap-1.5 px-4 min-h-[40px] rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] text-[13px] font-medium text-[var(--text-main)] hover:border-[var(--accent-starlight)] transition-colors touch-manipulation shrink-0"
+          >
+            記錄應驗與復盤
+            <ArrowRight className="w-3.5 h-3.5" />
+          </button>
+        </section>
+      )}
     </div>
   );
 }

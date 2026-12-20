@@ -1,5 +1,14 @@
 # Changelog
 
+## [v12.201] - 2026-12-20
+- **母子 APP 全面去除塔羅牌面外框、校正 2:3 視覺比例與重構今日首頁使用路徑**：
+  - **全面去除多餘 CSS 外框並還原 2:3 平衡比例（橫跨母站與獨立塔羅 APP 共 13 個元件）**：
+    - 由於 78 張塔羅原畫與玄樞牌背已內建精緻黑金雕花邊框，全面移除 `DailyTarotCard`、`AtlasView`、`TarotSpreadTable`、`TarotCardInspector`、`TarotDeckPicker`、`TarotDeckAtlasModal`、`TarotPanel`、`TarotReadingTabs`、`TarotFullSpreadReadingCard`、`TarotPictorialInteractionDeck`、`KabbalahTreeVisualizer`、`AstroTarotBridgeSection`、`AcademyView` 與 `JournalView` 的外層 CSS 邊框與內距雙框，改為純淨無框滿版 `2:3` 呈現（暗墨底色無白縫）。
+    - 放大並重新平衡牌面比例：今日一牌由 `112px` 放大至 `176px` 視覺主軸；牌典格狀改為手機兩欄無框滿版大圖（`grid-cols-2 sm:grid-cols-3 md:grid-cols-4`）並加大詳解主圖與日誌／測驗牌面尺寸。
+  - **重構使用者操作路徑（`DailyTarotCard.tsx`、`TodayView.tsx`、`TarotProvider.tsx`）**：
+    - 移除原先日誌複製按鈕「存入日誌」與強行跳轉的「延伸深度占卜」，改為翻開今日一牌後直接內嵌「**此刻覺察微筆記**」（5 個一鍵心情狀態標籤＋一句個人隨筆），透過 `upsertDailyJournalEntry` 依日期單一自動同步至占卜日誌（絕不重複洗版），讓日誌真正承載個人當下感觸。
+    - 今日首頁收束為三段自然路徑：**靜心開局列**（月相、連續天數、一鍵聲景與可收合 12 秒收心呼吸）→ **今日一牌與覺察微筆記** → **帶著真實問題直接上牌桌**（首頁直接輸入你的問題並選取單牌／時間流／二選一／關係十字，一鍵直達洗牌抽牌）；僅於存在待復盤占卜時顯示精簡復盤提醒卡，消除多餘宣傳方塊（`SW v36`）。
+
 ## [v12.200] - 2026-12-20
 - **GENSHU | TAROT 學院與測驗題庫全面擴充、沉浸式靜心專注模式與 AI 聲景引擎升級**：
   - **學院系統重構與四大測驗題庫（`academyQuizDB.ts`、`AcademyView.tsx`）**：

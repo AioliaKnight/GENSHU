@@ -1359,7 +1359,7 @@ export function KabbalahTreeVisualizer({ cards }: KabbalahTreeVisualizerProps) {
               <img
                 src={getTarotArtworkPath(inspectedPath.cardId)}
                 alt={inspectedPath.tarotZhName}
-                className="w-24 sm:w-28 aspect-[2/3] rounded-xl object-cover border-2 border-[var(--accent-gold)]/70 shrink-0" loading="lazy" decoding="async" />
+                className="w-28 sm:w-32 aspect-[2/3] rounded-xl object-cover bg-[#0e0d0b] shrink-0" loading="lazy" decoding="async" />
               <div className="min-w-0 flex-1 space-y-2">
                 <div className="flex flex-wrap items-center gap-1.5">
                   <span className="text-xs px-2.5 py-0.5 rounded-full pill-cinnabar font-bold">

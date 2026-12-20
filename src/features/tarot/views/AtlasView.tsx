@@ -83,11 +83,11 @@ function CardDetailContent({
     <div className="space-y-5">
       {/* Hero Card Artwork + Header Meta */}
       <div className="flex flex-col sm:flex-row gap-5 items-center sm:items-start">
-        <div className="w-[184px] sm:w-[200px] shrink-0 space-y-2.5">
+        <div className="w-[216px] sm:w-[224px] shrink-0 space-y-2.5">
           <button
             type="button"
             onClick={onOpenLightbox}
-            className="relative block w-full group rounded-xl overflow-hidden border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] touch-manipulation"
+            className="relative block w-full group rounded-xl overflow-hidden bg-[#0e0d0b] touch-manipulation"
           >
             <img
               src={getTarotArtworkPath(card.id)}
@@ -572,7 +572,7 @@ export function AtlasView() {
               )}
             </div>
           ) : viewMode === "grid" ? (
-            <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-3 gap-2.5 sm:gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-3 gap-3.5 sm:gap-4">
               {filteredCards.map((c) => {
                 const isSelected = c.id === activeCard.id;
                 const isFav = favoriteCardIds.includes(c.id);
@@ -581,13 +581,15 @@ export function AtlasView() {
                     key={c.id}
                     type="button"
                     onClick={() => handleSelectCard(c.id)}
-                    className={`group relative text-left rounded-xl p-1.5 border transition-colors touch-manipulation bg-[var(--bg-card)] ${
-                      isSelected
-                        ? "border-[var(--accent-starlight)] bg-[var(--accent-starlight-bg)]"
-                        : "border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
-                    }`}
+                    className="group relative text-left transition-transform active:scale-[0.98] touch-manipulation focus:outline-none"
                   >
-                    <div className="relative overflow-hidden rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card-elevated)]">
+                    <div
+                      className={`relative overflow-hidden rounded-xl bg-[#0e0d0b] transition-all ${
+                        isSelected
+                          ? "ring-2 ring-[var(--accent-starlight)] ring-offset-2 ring-offset-[var(--bg-page)]"
+                          : ""
+                      }`}
+                    >
                       <img
                         src={getTarotArtworkPath(c.id)}
                         alt={`${c.name} ${c.nameEn}`}
@@ -597,18 +599,22 @@ export function AtlasView() {
                       />
                       {isFav && (
                         <span
-                          className="absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-[#182635]/85 text-[#e8949a] flex items-center justify-center"
+                          className="absolute top-2 right-2 w-6 h-6 rounded-full bg-[#182635]/85 text-[#e8949a] flex items-center justify-center"
                           aria-label="已收藏"
                         >
-                          <Bookmark className="w-3 h-3 fill-current" />
+                          <Bookmark className="w-3.5 h-3.5 fill-current" />
                         </span>
                       )}
                     </div>
-                    <div className="mt-1.5 px-0.5">
-                      <div className="text-[12.5px] font-semibold text-[var(--text-main)] truncate leading-snug">
+                    <div className="mt-2 px-0.5">
+                      <div
+                        className={`text-[13.5px] font-semibold truncate leading-snug ${
+                          isSelected ? "text-[var(--accent-starlight)]" : "text-[var(--text-main)]"
+                        }`}
+                      >
                         {c.name}
                       </div>
-                      <div className="text-[11px] text-[var(--text-muted)] truncate mt-0.5">
+                      <div className="text-[11.5px] text-[var(--text-muted)] truncate mt-0.5">
                         {c.roman} · {c.element}
                       </div>
                     </div>
@@ -637,7 +643,7 @@ export function AtlasView() {
                       alt={c.name}
                       loading="lazy"
                       decoding="async"
-                      className="w-12 aspect-[2/3] rounded-lg object-cover border border-[var(--border-strong)] shrink-0"
+                      className="w-14 aspect-[2/3] rounded-lg object-cover bg-[#0e0d0b] shrink-0"
                     />
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-1.5">

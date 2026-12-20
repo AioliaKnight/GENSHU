@@ -205,7 +205,7 @@ export function TarotDeckAtlasModal({
                       src={getTarotArtworkPath(c.id)}
                       alt={c.name}
                       loading="lazy"
-                      className="w-7 aspect-[2/3] rounded object-cover shrink-0 border border-[var(--accent-gold)]/45" decoding="async" />
+                      className="w-9 aspect-[2/3] rounded-md object-cover bg-[#0e0d0b] shrink-0" decoding="async" />
                     <div className="min-w-0 flex-1">
                       <div className="font-bold truncate text-[12px]">
                         {c.roman}. {c.name}
@@ -294,7 +294,7 @@ export function TarotDeckAtlasModal({
                           subtitle: `${selectedAtlasCard.suitLabel} · ${selectedAtlasCard.astro} · ${eso.goldenDawnTitle}`,
                         })
                       }
-                      className="w-24 sm:w-28 aspect-[2/3] rounded-xl overflow-hidden border-2 border-[var(--accent-gold)]/75 shrink-0 relative group cursor-pointer focus:outline-none"
+                      className="w-32 sm:w-36 aspect-[2/3] rounded-xl overflow-hidden bg-[#0e0d0b] shrink-0 relative group cursor-pointer focus:outline-none"
                       title="點擊放大鑑賞原畫"
                     >
                       <img
