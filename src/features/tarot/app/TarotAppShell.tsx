@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { TarotProvider, useTarotApp } from "./TarotProvider";
 import { TAROT_APP_CONFIG } from "./standaloneConfig";
 import { TarotLogo } from "../brand/TarotLogo";
@@ -18,10 +18,12 @@ import type {
 } from "../platform/types";
 import type { TarotSpreadResult } from "@/lib/types";
 import {
+  ArrowLeft,
   BookOpen,
   ExternalLink,
   GraduationCap,
   Layers,
+  Moon,
   NotebookPen,
   Settings,
   Sun,
@@ -54,9 +56,28 @@ function TarotAppShellInner() {
     addJournalEntry,
   } = useTarotApp();
 
+  const [isInkTheme, setIsInkTheme] = useState(false);
+
   useEffect(() => {
     platform.hideNativeSplash().catch(() => {});
   }, [platform]);
+
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+    setIsInkTheme(document.documentElement.classList.contains("theme-ink"));
+  }, []);
+
+  const handleToggleTheme = () => {
+    if (typeof document === "undefined") return;
+    const nextInk = !document.documentElement.classList.contains("theme-ink");
+    document.documentElement.classList.toggle("theme-ink", nextInk);
+    setIsInkTheme(nextInk);
+    try {
+      window.localStorage.setItem("genshu_theme_mode", nextInk ? "ink" : "paper");
+    } catch {
+      // Ignore storage restrictions
+    }
+  };
 
   const handleReadingComplete = (data: TarotSpreadResult) => {
     if (settings.enableHaptics) {
@@ -86,7 +107,7 @@ function TarotAppShellInner() {
     <div
       className={`w-full ${
         mode === "standalone"
-          ? "min-h-screen bg-[#F6F2EA] dark:bg-[#0C0B0A] text-stone-900 dark:text-stone-100"
+          ? "min-h-screen bg-[var(--bg-page)] text-[var(--text-main)]"
           : ""
       }`}
     >
@@ -97,10 +118,12 @@ function TarotAppShellInner() {
         forceShow={replaySplashNonce > 0}
       />
 
-      {/* Brand Top Header Bar */}
+      {/* CIS v7.5 Harmonized Sub-Brand Header Bar (Zero-Shadow Xuan Paper / Pine-Soot Ink) */}
       <header
-        className={`rounded-2xl border border-amber-700/30 bg-[#12110F] text-stone-100 px-4 py-3 sm:px-5 sm:py-3.5 mb-4 flex flex-wrap items-center justify-between gap-3 ${
-          mode === "standalone" ? "rounded-none sm:rounded-2xl border-x-0 sm:border-x" : ""
+        className={`antique-frame border-t-2 border-t-[var(--accent-starlight)] bg-[var(--bg-card)] px-4 py-3 sm:px-5 sm:py-3.5 mb-4 flex flex-wrap items-center justify-between gap-3 ${
+          mode === "standalone"
+            ? "rounded-none sm:rounded-2xl border-x-0 sm:border-x max-w-6xl sm:mx-auto sm:mt-4"
+            : "rounded-2xl"
         }`}
         style={
           mode === "standalone"
@@ -109,13 +132,22 @@ function TarotAppShellInner() {
         }
       >
         <div className="flex items-center gap-3">
+          {mode === "standalone" && (
+            <a
+              href="/"
+              title="返回玄樞主站"
+              className="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] hover:text-[var(--accent-starlight)] hover:border-[var(--border-strong)] transition-colors"
+            >
+              <ArrowLeft className="w-4 h-4" />
+            </a>
+          )}
           <TarotLogo variant="horizontal" size="md" />
         </div>
 
         {/* Desktop 5-Tab Navigation */}
         <nav
           aria-label="GENSHU | TAROT 主導覽"
-          className="hidden md:flex items-center gap-1 rounded-xl bg-stone-900/90 p-1 border border-stone-800"
+          className="hidden md:flex items-center gap-1 rounded-xl bg-[var(--bg-card-elevated)] p-1 border border-[var(--border-subtle)]"
         >
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
@@ -127,8 +159,8 @@ function TarotAppShellInner() {
                 onClick={() => setActiveTab(item.id)}
                 className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-[12.5px] font-medium transition-colors ${
                   active
-                    ? "bg-amber-200/90 text-stone-950"
-                    : "text-stone-300 hover:text-amber-100 hover:bg-stone-800/80"
+                    ? "bg-[#284664] text-[#f7f3eb] border border-[#c9a66b]/40"
+                    : "text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card)] border border-transparent"
                 }`}
               >
                 <Icon className="w-3.5 h-3.5" />
@@ -140,11 +172,22 @@ function TarotAppShellInner() {
 
         {/* Right Utility Controls */}
         <div className="flex items-center gap-2">
+          {mode === "standalone" && (
+            <button
+              type="button"
+              onClick={handleToggleTheme}
+              aria-label={isInkTheme ? "切換至汝窯素宣（淺色）" : "切換至松煙墨硯（深色）"}
+              title={isInkTheme ? "切換至汝窯素宣（淺色）" : "切換至松煙墨硯（深色）"}
+              className="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] hover:text-[var(--accent-starlight)] hover:border-[var(--border-strong)] transition-colors"
+            >
+              {isInkTheme ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
+            </button>
+          )}
           {mode === "embedded" && (
             <a
               href={TAROT_APP_CONFIG.standalonePath}
               title="以獨立全螢幕塔羅 APP 模式開啟"
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-amber-700/45 text-[11.5px] font-medium text-amber-200 hover:bg-amber-950/50 transition-colors"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--accent-starlight-bg)] text-[11.5px] font-medium text-[var(--accent-starlight)] hover:opacity-85 transition-opacity"
             >
               <ExternalLink className="w-3.5 h-3.5" />
               獨立 APP
@@ -154,7 +197,7 @@ function TarotAppShellInner() {
             type="button"
             onClick={() => setSettingsOpen(true)}
             aria-label="開啟 GENSHU | TAROT 設定"
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-stone-700/80 bg-stone-900/80 text-[12px] text-stone-200 hover:border-amber-600/60 hover:text-amber-100 transition-colors"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] text-[12px] text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:border-[var(--border-strong)] transition-colors"
           >
             <Settings className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">設定</span>
@@ -191,10 +234,10 @@ function TarotAppShellInner() {
         {activeTab === "journal" && <JournalView />}
       </main>
 
-      {/* Mobile Native-Feel Bottom 5-Tab Navigation Bar (Capacitor Safe-Area Ready) */}
+      {/* Mobile Native-Feel Bottom 5-Tab Navigation Bar (Capacitor Safe-Area Ready, CIS v7.5) */}
       <nav
         aria-label="行動端塔羅導覽"
-        className="md:hidden fixed bottom-0 inset-x-0 z-50 border-t border-amber-700/30 bg-[#12110F]/95 backdrop-blur-md"
+        className="md:hidden fixed bottom-0 inset-x-0 z-50 border-t border-[var(--border-strong)] bg-[var(--bg-card)]/95 backdrop-blur-md"
         style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
       >
         <div className="grid grid-cols-5 h-14">
@@ -206,10 +249,18 @@ function TarotAppShellInner() {
                 key={item.id}
                 type="button"
                 onClick={() => setActiveTab(item.id)}
-                className={`flex flex-col items-center justify-center gap-0.5 touch-manipulation transition-colors ${
-                  active ? "text-amber-300" : "text-stone-400"
+                className={`relative flex flex-col items-center justify-center gap-0.5 touch-manipulation transition-colors ${
+                  active
+                    ? "text-[var(--accent-starlight)]"
+                    : "text-[var(--text-muted)]"
                 }`}
               >
+                {active && (
+                  <span
+                    className="absolute top-0 inset-x-4 h-[2px] bg-[var(--accent-starlight)]"
+                    aria-hidden="true"
+                  />
+                )}
                 <Icon className="w-4 h-4" />
                 <span className="text-[11px] font-medium">{item.label}</span>
               </button>

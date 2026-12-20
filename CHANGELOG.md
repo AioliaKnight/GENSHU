@@ -1,5 +1,10 @@
 # Changelog
 
+## [v12.191] - 2026-12-20
+- **GENSHU | TAROT 紅寶石塔羅 LOGO 升級與母子站 CIS v7.5 UI/UX 全面統一**：
+  - **CIS 塔羅＋紅寶石專屬 LOGO**：保留母站官方 `GENSHU_ENSO_PATH` ＋ `GENSHU_TAIJI_PATH` 純平面刀筆圓相太極，融入宋代比例塔羅牌框、上下茶金四芒引導星（`#c9a66b`）與純平面 **紅寶石樞眼（`#b82931` ＋ 平面象牙切面高光）**，重產 `public/tarot/brand/` 全套向量 SVG 與 512/192/180 PNG 圖示（官窯深靛主色 `#284664` ＋ 松煙黑金典藏副色 `#141311`）。
+  - **母子 APP 零斷層 UI/UX 重構**：徹底移除 `TarotAppShell`、`TarotLogo`、`TarotSplashLoader`、`TodayView`、`AtlasView`、`AcademyView`、`JournalView` 與 `SettingsDrawer` 中所有與母站衝突的硬編碼深色／暖琥珀樣式，全面改用 GENSHU CIS v7.5 語意色票變數與零陰影宣紙／松煙容器系統（`surface-card`、`antique-frame`、`editorial-callout`、`tag-slip`、`pill-indigo`、`pill-gold`、`--accent-starlight`），啟動動畫直接承接母站即時 `--bg-page` 消除黑屏閃爍，並於 `/tarot-app` 獨立模式補齊返回玄樞主站與陽／陰主題切換鈕（`SW v26`）。
+
 ## [v12.190] - 2026-12-20
 - **GENSHU | TAROT 品牌 LOGO、App Icon 套組與啟動動畫全面回歸原始 CIS v7.5 規範**：
   - 嚴格採用 `src/lib/palette.ts` 官方純平面書法刀筆「圓相太極（`GENSHU_ENSO_PATH` ＋ `GENSHU_TAIJI_PATH`）」幾何路徑，零立體倒角、零漸層、零反光。

@@ -94,12 +94,12 @@ export function JournalView() {
   return (
     <div className="space-y-5">
       {/* Header + Backup Actions */}
-      <div className="rounded-2xl border border-stone-200/80 dark:border-stone-800 bg-white/80 dark:bg-stone-950/60 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+      <div className="surface-card rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="text-[11px] uppercase tracking-[0.2em] text-amber-800/80 dark:text-amber-300/80">
+          <p className="text-[11px] uppercase tracking-[0.2em] font-display-latin text-[var(--accent-starlight)]">
             PORTABLE TAROT JOURNAL
           </p>
-          <h2 className="text-[17px] font-semibold text-stone-900 dark:text-stone-100 mt-0.5">
+          <h2 className="text-[17px] font-serif-editorial font-semibold text-[var(--text-main)] mt-0.5">
             占卜日誌與能量復盤（共 {journal.length} 筆）
           </h2>
         </div>
@@ -109,7 +109,7 @@ export function JournalView() {
             type="button"
             onClick={handleExportJson}
             disabled={journal.length === 0}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[12px] font-medium border border-stone-300 dark:border-stone-700 text-stone-700 dark:text-stone-200 disabled:opacity-40"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[12px] font-medium border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] text-[var(--text-main)] hover:border-[var(--accent-starlight)] disabled:opacity-40 transition-colors"
           >
             <Download className="w-3.5 h-3.5" />
             匯出備份
@@ -117,7 +117,7 @@ export function JournalView() {
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[12px] font-medium border border-stone-300 dark:border-stone-700 text-stone-700 dark:text-stone-200"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[12px] font-medium border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] text-[var(--text-main)] hover:border-[var(--accent-starlight)] transition-colors"
           >
             <Upload className="w-3.5 h-3.5" />
             匯入日誌
@@ -135,8 +135,8 @@ export function JournalView() {
       {/* Stats Strip */}
       {stats.totalCards > 0 && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-          <div className="rounded-xl border border-stone-200/80 dark:border-stone-800 bg-white/75 dark:bg-stone-950/60 p-4">
-            <div className="text-[12px] font-semibold text-stone-800 dark:text-stone-200 mb-2.5">
+          <div className="surface-card rounded-xl p-4">
+            <div className="text-[12px] font-semibold text-[var(--text-main)] mb-2.5">
               四元素出現比例（共 {stats.totalCards} 張牌 · 逆位{" "}
               {Math.round((stats.reversedCards / stats.totalCards) * 100)}%）
             </div>
@@ -146,12 +146,12 @@ export function JournalView() {
                 return (
                   <div
                     key={el}
-                    className="rounded-lg bg-stone-50 dark:bg-stone-900/70 py-2 border border-stone-200/60 dark:border-stone-800"
+                    className="rounded-lg bg-[var(--bg-reading-well)] py-2 border border-[var(--border-subtle)]"
                   >
-                    <div className="text-[12px] font-medium text-stone-600 dark:text-stone-400">
+                    <div className="text-[12px] font-medium text-[var(--text-muted)]">
                       {el}
                     </div>
-                    <div className="text-[15px] font-semibold text-stone-900 dark:text-stone-100 tabular-nums mt-0.5">
+                    <div className="text-[15px] font-semibold text-[var(--text-main)] tabular-nums mt-0.5">
                       {pct}%
                     </div>
                   </div>
@@ -160,22 +160,22 @@ export function JournalView() {
             </div>
           </div>
 
-          <div className="rounded-xl border border-stone-200/80 dark:border-stone-800 bg-white/75 dark:bg-stone-950/60 p-4">
-            <div className="text-[12px] font-semibold text-stone-800 dark:text-stone-200 mb-2.5">
+          <div className="surface-card rounded-xl p-4">
+            <div className="text-[12px] font-semibold text-[var(--text-main)] mb-2.5">
               最常抽到的牌面
             </div>
             <div className="flex flex-wrap gap-2">
               {stats.topCards.map(([cid, info]) => (
                 <div
                   key={cid}
-                  className="inline-flex items-center gap-2 rounded-lg bg-stone-50 dark:bg-stone-900/70 px-2.5 py-1.5 border border-stone-200/60 dark:border-stone-800"
+                  className="inline-flex items-center gap-2 rounded-lg bg-[var(--bg-reading-well)] px-2.5 py-1.5 border border-[var(--border-subtle)]"
                 >
                   <img
                     src={getTarotArtworkPath(cid)}
                     alt={info.name}
-                    className="w-6 h-9 rounded object-cover"
+                    className="w-6 h-9 rounded object-cover border border-[var(--border-subtle)]"
                   />
-                  <span className="text-[12px] font-medium text-stone-800 dark:text-stone-200">
+                  <span className="text-[12px] font-medium text-[var(--text-main)]">
                     {info.name} ×{info.count}
                   </span>
                 </div>
@@ -187,18 +187,18 @@ export function JournalView() {
 
       {/* Entries List */}
       {journal.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-stone-300 dark:border-stone-700 p-8 text-center space-y-3">
-          <NotebookPen className="w-7 h-7 text-stone-400 mx-auto" />
-          <p className="text-[14px] font-medium text-stone-800 dark:text-stone-200">
+        <div className="surface-card rounded-2xl border-dashed p-8 text-center space-y-3">
+          <NotebookPen className="w-7 h-7 text-[var(--text-muted)] mx-auto" />
+          <p className="text-[14px] font-serif-editorial font-medium text-[var(--text-main)]">
             目前尚未建立任何占卜紀錄
           </p>
-          <p className="text-[12.5px] text-stone-500 dark:text-stone-400">
+          <p className="text-[12.5px] text-[var(--text-secondary)]">
             前往占卜牌桌完成抽牌後，系統將自動寫入此日誌，方便你事後記錄靈感與復盤驗證。
           </p>
           <button
             type="button"
             onClick={() => setActiveTab("divination")}
-            className="px-4 py-2 rounded-lg text-[12.5px] font-medium bg-stone-900 text-amber-100 dark:bg-amber-200/90 dark:text-stone-950"
+            className="px-4 py-2 rounded-lg text-[12.5px] font-medium bg-[#284664] text-[#f7f3eb] border border-[#c9a66b]/40 hover:bg-[#1f3750] transition-colors"
           >
             開始第一次占卜
           </button>
@@ -210,14 +210,14 @@ export function JournalView() {
             return (
               <article
                 key={entry.id}
-                className="rounded-2xl border border-stone-200/80 dark:border-stone-800 bg-white/80 dark:bg-stone-950/60 p-4 space-y-3"
+                className="surface-card rounded-2xl p-4 space-y-3"
               >
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div>
-                    <div className="text-[11.5px] text-stone-500 dark:text-stone-400">
+                    <div className="text-[11.5px] text-[var(--text-muted)]">
                       {new Date(entry.createdAt).toLocaleString("zh-TW")} · {entry.spreadName}
                     </div>
-                    <h3 className="text-[14.5px] font-semibold text-stone-900 dark:text-stone-100 mt-0.5">
+                    <h3 className="text-[14.5px] font-serif-editorial font-semibold text-[var(--text-main)] mt-0.5">
                       {entry.question}
                     </h3>
                   </div>
@@ -232,8 +232,8 @@ export function JournalView() {
                         }
                         className={`px-2 py-0.5 rounded-full text-[11px] border transition-colors ${
                           (entry.verifiedStatus || "pending") === st
-                            ? "border-amber-600 bg-amber-100/80 dark:bg-amber-950/60 text-amber-900 dark:text-amber-200"
-                            : "border-stone-200 dark:border-stone-800 text-stone-500"
+                            ? "border-[var(--accent-starlight)] bg-[var(--accent-starlight-bg)] text-[var(--accent-starlight)] font-medium"
+                            : "border-[var(--border-subtle)] text-[var(--text-muted)] hover:border-[var(--border-strong)]"
                         }`}
                       >
                         {STATUS_LABELS[st]}
@@ -243,7 +243,7 @@ export function JournalView() {
                       type="button"
                       aria-label="刪除此筆紀錄"
                       onClick={() => deleteJournalEntry(entry.id)}
-                      className="p-1.5 text-stone-400 hover:text-rose-600"
+                      className="p-1.5 text-[var(--text-muted)] hover:text-[var(--accent-cinnabar)] transition-colors"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>
@@ -259,15 +259,15 @@ export function JournalView() {
                       <img
                         src={getTarotArtworkPath(c.cardId)}
                         alt={c.name}
-                        className={`w-[70px] h-[105px] rounded-lg object-cover border border-amber-700/40 ${
+                        className={`w-[70px] h-[105px] rounded-lg object-cover border border-[var(--border-strong)] ${
                           c.reversed ? "rotate-180" : ""
                         }`}
                       />
-                      <div className="mt-1 text-[10.5px] font-medium text-stone-800 dark:text-stone-200 truncate">
+                      <div className="mt-1 text-[10.5px] font-medium text-[var(--text-main)] truncate">
                         {c.name}
                         {c.reversed ? "（逆）" : ""}
                       </div>
-                      <div className="text-[10px] text-stone-500 truncate">
+                      <div className="text-[10px] text-[var(--text-muted)] truncate">
                         {c.positionLabel}
                       </div>
                     </div>
@@ -282,7 +282,7 @@ export function JournalView() {
                       onChange={(e) => setDraftNote(e.target.value)}
                       rows={3}
                       placeholder="寫下當下直覺或事後復盤觀察..."
-                      className="w-full rounded-xl border border-stone-300 dark:border-stone-700 bg-stone-50 dark:bg-stone-900 p-2.5 text-[12.5px] text-stone-900 dark:text-stone-100"
+                      className="w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg-reading-well)] p-2.5 text-[12.5px] text-[var(--text-main)] focus:outline-none focus:border-[var(--accent-starlight)]"
                     />
                     <div className="flex gap-2">
                       <button
@@ -291,21 +291,21 @@ export function JournalView() {
                           updateJournalEntry(entry.id, { note: draftNote.trim() });
                           setEditingId(null);
                         }}
-                        className="px-3 py-1.5 rounded-lg text-[12px] font-medium bg-stone-900 text-amber-100 dark:bg-amber-200/90 dark:text-stone-950"
+                        className="px-3 py-1.5 rounded-lg text-[12px] font-medium bg-[#284664] text-[#f7f3eb] border border-[#c9a66b]/40 hover:bg-[#1f3750] transition-colors"
                       >
                         儲存筆記
                       </button>
                       <button
                         type="button"
                         onClick={() => setEditingId(null)}
-                        className="px-3 py-1.5 rounded-lg text-[12px] text-stone-500"
+                        className="px-3 py-1.5 rounded-lg text-[12px] text-[var(--text-muted)] hover:text-[var(--text-main)]"
                       >
                         取消
                       </button>
                     </div>
                   </div>
                 ) : (
-                  <div className="flex items-start justify-between gap-3 rounded-xl bg-stone-50/80 dark:bg-stone-900/50 p-2.5 text-[12.5px] text-stone-600 dark:text-stone-400">
+                  <div className="flex items-start justify-between gap-3 rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-2.5 text-[12.5px] text-[var(--text-secondary)]">
                     <span>{entry.note || "尚未撰寫個人復盤筆記。"}</span>
                     <button
                       type="button"
@@ -313,7 +313,7 @@ export function JournalView() {
                         setEditingId(entry.id);
                         setDraftNote(entry.note || "");
                       }}
-                      className="shrink-0 text-[11.5px] font-medium text-amber-800 dark:text-amber-300 hover:underline"
+                      className="shrink-0 text-[11.5px] font-medium text-[var(--accent-starlight)] hover:underline"
                     >
                       {entry.note ? "編輯筆記" : "新增筆記"}
                     </button>

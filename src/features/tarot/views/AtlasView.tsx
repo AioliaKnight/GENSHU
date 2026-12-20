@@ -92,19 +92,19 @@ export function AtlasView() {
   return (
     <div className="space-y-4">
       {/* Filter & Search Bar */}
-      <div className="rounded-2xl border border-stone-200/80 dark:border-stone-800 bg-white/80 dark:bg-stone-950/60 p-3.5 sm:p-4 space-y-3">
+      <div className="surface-card rounded-2xl p-3.5 sm:p-4 space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center gap-2.5">
           <div className="relative flex-1">
-            <Search className="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-[var(--text-muted)] absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="搜尋牌名、英文、星座、元素或關鍵字（如：愚者、Moon、轉折）"
-              className="w-full pl-9 pr-3 py-2 text-[13px] rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/70 dark:bg-stone-900/60 text-stone-900 dark:text-stone-100 focus:outline-none focus:border-amber-600/70"
+              className="w-full pl-9 pr-3 py-2 text-[13px] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[var(--text-main)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent-starlight)]"
             />
           </div>
-          <span className="text-[12px] text-stone-500 dark:text-stone-400 tabular-nums shrink-0">
+          <span className="text-[12px] text-[var(--text-muted)] tabular-nums shrink-0">
             顯示 {filteredCards.length} / 78 張
           </span>
         </div>
@@ -115,10 +115,10 @@ export function AtlasView() {
               key={t.id}
               type="button"
               onClick={() => setSuitFilter(t.id)}
-              className={`px-3 py-1.5 rounded-lg text-[12px] font-medium whitespace-nowrap transition-colors ${
+              className={`px-3 py-1.5 rounded-lg text-[12px] font-medium whitespace-nowrap transition-colors border ${
                 suitFilter === t.id
-                  ? "bg-stone-900 text-amber-100 dark:bg-amber-200/90 dark:text-stone-950"
-                  : "bg-stone-100 dark:bg-stone-900 text-stone-600 dark:text-stone-300 hover:bg-stone-200/70 dark:hover:bg-stone-800"
+                  ? "bg-[#284664] text-[#f7f3eb] border-[#c9a66b]/40"
+                  : "bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:border-[var(--border-strong)] hover:text-[var(--text-main)]"
               }`}
             >
               {t.label}
@@ -130,7 +130,7 @@ export function AtlasView() {
       {/* Main Split View: Card Grid + Full Inspector */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
         {/* Card Thumbnails */}
-        <div className="lg:col-span-5 rounded-2xl border border-stone-200/80 dark:border-stone-800 bg-white/75 dark:bg-stone-950/60 p-3 max-h-[680px] overflow-y-auto">
+        <div className="lg:col-span-5 surface-card rounded-2xl p-3 max-h-[680px] overflow-y-auto">
           <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-3 gap-2">
             {filteredCards.map((c) => {
               const isSelected = c.id === activeCard.id;
@@ -142,23 +142,23 @@ export function AtlasView() {
                     setSelectedId(c.id);
                     setPreviewReversed(false);
                   }}
-                  className={`group text-left rounded-xl p-1.5 border transition-all touch-manipulation ${
+                  className={`group text-left rounded-xl p-1.5 border transition-colors touch-manipulation ${
                     isSelected
-                      ? "border-amber-600 bg-amber-50/70 dark:bg-amber-950/30 ring-1 ring-amber-600/40"
-                      : "border-transparent hover:border-stone-300 dark:hover:border-stone-700"
+                      ? "border-[var(--accent-starlight)] bg-[var(--accent-starlight-bg)]"
+                      : "border-transparent hover:border-[var(--border-strong)] hover:bg-[var(--bg-reading-well)]"
                   }`}
                 >
                   <img
                     src={getTarotArtworkPath(c.id)}
                     alt={`${c.name} ${c.nameEn}`}
                     loading="lazy"
-                    className="w-full aspect-[2/3] object-cover rounded-lg border border-stone-900/20"
+                    className="w-full aspect-[2/3] object-cover rounded-lg border border-[var(--border-strong)]"
                   />
                   <div className="mt-1.5 px-0.5">
-                    <div className="text-[11.5px] font-semibold text-stone-900 dark:text-stone-100 truncate">
+                    <div className="text-[11.5px] font-semibold text-[var(--text-main)] truncate">
                       {c.roman} · {c.name}
                     </div>
-                    <div className="text-[10.5px] text-stone-500 dark:text-stone-400 truncate">
+                    <div className="text-[10.5px] text-[var(--text-muted)] truncate">
                       {c.element} · {c.astro}
                     </div>
                   </div>
@@ -169,14 +169,14 @@ export function AtlasView() {
         </div>
 
         {/* Selected Card Full Detail */}
-        <div className="lg:col-span-7 rounded-2xl border border-stone-200/80 dark:border-stone-800 bg-white/85 dark:bg-stone-950/70 p-4 sm:p-6 space-y-5">
+        <div className="lg:col-span-7 surface-card rounded-2xl p-4 sm:p-6 space-y-5">
           <div className="flex flex-col sm:flex-row gap-5 items-center sm:items-start">
             {/* High-Res Card Artwork with Upright/Reversed Flip */}
             <div className="w-[190px] sm:w-[210px] shrink-0 space-y-2.5">
               <button
                 type="button"
                 onClick={() => setLightboxOpen(true)}
-                className="relative block w-full group rounded-xl overflow-hidden border border-amber-700/40 bg-[#12110F]"
+                className="relative block w-full group rounded-xl overflow-hidden border border-[var(--border-strong)] bg-[var(--bg-card-elevated)]"
               >
                 <img
                   src={getTarotArtworkPath(activeCard.id)}
@@ -185,7 +185,7 @@ export function AtlasView() {
                     previewReversed ? "rotate-180" : ""
                   }`}
                 />
-                <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 px-2 py-1 rounded-md bg-black/70 text-[11px] text-amber-100 opacity-90 group-hover:opacity-100">
+                <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 px-2 py-1 rounded-md bg-[#284664]/90 text-[11px] text-[#f7f3eb] opacity-90 group-hover:opacity-100">
                   <ZoomIn className="w-3 h-3" />
                   放大檢視
                 </span>
@@ -194,7 +194,7 @@ export function AtlasView() {
               <button
                 type="button"
                 onClick={() => setPreviewReversed((r) => !r)}
-                className="w-full inline-flex items-center justify-center gap-1.5 py-2 rounded-lg text-[12px] font-medium border border-stone-300 dark:border-stone-700 text-stone-700 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800/70"
+                className="w-full inline-flex items-center justify-center gap-1.5 py-2 rounded-lg text-[12px] font-medium border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] text-[var(--text-main)] hover:border-[var(--accent-starlight)] transition-colors"
               >
                 <RotateCw className="w-3.5 h-3.5" />
                 {previewReversed ? "切換回正位視角" : "翻轉預覽逆位"}
@@ -204,55 +204,48 @@ export function AtlasView() {
             {/* Metadata & Core Meaning */}
             <div className="flex-1 space-y-3 min-w-0">
               <div>
-                <p className="text-[11px] uppercase tracking-[0.2em] text-amber-800/80 dark:text-amber-300/80">
+                <p className="text-[11px] uppercase tracking-[0.2em] font-display-latin text-[var(--accent-starlight)]">
                   {activeCard.suitLabel} · {activeCard.roman}
                 </p>
-                <h2 className="text-[22px] font-semibold text-stone-900 dark:text-stone-100 mt-0.5">
+                <h2 className="text-[22px] font-serif-editorial font-semibold text-[var(--text-main)] mt-0.5">
                   {activeCard.name}
                 </h2>
-                <p
-                  className="text-[13px] tracking-[0.14em] text-stone-500 dark:text-stone-400 uppercase"
-                  style={{ fontFamily: "var(--font-latin-display, 'Cinzel', Georgia, serif)" }}
-                >
+                <p className="text-[13px] tracking-[0.14em] text-[var(--text-muted)] uppercase font-display-latin">
                   {activeCard.nameEn}
                 </p>
               </div>
 
               <div className="flex flex-wrap gap-1.5 text-[11.5px]">
-                <span className="px-2.5 py-0.5 rounded-full bg-amber-100/80 dark:bg-amber-950/60 text-amber-900 dark:text-amber-200">
-                  {activeCard.element}元素
-                </span>
-                <span className="px-2.5 py-0.5 rounded-full bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300">
-                  星象對應：{activeCard.astro}
-                </span>
+                <span className="pill-gold">{activeCard.element}元素</span>
+                <span className="tag-slip">星象對應：{activeCard.astro}</span>
                 {kabbalah && (
-                  <span className="px-2.5 py-0.5 rounded-full bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300">
+                  <span className="pill-indigo">
                     卡巴拉：{kabbalah.world.zhName} · {kabbalah.pillarLabel}
                   </span>
                 )}
               </div>
 
               {activeCard.classicalEssence && (
-                <p className="text-[13px] leading-relaxed text-stone-700 dark:text-stone-300 border-l-2 border-amber-600/60 pl-3">
+                <p className="text-[13px] leading-relaxed text-[var(--text-secondary)] border-l-2 border-[var(--accent-starlight)] pl-3">
                   {activeCard.classicalEssence}
                 </p>
               )}
 
               <div className="grid grid-cols-1 gap-2.5 pt-1">
-                <div className="rounded-xl bg-stone-50 dark:bg-stone-900/60 p-3 border border-stone-200/70 dark:border-stone-800">
-                  <div className="text-[12px] font-semibold text-stone-900 dark:text-stone-100 mb-1">
+                <div className="rounded-xl bg-[var(--bg-reading-well)] p-3 border border-[var(--border-subtle)]">
+                  <div className="text-[12px] font-semibold text-[var(--text-main)] mb-1">
                     正位核心 · {activeCard.uprightKeywords.join("、")}
                   </div>
-                  <p className="text-[12.5px] leading-relaxed text-stone-700 dark:text-stone-300">
+                  <p className="text-[12.5px] leading-relaxed text-[var(--text-secondary)]">
                     {activeCard.uprightMeaning}
                   </p>
                 </div>
 
-                <div className="rounded-xl bg-stone-50 dark:bg-stone-900/60 p-3 border border-stone-200/70 dark:border-stone-800">
-                  <div className="text-[12px] font-semibold text-stone-900 dark:text-stone-100 mb-1">
+                <div className="rounded-xl bg-[var(--bg-reading-well)] p-3 border border-[var(--border-subtle)]">
+                  <div className="text-[12px] font-semibold text-[var(--text-main)] mb-1">
                     逆位提醒 · {activeCard.reversedKeywords.join("、")}
                   </div>
-                  <p className="text-[12.5px] leading-relaxed text-stone-700 dark:text-stone-300">
+                  <p className="text-[12.5px] leading-relaxed text-[var(--text-secondary)]">
                     {activeCard.reversedMeaning}
                   </p>
                 </div>
@@ -262,45 +255,45 @@ export function AtlasView() {
 
           {/* Practical Guidance & Visual Symbolism */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-            <div className="rounded-xl border border-stone-200/70 dark:border-stone-800 p-3.5">
-              <div className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-stone-900 dark:text-stone-100 mb-1">
-                <Sparkles className="w-3.5 h-3.5 text-amber-700 dark:text-amber-400" />
+            <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] p-3.5">
+              <div className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[var(--text-main)] mb-1">
+                <Sparkles className="w-3.5 h-3.5 text-[var(--accent-cinnabar)]" />
                 情感與關係指引
               </div>
-              <p className="text-[12.5px] leading-relaxed text-stone-600 dark:text-stone-400">
+              <p className="text-[12.5px] leading-relaxed text-[var(--text-secondary)]">
                 {activeCard.loveAdvice}
               </p>
             </div>
-            <div className="rounded-xl border border-stone-200/70 dark:border-stone-800 p-3.5">
-              <div className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-stone-900 dark:text-stone-100 mb-1">
-                <Compass className="w-3.5 h-3.5 text-amber-700 dark:text-amber-400" />
+            <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] p-3.5">
+              <div className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[var(--text-main)] mb-1">
+                <Compass className="w-3.5 h-3.5 text-[var(--accent-starlight)]" />
                 事業與現實行動
               </div>
-              <p className="text-[12.5px] leading-relaxed text-stone-600 dark:text-stone-400">
+              <p className="text-[12.5px] leading-relaxed text-[var(--text-secondary)]">
                 {activeCard.careerWealthAdvice}
               </p>
             </div>
           </div>
 
           {(visual || esoteric || minorStage) && (
-            <div className="rounded-xl border border-stone-200/70 dark:border-stone-800 bg-stone-50/70 dark:bg-stone-900/40 p-3.5 space-y-2">
-              <div className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-stone-900 dark:text-stone-100">
-                <BookMarked className="w-3.5 h-3.5 text-amber-700 dark:text-amber-400" />
+            <div className="editorial-callout rounded-xl p-3.5 space-y-2">
+              <div className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[var(--text-main)]">
+                <BookMarked className="w-3.5 h-3.5 text-[var(--accent-gold)]" />
                 1909 偉特牌面象徵與深層脈絡
               </div>
               {visual && (
-                <p className="text-[12.5px] leading-relaxed text-stone-700 dark:text-stone-300">
+                <p className="text-[12.5px] leading-relaxed text-[var(--text-secondary)]">
                   榮格原型（{visual.jungianArchetype}）：{visual.palette}
                   {visual.gazeAndPosture ? `｜${visual.gazeAndPosture}` : ""}
                 </p>
               )}
               {minorStage && (
-                <p className="text-[12px] leading-relaxed text-stone-600 dark:text-stone-400">
+                <p className="text-[12px] leading-relaxed text-[var(--text-secondary)]">
                   數字階段（{minorStage.stageTitle}）：{minorStage.lifecycleNote}
                 </p>
               )}
               {esoteric && (
-                <p className="text-[12px] leading-relaxed text-stone-600 dark:text-stone-400">
+                <p className="text-[12px] leading-relaxed text-[var(--text-muted)]">
                   黃金黎明對應：{esoteric.goldenDawnTitle}（{esoteric.kabbalahOrDecan}）
                 </p>
               )}
@@ -315,13 +308,13 @@ export function AtlasView() {
           role="dialog"
           aria-modal="true"
           onClick={() => setLightboxOpen(false)}
-          className="fixed inset-0 z-[80] bg-black/85 flex flex-col items-center justify-center p-4"
+          className="fixed inset-0 z-[80] bg-black/80 flex flex-col items-center justify-center p-4"
         >
           <button
             type="button"
             onClick={() => setLightboxOpen(false)}
             aria-label="關閉大圖"
-            className="absolute top-4 right-4 p-2 rounded-full bg-stone-900/90 text-stone-200 border border-stone-700"
+            className="absolute top-4 right-4 p-2 rounded-full bg-[var(--bg-card)] text-[var(--text-main)] border border-[var(--border-strong)]"
           >
             <X className="w-5 h-5" />
           </button>
@@ -329,11 +322,11 @@ export function AtlasView() {
             src={getTarotArtworkPath(activeCard.id)}
             alt={activeCard.name}
             onClick={(e) => e.stopPropagation()}
-            className={`max-h-[78vh] w-auto rounded-2xl border border-amber-500/40 ${
+            className={`max-h-[78vh] w-auto rounded-2xl border border-[#c9a66b]/55 ${
               previewReversed ? "rotate-180" : ""
             }`}
           />
-          <p className="mt-3 text-[14px] font-medium text-amber-100">
+          <p className="mt-3 text-[14px] font-serif-editorial font-medium text-[#f7f3eb]">
             {activeCard.roman} · {activeCard.name}（{activeCard.nameEn}）
           </p>
         </div>

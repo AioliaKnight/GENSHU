@@ -80,17 +80,17 @@ export function AcademyView() {
   }, [quizSeed]);
 
   return (
-    <div className="space-y-6">
-      {/* Intro Hero */}
-      <section className="rounded-2xl border border-amber-700/30 bg-[#141210] text-stone-100 p-5 sm:p-6">
-        <div className="inline-flex items-center gap-1.5 text-[11.5px] tracking-[0.18em] uppercase text-amber-300/90">
+    <div className="space-y-5">
+      {/* Intro Hero — Harmonized CIS Editorial Banner (No Harsh Black Block) */}
+      <section className="antique-frame rounded-2xl border-l-[3px] border-l-[var(--accent-starlight)] bg-[var(--bg-card)] p-5 sm:p-6">
+        <div className="inline-flex items-center gap-1.5 text-[11.5px] tracking-[0.18em] uppercase font-display-latin text-[var(--accent-starlight)]">
           <GraduationCap className="w-4 h-4" />
           GENSHU TAROT ACADEMY
         </div>
-        <h2 className="mt-1.5 text-[20px] sm:text-[22px] font-semibold text-amber-50">
+        <h2 className="mt-1.5 text-[20px] sm:text-[22px] font-serif-editorial font-semibold text-[var(--text-main)]">
           新手 3 分鐘導覽：看懂 1909 偉特塔羅的象徵語言
         </h2>
-        <p className="mt-2 text-[13px] leading-relaxed text-stone-300 max-w-3xl">
+        <p className="mt-2 text-[13px] leading-relaxed text-[var(--text-secondary)] max-w-3xl">
           塔羅並非宿命預言，而是透過 78 張高密度原型圖像，映照你當下的內在盲點、外在局勢與可行路徑。本系統完整遵循 1909 年 Rider-Waite-Smith 原典構圖，每張牌的服飾色彩、人物視角與細微物件皆承載特定心理與現實線索。
         </p>
       </section>
@@ -98,14 +98,14 @@ export function AcademyView() {
       {/* 78-Card Architecture */}
       <section className="space-y-3">
         <div className="flex items-center justify-between gap-2">
-          <h3 className="text-[15.5px] font-semibold text-stone-900 dark:text-stone-100 inline-flex items-center gap-2">
-            <Flame className="w-4 h-4 text-amber-700 dark:text-amber-400" />
+          <h3 className="text-[15.5px] font-serif-editorial font-semibold text-[var(--text-main)] inline-flex items-center gap-2">
+            <Flame className="w-4 h-4 text-[var(--accent-gold)]" />
             一、78 張牌五大結構（22 大牌 × 四元素 56 小牌）
           </h3>
           <button
             type="button"
             onClick={() => setActiveTab("atlas")}
-            className="text-[12px] font-medium text-amber-800 dark:text-amber-300 hover:underline inline-flex items-center gap-1"
+            className="text-[12px] font-medium text-[var(--accent-starlight)] hover:underline inline-flex items-center gap-1"
           >
             去牌典看全部
             <ArrowRight className="w-3.5 h-3.5" />
@@ -116,21 +116,21 @@ export function AcademyView() {
           {DECK_PILLARS.map((p) => (
             <div
               key={p.title}
-              className="rounded-xl border border-stone-200/80 dark:border-stone-800 bg-white/80 dark:bg-stone-950/60 p-3.5 flex gap-3 items-start"
+              className="surface-card rounded-xl p-3.5 flex gap-3 items-start"
             >
               <img
                 src={getTarotArtworkPath(p.sampleId)}
                 alt={p.title}
-                className="w-14 aspect-[2/3] rounded-lg object-cover border border-amber-700/40 shrink-0"
+                className="w-14 aspect-[2/3] rounded-lg object-cover border border-[var(--border-strong)] shrink-0"
               />
               <div className="min-w-0">
-                <div className="text-[13.5px] font-semibold text-stone-900 dark:text-stone-100">
+                <div className="text-[13.5px] font-semibold text-[var(--text-main)]">
                   {p.title}
                 </div>
-                <div className="text-[11px] text-amber-800 dark:text-amber-300 mt-0.5">
+                <div className="text-[11px] font-medium text-[var(--accent-starlight)] mt-0.5">
                   {p.tag}
                 </div>
-                <p className="text-[12px] leading-relaxed text-stone-600 dark:text-stone-400 mt-1.5">
+                <p className="text-[12px] leading-relaxed text-[var(--text-secondary)] mt-1.5">
                   {p.desc}
                 </p>
               </div>
@@ -139,32 +139,34 @@ export function AcademyView() {
         </div>
       </section>
 
-      {/* Questioning Principles & Reversed Reading */}
+      {/* Questioning Principles & Interactive Practice */}
       <section className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div className="rounded-2xl border border-stone-200/80 dark:border-stone-800 bg-white/80 dark:bg-stone-950/60 p-4 sm:p-5 space-y-3">
-          <h3 className="text-[15px] font-semibold text-stone-900 dark:text-stone-100 inline-flex items-center gap-2">
-            <HelpCircle className="w-4 h-4 text-amber-700 dark:text-amber-400" />
+        <div className="surface-card rounded-2xl p-4 sm:p-5 space-y-3">
+          <h3 className="text-[15px] font-serif-editorial font-semibold text-[var(--text-main)] inline-flex items-center gap-2">
+            <HelpCircle className="w-4 h-4 text-[var(--accent-gold)]" />
             二、如何問出真正準確的好問題
           </h3>
           {QUESTION_GUIDES.map((g, idx) => (
             <div
               key={idx}
-              className="rounded-xl bg-stone-50 dark:bg-stone-900/60 p-3 border border-stone-200/70 dark:border-stone-800 space-y-1.5"
+              className="rounded-xl bg-[var(--bg-reading-well)] p-3 border border-[var(--border-subtle)] space-y-1.5"
             >
-              <p className="text-[12px] text-stone-500 line-through">較模糊：{g.bad}</p>
-              <p className="text-[12.5px] font-medium text-stone-900 dark:text-stone-100">
+              <p className="text-[12px] text-[var(--text-muted)] line-through">
+                較模糊：{g.bad}
+              </p>
+              <p className="text-[12.5px] font-medium text-[var(--text-main)]">
                 建議改問：{g.good}
               </p>
-              <p className="text-[11.5px] text-stone-600 dark:text-stone-400">{g.why}</p>
+              <p className="text-[11.5px] text-[var(--text-secondary)]">{g.why}</p>
             </div>
           ))}
         </div>
 
         {/* Interactive Card Recognition Practice */}
-        <div className="rounded-2xl border border-stone-200/80 dark:border-stone-800 bg-white/80 dark:bg-stone-950/60 p-4 sm:p-5 space-y-3">
+        <div className="surface-card rounded-2xl p-4 sm:p-5 space-y-3">
           <div className="flex items-center justify-between gap-2">
-            <h3 className="text-[15px] font-semibold text-stone-900 dark:text-stone-100 inline-flex items-center gap-2">
-              <Compass className="w-4 h-4 text-amber-700 dark:text-amber-400" />
+            <h3 className="text-[15px] font-serif-editorial font-semibold text-[var(--text-main)] inline-flex items-center gap-2">
+              <Compass className="w-4 h-4 text-[var(--accent-starlight)]" />
               三、看圖認牌小練習
             </h3>
             <button
@@ -173,7 +175,7 @@ export function AcademyView() {
                 setSelectedChoice(null);
                 setQuizSeed((s) => s + 1);
               }}
-              className="inline-flex items-center gap-1 text-[12px] font-medium text-amber-800 dark:text-amber-300 hover:underline"
+              className="inline-flex items-center gap-1 text-[12px] font-medium text-[var(--accent-starlight)] hover:underline"
             >
               <RefreshCw className="w-3.5 h-3.5" />
               換下一題
@@ -184,10 +186,10 @@ export function AcademyView() {
             <img
               src={getTarotArtworkPath(quiz.target.id)}
               alt="認牌題目"
-              className="w-28 aspect-[2/3] rounded-xl object-cover border border-amber-700/40 shrink-0"
+              className="w-28 aspect-[2/3] rounded-xl object-cover border border-[var(--border-strong)] shrink-0"
             />
             <div className="flex-1 w-full space-y-2">
-              <p className="text-[12.5px] text-stone-600 dark:text-stone-400">
+              <p className="text-[12.5px] text-[var(--text-secondary)]">
                 這張牌對應哪一個原型與關鍵字？
               </p>
               <div className="grid grid-cols-1 gap-1.5">
@@ -195,14 +197,14 @@ export function AcademyView() {
                   const chosen = selectedChoice === opt.id;
                   const isRight = opt.id === quiz.target.id;
                   let cls =
-                    "border-stone-200 dark:border-stone-800 bg-stone-50/70 dark:bg-stone-900/50 text-stone-800 dark:text-stone-200";
+                    "border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[var(--text-main)] hover:border-[var(--border-strong)]";
                   if (selectedChoice) {
                     if (isRight) {
                       cls =
-                        "border-emerald-600 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200";
+                        "border-[var(--accent-jade)] bg-[var(--accent-jade-bg)] text-[var(--text-main)]";
                     } else if (chosen) {
                       cls =
-                        "border-rose-500 bg-rose-50 dark:bg-rose-950/40 text-rose-900 dark:text-rose-200";
+                        "border-[var(--accent-cinnabar)] bg-[var(--accent-cinnabar-bg)] text-[var(--text-main)]";
                     }
                   }
                   return (
@@ -213,7 +215,7 @@ export function AcademyView() {
                       className={`text-left px-3 py-2 rounded-lg border text-[12.5px] transition-colors ${cls}`}
                     >
                       <span className="font-semibold">{opt.name}</span>
-                      <span className="ml-2 text-[11.5px] opacity-75">
+                      <span className="ml-2 text-[11.5px] text-[var(--text-muted)]">
                         {opt.element} · {opt.uprightKeywords.slice(0, 2).join("、")}
                       </span>
                     </button>
@@ -222,10 +224,14 @@ export function AcademyView() {
               </div>
 
               {selectedChoice && (
-                <div className="rounded-lg bg-stone-100/80 dark:bg-stone-900 p-2.5 text-[12px] text-stone-700 dark:text-stone-300 flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                <div className="rounded-lg bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)] p-2.5 text-[12px] text-[var(--text-secondary)] flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-[var(--accent-jade)] shrink-0 mt-0.5" />
                   <span>
-                    正解：<strong>{quiz.target.name}（{quiz.target.nameEn}）</strong> — {quiz.target.uprightMeaning}
+                    正解：
+                    <strong className="text-[var(--text-main)]">
+                      {quiz.target.name}（{quiz.target.nameEn}）
+                    </strong>{" "}
+                    — {quiz.target.uprightMeaning}
                   </span>
                 </div>
               )}
@@ -235,15 +241,15 @@ export function AcademyView() {
       </section>
 
       {/* CTA to Divination */}
-      <div className="rounded-2xl border border-stone-200/80 dark:border-stone-800 bg-stone-50/80 dark:bg-stone-900/40 p-4 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2 text-[13px] text-stone-700 dark:text-stone-300">
-          <BookOpen className="w-4 h-4 text-amber-700 dark:text-amber-400" />
+      <div className="surface-elevated rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-2 text-[13px] text-[var(--text-secondary)]">
+          <BookOpen className="w-4 h-4 text-[var(--accent-starlight)]" />
           讀完基礎導覽了嗎？現在就帶著一個真實問題到牌桌試抽一次。
         </div>
         <button
           type="button"
           onClick={() => setActiveTab("divination")}
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-[12.5px] font-medium bg-stone-900 text-amber-100 dark:bg-amber-200/90 dark:text-stone-950"
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-[12.5px] font-medium bg-[#284664] text-[#f7f3eb] border border-[#c9a66b]/40 hover:bg-[#1f3750] transition-colors"
         >
           前往占卜牌桌
           <ArrowRight className="w-3.5 h-3.5" />
