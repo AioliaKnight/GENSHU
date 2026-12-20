@@ -166,3 +166,8 @@
 3. **活盤實驗室低干擾陪伴條（`LivingChartSpiritStrip.tsx`）**：掛載於 `/living-chart` 頁尾導覽內，依四大階段（`radar` / `pulse` / `checkup` / `explore`）提供對應陪伴語、持久化收合狀態（`genshu_living_spirit_collapsed_v1`）與返回 `/home#spirit-sanctuary` 連結。
 4. **對話介面減法紀律**：按鈕與小劇場卡片禁止露出內部題庫／對話數量（如 `45 則`、`36 齣`、`第 X/36 齣`）或心情剩餘配額分數，讓對話氣泡與陪伴感維持清爽直覺。
 5. **書房陪伴語氣定調（v12.119）**：與主站冷靜俐落的當代編輯分析語氣互補，靈獸系統透過台詞自然呈現**可愛、機智、略帶冷幽默的溫暖陪伴**，精準點破日常小劇場並給予零壓力的心理接住；前台介面與品牌頁嚴禁出現「無厘頭」「反差萌」「搞笑」等後台自貼標籤（見 `docs/BRAND_VOICE_AND_TONE.md` §1、§3）。
+
+## 7. v12.228 塔羅專屬動作擴充與獨立版 GENSHU | TAROT 整合
+- 新增 3 張 `256×256` 透明塔羅動作圖檔（`shuhe-tarot-reading.png`、`xuanhu-tarot-shuffle.png`、`yaoni-tarot-cheer.png`），全庫達 **57 張 PNG（100% 掛接零閒置）**。
+- 擴充 `MascotPoseKey`（新增 `trick` 與 `tarot`）並註冊 9 組新場景，將原先未使用的 7 張才藝與三視圖圖檔全數接通至互動場景與 `CompanionDockCard`。
+- 新增 `src/features/tarot/components/TarotMascotCompanion.tsx` 並掛載於 `TarotAppShell.tsx`，與主站同步靈獸選擇並支援五分頁情境伴讀與收合。

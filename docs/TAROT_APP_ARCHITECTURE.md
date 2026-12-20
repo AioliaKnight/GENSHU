@@ -183,3 +183,5 @@ export default config;
 - **v12.219 (SW v55)**: 雙系統（Apple App Store × Google Play）合規強化——原生 Capacitor 自動隱藏網頁 Google OAuth（防範 Apple 4.8）、設定抽屜內建 `/privacy`・`/terms`・`/support` 直達連結＋自我覺察免責聲明＋兩段確認「清除本機塔羅資料」（Apple 5.1.1(v)），並同步將 `GENSHU | TAROT` 納入全站法務頁與 `docs/APP_STORE_COMPLIANCE.md` 送審指南。
 - **v12.220 (SW v56)**: 正式接入 **Supabase Single GENSHU ID**（`src/lib/supabase/*`、`src/proxy.ts`、`/auth/callback`、`DELETE /api/account/delete`）與 PostgreSQL RLS 雲端資料表（`user_profiles`、`user_vault_snapshots`、`user_entitlements`）；`SettingsDrawer.tsx` 與 `useAuthSession.ts` 支援 Google / Sign in with Apple / Email Magic Link 登入並相容免登入純離線模式。
 - **v12.221 (SW v57)**: 無損整合 78 張是非傾向／時機節奏／盲點結構庫（`src/lib/data/tarotYesNoTimingDB.ts` → `AtlasView.tsx`，依 CIS v6.3 字級底線與三色語意釉色優化）、全面清除 146 處干擾項套話並擴充為 **112 題 11 模式原創題庫**（含 29 題三階合理給分＋12 題找碴避坑，最長即正解率 **19.6%**），並新增 `npm run tarot:audit`（`scripts/audit-tarot-quiz.mjs`）自動化心理測量與牌組稽核腳本。
+
+- **v12.228 (SW v64)**: 整合玄樞三靈獸伴讀組件 `TarotMascotCompanion.tsx` 至獨立版 `TarotAppShell.tsx`，新增 3 張塔羅專屬動作圖檔並完成全部 57 張 `public/mascot/*.png` 零閒置掛接。

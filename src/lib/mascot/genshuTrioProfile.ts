@@ -52,7 +52,9 @@ export type MascotPoseKey =
   | "celebrate"
   | "snack"
   | "blush"
-  | "inspire";
+  | "inspire"
+  | "trick"
+  | "tarot";
 
 export interface MascotCharacterSpec {
   id: MascotId;
@@ -112,6 +114,8 @@ export const GENSHU_MASCOT_TRIO: Record<MascotId, MascotCharacterSpec> = {
       snack: "/mascot/xuanhu-pastry-happy.png",
       blush: "/mascot/xuanhu-blush-combo.png",
       inspire: "/mascot/xuanhu-moon-brush.png",
+      trick: "/mascot/xuanhu-fan-twirl.png",
+      tarot: "/mascot/xuanhu-tarot-shuffle.png",
     },
     traits: [
       "嚴格單尾設計：僅一條蓬鬆大尾，尾尖淡硃砂（#DC6046）",
@@ -156,6 +160,8 @@ export const GENSHU_MASCOT_TRIO: Record<MascotId, MascotCharacterSpec> = {
       snack: "/mascot/shuhe-candy-happy.png",
       blush: "/mascot/shuhe-sparkle-gift.png",
       inspire: "/mascot/shuhe-lantern-flight.png",
+      trick: "/mascot/shuhe-bell-dance.png",
+      tarot: "/mascot/shuhe-tarot-reading.png",
     },
     traits: [
       "圓潤蓬鬆幼鶴體態，頭頂天然淡硃砂丹頂紅冠",
@@ -200,6 +206,8 @@ export const GENSHU_MASCOT_TRIO: Record<MascotId, MascotCharacterSpec> = {
       snack: "/mascot/yaoni-mochi-happy.png",
       blush: "/mascot/yaoni-happy-zoomies.png",
       inspire: "/mascot/yaoni-drum-cheer.png",
+      trick: "/mascot/yaoni-lucky-roll.png",
+      tarot: "/mascot/yaoni-tarot-cheer.png",
     },
     traits: [
       "融合幼犬親和與宋代青瓷香爐瑞獸（狻猊），青瓷捲雲紋圍領與垂耳尖",
@@ -337,7 +345,16 @@ export type MascotSceneId =
   | "zen-rest"
   | "study-brush-inspire"
   | "night-lantern-escort"
-  | "drum-cheer-boost";
+  | "drum-cheer-boost"
+  | "tarot-shuhe-reading"
+  | "tarot-yaoni-cheer"
+  | "tarot-yaoni-peek"
+  | "trio-trick-xuanhu"
+  | "trio-trick-shuhe"
+  | "trio-trick-yaoni"
+  | "trio-turnaround-xuanhu-side"
+  | "trio-turnaround-xuanhu-back"
+  | "trio-turnaround-shuhe-side";
 
 export interface MascotSceneSpec {
   id: MascotSceneId;
@@ -734,7 +751,7 @@ export const MASCOT_SCENES: Record<MascotSceneId, MascotSceneSpec> = {
   "tarot-shuffle": {
     id: "tarot-shuffle",
     mascot: "xuanhu",
-    imageSrc: "/mascot/xuanhu-lantern-guide.png",
+    imageSrc: "/mascot/xuanhu-tarot-shuffle.png",
     title: "洗牌定念",
     category: "占卜儀式",
     motion: "lantern-sway",
@@ -999,6 +1016,122 @@ export const MASCOT_SCENES: Record<MascotSceneId, MascotSceneSpec> = {
       "哼唧～累的時候聽小猊敲兩下開心節拍，深吸一口氣，我們再笑著出發吧！",
       "呼嚕嚕……誰說打氣一定要很嚴肅？小猊用滿分笑容配雙槌連擊幫你開路！",
       "嗚哇！好運鼓聲已經傳遍整座玄樞書房啦，快收下小猊滿滿的熱血應援，汪嗚！",
+    ],
+  },
+
+  // === 塔羅獨立版專屬陪伴 & 才藝／三視圖巡禮 (9) ===
+  "tarot-shuhe-reading": {
+    id: "tarot-shuhe-reading",
+    mascot: "shuhe",
+    imageSrc: "/mascot/shuhe-tarot-reading.png",
+    title: "樞小鶴塔羅伴讀",
+    category: "占卜儀式",
+    motion: "compass-tilt",
+    accent: "celadon",
+    whispers: [
+      "啾啾！這張牌的細節本鶴幫你記下來了，我們先看畫面再對照牌義吧。",
+      "嘎咕～每日一牌不在於斷吉凶，而是提醒今天把心力放在哪裡最省力。",
+    ],
+  },
+  "tarot-yaoni-cheer": {
+    id: "tarot-yaoni-cheer",
+    mascot: "yaoni",
+    imageSrc: "/mascot/yaoni-tarot-cheer.png",
+    title: "窯小猊塔羅歡呼",
+    category: "占卜儀式",
+    motion: "joy-bounce",
+    accent: "gold",
+    whispers: [
+      "汪嗚！這題答得太俐落了，本猊抱著星辰牌給你拍拍爪！",
+      "嗷嗚～不管抽到哪一張，小猊都在旁邊陪你一起把方向看清楚！",
+    ],
+  },
+  "tarot-yaoni-peek": {
+    id: "tarot-yaoni-peek",
+    mascot: "yaoni",
+    imageSrc: "/mascot/yaoni-floor-peek.png",
+    title: "窯小猊案頭偷瞄",
+    category: "書房陪伴",
+    motion: "peek-sway",
+    accent: "celadon",
+    whispers: [
+      "哼唧……本猊只露兩隻耳朵偷看一眼，今天想問什麼小煩惱呀？",
+      "汪嗚～牌桌暖好了，先深呼吸一下再抽今天的第一張牌吧！",
+    ],
+  },
+  "trio-trick-xuanhu": {
+    id: "trio-trick-xuanhu",
+    mascot: "xuanhu",
+    imageSrc: "/mascot/xuanhu-fan-twirl.png",
+    title: "玄小狐轉扇獻藝",
+    category: "靈獸才藝",
+    motion: "celestial-twirl",
+    accent: "gold",
+    whispers: [
+      "咻咻～看本狐一轉青瓷摺扇，把雜念跟烏雲通通搧去九霄雲外！",
+      "嚶嗚！答對連擊這麼漂亮，值得本狐賞你一段專屬轉扇舞！",
+    ],
+  },
+  "trio-trick-shuhe": {
+    id: "trio-trick-shuhe",
+    mascot: "shuhe",
+    imageSrc: "/mascot/shuhe-bell-dance.png",
+    title: "樞小鶴搖鈴報喜",
+    category: "靈獸才藝",
+    motion: "bell-chime",
+    accent: "cinnabar",
+    whispers: [
+      "啾啾～銅鈴一響，今日好消息跟清晰靈感都準時報到囉！",
+      "嘎咕！恭喜解鎖新進度，本鶴替你敲響書房報喜鈴！",
+    ],
+  },
+  "trio-trick-yaoni": {
+    id: "trio-trick-yaoni",
+    mascot: "yaoni",
+    imageSrc: "/mascot/yaoni-lucky-roll.png",
+    title: "窯小猊招財打滾",
+    category: "靈獸才藝",
+    motion: "belly-bounce-roll",
+    accent: "gold",
+    whispers: [
+      "嗷嗚！看本猊現場表演一個宋窯圓滾滾招財翻身，把好運滾到你桌前！",
+      "汪嗚～壓力太大就看小猊打滾三圈，煩惱馬上少一半！",
+    ],
+  },
+  "trio-turnaround-xuanhu-side": {
+    id: "trio-turnaround-xuanhu-side",
+    mascot: "xuanhu",
+    imageSrc: "/mascot/xuanhu-side.png",
+    title: "玄小狐側影巡案",
+    category: "靈獸三視圖",
+    motion: "float-breathe",
+    accent: "celadon",
+    whispers: [
+      "嚶嗚，偶爾換個側面角度看局勢，原本卡住的結就鬆開了。",
+    ],
+  },
+  "trio-turnaround-xuanhu-back": {
+    id: "trio-turnaround-xuanhu-back",
+    mascot: "xuanhu",
+    imageSrc: "/mascot/xuanhu-back.png",
+    title: "玄小狐蓬尾背影",
+    category: "靈獸三視圖",
+    motion: "peek-sway",
+    accent: "cinnabar",
+    whispers: [
+      "呼嚕嚕……再強調一次，本狐是宋窯高訂嚴格單尾，這條尾巴可是精心梳過的！",
+    ],
+  },
+  "trio-turnaround-shuhe-side": {
+    id: "trio-turnaround-shuhe-side",
+    mascot: "shuhe",
+    imageSrc: "/mascot/shuhe-side.png",
+    title: "樞小鶴側身理羽",
+    category: "靈獸三視圖",
+    motion: "wing-flutter",
+    accent: "celadon",
+    whispers: [
+      "噗嚕噗嚕～整理好青瓷羽翼，隨時準備陪你翻開下一章牌典！",
     ],
   },
 };

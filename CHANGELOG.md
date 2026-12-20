@@ -1,5 +1,11 @@
 # Changelog
 
+## [v12.228] - 2026-12-21
+### Added & Improved
+- **新增 3 張塔羅專屬三靈獸透明貼圖（`public/mascot/` 擴充至 57 張，100% 啟用零閒置）**：新設計並規格化（`256×256` RGBA 透明 PNG）`shuhe-tarot-reading.png`（樞小鶴塔羅伴讀）、`xuanhu-tarot-shuffle.png`（玄小狐浮空洗牌）、`yaoni-tarot-cheer.png`（窯小猊星辰牌歡呼）。
+- **全數掛接原先未使用的 7 張靈獸動作與三視圖圖檔**：於 `src/lib/mascot/genshuTrioProfile.ts` 擴充 `poseSprites.trick`／`poseSprites.tarot` 與 9 組新場景（涵蓋 `shuhe-bell-dance.png`、`xuanhu-fan-twirl.png`、`yaoni-lucky-roll.png`、`yaoni-floor-peek.png` 與三視圖），並將 `tarot-shuffle` 升級為 `xuanhu-tarot-shuffle.png`、`CompanionDockCard.tsx` 小劇場與御守互動接入 `trick` 才藝動作。
+- **獨立版 `GENSHU | TAROT` 整合三靈獸伴讀組件（`TarotMascotCompanion.tsx`）**：掛載於 `TarotAppShell.tsx` 獨立模式，支援與主站即時同步選定靈獸（`genshu_active_mascot_v1` 與 `genshu:mascot-sync`）、依今日／占卜／牌典／學院／日誌五分頁自動切換專屬塔羅姿勢與語錄、點擊換姿勢互動與一鍵收合（沉浸模式自動隱藏），並更新 Service Worker 至 `v64`。
+
 ## [v12.227] - 2026-12-21
 ### Fixed
 - **修復生產環境 CSP `connect-src` 封鎖前端連線至 Supabase 導致登入回落舊端點問題（關鍵修復）**：

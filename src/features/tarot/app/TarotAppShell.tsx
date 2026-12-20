@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { TarotProvider, useTarotApp } from "./TarotProvider";
 import { AppSwitcherMenu } from "./AppSwitcherMenu";
+import { TarotMascotCompanion } from "../components/TarotMascotCompanion";
 import { TAROT_APP_CONFIG } from "./standaloneConfig";
 import { TarotLogo } from "../brand/TarotLogo";
 import { TarotSplashLoader } from "../brand/TarotSplashLoader";
@@ -405,6 +406,9 @@ function TarotAppShellInner() {
         {activeTab === "atlas" && <AtlasView />}
         {activeTab === "academy" && <AcademyView />}
         {activeTab === "journal" && <JournalView />}
+        {mode === "standalone" && !focusMode && (
+          <TarotMascotCompanion activeTab={activeTab} />
+        )}
       </main>
 
       {/* Immersive Floating Soundscape Companion Bar (Visible across all tabs when playing) */}

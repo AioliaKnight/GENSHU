@@ -585,6 +585,8 @@ export function CompanionDockCard({
     "joke",
     "zen",
     "snack",
+    "trick",
+    "tarot",
     "blush",
     "sleep",
     "idle",
@@ -603,6 +605,18 @@ export function CompanionDockCard({
     zen: "靜心品茗",
     snack: "點心滿足",
     blush: "害羞心動",
+    trick:
+      activeMascot === "xuanhu"
+        ? "轉扇獻藝"
+        : activeMascot === "shuhe"
+        ? "搖鈴報喜"
+        : "招財打滾",
+    tarot:
+      activeMascot === "xuanhu"
+        ? "浮空洗牌"
+        : activeMascot === "shuhe"
+        ? "塔羅伴讀"
+        : "星辰歡呼",
     sleep: "書房小憩",
     idle: "案頭守候",
   };
@@ -656,8 +670,9 @@ export function CompanionDockCard({
     setActiveSkit(nextSkit);
     setDrawnSlip(null);
     setActiveTalisman(null);
-    const useInspirePose = nextSkit.id % 2 === 1;
-    setPoseKey(useInspirePose ? "inspire" : "happy");
+    const useInspirePose = nextSkit.id % 3 === 1;
+    const useTrickPose = nextSkit.id % 3 === 0;
+    setPoseKey(useTrickPose ? "trick" : useInspirePose ? "inspire" : "happy");
     setSpeechTag(`三靈小劇場 · ${nextSkit.category} · ${nextSkit.title}`);
     setSpeechLine(nextSkit.lines[0]?.text ?? "");
     triggerBounce(useInspirePose ? "inspire" : "skit");
@@ -678,7 +693,7 @@ export function CompanionDockCard({
     setActiveTalisman(talisman);
     setActiveSkit(null);
     setDrawnSlip(null);
-    setPoseKey("celebrate");
+    setPoseKey(idx % 2 === 0 ? "trick" : "celebrate");
     setSpeechTag(`Lv.4 御守錦囊 · ${talisman.title}`);
     setSpeechLine(talisman.guidance);
     const burst = createActionSparkBurst("slip");
