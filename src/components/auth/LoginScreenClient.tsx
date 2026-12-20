@@ -109,6 +109,7 @@ export function LoginScreenClient() {
   const [hasExplicitReturnTo, setHasExplicitReturnTo] = useState(false);
   const [noticeText, setNoticeText] = useState<string | null>(null);
   const [noticeTone, setNoticeTone] = useState<"jade" | "cinnabar">("jade");
+  const [pendingAuthError, setPendingAuthError] = useState<string | null>(null);
   const [cloudMeta, setCloudMeta] = useState<CloudBackupFileMeta | null>(null);
   const [busy, setBusy] = useState<
     null | "oauth" | "magic" | "backup" | "restore" | "logout" | "delete_account"
@@ -178,6 +179,18 @@ export function LoginScreenClient() {
           setHasExplicitReturnTo(true);
         }
       }
+      // If Supabase ever redirects a PKCE code straight to /login, forward to /auth/callback cleanly.
+      const strayCode = sp.get("code");
+      if (strayCode) {
+        const cbUrl = new URL("/auth/callback", window.location.origin);
+        cbUrl.searchParams.set("code", strayCode);
+        if (nextRaw && nextRaw.startsWith("/") && !nextRaw.startsWith("//")) {
+          cbUrl.searchParams.set("next", nextRaw);
+        }
+        window.location.replace(cbUrl.toString());
+        return;
+      }
+
       const authStatus = sp.get("auth");
       const authError = sp.get("authError");
       if (authStatus || authError) {
@@ -191,8 +204,15 @@ export function LoginScreenClient() {
           setNoticeTone("jade");
           setNoticeText("目前為免登入本機模式");
         } else {
-          setNoticeTone("cinnabar");
-          setNoticeText("登入驗證未完成，請再試一次");
+          // Defer error display until session hydration completes so a valid session
+          // (e.g. after iOS Safari / PWA parallel callback prefetch) never flashes a false error.
+          const errMsg =
+            authError === "code_expired"
+              ? "登入連結已逾期或已使用，請重新點擊登入"
+              : authError === "pkce_missing"
+                ? "請在原本開啟登入的瀏覽器完成驗證，或重新點擊登入"
+                : "登入驗證未完成，請再試一次";
+          setPendingAuthError(errMsg);
         }
 
         sp.delete("auth");
@@ -214,6 +234,23 @@ export function LoginScreenClient() {
       setReturnTo(isAppContext ? "/home" : "/overview");
     }
   }, [isAppContext, hasExplicitReturnTo]);
+
+  useEffect(() => {
+    if (!sessionLoaded) return;
+    if (user) {
+      // User is already authenticated — clear any stale/false auth error banner.
+      setPendingAuthError(null);
+      if (noticeTone === "cinnabar") {
+        setNoticeText(null);
+      }
+      return;
+    }
+    if (pendingAuthError) {
+      setNoticeTone("cinnabar");
+      setNoticeText(pendingAuthError);
+      setPendingAuthError(null);
+    }
+  }, [sessionLoaded, user, pendingAuthError, noticeTone]);
 
   const handleToggleTheme = () => {
     const next = !isYin;

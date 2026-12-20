@@ -4,9 +4,15 @@ import { getSupabasePublicConfig } from "@/lib/supabase/config";
 
 /**
  * Next.js 16 Proxy — Keeps Supabase Auth SSR cookies fresh across navigations.
- * Runs as a zero-overhead pass-through when Supabase env vars are not set.
+ * Runs as a zero-overhead pass-through when Supabase env vars are not set,
+ * and strictly bypasses `/auth/callback` so PKCE `code_verifier` cookies are
+ * never raced or mutated before `exchangeCodeForSession` executes.
  */
 export async function proxy(request: NextRequest) {
+  if (request.nextUrl.pathname.startsWith("/auth/callback")) {
+    return NextResponse.next({ request });
+  }
+
   const cfg = getSupabasePublicConfig();
   if (!cfg) {
     return NextResponse.next({ request });
@@ -31,11 +37,16 @@ export async function proxy(request: NextRequest) {
     },
   });
 
-  // Trigger lightweight token refresh when a session cookie exists.
-  const hasSbCookie = request.cookies
+  // Only refresh when an actual auth token cookie exists (ignore lone PKCE code-verifier cookies).
+  const hasSbAuthToken = request.cookies
     .getAll()
-    .some((c) => c.name.startsWith("sb-"));
-  if (hasSbCookie) {
+    .some(
+      (c) =>
+        c.name.startsWith("sb-") &&
+        c.name.includes("-auth-token") &&
+        !c.name.endsWith("-code-verifier")
+    );
+  if (hasSbAuthToken) {
     await supabase.auth.getUser().catch(() => {});
   }
 
@@ -44,6 +55,6 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    "/((?!_next/static|_next/image|favicon\\.svg|icon-.*|apple-touch-icon.*|tarot/|fonts/|sw\\.js|offline\\.html|.*\\.(?:svg|png|jpg|jpeg|gif|webp|mp3|woff2)$).*)",
+    "/((?!_next/static|_next/image|auth/callback|favicon\\.svg|icon-.*|apple-touch-icon.*|tarot/|fonts/|sw\\.js|offline\\.html|.*\\.(?:svg|png|jpg|jpeg|gif|webp|mp3|woff2)$).*)",
   ],
 };

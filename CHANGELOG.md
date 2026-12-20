@@ -1,5 +1,12 @@
 # Changelog
 
+## [v12.229] - 2026-12-21
+### Fixed
+- **根治登入畫面偶發顯示「登入驗證未完成，請再試一次」的四項競態與邊界問題**：
+  - **`src/proxy.ts`**：明確略過 `/auth/callback` 路徑並排除單獨存在的 PKCE `-code-verifier` cookie，防止 Next.js Proxy 在 `exchangeCodeForSession` 之前搶先觸發 `supabase.auth.getUser()` 導致 PKCE 驗證碼競態失敗。
+  - **`src/app/auth/callback/route.ts`**：補齊 Email Magic Link／OTP（`token_hash` + `type`）驗證支援、正確識別 OAuth 取消授權（`error=access_denied` 改導向 `?auth=cancelled`）、錯誤回跳時保留 `returnTo`，並細分 `code_expired`／`pkce_missing` 原因碼。
+  - **`src/components/auth/LoginScreenClient.tsx`**：延後至 `session.loaded` 確認未登入時才顯示錯誤提示，若使用者已持有有效會話（例如 iOS Safari／PWA 平行預載重複觸發回調）則自動抑制誤報紅框；若 `/login` 直接收到 `?code=` 亦自動轉送至 `/auth/callback` 完成交換（`SW v65`）。
+
 ## [v12.228] - 2026-12-21
 ### Added & Improved
 - **新增 3 張塔羅專屬三靈獸透明貼圖（`public/mascot/` 擴充至 57 張，100% 啟用零閒置）**：新設計並規格化（`256×256` RGBA 透明 PNG）`shuhe-tarot-reading.png`（樞小鶴塔羅伴讀）、`xuanhu-tarot-shuffle.png`（玄小狐浮空洗牌）、`yaoni-tarot-cheer.png`（窯小猊星辰牌歡呼）。
