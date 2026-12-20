@@ -1,5 +1,13 @@
 # Changelog
 
+## [v12.148] — 2026-12-20
+### 全站 VI 場景深度延伸（PWA 黑金自動啟動頁、雙款式每日黃曆簽卡、典籍百科頁首、錯誤頁與宋版 A4 列印樣式）
+- **行動端 PWA 啟動頁 (`src/components/common/MobileSplashLoader.tsx`)**：升級為 CIS v7.0 案 02 置中雙層典藏標（`Cinzel` `GENSHU` → 鎏金菱形分隔線 → `Noto Serif TC` `玄樞` ＋ 硃砂「開卷」印），並自動偵測陰版深色模式切換「松煙黑金特仕啟動頁」。
+- **每日黃曆深度卡雙款式簽卡 (`src/components/panels/timing/DailyAlmanacDeepCard.tsx`)**：新增「宣紙日曆簽卡」與「黑金日曆簽卡」1080×1350 PNG 一鍵匯出，整合原版向量太極標誌、二十八宿值日星官、五神吉方指南、彭祖百忌與右下角「玄樞之印」硃砂方章。
+- **典籍百科完整 VI 整合 (`src/components/wiki/WikiEncyclopediaClient.tsx`)**：補齊官方 `SiteMasthead`、`BrandLockup`、`TaijiThemeToggle` 陰陽切換器與 `SongColophonRule` 卷末牌記。
+- **首頁收束橫幅、404 與系統復原頁 (`LandingPageClient.tsx`, `not-found.tsx`, `error.tsx`)**：統一改採 CIS v7.0 案 02 置中雙層典藏標與 `GENSHU | 玄樞` 品牌語彙。
+- **宋版 A4 紙本命書列印／PDF 規範 (`src/app/globals.css`)**：強化 `@media print` 規則（A4 留白版心、汝窯青細線框、精確色票列印與防斷頁控制），同步保留黑金特仕卡面印刷顯色。
+
 ## [v12.147] — 2026-12-20
 ### CIS v7.0 品牌識別雙色系統（日常汝窯素宣 × 特仕松煙黑金）與 UI/UX 設計語言升級
 - **品牌色票與設計語言 (`src/lib/palette.ts`, `src/app/globals.css`)**：升級至 `GENSHU_CIS_VERSION = "v7.0"`，新增 `obsidianGold` 特仕黑金典藏色票（玄墨 `#161513` × 香檳鎏金 `#C8B08A` × 唯一硃砂樞點 `#DC6046` × 汝窯青暗扣 `#3C6E67`），並建立 `.surface-obsidian-gold`、`.cis-divider-celadon`、`.cis-divider-obsidian`、`.cis-divider-gold` 與 `.btn-obsidian-gold` 全站設計語彙。

@@ -402,7 +402,7 @@ export function LandingPageClient() {
                     style={{ backgroundColor: "var(--accent-brand)" }}
                     aria-hidden="true"
                   />
-                  <span>GENSHU · 玄樞｜天文實算 × 十脈並觀 × 活盤動態校準</span>
+                  <span>GENSHU | 玄樞 · 天文實算 × 十脈並觀 × 活盤動態校準</span>
                 </div>
 
                 <div className="space-y-5">
@@ -970,8 +970,8 @@ export function LandingPageClient() {
               <div className="song-hero-glaze" aria-hidden="true" />
               <CelestialArchivalBackdrop motif="celestial" className="opacity-30" />
               <div className="relative z-10 space-y-5">
-              <div className="text-xs font-mono tracking-[0.22em] uppercase tone-gold font-bold">
-                GENSHU · 玄樞 · www.genshu.app
+              <div className="flex justify-center">
+                <BrandLockup size="sm" variant="seal" layout="stacked" subtitle="WWW.GENSHU.APP" />
               </div>
               <h2 className="font-serif-editorial text-2xl sm:text-[32px] font-bold tracking-[0.03em] leading-snug text-[var(--text-main)]">
                 準備好翻開你的個人使用說明書了嗎？

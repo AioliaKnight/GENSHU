@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BrandEmblem, CelestialArchivalBackdrop, SongColophonRule } from "@/components/common/BrandEmblem";
+import { BrandLockup, CelestialArchivalBackdrop, SongColophonRule } from "@/components/common/BrandEmblem";
 import { HeartHandshake, Home, Layers } from "lucide-react";
 
 export default function NotFound() {
@@ -10,7 +10,7 @@ export default function NotFound() {
         <CelestialArchivalBackdrop align="center" />
         <div className="relative z-10 space-y-5">
           <div className="flex justify-center">
-            <BrandEmblem size={54} variant="seal" />
+            <BrandLockup size="md" variant="seal" layout="stacked" />
           </div>
           <div className="space-y-1.5">
             <div className="editorial-eyebrow">
@@ -49,7 +49,7 @@ export default function NotFound() {
           </div>
 
           <div className="pt-2">
-            <SongColophonRule caption="GENSHU · 玄樞｜東西十脈自我覺察書房" />
+            <SongColophonRule caption="GENSHU | 玄樞 · 東西十脈自我覺察書房" />
           </div>
         </div>
       </div>

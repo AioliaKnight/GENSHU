@@ -14,6 +14,7 @@ const SPLASH_SESSION_KEY = "genshu_mobile_splash_v2";
 export function MobileSplashLoader() {
   const pathname = usePathname();
   const [splashState, setSplashState] = useState<"idle" | "visible" | "exiting">("idle");
+  const [isObsidianSplash, setIsObsidianSplash] = useState(false);
   const [routeLoading, setRouteLoading] = useState(false);
   const prevPathRef = useRef(pathname);
   const routeTimerRef = useRef<number | null>(null);
@@ -35,6 +36,9 @@ export function MobileSplashLoader() {
       return;
     }
 
+    setIsObsidianSplash(
+      typeof document !== "undefined" && document.documentElement.classList.contains("theme-ink")
+    );
     setSplashState("visible");
     const exitTimer = window.setTimeout(() => setSplashState("exiting"), 460);
     const doneTimer = window.setTimeout(() => setSplashState("idle"), 760);
@@ -151,8 +155,14 @@ export function MobileSplashLoader() {
                 />
               </svg>
 
-              {/* Authentic F6 Pure-Flat Ru-Ware Celadon Enso-Taiji Medallion */}
-              <div className="relative z-10 w-16 h-16 rounded-2xl bg-[#3a6d66] text-[#f8f5ee] flex items-center justify-center genshu-enso-reveal">
+              {/* Authentic Original Enso-Taiji Medallion — Song Ru-Celadon (Yang) or Obsidian Gold (Yin) */}
+              <div
+                className={`relative z-10 w-16 h-16 rounded-2xl flex items-center justify-center genshu-enso-reveal ${
+                  isObsidianSplash
+                    ? "bg-[#161513] text-[#c8b08a] border border-[#c8b08a]/35"
+                    : "bg-[#3a6d66] text-[#f8f5ee]"
+                }`}
+              >
                 <svg
                   viewBox="0 0 40 40"
                   width={52}
@@ -171,31 +181,45 @@ export function MobileSplashLoader() {
                     className="genshu-seal-stamp"
                     style={{ transformOrigin: "21.55px 15.24px", animationDelay: "180ms" }}
                   />
-                  <circle cx="18.45" cy="24.76" r="1.70" fill="#3a6d66" />
+                  <circle
+                    cx="18.45"
+                    cy="24.76"
+                    r="1.70"
+                    fill={isObsidianSplash ? "#161513" : "#3a6d66"}
+                  />
                 </svg>
               </div>
             </div>
 
-            {/* Song-Edition Wordmark + Cinnabar Opening Seal */}
-            <div className="text-center space-y-2 genshu-splash-text">
+            {/* CIS v7.0 Proposal 02 Stacked Monograph Lockup + Cinnabar Opening Seal */}
+            <div className="text-center space-y-2.5 genshu-splash-text">
+              <div
+                className={`font-display-latin text-[22px] font-semibold tracking-[0.28em] leading-none ${
+                  isObsidianSplash ? "text-[#c8b08a]" : "text-[var(--text-main)]"
+                }`}
+              >
+                GENSHU
+              </div>
+              <div className="cis-divider-gold genshu-meridian-sweep" aria-hidden="true">
+                <span
+                  className={`w-1.5 h-1.5 rotate-45 shrink-0 ${
+                    isObsidianSplash ? "bg-[#c8b08a]" : "bg-[var(--accent-gold)]/75"
+                  }`}
+                />
+              </div>
               <div className="flex items-center justify-center gap-2">
-                <span className="font-display-latin text-xl font-bold tracking-[0.24em] text-[var(--text-main)]">
-                  GENSHU
-                </span>
-                <span className="tone-gold font-bold">·</span>
-                <span className="font-serif-editorial text-lg font-bold tracking-[0.16em] text-[var(--text-main)]">
+                <span className="font-serif-editorial text-lg font-semibold tracking-[0.24em] text-[var(--text-main)]">
                   玄樞
                 </span>
                 <span
-                  className="seal-stamp seal-stamp-hanko text-[11.5px] genshu-seal-stamp"
+                  className="seal-stamp seal-stamp-hanko text-[11px] genshu-seal-stamp"
                   style={{ animationDelay: "260ms" }}
                 >
                   開卷
                 </span>
               </div>
-              <div className="w-16 h-[1px] mx-auto bg-[var(--accent-gold)]/45 genshu-meridian-sweep" />
               <p className="text-[11px] font-serif-editorial tracking-[0.18em] text-[var(--text-muted)]">
-                東西十脈映照 · 天賦出廠手冊
+                天文實算 × 東西十脈自我覺察書房
               </p>
             </div>
           </div>

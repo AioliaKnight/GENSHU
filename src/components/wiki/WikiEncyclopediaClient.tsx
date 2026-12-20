@@ -1,9 +1,13 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import type { getPublicKnowledgeCatalog } from "@/lib/data/knowledgeGraphIndex";
 import { ArrowLeft, BookOpen, Compass, Layers, Search, Sparkles } from "lucide-react";
+import { BrandLockup, SongColophonRule } from "@/components/common/BrandEmblem";
+import { TaijiThemeToggle } from "@/components/common/TaijiThemeToggle";
+import { SiteMasthead } from "@/components/layout/SiteMasthead";
+import { STORAGE_KEYS } from "@/lib/storage";
 
 type CatalogData = ReturnType<typeof getPublicKnowledgeCatalog>;
 type WikiTab = "patterns" | "stars" | "palaces" | "domains" | "mansions";
@@ -12,6 +16,27 @@ export function WikiEncyclopediaClient({ catalog }: { catalog: CatalogData }) {
   const [tab, setTab] = useState<WikiTab>("patterns");
   const [query, setQuery] = useState("");
   const [patternCat, setPatternCat] = useState<string>("全部");
+  const [isYin, setIsYin] = useState(false);
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEYS.THEME);
+      setIsYin(saved === "ink" || document.documentElement.classList.contains("theme-ink"));
+    } catch {
+      setIsYin(false);
+    }
+  }, []);
+
+  const handleToggleTheme = () => {
+    const next = !isYin;
+    setIsYin(next);
+    try {
+      localStorage.setItem(STORAGE_KEYS.THEME, next ? "ink" : "paper");
+      document.documentElement.classList.toggle("theme-ink", next);
+    } catch {
+      // ignore storage errors
+    }
+  };
 
   const q = query.trim().toLowerCase();
 
@@ -83,8 +108,34 @@ export function WikiEncyclopediaClient({ catalog }: { catalog: CatalogData }) {
   ];
 
   return (
-    <main className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-main)] px-4 py-8 sm:px-6 lg:px-10">
-      <div className="max-w-6xl mx-auto space-y-6">
+    <div className="min-h-screen flex flex-col bg-[var(--bg-page)] text-[var(--text-main)]">
+      <SiteMasthead
+        maxWidthClass="max-w-6xl"
+        zIndexClass="z-40"
+        left={
+          <>
+            <Link href="/" className="flex items-center shrink-0 group">
+              <BrandLockup size="md" variant="seal" interactive />
+            </Link>
+            <span className="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-lg text-[11px] font-bold pill-gold whitespace-nowrap">
+              典籍百科
+            </span>
+          </>
+        }
+        right={
+          <div className="flex items-center gap-2">
+            <Link
+              href="/home"
+              className="text-xs px-3 py-1.5 rounded-xl surface-card border border-[var(--border-subtle)] hover:border-[var(--border-strong)] font-semibold text-[var(--text-secondary)] hover:text-[var(--text-main)] transition-colors"
+            >
+              進入排盤
+            </Link>
+            <TaijiThemeToggle isYin={isYin} onToggle={handleToggleTheme} compact />
+          </div>
+        }
+      />
+      <main className="flex-1 px-4 py-6 sm:px-6 lg:px-10">
+        <div className="max-w-6xl mx-auto space-y-6">
         {/* Top Header */}
         <header className="antique-frame rounded-2xl p-5 sm:p-7 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -113,7 +164,7 @@ export function WikiEncyclopediaClient({ catalog }: { catalog: CatalogData }) {
 
           <div className="space-y-1.5">
             <h1 className="font-serif-editorial text-2xl sm:text-3xl font-bold tracking-[0.04em]">
-              GENSHU · 玄樞公開典籍知識圖譜百科
+              GENSHU | 玄樞公開典籍知識圖譜百科
             </h1>
             <p className="text-sm text-[var(--text-secondary)] leading-relaxed max-w-3xl">
               收錄《紫微斗數全書》《太微賦》《骨髓賦》《中州派講義》與《協紀辨方書》結構化條目：涵蓋 83 條紫微古典格局（含破格與救應）、14 主星原典、十二宮心法、六大人生軸線專論與二十八宿擇吉索引。
@@ -366,7 +417,22 @@ export function WikiEncyclopediaClient({ catalog }: { catalog: CatalogData }) {
             ))}
           </section>
         )}
-      </div>
-    </main>
+          <footer className="pt-6 pb-8 space-y-4">
+            <SongColophonRule caption="GENSHU | 玄樞 · 典籍知識圖譜百科 · GENSHU.APP" />
+            <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-[var(--text-muted)]">
+              <BrandLockup size="sm" variant="seal" />
+              <div className="flex items-center gap-4">
+                <Link href="/brand" className="hover:text-[var(--text-main)]">
+                  品牌識別
+                </Link>
+                <Link href="/home" className="hover:text-[var(--text-main)]">
+                  APP 首頁
+                </Link>
+              </div>
+            </div>
+          </footer>
+        </div>
+      </main>
+    </div>
   );
 }

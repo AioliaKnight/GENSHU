@@ -2157,20 +2157,40 @@ a.tag-slip:hover {
   }
 }
 
-/* Clean Classical Dossier Print / Save-as-PDF Styles */
+/* Song-Edition A4 Monograph Print / Save-as-PDF CIS v7.0 Styles */
 @media print {
+  @page {
+    size: A4 portrait;
+    margin: 16mm 14mm;
+  }
   .no-print {
     display: none !important;
   }
+  html,
   body {
-    background: #fcf8ef !important;
-    color: #241b13 !important;
+    background: #f7f2e8 !important;
+    color: #211e1b !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
   .surface-card,
   .surface-elevated,
   .antique-frame {
+    background: #f7f2e8 !important;
+    border-color: rgba(60, 110, 103, 0.32) !important;
     box-shadow: none !important;
     break-inside: avoid;
+  }
+  .surface-obsidian-gold {
+    background: #161513 !important;
+    color: #f0ebe2 !important;
+    border-color: rgba(200, 176, 138, 0.45) !important;
+    break-inside: avoid;
+  }
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
   }
 }
 

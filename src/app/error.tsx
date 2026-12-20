@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect } from "react";
-import { BrandEmblem, CelestialArchivalBackdrop, SongColophonRule } from "@/components/common/BrandEmblem";
+import { BrandLockup, CelestialArchivalBackdrop, SongColophonRule } from "@/components/common/BrandEmblem";
 import { RefreshCw, RotateCcw } from "lucide-react";
 
 export default function GlobalError({
@@ -29,7 +29,7 @@ export default function GlobalError({
         <CelestialArchivalBackdrop align="center" />
         <div className="relative z-10 space-y-4">
           <div className="flex justify-center">
-            <BrandEmblem size={50} variant="gold" />
+            <BrandLockup size="md" variant="gold" layout="stacked" />
           </div>
           <div className="space-y-1.5">
             <div className="editorial-eyebrow">RECOVERY BOUNDARY</div>
@@ -64,7 +64,7 @@ export default function GlobalError({
             </button>
           </div>
           <div className="pt-2">
-            <SongColophonRule caption="GENSHU · 玄樞｜本機命造資料安全無虞" />
+            <SongColophonRule caption="GENSHU | 玄樞 · 本機命造資料安全無虞" />
           </div>
         </div>
       </div>
