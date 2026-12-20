@@ -952,4 +952,33 @@ export async function run(ctx) {
       "Retired LifeLineOverlayCard.tsx must stay removed",
     );
   });
+
+  // Test #73: BaZi Consumer UI Zero System-Code / Benchmark-Jargon Guard (v12.168)
+  await test("73. BaZi Consumer UI Guard: zero internal ruleId/ZPZQ/SFTK/BQA/benchmark jargon rendered to users", () => {
+    const uiFiles = [
+      "components/panels/bazi/BaziFiveSchoolAuditCard.tsx",
+      "components/panels/bazi/BaziBenchmarkDomainLedgerCard.tsx",
+      "components/panels/bazi/BaziYongShenTreeCard.tsx",
+      "components/panels/bazi/BaziPillarMatrixSection.tsx",
+      "components/panels/BaziPanel.tsx",
+    ];
+    for (const rel of uiFiles) {
+      const src = fs.readFileSync(path.join(SRC, rel), "utf8");
+      const withoutComments = src.replace(/\{\/\*[\s\S]*?\*\/\}/g, "").replace(/\/\/.*$/gm, "");
+      assert.equal(
+        /traceableRuleIds|ZPZQ-|SFTK-|BQA-T|MingLi-Bench|BaziQA\s*v\d|可溯源規則\s*R-01/.test(withoutComments),
+        false,
+        `${rel} must not expose internal rule IDs or benchmark jargon to users`
+      );
+      // Allow React key={item.ruleId}, forbid JSX text rendering {xxx.ruleId}
+      const renderedRuleId = withoutComments.match(/(?<!key=)\{[^}
+]*\.ruleId[^}
+]*\}/g) || [];
+      assert.equal(
+        renderedRuleId.length,
+        0,
+        `${rel} must not render .ruleId in UI text: ${renderedRuleId.join(", ")}`
+      );
+    }
+  });
 }

@@ -2763,4 +2763,58 @@ export async function run(ctx) {
     assert.equal(cat.counts.twelvePalaces, 12);
     assert.equal(cat.counts.lunarMansions28, 28);
   });
+
+  await test("91. BaZi Ziping/Shenfeng DB Enrichment & 5-Year 4-Domain Zero-Jargon Anti-Boilerplate Audit (v12.168)", async () => {
+    const {
+      ZIPING_ZHENQUAN_18_PATTERNS,
+      SHENFENG_BINGYAO_10_SYNDROMES,
+      auditZipingShenfengCanon,
+    } = await import("@/lib/data/baziZipingShenfengCanonDB");
+    const { computeBenchmarkDomainLedger } = await import("@/lib/engines/baziBenchmarkDomainEngine");
+    const { calculateBazi } = await import("@/lib/engines/baziEngine");
+
+    const codeLeakRe = /\b(?:ZPZQ|SFTK|BQA|MP-ZG|YHZP|QLMG)-?[A-Z0-9]+\b|L3\s*主導覆寫|反事實降階|MingLi-Bench|BaziQA\s*v\d/i;
+
+    for (const pat of ZIPING_ZHENQUAN_18_PATTERNS) {
+      assert.ok(pat.careerLens.length >= 16, `${pat.patternName} must define rich careerLens`);
+      assert.ok(pat.relationshipLens.length >= 16, `${pat.patternName} must define rich relationshipLens`);
+      assert.ok(pat.alternateGuidance.length >= 16, `${pat.patternName} must define alternateGuidance`);
+    }
+    for (const syn of SHENFENG_BINGYAO_10_SYNDROMES) {
+      assert.ok(syn.wealthLens.length >= 16, `${syn.syndromeName} must define rich wealthLens`);
+      assert.ok(syn.healthRhythmLens.length >= 16, `${syn.syndromeName} must define rich healthRhythmLens`);
+    }
+
+    const balancedAudit = auditZipingShenfengCanon({
+      patternName: "正印格",
+      dayMasterStrength: "中和",
+      usefulGods: ["火", "土"],
+      avoidGods: ["金"],
+      monthBranch: "卯",
+    });
+    assert.ok(balancedAudit.shenfengPrescription.syndromeName.includes("真神得用"), "Balanced chart must map to 真神得用");
+    assert.equal(codeLeakRe.test(balancedAudit.synthesisBrief), false, `synthesisBrief must not expose system codes: ${balancedAudit.synthesisBrief}`);
+
+    const bz = calculateBazi(sampleInput);
+    const ledger = computeBenchmarkDomainLedger({ bazi: bz, targetYear: 2026 });
+    assert.equal(codeLeakRe.test(ledger.canonRuleSummary), false, "canonRuleSummary must not expose system codes");
+
+    for (const dom of ["career", "wealth", "marriage", "health"]) {
+      const verdicts = new Set();
+      const guardrails = new Set();
+      const checks = new Set();
+      for (const yr of ledger.candidateYears) {
+        const entry = ledger.entriesByYear[yr].find((e) => e.domain === dom);
+        assert.ok(Boolean(entry), `Missing ${dom} entry for ${yr}`);
+        const joined = [entry.verdict, entry.actionGuardrail, entry.falsifiableCheck, entry.counterfactualDowngrade || "", ...entry.factSignals].join(" ");
+        assert.equal(codeLeakRe.test(joined), false, `System code/jargon leaked in ${yr} ${dom}: ${joined}`);
+        verdicts.add(entry.verdict);
+        guardrails.add(entry.actionGuardrail);
+        checks.add(entry.falsifiableCheck);
+      }
+      assert.ok(verdicts.size >= 4, `5-year ${dom} verdicts must be diversified (>=4 unique, got ${verdicts.size})`);
+      assert.ok(guardrails.size >= 4, `5-year ${dom} actionGuardrails must be diversified (>=4 unique, got ${guardrails.size})`);
+      assert.ok(checks.size >= 4, `5-year ${dom} falsifiableChecks must be diversified (>=4 unique, got ${checks.size})`);
+    }
+  });
 }

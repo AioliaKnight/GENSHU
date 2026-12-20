@@ -31,7 +31,7 @@ export function BaziYongShenTreeCard({
         <div className="space-y-1">
           <h3 className="font-serif-editorial font-bold text-sm sm:text-base flex items-center gap-2">
             <ShieldCheck className="w-4 h-4 tone-cinnabar" />
-            五階用神決策樹仲裁（可溯源規則 R-01 至 R-05）
+            五階用神取用邏輯
           </h3>
           <p className="text-xs text-[var(--text-muted)] leading-relaxed">
             依古籍優先序逐階裁決：先驗從格，再審寒暖調候，續定扶抑中和，終以格局與病藥通關收斂，杜絕口徑打架。
@@ -44,7 +44,7 @@ export function BaziYongShenTreeCard({
 
       {/* 5-Step Traceable Arbitration Ladder */}
       <div className="grid grid-cols-1 md:grid-cols-5 gap-2.5">
-        {tree.steps.map((step) => (
+        {tree.steps.map((step, idx) => (
           <div
             key={step.ruleId}
             className={`rounded-xl p-3 space-y-2 border transition-colors ${
@@ -56,8 +56,8 @@ export function BaziYongShenTreeCard({
             }`}
           >
             <div className="flex items-center justify-between gap-1.5">
-              <span className="font-mono text-xs font-bold px-1.5 py-0.5 rounded surface-card border border-[var(--border-subtle)]">
-                {step.ruleId}
+              <span className="text-xs font-bold px-2 py-0.5 rounded surface-card border border-[var(--border-subtle)] text-[var(--text-main)]">
+                第 {idx + 1} 階
               </span>
               <span className={`text-[11.5px] px-2 py-0.5 rounded-full font-bold ${STATUS_STYLE[step.status]}`}>
                 {step.status}

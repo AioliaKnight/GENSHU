@@ -750,7 +750,7 @@ export function BaziPillarMatrixSection({
               晚子時（23:00–23:59）雙派日柱對照
             </span>
             <span className="text-xs px-2 py-0.5 rounded-full pill-gold font-bold">
-              BaziQA v2.3.0 校驗標準
+              子初／夜子雙口徑對照
             </span>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">

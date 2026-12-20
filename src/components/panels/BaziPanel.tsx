@@ -139,7 +139,7 @@ export function BaziPanel({
       setCopiedAiMode(mode);
       toast.success(
         mode === "thin"
-          ? "已複製「精簡薄盤（BaziQA 防干擾版）」Markdown，適合直接交給 AI 做純四柱推論"
+          ? "已複製「精簡純盤」Markdown，適合直接交給 AI 做純四柱推論"
           : "已複製「深度厚盤（含神煞、刑沖與五階用神仲裁）」Markdown，可直接貼給 AI 深度解讀"
       );
       if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
@@ -180,7 +180,7 @@ export function BaziPanel({
               type="button"
               onClick={() => handleCopyAiChart("thin")}
               className="btn-secondary text-xs px-2.5 py-1.5 rounded-lg font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors"
-              title="依 BaziQA v2.3.0 實證：僅輸出四柱、藏干、十神、喜忌與大運，減少神煞雜訊干擾 AI 推論"
+              title="僅輸出四柱、藏干、十神、喜忌與大運，減少多餘雜訊干擾 AI 解讀"
             >
               {copiedAiMode === "thin" ? (
                 <Check className="w-3.5 h-3.5 tone-jade" />
@@ -1076,8 +1076,8 @@ export function BaziPanel({
                               <span className="font-serif-editorial font-bold text-[var(--text-main)]">
                                 《千里命稿》×《造化元鑰》實戰雙斷（{qlzh.dayMasterCanon.dayMaster}日主・{qlzh.tenGodCanon.tenGod}）
                               </span>
-                              <span className="text-[11px] font-mono pill-indigo px-2 py-0.5 rounded-full font-bold">
-                                {qlzh.dayMasterCanon.ruleId} · {qlzh.tenGodCanon.ruleId}
+                              <span className="text-[11px] pill-indigo px-2 py-0.5 rounded-full font-bold">
+                                {qlzh.tenGodCanon.tenGod}主軸
                               </span>
                             </div>
                             <p className="text-[11.5px] text-[var(--text-muted)] italic leading-relaxed">

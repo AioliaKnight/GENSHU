@@ -51,10 +51,10 @@ export function BaziFiveSchoolAuditCard({ bazi }: BaziFiveSchoolAuditCardProps) 
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1.5 text-sm font-serif-editorial font-bold tone-gold">
               <Layers className="w-4 h-4" />
-              五派流派對照 × 原局空間拓撲 × 三層置信度審核
+              五派格局對照 × 能量流向 × 綜合把握度
             </span>
             <span className={`text-xs px-2.5 py-0.5 rounded-lg font-bold ${tierPillClass(report.uncertainty.overallTier)}`}>
-              綜合置信度：{report.uncertainty.overallTier}
+              綜合把握度：{report.uncertainty.overallTier}
             </span>
             <span className="meta-dot-strip">
               <span>五派共識：{report.consensusElements.join("、")}</span>
@@ -79,7 +79,7 @@ export function BaziFiveSchoolAuditCard({ bazi }: BaziFiveSchoolAuditCardProps) 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
         {[
           {
-            title: "一、工具排盤確定度",
+            title: "一、星曆排盤準確度",
             data: report.uncertainty.toolCertainty,
           },
           {
@@ -115,7 +115,7 @@ export function BaziFiveSchoolAuditCard({ bazi }: BaziFiveSchoolAuditCardProps) 
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="inline-flex items-center gap-1.5 text-xs font-bold tone-jade">
             <Compass className="w-3.5 h-3.5" />
-            原局空間拓撲能量鏈（賓位年／月 → 主位日／時）
+            原局賓主能量流向（外在環境年／月 → 個人核心日／時）
           </span>
           <span className={`text-[11px] px-2 py-0.5 rounded-lg font-bold tabular-metrics ${tierPillClass(report.mangPaiSummary.efficiency)}`}>
             盲派做功效率：{report.mangPaiSummary.efficiency}
@@ -151,7 +151,7 @@ export function BaziFiveSchoolAuditCard({ bazi }: BaziFiveSchoolAuditCardProps) 
 
         <div className="text-[11px] text-[var(--text-muted)] space-y-0.5">
           <div>
-            <strong className="text-[var(--text-main)]">拓撲流向：</strong>
+            <strong className="text-[var(--text-main)]">能量流向：</strong>
             {report.spatialTopology.energyFlowChain}
           </div>
           <div>
@@ -168,8 +168,8 @@ export function BaziFiveSchoolAuditCard({ bazi }: BaziFiveSchoolAuditCardProps) 
             《子平真詮》格局成敗 × 《神峰通考》病藥處方
           </div>
           <div className="meta-dot-strip">
-            <span>{canonAudit.zipingPattern.ruleId} · {canonAudit.zipingPattern.patternName}</span>
-            <span>{canonAudit.shenfengPrescription.ruleId} · {canonAudit.shenfengPrescription.syndromeName.split("（")[0]}</span>
+            <span>{canonAudit.zipingPattern.patternName}</span>
+            <span>{canonAudit.shenfengPrescription.syndromeName.split("（")[0]}</span>
           </div>
         </div>
         <p className="text-xs editorial-prose text-[var(--text-main)]/90">
@@ -275,7 +275,7 @@ export function BaziFiveSchoolAuditCard({ bazi }: BaziFiveSchoolAuditCardProps) 
                 《淵海子平》×《千里命稿》× 盲派「五種做功法」變現稽核
               </h4>
               <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full pill-gold font-bold">
-                {mangpaiAudit.primaryZuogong.ruleId} · {mangpaiAudit.primaryZuogong.efficiencyTier}
+                {mangpaiAudit.primaryZuogong.efficiencyTier}
               </span>
             </div>
             <div className="surface-elevated rounded-xl p-3.5 space-y-1.5 text-xs">
@@ -295,7 +295,6 @@ export function BaziFiveSchoolAuditCard({ bazi }: BaziFiveSchoolAuditCardProps) 
                 <div key={v.ruleId} className="surface-elevated rounded-lg p-3 space-y-1">
                   <div className="flex items-center justify-between gap-1">
                     <span className="font-bold text-[var(--text-main)]">{v.sourceBook}</span>
-                    <span className="text-[11px] font-mono tone-indigo">{v.ruleId}</span>
                   </div>
                   <div className="text-[11.5px] tone-gold font-medium">「{v.originalQuote}」</div>
                   <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">{v.actionTip}</p>

@@ -54,14 +54,14 @@ export function BaziBenchmarkDomainLedgerCard({
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1.5 text-sm font-serif-editorial font-bold tone-brand">
               <Compass className="w-4 h-4" />
-              五年四域分科證據帳本（排盤事實 × 推理結論解耦）
+              五年四域流年趨勢（事業 × 財運 × 感情 × 身心）
             </span>
             <span className="text-xs px-2 py-0.5 rounded-md surface-elevated text-[var(--text-muted)] font-mono">
               {activeYear} {rows[0]?.annualGanZhi || ""}
             </span>
           </div>
           <p className="text-xs text-[var(--text-muted)] leading-relaxed">
-            依循國際命理評測「事實層與推理層分離」方法論，支援按年份與生活領域篩選，逐項列明原典規則依據、置信度分級與可證偽核驗點。
+            依年份與生活領域逐年對照流年重心，區分命盤客觀脈絡與實務行動建議，並附帶可觀察的生活檢核指標。
           </p>
         </div>
       </div>
@@ -127,7 +127,7 @@ export function BaziBenchmarkDomainLedgerCard({
                 </span>
               </div>
               <span className={`text-[11.5px] px-2 py-0.5 rounded-md font-bold ${tierPill(item.confidenceTier)}`}>
-                置信度：{item.confidenceTier}
+                參考把握：{item.confidenceTier}
               </span>
             </div>
 
@@ -139,10 +139,7 @@ export function BaziBenchmarkDomainLedgerCard({
             <div className="surface-card rounded-lg p-2.5 border border-[var(--border-subtle)]/80 space-y-1">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-[11.5px] font-bold text-[var(--text-muted)]">
-                  排盤事實與原典依據
-                </span>
-                <span className="text-[11px] font-mono text-[var(--text-muted)]">
-                  {item.traceableRuleIds.join(" · ")}
+                  命盤脈絡與原典依據
                 </span>
               </div>
               <ul className="space-y-0.5 text-[11.5px] text-[var(--text-secondary)] list-disc pl-4 leading-relaxed">
@@ -155,7 +152,7 @@ export function BaziBenchmarkDomainLedgerCard({
             {/* Guardrail + Falsifiable Check */}
             <div className="space-y-1 text-[11.5px] leading-relaxed">
               <div className="text-[var(--text-main)]/90">
-                <strong className="tone-gold">行動護欄：</strong>
+                <strong className="tone-gold">實務建議：</strong>
                 {item.actionGuardrail}
               </div>
               <div className="text-[var(--text-muted)] inline-flex items-start gap-1">

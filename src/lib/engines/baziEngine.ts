@@ -627,11 +627,11 @@ export function calculateBazi(input: BirthInput): BaziResult {
       2
     ).map((c) => ({
       book: c.sourceBook,
-      topic: `${c.title}（${c.ruleId} · ${c.precedenceTier}）`,
+      topic: `${c.title}（${c.precedenceTier}）`,
       excerpt: `「${c.originalVerse}」`,
       interpretation: `${c.plainReading} 轉圜條件：${c.mitigationCondition}`,
       plainTranslation: c.actionGuidance,
-      basis: `${c.sourceBook} ${c.ruleId}｜優先層級：${c.precedenceTier}`,
+      basis: `${c.sourceBook}｜${c.precedenceTier}`,
     })),
   ];
 
