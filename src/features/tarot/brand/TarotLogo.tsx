@@ -71,10 +71,10 @@ export function TarotLogo({
 }: TarotLogoProps) {
   const clipId = useId();
   const palette = TAROT_LOGO_COLORWAYS[colorway];
-  const iconPx = size === "sm" ? 30 : size === "lg" ? 46 : 36;
+  const iconPx = size === "sm" ? 28 : size === "lg" ? 46 : 36;
   const titleCls =
     size === "sm"
-      ? "text-[13px] tracking-[0.2em]"
+      ? "text-[12.5px] tracking-[0.14em] sm:tracking-[0.18em]"
       : size === "lg"
       ? "text-[19px] tracking-[0.24em]"
       : "text-[15px] tracking-[0.22em]";
@@ -155,7 +155,7 @@ export function TarotLogo({
   }
 
   return (
-    <span className={`inline-flex items-center gap-2.5 select-none ${className}`}>
+    <span className={`inline-flex items-center gap-2 sm:gap-2.5 select-none whitespace-nowrap ${className}`}>
       {emblem}
       <span className="flex flex-col leading-none">
         <span
@@ -166,7 +166,7 @@ export function TarotLogo({
         >
           GENSHU
           <span
-            className="mx-2 inline-block w-px h-3.5"
+            className="mx-1.5 sm:mx-2 inline-block w-px h-3"
             style={{
               backgroundColor: onDark ? "rgba(201,166,107,0.55)" : "var(--accent-gold)",
               opacity: onDark ? 1 : 0.65,

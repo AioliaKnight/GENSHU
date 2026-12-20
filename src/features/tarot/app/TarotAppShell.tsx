@@ -154,7 +154,7 @@ function TarotAppShellInner() {
           }
         >
           {/* Left: Pure Sovereign Brand (New Standalone User) OR Seamless Parent-Child Switcher */}
-          <div className="flex items-center gap-2 min-w-0">
+          <div className="flex items-center gap-2 min-w-0 shrink-0">
             {hasParentHost ? (
               <>
                 <AppSwitcherMenu mode={mode} />
@@ -278,15 +278,17 @@ function TarotAppShellInner() {
                   <button
                     type="button"
                     onClick={() => setAccountDialogOpen(true)}
-                    className="inline-flex items-center gap-1.5 h-9 px-2.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] hover:border-[var(--accent-starlight)] text-[12.5px] font-medium text-[var(--text-main)] transition-colors touch-manipulation"
+                    aria-label="登入 Google 帳號"
+                    title="登入 Google 帳號與雲端同步"
+                    className="inline-flex items-center justify-center gap-1.5 h-9 min-w-[36px] px-2 sm:px-2.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] hover:border-[var(--accent-starlight)] text-[12.5px] font-medium text-[var(--text-main)] transition-colors touch-manipulation"
                   >
-                    <LogIn className="w-3.5 h-3.5 text-[var(--accent-starlight)]" />
-                    <span>登入</span>
+                    <LogIn className="w-4 h-4 sm:w-3.5 sm:h-3.5 text-[var(--accent-starlight)]" />
+                    <span className="hidden sm:inline">登入</span>
                   </button>
                 ) : (
                   <span
                     aria-busy="true"
-                    className="w-14 h-9 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)]/65 animate-pulse"
+                    className="w-9 sm:w-14 h-9 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)]/65 animate-pulse"
                   />
                 )}
 
@@ -320,7 +322,7 @@ function TarotAppShellInner() {
                 onClick={toggleFocusMode}
                 aria-label="進入沉浸專注模式"
                 title="沉浸專注模式（隱藏導覽列專心抽牌與閱讀）"
-                className="inline-flex items-center justify-center w-9 h-9 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] hover:text-[var(--accent-starlight)] hover:border-[var(--border-strong)] transition-colors touch-manipulation"
+                className="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] hover:text-[var(--accent-starlight)] hover:border-[var(--border-strong)] transition-colors touch-manipulation"
               >
                 <Eye className="w-4 h-4" />
               </button>
