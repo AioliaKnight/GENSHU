@@ -21,7 +21,7 @@
       --jade: #3b7a4f;
     }
     @media (prefers-color-scheme: dark) {
-      :root {
+      :root:not(.theme-paper) {
         --bg: #11100e;
         --card: #1b1916;
         --elevated: #25221d;
@@ -35,6 +35,42 @@
         --cinnabar: #dc6046;
         --jade: #7bc490;
       }
+    }
+    :root.theme-ink {
+      --bg: #11100e;
+      --card: #1b1916;
+      --elevated: #25221d;
+      --ink: #f0ebe2;
+      --muted: #aba397;
+      --border: rgba(237, 232, 223, 0.14);
+      --border-soft: rgba(237, 232, 223, 0.08);
+      --primary: #3a6d66;
+      --primary-text: #f7f4ec;
+      --gold: #d1b582;
+      --cinnabar: #dc6046;
+      --jade: #7bc490;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--elevated);
+      border: 1px solid var(--border);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+    .status-dot.online {
+      background: var(--jade);
     }
     body {
       margin: 0;
@@ -156,6 +192,10 @@
       <p class="muted">
         網路連線暫時中斷。您先前排過盤的命造資料與占卜紀錄皆安全儲存在本機金庫，網路恢復時將自動重新載入。
       </p>
+      <div class="status-pill" id="net-status" role="status" aria-live="polite">
+        <span class="status-dot" id="net-dot" aria-hidden="true"></span>
+        <span id="net-text">目前離線・自動偵測網路恢復</span>
+      </div>
       <div class="actions">
         <button type="button" class="btn btn-primary" onclick="window.location.reload()">重新連線載入</button>
         <a href="/home" class="btn btn-secondary">前往 APP 首頁</a>
@@ -163,9 +203,22 @@
     </div>
   </main>
   <script>
-    window.addEventListener("online", function () {
-      window.location.reload();
-    });
+    (function () {
+      try {
+        var saved = window.localStorage.getItem("mingli_theme_v1");
+        if (saved === "ink") document.documentElement.classList.add("theme-ink");
+        else if (saved === "paper") document.documentElement.classList.add("theme-paper");
+      } catch (e) {}
+      window.addEventListener("online", function () {
+        var dot = document.getElementById("net-dot");
+        var txt = document.getElementById("net-text");
+        if (dot) dot.classList.add("online");
+        if (txt) txt.textContent = "網路已恢復，正在重新載入…";
+        window.setTimeout(function () {
+          window.location.reload();
+        }, 300);
+      });
+    })();
   </script>
 </body>
 </html>

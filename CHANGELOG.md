@@ -1,5 +1,11 @@
 # Changelog
 
+## [v12.178] - 2026-12-20
+- **PWA 技術棧、離線體驗與原生感全面升級**：
+  - **Manifest 單實例視窗與現代 PWA 規格（`src/app/manifest.ts`）**：新增 W3C `launch_handler: { client_mode: ["navigate-existing", "auto"] }`、`display_override` 支援 `window-controls-overlay` 與 `prefer_related_applications: false`，避免桌面／Android PWA 重複開啟多個獨立視窗。
+  - **全域安裝提示捕獲、動態狀態列色與跨部署自癒（`PwaServiceWorkerRegistrar.tsx` / `PwaInstallBanner.tsx`）**：於根元件全域攔截 `beforeinstallprompt`（徹底解決從 `/` 跳轉 `/home` 後遺失安裝事件的問題）；補齊 `CHUNK_STALE` Service Worker 訊息監聽觸發自動清快取重載；透過 `MutationObserver` 即時同步 `<meta name="theme-color">` 與手動切換之陽／陰主題（iOS／Android 頂部狀態列即時變色）；新增 60 秒節流更新檢查、30 分鐘背景輪詢、前景自動清除 App Badge 與閒置離線頁面預熱；同步補齊 Android App 內建瀏覽器（LINE／IG／FB）安裝引導。
+  - **Service Worker v13 與離線頁面主題同步（`public/sw.js` / `public/offline.html`）**：升版至 `CACHE_VERSION = "v13"`，新增 `GET_SW_STATUS` 快取診斷、`WARM_OFFLINE_SHELL` 核心路由預熱與推播通知「立即查看／稍後」動作按鈕；`offline.html` 同步讀取 `mingli_theme_v1` 避免暗色用戶離線時白屏閃爍，並新增即時連線恢復狀態指示。
+
 ## [v12.177] - 2026-12-20
 - **塔羅牌背新版圖檔即時生效與快取更新（CDN／瀏覽器／PWA SW）**：
   - **版號參數即時穿透（`src/lib/data/tarot78DB.ts`）**：將 `TAROT_CARD_BACK_IMG` 升級為 `/tarot/card-back.png?v=12176`，全站 7 處牌背渲染位（每日塔羅、牌陣桌、抽牌扇形選牌器）立即穿透 `max-age=86400` CDN 與瀏覽器快取。

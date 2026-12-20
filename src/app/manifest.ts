@@ -12,7 +12,13 @@ import { GENSHU_PALETTE } from "@/lib/palette";
  * - `id` remains `"/?source=pwa"` so existing Home Screen installs upgrade smoothly without duplicates.
  * - Dedicated `/icon-512-maskable.png` places the F6 celadon emblem inside the W3C safe zone.
  */
-export default function manifest(): MetadataRoute.Manifest {
+type ExtendedManifest = MetadataRoute.Manifest & {
+  launch_handler?: {
+    client_mode: string | string[];
+  };
+};
+
+export default function manifest(): ExtendedManifest {
   return {
     id: "/?source=pwa",
     name: `${BRAND_IDENTITY.fullName}｜你的天賦出廠手冊`,
@@ -21,7 +27,11 @@ export default function manifest(): MetadataRoute.Manifest {
     start_url: "/home?source=pwa",
     scope: "/",
     display: "standalone",
-    display_override: ["standalone", "minimal-ui"],
+    display_override: ["window-controls-overlay", "standalone", "minimal-ui"],
+    launch_handler: {
+      client_mode: ["navigate-existing", "auto"],
+    },
+    prefer_related_applications: false,
     orientation: "any",
     background_color: GENSHU_PALETTE.yang.canvas,
     theme_color: GENSHU_PALETTE.yang.brand,

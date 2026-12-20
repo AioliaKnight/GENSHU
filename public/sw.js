@@ -1,4 +1,4 @@
-const CACHE_VERSION = "v12";
+const CACHE_VERSION = "v13";
 const SHELL_CACHE = `mingli-shell-${CACHE_VERSION}`;
 const STATIC_CACHE = `mingli-static-${CACHE_VERSION}`;
 const TAROT_CACHE = `mingli-tarot-${CACHE_VERSION}`;
@@ -101,6 +101,65 @@ self.addEventListener("message", (event) => {
   } else if (event.data.type === "CLEAR_CACHES") {
     event.waitUntil(
       caches.keys().then((keys) => Promise.all(keys.map((k) => caches.delete(k))))
+    );
+  } else if (event.data.type === "GET_SW_STATUS") {
+    const port = event.ports && event.ports[0];
+    if (port) {
+      event.waitUntil(
+        (async () => {
+          try {
+            const counts = {};
+            let totalEntries = 0;
+            for (const name of ACTIVE_CACHES) {
+              const cache = await caches.open(name);
+              const keys = await cache.keys();
+              counts[name] = keys.length;
+              totalEntries += keys.length;
+            }
+            port.postMessage({
+              ok: true,
+              version: CACHE_VERSION,
+              caches: counts,
+              totalEntries,
+            });
+          } catch {
+            port.postMessage({ ok: false, version: CACHE_VERSION, caches: {}, totalEntries: 0 });
+          }
+        })()
+      );
+    }
+  } else if (event.data.type === "WARM_OFFLINE_SHELL") {
+    event.waitUntil(
+      (async () => {
+        try {
+          const shell = await caches.open(SHELL_CACHE);
+          const warmPages = ["/home", "/overview"];
+          for (const routePath of warmPages) {
+            const normUrl = new URL(routePath, self.location.origin).toString();
+            const existing = await shell.match(normUrl);
+            if (!existing) {
+              const resp = await fetchWithTimeout(
+                normUrl,
+                { cache: "no-store", credentials: "same-origin" },
+                6000
+              ).catch(() => null);
+              if (resp && resp.ok && !resp.redirected) {
+                await shell.put(normUrl, resp.clone()).catch(() => {});
+              }
+            }
+          }
+          const tarotCache = await caches.open(TAROT_CACHE);
+          const backUrl = new URL("/tarot/card-back.png?v=12176", self.location.origin).toString();
+          if (!(await tarotCache.match(backUrl))) {
+            const backResp = await fetch(backUrl).catch(() => null);
+            if (backResp && backResp.ok) {
+              await tarotCache.put(backUrl, backResp.clone()).catch(() => {});
+            }
+          }
+        } catch {
+          // best-effort offline warming
+        }
+      })()
     );
   } else if (event.data.type === "SHOW_LOCAL_NOTIFICATION" && event.data.payload) {
     const p = event.data.payload;
@@ -370,6 +429,10 @@ self.addEventListener("push", (event) => {
       silent: false,
       vibrate: [120, 60, 120],
       timestamp: Date.now(),
+      actions: [
+        { action: "open", title: "立即查看" },
+        { action: "dismiss", title: "稍後" },
+      ],
       data: { url: data.url || "/home#daily-briefing" },
       }),
     ])
@@ -400,6 +463,9 @@ self.addEventListener("notificationclick", (event) => {
   event.notification.close();
   if (self.navigator && typeof self.navigator.clearAppBadge === "function") {
     self.navigator.clearAppBadge().catch(() => {});
+  }
+  if (event.action === "dismiss") {
+    return;
   }
   const targetPath = (event.notification.data && event.notification.data.url) || "/living-chart";
   const targetFullUrl = new URL(targetPath, self.location.origin).href;

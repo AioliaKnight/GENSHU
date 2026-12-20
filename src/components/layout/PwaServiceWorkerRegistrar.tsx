@@ -3,15 +3,68 @@
 import { useEffect } from "react";
 
 const CHUNK_RELOAD_GUARD_KEY = "mingli_chunk_reload_at";
+const SW_UPDATE_COOLDOWN_MS = 60_000;
+const SW_PERIODIC_CHECK_MS = 30 * 60_000;
+const YANG_THEME_COLOR = "#e3dcd0";
+const YIN_THEME_COLOR = "#11100e";
+
 export const SW_UPDATE_READY_EVENT = "genshu:sw-update-ready";
 export const SW_UPGRADE_REQUESTED_EVENT = "genshu:sw-upgrade-requested";
+export const INSTALL_PROMPT_CHANGED_EVENT = "genshu:install-prompt-changed";
+
+export interface BeforeInstallPromptEvent extends Event {
+  prompt: () => Promise<void>;
+  userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
+}
+
+let deferredInstallPromptStore: BeforeInstallPromptEvent | null = null;
+
+export function getDeferredInstallPrompt(): BeforeInstallPromptEvent | null {
+  return deferredInstallPromptStore;
+}
+
+export function clearDeferredInstallPrompt(): void {
+  deferredInstallPromptStore = null;
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(new Event(INSTALL_PROMPT_CHANGED_EVENT));
+  }
+}
+
+export function subscribeDeferredInstallPrompt(
+  listener: (prompt: BeforeInstallPromptEvent | null) => void
+): () => void {
+  if (typeof window === "undefined") return () => {};
+  const handler = () => listener(deferredInstallPromptStore);
+  window.addEventListener(INSTALL_PROMPT_CHANGED_EVENT, handler);
+  return () => window.removeEventListener(INSTALL_PROMPT_CHANGED_EVENT, handler);
+}
+
+function syncRuntimeThemeColorMeta(): void {
+  if (typeof document === "undefined") return;
+  const isYin = document.documentElement.classList.contains("theme-ink");
+  const color = isYin ? YIN_THEME_COLOR : YANG_THEME_COLOR;
+  let meta = document.querySelector<HTMLMetaElement>(
+    'meta[name="theme-color"][data-genshu-runtime="true"]'
+  );
+  if (!meta) {
+    meta = document.createElement("meta");
+    meta.name = "theme-color";
+    meta.setAttribute("data-genshu-runtime", "true");
+    document.head.appendChild(meta);
+  }
+  if (meta.content !== color) {
+    meta.content = color;
+  }
+}
 
 /**
  * Global PWA Service Worker Registrar (mounted once in RootLayout)
  *
- * Ensures `/sw.js` is registered on every route (`/`, `/home`, `/login`, and all studio modules),
- * checks for updates on foreground/bfcache resume, requests persistent storage in standalone mode,
- * and notifies any mounted `PwaInstallBanner` when a new Service Worker is waiting to activate.
+ * - Captures `beforeinstallprompt` globally across all routes (`/`, `/home`, `/login`, studios)
+ * - Registers `/sw.js` with throttled foreground/bfcache/periodic update checks
+ * - Handles `CHUNK_STALE` messages from SW and runtime ChunkLoadError self-healing
+ * - Synchronizes `<meta name="theme-color">` with manual Yang/Yin theme switches in standalone PWA
+ * - Requests persistent storage, clears stale app badges on resume, and warms core offline routes
  */
 export function PwaServiceWorkerRegistrar() {
   useEffect(() => {
@@ -28,15 +81,44 @@ export function PwaServiceWorkerRegistrar() {
       // ignore URL errors
     }
 
-    // 2. Request persistent storage when running as an installed standalone PWA
+    // 2. Capture `beforeinstallprompt` globally so route navigation never loses it
+    const onBeforeInstallPrompt = (e: Event) => {
+      e.preventDefault();
+      deferredInstallPromptStore = e as BeforeInstallPromptEvent;
+      window.dispatchEvent(new Event(INSTALL_PROMPT_CHANGED_EVENT));
+    };
+    const onAppInstalled = () => {
+      clearDeferredInstallPrompt();
+    };
+    window.addEventListener("beforeinstallprompt", onBeforeInstallPrompt);
+    window.addEventListener("appinstalled", onAppInstalled);
+
+    // 3. Dynamically sync iOS/Android PWA status bar theme-color with Yang/Yin glaze polarity
+    syncRuntimeThemeColorMeta();
+    const themeObserver = new MutationObserver(() => {
+      syncRuntimeThemeColorMeta();
+    });
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
+
+    // 4. Request persistent storage & clear stale app badge in standalone mode
     const isStandalone =
       window.matchMedia("(display-mode: standalone)").matches ||
       Boolean((window.navigator as Navigator & { standalone?: boolean }).standalone);
     if (isStandalone && navigator.storage?.persist) {
       navigator.storage.persist().catch(() => {});
     }
+    const clearAppBadgeSafe = () => {
+      const navWithBadge = navigator as Navigator & { clearAppBadge?: () => Promise<void> };
+      if (typeof navWithBadge.clearAppBadge === "function") {
+        navWithBadge.clearAppBadge().catch(() => {});
+      }
+    };
+    clearAppBadgeSafe();
 
-    // 3. Self-heal stale cross-deployment dynamic JS chunk mismatches
+    // 5. Self-heal stale cross-deployment dynamic JS chunk mismatches
     const recoverFromChunkError = (msg: string) => {
       if (!/ChunkLoadError|Loading chunk|Failed to fetch dynamically imported module/i.test(msg)) {
         return;
@@ -72,6 +154,9 @@ export function PwaServiceWorkerRegistrar() {
 
     if (!("serviceWorker" in navigator)) {
       return () => {
+        themeObserver.disconnect();
+        window.removeEventListener("beforeinstallprompt", onBeforeInstallPrompt);
+        window.removeEventListener("appinstalled", onAppInstalled);
         window.removeEventListener("error", onWindowError);
         window.removeEventListener("unhandledrejection", onUnhandledRejection);
       };
@@ -81,6 +166,7 @@ export function PwaServiceWorkerRegistrar() {
     let reloading = false;
     let hasController = Boolean(navigator.serviceWorker.controller);
     let userRequestedUpgrade = false;
+    let lastUpdateCheckAt = 0;
 
     const notifyWaitingWorker = (worker: ServiceWorker) => {
       window.dispatchEvent(
@@ -90,15 +176,23 @@ export function PwaServiceWorkerRegistrar() {
       );
     };
 
+    const checkSwUpdateThrottled = () => {
+      if (!swReg) return;
+      const now = Date.now();
+      if (now - lastUpdateCheckAt < SW_UPDATE_COOLDOWN_MS) return;
+      lastUpdateCheckAt = now;
+      swReg.update().catch(() => {});
+    };
+
     const onVisibilityChange = () => {
-      if (document.visibilityState === "visible" && swReg) {
-        swReg.update().catch(() => {});
+      if (document.visibilityState === "visible") {
+        clearAppBadgeSafe();
+        checkSwUpdateThrottled();
       }
     };
     const onPageShow = () => {
-      if (swReg) {
-        swReg.update().catch(() => {});
-      }
+      clearAppBadgeSafe();
+      checkSwUpdateThrottled();
     };
     const onUpgradeRequested = () => {
       userRequestedUpgrade = true;
@@ -111,16 +205,31 @@ export function PwaServiceWorkerRegistrar() {
       }
       hasController = true;
     };
+    const onSwMessage = (event: MessageEvent) => {
+      if (event.data && event.data.type === "CHUNK_STALE") {
+        recoverFromChunkError("ChunkLoadError");
+      }
+    };
 
     document.addEventListener("visibilitychange", onVisibilityChange);
     window.addEventListener("pageshow", onPageShow);
     window.addEventListener(SW_UPGRADE_REQUESTED_EVENT, onUpgradeRequested);
     navigator.serviceWorker.addEventListener("controllerchange", onControllerChange);
+    navigator.serviceWorker.addEventListener("message", onSwMessage);
+
+    const periodicTimer = window.setInterval(() => {
+      if (document.visibilityState === "visible") {
+        checkSwUpdateThrottled();
+      }
+    }, SW_PERIODIC_CHECK_MS);
+
+    let warmTimer: number | null = null;
 
     navigator.serviceWorker
       .register("/sw.js", { scope: "/", updateViaCache: "none" })
       .then((reg) => {
         swReg = reg;
+        lastUpdateCheckAt = Date.now();
         reg.update().catch(() => {});
         if (reg.waiting) {
           notifyWaitingWorker(reg.waiting);
@@ -134,14 +243,39 @@ export function PwaServiceWorkerRegistrar() {
             }
           });
         });
+
+        // Gently warm core offline routes during idle time in standalone PWA
+        if (isStandalone && reg.active) {
+          const triggerWarm = () => {
+            try {
+              reg.active?.postMessage({ type: "WARM_OFFLINE_SHELL" });
+            } catch {
+              // ignore postMessage errors
+            }
+          };
+          const winIdle = window as Window & {
+            requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+          };
+          if (typeof winIdle.requestIdleCallback === "function") {
+            winIdle.requestIdleCallback(triggerWarm, { timeout: 4000 });
+          } else {
+            warmTimer = window.setTimeout(triggerWarm, 2500);
+          }
+        }
       })
       .catch(() => {});
 
     return () => {
+      themeObserver.disconnect();
+      window.clearInterval(periodicTimer);
+      if (warmTimer !== null) window.clearTimeout(warmTimer);
+      window.removeEventListener("beforeinstallprompt", onBeforeInstallPrompt);
+      window.removeEventListener("appinstalled", onAppInstalled);
       document.removeEventListener("visibilitychange", onVisibilityChange);
       window.removeEventListener("pageshow", onPageShow);
       window.removeEventListener(SW_UPGRADE_REQUESTED_EVENT, onUpgradeRequested);
       navigator.serviceWorker.removeEventListener("controllerchange", onControllerChange);
+      navigator.serviceWorker.removeEventListener("message", onSwMessage);
       window.removeEventListener("error", onWindowError);
       window.removeEventListener("unhandledrejection", onUnhandledRejection);
     };

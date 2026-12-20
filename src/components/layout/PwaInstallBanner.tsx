@@ -5,8 +5,12 @@ import { toast } from "sonner";
 import { AppDialog } from "@/components/common/AppDialog";
 import { BrandEmblem } from "@/components/common/BrandEmblem";
 import {
+  clearDeferredInstallPrompt,
+  getDeferredInstallPrompt,
+  subscribeDeferredInstallPrompt,
   SW_UPDATE_READY_EVENT,
   SW_UPGRADE_REQUESTED_EVENT,
+  type BeforeInstallPromptEvent,
 } from "@/components/layout/PwaServiceWorkerRegistrar";
 import { KB_MANIFEST } from "@/lib/data/kbManifest.generated";
 import {
@@ -17,11 +21,6 @@ import {
   WifiOff,
   X,
 } from "lucide-react";
-
-interface BeforeInstallPromptEvent extends Event {
-  prompt: () => Promise<void>;
-  userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
-}
 
 const DISMISS_UNTIL_KEY = "mingli_pwa_dismiss_until_v2";
 const SNOOZE_MS = 7 * 24 * 60 * 60 * 1000; // 7 days
@@ -107,29 +106,35 @@ export function PwaInstallBanner() {
       setDismissed(false);
     }
 
-    const onBeforeInstall = (e: Event) => {
-      e.preventDefault();
-      setDeferredPrompt(e as BeforeInstallPromptEvent);
-      if (Date.now() > dismissUntil) {
+    // Hydrate any install prompt captured earlier on `/` or `/login` by PwaServiceWorkerRegistrar
+    const existingPrompt = getDeferredInstallPrompt();
+    if (existingPrompt) {
+      setDeferredPrompt(existingPrompt);
+      if (!standalone && Date.now() > dismissUntil) {
         setDismissed(false);
       }
-    };
+    }
+    const unsubInstallPrompt = subscribeDeferredInstallPrompt((promptEvt) => {
+      setDeferredPrompt(promptEvt);
+      if (promptEvt && !standalone && Date.now() > dismissUntil) {
+        setDismissed(false);
+      }
+    });
+
     const onAppInstalled = () => {
       setIsStandalone(true);
       setDeferredPrompt(null);
       setDismissed(true);
       toast.success("GENSHU · 玄樞 App 已安裝完成！");
     };
-
-    window.addEventListener("beforeinstallprompt", onBeforeInstall);
     window.addEventListener("appinstalled", onAppInstalled);
 
     return () => {
+      unsubInstallPrompt();
       window.removeEventListener(SW_UPDATE_READY_EVENT, onSwUpdateReady);
       mqDesktop.removeEventListener?.("change", updateDeviceType);
       window.removeEventListener("offline", onOffline);
       window.removeEventListener("online", onOnline);
-      window.removeEventListener("beforeinstallprompt", onBeforeInstall);
       window.removeEventListener("appinstalled", onAppInstalled);
     };
   }, []);
@@ -138,6 +143,7 @@ export function PwaInstallBanner() {
     if (deferredPrompt) {
       await deferredPrompt.prompt();
       const choice = await deferredPrompt.userChoice;
+      clearDeferredInstallPrompt();
       setDeferredPrompt(null);
       setDismissed(true);
       if (choice.outcome === "dismissed") {
@@ -147,7 +153,7 @@ export function PwaInstallBanner() {
           // ignore storage quota errors
         }
       }
-    } else if (isIos) {
+    } else if (isIos || isInAppBrowser) {
       setShowIosGuide(true);
     }
   };
@@ -206,7 +212,8 @@ export function PwaInstallBanner() {
     window.location.reload();
   };
 
-  const showInstallCard = !isStandalone && !dismissed && (Boolean(deferredPrompt) || isIos);
+  const showInstallCard =
+    !isStandalone && !dismissed && (Boolean(deferredPrompt) || isIos || isInAppBrowser);
   if (!isOffline && !updateWaiting && !showInstallCard) return null;
 
   return (
@@ -260,8 +267,10 @@ export function PwaInstallBanner() {
               <div className="text-xs font-bold leading-snug truncate">
                 {isDesktop
                   ? "安裝「GENSHU · 玄樞」獨立桌面版 App"
-                  : isIos && isInAppBrowser
-                  ? "請以 Safari 開啟並加入主畫面"
+                  : isInAppBrowser
+                  ? isIos
+                    ? "請以 Safari 開啟並加入主畫面"
+                    : "請以外部瀏覽器開啟並安裝 App"
                   : "加入主畫面・離線全螢幕閱讀"}
               </div>
               <div className="hidden sm:block text-[11px] text-[var(--text-muted)] leading-snug truncate">
@@ -277,16 +286,14 @@ export function PwaInstallBanner() {
               onClick={handleInstall}
               className="min-h-[34px] text-[11px] px-2.5 sm:px-3 py-1 rounded-lg btn-imperial font-bold flex items-center gap-1 cursor-pointer whitespace-nowrap btn-tactile"
             >
-              {isIos ? (
-                isInAppBrowser ? (
-                  <ExternalLink className="w-3 h-3" />
-                ) : (
-                  <Share className="w-3 h-3" />
-                )
+              {isInAppBrowser ? (
+                <ExternalLink className="w-3 h-3" />
+              ) : isIos ? (
+                <Share className="w-3 h-3" />
               ) : (
                 <Download className="w-3 h-3" />
               )}
-              {isIos ? "安裝步驟" : "安裝 App"}
+              {isIos || isInAppBrowser ? "安裝步驟" : "安裝 App"}
             </button>
             <button
               type="button"
@@ -305,7 +312,11 @@ export function PwaInstallBanner() {
       <AppDialog
         open={showIosGuide}
         onOpenChange={setShowIosGuide}
-        title="iPhone / iPad 安裝「GENSHU · 玄樞」全螢幕 App"
+        title={
+          isIos
+            ? "iPhone / iPad 安裝「GENSHU · 玄樞」全螢幕 App"
+            : "以預設瀏覽器安裝「GENSHU · 玄樞」全螢幕 App"
+        }
         description={`加入主畫面後即直達 APP 書房，離線也能隨時查閱本機命盤與 ${KB_MANIFEST.dbFileCount} 座古籍百科`}
         icon={<BrandEmblem size={20} variant="celadon-ground" />}
         maxWidthClass="sm:max-w-md"
