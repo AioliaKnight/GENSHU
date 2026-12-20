@@ -1,5 +1,12 @@
 # Changelog
 
+## [v12.221] - 2026-12-21
+### Added & Improved
+- **無損整合 78 張塔羅是非／時機／盲點結構庫、112 題零套話題庫與 `tarot:audit` 自動化稽核（保留 v12.215–v12.220 全部升級）**：
+  - **78 張結構化是非傾向、時機節奏與盲點提醒資料庫（`src/lib/data/tarotYesNoTimingDB.ts`、`src/features/tarot/core/index.ts`）**：覆蓋全 78 張偉特牌卡正逆位 `yes / no / maybe` 傾向、古典四元素時機節奏與心理盲點提醒；已整合至 `AtlasView.tsx` 牌典詳情頁，並依 CIS v6.3 字級底線（`>= 11.5px`）與語意釉色（`--accent-jade` / `--accent-gold` / `--accent-cinnabar`）優化排版。
+  - **112 道零套話原創認證題庫（`src/features/tarot/core/academyQuizDB.ts`、`AcademyView.tsx`、`achievements.ts`）**：全面清除舊版 146 處重複干擾項補字尾句，合併 10 道全新原創題（`cb-14`–`cb-17`、`tr-11`–`tr-14`、`sy-20`–`sy-21`）與既有 12 題「找碴避坑（`in-1`–`in-12`）」及 8 維度洗牌段位考；雙牌／三牌三階合理給分（`partialIndex`）擴充至 **29 題**，最長即正解率降至 **19.6%**（22/112）、重複 12 字尾句 **0 處**。
+  - **自動化塔羅心理測量稽核腳本（`scripts/audit-tarot-quiz.mjs`、`npm run tarot:audit`）**：自動稽核 78 張資料庫覆蓋率、零無效卡牌 ID、多牌無重複牌、零重複干擾尾句與選項長度分佈，並同步刷新 `kbManifest.generated.ts` 至 **108 座典籍（3,486.0 KB / 52,835 行）**（`SW v57`）。
+
 ## [v12.220] - 2026-12-21
 ### Added
 - **正式接通 Supabase Single GENSHU ID 雲端認證與 PostgreSQL RLS 金庫底座**：

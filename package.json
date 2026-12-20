@@ -1,6 +1,6 @@
 {
   "name": "mingli-studio",
-  "version": "12.1.210",
+  "version": "12.1.211",
   "private": true,
   "description": "GENSHU · 玄樞 — 整合八字、紫微斗數、京房六爻、運勢K線、奇門西占、活盤覺察與東西十脈交叉論證的確定性自我覺察平台",
   "scripts": {
@@ -11,6 +11,7 @@
     "typecheck": "tsc --noEmit",
     "kb:sync": "node scripts/sync-knowledge-db.mjs",
     "kb:audit": "node scripts/sync-knowledge-db.mjs --audit-only",
+    "tarot:audit": "node scripts/audit-tarot-quiz.mjs",
     "test:engines": "node --experimental-strip-types scripts/test-engines.mjs",
     "test:e2e": "node --experimental-strip-types scripts/smoke-e2e.mjs",
     "verify": "npm run kb:audit && npm run test:engines && npm run typecheck"

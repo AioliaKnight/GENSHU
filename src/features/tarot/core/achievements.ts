@@ -352,7 +352,7 @@ export const ACHIEVEMENT_DEFS: AchievementDef[] = [
   {
     id: "quiz_250",
     title: "大師博學",
-    desc: "累計答對 250 題，橫跨 76 題精編庫與 78 張動態盲測。",
+    desc: "累計答對 250 題，橫跨 112 題精編庫與 78 張動態盲測。",
     category: "quiz",
     categoryLabel: "答題里程碑",
     rarity: "mythic",

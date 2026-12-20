@@ -7,6 +7,9 @@ import {
   getMinorNumerologyStage,
   getTarotArtworkPath,
   getTarotEsotericMeta,
+  getTarotYesNoTiming,
+  TAROT_YES_NO_LABEL,
+  type TarotYesNoPolarity,
   getTarotVisualSymbolism,
   TAROT_78_DECK,
   type TarotCardDef,
@@ -121,6 +124,7 @@ function CardDetailContent({
     () => getTarotEsotericMeta(card.id, card.suit, card.number, card.element),
     [card.id, card.suit, card.number, card.element]
   );
+  const yesNoMeta = useMemo(() => getTarotYesNoTiming(card.id), [card.id]);
   const kabbalah = useMemo(
     () =>
       getCardKabbalahProfile({
@@ -273,6 +277,44 @@ function CardDetailContent({
               {card.classicalEssence}
             </blockquote>
           )}
+
+          {/* Structured Yes/No Polarity, Timing & Shadow Pitfall (78-Card Standard Schema) */}
+          {yesNoMeta && (() => {
+            const polarityTone = (p: TarotYesNoPolarity) =>
+              p === "yes"
+                ? "text-[var(--accent-jade)]"
+                : p === "no"
+                ? "text-[var(--accent-cinnabar)]"
+                : "text-[var(--accent-gold)]";
+            return (
+              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] p-3.5 space-y-2.5">
+                <div className="grid grid-cols-3 gap-2.5 text-[12px]">
+                  <div>
+                    <div className="text-[11.5px] text-[var(--text-muted)]">正位傾向</div>
+                    <div className={`font-semibold mt-0.5 ${polarityTone(yesNoMeta.yesNo)}`}>
+                      {TAROT_YES_NO_LABEL[yesNoMeta.yesNo]}
+                    </div>
+                  </div>
+                  <div>
+                    <div className="text-[11.5px] text-[var(--text-muted)]">逆位傾向</div>
+                    <div className={`font-semibold mt-0.5 ${polarityTone(yesNoMeta.yesNoReversed)}`}>
+                      {TAROT_YES_NO_LABEL[yesNoMeta.yesNoReversed]}
+                    </div>
+                  </div>
+                  <div>
+                    <div className="text-[11.5px] text-[var(--text-muted)]">時機節奏</div>
+                    <div className="font-semibold text-[var(--text-main)] mt-0.5 leading-snug">
+                      {yesNoMeta.timing}
+                    </div>
+                  </div>
+                </div>
+                <div className="pt-2 border-t border-[var(--border-subtle)] text-[12.5px] text-[var(--text-secondary)] leading-relaxed">
+                  <span className="font-semibold text-[var(--accent-cinnabar)]">盲點提醒：</span>
+                  {yesNoMeta.shadowPitfall}
+                </div>
+              </div>
+            );
+          })()}
         </div>
       </div>
 

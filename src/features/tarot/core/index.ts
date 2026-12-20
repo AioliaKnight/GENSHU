@@ -40,3 +40,10 @@ export {
   buildFullSpreadReading,
   buildSpreadPositionReadings,
 } from "@/lib/data/tarotPositionReadingDB";
+export {
+  TAROT_78_YES_NO_TIMING,
+  TAROT_YES_NO_LABEL,
+  getTarotYesNoTiming,
+  type TarotYesNoPolarity,
+  type TarotYesNoTimingMeta,
+} from "@/lib/data/tarotYesNoTimingDB";

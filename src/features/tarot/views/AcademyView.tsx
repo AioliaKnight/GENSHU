@@ -733,7 +733,7 @@ export function AcademyView() {
               塔羅學院・系統知識與高階實戰測驗
             </h2>
             <p className="text-[13.5px] text-[var(--text-secondary)] mt-1 leading-[1.7]">
-              結合 1909 偉特圖像化「逆位解讀九式」、四層解牌權重與元素交互、提問改寫教練、Leitner 5 箱隨機翻卡與 102 題 11 模式實戰測驗（含找碴避坑）。
+              結合 1909 偉特圖像化「逆位解讀九式」、四層解牌權重與元素交互、提問改寫教練、Leitner 5 箱隨機翻卡與 112 題 11 模式零套話實戰測驗（含找碴避坑）。
             </p>
           </div>
           <div className="inline-flex items-center gap-2 rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] px-3 py-2 shrink-0">
