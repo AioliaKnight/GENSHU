@@ -20,6 +20,7 @@
 import type { ZiWeiPalaceView, ZiWeiResult } from "../types";
 import { computeZiWeiFlyingSiHua, type ZiWeiPalaceShort } from "./ziweiSiHuaFeiXingDB";
 import { findZiWeiPalace, formatZiWeiPalaceName, matchDualStarCombo } from "./ziweiSynthesisDB";
+import { SIX_DOMAIN_CANON_DB, SIHUA_SIX_DOMAIN_MATRIX, ZIWEI_STAR_DOMAIN_DEEP_DB, type SiHuaKind } from "./ziweiSixDomainsCanonDB";
 
 export type SixDomainId = "career" | "wealth" | "love" | "migration" | "mind" | "assets";
 
@@ -148,6 +149,16 @@ export const ZIWEI_STAR_SIX_ARENAS_DB: Record<string, StarSixArenaEntry> = {
   },
 };
 
+export interface ZiWeiDomainFlyingTrace {
+  sihua: SiHuaKind;
+  star: string;
+  targetPalace: string;
+  targetIndex: number;
+  isSelf: boolean;
+  clashPalace?: string;
+  domainMeaning: string;
+}
+
 export interface ZiWeiLifeArenaDossier {
   id: SixDomainId;
   label: string;
@@ -156,11 +167,36 @@ export interface ZiWeiLifeArenaDossier {
   starsLabel: string;
   headline: string;
   tone: "jade" | "gold" | "cinnabar" | "indigo";
+  score: number;
+  axisLabel: string;
+  oppositePalaceName: string;
+  oppositePalaceIndex: number;
+  oppositeStarsLabel: string;
   signalBadges: string[];
   summary: string;
   strength: string;
   watchout: string;
   action: string;
+  classicalCanon: {
+    source: string;
+    verse: string;
+    heartMethod: string;
+  };
+  deepMonograph: {
+    coreMechanism: string;
+    axisInteraction: string;
+    flyingStarNarrative: string;
+    timingResonance: string;
+  };
+  starBlindspot: string;
+  starLeverage: string;
+  flyingTraces: ZiWeiDomainFlyingTrace[];
+  lifeStages: {
+    stage: string;
+    ageHint: string;
+    guidance: string;
+  }[];
+  decisionChecklist: string[];
 }
 
 const SIX_BENEFICS = new Set(["左輔", "右弼", "文昌", "文曲", "天魁", "天鉞"]);
@@ -567,6 +603,109 @@ export function buildZiWeiSixDomainsV2(ziwei: ZiWeiResult): ZiWeiLifeArenaDossie
       }
     }
 
+    // 3. Expanded Classical Canon, Deep Star Monograph, Axis Interaction, 4-Vector Flying Traces & Life Stages (v12.145)
+    const canon = SIX_DOMAIN_CANON_DB[sp.id];
+    const oppPalace = findZiWeiPalace(ziwei.palaces, canon.oppositePalaceName);
+    const oppMajor = oppPalace.majorStars;
+    const oppositeStarsLabel =
+      oppMajor.map((s) => `${s.name}${s.brightness ? `(${s.brightness})` : ""}${s.borrowed ? "借" : ""}`).join("・") ||
+      "空宮借星";
+
+    // Deterministic 0-100 structural score for this domain
+    let rawScore = 68;
+    rawScore += Math.min(12, brightMajor.length * 7);
+    rawScore -= Math.min(10, dimMajor.length * 5);
+    rawScore += Math.min(10, nativeBen.length * 5 + Math.min(2, sfBen.length) * 2);
+    rawScore -= Math.min(12, nativeMal.length * 5);
+    if (nativeLu) rawScore += 6;
+    if (nativeQuan) rawScore += 5;
+    if (nativeKe) rawScore += 4;
+    if (nativeJi) rawScore -= 7;
+    if (hasLuCun) rawScore += 4;
+    if (hasTianMa && (sp.id === "wealth" || sp.id === "migration" || sp.id === "career")) rawScore += 3;
+    if (hasKongJie && (sp.id === "wealth" || sp.id === "assets")) rawScore -= 4;
+    if (p.isEmptyPalace) rawScore -= 2;
+    const score = Math.max(42, Math.min(96, Math.round(rawScore)));
+
+    const primaryDeep = primaryStar ? ZIWEI_STAR_DOMAIN_DEEP_DB[primaryStar]?.[sp.id] : undefined;
+    const secondaryDeep = secondaryStar && !p.isEmptyPalace ? ZIWEI_STAR_DOMAIN_DEEP_DB[secondaryStar]?.[sp.id] : undefined;
+
+    const coreMechanism = primaryDeep
+      ? `${p.isEmptyPalace ? `本宮為空宮，借對宮【${formatZiWeiPalaceName(p.borrowedFrom || canon.oppositePalaceName)}】之【${primaryStar}】七成氣機：` : ""}${primaryDeep.mechanism}${secondaryDeep ? ` 同宮並見【${secondaryStar}】協同調頻：${secondaryDeep.mechanism}` : ""}`
+      : `${summary} 本宮格局重視三方四正動態借勢，順應環境資源與團隊互補即可放大成果。`;
+
+    const starBlindspot = primaryDeep?.blindspot || watchout;
+    const starLeverage = primaryDeep?.leverage || action;
+
+    const axisInteraction = `${canon.axisPrinciple} 你此盤【${sp.target}】坐「${
+      allMajor.map((s) => s.name).join("・") || "空宮借星"
+    }」，對宮【${canon.oppositePalaceName}】呼應「${oppositeStarsLabel}」${
+      sfBen.length > 0 ? `，三方四正更匯聚【${sfBen.slice(0, 3).join("、")}】助力` : ""
+    }${sfMal.length > 0 ? `，同時承受【${sfMal.slice(0, 2).join("、")}】磨練張力` : ""}。`;
+
+    const flyingTraces: ZiWeiDomainFlyingTrace[] = (fly?.traces || []).map((tr) => {
+      const targetFull = fmtShortPal(tr.targetPalaceShort);
+      const targetPal = findZiWeiPalace(ziwei.palaces, targetFull);
+      const sihuaKey = tr.sihua as SiHuaKind;
+      return {
+        sihua: sihuaKey,
+        star: tr.star,
+        targetPalace: targetFull,
+        targetIndex: targetPal.index,
+        isSelf: tr.isSelfTransform,
+        clashPalace: tr.clashPalace ? fmtShortPal(tr.clashPalace) : undefined,
+        domainMeaning: SIHUA_SIX_DOMAIN_MATRIX[sp.id][sihuaKey],
+      };
+    });
+
+    const quanTr = fly?.traces.find((t) => t.sihua === "化權");
+    const keTr = fly?.traces.find((t) => t.sihua === "化科");
+    const flyingStarNarrative =
+      luTr && jiTr
+        ? `以【${sp.target}】宮干「${p.heavenlyStem}」起飛星：化祿（${luTr.star}）入【${fmtShortPal(luTr.targetPalaceShort)}】，代表本領域最順暢的資源與收益出口；${
+            quanTr ? `化權（${quanTr.star}）入【${fmtShortPal(quanTr.targetPalaceShort)}】強化主導力，` : ""
+          }${
+            keTr ? `化科（${keTr.star}）入【${fmtShortPal(keTr.targetPalaceShort)}】累積口碑貴人；` : ""
+          }化忌（${jiTr.star}）落【${fmtShortPal(jiTr.targetPalaceShort)}】${
+            jiTr.isSelfTransform
+              ? "（自化忌，代表能量易在宮內消耗或反覆自我推翻）"
+              : jiTr.clashPalace
+              ? `並直沖【${fmtShortPal(jiTr.clashPalace)}】，提醒此軸線須設好停損與緩衝界線`
+              : ""
+          }。`
+        : "本宮飛星平順，宜循本命主星節奏穩健累積。";
+
+    const decPalaceName = ziwei.targetYearInfo.decadalPalace || "";
+    const yrPalaceName = ziwei.targetYearInfo.yearlyPalace || "";
+    const yrNum = ziwei.targetYearInfo.year;
+    const isDecHit = decPalaceName.includes(sp.target.replace("宮", "")) || decPalaceName.includes(canon.oppositePalaceName.replace("宮", ""));
+    const isYrHit = yrPalaceName.includes(sp.target.replace("宮", "")) || yrPalaceName.includes(canon.oppositePalaceName.replace("宮", ""));
+    const timingResonance = isDecHit || isYrHit
+      ? `當前大限走【${decPalaceName || "本命大限"}】、${yrNum} 流年走【${yrPalaceName || "流年命宮"}】，正好直接引動本專論所在的【${canon.axisName}】軸線！今年此領域屬於「高度顯化關鍵期」，建議優先執行下方決策清單與槓桿策略。`
+      : `當前大限【${decPalaceName || "本命大限"}】與 ${yrNum} 流年【${yrPalaceName || "流年命宮"}】（流年壓力 ${ziwei.targetYearInfo.pressureScore}/100）為本專論提供外部背景節奏：${
+          ziwei.targetYearInfo.pressureScore >= 68
+            ? "今年大環境考驗偏強，此領域宜採「守正固本、先驗證再擴張」策略。"
+            : "今年外部阻力相對溫和，適合順勢累積此領域的代表作與長期籌碼。"
+        }`;
+
+    const lifeStages = [
+      {
+        stage: "早年打底期",
+        ageHint: "約 20–32 歲",
+        guidance: `${canon.stageBlueprints.early}${nativeMal.length > 0 ? "（早年因見煞星歷練較早，反而能比同齡更早淬鍊出實戰韌性。）" : ""}`,
+      },
+      {
+        stage: "壯年攻堅期",
+        ageHint: "約 33–48 歲",
+        guidance: `${canon.stageBlueprints.mid}${nativeLu || nativeQuan ? "（本宮帶生年祿權加持，中年進入主場放量窗口，宜果斷擴大戰果。）" : ""}`,
+      },
+      {
+        stage: "熟年收成期",
+        ageHint: "49 歲以後",
+        guidance: `${canon.stageBlueprints.late}${brightMajor.length > 0 ? "（主星廟旺有根，越到後期口碑與底氣越見深厚。）" : ""}`,
+      },
+    ];
+
     return {
       id: sp.id,
       label: sp.label,
@@ -577,11 +716,32 @@ export function buildZiWeiSixDomainsV2(ziwei: ZiWeiResult): ZiWeiLifeArenaDossie
         "空宮借星",
       headline,
       tone,
-      signalBadges: signalBadges.slice(0, 3),
+      score,
+      axisLabel: canon.axisName,
+      oppositePalaceName: canon.oppositePalaceName,
+      oppositePalaceIndex: oppPalace.index,
+      oppositeStarsLabel,
+      signalBadges: signalBadges.slice(0, 4),
       summary,
       strength,
       watchout,
       action,
+      classicalCanon: {
+        source: canon.classicalSource,
+        verse: canon.verse,
+        heartMethod: canon.heartMethod,
+      },
+      deepMonograph: {
+        coreMechanism,
+        axisInteraction,
+        flyingStarNarrative,
+        timingResonance,
+      },
+      starBlindspot,
+      starLeverage,
+      flyingTraces,
+      lifeStages,
+      decisionChecklist: [...canon.decisionChecklist],
     };
   });
 }

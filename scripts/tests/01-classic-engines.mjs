@@ -2681,4 +2681,41 @@ export async function run(ctx) {
     assert.ok(["順勢擴張", "穩中求進", "結構轉型", "先守後攻"].includes(posture.annualStance.stance));
     assert.ok(posture.annualStance.actionLine.length > 0);
   });
+
+  await test("90. ZiWei Six Life-Domain Classical Canon DB (252 Deep Insights) & Enriched Monograph Synthesizer (v12.145)", async () => {
+    const {
+      SIX_DOMAIN_CANON_DB,
+      ZIWEI_STAR_DOMAIN_DEEP_DB,
+      SIHUA_SIX_DOMAIN_MATRIX,
+    } = await import("@/lib/data/ziweiSixDomainsCanonDB");
+    const { buildZiWeiSixDomainsV2 } = await import("@/lib/data/ziweiSixDomainsDB");
+    const { calculateZiWei } = await import("@/lib/engines/ziweiEngine");
+
+    const domainKeys = ["career", "wealth", "love", "migration", "mind", "assets"];
+    assert.equal(Object.keys(SIX_DOMAIN_CANON_DB).length, 6, "Must cover all 6 domain canons");
+    assert.equal(Object.keys(ZIWEI_STAR_DOMAIN_DEEP_DB).length, 14, "Must cover all 14 major stars");
+    let totalInsights = 0;
+    for (const [star, map] of Object.entries(ZIWEI_STAR_DOMAIN_DEEP_DB)) {
+      for (const dk of domainKeys) {
+        const entry = map[dk];
+        assert.ok(entry && entry.mechanism.length > 20 && entry.blindspot.length > 15 && entry.leverage.length > 15, `Incomplete insight for ${star}.${dk}`);
+        totalInsights += 3;
+      }
+    }
+    assert.equal(totalInsights, 252, "Must provide 14 stars × 6 domains × 3 dimensions = 252 deep insights");
+    assert.equal(Object.keys(SIHUA_SIX_DOMAIN_MATRIX).length, 6);
+
+    const zw = calculateZiWei(sampleInput);
+    const six = buildZiWeiSixDomainsV2(zw);
+    assert.equal(six.length, 6);
+    for (const d of six) {
+      assert.ok(d.score >= 42 && d.score <= 96, `Score out of range for ${d.id}`);
+      assert.ok(d.classicalCanon.verse.length > 10 && d.classicalCanon.heartMethod.length > 20);
+      assert.ok(d.deepMonograph.coreMechanism.length > 25 && d.deepMonograph.axisInteraction.length > 25);
+      assert.ok(d.deepMonograph.flyingStarNarrative.length > 20 && d.deepMonograph.timingResonance.length > 20);
+      assert.equal(d.flyingTraces.length, 4, `Domain ${d.id} must compute all 4 flying-star traces`);
+      assert.equal(d.lifeStages.length, 3, `Domain ${d.id} must provide 3 life stages`);
+      assert.equal(d.decisionChecklist.length, 3, `Domain ${d.id} must provide 3 decision checkpoints`);
+    }
+  });
 }

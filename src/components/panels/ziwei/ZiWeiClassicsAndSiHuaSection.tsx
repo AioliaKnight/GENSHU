@@ -13,6 +13,7 @@ import { matchTaiweiGusuiCanons } from "@/lib/data/ziweiTaiweiGusuiCanonDB";
 import { findZiweiQintianInsights } from "@/lib/data/ziweiQintianZihuaModernDB";
 import { computeZiWeiFlyingSiHua } from "@/lib/data/ziweiSiHuaFeiXingDB";
 import { buildZiWeiSixDomainsV2 } from "@/lib/data/ziweiSixDomainsDB";
+import { ZiWeiSixDomainsWorkbench } from "./ZiWeiSixDomainsWorkbench";
 import {
   summarizeChartAdjectiveStars,
   type ZiWeiAdjectiveCategory,
@@ -177,87 +178,12 @@ export function ZiWeiClassicsAndSiHuaSection({
         </div>
       </div>
 
-      {/* STUDIO TAB 1: Six Life Domains Thematic Synthesis (Topic-Pure V2) */}
+      {/* STUDIO TAB 1: Six Life Domains Master-Detail Monograph Workbench (v12.145) */}
       {studioTab === "six_domains" && (
-        <MotionStaggerGrid className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
-          {sixDomains.map((d) => {
-            const badgeTone =
-              d.tone === "jade"
-                ? "pill-jade"
-                : d.tone === "cinnabar"
-                ? "pill-cinnabar"
-                : d.tone === "indigo"
-                ? "pill-indigo"
-                : "pill-gold";
-            return (
-              <MotionStaggerItem key={d.id}>
-                <article className="surface-card card-interactive rounded-xl p-4 border border-[var(--border-subtle)] space-y-2.5 h-full flex flex-col justify-between text-xs">
-                  <div className="space-y-2">
-                    <div className="flex items-start justify-between gap-2">
-                      <div className="min-w-0">
-                        <div className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
-                          {d.label}
-                          <span className="ml-1.5 text-[11px] font-normal text-[var(--text-muted)]">
-                            · {d.palaceName}
-                          </span>
-                        </div>
-                        <div className="text-[11px] tone-cinnabar font-bold mt-0.5">
-                          {d.starsLabel}
-                        </div>
-                      </div>
-                      <span className={`tag-slip text-xs font-bold shrink-0 ${badgeTone}`}>
-                        {d.headline}
-                      </span>
-                    </div>
-
-                    {d.signalBadges.length > 0 && (
-                      <div className="flex flex-wrap gap-1">
-                        {d.signalBadges.map((sig) => (
-                          <span
-                            key={sig}
-                            className="text-xs px-1.5 py-0.5 rounded-md surface-elevated border border-[var(--border-subtle)] text-[var(--text-muted)] font-semibold"
-                          >
-                            {sig}
-                          </span>
-                        ))}
-                      </div>
-                    )}
-
-                    <p className="text-[11.5px] leading-[1.72] text-[var(--text-main)]/92">
-                      {d.summary}
-                    </p>
-
-                    <div className="space-y-1.5 text-[11px] pt-1 border-t border-[var(--border-subtle)]/70">
-                      <div className="rounded-lg px-2.5 py-1.5 bg-[var(--accent-jade)]/8 border border-[var(--accent-jade)]/18 leading-relaxed text-[var(--text-main)]/92">
-                        <strong className="tone-jade">✦ 優勢：</strong>
-                        {d.strength}
-                      </div>
-                      <div className="rounded-lg px-2.5 py-1.5 bg-[var(--accent-cinnabar)]/6 border border-[var(--accent-cinnabar)]/18 leading-relaxed text-[var(--text-main)]/92">
-                        <strong className="tone-cinnabar">▸ 留意：</strong>
-                        {d.watchout}
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="pt-2 border-t border-[var(--border-subtle)]/70 space-y-1.5">
-                    <p className="text-[11px] leading-relaxed tone-indigo font-medium">
-                      ▸ {d.action}
-                    </p>
-                    <div className="flex justify-end">
-                      <button
-                        type="button"
-                        onClick={() => onJumpToPalaceAndFocus(d.palaceIndex)}
-                        className="text-xs font-bold tone-cinnabar hover:underline cursor-pointer"
-                      >
-                        定位{d.palaceName} ▸
-                      </button>
-                    </div>
-                  </div>
-                </article>
-              </MotionStaggerItem>
-            );
-          })}
-        </MotionStaggerGrid>
+        <ZiWeiSixDomainsWorkbench
+          domains={sixDomains}
+          onJumpToPalaceAndFocus={onJumpToPalaceAndFocus}
+        />
       )}
 
       {/* STUDIO TAB 2: Unified Northern-School Flying SiHua (本命/大限/流年) + Hua Ji Alerts & Empty Palaces */}

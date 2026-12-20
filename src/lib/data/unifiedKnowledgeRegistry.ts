@@ -93,6 +93,7 @@ import { FENGSHUI_TAKASHIMA_VEDIC_MODERN_18_DB } from "./fengShuiShenTakashimaVe
 import { BAZI_LANJIANG_YUZHAO_24_DB } from "./baziLanjiangYuzhaoCanonDB";
 import { ZIWEI_DOUSHU_GUJI_20_DB } from "./ziweiDoushuGujiCanonDB";
 import { ZIWEI_TWELVE_PALACE_CANONS, ZIWEI_STAR_CLASSICAL_BASIS_DB } from "./ziweiPalaceCanonDB";
+import { SIX_DOMAIN_CANON_DB, ZIWEI_STAR_DOMAIN_DEEP_DB } from "./ziweiSixDomainsCanonDB";
 import { ASTRO_FIRMICUS_MANILIUS_18_DB } from "./astroFirmicusManiliusCanonDB";
 import { BAZI_TEMPORAL_HARD_RULES } from "./baziTemporalHardRulesDB";
 import { VEDIC_NAVAMSHA_12_DB, VEDIC_SADE_SATI_PHASES_DB, VEDIC_TITHI_30_DB, VEDIC_YOGA_27_DB } from "./vedicPanchangDB";
@@ -275,7 +276,7 @@ export function getKnowledgeBaseStats(): KnowledgeBaseStats {
         Object.keys(ZIWEI_SIHUA_48_DB).length +
         ZIWEI_DUAL_STAR_24_DB.length +
         ZIWEI_SIXTY_STAR_SYSTEMS_DB.length +
-        TAIWEI_GUSUI_20_CANONS.length + ZIWEI_QINTIAN_ZIHUA_MODERN_20_DB.length + ZIWEI_DOUSHU_GUJI_20_DB.length + Object.keys(ZIWEI_TWELVE_PALACE_CANONS).length + Object.keys(ZIWEI_STAR_CLASSICAL_BASIS_DB).length,
+        TAIWEI_GUSUI_20_CANONS.length + ZIWEI_QINTIAN_ZIHUA_MODERN_20_DB.length + ZIWEI_DOUSHU_GUJI_20_DB.length + Object.keys(ZIWEI_TWELVE_PALACE_CANONS).length + Object.keys(ZIWEI_STAR_CLASSICAL_BASIS_DB).length + Object.keys(SIX_DOMAIN_CANON_DB).length + Object.keys(ZIWEI_STAR_DOMAIN_DEEP_DB).length * 6,
       domain: "紫微古賦",
     },
     {
@@ -1605,6 +1606,26 @@ export function searchUnifiedKnowledge(rawQuery: string, limit = 18): UnifiedSea
         subtitle: lj.originalVerse,
         snippet: `${lj.plainReadings[0]} 轉圜：${lj.mitigationCondition}`,
         targetTab: "jiazi",
+      });
+    }
+  }
+
+  for (const dm of Object.values(SIX_DOMAIN_CANON_DB)) {
+    if (
+      dm.title.includes(q) ||
+      dm.palaceName.includes(q) ||
+      dm.axisName.includes(q) ||
+      dm.classicalSource.includes(q) ||
+      dm.verse.includes(q) ||
+      dm.heartMethod.includes(q)
+    ) {
+      hits.push({
+        id: `zw-six-domain-${dm.domainKey}`,
+        source: dm.classicalSource,
+        title: `紫微六大人生專論・${dm.title}（${dm.axisName}）`,
+        subtitle: dm.verse,
+        snippet: dm.heartMethod,
+        targetTab: "ziwei",
       });
     }
   }

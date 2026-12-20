@@ -385,6 +385,7 @@ export function buildPersonalDeepProfile(params: {
   const zwLove = zwSix.find((d) => d.id === "love");
   const zwMigration = zwSix.find((d) => d.id === "migration");
   const zwAssets = zwSix.find((d) => d.id === "assets");
+  const zwMind = zwSix.find((d) => d.id === "mind");
   const zwMingSW = getPalacePureStrengthWatchout(ziwei, mingPalace.index);
   const zwHealthSW = getPalacePureStrengthWatchout(ziwei, healthPalace.index);
   const zwFriendsSW = getPalacePureStrengthWatchout(ziwei, friendsPalace.index);
@@ -428,6 +429,7 @@ export function buildPersonalDeepProfile(params: {
         `八字底盤上，【${dayPillar.ganZhi}】日柱於《三命通會》評為「${jiazi?.archetype || "本命根基"}」：${(jiazi?.classicalNote || "重誠信與自身原則").replace(/。+$/, "")}。結合【${dm.gan}${dm.element}】本元特質，${dmEd.gift} 配合紫微命宮【${mingMainStar}】（${mingStarInfo?.huaQi || "核心主星"}），${(mingStarInfo?.mingTrait || "對個人定位具明確要求").replace(/。+$/, "")}。`,
         `但中立來看，這套配置的反面代價同樣鮮明：${dmEd.shadow} 西洋星盤【水星${mercury?.sign || natalChart.sunSign}（第${mercury?.house || 1}宮）】雖給你敏捷思辨，【土星${saturn?.sign || "水瓶座"}（第${saturn?.house || 10}宮）】卻會反覆用現實挫折逼你戒掉僥倖心理。`,
         `人類圖一語道破你的原廠開關：身為【${humanDesign.type}（${humanDesign.profile} ${humanDesign.profileName}）】，順流靠【${hdAuthShort}】；只要心急搶快、為了迎合別人或證明自己拍板，必然很快掉進「${humanDesign.notSelf}」泥沼。`,
+        ...(zwMind ? [`紫微福德深層心法（${zwMind.classicalCanon.source}）：${zwMind.deepMonograph.coreMechanism} ${zwMind.deepMonograph.flyingStarNarrative}`] : []),
       ],
       practicalScenario: `${stemPb.personality.scenarioHook}；再依【${humanDesign.strategy}】與月亮${natalChart.moonSign}靜置一晚，若身體仍出現「${humanDesign.notSelf}」警訊，直接視為紅燈婉拒。`,
       redFlags: [
@@ -491,7 +493,7 @@ export function buildPersonalDeepProfile(params: {
         `今年三大進攻月【${topMonths.map((m) => m.monthLabel).join("、")}】全力推發表、提案與轉職談判。`,
       ],
       idealMatchOrTrack: `天賦變現主賽道：${ELEMENT_INDUSTRY[primaryXi]}`,
-      citations: [`八字 ${dm.patternName}`, `官祿宮 ${careerStars}`, `星盤天頂 ${natalChart.midheavenSign}`, `木星第${jupiter?.house || 10}宮`],
+      citations: [`八字 ${dm.patternName}`, `官祿宮 ${careerStars}`, `星盤天頂 ${natalChart.midheavenSign}`, `木星第${jupiter?.house || 10}宮`, ...(zwCareer ? [zwCareer.classicalCanon.source] : [])],
     },
     {
       key: "wealth",
@@ -547,7 +549,7 @@ export function buildPersonalDeepProfile(params: {
         `把高風險波段操作集中在喜用大運與旺運月，忌神月專心累積專業主動收入。`,
       ],
       idealMatchOrTrack: `財富加速器：${dm.strengthScore >= 52 ? "主動開拓＋波段收割" : "專業現金流＋長期資產定投"}（喜用：${dm.xiYong.join("、")}）`,
-      citations: [`八字 ${dm.strengthLabel}`, `紫微財帛 ${wealthStars}`, `田宅宮 ${propertyStars}`, `金星第${venus?.house || 12}宮`],
+      citations: [`八字 ${dm.strengthLabel}`, `紫微財帛 ${wealthStars}`, `田宅宮 ${propertyStars}`, `金星第${venus?.house || 12}宮`, ...(zwWealth ? [zwWealth.classicalCanon.source] : [])],
     },
     {
       key: "love",
@@ -595,7 +597,7 @@ export function buildPersonalDeepProfile(params: {
         `若一段關係讓你持續陷入「${humanDesign.notSelf}」情緒，立刻啟動誠實對話或止損。`,
       ],
       idealMatchOrTrack: `最合拍伴侶畫像：命局補【${dm.xiYong.join("／")}】氣場、情緒穩定、有獨立生活能力且重視承諾`,
-      citations: [`八字日支 ${dayPillar.zhi}`, `紫微夫妻宮 ${spouseStars}`, `金星${venus?.sign || ""}`, `月亮${natalChart.moonSign}`],
+      citations: [`八字日支 ${dayPillar.zhi}`, `紫微夫妻宮 ${spouseStars}`, `金星${venus?.sign || ""}`, `月亮${natalChart.moonSign}`, ...(zwLove ? [zwLove.classicalCanon.source] : [])],
     },
     {
       key: "health",
@@ -641,7 +643,7 @@ export function buildPersonalDeepProfile(params: {
         `在流年壓力較高的【${lowMonths.slice(0, 2).map((m) => m.monthLabel).join("、")}】安排年度健檢與固定運動課表。`,
       ],
       idealMatchOrTrack: `精力守護主軸：調護【${watchTcm.organ}】＋ 溫補【${weakTcm.organ}】`,
-      citations: [`五行強弱 ${strongestEl}旺/${weakestEl}弱`, `紫微疾厄宮 ${healthStars}`, `火星第${mars?.house || 6}宮`, `流年壓力 ${ziwei.targetYearInfo.pressureScore}`],
+      citations: [`五行強弱 ${strongestEl}旺/${weakestEl}弱`, `紫微疾厄宮 ${healthStars}`, `火星第${mars?.house || 6}宮`, `流年壓力 ${ziwei.targetYearInfo.pressureScore}`, ...(zwMind ? [zwMind.classicalCanon.source] : [])],
     },
     {
       key: "social",
@@ -691,7 +693,7 @@ export function buildPersonalDeepProfile(params: {
         `合夥分工前堅持「先小人後君子」，談清退出機制比談分紅比例更保護情誼。`,
       ],
       idealMatchOrTrack: `核心貴人畫像：務實履約、深耕【${primaryXi}／${secondaryXi}】領域且尊重邊界的長期主義者`,
-      citations: [`紫微遷移宮 ${travelStars}`, `紫微交友宮 ${friendsStars}`, `人類圖 ${humanDesign.profile}`, `喜用 ${dm.xiYong.join("・")}`],
+      citations: [`紫微遷移宮 ${travelStars}`, `紫微交友宮 ${friendsStars}`, `人類圖 ${humanDesign.profile}`, `喜用 ${dm.xiYong.join("・")}`, ...(zwMigration ? [zwMigration.classicalCanon.source] : [])],
     },
   ];
 

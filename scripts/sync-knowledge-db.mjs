@@ -307,6 +307,7 @@ async function auditLocalDatabases() {
     "ziweiSiHuaFeiXingDB.ts",
     "ziweiSynthesisDB.ts",
     "ziweiSixDomainsDB.ts",
+    "ziweiSixDomainsCanonDB.ts",
     "ziweiTwelvePalacesDB.ts",
     "baziShenShaCanonDB.ts",
     "astroClassicsCanonDB.ts",
@@ -608,6 +609,13 @@ async function auditLocalDatabases() {
   const zwStarBasisCount = (zwPalTxt.match(/starName:\s*"[^"]+"/g) || []).length;
   if (zwPalCount !== 12 || zwStarBasisCount !== 14) {
     throw new Error(`Expected 12 ZiWei palace canons & 14 star bases, found ${zwPalCount}/${zwStarBasisCount}`);
+  }
+
+  const zwSixCanonTxt = fs.readFileSync(path.join(DATA_DIR, "ziweiSixDomainsCanonDB.ts"), "utf8");
+  const zwSixCanonCount = (zwSixCanonTxt.match(/domainKey:\s*"[^"]+"/g) || []).length;
+  const zwSixMechCount = (zwSixCanonTxt.match(/mechanism:\s*"[^"]+"/g) || []).length;
+  if (zwSixCanonCount !== 6 || zwSixMechCount !== 84) {
+    throw new Error(`Expected 6 ZiWei six-domain canons & 84 star-domain deep profiles, found ${zwSixCanonCount}/${zwSixMechCount}`);
   }
 
   const fmTxt = fs.readFileSync(path.join(DATA_DIR, "astroFirmicusManiliusCanonDB.ts"), "utf8");
