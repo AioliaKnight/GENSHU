@@ -1,9 +1,14 @@
 #!/usr/bin/env python3
 """
-GENSHU · 玄樞 — Plan A Tarot Deck Compositor
+GENSHU · 玄樞 — Plan A Tarot Deck Compositor (Zero-Occlusion Museum Mat Edition)
 Decouples borderless 1909 Rider-Waite-Smith artwork (<raw_dir>/<id>.jpg)
 from the unified obsidian-black & satin champagne-gold Master Frame
 (scripts/tarot-assets/master-frame.png) and genuine Cinzel typography.
+
+Artwork is mounted inside the exact zero-occlusion 2:3 inner window
+(564x846 at x=[118..682], y=[167..1013]) framed by a recessed satin
+champagne-gold hairline bezel on a deep obsidian mat, ensuring ZERO
+pixels of artwork are covered by top/bottom plaques or corner ornaments.
 
 Usage:
   python3 scripts/compose-tarot-deck.py --cards cups-1 swords-1 pentacles-1
@@ -26,10 +31,11 @@ DB_PATH = ROOT / "src/lib/data/tarot78DB.ts"
 CINZEL_BOLD = "/usr/share/fonts/truetype/remy-style-packs/Cinzel-Bold.ttf"
 CINZEL_REG = "/usr/share/fonts/truetype/remy-style-packs/Cinzel-Regular.ttf"
 
-# Inner transparent window of master-frame.png (800x1200)
-WIN_X0, WIN_Y0, WIN_X1, WIN_Y1 = 94, 124, 706, 1108
-WIN_W = WIN_X1 - WIN_X0
-WIN_H = WIN_Y1 - WIN_Y0
+# Exact zero-occlusion 2:3 artwork viewport inside master-frame.png (800x1200)
+# 0 opaque pixels from master-frame.png overlap [118..682] x [167..1013]
+WIN_X0, WIN_Y0, WIN_X1, WIN_Y1 = 118, 167, 682, 1013
+WIN_W = WIN_X1 - WIN_X0  # 564 px
+WIN_H = WIN_Y1 - WIN_Y0  # 846 px (exact 2:3 ratio)
 
 # Top & bottom plaque centers (measured from master-frame.png 800x1200)
 TOP_PLAQUE_CY = 90
@@ -139,14 +145,12 @@ def render_gold_text(
 
     mask = mask_hi.resize(canvas.size, Image.Resampling.LANCZOS)
 
-    # Subtle recessed dark shadow (+2px down)
     shadow = mask.filter(ImageFilter.GaussianBlur(radius=1.2))
     shadow_layer = Image.new("RGBA", canvas.size, (6, 5, 4, 0))
     shadow_alpha = shadow.point(lambda p: int(p * 0.85))
     shadow_layer.putalpha(shadow_alpha)
     canvas.alpha_composite(shadow_layer, dest=(0, 2))
 
-    # Satin champagne-gold vertical metallic gradient matching card-back v12.185
     ys = np.arange(canvas.height, dtype=np.float32)
     t = np.clip((ys - (cy - size * 0.45)) / max(1.0, size * 0.9), 0.0, 1.0)
     r = np.where(t < 0.45, 232 - (232 - 198) * (t / 0.45), 198 - (198 - 148) * ((t - 0.45) / 0.55))
@@ -161,6 +165,22 @@ def render_gold_text(
 
     gold_layer = Image.fromarray(grad, mode="RGBA")
     canvas.alpha_composite(gold_layer)
+
+
+def draw_inner_gold_bezel(canvas: Image.Image) -> None:
+    """Draw a crisp museum-grade satin champagne-gold hairline bezel around the artwork window."""
+    overlay = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
+    draw = ImageDraw.Draw(overlay)
+    # Outer dark groove
+    draw.rectangle([WIN_X0 - 4, WIN_Y0 - 4, WIN_X1 + 3, WIN_Y1 + 3], outline=(10, 9, 8, 240), width=1)
+    # Satin champagne-gold hairline frame (2px)
+    draw.rectangle([WIN_X0 - 3, WIN_Y0 - 3, WIN_X1 + 2, WIN_Y1 + 2], outline=(188, 162, 118, 255), width=2)
+    # Top/left subtle specular highlight
+    draw.line([(WIN_X0 - 3, WIN_Y0 - 3), (WIN_X1 + 2, WIN_Y0 - 3)], fill=(224, 200, 154, 220), width=1)
+    draw.line([(WIN_X0 - 3, WIN_Y0 - 3), (WIN_X0 - 3, WIN_Y1 + 2)], fill=(214, 188, 142, 200), width=1)
+    # Inner recessed shadow keyline (1px outside artwork, zero overlap on artwork)
+    draw.rectangle([WIN_X0 - 1, WIN_Y0 - 1, WIN_X1, WIN_Y1], outline=(18, 16, 14, 235), width=1)
+    canvas.alpha_composite(overlay)
 
 
 def trim_edges(img: Image.Image, ratio: float) -> Image.Image:
@@ -201,8 +221,10 @@ def compose_card(
         art = trim_edges(art, trim)
     fitted = fit_cover(art, WIN_W, WIN_H)
 
+    # Deep obsidian mat background matching card-back v12.185
     canvas = Image.new("RGBA", frame.size, (18, 17, 15, 255))
     canvas.paste(fitted, (WIN_X0, WIN_Y0))
+    draw_inner_gold_bezel(canvas)
     canvas.alpha_composite(frame)
 
     top_numeral, bot_title = meta[card_id]
