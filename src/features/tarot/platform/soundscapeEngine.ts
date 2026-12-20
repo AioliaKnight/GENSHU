@@ -20,14 +20,14 @@ export const TAROT_SOUNDSCAPE_CATALOG: Array<{
   {
     id: "starlight_pad",
     label: "星夜弦音",
-    desc: "五聲調式空靈長音與緩慢呼吸濾波，陪伴深度解牌",
+    desc: "AI 創作《Midnight Arcana》3 分鐘五聲豎琴、溫潤弦樂與頌缽泛音",
     audioUrl: "/tarot/audio/starlight_pad.mp3",
-    aiMastered: false,
+    aiMastered: true,
   },
   {
     id: "soft_rain",
     label: "細雨書房",
-    desc: "柔密窗雨白噪與清脆水滴泛音，專注閱讀與書寫日誌",
+    desc: "柔密窗雨白噪與清脆水滴泛音（離線合成引擎），專注閱讀與書寫日誌",
     audioUrl: "/tarot/audio/soft_rain.mp3",
     aiMastered: false,
   },
@@ -37,7 +37,41 @@ const AI_SFX_URLS: Partial<Record<TarotRitualTone, string>> = {
   chime: "/tarot/audio/sfx-chime.mp3",
 };
 
+const CROSSFADE_SECONDS = 3.5;
+const TRACK_ORDER: TarotSoundscapeId[] = [
+  "singing_bowl",
+  "starlight_pad",
+  "soft_rain",
+];
+
 let sharedAudioCtx: AudioContext | null = null;
+let autoNextEnabled = true;
+let preferredVolume = 0.45;
+let onTrackChangeListener: ((track: TarotSoundscapeId) => void) | null = null;
+
+export function setTarotAmbientAutoNext(enabled: boolean): void {
+  autoNextEnabled = enabled;
+}
+
+export function getTarotAmbientAutoNext(): boolean {
+  return autoNextEnabled;
+}
+
+export function getNextSoundscapeId(current: TarotSoundscapeId): TarotSoundscapeId {
+  const aiTracks = TRACK_ORDER.filter((id) => {
+    const meta = TAROT_SOUNDSCAPE_CATALOG.find((t) => t.id === id);
+    return Boolean(meta?.aiMastered);
+  });
+  const pool = aiTracks.length >= 2 ? aiTracks : TRACK_ORDER;
+  const idx = pool.indexOf(current);
+  return pool[(idx + 1) % pool.length];
+}
+
+export function onTarotAmbientTrackChange(
+  cb: ((track: TarotSoundscapeId) => void) | null
+): void {
+  onTrackChangeListener = cb;
+}
 
 function getAudioContext(): AudioContext | null {
   if (typeof window === "undefined") return null;
@@ -186,9 +220,6 @@ function playSynthRitualTone(kind: TarotRitualTone): void {
   }
 }
 
-/**
- * AI-Mastered Ritual SFX with automatic offline Web Audio fallback
- */
 export function playTarotRitualTone(kind: TarotRitualTone): void {
   const aiUrl = AI_SFX_URLS[kind];
   if (aiUrl && typeof window !== "undefined") {
@@ -210,16 +241,71 @@ interface ActiveAmbientSession {
   track: TarotSoundscapeId;
   sourceKind: "ai-audio" | "synth";
   audioEl?: HTMLAudioElement;
+  nextEl?: HTMLAudioElement;
   fadeTimer?: number;
+  monitorTimer?: number;
+  crossfading?: boolean;
   masterGain?: GainNode;
   stopCallbacks: Array<() => void>;
   timers: number[];
 }
 
 let activeAmbient: ActiveAmbientSession | null = null;
+let visibilityBound = false;
 
 function clampVolume(v: number): number {
   return Math.max(0.05, Math.min(1, v));
+}
+
+function updateMediaSession(track: TarotSoundscapeId, playing: boolean): void {
+  if (typeof navigator === "undefined" || !("mediaSession" in navigator)) return;
+  try {
+    const meta = TAROT_SOUNDSCAPE_CATALOG.find((t) => t.id === track);
+    if (typeof MediaMetadata !== "undefined" && meta) {
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: meta.label,
+        artist: "GENSHU | TAROT 療癒聲景",
+        album: "Celestial Oracles",
+      });
+    }
+    navigator.mediaSession.playbackState = playing ? "playing" : "paused";
+    navigator.mediaSession.setActionHandler("play", () => {
+      if (activeAmbient?.sourceKind === "ai-audio" && activeAmbient.audioEl) {
+        activeAmbient.audioEl.play().catch(() => {});
+      } else {
+        startTarotAmbient(track, preferredVolume);
+      }
+    });
+    navigator.mediaSession.setActionHandler("pause", () => {
+      stopTarotAmbient();
+    });
+    navigator.mediaSession.setActionHandler("nexttrack", () => {
+      const next = getNextSoundscapeId(track);
+      startTarotAmbient(next, preferredVolume);
+      onTrackChangeListener?.(next);
+    });
+  } catch {
+    // ignore unsupported media session actions
+  }
+}
+
+function bindVisibilityGuard(): void {
+  if (visibilityBound || typeof document === "undefined") return;
+  visibilityBound = true;
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState !== "visible") return;
+    if (sharedAudioCtx && sharedAudioCtx.state === "suspended" && activeAmbient) {
+      sharedAudioCtx.resume().catch(() => {});
+    }
+    if (
+      activeAmbient?.sourceKind === "ai-audio" &&
+      activeAmbient.audioEl &&
+      activeAmbient.audioEl.paused &&
+      !activeAmbient.crossfading
+    ) {
+      activeAmbient.audioEl.play().catch(() => {});
+    }
+  });
 }
 
 function stopSynthSession(session: ActiveAmbientSession): void {
@@ -251,26 +337,29 @@ function stopSynthSession(session: ActiveAmbientSession): void {
 
 function stopAiAudioSession(session: ActiveAmbientSession): void {
   if (session.fadeTimer) window.clearInterval(session.fadeTimer);
-  const el = session.audioEl;
-  if (!el) return;
-  const startVol = el.volume;
-  let step = 0;
-  const steps = 8;
-  const fadeOut = window.setInterval(() => {
-    step += 1;
-    el.volume = Math.max(0, startVol * (1 - step / steps));
-    if (step >= steps) {
-      window.clearInterval(fadeOut);
-      el.pause();
-      el.currentTime = 0;
-    }
-  }, 45);
+  if (session.monitorTimer) window.clearInterval(session.monitorTimer);
+  [session.audioEl, session.nextEl].forEach((el) => {
+    if (!el) return;
+    const startVol = el.volume;
+    let step = 0;
+    const steps = 8;
+    const fadeOut = window.setInterval(() => {
+      step += 1;
+      el.volume = Math.max(0, startVol * (1 - step / steps));
+      if (step >= steps) {
+        window.clearInterval(fadeOut);
+        el.pause();
+        el.currentTime = 0;
+      }
+    }, 40);
+  });
 }
 
 export function stopTarotAmbient(): void {
   if (!activeAmbient) return;
   const session = activeAmbient;
   activeAmbient = null;
+  updateMediaSession(session.track, false);
   if (session.sourceKind === "ai-audio") {
     stopAiAudioSession(session);
   } else {
@@ -279,20 +368,37 @@ export function stopTarotAmbient(): void {
 }
 
 export function setTarotAmbientVolume(volume: number): void {
+  preferredVolume = clampVolume(volume);
   if (!activeAmbient) return;
-  const target = clampVolume(volume);
   if (activeAmbient.sourceKind === "ai-audio" && activeAmbient.audioEl) {
-    activeAmbient.audioEl.volume = target * 0.72;
+    if (!activeAmbient.crossfading) {
+      activeAmbient.audioEl.volume = preferredVolume * 0.72;
+    }
     return;
   }
   if (!sharedAudioCtx || !activeAmbient.masterGain) return;
   try {
     const now = sharedAudioCtx.currentTime;
     activeAmbient.masterGain.gain.cancelScheduledValues(now);
-    activeAmbient.masterGain.gain.linearRampToValueAtTime(target * 0.24, now + 0.15);
+    activeAmbient.masterGain.gain.linearRampToValueAtTime(
+      preferredVolume * 0.24,
+      now + 0.15
+    );
   } catch {
     // ignore
   }
+}
+
+export function getActiveTarotAmbientTrack(): TarotSoundscapeId | null {
+  return activeAmbient?.track ?? null;
+}
+
+export function nextTarotAmbientTrack(): TarotSoundscapeId {
+  const current = activeAmbient?.track ?? "singing_bowl";
+  const next = getNextSoundscapeId(current);
+  startTarotAmbient(next, preferredVolume);
+  onTrackChangeListener?.(next);
+  return next;
 }
 
 function startSynthAmbient(track: TarotSoundscapeId, volume: number): void {
@@ -334,18 +440,6 @@ function startSynthAmbient(track: TarotSoundscapeId, volume: number): void {
       });
     });
 
-    const lfo = ctx.createOscillator();
-    const lfoGain = ctx.createGain();
-    lfo.frequency.setValueAtTime(0.11, now);
-    lfoGain.gain.setValueAtTime(0.035, now);
-    lfo.connect(lfoGain);
-    lfoGain.connect(masterGain.gain);
-    lfo.start(now);
-    stopCallbacks.push(() => {
-      lfo.stop();
-      lfo.disconnect();
-    });
-
     const bowlNotes = [432, 540, 648, 486];
     let step = 0;
     const strikeBowl = () => {
@@ -377,62 +471,21 @@ function startSynthAmbient(track: TarotSoundscapeId, volume: number): void {
     strikeBowl();
     timers.push(window.setInterval(strikeBowl, 6200));
   } else if (track === "starlight_pad") {
-    const filter = ctx.createBiquadFilter();
-    filter.type = "lowpass";
-    filter.frequency.setValueAtTime(620, now);
-    filter.Q.setValueAtTime(0.9, now);
-    filter.connect(masterGain);
-    stopCallbacks.push(() => filter.disconnect());
-
-    const filterLfo = ctx.createOscillator();
-    const filterLfoGain = ctx.createGain();
-    filterLfo.frequency.setValueAtTime(0.08, now);
-    filterLfoGain.gain.setValueAtTime(240, now);
-    filterLfo.connect(filterLfoGain);
-    filterLfoGain.connect(filter.frequency);
-    filterLfo.start(now);
-    stopCallbacks.push(() => {
-      filterLfo.stop();
-      filterLfo.disconnect();
-    });
-
     const chord = [196, 246.94, 293.66, 392, 440];
     chord.forEach((f, idx) => {
       const osc = ctx.createOscillator();
       const g = ctx.createGain();
       osc.type = idx % 2 === 0 ? "triangle" : "sine";
       osc.frequency.setValueAtTime(f, now);
-      osc.detune.setValueAtTime((idx - 2) * 4.5, now);
-      g.gain.setValueAtTime(0.14 / (1 + idx * 0.18), now);
+      g.gain.setValueAtTime(0.13 / (1 + idx * 0.18), now);
       osc.connect(g);
-      g.connect(filter);
+      g.connect(masterGain);
       osc.start(now);
       stopCallbacks.push(() => {
         osc.stop();
         osc.disconnect();
       });
     });
-
-    const shimmerNotes = [587.33, 659.25, 783.99, 880, 987.77];
-    let n = 0;
-    const sparkle = () => {
-      if (!activeAmbient || activeAmbient.track !== "starlight_pad") return;
-      const t = ctx.currentTime;
-      const freq = shimmerNotes[n % shimmerNotes.length];
-      n += 2;
-      const o = ctx.createOscillator();
-      const g = ctx.createGain();
-      o.type = "sine";
-      o.frequency.setValueAtTime(freq, t);
-      g.gain.setValueAtTime(0.0001, t);
-      g.gain.linearRampToValueAtTime(0.085, t + 0.08);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + 2.6);
-      o.connect(g);
-      g.connect(masterGain);
-      o.start(t);
-      o.stop(t + 2.8);
-    };
-    timers.push(window.setInterval(sparkle, 3600));
   } else if (track === "soft_rain") {
     const rainBuf = createPinkNoiseBuffer(ctx, 5);
     const src = ctx.createBufferSource();
@@ -493,61 +546,166 @@ function startSynthAmbient(track: TarotSoundscapeId, volume: number): void {
     stopCallbacks,
     timers,
   };
+  updateMediaSession(track, true);
 }
 
 /**
- * Hybrid AI-Audio-First + Offline Web Audio Fallback Soundscape Engine
+ * Dual-Deck Gapless Crossfade AI-Audio Engine + Continuous Playlist Auto-Advance
+ * Guarantees zero silent gaps, lock-screen Media Session controls & tab-switch continuity.
  */
-export function startTarotAmbient(track: TarotSoundscapeId, volume = 0.45): void {
-  stopTarotAmbient();
-
+function startAiAudioTrack(
+  track: TarotSoundscapeId,
+  volume: number,
+  initialFade = true
+): void {
   const meta = TAROT_SOUNDSCAPE_CATALOG.find((t) => t.id === track);
-  if (meta?.aiMastered && meta.audioUrl && typeof window !== "undefined") {
-    try {
-      const audio = new Audio(meta.audioUrl);
-      audio.loop = true;
-      audio.preload = "auto";
-      audio.volume = 0.01;
+  if (!meta?.aiMastered || !meta.audioUrl || typeof window === "undefined") {
+    startSynthAmbient(track, volume);
+    return;
+  }
 
-      const targetVol = clampVolume(volume) * 0.72;
-      const session: ActiveAmbientSession = {
-        track,
-        sourceKind: "ai-audio",
-        audioEl: audio,
-        stopCallbacks: [],
-        timers: [],
-      };
-      activeAmbient = session;
+  try {
+    const audio = new Audio(meta.audioUrl);
+    audio.preload = "auto";
+    audio.loop = false;
+    audio.volume = initialFade ? 0.01 : clampVolume(volume) * 0.72;
 
-      audio
+    const session: ActiveAmbientSession = {
+      track,
+      sourceKind: "ai-audio",
+      audioEl: audio,
+      stopCallbacks: [],
+      timers: [],
+    };
+    activeAmbient = session;
+    updateMediaSession(track, true);
+
+    const triggerCrossfadeNext = () => {
+      if (activeAmbient !== session || session.crossfading) return;
+      session.crossfading = true;
+      const nextTrack = autoNextEnabled ? getNextSoundscapeId(track) : track;
+      const nextMeta = TAROT_SOUNDSCAPE_CATALOG.find((t) => t.id === nextTrack);
+      if (!nextMeta?.aiMastered || !nextMeta.audioUrl) {
+        stopTarotAmbient();
+        startSynthAmbient(nextTrack, preferredVolume);
+        onTrackChangeListener?.(nextTrack);
+        return;
+      }
+
+      const incoming = new Audio(nextMeta.audioUrl);
+      incoming.preload = "auto";
+      incoming.loop = false;
+      incoming.volume = 0.005;
+      session.nextEl = incoming;
+
+      incoming
         .play()
         .then(() => {
-          if (activeAmbient !== session) return;
+          if (activeAmbient !== session) {
+            incoming.pause();
+            return;
+          }
+          const outgoingStart = audio.volume;
+          const targetVol = preferredVolume * 0.72;
+          const steps = 20;
           let step = 0;
-          const steps = 12;
+          if (session.fadeTimer) window.clearInterval(session.fadeTimer);
           session.fadeTimer = window.setInterval(() => {
             if (activeAmbient !== session) {
               if (session.fadeTimer) window.clearInterval(session.fadeTimer);
+              incoming.pause();
               return;
             }
             step += 1;
-            audio.volume = Math.min(targetVol, (targetVol * step) / steps);
-            if (step >= steps && session.fadeTimer) {
-              window.clearInterval(session.fadeTimer);
+            const ratio = step / steps;
+            // Smooth equal-power-style crossfade
+            audio.volume = Math.max(0, outgoingStart * Math.cos(ratio * Math.PI * 0.5));
+            incoming.volume = Math.min(
+              targetVol,
+              targetVol * Math.sin(ratio * Math.PI * 0.5)
+            );
+            if (step >= steps) {
+              if (session.fadeTimer) window.clearInterval(session.fadeTimer);
+              audio.pause();
+              audio.currentTime = 0;
+              session.audioEl = incoming;
+              session.nextEl = undefined;
+              session.track = nextTrack;
+              session.crossfading = false;
+              updateMediaSession(nextTrack, true);
+              if (nextTrack !== track) {
+                onTrackChangeListener?.(nextTrack);
+              }
+              // Re-attach monitor on the new active element
+              startMonitor(incoming);
             }
-          }, 50);
+          }, (CROSSFADE_SECONDS * 1000) / steps);
         })
         .catch(() => {
-          if (activeAmbient === session) {
-            activeAmbient = null;
-            startSynthAmbient(track, volume);
-          }
+          // Seamless restart fallback
+          session.crossfading = false;
+          audio.currentTime = 0;
+          audio.play().catch(() => {});
         });
-      return;
-    } catch {
-      // Fall through to Web Audio synthesis
-    }
-  }
+    };
 
-  startSynthAmbient(track, volume);
+    const startMonitor = (el: HTMLAudioElement) => {
+      if (session.monitorTimer) window.clearInterval(session.monitorTimer);
+      session.monitorTimer = window.setInterval(() => {
+        if (activeAmbient !== session) {
+          if (session.monitorTimer) window.clearInterval(session.monitorTimer);
+          return;
+        }
+        if (
+          Number.isFinite(el.duration) &&
+          el.duration > CROSSFADE_SECONDS + 2 &&
+          el.duration - el.currentTime <= CROSSFADE_SECONDS
+        ) {
+          triggerCrossfadeNext();
+        }
+      }, 350);
+      el.onended = () => {
+        if (activeAmbient === session && !session.crossfading) {
+          triggerCrossfadeNext();
+        }
+      };
+    };
+
+    audio
+      .play()
+      .then(() => {
+        if (activeAmbient !== session) return;
+        startMonitor(audio);
+        if (!initialFade) return;
+        const targetVol = preferredVolume * 0.72;
+        let step = 0;
+        const steps = 12;
+        session.fadeTimer = window.setInterval(() => {
+          if (activeAmbient !== session) {
+            if (session.fadeTimer) window.clearInterval(session.fadeTimer);
+            return;
+          }
+          step += 1;
+          audio.volume = Math.min(targetVol, (targetVol * step) / steps);
+          if (step >= steps && session.fadeTimer) {
+            window.clearInterval(session.fadeTimer);
+          }
+        }, 50);
+      })
+      .catch(() => {
+        if (activeAmbient === session) {
+          activeAmbient = null;
+          startSynthAmbient(track, volume);
+        }
+      });
+  } catch {
+    startSynthAmbient(track, volume);
+  }
+}
+
+export function startTarotAmbient(track: TarotSoundscapeId, volume = 0.45): void {
+  bindVisibilityGuard();
+  preferredVolume = clampVolume(volume);
+  stopTarotAmbient();
+  startAiAudioTrack(track, preferredVolume, true);
 }

@@ -145,3 +145,7 @@ export default config;
 ### v12.207 心理計量長度平衡、選項洗牌、分組導航與三牌敘事題庫
 - **防猜題校正**（`academyQuizDB.ts`）：將 76 題舊庫與新增 10 題三牌庫全面完成選項長度平衡（正解為最長由 100% 降至 4.7%）並加入 `shuffleOptionsDeterministic` 洗牌函式。
 - **三牌敘事與 10 模式分組導航**（`TripleSpreadQuizPanel.tsx`、`AcademyView.tsx`）：精編總數 86 題，測驗導航改為「基礎記憶／牌陣實戰／認證挑戰」三組清晰排版。
+
+### v12.208 AI 原聲擴充與雙軌無縫連續播放引擎
+- **雙 AI 療癒母帶**（`public/tarot/audio/`）：`singing_bowl.mp3`（頌缽靜心）＋新增 `starlight_pad.mp3`（《Midnight Arcana》3 分鐘五聲豎琴弦樂冥想原聲）。
+- **無縫播放架構**（`soundscapeEngine.ts`、`TarotProvider.tsx`）：雙 `<audio>` A/B Ping-Pong 3.5 秒等功率交叉淡入淡出、`navigator.mediaSession` 鎖屏控制、`visibilitychange` 防中斷自動恢復與自動連播狀態同步。

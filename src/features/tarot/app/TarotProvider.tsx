@@ -12,6 +12,7 @@ import type { TarotSpreadId } from "@/lib/types";
 import type { TarotSuit } from "../core";
 import { TAROT_APP_CONFIG } from "./standaloneConfig";
 import { createTarotPlatformAdapter } from "../platform/webAdapter";
+import { onTarotAmbientTrackChange } from "../platform/soundscapeEngine";
 import {
   DEFAULT_TAROT_QUIZ_STATS,
   DEFAULT_TAROT_SETTINGS,
@@ -245,6 +246,13 @@ export function TarotProvider({
     },
     [platform]
   );
+
+  useEffect(() => {
+    onTarotAmbientTrackChange((nextTrack) => {
+      updateSettings({ ambientTrack: nextTrack });
+    });
+    return () => onTarotAmbientTrackChange(null);
+  }, [updateSettings]);
 
   const toggleAmbient = useCallback(() => {
     setAmbientPlaying((prev) => {
