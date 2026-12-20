@@ -500,7 +500,7 @@ export const ZIWEI_STAR_DOMAIN_DEEP_DB: Record<string, Record<SixDomainKey, Star
     },
     wealth: {
       mechanism: "天相在財帛走「信用背書、透明制度與合作共贏」的穩健財路，財務紀律佳、重長期合約與穩定現金流。",
-      blindspot: "最大破口往往不是自己亂投資，而是「礙於人情替親友作保、墊款或承擔不對等的合夥風險」。",
+      blindspot: "最大破口往往在於「礙於人情替親友作保、墊款或承擔不對等的合夥風險」，遠比自身投資失誤更傷元氣。",
       leverage: "建立「絕不口頭作保、合作必簽明確權責」的鐵律，憑藉你的高信用度與整合力，正財與分潤會非常長青。",
     },
     love: {

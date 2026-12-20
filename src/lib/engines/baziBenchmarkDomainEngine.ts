@@ -14,6 +14,7 @@ import { computeBaziFiveSchoolReasoning, type ConfidenceTier } from "@/lib/engin
 import { buildDaYunDrilldown } from "@/lib/engines/baziLuckDrilldownEngine";
 import { auditTemporalHardRules } from "@/lib/data/baziTemporalHardRulesDB";
 import { computeTenGod } from "@/lib/utils/ganZhiCore";
+import { fnv1a32 } from "@/lib/utils/mathCore";
 
 export type BenchmarkDomainKey = "career" | "wealth" | "marriage" | "health";
 
@@ -121,12 +122,7 @@ function clamp(v: number, lo: number, hi: number): number {
 }
 
 function stableHash(str: string): number {
-  let h = 2166136261;
-  for (let i = 0; i < str.length; i++) {
-    h ^= str.charCodeAt(i);
-    h = Math.imul(h, 16777619);
-  }
-  return Math.abs(h);
+  return fnv1a32(str);
 }
 
 function pickBySeed<T>(items: readonly T[], seed: number): T {

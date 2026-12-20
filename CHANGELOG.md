@@ -1,5 +1,11 @@
 # Changelog
 
+## [v12.174] - 2026-12-20
+- **修正回歸測試 106/106 全綠（CIS 茶金校準、去套版資料庫潤飾、單一雜湊核心）**：
+  - **校準陽版橫式主標 SVG 茶金色（Test #48）**：`public/brand/genshu-lockup-yang.svg` 分隔細線套用 WCAG 2.2 AA 校準茶金色 `#82602d`。
+  - **全面清除 5 份原典資料庫之「不是／並非…而是」套版句型（Test #70）**：潤飾 `astroFirmicusManiliusCanonDB.ts`、`baziLanjiangYuzhaoCanonDB.ts`、`narrativeDiversificationDB.ts`、`ziweiDoushuGujiCanonDB.ts`、`ziweiSixDomainsCanonDB.ts` 共 18 處文案，讓語氣更自然俐落。
+  - **統一引擎單一雜湊核心（Test #71）**：`src/lib/engines/baziBenchmarkDomainEngine.ts` 移除內聯 FNV-1a 實作，改由 `@/lib/utils/mathCore` 匯入 `fnv1a32`。
+
 ## [v12.173] - 2026-12-20
 - **行動版與手機版導航欄全面檢修（底部導覽、活盤防重疊、360px 窄螢幕頂列與安全區）**：
   - **修正活盤分頁高亮與底部抽屜細節（`MobileBottomNav.tsx` / `globals.css`）**：將 `living-chart` 補入「總覽」槽位 `matchKeys`（修正進入活盤時誤亮「全卷工坊」的問題）；切換抽屜分頁時自動重置捲動回頂部；底部快捷工具列改為自適應 `flex` 等分（修正 APP 首頁僅顯示單一主題鈕時的左偏畸形格線）；強化 `.mobile-dock-glass` 毛玻璃與陰影層次，並全面補齊左右 `safe-area-inset` 與零點擊高亮反白。
