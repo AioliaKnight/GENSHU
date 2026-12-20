@@ -1,4 +1,4 @@
-const CACHE_VERSION = "v14";
+const CACHE_VERSION = "v18";
 const SHELL_CACHE = `mingli-shell-${CACHE_VERSION}`;
 const STATIC_CACHE = `mingli-static-${CACHE_VERSION}`;
 const TAROT_CACHE = `mingli-tarot-${CACHE_VERSION}`;
@@ -149,7 +149,7 @@ self.addEventListener("message", (event) => {
             }
           }
           const tarotCache = await caches.open(TAROT_CACHE);
-          const backUrl = new URL("/tarot/card-back.png?v=12179", self.location.origin).toString();
+          const backUrl = new URL("/tarot/card-back.png?v=12183", self.location.origin).toString();
           if (!(await tarotCache.match(backUrl))) {
             const backResp = await fetch(backUrl).catch(() => null);
             if (backResp && backResp.ok) {
