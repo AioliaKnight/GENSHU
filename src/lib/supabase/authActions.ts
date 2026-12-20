@@ -1,8 +1,95 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { createSupabaseBrowserClient } from "./client";
+import { getSupabasePublicConfig } from "./config";
 
 export type SupabaseOAuthProvider = "google" | "apple";
+
+export interface SupabaseAuthProviderStatus {
+  loaded: boolean;
+  google: boolean;
+  apple: boolean;
+  email: boolean;
+}
+
+const DEFAULT_PROVIDERS: SupabaseAuthProviderStatus = {
+  loaded: false,
+  google: false,
+  apple: false,
+  email: true,
+};
+
+let cachedProviderStatus: { value: SupabaseAuthProviderStatus; ts: number } | null = null;
+
+/**
+ * Query Supabase's public `/auth/v1/settings` endpoint to discover which
+ * providers (`google`, `apple`, `email`) are currently enabled in the project.
+ * Prevents visitors from ever hitting `400 Unsupported provider` errors while
+ * automatically activating OAuth buttons the moment they are enabled in Dashboard.
+ */
+export async function fetchSupabaseAuthProviders(
+  signal?: AbortSignal
+): Promise<SupabaseAuthProviderStatus> {
+  const cfg = getSupabasePublicConfig();
+  if (!cfg) {
+    return { loaded: true, google: false, apple: false, email: false };
+  }
+  if (cachedProviderStatus && Date.now() - cachedProviderStatus.ts < 60_000) {
+    return cachedProviderStatus.value;
+  }
+  try {
+    const timeoutSignal =
+      typeof AbortSignal !== "undefined" && typeof AbortSignal.timeout === "function"
+        ? AbortSignal.timeout(4000)
+        : undefined;
+    const mergedSignal =
+      signal && timeoutSignal && typeof AbortSignal.any === "function"
+        ? AbortSignal.any([signal, timeoutSignal])
+        : signal || timeoutSignal;
+
+    const res = await fetch(`${cfg.url}/auth/v1/settings`, {
+      method: "GET",
+      headers: { apikey: cfg.publishableKey },
+      cache: "no-store",
+      signal: mergedSignal,
+    });
+    if (!res.ok) {
+      return { loaded: true, google: false, apple: false, email: true };
+    }
+    const data = (await res.json()) as {
+      external?: { google?: boolean; apple?: boolean; email?: boolean };
+    };
+    const next: SupabaseAuthProviderStatus = {
+      loaded: true,
+      google: Boolean(data?.external?.google),
+      apple: Boolean(data?.external?.apple),
+      email: data?.external?.email !== false,
+    };
+    cachedProviderStatus = { value: next, ts: Date.now() };
+    return next;
+  } catch {
+    return { loaded: true, google: false, apple: false, email: true };
+  }
+}
+
+export function useSupabaseAuthProviders(): SupabaseAuthProviderStatus {
+  const [status, setStatus] = useState<SupabaseAuthProviderStatus>(() =>
+    cachedProviderStatus ? cachedProviderStatus.value : DEFAULT_PROVIDERS
+  );
+
+  useEffect(() => {
+    const ctrl = new AbortController();
+    void fetchSupabaseAuthProviders(ctrl.signal).then((next) => {
+      if (!ctrl.signal.aborted) {
+        setStatus(next);
+      }
+    });
+    return () => ctrl.abort();
+  }, []);
+
+  return status;
+}
 
 function buildAuthCallbackUrl(returnTo?: string): string {
   if (typeof window === "undefined") return "/auth/callback";

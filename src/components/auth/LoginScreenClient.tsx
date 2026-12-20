@@ -45,6 +45,7 @@ import {
   signInWithSupabaseMagicLink,
   signInWithSupabaseOAuth,
   signOutSupabase,
+  useSupabaseAuthProviders,
 } from "@/lib/supabase/authActions";
 import {
   backupVaultToSupabase,
@@ -184,6 +185,7 @@ export function LoginScreenClient() {
   const { homeHref, isAppContext } = usePreferredHomeHref();
   const { session, refresh: refreshSession } = useAuthSession();
   const supabaseReady = isSupabaseConfigured();
+  const sbProviders = useSupabaseAuthProviders();
 
   const [returnTo, setReturnTo] = useState("/overview");
   const [hasExplicitReturnTo, setHasExplicitReturnTo] = useState(false);
@@ -300,7 +302,7 @@ export function LoginScreenClient() {
   };
 
   const handleGoogleSignIn = async () => {
-    if (supabaseReady) {
+    if (supabaseReady && sbProviders.google) {
       setBusy("oauth");
       const res = await signInWithSupabaseOAuth("google", returnTo);
       if (!res.ok) {
@@ -309,7 +311,7 @@ export function LoginScreenClient() {
       }
       return;
     }
-    // Legacy Google OAuth 2.0 PKCE fallback when Supabase is not configured
+    // Smooth fallback to already-configured Google OAuth 2.0 PKCE until Supabase Google provider is enabled
     window.location.href = `/api/auth/google?returnTo=${encodeURIComponent(returnTo)}`;
   };
 
@@ -843,8 +845,8 @@ export function LoginScreenClient() {
                             <span>{busy === "oauth" ? "正在前往授權…" : "使用 Google 帳號登入"}</span>
                           </button>
 
-                          {/* Co-equal Sign in with Apple (Apple Guideline 4.8) */}
-                          {supabaseReady && (
+                          {/* Co-equal Sign in with Apple (shown automatically once enabled in Supabase Dashboard) */}
+                          {supabaseReady && sbProviders.apple && (
                             <button
                               type="button"
                               disabled={busy !== null}
@@ -857,7 +859,7 @@ export function LoginScreenClient() {
                           )}
 
                           {/* Email Passwordless Magic Link */}
-                          {supabaseReady && (
+                          {supabaseReady && sbProviders.email && (
                             <div className="rounded-2xl surface-elevated border border-[var(--border-subtle)] p-3.5 space-y-2.5">
                               <button
                                 type="button"

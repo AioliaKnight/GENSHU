@@ -13,6 +13,7 @@ import {
   signInWithSupabaseMagicLink,
   signInWithSupabaseOAuth,
   signOutSupabase,
+  useSupabaseAuthProviders,
 } from "@/lib/supabase/authActions";
 import {
   Cloud,
@@ -104,6 +105,7 @@ export function SettingsDrawer({
   const [clearingData, setClearingData] = useState(false);
 
   const supabaseEnabled = isSupabaseConfigured();
+  const sbProviders = useSupabaseAuthProviders();
   const legalBaseUrl = platform.isNative ? "https://www.genshu.app" : "";
 
   const handleClearLocalTarotData = async () => {
@@ -166,7 +168,7 @@ export function SettingsDrawer({
       typeof window !== "undefined"
         ? `${window.location.pathname}${window.location.search}`
         : TAROT_APP_CONFIG.standalonePath;
-    if (supabaseEnabled) {
+    if (supabaseEnabled && sbProviders.google) {
       setAuthBusy(true);
       const res = await signInWithSupabaseOAuth("google", returnTo);
       if (!res.ok) {
@@ -341,7 +343,7 @@ export function SettingsDrawer({
                     <GoogleMarkIcon className="w-4 h-4" />
                     使用 Google 帳號登入
                   </button>
-                  {supabaseEnabled && (
+                  {supabaseEnabled && sbProviders.apple && (
                     <button
                       type="button"
                       disabled={authBusy}
@@ -352,7 +354,7 @@ export function SettingsDrawer({
                     </button>
                   )}
                 </div>
-                {supabaseEnabled && (
+                {supabaseEnabled && sbProviders.email && (
                   <form onSubmit={(e) => void handleMagicLinkSubmit(e)} className="pt-1 space-y-2">
                     <div className="flex gap-1.5">
                       <input

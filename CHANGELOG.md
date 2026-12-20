@@ -1,5 +1,12 @@
 # Changelog
 
+## [v12.223] - 2026-12-21
+### Fixed & Improved
+- **自動偵測 Supabase 已啟用登入方式並消除 `400 Unsupported provider` 錯誤（`authActions.ts`、`LoginScreenClient.tsx`、`AccountCloudDialog.tsx`、`SettingsDrawer.tsx`）**：
+  - 新增 `fetchSupabaseAuthProviders` / `useSupabaseAuthProviders` 動態查詢公開 `/auth/v1/settings`（附 4 秒逾時與 60 秒快取）：
+    - Apple 按鈕僅於 Supabase 後台實際啟用 `apple: true` 時自動顯示，徹底杜絕未設定憑證前誤點跳出 JSON 錯誤頁。
+    - Google 登入於 Supabase 後台尚未啟用 `google: true` 時自動平滑接回既有的 `/api/auth/google`（立即可登入）；一旦在 Supabase 後台開啟 Google Provider，無須重新部署即可自動無縫切換至 Supabase Single GENSHU ID（`SW v59`）。
+
 ## [v12.222] - 2026-12-21
 ### Added & Improved
 - **全面升級 `/login` 登入專頁與 `AccountCloudDialog` 至 Supabase Single GENSHU ID 與 RLS 雲端金庫同步**：

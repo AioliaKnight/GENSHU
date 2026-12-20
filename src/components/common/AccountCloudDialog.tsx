@@ -29,6 +29,7 @@ import {
   signInWithSupabaseMagicLink,
   signInWithSupabaseOAuth,
   signOutSupabase,
+  useSupabaseAuthProviders,
 } from "@/lib/supabase/authActions";
 import {
   backupVaultToSupabase,
@@ -113,6 +114,7 @@ export function AccountCloudDialog({
   onVaultRestored,
 }: AccountCloudDialogProps) {
   const supabaseReady = isSupabaseConfigured();
+  const sbProviders = useSupabaseAuthProviders();
   const isSupabaseUser = session.provider === "supabase";
   const [cloudMeta, setCloudMeta] = useState<CloudBackupFileMeta | null>(null);
   const [loadingMeta, setLoadingMeta] = useState(false);
@@ -173,7 +175,7 @@ export function AccountCloudDialog({
   const handleGoogleSignIn = async () => {
     const returnTo =
       typeof window !== "undefined" ? window.location.pathname || "/overview" : "/overview";
-    if (supabaseReady) {
+    if (supabaseReady && sbProviders.google) {
       setBusyAction("oauth");
       const res = await signInWithSupabaseOAuth("google", returnTo);
       if (!res.ok) {
@@ -686,7 +688,7 @@ export function AccountCloudDialog({
                       </span>
                       <span>Google 登入</span>
                     </button>
-                    {supabaseReady && (
+                    {supabaseReady && sbProviders.apple && (
                       <button
                         type="button"
                         disabled={busyAction !== null}
@@ -698,7 +700,7 @@ export function AccountCloudDialog({
                       </button>
                     )}
                   </div>
-                  {supabaseReady && (
+                  {supabaseReady && sbProviders.email && (
                     <form onSubmit={handleMagicLinkSubmit} className="flex flex-col sm:flex-row gap-2 pt-1">
                       <label htmlFor="account-dialog-email" className="sr-only">
                         電子郵件地址
