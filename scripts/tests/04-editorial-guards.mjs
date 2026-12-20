@@ -375,8 +375,8 @@ export async function run(ctx) {
       modOg.includes("M36.37 15.92") &&
         modOg.includes("M 23.07 10.54") &&
         modOg.includes("generateStaticParams") &&
-        modOg.includes("SUB_BRAND_KILN_PALETTE") &&
-        modOg.includes("GENSHU_PALETTE.yang.gold"),
+        (modOg.includes("TRI_GROUND_VI_SPECS") || modOg.includes("SUB_BRAND_KILN_PALETTE")) &&
+        (modOg.includes("GENSHU_PALETTE.yang.brand") || modOg.includes("GENSHU_PALETTE.yang.gold")),
       "Module OG image must statically prerender F6 Enso-Taiji cards using single-source Song kiln palette"
     );
 

@@ -1,3 +1,5 @@
+import { Solar } from "lunar-typescript";
+import { computeTenGod } from "../utils/ganZhiCore";
 import type { ElementName, PillarDetail } from "../types";
 import { BRANCHES, GAN_ELEMENT, STEMS, ZHI_ELEMENT } from "../utils/ganZhiCore";
 import { LU_SHEN, YANG_REN_TRUE } from "./baziShenShaEngine";
@@ -477,4 +479,74 @@ export function normalizePctTo100<K extends string>(
 export function yearGanZhi(year: number): string {
   const offset = ((year - 4) % 60 + 60) % 60;
   return STEMS[offset % 10] + BRANCHES[offset % 12];
+}
+
+export function buildAdjacentHourAudit(params: {
+  year: number;
+  month: number;
+  day: number;
+  hour: number;
+  minute: number;
+  dayGan: string;
+  dayZhi: string;
+  timeZhi: string;
+  totalOffsetMin: number;
+  isUnknownTime?: boolean;
+}) {
+  const { year, month, day, hour, minute, dayGan, dayZhi, timeZhi, totalOffsetMin, isUnknownTime } = params;
+  const baseMs = Date.UTC(year, month - 1, day, hour, minute, 0);
+  const calcOffset = (deltaHours: number, label: string) => {
+    const d = new Date(baseMs + deltaHours * 3600 * 1000);
+    const sObj = Solar.fromYmdHms(
+      d.getUTCFullYear(),
+      d.getUTCMonth() + 1,
+      d.getUTCDate(),
+      d.getUTCHours(),
+      d.getUTCMinutes(),
+      0
+    );
+    const eObj = sObj.getLunar().getEightChar();
+    eObj.setSect(1);
+    const dGan = eObj.getDayGan();
+    const dZhi = eObj.getDayZhi();
+    const tGan = eObj.getTimeGan();
+    const tZhi = eObj.getTimeZhi();
+    return {
+      label,
+      shichen: `${tZhi}時`,
+      dayGanZhi: `${dGan}${dZhi}`,
+      hourGanZhi: `${tGan}${tZhi}`,
+      hourTenGod: computeTenGod(dGan, tGan),
+      dayChanged: `${dGan}${dZhi}` !== `${dayGan}${dayZhi}`,
+    };
+  };
+  const totalMins = hour * 60 + minute;
+  const offsetFromOdd = ((totalMins - 60) % 120 + 120) % 120;
+  const minutesToBoundary = Math.min(offsetFromOdd, 120 - offsetFromOdd);
+  const isBoundarySensitive =
+    minutesToBoundary <= 20 || Math.abs(totalOffsetMin) >= 15 || Boolean(isUnknownTime);
+  const boundaryNote = isUnknownTime
+    ? "出生時辰未確定，以下提供早／本／晚三時辰對照，可依自身晚年規劃、子女緣與個性細節反推校準。"
+    : minutesToBoundary <= 20
+    ? `真太陽時距相鄰時辰交界僅約 ${minutesToBoundary} 分鐘（屬時辰邊界敏感帶），建議同時檢視相鄰時柱與過往事件印證。`
+    : Math.abs(totalOffsetMin) >= 15
+    ? `出生地經度與均時差合計偏移 ${totalOffsetMin >= 0 ? "+" : ""}${totalOffsetMin} 分鐘，已依真太陽時自動歸位至「${timeZhi}時」。`
+    : `真太陽時落於「${timeZhi}時」中段（距交界 ${minutesToBoundary} 分鐘），時柱穩定度高。`;
+  const prev = calcOffset(-2, "早一時辰");
+  const current = calcOffset(0, "本盤時辰");
+  const next = calcOffset(2, "晚一時辰");
+  return {
+    isBoundarySensitive,
+    minutesToBoundary,
+    boundaryNote,
+    prev,
+    current: {
+      label: current.label,
+      shichen: current.shichen,
+      dayGanZhi: current.dayGanZhi,
+      hourGanZhi: current.hourGanZhi,
+      hourTenGod: current.hourTenGod,
+    },
+    next,
+  };
 }

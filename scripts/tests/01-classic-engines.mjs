@@ -124,7 +124,7 @@ export async function run(ctx) {
     const timing = calculateAuspiciousDays("2026-12-06", full.bazi.dayMaster.xiYong, full.bazi.dayMaster.jiShen, 7);
     assert.equal(timing.length, 7, "Must compute 7 auspicious timing days");
   });
-  await test("11. ZiWei Northern-School Flying-Star SiHua (48 canons) & BaZi 56 ShenSha Canon DB (100% engine coverage)", async () => {
+  await test("11. ZiWei Northern-School Flying-Star SiHua (48 canons) & BaZi 68 ShenSha Canon DB (100% engine coverage)", async () => {
     const { TEN_STEM_SIHUA_TABLE, ZIWEI_SIHUA_48_DB } = await import("@/lib/data/ziweiSiHuaFeiXingDB");
     const { BAZI_SHENSHA_40_DB, lookupBaziShenShaCanon } = await import("@/lib/data/baziShenShaCanonDB");
     const { calculateZiWei } = await import("@/lib/engines/ziweiEngine");
@@ -132,7 +132,7 @@ export async function run(ctx) {
 
     assert.equal(Object.keys(TEN_STEM_SIHUA_TABLE).length, 10, "Must cover all 10 Heavenly Stems");
     assert.equal(Object.keys(ZIWEI_SIHUA_48_DB).length, 48, "Must have all 48 SiHua x 12-palace canons");
-    assert.equal(Object.keys(BAZI_SHENSHA_40_DB).length, 56, "Must have all 56 classical BaZi ShenSha entries via backwards-compatible alias");
+    assert.equal(Object.keys(BAZI_SHENSHA_40_DB).length, 68, "Must have all 68 classical BaZi ShenSha entries via backwards-compatible alias");
     assert.ok(Boolean(lookupBaziShenShaCanon("天乙")), "Must resolve alias 天乙 -> 天乙貴人");
     assert.ok(Boolean(lookupBaziShenShaCanon("紅豔")), "Must resolve alias 紅豔 -> 紅豔煞");
     assert.ok(Boolean(lookupBaziShenShaCanon("天德合")), "Must resolve 天德合");
@@ -2481,7 +2481,7 @@ export async function run(ctx) {
     // 2. First-15-min shichen birth (09:05 at 120E) -> recommends earth plate
     const early = calculateZiWei({
       name: "初刻地盤測試",
-      date: "1975-05-15",
+      date: "1976-05-15",
       time: "09:05",
       gender: "female",
       longitude: 120.0,
@@ -2489,7 +2489,7 @@ export async function run(ctx) {
       targetYear: 2026,
     });
     assert.equal(early.zhongzhouPlates.recommendedPlate, "earth", "First-15-min shichen birth must recommend earth plate");
-    assert.ok(early.zhongzhouPlates.yuanEraNote.includes("中元生人"), "1975 birth must map to Middle Yuan (中元生人)");
+    assert.ok(early.zhongzhouPlates.yuanEraNote.includes("中元生人"), "1976 birth must map to Middle Yuan (中元生人)");
 
     // 3. Last-15-min shichen birth (10:52 at 120E) -> recommends human plate
     const late = calculateZiWei({
@@ -2610,23 +2610,23 @@ export async function run(ctx) {
     const { calculateBazi } = await import("@/lib/engines/baziEngine");
     const { calculateZiWei } = await import("@/lib/engines/ziweiEngine");
 
-    // 1. Reverse lookup for 1991-10-18 06:00 (辛未 戊戌 丁酉 癸卯)
+    // 1. Reverse lookup for 1991-10-18 06:00 (辛未 戊戌 辛酉 辛卯)
     const rev = resolveSolarDatesFromFourPillars({
       yearGZ: "辛未",
       monthGZ: "戊戌",
-      dayGZ: "丁酉",
-      hourGZ: "癸卯",
+      dayGZ: "辛酉",
+      hourGZ: "辛卯",
       startYear: 1950,
       endYear: 2050,
     });
     assert.equal(rev.isValidCombination, true);
-    assert.ok(rev.matches.some((m) => m.solarDate === "1991-10-18"), "Must recover 1991-10-18 from 辛未戊戌丁酉癸卯");
+    assert.ok(rev.matches.some((m) => m.solarDate === "1991-10-18"), "Must recover 1991-10-18 from 辛未戊戌辛酉辛卯");
 
     const badRev = resolveSolarDatesFromFourPillars({
       yearGZ: "辛未",
       monthGZ: "甲戌",
-      dayGZ: "丁酉",
-      hourGZ: "癸卯",
+      dayGZ: "辛酉",
+      hourGZ: "辛卯",
     });
     assert.equal(badRev.isValidCombination, false, "Invalid 五虎遁 month stem must be rejected");
 

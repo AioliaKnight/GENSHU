@@ -35,6 +35,7 @@ export interface ZiWeiChartPostureReport {
   };
   laiYinPalace: {
     index: number;
+    palaceIndex: number;
     palaceName: string;
     stemBranch: string;
     meaning: string;
@@ -209,6 +210,7 @@ export function analyzeZiWeiChartPosture(ziwei: ZiWeiResult): ZiWeiChartPostureR
   const laiYinPalace = origPal
     ? {
         index: origPal.index,
+        palaceIndex: origPal.index,
         palaceName: formatZiWeiPalaceName(origPal.name),
         stemBranch: `${origPal.heavenlyStem}${origPal.earthlyBranch}`,
         meaning:

@@ -282,6 +282,7 @@ function formatDaYunCompact(bazi: BaziResult) {
 function formatInteractionsCompact(bazi: BaziResult) {
   const report = analyzeBaziBranchInteractions(bazi.pillars.map((pl) => pl.zhi));
   return {
+    severityLevel: `L${report.severitySummary.maxLevel}`,
     severitySummary: report.severitySummary,
     harmonies: report.harmonies.map((h) => ({
       kind: h.kind,

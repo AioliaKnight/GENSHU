@@ -1,6 +1,5 @@
 import type { ElementName, UnifiedAnalysisResponse } from "../types";
-import { GENSHU_PALETTE } from "../palette";
-import { GENSHU_ENSO_PATH, GENSHU_TAIJI_PATH } from "../../components/common/BrandEmblem";
+import { GENSHU_PALETTE, GENSHU_ENSO_PATH, GENSHU_TAIJI_PATH } from "../palette";
 
 export type MonographCardVariant = "origin" | "axiom" | "harmonic";
 
