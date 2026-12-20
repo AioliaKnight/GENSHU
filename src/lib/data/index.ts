@@ -18,6 +18,8 @@ export * as ZiweiAdjectiveStarsDB from "./ziweiAdjectiveStarsDB";
 export * as ZiweiTwelvePalacesDB from "./ziweiTwelvePalacesDB";
 export * as ZiweiSixDomainsDB from "./ziweiSixDomainsDB";
 export * as ZiweiSixDomainsCanonDB from "./ziweiSixDomainsCanonDB";
+export * as Ziwei83PatternsDB from "./ziwei83PatternsDB";
+export * as AlmanacDailyGodsDB from "./almanacDailyGodsDB";
 export * as ZiweiSynthesisDB from "./ziweiSynthesisDB";
 
 // ==================== 周易八卦、六爻、梅花與河洛理數 (Zhouyi, LiuYao, Meihua & Heluo) ====================

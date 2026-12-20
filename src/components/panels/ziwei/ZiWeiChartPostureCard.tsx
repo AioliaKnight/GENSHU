@@ -4,6 +4,8 @@ import React, { useMemo } from "react";
 import { Compass, Layers, Sparkles, Target } from "lucide-react";
 import type { ZiWeiResult } from "@/lib/types";
 import { analyzeZiWeiChartPosture } from "@/lib/engines/ziweiChartPostureEngine";
+import Link from "next/link";
+import { evaluateZiWei83Patterns } from "@/lib/data/ziwei83PatternsDB";
 
 export function ZiWeiChartPostureCard({
   ziwei,
@@ -13,6 +15,7 @@ export function ZiWeiChartPostureCard({
   onSelectPalace: (palaceIdx: number) => void;
 }) {
   const posture = useMemo(() => analyzeZiWeiChartPosture(ziwei), [ziwei]);
+  const matchedPatterns83 = useMemo(() => evaluateZiWei83Patterns(ziwei).slice(0, 4), [ziwei]);
 
   const stancePill =
     posture.annualPosture.tone === "jade"
@@ -175,7 +178,65 @@ export function ZiWeiChartPostureCard({
         </div>
       </div>
 
-      {/* Row 3: Annual Decadal × Yearly Tactical Callout */}
+      {/* Row 2B: 83 Classical Patterns Live Verification (成格 / 破格 / 救應) */}
+      {matchedPatterns83.length > 0 && (
+        <div className="space-y-2">
+          <div className="flex items-center justify-between gap-2 text-xs">
+            <span className="font-bold tone-cinnabar">
+              古典 83 格局實盤核驗（成格 × 破格 × 救應）
+            </span>
+            <Link
+              href="/wiki"
+              className="text-xs font-semibold tone-brand hover:underline"
+            >
+              瀏覽完整 83 格百科圖譜 ▸
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
+            {matchedPatterns83.map((pat) => {
+              const stPill =
+                pat.status === "純格成局"
+                  ? "pill-jade"
+                  : pat.status === "險格警訊"
+                  ? "pill-cinnabar"
+                  : pat.status === "帶煞有破" || pat.status === "空劫折損"
+                  ? "pill-gold"
+                  : "pill-indigo";
+              return (
+                <div
+                  key={pat.id}
+                  className="surface-elevated rounded-xl p-3 border border-[var(--border-subtle)] space-y-1.5"
+                >
+                  <div className="flex items-center justify-between gap-2 flex-wrap">
+                    <div className="flex items-center gap-1.5 flex-wrap">
+                      <span className="font-serif-editorial font-bold text-[13px] text-[var(--text-main)]">
+                        {pat.name}
+                      </span>
+                      <span className={`tag-slip text-[11px] font-bold ${stPill}`}>
+                        {pat.status}
+                      </span>
+                    </div>
+                    <span className="text-[11px] text-[var(--text-muted)]">{pat.source}</span>
+                  </div>
+                  <p className="text-[12px] leading-relaxed text-[var(--text-secondary)]">
+                    「{pat.verse}」
+                  </p>
+                  {pat.brokenBy.length > 0 && (
+                    <div className="text-[11.5px] tone-cinnabar font-medium">
+                      破格煞忌：{pat.brokenBy.join("、")}
+                    </div>
+                  )}
+                  <div className="text-[11.5px] tone-jade leading-relaxed">
+                    救應解方：{pat.remedyGuidance}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+            {/* Row 3: Annual Decadal × Yearly Tactical Callout */}
       <div className="editorial-callout callout-gold space-y-1 text-xs leading-[1.72]">
         <div className="font-bold tone-gold flex items-center gap-1.5">
           <Target className="w-3.5 h-3.5 shrink-0" />

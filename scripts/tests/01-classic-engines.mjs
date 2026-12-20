@@ -2718,4 +2718,49 @@ export async function run(ctx) {
       assert.equal(d.decisionChecklist.length, 3, `Domain ${d.id} must provide 3 decision checkpoints`);
     }
   });
+
+  await test("91. 83 ZiWei Patterns Evaluator, Historical DST & Second-Level DaYun, Counter-Evidence Audit, 28 Mansions & Public Catalog (v12.146)", async () => {
+    const { ZIWEI_83_PATTERNS_DB, evaluateZiWei83Patterns } = await import("@/lib/data/ziwei83PatternsDB");
+    const { detectHistoricalDst, computeSecondLevelDaYunOnset } = await import("@/lib/engines/historicalDstAndDaYunEngine");
+    const { runBaziZiWeiCounterEvidenceAudit } = await import("@/lib/engines/hecanCounterEvidenceEngine");
+    const { TWENTY_EIGHT_MANSIONS_DB, computeDailyAlmanacGods } = await import("@/lib/data/almanacDailyGodsDB");
+    const { getPublicKnowledgeCatalog } = await import("@/lib/data/knowledgeGraphIndex");
+    const { calculateBazi } = await import("@/lib/engines/baziEngine");
+    const { calculateZiWei } = await import("@/lib/engines/ziweiEngine");
+
+    assert.equal(ZIWEI_83_PATTERNS_DB.length, 83, "Must define exactly 83 classical ZiWei patterns");
+    const zw = calculateZiWei(sampleInput);
+    const pats = evaluateZiWei83Patterns(zw);
+    assert.ok(Array.isArray(pats) && pats.length >= 1, "Must match at least one classical pattern on sample chart");
+
+    const twDst = detectHistoricalDst(1979, 8, 15, "台北", 121.56);
+    assert.equal(twDst.isDstActive, true);
+    assert.equal(twDst.offsetMinutes, -60);
+    const prcDst = detectHistoricalDst(1988, 6, 15, "上海", 121.47);
+    assert.equal(prcDst.isDstActive, true);
+    const noDst = detectHistoricalDst(1995, 6, 15, "台北", 121.56);
+    assert.equal(noDst.isDstActive, false);
+
+    const onset = computeSecondLevelDaYunOnset({
+      year: 1991, month: 10, day: 18, hour: 6, minute: 0, gender: "male", yearGan: "辛",
+    });
+    assert.ok(onset.secondsToJieQi > 0 && onset.exactLabel.includes("小時起運"));
+
+    const bz = calculateBazi(sampleInput);
+    assert.ok(bz.secondLevelOnset && bz.historicalDst, "calculateBazi must attach historicalDst & secondLevelOnset");
+    const audit = runBaziZiWeiCounterEvidenceAudit(bz, zw);
+    assert.equal(audit.items.length, 6, "Counter-evidence audit must cover 6 arenas");
+    assert.equal(audit.confidenceBreakdown.length, 3);
+    assert.equal(audit.qaChecklist.length, 4);
+
+    assert.equal(Object.keys(TWENTY_EIGHT_MANSIONS_DB).length, 28);
+    const alm = computeDailyAlmanacGods("2026-12-20", ["木", "火"]);
+    assert.ok(alm.directions.xiShen.length > 0 && alm.directions.yangGui.length > 0 && alm.pengzuGan.length > 4);
+
+    const cat = getPublicKnowledgeCatalog();
+    assert.equal(cat.counts.ziweiPatterns83, 83);
+    assert.equal(cat.counts.majorStars, 14);
+    assert.equal(cat.counts.twelvePalaces, 12);
+    assert.equal(cat.counts.lunarMansions28, 28);
+  });
 }

@@ -3,6 +3,7 @@
 import React, { useMemo } from "react";
 import { Compass, ShieldAlert, Sparkles } from "lucide-react";
 import { computeDailyAlmanacDeep } from "@/lib/engines/almanacDeepEngine";
+import { computeDailyAlmanacGods } from "@/lib/data/almanacDailyGodsDB";
 
 export function DailyAlmanacDeepCard({
   dateStr,
@@ -15,6 +16,7 @@ export function DailyAlmanacDeepCard({
     () => computeDailyAlmanacDeep(dateStr, userZodiac),
     [dateStr, userZodiac]
   );
+  const gods = useMemo(() => computeDailyAlmanacGods(dateStr), [dateStr]);
 
   const rel = info.personalZodiacRelation;
   const relPill =
@@ -47,8 +49,8 @@ export function DailyAlmanacDeepCard({
         <div className="rounded-xl p-3 surface-elevated border border-[var(--border-subtle)] space-y-1">
           <div className="text-xs text-[var(--text-muted)]">財神／喜神／福神方位</div>
           <div className="font-serif-editorial font-bold text-[var(--text-main)] space-y-0.5">
-            <div>財神：{info.caiShenDir}</div>
-            <div>喜神：{info.xiShenDir} · 福神：{info.fuShenDir}</div>
+            <div>財神：{info.caiShenDir} · 喜神：{info.xiShenDir}</div>
+            <div>陽貴：{gods.directions.yangGui} · 陰貴：{gods.directions.yinGui} · 福神：{info.fuShenDir}</div>
           </div>
         </div>
 
@@ -59,14 +61,18 @@ export function DailyAlmanacDeepCard({
             {info.xiu28}（{info.xiuLuck}）
           </div>
           <div className="text-[11px] text-[var(--text-muted)]">
-            沖煞：沖{info.chongDesc} · 煞{info.shaDir}
+            {gods.mansion.group} · 沖{info.chongDesc} · 煞{info.shaDir}
+          </div>
+          <div className="text-[11.5px] tone-brand font-medium leading-snug">
+            ▸ {gods.mansion.modernTip}
           </div>
         </div>
 
         <div className="rounded-xl p-3 surface-elevated border border-[var(--border-subtle)] space-y-1">
           <div className="text-xs text-[var(--text-muted)]">彭祖百忌提醒</div>
-          <div className="text-[11.5px] text-[var(--text-main)]/90 leading-relaxed">
-            {info.pengZuGan}；{info.pengZuZhi}
+          <div className="text-[11.5px] text-[var(--text-main)]/90 leading-relaxed space-y-0.5">
+            <div>{gods.pengzuGan}</div>
+            <div>{gods.pengzuZhi}</div>
           </div>
         </div>
 

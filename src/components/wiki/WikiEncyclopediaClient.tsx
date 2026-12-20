@@ -1,0 +1,372 @@
+"use client";
+
+import React, { useMemo, useState } from "react";
+import Link from "next/link";
+import type { getPublicKnowledgeCatalog } from "@/lib/data/knowledgeGraphIndex";
+import { ArrowLeft, BookOpen, Compass, Layers, Search, Sparkles } from "lucide-react";
+
+type CatalogData = ReturnType<typeof getPublicKnowledgeCatalog>;
+type WikiTab = "patterns" | "stars" | "palaces" | "domains" | "mansions";
+
+export function WikiEncyclopediaClient({ catalog }: { catalog: CatalogData }) {
+  const [tab, setTab] = useState<WikiTab>("patterns");
+  const [query, setQuery] = useState("");
+  const [patternCat, setPatternCat] = useState<string>("全部");
+
+  const q = query.trim().toLowerCase();
+
+  const filteredPatterns = useMemo(() => {
+    return catalog.ziweiPatterns83.filter((p) => {
+      if (patternCat !== "全部" && p.category !== patternCat) return false;
+      if (!q) return true;
+      return (
+        p.name.toLowerCase().includes(q) ||
+        p.id.toLowerCase().includes(q) ||
+        p.verse.toLowerCase().includes(q) ||
+        p.formingSummary.toLowerCase().includes(q) ||
+        p.remedyGuidance.toLowerCase().includes(q)
+      );
+    });
+  }, [catalog.ziweiPatterns83, patternCat, q]);
+
+  const filteredStars = useMemo(() => {
+    if (!q) return catalog.majorStars;
+    return catalog.majorStars.filter(
+      (s) =>
+        s.starName.includes(q) ||
+        s.classicalVerse.includes(q) ||
+        s.classicalSource.includes(q) ||
+        s.brightNote.includes(q)
+    );
+  }, [catalog.majorStars, q]);
+
+  const filteredPalaces = useMemo(() => {
+    if (!q) return catalog.twelvePalaces;
+    return catalog.twelvePalaces.filter(
+      (p) =>
+        p.palaceName.includes(q) ||
+        p.classicalVerse.includes(q) ||
+        p.palacePrinciple.includes(q)
+    );
+  }, [catalog.twelvePalaces, q]);
+
+  const filteredDomains = useMemo(() => {
+    if (!q) return catalog.sixDomains;
+    return catalog.sixDomains.filter(
+      (d) =>
+        d.title.includes(q) ||
+        d.axisName.includes(q) ||
+        d.verse.includes(q) ||
+        d.heartMethod.includes(q)
+    );
+  }, [catalog.sixDomains, q]);
+
+  const filteredMansions = useMemo(() => {
+    if (!q) return catalog.lunarMansions28;
+    return catalog.lunarMansions28.filter(
+      (m) =>
+        m.fullName.includes(q) ||
+        m.group.includes(q) ||
+        m.meaning.includes(q) ||
+        m.modernTip.includes(q)
+    );
+  }, [catalog.lunarMansions28, q]);
+
+  const patternCategories = [
+    "全部",
+    "富貴帝王格",
+    "文武奇才格",
+    "商財聚庫格",
+    "殺破開創格",
+    "機月同梁格",
+    "險峻破局格",
+  ];
+
+  return (
+    <main className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-main)] px-4 py-8 sm:px-6 lg:px-10">
+      <div className="max-w-6xl mx-auto space-y-6">
+        {/* Top Header */}
+        <header className="antique-frame rounded-2xl p-5 sm:p-7 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold tone-brand hover:underline"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              返回玄樞排盤主頁
+            </Link>
+            <div className="flex flex-wrap items-center gap-1.5 text-xs font-mono">
+              <span className="tag-slip pill-cinnabar font-bold">
+                {catalog.counts.ziweiPatterns83} 古典格局
+              </span>
+              <span className="tag-slip pill-gold font-bold">
+                {catalog.counts.majorStars} 主星 × {catalog.counts.twelvePalaces} 宮
+              </span>
+              <span className="tag-slip pill-jade font-bold">
+                {catalog.counts.starDomainDeepInsights} 專論機制
+              </span>
+              <span className="tag-slip pill-indigo font-bold">
+                {catalog.counts.lunarMansions28} 星宿
+              </span>
+            </div>
+          </div>
+
+          <div className="space-y-1.5">
+            <h1 className="font-serif-editorial text-2xl sm:text-3xl font-bold tracking-[0.04em]">
+              GENSHU · 玄樞公開典籍知識圖譜百科
+            </h1>
+            <p className="text-sm text-[var(--text-secondary)] leading-relaxed max-w-3xl">
+              收錄《紫微斗數全書》《太微賦》《骨髓賦》《中州派講義》與《協紀辨方書》結構化條目：涵蓋 83 條紫微古典格局（含破格與救應）、14 主星原典、十二宮心法、六大人生軸線專論與二十八宿擇吉索引。
+            </p>
+          </div>
+
+          {/* Search & Tab Controls */}
+          <div className="flex flex-col sm:flex-row gap-3 pt-1">
+            <div className="relative flex-1">
+              <Search className="w-4 h-4 text-[var(--text-muted)] absolute left-3 top-1/2 -translate-y-1/2" />
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="搜尋格局、主星、宮位、原典賦文或二十八宿（如：殺破狼、紫府、角木蛟）…"
+                className="w-full pl-9 pr-3 py-2 text-xs sm:text-sm rounded-xl surface-card border border-[var(--border-strong)]/60 focus:outline-none focus:border-[var(--accent-brand)]"
+              />
+            </div>
+
+            <div className="segmented-track inline-flex flex-wrap items-center gap-1 rounded-xl p-1 text-xs">
+              {(
+                [
+                  { id: "patterns", label: "83 古典格局", icon: Sparkles },
+                  { id: "stars", label: "14 主星", icon: BookOpen },
+                  { id: "palaces", label: "12 宮位", icon: Layers },
+                  { id: "domains", label: "6 大專論", icon: Compass },
+                  { id: "mansions", label: "28 星宿", icon: Compass },
+                ] as const
+              ).map((item) => {
+                const Icon = item.icon;
+                const active = tab === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setTab(item.id)}
+                    className={`px-3 py-1.5 rounded-lg font-bold inline-flex items-center gap-1 cursor-pointer whitespace-nowrap transition-all ${
+                      active
+                        ? "btn-imperial"
+                        : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                    }`}
+                  >
+                    <Icon className="w-3.5 h-3.5" />
+                    {item.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </header>
+
+        {/* TAB 1: 83 Classical Patterns */}
+        {tab === "patterns" && (
+          <section className="space-y-4">
+            <div className="flex flex-wrap items-center gap-1.5 text-xs">
+              {patternCategories.map((cat) => (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setPatternCat(cat)}
+                  className={`px-3 py-1 rounded-full font-semibold cursor-pointer transition-colors ${
+                    patternCat === cat
+                      ? "btn-imperial"
+                      : "surface-card border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--accent-brand)]/45"
+                  }`}
+                >
+                  {cat}
+                </button>
+              ))}
+              <span className="ml-auto font-mono text-[var(--text-muted)]">
+                顯示 {filteredPatterns.length} / {catalog.ziweiPatterns83.length} 條
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+              {filteredPatterns.map((p) => {
+                const gradePill =
+                  p.grade === "上格"
+                    ? "pill-jade"
+                    : p.grade === "險格"
+                    ? "pill-cinnabar"
+                    : p.grade === "奇格"
+                    ? "pill-indigo"
+                    : "pill-gold";
+                return (
+                  <article
+                    key={p.id}
+                    className="surface-card rounded-xl p-4 border border-[var(--border-subtle)] space-y-2 text-xs"
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <span className="font-mono text-[11px] px-1.5 py-0.5 rounded surface-elevated text-[var(--text-muted)]">
+                          {p.id}
+                        </span>
+                        <h2 className="font-serif-editorial font-bold text-base text-[var(--text-main)]">
+                          {p.name}
+                        </h2>
+                        <span className={`tag-slip font-bold ${gradePill}`}>{p.grade}</span>
+                      </div>
+                      <span className="text-[11px] text-[var(--text-muted)] shrink-0">
+                        {p.source}
+                      </span>
+                    </div>
+                    <p className="font-serif-editorial text-[13px] font-semibold text-[var(--text-main)]/95">
+                      「{p.verse}」
+                    </p>
+                    <div className="space-y-1 leading-relaxed text-[var(--text-secondary)]">
+                      <div>
+                        <strong className="tone-brand">成格條件：</strong>
+                        {p.formingSummary}
+                      </div>
+                      <div>
+                        <strong className="tone-cinnabar">破格忌煞：</strong>
+                        {p.breakingFactors}
+                      </div>
+                      <div>
+                        <strong className="tone-jade">救應解方：</strong>
+                        {p.remedyGuidance}
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </section>
+        )}
+
+        {/* TAB 2: 14 Major Stars */}
+        {tab === "stars" && (
+          <section className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            {filteredStars.map((st) => (
+              <article
+                key={st.starName}
+                className="surface-card rounded-xl p-4 border border-[var(--border-subtle)] space-y-2 text-xs"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <h2 className="font-serif-editorial font-bold text-base tone-cinnabar">
+                    {st.starName}
+                  </h2>
+                  <span className="text-[11px] text-[var(--text-muted)]">
+                    {st.classicalSource}
+                  </span>
+                </div>
+                <p className="font-serif-editorial text-[13px] font-semibold text-[var(--text-main)]">
+                  「{st.classicalVerse}」
+                </p>
+                <div className="space-y-1 text-[var(--text-secondary)] leading-relaxed">
+                  <div>
+                    <strong className="tone-jade">廟旺：</strong>
+                    {st.brightNote}
+                  </div>
+                  <div>
+                    <strong className="tone-gold">平得：</strong>
+                    {st.neutralNote}
+                  </div>
+                  <div>
+                    <strong className="tone-cinnabar">不陷：</strong>
+                    {st.dimNote}
+                  </div>
+                  <div>
+                    <strong className="tone-indigo">四化樞紐：</strong>
+                    化祿：{st.mutagenNotes.祿} ｜ 化忌：{st.mutagenNotes.忌}
+                  </div>
+                </div>
+              </article>
+            ))}
+          </section>
+        )}
+
+        {/* TAB 3: 12 Palaces */}
+        {tab === "palaces" && (
+          <section className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            {filteredPalaces.map((pal) => (
+              <article
+                key={pal.palaceName}
+                className="surface-card rounded-xl p-4 border border-[var(--border-subtle)] space-y-2 text-xs"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <h2 className="font-serif-editorial font-bold text-base tone-brand">
+                    {pal.palaceName}
+                  </h2>
+                  <span className="text-[11px] text-[var(--text-muted)]">
+                    {pal.classicalSource}
+                  </span>
+                </div>
+                <p className="font-serif-editorial text-[13px] font-semibold text-[var(--text-main)]">
+                  「{pal.classicalVerse}」
+                </p>
+                <p className="leading-[1.75] text-[var(--text-secondary)]">
+                  {pal.palacePrinciple}
+                </p>
+              </article>
+            ))}
+          </section>
+        )}
+
+        {/* TAB 4: 6 Life Domains */}
+        {tab === "domains" && (
+          <section className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            {filteredDomains.map((dm) => (
+              <article
+                key={dm.domainKey}
+                className="surface-card rounded-xl p-4 border border-[var(--border-subtle)] space-y-2 text-xs"
+              >
+                <div className="flex items-center justify-between gap-2 flex-wrap">
+                  <h2 className="font-serif-editorial font-bold text-base text-[var(--text-main)]">
+                    {dm.title}（{dm.axisName}）
+                  </h2>
+                  <span className="text-[11px] text-[var(--text-muted)]">
+                    {dm.classicalSource}
+                  </span>
+                </div>
+                <p className="font-serif-editorial text-[13px] font-semibold text-[var(--text-main)]">
+                  「{dm.verse}」
+                </p>
+                <p className="leading-[1.75] text-[var(--text-secondary)]">{dm.heartMethod}</p>
+                <p className="leading-[1.72] text-[var(--text-main)]/90">
+                  <strong className="tone-indigo">軸線心法：</strong>
+                  {dm.axisPrinciple}
+                </p>
+              </article>
+            ))}
+          </section>
+        )}
+
+        {/* TAB 5: 28 Lunar Mansions */}
+        {tab === "mansions" && (
+          <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            {filteredMansions.map((m) => (
+              <article
+                key={m.name}
+                className="surface-card rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-1.5 text-xs"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <h2 className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
+                    {m.fullName}
+                  </h2>
+                  <span
+                    className={`tag-slip text-[11px] font-bold ${
+                      m.auspice === "吉" ? "pill-jade" : "pill-cinnabar"
+                    }`}
+                  >
+                    {m.auspice}
+                  </span>
+                </div>
+                <div className="text-[11px] text-[var(--text-muted)]">{m.group}</div>
+                <p className="leading-relaxed text-[var(--text-secondary)]">{m.meaning}</p>
+                <p className="leading-relaxed tone-brand font-medium">▸ {m.modernTip}</p>
+              </article>
+            ))}
+          </section>
+        )}
+      </div>
+    </main>
+  );
+}

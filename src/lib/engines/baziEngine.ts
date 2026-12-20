@@ -3,6 +3,7 @@ import { auditQiongtongAndDitiansui } from "../data/baziQiongtongDitiansuiDB";
 import { lookupSanmingRishi } from "../data/sanmingRishi120DB";
 import { lookupLanjiangYuzhaoCanons } from "../data/baziLanjiangYuzhaoCanonDB";
 import { Solar } from "lunar-typescript";
+import { computeSecondLevelDaYunOnset, detectHistoricalDst } from "./historicalDstAndDaYunEngine";
 import type { AnnualTransitProfile, BaziFacetItem, BaziResult, BirthInput, ClassicalCitation, DaYunItem, ElementName, FortuneKLinePoint, MonthlyTransitItem, PillarDetail, StartLuckInfo, TenGodClusterItem } from "../types";
 import { SIXTY_JIAZI_DB } from "../data/baziSixtyJiazi";
 import { lookupLifeStageCanon } from "../data/baziTwelveStagesDB";
@@ -637,11 +638,29 @@ export function calculateBazi(input: BirthInput): BaziResult {
   const genderFlag = input.gender === "male" ? 1 : 0;
   const yun = ec.getYun(genderFlag);
   const yearGanIsYang = GAN_POLARITY[yearGan] === "陽";
+  const historicalDst = detectHistoricalDst(
+    trueSolar.solarDate.year,
+    trueSolar.solarDate.month,
+    trueSolar.solarDate.day,
+    input.city,
+    input.longitude
+  );
+  const secondLevelOnset = computeSecondLevelDaYunOnset({
+    year: trueSolar.solarDate.year,
+    month: trueSolar.solarDate.month,
+    day: trueSolar.solarDate.day,
+    hour: trueSolar.solarDate.hour,
+    minute: trueSolar.solarDate.minute,
+    gender: input.gender,
+    yearGan,
+  });
   const startLuckInfo: StartLuckInfo = {
     direction: `${yearGanIsYang ? "陽" : "陰"}${input.gender === "male" ? "男" : "女"}${yun.isForward() ? "順排" : "逆排"}`,
-    startAgeText: `出生後 ${yun.getStartYear()} 歲 ${yun.getStartMonth()} 個月 ${yun.getStartDay()} 天起運`,
+    startAgeText: secondLevelOnset.exactLabel,
     startSolarDate: yun.getStartSolar().toYmd(),
-    paipanRule: "節氣真太陽時換柱（晚子時 Sect 1 子初換日，對齊紫微）",
+    paipanRule: historicalDst.isDstActive
+      ? `節氣真太陽時換柱（${historicalDst.region} ${historicalDst.periodLabel} 提示覆核）`
+      : "節氣真太陽時換柱（晚子時 Sect 1 子初換日，對齊紫微）",
   };
   const rawDaYun = yun.getDaYun();
   const daYun: DaYunItem[] = [];
@@ -1153,6 +1172,8 @@ export function calculateBazi(input: BirthInput): BaziResult {
     daoistProfile,
     tenGodDistribution,
     startLuckInfo,
+    historicalDst,
+    secondLevelOnset,
     annualTransit,
     monthCommander,
     patternAudit,

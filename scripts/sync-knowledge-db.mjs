@@ -308,6 +308,8 @@ async function auditLocalDatabases() {
     "ziweiSynthesisDB.ts",
     "ziweiSixDomainsDB.ts",
     "ziweiSixDomainsCanonDB.ts",
+    "ziwei83PatternsDB.ts",
+    "almanacDailyGodsDB.ts",
     "ziweiTwelvePalacesDB.ts",
     "baziShenShaCanonDB.ts",
     "astroClassicsCanonDB.ts",
@@ -616,6 +618,17 @@ async function auditLocalDatabases() {
   const zwSixMechCount = (zwSixCanonTxt.match(/mechanism:\s*"[^"]+"/g) || []).length;
   if (zwSixCanonCount !== 6 || zwSixMechCount !== 84) {
     throw new Error(`Expected 6 ZiWei six-domain canons & 84 star-domain deep profiles, found ${zwSixCanonCount}/${zwSixMechCount}`);
+  }
+
+  const zw83Txt = fs.readFileSync(path.join(DATA_DIR, "ziwei83PatternsDB.ts"), "utf8");
+  const zw83Count = (zw83Txt.match(/p\("P\d+"/g) || []).length;
+  if (zw83Count !== 83) {
+    throw new Error(`Expected 83 ZiWei classical patterns, found ${zw83Count}`);
+  }
+  const almTxt = fs.readFileSync(path.join(DATA_DIR, "almanacDailyGodsDB.ts"), "utf8");
+  const xiuCount = (almTxt.match(/fullName:\s*"[^"]+"/g) || []).length;
+  if (xiuCount !== 28) {
+    throw new Error(`Expected 28 Lunar Mansions in almanacDailyGodsDB, found ${xiuCount}`);
   }
 
   const fmTxt = fs.readFileSync(path.join(DATA_DIR, "astroFirmicusManiliusCanonDB.ts"), "utf8");

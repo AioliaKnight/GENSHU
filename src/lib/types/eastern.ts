@@ -362,6 +362,25 @@ export interface BaziResult {
   daoistProfile?: DaoistBaziProfile;
   tenGodDistribution?: TenGodClusterItem[];
   startLuckInfo?: StartLuckInfo;
+  historicalDst?: {
+    isDstActive: boolean;
+    region: "台灣歷史夏令時" | "中國大陸歷史夏令時" | "無夏令時";
+    periodLabel: string;
+    offsetMinutes: number;
+    advisory: string;
+  };
+  secondLevelOnset?: {
+    direction: "順行" | "逆行";
+    anchorJieQiName: string;
+    anchorJieQiSolar: string;
+    secondsToJieQi: number;
+    years: number;
+    months: number;
+    days: number;
+    hours: number;
+    exactLabel: string;
+    onsetSolarDate: string;
+  };
   annualTransit?: AnnualTransitProfile;
   monthCommander?: MonthCommanderInfo;
   patternAudit?: PatternAuditInfo;

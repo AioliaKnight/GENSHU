@@ -15,6 +15,7 @@ import { AppDialog } from "@/components/common/AppDialog";
 import { SongFolioHero } from "@/components/common/EditorialPrimitives";
 import { SchoolConflictArbitrationChamber } from "@/components/common/SchoolConflictArbitrationChamber";
 import { ProSignalTelemetryDeck } from "@/components/common/ProSignalTelemetryDeck";
+import { HecanCounterEvidenceCard } from "@/components/panels/HecanCounterEvidenceCard";
 import {
   AlertTriangle,
   ArrowRight,
@@ -2104,6 +2105,9 @@ export function CrossVerificationPanel({
       </div>
 
       {/* Cell Detail Dialog for Matrix Inspection */}
+      {/* BaZi × ZiWei Dual-System Counter-Evidence Audit (v12.146) */}
+      <HecanCounterEvidenceCard bazi={data.bazi} ziwei={data.ziwei} />
+
       <AppDialog
         open={Boolean(selectedCell)}
         onOpenChange={(open) => {

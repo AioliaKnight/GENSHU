@@ -5,6 +5,8 @@ import {
   rectifyBirthShichenByEvents,
   resolveSolarDatesFromFourPillars,
 } from "@/lib/engines/baziReverseAndRectifyEngine";
+import { getPublicKnowledgeCatalog } from "@/lib/data/knowledgeGraphIndex";
+import { computeDailyAlmanacGods } from "@/lib/data/almanacDailyGodsDB";
 import {
   apiErrorResponse,
   checkRateLimit,
@@ -33,6 +35,21 @@ export async function POST(request: Request) {
   const body = parsed.data;
 
   // Optional taibu-style deterministic sub-tool modes
+  if (body.mode === "catalog") {
+    return NextResponse.json(
+      { ok: true, mode: "catalog", catalog: getPublicKnowledgeCatalog() },
+      { headers: rl.headers }
+    );
+  }
+
+  if (body.mode === "almanac-gods") {
+    const dateStr = typeof body.date === "string" ? body.date : undefined;
+    return NextResponse.json(
+      { ok: true, mode: "almanac-gods", almanac: computeDailyAlmanacGods(dateStr) },
+      { headers: rl.headers }
+    );
+  }
+
   if (body.mode === "pillars-resolve") {
     const res = resolveSolarDatesFromFourPillars({
       yearGZ: String(body.yearGZ || ""),

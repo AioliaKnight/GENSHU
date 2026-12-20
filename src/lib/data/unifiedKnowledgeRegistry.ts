@@ -94,6 +94,8 @@ import { BAZI_LANJIANG_YUZHAO_24_DB } from "./baziLanjiangYuzhaoCanonDB";
 import { ZIWEI_DOUSHU_GUJI_20_DB } from "./ziweiDoushuGujiCanonDB";
 import { ZIWEI_TWELVE_PALACE_CANONS, ZIWEI_STAR_CLASSICAL_BASIS_DB } from "./ziweiPalaceCanonDB";
 import { SIX_DOMAIN_CANON_DB, ZIWEI_STAR_DOMAIN_DEEP_DB } from "./ziweiSixDomainsCanonDB";
+import { ZIWEI_83_PATTERNS_DB } from "./ziwei83PatternsDB";
+import { TWENTY_EIGHT_MANSIONS_DB } from "./almanacDailyGodsDB";
 import { ASTRO_FIRMICUS_MANILIUS_18_DB } from "./astroFirmicusManiliusCanonDB";
 import { BAZI_TEMPORAL_HARD_RULES } from "./baziTemporalHardRulesDB";
 import { VEDIC_NAVAMSHA_12_DB, VEDIC_SADE_SATI_PHASES_DB, VEDIC_TITHI_30_DB, VEDIC_YOGA_27_DB } from "./vedicPanchangDB";
@@ -276,7 +278,7 @@ export function getKnowledgeBaseStats(): KnowledgeBaseStats {
         Object.keys(ZIWEI_SIHUA_48_DB).length +
         ZIWEI_DUAL_STAR_24_DB.length +
         ZIWEI_SIXTY_STAR_SYSTEMS_DB.length +
-        TAIWEI_GUSUI_20_CANONS.length + ZIWEI_QINTIAN_ZIHUA_MODERN_20_DB.length + ZIWEI_DOUSHU_GUJI_20_DB.length + Object.keys(ZIWEI_TWELVE_PALACE_CANONS).length + Object.keys(ZIWEI_STAR_CLASSICAL_BASIS_DB).length + Object.keys(SIX_DOMAIN_CANON_DB).length + Object.keys(ZIWEI_STAR_DOMAIN_DEEP_DB).length * 6,
+        TAIWEI_GUSUI_20_CANONS.length + ZIWEI_QINTIAN_ZIHUA_MODERN_20_DB.length + ZIWEI_DOUSHU_GUJI_20_DB.length + Object.keys(ZIWEI_TWELVE_PALACE_CANONS).length + Object.keys(ZIWEI_STAR_CLASSICAL_BASIS_DB).length + Object.keys(SIX_DOMAIN_CANON_DB).length + Object.keys(ZIWEI_STAR_DOMAIN_DEEP_DB).length * 6 + ZIWEI_83_PATTERNS_DB.length + Object.keys(TWENTY_EIGHT_MANSIONS_DB).length,
       domain: "紫微古賦",
     },
     {
@@ -1606,6 +1608,38 @@ export function searchUnifiedKnowledge(rawQuery: string, limit = 18): UnifiedSea
         subtitle: lj.originalVerse,
         snippet: `${lj.plainReadings[0]} 轉圜：${lj.mitigationCondition}`,
         targetTab: "jiazi",
+      });
+    }
+  }
+
+  for (const pat of ZIWEI_83_PATTERNS_DB) {
+    if (
+      pat.name.includes(q) ||
+      pat.category.includes(q) ||
+      pat.verse.includes(q) ||
+      pat.formingSummary.includes(q) ||
+      pat.remedyGuidance.includes(q)
+    ) {
+      hits.push({
+        id: `zw-pat83-${pat.id}`,
+        source: `${pat.source} ${pat.id}`,
+        title: `紫微古典格局・${pat.name}（${pat.grade}）`,
+        subtitle: pat.verse,
+        snippet: `${pat.formingSummary} 救應：${pat.remedyGuidance}`,
+        targetTab: "ziwei",
+      });
+    }
+  }
+
+  for (const m of Object.values(TWENTY_EIGHT_MANSIONS_DB)) {
+    if (m.fullName.includes(q) || m.group.includes(q) || m.meaning.includes(q)) {
+      hits.push({
+        id: `almanac-mansion-${m.name}`,
+        source: `《協紀辨方書》${m.group}`,
+        title: `二十八宿・${m.fullName}（${m.auspice}）`,
+        subtitle: m.meaning,
+        snippet: m.modernTip,
+        targetTab: "glossary",
       });
     }
   }
