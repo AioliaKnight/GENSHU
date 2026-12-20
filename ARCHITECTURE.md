@@ -212,3 +212,5 @@ GENSHU · 玄樞 20 卷完整旗艦版"]
 1. **核心零污染**：任何新增演算法或典籍皆須留在 `src/lib/{data,utils,engines}`，嚴禁引入 `window`、`document`、`localStorage` 或 `next/*`，確保抽離至 `packages/core` 時零改寫成本。
 2. **權益契約多維化**：`src/lib/entitlements.ts` 擴充時須維持「單品 SKU（`tarot_pro` / `bazi_pro` / `ziwei_pro`）」與「旗艦全包（`flagship_pro` / `flagship_master`）」的向下相容推導關係。
 3. **單一帳號跨 App 生辰漫遊**：`user_profiles` 屬於 `GENSHU ID` 全域資產，不綁定單一 App；用戶於任一單品建檔後，切換其他 App 或升級旗艦版時自動帶入。
+
+- **獨立塔羅子品牌實作規格**：詳見 [`docs/TAROT_APP_ARCHITECTURE.md`](./docs/TAROT_APP_ARCHITECTURE.md)（`GENSHU | TAROT` `src/features/tarot/` 五層解耦、Capacitor 原生相容與 `/tarot-app` 獨立入口）。

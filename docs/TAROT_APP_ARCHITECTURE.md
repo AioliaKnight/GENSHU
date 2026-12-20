@@ -1,0 +1,99 @@
+# GENSHU | TAROT — 獨立塔羅 APP 與 Capacitor 原生打包架構規格書
+
+> **子品牌名稱**：`GENSHU | TAROT`
+> **視覺基準**：`v12.185` 曜石黑 × 鍛面香檳金渾天儀牌背 ＋ `v12.188` 全套 78 張 1909 偉特塔羅零遮擋典藏牌面（`564×846` 內框）
+> **核心原則**：同源雙殼（Single Core, Dual Shell）—— 內嵌於 `mingli-studio` 主站「塔羅」分頁與 `/tarot`，同時提供純淨獨立入口 `/tarot-app` 與完整 Capacitor（iOS / Android）原生相容架構。
+
+---
+
+## 1. 模組分層與獨立抽離邊界（`src/features/tarot/`）
+
+為確保日後可將 `GENSHU | TAROT` 零重寫抽離為獨立 Repo、獨立 PWA 或 Capacitor 原生 App，所有塔羅 APP 程式碼嚴格劃分為五層：
+
+```text
+src/features/tarot/
+├── core/                      # 純 TypeScript 引擎與資料庫出口（零 UI、零 Next.js、零 DOM 依賴）
+│   └── index.ts               # 統一匯出 8 座塔羅原典 DB、tarotEngine、dailyTarotEngine、tarotDecisionEngine
+├── platform/                  # Web / PWA / Capacitor 跨平台適配層
+│   ├── types.ts               # Storage / Haptics / Share / Audio / AstroBridge 統一介面
+│   ├── capacitorBridge.ts     # Capacitor 執行環境偵測與原生插件安全掛鉤（無插件時自動降級）
+│   └── webAdapter.ts          # 瀏覽器與 PWA 實作（localStorage、Web Audio 儀式音效、PNG 匯出）
+├── brand/                     # GENSHU | TAROT 專屬品牌資產元件
+│   ├── TarotLogo.tsx          # 向量品牌字標（徽章版／橫式 GENSHU | TAROT／浮水印版）
+│   └── TarotSplashLoader.tsx  # 1.1s 渾天儀星環旋轉＋紅寶石點亮啟動動畫（支援略過與減動效）
+├── views/                     # 五大 App 主頁面與設定抽屜
+│   ├── TodayView.tsx          # 今日：每日一牌抽牌儀式、快速情境入口、連續抽牌與最近紀錄
+│   ├── AtlasView.tsx          # 牌典：全頁式 78 張典藏牌檢索、正逆位翻面與原典象徵解析
+│   ├── AcademyView.tsx        # 學院：新手 3 分鐘導覽、愚人之旅、四元素、宮廷牌與互動認牌測驗
+│   ├── JournalView.tsx        # 日誌：占卜紀錄、復盤筆記、近 30 天元素與常抽牌統計、JSON 備份
+│   └── SettingsDrawer.tsx     # 偏好設定：逆位開關、解讀深度、音效／觸覺／啟動動畫與離線狀態
+└── app/
+    ├── standaloneConfig.ts    # 子品牌常數、Icon 路徑與 Capacitor 打包配置
+    ├── TarotProvider.tsx      # 設定、占卜日誌、五分頁導覽與 PlatformAdapter Context
+    └── TarotAppShell.tsx      # 完整五分頁 APP 殼層（桌面側欄／行動底部 5-Tab＋Safe Area）
+```
+
+### 獨立入口與主站雙殼對照
+
+| 入口路徑 | 模式 | 說明 |
+| :--- | :--- | :--- |
+| 主站「塔羅」分頁 ／ `/tarot` | `mode="embedded"` | 透過 `<TarotPanel>` 直接掛載 `<TarotAppShell>`，自動注入主站本命盤（`natalTarot` / `natalChart`）作為可選星盤共振插槽 |
+| `/tarot-app` | `mode="standalone"` | 零主站殼層、零八字／紫微外框，直接掛載獨立 `<TarotAppShell>` 並對接專屬 `/tarot-app/manifest.webmanifest` |
+
+---
+
+## 2. Capacitor（iOS / Android）原生相容 6 大工程不變量
+
+所有位於 `src/features/tarot/` 與 `src/app/tarot-app/` 的程式碼必須嚴格遵守以下六條規則，以確保 `output: "export"` 靜態匯出與 `npx cap sync` 零阻礙：
+
+1. **100% 客戶端確定性引擎直呼（Zero API Dependency）**：
+   - 抽牌、補牌、二選一決策、每日一牌、牌面互動、卡巴拉生命之樹與所有原典分析，一律於前端直接呼叫 `drawTarotSpread` 等確定性引擎，嚴禁依賴 `fetch("/api/tarot")`，確保飛航模式與 `capacitor://localhost` 下 0ms 離線運作。
+2. **禁止直接操作瀏覽器原生 API**：
+   - 所有儲存、震動、分享、音效皆須經過 `TarotPlatformAdapter`：
+     - **Storage**：Web 使用 `localStorage`；Capacitor 掛接 `@capacitor/preferences`（避免 iOS WKWebView 清除快取導致日誌遺失）。
+     - **Haptics**：Web 安全呼叫 `navigator.vibrate`；Capacitor 掛接 `@capacitor/haptics`。
+     - **Share**：Web 使用 `navigator.share` / 下載 PNG；Capacitor 掛接 `@capacitor/filesystem` + `@capacitor/share`。
+     - **Splash & StatusBar**：啟動完成後通知 `@capacitor/splash-screen` 隱藏原生啟動頁並設定深曜石狀態列（`#0C0B0A`）。
+3. **Static Export 友善（無 Server-Only 依賴）**：
+   - 禁止在 `src/features/tarot/` 內引入 `next/image`、`next/headers`、`cookies` 或伺服器端資料庫模組；圖片統一採用原生 `<img>` 與可設定之 `assetBasePath`。
+4. **行動端原生安全區與手勢保護**：
+   - 底部五分頁導覽列與全螢幕彈窗一律套用 `padding-bottom: env(safe-area-inset-bottom)`；牌桌與牌卡啟用 `touch-action: manipulation` 與 `select-none`。
+5. **全靜態資源自包含**：
+   - 78 張 `public/tarot/*.jpg`（`v12.188`）、牌背 `public/tarot/card-back.png`（`v12.185`）與品牌圖示 `public/tarot/brand/app-icon-*.png` 皆為本地靜態資源，支援全離線瀏覽。
+6. **獨立打包配置範本（`capacitor.config.ts`）**：
+
+```ts
+// 未來抽離獨立打包時使用之標準 Capacitor 設定範本
+import type { CapacitorConfig } from "@capacitor/cli";
+
+const config: CapacitorConfig = {
+  appId: "app.genshu.tarot",
+  appName: "GENSHU | TAROT",
+  webDir: "out",
+  server: {
+    androidScheme: "https",
+  },
+  plugins: {
+    SplashScreen: {
+      launchAutoHide: false,
+      backgroundColor: "#0C0B0A",
+      showSpinner: false,
+    },
+    StatusBar: {
+      style: "DARK",
+      backgroundColor: "#0C0B0A",
+    },
+  },
+};
+
+export default config;
+```
+
+---
+
+## 3. 四階段演進路線
+
+- **Phase 1（`v12.189`）**：完成 `GENSHU | TAROT` 品牌 LOGO／App Icon 套組、`TarotSplashLoader` 啟動動畫、`src/features/tarot/` 解耦架構、Capacitor `platform/` 適配層、移除 `fetch("/api/tarot")` 改為 100% 本地直呼、五分頁 `TarotAppShell`、全頁 78 張牌典 `AtlasView`、今日首頁 `TodayView`、基礎學院與日誌視圖，以及 `/tarot-app` 獨立入口與專屬 Manifest。
+- **Phase 2（`v12.190`）**：升級三步引導式占卜工作流、提問教練、3D 正反面翻牌動效與 `9:16`／`4:5` 典藏分享圖卡匯出。
+- **Phase 3（`v12.191`）**：充實 `AcademyView` 六大系統教學模組、大阿爾克那「愚人之旅」互動軸、四元素／宮廷牌矩陣與互動認牌測驗。
+- **Phase 4（`v12.192`）**：充實 `JournalView` 復盤筆記、應驗標記、近 30 天元素與常抽牌統計、JSON 匯出／匯入備份與獨立抽離腳本定型。

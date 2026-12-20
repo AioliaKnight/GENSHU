@@ -1,5 +1,12 @@
 # Changelog
 
+## [v12.189] - 2026-12-20
+- **GENSHU | TAROT 獨立塔羅 APP 架構 Phase 1 上線（Capacitor 原生相容）**：
+  - **內部架構文件同步**：新增 `docs/TAROT_APP_ARCHITECTURE.md`，並同步更新 `docs/README.md` 與 `ARCHITECTURE.md`，定錨五層模組邊界與 6 項 Capacitor 原生相容工程不變量。
+  - **專屬品牌視覺與啟動動畫**：產出 `GENSHU | TAROT` 專屬 App Icon 套組（`public/tarot/brand/app-icon-512.png`、`192.png`、`apple-touch-icon.png`）、向量字標元件 `TarotLogo.tsx` 與渾天儀星環＋紅寶石點亮載入動畫 `TarotSplashLoader.tsx`（支援點擊略過與減動效）。
+  - **100% 離線確定性引擎直呼與跨平台適配層**：建立 `src/features/tarot/{core,platform,brand,views,app}`，移除 `TarotPanel.tsx` 對 `fetch("/api/tarot")` 的網路依賴改為前端直呼 `drawTarotSpread`，並導入 `TarotPlatformAdapter`（自動偵測並橋接 Capacitor `Preferences`、`Haptics`、`Share`、`SplashScreen`、`StatusBar` 與 Web Audio 儀式音效）。
+  - **五分頁 APP 殼層與雙入口掛載**：建立 `TarotAppShell`（今日、占卜、學院、牌典、日誌＋設定抽屜＋行動端 Safe Area 底部 5-Tab），主站「塔羅」分頁與 `/tarot` 直接渲染新版 APP，並新增純淨獨立入口 `/tarot-app` 與專屬 `/tarot-app/manifest.webmanifest`（`SW v24`）。
+
 ## [v12.188] - 2026-12-20
 - **全套 78 張塔羅牌「零遮擋典藏內框」版面修正（`564×846` 精準 2:3 視窗）**：
   - 重新量測母框透明安全區域，將內圖視窗收斂至與上下銘牌、四角卷草零重疊的 `564×846`（精準 2:3 比例、`x=[118..682]`、`y=[167..1013]`），並於曜石黑底襯與畫作之間繪製 2px 鍛面香檳金細框，徹底消除上下銘牌與邊角卷草遮擋畫作細節（如世界牌四聖獸、愚者太陽、錢幣九蝸牛、錢幣十最底錢幣與雙犬、錢幣皇后野兔、聖杯國王左魚右船等）及左右裁切問題。

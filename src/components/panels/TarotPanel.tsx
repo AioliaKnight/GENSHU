@@ -61,9 +61,11 @@ const DailyTarotCard = dynamic(
 
 import {
   buildClarifierInsight,
+  drawTarotSpread,
   evaluateChoiceComparison,
   TAROT_SPREADS,
 } from "@/lib/engines/tarotEngine";
+import { TarotAppShell } from "@/features/tarot/app/TarotAppShell";
 import { readStorage, STORAGE_KEYS, writeStorage } from "@/lib/storage";
 import type {
   DrawnTarotCard,
@@ -91,13 +93,20 @@ import {
   ZoomIn,
 } from "lucide-react";
 
-export function TarotPanel({
+export function TarotDivinationWorkspace({
   natalTarot,
   natalChart,
   targetYear,
   userXiYong,
   onOpenKabbalah,
   onOpenNatal,
+  embeddedInAppShell = false,
+  defaultAllowReversed = true,
+  presetSpreadId,
+  presetQuestion,
+  presetNonce,
+  onConsumePreset,
+  onReadingComplete,
 }: {
   natalTarot?: NatalTarotSummary;
   natalChart?: NatalChartResult;
@@ -105,12 +114,31 @@ export function TarotPanel({
   userXiYong?: ElementName[];
   onOpenKabbalah?: () => void;
   onOpenNatal?: () => void;
+  embeddedInAppShell?: boolean;
+  defaultAllowReversed?: boolean;
+  presetSpreadId?: TarotSpreadId;
+  presetQuestion?: string;
+  presetNonce?: number;
+  onConsumePreset?: () => void;
+  onReadingComplete?: (data: TarotSpreadResult) => void;
 }) {
   const [stage, setStage] = useState<RitualStage>("setup");
-  const [spreadId, setSpreadId] = useState<TarotSpreadId>("three_time");
+  const [spreadId, setSpreadId] = useState<TarotSpreadId>(presetSpreadId || "three_time");
   const [deckMode, setDeckMode] = useState<"full78" | "major22">("full78");
-  const [allowReversed, setAllowReversed] = useState(true);
-  const [question, setQuestion] = useState(SAMPLE_TAROT_QUESTIONS[0]);
+  const [allowReversed, setAllowReversed] = useState(defaultAllowReversed);
+  const [question, setQuestion] = useState(presetQuestion || SAMPLE_TAROT_QUESTIONS[0]);
+
+  useEffect(() => {
+    setAllowReversed(defaultAllowReversed);
+  }, [defaultAllowReversed]);
+
+  useEffect(() => {
+    if (!presetNonce || !presetSpreadId) return;
+    setSpreadId(presetSpreadId);
+    if (presetQuestion) setQuestion(presetQuestion);
+    setStage("setup");
+    onConsumePreset?.();
+  }, [presetNonce, presetSpreadId, presetQuestion, onConsumePreset]);
   const [customSeed, setCustomSeed] = useState("");
   const [showSeedInput, setShowSeedInput] = useState(false);
   const ritualAnchorRef = useRef<HTMLDivElement | null>(null);
@@ -241,38 +269,24 @@ export function TarotPanel({
       toast.error("同一副實體牌陣中不可重複選擇相同的牌，請調整重複牌位");
       return;
     }
-    tarotAbortRef.current?.abort();
-    const controller = new AbortController();
-    tarotAbortRef.current = controller;
     setSubmittingManual(true);
     try {
-      const res = await fetch("/api/tarot", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        signal: controller.signal,
-        body: JSON.stringify({
-          spreadId,
-          question: question.trim() || SAMPLE_TAROT_QUESTIONS[0],
-          deckMode: "full78",
-          allowReversed: true,
-          userXiYong,
-          manualCards: manualSlots,
-          drawSource: "physical_deck",
-        }),
+      const data = drawTarotSpread({
+        spreadId,
+        question: question.trim() || SAMPLE_TAROT_QUESTIONS[0],
+        deckMode: "full78",
+        allowReversed: true,
+        userXiYong,
+        manualCards: manualSlots,
+        drawSource: "physical_deck",
       });
-      const data = (await res.json()) as TarotSpreadResult;
-      if (res.ok) {
-        commitReading(data, true);
-        setShowPhysicalModal(false);
-        toast.success(`已完成「${activeSpreadMeta.name.split("（")[0]}」實體牌入陣解讀`);
-      } else {
-        toast.error("實體牌解讀失敗，請稍後再試");
-      }
-    } catch (err) {
-      if (err instanceof DOMException && err.name === "AbortError") return;
-      toast.error("實體牌解讀連線異常");
+      commitReading(data, true);
+      setShowPhysicalModal(false);
+      toast.success(`已完成「${activeSpreadMeta.name.split("（")[0]}」實體牌入陣解讀`);
+    } catch {
+      toast.error("實體牌解讀失敗，請稍後再試");
     } finally {
-      if (tarotAbortRef.current === controller) setSubmittingManual(false);
+      setSubmittingManual(false);
     }
   };
 
@@ -304,12 +318,10 @@ export function TarotPanel({
       writeStorage(STORAGE_KEYS.TAROT_HISTORY, next);
       return next;
     });
+    onReadingComplete?.(data);
   };
 
   const finalizePickedSlots = async (slotIndices: number[], deckSnapshot: ShuffledDeckSlot[]) => {
-    tarotAbortRef.current?.abort();
-    const controller = new AbortController();
-    tarotAbortRef.current = controller;
     setCommittingPick(true);
     try {
       const manualCards = slotIndices.map((slotIdx) => {
@@ -319,34 +331,22 @@ export function TarotPanel({
           isReversed: chosen.isReversed,
         };
       });
-      const res = await fetch("/api/tarot", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        signal: controller.signal,
-        body: JSON.stringify({
-          spreadId,
-          question: question.trim() || SAMPLE_TAROT_QUESTIONS[0],
-          deckMode,
-          allowReversed,
-          userXiYong,
-          seed: customSeed.trim() || undefined,
-          manualCards,
-          drawSource: "digital_fan",
-        }),
+      const data = drawTarotSpread({
+        spreadId,
+        question: question.trim() || SAMPLE_TAROT_QUESTIONS[0],
+        deckMode,
+        allowReversed,
+        userXiYong,
+        seed: customSeed.trim() || undefined,
+        manualCards,
+        drawSource: "digital_fan",
       });
-      const data = (await res.json()) as TarotSpreadResult;
-      if (res.ok) {
-        commitReading(data);
-      } else {
-        toast.error("牌陣推演失敗，請稍後重試");
-        setStage("setup");
-      }
-    } catch (err) {
-      if (err instanceof DOMException && err.name === "AbortError") return;
-      toast.error("網路連線異常，請重試");
+      commitReading(data);
+    } catch {
+      toast.error("牌陣推演失敗，請稍後重試");
       setStage("setup");
     } finally {
-      if (tarotAbortRef.current === controller) setCommittingPick(false);
+      setCommittingPick(false);
     }
   };
 
@@ -583,14 +583,16 @@ export function TarotPanel({
 
   return (
     <div className="space-y-5 sm:space-y-6">
-      {/* 0. Unified Song-Edition Folio Masthead (卷十一・偉特塔羅) */}
-      <SongFolioHero
-        eyebrow="11 · RIDER-WAITE-SMITH TAROT"
-        sealLabel="卷十一・偉特塔羅"
-        title="偉特塔羅親手抽牌 × 實圖三軸互動"
-        subtitle="靜心想好問題，親手抽牌看清現況與下一步方向。"
-        backdropMotif="celestial"
-      />
+      {/* 0. Unified Song-Edition Folio Masthead (hidden when hosted inside GENSHU | TAROT App Shell) */}
+      {!embeddedInAppShell && (
+        <SongFolioHero
+          eyebrow="11 · RIDER-WAITE-SMITH TAROT"
+          sealLabel="卷十一・偉特塔羅"
+          title="偉特塔羅親手抽牌 × 實圖三軸互動"
+          subtitle="靜心想好問題，親手抽牌看清現況與下一步方向。"
+          backdropMotif="celestial"
+        />
+      )}
 
       {/* 1. Compact Natal Tarot Soul Card & Annual Year Card Banner */}
       {natalTarot && (
@@ -789,9 +791,11 @@ export function TarotPanel({
             onStartShuffle={startShuffleRitual}
             onSelectHistory={handleSelectHistory}
           />
-          <DailyTarotCard
-            userSeed={`${natalTarot?.soulCard?.number ?? "0"}|${natalTarot?.yearCard?.number ?? "0"}|${natalChart?.sunSign ?? ""}`}
-          />
+          {!embeddedInAppShell && (
+            <DailyTarotCard
+              userSeed={`${natalTarot?.soulCard?.number ?? "0"}|${natalTarot?.yearCard?.number ?? "0"}|${natalChart?.sunSign ?? ""}`}
+            />
+          )}
         </div>
       )}
 
@@ -1328,5 +1332,41 @@ export function TarotPanel({
           document.body
         )}
     </div>
+  );
+}
+
+
+/**
+ * Host Entry Point for mingli-studio ("塔羅" tab & /tarot route).
+ * Renders the full 5-tab GENSHU | TAROT App Shell with optional host natal bridge.
+ */
+export function TarotPanel({
+  natalTarot,
+  natalChart,
+  targetYear,
+  userXiYong,
+  onOpenKabbalah,
+  onOpenNatal,
+}: {
+  natalTarot?: NatalTarotSummary;
+  natalChart?: NatalChartResult;
+  targetYear?: number;
+  userXiYong?: ElementName[];
+  onOpenKabbalah?: () => void;
+  onOpenNatal?: () => void;
+}) {
+  return (
+    <TarotAppShell
+      mode="embedded"
+      initialTab="divination"
+      hostBridge={{
+        natalTarot,
+        natalChart,
+        targetYear,
+        userXiYong,
+        onOpenKabbalah,
+        onOpenNatal,
+      }}
+    />
   );
 }
