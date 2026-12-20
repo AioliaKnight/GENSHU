@@ -34,7 +34,7 @@ src/features/tarot/
 ```
 
 ### 母子站 CIS v7.5 視覺銜接規範（`v12.191`）
-- **品牌標誌（`TarotLogo` / `public/tarot/brand/`）**：嚴格承襲母站 `GENSHU_ENSO_PATH` ＋ `GENSHU_TAIJI_PATH` 純平面刀筆圓相太極，外加宋代比例塔羅牌框與上下四芒引導星（茶金 `#c9a66b`），陽眼升級為純平面 **紅寶石樞眼（`#b82931` ＋ `#f4b8bc` 平面切面高光）**，底色採用官窯深花青靛（`#284664`）主色與松煙黑金（`#141311`）典藏副色。
+- **品牌標誌（`TarotLogo` / `public/tarot/brand/`）**：嚴格承襲母站 `GENSHU_ENSO_PATH` ＋ `GENSHU_TAIJI_PATH` 純平面刀筆圓相太極，外加宋代比例塔羅牌框與上下四芒引導星（茶金 `#c9a66b`），陽眼升級為純平面 **金框圓形切面紅寶石樞眼（`#b82931` / `#871b22` / `#e8949a` 三色純平面切面 ＋ 中心四芒星芒，底色星夜深靛 `#182635`、外環母站圓相弧與上下弦月八芒星）**，底色採用官窯深花青靛（`#284664`）主色與松煙黑金（`#141311`）典藏副色。
 - **零陰影雙主題自適應（陽・汝窯素宣 ／ 陰・松煙墨硯）**：`TarotAppShell` 與五大頁面（`TodayView`、`AtlasView`、`AcademyView`、`JournalView`、`SettingsDrawer`、`TarotSplashLoader`）全面使用母站語意 CSS 變數（`--bg-page`、`--bg-card`、`--bg-card-elevated`、`--bg-reading-well`、`--text-main`、`--border-subtle`、`--accent-starlight`、`--accent-gold`、`--accent-cinnabar`、`--accent-jade`）與官方容器類別（`surface-card`、`surface-elevated`、`antique-frame`、`editorial-callout`、`tag-slip`、`pill-indigo`、`pill-gold`），徹底消除硬編碼黑底／暖琥珀斷層；獨立入口 `/tarot-app` 另附返回母站連結與即時陽／陰切換鈕。
 
 ### 獨立入口與主站雙殼對照

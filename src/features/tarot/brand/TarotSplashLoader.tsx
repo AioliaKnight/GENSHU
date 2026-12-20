@@ -1,11 +1,7 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-import {
-  GENSHU_ENSO_PATH,
-  GENSHU_TAIJI_PATH,
-  SUB_BRAND_KILN_PALETTE,
-} from "@/lib/palette";
+import React, { useEffect, useId, useState } from "react";
+import { GENSHU_ENSO_PATH } from "@/lib/palette";
 import { TAROT_APP_CONFIG } from "../app/standaloneConfig";
 
 interface TarotSplashLoaderProps {
@@ -14,8 +10,16 @@ interface TarotSplashLoaderProps {
   onComplete?: () => void;
 }
 
+const EIGHT_POINT_STAR =
+  "20.00,30.00 20.35,31.50 21.66,30.69 20.85,32.00 22.35,32.35 20.85,32.70 21.66,34.01 20.35,33.20 20.00,34.70 19.65,33.20 18.34,34.01 19.15,32.70 17.65,32.35 19.15,32.00 18.34,30.69 19.65,31.50";
+const RUBY_OCTAGON_TABLE =
+  "22.82,21.37 21.17,23.02 18.83,23.02 17.18,21.37 17.18,19.03 18.83,17.38 21.17,17.38 22.82,19.03";
+const RUBY_SPECULAR_FACET = "16.85,18.55 18.75,16.75 20.45,17.65 18.15,19.65";
+const RUBY_CENTER_SPARK =
+  "20.00,18.65 20.32,19.88 21.55,20.20 20.32,20.52 20.00,21.75 19.68,20.52 18.45,20.20 19.68,19.88";
+
 /**
- * GENSHU | TAROT — Official CIS v7.5 Pure-Flat Launch Animation
+ * GENSHU | TAROT — Official CIS v7.5 Pure-Flat Launch Animation (Plan B Circular Ruby)
  * Renders directly on GENSHU's live Yang (汝窯素宣) or Yin (松煙墨硯) --bg-page
  * canvas so entering the Tarot App produces zero jarring black-screen flash.
  */
@@ -24,6 +28,7 @@ export function TarotSplashLoader({
   forceShow = false,
   onComplete,
 }: TarotSplashLoaderProps) {
+  const clipId = useId();
   const [visible, setVisible] = useState(false);
   const [fading, setFading] = useState(false);
 
@@ -80,8 +85,6 @@ export function TarotSplashLoader({
     }, 160);
   };
 
-  const tarotKiln = SUB_BRAND_KILN_PALETTE.tarot;
-
   return (
     <div
       role="status"
@@ -101,7 +104,7 @@ export function TarotSplashLoader({
           100% { opacity: 1; transform: scale(1); }
         }
         @keyframes gtCisRubyPop {
-          0% { opacity: 0; transform: scale(0.35); }
+          0% { opacity: 0; transform: scale(0.5); }
           100% { opacity: 1; transform: scale(1); }
         }
         @keyframes gtCisWordRise {
@@ -110,7 +113,7 @@ export function TarotSplashLoader({
         }
       `}</style>
 
-      {/* Pure-Flat CIS Tarot + Ruby Medallion */}
+      {/* Pure-Flat Plan B Circular Ruby Medallion */}
       <div className="relative w-36 h-36 flex items-center justify-center">
         {/* Subtle rotating tea-gold compass ring */}
         <svg
@@ -130,11 +133,11 @@ export function TarotSplashLoader({
           />
         </svg>
 
-        {/* Official Guan-Kiln Deep Indigo Tile + Tarot Frame + Enso-Taiji + Crimson Ruby */}
+        {/* Starry Deep Indigo Tile + Tarot Frame + Enso Halo + Circular Crimson Ruby */}
         <div
           className="w-[104px] h-[104px] rounded-2xl flex items-center justify-center border overflow-hidden"
           style={{
-            backgroundColor: tarotKiln.tileHex,
+            backgroundColor: "#182635",
             borderColor: "rgba(201, 166, 107, 0.5)",
             animation: "gtCisEmblemIn 0.52s ease-out forwards",
           }}
@@ -146,41 +149,56 @@ export function TarotSplashLoader({
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
           >
+            <defs>
+              <clipPath id={clipId}>
+                <circle cx="20" cy="20.2" r="4.95" />
+              </clipPath>
+            </defs>
             <rect
-              x="8.2"
-              y="3.8"
-              width="23.6"
-              height="32.4"
-              rx="2.6"
-              stroke={tarotKiln.pivotHex}
-              strokeWidth="1.25"
+              x="7.4"
+              y="3.5"
+              width="25.2"
+              height="33"
+              rx="2.5"
+              stroke="#c9a66b"
+              strokeWidth="1.15"
             />
             <path
-              d="M20 6.2L20.7 7.9L22.4 8.6L20.7 9.3L20 11.0L19.3 9.3L17.6 8.6L19.3 7.9Z"
-              fill={tarotKiln.pivotHex}
+              d="M9.6 8.0V5.7H11.9 M30.4 8.0V5.7H28.1 M9.6 32.0V34.3H11.9 M30.4 32.0V34.3H28.1"
+              stroke="#c9a66b"
+              strokeWidth="0.8"
+              strokeLinecap="square"
             />
-            <g transform="translate(10.4 10.4) scale(0.48)">
-              <path d={GENSHU_ENSO_PATH} fill={tarotKiln.lineHex} />
-              <path d={GENSHU_TAIJI_PATH} fill={tarotKiln.lineHex} />
-              <g
-                style={{
-                  transformOrigin: "21.55px 15.24px",
-                  animation: "gtCisRubyPop 0.48s ease-out 0.18s both",
-                }}
-              >
-                <circle cx="21.55" cy="15.24" r="2.75" fill="#b82931" />
-                <polygon
-                  points="20.7,14.1 21.8,14.1 21.2,15.0"
-                  fill="#f4b8bc"
-                  opacity="0.82"
-                />
-              </g>
-              <circle cx="18.45" cy="24.76" r="1.75" fill={tarotKiln.tileHex} />
+            <path
+              d="M21.45 6.45 A2.15 2.15 0 1 0 21.45 10.15 A1.68 1.68 0 1 1 21.45 6.45 Z"
+              fill="#c9a66b"
+            />
+            <g transform="translate(9.2 9.4) scale(0.54)">
+              <path d={GENSHU_ENSO_PATH} fill="#f7f3eb" />
             </g>
-            <path
-              d="M20 29.3L20.9 31.1L22.7 32.0L20.9 32.9L20 34.7L19.1 32.9L17.3 32.0L19.1 31.1Z"
-              fill={tarotKiln.pivotHex}
-            />
+            <g
+              style={{
+                transformOrigin: "20px 20.2px",
+                animation: "gtCisRubyPop 0.48s ease-out 0.16s both",
+              }}
+            >
+              <circle
+                cx="20"
+                cy="20.2"
+                r="5.73"
+                stroke="#c9a66b"
+                strokeWidth="0.58"
+                opacity="0.85"
+              />
+              <g clipPath={`url(#${clipId})`}>
+                <circle cx="20" cy="20.2" r="4.95" fill="#b82931" />
+                <path d="M15.8 24.0 L23.8 16.0 L26.0 26.2 Z" fill="#871b22" />
+                <polygon points={RUBY_OCTAGON_TABLE} fill="#b82931" />
+                <polygon points={RUBY_SPECULAR_FACET} fill="#e8949a" opacity="0.88" />
+              </g>
+              <polygon points={RUBY_CENTER_SPARK} fill="#f7f3eb" />
+            </g>
+            <polygon points={EIGHT_POINT_STAR} fill="#c9a66b" />
           </svg>
         </div>
       </div>

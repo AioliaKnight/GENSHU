@@ -1,5 +1,10 @@
 # Changelog
 
+## [v12.193] - 2026-12-20
+- **GENSHU | TAROT 品牌標誌定案（方案 B 優化版：金框圓形紅寶石樞眼）**：
+  - 採用星夜深靛（`#182635`）底色與茶金四角細線塔羅牌框，外環保留母站書法刀筆圓相光環（`GENSHU_ENSO_PATH`），搭配頂部上弦月與底部八芒星；中央核心升級為純平面 **金框圓形切面紅寶石樞眼（`#b82931` / `#871b22` / `#e8949a` 八邊冠面切面 ＋ 中心四芒星芒，零漸層零陰影）**。
+  - 全量重產 `public/tarot/brand/` 向量 SVG（星夜深靛主版＋松煙黑金備選版）與 512 / 192 / 180 PNG 圖示套組，並同步更新 `TarotLogo.tsx`、`TarotSplashLoader.tsx`、`docs/TAROT_APP_ARCHITECTURE.md` 與 `SW v28`。
+
 ## [v12.192] - 2026-12-20
 - **全站 UI 文案精簡清理（移除裝飾性空泛語句）**：
   - 刪除 `GENSHU | TAROT` 品牌字標、啟動頁與設定頁中的「官窯深靛典藏」、「典藏零遮擋」、「啟動儀式」等無實質意義的修飾語，改為直白準確的產品名稱與說明（`TarotLogo.tsx`、`TarotSplashLoader.tsx`、`standaloneConfig.ts`、`TodayView.tsx`、`SettingsDrawer.tsx`）。
