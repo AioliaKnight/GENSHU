@@ -8,6 +8,8 @@ import {
   ACADEMY_POSITION_BANK,
   ACADEMY_SCENARIO_BANK,
   ACADEMY_SYMBOL_BANK,
+  ACADEMY_TRIPLE_BANK,
+  shuffleOptionsDeterministic,
   buildDynamicCardQuestion,
   buildSprintExam,
   COURT_ROLES_GUIDE,
@@ -22,6 +24,7 @@ import { useTarotApp } from "../app/TarotProvider";
 import { FlashcardLabSection } from "./FlashcardLabSection";
 import { AchievementsSection } from "./AchievementsSection";
 import { LightningQuizPanel } from "./LightningQuizPanel";
+import { TripleSpreadQuizPanel } from "./TripleSpreadQuizPanel";
 import { enqueueCardMistakeInSRS } from "../core/flashcardSRS";
 import {
   buildAchievementContext,
@@ -77,13 +80,23 @@ const QUIZ_MODE_TABS: Array<{
 }> = [
   { id: "visual", label: "盲牌認圖", desc: "從 1909 偉特構圖辨識牌名" },
   { id: "reversed", label: "逆位辨析", desc: "辨別逆位核心提醒與失衡徵兆" },
-  { id: "combo", label: "雙牌組合", desc: "兩張牌並排時的張力與交互解讀" },
-  { id: "scenario", label: "個案實戰", desc: "20 題高混淆真實占卜案例" },
-  { id: "symbol", label: "象徵星象", desc: "16 題偉特符號、占星與卡巴拉" },
-  { id: "position", label: "牌位尊貴", desc: "8 題牌位語境與元素尊貴交互" },
+  { id: "combo", label: "雙牌組合", desc: "13 題兩張牌張力與逆轉解讀" },
+  { id: "triple", label: "三牌敘事", desc: "10 題過去／現況／未來三牌整合" },
+  { id: "scenario", label: "個案實戰", desc: "24 題高混淆真實占卜案例" },
+  { id: "symbol", label: "象徵星象", desc: "19 題偉特符號、旬度與卡巴拉" },
+  { id: "position", label: "牌位尊貴", desc: "12 題三牌夾擊與元素尊貴交互" },
   { id: "court", label: "宮廷人物", desc: "8 題侍者／騎士／皇后／國王原型" },
   { id: "lightning", label: "閃電快考", desc: "60 秒限時盲測與逆位直覺衝刺" },
   { id: "sprint", label: "10 題段位考", desc: "橫跨 7 大維度 10 題模擬檢定" },
+];
+
+const QUIZ_MODE_GROUPS: Array<{
+  title: string;
+  ids: AcademyQuizMode[];
+}> = [
+  { title: "基礎記憶", ids: ["visual", "reversed"] },
+  { title: "牌陣實戰", ids: ["combo", "triple", "scenario", "position"] },
+  { title: "認證挑戰", ids: ["symbol", "court", "lightning", "sprint"] },
 ];
 
 const DIFFICULTY_OPTIONS: Array<{
@@ -367,17 +380,23 @@ export function AcademyView() {
 
   const scenarioQuiz = useMemo(() => {
     if (quizMode !== "scenario") return null;
-    return filteredScenarios[(quizSeed - 1) % filteredScenarios.length];
+    const raw = filteredScenarios[(quizSeed - 1) % filteredScenarios.length];
+    const sh = shuffleOptionsDeterministic(raw.options, raw.correctIndex, quizSeed * 13 + 3);
+    return { ...raw, options: sh.options, correctIndex: sh.correctIndex };
   }, [quizMode, quizSeed, filteredScenarios]);
 
   const comboQuiz = useMemo(() => {
     if (quizMode !== "combo") return null;
-    return filteredCombos[(quizSeed - 1) % filteredCombos.length];
+    const raw = filteredCombos[(quizSeed - 1) % filteredCombos.length];
+    const sh = shuffleOptionsDeterministic(raw.options, raw.correctIndex, quizSeed * 17 + 5);
+    return { ...raw, options: sh.options, correctIndex: sh.correctIndex };
   }, [quizMode, quizSeed, filteredCombos]);
 
   const symbolQuiz = useMemo(() => {
     if (quizMode !== "symbol") return null;
-    return filteredSymbols[(quizSeed - 1) % filteredSymbols.length];
+    const raw = filteredSymbols[(quizSeed - 1) % filteredSymbols.length];
+    const sh = shuffleOptionsDeterministic(raw.options, raw.correctIndex, quizSeed * 19 + 7);
+    return { ...raw, options: sh.options, correctIndex: sh.correctIndex };
   }, [quizMode, quizSeed, filteredSymbols]);
 
   const filteredPositions = useMemo(() => {
@@ -396,13 +415,29 @@ export function AcademyView() {
 
   const positionQuiz = useMemo(() => {
     if (quizMode !== "position") return null;
-    return filteredPositions[(quizSeed - 1) % filteredPositions.length];
+    const raw = filteredPositions[(quizSeed - 1) % filteredPositions.length];
+    const sh = shuffleOptionsDeterministic(raw.options, raw.correctIndex, quizSeed * 23 + 11);
+    return { ...raw, options: sh.options, correctIndex: sh.correctIndex };
   }, [quizMode, quizSeed, filteredPositions]);
 
   const courtQuiz = useMemo(() => {
     if (quizMode !== "court") return null;
-    return filteredCourts[(quizSeed - 1) % filteredCourts.length];
+    const raw = filteredCourts[(quizSeed - 1) % filteredCourts.length];
+    const sh = shuffleOptionsDeterministic(raw.options, raw.correctIndex, quizSeed * 29 + 13);
+    return { ...raw, options: sh.options, correctIndex: sh.correctIndex };
   }, [quizMode, quizSeed, filteredCourts]);
+
+  const filteredTriples = useMemo(() => {
+    if (difficulty === "master") {
+      return ACADEMY_TRIPLE_BANK.filter((q) => q.difficulty === "master");
+    }
+    return ACADEMY_TRIPLE_BANK;
+  }, [difficulty]);
+
+  const tripleQuiz = useMemo(() => {
+    if (quizMode !== "triple") return null;
+    return filteredTriples[(quizSeed - 1) % filteredTriples.length];
+  }, [quizMode, quizSeed, filteredTriples]);
 
   const sprintQuestions = useMemo(() => buildSprintExam(sprintSeed), [sprintSeed]);
   const currentSprintQ = sprintQuestions[sprintIdx];
@@ -513,7 +548,7 @@ export function AcademyView() {
               塔羅學院・系統知識與高階實戰測驗
             </h2>
             <p className="text-[13.5px] text-[var(--text-secondary)] mt-1 leading-[1.7]">
-              結合 Leitner 5 箱 3D 記憶翻卡、62 題認證題庫、60 秒閃電考、7 維度段位考與 16 枚成就勳章殿堂。
+              結合 Leitner 5 箱 3D 記憶翻卡、86 題長度平衡防猜題庫（含三牌敘事）、60 秒閃電考、段位考與 24 枚成就勳章殿堂。
             </p>
           </div>
           <div className="inline-flex items-center gap-2 rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] px-3 py-2 shrink-0">
@@ -806,7 +841,20 @@ export function AcademyView() {
       )}
 
       {/* Section 6: Achievement Hall, XP Level, Daily Quests & 78-Card Heatmap */}
-      {section === "achievements" && <AchievementsSection state={achState} />}
+      {section === "achievements" && (
+        <AchievementsSection
+          state={achState}
+          onTogglePin={(badgeId) =>
+            syncAchievements((p) => {
+              const exists = p.pinnedIds.includes(badgeId);
+              const nextPinned = exists
+                ? p.pinnedIds.filter((id) => id !== badgeId)
+                : [...p.pinnedIds, badgeId].slice(-3);
+              return { ...p, pinnedIds: nextPinned };
+            })
+          }
+        />
+      )}
 
       {/* Section 5: 8-Mode, 3-Tier High-Difficulty Quiz & 7-Dimension Sprint Exam */}
       {section === "quiz" && (
@@ -840,32 +888,47 @@ export function AcademyView() {
           </div>
 
           <div className="surface-card rounded-2xl p-4 sm:p-6 space-y-4">
-            {/* 8 Quiz Mode Selector */}
-            <div className="space-y-2">
-              <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-                {QUIZ_MODE_TABS.map((m) => (
-                  <button
-                    key={m.id}
-                    type="button"
-                    onClick={() => {
-                      setQuizMode(m.id);
-                      setSelectedChoice(null);
-                      setQuizSeed((s) => s + 1);
-                      if (m.id !== "visual" && m.id !== "reversed") {
-                        setReviewMistakesOnly(false);
-                      }
-                    }}
-                    className={`px-3.5 py-2 rounded-xl text-[13px] font-medium whitespace-nowrap border transition-colors touch-manipulation shrink-0 ${
-                      quizMode === m.id
-                        ? "bg-[#182635] text-[#f7f3eb] border-[#c9a66b]/45"
-                        : "bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
-                    }`}
-                  >
-                    {m.label}
-                  </button>
+            {/* 10-Mode Grouped Quiz Navigation Hub (no horizontal clipping) */}
+            <div className="space-y-2.5">
+              <div className="space-y-2">
+                {QUIZ_MODE_GROUPS.map((group) => (
+                  <div key={group.title} className="flex flex-wrap items-center gap-1.5">
+                    <span className="text-[11px] font-medium text-[var(--text-muted)] w-14 shrink-0">
+                      {group.title}
+                    </span>
+                    {group.ids.map((id) => {
+                      const m = QUIZ_MODE_TABS.find((t) => t.id === id);
+                      if (!m) return null;
+                      const active = quizMode === m.id;
+                      return (
+                        <button
+                          key={m.id}
+                          type="button"
+                          onClick={() => {
+                            setQuizMode(m.id);
+                            setSelectedChoice(null);
+                            setQuizSeed((s) => s + 1);
+                            if (m.id !== "visual" && m.id !== "reversed") {
+                              setReviewMistakesOnly(false);
+                            }
+                          }}
+                          className={`px-3 py-1.5 rounded-xl text-[12.5px] font-medium border transition-colors touch-manipulation ${
+                            active
+                              ? "bg-[#182635] text-[#f7f3eb] border-[#c9a66b]/45"
+                              : "bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
+                          }`}
+                        >
+                          {m.label}
+                        </button>
+                      );
+                    })}
+                  </div>
                 ))}
               </div>
-              <p className="text-[12.5px] text-[var(--text-muted)]">{activeModeMeta.desc}</p>
+              <div className="flex flex-wrap items-center justify-between gap-2 text-[12px] text-[var(--text-muted)] pt-0.5">
+                <span>{activeModeMeta.desc}</span>
+                <span className="text-[11px] opacity-80">選項已啟用心理計量長度平衡與隨機洗牌</span>
+              </div>
             </div>
 
             {/* Difficulty + Pool Scope + Mistake Notebook Controls */}
@@ -972,6 +1035,12 @@ export function AcademyView() {
                     <span className="text-[12px] text-[var(--text-muted)] tabular-nums ml-1">
                       第 {((quizSeed - 1) % filteredCourts.length) + 1} /{" "}
                       {filteredCourts.length} 題
+                    </span>
+                  )}
+                  {quizMode === "triple" && (
+                    <span className="text-[12px] text-[var(--text-muted)] tabular-nums ml-1">
+                      第 {((quizSeed - 1) % filteredTriples.length) + 1} /{" "}
+                      {filteredTriples.length} 題
                     </span>
                   )}
                 </div>
@@ -1472,7 +1541,21 @@ export function AcademyView() {
               );
             })()}
 
-            {/* Mode 8: 60-Second Timed Lightning Challenge */}
+            {/* Mode 8: 3-Card Spread Narrative Synthesis */}
+            {tripleQuiz && (
+              <TripleSpreadQuizPanel
+                question={tripleQuiz}
+                seed={quizSeed}
+                selectedIndex={selectedChoice !== null ? Number(selectedChoice) : null}
+                onSelect={(chosenIdx, isCorrect, primaryCardId) =>
+                  handleChooseAnswer(String(chosenIdx), isCorrect, primaryCardId)
+                }
+                onNext={handleNextQuestion}
+                onOpenAtlas={(cardId) => openAtlasCard(cardId)}
+              />
+            )}
+
+            {/* Mode 9: 60-Second Timed Lightning Challenge */}
             {quizMode === "lightning" && (
               <LightningQuizPanel
                 bestScore={achState.bestLightningScore}

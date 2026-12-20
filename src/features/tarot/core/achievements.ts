@@ -25,6 +25,8 @@ export interface AchievementProgressState {
   dailyRitualCount: number;
   /** Unique quiz modes practiced */
   modesTried: string[];
+  /** Up to 3 pinned showcase badge IDs */
+  pinnedIds: string[];
 }
 
 export interface AchievementDef {
@@ -86,6 +88,7 @@ export function createDefaultAchievementState(): AchievementProgressState {
     dailySrsCount: 0,
     dailyRitualCount: 0,
     modesTried: [],
+    pinnedIds: [],
   };
 }
 
@@ -112,6 +115,9 @@ export function loadAchievementState(): AchievementProgressState {
       dailyRitualCount: isSameDay ? Number(parsed.dailyRitualCount) || 0 : 0,
       modesTried: Array.isArray(parsed.modesTried)
         ? parsed.modesTried.filter((x): x is string => typeof x === "string")
+        : [],
+      pinnedIds: Array.isArray(parsed.pinnedIds)
+        ? parsed.pinnedIds.filter((x): x is string => typeof x === "string").slice(0, 3)
         : [],
     };
   } catch {
@@ -342,6 +348,103 @@ export const ACHIEVEMENT_DEFS: AchievementDef[] = [
     unit: "張",
     getCurrent: (c) => c.state.mistakesCleared,
   },
+  // Prestige & High-Difficulty Badges (v12.206)
+  {
+    id: "quiz_250",
+    title: "大師博學",
+    desc: "累計答對 250 題，橫跨 76 題精編庫與 78 張動態盲測。",
+    category: "quiz",
+    categoryLabel: "答題里程碑",
+    rarity: "mythic",
+    xp: 350,
+    goal: 250,
+    unit: "題",
+    getCurrent: (c) => c.quizCorrect,
+  },
+  {
+    id: "quiz_streak_20",
+    title: "心流連斬",
+    desc: "創下連續答對 20 題的巔峰紀錄。",
+    category: "quiz",
+    categoryLabel: "答題里程碑",
+    rarity: "mythic",
+    xp: 280,
+    goal: 20,
+    unit: "連對",
+    getCurrent: (c) => c.quizBestStreak,
+  },
+  {
+    id: "sprint_5",
+    title: "五戰定段",
+    desc: "完成 5 輪 7 維度綜合段位模擬考。",
+    category: "mastery",
+    categoryLabel: "模式專精",
+    rarity: "gold",
+    xp: 180,
+    goal: 5,
+    unit: "次",
+    getCurrent: (c) => c.state.sprintsCompleted,
+  },
+  {
+    id: "sprint_perfect",
+    title: "十全大圓滿",
+    desc: "於 7 維度 10 題段位模擬考拿下 10/10 滿分。",
+    category: "mastery",
+    categoryLabel: "模式專精",
+    rarity: "mythic",
+    xp: 450,
+    goal: 10,
+    unit: "分",
+    getCurrent: (c) => c.state.bestSprintScore,
+  },
+  {
+    id: "lightning_15",
+    title: "瞬影宗師",
+    desc: "於 60 秒限時閃電挑戰中答對 15 題以上。",
+    category: "mastery",
+    categoryLabel: "模式專精",
+    rarity: "mythic",
+    xp: 320,
+    goal: 15,
+    unit: "題",
+    getCurrent: (c) => c.state.bestLightningScore,
+  },
+  {
+    id: "modes_all",
+    title: "九脈貫通",
+    desc: "親身演練全部 7 種以上不同測驗模式。",
+    category: "mastery",
+    categoryLabel: "模式專精",
+    rarity: "gold",
+    xp: 200,
+    goal: 7,
+    unit: "模式",
+    getCurrent: (c) => c.state.modesTried.length,
+  },
+  {
+    id: "srs_all_78",
+    title: "全圖啟封",
+    desc: "於記憶翻卡實驗室完整接觸全部 78 張塔羅牌。",
+    category: "srs",
+    categoryLabel: "記憶圖譜",
+    rarity: "mythic",
+    xp: 360,
+    goal: 78,
+    unit: "張",
+    getCurrent: (c) => c.srsReviewedCards,
+  },
+  {
+    id: "ritual_streak_21",
+    title: "廿一日築基",
+    desc: "連續 21 天維持每日抽牌與覺察定心習慣。",
+    category: "ritual",
+    categoryLabel: "實踐習慣",
+    rarity: "mythic",
+    xp: 400,
+    goal: 21,
+    unit: "天",
+    getCurrent: (c) => c.dailyStreak,
+  },
 ];
 
 export const LEVEL_TABLE = [
@@ -353,6 +456,8 @@ export const LEVEL_TABLE = [
   { level: 6, title: "高階導引師", minXp: 1760 },
   { level: 7, title: "阿爾克那宗師", minXp: 2480 },
   { level: 8, title: "七十八度大宗師", minXp: 3350 },
+  { level: 9, title: "黃金黎明傳承師", minXp: 4500 },
+  { level: 10, title: "玄樞塔羅大覺者", minXp: 6000 },
 ] as const;
 
 export function buildAchievementContext(input: {
@@ -518,4 +623,18 @@ export function rarityMeta(rarity: AchievementRarity): {
         badgeCls: "border-[#9a6b48]/40 bg-[#9a6b48]/12 text-[#8c5a37]",
       };
   }
+}
+
+/**
+ * Deterministic 0–100 Mastery Score inspired by open-source Mastery OS:
+ * 35 pts Quiz Volume & Accuracy + 30 pts SRS Deck Mastery + 20 pts Achievement Rate + 15 pts Habit Streak
+ */
+export function computeMasteryScore(ctx: AchievementEvalContext): number {
+  const accuracy = ctx.quizAnswered > 0 ? ctx.quizCorrect / ctx.quizAnswered : 0;
+  const quizPts = Math.min(35, ctx.quizCorrect * 0.25 + accuracy * 10);
+  const srsPts = Math.min(30, (ctx.srsMasteredCards / 78) * 22 + (ctx.srsReviewedCards / 78) * 8);
+  const unlockedCount = Object.keys(ctx.state.unlocked).length;
+  const badgePts = Math.min(20, (unlockedCount / ACHIEVEMENT_DEFS.length) * 20);
+  const streakPts = Math.min(15, (ctx.dailyStreak / 21) * 15);
+  return Math.round(quizPts + srsPts + badgePts + streakPts);
 }

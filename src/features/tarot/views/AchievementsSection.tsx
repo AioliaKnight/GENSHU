@@ -5,6 +5,7 @@ import { TAROT_78_DECK, type TarotSuit } from "../core";
 import {
   ACHIEVEMENT_DEFS,
   buildAchievementContext,
+  computeMasteryScore,
   computeTotalXp,
   getDailyQuests,
   getLevelInfo,
@@ -27,7 +28,7 @@ import {
 } from "lucide-react";
 
 const CATEGORY_FILTERS: Array<{ id: "all" | AchievementCategory; label: string }> = [
-  { id: "all", label: "全部 16 枚" },
+  { id: "all", label: "全部 24 枚" },
   { id: "quiz", label: "答題里程碑" },
   { id: "mastery", label: "模式專精" },
   { id: "srs", label: "記憶圖譜" },
@@ -44,8 +45,10 @@ const SUIT_META: Array<{ suit: TarotSuit; label: string }> = [
 
 export function AchievementsSection({
   state,
+  onTogglePin,
 }: {
   state: AchievementProgressState;
+  onTogglePin?: (badgeId: string) => void;
 }) {
   const { quizStats, dailyStreak, journal, favoriteCardIds, openAtlasCard } =
     useTarotApp();
@@ -69,6 +72,7 @@ export function AchievementsSection({
   );
 
   const totalXp = useMemo(() => computeTotalXp(evalCtx), [evalCtx]);
+  const masteryScore = useMemo(() => computeMasteryScore(evalCtx), [evalCtx]);
   const levelInfo = useMemo(() => getLevelInfo(totalXp), [totalXp]);
   const dailyQuests = useMemo(() => getDailyQuests(evalCtx), [evalCtx]);
 
@@ -82,7 +86,7 @@ export function AchievementsSection({
     const lines = [
       `GENSHU | TAROT 塔羅學院學習成就報告`,
       `段位：Lv.${levelInfo.level} ${levelInfo.title}（${levelInfo.currentXp} XP）`,
-      `已解鎖勳章：${unlockedCount} / ${ACHIEVEMENT_DEFS.length}`,
+      `綜合精通指數：${masteryScore} / 100｜已解鎖勳章：${unlockedCount} / ${ACHIEVEMENT_DEFS.length}`,
       `測驗答題：${quizStats.correct} / ${quizStats.answered}（最佳連對 ${quizStats.bestStreak}）`,
       `段位模擬考最佳：${state.bestSprintScore} / 10｜閃電考最佳：${state.bestLightningScore} 題`,
       `記憶翻卡複習：${state.totalSrsReviews} 次（熟練 ${evalCtx.srsMasteredCards} / 78 張）`,
@@ -125,6 +129,9 @@ export function AchievementsSection({
                 <span className="pill-gold text-[11.5px] tabular-nums">
                   {unlockedCount} / {ACHIEVEMENT_DEFS.length} 枚勳章
                 </span>
+                <span className="tag-slip text-[11.5px] tabular-nums">
+                  精通指數 {masteryScore} / 100
+                </span>
               </div>
               <p className="text-[13px] text-[var(--text-secondary)] mt-1 tabular-nums">
                 {levelInfo.isMax
@@ -155,6 +162,29 @@ export function AchievementsSection({
             )}
           </button>
         </div>
+
+        {/* Pinned Showcase Badges */}
+        {state.pinnedIds.length > 0 && (
+          <div className="flex flex-wrap items-center gap-2 pt-0.5">
+            <span className="text-[11.5px] text-[var(--text-muted)]">置頂展示：</span>
+            {state.pinnedIds.map((pid) => {
+              const def = ACHIEVEMENT_DEFS.find((d) => d.id === pid);
+              if (!def) return null;
+              return (
+                <button
+                  key={pid}
+                  type="button"
+                  onClick={() => onTogglePin?.(pid)}
+                  title="點擊取消置頂"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#182635] text-[#c9a66b] border border-[#c9a66b]/55 text-[11.5px] font-medium"
+                >
+                  <Trophy className="w-3 h-3" />
+                  {def.title}
+                </button>
+              );
+            })}
+          </div>
+        )}
 
         {/* XP Bar */}
         <div className="space-y-1.5">
@@ -348,10 +378,25 @@ export function AchievementsSection({
                     />
                   </div>
                   <div className="text-[11px] text-[var(--text-muted)] tabular-nums flex justify-between">
-                    <span>
-                      {isUnlocked
-                        ? formatUnlockDate(unlockedTs) || "已解鎖"
-                        : def.categoryLabel}
+                    <span className="inline-flex items-center gap-2">
+                      <span>
+                        {isUnlocked
+                          ? formatUnlockDate(unlockedTs) || "已解鎖"
+                          : def.categoryLabel}
+                      </span>
+                      {isUnlocked && onTogglePin && (
+                        <button
+                          type="button"
+                          onClick={() => onTogglePin(def.id)}
+                          className={`text-[10.5px] underline-offset-2 hover:underline ${
+                            state.pinnedIds.includes(def.id)
+                              ? "text-[var(--accent-gold)] font-medium"
+                              : "text-[var(--text-muted)]"
+                          }`}
+                        >
+                          {state.pinnedIds.includes(def.id) ? "已置頂" : "置頂展示"}
+                        </button>
+                      )}
                     </span>
                     <span>
                       {isUnlocked ? "已達成" : `${current} / ${def.goal} ${def.unit}`}

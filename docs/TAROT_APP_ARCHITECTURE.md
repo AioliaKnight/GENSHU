@@ -137,3 +137,11 @@ export default config;
 ### v12.205 成就勳章殿堂、60 秒閃電考與 FSRS 錯題回流
 - **遊戲化成就與任務引擎**（`src/features/tarot/core/achievements.ts`、`AchievementsSection.tsx`）：16 枚分級成就勳章、8 段 XP 等級進度、每日 3 項修煉任務、78 張 SRS 熟練度熱度圖與即時解鎖 Toast。
 - **限時閃電挑戰與錯題自動回流**（`LightningQuizPanel.tsx`、`flashcardSRS.ts`）：新增 60 秒限時盲測／逆位衝刺模式，並於全題型答錯時自動呼叫 `enqueueCardMistakeInSRS` 將該牌推回 Box 0 優先複習。
+
+### v12.206 76 題大師級題庫、24 枚勳章與 0–100 精通指數
+- **大師級題庫擴充**（`academyQuizDB.ts`）：共 76 題精編認證題（個案 24、象徵／旬度／卡巴拉 19、雙牌 13、牌位／元素尊貴 12、宮廷 8）。
+- **進階成就系統**（`achievements.ts`、`AchievementsSection.tsx`）：擴充至 24 枚勳章與 10 段 XP 等級，加入 `computeMasteryScore`（0–100 精通指數）與最多 3 枚置頂勳章展示。
+
+### v12.207 心理計量長度平衡、選項洗牌、分組導航與三牌敘事題庫
+- **防猜題校正**（`academyQuizDB.ts`）：將 76 題舊庫與新增 10 題三牌庫全面完成選項長度平衡（正解為最長由 100% 降至 4.7%）並加入 `shuffleOptionsDeterministic` 洗牌函式。
+- **三牌敘事與 10 模式分組導航**（`TripleSpreadQuizPanel.tsx`、`AcademyView.tsx`）：精編總數 86 題，測驗導航改為「基礎記憶／牌陣實戰／認證挑戰」三組清晰排版。
