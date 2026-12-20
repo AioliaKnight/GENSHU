@@ -1,22 +1,27 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { getTarotArtworkPath, TAROT_78_DECK, type TarotSuit } from "../core";
 import {
+  ACADEMY_COMBO_BANK,
   ACADEMY_SCENARIO_BANK,
+  ACADEMY_SYMBOL_BANK,
   buildDynamicCardQuestion,
+  buildSprintExam,
   COURT_ROLES_GUIDE,
   ELEMENT_SYNERGY_GUIDE,
   getAcademyMasteryTitle,
-  getCardById,
   MINOR_NUMEROLOGY_GUIDE,
+  type AcademyDifficulty,
   type AcademyQuizMode,
+  type SprintExamQuestion,
 } from "../core/academyQuizDB";
 import { useTarotApp } from "../app/TarotProvider";
 import type { TarotSpreadId } from "@/lib/types";
 import {
   ArrowRight,
   Award,
+  Bookmark,
   BookOpen,
   CheckCircle2,
   Compass,
@@ -27,175 +32,293 @@ import {
   RefreshCw,
   RotateCcw,
   Sparkles,
+  Trophy,
   XCircle,
 } from "lucide-react";
 
-type AcademySection = "structure" | "spreads" | "reversed" | "quiz";
+type AcademySection = "structure" | "spreads" | "practice" | "quiz";
 type QuizPool = "all" | "major" | "minor";
+
+const MISTAKE_STORAGE_KEY = "genshu_tarot_academy_mistakes_v1";
+
+const SECTION_TABS: Array<{
+  id: AcademySection;
+  label: string;
+  icon: React.ComponentType<{ className?: string }>;
+}> = [
+  { id: "structure", label: "牌組結構", icon: Layers },
+  { id: "spreads", label: "提問牌陣", icon: Compass },
+  { id: "practice", label: "正逆心法", icon: Sparkles },
+  { id: "quiz", label: "互動測驗", icon: HelpCircle },
+];
+
+const QUIZ_MODE_TABS: Array<{
+  id: AcademyQuizMode;
+  label: string;
+  desc: string;
+}> = [
+  { id: "visual", label: "盲牌認圖", desc: "從 1909 偉特構圖辨識牌名" },
+  { id: "reversed", label: "逆位辨析", desc: "辨別逆位核心提醒與失衡徵兆" },
+  { id: "combo", label: "雙牌組合", desc: "兩張牌並排時的張力與交互解讀" },
+  { id: "scenario", label: "個案實戰", desc: "16 題高混淆真實占卜案例" },
+  { id: "symbol", label: "象徵星象", desc: "12 題偉特符號、占星與卡巴拉" },
+  { id: "sprint", label: "10 題段位考", desc: "混合全題型 10 題模擬檢定" },
+];
+
+const DIFFICULTY_OPTIONS: Array<{
+  id: AcademyDifficulty;
+  label: string;
+}> = [
+  { id: "standard", label: "標準" },
+  { id: "advanced", label: "進階" },
+  { id: "master", label: "大師" },
+];
 
 const DECK_PILLARS: Array<{
   suit: TarotSuit;
   title: string;
-  tag: string;
+  count: string;
+  element: string;
   desc: string;
   sampleId: string;
 }> = [
   {
     suit: "major",
-    title: "大阿爾克那 · 22 張",
-    tag: "人生課題與靈魂原型",
-    desc: "從 0 號《愚者》出發至 XXI《世界》圓滿，象徵重大生命階段、內在轉化與無法迴避的核心課題。",
+    title: "大阿爾克那",
+    count: "22 張",
+    element: "靈魂原型",
+    desc: "從 0 號《愚者》到 XXI《世界》的生命主軸與重大轉折。",
     sampleId: "major-0",
   },
   {
     suit: "wands",
-    title: "權杖（火）· 14 張",
-    tag: "行動、熱情與創造力",
-    desc: "對應火元素，掌管企圖心、職涯衝勁、靈感啟動與克服阻力的意志能量。",
+    title: "權杖牌組",
+    count: "14 張",
+    element: "火元素",
+    desc: "熱情、意志、行動企圖、創意企劃與事業開拓。",
     sampleId: "wands-1",
   },
   {
     suit: "cups",
-    title: "聖杯（水）· 14 張",
-    tag: "情感、直覺與親密關係",
-    desc: "對應水元素，描繪愛情流動、情緒共鳴、潛意識直覺與人際之間的真實連結。",
+    title: "聖杯牌組",
+    count: "14 張",
+    element: "水元素",
+    desc: "情感流動、親密關係、直覺夢境與內在療癒。",
     sampleId: "cups-1",
   },
   {
     suit: "swords",
-    title: "寶劍（風）· 14 張",
-    tag: "思辨、真相與決斷",
-    desc: "對應風元素，反映心智分析、溝通衝突、執念焦慮以及斬斷迷霧的清醒判斷。",
+    title: "寶劍牌組",
+    count: "14 張",
+    element: "風元素",
+    desc: "理性思辨、溝通界線、決策取捨與心智考驗。",
     sampleId: "swords-1",
   },
   {
     suit: "pentacles",
-    title: "錢幣（土）· 14 張",
-    tag: "物質、累積與現實成果",
-    desc: "對應土元素，聚焦財務根基、工作技藝、身體健康與腳踏實地的長期耕耘。",
+    title: "錢幣牌組",
+    count: "14 張",
+    element: "土元素",
+    desc: "務實落地、金錢累積、專業技藝與身體健康。",
     sampleId: "pentacles-1",
   },
 ];
 
-const QUESTION_GUIDES = [
+const FOOL_STAGES = [
   {
-    bad: "他到底會不會回來找我？",
-    good: "這段關係目前真正的卡點是什麼？我接下來的互動該把重心放哪裡？",
-    why: "把焦點從猜測對方拉回自身覺察與行動，牌面給出的策略會清晰十倍。",
+    range: "0 – VII",
+    title: "外在世界與自我建立",
+    desc: "從愚者的純真出發，歷經魔術師、女祭司、皇帝與戀人，到戰車建立掌控現實的意志。",
   },
   {
-    bad: "我下個月會不會發財？",
-    good: "接下來三個月，我在工作與財務上最值得把握的機會與盲點是什麼？",
-    why: "設定 1–3 個月具體時間窗與情境，能讓象徵語言直接對應現實行動。",
+    range: "VIII – XIV",
+    title: "向內探索與轉折淬鍊",
+    desc: "從力量與隱者向內收斂，經命運之輪、吊人、死神與節制，學習臣服、放下與內在重整。",
   },
   {
-    bad: "我的人生為什麼這麼不順？",
-    good: "我近期感到消耗的核心來源是什麼？哪一個習慣最值得先調整？",
-    why: "縮小問題範圍至單一具體切面，能避免解讀過於發散而無從著手。",
+    range: "XV – XXI",
+    title: "破執覺醒與圓滿整合",
+    desc: "直面惡魔與高塔的執念瓦解，在星星、月亮與太陽中重建澄明，最終抵達世界圓滿。",
   },
 ];
 
 const SPREAD_GUIDE_CARDS: Array<{
-  name: string;
-  count: string;
-  bestFor: string;
   spreadId: TarotSpreadId;
+  title: string;
+  countLabel: string;
+  whenToUse: string;
   sampleQuestion: string;
 }> = [
   {
-    name: "單牌覺察",
-    count: "1 張",
-    bestFor: "每日定心、即時釐清當下心情或單一提醒。",
     spreadId: "single",
-    sampleQuestion: "此刻我最需要覺察的內在狀態與行動建議是什麼？",
+    title: "單牌定心占",
+    countLabel: "1 張牌",
+    whenToUse: "每天開局校準、快速確認單一事件的核心心態與當下行動。",
+    sampleQuestion: "面對眼前的這件事，我今天最適合採取什麼態度？",
   },
   {
-    name: "三牌時間流",
-    count: "3 張",
-    bestFor: "梳理事情的前因後果（過去成因 → 當下核心 → 近期趨勢）。",
     spreadId: "three_time",
-    sampleQuestion: "我關注的這件事，目前核心課題與近三個月的發展趨勢為何？",
+    title: "三牌時間流",
+    countLabel: "3 張牌",
+    whenToUse: "梳理前因後果與 1–3 個月短期演化，最適合日常事件與職場專案。",
+    sampleQuestion: "這個新機會或合作案接下來三個月的發展走向？",
   },
   {
-    name: "關鍵抉擇二選一",
-    count: "5 張",
-    bestFor: "轉職、合作、搬遷等兩條路線並排比較代價與收穫。",
     spreadId: "choice_two",
-    sampleQuestion: "面對眼前的選項 A 與選項 B，各自會帶來什麼發展與提醒？",
+    title: "抉擇二選一",
+    countLabel: "5 張牌",
+    whenToUse: "在兩條路徑猶豫不決（留任或轉職、合作或婉拒）時並排比較代價與結果。",
+    sampleQuestion: "選項 A（維持現狀穩健推進）與選項 B（主動轉型嘗試）各自會帶來什麼結果？",
   },
   {
-    name: "關係十字牌陣",
-    count: "6 張",
-    bestFor: "深度剖析感情或重要人際中的雙方心境、盲點與互動走向。",
     spreadId: "love_bond",
-    sampleQuestion: "我與對方目前的互動核心是什麼？接下來該如何調整相處節奏？",
+    title: "關係十字陣",
+    countLabel: "6 張牌",
+    whenToUse: "剖析曖昧、伴侶或重要合作對象的雙向心態、阻礙點與外在變數。",
+    sampleQuestion: "這段重要關係目前的真實狀態、溝通盲點與相處建議？",
   },
 ];
 
 const REVERSED_PRINCIPLES = [
   {
-    title: "1. 能量內化或延遲",
-    desc: "逆位並非「凶兆」，而是正位能量轉向內在發酵、尚未外顯，或進程需要更多準備時間。",
+    title: "能量內化",
+    desc: "原本向外展現的特質轉向內心感受，例如還沒說出口的情緒、仍在醞釀中的想法。",
   },
   {
-    title: "2. 過度或不足的失衡",
-    desc: "例如力量正位是溫柔駕馭，逆位可能是自我懷疑（不足）或急躁硬撐（過度）。",
+    title: "過度或不足",
+    desc: "可能表現為太急太滿，或反過來因猶豫而退縮，關鍵是看見失衡的方向。",
   },
   {
-    title: "3. 潛意識的抗拒與盲點",
-    desc: "提醒你正在迴避某個已經知道的真相，或執著於不再適合的舊習慣。",
+    title: "延遲與阻力",
+    desc: "事情未必不會成功，而是提醒目前仍有前置條件未成熟，需要先清障再推進。",
   },
   {
-    title: "4. 搭配鄰牌一起判讀",
-    desc: "單看一張逆位容易偏頗；觀察前後牌的元素是否互補，能立刻看出解方所在。",
+    title: "提醒覺察",
+    desc: "逆位不是厄運判決，而是牌面把盲點翻到檯面上，讓你有機會主動調整做法。",
   },
 ];
 
-const QUIZ_MODE_TABS: Array<{ id: AcademyQuizMode; label: string }> = [
-  { id: "visual", label: "看圖認牌" },
-  { id: "meaning", label: "牌義配對" },
-  { id: "scenario", label: "情境解牌" },
-  { id: "element", label: "元素星象" },
-];
+const OPTION_LETTERS = ["A", "B", "C", "D"] as const;
 
 export function AcademyView() {
   const {
-    setActiveTab,
-    openAtlasSuit,
-    openAtlasCard,
-    launchQuickDivination,
     settings,
     platform,
     quizStats,
     recordQuizAnswer,
     resetQuizStats,
+    favoriteCardIds,
+    toggleFavoriteCard,
+    openAtlasCard,
+    openAtlasSuit,
+    launchQuickDivination,
   } = useTarotApp();
 
-  const [section, setSection] = useState<AcademySection>("structure");
-  const [quizMode, setQuizMode] = useState<AcademyQuizMode>("visual");
+  const [section, setSection] = useState<AcademySection>("quiz");
+  const [quizMode, setQuizMode] = useState<AcademyQuizMode>("scenario");
+  const [difficulty, setDifficulty] = useState<AcademyDifficulty>("advanced");
   const [quizPool, setQuizPool] = useState<QuizPool>("all");
   const [quizSeed, setQuizSeed] = useState(1);
   const [selectedChoice, setSelectedChoice] = useState<string | null>(null);
+  const [mistakeIds, setMistakeIds] = useState<string[]>([]);
+  const [reviewMistakesOnly, setReviewMistakesOnly] = useState(false);
+
+  // Sprint 10-question exam state
+  const [sprintSeed, setSprintSeed] = useState(1);
+  const [sprintIdx, setSprintIdx] = useState(0);
+  const [sprintChoice, setSprintChoice] = useState<number | null>(null);
+  const [sprintResults, setSprintResults] = useState<
+    Array<{ q: SprintExamQuestion; chosen: number; correct: boolean }>
+  >([]);
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(MISTAKE_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          setMistakeIds(parsed.filter((x): x is string => typeof x === "string").slice(0, 78));
+        }
+      }
+    } catch {
+      // ignore
+    }
+  }, []);
+
+  const persistMistakes = (next: string[]) => {
+    setMistakeIds(next);
+    try {
+      localStorage.setItem(MISTAKE_STORAGE_KEY, JSON.stringify(next));
+    } catch {
+      // ignore
+    }
+  };
+
+  const trackCardMistake = (cardId: string, isCorrect: boolean) => {
+    if (!isCorrect) {
+      if (!mistakeIds.includes(cardId)) {
+        persistMistakes([cardId, ...mistakeIds].slice(0, 78));
+      }
+    } else if (mistakeIds.includes(cardId)) {
+      persistMistakes(mistakeIds.filter((id) => id !== cardId));
+    }
+  };
 
   const poolCards = useMemo(() => {
-    if (quizPool === "major") {
-      return TAROT_78_DECK.filter((c) => c.suit === "major");
-    }
-    if (quizPool === "minor") {
-      return TAROT_78_DECK.filter((c) => c.suit !== "major");
-    }
+    if (quizPool === "major") return TAROT_78_DECK.filter((c) => c.suit === "major");
+    if (quizPool === "minor") return TAROT_78_DECK.filter((c) => c.suit !== "major");
     return TAROT_78_DECK;
   }, [quizPool]);
 
   const dynamicQuiz = useMemo(() => {
-    if (quizMode === "scenario") return null;
-    return buildDynamicCardQuestion(quizMode, poolCards, quizSeed);
-  }, [quizMode, poolCards, quizSeed]);
+    if (quizMode !== "visual" && quizMode !== "reversed") return null;
+    const forcedId =
+      reviewMistakesOnly && mistakeIds.length > 0
+        ? mistakeIds[(quizSeed - 1) % mistakeIds.length]
+        : undefined;
+    const basePool = forcedId ? TAROT_78_DECK : poolCards;
+    return buildDynamicCardQuestion(quizMode, basePool, quizSeed, difficulty, forcedId);
+  }, [quizMode, poolCards, quizSeed, difficulty, reviewMistakesOnly, mistakeIds]);
+
+  const filteredScenarios = useMemo(() => {
+    if (difficulty === "master") {
+      return ACADEMY_SCENARIO_BANK.filter((q) => q.difficulty === "master");
+    }
+    return ACADEMY_SCENARIO_BANK;
+  }, [difficulty]);
+
+  const filteredCombos = useMemo(() => {
+    if (difficulty === "master") {
+      return ACADEMY_COMBO_BANK.filter((q) => q.difficulty === "master");
+    }
+    return ACADEMY_COMBO_BANK;
+  }, [difficulty]);
+
+  const filteredSymbols = useMemo(() => {
+    if (difficulty === "master") {
+      return ACADEMY_SYMBOL_BANK.filter((q) => q.difficulty === "master");
+    }
+    return ACADEMY_SYMBOL_BANK;
+  }, [difficulty]);
 
   const scenarioQuiz = useMemo(() => {
     if (quizMode !== "scenario") return null;
-    return ACADEMY_SCENARIO_BANK[(quizSeed - 1) % ACADEMY_SCENARIO_BANK.length];
-  }, [quizMode, quizSeed]);
+    return filteredScenarios[(quizSeed - 1) % filteredScenarios.length];
+  }, [quizMode, quizSeed, filteredScenarios]);
+
+  const comboQuiz = useMemo(() => {
+    if (quizMode !== "combo") return null;
+    return filteredCombos[(quizSeed - 1) % filteredCombos.length];
+  }, [quizMode, quizSeed, filteredCombos]);
+
+  const symbolQuiz = useMemo(() => {
+    if (quizMode !== "symbol") return null;
+    return filteredSymbols[(quizSeed - 1) % filteredSymbols.length];
+  }, [quizMode, quizSeed, filteredSymbols]);
+
+  const sprintQuestions = useMemo(() => buildSprintExam(sprintSeed), [sprintSeed]);
+  const currentSprintQ = sprintQuestions[sprintIdx];
+  const sprintFinished = sprintResults.length >= sprintQuestions.length;
 
   const accuracyPct =
     quizStats.answered > 0
@@ -203,15 +326,16 @@ export function AcademyView() {
       : 0;
   const mastery = getAcademyMasteryTitle(quizStats.correct);
 
-  const handleChooseAnswer = (choiceKey: string, isRight: boolean) => {
+  const handleChooseAnswer = (key: string, isCorrect: boolean, cardIdForMistake: string) => {
     if (selectedChoice) return;
-    setSelectedChoice(choiceKey);
-    recordQuizAnswer(isRight);
+    setSelectedChoice(key);
+    recordQuizAnswer(isCorrect);
+    trackCardMistake(cardIdForMistake, isCorrect);
     if (settings.enableHaptics) {
-      platform.haptic(isRight ? "medium" : "light").catch(() => {});
+      platform.haptic(isCorrect ? "light" : "medium").catch(() => {});
     }
-    if (settings.enableSound) {
-      platform.playTone(isRight ? "chime" : "flip");
+    if (settings.enableSound && isCorrect) {
+      platform.playTone("chime");
     }
   };
 
@@ -220,67 +344,104 @@ export function AcademyView() {
     setQuizSeed((s) => s + 1);
   };
 
+  const handleSprintAnswer = (idx: number) => {
+    if (sprintChoice !== null || !currentSprintQ) return;
+    const isCorrect = idx === currentSprintQ.correctIndex;
+    setSprintChoice(idx);
+    recordQuizAnswer(isCorrect);
+    trackCardMistake(currentSprintQ.cardId, isCorrect);
+    if (settings.enableHaptics) {
+      platform.haptic(isCorrect ? "light" : "medium").catch(() => {});
+    }
+    if (settings.enableSound && isCorrect) {
+      platform.playTone("chime");
+    }
+  };
+
+  const handleSprintNext = () => {
+    if (sprintChoice === null || !currentSprintQ) return;
+    const isCorrect = sprintChoice === currentSprintQ.correctIndex;
+    setSprintResults((prev) => [
+      ...prev,
+      { q: currentSprintQ, chosen: sprintChoice, correct: isCorrect },
+    ]);
+    setSprintChoice(null);
+    if (sprintIdx + 1 < sprintQuestions.length) {
+      setSprintIdx((i) => i + 1);
+    }
+  };
+
+  const handleRestartSprint = () => {
+    setSprintSeed((s) => s + 1);
+    setSprintIdx(0);
+    setSprintChoice(null);
+    setSprintResults([]);
+  };
+
+  const getCardById = (id: string) =>
+    TAROT_78_DECK.find((c) => c.id === id) || TAROT_78_DECK[0];
+
+  const activeModeMeta =
+    QUIZ_MODE_TABS.find((m) => m.id === quizMode) || QUIZ_MODE_TABS[0];
+
   return (
     <div className="space-y-4 sm:space-y-5">
-      {/* Intro Hero */}
-      <section className="antique-frame rounded-2xl border-l-[3px] border-l-[var(--accent-starlight)] bg-[var(--bg-card)] p-4 sm:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="inline-flex items-center gap-1.5 text-[11.5px] tracking-[0.18em] uppercase font-display-latin text-[var(--accent-starlight)]">
-            <GraduationCap className="w-4 h-4" />
-            GENSHU TAROT ACADEMY
+      {/* Header + Mastery Rank Badge */}
+      <div className="surface-card rounded-2xl p-4 sm:p-5 space-y-3.5">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <p className="text-[11px] uppercase tracking-[0.2em] font-display-latin text-[var(--accent-starlight)]">
+              TAROT ACADEMY
+            </p>
+            <h2 className="text-[18px] sm:text-[19px] font-serif-editorial font-semibold text-[var(--text-main)] mt-0.5 leading-snug">
+              塔羅學院・系統知識與高階實戰測驗
+            </h2>
+            <p className="text-[13.5px] text-[var(--text-secondary)] mt-1 leading-[1.7]">
+              涵蓋 78 張牌組結構、雙牌組合推演、1909 偉特象徵星象與 10 題綜合段位檢定。
+            </p>
           </div>
-          <span className="pill-gold text-[11.5px]">
-            目前稱號：{mastery.title}
-          </span>
+          <div className="inline-flex items-center gap-2 rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] px-3 py-2 shrink-0">
+            <GraduationCap className="w-4 h-4 text-[var(--accent-gold)] shrink-0" />
+            <div className="text-left">
+              <div className="text-[12.5px] font-semibold text-[var(--text-main)] leading-tight">
+                {mastery.title}
+              </div>
+              <div className="text-[11px] text-[var(--text-muted)] tabular-nums">
+                累計答對 {quizStats.correct} / {mastery.nextGoal} 題
+              </div>
+            </div>
+          </div>
         </div>
-        <h2 className="mt-1.5 text-[19px] sm:text-[22px] font-serif-editorial font-semibold text-[var(--text-main)] leading-snug">
-          系統化掌握 1909 偉特塔羅的象徵語言
-        </h2>
-        <p className="mt-2 text-[14px] leading-[1.8] text-[var(--text-secondary)] max-w-3xl">
-          從 78 張牌組結構、數字與宮廷演化、提問與牌陣挑選，到四大互動題型實戰演練，循序養成獨立解牌力。
-        </p>
-      </section>
 
-      {/* Mobile-Friendly 4-Tab Segmented Navigation */}
-      <div
-        role="tablist"
-        aria-label="塔羅學院章節"
-        className="grid grid-cols-4 gap-1 rounded-2xl bg-[var(--bg-card)] p-1.5 border border-[var(--border-subtle)]"
-      >
-        {(
-          [
-            { id: "structure", label: "牌組結構" },
-            { id: "spreads", label: "提問牌陣" },
-            { id: "reversed", label: "正逆心法" },
-            { id: "quiz", label: "互動測驗" },
-          ] as const
-        ).map((tab) => {
-          const active = section === tab.id;
-          return (
-            <button
-              key={tab.id}
-              role="tab"
-              aria-selected={active}
-              type="button"
-              onClick={() => setSection(tab.id)}
-              className={`min-h-[42px] px-1 rounded-xl text-[12.5px] sm:text-[13.5px] font-medium transition-colors touch-manipulation ${
-                active
-                  ? "bg-[#182635] text-[#f7f3eb] border border-[#c9a66b]/45"
-                  : "text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card-elevated)]"
-              }`}
-            >
-              {tab.label}
-            </button>
-          );
-        })}
+        {/* 4 Mobile-Friendly Section Tabs */}
+        <div className="grid grid-cols-4 gap-1.5 rounded-xl bg-[var(--bg-card-elevated)] p-1 border border-[var(--border-subtle)]">
+          {SECTION_TABS.map((t) => {
+            const Icon = t.icon;
+            const active = section === t.id;
+            return (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => setSection(t.id)}
+                className={`inline-flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 py-2 px-1.5 rounded-lg text-[12px] sm:text-[13px] font-medium transition-colors touch-manipulation ${
+                  active
+                    ? "bg-[#182635] text-[#f7f3eb] border border-[#c9a66b]/45"
+                    : "text-[var(--text-secondary)] hover:text-[var(--text-main)] border border-transparent"
+                }`}
+              >
+                <Icon className="w-3.5 h-3.5 shrink-0" />
+                <span className="truncate">{t.label}</span>
+              </button>
+            );
+          })}
+        </div>
       </div>
 
-      {/* Section 1: 78-Card Architecture + Minor Numerology + Court Roles */}
+      {/* Section 1: 78-Card Deck Structure, Numerology & Court Roles */}
       {section === "structure" && (
-        <div className="space-y-5">
+        <div className="space-y-4">
           <section className="space-y-3">
-            <h3 className="text-[16px] font-serif-editorial font-semibold text-[var(--text-main)] inline-flex items-center gap-2 px-0.5">
-              <Flame className="w-4 h-4 text-[var(--accent-gold)]" />
+            <h3 className="text-[15.5px] font-serif-editorial font-semibold text-[var(--text-main)] px-0.5">
               五大牌組架構（點擊直達對應牌典）
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -301,10 +462,10 @@ export function AcademyView() {
                       <div className="text-[15px] font-semibold text-[var(--text-main)]">
                         {p.title}
                       </div>
-                      <ArrowRight className="w-4 h-4 text-[var(--text-muted)] group-hover:text-[var(--accent-starlight)] shrink-0" />
+                      <span className="tag-slip text-[11px] shrink-0">{p.count}</span>
                     </div>
-                    <div className="text-[12px] font-medium text-[var(--accent-starlight)] mt-0.5">
-                      {p.tag}
+                    <div className="text-[12px] text-[var(--accent-starlight)] mt-0.5">
+                      {p.element}
                     </div>
                     <p className="text-[13.5px] leading-[1.7] text-[var(--text-secondary)] mt-1.5">
                       {p.desc}
@@ -315,11 +476,33 @@ export function AcademyView() {
             </div>
           </section>
 
-          {/* Minor Arcana 1-10 Numerology Lifecycle */}
-          <section className="surface-card rounded-2xl p-4 sm:p-5 space-y-3.5">
-            <h3 className="text-[16px] font-serif-editorial font-semibold text-[var(--text-main)] inline-flex items-center gap-2">
-              <Layers className="w-4 h-4 text-[var(--accent-starlight)]" />
-              小牌數字 Ace–X 演化速查（背完這張表就懂 40 張數字牌）
+          <section className="surface-card rounded-2xl p-4 sm:p-5 space-y-3">
+            <h3 className="text-[15.5px] font-serif-editorial font-semibold text-[var(--text-main)]">
+              大阿爾克那・愚人之旅三階段
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+              {FOOL_STAGES.map((stage) => (
+                <div
+                  key={stage.range}
+                  className="rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-4 space-y-1.5"
+                >
+                  <div className="text-[11.5px] font-mono text-[var(--accent-starlight)] tracking-wider">
+                    {stage.range}
+                  </div>
+                  <div className="text-[14.5px] font-semibold text-[var(--text-main)]">
+                    {stage.title}
+                  </div>
+                  <p className="text-[13.5px] leading-[1.75] text-[var(--text-secondary)]">
+                    {stage.desc}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section className="surface-card rounded-2xl p-4 sm:p-5 space-y-3">
+            <h3 className="text-[15.5px] font-serif-editorial font-semibold text-[var(--text-main)]">
+              小阿爾克那・數字能量速查（Ace – X）
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               {MINOR_NUMEROLOGY_GUIDE.map((item) => (
@@ -327,7 +510,7 @@ export function AcademyView() {
                   key={item.num}
                   className="rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-3.5 flex items-start gap-3"
                 >
-                  <span className="w-10 h-10 rounded-lg bg-[#182635] text-[#f7f3eb] border border-[#c9a66b]/45 font-display-latin text-[12px] font-semibold flex items-center justify-center shrink-0">
+                  <span className="w-10 h-10 rounded-lg bg-[#182635] text-[#f7f3eb] border border-[#c9a66b]/45 flex items-center justify-center font-mono text-[12.5px] font-semibold shrink-0">
                     {item.num}
                   </span>
                   <div className="min-w-0">
@@ -343,25 +526,23 @@ export function AcademyView() {
             </div>
           </section>
 
-          {/* Court Cards 4 Ranks */}
-          <section className="surface-card rounded-2xl p-4 sm:p-5 space-y-3.5">
-            <h3 className="text-[16px] font-serif-editorial font-semibold text-[var(--text-main)] inline-flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-[var(--accent-gold)]" />
-              宮廷牌四階角色心法（16 張人物牌解讀鑰匙）
+          <section className="surface-card rounded-2xl p-4 sm:p-5 space-y-3">
+            <h3 className="text-[15.5px] font-serif-editorial font-semibold text-[var(--text-main)]">
+              宮廷牌四階角色速查
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               {COURT_ROLES_GUIDE.map((c) => (
                 <div
                   key={c.rank}
-                  className="rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-3.5"
+                  className="rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-3.5 space-y-1"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[14.5px] font-semibold text-[var(--text-main)]">
                       {c.rank}
                     </span>
-                    <span className="tag-slip text-[11.5px]">{c.role}</span>
+                    <span className="pill-gold text-[11.5px]">{c.role}</span>
                   </div>
-                  <p className="text-[13.5px] leading-[1.7] text-[var(--text-secondary)] mt-1.5">
+                  <p className="text-[13.5px] leading-[1.7] text-[var(--text-secondary)]">
                     {c.energy}
                   </p>
                 </div>
@@ -371,83 +552,97 @@ export function AcademyView() {
         </div>
       )}
 
-      {/* Section 2: Questioning Principles & Spread Guide */}
+      {/* Section 2: Spread Selection & Question Framing */}
       {section === "spreads" && (
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <section className="surface-card rounded-2xl p-4 sm:p-5 space-y-3.5">
-            <h3 className="text-[16px] font-serif-editorial font-semibold text-[var(--text-main)] inline-flex items-center gap-2">
-              <HelpCircle className="w-4 h-4 text-[var(--accent-gold)]" />
-              如何問出清晰準確的好問題
+        <div className="space-y-4">
+          <section className="surface-card rounded-2xl p-4 sm:p-5 space-y-3">
+            <h3 className="text-[15.5px] font-serif-editorial font-semibold text-[var(--text-main)]">
+              好問題的三個黃金原則
             </h3>
-            {QUESTION_GUIDES.map((g, idx) => (
-              <div
-                key={idx}
-                className="rounded-xl bg-[var(--bg-reading-well)] p-4 border border-[var(--border-subtle)] space-y-2"
-              >
-                <p className="text-[13px] text-[var(--text-muted)] line-through">
-                  較模糊：{g.bad}
-                </p>
-                <p className="text-[14px] font-semibold text-[var(--text-main)] leading-relaxed">
-                  建議改問：{g.good}
-                </p>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <div className="rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-4 space-y-1.5">
+                <div className="text-[14px] font-semibold text-[var(--text-main)]">
+                  1. 以「我」為主詞
+                </div>
                 <p className="text-[13.5px] leading-[1.75] text-[var(--text-secondary)]">
-                  {g.why}
+                  與其問「他會不會找我」，改問「我目前如何調整互動，能讓關係更健康推進？」
                 </p>
               </div>
-            ))}
+              <div className="rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-4 space-y-1.5">
+                <div className="text-[14px] font-semibold text-[var(--text-main)]">
+                  2. 加上時間範圍
+                </div>
+                <p className="text-[13.5px] leading-[1.75] text-[var(--text-secondary)]">
+                  塔羅擅長捕捉 1–6 個月內的能量趨勢，加入「未來三個月」能讓解牌更具體可落地。
+                </p>
+              </div>
+              <div className="rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-4 space-y-1.5">
+                <div className="text-[14px] font-semibold text-[var(--text-main)]">
+                  3. 開放式提問
+                </div>
+                <p className="text-[13.5px] leading-[1.75] text-[var(--text-secondary)]">
+                  用「核心阻力與建議是什麼」取代「會不會成功」，才能從牌面收穫真正可執行的行動線索。
+                </p>
+              </div>
+            </div>
           </section>
 
-          <section className="surface-card rounded-2xl p-4 sm:p-5 space-y-3.5">
-            <h3 className="text-[16px] font-serif-editorial font-semibold text-[var(--text-main)] inline-flex items-center gap-2">
-              <Compass className="w-4 h-4 text-[var(--accent-starlight)]" />
-              四大核心牌陣選擇指南（點擊直接試用）
+          <section className="space-y-3">
+            <h3 className="text-[15.5px] font-serif-editorial font-semibold text-[var(--text-main)] px-0.5">
+              四大核心牌陣選用指南（可直接套用占卜）
             </h3>
-            <div className="space-y-2.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {SPREAD_GUIDE_CARDS.map((sp) => (
-                <button
-                  key={sp.name}
-                  type="button"
-                  onClick={() => launchQuickDivination(sp.spreadId, sp.sampleQuestion)}
-                  className="w-full text-left rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] hover:border-[var(--accent-starlight)] p-4 transition-colors touch-manipulation"
+                <div
+                  key={sp.spreadId}
+                  className="surface-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3.5"
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-[15px] font-semibold text-[var(--text-main)]">
-                      {sp.name}
-                    </span>
-                    <span className="pill-indigo text-[11.5px]">{sp.count}</span>
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <h4 className="text-[16px] font-serif-editorial font-semibold text-[var(--text-main)]">
+                        {sp.title}
+                      </h4>
+                      <span className="pill-gold text-[11.5px]">{sp.countLabel}</span>
+                    </div>
+                    <p className="text-[13.5px] leading-[1.75] text-[var(--text-secondary)]">
+                      {sp.whenToUse}
+                    </p>
+                    <p className="text-[12.5px] text-[var(--text-muted)] border-l-2 border-[var(--accent-starlight)] pl-2.5 leading-[1.65]">
+                      示範提問：{sp.sampleQuestion}
+                    </p>
                   </div>
-                  <p className="text-[13.5px] leading-[1.7] text-[var(--text-secondary)] mt-1">
-                    {sp.bestFor}
-                  </p>
-                  <span className="inline-flex items-center gap-1 text-[12.5px] font-medium text-[var(--accent-starlight)] mt-2">
-                    立即試用此牌陣
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </span>
-                </button>
+                  <button
+                    type="button"
+                    onClick={() => launchQuickDivination(sp.spreadId, sp.sampleQuestion)}
+                    className="inline-flex items-center justify-center gap-1.5 px-4 min-h-[42px] rounded-xl bg-[#182635] text-[#f7f3eb] border border-[#c9a66b]/45 text-[13px] font-medium hover:bg-[#1f3246] transition-colors touch-manipulation"
+                  >
+                    立即使用此牌陣占卜
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+                </div>
               ))}
             </div>
           </section>
         </div>
       )}
 
-      {/* Section 3: Reversed Principles & Element Synergy */}
-      {section === "reversed" && (
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      {/* Section 3: Reversed & Element Synergy Principles */}
+      {section === "practice" && (
+        <div className="space-y-4">
           <section className="surface-card rounded-2xl p-4 sm:p-5 space-y-3.5">
-            <h3 className="text-[16px] font-serif-editorial font-semibold text-[var(--text-main)] inline-flex items-center gap-2">
-              <Compass className="w-4 h-4 text-[var(--accent-starlight)]" />
-              正逆位解讀四項核心原則
+            <h3 className="text-[15.5px] font-serif-editorial font-semibold text-[var(--text-main)]">
+              正逆位四維解讀心法
             </h3>
-            <div className="space-y-2.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {REVERSED_PRINCIPLES.map((item) => (
                 <div
                   key={item.title}
-                  className="rounded-xl bg-[var(--bg-reading-well)] p-4 border border-[var(--border-subtle)]"
+                  className="rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-4 space-y-1.5"
                 >
                   <div className="text-[14.5px] font-semibold text-[var(--text-main)]">
                     {item.title}
                   </div>
-                  <p className="text-[13.5px] leading-[1.75] text-[var(--text-secondary)] mt-1">
+                  <p className="text-[13.5px] leading-[1.75] text-[var(--text-secondary)]">
                     {item.desc}
                   </p>
                 </div>
@@ -456,17 +651,16 @@ export function AcademyView() {
           </section>
 
           <section className="surface-card rounded-2xl p-4 sm:p-5 space-y-3.5">
-            <h3 className="text-[16px] font-serif-editorial font-semibold text-[var(--text-main)] inline-flex items-center gap-2">
-              <Flame className="w-4 h-4 text-[var(--accent-gold)]" />
-              鄰牌四元素互動速查
+            <h3 className="text-[15.5px] font-serif-editorial font-semibold text-[var(--text-main)]">
+              多張牌並排：四元素交互相生與張力
             </h3>
-            <div className="space-y-2.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {ELEMENT_SYNERGY_GUIDE.map((item) => (
                 <div
                   key={item.pair}
-                  className="rounded-xl bg-[var(--bg-reading-well)] p-4 border border-[var(--border-subtle)] space-y-1"
+                  className="rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-4 space-y-1.5"
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center justify-between gap-1.5">
                     <span className="text-[14.5px] font-semibold text-[var(--text-main)]">
                       {item.pair}
                     </span>
@@ -482,7 +676,7 @@ export function AcademyView() {
         </div>
       )}
 
-      {/* Section 4: 4-Mode Interactive Quiz Bank */}
+      {/* Section 4: 6-Mode, 3-Tier High-Difficulty Quiz & Sprint Exam */}
       {section === "quiz" && (
         <section className="space-y-4">
           {/* Stats & Mastery Strip */}
@@ -514,87 +708,154 @@ export function AcademyView() {
           </div>
 
           <div className="surface-card rounded-2xl p-4 sm:p-6 space-y-4">
-            {/* Quiz Mode Selector */}
-            <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-              {QUIZ_MODE_TABS.map((m) => (
-                <button
-                  key={m.id}
-                  type="button"
-                  onClick={() => {
-                    setQuizMode(m.id);
-                    setSelectedChoice(null);
-                    setQuizSeed((s) => s + 1);
-                  }}
-                  className={`px-3.5 py-2 rounded-xl text-[13px] font-medium whitespace-nowrap border transition-colors touch-manipulation shrink-0 ${
-                    quizMode === m.id
-                      ? "bg-[#182635] text-[#f7f3eb] border-[#c9a66b]/45"
-                      : "bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] border-[var(--border-subtle)]"
-                  }`}
-                >
-                  {m.label}
-                </button>
-              ))}
+            {/* 6 Quiz Mode Selector */}
+            <div className="space-y-2">
+              <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+                {QUIZ_MODE_TABS.map((m) => (
+                  <button
+                    key={m.id}
+                    type="button"
+                    onClick={() => {
+                      setQuizMode(m.id);
+                      setSelectedChoice(null);
+                      setQuizSeed((s) => s + 1);
+                      if (m.id !== "visual" && m.id !== "reversed") {
+                        setReviewMistakesOnly(false);
+                      }
+                    }}
+                    className={`px-3.5 py-2 rounded-xl text-[13px] font-medium whitespace-nowrap border transition-colors touch-manipulation shrink-0 ${
+                      quizMode === m.id
+                        ? "bg-[#182635] text-[#f7f3eb] border-[#c9a66b]/45"
+                        : "bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
+                    }`}
+                  >
+                    {m.label}
+                  </button>
+                ))}
+              </div>
+              <p className="text-[12.5px] text-[var(--text-muted)]">{activeModeMeta.desc}</p>
             </div>
 
-            {/* Pool Scope + Controls */}
-            <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--border-subtle)]">
-              {quizMode !== "scenario" ? (
-                <div className="flex items-center gap-1.5">
-                  {(
-                    [
-                      { id: "all", label: "全套 78" },
-                      { id: "major", label: "僅大牌 22" },
-                      { id: "minor", label: "小牌 56" },
-                    ] as const
-                  ).map((p) => (
-                    <button
-                      key={p.id}
-                      type="button"
-                      onClick={() => {
-                        setQuizPool(p.id);
-                        setSelectedChoice(null);
-                        setQuizSeed((s) => s + 1);
-                      }}
-                      className={`px-2.5 py-1 rounded-lg text-[12px] font-medium border transition-colors touch-manipulation ${
-                        quizPool === p.id
-                          ? "border-[var(--accent-starlight)] bg-[var(--accent-starlight-bg)] text-[var(--accent-starlight)]"
-                          : "border-[var(--border-subtle)] text-[var(--text-muted)]"
-                      }`}
-                    >
-                      {p.label}
-                    </button>
-                  ))}
-                </div>
-              ) : (
-                <span className="text-[12.5px] text-[var(--text-muted)] tabular-nums">
-                  實戰情境題庫（第 {((quizSeed - 1) % ACADEMY_SCENARIO_BANK.length) + 1} /{" "}
-                  {ACADEMY_SCENARIO_BANK.length} 題）
-                </span>
-              )}
+            {/* Difficulty + Pool Scope + Mistake Notebook Controls */}
+            {quizMode !== "sprint" && (
+              <div className="flex flex-wrap items-center justify-between gap-2.5 pb-3 border-b border-[var(--border-subtle)]">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {/* Difficulty Selector */}
+                  <div className="inline-flex items-center rounded-lg bg-[var(--bg-reading-well)] p-0.5 border border-[var(--border-subtle)]">
+                    {DIFFICULTY_OPTIONS.map((d) => (
+                      <button
+                        key={d.id}
+                        type="button"
+                        onClick={() => {
+                          setDifficulty(d.id);
+                          setSelectedChoice(null);
+                          setQuizSeed((s) => s + 1);
+                        }}
+                        className={`px-2.5 py-1 rounded-md text-[12px] font-medium transition-colors touch-manipulation ${
+                          difficulty === d.id
+                            ? "bg-[#182635] text-[#f7f3eb]"
+                            : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                        }`}
+                      >
+                        {d.label}
+                      </button>
+                    ))}
+                  </div>
 
-              <div className="flex items-center gap-3 ml-auto">
-                {quizStats.answered > 0 && (
+                  {/* Pool Filter for visual / reversed */}
+                  {(quizMode === "visual" || quizMode === "reversed") && (
+                    <div className="inline-flex items-center gap-1">
+                      {(
+                        [
+                          { id: "all", label: "全套 78" },
+                          { id: "major", label: "大牌 22" },
+                          { id: "minor", label: "小牌 56" },
+                        ] as const
+                      ).map((p) => (
+                        <button
+                          key={p.id}
+                          type="button"
+                          onClick={() => {
+                            setQuizPool(p.id);
+                            setReviewMistakesOnly(false);
+                            setSelectedChoice(null);
+                            setQuizSeed((s) => s + 1);
+                          }}
+                          className={`px-2.5 py-1 rounded-lg text-[12px] font-medium border transition-colors touch-manipulation ${
+                            !reviewMistakesOnly && quizPool === p.id
+                              ? "border-[var(--accent-starlight)] bg-[var(--accent-starlight-bg)] text-[var(--accent-starlight)]"
+                              : "border-[var(--border-subtle)] text-[var(--text-muted)]"
+                          }`}
+                        >
+                          {p.label}
+                        </button>
+                      ))}
+
+                      {mistakeIds.length > 0 && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setReviewMistakesOnly((v) => !v);
+                            setSelectedChoice(null);
+                            setQuizSeed((s) => s + 1);
+                          }}
+                          className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[12px] font-medium border transition-colors touch-manipulation ${
+                            reviewMistakesOnly
+                              ? "border-[var(--accent-cinnabar)] bg-[var(--accent-cinnabar-bg)] text-[var(--accent-cinnabar)]"
+                              : "border-[var(--border-subtle)] text-[var(--text-secondary)]"
+                          }`}
+                        >
+                          <Flame className="w-3 h-3" />
+                          錯題複習 ({mistakeIds.length})
+                        </button>
+                      )}
+                    </div>
+                  )}
+
+                  {quizMode === "scenario" && (
+                    <span className="text-[12px] text-[var(--text-muted)] tabular-nums ml-1">
+                      第 {((quizSeed - 1) % filteredScenarios.length) + 1} /{" "}
+                      {filteredScenarios.length} 題
+                    </span>
+                  )}
+                  {quizMode === "combo" && (
+                    <span className="text-[12px] text-[var(--text-muted)] tabular-nums ml-1">
+                      第 {((quizSeed - 1) % filteredCombos.length) + 1} /{" "}
+                      {filteredCombos.length} 題
+                    </span>
+                  )}
+                  {quizMode === "symbol" && (
+                    <span className="text-[12px] text-[var(--text-muted)] tabular-nums ml-1">
+                      第 {((quizSeed - 1) % filteredSymbols.length) + 1} /{" "}
+                      {filteredSymbols.length} 題
+                    </span>
+                  )}
+                </div>
+
+                <div className="flex items-center gap-3 ml-auto">
+                  {quizStats.answered > 0 && (
+                    <button
+                      type="button"
+                      onClick={resetQuizStats}
+                      className="inline-flex items-center gap-1 text-[12px] text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                    >
+                      <RotateCcw className="w-3.5 h-3.5" />
+                      重置
+                    </button>
+                  )}
                   <button
                     type="button"
-                    onClick={resetQuizStats}
-                    className="inline-flex items-center gap-1 text-[12px] text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                    onClick={handleNextQuestion}
+                    className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[var(--accent-starlight)] hover:underline"
                   >
-                    <RotateCcw className="w-3.5 h-3.5" />
-                    重置紀錄
+                    <RefreshCw className="w-3.5 h-3.5" />
+                    換下一題
                   </button>
-                )}
-                <button
-                  type="button"
-                  onClick={handleNextQuestion}
-                  className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[var(--accent-starlight)] hover:underline"
-                >
-                  <RefreshCw className="w-3.5 h-3.5" />
-                  換下一題
-                </button>
+                </div>
               </div>
-            </div>
+            )}
 
-            {/* Mode A/B/D: Card-Based Quiz */}
+            {/* Mode 1 & 2: Visual Blind ID & Reversed Nuance */}
             {dynamicQuiz && (
               <div className="flex flex-col sm:flex-row gap-5 items-center sm:items-start">
                 {quizMode === "visual" && (
@@ -604,12 +865,24 @@ export function AcademyView() {
                     className="w-44 sm:w-44 aspect-[2/3] rounded-xl object-cover bg-[#0e0d0b] shrink-0"
                   />
                 )}
-                <div className="flex-1 w-full space-y-3">
-                  <p className="text-[15.5px] font-serif-editorial font-semibold text-[var(--text-main)] leading-relaxed">
+                <div className="flex-1 w-full space-y-3.5">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="pill-gold text-[11.5px]">
+                      {difficulty === "master"
+                        ? "大師盲測・同花色高混淆"
+                        : difficulty === "advanced"
+                        ? "進階・同牌組辨析"
+                        : "標準入門"}
+                    </span>
+                    {reviewMistakesOnly && (
+                      <span className="pill-cinnabar text-[11.5px]">錯題強化中</span>
+                    )}
+                  </div>
+                  <p className="text-[16px] font-serif-editorial font-semibold text-[var(--text-main)] leading-relaxed">
                     {dynamicQuiz.prompt}
                   </p>
                   <div className="grid grid-cols-1 gap-2">
-                    {dynamicQuiz.options.map((opt) => {
+                    {dynamicQuiz.options.map((opt, idx) => {
                       const chosen = selectedChoice === opt.id;
                       const isRight = opt.id === dynamicQuiz.target.id;
                       let cls =
@@ -627,26 +900,26 @@ export function AcademyView() {
                         <button
                           key={opt.id}
                           type="button"
-                          onClick={() => handleChooseAnswer(opt.id, isRight)}
-                          className={`text-left px-4 py-3 min-h-[48px] rounded-xl border text-[14px] transition-colors touch-manipulation flex items-center justify-between gap-2 ${cls}`}
+                          onClick={() => handleChooseAnswer(opt.id, isRight, dynamicQuiz.target.id)}
+                          className={`text-left px-3.5 py-3 min-h-[48px] rounded-xl border text-[14px] transition-colors touch-manipulation flex items-center justify-between gap-2.5 ${cls}`}
                         >
-                          <div className="min-w-0">
-                            <span className="font-semibold">{opt.name}</span>
-                            {quizMode === "visual" && (
-                              <span className="ml-2 text-[12.5px] text-[var(--text-muted)]">
-                                {opt.element} · {opt.uprightKeywords.slice(0, 2).join("、")}
-                              </span>
-                            )}
-                            {quizMode === "meaning" && (
-                              <span className="ml-2 text-[12.5px] text-[var(--text-muted)]">
-                                {opt.suitLabel} · {opt.roman}
-                              </span>
-                            )}
-                            {quizMode === "element" && (
-                              <span className="ml-2 text-[12.5px] text-[var(--text-muted)]">
-                                {opt.nameEn}
-                              </span>
-                            )}
+                          <div className="flex items-center gap-2.5 min-w-0">
+                            <span className="w-6 h-6 rounded-full bg-[var(--bg-card)] border border-[var(--border-strong)] text-[11.5px] font-mono font-semibold flex items-center justify-center shrink-0">
+                              {OPTION_LETTERS[idx]}
+                            </span>
+                            <div className="min-w-0">
+                              <span className="font-semibold">{opt.name}</span>
+                              {difficulty === "standard" && quizMode === "visual" && (
+                                <span className="ml-2 text-[12px] text-[var(--text-muted)]">
+                                  {opt.element} · {opt.uprightKeywords.slice(0, 2).join("、")}
+                                </span>
+                              )}
+                              {difficulty !== "master" && quizMode === "reversed" && (
+                                <span className="ml-2 text-[12px] text-[var(--text-muted)]">
+                                  {opt.suitLabel} · {opt.roman}
+                                </span>
+                              )}
+                            </div>
                           </div>
                           {selectedChoice && isRight && (
                             <CheckCircle2 className="w-4 h-4 text-[var(--accent-jade)] shrink-0" />
@@ -660,42 +933,126 @@ export function AcademyView() {
                   </div>
 
                   {selectedChoice && (
-                    <div className="rounded-xl bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)] p-4 space-y-3">
-                      <div className="flex items-start gap-2.5 text-[13.5px] leading-[1.75] text-[var(--text-secondary)]">
-                        <Award className="w-4 h-4 text-[var(--accent-gold)] shrink-0 mt-1" />
-                        <span>
-                          正解：
-                          <strong className="text-[var(--text-main)]">
-                            {dynamicQuiz.target.name}（{dynamicQuiz.target.nameEn}）
-                          </strong>
-                          ——{dynamicQuiz.hint}
-                        </span>
-                      </div>
-                      <div className="flex flex-wrap gap-2">
-                        <button
-                          type="button"
-                          onClick={handleNextQuestion}
-                          className="inline-flex items-center justify-center gap-1.5 px-4 min-h-[42px] rounded-xl bg-[#182635] text-[#f7f3eb] border border-[#c9a66b]/45 text-[13px] font-medium touch-manipulation"
-                        >
-                          下一題
-                          <ArrowRight className="w-4 h-4" />
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => openAtlasCard(dynamicQuiz.target.id)}
-                          className="inline-flex items-center justify-center gap-1.5 px-4 min-h-[42px] rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card)] text-[13px] font-medium text-[var(--text-main)] touch-manipulation"
-                        >
-                          <BookOpen className="w-4 h-4 text-[var(--accent-starlight)]" />
-                          去牌典細看此牌
-                        </button>
-                      </div>
-                    </div>
+                    <QuizFeedbackBox
+                      cardId={dynamicQuiz.target.id}
+                      title={`${dynamicQuiz.target.name}（${dynamicQuiz.target.nameEn}）`}
+                      explanation={dynamicQuiz.hint}
+                      isFavorite={favoriteCardIds.includes(dynamicQuiz.target.id)}
+                      onToggleFavorite={() => toggleFavoriteCard(dynamicQuiz.target.id)}
+                      onNext={handleNextQuestion}
+                      onOpenAtlas={() => openAtlasCard(dynamicQuiz.target.id)}
+                    />
                   )}
                 </div>
               </div>
             )}
 
-            {/* Mode C: Real-Life Upright/Reversed Scenario Quiz */}
+            {/* Mode 3: Dual-Card Combination Quiz */}
+            {comboQuiz && (() => {
+              const cardA = getCardById(comboQuiz.cardAId);
+              const cardB = getCardById(comboQuiz.cardBId);
+              return (
+                <div className="space-y-4">
+                  <div className="flex flex-wrap items-center justify-center sm:justify-start gap-4">
+                    <div className="flex items-start gap-3">
+                      <div className="w-28 sm:w-32 text-center space-y-1.5">
+                        <img
+                          src={getTarotArtworkPath(cardA.id)}
+                          alt={cardA.name}
+                          className={`w-full aspect-[2/3] rounded-xl object-cover bg-[#0e0d0b] ${
+                            comboQuiz.cardAReversed ? "rotate-180" : ""
+                          }`}
+                        />
+                        <div className="text-[12px] font-semibold text-[var(--text-main)]">
+                          {cardA.name}
+                        </div>
+                      </div>
+                      <div className="self-center text-[15px] font-serif-editorial text-[var(--accent-gold)] font-bold">
+                        ×
+                      </div>
+                      <div className="w-28 sm:w-32 text-center space-y-1.5">
+                        <img
+                          src={getTarotArtworkPath(cardB.id)}
+                          alt={cardB.name}
+                          className={`w-full aspect-[2/3] rounded-xl object-cover bg-[#0e0d0b] ${
+                            comboQuiz.cardBReversed ? "rotate-180" : ""
+                          }`}
+                        />
+                        <div className="text-[12px] font-semibold text-[var(--text-main)]">
+                          {cardB.name}
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="flex-1 min-w-[240px] space-y-2">
+                      <span className="pill-gold text-[11.5px]">
+                        {comboQuiz.difficulty === "master" ? "大師雙牌推演" : "進階雙牌交互"}
+                      </span>
+                      <div className="rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-3.5 text-[14px] leading-[1.75] text-[var(--text-secondary)]">
+                        {comboQuiz.spreadContext}
+                      </div>
+                      <p className="text-[15.5px] font-serif-editorial font-semibold text-[var(--text-main)] leading-relaxed">
+                        {comboQuiz.question}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 gap-2">
+                    {comboQuiz.options.map((opt, idx) => {
+                      const key = String(idx);
+                      const chosen = selectedChoice === key;
+                      const isRight = idx === comboQuiz.correctIndex;
+                      let cls =
+                        "border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[var(--text-main)] hover:border-[var(--border-strong)]";
+                      if (selectedChoice) {
+                        if (isRight) {
+                          cls =
+                            "border-[var(--accent-jade)] bg-[var(--accent-jade-bg)] text-[var(--text-main)]";
+                        } else if (chosen) {
+                          cls =
+                            "border-[var(--accent-cinnabar)] bg-[var(--accent-cinnabar-bg)] text-[var(--text-main)]";
+                        }
+                      }
+                      return (
+                        <button
+                          key={key}
+                          type="button"
+                          onClick={() => handleChooseAnswer(key, isRight, comboQuiz.cardAId)}
+                          className={`text-left px-3.5 py-3 min-h-[48px] rounded-xl border text-[13.5px] leading-[1.7] transition-colors touch-manipulation flex items-start justify-between gap-2.5 ${cls}`}
+                        >
+                          <div className="flex items-start gap-2.5">
+                            <span className="w-6 h-6 mt-0.5 rounded-full bg-[var(--bg-card)] border border-[var(--border-strong)] text-[11.5px] font-mono font-semibold flex items-center justify-center shrink-0">
+                              {OPTION_LETTERS[idx]}
+                            </span>
+                            <span>{opt}</span>
+                          </div>
+                          {selectedChoice && isRight && (
+                            <CheckCircle2 className="w-4 h-4 text-[var(--accent-jade)] shrink-0 mt-1" />
+                          )}
+                          {selectedChoice && chosen && !isRight && (
+                            <XCircle className="w-4 h-4 text-[var(--accent-cinnabar)] shrink-0 mt-1" />
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {selectedChoice && (
+                    <QuizFeedbackBox
+                      cardId={cardA.id}
+                      title={`組合心法（${cardA.name} × ${cardB.name}）`}
+                      explanation={comboQuiz.explanation}
+                      isFavorite={favoriteCardIds.includes(cardA.id)}
+                      onToggleFavorite={() => toggleFavoriteCard(cardA.id)}
+                      onNext={handleNextQuestion}
+                      onOpenAtlas={() => openAtlasCard(cardA.id)}
+                    />
+                  )}
+                </div>
+              );
+            })()}
+
+            {/* Mode 4: Real-Life High-Difficulty Scenario Quiz (16 curated questions) */}
             {scenarioQuiz && (() => {
               const card = getCardById(scenarioQuiz.cardId);
               return (
@@ -715,10 +1072,20 @@ export function AcademyView() {
                   </div>
 
                   <div className="flex-1 w-full space-y-3">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="tag-slip text-[11.5px]">{scenarioQuiz.category}</span>
+                      <span
+                        className={`text-[11.5px] ${
+                          scenarioQuiz.difficulty === "master" ? "pill-cinnabar" : "pill-gold"
+                        }`}
+                      >
+                        {scenarioQuiz.difficulty === "master" ? "大師難度" : "進階實戰"}
+                      </span>
+                    </div>
                     <div className="rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-3.5 text-[14px] leading-[1.75] text-[var(--text-secondary)]">
                       {scenarioQuiz.scenario}
                     </div>
-                    <p className="text-[15.5px] font-serif-editorial font-semibold text-[var(--text-main)]">
+                    <p className="text-[15.5px] font-serif-editorial font-semibold text-[var(--text-main)] leading-relaxed">
                       {scenarioQuiz.question}
                     </p>
                     <div className="grid grid-cols-1 gap-2">
@@ -741,15 +1108,20 @@ export function AcademyView() {
                           <button
                             key={key}
                             type="button"
-                            onClick={() => handleChooseAnswer(key, isRight)}
-                            className={`text-left px-4 py-3 min-h-[48px] rounded-xl border text-[13.5px] leading-relaxed transition-colors touch-manipulation flex items-start justify-between gap-2 ${cls}`}
+                            onClick={() => handleChooseAnswer(key, isRight, scenarioQuiz.cardId)}
+                            className={`text-left px-3.5 py-3 min-h-[48px] rounded-xl border text-[13.5px] leading-[1.7] transition-colors touch-manipulation flex items-start justify-between gap-2.5 ${cls}`}
                           >
-                            <span>{opt}</span>
+                            <div className="flex items-start gap-2.5">
+                              <span className="w-6 h-6 mt-0.5 rounded-full bg-[var(--bg-card)] border border-[var(--border-strong)] text-[11.5px] font-mono font-semibold flex items-center justify-center shrink-0">
+                                {OPTION_LETTERS[idx]}
+                              </span>
+                              <span>{opt}</span>
+                            </div>
                             {selectedChoice && isRight && (
-                              <CheckCircle2 className="w-4 h-4 text-[var(--accent-jade)] shrink-0 mt-0.5" />
+                              <CheckCircle2 className="w-4 h-4 text-[var(--accent-jade)] shrink-0 mt-1" />
                             )}
                             {selectedChoice && chosen && !isRight && (
-                              <XCircle className="w-4 h-4 text-[var(--accent-cinnabar)] shrink-0 mt-0.5" />
+                              <XCircle className="w-4 h-4 text-[var(--accent-cinnabar)] shrink-0 mt-1" />
                             )}
                           </button>
                         );
@@ -757,52 +1129,379 @@ export function AcademyView() {
                     </div>
 
                     {selectedChoice && (
-                      <div className="rounded-xl bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)] p-4 space-y-3">
-                        <div className="flex items-start gap-2.5 text-[13.5px] leading-[1.8] text-[var(--text-secondary)]">
-                          <Award className="w-4 h-4 text-[var(--accent-gold)] shrink-0 mt-1" />
-                          <span>{scenarioQuiz.explanation}</span>
-                        </div>
-                        <div className="flex flex-wrap gap-2">
-                          <button
-                            type="button"
-                            onClick={handleNextQuestion}
-                            className="inline-flex items-center justify-center gap-1.5 px-4 min-h-[42px] rounded-xl bg-[#182635] text-[#f7f3eb] border border-[#c9a66b]/45 text-[13px] font-medium touch-manipulation"
-                          >
-                            下一題情境
-                            <ArrowRight className="w-4 h-4" />
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => openAtlasCard(card.id)}
-                            className="inline-flex items-center justify-center gap-1.5 px-4 min-h-[42px] rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card)] text-[13px] font-medium text-[var(--text-main)] touch-manipulation"
-                          >
-                            <BookOpen className="w-4 h-4 text-[var(--accent-starlight)]" />
-                            去牌典細看《{card.name}》
-                          </button>
-                        </div>
-                      </div>
+                      <QuizFeedbackBox
+                        cardId={card.id}
+                        title={`${card.name}${scenarioQuiz.reversed ? "（逆位）" : "（正位）"}實戰解析`}
+                        explanation={scenarioQuiz.explanation}
+                        isFavorite={favoriteCardIds.includes(card.id)}
+                        onToggleFavorite={() => toggleFavoriteCard(card.id)}
+                        onNext={handleNextQuestion}
+                        onOpenAtlas={() => openAtlasCard(card.id)}
+                      />
                     )}
                   </div>
                 </div>
               );
             })()}
+
+            {/* Mode 5: 1909 Rider-Waite Symbolism, Astrology & Kabbalah */}
+            {symbolQuiz && (() => {
+              const card = getCardById(symbolQuiz.cardId);
+              return (
+                <div className="flex flex-col sm:flex-row gap-5 items-center sm:items-start">
+                  <div className="w-40 shrink-0 text-center space-y-1.5">
+                    <img
+                      src={getTarotArtworkPath(card.id)}
+                      alt={card.name}
+                      className="w-full aspect-[2/3] rounded-xl object-cover bg-[#0e0d0b]"
+                    />
+                    <div className="text-[12.5px] font-semibold text-[var(--text-main)]">
+                      {card.roman} · {card.name}
+                    </div>
+                  </div>
+
+                  <div className="flex-1 w-full space-y-3">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="pill-indigo text-[11.5px]">{symbolQuiz.category}</span>
+                      <span
+                        className={`text-[11.5px] ${
+                          symbolQuiz.difficulty === "master" ? "pill-cinnabar" : "pill-gold"
+                        }`}
+                      >
+                        {symbolQuiz.difficulty === "master" ? "大師深度題" : "進階專題"}
+                      </span>
+                    </div>
+                    <p className="text-[15.5px] font-serif-editorial font-semibold text-[var(--text-main)] leading-relaxed">
+                      {symbolQuiz.question}
+                    </p>
+                    <div className="grid grid-cols-1 gap-2">
+                      {symbolQuiz.options.map((opt, idx) => {
+                        const key = String(idx);
+                        const chosen = selectedChoice === key;
+                        const isRight = idx === symbolQuiz.correctIndex;
+                        let cls =
+                          "border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[var(--text-main)] hover:border-[var(--border-strong)]";
+                        if (selectedChoice) {
+                          if (isRight) {
+                            cls =
+                              "border-[var(--accent-jade)] bg-[var(--accent-jade-bg)] text-[var(--text-main)]";
+                          } else if (chosen) {
+                            cls =
+                              "border-[var(--accent-cinnabar)] bg-[var(--accent-cinnabar-bg)] text-[var(--text-main)]";
+                          }
+                        }
+                        return (
+                          <button
+                            key={key}
+                            type="button"
+                            onClick={() => handleChooseAnswer(key, isRight, symbolQuiz.cardId)}
+                            className={`text-left px-3.5 py-3 min-h-[48px] rounded-xl border text-[13.5px] leading-[1.7] transition-colors touch-manipulation flex items-start justify-between gap-2.5 ${cls}`}
+                          >
+                            <div className="flex items-start gap-2.5">
+                              <span className="w-6 h-6 mt-0.5 rounded-full bg-[var(--bg-card)] border border-[var(--border-strong)] text-[11.5px] font-mono font-semibold flex items-center justify-center shrink-0">
+                                {OPTION_LETTERS[idx]}
+                              </span>
+                              <span>{opt}</span>
+                            </div>
+                            {selectedChoice && isRight && (
+                              <CheckCircle2 className="w-4 h-4 text-[var(--accent-jade)] shrink-0 mt-1" />
+                            )}
+                            {selectedChoice && chosen && !isRight && (
+                              <XCircle className="w-4 h-4 text-[var(--accent-cinnabar)] shrink-0 mt-1" />
+                            )}
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    {selectedChoice && (
+                      <QuizFeedbackBox
+                        cardId={card.id}
+                        title={`${card.name}・${symbolQuiz.category}重點`}
+                        explanation={symbolQuiz.explanation}
+                        isFavorite={favoriteCardIds.includes(card.id)}
+                        onToggleFavorite={() => toggleFavoriteCard(card.id)}
+                        onNext={handleNextQuestion}
+                        onOpenAtlas={() => openAtlasCard(card.id)}
+                      />
+                    )}
+                  </div>
+                </div>
+              );
+            })()}
+
+            {/* Mode 6: 10-Question Mixed Mastery Sprint Exam */}
+            {quizMode === "sprint" && (
+              <div className="space-y-4">
+                {!sprintFinished && currentSprintQ ? (
+                  <>
+                    {/* Progress Bar */}
+                    <div className="space-y-2 pb-2 border-b border-[var(--border-subtle)]">
+                      <div className="flex items-center justify-between text-[12.5px]">
+                        <span className="font-semibold text-[var(--text-main)] tabular-nums">
+                          第 {sprintIdx + 1} / {sprintQuestions.length} 題 · {currentSprintQ.badge}
+                        </span>
+                        <span className="text-[var(--text-muted)] tabular-nums">
+                          目前答對 {sprintResults.filter((r) => r.correct).length} 題
+                        </span>
+                      </div>
+                      <div className="h-1.5 rounded-full bg-[var(--bg-reading-well)] overflow-hidden">
+                        <div
+                          className="h-full bg-[#182635] transition-all duration-300"
+                          style={{
+                            width: `${((sprintIdx + (sprintChoice !== null ? 1 : 0)) / sprintQuestions.length) * 100}%`,
+                          }}
+                        />
+                      </div>
+                    </div>
+
+                    <div className="flex flex-col sm:flex-row gap-5 items-center sm:items-start">
+                      {!currentSprintQ.hideCardImage && (
+                        <div className="flex items-center gap-2.5 shrink-0">
+                          <img
+                            src={getTarotArtworkPath(currentSprintQ.cardId)}
+                            alt="考題牌面"
+                            className={`w-36 sm:w-40 aspect-[2/3] rounded-xl object-cover bg-[#0e0d0b] ${
+                              currentSprintQ.cardReversed ? "rotate-180" : ""
+                            }`}
+                          />
+                          {currentSprintQ.cardBId && (
+                            <img
+                              src={getTarotArtworkPath(currentSprintQ.cardBId)}
+                              alt="考題第二張牌面"
+                              className={`w-36 sm:w-40 aspect-[2/3] rounded-xl object-cover bg-[#0e0d0b] ${
+                                currentSprintQ.cardBReversed ? "rotate-180" : ""
+                              }`}
+                            />
+                          )}
+                        </div>
+                      )}
+
+                      <div className="flex-1 w-full space-y-3">
+                        {currentSprintQ.contextBox && (
+                          <div className="rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-3.5 text-[14px] leading-[1.75] text-[var(--text-secondary)]">
+                            {currentSprintQ.contextBox}
+                          </div>
+                        )}
+                        <p className="text-[15.5px] font-serif-editorial font-semibold text-[var(--text-main)] leading-relaxed">
+                          {currentSprintQ.prompt}
+                        </p>
+
+                        <div className="grid grid-cols-1 gap-2">
+                          {currentSprintQ.options.map((opt, idx) => {
+                            const chosen = sprintChoice === idx;
+                            const isRight = idx === currentSprintQ.correctIndex;
+                            let cls =
+                              "border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[var(--text-main)] hover:border-[var(--border-strong)]";
+                            if (sprintChoice !== null) {
+                              if (isRight) {
+                                cls =
+                                  "border-[var(--accent-jade)] bg-[var(--accent-jade-bg)] text-[var(--text-main)]";
+                              } else if (chosen) {
+                                cls =
+                                  "border-[var(--accent-cinnabar)] bg-[var(--accent-cinnabar-bg)] text-[var(--text-main)]";
+                              }
+                            }
+                            return (
+                              <button
+                                key={idx}
+                                type="button"
+                                onClick={() => handleSprintAnswer(idx)}
+                                className={`text-left px-3.5 py-3 min-h-[48px] rounded-xl border text-[13.5px] leading-[1.7] transition-colors touch-manipulation flex items-start justify-between gap-2.5 ${cls}`}
+                              >
+                                <div className="flex items-start gap-2.5">
+                                  <span className="w-6 h-6 mt-0.5 rounded-full bg-[var(--bg-card)] border border-[var(--border-strong)] text-[11.5px] font-mono font-semibold flex items-center justify-center shrink-0">
+                                    {OPTION_LETTERS[idx]}
+                                  </span>
+                                  <span>{opt}</span>
+                                </div>
+                                {sprintChoice !== null && isRight && (
+                                  <CheckCircle2 className="w-4 h-4 text-[var(--accent-jade)] shrink-0 mt-1" />
+                                )}
+                                {sprintChoice !== null && chosen && !isRight && (
+                                  <XCircle className="w-4 h-4 text-[var(--accent-cinnabar)] shrink-0 mt-1" />
+                                )}
+                              </button>
+                            );
+                          })}
+                        </div>
+
+                        {sprintChoice !== null && (
+                          <div className="rounded-xl bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)] p-4 space-y-3">
+                            <p className="text-[13.5px] leading-[1.75] text-[var(--text-secondary)]">
+                              {currentSprintQ.explanation}
+                            </p>
+                            <button
+                              type="button"
+                              onClick={handleSprintNext}
+                              className="inline-flex items-center justify-center gap-1.5 px-4 min-h-[42px] rounded-xl bg-[#182635] text-[#f7f3eb] border border-[#c9a66b]/45 text-[13px] font-medium touch-manipulation"
+                            >
+                              {sprintIdx + 1 < sprintQuestions.length
+                                ? "進入下一題"
+                                : "查看段位成績報告"}
+                              <ArrowRight className="w-4 h-4" />
+                            </button>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  </>
+                ) : (
+                  /* Sprint Exam Final Report Card */
+                  (() => {
+                    const score = sprintResults.filter((r) => r.correct).length;
+                    const grade =
+                      score >= 9 ? "S" : score >= 7 ? "A" : score >= 5 ? "B" : "C";
+                    const gradeLabel =
+                      score >= 9
+                        ? "大師級直覺與結構掌控"
+                        : score >= 7
+                        ? "穩健解讀師水準"
+                        : score >= 5
+                        ? "已具實戰基礎，可加強逆位與雙牌"
+                        : "建議搭配牌典複習本次錯題";
+                    const missed = sprintResults.filter((r) => !r.correct);
+
+                    return (
+                      <div className="space-y-4 py-2">
+                        <div className="rounded-2xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+                          <div className="flex items-center gap-4">
+                            <div className="w-16 h-16 rounded-2xl bg-[#182635] text-[#c9a66b] border border-[#c9a66b]/55 flex flex-col items-center justify-center shrink-0">
+                              <Trophy className="w-4 h-4 mb-0.5" />
+                              <span className="font-display-latin text-[22px] font-bold leading-none">
+                                {grade}
+                              </span>
+                            </div>
+                            <div>
+                              <div className="text-[18px] font-serif-editorial font-semibold text-[var(--text-main)] tabular-nums">
+                                段位模擬考完成：{score} / {sprintQuestions.length} 題答對
+                              </div>
+                              <p className="text-[13.5px] text-[var(--text-secondary)] mt-1">
+                                {gradeLabel}
+                              </p>
+                            </div>
+                          </div>
+
+                          <button
+                            type="button"
+                            onClick={handleRestartSprint}
+                            className="inline-flex items-center justify-center gap-1.5 px-4 min-h-[42px] rounded-xl bg-[#182635] text-[#f7f3eb] border border-[#c9a66b]/45 text-[13px] font-medium touch-manipulation shrink-0"
+                          >
+                            <RefreshCw className="w-4 h-4" />
+                            再挑戰一輪新題組
+                          </button>
+                        </div>
+
+                        {missed.length > 0 && (
+                          <div className="space-y-2.5">
+                            <h4 className="text-[14px] font-semibold text-[var(--text-main)]">
+                              本次錯題復盤（共 {missed.length} 題，已自動收入錯題本）
+                            </h4>
+                            <div className="space-y-2">
+                              {missed.map((item) => {
+                                const c = getCardById(item.q.cardId);
+                                return (
+                                  <div
+                                    key={item.q.uid}
+                                    className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-3.5 flex items-start gap-3"
+                                  >
+                                    <img
+                                      src={getTarotArtworkPath(c.id)}
+                                      alt={c.name}
+                                      className="w-12 aspect-[2/3] rounded-md object-cover bg-[#0e0d0b] shrink-0"
+                                    />
+                                    <div className="min-w-0 flex-1 space-y-1">
+                                      <div className="flex items-center justify-between gap-2">
+                                        <span className="text-[13.5px] font-semibold text-[var(--text-main)]">
+                                          {item.q.badge} · {c.name}
+                                        </span>
+                                        <button
+                                          type="button"
+                                          onClick={() => openAtlasCard(c.id)}
+                                          className="text-[12px] font-medium text-[var(--accent-starlight)] hover:underline shrink-0"
+                                        >
+                                          查牌典
+                                        </button>
+                                      </div>
+                                      <p className="text-[12.5px] text-[var(--text-secondary)] leading-[1.65]">
+                                        正解：{item.q.options[item.q.correctIndex]}
+                                      </p>
+                                      <p className="text-[12px] text-[var(--text-muted)] leading-[1.65]">
+                                        {item.q.explanation}
+                                      </p>
+                                    </div>
+                                  </div>
+                                );
+                              })}
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })()
+                )}
+              </div>
+            )}
           </div>
         </section>
       )}
+    </div>
+  );
+}
 
-      {/* CTA to Divination */}
-      <div className="surface-elevated rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="flex items-center gap-2.5 text-[14px] text-[var(--text-secondary)] leading-relaxed">
-          <BookOpen className="w-4 h-4 text-[var(--accent-starlight)] shrink-0" />
-          準備好了嗎？帶著一個真實問題到占卜牌桌試抽一次。
-        </div>
+function QuizFeedbackBox({
+  title,
+  explanation,
+  isFavorite,
+  onToggleFavorite,
+  onNext,
+  onOpenAtlas,
+}: {
+  cardId: string;
+  title: string;
+  explanation: string;
+  isFavorite: boolean;
+  onToggleFavorite: () => void;
+  onNext: () => void;
+  onOpenAtlas: () => void;
+}) {
+  return (
+    <div className="rounded-xl bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)] p-4 space-y-3">
+      <div className="flex items-start gap-2.5 text-[13.5px] leading-[1.75] text-[var(--text-secondary)]">
+        <Award className="w-4 h-4 text-[var(--accent-gold)] shrink-0 mt-1" />
+        <span>
+          <strong className="text-[var(--text-main)]">{title}：</strong>
+          {explanation}
+        </span>
+      </div>
+      <div className="flex flex-wrap gap-2">
         <button
           type="button"
-          onClick={() => setActiveTab("divination")}
-          className="inline-flex items-center justify-center gap-1.5 px-4 min-h-[44px] rounded-xl text-[13.5px] font-medium bg-[#182635] text-[#f7f3eb] border border-[#c9a66b]/45 hover:bg-[#1f3246] transition-colors shrink-0 touch-manipulation"
+          onClick={onNext}
+          className="inline-flex items-center justify-center gap-1.5 px-4 min-h-[40px] rounded-xl bg-[#182635] text-[#f7f3eb] border border-[#c9a66b]/45 text-[13px] font-medium touch-manipulation"
         >
-          前往占卜牌桌
+          下一題
           <ArrowRight className="w-4 h-4" />
+        </button>
+        <button
+          type="button"
+          onClick={onOpenAtlas}
+          className="inline-flex items-center justify-center gap-1.5 px-3.5 min-h-[40px] rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card)] text-[13px] font-medium text-[var(--text-main)] touch-manipulation"
+        >
+          <BookOpen className="w-3.5 h-3.5 text-[var(--accent-starlight)]" />
+          查牌典
+        </button>
+        <button
+          type="button"
+          onClick={onToggleFavorite}
+          className={`inline-flex items-center justify-center gap-1.5 px-3.5 min-h-[40px] rounded-xl border text-[13px] font-medium touch-manipulation ${
+            isFavorite
+              ? "border-[#b82931]/55 bg-[var(--accent-cinnabar-bg)] text-[var(--accent-cinnabar)]"
+              : "border-[var(--border-strong)] bg-[var(--bg-card)] text-[var(--text-secondary)]"
+          }`}
+        >
+          <Bookmark className={`w-3.5 h-3.5 ${isFavorite ? "fill-current" : ""}`} />
+          {isFavorite ? "已收藏" : "收藏此牌"}
         </button>
       </div>
     </div>

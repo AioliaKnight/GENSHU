@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { useTarotApp } from "../app/TarotProvider";
+import { toast } from "sonner";
 import {
   getCardKabbalahProfile,
   getMinorNumerologyStage,
@@ -12,60 +12,114 @@ import {
   type TarotCardDef,
   type TarotSuit,
 } from "../core";
+import { useTarotApp } from "../app/TarotProvider";
 import {
   ArrowLeft,
   Bookmark,
   BookMarked,
+  Check,
   ChevronLeft,
   ChevronRight,
   Compass,
+  Copy,
+  Dices,
   LayoutGrid,
   List,
+  NotebookPen,
   RotateCw,
   Search,
   Sparkles,
+  Type,
   X,
   ZoomIn,
 } from "lucide-react";
 
+const ATLAS_NOTES_KEY = "genshu_tarot_atlas_notes_v1";
+
 const SUIT_TABS: Array<{ id: "all" | TarotSuit; label: string }> = [
-  { id: "all", label: "全套 78" },
-  { id: "major", label: "大牌 22" },
-  { id: "wands", label: "權杖 14" },
-  { id: "cups", label: "聖杯 14" },
-  { id: "swords", label: "寶劍 14" },
-  { id: "pentacles", label: "錢幣 14" },
+  { id: "all", label: "全部 78" },
+  { id: "major", label: "大阿爾克那 22" },
+  { id: "wands", label: "權杖 · 火" },
+  { id: "cups", label: "聖杯 · 水" },
+  { id: "swords", label: "寶劍 · 風" },
+  { id: "pentacles", label: "錢幣 · 土" },
 ];
 
 const ELEMENT_FILTERS = ["全部", "火", "水", "風", "土"] as const;
 type ElementFilter = (typeof ELEMENT_FILTERS)[number];
 
+function getRelatedCards(card: TarotCardDef): {
+  title: string;
+  cards: TarotCardDef[];
+} {
+  if (card.suit !== "major") {
+    const sameNumber = TAROT_78_DECK.filter(
+      (c) => c.suit !== "major" && c.number === card.number && c.id !== card.id
+    );
+    return {
+      title: `同階四元素橫向對照（${card.roman}）`,
+      cards: sameNumber.slice(0, 3),
+    };
+  }
+  const majorOnly = TAROT_78_DECK.filter((c) => c.suit === "major");
+  const idx = majorOnly.findIndex((c) => c.id === card.id);
+  const neighbors: TarotCardDef[] = [];
+  if (idx > 0) neighbors.push(majorOnly[idx - 1]);
+  if (idx >= 0 && idx < majorOnly.length - 1) neighbors.push(majorOnly[idx + 1]);
+  const resonant = majorOnly.find(
+    (c) =>
+      c.id !== card.id &&
+      !neighbors.some((n) => n.id === c.id) &&
+      c.element === card.element
+  );
+  if (resonant) neighbors.push(resonant);
+  return {
+    title: "愚人之旅前後脈絡與同元素共鳴",
+    cards: neighbors.slice(0, 3),
+  };
+}
+
 interface CardDetailContentProps {
   card: TarotCardDef;
   previewReversed: boolean;
+  largeText: boolean;
+  personalNote: string;
+  onToggleLargeText: () => void;
   onToggleReversed: () => void;
   onOpenLightbox: () => void;
   isFavorite: boolean;
   onToggleFavorite: () => void;
-  onAskWithCard: () => void;
+  onSavePersonalNote: (note: string) => void;
+  onSelectRelatedCard: (cardId: string) => void;
+  onCopySummary: () => void;
 }
 
 function CardDetailContent({
   card,
   previewReversed,
+  largeText,
+  personalNote,
+  onToggleLargeText,
   onToggleReversed,
   onOpenLightbox,
   isFavorite,
   onToggleFavorite,
-  onAskWithCard,
+  onSavePersonalNote,
+  onSelectRelatedCard,
+  onCopySummary,
 }: CardDetailContentProps) {
+  const [draftNote, setDraftNote] = useState(personalNote);
+  const [noteSaved, setNoteSaved] = useState(false);
+
+  useEffect(() => {
+    setDraftNote(personalNote);
+    setNoteSaved(false);
+  }, [card.id, personalNote]);
+
+  const visual = useMemo(() => getTarotVisualSymbolism(card, previewReversed), [card, previewReversed]);
   const esoteric = useMemo(
     () => getTarotEsotericMeta(card.id, card.suit, card.number, card.element),
     [card.id, card.suit, card.number, card.element]
-  );
-  const visual = useMemo(
-    () => getTarotVisualSymbolism(card, previewReversed),
-    [card, previewReversed]
   );
   const kabbalah = useMemo(
     () =>
@@ -78,11 +132,22 @@ function CardDetailContent({
     [card.id, card.suit, card.number, card.element]
   );
   const minorStage = useMemo(() => getMinorNumerologyStage(card), [card]);
+  const related = useMemo(() => getRelatedCards(card), [card]);
+
+  const bodyCls = largeText
+    ? "text-[16px] leading-[1.95] text-[var(--text-secondary)]"
+    : "text-[14.5px] leading-[1.88] text-[var(--text-secondary)]";
+
+  const handleSaveNoteSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    onSavePersonalNote(draftNote.trim());
+    setNoteSaved(true);
+  };
 
   return (
-    <div className="space-y-5">
-      {/* Hero Card Artwork + Header Meta */}
-      <div className="flex flex-col sm:flex-row gap-5 items-center sm:items-start">
+    <div className="space-y-6">
+      {/* 1. Editorial Hero: Borderless Card + Refined Title & 4-Cell Metadata Grid */}
+      <div className="flex flex-col sm:flex-row gap-5 sm:gap-6 items-center sm:items-start">
         <div className="w-[216px] sm:w-[224px] shrink-0 space-y-2.5">
           <button
             type="button"
@@ -96,9 +161,9 @@ function CardDetailContent({
                 previewReversed ? "rotate-180" : ""
               }`}
             />
-            <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#182635]/90 text-[11.5px] text-[#f7f3eb]">
+            <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#182635]/90 text-[11.5px] text-[#f7f3eb]">
               <ZoomIn className="w-3.5 h-3.5" />
-              放大
+              原畫放大
             </span>
           </button>
 
@@ -109,7 +174,7 @@ function CardDetailContent({
               className="inline-flex items-center justify-center gap-1.5 min-h-[40px] rounded-xl text-[12.5px] font-medium border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] text-[var(--text-main)] hover:border-[var(--accent-starlight)] transition-colors touch-manipulation"
             >
               <RotateCw className="w-3.5 h-3.5" />
-              {previewReversed ? "正位" : "逆位"}
+              {previewReversed ? "切回正位" : "逆位預覽"}
             </button>
             <button
               type="button"
@@ -128,135 +193,265 @@ function CardDetailContent({
           </div>
         </div>
 
-        {/* Title & Key Tags */}
-        <div className="flex-1 w-full space-y-3 min-w-0">
-          <div className="text-center sm:text-left">
-            <p className="text-[11.5px] uppercase tracking-[0.18em] font-display-latin text-[var(--accent-starlight)]">
-              {card.suitLabel} · {card.roman}
-            </p>
-            <h2 className="text-[22px] sm:text-[24px] font-serif-editorial font-semibold text-[var(--text-main)] mt-0.5 leading-snug">
-              {card.name}
-              {previewReversed && (
-                <span className="ml-2 text-[13px] font-normal text-[var(--accent-cinnabar)]">
-                  （逆位視角）
-                </span>
-              )}
-            </h2>
-            <p className="text-[13px] tracking-[0.14em] text-[var(--text-muted)] uppercase font-display-latin mt-0.5">
-              {card.nameEn}
-            </p>
+        {/* Monograph Header + Hairline Metadata Table */}
+        <div className="flex-1 w-full space-y-4 min-w-0">
+          <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 text-center sm:text-left">
+            <div>
+              <p className="text-[11.5px] uppercase tracking-[0.22em] font-display-latin text-[var(--accent-starlight)]">
+                {card.suitLabel} · {card.roman}
+              </p>
+              <h2 className="text-[24px] sm:text-[26px] font-serif-editorial font-bold text-[var(--text-main)] mt-0.5 leading-snug tracking-[0.02em]">
+                {card.name}
+                {previewReversed && (
+                  <span className="ml-2 text-[13px] font-medium text-[var(--accent-cinnabar)] align-middle">
+                    逆位視角
+                  </span>
+                )}
+              </h2>
+              <p className="text-[12.5px] tracking-[0.16em] text-[var(--text-muted)] uppercase font-display-latin mt-0.5">
+                {card.nameEn}
+              </p>
+            </div>
+
+            <div className="flex items-center justify-center sm:justify-end gap-1.5 shrink-0">
+              <button
+                type="button"
+                onClick={onToggleLargeText}
+                title="切換閱讀字級"
+                className={`inline-flex items-center gap-1 px-2.5 h-8 rounded-lg border text-[12px] font-medium transition-colors touch-manipulation ${
+                  largeText
+                    ? "border-[var(--accent-starlight)] bg-[var(--accent-starlight-bg)] text-[var(--accent-starlight)]"
+                    : "border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] text-[var(--text-secondary)]"
+                }`}
+              >
+                <Type className="w-3.5 h-3.5" />
+                {largeText ? "大字" : "標準字"}
+              </button>
+              <button
+                type="button"
+                onClick={onCopySummary}
+                title="複製牌義摘要"
+                className="inline-flex items-center gap-1 px-2.5 h-8 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] text-[12px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)] transition-colors touch-manipulation"
+              >
+                <Copy className="w-3.5 h-3.5" />
+                複製
+              </button>
+            </div>
           </div>
 
-          <div className="flex flex-wrap justify-center sm:justify-start gap-1.5 text-[12px]">
-            <span className="pill-gold">{card.element}元素</span>
-            <span className="tag-slip">星象：{card.astro}</span>
-            {kabbalah && (
-              <span className="pill-indigo">
-                卡巴拉：{kabbalah.world.zhName} · {kabbalah.pillarLabel}
-              </span>
-            )}
+          {/* 4-Cell Editorial Metadata Grid */}
+          <div className="grid grid-cols-2 gap-px rounded-xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--border-subtle)]">
+            <div className="bg-[var(--bg-reading-well)] px-3 py-2.5">
+              <div className="text-[11px] text-[var(--text-muted)] tracking-wider">元素屬性</div>
+              <div className="text-[13.5px] font-semibold text-[var(--text-main)] mt-0.5">
+                {card.element}元素
+              </div>
+            </div>
+            <div className="bg-[var(--bg-reading-well)] px-3 py-2.5">
+              <div className="text-[11px] text-[var(--text-muted)] tracking-wider">占星對應</div>
+              <div className="text-[13.5px] font-semibold text-[var(--text-main)] mt-0.5 truncate">
+                {card.astro}
+              </div>
+            </div>
+            <div className="bg-[var(--bg-reading-well)] px-3 py-2.5">
+              <div className="text-[11px] text-[var(--text-muted)] tracking-wider">黃金黎明頭銜</div>
+              <div className="text-[13px] font-medium text-[var(--text-main)] mt-0.5 truncate">
+                {esoteric?.goldenDawnTitle || card.suitLabel}
+              </div>
+            </div>
+            <div className="bg-[var(--bg-reading-well)] px-3 py-2.5">
+              <div className="text-[11px] text-[var(--text-muted)] tracking-wider">卡巴拉脈絡</div>
+              <div className="text-[13px] font-medium text-[var(--text-main)] mt-0.5 truncate">
+                {kabbalah ? `${kabbalah.world.zhName} · ${kabbalah.pillarLabel}` : card.roman}
+              </div>
+            </div>
           </div>
 
+          {/* Classical Pull-Quote */}
           {card.classicalEssence && (
-            <p className="text-[14px] leading-[1.8] text-[var(--text-secondary)] border-l-2 border-[var(--accent-starlight)] pl-3.5">
+            <blockquote className="border-l-[3px] border-l-[#b82931] pl-4 py-1 font-serif-editorial text-[15px] leading-[1.9] text-[var(--text-main)]">
               {card.classicalEssence}
-            </p>
+            </blockquote>
           )}
         </div>
       </div>
 
-      {/* Upright & Reversed Core Meanings */}
-      <div className="grid grid-cols-1 gap-3">
+      {/* 2. Upright & Reversed Monograph Reading Sections */}
+      <div className="space-y-3.5">
         <div
-          className={`rounded-xl p-4 border transition-colors ${
+          className={`rounded-2xl p-4 sm:p-5 border transition-colors space-y-3 ${
             !previewReversed
-              ? "bg-[var(--bg-reading-well)] border-[var(--accent-starlight)]/50"
+              ? "bg-[var(--bg-reading-well)] border-[var(--accent-starlight)]/55"
               : "bg-[var(--bg-reading-well)] border-[var(--border-subtle)]"
           }`}
         >
-          <div className="text-[13.5px] font-semibold text-[var(--text-main)] mb-1.5">
-            正位核心 · {card.uprightKeywords.join("、")}
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="text-[11.5px] uppercase tracking-[0.18em] font-display-latin text-[var(--accent-jade)] font-semibold">
+              UPRIGHT · 正位核心
+            </span>
           </div>
-          <p className="text-[14px] leading-[1.8] text-[var(--text-secondary)]">
-            {card.uprightMeaning}
-          </p>
+          <div className="flex flex-wrap gap-1.5">
+            {card.uprightKeywords.map((kw) => (
+              <span
+                key={kw}
+                className="px-2.5 py-0.5 rounded-md bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[12.5px] font-medium text-[var(--text-main)]"
+              >
+                {kw}
+              </span>
+            ))}
+          </div>
+          <p className={bodyCls}>{card.uprightMeaning}</p>
         </div>
 
         <div
-          className={`rounded-xl p-4 border transition-colors ${
+          className={`rounded-2xl p-4 sm:p-5 border transition-colors space-y-3 ${
             previewReversed
-              ? "bg-[var(--bg-reading-well)] border-[var(--accent-cinnabar)]/50"
+              ? "bg-[var(--bg-reading-well)] border-[var(--accent-cinnabar)]/55"
               : "bg-[var(--bg-reading-well)] border-[var(--border-subtle)]"
           }`}
         >
-          <div className="text-[13.5px] font-semibold text-[var(--text-main)] mb-1.5">
-            逆位提醒 · {card.reversedKeywords.join("、")}
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="text-[11.5px] uppercase tracking-[0.18em] font-display-latin text-[var(--accent-cinnabar)] font-semibold">
+              REVERSED · 逆位提醒
+            </span>
           </div>
-          <p className="text-[14px] leading-[1.8] text-[var(--text-secondary)]">
-            {card.reversedMeaning}
-          </p>
+          <div className="flex flex-wrap gap-1.5">
+            {card.reversedKeywords.map((kw) => (
+              <span
+                key={kw}
+                className="px-2.5 py-0.5 rounded-md bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[12.5px] font-medium text-[var(--text-main)]"
+              >
+                {kw}
+              </span>
+            ))}
+          </div>
+          <p className={bodyCls}>{card.reversedMeaning}</p>
         </div>
       </div>
 
-      {/* Love & Career Practical Advice */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] p-4">
-          <div className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[var(--text-main)] mb-1.5">
+      {/* 3. Applied Life Domains: Love & Career */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] p-4 sm:p-5 space-y-2">
+          <div className="inline-flex items-center gap-1.5 text-[13.5px] font-serif-editorial font-semibold text-[var(--text-main)]">
             <Sparkles className="w-4 h-4 text-[var(--accent-cinnabar)]" />
             情感與關係指引
           </div>
-          <p className="text-[14px] leading-[1.8] text-[var(--text-secondary)]">
-            {card.loveAdvice}
-          </p>
+          <p className={bodyCls}>{card.loveAdvice}</p>
         </div>
-        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] p-4">
-          <div className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[var(--text-main)] mb-1.5">
+        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] p-4 sm:p-5 space-y-2">
+          <div className="inline-flex items-center gap-1.5 text-[13.5px] font-serif-editorial font-semibold text-[var(--text-main)]">
             <Compass className="w-4 h-4 text-[var(--accent-starlight)]" />
             事業與現實行動
           </div>
-          <p className="text-[14px] leading-[1.8] text-[var(--text-secondary)]">
-            {card.careerWealthAdvice}
-          </p>
+          <p className={bodyCls}>{card.careerWealthAdvice}</p>
         </div>
       </div>
 
-      {/* 1909 Rider-Waite Visual Symbolism & Esoteric Context */}
+      {/* 4. 1909 Rider-Waite Symbolism & Esoteric Context */}
       {(visual || esoteric || minorStage) && (
-        <div className="editorial-callout rounded-xl p-4 space-y-2.5">
-          <div className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[var(--text-main)]">
+        <div className="editorial-callout rounded-2xl p-4 sm:p-5 space-y-3">
+          <div className="inline-flex items-center gap-1.5 text-[14px] font-serif-editorial font-semibold text-[var(--text-main)]">
             <BookMarked className="w-4 h-4 text-[var(--accent-gold)]" />
             1909 偉特牌面象徵與深層脈絡
           </div>
           {visual && (
-            <p className="text-[13.5px] leading-[1.8] text-[var(--text-secondary)]">
-              榮格原型（{visual.jungianArchetype}）：{visual.palette}
-              {visual.gazeAndPosture ? `｜${visual.gazeAndPosture}` : ""}
-            </p>
+            <div className="space-y-1">
+              <div className="text-[12px] font-semibold text-[var(--accent-starlight)]">
+                榮格原型：{visual.jungianArchetype}
+              </div>
+              <p className={bodyCls}>
+                {visual.palette}
+                {visual.gazeAndPosture ? `｜${visual.gazeAndPosture}` : ""}
+              </p>
+            </div>
           )}
           {minorStage && (
-            <p className="text-[13.5px] leading-[1.8] text-[var(--text-secondary)]">
-              數字階段（{minorStage.stageTitle}）：{minorStage.lifecycleNote}
-            </p>
+            <div className="space-y-1 pt-2 border-t border-[var(--border-subtle)]">
+              <div className="text-[12px] font-semibold text-[var(--accent-gold)]">
+                數字階段：{minorStage.stageTitle}
+              </div>
+              <p className={bodyCls}>{minorStage.lifecycleNote}</p>
+            </div>
           )}
           {esoteric && (
-            <p className="text-[13px] leading-[1.75] text-[var(--text-muted)]">
-              黃金黎明對應：{esoteric.goldenDawnTitle}（{esoteric.kabbalahOrDecan}）
+            <p className="text-[13px] leading-[1.75] text-[var(--text-muted)] pt-2 border-t border-[var(--border-subtle)]">
+              黃金黎明系統：{esoteric.goldenDawnTitle}（{esoteric.kabbalahOrDecan}）
             </p>
           )}
         </div>
       )}
 
-      {/* Desktop Action CTA */}
-      <div className="hidden lg:flex items-center justify-end pt-1">
-        <button
-          type="button"
-          onClick={onAskWithCard}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#182635] text-[#f7f3eb] border border-[#c9a66b]/45 text-[13px] font-medium hover:bg-[#1f3246] transition-colors"
-        >
-          <Sparkles className="w-4 h-4 text-[#c9a66b]" />
-          以《{card.name}》為靈感發起占卜
-        </button>
-      </div>
+      {/* 5. Personal Study Notes (Per-Card Persistence) */}
+      <form
+        onSubmit={handleSaveNoteSubmit}
+        className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] p-4 sm:p-5 space-y-3"
+      >
+        <div className="flex items-center justify-between gap-2">
+          <span className="inline-flex items-center gap-1.5 text-[13.5px] font-serif-editorial font-semibold text-[var(--text-main)]">
+            <NotebookPen className="w-4 h-4 text-[var(--accent-gold)]" />
+            我的解牌心得筆記
+          </span>
+          {noteSaved && (
+            <span className="inline-flex items-center gap-1 text-[12px] text-[var(--accent-jade)] font-medium">
+              <Check className="w-3.5 h-3.5" />
+              已儲存
+            </span>
+          )}
+        </div>
+        <textarea
+          rows={2}
+          value={draftNote}
+          onChange={(e) => {
+            setDraftNote(e.target.value);
+            setNoteSaved(false);
+          }}
+          placeholder={`記下你對《${card.name}》的專屬聯想、實際應驗案例或關鍵字...`}
+          className="w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card)] px-3.5 py-2.5 text-[16px] sm:text-[13.5px] leading-[1.75] text-[var(--text-main)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent-starlight)] resize-none"
+        />
+        <div className="flex justify-end">
+          <button
+            type="submit"
+            className="px-4 min-h-[38px] rounded-xl bg-[#182635] text-[#f7f3eb] border border-[#c9a66b]/45 text-[12.5px] font-medium hover:bg-[#1f3246] transition-colors touch-manipulation"
+          >
+            儲存此牌筆記
+          </button>
+        </div>
+      </form>
+
+      {/* 6. Related Cards Cross-Reference Strip */}
+      {related.cards.length > 0 && (
+        <div className="space-y-3 pt-1">
+          <h3 className="text-[13.5px] font-serif-editorial font-semibold text-[var(--text-main)]">
+            {related.title}
+          </h3>
+          <div className="grid grid-cols-3 gap-3">
+            {related.cards.map((rel) => (
+              <button
+                key={rel.id}
+                type="button"
+                onClick={() => onSelectRelatedCard(rel.id)}
+                className="group text-left transition-transform active:scale-[0.98] touch-manipulation"
+              >
+                <div className="overflow-hidden rounded-lg bg-[#0e0d0b]">
+                  <img
+                    src={getTarotArtworkPath(rel.id)}
+                    alt={rel.name}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full aspect-[2/3] object-cover group-hover:scale-[1.03] transition-transform duration-300"
+                  />
+                </div>
+                <div className="mt-1.5 text-[12.5px] font-semibold text-[var(--text-main)] truncate">
+                  {rel.name}
+                </div>
+                <div className="text-[11px] text-[var(--text-muted)] truncate">
+                  {rel.roman} · {rel.element}
+                </div>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 }
@@ -270,7 +465,6 @@ export function AtlasView() {
     toggleFavoriteCard,
     atlasTarget,
     consumeAtlasTarget,
-    launchQuickDivination,
   } = useTarotApp();
 
   const [query, setQuery] = useState("");
@@ -280,9 +474,40 @@ export function AtlasView() {
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
   const [selectedId, setSelectedId] = useState("major-0");
   const [previewReversed, setPreviewReversed] = useState(false);
+  const [largeText, setLargeText] = useState(false);
   const [mobileSheetOpen, setMobileSheetOpen] = useState(false);
   const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [personalNotes, setPersonalNotes] = useState<Record<string, string>>({});
   const sheetBodyRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(ATLAS_NOTES_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") {
+          setPersonalNotes(parsed as Record<string, string>);
+        }
+      }
+    } catch {
+      // ignore
+    }
+  }, []);
+
+  const handleSavePersonalNote = (cardId: string, note: string) => {
+    setPersonalNotes((prev) => {
+      const next = { ...prev };
+      if (note) next[cardId] = note;
+      else delete next[cardId];
+      try {
+        localStorage.setItem(ATLAS_NOTES_KEY, JSON.stringify(next));
+      } catch {
+        // ignore
+      }
+      return next;
+    });
+    toast.success(note ? "已儲存你的牌義筆記" : "已清除此牌筆記");
+  };
 
   // Handle deep-link navigation from Today, Journal, or Academy
   useEffect(() => {
@@ -343,10 +568,11 @@ export function AtlasView() {
         c.astro.toLowerCase().includes(q) ||
         c.element.includes(q) ||
         c.uprightKeywords.some((k) => k.toLowerCase().includes(q)) ||
-        c.reversedKeywords.some((k) => k.toLowerCase().includes(q))
+        c.reversedKeywords.some((k) => k.toLowerCase().includes(q)) ||
+        (personalNotes[c.id] || "").toLowerCase().includes(q)
       );
     });
-  }, [query, suitFilter, elementFilter, favoritesOnly, favoriteCardIds]);
+  }, [query, suitFilter, elementFilter, favoritesOnly, favoriteCardIds, personalNotes]);
 
   const activeCard = useMemo(
     () =>
@@ -367,9 +593,17 @@ export function AtlasView() {
     }
     setSelectedId(cardId);
     setPreviewReversed(false);
-    // On mobile (< 1024px), open the dedicated full-height reading sheet
     if (typeof window !== "undefined" && window.innerWidth < 1024) {
       setMobileSheetOpen(true);
+    }
+  };
+
+  const handleRandomCard = () => {
+    const pool = filteredCards.length > 0 ? filteredCards : TAROT_78_DECK;
+    const pick = pool[Math.floor(Math.random() * pool.length)];
+    if (pick) {
+      if (settings.enableSound) platform.playTone("flip");
+      handleSelectCard(pick.id);
     }
   };
 
@@ -390,12 +624,22 @@ export function AtlasView() {
     setPreviewReversed((r) => !r);
   };
 
-  const handleAskWithActiveCard = () => {
-    setMobileSheetOpen(false);
-    launchQuickDivination(
-      "single",
-      `關於《${activeCard.name}》所象徵的「${activeCard.uprightKeywords.slice(0, 2).join("、")}」，我目前最該看見的提醒是什麼？`
-    );
+  const handleCopySummary = async () => {
+    const note = personalNotes[activeCard.id];
+    const text = [
+      `《${activeCard.name}》${activeCard.nameEn}（${activeCard.suitLabel} · ${activeCard.roman}）`,
+      `元素：${activeCard.element}｜占星：${activeCard.astro}`,
+      `正位：${activeCard.uprightKeywords.join("、")} — ${activeCard.uprightMeaning}`,
+      `逆位：${activeCard.reversedKeywords.join("、")} — ${activeCard.reversedMeaning}`,
+      note ? `我的筆記：${note}` : "",
+    ]
+      .filter(Boolean)
+      .join("\n");
+    const ok = await platform.shareText({
+      title: `GENSHU | TAROT · ${activeCard.name}`,
+      text,
+    });
+    if (ok) toast.success(`已複製《${activeCard.name}》牌義摘要`);
   };
 
   const resetAllFilters = () => {
@@ -413,7 +657,7 @@ export function AtlasView() {
 
   return (
     <div className="space-y-4">
-      {/* Sticky Mobile-First Search & Filter Toolbar (Zero Scroll Trap) */}
+      {/* Sticky Mobile-First Search & Filter Toolbar */}
       <div
         className={`surface-card rounded-2xl p-3.5 sm:p-4 space-y-3 ${
           mode === "standalone"
@@ -421,7 +665,7 @@ export function AtlasView() {
             : ""
         }`}
       >
-        {/* Row 1: Search Input (16px on mobile to prevent iOS auto-zoom) + Result Count + View Mode */}
+        {/* Row 1: Search Input + Random Card + View Mode */}
         <div className="flex items-center gap-2">
           <div className="relative flex-1 min-w-0">
             <Search className="w-4 h-4 text-[var(--text-muted)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -429,7 +673,7 @@ export function AtlasView() {
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="搜尋牌名、英文、星座或關鍵字..."
+              placeholder="搜尋牌名、英文、星座、關鍵字或筆記..."
               aria-label="搜尋 78 張塔羅牌典"
               className="w-full h-11 pl-9 pr-9 text-[16px] sm:text-[14px] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[var(--text-main)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent-starlight)]"
             />
@@ -444,6 +688,16 @@ export function AtlasView() {
               </button>
             )}
           </div>
+
+          <button
+            type="button"
+            onClick={handleRandomCard}
+            title="隨機抽一張牌學習"
+            className="inline-flex items-center justify-center gap-1.5 h-11 px-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] text-[12.5px] font-medium text-[var(--text-main)] hover:border-[var(--accent-starlight)] transition-colors touch-manipulation shrink-0"
+          >
+            <Dices className="w-4 h-4 text-[var(--accent-gold)]" />
+            <span className="hidden sm:inline">隨機學習</span>
+          </button>
 
           <div className="hidden sm:flex items-center gap-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-1 shrink-0">
             <button
@@ -473,7 +727,7 @@ export function AtlasView() {
           </div>
         </div>
 
-        {/* Row 2: Suit Filter Pills (Horizontal Touch Scroll, Hidden Scrollbar) */}
+        {/* Row 2: Suit Filter Pills */}
         <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar -mx-1 px-1 pb-0.5">
           {SUIT_TABS.map((t) => (
             <button
@@ -546,8 +800,7 @@ export function AtlasView() {
       </div>
 
       {/* Main Content: Natural-Scroll Card Collection (Mobile) + Sticky Split Inspector (Desktop lg+) */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-        {/* Card Collection — ZERO max-h / overflow-y-auto trap on mobile! */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         <div className="lg:col-span-5">
           {filteredCards.length === 0 ? (
             <div className="surface-card rounded-2xl p-8 text-center space-y-3">
@@ -576,6 +829,7 @@ export function AtlasView() {
               {filteredCards.map((c) => {
                 const isSelected = c.id === activeCard.id;
                 const isFav = favoriteCardIds.includes(c.id);
+                const hasNote = Boolean(personalNotes[c.id]);
                 return (
                   <button
                     key={c.id}
@@ -597,13 +851,25 @@ export function AtlasView() {
                         decoding="async"
                         className="w-full aspect-[2/3] object-cover"
                       />
-                      {isFav && (
-                        <span
-                          className="absolute top-2 right-2 w-6 h-6 rounded-full bg-[#182635]/85 text-[#e8949a] flex items-center justify-center"
-                          aria-label="已收藏"
-                        >
-                          <Bookmark className="w-3.5 h-3.5 fill-current" />
-                        </span>
+                      {(isFav || hasNote) && (
+                        <div className="absolute top-2 right-2 flex items-center gap-1">
+                          {hasNote && (
+                            <span
+                              className="w-6 h-6 rounded-full bg-[#182635]/85 text-[#c9a66b] flex items-center justify-center"
+                              aria-label="已有個人筆記"
+                            >
+                              <NotebookPen className="w-3 h-3" />
+                            </span>
+                          )}
+                          {isFav && (
+                            <span
+                              className="w-6 h-6 rounded-full bg-[#182635]/85 text-[#e8949a] flex items-center justify-center"
+                              aria-label="已收藏"
+                            >
+                              <Bookmark className="w-3.5 h-3.5 fill-current" />
+                            </span>
+                          )}
+                        </div>
                       )}
                     </div>
                     <div className="mt-2 px-0.5">
@@ -627,12 +893,13 @@ export function AtlasView() {
               {filteredCards.map((c) => {
                 const isSelected = c.id === activeCard.id;
                 const isFav = favoriteCardIds.includes(c.id);
+                const hasNote = Boolean(personalNotes[c.id]);
                 return (
                   <button
                     key={c.id}
                     type="button"
                     onClick={() => handleSelectCard(c.id)}
-                    className={`w-full text-left rounded-xl p-2.5 border flex items-center gap-3 transition-colors touch-manipulation bg-[var(--bg-card)] ${
+                    className={`w-full text-left rounded-xl p-2.5 border flex items-center gap-3.5 transition-colors touch-manipulation bg-[var(--bg-card)] ${
                       isSelected
                         ? "border-[var(--accent-starlight)] bg-[var(--accent-starlight-bg)]"
                         : "border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
@@ -647,9 +914,12 @@ export function AtlasView() {
                     />
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-1.5">
-                        <span className="text-[14px] font-semibold text-[var(--text-main)] truncate">
+                        <span className="text-[14.5px] font-serif-editorial font-semibold text-[var(--text-main)] truncate">
                           {c.roman} · {c.name}
                         </span>
+                        {hasNote && (
+                          <NotebookPen className="w-3.5 h-3.5 text-[var(--accent-gold)] shrink-0" />
+                        )}
                         {isFav && (
                           <Bookmark className="w-3.5 h-3.5 text-[#b82931] fill-current shrink-0" />
                         )}
@@ -657,7 +927,7 @@ export function AtlasView() {
                       <div className="text-[12px] text-[var(--text-muted)] truncate mt-0.5">
                         {c.element}元素 · {c.astro}
                       </div>
-                      <div className="text-[12px] text-[var(--text-secondary)] truncate mt-1">
+                      <div className="text-[12.5px] text-[var(--text-secondary)] truncate mt-1">
                         {c.uprightKeywords.slice(0, 3).join("、")}
                       </div>
                     </div>
@@ -671,7 +941,7 @@ export function AtlasView() {
 
         {/* Desktop (lg+) Sticky Split Inspector */}
         <div className="hidden lg:block lg:col-span-7 surface-card rounded-2xl p-6 lg:sticky lg:top-[84px] lg:max-h-[calc(100dvh-6.5rem)] lg:overflow-y-auto overscroll-contain tarot-atlas-scroll">
-          <div className="flex items-center justify-between pb-3.5 mb-4 border-b border-[var(--border-subtle)]">
+          <div className="flex items-center justify-between pb-3.5 mb-5 border-b border-[var(--border-subtle)]">
             <span className="text-[12.5px] text-[var(--text-muted)] tabular-nums">
               {activeIndexInFiltered >= 0
                 ? `第 ${activeIndexInFiltered + 1} / ${filteredCards.length} 張`
@@ -700,16 +970,21 @@ export function AtlasView() {
           <CardDetailContent
             card={activeCard}
             previewReversed={previewReversed}
+            largeText={largeText}
+            personalNote={personalNotes[activeCard.id] || ""}
+            onToggleLargeText={() => setLargeText((v) => !v)}
             onToggleReversed={handleToggleReversed}
             onOpenLightbox={() => setLightboxOpen(true)}
             isFavorite={favoriteCardIds.includes(activeCard.id)}
             onToggleFavorite={() => toggleFavoriteCard(activeCard.id)}
-            onAskWithCard={handleAskWithActiveCard}
+            onSavePersonalNote={(note) => handleSavePersonalNote(activeCard.id, note)}
+            onSelectRelatedCard={(cid) => handleSelectCard(cid)}
+            onCopySummary={handleCopySummary}
           />
         </div>
       </div>
 
-      {/* Mobile (< lg) Full-Height Native Card Inspector Sheet (Smooth Independent Scroll) */}
+      {/* Mobile (< lg) Full-Height Native Card Inspector Sheet */}
       {mobileSheetOpen && (
         <div
           role="dialog"
@@ -764,51 +1039,56 @@ export function AtlasView() {
             <CardDetailContent
               card={activeCard}
               previewReversed={previewReversed}
+              largeText={largeText}
+              personalNote={personalNotes[activeCard.id] || ""}
+              onToggleLargeText={() => setLargeText((v) => !v)}
               onToggleReversed={handleToggleReversed}
               onOpenLightbox={() => setLightboxOpen(true)}
               isFavorite={favoriteCardIds.includes(activeCard.id)}
               onToggleFavorite={() => toggleFavoriteCard(activeCard.id)}
-              onAskWithCard={handleAskWithActiveCard}
+              onSavePersonalNote={(note) => handleSavePersonalNote(activeCard.id, note)}
+              onSelectRelatedCard={(cid) => handleSelectCard(cid)}
+              onCopySummary={handleCopySummary}
             />
           </div>
 
-          {/* Fixed Bottom Stepper + Divination Action Bar */}
+          {/* Fixed Bottom Prev / Next Stepper */}
           <div className="px-3.5 py-2.5 border-t border-[var(--border-subtle)] bg-[var(--bg-card)] flex items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={() => handleStepCard(-1)}
-              aria-label="上一張牌"
-              className="w-11 h-11 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] inline-flex items-center justify-center text-[var(--text-main)] shrink-0 touch-manipulation"
+              className="flex-1 h-11 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] inline-flex items-center justify-center gap-1 text-[13.5px] font-medium text-[var(--text-main)] touch-manipulation"
             >
-              <ChevronLeft className="w-5 h-5" />
+              <ChevronLeft className="w-4 h-4" />
+              上一張
             </button>
             <button
               type="button"
-              onClick={handleAskWithActiveCard}
-              className="flex-1 h-11 rounded-xl bg-[#182635] text-[#f7f3eb] border border-[#c9a66b]/45 text-[13.5px] font-medium inline-flex items-center justify-center gap-1.5 touch-manipulation"
+              onClick={handleRandomCard}
+              aria-label="隨機學習一張牌"
+              className="w-11 h-11 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] inline-flex items-center justify-center text-[var(--accent-gold)] shrink-0 touch-manipulation"
             >
-              <Sparkles className="w-4 h-4 text-[#c9a66b]" />
-              以此牌提問占卜
+              <Dices className="w-4 h-4" />
             </button>
             <button
               type="button"
               onClick={() => handleStepCard(1)}
-              aria-label="下一張牌"
-              className="w-11 h-11 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] inline-flex items-center justify-center text-[var(--text-main)] shrink-0 touch-manipulation"
+              className="flex-1 h-11 rounded-xl bg-[#182635] text-[#f7f3eb] border border-[#c9a66b]/45 inline-flex items-center justify-center gap-1 text-[13.5px] font-medium touch-manipulation"
             >
-              <ChevronRight className="w-5 h-5" />
+              下一張
+              <ChevronRight className="w-4 h-4" />
             </button>
           </div>
         </div>
       )}
 
-      {/* Fullscreen High-Res Artwork Lightbox */}
+      {/* Fullscreen High-Res Borderless Artwork Lightbox */}
       {lightboxOpen && (
         <div
           role="dialog"
           aria-modal="true"
           onClick={() => setLightboxOpen(false)}
-          className="fixed inset-0 z-[85] bg-black/85 flex flex-col items-center justify-center p-4"
+          className="fixed inset-0 z-[85] bg-black/88 flex flex-col items-center justify-center p-4"
         >
           <button
             type="button"
@@ -823,7 +1103,7 @@ export function AtlasView() {
             src={getTarotArtworkPath(activeCard.id)}
             alt={activeCard.name}
             onClick={(e) => e.stopPropagation()}
-            className={`max-h-[76dvh] w-auto rounded-2xl border border-[#c9a66b]/55 ${
+            className={`max-h-[78dvh] w-auto rounded-2xl bg-[#0e0d0b] ${
               previewReversed ? "rotate-180" : ""
             }`}
           />
