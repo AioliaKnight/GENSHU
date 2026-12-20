@@ -331,7 +331,7 @@ export function DailyPulsePwaWidget({ compact = false }: { compact?: boolean }) 
         </div>
         <div className="h-2 rounded-full bg-[var(--bg-track)] overflow-hidden">
           <div
-            className="h-full rounded-full transition-all duration-500"
+            className="h-full rounded-full transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
             style={{
               width: `${Math.round((precision.precisionPct / 94) * 100)}%`,
               background: "linear-gradient(90deg, var(--accent-gold), var(--accent-brand))",

@@ -216,7 +216,7 @@ export function TarotSpreadTable({
                 loading="eager"
                 decoding="async"
                 draggable={false}
-                className={`w-full h-full object-cover transition-transform duration-500 ${
+                className={`w-full h-full object-cover transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                   c.isReversed ? "rotate-180" : ""
                 }`}
               />
@@ -309,7 +309,7 @@ export function TarotSpreadTable({
                     <img
                       src={artSrc}
                       alt={cl.name}
-                      className={`w-full h-full object-cover transition-transform duration-500 ${
+                      className={`w-full h-full object-cover transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                         cl.isReversed ? "rotate-180" : ""
                       }`}
                       loading="lazy"
@@ -1255,7 +1255,7 @@ export function TarotSpreadTable({
             </div>
             <div className="h-3 rounded-full overflow-hidden flex bg-[var(--bg-elevated)] border border-[var(--border-subtle)]">
               <div
-                className="h-full bg-[var(--wuxing-fire)] transition-all duration-500"
+                className="h-full bg-[var(--wuxing-fire)] transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
                 style={{
                   width: `${Math.round(
                     (liveChoiceComparison.optionAScore /
@@ -1267,7 +1267,7 @@ export function TarotSpreadTable({
                   )}%`,
                 }}
               />
-              <div className="h-full bg-[var(--wuxing-water)] transition-all duration-500 flex-1" />
+              <div className="h-full bg-[var(--wuxing-water)] transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] flex-1" />
             </div>
           </div>
 

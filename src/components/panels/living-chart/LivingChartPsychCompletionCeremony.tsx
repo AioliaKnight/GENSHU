@@ -248,7 +248,7 @@ export function LivingChartPsychCompletionCeremony({
                 </div>
                 <div className="h-1.5 rounded-full bg-[var(--border-subtle)] overflow-hidden">
                   <div
-                    className="h-full rounded-full bg-[var(--accent-brand)] transition-all duration-500"
+                    className="h-full rounded-full bg-[var(--accent-brand)] transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
                     style={{ width: `${Math.max(8, Math.min(100, d.after))}%` }}
                   />
                 </div>

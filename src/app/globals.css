@@ -1319,7 +1319,7 @@ a.tag-slip:hover {
   letter-spacing: 0.035em;
   color: var(--text-main);
 }
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .surface-card:hover {
     border-color: var(--border-strong);
   }

@@ -104,7 +104,7 @@ export function DailyTarotCard({ userSeed }: DailyTarotCardProps) {
             <img
               src={getTarotArtworkPath(reading.card.id)}
               alt={reading.card.name}
-              className={`w-full h-full object-cover transition-transform duration-500 ${
+              className={`w-full h-full object-cover transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 isReversed ? "rotate-180" : ""
               }`} loading="lazy" decoding="async" />
           </div>

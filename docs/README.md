@@ -37,7 +37,7 @@
 
 | 文件 | 職責與何時閱讀 |
 | :--- | :--- |
-| [`.agent/CATALOG.md`](../.agent/CATALOG.md) · [`.agent/workflows/`](../.agent/workflows/) | **Google Antigravity 代理中樞**：12 套 Skill 角色套件包、`.agent/rules/genshu-core.md` 自動載入規則與 4 條可執行工作流（交付／演算法 TDD／單品拆包／資安稽核） |
+| [`.agent/CATALOG.md`](../.agent/CATALOG.md) · [`.agent/workflows/`](../.agent/workflows/) | **Google Antigravity 代理中樞**：14 套 Skill 角色套件包（含 `design-engineering-motion` 與 `surgical-tdd-workflow`）、`.agent/rules/genshu-core.md` 8 條常駐規則與 4 條可執行工作流 |
 | [`AGENTS.md`](../AGENTS.md) | **AI 代理最高契約**：不可違反的工程不變量、CIS v7.2 三基底與七釉規則、變更路由對照表與歷史踩坑速查 |
 | [`docs/AI_DEVELOPER_GUIDE.md`](./AI_DEVELOPER_GUIDE.md) | **完整程式碼圖譜與操作手冊**：5 層單向依賴、6 層 20 頁「UI ↔ Engine ↔ DB」對照矩陣、模組化 `types/` 與拆檔目錄、16 支 API 契約、Playbooks |
 | [`docs/NARRATIVE_AND_CONFLICT_ARCHITECTURE.md`](./NARRATIVE_AND_CONFLICT_ARCHITECTURE.md) | **敘事策展 × 跨派系衝突仲裁 × 三層時間縱深規格**：確定性四幕敘事、14 組具名派系衝突裁決協議與本命／大運／流年三層模型 |

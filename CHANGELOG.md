@@ -1,5 +1,11 @@
 # Changelog
 
+## [v12.155] - 2026-12-20
+- **吸收 2026 GitHub 熱門開源專案與 Agent Skills 深度優化（動效工藝 × 手術級 TDD × 元件組合架構）**：
+  - **設計工程與動效實戰優化（取經 `emilkowalski/skills` × `vercel-labs/agent-skills`）**：將 `globals.css` 卡片懸停隔離升級為 `@media (hover: hover) and (pointer: fine)` 消除觸控殘留；並全面將 `RunesPanel.tsx`、`DailyPulsePwaWidget.tsx`、`DailySkyRitualCard.tsx`、`DailyTarotCard.tsx`、`TarotSpreadTable.tsx` 與 `LivingChartPsychCompletionCeremony.tsx` 中超過 300ms 的 `transition-all duration-500` 收斂為精準作用域（`transition-[width]` / `transition-transform`）與宋版 `duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]`。
+  - **新增 2 套生產級 Skill 並擴充代理中樞至 14 套**：新增 `skills/design-engineering-motion/SKILL.md`（十大動效工藝守則與審查表）與 `skills/surgical-tdd-workflow/SKILL.md`（整合 `multica-ai/andrej-karpathy-skills` 四大防守原則與 `mattpocock/skills` 階段式 Red/Green TDD 管線）；同步升級 `skills/react-nextjs-perf/SKILL.md` 至 `v1.2.0`（納入 `vercel-composition-patterns` 複合元件組合規範與嚴格 `LazyMotion` 準則）。
+  - **常駐工程規則強化（Skills + Scripts 雙層保障）**：於 `.agent/rules/genshu-core.md` 增列第 8 條常駐「手術級變更、極簡優先與動效純淨」紀律，並同步更新 `.agent/CATALOG.md` 與 `docs/README.md`。
+
 ## [v12.154] - 2026-12-20
 - **CIS v7.2 三大官方基底 LOGO 與 VI 規範全面整合寫入專案內部文件**：
   - **`BRAND_CIS.md` 正式升級至 CIS v7.2**：重構 §3.1 完整收錄原創幾何與提案 01 垂直細線鎖定（`GENSHU | 玄樞`）、**青瓷底（`#3A6D66`）× 白底（`#FFFFFF`/`#F7F2E8`）× 黑底（`#161513` × `#C8B08A`）** 三大官方基底 HEX/CMYK/Pantone/WCAG/元件變體與 9 件核心 SVG 規格表、CIS v7.1 七大宋窯「一頁一釉」對照矩陣、1X 安全淨空／最小縮放降級門檻／六大視覺禁忌，並同步更新 §6.1 三基底印卡、§6.3 A4 白底列印與三基底實體工藝及 §7.1 全 19 件官方 SVG 資產目錄。

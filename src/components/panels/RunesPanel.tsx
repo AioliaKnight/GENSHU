@@ -210,7 +210,7 @@ function CarvedRuneStone({
       <svg
         viewBox="0 0 60 90"
         preserveAspectRatio="xMidYMid meet"
-        className={`w-[80%] h-[78%] transition-transform duration-500 ${
+        className={`w-[80%] h-[78%] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           isReversed ? "rotate-180" : ""
         }`}
         aria-label={`${rune.nameEn} ${rune.nameZh}`}
@@ -1257,7 +1257,7 @@ export function RunesPanel({
                         </div>
                         <div className="h-2 rounded-full bg-[var(--border-subtle)] overflow-hidden">
                           <div
-                            className="h-full bg-[var(--accent-jade)] rounded-full transition-all duration-500"
+                            className="h-full bg-[var(--accent-jade)] rounded-full transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
                             style={{ width: `${result.choiceComparison.optionAScore}%` }}
                           />
                         </div>
@@ -1274,7 +1274,7 @@ export function RunesPanel({
                         </div>
                         <div className="h-2 rounded-full bg-[var(--border-subtle)] overflow-hidden">
                           <div
-                            className="h-full bg-[var(--accent-cyan)] rounded-full transition-all duration-500"
+                            className="h-full bg-[var(--accent-cyan)] rounded-full transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
                             style={{ width: `${result.choiceComparison.optionBScore}%` }}
                           />
                         </div>
