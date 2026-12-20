@@ -115,3 +115,19 @@ export function getSRSSummary(store: SRSStore, nowMs = Date.now()): {
 
   return { reviewed, dueNow, mastered, bySuit };
 }
+
+/**
+ * Inspired by FSRS exam-to-card workflows: automatically push missed exam cards
+ * back to Box 0 (due immediately) so spaced-repetition reviews prioritize weak spots.
+ */
+export function enqueueCardMistakeInSRS(cardId: string, nowMs = Date.now()): void {
+  const store = loadSRSStore();
+  const prev = store[cardId];
+  store[cardId] = {
+    box: 0,
+    dueAt: nowMs,
+    reviews: prev ? prev.reviews : 0,
+    lastReviewedAt: prev ? prev.lastReviewedAt : nowMs,
+  };
+  saveSRSStore(store);
+}

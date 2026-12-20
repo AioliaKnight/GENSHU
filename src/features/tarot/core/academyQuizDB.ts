@@ -8,6 +8,7 @@ export type AcademyQuizMode =
   | "symbol"
   | "position"
   | "court"
+  | "lightning"
   | "sprint";
 
 export type AcademyDifficulty = "standard" | "advanced" | "master";

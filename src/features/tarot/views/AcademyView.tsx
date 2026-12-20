@@ -20,6 +20,18 @@ import {
 } from "../core/academyQuizDB";
 import { useTarotApp } from "../app/TarotProvider";
 import { FlashcardLabSection } from "./FlashcardLabSection";
+import { AchievementsSection } from "./AchievementsSection";
+import { LightningQuizPanel } from "./LightningQuizPanel";
+import { enqueueCardMistakeInSRS } from "../core/flashcardSRS";
+import {
+  buildAchievementContext,
+  evaluateAndPersistAchievements,
+  loadAchievementState,
+  rarityMeta,
+  saveAchievementState,
+  type AchievementDef,
+  type AchievementProgressState,
+} from "../core/achievements";
 import type { TarotSpreadId } from "@/lib/types";
 import {
   ArrowRight,
@@ -40,7 +52,7 @@ import {
   XCircle,
 } from "lucide-react";
 
-type AcademySection = "structure" | "spreads" | "practice" | "flashcards" | "quiz";
+type AcademySection = "structure" | "spreads" | "practice" | "flashcards" | "quiz" | "achievements";
 type QuizPool = "all" | "major" | "minor";
 
 const MISTAKE_STORAGE_KEY = "genshu_tarot_academy_mistakes_v1";
@@ -55,6 +67,7 @@ const SECTION_TABS: Array<{
   { id: "practice", label: "正逆心法", icon: Sparkles },
   { id: "flashcards", label: "記憶翻卡", icon: BrainCircuit },
   { id: "quiz", label: "互動測驗", icon: HelpCircle },
+  { id: "achievements", label: "成就殿堂", icon: Trophy },
 ];
 
 const QUIZ_MODE_TABS: Array<{
@@ -69,6 +82,7 @@ const QUIZ_MODE_TABS: Array<{
   { id: "symbol", label: "象徵星象", desc: "16 題偉特符號、占星與卡巴拉" },
   { id: "position", label: "牌位尊貴", desc: "8 題牌位語境與元素尊貴交互" },
   { id: "court", label: "宮廷人物", desc: "8 題侍者／騎士／皇后／國王原型" },
+  { id: "lightning", label: "閃電快考", desc: "60 秒限時盲測與逆位直覺衝刺" },
   { id: "sprint", label: "10 題段位考", desc: "橫跨 7 大維度 10 題模擬檢定" },
 ];
 
@@ -215,6 +229,8 @@ export function AcademyView() {
     recordQuizAnswer,
     resetQuizStats,
     favoriteCardIds,
+    dailyStreak,
+    journal,
     toggleFavoriteCard,
     openAtlasCard,
     openAtlasSuit,
@@ -229,6 +245,10 @@ export function AcademyView() {
   const [selectedChoice, setSelectedChoice] = useState<string | null>(null);
   const [mistakeIds, setMistakeIds] = useState<string[]>([]);
   const [reviewMistakesOnly, setReviewMistakesOnly] = useState(false);
+  const [achState, setAchState] = useState<AchievementProgressState>(() =>
+    loadAchievementState()
+  );
+  const [unlockToast, setUnlockToast] = useState<AchievementDef | null>(null);
 
   // Sprint 10-question exam state
   const [sprintSeed, setSprintSeed] = useState(1);
@@ -261,13 +281,50 @@ export function AcademyView() {
     }
   };
 
+  const syncAchievements = (
+    updater: (prev: AchievementProgressState) => AchievementProgressState,
+    overrides?: { quizAnsweredDelta?: number; quizCorrectDelta?: number; bestStreak?: number }
+  ) => {
+    setAchState((prev) => {
+      const updated = updater(prev);
+      saveAchievementState(updated);
+      const ctx = buildAchievementContext({
+        state: updated,
+        quizAnswered: quizStats.answered + (overrides?.quizAnsweredDelta ?? 0),
+        quizCorrect: quizStats.correct + (overrides?.quizCorrectDelta ?? 0),
+        quizBestStreak: Math.max(quizStats.bestStreak, overrides?.bestStreak ?? 0),
+        dailyStreak,
+        journalCount: journal.length,
+        favoriteCount: favoriteCardIds.length,
+      });
+      const res = evaluateAndPersistAchievements(ctx);
+      if (res.newlyUnlocked.length > 0) {
+        const badge = res.newlyUnlocked[0];
+        setUnlockToast(badge);
+        if (settings.enableSound) platform.playTone("chime");
+        if (settings.enableHaptics) platform.haptic("medium").catch(() => {});
+        window.setTimeout(() => {
+          setUnlockToast((cur) => (cur?.id === badge.id ? null : cur));
+        }, 4200);
+      }
+      return res.state;
+    });
+  };
+
+  useEffect(() => {
+    syncAchievements((p) => p);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [dailyStreak, journal.length, favoriteCardIds.length]);
+
   const trackCardMistake = (cardId: string, isCorrect: boolean) => {
     if (!isCorrect) {
+      enqueueCardMistakeInSRS(cardId);
       if (!mistakeIds.includes(cardId)) {
         persistMistakes([cardId, ...mistakeIds].slice(0, 78));
       }
     } else if (mistakeIds.includes(cardId)) {
       persistMistakes(mistakeIds.filter((id) => id !== cardId));
+      syncAchievements((p) => ({ ...p, mistakesCleared: p.mistakesCleared + 1 }));
     }
   };
 
@@ -362,6 +419,18 @@ export function AcademyView() {
     setSelectedChoice(key);
     recordQuizAnswer(isCorrect);
     trackCardMistake(cardIdForMistake, isCorrect);
+    syncAchievements(
+      (p) => ({
+        ...p,
+        dailyQuizCount: p.dailyQuizCount + 1,
+        modesTried: p.modesTried.includes(quizMode) ? p.modesTried : [...p.modesTried, quizMode],
+      }),
+      {
+        quizAnsweredDelta: 1,
+        quizCorrectDelta: isCorrect ? 1 : 0,
+        bestStreak: isCorrect ? quizStats.streak + 1 : quizStats.bestStreak,
+      }
+    );
     if (settings.enableHaptics) {
       platform.haptic(isCorrect ? "light" : "medium").catch(() => {});
     }
@@ -381,6 +450,14 @@ export function AcademyView() {
     setSprintChoice(idx);
     recordQuizAnswer(isCorrect);
     trackCardMistake(currentSprintQ.cardId, isCorrect);
+    syncAchievements(
+      (p) => ({ ...p, dailyQuizCount: p.dailyQuizCount + 1 }),
+      {
+        quizAnsweredDelta: 1,
+        quizCorrectDelta: isCorrect ? 1 : 0,
+        bestStreak: isCorrect ? quizStats.streak + 1 : quizStats.bestStreak,
+      }
+    );
     if (settings.enableHaptics) {
       platform.haptic(isCorrect ? "light" : "medium").catch(() => {});
     }
@@ -392,13 +469,21 @@ export function AcademyView() {
   const handleSprintNext = () => {
     if (sprintChoice === null || !currentSprintQ) return;
     const isCorrect = sprintChoice === currentSprintQ.correctIndex;
-    setSprintResults((prev) => [
-      ...prev,
+    const nextResults = [
+      ...sprintResults,
       { q: currentSprintQ, chosen: sprintChoice, correct: isCorrect },
-    ]);
+    ];
+    setSprintResults(nextResults);
     setSprintChoice(null);
     if (sprintIdx + 1 < sprintQuestions.length) {
       setSprintIdx((i) => i + 1);
+    } else {
+      const finalScore = nextResults.filter((r) => r.correct).length;
+      syncAchievements((p) => ({
+        ...p,
+        sprintsCompleted: p.sprintsCompleted + 1,
+        bestSprintScore: Math.max(p.bestSprintScore, finalScore),
+      }));
     }
   };
 
@@ -428,7 +513,7 @@ export function AcademyView() {
               塔羅學院・系統知識與高階實戰測驗
             </h2>
             <p className="text-[13.5px] text-[var(--text-secondary)] mt-1 leading-[1.7]">
-              結合 Leitner 間隔記憶 3D 翻卡、62 題精編題庫（含牌位尊貴／宮廷人物）與 7 維度 10 題段位檢定。
+              結合 Leitner 5 箱 3D 記憶翻卡、62 題認證題庫、60 秒閃電考、7 維度段位考與 16 枚成就勳章殿堂。
             </p>
           </div>
           <div className="inline-flex items-center gap-2 rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] px-3 py-2 shrink-0">
@@ -444,8 +529,8 @@ export function AcademyView() {
           </div>
         </div>
 
-        {/* 5 Mobile-Friendly Section Tabs */}
-        <div className="grid grid-cols-5 gap-1 rounded-xl bg-[var(--bg-card-elevated)] p-1 border border-[var(--border-subtle)]">
+        {/* 6 Mobile-Friendly Section Tabs */}
+        <div className="grid grid-cols-3 sm:grid-cols-6 gap-1 rounded-xl bg-[var(--bg-card-elevated)] p-1 border border-[var(--border-subtle)]">
           {SECTION_TABS.map((t) => {
             const Icon = t.icon;
             const active = section === t.id;
@@ -708,7 +793,20 @@ export function AcademyView() {
       )}
 
       {/* Section 4: 3D Spaced-Repetition Flashcard Lab (Leitner 5-Box SRS) */}
-      {section === "flashcards" && <FlashcardLabSection />}
+      {section === "flashcards" && (
+        <FlashcardLabSection
+          onReviewed={() =>
+            syncAchievements((p) => ({
+              ...p,
+              totalSrsReviews: p.totalSrsReviews + 1,
+              dailySrsCount: p.dailySrsCount + 1,
+            }))
+          }
+        />
+      )}
+
+      {/* Section 6: Achievement Hall, XP Level, Daily Quests & 78-Card Heatmap */}
+      {section === "achievements" && <AchievementsSection state={achState} />}
 
       {/* Section 5: 8-Mode, 3-Tier High-Difficulty Quiz & 7-Dimension Sprint Exam */}
       {section === "quiz" && (
@@ -771,7 +869,7 @@ export function AcademyView() {
             </div>
 
             {/* Difficulty + Pool Scope + Mistake Notebook Controls */}
-            {quizMode !== "sprint" && (
+            {quizMode !== "sprint" && quizMode !== "lightning" && (
               <div className="flex flex-wrap items-center justify-between gap-2.5 pb-3 border-b border-[var(--border-subtle)]">
                 <div className="flex flex-wrap items-center gap-1.5">
                   {/* Difficulty Selector */}
@@ -1374,7 +1472,32 @@ export function AcademyView() {
               );
             })()}
 
-            {/* Mode 8: 10-Question 7-Dimension Mixed Mastery Sprint Exam */}
+            {/* Mode 8: 60-Second Timed Lightning Challenge */}
+            {quizMode === "lightning" && (
+              <LightningQuizPanel
+                bestScore={achState.bestLightningScore}
+                onAnswer={(isCorrect, cardId) => {
+                  recordQuizAnswer(isCorrect);
+                  trackCardMistake(cardId, isCorrect);
+                  syncAchievements(
+                    (p) => ({ ...p, dailyQuizCount: p.dailyQuizCount + 1 }),
+                    {
+                      quizAnsweredDelta: 1,
+                      quizCorrectDelta: isCorrect ? 1 : 0,
+                      bestStreak: isCorrect ? quizStats.streak + 1 : quizStats.bestStreak,
+                    }
+                  );
+                }}
+                onFinish={(score) => {
+                  syncAchievements((p) => ({
+                    ...p,
+                    bestLightningScore: Math.max(p.bestLightningScore, score),
+                  }));
+                }}
+              />
+            )}
+
+            {/* Mode 9: 10-Question 7-Dimension Mixed Mastery Sprint Exam */}
             {quizMode === "sprint" && (
               <div className="space-y-4">
                 {!sprintFinished && currentSprintQ ? (
@@ -1589,6 +1712,44 @@ export function AcademyView() {
           </div>
         </section>
       )}
+
+      {/* Achievement Unlock Celebration Toast */}
+      {unlockToast && (() => {
+        const r = rarityMeta(unlockToast.rarity);
+        return (
+          <div className="fixed bottom-20 sm:bottom-6 right-4 left-4 sm:left-auto sm:w-[340px] z-50 rounded-2xl border border-[#c9a66b]/65 bg-[#182635] text-[#f7f3eb] shadow-2xl p-4 flex items-start gap-3 animate-in fade-in slide-in-from-bottom-4 duration-300">
+            <div className="w-10 h-10 rounded-xl bg-[#c9a66b]/20 border border-[#c9a66b]/55 text-[#c9a66b] flex items-center justify-center shrink-0">
+              <Trophy className="w-5 h-5" />
+            </div>
+            <div className="min-w-0 flex-1 space-y-1">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] uppercase tracking-[0.16em] text-[#c9a66b] font-semibold">
+                  解鎖成就 · {r.label}
+                </span>
+                <span className="text-[11px] font-mono text-[#c9a66b]">
+                  +{unlockToast.xp} XP
+                </span>
+              </div>
+              <div className="text-[14.5px] font-serif-editorial font-semibold leading-snug">
+                {unlockToast.title}
+              </div>
+              <p className="text-[12px] text-[#f7f3eb]/80 leading-relaxed">
+                {unlockToast.desc}
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setUnlockToast(null);
+                  setSection("achievements");
+                }}
+                className="text-[12px] font-medium text-[#c9a66b] hover:underline pt-0.5"
+              >
+                前往成就殿堂查看 →
+              </button>
+            </div>
+          </div>
+        );
+      })()}
     </div>
   );
 }

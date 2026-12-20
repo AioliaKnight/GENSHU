@@ -133,3 +133,7 @@ export default config;
 ### v12.204 學院間隔記憶（SRS）與 62 題認證級題庫
 - **間隔記憶翻卡系統**（`src/features/tarot/core/flashcardSRS.ts`、`FlashcardLabSection.tsx`）：實作 5 箱 Leitner/SM-2 排程演算法（`genshu_tarot_srs_v1`），搭配 3D 無框滿版 raw 牌面翻轉、盲卡／逆位切換與五大牌組熟練度統計。
 - **8 模式測驗與 7 維度段位考**（`academyQuizDB.ts`、`AcademyView.tsx`）：精編題庫擴充至 62 題（個案實戰 20、象徵星象 16、雙牌組合 10、牌位尊貴 8、宮廷人物 8），並整合 78 張動態盲測與錯題本。
+
+### v12.205 成就勳章殿堂、60 秒閃電考與 FSRS 錯題回流
+- **遊戲化成就與任務引擎**（`src/features/tarot/core/achievements.ts`、`AchievementsSection.tsx`）：16 枚分級成就勳章、8 段 XP 等級進度、每日 3 項修煉任務、78 張 SRS 熟練度熱度圖與即時解鎖 Toast。
+- **限時閃電挑戰與錯題自動回流**（`LightningQuizPanel.tsx`、`flashcardSRS.ts`）：新增 60 秒限時盲測／逆位衝刺模式，並於全題型答錯時自動呼叫 `enqueueCardMistakeInSRS` 將該牌推回 Box 0 優先複習。

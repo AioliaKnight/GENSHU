@@ -61,7 +61,11 @@ const GRADE_BUTTONS: Array<{
   },
 ];
 
-export function FlashcardLabSection() {
+export function FlashcardLabSection({
+  onReviewed,
+}: {
+  onReviewed?: (cardId: string, grade: SRSGrade) => void;
+} = {}) {
   const { settings, platform, openAtlasCard } = useTarotApp();
   const [store, setStore] = useState<SRSStore>({});
   const [deckFilter, setDeckFilter] = useState<SRSDeckFilter>("due");
@@ -108,6 +112,7 @@ export function FlashcardLabSection() {
     const nextStore = { ...store, [currentCard.id]: updatedProg };
     setStore(nextStore);
     saveSRSStore(nextStore);
+    onReviewed?.(currentCard.id, grade);
     setSessionDone((n) => n + 1);
     setFlipped(false);
     if (deckFilter !== "due") {
