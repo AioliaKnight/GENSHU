@@ -1,5 +1,5 @@
 import React from "react";
-import { SUB_BRAND_KILN_PALETTE, type LogoColorwayId, type SubBrandKilnSpec } from "@/lib/palette";
+import { SUB_BRAND_KILN_PALETTE, type BrandWordmarkScriptMode, type LogoColorwayId, type SubBrandKilnSpec } from "@/lib/palette";
 
 export type BrandKilnId = SubBrandKilnSpec["id"];
 
@@ -242,8 +242,10 @@ export interface BrandLockupProps {
   /** Lockup scale: sm (footer/compact), md (landing header/drawer), lg (studio masthead) */
   size?: "sm" | "md" | "lg";
   variant?: "seal" | "outline" | "gold" | "obsidian" | "white" | "celadon-ground";
-  /** CIS v7.0 lockup layout: horizontal (Proposal 01) or stacked monograph (Proposal 02) */
+  /** CIS v7.3 lockup layout: horizontal (Proposal 01) or stacked monograph (Proposal 02) */
   layout?: "horizontal" | "stacked";
+  /** CIS v7.3 script mode: "bilingual" (GENSHU | 玄樞, English-primary) or "latin-only" (GENSHU only for Tarot/Western domains) */
+  scriptMode?: BrandWordmarkScriptMode;
   /** CIS v7.1 page-adaptive glaze colorway */
   colorway?: LogoColorwayId;
   badge?: string;
@@ -263,6 +265,7 @@ export function BrandLockup({
   size = "md",
   variant = "seal",
   layout = "horizontal",
+  scriptMode = "bilingual",
   colorway,
   badge,
   subtitle,
@@ -272,6 +275,7 @@ export function BrandLockup({
   const isWhiteGround = variant === "white";
   const isCeladonGround = variant === "celadon-ground";
   const isObsidian = variant === "obsidian" || colorway === "obsidian";
+  const isLatinOnly = scriptMode === "latin-only";
   const resolvedColorway: LogoColorwayId | undefined =
     isWhiteGround || isCeladonGround
       ? undefined
@@ -343,18 +347,22 @@ export function BrandLockup({
         >
           GENSHU
         </span>
-        <span className="cis-divider-gold" aria-hidden="true">
-          <span
-            className={`w-1 h-1 rotate-45 shrink-0 ${
-              isObsidian ? "bg-[#c8b08a]" : isCeladonGround ? "bg-[#d8c29d]" : isWhiteGround ? "bg-[#3c6e67]" : "bg-[var(--accent-gold)]/75"
-            }`}
-          />
-        </span>
-        <span
-          className={`font-serif-editorial font-semibold leading-none ${zhColorClass} ${zhClass}`}
-        >
-          玄樞
-        </span>
+        {!isLatinOnly && (
+          <>
+            <span className="cis-divider-gold" aria-hidden="true">
+              <span
+                className={`w-1 h-1 rotate-45 shrink-0 ${
+                  isObsidian ? "bg-[#c8b08a]" : isCeladonGround ? "bg-[#d8c29d]" : isWhiteGround ? "bg-[#3c6e67]" : "bg-[var(--accent-gold)]/75"
+                }`}
+              />
+            </span>
+            <span
+              className={`font-serif-editorial font-semibold leading-none ${zhColorClass} ${zhClass}`}
+            >
+              玄樞
+            </span>
+          </>
+        )}
         {subtitle && (
           <span
             className={`text-[11px] tracking-[0.14em] leading-none mt-0.5 ${
@@ -369,7 +377,7 @@ export function BrandLockup({
   }
 
   return (
-    <span data-logo-colorway={resolvedColorway} className={`inline-flex items-center gap-2 sm:gap-2.5 min-w-0 ${className}`}>
+    <span data-logo-colorway={resolvedColorway} data-script-mode={scriptMode} className={`inline-flex items-center gap-2 sm:gap-2.5 min-w-0 ${className}`}>
       <BrandEmblem
         size={emblemSize}
         variant={variant}
@@ -387,21 +395,25 @@ export function BrandLockup({
           >
             GENSHU
           </span>
-          <span
-            className={
-              isCeladonGround
-                ? "w-px h-4 shrink-0 bg-[#d8c29d]/65"
-                : isWhiteGround
-                ? "w-px h-4 shrink-0 bg-[#3c6e67]/55"
-                : "cis-divider-adaptive"
-            }
-            aria-hidden="true"
-          />
-          <span
-            className={`font-serif-editorial font-semibold leading-none truncate ${zhColorClass} ${zhClass}`}
-          >
-            玄樞
-          </span>
+          {!isLatinOnly && (
+            <>
+              <span
+                className={
+                  isCeladonGround
+                    ? "w-px h-4 shrink-0 bg-[#d8c29d]/65"
+                    : isWhiteGround
+                    ? "w-px h-4 shrink-0 bg-[#3c6e67]/55"
+                    : "cis-divider-adaptive"
+                }
+                aria-hidden="true"
+              />
+              <span
+                className={`font-serif-editorial font-semibold leading-none truncate ${zhColorClass} ${zhClass}`}
+              >
+                玄樞
+              </span>
+            </>
+          )}
           {badge && (
             <span className="hidden xl:inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-serif-editorial tracking-[0.12em] bg-[var(--accent-brand-bg)] tone-brand border border-[var(--accent-brand)]/25 leading-none self-center shrink-0">
               {badge}

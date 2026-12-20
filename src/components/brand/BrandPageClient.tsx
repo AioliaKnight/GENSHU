@@ -17,7 +17,7 @@ import {
   SiteMasthead,
 } from "@/components/layout/SiteMasthead";
 import { BRAND_IDENTITY } from "@/lib/brand";
-import { TRI_GROUND_ORDER, TRI_GROUND_VI_SPECS } from "@/lib/palette";
+import { BRAND_SCRIPT_HIERARCHY_SPECS, TRI_GROUND_ORDER, TRI_GROUND_VI_SPECS } from "@/lib/palette";
 import { GENSHU_MASCOT_TRIO, type MascotId } from "@/lib/mascot/genshuTrioProfile";
 import { STORAGE_KEYS } from "@/lib/storage";
 import {
@@ -629,10 +629,10 @@ export function BrandPageClient() {
             <div id="cis" className="scroll-mt-24 space-y-6">
               <div className="space-y-1.5">
                 <div className="text-[11px] font-mono uppercase tracking-[0.2em] tone-brand font-bold">
-                  CIS v7.2 · TRI-GROUND VISUAL IDENTITY SYSTEM
+                  CIS v7.3 · TRI-GROUND & SCRIPT HIERARCHY SYSTEM
                 </div>
                 <h2 className="font-serif-editorial text-xl sm:text-2xl font-bold text-[var(--text-main)]">
-                  三大基底官方 LOGO 與 VI 視覺規範（青瓷底 × 白底 × 黑底）
+                  三大基底官方 LOGO 與語系視覺規範（青瓷底 × 白底 × 黑底）
                 </h2>
                 <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-[1.85] max-w-3xl">
                   三套官方基底共用同一組原創圓相太極幾何、唯一硃砂印眼（<span className="font-mono">#DC6046</span>）與 <span className="font-display-latin font-semibold">Cinzel</span> × <span className="font-serif-editorial font-semibold">Noto Serif TC</span> 字韻，嚴格依載體底色與場合層級分工：青瓷底擔綱品牌主視覺、白底承載日常文書與印刷、黑底專責典藏與 VIP 儀式。
@@ -789,6 +789,83 @@ export function BrandPageClient() {
                 })}
               </div>
 
+
+              {/* CIS v7.3 Language Hierarchy & Cultural-Domain Wordmark Purity */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {(["bilingual", "latin-only"] as const).map((mode) => {
+                  const spec = BRAND_SCRIPT_HIERARCHY_SPECS[mode];
+                  const isWestern = mode === "latin-only";
+                  return (
+                    <div
+                      key={mode}
+                      className={`rounded-2xl p-5 border flex flex-col justify-between gap-4 ${
+                        isWestern
+                          ? "surface-obsidian-gold border-[#c8b08a]/30"
+                          : "bg-[var(--bg-card)] border-[var(--border-subtle)]"
+                      }`}
+                    >
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between gap-2">
+                          <span
+                            className={`text-[10.5px] font-mono uppercase tracking-[0.14em] font-bold ${
+                              isWestern ? "text-[#c8b08a]" : "tone-brand"
+                            }`}
+                          >
+                            {spec.code}
+                          </span>
+                          <span
+                            className={`text-[10.5px] font-mono px-2 py-0.5 rounded border ${
+                              isWestern
+                                ? "border-[#c8b08a]/35 text-[#f0ebe2] bg-[#c8b08a]/10"
+                                : "border-[var(--accent-brand)]/25 text-[var(--text-main)] bg-[var(--accent-brand-bg)]"
+                            }`}
+                          >
+                            {spec.wordmarkDisplay}
+                          </span>
+                        </div>
+                        <h3
+                          className={`font-serif-editorial text-base font-bold ${
+                            isWestern ? "text-[#f0ebe2]" : "text-[var(--text-main)]"
+                          }`}
+                        >
+                          {spec.zhTitle}
+                        </h3>
+                        <p
+                          className={`text-[11.5px] leading-relaxed ${
+                            isWestern ? "text-[#d6cfc3]" : "text-[var(--text-secondary)]"
+                          }`}
+                        >
+                          {spec.rule}
+                        </p>
+                      </div>
+
+                      <div
+                        className={`py-4 px-3 rounded-xl flex items-center justify-center border ${
+                          isWestern
+                            ? "bg-[#161513] border-[#c8b08a]/25"
+                            : "bg-[#3a6d66] border-[#f8f5ee]/20"
+                        }`}
+                      >
+                        <BrandLockup
+                          size="sm"
+                          variant={isWestern ? "obsidian" : "celadon-ground"}
+                          scriptMode={mode}
+                        />
+                      </div>
+
+                      <div
+                        className={`text-[11px] leading-relaxed ${
+                          isWestern ? "text-[#a8987e]" : "text-[var(--text-muted)]"
+                        }`}
+                      >
+                        <span className="font-semibold">適用領域：</span>
+                        {spec.domains}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
               {/* Core VI Rules Strip: Clearspace, Min Size & Misuse Guardrails */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
                 <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-4 space-y-1.5">
@@ -815,7 +892,7 @@ export function BrandPageClient() {
                   </div>
                   <div className="font-semibold text-[var(--text-main)]">禁拉伸、換紅點、混底色</div>
                   <p className="text-[11.5px] text-[var(--text-secondary)] leading-relaxed">
-                    禁非等比變形、更改硃砂點顏色、白底直上香檳淺金（對比不足）、改用無襯線字體或加霓虹投影。
+                    禁非等比變形、更改硃砂點顏色、白底直上香檳淺金（對比不足）、改用無襯線字體，以及於塔羅等西方命理牌面混入中文「玄樞」。
                   </p>
                 </div>
               </div>

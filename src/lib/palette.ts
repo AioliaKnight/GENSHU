@@ -484,7 +484,7 @@ export interface TriGroundVISpec {
 }
 
 /**
- * CIS v7.2 Tri-Ground Official LOGO & VI System (三大基底標準視覺規範：青瓷底 × 白底 × 黑底)
+ * CIS v7.3 Tri-Ground Official LOGO & VI System (三大基底 × 英主中輔與西方純英文語境規範)
  * Unified original Enso-Taiji vector geometry, Cinzel + Noto Serif TC typography, and single #DC6046 cinnabar pivot.
  */
 export const TRI_GROUND_VI_SPECS: Record<TriGroundId, TriGroundVISpec> = {
@@ -587,3 +587,42 @@ export const TRI_GROUND_VI_SPECS: Record<TriGroundId, TriGroundVISpec> = {
 };
 
 export const TRI_GROUND_ORDER: TriGroundId[] = ["celadon", "white", "obsidian"];
+
+export type BrandWordmarkScriptMode = "bilingual" | "latin-only";
+
+export interface BrandScriptHierarchySpec {
+  mode: BrandWordmarkScriptMode;
+  code: string;
+  zhTitle: string;
+  enTitle: string;
+  wordmarkDisplay: string;
+  rule: string;
+  domains: string;
+}
+
+/**
+ * CIS v7.3 Language Hierarchy & Cultural-Domain Wordmark Purity (英主中輔 × 西方脈絡純英文鎖定)
+ * - English `GENSHU` (Cinzel uppercase) always leads visually; Chinese `玄樞` serves as secondary cultural anchor.
+ * - Pure Western metaphysical artifacts (Tarot decks/backs, Western Astrology, Kabbalah, Human Design, Runes)
+ *   use `latin-only` (`GENSHU` only, omitting Chinese `玄樞` and vertical divider) to preserve aesthetic purity.
+ */
+export const BRAND_SCRIPT_HIERARCHY_SPECS: Record<BrandWordmarkScriptMode, BrandScriptHierarchySpec> = {
+  bilingual: {
+    mode: "bilingual",
+    code: "SCRIPT 01 · ENGLISH PRIMARY",
+    zhTitle: "英主中輔雙語鎖定",
+    enTitle: "English-Primary Bilingual Lockup",
+    wordmarkDisplay: "GENSHU | 玄樞",
+    rule: "以英文全大寫 GENSHU（Cinzel）居視覺主位，中文「玄樞」（Noto Serif TC）降階為文化輔助副標，中以細線分隔。",
+    domains: "旗艦全站頁首、東西十脈合參場域、八字／紫微／易經／奇門／六爻東方五脈與華語品牌專刊",
+  },
+  "latin-only": {
+    mode: "latin-only",
+    code: "SCRIPT 02 · WESTERN LATIN-ONLY",
+    zhTitle: "西方脈絡純英文鎖定",
+    enTitle: "Western-Domain Pure Latin Lockup",
+    wordmarkDisplay: "GENSHU",
+    rule: "移除中文「玄樞」與垂直分隔線，僅保留純英文 GENSHU 碑銘字標（搭配或獨立於圓相太極），維持西方神祕學載體之純粹美感。",
+    domains: "塔羅牌正反牌面與牌盒、西洋占星、卡巴拉、人類圖、北歐盧恩等西方體系專屬視覺與國際語系單品",
+  },
+};
