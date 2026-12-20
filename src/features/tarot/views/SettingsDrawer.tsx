@@ -101,6 +101,7 @@ export function SettingsDrawer({
   const [authBusy, setAuthBusy] = useState(false);
   const [magicEmail, setMagicEmail] = useState("");
   const [magicSent, setMagicSent] = useState(false);
+  const [showEmailForm, setShowEmailForm] = useState(false);
   const [confirmClearData, setConfirmClearData] = useState(false);
   const [clearingData, setClearingData] = useState(false);
 
@@ -274,7 +275,7 @@ export function SettingsDrawer({
             <div className="flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[var(--text-main)]">
                 <Cloud className="w-4 h-4 text-[var(--accent-starlight)]" />
-                Google 帳號與跨裝置同步
+                GENSHU 帳號同步
               </span>
               {authSession.user && (
                 <span className="text-[11.5px] font-medium text-[var(--accent-jade)]">
@@ -328,10 +329,8 @@ export function SettingsDrawer({
               </div>
             ) : (
               <div className="space-y-2.5">
-                <p className="text-[13px] leading-[1.65] text-[var(--text-secondary)]">
-                  {hasParentHost
-                    ? "使用單一 GENSHU 帳號登入，即可跨裝置安全同步塔羅日誌、學習紀錄與命盤檔案。"
-                    : "登入 GENSHU 帳號，即可安全跨裝置同步您的塔羅日誌、收藏牌庫與學習紀錄。"}
+                <p className="text-[12.5px] leading-[1.6] text-[var(--text-secondary)]">
+                  跨裝置同步塔羅日誌、收藏與學習紀錄，或直接免登入使用。
                 </p>
                 <div className="grid grid-cols-1 gap-2">
                   <button
@@ -355,33 +354,45 @@ export function SettingsDrawer({
                   )}
                 </div>
                 {supabaseEnabled && sbProviders.email && (
-                  <form onSubmit={(e) => void handleMagicLinkSubmit(e)} className="pt-1 space-y-2">
-                    <div className="flex gap-1.5">
-                      <input
-                        type="email"
-                        value={magicEmail}
-                        onChange={(e) => {
-                          setMagicEmail(e.target.value);
-                          if (magicSent) setMagicSent(false);
-                        }}
-                        placeholder="或輸入 Email 接收免密碼登入信"
-                        className="flex-1 min-w-0 min-h-[40px] px-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[16px] sm:text-[12.5px] text-[var(--text-main)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent-starlight)]"
-                      />
-                      <button
-                        type="submit"
-                        disabled={authBusy || !magicEmail.trim()}
-                        className="inline-flex items-center justify-center gap-1 px-3 min-h-[40px] rounded-xl bg-[#284664] text-[#f7f2e8] border border-[#c9a66b]/45 text-[12px] font-medium disabled:opacity-45 shrink-0 touch-manipulation"
-                      >
-                        <Mail className="w-3.5 h-3.5" />
-                        寄送
-                      </button>
-                    </div>
-                    {magicSent && (
-                      <p className="text-[11.5px] text-[#3c6e67]">
-                        已寄出免密碼登入連結，請至信箱點擊確認。
-                      </p>
-                    )}
-                  </form>
+                  !showEmailForm ? (
+                    <button
+                      type="button"
+                      onClick={() => setShowEmailForm(true)}
+                      className="w-full min-h-[38px] rounded-xl text-[12.5px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card)] inline-flex items-center justify-center gap-1.5 transition-colors"
+                    >
+                      <Mail className="w-3.5 h-3.5 text-[var(--accent-starlight)]" />
+                      改用 Email 免密碼登入
+                    </button>
+                  ) : (
+                    <form onSubmit={(e) => void handleMagicLinkSubmit(e)} className="pt-1 space-y-2">
+                      <div className="flex gap-1.5">
+                        <input
+                          type="email"
+                          autoFocus
+                          value={magicEmail}
+                          onChange={(e) => {
+                            setMagicEmail(e.target.value);
+                            if (magicSent) setMagicSent(false);
+                          }}
+                          placeholder="輸入 Email 信箱"
+                          className="flex-1 min-w-0 min-h-[40px] px-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[16px] sm:text-[12.5px] text-[var(--text-main)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent-starlight)]"
+                        />
+                        <button
+                          type="submit"
+                          disabled={authBusy || !magicEmail.trim()}
+                          className="inline-flex items-center justify-center gap-1 px-3 min-h-[40px] rounded-xl bg-[#284664] text-[#f7f2e8] border border-[#c9a66b]/45 text-[12px] font-medium disabled:opacity-45 shrink-0 touch-manipulation"
+                        >
+                          <Mail className="w-3.5 h-3.5" />
+                          寄送
+                        </button>
+                      </div>
+                      {magicSent && (
+                        <p className="text-[11.5px] text-[#3c6e67]">
+                          已寄出免密碼登入連結，請至信箱點擊確認。
+                        </p>
+                      )}
+                    </form>
+                  )
                 )}
               </div>
             )}

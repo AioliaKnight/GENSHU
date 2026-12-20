@@ -1,5 +1,11 @@
 # Changelog
 
+## [v12.224] - 2026-12-21
+### Improved
+- **極簡化全站登入與雲端備份 UI/UX（`LoginScreenClient.tsx`、`AccountCloudDialog.tsx`、`SettingsDrawer.tsx`）**：
+  - **`/login` 簡化為單一居中卡片（`max-w-[400px]`）**：移除過重的雙欄介紹區塊、多餘眉標、技術術語與未登入狀態下的本機檔案摺疊列；未登入畫面聚焦為「Google 主按鈕 → 按需展開 Email 免密碼輸入 → 先不登入直接進入」三段極簡節奏；登入後精簡為「身分列＋進入書房＋備份／還原雙鍵」，將本機備份與永久刪除帳號收進底部「更多資料與帳號選項」。
+  - **`AccountCloudDialog` 與塔羅設定抽屜同步減噪**：移除重複統計格與冗長說明文案，收斂為清晰的「雲端同步」與「本機離線備份」兩區，並將 Email 登入與進階管理（覆蓋還原／刪除帳號）改為按需展開（`SW v60`）。
+
 ## [v12.223] - 2026-12-21
 ### Fixed & Improved
 - **自動偵測 Supabase 已啟用登入方式並消除 `400 Unsupported provider` 錯誤（`authActions.ts`、`LoginScreenClient.tsx`、`AccountCloudDialog.tsx`、`SettingsDrawer.tsx`）**：
