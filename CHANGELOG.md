@@ -1,5 +1,10 @@
 # Changelog
 
+## [v12.190] - 2026-12-20
+- **GENSHU | TAROT 品牌 LOGO、App Icon 套組與啟動動畫全面回歸原始 CIS v7.5 規範**：
+  - 嚴格採用 `src/lib/palette.ts` 官方純平面書法刀筆「圓相太極（`GENSHU_ENSO_PATH` ＋ `GENSHU_TAIJI_PATH`）」幾何路徑，零立體倒角、零漸層、零反光。
+  - 主色採用官方塔羅副品牌窯色 **官窯深花青靛（`SUB_BRAND_KILN_PALETTE.tarot`：`#284664` 瓷底 × `#f7f3eb` 素宣圓相太極 × `#c9a66b` 茶金樞點）**，並同步提供 **松煙黑金（`#141311` × `#c8b08a` × `#dc6046`）** 典藏備選色；重產 512/192/180 PNG 與 2 KB 純向量 SVG（`public/tarot/brand/`），同步更新 `TarotLogo.tsx`、`TarotSplashLoader.tsx`、`standaloneConfig.ts`、`docs/TAROT_APP_ARCHITECTURE.md` 與 `SW v25`。
+
 ## [v12.189] - 2026-12-20
 - **GENSHU | TAROT 獨立塔羅 APP 架構 Phase 1 上線（Capacitor 原生相容）**：
   - **內部架構文件同步**：新增 `docs/TAROT_APP_ARCHITECTURE.md`，並同步更新 `docs/README.md` 與 `ARCHITECTURE.md`，定錨五層模組邊界與 6 項 Capacitor 原生相容工程不變量。

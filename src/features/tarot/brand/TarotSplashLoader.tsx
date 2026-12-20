@@ -1,6 +1,11 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import {
+  GENSHU_ENSO_PATH,
+  GENSHU_TAIJI_PATH,
+  SUB_BRAND_KILN_PALETTE,
+} from "@/lib/palette";
 import { TAROT_APP_CONFIG } from "../app/standaloneConfig";
 
 interface TarotSplashLoaderProps {
@@ -10,10 +15,10 @@ interface TarotSplashLoaderProps {
 }
 
 /**
- * GENSHU | TAROT Launch Animation
- * Deep obsidian curtain -> rotating champagne-gold armillary rings -> crimson ruby ignition ->
- * Cinzel wordmark fade-in (~1.15s total). Respects prefers-reduced-motion, tap-to-skip,
- * and plays at most once per browser session unless forceShow is true.
+ * GENSHU | TAROT — Official CIS v7.5 Pure-Flat Launch Animation
+ * Calm Guan-Kiln Deep Indigo (#162536 / #284664) ground, crisp hairline rotating ring,
+ * pure-flat sculptural Enso-Taiji reveal with antique tea-gold pivot dot (#c9a66b),
+ * and Cinzel GENSHU | TAROT lockup (~1.15s total, tap-to-skip, reduced-motion safe).
  */
 export function TarotSplashLoader({
   enabled,
@@ -56,7 +61,7 @@ export function TarotSplashLoader({
     const doneTimer = window.setTimeout(() => {
       setVisible(false);
       onComplete?.();
-    }, 1260);
+    }, 1240);
 
     return () => {
       window.clearTimeout(fadeTimer);
@@ -74,6 +79,8 @@ export function TarotSplashLoader({
     }, 160);
   };
 
+  const tarotKiln = SUB_BRAND_KILN_PALETTE.tarot;
+
   return (
     <div
       role="status"
@@ -82,99 +89,105 @@ export function TarotSplashLoader({
       className={`fixed inset-0 z-[90] flex flex-col items-center justify-center cursor-pointer select-none transition-opacity duration-300 ${
         fading ? "opacity-0 pointer-events-none" : "opacity-100"
       }`}
-      style={{
-        background:
-          "radial-gradient(circle at 50% 44%, #1B1813 0%, #0E0D0B 56%, #080706 100%)",
-      }}
+      style={{ backgroundColor: "#141D29" }}
     >
       <style>{`
-        @keyframes gtSpinSlow {
+        @keyframes gtCisRingRotate {
           from { transform: rotate(0deg); }
           to { transform: rotate(360deg); }
         }
-        @keyframes gtSpinReverse {
-          from { transform: rotate(360deg); }
-          to { transform: rotate(0deg); }
+        @keyframes gtCisEmblemIn {
+          0% { opacity: 0; transform: scale(0.92); }
+          100% { opacity: 1; transform: scale(1); }
         }
-        @keyframes gtRubyPulse {
-          0% { transform: scale(0.75); opacity: 0.35; }
-          60% { transform: scale(1.06); opacity: 1; }
-          100% { transform: scale(1); opacity: 0.96; }
+        @keyframes gtCisPivotPop {
+          0% { opacity: 0; transform: scale(0.4); }
+          100% { opacity: 1; transform: scale(1); }
         }
-        @keyframes gtFadeRise {
-          0% { opacity: 0; transform: translateY(8px); }
+        @keyframes gtCisWordRise {
+          0% { opacity: 0; transform: translateY(7px); }
           100% { opacity: 1; transform: translateY(0); }
         }
       `}</style>
 
-      {/* Animated Armillary Medallion */}
+      {/* Pure-Flat CIS Enso-Taiji Medallion */}
       <div className="relative w-32 h-32 flex items-center justify-center">
-        {/* Outer rotating gold ring */}
+        {/* Subtle rotating hairline compass track */}
         <svg
           viewBox="0 0 128 128"
           className="absolute inset-0 w-full h-full"
-          style={{ animation: "gtSpinSlow 14s linear infinite" }}
+          style={{ animation: "gtCisRingRotate 18s linear infinite" }}
         >
-          <defs>
-            <linearGradient id="gt-splash-gold" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#F1DEB4" />
-              <stop offset="50%" stopColor="#C7A66B" />
-              <stop offset="100%" stopColor="#8A6E40" />
-            </linearGradient>
-          </defs>
-          <circle cx="64" cy="64" r="56" fill="none" stroke="url(#gt-splash-gold)" strokeWidth="1.6" opacity="0.92" />
-          <circle cx="64" cy="64" r="47" fill="none" stroke="url(#gt-splash-gold)" strokeWidth="1.1" strokeDasharray="2.5 4.2" opacity="0.82" />
-          <path d="M64 3L67.5 16L64 12.5L60.5 16L64 3Z" fill="url(#gt-splash-gold)" />
-          <path d="M64 125L67.5 112L64 115.5L60.5 112L64 125Z" fill="url(#gt-splash-gold)" />
-          <path d="M3 64L16 60.5L12.5 64L16 67.5L3 64Z" fill="url(#gt-splash-gold)" />
-          <path d="M125 64L112 60.5L115.5 64L112 67.5L125 64Z" fill="url(#gt-splash-gold)" />
+          <circle
+            cx="64"
+            cy="64"
+            r="60"
+            fill="none"
+            stroke={tarotKiln.pivotHex}
+            strokeWidth="1"
+            strokeDasharray="2 5"
+            opacity="0.55"
+          />
         </svg>
 
-        {/* Inner counter-rotating elliptical orbits */}
-        <svg
-          viewBox="0 0 128 128"
-          className="absolute inset-0 w-full h-full"
-          style={{ animation: "gtSpinReverse 10s linear infinite" }}
-        >
-          <ellipse cx="64" cy="64" rx="38" ry="17" transform="rotate(-32 64 64)" fill="none" stroke="#D2B47C" strokeWidth="1.3" opacity="0.85" />
-          <ellipse cx="64" cy="64" rx="38" ry="17" transform="rotate(32 64 64)" fill="none" stroke="#B69358" strokeWidth="1.1" opacity="0.65" />
-        </svg>
-
-        {/* Crimson ruby cabochon ignition core */}
+        {/* Official Guan-Kiln Deep Indigo Tile + Sculptural Enso-Taiji */}
         <div
-          className="relative w-10 h-10 rounded-full flex items-center justify-center border border-[#D8BC88]/80"
+          className="w-24 h-24 rounded-2xl flex items-center justify-center border"
           style={{
-            background: "radial-gradient(circle at 38% 34%, #EE424E 0%, #9E1B24 55%, #43060B 100%)",
-            boxShadow: "0 0 28px rgba(178, 30, 42, 0.55), inset 0 1px 4px rgba(255, 224, 226, 0.55)",
-            animation: "gtRubyPulse 0.85s ease-out forwards",
+            backgroundColor: tarotKiln.tileHex,
+            borderColor: "rgba(201, 166, 107, 0.45)",
+            animation: "gtCisEmblemIn 0.55s ease-out forwards",
           }}
         >
-          <span className="w-2.5 h-1.5 rounded-full bg-rose-100/70 -translate-x-1 -translate-y-1 -rotate-25" />
+          <svg
+            viewBox="0 0 40 40"
+            width={72}
+            height={72}
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path d={GENSHU_ENSO_PATH} fill={tarotKiln.lineHex} />
+            <path d={GENSHU_TAIJI_PATH} fill={tarotKiln.lineHex} />
+            <circle
+              cx="21.55"
+              cy="15.24"
+              r="2.22"
+              fill={tarotKiln.pivotHex}
+              style={{
+                transformOrigin: "21.55px 15.24px",
+                animation: "gtCisPivotPop 0.5s ease-out 0.2s both",
+              }}
+            />
+            <circle cx="18.45" cy="24.76" r="1.70" fill={tarotKiln.tileHex} />
+          </svg>
         </div>
       </div>
 
-      {/* Wordmark Reveal */}
+      {/* CIS Cinzel Lockup */}
       <div
         className="mt-7 text-center"
-        style={{ animation: "gtFadeRise 0.55s ease-out 0.12s both" }}
+        style={{ animation: "gtCisWordRise 0.5s ease-out 0.14s both" }}
       >
         <div
-          className="text-[22px] sm:text-[26px] font-semibold tracking-[0.28em]"
+          className="inline-flex items-center text-[22px] sm:text-[25px] font-semibold tracking-[0.26em]"
           style={{
             fontFamily: "var(--font-latin-display, 'Cinzel', Georgia, serif)",
-            color: "#DFC48E",
+            color: "#DFC79A",
           }}
         >
           GENSHU
-          <span className="mx-2.5 opacity-45 font-light">|</span>
-          <span style={{ color: "#F6EBD2" }}>TAROT</span>
+          <span
+            className="mx-3 inline-block w-px h-5 bg-[#c9a66b]/55"
+            aria-hidden="true"
+          />
+          <span style={{ color: "#F7F3EB" }}>TAROT</span>
         </div>
-        <p className="mt-2.5 text-[11.5px] tracking-[0.28em] text-stone-400">
-          玄樞塔羅 · 1909 偉特典藏
+        <p className="mt-2.5 text-[11.5px] tracking-[0.24em] text-stone-300/80">
+          玄樞塔羅 · 官窯深靛典藏
         </p>
       </div>
 
-      <span className="mt-10 text-[11px] tracking-[0.18em] text-stone-500">
+      <span className="mt-10 text-[11px] tracking-[0.18em] text-stone-400/70">
         輕觸畫面立即進入
       </span>
     </div>

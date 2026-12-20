@@ -1,5 +1,6 @@
 /**
- * GENSHU | TAROT — Sub-brand & Standalone Packaging Configuration
+ * GENSHU | TAROT — Sub-brand & Standalone Packaging Configuration (CIS v7.5)
+ * Official Tarot Kiln Glaze: Guan-Kiln Deep Indigo (#284664) × Xuan Ivory (#f7f3eb) × Antique Tea-Gold (#c9a66b)
  */
 
 export const TAROT_APP_CONFIG = {
@@ -9,13 +10,16 @@ export const TAROT_APP_CONFIG = {
   appId: "app.genshu.tarot",
   standalonePath: "/tarot-app",
   manifestPath: "/tarot-app/manifest.webmanifest",
-  themeColor: "#0C0B0A",
-  accentGold: "#C9A86A",
-  accentRuby: "#9E1B24",
+  themeColor: "#284664",
+  surfaceDark: "#141D29",
+  accentGold: "#C9A66B",
+  accentIvory: "#F7F3EB",
   icons: {
     icon512: "/tarot/brand/app-icon-512.png",
     icon192: "/tarot/brand/app-icon-192.png",
     appleTouch: "/tarot/brand/apple-touch-icon.png",
+    svgIndigo: "/tarot/brand/logo-tarot-indigo.svg",
+    svgObsidian: "/tarot/brand/logo-tarot-obsidian.svg",
   },
   storageKeys: {
     settings: "genshu_tarot_app_settings_v1",

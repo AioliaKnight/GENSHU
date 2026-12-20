@@ -20,7 +20,7 @@ src/features/tarot/
 │   └── webAdapter.ts          # 瀏覽器與 PWA 實作（localStorage、Web Audio 儀式音效、PNG 匯出）
 ├── brand/                     # GENSHU | TAROT 專屬品牌資產元件
 │   ├── TarotLogo.tsx          # 向量品牌字標（徽章版／橫式 GENSHU | TAROT／浮水印版）
-│   └── TarotSplashLoader.tsx  # 1.1s 渾天儀星環旋轉＋紅寶石點亮啟動動畫（支援略過與減動效）
+│   └── TarotSplashLoader.tsx  # 1.15s 純平面官窯深花青靛（#284664）× 圓相太極（GENSHU_ENSO_PATH / GENSHU_TAIJI_PATH）× 茶金樞點（#c9a66b）啟動動畫（嚴格遵循 CIS v7.5 零立體／零漸層規範）
 ├── views/                     # 五大 App 主頁面與設定抽屜
 │   ├── TodayView.tsx          # 今日：每日一牌抽牌儀式、快速情境入口、連續抽牌與最近紀錄
 │   ├── AtlasView.tsx          # 牌典：全頁式 78 張典藏牌檢索、正逆位翻面與原典象徵解析
