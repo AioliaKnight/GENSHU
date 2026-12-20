@@ -1686,7 +1686,7 @@ export function MasterOverviewPanel({
                   <div>
                     <h3 className="font-serif-editorial text-lg font-bold flex items-center gap-2">
                       <Crown className="w-4 h-4 tone-gold" />
-                      尊榮全卷・未來三年戰略藍圖 × 四季攻守曆 × 財官矩陣
+                      完整報告・未來三年戰略藍圖 × 四季攻守曆 × 財官矩陣
                     </h3>
                     <p className="text-xs text-[var(--text-muted)]">
                       每一年度均依專屬干支十神、原局沖合、靈數、希臘歲運與九宮飛星獨立推演。

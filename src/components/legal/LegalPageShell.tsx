@@ -162,7 +162,7 @@ export function LegalPageShell({
               <span className="w-1 h-1 rotate-45 bg-[var(--accent-gold)]/85 shrink-0" aria-hidden="true" />
               <span>{eyebrow}</span>
             </div>
-            <SongHankoStamp label="典藏規章" tone="celadon" />
+            <SongHankoStamp label="服務規章" tone="celadon" />
           </div>
           <h1 className="font-serif-editorial text-2xl sm:text-[34px] font-bold tracking-[0.03em] leading-[1.28] text-[var(--text-main)]">
             {title}

@@ -70,7 +70,7 @@ export function SettingsDrawer() {
             />
             <ToggleRow
               label="顯示 App 啟動動畫"
-              desc="首次進入時播放官窯深靛與紅寶石樞眼啟動儀式"
+              desc="首次進入時播放品牌啟動動畫"
               checked={settings.enableSplash}
               onChange={(v) => updateSettings({ enableSplash: v })}
             />
@@ -111,7 +111,7 @@ export function SettingsDrawer() {
               : "Web / PWA（100% 離線引擎就緒）"}
           </div>
           <p className="text-[11px] text-[var(--text-muted)]">
-            App ID：{TAROT_APP_CONFIG.appId} · 78 張 1909 偉特典藏牌面
+            App ID：{TAROT_APP_CONFIG.appId} · 78 張 1909 偉特原典牌面
           </p>
         </div>
       </div>

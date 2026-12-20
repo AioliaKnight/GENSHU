@@ -1143,7 +1143,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                   </button>
                 ) : (
                   <div className="text-xs text-center py-1 rounded-lg pill-jade font-bold">
-                    ✦ {tierLabel} 尊榮權限啟用中
+                    ✦ {tierLabel} 權限啟用中
                   </div>
                 )}
 

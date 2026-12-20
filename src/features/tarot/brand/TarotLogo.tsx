@@ -163,7 +163,7 @@ export function TarotLogo({
               color: onDark ? "rgba(247,243,235,0.72)" : "var(--text-muted)",
             }}
           >
-            玄樞塔羅 · 官窯深靛典藏
+            玄樞塔羅
           </span>
         )}
       </span>

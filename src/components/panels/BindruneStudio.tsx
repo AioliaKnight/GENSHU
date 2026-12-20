@@ -1035,7 +1035,7 @@ export function BindruneStudio({
                 className="col-span-2 px-2.5 py-1.5 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-[11.5px] font-bold cursor-pointer inline-flex items-center justify-center gap-1.5"
               >
                 <Download className="w-3.5 h-3.5" />
-                匯出 1200×1200 典藏方形護符 PNG（含材質背景）
+                匯出 1200×1200 方形護符 PNG（含材質背景）
               </button>
             </div>
 
@@ -1398,7 +1398,7 @@ export function BindruneStudio({
                     {(
                       [
                         ["single_line", "極簡單行"],
-                        ["editorial_two_line", "典藏雙行"],
+                        ["editorial_two_line", "雙行題字"],
                         ["vertical_seal", "宋版直排"],
                       ] as const
                     ).map(([tl, lbl]) => (

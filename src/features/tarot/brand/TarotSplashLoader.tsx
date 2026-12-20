@@ -199,7 +199,7 @@ export function TarotSplashLoader({
           <span className="text-[var(--accent-starlight)]">TAROT</span>
         </div>
         <p className="mt-2.5 text-[11.5px] tracking-[0.24em] text-[var(--text-muted)]">
-          玄樞塔羅 · 官窯深靛典藏
+          玄樞塔羅
         </p>
       </div>
 

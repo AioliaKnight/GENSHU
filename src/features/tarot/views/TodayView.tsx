@@ -141,7 +141,7 @@ export function TodayView() {
               塔羅學院：從 1909 偉特象徵到提問心法
             </h3>
             <p className="mt-1.5 text-[12.5px] leading-relaxed text-[var(--text-secondary)]">
-              完整收錄大阿爾克那「愚人之旅」、四元素與宮廷牌架構、正逆位解讀原則，以及 78 張典藏牌面互動認牌練習。
+              完整收錄大阿爾克那「愚人之旅」、四元素與宮廷牌架構、正逆位解讀原則，以及 78 張牌面互動認牌練習。
             </p>
           </div>
           <div className="flex flex-wrap gap-2">

@@ -6,7 +6,7 @@
 export const TAROT_APP_CONFIG = {
   brandName: "GENSHU | TAROT",
   brandNameZh: "玄樞塔羅",
-  tagline: "1909 偉特原典 × 典藏零遮擋牌面 × 自我覺察塔羅誌",
+  tagline: "1909 偉特原典 × 78 張完整牌面 × 自我覺察塔羅誌",
   appId: "app.genshu.tarot",
   standalonePath: "/tarot-app",
   manifestPath: "/tarot-app/manifest.webmanifest",

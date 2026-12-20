@@ -275,7 +275,7 @@ export function PwaInstallBanner() {
               </div>
               <div className="hidden sm:block text-[11px] text-[var(--text-muted)] leading-snug truncate">
                 {isDesktop
-                  ? "支援離線查盤、全螢幕極致閱讀與捷徑直達 APP 首頁／八字／紫微"
+                  ? "支援離線查盤、全螢幕流暢閱讀與捷徑直達 APP 首頁／八字／紫微"
                   : "離線查盤・全螢幕閱讀・捷徑直達命盤"}
               </div>
             </div>

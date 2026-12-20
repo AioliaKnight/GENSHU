@@ -197,7 +197,7 @@ function generateAntiqueShareCardPng(
 
   ctx.fillStyle = palette.bodyInk;
   ctx.font = "600 34px 'Noto Serif TC', Georgia, serif";
-  ctx.fillText(isObsidian ? "玄樞 · 典藏黑金卷" : "玄樞 · 命格印卡", 512, 135);
+  ctx.fillText(isObsidian ? "玄樞 · 黑金印卡" : "玄樞 · 命格印卡", 512, 135);
 
   ctx.fillStyle = palette.mutedInk;
   ctx.font = "500 22px 'Noto Sans TC', sans-serif";

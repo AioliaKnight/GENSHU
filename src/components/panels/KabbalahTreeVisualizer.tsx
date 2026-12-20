@@ -452,7 +452,7 @@ export function KabbalahTreeVisualizer({ cards }: KabbalahTreeVisualizerProps) {
               panelName="卡巴拉 3D 生命之樹"
               resetKey={`${renderMode}:${qliphothMode}:${colorScale}`}
               onFallbackAction={() => setRenderMode("2d")}
-              fallbackActionLabel="切換至 2D 典藏星圖"
+              fallbackActionLabel="切換至 2D 星圖"
             >
               <KabbalahTree3DCanvas
                 report={report}

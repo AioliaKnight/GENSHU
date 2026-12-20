@@ -488,7 +488,7 @@ export function BirthProfileForm({
               {isUnlimitedProfiles ? (
                 <span className="tag-slip pill-jade text-xs">
                   <Crown className="w-3 h-3" />
-                  尊榮無限收藏（{savedProfiles.length} 組）
+                  無限收藏（{savedProfiles.length} 組）
                 </span>
               ) : (
                 <span className="tag-slip pill-gold text-xs">

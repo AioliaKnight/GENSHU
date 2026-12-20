@@ -125,12 +125,12 @@ export function TarotLineageDialog({ open, onOpenChange }: TarotLineageDialogPro
             </ul>
           </div>
           <div className="surface-card rounded-xl p-3 border border-[var(--border-subtle)] space-y-1">
-            <div className="font-bold text-[var(--text-main)]">✦ 古典書目與原型典藏考證</div>
+            <div className="font-bold text-[var(--text-main)]">✦ 古典書目與原型考證</div>
             <ul className="space-y-1 text-[var(--text-muted)] list-disc pl-4">
               <li>A.E. Waite《The Pictorial Key to the Tarot (1910)》</li>
               <li>Hermetic Order of the Golden Dawn《Book T》&amp;《Liber 777》</li>
               <li>Rachel Pollack《78 Degrees of Wisdom》・Benebell Wen《Holistic Tarot》</li>
-              <li>原型與對應典藏：《Pictorial Key to the Tarot》（1910）・《Liber 777》・榮格分析心理學原型體系</li>
+              <li>原型與對應文獻：《Pictorial Key to the Tarot》（1910）・《Liber 777》・榮格分析心理學原型體系</li>
             </ul>
           </div>
         </div>
