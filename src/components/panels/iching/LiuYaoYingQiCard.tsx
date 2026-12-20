@@ -100,7 +100,7 @@ export function LiuYaoYingQiCard({ result }: { result: LiuYaoResult }) {
         <div className="surface-elevated rounded-xl p-3 space-y-1">
           <div className="flex items-center justify-between gap-2 flex-wrap">
             <span className="font-serif-editorial font-bold text-[var(--text-main)]">{yilinImage.title}</span>
-            <span className="text-[11px] font-mono pill-indigo px-2 py-0.5 rounded-full font-bold">{yilinImage.ruleId}</span>
+            <span className="text-[11px] pill-indigo px-2 py-0.5 rounded-full font-bold">焦氏易林象意</span>
           </div>
           <div className="tone-gold font-medium">「{yilinImage.yilinVerse}」</div>
           <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
@@ -120,7 +120,6 @@ export function LiuYaoYingQiCard({ result }: { result: LiuYaoResult }) {
                     <span className="font-serif-editorial font-bold text-[var(--text-main)]">
                       {mh.sourceBook}・{mh.title}
                     </span>
-                    <span className="text-[11px] font-mono pill-gold px-2 py-0.5 rounded-full font-bold">{mh.ruleId}</span>
                   </div>
                   <div className="text-[11.5px] tone-indigo italic">「{mh.classicalVerse}」</div>
                   <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">

@@ -1258,7 +1258,7 @@ export function calculateBazi(input: BirthInput): BaziResult {
               timeGanZhi: `${altTimeGan}${altTimeZhi}`,
               dayMasterGan: altDayGan,
               dayMasterElement: GAN_ELEMENT[altDayGan],
-              note: `本盤依 BaziQA v2.3.0 與紫微斗數標準採「23:00 子初換日（日柱 ${dayGan}${dayZhi}）」；若採傳統夜子不換日派（day_kept_at_23h），日柱為「${altDayGan}${altDayZhi}（${altDayGan}${GAN_ELEMENT[altDayGan]}日主）」、時柱為「${altTimeGan}${altTimeZhi}」，建議搭配過往流年事件交互校驗。`,
+              note: `本盤依紫微斗數與現代子平標準採「23:00 子初換日（日柱 ${dayGan}${dayZhi}）」；若採傳統夜子不換日派，日柱為「${altDayGan}${altDayZhi}（${altDayGan}${GAN_ELEMENT[altDayGan]}日主）」、時柱為「${altTimeGan}${altTimeZhi}」，建議搭配過往流年事件交互校驗。`,
             };
           })()
         : undefined,

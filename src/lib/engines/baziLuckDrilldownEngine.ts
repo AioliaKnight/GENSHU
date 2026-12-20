@@ -452,7 +452,7 @@ export function buildDaYunDrilldown(
         level: "高壓警訊",
         label: `一字雙沖（流年${zhi}同時沖${clashTargets.join("與")}）`,
         scope: "一字雙沖",
-        detail: `流年地支「${zhi}」一次連動原局多柱（${clashTargets.join("、")}），在 BaziQA 真題實證中屬高顯著度的年度變動樞紐，容易牽動多線節奏同步調整。`,
+        detail: `流年地支「${zhi}」一次連動原局多柱（${clashTargets.join("、")}），屬高顯著度的年度變動樞紐，容易牽動多線節奏同步調整。`,
         advice: "當年切忌同時開啟過多高風險戰線，優先穩住核心現金流、健康作息與關鍵關係。",
       });
     }
@@ -528,7 +528,7 @@ export function buildDaYunDrilldown(
             level: "高壓警訊",
             label: `三層交會・${sx.label}`,
             scope: "三層交會引動",
-            detail: `原局、大運（${dyZhi}）與流年（${zhi}）三層湊齊「${sx.label}」，在 BaziQA 時間組合實證中屬最高權重年度覆寫訊號，壓力與變動易集中爆發。`,
+            detail: `原局、大運（${dyZhi}）與流年（${zhi}）三層湊齊「${sx.label}」，屬最高權重的年度關鍵轉折訊號，壓力與變動易集中爆發。`,
             advice: "該年務必優先執行減法防禦：簽約合規留痕、避開高槓桿與情緒衝突，並將健康與現金流列為第一紅線。",
           });
         }
@@ -816,14 +816,14 @@ export function buildBaziAiMarkdownExport(
   // BaziQA v2.3.0 Thin-Chart Export (純四柱、藏干、十神、大運流年，去除神煞與過度衍生標籤以減少模型雜訊)
   if (mode === "thin") {
     const thinLines: string[] = [
-      "【GENSHU 玄樞確定性精簡薄盤（BaziQA v2.3.0 Thin Chart）｜嚴禁重新推算干支】",
+      "【GENSHU 玄樞確定性精簡純盤｜嚴禁重新推算干支】",
       "",
       "## 一、基礎時間與時區校驗",
       `- 公曆：${bazi.solarText} ｜ 農曆：${bazi.lunarText}（${bazi.zodiac}）`,
       `- 節氣：${bazi.jieQiContext}`,
       `- 真太陽時：${trueSolar.trueSolarTime}（偏移 ${trueSolar.totalOffsetMin >= 0 ? "+" : ""}${trueSolar.totalOffsetMin}m）`,
       bazi.lateZiAlternative
-        ? `- 晚子時對照（day_kept_at_23h）：主盤日柱 ${bazi.pillars[2]?.ganZhi}（子初換日）；夜子不換日對照為日柱 ${bazi.lateZiAlternative.dayGanZhi}、時柱 ${bazi.lateZiAlternative.timeGanZhi}。`
+        ? `- 晚子時雙口徑對照：主盤日柱 ${bazi.pillars[2]?.ganZhi}（子初換日）；夜子不換日對照為日柱 ${bazi.lateZiAlternative.dayGanZhi}、時柱 ${bazi.lateZiAlternative.timeGanZhi}。`
         : "",
       bazi.adjacentHourAudit?.isBoundarySensitive
         ? `- 時辰邊界提示：${bazi.adjacentHourAudit.boundaryNote}（早一時辰 ${bazi.adjacentHourAudit.prev.hourGanZhi} / 晚一時辰 ${bazi.adjacentHourAudit.next.hourGanZhi}）`
@@ -865,7 +865,7 @@ export function buildBaziAiMarkdownExport(
     `- 真太陽時校正：${trueSolar.trueSolarTime}（總偏差 ${trueSolar.totalOffsetMin >= 0 ? "+" : ""}${trueSolar.totalOffsetMin} 分鐘，經度差 ${trueSolar.longitudeOffsetMin} 分，均時差 ${trueSolar.equationOfTimeMin} 分）`,
     bazi.hourPillarExcluded ? "- 時柱說明：出生時辰未確定，時柱已標記降級排除。" : "- 時柱說明：四柱完整確定。",
     ...(bazi.lateZiAlternative
-      ? [`- 晚子時雙派對照（BaziQA day_kept_at_23h）：主盤採子初換日（日柱 ${bazi.pillars[2]?.ganZhi}）；傳統夜子不換日為日柱 ${bazi.lateZiAlternative.dayGanZhi}、時柱 ${bazi.lateZiAlternative.timeGanZhi}。`]
+      ? [`- 晚子時雙派對照（子初換日 vs 夜子不換日）：主盤採子初換日（日柱 ${bazi.pillars[2]?.ganZhi}）；傳統夜子不換日為日柱 ${bazi.lateZiAlternative.dayGanZhi}、時柱 ${bazi.lateZiAlternative.timeGanZhi}。`]
       : []),
     ...(bazi.adjacentHourAudit?.isBoundarySensitive
       ? [`- 時辰邊界校驗：${bazi.adjacentHourAudit.boundaryNote}（早一時辰 ${bazi.adjacentHourAudit.prev.hourGanZhi}｜晚一時辰 ${bazi.adjacentHourAudit.next.hourGanZhi}）`]

@@ -392,23 +392,37 @@ export function computeBaziFiveSchoolReasoning(
   // 6. Static vs. Temporal 6 Real-Life Dimensions (BaziQA / MingLi-Bench / mingyu aligned)
   const activeDaYun = bazi.daYun?.[0];
   const currentAnnual = bazi.annualTransit;
+  const dimSeed = pillars.reduce((acc, pl, idx) => acc + pl.ganZhi.charCodeAt(0) * (idx + 3) + pl.ganZhi.charCodeAt(1), 0);
+  const pickDim = <T,>(arr: readonly T[], salt: number): T => arr[(dimSeed + salt) % arr.length];
+  const consLabel = consensusElements.join("、");
+  const careerFocus = hostHasOutput ? "專業輸出與原創作品" : hostHasSeal ? "體制資格與顧問權威" : "跨界分工與資源整合";
   const dimensions: StaticTemporalDimensionItem[] = [
     {
       domain: "家境與早年根基",
       layer: "靜態原局",
       confidence: staticTier,
-      verdict: `年柱賓位【${nodes[0].ganZhi}・${nodes[0].stemTenGod}】配月柱提綱【${nodes[1].ganZhi}・${nodes[1].stemTenGod}】，早年環境主調偏向${
-        guestHasYong ? "資源外顯、較早接觸現實規則與社會平台" : "重規矩學習與內在累積，靠自身後天破局"
-      }。`,
-      evidence: `年／月賓位拓撲（${nodes[0].element} → ${nodes[1].element}）`,
+      verdict: guestHasYong
+        ? pickDim([
+            `年柱【${nodes[0].ganZhi}・${nodes[0].stemTenGod}】配月柱【${nodes[1].ganZhi}・${nodes[1].stemTenGod}】，早年環境資源相對外顯，較早接觸現實規則與外部舞台。`,
+            `早年由【${nodes[0].ganZhi}】延展至月令【${nodes[1].ganZhi}】，原生環境提供清楚參照座標，利於提早建立人脈與實務眼界。`,
+            `年月賓位【${nodes[0].ganZhi}・${nodes[1].ganZhi}】氣機呼應，早年多有外部平台或長輩脈絡可借力，起手式較為明確。`,
+          ], 1)
+        : pickDim([
+            `年柱【${nodes[0].ganZhi}・${nodes[0].stemTenGod}】配月柱【${nodes[1].ganZhi}・${nodes[1].stemTenGod}】，早年環境偏向重規矩與內在磨練，屬於靠自己後天開局的實力派。`,
+            `年月【${nodes[0].ganZhi}・${nodes[1].ganZhi}】先苦後甘意味鮮明，早年累積的耐性與獨立解決問題能力，反而是中後期最大底氣。`,
+            `成長背景由【${nodes[0].stemTenGod}】與【${nodes[1].stemTenGod}】交織，少有現成捷徑可走，但一旦站穩便極具抗壓韌性。`,
+          ], 2),
+      evidence: `年／月外在環境流向（${nodes[0].element} → ${nodes[1].element}）`,
     },
     {
       domain: "事業做功與職涯路徑",
       layer: "靜態原局",
       confidence: efficiency,
-      verdict: `${workType}；實務宜圍繞【${consensusElements.join("、")}】與${
-        hostHasOutput ? "專業輸出／創意技藝" : hostHasSeal ? "體制資格／顧問權威" : "合作分工／資源整合"
-      }建立長期護城河。`,
+      verdict: pickDim([
+        `${workType}；實務宜圍繞「${consLabel}」並以${careerFocus}建立長期護城河。`,
+        `命盤核心發力點為「${workType}」，把精力集中在「${consLabel}」對應賽道，搭配${careerFocus}最容易做出代表作。`,
+        `職涯主軸落在「${workType}」，善用${careerFocus}並順應「${consLabel}」方向深耕，能明顯縮短試錯週期。`,
+      ], 3),
       evidence: `盲派賓主做功 × 格局【${bazi.dayMaster.patternName}】`,
     },
     {
@@ -416,9 +430,17 @@ export function computeBaziFiveSchoolReasoning(
       layer: "靜態原局",
       confidence: consensusTier,
       verdict: hostHasYong
-        ? "財官資源直落主位，資金回流路徑較短，重在控管節奏與避免過度槓桿。"
-        : "財官資源位於賓位，宜透過合作分潤、平台薪資或專業服務穩定取財，忌孤注一擲。",
-      evidence: `主位十神【${nodes[3].stemTenGod}】× 五派共識【${consensusElements.join("、")}】`,
+        ? pickDim([
+            "財官資源直落主位，變現回流路徑較短，重點在於控管擴張節奏與避免過度槓桿。",
+            "核心資源貼近自身主位，靠個人專業與直接交付就能穩定進帳，賺到後做好防禦配置最能聚財。",
+            "主位承接資源力道佳，適合深耕高毛利主力業務並守住現金流紀律，不必頻繁切換標的。",
+          ], 4)
+        : pickDim([
+            "財官資源落於賓位，宜透過成熟平台、合作分潤或專業服務穩定取財，切忌孤注一擲。",
+            "資源多藏在外部市場與團隊協作中，選對合作夥伴並寫清分潤規則，回報遠勝單打獨鬥。",
+            "賓位取財重在借勢與連結，把專業嵌入大體系或長期合約關係，現金流最為穩健。",
+          ], 5),
+      evidence: `主位十神【${nodes[3].stemTenGod}】× 五派共識【${consLabel}】`,
     },
     {
       domain: "婚姻宮位與親密互動",
@@ -426,10 +448,19 @@ export function computeBaziFiveSchoolReasoning(
       confidence: hasChong || hasChuan ? "中" : "高",
       verdict: `日支夫妻宮【${pillars[2]?.zhi || "—"}】${
         hasChong
-          ? "見地支沖動張力，伴侶關係貴在保留獨立空間與事前約定界線。"
+          ? pickDim([
+              "帶有沖動張力，親密關係貴在保留彼此獨立空間，重大生活分工提前講開反而最穩。",
+              "互動節奏鮮明而有張力，遇意見分歧時以具體協議代替情緒拉扯，關係更能越磨越合。",
+            ], 6)
           : hasHe
-          ? "見合局牽引，重視情感連結與生活節奏同步。"
-          : "結構相對平穩，偏向務實磨合與長期日常互助。"
+          ? pickDim([
+              "逢合局牽引，特別重視情感共鳴與生活步調同步，固定相處儀式感最能維持溫度。",
+              "宮位重情且互動黏著度高，找到價值觀契合的對象便能成為彼此最安心的後盾。",
+            ], 7)
+          : pickDim([
+              "結構相對平穩，偏向務實磨合與長期日常互助，細水長流的可靠感最打動你。",
+              "氣場安穩少大起大落，把日常小細節與誠實溝通顧好，關係便能自然長久。",
+            ], 8)
       }`,
       evidence: `日柱【${nodes[2].ganZhi}】× 地支互動檢測`,
     },
@@ -437,8 +468,11 @@ export function computeBaziFiveSchoolReasoning(
       domain: "五行偏枯與身心負荷（非醫療）",
       layer: "靜態原局",
       confidence: strongest && strongest.pct >= 38 ? "高" : "中",
-      verdict: `最旺【${strongest?.name || dmEl}（${strongest?.pct || 0}%）】主耗散、最弱【${weakest?.name || dmEl}（${weakest?.pct || 0}%）】主防線薄弱，日常作息以【${consensusElements[0] || dmEl}】調衡為宜。`,
-      evidence: "四柱藏干五行雙向極值審核",
+      verdict: pickDim([
+        `原局最旺「${strongest?.name || dmEl}（${strongest?.pct || 0}%）」易成耗散焦點、最弱「${weakest?.name || dmEl}（${weakest?.pct || 0}%）」為防線短板，日常作息宜以「${consensusElements[0] || dmEl}」調和節奏。`,
+        `五行重心偏向「${strongest?.name || dmEl}（${strongest?.pct || 0}%）」而「${weakest?.name || dmEl}（${weakest?.pct || 0}%）」偏輕，留意過勞積累並善用「${consensusElements[0] || dmEl}」對應生活習慣回充精力。`,
+      ], 9),
+      evidence: "四柱藏干五行雙向極值檢核",
     },
     {
       domain: "歲運時間組合觸發",
@@ -446,19 +480,19 @@ export function computeBaziFiveSchoolReasoning(
       confidence: toolTier,
       verdict: `結合大運【${activeDaYun ? `${activeDaYun.ganZhi}（${activeDaYun.startAge}–${activeDaYun.endAge}歲）` : "原局基準"}】與目標流年【${
         currentAnnual ? `${currentAnnual.year} ${currentAnnual.ganZhi}` : "當年度"
-      }】，以「靜態原局做功方向 × 歲運五行切入點」雙層核對，無劇烈刑沖時採穩健寫實預期。`,
-      evidence: "BaziQA 靜態符號層 × 時間組合層分離檢核",
+      }】，同時對照原局做功主線與歲運切入五行，無劇烈刑沖時採平實穩健的現實預期。`,
+      evidence: "靜態原局結構 × 歲運流年交會雙層檢核",
     },
   ];
 
-  // 7. Compact Prompt Digest Lines for AI Export Pack (v2.5)
+  // 7. Compact Prompt Digest Lines for AI Export Pack
   const promptDigestLines: string[] = [
-    `- **三層置信度量化（MingLi-Bench 協議）**：工具排盤確定度 ${toolScore}（${toolTier}）｜靜態原局顯著度 ${staticScore}（${staticTier}）｜五派流派共識度 ${consensusScore}（${consensusTier}）${
+    `- **三層綜合把握度評估**：星曆排盤準確度 ${toolScore}（${toolTier}）｜靜態原局顯著度 ${staticScore}（${staticTier}）｜五派流派共識度 ${consensusScore}（${consensusTier}）${
       calibrationWarning ? `｜警示：${calibrationWarning}` : ""
     }`,
-    `- **原局空間拓撲鏈（防序列化流失）**：${energyFlowChain}`,
-    `- **盲派賓主做功（真一四派對照法）**：${workType}（效率：${efficiency}）— ${guestHostSummary}`,
-    `- **五派共識與衝突仲裁**：共識喜用【${consensusElements.join("、")}】｜${schoolConflicts.join("；")}`,
+    `- **原局賓主能量流向**：${energyFlowChain}`,
+    `- **盲派賓主做功**：${workType}（效率：${efficiency}）— ${guestHostSummary}`,
+    `- **五派共識與取捨**：共識喜用【${consLabel}】｜${schoolConflicts.join("；")}`,
   ];
 
   return {

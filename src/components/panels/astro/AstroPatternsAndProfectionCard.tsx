@@ -273,7 +273,7 @@ export function AstroPatternsAndProfectionCard({
                       <div className="flex items-center justify-between gap-2 flex-wrap">
                         <span className="font-bold text-[var(--text-main)]">{vb.title}</span>
                         <span className="text-[11px] font-mono pill-indigo px-2 py-0.5 rounded-full font-bold">
-                          {vb.ruleId} · {vb.category}
+                          {vb.category}
                         </span>
                       </div>
                       <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">{vb.classicalPrinciple}</p>

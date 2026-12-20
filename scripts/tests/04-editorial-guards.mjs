@@ -953,14 +953,17 @@ export async function run(ctx) {
     );
   });
 
-  // Test #73: BaZi Consumer UI Zero System-Code / Benchmark-Jargon Guard (v12.168)
-  await test("73. BaZi Consumer UI Guard: zero internal ruleId/ZPZQ/SFTK/BQA/benchmark jargon rendered to users", () => {
+  // Test #73: Studio Consumer UI Zero System-Code / Benchmark-Jargon Guard (v12.168-v12.169)
+  await test("73. Studio Consumer UI Guard: zero internal ruleId/ZPZQ/SFTK/BQA/benchmark jargon rendered to users", () => {
     const uiFiles = [
       "components/panels/bazi/BaziFiveSchoolAuditCard.tsx",
       "components/panels/bazi/BaziBenchmarkDomainLedgerCard.tsx",
       "components/panels/bazi/BaziYongShenTreeCard.tsx",
       "components/panels/bazi/BaziPillarMatrixSection.tsx",
       "components/panels/BaziPanel.tsx",
+      "components/panels/ziwei/ZiWeiClassicsAndSiHuaSection.tsx",
+      "components/panels/astro/AstroPatternsAndProfectionCard.tsx",
+      "components/panels/iching/LiuYaoYingQiCard.tsx",
     ];
     for (const rel of uiFiles) {
       const src = fs.readFileSync(path.join(SRC, rel), "utf8");
@@ -970,10 +973,8 @@ export async function run(ctx) {
         false,
         `${rel} must not expose internal rule IDs or benchmark jargon to users`
       );
-      // Allow React key={item.ruleId}, forbid JSX text rendering {xxx.ruleId}
-      const renderedRuleId = withoutComments.match(/(?<!key=)\{[^}
-]*\.ruleId[^}
-]*\}/g) || [];
+      const withoutKeys = withoutComments.replace(/key=\{`[^`\n]*`\}/g, "").replace(/key=\{[^}\n]*\}/g, "");
+      const renderedRuleId = withoutKeys.match(/\{[^}\n]*\.ruleId[^}\n]*\}/g) || [];
       assert.equal(
         renderedRuleId.length,
         0,

@@ -231,6 +231,11 @@ export function lookupQianliZaohuaCanon(
   return {
     dayMasterCanon: dm,
     tenGodCanon: tg,
-    combinedVerdict: `《造化元鑰》論${dm.dayMaster}日主：${dm.successKey} 並參《千里命稿》${tg.tenGod}實斷：${tg.modernDecisionAdvice}`,
+    combinedVerdict: [
+      `《造化元鑰》論${dm.dayMaster}日主：${dm.successKey} 並參《千里命稿》${tg.tenGod}實斷：${tg.modernDecisionAdvice}`,
+      `以${dm.dayMaster}日主底色觀之，${dm.successKey} 搭配${tg.tenGod}行氣特質，實務決策上${tg.modernDecisionAdvice}`,
+      `《千里命稿》言${tg.tenGod}主「${tg.temperamentCore}」，落於${dm.dayMaster}日主身上，關鍵在於${dm.successKey}`,
+      `結合《造化元鑰》調候心法與${tg.tenGod}性情：${dm.coreNeed} 落實到現代決策，${tg.modernDecisionAdvice}`,
+    ][(ZAOHUA_10_DAYMASTER_CANONS.indexOf(dm) + QIANLI_10_TENGOD_CANONS.indexOf(tg)) % 4],
   };
 }

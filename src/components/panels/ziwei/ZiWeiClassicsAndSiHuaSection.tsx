@@ -804,7 +804,7 @@ export function ZiWeiClassicsAndSiHuaSection({
                   </p>
                 </div>
                 <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full pill-gold font-bold">
-                  {zhongzhouAudit.lifeSystem.entry.ruleId} · {zhongzhouAudit.lifeSystem.entry.polarity}
+                  {zhongzhouAudit.lifeSystem.entry.polarity}
                 </span>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -819,8 +819,8 @@ export function ZiWeiClassicsAndSiHuaSection({
                         <span className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
                           {hit.palaceName}（{hit.stem}{hit.branch}）· {hit.entry.systemTitle}
                         </span>
-                        <span className="text-[11px] font-mono px-2 py-0.5 rounded-full pill-indigo font-bold">
-                          {hit.entry.ruleId}
+                        <span className="text-[11px] px-2 py-0.5 rounded-full pill-indigo font-bold">
+                          {hit.entry.polarity}
                         </span>
                       </div>
                       <p className="text-[var(--text-muted)] leading-relaxed">{hit.entry.classicalEssence}</p>
@@ -860,7 +860,7 @@ export function ZiWeiClassicsAndSiHuaSection({
                               {tw.patternName}（{tw.sourceBook}）
                             </span>
                             <span className="text-[11px] font-mono pill-gold px-2 py-0.5 rounded-full font-bold">
-                              {tw.ruleId} · {tw.polarity}
+                              {tw.polarity}
                             </span>
                           </div>
                           <div className="text-[11.5px] tone-indigo italic">「{tw.classicalVerse}」</div>
