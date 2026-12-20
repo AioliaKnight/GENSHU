@@ -575,7 +575,7 @@ export const ACADEMY_SCENARIO_BANK: AcademyScenarioQuestion[] = [
     difficulty: "master",
     category: "逆位九式・隱性潛能",
     scenario: "一位看似務實冷靜的案主抽到《聖杯騎士》逆位，本人平時不太主動表露浪漫情感。",
-    cardId: "cups-knight",
+    cardId: "cups-12",
     reversed: true,
     question: "參考 Gail Fairfield《Choice-Centered Tarot》的『內在或隱性潛能』視角，該如何詮釋？",
     options: [
@@ -1655,7 +1655,7 @@ export const ACADEMY_TRIPLE_BANK: AcademyTripleQuestion[] = [
     cards: [
       { cardId: "pentacles-8", position: "現況" },
       { cardId: "cups-4", position: "阻礙" },
-      { cardId: "pentacles-king", position: "建議" },
+      { cardId: "pentacles-14", position: "建議" },
     ],
     question: "整合這三張牌的訊號，哪個策略建議最貼合牌意？",
     options: [
@@ -1675,7 +1675,7 @@ export const ACADEMY_TRIPLE_BANK: AcademyTripleQuestion[] = [
     spreadTitle: "三牌時間流（元素轉換）",
     context: "詢問『與這間新公司的合作提案能否順利落地？』",
     cards: [
-      { cardId: "wands-ace", position: "過去" },
+      { cardId: "wands-1", position: "過去" },
       { cardId: "swords-2", position: "現況" },
       { cardId: "pentacles-4", position: "未來" },
     ],
@@ -1719,8 +1719,8 @@ export const ACADEMY_TRIPLE_BANK: AcademyTripleQuestion[] = [
     spreadTitle: "我方立場／對方立場／互動建議",
     context: "合夥人雙方對產品定價出現分歧，抽出一組關係對話三牌。",
     cards: [
-      { cardId: "swords-king", position: "我方立場" },
-      { cardId: "cups-queen", position: "對方立場" },
+      { cardId: "swords-14", position: "我方立場" },
+      { cardId: "cups-13", position: "對方立場" },
       { cardId: "major-6", position: "互動建議" },
     ],
     question: "如何解讀兩張宮廷牌之間的張力與《戀人》在建議位的角色？",
@@ -1763,9 +1763,9 @@ export const ACADEMY_TRIPLE_BANK: AcademyTripleQuestion[] = [
     spreadTitle: "三牌時間流（元素尊貴實戰）",
     context: "詢問『這場重要面試與轉職談判的關鍵變數？』",
     cards: [
-      { cardId: "wands-knight", position: "過去" },
+      { cardId: "wands-12", position: "過去" },
       { cardId: "major-7", position: "現況" },
-      { cardId: "swords-knight", position: "未來" },
+      { cardId: "swords-12", position: "未來" },
     ],
     question: "三張高度主動的牌並排出現時，進階解讀師會先給出什麼提醒？",
     options: [

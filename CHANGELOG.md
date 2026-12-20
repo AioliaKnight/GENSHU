@@ -1,5 +1,9 @@
 # Changelog
 
+## [v12.213] - 2026-12-20
+### Fixed
+- **塔羅學院題庫無效卡牌 ID 修復（修正三牌陣出現重複「愚者」Bug）**：全面稽核 `src/features/tarot/core/academyQuizDB.ts`，將 7 處誤用英文名稱（`cups-knight`、`pentacles-king`、`wands-ace`、`swords-king`、`cups-queen`、`wands-knight`、`swords-knight`）導致查無卡牌並退回 `TAROT_78_DECK[0]`（愚者）的 ID 統一修正為標準數字編號（`cups-12`、`pentacles-14`、`wands-1`、`swords-14`、`cups-13`、`wands-12`、`swords-12`），解決三牌敘事第 8 題同時顯示兩張「愚者」等錯置問題，並更新 Service Worker 至 `v48`。
+
 ## [v12.212] - 2026-12-20
 - **全三軌療癒聲景 100% 升級為 AI 生成原聲母帶（新增《Paper, Rain, and Ink》→ `soft_rain.mp3`）**：
   - 以 Lyria 3.5 創作約 **2 分 53 秒（1.4 MB）** 的「細雨書房」純器樂冥想原聲，融合木窗細雨與溫潤弱音鋼琴，完成 `singing_bowl.mp3`、`starlight_pad.mp3`、`soft_rain.mp3` **三軌全 AI 原聲雙軌無縫自動連播循環**（`SW v47`）。
