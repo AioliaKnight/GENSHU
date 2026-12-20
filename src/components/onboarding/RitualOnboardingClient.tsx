@@ -16,7 +16,7 @@ import {
   Search,
   Sparkles,
 } from "lucide-react";
-import { BrandEmblem, CelestialArchivalBackdrop } from "@/components/common/BrandEmblem";
+import { BrandLockup, CelestialArchivalBackdrop } from "@/components/common/BrandEmblem";
 import { CelestialCalibrationMandala } from "@/components/common/InteractiveAstrolabeOrb";
 import { GenshuMascotScene } from "@/components/common/GenshuMascotScene";
 import { TaijiThemeToggle } from "@/components/common/TaijiThemeToggle";
@@ -863,9 +863,7 @@ export function RitualOnboardingClient() {
                 })}
               </div>
             ) : (
-              <span className="text-xs font-mono tracking-[0.2em] text-[var(--text-muted)]">
-                GENSHU · 玄樞
-              </span>
+              <BrandLockup size="sm" variant="seal" />
             )}
 
             <TaijiThemeToggle isYin={isYin} onToggle={handleToggleTheme} />

@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { AppDialog } from "@/components/common/AppDialog";
+import { BrandEmblem } from "@/components/common/BrandEmblem";
 import {
   SW_UPDATE_READY_EVENT,
   SW_UPGRADE_REQUESTED_EVENT,
@@ -11,10 +12,8 @@ import { KB_MANIFEST } from "@/lib/data/kbManifest.generated";
 import {
   Download,
   ExternalLink,
-  MonitorDown,
   RefreshCw,
   Share,
-  Smartphone,
   WifiOff,
   X,
 } from "lucide-react";
@@ -232,10 +231,8 @@ export function PwaInstallBanner() {
       {/* Live Service Worker Update Ready Bar */}
       {updateWaiting && (
         <div className="relative z-30 antique-frame rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2.5 text-xs">
-          <div className="relative z-10 flex items-center gap-2 min-w-0">
-            <span className="w-7 h-7 rounded-lg pill-jade flex items-center justify-center shrink-0">
-              <RefreshCw className={`w-3.5 h-3.5 ${applyingUpdate ? "animate-spin" : ""}`} />
-            </span>
+          <div className="relative z-10 flex items-center gap-2.5 min-w-0">
+            <BrandEmblem size={28} variant="celadon-ground" className="shrink-0" />
             <span className="font-semibold truncate">
               {applyingUpdate
                 ? "正在無縫切換至新版 GENSHU · 玄樞…"
@@ -246,8 +243,9 @@ export function PwaInstallBanner() {
             type="button"
             disabled={applyingUpdate}
             onClick={() => void handleApplyUpdate()}
-            className="relative z-10 min-h-[38px] text-[11.5px] px-3.5 py-1.5 rounded-lg btn-imperial font-bold shrink-0 cursor-pointer touch-manipulation disabled:opacity-75 whitespace-nowrap"
+            className="relative z-10 min-h-[38px] text-[11.5px] px-3.5 py-1.5 rounded-lg btn-imperial font-bold inline-flex items-center gap-1.5 shrink-0 cursor-pointer touch-manipulation disabled:opacity-75 whitespace-nowrap"
           >
+            <RefreshCw className={`w-3.5 h-3.5 ${applyingUpdate ? "animate-spin" : ""}`} />
             {applyingUpdate ? "升級中…" : "立即升級"}
           </button>
         </div>
@@ -257,13 +255,7 @@ export function PwaInstallBanner() {
       {showInstallCard && (
         <div className="surface-card rounded-xl px-3 py-2 sm:px-3.5 sm:py-2.5 border border-[var(--accent-gold)]/40 flex items-center justify-between gap-2 min-w-0">
           <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1">
-            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl pill-gold flex items-center justify-center shrink-0">
-              {isDesktop ? (
-                <MonitorDown className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-              ) : (
-                <Smartphone className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-              )}
-            </div>
+            <BrandEmblem size={32} variant="celadon-ground" className="shrink-0" />
             <div className="min-w-0 flex-1">
               <div className="text-xs font-bold leading-snug truncate">
                 {isDesktop
@@ -315,7 +307,7 @@ export function PwaInstallBanner() {
         onOpenChange={setShowIosGuide}
         title="iPhone / iPad 安裝「GENSHU · 玄樞」全螢幕 App"
         description={`加入主畫面後即直達 APP 書房，離線也能隨時查閱本機命盤與 ${KB_MANIFEST.dbFileCount} 座古籍百科`}
-        icon={<Smartphone className="w-4 h-4" />}
+        icon={<BrandEmblem size={20} variant="celadon-ground" />}
         maxWidthClass="sm:max-w-md"
       >
         <div className="p-5 space-y-3 text-xs sm:text-[13px] leading-relaxed">

@@ -1,5 +1,6 @@
 import type { ElementName, UnifiedAnalysisResponse } from "../types";
 import { GENSHU_PALETTE } from "../palette";
+import { GENSHU_ENSO_PATH, GENSHU_TAIJI_PATH } from "../../components/common/BrandEmblem";
 
 export type MonographCardVariant = "origin" | "axiom" | "harmonic";
 
@@ -117,6 +118,10 @@ function drawFlatGenshuSeal(
 ) {
   ctx.save();
   const r = Math.round(size * 0.22);
+  const tileBg = isYin ? "#161513" : "#3a6d66";
+  const ensoColor = isYin ? "#c8b08a" : "#f8f5ee";
+  const pivotColor = "#dc6046";
+
   ctx.beginPath();
   ctx.moveTo(x + r, y);
   ctx.arcTo(x + size, y, x + size, y + size, r);
@@ -124,24 +129,46 @@ function drawFlatGenshuSeal(
   ctx.arcTo(x, y + size, x, y, r);
   ctx.arcTo(x, y, x + size, y, r);
   ctx.closePath();
-  ctx.fillStyle = isYin ? "#161817" : "#3a6d66";
+  ctx.fillStyle = tileBg;
   ctx.fill();
 
-  const cx = x + size / 2;
-  const cy = y + size / 2;
-  const ink = isYin ? "#8ec2b8" : "#f8f5ee";
-  ctx.strokeStyle = ink;
-  ctx.lineWidth = size * 0.085;
-  ctx.lineCap = "round";
-  ctx.beginPath();
-  ctx.arc(cx, cy, size * 0.34, -0.25, Math.PI * 2 - 0.85, false);
-  ctx.stroke();
+  if (isYin) {
+    ctx.strokeStyle = "rgba(200, 176, 138, 0.42)";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+  }
 
-  // Cinnabar upper pivot eye
-  ctx.fillStyle = isYin ? "#dc6850" : "#dc6046";
+  // Authentic CIS v7.2 Enso-Taiji Pivot Mark (40x40 coordinate system)
+  const pad = size * 0.1;
+  const scale = (size - pad * 2) / 40;
+  ctx.translate(x + pad, y + pad);
+  ctx.scale(scale, scale);
+
+  if (typeof Path2D !== "undefined") {
+    ctx.fillStyle = ensoColor;
+    ctx.fill(new Path2D(GENSHU_ENSO_PATH));
+    ctx.fill(new Path2D(GENSHU_TAIJI_PATH));
+  } else {
+    ctx.strokeStyle = ensoColor;
+    ctx.lineWidth = 3.2;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.arc(20, 20, 15, -0.25, Math.PI * 2 - 0.85, false);
+    ctx.stroke();
+  }
+
+  // Upper cinnabar pivot eye
+  ctx.fillStyle = pivotColor;
   ctx.beginPath();
-  ctx.arc(cx + size * 0.04, cy - size * 0.11, size * 0.062, 0, Math.PI * 2);
+  ctx.arc(21.55, 15.24, 2.22, 0, Math.PI * 2);
   ctx.fill();
+
+  // Lower negative-space eye cutout
+  ctx.fillStyle = tileBg;
+  ctx.beginPath();
+  ctx.arc(18.45, 24.76, 1.7, 0, Math.PI * 2);
+  ctx.fill();
+
   ctx.restore();
 }
 
@@ -168,7 +195,7 @@ export function renderOnboardingMonographPng(
   const ink = pal.ink;
   const secondary = pal.secondaryInk;
   const muted = pal.muted;
-  const brand = opts.isYin ? "#8ec2b8" : "#3a6d66";
+  const brand = opts.isYin ? "#c8b08a" : "#3a6d66";
   const gold = pal.gold;
   const cinnabar = opts.isYin ? "#dc6850" : "#dc6046";
   const hairline = opts.isYin ? "rgba(237,232,223,0.18)" : "rgba(46,38,29,0.18)";
@@ -472,14 +499,26 @@ export function renderOnboardingMonographPng(
 
   drawFlatGenshuSeal(ctx, innerX, footY + 34, 68, opts.isYin);
 
+  // CIS v7.2 Proposal 01 Vertical-Hairline Wordmark (GENSHU | 玄樞)
+  const wordX = innerX + 90;
   ctx.textAlign = "left";
-  ctx.fillStyle = ink;
-  ctx.font = `700 30px ${serif}`;
-  ctx.fillText("GENSHU · 玄樞", innerX + 90, footY + 66);
+  ctx.fillStyle = opts.isYin ? "#c8b08a" : ink;
+  ctx.font = `700 29px "Cinzel", ${serif}`;
+  ctx.fillText("GENSHU", wordX, footY + 66);
+  const latinWidth = ctx.measureText("GENSHU").width;
+
+  ctx.fillStyle = opts.isYin ? "#dc6046" : brand;
+  ctx.globalAlpha = opts.isYin ? 0.85 : 0.65;
+  ctx.fillRect(wordX + latinWidth + 14, footY + 42, 2, 26);
+  ctx.globalAlpha = 1;
+
+  ctx.fillStyle = opts.isYin ? "#f0ebe2" : secondary;
+  ctx.font = `700 27px ${serif}`;
+  ctx.fillText("玄樞", wordX + latinWidth + 28, footY + 66);
 
   ctx.fillStyle = muted;
   ctx.font = `500 21px ${sans}`;
-  ctx.fillText(`${opts.userName} ｜ ${opts.birthSummary}`, innerX + 90, footY + 100);
+  ctx.fillText(`${opts.userName} ｜ ${opts.birthSummary}`, wordX, footY + 102);
 
   ctx.textAlign = "right";
   ctx.fillStyle = gold;

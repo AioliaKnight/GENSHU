@@ -442,9 +442,16 @@ export function CommandPalette({
               典籍百科
             </span>
           </div>
-          <span className="inline-flex items-center gap-1 font-mono text-xs">
-            <Command className="w-3 h-3" />
-            共 {filteredItems.length} 項
+          <span className="inline-flex items-center gap-2 font-mono text-xs">
+            <span className="inline-flex items-center gap-1">
+              <Command className="w-3 h-3" />
+              共 {filteredItems.length} 項
+            </span>
+            <span className="opacity-30" aria-hidden="true">|</span>
+            <span className="inline-flex items-center gap-1.5">
+              <BrandEmblem size={16} variant="celadon-ground" />
+              <span className="font-display-latin text-[10.5px] tracking-[0.14em] text-[var(--text-secondary)]">GENSHU</span>
+            </span>
           </span>
         </div>
       </div>

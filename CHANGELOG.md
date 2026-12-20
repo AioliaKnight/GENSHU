@@ -1,5 +1,12 @@
 # Changelog
 
+## [v12.153] - 2026-12-20
+- **全站細節 VI 深度覆蓋（OG 預覽圖 × 引導專刊 × PWA × 法務列印 × 指令面板）**：
+  - **22+ 模組動態 OpenGraph 預覽圖一頁一釉適配**：`src/app/[module]/opengraph-image.tsx` 改由 `resolvePageLogoColorway()` 與 `LOGO_COLORWAY_SPECS` 動態套用七大宋窯釉色至圖章底磚、太極眼鏤空與垂直細線，並統一升級字標為 CIS v7.2 提案 01 垂直細線（`GENSHU | 玄樞`）。
+  - **9:16 引導儀式專刊圖卡升級官方原標**：`src/lib/renderers/onboardingMonographRenderer.ts` 以真實 `Path2D(GENSHU_ENSO_PATH)` + `Path2D(GENSHU_TAIJI_PATH)` + 朱砂樞點取代舊版簡易圓弧；陰・黑夜模式對齊黑底鎏金（`#161513` × `#C8B08A`），底部落款同步採用 `GENSHU | 玄樞` 垂直細線排印。
+  - **PWA 安裝提示、更新橫幅與 iOS 指南品牌化**：`PwaInstallBanner.tsx` 以官方青瓷底圖章 `<BrandEmblem variant="celadon-ground" />` 取代通用裝置圖示，讓用戶安裝前即精準辨識主畫面 App 標誌。
+  - **法務頁哥窯古銅釉色與白底列印信頭、引導頁與全域視窗收口**：`LegalPageShell.tsx` 導入 `accentColorway="bronze"` 與列印專用白底官方信頭（`variant="white"`）；`RitualOnboardingClient.tsx` 替換純文字標題為 `<BrandLockup />`；`CommandPalette.tsx`（⌘K）頁尾與 `CommercialInfoModal.tsx` 標頭同步置入官方青瓷底徽章與 `/brand` CIS v7.2 快捷入口。
+
 ## [v12.152] - 2026-12-20
 - **全站 CIS v7.2 三大基底 VI 落地（青瓷底 × 白底 × 黑底）**：
   - **三大分享與印卡引擎全面支援三基底**：`shareCardRenderer.ts`、`DestinyShareCardModal.tsx`、`PersonalDossierPanel.tsx` 與 `DailyAlmanacDeepCard.tsx` 全數擴充為「青瓷底（`#3A6D66`）× 白底宣紙（`#F7F2E8`/`#FFFFFF`）× 黑底鎏金（`#161513`）」三版可選 1080×1350 高解析 PNG 匯出。

@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { AppDialog } from "@/components/common/AppDialog";
+import { BrandEmblem, BrandLockup } from "@/components/common/BrandEmblem";
 import { BRAND_IDENTITY } from "@/lib/brand";
 import { CALCULATION_CONVENTIONS } from "@/lib/conventions";
 import { KB_MANIFEST } from "@/lib/data/kbManifest.generated";
@@ -79,7 +80,7 @@ export function CommercialInfoModal({
       }}
       title={`${BRAND_IDENTITY.fullName}・關於我們與使用指南`}
       description={BRAND_IDENTITY.englishTagline}
-      icon={<ShieldCheck className="w-4 h-4" />}
+      icon={<BrandEmblem size={20} variant="celadon-ground" />}
       maxWidthClass="sm:max-w-3xl"
       contentClassName="max-h-[88dvh]"
       bodyClassName="flex-1 min-h-0 flex flex-col overflow-hidden !pb-0"
@@ -114,6 +115,16 @@ export function CommercialInfoModal({
             <div className="space-y-4">
               {/* 1. Brand Story */}
               <div className="rounded-xl bg-[var(--accent-gold-bg)]/45 border border-[var(--accent-gold)]/30 p-4 sm:p-5 space-y-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--accent-gold)]/20">
+                  <BrandLockup size="sm" variant="seal" />
+                  <Link
+                    href="/brand"
+                    onClick={onClose}
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-brand)]/45 text-[10.5px] font-mono tracking-[0.06em] text-[var(--text-secondary)] hover:text-[var(--text-main)] transition-colors"
+                  >
+                    <span>CIS v7.2 青瓷 × 白底 × 黑金</span>
+                  </Link>
+                </div>
                 <div className="text-[11px] font-bold tracking-[0.14em] tone-gold flex items-center gap-1.5">
                   <Sparkles className="w-3.5 h-3.5" />
                   {BRAND_IDENTITY.brandStory.eyebrow}

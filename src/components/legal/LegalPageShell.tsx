@@ -68,9 +68,10 @@ export function LegalPageShell({
       <SiteMasthead
         maxWidthClass="max-w-4xl"
         zIndexClass="z-30"
+        accentColorway="bronze"
         left={
           <Link href="/" className="flex items-center min-w-0 group" title="返回 GENSHU · 玄樞產品介紹">
-            <BrandLockup size="md" variant="seal" interactive />
+            <BrandLockup size="md" variant="seal" colorway="bronze" interactive />
           </Link>
         }
         center={
@@ -107,6 +108,14 @@ export function LegalPageShell({
       />
 
       <main id="main-content" className="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-8">
+        {/* Print-only CIS v7.2 Official White-Ground Letterhead */}
+        <div className="hidden print:flex items-center justify-between pb-4 border-b border-black/20">
+          <BrandLockup size="md" variant="white" />
+          <div className="text-right text-[11px] font-mono text-black/70">
+            <div>{eyebrow}</div>
+            <div>生效日期：{LEGAL_META.effectiveDate}</div>
+          </div>
+        </div>
         {/* Back link & Legal Sub-Navigation */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Link
@@ -182,7 +191,7 @@ export function LegalPageShell({
         </div>
         <div className="max-w-4xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[var(--text-muted)]">
           <div className="flex items-center gap-2.5 flex-wrap">
-            <BrandLockup size="sm" variant="seal" />
+            <BrandLockup size="sm" variant="seal" colorway="bronze" />
             <span className="opacity-40">·</span>
             <span>{LEGAL_META.operatorName}</span>
           </div>
