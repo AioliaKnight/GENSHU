@@ -1,5 +1,11 @@
 # Changelog
 
+## [v12.152] - 2026-12-20
+- **全站 CIS v7.2 三大基底 VI 落地（青瓷底 × 白底 × 黑底）**：
+  - **三大分享與印卡引擎全面支援三基底**：`shareCardRenderer.ts`、`DestinyShareCardModal.tsx`、`PersonalDossierPanel.tsx` 與 `DailyAlmanacDeepCard.tsx` 全數擴充為「青瓷底（`#3A6D66`）× 白底宣紙（`#F7F2E8`/`#FFFFFF`）× 黑底鎏金（`#161513`）」三版可選 1080×1350 高解析 PNG 匯出。
+  - **首頁旗艦青瓷底收尾橫幅**：`LandingPageClient.tsx` 底部行動呼籲區塊升級為青瓷底典藏橫幅搭配 `<BrandLockup variant="celadon-ground" layout="stacked" />`，與淺色主頁形成鮮明節奏。
+  - **A4 列印白底規範與 Master 黑金付費牆**：`ProWorkbenchBar.tsx` 列印頁眉切換為 `variant="white"` 無框白底天青標；`PaywallGate.tsx` Master 級解鎖卷宗升級為 `.surface-obsidian-gold` 與黑金徽章；`BrandShowcaseSection.tsx` 新增三基底視覺入口並微調品牌文案排印。
+
 ## [v12.151] - 2026-12-20
 - **CIS v7.2 三大基底官方 LOGO 與 VI 規範系統（青瓷底 × 白底 × 黑底）**：於 `public/brand/` 補齊青瓷底（`celadon`）與白底（`white`）全套單標、橫式主標與置中雙層標共 6 款 SVG，搭配既有關鍵黑金版（`gold`）構成完整 9 件官方基底套件。
 - **元件與品牌規範單一真相源**：`src/lib/palette.ts` 升級 `GENSHU_CIS_VERSION = "v7.2"` 並新增 `TRI_GROUND_VI_SPECS`（含 HEX/CMYK/Pantone、對比度、燙金與棉紙工藝及載體對照）；`BrandEmblem` / `BrandLockup` 新增 `"celadon-ground"` 與 `"white"` 變體。

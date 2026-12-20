@@ -965,33 +965,33 @@ export function LandingPageClient() {
               })}
             </div>
 
-            {/* Studio-Aligned Closing Banner */}
-            <div className="relative overflow-hidden rounded-2xl p-7 sm:p-10 antique-frame archival-corner-frame text-center space-y-5">
-              <div className="song-hero-glaze" aria-hidden="true" />
-              <CelestialArchivalBackdrop motif="celestial" className="opacity-30" />
+            {/* CIS v7.2 Flagship Celadon-Ground Closing Banner */}
+            <div className="relative overflow-hidden rounded-2xl p-7 sm:p-11 bg-[#3a6d66] text-[#f8f5ee] border border-[#f8f5ee]/20 text-center space-y-5 shadow-sm">
+              <div className="pointer-events-none absolute inset-2.5 rounded-xl border border-[#d8c29d]/25" aria-hidden="true" />
+              <CelestialArchivalBackdrop motif="celestial" className="opacity-20" />
               <div className="relative z-10 space-y-5">
               <div className="flex justify-center">
-                <BrandLockup size="sm" variant="seal" layout="stacked" subtitle="WWW.GENSHU.APP" />
+                <BrandLockup size="sm" variant="celadon-ground" layout="stacked" subtitle="WWW.GENSHU.APP" />
               </div>
-              <h2 className="font-serif-editorial text-2xl sm:text-[32px] font-bold tracking-[0.03em] leading-snug text-[var(--text-main)]">
+              <h2 className="font-serif-editorial text-2xl sm:text-[32px] font-bold tracking-[0.03em] leading-snug text-[#f8f5ee]">
                 準備好翻開你的個人使用說明書了嗎？
               </h2>
-              <p className="text-xs sm:text-sm text-[var(--text-secondary)] max-w-lg mx-auto leading-relaxed">
-                免註冊、無廣告、資料留存本機。輸入出生時間，即可對照你的本命與年度節奏。
+              <p className="text-xs sm:text-sm text-[#d8e7e3] max-w-lg mx-auto leading-relaxed">
+                免註冊、無廣告、資料留存本機。輸入出生時間，以天文曆法實算對照你的東西方本命與年度節奏。
               </p>
               <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
                 <Link
                   href={hasSavedProfile ? "/overview" : "/onboarding"}
-                  className="btn-imperial btn-tactile px-6 py-3 rounded-full text-sm font-semibold inline-flex items-center gap-2"
+                  className="bg-[#f8f5ee] text-[#224b45] hover:bg-white btn-tactile px-6 py-3 rounded-full text-sm font-bold inline-flex items-center gap-2 transition-colors"
                 >
                   <span>{hasSavedProfile ? "回到我的命盤" : "開始排盤"}</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
                   href="/tarot"
-                  className="btn-secondary btn-tactile px-5 py-3 rounded-full text-sm font-semibold inline-flex items-center gap-1.5"
+                  className="border border-[#f8f5ee]/40 text-[#f8f5ee] hover:bg-white/10 btn-tactile px-5 py-3 rounded-full text-sm font-semibold inline-flex items-center gap-1.5 transition-colors"
                 >
-                  <Sparkles className="w-4 h-4 tone-gold" />
+                  <Sparkles className="w-4 h-4 text-[#d8c29d]" />
                   <span>先抽一張塔羅</span>
                 </Link>
               </div>

@@ -85,7 +85,7 @@ export function ProWorkbenchBar({
       {/* Print-Only Song-Edition A4 Monograph Letterhead (CIS v7.0 VI Scene 2) */}
       <div className="hidden print:flex items-center justify-between gap-4 mb-5 pb-3 border-b border-[#3c6e67]/45">
         <div className="space-y-1">
-          <BrandLockup size="md" variant="seal" />
+          <BrandLockup size="md" variant="white" />
           <div className="text-[11px] font-serif-editorial text-[#595249] tracking-[0.08em]">
             {studioSignature.trim()
               ? `${studioSignature.trim()} · 專屬命理顧問卷宗`

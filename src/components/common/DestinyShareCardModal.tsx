@@ -86,30 +86,42 @@ export function DestinyShareCardModal({
     >
       <div className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="inline-flex p-1 rounded-xl surface-elevated border border-[var(--border-subtle)] gap-1">
+          <div className="inline-flex p-1 rounded-xl surface-elevated border border-[var(--border-subtle)] gap-1 flex-wrap">
             <button
               type="button"
-              onClick={() => setTheme("obsidian")}
-              className={`px-3 py-1.5 rounded-md text-xs font-semibold flex items-center gap-1.5 cursor-pointer ${
-                theme === "obsidian"
-                  ? "surface-card text-[var(--text-main)] border border-[var(--border-strong)]"
+              onClick={() => setTheme("celadon")}
+              className={`px-2.5 py-1.5 rounded-md text-xs font-semibold flex items-center gap-1.5 cursor-pointer ${
+                theme === "celadon"
+                  ? "bg-[#3a6d66] text-[#f8f5ee] border border-[#3a6d66]"
                   : "text-[var(--text-muted)]"
               }`}
             >
-              <Moon className="w-3.5 h-3.5 text-[#c8b08a]" />
-              特仕・松煙黑金
+              <span className="w-2.5 h-2.5 rounded-full bg-[#3a6d66] border border-white/40" aria-hidden="true" />
+              青瓷底
             </button>
             <button
               type="button"
               onClick={() => setTheme("parchment")}
-              className={`px-3 py-1.5 rounded-md text-xs font-semibold flex items-center gap-1.5 cursor-pointer ${
+              className={`px-2.5 py-1.5 rounded-md text-xs font-semibold flex items-center gap-1.5 cursor-pointer ${
                 theme === "parchment"
                   ? "surface-card text-[var(--text-main)] border border-[var(--border-strong)]"
                   : "text-[var(--text-muted)]"
               }`}
             >
               <Sun className="w-3.5 h-3.5 tone-brand" />
-              陽・汝窯素宣
+              白底宣紙
+            </button>
+            <button
+              type="button"
+              onClick={() => setTheme("obsidian")}
+              className={`px-2.5 py-1.5 rounded-md text-xs font-semibold flex items-center gap-1.5 cursor-pointer ${
+                theme === "obsidian"
+                  ? "bg-[#161513] text-[#c8b08a] border border-[#c8b08a]/40"
+                  : "text-[var(--text-muted)]"
+              }`}
+            >
+              <Moon className="w-3.5 h-3.5 text-[#c8b08a]" />
+              黑底鎏金
             </button>
           </div>
 

@@ -39,7 +39,7 @@ const TOPIC_ICONS: Record<PersonalTopicReading["key"], React.ComponentType<{ cla
   social: Users,
 };
 
-type ShareCardEdition = "xuan" | "obsidian";
+type ShareCardEdition = "celadon" | "xuan" | "obsidian";
 
 function drawOriginalEnsoEmblem(
   ctx: CanvasRenderingContext2D,
@@ -49,24 +49,27 @@ function drawOriginalEnsoEmblem(
   edition: ShareCardEdition
 ) {
   const isObsidian = edition === "obsidian";
+  const isCeladon = edition === "celadon";
   ctx.save();
   ctx.beginPath();
   ctx.roundRect(x, y, boxSize, boxSize, 18);
-  ctx.fillStyle = isObsidian ? "#1f1d1a" : "#3a6d66";
+  ctx.fillStyle = isObsidian ? "#1f1d1a" : isCeladon ? "#315f59" : "#ffffff";
   ctx.fill();
-  if (isObsidian) {
-    ctx.strokeStyle = "rgba(200, 176, 138, 0.42)";
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
-  }
+  ctx.strokeStyle = isObsidian
+    ? "rgba(200, 176, 138, 0.42)"
+    : isCeladon
+    ? "rgba(248, 245, 238, 0.34)"
+    : "rgba(60, 110, 103, 0.28)";
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
 
   const pad = boxSize * 0.1;
   const scale = (boxSize - pad * 2) / 40;
   ctx.translate(x + pad, y + pad);
   ctx.scale(scale, scale);
 
-  const ensoColor = isObsidian ? "#c8b08a" : "#f8f5ee";
-  const cutoutColor = isObsidian ? "#1f1d1a" : "#3a6d66";
+  const ensoColor = isObsidian ? "#c8b08a" : isCeladon ? "#f8f5ee" : "#3c6e67";
+  const cutoutColor = isObsidian ? "#1f1d1a" : isCeladon ? "#315f59" : "#ffffff";
   ctx.fillStyle = ensoColor;
   ctx.fill(new Path2D(GENSHU_ENSO_PATH));
   ctx.fill(new Path2D(GENSHU_TAIJI_PATH));
@@ -95,6 +98,7 @@ function generateAntiqueShareCardPng(
   if (!ctx) return;
 
   const isObsidian = edition === "obsidian";
+  const isCeladon = edition === "celadon";
   const syn = data.masterSynthesis;
   const prof = data.personalProfile;
 
@@ -116,6 +120,25 @@ function generateAntiqueShareCardPng(
         barHigh: "#c8b08a",
         barMid: "#87bcb2",
         barLow: "#dc6046",
+      }
+    : isCeladon
+    ? {
+        outerBg: "#2b544e",
+        cardBg: "#3a6d66",
+        wellBg: "#315f59",
+        borderOuter: "rgba(216, 194, 157, 0.46)",
+        borderInner: "rgba(248, 245, 238, 0.22)",
+        accentLine: "#d8c29d",
+        accentSubtle: "rgba(248, 245, 238, 0.16)",
+        titleInk: "#f8f5ee",
+        bodyInk: "#f8f5ee",
+        mutedInk: "#d8e7e3",
+        brandTone: "#d8c29d",
+        dividerTone: "rgba(216, 194, 157, 0.72)",
+        barTrack: "#2a524c",
+        barHigh: "#d8c29d",
+        barMid: "#a6dfd0",
+        barLow: "#f29482",
       }
     : {
         outerBg: "#e3dcd0",
@@ -391,11 +414,19 @@ export function PersonalDossierPanel({
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
+              onClick={() => generateAntiqueShareCardPng(data, userName, "celadon")}
+              className="text-xs px-3 py-1.5 rounded-md bg-[#3a6d66] text-[#f8f5ee] hover:bg-[#315f59] border border-[#3a6d66] font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+            >
+              <Download className="w-3.5 h-3.5 text-[#d8c29d]" />
+              青瓷底印卡
+            </button>
+            <button
+              type="button"
               onClick={() => generateAntiqueShareCardPng(data, userName, "xuan")}
-              className="text-xs px-3.5 py-1.5 rounded-md btn-secondary font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+              className="text-xs px-3 py-1.5 rounded-md btn-secondary font-semibold inline-flex items-center gap-1.5 cursor-pointer"
             >
               <Download className="w-3.5 h-3.5 tone-brand" />
-              宣紙命格印卡 (PNG)
+              白底宣紙印卡
             </button>
             <button
               type="button"
@@ -403,7 +434,7 @@ export function PersonalDossierPanel({
               className="text-xs px-3.5 py-1.5 rounded-md btn-obsidian-gold font-semibold inline-flex items-center gap-1.5 cursor-pointer"
             >
               <Download className="w-3.5 h-3.5 text-[#c8b08a]" />
-              黑金特仕印卡 (PNG)
+              黑底鎏金印卡
             </button>
           </div>
         }

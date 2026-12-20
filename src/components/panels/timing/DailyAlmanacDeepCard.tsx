@@ -6,7 +6,7 @@ import { computeDailyAlmanacDeep } from "@/lib/engines/almanacDeepEngine";
 import { computeDailyAlmanacGods } from "@/lib/data/almanacDailyGodsDB";
 import { GENSHU_ENSO_PATH, GENSHU_TAIJI_PATH } from "@/components/common/BrandEmblem";
 
-type AlmanacCardEdition = "xuan" | "obsidian";
+type AlmanacCardEdition = "celadon" | "xuan" | "obsidian";
 
 function exportDailyAlmanacCardPng(
   info: ReturnType<typeof computeDailyAlmanacDeep>,
@@ -20,6 +20,7 @@ function exportDailyAlmanacCardPng(
   if (!ctx) return;
 
   const isObsidian = edition === "obsidian";
+  const isCeladon = edition === "celadon";
   const pal = isObsidian
     ? {
         outer: "#11100e",
@@ -32,6 +33,19 @@ function exportDailyAlmanacCardPng(
         muted: "#a8987e",
         brand: "#87bcb2",
         cinnabar: "#dc6046",
+      }
+    : isCeladon
+    ? {
+        outer: "#2b544e",
+        card: "#3a6d66",
+        well: "#315f59",
+        borderOuter: "rgba(216, 194, 157, 0.46)",
+        borderInner: "rgba(248, 245, 238, 0.22)",
+        gold: "#d8c29d",
+        ink: "#f8f5ee",
+        muted: "#d8e7e3",
+        brand: "#a6dfd0",
+        cinnabar: "#f29482",
       }
     : {
         outer: "#e3dcd0",
@@ -78,7 +92,7 @@ function exportDailyAlmanacCardPng(
   const by = 92;
   ctx.beginPath();
   ctx.roundRect(bx, by, box, box, 20);
-  ctx.fillStyle = isObsidian ? "#1f1d1a" : "#3a6d66";
+  ctx.fillStyle = isObsidian ? "#1f1d1a" : isCeladon ? "#315f59" : "#ffffff";
   ctx.fill();
   if (isObsidian) {
     ctx.strokeStyle = "rgba(200, 176, 138, 0.42)";
@@ -89,7 +103,7 @@ function exportDailyAlmanacCardPng(
   const sc = (box - pad * 2) / 40;
   ctx.translate(bx + pad, by + pad);
   ctx.scale(sc, sc);
-  ctx.fillStyle = isObsidian ? "#c8b08a" : "#f8f5ee";
+  ctx.fillStyle = isObsidian ? "#c8b08a" : isCeladon ? "#f8f5ee" : "#3c6e67";
   ctx.fill(new Path2D(GENSHU_ENSO_PATH));
   ctx.fill(new Path2D(GENSHU_TAIJI_PATH));
   ctx.beginPath();
@@ -98,7 +112,7 @@ function exportDailyAlmanacCardPng(
   ctx.fill();
   ctx.beginPath();
   ctx.arc(18.45, 24.76, 1.7, 0, Math.PI * 2);
-  ctx.fillStyle = isObsidian ? "#1f1d1a" : "#3a6d66";
+  ctx.fillStyle = isObsidian ? "#1f1d1a" : isCeladon ? "#315f59" : "#ffffff";
   ctx.fill();
   ctx.restore();
 
@@ -282,11 +296,19 @@ export function DailyAlmanacDeepCard({
         <div className="flex flex-wrap items-center gap-1.5 no-print">
           <button
             type="button"
+            onClick={() => exportDailyAlmanacCardPng(info, gods, "celadon")}
+            className="text-[11px] px-2.5 py-1.5 rounded-md bg-[#3a6d66] text-[#f8f5ee] hover:bg-[#315f59] border border-[#3a6d66] font-semibold inline-flex items-center gap-1 cursor-pointer transition-colors"
+          >
+            <Download className="w-3 h-3 text-[#d8c29d]" />
+            青瓷底日曆卡
+          </button>
+          <button
+            type="button"
             onClick={() => exportDailyAlmanacCardPng(info, gods, "xuan")}
             className="text-[11px] px-2.5 py-1.5 rounded-md btn-secondary font-semibold inline-flex items-center gap-1 cursor-pointer"
           >
             <Download className="w-3 h-3 tone-brand" />
-            宣紙日曆簽卡
+            白底宣紙卡
           </button>
           <button
             type="button"
@@ -294,7 +316,7 @@ export function DailyAlmanacDeepCard({
             className="text-[11px] px-2.5 py-1.5 rounded-md btn-obsidian-gold font-semibold inline-flex items-center gap-1 cursor-pointer"
           >
             <Download className="w-3 h-3 text-[#c8b08a]" />
-            黑金日曆簽卡
+            黑底鎏金卡
           </button>
         </div>
       </div>

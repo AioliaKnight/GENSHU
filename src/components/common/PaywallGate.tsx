@@ -81,7 +81,7 @@ export function PaywallGate({
 
       {/* 2. Natural-Flow Archival Unlock Folio (never clipped on mobile or short panels) */}
       <div className="relative z-10 -mt-5 px-4 sm:px-6 pb-5 sm:pb-6">
-        <div className="relative antique-frame archival-corner-frame rounded-xl p-5 sm:p-6 overflow-hidden">
+        <div className={`relative rounded-xl p-5 sm:p-6 overflow-hidden ${isMasterOnly ? "surface-obsidian-gold" : "antique-frame archival-corner-frame"}`}>
           <CelestialArchivalBackdrop align="right" motif="sumi" />
 
           <div className="relative z-10 space-y-4">
@@ -90,7 +90,7 @@ export function PaywallGate({
               <div className="flex items-start gap-3 min-w-0">
                 <BrandEmblem
                   size={38}
-                  variant={isMasterOnly ? "gold" : "seal"}
+                  variant={isMasterOnly ? "obsidian" : "seal"}
                   className="mt-0.5"
                 />
                 <div className="space-y-1.5 min-w-0">
