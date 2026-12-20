@@ -1,5 +1,15 @@
 # Changelog
 
+## [v12.220] - 2026-12-21
+### Added
+- **正式接通 Supabase Single GENSHU ID 雲端認證與 PostgreSQL RLS 金庫底座**：
+  - **Next.js 16 × `@supabase/ssr` 完整整合**：新增 `src/lib/supabase/{config,client,server,authActions}.ts`、`src/proxy.ts`（自動刷新 SSR Cookie Session）、`src/app/auth/callback/route.ts`（PKCE 驗證碼交換與防開放重導向 `sanitizeReturnTo`）、`src/app/api/account/delete/route.ts`（Apple Guideline 5.1.1(v) 永久刪除帳號與級聯資料端點）與 `src/app/api/supabase/health/route.ts`（唯讀健康檢查）。
+  - **正式雲端 Schema 與嚴格 RLS 上線（`supabase/migrations/`、`supabase/config.jsonc`）**：已推送並啟用 `user_profiles`（含新註冊自動建檔觸發器）、`user_vault_snapshots` 與 `user_entitlements` 三張嚴格 `auth.uid()` RLS 資料表；完成驗證後已正式移除臨時連線測試表 `public.todos` 並恢復正式 Auth 安全設定（Email 確認、60s 寄信節流與 TOTP MFA）。
+  - **前端認證與雙商店相容（`useAuthSession.ts`、`SettingsDrawer.tsx`）**：升級 Supabase Auth 優先並保留既有 Google OAuth Cookie 相容；塔羅設定抽屜支援 Google / Sign in with Apple / Email Magic Link 登入，同時維持免登入純離線體驗與原生 Capacitor 4.8 防護。
+
+### Documentation & Maintenance
+- **刷新離線典籍清單並全面對齊全倉內部文件**：透過 `node scripts/sync-knowledge-db.mjs --manifest-only` 將 `kbManifest.generated.ts` 同步至最新實測基準（**107 座典籍 / 3,471.7 KB / 52,714 行**），並同步消除 `AGENTS.md`、`README.md`、`ARCHITECTURE.md`、`docs/README.md`、`docs/AI_DEVELOPER_GUIDE.md`、`docs/TAROT_APP_ARCHITECTURE.md`、`docs/APP_STORE_COMPLIANCE.md`、`docs/BUSINESS_BLUEPRINT.md`、`docs/PITCH_DECK_SCRIPT.md` 與 `docs/PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md` 中所有過期統計與架構漂移（`SW v56`）。
+
 ## [v12.219] - 2026-12-21
 ### Security & Compliance
 - **全面補齊 `GENSHU | TAROT` 雙系統（Apple App Store × Google Play）商店送審合規防護**：

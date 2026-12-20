@@ -8,6 +8,12 @@ import { TAROT_SOUNDSCAPE_CATALOG } from "../platform/soundscapeEngine";
 import { TarotLogo } from "../brand/TarotLogo";
 import { BrandEmblem } from "@/components/common/BrandEmblem";
 import { notifyAuthSessionChanged, type AuthSessionState } from "@/lib/useAuthSession";
+import { isSupabaseConfigured } from "@/lib/supabase/config";
+import {
+  signInWithSupabaseMagicLink,
+  signInWithSupabaseOAuth,
+  signOutSupabase,
+} from "@/lib/supabase/authActions";
 import {
   Cloud,
   ExternalLink,
@@ -15,6 +21,7 @@ import {
   HelpCircle,
   Home,
   LogOut,
+  Mail,
   Maximize2,
   Moon,
   Music,
@@ -90,9 +97,13 @@ export function SettingsDrawer({
   } = useTarotApp();
 
   const [signingOut, setSigningOut] = useState(false);
+  const [authBusy, setAuthBusy] = useState(false);
+  const [magicEmail, setMagicEmail] = useState("");
+  const [magicSent, setMagicSent] = useState(false);
   const [confirmClearData, setConfirmClearData] = useState(false);
   const [clearingData, setClearingData] = useState(false);
 
+  const supabaseEnabled = isSupabaseConfigured();
   const legalBaseUrl = platform.isNative ? "https://www.genshu.app" : "";
 
   const handleClearLocalTarotData = async () => {
@@ -150,21 +161,63 @@ export function SettingsDrawer({
 
   if (!settingsOpen) return null;
 
-  const handleGoogleSignIn = () => {
+  const handleGoogleSignIn = async () => {
     const returnTo =
       typeof window !== "undefined"
         ? `${window.location.pathname}${window.location.search}`
         : TAROT_APP_CONFIG.standalonePath;
+    if (supabaseEnabled) {
+      setAuthBusy(true);
+      const res = await signInWithSupabaseOAuth("google", returnTo);
+      if (!res.ok) {
+        toast.error(res.error || "Google 登入啟動失敗");
+        setAuthBusy(false);
+      }
+      return;
+    }
     window.location.href = `/api/auth/google?returnTo=${encodeURIComponent(returnTo)}`;
+  };
+
+  const handleAppleSignIn = async () => {
+    const returnTo =
+      typeof window !== "undefined"
+        ? `${window.location.pathname}${window.location.search}`
+        : TAROT_APP_CONFIG.standalonePath;
+    setAuthBusy(true);
+    const res = await signInWithSupabaseOAuth("apple", returnTo);
+    if (!res.ok) {
+      toast.error(res.error || "Apple 登入啟動失敗");
+      setAuthBusy(false);
+    }
+  };
+
+  const handleMagicLinkSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setAuthBusy(true);
+    const returnTo =
+      typeof window !== "undefined"
+        ? `${window.location.pathname}${window.location.search}`
+        : TAROT_APP_CONFIG.standalonePath;
+    const res = await signInWithSupabaseMagicLink(magicEmail, returnTo);
+    setAuthBusy(false);
+    if (res.ok) {
+      setMagicSent(true);
+      toast.success("登入連結已寄出，請至信箱點擊完成登入");
+    } else {
+      toast.error(res.error || "寄送登入連結失敗");
+    }
   };
 
   const handleSignOut = async () => {
     setSigningOut(true);
     try {
-      await fetch("/api/auth/logout", { method: "POST", credentials: "same-origin" });
+      await Promise.allSettled([
+        signOutSupabase(),
+        fetch("/api/auth/logout", { method: "POST", credentials: "same-origin" }),
+      ]);
       notifyAuthSessionChanged(null);
       await onRefreshAuth();
-      toast.success("已登出 Google 帳號");
+      toast.success("已登出帳號");
     } catch {
       toast.error("登出失敗，請稍後再試");
     } finally {
@@ -272,20 +325,62 @@ export function SettingsDrawer({
                 </div>
               </div>
             ) : (
-              <div className="space-y-3">
+              <div className="space-y-2.5">
                 <p className="text-[13px] leading-[1.65] text-[var(--text-secondary)]">
                   {hasParentHost
-                    ? "與玄樞主站共用同一組 Google 帳號，登入後可將塔羅日誌與命盤資料安全備份至您的 Google Drive。"
-                    : "登入 Google 帳號，即可將您的塔羅日誌、收藏牌庫與學習紀錄安全備份至 Google Drive，跨裝置無縫接續。"}
+                    ? "使用單一 GENSHU 帳號登入，即可跨裝置安全同步塔羅日誌、學習紀錄與命盤檔案。"
+                    : "登入 GENSHU 帳號，即可安全跨裝置同步您的塔羅日誌、收藏牌庫與學習紀錄。"}
                 </p>
-                <button
-                  type="button"
-                  onClick={handleGoogleSignIn}
-                  className="w-full inline-flex items-center justify-center gap-2 min-h-[44px] rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card)] text-[13.5px] font-medium text-[var(--text-main)] hover:border-[var(--accent-starlight)] transition-colors"
-                >
-                  <GoogleMarkIcon className="w-4 h-4" />
-                  使用 Google 帳號登入
-                </button>
+                <div className="grid grid-cols-1 gap-2">
+                  <button
+                    type="button"
+                    disabled={authBusy}
+                    onClick={() => void handleGoogleSignIn()}
+                    className="w-full inline-flex items-center justify-center gap-2 min-h-[44px] rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card)] text-[13.5px] font-medium text-[var(--text-main)] hover:border-[var(--accent-starlight)] disabled:opacity-50 transition-colors"
+                  >
+                    <GoogleMarkIcon className="w-4 h-4" />
+                    使用 Google 帳號登入
+                  </button>
+                  {supabaseEnabled && (
+                    <button
+                      type="button"
+                      disabled={authBusy}
+                      onClick={() => void handleAppleSignIn()}
+                      className="w-full inline-flex items-center justify-center gap-2 min-h-[44px] rounded-xl border border-[var(--border-strong)] bg-[#141311] text-[#f7f2e8] text-[13.5px] font-medium hover:opacity-90 disabled:opacity-50 transition-opacity"
+                    >
+                      使用 Apple 帳號登入
+                    </button>
+                  )}
+                </div>
+                {supabaseEnabled && (
+                  <form onSubmit={(e) => void handleMagicLinkSubmit(e)} className="pt-1 space-y-2">
+                    <div className="flex gap-1.5">
+                      <input
+                        type="email"
+                        value={magicEmail}
+                        onChange={(e) => {
+                          setMagicEmail(e.target.value);
+                          if (magicSent) setMagicSent(false);
+                        }}
+                        placeholder="或輸入 Email 接收免密碼登入信"
+                        className="flex-1 min-w-0 min-h-[40px] px-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[16px] sm:text-[12.5px] text-[var(--text-main)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent-starlight)]"
+                      />
+                      <button
+                        type="submit"
+                        disabled={authBusy || !magicEmail.trim()}
+                        className="inline-flex items-center justify-center gap-1 px-3 min-h-[40px] rounded-xl bg-[#284664] text-[#f7f2e8] border border-[#c9a66b]/45 text-[12px] font-medium disabled:opacity-45 shrink-0 touch-manipulation"
+                      >
+                        <Mail className="w-3.5 h-3.5" />
+                        寄送
+                      </button>
+                    </div>
+                    {magicSent && (
+                      <p className="text-[11.5px] text-[#3c6e67]">
+                        已寄出免密碼登入連結，請至信箱點擊確認。
+                      </p>
+                    )}
+                  </form>
+                )}
               </div>
             )}
           </div>

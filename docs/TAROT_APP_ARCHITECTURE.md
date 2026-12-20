@@ -1,7 +1,7 @@
 # GENSHU | TAROT — 獨立塔羅 APP 與 Capacitor 原生打包架構規格書
 
 > **子品牌名稱**：`GENSHU | TAROT`
-> **視覺基準**：`v12.185` 曜石黑 × 鍛面香檳金渾天儀牌背 ＋ `v12.188` 全套 78 張 1909 偉特塔羅零遮擋典藏牌面（`564×846` 內框）
+> **視覺基準**：`v12.185` 曜石黑 × 鍛面香檳金渾天儀牌背 ＋ `v12.203` 全套 78 張無框重繪滿版 1909 偉特塔羅典藏牌面（`800×1200` `2:3`） ＋ `v12.209` CIS v7.5 官窯深花青靛（`#284664`）× 古茶金（`#c9a66b`）× 宣箋米白（`#f7f2e8`）
 > **核心原則**：同源雙殼（Single Core, Dual Shell）—— 內嵌於 `mingli-studio` 主站「塔羅」分頁與 `/tarot`，同時提供純淨獨立入口 `/tarot-app` 與完整 Capacitor（iOS / Android）原生相容架構。
 
 ---
@@ -12,27 +12,38 @@
 
 ```text
 src/features/tarot/
-├── core/                      # 純 TypeScript 引擎與資料庫出口（零 UI、零 Next.js、零 DOM 依賴）
-│   └── index.ts               # 統一匯出 8 座塔羅原典 DB、tarotEngine、dailyTarotEngine、tarotDecisionEngine
-├── platform/                  # Web / PWA / Capacitor 跨平台適配層
-│   ├── types.ts               # Storage / Haptics / Share / Audio / AstroBridge 統一介面
-│   ├── capacitorBridge.ts     # Capacitor 執行環境偵測與原生插件安全掛鉤（無插件時自動降級）
-│   ├── soundscapeEngine.ts    # 純離線 Web Audio 療癒心靈聲景（432Hz 頌缽靜心／星夜弦音／細雨書房）與翻牌／洗牌／鐘鳴／呼吸引導音效
-│   └── webAdapter.ts          # 瀏覽器與 PWA 實作（localStorage、療癒聲景控制、PNG 匯出）
-├── brand/                     # GENSHU | TAROT 專屬品牌資產元件
-│   ├── TarotLogo.tsx          # 向量品牌字標（徽章版／橫式 GENSHU | TAROT／浮水印版）
-│   └── TarotSplashLoader.tsx  # 1.15s 純平面官窯深花青靛（#284664）× 宋代塔羅牌框雙星 × 圓相太極 × 紅寶石樞眼（#b82931）啟動動畫（跟隨母站即時 --bg-page 陽／陰畫布）
-├── views/                     # 五大 App 主頁面與設定抽屜
-│   ├── TodayView.tsx          # 今日：每日一牌抽牌儀式、快速情境入口、連續抽牌與最近紀錄
-│   ├── AtlasView.tsx          # 牌典：全頁式 78 張典藏牌檢索、正逆位翻面與原典象徵解析
-│   ├── AcademyView.tsx        # 學院：新手 3 分鐘導覽、愚人之旅、四元素、宮廷牌與互動認牌測驗
-│   ├── JournalView.tsx        # 日誌：占卜紀錄、復盤筆記、近 30 天元素與常抽牌統計、JSON 備份
-│   └── SettingsDrawer.tsx     # 偏好設定：三款療癒聲景與音量滑桿、抽牌音效、觸覺回饋與逆位開關（已移除多餘啟動動畫設定）
+├── core/                         # 純 TypeScript 引擎與資料庫出口（零 UI、零 Next.js、零 DOM 依賴）
+│   ├── index.ts                  # 統一匯出塔羅原典 DB、tarotEngine、dailyTarotEngine、tarotDecisionEngine
+│   ├── academyCurriculumDB.ts    # 圖像化逆位九式、四層解牌權重階梯、10 組雙元素、16 宮廷矩陣與提問改寫庫
+│   ├── academyQuizDB.ts          # 102 題長度平衡 11 模式認證題庫、三階公正給分與確定性洗牌
+│   ├── achievements.ts           # 24 枚成就勳章、10 段 XP 等級、每日修煉任務與 0–100 精通指數
+│   ├── flashcardSRS.ts           # 5 箱 Leitner/SM-2 間隔記憶排程與答錯自動回流 Box 0
+│   └── lunarRitual.ts            # 離線月相與四時辰聖殿問候運算
+├── platform/                     # Web / PWA / Capacitor 跨平台適配層
+│   ├── types.ts                  # Storage / Haptics / Share / Audio / AstroBridge 統一介面
+│   ├── capacitorBridge.ts        # Capacitor 執行環境偵測與原生插件安全掛鉤（無插件時自動降級）
+│   ├── soundscapeEngine.ts       # 3 軌 AI 原聲無縫雙軌交叉淡入療癒配樂＋Web Audio 離線降級與 Media Session
+│   └── webAdapter.ts             # 瀏覽器與 PWA 實作（localStorage、療癒聲景控制、PNG 匯出）
+├── brand/                        # GENSHU | TAROT 專屬品牌資產元件
+│   ├── TarotLogo.tsx             # 向量品牌字標（徽章版／橫式 GENSHU | TAROT／浮水印版）
+│   └── TarotSplashLoader.tsx     # 四拍純平面官窯深花青靛（#284664）× 圓相太極 × 紅寶石樞眼啟動儀軌
+├── views/                        # 五大 App 主頁面、學院互動實驗室與設定抽屜
+│   ├── TodayView.tsx             # 今日：每日一牌 3D 翻牌、心情反思、連續打卡、快速情境開牌與呼吸環
+│   ├── AtlasView.tsx             # 牌典：全頁式 78 張無框典藏牌、個人筆記、同數／四元素關聯牌與大小字切換
+│   ├── AcademyView.tsx           # 學院：4 分頁學習中樞、11 模式可收合測驗、思維提示與 8 維度段位考
+│   ├── ReversedNineVisualSection.tsx  # 圖像化逆位九式 180° 互動翻轉＋四層解牌權重階梯＋元素尊貴互動區
+│   ├── AcademyResourcesLab.tsx   # 提問改寫教練、本命主牌試算器、八大圖像符號庫與經典書單／開源資源
+│   ├── FlashcardLabSection.tsx   # 3D 間隔記憶翻卡（支援順序／隨機無重複洗牌與逆位視角）
+│   ├── AchievementsSection.tsx   # 24 枚勳章殿堂、78 張熟練度熱度圖與每日任務
+│   ├── LightningQuizPanel.tsx    # 60 秒限時閃電挑戰模式
+│   ├── TripleSpreadQuizPanel.tsx # 三牌敘事整合測驗（支援三階合理給分）
+│   ├── JournalView.tsx           # 日誌：占卜紀錄、復盤筆記、近 30 天元素與常抽牌統計、JSON 備份
+│   └── SettingsDrawer.tsx        # 偏好設定、Supabase Auth（Google/Apple/Email）、法務直達與兩段清除本機資料
 └── app/
-    ├── standaloneConfig.ts    # 子品牌常數、Icon 路徑與 Capacitor 打包配置
-    ├── AppSwitcherMenu.tsx    # 母子 APP 流暢切換選單（內嵌／獨立模式切換與玄樞母站核心專館直達）
-    ├── TarotProvider.tsx      # 設定、占卜日誌、療癒聲景、五分頁導覽與 PlatformAdapter Context
-    └── TarotAppShell.tsx      # 完整五分頁 APP 殼層（桌面側欄／行動底部 5-Tab＋Safe Area）
+    ├── standaloneConfig.ts       # 子品牌常數、Icon 路徑與 Capacitor 打包配置
+    ├── AppSwitcherMenu.tsx       # 母子 APP 流暢切換選單（直客零外洩保護）
+    ├── TarotProvider.tsx         # 設定、日誌、收藏、錯題、SRS、聲景與 PlatformAdapter Context
+    └── TarotAppShell.tsx         # 完整五分頁 APP 殼層（`fixed inset-0` 零底欄留白＋專注模式＋原生 4.8 防護）
 ```
 
 ### 母子站 CIS v7.5 視覺銜接規範（`v12.191`）
@@ -170,3 +181,4 @@ export default config;
 - **v12.217 (SW v53)**: 明確界定三牌並排互動區為「元素尊貴」單點輔助練習並加入**實戰解牌四層權重階梯**（提問牌位 → 圖像原義 → 脈絡逆位 → 元素尊貴輔助）；新增 12 題長度平衡**「找碴避坑（Spot the Misreading）」第 11 種測驗模式**（總題庫 **102 題**、8 維度洗牌段位考）與互動式**「提問改寫教練（Before → After）」**。
 - **v12.218 (SW v54)**: 測驗介面全面升級——行動端可收合 11 模式切換器＋統一進度條、持久化「隨機／順序出題」、作答前非劇透「思維提示」、三階色塊回饋橫幅（天青／茶金／淡朱）與未選選項淡化對焦、雙牌組合完整對接三階合理給分、點擊牌圖直達牌典與桌面鍵盤快捷鍵（`1–4`/`A–D`/`Enter`/`H`）。
 - **v12.219 (SW v55)**: 雙系統（Apple App Store × Google Play）合規強化——原生 Capacitor 自動隱藏網頁 Google OAuth（防範 Apple 4.8）、設定抽屜內建 `/privacy`・`/terms`・`/support` 直達連結＋自我覺察免責聲明＋兩段確認「清除本機塔羅資料」（Apple 5.1.1(v)），並同步將 `GENSHU | TAROT` 納入全站法務頁與 `docs/APP_STORE_COMPLIANCE.md` 送審指南。
+- **v12.220 (SW v56)**: 正式接入 **Supabase Single GENSHU ID**（`src/lib/supabase/*`、`src/proxy.ts`、`/auth/callback`、`DELETE /api/account/delete`）與 PostgreSQL RLS 雲端資料表（`user_profiles`、`user_vault_snapshots`、`user_entitlements`）；`SettingsDrawer.tsx` 與 `useAuthSession.ts` 支援 Google / Sign in with Apple / Email Magic Link 登入並相容免登入純離線模式。

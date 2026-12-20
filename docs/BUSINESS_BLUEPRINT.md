@@ -1,7 +1,7 @@
 # GENSHU · 玄樞｜完整商業藍圖、全站架構盤點、市場競品與募資計畫書（Business Blueprint v3.0）
 
 > **文件定位**：面向創辦人戰略決策、策略合作夥伴與早期投資人（Angel / Pre-Seed / Seed）之機構級商業營運、產品架構與募資計畫書  
-> **對應基準**：GENSHU · 玄樞 `v12.121`（`package.json 12.1.111`｜Next.js 16.5.1 × React 19.1 × TypeScript 5.8 × Tailwind CSS 4.3｜**96 座確定性推演引擎**｜**98 座已稽核古典與白話詞庫模組 3,183.0 KB / 48,723 行**｜**118 座介面面板元件**｜**27 個公開 SEO/GEO 路由 × 16 個 API 端點**｜**活盤實驗室動態心理校準儀式**｜**玄樞雙軌品牌口吻與定心陪伴系統**）  
+> **對應基準**：GENSHU · 玄樞 `v12.220`（`package.json 12.1.210`｜Next.js 16.5.1 × React 19.1 × TypeScript 5.8 × Tailwind CSS 4.3｜**96 座確定性推演引擎**｜**107 座已稽核古典與白話詞庫模組 3,471.7 KB / 52,714 行**｜**118 座介面面板元件**｜**27 個公開 SEO/GEO 路由 × 18 個 API 端點**｜**`GENSHU | TAROT` 獨立子品牌 App（`/tarot-app`）**｜**Supabase Auth + PostgreSQL RLS 雲端帳號底座**｜**活盤實驗室動態心理校準儀式**）  
 > **關聯文件**：[全倉文件總索引 (`docs/README.md`)](./README.md) ｜ [品牌口吻與調性準則 (`BRAND_VOICE_AND_TONE.md`)](./BRAND_VOICE_AND_TONE.md) ｜ [品牌識別指南 (`BRAND_CIS.md`)](../BRAND_CIS.md) ｜ [活盤理論與模型架構 (`LIVING_CHART_THEORY_AND_ARCHITECTURE.md`)](./LIVING_CHART_THEORY_AND_ARCHITECTURE.md) ｜ [12 頁募資簡報講稿 (`PITCH_DECK_SCRIPT.md`)](./PITCH_DECK_SCRIPT.md) ｜ [技術架構總覽 (`ARCHITECTURE.md`)](../ARCHITECTURE.md) ｜ [全平台登入・金流・App 落地規劃 (`PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md`)](./PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md)
 
 ---
@@ -13,7 +13,7 @@
 ### 為什麼現在是投資 GENSHU 的非對稱時間點？
 
 1. **零融資即完成機構級全棧資產（已跨過最昂貴的研發驗證期）**：
-   - 在尚未動用外部資金前，團隊已獨立建成完整純 TypeScript 確定性運算底座：**96 座推演引擎**、**98 座已通過離線稽核的原典與詞庫模組（3,183.0 KB、48,723 行）**、**118 座模組化面板元件**、**27 個公開靜態／混合路由（含 20 座 canonical 專館）**、**16 個後端與機器可讀 API（含 `/api/mcp`、`/llms.txt`、`/llms-full.txt`）**。
+   - 在尚未動用外部資金前，團隊已獨立建成完整純 TypeScript 確定性運算底座：**96 座推演引擎**、**107 座已通過離線稽核的原典與詞庫模組（3,471.7 KB、52,714 行）**、**118 座模組化面板元件**、**`GENSHU | TAROT` 獨立塔羅子品牌 App（`/tarot-app`）**、**27 個公開靜態／混合路由（含 20 座 canonical 專館）**、**18 個後端與機器可讀 API（含 `/api/mcp`、`/llms.txt`、`/llms-full.txt`）**，並已正式接通 **Supabase Auth + PostgreSQL RLS 雲端帳號與金庫資料表**。
    - **本輪募資無須拿來賭「產品做不做得出來」**，而是 100% 投入收費閉環、用戶增長飛輪、雙平台原生 App 與跨區規模化。
 2. **反共識的極致單位經濟（Zero-Token 92%–96% 軟體毛利）**：
    - 市面湧現大量 AI 套殼算命 App，本質為 LLM Prompt 包裝：每百萬次推演皆須向模型大廠支付高昂 Token 成本，且同一生辰反覆詢問常出現干支算錯、節氣漂移與前後矛盾。
@@ -33,11 +33,11 @@
 | 架構層級 | 對應程式碼資產與規模 | 核心能力與商業價值 |
 | :--- | :--- | :--- |
 | **Layer 1｜確定性天文與十脈演算法核心** | `src/lib/engines/`（**96 座引擎**） | 秒級真太陽時（經度＋均時差＋歷史夏令時間防呆）、NASA VSOP87 行星星曆、八字四參合／三層歲運穿透／五階用神決策樹、紫微北派 48 飛星與三代疊宮、周易 64 卦＋梅花易數、京房六爻、奇門 81 格、大六壬、九運玄空飛星、人類圖 BodyGraph、基因天命、卡巴拉 3D 生命之樹、1910 偉特塔羅實圖互動、古盧恩 24 符文、13,073 康熙正字姓名學。 |
-| **Layer 2｜原典語料與白話轉譯層** | `src/lib/data/`（**98 座已稽核原典庫**，`3,183.0 KB`、`48,723 行`） | 包含窮通寶鑑（120）、三命通會（120）、滴天髓（10）、八字神煞（56）、紫微古賦（36）、飛星四化（48）、奇門 81 格、偉特塔羅（78）等原典；另建 `siteWideLexiconDB.ts`（113 組宋風語料＋FNV-1a 防複讀輪替）與 `TRANSIT_TENSION_PROFILES`，將艱澀術語（如 L1/L2/L3 碰撞、先驗／後驗）全面轉譯為一般人秒懂的「微幅波動／變動提醒／轉折高峰」與「本命底圖／測後校準」。 |
+| **Layer 2｜原典語料與白話轉譯層** | `src/lib/data/`（**107 座已稽核原典庫**，`3,471.7 KB`、`52,714 行`） | 包含窮通寶鑑（120）、三命通會（120）、滴天髓（10）、八字神煞（56）、紫微古賦（36）、飛星四化（48）、奇門 81 格、偉特塔羅（78）等原典；另建 `siteWideLexiconDB.ts`（113 組宋風語料＋FNV-1a 防複讀輪替）與 `TRANSIT_TENSION_PROFILES`，將艱澀術語（如 L1/L2/L3 碰撞、先驗／後驗）全面轉譯為一般人秒懂的「微幅波動／變動提醒／轉折高峰」與「本命底圖／測後校準」。 |
 | **Layer 3｜活盤實驗室動態演化引擎** | `src/lib/engines/living-chart/` & `src/components/panels/living-chart/` | 整合四大支柱：`01 未來預測`（30 天 3D 絲帶曲線＋一鍵白話解說抽屜＋3 條可驗證預測）、`02 每日驗證`（15 秒體感打卡＋28 天節氣能量牆＋月度預測準度記分本）、`03 準度校準`（自動浮現 40 題心理儀式彈窗＋40/40 圓相結業儀式＋3 招專屬校準籤卡＋時辰敏銳度檢核）、`04 路線模擬`（三條平行決策路線＋宜居文化共鳴）。 |
 | **Layer 4｜宋瓷五窯統一介面與導覽系統** | `src/components/layout/SiteMasthead.tsx` & `117 座面板元件` | 全站 7 類頁面統一收斂至共用頂部導覽 `SiteMasthead`（`h-14 sm:h-16`、品牌髮絲線、捲動層次、共用快速切換列與最右側陰陽主題切換）；支援「陽・汝窯素宣」與「陰・松煙墨硯」雙極主題，搭配零干擾純平面宋瓷美學與 `⌘K` 全站指令面板。 |
-| **Layer 5｜本機優先隱私與雲端選用同步** | `src/lib/storage.ts` & Google Drive `appDataFolder` | 免註冊即可使用，所有命造檔案、占卜日誌、活盤打卡與心理測驗紀錄預設 100% 留存使用者本機；進階用戶可選用 JSON 匯出備份或登入 Google 帳號同步至個人專屬隱藏空間，落實零廣告、零追蹤。 |
-| **Layer 6｜全站 SEO、GEO 與 AI 事實層** | `robots.ts`、`sitemap.ts`、`seoRoutes.ts`、`/llms.txt`、`/llms-full.txt`、`/api/mcp`（**16 個 API**） | 27 個公開路由皆具備多語系 canonical、動態 OpenGraph 圖卡與互連 Schema.org JSON-LD 圖譜；對外部 AI 搜尋與 Agent 提供零幻覺、可驗證的機器可讀事實介面。 |
+| **Layer 5｜本機優先隱私與雲端選用同步** | `src/lib/storage.ts`、`src/lib/supabase/*` 與 Google Drive `appDataFolder` | 免註冊即可離線使用；已接入 **Supabase Auth（Google / Apple / Email）＋ PostgreSQL RLS（`user_profiles` / `user_vault_snapshots` / `user_entitlements`）** 與 `DELETE /api/account/delete`，並相容 JSON 匯出與個人 Google Drive 隱藏空間備份，落實零廣告、零追蹤。 |
+| **Layer 6｜全站 SEO、GEO 與 AI 事實層** | `robots.ts`、`sitemap.ts`、`seoRoutes.ts`、`/llms.txt`、`/llms-full.txt`、`/api/mcp`（**18 個 API**） | 27 個公開路由皆具備多語系 canonical、動態 OpenGraph 圖卡與互連 Schema.org JSON-LD 圖譜；對外部 AI 搜尋與 Agent 提供零幻覺、可驗證的機器可讀事實介面。 |
 
 ### 2.2 全站 27 個公開路由與轉換漏斗對映表
 
@@ -104,7 +104,7 @@
 - **獨佔右上象限**：X 軸（單一碎片娛樂／AI 機率生成 → **跨東西十脈確定性深度 × 動態心理活盤可驗證**）× Y 軸（傳統老派／晦澀術語恐嚇 → **宋瓷美術館策展品味 × 全站白話親民轉譯**），GENSHU 避開與傳統排盤站拼低價、也避開與 AI 套殼拼 Token 補貼，獨佔高價值空白象限。
 - **六重可防守護城河**：
   1. **Zero-Token 確定性演算底座**：96 座引擎涵蓋秒級真太陽時、NASA VSOP87、八字三層歲運穿透與五階用神仲裁、紫微 48 飛星、河洛理數，單核心零 DOM 依賴直出 Web / iOS / Android / MCP。
-  2. **98 座已稽核原典與防複讀白話詞庫**：`3,183.0 KB` / `48,723 行` 考證原典庫＋13,073 康熙正字庫＋`siteWideLexiconDB` 宋風語料輪替與「微幅波動／變動提醒／轉折高峰」白話包裝，兼顧命理師深度與新手零門檻。
+  2. **107 座已稽核原典與防複讀白話詞庫**：`3,471.7 KB` / `52,714 行` 考證原典庫＋13,073 康熙正字庫＋`siteWideLexiconDB` 宋風語料輪替與「微幅波動／變動提醒／轉折高峰」白話包裝，兼顧命理師深度與新手零門檻。
   3. **活盤實驗室數據複利壁壘**：結合 40 題情境心理校準、40/40 圓相結業儀式、每日 15 秒打卡與月度預測準度記分本，用戶累積越久、專屬模型越準，轉換成本自然拉高。
   4. **三靈獸定心儀式與日常情感陪伴**：借鏡 CHANI 驗證成功的「預測 → 情緒安頓」路徑，以三模式定心儀式與五階靈獸默契把 DAU 轉化為長期生活儀式。
   5. **AI 時代的權威事實層（GEO + MCP + AI 命盤匯出）**：透過 `/llms.txt`、`/llms-full.txt`、Schema.org `@graph`、`/api/mcp` 與一鍵「複製確定性命盤給 AI」，反向成為外部 AI 搜尋與 Agent 的標準天文與典籍事實底座。
@@ -144,7 +144,7 @@
   1. **從「競爭對手」轉化為「大模型上游事實層（Fact Layer via MCP & GEO）」**：透過既有 `POST /api/mcp`（JSON-RPC 2.0 唯讀確定性引擎）、`/llms.txt`、`/llms-full.txt` 與 27 路由 Schema.org `@graph`，主動讓 ChatGPT / Claude / Gemini / Perplexity 引用並呼叫 GENSHU 作為高精度天文與十脈事實底座，把 AI 搜尋流量轉化為免費品牌曝光與回流入口。
   2. **做深「個人長期狀態機」切換成本（Living-Chart State Moat）**：將用戶核心資產沉澱於通用對話框無法取代的 **本機優先個人命造金庫（IndexedDB＋Google Drive 加密同步）**、**40 題心理校準後驗曲線**、**每日 15 秒打卡 × 30 天 3D 預測記分本** 與 **親友合盤關係檔案**；使用越久，個人校準模型越貼合真實生命經驗，自然形成高切換成本。
   3. **107 座原典證據鏈與白話分歧透明化**：堅持「每項結論皆可回溯至具體原典條目與五派共識度」，結合 `siteWideLexiconDB` 防複讀語料與「微幅波動／變動提醒／轉折高峰」一鍵白話解說，同時滿足專業學習者的考證需求與大眾用戶的易讀性。
-  4. **Zero-Token 毛利不對稱定價優勢**：當 AI 套殼競品長期承擔 Token 成本與限額壓力時，GENSHU 以純 TypeScript 離線確定性架構維持 **92%–96% 訂閱毛利**，得以大方提供免費基礎排盤與 98 座白話百科，在獲客漏斗頂層建立壓倒性性價比。
+  4. **Zero-Token 毛利不對稱定價優勢**：當 AI 套殼競品長期承擔 Token 成本與限額壓力時，GENSHU 以純 TypeScript 離線確定性架構維持 **92%–96% 訂閱毛利**，得以大方提供免費基礎排盤與 107 座白話百科，在獲客漏斗頂層建立壓倒性性價比。
 - **防禦檢核指標（KPI）**：GEO / MCP 引流佔自然流量 `>= 15%`；完成活盤 40 題校準並持續打卡 30 天以上之用戶，D90 留存率達一般免費訪客 `>= 2.2 倍`。
 
 #### 威脅 2｜App Store / 社群廣告合規審查（Apple 4.2 原生規範 × Meta / TikTok 玄學限流）
@@ -192,7 +192,7 @@
 
 | 層級 / SKU | 目標受眾 | 定價策略（台灣／海外） | 核心權益與對應權限鍵（`FEATURE_MIN_TIER`） |
 | :--- | :--- | :--- | :--- |
-| **Tier 0｜免費探索版（Free）** | 全體新客 | **NT$0** | 免註冊秒開：個人天賦總覽、東西方前三大核心主題比較、八字／紫微／星盤／人類圖／78 張塔羅基礎盤、活盤實驗室初階體驗、三靈獸日常陪伴、98 座白話百科速查、本機保存 2 組命盤。**目標：30 秒交付 Aha Moment**。 |
+| **Tier 0｜免費探索版（Free）** | 全體新客 | **NT$0** | 免註冊秒開：個人天賦總覽、東西方前三大核心主題比較、八字／紫微／星盤／人類圖／78 張塔羅基礎盤、活盤實驗室初階體驗、三靈獸日常陪伴、107 座白話百科速查、本機保存 2 組命盤。**目標：30 秒交付 Aha Moment**。 |
 | **Tripwire｜單次破冰買斷** | 首次嘗試、尚未綁訂閱用戶 | **NT$199**（雙人三脈深度合盤）<br>**NT$299**（年度完整命書 PDF） | 降低亞洲市場首次付費心理門檻；結帳附 **Order Bump**（加 NT$100 升 Pro 首月，或 7 日內全額折抵年繳）。 |
 | **Engine 1｜深度探索版 Pro（B2C SaaS）** | 自我探索者與命理自學讀者 | **NT$299 / 月**<br>**NT$2,490 / 年**（省 30%）<br>海外 US$9.9/月、US$79/年 | **主力穩定現金流**：解鎖 `pro_strategic_dossier`（未來三年規劃與四季節奏）、`cross_full_dimensions`（六維東西完整對照）、`personal_deep_dossier`、`bazi_classical_citations`、`fortune_kline_full`（45 年 K 線）、`ziwei_huaji_alerts`、`compat_and_timing`（深度合盤與 7 日挑好日）、`unlimited_profiles`（無限組命盤收藏）。 |
 | **Engine 2｜專業顧問版 Master（B2P SaaS）** | 命理師、塔羅師、生涯／情感顧問 | **NT$699 / 月**<br>**NT$5,990 / 年**<br>海外 US$22.9/月、US$199/年 | **高留存生產力工具**：含 Pro 全部權益＋`master_api_playbook` 與 `json_export`，開啟「專業核帳模式」（古籍原文、星盤細節與各派權重明細）、客戶分類金庫與諮詢筆記、**自訂工作室署名顧問級 PDF 命書一鍵匯出**（每位個案節省 60–90 分鐘備課時間）。 |
@@ -297,7 +297,7 @@
 
 | 階段與時程 | Track A：產品與技術 | Track B：商業變現與金流 | Track C：增長、社群與出海 | Track D：團隊、合規與募資里程碑（Gate KPI） |
 | :--- | :--- | :--- | :--- | :--- |
-| **Phase 0（已完成）**<br>2026 Q4（至 `v12.107`） | 96 座引擎、107 座原典與白話詞庫（`48,723 行`）、117 座面板、活盤實驗室四柱重構與 40 題沉浸式心理儀式、全站統一頂部導覽 `SiteMasthead`、白話術語解說系統、13,073 康熙正字庫、三靈獸定心打卡、Google Drive 備份與 PWA | 定價體系（`entitlements.ts`）、權益矩陣與雙平台法務合規頁（`/privacy`・`/terms`・`/support`）完稿 | 27 路由 SEO＋GEO 全站圖譜（`FAQPage`/`HowTo`/`DefinedTermSet`/`WebApplication`）、`robots.ts` AI 爬蟲放行、`/llms.txt`＋`/llms-full.txt` 與宋瓷四窯旗艦行銷頁上線 | 零融資完成核心技術地基與全套自動化回歸驗證；備妥 Business Blueprint v3.0 與 12 頁募資簡報 |
+| **Phase 0（已完成）**<br>2026 Q4（至 `v12.220`） | 96 座引擎、107 座原典與白話詞庫（`3,471.7 KB / 52,714 行`）、`GENSHU | TAROT` 獨立塔羅 App（`/tarot-app`）、Supabase Auth + PostgreSQL RLS 帳號與金庫資料表上線、活盤實驗室 40 題心理儀式、統一頂部導覽 `SiteMasthead`、13,073 康熙正字庫、三靈獸定心打卡與 PWA | 定價體系（`entitlements.ts`）、權益矩陣與雙平台法務合規頁（`/privacy`・`/terms`・`/support`）與 Apple 5.1.1(v) 刪除端點完稿 | 27 路由 SEO＋GEO 全站圖譜（`FAQPage`/`HowTo`/`DefinedTermSet`/`WebApplication`）、`robots.ts` AI 爬蟲放行、`/llms.txt`＋`/llms-full.txt` 與宋瓷四窯旗艦行銷頁上線 | 零融資完成核心技術地基、雲端帳號底座與全套自動化回歸驗證；備妥 Business Blueprint v3.1 與 12 頁募資簡報 |
 | **Phase 1：收費閉環與台灣 PMF**<br>2027 Q1 – Q2 | 接通 Supabase Auth（Google / Apple OAuth）與雲端多裝置檔案同步；導入隱私友善漏斗分析（PostHog / Plausible）；持續優化啟盤與活盤 40 題轉換率 | 上線 Web 藍新金流（台灣）＋ Paddle（海外）；開通 Tripwire（NT$199/299）單次破冰與 Pro / Master 訂閱收款 | 啟動 Threads / IG 日更策展帳號；招募 20–30 位 Founding Master 創始顧問夥伴；推動雙人合盤與活盤結業籤卡裂變 | 送出台灣商標註冊（第 9/14/41/42 類）；**Gate KPI**：前 60 天達成 **100+ 付費會員**、完成 Pre-Seed 交割（NT$800–1,500 萬） |
 | **Phase 2：雙系統 App 與輕文創啟動**<br>2027 Q3 – Q4 | 以 Capacitor 封裝上架 iOS App Store 與 Google Play；上線原生每日吉時推播、鎖屏 Widget 與離線快取；推出垂直單品 `GENSHU · LIVING` 與 `GENSHU · TAROT` | 整合 RevenueCat 跨 Web/iOS/Android 權益同步（申請 15% 小型企業抽成）；上線首波 Made-to-Order 五行水晶手串與棉紙精裝命書預購 | 拓展港澳與星馬華人市場；啟動 15–20 檔 Podcast／生活方式 KOL 深度合作；累積 App Store 首批千則五星好評 | 增聘全端／行動端工程師與品牌增長負責人各 1 名；**Gate KPI**：年底達 **25,000 MAU**、**1,000 付費訂閱**、年化營收突破 **NT$460 萬** |
 | **Phase 3：日本高 ARPU 落地與生態成形**<br>2028 Q1 – Q4 | 完成日語在地化引擎（四柱推命・紫微・占星・塔羅・活盤術語精修）；上線認證導師預約與履約系統；強化 Master 團隊版與客製化命書模板 | 啟動認證導師媒合抽成（18%）；推出 `GENSHU · BAZI` / `ZIWEI` 日文與繁中單品拆包；擴展文創 SKU（香氛／開運印章／聯名禮盒） | 日本市場正式上線（X / Instagram / Note 侘寂內容策展＋日本占術師合作）；擴大台灣與星馬顧問聯盟至 150+ 位 | 啟動日本商標註冊與跨境稅務合規；**Gate KPI**：年底達 **80,000 MAU**、**4,200 付費訂閱**、**MRR ≥ NT$150 萬**、達成損平並啟動 **Seed 輪（USD $1M–$1.5M）** |

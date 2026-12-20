@@ -8,7 +8,7 @@
 
 ## 簡報開場心法（給創辦人的 3 個提醒）
 1. **先定錨品類，別讓投資人以為你在做「算命網站」**：開場 30 秒內對比「傳統算命站」與「AI 套殼算命」，把 GENSHU 定義為 **「零 LLM 邊際成本的確定性自我覺察與文化科技平台（The Human Operating Manual）」**。
-2. **用「已建成的非對稱資產」製造震撼**：直接亮出 98 座已稽核東西方原典與白話詞庫（3,183.0 KB / 48,723 行）、13,073 康熙正字庫、統一頂部導覽 `SiteMasthead`、宋瓷四窯旗艦矩陣（`LIVING / TAROT / BAZI / ZIWEI`）、活盤實驗室 40 題沉浸式心理儀式與書房三靈獸陪伴與定心打卡系統，證明我們拒絕拿 PPT 空談研發，直接已跨過最昂貴的產品打造期。
+2. **用「已建成的非對稱資產」製造震撼**：直接亮出 107 座已稽核東西方原典與白話詞庫（3,471.7 KB / 52,714 行）、13,073 康熙正字庫、`GENSHU | TAROT` 獨立子品牌 App、Supabase Single-ID RLS 雲端帳號底座、統一頂部導覽 `SiteMasthead`、宋瓷四窯旗艦矩陣（`LIVING / TAROT / BAZI / ZIWEI`）、活盤實驗室 40 題沉浸式心理儀式與書房三靈獸陪伴與定心打卡系統，證明我們拒絕拿 PPT 空談研發，直接已跨過最昂貴的產品打造期。
 3. **數據口徑一致**：全場緊扣「Zero-Token 92%–96% 毛利」、「CHANI 驗證的預報→定心留存飛輪」、「台灣 PMF → 日本高 ARPU → 北美出海」三條主軸。
 
 ---
@@ -18,7 +18,7 @@
 - **主標題**：**GENSHU · 玄樞**
 - **副標題**：人類原廠使用說明書 — 零 LLM 成本的東西十脈確定性自知平台
 - **英文主標**：*Architecture of Self, Illuminated · Zero AI Hallucination × East-West Synthesis*
-- **底部標註**：`98 Classical & Narrative DBs · 10-System Deterministic Core · Zero-Token Architecture`
+- **底部標註**：`107 Classical & Narrative DBs · 10-System Deterministic Core · Zero-Token Architecture`
 
 ### 創辦人口語講稿（約 30 秒）
 > 各位好，我是 GENSHU · 玄樞的創辦人。我們的品牌理念是**「一陽一陰謂之道，去繁存真謂之樞」**——**GEN** 代表出生原點與命理新世代，**SHU** 音同百科之「書」，也代表統籌串聯的「中樞」。

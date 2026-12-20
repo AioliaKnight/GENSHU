@@ -27,7 +27,8 @@
 | **全站統一頂部導覽 `SiteMasthead` 與宋瓷四窯旗艦矩陣** | [`src/components/layout/SiteMasthead.tsx`](../src/components/layout/SiteMasthead.tsx) · [`src/components/landing/LandingPageClient.tsx`](../src/components/landing/LandingPageClient.tsx) | `v12.101・v12.105` |
 | **第 98 座詞庫 `siteWideLexiconDB`、白話名詞包裝與 SEO×GEO 27 路由** | [`src/lib/data/siteWideLexiconDB.ts`](../src/lib/data/siteWideLexiconDB.ts) · [`src/app/llms.txt/route.ts`](../src/app/llms.txt/route.ts) | `v12.102–v12.104` |
 | **商業藍圖 v3.1 三大外部威脅防禦方案與社群廣告安全詞庫白名單** | [`docs/BUSINESS_BLUEPRINT.md`](./BUSINESS_BLUEPRINT.md) · [`docs/APP_STORE_COMPLIANCE.md`](./APP_STORE_COMPLIANCE.md) | `v12.106–v12.107` |
-| **離線 PWA 與 Service Worker 升級機制** | [`public/sw.js`](../public/sw.js) · [`src/components/layout/PwaInstallBanner.tsx`](../src/components/layout/PwaInstallBanner.tsx) · [`src/components/layout/PwaServiceWorkerRegistrar.tsx`](../src/components/layout/PwaServiceWorkerRegistrar.tsx) | `v10` 離線快取策略、`SKIP_WAITING` 即時接管與休眠重載保底 |
+| **離線 PWA 與 Service Worker 升級機制** | [`public/sw.js`](../public/sw.js) · [`src/components/layout/PwaInstallBanner.tsx`](../src/components/layout/PwaInstallBanner.tsx) · [`src/components/layout/PwaServiceWorkerRegistrar.tsx`](../src/components/layout/PwaServiceWorkerRegistrar.tsx) | 離線快取策略（版本號以 `public/sw.js` `CACHE_VERSION` 為準）、`SKIP_WAITING` 即時接管與休眠重載保底 |
+| **Supabase Single GENSHU ID、RLS 雲端金庫與帳號刪除** | [`src/lib/supabase/config.ts`](../src/lib/supabase/config.ts) · [`src/proxy.ts`](../src/proxy.ts) · [`src/app/auth/callback/route.ts`](../src/app/auth/callback/route.ts) · [`src/app/api/account/delete/route.ts`](../src/app/api/account/delete/route.ts) · `supabase/migrations/` | `v12.220` `@supabase/ssr` Session 刷新、Google / Apple / Email PKCE 認證、PostgreSQL RLS（`user_profiles` / `user_vault_snapshots` / `user_entitlements`）與 Apple 5.1.1(v) 永久刪除端點 |
 
 ---
 
@@ -39,10 +40,10 @@
 | :--- | :--- |
 | [`.agent/CATALOG.md`](../.agent/CATALOG.md) · [`.agent/workflows/`](../.agent/workflows/) | **Google Antigravity 代理中樞**：14 套 Skill 角色套件包（含 `design-engineering-motion` 與 `surgical-tdd-workflow`）、`.agent/rules/genshu-core.md` 8 條常駐規則與 4 條可執行工作流 |
 | [`AGENTS.md`](../AGENTS.md) | **AI 代理最高契約**：不可違反的工程不變量、CIS v7.5 三基底與七釉規則、變更路由對照表與歷史踩坑速查 |
-| [`docs/AI_DEVELOPER_GUIDE.md`](./AI_DEVELOPER_GUIDE.md) | **完整程式碼圖譜與操作手冊**：5 層單向依賴、6 層 20 頁「UI ↔ Engine ↔ DB」對照矩陣、模組化 `types/` 與拆檔目錄、16 支 API 契約、Playbooks |
+| [`docs/AI_DEVELOPER_GUIDE.md`](./AI_DEVELOPER_GUIDE.md) | **完整程式碼圖譜與操作手冊**：5 層單向依賴、6 層 20 頁「UI ↔ Engine ↔ DB」對照矩陣、模組化 `types/` 與拆檔目錄、18 支 API 與 Supabase Auth 契約、Playbooks |
 | [`docs/NARRATIVE_AND_CONFLICT_ARCHITECTURE.md`](./NARRATIVE_AND_CONFLICT_ARCHITECTURE.md) | **敘事策展 × 跨派系衝突仲裁 × 三層時間縱深規格**：確定性四幕敘事、14 組具名派系衝突裁決協議與本命／大運／流年三層模型 |
 | [`docs/ALGORITHM_SPEC_ATLAS.md`](./ALGORITHM_SPEC_ATLAS.md) | **確定性演算法與公式規格圖譜**：端對端運算管線、東西十脈＋活盤核心公式、硬性數學／古法不變量，以及每項演算法對應的回歸測試編號 |
-| [`docs/TAROT_APP_ARCHITECTURE.md`](./TAROT_APP_ARCHITECTURE.md) | **GENSHU \| TAROT 獨立塔羅 APP 與 Capacitor 原生打包架構**：`src/features/tarot/` 五層解耦邊界、100% 客戶端離線引擎、平台適配層、五分頁 App Shell 與 `/tarot-app` 獨立入口規範 |
+| [`docs/TAROT_APP_ARCHITECTURE.md`](./TAROT_APP_ARCHITECTURE.md) | **GENSHU \| TAROT 獨立塔羅 APP 與 Capacitor 原生打包架構**：`src/features/tarot/` 五層解耦、78 張無框重繪牌面、3 軌 AI 無縫療癒配樂、102 題 11 模式學院＋3D SRS 翻卡＋圖像化逆位九式、Supabase Auth 與雙商店合規規範 |
 | [`docs/MASCOT_COMPANION_AND_RITUAL_SYSTEM.md`](./MASCOT_COMPANION_AND_RITUAL_SYSTEM.md) | **書房三靈獸陪伴與定心打卡成就規格書**：三靈獸角色聖經、零跨物種錯亂鎖定表、51 款靈獸動作圖、18 組宋窯器物圖檔、五階默契解鎖表、480+ 語錄與劇場／等級擴容配額與 20 項本機成就 Schema |
 | [`ARCHITECTURE.md`](../ARCHITECTURE.md) | **系統與商業生態架構白皮書**：Mermaid 高階架構圖、目錄清單、CI/CD 閘門與里程碑演進 |
 | [`CONTRIBUTING.md`](../CONTRIBUTING.md) | **協作與提交流程規範**：環境需求、必跑閘門、Conventional Commits、前端效能與雙主題規範 |

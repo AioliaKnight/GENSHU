@@ -1,13 +1,36 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import type { User } from "@supabase/supabase-js";
 import type { GoogleUserProfile } from "@/lib/auth/sessionCrypto";
+import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 
 export interface AuthSessionState {
   loaded: boolean;
   configured: boolean;
   authenticated: boolean;
+  provider?: "supabase" | "google-legacy" | null;
   user: GoogleUserProfile | null;
+}
+
+function mapSupabaseUser(u: User | null): GoogleUserProfile | null {
+  if (!u || !u.id) return null;
+  const meta = (u.user_metadata || {}) as Record<string, unknown>;
+  const name =
+    (typeof meta.full_name === "string" && meta.full_name.trim()) ||
+    (typeof meta.name === "string" && meta.name.trim()) ||
+    (u.email ? u.email.split("@")[0] : "GENSHU 會員");
+  const picture =
+    (typeof meta.avatar_url === "string" && meta.avatar_url.trim()) ||
+    (typeof meta.picture === "string" && meta.picture.trim()) ||
+    undefined;
+  return {
+    sub: u.id,
+    email: u.email || "",
+    name,
+    picture,
+    emailVerified: Boolean(u.email_confirmed_at),
+  };
 }
 
 const AUTH_HINT_STORAGE_KEY = "genshu_auth_hint_v1";
@@ -91,6 +114,24 @@ export function useAuthSession() {
 
   const refresh = useCallback(async (signal?: AbortSignal) => {
     try {
+      const supabase = createSupabaseBrowserClient();
+      if (supabase) {
+        const { data } = await supabase.auth.getUser();
+        if (signal?.aborted) return;
+        const sbUser = mapSupabaseUser(data?.user ?? null);
+        if (sbUser) {
+          writeCachedAuthUser(sbUser);
+          setSession({
+            loaded: true,
+            configured: true,
+            authenticated: true,
+            provider: "supabase",
+            user: sbUser,
+          });
+          return;
+        }
+      }
+
       const res = await fetch("/api/auth/session", {
         cache: "no-store",
         credentials: "same-origin",
@@ -98,7 +139,11 @@ export function useAuthSession() {
       });
       if (!res.ok) {
         if (!signal?.aborted) {
-          setSession((prev) => ({ ...prev, loaded: true }));
+          setSession((prev) => ({
+            ...prev,
+            loaded: true,
+            configured: prev.configured || Boolean(supabase),
+          }));
         }
         return;
       }
@@ -109,13 +154,19 @@ export function useAuthSession() {
       writeCachedAuthUser(authedUser);
       setSession({
         loaded: true,
-        configured: Boolean(data?.configured),
+        configured: Boolean(supabase) || Boolean(data?.configured),
         authenticated: Boolean(authedUser),
+        provider: authedUser ? "google-legacy" : null,
         user: authedUser,
       });
     } catch {
       if (!signal?.aborted) {
-        setSession((prev) => ({ ...prev, loaded: true }));
+        const supabase = createSupabaseBrowserClient();
+        setSession((prev) => ({
+          ...prev,
+          loaded: true,
+          configured: prev.configured || Boolean(supabase),
+        }));
       }
     }
   }, []);
@@ -161,8 +212,24 @@ export function useAuthSession() {
     document.addEventListener("visibilitychange", onVisibilityChange);
     window.addEventListener(AUTH_CHANGED_EVENT, onAuthChanged);
 
+    const supabase = createSupabaseBrowserClient();
+    const authSub = supabase
+      ? supabase.auth.onAuthStateChange((_event, nextSession) => {
+          const sbUser = mapSupabaseUser(nextSession?.user ?? null);
+          writeCachedAuthUser(sbUser);
+          setSession({
+            loaded: true,
+            configured: true,
+            authenticated: Boolean(sbUser),
+            provider: sbUser ? "supabase" : null,
+            user: sbUser,
+          });
+        })
+      : null;
+
     return () => {
       ctrl.abort();
+      authSub?.data.subscription.unsubscribe();
       window.removeEventListener("pageshow", onPageShow);
       document.removeEventListener("visibilitychange", onVisibilityChange);
       window.removeEventListener(AUTH_CHANGED_EVENT, onAuthChanged);

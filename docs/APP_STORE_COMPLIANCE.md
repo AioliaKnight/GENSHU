@@ -30,8 +30,8 @@
 | **3.1.2 Subscriptions** | 購買前與條款頁須清楚標示實際計費總額與週期、折扣準確度、自動續訂（到期前 24 小時扣款）、取消路徑、回復購買與隱私／條款連結 | `PricingModal.tsx`、`PaywallGate.tsx`、`LandingPageClient.tsx` 定價區與 `/terms#subscriptions` 全數顯眼標示年／月實付總額並對齊 `SUBSCRIPTION_COMPLIANCE_SUMMARY` |
 | **4.2 Minimum Functionality** | 不可為單純套殼網頁；具備離線確定性推演、原生觸控體驗與獨立價值 | 107 座離線原典與白話詞庫（3,471.7 KB、52,714 行）、零網路確定性排盤、Capacitor 原生推播／Haptics 觸覺回饋整合 |
 | **4.3 & 免責聲明** | 命理／占卜類 App 須誠實標示娛樂／自我覺察性質，不得宣稱醫療、心理治療或金融保證 | `/terms`、`CommercialInfoModal` 與全站頁尾明載反宿命論與非醫療／非投資免責聲明（Test #23 守衛） |
-| **4.8 Login Services（iOS 原生上架提醒）** | 若 iOS 原生二進位版本啟用第三方登入（如 Google Sign-In），須同步提供「Sign in with Apple」作為同等選項 | 網頁／PWA 版已實作選用 Google OAuth 2.0 + PKCE；打包 iOS 原生 App 送審時，若保留 Google 登入須一併啟用 Sign in with Apple（或於純離線模式免登入使用） |
-| **5.1.1(i)-(v) Privacy & Deletion** | 明確揭露資料蒐集與用途；提供 App 內與公開網頁之資料／帳號刪除機制 | `/privacy` 完整呈現資料明細表（含選用 Google Drive `appDataFolder` 說明）；工作台 `AccountCloudDialog` 及 `/privacy#data-deletion`、`/support#data-deletion` 內建兩段確認一鍵清除本機資料與永久刪除 Google 雲端備份＋撤銷授權（`DELETE /api/cloud/backup?disconnect=1`）＋ `privacy@genshu.app` 7 工作日刪除 SLA |
+| **4.8 Login Services（iOS 原生上架提醒）** | 若 iOS 原生二進位版本啟用第三方登入（如 Google Sign-In），須同步提供「Sign in with Apple」作為同等選項 | 已接入 **Supabase Auth** 並列支援 **Google / Sign in with Apple / Email Magic Link**（並保留舊版 Google OAuth 相容）；於 Capacitor 原生環境尚未完成 Apple `.p8` 金鑰設定前自動降級為純離線免登入模式 |
+| **5.1.1(i)-(v) Privacy & Deletion** | 明確揭露資料蒐集與用途；提供 App 內與公開網頁之資料／帳號刪除機制 | `/privacy` 完整呈現資料明細表；內建兩段確認一鍵清除本機資料、`DELETE /api/account/delete`（Supabase `auth.users` 永久刪除＋PostgreSQL `ON DELETE CASCADE` 級聯清除 `user_profiles` / `user_vault_snapshots` / `user_entitlements`）、舊版 Google 雲端備份刪除（`DELETE /api/cloud/backup?disconnect=1`）＋ `privacy@genshu.app` 7 工作日刪除 SLA |
 | **5.1.2 / ATT** | 零跨 App 廣告追蹤、不存取 IDFA | 不引入任何第三方廣告 SDK 或追蹤像素；App Store Privacy 標示 **Data Not Used to Track You** |
 
 ### Apple App Privacy Nutrition Labels 填報基準
@@ -102,10 +102,10 @@ npm run test:e2e # 確認 /privacy、/terms、/support 於 Desktop/Mobile × Yan
 針對垂直獨立版塔羅 APP（`/tarot-app` 及其 Capacitor iOS / Android 原生封裝），已於程式碼層完成以下雙系統送審防護：
 
 ### 5.1 程式碼級雙平台合規防護（已內建）
-1. **Apple Guideline 4.8（登入服務規範）自動防護**：
-   - `TarotAppShell.tsx` 與 `SettingsDrawer.tsx` 偵測 `platform.isNative === true`（Capacitor 原生環境）時，自動隱藏網頁版 Google OAuth 登入鈕，切換為**「100% 本機優先免登入模式＋JSON 離線備份」**，避免未並列 Sign in with Apple 或 WebView OAuth 被拒審。
+1. **Apple Guideline 4.8（登入服務規範）自動防護與 Supabase Auth**：
+   - 網頁版已透過 **Supabase Auth**（`src/lib/supabase/authActions.ts`）於 `SettingsDrawer.tsx` 並列支援 Google、Sign in with Apple 與 Email Magic Link 登入；偵測 `platform.isNative === true`（Capacitor 原生環境）時自動隱藏純網頁 OAuth 導轉鈕並切換為**「100% 本機優先免登入模式＋JSON 離線備份」**（待啟用原生 Sign in with Apple 插件與後台 Apple `.p8` 憑證後一鍵開放）。
 2. **Apple Guideline 1.5 / 4.3 / 5.1.1(v) & Google Play 資料刪除**：
-   - `SettingsDrawer.tsx` 內建「隱私政策（`/privacy`）」「服務條款（`/terms`）」「客服支援（`/support`）」一鍵直達連結、明確非醫療／非投資自我覺察免責聲明，以及**兩段確認「清除本機塔羅資料」工具**（同步清除 `localStorage` 與 Capacitor `Preferences` 內所有 `genshu_tarot_*` 紀錄）。
+   - `SettingsDrawer.tsx` 內建「隱私政策（`/privacy`）」「服務條款（`/terms`）」「客服支援（`/support`）」一鍵直達連結、明確非醫療／非投資自我覺察免責聲明，以及**兩段確認「清除本機塔羅資料」工具**（同步清除 `localStorage` 與 Capacitor `Preferences` 內所有 `genshu_tarot_*` 鍵）；若用戶已登入 Supabase 帳號，亦可透過 `DELETE /api/account/delete` 永久級聯刪除雲端帳號與所有 RLS 資料列。
    - `src/lib/legal.ts` 與三個法務頁面已明確將 `GENSHU | TAROT（玄樞塔羅獨立版）` 列為適用產品，確保審核員核對 App 名稱 100% 一致。
 3. **零宿命／零醫療／零外部金流語彙**：
    - 全塔羅模組全面採用「能量狀態／自我覺察／文化學習」語彙，清除所有「吉凶／大凶」宿命論斷言，無任何外部刷卡或加密貨幣導流。
