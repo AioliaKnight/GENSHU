@@ -167,8 +167,16 @@ export function LoginScreenClient() {
       const sp = new URLSearchParams(window.location.search);
       const nextRaw = sp.get("returnTo") || sp.get("next");
       if (nextRaw && nextRaw.startsWith("/") && !nextRaw.startsWith("//")) {
-        setReturnTo(nextRaw);
-        setHasExplicitReturnTo(true);
+        try {
+          const parsedNext = new URL(nextRaw, window.location.origin);
+          ["auth", "authError", "code", "error"].forEach((k) => parsedNext.searchParams.delete(k));
+          const qs = parsedNext.searchParams.toString();
+          setReturnTo(`${parsedNext.pathname}${qs ? `?${qs}` : ""}`);
+          setHasExplicitReturnTo(true);
+        } catch {
+          setReturnTo(nextRaw);
+          setHasExplicitReturnTo(true);
+        }
       }
       const authStatus = sp.get("auth");
       const authError = sp.get("authError");
@@ -452,8 +460,8 @@ export function LoginScreenClient() {
               </div>
             </div>
 
-            {/* Callback Status Pill (only shown when returning from auth) */}
-            {noticeText && (
+            {/* Callback Status Pill (never show an error pill if the user is already signed in) */}
+            {noticeText && !(user && noticeTone === "cinnabar") && (
               <div
                 role="status"
                 className={`w-full justify-center inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium ${

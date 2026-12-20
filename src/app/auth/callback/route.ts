@@ -20,10 +20,14 @@ export async function GET(request: NextRequest) {
   const redirectBase =
     !isLocal && forwardedHost ? `https://${forwardedHost}` : origin;
 
+  const destUrl = new URL(safeNext, redirectBase);
+  ["auth", "authError", "code", "error", "error_code", "error_description"].forEach((k) =>
+    destUrl.searchParams.delete(k)
+  );
+
   const cfg = getSupabasePublicConfig();
 
-  if (code && cfg) {
-    const destUrl = new URL(safeNext, redirectBase);
+  if (cfg) {
     const response = NextResponse.redirect(destUrl, { status: 302 });
     response.headers.set("Cache-Control", "no-store");
 
@@ -40,8 +44,17 @@ export async function GET(request: NextRequest) {
       },
     });
 
-    const { error } = await supabase.auth.exchangeCodeForSession(code);
-    if (!error) {
+    if (code) {
+      const { error } = await supabase.auth.exchangeCodeForSession(code);
+      if (!error) {
+        return response;
+      }
+    }
+
+    // Double-hit / prefetch guard (common on iOS Safari & installed PWAs):
+    // if the user already has a valid session cookie, proceed without an error flash.
+    const { data: existing } = await supabase.auth.getUser().catch(() => ({ data: { user: null } }));
+    if (existing?.user) {
       return response;
     }
   }

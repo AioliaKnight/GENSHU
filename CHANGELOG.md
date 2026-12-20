@@ -1,5 +1,12 @@
 # Changelog
 
+## [v12.226] - 2026-12-21
+### Fixed
+- **修復已登入後仍跳出殘留驗證錯誤／PWA 瞬間離線誤報通知**：
+  - **清除過期 `auth` / `authError` 參數並防範 PWA 雙次導轉（`authActions.ts`、`src/app/auth/callback/route.ts`、`LoginScreenClient.tsx`）**：啟動 OAuth 與回呼導轉前自動剔除殘留的 `?auth=error`／`?authError=`；若 iOS Safari / PWA 重複觸發 `/auth/callback` 導致單次 `code` 已消耗，先核對 `supabase.auth.getUser()`，已登入則直接放行不誤跳錯誤頁。
+  - **已登入狀態絕不彈出登入失敗 Toast（`StudioAppClient.tsx`、`AppHomeClient.tsx`、`LoginScreenClient.tsx`）**：處理 `?auth=error` 前即時核對 Supabase Session，若已有有效登入狀態則靜默清理網址、不再誤彈紅色失敗通知。
+  - **PWA 返回前景防瞬間離線誤報（`PwaInstallBanner.tsx`、`SW v62`）**：針對 iOS / Android PWA 從 OAuth 授權視窗切回瞬間可能觸發的短暫 `offline` 事件加入 `1.5s` 防抖與實況覆核，並為新版更新提示列補上「稍後再更新（×）」關閉鈕。
+
 ## [v12.225] - 2026-12-21
 ### Fixed
 - **根治 Google 登入誤跳舊端點導致「Google 帳號驗證未完成，請重新嘗試」與 `/auth/callback` Cookie／SW 干擾問題**：

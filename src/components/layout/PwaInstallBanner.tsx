@@ -42,13 +42,29 @@ export function PwaInstallBanner() {
     if (typeof window === "undefined") return;
 
     setIsOffline(!navigator.onLine);
+    let offlineDebounceTimer: number | null = null;
+    let confirmedOffline = !navigator.onLine;
     const onOffline = () => {
-      setIsOffline(true);
-      toast.info("已切換至離線閱讀模式・本機命盤與典籍百科皆可正常查閱");
+      if (offlineDebounceTimer !== null) window.clearTimeout(offlineDebounceTimer);
+      // Debounce transient offline events emitted by iOS/Android PWA when returning from OAuth sheets
+      offlineDebounceTimer = window.setTimeout(() => {
+        if (!navigator.onLine) {
+          confirmedOffline = true;
+          setIsOffline(true);
+          toast.info("已切換至離線閱讀模式・本機命盤與典籍百科皆可正常查閱");
+        }
+      }, 1500);
     };
     const onOnline = () => {
+      if (offlineDebounceTimer !== null) {
+        window.clearTimeout(offlineDebounceTimer);
+        offlineDebounceTimer = null;
+      }
       setIsOffline(false);
-      toast.success("網路已恢復連線");
+      if (confirmedOffline) {
+        confirmedOffline = false;
+        toast.success("網路已恢復連線");
+      }
     };
     window.addEventListener("offline", onOffline);
     window.addEventListener("online", onOnline);
@@ -130,6 +146,7 @@ export function PwaInstallBanner() {
     window.addEventListener("appinstalled", onAppInstalled);
 
     return () => {
+      if (offlineDebounceTimer !== null) window.clearTimeout(offlineDebounceTimer);
       unsubInstallPrompt();
       window.removeEventListener(SW_UPDATE_READY_EVENT, onSwUpdateReady);
       mqDesktop.removeEventListener?.("change", updateDeviceType);
@@ -246,15 +263,28 @@ export function PwaInstallBanner() {
                 : "偵測到新版 GENSHU · 玄樞典籍與功能已就緒，點擊立即無縫更新"}
             </span>
           </div>
-          <button
-            type="button"
-            disabled={applyingUpdate}
-            onClick={() => void handleApplyUpdate()}
-            className="relative z-10 min-h-[38px] text-[11.5px] px-3.5 py-1.5 rounded-lg btn-imperial font-bold inline-flex items-center gap-1.5 shrink-0 cursor-pointer touch-manipulation disabled:opacity-75 whitespace-nowrap"
-          >
-            <RefreshCw className={`w-3.5 h-3.5 ${applyingUpdate ? "animate-spin" : ""}`} />
-            {applyingUpdate ? "升級中…" : "立即升級"}
-          </button>
+          <div className="relative z-10 flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              disabled={applyingUpdate}
+              onClick={() => void handleApplyUpdate()}
+              className="min-h-[38px] text-[11.5px] px-3.5 py-1.5 rounded-lg btn-imperial font-bold inline-flex items-center gap-1.5 cursor-pointer touch-manipulation disabled:opacity-75 whitespace-nowrap"
+            >
+              <RefreshCw className={`w-3.5 h-3.5 ${applyingUpdate ? "animate-spin" : ""}`} />
+              {applyingUpdate ? "升級中…" : "立即升級"}
+            </button>
+            {!applyingUpdate && (
+              <button
+                type="button"
+                onClick={() => setUpdateWaiting(false)}
+                aria-label="稍後再更新"
+                title="稍後再更新"
+                className="p-1.5 rounded-lg surface-elevated hover:border-[var(--border-strong)] cursor-pointer"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            )}
+          </div>
         </div>
       )}
 

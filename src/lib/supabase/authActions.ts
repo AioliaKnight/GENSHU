@@ -97,12 +97,27 @@ export function useSupabaseAuthProviders(): SupabaseAuthProviderStatus {
   return status;
 }
 
+function sanitizeNextPath(raw?: string): string {
+  if (typeof window === "undefined") return "/overview";
+  const candidate =
+    raw && raw.startsWith("/") && !raw.startsWith("//")
+      ? raw
+      : `${window.location.pathname}${window.location.search}`;
+  try {
+    const parsed = new URL(candidate, window.location.origin);
+    ["auth", "authError", "code", "error", "error_code", "error_description"].forEach((k) =>
+      parsed.searchParams.delete(k)
+    );
+    const qs = parsed.searchParams.toString();
+    return `${parsed.pathname}${qs ? `?${qs}` : ""}${parsed.hash || ""}`;
+  } catch {
+    return "/overview";
+  }
+}
+
 function buildAuthCallbackUrl(returnTo?: string): string {
   if (typeof window === "undefined") return "/auth/callback";
-  const nextPath =
-    returnTo && returnTo.startsWith("/") && !returnTo.startsWith("//")
-      ? returnTo
-      : `${window.location.pathname}${window.location.search}`;
+  const nextPath = sanitizeNextPath(returnTo);
   const url = new URL("/auth/callback", window.location.origin);
   url.searchParams.set("next", nextPath);
   return url.toString();

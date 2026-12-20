@@ -418,7 +418,13 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
           toast.info("目前尚未設定 Google 雲端憑證，可先使用本機備份檔功能");
           setShowCloudAccount(true);
         } else if (authStatus === "invalid_state" || authStatus === "error") {
-          toast.error("Google 帳號驗證未完成，請重新嘗試");
+          void import("@/lib/supabase/client").then(async ({ createSupabaseBrowserClient }) => {
+            const sb = createSupabaseBrowserClient();
+            const { data } = sb ? await sb.auth.getUser().catch(() => ({ data: { user: null } })) : { data: { user: null } };
+            if (!data?.user) {
+              toast.error("Google 帳號驗證未完成，請重新嘗試");
+            }
+          });
         }
         sp.delete("auth");
         const nextSearch = sp.toString();

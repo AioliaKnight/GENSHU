@@ -528,7 +528,13 @@ export function AppHomeClient() {
           toast.info("可先使用本機備份檔功能");
           setShowCloudDialog(true);
         } else if (authStatus === "error" || authStatus === "invalid_state") {
-          toast.error("Google 驗證未完成，請再試一次");
+          void import("@/lib/supabase/client").then(async ({ createSupabaseBrowserClient }) => {
+            const sb = createSupabaseBrowserClient();
+            const { data } = sb ? await sb.auth.getUser().catch(() => ({ data: { user: null } })) : { data: { user: null } };
+            if (!data?.user) {
+              toast.error("Google 驗證未完成，請再試一次");
+            }
+          });
         }
         sp.delete("auth");
         const cleanQuery = sp.toString();
