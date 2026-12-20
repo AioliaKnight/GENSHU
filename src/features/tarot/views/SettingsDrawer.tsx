@@ -10,17 +10,32 @@ import { BrandEmblem } from "@/components/common/BrandEmblem";
 import { notifyAuthSessionChanged, type AuthSessionState } from "@/lib/useAuthSession";
 import {
   Cloud,
+  ExternalLink,
+  FileText,
+  HelpCircle,
   Home,
   LogOut,
   Maximize2,
   Moon,
   Music,
-  Smartphone,
+  ShieldAlert,
+  ShieldCheck,
   Sun,
+  Trash2,
   Volume2,
   VolumeX,
   X,
 } from "lucide-react";
+
+const TAROT_EXTRA_STORAGE_KEYS = [
+  "genshu_tarot_srs_v1",
+  "genshu_tarot_srs_random_v1",
+  "genshu_tarot_quiz_random_v1",
+  "genshu_tarot_academy_mistakes_v1",
+  "genshu_tarot_achievements_v1",
+  "genshu_tarot_atlas_notes_v1",
+  "genshu_tarot_daily_streak_v1",
+] as const;
 
 interface SettingsDrawerProps {
   authSession: AuthSessionState;
@@ -69,10 +84,54 @@ export function SettingsDrawer({
     setAmbientVolume,
     settingsOpen,
     setSettingsOpen,
+    replaceJournalEntries,
+    resetQuizStats,
     platform,
   } = useTarotApp();
 
   const [signingOut, setSigningOut] = useState(false);
+  const [confirmClearData, setConfirmClearData] = useState(false);
+  const [clearingData, setClearingData] = useState(false);
+
+  const legalBaseUrl = platform.isNative ? "https://www.genshu.app" : "";
+
+  const handleClearLocalTarotData = async () => {
+    setClearingData(true);
+    try {
+      const keysToRemove = new Set<string>([
+        ...Object.values(TAROT_APP_CONFIG.storageKeys),
+        ...TAROT_EXTRA_STORAGE_KEYS,
+      ]);
+      if (typeof window !== "undefined") {
+        for (let i = 0; i < window.localStorage.length; i++) {
+          const k = window.localStorage.key(i);
+          if (k && k.startsWith("genshu_tarot_")) {
+            keysToRemove.add(k);
+          }
+        }
+        keysToRemove.forEach((k) => {
+          try {
+            window.localStorage.removeItem(k);
+          } catch {
+            // ignore
+          }
+        });
+      }
+      await Promise.all(
+        Array.from(keysToRemove).map((k) =>
+          platform.removeItem(k).catch(() => {})
+        )
+      );
+      replaceJournalEntries([]);
+      resetQuizStats();
+      setConfirmClearData(false);
+      toast.success("已永久清除本機所有塔羅日誌、學習與偏好紀錄");
+    } catch {
+      toast.error("清除資料時發生異常，請稍後再試");
+    } finally {
+      setClearingData(false);
+    }
+  };
 
   // Lock background scroll while drawer is open
   useEffect(() => {
@@ -144,7 +203,18 @@ export function SettingsDrawer({
 
         {/* Scrollable Drawer Body */}
         <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-5 py-4 space-y-5">
-          {/* Google Account & Cloud Sync Card */}
+          {/* Account / Privacy-First Storage Card (Native builds hide Web OAuth to satisfy Apple Guideline 4.8) */}
+          {platform.isNative ? (
+            <div className="rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-4 space-y-1.5">
+              <div className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[var(--text-main)]">
+                <ShieldCheck className="w-4 h-4 text-[#3c6e67]" />
+                本機優先隱私保護（免登入使用）
+              </div>
+              <p className="text-[12.5px] leading-[1.65] text-[var(--text-secondary)]">
+                您的塔羅日誌、收藏牌面、記憶翻卡與成就進度均 100% 存放於本機裝置，零追蹤、不上傳伺服器；可隨時於「日誌」匯出 JSON 離線備份。
+              </p>
+            </div>
+          ) : (
           <div className="rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-4 space-y-3">
             <div className="flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[var(--text-main)]">
@@ -219,6 +289,7 @@ export function SettingsDrawer({
               </div>
             )}
           </div>
+          )}
 
           {/* Theme Appearance Switcher */}
           <div className="space-y-2">
@@ -262,7 +333,7 @@ export function SettingsDrawer({
             <div className="flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[var(--text-main)]">
                 <Music className="w-4 h-4 text-[var(--accent-starlight)]" />
-                療癒心靈聲景（離線合成）
+                療癒心靈聲景（三軌離線播放）
               </span>
               <button
                 type="button"
@@ -386,18 +457,91 @@ export function SettingsDrawer({
               </a>
             ))}
 
-          {/* Runtime & Capacitor Status */}
-          <div className="pt-4 border-t border-[var(--border-subtle)] text-[12px] text-[var(--text-muted)] space-y-1">
-            <div className="inline-flex items-center gap-1.5 text-[var(--text-secondary)] font-medium">
-              <Smartphone className="w-4 h-4 text-[var(--accent-starlight)]" />
-              執行環境：
-              {platform.isNative
-                ? `Capacitor 原生 (${platform.runtime})`
-                : "Web / PWA（離線引擎就緒）"}
+          {/* Legal, Privacy & Self-Service Data Deletion (Apple 1.5 / 4.3 / 5.1.1(v) & Google Play Compliance) */}
+          <div className="pt-4 border-t border-[var(--border-subtle)] space-y-3">
+            <div className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[var(--text-main)]">
+              <ShieldCheck className="w-4 h-4 text-[var(--accent-starlight)]" />
+              隱私權、服務條款與資料管理
             </div>
-            <p className="text-[11.5px] text-[var(--text-muted)]">
-              78 張 1909 偉特原典牌面 · 本機與雲端同步就緒
-            </p>
+
+            <div className="grid grid-cols-3 gap-2">
+              <a
+                href={`${legalBaseUrl}/privacy`}
+                target={platform.isNative ? "_blank" : undefined}
+                rel={platform.isNative ? "noopener noreferrer" : undefined}
+                className="inline-flex items-center justify-center gap-1 min-h-[40px] px-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[12px] font-medium text-[var(--text-main)] hover:border-[var(--accent-starlight)] transition-colors"
+              >
+                <ShieldCheck className="w-3.5 h-3.5 text-[var(--accent-starlight)] shrink-0" />
+                <span>隱私政策</span>
+              </a>
+              <a
+                href={`${legalBaseUrl}/terms`}
+                target={platform.isNative ? "_blank" : undefined}
+                rel={platform.isNative ? "noopener noreferrer" : undefined}
+                className="inline-flex items-center justify-center gap-1 min-h-[40px] px-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[12px] font-medium text-[var(--text-main)] hover:border-[var(--accent-starlight)] transition-colors"
+              >
+                <FileText className="w-3.5 h-3.5 text-[var(--accent-gold)] shrink-0" />
+                <span>服務條款</span>
+              </a>
+              <a
+                href={`${legalBaseUrl}/support`}
+                target={platform.isNative ? "_blank" : undefined}
+                rel={platform.isNative ? "noopener noreferrer" : undefined}
+                className="inline-flex items-center justify-center gap-1 min-h-[40px] px-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[12px] font-medium text-[var(--text-main)] hover:border-[var(--accent-starlight)] transition-colors"
+              >
+                <HelpCircle className="w-3.5 h-3.5 text-[#3c6e67] shrink-0" />
+                <span>客服支援</span>
+                {platform.isNative && <ExternalLink className="w-2.5 h-2.5 opacity-70" />}
+              </a>
+            </div>
+
+            {/* 2-Step Self-Service Local Data Deletion (Apple 5.1.1(v) / Google Play Data Deletion) */}
+            {confirmClearData ? (
+              <div className="rounded-xl bg-[#b04038]/8 border border-[#b04038]/35 p-3 space-y-2.5">
+                <div className="flex items-start gap-2 text-[12px] text-[#b04038] font-medium leading-relaxed">
+                  <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5" />
+                  <span>
+                    確認永久清除此裝置內所有塔羅日誌、收藏、記憶翻卡、測驗與成就紀錄？此動作無法復原。
+                  </span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    disabled={clearingData}
+                    onClick={() => void handleClearLocalTarotData()}
+                    className="flex-1 min-h-[40px] px-3 rounded-xl bg-[#b04038] text-[#f7f2e8] text-[12.5px] font-semibold disabled:opacity-50 touch-manipulation"
+                  >
+                    {clearingData ? "清除中…" : "確認永久清除"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setConfirmClearData(false)}
+                    className="min-h-[40px] px-3.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[12.5px] font-medium text-[var(--text-secondary)] touch-manipulation"
+                  >
+                    取消
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setConfirmClearData(true)}
+                className="w-full inline-flex items-center justify-center gap-1.5 min-h-[42px] rounded-xl border border-[#b04038]/40 bg-[var(--bg-reading-well)] text-[12.5px] font-medium text-[#b04038] hover:border-[#b04038] transition-colors touch-manipulation"
+              >
+                <Trash2 className="w-3.5 h-3.5" />
+                清除本機塔羅資料
+              </button>
+            )}
+
+            {/* Non-Medical / Non-Financial Self-Reflection Disclaimer */}
+            <div className="rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-3 text-[11.5px] leading-[1.65] text-[var(--text-muted)] space-y-1">
+              <p className="font-medium text-[var(--text-secondary)]">
+                GENSHU | TAROT · 1909 偉特原典自我覺察與文化學習工具
+              </p>
+              <p>
+                所有牌陣解讀與學院內容僅供文化研究、自我探索與思緒整理參考，不構成醫療診斷、心理治療、法律或投資建議；您對自身選擇始終保有完整決定權。
+              </p>
+            </div>
           </div>
         </div>
       </div>

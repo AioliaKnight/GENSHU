@@ -246,50 +246,52 @@ function TarotAppShellInner() {
               </span>
             </button>
 
-            {/* Standalone Mode: Google Account Button + Desktop Theme Toggle */}
+            {/* Standalone Mode: Web Google Account Button (Hidden in Native Capacitor to satisfy Apple 4.8) + Desktop Theme Toggle */}
             {mode === "standalone" && (
               <>
-                {session.user ? (
-                  <button
-                    type="button"
-                    onClick={() => setAccountDialogOpen(true)}
-                    title={`已登入 ${session.user.name} · 管理 Google 帳號與雲端同步`}
-                    className="inline-flex items-center gap-1.5 h-9 pl-1.5 pr-2 sm:pr-2.5 rounded-xl border border-[var(--accent-starlight)]/45 bg-[var(--bg-card-elevated)] hover:border-[var(--accent-starlight)] text-[12.5px] font-medium text-[var(--text-main)] transition-colors touch-manipulation"
-                  >
-                    {session.user.picture && !avatarBroken ? (
-                      <img
-                        src={session.user.picture}
-                        alt={session.user.name}
-                        referrerPolicy="no-referrer"
-                        onError={() => setAvatarBroken(true)}
-                        className="w-6 h-6 rounded-full object-cover border border-[var(--border-strong)]"
-                      />
-                    ) : (
-                      <span className="w-6 h-6 rounded-full bg-[#284664] text-[#f7f2e8] text-[11px] font-semibold flex items-center justify-center">
-                        {userInitial}
+                {!platform.isNative && (
+                  session.user ? (
+                    <button
+                      type="button"
+                      onClick={() => setAccountDialogOpen(true)}
+                      title={`已登入 ${session.user.name} · 管理 Google 帳號與雲端同步`}
+                      className="inline-flex items-center gap-1.5 h-9 pl-1.5 pr-2 sm:pr-2.5 rounded-xl border border-[var(--accent-starlight)]/45 bg-[var(--bg-card-elevated)] hover:border-[var(--accent-starlight)] text-[12.5px] font-medium text-[var(--text-main)] transition-colors touch-manipulation"
+                    >
+                      {session.user.picture && !avatarBroken ? (
+                        <img
+                          src={session.user.picture}
+                          alt={session.user.name}
+                          referrerPolicy="no-referrer"
+                          onError={() => setAvatarBroken(true)}
+                          className="w-6 h-6 rounded-full object-cover border border-[var(--border-strong)]"
+                        />
+                      ) : (
+                        <span className="w-6 h-6 rounded-full bg-[#284664] text-[#f7f2e8] text-[11px] font-semibold flex items-center justify-center">
+                          {userInitial}
+                        </span>
+                      )}
+                      <span className="hidden sm:inline max-w-[82px] truncate">
+                        {session.user.name}
                       </span>
-                    )}
-                    <span className="hidden sm:inline max-w-[82px] truncate">
-                      {session.user.name}
-                    </span>
-                    <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-jade)]" />
-                  </button>
-                ) : session.loaded ? (
-                  <button
-                    type="button"
-                    onClick={() => setAccountDialogOpen(true)}
-                    aria-label="登入 Google 帳號"
-                    title="登入 Google 帳號與雲端同步"
-                    className="inline-flex items-center justify-center gap-1.5 h-9 min-w-[36px] px-2 sm:px-2.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] hover:border-[var(--accent-starlight)] text-[12.5px] font-medium text-[var(--text-main)] transition-colors touch-manipulation"
-                  >
-                    <LogIn className="w-4 h-4 sm:w-3.5 sm:h-3.5 text-[var(--accent-starlight)]" />
-                    <span className="hidden sm:inline">登入</span>
-                  </button>
-                ) : (
-                  <span
-                    aria-busy="true"
-                    className="w-9 sm:w-14 h-9 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)]/65 animate-pulse"
-                  />
+                      <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-jade)]" />
+                    </button>
+                  ) : session.loaded ? (
+                    <button
+                      type="button"
+                      onClick={() => setAccountDialogOpen(true)}
+                      aria-label="登入 Google 帳號"
+                      title="登入 Google 帳號與雲端同步"
+                      className="inline-flex items-center justify-center gap-1.5 h-9 min-w-[36px] px-2 sm:px-2.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] hover:border-[var(--accent-starlight)] text-[12.5px] font-medium text-[var(--text-main)] transition-colors touch-manipulation"
+                    >
+                      <LogIn className="w-4 h-4 sm:w-3.5 sm:h-3.5 text-[var(--accent-starlight)]" />
+                      <span className="hidden sm:inline">登入</span>
+                    </button>
+                  ) : (
+                    <span
+                      aria-busy="true"
+                      className="w-9 sm:w-14 h-9 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)]/65 animate-pulse"
+                    />
+                  )
                 )}
 
                 <button

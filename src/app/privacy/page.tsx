@@ -30,7 +30,7 @@ export default function PrivacyPolicyPage() {
       activePage="privacy"
       eyebrow="PRIVACY POLICY · 隱私權保護政策"
       title="隱私權保護政策與資料安全說明"
-      subtitle="GENSHU · 玄樞（以下稱「本服務」）採本機優先、最小化資料處理與零廣告追蹤設計。本政策完整公開我們於 Web、PWA、iOS（App Store）與 Android（Google Play）平台對資料的處理方式、權限用途與您的自主刪除權利。"
+      subtitle={`本政策適用於 ${LEGAL_META.coveredProducts}（以下合稱「本服務」），採本機優先、最小化資料處理與零廣告追蹤設計，完整公開我們於 Web、PWA、iOS（App Store）與 Android（Google Play）平台對資料的處理方式、權限用途與您的自主刪除權利。`}
     >
       {/* 1. Core Privacy Highlights */}
       <section className="surface-card rounded-2xl p-5 sm:p-6 border border-[var(--border-subtle)] space-y-4">

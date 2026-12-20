@@ -1,5 +1,12 @@
 # Changelog
 
+## [v12.219] - 2026-12-21
+### Security & Compliance
+- **全面補齊 `GENSHU | TAROT` 雙系統（Apple App Store × Google Play）商店送審合規防護**：
+  - **Apple Guideline 4.8 原生登入防護（`TarotAppShell.tsx`、`SettingsDrawer.tsx`）**：於 Capacitor 原生環境（`platform.isNative`）自動隱藏網頁版 Google OAuth 登入鈕，切換為純離線免登入本機優先提示卡片，避免 iOS 未並列 Sign in with Apple 或 WebView OAuth 被拒審。
+  - **Apple 1.5 / 4.3 / 5.1.1(v) 與 Google Play 資料刪除（`SettingsDrawer.tsx`）**：設定抽屜新增「隱私政策（`/privacy`）」「服務條款（`/terms`）」「客服支援（`/support`）」三鍵直達、明確自我覺察與非醫療／非投資免責聲明，以及**兩段確認「清除本機塔羅資料」工具**（同步清除 `localStorage` 與 Capacitor `Preferences` 全數 `genshu_tarot_*` 鍵），並移除消費者端不應外洩的開發環境字串與過期「離線合成」文案。
+  - **法務單一來源與合規文件同步（`src/lib/legal.ts`、`/privacy`、`/terms`、`/support`、`docs/APP_STORE_COMPLIANCE.md`）**：明確將 `GENSHU | TAROT（玄樞塔羅獨立版）` 列入官方隱私／條款／支援適用產品與 FAQ、更新 107 座典籍最新統計，並新增第五節 `GENSHU | TAROT` 雙平台上架填報表與 Apple Review Notes 送審範本（`SW v55`）。
+
 ## [v12.218] - 2026-12-21
 ### Improved
 - **全面優化塔羅學院測驗 UI 與互動體驗（`AcademyView.tsx`、`TripleSpreadQuizPanel.tsx`）**：

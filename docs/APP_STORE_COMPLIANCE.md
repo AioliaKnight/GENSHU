@@ -28,7 +28,7 @@
 | **2.3.7 / 4.1 Trademarks** | 中繼資料與介面文案不得暗示未授權之第三方機構或品牌背書（如 `NASA`、`ChatGPT`） | 全站中繼資料、Manifest、OG 卡與 UI 統一改用「VSOP87 高精度天文星曆」與中性說明（Test #30 守衛） |
 | **3.1.1 In-App Purchase** | iOS 內數位訂閱須走 Apple StoreKit（經 RevenueCat），嚴禁導流外部刷卡／加密支付，且須提供「回復購買」按鈕 | `PricingModal.tsx` 與 `PaywallGate.tsx` 移除加密支付與外部金流導流按鈕並內建「回復購買」鍵；iOS 原生封裝啟用 StoreKit / RevenueCat |
 | **3.1.2 Subscriptions** | 購買前與條款頁須清楚標示實際計費總額與週期、折扣準確度、自動續訂（到期前 24 小時扣款）、取消路徑、回復購買與隱私／條款連結 | `PricingModal.tsx`、`PaywallGate.tsx`、`LandingPageClient.tsx` 定價區與 `/terms#subscriptions` 全數顯眼標示年／月實付總額並對齊 `SUBSCRIPTION_COMPLIANCE_SUMMARY` |
-| **4.2 Minimum Functionality** | 不可為單純套殼網頁；具備離線確定性推演、原生觸控體驗與獨立價值 | 98 座離線原典與白話詞庫（3,183.0 KB、48,723 行）、零網路確定性排盤、Capacitor 原生推播／WidgetKit／Haptics 觸覺回饋整合 |
+| **4.2 Minimum Functionality** | 不可為單純套殼網頁；具備離線確定性推演、原生觸控體驗與獨立價值 | 107 座離線原典與白話詞庫（3,471.7 KB、52,714 行）、零網路確定性排盤、Capacitor 原生推播／Haptics 觸覺回饋整合 |
 | **4.3 & 免責聲明** | 命理／占卜類 App 須誠實標示娛樂／自我覺察性質，不得宣稱醫療、心理治療或金融保證 | `/terms`、`CommercialInfoModal` 與全站頁尾明載反宿命論與非醫療／非投資免責聲明（Test #23 守衛） |
 | **4.8 Login Services（iOS 原生上架提醒）** | 若 iOS 原生二進位版本啟用第三方登入（如 Google Sign-In），須同步提供「Sign in with Apple」作為同等選項 | 網頁／PWA 版已實作選用 Google OAuth 2.0 + PKCE；打包 iOS 原生 App 送審時，若保留 Google 登入須一併啟用 Sign in with Apple（或於純離線模式免登入使用） |
 | **5.1.1(i)-(v) Privacy & Deletion** | 明確揭露資料蒐集與用途；提供 App 內與公開網頁之資料／帳號刪除機制 | `/privacy` 完整呈現資料明細表（含選用 Google Drive `appDataFolder` 說明）；工作台 `AccountCloudDialog` 及 `/privacy#data-deletion`、`/support#data-deletion` 內建兩段確認一鍵清除本機資料與永久刪除 Google 雲端備份＋撤銷授權（`DELETE /api/cloud/backup?disconnect=1`）＋ `privacy@genshu.app` 7 工作日刪除 SLA |
@@ -94,3 +94,37 @@ npm run test:e2e # 確認 /privacy、/terms、/support 於 Desktop/Mobile × Yan
 - **低敏感著陸頁分流**：付費廣告優先導向 `/living-chart`（活盤心理校準體驗）、`/brand`（品牌文化與美學理念）或 `/onboarding`（3 分鐘個人出廠手冊導覽），避免直接以高密度傳統術數術語頁面投廣。
 - **程式碼級自動化詞彙稽核**：結合專案內建 `scripts/tests/04-editorial-guards.mjs`（零恐嚇詞彙、零宿命斷語、零浮誇 Emoji），確保產品頁面本身符合廣告平台落地頁審查標準。
 - **申訴標準立場聲明**：若偶發演算法誤判，於申訴表單中統一聲明產品屬性為「**結合天文星曆計算、公領域文化典籍資料庫與現代心理量表之自我覺察工具，無任何醫療、金融或超自然療效承諾**」，並附上 `/privacy` 與 `/terms` 免責聲明連結。
+
+---
+
+## 5. `GENSHU | TAROT`（`app.genshu.tarot`）獨立雙平台上架合規核對表
+
+針對垂直獨立版塔羅 APP（`/tarot-app` 及其 Capacitor iOS / Android 原生封裝），已於程式碼層完成以下雙系統送審防護：
+
+### 5.1 程式碼級雙平台合規防護（已內建）
+1. **Apple Guideline 4.8（登入服務規範）自動防護**：
+   - `TarotAppShell.tsx` 與 `SettingsDrawer.tsx` 偵測 `platform.isNative === true`（Capacitor 原生環境）時，自動隱藏網頁版 Google OAuth 登入鈕，切換為**「100% 本機優先免登入模式＋JSON 離線備份」**，避免未並列 Sign in with Apple 或 WebView OAuth 被拒審。
+2. **Apple Guideline 1.5 / 4.3 / 5.1.1(v) & Google Play 資料刪除**：
+   - `SettingsDrawer.tsx` 內建「隱私政策（`/privacy`）」「服務條款（`/terms`）」「客服支援（`/support`）」一鍵直達連結、明確非醫療／非投資自我覺察免責聲明，以及**兩段確認「清除本機塔羅資料」工具**（同步清除 `localStorage` 與 Capacitor `Preferences` 內所有 `genshu_tarot_*` 紀錄）。
+   - `src/lib/legal.ts` 與三個法務頁面已明確將 `GENSHU | TAROT（玄樞塔羅獨立版）` 列為適用產品，確保審核員核對 App 名稱 100% 一致。
+3. **零宿命／零醫療／零外部金流語彙**：
+   - 全塔羅模組全面採用「能量狀態／自我覺察／文化學習」語彙，清除所有「吉凶／大凶」宿命論斷言，無任何外部刷卡或加密貨幣導流。
+
+### 5.2 商店後台填報基準（V1.0 純離線免費版）
+| 欄位 | Apple App Store Connect | Google Play Console |
+| :--- | :--- | :--- |
+| **App 名稱 / Bundle ID** | `GENSHU \| TAROT`（`app.genshu.tarot`） | `GENSHU \| TAROT`（`app.genshu.tarot`） |
+| **主要分類** | Lifestyle（生活風格）或 Reference（參考工具） | Lifestyle（生活風格） |
+| **年齡分級** | `4+`（無暴力、無成人、無賭博、無外部 UGC） | `Everyone / 普遍級`（IARC 問卷全無敏感項目） |
+| **隱私標籤 / 資料安全** | **Data Not Collected**（若 V1.0 全免登入、全本機、零分析 SDK） | **不收集或分享使用者資料**；資料刪除網址填 `https://www.genshu.app/privacy#data-deletion` |
+| **權限清單** | 預設零敏感權限（僅未來啟用每日抽牌本地提醒時申請 `UserNotifications`） | 僅可選 `POST_NOTIFICATIONS`（Android 13+ 本地提醒），零相機／定位／聯絡人權限 |
+
+### 5.3 Apple App Review Notes 送審範本（可直接貼上）
+> **App Overview**: GENSHU | TAROT is a 100% offline-capable cultural reference, self-reflection journal, and Rider-Waite-Smith (1909 public-domain artwork) learning studio. It is strictly for personal mindfulness, symbolic study, and cultural education — it makes no medical, psychological therapy, legal, or financial claims.
+>
+> **Offline Verification Steps (Guideline 4.2)**:
+> 1. Enable Airplane Mode on the test device.
+> 2. Open the app: tap **Today (今日)** to draw the daily card with 3D flip & haptics, and toggle the offline ambient soundscape.
+> 3. Tap **Divination (占卜)** to perform any 1-to-6 card spread completely offline and save to **Journal (日誌)**.
+> 4. Tap **Atlas (牌典)** to browse all 78 cards offline with personal notes, and **Academy (學院)** to practice 3D SRS flashcards, Visual 9 Reversed Methods, and the 102-question interactive quiz.
+> 5. Tap **Settings (設定)** to verify Privacy Policy, Terms of Service, Support links, and the 2-step **Clear Local Tarot Data** tool. No account login is required.

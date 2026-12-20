@@ -35,7 +35,7 @@ export default function SupportPage() {
       activePage="support"
       eyebrow="APP SUPPORT · 支援與資料刪除中心"
       title="客服支援、訂閱管理與資料刪除"
-      subtitle="無論您是在 Web、iOS 或 Android 使用 GENSHU · 玄樞，皆可於本頁快速查詢訂閱取消與回復購買步驟、排盤常見問題，或直接一鍵清除本機所有個人資料。"
+      subtitle={`無論您是在 Web、iOS 或 Android 使用 ${LEGAL_META.coveredProducts}，皆可於本頁快速查詢訂閱取消與回復購買步驟、排盤與塔羅常見問題，或直接一鍵清除本機所有個人資料。`}
     >
       {/* 1. Direct Contact & SLA Cards */}
       <section className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">

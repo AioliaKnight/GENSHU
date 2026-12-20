@@ -28,7 +28,7 @@ export default function TermsOfServicePage() {
       activePage="terms"
       eyebrow="TERMS OF SERVICE · 服務條款與訂閱規範"
       title="服務條款、自動續訂規範與免責聲明"
-      subtitle="歡迎使用 GENSHU · 玄樞（以下稱「本服務」）。當您瀏覽網頁、安裝 PWA 或透過 Apple App Store／Google Play 使用本服務時，即表示您已閱讀並同意本條款之規範。"
+      subtitle={`歡迎使用 ${LEGAL_META.coveredProducts}（以下合稱「本服務」）。當您瀏覽網頁、安裝 PWA 或透過 Apple App Store／Google Play 使用本服務時，即表示您已閱讀並同意本條款之規範。`}
     >
       {/* 1. Nature of Service & Non-Medical / Non-Financial Disclaimer */}
       <section className="surface-card rounded-2xl p-5 sm:p-6 border border-[var(--border-subtle)] space-y-4">

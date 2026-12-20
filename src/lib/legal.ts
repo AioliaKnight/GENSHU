@@ -12,12 +12,13 @@ import { KB_MANIFEST } from "@/lib/data/kbManifest.generated";
 
 export const LEGAL_META = {
   brandName: "GENSHU · 玄樞",
+  coveredProducts: "GENSHU · 玄樞（旗艦版）與 GENSHU | TAROT（玄樞塔羅獨立版）",
   operatorName: "GENSHU · 玄樞產品團隊",
   officialDomain: "https://www.genshu.app",
   supportEmail: "support@genshu.app",
   privacyEmail: "privacy@genshu.app",
   effectiveDate: "2026-12-17",
-  lastUpdated: "2026-12-17",
+  lastUpdated: "2026-12-21",
   deletionResponseSla: "7 個工作日內",
   supportResponseSla: "2 個工作日內",
   minimumAgeGlobal: 13,
@@ -48,11 +49,11 @@ export const DATA_SAFETY_MATRIX: DataSafetyRow[] = [
     sharedOrSold: "絕不共享、絕不出售、絕不用於廣告追蹤",
   },
   {
-    category: "收藏命造、占卜與活盤紀錄",
-    examples: "親友檔案清單、塔羅／盧恩／六爻日誌、私人備註與日常狀態回饋",
-    purpose: "方便您於本機快速切換檔案、回顧歷史紀錄與匯出備份",
-    storageAndRetention: "100% 存放於您裝置的本機資料庫，您可隨時一鍵匯出或永久清除",
-    linkedToIdentity: "僅存本機裝置",
+    category: "收藏命造、占卜日誌與塔羅學習紀錄",
+    examples: "親友檔案清單、塔羅／盧恩／六爻日誌、塔羅牌典個人筆記、學院測驗／記憶翻卡（SRS）／成就進度與日常回饋",
+    purpose: "方便您於本機快速切換檔案、回顧占卜歷史、追蹤學習進度與匯出備份",
+    storageAndRetention: "100% 存放於您個人裝置之本機儲存空間（含 iOS/Android App 安全偏好儲存），您可隨時一鍵匯出或永久清除",
+    linkedToIdentity: "僅存本機裝置，不傳送至任何外部伺服器",
     sharedOrSold: "絕不共享、絕不出售",
   },
   {
@@ -129,7 +130,7 @@ export const DATA_DELETION_STEPS = [
     step: "01",
     title: "應用程式與網頁內一鍵清除本機資料（立即生效）",
     detail:
-      "點擊下方「一鍵清除本機所有資料」按鈕，或於工作台「生辰命造工坊 → 清除本機記憶」／「典籍百科 → 資料庫管理」執行清空，系統將立即永久刪除您裝置內的所有命造檔案、占卜日誌、活盤紀錄與偏好設定。",
+      "點擊下方「一鍵清除本機所有資料」按鈕，或於玄樞工作台「生辰命造工坊 → 清除本機記憶」、GENSHU | TAROT「設定 → 清除本機塔羅資料」執行清空，系統將立即永久刪除您裝置內的所有檔案、占卜日誌、學習進度與偏好設定。",
   },
   {
     step: "02",
@@ -147,7 +148,7 @@ export const DATA_DELETION_STEPS = [
 export const DISCLAIMER_HIGHLIGHTS = [
   {
     title: "自我覺察與文化研究定位",
-    body: "GENSHU · 玄樞提供之天文曆法計算、古典典籍對照與東西十脈分析，屬於文化研究、自我探索與生活節奏參考工具，旨在協助使用者整理思路與覺察個人慣性。",
+    body: "GENSHU · 玄樞及 GENSHU | TAROT（玄樞塔羅）提供之天文曆法計算、1909 偉特塔羅典籍學習與東西方文化符號對照，屬於文化研究、自我探索與生活節奏參考工具，旨在協助使用者整理思路與覺察個人慣性。",
   },
   {
     title: "非醫療、非心理治療、非法律與非投資建議",
@@ -178,6 +179,10 @@ export const SUPPORT_FAQS = [
   },
   {
     q: "為什麼不需要註冊帳號也能免費使用？",
-    a: `我們秉持本機優先與最小化資料蒐集原則，讓您在不揭露電子郵件或手機號碼的前提下，也能安心排盤、查詢 ${KB_MANIFEST.dbFileCount} 座典籍百科與收藏親友檔案。`,
+    a: `我們秉持本機優先與最小化資料蒐集原則，讓您在不揭露電子郵件或手機號碼的前提下，也能安心排盤、使用 GENSHU | TAROT 完整離線抽牌與學院功能，並查詢 ${KB_MANIFEST.dbFileCount} 座典籍百科與收藏親友檔案。`,
+  },
+  {
+    q: "GENSHU | TAROT（玄樞塔羅）支援離線使用嗎？如何清除塔羅本機紀錄？",
+    a: "支援。GENSHU | TAROT 內建全部 78 張 1909 偉特原典牌面、102 題互動學院、記憶翻卡與三首療癒原聲，飛航模式下仍可完整操作。您隨時可於「日誌」匯出 JSON 備份，或於右上角「設定 → 清除本機塔羅資料」經兩段確認後立即永久清空裝置內所有塔羅紀錄。",
   },
 ] as const;
