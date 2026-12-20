@@ -13,7 +13,7 @@ interface BrandEmblemProps {
    * - "gold": Flat paper tile with Tea-Bronze Enso-Taiji & Ru-Celadon pivot dot
    * - "obsidian": Special Collector Edition Matte Obsidian (#161513) tile with Champagne Gold (#c8b08a) Enso-Taiji & Cinnabar pivot dot
    */
-  variant?: "seal" | "outline" | "gold" | "obsidian";
+  variant?: "seal" | "outline" | "gold" | "obsidian" | "white" | "celadon-ground";
   /**
    * Same-Kiln, Distinct-Glaze product matrix emblem (BRAND_CIS.md §2.5 & §6.4):
    * - "flagship" (default): Ru-Ware Celadon Enso-Taiji
@@ -53,10 +53,12 @@ export function BrandEmblem({
   className = "",
 }: BrandEmblemProps) {
   const isSolidSeal = variant === "seal";
+  const isWhiteGround = variant === "white";
+  const isCeladonGround = variant === "celadon-ground";
   const isObsidian = variant === "obsidian" || colorway === "obsidian";
   const isSubBrandKiln = kiln !== "flagship";
   const kilnSpec = SUB_BRAND_KILN_PALETTE[kiln];
-  const resolvedColorway: LogoColorwayId | undefined = isSubBrandKiln
+  const resolvedColorway: LogoColorwayId | undefined = isSubBrandKiln || isWhiteGround || isCeladonGround
     ? undefined
     : isObsidian
     ? "obsidian"
@@ -64,6 +66,10 @@ export function BrandEmblem({
 
   const frameClass = isSubBrandKiln
     ? "border-black/15"
+    : isWhiteGround
+    ? "bg-white text-[#3c6e67] border-[#3c6e67]/20"
+    : isCeladonGround
+    ? "bg-[#3a6d66] text-[#f8f5ee] border-[#f8f5ee]/25"
     : resolvedColorway
     ? "transition-colors duration-200"
     : variant === "gold"
@@ -77,6 +83,8 @@ export function BrandEmblem({
         backgroundColor: kilnSpec.tileHex,
         color: kilnSpec.lineHex,
       }
+    : isWhiteGround || isCeladonGround
+    ? { width: size, height: size }
     : resolvedColorway
     ? {
         width: size,
@@ -89,6 +97,8 @@ export function BrandEmblem({
 
   const yangEyeFill = isSubBrandKiln
     ? kilnSpec.pivotHex
+    : isWhiteGround || isCeladonGround
+    ? "#dc6046"
     : resolvedColorway
     ? "var(--logo-pivot-fg)"
     : variant === "gold"
@@ -97,6 +107,10 @@ export function BrandEmblem({
 
   const cutoutFill = isSubBrandKiln
     ? kilnSpec.tileHex
+    : isWhiteGround
+    ? "#ffffff"
+    : isCeladonGround
+    ? "#3a6d66"
     : resolvedColorway
     ? "var(--logo-tile-bg)"
     : "var(--bg-card)";
@@ -227,7 +241,7 @@ export function BrandEmblem({
 export interface BrandLockupProps {
   /** Lockup scale: sm (footer/compact), md (landing header/drawer), lg (studio masthead) */
   size?: "sm" | "md" | "lg";
-  variant?: "seal" | "outline" | "gold" | "obsidian";
+  variant?: "seal" | "outline" | "gold" | "obsidian" | "white" | "celadon-ground";
   /** CIS v7.0 lockup layout: horizontal (Proposal 01) or stacked monograph (Proposal 02) */
   layout?: "horizontal" | "stacked";
   /** CIS v7.1 page-adaptive glaze colorway */
@@ -255,10 +269,15 @@ export function BrandLockup({
   interactive = false,
   className = "",
 }: BrandLockupProps) {
+  const isWhiteGround = variant === "white";
+  const isCeladonGround = variant === "celadon-ground";
   const isObsidian = variant === "obsidian" || colorway === "obsidian";
-  const resolvedColorway: LogoColorwayId = isObsidian
-    ? "obsidian"
-    : colorway ?? "celadon";
+  const resolvedColorway: LogoColorwayId | undefined =
+    isWhiteGround || isCeladonGround
+      ? undefined
+      : isObsidian
+      ? "obsidian"
+      : colorway ?? "celadon";
   const emblemSize =
     layout === "stacked"
       ? size === "lg"
@@ -284,8 +303,27 @@ export function BrandLockup({
       ? "text-[11px] tracking-[0.12em] sm:tracking-[0.16em]"
       : "text-[12px] sm:text-[14.5px] tracking-[0.14em] sm:tracking-[0.18em]";
 
-  const enColorClass = isObsidian ? "text-[#c8b08a]" : "text-[var(--text-main)]";
-  const zhColorClass = isObsidian ? "text-[#f0ebe2]" : "text-[var(--text-secondary)]";
+  const enColorClass = isObsidian
+    ? "text-[#c8b08a]"
+    : isCeladonGround
+    ? "text-[#f8f5ee]"
+    : isWhiteGround
+    ? "text-[#211e1b]"
+    : "text-[var(--text-main)]";
+  const zhColorClass = isObsidian
+    ? "text-[#f0ebe2]"
+    : isCeladonGround
+    ? "text-[#f8f5ee]"
+    : isWhiteGround
+    ? "text-[#3c362f]"
+    : "text-[var(--text-secondary)]";
+  const subtitleColorClass = isObsidian
+    ? "text-[#a8987e]"
+    : isCeladonGround
+    ? "text-[#d8e7e3]"
+    : isWhiteGround
+    ? "text-[#524e48]"
+    : "text-[var(--text-muted)]";
 
   if (layout === "stacked") {
     return (
@@ -308,7 +346,7 @@ export function BrandLockup({
         <span className="cis-divider-gold" aria-hidden="true">
           <span
             className={`w-1 h-1 rotate-45 shrink-0 ${
-              isObsidian ? "bg-[#c8b08a]" : "bg-[var(--accent-gold)]/75"
+              isObsidian ? "bg-[#c8b08a]" : isCeladonGround ? "bg-[#d8c29d]" : isWhiteGround ? "bg-[#3c6e67]" : "bg-[var(--accent-gold)]/75"
             }`}
           />
         </span>
@@ -320,7 +358,7 @@ export function BrandLockup({
         {subtitle && (
           <span
             className={`text-[11px] tracking-[0.14em] leading-none mt-0.5 ${
-              isObsidian ? "text-[#a8987e]" : "text-[var(--text-muted)]"
+              subtitleColorClass
             }`}
           >
             {subtitle}
@@ -350,7 +388,13 @@ export function BrandLockup({
             GENSHU
           </span>
           <span
-            className="cis-divider-adaptive"
+            className={
+              isCeladonGround
+                ? "w-px h-4 shrink-0 bg-[#d8c29d]/65"
+                : isWhiteGround
+                ? "w-px h-4 shrink-0 bg-[#3c6e67]/55"
+                : "cis-divider-adaptive"
+            }
             aria-hidden="true"
           />
           <span
@@ -367,7 +411,7 @@ export function BrandLockup({
         {subtitle && (
           <span
             className={`text-[11.5px] tracking-[0.08em] truncate mt-1 leading-none md:hidden ${
-              isObsidian ? "text-[#a8987e]" : "text-[var(--text-muted)]"
+              subtitleColorClass
             }`}
           >
             {subtitle}

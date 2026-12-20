@@ -17,7 +17,7 @@ import {
   SiteMasthead,
 } from "@/components/layout/SiteMasthead";
 import { BRAND_IDENTITY } from "@/lib/brand";
-import { LOGO_COLORWAY_SPECS, type LogoColorwayId } from "@/lib/palette";
+import { LOGO_COLORWAY_SPECS, TRI_GROUND_ORDER, TRI_GROUND_VI_SPECS, type LogoColorwayId } from "@/lib/palette";
 import { GENSHU_MASCOT_TRIO, type MascotId } from "@/lib/mascot/genshuTrioProfile";
 import { STORAGE_KEYS } from "@/lib/storage";
 import {
@@ -626,67 +626,198 @@ export function BrandPageClient() {
             </div>
 
             {/* Brand FAQ Accordion */}
-                        {/* CIS v7.0 Dual-System Visual Identity Showcase */}
-            <div id="cis" className="scroll-mt-24 space-y-5">
+                        {/* CIS v7.2 Tri-Ground Visual Identity System (青瓷底 × 白底 × 黑底) */}
+            <div id="cis" className="scroll-mt-24 space-y-6">
               <div className="space-y-1.5">
                 <div className="text-[11px] font-mono uppercase tracking-[0.2em] tone-brand font-bold">
-                  CIS v7.0 · VISUAL IDENTITY SYSTEM
+                  CIS v7.2 · TRI-GROUND VISUAL IDENTITY SYSTEM
                 </div>
                 <h2 className="font-serif-editorial text-xl sm:text-2xl font-bold text-[var(--text-main)]">
-                  雙色系品牌識別與原創字韻規範
+                  三大基底官方 LOGO 與 VI 視覺規範（青瓷底 × 白底 × 黑底）
                 </h2>
-                <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-[1.85] max-w-2xl">
-                  全站沿用原創汝窯太極硃砂標誌，搭配 <span className="font-display-latin font-semibold">Cinzel</span> 英文主標與思源宋體（<span className="font-serif-editorial font-semibold">Noto Serif TC</span>）「玄樞」輔標；以日常「汝窯素宣」與特殊場合「松煙黑金」雙系統貫穿數位介面、紙本命書與典藏禮盒。
+                <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-[1.85] max-w-3xl">
+                  三套官方基底共用同一組原創圓相太極幾何、唯一硃砂印眼（<span className="font-mono">#DC6046</span>）與 <span className="font-display-latin font-semibold">Cinzel</span> × <span className="font-serif-editorial font-semibold">Noto Serif TC</span> 字韻，嚴格依載體底色與場合層級分工：青瓷底擔綱品牌主視覺、白底承載日常文書與印刷、黑底專責典藏與 VIP 儀式。
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {/* Everyday Song Ru-Celadon Edition */}
-                <div className="antique-frame rounded-2xl p-6 space-y-5 bg-[var(--bg-card)]">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-[11px] font-mono uppercase tracking-[0.16em] tone-brand font-bold">
-                      EVERYDAY · 汝窯素宣標準版
-                    </span>
-                    <span className="text-[11px] px-2 py-0.5 rounded pill-brand font-semibold">
-                      日常主系統
-                    </span>
-                  </div>
-                  <div className="py-5 px-4 rounded-xl bg-[#f7f2e8] border border-[#3c6e67]/25 flex flex-col items-center justify-center gap-5">
-                    <BrandLockup size="md" variant="seal" />
-                    <div className="w-full border-t border-[#3c6e67]/15 pt-4 flex justify-center">
-                      <BrandLockup size="sm" variant="seal" layout="stacked" subtitle="GENSHU.APP" />
-                    </div>
-                  </div>
-                  <div className="flex flex-wrap gap-2 text-[11px] text-[var(--text-muted)]">
-                    <span className="px-2 py-1 rounded bg-[var(--bg-elevated)] font-mono">#F7F2E8 宣紙</span>
-                    <span className="px-2 py-1 rounded bg-[var(--bg-elevated)] font-mono">#3C6E67 汝窯青</span>
-                    <span className="px-2 py-1 rounded bg-[var(--bg-elevated)] font-mono">#211E1B 松煙墨</span>
-                    <span className="px-2 py-1 rounded bg-[var(--bg-elevated)] font-mono">#DC6046 硃砂點</span>
-                  </div>
-                </div>
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                {TRI_GROUND_ORDER.map((gid) => {
+                  const g = TRI_GROUND_VI_SPECS[gid];
+                  const isDark = gid === "obsidian";
+                  const isCeladon = gid === "celadon";
+                  const lockupVariant =
+                    gid === "celadon" ? "celadon-ground" : gid === "white" ? "white" : "obsidian";
+                  return (
+                    <div
+                      key={gid}
+                      className={`rounded-2xl p-5 flex flex-col justify-between gap-4 border ${
+                        isDark
+                          ? "surface-obsidian-gold border-[#c8b08a]/30"
+                          : isCeladon
+                          ? "bg-[#3a6d66] text-[#f8f5ee] border-[#f8f5ee]/20"
+                          : "bg-white text-[#211e1b] border-[#3c6e67]/25 shadow-sm"
+                      }`}
+                    >
+                      <div className="space-y-4">
+                        <div className="flex items-center justify-between gap-2">
+                          <span
+                            className={`text-[10.5px] font-mono uppercase tracking-[0.14em] font-bold ${
+                              isDark ? "text-[#c8b08a]" : isCeladon ? "text-[#d8c29d]" : "text-[#3c6e67]"
+                            }`}
+                          >
+                            {g.code}
+                          </span>
+                          <span
+                            className={`text-[10.5px] px-2 py-0.5 rounded font-semibold border ${
+                              isDark
+                                ? "border-[#c8b08a]/40 text-[#c8b08a] bg-[#c8b08a]/10"
+                                : isCeladon
+                                ? "border-[#f8f5ee]/30 text-[#f8f5ee] bg-white/10"
+                                : "border-[#3c6e67]/25 text-[#224b45] bg-[#3c6e67]/8"
+                            }`}
+                          >
+                            {g.roleBadge}
+                          </span>
+                        </div>
 
-                {/* Special Collector Obsidian & Gold Edition */}
-                <div className="surface-obsidian-gold rounded-2xl p-6 space-y-5">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-[11px] font-mono uppercase tracking-[0.16em] text-[#c8b08a] font-bold">
-                      SPECIAL EDITION · 松煙黑金典藏版
-                    </span>
-                    <span className="text-[11px] px-2 py-0.5 rounded border border-[#c8b08a]/40 text-[#c8b08a] bg-[#c8b08a]/10 font-semibold">
-                      特殊場合專用
-                    </span>
-                  </div>
-                  <div className="py-5 px-4 rounded-xl bg-[#11100e] border border-[#c8b08a]/25 flex flex-col items-center justify-center gap-5">
-                    <BrandLockup size="md" variant="obsidian" />
-                    <div className="w-full border-t border-[#c8b08a]/15 pt-4 flex justify-center">
-                      <BrandLockup size="sm" variant="obsidian" layout="stacked" subtitle="SPECIAL EDITION" />
+                        <div>
+                          <h3
+                            className={`font-serif-editorial text-lg font-bold ${
+                              isDark ? "text-[#f0ebe2]" : isCeladon ? "text-[#f8f5ee]" : "text-[#211e1b]"
+                            }`}
+                          >
+                            {g.zhTitle}
+                          </h3>
+                          <p
+                            className={`text-[11px] font-mono ${
+                              isDark ? "text-[#a8987e]" : isCeladon ? "text-[#d8e7e3]" : "text-[#595249]"
+                            }`}
+                          >
+                            {g.enTitle}
+                          </p>
+                        </div>
+
+                        {/* Live Lockup Preview */}
+                        <div
+                          className="py-5 px-3 rounded-xl flex flex-col items-center justify-center gap-4 border"
+                          style={{
+                            backgroundColor: g.groundHex,
+                            borderColor: g.surfaceBorderHex,
+                          }}
+                        >
+                          <BrandLockup size="sm" variant={lockupVariant} />
+                          <div
+                            className="w-full pt-4 flex justify-center border-t"
+                            style={{ borderColor: g.surfaceBorderHex }}
+                          >
+                            <BrandLockup
+                              size="sm"
+                              variant={lockupVariant}
+                              layout="stacked"
+                              subtitle={gid === "obsidian" ? "SPECIAL EDITION" : "GENSHU.APP"}
+                            />
+                          </div>
+                        </div>
+
+                        {/* Key VI Specs */}
+                        <div
+                          className={`space-y-1.5 text-[11.5px] leading-relaxed ${
+                            isDark ? "text-[#d6cfc3]" : isCeladon ? "text-[#e5efec]" : "text-[#3c362f]"
+                          }`}
+                        >
+                          <div>
+                            <span className="font-semibold">適用場景：</span>
+                            {g.scenarios}
+                          </div>
+                          <div>
+                            <span className="font-semibold">印刷工藝：</span>
+                            {g.printCraft}
+                          </div>
+                          <div className="font-mono text-[10.5px] opacity-85">
+                            {g.pantoneRef} · {g.contrastRatio}
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="space-y-3 pt-2 border-t" style={{ borderColor: g.surfaceBorderHex }}>
+                        <div className="flex flex-wrap gap-1.5">
+                          {g.swatches.map((sw) => (
+                            <span
+                              key={sw.hex}
+                              className={`inline-flex items-center gap-1 text-[10px] px-1.5 py-0.5 rounded font-mono border ${
+                                isDark
+                                  ? "bg-[#211f1b] text-[#c8b08a] border-[#c8b08a]/20"
+                                  : isCeladon
+                                  ? "bg-[#2e5953] text-[#f8f5ee] border-white/15"
+                                  : "bg-[#f7f2e8] text-[#211e1b] border-[#3c6e67]/20"
+                              }`}
+                            >
+                              <span
+                                className="w-2 h-2 rounded-full border border-black/20 shrink-0"
+                                style={{ backgroundColor: sw.hex }}
+                                aria-hidden="true"
+                              />
+                              <span>{sw.hex}</span>
+                            </span>
+                          ))}
+                        </div>
+                        <div className="flex flex-wrap gap-1.5">
+                          {[
+                            { href: g.assets.mark, label: "單標 SVG" },
+                            { href: g.assets.horizontal, label: "橫式 SVG" },
+                            { href: g.assets.stacked, label: "置中 SVG" },
+                          ].map((a) => (
+                            <a
+                              key={a.href}
+                              href={a.href}
+                              download
+                              className={`text-[10.5px] px-2 py-1 rounded-md border inline-flex items-center gap-1 transition-colors ${
+                                isDark
+                                  ? "border-[#c8b08a]/30 text-[#c8b08a] hover:bg-[#c8b08a]/10"
+                                  : isCeladon
+                                  ? "border-[#f8f5ee]/30 text-[#f8f5ee] hover:bg-white/10"
+                                  : "border-[#3c6e67]/25 text-[#224b45] hover:bg-[#3c6e67]/10"
+                              }`}
+                            >
+                              <Download className="w-2.5 h-2.5" />
+                              <span>{a.label}</span>
+                            </a>
+                          ))}
+                        </div>
+                      </div>
                     </div>
+                  );
+                })}
+              </div>
+
+              {/* Core VI Rules Strip: Clearspace, Min Size & Misuse Guardrails */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-4 space-y-1.5">
+                  <div className="font-mono text-[10.5px] uppercase tracking-[0.14em] tone-brand font-bold">
+                    CLEARSPACE · 安全淨空
                   </div>
-                  <div className="flex flex-wrap gap-2 text-[11px] text-[#a8987e]">
-                    <span className="px-2 py-1 rounded bg-[#211f1b] border border-[#c8b08a]/20 font-mono">#161513 玄墨</span>
-                    <span className="px-2 py-1 rounded bg-[#211f1b] border border-[#c8b08a]/20 font-mono">#C8B08A 香檳金</span>
-                    <span className="px-2 py-1 rounded bg-[#211f1b] border border-[#c8b08a]/20 font-mono">#DC6046 硃砂點</span>
-                    <span className="px-2 py-1 rounded bg-[#211f1b] border border-[#c8b08a]/20 font-mono">#3C6E67 青絲暗扣</span>
+                  <div className="font-semibold text-[var(--text-main)]">以徽章高度 1/3 為基準 1X</div>
+                  <p className="text-[11.5px] text-[var(--text-secondary)] leading-relaxed">
+                    標誌四周淨空至少 1X；徽章與 GENSHU 間距 1X；中英文細豎線寬度 0.5–1px，與兩側保持等距呼吸。
+                  </p>
+                </div>
+                <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-4 space-y-1.5">
+                  <div className="font-mono text-[10.5px] uppercase tracking-[0.14em] tone-brand font-bold">
+                    MIN SCALE · 最小尺寸降級
                   </div>
+                  <div className="font-semibold text-[var(--text-main)]">橫式 28px / 獨立徽章 16px</div>
+                  <p className="text-[11.5px] text-[var(--text-secondary)] leading-relaxed">
+                    含副標橫式不小於 40px（印刷 42mm）；低於 28px 須改用獨立圓相徽章，16–20px 移除細框保留紅點。
+                  </p>
+                </div>
+                <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-4 space-y-1.5">
+                  <div className="font-mono text-[10.5px] uppercase tracking-[0.14em] tone-cinnabar font-bold">
+                    GUARDRAILS · 視覺禁忌
+                  </div>
+                  <div className="font-semibold text-[var(--text-main)]">禁拉伸、換紅點、混底色</div>
+                  <p className="text-[11.5px] text-[var(--text-secondary)] leading-relaxed">
+                    禁非等比變形、更改硃砂點顏色、白底直上香檳淺金（對比不足）、改用無襯線字體或加霓虹投影。
+                  </p>
                 </div>
               </div>
 
@@ -793,12 +924,12 @@ export function BrandPageClient() {
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {[
-                    { href: "/brand/genshu-lockup-yang.svg", label: "陽版橫式" },
-                    { href: "/brand/genshu-lockup-yin.svg", label: "陰版橫式" },
-                    { href: "/brand/genshu-lockup-gold.svg", label: "黑金橫式" },
-                    { href: "/brand/genshu-lockup-stacked-yang.svg", label: "宣紙置中" },
-                    { href: "/brand/genshu-lockup-stacked-gold.svg", label: "黑金置中" },
-                    { href: "/brand/genshu-mark-gold.svg", label: "黑金單標" },
+                    { href: "/brand/genshu-lockup-celadon.svg", label: "青瓷底橫式" },
+                    { href: "/brand/genshu-lockup-stacked-celadon.svg", label: "青瓷底置中" },
+                    { href: "/brand/genshu-lockup-white.svg", label: "白底橫式" },
+                    { href: "/brand/genshu-lockup-stacked-white.svg", label: "白底置中" },
+                    { href: "/brand/genshu-lockup-gold.svg", label: "黑底橫式" },
+                    { href: "/brand/genshu-lockup-stacked-gold.svg", label: "黑底置中" },
                   ].map((asset) => (
                     <a
                       key={asset.href}

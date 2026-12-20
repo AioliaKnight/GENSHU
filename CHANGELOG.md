@@ -1,5 +1,10 @@
 # Changelog
 
+## [v12.151] - 2026-12-20
+- **CIS v7.2 三大基底官方 LOGO 與 VI 規範系統（青瓷底 × 白底 × 黑底）**：於 `public/brand/` 補齊青瓷底（`celadon`）與白底（`white`）全套單標、橫式主標與置中雙層標共 6 款 SVG，搭配既有關鍵黑金版（`gold`）構成完整 9 件官方基底套件。
+- **元件與品牌規範單一真相源**：`src/lib/palette.ts` 升級 `GENSHU_CIS_VERSION = "v7.2"` 並新增 `TRI_GROUND_VI_SPECS`（含 HEX/CMYK/Pantone、對比度、燙金與棉紙工藝及載體對照）；`BrandEmblem` / `BrandLockup` 新增 `"celadon-ground"` 與 `"white"` 變體。
+- **`/brand` 品牌規範頁升級**：於 `#cis` 區塊實作三大基底並排即時展示卡、9 件 SVG 一鍵下載，以及 1X 安全淨空、最小縮放降級門檻與六大視覺禁忌守則。
+
 ## [v12.150] — 2026-12-20
 ### CIS v7.1 一頁一釉・跨頁面與陰陽模式自動適配 LOGO 系統
 - **跨頁釉色矩陣 (`src/lib/palette.ts`, `src/app/globals.css`)**：升級至 `GENSHU_CIS_VERSION = "v7.1"`，建立 `LOGO_COLORWAY_SPECS` 七大宋窯釉色（汝窯天青、鈞窯海棠、紫檀星靛、官窯星夜、建窯赤陶、哥窯古銅、松煙黑金）與 `resolvePageLogoColorway(pathname)` 路由解析函式；透過 `[data-logo-colorway]` CSS 變數實現零閃爍 SSR 與陽／陰深色模式自動換釉（深色主站自動轉為松煙黑金特仕標誌）。

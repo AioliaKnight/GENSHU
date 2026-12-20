@@ -10,7 +10,7 @@ import type { ElementName } from "./types";
  * - 金 (Metal): 定窯月銀 Platinum Silver (Cool Achromatic Silver) — unmistakably Silver-White, zero clash with Earth!
  * - 水 (Water): 官窯花青 Mineral Indigo-Blue (Hue 208°) — unmistakably Blue
  */
-export const GENSHU_CIS_VERSION = "v7.1" as const;
+export const GENSHU_CIS_VERSION = "v7.2" as const;
 
 export const GENSHU_PALETTE = {
   yang: {
@@ -557,3 +557,138 @@ export function resolvePageLogoColorway(pathname?: string | null): LogoColorwayI
   }
   return "celadon";
 }
+
+export type TriGroundId = "celadon" | "white" | "obsidian";
+
+export interface TriGroundVISpec {
+  id: TriGroundId;
+  code: string;
+  zhTitle: string;
+  enTitle: string;
+  roleBadge: string;
+  groundHex: string;
+  surfaceBorderHex: string;
+  ensoHex: string;
+  wordmarkEnHex: string;
+  wordmarkZhHex: string;
+  dividerHex: string;
+  pivotHex: string;
+  subtitleHex: string;
+  luminanceRule: string;
+  contrastRatio: string;
+  cmykSpec: string;
+  pantoneRef: string;
+  printCraft: string;
+  scenarios: string;
+  swatches: { hex: string; label: string }[];
+  assets: {
+    mark: string;
+    horizontal: string;
+    stacked: string;
+  };
+}
+
+/**
+ * CIS v7.2 Tri-Ground Official LOGO & VI System (三大基底標準視覺規範：青瓷底 × 白底 × 黑底)
+ * Unified original Enso-Taiji vector geometry, Cinzel + Noto Serif TC typography, and single #DC6046 cinnabar pivot.
+ */
+export const TRI_GROUND_VI_SPECS: Record<TriGroundId, TriGroundVISpec> = {
+  celadon: {
+    id: "celadon",
+    code: "GROUND 01 · CELADON",
+    zhTitle: "青瓷底標準版",
+    enTitle: "Ru-Ware Celadon Ground",
+    roleBadge: "品牌旗艦主標",
+    groundHex: "#3A6D66",
+    surfaceBorderHex: "rgba(248, 245, 238, 0.24)",
+    ensoHex: "#F8F5EE",
+    wordmarkEnHex: "#F8F5EE",
+    wordmarkZhHex: "#F8F5EE",
+    dividerHex: "#D8C29D",
+    pivotHex: "#DC6046",
+    subtitleHex: "#D8E7E3",
+    luminanceRule: "品牌專色底（#3A6D66 / #3C6E67）",
+    contrastRatio: "5.8 : 1（象牙白紋對汝窯青底）",
+    cmykSpec: "C74 M34 Y50 K18",
+    pantoneRef: "Pantone 5473 C / U",
+    printCraft: "專色滿版平印或天青染色美術紙，圓相與字標採高覆蓋象牙白印墨或亮白燙印",
+    scenarios: "官網品牌頁首、App Icon、社群主頭貼、品牌簡報封面、主視覺橫幅與文創布袋",
+    swatches: [
+      { hex: "#3A6D66", label: "汝窯天青底" },
+      { hex: "#F8F5EE", label: "宣紙象牙紋" },
+      { hex: "#D8C29D", label: "茶金細線" },
+      { hex: "#DC6046", label: "硃砂樞點" },
+    ],
+    assets: {
+      mark: "/brand/genshu-mark-celadon.svg",
+      horizontal: "/brand/genshu-lockup-celadon.svg",
+      stacked: "/brand/genshu-lockup-stacked-celadon.svg",
+    },
+  },
+  white: {
+    id: "white",
+    code: "GROUND 02 · WHITE",
+    zhTitle: "白底宣紙標準版",
+    enTitle: "Pure White & Xuan-Paper Ground",
+    roleBadge: "日常文書印刷",
+    groundHex: "#FFFFFF",
+    surfaceBorderHex: "rgba(60, 110, 103, 0.24)",
+    ensoHex: "#3C6E67",
+    wordmarkEnHex: "#211E1B",
+    wordmarkZhHex: "#3C362F",
+    dividerHex: "#3C6E67",
+    pivotHex: "#DC6046",
+    subtitleHex: "#524E48",
+    luminanceRule: "淺色背景明度 L* ≥ 75（純白 #FFFFFF / 古宣 #F7F2E8）",
+    contrastRatio: "16.6 : 1（松煙濃墨對純白底）",
+    cmykSpec: "C0 M0 Y0 K0（純白） / C3 M4 Y10 K0（宣紙）",
+    pantoneRef: "Pantone 7527 U（宣紙底）+ 5473 U（天青紋）",
+    printCraft: "300–350gsm 無塗佈棉紙或古宣紙直印，支援天青無框印紋與微打凹工藝",
+    scenarios: "淺色網頁工作台、棉質名片、信封信箋、PDF 與 A4 列印命書頁眉、公關新聞稿",
+    swatches: [
+      { hex: "#FFFFFF", label: "純白 / #F7F2E8 宣紙" },
+      { hex: "#3C6E67", label: "汝窯天青紋" },
+      { hex: "#211E1B", label: "松煙濃墨字" },
+      { hex: "#DC6046", label: "硃砂樞點" },
+    ],
+    assets: {
+      mark: "/brand/genshu-mark-white.svg",
+      horizontal: "/brand/genshu-lockup-white.svg",
+      stacked: "/brand/genshu-lockup-stacked-white.svg",
+    },
+  },
+  obsidian: {
+    id: "obsidian",
+    code: "GROUND 03 · OBSIDIAN GOLD",
+    zhTitle: "黑底鎏金特仕版",
+    enTitle: "Obsidian & Champagne Gold Ground",
+    roleBadge: "典藏儀式限定",
+    groundHex: "#161513",
+    surfaceBorderHex: "rgba(200, 176, 138, 0.34)",
+    ensoHex: "#C8B08A",
+    wordmarkEnHex: "#C8B08A",
+    wordmarkZhHex: "#F0EBE2",
+    dividerHex: "#DC6046",
+    pivotHex: "#DC6046",
+    subtitleHex: "#A8987E",
+    luminanceRule: "深色背景明度 L* ≤ 28（松煙玄墨 #161513）",
+    contrastRatio: "8.7 : 1（香檳金） / 15.5 : 1（象牙白對玄墨底）",
+    cmykSpec: "C72 M68 Y70 K88（玄墨）+ Pantone 872 C",
+    pantoneRef: "Neutral Black C + 872 C / 啞光香檳金箔",
+    printCraft: "350–450gsm 染色黑卡或布紋精裝書封，採啞光香檳金箔（近 Luxor 385）燙印與專色硃砂點睛",
+    scenarios: "暗色模式頁首、Master VIP 尊榮卡、精裝硬殼命書、典藏分享圖與實體禮盒燙金",
+    swatches: [
+      { hex: "#161513", label: "松煙玄墨底" },
+      { hex: "#C8B08A", label: "香檳鎏金紋" },
+      { hex: "#F0EBE2", label: "宣紙象牙字" },
+      { hex: "#DC6046", label: "硃砂樞點" },
+    ],
+    assets: {
+      mark: "/brand/genshu-mark-gold.svg",
+      horizontal: "/brand/genshu-lockup-gold.svg",
+      stacked: "/brand/genshu-lockup-stacked-gold.svg",
+    },
+  },
+};
+
+export const TRI_GROUND_ORDER: TriGroundId[] = ["celadon", "white", "obsidian"];
