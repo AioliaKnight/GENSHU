@@ -38,6 +38,7 @@ import { notifyAuthSessionChanged, useAuthSession } from "@/lib/useAuthSession";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import {
   deleteOwnSupabaseAccount,
+  fetchSupabaseAuthProviders,
   signInWithSupabaseMagicLink,
   signInWithSupabaseOAuth,
   signOutSupabase,
@@ -216,14 +217,21 @@ export function LoginScreenClient() {
   };
 
   const handleGoogleSignIn = async () => {
-    if (supabaseReady && sbProviders.google) {
+    if (supabaseReady) {
       setBusy("oauth");
-      const res = await signInWithSupabaseOAuth("google", returnTo);
-      if (!res.ok) {
-        setBusy(null);
-        toast.error(res.error || "無法啟動 Google 登入，請稍後再試");
+      const liveProviders =
+        sbProviders.loaded && sbProviders.google
+          ? sbProviders
+          : await fetchSupabaseAuthProviders(undefined, { forceRefresh: true });
+      if (liveProviders.google) {
+        const res = await signInWithSupabaseOAuth("google", returnTo);
+        if (!res.ok) {
+          setBusy(null);
+          toast.error(res.error || "無法啟動 Google 登入，請稍後再試");
+        }
+        return;
       }
-      return;
+      setBusy(null);
     }
     window.location.href = `/api/auth/google?returnTo=${encodeURIComponent(returnTo)}`;
   };

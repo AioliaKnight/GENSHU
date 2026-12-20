@@ -1,29 +1,54 @@
+import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
-import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { getSupabasePublicConfig } from "@/lib/supabase/config";
 import { sanitizeReturnTo } from "@/lib/auth/sessionCrypto";
 
 /**
  * Supabase Auth PKCE OAuth & Magic Link Callback Route (`/auth/callback`)
- * Exchanges the one-time `code` for an HTTP-only SSR session cookie, then
- * redirects safely to the requested internal path (preventing open redirects).
+ * Exchanges the one-time `code` for an HTTP-only SSR session cookie, attaching
+ * every cookie directly to the redirect response so Vercel/Next.js 16 never
+ * drops session cookies during the 302 redirect.
  */
 export async function GET(request: NextRequest) {
   const { searchParams, origin } = new URL(request.url);
   const code = searchParams.get("code");
-  const rawNext = searchParams.get("next") || "/tarot-app";
+  const rawNext = searchParams.get("next") || "/overview";
   const safeNext = sanitizeReturnTo(rawNext);
 
-  if (code) {
-    const supabase = await createSupabaseServerClient();
-    if (supabase) {
-      const { error } = await supabase.auth.exchangeCodeForSession(code);
-      if (!error) {
-        return NextResponse.redirect(`${origin}${safeNext}`);
-      }
+  const forwardedHost = request.headers.get("x-forwarded-host");
+  const isLocal = process.env.NODE_ENV === "development";
+  const redirectBase =
+    !isLocal && forwardedHost ? `https://${forwardedHost}` : origin;
+
+  const cfg = getSupabasePublicConfig();
+
+  if (code && cfg) {
+    const destUrl = new URL(safeNext, redirectBase);
+    const response = NextResponse.redirect(destUrl, { status: 302 });
+    response.headers.set("Cache-Control", "no-store");
+
+    const supabase = createServerClient(cfg.url, cfg.publishableKey, {
+      cookies: {
+        getAll() {
+          return request.cookies.getAll();
+        },
+        setAll(cookiesToSet) {
+          cookiesToSet.forEach(({ name, value, options }) => {
+            response.cookies.set(name, value, options);
+          });
+        },
+      },
+    });
+
+    const { error } = await supabase.auth.exchangeCodeForSession(code);
+    if (!error) {
+      return response;
     }
   }
 
-  const fallback = new URL("/login", origin);
+  const fallback = new URL("/login", redirectBase);
   fallback.searchParams.set("authError", "supabase_callback_failed");
-  return NextResponse.redirect(fallback.toString());
+  const errRes = NextResponse.redirect(fallback.toString(), { status: 302 });
+  errRes.headers.set("Cache-Control", "no-store");
+  return errRes;
 }

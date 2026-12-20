@@ -29,13 +29,19 @@ let cachedProviderStatus: { value: SupabaseAuthProviderStatus; ts: number } | nu
  * automatically activating OAuth buttons the moment they are enabled in Dashboard.
  */
 export async function fetchSupabaseAuthProviders(
-  signal?: AbortSignal
+  signal?: AbortSignal,
+  options?: { forceRefresh?: boolean }
 ): Promise<SupabaseAuthProviderStatus> {
   const cfg = getSupabasePublicConfig();
   if (!cfg) {
     return { loaded: true, google: false, apple: false, email: false };
   }
-  if (cachedProviderStatus && Date.now() - cachedProviderStatus.ts < 60_000) {
+  const cacheTtlMs = cachedProviderStatus?.value.google ? 60_000 : 5_000;
+  if (
+    !options?.forceRefresh &&
+    cachedProviderStatus &&
+    Date.now() - cachedProviderStatus.ts < cacheTtlMs
+  ) {
     return cachedProviderStatus.value;
   }
   try {

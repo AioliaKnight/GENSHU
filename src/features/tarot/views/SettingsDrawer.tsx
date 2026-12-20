@@ -10,6 +10,7 @@ import { BrandEmblem } from "@/components/common/BrandEmblem";
 import { notifyAuthSessionChanged, type AuthSessionState } from "@/lib/useAuthSession";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import {
+  fetchSupabaseAuthProviders,
   signInWithSupabaseMagicLink,
   signInWithSupabaseOAuth,
   signOutSupabase,
@@ -169,14 +170,21 @@ export function SettingsDrawer({
       typeof window !== "undefined"
         ? `${window.location.pathname}${window.location.search}`
         : TAROT_APP_CONFIG.standalonePath;
-    if (supabaseEnabled && sbProviders.google) {
+    if (supabaseEnabled) {
       setAuthBusy(true);
-      const res = await signInWithSupabaseOAuth("google", returnTo);
-      if (!res.ok) {
-        toast.error(res.error || "Google 登入啟動失敗");
-        setAuthBusy(false);
+      const liveProviders =
+        sbProviders.loaded && sbProviders.google
+          ? sbProviders
+          : await fetchSupabaseAuthProviders(undefined, { forceRefresh: true });
+      if (liveProviders.google) {
+        const res = await signInWithSupabaseOAuth("google", returnTo);
+        if (!res.ok) {
+          toast.error(res.error || "Google 登入啟動失敗");
+          setAuthBusy(false);
+        }
+        return;
       }
-      return;
+      setAuthBusy(false);
     }
     window.location.href = `/api/auth/google?returnTo=${encodeURIComponent(returnTo)}`;
   };

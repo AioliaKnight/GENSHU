@@ -1,5 +1,12 @@
 # Changelog
 
+## [v12.225] - 2026-12-21
+### Fixed
+- **根治 Google 登入誤跳舊端點導致「Google 帳號驗證未完成，請重新嘗試」與 `/auth/callback` Cookie／SW 干擾問題**：
+  - **消除前端 Provider 競態條件（`authActions.ts`、`LoginScreenClient.tsx`、`AccountCloudDialog.tsx`、`SettingsDrawer.tsx`）**：點擊 Google 登入前即時核對（`forceRefresh: true`）Supabase `/auth/v1/settings`，杜絕因初始狀態尚未回傳而誤落回舊版 `/api/auth/google`（因輪替 Client Secret 失敗回傳 `?auth=error`）的問題。
+  - **強化 `/auth/callback` SSR Cookie 寫入與 Vercel Proxy 標頭（`src/app/auth/callback/route.ts`）**：改採 `@supabase/ssr` 官方 Route Handler 模式直接將 `Set-Cookie` 寫入 `302` 重導向回應並支援 `x-forwarded-host`。
+  - **Service Worker 排除 `/auth/` 攔截（`public/sw.js` `v61`）**：確保 `/auth/callback` 永遠直連伺服器、絕不被 PWA 快取或逾時攔截。
+
 ## [v12.224] - 2026-12-21
 ### Improved
 - **極簡化全站登入與雲端備份 UI/UX（`LoginScreenClient.tsx`、`AccountCloudDialog.tsx`、`SettingsDrawer.tsx`）**：

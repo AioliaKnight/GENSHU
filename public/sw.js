@@ -1,4 +1,4 @@
-const CACHE_VERSION = "v60";
+const CACHE_VERSION = "v61";
 const SHELL_CACHE = `mingli-shell-${CACHE_VERSION}`;
 const STATIC_CACHE = `mingli-static-${CACHE_VERSION}`;
 const TAROT_CACHE = `mingli-tarot-${CACHE_VERSION}`;
@@ -261,8 +261,8 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Never intercept mutable/personal/auth API routes
-  if (url.pathname.startsWith("/api/")) return;
+  // Never intercept mutable/personal/auth API or OAuth callback routes
+  if (url.pathname.startsWith("/api/") || url.pathname.startsWith("/auth/")) return;
 
   // 1. Immutable Next.js build chunks -> Cache-First; if 404 (rotated deploy), notify clients to self-heal!
   if (url.pathname.startsWith("/_next/static/")) {

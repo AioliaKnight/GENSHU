@@ -26,6 +26,7 @@ import { notifyAuthSessionChanged, type AuthSessionState } from "@/lib/useAuthSe
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import {
   deleteOwnSupabaseAccount,
+  fetchSupabaseAuthProviders,
   signInWithSupabaseMagicLink,
   signInWithSupabaseOAuth,
   signOutSupabase,
@@ -169,14 +170,21 @@ export function AccountCloudDialog({
   const handleGoogleSignIn = async () => {
     const returnTo =
       typeof window !== "undefined" ? window.location.pathname || "/overview" : "/overview";
-    if (supabaseReady && sbProviders.google) {
+    if (supabaseReady) {
       setBusyAction("oauth");
-      const res = await signInWithSupabaseOAuth("google", returnTo);
-      if (!res.ok) {
-        setBusyAction(null);
-        toast.error(res.error || "無法啟動 Google 登入");
+      const liveProviders =
+        sbProviders.loaded && sbProviders.google
+          ? sbProviders
+          : await fetchSupabaseAuthProviders(undefined, { forceRefresh: true });
+      if (liveProviders.google) {
+        const res = await signInWithSupabaseOAuth("google", returnTo);
+        if (!res.ok) {
+          setBusyAction(null);
+          toast.error(res.error || "無法啟動 Google 登入");
+        }
+        return;
       }
-      return;
+      setBusyAction(null);
     }
     window.location.href = `/api/auth/google?returnTo=${encodeURIComponent(returnTo)}`;
   };
