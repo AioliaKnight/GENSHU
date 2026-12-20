@@ -1,5 +1,13 @@
 # Changelog
 
+## [v12.222] - 2026-12-21
+### Added & Improved
+- **全面升級 `/login` 登入專頁與 `AccountCloudDialog` 至 Supabase Single GENSHU ID 與 RLS 雲端金庫同步**：
+  - **PostgreSQL RLS 雲端金庫同步模組（`src/lib/supabase/vaultSync.ts`、`src/lib/supabase/authActions.ts`）**：新增 `fetchSupabaseVaultMeta`、`backupVaultToSupabase`、`restoreVaultFromSupabase`、`deleteSupabaseVaultSnapshot`（直連 `public.user_vault_snapshots` 受 `auth.uid()` RLS 保護）與 `deleteOwnSupabaseAccount`（對接 `DELETE /api/account/delete`）。
+  - **`/login` 登入專頁完整重構（`src/app/login/page.tsx`、`src/components/auth/LoginScreenClient.tsx`）**：改由 `useAuthSession()` 單一狀態源驅動（解決跨頁登入狀態不同步問題），並列支援 **Google、Sign in with Apple 與 Email 免密碼登入連結（Magic Link，行動端 `text-base` 防 iOS 縮放）**；登入後直接啟用 GENSHU 雲端金庫備份／還原、跨端同步登出、以及兩段確認「**永久刪除雲端帳號**」（Apple 5.1.1(v)），並同步精修 CIS v6.3 `>= 11.5px` 字級底線與保留舊版 Google OAuth 降級相容。
+  - **工作台雲端同步彈窗同步升級（`src/components/common/AccountCloudDialog.tsx`）**：統一引用 `useAuthSession.ts` 之 `AuthSessionState`，支援 Google / Apple / Email 登入、Supabase RLS 金庫備份／智慧合併／覆蓋還原／刪除快照與永久刪除帳號，並維持舊版 Google Drive 相容（`SW v58`）。
+- **同步專案內部文件**：更新 `AGENTS.md`、`ARCHITECTURE.md`、`docs/README.md`、`docs/AI_DEVELOPER_GUIDE.md` 與 `docs/APP_STORE_COMPLIANCE.md` 對齊 `v12.222` 與 108 座離線典籍（3,486.0 KB / 52,835 行）。
+
 ## [v12.221] - 2026-12-21
 ### Added & Improved
 - **無損整合 78 張塔羅是非／時機／盲點結構庫、112 題零套話題庫與 `tarot:audit` 自動化稽核（保留 v12.215–v12.220 全部升級）**：

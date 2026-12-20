@@ -13,6 +13,7 @@ import {
   FileText,
   HardDrive,
   LogOut,
+  Mail,
   RefreshCw,
   ShieldAlert,
   ShieldCheck,
@@ -21,7 +22,20 @@ import {
 } from "lucide-react";
 import { AppDialog } from "@/components/common/AppDialog";
 import { BrandEmblem } from "@/components/common/BrandEmblem";
-import { notifyAuthSessionChanged } from "@/lib/useAuthSession";
+import { notifyAuthSessionChanged, type AuthSessionState } from "@/lib/useAuthSession";
+import { isSupabaseConfigured } from "@/lib/supabase/config";
+import {
+  deleteOwnSupabaseAccount,
+  signInWithSupabaseMagicLink,
+  signInWithSupabaseOAuth,
+  signOutSupabase,
+} from "@/lib/supabase/authActions";
+import {
+  backupVaultToSupabase,
+  deleteSupabaseVaultSnapshot,
+  fetchSupabaseVaultMeta,
+  restoreVaultFromSupabase,
+} from "@/lib/supabase/vaultSync";
 import {
   exportDivinationJournalMarkdown,
   exportMingliVault,
@@ -29,15 +43,9 @@ import {
   importMingliVault,
 } from "@/lib/storage";
 import { triggerFileDownload } from "@/lib/reportExporter";
-import type { GoogleUserProfile } from "@/lib/auth/sessionCrypto";
 import type { CloudBackupFileMeta } from "@/lib/auth/googleDriveVault";
 
-export interface AuthSessionState {
-  loaded: boolean;
-  configured: boolean;
-  authenticated: boolean;
-  user: GoogleUserProfile | null;
-}
+export type { AuthSessionState };
 
 interface AccountCloudDialogProps {
   open: boolean;
@@ -70,6 +78,14 @@ function GoogleMarkIcon({ className = "w-4 h-4" }: { className?: string }) {
   );
 }
 
+function AppleMarkIcon({ className = "w-4 h-4" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M16.365 1.43c0 1.14-.46 2.25-1.26 3.06-.82.84-2.15 1.49-3.32 1.4-.15-1.12.42-2.31 1.21-3.1.83-.84 2.21-1.45 3.37-1.36zm4.09 15.25c-.58 1.31-.86 1.89-1.61 3.04-1.05 1.6-2.53 3.59-4.36 3.61-1.63.02-2.05-1.06-4.26-1.05-2.21.01-2.67 1.07-4.3 1.05-1.83-.02-3.23-1.82-4.28-3.42-2.93-4.47-3.24-9.72-1.43-12.51 1.28-1.97 3.3-3.13 5.2-3.13 1.93 0 3.15 1.07 4.75 1.07 1.55 0 2.5-1.07 4.74-1.07 1.69 0 3.49.92 4.76 2.51-4.18 2.29-3.5 8.27.79 9.9z" />
+    </svg>
+  );
+}
+
 function formatIsoTime(iso?: string): string {
   if (!iso) return "尚未備份";
   const d = new Date(iso);
@@ -96,15 +112,19 @@ export function AccountCloudDialog({
   onRefreshSession,
   onVaultRestored,
 }: AccountCloudDialogProps) {
+  const supabaseReady = isSupabaseConfigured();
+  const isSupabaseUser = session.provider === "supabase";
   const [cloudMeta, setCloudMeta] = useState<CloudBackupFileMeta | null>(null);
   const [loadingMeta, setLoadingMeta] = useState(false);
   const [busyAction, setBusyAction] = useState<
-    null | "backup" | "restore_merge" | "restore_overwrite" | "delete" | "logout"
+    null | "oauth" | "magic" | "backup" | "restore_merge" | "restore_overwrite" | "delete" | "delete_account" | "logout"
   >(null);
   const [confirmOverwrite, setConfirmOverwrite] = useState(false);
   const [confirmCloudDelete, setConfirmCloudDelete] = useState(false);
   const [localImportMode, setLocalImportMode] = useState<"merge" | "overwrite">("merge");
   const [statusBanner, setStatusBanner] = useState<string | null>(null);
+  const [emailInput, setEmailInput] = useState("");
+  const [magicLinkSentTo, setMagicLinkSentTo] = useState<string | null>(null);
   const importInputRef = useRef<HTMLInputElement | null>(null);
 
   const vaultStats = getVaultStats();
@@ -116,6 +136,11 @@ export function AccountCloudDialog({
     }
     setLoadingMeta(true);
     try {
+      if (session.provider === "supabase") {
+        const res = await fetchSupabaseVaultMeta("genshu");
+        if (res.ok) setCloudMeta(res.metadata);
+        return;
+      }
       const res = await fetch("/api/cloud/backup?metaOnly=1", { cache: "no-store" });
       if (res.status === 401) {
         await onRefreshSession();
@@ -131,33 +156,72 @@ export function AccountCloudDialog({
     } finally {
       setLoadingMeta(false);
     }
-  }, [session.authenticated, onRefreshSession]);
+  }, [session.authenticated, session.provider, onRefreshSession]);
 
   useEffect(() => {
     if (open) {
       setConfirmOverwrite(false);
       setConfirmCloudDelete(false);
       setStatusBanner(null);
+      setMagicLinkSentTo(null);
       if (session.authenticated) {
         void fetchCloudMeta();
       }
     }
   }, [open, session.authenticated, fetchCloudMeta]);
 
-  const handleGoogleSignIn = () => {
+  const handleGoogleSignIn = async () => {
     const returnTo =
       typeof window !== "undefined" ? window.location.pathname || "/overview" : "/overview";
+    if (supabaseReady) {
+      setBusyAction("oauth");
+      const res = await signInWithSupabaseOAuth("google", returnTo);
+      if (!res.ok) {
+        setBusyAction(null);
+        toast.error(res.error || "無法啟動 Google 登入");
+      }
+      return;
+    }
     window.location.href = `/api/auth/google?returnTo=${encodeURIComponent(returnTo)}`;
+  };
+
+  const handleAppleSignIn = async () => {
+    const returnTo =
+      typeof window !== "undefined" ? window.location.pathname || "/overview" : "/overview";
+    setBusyAction("oauth");
+    const res = await signInWithSupabaseOAuth("apple", returnTo);
+    if (!res.ok) {
+      setBusyAction(null);
+      toast.error(res.error || "Apple 登入尚未於雲端啟用，請先使用 Email 或 Google 登入");
+    }
+  };
+
+  const handleMagicLinkSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const returnTo =
+      typeof window !== "undefined" ? window.location.pathname || "/overview" : "/overview";
+    setBusyAction("magic");
+    const res = await signInWithSupabaseMagicLink(emailInput, returnTo);
+    setBusyAction(null);
+    if (!res.ok) {
+      toast.error(res.error || "無法寄送登入連結");
+      return;
+    }
+    setMagicLinkSentTo(emailInput.trim().toLowerCase());
+    toast.success("已寄出免密碼登入連結，請前往信箱確認");
   };
 
   const handleLogout = async () => {
     setBusyAction("logout");
     try {
-      await fetch("/api/auth/logout", { method: "POST", credentials: "same-origin" });
+      await Promise.allSettled([
+        signOutSupabase(),
+        fetch("/api/auth/logout", { method: "POST", credentials: "same-origin" }),
+      ]);
       setCloudMeta(null);
       notifyAuthSessionChanged(null);
       await onRefreshSession();
-      toast.success("已安全登出 Google 帳號（本機檔案皆完整保留）");
+      toast.success("已安全登出帳號（本機檔案皆完整保留）");
     } catch {
       toast.error("登出時發生異常，請稍後再試");
     } finally {
@@ -170,6 +234,18 @@ export function AccountCloudDialog({
     setStatusBanner(null);
     try {
       const snapshot = exportMingliVault();
+      if (isSupabaseUser) {
+        const res = await backupVaultToSupabase(snapshot, "genshu");
+        if (!res.ok) {
+          toast.error(res.error || "雲端金庫備份失敗，請稍後再試");
+          return;
+        }
+        setCloudMeta(res.metadata);
+        setStatusBanner("已成功備份至您的 GENSHU 個人受保護雲端金庫。");
+        toast.success("已備份至 GENSHU 個人雲端金庫");
+        return;
+      }
+
       const res = await fetch("/api/cloud/backup", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -195,6 +271,28 @@ export function AccountCloudDialog({
     setBusyAction(mode === "merge" ? "restore_merge" : "restore_overwrite");
     setStatusBanner(null);
     try {
+      if (isSupabaseUser) {
+        const res = await restoreVaultFromSupabase("genshu");
+        if (!res.ok) {
+          toast.error(res.error || "無法讀取雲端備份");
+          return;
+        }
+        if (!res.hasBackup || !res.snapshot) {
+          toast.info("您的 GENSHU 雲端金庫目前尚無備份檔案");
+          return;
+        }
+        const result = importMingliVault(JSON.stringify(res.snapshot), mode);
+        if (result.ok) {
+          setConfirmOverwrite(false);
+          setStatusBanner(result.message);
+          toast.success(result.message);
+          onVaultRestored?.();
+        } else {
+          toast.error(result.message);
+        }
+        return;
+      }
+
       const res = await fetch("/api/cloud/backup", { cache: "no-store" });
       const data = await res.json();
       if (!res.ok) {
@@ -223,9 +321,36 @@ export function AccountCloudDialog({
   };
 
   const handleCloudDelete = async (disconnect: boolean) => {
-    setBusyAction("delete");
+    setBusyAction(disconnect && isSupabaseUser ? "delete_account" : "delete");
     setStatusBanner(null);
     try {
+      if (isSupabaseUser) {
+        if (disconnect) {
+          const delAcc = await deleteOwnSupabaseAccount();
+          if (!delAcc.ok) {
+            toast.error(delAcc.error || "永久刪除雲端帳號失敗");
+            return;
+          }
+          setConfirmCloudDelete(false);
+          setCloudMeta(null);
+          notifyAuthSessionChanged(null);
+          await onRefreshSession();
+          setStatusBanner(delAcc.message || "已永久刪除雲端帳號與所有同步資料。");
+          toast.success(delAcc.message || "已永久刪除雲端帳號");
+          return;
+        }
+        const res = await deleteSupabaseVaultSnapshot("genshu");
+        if (!res.ok) {
+          toast.error(res.error || "刪除雲端備份失敗");
+          return;
+        }
+        setConfirmCloudDelete(false);
+        setCloudMeta(null);
+        setStatusBanner("已永久刪除 GENSHU 雲端金庫備份快照。");
+        toast.success("已刪除雲端備份快照");
+        return;
+      }
+
       const res = await fetch(`/api/cloud/backup${disconnect ? "?disconnect=1" : ""}`, {
         method: "DELETE",
       });
@@ -289,8 +414,8 @@ export function AccountCloudDialog({
       onOpenChange={(next) => {
         if (!next) onClose();
       }}
-      title="Google 帳號與資料備份還原中心"
-      description="選用連結個人 Google 帳號同步備份至專屬雲端空間，或隨時使用離線檔案匯出還原"
+      title="GENSHU 帳號與資料備份還原中心"
+      description="選用登入單一 GENSHU 帳號（Google / Apple / Email）同步個人受保護雲端金庫，或隨時離線匯出還原"
       icon={<BrandEmblem size={22} variant="celadon-ground" />}
       maxWidthClass="sm:max-w-2xl"
       contentClassName="max-h-[90dvh]"
@@ -311,14 +436,14 @@ export function AccountCloudDialog({
         <section className="antique-frame rounded-2xl p-4 sm:p-5 space-y-4">
           <div className="flex items-start justify-between gap-3 flex-wrap">
             <div className="space-y-1 min-w-0">
-              <div className="text-[11px] font-mono uppercase tracking-[0.14em] tone-brand font-bold">
-                01 · GOOGLE ACCOUNT &amp; CLOUD BACKUP
+              <div className="text-[11.5px] font-mono uppercase tracking-[0.14em] tone-brand font-bold">
+                01 · GENSHU ID &amp; CLOUD BACKUP
               </div>
               <h3 className="font-serif-editorial text-sm sm:text-base font-bold text-[var(--text-main)]">
-                Google 帳號登入與專屬雲端備份
+                單一 GENSHU 帳號登入與雲端金庫備份
               </h3>
               <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
-                採用最小權限加密授權，備份檔僅存放於您個人 Google Drive 的應用程式隱藏空間（不存取其他雲端檔案，本站伺服器亦不留存您的生辰與占卜資料）。
+                採用資料庫層級權限隔離，個人命盤與占卜備份僅限本人帳號驗證存取；免登入亦可全程使用離線功能。
               </p>
             </div>
           </div>
@@ -346,7 +471,7 @@ export function AccountCloudDialog({
                         {session.user.name}
                       </span>
                       <span className="text-[11.5px] px-2 py-0.5 rounded-md pill-jade font-semibold">
-                        已連結 Google
+                        {isSupabaseUser ? "GENSHU 雲端帳號" : "已連結 Google"}
                       </span>
                     </div>
                     <div className="text-[11px] font-mono text-[var(--text-muted)] truncate">
@@ -371,7 +496,7 @@ export function AccountCloudDialog({
                 <div className="flex items-center justify-between gap-2 flex-wrap">
                   <span className="font-semibold text-[var(--text-main)] inline-flex items-center gap-1.5">
                     <Cloud className="w-4 h-4 tone-brand" />
-                    Google 雲端專屬備份狀態
+                    {isSupabaseUser ? "GENSHU 個人雲端金庫狀態" : "Google 雲端專屬備份狀態"}
                   </span>
                   <button
                     type="button"
@@ -415,7 +540,7 @@ export function AccountCloudDialog({
                   </div>
                 ) : (
                   <p className="text-[11.5px] text-[var(--text-muted)]">
-                    您的 Google 雲端空間尚未建立 GENSHU 備份，點擊下方按鈕即可將目前的命盤、占卜與活盤資料安全備份。
+                    您的雲端空間尚未建立 GENSHU 備份，點擊下方按鈕即可將目前的命盤、占卜與活盤資料安全備份。
                   </p>
                 )}
 
@@ -487,17 +612,19 @@ export function AccountCloudDialog({
                 <div className="flex items-center justify-between gap-2 flex-wrap">
                   <div className="text-[11.5px] text-[var(--text-secondary)]">
                     <strong className="tone-cinnabar">雲端資料自主管理：</strong>
-                    您可隨時永久刪除 Google 雲端空間的備份檔並撤銷授權。
+                    {isSupabaseUser
+                      ? "您可隨時刪除雲端備份快照，或永久刪除整個 GENSHU 雲端帳號與同步紀錄。"
+                      : "您可隨時永久刪除 Google 雲端空間的備份檔並撤銷授權。"}
                   </div>
                   {!confirmCloudDelete && (
                     <button
                       type="button"
                       disabled={busyAction !== null}
                       onClick={() => setConfirmCloudDelete(true)}
-                      className="min-h-[34px] px-3 py-1 rounded-lg surface-card border border-[var(--accent-cinnabar)]/45 tone-cinnabar text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer"
+                      className="min-h-[34px] px-3 py-1 rounded-lg surface-card border border-[var(--accent-cinnabar)]/45 tone-cinnabar text-[11.5px] font-bold inline-flex items-center gap-1 cursor-pointer"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
-                      <span>刪除雲端備份</span>
+                      <span>{isSupabaseUser ? "刪除雲端資料／帳號" : "刪除雲端備份"}</span>
                     </button>
                   )}
                 </div>
@@ -510,7 +637,7 @@ export function AccountCloudDialog({
                       onClick={() => void handleCloudDelete(false)}
                       className="min-h-[36px] px-3 py-1.5 rounded-lg bg-[var(--accent-cinnabar)] text-[#f7f3eb] text-[11.5px] font-bold cursor-pointer"
                     >
-                      {busyAction === "delete" ? "處理中…" : "僅刪除雲端備份檔"}
+                      {busyAction === "delete" ? "處理中…" : "僅刪除雲端備份"}
                     </button>
                     <button
                       type="button"
@@ -518,7 +645,11 @@ export function AccountCloudDialog({
                       onClick={() => void handleCloudDelete(true)}
                       className="min-h-[36px] px-3 py-1.5 rounded-lg surface-card border border-[var(--accent-cinnabar)] tone-cinnabar text-[11.5px] font-bold cursor-pointer"
                     >
-                      刪除雲端備份並登出帳號
+                      {busyAction === "delete_account"
+                        ? "永久刪除中…"
+                        : isSupabaseUser
+                        ? "永久刪除雲端帳號與所有資料"
+                        : "刪除雲端備份並登出帳號"}
                     </button>
                     <button
                       type="button"
@@ -533,26 +664,71 @@ export function AccountCloudDialog({
             </div>
           ) : (
             <div className="rounded-xl surface-elevated border border-[var(--border-subtle)] p-4 space-y-3">
-              {session.configured ? (
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              {session.configured || supabaseReady ? (
+                <div className="space-y-3">
                   <div className="space-y-1">
                     <div className="font-semibold text-[var(--text-main)]">
                       跨裝置同步您的命盤、親友清單、占卜日誌與活盤紀錄
                     </div>
-                    <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">
-                      無須額外註冊密碼；登入後即可一鍵備份至您個人的 Google 雲端隱藏空間，換手機或清空瀏覽器後隨時還原。
+                    <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
+                      無須額外記憶密碼；使用 Google、Apple 或 Email 登入後即可一鍵備份至個人受保護雲端金庫，換機隨時還原。
                     </p>
                   </div>
-                  <button
-                    type="button"
-                    onClick={handleGoogleSignIn}
-                    className="shrink-0 min-h-[46px] px-4 py-2.5 rounded-xl btn-imperial text-xs font-bold inline-flex items-center justify-center gap-2.5 cursor-pointer transition-colors duration-200 btn-tactile"
-                  >
-                    <span className="w-6 h-6 rounded-full bg-white flex items-center justify-center shrink-0">
-                      <GoogleMarkIcon className="w-3.5 h-3.5" />
-                    </span>
-                    <span>使用 Google 帳號登入</span>
-                  </button>
+                  <div className="flex flex-wrap gap-2">
+                    <button
+                      type="button"
+                      disabled={busyAction !== null}
+                      onClick={handleGoogleSignIn}
+                      className="min-h-[44px] px-4 py-2 rounded-xl btn-imperial text-xs font-bold inline-flex items-center justify-center gap-2 cursor-pointer transition-colors duration-200 btn-tactile"
+                    >
+                      <span className="w-6 h-6 rounded-full bg-white flex items-center justify-center shrink-0">
+                        <GoogleMarkIcon className="w-3.5 h-3.5" />
+                      </span>
+                      <span>Google 登入</span>
+                    </button>
+                    {supabaseReady && (
+                      <button
+                        type="button"
+                        disabled={busyAction !== null}
+                        onClick={handleAppleSignIn}
+                        className="min-h-[44px] px-4 py-2 rounded-xl surface-card border border-[var(--border-strong)] hover:border-[var(--accent-brand)] text-xs font-bold text-[var(--text-main)] inline-flex items-center justify-center gap-2 cursor-pointer transition-colors duration-200 btn-tactile"
+                      >
+                        <AppleMarkIcon className="w-3.5 h-3.5 shrink-0" />
+                        <span>Apple 登入</span>
+                      </button>
+                    )}
+                  </div>
+                  {supabaseReady && (
+                    <form onSubmit={handleMagicLinkSubmit} className="flex flex-col sm:flex-row gap-2 pt-1">
+                      <label htmlFor="account-dialog-email" className="sr-only">
+                        電子郵件地址
+                      </label>
+                      <input
+                        id="account-dialog-email"
+                        type="email"
+                        inputMode="email"
+                        autoComplete="email"
+                        required
+                        value={emailInput}
+                        onChange={(e) => setEmailInput(e.target.value)}
+                        placeholder="或輸入 Email 寄送免密碼登入連結"
+                        className="flex-1 min-h-[42px] px-3 py-1.5 rounded-xl surface-card border border-[var(--border-strong)] focus:border-[var(--accent-brand)] focus:outline-none text-base sm:text-xs text-[var(--text-main)] placeholder:text-[var(--text-muted)]"
+                      />
+                      <button
+                        type="submit"
+                        disabled={busyAction !== null}
+                        className="min-h-[42px] px-3.5 py-2 rounded-xl surface-card border border-[var(--accent-brand)]/55 hover:bg-[var(--accent-brand-bg)] tone-brand text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer shrink-0"
+                      >
+                        <Mail className="w-3.5 h-3.5" />
+                        <span>{busyAction === "magic" ? "寄送中…" : "寄送登入連結"}</span>
+                      </button>
+                    </form>
+                  )}
+                  {magicLinkSentTo && (
+                    <p role="status" className="text-[11.5px] tone-jade">
+                      已寄送一次登入連結至 {magicLinkSentTo}，請於信箱點擊完成驗證。
+                    </p>
+                  )}
                 </div>
               ) : (
                 <div className="flex items-start gap-2.5">

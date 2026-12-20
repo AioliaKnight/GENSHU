@@ -17,7 +17,10 @@ import {
   Home,
   Lock,
   LogOut,
+  Mail,
+  ShieldAlert,
   ShieldCheck,
+  Trash2,
   Upload,
 } from "lucide-react";
 import {
@@ -35,8 +38,19 @@ import {
   writeStorage,
 } from "@/lib/storage";
 import { usePreferredHomeHref } from "@/lib/useIsStandalonePwa";
-import { notifyAuthSessionChanged } from "@/lib/useAuthSession";
-import type { GoogleUserProfile } from "@/lib/auth/sessionCrypto";
+import { notifyAuthSessionChanged, useAuthSession } from "@/lib/useAuthSession";
+import { isSupabaseConfigured } from "@/lib/supabase/config";
+import {
+  deleteOwnSupabaseAccount,
+  signInWithSupabaseMagicLink,
+  signInWithSupabaseOAuth,
+  signOutSupabase,
+} from "@/lib/supabase/authActions";
+import {
+  backupVaultToSupabase,
+  fetchSupabaseVaultMeta,
+  restoreVaultFromSupabase,
+} from "@/lib/supabase/vaultSync";
 import type { CloudBackupFileMeta } from "@/lib/auth/googleDriveVault";
 
 const SONG_EASE = [0.22, 1, 0.36, 1] as const;
@@ -64,8 +78,16 @@ function GoogleMarkSvg({ className = "w-4 h-4" }: { className?: string }) {
   );
 }
 
+function AppleMarkSvg({ className = "w-4 h-4" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M16.365 1.43c0 1.14-.46 2.25-1.26 3.06-.82.84-2.15 1.49-3.32 1.4-.15-1.12.42-2.31 1.21-3.1.83-.84 2.21-1.45 3.37-1.36zm4.09 15.25c-.58 1.31-.86 1.89-1.61 3.04-1.05 1.6-2.53 3.59-4.36 3.61-1.63.02-2.05-1.06-4.26-1.05-2.21.01-2.67 1.07-4.3 1.05-1.83-.02-3.23-1.82-4.28-3.42-2.93-4.47-3.24-9.72-1.43-12.51 1.28-1.97 3.3-3.13 5.2-3.13 1.93 0 3.15 1.07 4.75 1.07 1.55 0 2.5-1.07 4.74-1.07 1.69 0 3.49.92 4.76 2.51-4.18 2.29-3.5 8.27.79 9.9z" />
+    </svg>
+  );
+}
+
 /**
- * CIS v7.2 Song-Edition Celestial Armillary Medallion
+ * CIS v7.5 Song-Edition Celestial Armillary Medallion
  * Harmonized for Flagship Celadon (#3A6D66) in Yang mode and Obsidian Gold (#161513) in Yin mode.
  */
 function CelestialLoginMedallion({ isYin }: { isYin: boolean }) {
@@ -160,47 +182,56 @@ export function LoginScreenClient() {
   const prefersReduced = useReducedMotion();
   const [isYin, setIsYin] = useState(false);
   const { homeHref, isAppContext } = usePreferredHomeHref();
+  const { session, refresh: refreshSession } = useAuthSession();
+  const supabaseReady = isSupabaseConfigured();
+
   const [returnTo, setReturnTo] = useState("/overview");
   const [hasExplicitReturnTo, setHasExplicitReturnTo] = useState(false);
   const [noticeText, setNoticeText] = useState<string | null>(null);
-  const [sessionLoaded, setSessionLoaded] = useState(false);
-  const [configured, setConfigured] = useState(false);
-  const [user, setUser] = useState<GoogleUserProfile | null>(null);
+  const [noticeTone, setNoticeTone] = useState<"jade" | "cinnabar">("jade");
   const [cloudMeta, setCloudMeta] = useState<CloudBackupFileMeta | null>(null);
-  const [busy, setBusy] = useState<null | "backup" | "restore" | "logout">(null);
+  const [busy, setBusy] = useState<
+    null | "oauth" | "magic" | "backup" | "restore" | "logout" | "delete_account"
+  >(null);
   const [localProfileCount, setLocalProfileCount] = useState<number>(0);
   const [avatarBroken, setAvatarBroken] = useState(false);
   const [showLocalVault, setShowLocalVault] = useState(false);
+  const [showEmailForm, setShowEmailForm] = useState(false);
+  const [emailInput, setEmailInput] = useState("");
+  const [magicLinkSentTo, setMagicLinkSentTo] = useState<string | null>(null);
+  const [confirmDeleteAccount, setConfirmDeleteAccount] = useState(false);
   const importInputRef = useRef<HTMLInputElement | null>(null);
 
-  const loadSessionAndCloud = useCallback(async () => {
+  const user = session.authenticated ? session.user : null;
+  const sessionLoaded = session.loaded;
+  const isSupabaseUser = session.provider === "supabase";
+
+  const loadCloudMeta = useCallback(async () => {
+    if (!session.authenticated) {
+      setCloudMeta(null);
+      return;
+    }
     try {
-      const res = await fetch("/api/auth/session", { cache: "no-store" });
-      if (!res.ok) {
-        setSessionLoaded(true);
+      if (session.provider === "supabase") {
+        const res = await fetchSupabaseVaultMeta("genshu");
+        if (res.ok) setCloudMeta(res.metadata);
         return;
       }
-      const data = await res.json();
-      setConfigured(Boolean(data.configured));
-      const authedUser: GoogleUserProfile | null = data.authenticated ? data.user || null : null;
-      setUser(authedUser);
-      setAvatarBroken(false);
-      notifyAuthSessionChanged(authedUser);
-      setSessionLoaded(true);
-
-      if (authedUser) {
-        const metaRes = await fetch("/api/cloud/backup?metaOnly=1", { cache: "no-store" });
-        if (metaRes.ok) {
-          const metaData = await metaRes.json();
-          setCloudMeta(metaData.metadata || null);
-        }
-      } else {
-        setCloudMeta(null);
+      const metaRes = await fetch("/api/cloud/backup?metaOnly=1", { cache: "no-store" });
+      if (metaRes.ok) {
+        const metaData = await metaRes.json();
+        setCloudMeta(metaData.metadata || null);
       }
     } catch {
-      setSessionLoaded(true);
+      // non-fatal
     }
-  }, []);
+  }, [session.authenticated, session.provider]);
+
+  useEffect(() => {
+    setAvatarBroken(false);
+    setConfirmDeleteAccount(false);
+    void loadCloudMeta();
+  }, [loadCloudMeta, user?.sub]);
 
   useEffect(() => {
     try {
@@ -217,19 +248,30 @@ export function LoginScreenClient() {
       }
 
       const sp = new URLSearchParams(window.location.search);
-      const nextRaw = sp.get("returnTo");
+      const nextRaw = sp.get("returnTo") || sp.get("next");
       if (nextRaw && nextRaw.startsWith("/") && !nextRaw.startsWith("//")) {
         setReturnTo(nextRaw);
         setHasExplicitReturnTo(true);
       }
       const authStatus = sp.get("auth");
-      if (authStatus) {
-        if (authStatus === "connected") setNoticeText("已連結 Google 帳號");
-        else if (authStatus === "cancelled") setNoticeText("已取消登入流程");
-        else if (authStatus === "unconfigured") setNoticeText("目前為本機離線模式");
-        else setNoticeText("登入驗證未完成，請再試一次");
+      const authError = sp.get("authError");
+      if (authStatus || authError) {
+        if (authStatus === "connected") {
+          setNoticeTone("jade");
+          setNoticeText("已連結您的 GENSHU 雲端帳號");
+        } else if (authStatus === "cancelled") {
+          setNoticeTone("cinnabar");
+          setNoticeText("已取消登入流程");
+        } else if (authStatus === "unconfigured") {
+          setNoticeTone("jade");
+          setNoticeText("目前為本機優先離線模式");
+        } else {
+          setNoticeTone("cinnabar");
+          setNoticeText("登入驗證未完成或連結已過期，請再試一次");
+        }
 
         sp.delete("auth");
+        sp.delete("authError");
         const cleanQuery = sp.toString();
         window.history.replaceState(
           window.history.state,
@@ -240,9 +282,7 @@ export function LoginScreenClient() {
     } catch {
       // ignore storage errors
     }
-
-    void loadSessionAndCloud();
-  }, [loadSessionAndCloud]);
+  }, []);
 
   useEffect(() => {
     if (!hasExplicitReturnTo) {
@@ -259,14 +299,61 @@ export function LoginScreenClient() {
     writeStorage(STORAGE_KEYS.THEME, next ? "ink" : "paper");
   };
 
-  const handleGoogleSignIn = () => {
+  const handleGoogleSignIn = async () => {
+    if (supabaseReady) {
+      setBusy("oauth");
+      const res = await signInWithSupabaseOAuth("google", returnTo);
+      if (!res.ok) {
+        setBusy(null);
+        toast.error(res.error || "無法啟動 Google 登入，請稍後再試");
+      }
+      return;
+    }
+    // Legacy Google OAuth 2.0 PKCE fallback when Supabase is not configured
     window.location.href = `/api/auth/google?returnTo=${encodeURIComponent(returnTo)}`;
+  };
+
+  const handleAppleSignIn = async () => {
+    setBusy("oauth");
+    const res = await signInWithSupabaseOAuth("apple", returnTo);
+    if (!res.ok) {
+      setBusy(null);
+      toast.error(res.error || "Apple 登入尚未於雲端啟用，建議先使用 Email 或 Google 登入");
+    }
+  };
+
+  const handleMagicLinkSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!emailInput.trim()) {
+      toast.error("請輸入電子郵件地址");
+      return;
+    }
+    setBusy("magic");
+    const res = await signInWithSupabaseMagicLink(emailInput, returnTo);
+    setBusy(null);
+    if (!res.ok) {
+      toast.error(res.error || "無法寄送登入連結，請檢查信箱格式");
+      return;
+    }
+    setMagicLinkSentTo(emailInput.trim().toLowerCase());
+    toast.success("已寄出免密碼登入連結，請前往信箱點擊確認");
   };
 
   const handleBackupNow = async () => {
     setBusy("backup");
     try {
       const snapshot = exportMingliVault();
+      if (isSupabaseUser) {
+        const res = await backupVaultToSupabase(snapshot, "genshu");
+        if (!res.ok) {
+          toast.error(res.error || "雲端金庫備份失敗");
+          return;
+        }
+        setCloudMeta(res.metadata);
+        toast.success("已備份至您的 GENSHU 個人雲端金庫");
+        return;
+      }
+
       const res = await fetch("/api/cloud/backup", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -289,6 +376,27 @@ export function LoginScreenClient() {
   const handleRestoreMerge = async () => {
     setBusy("restore");
     try {
+      if (isSupabaseUser) {
+        const res = await restoreVaultFromSupabase("genshu");
+        if (!res.ok) {
+          toast.error(res.error || "無法讀取雲端金庫");
+          return;
+        }
+        if (!res.hasBackup || !res.snapshot) {
+          toast.info("您的雲端金庫尚未建立備份");
+          return;
+        }
+        const imported = importMingliVault(JSON.stringify(res.snapshot), "merge");
+        if (imported.ok) {
+          const refreshed = readStorage<unknown[]>(STORAGE_KEYS.SAVED_PROFILES, []);
+          setLocalProfileCount(Array.isArray(refreshed) ? refreshed.length : 0);
+          toast.success("已從雲端金庫合併還原");
+        } else {
+          toast.error(imported.message);
+        }
+        return;
+      }
+
       const res = await fetch("/api/cloud/backup", { cache: "no-store" });
       const data = await res.json();
       if (!res.ok || !data.hasBackup || !data.snapshot) {
@@ -313,13 +421,34 @@ export function LoginScreenClient() {
   const handleLogout = async () => {
     setBusy("logout");
     try {
-      await fetch("/api/auth/logout", { method: "POST", credentials: "same-origin" });
-      setUser(null);
+      await Promise.allSettled([
+        signOutSupabase(),
+        fetch("/api/auth/logout", { method: "POST", credentials: "same-origin" }),
+      ]);
       setCloudMeta(null);
       notifyAuthSessionChanged(null);
+      await refreshSession();
       toast.success("已安全登出（本機檔案皆完整保留）");
     } catch {
       toast.error("登出失敗，請稍後再試");
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  const handlePermanentAccountDelete = async () => {
+    setBusy("delete_account");
+    try {
+      const res = await deleteOwnSupabaseAccount();
+      if (!res.ok) {
+        toast.error(res.error || "刪除雲端帳號失敗");
+        return;
+      }
+      setCloudMeta(null);
+      setConfirmDeleteAccount(false);
+      notifyAuthSessionChanged(null);
+      await refreshSession();
+      toast.success(res.message || "已永久刪除雲端帳號與所有同步資料");
     } finally {
       setBusy(null);
     }
@@ -405,7 +534,7 @@ export function LoginScreenClient() {
                 : "border-[var(--border-strong)]/80 bg-[var(--bg-card)]"
             }`}
           >
-            {/* Left Showcase Panel — Official CIS v7.2 Celadon Ground (Yang) / Obsidian Gold (Yin) */}
+            {/* Left Showcase Panel — Official CIS v7.5 Celadon Ground (Yang) / Obsidian Gold (Yin) */}
             <section
               aria-label="GENSHU 玄樞品牌識別"
               className={`lg:col-span-5 relative p-6 sm:p-8 lg:p-9 flex flex-col justify-between gap-6 ${
@@ -424,14 +553,14 @@ export function LoginScreenClient() {
 
               <div className="relative z-10 flex items-center justify-between gap-2">
                 <span
-                  className={`text-[10.5px] font-mono uppercase tracking-[0.2em] font-semibold ${
+                  className={`text-[11.5px] font-mono uppercase tracking-[0.2em] font-semibold ${
                     isYin ? "text-[#c8b08a]" : "text-[#d8c29d]"
                   }`}
                 >
-                  GENSHU ARCHIVE
+                  GENSHU ID · ARCHIVE
                 </span>
                 <span
-                  className={`w-1.5 h-1.5 rounded-full bg-[#dc6046]`}
+                  className="w-1.5 h-1.5 rounded-full bg-[#dc6046]"
                   aria-hidden="true"
                 />
               </div>
@@ -447,13 +576,13 @@ export function LoginScreenClient() {
                     isYin ? "text-[#c4bbb0]" : "text-[#f8f5ee]/82"
                   }`}
                 >
-                  天文曆法實算，東西十脈映照。把命盤檔案與日常覺察，安靜收進自己的書房。
+                  天文曆法實算，東西十脈映照。一組 GENSHU 帳號，安靜同步玄樞旗艦與塔羅書房。
                 </p>
               </div>
 
               {/* Three Calm Trust Pillars (Desktop) */}
               <ul
-                className={`relative z-10 hidden lg:flex flex-col gap-2.5 pt-4 border-t text-[11.5px] ${
+                className={`relative z-10 hidden lg:flex flex-col gap-2.5 pt-4 border-t text-[12px] ${
                   isYin
                     ? "border-[#c8b08a]/18 text-[#d6cec3]"
                     : "border-[#f8f5ee]/16 text-[#f8f5ee]/88"
@@ -465,7 +594,7 @@ export function LoginScreenClient() {
                       isYin ? "text-[#c8b08a]" : "text-[#d8c29d]"
                     }`}
                   />
-                  <span>最小權限授權，備份僅存個人 Google Drive 隱藏空間</span>
+                  <span>資料庫層級權限隔離，個人檔案僅限本人驗證讀取</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <Cloud
@@ -481,7 +610,7 @@ export function LoginScreenClient() {
                       isYin ? "text-[#c8b08a]" : "text-[#d8c29d]"
                     }`}
                   />
-                  <span>免註冊亦可離線排盤，資料主導權始終歸你</span>
+                  <span>免註冊亦可離線排盤，隨時一鍵匯出或永久刪除</span>
                 </li>
               </ul>
             </section>
@@ -493,14 +622,20 @@ export function LoginScreenClient() {
                 isYin ? "bg-[#191714]" : "bg-[var(--bg-card)]"
               }`}
             >
-              <div className="w-full max-w-[380px] mx-auto space-y-6">
-                {/* Compact Status Pill (only when triggered by OAuth callback) */}
+              <div className="w-full max-w-[390px] mx-auto space-y-6">
+                {/* Compact Status Pill (only when triggered by OAuth/Email callback) */}
                 {noticeText && (
                   <div
                     role="status"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full pill-jade text-xs font-medium"
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium ${
+                      noticeTone === "cinnabar" ? "pill-cinnabar" : "pill-jade"
+                    }`}
                   >
-                    <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                    {noticeTone === "cinnabar" ? (
+                      <ShieldAlert className="w-3.5 h-3.5 shrink-0" />
+                    ) : (
+                      <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                    )}
                     <span>{noticeText}</span>
                   </div>
                 )}
@@ -514,14 +649,16 @@ export function LoginScreenClient() {
                   /* ================= SIGNED-IN FOLIO ================= */
                   <div className="space-y-5">
                     <div className="space-y-1.5">
-                      <div className="text-[11px] font-mono uppercase tracking-[0.18em] tone-brand font-bold">
-                        CLOUD VAULT CONNECTED
+                      <div className="text-[11.5px] font-mono uppercase tracking-[0.18em] tone-brand font-bold">
+                        {isSupabaseUser ? "GENSHU ID CONNECTED" : "CLOUD VAULT CONNECTED"}
                       </div>
                       <h1 className="font-serif-editorial text-2xl font-bold tracking-[0.04em] text-[var(--text-main)]">
                         歡迎回到玄樞書房
                       </h1>
                       <p className="text-xs text-[var(--text-muted)] leading-relaxed">
-                        您的帳號已連結個人 Google 雲端隱藏空間，可隨時備份或跨裝置合併還原。
+                        {isSupabaseUser
+                          ? "您的單一 GENSHU 帳號已連線，可隨時將本機命盤與占卜日誌安全同步至個人雲端金庫。"
+                          : "您的帳號已連結個人 Google 雲端隱藏空間，可隨時備份或跨裝置合併還原。"}
                       </p>
                     </div>
 
@@ -541,7 +678,7 @@ export function LoginScreenClient() {
                           />
                         ) : (
                           <div className="w-10 h-10 rounded-full bg-[var(--accent-brand-bg)] border border-[var(--accent-brand)]/35 tone-brand font-serif-editorial font-bold flex items-center justify-center text-sm shrink-0">
-                            {(user.name || "G").slice(0, 1)}
+                            {(user.name || "G").slice(0, 1).toUpperCase()}
                           </div>
                         )}
                         <div className="min-w-0">
@@ -563,12 +700,14 @@ export function LoginScreenClient() {
                         type="button"
                         disabled={busy !== null}
                         onClick={handleLogout}
-                        aria-label="登出 Google 帳號"
+                        aria-label="安全登出帳號"
                         title="安全登出"
-                        className="min-h-[36px] px-2.5 rounded-xl surface-card border border-[var(--border-subtle)] hover:border-[var(--border-strong)] inline-flex items-center gap-1 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)] cursor-pointer transition-colors duration-200 shrink-0"
+                        className="min-h-[38px] px-3 rounded-xl surface-card border border-[var(--border-subtle)] hover:border-[var(--border-strong)] inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)] cursor-pointer transition-colors duration-200 shrink-0"
                       >
                         <LogOut className="w-3.5 h-3.5" />
-                        <span className="hidden sm:inline">登出</span>
+                        <span className="hidden sm:inline">
+                          {busy === "logout" ? "登出中…" : "登出"}
+                        </span>
                       </button>
                     </div>
 
@@ -590,9 +729,9 @@ export function LoginScreenClient() {
                       <div className="flex items-center justify-between gap-2 text-xs">
                         <span className="inline-flex items-center gap-1.5 font-semibold text-[var(--text-main)]">
                           <Cloud className="w-3.5 h-3.5 tone-brand" />
-                          <span>雲端同步</span>
+                          <span>{isSupabaseUser ? "GENSHU 雲端金庫同步" : "雲端同步"}</span>
                         </span>
-                        <span className="text-[11px] font-mono text-[var(--text-muted)]">
+                        <span className="text-[11.5px] font-mono text-[var(--text-muted)]">
                           {cloudMeta?.modifiedTime
                             ? `上次同步 ${formatShortTime(cloudMeta.modifiedTime)}`
                             : `本機 ${localProfileCount} 筆命造`}
@@ -604,7 +743,7 @@ export function LoginScreenClient() {
                           type="button"
                           disabled={busy !== null}
                           onClick={handleBackupNow}
-                          className="min-h-[42px] px-3 py-2 rounded-xl surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] text-xs font-semibold text-[var(--text-main)] inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors duration-200"
+                          className="min-h-[44px] px-3 py-2 rounded-xl surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] text-xs font-semibold text-[var(--text-main)] inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors duration-200"
                         >
                           <CloudUpload className="w-3.5 h-3.5 tone-brand" />
                           <span>{busy === "backup" ? "備份中…" : "立即備份"}</span>
@@ -613,45 +752,169 @@ export function LoginScreenClient() {
                           type="button"
                           disabled={busy !== null || !cloudMeta}
                           onClick={handleRestoreMerge}
-                          className="min-h-[42px] px-3 py-2 rounded-xl surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-xs font-semibold text-[var(--text-main)] inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed transition-colors duration-200"
+                          className="min-h-[44px] px-3 py-2 rounded-xl surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-xs font-semibold text-[var(--text-main)] inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed transition-colors duration-200"
                         >
                           <CloudDownload className="w-3.5 h-3.5 tone-gold" />
                           <span>{busy === "restore" ? "還原中…" : "雲端還原"}</span>
                         </button>
                       </div>
                     </div>
+
+                    {/* Apple 5.1.1(v) 2-Step Self-Service Permanent Account Deletion */}
+                    {isSupabaseUser && (
+                      <div className="rounded-xl border border-[var(--accent-cinnabar)]/30 bg-[var(--accent-cinnabar-bg)]/45 p-3.5 space-y-2.5">
+                        <div className="flex items-center justify-between gap-2 flex-wrap">
+                          <span className="text-[11.5px] text-[var(--text-secondary)]">
+                            <strong className="tone-cinnabar">帳號自主權：</strong>
+                            可隨時永久刪除雲端帳號與所有同步紀錄。
+                          </span>
+                          {!confirmDeleteAccount && (
+                            <button
+                              type="button"
+                              disabled={busy !== null}
+                              onClick={() => setConfirmDeleteAccount(true)}
+                              className="min-h-[34px] px-2.5 py-1 rounded-lg surface-card border border-[var(--accent-cinnabar)]/45 tone-cinnabar text-[11.5px] font-semibold inline-flex items-center gap-1 cursor-pointer"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                              <span>刪除雲端帳號</span>
+                            </button>
+                          )}
+                        </div>
+                        {confirmDeleteAccount && (
+                          <div className="space-y-2 pt-1 border-t border-[var(--accent-cinnabar)]/20">
+                            <p className="text-[11.5px] text-[var(--text-secondary)] leading-relaxed">
+                              此操作將永久移除您的 GENSHU 雲端帳號與全部雲端備份快照，無法復原（本機瀏覽器紀錄不受影響）。
+                            </p>
+                            <div className="flex items-center gap-2">
+                              <button
+                                type="button"
+                                disabled={busy !== null}
+                                onClick={handlePermanentAccountDelete}
+                                className="min-h-[38px] px-3.5 py-1.5 rounded-lg bg-[var(--accent-cinnabar)] text-[#f7f3eb] text-xs font-bold cursor-pointer"
+                              >
+                                {busy === "delete_account" ? "永久刪除中…" : "確認永久刪除"}
+                              </button>
+                              <button
+                                type="button"
+                                disabled={busy !== null}
+                                onClick={() => setConfirmDeleteAccount(false)}
+                                className="min-h-[38px] px-3 py-1.5 rounded-lg surface-card border border-[var(--border-subtle)] text-xs font-medium text-[var(--text-secondary)] cursor-pointer"
+                              >
+                                取消
+                              </button>
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    )}
                   </div>
                 ) : (
                   /* ================= SIGNED-OUT FOLIO ================= */
-                  <div className="space-y-6">
+                  <div className="space-y-5">
                     <div className="space-y-2">
-                      <div className="text-[11px] font-mono uppercase tracking-[0.18em] tone-brand font-bold">
-                        ACCOUNT &amp; CLOUD SYNC
+                      <div className="text-[11.5px] font-mono uppercase tracking-[0.18em] tone-brand font-bold">
+                        GENSHU ID · CLOUD SYNC
                       </div>
                       <h1 className="font-serif-editorial text-2xl sm:text-[26px] font-bold tracking-[0.04em] text-[var(--text-main)]">
                         登入玄樞書房
                       </h1>
                       <p className="text-xs sm:text-[13px] text-[var(--text-muted)] leading-relaxed">
-                        使用 Google 帳號啟用個人雲端空間同步，換裝置也能完整保留命盤與占卜日誌；無須額外記憶密碼。
+                        一組 GENSHU 帳號跨裝置同步命盤、占卜日誌與活盤紀錄；無須記憶密碼，亦可直接免登入使用。
                       </p>
                     </div>
 
-                    <div className="space-y-3">
-                      {configured ? (
-                        <button
-                          type="button"
-                          onClick={handleGoogleSignIn}
-                          className={`w-full min-h-[52px] px-5 py-3 rounded-2xl text-sm font-bold inline-flex items-center justify-center gap-3 cursor-pointer transition-colors duration-200 btn-tactile ${
-                            isYin
-                              ? "bg-[#c8b08a] text-[#161513] hover:bg-[#d8c29d]"
-                              : "bg-[#3a6d66] text-[#f8f5ee] hover:bg-[#315d57]"
-                          }`}
-                        >
-                          <span className="w-7 h-7 rounded-full bg-white flex items-center justify-center shrink-0">
-                            <GoogleMarkSvg className="w-4 h-4" />
-                          </span>
-                          <span>使用 Google 帳號登入</span>
-                        </button>
+                    <div className="space-y-2.5">
+                      {session.configured || supabaseReady ? (
+                        <>
+                          {/* Primary OAuth: Google */}
+                          <button
+                            type="button"
+                            disabled={busy !== null}
+                            onClick={handleGoogleSignIn}
+                            className={`w-full min-h-[50px] px-5 py-3 rounded-2xl text-sm font-bold inline-flex items-center justify-center gap-3 cursor-pointer transition-colors duration-200 btn-tactile disabled:opacity-60 ${
+                              isYin
+                                ? "bg-[#c8b08a] text-[#161513] hover:bg-[#d8c29d]"
+                                : "bg-[#3a6d66] text-[#f8f5ee] hover:bg-[#315d57]"
+                            }`}
+                          >
+                            <span className="w-7 h-7 rounded-full bg-white flex items-center justify-center shrink-0">
+                              <GoogleMarkSvg className="w-4 h-4" />
+                            </span>
+                            <span>{busy === "oauth" ? "正在前往授權…" : "使用 Google 帳號登入"}</span>
+                          </button>
+
+                          {/* Co-equal Sign in with Apple (Apple Guideline 4.8) */}
+                          {supabaseReady && (
+                            <button
+                              type="button"
+                              disabled={busy !== null}
+                              onClick={handleAppleSignIn}
+                              className="w-full min-h-[48px] px-5 py-2.5 rounded-2xl surface-elevated border border-[var(--border-strong)]/80 hover:border-[var(--accent-brand)] text-sm font-semibold text-[var(--text-main)] inline-flex items-center justify-center gap-2.5 cursor-pointer transition-colors duration-200 btn-tactile disabled:opacity-60"
+                            >
+                              <AppleMarkSvg className="w-4 h-4 shrink-0" />
+                              <span>使用 Apple 帳號登入</span>
+                            </button>
+                          )}
+
+                          {/* Email Passwordless Magic Link */}
+                          {supabaseReady && (
+                            <div className="rounded-2xl surface-elevated border border-[var(--border-subtle)] p-3.5 space-y-2.5">
+                              <button
+                                type="button"
+                                onClick={() => setShowEmailForm((v) => !v)}
+                                aria-expanded={showEmailForm}
+                                className="w-full flex items-center justify-between gap-2 text-xs font-semibold text-[var(--text-main)] cursor-pointer"
+                              >
+                                <span className="inline-flex items-center gap-2">
+                                  <Mail className="w-4 h-4 tone-brand shrink-0" />
+                                  <span>使用 Email 免密碼登入連結</span>
+                                </span>
+                                <ChevronDown
+                                  className={`w-4 h-4 text-[var(--text-muted)] transition-transform duration-200 ${
+                                    showEmailForm ? "rotate-180" : ""
+                                  }`}
+                                />
+                              </button>
+
+                              {showEmailForm && (
+                                <form onSubmit={handleMagicLinkSubmit} className="space-y-2.5 pt-1">
+                                  <label htmlFor="genshu-login-email" className="sr-only">
+                                    電子郵件地址
+                                  </label>
+                                  <input
+                                    id="genshu-login-email"
+                                    type="email"
+                                    autoComplete="email"
+                                    inputMode="email"
+                                    required
+                                    value={emailInput}
+                                    onChange={(e) => setEmailInput(e.target.value)}
+                                    placeholder="name@example.com"
+                                    className="w-full min-h-[44px] px-3.5 py-2 rounded-xl surface-card border border-[var(--border-strong)] focus:border-[var(--accent-brand)] focus:outline-none text-base sm:text-sm text-[var(--text-main)] placeholder:text-[var(--text-muted)]"
+                                  />
+                                  <button
+                                    type="submit"
+                                    disabled={busy !== null}
+                                    className="w-full min-h-[44px] px-4 py-2 rounded-xl surface-card border border-[var(--accent-brand)]/60 hover:bg-[var(--accent-brand-bg)] tone-brand text-xs font-bold cursor-pointer transition-colors duration-200 disabled:opacity-50"
+                                  >
+                                    {busy === "magic" ? "寄送連結中…" : "寄送一次登入連結"}
+                                  </button>
+                                  {magicLinkSentTo && (
+                                    <p
+                                      role="status"
+                                      className="text-[11.5px] tone-jade leading-relaxed flex items-start gap-1.5"
+                                    >
+                                      <CheckCircle2 className="w-3.5 h-3.5 mt-0.5 shrink-0" />
+                                      <span>
+                                        已寄送至 {magicLinkSentTo}，請於信箱點擊連結即可自動完成登入。
+                                      </span>
+                                    </p>
+                                  )}
+                                </form>
+                              )}
+                            </div>
+                          )}
+                        </>
                       ) : (
                         <div className="rounded-xl surface-elevated border border-[var(--border-subtle)] px-4 py-3 text-xs text-[var(--text-secondary)] leading-relaxed">
                           目前環境為本機優先離線模式，免登入即可直接進入書房使用全部排盤功能。
@@ -661,7 +924,7 @@ export function LoginScreenClient() {
                       {/* Quiet Editorial Divider */}
                       <div className="flex items-center gap-3 py-0.5" aria-hidden="true">
                         <span className="flex-1 h-px bg-[var(--border-subtle)]" />
-                        <span className="text-[11px] font-mono text-[var(--text-muted)]">或</span>
+                        <span className="text-[11.5px] font-mono text-[var(--text-muted)]">或</span>
                         <span className="flex-1 h-px bg-[var(--border-subtle)]" />
                       </div>
 
@@ -679,7 +942,7 @@ export function LoginScreenClient() {
                     <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed flex items-start gap-2">
                       <ShieldCheck className="w-3.5 h-3.5 tone-brand mt-0.5 shrink-0" />
                       <span>
-                        資料僅存於本機與您個人的 Google Drive 應用程式隱藏空間，本站伺服器不留存生辰資料。
+                        預設本機優先零追蹤；僅於您主動點擊「立即備份」時同步至個人隔離雲端金庫，並可隨時永久刪除。
                       </span>
                     </p>
                   </div>
@@ -710,7 +973,7 @@ export function LoginScreenClient() {
                         <button
                           type="button"
                           onClick={handleLocalExport}
-                          className="min-h-[38px] px-3 py-2 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)] inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors duration-200"
+                          className="min-h-[40px] px-3 py-2 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)] inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors duration-200"
                         >
                           <Download className="w-3.5 h-3.5 tone-brand" />
                           <span>匯出本機檔</span>
@@ -718,7 +981,7 @@ export function LoginScreenClient() {
                         <button
                           type="button"
                           onClick={() => importInputRef.current?.click()}
-                          className="min-h-[38px] px-3 py-2 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)] inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors duration-200"
+                          className="min-h-[40px] px-3 py-2 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)] inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors duration-200"
                         >
                           <Upload className="w-3.5 h-3.5 tone-gold" />
                           <span>匯入本機檔</span>
@@ -742,7 +1005,7 @@ export function LoginScreenClient() {
 
         {/* Minimal Single-Line Legal Footer */}
         <footer className="relative z-20 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-4 px-5 text-center">
-          <div className="flex flex-wrap items-center justify-center gap-3 text-[11px] text-[var(--text-muted)]">
+          <div className="flex flex-wrap items-center justify-center gap-3 text-[11.5px] text-[var(--text-muted)]">
             <Link href="/brand" className="hover:text-[var(--text-main)] transition-colors duration-200">
               品牌介紹
             </Link>

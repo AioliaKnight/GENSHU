@@ -66,3 +66,33 @@ export async function signOutSupabase(): Promise<{ ok: boolean; error?: string }
   if (error) return { ok: false, error: error.message };
   return { ok: true };
 }
+
+/**
+ * Permanently delete the currently authenticated Supabase user and cascade-delete
+ * all RLS rows (`user_profiles`, `user_vault_snapshots`, `user_entitlements`).
+ * Satisfies Apple App Store Guideline 5.1.1(v) & Google Play Data Deletion.
+ */
+export async function deleteOwnSupabaseAccount(): Promise<{
+  ok: boolean;
+  message?: string;
+  error?: string;
+}> {
+  try {
+    const res = await fetch("/api/account/delete", {
+      method: "DELETE",
+      credentials: "same-origin",
+    });
+    const data = (await res.json().catch(() => ({}))) as {
+      ok?: boolean;
+      message?: string;
+      error?: string;
+    };
+    if (!res.ok || !data.ok) {
+      return { ok: false, error: data.error || "刪除雲端帳號失敗，請稍後再試。" };
+    }
+    await signOutSupabase().catch(() => undefined);
+    return { ok: true, message: data.message || "已永久刪除雲端帳號與所有同步資料。" };
+  } catch {
+    return { ok: false, error: "連線異常，無法完成刪除請求。" };
+  }
+}

@@ -28,10 +28,10 @@
 | **2.3.7 / 4.1 Trademarks** | 中繼資料與介面文案不得暗示未授權之第三方機構或品牌背書（如 `NASA`、`ChatGPT`） | 全站中繼資料、Manifest、OG 卡與 UI 統一改用「VSOP87 高精度天文星曆」與中性說明（Test #30 守衛） |
 | **3.1.1 In-App Purchase** | iOS 內數位訂閱須走 Apple StoreKit（經 RevenueCat），嚴禁導流外部刷卡／加密支付，且須提供「回復購買」按鈕 | `PricingModal.tsx` 與 `PaywallGate.tsx` 移除加密支付與外部金流導流按鈕並內建「回復購買」鍵；iOS 原生封裝啟用 StoreKit / RevenueCat |
 | **3.1.2 Subscriptions** | 購買前與條款頁須清楚標示實際計費總額與週期、折扣準確度、自動續訂（到期前 24 小時扣款）、取消路徑、回復購買與隱私／條款連結 | `PricingModal.tsx`、`PaywallGate.tsx`、`LandingPageClient.tsx` 定價區與 `/terms#subscriptions` 全數顯眼標示年／月實付總額並對齊 `SUBSCRIPTION_COMPLIANCE_SUMMARY` |
-| **4.2 Minimum Functionality** | 不可為單純套殼網頁；具備離線確定性推演、原生觸控體驗與獨立價值 | 107 座離線原典與白話詞庫（3,471.7 KB、52,714 行）、零網路確定性排盤、Capacitor 原生推播／Haptics 觸覺回饋整合 |
+| **4.2 Minimum Functionality** | 不可為單純套殼網頁；具備離線確定性推演、原生觸控體驗與獨立價值 | 108 座離線原典與白話詞庫（3,486.0 KB、52,835 行）、零網路確定性排盤、Capacitor 原生推播／Haptics 觸覺回饋整合 |
 | **4.3 & 免責聲明** | 命理／占卜類 App 須誠實標示娛樂／自我覺察性質，不得宣稱醫療、心理治療或金融保證 | `/terms`、`CommercialInfoModal` 與全站頁尾明載反宿命論與非醫療／非投資免責聲明（Test #23 守衛） |
-| **4.8 Login Services（iOS 原生上架提醒）** | 若 iOS 原生二進位版本啟用第三方登入（如 Google Sign-In），須同步提供「Sign in with Apple」作為同等選項 | 已接入 **Supabase Auth** 並列支援 **Google / Sign in with Apple / Email Magic Link**（並保留舊版 Google OAuth 相容）；於 Capacitor 原生環境尚未完成 Apple `.p8` 金鑰設定前自動降級為純離線免登入模式 |
-| **5.1.1(i)-(v) Privacy & Deletion** | 明確揭露資料蒐集與用途；提供 App 內與公開網頁之資料／帳號刪除機制 | `/privacy` 完整呈現資料明細表；內建兩段確認一鍵清除本機資料、`DELETE /api/account/delete`（Supabase `auth.users` 永久刪除＋PostgreSQL `ON DELETE CASCADE` 級聯清除 `user_profiles` / `user_vault_snapshots` / `user_entitlements`）、舊版 Google 雲端備份刪除（`DELETE /api/cloud/backup?disconnect=1`）＋ `privacy@genshu.app` 7 工作日刪除 SLA |
+| **4.8 Login Services（iOS 原生上架提醒）** | 若 iOS 原生二進位版本啟用第三方登入（如 Google Sign-In），須同步提供「Sign in with Apple」作為同等選項 | `/login`、`AccountCloudDialog` 與 `SettingsDrawer` 已全面接入 **Supabase Auth** 並列支援 **Google / Sign in with Apple / Email Magic Link**（並保留舊版 Google OAuth 相容）；於 Capacitor 原生環境尚未完成 Apple `.p8` 金鑰設定前自動降級為純離線免登入模式 |
+| **5.1.1(i)-(v) Privacy & Deletion** | 明確揭露資料蒐集與用途；提供 App 內與公開網頁之資料／帳號刪除機制 | `/privacy` 完整呈現資料明細表；`/login`、`AccountCloudDialog`、`SettingsDrawer` 及 `/privacy#data-deletion` 均內建兩段確認清除本機資料與永久刪除雲端帳號（`DELETE /api/account/delete` 級聯清除 `user_profiles` / `user_vault_snapshots` / `user_entitlements`），另相容舊版 Google 雲端備份刪除與 `privacy@genshu.app` 7 工作日刪除 SLA |
 | **5.1.2 / ATT** | 零跨 App 廣告追蹤、不存取 IDFA | 不引入任何第三方廣告 SDK 或追蹤像素；App Store Privacy 標示 **Data Not Used to Track You** |
 
 ### Apple App Privacy Nutrition Labels 填報基準
@@ -126,5 +126,5 @@ npm run test:e2e # 確認 /privacy、/terms、/support 於 Desktop/Mobile × Yan
 > 1. Enable Airplane Mode on the test device.
 > 2. Open the app: tap **Today (今日)** to draw the daily card with 3D flip & haptics, and toggle the offline ambient soundscape.
 > 3. Tap **Divination (占卜)** to perform any 1-to-6 card spread completely offline and save to **Journal (日誌)**.
-> 4. Tap **Atlas (牌典)** to browse all 78 cards offline with personal notes, and **Academy (學院)** to practice 3D SRS flashcards, Visual 9 Reversed Methods, and the 102-question interactive quiz.
+> 4. Tap **Atlas (牌典)** to browse all 78 cards offline with structured Yes/No polarity, timing & personal notes, and **Academy (學院)** to practice 3D SRS flashcards, Visual 9 Reversed Methods, and the 112-question interactive quiz.
 > 5. Tap **Settings (設定)** to verify Privacy Policy, Terms of Service, Support links, and the 2-step **Clear Local Tarot Data** tool. No account login is required.
