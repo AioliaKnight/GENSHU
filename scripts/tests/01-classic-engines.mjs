@@ -2764,7 +2764,7 @@ export async function run(ctx) {
     assert.equal(cat.counts.lunarMansions28, 28);
   });
 
-  await test("91. BaZi Ziping/Shenfeng DB Enrichment & 5-Year 4-Domain Zero-Jargon Anti-Boilerplate Audit (v12.168)", async () => {
+  await test("92. BaZi Ziping/Shenfeng DB Enrichment & 5-Year 4-Domain Zero-Jargon Anti-Boilerplate Audit (v12.168)", async () => {
     const {
       ZIPING_ZHENQUAN_18_PATTERNS,
       SHENFENG_BINGYAO_10_SYNDROMES,

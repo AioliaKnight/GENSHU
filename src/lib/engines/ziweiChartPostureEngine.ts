@@ -14,6 +14,7 @@ import { formatZiWeiPalaceName } from "../data/ziweiSynthesisDB";
 
 export interface ZiWeiAxisDiagnostic {
   id: "ming_qian" | "fu_guan" | "cai_fu";
+  axisKey: "命遷線" | "夫官線" | "財福線";
   label: string;
   palaceAIndex: number;
   palaceBIndex: number;
@@ -42,9 +43,11 @@ export interface ZiWeiChartPostureReport {
   } | null;
   shenTransition: {
     index: number;
+    palaceIndex: number;
     palaceName: string;
     starsText: string;
     narrative: string;
+    guidance: string;
   };
   axes: ZiWeiAxisDiagnostic[];
   strongestAxis: string;
@@ -54,6 +57,14 @@ export interface ZiWeiChartPostureReport {
     tone: "jade" | "gold" | "indigo" | "cinnabar";
     headline: string;
     guidance: string;
+    actionLine: string;
+  };
+  annualStance: {
+    stance: "順勢擴張" | "穩中求進" | "結構轉型" | "先守後攻";
+    tone: "jade" | "gold" | "indigo" | "cinnabar";
+    headline: string;
+    guidance: string;
+    actionLine: string;
   };
 }
 
@@ -233,13 +244,16 @@ export function analyzeZiWeiChartPosture(ziwei: ZiWeiResult): ZiWeiChartPostureR
     官祿宮: "身落官祿宮：標準事業導向型後運，35歲後極重視專業成就感、職位高度與長期代表作。",
     福德宮: "身落福德宮：中後期愈加重視精神質感、內心自由與生活美學，心境通透時隱性財源反更豐沛。",
   };
+  const shenNarrative =
+    shenNarrativeMap[shenName] ||
+    `身宮落於${shenName}（${shenStarsText}），35歲後人生資源與關注重心將逐步向此領域靠攏。`;
   const shenTransition = {
     index: shenPal.index,
+    palaceIndex: shenPal.index,
     palaceName: shenName,
     starsText: shenStarsText,
-    narrative:
-      shenNarrativeMap[shenName] ||
-      `身宮落於${shenName}（${shenStarsText}），35歲後人生資源與關注重心將逐步向此領域靠攏。`,
+    narrative: shenNarrative,
+    guidance: shenNarrative,
   };
 
   // 3. Three Primary Opposite-Palace Axes (命遷線 / 夫官線 / 財福線)
@@ -248,14 +262,15 @@ export function analyzeZiWeiChartPosture(ziwei: ZiWeiResult): ZiWeiChartPostureR
 
   const axisSpecs: Array<{
     id: ZiWeiAxisDiagnostic["id"];
+    axisKey: ZiWeiAxisDiagnostic["axisKey"];
     label: string;
     aName: string;
     bName: string;
     domainText: string;
   }> = [
-    { id: "ming_qian", label: "命遷線（自我 × 外拓舞台）", aName: "命宮", bName: "遷移宮", domainText: "個人定位與對外機遇" },
-    { id: "fu_guan", label: "夫官線（事業 × 伴侶合夥）", aName: "官祿宮", bName: "夫妻宮", domainText: "職涯主軸與親密協作" },
-    { id: "cai_fu", label: "財福線（現金流 × 精神格局）", aName: "財帛宮", bName: "福德宮", domainText: "生財效率與心性福澤" },
+    { id: "ming_qian", axisKey: "命遷線", label: "命遷線（自我 × 外拓舞台）", aName: "命宮", bName: "遷移宮", domainText: "個人定位與對外機遇" },
+    { id: "fu_guan", axisKey: "夫官線", label: "夫官線（事業 × 伴侶合夥）", aName: "官祿宮", bName: "夫妻宮", domainText: "職涯主軸與親密協作" },
+    { id: "cai_fu", axisKey: "財福線", label: "財福線（現金流 × 精神格局）", aName: "財帛宮", bName: "福德宮", domainText: "生財效率與心性福澤" },
   ];
 
   const axes: ZiWeiAxisDiagnostic[] = axisSpecs.map((sp) => {
@@ -286,6 +301,7 @@ export function analyzeZiWeiChartPosture(ziwei: ZiWeiResult): ZiWeiChartPostureR
 
     return {
       id: sp.id,
+      axisKey: sp.axisKey,
       label: sp.label,
       palaceAIndex: pA.index,
       palaceBIndex: pB.index,
@@ -331,6 +347,14 @@ export function analyzeZiWeiChartPosture(ziwei: ZiWeiResult): ZiWeiChartPostureR
       ? `本年屬「破舊立新」的調整窗口（壓力 ${pressure}/100），適合主動優化既有合作模式與收支結構，忌被動拖延或雙線硬扛。`
       : `本年氣機平順（壓力 ${pressure}/100），宜沿著全盤強勢軸「${strongestAxis.split("（")[0]}」穩步累積成果，並定期檢核流月節奏。`;
 
+  const annualPosture = {
+    stance,
+    tone,
+    headline,
+    guidance,
+    actionLine: guidance,
+  };
+
   return {
     archetype,
     laiYinPalace,
@@ -338,11 +362,7 @@ export function analyzeZiWeiChartPosture(ziwei: ZiWeiResult): ZiWeiChartPostureR
     axes,
     strongestAxis,
     tensionAxis,
-    annualPosture: {
-      stance,
-      tone,
-      headline,
-      guidance,
-    },
+    annualPosture,
+    annualStance: annualPosture,
   };
 }
