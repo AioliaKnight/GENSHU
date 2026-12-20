@@ -40,6 +40,8 @@ export interface TarotAtlasTarget {
 
 interface TarotContextValue {
   mode: TarotAppMode;
+  /** True only when embedded inside GENSHU parent app or launched from parent app (?from=genshu) */
+  hasParentHost: boolean;
   activeTab: TarotAppTab;
   setActiveTab: (tab: TarotAppTab) => void;
   isInkTheme: boolean;
@@ -90,6 +92,7 @@ export function TarotProvider({
   children: React.ReactNode;
 }) {
   const platform = useMemo(() => createTarotPlatformAdapter(), []);
+  const [hasParentHost, setHasParentHost] = useState<boolean>(mode === "embedded");
   const [activeTab, setActiveTabState] = useState<TarotAppTab>(initialTab);
   const [isInkTheme, setIsInkTheme] = useState(false);
   const [settings, setSettings] = useState<TarotAppSettings>(DEFAULT_TAROT_SETTINGS);
@@ -101,6 +104,36 @@ export function TarotProvider({
   const [quickStartPreset, setQuickStartPreset] =
     useState<TarotQuickStartPreset | null>(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
+
+  // Detect whether standalone visitor arrived from parent GENSHU app (?from=genshu)
+  // Direct /tarot-app visitors stay 100% pure standalone without parent-app UI leaks.
+  useEffect(() => {
+    if (mode === "embedded") {
+      setHasParentHost(true);
+      return;
+    }
+    if (typeof window === "undefined") return;
+    try {
+      const url = new URL(window.location.href);
+      const fromParam = url.searchParams.get("from");
+      if (fromParam === "genshu") {
+        window.sessionStorage.setItem(TAROT_APP_CONFIG.storageKeys.parentHostSession, "1");
+        setHasParentHost(true);
+        // Keep URL bar crisp as /tarot-app
+        url.searchParams.delete("from");
+        const cleanPath = `${url.pathname}${url.search}${url.hash}`;
+        window.history.replaceState({}, "", cleanPath);
+      } else if (
+        window.sessionStorage.getItem(TAROT_APP_CONFIG.storageKeys.parentHostSession) === "1"
+      ) {
+        setHasParentHost(true);
+      } else {
+        setHasParentHost(false);
+      }
+    } catch {
+      setHasParentHost(false);
+    }
+  }, [mode]);
 
   // Sync initial theme state from documentElement
   useEffect(() => {
@@ -380,6 +413,7 @@ export function TarotProvider({
   const value = useMemo<TarotContextValue>(
     () => ({
       mode,
+      hasParentHost,
       activeTab,
       setActiveTab,
       isInkTheme,
@@ -414,6 +448,7 @@ export function TarotProvider({
     }),
     [
       mode,
+      hasParentHost,
       activeTab,
       setActiveTab,
       isInkTheme,

@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import { TarotProvider, useTarotApp } from "./TarotProvider";
 import { AppSwitcherMenu } from "./AppSwitcherMenu";
 import { TAROT_APP_CONFIG } from "./standaloneConfig";
+import { TarotLogo } from "../brand/TarotLogo";
 import { TarotSplashLoader } from "../brand/TarotSplashLoader";
 import { TAROT_SOUNDSCAPE_CATALOG } from "../platform/soundscapeEngine";
 import { TodayView } from "../views/TodayView";
@@ -33,6 +34,7 @@ import {
   Sun,
   Volume2,
   VolumeX,
+  X,
 } from "lucide-react";
 
 const NAV_ITEMS: Array<{
@@ -50,6 +52,7 @@ const NAV_ITEMS: Array<{
 function TarotAppShellInner() {
   const {
     mode,
+    hasParentHost,
     activeTab,
     setActiveTab,
     isInkTheme,
@@ -57,6 +60,7 @@ function TarotAppShellInner() {
     settings,
     ambientPlaying,
     toggleAmbient,
+    selectAmbientTrack,
     setSettingsOpen,
     platform,
     hostBridge,
@@ -144,19 +148,36 @@ function TarotAppShellInner() {
               : "w-full flex items-center justify-between gap-2"
           }
         >
-          {/* Left: Brand & Parent-Child Switcher */}
+          {/* Left: Pure Sovereign Brand (New Standalone User) OR Seamless Parent-Child Switcher */}
           <div className="flex items-center gap-2 min-w-0">
-            <AppSwitcherMenu mode={mode} />
-
-            {mode === "standalone" && (
-              <a
-                href="/home"
-                title="返回 GENSHU 玄樞主站"
-                className="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] text-[12px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:border-[var(--border-strong)] transition-colors shrink-0"
+            {hasParentHost ? (
+              <>
+                <AppSwitcherMenu mode={mode} />
+                {mode === "standalone" && (
+                  <a
+                    href="/home"
+                    title="返回 GENSHU 玄樞主站"
+                    className="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] text-[12px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:border-[var(--border-strong)] transition-colors shrink-0"
+                  >
+                    <BrandEmblem size={18} kiln="flagship" />
+                    玄樞主站
+                  </a>
+                )}
+              </>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setActiveTab("today")}
+                aria-label="GENSHU | TAROT 返回今日首頁"
+                className="inline-flex items-center py-1 min-h-[40px] rounded-xl text-left touch-manipulation"
               >
-                <BrandEmblem size={18} kiln="flagship" />
-                玄樞主站
-              </a>
+                <span className="sm:hidden">
+                  <TarotLogo variant="compact" size="sm" />
+                </span>
+                <span className="hidden sm:inline-flex">
+                  <TarotLogo variant="horizontal" size="md" />
+                </span>
+              </button>
             )}
           </div>
 
@@ -186,7 +207,7 @@ function TarotAppShellInner() {
             })}
           </nav>
 
-          {/* Right: Clean Single-Row Utility Controls (Never Wraps on 360px Mobile) */}
+          {/* Right: Clean Single-Row Utility Controls */}
           <div className="flex items-center gap-1.5 shrink-0">
             {/* 1-Tap Healing Soundscape Toggle */}
             <button
@@ -264,7 +285,6 @@ function TarotAppShellInner() {
                   />
                 )}
 
-                {/* Desktop quick theme toggle (also accessible inside Settings on mobile) */}
                 <button
                   type="button"
                   onClick={toggleTheme}
@@ -277,10 +297,10 @@ function TarotAppShellInner() {
               </>
             )}
 
-            {/* Embedded Mode: Clean 1-Tap Fullscreen Pop-Out */}
+            {/* Embedded Mode: Clean 1-Tap Fullscreen Pop-Out (Preserves Parent Return Bridge) */}
             {mode === "embedded" && (
               <a
-                href={TAROT_APP_CONFIG.standalonePath}
+                href={TAROT_APP_CONFIG.standaloneFromParentPath}
                 title="以獨立全螢幕塔羅 APP 模式開啟"
                 className="hidden sm:inline-flex items-center gap-1.5 h-9 px-2.5 rounded-xl border border-[var(--border-strong)] bg-[var(--accent-starlight-bg)] text-[12px] font-medium text-[var(--accent-starlight)] hover:opacity-85 transition-opacity"
               >
@@ -308,7 +328,11 @@ function TarotAppShellInner() {
           mode === "standalone"
             ? "flex-1 w-full max-w-6xl mx-auto px-3 sm:px-6 pt-3.5 sm:pt-5"
             : ""
-        } pb-[calc(5.25rem+env(safe-area-inset-bottom))] md:pb-10`}
+        } ${
+          ambientPlaying
+            ? "pb-[calc(8.5rem+env(safe-area-inset-bottom))] md:pb-20"
+            : "pb-[calc(5.25rem+env(safe-area-inset-bottom))] md:pb-10"
+        }`}
       >
         {activeTab === "today" && <TodayView />}
         {activeTab === "divination" && (
@@ -332,6 +356,45 @@ function TarotAppShellInner() {
         {activeTab === "academy" && <AcademyView />}
         {activeTab === "journal" && <JournalView />}
       </main>
+
+      {/* Immersive Floating Soundscape Companion Bar (Visible across all tabs when playing) */}
+      {ambientPlaying && (
+        <div
+          aria-label="正在播放療癒聲景"
+          className="fixed z-40 left-3 right-3 bottom-[calc(68px+env(safe-area-inset-bottom))] md:left-auto md:right-6 md:bottom-6 md:w-auto"
+        >
+          <div className="mx-auto max-w-md md:max-w-none rounded-2xl border border-[#c9a66b]/45 bg-[#182635]/95 text-[#f7f3eb] backdrop-blur-md px-3 py-2 flex items-center justify-between gap-2">
+            <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar min-w-0">
+              <Volume2 className="w-4 h-4 text-[#c9a66b] shrink-0" />
+              {TAROT_SOUNDSCAPE_CATALOG.map((track) => {
+                const active = settings.ambientTrack === track.id;
+                return (
+                  <button
+                    key={track.id}
+                    type="button"
+                    onClick={() => selectAmbientTrack(track.id)}
+                    className={`px-2.5 py-1 rounded-lg text-[12px] font-medium whitespace-nowrap transition-colors touch-manipulation ${
+                      active
+                        ? "bg-[#c9a66b]/22 text-[#f7f3eb] border border-[#c9a66b]/55"
+                        : "text-[#f7f3eb]/70 hover:text-[#f7f3eb] border border-transparent"
+                    }`}
+                  >
+                    {track.label}
+                  </button>
+                );
+              })}
+            </div>
+            <button
+              type="button"
+              onClick={toggleAmbient}
+              aria-label="停止背景聲景"
+              className="w-7 h-7 rounded-lg inline-flex items-center justify-center text-[#f7f3eb]/75 hover:text-[#f7f3eb] hover:bg-white/10 shrink-0 touch-manipulation"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Mobile Native-Feel Bottom 5-Tab Navigation Bar */}
       <nav

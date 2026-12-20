@@ -9,6 +9,7 @@ export const TAROT_APP_CONFIG = {
   tagline: "1909 偉特原典 × 78 張完整牌面 × 自我覺察塔羅誌",
   appId: "app.genshu.tarot",
   standalonePath: "/tarot-app",
+  standaloneFromParentPath: "/tarot-app?from=genshu",
   manifestPath: "/tarot-app/manifest.webmanifest",
   themeColor: "#182635",
   surfaceDark: "#182635",
@@ -27,5 +28,6 @@ export const TAROT_APP_CONFIG = {
     favorites: "genshu_tarot_app_favorites_v1",
     quizStats: "genshu_tarot_app_quiz_v1",
     splashSeenSession: "genshu_tarot_splash_seen_v1",
+    parentHostSession: "genshu_tarot_parent_host_v1",
   },
 } as const;

@@ -58,6 +58,7 @@ export function SettingsDrawer({
 }: SettingsDrawerProps) {
   const {
     mode,
+    hasParentHost,
     isInkTheme,
     toggleTheme,
     settings,
@@ -203,7 +204,9 @@ export function SettingsDrawer({
             ) : (
               <div className="space-y-3">
                 <p className="text-[13px] leading-[1.65] text-[var(--text-secondary)]">
-                  與玄樞主站共用同一組 Google 帳號，登入後可將塔羅日誌與命盤資料安全備份至您的 Google Drive。
+                  {hasParentHost
+                    ? "與玄樞主站共用同一組 Google 帳號，登入後可將塔羅日誌與命盤資料安全備份至您的 Google Drive。"
+                    : "登入 Google 帳號，即可將您的塔羅日誌、收藏牌庫與學習紀錄安全備份至 Google Drive，跨裝置無縫接續。"}
                 </p>
                 <button
                   type="button"
@@ -217,10 +220,10 @@ export function SettingsDrawer({
             )}
           </div>
 
-          {/* Theme Appearance Switcher (Dedicated for Mobile Comfort) */}
+          {/* Theme Appearance Switcher */}
           <div className="space-y-2">
             <span className="text-[13px] font-semibold text-[var(--text-main)]">
-              介面色調（CIS 晝夜主題）
+              介面色調（晝夜主題）
             </span>
             <div className="grid grid-cols-2 gap-2">
               <button
@@ -362,25 +365,26 @@ export function SettingsDrawer({
             />
           </div>
 
-          {/* Parent / Child Seamless Switch Action */}
-          {mode === "embedded" ? (
-            <a
-              href={TAROT_APP_CONFIG.standalonePath}
-              className="w-full inline-flex items-center justify-center gap-2 min-h-[46px] rounded-xl bg-[#182635] text-[#f7f3eb] border border-[#c9a66b]/45 text-[13.5px] font-medium hover:bg-[#1f3246] transition-colors"
-            >
-              <Maximize2 className="w-4 h-4" />
-              切換至獨立全螢幕 APP（/tarot-app）
-            </a>
-          ) : (
-            <a
-              href="/home"
-              className="w-full inline-flex items-center justify-center gap-2 min-h-[46px] rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] text-[13.5px] font-medium text-[var(--text-main)] hover:border-[var(--accent-brand)] transition-colors"
-            >
-              <BrandEmblem size={20} kiln="flagship" />
-              <Home className="w-4 h-4 text-[var(--accent-brand)]" />
-              返回玄樞主站・每日書房
-            </a>
-          )}
+          {/* Parent / Child Seamless Switch Action — ONLY shown when user came from GENSHU parent app */}
+          {hasParentHost &&
+            (mode === "embedded" ? (
+              <a
+                href={TAROT_APP_CONFIG.standaloneFromParentPath}
+                className="w-full inline-flex items-center justify-center gap-2 min-h-[46px] rounded-xl bg-[#182635] text-[#f7f3eb] border border-[#c9a66b]/45 text-[13.5px] font-medium hover:bg-[#1f3246] transition-colors"
+              >
+                <Maximize2 className="w-4 h-4" />
+                切換至獨立全螢幕 APP
+              </a>
+            ) : (
+              <a
+                href="/home"
+                className="w-full inline-flex items-center justify-center gap-2 min-h-[46px] rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] text-[13.5px] font-medium text-[var(--text-main)] hover:border-[var(--accent-brand)] transition-colors"
+              >
+                <BrandEmblem size={20} kiln="flagship" />
+                <Home className="w-4 h-4 text-[var(--accent-brand)]" />
+                返回玄樞主站・每日書房
+              </a>
+            ))}
 
           {/* Runtime & Capacitor Status */}
           <div className="pt-4 border-t border-[var(--border-subtle)] text-[12px] text-[var(--text-muted)] space-y-1">
@@ -392,7 +396,7 @@ export function SettingsDrawer({
                 : "Web / PWA（離線引擎就緒）"}
             </div>
             <p className="text-[11.5px] text-[var(--text-muted)]">
-              App ID：{TAROT_APP_CONFIG.appId} · 78 張 1909 偉特原典牌面
+              78 張 1909 偉特原典牌面 · 本機與雲端同步就緒
             </p>
           </div>
         </div>

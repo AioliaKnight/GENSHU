@@ -118,7 +118,7 @@ export function AppSwitcherMenu({ mode }: AppSwitcherMenuProps) {
               {mode === "embedded" ? (
                 <a
                   role="menuitem"
-                  href={TAROT_APP_CONFIG.standalonePath}
+                  href={TAROT_APP_CONFIG.standaloneFromParentPath}
                   onClick={() => setOpen(false)}
                   className="flex items-center gap-3 rounded-xl px-3 py-2.5 min-h-[48px] text-[13.5px] font-medium text-[var(--text-main)] hover:bg-[var(--accent-starlight-bg)] hover:text-[var(--accent-starlight)] transition-colors"
                 >

@@ -1,9 +1,13 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import { DailyTarotCard } from "@/components/panels/tarot/DailyTarotCard";
 import { getTarotArtworkPath } from "../core";
+import {
+  getCurrentLunarPhase,
+  getSanctuaryTimeContext,
+} from "../core/lunarRitual";
 import { TAROT_SOUNDSCAPE_CATALOG } from "../platform/soundscapeEngine";
 import { useTarotApp } from "../app/TarotProvider";
 import type { TarotSpreadId } from "@/lib/types";
@@ -64,10 +68,55 @@ const QUICK_SCENARIOS: Array<{
 ];
 
 const BREATH_PHASES = [
-  { label: "緩緩吸氣", sec: 4, hint: "在心中默念此刻最想釐清的問題" },
-  { label: "輕柔停留", sec: 3, hint: "讓思緒沉澱，感受當下狀態" },
-  { label: "慢慢吐氣", sec: 5, hint: "放下預設立場，準備迎接牌面訊息" },
+  { label: "緩緩吸氣", sec: 4, scale: 1.18, hint: "在心中默念此刻最想釐清的問題" },
+  { label: "輕柔停留", sec: 3, scale: 1.18, hint: "讓思緒沉澱，感受當下狀態" },
+  { label: "慢慢吐氣", sec: 5, scale: 0.86, hint: "放下預設立場，準備迎接牌面訊息" },
 ] as const;
+
+function LunarGlyph({ phaseIndex }: { phaseIndex: number }) {
+  // Pure flat CIS v7.5 gold lunar icon (0=New, 4=Full)
+  return (
+    <svg
+      viewBox="0 0 36 36"
+      width={36}
+      height={36}
+      fill="none"
+      aria-hidden="true"
+      className="shrink-0"
+    >
+      <circle cx="18" cy="18" r="16.5" fill="#182635" stroke="#c9a66b" strokeWidth="1" />
+      {phaseIndex === 0 && (
+        <circle cx="18" cy="18" r="8.5" stroke="#c9a66b" strokeWidth="1.2" opacity="0.7" />
+      )}
+      {phaseIndex === 4 && <circle cx="18" cy="18" r="8.5" fill="#c9a66b" />}
+      {(phaseIndex === 1 || phaseIndex === 2 || phaseIndex === 3) && (
+        <path
+          d={
+            phaseIndex === 1
+              ? "M18 9.5 A8.5 8.5 0 0 1 18 26.5 A5 8.5 0 0 0 18 9.5 Z"
+              : phaseIndex === 2
+              ? "M18 9.5 A8.5 8.5 0 0 1 18 26.5 Z"
+              : "M18 9.5 A8.5 8.5 0 0 1 18 26.5 A4.5 8.5 0 0 1 18 9.5 Z"
+          }
+          fill="#c9a66b"
+        />
+      )}
+      {(phaseIndex === 5 || phaseIndex === 6 || phaseIndex === 7) && (
+        <path
+          d={
+            phaseIndex === 7
+              ? "M18 9.5 A8.5 8.5 0 0 0 18 26.5 A5 8.5 0 0 1 18 9.5 Z"
+              : phaseIndex === 6
+              ? "M18 9.5 A8.5 8.5 0 0 0 18 26.5 Z"
+              : "M18 9.5 A8.5 8.5 0 0 0 18 26.5 A4.5 8.5 0 0 0 18 9.5 Z"
+          }
+          fill="#c9a66b"
+        />
+      )}
+      <circle cx="18" cy="18" r="11.8" stroke="#c9a66b" strokeWidth="0.5" opacity="0.4" />
+    </svg>
+  );
+}
 
 export function TodayView() {
   const {
@@ -89,6 +138,9 @@ export function TodayView() {
   const [breathStep, setBreathStep] = useState(0);
   const [breathSecLeft, setBreathSecLeft] = useState<number>(BREATH_PHASES[0].sec);
 
+  const lunar = useMemo(() => getCurrentLunarPhase(), []);
+  const sanctuaryTime = useMemo(() => getSanctuaryTimeContext(), []);
+
   useEffect(() => {
     if (!breathing) return;
     const timer = window.setInterval(() => {
@@ -99,6 +151,7 @@ export function TodayView() {
           if (nextStep === 0) {
             setBreathing(false);
             if (settings.enableSound) platform.playTone("chime");
+            if (settings.enableHaptics) platform.haptic("medium").catch(() => {});
             return 0;
           }
           if (settings.enableSound) platform.playTone("breath");
@@ -109,7 +162,7 @@ export function TodayView() {
       });
     }, 1000);
     return () => window.clearInterval(timer);
-  }, [breathing, platform, settings.enableSound]);
+  }, [breathing, platform, settings.enableHaptics, settings.enableSound]);
 
   const handleToggleBreath = () => {
     if (breathing) {
@@ -120,24 +173,71 @@ export function TodayView() {
     setBreathSecLeft(BREATH_PHASES[0].sec);
     setBreathing(true);
     if (settings.enableSound) platform.playTone("breath");
+    if (settings.enableHaptics) platform.haptic("light").catch(() => {});
   };
 
   const userSeed = `${hostBridge.natalTarot?.soulCard?.number ?? "0"}|${hostBridge.natalTarot?.yearCard?.number ?? "0"}|${hostBridge.natalChart?.sunSign ?? "genshu-tarot"}`;
   const latestEntry = journal[0];
   const currentPhase = BREATH_PHASES[breathStep];
 
-  const elapsedSec = breathing
-    ? BREATH_PHASES.slice(0, breathStep).reduce((acc, p) => acc + p.sec, 0) +
-      (currentPhase.sec - breathSecLeft)
-    : 0;
-  const breathPct = breathing ? Math.min(100, Math.round((elapsedSec / 12) * 100)) : 0;
-
   return (
     <div className="space-y-4 sm:space-y-5">
-      {/* Daily Tarot Ritual Hero */}
+      {/* Immersive Sanctuary Time-of-Day & Live Lunar Phase Header */}
+      <section className="antique-frame rounded-2xl bg-[var(--bg-card)] border-l-[3px] border-l-[#b82931] p-4 sm:p-5">
+        <div className="flex items-start justify-between gap-3">
+          <div className="flex items-start gap-3 min-w-0">
+            <LunarGlyph phaseIndex={lunar.phaseIndex} />
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-[11px] uppercase tracking-[0.2em] font-display-latin text-[var(--accent-starlight)]">
+                  {sanctuaryTime.periodEn}
+                </span>
+                <span className="text-[11.5px] font-medium text-[var(--text-muted)] tabular-nums">
+                  {lunar.name} · 月明 {lunar.illuminationPct}%
+                </span>
+              </div>
+              <h1 className="text-[18px] sm:text-[20px] font-serif-editorial font-semibold text-[var(--text-main)] mt-0.5 leading-snug">
+                {sanctuaryTime.greeting}，歡迎回到靜心牌桌
+              </h1>
+              <p className="text-[13.5px] text-[var(--text-secondary)] mt-1 leading-[1.75]">
+                {lunar.tarotCue}
+              </p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={toggleAmbient}
+            className={`hidden sm:inline-flex items-center gap-1.5 px-3.5 min-h-[40px] rounded-xl text-[12.5px] font-medium border shrink-0 transition-colors touch-manipulation ${
+              ambientPlaying
+                ? "bg-[#182635] text-[#f7f3eb] border-[#c9a66b]/45"
+                : "bg-[var(--bg-reading-well)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:border-[var(--border-strong)] hover:text-[var(--text-main)]"
+            }`}
+          >
+            {ambientPlaying ? (
+              <Volume2 className="w-3.5 h-3.5 text-[#c9a66b]" />
+            ) : (
+              <VolumeX className="w-3.5 h-3.5" />
+            )}
+            {ambientPlaying ? "聲景聆聽中" : "開啟靜心聲景"}
+          </button>
+        </div>
+      </section>
+
+      {/* Daily Tarot Ritual Hero with 3D Tactile Flip */}
       <DailyTarotCard
         userSeed={userSeed}
+        onRevealSound={() => {
+          if (settings.enableSound) platform.playTone("flip");
+          if (settings.enableHaptics) platform.haptic("medium").catch(() => {});
+        }}
         onInspectCard={(cardId) => openAtlasCard(cardId)}
+        onAskCard={(cardName, mantra) =>
+          launchQuickDivination(
+            "three_time",
+            `今日指引牌為《${cardName}》（${mantra}），這張牌想提醒我今天在現實中留意什麼轉折？`
+          )
+        }
         onSaveToJournal={(payload) => {
           addJournalEntry({
             question: `今日一牌指引（${payload.dateStr}）`,
@@ -160,49 +260,62 @@ export function TodayView() {
         }}
       />
 
-      {/* Pre-Draw Centering Breath & Healing Soundscape Strip */}
+      {/* Immersive Breathing Sanctuary Ring & Healing Soundscape Strip */}
       <section className="surface-card rounded-2xl p-4 sm:p-5 space-y-3.5">
-        <div className="flex items-start gap-3">
+        <div className="flex items-center gap-3.5">
+          {/* Interactive Concentric Breathing Ring */}
           <button
             type="button"
             onClick={handleToggleBreath}
-            className={`w-11 h-11 rounded-xl border flex items-center justify-center shrink-0 transition-colors touch-manipulation ${
-              breathing
-                ? "bg-[#182635] text-[#f7f3eb] border-[#c9a66b]/55"
-                : "bg-[var(--bg-reading-well)] text-[var(--accent-starlight)] border-[var(--border-strong)] hover:border-[var(--accent-starlight)]"
-            }`}
+            className="relative w-14 h-14 flex items-center justify-center shrink-0 touch-manipulation focus:outline-none"
             aria-label={breathing ? "結束靜心呼吸" : "開始 12 秒抽牌前靜心呼吸"}
           >
-            <Wind className="w-5 h-5" />
+            <span
+              className="absolute inset-0 rounded-full border border-[#c9a66b]/55 transition-transform duration-1000 ease-in-out"
+              style={{
+                transform: breathing ? `scale(${currentPhase.scale})` : "scale(1)",
+                backgroundColor: breathing
+                  ? "rgba(24, 38, 53, 0.14)"
+                  : "var(--bg-reading-well)",
+              }}
+            />
+            <span
+              className={`relative w-10 h-10 rounded-full flex items-center justify-center border transition-colors ${
+                breathing
+                  ? "bg-[#182635] text-[#f7f3eb] border-[#c9a66b]/65"
+                  : "bg-[var(--bg-card)] text-[var(--accent-starlight)] border-[var(--border-strong)]"
+              }`}
+            >
+              {breathing ? (
+                <span className="text-[14px] font-semibold tabular-nums">
+                  {breathSecLeft}
+                </span>
+              ) : (
+                <Wind className="w-4 h-4" />
+              )}
+            </span>
           </button>
+
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-[15.5px] font-serif-editorial font-semibold text-[var(--text-main)] leading-snug">
                 {breathing
-                  ? `${currentPhase.label}（${breathSecLeft} 秒）`
-                  : "抽牌前靜心呼吸與療癒聲景"}
+                  ? `${currentPhase.label} · 剩餘 ${breathSecLeft} 秒`
+                  : "抽牌前 12 秒收心呼吸與療癒聲景"}
               </h2>
               <button
                 type="button"
                 onClick={handleToggleBreath}
                 className="text-[13px] font-medium text-[var(--accent-starlight)] hover:underline touch-manipulation"
               >
-                {breathing ? "結束引導" : "12 秒收心呼吸"}
+                {breathing ? "結束引導" : "開始呼吸引導"}
               </button>
             </div>
             <p className="text-[13.5px] text-[var(--text-secondary)] mt-1 leading-[1.7]">
               {breathing
                 ? currentPhase.hint
-                : "開啟 432Hz 頌缽、星夜弦音或細雨書房背景聲景，在安靜節奏中進行抽牌與閱讀。"}
+                : "搭配 432Hz 頌缽、星夜弦音或細雨書房聲景，讓心緒安定後再展開抽牌。"}
             </p>
-            {breathing && (
-              <div className="mt-2.5 h-1.5 w-full rounded-full bg-[var(--bg-reading-well)] overflow-hidden border border-[var(--border-subtle)]">
-                <div
-                  className="h-full bg-[#182635] transition-all duration-700"
-                  style={{ width: `${breathPct}%` }}
-                />
-              </div>
-            )}
           </div>
         </div>
 
@@ -223,7 +336,7 @@ export function TodayView() {
                 }`}
               >
                 {active ? (
-                  <Volume2 className="w-3.5 h-3.5" />
+                  <Volume2 className="w-3.5 h-3.5 text-[#c9a66b]" />
                 ) : (
                   <VolumeX className="w-3.5 h-3.5 opacity-60" />
                 )}
@@ -361,7 +474,10 @@ export function TodayView() {
               從 1909 偉特象徵到看圖認牌練習
             </h3>
             <p className="mt-1.5 text-[13.5px] leading-[1.75] text-[var(--text-secondary)]">
-              完整收錄 22 張大阿爾克那與四元素小牌架構、正逆位原則與互動認牌測驗{favoriteCardIds.length > 0 ? `；目前已收藏 ${favoriteCardIds.length} 張重點牌面。` : "。"}
+              完整收錄 22 張大阿爾克那與四元素小牌架構、正逆位原則與互動認牌測驗
+              {favoriteCardIds.length > 0
+                ? `；目前已收藏 ${favoriteCardIds.length} 張重點牌面。`
+                : "。"}
             </p>
           </div>
           <div className="flex flex-wrap gap-2">

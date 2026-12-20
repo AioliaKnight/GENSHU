@@ -3,11 +3,13 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { getTarotArtworkPath, TAROT_CARD_BACK_IMG } from "@/lib/data/tarot78DB";
 import { drawDailyTarotCard } from "@/lib/engines/dailyTarotEngine";
-import { BookOpen, Check, NotebookPen, Sparkles, Sun } from "lucide-react";
+import { BookOpen, Check, Compass, NotebookPen, Sparkles, Sun } from "lucide-react";
 
 interface DailyTarotCardProps {
   userSeed: string;
+  onRevealSound?: () => void;
   onInspectCard?: (cardId: string) => void;
+  onAskCard?: (cardName: string, mantra: string) => void;
   onSaveToJournal?: (payload: {
     cardId: string;
     name: string;
@@ -30,11 +32,14 @@ function getLocalDateKey(): string {
 
 export function DailyTarotCard({
   userSeed,
+  onRevealSound,
   onInspectCard,
+  onAskCard,
   onSaveToJournal,
 }: DailyTarotCardProps) {
   const [dateKey, setDateKey] = useState<string>("");
   const [revealed, setRevealed] = useState(false);
+  const [flipping, setFlipping] = useState(false);
   const [savedToday, setSavedToday] = useState(false);
 
   useEffect(() => {
@@ -58,12 +63,18 @@ export function DailyTarotCard({
   );
 
   const handleReveal = () => {
-    setRevealed(true);
-    try {
-      localStorage.setItem(`genshu_daily_tarot_revealed_${dateKey}`, "1");
-    } catch {
-      // ignore
-    }
+    if (revealed || flipping) return;
+    setFlipping(true);
+    onRevealSound?.();
+    window.setTimeout(() => {
+      setRevealed(true);
+      setFlipping(false);
+      try {
+        localStorage.setItem(`genshu_daily_tarot_revealed_${dateKey}`, "1");
+      } catch {
+        // ignore
+      }
+    }, 340);
   };
 
   const handleLogDaily = () => {
@@ -109,35 +120,67 @@ export function DailyTarotCard({
       </div>
 
       {!revealed ? (
-        <div className="flex flex-col sm:flex-row items-center gap-4 py-2">
+        <div className="flex flex-col sm:flex-row items-center gap-5 py-2">
+          {/* 3D Tactile Card-Flip Container */}
           <button
             type="button"
             onClick={handleReveal}
-            className="w-24 sm:w-24 aspect-[2/3] rounded-xl overflow-hidden border border-[var(--accent-gold)]/55 shrink-0 cursor-pointer transition-transform hover:-translate-y-0.5 active:scale-95 touch-manipulation"
+            style={{ perspective: "900px" }}
+            className="w-28 aspect-[2/3] shrink-0 cursor-pointer touch-manipulation focus:outline-none"
             aria-label="翻開今日一牌"
           >
-            <img
-              src={TAROT_CARD_BACK_IMG}
-              alt="偉特塔羅牌背"
-              className="w-full h-full object-cover"
-              loading="lazy"
-              decoding="async"
-            />
+            <div
+              className="relative w-full h-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              style={{
+                transformStyle: "preserve-3d",
+                transform: flipping ? "rotateY(180deg) scale(1.03)" : "rotateY(0deg)",
+              }}
+            >
+              {/* Back Face */}
+              <div
+                className="absolute inset-0 rounded-xl overflow-hidden border border-[#c9a66b]/60 bg-[#182635]"
+                style={{ backfaceVisibility: "hidden" }}
+              >
+                <img
+                  src={TAROT_CARD_BACK_IMG}
+                  alt="偉特塔羅牌背"
+                  className="w-full h-full object-cover"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              {/* Front Face Preview During Flip */}
+              <div
+                className="absolute inset-0 rounded-xl overflow-hidden border border-[#c9a66b]/60 bg-[var(--bg-card-elevated)]"
+                style={{
+                  backfaceVisibility: "hidden",
+                  transform: "rotateY(180deg)",
+                }}
+              >
+                <img
+                  src={getTarotArtworkPath(reading.card.id)}
+                  alt={reading.card.name}
+                  className={`w-full h-full object-cover ${isReversed ? "rotate-180" : ""}`}
+                />
+              </div>
+            </div>
           </button>
+
           <div className="space-y-2.5 text-center sm:text-left flex-1">
-            <div className="font-serif-editorial font-bold text-[16px] text-[var(--text-main)] leading-snug">
-              靜下心呼吸一次，翻開屬於你今天的指引牌
+            <div className="font-serif-editorial font-bold text-[16.5px] text-[var(--text-main)] leading-snug">
+              靜下心深呼吸一次，輕觸牌背翻開今天的指引
             </div>
             <p className="text-[14px] text-[var(--text-secondary)] leading-[1.8]">
-              每日依你的生辰印記與當日日期穩定生成唯一一張指引牌，不隨重新整理變動，陪你為今天定下清醒的步調。
+              每日穩定生成屬於你今天的唯一一張原型牌，不隨重新整理變動，陪你在忙碌前定下清醒步調。
             </p>
             <button
               type="button"
               onClick={handleReveal}
-              className="inline-flex items-center justify-center gap-2 px-5 min-h-[44px] rounded-xl btn-imperial text-[13.5px] font-bold cursor-pointer touch-manipulation"
+              disabled={flipping}
+              className="inline-flex items-center justify-center gap-2 px-5 min-h-[44px] rounded-xl btn-imperial text-[13.5px] font-bold cursor-pointer touch-manipulation disabled:opacity-70"
             >
               <Sparkles className="w-4 h-4" />
-              翻開今日指引牌
+              {flipping ? "正在翻開牌面..." : "翻開今日指引牌"}
             </button>
           </div>
         </div>
@@ -225,7 +268,7 @@ export function DailyTarotCard({
               </div>
             </div>
 
-            {(onInspectCard || onSaveToJournal) && (
+            {(onInspectCard || onSaveToJournal || onAskCard) && (
               <div className="flex flex-wrap items-center gap-2 pt-1">
                 {onInspectCard && (
                   <button
@@ -234,7 +277,7 @@ export function DailyTarotCard({
                     className="inline-flex items-center justify-center gap-1.5 px-3.5 min-h-[40px] rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] text-[13px] font-medium text-[var(--text-main)] hover:border-[var(--accent-starlight)] transition-colors touch-manipulation"
                   >
                     <BookOpen className="w-3.5 h-3.5 text-[var(--accent-starlight)]" />
-                    在牌典細看此牌
+                    牌典詳解
                   </button>
                 )}
                 {onSaveToJournal && (
@@ -251,14 +294,24 @@ export function DailyTarotCard({
                     {savedToday ? (
                       <>
                         <Check className="w-3.5 h-3.5" />
-                        已寫入今日日誌
+                        已存入日誌
                       </>
                     ) : (
                       <>
                         <NotebookPen className="w-3.5 h-3.5 text-[var(--accent-gold)]" />
-                        存入占卜日誌
+                        存入日誌
                       </>
                     )}
+                  </button>
+                )}
+                {onAskCard && (
+                  <button
+                    type="button"
+                    onClick={() => onAskCard(reading.card.name, reading.dailyMantra)}
+                    className="inline-flex items-center justify-center gap-1.5 px-3.5 min-h-[40px] rounded-xl bg-[#182635] text-[#f7f3eb] border border-[#c9a66b]/45 text-[13px] font-medium hover:bg-[#1f3246] transition-colors touch-manipulation"
+                  >
+                    <Compass className="w-3.5 h-3.5 text-[#c9a66b]" />
+                    延伸深度占卜
                   </button>
                 )}
               </div>
