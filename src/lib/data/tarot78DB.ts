@@ -841,7 +841,7 @@ export const TAROT_CARD_BACK_IMG = "/tarot/card-back.png?v=12185";
 
 export function getTarotArtworkPath(cardId: string): string {
   if (/^(major-(?:[0-9]|1[0-9]|2[0-1])|(?:wands|cups|swords|pentacles)-(?:[1-9]|1[0-4]))$/.test(cardId)) {
-    return `/tarot/${cardId}.jpg?v=12188`;
+    return `/tarot/${cardId}.jpg?v=12203`;
   }
-  return "/tarot/major-0.jpg?v=12188";
+  return "/tarot/major-0.jpg?v=12203";
 }

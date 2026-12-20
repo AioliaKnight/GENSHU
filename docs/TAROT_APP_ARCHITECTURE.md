@@ -126,3 +126,6 @@ export default config;
 ## Advanced 6-Mode Quiz Engine & Monograph Atlas (`v12.202`)
 - **6-Mode, 3-Tier Exam System (`academyQuizDB.ts`, `AcademyView.tsx`)**: Expanded to 16 high-confusion scenario cases, 10 dual-card combination questions, 12 Rider-Waite symbolism/astrology/Kabbalah questions, same-suit/same-number blind-ID and reversed-nuance modes, a 10-question mixed Sprint Exam (`S/A/B/C` report card), and a persisted Mistake Notebook (`genshu_tarot_academy_mistakes_v1`).
 - **Monograph Typography & Study Tools (`AtlasView.tsx`)**: Added 4-cell hairline metadata table, pull-quote essence, separated keyword chips, `標準/大字` reading size toggle, per-card personal study notes (`genshu_tarot_atlas_notes_v1`), automatic Related Cards cross-reference strip (4-element same-number or Fool's Journey neighbors), random study card trigger, and 1-tap summary copy (`SW v37`).
+
+## Full-Bleed Raw Redrawn 78-Card Deck (`v12.203`)
+- **Unframed Full-Bleed Artwork**: Replaced all 78 front card images in `public/tarot/*.jpg` with the original borderless redrawn (`raw`) artwork standardized to `800×1200` (`2:3` progressive JPEG, including clean full-bleed trim on `major-2` and `major-12`), bumped cache busting to `?v=12203` and `SW v38` while preserving the custom `card-back.png`.
