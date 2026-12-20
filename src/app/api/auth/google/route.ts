@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { apiErrorResponse, checkRateLimit, rateLimitExceededResponse } from "@/lib/apiGuard";
 import { buildGoogleAuthUrl } from "@/lib/auth/googleDriveVault";
+import { isSupabaseConfigured } from "@/lib/supabase/config";
 import {
   OAUTH_STATE_COOKIE_NAME,
   OAUTH_STATE_MAX_AGE_SEC,
@@ -37,6 +38,14 @@ export async function GET(request: Request) {
         "Google 雲端帳號功能尚未完成環境金鑰設定，目前仍可免費使用本機檔案備份與還原。",
         rl.headers
       );
+    }
+    if (isSupabaseConfigured()) {
+      const loginUrl = new URL("/login", origin);
+      loginUrl.searchParams.set("returnTo", returnTo);
+      return NextResponse.redirect(loginUrl, {
+        status: 302,
+        headers: { ...rl.headers, "Cache-Control": "no-store" },
+      });
     }
     const fallbackUrl = new URL(returnTo, origin);
     fallbackUrl.searchParams.set("auth", "unconfigured");

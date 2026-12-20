@@ -1,5 +1,11 @@
 # Changelog
 
+## [v12.227] - 2026-12-21
+### Fixed
+- **修復生產環境 CSP `connect-src` 封鎖前端連線至 Supabase 導致登入回落舊端點問題（關鍵修復）**：
+  - **`next.config.ts`**：於 `Content-Security-Policy` 的 `connect-src` 放行 `https://*.supabase.co` 與 `wss://*.supabase.co`，解除瀏覽器端 `fetch(/auth/v1/settings)`、`supabase.auth.getUser()`、Email Magic Link 與 `user_vault_snapshots` RLS 雲端備份被 CSP 攔截的根因。
+  - **`src/app/api/auth/google/route.ts`**：當舊版 `GOOGLE_CLIENT_ID` 已移除且 Supabase 已啟用時，自動將舊快取請求導流至 `/login?returnTo=...` 而非回傳 `?auth=unconfigured`（「目前尚未設定 Google 雲端憑證」）（`SW v63`）。
+
 ## [v12.226] - 2026-12-21
 ### Fixed
 - **修復已登入後仍跳出殘留驗證錯誤／PWA 瞬間離線誤報通知**：
