@@ -123,6 +123,8 @@ export function TodayView() {
     hostBridge,
     journal,
     favoriteCardIds,
+    dailyStreak,
+    recordDailyRitual,
     settings,
     ambientPlaying,
     toggleAmbient,
@@ -195,6 +197,11 @@ export function TodayView() {
                 <span className="text-[11.5px] font-medium text-[var(--text-muted)] tabular-nums">
                   {lunar.name} · 月明 {lunar.illuminationPct}%
                 </span>
+                {dailyStreak > 0 && (
+                  <span className="pill-gold text-[11px] tabular-nums">
+                    連續靜心 {dailyStreak} 天
+                  </span>
+                )}
               </div>
               <h1 className="text-[18px] sm:text-[20px] font-serif-editorial font-semibold text-[var(--text-main)] mt-0.5 leading-snug">
                 {sanctuaryTime.greeting}，歡迎回到靜心牌桌
@@ -228,6 +235,7 @@ export function TodayView() {
       <DailyTarotCard
         userSeed={userSeed}
         onRevealSound={() => {
+          recordDailyRitual();
           if (settings.enableSound) platform.playTone("flip");
           if (settings.enableHaptics) platform.haptic("medium").catch(() => {});
         }}

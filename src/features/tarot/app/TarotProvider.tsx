@@ -72,6 +72,10 @@ interface TarotContextValue {
   quickStartPreset: TarotQuickStartPreset | null;
   launchQuickDivination: (spreadId: TarotSpreadId, question: string) => void;
   consumeQuickStartPreset: () => void;
+  focusMode: boolean;
+  toggleFocusMode: () => void;
+  dailyStreak: number;
+  recordDailyRitual: () => void;
   settingsOpen: boolean;
   setSettingsOpen: (open: boolean) => void;
   platform: TarotPlatformAdapter;
@@ -103,6 +107,8 @@ export function TarotProvider({
   const [atlasTarget, setAtlasTarget] = useState<TarotAtlasTarget | null>(null);
   const [quickStartPreset, setQuickStartPreset] =
     useState<TarotQuickStartPreset | null>(null);
+  const [focusMode, setFocusMode] = useState(false);
+  const [dailyStreak, setDailyStreak] = useState(0);
   const [settingsOpen, setSettingsOpen] = useState(false);
 
   // Detect whether standalone visitor arrived from parent GENSHU app (?from=genshu)
@@ -410,6 +416,47 @@ export function TarotProvider({
     setQuickStartPreset(null);
   }, []);
 
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    try {
+      const raw = window.localStorage.getItem("genshu_tarot_daily_streak_v1");
+      if (raw) {
+        const parsed = JSON.parse(raw) as { count?: number };
+        if (typeof parsed.count === "number") setDailyStreak(parsed.count);
+      }
+    } catch {
+      // ignore
+    }
+  }, []);
+
+  const recordDailyRitual = useCallback(() => {
+    if (typeof window === "undefined") return;
+    const now = new Date();
+    const todayKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+    const yest = new Date(now.getTime() - 86400000);
+    const yestKey = `${yest.getFullYear()}-${String(yest.getMonth() + 1).padStart(2, "0")}-${String(yest.getDate()).padStart(2, "0")}`;
+    try {
+      const raw = window.localStorage.getItem("genshu_tarot_daily_streak_v1");
+      const prev = raw ? (JSON.parse(raw) as { lastDate?: string; count?: number }) : {};
+      if (prev.lastDate === todayKey) return;
+      const nextCount = prev.lastDate === yestKey ? (prev.count || 0) + 1 : 1;
+      setDailyStreak(nextCount);
+      window.localStorage.setItem(
+        "genshu_tarot_daily_streak_v1",
+        JSON.stringify({ lastDate: todayKey, count: nextCount })
+      );
+    } catch {
+      // ignore
+    }
+  }, []);
+
+  const toggleFocusMode = useCallback(() => {
+    setFocusMode((v) => !v);
+    if (settings.enableHaptics) {
+      platform.haptic("selection").catch(() => {});
+    }
+  }, [platform, settings.enableHaptics]);
+
   const value = useMemo<TarotContextValue>(
     () => ({
       mode,
@@ -441,6 +488,10 @@ export function TarotProvider({
       quickStartPreset,
       launchQuickDivination,
       consumeQuickStartPreset,
+      focusMode,
+      toggleFocusMode,
+      dailyStreak,
+      recordDailyRitual,
       settingsOpen,
       setSettingsOpen,
       platform,
@@ -476,6 +527,10 @@ export function TarotProvider({
       quickStartPreset,
       launchQuickDivination,
       consumeQuickStartPreset,
+      focusMode,
+      toggleFocusMode,
+      dailyStreak,
+      recordDailyRitual,
       settingsOpen,
       platform,
       hostBridge,

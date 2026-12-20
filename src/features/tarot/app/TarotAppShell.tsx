@@ -27,6 +27,8 @@ import {
   GraduationCap,
   Layers,
   LogIn,
+  Eye,
+  EyeOff,
   Maximize2,
   Moon,
   NotebookPen,
@@ -57,6 +59,8 @@ function TarotAppShellInner() {
     setActiveTab,
     isInkTheme,
     toggleTheme,
+    focusMode,
+    toggleFocusMode,
     settings,
     ambientPlaying,
     toggleAmbient,
@@ -128,7 +132,8 @@ function TarotAppShellInner() {
       {/* Standalone-only first-launch splash */}
       <TarotSplashLoader enabled={mode === "standalone"} />
 
-      {/* Mobile-First Sticky App Bar (Standalone) / Framed Sub-Brand Bar (Embedded) */}
+      {/* Mobile-First Sticky App Bar (Hidden in Immersive Focus Mode) */}
+      {!focusMode && (
       <header
         className={
           mode === "standalone"
@@ -309,6 +314,18 @@ function TarotAppShellInner() {
               </a>
             )}
 
+            {mode === "standalone" && (
+              <button
+                type="button"
+                onClick={toggleFocusMode}
+                aria-label="進入沉浸專注模式"
+                title="沉浸專注模式（隱藏導覽列專心抽牌與閱讀）"
+                className="inline-flex items-center justify-center w-9 h-9 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] hover:text-[var(--accent-starlight)] hover:border-[var(--border-strong)] transition-colors touch-manipulation"
+              >
+                <Eye className="w-4 h-4" />
+              </button>
+            )}
+
             <button
               type="button"
               onClick={() => setSettingsOpen(true)}
@@ -321,6 +338,7 @@ function TarotAppShellInner() {
           </div>
         </div>
       </header>
+      )}
 
       {/* Main Content Area — Natural Document Scroll, Safe Bottom Clearance */}
       <main
@@ -396,7 +414,25 @@ function TarotAppShellInner() {
         </div>
       )}
 
+      {/* Immersive Focus Mode Floating Exit Pill */}
+      {focusMode && (
+        <div
+          className="fixed z-50 right-4"
+          style={{ top: "max(0.85rem, env(safe-area-inset-top))" }}
+        >
+          <button
+            type="button"
+            onClick={toggleFocusMode}
+            className="inline-flex items-center gap-1.5 px-3.5 h-10 rounded-full bg-[#182635]/95 text-[#f7f3eb] border border-[#c9a66b]/55 text-[12.5px] font-medium backdrop-blur-md touch-manipulation"
+          >
+            <EyeOff className="w-3.5 h-3.5 text-[#c9a66b]" />
+            退出沉浸模式
+          </button>
+        </div>
+      )}
+
       {/* Mobile Native-Feel Bottom 5-Tab Navigation Bar */}
+      {!focusMode && (
       <nav
         aria-label="行動端塔羅導覽"
         className="md:hidden fixed bottom-0 inset-x-0 z-50 border-t border-[var(--border-strong)] bg-[var(--bg-card)]/96 backdrop-blur-md"
@@ -443,6 +479,7 @@ function TarotAppShellInner() {
           })}
         </div>
       </nav>
+      )}
 
       {/* Slide-over Preferences Drawer */}
       <SettingsDrawer

@@ -7,23 +7,35 @@ export const TAROT_SOUNDSCAPE_CATALOG: Array<{
   id: TarotSoundscapeId;
   label: string;
   desc: string;
+  audioUrl?: string;
+  aiMastered?: boolean;
 }> = [
   {
     id: "singing_bowl",
     label: "頌缽靜心",
-    desc: "432Hz 溫暖泛音與柔和鐘鳴，適合抽牌前沉澱思緒",
+    desc: "AI 創作 432Hz 頌缽與空靈豎琴冥想原聲，適合抽牌前沉澱思緒",
+    audioUrl: "/tarot/audio/singing_bowl.mp3",
+    aiMastered: true,
   },
   {
     id: "starlight_pad",
     label: "星夜弦音",
     desc: "五聲調式空靈長音與緩慢呼吸濾波，陪伴深度解牌",
+    audioUrl: "/tarot/audio/starlight_pad.mp3",
+    aiMastered: false,
   },
   {
     id: "soft_rain",
     label: "細雨書房",
     desc: "柔密窗雨白噪與清脆水滴泛音，專注閱讀與書寫日誌",
+    audioUrl: "/tarot/audio/soft_rain.mp3",
+    aiMastered: false,
   },
 ];
+
+const AI_SFX_URLS: Partial<Record<TarotRitualTone, string>> = {
+  chime: "/tarot/audio/sfx-chime.mp3",
+};
 
 let sharedAudioCtx: AudioContext | null = null;
 
@@ -72,17 +84,13 @@ function createPinkNoiseBuffer(ctx: AudioContext, seconds = 4): AudioBuffer {
   return buffer;
 }
 
-/**
- * Tactile & Healing Ritual SFX (100% offline Web Audio synthesis)
- */
-export function playTarotRitualTone(kind: TarotRitualTone): void {
+function playSynthRitualTone(kind: TarotRitualTone): void {
   const ctx = getAudioContext();
   if (!ctx) return;
   try {
     const now = ctx.currentTime;
 
     if (kind === "chime") {
-      // Warm Tibetan bowl + pentatonic harp arpeggio (432Hz tuning)
       const notes = [432, 540, 648, 864];
       notes.forEach((freq, idx) => {
         const t = now + idx * 0.095;
@@ -111,327 +119,435 @@ export function playTarotRitualTone(kind: TarotRitualTone): void {
         over.stop(t + 1.5);
       });
     } else if (kind === "flip") {
-      // Parchment card turn flutter + delicate 528Hz shimmer
       const noiseBuf = createPinkNoiseBuffer(ctx, 0.18);
       const src = ctx.createBufferSource();
       src.buffer = noiseBuf;
       const bp = ctx.createBiquadFilter();
       bp.type = "bandpass";
       bp.frequency.setValueAtTime(1400, now);
-      bp.frequency.exponentialRampToValueAtTime(2600, now + 0.09);
-      bp.Q.setValueAtTime(1.6, now);
+      bp.frequency.exponentialRampToValueAtTime(2600, now + 0.11);
+      bp.Q.setValueAtTime(1.8, now);
       const ng = ctx.createGain();
       ng.gain.setValueAtTime(0.0001, now);
-      ng.gain.linearRampToValueAtTime(0.16, now + 0.02);
+      ng.gain.linearRampToValueAtTime(0.14, now + 0.025);
       ng.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
       src.connect(bp);
       bp.connect(ng);
       ng.connect(ctx.destination);
       src.start(now);
+      src.stop(now + 0.16);
 
       const osc = ctx.createOscillator();
-      const og = ctx.createGain();
+      const g = ctx.createGain();
       osc.type = "sine";
       osc.frequency.setValueAtTime(528, now + 0.02);
-      osc.frequency.exponentialRampToValueAtTime(792, now + 0.22);
-      og.gain.setValueAtTime(0.0001, now + 0.02);
-      og.gain.linearRampToValueAtTime(0.022, now + 0.05);
-      og.gain.exponentialRampToValueAtTime(0.0001, now + 0.34);
-      osc.connect(og);
-      og.connect(ctx.destination);
+      g.gain.setValueAtTime(0.0001, now + 0.02);
+      g.gain.linearRampToValueAtTime(0.026, now + 0.05);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 0.34);
+      osc.connect(g);
+      g.connect(ctx.destination);
       osc.start(now + 0.02);
       osc.stop(now + 0.36);
     } else if (kind === "shuffle") {
-      // Soft linen-paper 3-burst card riffle
-      const noiseBuf = createPinkNoiseBuffer(ctx, 0.45);
-      [0, 0.065, 0.13].forEach((offset, i) => {
-        const t = now + offset;
+      const noiseBuf = createPinkNoiseBuffer(ctx, 0.5);
+      for (let i = 0; i < 4; i++) {
+        const t = now + i * 0.072;
         const src = ctx.createBufferSource();
         src.buffer = noiseBuf;
         const bp = ctx.createBiquadFilter();
         bp.type = "bandpass";
-        bp.frequency.setValueAtTime(950 + i * 260, t);
-        bp.Q.setValueAtTime(2.0, t);
+        bp.frequency.setValueAtTime(1250 + i * 240, t);
+        bp.Q.setValueAtTime(1.5, t);
         const g = ctx.createGain();
         g.gain.setValueAtTime(0.0001, t);
-        g.gain.linearRampToValueAtTime(0.14, t + 0.018);
+        g.gain.linearRampToValueAtTime(0.11, t + 0.02);
         g.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
         src.connect(bp);
         bp.connect(g);
         g.connect(ctx.destination);
-        src.start(t, offset, 0.11);
-      });
+        src.start(t, i * 0.05, 0.11);
+      }
     } else if (kind === "breath") {
-      // Gentle singing-bowl breath cue
       const osc = ctx.createOscillator();
       const g = ctx.createGain();
       osc.type = "sine";
       osc.frequency.setValueAtTime(288, now);
-      osc.frequency.exponentialRampToValueAtTime(432, now + 0.7);
+      osc.frequency.exponentialRampToValueAtTime(324, now + 0.9);
       g.gain.setValueAtTime(0.0001, now);
-      g.gain.linearRampToValueAtTime(0.032, now + 0.18);
-      g.gain.exponentialRampToValueAtTime(0.0001, now + 1.25);
+      g.gain.linearRampToValueAtTime(0.032, now + 0.25);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 1.15);
       osc.connect(g);
       g.connect(ctx.destination);
       osc.start(now);
-      osc.stop(now + 1.3);
+      osc.stop(now + 1.2);
     }
   } catch {
-    // Ignore autoplay restrictions
+    // Ignore audio errors when autoplay is blocked
   }
-}
-
-interface ActiveAmbientRig {
-  track: TarotSoundscapeId;
-  masterGain: GainNode;
-  stopNodes: Array<() => void>;
-  intervalId: number | null;
-}
-
-let activeRig: ActiveAmbientRig | null = null;
-
-function strikeSoftBowl(ctx: AudioContext, dest: AudioNode, baseFreq: number) {
-  const now = ctx.currentTime;
-  [1, 2.004, 2.996].forEach((ratio, i) => {
-    const osc = ctx.createOscillator();
-    const g = ctx.createGain();
-    osc.type = "sine";
-    osc.frequency.setValueAtTime(baseFreq * ratio, now);
-    const peak = i === 0 ? 0.06 : i === 1 ? 0.022 : 0.01;
-    g.gain.setValueAtTime(0.0001, now);
-    g.gain.linearRampToValueAtTime(peak, now + 0.08);
-    g.gain.exponentialRampToValueAtTime(0.0001, now + (4.8 - i * 0.9));
-    osc.connect(g);
-    g.connect(dest);
-    osc.start(now);
-    osc.stop(now + 5.0);
-  });
-}
-
-function playRainDroplet(ctx: AudioContext, dest: AudioNode) {
-  const now = ctx.currentTime;
-  const scale = [528, 594, 660, 792, 880];
-  const freq = scale[Math.floor(Math.random() * scale.length)];
-  const osc = ctx.createOscillator();
-  const g = ctx.createGain();
-  osc.type = "sine";
-  osc.frequency.setValueAtTime(freq, now);
-  g.gain.setValueAtTime(0.0001, now);
-  g.gain.linearRampToValueAtTime(0.016, now + 0.02);
-  g.gain.exponentialRampToValueAtTime(0.0001, now + 0.9);
-  osc.connect(g);
-  g.connect(dest);
-  osc.start(now);
-  osc.stop(now + 0.95);
 }
 
 /**
- * Start or seamlessly switch a continuous healing ambient soundscape
+ * AI-Mastered Ritual SFX with automatic offline Web Audio fallback
  */
-export function startTarotAmbient(track: TarotSoundscapeId, volume = 0.45): void {
-  const ctx = getAudioContext();
-  if (!ctx) return;
-
-  if (activeRig && activeRig.track === track) {
-    setTarotAmbientVolume(volume);
-    return;
-  }
-
-  stopTarotAmbient();
-
-  try {
-    const now = ctx.currentTime;
-    const masterGain = ctx.createGain();
-    const targetGain = Math.max(0.0001, Math.min(1, volume) * 0.55);
-    masterGain.gain.setValueAtTime(0.0001, now);
-    masterGain.gain.linearRampToValueAtTime(targetGain, now + 1.1);
-    masterGain.connect(ctx.destination);
-
-    const stopNodes: Array<() => void> = [];
-    let intervalId: number | null = null;
-
-    if (track === "singing_bowl") {
-      // Warm 432Hz harmonic singing-bowl drone + slow breathing lowpass + periodic gentle bell
-      const lp = ctx.createBiquadFilter();
-      lp.type = "lowpass";
-      lp.frequency.setValueAtTime(680, now);
-      lp.connect(masterGain);
-
-      const lfo = ctx.createOscillator();
-      const lfoGain = ctx.createGain();
-      lfo.frequency.setValueAtTime(0.07, now);
-      lfoGain.gain.setValueAtTime(220, now);
-      lfo.connect(lfoGain);
-      lfoGain.connect(lp.frequency);
-      lfo.start(now);
-      stopNodes.push(() => lfo.stop());
-
-      const freqs = [
-        { f: 144, v: 0.14 },
-        { f: 216, v: 0.11 },
-        { f: 217.15, v: 0.09 },
-        { f: 324, v: 0.06 },
-        { f: 432, v: 0.045 },
-      ];
-      freqs.forEach(({ f, v }) => {
-        const osc = ctx.createOscillator();
-        const g = ctx.createGain();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(f, now);
-        g.gain.setValueAtTime(v, now);
-        osc.connect(g);
-        g.connect(lp);
-        osc.start(now);
-        stopNodes.push(() => osc.stop());
+export function playTarotRitualTone(kind: TarotRitualTone): void {
+  const aiUrl = AI_SFX_URLS[kind];
+  if (aiUrl && typeof window !== "undefined") {
+    try {
+      const audio = new Audio(aiUrl);
+      audio.volume = 0.42;
+      audio.play().catch(() => {
+        playSynthRitualTone(kind);
       });
-
-      strikeSoftBowl(ctx, masterGain, 432);
-      const bowlNotes = [432, 324, 486, 432];
-      let step = 0;
-      intervalId = window.setInterval(() => {
-        if (!activeRig || activeRig.track !== "singing_bowl") return;
-        step = (step + 1) % bowlNotes.length;
-        strikeSoftBowl(ctx, masterGain, bowlNotes[step]);
-      }, 8500);
-    } else if (track === "starlight_pad") {
-      // Lush D-major-9 pentatonic ambient pad with slow celestial filter breathing
-      const lp = ctx.createBiquadFilter();
-      lp.type = "lowpass";
-      lp.frequency.setValueAtTime(520, now);
-      lp.Q.setValueAtTime(0.8, now);
-      lp.connect(masterGain);
-
-      const lfo = ctx.createOscillator();
-      const lfoGain = ctx.createGain();
-      lfo.frequency.setValueAtTime(0.05, now);
-      lfoGain.gain.setValueAtTime(280, now);
-      lfo.connect(lfoGain);
-      lfoGain.connect(lp.frequency);
-      lfo.start(now);
-      stopNodes.push(() => lfo.stop());
-
-      const voices = [
-        { f: 146.83, type: "sine" as const, v: 0.14 },
-        { f: 220.0, type: "triangle" as const, v: 0.07 },
-        { f: 293.66, type: "sine" as const, v: 0.085 },
-        { f: 329.63, type: "sine" as const, v: 0.06 },
-        { f: 369.99, type: "sine" as const, v: 0.05 },
-        { f: 294.4, type: "sine" as const, v: 0.055 },
-      ];
-      voices.forEach(({ f, type, v }) => {
-        const osc = ctx.createOscillator();
-        const g = ctx.createGain();
-        osc.type = type;
-        osc.frequency.setValueAtTime(f, now);
-        g.gain.setValueAtTime(v, now);
-        osc.connect(g);
-        g.connect(lp);
-        osc.start(now);
-        stopNodes.push(() => osc.stop());
-      });
-    } else if (track === "soft_rain") {
-      // Warm gentle study-room rain texture + occasional soft droplet harmonics
-      const noiseBuf = createPinkNoiseBuffer(ctx, 5);
-      const src = ctx.createBufferSource();
-      src.buffer = noiseBuf;
-      src.loop = true;
-
-      const lp = ctx.createBiquadFilter();
-      lp.type = "lowpass";
-      lp.frequency.setValueAtTime(760, now);
-
-      const hp = ctx.createBiquadFilter();
-      hp.type = "highpass";
-      hp.frequency.setValueAtTime(160, now);
-
-      const lfo = ctx.createOscillator();
-      const lfoGain = ctx.createGain();
-      lfo.frequency.setValueAtTime(0.09, now);
-      lfoGain.gain.setValueAtTime(180, now);
-      lfo.connect(lfoGain);
-      lfoGain.connect(lp.frequency);
-      lfo.start(now);
-
-      const rainGain = ctx.createGain();
-      rainGain.gain.setValueAtTime(0.75, now);
-
-      src.connect(hp);
-      hp.connect(lp);
-      lp.connect(rainGain);
-      rainGain.connect(masterGain);
-      src.start(now);
-
-      stopNodes.push(() => {
-        src.stop();
-        lfo.stop();
-      });
-
-      intervalId = window.setInterval(() => {
-        if (!activeRig || activeRig.track !== "soft_rain") return;
-        if (Math.random() < 0.65) {
-          playRainDroplet(ctx, masterGain);
-        }
-      }, 4200);
+      return;
+    } catch {
+      // Fallback to Web Audio synthesis
     }
+  }
+  playSynthRitualTone(kind);
+}
 
-    activeRig = { track, masterGain, stopNodes, intervalId };
-  } catch {
-    // Ignore autoplay errors
+interface ActiveAmbientSession {
+  track: TarotSoundscapeId;
+  sourceKind: "ai-audio" | "synth";
+  audioEl?: HTMLAudioElement;
+  fadeTimer?: number;
+  masterGain?: GainNode;
+  stopCallbacks: Array<() => void>;
+  timers: number[];
+}
+
+let activeAmbient: ActiveAmbientSession | null = null;
+
+function clampVolume(v: number): number {
+  return Math.max(0.05, Math.min(1, v));
+}
+
+function stopSynthSession(session: ActiveAmbientSession): void {
+  session.timers.forEach((id) => window.clearInterval(id));
+  const ctx = sharedAudioCtx;
+  if (ctx && session.masterGain) {
+    try {
+      const now = ctx.currentTime;
+      session.masterGain.gain.cancelScheduledValues(now);
+      session.masterGain.gain.setValueAtTime(
+        Math.max(0.0001, session.masterGain.gain.value),
+        now
+      );
+      session.masterGain.gain.linearRampToValueAtTime(0.0001, now + 0.45);
+    } catch {
+      // ignore
+    }
+  }
+  window.setTimeout(() => {
+    session.stopCallbacks.forEach((fn) => {
+      try {
+        fn();
+      } catch {
+        // ignore
+      }
+    });
+  }, 500);
+}
+
+function stopAiAudioSession(session: ActiveAmbientSession): void {
+  if (session.fadeTimer) window.clearInterval(session.fadeTimer);
+  const el = session.audioEl;
+  if (!el) return;
+  const startVol = el.volume;
+  let step = 0;
+  const steps = 8;
+  const fadeOut = window.setInterval(() => {
+    step += 1;
+    el.volume = Math.max(0, startVol * (1 - step / steps));
+    if (step >= steps) {
+      window.clearInterval(fadeOut);
+      el.pause();
+      el.currentTime = 0;
+    }
+  }, 45);
+}
+
+export function stopTarotAmbient(): void {
+  if (!activeAmbient) return;
+  const session = activeAmbient;
+  activeAmbient = null;
+  if (session.sourceKind === "ai-audio") {
+    stopAiAudioSession(session);
+  } else {
+    stopSynthSession(session);
   }
 }
 
 export function setTarotAmbientVolume(volume: number): void {
-  if (!activeRig || !sharedAudioCtx) return;
+  if (!activeAmbient) return;
+  const target = clampVolume(volume);
+  if (activeAmbient.sourceKind === "ai-audio" && activeAmbient.audioEl) {
+    activeAmbient.audioEl.volume = target * 0.72;
+    return;
+  }
+  if (!sharedAudioCtx || !activeAmbient.masterGain) return;
   try {
     const now = sharedAudioCtx.currentTime;
-    const targetGain = Math.max(0.0001, Math.min(1, volume) * 0.55);
-    activeRig.masterGain.gain.cancelScheduledValues(now);
-    activeRig.masterGain.gain.setTargetAtTime(targetGain, now, 0.12);
+    activeAmbient.masterGain.gain.cancelScheduledValues(now);
+    activeAmbient.masterGain.gain.linearRampToValueAtTime(target * 0.24, now + 0.15);
   } catch {
-    // Ignore
+    // ignore
   }
 }
 
-export function stopTarotAmbient(): void {
-  if (!activeRig) return;
-  const rig = activeRig;
-  activeRig = null;
+function startSynthAmbient(track: TarotSoundscapeId, volume: number): void {
+  const ctx = getAudioContext();
+  if (!ctx) return;
 
-  if (rig.intervalId !== null) {
-    window.clearInterval(rig.intervalId);
+  const masterGain = ctx.createGain();
+  const targetGain = clampVolume(volume) * 0.24;
+  const now = ctx.currentTime;
+  masterGain.gain.setValueAtTime(0.0001, now);
+  masterGain.gain.linearRampToValueAtTime(targetGain, now + 0.8);
+  masterGain.connect(ctx.destination);
+
+  const stopCallbacks: Array<() => void> = [
+    () => {
+      try {
+        masterGain.disconnect();
+      } catch {
+        // ignore
+      }
+    },
+  ];
+  const timers: number[] = [];
+
+  if (track === "singing_bowl") {
+    const freqs = [108, 216, 324.4];
+    freqs.forEach((f, idx) => {
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(f, now);
+      g.gain.setValueAtTime(idx === 0 ? 0.34 : idx === 1 ? 0.26 : 0.12, now);
+      osc.connect(g);
+      g.connect(masterGain);
+      osc.start(now);
+      stopCallbacks.push(() => {
+        osc.stop();
+        osc.disconnect();
+      });
+    });
+
+    const lfo = ctx.createOscillator();
+    const lfoGain = ctx.createGain();
+    lfo.frequency.setValueAtTime(0.11, now);
+    lfoGain.gain.setValueAtTime(0.035, now);
+    lfo.connect(lfoGain);
+    lfoGain.connect(masterGain.gain);
+    lfo.start(now);
+    stopCallbacks.push(() => {
+      lfo.stop();
+      lfo.disconnect();
+    });
+
+    const bowlNotes = [432, 540, 648, 486];
+    let step = 0;
+    const strikeBowl = () => {
+      if (!activeAmbient || activeAmbient.track !== "singing_bowl") return;
+      const t = ctx.currentTime;
+      const freq = bowlNotes[step % bowlNotes.length];
+      step += 1;
+      const o1 = ctx.createOscillator();
+      const o2 = ctx.createOscillator();
+      const env = ctx.createGain();
+      o1.type = "sine";
+      o2.type = "sine";
+      o1.frequency.setValueAtTime(freq, t);
+      o2.frequency.setValueAtTime(freq * 2.756, t);
+      const o2g = ctx.createGain();
+      o2g.gain.setValueAtTime(0.12, t);
+      env.gain.setValueAtTime(0.0001, t);
+      env.gain.linearRampToValueAtTime(0.18, t + 0.14);
+      env.gain.exponentialRampToValueAtTime(0.0001, t + 4.4);
+      o1.connect(env);
+      o2.connect(o2g);
+      o2g.connect(env);
+      env.connect(masterGain);
+      o1.start(t);
+      o2.start(t);
+      o1.stop(t + 4.6);
+      o2.stop(t + 4.6);
+    };
+    strikeBowl();
+    timers.push(window.setInterval(strikeBowl, 6200));
+  } else if (track === "starlight_pad") {
+    const filter = ctx.createBiquadFilter();
+    filter.type = "lowpass";
+    filter.frequency.setValueAtTime(620, now);
+    filter.Q.setValueAtTime(0.9, now);
+    filter.connect(masterGain);
+    stopCallbacks.push(() => filter.disconnect());
+
+    const filterLfo = ctx.createOscillator();
+    const filterLfoGain = ctx.createGain();
+    filterLfo.frequency.setValueAtTime(0.08, now);
+    filterLfoGain.gain.setValueAtTime(240, now);
+    filterLfo.connect(filterLfoGain);
+    filterLfoGain.connect(filter.frequency);
+    filterLfo.start(now);
+    stopCallbacks.push(() => {
+      filterLfo.stop();
+      filterLfo.disconnect();
+    });
+
+    const chord = [196, 246.94, 293.66, 392, 440];
+    chord.forEach((f, idx) => {
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = idx % 2 === 0 ? "triangle" : "sine";
+      osc.frequency.setValueAtTime(f, now);
+      osc.detune.setValueAtTime((idx - 2) * 4.5, now);
+      g.gain.setValueAtTime(0.14 / (1 + idx * 0.18), now);
+      osc.connect(g);
+      g.connect(filter);
+      osc.start(now);
+      stopCallbacks.push(() => {
+        osc.stop();
+        osc.disconnect();
+      });
+    });
+
+    const shimmerNotes = [587.33, 659.25, 783.99, 880, 987.77];
+    let n = 0;
+    const sparkle = () => {
+      if (!activeAmbient || activeAmbient.track !== "starlight_pad") return;
+      const t = ctx.currentTime;
+      const freq = shimmerNotes[n % shimmerNotes.length];
+      n += 2;
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = "sine";
+      o.frequency.setValueAtTime(freq, t);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(0.085, t + 0.08);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 2.6);
+      o.connect(g);
+      g.connect(masterGain);
+      o.start(t);
+      o.stop(t + 2.8);
+    };
+    timers.push(window.setInterval(sparkle, 3600));
+  } else if (track === "soft_rain") {
+    const rainBuf = createPinkNoiseBuffer(ctx, 5);
+    const src = ctx.createBufferSource();
+    src.buffer = rainBuf;
+    src.loop = true;
+
+    const lp = ctx.createBiquadFilter();
+    lp.type = "lowpass";
+    lp.frequency.setValueAtTime(1150, now);
+    const hp = ctx.createBiquadFilter();
+    hp.type = "highpass";
+    hp.frequency.setValueAtTime(180, now);
+
+    const rainGain = ctx.createGain();
+    rainGain.gain.setValueAtTime(0.85, now);
+
+    src.connect(hp);
+    hp.connect(lp);
+    lp.connect(rainGain);
+    rainGain.connect(masterGain);
+    src.start(now);
+
+    stopCallbacks.push(() => {
+      src.stop();
+      src.disconnect();
+      hp.disconnect();
+      lp.disconnect();
+      rainGain.disconnect();
+    });
+
+    const dropNotes = [528, 660, 792, 1056];
+    let idx = 0;
+    const drop = () => {
+      if (!activeAmbient || activeAmbient.track !== "soft_rain") return;
+      const t = ctx.currentTime;
+      const freq = dropNotes[idx % dropNotes.length];
+      idx += 1;
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = "sine";
+      o.frequency.setValueAtTime(freq, t);
+      o.frequency.exponentialRampToValueAtTime(freq * 1.15, t + 0.06);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(0.055, t + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.45);
+      o.connect(g);
+      g.connect(masterGain);
+      o.start(t);
+      o.stop(t + 0.5);
+    };
+    timers.push(window.setInterval(drop, 2900));
   }
 
-  if (sharedAudioCtx) {
+  activeAmbient = {
+    track,
+    sourceKind: "synth",
+    masterGain,
+    stopCallbacks,
+    timers,
+  };
+}
+
+/**
+ * Hybrid AI-Audio-First + Offline Web Audio Fallback Soundscape Engine
+ */
+export function startTarotAmbient(track: TarotSoundscapeId, volume = 0.45): void {
+  stopTarotAmbient();
+
+  const meta = TAROT_SOUNDSCAPE_CATALOG.find((t) => t.id === track);
+  if (meta?.aiMastered && meta.audioUrl && typeof window !== "undefined") {
     try {
-      const now = sharedAudioCtx.currentTime;
-      rig.masterGain.gain.cancelScheduledValues(now);
-      rig.masterGain.gain.setValueAtTime(Math.max(0.0001, rig.masterGain.gain.value), now);
-      rig.masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
-      window.setTimeout(() => {
-        rig.stopNodes.forEach((fn) => {
-          try {
-            fn();
-          } catch {
-            // Already stopped
+      const audio = new Audio(meta.audioUrl);
+      audio.loop = true;
+      audio.preload = "auto";
+      audio.volume = 0.01;
+
+      const targetVol = clampVolume(volume) * 0.72;
+      const session: ActiveAmbientSession = {
+        track,
+        sourceKind: "ai-audio",
+        audioEl: audio,
+        stopCallbacks: [],
+        timers: [],
+      };
+      activeAmbient = session;
+
+      audio
+        .play()
+        .then(() => {
+          if (activeAmbient !== session) return;
+          let step = 0;
+          const steps = 12;
+          session.fadeTimer = window.setInterval(() => {
+            if (activeAmbient !== session) {
+              if (session.fadeTimer) window.clearInterval(session.fadeTimer);
+              return;
+            }
+            step += 1;
+            audio.volume = Math.min(targetVol, (targetVol * step) / steps);
+            if (step >= steps && session.fadeTimer) {
+              window.clearInterval(session.fadeTimer);
+            }
+          }, 50);
+        })
+        .catch(() => {
+          if (activeAmbient === session) {
+            activeAmbient = null;
+            startSynthAmbient(track, volume);
           }
         });
-        try {
-          rig.masterGain.disconnect();
-        } catch {
-          // Ignore
-        }
-      }, 500);
       return;
     } catch {
-      // Fall through to immediate stop
+      // Fall through to Web Audio synthesis
     }
   }
 
-  rig.stopNodes.forEach((fn) => {
-    try {
-      fn();
-    } catch {
-      // Ignore
-    }
-  });
+  startSynthAmbient(track, volume);
 }
