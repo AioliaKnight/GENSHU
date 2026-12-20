@@ -17,7 +17,7 @@ import {
   SiteMasthead,
 } from "@/components/layout/SiteMasthead";
 import { BRAND_IDENTITY } from "@/lib/brand";
-import { BRAND_SCRIPT_HIERARCHY_SPECS, TRI_GROUND_ORDER, TRI_GROUND_VI_SPECS } from "@/lib/palette";
+import { BRAND_SCRIPT_HIERARCHY_SPECS, TRI_GROUND_ORDER, TRI_GROUND_VI_SPECS, VI_PRINT_PRODUCTION_SPECS } from "@/lib/palette";
 import { GENSHU_MASCOT_TRIO, type MascotId } from "@/lib/mascot/genshuTrioProfile";
 import { STORAGE_KEYS } from "@/lib/storage";
 import {
@@ -629,7 +629,7 @@ export function BrandPageClient() {
             <div id="cis" className="scroll-mt-24 space-y-6">
               <div className="space-y-1.5">
                 <div className="text-[11px] font-mono uppercase tracking-[0.2em] tone-brand font-bold">
-                  CIS v7.4 · TRI-GROUND, SCRIPT HIERARCHY & OBSIDIAN ASTROLABE
+                  CIS v7.5 · TRI-GROUND, SCRIPT HIERARCHY, ASTROLABE & PRINT STANDARDS
                 </div>
                 <h2 className="font-serif-editorial text-xl sm:text-2xl font-bold text-[var(--text-main)]">
                   三大基底官方 LOGO 與語系視覺規範（青瓷底 × 白底 × 黑底）
@@ -1011,6 +1011,43 @@ export function BrandPageClient() {
                   <p className="text-[11.5px] text-[var(--text-secondary)] leading-relaxed">
                     禁非等比變形、更改硃砂點顏色、白底直上香檳淺金（對比不足）、改用無襯線字體，以及於塔羅等西方命理牌面混入中文「玄樞」。
                   </p>
+                </div>
+              </div>
+
+
+              {/* CIS v7.5 VI Print Production Standards & Pre-Press Guardrails */}
+              <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 space-y-4">
+                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[var(--border-subtle)]/70 pb-3">
+                  <div className="space-y-1">
+                    <div className="text-[10.5px] font-mono uppercase tracking-[0.16em] tone-brand font-bold">
+                      PRINT PRODUCTION & PRE-PRESS · 印務製程標準與工藝限制
+                    </div>
+                    <h3 className="font-serif-editorial text-base sm:text-lg font-bold text-[var(--text-main)]">
+                      實體印刷規格、燙金公差與塔羅牌卡印前規範
+                    </h3>
+                  </div>
+                  <span className="text-[10.5px] font-mono text-[var(--text-muted)]">
+                    PDF/X-4 · 300–350 DPI · BLEED 3MM
+                  </span>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                  {VI_PRINT_PRODUCTION_SPECS.map((spec) => (
+                    <div
+                      key={spec.id}
+                      className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-4 space-y-1.5"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-mono text-[10px] uppercase tracking-[0.14em] tone-brand font-bold">
+                          {spec.code}
+                        </span>
+                      </div>
+                      <div className="font-semibold text-[var(--text-main)]">{spec.title}</div>
+                      <div className="font-mono text-[10.5px] tone-gold">{spec.metrics}</div>
+                      <p className="text-[11.5px] text-[var(--text-secondary)] leading-relaxed">
+                        {spec.detail}
+                      </p>
+                    </div>
+                  ))}
                 </div>
               </div>
 

@@ -49,12 +49,12 @@
 
 ---
 
-## 技術規格與品質稽核（CIS v7.4）
+## 技術規格與品質稽核（CIS v7.5）
 
 - **技術棧**：Next.js `16.5.1`（App Router + Turbopack + Edge SWR Caching）+ React `19.1` + TypeScript `5.8`（`strict: true`）+ Tailwind CSS `4.3`（Oxide）+ Framer Motion `15`（Async `LazyMotion` `domMax` + `strict` 全站 `m.*` 零冗餘打包）+ Recharts `3` + Three.js `0.187` + Radix UI + `astronomy-engine`／`iztro`／`lunar-typescript`／`perfect-freehand`。
 - **確定性引擎核心與潔淨分層**：零外部資料庫依賴、零 LLM 幻覺風險；核心分層為 `src/lib/utils/`（`mathCore`／`astroCore`／`ganZhiCore` 單一來源）、`src/lib/engines/`（含 `living-chart/` 計算命理子套件、跨派系衝突仲裁圖譜與四幕敘事策展引擎）、`src/lib/renderers/`（手串與古風印卡渲染層）與 98 座離線古典原典／實戰敘事資料庫（即時統計見 [`kbManifest.generated.ts`](./src/lib/data/kbManifest.generated.ts)）。
 - **雙軌閱讀視角與漸進式降噪介面**：全站同步「生活敘事／雙軌全覽／專業訊號」三段視角切換，兼顧一般讀者的零術語白話年度長信與專業命理師的高信噪比 `SIG-*` 核帳總表，並透過 `ProgressiveDrawer` 宣紙摺頁控制視覺密度。
-- **視覺識別與字型規範（CIS v7.4）**：統一聚焦「**青瓷底（`#3A6D66`）× 白底（`#FFFFFF`/`#F7F2E8`）× 黑底（`#161513` × `#C8B08A`）**」純淨三大官方基底 LOGO（9 件核心 SVG ＋ 1080×1350 三基底分享印卡 ＋ A4 白底列印信頭 ＋ Master 黑金卷宗；`Cinzel` + `Cormorant Garamond` + `Noto Serif TC` + 自託管 `Erilaz` 古盧恩碑文字型，詳見 [`BRAND_CIS.md`](./BRAND_CIS.md) 與 `/brand#cis`）。
+- **視覺識別與字型規範（CIS v7.5）**：統一聚焦「**青瓷底（`#3A6D66`）× 白底（`#FFFFFF`/`#F7F2E8`）× 黑底（`#161513` × `#C8B08A`）**」純淨三大官方基底 LOGO（9 件核心 SVG ＋ 1080×1350 三基底分享印卡 ＋ A4 白底列印信頭 ＋ Master 黑金卷宗；`Cinzel` + `Cormorant Garamond` + `Noto Serif TC` + 自託管 `Erilaz` 古盧恩碑文字型，詳見 [`BRAND_CIS.md`](./BRAND_CIS.md) 與 `/brand#cis`）。
 - **沉浸式儀式與三靈獸陪伴打卡系統**：全站實裝 **玄小狐・樞小鶴・窯小猊** 51 款零白邊水彩動作圖（9 態含全新害羞連擊姿勢）、18 組宋窯器物向量徽章（`public/mascot/emblems/`）與零跨物種錯亂轉場引擎；APP 首頁內建「三靈獸各自獨立 5 階等級與專屬被動／摸摸頭心動連擊 Combo／閒聊話匣（45 則主題對話）／Lv.1 即解鎖分類『三靈小劇場』（36 齣）／36 句四時辰問候與零裁切內嵌語錄卡／餵點心／聽笑話（138 則）／一言籤（48 支）／御守錦囊・千年私房話／每日溫柔配額／三模式 Web Audio 定心儀式」與 14 日硃砂印曆、20 項成就解鎖系統（詳見 [`docs/MASCOT_COMPANION_AND_RITUAL_SYSTEM.md`](./docs/MASCOT_COMPANION_AND_RITUAL_SYSTEM.md)）。
 - **隱私優先**：生辰與客戶檔案預設採本機 `IndexedDB + localStorage` 雙軌留存，免註冊即可完整體驗；另提供選用 **Google 帳號（OAuth 2.0 + PKCE）** 備份至個人 Google Drive 隱藏空間（`appDataFolder`），並內建 `/privacy`、`/terms`、`/support` 雙平台上架合規專頁。
 

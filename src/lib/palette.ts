@@ -484,7 +484,7 @@ export interface TriGroundVISpec {
 }
 
 /**
- * CIS v7.4 Tri-Ground Official LOGO & VI System (三大基底 × 英主中輔與西方純英文語境規範)
+ * CIS v7.5 Tri-Ground Official LOGO & VI System (三大基底 × 英主中輔與西方純英文語境規範)
  * Unified original Enso-Taiji vector geometry, Cinzel + Noto Serif TC typography, and single #DC6046 cinnabar pivot.
  */
 export const TRI_GROUND_VI_SPECS: Record<TriGroundId, TriGroundVISpec> = {
@@ -626,3 +626,46 @@ export const BRAND_SCRIPT_HIERARCHY_SPECS: Record<BrandWordmarkScriptMode, Brand
     domains: "塔羅牌正反牌面與牌盒、西洋占星、卡巴拉、人類圖、北歐盧恩等西方體系專屬視覺與國際語系單品",
   },
 };
+
+export interface VIPrintProductionSpec {
+  id: string;
+  code: string;
+  title: string;
+  metrics: string;
+  detail: string;
+}
+
+/**
+ * CIS v7.5 VI Print Production Standards & Pre-Press Guardrails (印務製程標準與工藝限制)
+ * Single source of truth synchronized with BRAND_CIS.md §6.5 and /brand#cis.
+ */
+export const VI_PRINT_PRODUCTION_SPECS: VIPrintProductionSpec[] = [
+  {
+    id: "color-spot",
+    code: "PRINT 01 · SPOT & FOIL",
+    title: "專色、原漿黑卡與霧面燙金",
+    metrics: "Pantone 5473 C/U · 7579 C · 霧面香檳金箔",
+    detail: "青瓷底優先採專色平印；黑底典藏一律採原漿染色黑卡（禁白紙印黑露白邊），四色黑總墨量 TAC ≤ 260%；燙金限霧面拉絲香檳金箔（#DFC79A），禁高光亮金與亮膜。",
+  },
+  {
+    id: "tolerances",
+    code: "PRINT 02 · TOLERANCES",
+    title: "出血、安全距與最小線寬字級",
+    metrics: "出血 3mm · 安全距 ≥ 4mm · 燙金線 ≥ 0.35pt",
+    detail: "平印正線 ≥ 0.25pt、反白線 ≥ 0.4pt、熱燙金線寬與間距 ≥ 0.35pt/0.35mm；獨立單標燙金 ≥ 15mm、橫式主標燙金寬度 ≥ 38mm；深底明朝反白字 ≥ 7.5pt。",
+  },
+  {
+    id: "tarot-deck",
+    code: "PRINT 03 · TAROT & CARDS",
+    title: "塔羅牌組與精裝盒實體規格",
+    metrics: "70×120mm · 350gsm 黑芯卡 · 180° 盲抽對稱",
+    detail: "採 330–350gsm 德國黑芯不透光卡紙＋霧面抗刮絲絨膜（圓角 R3.5mm），牌背嚴守 180° 中心旋轉對稱且為純英文 GENSHU；精裝黑盒側邊配 12mm 青瓷平織絲帶（#6F9E95）。",
+  },
+  {
+    id: "prepress-guardrails",
+    code: "PRINT 04 · PRE-PRESS RULES",
+    title: "完稿交付與六大製程紅線",
+    metrics: "PDF/X-4 · 300–350 DPI · 專色獨立圖層",
+    detail: "交付 CMYK＋專色 PDF/X-4 並全轉外框；FOIL_GOLD／SPOT_CINNABAR／DEBOSS／DIELINE 分層設疊印；燙金版限 100% 純向量色塊（禁輸入螢幕光暈漸層），量產前必經打樣簽核。",
+  },
+];
