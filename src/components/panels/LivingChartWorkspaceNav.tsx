@@ -298,7 +298,7 @@ export function LivingChartWorkspaceNav({
   return (
     <nav
       aria-label="活盤實驗室主導航"
-      className="sticky top-[calc(3.75rem+env(safe-area-inset-top))] sm:top-[calc(4.375rem+env(safe-area-inset-top))] z-20 overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)]/95 backdrop-blur-md px-3 py-2 shadow-sm"
+      className="relative md:sticky md:top-[calc(4.375rem+env(safe-area-inset-top))] z-20 overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)]/95 backdrop-blur-md px-3 py-2 shadow-sm"
     >
       <div className="lab-holo-beam absolute inset-x-0 top-0 pointer-events-none" aria-hidden="true" />
       <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2">
@@ -665,7 +665,7 @@ export function LivingChartMobileBottomNav({
   return (
     <div
       data-mobile-subdock="true"
-      className="md:hidden fixed bottom-[calc(5.15rem+env(safe-area-inset-bottom))] left-2.5 right-2.5 z-30 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)]/95 backdrop-blur-md px-1.5 py-1.5 shadow-sm select-none"
+      className="md:hidden fixed bottom-[calc(4.85rem+env(safe-area-inset-bottom))] left-[max(0.625rem,env(safe-area-inset-left))] right-[max(0.625rem,env(safe-area-inset-right))] z-30 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)]/92 backdrop-blur-xl px-1.5 py-1.5 shadow-[0_8px_24px_-14px_rgba(20,18,15,0.28)] select-none no-print"
     >
       <div className="grid grid-cols-4 gap-1">
         {PRIMARY_TABS.map((tab) => {
@@ -677,7 +677,7 @@ export function LivingChartMobileBottomNav({
               type="button"
               aria-current={isActive ? "page" : undefined}
               onClick={() => onSelectTab(tab.id)}
-              className={`min-h-[44px] flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[11px] font-semibold transition-colors cursor-pointer touch-manipulation active:scale-95 ${
+              className={`min-h-[44px] flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[11px] font-semibold transition-colors cursor-pointer touch-manipulation [-webkit-tap-highlight-color:transparent] active:scale-95 ${
                 isActive
                   ? "btn-imperial"
                   : "text-[var(--text-secondary)] hover:bg-[var(--bg-card-elevated)]"

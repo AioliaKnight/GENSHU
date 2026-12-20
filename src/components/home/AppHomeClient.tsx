@@ -1153,7 +1153,7 @@ export function AppHomeClient() {
                 type="button"
                 whileTap={prefersReduced ? undefined : { scale: 0.94 }}
                 onClick={() => setShowNotifModal(true)}
-                className={`relative min-h-[38px] min-w-[38px] px-2.5 py-1.5 rounded-xl surface-card border text-xs font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors ${
+                className={`relative min-h-[40px] min-w-[40px] sm:min-h-[36px] sm:min-w-[36px] px-2.5 py-1.5 rounded-xl surface-card border text-xs font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors shrink-0 ${
                   isNotifActive
                     ? "border-[var(--accent-brand)]/45"
                     : "border-[var(--border-subtle)] hover:border-[var(--border-strong)]"

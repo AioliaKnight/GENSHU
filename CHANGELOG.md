@@ -1,5 +1,11 @@
 # Changelog
 
+## [v12.173] - 2026-12-20
+- **行動版與手機版導航欄全面檢修（底部導覽、活盤防重疊、360px 窄螢幕頂列與安全區）**：
+  - **修正活盤分頁高亮與底部抽屜細節（`MobileBottomNav.tsx` / `globals.css`）**：將 `living-chart` 補入「總覽」槽位 `matchKeys`（修正進入活盤時誤亮「全卷工坊」的問題）；切換抽屜分頁時自動重置捲動回頂部；底部快捷工具列改為自適應 `flex` 等分（修正 APP 首頁僅顯示單一主題鈕時的左偏畸形格線）；強化 `.mobile-dock-glass` 毛玻璃與陰影層次，並全面補齊左右 `safe-area-inset` 與零點擊高亮反白。
+  - **解除活盤手機端四重導覽列擠壓與底部遮擋（`LivingChartWorkspaceNav.tsx` / `StudioAppClient.tsx` / `ScrollProgressChrome.tsx`）**：手機端（`< md`）已由底部拇指區 `LivingChartMobileBottomNav` 常駐四大主頁籤，故將上方 `LivingChartWorkspaceNav` 調整為 `md:sticky` 釋放約 105px 手機閱讀高度；同步動態加高 `/living-chart` 行動端底部留白（`10.25rem + safe-area`），避免頁尾與卡片被雙層底部列遮蔽，並補齊 `no-print` 與返回頂部按鈕間距對齊。
+  - **修正 360px–390px 手機頂部導航列防溢位與觸控高度一致化（`SiteMasthead.tsx` / `StudioHeader.tsx` / `LandingPageClient.tsx` / `AppHomeClient.tsx` / `AccountStatusPill.tsx` / `TaijiThemeToggle.tsx`）**：修正 `SiteMasthead` 左側 `min-w-0 shrink-0` 衝突改為 `min-w-0 shrink` 並納入左右安全區留白；全站手機頂列按鈕統一為 `40px` 高度且禁止 `登入` 折行，產品首頁 `APP` 按鈕於 `< 380px` 窄螢幕收斂為純圖示，徹底消除 360px 手機橫向擠壓與溢位。
+
 ## [v12.172] - 2026-12-20
 - **全站導航欄捲動、置頂層級與行動抽屜捲動全面修正**：
   - **隔離桌機左側導航捲動（`StudioAppClient.tsx` / `globals.css`）**：以獨立 `sidebarAsideRef.scrollTo` 取代會連帶牽動整個視窗並與 `scrollPageToTop()` 衝突的 `activeNavBtnRef.scrollIntoView()`，同時補齊安全區域頂距（`env(safe-area-inset-top)`）與淡雅常駐捲軸提示，讓二十卷側欄可獨立流暢滾動。

@@ -36,7 +36,10 @@ export function AccountStatusPill({
     setAvatarBroken(false);
   }, [user?.picture]);
 
-  const radiusClass = variant === "studio" ? "rounded-xl min-h-[38px]" : "rounded-full min-h-[36px]";
+  const radiusClass =
+    variant === "studio"
+      ? "rounded-xl min-h-[40px] sm:min-h-[36px]"
+      : "rounded-full min-h-[40px] sm:min-h-[36px]";
 
   // 1. Signed in (live or instant sessionStorage hint) -> never show "登入"
   if (user) {
@@ -46,7 +49,7 @@ export function AccountStatusPill({
         href={accountHref}
         title={`已登入 ${user.name} (${user.email}) · 管理帳號與雲端同步`}
         aria-label={`已登入 ${user.name}，管理帳號與雲端同步`}
-        className={`${radiusClass} inline-flex items-center gap-1.5 pl-1.5 pr-2.5 sm:pr-3 py-1 surface-card border border-[var(--accent-brand)]/45 hover:border-[var(--accent-brand)] text-xs font-semibold text-[var(--text-main)] transition-colors btn-tactile`}
+        className={`${radiusClass} inline-flex items-center gap-1.5 pl-1.5 pr-2.5 sm:pr-3 py-1 surface-card border border-[var(--accent-brand)]/45 hover:border-[var(--accent-brand)] text-xs font-semibold text-[var(--text-main)] transition-colors btn-tactile whitespace-nowrap shrink-0`}
       >
         {user.picture && !avatarBroken ? (
           // eslint-disable-next-line @next/next/no-img-element
@@ -89,7 +92,7 @@ export function AccountStatusPill({
   return (
     <Link
       href={loginHref}
-      className={`${radiusClass} inline-flex items-center gap-1.5 px-3 py-1.5 surface-card border border-[var(--border-strong)] hover:border-[var(--accent-brand)] hover:bg-[var(--accent-brand-bg)] text-xs font-semibold text-[var(--text-main)] transition-colors duration-200 btn-tactile`}
+      className={`${radiusClass} inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 surface-card border border-[var(--border-strong)] hover:border-[var(--accent-brand)] hover:bg-[var(--accent-brand-bg)] text-xs font-semibold text-[var(--text-main)] transition-colors duration-200 btn-tactile whitespace-nowrap shrink-0`}
     >
       <LogIn className="w-3.5 h-3.5 tone-brand shrink-0" />
       <span>登入</span>

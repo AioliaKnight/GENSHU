@@ -865,7 +865,13 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
 
   return (
     <div className={inkNightMode ? "theme-ink min-h-[100dvh]" : "min-h-[100dvh]"}>
-      <div className="relative min-h-[100dvh] overflow-x-clip select-none bg-[var(--bg-page)] text-[var(--text-main)] pb-[calc(6.75rem+env(safe-area-inset-bottom))] md:pb-12">
+      <div
+        className={`relative min-h-[100dvh] overflow-x-clip select-none bg-[var(--bg-page)] text-[var(--text-main)] ${
+          activeTab === "living-chart"
+            ? "pb-[calc(10.25rem+env(safe-area-inset-bottom))]"
+            : "pb-[calc(6.75rem+env(safe-area-inset-bottom))]"
+        } md:pb-12`}
+      >
         {/* Ultra-Subtle Living Ambient Celestial Mist Orbs (GPU-composited, zero distraction) */}
         <div className="fixed inset-0 pointer-events-none overflow-hidden z-0 no-print" aria-hidden="true">
           <div className="ambient-orb-gold absolute -top-32 -left-24 w-[520px] h-[520px] rounded-full" />

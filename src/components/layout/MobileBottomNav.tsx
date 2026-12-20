@@ -3,12 +3,11 @@
 import { scrollPageToTop } from "@/lib/urlSync";
 
 import Link from "next/link";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { animate, m, useDragControls, useMotionValue, useTransform, type PanInfo } from "framer-motion";
 import { BrandEmblem, BrandLockup } from "@/components/common/BrandEmblem";
 import { STUDIO_ROUTES } from "@/lib/seoRoutes";
-import { usePreferredHomeHref } from "@/lib/useIsStandalonePwa";
 import {
   Activity,
   ArrowRight,
@@ -294,7 +293,7 @@ const MOBILE_PRIMARY_TABS: MobileDockSlot[] = [
     shortLabel: "總覽",
     title: "原廠總覽・論證行運",
     subtitle: "天賦出廠手冊、十脈論證、45 年大運、擇吉與合盤",
-    matchKeys: ["overview", "cross", "personal", "kline", "timing", "compat"],
+    matchKeys: ["overview", "cross", "personal", "living-chart", "kline", "timing", "compat"],
     icon: ScrollText,
     sections: [
       {
@@ -377,9 +376,9 @@ export function MobileBottomNav({
   onToggleTheme?: () => void;
   isYin?: boolean;
 }) {
-  const { homeHref, isAppContext } = usePreferredHomeHref();
   const [openDrawer, setOpenDrawer] = useState<MobileDrawerId | null>(null);
   const [portalTarget, setPortalTarget] = useState<HTMLElement | null>(null);
+  const drawerScrollRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     setPortalTarget(document.body);
@@ -400,6 +399,9 @@ export function MobileBottomNav({
   useEffect(() => {
     if (!openDrawer) return;
     sheetY.set(0);
+    if (drawerScrollRef.current) {
+      drawerScrollRef.current.scrollTop = 0;
+    }
     const prevBodyOverflow = document.body.style.overflow;
     const prevHtmlOverflow = document.documentElement.style.overflow;
     document.body.style.overflow = "hidden";
@@ -586,7 +588,10 @@ export function MobileBottomNav({
             </div>
 
             {/* Scrollable Body */}
-            <div className="flex-1 min-h-0 overflow-y-auto px-4 py-3 space-y-3.5 overscroll-contain touch-pan-y [-webkit-overflow-scrolling:touch]">
+            <div
+              ref={drawerScrollRef}
+              className="flex-1 min-h-0 overflow-y-auto px-4 py-3 space-y-3.5 overscroll-contain touch-pan-y [-webkit-overflow-scrolling:touch]"
+            >
               {/* Thumb-Zone Global Search & Quick Navigation Row (360px-safe layout) */}
               <div className="space-y-2">
                 {onOpenCommandPalette && (
@@ -663,14 +668,14 @@ export function MobileBottomNav({
                 </>
               ) : (
                 <>
-                  {/* Quick Utility Bar */}
+                  {/* Quick Utility Bar (auto-fits 1 to 3 available actions without orphan columns) */}
                   {(onOpenTour || onOpenGlossary || onToggleTheme) && (
-                    <div className="grid grid-cols-3 gap-1.5">
+                    <div className="flex items-stretch gap-1.5">
                       {onOpenTour && (
                         <button
                           type="button"
                           onClick={() => runQuickAction(onOpenTour)}
-                          className="reading-well min-h-[54px] py-2.5 px-1.5 flex flex-col items-center justify-center gap-1 text-[11px] font-semibold text-[var(--text-main)] cursor-pointer touch-manipulation active:scale-95"
+                          className="flex-1 reading-well min-h-[54px] py-2.5 px-2 flex flex-col items-center justify-center gap-1 text-[11px] font-semibold text-[var(--text-main)] cursor-pointer touch-manipulation active:scale-95"
                         >
                           <HelpCircle className="w-4 h-4 tone-brand" />
                           <span>新手導覽</span>
@@ -680,7 +685,7 @@ export function MobileBottomNav({
                         <button
                           type="button"
                           onClick={() => runQuickAction(onOpenGlossary)}
-                          className="reading-well min-h-[54px] py-2.5 px-1.5 flex flex-col items-center justify-center gap-1 text-[11px] font-semibold text-[var(--text-main)] cursor-pointer touch-manipulation active:scale-95"
+                          className="flex-1 reading-well min-h-[54px] py-2.5 px-2 flex flex-col items-center justify-center gap-1 text-[11px] font-semibold text-[var(--text-main)] cursor-pointer touch-manipulation active:scale-95"
                         >
                           <BookMarked className="w-4 h-4 tone-gold" />
                           <span>典籍百科</span>
@@ -690,7 +695,7 @@ export function MobileBottomNav({
                         <button
                           type="button"
                           onClick={() => runQuickAction(onToggleTheme)}
-                          className="reading-well min-h-[54px] py-2.5 px-1.5 flex flex-col items-center justify-center gap-1 text-[11px] font-semibold text-[var(--text-main)] cursor-pointer touch-manipulation active:scale-95"
+                          className="flex-1 reading-well min-h-[54px] py-2.5 px-2 flex flex-col items-center justify-center gap-1 text-[11px] font-semibold text-[var(--text-main)] cursor-pointer touch-manipulation active:scale-95"
                         >
                           {isYin ? (
                             <Sun className="w-4 h-4 tone-gold" />
@@ -733,7 +738,7 @@ export function MobileBottomNav({
       {/* Bespoke 5-Column Song Archival Bottom Dock — ALL 5 Slots Open Sub-Navigation Drawers */}
       <nav
         aria-label="手機底部導覽列"
-        className="md:hidden fixed inset-x-2.5 bottom-[calc(0.5rem+env(safe-area-inset-bottom))] z-40 rounded-2xl mobile-dock-glass no-print select-none"
+        className="md:hidden fixed left-[max(0.625rem,env(safe-area-inset-left))] right-[max(0.625rem,env(safe-area-inset-right))] bottom-[calc(0.5rem+env(safe-area-inset-bottom))] z-40 rounded-2xl mobile-dock-glass no-print select-none"
       >
         <div className="grid grid-cols-5 gap-1 px-1.5 py-1">
           {/* 1st Slot: Unified APP Home (/home) across both APP & Standard Studio */}
@@ -782,7 +787,7 @@ export function MobileBottomNav({
                 aria-expanded={isThisDrawerOpen}
                 aria-haspopup="dialog"
                 onClick={() => toggleDrawer(id)}
-                className={`relative flex flex-col items-center justify-center min-h-[52px] py-1 rounded-xl gap-1 transition-colors cursor-pointer touch-manipulation active:scale-95 ${
+                className={`relative flex flex-col items-center justify-center min-h-[52px] py-1 rounded-xl gap-1 transition-colors cursor-pointer touch-manipulation [-webkit-tap-highlight-color:transparent] active:scale-95 ${
                   active ? "tone-brand font-bold" : "text-[var(--text-muted)]"
                 }`}
               >
@@ -821,7 +826,7 @@ export function MobileBottomNav({
             aria-expanded={isAllDrawerOpen}
             aria-haspopup="dialog"
             onClick={() => toggleDrawer("all")}
-            className={`relative flex flex-col items-center justify-center min-h-[52px] py-1 rounded-xl gap-1 transition-colors cursor-pointer touch-manipulation active:scale-95 ${
+            className={`relative flex flex-col items-center justify-center min-h-[52px] py-1 rounded-xl gap-1 transition-colors cursor-pointer touch-manipulation [-webkit-tap-highlight-color:transparent] active:scale-95 ${
               isMoreActive ? "tone-brand font-bold" : "text-[var(--text-muted)]"
             }`}
           >

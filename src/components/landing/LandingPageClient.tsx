@@ -360,10 +360,10 @@ export function LandingPageClient() {
               href="/home"
               aria-label="前往 APP 首頁"
               title="前往 APP 首頁"
-              className="inline-flex min-h-[36px] items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)]/80 xl:border-transparent transition-colors btn-tactile whitespace-nowrap shrink-0"
+              className="inline-flex min-h-[40px] min-w-[40px] sm:min-h-[36px] sm:min-w-0 items-center justify-center gap-1.5 px-2 sm:px-3 py-1.5 rounded-xl text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)]/80 xl:border-transparent transition-colors btn-tactile whitespace-nowrap shrink-0"
             >
               <Home className="w-3.5 h-3.5 tone-gold shrink-0" />
-              <span className="xl:hidden">APP</span>
+              <span className="hidden min-[380px]:inline xl:hidden">APP</span>
               <span className="hidden xl:inline">APP 首頁</span>
             </Link>
             <AccountStatusPill

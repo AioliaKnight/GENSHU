@@ -30,7 +30,7 @@ export function TaijiThemeToggle({
       aria-checked={isYin}
       aria-label={isYin ? "切換至陽・汝窯素宣主題" : "切換至陰・松煙墨硯主題"}
       title={isYin ? "目前：陰・松煙墨硯（點擊切換至陽・汝窯素宣）" : "目前：陽・汝窯素宣（點擊切換至陰・松煙墨硯）"}
-      className={`min-h-[40px] sm:min-h-[36px] ${
+      className={`min-h-[40px] min-w-[40px] sm:min-h-[36px] sm:min-w-[36px] shrink-0 ${
         compact ? "px-2.5" : "px-2.5 sm:px-3"
       } rounded-xl surface-card hover:border-[var(--accent-brand)] inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors touch-manipulation btn-tactile tone-brand ${className}`}
     >
