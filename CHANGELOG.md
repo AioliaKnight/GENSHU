@@ -1,5 +1,11 @@
 # Changelog
 
+## [v12.172] - 2026-12-20
+- **全站導航欄捲動、置頂層級與行動抽屜捲動全面修正**：
+  - **隔離桌機左側導航捲動（`StudioAppClient.tsx` / `globals.css`）**：以獨立 `sidebarAsideRef.scrollTo` 取代會連帶牽動整個視窗並與 `scrollPageToTop()` 衝突的 `activeNavBtnRef.scrollIntoView()`，同時補齊安全區域頂距（`env(safe-area-inset-top)`）與淡雅常駐捲軸提示，讓二十卷側欄可獨立流暢滾動。
+  - **修正活盤導航欄與頁首重疊遮擋（`LivingChartWorkspaceNav.tsx`）**：將活盤主導航由 `sticky top-2 z-30` 改為 `sticky top-[calc(3.75rem+env(safe-area-inset-top))] sm:top-[calc(4.375rem+env(safe-area-inset-top))] z-20`，緊貼全站頁首下方不互相覆蓋，並校正模組錨點跳轉頂距偏移（`136px`／`148px`）。
+  - **修復登入頁與行動底部導航捲動（`LoginScreenClient.tsx` / `MobileBottomNav.tsx` / `globals.css`）**：將登入頁外層 `overflow-hidden` 修正為 `overflow-x-clip` 恢復頁首置頂固定；行動版底部抽屜加上 `flex-1 min-h-0 touch-pan-y` 與雙層捲動鎖定（`html` + `body`），並於水平分頁列補齊 `touch-action: pan-x pan-y` 與 `overscroll-behavior-x: contain`。
+
 ## [v12.171] - 2026-12-20
 - **靈獸系統歲時情境語錄、互動回饋與 32 項書房成就系統全面升級**：
   - **新增歲時與生辰情境語錄引擎（`src/lib/mascot/mascotOccasionBank.ts`）**：透過 `lunar-typescript` 即時精算 **陽曆／農曆生辰專屬祝賀（+8 XP 賀禮）**、**12 大傳統與西曆佳節**（元旦、除夕、農曆新年、元宵、情人節、端午、七夕、中秋、重陽、萬聖節、聖誕、跨年，各 +5 XP）、**二十四節氣交令小語（+4 XP）** 與 **7 種生活情境**（久別重逢、週一開工、週五小週末、週末慢活、子夜守夜、月初新章、連續定心），合計新增 147 句嚴守零表情符號原則之三靈獸專屬語錄。

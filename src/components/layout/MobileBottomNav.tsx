@@ -400,14 +400,17 @@ export function MobileBottomNav({
   useEffect(() => {
     if (!openDrawer) return;
     sheetY.set(0);
-    const prevOverflow = document.body.style.overflow;
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
     document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpenDrawer(null);
     };
     window.addEventListener("keydown", onKey);
     return () => {
-      document.body.style.overflow = prevOverflow;
+      document.body.style.overflow = prevBodyOverflow;
+      document.documentElement.style.overflow = prevHtmlOverflow;
       window.removeEventListener("keydown", onKey);
     };
   }, [openDrawer]);
@@ -583,7 +586,7 @@ export function MobileBottomNav({
             </div>
 
             {/* Scrollable Body */}
-            <div className="overflow-y-auto px-4 py-3 space-y-3.5 overscroll-contain">
+            <div className="flex-1 min-h-0 overflow-y-auto px-4 py-3 space-y-3.5 overscroll-contain touch-pan-y [-webkit-overflow-scrolling:touch]">
               {/* Thumb-Zone Global Search & Quick Navigation Row (360px-safe layout) */}
               <div className="space-y-2">
                 {onOpenCommandPalette && (

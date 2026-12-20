@@ -363,7 +363,7 @@ export function LoginScreenClient() {
 
   return (
     <div className={isYin ? "theme-ink min-h-[100dvh]" : "min-h-[100dvh]"}>
-      <div className="min-h-[100dvh] flex flex-col justify-between bg-[var(--bg-page)] text-[var(--text-main)] relative overflow-hidden">
+      <div className="min-h-[100dvh] flex flex-col justify-between bg-[var(--bg-page)] text-[var(--text-main)] relative overflow-x-clip">
         {/* Serene Ambient Ink Backdrop */}
         <CelestialArchivalBackdrop motif="sumi" className="opacity-22" />
 

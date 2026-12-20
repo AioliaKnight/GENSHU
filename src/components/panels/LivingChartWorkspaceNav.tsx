@@ -298,7 +298,7 @@ export function LivingChartWorkspaceNav({
   return (
     <nav
       aria-label="活盤實驗室主導航"
-      className="sticky top-2 z-30 overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)]/95 backdrop-blur-md px-3 py-2 shadow-sm"
+      className="sticky top-[calc(3.75rem+env(safe-area-inset-top))] sm:top-[calc(4.375rem+env(safe-area-inset-top))] z-20 overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)]/95 backdrop-blur-md px-3 py-2 shadow-sm"
     >
       <div className="lab-holo-beam absolute inset-x-0 top-0 pointer-events-none" aria-hidden="true" />
       <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2">
@@ -555,9 +555,10 @@ export function LabPillarJumpBar({ tab }: { tab: PrimaryLabPillar }) {
 
   const scrollToAnchor = (anchorId: string) => {
     const el = document.getElementById(anchorId);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
+    if (!el) return;
+    const headerOffset = window.innerWidth >= 640 ? 148 : 136;
+    const targetTop = Math.max(0, window.scrollY + el.getBoundingClientRect().top - headerOffset);
+    window.scrollTo({ top: targetTop, behavior: "smooth" });
   };
 
   return (

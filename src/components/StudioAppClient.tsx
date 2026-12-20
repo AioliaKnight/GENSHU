@@ -786,6 +786,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
   };
 
   const [collapsedNavGroups, setCollapsedNavGroups] = useState<Record<string, boolean>>({});
+  const sidebarAsideRef = useRef<HTMLElement | null>(null);
   const activeNavBtnRef = useRef<HTMLButtonElement | null>(null);
   const toggleNavGroup = (groupName: string) => {
     setCollapsedNavGroups((prev) => ({ ...prev, [groupName]: !prev[groupName] }));
@@ -793,19 +794,36 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
 
   const isInitialTabMount = useRef(true);
   useEffect(() => {
-    // Auto-expand active group and bring active sidebar item into view on desktop
+    // Auto-expand active group and scroll ONLY the desktop sidebar container (never window)
     const activeGroup = NAV_GROUPS.find((g) => g.items.some((i) => i.key === activeTab));
     if (activeGroup) {
       setCollapsedNavGroups((prev) => (prev[activeGroup.group] ? { ...prev, [activeGroup.group]: false } : prev));
     }
-    window.requestAnimationFrame(() => {
-      activeNavBtnRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    const rafId = window.requestAnimationFrame(() => {
+      const aside = sidebarAsideRef.current;
+      const btn = activeNavBtnRef.current;
+      if (!aside || !btn || aside.clientHeight === 0) return;
+      const asideRect = aside.getBoundingClientRect();
+      const btnRect = btn.getBoundingClientRect();
+      const pad = 20;
+      if (btnRect.top < asideRect.top + pad) {
+        aside.scrollTo({
+          top: Math.max(0, aside.scrollTop - (asideRect.top + pad - btnRect.top)),
+          behavior: "smooth",
+        });
+      } else if (btnRect.bottom > asideRect.bottom - pad) {
+        aside.scrollTo({
+          top: aside.scrollTop + (btnRect.bottom - (asideRect.bottom - pad)),
+          behavior: "smooth",
+        });
+      }
     });
     if (isInitialTabMount.current) {
       isInitialTabMount.current = false;
-      return;
+      return () => window.cancelAnimationFrame(rafId);
     }
     scrollPageToTop();
+    return () => window.cancelAnimationFrame(rafId);
   }, [activeTab]);
 
   useEffect(() => {
@@ -880,7 +898,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
           {/* Serene 2-Column Editorial Layout on Desktop (lg+) */}
           <div className="lg:grid lg:grid-cols-[252px_minmax(0,1fr)] lg:gap-9 items-start">
             {/* Minimalist Left Sticky Sidebar */}
-            <aside className="hidden lg:block sticky top-[76px] max-h-[calc(100dvh-5.75rem)] overflow-y-auto overscroll-contain pr-1.5 pb-6 desktop-sidebar-scroll space-y-3.5 no-print">
+            <aside ref={sidebarAsideRef} className="hidden lg:block sticky top-[calc(4.75rem+env(safe-area-inset-top))] max-h-[calc(100dvh-5.25rem-env(safe-area-inset-top))] overflow-y-auto overscroll-contain pr-1.5 pb-6 desktop-sidebar-scroll space-y-3.5 no-print">
               {/* Upgraded Editorial Profile & Collection Switcher Card */}
               <div className="antique-frame rounded-xl p-3.5 space-y-2.5">
                 <div className="flex items-center gap-2.5 min-w-0">
