@@ -484,7 +484,7 @@ export interface TriGroundVISpec {
 }
 
 /**
- * CIS v7.3 Tri-Ground Official LOGO & VI System (三大基底 × 英主中輔與西方純英文語境規範)
+ * CIS v7.4 Tri-Ground Official LOGO & VI System (三大基底 × 英主中輔與西方純英文語境規範)
  * Unified original Enso-Taiji vector geometry, Cinzel + Noto Serif TC typography, and single #DC6046 cinnabar pivot.
  */
 export const TRI_GROUND_VI_SPECS: Record<TriGroundId, TriGroundVISpec> = {
@@ -558,11 +558,11 @@ export const TRI_GROUND_VI_SPECS: Record<TriGroundId, TriGroundVISpec> = {
     zhTitle: "黑底鎏金特仕版",
     enTitle: "Obsidian & Champagne Gold Ground",
     roleBadge: "典藏儀式限定",
-    groundHex: "#161513",
-    surfaceBorderHex: "rgba(200, 176, 138, 0.34)",
-    ensoHex: "#C8B08A",
-    wordmarkEnHex: "#C8B08A",
-    wordmarkZhHex: "#F0EBE2",
+    groundHex: "#141311",
+    surfaceBorderHex: "rgba(223, 199, 154, 0.34)",
+    ensoHex: "#DFC79A",
+    wordmarkEnHex: "#DFC79A",
+    wordmarkZhHex: "#C8B08A",
     dividerHex: "#DC6046",
     pivotHex: "#DC6046",
     subtitleHex: "#A8987E",

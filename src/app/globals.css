@@ -3188,9 +3188,10 @@ html {
    Preserves original Cinzel + Noto Serif TC typography and exact Enso-Taiji
    ========================================================================= */
 .surface-obsidian-gold {
-  background-color: #161513;
-  color: #f0ebe2;
-  border: 1px solid rgba(200, 176, 138, 0.28);
+  background-color: #141311;
+  background-image: radial-gradient(circle at 50% 18%, rgba(223, 199, 154, 0.085) 0%, rgba(20, 19, 17, 0) 62%);
+  color: #f3ead8;
+  border: 1px solid rgba(223, 199, 154, 0.30);
   position: relative;
 }
 
@@ -3198,7 +3199,39 @@ html {
   content: "";
   position: absolute;
   inset: 5px;
-  border: 1px solid rgba(200, 176, 138, 0.13);
+  border: 1px solid rgba(223, 199, 154, 0.14);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* CIS v7.4 — Obsidian Gold Celestial Astrolabe Stage (黑底鎏金星盤展台) */
+.surface-obsidian-astrolabe {
+  --bg-card: #141311;
+  --bg-card-elevated: #1c1a17;
+  --bg-reading-well: #181613;
+  --bg-page: #11100e;
+  --text-main: #f3ead8;
+  --text-secondary: #dfc79a;
+  --text-muted: #b8a37d;
+  --accent-gold: #dfc79a;
+  --accent-brand: #dfc79a;
+  --accent-cinnabar: #dc6046;
+  --accent-cyan: #87bcb2;
+  --border-subtle: rgba(223, 199, 154, 0.24);
+  --border-strong: rgba(223, 199, 154, 0.42);
+  background-color: #141311;
+  background-image:
+    radial-gradient(circle at 50% 50%, rgba(223, 199, 154, 0.11) 0%, rgba(20, 19, 17, 0.94) 58%, #11100e 100%);
+  color: #f3ead8;
+  border: 1px solid rgba(223, 199, 154, 0.30);
+  position: relative;
+}
+
+.surface-obsidian-astrolabe::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgba(223, 199, 154, 0.13);
   border-radius: inherit;
   pointer-events: none;
 }

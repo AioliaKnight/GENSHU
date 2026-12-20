@@ -1,7 +1,7 @@
 ---
 name: cis-editorial-design
 description: >-
-  GENSHU · 玄樞 CIS v7.3 Tri-Ground Official LOGO, English-Primary / Western Latin-Only Script Discipline, Editorial Aesthetics, Web Design Guidelines & Verification Discipline Skill (v1.3.0).
+  GENSHU · 玄樞 CIS v7.4 Tri-Ground Official LOGO, English-Primary / Western Latin-Only Script Discipline, Editorial Aesthetics, Web Design Guidelines & Verification Discipline Skill (v1.3.0).
   Synthesizes Anthropic frontend-design anti-AI-slop principles, Vercel web-design-guidelines A11y/UX rules,
   and Superpowers verification-before-completion discipline tailored to GENSHU Song Ru-Ware Celadon CIS v7.2.
   Use whenever creating or polishing UI components, brand logos, share cards, typography, themes, copy, modals, or responsive layouts.
@@ -21,7 +21,7 @@ metadata:
   1. **Celadon Ground (`variant="celadon-ground"`, `#3A6D66`)**: `#F8F5EE` ivory Enso-Taiji & wordmark, `#D8C29D` tea-gold hairline, `#DC6046` cinnabar pivot dot — use for flagship banners, App Icons, PWA install cards, and modal headers.
   2. **White Ground (`variant="white"`, `#FFFFFF` / `#F7F2E8`)**: frameless `#3C6E67` Ru-celadon mark + `#211E1B` pine-soot wordmark — use for A4/legal `@media print` letterheads, stationery, and clean light documents.
   3. **Obsidian Gold (`variant="obsidian"`, `#161513`)**: `#C8B08A` champagne gold mark/Latin + `#F0EBE2` ivory Chinese + `#DC6046` vertical hairline & pivot dot — use for dark/Yin cards, Master paywall folios (`.surface-obsidian-gold`), and foil-stamped collector covers.
-- **Pure Tri-Ground & Script Hierarchy Discipline (CIS v7.3 · v12.160)**: Keep all pages, mastheads (`SiteMasthead`), and dynamic module OG cards unified on the three official grounds (Celadon / White / Obsidian) with original `GENSHU_ENSO_PATH` / `GENSHU_TAIJI_PATH` geometry. Design is **English-primary (`GENSHU` in Cinzel), Chinese-secondary (`玄樞` in Noto Serif TC)**; for pure Western metaphysical artifacts (especially **Tarot card fronts/backs**, Western Astrology, Kabbalah, Human Design, Runes), strictly omit Chinese `玄樞` and use pure English `GENSHU` (`BrandLockup` `scriptMode="latin-only"`). Multi-glaze per-route switching remains deferred until future vertical app unbundling.
+- **Pure Tri-Ground & Script Hierarchy Discipline (CIS v7.4 · v12.161)**: Keep all pages, mastheads (`SiteMasthead`), and dynamic module OG cards unified on the three official grounds (Celadon / White / Obsidian) with original `GENSHU_ENSO_PATH` / `GENSHU_TAIJI_PATH` geometry. Design is **English-primary (`GENSHU` in Cinzel), Chinese-secondary (`玄樞` in Noto Serif TC)**; for pure Western metaphysical artifacts (especially **Tarot card fronts/backs**, Western Astrology, Kabbalah, Human Design, Runes), strictly omit Chinese `玄樞` and use pure English `GENSHU` (`BrandLockup` `scriptMode="latin-only"`). Multi-glaze per-route switching remains deferred until future vertical app unbundling.
 
 Never generate generic SaaS gradients, purple-pink neon cards, glassmorphism drop shadows, or emoji-studded headings. Every screen must read like a **Song Dynasty Ru-Ware Celadon archival folio × Kyoto gallery monograph**:
 

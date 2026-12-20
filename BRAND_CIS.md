@@ -1,9 +1,9 @@
-# GENSHU · 玄樞 — 品牌識別指南與設計系統（CIS v7.3）
+# GENSHU · 玄樞 — 品牌識別指南與設計系統（CIS v7.4）
 
 > **「一陽一陰謂之道，去繁存真謂之樞。」**  
 > **GENSHU · 玄樞** — *The Human Operating Manual · Song Ru-Ware Celadon × Japanese Wabi-Sabi × Classical Latin Typography*
 
-本指南為 **GENSHU · 玄樞** 的完整品牌識別與設計系統標準（演進自 CIS v4.0 色彩系統、v5.0 向量標誌、v5.1 版面減法層級、**CIS v6.2** 編輯語調與有機向量工藝、v6.3 中文閱讀底線與零陰影規範，於 **CIS v7.2** 定錨「**青瓷底 × 白底 × 黑底**」純淨三大官方基底 LOGO，並於 **CIS v7.3** 正式確立「**英文為主、中文為輔 × 西方命理脈絡純英文鎖定**」之跨文化字標紀律；原實驗性多釉分頁變色已於 `v12.157` 收斂移除，保留至未來拆分獨立垂直 App 時再啟用）。凡數位產品介面、動態社群預覽圖、儀式分享印卡、A4 顧問命書列印、認證導師專頁、實體文創包裝及品牌聯名合作，皆依循本指南執行，以確保品牌在每個接觸點呈現一致、從容且恆久的當代美術館氣質。
+本指南為 **GENSHU · 玄樞** 的完整品牌識別與設計系統標準（演進自 CIS v4.0 色彩系統、v5.0 向量標誌、v5.1 版面減法層級、**CIS v6.2** 編輯語調與有機向量工藝、v6.3 中文閱讀底線與零陰影規範，於 **CIS v7.2** 定錨「**青瓷底 × 白底 × 黑底**」純淨三大官方基底 LOGO，並於 **CIS v7.4** 正式確立「**英文為主、中文為輔 × 西方命理脈絡純英文鎖定**」之跨文化字標紀律；原實驗性多釉分頁變色已於 `v12.157` 收斂移除，保留至未來拆分獨立垂直 App 時再啟用）。凡數位產品介面、動態社群預覽圖、儀式分享印卡、A4 顧問命書列印、認證導師專頁、實體文創包裝及品牌聯名合作，皆依循本指南執行，以確保品牌在每個接觸點呈現一致、從容且恆久的當代美術館氣質。
 
 ---
 
@@ -157,7 +157,7 @@ GENSHU 尊重傳統五術的清醒位階——**「一命二運三風水，四�
 
 ## 3. VI 視覺識別（Visual Identity）
 
-### 3.1 品牌標誌系統（CIS v7.3 三大官方基底 LOGO × 英主中輔語系紀律）
+### 3.1 品牌標誌系統（CIS v7.4 三大官方基底 LOGO × 英主中輔語系紀律）
 
 #### 3.1.1 原創幾何與字標鎖定原則（Locked Geometry & Typography）
 - **核心圖騰 `BrandEmblem`**：完整保留原創「宋代汝窯圓相（`GENSHU_ENSO_PATH`）× `18°` 負空間太極（`GENSHU_TAIJI_PATH`）× 單點印泥朱砂樞眼（`#DC6046`）」純平面幾何（`40×40` 基準視窗），零立體浮雕、零漸層、零投影。
@@ -165,7 +165,7 @@ GENSHU 尊重傳統五術的清醒位階——**「一命二運三風水，四�
   - **內核太極與樞點**：陰陽雙儀嵌套於圓相中央，上方以單點印泥朱砂樞眼（`cx=21.55, cy=15.24, r=2.22`）定錨，呼應「去繁存真謂之樞」。
 - **原始字標與提案 01 垂直細線（`BrandLockup`）**：鎖定 `Cinzel` 大寫主標 `GENSHU`（字距 `0.22em`）與 `Noto Serif TC` 宋版明朝副標 `玄樞`，並於橫式鎖定（`layout="horizontal"`）採 **提案 01 垂直細線（`GENSHU | 玄樞`）**，另提供置中雙層鎖定（`layout="stacked"`）供典藏封面、青瓷橫幅與實體包裝使用。
 
-#### 3.1.2 語系主從與東西文化語境紀律（CIS v7.3 · `BRAND_SCRIPT_HIERARCHY_SPECS`）
+#### 3.1.2 語系主從與東西文化語境紀律（CIS v7.4 · `BRAND_SCRIPT_HIERARCHY_SPECS`）
 **GENSHU** 視覺識別全面奉行「**英文為主（English-Primary）、中文為輔（Chinese-Secondary）**」的排版權重，並依命理體系的文化源流嚴格區分雙語與純英文兩種字標鎖定模式（`BrandLockup` 之 `scriptMode` 屬性）：
 
 | 字標模式 | 元件屬性 `scriptMode` | 官方呈現形式 | 視覺權重原則 | 適用場域與載體 |
@@ -175,16 +175,19 @@ GENSHU 尊重傳統五術的清醒位階——**「一命二運三風水，四�
 
 - **塔羅與西方牌面純粹性鐵律**：塔羅牌與西方星象載體屬於西方神祕學脈絡，所有塔羅牌面（正面牌名與背面對稱字標）、牌盒燙金與西方單品視覺**一律只使用純英文 `GENSHU`**，禁止置入中文「玄樞」以免破壞東西文化邊界。
 
-#### 3.1.3 三大官方基底 LOGO 完整規範（CIS v7.3 · `TRI_GROUND_VI_SPECS`）
+#### 3.1.3 三大官方基底 LOGO 完整規範（CIS v7.4 · `TRI_GROUND_VI_SPECS`）
 為涵蓋全數位介面、列印文書、精裝出版與實體文創，**GENSHU · 玄樞**確立以下三款官方正式基底（單一程式真相來源：`src/lib/palette.ts` 之 `TRI_GROUND_VI_SPECS`），每款均配備「獨立單標（Mark）× 橫式主標（Lockup）× 置中雙層標（Stacked）」三件套，共計 **9 件官方核心 SVG**（`public/brand/`）：
 
 | 基底版本 | 底色 HEX / 印刷色票 | 圖騰與字標色值 | 樞點／細線 | WCAG 對比度 | 元件 `variant` | 官方 3 件組 SVG 檔案 | 核心應用載體 |
 | :--- | :--- | :--- | :---: | :---: | :---: | :--- | :--- |
 | **01 · 青瓷底**<br>*Flagship Celadon* | `#3A6D66`<br>Pantone 5473 C<br>CMYK `76, 30, 50, 18` | 宣白 `#F8F5EE`（圓相／中英字標） | 茶金線 `#D8C29D`<br>朱砂眼 `#DC6046` | `5.64:1`（AA+） | `"celadon-ground"` | `genshu-mark-celadon.svg`<br>`genshu-lockup-celadon.svg`<br>`genshu-lockup-stacked-celadon.svg` | 旗艦頁首／首頁收尾橫幅、App Icon、PWA 安裝提示與教學視窗、社群頭像、品牌禮盒提袋 |
 | **02 · 白底**<br>*Archival White* | `#FFFFFF`（純白）<br>`#F7F2E8`（宣箋米白）<br>CMYK `0, 0, 0, 0` | 無外框天青 `#3C6E67`（圓相）<br>松煙墨 `#211E1B`（中英字標） | 天青細線 `#3C6E67`<br>朱砂眼 `#DC6046` | 標誌 `5.86:1`<br>字標 `15.4:1`（AAA） | `"white"` | `genshu-mark-white.svg`<br>`genshu-lockup-white.svg`<br>`genshu-lockup-stacked-white.svg` | A4 顧問命書列印（`ProWorkbenchBar`）、法務頁列印信頭（`LegalPageShell`）、350g 棉紙名片與信封、新聞稿與白底簡報 |
-| **03 · 黑底**<br>*Obsidian Gold* | `#161513`<br>Pantone Black 6 C<br>CMYK `60, 55, 55, 88` | 香檳鎏金 `#C8B08A`（圓相／英文）<br>月白宣紙 `#F0EBE2`（中文） | 朱砂線與眼 `#DC6046` | `8.92:1`（AAA） | `"obsidian"` | `genshu-mark-gold.svg`<br>`genshu-lockup-gold.svg`<br>`genshu-lockup-stacked-gold.svg` | 夜間陰盤介面、Master 顧問尊榮卷宗（`.surface-obsidian-gold`）、精裝燙金典藏命書、9:16 陰盤專刊與聯名暗調主視覺 |
+| **03 · 黑底**<br>*Obsidian Gold* | `#141311`<br>Pantone Black 6 C<br>CMYK `60, 55, 55, 88` | 暖香檳鎏金 `#DFC79A`（圓相／英文）<br>柔金 `#C8B08A`（中文副標與星軌）<br>青瓷絲帶 `#6F9E95`（實體點綴） | 朱砂線與眼 `#DC6046` | `8.92:1`（AAA） | `"obsidian"` | `genshu-mark-gold.svg`<br>`genshu-lockup-gold.svg`<br>`genshu-lockup-stacked-gold.svg` | 夜間陰盤介面、Master 顧問尊榮卷宗（`.surface-obsidian-gold`）、精裝燙金典藏命書、9:16 陰盤專刊與聯名暗調主視覺 |
 
-- **全站標誌元件變體總覽（`BrandEmblem` / `BrandLockup`）**：全站統一使用三大官方基底（`celadon-ground` / `white` / `obsidian`）與標準頁首方磚 `seal`（陽版汝窯天青 `#3A6D66` × 陰版松煙黑金 `#161513`），另保留次級素箋線刻 `outline` 與茶金典藏 `gold`。為避免跨頁視覺過於繁雜，主站不啟用分頁多釉變色；各學派專屬釉色將於未來拆分獨立垂直 App（見 §2.5）時再行啟用。
+- **全站標誌元件變體總覽（`BrandEmblem` / `BrandLockup`）**：全站統一使用三大官方基底（`celadon-ground` / `white` / `obsidian`）與標準頁首方磚 `seal`（陽版汝窯天青 `#3A6D66` × 陰版松煙黑金 `#141311`），另保留次級素箋線刻 `outline` 與茶金典藏 `gold`。為避免跨頁視覺過於繁雜，主站不啟用分頁多釉變色；各學派專屬釉色將於未來拆分獨立垂直 App（見 §2.5）時再行啟用。
+
+
+- **黑底鎏金 × 星盤天文儀典藏視覺語法（CIS v7.4 · `.surface-obsidian-astrolabe`）**：黑底典藏數位介面（如西洋本命星盤展台 `NatalAstrolabeWheelSvg`、VIP 數位通行證與年度命書封盒）以深霧松煙黑曜 `#141311` 為底，疊加暖香檳鎏金 `#DFC79A` 雙細框、柔金 `#C8B08A` 黃道十二宮與星座微連線星圖、邊緣微光金暈（禁止霓虹發光）與單一印泥朱砂樞眼 `#DC6046`；實體盒裝可搭配汝窯青瓷絲帶 `#6F9E95` 作為跨基底家族呼應。
 
 #### 3.1.4 安全淨空、最小縮放降級門檻與七大視覺禁忌
 - **安全淨空區（Clear Space）**：以標誌方磚高度 `1X` 為基準，四周保留至少 `0.5X`（極窄頁首最低 `0.25X`）純淨留白，禁止任何文字、線條或裁切邊界侵入。
@@ -213,7 +216,7 @@ GENSHU 尊重傳統五術的清醒位階——**「一命二運三風水，四�
 | **墨色字階（主／次／註）** | `--text-main` / `-secondary` / `-muted` | `#211e1b` / `#3c362f` / `#595249` | `#f0ebe2` / `#d6cfc3` / `#aba397` | 避免純黑 `#000` 或刺眼純白 `#fff` 大面積排版 |
 | **唯一品牌主軸** | `--accent-brand` / `--btn-primary-bg` | `#3c6e67`（天青軟玉） | `#87bcb2` / `#386961` | 標誌、主行動鈕（`.btn-imperial`）、選中態與導覽指標主色 |
 | **典藏輔色（茶金）** | `--accent-gold` | `#82602d`（溫潤茶金） | `#d1b582`（月華茶金） | 眉標（`.editorial-eyebrow`）、Master 徽章、宋版雙線界欄 |
-| **深色獨立展台** | `.gallery-stage-dark` | `#161513`（松煙黑曜展台） | `#141311`（墨硯黑曜展台） | 3D 卡巴拉生命之樹、合成符印與星盤視覺舞台，配細茶金框線 |
+| **深色獨立展台** | `.gallery-stage-dark` | `#141311`（松煙黑曜展台） | `#141311`（墨硯黑曜展台） | 3D 卡巴拉生命之樹、合成符印與星盤視覺舞台，配細茶金框線 |
 
 - **標誌實心釉色 vs. 介面互動色之光學分工**：實心標誌方磚與 App Icon（`genshu-mark-yang.svg`、`BrandEmblem`）採 **汝窯提純 F6 `#3a6d66`（陰 `#161817`）**，在大面積純色塊下更沉穩耐看；介面文字、按鈕與細框（`--accent-brand`）採 **天青軟玉 `#3c6e67`（陰 `#87bcb2`）**，確保細字與小圖示在宣紙底上達到最高清晰度。
 - **青瓷主導 × 淡朱點睛的色彩職責**：全站導覽、主行動鈕與常態控制項（如行動端西元年流年膠囊）統一使用青瓷與素宣色系；**淡朱（`--accent-cinnabar`）**僅保留予「標誌樞點」與「高警戒避雷直斷提醒」，不濫用於一般切換按鈕。
@@ -328,7 +331,7 @@ GENSHU 尊重傳統五術的清醒位階——**「一命二運三風水，四�
 
 ### 6.1 社群分享卡與三基底印卡規範（Threads / IG Viral Cards · CIS v7.2）
 - **標準畫幅**：`4:5`（`1080×1350` 社群貼文高解析印卡，用於 `shareCardRenderer.ts`、`PersonalDossierPanel.tsx`、`DailyAlmanacDeepCard.tsx`）與 `9:16`（`1080×1920` 限時動態與儀式引導專刊，用於 `onboardingMonographRenderer.ts`）。
-- **三基底即時切換**：全站三大 1080×1350 印卡引擎原生提供「**青瓷底（`#3A6D66`）× 白底宣紙（`#F7F2E8`/`#FFFFFF`）× 黑底鎏金（`#161513`）**」三種官方基底一鍵切換，並以真實 `Path2D(GENSHU_ENSO_PATH)` × `Path2D(GENSHU_TAIJI_PATH)` 繪製官方圓相太極。
+- **三基底即時切換**：全站三大 1080×1350 印卡引擎原生提供「**青瓷底（`#3A6D66`）× 白底宣紙（`#F7F2E8`/`#FFFFFF`）× 黑底鎏金（`#141311`）**」三種官方基底一鍵切換，並以真實 `Path2D(GENSHU_ENSO_PATH)` × `Path2D(GENSHU_TAIJI_PATH)` 繪製官方圓相太極。
 - **黃金構圖公式**：頂部 `GENSHU | 玄樞` 提案 01 垂直細線書眉 ＋ 中央 1 句高共鳴白話金句或東西反差結論（限 28 字內）＋ 底部淡朱砂小印章與精簡網址 `genshu.app` 落款，保留充足留白，讓分享卡本身成為使用者的個人品味簽名。
 
 ### 6.2 品牌聯名與策展合作規範（Gallery Exhibition Belly-Band）
@@ -342,7 +345,7 @@ GENSHU 尊重傳統五術的清醒位階——**「一命二運三風水，四�
 - **五行生活器物與三基底實體工藝（Craft-to-Commerce）**：
   - **青瓷禮盒／提袋**：採霧面青瓷特種紙（Pantone 5473 C / `#3A6D66`）燙宣白（`#F8F5EE`）與單點朱砂印（`#DC6046`），配 `genshu-lockup-stacked-celadon.svg`。
   - **350g 美術棉紙名片與信封**：採溫潤米白／純白棉紙，無外框印製天青圓相（`#3C6E67`）與松煙墨字標（`#211E1B`），配 `genshu-lockup-white.svg`。
-  - **精裝典藏命書／限量聯名盒**：採黑曜布紋精裝書殼（`#161513`）燙香檳啞金（`#C8B08A`）圓相與字標，單點朱砂點睛，配 `genshu-lockup-stacked-gold.svg`，背面印製專屬 QR Code 導回對應模組與活盤追蹤。
+  - **精裝典藏命書／限量聯名盒**：採黑曜布紋精裝書殼（`#141311`）燙香檳啞金（`#C8B08A`）圓相與字標，單點朱砂點睛，配 `genshu-lockup-stacked-gold.svg`，背面印製專屬 QR Code 導回對應模組與活盤追蹤。
 
 ### 6.4 雙系統 App 圖示規範（iOS / Android · 同窯異色系統）
 - **iOS App Icon（1024×1024 PNG，無透明通道）**：滿版對應宋窯純色釉面底（旗艦 `GENSHU · 玄樞` 用汝窯提純 F6 `#3a6d66`；`GENSHU · TAROT` 用官窯深花青靛 `#284664`；`GENSHU · BAZI` 用鈞窯海棠暗朱 `#8f3b35`；`GENSHU · ZIWEI` 用紫檀星靛 `#463b57`），宣白幾何主視覺居中佔比 `65%–70%`，保留四角 Squircle 安全邊距。
@@ -360,7 +363,7 @@ GENSHU 尊重傳統五術的清醒位階——**「一命二運三風水，四�
 | `public/favicon.svg` | 瀏覽器向量 Favicon（天青圓相太極） | 瀏覽器分頁、書籤與 PWA |
 | `public/brand/genshu-{mark,lockup,lockup-stacked}-celadon.svg` | **CIS v7.2 青瓷底官方三件套**（`#3A6D66` × 宣白 `#F8F5EE`） | 旗艦深青橫幅、App Icon、PWA 安裝卡、品牌禮盒 |
 | `public/brand/genshu-{mark,lockup,lockup-stacked}-white.svg` | **CIS v7.2 白底官方三件套**（無框天青 `#3C6E67` × 松煙墨 `#211E1B`） | A4 列印信頭、棉紙名片信封、新聞稿、白底簡報 |
-| `public/brand/genshu-{mark,lockup,lockup-stacked}-gold.svg` | **CIS v7.2 黑底鎏金官方三件套**（`#161513` × 香檳金 `#C8B08A`） | 夜間深墨介面、Master 尊榮卷宗、燙金精裝命書 |
+| `public/brand/genshu-{mark,lockup,lockup-stacked}-gold.svg` | **CIS v7.2 黑底鎏金官方三件套**（`#141311` × 香檳金 `#C8B08A`） | 夜間深墨介面、Master 尊榮卷宗、燙金精裝命書 |
 | `public/brand/genshu-mark-yang.svg` / `genshu-mark-yin.svg` | 既有陽／陰雙極獨立標誌（相容引用與自動化守衛） | 跨系統相容引用、夜間秘色輔助 |
 | `public/brand/genshu-lockup-yang.svg` / `genshu-lockup-yin.svg` / `genshu-lockup-stacked-yang.svg` | 既有宣紙底橫式／雙層組合標誌（WCAG 2.2 AA 茶金校準） | 官網頁首、合作簡報、數位命書扉頁 |
 | `src/app/opengraph-image.tsx` | 首頁 1200×630 靜態 OG 分享卡（提案 01 垂直細線） | LINE / Threads / X / Discord 分享預覽 |

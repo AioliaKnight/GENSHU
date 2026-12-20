@@ -629,7 +629,7 @@ export function BrandPageClient() {
             <div id="cis" className="scroll-mt-24 space-y-6">
               <div className="space-y-1.5">
                 <div className="text-[11px] font-mono uppercase tracking-[0.2em] tone-brand font-bold">
-                  CIS v7.3 · TRI-GROUND & SCRIPT HIERARCHY SYSTEM
+                  CIS v7.4 · TRI-GROUND, SCRIPT HIERARCHY & OBSIDIAN ASTROLABE
                 </div>
                 <h2 className="font-serif-editorial text-xl sm:text-2xl font-bold text-[var(--text-main)]">
                   三大基底官方 LOGO 與語系視覺規範（青瓷底 × 白底 × 黑底）
@@ -789,6 +789,123 @@ export function BrandPageClient() {
                 })}
               </div>
 
+
+
+              {/* CIS v7.4 Obsidian Gold Celestial Astrolabe Collector Specimen */}
+              <div className="surface-obsidian-astrolabe rounded-2xl p-5 sm:p-6 overflow-hidden">
+                <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-6 items-center">
+                  <div className="space-y-3">
+                    <div className="inline-flex items-center gap-2 text-[10.5px] font-mono uppercase tracking-[0.18em] text-[#dfc79a] font-bold">
+                      <span>OBSIDIAN GOLD · CELESTIAL ASTROLABE</span>
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#dc6046]" aria-hidden="true" />
+                    </div>
+                    <h3 className="font-serif-editorial text-lg sm:text-xl font-bold text-[#f3ead8]">
+                      黑底鎏金 × 星盤天文儀典藏視覺系統
+                    </h3>
+                    <p className="text-xs text-[#d6cfc3] leading-[1.85]">
+                      以深霧松煙黑曜（<span className="font-mono text-[#dfc79a]">#141311</span>）為載體，透過暖香檳鎏金（<span className="font-mono text-[#dfc79a]">#DFC79A</span>）主標與柔金（<span className="font-mono text-[#c8b08a]">#C8B08A</span>）星軌連線構築低調微光層次；全場僅以一顆印泥朱砂樞眼（<span className="font-mono text-[#dc6046]">#DC6046</span>）定錨，並於實體精裝盒側點綴汝窯青瓷絲帶（<span className="font-mono text-[#6f9e95]">#6F9E95</span>）銜接旗艦母系。
+                    </p>
+                    <div className="flex flex-wrap gap-2 pt-1">
+                      {[
+                        { hex: "#141311", name: "松煙黑曜底" },
+                        { hex: "#DFC79A", name: "暖香檳鎏金" },
+                        { hex: "#C8B08A", name: "柔金星軌" },
+                        { hex: "#DC6046", name: "印泥朱砂" },
+                        { hex: "#6F9E95", name: "青瓷絲帶" },
+                      ].map((sw) => (
+                        <span
+                          key={sw.hex}
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[10.5px] font-mono bg-[#1c1a17] border border-[#dfc79a]/25 text-[#f3ead8]"
+                        >
+                          <span
+                            className="w-2.5 h-2.5 rounded-full border border-white/20 shrink-0"
+                            style={{ backgroundColor: sw.hex }}
+                            aria-hidden="true"
+                          />
+                          <span>{sw.hex}</span>
+                          <span className="text-[#b8a37d] font-sans">{sw.name}</span>
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Live Mobile Celestial Astrolabe Pass Preview */}
+                  <div className="flex justify-center">
+                    <div className="relative w-full max-w-[260px] aspect-[9/14] rounded-[26px] bg-[#141311] border border-[#dfc79a]/40 p-4 flex flex-col items-center justify-between overflow-hidden">
+                      <svg
+                        viewBox="0 0 240 360"
+                        className="absolute inset-0 w-full h-full pointer-events-none"
+                        aria-hidden="true"
+                      >
+                        <defs>
+                          <radialGradient id="brandPassHalo" cx="50%" cy="46%" r="50%">
+                            <stop offset="52%" stopColor="#dfc79a" stopOpacity="0.02" />
+                            <stop offset="82%" stopColor="#dfc79a" stopOpacity="0.16" />
+                            <stop offset="100%" stopColor="#141311" stopOpacity="0" />
+                          </radialGradient>
+                        </defs>
+                        <circle cx="120" cy="176" r="108" fill="url(#brandPassHalo)" />
+                        <circle cx="120" cy="176" r="102" fill="none" stroke="#dfc79a" strokeWidth="0.9" strokeOpacity="0.45" />
+                        <circle cx="120" cy="176" r="88" fill="none" stroke="#c8b08a" strokeWidth="0.65" strokeOpacity="0.32" strokeDasharray="2 5" />
+                        <circle cx="120" cy="176" r="68" fill="none" stroke="#c8b08a" strokeWidth="0.55" strokeOpacity="0.24" />
+                        <g stroke="#dfc79a" strokeWidth="0.6" strokeOpacity="0.28" fill="none">
+                          <polyline points="22,64 52,42 84,56" />
+                          <polyline points="164,46 196,38 218,68" />
+                          <polyline points="26,286 58,314 88,298" />
+                          <polyline points="158,302 194,316 216,284" />
+                        </g>
+                        {[
+                          [22, 64], [52, 42], [84, 56], [164, 46], [196, 38], [218, 68],
+                          [26, 286], [58, 314], [88, 298], [158, 302], [194, 316], [216, 284],
+                        ].map(([x, y], i) => (
+                          <circle key={i} cx={x} cy={y} r={i % 3 === 0 ? 1.8 : 1.2} fill="#dfc79a" fillOpacity="0.58" />
+                        ))}
+                        {["♈︎", "♉︎", "♊︎", "♋︎", "♌︎", "♍︎", "♎︎", "♏︎", "♐︎", "♑︎", "♒︎", "♓︎"].map((sym, i) => {
+                          const rad = ((i * 30 - 90) * Math.PI) / 180;
+                          const gx = 120 + 95 * Math.cos(rad);
+                          const gy = 176 + 95 * Math.sin(rad);
+                          return (
+                            <text
+                              key={sym}
+                              x={gx}
+                              y={gy + 3}
+                              textAnchor="middle"
+                              fill="#dfc79a"
+                              fillOpacity="0.62"
+                              fontSize="8"
+                              fontFamily="Georgia, serif"
+                            >
+                              {sym}
+                            </text>
+                          );
+                        })}
+                      </svg>
+
+                      <div className="relative z-10 text-[9px] font-mono tracking-[0.22em] text-[#b8a37d] uppercase">
+                        COLLECTOR DIGITAL PASS
+                      </div>
+
+                      <div className="relative z-10 flex flex-col items-center gap-3 my-auto py-3">
+                        <BrandLockup
+                          size="md"
+                          variant="obsidian"
+                          layout="stacked"
+                          scriptMode="latin-only"
+                          subtitle="ANNUAL NATAL EDITION"
+                        />
+                        <div className="text-[10px] font-mono tracking-[0.18em] text-[#dfc79a]/85 border-t border-[#dfc79a]/25 pt-2">
+                          NO. 0088 · CELESTIAL RING
+                        </div>
+                      </div>
+
+                      <div className="relative z-10 flex items-center gap-2 text-[9.5px] font-mono tracking-[0.16em] text-[#c8b08a]/80">
+                        <span className="w-2 h-2 rounded-full bg-[#6f9e95]" aria-hidden="true" />
+                        <span>GENSHU.APP</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
 
               {/* CIS v7.3 Language Hierarchy & Cultural-Domain Wordmark Purity */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

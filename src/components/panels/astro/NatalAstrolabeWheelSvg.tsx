@@ -91,6 +91,8 @@ export function NatalAstrolabeWheelSvg({
   onOpenTarotBridgeTab,
 }: NatalAstrolabeWheelSvgProps) {
   const [hoveredDecanIdx, setHoveredDecanIdx] = useState<number | null>(null);
+  const [wheelStageTheme, setWheelStageTheme] = useState<"obsidian" | "xuan">("obsidian");
+  const isObsidianStage = wheelStageTheme === "obsidian";
 
   // Museum-Grade Celestial Astrolabe Geometry (540 x 540)
   const size = 540;
@@ -245,7 +247,13 @@ export function NatalAstrolabeWheelSvg({
   const icInner = polar(rAspect, (mcTotalDeg + 180) % 360);
 
   return (
-    <div className="surface-card rounded-xl p-3 sm:p-4 flex flex-col items-center space-y-3 border border-[var(--border-subtle)]">
+    <div
+      className={`rounded-2xl p-3.5 sm:p-5 flex flex-col items-center space-y-3.5 transition-colors ${
+        isObsidianStage
+          ? "surface-obsidian-astrolabe"
+          : "surface-card border border-[var(--border-subtle)]"
+      }`}
+    >
       {/* Control Toolbar: Aspect Filters + Celestial & Tarot Layers */}
       <div className="w-full flex flex-wrap items-center justify-between gap-2 text-[11px] pb-2 border-b border-[var(--border-subtle)]/70">
         <div className="flex flex-wrap items-center gap-1">
@@ -310,6 +318,18 @@ export function NatalAstrolabeWheelSvg({
           >
             ⊗ 希臘點
           </button>
+          <button
+            type="button"
+            onClick={() => setWheelStageTheme((prev) => (prev === "obsidian" ? "xuan" : "obsidian"))}
+            className={`px-2 py-1 rounded-lg font-semibold transition-all cursor-pointer active:scale-95 border ${
+              isObsidianStage
+                ? "border-[#dfc79a]/45 bg-[#dfc79a]/12 text-[#dfc79a]"
+                : "surface-elevated border-transparent text-[var(--text-muted)]"
+            }`}
+            title="切換 CIS v7.4 黑底鎏金星盤展台或日間素宣紙盤"
+          >
+            {isObsidianStage ? "黑金星盤" : "素宣星盤"}
+          </button>
           {chart.liveTransits?.retrogradeRadar && (
             <button
               type="button"
@@ -353,10 +373,70 @@ export function NatalAstrolabeWheelSvg({
                 <feMergeNode in="SourceGraphic" />
               </feMerge>
             </filter>
+            <radialGradient id="astroObsidianRimHalo" cx="50%" cy="50%" r="50%">
+              <stop offset="68%" stopColor="#dfc79a" stopOpacity="0" />
+              <stop offset="86%" stopColor="#dfc79a" stopOpacity="0.16" />
+              <stop offset="93%" stopColor="#dfc79a" stopOpacity="0.06" />
+              <stop offset="100%" stopColor="#141311" stopOpacity="0" />
+            </radialGradient>
           </defs>
 
           {/* Subtle Astrolabe Ambient Plate */}
           <circle cx={cx} cy={cy} r={rDecanOuter + 14} fill="url(#astroPlateBg)" />
+
+          {/* CIS v7.4 Obsidian Gold Constellation Star-Map & Brushed-Gold Orbital Halo */}
+          {isObsidianStage && (
+            <g aria-hidden="true" className="pointer-events-none">
+              <circle cx={cx} cy={cy} r={rCompass + 8} fill="url(#astroObsidianRimHalo)" />
+              <circle
+                cx={cx}
+                cy={cy}
+                r={rCompass + 6}
+                fill="none"
+                stroke="#dfc79a"
+                strokeWidth="0.7"
+                strokeOpacity="0.28"
+              />
+              {/* Delicate Astronomical Constellation Filigree */}
+              <g stroke="#dfc79a" strokeWidth="0.65" strokeOpacity="0.22" fill="none">
+                <polyline points="42,92 68,66 106,52 132,74" />
+                <polyline points="412,68 448,54 484,82 468,118" />
+                <polyline points="54,432 82,468 122,482 104,446" />
+                <polyline points="426,472 462,456 492,424 468,402" />
+                <line x1="28" y1="270" x2="512" y2="270" strokeOpacity="0.10" strokeDasharray="1.5 6" />
+                <line x1="270" y1="28" x2="270" y2="512" strokeOpacity="0.10" strokeDasharray="1.5 6" />
+              </g>
+              {[
+                [42, 92, 1.5], [68, 66, 2.0], [106, 52, 1.3], [132, 74, 1.6],
+                [412, 68, 1.4], [448, 54, 1.9], [484, 82, 1.5], [468, 118, 1.2],
+                [54, 432, 1.5], [82, 468, 2.0], [122, 482, 1.3], [104, 446, 1.4],
+                [426, 472, 1.6], [462, 456, 2.0], [492, 424, 1.4], [468, 402, 1.2],
+                [76, 192, 1.1], [468, 198, 1.1], [72, 344, 1.1], [472, 348, 1.1],
+              ].map(([sx, sy, sr], idx) => (
+                <circle
+                  key={`obs-star-${idx}`}
+                  cx={sx}
+                  cy={sy}
+                  r={sr}
+                  fill="#dfc79a"
+                  fillOpacity={idx % 3 === 0 ? 0.55 : 0.34}
+                />
+              ))}
+              {/* CIS v7.3 Western Latin-Only Micro-Signature */}
+              <text
+                x={cx}
+                y="17"
+                textAnchor="middle"
+                fill="#dfc79a"
+                fillOpacity="0.52"
+                fontSize="8.5"
+                letterSpacing="4.5"
+                fontFamily="Cinzel, Georgia, serif"
+              >
+                GENSHU · CELESTIAL ASTROLABE
+              </text>
+            </g>
+          )}
 
           {/* Slow-Rotating Engraved Brass Vernier Compass Ring */}
           <g className="astro-compass-spin" style={{ transformOrigin: `${cx}px ${cy}px` }}>

@@ -308,14 +308,14 @@ export function BrandLockup({
       : "text-[12px] sm:text-[14.5px] tracking-[0.14em] sm:tracking-[0.18em]";
 
   const enColorClass = isObsidian
-    ? "text-[#c8b08a]"
+    ? "text-[#dfc79a]"
     : isCeladonGround
     ? "text-[#f8f5ee]"
     : isWhiteGround
     ? "text-[#211e1b]"
     : "text-[var(--text-main)]";
   const zhColorClass = isObsidian
-    ? "text-[#f0ebe2]"
+    ? "text-[#c8b08a]"
     : isCeladonGround
     ? "text-[#f8f5ee]"
     : isWhiteGround
@@ -352,7 +352,7 @@ export function BrandLockup({
             <span className="cis-divider-gold" aria-hidden="true">
               <span
                 className={`w-1 h-1 rotate-45 shrink-0 ${
-                  isObsidian ? "bg-[#c8b08a]" : isCeladonGround ? "bg-[#d8c29d]" : isWhiteGround ? "bg-[#3c6e67]" : "bg-[var(--accent-gold)]/75"
+                  isObsidian ? "bg-[#dfc79a]" : isCeladonGround ? "bg-[#d8c29d]" : isWhiteGround ? "bg-[#3c6e67]" : "bg-[var(--accent-gold)]/75"
                 }`}
               />
             </span>
