@@ -7,6 +7,7 @@ import {
   ACADEMY_LEARNING_ROADMAP,
   calculateTarotBirthProfile,
   FIVE_STEP_READING_PROTOCOL,
+  QUESTION_REFRAME_EXAMPLES,
   RWS_SYMBOL_MOTIFS,
 } from "../core/academyCurriculumDB";
 import { useTarotApp } from "../app/TarotProvider";
@@ -239,14 +240,23 @@ export function TarotBirthCardLab() {
   );
 }
 
-/** 5-Step Reading Checklist, 4-Stage Learning Roadmap & Curated Classical/Open-Source Resources */
+/** 5-Step Reading Checklist, Question Reframing Coach, 4-Stage Learning Roadmap & Curated Resources */
 export function AcademyStudyResourcesSection({
   onJumpSection,
 }: {
   onJumpSection: (sec: AcademyTargetSection) => void;
 }) {
+  const { launchQuickDivination } = useTarotApp();
   const [checkedSteps, setCheckedSteps] = useState<string[]>([]);
+  const [activeReframeId, setActiveReframeId] = useState(QUESTION_REFRAME_EXAMPLES[0].id);
   const [resourceFilter, setResourceFilter] = useState<"all" | "classic-book" | "open-source">("all");
+
+  const activeReframe = useMemo(
+    () =>
+      QUESTION_REFRAME_EXAMPLES.find((q) => q.id === activeReframeId) ||
+      QUESTION_REFRAME_EXAMPLES[0],
+    [activeReframeId]
+  );
 
   const toggleStep = (step: string) => {
     setCheckedSteps((prev) =>
@@ -261,6 +271,86 @@ export function AcademyStudyResourcesSection({
 
   return (
     <div className="space-y-4">
+      {/* Interactive Question Reframing Coach (Before -> After) */}
+      <section className="surface-card rounded-2xl p-4 sm:p-5 space-y-3.5">
+        <div className="flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <div className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-[var(--accent-starlight)]">
+              <Sparkles className="w-3.5 h-3.5" />
+              解牌第一順位實戰訓練
+            </div>
+            <h3 className="text-[15.5px] font-serif-editorial font-semibold text-[var(--text-main)] mt-0.5">
+              提問改寫教練（把被動猜測轉為清晰行動提問）
+            </h3>
+            <p className="text-[12.5px] text-[var(--text-muted)] mt-0.5">
+              切換五大常見情境，直接對照「初學容易踩雷問法」與「高品質開放提問」，還可一鍵套用開牌
+            </p>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-1.5">
+          {QUESTION_REFRAME_EXAMPLES.map((item) => {
+            const active = item.id === activeReframe.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setActiveReframeId(item.id)}
+                className={`px-3 py-1.5 rounded-xl text-[12px] font-medium border transition-colors touch-manipulation ${
+                  active
+                    ? "bg-[#284664] text-[#f7f2e8] border-[#c9a66b]/45"
+                    : "bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
+                }`}
+              >
+                {item.topic}
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div className="rounded-xl bg-[#b04038]/6 border border-[#b04038]/25 p-3.5 space-y-1.5">
+            <div className="text-[11.5px] font-semibold text-[#b04038]">
+              較不建議的問法（被動／封閉）
+            </div>
+            <p className="text-[14px] font-medium text-[var(--text-main)] leading-[1.65]">
+              「{activeReframe.beforeQuestion}」
+            </p>
+            <p className="text-[12px] leading-[1.65] text-[var(--text-secondary)]">
+              問題所在：{activeReframe.whyWeak}
+            </p>
+          </div>
+
+          <div className="rounded-xl bg-[#3c6e67]/8 border border-[#3c6e67]/35 p-3.5 space-y-2 flex flex-col justify-between">
+            <div className="space-y-1.5">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11.5px] font-semibold text-[#3c6e67]">
+                  推薦改寫（以我為主詞 · 具時間軸）
+                </span>
+                <span className="pill-gold text-[10.5px]">{activeReframe.spreadLabel}</span>
+              </div>
+              <p className="text-[14px] font-semibold text-[var(--text-main)] leading-[1.65]">
+                「{activeReframe.afterQuestion}」
+              </p>
+              <p className="text-[12px] leading-[1.65] text-[var(--text-secondary)]">
+                改寫亮點：{activeReframe.whyBetter}
+              </p>
+            </div>
+
+            <button
+              type="button"
+              onClick={() =>
+                launchQuickDivination(activeReframe.spreadId, activeReframe.afterQuestion)
+              }
+              className="inline-flex items-center justify-center gap-1.5 px-3.5 min-h-[38px] rounded-xl bg-[#284664] text-[#f7f2e8] border border-[#c9a66b]/45 text-[12.5px] font-medium hover:bg-[#315477] transition-colors touch-manipulation"
+            >
+              直接用這個好問題開牌（{activeReframe.spreadLabel}）
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        </div>
+      </section>
+
       {/* 5-Step Practical Reading Protocol */}
       <section className="surface-card rounded-2xl p-4 sm:p-5 space-y-3.5">
         <div className="flex flex-wrap items-center justify-between gap-2">

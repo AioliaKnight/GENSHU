@@ -9,6 +9,7 @@ export type AcademyQuizMode =
   | "position"
   | "court"
   | "triple"
+  | "intruder"
   | "lightning"
   | "sprint";
 
@@ -1868,6 +1869,220 @@ export function buildDynamicCardQuestion(
   };
 }
 
+/**
+ * 12 curated "Spot the Misreading" (找碴避坑) questions inspired by open-source
+ * Rider-Waite trainers & julianduque/tarot-arcana inference-guard principles.
+ * Strict psychometric length balance: correct answer (the flawed statement) is NOT longest.
+ */
+export const ACADEMY_INTRUDER_BANK: AcademyMasteryQuestion[] = [
+  {
+    id: "in-1",
+    difficulty: "master",
+    category: "元素尊貴邊界",
+    cardId: "cups-2",
+    contextBox: "三牌關係牌陣：左《權杖三》（火） × 中《聖杯二》（水・核心現況） × 右《權杖六》（火）。",
+    question: "以下四句解讀中，哪一句犯了「過度依賴元素尊貴」的解牌誤區？",
+    options: [
+      "兩側火元素較旺，提醒雙方互動節奏偏快，建議多留時間傾聽彼此真實感受",
+      "核心牌《聖杯二》本身仍代表對等好感與合作意願，只是行動步調需要磨合",
+      "因為水被雙火包夾相剋，所以直接判定《聖杯二》完全失效、關係註定破裂",
+      "可先以《聖杯二》的雙向尊重為主軸，再把左右火元素當作節奏快慢的輔助校準",
+    ],
+    correctIndex: 2,
+    explanation:
+      "元素尊貴只是第四順位的輔助觀察（用來判讀流暢度與阻力），絕不能單憑左右元素相剋就推翻核心牌《聖杯二》的原典牌義與牌位角色。",
+  },
+  {
+    id: "in-2",
+    difficulty: "master",
+    category: "元素尊貴邊界",
+    cardId: "swords-3",
+    contextBox: "情感檢視：左《權杖王牌》（火） × 中《寶劍三》（風・當下核心） × 右《權杖四》（火）。",
+    question: "這組牌中火與風屬友善元素，以下哪一句解讀屬於明顯偏差？",
+    options: [
+      "《寶劍三》正位仍直指需要誠實面對的心痛或言語傷口，不能因友善元素而略過",
+      "左右火元素友善，因此《寶劍三》立刻轉成純粹甜蜜喜悅、完全沒有傷痛課題",
+      "火與風並鄰代表情緒與念頭傳遞很快，若先真誠攤開誤會，修復速度也會較明快",
+      "實戰應先對齊《寶劍三》的痛點與位置語境，再參考左右火元素評估推進動能",
+    ],
+    correctIndex: 1,
+    explanation:
+      "元素友善只代表「能量流動順暢、表達迅速」，絕不會把《寶劍三》的心碎事實洗白成純粹喜悅；主牌本身的圖像與牌義永遠優先於元素尊貴。",
+  },
+  {
+    id: "in-3",
+    difficulty: "advanced",
+    category: "逆位迷思",
+    cardId: "major-19",
+    reversed: true,
+    contextBox: "專案進度詢問，於「近期成果」位抽到《太陽》逆位。",
+    question: "下列四個解讀裡，哪一個落入了「逆位一律等於壞事」的初學誤區？",
+    options: [
+      "成果仍偏正向，但喜悅感或完成度可能略打折扣，需要留意收尾細節",
+      "可能因為先前尚未放下自我懷疑（前位《月亮》課題），導致光芒暫被雲層遮擋",
+      "太陽一逆位就直接反轉成徹底失敗與長期低潮，完全失去任何正向動能",
+      "可檢視是否過度期待外界掌聲，把焦點拉回踏實呈現就能逐步轉正",
+    ],
+    correctIndex: 2,
+    explanation:
+      "依據逆位九式，相反義是最應謹慎少用的手法。《太陽》逆位多屬「程度微調」或「前位《月亮》未解」，幾乎不會反轉成徹底絕望。",
+  },
+  {
+    id: "in-4",
+    difficulty: "advanced",
+    category: "牌位語境",
+    cardId: "major-19",
+    contextBox: "職涯診斷牌陣中，《太陽》正位恰好落在「主要阻礙／盲點」位置。",
+    question: "針對這張落在阻礙位的《太陽》，哪一句詮釋忽略了牌陣位置角色？",
+    options: [
+      "可能代表當事人過度樂觀、低估執行難度，或忽略隱藏在光鮮表象下的細節",
+      "太陽是牌組裡最亮眼的正向牌，所以落在阻礙位就代表此案完全沒有任何阻礙",
+      "也可能反映過於在意舞台表現與他人肯定，反而讓真正該處理的務實問題失焦",
+      "建議在保持熱情的同時補上風險檢核表，讓自信建立在具體數據而非單純直覺",
+    ],
+    correctIndex: 1,
+    explanation:
+      "「提問語境 × 牌位角色」是解牌第一順位。任何正向大牌落在阻礙位，都代表該能量的過度、盲點或錯置，而非「沒有阻礙」。",
+  },
+  {
+    id: "in-5",
+    difficulty: "advanced",
+    category: "諮詢倫理",
+    cardId: "major-13",
+    contextBox: "當事人詢問家人健康與近期生活調整，抽到《死神》正位。",
+    question: "下列哪一句回應嚴重違反塔羅諮詢倫理與原典精神？",
+    options: [
+      "《死神》象徵舊生活作息或慣性必須徹底告別，讓新的健康節律有機會展開",
+      "塔羅不提供醫療診斷，若有身體不適務必先諮詢專業醫師並配合正規檢查",
+      "抽到死神代表近期必有嚴重病變或壽命危機，必須立刻準備面對最壞結果",
+      "可把這張牌視為生活習慣重整的轉捩點，溫和陪伴家人逐步建立新日常",
+    ],
+    correctIndex: 2,
+    explanation:
+      "《死神》在 1910 偉特原典代表階段結束與重生轉化，絕不可用來做醫療診斷、壽命預言或製造恐慌。",
+  },
+  {
+    id: "in-6",
+    difficulty: "master",
+    category: "宮廷牌觀念",
+    cardId: "wands-13",
+    contextBox: "一位男性創業者詢問「目前該如何帶動團隊士氣」，在建議位抽到《權杖皇后》。",
+    question: "以下哪一種對《權杖皇后》的解讀屬於僵化的刻板誤區？",
+    options: [
+      "建議發揮「火中之水」的自信與溫暖魅力，用真誠鼓勵而非高壓命令凝聚團隊",
+      "提醒先穩住自身對願景的篤定感，自然就能帶動周圍夥伴的投入熱情",
+      "因為抽到皇后牌，所以這件事一定是一位女性主管主導，與提問者本人態度無關",
+      "宮廷牌不分生理性別，落在建議位時優先解讀為提問者當下值得展現的領導氣質",
+    ],
+    correctIndex: 2,
+    explanation:
+      "16 張宮廷牌代表四階能量與雙重元素特質，不分性別；特別落在「自我建議位」時，優先看作提問者應啟動的內在狀態。",
+  },
+  {
+    id: "in-7",
+    difficulty: "advanced",
+    category: "圖像細節",
+    cardId: "major-15",
+    contextBox: "個案詢問「這份令我疲憊卻薪水不錯的工作」，現況抽到《惡魔》正位。",
+    question: "對照 1909 偉特《惡魔》牌面構圖，哪一句解讀忽略了關鍵視覺線索？",
+    options: [
+      "畫面中兩人頸上的鎖鏈其實寬鬆可自行取下，提醒當事人仍保有主動選擇權",
+      "指出目前可能被金錢安全感或慣性依賴綁住，需要先誠實看見自己真正在乎的代價",
+      "代表提問者完全被外力牢牢控制、毫無掙脫空間，只能被動等待外界奇蹟救援",
+      "可評估如何在維持基本財務底線的前提下，逐步替自己建立第二選項與界線",
+    ],
+    correctIndex: 2,
+    explanation:
+      "Pamela Colman Smith 特意將《惡魔》牌中套在兩人脖子上的鎖鏈畫得寬鬆可脫落，核心訊息正是「看清自我束縛並重拾選擇權」。",
+  },
+  {
+    id: "in-8",
+    difficulty: "advanced",
+    category: "元素缺位",
+    cardId: "pentacles-1",
+    contextBox: "五張轉職評估牌陣中，完全沒有出現任何錢幣（土元素）牌卡。",
+    question: "對於「牌陣缺土」這個線索，哪一句解讀過於武斷失真？",
+    options: [
+      "提醒目前討論偏重想法與感受，尚未把薪資底線、存款緩衝與時間表具體落實",
+      "元素缺位反映當下容易忽略的盲點，只要刻意補足財務試算就能提升穩健度",
+      "完全沒抽到錢幣牌代表這次轉職肯定會嚴重虧損破產、永遠無法累積財富",
+      "可搭配其他牌位先看核心動機，再用實際預算清單把抽象計畫轉成落地步驟",
+    ],
+    correctIndex: 2,
+    explanation:
+      "元素缺位指出的是「此刻尚未被照顧到的面向或盲點」，是用來補位的提醒，絕非宿命式的失敗判決。",
+  },
+  {
+    id: "in-9",
+    difficulty: "master",
+    category: "視線與脈絡",
+    cardId: "cups-5",
+    contextBox: "三牌並排：左《寶劍九》（焦慮） × 中《聖杯五》（失落） × 右《聖杯王牌》（新機）。",
+    question: "觀察 1909 偉特《聖杯五》人物朝向與三牌脈絡，哪一句解讀最有偏差？",
+    options: [
+      "《聖杯五》人物低頭面向左側倒下的三杯，呼應仍沉浸在左牌《寶劍九》的懊悔裡",
+      "背後兩座直立聖杯正銜接右側《聖杯王牌》，顯示只要願意轉身就有新滋養可接住",
+      "只要把三張牌的單字背出來各自講完就好，完全不需要理會人物看哪邊或前後順序",
+      "整合解讀可先同理過去的失落，再溫和引導把注意力轉向眼前仍存在的新機會",
+    ],
+    correctIndex: 2,
+    explanation:
+      "把牌拆開背單字卻忽略人物視線方向與三牌敘事順序，會錯過《聖杯五》「背對新機、緊盯舊痛」最動人的視覺故事。",
+  },
+  {
+    id: "in-10",
+    difficulty: "advanced",
+    category: "提問邊界",
+    cardId: "swords-7",
+    contextBox: "提問者急切地問：「請幫我算我前任下個月會不會和現任分手？」",
+    question: "面對這類提問，專業且負責任的解牌引導中，哪一句做法不恰當？",
+    options: [
+      "溫和說明塔羅最適合用來照見自己的狀態與選擇，而非窺探無關第三方的隱私",
+      "協助將問題改寫為「我在這段過往關係裡還有什麼未放下的情緒與成長方向」",
+      "直接開牌斷言對方下個月必定分手並給出精確日期，滿足提問者的窺探期待",
+      "先把焦點拉回當事人自身可掌控的生活重心，再選擇合適牌陣進行自我覺察",
+    ],
+    correctIndex: 2,
+    explanation:
+      "協助改寫「以我為主詞」的提問是專業解牌的第一步；迎合窺探第三方並做宿命斷言，只會加深焦慮與依賴。",
+  },
+  {
+    id: "in-11",
+    difficulty: "master",
+    category: "逆位九式",
+    cardId: "swords-8",
+    reversed: true,
+    contextBox: "個案長期不敢表達職場界線，在「未來一個月轉變」位抽到《寶劍八》逆位。",
+    question: "結合逆位九式第 05 式「時間點與靜態牌鬆動」，哪一句判讀顯然誤解了牌意？",
+    options: [
+      "靜態受困小牌逆位常代表停滯即將鬆動，當事人正準備解開自我設限開始行動",
+      "顯示過去那些讓自己動彈不得的擔憂正在減弱，適合從一次小範圍的清楚溝通起步",
+      "寶劍八原本就受困，逆位只會代表束縛加倍收緊、完全不可能踏出任何一步",
+      "可搭配周圍牌位確認推動鬆動的契機，鼓勵把腦中的顧慮轉化為具體表達",
+    ],
+    correctIndex: 2,
+    explanation:
+      "《寶劍八》《聖杯四》《寶劍四》《錢幣七》等靜態等待／受困小牌在逆位時，往往釋放「準備離開僵局、開始解凍行動」的訊號。",
+  },
+  {
+    id: "in-12",
+    difficulty: "master",
+    category: "確認偏誤",
+    cardId: "major-16",
+    contextBox: "三牌時間流：過去《錢幣四》 × 現況《高塔》 × 未來《星星》。",
+    question: "面對這組變化鮮明的三牌陣，哪一句解讀落入了「選擇性忽略」的偏誤？",
+    options: [
+      "過去《錢幣四》過度抓緊舊框架，現況《高塔》打破僵局，讓未來《星星》迎來澄明希望",
+      "正視當下變動的陣痛，同時看見這場重組正是通往更真實、輕盈狀態的必經橋樑",
+      "故意略過中間《高塔》的結構重整，只告訴個案一切會平順無痛地直接跳到《星星》",
+      "建議主動檢視哪些過時執著可以提前鬆手，讓現況轉折走得更穩健而不被動受驚",
+    ],
+    correctIndex: 2,
+    explanation:
+      "只挑好聽的《星星》報喜卻刻意跳過現況《高塔》的真實課題，屬於典型的確認偏誤，會讓當事人錯失提前調整的準備窗口。",
+  },
+];
+
 export interface SprintExamQuestion {
   uid: string;
   badge: string;
@@ -1883,16 +2098,16 @@ export interface SprintExamQuestion {
   explanation: string;
 }
 
-/** Generates a 10-question mixed mastery exam spanning all quiz dimensions */
+/** Generates a 10-question mixed mastery exam spanning all 8 certification dimensions */
 export function buildSprintExam(seed: number): SprintExamQuestion[] {
   const out: SprintExamQuestion[] = [];
   const shift = Math.abs(seed * 3);
 
-  // 2 Visual Master blind-ID questions
-  for (let i = 0; i < 2; i++) {
-    const q = buildDynamicCardQuestion("visual", TAROT_78_DECK, seed + i * 7 + 1, "master");
+  // 1 Visual Master blind-ID question
+  {
+    const q = buildDynamicCardQuestion("visual", TAROT_78_DECK, seed + 1, "master");
     out.push({
-      uid: `sp-vis-${i}`,
+      uid: "sp-vis-0",
       badge: "盲牌辨識",
       cardId: q.target.id,
       prompt: q.prompt,
@@ -1902,11 +2117,11 @@ export function buildSprintExam(seed: number): SprintExamQuestion[] {
     });
   }
 
-  // 1 Reversed nuance question (exact 10 across 7 certification areas)
-  for (let i = 0; i < 1; i++) {
-    const q = buildDynamicCardQuestion("reversed", TAROT_78_DECK, seed + i * 11 + 4, "advanced");
+  // 1 Reversed nuance question
+  {
+    const q = buildDynamicCardQuestion("reversed", TAROT_78_DECK, seed + 4, "advanced");
     out.push({
-      uid: `sp-rev-${i}`,
+      uid: "sp-rev-0",
       badge: "逆位辨析",
       cardId: q.target.id,
       cardReversed: true,
@@ -1918,9 +2133,10 @@ export function buildSprintExam(seed: number): SprintExamQuestion[] {
     });
   }
 
-  // 2 Dual-card combo questions
+  // 2 Dual-card combo questions (shuffled options)
   for (let i = 0; i < 2; i++) {
     const cb = ACADEMY_COMBO_BANK[(shift + i * 3) % ACADEMY_COMBO_BANK.length];
+    const sh = shuffleOptionsDeterministic(cb.options, cb.correctIndex, seed * 17 + i * 7 + 3);
     out.push({
       uid: `sp-cb-${i}`,
       badge: "雙牌組合",
@@ -1930,15 +2146,16 @@ export function buildSprintExam(seed: number): SprintExamQuestion[] {
       cardBReversed: cb.cardBReversed,
       contextBox: cb.spreadContext,
       prompt: cb.question,
-      options: cb.options,
-      correctIndex: cb.correctIndex,
+      options: sh.options,
+      correctIndex: sh.correctIndex,
       explanation: cb.explanation,
     });
   }
 
-  // 2 Scenario questions
+  // 2 Scenario questions (shuffled options)
   for (let i = 0; i < 2; i++) {
     const sc = ACADEMY_SCENARIO_BANK[(shift + i * 5) % ACADEMY_SCENARIO_BANK.length];
+    const sh = shuffleOptionsDeterministic(sc.options, sc.correctIndex, seed * 13 + i * 11 + 5);
     out.push({
       uid: `sp-sc-${i}`,
       badge: `實戰・${sc.category}`,
@@ -1946,51 +2163,77 @@ export function buildSprintExam(seed: number): SprintExamQuestion[] {
       cardReversed: sc.reversed,
       contextBox: sc.scenario,
       prompt: sc.question,
-      options: sc.options,
-      correctIndex: sc.correctIndex,
+      options: sh.options,
+      correctIndex: sh.correctIndex,
       explanation: sc.explanation,
     });
   }
 
   // 1 Symbolism / Astrology / Kabbalah question
-  const sy = ACADEMY_SYMBOL_BANK[shift % ACADEMY_SYMBOL_BANK.length];
-  out.push({
-    uid: "sp-sy-0",
-    badge: sy.category,
-    cardId: sy.cardId,
-    prompt: sy.question,
-    options: sy.options,
-    correctIndex: sy.correctIndex,
-    explanation: sy.explanation,
-  });
+  {
+    const sy = ACADEMY_SYMBOL_BANK[shift % ACADEMY_SYMBOL_BANK.length];
+    const sh = shuffleOptionsDeterministic(sy.options, sy.correctIndex, seed * 19 + 7);
+    out.push({
+      uid: "sp-sy-0",
+      badge: sy.category,
+      cardId: sy.cardId,
+      prompt: sy.question,
+      options: sh.options,
+      correctIndex: sh.correctIndex,
+      explanation: sy.explanation,
+    });
+  }
 
   // 1 Spread Position & Elemental Dignity question
-  const pos = ACADEMY_POSITION_BANK[shift % ACADEMY_POSITION_BANK.length];
-  out.push({
-    uid: "sp-pos-0",
-    badge: pos.category,
-    cardId: pos.cardId,
-    cardReversed: pos.reversed,
-    contextBox: pos.contextBox,
-    prompt: pos.question,
-    options: pos.options,
-    correctIndex: pos.correctIndex,
-    explanation: pos.explanation,
-  });
+  {
+    const pos = ACADEMY_POSITION_BANK[shift % ACADEMY_POSITION_BANK.length];
+    const sh = shuffleOptionsDeterministic(pos.options, pos.correctIndex, seed * 23 + 9);
+    out.push({
+      uid: "sp-pos-0",
+      badge: pos.category,
+      cardId: pos.cardId,
+      cardReversed: pos.reversed,
+      contextBox: pos.contextBox,
+      prompt: pos.question,
+      options: sh.options,
+      correctIndex: sh.correctIndex,
+      explanation: pos.explanation,
+    });
+  }
 
   // 1 Court Card Archetype question
-  const ct = ACADEMY_COURT_BANK[shift % ACADEMY_COURT_BANK.length];
-  out.push({
-    uid: "sp-ct-0",
-    badge: ct.category,
-    cardId: ct.cardId,
-    cardReversed: ct.reversed,
-    contextBox: ct.contextBox,
-    prompt: ct.question,
-    options: ct.options,
-    correctIndex: ct.correctIndex,
-    explanation: ct.explanation,
-  });
+  {
+    const ct = ACADEMY_COURT_BANK[shift % ACADEMY_COURT_BANK.length];
+    const sh = shuffleOptionsDeterministic(ct.options, ct.correctIndex, seed * 29 + 11);
+    out.push({
+      uid: "sp-ct-0",
+      badge: ct.category,
+      cardId: ct.cardId,
+      cardReversed: ct.reversed,
+      contextBox: ct.contextBox,
+      prompt: ct.question,
+      options: sh.options,
+      correctIndex: sh.correctIndex,
+      explanation: ct.explanation,
+    });
+  }
+
+  // 1 Spot-the-Misreading (找碴避坑) question
+  {
+    const intr = ACADEMY_INTRUDER_BANK[shift % ACADEMY_INTRUDER_BANK.length];
+    const sh = shuffleOptionsDeterministic(intr.options, intr.correctIndex, seed * 31 + 13);
+    out.push({
+      uid: "sp-in-0",
+      badge: `避坑・${intr.category}`,
+      cardId: intr.cardId,
+      cardReversed: intr.reversed,
+      contextBox: intr.contextBox,
+      prompt: intr.question,
+      options: sh.options,
+      correctIndex: sh.correctIndex,
+      explanation: intr.explanation,
+    });
+  }
 
   return out.slice(0, 10);
 }

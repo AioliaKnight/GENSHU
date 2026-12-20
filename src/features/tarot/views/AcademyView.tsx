@@ -5,6 +5,7 @@ import { getTarotArtworkPath, TAROT_78_DECK, type TarotSuit } from "../core";
 import {
   ACADEMY_COMBO_BANK,
   ACADEMY_COURT_BANK,
+  ACADEMY_INTRUDER_BANK,
   ACADEMY_POSITION_BANK,
   ACADEMY_SCENARIO_BANK,
   ACADEMY_SYMBOL_BANK,
@@ -89,10 +90,11 @@ const QUIZ_MODE_TABS: Array<{
   { id: "triple", label: "三牌敘事", desc: "10 題過去／現況／未來三牌整合" },
   { id: "scenario", label: "個案實戰", desc: "28 題高混淆案例（含逆位九式）" },
   { id: "symbol", label: "象徵星象", desc: "19 題偉特符號、旬度與卡巴拉" },
-  { id: "position", label: "牌位尊貴", desc: "12 題三牌夾擊與元素尊貴交互" },
+  { id: "position", label: "牌位尊貴", desc: "12 題牌位語境與元素尊貴輔助校準" },
+  { id: "intruder", label: "找碴避坑", desc: "12 題揪出偏差解讀、過度依賴元素與倫理誤區" },
   { id: "court", label: "宮廷人物", desc: "8 題侍者／騎士／皇后／國王原型" },
   { id: "lightning", label: "閃電快考", desc: "60 秒限時盲測與逆位直覺衝刺" },
-  { id: "sprint", label: "10 題段位考", desc: "橫跨 7 大維度 10 題模擬檢定" },
+  { id: "sprint", label: "10 題段位考", desc: "橫跨 8 大維度 10 題隨機洗牌模擬檢定" },
 ];
 
 const QUIZ_MODE_GROUPS: Array<{
@@ -100,7 +102,7 @@ const QUIZ_MODE_GROUPS: Array<{
   ids: AcademyQuizMode[];
 }> = [
   { title: "基礎記憶", ids: ["visual", "reversed"] },
-  { title: "牌陣實戰", ids: ["combo", "triple", "scenario", "position"] },
+  { title: "牌陣實戰", ids: ["combo", "triple", "scenario", "position", "intruder"] },
   { title: "認證挑戰", ids: ["symbol", "court", "lightning", "sprint"] },
 ];
 
@@ -416,6 +418,20 @@ export function AcademyView() {
     return { ...raw, options: sh.options, correctIndex: sh.correctIndex };
   }, [quizMode, quizSeed, filteredCourts]);
 
+  const filteredIntruders = useMemo(() => {
+    if (difficulty === "master") {
+      return ACADEMY_INTRUDER_BANK.filter((q) => q.difficulty === "master");
+    }
+    return ACADEMY_INTRUDER_BANK;
+  }, [difficulty]);
+
+  const intruderQuiz = useMemo(() => {
+    if (quizMode !== "intruder") return null;
+    const raw = filteredIntruders[(quizSeed - 1) % filteredIntruders.length];
+    const sh = shuffleOptionsDeterministic(raw.options, raw.correctIndex, quizSeed * 31 + 17);
+    return { ...raw, options: sh.options, correctIndex: sh.correctIndex };
+  }, [quizMode, quizSeed, filteredIntruders]);
+
   const filteredTriples = useMemo(() => {
     if (difficulty === "master") {
       return ACADEMY_TRIPLE_BANK.filter((q) => q.difficulty === "master");
@@ -537,7 +553,7 @@ export function AcademyView() {
               塔羅學院・系統知識與高階實戰測驗
             </h2>
             <p className="text-[13.5px] text-[var(--text-secondary)] mt-1 leading-[1.7]">
-              結合 1909 偉特圖像化「逆位解讀九式」、黃金黎明三牌元素尊貴試算、本命性格牌、Leitner 5 箱 3D 記憶翻卡、90 題認證題庫與精選經典書單。
+              結合 1909 偉特圖像化「逆位解讀九式」、四層解牌權重與元素交互、提問改寫教練、Leitner 5 箱隨機翻卡與 102 題 11 模式實戰測驗（含找碴避坑）。
             </p>
           </div>
           <div className="inline-flex items-center gap-2 rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] px-3 py-2 shrink-0">
@@ -1422,10 +1438,11 @@ export function AcademyView() {
               );
             })()}
 
-            {/* Mode 6 & 7: Spread Position / Elemental Dignity & Court Archetype Psychology */}
-            {(positionQuiz || courtQuiz) && (() => {
-              const activeQ = positionQuiz || courtQuiz!;
+            {/* Mode 6, 7 & 11: Spread Position / Court Archetype / Spot-the-Misreading (找碴避坑) */}
+            {(positionQuiz || courtQuiz || intruderQuiz) && (() => {
+              const activeQ = positionQuiz || courtQuiz || intruderQuiz!;
               const isCourt = Boolean(courtQuiz);
+              const isIntruder = Boolean(intruderQuiz);
               const card = getCardById(activeQ.cardId);
               return (
                 <div className="flex flex-col sm:flex-row gap-5 items-center sm:items-start">
@@ -1445,8 +1462,16 @@ export function AcademyView() {
 
                   <div className="flex-1 w-full space-y-3">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className={`${isCourt ? "pill-gold" : "pill-indigo"} text-[11.5px]`}>
-                        {activeQ.category}
+                      <span
+                        className={`${
+                          isIntruder
+                            ? "pill-cinnabar"
+                            : isCourt
+                              ? "pill-gold"
+                              : "pill-indigo"
+                        } text-[11.5px]`}
+                      >
+                        {isIntruder ? `找碴避坑 · ${activeQ.category}` : activeQ.category}
                       </span>
                       <span
                         className={`text-[11.5px] ${
@@ -1455,6 +1480,11 @@ export function AcademyView() {
                       >
                         {activeQ.difficulty === "master" ? "大師檢定題" : "進階實戰"}
                       </span>
+                      {isIntruder && (
+                        <span className="text-[11.5px] text-[#b04038] font-medium">
+                          請選出 1 句有偏差或過度武斷的解讀
+                        </span>
+                      )}
                     </div>
                     {activeQ.contextBox && (
                       <div className="rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-3.5 text-[14px] leading-[1.75] text-[var(--text-secondary)]">

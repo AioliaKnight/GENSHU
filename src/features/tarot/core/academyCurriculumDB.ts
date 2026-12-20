@@ -344,6 +344,108 @@ const ELEMENT_SAMPLE_CARDS: Record<DignityElement, [string, string, string]> = {
   土: ["pentacles-3", "pentacles-8", "pentacles-9"],
 };
 
+export interface ReadingPriorityTier {
+  rank: string;
+  weightLabel: string;
+  title: string;
+  desc: string;
+  isCurrentFocus?: boolean;
+}
+
+/** 4-Tier Tarot Reading Priority Hierarchy (Prevents Over-Reliance on Elemental Dignity) */
+export const READING_PRIORITY_HIERARCHY: ReadingPriorityTier[] = [
+  {
+    rank: "01",
+    weightLabel: "首要核心",
+    title: "提問語境 × 牌陣位置角色",
+    desc: "永遠先對齊「當事人問的是什麼、時間範圍與這張牌落在哪個位置」（例如建議位、阻礙位、現況位）。",
+  },
+  {
+    rank: "02",
+    weightLabel: "主要判定",
+    title: "1909 牌面圖像 × 原典牌義 × 人物視線",
+    desc: "每張牌本身的象徵故事、人物面向與相鄰牌的互動，才是決定解讀方向的主角。",
+  },
+  {
+    rank: "03",
+    weightLabel: "進階層次",
+    title: "大牌佔比 × 數字進程 × 逆位九式",
+    desc: "用來判讀事件權重、目前走到哪個階段，以及逆位屬於內化、延遲還是前位課題。",
+  },
+  {
+    rank: "04",
+    weightLabel: "輔助校準（本區練習焦點）",
+    title: "元素尊貴（左右鄰牌元素強弱）",
+    desc: "僅用來微調「能量推進的順暢度、阻力感與節奏快慢」——絕不單憑元素相剋就推翻原牌義或直接下結論。",
+    isCurrentFocus: true,
+  },
+];
+
+export interface QuestionReframeExample {
+  id: string;
+  topic: string;
+  beforeQuestion: string;
+  whyWeak: string;
+  afterQuestion: string;
+  whyBetter: string;
+  spreadId: "single" | "three_time" | "choice_two" | "love_bond";
+  spreadLabel: string;
+}
+
+/** Question Reframing Coach (Inspired by Mary K. Greer & julianduque/tarot-arcana) */
+export const QUESTION_REFRAME_EXAMPLES: QuestionReframeExample[] = [
+  {
+    id: "qr-love",
+    topic: "感情互動",
+    beforeQuestion: "他心裡到底愛不愛我？我們會不會在一起？",
+    whyWeak: "把主導權交給對方與是非猜測，抽完容易焦慮卻不知道自己能做什麼。",
+    afterQuestion: "未來三個月內，這段關係目前的核心狀態是什麼？我如何調整互動能讓彼此更真誠靠近？",
+    whyBetter: "回到「我」為主詞、加入時間範圍，能同時看清關係現況與可執行的相處策略。",
+    spreadId: "love_bond",
+    spreadLabel: "關係十字陣",
+  },
+  {
+    id: "qr-career",
+    topic: "職涯轉折",
+    beforeQuestion: "我今年會不會升官發財？",
+    whyWeak: "屬於被動等結果的封閉提問，無法指出實際卡點與需要補強的能力。",
+    afterQuestion: "接下來三個月，我在目前職涯推進的最大優勢與盲點各是什麼？該優先聚焦哪個行動？",
+    whyBetter: "把焦點放在優勢、盲點與行動排序，讓牌面轉化為具體可執行的工作計畫。",
+    spreadId: "three_time",
+    spreadLabel: "三牌時間流",
+  },
+  {
+    id: "qr-choice",
+    topic: "二選一抉擇",
+    beforeQuestion: "我該離職還是留下來？幫我選一個！",
+    whyWeak: "把人生決定交給牌卡代勞，容易忽略每條路各自要承擔的代價與收穫。",
+    afterQuestion: "若我選擇「留任深耕」與「主動轉職」，未來三到六個月各自會帶來什麼能量狀態與成長課題？",
+    whyBetter: "並排比較兩條路徑的過程與收穫，把選擇權清楚交回自己手上。",
+    spreadId: "choice_two",
+    spreadLabel: "抉擇二選一",
+  },
+  {
+    id: "qr-boundary",
+    topic: "人際界線",
+    beforeQuestion: "那個同事是不是在背後針對我？",
+    whyWeak: "落入猜疑與窺探他人隱私，牌面易放大投射而無助於改善處境。",
+    afterQuestion: "面對目前的職場互動張力，我該採取什麼樣的溝通態度與界線，最能保護自己並穩健推進工作？",
+    whyBetter: "聚焦在自己能掌控的態度與界線策略，減少內耗並恢復專業主導感。",
+    spreadId: "single",
+    spreadLabel: "單牌定心占",
+  },
+  {
+    id: "qr-clarity",
+    topic: "自我覺察",
+    beforeQuestion: "為什麼我最近諸事不順？",
+    whyWeak: "帶著挫敗預設的情緒發問，容易只看到負面細節而漏看轉化契機。",
+    afterQuestion: "這段低潮期正在提醒我放下什麼舊模式？此刻最能幫我重新找回節奏的關鍵態度是什麼？",
+    whyBetter: "把無力感轉化為覺察與重整契機，最能發揮塔羅作為「安靜明鏡」的價值。",
+    spreadId: "three_time",
+    spreadLabel: "三牌時間流",
+  },
+];
+
 export function evaluateElementalDignity(
   left: DignityElement,
   center: DignityElement,
@@ -364,24 +466,24 @@ export function evaluateElementalDignity(
 
   if (leftRel === "hostile" && rightRel === "hostile") {
     return {
-      verdict: "雙面夾擊・嚴重削弱（Ill-Dignified）",
+      verdict: "輔助觀察：左右雙側牽制・推進阻力偏高（Ill-Dignified）",
       tier: "ill-dignified",
       leftRelation: relationLabel(leftRel),
       rightRelation: relationLabel(rightRel),
-      summary: `主牌「${center}」左右皆被相剋元素（${left}／${right}）夾擊，原本牌義即使正位也難以暢快發揮，常呈現受阻、內耗或被迫降溫。`,
-      readingAdvice: "解牌時須把重心放在「如何化解左右阻力」；先處理兩側牌點出的現實或情緒條件，主牌才動得起來。",
+      summary: `僅就元素交互來看，主牌「${center}」左右皆遇相剋元素（${left}／${right}），代表主牌能量在落地或表達時阻力較明顯，需要更多緩衝。`,
+      readingAdvice: "這不代表原牌義失效或事情無解，而是輔助提醒你：先對齊提問與牌位主軸，再留意如何疏通兩側牌點出的現實或情緒摩擦。",
       sampleTripletIds,
     };
   }
 
   if (total >= 3) {
     return {
-      verdict: "雙重加乘・高度顯化（Well-Dignified）",
+      verdict: "輔助觀察：左右雙重助燃・能量流暢度高（Well-Dignified）",
       tier: "well-dignified",
       leftRelation: relationLabel(leftRel),
       rightRelation: relationLabel(rightRel),
-      summary: `主牌「${center}」同時獲得左側「${left}」與右側「${right}」的同源或相生支持，主牌能量暢通無阻、影響力顯著放大。`,
-      readingAdvice: "解牌時可直接放大主牌的核心趨勢；若三張全屬同元素，亦要留意是否過度單一（例如全火太急、全水太感性）。",
+      summary: `僅就元素交互來看，主牌「${center}」同時獲得左側「${left}」與右側「${right}」的同源或相生支持，能量釋放順暢且節奏較快。`,
+      readingAdvice: "回到主牌本身的牌義與牌位來看——若主牌是建設性課題，代表順水推舟；若主牌本身偏向張力或焦慮，元素過旺反而提醒須適度降溫。",
       sampleTripletIds,
     };
   }
@@ -393,47 +495,47 @@ export function evaluateElementalDignity(
     const supporter = leftRel === "hostile" ? `右側「${right}」` : `左側「${left}」`;
     const challenger = leftRel === "hostile" ? `左側「${left}」` : `右側「${right}」`;
     return {
-      verdict: "一助一剋・拉鋸轉化（Mixed Tension）",
+      verdict: "輔助觀察：一助一牽制・動態轉化中（Mixed Tension）",
       tier: "balanced",
       leftRelation: relationLabel(leftRel),
       rightRelation: relationLabel(rightRel),
-      summary: `主牌「${center}」一面受到${challenger}的牽制，一面又獲得${supporter}的援手，呈現「先遇考驗、藉助外力突圍」的動態張力。`,
-      readingAdvice: `特別對比左右兩牌的位置意義（例如過去阻礙 vs 未來解方），引導問卜者借力${supporter}來平衡壓力。`,
+      summary: `僅就元素交互來看，主牌「${center}」一面受${challenger}牽制、一面獲${supporter}支持，呈現「有考驗也有資源可借力」的平衡動態。`,
+      readingAdvice: `仍須以三張牌各自的位置角色與畫面互動為主軸，順勢觀察如何善用${supporter}對應的牌面資源來調和阻力。`,
       sampleTripletIds,
     };
   }
 
   if (total < 0) {
     return {
-      verdict: "單側牽制・溫和受阻（Weakened）",
+      verdict: "輔助觀察：單側牽制・節奏宜放緩（Weakened）",
       tier: "ill-dignified",
       leftRelation: relationLabel(leftRel),
       rightRelation: relationLabel(rightRel),
-      summary: `主牌「${center}」有一側遭遇相剋元素干擾、另一側為中性旁觀，整體呈現「想推進但有明顯牽絆」的半阻力狀態。`,
-      readingAdvice: "提醒當事人放慢半拍，不要硬碰硬；先補強相剋側欠缺的緩衝條件，主牌便能漸進展開。",
+      summary: `僅就元素交互來看，主牌「${center}」有一側遇相剋元素牽制、另一側中性並存，顯示能量推進會遇到局部摩擦而速度放慢。`,
+      readingAdvice: "解牌主體依然看主牌原義與提問語境；元素層面只是補充提醒「放慢半拍、補足相剋側欠缺的緩衝條件」。",
       sampleTripletIds,
     };
   }
 
   if (total > 0) {
     return {
-      verdict: "順勢輔助・穩定展開（Supported）",
+      verdict: "輔助觀察：順勢支持・節奏平穩展開（Supported）",
       tier: "well-dignified",
       leftRelation: relationLabel(leftRel),
       rightRelation: relationLabel(rightRel),
-      summary: `主牌「${center}」獲得友善元素滋養且無相剋干擾，節奏平穩流暢，能依循牌面本義自然落實。`,
-      readingAdvice: "屬於容易讀懂也容易執行的組合，順著主牌與助益側的提示穩步推進即可。",
+      summary: `僅就元素交互來看，主牌「${center}」獲得友善元素配合且無明顯對立，能量流動平順、較少外在干擾。`,
+      readingAdvice: "元素環境相對友善，因此可安心把 80% 以上的解讀心力放在牌面圖像、牌位脈絡與實際行動建議上。",
       sampleTripletIds,
     };
   }
 
   return {
-    verdict: "中性並存・各自獨立（Neutral）",
+    verdict: "輔助觀察：中性並存・各自獨立運作（Neutral）",
     tier: "balanced",
     leftRelation: relationLabel(leftRel),
     rightRelation: relationLabel(rightRel),
-    summary: `主牌「${center}」與左右元素（${left}／${right}）彼此既不強烈助燃也不互剋，三張牌各自扮演不同面向的獨立線索。`,
-    readingAdvice: "回到牌陣位置本身逐一閱讀，再從人物視線方向與數字進程串連整體故事。",
+    summary: `僅就元素交互來看，主牌「${center}」與左右元素（${left}／${right}）彼此既不刻意放大也不互相抵銷，屬於中性底色。`,
+    readingAdvice: "此時完全不必硬湊元素規則，直接專注於牌陣位置、人物視線方向與三張牌串起的故事脈絡即可。",
     sampleTripletIds,
   };
 }
@@ -815,6 +917,36 @@ export const ACADEMY_CURATED_RESOURCES: CuratedLearningResource[] = [
     summary: "GPL-3.0 開源 1909 偉特塔羅應用，實作離線每日一牌、正逆位配置與 JSON 占卜日誌匯出。",
     takeaway: "驗證 100% 本地優先隱私與純離線學習體驗的最佳實務。",
     url: "https://github.com/wanderwildwood/tarot",
+  },
+  {
+    id: "gh-tarot-arcana",
+    kind: "open-source",
+    title: "Tarot Arcana — Context-Guarded RWS Reading App",
+    authorOrRepo: "github.com/julianduque/tarot-arcana",
+    tier: "語境守護",
+    summary: "現代 Next.js 開源偉特塔羅應用，結合 1910 A.E. Waite 公版原典、牌陣脈絡與解讀邊界守護機制。",
+    takeaway: "啟發學院「提問改寫教練」與「找碴避坑」測驗的語境優先與防過度斷言設計。",
+    url: "https://github.com/julianduque/tarot-arcana",
+  },
+  {
+    id: "gh-ootk-thoth",
+    kind: "open-source",
+    title: "Opening of the Key — Golden Dawn Dignity Engine",
+    authorOrRepo: "github.com/hampshirecottage-ai/ootk-thoth-engine",
+    tier: "尊貴演算法",
+    summary: "專注黃金黎明體系元素尊貴、黃道旬度與 Liber 777 對應之開源計算引擎，完整拆解多牌交互權重。",
+    takeaway: "協助釐清「元素尊貴屬輔助權重層、須置於牌位與牌面原義之後」的教學分層。",
+    url: "https://github.com/hampshirecottage-ai/ootk-thoth-engine",
+  },
+  {
+    id: "gh-king7d-tarot",
+    kind: "open-source",
+    title: "King7D Multi-Spread & Elemental Balance Engine",
+    authorOrRepo: "github.com/King7D/Tarot",
+    tier: "多維解盤",
+    summary: "開源多牌陣解讀引擎，將單牌牌義、正逆方向、元素分布與數字進程分層拆解呈現。",
+    takeaway: "啟發學院「四元素過旺 vs 缺失全景診斷表」與分層解牌檢核架構。",
+    url: "https://github.com/King7D/Tarot",
   },
 ];
 

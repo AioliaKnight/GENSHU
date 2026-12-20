@@ -9,6 +9,7 @@ import {
   ELEMENT_TEN_PAIRS_MATRIX,
   ELEMENTAL_BALANCE_GUIDE,
   evaluateElementalDignity,
+  READING_PRIORITY_HIERARCHY,
   REVERSED_NINE_VISUAL_GUIDE,
   type DignityElement,
   type ElementPairCategory,
@@ -521,16 +522,73 @@ export function ReversedNineVisualSection() {
           <div>
             <div className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-[var(--accent-starlight)]">
               <Compass className="w-3.5 h-3.5" />
-              黃金黎明元素尊貴實驗室
+              單點觀念練習：黃金黎明「元素尊貴」（輔助層）
             </div>
             <h3 className="text-[16px] font-serif-editorial font-semibold text-[var(--text-main)] mt-0.5">
-              三牌並排互動試算器（左牌 × 主牌 × 右牌）
+              三牌並排互動練習（專練左右元素強弱 · 非唯一判定依據）
             </h3>
             <p className="text-[13px] text-[var(--text-secondary)] mt-1 leading-[1.7]">
-              黃金黎明體系主張「單張牌的能量狀態取決於左右鄰牌的元素支持或牽制」。自由切換三張牌的元素，即時觀察中間主牌的能量如何被強化或削弱。
+              這個互動畫面刻意把「元素尊貴」抽出來單獨練習，幫助你看懂左右鄰牌元素如何支持或牽制中間主牌的推進流暢度。
             </p>
           </div>
-          <span className="pill-gold text-[11.5px] shrink-0">火風友善 · 水土友善 · 火水/風土相剋</span>
+          <span className="pill-gold text-[11.5px] shrink-0">輔助校準層 · 火風友善 · 水土友善</span>
+        </div>
+
+        {/* Explicit Pedagogical Boundary Callout + 4-Tier Reading Priority Ladder */}
+        <div className="rounded-xl bg-[#b04038]/6 border border-[#b04038]/30 p-3.5 sm:p-4 space-y-3">
+          <div className="flex items-start gap-2">
+            <ShieldAlert className="w-4 h-4 text-[#b04038] shrink-0 mt-0.5" />
+            <div className="space-y-1">
+              <div className="text-[13.5px] font-semibold text-[#b04038]">
+                重要觀念提醒：實戰解牌絕不能只靠「元素尊貴」，它也不是最主要的判定來源
+              </div>
+              <p className="text-[12.5px] leading-[1.7] text-[var(--text-secondary)]">
+                解牌時永遠先看「提問與牌位」及「1909 牌面本身的圖像故事」，元素尊貴只排在第四順位，用來補充觀察能量流動順不順暢、節奏快或慢，絕不可單憑兩側元素相剋就推翻原牌義。
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+            {READING_PRIORITY_HIERARCHY.map((tier) => (
+              <div
+                key={tier.rank}
+                className={`rounded-xl p-2.5 border text-[12px] leading-[1.55] space-y-1 ${
+                  tier.isCurrentFocus
+                    ? "bg-[#284664] text-[#f7f2e8] border-[#c9a66b]/60"
+                    : "bg-[var(--bg-card)] text-[var(--text-main)] border-[var(--border-subtle)]"
+                }`}
+              >
+                <div className="flex items-center justify-between gap-1.5">
+                  <span
+                    className={`font-mono text-[11px] font-semibold px-1.5 py-0.5 rounded ${
+                      tier.isCurrentFocus
+                        ? "bg-[#c9a66b]/25 text-[#f7f2e8]"
+                        : "bg-[var(--bg-reading-well)] text-[var(--accent-starlight)]"
+                    }`}
+                  >
+                    順位 {tier.rank}
+                  </span>
+                  <span
+                    className={`text-[10.5px] font-medium ${
+                      tier.isCurrentFocus ? "text-[#e8d5b3]" : "text-[var(--text-muted)]"
+                    }`}
+                  >
+                    {tier.weightLabel}
+                  </span>
+                </div>
+                <div className="font-semibold text-[12.5px] leading-snug">
+                  {tier.title}
+                </div>
+                <p
+                  className={`text-[11.5px] leading-[1.55] ${
+                    tier.isCurrentFocus ? "text-[#f7f2e8]/85" : "text-[var(--text-secondary)]"
+                  }`}
+                >
+                  {tier.desc}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
 
         {/* 6 Classic Golden Dawn Triplet Presets */}

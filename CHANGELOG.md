@@ -1,5 +1,13 @@
 # Changelog
 
+## [v12.217] - 2026-12-21
+### Added
+- **明確界定「元素尊貴」教學定位與實戰解牌四層權重階梯（`academyCurriculumDB.ts`、`ReversedNineVisualSection.tsx`）**：
+  - 於「三牌並排元素尊貴練習」頂部增設明確教學邊界說明與**四層解牌權重階梯**（01 提問語境 × 牌位角色 → 02 1909 牌面圖像 × 原典牌義 × 人物視線 → 03 大牌佔比 × 數字進程 × 逆位九式 → 04 輔助校準：元素尊貴），強調元素尊貴僅用於輔助觀察能量順暢度與阻力，絕非唯一或最主要的判定來源；同步調整三牌試算回饋語氣為「輔助觀察」。
+- **參考 GitHub 開源塔羅訓練器新增「找碴避坑」第 11 種測驗與「提問改寫教練」（`academyQuizDB.ts`、`AcademyView.tsx`、`AcademyResourcesLab.tsx`）**：
+  - 新增 **12 題長度平衡「找碴避坑（Spot the Misreading）」題庫**（`ACADEMY_INTRUDER_BANK`，精編認證總題庫擴充至 **102 題**、11 大模式），專門訓練揪出「過度依賴元素尊貴推翻原牌義」「逆位一律當壞牌」「忽略牌位角色」「確認偏誤」與「諮詢倫理越界」等高頻誤區；同步升級 10 題段位考涵蓋 **8 大認證維度** 並全面套用選項確定性洗牌。
+  - 於「牌陣資源」新增互動式**「提問改寫教練（Before → After）」**（愛情、職涯、二選一、人際界線、自我覺察 5 大情境對照＋一鍵開牌）並擴充 `julianduque/tarot-arcana`、`hampshirecottage-ai/ootk-thoth-engine`、`King7D/Tarot` 開源研究參考（`SW v53`）。
+
 ## [v12.216] - 2026-12-21
 ### Added
 - **記憶翻卡新增「隨機出現」洗牌練習模式（`FlashcardLabSection.tsx`）**：
