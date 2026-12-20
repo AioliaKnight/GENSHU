@@ -1,10 +1,12 @@
 import type {
-  DrawnTarotCard,
   ElementName,
   NatalChartResult,
   NatalTarotSummary,
   TarotSpreadId,
 } from "@/lib/types";
+import type { TarotRitualTone, TarotSoundscapeId } from "./soundscapeEngine";
+
+export type { TarotRitualTone, TarotSoundscapeId };
 
 export type TarotAppTab =
   | "today"
@@ -22,15 +24,17 @@ export interface TarotAppSettings {
   readingDepth: TarotReadingDepth;
   enableSound: boolean;
   enableHaptics: boolean;
-  enableSplash: boolean;
+  ambientTrack: TarotSoundscapeId;
+  ambientVolume: number;
 }
 
 export const DEFAULT_TAROT_SETTINGS: TarotAppSettings = {
   allowReversed: true,
   readingDepth: "classical",
-  enableSound: false,
+  enableSound: true,
   enableHaptics: true,
-  enableSplash: true,
+  ambientTrack: "singing_bowl",
+  ambientVolume: 0.45,
 };
 
 export interface TarotJournalCardSnapshot {
@@ -69,7 +73,10 @@ export interface TarotPlatformAdapter {
   setItem(key: string, value: string): Promise<void>;
   removeItem(key: string): Promise<void>;
   haptic(style: "light" | "medium" | "selection"): Promise<void>;
-  playTone(kind: "shuffle" | "flip" | "chime"): void;
+  playTone(kind: TarotRitualTone): void;
+  startAmbient(track: TarotSoundscapeId, volume: number): void;
+  stopAmbient(): void;
+  setAmbientVolume(volume: number): void;
   hideNativeSplash(): Promise<void>;
   configureStatusBarDark(): Promise<void>;
   shareText(payload: { title: string; text: string; url?: string }): Promise<boolean>;

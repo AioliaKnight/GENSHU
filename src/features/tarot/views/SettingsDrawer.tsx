@@ -3,17 +3,21 @@
 import React from "react";
 import { useTarotApp } from "../app/TarotProvider";
 import { TAROT_APP_CONFIG } from "../app/standaloneConfig";
+import { TAROT_SOUNDSCAPE_CATALOG } from "../platform/soundscapeEngine";
 import { TarotLogo } from "../brand/TarotLogo";
-import { ExternalLink, Play, Smartphone, X } from "lucide-react";
+import { ExternalLink, Music, Smartphone, Volume2, VolumeX, X } from "lucide-react";
 
 export function SettingsDrawer() {
   const {
     mode,
     settings,
     updateSettings,
+    ambientPlaying,
+    toggleAmbient,
+    selectAmbientTrack,
+    setAmbientVolume,
     settingsOpen,
     setSettingsOpen,
-    triggerReplaySplash,
     platform,
   } = useTarotApp();
 
@@ -45,7 +49,88 @@ export function SettingsDrawer() {
             </button>
           </div>
 
-          {/* Toggle Options */}
+          {/* Healing Soundscape Section */}
+          <div className="space-y-2.5">
+            <div className="flex items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[var(--text-main)]">
+                <Music className="w-3.5 h-3.5 text-[var(--accent-starlight)]" />
+                療癒心靈聲景（純離線合成）
+              </span>
+              <button
+                type="button"
+                onClick={toggleAmbient}
+                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11.5px] font-medium border transition-colors ${
+                  ambientPlaying
+                    ? "bg-[#284664] text-[#f7f3eb] border-[#c9a66b]/40"
+                    : "bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] border-[var(--border-subtle)]"
+                }`}
+              >
+                {ambientPlaying ? (
+                  <>
+                    <Volume2 className="w-3 h-3" />
+                    播放中
+                  </>
+                ) : (
+                  <>
+                    <VolumeX className="w-3 h-3" />
+                    已靜音
+                  </>
+                )}
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 gap-2">
+              {TAROT_SOUNDSCAPE_CATALOG.map((track) => {
+                const selected = settings.ambientTrack === track.id;
+                return (
+                  <button
+                    key={track.id}
+                    type="button"
+                    onClick={() => selectAmbientTrack(track.id)}
+                    className={`text-left rounded-xl p-3 border transition-colors ${
+                      selected
+                        ? "border-[var(--accent-starlight)] bg-[var(--accent-starlight-bg)]"
+                        : "border-[var(--border-subtle)] bg-[var(--bg-reading-well)] hover:border-[var(--border-strong)]"
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[12.5px] font-semibold text-[var(--text-main)]">
+                        {track.label}
+                      </span>
+                      {selected && ambientPlaying && (
+                        <span className="text-[10.5px] font-medium text-[var(--accent-starlight)]">
+                          聆聽中
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-[11.5px] text-[var(--text-muted)] mt-0.5 leading-snug">
+                      {track.desc}
+                    </p>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Volume Slider */}
+            <div className="rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] px-3 py-2.5">
+              <div className="flex items-center justify-between text-[11.5px] text-[var(--text-secondary)] mb-1.5">
+                <span>聲景音量</span>
+                <span className="tabular-nums">{Math.round(settings.ambientVolume * 100)}%</span>
+              </div>
+              <input
+                type="range"
+                min={5}
+                max={100}
+                step={5}
+                value={Math.round(settings.ambientVolume * 100)}
+                onChange={(e) => setAmbientVolume(Number(e.target.value) / 100)}
+                className="w-full accent-[#284664] cursor-pointer"
+                aria-label="療癒聲景音量"
+              />
+            </div>
+          </div>
+
+          {/* Core Reading & Feedback Toggles */}
           <div className="space-y-2.5">
             <ToggleRow
               label="預設啟用逆位牌"
@@ -54,14 +139,8 @@ export function SettingsDrawer() {
               onChange={(v) => updateSettings({ allowReversed: v })}
             />
             <ToggleRow
-              label="儀式觸覺回饋（Haptics）"
-              desc="行動端／Capacitor 原生洗牌與翻牌震動提示"
-              checked={settings.enableHaptics}
-              onChange={(v) => updateSettings({ enableHaptics: v })}
-            />
-            <ToggleRow
-              label="輕量儀式音效（Web Audio）"
-              desc="零外部音檔負擔，純前端合成翻牌與靜心鐘聲"
+              label="抽牌與翻牌音效"
+              desc="洗牌紙聲、翻牌微響與完成占卜時的 432Hz 頌缽鐘鳴"
               checked={settings.enableSound}
               onChange={(v) => {
                 updateSettings({ enableSound: v });
@@ -69,25 +148,12 @@ export function SettingsDrawer() {
               }}
             />
             <ToggleRow
-              label="顯示 App 啟動動畫"
-              desc="首次進入時播放品牌啟動動畫"
-              checked={settings.enableSplash}
-              onChange={(v) => updateSettings({ enableSplash: v })}
+              label="觸覺回饋（Haptics）"
+              desc="行動端洗牌與翻牌震動提示"
+              checked={settings.enableHaptics}
+              onChange={(v) => updateSettings({ enableHaptics: v })}
             />
           </div>
-
-          {/* Replay Splash */}
-          <button
-            type="button"
-            onClick={() => {
-              setSettingsOpen(false);
-              triggerReplaySplash();
-            }}
-            className="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] text-[12.5px] font-medium text-[var(--text-main)] hover:border-[var(--accent-starlight)] hover:text-[var(--accent-starlight)] transition-colors"
-          >
-            <Play className="w-3.5 h-3.5" />
-            預覽重播啟動載入動畫
-          </button>
 
           {/* Standalone Route Switch */}
           {mode === "embedded" && (

@@ -1,5 +1,11 @@
 # Changelog
 
+## [v12.195] - 2026-12-20
+- **GENSHU | TAROT 療癒心靈音樂音效引擎上線與設定精簡**：
+  - **刪除多餘設定**：移除 `SettingsDrawer.tsx` 與 `TarotProvider.tsx` 中無實用意義的「顯示啟動動畫」開關與「預覽重播啟動動畫」按鈕，啟動頁僅於獨立全螢幕 `/tarot-app` 首次進入時靜默呈現一次。
+  - **純離線療癒心靈聲景引擎（`src/features/tarot/platform/soundscapeEngine.ts`）**：零外部音檔負擔、Capacitor 飛航模式 100% 離線可用，內建三款即時生成背景音樂——**頌缽靜心（432Hz 泛音與柔和鐘鳴）**、**星夜弦音（五聲調式呼吸濾波墊音）**、**細雨書房（窗雨粉紅噪聲與水滴泛音）**，並支援 0.5s 無爆音淡入淡出與獨立音量滑桿。
+  - **真實手感儀式音效與抽牌前靜心引導**：實作洗牌紙聲（`shuffle`）、翻牌微響（`flip`）、432Hz 鐘鳴（`chime`）與呼吸引導音（`breath`）；頁首加入一鍵靜心音樂開關，`TodayView` 新增「12 秒抽牌前靜心呼吸（吸 4 秒／停 3 秒／吐 5 秒）」與三款聲景快捷切換列（`SW v30`）。
+
 ## [v12.194] - 2026-12-20
 - **主 APP 首頁、落地頁與 PWA 捷徑全面連動新版 GENSHU | TAROT 圓形紅寶石標誌**：
   - 升級共用元件 `BrandEmblem`（`kiln="tarot"`）與 `SUB_BRAND_KILN_PALETTE.tarot`（`#182635` 星夜深靛 × `GENSHU | TAROT`），自動連動更新主 APP 首頁子品牌專館入口（`AppHomeClient.tsx`）與行銷首頁 APP 04 卡片（`LandingPageClient.tsx`）。

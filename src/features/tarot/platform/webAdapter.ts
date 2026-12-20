@@ -1,70 +1,13 @@
 import { getCapacitorPlugins, getCapacitorRuntime } from "./capacitorBridge";
+import {
+  playTarotRitualTone,
+  setTarotAmbientVolume,
+  startTarotAmbient,
+  stopTarotAmbient,
+  type TarotRitualTone,
+  type TarotSoundscapeId,
+} from "./soundscapeEngine";
 import type { TarotPlatformAdapter } from "./types";
-
-let sharedAudioCtx: AudioContext | null = null;
-
-function getAudioContext(): AudioContext | null {
-  if (typeof window === "undefined") return null;
-  const Ctx =
-    window.AudioContext ||
-    (window as unknown as { webkitAudioContext?: typeof AudioContext })
-      .webkitAudioContext;
-  if (!Ctx) return null;
-  if (!sharedAudioCtx) {
-    try {
-      sharedAudioCtx = new Ctx();
-    } catch {
-      return null;
-    }
-  }
-  if (sharedAudioCtx.state === "suspended") {
-    sharedAudioCtx.resume().catch(() => {});
-  }
-  return sharedAudioCtx;
-}
-
-function synthesizeRitualTone(kind: "shuffle" | "flip" | "chime"): void {
-  const ctx = getAudioContext();
-  if (!ctx) return;
-  try {
-    const now = ctx.currentTime;
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-
-    if (kind === "chime") {
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(528, now);
-      osc.frequency.exponentialRampToValueAtTime(792, now + 0.35);
-      gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.linearRampToValueAtTime(0.045, now + 0.04);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.55);
-      osc.start(now);
-      osc.stop(now + 0.58);
-    } else if (kind === "flip") {
-      osc.type = "triangle";
-      osc.frequency.setValueAtTime(310, now);
-      osc.frequency.exponentialRampToValueAtTime(460, now + 0.09);
-      gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.linearRampToValueAtTime(0.035, now + 0.015);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.12);
-      osc.start(now);
-      osc.stop(now + 0.13);
-    } else {
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(220, now);
-      osc.frequency.exponentialRampToValueAtTime(160, now + 0.07);
-      gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.linearRampToValueAtTime(0.025, now + 0.01);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.08);
-      osc.start(now);
-      osc.stop(now + 0.09);
-    }
-  } catch {
-    // Ignore audio context autoplay restrictions
-  }
-}
 
 export function createTarotPlatformAdapter(): TarotPlatformAdapter {
   const runtime = getCapacitorRuntime();
@@ -153,8 +96,20 @@ export function createTarotPlatformAdapter(): TarotPlatformAdapter {
       }
     },
 
-    playTone(kind: "shuffle" | "flip" | "chime"): void {
-      synthesizeRitualTone(kind);
+    playTone(kind: TarotRitualTone): void {
+      playTarotRitualTone(kind);
+    },
+
+    startAmbient(track: TarotSoundscapeId, volume: number): void {
+      startTarotAmbient(track, volume);
+    },
+
+    stopAmbient(): void {
+      stopTarotAmbient();
+    },
+
+    setAmbientVolume(volume: number): void {
+      setTarotAmbientVolume(volume);
     },
 
     async hideNativeSplash(): Promise<void> {
@@ -173,7 +128,7 @@ export function createTarotPlatformAdapter(): TarotPlatformAdapter {
       if (statusBar) {
         try {
           await statusBar.setStyle({ style: "DARK" });
-          await statusBar.setBackgroundColor({ color: "#0C0B0A" });
+          await statusBar.setBackgroundColor({ color: "#182635" });
         } catch {
           // Ignore
         }

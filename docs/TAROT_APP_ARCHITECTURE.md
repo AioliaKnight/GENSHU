@@ -17,7 +17,8 @@ src/features/tarot/
 ├── platform/                  # Web / PWA / Capacitor 跨平台適配層
 │   ├── types.ts               # Storage / Haptics / Share / Audio / AstroBridge 統一介面
 │   ├── capacitorBridge.ts     # Capacitor 執行環境偵測與原生插件安全掛鉤（無插件時自動降級）
-│   └── webAdapter.ts          # 瀏覽器與 PWA 實作（localStorage、Web Audio 儀式音效、PNG 匯出）
+│   ├── soundscapeEngine.ts    # 純離線 Web Audio 療癒心靈聲景（432Hz 頌缽靜心／星夜弦音／細雨書房）與翻牌／洗牌／鐘鳴／呼吸引導音效
+│   └── webAdapter.ts          # 瀏覽器與 PWA 實作（localStorage、療癒聲景控制、PNG 匯出）
 ├── brand/                     # GENSHU | TAROT 專屬品牌資產元件
 │   ├── TarotLogo.tsx          # 向量品牌字標（徽章版／橫式 GENSHU | TAROT／浮水印版）
 │   └── TarotSplashLoader.tsx  # 1.15s 純平面官窯深花青靛（#284664）× 宋代塔羅牌框雙星 × 圓相太極 × 紅寶石樞眼（#b82931）啟動動畫（跟隨母站即時 --bg-page 陽／陰畫布）
@@ -26,7 +27,7 @@ src/features/tarot/
 │   ├── AtlasView.tsx          # 牌典：全頁式 78 張典藏牌檢索、正逆位翻面與原典象徵解析
 │   ├── AcademyView.tsx        # 學院：新手 3 分鐘導覽、愚人之旅、四元素、宮廷牌與互動認牌測驗
 │   ├── JournalView.tsx        # 日誌：占卜紀錄、復盤筆記、近 30 天元素與常抽牌統計、JSON 備份
-│   └── SettingsDrawer.tsx     # 偏好設定：逆位開關、解讀深度、音效／觸覺／啟動動畫與離線狀態
+│   └── SettingsDrawer.tsx     # 偏好設定：三款療癒聲景與音量滑桿、抽牌音效、觸覺回饋與逆位開關（已移除多餘啟動動畫設定）
 └── app/
     ├── standaloneConfig.ts    # 子品牌常數、Icon 路徑與 Capacitor 打包配置
     ├── TarotProvider.tsx      # 設定、占卜日誌、五分頁導覽與 PlatformAdapter Context

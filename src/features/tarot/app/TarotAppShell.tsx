@@ -5,6 +5,7 @@ import { TarotProvider, useTarotApp } from "./TarotProvider";
 import { TAROT_APP_CONFIG } from "./standaloneConfig";
 import { TarotLogo } from "../brand/TarotLogo";
 import { TarotSplashLoader } from "../brand/TarotSplashLoader";
+import { TAROT_SOUNDSCAPE_CATALOG } from "../platform/soundscapeEngine";
 import { TodayView } from "../views/TodayView";
 import { AtlasView } from "../views/AtlasView";
 import { AcademyView } from "../views/AcademyView";
@@ -27,6 +28,8 @@ import {
   NotebookPen,
   Settings,
   Sun,
+  Volume2,
+  VolumeX,
 } from "lucide-react";
 
 const NAV_ITEMS: Array<{
@@ -47,8 +50,9 @@ function TarotAppShellInner() {
     activeTab,
     setActiveTab,
     settings,
+    ambientPlaying,
+    toggleAmbient,
     setSettingsOpen,
-    replaySplashNonce,
     platform,
     hostBridge,
     quickStartPreset,
@@ -103,6 +107,10 @@ function TarotAppShellInner() {
     });
   };
 
+  const activeTrackLabel =
+    TAROT_SOUNDSCAPE_CATALOG.find((t) => t.id === settings.ambientTrack)?.label ??
+    "療癒聲景";
+
   return (
     <div
       className={`w-full ${
@@ -111,14 +119,10 @@ function TarotAppShellInner() {
           : ""
       }`}
     >
-      {/* Launch / Splash Animation */}
-      <TarotSplashLoader
-        key={replaySplashNonce}
-        enabled={settings.enableSplash || replaySplashNonce > 0}
-        forceShow={replaySplashNonce > 0}
-      />
+      {/* Standalone-only first-launch splash (zero settings clutter) */}
+      <TarotSplashLoader enabled={mode === "standalone"} />
 
-      {/* CIS v7.5 Harmonized Sub-Brand Header Bar (Zero-Shadow Xuan Paper / Pine-Soot Ink) */}
+      {/* CIS v7.5 Harmonized Sub-Brand Header Bar */}
       <header
         className={`antique-frame border-t-2 border-t-[var(--accent-starlight)] bg-[var(--bg-card)] px-4 py-3 sm:px-5 sm:py-3.5 mb-4 flex flex-wrap items-center justify-between gap-3 ${
           mode === "standalone"
@@ -172,6 +176,32 @@ function TarotAppShellInner() {
 
         {/* Right Utility Controls */}
         <div className="flex items-center gap-2">
+          {/* 1-Tap Healing Soundscape Toggle */}
+          <button
+            type="button"
+            onClick={toggleAmbient}
+            aria-label={ambientPlaying ? "關閉療癒背景音樂" : "開啟療癒背景音樂"}
+            title={
+              ambientPlaying
+                ? `正在播放：${activeTrackLabel}（點擊靜音）`
+                : `開啟療癒背景音樂（${activeTrackLabel}）`
+            }
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-[12px] font-medium transition-colors ${
+              ambientPlaying
+                ? "border-[var(--accent-starlight)] bg-[var(--accent-starlight-bg)] text-[var(--accent-starlight)]"
+                : "border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:border-[var(--border-strong)]"
+            }`}
+          >
+            {ambientPlaying ? (
+              <Volume2 className="w-3.5 h-3.5" />
+            ) : (
+              <VolumeX className="w-3.5 h-3.5" />
+            )}
+            <span className="hidden lg:inline">
+              {ambientPlaying ? activeTrackLabel : "靜心音樂"}
+            </span>
+          </button>
+
           {mode === "standalone" && (
             <button
               type="button"
@@ -183,6 +213,7 @@ function TarotAppShellInner() {
               {isInkTheme ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
             </button>
           )}
+
           {mode === "embedded" && (
             <a
               href={TAROT_APP_CONFIG.standalonePath}
@@ -193,6 +224,7 @@ function TarotAppShellInner() {
               獨立 APP
             </a>
           )}
+
           <button
             type="button"
             onClick={() => setSettingsOpen(true)}
@@ -234,7 +266,7 @@ function TarotAppShellInner() {
         {activeTab === "journal" && <JournalView />}
       </main>
 
-      {/* Mobile Native-Feel Bottom 5-Tab Navigation Bar (Capacitor Safe-Area Ready, CIS v7.5) */}
+      {/* Mobile Native-Feel Bottom 5-Tab Navigation Bar */}
       <nav
         aria-label="行動端塔羅導覽"
         className="md:hidden fixed bottom-0 inset-x-0 z-50 border-t border-[var(--border-strong)] bg-[var(--bg-card)]/95 backdrop-blur-md"

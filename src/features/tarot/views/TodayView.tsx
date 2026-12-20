@@ -1,8 +1,9 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { DailyTarotCard } from "@/components/panels/tarot/DailyTarotCard";
 import { getTarotArtworkPath } from "../core";
+import { TAROT_SOUNDSCAPE_CATALOG } from "../platform/soundscapeEngine";
 import { useTarotApp } from "../app/TarotProvider";
 import type { TarotSpreadId } from "@/lib/types";
 import {
@@ -14,6 +15,9 @@ import {
   NotebookPen,
   Scale,
   Sparkles,
+  Volume2,
+  VolumeX,
+  Wind,
 } from "lucide-react";
 
 const QUICK_SCENARIOS: Array<{
@@ -58,21 +62,136 @@ const QUICK_SCENARIOS: Array<{
   },
 ];
 
+const BREATH_PHASES = [
+  { label: "緩緩吸氣", sec: 4, hint: "在心中默念此刻最想釐清的問題" },
+  { label: "輕柔停留", sec: 3, hint: "讓思緒沉澱，感受當下狀態" },
+  { label: "慢慢吐氣", sec: 5, hint: "放下預設立場，準備迎接牌面訊息" },
+] as const;
+
 export function TodayView() {
   const {
     hostBridge,
     journal,
+    settings,
+    ambientPlaying,
+    toggleAmbient,
+    selectAmbientTrack,
     setActiveTab,
     launchQuickDivination,
+    platform,
   } = useTarotApp();
+
+  const [breathing, setBreathing] = useState(false);
+  const [breathStep, setBreathStep] = useState(0);
+  const [breathSecLeft, setBreathSecLeft] = useState<number>(BREATH_PHASES[0].sec);
+
+  useEffect(() => {
+    if (!breathing) return;
+    const timer = window.setInterval(() => {
+      setBreathSecLeft((prev) => {
+        if (prev > 1) return prev - 1;
+        setBreathStep((step) => {
+          const nextStep = (step + 1) % BREATH_PHASES.length;
+          if (nextStep === 0) {
+            setBreathing(false);
+            if (settings.enableSound) platform.playTone("chime");
+            return 0;
+          }
+          if (settings.enableSound) platform.playTone("breath");
+          setBreathSecLeft(BREATH_PHASES[nextStep].sec);
+          return nextStep;
+        });
+        return 1;
+      });
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, [breathing, platform, settings.enableSound]);
+
+  const handleToggleBreath = () => {
+    if (breathing) {
+      setBreathing(false);
+      return;
+    }
+    setBreathStep(0);
+    setBreathSecLeft(BREATH_PHASES[0].sec);
+    setBreathing(true);
+    if (settings.enableSound) platform.playTone("breath");
+  };
 
   const userSeed = `${hostBridge.natalTarot?.soulCard?.number ?? "0"}|${hostBridge.natalTarot?.yearCard?.number ?? "0"}|${hostBridge.natalChart?.sunSign ?? "genshu-tarot"}`;
   const latestEntry = journal[0];
+  const currentPhase = BREATH_PHASES[breathStep];
 
   return (
     <div className="space-y-5">
       {/* Daily Tarot Ritual Hero */}
       <DailyTarotCard userSeed={userSeed} />
+
+      {/* Pre-Draw Centering & Healing Soundscape Strip */}
+      <section className="surface-card rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div className="flex items-start gap-3 min-w-0">
+          <button
+            type="button"
+            onClick={handleToggleBreath}
+            className={`w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 transition-colors ${
+              breathing
+                ? "bg-[#284664] text-[#f7f3eb] border-[#c9a66b]/50"
+                : "bg-[var(--bg-reading-well)] text-[var(--accent-starlight)] border-[var(--border-strong)] hover:border-[var(--accent-starlight)]"
+            }`}
+            aria-label={breathing ? "結束靜心呼吸" : "開始 12 秒抽牌前靜心呼吸"}
+          >
+            <Wind className="w-4 h-4" />
+          </button>
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
+              <h2 className="text-[14.5px] font-serif-editorial font-semibold text-[var(--text-main)]">
+                {breathing
+                  ? `${currentPhase.label}（${breathSecLeft} 秒）`
+                  : "抽牌前靜心呼吸與療癒聲景"}
+              </h2>
+              <button
+                type="button"
+                onClick={handleToggleBreath}
+                className="text-[11.5px] font-medium text-[var(--accent-starlight)] hover:underline"
+              >
+                {breathing ? "結束引導" : "開始 12 秒收心呼吸"}
+              </button>
+            </div>
+            <p className="text-[12px] text-[var(--text-secondary)] mt-0.5 leading-relaxed">
+              {breathing
+                ? currentPhase.hint
+                : "開啟 432Hz 頌缽、星夜弦音或細雨書房背景聲景，在安靜節奏中進行抽牌與閱讀。"}
+            </p>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+          {TAROT_SOUNDSCAPE_CATALOG.map((track) => {
+            const active = ambientPlaying && settings.ambientTrack === track.id;
+            return (
+              <button
+                key={track.id}
+                type="button"
+                onClick={() =>
+                  active ? toggleAmbient() : selectAmbientTrack(track.id)
+                }
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[12px] font-medium border transition-colors ${
+                  active
+                    ? "bg-[#284664] text-[#f7f3eb] border-[#c9a66b]/45"
+                    : "bg-[var(--bg-reading-well)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:border-[var(--border-strong)] hover:text-[var(--text-main)]"
+                }`}
+              >
+                {active ? (
+                  <Volume2 className="w-3.5 h-3.5" />
+                ) : (
+                  <VolumeX className="w-3.5 h-3.5 opacity-60" />
+                )}
+                {track.label}
+              </button>
+            );
+          })}
+        </div>
+      </section>
 
       {/* Guided Quick-Start Scenarios */}
       <section className="surface-card rounded-2xl p-4 sm:p-5">

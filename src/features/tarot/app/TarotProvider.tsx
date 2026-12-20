@@ -19,6 +19,7 @@ import {
   type TarotHostBridge,
   type TarotJournalEntry,
   type TarotPlatformAdapter,
+  type TarotSoundscapeId,
 } from "../platform/types";
 
 export interface TarotQuickStartPreset {
@@ -33,6 +34,10 @@ interface TarotContextValue {
   setActiveTab: (tab: TarotAppTab) => void;
   settings: TarotAppSettings;
   updateSettings: (patch: Partial<TarotAppSettings>) => void;
+  ambientPlaying: boolean;
+  toggleAmbient: () => void;
+  selectAmbientTrack: (track: TarotSoundscapeId) => void;
+  setAmbientVolume: (volume: number) => void;
   journal: TarotJournalEntry[];
   addJournalEntry: (entry: Omit<TarotJournalEntry, "id" | "createdAt">) => void;
   updateJournalEntry: (
@@ -46,8 +51,6 @@ interface TarotContextValue {
   consumeQuickStartPreset: () => void;
   settingsOpen: boolean;
   setSettingsOpen: (open: boolean) => void;
-  replaySplashNonce: number;
-  triggerReplaySplash: () => void;
   platform: TarotPlatformAdapter;
   hostBridge: TarotHostBridge;
 }
@@ -68,11 +71,11 @@ export function TarotProvider({
   const platform = useMemo(() => createTarotPlatformAdapter(), []);
   const [activeTab, setActiveTabState] = useState<TarotAppTab>(initialTab);
   const [settings, setSettings] = useState<TarotAppSettings>(DEFAULT_TAROT_SETTINGS);
+  const [ambientPlaying, setAmbientPlaying] = useState(false);
   const [journal, setJournal] = useState<TarotJournalEntry[]>([]);
   const [quickStartPreset, setQuickStartPreset] =
     useState<TarotQuickStartPreset | null>(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
-  const [replaySplashNonce, setReplaySplashNonce] = useState(0);
 
   // Hydrate persisted settings & journal through TarotPlatformAdapter (Web or Capacitor Preferences)
   useEffect(() => {
@@ -105,6 +108,7 @@ export function TarotProvider({
     })();
     return () => {
       active = false;
+      platform.stopAmbient();
     };
   }, [platform]);
 
@@ -129,6 +133,38 @@ export function TarotProvider({
       });
     },
     [platform]
+  );
+
+  const toggleAmbient = useCallback(() => {
+    setAmbientPlaying((prev) => {
+      const next = !prev;
+      if (next) {
+        platform.startAmbient(settings.ambientTrack, settings.ambientVolume);
+      } else {
+        platform.stopAmbient();
+      }
+      return next;
+    });
+  }, [platform, settings.ambientTrack, settings.ambientVolume]);
+
+  const selectAmbientTrack = useCallback(
+    (track: TarotSoundscapeId) => {
+      updateSettings({ ambientTrack: track });
+      setAmbientPlaying(true);
+      platform.startAmbient(track, settings.ambientVolume);
+    },
+    [platform, settings.ambientVolume, updateSettings]
+  );
+
+  const setAmbientVolume = useCallback(
+    (volume: number) => {
+      const clamped = Math.max(0.05, Math.min(1, volume));
+      updateSettings({ ambientVolume: clamped });
+      if (ambientPlaying) {
+        platform.setAmbientVolume(clamped);
+      }
+    },
+    [ambientPlaying, platform, updateSettings]
   );
 
   const persistJournal = useCallback(
@@ -194,18 +230,17 @@ export function TarotProvider({
 
   const launchQuickDivination = useCallback(
     (spreadId: TarotSpreadId, question: string) => {
+      if (settings.enableSound) {
+        platform.playTone("shuffle");
+      }
       setQuickStartPreset({ spreadId, question, nonce: Date.now() });
       setActiveTab("divination");
     },
-    [setActiveTab]
+    [platform, setActiveTab, settings.enableSound]
   );
 
   const consumeQuickStartPreset = useCallback(() => {
     setQuickStartPreset(null);
-  }, []);
-
-  const triggerReplaySplash = useCallback(() => {
-    setReplaySplashNonce((n) => n + 1);
   }, []);
 
   const value = useMemo<TarotContextValue>(
@@ -215,6 +250,10 @@ export function TarotProvider({
       setActiveTab,
       settings,
       updateSettings,
+      ambientPlaying,
+      toggleAmbient,
+      selectAmbientTrack,
+      setAmbientVolume,
       journal,
       addJournalEntry,
       updateJournalEntry,
@@ -225,8 +264,6 @@ export function TarotProvider({
       consumeQuickStartPreset,
       settingsOpen,
       setSettingsOpen,
-      replaySplashNonce,
-      triggerReplaySplash,
       platform,
       hostBridge,
     }),
@@ -236,6 +273,10 @@ export function TarotProvider({
       setActiveTab,
       settings,
       updateSettings,
+      ambientPlaying,
+      toggleAmbient,
+      selectAmbientTrack,
+      setAmbientVolume,
       journal,
       addJournalEntry,
       updateJournalEntry,
@@ -245,8 +286,6 @@ export function TarotProvider({
       launchQuickDivination,
       consumeQuickStartPreset,
       settingsOpen,
-      replaySplashNonce,
-      triggerReplaySplash,
       platform,
       hostBridge,
     ]

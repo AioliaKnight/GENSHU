@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
+import { useTarotApp } from "../app/TarotProvider";
 import {
   getCardKabbalahProfile,
   getMinorNumerologyStage,
@@ -30,6 +31,7 @@ const SUIT_TABS: Array<{ id: "all" | TarotSuit; label: string }> = [
 ];
 
 export function AtlasView() {
+  const { settings, platform } = useTarotApp();
   const [query, setQuery] = useState("");
   const [suitFilter, setSuitFilter] = useState<"all" | TarotSuit>("all");
   const [selectedId, setSelectedId] = useState("major-0");
@@ -193,7 +195,10 @@ export function AtlasView() {
 
               <button
                 type="button"
-                onClick={() => setPreviewReversed((r) => !r)}
+                onClick={() => {
+                  if (settings.enableSound) platform.playTone("flip");
+                  setPreviewReversed((r) => !r);
+                }}
                 className="w-full inline-flex items-center justify-center gap-1.5 py-2 rounded-lg text-[12px] font-medium border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] text-[var(--text-main)] hover:border-[var(--accent-starlight)] transition-colors"
               >
                 <RotateCw className="w-3.5 h-3.5" />
