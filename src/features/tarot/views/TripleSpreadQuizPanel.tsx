@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo } from "react";
+import React, { useEffect, useMemo } from "react";
 import { getTarotArtworkPath, TAROT_78_DECK } from "../core";
 import {
   shuffleOptionsDeterministic,
@@ -38,6 +38,55 @@ export function TripleSpreadQuizPanel({
 
   const getCard = (id: string) =>
     TAROT_78_DECK.find((c) => c.id === id) || TAROT_78_DECK[0];
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.tagName === "SELECT" ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const k = e.key.toLowerCase();
+      if (selectedIndex !== null && (k === "enter" || k === "arrowright")) {
+        e.preventDefault();
+        onNext();
+        return;
+      }
+      const idxMap: Record<string, number> = {
+        "1": 0,
+        "2": 1,
+        "3": 2,
+        "4": 3,
+        a: 0,
+        b: 1,
+        c: 2,
+        d: 3,
+      };
+      if (selectedIndex === null && k in idxMap) {
+        const idx = idxMap[k];
+        if (idx < shuffled.options.length) {
+          e.preventDefault();
+          const isRight = idx === shuffled.correctIndex;
+          const isPartial =
+            shuffled.partialIndex !== undefined && idx === shuffled.partialIndex;
+          const grade: "exact" | "partial" | "wrong" = isRight
+            ? "exact"
+            : isPartial
+              ? "partial"
+              : "wrong";
+          onSelect(idx, grade, question.cards[1].cardId);
+        }
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [selectedIndex, shuffled, question, onSelect, onNext]);
 
   return (
     <div className="space-y-4">
@@ -107,17 +156,25 @@ export function TripleSpreadQuizPanel({
             ? "partial"
             : "wrong";
           let cls =
-            "border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[var(--text-main)] hover:border-[var(--border-strong)]";
+            "border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[var(--text-main)] hover:border-[var(--accent-starlight)]/60";
+          let badgeCls =
+            "bg-[var(--bg-card)] border-[var(--border-strong)] text-[var(--text-main)]";
           if (selectedIndex !== null) {
             if (isRight) {
               cls =
-                "border-[var(--accent-jade)] bg-[var(--accent-jade-bg)] text-[var(--text-main)]";
+                "border-[#3c6e67] bg-[#3c6e67]/12 text-[var(--text-main)]";
+              badgeCls = "bg-[#3c6e67] border-[#3c6e67] text-[#f7f2e8]";
             } else if (isPartial && chosen) {
               cls =
                 "border-[#c9a66b] bg-[#c9a66b]/15 text-[var(--text-main)]";
+              badgeCls = "bg-[#c9a66b] border-[#c9a66b] text-[#141311]";
             } else if (chosen) {
               cls =
-                "border-[var(--accent-cinnabar)] bg-[var(--accent-cinnabar-bg)] text-[var(--text-main)]";
+                "border-[#b04038] bg-[#b04038]/12 text-[var(--text-main)]";
+              badgeCls = "bg-[#b04038] border-[#b04038] text-[#f7f2e8]";
+            } else {
+              cls =
+                "border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[var(--text-muted)] opacity-50";
             }
           }
           return (
@@ -125,22 +182,24 @@ export function TripleSpreadQuizPanel({
               key={idx}
               type="button"
               onClick={() => onSelect(idx, grade, question.cards[1].cardId)}
-              className={`text-left px-3.5 py-3 min-h-[48px] rounded-xl border text-[13.5px] leading-[1.7] transition-colors touch-manipulation flex items-start justify-between gap-2.5 ${cls}`}
+              className={`text-left px-3.5 py-3 min-h-[48px] rounded-xl border text-[13.5px] leading-[1.7] transition-all active:scale-[0.99] touch-manipulation flex items-start justify-between gap-2.5 ${cls}`}
             >
               <div className="flex items-start gap-2.5">
-                <span className="w-6 h-6 mt-0.5 rounded-full bg-[var(--bg-card)] border border-[var(--border-strong)] text-[11.5px] font-mono font-semibold flex items-center justify-center shrink-0">
+                <span
+                  className={`w-6 h-6 mt-0.5 rounded-full border text-[11.5px] font-mono font-semibold flex items-center justify-center shrink-0 transition-colors ${badgeCls}`}
+                >
                   {OPTION_LETTERS[idx]}
                 </span>
                 <span>{opt}</span>
               </div>
               {selectedIndex !== null && isRight && (
-                <CheckCircle2 className="w-4 h-4 text-[var(--accent-jade)] shrink-0 mt-1" />
+                <CheckCircle2 className="w-4 h-4 text-[#3c6e67] shrink-0 mt-1" />
               )}
               {selectedIndex !== null && chosen && isPartial && (
                 <Award className="w-4 h-4 text-[#9c7838] shrink-0 mt-1" />
               )}
               {selectedIndex !== null && chosen && !isRight && !isPartial && (
-                <XCircle className="w-4 h-4 text-[var(--accent-cinnabar)] shrink-0 mt-1" />
+                <XCircle className="w-4 h-4 text-[#b04038] shrink-0 mt-1" />
               )}
             </button>
           );
@@ -148,19 +207,46 @@ export function TripleSpreadQuizPanel({
       </div>
 
       {selectedIndex !== null && (() => {
+        const pickedRight = selectedIndex === shuffled.correctIndex;
         const pickedPartial =
           shuffled.partialIndex !== undefined && selectedIndex === shuffled.partialIndex;
         return (
         <div
           className={`rounded-xl border p-4 space-y-3 ${
-            pickedPartial
-              ? "border-[#c9a66b]/65 bg-[#c9a66b]/10"
-              : "border-[var(--border-subtle)] bg-[var(--bg-card-elevated)]"
+            pickedRight
+              ? "border-[#3c6e67]/45 bg-[#3c6e67]/8"
+              : pickedPartial
+                ? "border-[#c9a66b]/65 bg-[#c9a66b]/10"
+                : "border-[#b04038]/40 bg-[#b04038]/8"
           }`}
         >
+          <div className="flex items-center gap-1.5 text-[13px] font-semibold">
+            {pickedRight && (
+              <>
+                <CheckCircle2 className="w-4 h-4 text-[#3c6e67]" />
+                <span className="text-[#3c6e67]">最佳整合！完整串起了三張牌的脈絡</span>
+              </>
+            )}
+            {pickedPartial && (
+              <>
+                <Award className="w-4 h-4 text-[#9c7838]" />
+                <span className="text-[#7a5a26] dark:text-[#e3c995]">
+                  合理但未全面（不算錯 · 保留連對）
+                </span>
+              </>
+            )}
+            {!pickedRight && !pickedPartial && (
+              <>
+                <XCircle className="w-4 h-4 text-[#b04038]" />
+                <span className="text-[#b04038]">
+                  這題偏離了三牌主線 · 已自動收入錯題本與記憶箱 0
+                </span>
+              </>
+            )}
+          </div>
           {pickedPartial && question.partialNote && (
-            <div className="text-[13px] leading-[1.7] text-[#7a5a26] dark:text-[#e3c995] font-medium border-l-2 border-[#c9a66b] pl-2.5">
-              合理但未全面（不算錯 · 保留連對）：{question.partialNote}
+            <div className="text-[12.5px] leading-[1.7] text-[#7a5a26] dark:text-[#e3c995] font-medium border-l-2 border-[#c9a66b] pl-2.5">
+              {question.partialNote}
             </div>
           )}
           <div className="flex items-start gap-2.5 text-[13.5px] leading-[1.75] text-[var(--text-secondary)]">

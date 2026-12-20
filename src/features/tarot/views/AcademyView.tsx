@@ -49,17 +49,33 @@ import {
   BookOpen,
   BrainCircuit,
   CheckCircle2,
+  ChevronDown,
+  ChevronUp,
   Compass,
   Flame,
   GraduationCap,
   HelpCircle,
   Layers,
+  Lightbulb,
+  ListOrdered,
   RefreshCw,
   RotateCcw,
+  Shuffle,
   Sparkles,
   Trophy,
   XCircle,
 } from "lucide-react";
+
+type QuizResultStatus = "correct" | "partial" | "wrong";
+const QUIZ_RANDOM_PREF_KEY = "genshu_tarot_quiz_random_v1";
+
+function pickQuizIndex(length: number, seed: number, randomOrder: boolean): number {
+  if (length <= 1) return 0;
+  if (!randomOrder) return (Math.abs(seed - 1)) % length;
+  // Deterministic permutation step across the pool using coprime-like hashing
+  const h = (Math.imul((seed + 17) >>> 0, 2654435761) >>> 0) % length;
+  return h;
+}
 
 type AcademySection = "structure" | "spreads" | "practice" | "flashcards" | "quiz" | "achievements";
 type QuizPool = "all" | "major" | "minor";
@@ -246,7 +262,11 @@ export function AcademyView() {
   const [difficulty, setDifficulty] = useState<AcademyDifficulty>("advanced");
   const [quizPool, setQuizPool] = useState<QuizPool>("all");
   const [quizSeed, setQuizSeed] = useState(1);
+  const [randomQuizOrder, setRandomQuizOrder] = useState(false);
+  const [modePickerOpen, setModePickerOpen] = useState(false);
+  const [showHint, setShowHint] = useState(false);
   const [selectedChoice, setSelectedChoice] = useState<string | null>(null);
+  const [lastResultStatus, setLastResultStatus] = useState<QuizResultStatus | null>(null);
   const [mistakeIds, setMistakeIds] = useState<string[]>([]);
   const [reviewMistakesOnly, setReviewMistakesOnly] = useState(false);
   const [achState, setAchState] = useState<AchievementProgressState>(() =>
@@ -270,6 +290,11 @@ export function AcademyView() {
         if (Array.isArray(parsed)) {
           setMistakeIds(parsed.filter((x): x is string => typeof x === "string").slice(0, 78));
         }
+      }
+      const savedRand = localStorage.getItem(QUIZ_RANDOM_PREF_KEY);
+      if (savedRand === "1") {
+        setRandomQuizOrder(true);
+        setQuizSeed(((Date.now() % 900) || 1) + 7);
       }
     } catch {
       // ignore
@@ -371,24 +396,34 @@ export function AcademyView() {
 
   const scenarioQuiz = useMemo(() => {
     if (quizMode !== "scenario") return null;
-    const raw = filteredScenarios[(quizSeed - 1) % filteredScenarios.length];
+    const raw = filteredScenarios[pickQuizIndex(filteredScenarios.length, quizSeed, randomQuizOrder)];
     const sh = shuffleOptionsDeterministic(raw.options, raw.correctIndex, quizSeed * 13 + 3);
     return { ...raw, options: sh.options, correctIndex: sh.correctIndex };
-  }, [quizMode, quizSeed, filteredScenarios]);
+  }, [quizMode, quizSeed, filteredScenarios, randomQuizOrder]);
 
   const comboQuiz = useMemo(() => {
     if (quizMode !== "combo") return null;
-    const raw = filteredCombos[(quizSeed - 1) % filteredCombos.length];
-    const sh = shuffleOptionsDeterministic(raw.options, raw.correctIndex, quizSeed * 17 + 5);
-    return { ...raw, options: sh.options, correctIndex: sh.correctIndex };
-  }, [quizMode, quizSeed, filteredCombos]);
+    const raw = filteredCombos[pickQuizIndex(filteredCombos.length, quizSeed, randomQuizOrder)];
+    const sh = shuffleOptionsDeterministic(
+      raw.options,
+      raw.correctIndex,
+      quizSeed * 17 + 5,
+      raw.partialIndex
+    );
+    return {
+      ...raw,
+      options: sh.options,
+      correctIndex: sh.correctIndex,
+      partialIndex: sh.partialIndex,
+    };
+  }, [quizMode, quizSeed, filteredCombos, randomQuizOrder]);
 
   const symbolQuiz = useMemo(() => {
     if (quizMode !== "symbol") return null;
-    const raw = filteredSymbols[(quizSeed - 1) % filteredSymbols.length];
+    const raw = filteredSymbols[pickQuizIndex(filteredSymbols.length, quizSeed, randomQuizOrder)];
     const sh = shuffleOptionsDeterministic(raw.options, raw.correctIndex, quizSeed * 19 + 7);
     return { ...raw, options: sh.options, correctIndex: sh.correctIndex };
-  }, [quizMode, quizSeed, filteredSymbols]);
+  }, [quizMode, quizSeed, filteredSymbols, randomQuizOrder]);
 
   const filteredPositions = useMemo(() => {
     if (difficulty === "master") {
@@ -406,17 +441,17 @@ export function AcademyView() {
 
   const positionQuiz = useMemo(() => {
     if (quizMode !== "position") return null;
-    const raw = filteredPositions[(quizSeed - 1) % filteredPositions.length];
+    const raw = filteredPositions[pickQuizIndex(filteredPositions.length, quizSeed, randomQuizOrder)];
     const sh = shuffleOptionsDeterministic(raw.options, raw.correctIndex, quizSeed * 23 + 11);
     return { ...raw, options: sh.options, correctIndex: sh.correctIndex };
-  }, [quizMode, quizSeed, filteredPositions]);
+  }, [quizMode, quizSeed, filteredPositions, randomQuizOrder]);
 
   const courtQuiz = useMemo(() => {
     if (quizMode !== "court") return null;
-    const raw = filteredCourts[(quizSeed - 1) % filteredCourts.length];
+    const raw = filteredCourts[pickQuizIndex(filteredCourts.length, quizSeed, randomQuizOrder)];
     const sh = shuffleOptionsDeterministic(raw.options, raw.correctIndex, quizSeed * 29 + 13);
     return { ...raw, options: sh.options, correctIndex: sh.correctIndex };
-  }, [quizMode, quizSeed, filteredCourts]);
+  }, [quizMode, quizSeed, filteredCourts, randomQuizOrder]);
 
   const filteredIntruders = useMemo(() => {
     if (difficulty === "master") {
@@ -427,10 +462,10 @@ export function AcademyView() {
 
   const intruderQuiz = useMemo(() => {
     if (quizMode !== "intruder") return null;
-    const raw = filteredIntruders[(quizSeed - 1) % filteredIntruders.length];
+    const raw = filteredIntruders[pickQuizIndex(filteredIntruders.length, quizSeed, randomQuizOrder)];
     const sh = shuffleOptionsDeterministic(raw.options, raw.correctIndex, quizSeed * 31 + 17);
     return { ...raw, options: sh.options, correctIndex: sh.correctIndex };
-  }, [quizMode, quizSeed, filteredIntruders]);
+  }, [quizMode, quizSeed, filteredIntruders, randomQuizOrder]);
 
   const filteredTriples = useMemo(() => {
     if (difficulty === "master") {
@@ -441,8 +476,8 @@ export function AcademyView() {
 
   const tripleQuiz = useMemo(() => {
     if (quizMode !== "triple") return null;
-    return filteredTriples[(quizSeed - 1) % filteredTriples.length];
-  }, [quizMode, quizSeed, filteredTriples]);
+    return filteredTriples[pickQuizIndex(filteredTriples.length, quizSeed, randomQuizOrder)];
+  }, [quizMode, quizSeed, filteredTriples, randomQuizOrder]);
 
   const sprintQuestions = useMemo(() => buildSprintExam(sprintSeed), [sprintSeed]);
   const currentSprintQ = sprintQuestions[sprintIdx];
@@ -454,11 +489,21 @@ export function AcademyView() {
       : 0;
   const mastery = getAcademyMasteryTitle(quizStats.correct);
 
-  const handleChooseAnswer = (key: string, isCorrect: boolean, cardIdForMistake: string) => {
+  const handleChooseAnswer = (
+    key: string,
+    isCorrect: boolean,
+    cardIdForMistake: string,
+    partialCredit = false
+  ) => {
     if (selectedChoice) return;
     setSelectedChoice(key);
-    recordQuizAnswer(isCorrect);
-    trackCardMistake(cardIdForMistake, isCorrect);
+    const status: QuizResultStatus = isCorrect ? "correct" : partialCredit ? "partial" : "wrong";
+    setLastResultStatus(status);
+    const countsAsRight = isCorrect || partialCredit;
+    recordQuizAnswer(countsAsRight);
+    if (!partialCredit) {
+      trackCardMistake(cardIdForMistake, isCorrect);
+    }
     syncAchievements(
       (p) => ({
         ...p,
@@ -467,22 +512,157 @@ export function AcademyView() {
       }),
       {
         quizAnsweredDelta: 1,
-        quizCorrectDelta: isCorrect ? 1 : 0,
-        bestStreak: isCorrect ? quizStats.streak + 1 : quizStats.bestStreak,
+        quizCorrectDelta: countsAsRight ? 1 : 0,
+        bestStreak: countsAsRight ? quizStats.streak + 1 : quizStats.bestStreak,
       }
     );
     if (settings.enableHaptics) {
-      platform.haptic(isCorrect ? "light" : "medium").catch(() => {});
+      platform.haptic(countsAsRight ? "light" : "medium").catch(() => {});
     }
     if (settings.enableSound && isCorrect) {
       platform.playTone("chime");
+    } else if (settings.enableSound && partialCredit) {
+      platform.playTone("flip");
     }
   };
 
   const handleNextQuestion = () => {
     setSelectedChoice(null);
+    setLastResultStatus(null);
+    setShowHint(false);
     setQuizSeed((s) => s + 1);
   };
+
+  const toggleRandomQuizOrder = () => {
+    const next = !randomQuizOrder;
+    setRandomQuizOrder(next);
+    setSelectedChoice(null);
+    setLastResultStatus(null);
+    setShowHint(false);
+    setQuizSeed((s) => (next ? s + ((Date.now() % 97) + 1) : 1));
+    try {
+      localStorage.setItem(QUIZ_RANDOM_PREF_KEY, next ? "1" : "0");
+    } catch {
+      // ignore
+    }
+  };
+
+  // Active curated mode progress counter (for unified progress bar)
+  const activeBankProgress = useMemo(() => {
+    const map: Partial<Record<AcademyQuizMode, number>> = {
+      scenario: filteredScenarios.length,
+      combo: filteredCombos.length,
+      symbol: filteredSymbols.length,
+      position: filteredPositions.length,
+      court: filteredCourts.length,
+      triple: filteredTriples.length,
+      intruder: filteredIntruders.length,
+    };
+    const total = map[quizMode];
+    if (!total) return null;
+    const current = pickQuizIndex(total, quizSeed, randomQuizOrder) + 1;
+    return { current, total };
+  }, [
+    quizMode,
+    quizSeed,
+    randomQuizOrder,
+    filteredScenarios.length,
+    filteredCombos.length,
+    filteredSymbols.length,
+    filteredPositions.length,
+    filteredCourts.length,
+    filteredTriples.length,
+    filteredIntruders.length,
+  ]);
+
+  // Desktop keyboard shortcuts: 1-4 / A-D to answer, Enter / ArrowRight for next, H for hint
+  useEffect(() => {
+    if (section !== "quiz" || quizMode === "lightning") return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.tagName === "SELECT" ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+
+      const k = e.key.toLowerCase();
+      if (k === "h" && quizMode !== "sprint" && !selectedChoice) {
+        e.preventDefault();
+        setShowHint((v) => !v);
+        return;
+      }
+
+      const idxMap: Record<string, number> = {
+        "1": 0,
+        "2": 1,
+        "3": 2,
+        "4": 3,
+        a: 0,
+        b: 1,
+        c: 2,
+        d: 3,
+      };
+
+      if (quizMode === "sprint") {
+        if (!sprintFinished && currentSprintQ) {
+          if (sprintChoice === null && k in idxMap) {
+            const idx = idxMap[k];
+            if (idx < currentSprintQ.options.length) {
+              e.preventDefault();
+              handleSprintAnswer(idx);
+            }
+          } else if (sprintChoice !== null && (k === "enter" || k === "arrowright")) {
+            e.preventDefault();
+            handleSprintNext();
+          }
+        }
+        return;
+      }
+
+      if (selectedChoice && (k === "enter" || k === "arrowright")) {
+        e.preventDefault();
+        handleNextQuestion();
+        return;
+      }
+
+      if (!selectedChoice && k in idxMap) {
+        const idx = idxMap[k];
+        if (dynamicQuiz && dynamicQuiz.options[idx]) {
+          e.preventDefault();
+          const opt = dynamicQuiz.options[idx];
+          handleChooseAnswer(opt.id, opt.id === dynamicQuiz.target.id, dynamicQuiz.target.id);
+        } else if (comboQuiz && comboQuiz.options[idx]) {
+          e.preventDefault();
+          const isRight = idx === comboQuiz.correctIndex;
+          const isPartial = comboQuiz.partialIndex !== undefined && idx === comboQuiz.partialIndex;
+          handleChooseAnswer(String(idx), isRight, comboQuiz.cardAId, isPartial);
+        } else if (scenarioQuiz && scenarioQuiz.options[idx]) {
+          e.preventDefault();
+          handleChooseAnswer(String(idx), idx === scenarioQuiz.correctIndex, scenarioQuiz.cardId);
+        } else if (symbolQuiz && symbolQuiz.options[idx]) {
+          e.preventDefault();
+          handleChooseAnswer(String(idx), idx === symbolQuiz.correctIndex, symbolQuiz.cardId);
+        } else if (positionQuiz && positionQuiz.options[idx]) {
+          e.preventDefault();
+          handleChooseAnswer(String(idx), idx === positionQuiz.correctIndex, positionQuiz.cardId);
+        } else if (courtQuiz && courtQuiz.options[idx]) {
+          e.preventDefault();
+          handleChooseAnswer(String(idx), idx === courtQuiz.correctIndex, courtQuiz.cardId);
+        } else if (intruderQuiz && intruderQuiz.options[idx]) {
+          e.preventDefault();
+          handleChooseAnswer(String(idx), idx === intruderQuiz.correctIndex, intruderQuiz.cardId);
+        }
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  });
 
   const handleSprintAnswer = (idx: number) => {
     if (sprintChoice !== null || !currentSprintQ) return;
@@ -883,9 +1063,41 @@ export function AcademyView() {
           </div>
 
           <div className="surface-card rounded-2xl p-3.5 sm:p-6 space-y-4">
-            {/* 10-Mode Grouped Quiz Navigation Hub (no horizontal clipping) */}
-            <div className="space-y-2.5">
-              <div className="space-y-2">
+            {/* Active Mode Summary Header + Mobile Collapsible 11-Mode Hub */}
+            <div className="space-y-3">
+              <div className="flex items-center justify-between gap-2.5 rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] px-3.5 py-2.5">
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="text-[14px] font-serif-editorial font-semibold text-[var(--text-main)]">
+                      {activeModeMeta.label}
+                    </span>
+                    {activeBankProgress && (
+                      <span className="text-[11px] font-mono text-[var(--accent-starlight)] bg-[var(--bg-card)] border border-[var(--border-subtle)] px-2 py-0.5 rounded-full tabular-nums">
+                        {randomQuizOrder ? "隨機" : "順序"} · 第 {activeBankProgress.current} / {activeBankProgress.total} 題
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-[12px] text-[var(--text-muted)] mt-0.5 truncate">
+                    {activeModeMeta.desc}
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setModePickerOpen((v) => !v)}
+                  className="sm:hidden inline-flex items-center gap-1 px-2.5 min-h-[36px] rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card)] text-[12px] font-medium text-[var(--text-main)] shrink-0 touch-manipulation"
+                >
+                  切換模式
+                  {modePickerOpen ? (
+                    <ChevronUp className="w-3.5 h-3.5 text-[var(--accent-starlight)]" />
+                  ) : (
+                    <ChevronDown className="w-3.5 h-3.5 text-[var(--accent-starlight)]" />
+                  )}
+                </button>
+              </div>
+
+              {/* 11-Mode Grouped Navigation Hub (Always open on sm+, collapsible on mobile for instant above-the-fold play) */}
+              <div className={`${modePickerOpen ? "block" : "hidden"} sm:block space-y-2`}>
                 {QUIZ_MODE_GROUPS.map((group) => (
                   <div key={group.title} className="flex flex-wrap items-center gap-1.5">
                     <span className="text-[11px] font-medium text-[var(--text-muted)] w-14 shrink-0">
@@ -895,6 +1107,7 @@ export function AcademyView() {
                       const m = QUIZ_MODE_TABS.find((t) => t.id === id);
                       if (!m) return null;
                       const active = quizMode === m.id;
+                      const tried = achState.modesTried.includes(m.id);
                       return (
                         <button
                           key={m.id}
@@ -902,33 +1115,51 @@ export function AcademyView() {
                           onClick={() => {
                             setQuizMode(m.id);
                             setSelectedChoice(null);
+                            setLastResultStatus(null);
+                            setShowHint(false);
+                            setModePickerOpen(false);
                             setQuizSeed((s) => s + 1);
                             if (m.id !== "visual" && m.id !== "reversed") {
                               setReviewMistakesOnly(false);
                             }
                           }}
-                          className={`px-3 py-1.5 rounded-xl text-[12.5px] font-medium border transition-colors touch-manipulation ${
+                          className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[12.5px] font-medium border transition-colors touch-manipulation active:scale-[0.98] ${
                             active
-                              ? "bg-[#284664] text-[#f7f2e8] border-[#c9a66b]/45"
+                              ? "bg-[#284664] text-[#f7f2e8] border-[#c9a66b]/55"
                               : "bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
                           }`}
                         >
-                          {m.label}
+                          <span>{m.label}</span>
+                          {tried && !active && (
+                            <span
+                              className="w-1.5 h-1.5 rounded-full bg-[#3c6e67]"
+                              title="已練習過此模式"
+                              aria-hidden="true"
+                            />
+                          )}
                         </button>
                       );
                     })}
                   </div>
                 ))}
               </div>
-              <div className="flex flex-wrap items-center justify-between gap-2 text-[12px] text-[var(--text-muted)] pt-0.5">
-                <span>{activeModeMeta.desc}</span>
-                <span className="text-[11px] opacity-80">長度平衡＋洗牌｜合理單牌串連不算錯（僅標示不夠全面）</span>
-              </div>
+
+              {/* Unified Thin Progress Bar for Curated Modes */}
+              {activeBankProgress && (
+                <div className="h-1 rounded-full bg-[var(--bg-reading-well)] overflow-hidden">
+                  <div
+                    className="h-full bg-[#284664] transition-all duration-300"
+                    style={{
+                      width: `${Math.min(100, Math.round((activeBankProgress.current / activeBankProgress.total) * 100))}%`,
+                    }}
+                  />
+                </div>
+              )}
             </div>
 
-            {/* Difficulty + Pool Scope + Mistake Notebook Controls */}
+            {/* Difficulty + Randomize + Pool Scope + Mistake Notebook Controls */}
             {quizMode !== "sprint" && quizMode !== "lightning" && (
-              <div className="flex flex-wrap items-center justify-between gap-2.5 pb-3 border-b border-[var(--border-subtle)]">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border-subtle)]">
                 <div className="flex flex-wrap items-center gap-1.5">
                   {/* Difficulty Selector */}
                   <div className="inline-flex items-center rounded-lg bg-[var(--bg-reading-well)] p-0.5 border border-[var(--border-subtle)]">
@@ -939,6 +1170,8 @@ export function AcademyView() {
                         onClick={() => {
                           setDifficulty(d.id);
                           setSelectedChoice(null);
+                          setLastResultStatus(null);
+                          setShowHint(false);
                           setQuizSeed((s) => s + 1);
                         }}
                         className={`px-2.5 py-1 rounded-md text-[12px] font-medium transition-colors touch-manipulation ${
@@ -952,9 +1185,29 @@ export function AcademyView() {
                     ))}
                   </div>
 
+                  {/* Random / Sequential Toggle for Curated Banks */}
+                  {activeBankProgress && (
+                    <button
+                      type="button"
+                      onClick={toggleRandomQuizOrder}
+                      className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[12px] font-medium border transition-colors touch-manipulation ${
+                        randomQuizOrder
+                          ? "bg-[#284664] text-[#f7f2e8] border-[#c9a66b]/55"
+                          : "border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]"
+                      }`}
+                    >
+                      {randomQuizOrder ? (
+                        <Shuffle className="w-3.5 h-3.5 text-[#c9a66b]" />
+                      ) : (
+                        <ListOrdered className="w-3.5 h-3.5" />
+                      )}
+                      {randomQuizOrder ? "隨機出題" : "順序出題"}
+                    </button>
+                  )}
+
                   {/* Pool Filter for visual / reversed */}
                   {(quizMode === "visual" || quizMode === "reversed") && (
-                    <div className="inline-flex items-center gap-1">
+                    <div className="flex flex-wrap items-center gap-1">
                       {(
                         [
                           { id: "all", label: "全套 78" },
@@ -969,6 +1222,8 @@ export function AcademyView() {
                             setQuizPool(p.id);
                             setReviewMistakesOnly(false);
                             setSelectedChoice(null);
+                            setLastResultStatus(null);
+                            setShowHint(false);
                             setQuizSeed((s) => s + 1);
                           }}
                           className={`px-2.5 py-1 rounded-lg text-[12px] font-medium border transition-colors touch-manipulation ${
@@ -987,6 +1242,8 @@ export function AcademyView() {
                           onClick={() => {
                             setReviewMistakesOnly((v) => !v);
                             setSelectedChoice(null);
+                            setLastResultStatus(null);
+                            setShowHint(false);
                             setQuizSeed((s) => s + 1);
                           }}
                           className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[12px] font-medium border transition-colors touch-manipulation ${
@@ -1001,46 +1258,12 @@ export function AcademyView() {
                       )}
                     </div>
                   )}
-
-                  {quizMode === "scenario" && (
-                    <span className="text-[12px] text-[var(--text-muted)] tabular-nums ml-1">
-                      第 {((quizSeed - 1) % filteredScenarios.length) + 1} /{" "}
-                      {filteredScenarios.length} 題
-                    </span>
-                  )}
-                  {quizMode === "combo" && (
-                    <span className="text-[12px] text-[var(--text-muted)] tabular-nums ml-1">
-                      第 {((quizSeed - 1) % filteredCombos.length) + 1} /{" "}
-                      {filteredCombos.length} 題
-                    </span>
-                  )}
-                  {quizMode === "symbol" && (
-                    <span className="text-[12px] text-[var(--text-muted)] tabular-nums ml-1">
-                      第 {((quizSeed - 1) % filteredSymbols.length) + 1} /{" "}
-                      {filteredSymbols.length} 題
-                    </span>
-                  )}
-                  {quizMode === "position" && (
-                    <span className="text-[12px] text-[var(--text-muted)] tabular-nums ml-1">
-                      第 {((quizSeed - 1) % filteredPositions.length) + 1} /{" "}
-                      {filteredPositions.length} 題
-                    </span>
-                  )}
-                  {quizMode === "court" && (
-                    <span className="text-[12px] text-[var(--text-muted)] tabular-nums ml-1">
-                      第 {((quizSeed - 1) % filteredCourts.length) + 1} /{" "}
-                      {filteredCourts.length} 題
-                    </span>
-                  )}
-                  {quizMode === "triple" && (
-                    <span className="text-[12px] text-[var(--text-muted)] tabular-nums ml-1">
-                      第 {((quizSeed - 1) % filteredTriples.length) + 1} /{" "}
-                      {filteredTriples.length} 題
-                    </span>
-                  )}
                 </div>
 
                 <div className="flex items-center gap-3 ml-auto">
+                  <span className="hidden lg:inline text-[11px] text-[var(--text-muted)]">
+                    快捷鍵 1–4 作答 · Enter 下一題
+                  </span>
                   {quizStats.answered > 0 && (
                     <button
                       type="button"
@@ -1057,7 +1280,7 @@ export function AcademyView() {
                     className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[var(--accent-starlight)] hover:underline"
                   >
                     <RefreshCw className="w-3.5 h-3.5" />
-                    換下一題
+                    換一題
                   </button>
                 </div>
               </div>
@@ -1067,25 +1290,55 @@ export function AcademyView() {
             {dynamicQuiz && (
               <div className="flex flex-col sm:flex-row gap-5 items-center sm:items-start">
                 {quizMode === "visual" && (
-                  <img
-                    src={getTarotArtworkPath(dynamicQuiz.target.id)}
-                    alt="認牌題目"
-                    className="w-44 sm:w-44 aspect-[2/3] rounded-xl object-cover bg-[#0e0d0b] shrink-0"
-                  />
+                  <button
+                    type="button"
+                    disabled={!selectedChoice}
+                    onClick={() => selectedChoice && openAtlasCard(dynamicQuiz.target.id)}
+                    className={`w-44 aspect-[2/3] rounded-xl overflow-hidden bg-[#0e0d0b] shrink-0 ${
+                      selectedChoice ? "cursor-pointer group" : "cursor-default"
+                    }`}
+                    title={selectedChoice ? `檢視 ${dynamicQuiz.target.name} 牌典` : undefined}
+                  >
+                    <img
+                      src={getTarotArtworkPath(dynamicQuiz.target.id)}
+                      alt="認牌題目"
+                      className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                    />
+                  </button>
                 )}
                 <div className="flex-1 w-full space-y-3.5">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="pill-gold text-[11.5px]">
-                      {difficulty === "master"
-                        ? "大師盲測・同花色高混淆"
-                        : difficulty === "advanced"
-                        ? "進階・同牌組辨析"
-                        : "標準入門"}
-                    </span>
-                    {reviewMistakesOnly && (
-                      <span className="pill-cinnabar text-[11.5px]">錯題強化中</span>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="pill-gold text-[11.5px]">
+                        {difficulty === "master"
+                          ? "大師盲測・同花色高混淆"
+                          : difficulty === "advanced"
+                          ? "進階・同牌組辨析"
+                          : "標準入門"}
+                      </span>
+                      {reviewMistakesOnly && (
+                        <span className="pill-cinnabar text-[11.5px]">錯題強化中</span>
+                      )}
+                    </div>
+                    {!selectedChoice && (
+                      <button
+                        type="button"
+                        onClick={() => setShowHint((v) => !v)}
+                        className="inline-flex items-center gap-1 text-[12px] font-medium text-[var(--accent-gold)] hover:underline touch-manipulation"
+                      >
+                        <Lightbulb className="w-3.5 h-3.5" />
+                        {showHint ? "收合提示" : "思維提示"}
+                      </button>
                     )}
                   </div>
+
+                  {showHint && !selectedChoice && (
+                    <div className="rounded-xl bg-[#c9a66b]/10 border border-[#c9a66b]/40 px-3 py-2 text-[12.5px] text-[var(--text-secondary)] leading-[1.65]">
+                      提示線索：屬於「{dynamicQuiz.target.suitLabel} · {dynamicQuiz.target.element}元素」，
+                      對應星象為「{dynamicQuiz.target.astro}」。
+                    </div>
+                  )}
+
                   <p className="text-[16px] font-serif-editorial font-semibold text-[var(--text-main)] leading-relaxed">
                     {dynamicQuiz.prompt}
                   </p>
@@ -1094,14 +1347,21 @@ export function AcademyView() {
                       const chosen = selectedChoice === opt.id;
                       const isRight = opt.id === dynamicQuiz.target.id;
                       let cls =
-                        "border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[var(--text-main)] hover:border-[var(--border-strong)]";
+                        "border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[var(--text-main)] hover:border-[var(--accent-starlight)]/60";
+                      let badgeCls =
+                        "bg-[var(--bg-card)] border-[var(--border-strong)] text-[var(--text-main)]";
                       if (selectedChoice) {
                         if (isRight) {
                           cls =
-                            "border-[var(--accent-jade)] bg-[var(--accent-jade-bg)] text-[var(--text-main)]";
+                            "border-[#3c6e67] bg-[#3c6e67]/12 text-[var(--text-main)]";
+                          badgeCls = "bg-[#3c6e67] border-[#3c6e67] text-[#f7f2e8]";
                         } else if (chosen) {
                           cls =
-                            "border-[var(--accent-cinnabar)] bg-[var(--accent-cinnabar-bg)] text-[var(--text-main)]";
+                            "border-[#b04038] bg-[#b04038]/12 text-[var(--text-main)]";
+                          badgeCls = "bg-[#b04038] border-[#b04038] text-[#f7f2e8]";
+                        } else {
+                          cls =
+                            "border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[var(--text-muted)] opacity-50";
                         }
                       }
                       return (
@@ -1109,10 +1369,12 @@ export function AcademyView() {
                           key={opt.id}
                           type="button"
                           onClick={() => handleChooseAnswer(opt.id, isRight, dynamicQuiz.target.id)}
-                          className={`text-left px-3.5 py-3 min-h-[48px] rounded-xl border text-[14px] transition-colors touch-manipulation flex items-center justify-between gap-2.5 ${cls}`}
+                          className={`text-left px-3.5 py-3 min-h-[48px] rounded-xl border text-[14px] transition-all active:scale-[0.99] touch-manipulation flex items-center justify-between gap-2.5 ${cls}`}
                         >
                           <div className="flex items-center gap-2.5 min-w-0">
-                            <span className="w-6 h-6 rounded-full bg-[var(--bg-card)] border border-[var(--border-strong)] text-[11.5px] font-mono font-semibold flex items-center justify-center shrink-0">
+                            <span
+                              className={`w-6 h-6 rounded-full border text-[11.5px] font-mono font-semibold flex items-center justify-center shrink-0 transition-colors ${badgeCls}`}
+                            >
                               {OPTION_LETTERS[idx]}
                             </span>
                             <div className="min-w-0">
@@ -1130,10 +1392,10 @@ export function AcademyView() {
                             </div>
                           </div>
                           {selectedChoice && isRight && (
-                            <CheckCircle2 className="w-4 h-4 text-[var(--accent-jade)] shrink-0" />
+                            <CheckCircle2 className="w-4 h-4 text-[#3c6e67] shrink-0" />
                           )}
                           {selectedChoice && chosen && !isRight && (
-                            <XCircle className="w-4 h-4 text-[var(--accent-cinnabar)] shrink-0" />
+                            <XCircle className="w-4 h-4 text-[#b04038] shrink-0" />
                           )}
                         </button>
                       );
@@ -1143,6 +1405,8 @@ export function AcademyView() {
                   {selectedChoice && (
                     <QuizFeedbackBox
                       cardId={dynamicQuiz.target.id}
+                      status={lastResultStatus ?? "correct"}
+                      streak={quizStats.streak}
                       title={`${dynamicQuiz.target.name}（${dynamicQuiz.target.nameEn}）`}
                       explanation={dynamicQuiz.hint}
                       isFavorite={favoriteCardIds.includes(dynamicQuiz.target.id)}
@@ -1155,7 +1419,7 @@ export function AcademyView() {
               </div>
             )}
 
-            {/* Mode 3: Dual-Card Combination Quiz */}
+            {/* Mode 3: Dual-Card Combination Quiz (with 3-tier fair partial credit) */}
             {comboQuiz && (() => {
               const cardA = getCardById(comboQuiz.cardAId);
               const cardB = getCardById(comboQuiz.cardBId);
@@ -1163,39 +1427,72 @@ export function AcademyView() {
                 <div className="space-y-4">
                   <div className="flex flex-wrap items-center justify-center sm:justify-start gap-4">
                     <div className="flex items-start gap-3">
-                      <div className="w-28 sm:w-32 text-center space-y-1.5">
-                        <img
-                          src={getTarotArtworkPath(cardA.id)}
-                          alt={cardA.name}
-                          className={`w-full aspect-[2/3] rounded-xl object-cover bg-[#0e0d0b] ${
-                            comboQuiz.cardAReversed ? "rotate-180" : ""
-                          }`}
-                        />
+                      <button
+                        type="button"
+                        onClick={() => openAtlasCard(cardA.id)}
+                        title={`查閱 ${cardA.name} 牌典`}
+                        className="group w-28 sm:w-32 text-center space-y-1.5 touch-manipulation"
+                      >
+                        <div className="w-full aspect-[2/3] rounded-xl overflow-hidden bg-[#0e0d0b]">
+                          <img
+                            src={getTarotArtworkPath(cardA.id)}
+                            alt={cardA.name}
+                            className={`w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03] ${
+                              comboQuiz.cardAReversed ? "rotate-180" : ""
+                            }`}
+                          />
+                        </div>
                         <div className="text-[12px] font-semibold text-[var(--text-main)]">
                           {cardA.name}
+                          {comboQuiz.cardAReversed ? "（逆）" : ""}
                         </div>
-                      </div>
+                      </button>
                       <div className="self-center text-[15px] font-serif-editorial text-[var(--accent-gold)] font-bold">
                         ×
                       </div>
-                      <div className="w-28 sm:w-32 text-center space-y-1.5">
-                        <img
-                          src={getTarotArtworkPath(cardB.id)}
-                          alt={cardB.name}
-                          className={`w-full aspect-[2/3] rounded-xl object-cover bg-[#0e0d0b] ${
-                            comboQuiz.cardBReversed ? "rotate-180" : ""
-                          }`}
-                        />
+                      <button
+                        type="button"
+                        onClick={() => openAtlasCard(cardB.id)}
+                        title={`查閱 ${cardB.name} 牌典`}
+                        className="group w-28 sm:w-32 text-center space-y-1.5 touch-manipulation"
+                      >
+                        <div className="w-full aspect-[2/3] rounded-xl overflow-hidden bg-[#0e0d0b]">
+                          <img
+                            src={getTarotArtworkPath(cardB.id)}
+                            alt={cardB.name}
+                            className={`w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03] ${
+                              comboQuiz.cardBReversed ? "rotate-180" : ""
+                            }`}
+                          />
+                        </div>
                         <div className="text-[12px] font-semibold text-[var(--text-main)]">
                           {cardB.name}
+                          {comboQuiz.cardBReversed ? "（逆）" : ""}
                         </div>
-                      </div>
+                      </button>
                     </div>
 
                     <div className="flex-1 min-w-[240px] space-y-2">
-                      <span className="pill-gold text-[11.5px]">
-                        {comboQuiz.difficulty === "master" ? "大師雙牌推演" : "進階雙牌交互"}
-                      </span>
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="pill-gold text-[11.5px]">
+                          {comboQuiz.difficulty === "master" ? "大師雙牌推演" : "進階雙牌交互"}
+                        </span>
+                        {!selectedChoice && (
+                          <button
+                            type="button"
+                            onClick={() => setShowHint((v) => !v)}
+                            className="inline-flex items-center gap-1 text-[12px] font-medium text-[var(--accent-gold)] hover:underline touch-manipulation"
+                          >
+                            <Lightbulb className="w-3.5 h-3.5" />
+                            {showHint ? "收合提示" : "思維提示"}
+                          </button>
+                        )}
+                      </div>
+                      {showHint && !selectedChoice && (
+                        <div className="rounded-xl bg-[#c9a66b]/10 border border-[#c9a66b]/40 px-3 py-2 text-[12.5px] text-[var(--text-secondary)] leading-[1.65]">
+                          提示線索：{cardA.name}（{cardA.element}：{cardA.uprightKeywords.slice(0, 2).join("、")}）× {cardB.name}（{cardB.element}：{cardB.uprightKeywords.slice(0, 2).join("、")}）——試著找兩張牌合起來說的「動態轉折」。
+                        </div>
+                      )}
                       <div className="rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-3.5 text-[14px] leading-[1.75] text-[var(--text-secondary)]">
                         {comboQuiz.spreadContext}
                       </div>
@@ -1210,35 +1507,55 @@ export function AcademyView() {
                       const key = String(idx);
                       const chosen = selectedChoice === key;
                       const isRight = idx === comboQuiz.correctIndex;
+                      const isPartial =
+                        comboQuiz.partialIndex !== undefined && idx === comboQuiz.partialIndex;
                       let cls =
-                        "border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[var(--text-main)] hover:border-[var(--border-strong)]";
+                        "border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[var(--text-main)] hover:border-[var(--accent-starlight)]/60";
+                      let badgeCls =
+                        "bg-[var(--bg-card)] border-[var(--border-strong)] text-[var(--text-main)]";
                       if (selectedChoice) {
                         if (isRight) {
                           cls =
-                            "border-[var(--accent-jade)] bg-[var(--accent-jade-bg)] text-[var(--text-main)]";
+                            "border-[#3c6e67] bg-[#3c6e67]/12 text-[var(--text-main)]";
+                          badgeCls = "bg-[#3c6e67] border-[#3c6e67] text-[#f7f2e8]";
+                        } else if (chosen && isPartial) {
+                          cls =
+                            "border-[#c9a66b] bg-[#c9a66b]/15 text-[var(--text-main)]";
+                          badgeCls = "bg-[#c9a66b] border-[#c9a66b] text-[#141311]";
                         } else if (chosen) {
                           cls =
-                            "border-[var(--accent-cinnabar)] bg-[var(--accent-cinnabar-bg)] text-[var(--text-main)]";
+                            "border-[#b04038] bg-[#b04038]/12 text-[var(--text-main)]";
+                          badgeCls = "bg-[#b04038] border-[#b04038] text-[#f7f2e8]";
+                        } else {
+                          cls =
+                            "border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[var(--text-muted)] opacity-50";
                         }
                       }
                       return (
                         <button
                           key={key}
                           type="button"
-                          onClick={() => handleChooseAnswer(key, isRight, comboQuiz.cardAId)}
-                          className={`text-left px-3.5 py-3 min-h-[48px] rounded-xl border text-[13.5px] leading-[1.7] transition-colors touch-manipulation flex items-start justify-between gap-2.5 ${cls}`}
+                          onClick={() =>
+                            handleChooseAnswer(key, isRight, comboQuiz.cardAId, isPartial)
+                          }
+                          className={`text-left px-3.5 py-3 min-h-[48px] rounded-xl border text-[13.5px] leading-[1.7] transition-all active:scale-[0.99] touch-manipulation flex items-start justify-between gap-2.5 ${cls}`}
                         >
                           <div className="flex items-start gap-2.5">
-                            <span className="w-6 h-6 mt-0.5 rounded-full bg-[var(--bg-card)] border border-[var(--border-strong)] text-[11.5px] font-mono font-semibold flex items-center justify-center shrink-0">
+                            <span
+                              className={`w-6 h-6 mt-0.5 rounded-full border text-[11.5px] font-mono font-semibold flex items-center justify-center shrink-0 transition-colors ${badgeCls}`}
+                            >
                               {OPTION_LETTERS[idx]}
                             </span>
                             <span>{opt}</span>
                           </div>
                           {selectedChoice && isRight && (
-                            <CheckCircle2 className="w-4 h-4 text-[var(--accent-jade)] shrink-0 mt-1" />
+                            <CheckCircle2 className="w-4 h-4 text-[#3c6e67] shrink-0 mt-1" />
                           )}
-                          {selectedChoice && chosen && !isRight && (
-                            <XCircle className="w-4 h-4 text-[var(--accent-cinnabar)] shrink-0 mt-1" />
+                          {selectedChoice && chosen && isPartial && (
+                            <Award className="w-4 h-4 text-[#9c7838] shrink-0 mt-1" />
+                          )}
+                          {selectedChoice && chosen && !isRight && !isPartial && (
+                            <XCircle className="w-4 h-4 text-[#b04038] shrink-0 mt-1" />
                           )}
                         </button>
                       );
@@ -1248,6 +1565,9 @@ export function AcademyView() {
                   {selectedChoice && (
                     <QuizFeedbackBox
                       cardId={cardA.id}
+                      status={lastResultStatus ?? "correct"}
+                      streak={quizStats.streak}
+                      partialNote={lastResultStatus === "partial" ? comboQuiz.partialNote : undefined}
                       title={`組合心法（${cardA.name} × ${cardB.name}）`}
                       explanation={comboQuiz.explanation}
                       isFavorite={favoriteCardIds.includes(cardA.id)}
@@ -1260,36 +1580,60 @@ export function AcademyView() {
               );
             })()}
 
-            {/* Mode 4: Real-Life High-Difficulty Scenario Quiz (20 curated questions) */}
+            {/* Mode 4: Real-Life High-Difficulty Scenario Quiz (28 curated questions) */}
             {scenarioQuiz && (() => {
               const card = getCardById(scenarioQuiz.cardId);
               return (
                 <div className="flex flex-col sm:flex-row gap-5 items-center sm:items-start">
-                  <div className="w-40 shrink-0 text-center space-y-1.5">
-                    <img
-                      src={getTarotArtworkPath(card.id)}
-                      alt={card.name}
-                      className={`w-full aspect-[2/3] rounded-xl object-cover bg-[#0e0d0b] ${
-                        scenarioQuiz.reversed ? "rotate-180" : ""
-                      }`}
-                    />
+                  <button
+                    type="button"
+                    onClick={() => openAtlasCard(card.id)}
+                    title={`查閱 ${card.name} 牌典`}
+                    className="group w-40 shrink-0 text-center space-y-1.5 touch-manipulation"
+                  >
+                    <div className="w-full aspect-[2/3] rounded-xl overflow-hidden bg-[#0e0d0b]">
+                      <img
+                        src={getTarotArtworkPath(card.id)}
+                        alt={card.name}
+                        className={`w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03] ${
+                          scenarioQuiz.reversed ? "rotate-180" : ""
+                        }`}
+                      />
+                    </div>
                     <div className="text-[12.5px] font-semibold text-[var(--text-main)]">
                       {card.name}
                       {scenarioQuiz.reversed ? "（逆位）" : "（正位）"}
                     </div>
-                  </div>
+                  </button>
 
                   <div className="flex-1 w-full space-y-3">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="tag-slip text-[11.5px]">{scenarioQuiz.category}</span>
-                      <span
-                        className={`text-[11.5px] ${
-                          scenarioQuiz.difficulty === "master" ? "pill-cinnabar" : "pill-gold"
-                        }`}
-                      >
-                        {scenarioQuiz.difficulty === "master" ? "大師難度" : "進階實戰"}
-                      </span>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="tag-slip text-[11.5px]">{scenarioQuiz.category}</span>
+                        <span
+                          className={`text-[11.5px] ${
+                            scenarioQuiz.difficulty === "master" ? "pill-cinnabar" : "pill-gold"
+                          }`}
+                        >
+                          {scenarioQuiz.difficulty === "master" ? "大師難度" : "進階實戰"}
+                        </span>
+                      </div>
+                      {!selectedChoice && (
+                        <button
+                          type="button"
+                          onClick={() => setShowHint((v) => !v)}
+                          className="inline-flex items-center gap-1 text-[12px] font-medium text-[var(--accent-gold)] hover:underline touch-manipulation"
+                        >
+                          <Lightbulb className="w-3.5 h-3.5" />
+                          {showHint ? "收合提示" : "思維提示"}
+                        </button>
+                      )}
                     </div>
+                    {showHint && !selectedChoice && (
+                      <div className="rounded-xl bg-[#c9a66b]/10 border border-[#c9a66b]/40 px-3 py-2 text-[12.5px] text-[var(--text-secondary)] leading-[1.65]">
+                        提示線索：{card.name}核心特質為「{(scenarioQuiz.reversed ? card.reversedKeywords : card.uprightKeywords).slice(0, 3).join("、")}」，先對齊提問者的處境與牌位角色再判斷。
+                      </div>
+                    )}
                     <div className="rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-3.5 text-[14px] leading-[1.75] text-[var(--text-secondary)]">
                       {scenarioQuiz.scenario}
                     </div>
@@ -1302,14 +1646,21 @@ export function AcademyView() {
                         const chosen = selectedChoice === key;
                         const isRight = idx === scenarioQuiz.correctIndex;
                         let cls =
-                          "border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[var(--text-main)] hover:border-[var(--border-strong)]";
+                          "border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[var(--text-main)] hover:border-[var(--accent-starlight)]/60";
+                        let badgeCls =
+                          "bg-[var(--bg-card)] border-[var(--border-strong)] text-[var(--text-main)]";
                         if (selectedChoice) {
                           if (isRight) {
                             cls =
-                              "border-[var(--accent-jade)] bg-[var(--accent-jade-bg)] text-[var(--text-main)]";
+                              "border-[#3c6e67] bg-[#3c6e67]/12 text-[var(--text-main)]";
+                            badgeCls = "bg-[#3c6e67] border-[#3c6e67] text-[#f7f2e8]";
                           } else if (chosen) {
                             cls =
-                              "border-[var(--accent-cinnabar)] bg-[var(--accent-cinnabar-bg)] text-[var(--text-main)]";
+                              "border-[#b04038] bg-[#b04038]/12 text-[var(--text-main)]";
+                            badgeCls = "bg-[#b04038] border-[#b04038] text-[#f7f2e8]";
+                          } else {
+                            cls =
+                              "border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[var(--text-muted)] opacity-50";
                           }
                         }
                         return (
@@ -1317,19 +1668,21 @@ export function AcademyView() {
                             key={key}
                             type="button"
                             onClick={() => handleChooseAnswer(key, isRight, scenarioQuiz.cardId)}
-                            className={`text-left px-3.5 py-3 min-h-[48px] rounded-xl border text-[13.5px] leading-[1.7] transition-colors touch-manipulation flex items-start justify-between gap-2.5 ${cls}`}
+                            className={`text-left px-3.5 py-3 min-h-[48px] rounded-xl border text-[13.5px] leading-[1.7] transition-all active:scale-[0.99] touch-manipulation flex items-start justify-between gap-2.5 ${cls}`}
                           >
                             <div className="flex items-start gap-2.5">
-                              <span className="w-6 h-6 mt-0.5 rounded-full bg-[var(--bg-card)] border border-[var(--border-strong)] text-[11.5px] font-mono font-semibold flex items-center justify-center shrink-0">
+                              <span
+                                className={`w-6 h-6 mt-0.5 rounded-full border text-[11.5px] font-mono font-semibold flex items-center justify-center shrink-0 transition-colors ${badgeCls}`}
+                              >
                                 {OPTION_LETTERS[idx]}
                               </span>
                               <span>{opt}</span>
                             </div>
                             {selectedChoice && isRight && (
-                              <CheckCircle2 className="w-4 h-4 text-[var(--accent-jade)] shrink-0 mt-1" />
+                              <CheckCircle2 className="w-4 h-4 text-[#3c6e67] shrink-0 mt-1" />
                             )}
                             {selectedChoice && chosen && !isRight && (
-                              <XCircle className="w-4 h-4 text-[var(--accent-cinnabar)] shrink-0 mt-1" />
+                              <XCircle className="w-4 h-4 text-[#b04038] shrink-0 mt-1" />
                             )}
                           </button>
                         );
@@ -1339,6 +1692,8 @@ export function AcademyView() {
                     {selectedChoice && (
                       <QuizFeedbackBox
                         cardId={card.id}
+                        status={lastResultStatus ?? "correct"}
+                        streak={quizStats.streak}
                         title={`${card.name}${scenarioQuiz.reversed ? "（逆位）" : "（正位）"}實戰解析`}
                         explanation={scenarioQuiz.explanation}
                         isFavorite={favoriteCardIds.includes(card.id)}
@@ -1357,28 +1712,52 @@ export function AcademyView() {
               const card = getCardById(symbolQuiz.cardId);
               return (
                 <div className="flex flex-col sm:flex-row gap-5 items-center sm:items-start">
-                  <div className="w-40 shrink-0 text-center space-y-1.5">
-                    <img
-                      src={getTarotArtworkPath(card.id)}
-                      alt={card.name}
-                      className="w-full aspect-[2/3] rounded-xl object-cover bg-[#0e0d0b]"
-                    />
+                  <button
+                    type="button"
+                    onClick={() => openAtlasCard(card.id)}
+                    title={`查閱 ${card.name} 牌典`}
+                    className="group w-40 shrink-0 text-center space-y-1.5 touch-manipulation"
+                  >
+                    <div className="w-full aspect-[2/3] rounded-xl overflow-hidden bg-[#0e0d0b]">
+                      <img
+                        src={getTarotArtworkPath(card.id)}
+                        alt={card.name}
+                        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                      />
+                    </div>
                     <div className="text-[12.5px] font-semibold text-[var(--text-main)]">
                       {card.roman} · {card.name}
                     </div>
-                  </div>
+                  </button>
 
                   <div className="flex-1 w-full space-y-3">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="pill-indigo text-[11.5px]">{symbolQuiz.category}</span>
-                      <span
-                        className={`text-[11.5px] ${
-                          symbolQuiz.difficulty === "master" ? "pill-cinnabar" : "pill-gold"
-                        }`}
-                      >
-                        {symbolQuiz.difficulty === "master" ? "大師深度題" : "進階專題"}
-                      </span>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="pill-indigo text-[11.5px]">{symbolQuiz.category}</span>
+                        <span
+                          className={`text-[11.5px] ${
+                            symbolQuiz.difficulty === "master" ? "pill-cinnabar" : "pill-gold"
+                          }`}
+                        >
+                          {symbolQuiz.difficulty === "master" ? "大師深度題" : "進階專題"}
+                        </span>
+                      </div>
+                      {!selectedChoice && (
+                        <button
+                          type="button"
+                          onClick={() => setShowHint((v) => !v)}
+                          className="inline-flex items-center gap-1 text-[12px] font-medium text-[var(--accent-gold)] hover:underline touch-manipulation"
+                        >
+                          <Lightbulb className="w-3.5 h-3.5" />
+                          {showHint ? "收合提示" : "思維提示"}
+                        </button>
+                      )}
                     </div>
+                    {showHint && !selectedChoice && (
+                      <div className="rounded-xl bg-[#c9a66b]/10 border border-[#c9a66b]/40 px-3 py-2 text-[12.5px] text-[var(--text-secondary)] leading-[1.65]">
+                        提示線索：仔細觀察《{card.name}》畫面細節，其對應元素為「{card.element}」、星象歸屬為「{card.astro}」。
+                      </div>
+                    )}
                     <p className="text-[15.5px] font-serif-editorial font-semibold text-[var(--text-main)] leading-relaxed">
                       {symbolQuiz.question}
                     </p>
@@ -1388,14 +1767,21 @@ export function AcademyView() {
                         const chosen = selectedChoice === key;
                         const isRight = idx === symbolQuiz.correctIndex;
                         let cls =
-                          "border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[var(--text-main)] hover:border-[var(--border-strong)]";
+                          "border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[var(--text-main)] hover:border-[var(--accent-starlight)]/60";
+                        let badgeCls =
+                          "bg-[var(--bg-card)] border-[var(--border-strong)] text-[var(--text-main)]";
                         if (selectedChoice) {
                           if (isRight) {
                             cls =
-                              "border-[var(--accent-jade)] bg-[var(--accent-jade-bg)] text-[var(--text-main)]";
+                              "border-[#3c6e67] bg-[#3c6e67]/12 text-[var(--text-main)]";
+                            badgeCls = "bg-[#3c6e67] border-[#3c6e67] text-[#f7f2e8]";
                           } else if (chosen) {
                             cls =
-                              "border-[var(--accent-cinnabar)] bg-[var(--accent-cinnabar-bg)] text-[var(--text-main)]";
+                              "border-[#b04038] bg-[#b04038]/12 text-[var(--text-main)]";
+                            badgeCls = "bg-[#b04038] border-[#b04038] text-[#f7f2e8]";
+                          } else {
+                            cls =
+                              "border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[var(--text-muted)] opacity-50";
                           }
                         }
                         return (
@@ -1403,19 +1789,21 @@ export function AcademyView() {
                             key={key}
                             type="button"
                             onClick={() => handleChooseAnswer(key, isRight, symbolQuiz.cardId)}
-                            className={`text-left px-3.5 py-3 min-h-[48px] rounded-xl border text-[13.5px] leading-[1.7] transition-colors touch-manipulation flex items-start justify-between gap-2.5 ${cls}`}
+                            className={`text-left px-3.5 py-3 min-h-[48px] rounded-xl border text-[13.5px] leading-[1.7] transition-all active:scale-[0.99] touch-manipulation flex items-start justify-between gap-2.5 ${cls}`}
                           >
                             <div className="flex items-start gap-2.5">
-                              <span className="w-6 h-6 mt-0.5 rounded-full bg-[var(--bg-card)] border border-[var(--border-strong)] text-[11.5px] font-mono font-semibold flex items-center justify-center shrink-0">
+                              <span
+                                className={`w-6 h-6 mt-0.5 rounded-full border text-[11.5px] font-mono font-semibold flex items-center justify-center shrink-0 transition-colors ${badgeCls}`}
+                              >
                                 {OPTION_LETTERS[idx]}
                               </span>
                               <span>{opt}</span>
                             </div>
                             {selectedChoice && isRight && (
-                              <CheckCircle2 className="w-4 h-4 text-[var(--accent-jade)] shrink-0 mt-1" />
+                              <CheckCircle2 className="w-4 h-4 text-[#3c6e67] shrink-0 mt-1" />
                             )}
                             {selectedChoice && chosen && !isRight && (
-                              <XCircle className="w-4 h-4 text-[var(--accent-cinnabar)] shrink-0 mt-1" />
+                              <XCircle className="w-4 h-4 text-[#b04038] shrink-0 mt-1" />
                             )}
                           </button>
                         );
@@ -1425,6 +1813,8 @@ export function AcademyView() {
                     {selectedChoice && (
                       <QuizFeedbackBox
                         cardId={card.id}
+                        status={lastResultStatus ?? "correct"}
+                        streak={quizStats.streak}
                         title={`${card.name}・${symbolQuiz.category}重點`}
                         explanation={symbolQuiz.explanation}
                         isFavorite={favoriteCardIds.includes(card.id)}
@@ -1446,46 +1836,72 @@ export function AcademyView() {
               const card = getCardById(activeQ.cardId);
               return (
                 <div className="flex flex-col sm:flex-row gap-5 items-center sm:items-start">
-                  <div className="w-40 shrink-0 text-center space-y-1.5">
-                    <img
-                      src={getTarotArtworkPath(card.id)}
-                      alt={card.name}
-                      className={`w-full aspect-[2/3] rounded-xl object-cover bg-[#0e0d0b] ${
-                        activeQ.reversed ? "rotate-180" : ""
-                      }`}
-                    />
+                  <button
+                    type="button"
+                    onClick={() => openAtlasCard(card.id)}
+                    title={`查閱 ${card.name} 牌典`}
+                    className="group w-40 shrink-0 text-center space-y-1.5 touch-manipulation"
+                  >
+                    <div className="w-full aspect-[2/3] rounded-xl overflow-hidden bg-[#0e0d0b]">
+                      <img
+                        src={getTarotArtworkPath(card.id)}
+                        alt={card.name}
+                        className={`w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03] ${
+                          activeQ.reversed ? "rotate-180" : ""
+                        }`}
+                      />
+                    </div>
                     <div className="text-[12.5px] font-semibold text-[var(--text-main)]">
                       {card.roman} · {card.name}
                       {activeQ.reversed ? "（逆位）" : ""}
                     </div>
-                  </div>
+                  </button>
 
                   <div className="flex-1 w-full space-y-3">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span
-                        className={`${
-                          isIntruder
-                            ? "pill-cinnabar"
-                            : isCourt
-                              ? "pill-gold"
-                              : "pill-indigo"
-                        } text-[11.5px]`}
-                      >
-                        {isIntruder ? `找碴避坑 · ${activeQ.category}` : activeQ.category}
-                      </span>
-                      <span
-                        className={`text-[11.5px] ${
-                          activeQ.difficulty === "master" ? "pill-cinnabar" : "tag-slip"
-                        }`}
-                      >
-                        {activeQ.difficulty === "master" ? "大師檢定題" : "進階實戰"}
-                      </span>
-                      {isIntruder && (
-                        <span className="text-[11.5px] text-[#b04038] font-medium">
-                          請選出 1 句有偏差或過度武斷的解讀
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span
+                          className={`${
+                            isIntruder
+                              ? "pill-cinnabar"
+                              : isCourt
+                                ? "pill-gold"
+                                : "pill-indigo"
+                          } text-[11.5px]`}
+                        >
+                          {isIntruder ? `找碴避坑 · ${activeQ.category}` : activeQ.category}
                         </span>
+                        <span
+                          className={`text-[11.5px] ${
+                            activeQ.difficulty === "master" ? "pill-cinnabar" : "tag-slip"
+                          }`}
+                        >
+                          {activeQ.difficulty === "master" ? "大師檢定題" : "進階實戰"}
+                        </span>
+                        {isIntruder && (
+                          <span className="text-[11.5px] text-[#b04038] font-medium">
+                            請選出 1 句有偏差或過度武斷的解讀
+                          </span>
+                        )}
+                      </div>
+                      {!selectedChoice && (
+                        <button
+                          type="button"
+                          onClick={() => setShowHint((v) => !v)}
+                          className="inline-flex items-center gap-1 text-[12px] font-medium text-[var(--accent-gold)] hover:underline touch-manipulation"
+                        >
+                          <Lightbulb className="w-3.5 h-3.5" />
+                          {showHint ? "收合提示" : "思維提示"}
+                        </button>
                       )}
                     </div>
+                    {showHint && !selectedChoice && (
+                      <div className="rounded-xl bg-[#c9a66b]/10 border border-[#c9a66b]/40 px-3 py-2 text-[12.5px] text-[var(--text-secondary)] leading-[1.65]">
+                        {isIntruder
+                          ? "提示線索：檢查哪一句犯了「把輔助條件當絕對斷言」「忽略牌位與圖像」或「越過諮詢倫理」的毛病。"
+                          : `提示線索：《${card.name}》屬「${card.element}」元素，先對齊牌位語境與原典特質「${card.uprightKeywords.slice(0, 2).join("、")}」。`}
+                      </div>
+                    )}
                     {activeQ.contextBox && (
                       <div className="rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-3.5 text-[14px] leading-[1.75] text-[var(--text-secondary)]">
                         {activeQ.contextBox}
@@ -1500,14 +1916,21 @@ export function AcademyView() {
                         const chosen = selectedChoice === key;
                         const isRight = idx === activeQ.correctIndex;
                         let cls =
-                          "border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[var(--text-main)] hover:border-[var(--border-strong)]";
+                          "border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[var(--text-main)] hover:border-[var(--accent-starlight)]/60";
+                        let badgeCls =
+                          "bg-[var(--bg-card)] border-[var(--border-strong)] text-[var(--text-main)]";
                         if (selectedChoice) {
                           if (isRight) {
                             cls =
-                              "border-[var(--accent-jade)] bg-[var(--accent-jade-bg)] text-[var(--text-main)]";
+                              "border-[#3c6e67] bg-[#3c6e67]/12 text-[var(--text-main)]";
+                            badgeCls = "bg-[#3c6e67] border-[#3c6e67] text-[#f7f2e8]";
                           } else if (chosen) {
                             cls =
-                              "border-[var(--accent-cinnabar)] bg-[var(--accent-cinnabar-bg)] text-[var(--text-main)]";
+                              "border-[#b04038] bg-[#b04038]/12 text-[var(--text-main)]";
+                            badgeCls = "bg-[#b04038] border-[#b04038] text-[#f7f2e8]";
+                          } else {
+                            cls =
+                              "border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[var(--text-muted)] opacity-50";
                           }
                         }
                         return (
@@ -1515,19 +1938,21 @@ export function AcademyView() {
                             key={key}
                             type="button"
                             onClick={() => handleChooseAnswer(key, isRight, activeQ.cardId)}
-                            className={`text-left px-3.5 py-3 min-h-[48px] rounded-xl border text-[13.5px] leading-[1.7] transition-colors touch-manipulation flex items-start justify-between gap-2.5 ${cls}`}
+                            className={`text-left px-3.5 py-3 min-h-[48px] rounded-xl border text-[13.5px] leading-[1.7] transition-all active:scale-[0.99] touch-manipulation flex items-start justify-between gap-2.5 ${cls}`}
                           >
                             <div className="flex items-start gap-2.5">
-                              <span className="w-6 h-6 mt-0.5 rounded-full bg-[var(--bg-card)] border border-[var(--border-strong)] text-[11.5px] font-mono font-semibold flex items-center justify-center shrink-0">
+                              <span
+                                className={`w-6 h-6 mt-0.5 rounded-full border text-[11.5px] font-mono font-semibold flex items-center justify-center shrink-0 transition-colors ${badgeCls}`}
+                              >
                                 {OPTION_LETTERS[idx]}
                               </span>
                               <span>{opt}</span>
                             </div>
                             {selectedChoice && isRight && (
-                              <CheckCircle2 className="w-4 h-4 text-[var(--accent-jade)] shrink-0 mt-1" />
+                              <CheckCircle2 className="w-4 h-4 text-[#3c6e67] shrink-0 mt-1" />
                             )}
                             {selectedChoice && chosen && !isRight && (
-                              <XCircle className="w-4 h-4 text-[var(--accent-cinnabar)] shrink-0 mt-1" />
+                              <XCircle className="w-4 h-4 text-[#b04038] shrink-0 mt-1" />
                             )}
                           </button>
                         );
@@ -1537,6 +1962,8 @@ export function AcademyView() {
                     {selectedChoice && (
                       <QuizFeedbackBox
                         cardId={card.id}
+                        status={lastResultStatus ?? "correct"}
+                        streak={quizStats.streak}
                         title={`${card.name}・${activeQ.category}重點`}
                         explanation={activeQ.explanation}
                         isFavorite={favoriteCardIds.includes(card.id)}
@@ -1673,14 +2100,21 @@ export function AcademyView() {
                             const chosen = sprintChoice === idx;
                             const isRight = idx === currentSprintQ.correctIndex;
                             let cls =
-                              "border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[var(--text-main)] hover:border-[var(--border-strong)]";
+                              "border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[var(--text-main)] hover:border-[var(--accent-starlight)]/60";
+                            let badgeCls =
+                              "bg-[var(--bg-card)] border-[var(--border-strong)] text-[var(--text-main)]";
                             if (sprintChoice !== null) {
                               if (isRight) {
                                 cls =
-                                  "border-[var(--accent-jade)] bg-[var(--accent-jade-bg)] text-[var(--text-main)]";
+                                  "border-[#3c6e67] bg-[#3c6e67]/12 text-[var(--text-main)]";
+                                badgeCls = "bg-[#3c6e67] border-[#3c6e67] text-[#f7f2e8]";
                               } else if (chosen) {
                                 cls =
-                                  "border-[var(--accent-cinnabar)] bg-[var(--accent-cinnabar-bg)] text-[var(--text-main)]";
+                                  "border-[#b04038] bg-[#b04038]/12 text-[var(--text-main)]";
+                                badgeCls = "bg-[#b04038] border-[#b04038] text-[#f7f2e8]";
+                              } else {
+                                cls =
+                                  "border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[var(--text-muted)] opacity-50";
                               }
                             }
                             return (
@@ -1688,19 +2122,21 @@ export function AcademyView() {
                                 key={idx}
                                 type="button"
                                 onClick={() => handleSprintAnswer(idx)}
-                                className={`text-left px-3.5 py-3 min-h-[48px] rounded-xl border text-[13.5px] leading-[1.7] transition-colors touch-manipulation flex items-start justify-between gap-2.5 ${cls}`}
+                                className={`text-left px-3.5 py-3 min-h-[48px] rounded-xl border text-[13.5px] leading-[1.7] transition-all active:scale-[0.99] touch-manipulation flex items-start justify-between gap-2.5 ${cls}`}
                               >
                                 <div className="flex items-start gap-2.5">
-                                  <span className="w-6 h-6 mt-0.5 rounded-full bg-[var(--bg-card)] border border-[var(--border-strong)] text-[11.5px] font-mono font-semibold flex items-center justify-center shrink-0">
+                                  <span
+                                    className={`w-6 h-6 mt-0.5 rounded-full border text-[11.5px] font-mono font-semibold flex items-center justify-center shrink-0 transition-colors ${badgeCls}`}
+                                  >
                                     {OPTION_LETTERS[idx]}
                                   </span>
                                   <span>{opt}</span>
                                 </div>
                                 {sprintChoice !== null && isRight && (
-                                  <CheckCircle2 className="w-4 h-4 text-[var(--accent-jade)] shrink-0 mt-1" />
+                                  <CheckCircle2 className="w-4 h-4 text-[#3c6e67] shrink-0 mt-1" />
                                 )}
                                 {sprintChoice !== null && chosen && !isRight && (
-                                  <XCircle className="w-4 h-4 text-[var(--accent-cinnabar)] shrink-0 mt-1" />
+                                  <XCircle className="w-4 h-4 text-[#b04038] shrink-0 mt-1" />
                                 )}
                               </button>
                             );
@@ -1708,7 +2144,26 @@ export function AcademyView() {
                         </div>
 
                         {sprintChoice !== null && (
-                          <div className="rounded-xl bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)] p-4 space-y-3">
+                          <div
+                            className={`rounded-xl border p-4 space-y-3 ${
+                              sprintChoice === currentSprintQ.correctIndex
+                                ? "border-[#3c6e67]/45 bg-[#3c6e67]/8"
+                                : "border-[#b04038]/40 bg-[#b04038]/8"
+                            }`}
+                          >
+                            <div className="flex items-center gap-2 text-[13px] font-semibold">
+                              {sprintChoice === currentSprintQ.correctIndex ? (
+                                <>
+                                  <CheckCircle2 className="w-4 h-4 text-[#3c6e67]" />
+                                  <span className="text-[#3c6e67]">答對了！穩步累積段位分數</span>
+                                </>
+                              ) : (
+                                <>
+                                  <XCircle className="w-4 h-4 text-[#b04038]" />
+                                  <span className="text-[#b04038]">答錯了 · 本題已自動收入錯題本</span>
+                                </>
+                              )}
+                            </div>
                             <p className="text-[13.5px] leading-[1.75] text-[var(--text-secondary)]">
                               {currentSprintQ.explanation}
                             </p>
@@ -1831,7 +2286,7 @@ export function AcademyView() {
       {unlockToast && (() => {
         const r = rarityMeta(unlockToast.rarity);
         return (
-          <div className="fixed bottom-20 sm:bottom-6 right-4 left-4 sm:left-auto sm:w-[340px] z-50 rounded-2xl border border-[#c9a66b]/65 bg-[#284664] text-[#f7f2e8] shadow-2xl p-4 flex items-start gap-3 animate-in fade-in slide-in-from-bottom-4 duration-300">
+          <div className="fixed bottom-20 sm:bottom-6 right-4 left-4 sm:left-auto sm:w-[340px] z-50 rounded-2xl border border-[#c9a66b]/65 ring-1 ring-[#c9a66b]/30 bg-[#284664] text-[#f7f2e8] p-4 flex items-start gap-3 animate-in fade-in slide-in-from-bottom-4 duration-300">
             <div className="w-10 h-10 rounded-xl bg-[#c9a66b]/20 border border-[#c9a66b]/55 text-[#c9a66b] flex items-center justify-center shrink-0">
               <Trophy className="w-5 h-5" />
             </div>
@@ -1869,6 +2324,9 @@ export function AcademyView() {
 }
 
 function QuizFeedbackBox({
+  status,
+  streak,
+  partialNote,
   title,
   explanation,
   isFavorite,
@@ -1877,6 +2335,9 @@ function QuizFeedbackBox({
   onOpenAtlas,
 }: {
   cardId: string;
+  status: QuizResultStatus;
+  streak: number;
+  partialNote?: string;
   title: string;
   explanation: string;
   isFavorite: boolean;
@@ -1884,8 +2345,55 @@ function QuizFeedbackBox({
   onNext: () => void;
   onOpenAtlas: () => void;
 }) {
+  const frameCls =
+    status === "correct"
+      ? "border-[#3c6e67]/45 bg-[#3c6e67]/8"
+      : status === "partial"
+        ? "border-[#c9a66b]/60 bg-[#c9a66b]/10"
+        : "border-[#b04038]/40 bg-[#b04038]/8";
+
   return (
-    <div className="rounded-xl bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)] p-4 space-y-3">
+    <div className={`rounded-xl border p-4 space-y-3 ${frameCls}`}>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="inline-flex items-center gap-1.5 text-[13px] font-semibold">
+          {status === "correct" && (
+            <>
+              <CheckCircle2 className="w-4 h-4 text-[#3c6e67]" />
+              <span className="text-[#3c6e67]">答對了！掌握得很準確</span>
+            </>
+          )}
+          {status === "partial" && (
+            <>
+              <Award className="w-4 h-4 text-[#9c7838]" />
+              <span className="text-[#7a5a26] dark:text-[#e3c995]">
+                合理但未全面（不算錯 · 保留連對）
+              </span>
+            </>
+          )}
+          {status === "wrong" && (
+            <>
+              <XCircle className="w-4 h-4 text-[#b04038]" />
+              <span className="text-[#b04038]">
+                這題差一點 · 已收入錯題本與記憶箱 0
+              </span>
+            </>
+          )}
+        </div>
+
+        {(status === "correct" || status === "partial") && streak >= 2 && (
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#284664] text-[#f7f2e8] border border-[#c9a66b]/45 text-[11px] font-semibold tabular-nums">
+            <Flame className="w-3 h-3 text-[#c9a66b]" />
+            連對 {streak} 題
+          </span>
+        )}
+      </div>
+
+      {status === "partial" && partialNote && (
+        <div className="text-[12.5px] leading-[1.7] text-[#7a5a26] dark:text-[#e3c995] font-medium border-l-2 border-[#c9a66b] pl-2.5">
+          {partialNote}
+        </div>
+      )}
+
       <div className="flex items-start gap-2.5 text-[13.5px] leading-[1.75] text-[var(--text-secondary)]">
         <Award className="w-4 h-4 text-[var(--accent-gold)] shrink-0 mt-1" />
         <span>
@@ -1897,7 +2405,7 @@ function QuizFeedbackBox({
         <button
           type="button"
           onClick={onNext}
-          className="inline-flex items-center justify-center gap-1.5 px-4 min-h-[40px] rounded-xl bg-[#284664] text-[#f7f2e8] border border-[#c9a66b]/45 text-[13px] font-medium touch-manipulation"
+          className="inline-flex items-center justify-center gap-1.5 px-4 min-h-[40px] rounded-xl bg-[#284664] text-[#f7f2e8] border border-[#c9a66b]/45 text-[13px] font-medium hover:bg-[#315477] transition-colors touch-manipulation"
         >
           下一題
           <ArrowRight className="w-4 h-4" />
