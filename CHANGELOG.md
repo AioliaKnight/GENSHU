@@ -1,5 +1,16 @@
 # Changelog
 
+## [v12.185] - 2026-12-20
+- **塔羅牌背面（`public/tarot/card-back.png`）精雕級銳利度與金屬／寶石質感精修**：
+  - 不更動 `v12.184` 任何構圖與元素，全面精修鍛面香檳金倒角高光、暗部雕凹層次、四角葉脈、`Cinzel` 字標銳利襯線與紅寶石通透火彩（`600×896`、`367 KB`，224 色黑金＋32 色紅寶石調色盤）。
+  - 同步升級 `TAROT_CARD_BACK_IMG` 與 Service Worker 預熱路徑為 `/tarot/card-back.png?v=12185`，並將 `public/sw.js` `CACHE_VERSION` 升版至 `v20`。
+
+## [v12.184] - 2026-12-20
+- **塔羅牌背面（`public/tarot/card-back.png`）定案：完整保留經典設計＋僅精修 `Cinzel` 品牌字體**：
+  - 完整保留經典外框、珠點邊、角落卷草、兩側藤蔓飾線、底弧線、中央渾天儀星環、深紅寶石蛋面光澤與暗弧曜石底盤。
+  - 僅將上下兩組 `GENSHU` 字標升級為貼合全站 `--font-latin-display`（`Cinzel`）的修長羅馬銘文比例與銳利鑿刻襯線，維持 180° 旋轉一致性（`600×896`、`352 KB`，224 色黑金＋32 色紅寶石調色盤）。
+  - 同步升級 `TAROT_CARD_BACK_IMG` 與 Service Worker 預熱路徑為 `/tarot/card-back.png?v=12184`，並將 `public/sw.js` `CACHE_VERSION` 升版至 `v19`。
+
 ## [v12.183] - 2026-12-20
 - **塔羅牌背面（`public/tarot/card-back.png`）定案精修：保留經典渾天儀主章＋優化 `Cinzel` 字標與建築感外框**：
   - 完整保留經典中央渾天儀星環、內圈珠飾、華麗徽章飾框、深紅寶石蛋面光澤與內斂暗弧曜石底紋。
