@@ -1,5 +1,11 @@
 # Changelog
 
+## [v12.179] - 2026-12-20
+- **塔羅牌背面（`public/tarot/card-back.png`）簡化黑線與背景紋理、強化金屬感與紅寶石光澤**：
+  - 移除過度繁複的深灰斜紋排線與密集暗部捲草壓紋，改以俐落的極簡霧面曜石底盤與收斂的幾何弧線襯托主視覺；保留既有香檳金邊框與 180° 旋轉對稱構圖。
+  - 強化香檳金邊框、`GENSHU` 字體與渾天儀星環的倒角高光與緞面金屬對比，並加深中央紅寶石蛋面寶石的深紅通透度與弧面高光反光（`600×896`、`357 KB`，含 224 色黑金＋32 色專屬紅寶石平滑調色盤）。
+  - 同步升級 `TAROT_CARD_BACK_IMG` 與 Service Worker 預熱路徑為 `/tarot/card-back.png?v=12179`，並將 `public/sw.js` `CACHE_VERSION` 升版至 `v14`，確保所有用戶端立即穿透快取。
+
 ## [v12.178] - 2026-12-20
 - **PWA 技術棧、離線體驗與原生感全面升級**：
   - **Manifest 單實例視窗與現代 PWA 規格（`src/app/manifest.ts`）**：新增 W3C `launch_handler: { client_mode: ["navigate-existing", "auto"] }`、`display_override` 支援 `window-controls-overlay` 與 `prefer_related_applications: false`，避免桌面／Android PWA 重複開啟多個獨立視窗。
