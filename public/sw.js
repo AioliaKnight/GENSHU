@@ -1,4 +1,4 @@
-const CACHE_VERSION = "v65";
+const CACHE_VERSION = "v66";
 const SHELL_CACHE = `mingli-shell-${CACHE_VERSION}`;
 const STATIC_CACHE = `mingli-static-${CACHE_VERSION}`;
 const TAROT_CACHE = `mingli-tarot-${CACHE_VERSION}`;

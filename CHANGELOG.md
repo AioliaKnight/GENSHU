@@ -1,5 +1,12 @@
 # Changelog
 
+## [v12.230] - 2026-12-21
+### Added & Improved
+- **GENSHU | TAROT 獨立塔羅 APP 三大進階功能擴充（參考開源標竿專案補齊核心工作流）**：
+  - **自訂牌陣工坊（`src/features/tarot/components/CustomSpreadStudio.tsx`、`TarotAppShell.tsx`）**：於占卜分頁新增「經典 10 大牌陣／自訂牌陣工坊」切換列，內建 4 組進階範本並支援自訂 1–7 牌位名稱與解讀焦點（`localStorage` 持久化），現場洗牌抽牌即整合 78 張是非極性／時序／陰影提醒並支援一鍵存入占卜日誌。
+  - **是非直覺快問（`src/features/tarot/components/QuickYesNoOracleCard.tsx`、`TodayView.tsx`）**：於今日首頁掛載單牌直覺是非占卜模組，即時串接 `tarotYesNoTimingDB` 輸出宋窯印記式極性判斷（偏向「是」／偏向「否」／視條件保留）、應期參考與陰影盲點，並支援一鍵查牌典與寫入日誌。
+  - **日誌進階牌運分析與 Markdown 匯出（`src/features/tarot/views/JournalView.tsx`）**：新增一鍵匯出 `.md` 占卜筆記（適用 Notion／Obsidian），並於統計列升級「大牌／小牌比例」、「逆位比例」與「重複顯現牌（Stalker Cards，出現 `≥ 2` 次自動標記並可點擊跳轉牌典）」分析（`SW v66`）。
+
 ## [v12.229] - 2026-12-21
 ### Fixed
 - **根治登入畫面偶發顯示「登入驗證未完成，請再試一次」的四項競態與邊界問題**：

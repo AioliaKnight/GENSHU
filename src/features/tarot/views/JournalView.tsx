@@ -2,18 +2,22 @@
 
 import React, { useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
-import { getTarotArtworkPath } from "../core";
+import { MAJOR_ARCANA, getTarotArtworkPath } from "../core";
 import { useTarotApp } from "../app/TarotProvider";
 import type { TarotJournalEntry } from "../platform/types";
 import {
   Download,
+  FileText,
   NotebookPen,
+  Repeat,
   Search,
   Share2,
   Trash2,
   Upload,
   X,
 } from "lucide-react";
+
+const MAJOR_ID_SET = new Set(MAJOR_ARCANA.map((c) => c.id));
 
 type StatusFilter = "all" | NonNullable<TarotJournalEntry["verifiedStatus"]>;
 
@@ -68,11 +72,13 @@ export function JournalView() {
     const cardFreq: Record<string, { name: string; count: number }> = {};
     let totalCards = 0;
     let reversedCards = 0;
+    let majorCards = 0;
 
     journal.forEach((entry) => {
       entry.cards.forEach((c) => {
         totalCards += 1;
         if (c.reversed) reversedCards += 1;
+        if (MAJOR_ID_SET.has(c.cardId)) majorCards += 1;
         if (c.element in elementCounts) elementCounts[c.element] += 1;
         if (!cardFreq[c.cardId]) {
           cardFreq[c.cardId] = { name: c.name, count: 0 };
@@ -81,11 +87,25 @@ export function JournalView() {
       });
     });
 
-    const topCards = Object.entries(cardFreq)
-      .sort((a, b) => b[1].count - a[1].count)
-      .slice(0, 4);
+    const minorCards = totalCards - majorCards;
+    const majorPct = totalCards > 0 ? Math.round((majorCards / totalCards) * 100) : 0;
+    const reversedPct = totalCards > 0 ? Math.round((reversedCards / totalCards) * 100) : 0;
 
-    return { elementCounts, topCards, totalCards, reversedCards };
+    const sortedCards = Object.entries(cardFreq).sort((a, b) => b[1].count - a[1].count);
+    const topCards = sortedCards.slice(0, 4);
+    const stalkerCards = sortedCards.filter(([, info]) => info.count >= 2).slice(0, 6);
+
+    return {
+      elementCounts,
+      topCards,
+      stalkerCards,
+      totalCards,
+      reversedCards,
+      majorCards,
+      minorCards,
+      majorPct,
+      reversedPct,
+    };
   }, [journal]);
 
   const handleExportJson = () => {
@@ -100,6 +120,54 @@ export function JournalView() {
     a.click();
     URL.revokeObjectURL(url);
     toast.success("已匯出占卜日誌 JSON 備份");
+  };
+
+  const handleExportMarkdown = () => {
+    const dateSlug = new Date().toISOString().slice(0, 10);
+    const headerLines = [
+      `# GENSHU | TAROT 占卜日誌（${dateSlug}）`,
+      "",
+      `- 紀錄總數：${journal.length} 筆（共 ${stats.totalCards} 張牌）`,
+      `- 大阿爾克那占比：${stats.majorPct}%（大牌 ${stats.majorCards} ／ 小牌 ${stats.minorCards}）`,
+      `- 逆位比例：${stats.reversedPct}%（${stats.reversedCards} 張）`,
+      stats.stalkerCards.length > 0
+        ? `- 重複顯現牌（Stalker Cards）：${stats.stalkerCards.map(([, info]) => `${info.name} ×${info.count}`).join("、")}`
+        : "",
+      "",
+    ].filter((line) => line !== "");
+
+    const bodyBlocks = journal.map((entry, index) => {
+      const dt = new Date(entry.createdAt).toLocaleString("zh-TW");
+      const statusLabel = STATUS_LABELS[entry.verifiedStatus || "pending"];
+      const cardsMd = entry.cards
+        .map(
+          (c, i) =>
+            `  ${i + 1}. **${c.positionLabel}**：${c.name}（${c.nameEn}）— ${c.reversed ? "逆位" : "正位"} · ${c.element}元素`
+        )
+        .join("\n");
+      return [
+        `## ${index + 1}. ${entry.question}`,
+        `- 時間：${dt}`,
+        `- 牌陣：${entry.spreadName}`,
+        `- 驗證狀態：${statusLabel}`,
+        "- 牌面明細：",
+        cardsMd,
+        entry.note ? `- 復盤筆記：\n\n  > ${entry.note.replace(/\n/g, "\n  > ")}` : "",
+        "",
+      ]
+        .filter(Boolean)
+        .join("\n");
+    });
+
+    const mdContent = [...headerLines, "", ...bodyBlocks].join("\n");
+    const blob = new Blob([mdContent], { type: "text/markdown;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `genshu-tarot-journal-${dateSlug}.md`;
+    a.click();
+    URL.revokeObjectURL(url);
+    toast.success("已匯出 Markdown 占卜筆記（適用 Notion／Obsidian）");
   };
 
   const handleImportJson = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -161,15 +229,26 @@ export function JournalView() {
             </h2>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={handleExportMarkdown}
+              disabled={journal.length === 0}
+              title="匯出 Markdown 筆記（適用 Notion／Obsidian）"
+              className="inline-flex items-center justify-center gap-1.5 px-3 min-h-[40px] rounded-xl text-[13px] font-medium border border-[#c9a66b]/50 bg-[#284664] text-[#f7f2e8] hover:bg-[#315477] disabled:opacity-40 transition-colors touch-manipulation"
+            >
+              <FileText className="w-3.5 h-3.5 text-[#c9a66b]" />
+              匯出 .md
+            </button>
             <button
               type="button"
               onClick={handleExportJson}
               disabled={journal.length === 0}
-              className="inline-flex items-center justify-center gap-1.5 px-3.5 min-h-[40px] rounded-xl text-[13px] font-medium border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] text-[var(--text-main)] hover:border-[var(--accent-starlight)] disabled:opacity-40 transition-colors touch-manipulation"
+              title="匯出 JSON 完整備份"
+              className="inline-flex items-center justify-center gap-1.5 px-3 min-h-[40px] rounded-xl text-[13px] font-medium border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] text-[var(--text-main)] hover:border-[var(--accent-starlight)] disabled:opacity-40 transition-colors touch-manipulation"
             >
               <Download className="w-3.5 h-3.5" />
-              匯出
+              JSON
             </button>
             <button
               type="button"
@@ -241,13 +320,22 @@ export function JournalView() {
         )}
       </div>
 
-      {/* Stats Strip */}
+      {/* Stats & Pattern Analytics Strip */}
       {stats.totalCards > 0 && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-          <div className="surface-card rounded-2xl p-4">
-            <div className="text-[13px] font-semibold text-[var(--text-main)] mb-3">
-              四元素比例（共 {stats.totalCards} 張牌 · 逆位{" "}
-              {Math.round((stats.reversedCards / stats.totalCards) * 100)}%）
+          <div className="surface-card rounded-2xl p-4 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="text-[13px] font-semibold text-[var(--text-main)]">
+                牌運能量與四元素（共 {stats.totalCards} 張）
+              </div>
+              <div className="flex items-center gap-1.5 text-[11.5px] tabular-nums">
+                <span className="px-2 py-0.5 rounded-full bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">
+                  大牌 {stats.majorPct}% · 小牌 {100 - stats.majorPct}%
+                </span>
+                <span className="px-2 py-0.5 rounded-full bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">
+                  逆位 {stats.reversedPct}%
+                </span>
+              </div>
             </div>
             <div className="grid grid-cols-4 gap-2 text-center">
               {(["火", "水", "風", "土"] as const).map((el) => {
@@ -269,28 +357,56 @@ export function JournalView() {
             </div>
           </div>
 
-          <div className="surface-card rounded-2xl p-4">
-            <div className="text-[13px] font-semibold text-[var(--text-main)] mb-3">
-              最常抽到的牌面（點擊查牌典）
+          <div className="surface-card rounded-2xl p-4 space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <div className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[var(--text-main)]">
+                <Repeat className="w-3.5 h-3.5 text-[#b04038]" />
+                {stats.stalkerCards.length > 0
+                  ? "重複顯現牌（Stalker Cards · 點擊查牌典）"
+                  : "最常抽到的牌面（點擊查牌典）"}
+              </div>
+              {stats.stalkerCards.length > 0 && (
+                <span className="text-[11px] font-medium text-[#b04038] bg-[#b04038]/10 px-2 py-0.5 rounded-full tabular-nums">
+                  {stats.stalkerCards.length} 張反覆提醒
+                </span>
+              )}
             </div>
             <div className="flex flex-wrap gap-2">
-              {stats.topCards.map(([cid, info]) => (
-                <button
-                  key={cid}
-                  type="button"
-                  onClick={() => openAtlasCard(cid)}
-                  className="inline-flex items-center gap-2 rounded-xl bg-[var(--bg-reading-well)] px-2.5 py-1.5 border border-[var(--border-subtle)] hover:border-[var(--accent-starlight)] transition-colors touch-manipulation"
-                >
-                  <img
-                    src={getTarotArtworkPath(cid)}
-                    alt={info.name}
-                    className="w-7 aspect-[2/3] rounded object-cover bg-[#0e0d0b]"
-                  />
-                  <span className="text-[13px] font-medium text-[var(--text-main)]">
-                    {info.name} ×{info.count}
-                  </span>
-                </button>
-              ))}
+              {(stats.stalkerCards.length > 0 ? stats.stalkerCards : stats.topCards).map(
+                ([cid, info]) => {
+                  const isStalker = info.count >= 2;
+                  return (
+                    <button
+                      key={cid}
+                      type="button"
+                      onClick={() => openAtlasCard(cid)}
+                      className={`inline-flex items-center gap-2 rounded-xl px-2.5 py-1.5 border transition-colors touch-manipulation ${
+                        isStalker
+                          ? "bg-[var(--bg-reading-well)] border-[#c9a66b]/60 hover:border-[#b04038]"
+                          : "bg-[var(--bg-reading-well)] border-[var(--border-subtle)] hover:border-[var(--accent-starlight)]"
+                      }`}
+                    >
+                      <img
+                        src={getTarotArtworkPath(cid)}
+                        alt={info.name}
+                        className="w-7 aspect-[2/3] rounded object-cover bg-[#0e0d0b]"
+                      />
+                      <span className="text-[13px] font-medium text-[var(--text-main)]">
+                        {info.name}
+                      </span>
+                      <span
+                        className={`text-[11.5px] font-semibold tabular-nums px-1.5 py-0.5 rounded-md ${
+                          isStalker
+                            ? "bg-[#284664] text-[#f7f2e8]"
+                            : "text-[var(--text-muted)]"
+                        }`}
+                      >
+                        ×{info.count}
+                      </span>
+                    </button>
+                  );
+                }
+              )}
             </div>
           </div>
         </div>

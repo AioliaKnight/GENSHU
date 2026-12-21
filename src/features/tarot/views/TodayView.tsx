@@ -3,6 +3,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import { DailyTarotCard } from "@/components/panels/tarot/DailyTarotCard";
+import { QuickYesNoOracleCard } from "../components/QuickYesNoOracleCard";
 import { getTarotArtworkPath } from "../core";
 import {
   getCurrentLunarPhase,
@@ -362,6 +363,9 @@ export function TodayView() {
           toast.success("已同步今日覺察筆記至占卜日誌");
         }}
       />
+
+      {/* 2.5 Quick Yes/No & Timing Single-Card Oracle */}
+      <QuickYesNoOracleCard />
 
       {/* 3. Direct Intent-to-Spread Launcher (User enters real question + picks spread) */}
       <section className="surface-card rounded-2xl p-4 sm:p-5 space-y-4">

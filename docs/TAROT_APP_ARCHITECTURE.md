@@ -37,7 +37,11 @@ src/features/tarot/
 │   ├── AchievementsSection.tsx   # 24 枚勳章殿堂、78 張熟練度熱度圖與每日任務
 │   ├── LightningQuizPanel.tsx    # 60 秒限時閃電挑戰模式
 │   ├── TripleSpreadQuizPanel.tsx # 三牌敘事整合測驗（支援三階合理給分）
-│   ├── JournalView.tsx           # 日誌：占卜紀錄、復盤筆記、近 30 天元素與常抽牌統計、JSON 備份
+│   ├── JournalView.tsx           # 日誌：占卜紀錄、復盤筆記、大/小牌與逆位比例、重複顯現牌（Stalker Cards）、Markdown/JSON 匯出
+├── components/                   # 獨立擴充互動元件
+│   ├── TarotMascotCompanion.tsx  # 三靈獸伴讀小劇場（同步主站靈獸與五分頁情境）
+│   ├── CustomSpreadStudio.tsx    # 自訂 1–7 牌位牌陣工坊（範本、持久化、抽牌與一鍵存日誌）
+│   └── QuickYesNoOracleCard.tsx  # 是非直覺快問單牌占卜（極性印記、應期、陰影提醒）
 │   └── SettingsDrawer.tsx        # 偏好設定、Supabase Auth（Google/Apple/Email）、法務直達與兩段清除本機資料
 └── app/
     ├── standaloneConfig.ts       # 子品牌常數、Icon 路徑與 Capacitor 打包配置
