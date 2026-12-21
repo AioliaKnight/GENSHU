@@ -70,7 +70,7 @@ npm run test:e2e # 確認 /privacy、/terms、/support 於 Desktop/Mobile × Yan
 
 為徹底防範 Apple 4.2（拒絕單純 WebView 套殼）審查風險，所有雙端封裝（旗艦與四窯單品）於送審前必須逐項驗證以下原生價值：
 
-1. **零網路全功能離線排盤**：96 座純 TypeScript 引擎與 107 座原典詞庫內嵌於 App 封包內；審核人員開啟飛航模式後，仍可完整執行真太陽時八字、紫微十二宮、西占星盤、78 張塔羅抽牌與活盤實驗室推演。
+1. **零網路全功能離線排盤**：96 座純 TypeScript 引擎與 108 座原典詞庫內嵌於 App 封包內；審核人員開啟飛航模式後，仍可完整執行真太陽時八字、紫微十二宮、西占星盤、78 張塔羅抽牌與活盤實驗室推演。
 2. **原生觸覺與儀式互動（Capacitor Haptics）**：塔羅抽牌、易經六爻擲幣、盧恩擲石、活盤 40 題心理量表作答皆綁定細微原生觸覺回饋。
 3. **原生本地排程推播與桌面 Widget**：支援 iOS Local Notifications（每日定心儀軌提醒）與 WidgetKit（鎖屏／桌面顯示今日五行氣場與節律提醒）。
 4. **原生帳號與內購閉環**：整合 Sign in with Apple（對齊 Google OAuth 並列顯示）與 StoreKit 2 / Google Play Billing 原生訂閱管理與 Restore Purchases 按鈕。
@@ -126,5 +126,5 @@ npm run test:e2e # 確認 /privacy、/terms、/support 於 Desktop/Mobile × Yan
 > 1. Enable Airplane Mode on the test device.
 > 2. Open the app: tap **Today (今日)** to draw the daily card with 3D flip & haptics, and toggle the offline ambient soundscape.
 > 3. Tap **Divination (占卜)** to perform any 1-to-6 card spread completely offline and save to **Journal (日誌)**.
-> 4. Tap **Atlas (牌典)** to browse all 78 cards offline with structured Yes/No polarity, timing & personal notes, and **Academy (學院)** to practice 3D SRS flashcards, Visual 9 Reversed Methods, and the 112-question interactive quiz.
+> 4. Tap **Atlas (牌典)** to browse all 78 cards offline with structured Yes/No polarity, timing & personal notes, and **Academy (學院)** to practice 3D SRS flashcards, Visual 9 Reversed Methods, and the 132-question interactive quiz.
 > 5. Tap **Settings (設定)** to verify Privacy Policy, Terms of Service, Support links, and the 2-step **Clear Local Tarot Data** tool. No account login is required.

@@ -6,7 +6,8 @@ description: Guidelines for maintaining GENSHU's GEO AI discovery endpoints (/ll
 # GENSHU · 玄樞 — GEO, MCP & Offline-First PWA Skill
 
 ## 1. GEO / AI Search Discovery (`/llms.txt` & `/llms-full.txt`)
-- Always derive counts dynamically from `KB_MANIFEST.dbFileCount` and `STUDIO_ROUTES.length` — never hardcode module or DB totals.
+- Always consume `SITE_URL`, `SITE_RELEASE_LASTMOD`, `STUDIO_ROUTES`, and `STANDALONE_CHILD_APPS` from `src/lib/seoRoutes.ts` (SSOT), plus `KB_MANIFEST.dbFileCount` and `TAROT_78_DECK` — never hardcode `SITE_ORIGIN`, `new Date()`, or module/DB totals.
+- Keep `src/app/robots.ts` explicitly allowing `/`, `/tarot-app`, `/llms.txt`, `/llms-full.txt`, and `/api/mcp`; keep `src/app/sitemap.ts` emitting `zh-Hant`, `zh-TW`, and `x-default` across all flagship routes, `STANDALONE_CHILD_APPS`, and 78 static `/tarot-app/cards/[cardId]` pages (verified by `npm run sync:audit`).
 - Keep `src/app/llms.txt/route.ts` concise (< 120 lines) with canonical `https://www.genshu.app/...` links and verifiable astronomical/classical facts so AI search engines (ChatGPT, Claude, Gemini, Perplexity) cite GENSHU accurately without hallucination.
 - Keep `src/app/llms-full.txt/route.ts` synced with `BRAND_IDENTITY.sevenPillarsOfDestiny`, `BRAND_IDENTITY.brandVows`, and `KB_MANIFEST.verifiedCanons`.
 

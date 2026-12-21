@@ -37,7 +37,7 @@ Layer 4 (Client UI & Shell)   src/components/**/*.tsx    (Modular panels & commo
   - `src/components/panels/iching/`: `IchingStudioShared.tsx`, `IchingBaguaCompassTab.tsx`, `IchingHexagramQueryBar.tsx`, `IchingHexagramMatrix.tsx`, `IchingHexagramDossier.tsx`, `LiuYaoYingQiCard.tsx`.
   - `src/components/common/glossary/`: `GlossaryCanonsTab.tsx`, `GlossaryVaultTab.tsx`, `GlossaryCyclesAndSystemsTabs.tsx` (zero static heavy-DB imports; data passed from `/api/kb`).
   - `src/components/common/birth-profile/`: `birthProfileHelpers.ts`, `BirthProfileFormSteps.tsx`, `SavedProfileQuickEditBox.tsx`, `BirthProfileVaultTab.tsx`.
-  - **Mascot Companion & Mind-Settling System (`src/lib/mascot/` + `src/components/home/`)**: `genshuTrioProfile.ts`, `mascotCompanionBank.ts` (51 PNG poses (incl. 3 blush combo sprites), 18 Song-kiln SVGs, independent 5-tier per-mascot levels & passives, 27-outcome 3-choice casual chat & mini-theater, 24 petting combo lines, 138 jokes, 48 snack lines, 48 fortune slips, 18 skits / 18 talismans / 15 letters & built-in help guide), `companionAchievements.ts` (14-day stamp calendar & 20 unlockable achievements), `CompanionDockCard.tsx`, `MindSettlingRitualModal.tsx`, `SettlingAchievementsModal.tsx` (full spec: [`docs/MASCOT_COMPANION_AND_RITUAL_SYSTEM.md`](./MASCOT_COMPANION_AND_RITUAL_SYSTEM.md)).
+  - **Mascot Companion & Mind-Settling System (`src/lib/mascot/` + `src/components/home/`)**: `genshuTrioProfile.ts`, `mascotCompanionBank.ts` (57 PNG poses (incl. 3 blush combo sprites), 18 Song-kiln SVGs, independent 5-tier per-mascot levels & passives, 27-outcome 3-choice casual chat & mini-theater, 24 petting combo lines, 138 jokes, 48 snack lines, 48 fortune slips, 18 skits / 18 talismans / 15 letters & built-in help guide), `companionAchievements.ts` (14-day stamp calendar & 20 unlockable achievements), `CompanionDockCard.tsx`, `MindSettlingRitualModal.tsx`, `SettlingAchievementsModal.tsx` (full spec: [`docs/MASCOT_COMPANION_AND_RITUAL_SYSTEM.md`](./MASCOT_COMPANION_AND_RITUAL_SYSTEM.md)).
 - **Dedicated Brand Story Page (`src/app/brand/page.tsx` + `src/components/brand/BrandPageClient.tsx`)**: Standalone brand philosophy, 7 Pillars of Destiny, Song-kiln aesthetic charter & `06 · 書房三靈獸文化` showcase cleanly decoupled from `/` Product Intro and `/home` APP Home.
 - **GEO & MCP Discovery**: Dynamic `src/app/llms.txt/route.ts` (`llmstxt.org` standard; never add static `public/llms.txt`) + `/api/mcp` with `readOnlyHint`/`idempotentHint`/`openWorldHint` annotations.
 
@@ -158,7 +158,7 @@ Run all engine/architecture/editorial assertions via `npm run verify` (Node >= 2
 1. Implement pure deterministic logic in `src/lib/engines/<engine>.ts` (no `fetch`, no `window`, no non-deterministic `Math.random()`).
 2. Export types in the appropriate domain module under `src/lib/types/<domain>.ts` (re-exported via `src/lib/types.ts`) and engine functions in `src/lib/engines/index.ts` if shared.
 3. Wrap any `lunar-typescript` strings with `toTraditionalDaoistText()` before scoring or returning.
-4. Add targeted regression assertions in the matching file under `scripts/tests/01–04`.
+4. Add targeted regression assertions in the matching file under `scripts/tests/01–05`.
 
 ### C. Adding or Updating a UI Panel / Card
 1. Use semantic CSS tokens from `src/app/globals.css` (`surface-card`, `surface-elevated`, `tone-gold`, `tone-jade`, `tone-cinnabar`, `tone-indigo`, `pill-gold`, `editorial-callout`). Never hardcode Tailwind default neon colors or `shadow-lg`.
@@ -189,7 +189,7 @@ To support the **Unbundle (Vertical Subscription Apps) -> Rebundle (Flagship 10-
 
 ## 8. Routing, Bundle Budgets & Frontend Performance Standards (`v12.15`, verified `v12.107`)
 
-All 28 public page routes (8 core/legal routes + 20 module routes generated via `src/app/[module]/page.tsx` `generateStaticParams` with `dynamicParams = false`, plus 1 permanent `308` redirect `/hd -> /humandesign` and 16 `/api/*` routes) must stay pre-rendered (`x-nextjs-prerender: 1`) and adhere to the following engineering guardrails:
+All 106+ public page routes (8 core/legal routes + 20 module routes + `/tarot-app` + 78 static `/tarot-app/cards/[cardId]` pages) (8 core/legal routes + 20 module routes generated via `src/app/[module]/page.tsx` `generateStaticParams` with `dynamicParams = false`, plus 1 permanent `308` redirect `/hd -> /humandesign` and 16 `/api/*` routes) must stay pre-rendered (`x-nextjs-prerender: 1`) and adhere to the following engineering guardrails:
 
 ### A. Hard Performance Budgets (Gzip Transfer)
 - **Brand Landing (`/`)**: HTML `<= 30 KB`, First-Load JS `<= 350 KB`, First-Load CSS `<= 40 KB`.

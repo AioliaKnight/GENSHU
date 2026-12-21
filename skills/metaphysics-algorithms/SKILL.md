@@ -39,7 +39,7 @@ metadata:
 When upgrading or fixing ANY metaphysics algorithm:
 
 1. **Locate the Exact Owner & Guard Tests**:
-   - Look up the system in [`docs/ALGORITHM_SPEC_ATLAS.md`](../../docs/ALGORITHM_SPEC_ATLAS.md) to find the exact engine file(s), DB file(s), and regression test numbers in `scripts/tests/01–04`.
+   - Look up the system in [`docs/ALGORITHM_SPEC_ATLAS.md`](../../docs/ALGORITHM_SPEC_ATLAS.md) to find the exact engine file(s), DB file(s), and regression test numbers in `scripts/tests/01–05`.
 2. **Write or Tighten the Regression Assertion First (Red → Green)**:
    - Add a targeted assertion in the matching test suite (`01-classic-engines.mjs` or `02-living-chart.mjs`) testing at least **two contrasting birth charts** (or boundary cases: LiChun boundary, leap/12th lunar month, `unknownTime: true`, high-compat vs low-compat pair).
 3. **Implement Pure Logic + Backward-Compatible Exports**:

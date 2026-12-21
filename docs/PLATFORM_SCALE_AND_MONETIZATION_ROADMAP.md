@@ -13,7 +13,7 @@
 - **Supabase Single GENSHU ID 與 RLS 雲端底座（已完成部署）**：已於正式專案 `GENSHU`（`cuowhzsogsfvrdflxdze`）上線 `user_profiles`（含註冊自動建檔觸發器）、`user_vault_snapshots`、`user_entitlements` 三張嚴格 `auth.uid()` RLS 資料表；前端與 Next.js 16 端已完成 `src/proxy.ts`、`src/lib/supabase/*`、`/auth/callback`、`DELETE /api/account/delete`（Apple 5.1.1(v)）與 `GET /api/supabase/health`。
 - **API 層統一安全防護（`src/lib/apiGuard.ts`）**：18 支 API 路由全面接上 IP 滑動視窗限流（`429` + `Retry-After`）、Payload 容量上限（`413`）、安全 JSON 解析（`400`）、統一 `validateBirthInput` 與錯誤遮蔽；`/api/mcp` 支援選用 `MCP_API_KEY` Bearer 認證，另提供 `/api/mcp-export` 結構化匯出。
 - **高純度核心資產與已完成之模組化瘦身**：
-  - `src/lib/engines/`（96 支確定性引擎）與 `src/lib/data/`（107 座已稽核古典原典與實戰敘事庫，即時統計見 `kbManifest.generated.ts`）皆為純 TypeScript、零瀏覽器 DOM 依賴（Test #66 強制零跨層違規），可直接抽離為跨平台共用核心。
+  - `src/lib/engines/`（96 支確定性引擎）與 `src/lib/data/`（108 座已稽核古典原典與實戰敘事庫，即時統計見 `kbManifest.generated.ts`）皆為純 TypeScript、零瀏覽器 DOM 依賴（Test #66 強制零跨層違規），可直接抽離為跨平台共用核心。
   - `src/lib/types.ts` 已拆分為 5 個領域模組（`src/lib/types/{core,eastern,western,tarotRunes,synthesis}.ts` + Barrel）；五大 2,000+ 行前端巨型面板（`TarotPanel`、`FengShuiLuopan`、`BaziPanel`、`GlossaryModal`、`BirthProfileForm`）已拆解為 20 個高內聚子元件。
   - 已建立 `npm run verify`（5 套模組化回歸／邊界／文件守衛／黃金基準與百盤壓測 + `tsc --noEmit`）與 `npm run test:e2e`（Playwright 20 路由 × Desktop/Mobile × Yang/Yin 實機瀏覽器煙霧測試）。
 
@@ -65,7 +65,7 @@
 
 - **技術路線選擇**：
   - **快速上架方案（Capacitor 混合架構）**：複用現有 Next.js 介面，搭配原生外掛串接 `@revenuecat/purchases-capacitor`、Sign in with Apple、原生推播與觸覺回饋。為符合 Apple 審核條款 4.2（拒絕純網頁套殼），上架前須加入「每日節氣／流日推播提醒」、「桌面今日吉時小工具（Widget）」等原生體驗。
-  - **中長期原生方案（Expo / React Native）**：直接引用 `packages/core`（十脈演算法與 107 座已稽核原典及實戰敘事庫零重寫），以原生元件重製介面與手勢體驗。
+  - **中長期原生方案（Expo / React Native）**：直接引用 `packages/core`（十脈演算法與 108 座已稽核原典及實戰敘事庫零重寫），以原生元件重製介面與手勢體驗。
 - **跨平台訂閱匯流（RevenueCat）**：
   - iOS（Apple IAP / StoreKit 2）與 Android（Google Play Billing）統一交由 **RevenueCat** 託管收據驗簽、續訂寬限期、退款與恢復購買。
   - 設定 RevenueCat Webhook 呼叫 `/api/webhooks/revenuecat`，寫入與 Web 金流**同一張 `user_entitlements` 表**，達成 Web / iOS / Android 三端權限即時同步。
@@ -73,7 +73,7 @@
 ### 多產品線發版順序（Unbundle -> Rebundle 雙軌節奏）
 1. **Stage 1｜單一 GENSHU ID 與多 SKU 權益帳本**：先上線 Supabase Auth 與 `(user_id, product_id)` 複合權益表，確保所有單品與完整版共用同一份生辰檔案庫（`user_profiles`）。
 2. **Stage 2｜垂直單品出海驗證（`GENSHU · TAROT` → `BAZI` / `ZIWEI`）**：以單一功能輕量訂閱（低門檻月費）於 App Store / Google Play 驗證轉換率與留存；`GENSHU · TAROT` 以英語＋繁中雙語優先出海。
-3. **Stage 3｜Monorepo 核心抽離**：依 `ARCHITECTURE.md` §7 將 `src/lib/{data,utils,engines,types}` 抽為 `packages/core`，`common` 元件與 CIS v6.2 抽為 `packages/ui`。
+3. **Stage 3｜Monorepo 核心抽離**：依 `ARCHITECTURE.md` §7 將 `src/lib/{data,utils,engines,types}` 抽為 `packages/core`，`common` 元件與 CIS v7.5 抽為 `packages/ui`。
 4. **Stage 4｜旗艦完整版匯流（`GENSHU · 玄樞`）**：將單品訂閱戶透過同帳號導流升級至十脈交叉映照旗艦版，並提供向下自動解鎖所有單品的家族權益。
 
 ## 3. 雲端資料庫核心 Schema 草案（PostgreSQL / Supabase）

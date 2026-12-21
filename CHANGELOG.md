@@ -1,5 +1,12 @@
 # Changelog
 
+## [v12.243] — 2026-12-21
+- **全倉代理規則、Skill、品牌、合規與商業文件深度對齊（16 份文件）**：
+  - 代理與協作層（`.agent/rules/genshu-core.md`、`.agent/workflows/ship-feature.md`、`CONTRIBUTING.md`、`skills/geo-mcp-and-pwa/SKILL.md`、`skills/mingli-unified/SKILL.md`、`skills/metaphysics-algorithms/SKILL.md`）：同步納入 `seoRoutes.ts` 母子站 SSOT、`npm run sync:audit`、132 題塔羅題庫、`tests/01–05` 與 CIS v7.5 規範。
+  - 資產與對外口徑（`BRAND_CIS.md`、`README.md`、`ARCHITECTURE.md`、`docs/AI_DEVELOPER_GUIDE.md`、`docs/MASCOT_COMPANION_AND_RITUAL_SYSTEM.md`、`docs/APP_STORE_COMPLIANCE.md`、`docs/BUSINESS_BLUEPRINT.md`、`docs/PITCH_DECK_SCRIPT.md`、`docs/PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md`、`docs/LIVING_CHART_THEORY_AND_ARCHITECTURE.md`）：全面對齊 108 座典籍（3,486.0 KB / 52,835 行）、57 張靈獸透明 PNG 動作圖、132 題塔羅題庫、106 條靜態 SEO 路由與 CIS v7.5。
+  - 擴充 `scripts/audit-architecture-sync.mjs` 防漂移稽核名單至 15 份核心工程、代理與商業文件。
+- **版本同步**：`package.json` 升版至 `12.1.233`，Service Worker 升版至 `v79`。
+
 ## [v12.242] — 2026-12-21
 - **全倉內部文件架構對齊與自動化防漂移升級（`README.md`、`AGENTS.md`、`ARCHITECTURE.md`、`docs/README.md`、`docs/TAROT_APP_ARCHITECTURE.md`、`docs/AI_DEVELOPER_GUIDE.md`、`scripts/audit-architecture-sync.mjs`）**：
   - 全面對齊典籍庫數（108 座）、塔羅學院題庫（132 題）、Skill 數量（14 套）、模組化測試套件（5 套）與 CIS v7.5 版本口徑，清除跨檔數字漂移。

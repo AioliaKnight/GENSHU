@@ -16,10 +16,10 @@ description: End-to-end feature delivery workflow for GENSHU · 玄樞 (UI, API,
 3. **Editorial & Brand Check**:
    - Use side-by-side `GENSHU · 玄樞` branding and warm editorial tone (`你的天賦出廠手冊 · 東西十脈映照`).
    - Zero pictorial emojis, zero internal version badges (`v9.xx`), zero `不是……而是……` loops.
-4. **Add Regression Guards**: Add or update assertions in `scripts/tests/01–04`.
+4. **Add Regression Guards**: Add or update assertions in `scripts/tests/01–05`.
 5. **Sync Docs & Manifest**:
    - Run `node scripts/sync-knowledge-db.mjs --manifest-only` if DBs changed.
    - Update `CHANGELOG.md` and any affected architecture/CIS docs.
 6. **Verify Before Completion**:
-   - Run `npm run tarot:audit` (when touching `src/features/tarot/` or `tarot*DB.ts`), `npm run kb:audit`, `npm run typecheck`, `npm run verify`.
+   - Run `npm run kb:audit`, `npm run tarot:audit`, `npm run sync:audit`, `npm run typecheck`, and `npm run verify`.
    - Run `npm run build && npm run test:e2e` for UI/route changes.

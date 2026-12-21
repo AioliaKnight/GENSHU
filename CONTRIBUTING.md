@@ -1,6 +1,6 @@
 # CONTRIBUTING.md — 開發與工程協作規範
 
-感謝參與 **GENSHU · 玄樞**（repo `mingli-studio`）的開發與維護。為維持十脈推演精準度、CIS v6.2 視覺一致性與穩定部署品質，請遵循以下工程規範（完整文件導覽見 [`docs/README.md`](./docs/README.md)）。
+感謝參與 **GENSHU · 玄樞**（repo `mingli-studio`）的開發與維護。為維持十脈推演精準度、CIS v7.5 視覺一致性與穩定部署品質，請遵循以下工程規範（完整文件導覽見 [`docs/README.md`](./docs/README.md)）。
 
 ## 1. 開發環境需求
 - **Node.js**：`>= 22.0.0`（必要，用於 `scripts/test-engines.mjs` 原生 TypeScript 剝離執行與 Tailwind v4 Oxide 編譯）。
@@ -12,8 +12,10 @@
 
 ```bash
 npm run verify   # 1) kb:audit（離線典籍與敘事庫完整性稽核；即時數值見 kbManifest.generated.ts）
-                 # 2) test:engines（跨四套模組化回歸、分層邊界與文件防漂移守衛測試）
-                 # 3) tsc --noEmit（嚴格型別檢查）
+                 # 2) tarot:audit（塔羅 78 張是非時機庫與 132 題題庫稽核）
+                 # 3) sync:audit（母子站 SSOT、78 張靜態牌典與核心文件防漂移稽核）
+                 # 4) test:engines（跨五套模組化回歸、分層邊界與黃金壓測守衛）
+                 # 5) tsc --noEmit（嚴格型別檢查）
 npm run build    # Next.js 正式環境編譯與路由打包驗證
 npm run test:e2e # Playwright 全站路由（含 /、/home、/brand 與 20 專館）跨裝置與雙主題煙霧實測
 ```
@@ -34,7 +36,7 @@ npm run test:e2e # Playwright 全站路由（含 /、/home、/brand 與 20 專�
 ## 4. 核心工程與設計準則
 1. **引擎確定性與純粹性**：
    - `src/lib/engines/` 內所有排盤引擎必須為純確定性計算，不可呼叫外部網路或產生不可重現漂移。
-   - 新增或修改規則時，請在 `scripts/tests/01–04` 對應測試套件補上回歸斷言（由 `scripts/test-engines.mjs` 統一調度）。
+   - 新增或修改規則時，請在 `scripts/tests/01–05` 對應測試套件補上回歸斷言（由 `scripts/test-engines.mjs` 統一調度）。
 2. **典籍資料庫治理**：
    - 切勿手動編輯 `*.generated.ts`（由 `npm run kb:sync` 自動生成；新增開源專案請加入 `scripts/sync-knowledge-db.mjs` 的 `CURATED_REPOS`）。
    - 輸出文案應避免出現雙句號（`。。`）或跨盤一致的空殼樣板語句（由 `test:engines` 檢核）。

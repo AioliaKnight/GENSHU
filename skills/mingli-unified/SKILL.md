@@ -40,7 +40,7 @@ metadata:
      - Tier 3 (Strictly 3 geometric spreads only): Golden Dawn *Book T* Elemental Dignities (`three_time`, `simple_cross`, `choice_two`).
      - Tier 4 (Independent modern balance): Whole-spread missing elements (Pollack/Greer/Wen), Jungian Light/Shadow archetypes, 1–10 numerology, and isolated East-West Five-Element reference.
      - Spread balance guardrails: Main Spread `>= 85%`, Hidden Shadow/Quintessence `<= 15%`, Clarifiers `<= 1` per reading.
-     - **Standalone `GENSHU | TAROT` (`/tarot-app`, `src/features/tarot/`)**: 100% client-side offline deterministic engine (zero `/api/tarot` dependency), zero fatalistic `吉凶`/`大凶` copy (use `能量狀態`/`能量強度`), Elemental Dignity explicitly framed as a 4th-tier auxiliary lens, 78-card `tarotYesNoTimingDB.ts`, and 112-question zero-boilerplate quiz bank audited via `npm run tarot:audit`.
+     - **Standalone `GENSHU | TAROT` (`/tarot-app`, `src/features/tarot/`)**: 100% client-side offline deterministic engine (zero `/api/tarot` dependency), zero fatalistic `吉凶`/`大凶` copy (use `能量狀態`/`能量強度`), Elemental Dignity explicitly framed as a 4th-tier auxiliary lens, 78-card `tarotYesNoTimingDB.ts`, and 132-question zero-boilerplate quiz bank audited via `npm run tarot:audit`.
 5. **3-Tier Entry × Six-Layer 20-Page SSG Architecture & Dual-Audience Experience**:
    - All 20 canonical studio modules (`/[module]` in `src/lib/seoRoutes.ts`) alongside 3-tier top-level routes (`/` Product Intro × `/home` APP Home × `/brand` Brand Book), standalone `/tarot-app`, `/login`, and `/privacy`・`/terms`・`/support` are organized with strictly disjoint 5-slot mobile bottom dock + drawer routing (Test #28) and legacy `/?tab=` redirect compatibility.
    - Support seamless switching between **白話探索模式（Explorer）** and **專業命理師模式（Pro Workbench）** (full classical citations, `BAZI_SIHE` badges, local privacy client vault, Markdown/JSON/branded print report exports, AI-ready prompt export via `/api/mcp-export`, and MCP 2026 spec copy).
@@ -75,7 +75,8 @@ metadata:
   - `POST /api/webhooks/stripe` — Verified Stripe subscription webhook handler.
   - `/api/auth/google` · `/callback` · `/session` · `/logout` & `/api/cloud/backup` — Legacy Google OAuth/Drive fallback endpoints (redirects to `/login` when Supabase is active and legacy Google env vars are removed).
 - **Required Verification Pipeline Before Every Release (Node.js >= 22.0.0)**:
-  1. `npm run tarot:audit` — Audits 78-card `tarotYesNoTimingDB.ts`, 0 invalid card IDs, 0 repeated distractor suffixes, and balanced option length across all 112 quiz questions.
-  2. `npm run verify` — Runs `kb:audit` + all 5 `test:engines` suites (engines, living-chart, API/routes, CIS/layer/doc-drift guards, golden benchmark & 100-chart fuzz) + `tsc --noEmit`.
-  3. `npm run build` — Next.js 16 Turbopack production build & static route bundle verification.
-  4. `npm run test:e2e` — Playwright Chromium 20-route browser smoke suite across Desktop/Mobile × Yang/Yin (0 errors, 0 hydration warnings, 0 horizontal overflow).
+  1. `npm run tarot:audit` — Audits 78-card `tarotYesNoTimingDB.ts`, 0 invalid card IDs, 0 repeated distractor suffixes, and balanced option length across all 132 quiz questions.
+  2. `npm run sync:audit` — Audits parent-child SSOT (`seoRoutes.ts` -> `sitemap`/`robots`/`llms*.txt`), `/tarot-app` + 78 static card pages, 78/78 practice DB, 36/36 Decans, Zero-Emoji, Zero Open-Source Attribution, and Zero Doc-Drift.
+  3. `npm run verify` — Runs `kb:audit` + `tarot:audit` + `sync:audit` + all 5 `test:engines` suites (engines, living-chart, API/routes, CIS/layer/doc-drift guards, golden benchmark & 100-chart fuzz) + `tsc --noEmit`.
+  4. `npm run build` — Next.js 16 Turbopack production build & static route bundle verification.
+  5. `npm run test:e2e` — Playwright Chromium 20-route browser smoke suite across Desktop/Mobile × Yang/Yin (0 errors, 0 hydration warnings, 0 horizontal overflow).

@@ -19,7 +19,7 @@
 
 ## 2. 書房三靈獸角色聖經（Canonical Trio Character Bible）
 
-三靈獸定義於 `GENSHU_MASCOT_TRIO`（`src/lib/mascot/genshuTrioProfile.ts`），各自擁有獨立物種設定、專屬語助詞、最愛點心（附專屬 SVG 圖檔）、職責分工與 17 張高解析零白邊透明 PNG 姿勢圖（共 51 張，置於 `public/mascot/`）：
+三靈獸定義於 `GENSHU_MASCOT_TRIO`（`src/lib/mascot/genshuTrioProfile.ts`），各自擁有獨立物種設定、專屬語助詞、最愛點心（附專屬 SVG 圖檔）、職責分工與高解析零白邊透明 PNG 姿勢圖（三靈合計共 57 張，含塔羅專屬動作，置於 `public/mascot/`）：
 
 | 識別碼 | 中文名 / 英文名 | 物種與外觀特徵 | 專屬語助詞（Verbal Tics） | 專屬最愛點心（餵點心 +3 XP） | 書房專長職責 |
 | :--- | :--- | :--- | :--- | :--- | :--- |

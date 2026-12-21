@@ -49,5 +49,5 @@ $$\mathcal{S}(t, \mathbf{r}) = \bigl(\mathbf{z}_t,\; \mathbf{P}_t,\; \mathbf{q}_
 3. **量化波動率與最大回撤理論**：引入 `klineQuantEngine`（MA5/MA10、黃金交叉、Max Drawdown）至風險層，從單點分數升級為「期望報酬 × 波動回撤」二維策略象限。
 4. **時空耦合場論**：整合 `qizhengAndAcgEngine`（ACG 地理占星線）、`xuankongAndBazhaiEngine` 與 `yangzhaiGuaEngine`，將空間方位 $\mathbf{r}$ 視為可主動調節的控制變數。
 5. **雙人耦合動力學**：整合 `compatibilityEngine`、`humanDesignCompositeDB` 與 `vedicYogaAndCompatEngine`，將單人 OU 狀態方程擴展為含合盤耦合矩陣 $\mathbf{\Gamma}_{AB}$ 的雙人互動系統。
-6. **慢變數活盤（體）× 快變數占卜（用）× 107 座原典與白話詞庫（證）**：將 `tarotDecisionEngine`、`liuyaoEngine` 與 `meihuaTiYongEngine` 作為 M7 世界線的事件條件輸入，並連結 `unifiedKnowledgeRegistry`（107 座原典庫）提供可追溯依據。
+6. **慢變數活盤（體）× 快變數占卜（用）× 108 座原典與白話詞庫（證）**：將 `tarotDecisionEngine`、`liuyaoEngine` 與 `meihuaTiYongEngine` 作為 M7 世界線的事件條件輸入，並連結 `unifiedKnowledgeRegistry`（108 座原典庫）提供可追溯依據。
 7. **沉浸式 40 題心理儀式與白話張力包裝（`v12.100–v12.103`）**：未完成心理量表自動引導作答並於完賽時觸發視覺回饋，同時透過 `siteWideLexiconDB.ts` 將內部 L1/L2/L3 張力定級轉譯為「微幅波動／變動提醒／轉折高峰」與一鍵白話解說，顯著降低一般使用者理解門檻。

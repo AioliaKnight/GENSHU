@@ -106,8 +106,18 @@ const coreDocsToAudit = [
   "README.md",
   "AGENTS.md",
   "ARCHITECTURE.md",
+  "CONTRIBUTING.md",
+  "BRAND_CIS.md",
+  ".agent/rules/genshu-core.md",
+  ".agent/workflows/ship-feature.md",
+  "skills/mingli-unified/SKILL.md",
   "docs/README.md",
   "docs/AI_DEVELOPER_GUIDE.md",
+  "docs/APP_STORE_COMPLIANCE.md",
+  "docs/BUSINESS_BLUEPRINT.md",
+  "docs/PITCH_DECK_SCRIPT.md",
+  "docs/PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md",
+  "docs/LIVING_CHART_THEORY_AND_ARCHITECTURE.md",
 ];
 const staleDocPatterns = [
   { re: /107 座|107 classical/, label: "stale 107 DB count (should be 108)" },

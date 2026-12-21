@@ -36,7 +36,7 @@ flowchart TB
   subgraph Assets["Static Curated Assets (public/)"]
     TarotImg["public/tarot/ · 78 張 1909 偉特塔羅實圖"]
     RunicFont["public/fonts/Erilaz-Regular.woff2 (SIL OFL 1.1)\n限定 U+16A0–U+16FF 零延遲按需載入"]
-    BrandKit["public/brand/ + public/mascot/ · 51 靈獸動作圖 + 18 宋窯器物 SVG"]
+    BrandKit["public/brand/ + public/mascot/ · 57 靈獸動作圖 + 18 宋窯器物 SVG"]
   end
 
   Routes --> Shell
