@@ -484,3 +484,7 @@ GENSHU 尊重傳統五術的清醒位階——**「一命二運三風水，四�
    - 嚴禁於圖面內生成任何中英文字、書法印文、標誌或浮水印（文字與印記一律由前端 DOM 與向量元件疊加，確保跨語系與高解析銳利度）。
    - 色票嚴格鎖定汝窯天青（`#2F5D56`）、暖宣紙（`#F4F1EA`）、茶金（`#A8844C`）、松煙墨與淡朱砂，保留充足侘寂負空間。
    - 單張輸出統一壓縮為 `1200×675` 漸進式 JPEG 且檔案體積 `<= 120 KB`，前端非首屏一律加上 `loading="lazy" decoding="async"`。
+
+### 增補：VI 資產系統與檔案架構（`v12.277`）
+
+品牌識別資產由單一產生器 `scripts/generate-brand-assets.mjs`（外框字形來源 `scripts/brand-glyphs.mjs`，Cinzel／Noto Serif TC／Noto Sans TC 皆為 SIL OFL 1.1）統一產出：11 形制（圖標標準／小尺寸／印章／線稿、純英文橫／直、純中文橫／直、中英組合橫／直／英主中輔）× 6 色版（celadon／white／obsidian／transparent／mono-black／mono-white）共 66 件 Logo SVG，字標全面轉外框路徑，不依賴檢視端字體。來源母檔置於 `brand/logo|digital|social|print/`，網站輸出鏡像於 `public/brand/vi/`，舊檔 `public/brand/genshu-*.svg` 與 `public/favicon.svg` 保留相容並同步改為外框版。數位套件含 favicon、iOS 1024、Android adaptive 三層、PWA maskable、社群頭像／封面、OG／Twitter 靜態標準版；印刷套件含 CMYK 色票、燙金單色、朱砂印章、A4 信頭、名片正反、命書封面與圓形貼紙。PNG 為產生檔（`npm run brand:png`，輸出 `brand/png/` 不入庫）；資產完整性以 `npm run brand:check` 守衛。完整索引、安全邊距、最小尺寸與使用禁忌見 `brand/README.md` 與 `docs/BRAND_ASSET_INDEX.md`。

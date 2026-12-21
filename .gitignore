@@ -11,3 +11,6 @@ next-env.d.ts
 
 # Local-only 2K raw Tarot outpaint intermediates (~400MB+); 300 DPI front/ & back/ masters are tracked
 print-masters/tarot/raw-2k/
+
+# Generated brand PNG renders (rebuild: npm run brand:png)
+brand/png/

@@ -2,6 +2,10 @@
 
 > Active recent releases (`v12.230`–latest). Older historical releases are preserved in [`docs/archive/CHANGELOG_ARCHIVE.md`](./docs/archive/CHANGELOG_ARCHIVE.md).
 
+## [12.277.0] - 2026-12-22
+### Added
+- **VI 品牌識別資產系統補齊（`brand/`、`public/brand/vi/`、`scripts/generate-brand-assets.mjs`）**：新增 11 形制 × 6 色版共 66 件 Logo SVG（圖標標準／小尺寸／印章／線稿、純英文 GENSHU 橫／直、純中文玄樞橫／直、中英組合橫／直／英主中輔；celadon／white／obsidian／transparent／mono-black／mono-white），字標以 OFL 字體（Cinzel／Noto Serif TC／Noto Sans TC）全面轉外框路徑；數位套件（favicon、iOS 1024、Android adaptive 三層、PWA maskable、社群頭像／封面、OG／Twitter／分享卡靜態版）與印刷套件（CMYK 色票、燙金、朱砂印章、A4 信頭、名片、命書封面、圓貼紙）同步到位。舊檔 `public/brand/genshu-*.svg` 與 favicon 保留相容並改為外框版；新增 `brand:generate`／`brand:check`／`brand:png` 指令與 `brand/README.md`、`docs/BRAND_ASSET_INDEX.md` 資產索引，PNG 由腳本重建不入庫。
+
 ## [12.276.0] - 2026-12-22
 ### Improved
 - **品牌識別與首頁體驗去蕪存菁（`LandingPageClient.tsx`、`BrandPageClient.tsx`、`src/lib/brand.ts`、`src/lib/palette.ts`、`globals.css`）**：首頁手機版改為先讀主張再看主視覺，次要 CTA 改為「免生日，先抽塔羅」消除與 APP 首頁重複的入口競爭；指標列以「20 卷專館」取代混雜的「100%」；情境卡、三步驟、旗艦標籤與 11 題 FAQ 全面精簡，移除「勝率最高」「最多人使用」「零誤差」等未驗證宣稱，並將過時的 Google Drive 轉移說明更新為雲端金庫同步；品牌頁副標與首頁去重。視覺上新增 CIS v7.5 青瓷底官方 token（`--ground-celadon*`）與 `.celadon-ground`／`.btn-on-celadon*`／`.eyebrow-editorial`／`.lift-on-hover` 共用語彙，結尾橫幅零硬編色碼，`GENSHU_CIS_VERSION` 對齊 v7.5。無障礙：六層專館 tabs 補齊 roving tabindex、方向鍵與 `aria-controls`／`tabpanel`，FAQ 補齊 `aria-controls` 與 44px 觸控目標；品牌頁色票移除前台 hex 色碼並與 token 對齊、主 CTA 改為「開始排盤」，頁首導覽觸控目標提升至 40px，方案卡付費 CTA 改為誠實的「登入後查看升級方式」，Hero 範例預覽移除精確假分數。
