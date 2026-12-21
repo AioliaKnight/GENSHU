@@ -2,17 +2,15 @@
  * Suite: API Hardening, Routes, SEO, Cache & Production Readiness (7 tests)
  */
 export async function run(ctx) {
-  const { assert, fs, path, ROOT, SRC, sampleInput, test } = ctx;
+  const { assert, fs, path, ROOT, SRC, sampleInput, test, getUnified } = ctx;
   void SRC;
   void ROOT;
 
 
   await test("03.1 Commercial Dossier Exporter (Human Manual + SiHe) & Manifest/Onboarding Copy", async () => {
-    const fs = await import("node:fs");
-    const { runUnifiedAnalysis } = await import("@/lib/engines/multiSystemEngine");
     const { buildMarkdownDossier } = await import("@/lib/reportExporter");
 
-    const full = runUnifiedAnalysis(sampleInput);
+    const full = await getUnified(sampleInput);
     const md = buildMarkdownDossier(full, {
       userName: "測試緣主",
       studioSignature: "GENSHU · 玄樞商業測試",
@@ -30,7 +28,6 @@ export async function run(ctx) {
     assert.equal(onboardingRaw.includes("29 座"), false, "OnboardingGuide must not contain stale 29-DB copy");
   });
   await test("03.2 Production Readiness: Store Compliance, Error Boundaries, Sitemap & PWA SW", async () => {
-    const fs = await import("node:fs");
     const { MCP_TOOLS_MANIFEST } = await import("@/lib/mcp/manifest");
 
     for (const requiredFile of [
@@ -114,7 +111,6 @@ export async function run(ctx) {
     assert.ok(Boolean(compatTool?.description.includes("28-Pair")), "MCP compatibility tool description must reflect 7-planet 28-pair upgrade");
   });
   await test("03.3 KB Catalog Hygiene & Client Bundle Decoupling (GlossaryModal -> /api/kb)", async () => {
-    const fs = await import("node:fs");
     const { KB_MANIFEST } = await import("@/lib/data/kbManifest.generated");
     const { VERIFIED_GITHUB_REPOS, DISCOVERED_GITHUB_REPOS } = await import(
       "@/lib/data/githubResearchCatalog.generated"

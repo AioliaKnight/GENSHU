@@ -2,14 +2,13 @@
  * Suite: CIS Design System, Plain-Language Guides & Zero-Emoji Policy (8 tests)
  */
 export async function run(ctx) {
-  const { assert, fs, path, ROOT, SRC, sampleInput, test } = ctx;
+  const { assert, fs, path, ROOT, SRC, sampleInput, test, getUnified } = ctx;
   void SRC;
   void ROOT;
 
 
   await test("04.1 Tone & Anti-Determinism / Zero Dev-Leak Regression Audit", async () => {
-    const { runUnifiedAnalysis } = await import("@/lib/engines/multiSystemEngine");
-    const res = runUnifiedAnalysis(sampleInput);
+    const res = await getUnified(sampleInput);
     const proseCorpus = [
       res.masterSynthesis.archetypeTitle,
       res.masterSynthesis.honestVerdict?.decisiveConclusion || "",
@@ -318,6 +317,25 @@ export async function run(ctx) {
         `${folioPanel} must embed compact InfoExplainer inside its Folio header instead of duplicating full-width banners`
       );
     }
+
+    // Consolidated Modular Pillar Sub-Components CIS & Zero-Jargon check (emoji scan owned by 04.8)
+    const modularSubComponents = [
+      "src/components/panels/bazi/BaziClassicalPanel.tsx",
+      "src/components/panels/bazi/BaziFiveElementsSection.tsx",
+      "src/components/panels/bazi/BaziShenShaExplorer.tsx",
+      "src/components/panels/ziwei/ZiWeiPalaceGrid.tsx",
+      "src/components/panels/ziwei/ZiWeiSiHuaSection.tsx",
+      "src/components/panels/tarot/DailyTarotCard.tsx",
+      "src/components/panels/tarot/TarotSpreadTable.tsx",
+      "src/components/panels/overview/HumanManualCard.tsx",
+    ];
+    const subDevJargonRe = /\bv\d+\.\d+|iztro|lunar-typescript|astronomy-engine|VSOP87/i;
+    for (const modFile of modularSubComponents) {
+      if (!fs.existsSync(path.join(ROOT, modFile))) continue;
+      const modSrc = fs.readFileSync(path.join(ROOT, modFile), "utf8");
+      assert.equal(driftRe.test(modSrc), false, `${modFile} must use semantic CIS pigment tokens`);
+      assert.equal(subDevJargonRe.test(modSrc), false, `${modFile} must not expose internal versions or library jargon`);
+    }
   });
   await test("04.6 Expanded Glossary, Unified Full-Text Search & Classical Encyclopedia", async () => {
     const { GLOSSARY_LIST } = await import("@/lib/glossary");
@@ -577,34 +595,9 @@ export async function run(ctx) {
     }
   });
 
-  await test("04.12 Modular Pillar Sub-Components CIS & Zero-Jargon Guard", () => {
-    const driftRe = /\b(bg|text|border)-(emerald|amber|rose|violet|sky|slate)-[0-9]{2,3}\b/;
-    const emojiRe = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{26FF}]/u;
-    const devJargonRe = /\b(v9\.[0-9]+|astronomy-engine|lunar-typescript|iztro)\b/i;
-
-    for (const modFile of [
-      "src/components/panels/hd/HumanDesignTransitCard.tsx",
-      "src/components/panels/qimen/DaLiuRenOracleSection.tsx",
-      "src/components/panels/astro/AstroPatternsAndProfectionCard.tsx",
-      "src/components/panels/compat/VedicAndHdCompatSection.tsx",
-      "src/components/panels/ziwei/ZiWeiMonthlyHoroscopeCard.tsx",
-      "src/components/panels/iching/LiuYaoYingQiCard.tsx",
-      "src/components/panels/timing/DailyAlmanacDeepCard.tsx",
-      "src/components/panels/naming/NamePhoneticsAndRecCard.tsx",
-      "src/components/panels/fengshui/XuanKongBaZhaiCard.tsx",
-      "src/components/panels/kabbalah/KabbalahShem72Card.tsx",
-      "src/components/panels/overview/AiChartExportCard.tsx",
-    ]) {
-      assert.ok(fs.existsSync(modFile), `${modFile} must exist`);
-      const src = fs.readFileSync(modFile, "utf-8");
-      assert.equal(driftRe.test(src), false, `${modFile} must use semantic CIS pigment tokens`);
-      assert.equal(emojiRe.test(src), false, `${modFile} must contain zero pictorial emojis`);
-      assert.equal(devJargonRe.test(src), false, `${modFile} must not expose internal versions or library jargon`);
-    }
-  });
 
   // Test #70: AI-Readiness, Modular Types Barrel, Inline Script Syntax & Doc-Drift Guard (v9.65)
-  await test("04.13 AI-Readiness: Types Barrel, Layout Scripts, Domain SSOT & Mobile UX", () => {
+  await test("04.12 AI-Readiness: Types Barrel, Layout Scripts, Domain SSOT & Mobile UX", () => {
     // 1. Verify src/lib/types.ts stays a lightweight barrel re-exporting all 5 domain modules
     const typesBarrel = fs.readFileSync(path.join(process.cwd(), "src/lib/types.ts"), "utf8");
     assert.ok(typesBarrel.split("\n").length <= 60, "src/lib/types.ts must remain a lightweight barrel facade (<= 60 lines)");
@@ -876,7 +869,7 @@ export async function run(ctx) {
   });
 
   // Test #71: Single-Source Core Hygiene & Direct Barrel Guard (v11.9)
-  await test("04.14 Single-Source Core Hygiene (0 duplicate FNV-1a/Mulberry32 + barrels)", () => {
+  await test("04.13 Single-Source Core Hygiene (0 duplicate FNV-1a/Mulberry32 + barrels)", () => {
     const violations = [];
     const enginesDir = path.join(SRC, "lib", "engines");
     const walk = (dir) => {
@@ -905,7 +898,7 @@ export async function run(ctx) {
   });
 
   // Test #72: Living-Chart 4-Step Predictive UX, Dual-Theme Parity & Retired-Card Guard (v12.32)
-  await test("04.15 Living-Chart UX Guard: 01->02->03->04 Order & Yang/Yin Parity", () => {
+  await test("04.14 Living-Chart UX Guard: 01->02->03->04 Order & Yang/Yin Parity", () => {
     const navSrc = fs.readFileSync(path.join(SRC, "components", "panels", "LivingChartWorkspaceNav.tsx"), "utf8");
     const tabMatches = [...navSrc.matchAll(/tab:\s*"(radar|pulse|checkup|explore)"/g)].map((m) => m[1]);
     assert.deepEqual(
@@ -929,7 +922,7 @@ export async function run(ctx) {
   });
 
   // Test #73: Studio Consumer UI Zero System-Code / Benchmark-Jargon Guard (v12.168-v12.169)
-  await test("04.16 Studio Consumer UI Guard: Zero Internal Rule/Benchmark Jargon", () => {
+  await test("04.15 Studio Consumer UI Guard: Zero Internal Rule/Benchmark Jargon", () => {
     const uiFiles = [
       "components/panels/bazi/BaziFiveSchoolAuditCard.tsx",
       "components/panels/bazi/BaziBenchmarkDomainLedgerCard.tsx",

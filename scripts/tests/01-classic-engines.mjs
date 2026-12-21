@@ -2,18 +2,18 @@
  * Suite: Classic Eastern/Western/Divination Engines & Compatibility (33 tests)
  */
 export async function run(ctx) {
-  const { assert, fs, path, ROOT, SRC, sampleInput, unknownTimeInput, test } = ctx;
+  const { assert, fs, path, ROOT, SRC, sampleInput, unknownTimeInput, test, getUnified } = ctx;
   void SRC;
   void ROOT;
 
 
-  await test("1. True Solar Time: Taipei longitude & equation of time calculation", async () => {
+  await test("01.1 True Solar Time: Taipei longitude & equation of time calculation", async () => {
     const { computeTrueSolarTime } = await import("@/lib/engines/trueSolarTime");
     const tst = computeTrueSolarTime("1992-08-18", "09:30", 121.5654, 8);
     assert.ok(tst.trueSolarTime.startsWith("1992-08-18 "), "Expected formatted true solar datetime");
     assert.ok(Math.abs(tst.totalOffsetMin) < 40, "Taipei offset should be within +/-40 minutes");
   });
-  await test("2. BaZi Engine: 4 pillars, 60 Jiazi, Qiongtong/Sanming/BoneWeight & commentaries", async () => {
+  await test("01.2 BaZi Engine: 4 pillars, 60 Jiazi, Qiongtong/Sanming/BoneWeight & commentaries", async () => {
     const { calculateBazi } = await import("@/lib/engines/baziEngine");
     const bazi = calculateBazi(sampleInput);
     assert.equal(bazi.pillars.length, 4, "Must produce exactly 4 pillars");
@@ -23,14 +23,14 @@ export async function run(ctx) {
     assert.equal(bazi.daoistProfile?.boneWeight?.components?.length, 4, "Must compute 4-pillar bone weight");
     assert.ok((bazi.facetCommentaries?.length ?? 0) >= 4, "Must include balanced facet commentaries");
   });
-  await test("3. Zi Wei Dou Shu (iztro): 12 palaces, pattern badges & target year pressure", async () => {
+  await test("01.3 Zi Wei Dou Shu (iztro): 12 palaces, pattern badges & target year pressure", async () => {
     const { calculateZiWei } = await import("@/lib/engines/ziweiEngine");
     const zw = calculateZiWei(sampleInput);
     assert.equal(zw.palaces.length, 12, "Must compute 12 palaces");
     assert.ok(zw.fiveElementsClass.length >= 3, "Must identify 五行局");
     assert.ok(zw.targetYearInfo.pressureScore >= 0 && zw.targetYearInfo.pressureScore <= 100);
   });
-  await test("4. Western Natal Chart (NASA VSOP87): 10+ planets, aspects, Big Three & Live Transits", async () => {
+  await test("01.4 Western Natal Chart (NASA VSOP87): 10+ planets, aspects, Big Three & Live Transits", async () => {
     const { calculateNatalChart } = await import("@/lib/engines/natalChartEngine");
     const nc = calculateNatalChart(sampleInput);
     assert.ok(nc.planets.length >= 10, "Must calculate at least 10 planets");
@@ -38,13 +38,13 @@ export async function run(ctx) {
     assert.ok(nc.sunSign.includes("獅子"), "Aug 18 Sun must be in Leo (獅子座)");
     assert.equal(nc.liveTransits?.skyPositions?.length, 5, "Must compute 5 live NASA outer-planet sky transits");
   });
-  await test("5. Human Design + Gene Keys: Type, Profile, Authority & 64-gate alignment", async () => {
+  await test("01.5 Human Design + Gene Keys: Type, Profile, Authority & 64-gate alignment", async () => {
     const { calculateHumanDesign } = await import("@/lib/engines/humanDesignEngine");
     const hd = calculateHumanDesign(sampleInput);
     assert.ok(hd.type.length > 0, "Must determine HD type");
     assert.ok(hd.personality.length === 13 && hd.design.length === 13, "Must compute 13 Personality + 13 Design gates");
   });
-  await test("6. Kangxi 5-Grid Nameology: real stroke lookup & SanCai classical luck", async () => {
+  await test("01.6 Kangxi 5-Grid Nameology: real stroke lookup & SanCai classical luck", async () => {
     const { analyzeNameology } = await import("@/lib/engines/nameologyEngine");
     const { calculateBazi } = await import("@/lib/engines/baziEngine");
     const bazi = calculateBazi(sampleInput);
@@ -53,7 +53,7 @@ export async function run(ctx) {
     assert.ok(nm.baziMatchScore >= 0 && nm.baziMatchScore <= 100);
     assert.ok(Boolean(nm.sanCaiFlow?.classicalLuck), "Must include classical SanCai luck");
   });
-  await test("7. Tarot v7.8 Engine: 78 unique cards, classicalEssence & 4-tier dignity", async () => {
+  await test("01.7 Tarot v7.8 Engine: 78 unique cards, classicalEssence & 4-tier dignity", async () => {
     const { TAROT_78_DECK } = await import("@/lib/data/tarot78DB");
     const { drawTarotSpread } = await import("@/lib/engines/tarotEngine");
     assert.equal(TAROT_78_DECK.length, 78, "Deck must contain exactly 78 cards");
@@ -78,7 +78,7 @@ export async function run(ctx) {
     const career = drawTarotSpread({ spreadId: "career_wealth", question: "工作轉型方向？", seed: "test-seed-2" });
     assert.equal(career.elementalDignityEligible, false, "career_wealth must NOT force Book T triad clamping");
   });
-  await test("8. Elder Futhark 24 Runes: strict 24 runes (15 reversible / 9 symmetrical), no blank rune", async () => {
+  await test("01.8 Elder Futhark 24 Runes: strict 24 runes (15 reversible / 9 symmetrical), no blank rune", async () => {
     const { ELDER_FUTHARK_24, castRunes } = await import("@/lib/engines/runesEngine");
     assert.equal(ELDER_FUTHARK_24.length, 24, "Must have strictly 24 Elder Futhark runes");
     const revCount = ELDER_FUTHARK_24.filter((r) => r.reversible).length;
@@ -91,17 +91,17 @@ export async function run(ctx) {
       }
     }
   });
-  await test("9. LiuYao NaJia: deterministic 6-line hexagram casting", async () => {
+  await test("01.9 LiuYao NaJia: deterministic 6-line hexagram casting", async () => {
     const { calculateLiuYao } = await import("@/lib/engines/liuyaoEngine");
     const ly = calculateLiuYao({ method: "numbers", numbers: [7, 13, 5], question: "此合作是否順利？" });
     assert.equal(ly.lines.length, 6, "Must cast 6 lines");
     assert.ok(ly.baseHexagram.name.length > 0);
   });
-  await test("10. Unified 10-System Analysis (6x10 matrix, 100% zero-conflict audit, unknown-time degradation & zero '。。')", async () => {
+  await test("01.10 Unified 10-System Analysis (6x10 matrix, 100% zero-conflict audit, unknown-time degradation & zero '。。')", async () => {
     const { runUnifiedAnalysis, calculateCompatibility, calculateAuspiciousDays } = await import(
       "@/lib/engines/multiSystemEngine"
     );
-    const full = runUnifiedAnalysis(sampleInput);
+    const full = await getUnified(sampleInput);
     assert.equal(full.crossVerification.dimensions.length, 6, "Must evaluate 6 life dimensions");
     assert.equal(full.crossVerification.systemSummaries?.length, 10, "Must aggregate 10 systems");
     assert.equal(
@@ -124,7 +124,7 @@ export async function run(ctx) {
     const timing = calculateAuspiciousDays("2026-12-06", full.bazi.dayMaster.xiYong, full.bazi.dayMaster.jiShen, 7);
     assert.equal(timing.length, 7, "Must compute 7 auspicious timing days");
   });
-  await test("11. ZiWei Northern-School Flying-Star SiHua (48 canons) & BaZi 68 ShenSha Canon DB (100% engine coverage)", async () => {
+  await test("01.11 ZiWei Northern-School Flying-Star SiHua (48 canons) & BaZi 68 ShenSha Canon DB (100% engine coverage)", async () => {
     const { TEN_STEM_SIHUA_TABLE, ZIWEI_SIHUA_48_DB } = await import("@/lib/data/ziweiSiHuaFeiXingDB");
     const { BAZI_SHENSHA_40_DB, lookupBaziShenShaCanon } = await import("@/lib/data/baziShenShaCanonDB");
     const { calculateZiWei } = await import("@/lib/engines/ziweiEngine");
@@ -173,7 +173,7 @@ export async function run(ctx) {
     const jiTrace = zw.flyingSiHua?.mingPalace?.traces.find((t) => t.sihua === "化忌");
     assert.ok(Boolean(jiTrace?.clashPalace), "化忌 trace must compute opposite-palace clash (忌沖對宮)");
   });
-  await test("12. Feng Shui Period-9 Xuan Kong 24-Mountain, 45 Dual-Star Canon, Monthly Flying Star & Safe 6-Room Guide", async () => {
+  await test("01.12 Feng Shui Period-9 Xuan Kong 24-Mountain, 45 Dual-Star Canon, Monthly Flying Star & Safe 6-Room Guide", async () => {
     const {
       PERIOD9_24_MOUNTAIN_DB,
       SPECIAL_STAR_COMBOS,
@@ -260,7 +260,7 @@ export async function run(ctx) {
     assert.equal(emptyLineVerdict.tone, "cinnabar");
     assert.ok(emptyLineVerdict.hudOneLiner.length > 10 && emptyLineVerdict.hudDoTag.length > 3);
   });
-  await test("13. GitHub-Integrated Engines: Astro Dignities & Hellenistic Lots, I-Ching 4-View Transforms & HD Bridging Gates", async () => {
+  await test("01.13 GitHub-Integrated Engines: Astro Dignities & Hellenistic Lots, I-Ching 4-View Transforms & HD Bridging Gates", async () => {
     const { calculateNatalChart } = await import("@/lib/engines/natalChartEngine");
     const { evaluateClassicalAstroDignities } = await import("@/lib/data/astroDignitySectDB");
     const { computeIChingFourTransforms } = await import("@/lib/data/ichingTransformDB");
@@ -288,7 +288,7 @@ export async function run(ctx) {
     assert.equal(hdStruct.crossPillars.length, 4, "Must decode all 4 Incarnation Cross gates");
     assert.ok(hdStruct.definitionPlainGuide.length > 10, "Must provide plain definition guide");
   });
-  await test("14. Qimen Dunjia ChaiBu Rotating Plate: JieQi boundary, TianQin carriedStem, JiXing/MenPo/JiuDun & Host-Guest", async () => {
+  await test("01.14 Qimen Dunjia ChaiBu Rotating Plate: JieQi boundary, TianQin carriedStem, JiXing/MenPo/JiuDun & Host-Guest", async () => {
     const { calculateLiveQimenBoard } = await import("@/lib/engines/qimenLiveEngine");
     const { auditQimenPalaceConditions } = await import("@/lib/data/qimenCanonDeepDB");
     const { calculateBazi } = await import("@/lib/engines/baziEngine");
@@ -319,7 +319,7 @@ export async function run(ctx) {
     const birthQm = calculateQimen(bz);
     assert.ok(!birthQm.auspiciousDirection.includes("中宮"), "Birth Qimen must寄坤二 and never output 中宮");
   });
-  await test("15. ZiWei Contextual Synthesis: 70 Domain-Star Readings, 24 Dual-Star Combos, Clamps, Strict Canons & Native Flying SiHua", async () => {
+  await test("01.15 ZiWei Contextual Synthesis: 70 Domain-Star Readings, 24 Dual-Star Combos, Clamps, Strict Canons & Native Flying SiHua", async () => {
     const { calculateZiWei } = await import("@/lib/engines/ziweiEngine");
     const { computeZiWeiFlyingSiHua } = await import("@/lib/data/ziweiSiHuaFeiXingDB");
     const { matchZiWeiClassicalVerses } = await import("@/lib/data/ziweiClassicsCanonDB");
@@ -464,7 +464,7 @@ export async function run(ctx) {
     assert.equal(new Set(all12SW.map((x) => x.strength)).size, 12, "All 12 palaces must have unique topic-pure strengths");
     assert.equal(new Set(all12SW.map((x) => x.watchout)).size, 12, "All 12 palaces must have unique topic-pure watchouts");
   });
-  await test("16. Cross-Chart Anti-Boilerplate Audit: Astro 48 Lots, Personal 6 Topics, Cross-Verification & Master Overview", async () => {
+  await test("01.16 Cross-Chart Anti-Boilerplate Audit: Astro 48 Lots, Personal 6 Topics, Cross-Verification & Master Overview", async () => {
     const { runUnifiedAnalysis } = await import("@/lib/engines/multiSystemEngine");
     const { buildAstroDeepAnalysis } = await import("@/lib/engines/astroDeepAnalysisEngine");
 
@@ -528,7 +528,7 @@ export async function run(ctx) {
       "Overview Chapter 4 hardTruth must be chart-specific"
     );
   });
-  await test("17. GitHub-Integrated Deep DBs: Vedic Panchangam/D9/Sade Sati, BaZi 12 Life Stages & AI-Ready Prompt", async () => {
+  await test("01.17 GitHub-Integrated Deep DBs: Vedic Panchangam/D9/Sade Sati, BaZi 12 Life Stages & AI-Ready Prompt", async () => {
     const { VEDIC_TITHI_30_DB, VEDIC_YOGA_27_DB, VEDIC_NAVAMSHA_12_DB } = await import("@/lib/data/vedicPanchangDB");
     const { TWELVE_LIFE_STAGES_DB, lookupLifeStageCanon } = await import("@/lib/data/baziTwelveStagesDB");
     const { runUnifiedAnalysis } = await import("@/lib/engines/multiSystemEngine");
@@ -540,7 +540,7 @@ export async function run(ctx) {
     assert.equal(TWELVE_LIFE_STAGES_DB.length, 12, "Must have all 12 BaZi Life Stages");
     assert.ok(lookupLifeStageCanon("臨官")?.dayBranchInsight.length > 10, "lookupLifeStageCanon must resolve 臨官");
 
-    const res = runUnifiedAnalysis(sampleInput);
+    const res = await getUnified(sampleInput);
     assert.ok(res.vedicNakshatra?.panchang?.tithiIndex >= 1 && res.vedicNakshatra.panchang.tithiIndex <= 30, "Must compute valid Tithi 1..30");
     assert.ok(res.vedicNakshatra?.panchang?.yogaIndex >= 1 && res.vedicNakshatra.panchang.yogaIndex <= 27, "Must compute valid Yoga 1..27");
     assert.ok(Boolean(res.vedicNakshatra?.navamshaMoon?.signZh), "Must compute D9 Navamsha Moon sign");
@@ -551,7 +551,7 @@ export async function run(ctx) {
     assert.ok(aiPrompt.includes(res.bazi.pillars[2].ganZhi), "AI prompt must include exact Day Pillar");
     assert.ok(aiPrompt.includes(res.vedicNakshatra.navamshaMoon.signZh), "AI prompt must include D9 Navamsha Moon");
   });
-  await test("18. Live Mercury Retrograde & 8-Planet Retrograde Radar (NASA Ephemeris)", async () => {
+  await test("01.18 Live Mercury Retrograde & 8-Planet Retrograde Radar (NASA Ephemeris)", async () => {
     const { calculateNatalChart, calculateLiveRetrogradeRadar } = await import("@/lib/engines/natalChartEngine");
     const chart = calculateNatalChart(sampleInput);
     const liveRadar = chart.liveTransits?.retrogradeRadar;
@@ -572,9 +572,9 @@ export async function run(ctx) {
     assert.equal(retroCheck.mercury.phase, "retrograde", "2025-03-20 must be detected as Mercury retrograde");
     assert.ok(Boolean(retroCheck.mercury.currentWindow?.endDate), "Retrograde window must include endDate");
   });
-  await test("19. Ten-System Cross-Verification v2.0: 6D East-West Dim Sync, Dispersion, Plain Advice, Consensus Alignment & Directives", async () => {
+  await test("01.19 Ten-System Cross-Verification v2.0: 6D East-West Dim Sync, Dispersion, Plain Advice, Consensus Alignment & Directives", async () => {
     const { runUnifiedAnalysis } = await import("@/lib/engines/multiSystemEngine");
-    const res = runUnifiedAnalysis(sampleInput);
+    const res = await getUnified(sampleInput);
     const cv = res.crossVerification;
 
     assert.equal(cv.algorithmVersion, "v2.1-east-west-dialectics", "Cross-Verification must report algorithmVersion v2.1-east-west-dialectics");
@@ -601,11 +601,11 @@ export async function run(ctx) {
     assert.equal(cv.smartArbitration?.actionDirectives?.length, 3, "smartArbitration must provide exactly 3 concrete actionDirectives");
     assert.ok(Boolean(cv.smartArbitration?.divergenceSummary && cv.smartArbitration.divergenceSummary.length >= 12), "smartArbitration must include divergenceSummary");
   });
-  await test("20. GitHub Ten-System Deep Upgrades: HD 4-Arrow Variables, Numerology 4 Pinnacles/Karmic Debt, Profection Lord & Vedic Antardasha", async () => {
+  await test("01.20 GitHub Ten-System Deep Upgrades: HD 4-Arrow Variables, Numerology 4 Pinnacles/Karmic Debt, Profection Lord & Vedic Antardasha", async () => {
     const { runUnifiedAnalysis } = await import("@/lib/engines/multiSystemEngine");
     const { calculateNumerology } = await import("@/lib/engines/fengShuiAndCyclesEngine");
 
-    const res = runUnifiedAnalysis(sampleInput);
+    const res = await getUnified(sampleInput);
 
     // 1. Human Design 4-Arrow Variables (PHS Digestion, Environment, Perspective, Motivation)
     const vars = res.humanDesign.variables;
@@ -632,9 +632,9 @@ export async function run(ctx) {
     assert.ok(Boolean(vim?.mahadashaRuler && vim?.antardashaRuler), "Vedic Nakshatra must compute both Mahadasha and Antardasha rulers");
     assert.ok(Boolean(vim?.combinedAdvice?.includes("大運 ×")), "Vimshottari must synthesize combined Mahadasha x Antardasha advice");
   });
-  await test("21. User-Oriented Ten-System Life Synthesis & Vernacular Text Diversity Across Distinct Charts", async () => {
+  await test("01.21 User-Oriented Ten-System Life Synthesis & Vernacular Text Diversity Across Distinct Charts", async () => {
     const { runUnifiedAnalysis } = await import("@/lib/engines/multiSystemEngine");
-    const chartA = runUnifiedAnalysis(sampleInput);
+    const chartA = await getUnified(sampleInput);
     const chartB = runUnifiedAnalysis({
       ...sampleInput,
       name: "林雅婷",
@@ -656,7 +656,7 @@ export async function run(ctx) {
       "Cross-verification executiveSummary must vary across distinct charts"
     );
   });
-  await test("22. GitHub 2026 Expansion: Qizheng Siyu, Astrocartography ACG, Historical DST/Boundary Guard, Yangzhai Gua & 3-System Compatibility", async () => {
+  await test("01.22 GitHub 2026 Expansion: Qizheng Siyu, Astrocartography ACG, Historical DST/Boundary Guard, Yangzhai Gua & 3-System Compatibility", async () => {
     const { computeTrueSolarTime } = await import("@/lib/engines/trueSolarTime");
     const { runUnifiedAnalysis, calculateCompatibility } = await import("@/lib/engines/multiSystemEngine");
     const { evaluateYangzhaiGua } = await import("@/lib/engines/yangzhaiGuaEngine");
@@ -670,7 +670,7 @@ export async function run(ctx) {
     assert.equal(typeof boundaryTest.boundaryGuard?.minutesToEdge, "number", "Boundary guard must compute minutesToEdge");
 
     // 2. Qizheng Siyu (11 bodies: 7 luminaries + 4 shadow points) & Astrocartography ACG
-    const res = runUnifiedAnalysis(sampleInput);
+    const res = await getUnified(sampleInput);
     assert.equal(res.natalChart.qizhengSiyu?.bodies.length, 11, "Qizheng Siyu must compute 7 luminaries + 4 shadow points");
     assert.ok(Boolean(res.natalChart.qizhengSiyu?.mingDuMansion), "Qizheng Siyu must compute MingDu 28-mansion");
     assert.equal(res.natalChart.astrocartography?.lines.length, 6, "Astrocartography must compute 6 planetary MC/IC lines");
@@ -692,7 +692,7 @@ export async function run(ctx) {
     assert.ok(Boolean(compat.westernSynastry?.summary), "Compatibility must compute Western Synastry summary");
     assert.ok(Boolean(compat.overallAdvice), "Compatibility must provide 3-system overallAdvice");
   });
-  await test("24. Compatibility Anti-Boilerplate Diversity & 15-Pair / 48-Palace / 10-Synastry DB Coverage", async () => {
+  await test("01.23 Compatibility Anti-Boilerplate Diversity & 15-Pair / 48-Palace / 10-Synastry DB Coverage", async () => {
     const { calculateCompatibility } = await import("@/lib/engines/multiSystemEngine");
     const {
       ELEMENT_PAIR_ARCHETYPES_DB,
@@ -738,7 +738,7 @@ export async function run(ctx) {
       "Different partner charts must not emit identical archetype + ZiWei flying prose"
     );
   });
-  await test("26. GitHub 2026 Architecture Upgrade: BaZi 4-Factor SiHe Audit, MCP 2026 Executor & Transparent Conventions", async () => {
+  await test("01.24 GitHub 2026 Architecture Upgrade: BaZi 4-Factor SiHe Audit, MCP 2026 Executor & Transparent Conventions", async () => {
     const { calculateBazi } = await import("@/lib/engines/baziEngine");
     const { MCP_TOOLS_MANIFEST, executeMcpTool } = await import("@/lib/mcp/manifest");
     const { CALCULATION_CONVENTIONS } = await import("@/lib/conventions");
@@ -907,7 +907,7 @@ export async function run(ctx) {
     const swContent = fs.readFileSync(path.join(process.cwd(), "public/sw.js"), "utf8");
     assert.ok(swContent.includes("TAROT_CACHE") && swContent.includes("mingli-tarot-"), "sw.js must isolate /tarot/ artwork in dedicated TAROT_CACHE");
   });
-  await test("29. Compatibility 3-Lens Differentiation (All vs Romance vs Business), 10-Stem & East-West Dialectics", async () => {
+  await test("01.25 Compatibility 3-Lens Differentiation (All vs Romance vs Business), 10-Stem & East-West Dialectics", async () => {
     const { calculateCompatibility } = await import("@/lib/engines/multiSystemEngine");
     const {
       DAY_MASTER_RELATION_TRAITS_DB,
@@ -940,7 +940,7 @@ export async function run(ctx) {
 
     assert.ok(Boolean(res.eastWestSynthesis?.convergence && res.eastWestSynthesis?.contradictionGrowth), "Must emit East-West convergence and contradiction growth synthesis");
   });
-  await test("31. Compatibility Score Calibration Audit: Honest Low-Score Spread (<58) vs High-Score Spread (>=75)", async () => {
+  await test("01.26 Compatibility Score Calibration Audit: Honest Low-Score Spread (<58) vs High-Score Spread (>=75)", async () => {
     const { calculateCompatibility } = await import("@/lib/engines/multiSystemEngine");
     const base = {
       name: "校準甲",
@@ -971,7 +971,7 @@ export async function run(ctx) {
     assert.ok(highSample.score >= 75, `Harmonious complementary pair must score >=75 (got ${highSample.score})`);
     assert.ok(highSample.score - lowSample.score >= 35, "Score spread between low and high pairs must be >=35 points");
   });
-  await test("36. Engine Architecture v3.4: Deterministic LRU Cache & 12-Chart Narrative Diversity Audit", async () => {
+  await test("01.27 Engine Architecture v3.4: Deterministic LRU Cache & 12-Chart Narrative Diversity Audit", async () => {
     const { runUnifiedAnalysis } = await import("@/lib/engines/multiSystemEngine");
     const { DeterministicAnalysisCache } = await import("@/lib/engines/analysisCache");
     const { STEM_DOMAIN_PLAYBOOK_DB } = await import("@/lib/data/personalPlaybookDB");
@@ -1023,7 +1023,7 @@ export async function run(ctx) {
       );
     }
   });
-  await test("39. Kabbalah Tree of Life v4.1: Standalone Studio, Natal Planetary Mapping Engine & Tarot-Kabbalah Spread Decoder", async () => {
+  await test("01.28 Kabbalah Tree of Life v4.1: Standalone Studio, Natal Planetary Mapping Engine & Tarot-Kabbalah Spread Decoder", async () => {
     const { runUnifiedAnalysis } = await import("../../src/lib/engines/multiSystemEngine.ts");
     const { buildNatalKabbalahProfile, buildNatalProjectionCards } = await import("../../src/lib/engines/natalKabbalahEngine.ts");
 
@@ -1049,7 +1049,7 @@ export async function run(ctx) {
     const studioSrc = fs.readFileSync(path.join(process.cwd(), "src/components/panels/KabbalahStudioPage.tsx"), "utf8");
     assert.ok(studioSrc.includes("buildNatalKabbalahProfile") && studioSrc.includes("calculateHebrewGematria"), "KabbalahStudioPage must integrate natal profile, Liber 777 & Gematria");
   });
-  await test("40. Kabbalah v4.2: Classical 10-Sephiroth & 22-Path Mathematical Audit, Latin Gematria, Dignity/Unknown-Time Guard & Plain Guide", async () => {
+  await test("01.29 Kabbalah v4.2: Classical 10-Sephiroth & 22-Path Mathematical Audit, Latin Gematria, Dignity/Unknown-Time Guard & Plain Guide", async () => {
     const { runUnifiedAnalysis } = await import("../../src/lib/engines/multiSystemEngine.ts");
     const { buildNatalKabbalahProfile } = await import("../../src/lib/engines/natalKabbalahEngine.ts");
     const { SEPHIROTH_NODES, KABBALAH_22_PATHS } = await import("../../src/lib/data/kabbalahTreeDB.ts");
@@ -1087,7 +1087,7 @@ export async function run(ctx) {
     assert.ok(kUnknown.activations.every((a) => a.planetHouse === null), "Unknown birth time must not assign speculative houses");
     assert.ok(KABBALAH_BEGINNER_CHAPTERS.length >= 5, "Must include at least 5 beginner plain-language chapters");
   });
-  await test("41. Astro × Tarot Bidirectional Bridge v4.4: 12 Signs, 10 Planets, 36 Decans, Spread Projection & Refactored Astrolabe", async () => {
+  await test("01.30 Astro × Tarot Bidirectional Bridge v4.4: 12 Signs, 10 Planets, 36 Decans, Spread Projection & Refactored Astrolabe", async () => {
     const {
       ZODIAC_TO_MAJOR_ID,
       PLANET_TO_MAJOR_ID,
@@ -1145,7 +1145,7 @@ export async function run(ctx) {
     assert.ok(fs.existsSync(path.join(process.cwd(), "src/components/panels/astro/AstroTarotBridgeSection.tsx")));
     assert.ok(fs.existsSync(path.join(process.cwd(), "src/components/panels/tarot/TarotAstroResonanceTab.tsx")));
   });
-  await test("42. I Ching & Bagua Studio v4.5: Complete 64 Hexagrams (GuaCi/Tuan/Xiang/ZaGua), 8 Trigrams DB & Meihua Ti-Yong Engine", async () => {
+  await test("01.31 I Ching & Bagua Studio v4.5: Complete 64 Hexagrams (GuaCi/Tuan/Xiang/ZaGua), 8 Trigrams DB & Meihua Ti-Yong Engine", async () => {
     const {
       ICHING_64_LIST,
       EIGHT_TRIGRAMS_DB,
@@ -1277,7 +1277,7 @@ export async function run(ctx) {
     assert.equal(quotes.size, 64, "All 64 iconicYaoQuotes must be unique");
     assert.equal(warnings.size, 64, "All 64 blindspotWarnings must be unique");
   });
-  await test("43. BaZi 8-Type Branch Interactions, Adjacent Shichen Comparator & Deterministic Daily Tarot Card (v7.0)", async () => {
+  await test("01.32 BaZi 8-Type Branch Interactions, Adjacent Shichen Comparator & Deterministic Daily Tarot Card (v7.0)", async () => {
     const { analyzeBaziBranchInteractions, buildAdjacentShichenPreviews, computeSexagenaryDayPillar, computeTransitNatalCollisions } = await import("@/lib/engines/baziInteractionsEngine");
     const { drawDailyTarotCard } = await import("@/lib/engines/dailyTarotEngine");
     const { calculateBazi } = await import("@/lib/engines/baziEngine");
@@ -1335,7 +1335,7 @@ export async function run(ctx) {
     assert.ok(d1a.shareQuote.includes(d1a.card.name), "Daily tarot must include ready-to-share quote");
     assert.ok(Boolean(d2.card.name), "Next calendar day must produce a valid card");
   });
-  await test("44. BaZi 56-Star ShenSha Expansion, Pillar-Diversified Readings & Annual Dynamic Activation (v7.1)", async () => {
+  await test("01.33 BaZi 56-Star ShenSha Expansion, Pillar-Diversified Readings & Annual Dynamic Activation (v7.1)", async () => {
     const {
       BAZI_SHENSHA_56_DB,
       lookupBaziShenShaCanon,
@@ -1420,7 +1420,7 @@ export async function run(ctx) {
     }
   });
 
-  await test("63. Heluo Lishu (河洛理數) Classical Canon DB, Xiantian/Houtian Hexagram & 12-Step Dayun Engine", async () => {
+  await test("01.34 Heluo Lishu (河洛理數) Classical Canon DB, Xiantian/Houtian Hexagram & 12-Step Dayun Engine", async () => {
     const { calculateBazi } = await import("@/lib/engines/baziEngine");
     const { calculateHeluoLishu } = await import("@/lib/engines/heluoLishuEngine");
     const { HELUO_CANON_RULES } = await import("@/lib/data/heluoLishuCanonDB");
@@ -1455,7 +1455,7 @@ export async function run(ctx) {
     assert.ok(kbHits.some((h) => h.id.startsWith("heluo-")), "⌘K search must index Heluo Lishu classical rules");
   });
 
-  await test("64. 384 YaoCi DB Completeness, Zhu Xi 0-6 Moving-Line Focus & Heluo GuaQi/LiuNian Synthesis", async () => {
+  await test("01.35 384 YaoCi DB Completeness, Zhu Xi 0-6 Moving-Line Focus & Heluo GuaQi/LiuNian Synthesis", async () => {
     const { ICHING_384_YAOCI_DB, getYongJiuYongLiu } = await import("@/lib/data/iching384YaoCiDB");
     const { computeMovingLineTransformation } = await import("@/lib/data/iching64Hexagrams");
     const { calculateHeluoLishu, calculateHeluoLiuNian } = await import("@/lib/engines/heluoLishuEngine");
@@ -1534,7 +1534,7 @@ export async function run(ctx) {
     assert.ok(nextLn.hexagram.kingWen >= 1 && nextLn.hexagram.kingWen <= 64);
   });
 
-  await test("65. Dormant DB Activation: Tarot 78 Visual/Jung Synthesis, 64 Extended DB & ⌘K 384 YaoCi Indexing", async () => {
+  await test("01.36 Dormant DB Activation: Tarot 78 Visual/Jung Synthesis, 64 Extended DB & ⌘K 384 YaoCi Indexing", async () => {
     const { TAROT_78_VISUAL_JUNG_DB, analyzeSpreadVisualAndArchetypes } = await import("@/lib/data/tarotVisualJungDB");
     const { ICHING_64_EXTENDED_DB } = await import("@/lib/data/iching64ExtendedCanonDB");
     const { searchUnifiedKnowledge } = await import("@/lib/data/unifiedKnowledgeRegistry");
@@ -1556,7 +1556,7 @@ export async function run(ctx) {
     assert.ok(yongHits.some((h) => h.id === "iching-用九"), "⌘K search must index YongJiu");
   });
 
-  await test("67. Heluo 12-Month LiuYue Chain & BaZi ClassicalCanon (Qiongtong/Ditiansui/Sanming) Engine Integration", async () => {
+  await test("01.37 Heluo 12-Month LiuYue Chain & BaZi ClassicalCanon (Qiongtong/Ditiansui/Sanming) Engine Integration", async () => {
     const { calculateHeluoLishu } = await import("@/lib/engines/heluoLishuEngine");
     const { calculateBazi } = await import("@/lib/engines/baziEngine");
 
@@ -1586,7 +1586,7 @@ export async function run(ctx) {
     }
   });
 
-  await test("68. Human Design 36-Channel Circuit/Type Enrichment, Live Transits & 4-Type Connection Chart", async () => {
+  await test("01.38 Human Design 36-Channel Circuit/Type Enrichment, Live Transits & 4-Type Connection Chart", async () => {
     const { ALL_CHANNELS } = await import("@/lib/data/humanDesignChannelsDB");
     const {
       calculateHumanDesign,
@@ -1639,7 +1639,7 @@ export async function run(ctx) {
     );
   });
 
-  await test("69. Qimen YongShen Inquiry Navigator & DaLiuRen Live Oracle Integration", async () => {
+  await test("01.39 Qimen YongShen Inquiry Navigator & DaLiuRen Live Oracle Integration", async () => {
     const { calculateLiveQimenBoard, analyzeQimenInquiry } = await import("@/lib/engines/qimenLiveEngine");
     const { castDaLiuRenOracle } = await import("@/lib/data/daliurenCanonDB");
 
@@ -1656,7 +1656,7 @@ export async function run(ctx) {
     assert.ok(dlr.monthGeneral.length > 0 && dlr.method.name.length > 0);
   });
 
-  await test("70. Vedic Classical Yogas, 36-Point Ashtakoota Guna Milan & Western Aspect Patterns / Annual Profections", async () => {
+  await test("01.40 Vedic Classical Yogas, 36-Point Ashtakoota Guna Milan & Western Aspect Patterns / Annual Profections", async () => {
     const { calculateNatalChart } = await import("@/lib/engines/natalChartEngine");
     const {
       detectVedicYogas,
@@ -1698,7 +1698,7 @@ export async function run(ctx) {
     assert.ok(prof.current.house >= 1 && prof.current.house <= 12);
   });
 
-  await test("71. ZiWei 12-Month Horoscope, Small Limit, Dynamic Flow Stars & School Comparison", async () => {
+  await test("01.41 ZiWei 12-Month Horoscope, Small Limit, Dynamic Flow Stars & School Comparison", async () => {
     const { calculateZiWei } = await import("@/lib/engines/ziweiEngine");
     const { calculateZiWeiMonthlyHoroscope } = await import("@/lib/engines/ziweiHoroscopeEngine");
 
@@ -1731,7 +1731,7 @@ export async function run(ctx) {
     assert.ok(Boolean(horoQuanshu.months[diffMonthIdx].kePalace), "Monthly horoscope must resolve kePalace");
   });
 
-  await test("72. Fortune K-Line Quantitative Indicator Engine (MA5/MA10, Golden Cross & Max Drawdown)", async () => {
+  await test("01.42 Fortune K-Line Quantitative Indicator Engine (MA5/MA10, Golden Cross & Max Drawdown)", async () => {
     const { analyzeFortuneKLine } = await import("@/lib/engines/klineQuantEngine");
 
     const mockSeries = Array.from({ length: 20 }, (_, i) => {
@@ -1760,7 +1760,7 @@ export async function run(ctx) {
     assert.ok(q.signals.length >= 2);
   });
 
-  await test("73. LiuYao 30-Day YingQi Calendar Predictor & Deep Almanac Personal Zodiac Clash", async () => {
+  await test("01.43 LiuYao 30-Day YingQi Calendar Predictor & Deep Almanac Personal Zodiac Clash", async () => {
     const { calculateLiuYao, calculateLiuYaoYingQi } = await import("@/lib/engines/liuyaoEngine");
     const { computeDailyAlmanacDeep } = await import("@/lib/engines/almanacDeepEngine");
 
@@ -1778,7 +1778,7 @@ export async function run(ctx) {
     assert.ok(["本命相沖宜慎", "本命相害留意", "三合六合相助", "平穩無沖"].includes(alm.personalZodiacRelation.status));
   });
 
-  await test("74. Expanded Kangxi DB (1500+ Verified Chars) & Name Phonetics / XiYong Recommendations", async () => {
+  await test("01.44 Expanded Kangxi DB (1500+ Verified Chars) & Name Phonetics / XiYong Recommendations", async () => {
     const { KANGXI_CHAR_DB } = await import("@/lib/data/kangxiAnd81DB");
     const { evaluateNamePhoneticsAndRecommendations } = await import("@/lib/engines/namePhoneticsEngine");
 
@@ -1790,7 +1790,7 @@ export async function run(ctx) {
     assert.ok(ph.recommendedChars[0].chars.length >= 6, `Expected >= 6 recommended chars, got ${ph.recommendedChars[0].chars.length}`);
   });
 
-  await test("75. FengShui XuanKong Natal House Chart (9 Palaces × 3 Stars) & BaZhai Eight Mansions", async () => {
+  await test("01.45 FengShui XuanKong Natal House Chart (9 Palaces × 3 Stars) & BaZhai Eight Mansions", async () => {
     const {
       calculateXuanKongHouseChart,
       calculateBaZhaiMansions,
@@ -1807,7 +1807,7 @@ export async function run(ctx) {
     assert.equal(bazhai.sectors.filter((s) => s.isAuspicious).length, 4, "BaZhai must have exactly 4 auspicious stars");
   });
 
-  await test("76. Kabbalah 72 Names of God (Shem HaMephorash) & Multi-System Gematria Engine", async () => {
+  await test("01.46 Kabbalah 72 Names of God (Shem HaMephorash) & Multi-System Gematria Engine", async () => {
     const {
       SHEM_72_NAMES_DB,
       lookupNatalShem72,
@@ -1829,11 +1829,11 @@ export async function run(ctx) {
     );
   });
 
-  await test("77. AI-Ready Structured Chart Context Pack (Markdown + JSON Prompt Bundle)", async () => {
+  await test("01.47 AI-Ready Structured Chart Context Pack (Markdown + JSON Prompt Bundle)", async () => {
     const { runUnifiedAnalysis } = await import("@/lib/engines/multiSystemEngine");
     const { buildAiPromptBundle } = await import("@/lib/engines/aiChartExportEngine");
 
-    const res = runUnifiedAnalysis(sampleInput);
+    const res = await getUnified(sampleInput);
     const bundle = buildAiPromptBundle(res, "緣主", "all");
     assert.ok(bundle.markdownPrompt.includes("GENSHU · 玄樞"), "Markdown bundle must include studio header");
     const jsonStr = JSON.stringify(bundle.structuredJson);
@@ -1958,7 +1958,7 @@ export async function run(ctx) {
     }
   });
 
-  await test("78. Tarot Two-Path Decision Spread (A vs B) & 78-Card Element/Court Diagnostics", async () => {
+  await test("01.48 Tarot Two-Path Decision Spread (A vs B) & 78-Card Element/Court Diagnostics", async () => {
     const { castTwoPathDecisionSpread } = await import("@/lib/engines/tarotDecisionEngine");
 
     const spread = castTwoPathDecisionSpread("職涯選擇", "方案 A", "方案 B", 42);
@@ -1975,7 +1975,7 @@ export async function run(ctx) {
     assert.ok(spread.verdictSummary.length > 10);
   });
 
-  await test("79. Nameology Zero-Conflict Audit: Disjoint Zodiac Radicals, 100% Simp->Trad DB Coverage, Exact 4-Pillar Sum & Zodiac-Safe Phonetics", async () => {
+  await test("01.49 Nameology Zero-Conflict Audit: Disjoint Zodiac Radicals, 100% Simp->Trad DB Coverage, Exact 4-Pillar Sum & Zodiac-Safe Phonetics", async () => {
     const { KANGXI_CHAR_DB, SIMPLIFIED_TO_TRADITIONAL_NAME_MAP } = await import("@/lib/data/kangxiAnd81DB");
     const { ZODIAC_RADICAL_RULES, VERIFIED_ELEMENT_SAMPLES, SANCAI_125_DB } = await import("@/lib/data/nameologyDeepDB");
     const { analyzeNameology } = await import("@/lib/engines/nameologyEngine");
@@ -2042,7 +2042,7 @@ export async function run(ctx) {
     }
   });
 
-  await test("80. Traditional vs Simplified Script Detection, Ambiguous Disambiguation & Corrected Semantic WuXing Audit", async () => {
+  await test("01.50 Traditional vs Simplified Script Detection, Ambiguous Disambiguation & Corrected Semantic WuXing Audit", async () => {
     const { KANGXI_CHAR_DB, AMBIGUOUS_SIMPLIFIED_MAP } = await import("@/lib/data/kangxiAnd81DB");
     const { analyzeNameology } = await import("@/lib/engines/nameologyEngine");
 
@@ -2098,7 +2098,7 @@ export async function run(ctx) {
     assert.ok(distTotal >= 98 && distTotal <= 102, `elementDistribution must sum near 100%, got ${distTotal}`);
   });
 
-  await test("81. BaZi WuXing Precision Audit: Exact 100% Normalization, Zero SiHe/TongGuan JiShen Conflict & Unknown-Time Isolation", async () => {
+  await test("01.51 BaZi WuXing Precision Audit: Exact 100% Normalization, Zero SiHe/TongGuan JiShen Conflict & Unknown-Time Isolation", async () => {
     const { calculateBazi } = await import("@/lib/engines/baziEngine");
     const { analyzeWuXingTongGuan, WUXING_TCM_DB } = await import("@/lib/data/wuxingDeepDB");
 
@@ -2210,7 +2210,7 @@ export async function run(ctx) {
     assert.equal(winterMetal.dayMaster.xiYong[0], "火", "Winter-born strong Xin-Metal must prioritize Fire ahead of Water");
   });
 
-  await test("82. Global Score Anti-Inflation & Honest Dispersion Audit (Overview, CrossVerif, BaZi Facets, Personal Profile & Phonetics)", async () => {
+  await test("01.52 Global Score Anti-Inflation & Honest Dispersion Audit (Overview, CrossVerif, BaZi Facets, Personal Profile & Phonetics)", async () => {
     const { runUnifiedAnalysis } = await import("@/lib/engines/multiSystemEngine");
     const { evaluateNamePhoneticsAndRecommendations } = await import("@/lib/engines/namePhoneticsEngine");
 
@@ -2271,7 +2271,7 @@ export async function run(ctx) {
     assert.ok(flatTone.harmonyScore < 60, `All-first-tone 張家軒 must score <60, got ${flatTone.harmonyScore}`);
   });
 
-  await test("83. Naming Lexicon DB & Dice Random Name Generator: Kangxi Alignment, Zodiac Filtering & Deterministic Batch Roll", async () => {
+  await test("01.53 Naming Lexicon DB & Dice Random Name Generator: Kangxi Alignment, Zodiac Filtering & Deterministic Batch Roll", async () => {
     const { KANGXI_CHAR_DB } = await import("@/lib/data/kangxiAnd81DB");
     const { ZODIAC_RADICAL_RULES } = await import("@/lib/data/nameologyDeepDB");
     const { NAMING_CHAR_LEXICON, CLASSICAL_NAME_PAIR_DB } = await import("@/lib/data/namingLexiconDB");
@@ -2365,7 +2365,7 @@ export async function run(ctx) {
     }
   });
 
-  await test("84. Classical Canons Expansion (Lanjiang/Yuzhao 24, Doushu Guji 20, Firmicus/Ptolemy/Lilly 18) & Narrative Diversity Bank", async () => {
+  await test("01.54 Classical Canons Expansion (Lanjiang/Yuzhao 24, Doushu Guji 20, Firmicus/Ptolemy/Lilly 18) & Narrative Diversity Bank", async () => {
     const { BAZI_LANJIANG_YUZHAO_24_DB, lookupLanjiangYuzhaoCanons } = await import("@/lib/data/baziLanjiangYuzhaoCanonDB");
     const { ZIWEI_DOUSHU_GUJI_20_DB, lookupDoushuGujiCanons } = await import("@/lib/data/ziweiDoushuGujiCanonDB");
     const { ASTRO_FIRMICUS_MANILIUS_18_DB, lookupFirmicusManiliusCanons } = await import("@/lib/data/astroFirmicusManiliusCanonDB");
@@ -2445,7 +2445,7 @@ export async function run(ctx) {
     assert.ok(searchUnifiedKnowledge("BaziQA", 10).some((h) => h.id.startsWith("bq-")), "KB search must index BaziQA temporal rules");
   });
 
-  await test("85. Zhongzhou School Heaven/Earth/Human Plates (天盤/地盤/人盤) & Shichen Quarter-Hour Recommendation", async () => {
+  await test("01.55 Zhongzhou School Heaven/Earth/Human Plates (天盤/地盤/人盤) & Shichen Quarter-Hour Recommendation", async () => {
     const { calculateZiWei } = await import("@/lib/engines/ziweiEngine");
 
     // 1. Mid-shichen birth (10:00 at 120E) -> recommends heaven plate, earth Ming == heaven Body, human Ming == heaven Fude
@@ -2504,7 +2504,7 @@ export async function run(ctx) {
     assert.equal(late.zhongzhouPlates.recommendedPlate, "human", "Last-15-min shichen birth must recommend human plate");
   });
 
-  await test("86. Expanded ShenSha (68 BaZi Canons + 18 Annual Triggers) & ZiWei 18 Adjective Combos / 48 Twelve-Gods ActionTips", async () => {
+  await test("01.56 Expanded ShenSha (68 BaZi Canons + 18 Annual Triggers) & ZiWei 18 Adjective Combos / 48 Twelve-Gods ActionTips", async () => {
     const {
       BAZI_SHENSHA_68_DB,
       lookupBaziShenShaCanon,
@@ -2552,7 +2552,7 @@ export async function run(ctx) {
     }
   });
 
-  await test("87. ZiWei 12-Palace Classical Canons, 14-Star Brightness/SiHua Modulation & Diversified Synthesis (v12.142)", async () => {
+  await test("01.57 ZiWei 12-Palace Classical Canons, 14-Star Brightness/SiHua Modulation & Diversified Synthesis (v12.142)", async () => {
     const {
       ZIWEI_TWELVE_PALACE_CANONS,
       ZIWEI_STAR_CLASSICAL_BASIS_DB,
@@ -2600,7 +2600,7 @@ export async function run(ctx) {
     assert.equal(summaries.size, 12, "All 12 palaces must produce 12 distinct plainSummary readings");
   });
 
-  await test("88. Four-Pillar Reverse Date Lookup, 12-Shichen Event Rectifier, Pure-Fact Synastry & Adjective Brightness (v12.143)", async () => {
+  await test("01.58 Four-Pillar Reverse Date Lookup, 12-Shichen Event Rectifier, Pure-Fact Synastry & Adjective Brightness (v12.143)", async () => {
     const {
       resolveSolarDatesFromFourPillars,
       rectifyBirthShichenByEvents,
@@ -2659,7 +2659,7 @@ export async function run(ctx) {
     assert.equal(getAdjectiveStarBrightness("解神", "申"), "廟");
   });
 
-  await test("89. ZiWei Whole-Chart Structural Posture Engine (Archetype, LaiYin, Shen Transition, 3 Axes & Annual Stance) (v12.144)", async () => {
+  await test("01.59 ZiWei Whole-Chart Structural Posture Engine (Archetype, LaiYin, Shen Transition, 3 Axes & Annual Stance) (v12.144)", async () => {
     const { calculateZiWei } = await import("@/lib/engines/ziweiEngine");
     const { analyzeZiWeiChartPosture } = await import("@/lib/engines/ziweiChartPostureEngine");
 
@@ -2682,7 +2682,7 @@ export async function run(ctx) {
     assert.ok(posture.annualStance.actionLine.length > 0);
   });
 
-  await test("90. ZiWei Six Life-Domain Classical Canon DB (252 Deep Insights) & Enriched Monograph Synthesizer (v12.145)", async () => {
+  await test("01.60 ZiWei Six Life-Domain Classical Canon DB (252 Deep Insights) & Enriched Monograph Synthesizer (v12.145)", async () => {
     const {
       SIX_DOMAIN_CANON_DB,
       ZIWEI_STAR_DOMAIN_DEEP_DB,
@@ -2719,7 +2719,7 @@ export async function run(ctx) {
     }
   });
 
-  await test("91. 83 ZiWei Patterns Evaluator, Historical DST & Second-Level DaYun, Counter-Evidence Audit, 28 Mansions & Public Catalog (v12.146)", async () => {
+  await test("01.61 83 ZiWei Patterns Evaluator, Historical DST & Second-Level DaYun, Counter-Evidence Audit, 28 Mansions & Public Catalog (v12.146)", async () => {
     const { ZIWEI_83_PATTERNS_DB, evaluateZiWei83Patterns } = await import("@/lib/data/ziwei83PatternsDB");
     const { detectHistoricalDst, computeSecondLevelDaYunOnset } = await import("@/lib/engines/historicalDstAndDaYunEngine");
     const { runBaziZiWeiCounterEvidenceAudit } = await import("@/lib/engines/hecanCounterEvidenceEngine");
@@ -2764,7 +2764,7 @@ export async function run(ctx) {
     assert.equal(cat.counts.lunarMansions28, 28);
   });
 
-  await test("92. BaZi Ziping/Shenfeng DB Enrichment & 5-Year 4-Domain Zero-Jargon Anti-Boilerplate Audit (v12.168)", async () => {
+  await test("01.62 BaZi Ziping/Shenfeng DB Enrichment & 5-Year 4-Domain Zero-Jargon Anti-Boilerplate Audit (v12.168)", async () => {
     const {
       ZIPING_ZHENQUAN_18_PATTERNS,
       SHENFENG_BINGYAO_10_SYNDROMES,
@@ -2818,7 +2818,7 @@ export async function run(ctx) {
     }
   });
 
-  await test("93. Mascot Occasion Bank (Birthday, 12 Holidays, 24 Solar Terms, 7 Scenarios) & 32-Achievement Reward System", async () => {
+  await test("01.63 Mascot Occasion Bank (Birthday, 12 Holidays, 24 Solar Terms, 7 Scenarios) & 32-Achievement Reward System", async () => {
     const {
       resolveActiveMascotOccasion,
       MASCOT_HOLIDAY_BANK,

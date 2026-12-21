@@ -2,7 +2,7 @@
  * Suite: Living-Chart, Metaphysics-First v2.0 & Longitudinal Backup (13 tests)
  */
 export async function run(ctx) {
-  const { assert, fs, path, ROOT, SRC, sampleInput, test } = ctx;
+  const { assert, fs, path, ROOT, SRC, sampleInput, test, getUnified } = ctx;
   void SRC;
   void ROOT;
 
@@ -26,7 +26,7 @@ export async function run(ctx) {
       { name: "乙亥女", date: "1995-12-11", time: "11:05", gender: "female", city: "台北", longitude: 121.56, latitude: 25.03, targetYear: 2026 },
     ];
 
-    const priors = samples.map((s) => extractTenSystemPriorVector(runUnifiedAnalysis(s)));
+    const priors = await Promise.all(samples.map(async (s) => extractTenSystemPriorVector(await getUnified(s))));
     for (const pr of priors) {
       assert.ok(pr.consensusScore >= 25 && pr.consensusScore <= 96, "Consensus score in valid range");
       assert.equal(Object.keys(pr.vector).length, 6, "Must output 6D behavior vector");
@@ -85,7 +85,7 @@ export async function run(ctx) {
 
     assert.equal(IRT_CAT_ITEM_BANK.length, 30, "IRT/CAT bank must contain 30 calibrated items (5 per axis)");
 
-    const analysis = runUnifiedAnalysis({
+    const analysis = await getUnified({
       name: "測試者",
       date: "1988-09-29",
       time: "18:55",
@@ -157,7 +157,7 @@ export async function run(ctx) {
       evaluateModernPsychologyV4,
     } = await import("../../src/lib/engines/neuroSymbolicLabEngine.ts");
 
-    const analysis = runUnifiedAnalysis({
+    const analysis = await getUnified({
       date: "1988-09-29",
       time: "18:55",
       gender: "male",
@@ -230,7 +230,7 @@ export async function run(ctx) {
     assert.ok(ANTHROPOLOGICAL_LIFE_STAGES.length >= 7, "Life-stage DB must cover full lifespan");
     assert.equal(MORAL_FOUNDATIONS_DB.length, 6, "Moral Foundations DB must cover 6 foundations");
 
-    const analysis = runUnifiedAnalysis({
+    const analysis = await getUnified({
       date: "1988-09-29",
       time: "18:55",
       gender: "male",
@@ -350,7 +350,7 @@ export async function run(ctx) {
     assert.ok(pixels.some((c) => c.solarTermTag === "大雪"), "28-day grid ending Dec 14 must include 大雪 solar term");
 
     // 3) Life-Line x DaYun Overlay
-    const analysis = runUnifiedAnalysis({
+    const analysis = await getUnified({
       date: "1988-09-29",
       time: "18:55",
       gender: "male",
@@ -401,7 +401,7 @@ export async function run(ctx) {
     assert.ok(sel.ruleCode.startsWith("EMA-IRT-"), "Rule code must have EMA-IRT prefix");
 
     // 3) Active Inference & Counterfactual Causal Refutation
-    const analysis = runUnifiedAnalysis({
+    const analysis = await getUnified({
       date: "1988-09-29",
       time: "18:55",
       gender: "male",
@@ -447,7 +447,7 @@ export async function run(ctx) {
       computeSixDimKeystoneNetwork,
     } = await import("../../src/lib/engines/nsCmV8DecisionEngine.ts");
 
-    const analysis = runUnifiedAnalysis({
+    const analysis = await getUnified({
       date: "1988-09-29",
       time: "18:55",
       gender: "male",
@@ -530,7 +530,7 @@ export async function run(ctx) {
       computeRobustParetoWorldlines,
     } = await import("../../src/lib/engines/nsCmV9FrontierEngine.ts");
 
-    const analysis = runUnifiedAnalysis({
+    const analysis = await getUnified({
       date: "1988-09-29",
       time: "18:55",
       gender: "male",
@@ -653,7 +653,7 @@ export async function run(ctx) {
     assert.equal(shortVitals.heartRateBpm, null);
 
     // 4) Multimodal fusion
-    const analysis = runUnifiedAnalysis({
+    const analysis = await getUnified({
       date: "1988-09-29",
       time: "18:55",
       gender: "male",
@@ -674,7 +674,7 @@ export async function run(ctx) {
       updateMetaphysicalLivingState,
     } = await import("../../src/lib/engines/metaphysicalLivingCoreEngine.ts");
 
-    const analysis = runUnifiedAnalysis({
+    const analysis = await getUnified({
       date: "1988-09-29",
       time: "18:55",
       gender: "male",
@@ -735,7 +735,7 @@ export async function run(ctx) {
       updateMetaphysicalLivingState,
     } = await import("../../src/lib/engines/metaphysicalLivingCoreEngine.ts");
 
-    const analysis = runUnifiedAnalysis({
+    const analysis = await getUnified({
       date: "1988-09-29",
       time: "18:55",
       gender: "male",
@@ -855,7 +855,7 @@ export async function run(ctx) {
       `Trimmed accuracy (${trimmedHedge.trimmedAccuracyPct}%) must resist single extreme miss vs raw (${trimmedHedge.overallAccuracyPct}%)`,
     );
 
-    const analysis = runUnifiedAnalysis(sampleInput);
+    const analysis = await getUnified(sampleInput);
     const prior = extractTenSystemPriorVector(analysis);
     const living = computeBayesianLivingChart(prior, {});
     const cosinor = fitCosinorRhythm([], 7, 68);
@@ -886,7 +886,7 @@ export async function run(ctx) {
       "Predictive forecast bundle must expose graded natalConflictSeverity"
     );
     // Verify cross-chart forecast statement diversity (distinct Day Master / xiYong yields distinct copy)
-    const altAnalysis = runUnifiedAnalysis({
+    const altAnalysis = await getUnified({
       ...sampleInput,
       date: "1986-03-14",
       time: "15:20",
@@ -917,7 +917,7 @@ export async function run(ctx) {
       evaluatePsychometricSuite,
     } = await import("../../src/lib/engines/living-chart/psychometricLabSuiteEngine.ts");
 
-    const analysis = runUnifiedAnalysis(sampleInput);
+    const analysis = await getUnified(sampleInput);
     const emptyEval = evaluatePsychometricSuite({ ocean: {}, jung8: {}, decision: {} }, analysis);
     assert.equal(emptyEval.irt.answeredTotal, 0);
     assert.equal(emptyEval.irt.precisionGainPct, 0);
