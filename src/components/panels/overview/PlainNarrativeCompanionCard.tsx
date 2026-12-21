@@ -66,6 +66,9 @@ export function PlainNarrativeCompanionCard({
             <BookOpenText className="w-4 h-4 tone-brand shrink-0" />
             {displayName} 的 {targetYear} 白話摘要
           </h3>
+          <p className="text-[11.5px] text-[var(--text-muted)]">
+            把命盤專有名詞翻成聽得懂的日常節奏，不製造焦慮，只給清楚方向
+          </p>
         </div>
         <span
           className={`tag-slip text-[11px] font-semibold self-start sm:self-center shrink-0 ${
@@ -136,7 +139,7 @@ export function PlainNarrativeCompanionCard({
             節奏校準：{digest.pacingCalibration.headline}
           </div>
           <span className="font-mono text-[11px] font-bold tag-neutral">
-            承載係數 {dampingPct}%
+            目前餘裕度 {dampingPct}%
           </span>
         </div>
         <div className="h-1.5 rounded-full bar-track overflow-hidden">

@@ -7,6 +7,7 @@ import { BRAND_IDENTITY } from "@/lib/brand";
 import { CelestialArchivalBackdrop } from "@/components/common/BrandEmblem";
 import { ArchivalSpecStamp } from "@/components/common/EditorialPrimitives";
 import { TermExplain } from "@/components/common/TermExplain";
+import { composeHumanManualCopy } from "@/lib/data/overviewAndDossierNarrativeDB";
 import {
   ArrowRight,
   Compass,
@@ -50,16 +51,54 @@ export function HumanManualCard({ data, userName, onJumpTab }: HumanManualCardPr
   const divergentGap = mostDivergent ? Math.round(Math.abs(getEast(mostDivergent) - getWest(mostDivergent))) : 0;
 
   const hdEnv = humanDesign.variables?.environment?.name;
-  const optimalEnvSummary = hdEnv
-    ? `對你來說，最能快速充電的環境元素是【${bazi.dayMaster.xiYong.join("、")}】，搭配人類圖的「${hdEnv}」空間節奏，待在對的場域與人群裡，不用硬撐也能自然發揮實力。`
-    : `【${bazi.dayMaster.xiYong.join("、")}】是你的專屬充電座，搭配人類圖「${humanDesign.strategy}」的啟動步調，先把狀態養順再出手，比盲目加班省力得多。`;
+  const dmStrong =
+    bazi.dayMaster.strengthScore >= 52 ||
+    bazi.dayMaster.strengthLabel.includes("偏強") ||
+    bazi.dayMaster.strengthLabel.includes("極強") ||
+    bazi.dayMaster.strengthLabel.includes("專旺");
+
+  const manualSeed = [
+    bazi.pillars.map((p) => p.ganZhi).join("-"),
+    mingStars,
+    natalChart.sunSign,
+    natalChart.moonSign,
+    humanDesign.type,
+  ].join("|");
+
+  const manualCopy = composeHumanManualCopy({
+    seed: manualSeed,
+    archetypeTitle: masterSynthesis.archetypeTitle,
+    dmGan: bazi.dayMaster.gan,
+    dmElement: bazi.dayMaster.element,
+    dmStrong,
+    mingStars,
+    sunSign: natalChart.sunSign,
+    moonSign: natalChart.moonSign,
+    hdStrategy: humanDesign.strategy,
+    hdAuthority: humanDesign.authority,
+    hdEnv,
+    xiYong: bazi.dayMaster.xiYong,
+    jiShen: bazi.dayMaster.jiShen,
+    hdNotSelf: humanDesign.notSelf,
+    lowestDimName: lowestDim?.dimension,
+    lowestDimScore: lowestDim ? getScore(lowestDim) : undefined,
+    isDamped: masterSynthesis.plainLanguageDigest?.pacingCalibration.isDamped,
+    mostAlignedName: mostAligned?.dimension,
+    mostAlignedEast: mostAligned ? getEast(mostAligned) : undefined,
+    mostAlignedWest: mostAligned ? getWest(mostAligned) : undefined,
+    alignedGap,
+    mostDivergentName: mostDivergent?.dimension,
+    mostDivergentEast: mostDivergent ? getEast(mostDivergent) : undefined,
+    mostDivergentWest: mostDivergent ? getWest(mostDivergent) : undefined,
+    divergentGap,
+  });
 
   const displayName = userName?.trim() || "緣主";
   const modelCode = `${bazi.dayMaster.gan}${bazi.dayMaster.element} · ${mingStars} · ${natalChart.sunSign}/${natalChart.moonSign} · ${humanDesign.type}`;
 
   return (
     <section
-      aria-label="你的天賦出廠手冊"
+      aria-label="你的天賦使用手冊"
       className="relative antique-frame archival-corner-frame rounded-xl p-5 sm:p-6 space-y-4 overflow-hidden"
     >
       <CelestialArchivalBackdrop />
@@ -68,16 +107,16 @@ export function HumanManualCard({ data, userName, onJumpTab }: HumanManualCardPr
         <div className="space-y-1.5">
           <div className="flex flex-wrap items-center gap-2">
             <span className="editorial-eyebrow">
-              01 · HUMAN OPERATING MANUAL
+              01 · PERSONAL NATAL GUIDE
             </span>
             <span className="type-meta">
-              {BRAND_IDENTITY.fullName} · 天文曆法 × 古典原典天賦規格
+              {BRAND_IDENTITY.fullName} · 東西合參白話讀盤手冊
             </span>
           </div>
           <h3 className="type-heading text-lg sm:text-xl">
-            {displayName} 的「<TermExplain term="人類原廠使用說明書" label="天賦出廠手冊" className="font-bold" />」
+            {displayName} 的「<TermExplain term="人類原廠使用說明書" label="天賦使用手冊" className="font-bold" />」
           </h3>
-          <ArchivalSpecStamp code="MODEL" label={modelCode} />
+          <ArchivalSpecStamp code="PROFILE" label={modelCode} />
         </div>
 
         {onJumpTab && (
@@ -93,48 +132,46 @@ export function HumanManualCard({ data, userName, onJumpTab }: HumanManualCardPr
         )}
       </div>
 
-      {/* 4 Factory Spec Modules — Kyoto Editorial 2x2 Hairline Grid (Zero Box-in-Box Clutter) */}
+      {/* 4 Empathetic Spec Modules — Kyoto Editorial 2x2 Hairline Grid */}
       <div className="relative z-10 reading-well p-4 sm:p-5 grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0">
-        {/* 1. Core Hardware */}
+        {/* 1. Core Strengths & Natural Flow */}
         <div className="py-3.5 md:pr-5 md:pb-4 md:border-b md:border-r border-[var(--border-subtle)] space-y-1.5">
           <div className="flex items-center justify-between gap-2">
             <span className="type-label tone-gold flex items-center gap-1.5">
               <Cpu className="w-3.5 h-3.5" />
-              01 · 出廠硬體規格（核心天賦）
+              01 · 天賦底色與發力方式
             </span>
             <span className="tag-neutral font-mono">
               {bazi.dayMaster.strengthLabel}
             </span>
           </div>
           <p className="type-body text-[13.5px] sm:text-[14px] leading-[1.88] text-[var(--text-secondary)]">
-            你的底層架構是「{masterSynthesis.archetypeTitle}」。日主{bazi.dayMaster.gan}
-            {bazi.dayMaster.element}結合紫微「{mingStars}」與太陽{natalChart.sunSign}
-            ，天生最順手的啟動方式是「{humanDesign.strategy}」，以{humanDesign.authority}做最終校準。
+            {manualCopy.talentCopy}
           </p>
         </div>
 
-        {/* 2. Optimal Operating Environment */}
+        {/* 2. Where You Recharge & Thrive */}
         <div className="py-3.5 md:pl-5 md:pb-4 md:border-b border-[var(--border-subtle)] space-y-1.5">
           <div className="flex items-center justify-between gap-2">
             <span className="type-label tone-jade flex items-center gap-1.5">
               <Compass className="w-3.5 h-3.5" />
-              02 · 最佳運行環境（省力設定）
+              02 · 讓你最省力的環境
             </span>
             <span className="tag-neutral font-mono">
               喜用 {bazi.dayMaster.xiYong.join("・")}
             </span>
           </div>
           <p className="type-body text-[13.5px] sm:text-[14px] leading-[1.88] text-[var(--text-secondary)]">
-            {optimalEnvSummary}
+            {manualCopy.environmentCopy}
           </p>
         </div>
 
-        {/* 3. Troubleshooting / Overheat Warning */}
+        {/* 3. Early Burnout Signals & Gentle Boundaries */}
         <div className="py-3.5 md:pr-5 md:pt-4 md:border-r border-[var(--border-subtle)] space-y-1.5">
           <div className="flex items-center justify-between gap-2">
             <span className="type-label tone-cinnabar flex items-center gap-1.5">
               <ShieldAlert className="w-3.5 h-3.5" />
-              03 · 過熱警訊與排錯（盲點覺察）
+              03 · 疲勞訊號與溫柔停損
             </span>
             {lowestDim && (
               <span className="tag-neutral font-mono">
@@ -143,37 +180,32 @@ export function HumanManualCard({ data, userName, onJumpTab }: HumanManualCardPr
             )}
           </div>
           <p className="type-body text-[13.5px] sm:text-[14px] leading-[1.88] text-[var(--text-secondary)]">
-            當你開始感到「{humanDesign.notSelf}」，通常代表近期太違背自己的節奏了
-            {lowestDim ? `；其中「${lowestDim.dimension}（${Math.round(getScore(lowestDim))}分）」最容易出現疲勞或誤判，值得先設好停損底線` : ""}
-            。卡關時先暫停硬扛、遠離讓你過度消耗的【{bazi.dayMaster.jiShen.join("、")}】情境，等情緒與體力回穩再做重大決定。
-            {masterSynthesis.plainLanguageDigest?.pacingCalibration.isDamped
-              ? " 目前系統已啟動穩盤節奏提醒，優先顧好本業現金流與作息比冒險衝刺更划算。"
-              : ""}
+            {manualCopy.boundaryCopy}
           </p>
         </div>
 
-        {/* 4. East-West Convergence & Contradiction Dialectics */}
+        {/* 4. East-West Convergence & Inner Tension */}
         <div className="py-3.5 md:pl-5 md:pt-4 space-y-1.5">
           <div className="flex items-center justify-between gap-2">
             <span className="type-label tone-indigo flex items-center gap-1.5">
               <Layers className="w-3.5 h-3.5" />
-              04 · 東西共通 × 矛盾修煉題
+              04 · 東西共鳴 × 內在張力
             </span>
             <span className="tag-neutral font-mono">
               同頻 {crossVerification.eastWestDimSyncScore ?? crossVerification.overallResonanceScore}%
             </span>
           </div>
           <div className="type-body text-[13.5px] sm:text-[14px] leading-[1.88] text-[var(--text-secondary)] space-y-1">
-            {mostAligned && (
+            {manualCopy.alignedCopy && (
               <p>
-                <strong className="tone-jade font-semibold">共通確信：</strong>「{mostAligned.dimension}」東西五脈高度一致（東{" "}
-                {Math.round(getEast(mostAligned))} vs 西 {Math.round(getWest(mostAligned))}，差僅 {alignedGap} 分），是可放心押注的原廠強項。
+                <strong className="tone-jade font-semibold">安心強項：</strong>
+                {manualCopy.alignedCopy}
               </p>
             )}
-            {mostDivergent && (
+            {manualCopy.divergentCopy && (
               <p>
-                <strong className="tone-ochre font-semibold">矛盾辯證：</strong>「{mostDivergent.dimension}」東西視角張力最大（東{" "}
-                {Math.round(getEast(mostDivergent))} vs 西 {Math.round(getWest(mostDivergent))}，差 {divergentGap} 分）——外在結構與內在心理需求並存，正是你運用自由意志提升心靈層次的修煉場。
+                <strong className="tone-ochre font-semibold">成長張力：</strong>
+                {manualCopy.divergentCopy}
               </p>
             )}
           </div>
@@ -184,8 +216,8 @@ export function HumanManualCard({ data, userName, onJumpTab }: HumanManualCardPr
       <div className="relative z-10 flex items-start gap-2 type-meta leading-relaxed pt-0.5">
         <Sparkles className="w-3.5 h-3.5 tone-gold shrink-0 mt-0.5" />
         <p>
-          <strong className="text-[var(--text-main)] font-semibold">閱讀心法：</strong>
-          命盤標示的是出廠時的傾向與摩擦力，而非無法改變的結局；看懂東西方體系的共鳴與矛盾，你就能從「被慣性推著走」進階到「有意識地使用自己」。
+          <strong className="text-[var(--text-main)] font-semibold">讀盤心法：</strong>
+          {manualCopy.philosophyNote}
         </p>
       </div>
     </section>

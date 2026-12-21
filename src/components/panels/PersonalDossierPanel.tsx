@@ -1170,9 +1170,9 @@ function TopicReadingCard({
         >
           {(
             [
-              { id: "core", label: "核心詳解與推導" },
-              { id: "stages", label: "三階段與生活情境" },
-              { id: "actions", label: "行動指南與避雷" },
+              { id: "core", label: "看懂核心與依據" },
+              { id: "stages", label: "生活情境與節奏" },
+              { id: "actions", label: "實用建議與留意點" },
             ] as const
           ).map((t) => {
             const active = subTab === t.id;
@@ -1214,7 +1214,7 @@ function TopicReadingCard({
                 <div className="editorial-callout callout-cinnabar space-y-1">
                   <div className="font-bold tone-cinnabar flex items-center gap-1.5 text-xs tracking-wide">
                     <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
-                    潛在盲區
+                    容易內耗的地方
                   </div>
                   <p className="leading-[1.82] text-[var(--text-main)]/92">{topic.cons}</p>
                 </div>
@@ -1300,7 +1300,7 @@ function TopicReadingCard({
           <div className="space-y-2">
             <div className="section-kicker tone-gold">
               <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-gold)]" />
-              生活場景對照（常見盲點 vs. 更高勝率做法）
+              生活場景對照（常見慣性 vs. 更省力的做法）
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               {topic.deepDossier.realLifeCases.map((rc, i) => (
@@ -1312,11 +1312,11 @@ function TopicReadingCard({
                     情境 {i + 1}：{rc.scene}
                   </div>
                   <div className="rounded-lg bg-[var(--bg-card)] px-3 py-2 border-l-2 border-[var(--accent-cinnabar)] space-y-0.5">
-                    <div className="text-[11px] font-bold tone-cinnabar">容易踩的慣性盲點</div>
+                    <div className="text-[11px] font-bold tone-cinnabar">常不小心落入的慣性</div>
                     <p className="leading-[1.7] text-[var(--text-secondary)]">{rc.commonTrap}</p>
                   </div>
                   <div className="rounded-lg bg-[var(--bg-card)] px-3 py-2 border-l-2 border-[var(--accent-jade)] space-y-0.5">
-                    <div className="text-[11px] font-bold tone-jade">建議調整做法</div>
+                    <div className="text-[11px] font-bold tone-jade">更省力的轉念做法</div>
                     <p className="leading-[1.7] text-[var(--text-main)]/92">{rc.betterMove}</p>
                   </div>
                 </div>
@@ -1351,7 +1351,7 @@ function TopicReadingCard({
                 <div className="lg:col-span-5 editorial-callout callout-cinnabar space-y-1.5">
                   <div className="text-xs font-bold tone-cinnabar flex items-center gap-1.5 tracking-wide">
                     <AlertTriangle className="w-3.5 h-3.5" />
-                    高風險避坑紅線
+                    先幫你避開的雷區
                   </div>
                   <ul className="space-y-1.5 text-[12.5px] leading-[1.7] text-[var(--text-main)]/90">
                     {topic.redFlags.map((rf, i) => (
