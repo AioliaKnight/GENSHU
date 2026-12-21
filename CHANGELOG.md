@@ -2,6 +2,10 @@
 
 > Active recent releases (`v12.230`–latest). Older historical releases are preserved in [`docs/archive/CHANGELOG_ARCHIVE.md`](./docs/archive/CHANGELOG_ARCHIVE.md).
 
+## [12.272.0] - 2026-12-21
+### Changed
+- **塔羅牌背正圓羅盤修正與 2K 質感升級 (`public/tarot/card-back.png`, `src/lib/data/tarot78DB.ts`)**：重新繪製正圓對稱天體羅盤與極簡雙線軌道，消除先前縱向橢圓變形；簡化中央紅寶石鑲座為俐落倒角拉絲 24K 金圓環，提升金屬光澤與鴿血紅寶石切面通透火彩；裁切輸出為 `900×1539` px（精準比例 `1:1.7100`、全彩 24-bit RGB PNG、`1787.8 KB`，較前版像素提升 3.24 倍），同步更新 `TAROT_CARD_BACK_IMG` 快取參數至 `?v=12272`。
+
 ## [12.270.0] - 2026-12-21
 ### Improved
 - **修正塔羅牌背字體與調整為精準 `1:1.71` 修長比例（`public/tarot/card-back.png`，`?v=12270`）**：
