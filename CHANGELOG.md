@@ -2,6 +2,10 @@
 
 > Active recent releases (`v12.230`–latest). Older historical releases are preserved in [`docs/archive/CHANGELOG_ARCHIVE.md`](./docs/archive/CHANGELOG_ARCHIVE.md).
 
+## [12.283.0] - 2026-12-22
+### Changed
+- **品牌故事與介紹重新包裝（`docs/BRAND_STORY.md`、`src/lib/brand.ts`）**：定位主軸由「安靜明鏡」升級為「命理的多元觀點策展平台——不同流派並列、標明依據、不恐嚇」，美術館策展比喻貫穿長版故事（緣起／多元流派／不恐嚇／免費排盤／玄樞之名）；新增品牌介紹短版、一句話定位三版、英文短介紹與一句話、品牌頁八章文案骨架、IG／Threads／YouTube 社群簡介與文案使用守則（不寫創辦人私人細節、不未驗證宣稱、免費排盤長期承諾）。品牌頁文案來源同步：`brandStory` 標題改「不同流派並列，看懂自己的命盤。」、`founderLetter` 改創辦人李品憲第一人稱序言；只改文案不改邏輯，文件索引同步登記。
+
 ## [12.282.0] - 2026-12-22
 ### Changed
 - **美術館化三期工程整合發布（引擎不動、無廣告位；254 檔變更，基準 v12.278，併入 v12.279–v12.281 商業／內容文件）**：

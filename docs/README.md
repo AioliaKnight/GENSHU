@@ -64,6 +64,7 @@
 | :--- | :---: | :--- |
 | [`BRAND_CIS.md`](../BRAND_CIS.md) | `[STABLE]` | **CIS v7.5 品牌識別指南（受測試守衛）**：青瓷底 × 白底 × 黑底三大基底 LOGO、MI/BI/VI/EI 與宋五窯色系 |
 | [`docs/BRAND_VOICE_AND_TONE.md`](./BRAND_VOICE_AND_TONE.md) | `[STABLE]` | **雙軌品牌語氣與文案規範**：主站五維原生語氣、書房三靈獸互動邊界與自然中文編輯準則 |
+| [`docs/BRAND_STORY.md`](./BRAND_STORY.md) | `[STABLE]` | **品牌故事與介紹文案單一來源**：長版故事、短版與一句話定位、英文版、品牌頁八章骨架、社群簡介與使用守則 |
 | [`docs/APP_STORE_COMPLIANCE.md`](./APP_STORE_COMPLIANCE.md) | `[STABLE]` | **雙平台 App 上線合規規範書**：`/privacy`・`/terms`・`/support`、隱私標籤、Apple 5.1.1(v) 與廣告安全詞庫 |
 | [`docs/PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md`](./PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md) | `[AUTO]`+`[STABLE]` | **全平台帳號、金流與台灣營運規劃**：頂部系統基準自動同步；涵蓋 Supabase、金流與營運落地 |
 | [`docs/BUSINESS_BLUEPRINT.md`](./BUSINESS_BLUEPRINT.md) | `[AUTO]`+`[STABLE]` | **完整商業藍圖與募資計畫書**：頂部對應基準自動同步；涵蓋市場規模、競品、定價與 2026–2029 路線圖 |
