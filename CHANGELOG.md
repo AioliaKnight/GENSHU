@@ -2,6 +2,9 @@
 
 > Active recent releases (`v12.230`–latest). Older historical releases are preserved in [`docs/archive/CHANGELOG_ARCHIVE.md`](./docs/archive/CHANGELOG_ARCHIVE.md).
 
+## [12.256.0] — 2026-12-21
+- **Architecture Review & Internal Docs Completion**: Audited live `src/` (12 public pages, 18 API routes, `src/proxy.ts`), `scripts/` (12 automation & test suites), and `supabase/migrations/`. Updated `ARCHITECTURE.md` and `docs/AI_DEVELOPER_GUIDE.md` with `AioliaKnight/GENSHU` repo identity, `/wiki`, `/onboarding`, `supabase/migrations`, `scripts/release-bump.mjs` (`npm run release`), `05-golden-and-fuzz.mjs`, and `Milestone 2.12`, replacing legacy monolithic test IDs (`Test #28/#32/#66/#70/#71`) with modular suite names. Completed `docs/TAROT_APP_ARCHITECTURE.md`, `src/features/tarot/AGENTS.md` (`AtlasView` 2-row toolbar, `< lg` `createPortal` mobile sheet + `popstate`, `?tab=`/`?card=` deep-links, `triggerHaptic`), and `src/lib/engines/AGENTS.md` (`overviewAndDossierNarrativeDB.ts` empathetic composers & anti-template guard).
+
 ## [12.255.0] — 2026-12-21
 - **AI Mastery & Documentation Overhaul**: Streamlined `AGENTS.md` (-54% bloat, removed stale changelog walls & outdated test numbers), added `[AUTO]` / `[LIVING]` / `[STABLE]` / `[ARCHIVE]` lifecycle tags to `docs/README.md`, updated `.agent/rules/genshu-core.md` and `.agent/workflows/ship-feature.md` for `AioliaKnight/GENSHU` & `npm run release`, archived pre-`v12.230` release notes to `docs/archive/CHANGELOG_ARCHIVE.md`, and logged decisions in `docs/DEVIATIONS.md`.
 

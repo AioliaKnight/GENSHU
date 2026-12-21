@@ -1,9 +1,9 @@
 # AI Developer Guide & Codebase Atlas — GENSHU · 玄樞
 
-> **Purpose**: High-signal, zero-fluff engineering reference designed for AI coding agents (Antigravity, Gemini, Claude Code, Cursor) and human contributors to navigate, extend, and verify `mingli-studio` without guesswork or regressions.
+> **Purpose**: High-signal, zero-fluff engineering reference designed for AI coding agents (Antigravity, Gemini, Claude Code, Cursor) and human contributors to navigate, extend, and verify `AioliaKnight/GENSHU` (GENSHU · 玄樞) without guesswork or regressions.
 > **Companion Specs**: [`docs/README.md`](./README.md) (Master Doc Hub) ｜ [`docs/BRAND_VOICE_AND_TONE.md`](./BRAND_VOICE_AND_TONE.md) (Official GENSHU Dual-Track Brand Voice & Tone System) ｜ [`docs/ALGORITHM_SPEC_ATLAS.md`](./ALGORITHM_SPEC_ATLAS.md) (Formulas, Invariants & Engine-to-Test Map) ｜ [`skills/metaphysics-algorithms/SKILL.md`](../skills/metaphysics-algorithms/SKILL.md) (Algorithm TDD Playbook).
 <!-- AUTO-SYNC:DEV-BASELINE:START -->
-> **Live Baseline (v12.255 · `package.json 12.255.0` · SW `v82`)**: **3-Tier Top-Level Architecture (`/` Product Intro × `/home` APP Home × `/brand` Brand Story) + 6 Layers × 20 Canonical Studio Pages + `/tarot-app` + 78 static `/tarot-app/cards/[cardId]` pages (107 public sitemap URLs), `/login`, `/auth/callback`, `/privacy`, `/terms`, `/support`** ｜ **18 Serverless API Routes + `src/proxy.ts` (Supabase SSR Session Refresh)** ｜ **99 Deterministic Engine Modules & 122 Modular Panel Components** ｜ **108 Audited Knowledge DBs (`kbManifest.generated.ts`: `3486 KB / 52,835 lines`)** ｜ **GENSHU \| TAROT Standalone (`src/features/tarot/`, 78 Borderless Cards, 4 AI Audio Tracks, 132q Quiz + 36 Decans)** ｜ **15 Agent Skills & 5 Modular Test Suites + Playwright Smoke Suite (`npm run test:e2e`)**.
+> **Live Baseline (v12.256 · `package.json 12.256.0` · SW `v82`)**: **3-Tier Top-Level Architecture (`/` Product Intro × `/home` APP Home × `/brand` Brand Story) + 6 Layers × 20 Canonical Studio Pages + `/tarot-app` + 78 static `/tarot-app/cards/[cardId]` pages (107 public sitemap URLs), `/login`, `/auth/callback`, `/privacy`, `/terms`, `/support`** ｜ **18 Serverless API Routes + `src/proxy.ts` (Supabase SSR Session Refresh)** ｜ **99 Deterministic Engine Modules & 122 Modular Panel Components** ｜ **108 Audited Knowledge DBs (`kbManifest.generated.ts`: `3486 KB / 52,835 lines`)** ｜ **GENSHU \| TAROT Standalone (`src/features/tarot/`, 78 Borderless Cards, 4 AI Audio Tracks, 132q Quiz + 36 Decans)** ｜ **15 Agent Skills & 5 Modular Test Suites + Playwright Smoke Suite (`npm run test:e2e`)**.
 <!-- AUTO-SYNC:DEV-BASELINE:END -->
 > **Single Source of Truth for Dynamic Counts**: Always check [`src/lib/data/kbManifest.generated.ts`](../src/lib/data/kbManifest.generated.ts) for live DB counts/sizes and run `npm run verify` for exact assertion counts rather than relying on static numbers in Markdown docs.
 
@@ -11,7 +11,7 @@
 
 ## 1. Strict Layered Architecture & Dependency Direction
 
-Enforced automatically by `scripts/tests/04-editorial-guards.mjs` (Test #66). **Never introduce upward or circular imports.**
+Enforced automatically by `scripts/tests/04-editorial-guards.mjs` (Layer DAG Guard). **Never introduce upward or circular imports.**
 
 ```text
 Layer 0 (Pure Leaf Data)      src/lib/data/*.ts          (Classical & Narrative DBs + kbManifest.generated.ts + index.ts)
@@ -53,11 +53,11 @@ Layer 4 (Client UI & Shell)   src/components/**/*.tsx    (Modular panels & commo
 
 ## 2. Six-Layer × 20-Page Ownership Matrix
 
-All 20 canonical studio modules render through `src/app/[module]/page.tsx` and `StudioAppClient.tsx` with strictly disjoint 5-slot mobile bottom dock + drawer routing (guarded by Test #28).
+All 20 canonical studio modules render through `src/app/[module]/page.tsx` and `StudioAppClient.tsx` with strictly disjoint 5-slot mobile bottom dock + drawer routing (guarded by `04-editorial-guards.mjs`).
 
 | Layer | Module Key (`/[module]`) | Primary UI Panel (`src/components/panels/`) | Core Engine(s) (`src/lib/engines/`) | Primary DB(s) (`src/lib/data/`) |
 | :--- | :--- | :--- | :--- | :--- |
-| **01 · 總論層** | `overview` | `MasterOverviewPanel.tsx`, `overview/DailySkyRitualCard.tsx`, `PlainNarrativeCompanionCard.tsx`, `RealLifeCalibrationCard.tsx`, `HumanManualCard.tsx` | `overallSynthesisEngine.ts`, `multiSystemEngine.ts`, `baziMultiYearEventEngine.ts`, `baziRealLifeCalibrationEngine.ts` | `vernacularNarrativeDB.ts`, `editorialCommentaryDB.ts`, `palaceAndTransitNarrativeDB.ts` |
+| **01 · 總論層** | `overview` | `MasterOverviewPanel.tsx`, `overview/DailySkyRitualCard.tsx`, `PlainNarrativeCompanionCard.tsx`, `RealLifeCalibrationCard.tsx`, `HumanManualCard.tsx` | `overallSynthesisEngine.ts`, `multiSystemEngine.ts`, `baziMultiYearEventEngine.ts`, `baziRealLifeCalibrationEngine.ts` | `overviewAndDossierNarrativeDB.ts`, `vernacularNarrativeDB.ts`, `editorialCommentaryDB.ts`, `palaceAndTransitNarrativeDB.ts` |
 | **01 · 總論層** | `personal` | `PersonalProfilePanel.tsx` | `personalProfileEngine.ts`, `overallSynthesisEngine.ts` | `personalPlaybookDB.ts`, `vernacularNarrativeDB.ts` |
 | **02 · 論證層** | `cross` | `CrossVerificationPanel.tsx` | `crossVerificationEngine.ts` (6×10 weighted matrix), `multiSystemEngine.ts` | `annualNarrativeDB.ts`, `vernacularNarrativeDB.ts` |
 | **02 · 論證層** | `kline` | `FortuneKLineChart.tsx` | `baziEngine.ts`, `klineQuantEngine.ts` (MA5/MA10 + Regime/Volatility) | `baziSixtyJiazi.ts`, `annualNarrativeDB.ts`, `actionAndNarrativePlaybookDB.ts` |
@@ -124,11 +124,11 @@ These rules come directly from past production bugs and audits. Always check the
 8. **Normalized Planet & Aspect Symbol Matching**:
    - **Rule**: Strip leading astronomical glyphs (`☉☽☿♀♂♃♄♅♆♇`) and retrograde markers (`℞`) before comparing planet names across `astroPatternsEngine.ts` and `natalKabbalahEngine.ts`.
 9. **Zero Hidden Horizontal-Scroll Feature Menus, Zero Nested Scroll Traps & 16px Inputs**:
-   - **Rule**: Never put studio feature menus, `role="tablist"` switchers, mobile layer sub-switchers, or filter toolbars inside `overflow-x-auto` / `no-scrollbar` (enforced by CI Test #70 — use responsive `grid-cols-2/3/4/5` or `flex-wrap` so every feature is immediately discoverable). Reserve `overflow-x-auto` strictly for wide data tables (`<table>`, K-line charts) and physical card fans (Tarot/Runes). Avoid tall `max-h-[...] overflow-y-auto` nested scroll boxes on `< lg` screens, and size search `<input>` at `text-base sm:text-[13px]` to prevent iOS Safari focus zoom.
+   - **Rule**: Never put studio feature menus, `role="tablist"` switchers, mobile layer sub-switchers, or filter toolbars inside `overflow-x-auto` / `no-scrollbar` (enforced by `scripts/tests/04-editorial-guards.mjs` — use responsive `grid-cols-2/3/4/5` or `flex-wrap` so every feature is immediately discoverable). Reserve `overflow-x-auto` strictly for wide data tables (`<table>`, K-line charts) and physical card fans (Tarot/Runes). Avoid tall `max-h-[...] overflow-y-auto` nested scroll boxes on `< lg` screens, and size search `<input>` at `text-base sm:text-[13px]` to prevent iOS Safari focus zoom.
 10. **ShuoGua Single Source of Truth (`ichingTenWingsDB.ts`)**:
     - **Rule**: Both the Bagua Compass (`IchingBaguaCompassTab.tsx`) and 64-Hexagram Canon (`IchingHexagramDossier.tsx` / `IchingReadingModals.tsx`) must read 《說卦傳》 passages from `SHUOGUA_BY_TRIGRAM` / `SHUOGUA_ARRANGEMENT_CANON` and stay bidirectionally synced via `IchingBaguaStudioPage.tsx`.
 11. **Zero Cross-Species Mascot Swaps & Single-Source `mathCore`**:
-    - **Rule**: Multi-step rituals MUST keep a single mascot species end-to-end (I-Ching & Tarot strictly `xuanhu`, Onboarding strictly `shuhe`, Mind-Settling Ritual strictly follows active companion). Never re-declare `fnv1a32` or `mulberry32` inside `src/lib/engines/` — always import from `src/lib/utils/mathCore.ts` (enforced by Test #71).
+    - **Rule**: Multi-step rituals MUST keep a single mascot species end-to-end (I-Ching & Tarot strictly `xuanhu`, Onboarding strictly `shuhe`, Mind-Settling Ritual strictly follows active companion). Never re-declare `fnv1a32` or `mulberry32` inside `src/lib/engines/` — always import from `src/lib/utils/mathCore.ts` (enforced by `scripts/tests/04-editorial-guards.mjs`).
 12. **Naming Anti-Inflation & Character-Count Neutrality (`nameologyEngine.ts`, `companyNamingEngine.ts`)**:
     - **Rule**: Normalize naming scores per character (zero length-inflation bias), apply the convex power-curve + 72%/28% arithmetic-geometric blend, and rely on `KANGXI_CHAR_DB` (13,073 chars) & `TONE_MAP` (13,040 chars) rather than fallback stroke guesses.
 
@@ -142,9 +142,10 @@ Run all engine/architecture/editorial assertions via `npm run verify` (Node >= 2
 | :--- | :--- |
 | `scripts/tests/01-classic-engines.mjs` | BaZi, True Solar Time, ZiWei, Natal Chart, Human Design, Qimen, LiuYao, Meihua, Heluo, Nameology, Tarot, Runes, FengShui, Kabbalah, Auspicious Timing, Compatibility. |
 | `scripts/tests/02-living-chart.mjs` | Computational Metaphysics Living-Chart v2.0, Active Inference, Adaptive Psychometrics, EMA Pulse, NS-CM v8/v9 engines, Local Vault backup/restore. |
-| `scripts/tests/03-api-and-routes.mjs` | API route schemas, `apiGuard.ts` validation, MCP 2026 manifest & export, 20-module SSG route & sitemap integrity, Client Bundle Decoupling (Test #32). |
-| `scripts/tests/04-editorial-guards.mjs` | CIS v6.2 palette/token purity, Zero-Emoji guard, 5-slot mobile dock partition (Test #28), Clean Layer Boundary import guard (Test #66), Zero-Jargon & anti-boilerplate checks, Inline `<script>` syntax & Doc-Drift Guard (Test #70). |
-| `scripts/tests/05-golden-and-fuzz.mjs` | 12-case Extreme Astronomical/Calendar Golden Benchmark (LiChun, China DST lat-box, Leap Lunar, HD 88° & Solar Return `< 0.001°`, ZiWei SiHua) + 100-chart cross-century (1930–2026) property/fuzz invariant audit (Tests #83–#84). |
+| `scripts/tests/03-api-and-routes.mjs` | API route schemas, `apiGuard.ts` validation, MCP 2026 manifest & export, 20-module SSG route & sitemap integrity, Client Bundle Decoupling. |
+| `scripts/tests/04-editorial-guards.mjs` | CIS v7.5 palette/token purity, Zero-Emoji guard, 5-slot mobile dock partition, Clean Layer Boundary import guard (Layer DAG), Zero-Jargon & anti-boilerplate (`不是...而是`) checks, Inline `<script>` syntax & Doc-Drift Guard. |
+| `scripts/tests/05-golden-and-fuzz.mjs` | 12-case Extreme Astronomical/Calendar Golden Benchmark (LiChun, China DST lat-box, Leap Lunar, HD 88° & Solar Return `< 0.001°`, ZiWei SiHua) + 100-chart cross-century (1930–2026) property/fuzz invariant audit. |
+| `scripts/release-bump.mjs` (`npm run release`) | Single-command release automation: bumps `package.json` SSOT version, updates `SITE_RELEASE_LASTMOD`, runs offline `kb:audit`, regenerates `docs/PROJECT_STATE.generated.md`, syncs all 4 `AUTO-SYNC` living docs, and passes `npm run sync:audit`. |
 | `scripts/smoke-e2e.mjs` (`npm run test:e2e`) | Real Playwright Chromium suite: 20 canonical routes × Desktop/Mobile × Yang/Yin (47 checks) + 5 interactive user journeys (birth submit → `/api/analyze`, sidebar nav, ⌘K `/api/kb` search, `/tarot` draw ritual, Yang/Yin theme toggle). |
 
 ---
@@ -176,7 +177,7 @@ Run all engine/architecture/editorial assertions via `npm run verify` (Node >= 2
 To support the **Unbundle (Vertical Subscription Apps) -> Rebundle (Flagship 10-System Cross-Reflection)** commercialization roadmap without fragmenting logic:
 
 1. **Current Monolith -> Future Monorepo Mapping**:
-   - `packages/core`: Extract `src/lib/data/`, `src/lib/utils/`, `src/lib/engines/`, and `src/lib/types/`. Already 100% DOM-free and Next.js-free (enforced by Test #66).
+   - `packages/core`: Extract `src/lib/data/`, `src/lib/utils/`, `src/lib/engines/`, and `src/lib/types/`. Already 100% DOM-free and Next.js-free (enforced by `04-editorial-guards.mjs`).
    - `packages/ui`: Extract `src/components/common/` (`BrandEmblem`, `EditorialPrimitives`, `AppDialog`, `PaywallGate`) + CIS v6.2 tokens (`palette.ts`, `globals.css`).
    - `packages/entitlements`: Evolve `src/lib/entitlements.ts` from a single-tier enum into a **Multi-SKU × Tier matrix** (`tarot`, `bazi`, `ziwei`, `flagship`) where `flagship` (`pro`/`master`) automatically grants downward access to all vertical apps.
    - `apps/app-tarot`, `apps/app-bazi`, `apps/app-ziwei`: Thin vertical shells mounting only their corresponding panel(s), vertical onboarding, daily retention widget, and RevenueCat/Auth SDKs.
@@ -185,7 +186,7 @@ To support the **Unbundle (Vertical Subscription Apps) -> Rebundle (Flagship 10-
    - Keep `GENSHU` as the primary English display mark across all locales.
    - When internationalizing a vertical app (starting with `GENSHU · TAROT`), introduce typed locale dictionaries (`en`, `zh-TW`, `ja`) in `packages/core/i18n/` rather than hardcoding inline UI strings.
 3. **AI Autonomous Verification Rule**:
-   - Before any PR or handoff, an AI agent must confirm zero violations across: `npm run kb:audit`, `npm run typecheck`, `npm run verify` (all 5 suites including Test #66 & Test #70), and `npm run build && npm run test:e2e` for UI/route changes.
+   - Before any PR or handoff, an AI agent must confirm zero violations across `npm run verify` (`kb:audit`, `tarot:audit`, `sync:audit`, all 5 test suites `01`–`05`, and `typecheck`), run `npm run release` when shipping a version bump, and run `npm run build && npm run test:e2e` for UI/route changes.
 
 ---
 
@@ -219,10 +220,10 @@ All 107 public sitemap routes (8 core/wiki/legal routes + 20 module routes via `
 - **Shared Utilities (`src/app/globals.css`)**: Use `.editorial-prose` for long-form copy, `.tabular-metrics` for numeric readouts, `.meta-dot-strip` for dot-separated metadata, and rely on `@media (pointer: coarse)` 40px touch ergonomics without adding residual `shadow-*` utility classes.
 
 ### G. Living-Chart Ritual, Unified Masthead, Plain-Language Lexicon, Standalone Tarot & Supabase Auth (`v12.98–v12.222`)
-- **Verified Codebase Baseline**: `96` deterministic engines (`src/lib/engines/`), `108` audited classical & practical DB modules (`3,486.0 KB` / `52,835 lines` in `kbManifest.generated.ts`), modular panel components (`src/components/panels/`), `src/features/tarot/` 5-layer standalone app (`/tarot-app`, verified by `npm run tarot:audit`), `27` public SEO/GEO routes, `18` API endpoints (`src/app/api/`), plus `src/proxy.ts` & `/auth/callback`.
+- **Verified Codebase Baseline**: Live counts are auto-synced in the top `AUTO-SYNC:DEV-BASELINE` block and [`docs/PROJECT_STATE.generated.md`](./PROJECT_STATE.generated.md) via `npm run release` (`scripts/release-bump.mjs` + `scripts/sync-docs.mjs`), covering deterministic engines (`src/lib/engines/`), audited classical & practical DB modules (`kbManifest.generated.ts`), modular panel components (`src/components/panels/`), `src/features/tarot/` 5-layer standalone app (`/tarot-app` + 78 static card pages), `107` public sitemap URLs (incl. `/wiki`, `/onboarding`, `/brand`, legal pages), `18` API endpoints (`src/app/api/`), plus `src/proxy.ts` & `/auth/callback`.
 - **Supabase Single GENSHU ID (`v12.220–v12.222`)**: `src/lib/supabase/{config,client,server,authActions,vaultSync}.ts`, `src/proxy.ts` (`@supabase/ssr` cookie refresh), `supabase/migrations/` (`user_profiles`, `user_vault_snapshots`, `user_entitlements` with strict `auth.uid()` RLS), `src/lib/useAuthSession.ts` (Supabase-first with legacy fallback), `/login` (`LoginScreenClient.tsx`) & `AccountCloudDialog.tsx` (Google / Apple / Email Magic Link + RLS vault backup/restore + 2-step `DELETE /api/account/delete` for Apple 5.1.1(v) compliance).
 - **Unified Navigation & Lexicon**: All 7 page types converge on `src/components/layout/SiteMasthead.tsx`; `src/lib/data/siteWideLexiconDB.ts` provides FNV-1a anti-echo Song-editorial copy rotation plus `TRANSIT_TENSION_PROFILES` (`微幅波動 / 變動提醒 / 轉折高峰`) and `PLAIN_TERM_GLOSSARY`.
-- **SEO × GEO & Ad Compliance**: `robots.ts` whitelists AI search bots, `sitemap.ts` publishes 27 canonical `zh-Hant`/`zh-TW` URLs, `/llms.txt` & `/llms-full.txt` expose structured machine-readable manifests, and `docs/APP_STORE_COMPLIANCE.md` Section 4 governs ad-safe copy.
+- **SEO × GEO & Ad Compliance**: `robots.ts` whitelists AI search bots, `sitemap.ts` publishes 107 canonical `zh-Hant`/`zh-TW` URLs (including 78 `/tarot-app/cards/[cardId]` pages), `/llms.txt` & `/llms-full.txt` expose structured machine-readable manifests, and `docs/APP_STORE_COMPLIANCE.md` Section 4 governs ad-safe copy.
 
 ---
 

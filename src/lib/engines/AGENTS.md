@@ -4,12 +4,13 @@
 
 ## Always
 - Keep every engine 100% pure, offline, and deterministic: identical birth/query inputs must produce identical outputs with zero network calls and zero `Math.random()`.
-- Respect the strict Layer DAG (Test #66): `src/lib/data/` -> `src/lib/utils/` -> `src/lib/engines/` -> `src/app/api/` & `src/components/`.
-- Reuse shared primitives from `src/lib/utils/mathCore.ts` (`clamp`, `round1–3`, `fnv1a32`, `mulberry32`), `astroCore.ts`, and `ganZhiCore.ts` (Test #71).
+- Respect the strict Layer DAG (enforced by `scripts/tests/04-editorial-guards.mjs`): `src/lib/data/` -> `src/lib/utils/` -> `src/lib/engines/` -> `src/app/api/` & `src/components/`.
+- Reuse shared primitives from `src/lib/utils/mathCore.ts` (`clamp`, `round1–3`, `fnv1a32`, `mulberry32`), `astroCore.ts`, and `ganZhiCore.ts` (never re-declare local PRNG or hash helpers).
+- Route empathetic, multi-variant overview & dossier prose through `src/lib/data/overviewAndDossierNarrativeDB.ts` and `overallSynthesisEngine.ts`, maintaining plain-language accessibility alongside classical depth.
 - Wrap all `lunar-typescript` text outputs with `toTraditionalDaoistText()` (`src/lib/data/daoistMetaphysicsDB.ts`) **before** scoring, regex matching, or returning.
 - Anchor `bazi.zodiac` strictly to LiChun (`yearZhi`), compute ZiWei Small Limit via 《紫微斗數全書》 SanHe opposite-start formula, and keep Nameology semantic WuXing separate from 5-grid stroke WuXing.
 - Strip leading planet glyphs (`☉☽☿♀♂♃♄♅♆♇`) and retrograde markers (`℞`) before comparing planet names across astrology and Kabbalah engines.
-- Add or update regression assertions in `scripts/tests/01–05` and run `npm run kb:audit && npm run test:engines`.
+- Add or update regression assertions in `scripts/tests/01–05` and run `npm run verify`.
 
 ## Ask First
 - Changing Tier 1/2/3 cross-system weighting (`65% / 25% / 10%`) or Day-Master pressure damping formulas in `overallSynthesisEngine.ts` / `baziMultiYearEventEngine.ts`.
@@ -19,5 +20,6 @@
 ## Never
 - Never import `window`, `document`, `localStorage`, React, `src/components/*`, or `@/app/*` inside `src/lib/engines/` or `src/lib/data/`.
 - Never introduce external LLM API calls or generative text wrappers into core engines.
+- Never use repetitive `不是……而是……` / `並非……而是……` template contrast loops or pictorial emojis in narrative DBs or engine outputs (guarded by `scripts/tests/04-editorial-guards.mjs`).
 - Never hardcode fallback calendar dates or target years (e.g. `"2026-06-15"`, `max="2026-12-31"`); derive dynamically from input or `new Date()`.
 - Never hand-edit `src/lib/data/*.generated.ts` (refresh via `node scripts/sync-knowledge-db.mjs --manifest-only`).
