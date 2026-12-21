@@ -1,5 +1,12 @@
 # Changelog
 
+## [v12.245] — 2026-12-21
+- **導入 GitHub 最佳實務：巢狀 `AGENTS.md`、三段操作邊界、Diátaxis 架構瘦身與 Skill 自動稽核**：
+  - 新增 2 份巢狀子目錄代理契約：`src/features/tarot/AGENTS.md`（塔羅子站離線／去術語／零開源紅線）與 `src/lib/engines/AGENTS.md`（純確定性引擎／立春／繁體化守則），並於根目錄 `AGENTS.md` 新增 **Always / Ask First / Never** 三段操作邊界與 `<!-- BEGIN USER-SPECIFIED -->` 保護規範。
+  - 依 Diátaxis Reference 原則精簡 `docs/TAROT_APP_ARCHITECTURE.md`，移除與 `CHANGELOG.md` 重複的逐版流水帳，回歸純粹的現行架構規格。
+  - 擴充 `scripts/audit-architecture-sync.mjs` 第 7 類稽核：自動驗證全部 14 套 `skills/*/SKILL.md` YAML Frontmatter、`.agent/CATALOG.md` 完整索引一致性與巢狀 `AGENTS.md` 存在性；同步刷新 `docs/PROJECT_STATE.generated.md`。
+- **版本同步**：`package.json` 升版至 `12.1.235`，Service Worker 升版至 `v81`。
+
 ## [v12.244] — 2026-12-21
 - **自動化專案狀態快照與 AI 三段式文件載入架構（`scripts/sync-docs.mjs`、`docs/PROJECT_STATE.generated.md`、`scripts/audit-architecture-sync.mjs`）**：
   - 新增 `npm run docs:sync`／`npm run docs:check`，直接從程式碼與靜態資產自動產出 `docs/PROJECT_STATE.generated.md`（L0 即時快照：版本號、108 座典籍、引擎數、18 支 API、20 專館與子應用路由、132 題塔羅題庫、36 旬度、57 張靈獸圖、現行 `src/features/tarot/` 目錄樹與 L0–L4 五層文件地圖）。

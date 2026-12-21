@@ -176,6 +176,28 @@ for (const absMd of walkMarkdown(ROOT)) {
   }
 }
 
+
+// 7. Verify Skills Frontmatter, .agent/CATALOG.md Parity & Nested AGENTS.md Contracts
+const catalogTxt = readText(".agent/CATALOG.md");
+const skillsDir = path.join(ROOT, "skills");
+if (fs.existsSync(skillsDir)) {
+  for (const entry of fs.readdirSync(skillsDir, { withFileTypes: true })) {
+    if (!entry.isDirectory()) continue;
+    const skillName = entry.name;
+    const skillRel = `skills/${skillName}/SKILL.md`;
+    const skillTxt = readText(skillRel);
+    if (!/^---\n[\s\S]*?name:\s*.+[\s\S]*?description:\s*.+[\s\S]*?---/m.test(skillTxt)) {
+      errors.push(`[SKILL] ${skillRel} missing valid YAML frontmatter (name + description)`);
+    }
+    if (!catalogTxt.includes(`skills/${skillName}/SKILL.md`)) {
+      errors.push(`[SKILL] ${skillRel} is not indexed in .agent/CATALOG.md`);
+    }
+  }
+}
+for (const nestedAgents of ["src/features/tarot/AGENTS.md", "src/lib/engines/AGENTS.md"]) {
+  readText(nestedAgents);
+}
+
 console.log("=== GENSHU · Parent-Child Architecture & SEO/GEO Sync Audit ===");
 if (errors.length > 0) {
   for (const err of errors) console.error(`✗ ${err}`);
@@ -187,4 +209,5 @@ console.log("✓ 78-card static SEO/GEO pages + 78/78 Practice DB + 36/36 Decans
 console.log("✓ Zero-Emoji & Zero Open-Source Attribution policy verified across Tarot UI");
 console.log("✓ Core internal documentation alignment (Zero Doc-Drift) verified");
 console.log("✓ Live PROJECT_STATE.generated.md snapshot & zero broken Markdown links verified");
+console.log("✓ Skills frontmatter, .agent/CATALOG.md parity & nested AGENTS.md contracts verified");
 console.log("=== ARCHITECTURE SYNC AUDIT PASSED ===");

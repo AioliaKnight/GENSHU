@@ -12,6 +12,15 @@ Read this contract together with [`.agent/CATALOG.md`](./.agent/CATALOG.md) (Ant
 
 ---
 
+## 0. Operational Boundaries (Always / Ask First / Never)
+
+- **Nested Subtree Contracts**: When editing Tarot or Engines, also load [`src/features/tarot/AGENTS.md`](./src/features/tarot/AGENTS.md) or [`src/lib/engines/AGENTS.md`](./src/lib/engines/AGENTS.md).
+- **Always**: Run `npm run docs:sync` + `npm run verify` (`kb:audit`, `tarot:audit`, `sync:audit`, `test:engines`, `typecheck`); preserve CIS v7.5 semantic tokens, Zero-Emoji, and 100% deterministic offline engines; update `CHANGELOG.md` on releases.
+- **Ask First**: Modifying Supabase PostgreSQL RLS migrations (`supabase/migrations/`), subscription pricing/entitlements (`src/lib/entitlements.ts`), public legal copy (`src/lib/legal.ts`), or deleting user-facing features/routes.
+- **Never**: Commit `.env.local` or secrets; hand-edit `*.generated.ts` / `*.generated.md`; introduce external LLM wrappers or `Math.random()` in core engines; modify content inside `<!-- BEGIN USER-SPECIFIED --> ... <!-- END USER-SPECIFIED -->` blocks or test-guarded terms in `BRAND_CIS.md` / `COMPUTATIONAL_METAPHYSICS_ARCHITECTURE.md`.
+
+---
+
 ## 1. Runtime & Mandatory Verification Commands
 - **Required Runtime**: **Node.js >= 22.0.0** (required for `node --experimental-strip-types` in `scripts/test-engines.mjs` and `@tailwindcss/oxide`).
 - **Mandatory Gate Before Finishing Any Code Change**:
