@@ -180,7 +180,7 @@ export function LiuYaoPanel({
             sealLabel="卷十三・大六壬課"
             title="《大六壬指南》即時月將三傳起課"
             icon={<Shield className="w-4 h-4" />}
-            subtitle="節氣月將加臨占時，即刻排出九宗門課體與三傳十二天將。"
+            subtitle="依節氣月將與占時，排出課體、三傳與十二天將。"
             actions={
               <InfoExplainer
                 compact
@@ -347,7 +347,7 @@ export function LiuYaoPanel({
         sealLabel="卷十三・京房六爻"
         title="京房八宮傳統六爻（納甲筮法）"
         icon={<Coins className="w-4 h-4" />}
-        subtitle="自動完成京房八宮定世應、納甲地支、六親、六神、旬空與動變推算。"
+        subtitle="京房八宮定世應、納甲、六親、六神、旬空與動變。"
         actions={
           <div className="flex flex-wrap items-center gap-1.5">
             <div className="inline-flex rounded-[4px] p-0.5 segmented-track text-xs">
@@ -614,7 +614,7 @@ export function LiuYaoPanel({
         </div>
       ) : (
         <div className="surface-card rounded-[3px] p-8 text-center text-sm text-[var(--text-muted)]">
-          心中默念想問的事情，點擊上方「立即起卦排盤」，系統將免費為你排出完整京房八宮納甲卦盤。
+          心中默念想問的事情，再按上方「立即起卦排盤」。
         </div>
       )}
 

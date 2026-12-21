@@ -1168,7 +1168,7 @@ export function KabbalahTree3DCanvas({
           此裝置目前無法啟動 3D 互動檢視
         </div>
         <p className="text-xs text-[#e8d5a8]/80">
-          可一鍵切換為 2D 聖典精密圖譜，完整保留 Liber 777 四界色階與 22 條希伯來路徑互動功能。
+          可切換為 2D 圖譜，Liber 777 四界色階與 22 條路徑都在。
         </p>
         {onFallbackTo2D && (
           <button

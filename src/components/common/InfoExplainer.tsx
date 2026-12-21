@@ -99,7 +99,7 @@ export function InfoExplainer({
         open={open}
         onOpenChange={setOpen}
         title={title}
-        description="典籍出處與現代解讀"
+        description="出處與白話解讀"
         icon={<Sparkles className="w-4 h-4" />}
         maxWidthClass="sm:max-w-xl"
       >
@@ -108,7 +108,7 @@ export function InfoExplainer({
           <div className="editorial-callout callout-gold space-y-1.5">
             <div className="text-[11.5px] font-bold tone-gold flex items-center gap-1.5">
               <Compass className="w-3.5 h-3.5" />
-              {analogy ? "一句話白話比喻" : "本頁核心概念"}
+              {analogy ? "一句話比喻" : "核心概念"}
             </div>
             <p className="font-medium text-[var(--text-main)] leading-relaxed">
               {analogy || summary}
@@ -124,7 +124,7 @@ export function InfoExplainer({
           <div className="space-y-2">
             <div className="text-[11.5px] font-bold tracking-wider tone-gold flex items-center gap-1.5">
               <Sparkles className="w-3.5 h-3.5" />
-              新手三步看盤重點
+              三步看重點
             </div>
             <div className="space-y-2">
               {details.map((line, i) => (
@@ -146,7 +146,7 @@ export function InfoExplainer({
             <div className="editorial-callout callout-cinnabar space-y-1">
               <div className="text-[11.5px] font-bold tone-cinnabar flex items-center gap-1.5">
                 <AlertCircle className="w-3.5 h-3.5" />
-                新手最常見誤區（防踩雷提醒）
+                常見誤區
               </div>
               <p className="text-xs text-[var(--text-main)]/92 leading-relaxed">{avoidPitfall}</p>
             </div>
@@ -157,7 +157,7 @@ export function InfoExplainer({
             <div className="surface-elevated rounded-[3px] p-3.5 space-y-2 border border-[var(--border-subtle)]">
               <div className="text-[11.5px] font-bold tone-indigo flex items-center gap-1.5">
                 <HelpCircle className="w-3.5 h-3.5" />
-                本頁關鍵術語（點擊任一詞彙立即白話翻譯）
+                關鍵術語 · 點詞看白話
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {resolvedTerms.map((termKey) => (
@@ -179,11 +179,11 @@ export function InfoExplainer({
                 className="px-3.5 py-2 rounded-[4px] btn-secondary text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors"
               >
                 <BookMarked className="w-3.5 h-3.5 tone-brand" />
-                打開完整典籍百科 (⌘K)
+                打開典籍百科 ⌘K
               </button>
             ) : (
               <span className="text-[11.5px] text-[var(--text-muted)]">
-                頁面內所有帶虛線底線的詞彙皆可直接點擊翻譯
+                虛線底線的詞都能點
               </span>
             )}
             <button
@@ -191,7 +191,7 @@ export function InfoExplainer({
               onClick={() => setOpen(false)}
               className="min-h-[38px] px-5 py-1.5 rounded-[4px] btn-imperial text-xs font-semibold cursor-pointer active:scale-95 ml-auto"
             >
-              了解，繼續看盤
+              繼續看盤
             </button>
           </div>
         </div>

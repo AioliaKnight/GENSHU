@@ -98,7 +98,7 @@ export function ForecastAuditLedgerCard({
             先封存預測、月底再打分：用科學數據檢驗模型對你有多準
           </h3>
           <p className="text-xs text-[var(--text-muted)] leading-relaxed">
-            避免「事後諸葛」與巴納姆效應：點下封存後，系統會替 {monthKey} 的 3 條具體趨勢預測壓上時間戳指紋；月底回來回填真實結果，就會自動算出這個月的預測準確度。
+            封存後不能再改。月底回填真實結果，就能算出 {monthKey} 的預測準確度，避免事後諸葛。
           </p>
         </div>
 
@@ -110,7 +110,7 @@ export function ForecastAuditLedgerCard({
             style={{ backgroundColor: "var(--accent-brand)" }}
           >
             <Lock className="h-3.5 w-3.5" />
-            <span>一鍵凍結 {monthKey} 預言</span>
+            <span>封存 {monthKey} 預測</span>
           </button>
         )}
 

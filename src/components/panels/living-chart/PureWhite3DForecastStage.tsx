@@ -656,7 +656,7 @@ export function PureWhite3DForecastStage({
     setVerifications(next);
     setPulseKey((k) => k + 1);
     onCalibrated?.();
-    showTransientFeedback("演算法已依實測即時重算權重");
+    showTransientFeedback("已依你的回報更新");
     try {
       window.localStorage.setItem(VERIFICATION_STORAGE_KEY, JSON.stringify(next));
     } catch {
@@ -673,7 +673,7 @@ export function PureWhite3DForecastStage({
 
   return (
     <section
-      aria-label="未來 30 天互動 3D 預測引擎"
+      aria-label="未來 30 天趨勢圖"
       className="rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card)] p-4 sm:p-6 space-y-4"
     >
       {/* Header + 3 Forecast Mode Pills + 3D Camera Preset Toggle */}
@@ -861,7 +861,7 @@ export function PureWhite3DForecastStage({
                     什麼是「流日 {activeDay.transitDayGanZhi}」？
                   </div>
                   <p>
-                    每天都有一組對應的天干地支，像當日的天氣氣壓。系統會把今日干支和你的本命盤對照，判斷今天適合推進、溝通或留白休養。
+                    每天的干支像當日氣壓；對照你的本命盤，看今天適合推進、溝通或休養。
                   </p>
                 </div>
                 <div className="space-y-1">
@@ -884,7 +884,7 @@ export function PureWhite3DForecastStage({
           <div className="flex items-center justify-between text-xs">
             <span className="font-semibold text-[var(--text-main)]">本月 3 條可驗證預測</span>
             <span className="font-mono text-[11.5px] text-[var(--text-muted)]">
-              點選實測結果，模型即時自學習
+              回報實際結果，預測會跟著調整
             </span>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
@@ -1024,7 +1024,7 @@ export function PureWhite3DForecastStage({
             <span>
               {bundle.hedge.verifiedCount > 0
                 ? `已依 ${bundle.hedge.verifiedCount} 筆實測自動校準權重。`
-                : "點選左側「準 / 偏 / 無」觀察權重演進。"}
+                : "點選「準／偏／無」，看預測如何調整。"}
             </span>
             <span className="font-mono text-xs text-[var(--text-secondary)]">
               原局沖刑 L{bundle.natalConflictSeverity.maxLevel}

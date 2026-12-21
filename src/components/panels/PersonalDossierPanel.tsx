@@ -409,7 +409,7 @@ export function PersonalDossierPanel({
         eyebrow="01 · PERSONAL LIFE DOSSIER"
         sealLabel="卷三・人生專論"
         title={prof.personaTagline}
-        subtitle={`${userName} 的專屬個人命運深度卷宗`}
+        subtitle={`${userName} 的個人命盤檔案`}
         actions={
           <div className="flex flex-wrap items-center gap-2">
             <button
@@ -553,7 +553,7 @@ export function PersonalDossierPanel({
             tier={tier}
             feature="personal_deep_dossier"
             title={`解鎖「${activeTopic.title}」完整深度專論`}
-            description="免費版已完整開放性格原廠剖析與事業變現藍圖；升級 Pro 即可解鎖財富守財風控、親密關係伴侶畫像與未來 12 個月逐月詳解。"
+            description="免費版可看性格剖析與事業收入；升級 Pro 再看守財、伴侶畫像與未來 12 個月逐月詳解。"
             bullets={[
               "紫微三財宮（財帛／兄弟／田宅）× 八字財星投資風控深度解析",
               "理想伴侶／商業合夥人五行互補畫像與情感盲區排雷",
@@ -684,7 +684,7 @@ export function PersonalDossierPanel({
               <div>
                 <h3 className="font-serif-editorial text-sm sm:text-base font-bold flex items-center gap-2">
                   <CalendarDays className="w-4 h-4 tone-cinnabar" />
-                  {data.meta.targetYear} 年關鍵流月節點速覽（點選月份即開詳解彈窗）
+                  {data.meta.targetYear} 年關鍵流月速覽
                 </h3>
                 <p className="text-[11.5px] text-[var(--text-muted)] mt-0.5">
                   精選今年最強 3 個進攻月與最須防守的 3 個月份；完整 12 月柱狀圖請見「全盤總論」。

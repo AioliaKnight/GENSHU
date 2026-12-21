@@ -207,7 +207,7 @@ export function QuickBirthChartBar({
   const applyManualDateText = (raw: string): BirthFormState | null => {
     const parsed = parseManualBirthDate(raw, form.calendarType, maxBirthYear);
     if (!parsed) {
-      setManualDateError(`請輸入有效日期（例：1993-08-18、19930818 或 民82/8/18）`);
+      setManualDateError("請輸入有效日期，如 1993-08-18");
       return null;
     }
     setManualDateError(null);
@@ -226,7 +226,7 @@ export function QuickBirthChartBar({
     if (form.unknownTime) return form;
     const parsed = parseManualBirthTime(raw);
     if (!parsed) {
-      setManualTimeError("請輸入有效時間（例：09:30 或 0930）");
+      setManualTimeError("請輸入有效時間，如 09:30");
       return null;
     }
     setManualTimeError(null);
@@ -249,7 +249,7 @@ export function QuickBirthChartBar({
       : (() => {
           const parsed = parseManualBirthTime(manualTimeInput);
           if (!parsed) {
-            setManualTimeError("請輸入有效時間（例：09:30 或 0930）");
+            setManualTimeError("請輸入有效時間，如 09:30");
             return null;
           }
           setManualTimeError(null);
@@ -302,12 +302,12 @@ export function QuickBirthChartBar({
                   </span>
                   <span className="text-[11.5px] px-2 py-0.5 rounded-full pill-jade font-semibold inline-flex items-center gap-1 shrink-0">
                     <ShieldCheck className="w-3 h-3" />
-                    本機已記憶
+                    已保存
                   </span>
                 </div>
                 <div className="text-[11.5px] font-mono text-[var(--text-muted)] truncate mt-0.5">
                   {form.gender === "male" ? "乾造" : "坤造"} ·{" "}
-                  {form.calendarType === "lunar" ? `農曆${form.isLeapMonth ? "(閏)" : ""}` : "陽曆"}{" "}
+                  {form.calendarType === "lunar" ? `農曆${form.isLeapMonth ? "閏" : ""}` : "陽曆"}{" "}
                   {currentDateStr} ·{" "}
                   {form.unknownTime
                     ? "時辰待定"
@@ -349,7 +349,7 @@ export function QuickBirthChartBar({
             <div className="flex items-center gap-2.5 min-w-0">
               <span className="seal-stamp seal-stamp-hanko text-[11.5px] shrink-0">速算</span>
               <p className="text-xs text-[var(--text-secondary)] truncate">
-                想直接在此頁快速填寫生辰排盤？
+                在此快速排盤？
               </p>
             </div>
             <button
@@ -358,7 +358,7 @@ export function QuickBirthChartBar({
               className="self-start sm:self-auto px-3.5 py-2 rounded-[3px] surface-elevated border border-[var(--border-strong)] hover:border-[var(--accent-brand)] text-xs font-semibold text-[var(--text-main)] inline-flex items-center gap-1.5 cursor-pointer transition-colors shrink-0"
             >
               <SlidersHorizontal className="w-3.5 h-3.5 tone-brand" />
-              <span>展開單頁快速表單</span>
+              <span>展開表單</span>
             </button>
           </div>
         )}
@@ -385,7 +385,7 @@ export function QuickBirthChartBar({
           <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
               <span className="text-xs font-mono tracking-[0.16em] uppercase tone-brand font-bold">
-                免註冊・建立個人命盤
+                免註冊排盤
               </span>
               {hasSavedMemory && (
                 <span className="text-[11.5px] px-2 py-0.5 rounded-full pill-jade font-semibold inline-flex items-center gap-1">
@@ -398,7 +398,7 @@ export function QuickBirthChartBar({
               {form.name.trim() || "輸入姓名與生辰"}
               <span className="font-normal text-[var(--text-muted)] ml-2 font-mono text-[11.5px]">
                 {form.gender === "male" ? "男性" : "女性"} ·{" "}
-                {form.calendarType === "lunar" ? `農曆${form.isLeapMonth ? "(閏)" : ""}` : "陽曆"}{" "}
+                {form.calendarType === "lunar" ? `農曆${form.isLeapMonth ? "閏" : ""}` : "陽曆"}{" "}
                 {currentDateStr} ·{" "}
                 {form.unknownTime
                   ? "時辰待定"
@@ -484,7 +484,7 @@ export function QuickBirthChartBar({
         {/* 2. Gender (Determines Dayun Direction) */}
         <div className="lg:col-span-3 space-y-1">
           <span className="text-[11.5px] font-semibold text-[var(--text-muted)] block">
-            性別（影響運勢走向）
+            性別
           </span>
           <div className="grid grid-cols-2 gap-1.5 h-11 p-1 rounded-[3px] segmented-track">
             {(
@@ -611,7 +611,7 @@ export function QuickBirthChartBar({
           </div>
           {form.unknownTime ? (
             <div className="h-11 px-3 rounded-[3px] surface-elevated border border-[var(--border-subtle)] flex items-center justify-between text-xs">
-              <span className="font-semibold tone-gold">不知道時間也能算（準確度 82%+）</span>
+              <span className="font-semibold tone-gold">不知道時間也能算</span>
               <button
                 type="button"
                 onClick={() => patchForm({ unknownTime: false })}
@@ -748,7 +748,7 @@ export function QuickBirthChartBar({
             ))}
           </div>
           <select
-            aria-label="選擇出生城市（真太陽時經度校準）"
+            aria-label="選擇出生城市"
             value={form.cityIdx}
             onChange={(e) => patchForm({ cityIdx: Number(e.target.value) })}
             className="w-full rounded-[3px] px-3 py-2 text-sm font-medium mingli-field"

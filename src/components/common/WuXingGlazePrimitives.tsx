@@ -32,7 +32,7 @@ export function WuXingBadge({
   return (
     <span
       className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-[6px] text-[11.5px] font-semibold leading-snug tracking-[0.03em] transition-colors ${spec.pillClass} ${className}`}
-      title={`${element}行 · ${spec.glazeName}（${spec.kilnOrigin}）— ${spec.essence}`}
+      title={`${element}行 · ${spec.glazeName} — ${spec.essence}`}
     >
       <span
         className={`w-2 h-2 rounded-full shrink-0 ${isAccent ? "wuxing-dot-breathe" : ""}`}
@@ -102,7 +102,7 @@ export function WuXingBalanceRibbon({
               className={`relative h-full first:rounded-l-full last:rounded-r-full overflow-hidden ${
                 onSelectElement ? "cursor-pointer" : ""
               }`}
-              title={`${el}（${spec.glazeName}）：${Math.round(pct)}%`}
+              title={`${el} · ${spec.glazeName} ${Math.round(pct)}%`}
             >
               {isXi && (
                 <span
@@ -144,7 +144,7 @@ export function WuXingBalanceRibbon({
                     ? "opacity-65"
                     : ""
               } ${onSelectElement ? "cursor-pointer" : ""}`}
-              title={`${el}行 · ${spec.glazeName}（${spec.kilnOrigin}）`}
+              title={`${el}行 · ${spec.glazeName}`}
             >
               <div className="flex items-center justify-center gap-1">
                 <span

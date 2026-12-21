@@ -134,7 +134,7 @@ export function LivingChartStartupFeaturesStage({
         <div className="space-y-1">
           <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-brand)]">
             <Globe2 className="h-4 w-4" />
-            <span>新創模組一・跨文化人類學 × 全球宜居與職場文化配對</span>
+            <span>一・跨文化人類學 × 全球宜居與職場文化配對</span>
           </div>
           <h3 className="font-serif text-xl font-bold text-[var(--text-main)]">
             哪一種城市與工作文化土壤，最能自然放大你的天賦？
@@ -187,7 +187,7 @@ export function LivingChartStartupFeaturesStage({
         <div className="rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card)] p-5 space-y-3.5">
           <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-brand)]">
             <Compass className="h-4 w-4" />
-            <span>新創模組二・人類學生命禮儀 × 英雄旅程定位</span>
+            <span>二・人類學生命禮儀 × 英雄旅程定位</span>
           </div>
           <div className="space-y-1">
             <div className="flex flex-wrap items-center gap-2">
@@ -236,7 +236,7 @@ export function LivingChartStartupFeaturesStage({
         <div className="rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card)] p-5 space-y-3.5">
           <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-gold)]">
             <Leaf className="h-4 w-4" />
-            <span>新創模組三・五運六氣 × 年度生活節律調頻</span>
+            <span>三・五運六氣 × 年度生活節律</span>
           </div>
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h4 className="font-serif text-lg font-bold text-[var(--text-main)]">
@@ -289,7 +289,7 @@ export function LivingChartStartupFeaturesStage({
               如果現在走到人生十字路口，三條平行世界線會怎麼展開？
             </h3>
             <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
-              選擇一個你正在思考的現實抉擇，系統會結合你的活盤向量與跨十脈衝突天氣，同步模擬三種策略路線的推進動能與身心代價。
+              選一個你正在思考的抉擇，依你的活盤與十脈衝突，模擬三種路線的推進與代價。
             </p>
           </div>
           <div className="flex flex-wrap gap-1.5 shrink-0">

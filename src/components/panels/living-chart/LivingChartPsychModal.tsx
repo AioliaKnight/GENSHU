@@ -213,7 +213,7 @@ export function LivingChartPsychModal({
             </div>
             <div className="text-xs text-[var(--text-muted)]">
               {phase === "intro"
-                ? "先認識三幕測評與演算法原理，準備好再依自己步調開始作答。"
+                ? "先看測評說明，準備好再開始。"
                 : pointer.test === "complete"
                 ? `你已完成全部 ${totalQuestions} 題心理校準，系統已全面更新六維活盤權重。`
                 : "憑第一直覺作答即可，無對錯之分；進度自動儲存，亦可用鍵盤快選。"}
@@ -251,7 +251,7 @@ export function LivingChartPsychModal({
                   為什麼活盤需要心理校準？
                 </h2>
                 <p className="text-xs sm:text-[13px] text-[var(--text-secondary)] leading-relaxed">
-                  十脈本命描繪的是你出廠時的「先天格局底圖」，而真實人生會隨成長環境、工作歷練與壓力習慣產生位移。透過這套 {totalQuestions} 題結構化情境測評，系統會以 **21 節點 IRT-EAP 貝氏演算法** 與 **MBTI × 榮格八維混合引擎**，把你的後天性格與決策步調校準進活盤模型，讓未來 30 天的節奏建議更貼近真實的你。
+                  十脈本命是你的先天格局；真實人生會隨環境與歷練改變。這套 {totalQuestions} 題情境測評量出你的後天性格與決策步調，讓未來 30 天的建議更貼近真實的你。
                 </p>
               </div>
 
@@ -303,7 +303,7 @@ export function LivingChartPsychModal({
                 </div>
                 <div className="flex items-start gap-2">
                   <ShieldCheck className="w-3.5 h-3.5 tone-jade mt-0.5 shrink-0" />
-                  <span>所有作答與分析 100% 留存於你的本機瀏覽器，不會上傳外部伺服器。</span>
+                  <span>作答與分析只存在這台裝置，不上傳。</span>
                 </div>
               </div>
 

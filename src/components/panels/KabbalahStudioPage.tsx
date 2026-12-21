@@ -231,14 +231,14 @@ export function KabbalahStudioPage({
               {userName} 的卡巴拉生命之樹 × Liber 777 四界光譜
             </h2>
             <p className="folio-subtitle">
-              一座星圖整合本命星盤與塔羅牌陣投影，支援 2D 典籍星圖與 3D 星際光柱無縫切換，依《Liber 777》四色階與盧里亞器皿修復即時解碼。
+              同一座星圖看本命星盤與塔羅牌陣，可切換 2D／3D，色階依《Liber 777》。
             </p>
           </div>
           <InfoExplainer
             compact
             label="卡巴拉要訣"
             title="如何運用這座整合式卡巴拉生命之樹？"
-            summary="上方可直接切換「本命星盤／最近塔羅牌陣」、「2D／3D 視圖」與「Liber 777 四色階」；點擊星圖上的任一質點或路徑，右側解碼卡會立即同步顯示白話解析與四界對應。"
+            summary="上方切換本命星盤／塔羅牌陣與 2D／3D；點任一質點或路徑，右側顯示白話解析。"
             details={[
               "本命星盤模式：以行星廟旺、相位活躍度與靈魂／流年路徑繪製你的十質點顯化度。",
               "塔羅牌陣模式：自動讀取最近一次偉特塔羅抽牌結果，呈現該牌陣點亮的質點、路徑與數秘共振。",
@@ -890,7 +890,7 @@ export function KabbalahStudioPage({
           <section className="surface-card rounded-[3px] p-4 sm:p-5 border border-[var(--border-subtle)] space-y-3.5">
             <div>
               <h3 className="font-serif-editorial font-bold text-base text-[var(--text-main)]">
-                十質點本命行星活躍矩陣（VSOP87 天文星曆 × Liber 777）
+                十質點本命行星活躍度
               </h3>
               <p className="text-[11.5px] text-[var(--text-muted)]">
                 點選任一質點卡片，立即同步聚焦上方生命之樹並檢視該質點四色階與白話解說。
@@ -1053,7 +1053,7 @@ export function KabbalahStudioPage({
                   《Liber 777》十質點・二十二路徑・四界原典檢索表
                 </h3>
                 <p className="text-xs text-[var(--text-muted)] mt-0.5">
-                  整合黃金黎明與猶太盧里亞傳統對應（神名、大天使、行星／星座、四色階與塔羅牌對照）。
+                  黃金黎明與盧里亞傳統對應。
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-2">
@@ -1288,7 +1288,7 @@ export function KabbalahStudioPage({
 
           <section className="surface-card rounded-[3px] p-4 sm:p-5 border border-[var(--border-subtle)] space-y-3">
             <h3 className="font-serif-editorial font-bold text-sm sm:text-base text-[var(--text-main)]">
-              演算法與典籍校驗透明說明（Verifiable Kabbalah Engine）
+              計算方式與典籍依據
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
               {KABBALAH_METHODOLOGY_NOTES.map((m) => (

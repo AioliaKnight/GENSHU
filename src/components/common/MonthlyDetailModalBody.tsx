@@ -63,7 +63,7 @@ export function MonthlyDetailModalBody({ item }: { item: MonthlyDetailData }) {
             </span>
             <span className={`text-xs px-2.5 py-0.5 rounded-full font-bold ${EL_PILL[item.element]}`}>
               {item.ganTenGod}
-              {item.zhiTenGod ? ` × ${item.zhiTenGod}` : ""}（支{item.element}）
+              {item.zhiTenGod ? ` × ${item.zhiTenGod}` : ""} · 支{item.element}
             </span>
             {item.structureTag && (
               <span className="text-[11.5px] px-2 py-0.5 rounded-full surface-card border border-[var(--border-subtle)] font-semibold text-[var(--text-muted)]">
@@ -172,7 +172,7 @@ export function MonthlyDetailModalBody({ item }: { item: MonthlyDetailData }) {
             <div className="surface-elevated rounded-[3px] p-3.5 border-l-2 border-[var(--accent-jade)] space-y-1.5">
               <div className="font-bold tone-jade flex items-center gap-1.5">
                 <CheckCircle2 className="w-3.5 h-3.5" />
-                本月宜做（高勝率抓手）
+                本月宜做
               </div>
               <ul className="space-y-1 text-[var(--text-main)]/90 leading-relaxed">
                 {item.doActions.map((act, i) => (
@@ -188,7 +188,7 @@ export function MonthlyDetailModalBody({ item }: { item: MonthlyDetailData }) {
             <div className="surface-elevated rounded-[3px] p-3.5 border-l-2 border-[var(--accent-cinnabar)] space-y-1.5">
               <div className="font-bold tone-cinnabar flex items-center gap-1.5">
                 <AlertTriangle className="w-3.5 h-3.5" />
-                本月忌做（風險停損線）
+                本月忌做
               </div>
               <ul className="space-y-1 text-[var(--text-main)]/90 leading-relaxed">
                 {item.avoidActions.map((av, i) => (

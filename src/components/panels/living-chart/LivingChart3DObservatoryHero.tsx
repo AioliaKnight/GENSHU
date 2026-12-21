@@ -334,7 +334,7 @@ const TAB_TITLES: Record<UnifiedLabTab, string> = {
   pulse: "02 · 每日驗證",
   checkup: "03 · 準度校準",
   explore: "04 · 路線模擬",
-  theory: "NS-CM v2.0 演算法白皮書",
+  theory: "活盤原理",
   landing: "活盤實驗室功能總覽",
 };
 
@@ -402,7 +402,7 @@ export function LivingChart3DObservatoryHero({
 
   return (
     <section
-      aria-label="活盤預測引擎指揮台"
+      aria-label="活盤預測"
       className="relative z-10 overflow-hidden rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card)] px-4 py-4 sm:px-6 sm:py-5"
     >
       <div className="lab-holo-beam absolute inset-x-0 top-0 pointer-events-none" aria-hidden="true" />

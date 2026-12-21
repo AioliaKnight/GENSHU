@@ -28,7 +28,7 @@ export function EvidenceDrawerBadge({
       >
         <ShieldCheck className="w-3.5 h-3.5 tone-gold" />
         <span>
-          {label}（{nodes.length} 項盤面依據）
+          {label} · {nodes.length} 項依據
         </span>
         <ChevronDown
           className={`w-3.5 h-3.5 transition-transform ${open ? "rotate-180" : ""}`}

@@ -20,7 +20,7 @@ export default function PricingPage() {
             先免費逛，需要再升級
           </h1>
           <p className="curator-note text-sm max-w-[56ch]">
-            三個方案，一張對照表。價格以新台幣為準，美元為約略換算，實際扣款依平台結帳頁為準。
+            價格以新台幣為準，實際扣款依結帳頁。
           </p>
         </header>
 
@@ -50,7 +50,7 @@ export default function PricingPage() {
                   <td className="py-3 px-4 font-mono">
                     {plan.yearlyPriceTwd === 0
                       ? "—"
-                      : `NT$${plan.yearlyPriceTwd.toLocaleString()}（約 NT$${Math.round(plan.yearlyPriceTwd / 12)}／月）`}
+                      : `NT$${plan.yearlyPriceTwd.toLocaleString()} · 約 NT$${Math.round(plan.yearlyPriceTwd / 12)}／月`}
                   </td>
                   <td className="py-3 px-4 font-mono">{plan.monthlyPriceUsd}</td>
                   <td className="py-3 px-4 text-xs text-[var(--text-secondary)] leading-relaxed">{plan.tagline}</td>

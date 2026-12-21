@@ -52,8 +52,8 @@ const INTENT_QUICK_ROUTES: {
   {
     id: "manual",
     numeral: "壹",
-    question: "我想先讀懂自己的天賦底牌、盲點與今年節奏",
-    plainDesc: "不必懂任何術語——直接閱讀「人類原廠使用說明書」與六大人生白話專論。",
+    question: "想看懂天賦、盲點與今年節奏",
+    plainDesc: "不用術語，直接讀白話總覽與六大專論。",
     badge: "最推薦起點",
     pill: "pill-cinnabar",
     icon: UserCheck,
@@ -62,8 +62,8 @@ const INTENT_QUICK_ROUTES: {
   {
     id: "cross",
     numeral: "貳",
-    question: "我想看東方（八字紫微）與西方（星盤人類圖）哪裡一致、哪裡拉扯",
-    plainDesc: "讓東西十脈同台對話：高共識處確認你的天賦強項，分歧處照見內在修煉課題。",
+    question: "東方與西方哪裡一致、哪裡拉扯？",
+    plainDesc: "一致處確認強項，分歧處看課題。",
     badge: "東西十脈印證",
     pill: "pill-indigo",
     icon: Scale,
@@ -72,8 +72,8 @@ const INTENT_QUICK_ROUTES: {
   {
     id: "oracle",
     numeral: "參",
-    question: "眼前有一件猶豫不決的事（轉職／感情／合作二選一）",
-    plainDesc: "親手洗牌抽取 78 張偉特塔羅，或運用北歐盧恩與京房六爻，立即獲得清晰方向。",
+    question: "有件猶豫不決的事",
+    plainDesc: "抽塔羅、盧恩或起六爻，理出方向。",
     badge: "即時占決",
     pill: "pill-gold",
     icon: Wand2,
@@ -82,8 +82,8 @@ const INTENT_QUICK_ROUTES: {
   {
     id: "compat",
     numeral: "肆",
-    question: "我想看看兩個人適不適合交往、長久相處或一起合夥",
-    plainDesc: "從收藏庫一鍵帶入彼此生辰，自由切換全維度、親密關係與事業合夥三種視角。",
+    question: "想看兩人適不適合相處或合夥",
+    plainDesc: "帶入兩人生辰，看關係與合夥視角。",
     badge: "三脈深度合盤",
     pill: "pill-jade",
     icon: HeartHandshake,
@@ -92,8 +92,8 @@ const INTENT_QUICK_ROUTES: {
   {
     id: "kline",
     numeral: "伍",
-    question: "我想鳥瞰今年到未來數十年的運勢高低起伏",
-    plainDesc: "透過 45 年人生運勢曲線一眼看清順風擴張年與蓄力築底期，提前從容佈局。",
+    question: "想看未來數十年的起伏",
+    plainDesc: "45 年曲線看順風年與蓄力期。",
     badge: "長線大運走勢",
     pill: "pill-ochre",
     icon: TrendingUp,
@@ -102,8 +102,8 @@ const INTENT_QUICK_ROUTES: {
   {
     id: "living",
     numeral: "陸",
-    question: "我想把日常真實體感與決策寫回命盤，驗證屬於自己的節奏",
-    plainDesc: "開啟活盤實驗室，將每日狀態與節氣行運交叉校準，把靜態命盤變成動態個人儀表板。",
+    question: "想記錄日常，驗證自己的節奏",
+    plainDesc: "記錄每日狀態，讓建議更貼近你。",
     badge: "動態活盤校準",
     pill: "pill-jade",
     icon: Sparkles,
@@ -115,15 +115,15 @@ const TOUR_STEPS = [
   {
     step: 1,
     seal: "立名",
-    badge: "步驟 1 / 4 · 生辰設定與私密收藏",
-    title: "輸入一次生辰，完整收藏親友與個人檔案",
+    badge: "步驟 1 / 4 · 生辰",
+    title: "輸入一次生辰",
     icon: HardDrive,
     tone: "callout-jade",
     summary:
-      "支援陽曆（國曆）、農曆與閏月換算，並依全球 42 座城市經度自動校準天文真太陽時與歷史夏令時。若不確定出生時辰也能安心勾選，系統會自動標示最可靠的重點項目。",
+      "國曆、農曆、閏月都支援，依出生城市校準真太陽時。不知道時辰也能勾選。",
     bullets: [
-      "「生辰命造工坊」可自由建立本人、伴侶、家人與客戶檔案，並透過頂部西元年膠囊隨時切換流年回測驗運。",
-      "所有檔案、筆記與占卜紀錄僅保存在你的個人裝置，絕不上傳雲端；換機時一鍵匯出備份即可完整帶走。",
+      "可收藏本人、伴侶、家人與客戶檔案，隨時切換年份。",
+      "檔案預設只留你的裝置，換機可匯出帶走。",
     ],
     showInteractiveDemo: false,
     actionLabel: "現在就輸入我的生辰",
@@ -132,52 +132,52 @@ const TOUR_STEPS = [
   {
     step: 2,
     seal: "十脈",
-    badge: "步驟 2 / 4 · 六大篇章由淺入深",
-    title: "先讀白話結論，再依興趣深入東西十脈與生活造物",
+    badge: "步驟 2 / 4 · 先看重點",
+    title: "先讀結論，再深入",
     icon: UserCheck,
     tone: "callout-cinnabar",
     summary:
-      "全站六大篇章、二十座專館依閱讀深度編排：從「天賦總覽・十脈映照」看懂全貌，再依興趣探索「東方五脈」、「西方五脈」、「即時占決」、「行運合盤」與「生活造物」。",
+      "先從總覽看全貌，再依興趣深入東方、西方、占決、合盤或造物。",
     bullets: [
-      "「原廠總論」把複雜命盤化為四格出廠規格（核心天賦、省力環境、過熱警訊、東西張力），並可在頁首隨時切換西元年回測過往或預看明年。",
-      "「八字命理」內建四參合自動複核，完整對照旺衰、格局、調候與五行流通，讓你真正看懂用神脈絡。",
+      "總覽把命盤整理成天賦、省力環境、警訊與東西張力四格。",
+      "八字頁對照旺衰、格局與調候，說明喜用依據。",
     ],
     showInteractiveDemo: false,
-    actionLabel: "前往東西十脈印證",
+    actionLabel: "看東西對照",
     actionKind: "cross" as const,
   },
   {
     step: 3,
     seal: "白話",
-    badge: "步驟 3 / 4 · 現代白話與術語查詢",
-    title: "完全不懂命理術語？每一頁都有白話指引與點詞翻譯",
+    badge: "步驟 3 / 4 · 查術語",
+    title: "不懂術語？點詞就有白話",
     icon: HelpCircle,
     tone: "callout-gold",
     summary:
-      "我們將艱深的古文與術語全面轉譯為現代白話：每個專館上方皆附有白話指引，內文所有帶虛線底線的名詞都能直接點擊查看「典籍原義 → 白話翻譯 → 日常怎麼用」。",
+      "虛線底線的名詞都能點：原義、白話、日常怎麼用。",
     bullets: [
-      "試點下方任一詞彙，立刻體驗無壓力的白話翻譯卡片。",
-      `隨時按下快捷鍵 ⌘K（Windows 為 Ctrl+K）即可打開原典百科，檢索全站 ${KB_MANIFEST.dbFileCount} 部東西方經典。`,
+      "點下方任一詞試試。",
+      `按 ⌘K / Ctrl+K 打開百科，搜尋 ${KB_MANIFEST.dbFileCount} 部典籍。`,
     ],
     showInteractiveDemo: true,
-    actionLabel: "閱讀六大人生白話專論",
+    actionLabel: "看六大專論",
     actionKind: "personal" as const,
   },
   {
     step: 4,
     seal: "書房",
-    badge: "步驟 4 / 4 · 雙視角切換 × 晨昏雙色主題",
-    title: "從日常自省到專業顧問，一套系統陪伴不同階段的你",
+    badge: "步驟 4 / 4 · 兩種視角",
+    title: "日常自省或專業諮詢，都能用",
     icon: BookMarked,
     tone: "callout-indigo",
     summary:
-      "面對具體抉擇可隨時使用偉特塔羅、北歐盧恩、京房六爻與三脈合盤；側欄更可依閱讀習慣切換「白話探索」與「專業工作台」，享受從容細膩的閱讀體驗。",
+      "抉擇時用塔羅、盧恩、六爻或合盤；也可切換白話與專業視角。",
     bullets: [
-      "「專業工作台」提供完整古籍原義、十脈權重細節、客戶檔案分類與自訂署名命書匯出。",
-      "右上角太極開關可隨時切換「陽・汝窯素宣」與「陰・松煙墨硯」雙色主題，亦支援加入手機桌面隨時開啟。",
+      "專業視角提供原義、依據細節、客戶檔案與命書匯出。",
+      "右上角可切換日間／夜間主題，也能加入手機桌面。",
     ],
     showInteractiveDemo: false,
-    actionLabel: "完成導覽，開始探索",
+    actionLabel: "開始探索",
     actionKind: "done" as const,
   },
 ];
@@ -218,8 +218,8 @@ export function OnboardingTourDialog({
     <AppDialog
       open={open}
       onOpenChange={onOpenChange}
-      title="GENSHU · 玄樞・使用導覽與探索起點"
-      description="不必懂任何命理術語——依你此刻最在意的事一鍵直達，或花 1 分鐘認識全站脈絡"
+      title="使用導覽"
+      description="依你最在意的事直達，或花 1 分鐘認識玄樞"
       icon={<Compass className="w-4 h-4" />}
       maxWidthClass="sm:max-w-2xl"
       contentClassName="max-h-[90dvh]"
@@ -257,7 +257,7 @@ export function OnboardingTourDialog({
             }`}
           >
             <Compass className="w-3.5 h-3.5" />
-            <span>1 分鐘認識全站（4 步驟）</span>
+            <span>1 分鐘認識玄樞</span>
           </button>
         </div>
 
@@ -275,7 +275,7 @@ export function OnboardingTourDialog({
               <div className="editorial-callout callout-gold !py-2.5 !px-3.5 flex flex-wrap items-center justify-between gap-2">
                 <p className="text-xs text-[var(--text-main)]/92">
                   <strong className="tone-gold">第一次造訪？</strong>
-                  輸入出生時間即可開始排盤，或直接挑一個想看的主題進入。
+                  輸入出生時間排盤，或挑主題進入。
                 </p>
                 <div className="flex items-center gap-1.5 shrink-0">
                   <Link
@@ -355,7 +355,7 @@ export function OnboardingTourDialog({
                 <div className="space-y-1.5">
                   <div className="text-[11.5px] font-bold tone-indigo flex items-center gap-1.5">
                     <HelpCircle className="w-3.5 h-3.5" />
-                    點一下就能看白話翻譯（立即試試看）：
+                    點詞看白話：
                   </div>
                   <div className="flex flex-wrap gap-1.5">
                     <TermExplain term="人類原廠使用說明書" variant="chip" />
@@ -374,7 +374,7 @@ export function OnboardingTourDialog({
                     className="px-3 py-1.5 rounded-[3px] surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-[11.5px] font-bold inline-flex items-center gap-1.5 cursor-pointer shrink-0"
                   >
                     <BookMarked className="w-3.5 h-3.5 tone-gold" />
-                    翻閱全部原典百科
+                    打開典籍百科
                   </button>
                 )}
               </div>

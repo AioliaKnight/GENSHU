@@ -93,7 +93,7 @@ export function TarotPictorialInteractionDeck({
       <div className="surface-card rounded-[3px] p-4 space-y-3.5 border border-[var(--border-subtle)]">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="text-xs font-bold text-[var(--text-main)]">
-            ✦ 實圖分鏡舞台（點擊鄰牌間的「互動箭頭」切換該組視線與物品對話）
+            ✦ 鄰牌視線與物品互動
           </div>
           <div className="inline-flex flex-wrap items-center p-0.5 rounded-[3px] surface-elevated border border-[var(--border-subtle)] text-[11.5px]">
             <button

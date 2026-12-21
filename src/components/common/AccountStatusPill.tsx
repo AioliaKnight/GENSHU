@@ -47,7 +47,7 @@ export function AccountStatusPill({
     return (
       <Link
         href={accountHref}
-        title={`已登入 ${user.name} (${user.email}) · 管理帳號與雲端同步`}
+        title={`已登入 ${user.name} · ${user.email}`}
         aria-label={`已登入 ${user.name}，管理帳號與雲端同步`}
         className={`${radiusClass} inline-flex items-center gap-1.5 pl-1.5 pr-2.5 sm:pr-3 py-1 surface-card border border-[var(--accent-brand)]/45 hover:border-[var(--accent-brand)] text-xs font-semibold text-[var(--text-main)] transition-colors btn-tactile whitespace-nowrap shrink-0`}
       >

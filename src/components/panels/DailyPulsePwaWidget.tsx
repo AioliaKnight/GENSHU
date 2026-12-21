@@ -201,8 +201,8 @@ export function DailyPulsePwaWidget({ compact = false }: { compact?: boolean }) 
             }
           : {
               badge: "今日順風窗口",
-              headline: "高動能槓桿日：趁順流完成最關鍵的一件事",
-              detail: "今天內在訊號清晰、推進阻力低，建議直接攻克最想拖延的核心任務，趁勢把成果鎖進長期複利。",
+              headline: "順流日：完成最關鍵的一件事",
+              detail: "今天阻力低，直接做最想拖延的那件核心任務。",
             };
 
   return (
@@ -214,7 +214,7 @@ export function DailyPulsePwaWidget({ compact = false }: { compact?: boolean }) 
             每天只花 15 秒答一題不同的小問題，讓活盤越用越懂你
           </h3>
           <p className="text-xs sm:text-[13px] text-[var(--text-secondary)]">
-            每次回答都會即時降低命盤與真實生活的偏差，並自動安全保存在本機。
+            回答會讓預測更貼近你，紀錄只存在這台裝置。
           </p>
         </div>
 
@@ -241,7 +241,7 @@ export function DailyPulsePwaWidget({ compact = false }: { compact?: boolean }) 
             已累積 {precision.totalAnswered} 題・精準度 {precision.precisionPct}%
           </span>
           <span className="tier-tag-static">
-            內建斷簽緩衝保護・偶爾漏打不歸零
+            偶爾漏打也不歸零
           </span>
         </div>
       </div>
@@ -310,7 +310,7 @@ export function DailyPulsePwaWidget({ compact = false }: { compact?: boolean }) 
               {peakInsight.detail}
             </p>
             <div className="tier-meta-row !pt-1.5">
-              <span className="tier-meta-item">✓ 本機自動保存，切換分頁或離線皆不遺失</span>
+              <span className="tier-meta-item">✓ 自動保存，離線也不遺失</span>
               <span className="tier-meta-sep" aria-hidden="true">·</span>
               <span className="tier-meta-item">{precision.nextMilestoneHint}</span>
             </div>
@@ -323,7 +323,7 @@ export function DailyPulsePwaWidget({ compact = false }: { compact?: boolean }) 
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
           <span className="inline-flex items-center gap-1.5 font-semibold text-[var(--text-main)]">
             <TrendingUp className="h-3.5 w-3.5 text-[var(--accent-brand)]" />
-            演算法精準度進化進度：{precision.tierLabel}
+            預測準確度：{precision.tierLabel}
           </span>
           <span className="font-mono font-bold text-[var(--accent-brand)]">
             {precision.precisionPct}% / 94%

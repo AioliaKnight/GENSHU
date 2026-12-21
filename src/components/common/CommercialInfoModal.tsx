@@ -29,31 +29,31 @@ export type CommercialTab = "brand" | "faq" | "privacy" | "terms";
 const FAQ_ITEMS = [
   {
     q: "GENSHU · 玄樞和一般算命網站有什麼不一樣？",
-    a: `我們不以宿命恐嚇，也不用模糊套話敷衍。GENSHU · 玄樞結合天文真太陽時、歷史夏令時校準、天文星曆與 ${KB_MANIFEST.dbFileCount} 部東西方經典，讓八字、紫微、占星、人類圖與塔羅等十大體系同台交叉印證，幫你把晦澀命盤讀成一本真正屬於你的「天賦出廠手冊」。`,
+    a: `不恐嚇、不寫套話。依真太陽時與 ${KB_MANIFEST.dbFileCount} 部典籍，十套系統並排對照，把命盤翻成白話。`,
   },
   {
     q: "為什麼要同時看東方與西方命理的「共通」和「分歧」？",
-    a: "單一門派難免有視角盲區。當東方五脈與西方五脈在某個面向上高度一致，代表那是你可以放心發揮的天生強項；而當彼此出現張力或矛盾時，往往正好映照出「外在期待」與「內在渴望」的拉扯——看懂這份張力，才是改變慣性、真正成長的起點。",
+    a: "一致處多半是你的強項；分歧處常映照外在期待與內在渴望的拉扯。看懂它，才知道先改哪裡。",
   },
   {
     q: "看不懂十神、化忌、三方四正或占星術語怎麼辦？",
-    a: "完全不用擔心。全站只要帶有虛線底線的名詞，點一下就能看到「典籍原義 → 白話翻譯 → 日常怎麼用」，也可以隨時按 ⌘K 打開原典百科查詢。",
+    a: "點虛線底線的名詞，就有白話解釋；也可按 ⌘K 查百科。",
   },
   {
-    q: "為什麼東西驗證以八字與紫微為主，姓名學僅佔 2% 輔參？",
-    a: "GENSHU · 玄樞恪守傳統五術「一命二運三風水，四積陰德五讀書，六名七相」的主輔位階：東方陣營以八字定命（25%）搭配紫微論運（22%）佔據 84% 核心比重，西方以西洋星盤、吠陀月宿與人類圖為主軸；風水與奇門屬空間與時機輔助，而康熙五格姓名學屬於後天微調（2%），須服從八字喜用方向，絕不反客為主。",
+    q: "為什麼以八字與紫微為主，姓名學只是輔助？",
+    a: "依「一命二運三風水，四積陰德五讀書，六名七相」分主輔：八字與紫微是主軸，星盤、人類圖對照，風水、奇門輔助時機與空間，姓名學只作後天微調。",
   },
   {
-    q: "如果不確定自己的出生時間（時辰），還能算嗎？",
-    a: "可以安心使用。只要勾選「不確定時辰」，系統會自動降低對時辰高度敏感的紫微與奇門權重，改以八字年／月／日三柱（30%）、星盤行星相位（18%）、印度月宿（12%）與人類圖（10%）為主軸分析，姓名學仍維持 3% 輔參，並清楚標示目前的參考精準度。",
+    q: "不確定出生時辰，還能算嗎？",
+    a: "可以。勾選「不確定時辰」，改以八字三柱、星盤相位等不受時辰影響的項目為主，並標示參考範圍。",
   },
   {
     q: "我的姓名與生辰資料會被外流嗎？",
-    a: "不會。GENSHU · 玄樞無須註冊即可使用，你儲存的命盤檔案、親友清單與占卜筆記都只留存在你自己的裝置上，隨時可以一鍵備份或刪除，絕不提供給第三方或廣告追蹤。",
+    a: "不會。免註冊可用，檔案與筆記預設只留你的裝置，可備份或刪除，不給第三方、不追蹤。",
   },
   {
     q: "升級 Pro / Master 會員會獲得哪些進階內容？",
-    a: "Pro 方案解鎖未來三年流年藍圖、完整六大維度十脈交叉解讀、六大人生專論、45 年人生運勢曲線、雙人深度合盤與 7 日擇吉；Master 方案則專為專業諮詢師打造，提供客戶檔案管理、工作室自訂署名 PDF 與完整命書匯出。",
+    a: "Pro 解鎖三年流年、六大專論、45 年曲線、深度合盤與擇吉；Master 再加客戶檔案、署名與命書匯出。",
   },
 ];
 
@@ -78,7 +78,7 @@ export function CommercialInfoModal({
       onOpenChange={(next) => {
         if (!next) onClose();
       }}
-      title={`${BRAND_IDENTITY.fullName}・關於我們與使用指南`}
+      title={`${BRAND_IDENTITY.fullName}・關於與指南`}
       description={BRAND_IDENTITY.englishTagline}
       icon={<BrandEmblem size={20} variant="celadon-ground" />}
       maxWidthClass="sm:max-w-3xl"
@@ -90,7 +90,7 @@ export function CommercialInfoModal({
           {(
             [
               ["brand", "關於GENSHU · 玄樞", Compass],
-              ["faq", "常見問題 FAQ", HelpCircle],
+              ["faq", "常見問題", HelpCircle],
               ["privacy", "隱私權政策", ShieldCheck],
               ["terms", "服務條款與免責", FileText],
             ] as const
@@ -171,7 +171,7 @@ export function CommercialInfoModal({
                   </span>
                 </div>
                 <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
-                  玄樞將這句千年古訓直接落實為系統的演算法權重與閱讀結構：先看清不可改易的先天命運底盤，再善用風水與姓名微調環境，最後把決定人生上限的力量交還給修心、學習與日常狀態。
+                  先看先天底盤，再用風水與姓名微調環境，最後把力量交還修心、學習與日常。
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   {BRAND_IDENTITY.sevenPillarsOfDestiny.map((stage) => (
@@ -191,7 +191,7 @@ export function CommercialInfoModal({
                         {stage.meaning}
                       </p>
                       <div className="text-[11.5px] tone-brand font-medium">
-                        對應模組：{stage.genshuMapping}
+                        {stage.genshuMapping}
                       </div>
                     </div>
                   ))}
@@ -202,7 +202,7 @@ export function CommercialInfoModal({
               <div className="space-y-2">
                 <div className="text-[11.5px] font-bold tracking-[0.12em] tone-brand flex items-center gap-1.5">
                   <Users className="w-3.5 h-3.5" />
-                  FOR EVERY JOURNEY · 無論你此刻帶著什麼問題而來
+                  無論你帶著什麼問題而來
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   {BRAND_IDENTITY.targetAudiences.map((ta, idx) => (
@@ -236,7 +236,7 @@ export function CommercialInfoModal({
               <div className="surface-elevated rounded-[3px] p-4 space-y-2.5 border border-[var(--border-subtle)]">
                 <div className="text-[11.5px] font-bold tracking-[0.12em] tone-gold flex items-center gap-1.5">
                   <Layers className="w-3.5 h-3.5" />
-                  MOMENTS OF CLARITY · 在生活的這些時刻，打開GENSHU · 玄樞
+                  在這些時刻，打開玄樞
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   {BRAND_IDENTITY.lifestyleMoments.map((m, idx) => (
@@ -282,7 +282,7 @@ export function CommercialInfoModal({
               {/* 6. Transparent Calculation Craft */}
               <div className="surface-elevated rounded-[3px] p-4 space-y-2.5 border border-[var(--border-subtle)]">
                 <div className="font-bold text-xs text-[var(--text-main)]">
-                  我們如何計算你的命盤（公開曆法與排盤基準）
+                  命盤怎麼算
                 </div>
                 <div className="space-y-2">
                   {CALCULATION_CONVENTIONS.map((c, idx) => (
@@ -294,7 +294,7 @@ export function CommercialInfoModal({
                         {c.system} · <span className="tone-gold">{c.parameter}</span>
                       </div>
                       <div className="text-[11.5px] text-[var(--text-muted)]">
-                        標準：{c.adoptedStandard}
+                        {c.adoptedStandard}
                       </div>
                       <div className="text-xs tone-jade">依據：{c.scientificBasis}</div>
                     </div>
@@ -330,14 +330,14 @@ export function CommercialInfoModal({
             <div className="space-y-3.5 surface-elevated rounded-[3px] p-4 sm:p-5 leading-[1.85]">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h4 className="font-serif-editorial font-bold text-sm tone-gold">
-                  隱私權保護政策（Privacy Policy · 雙平台合規摘要）
+                  隱私權政策摘要
                 </h4>
                 <span className="text-xs font-mono tabular-nums text-[var(--text-muted)]">
                   更新：{LEGAL_META.lastUpdated}
                 </span>
               </div>
               <p className="text-[var(--text-secondary)]">
-                本服務嚴格採本機優先、零廣告追蹤與最小化資料處理原則，完整對應 Apple App Store 隱私權營養標示與 Google Play 資料安全聲明：
+                資料預設只留本機，無廣告追蹤：
               </p>
               <div className="space-y-2">
                 {DATA_SAFETY_MATRIX.slice(0, 4).map((row) => (
@@ -363,14 +363,14 @@ export function CommercialInfoModal({
                   • {PERMISSION_DISCLOSURES[0].permission}：{PERMISSION_DISCLOSURES[0].handling}
                 </p>
                 <p className="text-[var(--text-secondary)]">
-                  • 兒童保護：不針對未滿 {LEGAL_META.minimumAgeGlobal} 歲（歐盟未滿 {LEGAL_META.minimumAgeEea} 歲）兒童設計，亦不主動蒐集未成年人個資。
+                  • 兒童保護：不針對未滿 {LEGAL_META.minimumAgeGlobal} 歲兒童設計，歐盟為未滿 {LEGAL_META.minimumAgeEea} 歲；不主動蒐集未成年人個資。
                 </p>
                 <p className="text-[var(--text-secondary)]">
                   • 資料刪除：可隨時一鍵清除本機所有資料，或寄信至{" "}
                   <a href={`mailto:${LEGAL_META.privacyEmail}`} className="font-mono tone-brand hover:underline">
                     {LEGAL_META.privacyEmail}
                   </a>
-                  （{LEGAL_META.deletionResponseSla}處理）。
+                  ，{LEGAL_META.deletionResponseSla}處理。
                 </p>
               </div>
               <div className="pt-1 flex flex-wrap items-center gap-2">
@@ -379,14 +379,14 @@ export function CommercialInfoModal({
                   onClick={onClose}
                   className="min-h-[36px] px-3.5 py-1.5 rounded-[3px] btn-imperial text-xs font-semibold inline-flex items-center"
                 >
-                  開啟完整隱私權政策專頁
+                  完整隱私權政策
                 </Link>
                 <Link
                   href="/privacy#data-deletion"
                   onClick={onClose}
                   className="min-h-[36px] px-3.5 py-1.5 rounded-[3px] surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] text-xs font-semibold text-[var(--text-main)] inline-flex items-center"
                 >
-                  前往一鍵清除資料工具
+                  清除資料
                 </Link>
               </div>
             </div>
@@ -396,7 +396,7 @@ export function CommercialInfoModal({
             <div className="space-y-3.5 surface-elevated rounded-[3px] p-4 sm:p-5 leading-[1.85]">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h4 className="font-serif-editorial font-bold text-sm tone-gold">
-                  服務條款、訂閱規範與免責聲明（Terms of Service）
+                  服務條款與免責聲明
                 </h4>
                 <span className="text-xs font-mono tabular-nums text-[var(--text-muted)]">
                   生效：{LEGAL_META.effectiveDate}
@@ -414,7 +414,7 @@ export function CommercialInfoModal({
               </div>
               <div className="rounded-[4px] bg-[var(--bg-card)] p-3 border border-[var(--border-subtle)] space-y-1.5 text-[11.5px]">
                 <div className="font-bold text-[var(--text-main)]">
-                  訂閱、自動續訂與回復購買（Apple App Store / Google Play / Web）
+                  訂閱與回復購買
                 </div>
                 {SUBSCRIPTION_POLICY_ITEMS.slice(1, 3).map((item) => (
                   <p key={item.title} className="text-[var(--text-secondary)]">
@@ -429,14 +429,14 @@ export function CommercialInfoModal({
                   onClick={onClose}
                   className="min-h-[36px] px-3.5 py-1.5 rounded-[3px] btn-imperial text-xs font-semibold inline-flex items-center"
                 >
-                  閱讀完整服務條款專頁
+                  完整服務條款
                 </Link>
                 <Link
                   href="/support"
                   onClick={onClose}
                   className="min-h-[36px] px-3.5 py-1.5 rounded-[3px] surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] text-xs font-semibold text-[var(--text-main)] inline-flex items-center"
                 >
-                  前往支援與取消教學
+                  支援與取消教學
                 </Link>
               </div>
             </div>

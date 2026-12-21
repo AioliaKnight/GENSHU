@@ -102,7 +102,7 @@ export function HeluoLishuStudioTab({
           尚未載入出生四柱資料
         </p>
         <p className="text-xs text-[var(--text-muted)]">
-          請先於上方完成命造排盤，系統將自動依你的四柱天干地支計算《河洛理數》先天命卦、元堂爻、後天命卦、月令卦氣、12 步大運與流年值年卦。
+          先完成上方排盤，這裡會依你的四柱排出先天命卦、元堂爻、後天命卦、月令卦氣、12 步大運與流年值年卦。
         </p>
       </section>
     );

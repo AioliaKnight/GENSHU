@@ -38,7 +38,7 @@ export function TarotPhysicalDeckModal({
       open={open}
       onOpenChange={onOpenChange}
       title={`實體牌入陣 · ${spreadName.split("（")[0]}`}
-      description="手邊已用實體偉特塔羅親手抽好牌？依序輸入各牌位牌名與正逆位，立即啟用完整四層流派解讀與綜合總評"
+      description="已用實體牌抽好？依序輸入牌名與正逆位，看四層解讀與總評"
       icon={<Hand className="w-4 h-4" />}
       maxWidthClass="sm:max-w-xl"
     >

@@ -363,7 +363,7 @@ export function CompatibilityStudioPanel({
           <div className="flex flex-wrap items-center gap-1.5 text-[11.5px]">
             <span className="text-[var(--text-muted)] font-semibold flex items-center gap-1">
               <Users className="w-3.5 h-3.5" />
-              快速帶入本機命造：
+              帶入已保存的命造：
             </span>
             {savedProfiles.slice(0, 6).map((p) => (
               <button
@@ -512,8 +512,8 @@ export function CompatibilityStudioPanel({
                 {lens === "romance"
                   ? "伴侶情感角色定位 × 安全感密碼"
                   : lens === "business"
-                  ? "商業合夥職能分工 × 變現協同公式"
-                  : "雙人原廠設定定位 × 共振核心"}
+                  ? "商業合夥分工 × 收入協同"
+                  : "雙人先天設定 × 共振核心"}
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
                 <div className="rounded-[4px] surface-elevated px-3 py-2 border border-[var(--border-subtle)]">
@@ -537,7 +537,7 @@ export function CompatibilityStudioPanel({
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                   <span className="font-bold text-[var(--text-main)] flex items-center gap-1.5">
                     <Sparkles className="w-3.5 h-3.5 text-[var(--accent-gold)]" />
-                    五維相處雷達指標（已依「{activeLens.label}」權重排序）
+                    五維相處雷達指標（已依「{activeLens.label}」排序）
                   </span>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
@@ -862,7 +862,7 @@ export function CompatibilityStudioPanel({
                 <div className="surface-elevated rounded-[3px] p-4 space-y-3 border border-[var(--border-subtle)]">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-xs sm:text-sm font-bold tone-indigo">
-                      西洋七星比較盤 Synastry（{compat.westernSynastry.score} 分・涵蓋日月水金火木土 28 組相位）
+                      西洋七星比較盤 Synastry（{compat.westernSynastry.score} 分）
                     </span>
                     <div className="flex flex-wrap gap-2 text-[11.5px]">
                       <span className="px-2.5 py-0.5 rounded-md bg-[var(--bg-card)] border border-[var(--border-subtle)]">
@@ -932,7 +932,7 @@ export function CompatibilityStudioPanel({
                   </div>
                 ) : (
                   <div className="surface-elevated rounded-[3px] p-4 text-xs text-[var(--text-muted)] border border-[var(--border-subtle)]">
-                    雙方七大核心行星（太陽、月亮、水星、金星、火星、木星、土星）未形成緊密硬相位或合相，屬於較少戲劇化情緒拉扯的清爽獨立型互動。
+                    雙方七大行星未形成緊密硬相位或合相，互動較清爽獨立，少戲劇化拉扯。
                   </div>
                 )}
               </div>

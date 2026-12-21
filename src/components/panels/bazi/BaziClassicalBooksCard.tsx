@@ -31,7 +31,7 @@ export function BaziClassicalBooksCard({ bazi }: { bazi: BaziResult }) {
         <div>
           <h3 className="font-serif-editorial text-base sm:text-lg font-bold flex items-center gap-2">
             <BookOpen className="w-4 h-4 tone-gold shrink-0" />
-            八字三大經典原典核帳（窮通寶鑑 × 三命通會 × 滴天髓）
+            八字三大經典（窮通寶鑑 × 三命通會 × 滴天髓）
           </h3>
           <p className="text-xs text-[var(--text-muted)] mt-0.5">
             切換三大古籍視角，一次檢驗原局氣候調候（月令）、晚運歸宿格局（時柱）與日主本質性情。
@@ -112,7 +112,7 @@ export function BaziClassicalBooksCard({ bazi }: { bazi: BaziResult }) {
                 「{qtAudit.entry.classicalQuote}」
               </blockquote>
               <p className="text-xs sm:text-[13.5px] leading-[1.82] text-[var(--text-main)]/92">
-                <strong className="tone-gold">▸ 實盤核帳：</strong>
+                <strong className="tone-gold">▸ 對照你的命盤：</strong>
                 {qtAudit.verdict}
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs leading-relaxed">

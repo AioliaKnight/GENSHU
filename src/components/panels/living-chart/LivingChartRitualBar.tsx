@@ -191,7 +191,7 @@ export function LivingChartRitualBar({
                 className="inline-flex items-center gap-1 text-[11.5px] px-2.5 py-1 rounded-[4px] surface-elevated border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-[var(--text-muted)] hover:text-[var(--text-main)] font-medium cursor-pointer"
               >
                 <BookOpen className="w-3 h-3" />
-                <span>演算法白話原理</span>
+                <span>背後原理</span>
                 <ChevronDown className={`w-3 h-3 transition-transform ${showMethodology ? "rotate-180" : ""}`} />
               </button>
             </div>

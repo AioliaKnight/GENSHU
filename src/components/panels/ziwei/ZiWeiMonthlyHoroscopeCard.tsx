@@ -118,7 +118,7 @@ export function ZiWeiMonthlyHoroscopeCard({
         {horoscope.schoolComparison.monthlyDiffMonths.length > 0 && (
           <div className="pt-2 border-t border-[var(--border-subtle)]/70 flex items-center gap-1.5 flex-wrap">
             <span className="text-[11.5px] font-semibold text-[var(--text-muted)]">
-              本年流月四化分歧點（點擊跳轉）：
+              本年流月四化分歧點：
             </span>
             {horoscope.schoolComparison.monthlyDiffMonths.map((item) => {
               const activeKe =

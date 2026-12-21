@@ -93,7 +93,7 @@ export function TermExplain({
             <div className="editorial-callout callout-gold !p-3 space-y-0.5">
               <div className="text-xs font-bold tone-gold flex items-center gap-1">
                 <BookOpen className="w-3 h-3" />
-                01 典籍原義
+                原義
               </div>
               <p className="text-[var(--text-main)]/90 font-serif-editorial leading-relaxed whitespace-pre-line">
                 {entry.classicalOrigin}
@@ -103,7 +103,7 @@ export function TermExplain({
             <div className="studio-step-card rounded-[3px] p-3 space-y-0.5">
               <div className="text-xs font-bold tone-cinnabar flex items-center gap-1">
                 <Sparkles className="w-3 h-3" />
-                02 一句話白話翻譯
+                白話
               </div>
               <p className="text-[var(--text-main)] font-medium leading-relaxed whitespace-pre-line">
                 {entry.plainTranslation}
@@ -113,7 +113,7 @@ export function TermExplain({
             <div className="editorial-callout callout-jade !p-3 space-y-0.5">
               <div className="text-xs font-bold tone-jade flex items-center gap-1">
                 <Lightbulb className="w-3 h-3" />
-                03 生活實戰怎麼用
+                日常怎麼用
               </div>
               <p className="text-[var(--text-main)]/92 leading-relaxed whitespace-pre-line">
                 {entry.practicalTip}
@@ -122,8 +122,8 @@ export function TermExplain({
           </div>
 
           <div className="px-4 py-2 border-t border-[var(--border-subtle)]/70 surface-elevated/60 flex items-center justify-between text-[11.5px] text-[var(--text-muted)] shrink-0">
-            <span>典籍考證 × 現代白話即時對照</span>
-            <span>點擊外部或 ESC 關閉</span>
+            <span>原典 × 白話</span>
+            <span>ESC 關閉</span>
           </div>
           <Popover.Arrow className="fill-[var(--bg-card)]" />
         </Popover.Content>

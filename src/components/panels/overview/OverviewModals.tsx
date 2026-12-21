@@ -150,8 +150,8 @@ export function OverviewClassicDossierModal({
     <AppDialog
       open={open}
       onOpenChange={onOpenChange}
-      title={`${userName} · 東西七大古典典籍實盤核帳總覽`}
-      description="橫跨《窮通寶鑑》《三命通會》《滴天髓》《紫微全書》《Picatrix 旬度恆星》《吠陀 BPHS 120年大運》與《基因天命 64 閘門》"
+      title={`${userName} · 東西典籍對照`}
+      description="八字、紫微、占星、吠陀與人類圖原典，逐項對照你的命盤"
       icon={<BookOpen className="w-4 h-4" />}
       maxWidthClass="sm:max-w-3xl"
     >

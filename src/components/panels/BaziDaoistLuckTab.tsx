@@ -231,7 +231,7 @@ export function BaziDaoistLuckTab({
                 <p className="leading-relaxed text-[var(--text-main)]/90">{bazi.annualTransit.opportunities}</p>
               </div>
               <div className="surface-elevated rounded-[3px] p-3 space-y-1 border border-[var(--border-subtle)]">
-                <div className="text-[11.5px] font-bold tone-cinnabar">年度風控留意節點</div>
+                <div className="text-[11.5px] font-bold tone-cinnabar">年度留意時點</div>
                 <p className="leading-relaxed text-[var(--text-main)]/90">{bazi.annualTransit.risks}</p>
               </div>
             </div>
@@ -240,7 +240,7 @@ export function BaziDaoistLuckTab({
           <div className="space-y-2.5 pt-1">
             <div className="flex items-center justify-between text-[11.5px] text-[var(--text-muted)]">
               <span className="font-bold text-[var(--text-main)]">
-                {bazi.annualTransit.year} 年十二流月能量起伏（五虎遁月法・點擊月份查看戰略）
+                {bazi.annualTransit.year} 年十二流月能量起伏（五虎遁月法）
               </span>
               <span className="hidden sm:inline">松石＝旺運進攻 ｜ 金＝平穩推進 ｜ 硃砂＝宜守控險</span>
             </div>
@@ -291,7 +291,7 @@ export function BaziDaoistLuckTab({
         tier={tier}
         feature="bazi_classical_citations"
         title="解鎖《子平真詮》《窮通寶典》《滴天髓》《三命通會》九典原局溯源"
-        description="將傳統八字經典原文逐條對照你的四柱與六十甲子日柱，給出可驗證的格局、調候與用神深度論斷。"
+        description="把八字經典原文對照你的四柱，給出格局、調候與用神論斷。"
         bullets={[
           "《子平真詮》月令透干取格法則與成敗條件",
           "《窮通寶典》十干四季專屬調候指南與實務補運法",
@@ -337,7 +337,7 @@ export function BaziDaoistLuckTab({
           <div>
             <h3 className="font-serif-editorial font-bold text-sm sm:text-base flex items-center gap-2">
               <ShieldAlert className="w-4 h-4 tone-gold" />
-              八步十年大運走勢（點擊任一大運查看該十年戰略）
+              八步十年大運走勢
             </h3>
             {bazi.startLuckInfo && (
               <div className="text-[11.5px] text-[var(--text-muted)] mt-0.5">
@@ -346,7 +346,7 @@ export function BaziDaoistLuckTab({
             )}
           </div>
           <span className="text-[11.5px] sm:text-xs text-[var(--text-muted)] flex items-center gap-1.5 flex-wrap">
-            <span className="sm:hidden">← 左右滑動點擊十年大運 →</span>
+            <span className="sm:hidden">← 左右滑動 →</span>
             <span className="hidden sm:inline-flex items-center gap-1">
               松石「<TermExplain term="喜用神" label="喜用" className="tone-jade font-bold" />」宜擴張進攻，硃砂「<TermExplain term="忌神" label="忌神" className="tone-cinnabar font-bold" />」重風控守成
             </span>
@@ -409,7 +409,7 @@ export function BaziDaoistLuckTab({
         title={
           modalMonthItem
             ? `${bazi.annualTransit?.year || activeYear} 年 ${modalMonthItem.monthName}・${modalMonthItem.ganZhi}`
-            : "流月戰略詳解"
+            : "流月詳解"
         }
         description={
           modalMonthItem
@@ -559,7 +559,7 @@ export function BaziDaoistLuckTab({
               </span>
             </div>
             <div className="surface-elevated rounded-[3px] p-4 border-l-2 border-[var(--accent-gold)] space-y-1.5">
-              <div className="text-xs font-bold tone-gold">十年大運戰略總評</div>
+              <div className="text-xs font-bold tone-gold">十年大運總評</div>
               <p className="text-sm leading-[1.9] text-[var(--text-main)]/94">{modalDaYun.summary}</p>
             </div>
           </div>

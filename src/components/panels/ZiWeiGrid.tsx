@@ -397,9 +397,9 @@ export function ZiWeiGrid({
               compact
               label="看盤要訣"
               title="「三代疊宮 × 分宮星曜語境 × 飛星四化」紫微看盤導覽"
-              summary="點擊十二宮任一格，右側即時展開該宮專屬的「分宮星曜解讀 × 雙星化學反應 × 三方夾宮平衡 × 本宮飛星落宮」；不再千篇一律重複文字！"
+              summary="點任一宮，右側看該宮星曜、雙星組合、三方夾宮與飛星落宮。"
               details={[
-                "頂部可一鍵切換「本命原局 / 大限疊宮 / 流年疊宮」，星盤即時疊加限命、流命與流年四化標記。",
+                "上方切換本命原局／大限疊宮／流年疊宮。",
                 "點擊「格局金章」展開《紫微斗數全書》成格條件與實戰策論；點擊「生年四化」或「流年四化」直接跳轉落宮。",
                 "星盤下方整合「六大人生專論」、「三代飛星四化與化忌風險閥」、「《全書》古賦原典」三大深研工作台，分類清晰零重複。",
               ]}
@@ -892,7 +892,7 @@ export function ZiWeiGrid({
                   {/* Clickable Yearly Mutagens Pills */}
                   <div className="space-y-1">
                     <div className="text-[11px] sm:text-[11px] text-[var(--text-muted)] font-semibold">
-                      {ziwei.targetYearInfo.year} 流年四化（點擊跳宮）：
+                      {ziwei.targetYearInfo.year} 流年四化：
                     </div>
                     <div className="flex flex-wrap gap-1">
                       {ziwei.targetYearInfo.yearlyMutagens.map((raw) => {
@@ -1009,7 +1009,7 @@ export function ZiWeiGrid({
                   <span className="px-1 rounded pill-gold font-bold">來因</span>
                 </span>
               </div>
-              <span className="hidden sm:inline">點擊十二宮即時同步右側深度解析</span>
+              <span className="hidden sm:inline">點任一宮看右側解析</span>
             </div>
           </div>
 

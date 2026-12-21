@@ -330,7 +330,7 @@ export function Radar3DHologramCanvas({
         </span>
         <span className="inline-flex items-center gap-1.5">
           <span className="h-1.5 w-3 rounded-full bg-[var(--accent-brand)]" />
-          未來趨勢 3D 稜柱（點擊切換）
+          未來趨勢
         </span>
       </div>
     </div>

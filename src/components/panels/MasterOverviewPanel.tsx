@@ -624,7 +624,7 @@ export function MasterOverviewPanel({
                   六維盤勢能量雷達
                 </h3>
                 <p className="text-[11.5px] text-[var(--text-muted)]">
-                  與十脈加權驗證 100% 同步・點選看詳解
+                  與十脈一致
                 </p>
               </div>
               <span className="tag-metric pill-gold font-mono">
@@ -839,7 +839,7 @@ export function MasterOverviewPanel({
                   </div>
                 </div>
                 <div className="editorial-callout callout-brand text-[13.5px] leading-[1.82] font-medium text-[var(--text-main)]">
-                  <strong className="font-serif-editorial font-semibold tone-brand mr-1.5">▸ 最終定論（跨系統合參視角）：</strong>
+                  <strong className="font-serif-editorial font-semibold tone-brand mr-1.5">▸ 最終定論（多體系合參）：</strong>
                   {syn.honestVerdict.decisiveConclusion.replace(/^最終總斷：/, "")}
                 </div>
                 {/* 編輯註解：不同系統結論並存是特色，不是矛盾——標明各自看什麼 */}
@@ -878,7 +878,7 @@ export function MasterOverviewPanel({
 
             <ProgressiveDrawer
               title="個人原廠使用說明書（決策開關・充電方式・人際雷區）"
-              subtitle="整合八字、紫微、西洋占星與人類圖的日常操作手冊，點此展開快速對照"
+              subtitle="八字、紫微、占星與人類圖快速對照"
               badge="操作手冊"
               icon={<Fingerprint className="w-4 h-4 tone-gold" />}
               defaultOpen={false}
@@ -1032,7 +1032,7 @@ export function MasterOverviewPanel({
           <div className="space-y-4">
             <div className="flex items-center justify-between gap-2 flex-wrap">
               <span className="text-xs text-[var(--text-muted)]">
-                彙整十脈核心訊號、流年觸發佇列與七大古籍原典核帳
+                十脈重點、流年觸發與古籍對照
               </span>
               <button
                 type="button"
@@ -1044,13 +1044,13 @@ export function MasterOverviewPanel({
             </div>
             <ProSignalTelemetryDeck
               data={data}
-              title="十脈訊號與原典核帳總表"
+              title="十脈與原典對照"
               forceOpen={expandAllAudit}
             />
       {/* 1.5 Progressive Drawer: Ten-System Panorama Matrix & Classical Books Synthesis */}
       <ProgressiveDrawer
-        title="十脈全息快覽矩陣 × 古典典籍原典跨脈核帳"
-        subtitle="東方五脈（八字・紫微・奇門・飛星・易經）× 西方五脈（占星・人類圖・塔羅・靈數・盧恩）與七大古籍原典直達"
+        title="十脈快覽 × 古典典籍對照"
+        subtitle="東方五脈 × 西方五脈"
         badge="10 脈 × 古籍原典"
         icon={<Layers className="w-4 h-4 tone-brand" />}
         syncOpen={expandAllAudit}
@@ -1061,7 +1061,7 @@ export function MasterOverviewPanel({
           <div className="flex items-center justify-between text-[11.5px] text-[var(--text-muted)] flex-wrap gap-2">
             <span className="section-kicker">
               <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-brand)]" />
-              十脈全息快覽矩陣（點擊任一體系直達專頁詳盤）
+              十脈快覽
             </span>
             <span className="hidden sm:inline text-xs">東方五脈（天青標）× 西方全球五脈（茶金標）</span>
           </div>
@@ -1117,7 +1117,7 @@ export function MasterOverviewPanel({
               <div className="flex items-center justify-between text-[11.5px] text-[var(--text-muted)] flex-wrap gap-1.5">
                 <span className="font-semibold tracking-wider flex items-center gap-1.5 tone-gold">
                   <BookOpen className="w-3.5 h-3.5" />
-                  古典典籍原典跨脈核帳（點擊直達專頁或彈窗全覽）
+                  古典典籍對照
                 </span>
                 <button
                   type="button"
@@ -1418,10 +1418,10 @@ export function MasterOverviewPanel({
                       <div>
                         <h4 className="font-serif-editorial font-semibold text-sm flex items-center gap-1.5">
                           <CalendarRange className="w-4 h-4 tone-cinnabar" />
-                          {ap.year} 年五虎遁月・十二流月能量脈動（點擊任一月份柱狀看當月專屬打法）
+                          {ap.year} 年十二流月能量（五虎遁月）
                         </h4>
                         <p className="text-[11.5px] text-[var(--text-muted)]">
-                          松石綠＝旺運衝刺（≥78）、古金色＝穩步積累、硃砂紅＝宜守控險（≤58），與八字及個人剖析 100% 同源
+                          松石綠＝旺運衝刺（≥78）、古金色＝穩步積累、硃砂紅＝宜守控險（≤58）
                         </p>
                       </div>
                       <button
@@ -1621,7 +1621,7 @@ export function MasterOverviewPanel({
                     大師四章 · 十脈合參完整批示
                   </h3>
                   <p className="text-xs text-[var(--text-muted)] mt-0.5">
-                    點擊任一章節即以沉浸式彈出視窗閱讀全文（支援視窗內直接切換上一章／下一章，免上下滑動）。
+                    點任一章節讀全文，可在視窗內切換上一章／下一章。
                   </p>
                 </div>
               </div>
@@ -1948,7 +1948,7 @@ export function MasterOverviewPanel({
                 {strategySubTab === "wealth" && (
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
                     <div className="surface-elevated rounded-[4px] p-3.5 space-y-1 border-l-2 border-[var(--accent-jade)]">
-                      <div className="font-semibold tone-jade">① 主財源變現引擎</div>
+                      <div className="font-semibold tone-jade">① 主要收入來源</div>
                       <p className="leading-relaxed text-[var(--text-main)]/92">
                         {syn.proStrategicDossier.wealthRiskMatrix.incomeEngine}
                       </p>

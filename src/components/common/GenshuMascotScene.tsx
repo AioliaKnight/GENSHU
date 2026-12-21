@@ -483,8 +483,8 @@ export function GenshuMascotScene({
         <button
           type="button"
           onClick={handlePoke}
-          aria-label={`${character.nameZh}（${spec.title}）— 點擊互動`}
-          title={`${character.nameZh} · ${spec.title}（點一下聽他說話）`}
+          aria-label={`${character.nameZh} · ${spec.title}，點擊互動`}
+          title={`${character.nameZh} · ${spec.title}，點一下聽他說話`}
           className="relative w-full h-full flex items-center justify-center cursor-pointer touch-manipulation [-webkit-tap-highlight-color:transparent] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-brand)] rounded-[3px]"
         >
           {spriteVisual}
@@ -568,7 +568,7 @@ export function MascotTrioGalleryModal({
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="玄樞三靈獸・動態場景圖鑑"
+      aria-label="三位夥伴圖鑑"
       className="fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-5 bg-black/55 backdrop-blur-xs"
       onClick={onClose}
     >
@@ -582,11 +582,11 @@ export function MascotTrioGalleryModal({
             <div className="flex items-center gap-2">
               <span className="seal-stamp seal-stamp-hanko text-[11.5px]">靈獸</span>
               <h2 className="font-serif-editorial text-sm sm:text-base font-bold text-[var(--text-main)] truncate">
-                玄樞書房三靈獸・動態場景圖鑑
+                三位夥伴
               </h2>
             </div>
             <p className="text-[11.5px] text-[var(--text-muted)] mt-0.5">
-              點擊任一場景中的靈獸即可觸發互動回饋與專屬宋版伴讀短語
+              點任一夥伴，聽他說一句話
             </p>
           </div>
           <button
@@ -606,15 +606,15 @@ export function MascotTrioGalleryModal({
               { id: "all", label: `全部 ${MASCOT_SCENE_LIST.length} 場景` },
               {
                 id: "xuanhu",
-                label: `玄小狐（${MASCOT_SCENE_LIST.filter((s) => s.mascot === "xuanhu").length}）`,
+                label: `玄小狐 ${MASCOT_SCENE_LIST.filter((s) => s.mascot === "xuanhu").length}`,
               },
               {
                 id: "shuhe",
-                label: `樞小鶴（${MASCOT_SCENE_LIST.filter((s) => s.mascot === "shuhe").length}）`,
+                label: `樞小鶴 ${MASCOT_SCENE_LIST.filter((s) => s.mascot === "shuhe").length}`,
               },
               {
                 id: "yaoni",
-                label: `窯小猊（${MASCOT_SCENE_LIST.filter((s) => s.mascot === "yaoni").length}）`,
+                label: `窯小猊 ${MASCOT_SCENE_LIST.filter((s) => s.mascot === "yaoni").length}`,
               },
             ] as const
           ).map((tab) => {

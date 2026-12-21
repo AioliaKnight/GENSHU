@@ -103,7 +103,7 @@ export function MobileSplashLoader() {
       {splashState !== "idle" && (
         <div
           role="status"
-          aria-label="正在開卷載入 GENSHU · 玄樞"
+          aria-label="正在載入 GENSHU · 玄樞"
           className={`fixed inset-0 z-[115] md:hidden pointer-events-none flex flex-col items-center justify-center px-6 bg-[var(--bg-page)] transition-opacity duration-350 no-print ${
             splashState === "exiting" ? "opacity-0 pointer-events-none" : "opacity-100"
           }`}
@@ -219,7 +219,7 @@ export function MobileSplashLoader() {
                 </span>
               </div>
               <p className="text-[11.5px] font-serif-editorial tracking-[0.18em] text-[var(--text-muted)]">
-                天文實算 × 東西十脈自我覺察書房
+                東西十套系統 · 白話解說
               </p>
             </div>
           </div>

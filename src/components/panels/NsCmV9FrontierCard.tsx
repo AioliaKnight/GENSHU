@@ -498,7 +498,7 @@ export function NsCmV9FrontierCard({
 
         {/* Row 3: Internal engine colophon */}
         <div className="flex flex-wrap items-center gap-3 text-[11.5px] text-[var(--text-muted)]">
-          <span className="tier-meta-item">純本機運算</span>
+          <span className="tier-meta-item">資料只存在這台裝置</span>
           <span className="tier-meta-item">
             根據個人紀錄推估前後影響與最佳平衡點
           </span>

@@ -1015,7 +1015,7 @@ export function TarotSpreadTable({
                 className="text-xs px-3.5 py-2 rounded-[3px] btn-imperial font-bold flex items-center gap-1.5 cursor-pointer active:scale-95"
               >
                 <Eye className="w-3.5 h-3.5" />
-                一鍵逐張翻開 ({flippedIndices.length}/{result.cards.length})
+                逐張翻開 ({flippedIndices.length}/{result.cards.length})
               </button>
             ) : (
               <button

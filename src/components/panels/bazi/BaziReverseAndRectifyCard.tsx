@@ -66,7 +66,7 @@ export function BaziReverseAndRectifyCard({ bazi }: { bazi: BaziResult }) {
             四柱反推公曆 × 十二時辰往事定盤器
           </h3>
           <p className="text-xs text-[var(--text-muted)] leading-relaxed">
-            融合確定性曆法反查與八字×紫微雙盤時辰校驗，支援「已知四柱查公曆」與「未知時辰以重大年份比對 12 時辰」。
+            曆法反查與八字×紫微雙盤校驗：「已知四柱查公曆」，或「未知時辰以重大年份比對 12 時辰」。
           </p>
         </div>
 

@@ -179,7 +179,7 @@ export function BaziNameologyTab({
       {nameology.ambiguousChars && nameology.ambiguousChars.length > 0 && (
         <div className="reading-well-accent rounded-[3px] p-3.5 space-y-2 text-xs">
           <div className="font-bold tone-brand">
-            一簡多繁／同形異字正字切換（點選即重算康熙五格與三才）
+            一簡多繁／同形異字正字切換
           </div>
           {nameology.ambiguousChars.map((amb) => (
             <div
@@ -281,7 +281,7 @@ export function BaziNameologyTab({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="text-xs font-bold tone-gold flex items-center gap-1.5">
               <Award className="w-3.5 h-3.5" />
-              <span>姓名四維百分配分核帳（公開透明・天格祖姓不扣分）</span>
+              <span>姓名評分怎麼算（天格祖姓不扣分）</span>
             </div>
             <span className="text-[11.5px] font-mono text-[var(--text-muted)]">
               合計 <strong className="tone-cinnabar text-xs">{nameology.baziMatchScore}</strong> / 100 分
@@ -453,7 +453,7 @@ export function BaziNameologyTab({
       {detailedGrids.length > 0 && (
         <div className="space-y-2">
           <div className="flex items-center justify-between text-[11.5px] text-[var(--text-muted)]">
-            <span className="font-bold text-[var(--text-main)]">五格 81 數理剖象總覽（點擊任一格位彈出完整詳解）</span>
+            <span className="font-bold text-[var(--text-main)]">五格 81 數理剖象總覽</span>
             <span className="hidden sm:inline">天格祖姓・人格主運・地格前運・外格人脈・總格後運</span>
           </div>
           <div className="grid grid-cols-5 gap-1.5 sm:gap-2.5">
@@ -576,7 +576,7 @@ export function BaziNameologyTab({
           {matchedClassicalPairs.length > 0 && (
             <div className="space-y-2 pt-2 border-t border-[var(--border-subtle)]/70">
               <div className="text-[11.5px] font-bold tone-gold">
-                詩詞典故補運參考名錄（126 組六大典籍精選・避開屬{bazi.zodiac}忌根・優先貼合喜用【{dayMaster.xiYong.join("、")}】）
+                詩詞典故參考名（126 組・避忌根、貼合喜用）
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
                 {matchedClassicalPairs.map((item) => (

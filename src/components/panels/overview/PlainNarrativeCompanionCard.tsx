@@ -90,7 +90,7 @@ export function PlainNarrativeCompanionCard({
       <div className="reading-well rounded-[3px] p-3.5 sm:p-4 space-y-1.5 border border-[var(--border-subtle)] border-l-3 border-l-[var(--accent-gold)]">
         <div className="text-[11.5px] font-bold tracking-wider uppercase tone-gold flex items-center gap-1.5">
           <Sparkles className="w-3.5 h-3.5 shrink-0" />
-          天生底色 · 視角：本命格局（八字子平）
+          天生底色（八字子平）
         </div>
         <p className="text-[13.5px] sm:text-[14px] leading-[1.88] text-[var(--text-main)]/95">
           {digest.oneLineWhoYouAre}
@@ -102,30 +102,30 @@ export function PlainNarrativeCompanionCard({
         <article className="surface-elevated rounded-[3px] p-3.5 border border-[var(--border-subtle)] border-t-2 border-t-[var(--accent-brand)] space-y-1.5">
           <div className="text-xs font-serif-editorial font-bold tone-brand flex items-center gap-1.5">
             <Compass className="w-3.5 h-3.5 shrink-0" />
-            01 · 今年整體體感（視角：今年盤勢）
+            01 · 今年整體體感
           </div>
           <p className="text-[12.5px] leading-[1.82] text-[var(--text-secondary)]">
-            {showFeeling ? digest.thisYearFeeling : "（同上，不重複陳述）"}
+            {showFeeling ? digest.thisYearFeeling : "今年盤勢與上方一致。"}
           </p>
         </article>
 
         <article className="surface-elevated rounded-[3px] p-3.5 border border-[var(--border-subtle)] border-t-2 border-t-[var(--accent-cinnabar)] space-y-1.5">
           <div className="text-xs font-serif-editorial font-bold tone-cinnabar flex items-center gap-1.5">
             <Activity className="w-3.5 h-3.5 shrink-0" />
-            02 · 最容易有感的轉折點（視角：今年盤勢）
+            02 · 最容易有感的轉折點
           </div>
           <p className="text-[12.5px] leading-[1.82] text-[var(--text-secondary)]">
-            {showTurning ? digest.thisYearTurningPoint : "（同上，不重複陳述）"}
+            {showTurning ? digest.thisYearTurningPoint : "今年盤勢與上方一致。"}
           </p>
         </article>
 
         <article className="surface-elevated rounded-[3px] p-3.5 border border-[var(--border-subtle)] border-t-2 border-t-[var(--accent-jade)] space-y-1.5">
           <div className="text-xs font-serif-editorial font-bold tone-jade flex items-center gap-1.5">
             <TrendingUp className="w-3.5 h-3.5 shrink-0" />
-            03 · 今年最划算的一件事（視角：今年盤勢）
+            03 · 今年最划算的一件事
           </div>
           <p className="text-[12.5px] leading-[1.82] text-[var(--text-secondary)]">
-            {showBestMove ? digest.thisYearBestMove : "（同上，不重複陳述）"}
+            {showBestMove ? digest.thisYearBestMove : "今年盤勢與上方一致。"}
           </p>
         </article>
       </div>

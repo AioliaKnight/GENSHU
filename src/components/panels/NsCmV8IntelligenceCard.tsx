@@ -320,7 +320,7 @@ export function NsCmV8IntelligenceCard({
 
         {/* Row 3: Internal metadata / colophon */}
         <div className="flex flex-wrap items-center gap-3 text-[11.5px] text-[var(--text-muted)]">
-          <span className="tier-meta-item">純本機運算</span>
+          <span className="tier-meta-item">資料只存在這台裝置</span>
           <span className="tier-meta-item">
             隨你的每日打卡即時學習與校準
           </span>
@@ -359,7 +359,7 @@ export function NsCmV8IntelligenceCard({
                 {conformal.statusLabel}
               </div>
               <div className="text-xs text-[var(--text-muted)] mt-1">
-                當近期波動變大時，系統會自動把安全範圍放寬
+                近期波動變大時，安全範圍會放寬
               </div>
             </div>
           </div>
@@ -472,7 +472,7 @@ export function NsCmV8IntelligenceCard({
                 className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] px-3 py-1 text-[11.5px] text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer"
               >
                 <RotateCcw className="w-3 h-3" />
-                重設本機學習 ({bandit.totalFeedbackCount})
+                重設學習紀錄 ({bandit.totalFeedbackCount})
               </button>
             )}
           </div>

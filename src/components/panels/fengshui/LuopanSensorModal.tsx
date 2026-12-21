@@ -175,7 +175,7 @@ export function LuopanSensorModal({
         open={showDetailModal}
         onOpenChange={onShowDetailModalChange}
         title={`${facingMountain.dir}・${facingMountain.name}山（${Math.round(heading)}°）方位詳解`}
-        description={`坐${sittingMountain.name}向${facingMountain.name} · ${facingMountain.yuanLong} · 已自動鎖定讀數方便細讀`}
+        description={`坐${sittingMountain.name}向${facingMountain.name} · ${facingMountain.yuanLong} · 已鎖定讀數`}
         icon={<Compass className="w-4 h-4" />}
         maxWidthClass="sm:max-w-2xl"
       >
@@ -312,7 +312,7 @@ export function LuopanSensorModal({
         open={showCompassModal}
         onOpenChange={onShowCompassModalChange}
         title="實景手機羅盤 × 六層圖鑑"
-        description="油浸穩流磁力計・內建氣泡水平儀・自動校正螢幕方向"
+        description="磁力計與水平儀，自動校正方向"
         icon={<Compass className="w-4 h-4" />}
       >
         <div className="p-5 space-y-4 text-xs">
@@ -359,7 +359,7 @@ export function LuopanSensorModal({
                 {
                   step: "③",
                   title: "畫 ∞ 字校準・對準目標後點「鎖定」",
-                  desc: "若讀數精度高於 ±20°，空中緩慢畫兩次「8」字即可穩在 ±5° 內；對準大門或書桌方位後點「鎖定」，即可安心細讀白話佈局建議。若手動拖曳盤面會自動切為預覽模式，隨時可一鍵恢復實景感測。",
+                  desc: "精度差於 ±20° 時，在空中緩慢畫兩次「8」字可穩在 ±5° 內；對準大門或書桌後點「鎖定」。手動拖曳會切為預覽，可隨時恢復感測。",
                 },
               ].map((item) => (
                 <div

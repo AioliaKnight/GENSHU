@@ -676,7 +676,7 @@ function DeepDialecticDossier({ activeDim }: { activeDim: CrossVerificationItem 
           </p>
           {d?.executiveConclusion && (
             <div className="rounded-[3px] px-4 py-3 surface-card border border-[var(--border-subtle)] text-[12.5px] leading-[1.8] text-[var(--text-secondary)]">
-              <strong className="text-[var(--text-main)]">十脈實盤定位：</strong>
+              <strong className="text-[var(--text-main)]">十脈定位：</strong>
               {activeDim.consensusVerdict}
             </div>
           )}
@@ -715,7 +715,7 @@ function DeepDialecticDossier({ activeDim }: { activeDim: CrossVerificationItem 
       </div>
 
       {/* =================================================================
-          STAGE 02: HOW THIS CONCLUSION WAS DERIVED (結論如何而來 × 實盤證據)
+          結論如何而來
          ================================================================= */}
       <div className="space-y-4">
         <div className="px-1 flex items-center justify-between gap-2 flex-wrap">
@@ -724,7 +724,7 @@ function DeepDialecticDossier({ activeDim }: { activeDim: CrossVerificationItem 
               STAGE 02 · HOW IT WAS DERIVED · 這個結論如何而來
             </div>
             <h4 className="font-serif-editorial font-bold text-base sm:text-lg text-[var(--text-main)]">
-              三步透明推導鏈 × 東西十脈逐項實盤依據
+              三步推導 × 東西十脈逐項依據
             </h4>
           </div>
           <span className="text-xs text-[var(--text-muted)]">
@@ -824,7 +824,7 @@ function DeepDialecticDossier({ activeDim }: { activeDim: CrossVerificationItem 
             {eVotes.length > 0 && (
               <div className="space-y-2">
                 <div className="text-[11.5px] font-bold text-[var(--text-muted)]">
-                  三、你的東方實盤證據鏈（{eVotes.length} 系統）
+                  三、東方五脈的依據（{eVotes.length} 個體系）
                 </div>
                 <div className="space-y-2">
                   {eVotes.map((v, i) => (
@@ -912,7 +912,7 @@ function DeepDialecticDossier({ activeDim }: { activeDim: CrossVerificationItem 
             {wVotes.length > 0 && (
               <div className="space-y-2">
                 <div className="text-[11.5px] font-bold text-[var(--text-muted)]">
-                  三、你的西方與跨文化實盤證據鏈（{wVotes.length} 系統）
+                  三、西方五脈的依據（{wVotes.length} 個體系）
                 </div>
                 <div className="space-y-2">
                   {wVotes.map((v, i) => (
@@ -1086,7 +1086,7 @@ function DeepDialecticDossier({ activeDim }: { activeDim: CrossVerificationItem 
               className="rounded-[3px] p-4 surface-card border-l-2 space-y-1.5"
               style={{ borderLeftColor: "var(--accent-jade)" }}
             >
-              <div className="text-[11.5px] font-bold tone-jade">本盤最大加分槓桿（能贏到什麼）</div>
+              <div className="text-[11.5px] font-bold tone-jade">本盤最大優勢</div>
               <p className="text-[12.5px] leading-[1.8] text-[var(--text-main)]">
                 {d.netBenefitUpside}
               </p>
@@ -1206,7 +1206,7 @@ export function CrossVerificationPanel({
     },
     {
       id: "conflicts",
-      label: "派系仲裁與訊號",
+      label: "流派分歧",
       icon: <Scale className="w-3.5 h-3.5" />,
       badge: data.masterSynthesis.schoolConflictReport
         ? `張力 ${data.masterSynthesis.schoolConflictReport.overallTensionIndex}`
@@ -1220,7 +1220,7 @@ export function CrossVerificationPanel({
     },
     {
       id: "matrix",
-      label: "6×10 評分矩陣",
+      label: "6×10 評分表",
       icon: <Grid3X3 className="w-3.5 h-3.5" />,
     },
     {
@@ -1243,7 +1243,7 @@ export function CrossVerificationPanel({
             ? `今年最適合你的生活步調：${cv.smartArbitration.overallActionPosture}`
             : "東西十脈交叉論證總覽"
         }
-        subtitle="東方五脈 × 西方五脈實盤並排，快速對照共識與行動步調。"
+        subtitle="東方五脈 × 西方五脈並排，對照共識與分歧。"
       >
         {data.meta.unknownTimeNotice && (
           <div className="editorial-callout callout-cinnabar text-xs flex items-start gap-2 leading-relaxed">
@@ -1342,7 +1342,7 @@ export function CrossVerificationPanel({
               先抓大局：今年最順手的主戰場 vs. 最該留意的煞車點
             </h3>
             <span className="text-xs text-[var(--text-muted)]">
-              由東西十脈實盤合參自動提煉
+              由東西十脈合參
             </span>
           </div>
 
@@ -1575,10 +1575,10 @@ export function CrossVerificationPanel({
                   EAST-WEST DEEP VERIFICATION · 東西十脈深度論證工作台
                 </div>
                 <h3 className="font-serif-editorial font-bold text-lg sm:text-xl">
-                  點選任一生活領域，完整拆解東西方推算依據、共識差異與三步實戰
+                  選一個生活領域，看東西方依據、共識差異與三步行動
                 </h3>
                 <p className="text-xs text-[var(--text-muted)] leading-relaxed">
-                  每個領域皆以四階段結構展開：總定調與共識差異 → 東方五脈實盤證據鏈 × 西方五脈實盤證據鏈 → 淨收益與三步行動節奏。
+                  每個領域分四段：總定調與共識差異 → 東西方依據 → 淨收益與三步行動。
                 </p>
               </div>
 
@@ -1643,7 +1643,7 @@ export function CrossVerificationPanel({
                     tier={tier}
                     onUpgradeClick={onUpgradeClick}
                     title={`解鎖【${activeDim.dimension}】完整東西十脈深度論證`}
-                    description="升級專業版即可解鎖壓力健康、流年轉折與天賦決策的完整東西方實盤證據鏈、觀點差異與三步實戰節奏。"
+                    description="升級專業版，看壓力健康、流年轉折與天賦決策的東西方依據與三步行動。"
                     bullets={[
                       "東方五脈古典推算依據 × 西方五脈星曆原型依據完整對照",
                       "兩邊共通共識 vs. 觀點差異與生活具體體感",
@@ -1667,7 +1667,7 @@ export function CrossVerificationPanel({
                     東西方命理 6 大底層差異問答（直接套用你的真實命盤）
                   </h3>
                   <p className="text-xs text-[var(--text-muted)] leading-relaxed">
-                    點選任何一題展開，從曆法座標、性格天賦、流年觸發到分歧仲裁，一次看懂東方與西方如何互補。
+                    展開任一題，看東方與西方如何互補、哪裡分歧。
                   </p>
                 </div>
 
@@ -1820,7 +1820,7 @@ export function CrossVerificationPanel({
                     bullets={[
                       "東方外在時勢與西方內心節奏雙向對照",
                       "每個領域專屬白話行動建議與煞車提醒",
-                      "一鍵進入 4 階段深度論證與 10 大系統證據鏈",
+                      "看 4 階段論證與十脈依據",
                     ]}
                   >
                     <div className="space-y-3">
@@ -1859,7 +1859,7 @@ export function CrossVerificationPanel({
             {true && (
               <ProSignalTelemetryDeck
                 data={data}
-                title="東西十脈交叉驗證・專業訊號核帳總表"
+                title="東西十脈交叉驗證總表"
               />
             )}
           </div>
@@ -1872,7 +1872,7 @@ export function CrossVerificationPanel({
               <div>
                 <h3 className="font-serif-editorial font-bold text-lg">6 × 10 十脈評分總表</h3>
                 <p className="text-xs text-[var(--text-muted)] mt-0.5">
-                  點擊任意分數格，馬上查看該系統的白話解讀與計算依據
+                  點任一分數格，看白話解讀與依據
                 </p>
               </div>
               <div className="flex items-center gap-2 text-[11.5px]">
@@ -1882,7 +1882,7 @@ export function CrossVerificationPanel({
               </div>
             </div>
 
-            <div className="sm:hidden text-[11.5px] text-[var(--text-muted)] text-right mb-1">左右滑動檢視完整十脈矩陣</div>
+            <div className="sm:hidden text-[11.5px] text-[var(--text-muted)] text-right mb-1">左右滑動看十脈</div>
             <div className="overflow-x-auto mobile-scroll-x -mx-2 px-2">
               <table className="w-full min-w-[780px] border-separate border-spacing-1.5 text-xs">
                 <thead>
@@ -1954,7 +1954,7 @@ export function CrossVerificationPanel({
                                 type="button"
                                 onClick={() => setSelectedCell({ dimension: dim.dimension, vote: v })}
                                 className={`w-full py-2.5 px-1.5 rounded-[3px] font-mono font-bold text-xs transition-transform hover:scale-[1.04] active:scale-[0.98] cursor-pointer ${cellClass}`}
-                                title={`${v.system} · ${v.polarity} ${v.score}（點擊看白話說明）`}
+                                title={`${v.system} · ${v.polarity} ${v.score}`}
                               >
                                 {v.score}
                               </button>
@@ -2026,7 +2026,7 @@ export function CrossVerificationPanel({
         {selectedCell && (
           <div className="space-y-4 text-sm">
             <div className="flex items-center justify-between surface-elevated rounded-[3px] px-4 py-3 border border-[var(--border-subtle)]">
-              <span className="text-xs text-[var(--text-muted)]">本領域評分與訊號</span>
+              <span className="text-xs text-[var(--text-muted)]">本領域評分</span>
               <span
                 className={`px-3 py-1 rounded-full text-xs font-mono font-bold ${
                   selectedCell.vote.polarity === "利好"

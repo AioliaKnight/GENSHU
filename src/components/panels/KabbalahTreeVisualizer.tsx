@@ -279,7 +279,7 @@ export function KabbalahTreeVisualizer({ cards }: KabbalahTreeVisualizerProps) {
           <div className="flex items-center gap-2">
             <Compass className="w-4 h-4 tone-gold shrink-0" />
             <span className="font-serif-editorial font-bold text-sm sm:text-base">
-              卡巴拉生命之樹 × Liber 777 四界色階 × 盧里亞修復（3D／2D 雙引擎）
+              卡巴拉生命之樹 × Liber 777 四界色階（3D／2D）
             </span>
           </div>
           <span className={`text-[11.5px] px-2.5 py-0.5 rounded-full font-bold ${phasePillClass}`}>
@@ -1243,7 +1243,7 @@ export function KabbalahTreeVisualizer({ cards }: KabbalahTreeVisualizerProps) {
             )}
 
             <div className="text-xs text-[var(--text-muted)] pt-0.5">
-              典籍對照：嚴格依循《Liber 777》黃金黎明 132 組四界古典色階，包含王國 Malkuth 四元素分割與皇后界星點／放射色紋。
+              色階依《Liber 777》132 組四界古典對應。
             </div>
           </div>
 
@@ -1623,7 +1623,7 @@ export function KabbalahTreeVisualizer({ cards }: KabbalahTreeVisualizerProps) {
             {connectedPathsForSphere.length > 0 && (
               <div className="space-y-2">
                 <div className="text-xs font-bold text-[var(--text-muted)]">
-                  與此質點相連之希伯來路徑（共 {connectedPathsForSphere.length} 條，點擊切換）：
+                  相連的希伯來路徑（共 {connectedPathsForSphere.length} 條）：
                 </div>
                 <div className="flex flex-wrap gap-1.5">
                   {connectedPathsForSphere.map((p) => {
@@ -1786,7 +1786,7 @@ export function KabbalahTreeVisualizer({ cards }: KabbalahTreeVisualizerProps) {
           )}
 
           <div className="text-xs text-[var(--text-muted)] pt-2 border-t border-[var(--border-subtle)]">
-            內建 {SACRED_GEMATRIA_LEXICON.length} 組經程式數學核對的卡巴拉聖典詞條（涵蓋無極三幕 0/00/000、十質點與盧里亞核心詞彙），演算法嚴格遵循希伯來標準數值（Mispar Hechrachi）與序數法古典體系。
+            共 {SACRED_GEMATRIA_LEXICON.length} 組詞條，依希伯來標準數值（Mispar Hechrachi）與序數法計算。
           </div>
         </div>
       </AppDialog>

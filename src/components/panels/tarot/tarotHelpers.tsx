@@ -230,7 +230,7 @@ export const SPREAD_USAGE_GUIDES: Record<TarotSpreadId, SpreadUsageGuide> = {
     layoutBadge: "四張月相流",
   },
   shadow_work: {
-    bestFor: "純粹探索內心世界與深層自我對話（自動切換 22 張大阿爾克納）。",
+    bestFor: "探索內心與深層自我對話（22 張大阿爾克納）。",
     readOrderTip: "四角對應 #1 人格面具、#2 陰影、#3 阿尼瑪／阿尼姆斯、#4 智慧老人指引，共同收束至中央 #5 現階段心靈目標。",
     layoutBadge: "五張榮格大牌",
   },

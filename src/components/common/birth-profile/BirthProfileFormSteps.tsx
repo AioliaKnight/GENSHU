@@ -90,7 +90,7 @@ export function BirthProfileFormSteps({
     const parsed = parseManualBirthDate(raw, state.calendarType, maxBirthYear);
     if (!parsed) {
       setManualDateError(
-        `請輸入 ${MIN_BIRTH_YEAR}–${maxBirthYear} 有效日期（例：1992-08-18、19920818 或 民81/8/18）`
+        `請輸入 ${MIN_BIRTH_YEAR}–${maxBirthYear} 的日期，如 1992-08-18`
       );
       return;
     }
@@ -102,7 +102,7 @@ export function BirthProfileFormSteps({
   const applyManualTimeText = (raw: string) => {
     const parsed = parseManualBirthTime(raw);
     if (!parsed) {
-      setManualTimeError("請輸入有效時間（例：09:30、0930 或 21:45）");
+      setManualTimeError("請輸入有效時間，如 09:30");
       return;
     }
     setManualTimeError(null);
@@ -131,13 +131,13 @@ export function BirthProfileFormSteps({
             </span>
             <h4 className="text-xs sm:text-[13px] font-bold flex items-center gap-1.5">
               <User className="w-3.5 h-3.5 tone-gold" />
-              基本身份與關係分類
+              基本資料
             </h4>
           </div>
           {hasSavedMemory && (
             <span className="text-xs px-2 py-0.5 rounded-full pill-jade font-semibold inline-flex items-center gap-1">
               <ShieldCheck className="w-3 h-3" />
-              100% 本機自動記憶
+              只留本機
             </span>
           )}
         </div>
@@ -145,7 +145,7 @@ export function BirthProfileFormSteps({
         <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
           <div className="sm:col-span-7 space-y-1">
             <label className="text-[11.5px] font-semibold text-[var(--text-muted)] flex items-center justify-between">
-              <span>姓名 / 常用本名</span>
+              <span>姓名</span>
               <span className="text-[11.5px]">連動五格姓名學</span>
             </label>
             <input
@@ -159,7 +159,7 @@ export function BirthProfileFormSteps({
 
           <div className="sm:col-span-5 space-y-1">
             <label className="text-[11.5px] font-semibold text-[var(--text-muted)] block">
-              性別（決定大運順逆）
+              性別 · 影響大運順逆
             </label>
             <div className="grid grid-cols-2 gap-1.5 p-1 rounded-[3px] segmented-track">
               {(
@@ -196,7 +196,7 @@ export function BirthProfileFormSteps({
             className="w-full flex items-center justify-between gap-2 py-1 text-[11.5px] font-semibold text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer transition-colors"
           >
             <span className="flex items-center gap-1.5 flex-wrap">
-              <span>進階選項（關係標籤、曾用名／英文名、備註）</span>
+              <span>進階選項</span>
               <span className={`px-1.5 py-0.5 rounded text-[11.5px] font-bold ${PROFILE_TAG_PILL[state.profileTag || "本人"]}`}>
                 {state.profileTag || "本人"}
               </span>
@@ -237,7 +237,7 @@ export function BirthProfileFormSteps({
                   </label>
                   <input
                     type="text"
-                    placeholder="選填（例：Leo、小軒）"
+                    placeholder="例：Leo、小軒"
                     value={state.formerName}
                     onChange={(e) => onChange({ formerName: e.target.value })}
                     className="w-full rounded-[3px] px-3 py-2 text-xs mingli-field"
@@ -271,7 +271,7 @@ export function BirthProfileFormSteps({
             </span>
             <h4 className="text-xs sm:text-[13px] font-bold flex items-center gap-1.5">
               <Calendar className="w-3.5 h-3.5 tone-gold" />
-              出生日期與曆法（自動民國對照）
+              出生日期
             </h4>
           </div>
 
@@ -343,7 +343,7 @@ export function BirthProfileFormSteps({
                 }
               }}
               placeholder="輸入 1992-08-18、19920818 或 民81/8/18"
-              aria-label="出生日期（可手動輸入或點右側日曆選取）"
+              aria-label="出生日期"
               className="flex-1 min-w-0 bg-transparent py-1 text-base sm:text-sm font-mono font-bold text-[var(--text-main)] focus:outline-none"
             />
 
@@ -380,7 +380,7 @@ export function BirthProfileFormSteps({
                     }
                   }}
                   className="w-8 h-8 rounded-[4px] surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] flex items-center justify-center text-[var(--text-secondary)] hover:tone-brand transition-colors cursor-pointer"
-                  title="點選日曆快速挑選"
+                  title="用日曆挑日期"
                 >
                   <Calendar className="w-4 h-4" />
                 </button>
@@ -397,7 +397,7 @@ export function BirthProfileFormSteps({
                   ? "pill-brand border-[var(--accent-brand)]/40"
                   : "surface-card border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
               }`}
-              title="展開／收合年月日選單"
+              title="展開年月日"
             >
               <span>細選</span>
               <ChevronDown
@@ -412,7 +412,7 @@ export function BirthProfileFormSteps({
             <p className="text-[11.5px] tone-cinnabar font-medium px-0.5">{manualDateError}</p>
           ) : (
             <p className="text-xs text-[var(--text-muted)] px-0.5">
-              同欄支援鍵盤直打（如 <span className="font-mono">19920818</span>、<span className="font-mono">民81/8/18</span>）或點右側日曆／細選挑日。
+              可直接輸入 <span className="font-mono">19920818</span> 或 <span className="font-mono">民81/8/18</span>，或點日曆挑日。
             </p>
           )}
 
@@ -430,7 +430,7 @@ export function BirthProfileFormSteps({
                 >
                   {years.map((y) => (
                     <option key={y} value={y}>
-                      {y}年 {y >= 1912 ? `(民${y - 1911})` : ""}
+                      {y}年 {y >= 1912 ? `· 民${y - 1911}` : ""}
                     </option>
                   ))}
                 </select>
@@ -490,7 +490,7 @@ export function BirthProfileFormSteps({
                     : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
                 }`}
               >
-                {y}（民{y - 1911}）
+                {y} · 民{y - 1911}
               </button>
             ))}
           </div>
@@ -506,7 +506,7 @@ export function BirthProfileFormSteps({
             </span>
             <h4 className="text-xs sm:text-[13px] font-bold flex items-center gap-1.5">
               <Clock className="w-3.5 h-3.5 tone-gold" />
-              出生時辰與出生地（真太陽時精算）
+              出生時辰與地點
             </h4>
           </div>
 
@@ -558,7 +558,7 @@ export function BirthProfileFormSteps({
         {state.unknownTime ? (
           <div className="editorial-callout callout-gold text-xs leading-relaxed">
             <HelpCircle className="w-3.5 h-3.5 inline mr-1 -mt-0.5 tone-gold" />
-            不確定確切出生時辰也沒關係！系統將以午時 (12:00) 推演並自動降權時辰敏感項目，重點呈現<strong>八字三柱、日主強弱、五行喜用與姓名補益</strong>。
+            不知道時辰沒關係。改看<strong>八字三柱、日主強弱與五行喜用</strong>，不硬湊。
           </div>
         ) : timeMode === "exact" ? (
           <div className="space-y-2">
@@ -591,7 +591,7 @@ export function BirthProfileFormSteps({
                       }
                     }}
                     placeholder="輸入 09:30 或 0930"
-                    aria-label="出生時間（可手動輸入或點右側時鐘選取）"
+                    aria-label="出生時間"
                     className="flex-1 min-w-0 bg-transparent py-1 text-base sm:text-sm font-mono font-bold text-[var(--text-main)] focus:outline-none"
                   />
 
@@ -618,7 +618,7 @@ export function BirthProfileFormSteps({
                         }
                       }}
                       className="w-8 h-8 rounded-[4px] surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] flex items-center justify-center text-[var(--text-secondary)] hover:tone-brand transition-colors cursor-pointer"
-                      title="點選時間轉盤快速挑選"
+                      title="挑時間"
                     >
                       <Clock className="w-4 h-4" />
                     </button>
@@ -634,7 +634,7 @@ export function BirthProfileFormSteps({
                         ? "pill-brand border-[var(--accent-brand)]/40"
                         : "surface-card border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
                     }`}
-                    title="展開／收合時分選單"
+                    title="展開時分"
                   >
                     <span>細選</span>
                     <ChevronDown
@@ -650,9 +650,9 @@ export function BirthProfileFormSteps({
               </div>
 
               <div className="sm:col-span-5 surface-elevated rounded-[3px] px-3.5 py-2 flex flex-col justify-center text-xs">
-                <span className="text-xs text-[var(--text-muted)]">對應傳統時辰（經度校正前）</span>
+                <span className="text-xs text-[var(--text-muted)]">對應時辰</span>
                 <span className="font-bold tone-gold mt-0.5">
-                  {SHICHEN_BUTTONS[activeShichenIdx]?.label}（{SHICHEN_BUTTONS[activeShichenIdx]?.range}:00）
+                  {SHICHEN_BUTTONS[activeShichenIdx]?.label} · {SHICHEN_BUTTONS[activeShichenIdx]?.range}:00
                 </span>
               </div>
             </div>
@@ -716,7 +716,7 @@ export function BirthProfileFormSteps({
           <div className="flex items-center justify-between gap-2 flex-wrap">
             <label className="text-[11.5px] font-semibold text-[var(--text-muted)] flex items-center gap-1">
               <MapPin className="w-3.5 h-3.5 tone-gold" />
-              出生地（自動校準經度真太陽時與歷史夏令時）
+              出生地 · 校準真太陽時
             </label>
             <span className="text-[11.5px] font-mono text-[var(--text-muted)]">
               UTC{selectedCity.timezoneOffset >= 0 ? `+${selectedCity.timezoneOffset}` : selectedCity.timezoneOffset} · {selectedCity.longitude}°
@@ -747,7 +747,7 @@ export function BirthProfileFormSteps({
                 type="text"
                 value={cityQuery}
                 onChange={(e) => setCityQuery(e.target.value)}
-                placeholder="快搜全球城市（如：東京、溫哥華）"
+                placeholder="搜尋城市，如東京"
                 aria-label="搜尋出生地城市"
                 className="w-full rounded-[3px] pl-8 pr-3 py-2 text-xs mingli-field"
               />
@@ -779,13 +779,13 @@ export function BirthProfileFormSteps({
             </span>
             <div>
               <h4 className="text-xs sm:text-[13px] font-bold flex items-center gap-1.5">
-                <span>推算流年焦點</span>
+                <span>看哪一年</span>
                 <span className="text-xs px-2 py-0.5 rounded-full pill-cinnabar font-mono font-bold">
                   {state.targetYear} {targetYearGz.ganZhi}{targetYearGz.zodiac}年
                 </span>
               </h4>
               <p className="text-xs text-[var(--text-muted)]">
-                排盤後亦可直接在主畫面流年列一鍵切換年份，無須重開表單
+                排盤後也能在主畫面切換年份
               </p>
             </div>
           </div>

@@ -191,7 +191,7 @@ export function QimenStudioPanel({ bazi }: { bazi: BaziResult }) {
               compact
               label="看局要訣"
               title="正宗「時家轉盤奇門遁甲（拆補定局）」看盤三步驟"
-              summary="奇門遁甲號稱帝王之學，核心在「時空擇機與主客對比」：以【日干落宮】看自己、以【時干落宮】看所問之事，再合參八門、九星、八神、81 剋應與擊刑門迫。"
+              summary="核心是時空擇機與主客對比：日干看自己，時干看所問之事，再合參八門、九星、八神與 81 剋應。"
               details={[
                 "第一步看【主客生剋】：事體宮生我方宮（事生人）最順；同宮或比和次之；若事克人則先避鋒芒、改借開／休／生三吉門方位切入。",
                 "第二步看【宮內格局】：天盤＋地盤構成《奇門遁甲統宗》81 剋應；若見「擊刑・門迫・入墓・空亡」代表吉門減力或隱藏卡點，須照下方化解提醒處置。",
@@ -295,7 +295,7 @@ export function QimenStudioPanel({ bazi }: { bazi: BaziResult }) {
           <div className="flex items-center gap-2">
             <Compass className="w-4 h-4 tone-gold" />
             <h3 className="font-serif-editorial font-bold text-sm sm:text-base text-[var(--text-main)]">
-              問事用神導航（自動定位九宮焦點）
+              問事用神導航
             </h3>
           </div>
           <div className="grid grid-cols-3 sm:flex sm:flex-wrap gap-1.5 w-full sm:w-auto">
@@ -383,7 +383,7 @@ export function QimenStudioPanel({ bazi }: { bazi: BaziResult }) {
         {/* LEFT (7 cols): Authentic South-Top 3x3 Qimen Nine-Palace Grid */}
         <div className="lg:col-span-7 space-y-2.5">
           <div className="flex items-center justify-between text-[11.5px] text-[var(--text-muted)] px-1">
-            <span>傳統南上北下洛書九宮（點擊任一宮展開詳解）</span>
+            <span>洛書九宮（南上北下）</span>
             <span className="font-mono">日=求測人 · 時=事體 · 符=值符 · 使=值使 · ○空 · 馬=驛馬</span>
           </div>
 

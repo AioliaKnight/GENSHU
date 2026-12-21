@@ -226,7 +226,7 @@ export function AccountCloudDialog({
       setCloudMeta(null);
       notifyAuthSessionChanged(null);
       await onRefreshSession();
-      toast.success("已登出（本機資料已保留）");
+      toast.success("已登出，本機資料保留");
     } catch {
       toast.error("登出失敗，請稍後再試");
     } finally {
@@ -252,8 +252,8 @@ export function AccountCloudDialog({
           importMingliVault(JSON.stringify(res.mergedSnapshot), "merge");
           onVaultRestored?.();
           setCloudMeta(res.metadata);
-          setStatusBanner("偵測到跨裝置較新備份，已自動合併雙方紀錄並完成同步");
-          toast.success("已自動合併跨裝置紀錄並完成雲端備份");
+          setStatusBanner("已合併跨裝置紀錄並同步");
+          toast.success("已合併並備份");
           return;
         }
         setCloudMeta(res.metadata);
@@ -401,7 +401,7 @@ export function AccountCloudDialog({
       md,
       "text/markdown;charset=utf-8"
     );
-    toast.success("已匯出覺察日誌");
+    toast.success("已匯出日誌");
   };
 
   const handleLocalImportFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -426,7 +426,7 @@ export function AccountCloudDialog({
         if (!next) onClose();
       }}
       title="帳號與備份"
-      description="跨裝置雲端同步或本機離線備份"
+      description="雲端同步或本機備份"
       icon={<BrandEmblem size={22} variant="celadon-ground" />}
       maxWidthClass="sm:max-w-md"
       contentClassName="max-h-[88dvh]"
@@ -532,7 +532,7 @@ export function AccountCloudDialog({
                   aria-expanded={showAdvanced}
                   className="w-full flex items-center justify-center gap-1 py-1 text-[11.5px] text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer"
                 >
-                  <span>進階管理（覆蓋還原／刪除資料）</span>
+                  <span>進階管理</span>
                   <ChevronDown
                     className={`w-3.5 h-3.5 transition-transform duration-200 ${
                       showAdvanced ? "rotate-180" : ""
@@ -551,13 +551,13 @@ export function AccountCloudDialog({
                           className="w-full min-h-[38px] px-3 py-1.5 rounded-[4px] surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-xs font-medium text-[var(--text-secondary)] inline-flex items-center justify-center gap-1.5 cursor-pointer"
                         >
                           <RefreshCw className="w-3.5 h-3.5 tone-gold" />
-                          <span>以雲端完整覆蓋本機</span>
+                          <span>以雲端覆蓋本機</span>
                         </button>
                         {confirmOverwrite && (
                           <div className="rounded-[4px] surface-card border border-[var(--accent-gold)]/50 p-2.5 space-y-2 text-center">
                             <p className="text-[11.5px] text-[var(--text-secondary)] flex items-center justify-center gap-1">
                               <ShieldAlert className="w-3.5 h-3.5 tone-gold shrink-0" />
-                              <span>確定覆蓋？本機未備份紀錄將被取代。</span>
+                              <span>確定覆蓋？未備份紀錄將被取代。</span>
                             </p>
                             <div className="grid grid-cols-2 gap-2">
                               <button
@@ -639,7 +639,7 @@ export function AccountCloudDialog({
                 <span className="w-6 h-6 rounded-full bg-white flex items-center justify-center shrink-0">
                   <GoogleMarkIcon className="w-3.5 h-3.5" />
                 </span>
-                <span>{busyAction === "oauth" ? "前往授權中…" : "使用 Google 帳號登入"}</span>
+                <span>{busyAction === "oauth" ? "授權中…" : "Google 登入"}</span>
               </button>
 
               {supabaseReady && sbProviders.apple && (
@@ -650,7 +650,7 @@ export function AccountCloudDialog({
                   className="w-full min-h-[44px] px-4 py-2 rounded-[3px] surface-elevated border border-[var(--border-strong)] hover:border-[var(--accent-brand)] text-xs font-bold text-[var(--text-main)] inline-flex items-center justify-center gap-2 cursor-pointer btn-tactile"
                 >
                   <AppleMarkIcon className="w-3.5 h-3.5 shrink-0" />
-                  <span>使用 Apple 帳號登入</span>
+                  <span>Apple 登入</span>
                 </button>
               )}
 
@@ -663,7 +663,7 @@ export function AccountCloudDialog({
                       className="w-full min-h-[38px] rounded-[3px] text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card-elevated)] inline-flex items-center justify-center gap-1.5 cursor-pointer"
                     >
                       <Mail className="w-3.5 h-3.5 tone-brand" />
-                      <span>改用 Email 免密碼登入</span>
+                      <span>Email 登入</span>
                     </button>
                   ) : (
                     <form onSubmit={handleMagicLinkSubmit} className="space-y-2 pt-1">
@@ -676,7 +676,7 @@ export function AccountCloudDialog({
                           autoFocus
                           value={emailInput}
                           onChange={(e) => setEmailInput(e.target.value)}
-                          placeholder="輸入 Email 信箱"
+                          placeholder="Email"
                           className="flex-1 min-w-0 min-h-[42px] px-3 py-1.5 rounded-[3px] surface-elevated border border-[var(--border-strong)] focus:border-[var(--accent-brand)] focus:outline-none text-base sm:text-xs text-[var(--text-main)] placeholder:text-[var(--text-muted)]"
                         />
                         <button
@@ -700,7 +700,7 @@ export function AccountCloudDialog({
           ) : (
             <div className="rounded-[3px] surface-elevated border border-[var(--border-subtle)] p-3 flex items-center gap-2 text-[var(--text-muted)]">
               <CloudOff className="w-4 h-4 tone-gold shrink-0" />
-              <span>目前為免登入本機模式，可使用下方離線備份。</span>
+              <span>免登入使用中，可用下方備份。</span>
             </div>
           )}
         </section>
@@ -709,7 +709,7 @@ export function AccountCloudDialog({
         <section className="pt-4 border-t border-[var(--border-subtle)] space-y-3">
           <h3 className="font-serif-editorial text-sm font-bold text-[var(--text-main)] inline-flex items-center gap-1.5">
             <HardDrive className="w-4 h-4 tone-gold" />
-            <span>本機離線備份</span>
+            <span>本機備份</span>
           </h3>
 
           <div className="grid grid-cols-3 gap-2">
@@ -748,7 +748,7 @@ export function AccountCloudDialog({
           />
 
           <div className="flex items-center justify-between text-[11.5px] text-[var(--text-muted)] pt-1">
-            <span>免登入亦可完整離線使用</span>
+            <span>免登入、離線可用</span>
             <Link
               href="/privacy#data-deletion"
               onClick={onClose}

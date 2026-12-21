@@ -496,7 +496,7 @@ export function ZiWeiPalaceInspector({
             <div className="space-y-2 pt-1 border-t border-[var(--border-subtle)]/60">
               <div className="flex items-center justify-between gap-2 flex-wrap">
                 <span className="text-xs text-[var(--text-main)] font-bold">
-                  本宮雜曜（{activeAdjGods.stars.length} 顆 · 點擊任一星看本宮專屬解讀）
+                  本宮雜曜（{activeAdjGods.stars.length} 顆）
                 </span>
                 {activeAdjGods.stars.length > 1 && (
                   <button

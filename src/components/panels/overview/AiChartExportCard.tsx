@@ -36,7 +36,7 @@ export function AiChartExportCard({
           <div className="flex items-center gap-2 flex-wrap">
             <Code2 className="w-4 h-4 tone-gold" />
             <h3 className="font-serif-editorial font-bold text-sm sm:text-base text-[var(--text-main)]">
-              一鍵複製命盤摘要
+              複製命盤摘要
             </h3>
           </div>
           <p className="text-xs text-[var(--text-muted)]">
@@ -79,7 +79,7 @@ export function AiChartExportCard({
           className="w-full sm:w-auto min-h-[42px] px-4 py-2 rounded-[3px] btn-imperial font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer touch-manipulation active:scale-[0.98]"
         >
           {copied ? <Check className="w-3.5 h-3.5" /> : <Sparkles className="w-3.5 h-3.5" />}
-          {copied ? "已複製命盤摘要" : "一鍵複製命盤摘要"}
+          {copied ? "已複製命盤摘要" : "複製命盤摘要"}
         </button>
       </div>
     </section>

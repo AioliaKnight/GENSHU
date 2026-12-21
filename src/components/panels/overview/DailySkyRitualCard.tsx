@@ -376,7 +376,7 @@ export function DailySkyRitualCard({
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="font-serif-editorial font-bold text-xs sm:text-sm flex items-center gap-1.5">
                   <BookOpen className="w-4 h-4 tone-gold" />
-                  今日覺察手記（僅存於本機瀏覽器）
+                  今日覺察手記（只存在這台裝置）
                 </span>
                 {sky && (
                   <span className="text-xs font-mono text-[var(--text-muted)]">
@@ -413,7 +413,7 @@ export function DailySkyRitualCard({
               rows={2}
               value={noteInput}
               onChange={(e) => setNoteInput(e.target.value)}
-              placeholder="寫下今天的一個念頭、靈感或給自己的提醒（完全私密，不上傳伺服器）..."
+              placeholder="寫下今天的一個念頭、靈感或給自己的提醒（不上傳）..."
               className="w-full rounded-[4px] px-3 py-2 text-xs mingli-field resize-none leading-relaxed"
             />
 
@@ -440,7 +440,7 @@ export function DailySkyRitualCard({
                 className="px-3.5 py-1.5 rounded-[4px] btn-imperial font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer shrink-0"
               >
                 {savedToast ? <Check className="w-3.5 h-3.5" /> : <BookOpen className="w-3.5 h-3.5" />}
-                {savedToast ? "已存於本機" : "儲存今日手記"}
+                {savedToast ? "已儲存" : "儲存今日手記"}
               </button>
             </div>
           </div>

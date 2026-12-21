@@ -651,17 +651,17 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
           <div className="rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
             <div className="space-y-0.5">
               <div className="font-mono text-[11.5px] font-bold text-[var(--accent-brand)]">
-                02 · 每日驗證與對帳
+                02 · 每日驗證與回顧
               </div>
               <p className="text-[11.5px] text-[var(--text-muted)]">
-                每天 15 秒記錄真實體感，即時累積 28 天節氣能量牆與月度預測誤差對帳。
+                每天 15 秒記錄體感，累積 28 天節氣能量牆，月底回顧預測誤差。
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-1 p-1 rounded-[3px] segmented-track">
               {[
                 { id: "daily" as const, label: todayPulseDone ? "今日打卡（已完成）" : "今日 15 秒打卡" },
                 { id: "solar" as const, label: "28 天節氣牆" },
-                { id: "ledger" as const, label: "月度預測對帳" },
+                { id: "ledger" as const, label: "月度預測回顧" },
                 { id: "all" as const, label: "全部檢視" },
               ].map((t) => {
                 const active = pulseSubTab === t.id;
@@ -1199,7 +1199,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
 
           {events.length === 0 ? (
             <div className="rounded-[3px] border border-dashed border-[var(--border-strong)] px-4 py-5 text-center text-xs text-[var(--text-muted)]">
-              尚未記錄人生里程碑；新增 1–3 筆重要年份事件後，系統將自動為你對齊大運節奏。
+              還沒有里程碑；新增 1–3 筆重要年份事件後，會對照你的大運節奏。
             </div>
           ) : (
             <div className="space-y-2 lg:max-h-56 lg:overflow-y-auto lg:pr-1">
@@ -1372,7 +1372,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
             {cosinor.status !== "fitted" && (
               <div className="space-y-1.5">
                 <div className="flex justify-between text-[11.5px] text-[var(--text-muted)]">
-                  <span>快速選擇當下精力狀態（免滑桿）</span>
+                  <span>現在的精力狀態</span>
                   <span className="font-mono font-bold text-[var(--accent-brand)]">{microEnergy} / 100</span>
                 </div>
                 <div className="grid grid-cols-5 gap-1.5">

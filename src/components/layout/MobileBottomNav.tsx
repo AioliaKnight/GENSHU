@@ -72,34 +72,34 @@ export const NAV_GROUPS: NavGroupConfig[] = [
     id: "manual",
     code: "01",
     group: "個人總覽・快速看懂",
-    subtitle: "一頁看懂性格優勢、年度節奏與東西方對照",
+    subtitle: "性格、年度節奏、東西對照",
     items: [
       {
         key: "overview",
         label: "原廠總論",
         shortLabel: "總論",
-        desc: "一頁看懂你的天賦強項、年度節奏與個人長信",
+        desc: "天賦、年度節奏與個人長信",
         icon: ScrollText,
       },
       {
         key: "cross",
         label: "東西論證",
         shortLabel: "論證",
-        desc: "把東方命理與西方占星擺在一起對照・看清優勢與差異",
+        desc: "東方與西方並排，看一致與分歧",
         icon: Scale,
       },
       {
         key: "personal",
         label: "人生專論",
         shortLabel: "專論",
-        desc: "性格、職涯、財富、感情、健康與貴人六大生活指南",
+        desc: "性格、職涯、財富、感情、健康、貴人",
         icon: UserCheck,
       },
       {
         key: "living-chart",
         label: "活盤實驗室",
         shortLabel: "活盤",
-        desc: "隨時間更新的活盤紀錄・日常回饋與狀態追蹤",
+        desc: "記錄日常狀態，看節奏變化",
         icon: Activity,
       },
     ],
@@ -108,27 +108,27 @@ export const NAV_GROUPS: NavGroupConfig[] = [
     id: "east",
     code: "02",
     group: "東方命理・經典排盤",
-    subtitle: "自動校準出生地太陽時間・把經典古籍翻成白話",
+    subtitle: "依出生地校準，古籍翻白話",
     items: [
       {
         key: "bazi",
         label: "八字姓名",
         shortLabel: "八字",
-        desc: "真太陽時八字排盤・五行喜忌・古籍白話詳批",
+        desc: "八字排盤、五行喜忌、白話詳批",
         icon: BookOpen,
       },
       {
         key: "ziwei",
         label: "紫微斗數",
         shortLabel: "紫微",
-        desc: "紫微十二宮格局・流年重點與星曜白話解析",
+        desc: "十二宮、流年重點、白話解析",
         icon: Layers,
       },
       {
         key: "iching",
         label: "易經六爻",
         shortLabel: "易經",
-        desc: "易經 64 卦白話占卜・梅花易數與大事推演",
+        desc: "64 卦白話占卜、梅花易數",
         icon: Compass,
       },
     ],
@@ -137,27 +137,27 @@ export const NAV_GROUPS: NavGroupConfig[] = [
     id: "west",
     code: "03",
     group: "西方占星・能量探索",
-    subtitle: "從星座星盤、人類圖到生命之樹・看懂內在節奏",
+    subtitle: "星盤、人類圖、生命之樹",
     items: [
       {
         key: "natal",
         label: "西洋星盤",
         shortLabel: "星盤",
-        desc: "太陽月亮上升星盤・水逆提醒・適合發展的城市與印度占星",
+        desc: "星盤、水逆提醒、適合的城市",
         icon: Orbit,
       },
       {
         key: "humandesign",
         label: "人類圖",
         shortLabel: "人類圖",
-        desc: "看懂你的能量類型、做決定的方式與最省力的生活節奏",
+        desc: "你的類型、決策方式、省力節奏",
         icon: Fingerprint,
       },
       {
         key: "kabbalah",
         label: "生命之樹",
         shortLabel: "卡巴拉",
-        desc: "探索卡巴拉生命之樹・十個內在能量節點與 3D 星圖",
+        desc: "生命之樹、十個能量節點",
         icon: GitBranch,
       },
     ],
@@ -166,27 +166,27 @@ export const NAV_GROUPS: NavGroupConfig[] = [
     id: "oracle",
     code: "04",
     group: "當下占卜・釐清抉擇",
-    subtitle: "心裡卡關時免填生日・直接抽牌或起卦理出頭緒",
+    subtitle: "免填生日，抽牌或起卦",
     items: [
       {
         key: "tarot",
         label: "偉特塔羅",
         shortLabel: "塔羅",
-        desc: "免填生日・78 張經典偉特塔羅即抽即解與行動建議",
+        desc: "免生日抽牌，附行動建議",
         icon: Wand2,
       },
       {
         key: "runes",
         label: "盧恩符文",
         shortLabel: "盧恩",
-        desc: "北歐 24 枚盧恩符文占卜・本命符與生命靈數解析",
+        desc: "24 枚盧恩符文占卜",
         icon: Sparkles,
       },
       {
         key: "liuyao",
         label: "六爻占決",
         shortLabel: "六爻",
-        desc: "心中有疑問時直接起卦・看清事情走向與下一步",
+        desc: "起卦看走向與下一步",
         icon: Coins,
       },
     ],
@@ -195,34 +195,34 @@ export const NAV_GROUPS: NavGroupConfig[] = [
     id: "practice",
     code: "05",
     group: "運勢曲線・合盤與空間",
-    subtitle: "看未來 45 年起伏、挑好日子、雙人合盤與居家方位",
+    subtitle: "45 年起伏、好日子、合盤、方位",
     items: [
       {
         key: "kline",
         label: "運勢 K 線",
         shortLabel: "K線",
-        desc: "一眼看懂未來 45 年運勢起伏與關鍵黃金時期",
+        desc: "未來 45 年運勢起伏",
         icon: TrendingUp,
       },
       {
         key: "timing",
         label: "專屬擇吉",
         shortLabel: "擇吉",
-        desc: "結合個人命盤挑出未來 7～14 天最適合行動的好日子",
+        desc: "依你的命盤挑 7～14 天好日子",
         icon: CalendarDays,
       },
       {
         key: "compat",
         label: "雙人合盤",
         shortLabel: "合盤",
-        desc: "伴侶、曖昧或合作對象・從東西方三視角看相處默契",
+        desc: "三個視角看兩人相處",
         icon: HeartHandshake,
       },
       {
         key: "tools",
         label: "奇門風水",
         shortLabel: "奇門風水",
-        desc: "居家方位參考・流年九宮吉凶與日常出行方位",
+        desc: "居家與出行方位參考",
         icon: Compass,
       },
     ],
@@ -231,27 +231,27 @@ export const NAV_GROUPS: NavGroupConfig[] = [
     id: "atelier",
     code: "06",
     group: "生活美學・實用工具",
-    subtitle: "把五行與自我覺察融入日常・水晶、桌布與命名",
+    subtitle: "水晶、桌布、命名",
     items: [
       {
         key: "crystal",
         label: "開運水晶",
         shortLabel: "水晶",
-        desc: "依你的五行喜忌挑選天然水晶配色與日常配戴建議",
+        desc: "依五行喜忌挑水晶配色",
         icon: Gem,
       },
       {
         key: "bindrune",
         label: "符印鎖屏",
         shortLabel: "符印",
-        desc: "客製專屬北歐能量符印・一鍵下載質感手機鎖屏桌布",
+        desc: "專屬符印手機桌布",
         icon: Wand2,
       },
       {
         key: "naming",
         label: "命名工坊",
         shortLabel: "命名",
-        desc: "新生兒、改名與公司品牌取名・2,145 康熙正字與 81 商業數理",
+        desc: "新生兒、改名與公司取名",
         icon: PenTool,
       },
     ],
@@ -292,20 +292,20 @@ const MOBILE_PRIMARY_TABS: MobileDockSlot[] = [
     id: "manual",
     shortLabel: "總覽",
     title: "原廠總覽・論證行運",
-    subtitle: "天賦出廠手冊、十脈論證、45 年大運、擇吉與合盤",
+    subtitle: "總論、論證、大運、擇吉、合盤",
     matchKeys: ["overview", "cross", "personal", "living-chart", "kline", "timing", "compat"],
     icon: ScrollText,
     sections: [
       {
         code: "01",
         title: "天賦總覽・十脈映照",
-        subtitle: "核心規格書 × 東西論證 × 活盤追蹤",
+        subtitle: "總論 × 論證 × 活盤",
         keys: ["overview", "cross", "personal", "living-chart"],
       },
       {
         code: "05",
         title: "行運趨勢・擇吉與合盤",
-        subtitle: "長線大運 × 短期吉日 × 雙人配對",
+        subtitle: "大運 × 吉日 × 合盤",
         keys: ["kline", "timing", "compat"],
       },
     ],
@@ -314,20 +314,20 @@ const MOBILE_PRIMARY_TABS: MobileDockSlot[] = [
     id: "east",
     shortLabel: "東方",
     title: "東方五脈・原典與占決",
-    subtitle: "中華古籍精算、六爻納甲與奇門風水",
+    subtitle: "古籍、六爻、奇門風水",
     matchKeys: ["bazi", "ziwei", "iching", "liuyao", "tools"],
     icon: BookOpen,
     sections: [
       {
         code: "02",
         title: "東方五脈・原典精算",
-        subtitle: "真太陽時曆法 × 中華古籍實證",
+        subtitle: "真太陽時 × 古籍",
         keys: ["bazi", "ziwei", "iching"],
       },
       {
         code: "04–06",
         title: "東方占決・空間與命名",
-        subtitle: "六爻納甲 × 奇門風水 × 新生兒取名",
+        subtitle: "六爻 × 奇門 × 取名",
         keys: ["liuyao", "tools", "naming"],
       },
     ],
@@ -336,20 +336,20 @@ const MOBILE_PRIMARY_TABS: MobileDockSlot[] = [
     id: "west",
     shortLabel: "西方",
     title: "西方五脈・星曆與能量",
-    subtitle: "天文星曆、人類圖、卡巴拉、偉特塔羅與北歐盧恩",
+    subtitle: "星盤、人類圖、卡巴拉、塔羅、盧恩",
     matchKeys: ["natal", "humandesign", "kabbalah", "tarot", "runes"],
     icon: Orbit,
     sections: [
       {
         code: "03",
         title: "西方五脈・星曆覺察",
-        subtitle: "天文星曆 × 心理與能量藍圖",
+        subtitle: "星盤 × 人類圖",
         keys: ["natal", "humandesign", "kabbalah"],
       },
       {
         code: "04–06",
         title: "西方占決・符印與水晶",
-        subtitle: "偉特塔羅 × 北歐盧恩 × 水晶與符印鎖屏",
+        subtitle: "塔羅 × 盧恩 × 水晶符印",
         keys: ["tarot", "runes", "crystal", "bindrune"],
       },
     ],
@@ -570,7 +570,7 @@ export function MobileBottomNav({
                     <div className="min-w-0">
                       <BrandLockup size="md" variant="seal" />
                       <p className="text-[11.5px] text-[var(--text-muted)] mt-1 truncate">
-                        {"全站功能導覽"}
+                        {"全部功能"}
                       </p>
                     </div>
                   )}
@@ -601,7 +601,7 @@ export function MobileBottomNav({
                     className="w-full min-h-[44px] px-3.5 py-2 rounded-[3px] reading-well border border-[var(--border-subtle)] flex items-center gap-2 text-xs text-[var(--text-muted)] cursor-pointer touch-manipulation btn-tactile"
                   >
                     <Search className="w-4 h-4 tone-brand shrink-0" />
-                    <span className="truncate">搜尋功能（八字、紫微、塔羅、活盤…）</span>
+                    <span className="truncate">搜尋功能</span>
                   </button>
                 )}
                 <div className="flex flex-wrap items-center gap-2">
@@ -849,7 +849,7 @@ export function MobileBottomNav({
               )}
             </span>
             <span className="relative z-10 font-serif-editorial text-[11.5px] leading-none tracking-[0.06em]">
-              全卷工坊
+              全部功能
             </span>
           </button>
         </div>

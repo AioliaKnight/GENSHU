@@ -145,11 +145,11 @@ export function ArchivalBreadcrumb({
           {openMenu === "layer" && (
             <div
               role="menu"
-              aria-label="切換全站六層卷目"
+              aria-label="切換功能分類"
               className="absolute left-0 top-full mt-1.5 w-[272px] sm:w-[300px] rounded-[3px] bg-[var(--bg-card)] border border-[var(--border-strong)] p-1.5 space-y-0.5 z-40 animate-modal-fade"
             >
               <div className="px-2.5 py-1 text-xs font-mono tracking-[0.12em] text-[var(--text-muted)] uppercase">
-                六層二十卷・快速跨層切換
+                全部功能
               </div>
               {NAV_GROUPS.map((grp) => {
                 const isCurrentGroup = grp.id === activeGroup.id;
@@ -221,7 +221,7 @@ export function ArchivalBreadcrumb({
           {openMenu === "sibling" && activeGroup.items.length > 1 && (
             <div
               role="menu"
-              aria-label={`切換「${activeGroup.group}」同層卷目`}
+              aria-label={`切換「${activeGroup.group}」同類功能`}
               className="absolute left-0 top-full mt-1.5 w-[232px] rounded-[3px] bg-[var(--bg-card)] border border-[var(--border-strong)] p-1.5 space-y-0.5 z-40 animate-modal-fade"
             >
               <div className="px-2.5 py-1 text-xs font-mono text-[var(--text-muted)]">

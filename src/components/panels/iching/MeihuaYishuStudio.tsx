@@ -488,7 +488,7 @@ export function MeihuaYishuStudio({
         <div className="relative z-10 space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <label className="text-[11.5px] font-bold text-[var(--text-main)]">
-              問占主題（聚焦單一事件，結果更精準）
+              問占主題（聚焦單一事件）
             </label>
             <div className="flex gap-1.5 overflow-x-auto no-scrollbar max-w-full">
               {sampleQuestions.map((q) => (
@@ -522,7 +522,7 @@ export function MeihuaYishuStudio({
                 </div>
                 <div>
                   <div className="text-xs font-bold text-[var(--text-main)]">
-                    以當下農曆年月日時自動起卦（含晚子時精準校準）
+                    以當下農曆年月日時自動起卦（含晚子時校準）
                   </div>
                   <div className="text-[11.5px] text-[var(--text-muted)] font-mono mt-0.5">
                     {nowClock
@@ -547,7 +547,7 @@ export function MeihuaYishuStudio({
             <div className="space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-[11.5px] font-bold text-[var(--text-main)]">
-                  憑直覺輸入兩組數字（上卦數 ÷ 8、下卦數 ÷ 8，動爻預設取兩數之和 ÷ 6）
+                  憑直覺輸入兩組數字（上下卦數各 ÷ 8，動爻取兩數和 ÷ 6）
                 </span>
                 <button
                   type="button"
@@ -609,7 +609,7 @@ export function MeihuaYishuStudio({
             <div className="space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-[11.5px] font-bold text-[var(--text-main)]">
-                  輸入心中浮現的漢字或短語（自動查核康熙正字筆畫・古法前少後多取上下卦）
+                  輸入心中浮現的漢字或短語（依康熙筆畫・前少後多取卦）
                 </span>
                 <div className="flex flex-wrap gap-1">
                   {TEXT_INSPIRATION_CHIPS.map((w) => (

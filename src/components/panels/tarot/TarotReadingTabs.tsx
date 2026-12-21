@@ -464,7 +464,7 @@ export function TarotReadingTabs({
                 onOpenLightbox({
                   src: getTarotArtworkPath(result.shadowCard!.cardId),
                   title: `${result.shadowCard!.roman}. ${result.shadowCard!.name}（${result.shadowCard!.nameEn}）`,
-                  subtitle: `牌底隱藏暗牌（低權重輔助背景）· ${result.shadowCard!.element}象`,
+                  subtitle: `牌底隱藏暗牌（輔助參考）· ${result.shadowCard!.element}象`,
                 })
               }
               className="w-20 sm:w-22 aspect-[2/3] rounded-[4px] overflow-hidden bg-[#0e0d0b] shrink-0 cursor-pointer"

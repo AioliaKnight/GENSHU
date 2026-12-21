@@ -186,7 +186,7 @@ export function CrystalBraceletStudio({
     a.href = pngUrl;
     a.download = `mingli-crystal-bracelet-${targetElements.join("-")}-${beadMm}mm.png`;
     a.click();
-    setFlashMsg("已下載 1200×1200 寫實水晶訂製規格卡 PNG（可直接給水晶店配珠）");
+    setFlashMsg("已下載 1200×1200 寫實水晶訂製規格卡 PNG（可給水晶店配珠）");
     setTimeout(() => setFlashMsg(null), 2800);
   };
 
@@ -253,7 +253,7 @@ export function CrystalBraceletStudio({
               中西合璧・五行能量水晶手串工坊（BaZi × Liber 777 聖石 × 盧恩銀飾）
             </div>
             <p className="text-xs text-[var(--text-muted)]">
-              依你的八字缺補五行與卡巴拉 Liber 777 寶石對應自動配珠，點選圓環上任一顆珠子即可即時替換，並匯出 1200×1200 水晶訂製規格卡。
+              依你的五行缺補與 Liber 777 寶石對應配珠，點任一顆可替換，匯出訂製規格卡。
             </p>
           </div>
           {baziXiYong && baziXiYong.length > 0 && (
@@ -500,7 +500,7 @@ export function CrystalBraceletStudio({
               className="w-full py-2.5 rounded-[3px] btn-imperial text-xs font-bold cursor-pointer inline-flex items-center justify-center gap-1.5"
             >
               <Download className="w-4 h-4" />
-              下載 1200×1200 水晶訂製規格卡 PNG（可直接給水晶店製作）
+              下載 1200×1200 水晶訂製規格卡 PNG（可給水晶店製作）
             </button>
 
             {flashMsg && (
@@ -562,7 +562,7 @@ export function CrystalBraceletStudio({
           <div className="surface-card rounded-[3px] p-4 border border-[var(--border-subtle)] space-y-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="font-serif-editorial font-bold text-xs sm:text-sm">
-                點擊替換第 #{selectedBeadIdx + 1} 顆水晶（15 種五行 × Liber 777 聖石）
+                替換第 #{selectedBeadIdx + 1} 顆水晶
               </div>
               <div className="flex flex-wrap items-center gap-1 text-[11.5px]">
                 {(["全部", "木", "火", "土", "金", "水"] as const).map((f) => (

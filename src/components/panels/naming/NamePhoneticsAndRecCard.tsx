@@ -68,7 +68,7 @@ export function NamePhoneticsAndRecCard({
             <Sparkles className="w-3.5 h-3.5 shrink-0" />
             <span>
               依本命八字喜用五行（{xiYong.join("、")}）精選康熙實查開運字庫
-              {result.zodiacFiltered ? `（已自動排除屬${result.zodiacFiltered}忌用字根）` : ""}
+              {result.zodiacFiltered ? `（已排除屬${result.zodiacFiltered}忌用字根）` : ""}
             </span>
           </div>
           {onPickChar && (

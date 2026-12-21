@@ -368,7 +368,7 @@ export function NamingStudioPage({
         eyebrow="06 · KANGXI NAMING, BABY & COMPANY BRAND ATELIER"
         sealLabel="卷二十・命名工坊"
         title="康熙五格與公司品牌命名工坊"
-        subtitle="八字喜用 × 康熙五格三才 × 12 生肖，支援新生兒、改名與公司品牌命名。"
+        subtitle="八字喜用 × 康熙五格三才 × 12 生肖"
         icon={<PenTool className="w-4 h-4 tone-brand" />}
         actions={
           <InfoExplainer
@@ -379,7 +379,7 @@ export function NamingStudioPage({
             details={[
               "新生兒取名：輸入寶寶出生日期與時辰，自動精算八字喜用五行與生肖喜忌，並支援骰子批量靈感與詩詞名組。",
               "本人改名／藝名：直接承接目前本命八字喜忌，即時顯示與原名的分數增減對照。",
-              "公司／品牌取名：自動拆解商號核心與公司組織後綴，比對 16 大產業五行、81 財旺數理與創辦人八字，並可一鍵生成高分商號靈感與 PK 評比。",
+              "公司／品牌取名：拆解商號與後綴，比對產業五行、81 數理與創辦人八字。",
             ]}
           />
         }
@@ -564,7 +564,7 @@ export function NamingStudioPage({
             <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
               <label className="sm:col-span-6 space-y-1">
                 <span className="block text-[11.5px] font-semibold text-[var(--text-muted)]">
-                  輸入欲測算之全名（2～4 字，全面支援繁體與簡體姓名分析）
+                  輸入欲測算之全名（2～4 字，繁簡皆可）
                 </span>
                 <input
                   type="text"
@@ -634,7 +634,7 @@ export function NamingStudioPage({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="text-xs font-bold flex items-center gap-1.5 text-[var(--text-main)]">
               <Sparkles className="w-3.5 h-3.5 tone-gold" />
-              康熙喜用吉字快選（已自動排除犯生肖「{activeZodiac}」忌根之字）
+              康熙喜用吉字快選（已排除犯生肖「{activeZodiac}」忌根之字）
             </div>
             <span className="text-[11.5px] text-[var(--text-muted)]">點擊單字即可直接代入測試名字</span>
           </div>
@@ -743,7 +743,7 @@ export function NamingStudioPage({
         {analysis.ambiguousChars && analysis.ambiguousChars.length > 0 && (
           <div className="reading-well-accent rounded-[3px] p-3.5 space-y-2 text-xs">
             <div className="font-bold tone-brand">
-              一簡多繁／同形異字正字確認（點擊即可切換康熙正字並即時重算五格）
+              一簡多繁／同形異字正字確認
             </div>
             <div className="space-y-2">
               {analysis.ambiguousChars.map((amb) => (
@@ -948,7 +948,7 @@ export function NamingStudioPage({
           <div>
             <h4 className="font-serif-editorial font-bold text-sm sm:text-base flex items-center gap-2">
               <Award className="w-4 h-4 tone-gold" />
-              候選姓名綜合評比榜（本機自動保存）
+              候選姓名評比（自動保存）
             </h4>
             <p className="text-xs text-[var(--text-muted)] mt-0.5">
               將多個備選名字加入清單即可自動依綜合契合分高低排序，方便與家人對照決策。

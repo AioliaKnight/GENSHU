@@ -807,7 +807,7 @@ export function CoinCastAndZhuxiModal({
       maxWidthClass="sm:max-w-2xl"
       icon={tab === "coins" ? <Coins className="w-4 h-4" /> : <HelpCircle className="w-4 h-4" />}
       title="三枚銅錢模擬起卦 × 朱熹《易學啟蒙》變占指南"
-      description="遵循古法三錢機率（老陰6=1/8、少陽7=3/8、少陰8=3/8、老陽9=1/8），起卦後可一鍵帶入六爻與變爻紀錄"
+      description="古法三錢機率（老陰 1/8、少陽 3/8、少陰 3/8、老陽 1/8），起卦後可帶入六爻紀錄"
     >
       <div className="p-4 sm:p-6 space-y-4">
         <div className="inline-flex p-1 rounded-[3px] segmented-track gap-1 text-xs">
@@ -850,7 +850,7 @@ export function CoinCastAndZhuxiModal({
                 className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[3px] pill-gold text-xs font-bold cursor-pointer"
               >
                 <RefreshCw className="w-3.5 h-3.5" />
-                一鍵起滿六爻
+                起滿六爻
               </button>
               {tossedLines.length > 0 && (
                 <button
@@ -953,7 +953,7 @@ export function CoinCastAndZhuxiModal({
         ) : (
           <div className="space-y-3">
             <p className="text-[13px] text-[var(--text-secondary)] leading-[1.82]">
-              當六爻中出現多條變爻時，南宋朱熹於《易學啟蒙》整理出最通用的「0～6 爻變占斷法」，系統會依據你標記的變爻條數自動套用對應口訣：
+              多條變爻時，依朱熹《易學啟蒙》的「0～6 爻變占斷法」，按你標記的變爻數套用口訣：
             </p>
             <div className="space-y-2.5">
               {ZHUXI_MOVING_RULES_TABLE.map((row) => (
@@ -1081,7 +1081,7 @@ export function MeihuaReportModal({
         <div className="space-y-2.5 pt-3 border-t border-[var(--border-subtle)]">
           <div className="font-serif-editorial font-bold text-sm text-[var(--text-main)] flex items-center gap-1.5">
             <Layers className="w-4 h-4 tone-gold" />
-            五卦全覽（點擊任一卦開啟完整典籍視窗）
+            五卦全覽
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
             {(

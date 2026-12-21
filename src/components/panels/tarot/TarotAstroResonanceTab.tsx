@@ -236,7 +236,7 @@ export function TarotAstroResonanceTab({
       <div className="space-y-2.5">
         <div className="section-kicker tone-gold">
           <Sparkles className="w-3.5 h-3.5" />
-          逐牌星象座標與本命共振解析（點擊卡牌聚焦上方牌位）
+          逐牌星象與本命共振
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           {report

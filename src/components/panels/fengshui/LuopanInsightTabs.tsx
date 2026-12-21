@@ -415,7 +415,7 @@ export function LuopanInsightTabs({
 
           {/* Top-3 Golden Hours Quick Strip */}
           <div className="rounded-[3px] p-3 bg-[var(--accent-jade)]/6 border border-[var(--accent-jade)]/30 space-y-2">
-            <div className="text-[11.5px] font-bold tone-jade">今日前三大黃金吉時（點擊直接切時辰並轉盤）</div>
+            <div className="text-[11.5px] font-bold tone-jade">今日前三大吉時</div>
             <div className="grid grid-cols-3 gap-2">
               {top3Shichen.map((slot) => (
                 <button

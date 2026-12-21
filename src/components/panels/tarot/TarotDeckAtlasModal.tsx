@@ -100,7 +100,7 @@ export function TarotDeckAtlasModal({
         if (!v) setAtlasMobileView("list");
       }}
       title="78 張偉特塔羅牌義・圖像・卡巴拉典籍"
-      description="雙欄獨立順滑捲動｜支援鍵盤 ←/→ 翻頁、正逆位、榮格原型與生命之樹盧里亞修復"
+      description="可用鍵盤 ←/→ 翻頁"
       icon={<BookMarked className="w-4 h-4" />}
       maxWidthClass="sm:max-w-5xl"
       contentClassName="h-[92dvh] sm:h-[86dvh]"

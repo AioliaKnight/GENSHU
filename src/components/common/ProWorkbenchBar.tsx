@@ -46,7 +46,7 @@ export function ProWorkbenchBar({
           <BrandLockup size="md" variant="white" />
           <div className="text-[11.5px] font-serif-editorial text-[#595249] tracking-[0.08em]">
             {studioSignature.trim()
-              ? `${studioSignature.trim()} · 專屬命理顧問卷宗`
+              ? studioSignature.trim()
               : "NATAL MONOGRAPH · REPORT 本命星紀"}
           </div>
         </div>
@@ -97,7 +97,7 @@ export function ProWorkbenchBar({
               <label className="font-bold tone-gold flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1">
                   <Sparkles className="w-3.5 h-3.5" />
-                  顧問／工作室自訂報告署名
+                  報告署名
                 </span>
                 {!canExportPro && (
                   <button
@@ -117,7 +117,7 @@ export function ProWorkbenchBar({
                 className="w-full rounded-[3px] px-3 py-2 text-xs surface-card border border-[var(--border-subtle)] focus:outline-none focus:ring-1 focus:ring-[var(--accent-gold)]"
               />
               <p className="text-xs text-[var(--text-muted)]">
-                設定後將自動保存為你的專屬工作室署名（僅存於本機瀏覽器）。
+                署名只存在這台裝置。
               </p>
             </div>
 
@@ -125,7 +125,7 @@ export function ProWorkbenchBar({
               <label className="font-bold tone-indigo flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1">
                   <NotebookPen className="w-3.5 h-3.5" />
-                  「{userName}」專屬論命／覆盤備註（自動依生辰本機保存）
+                  「{userName}」備註 · 自動保存
                 </span>
                 <span className="text-[11.5px] text-[var(--text-muted)] font-normal">
                   {clientNote.length} 字
@@ -135,7 +135,7 @@ export function ProWorkbenchBar({
                 rows={2}
                 value={clientNote}
                 onChange={(e) => onChangeClientNote(e.target.value)}
-                placeholder="記錄關鍵提問、實際應驗事件與流年追蹤筆記（自動保存於本機）…"
+                placeholder="記錄提問、應驗事件與追蹤筆記…"
                 className="w-full rounded-[3px] px-3 py-2 text-xs surface-card border border-[var(--border-subtle)] focus:outline-none focus:ring-1 focus:ring-[var(--accent-cyan)] resize-y"
               />
             </div>

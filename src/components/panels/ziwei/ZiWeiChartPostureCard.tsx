@@ -119,7 +119,7 @@ export function ZiWeiChartPostureCard({
         <div className="flex items-center justify-between gap-2 flex-wrap text-xs">
           <span className="font-bold text-[var(--text-main)] flex items-center gap-1.5">
             <Layers className="w-3.5 h-3.5 tone-indigo shrink-0" />
-            三大核心對宮軸線強弱診斷（點擊軸線直接跳宮）
+            三大對宮軸線強弱
           </span>
           <span className="text-[var(--text-muted)]">
             強勢軸：<strong className="tone-jade">{posture.strongestAxis.split("（")[0]}</strong> · 張力軸：
@@ -183,7 +183,7 @@ export function ZiWeiChartPostureCard({
         <div className="space-y-2">
           <div className="flex items-center justify-between gap-2 text-xs">
             <span className="font-bold tone-cinnabar">
-              古典 83 格局實盤核驗（成格 × 破格 × 救應）
+              古典 83 格局（成格 × 破格 × 救應）
             </span>
             <Link
               href="/wiki"

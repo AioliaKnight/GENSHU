@@ -429,7 +429,7 @@ export function TarotRitualStage({
               )}
               {activeSpread.id === "shadow_work" && deckMode === "major22" && (
                 <span className="text-[11.5px] px-2 py-0.5 rounded-full pill-indigo font-bold">
-                  已自動切換 22 張大阿爾克納
+                  已切換為 22 張大阿爾克納
                 </span>
               )}
             </div>

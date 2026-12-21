@@ -31,7 +31,7 @@ export function BrandShowcaseSection({
           onClick={onDismiss}
           className="absolute top-3.5 right-3.5 inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11.5px] text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card-elevated)] cursor-pointer transition-colors"
           aria-label="暫時收起品牌介紹"
-          title="暫時收起（隨時可由頁尾「關於我們」再次查看）"
+          title="收起"
         >
           <span className="hidden sm:inline">暫時收起</span>
           <X className="w-3.5 h-3.5" />
@@ -79,7 +79,7 @@ export function BrandShowcaseSection({
               onClick={onOpenBrandModal}
               className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] hover:border-[var(--accent-gold)]/50 text-xs font-medium text-[var(--text-secondary)] cursor-pointer transition-colors"
             >
-              快速摘要
+              摘要
             </button>
             <button
               type="button"
@@ -87,7 +87,7 @@ export function BrandShowcaseSection({
               className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] hover:border-[var(--accent-gold)]/50 text-xs font-medium text-[var(--text-secondary)] cursor-pointer transition-colors"
             >
               <BookOpen className="w-3.5 h-3.5 tone-gold" />
-              翻閱原典百科
+              典籍百科
             </button>
             <button
               type="button"
@@ -95,7 +95,7 @@ export function BrandShowcaseSection({
               className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md border border-[var(--border-subtle)] bg-transparent hover:border-[var(--accent-brand)]/50 text-xs font-medium tone-brand cursor-pointer transition-colors"
             >
               <Sparkles className="w-3.5 h-3.5" />
-              探索會員方案
+              會員方案
             </button>
           </div>
         </div>
@@ -104,7 +104,7 @@ export function BrandShowcaseSection({
         <div className="lg:col-span-7 reading-well rounded-[3px] p-4 sm:p-5 space-y-3.5">
           <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-[var(--border-subtle)]">
             <span className="text-[11.5px] font-bold tracking-[0.1em] tone-brand">
-              無論你此刻帶著什麼問題而來
+              無論你帶著什麼問題而來
             </span>
             <span className="font-display-latin text-xs tracking-[0.14em] text-[var(--text-muted)] uppercase hidden sm:inline">
               For Every Journey
@@ -153,10 +153,10 @@ export function BrandShowcaseSection({
         <div className="flex items-baseline justify-between gap-2 flex-wrap">
           <div className="space-y-0.5">
             <span className="text-[11.5px] font-bold tracking-[0.1em] tone-brand">
-              玄樞七階哲學・一命二運三風水，四積陰德五讀書，六名七相
+              一命二運三風水，四積陰德五讀書，六名七相
             </span>
             <p className="text-[11.5px] text-[var(--text-muted)]">
-              先以八字定命、紫微與星曆論運為主軸，再以風水與姓名作後天微調，終以積德、讀書與身心氣色掌握人生主導權。
+              八字、紫微為主軸，風水、姓名微調，主導權在你。
             </p>
           </div>
           <span className="font-display-latin text-[11.5px] tracking-[0.16em] text-[var(--text-muted)] uppercase hidden sm:inline">
@@ -197,7 +197,7 @@ export function BrandShowcaseSection({
       <div className="pt-4 border-t border-[var(--border-subtle)] space-y-3">
         <div className="flex items-center justify-between gap-2">
           <span className="text-[11.5px] font-bold tracking-[0.1em] tone-gold">
-            在生活的這些時刻，打開 GENSHU · 玄樞
+            在這些時刻，打開玄樞
           </span>
           <span className="font-display-latin text-[11.5px] tracking-[0.16em] text-[var(--text-muted)] uppercase hidden sm:inline">
             Moments of Clarity

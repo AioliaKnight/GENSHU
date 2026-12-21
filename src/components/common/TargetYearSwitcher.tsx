@@ -33,11 +33,11 @@ export function TargetYearSwitcher({
         const y = MAX_TARGET_YEAR - i;
         const rel =
           y === currentYear
-            ? "（今年）"
+            ? "今年"
             : y === currentYear + 1
-            ? "（明年）"
+            ? "明年"
             : y === currentYear - 1
-            ? "（去年）"
+            ? "去年"
             : "";
         return { year: y, label: `${y}${rel}` };
       }),
@@ -57,7 +57,7 @@ export function TargetYearSwitcher({
             ? "reading-well border-[var(--border-subtle)] text-[var(--text-main)]"
             : "bg-[var(--accent-brand-bg)] border-[var(--accent-brand)]/35 tone-brand"
         }`}
-        title={`流年 ${targetYear}（點擊切換年份）`}
+        title={`流年 ${targetYear}，點擊切換`}
       >
         <CalendarDays className="hidden sm:block w-3 h-3 tone-brand shrink-0 pointer-events-none" />
         <span className="text-[11.5px] font-mono font-semibold tabular-nums leading-none pointer-events-none">
@@ -100,7 +100,7 @@ export function TargetYearSwitcher({
             onClick={() => onChangeYear(currentYear)}
             disabled={loading}
             className="text-[11.5px] font-semibold tone-brand hover:underline inline-flex items-center gap-0.5 cursor-pointer disabled:opacity-50"
-            title={`回到今年 (${currentYear})`}
+            title={`回到今年 ${currentYear}`}
           >
             <RotateCcw className="w-2.5 h-2.5" />
             <span>回今年</span>

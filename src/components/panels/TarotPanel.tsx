@@ -1212,7 +1212,7 @@ export function TarotDivinationWorkspace({
                       </div>
                       <div className="flex items-center gap-2 flex-wrap">
                         <span className="text-[11.5px] text-[var(--text-muted)]">
-                          自動保存在本機歷史紀錄，方便日後回顧對照
+                          保存在歷史紀錄，方便日後回顧
                         </span>
                       </div>
                     </div>

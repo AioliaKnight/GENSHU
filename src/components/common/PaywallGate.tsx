@@ -112,7 +112,7 @@ export function PaywallGate({
                       <span className="tier-tag-static">開放體驗期・免費預覽</span>
                     )}
                     <span className="tier-tag-static">
-                      既有檔案與免費功能永久保留，不升級也不會遺失。
+                      不升級，檔案與免費功能都在。
                     </span>
                   </div>
                 </div>
@@ -159,7 +159,7 @@ export function PaywallGate({
                 <span>·</span>
                 <span>隨時可取消</span>
                 <span>·</span>
-                <span>官方安全計費與回復購買</span>
+                <span>官方計費 · 可回復購買</span>
                 <span>·</span>
                 <Link href="/terms#subscriptions" className="tone-brand hover:underline">
                   訂閱條款

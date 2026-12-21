@@ -524,7 +524,7 @@ export function RunesPanel({
               compact
               label="符文要訣"
               title="認識北歐古弗薩克盧恩符文"
-              summary="嚴格遵循北歐古弗薩克正統學術體系（Elder Futhark 24 符）：僅用歷史傳承之 24 古符、排除現代偽造空符，並精準區分「15 可逆符」與「9 對稱不可逆符」。"
+              summary="只用 Elder Futhark 24 古符，不用現代空符；15 枚可逆、9 枚對稱不可逆。"
               details={[
                 "24 枚古弗薩克符文分為三大群組（Aettir）：弗雷亞之組（物質財富與啟動）、海姆達爾之組（變局洗牌與守護）、提爾之組（策略行動與基業傳承）。",
                 "正統符文禮制中，有 9 枚幾何對稱符文（蓋博ᚷ、哈格拉茲ᚺ、諾蒂茲ᚾ、伊薩ᛁ、耶拉ᛃ、伊瓦茲ᛇ、索維羅ᛋ、英格瓦茲ᛜ、達格茲ᛞ）旋轉 180° 仍不變，故永無幾何逆位，僅其餘 15 枚具 Merkstave 逆位。",
@@ -791,7 +791,7 @@ export function RunesPanel({
               <div className="space-y-3 pt-2 border-t border-[var(--border-subtle)]">
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                   <span className="text-[var(--text-secondary)]">
-                    點選下方陣位後，從 24 符石中指定你親手抽出的實體符石（可切換正／逆位）：
+                    選好陣位後，指定你抽出的符石，正／逆位可切換：
                   </span>
                   <button
                     type="button"

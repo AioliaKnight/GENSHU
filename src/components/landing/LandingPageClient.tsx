@@ -48,7 +48,7 @@ const GUIDED_SCENARIOS = [
     code: "01",
     eyebrow: "時機與活盤預測",
     title: "轉職、談薪或創業——今年適合衝刺，還是先蓄力？",
-    desc: "對照八字、紫微與 30 天節奏，標出推進窗口與留白日子。",
+    desc: "對照八字、紫微與 30 天節奏，看何時推進、何時留白。",
     primaryLabel: "體驗活盤實驗室",
     primaryHref: "/living-chart",
     secondaryLabel: "看 45 年運勢線",
@@ -87,7 +87,7 @@ const THREE_STEP_RITUAL = [
     step: "01",
     en: "輸入生日",
     title: "填寫生辰，自動校準真太陽時",
-    desc: "依出生城市校準；時辰不確定時改用不依賴時辰的項目。",
+    desc: "依出生城市校準；不知道時辰也能算。",
   },
   {
     step: "02",
@@ -98,8 +98,8 @@ const THREE_STEP_RITUAL = [
   {
     step: "03",
     en: "活盤校準",
-    title: "隨日常回饋持續校準",
-    desc: "深入各卷，或記錄日常體感校準節奏。",
+    title: "記錄日常，越看越貼近",
+    desc: "記錄日常狀態，讓節奏建議更貼近你。",
   },
 ] as const;
 
@@ -152,7 +152,7 @@ const LANDING_FAQS = [
   },
   {
     q: "八字、紫微跟星座講法不一樣時，該聽哪一邊？",
-    a: "東方看環境與時機，西方看內心與步調。兩邊並排標來源，分歧保留、附註解，不強制統一。",
+    a: "東方看環境與時機，西方看內心與步調。兩邊並排、標明來源，不強制統一。",
   },
   {
     q: "「身弱」「化忌」「空宮」是不是命不好？",
@@ -358,7 +358,7 @@ export function LandingPageClient() {
                   </h1>
 
                   <p className="editorial-prose text-[14.5px] sm:text-[15.5px] text-[var(--text-secondary)] max-w-[54ch]">
-                    以出生時刻與地點實算東西方十套系統，把古籍翻成聽得懂的生活白話——先看懂你的底色與今年節奏，再依需要深入每一卷。
+                    依出生時刻與地點，對照東西方十套系統，用白話看懂你的底色與今年節奏。
                   </p>
                 </div>
 
@@ -389,23 +389,23 @@ export function LandingPageClient() {
                   <span>資料預設留存本機</span>
                 </div>
 
-                {/* Preface + three routes （序廳三動線） */}
+                {/* Three entry routes */}
                 <p className="curator-note text-[13px] max-w-[52ch]">
-                  前言：這裡陳列十套東西方系統。先看結論，再依興趣深入；分歧標明來源，不替你刪掉任何一邊。
+                  十套系統並列，各自標明依據；結論不同也如實保留，由你判斷。
                 </p>
-                <nav aria-label="三條參觀動線" className="grid grid-cols-3 border-y border-[var(--border-subtle)] divide-x divide-[var(--border-subtle)]">
+                <nav aria-label="三個入口" className="grid grid-cols-3 border-y border-[var(--border-subtle)] divide-x divide-[var(--border-subtle)]">
                   {[
                     { no: "一", label: "看我的總覽", href: hasSavedProfile ? "/overview" : "/onboarding" },
                     { no: "二", label: "抽一張塔羅", href: "/tarot" },
                     { no: "三", label: "讀典籍百科", href: "/wiki" },
                   ].map((r) => (
                     <Link key={r.no} href={r.href} className="py-3 px-2 sm:px-4 group">
-                      <span className="exhibit-caption block">動線{r.no}</span>
+                      <span className="exhibit-caption block">入口{r.no}</span>
                       <span className="font-serif-editorial text-sm sm:text-base text-[var(--text-main)] group-hover:tone-brand transition-colors">{r.label}</span>
                     </Link>
                   ))}
                 </nav>
-                <p className="exhibit-caption">{KB_MANIFEST.dbFileCount} 座典籍 · 十脈對照 · 二十專館</p>
+                <p className="exhibit-caption">{KB_MANIFEST.dbFileCount} 部典籍 · 十套對照 · 二十個功能</p>
               </div>
 
               {/* Right 5 Cols: Studio-Consistent Antique-Frame Armillary + Live Dossier Preview */}
@@ -416,7 +416,7 @@ export function LandingPageClient() {
                     <Image src="/brand/vi/pattern/pattern-enso-orbit-celadon.svg" alt="圓相星軌圖紋" fill priority sizes="(max-width: 1024px) 100vw, 40vw" className="object-cover brand-backdrop-day" />
                     <Image src="/brand/vi/pattern/pattern-enso-orbit-obsidian.svg" alt="" aria-hidden="true" fill priority sizes="(max-width: 1024px) 100vw, 40vw" className="object-cover brand-backdrop-night" />
                     <div className="absolute top-0 left-0 px-3 py-1.5 bg-[var(--bg-page)]/94 border-r border-b border-[var(--border-subtle)] rounded-br-[4px] text-[11.5px] font-mono tracking-[0.1em] text-[var(--text-secondary)]">
-                      主展品 · 圓相星軌紋
+                      圓相星軌紋
                     </div>
                   </div>
 
@@ -544,7 +544,7 @@ export function LandingPageClient() {
 
           {/* Minimalist 3-Step Reading Ritual */}
           <details className="exhibit-fold">
-            <summary>參觀方式 · 三步讀懂底色與節奏</summary>
+            <summary>使用方式 · 三步讀懂</summary>
           <div className="relative overflow-hidden rounded-[3px] p-6 sm:p-8 surface-elevated border border-[var(--border-subtle)] space-y-6 mt-3">
             <SongCornerMarks size="sm" />
             <div className="flex items-center justify-between gap-3 flex-wrap">
@@ -552,7 +552,7 @@ export function LandingPageClient() {
                 三步，讀懂你的底色與節奏
               </h3>
               <span className="text-[11.5px] font-mono tracking-[0.14em] uppercase text-[var(--text-muted)]">
-                簡單三步驟
+                三步
               </span>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -610,7 +610,7 @@ export function LandingPageClient() {
 
             {/* Clean Hairline GENSHU / 玄 / 樞 Etymology Strip */}
             <details className="exhibit-fold">
-              <summary>字源展品 · GENSHU／玄／樞</summary>
+              <summary>字源 · GENSHU／玄／樞</summary>
             <div className="grid grid-cols-1 md:grid-cols-3 border-y border-[var(--border-subtle)] divide-y md:divide-y-0 md:divide-x divide-[var(--border-subtle)] mt-2">
               {BRAND_IDENTITY.brandEtymology.items.map((et, idx) => (
                 <div
@@ -656,11 +656,11 @@ export function LandingPageClient() {
                 <SongVermilionChop char="器" />
               </div>
               <h2 className="font-serif-editorial text-2xl sm:text-[32px] font-semibold tracking-[0.03em] leading-snug text-[var(--text-main)]">
-                三件主展品，其餘在目錄裡
+                先看三個重點功能
               </h2>
             </div>
             <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed max-w-md">
-              先看主展品；二十專館收進下方目錄，展開再挑。
+              其餘二十個功能在下方目錄，展開再挑。
             </p>
           </div>
 
@@ -713,10 +713,10 @@ export function LandingPageClient() {
 
           {/* Zero-Horizontal-Scroll 6-Layer Interactive Atlas */}
           <details className="exhibit-fold">
-            <summary>功能目錄 · 二十專館（六層）</summary>
+            <summary>功能目錄 · 二十個功能</summary>
           <div className="relative overflow-hidden surface-card rounded-[3px] p-5 sm:p-7 border border-[var(--border-subtle)] space-y-6 mt-3">
             <SongCornerMarks size="sm" />
-            <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="六層專館分類">
+            <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="功能分類">
               {NAV_GROUPS.map((grp, idx) => {
                 const active = idx === activeLayerIdx;
                 return (
@@ -963,7 +963,7 @@ export function LandingPageClient() {
           <div className="flex items-center gap-2.5 flex-wrap justify-center sm:justify-start">
             <BrandLockup size="sm" variant="seal" />
             <span className="opacity-40">·</span>
-            <span>東西方命理與自我覺察書房（僅供文化與生活參考，非醫療、法律或投資建議）</span>
+            <span>東西方命理與自我覺察書房 · 僅供文化與生活參考</span>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <Link href="/home" className="hover:text-[var(--text-main)] font-medium">

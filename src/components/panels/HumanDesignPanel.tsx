@@ -147,7 +147,7 @@ const CENTERS_META: CenterMeta[] = [
     definedColor: "#bd3c34",
     definedLight: "#e56a60",
     definedDeep: "#8f221b",
-    definedText: "永動機般的生命續航引擎！投入真正熱愛的事會越做越有勁，靠身體直覺回應做選擇。",
+    definedText: "投入真正熱愛的事越做越有勁，靠身體直覺回應做選擇。",
     undefinedText: "你不適合拼長工時苦幹，而是靠策略、洞察與槓桿借力——每天記得在精疲力竭前主動收工休息。",
   },
   {
@@ -606,7 +606,7 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
           backdropMotif="celestial"
         eyebrow="03 · HUMAN DESIGN BODYGRAPH"
         sealLabel="卷九・人類圖譜"
-        title="人類圖原廠能量藍圖 · Human Design"
+        title="人類圖 · Human Design"
         icon={<Fingerprint className="w-4 h-4" />}
         subtitle={`${hd.profile} · ${hd.authority} · ${hd.strategy}`}
         tags={
@@ -616,17 +616,17 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
             <span className="tier-tag-static">{hd.channels.length} 條天賦通道</span>
           </>
         }
-        meta={<span className="tier-meta-item">302.25° 官方輪盤 · 64 閘門 × 36 通道</span>}
+        meta={<span className="tier-meta-item">64 閘門 × 36 通道</span>}
         actions={
           <InfoExplainer
             compact
             label="看圖要訣"
             title="雙色解剖級「人類圖（Human Design BodyGraph）」互動說明書"
-            summary="人體圖已實裝官方 36 條平行通道與紅／黑雙色標記：紅線＝出生前 88° 潛意識設計、墨線＝出生當下意識個性、紅黑斑馬紋＝意識與潛意識雙重接通！"
+            summary="36 條通道，紅／黑雙色：紅線＝出生前 88° 的潛意識設計、墨線＝出生當下的意識個性、紅黑紋＝兩者接通。"
             details={[
               "僅亮半段的線條稱為「懸掛閘門（Hanging Gate）」——代表該潛力會透過對的人或流日過境接通產生火花；雙端接通並帶流動金光者為你的「穩定天賦通道」。",
-              "點擊九大能量中心可檢視有色／空白指南與該中心所有啟動閘門；點擊下方「已接通天賦通道」可即時在人體圖上高亮能量迴路。",
-              "紅黑雙側 26 顆行星閘門皆可點擊，即時展開對應《周易》六十四卦、高頻天賦與低頻提醒。",
+              "點任一能量中心，看有色／空白的差別與已啟動閘門。",
+              "26 顆行星閘門都可點開，看對應卦象、天賦與提醒。",
             ]}
           />
         }
@@ -1395,7 +1395,7 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
             [
               ["guide", "類型與全書圖鑑"],
               ["profile", "人生角色與四箭頭"],
-              ["transits", "流日過境（即時）"],
+              ["transits", "流日過境"],
               ["genekeys", "64 基因天命頻譜"],
               ["gates", "紅黑 26 星閘門明細"],
             ] as const

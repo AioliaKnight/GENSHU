@@ -47,7 +47,7 @@ export function DestinyShareCardModal({
     link.href = previewUrl;
     link.download = `genshu-quote-${theme}-${analysis.meta.targetYear}.png`;
     link.click();
-    toast.success("已下載高解析命格金句分享卡 PNG");
+    toast.success("已下載分享卡");
   };
 
   const handleNativeShare = async () => {
@@ -63,8 +63,8 @@ export function DestinyShareCardModal({
       });
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
         await navigator.share({
-          title: "GENSHU · 玄樞｜東西十脈命格金句卡",
-          text: "我的十脈命格金句卡（GENSHU · 玄樞）",
+          title: "GENSHU · 玄樞｜命格金句卡",
+          text: "我的命格金句卡 · GENSHU 玄樞",
           files: [file],
         });
         return;
@@ -80,7 +80,7 @@ export function DestinyShareCardModal({
       open={open}
       onOpenChange={onOpenChange}
       title="生成命格金句分享卡"
-      description="僅輸出精華金句與核心標籤（保護完整報告隱私），支援一鍵存圖或分享至社群限動"
+      description="只分享金句與標籤，不含完整報告"
       icon={<Sparkles className="w-4 h-4" />}
       maxWidthClass="sm:max-w-lg"
     >
@@ -149,7 +149,7 @@ export function DestinyShareCardModal({
               className="w-full max-w-[340px] rounded-[4px] border border-[var(--border-subtle)]" loading="lazy" decoding="async" />
           ) : (
             <div className="h-[360px] flex items-center justify-center text-xs text-[var(--text-muted)]">
-              正在繪製高解析卡片…
+              正在繪製…
             </div>
           )}
         </div>
@@ -161,7 +161,7 @@ export function DestinyShareCardModal({
             className="min-h-[44px] rounded-[3px] surface-card border border-[var(--border-strong)] text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
           >
             <Download className="w-4 h-4 tone-gold" />
-            下載 PNG 圖檔
+            下載圖片
           </button>
           <button
             type="button"
@@ -169,7 +169,7 @@ export function DestinyShareCardModal({
             className="min-h-[44px] rounded-[3px] btn-imperial text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
           >
             <Share2 className="w-4 h-4" />
-            立即分享卡片
+            分享
           </button>
         </div>
       </div>

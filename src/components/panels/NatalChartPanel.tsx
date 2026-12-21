@@ -213,7 +213,7 @@ export function NatalChartPanel({
               compact
               label="星盤要訣"
               title="西洋本命星盤導覽"
-              summary="點擊圓盤上任一行星，中央相位線會即時高亮與該行星相連的幾何相位（松綠＝和諧順流、硃砂＝突破張力、泥金＝合相強化）。"
+              summary="相位線顏色：松綠＝和諧順流、硃砂＝突破張力、泥金＝合相強化。"
               details={[
                 "星盤依真黃道星曆實算出生瞬間十大行星、真北交點（☊）與逆行狀態（℞），並錨定上升點（ASC）與天頂（MC）。",
                 "外圈為 360° 黃道十二星座刻度環、中圈為整宮制 1–12 宮位環、內圈為行星與相位幾何弦線。",
@@ -584,7 +584,7 @@ export function NatalChartPanel({
           <div className="surface-card rounded-[3px] p-4 space-y-2.5">
             <div className="flex flex-wrap items-center justify-between gap-1.5">
               <div className="text-xs font-bold text-[var(--text-muted)]">
-                十大行星與真北交點落位（點擊切換天文儀焦點）
+                十大行星與真北交點落位
               </div>
               <span className="text-[11.5px] text-[var(--text-muted)]/85">
                 新手三步：先看日月升 → 點行星看白話 → 下方八大頁籤看歲運
@@ -640,7 +640,7 @@ export function NatalChartPanel({
             </p>
           </div>
           <span className="text-xs px-2.5 py-1 rounded-full pill-indigo font-semibold">
-            八大模組分頁精讀
+            八個分頁
           </span>
         </div>
 
@@ -727,7 +727,7 @@ export function NatalChartPanel({
                   </div>
                   <div className="antique-frame rounded-[3px] p-4 space-y-1.5">
                     <div className="font-serif-editorial font-bold text-sm tone-gold">
-                      貳 · 事業變現與福點天賦賽道
+                      貳 · 事業收入與福點天賦
                     </div>
                     {renderStructuredCommentary(deep.masterCommentary.careerAndWealth)}
                   </div>
@@ -848,7 +848,7 @@ export function NatalChartPanel({
                     <div className="surface-elevated rounded-[3px] p-4 sm:p-5 space-y-3 border border-[var(--border-subtle)]">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="font-serif-editorial font-bold text-sm sm:text-base text-[var(--text-main)]">
-                          希臘化古典原典核帳（Ptolemy × Vettius Valens × William Lilly）
+                          希臘化古典原典（Ptolemy × Vettius Valens × William Lilly）
                         </div>
                         <div className="meta-dot-strip">
                           {hellenisticAudit.lotOfFortuneSign && <span>福點：{hellenisticAudit.lotOfFortuneSign}</span>}
@@ -1133,7 +1133,7 @@ export function NatalChartPanel({
                   <div className="flex items-center justify-between flex-wrap gap-2">
                     <div className="font-serif-editorial font-bold text-sm flex items-center gap-1.5">
                       <Grid3X3 className="w-4 h-4 tone-indigo" />
-                      古典占星相位矩陣表（點擊相位符號即時高亮天文儀弦線）
+                      古典占星相位表
                     </div>
                     <span className="text-xs text-[var(--text-muted)]">
                       ☌合 · △拱 · ⚹六分 · □刑 · ☍沖
@@ -1248,7 +1248,7 @@ export function NatalChartPanel({
                 <div className="space-y-2.5">
                   <div className="flex items-center justify-between flex-wrap gap-2">
                     <div className="font-serif-editorial font-bold text-sm tone-gold">
-                      希臘古典阿拉伯點（Hellenistic Lots · 依晝夜宗派自動校正公式）
+                      希臘古典阿拉伯點（Hellenistic Lots · 依晝夜宗派校正）
                     </div>
                     <span className="text-xs px-2.5 py-0.5 rounded-full pill-gold font-semibold">
                       {deep.sect.type === "diurnal" ? "日生盤公式" : "夜生盤反轉公式"}
@@ -1363,7 +1363,7 @@ export function NatalChartPanel({
                         {annualProfection.lordActivationAdvice && (
                           <div className="rounded-[3px] p-3 surface-elevated border-l-2 border-[var(--accent-gold)] space-y-1">
                             <div className="flex items-center justify-between gap-2 flex-wrap text-[11.5px]">
-                              <span className="font-bold tone-gold">年度主星實盤定位（希臘古典歲運推進法）</span>
+                              <span className="font-bold tone-gold">年度主星（希臘古典歲運推進法）</span>
                               {annualProfection.lordNatalHouse && annualProfection.lordNatalSign && (
                                 <span className="font-mono text-xs px-2 py-0.5 rounded-full pill-gold font-semibold">
                                   本命第 {annualProfection.lordNatalHouse} 宮 · {annualProfection.lordNatalSign}
@@ -1404,7 +1404,7 @@ export function NatalChartPanel({
                           靈魂潛能與天賦底色
                         </div>
                         <p className="text-xs sm:text-sm leading-relaxed surface-elevated rounded-[3px] p-3 text-[var(--text-main)]/92">
-                          {vedicNakshatra.gift}（印度古占以「恆星黃道月亮落宿」觀察一個人的內心本能、潛意識情緒與人際磁場，與西洋回歸黃道星盤形成跨維度互補。）
+                          {vedicNakshatra.gift}
                         </p>
                         {(vedicNakshatra.panchang || vedicNakshatra.navamshaMoon || vedicNakshatra.sadeSati) && (
                           <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 pt-1">
@@ -1604,7 +1604,7 @@ export function NatalChartPanel({
               </div>
             ) : (
               <div className="text-[11.5px] surface-elevated rounded-[3px] px-3.5 py-2.5 text-[var(--text-muted)]">
-                ✦ 已掃描全部 15 顆中世紀貝赫尼亞皇家恆星（畢宿五、天狼星、軒轅十四、角宿一、心宿二、織女星、北落師門等，容許度 ≤ 2.2°）：本命主軸星體以純淨行星相位與上方三軸黃道旬度（Decans）主導表現。
+                ✦ 15 顆皇家恆星與你的本命星體沒有緊密相位（容許度 ≤ 2.2°）。
               </div>
             )}
 

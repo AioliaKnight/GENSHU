@@ -140,7 +140,7 @@ export function BaziPanel({
       toast.success(
         mode === "thin"
           ? "已複製「精簡純盤」Markdown，適合直接交給 AI 做純四柱推論"
-          : "已複製「深度厚盤（含神煞、刑沖與五階用神仲裁）」Markdown，可直接貼給 AI 深度解讀"
+          : "已複製完整命盤 Markdown，可貼給 AI 解讀"
       );
       if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
       copyTimerRef.current = setTimeout(() => setCopiedAiMode(null), 2200);
@@ -167,14 +167,14 @@ export function BaziPanel({
               type="button"
               onClick={() => handleCopyAiChart("thick")}
               className="btn-secondary text-xs px-2.5 py-1.5 rounded-[4px] font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors"
-              title="複製完整厚盤（四柱、神煞、刑沖、五階用神仲裁與大運流年）Markdown"
+              title="複製完整命盤 Markdown"
             >
               {copiedAiMode === "thick" ? (
                 <Check className="w-3.5 h-3.5 tone-jade" />
               ) : (
                 <Copy className="w-3.5 h-3.5 tone-gold" />
               )}
-              <span>{copiedAiMode === "thick" ? "已複製厚盤" : "複製厚盤 AI"}</span>
+              <span>{copiedAiMode === "thick" ? "已複製完整命盤" : "複製完整命盤給 AI"}</span>
             </button>
             <button
               type="button"
@@ -193,11 +193,11 @@ export function BaziPanel({
               compact
               label="看盤要訣"
             title="如何同頁合參「子平八字 × 五行通關 × 康熙五格姓名」？"
-            summary="八字定先天格局（扶抑喜用 × 調候寒暖 × 通關橋樑 × 柱內神煞），五行羅盤對應身體養生與現代產業，姓名五格檢驗後天三才與字義五行是否精準補益你的喜用神。"
+            summary="八字看先天格局，五行羅盤對應養生與產業，姓名五格看是否補益你的喜用神。"
             details={[
               "卷首雙核儀表板同步呈現四柱原局、各柱核心神煞、通關藥引與姓名契合評分，全頁已統一扶抑、調候、通關與五格計分口徑，前後零矛盾。",
-              "第一分頁預設展示「古法專業排盤總表（含四柱 × 胎命身三垣 × 柱內神煞）」，可一鍵切換為「精批卡片」檢視逐柱白話詳解。",
-              "點擊柱內任一神煞徽章即可展開原典白話釋義（松石＝吉神護佑、青藍＝動能魅力、硃砂＝張力提醒）。",
+              "第一分頁是排盤總表，可切換為逐柱白話卡片。",
+              "神煞顏色：松石＝吉神護佑、青藍＝動能魅力、硃砂＝張力提醒。",
             ]}
           />
           </div>
@@ -922,9 +922,9 @@ export function BaziPanel({
             <div className="space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2 px-1">
                 <span className="text-xs font-serif-editorial font-bold text-[var(--text-main)]">
-                  進階原典與年度實證核帳
+                  原典與年度對照
                 </span>
-                <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="八字進階核帳切換">
+                <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="八字進階對照切換">
                   <button
                     type="button"
                     role="tab"
@@ -1534,7 +1534,7 @@ export function BaziPanel({
                   className="w-full text-xs py-2.5 px-3 rounded-[3px] surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] font-bold flex items-center justify-center gap-1.5 transition-all"
                 >
                   <Sparkles className="w-3.5 h-3.5 tone-gold" />
-                  <span>前往下方「四柱神煞矩陣 × 56 星辨證」</span>
+                  <span>前往下方「四柱神煞 × 56 星」</span>
                   <ArrowRight className="w-3.5 h-3.5 tone-gold" />
                 </a>
               </div>

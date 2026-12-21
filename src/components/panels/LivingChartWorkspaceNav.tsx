@@ -110,7 +110,7 @@ export const LAB_PILLAR_CATALOG: LabPillarCatalog[] = [
     pillarCode: "02",
     title: "每日驗證",
     shortLabel: "驗證",
-    subtitle: "15 秒微打卡、28 天節氣能量牆與月度預測實測對帳",
+    subtitle: "15 秒打卡、28 天節氣能量牆與月度預測回顧",
     modules: [
       {
         id: "daily-ema",
@@ -130,8 +130,8 @@ export const LAB_PILLAR_CATALOG: LabPillarCatalog[] = [
         id: "forecast-ledger",
         anchorId: "lab-mod-forecast-ledger",
         shortLabel: "月度預測驗證",
-        title: "月度趨勢封存與實測對帳本",
-        badge: "對帳",
+        title: "月度趨勢封存與回顧",
+        badge: "回顧",
       },
     ],
   },
@@ -410,7 +410,7 @@ export function LivingChartWorkspaceNav({
             }`}
           >
             <BookOpen className="h-3.5 w-3.5 shrink-0" />
-            <span>白皮書</span>
+            <span>背後原理</span>
           </button>
 
           {onExportBackup && (
@@ -420,7 +420,7 @@ export function LivingChartWorkspaceNav({
                 setShowDirectory(false);
                 setShowBackupDrawer((v) => !v);
               }}
-              aria-label="本機隱私與資料備份"
+              aria-label="隱私與備份"
               className={`inline-flex items-center justify-center gap-1 rounded-[4px] border px-2.5 py-1.5 text-[11.5px] sm:text-xs font-medium transition-colors cursor-pointer ${
                 showBackupDrawer
                   ? "border-[var(--accent-brand)] bg-[var(--accent-brand-bg)] text-[var(--accent-brand)] font-semibold"
@@ -428,7 +428,7 @@ export function LivingChartWorkspaceNav({
               }`}
             >
               <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
-              <span className="hidden sm:inline">本機備份</span>
+              <span className="hidden sm:inline">備份</span>
             </button>
           )}
         </div>
@@ -441,8 +441,8 @@ export function LivingChartWorkspaceNav({
             <div className="flex items-center gap-2">
               <ShieldCheck className="w-4 h-4 text-[var(--accent-brand)] shrink-0" />
               <span>
-                <strong className="text-[var(--text-main)]">本機隱私保存：</strong>
-                所有打卡、心理作答與校準權重僅存於此裝置瀏覽器，保障個人隱私安全。
+                <strong className="text-[var(--text-main)]">只存在這台裝置：</strong>
+                打卡、作答與校準紀錄都不上傳。
               </span>
             </div>
             <div className="flex flex-wrap items-center gap-1.5">
@@ -497,7 +497,7 @@ export function LivingChartWorkspaceNav({
                     {pillar.pillarCode} · {pillar.title}
                   </span>
                   <span className="text-[11.5px] font-mono text-[var(--text-muted)]">
-                    {pillar.modules.length} 模組 →
+                    {pillar.modules.length} 項工具 →
                   </span>
                 </button>
                 <ul className="space-y-1">

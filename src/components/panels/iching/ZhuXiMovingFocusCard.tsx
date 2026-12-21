@@ -97,7 +97,7 @@ export function ZhuXiMovingFocusCard({
           <div className="flex items-center gap-1.5 text-xs font-bold text-[var(--text-main)]">
             <Sparkles className="w-3.5 h-3.5 tone-gold shrink-0" />
             <span>
-              {compact ? "周易本經・朱熹變爻對應斷辭" : "朱熹變占斷卦焦點（依 0～6 變爻自動取辭）"}
+              {compact ? "周易本經・朱熹變爻對應斷辭" : "朱熹變占斷卦焦點（依變爻數取辭）"}
             </span>
           </div>
           <div className="flex items-center gap-1.5 flex-wrap">

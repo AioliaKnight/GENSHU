@@ -81,7 +81,7 @@ const STYLE_OPTIONS: Array<{
 const RELIEF_OPTIONS: Array<{ id: BindruneMaterialRelief; label: string; desc: string }> = [
   { id: "embossed", label: "立體浮雕燙金", desc: "金屬光澤與微浮雕陰影" },
   { id: "engraved", label: "古石陰刻凹雕", desc: "碑刻凹槽與受光邊緣" },
-  { id: "flat", label: "純粹平面向量", desc: "極簡俐落刺青轉印稿" },
+  { id: "flat", label: "平面線稿", desc: "極簡俐落刺青轉印稿" },
 ];
 
 const FRAME_OPTIONS: Array<{ id: BindruneFrame; label: string }> = [
@@ -421,7 +421,7 @@ export function BindruneStudio({
     a.download = `mingli-bindrune-${selectedRuneIds.join("-")}${transparent ? "-stencil" : ""}.svg`;
     a.click();
     URL.revokeObjectURL(url);
-    triggerFlash(transparent ? "已下載刺青師專用透明向量 SVG" : "已下載護符向量 SVG");
+    triggerFlash(transparent ? "已下載透明 SVG" : "已下載護符 SVG");
   };
 
   const handleDownloadPng = (transparent: boolean) => {
@@ -553,7 +553,7 @@ export function BindruneStudio({
               className="px-3 py-1.5 rounded-[3px] btn-imperial text-xs font-bold cursor-pointer inline-flex items-center gap-1.5 shrink-0"
             >
               <Sparkles className="w-3.5 h-3.5" />
-              依我八字喜用（{initialTargets.join("、")}）一鍵配符
+              依我的喜用（{initialTargets.join("、")}）配符
             </button>
           )}
         </div>
@@ -1019,7 +1019,7 @@ export function BindruneStudio({
                 className="px-2.5 py-2 rounded-[3px] pill-gold border border-[var(--accent-gold)]/60 text-xs font-bold cursor-pointer inline-flex items-center justify-center gap-1.5 hover:opacity-90"
               >
                 <Download className="w-3.5 h-3.5" />
-                刺青向量 SVG
+                刺青 SVG
               </button>
               <button
                 type="button"
@@ -1635,7 +1635,7 @@ export function BindruneStudio({
               <div className="flex items-center justify-between gap-2">
                 <div className="font-serif-editorial font-bold text-xs sm:text-sm flex items-center gap-1.5">
                   <Sparkles className="w-4 h-4 tone-gold" />
-                  十款東西合璧精選符印範本（一鍵套用）
+                  十款符印範本
                 </div>
                 <span className="text-[11.5px] text-[var(--text-muted)]">點擊套用構圖與符文</span>
               </div>

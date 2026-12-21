@@ -259,8 +259,8 @@ export function InteractiveAstrolabeOrb({
           type="button"
           onClick={handleTap}
           whileTap={prefersReduced ? undefined : { scale: 0.92 }}
-          aria-label={cue ? `${cue} — 點擊校準星軌` : "互動天球星軌儀"}
-          title={cue || "點擊觸發星軌共鳴"}
+          aria-label={cue ? `${cue}，點擊互動` : "星軌儀"}
+          title={cue || "點擊互動"}
           className="relative w-full h-full flex items-center justify-center cursor-pointer rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-brand)]"
         >
           {content}

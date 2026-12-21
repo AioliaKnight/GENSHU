@@ -73,13 +73,13 @@ export class PanelErrorBoundary extends React.Component<
           <div className="min-w-0 flex-1 space-y-2">
             <div>
               <span className="pill-brand text-[11.5px] mb-1.5 inline-flex">
-                單頁容錯隔離
+                這一頁暫時出錯
               </span>
               <h3 className="font-serif-editorial font-bold text-base text-[var(--text-main)]">
-                「{this.props.panelName}」暫時發生渲染異常
+                「{this.props.panelName}」暫時無法顯示
               </h3>
               <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed mt-1">
-                其他命盤與功能模組不受影響，你的排盤資料皆完整保留。可先嘗試重新載入本面板，或切換至其他分頁繼續瀏覽。
+                其他功能不受影響，資料完整保留。重新載入，或先看其他頁。
               </p>
             </div>
 
@@ -96,7 +96,7 @@ export class PanelErrorBoundary extends React.Component<
                 className="btn-imperial inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[3px] text-xs font-semibold cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
-                重新載入此模組
+                重新載入
               </button>
               {this.props.onFallbackAction && (
                 <button

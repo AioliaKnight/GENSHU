@@ -237,7 +237,7 @@ export function NameDiceRollerCard({
             </span>
           </div>
           <p className="text-xs text-[var(--text-muted)] leading-relaxed">
-            鎖定姓氏「<strong className="text-[var(--text-main)]">{surname || "林"}</strong>」、八字喜用（<strong className="tone-jade">{xiYong.join("、")}</strong>）與屬{zodiac}避忌字根，可依詩經、楚辭、唐詩、宋詞、經史子集一鍵擲骰連出 6 組實算吉名。
+            鎖定姓氏「<strong className="text-[var(--text-main)]">{surname || "林"}</strong>」、八字喜用（<strong className="tone-jade">{xiYong.join("、")}</strong>）與屬{zodiac}避忌字根，可依詩經、楚辭、唐詩、宋詞擲骰出 6 組名字。
           </p>
         </div>
 

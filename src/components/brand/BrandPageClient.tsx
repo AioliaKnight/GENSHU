@@ -448,7 +448,7 @@ export function BrandPageClient() {
 
               <div className="lg:col-span-5 space-y-4">
                 <figure className="rounded-[3px] overflow-hidden border border-[var(--border-subtle)] surface-card">
-                  <Image src="/brand/vi/pattern/pattern-enso-orbit-sheet-celadon.svg" alt="圓相星軌圖紋展品" width={800} height={600} className="w-full aspect-[4/3] object-cover" />
+                  <Image src="/brand/vi/pattern/pattern-enso-orbit-sheet-celadon.svg" alt="圓相星軌圖紋" width={800} height={600} className="w-full aspect-[4/3] object-cover" />
                   <figcaption className="px-4 py-2.5 border-t border-[var(--border-subtle)]/80 flex items-center justify-between gap-2 text-[11.5px] text-[var(--text-muted)]">
                     <span className="font-mono tracking-[0.14em] tone-gold font-semibold">PLATE I</span>
                     <span className="font-serif-editorial tracking-[0.06em]">圓相星軌紋 · 東西雙鏡</span>
@@ -475,7 +475,7 @@ export function BrandPageClient() {
               </div>
             </div>
 
-            <details className="exhibit-fold mt-10"><summary>展品註解 · 創辦人手記與演進三章</summary>
+            <details className="exhibit-fold mt-10"><summary>展開 · 創辦人手記與演進三章</summary>
 {/* Founder's Study Note */}
             <div className="mt-12 relative surface-card rounded-[3px] p-6 sm:p-8 border border-[var(--border-subtle)] overflow-hidden">
               <span aria-hidden="true" className="pointer-events-none absolute top-0 left-0 w-4 h-4 border-t border-l border-[var(--accent-gold)]/55" />
@@ -518,14 +518,14 @@ export function BrandPageClient() {
               <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
                 <div className="space-y-1">
                   <div className="text-[11.5px] font-mono tracking-[0.2em] uppercase tone-gold font-semibold">
-                    CHRONICLE · 品牌演進三章
+                    品牌演進
                   </div>
                   <h3 className="font-serif-editorial text-lg sm:text-xl font-semibold text-[var(--text-main)]">
-                    從一張安靜的書桌，走到隨你呼吸的當代命理書房
+                    從一張安靜的書桌，到隨身的命理書房
                   </h3>
                 </div>
                 <span className="text-xs text-[var(--text-muted)]">
-                  每一步更新，都回到「準確、溫潤、無壓力」三個起點
+                  準確、溫潤、無壓力
                 </span>
               </div>
 
@@ -584,7 +584,7 @@ export function BrandPageClient() {
             </p>
           </div>
 
-          <details className="exhibit-fold mt-10"><summary>展品註解 · 三種視角與七階</summary>
+          <details className="exhibit-fold mt-10"><summary>展開 · 三種視角與七階</summary>
 {/* 3 Core Editorial Perspectives — Clean Hairline Dividers */}
           <div className="grid grid-cols-1 md:grid-cols-3 border-y border-[var(--border-subtle)] divide-y md:divide-y-0 md:divide-x divide-[var(--border-subtle)]">
             {BRAND_IDENTITY.philosophyPerspectives.map((item, idx) => (
@@ -619,7 +619,7 @@ export function BrandPageClient() {
                 「一命二運三風水，四積陰德五讀書，六名七相」
               </div>
               <p className="text-xs text-[var(--text-muted)]">
-                看清先天格局與後天自主的分層，把力氣放在真正能掌握的地方
+                把力氣放在真正能掌握的地方
               </p>
             </div>
 
@@ -667,13 +667,13 @@ export function BrandPageClient() {
               <div className="relative surface-card rounded-[3px] p-5 border border-[var(--accent-gold)]/45 flex flex-col justify-between gap-3">
                 <div className="space-y-2">
                   <div className="text-[11.5px] font-mono tracking-[0.16em] uppercase tone-gold font-semibold">
-                    SYNTHESIS · 總綱
+                    總綱
                   </div>
                   <h4 className="font-serif-editorial text-base font-semibold text-[var(--text-main)] leading-snug">
                     先天給出座標，後天由你掌舵
                   </h4>
                   <p className="text-xs leading-[1.82] text-[var(--text-secondary)]">
-                    七階之中，真正握在自己手上的修身與環境調適占了絕大多數。看懂命與運，是為了讓每一步走得更從容篤定。
+                    多數時候，改變來自修身與環境。看懂命與運，是為了走得更從容。
                   </p>
                 </div>
                 <div className="pt-2.5 border-t border-[var(--border-subtle)]/70 flex items-center justify-between text-[11.5px] font-serif-editorial tone-brand font-semibold">
@@ -701,7 +701,7 @@ export function BrandPageClient() {
                 </h2>
               </div>
               <p className="text-xs sm:text-sm text-[var(--text-muted)] max-w-md leading-[1.85]">
-                從天文計算、典籍詮釋到隱私保存，這五項原則貫穿玄樞的每一個頁面。
+                這五項原則，貫穿玄樞每個頁面。
               </p>
             </div>
 
@@ -770,15 +770,15 @@ export function BrandPageClient() {
                 05 · 實際用途
               </div>
               <h2 className="font-serif-editorial text-2xl sm:text-[32px] font-semibold tracking-[0.03em] leading-snug">
-                什麼時候打開玄樞，最能幫上你的忙？
+                什麼時候打開玄樞？
               </h2>
             </div>
             <p className="text-xs sm:text-sm text-[var(--text-secondary)] max-w-md leading-[1.85]">
-              從生涯轉折到日常決策，都有對應工具。
+              從生涯轉折到日常決策，都有工具可用。
             </p>
           </div>
 
-          <details className="exhibit-fold mt-10"><summary>展品註解 · 日常情境與東西分工</summary>
+          <details className="exhibit-fold mt-10"><summary>展開 · 日常情境與東西分工</summary>
 {/* 5 Everyday Moments — Rhythmic 2+3 Editorial Bento */}
           <div className="grid grid-cols-1 md:grid-cols-6 gap-4">
             {BRAND_IDENTITY.lifestyleMoments.map((moment, idx) => (
@@ -820,7 +820,7 @@ export function BrandPageClient() {
                   { label: "子平八字", href: "/bazi" },
                   { label: "紫微斗數", href: "/ziwei" },
                   { label: "易經梅花", href: "/iching" },
-                  { label: "奇門・六壬（工具館）", href: "/tools" },
+                  { label: "奇門・六壬", href: "/tools" },
                   { label: "京房六爻", href: "/liuyao" },
                 ].map((m) => (
                   <Link
@@ -872,14 +872,14 @@ export function BrandPageClient() {
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
                 <div className="space-y-2 max-w-2xl">
                   <div className="eyebrow-editorial">
-                    06 · 書房三靈獸
+                    06 · 三位夥伴
                   </div>
                   <h2 className="font-serif-editorial text-2xl sm:text-[32px] font-semibold tracking-[0.03em] leading-snug">
-                    看盤之外，三位陪你過日子的書房夥伴
+                    三位陪你過日子的夥伴
                   </h2>
                 </div>
                 <p className="text-xs sm:text-sm text-[var(--text-muted)] max-w-md leading-[1.85]">
-                  三位書房夥伴，陪你把命盤讀得輕鬆一點。
+                  陪你把命盤讀得輕鬆一點。
                 </p>
               </div>
 
@@ -895,7 +895,7 @@ export function BrandPageClient() {
                         <div className="w-16 h-16 rounded-[3px] surface-elevated border border-[var(--border-subtle)] flex items-center justify-center shrink-0 overflow-hidden p-1.5">
                           <img
                             src={m.avatarSrc}
-                            alt={`${m.nameZh}（${m.species}）`}
+                            alt={`${m.nameZh} · ${m.species}`}
                             className="w-full h-full object-contain"
                             loading="lazy"
                             decoding="async"
@@ -931,7 +931,7 @@ export function BrandPageClient() {
               </div>
             </div>
 
-            <details className="exhibit-fold mt-10"><summary>展品註解 · 誰適合使用</summary>
+            <details className="exhibit-fold mt-10"><summary>展開 · 誰適合使用</summary>
 {/* Target Audiences */}
             <div className="space-y-5">
               <div className="text-[11.5px] font-mono tracking-[0.2em] uppercase text-[var(--text-muted)]">
@@ -973,7 +973,7 @@ export function BrandPageClient() {
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
                 <div className="space-y-2 max-w-2xl">
                   <div className="text-[11.5px] font-mono tracking-[0.2em] uppercase tone-gold font-semibold">
-                    07 · 視覺識別與宋瓷美學
+                    07 · 視覺識別
                   </div>
                   <h2 className="font-serif-editorial text-2xl sm:text-[32px] font-semibold tracking-[0.03em] leading-snug">
                     {BRAND_IDENTITY.aestheticCharter.title}
@@ -989,7 +989,7 @@ export function BrandPageClient() {
                 <div className="lg:col-span-5 surface-card rounded-[3px] p-6 sm:p-7 border border-[var(--border-subtle)] flex flex-col justify-between gap-6">
                   <div className="flex items-center justify-between gap-3">
                     <span className="text-[11.5px] font-mono tracking-[0.16em] uppercase tone-gold font-semibold">
-                      EMBLEM · 品牌徽印解構
+                      EMBLEM · 品牌徽印
                     </span>
                     <button
                       type="button"
@@ -1019,7 +1019,7 @@ export function BrandPageClient() {
                   </div>
 
                   <p className="text-xs leading-[1.85] text-[var(--text-secondary)] pt-3 border-t border-[var(--border-subtle)]/70">
-                    外環取宋代書畫「一筆圓相」，象徵在變動裡仍能圓融自守；內核融合陰陽太極的呼吸弧線，提醒順境與逆境本是一體兩面，懂得以靜制動，心就能穩在樞軸之上。
+                    外環取「一筆圓相」，內核是陰陽太極：變動裡，也能穩住自己。
                   </p>
                 </div>
 
@@ -1027,10 +1027,10 @@ export function BrandPageClient() {
                 <div className="lg:col-span-7 surface-card rounded-[3px] p-6 sm:p-7 border border-[var(--border-subtle)] flex flex-col justify-between gap-5">
                   <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
                     <span className="text-[11.5px] font-mono tracking-[0.16em] uppercase tone-brand font-semibold">
-                      PALETTE · 宋瓷六韻
+                      PALETTE · 六種顏色
                     </span>
                     <span className="text-xs text-[var(--text-muted)]">
-                      零高飽和螢光色・全站純平面零陰影
+                      低飽和、安靜好讀
                     </span>
                   </div>
 
@@ -1093,7 +1093,7 @@ export function BrandPageClient() {
               {/* Brand Ecosystem Sanctuaries */}
               <div className="space-y-4">
                 <div className="text-[11.5px] font-mono tracking-[0.2em] uppercase text-[var(--text-muted)]">
-                  玄樞書房雙館版圖
+                  兩個入口
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {BRAND_IDENTITY.brandSanctuaries.map((sanc) => (
@@ -1124,15 +1124,15 @@ export function BrandPageClient() {
                 </div>
               </div>
 
-              <details className="exhibit-fold mt-10"><summary>資產下載 · 向量母檔</summary>
+              <details className="exhibit-fold mt-10"><summary>展開品牌素材</summary>
 {/* VI Asset Gallery + Downloads (public/brand/vi) */}
               <div className="space-y-5">
                 <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
                   <span className="text-[11.5px] font-mono tracking-[0.2em] uppercase tone-brand font-semibold">
-                    VI ASSETS · 品牌資產下載
+                    品牌素材下載
                   </span>
                   <span className="text-xs text-[var(--text-muted)]">
-                    向量母檔，媒體與合作露出請直接取用，勿重打字標或改色
+                    媒體與合作露出可直接取用，請勿改色或重打字標。
                   </span>
                 </div>
                 {VI_ASSET_GROUPS.map((group) => (
@@ -1181,10 +1181,10 @@ export function BrandPageClient() {
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
                 <div className="space-y-2 max-w-2xl">
                   <div className="eyebrow-editorial">
-                    08 · 受眾情境與常見問答
+                    08 · 常見問答
                   </div>
                   <h2 className="font-serif-editorial text-2xl sm:text-[32px] font-semibold tracking-[0.03em] leading-snug text-[var(--text-main)]">
-                    依你此刻的生活情境，找到最直接的解答
+                    依你此刻的情境，找到解答
                   </h2>
                 </div>
                 <div className="flex items-center gap-2">
@@ -1289,7 +1289,7 @@ export function BrandPageClient() {
 
                     <div className="lg:col-span-5 lg:border-l lg:border-[var(--border-subtle)]/80 lg:pl-6 space-y-3">
                       <div className="text-[11.5px] font-mono tracking-[0.16em] uppercase text-[var(--text-muted)] font-semibold">
-                        推薦閱讀動線
+                        推薦下一步
                       </div>
                       <div className="flex flex-wrap items-center gap-2">
                         {activeTaGroup.recommendedPath.map((step, sIdx) => (
@@ -1361,10 +1361,10 @@ export function BrandPageClient() {
                 <span aria-hidden="true" className="h-px w-8 bg-gradient-to-l from-transparent to-[var(--accent-gold)]/65" />
               </div>
               <h2 className="font-serif-editorial text-2xl sm:text-3xl font-semibold tracking-[0.05em] text-[var(--text-main)]">
-                走進你的隨身自我覺察書房
+                開始看你的命盤
               </h2>
               <p className="text-xs sm:text-sm text-[var(--text-secondary)] max-w-xl mx-auto leading-[1.9]">
-                免註冊、無干擾彈窗。輸入生辰，或直接抽牌。
+                免註冊。輸入生辰，或直接抽牌。
               </p>
               <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
                 <Link

@@ -593,7 +593,7 @@ export function BaziShenShaExplorer({
                     </div>
                   ) : (
                     <div className="text-xs text-[var(--text-muted)] leading-relaxed">
-                      典籍瀏覽模式（本盤原局未命中此星，遇大運／流年逢對應地支時仍可引動）
+                      典籍瀏覽・本盤未命中，遇大運／流年仍可引動
                     </div>
                   )}
                 </div>
@@ -629,7 +629,7 @@ export function BaziShenShaExplorer({
                       >
                         <div className="flex items-center justify-between gap-2 flex-wrap">
                           <div className="text-xs font-bold tone-gold">
-                            ▸ {m.pillar}實盤意涵：{m.meaning}
+                            ▸ {m.pillar}意涵：{m.meaning}
                           </div>
                           <span className={`tag-slip font-bold ${tagClass}`}>
                             {contextual.verdictTag}

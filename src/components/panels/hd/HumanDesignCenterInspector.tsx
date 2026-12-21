@@ -306,7 +306,7 @@ export function HumanDesignCenterInspector({
         <div className="pt-2.5 border-t border-[var(--border-subtle)] space-y-2.5">
           <div className="flex items-center justify-between gap-2 flex-wrap">
             <div className="text-[11.5px] font-bold text-[var(--text-muted)]">
-              本中心已啟動閘門（點擊立即展開易經卦與天賦解讀）：
+              本中心已啟動閘門：
             </div>
             <button
               type="button"

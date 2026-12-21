@@ -293,7 +293,7 @@ export function HumanDesignGuideSection({
           <div className="rounded-[3px] border border-[var(--border-subtle)] overflow-hidden">
             <div className="px-3.5 py-2 surface-elevated border-b border-[var(--border-subtle)] flex items-center justify-between gap-2">
               <span className="font-serif-editorial font-bold text-xs text-[var(--text-main)]">
-                五大能量類型速查對照表（點擊任一列切換上方詳解）
+                五大能量類型對照
               </span>
               <span className="text-[11.5px] text-[var(--text-muted)]">適合快速比對伴侶與團隊</span>
             </div>
@@ -467,7 +467,7 @@ export function HumanDesignGuideSection({
                 九大能量中心總覽（已定義 {hd.definedCenters.length} 處 · 空白開放 {9 - hd.definedCenters.length} 處）
               </div>
               <span className="text-xs text-[var(--text-muted)]">
-                有色＝穩定輸出 ｜ 空白＝高敏吸收智慧（點擊可同步定位人體圖）
+                有色＝穩定輸出 ｜ 空白＝高敏吸收
               </span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">

@@ -300,7 +300,7 @@ export function LuopanCompassDial({
       {mounted && sensorMode === "sim" && (
         <div className="w-full rounded-[3px] px-3 py-2 surface-card border border-[var(--border-subtle)] text-[11.5px] flex items-center justify-between gap-2 z-10">
           <span className="text-[var(--text-muted)]">
-            目前為手動模擬預覽（滑動盤面或點場景卡即可切換）
+            手動預覽
           </span>
           <button
             type="button"
@@ -313,7 +313,7 @@ export function LuopanCompassDial({
       )}
       {mounted && sensorMode === "unsupported" && (
         <div className="w-full rounded-[3px] px-3 py-1.5 surface-card/75 border border-[var(--border-subtle)] text-[11.5px] text-[var(--text-muted)] flex items-center justify-between gap-2 z-10">
-          <span>預設開啟手機感測｜偵測為桌機環境，已自動切為互動模擬轉盤</span>
+          <span>桌機環境，改用手動轉盤</span>
           <button
             type="button"
             onClick={onOpenSensorHelp}

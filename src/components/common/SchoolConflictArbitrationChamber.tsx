@@ -41,14 +41,14 @@ export function SchoolConflictArbitrationChamber({
               仲裁
             </span>
             <h3 className="font-serif-editorial text-base sm:text-lg font-bold tracking-[0.03em]">
-              跨派系衝突圖譜與仲裁室
+              不同流派，分歧在哪
             </h3>
             <span className={`tag-verdict ${toneForCategory(report.dominantConflictType)}`}>
-              主軸：{report.dominantConflictType}
+              {report.dominantConflictType}
             </span>
           </div>
           <p className="text-xs text-[var(--text-muted)] leading-relaxed">
-            不同命理派系觀測維度各異；把看似矛盾的訊號攤開對話，往往藏著這張命盤最關鍵的避險與破局密碼。
+            各派看的角度不同。攤開分歧，常能找到關鍵提醒。
           </p>
         </div>
         <div className="surface-elevated rounded-[3px] px-3.5 py-2 border border-[var(--border-subtle)] text-right shrink-0">
@@ -62,14 +62,14 @@ export function SchoolConflictArbitrationChamber({
       {/* Executive Arbitration Summary */}
       <div className="editorial-callout callout-brand text-[13px] leading-[1.82] text-[var(--text-main)]">
         <strong className="font-serif-editorial font-bold tone-brand mr-1.5">
-          ▸ 總覽分層裁決：
+          分層看：
         </strong>
         {report.executiveArbitration}
       </div>
 
       {/* Selector Tabs for Detected Conflicts */}
       {report.conflicts.length > 1 && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2" role="tablist" aria-label="已偵測派系衝突切換">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2" role="tablist" aria-label="切換分歧">
           {report.conflicts.map((item) => {
             const isSel = item.id === active.id;
             return (
@@ -117,7 +117,7 @@ export function SchoolConflictArbitrationChamber({
           </div>
           <div className="flex items-center gap-1.5 flex-wrap">
             <span className="text-[11.5px] font-mono font-bold px-2.5 py-0.5 rounded-full pill-cinnabar">
-              {active.severityLabel}（{active.severity}/100）
+              {active.severityLabel} · {active.severity}/100
             </span>
           </div>
         </div>
@@ -128,7 +128,7 @@ export function SchoolConflictArbitrationChamber({
             <div className="font-bold tone-jade text-xs">{active.schoolAName}</div>
             {true && (
               <div className="text-[11.5px] px-2.5 py-1.5 rounded-[4px] surface-card border border-[var(--border-subtle)] text-[var(--text-main)] font-medium">
-                實算依據：{active.evidenceA}
+                依據：{active.evidenceA}
               </div>
             )}
             <p className="leading-[1.78] text-[var(--text-secondary)]">{active.schoolAVoice}</p>
@@ -138,7 +138,7 @@ export function SchoolConflictArbitrationChamber({
             <div className="font-bold tone-cinnabar text-xs">{active.schoolBName}</div>
             {true && (
               <div className="text-[11.5px] px-2.5 py-1.5 rounded-[4px] surface-card border border-[var(--border-subtle)] text-[var(--text-main)] font-medium">
-                實算依據：{active.evidenceB}
+                依據：{active.evidenceB}
               </div>
             )}
             <p className="leading-[1.78] text-[var(--text-secondary)]">{active.schoolBVoice}</p>
@@ -148,7 +148,7 @@ export function SchoolConflictArbitrationChamber({
         {/* Arbitration Rule & Dual-Track Action (Always Visible for Actionability) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 text-[12.5px]">
           <div className="lg:col-span-5 editorial-callout callout-gold space-y-1.5">
-            <div className="font-bold text-xs tone-gold">分層裁決（誰管短期・誰管長期）</div>
+            <div className="font-bold text-xs tone-gold">短期看誰、長期看誰</div>
             <p className="leading-[1.75] text-[var(--text-main)]/92">{active.arbitrationRule}</p>
             <div className="flex flex-wrap gap-1.5 pt-1 text-[11.5px]">
               <span className="px-2 py-0.5 rounded surface-card border border-[var(--border-subtle)]">
@@ -163,7 +163,7 @@ export function SchoolConflictArbitrationChamber({
           <div className="lg:col-span-7 editorial-callout callout-jade space-y-1.5">
             <div className="font-bold text-xs tone-jade flex items-center gap-1.5">
               <Sparkles className="w-3.5 h-3.5 shrink-0" />
-              化解衝突的雙軌實戰策略
+              怎麼化解
             </div>
             <p className="leading-[1.8] text-[var(--text-main)]/94">{active.dualTrackAction}</p>
           </div>
@@ -172,9 +172,9 @@ export function SchoolConflictArbitrationChamber({
         {/* Progressive Drawer: Methodology Breakdown + Real-Life Feeling + Evidence */}
         {!compact && (
           <ProgressiveDrawer
-            title="深度拆解：為何兩派說法相反、現實生活體感與實算核帳"
+            title="為何兩派說法相反"
             subtitle={active.realLifeFeeling}
-            badge="方法論 × 體感"
+            badge="依據 × 體感"
             icon={<Scale className="w-4 h-4 tone-indigo" />}
             syncOpen={false}
           >
@@ -194,14 +194,14 @@ export function SchoolConflictArbitrationChamber({
               <div className="surface-card rounded-[3px] p-3.5 border border-[var(--border-subtle)] space-y-1">
                 <div className="font-bold text-xs tone-indigo flex items-center gap-1.5">
                   <Scale className="w-3.5 h-3.5 shrink-0" />
-                  為何兩派說法會相反（方法論拆解）
+                  為何說法相反
                 </div>
                 <p className="leading-[1.78] text-[var(--text-secondary)]">{active.whyTheyDisagree}</p>
               </div>
               <div className="surface-card rounded-[3px] p-3.5 border border-[var(--border-subtle)] space-y-1">
                 <div className="font-bold text-xs tone-gold flex items-center gap-1.5">
                   <ShieldAlert className="w-3.5 h-3.5 shrink-0" />
-                  在現實生活中的真實體感
+                  生活中會怎麼感覺
                 </div>
                 <p className="leading-[1.78] text-[var(--text-secondary)]">{active.realLifeFeeling}</p>
               </div>

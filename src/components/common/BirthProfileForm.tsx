@@ -133,7 +133,7 @@ export function BirthProfileForm({
     const cal = p.calendarType || "solar";
     const parsedDate = parseManualBirthDate(quickEditDate, cal, maxBirthYear);
     if (!parsedDate) {
-      setQuickEditError("生日格式有誤（支援 1992-08-18、19920818、民81/8/18）");
+      setQuickEditError("生日格式有誤，如 1992-08-18");
       return;
     }
     let nextTime = p.time || "12:00";
@@ -141,7 +141,7 @@ export function BirthProfileForm({
     if (!quickEditUnknownTime) {
       parsedTime = parseManualBirthTime(quickEditTime);
       if (!parsedTime) {
-        setQuickEditError("時間格式有誤（支援 09:30 或 0930）");
+        setQuickEditError("時間格式有誤，如 09:30");
         return;
       }
       nextTime = parsedTime.normalized;
@@ -265,7 +265,7 @@ export function BirthProfileForm({
     const [y, m, d] = p.date.split("-").map(Number);
     const [hh, mm] = p.time.split(":").map(Number);
     onChange({
-      name: `${p.name} (副本)`,
+      name: `${p.name} 副本`,
       formerName: p.formerName || "",
       profileTag: p.tag || "夥伴",
       note: p.note || "",
@@ -281,7 +281,7 @@ export function BirthProfileForm({
       cityIdx: p.cityIdx < CITY_PRESETS.length ? p.cityIdx : 0,
     });
     setStudioTab("create");
-    toast.info(`已複製「${p.name}」為新草稿，可微調時辰或姓名比較`);
+    toast.info(`已複製「${p.name}」`);
   };
 
   const handleCycleTag = (p: SavedProfileItem) => {
@@ -302,7 +302,7 @@ export function BirthProfileForm({
         <div
           className="grid grid-cols-3 gap-1 p-1 rounded-[3px] segmented-track text-xs"
           role="tablist"
-          aria-label="命造設定與收藏分頁"
+          aria-label="命盤設定"
         >
           <button
             type="button"
@@ -331,7 +331,7 @@ export function BirthProfileForm({
             }`}
           >
             <Star className="w-3.5 h-3.5 shrink-0" />
-            <span>收藏命造庫</span>
+            <span>收藏</span>
             <span
               className={`text-[11.5px] font-mono px-1.5 py-0.5 rounded-full ${
                 studioTab === "saved"
@@ -398,21 +398,21 @@ export function BirthProfileForm({
                   </div>
                   <div className="text-[11.5px] font-mono text-[var(--text-muted)] mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5">
                     <span>
-                      {state.calendarType === "lunar" ? `農曆${state.isLeapMonth ? "(閏)" : ""}` : "陽曆"}{" "}
+                      {state.calendarType === "lunar" ? `農曆${state.isLeapMonth ? "閏" : ""}` : "陽曆"}{" "}
                       {currentDateStr}
-                      {state.year >= 1912 ? `（民${state.year - 1911} · ${getYearGanZhi(state.year).ganZhi}${getYearGanZhi(state.year).zodiac}）` : ""}
+                      {state.year >= 1912 ? `· 民${state.year - 1911} ${getYearGanZhi(state.year).ganZhi}${getYearGanZhi(state.year).zodiac}` : ""}
                     </span>
                     <span>·</span>
                     <span>
                       {state.unknownTime
-                        ? "時辰待定（三柱模式）"
-                        : `${currentTimeStr}（${SHICHEN_BUTTONS[activeShichenIdx]?.label}）`}
+                        ? "時辰待定"
+                        : `${currentTimeStr} · ${SHICHEN_BUTTONS[activeShichenIdx]?.label}`}
                     </span>
                     <span>·</span>
                     <span>{formatShortCity(state.cityIdx)}</span>
                     <span>·</span>
                     <span className="tone-cinnabar font-bold">
-                      {state.targetYear} {getYearGanZhi(state.targetYear).ganZhi}流年（虛歲 {Math.max(1, state.targetYear - state.year + 1)}）
+                      {state.targetYear} {getYearGanZhi(state.targetYear).ganZhi}流年 · 虛歲 {Math.max(1, state.targetYear - state.year + 1)}
                     </span>
                   </div>
                 </div>
@@ -423,7 +423,7 @@ export function BirthProfileForm({
                   type="button"
                   onClick={handleStartBlankDraft}
                   className="px-2.5 py-1.5 rounded-[3px] surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-[11.5px] font-bold inline-flex items-center gap-1 cursor-pointer transition-colors"
-                  title="清空姓名與備註，快速建立新親友或客戶命造"
+                  title="新增一組"
                 >
                   <Plus className="w-3.5 h-3.5 tone-gold" />
                   新增空白
@@ -449,7 +449,7 @@ export function BirthProfileForm({
               type="button"
               onClick={onSaveProfile}
               className="px-3.5 py-2.5 rounded-[3px] surface-elevated border border-[var(--border-strong)]/60 hover:border-[var(--accent-gold)] flex items-center gap-1.5 text-xs font-bold cursor-pointer transition-colors shrink-0"
-              title={matchingSavedProfile ? "更新此已收藏命造的資料" : "收藏此命造至本機命造庫"}
+              title={matchingSavedProfile ? "更新收藏" : "收藏到本機"}
             >
               {matchingSavedProfile ? (
                 <>
@@ -484,11 +484,11 @@ export function BirthProfileForm({
           {/* Collection Header Bar: Quota + New Chart CTA */}
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="font-serif-editorial font-bold text-sm">我的命造收藏庫</span>
+              <span className="font-serif-editorial font-bold text-sm">收藏命造庫</span>
               {isUnlimitedProfiles ? (
                 <span className="tag-slip pill-jade text-xs">
                   <Crown className="w-3 h-3" />
-                  無限收藏（{savedProfiles.length} 組）
+                  收藏 {savedProfiles.length} 組
                 </span>
               ) : (
                 <span className="tag-slip pill-gold text-xs">
@@ -501,7 +501,7 @@ export function BirthProfileForm({
                   onClick={onUpgradeClick}
                   className="text-xs font-bold tone-cinnabar hover:underline cursor-pointer"
                 >
-                  解鎖 30 組親友／客戶庫 →
+                  解鎖 30 組收藏 →
                 </button>
               )}
             </div>
@@ -604,7 +604,7 @@ export function BirthProfileForm({
               <div className="space-y-1">
                 <div className="font-serif-editorial font-bold text-sm">尚未收藏任何命造檔案</div>
                 <p className="text-[11.5px] text-[var(--text-muted)] max-w-sm mx-auto leading-relaxed">
-                  建立自己、伴侶、家人或事業夥伴的生辰檔案後，即可在此一鍵切換十脈盤面，並直接帶入東西三脈雙人合盤。
+                  建立檔案後可一鍵切換，也能帶入雙人合盤。
                 </p>
               </div>
               <button
@@ -613,7 +613,7 @@ export function BirthProfileForm({
                 className="px-4 py-2 rounded-[3px] btn-imperial font-bold inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <Plus className="w-4 h-4" />
-                建立第一組命造
+                建立第一組
               </button>
             </div>
           ) : sortedFilteredProfiles.length === 0 ? (
@@ -627,7 +627,7 @@ export function BirthProfileForm({
                 }}
                 className="text-[11.5px] font-bold tone-gold hover:underline cursor-pointer"
               >
-                重設篩選條件
+                重設篩選
               </button>
             </div>
           ) : (
@@ -742,7 +742,7 @@ export function BirthProfileForm({
                       <div className="surface-elevated rounded-[3px] px-2.5 py-2 space-y-1 text-[11.5px]">
                         <div className="font-mono flex items-center justify-between gap-2">
                           <span className="font-semibold text-[var(--text-main)]">
-                            {p.calendarType === "lunar" ? `農曆${p.isLeapMonth ? "(閏)" : ""}` : "陽曆"} {p.date}
+                            {p.calendarType === "lunar" ? `農曆${p.isLeapMonth ? "閏" : ""}` : "陽曆"} {p.date}
                           </span>
                           <div className="flex items-center gap-1.5">
                             <span className="text-[var(--text-muted)]">
@@ -753,7 +753,7 @@ export function BirthProfileForm({
                                 type="button"
                                 onClick={() => startQuickEditProfile(p)}
                                 className="px-1.5 py-0.5 rounded-md surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-[11.5px] font-sans font-semibold tone-gold cursor-pointer"
-                                title="直接在卡片手動修改生日與出生時間"
+                                title="快速修改生日與時間"
                               >
                                 快改
                               </button>

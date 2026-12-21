@@ -27,13 +27,13 @@ interface PricingModalProps {
 }
 
 const COMPARE_ROWS: { label: string; free: string; pro: string; master: string }[] = [
-  { label: "原廠總論・六維雷達・宋版命格分享卡", free: "完整開放", pro: "完整開放", master: "完整開放" },
-  { label: "東西十脈交叉印證矩陣", free: "前 3 大維度", pro: "全部 6 維＋分歧解析", master: "全部 6 維＋原典權重明細" },
+  { label: "總論・六維雷達・分享卡", free: "完整開放", pro: "完整開放", master: "完整開放" },
+  { label: "東西十套交叉對照", free: "前 3 大維度", pro: "全部 6 維＋分歧解析", master: "全部 6 維＋依據明細" },
   { label: "偉特塔羅・卡巴拉生命之樹・北歐 24 盧恩", free: "完整開放", pro: "完整開放", master: "完整開放＋顧問解析模式" },
   { label: "五行開運水晶・符印鎖屏・康熙命名工坊", free: "完整開放", pro: "完整開放", master: "完整開放＋高解析交付" },
-  { label: "未來三年年度藍圖 × 四季攻守曆 × 財官節奏", free: "—", pro: "完整專卷", master: "完整專卷" },
+  { label: "未來三年藍圖 × 四季節奏", free: "—", pro: "完整", master: "完整" },
   { label: "六大人生專論", free: "性格・事業・健康・貴人", pro: "六大專論全開", master: "六大專論全開" },
-  { label: "八字經典原典詳批・45 年人生運勢曲線", free: "近 7 年預覽", pro: "45 年完整全圖", master: "45 年完整全圖" },
+  { label: "八字詳批・45 年運勢曲線", free: "近 7 年預覽", pro: "45 年完整", master: "45 年完整" },
   { label: "紫微三代疊宮・雙人三脈合盤・7 日專屬擇吉", free: "基礎命盤", pro: "完整解鎖", master: "完整解鎖" },
   { label: "親友與客戶檔案庫・自訂署名命書匯出", free: "2 組檔案", pro: "無限親友檔案", master: "完整顧問工作台與署名命書" },
 ];
@@ -60,12 +60,12 @@ export function PricingModal({
   const handleRestorePurchases = () => {
     if (currentTier !== "free") {
       setNotice(
-        `已確認「${currentTier === "master" ? "顧問旗艦版 Master" : "深度覺察版 Pro"}」方案生效中。更換裝置時，於原訂購平台登入同一帳號即可同步權益。`
+        `「${currentTier === "master" ? "Master" : "Pro"}」生效中。換裝置時登入同一帳號即可同步。`
       );
       return;
     }
     setNotice(
-      "未偵測到本機有效訂閱紀錄。若您曾透過 App Store、Google Play 或原訂購帳號購買，請確認登入相同商店帳號後重試，或前往支援中心查詢回復購買步驟。"
+      "找不到訂閱紀錄。請確認登入原購買帳號後重試，或到支援中心看回復購買步驟。"
     );
   };
 
@@ -100,7 +100,7 @@ export function PricingModal({
       onSelectTier(data.activatedTier || tier);
       setNotice(
         data.message ||
-          `已啟用「${tier === "master" ? "顧問旗艦版 Master" : "深度覺察版 Pro"}」，全卷深度解析已解鎖。`
+          `已啟用「${tier === "master" ? "Master" : "Pro"}」，深度解析已解鎖。`
       );
     } catch (err) {
       if (err instanceof DOMException && err.name === "AbortError") return;
@@ -116,8 +116,8 @@ export function PricingModal({
       onOpenChange={(next) => {
         if (!next) onClose();
       }}
-      title="GENSHU | 玄樞 · 會員與顧問方案"
-      description="基礎功能免費開放。需要更長遠的時間軸推演、深度合盤與顧問工具時，再依需求升級。"
+      title="會員方案"
+      description="基礎功能免費。需要深度解析時再升級。"
       icon={<BrandEmblem size={22} variant="seal" />}
       maxWidthClass="sm:max-w-4xl"
       contentClassName="max-h-[92dvh]"
@@ -128,7 +128,7 @@ export function PricingModal({
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[var(--text-muted)]">
             <span className="inline-flex items-center gap-1.5 font-semibold text-[var(--text-main)]">
               <Sparkles className="w-3.5 h-3.5 tone-brand" />
-              天文曆法校準・{KB_MANIFEST.dbFileCount} 部東西方經典
+              {KB_MANIFEST.dbFileCount} 部東西方典籍
             </span>
             <span className="inline-flex items-center gap-1">
               <Lock className="w-3 h-3 tone-brand" />
@@ -147,14 +147,14 @@ export function PricingModal({
               className="text-[11.5px] tone-brand font-bold inline-flex items-center gap-1 cursor-pointer hover:underline"
             >
               <Info className="w-3.5 h-3.5" />
-              開放體驗說明
+              體驗說明
             </button>
           )}
         </div>
 
         {showSandboxHint && !enforced && (
           <div className="text-xs text-[var(--text-secondary)] surface-elevated rounded-[3px] p-3.5 leading-relaxed border border-[var(--accent-brand)]/35">
-            開放預覽期間，點擊任一方案即可體驗完整 Pro／Master 功能，不會產生扣款，也可隨時切回免費探索版。
+            預覽期間可體驗 Pro／Master，不扣款，隨時切回免費版。
           </div>
         )}
 
@@ -193,7 +193,7 @@ export function PricingModal({
           <div className="flex flex-wrap items-center gap-2 text-xs">
             <span className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-[4px] surface-elevated border border-[var(--border-subtle)] text-[var(--text-muted)]">
               <ShieldCheck className="w-3.5 h-3.5 tone-brand" />
-              {enforced ? "依官方平台安全計費管道結帳" : "開放體驗模式・免費預覽全方案"}
+              {enforced ? "依平台結帳" : "免費預覽全方案"}
             </span>
             <button
               type="button"
@@ -308,10 +308,10 @@ export function PricingModal({
                         }`}
                       >
                         {billing === "yearly"
-                          ? `平均約 NT$ ${monthlyEquiv} / 月（現省 NT$ ${(
+                          ? `平均約 NT$ ${monthlyEquiv} / 月 · 現省 NT$ ${(
                               plan.monthlyPriceTwd * 12 -
                               plan.yearlyPriceTwd
-                            ).toLocaleString()} / 年）`
+                            ).toLocaleString()} / 年`
                           : `約 ${plan.monthlyPriceUsd} USD / 月 · 自動續訂可隨時取消`}
                       </div>
                     )}
@@ -371,7 +371,7 @@ export function PricingModal({
             onClick={() => setShowCompare((v) => !v)}
             className="w-full py-2.5 px-3.5 rounded-[3px] reading-well hover:border-[var(--border-strong)] border border-[var(--border-subtle)] text-xs font-bold flex items-center justify-between cursor-pointer text-[var(--text-main)]"
           >
-            <span>查看完整方案權益對照表</span>
+            <span>完整權益對照</span>
             {showCompare ? (
               <ChevronUp className="w-4 h-4 tone-brand" />
             ) : (
@@ -413,10 +413,10 @@ export function PricingModal({
           <p>{SUBSCRIPTION_COMPLIANCE_SUMMARY}</p>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-semibold">
             <Link href="/terms#subscriptions" onClick={onClose} className="tone-brand hover:underline">
-              服務條款與自動續訂規範
+              服務條款
             </Link>
             <Link href="/privacy" onClick={onClose} className="tone-brand hover:underline">
-              隱私權保護政策
+              隱私權政策
             </Link>
             <Link href="/support" onClick={onClose} className="text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:underline">
               回復購買與取消教學

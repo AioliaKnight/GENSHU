@@ -77,10 +77,10 @@ export function BaziTenGodAndFacetsSection({ bazi }: { bazi: BaziResult }) {
           <div>
             <h3 className="font-serif-editorial font-bold text-sm sm:text-base flex items-center gap-2">
               <Sparkles className="w-4 h-4 tone-cinnabar" />
-              五類十神心性能量分佈（點擊切換深度心性與職涯槓桿）
+              五類十神分佈
             </h3>
             <p className="text-[11.5px] text-[var(--text-muted)] mt-0.5">
-              以四柱透干與地支本中餘氣藏干加權計算，量化你的自我、才華、變現、掌權與貴人驅動力。
+              依四柱天干與地支藏干，看你的自我、才華、收入、掌權與貴人驅動力。
             </p>
           </div>
 
@@ -202,7 +202,7 @@ export function BaziTenGodAndFacetsSection({ bazi }: { bazi: BaziResult }) {
                     spouseCalibration.hasTension ? "pill-ochre" : "pill-indigo"
                   }`}
                 >
-                  <strong>實盤夫妻宮校準：</strong>
+                  <strong>夫妻宮對照：</strong>
                   {spouseCalibration.natalTensionLabel}｜{spouseCalibration.transitLabel}。
                 </div>
               </div>
@@ -239,7 +239,7 @@ export function BaziTenGodAndFacetsSection({ bazi }: { bazi: BaziResult }) {
                 <div className="flex items-center justify-between gap-2 flex-wrap">
                   <h3 className="font-serif-editorial font-bold text-sm sm:text-base flex items-center gap-2">
                     <Flame className="w-4 h-4 tone-gold" />
-                    十神生財賽道與專屬變現模型
+                    十神生財與收入方式
                   </h3>
                   <span className="text-xs px-2.5 py-0.5 rounded-full pill-gold font-bold">
                     主導十神：{bazi.wealthMonetization.primaryTenGod}
@@ -250,7 +250,7 @@ export function BaziTenGodAndFacetsSection({ bazi }: { bazi: BaziResult }) {
                     {bazi.wealthMonetization.modeTitle}
                   </div>
                   <p className="text-[var(--text-main)]/92 leading-relaxed">
-                    <strong className="tone-jade">核心變現槓桿：</strong>
+                    <strong className="tone-jade">收入關鍵：</strong>
                     {bazi.wealthMonetization.coreLeverage}
                   </p>
                   <p className="text-[var(--text-main)]/90 leading-relaxed">

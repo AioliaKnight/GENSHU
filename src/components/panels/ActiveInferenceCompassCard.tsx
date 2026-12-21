@@ -114,7 +114,7 @@ export function ActiveInferenceCompassCard({
       <div className="rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-4 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="text-xs font-bold text-[var(--text-main)]">
-            時機拆解：外在環境風向 vs. 自身行動槓桿
+            時機：外在風向 vs. 自己能做的
           </div>
           <span
             className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11.5px] font-semibold"
@@ -144,7 +144,7 @@ export function ActiveInferenceCompassCard({
             </div>
           </div>
           <div className="rounded-[3px] bg-[var(--accent-brand)]/8 px-3 py-2.5">
-            <div className="text-[11.5px] text-[var(--accent-brand)]">自身策略槓桿（Treatment）</div>
+            <div className="text-[11.5px] text-[var(--accent-brand)]">自己能做的</div>
             <div className="font-mono text-lg font-bold text-[var(--accent-brand)]">
               {compass.causalDecomposition.personalLeveragePct}%
             </div>

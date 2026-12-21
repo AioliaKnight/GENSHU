@@ -298,7 +298,7 @@ export function AstroTarotBridgeSection({
         ) : (
           <div className="surface-elevated rounded-[3px] p-4 text-center space-y-2.5 border border-dashed border-[var(--border-strong)]">
             <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-              尚未偵測到近期塔羅抽牌紀錄。前往塔羅神諭工坊抽出牌陣後，系統會自動把每張牌的黃道旬度、星座與行星投影回上方天文儀星盤，並即時標記點亮的本命宮位與星體。
+              還沒有塔羅紀錄。抽完牌陣後，每張牌的星象位置會標回上方星盤。
             </p>
             {onOpenTarot && (
               <button
@@ -318,7 +318,7 @@ export function AstroTarotBridgeSection({
       <div className="space-y-2">
         <div className="section-kicker tone-indigo">
           <Compass className="w-3.5 h-3.5" />
-          全星盤行星 × 星座大牌 × 10° 旬度小牌索引（點擊列即時聚焦上方星盤）
+          行星 × 星座大牌 × 10° 旬度小牌
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
           {bridge.planets.map((item) => {

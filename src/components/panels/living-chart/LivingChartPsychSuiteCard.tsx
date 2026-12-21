@@ -192,7 +192,7 @@ export function LivingChartPsychSuiteCard({
             className="inline-flex items-center gap-1.5 rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card)] hover:border-[var(--accent-brand)] px-3 py-2 text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-main)] transition-colors duration-200 cursor-pointer"
           >
             <BookOpen className="w-3.5 h-3.5 tone-brand" />
-            <span>{showBriefing ? "收合測驗說明" : "測驗與演算法說明"}</span>
+            <span>{showBriefing ? "收合測驗說明" : "測驗說明"}</span>
           </button>
           {onOpenImmersiveModal && (
             <button
@@ -241,7 +241,7 @@ export function LivingChartPsychSuiteCard({
             </div>
 
             <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-              這套測評不靠主觀滑桿，而是透過三幕真實生活情境（五大人格 {OCEAN_ITEMS.length} 題 × MBTI 榮格八維 {JUNG8_ITEMS.length} 題 × 決策抗壓 {DECISION_ITEMS.length} 題），以 <strong>21 節點 IRT-EAP 貝氏演算法</strong> 與 <strong>65% 八維餘弦 × 35% 四維極性混合模型</strong> 計算你的後天認知習慣，並自動融合進十脈本命底圖。隨時可中斷，作答 100% 留存本機。
+              三幕生活情境（五大人格 {OCEAN_ITEMS.length} 題、MBTI 榮格八維 {JUNG8_ITEMS.length} 題、決策抗壓 {DECISION_ITEMS.length} 題），量出你的後天認知習慣，併入十脈本命。隨時可中斷，作答只存在這台裝置。
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">

@@ -111,7 +111,7 @@ export function ZiWeiClassicsAndSiHuaSection({
             紫微深研工作台
           </h4>
           <p className="text-xs text-[var(--text-muted)] mt-0.5">
-            整合六大人生面向專論、三代飛星四化軌跡與《全書》實盤命中原典，互補不重複。
+            六大人生面向、三代飛星四化與《全書》命中原典。
           </p>
         </div>
 
@@ -194,7 +194,7 @@ export function ZiWeiClassicsAndSiHuaSection({
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="section-kicker tone-cinnabar">
                 <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-cinnabar)]" />
-                北派飛星四化三代追蹤（點擊卡片直接跳宮）
+                北派飛星四化三代追蹤
               </div>
               <div className="inline-flex rounded-[4px] p-0.5 surface-elevated border border-[var(--border-subtle)] text-[11.5px]">
                 {(
@@ -343,7 +343,7 @@ export function ZiWeiClassicsAndSiHuaSection({
                 <div className="surface-elevated rounded-[3px] p-3 border border-[var(--border-subtle)] space-y-2.5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="font-bold text-xs text-[var(--text-main)]">
-                      本命 × 大限 × 流年 三代疊宮四化交會（BaziQA 厚盤模型）
+                      本命 × 大限 × 流年 三代疊宮四化交會
                     </span>
                     <span className="text-[11.5px] px-2 py-0.5 rounded pill-indigo font-semibold">
                       交會 {flyingMaster.layeredOverlays.length} 處

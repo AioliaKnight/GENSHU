@@ -85,9 +85,9 @@ export function FortuneKLineChart({
         title="解鎖 45 年人生運勢曲線與長線大運詳解"
         description="像看金融走勢一樣掌握未來 45 年大運與流年波段，提前標記順風擴張年與高波動防禦年。"
         bullets={[
-          "完整 45 年逐年 OHLC 蠟燭圖（支援紅漲綠跌／綠漲紅跌切換）",
+          "45 年逐年 K 線圖（紅漲綠跌／綠漲紅跌）",
           "逐年標記「喜用大運」「沖日支波動」與十神關鍵標籤",
-          "支援 10 年／25 年／45 年視窗與均線 MA5/10 切換，直觀對照流年波段",
+          "10／25／45 年視窗與均線 MA5/10 可切換",
         ]}
         onUpgradeClick={onUpgradeClick}
       >
@@ -97,7 +97,7 @@ export function FortuneKLineChart({
           sealLabel="卷十四・運勢K線"
           title="人生運勢 K 線圖（OHLC 45 年走勢）"
           icon={<TrendingUp className="w-4 h-4" />}
-          subtitle={`金框標註為當前設定的「${targetYear} 推算流年」；點擊任一根年份 K 棒展開流年深度解析。`}
+          subtitle={`金框是 ${targetYear} 推算流年。`}
           actions={
             <div className="flex flex-wrap items-center gap-1.5">
               <div className="inline-flex items-center rounded-md surface-elevated border border-[var(--border-subtle)] p-0.5 text-[11.5px]">
@@ -142,7 +142,7 @@ export function FortuneKLineChart({
                 details={[
                   "K 棒實體（開盤 → 收盤）：收盤高於開盤代表該年干支五行順應你的喜用神，資源與推進阻力較小。",
                   "上下影線長度：當流年地支與你的「日支」發生沖動時，影線會明顯拉長，象徵該年容易出現轉職、搬遷、合作重組或市場劇烈波動。",
-                  "手機上可以直接左右滑動圖表，點擊任一根年份 K 棒即可在下方的解讀卡片查看該年詳情。",
+                  "左右滑動圖表，點任一年看詳情。",
                 ]}
               />
             </div>
@@ -150,7 +150,7 @@ export function FortuneKLineChart({
         >
 
           <div className="sm:hidden text-[11.5px] text-[var(--text-muted)] flex items-center justify-between px-0.5">
-            <span>左右滑動檢視 45 年波段，點擊任一 K 棒查看詳解</span>
+            <span>左右滑動看 45 年波段</span>
             <span className="font-mono tone-gold">← 滑動 →</span>
           </div>
           <div className="w-full overflow-x-auto mobile-scroll-x pb-2 -mx-1 px-1">
@@ -348,7 +348,7 @@ export function FortuneKLineChart({
                 近十年關鍵轉折表
               </button>
             </div>
-            <span className="text-[11.5px] text-[var(--text-muted)]">點擊任一年份即可聯動 K 線並開啟流年詳解</span>
+            <span className="text-[11.5px] text-[var(--text-muted)]">點任一年看流年詳解</span>
           </div>
 
           {bottomView === "decade" && (
@@ -460,7 +460,7 @@ export function FortuneKLineChart({
 
             <div className="surface-elevated rounded-[3px] p-3.5 border border-[var(--border-subtle)] space-y-2">
               <div className="font-serif-editorial font-bold text-sm tone-jade">
-                順風黃金擴張年（點擊跳轉）
+                順風擴張年
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {quant.topGoldenYears.map((yr) => (
@@ -493,7 +493,7 @@ export function FortuneKLineChart({
 
             <div className="surface-elevated rounded-[3px] p-3.5 border border-[var(--border-subtle)] space-y-1.5">
               <div className="font-serif-editorial font-bold text-sm tone-gold">
-                均線拐點與波段訊號
+                均線拐點與波段
               </div>
               <div className="space-y-1.5 lg:max-h-[140px] lg:overflow-y-auto lg:pr-1">
                 {quant.signals.slice(0, 4).map((sig) => (

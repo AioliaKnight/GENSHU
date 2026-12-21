@@ -12,7 +12,6 @@ import {
   SW_UPGRADE_REQUESTED_EVENT,
   type BeforeInstallPromptEvent,
 } from "@/components/layout/PwaServiceWorkerRegistrar";
-import { KB_MANIFEST } from "@/lib/data/kbManifest.generated";
 import {
   Download,
   ExternalLink,
@@ -51,7 +50,7 @@ export function PwaInstallBanner() {
         if (!navigator.onLine) {
           confirmedOffline = true;
           setIsOffline(true);
-          toast.info("已切換至離線閱讀模式・本機命盤與典籍百科皆可正常查閱");
+          toast.info("已離線，命盤與百科仍可查閱");
         }
       }, 1500);
     };
@@ -141,7 +140,7 @@ export function PwaInstallBanner() {
       setIsStandalone(true);
       setDeferredPrompt(null);
       setDismissed(true);
-      toast.success("GENSHU · 玄樞 App 已安裝完成！");
+      toast.success("已安裝完成");
     };
     window.addEventListener("appinstalled", onAppInstalled);
 
@@ -245,7 +244,7 @@ export function PwaInstallBanner() {
             <div className="min-w-0">
               <span className="font-semibold tone-gold">離線閱讀模式</span>
               <span className="text-[var(--text-muted)] ml-1.5">
-                本機命盤快取、{KB_MANIFEST.dbFileCount} 座典籍百科與符印／水晶工坊皆可離線運作
+                命盤與百科可離線使用
               </span>
             </div>
           </div>
@@ -259,8 +258,8 @@ export function PwaInstallBanner() {
             <BrandEmblem size={28} variant="celadon-ground" className="shrink-0" />
             <span className="font-semibold truncate">
               {applyingUpdate
-                ? "正在無縫切換至新版 GENSHU · 玄樞…"
-                : "偵測到新版 GENSHU · 玄樞典籍與功能已就緒，點擊立即無縫更新"}
+                ? "正在更新…"
+                : "新版已就緒，點擊更新"}
             </span>
           </div>
           <div className="relative z-10 flex items-center gap-1.5 shrink-0">
@@ -296,17 +295,17 @@ export function PwaInstallBanner() {
             <div className="min-w-0 flex-1">
               <div className="text-xs font-semibold leading-snug truncate">
                 {isDesktop
-                  ? "安裝「GENSHU · 玄樞」獨立桌面版 App"
+                  ? "安裝 GENSHU App"
                   : isInAppBrowser
                   ? isIos
                     ? "請以 Safari 開啟並加入主畫面"
                     : "請以外部瀏覽器開啟並安裝 App"
-                  : "加入主畫面・離線全螢幕閱讀"}
+                  : "加入主畫面，離線閱讀"}
               </div>
               <div className="hidden sm:block text-[11.5px] text-[var(--text-muted)] leading-snug truncate">
                 {isDesktop
-                  ? "支援離線查盤、全螢幕流暢閱讀與捷徑直達 APP 首頁／八字／紫微"
-                  : "離線查盤・全螢幕閱讀・捷徑直達命盤"}
+                  ? "離線查盤，捷徑直達命盤"
+                  : "離線查盤，捷徑直達命盤"}
               </div>
             </div>
           </div>
@@ -329,7 +328,7 @@ export function PwaInstallBanner() {
               type="button"
               onClick={handleDismiss}
               className="p-1.5 rounded-[4px] surface-elevated hover:border-[var(--border-strong)] cursor-pointer"
-              aria-label="暫時隱藏安裝提示（7天）"
+              aria-label="7 天內不再提示"
               title="7 天內不再提示"
             >
               <X className="w-3.5 h-3.5" />
@@ -344,10 +343,10 @@ export function PwaInstallBanner() {
         onOpenChange={setShowIosGuide}
         title={
           isIos
-            ? "iPhone / iPad 安裝「GENSHU · 玄樞」全螢幕 App"
-            : "以預設瀏覽器安裝「GENSHU · 玄樞」全螢幕 App"
+            ? "iPhone / iPad 安裝 GENSHU"
+            : "以預設瀏覽器安裝 GENSHU"
         }
-        description={`加入主畫面後即直達 APP 書房，離線也能隨時查閱本機命盤與 ${KB_MANIFEST.dbFileCount} 座古籍百科`}
+        description="加入主畫面後直達命盤，離線也能查閱"
         icon={<BrandEmblem size={20} variant="celadon-ground" />}
         maxWidthClass="sm:max-w-md"
       >
@@ -362,7 +361,7 @@ export function PwaInstallBanner() {
                   先以 Safari 瀏覽器開啟此頁
                 </div>
                 <div className="text-[11.5px] text-[var(--text-muted)] mt-0.5">
-                  您目前位於 App 內建瀏覽器，請點擊右上角或右下角選單並選擇「以預設瀏覽器／Safari 開啟」，再依下方步驟加入主畫面。
+                  請先以 Safari 或預設瀏覽器開啟，再依下方步驟加入主畫面。
                 </div>
               </div>
             </div>
@@ -371,17 +370,17 @@ export function PwaInstallBanner() {
             {
               step: "01",
               title: "點擊 Safari 底部「分享」按鈕",
-              desc: "位於螢幕下方工具列正中央（方形加向上箭頭圖示）。",
+              desc: "在螢幕下方工具列正中央。",
             },
             {
               step: "02",
               title: "往下滑動點選「加入主畫面」",
-              desc: "點擊「加入主畫面（Add to Home Screen）」選項。",
+              desc: "點擊「加入主畫面」。",
             },
             {
               step: "03",
               title: "點擊右上角「新增」即完成！",
-              desc: "桌面將出現「玄樞」專屬圖示，點擊即直達 APP 書房並支援離線閱讀。",
+              desc: "桌面會出現「玄樞」圖示，點擊直達命盤。",
             },
           ].map((item) => (
             <div

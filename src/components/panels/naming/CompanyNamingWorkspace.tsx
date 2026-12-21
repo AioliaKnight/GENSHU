@@ -235,7 +235,7 @@ export function CompanyNamingWorkspace({
               htmlFor="company-industry-select"
               className="block text-[11.5px] font-semibold text-[var(--text-muted)]"
             >
-              所屬產業（16 大產業五行自動對照）
+              所屬產業（16 大產業五行對照）
             </label>
             <select
               id="company-industry-select"
@@ -257,7 +257,7 @@ export function CompanyNamingWorkspace({
               htmlFor="company-core-input"
               className="block text-[11.5px] font-semibold text-[var(--text-muted)]"
             >
-              商號名稱（可輸入簡繁體或完整公司全銜）
+              商號名稱（簡繁體皆可）
             </label>
             <input
               id="company-core-input"

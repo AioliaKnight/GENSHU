@@ -181,14 +181,14 @@ export function AuspiciousTimingPage({
         eyebrow="05 · PERSONALIZED AUSPICIOUS TIMING"
         sealLabel="卷十五・專屬擇吉"
         title="個人化專屬擇吉・黃曆喜用加權"
-        subtitle="結合本命八字喜忌與老黃曆建除十二神，篩選專屬簽約、上線與出行吉日。"
+        subtitle="依你的八字喜忌與黃曆，挑簽約、上線與出行吉日。"
         icon={<Calendar className="w-4 h-4 tone-gold" />}
         actions={
           <InfoExplainer
             compact
             label="擇吉要訣"
             title="個人化擇日擇時計算原則"
-            summary="傳統通書黃曆為大眾通用指標；本工坊進一步疊加你個人的八字喜用五行與忌神，篩出對你本人最順風的行動日期與三個黃金時段。"
+            summary="黃曆是通用指標；這裡再疊加你的喜用與忌神，挑對你順風的日期與時段。"
             details={[
               "若當日干支五行落入你的喜用神且逢建除吉星（如成日、開日、滿日、定日），綜合評分會顯著提升為「上吉日」。",
               "「宜低調」不代表諸事不宜，而是建議將重要談判、簽約或高風險決策改期，當日適合內部整理、盤點與靜心規劃。",
@@ -283,7 +283,7 @@ export function AuspiciousTimingPage({
         tier={tier}
         feature="compat_and_timing"
         title="解鎖「個人化專屬擇吉」與 14 日行動窗口"
-        description="將你的八字喜用神與忌神權重疊加至傳統黃曆建除十二神與宜忌，精準挑出未來 7 至 14 天最適合簽約、發表、求財與出行的黃金日與每日 3 個專屬吉時。"
+        description="把你的喜用與忌神疊加黃曆宜忌，挑未來 7–14 天適合簽約、發表、求財與出行的日子與吉時。"
         bullets={[
           "依你專屬喜用神（" + xiYong.join("、") + "）加權計算每日個人吉凶分與評級",
           "支援自選起始日期、7 日／14 日區間與五大實戰場景（簽約、開市、出行等）篩選",

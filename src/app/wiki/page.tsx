@@ -6,9 +6,9 @@ import { SITE_BRAND, SITE_URL } from "@/lib/seoRoutes";
 export const dynamic = "force-static";
 
 const WIKI_CANONICAL = `${SITE_URL}/wiki`;
-const WIKI_TITLE = "玄樞公開典籍知識圖譜百科 · 83 紫微格局・14 主星・12 宮位・28 星宿 | GENSHU";
+const WIKI_TITLE = "玄樞典籍百科 · 紫微格局・主星・宮位・星宿 | GENSHU";
 const WIKI_DESC =
-  "GENSHU 玄樞公開命理知識圖譜：收錄 83 條紫微斗數古典格局（成格、破格與救應）、14 主星原典、十二宮心法、六大人生專論軸線與二十八宿擇吉典籍。";
+  "玄樞典籍百科：83 條紫微格局、14 主星、十二宮與二十八宿，附白話解說。";
 
 export const metadata: Metadata = {
   title: WIKI_TITLE,
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     "十四主星原典",
     "十二宮心法",
     "二十八星宿擇吉",
-    "公開命理知識圖譜",
+    "命理百科",
     "GENSHU Wiki",
   ],
   alternates: {

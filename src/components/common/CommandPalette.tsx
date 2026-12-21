@@ -117,9 +117,9 @@ export function CommandPalette({
     const actionItems: PaletteItem[] = [
       {
         id: "action:theme",
-        group: "快捷指令・工作台操作",
-        label: inkNightMode ? "切換至 陽・汝窯素宣（日間和紙主題）" : "切換至 陰・松煙墨硯（深墨護眼主題）",
-        desc: "零殘影即時切換全站陰陽太極色彩系統",
+        group: "快捷指令",
+        label: inkNightMode ? "切換至日間素宣" : "切換至夜間墨硯",
+        desc: "切換日間／夜間主題",
         keywords: "主題 深色 淺色 護眼 夜間 日間 太極 theme dark light".toLowerCase(),
         badge: inkNightMode ? "目前：陰" : "目前：陽",
         icon: SunMoon,
@@ -130,9 +130,9 @@ export function CommandPalette({
       },
       {
         id: "action:glossary",
-        group: "快捷指令・工作台操作",
-        label: "開啟十脈典籍百科與名詞辭典",
-        desc: `即時檢索 ${KB_MANIFEST.dbFileCount} 座原典資料庫與白話術語對照（快捷鍵 ⌘/）`,
+        group: "快捷指令",
+        label: "開啟典籍百科",
+        desc: `搜尋 ${KB_MANIFEST.dbFileCount} 部典籍與術語 · ⌘/`,
         keywords: "典籍 百科 辭典 名詞 術語 資料庫 glossary ⌘/".toLowerCase(),
         badge: "⌘/",
         icon: BookMarked,
@@ -145,9 +145,9 @@ export function CommandPalette({
         ? [
             {
               id: "action:cloud-account",
-              group: "快捷指令・工作台操作",
-              label: "Google 帳號登入與資料備份還原中心",
-              desc: "使用個人 Google Drive 隱藏空間備份與還原命盤，或匯出離線備份檔",
+              group: "快捷指令",
+              label: "帳號與備份",
+              desc: "雲端備份、還原，或匯出備份檔",
               keywords: "google 帳號 登入 雲端 備份 還原 匯出 匯入 account cloud backup restore".toLowerCase(),
               badge: "雲端 / 本機",
               icon: Cloud,
@@ -160,9 +160,9 @@ export function CommandPalette({
         : []),
       {
         id: "action:birth",
-        group: "快捷指令・工作台操作",
-        label: "編輯生辰八字與命造收藏庫",
-        desc: "修改出生年月日時、真太陽時出生地或切換已收藏命造",
+        group: "快捷指令",
+        label: "編輯生辰與收藏",
+        desc: "改生日、出生地，或切換命盤",
         keywords: "生辰 八字 出生 時間 收藏 命造 profile birth".toLowerCase(),
         icon: UserCheck,
         onSelect: () => {
@@ -172,9 +172,9 @@ export function CommandPalette({
       },
       {
         id: "action:mode",
-        group: "快捷指令・工作台操作",
+        group: "快捷指令",
         label: workspaceMode === "pro" ? "收合「顧問報告工具列」" : "開啟「顧問報告工具列」",
-        desc: workspaceMode === "pro" ? "隱藏頂部顧問報告匯出、署名與備註列" : "顯示頂部顧問報告匯出、工作室署名與論命備註列",
+        desc: workspaceMode === "pro" ? "隱藏報告工具列" : "顯示報告、署名與備註",
         keywords: "模式 專業 命理師 白話 工作台 pro explorer".toLowerCase(),
         badge: workspaceMode === "pro" ? "已開啟" : "已收合",
         icon: SlidersHorizontal,
@@ -185,9 +185,9 @@ export function CommandPalette({
       },
       {
         id: "action:onboarding",
-        group: "快捷指令・工作台操作",
-        label: "開啟 1 分鐘新手互動導覽",
-        desc: "依感情、事業、轉職或命名情境快速對應最適專館",
+        group: "快捷指令",
+        label: "新手導覽",
+        desc: "依你的情境找到入口 · 1 分鐘",
         keywords: "新手 導覽 教學 場景 怎麼用 onboarding guide".toLowerCase(),
         icon: HelpCircle,
         onSelect: () => {
@@ -296,7 +296,7 @@ export function CommandPalette({
       className="fixed inset-0 z-[110] flex items-start justify-center pt-[8vh] sm:pt-[12vh] px-3 sm:px-4 bg-black/55 overscroll-contain"
       role="dialog"
       aria-modal="true"
-      aria-label="全域快速跳轉與指令面板"
+      aria-label="搜尋功能"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -320,7 +320,7 @@ export function CommandPalette({
             }
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="輸入專館或指令，如：骰子取名、八卦羅盤、紫微、塔羅、切換深色..."
+            placeholder="搜尋功能，如：紫微、塔羅、取名…"
             className="flex-1 bg-transparent text-sm text-[var(--text-main)] placeholder:text-[var(--text-muted)] focus:outline-none min-w-0"
           />
           {query && (
@@ -336,7 +336,7 @@ export function CommandPalette({
           <button
             type="button"
             onClick={onClose}
-            aria-label="關閉快速跳轉面板"
+            aria-label="關閉搜尋"
             className="min-h-[34px] px-2.5 rounded-[4px] surface-elevated border border-[var(--border-subtle)] text-[11.5px] font-mono text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer shrink-0"
           >
             Esc
@@ -356,10 +356,10 @@ export function CommandPalette({
                 <BrandEmblem size={34} variant="outline" className="opacity-80" />
               </div>
               <div className="text-sm font-semibold text-[var(--text-main)]">
-                查無符合「{query}」的專館或快捷指令
+                查無「{query}」
               </div>
               <p className="text-xs text-[var(--text-muted)]">
-                試試輸入「八字」「紫微」「易經」「骰子」「塔羅」「合盤」「K線」或「主題」。
+                試試「八字」「紫微」「塔羅」「合盤」。
               </p>
             </div>
           ) : (
