@@ -35,9 +35,9 @@ interface CommandPaletteProps {
 }
 
 const TAB_SEARCH_ALIASES: Partial<Record<TabKey, string>> = {
-  overview: "首頁 總覽 說明書 雷達 原廠 四幕 劇本 故事 雙視角",
+  overview: "首頁 總覽 說明書 雷達 原廠 四幕 劇本 故事 雙視角 結論 字卡",
   cross: "交叉驗證 十脈 矛盾 共識 論證 衝突 仲裁 訊號",
-  personal: "性格 事業 財富 感情 婚姻 專論 訊號 白話",
+  personal: "性格 事業 財富 感情 婚姻 專論 訊號 白話 轉職 談薪 創業 升遷",
   "living-chart": "活盤 心理 向量 貝氏 校準",
   bazi: "八字 四柱 子平 十神 喜用 姓名 康熙",
   ziwei: "紫微 斗數 命宮 四化 飛星 十二宮",
@@ -45,11 +45,11 @@ const TAB_SEARCH_ALIASES: Partial<Record<TabKey, string>> = {
   liuyao: "六爻 京房 納甲 世應 用神 占卜",
   natal: "西洋 星盤 占星 上升 太陽 月亮 行運 吠陀 印度 靈數",
   humandesign: "人類圖 顯示者 生產者 投射者 內在權威 基因天命",
-  tarot: "塔羅 抽牌 偉特 牌陣 78張",
+  tarot: "塔羅 抽牌 偉特 牌陣 78張 占卜 抉擇 猶豫",
   kabbalah: "卡巴拉 生命之樹 72聖名 質點 路徑",
   runes: "北歐 盧恩 符文 24符文",
-  timing: "奇門 遁甲 擇日 黃曆 通書 吉日 風水 陽宅 玄空 羅盤",
-  compat: "合盤 合婚 雙人 關係 配對 緣分",
+  timing: "奇門 遁甲 擇日 黃曆 通書 吉日 風水 陽宅 玄空 羅盤 搬家 簽約 開市 出行 婚期",
+  compat: "合盤 合婚 雙人 關係 配對 緣分 伴侶 合作 分手 復合",
   kline: "流年 K線 大運 運勢 趨勢 波段",
   tools: "工具 方位 幸運色 貴人 數字",
   crystal: "水晶 礦石 五行 能量 配戴",
@@ -302,7 +302,7 @@ export function CommandPalette({
       }}
       onKeyDown={handleKeyDown}
     >
-      <div className="w-full max-w-xl rounded-2xl bg-[var(--bg-card)] text-[var(--text-main)] border border-[var(--border-strong)] overflow-hidden flex flex-col max-h-[78dvh] overscroll-contain">
+      <div className="w-full max-w-xl rounded-[3px] bg-[var(--bg-card)] text-[var(--text-main)] border border-[var(--border-strong)] overflow-hidden flex flex-col max-h-[78dvh] overscroll-contain">
         {/* Signature Song Ru-Celadon to Tea-Gold Glaze Hairline */}
         <div className="header-brand-hairline w-full shrink-0" aria-hidden="true" />
 
@@ -328,7 +328,7 @@ export function CommandPalette({
               type="button"
               onClick={() => setQuery("")}
               aria-label="清除搜尋字詞"
-              className="w-8 h-8 rounded-lg hover:bg-[var(--bg-card-elevated)] flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer shrink-0"
+              className="w-8 h-8 rounded-[4px] hover:bg-[var(--bg-card-elevated)] flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer shrink-0"
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -337,7 +337,7 @@ export function CommandPalette({
             type="button"
             onClick={onClose}
             aria-label="關閉快速跳轉面板"
-            className="min-h-[34px] px-2.5 rounded-lg surface-elevated border border-[var(--border-subtle)] text-[11px] font-mono text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer shrink-0"
+            className="min-h-[34px] px-2.5 rounded-[4px] surface-elevated border border-[var(--border-subtle)] text-[11.5px] font-mono text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer shrink-0"
           >
             Esc
           </button>
@@ -381,7 +381,7 @@ export function CommandPalette({
                       data-palette-idx={flatIndex}
                       onMouseEnter={() => setActiveIndex(flatIndex)}
                       onClick={item.onSelect}
-                      className={`w-full min-h-[44px] px-3 py-2 rounded-xl flex items-center justify-between gap-2.5 text-left cursor-pointer touch-manipulation btn-tactile ${
+                      className={`w-full min-h-[44px] px-3 py-2 rounded-[3px] flex items-center justify-between gap-2.5 text-left cursor-pointer touch-manipulation btn-tactile ${
                         isActive
                           ? "surface-elevated border border-[var(--accent-brand)]/65 text-[var(--text-main)]"
                           : "border border-transparent text-[var(--text-secondary)] hover:bg-[var(--bg-card-elevated)]/60"
@@ -389,7 +389,7 @@ export function CommandPalette({
                     >
                       <div className="flex items-center gap-2.5 min-w-0">
                         <span
-                          className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
+                          className={`w-8 h-8 rounded-[4px] flex items-center justify-center shrink-0 ${
                             isActive ? "btn-imperial" : "surface-elevated border border-[var(--border-subtle)] tone-brand"
                           }`}
                         >
@@ -399,7 +399,7 @@ export function CommandPalette({
                           <div className="text-xs sm:text-[13px] font-bold text-[var(--text-main)] truncate">
                             {item.label}
                           </div>
-                          <div className="text-[11px] text-[var(--text-muted)] truncate">
+                          <div className="text-[11.5px] text-[var(--text-muted)] truncate">
                             {item.desc}
                           </div>
                         </div>
@@ -425,7 +425,7 @@ export function CommandPalette({
         </div>
 
         {/* Keyboard Legend Footer */}
-        <div className="hidden sm:flex items-center justify-between px-4 py-2 border-t border-[var(--border-subtle)] surface-elevated/60 text-[11px] text-[var(--text-muted)] shrink-0">
+        <div className="hidden sm:flex items-center justify-between px-4 py-2 border-t border-[var(--border-subtle)] surface-elevated/60 text-[11.5px] text-[var(--text-muted)] shrink-0">
           <div className="flex items-center gap-3">
             <span className="inline-flex items-center gap-1">
               <kbd className="px-1.5 py-0.5 rounded surface-card border border-[var(--border-subtle)] font-mono text-[11.5px]">↑↓</kbd>
@@ -450,7 +450,7 @@ export function CommandPalette({
             <span className="opacity-30" aria-hidden="true">|</span>
             <span className="inline-flex items-center gap-1.5">
               <BrandEmblem size={16} variant="celadon-ground" />
-              <span className="font-display-latin text-[10.5px] tracking-[0.14em] text-[var(--text-secondary)]">GENSHU</span>
+              <span className="font-display-latin text-[11.5px] tracking-[0.14em] text-[var(--text-secondary)]">GENSHU</span>
             </span>
           </span>
         </div>

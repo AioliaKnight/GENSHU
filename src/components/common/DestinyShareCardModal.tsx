@@ -86,7 +86,7 @@ export function DestinyShareCardModal({
     >
       <div className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="inline-flex p-1 rounded-xl surface-elevated border border-[var(--border-subtle)] gap-1 flex-wrap">
+          <div className="inline-flex p-1 rounded-[3px] surface-elevated border border-[var(--border-subtle)] gap-1 flex-wrap">
             <button
               type="button"
               onClick={() => setTheme("celadon")}
@@ -116,11 +116,11 @@ export function DestinyShareCardModal({
               onClick={() => setTheme("obsidian")}
               className={`px-2.5 py-1.5 rounded-md text-xs font-semibold flex items-center gap-1.5 cursor-pointer ${
                 theme === "obsidian"
-                  ? "bg-[#161513] text-[#c8b08a] border border-[#c8b08a]/40"
+                  ? "bg-[#161513] text-[var(--gold-on-dark)] border border-[var(--gold-on-dark)]/40"
                   : "text-[var(--text-muted)]"
               }`}
             >
-              <Moon className="w-3.5 h-3.5 text-[#c8b08a]" />
+              <Moon className="w-3.5 h-3.5 text-[var(--gold-on-dark)]" />
               黑底鎏金
             </button>
           </div>
@@ -128,7 +128,7 @@ export function DestinyShareCardModal({
           <button
             type="button"
             onClick={() => setAnonymous((v) => !v)}
-            className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer border transition-colors ${
+            className={`px-3 py-1.5 rounded-[3px] text-xs font-bold flex items-center gap-1.5 cursor-pointer border transition-colors ${
               anonymous
                 ? "pill-jade border-transparent"
                 : "surface-elevated border-[var(--border-subtle)] text-[var(--text-muted)]"
@@ -139,14 +139,14 @@ export function DestinyShareCardModal({
           </button>
         </div>
 
-        <div className="relative antique-frame archival-corner-frame rounded-xl overflow-hidden flex items-center justify-center p-3">
+        <div className="relative antique-frame archival-corner-frame rounded-[3px] overflow-hidden flex items-center justify-center p-3">
           <div className="song-hero-glaze" aria-hidden="true" />
           {previewUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src={previewUrl}
               alt="GENSHU · 玄樞命格金句分享卡預覽"
-              className="w-full max-w-[340px] rounded-lg border border-[var(--border-subtle)]" loading="lazy" decoding="async" />
+              className="w-full max-w-[340px] rounded-[4px] border border-[var(--border-subtle)]" loading="lazy" decoding="async" />
           ) : (
             <div className="h-[360px] flex items-center justify-center text-xs text-[var(--text-muted)]">
               正在繪製高解析卡片…
@@ -158,7 +158,7 @@ export function DestinyShareCardModal({
           <button
             type="button"
             onClick={handleDownload}
-            className="min-h-[44px] rounded-xl surface-card border border-[var(--border-strong)] text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
+            className="min-h-[44px] rounded-[3px] surface-card border border-[var(--border-strong)] text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
           >
             <Download className="w-4 h-4 tone-gold" />
             下載 PNG 圖檔
@@ -166,7 +166,7 @@ export function DestinyShareCardModal({
           <button
             type="button"
             onClick={handleNativeShare}
-            className="min-h-[44px] rounded-xl btn-imperial text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
+            className="min-h-[44px] rounded-[3px] btn-imperial text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
           >
             <Share2 className="w-4 h-4" />
             立即分享卡片

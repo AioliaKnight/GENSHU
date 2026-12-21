@@ -2,6 +2,14 @@
 
 > Active recent releases (`v12.230`–latest). Older historical releases are preserved in [`docs/archive/CHANGELOG_ARCHIVE.md`](./docs/archive/CHANGELOG_ARCHIVE.md).
 
+## [12.282.0] - 2026-12-22
+### Changed
+- **美術館化三期工程整合發布（引擎不動、無廣告位；254 檔變更，基準 v12.278，併入 v12.279–v12.281 商業／內容文件）**：
+  - **第一期・止血**：信任與呈現止血——範例盤單一常數（`src/lib/sampleChart.ts`，全站一套範例命造、常駐「範例盤」徽章、性別不預選）、指數假精確降級（`src/lib/scoreBands.ts`，60 中性基準＋五分帶定性標籤）、儀式不預演假結果（盧恩等初始狀態為 null，未起卦不呈現結果）、未驗證宣稱與假精確數字清除。
+  - **第二期・系統收斂**：設計系統收斂——金單一化（`--gold-on-light #82602d`／`--gold-on-dark #dfc79a`，舊金色票零容忍、淺底禁金作小字）、強調色只留天青＋朱砂、分類色降級為中性墨＋編號、字級階梯 token（caption/meta/body/lead/title/display）、圓角收斂（card 3px／btn 4px）、平面美術館底（移除斜向色塊 glow）；`BRAND_CIS.md` 重寫為現行設計紀律手冊（商業論述移出至 `docs/BUSINESS_BLUEPRINT.md`，每條規範對應自動檢查）；新增 `npm run design:audit`（`scripts/audit-design-tokens.mjs` ratchet 守衛）並納入 `npm run verify`。
+  - **第三期・展廳化＋詞庫＋資料庫四項**：(1) 展廳化呈現——結論（展品）先行、證據與原典在後，沉浸閱讀與克制留白全站落地（首頁／品牌／20 專館／塔羅子品牌／登入／法務頁），新增 `/pricing` 方案頁（公開路由 107→108）與 `ResultShareBar` 結果分享列；月相呈現統一走 astronomy-engine 實算（`src/lib/moonPhase.ts`）。(2) VerdictUnit 判詞身分證（`src/lib/verdictUnit.ts`：system/school/lens/timeScope/stance/confidence/source/eraNote/variants）＋全頁去重管線（`dedupeVerdicts`／`src/lib/utils/dedupeNarrative.ts`，總覽字卡已接）——不同流派並列、標明依據、不強制統一。(3) 跨派衝突劇本 14→30 組（`schoolConflictArbitrationDB`，共識／互補模板各 10 組），警示層句庫（塔羅／易經／奇門已掛三館）與分數基準說明句庫（`narrativeDiversificationDB`）。(4) 術語詞典擴至 454 詞（`plainGuides`）＋八字神煞 56 詞 hover，共 510 詞可查；台北時間與喜用神來源等呈現層工具（`src/lib/utils/taipeiTime.ts`、`src/lib/xiYongSource.ts`）統一口徑。
+  - **中期計畫**：資料庫後續（馬賽派塔羅視角、紫微四派對照、八字五派獨立句庫、占星三視角、時代語境庫、流日敘事）見 [`docs/DATABASE_ROADMAP.md`](./docs/DATABASE_ROADMAP.md)；紀律：不新增知識庫座（108 不變）、分歧標來源不強制統一、警示克制不恐嚇。法務營運主體（公司名稱／統編／登記地址）待 Lee 提供，`src/lib/legal.ts` 已標 TODO，未臆測填寫。
+
 ## [12.281.0] - 2026-12-22
 ### Added
 - **AI 短影音結合命理應用藍圖（`docs/AI_SHORT_VIDEO_BLUEPRINT.md`）**：創辦人決策不學大師 IP 路線——競品科技紫微網以真人影片於落地頁導流強化付費，GENSHU 以策展短影音回應，信任來自透明（標明流派與原典依據）。藍圖涵蓋策略定位（產品即內容）、六大內容支柱（流派對照、每日一句／節氣流月、命盤字卡動畫、原典故事、匿名授權用戶案例、術語白話）、AI 生產管線（判詞身分證組裝腳本、VI 模板程式化渲染、吉祥物小樞出鏡不用真人、字幕多語、批量生成與品質守衛）、平台漏斗（Threads／IG Reels／YouTube Shorts／TikTok → 免費排盤 → 字卡分享迴圈 → 事件報告 → Pro，同步站內文字頁餵養 GEO）、個人化影音（生日字卡影片、流年預告、合盤短片、印卡影片版）、成本節奏估算（標明待實測）、風險倫理（AI 生成標示、不用真人肖像、出生資料隱私、不恐嚇、平台政策）與 MVP 里程碑（3 模板＋10 支、驗證指標與擴大條件）。商業藍圖 §7.2 與文件索引同步引用。文件層變更，不改定價權益與引擎。

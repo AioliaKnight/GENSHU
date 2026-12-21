@@ -30,7 +30,7 @@ export default function TarotAppOpenGraphImage() {
                 height: "44px",
                 borderRadius: "12px",
                 background: "#284664",
-                border: "2px solid #c9a66b",
+                border: "2px solid #dfc79a",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
@@ -65,7 +65,7 @@ export default function TarotAppOpenGraphImage() {
               background: "#284664",
               color: "#f7f2e8",
               fontSize: "16px",
-              border: "1px solid #c9a66b",
+              border: "1px solid #dfc79a",
             }}
           >
             1909 偉特原典 · 78 張全解

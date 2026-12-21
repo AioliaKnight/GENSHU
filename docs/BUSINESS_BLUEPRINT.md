@@ -2,7 +2,7 @@
 
 > **文件定位**：面向創辦人戰略決策、策略合作夥伴與早期投資人（Angel / Pre-Seed / Seed）之機構級商業營運、產品架構與募資計畫書  
 <!-- AUTO-SYNC:BIZ-BASELINE:START -->
-> **對應基準**：GENSHU · 玄樞 `v12.281`（`package.json 12.281.0`｜Next.js 16.5.1 × React 19.1.0 × TypeScript 5.8.3 × Tailwind CSS 4.3.5｜**99 座確定性推演引擎**｜**108 座已稽核古典與白話詞庫模組 3486 KB / 52,835 行**｜**122 座介面面板元件**｜**107 個公開 SEO/GEO 路由（含 `/tarot-app` 與 78 張塔羅牌典頁） × 18 個 API 端點**｜**`GENSHU | TAROT` 獨立子品牌 App（`/tarot-app`）**｜**Supabase Auth + PostgreSQL RLS 雲端帳號底座**｜**活盤實驗室動態心理校準儀式**）  
+> **對應基準**：GENSHU · 玄樞 `v12.282`（`package.json 12.282.0`｜Next.js 16.5.1 × React 19.1.0 × TypeScript 5.8.3 × Tailwind CSS 4.3.5｜**99 座確定性推演引擎**｜**108 座已稽核古典與白話詞庫模組 3415.7 KB / 52,833 行**｜**122 座介面面板元件**｜**108 個公開 SEO/GEO 路由（含 `/tarot-app` 與 78 張塔羅牌典頁） × 18 個 API 端點**｜**`GENSHU | TAROT` 獨立子品牌 App（`/tarot-app`）**｜**Supabase Auth + PostgreSQL RLS 雲端帳號底座**｜**活盤實驗室動態心理校準儀式**）  
 <!-- AUTO-SYNC:BIZ-BASELINE:END -->
 > **關聯文件**：[全倉文件總索引 (`docs/README.md`)](./README.md) ｜ [品牌口吻與調性準則 (`BRAND_VOICE_AND_TONE.md`)](./BRAND_VOICE_AND_TONE.md) ｜ [品牌識別指南 (`BRAND_CIS.md`)](../BRAND_CIS.md) ｜ [活盤理論與模型架構 (`LIVING_CHART_THEORY_AND_ARCHITECTURE.md`)](./LIVING_CHART_THEORY_AND_ARCHITECTURE.md) ｜ [12 頁募資簡報講稿 (`PITCH_DECK_SCRIPT.md`)](./PITCH_DECK_SCRIPT.md) ｜ [技術架構總覽 (`ARCHITECTURE.md`)](../ARCHITECTURE.md) ｜ [全平台登入・金流・App 落地規劃 (`PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md`)](./PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md)
 

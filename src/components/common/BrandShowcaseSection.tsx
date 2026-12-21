@@ -23,13 +23,13 @@ export function BrandShowcaseSection({
   return (
     <section
       aria-label="GENSHU · 玄樞 品牌介紹"
-      className="no-print relative mt-10 surface-card rounded-xl p-5 sm:p-7 space-y-6"
+      className="no-print relative mt-10 surface-card rounded-[3px] p-5 sm:p-7 space-y-6"
     >
       {onDismiss && (
         <button
           type="button"
           onClick={onDismiss}
-          className="absolute top-3.5 right-3.5 inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card-elevated)] cursor-pointer transition-colors"
+          className="absolute top-3.5 right-3.5 inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11.5px] text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card-elevated)] cursor-pointer transition-colors"
           aria-label="暫時收起品牌介紹"
           title="暫時收起（隨時可由頁尾「關於我們」再次查看）"
         >
@@ -42,9 +42,9 @@ export function BrandShowcaseSection({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <div className="lg:col-span-5 space-y-3.5 pr-6 lg:pr-0">
           <div className="flex items-center gap-2.5">
-            <BrandEmblem size={30} variant="seal" className="rounded-lg shrink-0" />
+            <BrandEmblem size={30} variant="seal" className="rounded-[4px] shrink-0" />
             <div className="min-w-0">
-              <div className="font-display-latin text-[11px] font-semibold tracking-[0.22em] tone-gold uppercase">
+              <div className="font-display-latin text-[11.5px] font-semibold tracking-[0.22em] tone-gold uppercase">
                 {BRAND_IDENTITY.enName}
               </div>
               <div className="font-serif-editorial font-bold text-sm text-[var(--text-main)] tracking-wider">
@@ -101,9 +101,9 @@ export function BrandShowcaseSection({
         </div>
 
         {/* 2. For Every Journey — Human-Centered Value Cards */}
-        <div className="lg:col-span-7 reading-well rounded-xl p-4 sm:p-5 space-y-3.5">
+        <div className="lg:col-span-7 reading-well rounded-[3px] p-4 sm:p-5 space-y-3.5">
           <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-[var(--border-subtle)]">
-            <span className="text-[11px] font-bold tracking-[0.1em] tone-brand">
+            <span className="text-[11.5px] font-bold tracking-[0.1em] tone-brand">
               無論你此刻帶著什麼問題而來
             </span>
             <span className="font-display-latin text-xs tracking-[0.14em] text-[var(--text-muted)] uppercase hidden sm:inline">
@@ -152,10 +152,10 @@ export function BrandShowcaseSection({
       <div className="pt-4 border-t border-[var(--border-subtle)] space-y-3">
         <div className="flex items-baseline justify-between gap-2 flex-wrap">
           <div className="space-y-0.5">
-            <span className="text-[11px] font-bold tracking-[0.1em] tone-brand">
+            <span className="text-[11.5px] font-bold tracking-[0.1em] tone-brand">
               玄樞七階哲學・一命二運三風水，四積陰德五讀書，六名七相
             </span>
-            <p className="text-[11px] text-[var(--text-muted)]">
+            <p className="text-[11.5px] text-[var(--text-muted)]">
               先以八字定命、紫微與星曆論運為主軸，再以風水與姓名作後天微調，終以積德、讀書與身心氣色掌握人生主導權。
             </p>
           </div>
@@ -168,7 +168,7 @@ export function BrandShowcaseSection({
           {BRAND_IDENTITY.sevenPillarsOfDestiny.map((stage) => (
             <div
               key={stage.order}
-              className={`rounded-lg p-2.5 border space-y-1 ${
+              className={`rounded-[4px] p-2.5 border space-y-1 ${
                 stage.tier === "先天主軸"
                   ? "bg-[var(--accent-brand-bg)]/55 border-[var(--accent-brand)]/35"
                   : stage.tier === "修身自主"
@@ -196,7 +196,7 @@ export function BrandShowcaseSection({
       {/* 3. Everyday Lifestyle Moments Strip */}
       <div className="pt-4 border-t border-[var(--border-subtle)] space-y-3">
         <div className="flex items-center justify-between gap-2">
-          <span className="text-[11px] font-bold tracking-[0.1em] tone-gold">
+          <span className="text-[11.5px] font-bold tracking-[0.1em] tone-gold">
             在生活的這些時刻，打開 GENSHU · 玄樞
           </span>
           <span className="font-display-latin text-[11.5px] tracking-[0.16em] text-[var(--text-muted)] uppercase hidden sm:inline">
@@ -208,7 +208,7 @@ export function BrandShowcaseSection({
           {BRAND_IDENTITY.lifestyleMoments.slice(0, 4).map((m) => (
             <div
               key={m.id}
-              className="rounded-lg bg-[var(--bg-card-elevated)]/70 border border-[var(--border-subtle)] p-3.5 space-y-1"
+              className="rounded-[4px] bg-[var(--bg-card-elevated)]/70 border border-[var(--border-subtle)] p-3.5 space-y-1"
             >
               <div className="font-serif-editorial font-bold text-xs text-[var(--text-main)]">
                 {m.title}
@@ -222,7 +222,7 @@ export function BrandShowcaseSection({
       </div>
 
       {/* 4. Quiet Craft & Privacy Promises */}
-      <div className="pt-3.5 border-t border-[var(--border-subtle)] grid grid-cols-2 sm:grid-cols-4 gap-3 text-[11px]">
+      <div className="pt-3.5 border-t border-[var(--border-subtle)] grid grid-cols-2 sm:grid-cols-4 gap-3 text-[11.5px]">
         <div className="flex items-start gap-2">
           <ShieldCheck className="w-3.5 h-3.5 tone-brand shrink-0 mt-0.5" />
           <div>

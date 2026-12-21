@@ -24,7 +24,7 @@ export default function GlobalError({
 
   return (
     <div className="min-h-[75dvh] flex items-center justify-center p-4 sm:p-6">
-      <div className="relative antique-frame archival-corner-frame rounded-xl max-w-md w-full p-6 sm:p-8 space-y-4 text-center overflow-hidden">
+      <div className="relative antique-frame archival-corner-frame rounded-[3px] max-w-md w-full p-6 sm:p-8 space-y-4 text-center overflow-hidden">
         <div className="song-hero-glaze" aria-hidden="true" />
         <CelestialArchivalBackdrop align="center" />
         <div className="relative z-10 space-y-4">
@@ -41,7 +41,7 @@ export default function GlobalError({
             </p>
           </div>
           {error?.digest && (
-            <div className="text-[11px] font-mono text-[var(--text-muted)] surface-elevated rounded-lg px-3 py-1.5 border border-[var(--border-subtle)]">
+            <div className="text-[11.5px] font-mono text-[var(--text-muted)] surface-elevated rounded-[4px] px-3 py-1.5 border border-[var(--border-subtle)]">
               錯誤碼：{error.digest}
             </div>
           )}
@@ -49,7 +49,7 @@ export default function GlobalError({
             <button
               type="button"
               onClick={() => reset()}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl btn-imperial text-xs sm:text-sm font-bold cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[3px] btn-imperial text-xs sm:text-sm font-bold cursor-pointer"
             >
               <RefreshCw className="w-3.5 h-3.5" />
               重新推演此頁
@@ -57,7 +57,7 @@ export default function GlobalError({
             <button
               type="button"
               onClick={handleHardReload}
-              className="min-h-[40px] inline-flex items-center gap-1.5 px-4 py-2 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-xs sm:text-sm font-semibold cursor-pointer transition-colors"
+              className="min-h-[40px] inline-flex items-center gap-1.5 px-4 py-2 rounded-[3px] surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-xs sm:text-sm font-semibold cursor-pointer transition-colors"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               返回 APP 首頁

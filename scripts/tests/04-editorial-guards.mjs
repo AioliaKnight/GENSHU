@@ -366,7 +366,7 @@ export async function run(ctx) {
       const layoutSrc = fs.readFileSync(path.join(process.cwd(), "src/app/layout.tsx"), "utf8");
       assert.ok(layoutSrc.includes("/favicon.svg"), "layout.tsx must register /favicon.svg");
 
-      // Verify BRAND_CIS.md includes CIS v6.2 Commercial Thesis, EI/BI & Cross-platform sections
+      // Verify BRAND_CIS.md discipline manual (phase 2): commercial pointer, EI/BI, zero-emoji, asset anchors
       const cisSrc = fs.readFileSync(path.join(process.cwd(), "BRAND_CIS.md"), "utf8");
       assert.ok(
         cisSrc.includes("CIS v6.2") &&
@@ -376,7 +376,7 @@ export async function run(ctx) {
           cisSrc.includes("零 Emoji") &&
           cisSrc.includes("genshu-lockup-yang.svg") &&
           cisSrc.includes("Erilaz-Regular.woff2"),
-        "BRAND_CIS.md must include CIS v6.2 Commercial Thesis, EI/BI, Zero-Emoji & official SVG/font asset guidelines"
+        "BRAND_CIS.md discipline manual must keep commercial pointer heading, EI/BI, Zero-Emoji & official SVG/font asset anchors"
       );
 
       // Verify PaywallGate & PricingModal CIS v5.0 alignment & zero-clipping layout
@@ -734,7 +734,10 @@ export async function run(ctx) {
       assert.equal((runesDbSrc.match(/epigraphicNote:/g) || []).length, 24, "All 24 runes must define epigraphicNote");
       const runesPanelSrc = fs.readFileSync(path.join(process.cwd(), "src/components/panels/RunesPanel.tsx"), "utf8");
       assert.ok(runesPanelSrc.includes("實體自選排盤") && runesPanelSrc.includes("古字轉寫・銘文"), "RunesPanel.tsx must render manual picking and transliterator tabs");
-      assert.equal(runesPanelSrc.includes("genshu-norns-preview"), true, "RunesPanel.tsx must use deterministic initial preview seed to avoid SSR hydration mismatch");
+      // Phase 2 intent change: ritual must not prerender a fake preview result;
+      // initial state is null (no SSR mismatch, no result before casting).
+      assert.equal(runesPanelSrc.includes("genshu-norns-preview"), false, "RunesPanel.tsx must not prerender a preview cast");
+      assert.ok(runesPanelSrc.includes("useState<RuneSpreadResult | null>(null)"), "RunesPanel.tsx initial result must be null until cast");
 
       // Epigraphic SVG & Bindrune geometry invariants (all 24 runes in-bounds + key stroke topology)
       const { ELDER_FUTHARK_24 } = await import("@/lib/data/runesElderFutharkDB");

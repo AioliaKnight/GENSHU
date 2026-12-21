@@ -1,6 +1,6 @@
 {
   "name": "mingli-studio",
-  "version": "12.281.0",
+  "version": "12.282.0",
   "private": true,
   "description": "GENSHU · 玄樞 — 整合八字、紫微斗數、京房六爻、運勢K線、奇門西占、活盤覺察與東西十脈交叉論證的確定性自我覺察平台",
   "scripts": {
@@ -18,10 +18,11 @@
     "release": "node scripts/release-bump.mjs",
     "test:engines": "node --experimental-strip-types scripts/test-engines.mjs",
     "test:e2e": "node --experimental-strip-types scripts/smoke-e2e.mjs",
-    "verify": "npm run kb:audit && npm run tarot:audit && npm run sync:audit && npm run test:engines && npm run typecheck",
+    "verify": "npm run kb:audit && npm run tarot:audit && npm run sync:audit && npm run design:audit && npm run test:engines && npm run typecheck",
     "brand:generate": "node scripts/generate-brand-assets.mjs",
     "brand:check": "node scripts/generate-brand-assets.mjs --check",
-    "brand:png": "node scripts/generate-brand-assets.mjs --png"
+    "brand:png": "node scripts/generate-brand-assets.mjs --png",
+    "design:audit": "node scripts/audit-design-tokens.mjs"
   },
   "dependencies": {
     "@opentelemetry/api": "^1.9.1",

@@ -124,7 +124,7 @@ export function PricingModal({
     >
       <div className="p-4 sm:p-5 space-y-5">
         {/* Trust & Brand Assurance Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] px-3.5 py-2.5 rounded-xl reading-well border border-[var(--border-subtle)]">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-[11.5px] px-3.5 py-2.5 rounded-[3px] reading-well border border-[var(--border-subtle)]">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[var(--text-muted)]">
             <span className="inline-flex items-center gap-1.5 font-semibold text-[var(--text-main)]">
               <Sparkles className="w-3.5 h-3.5 tone-brand" />
@@ -144,7 +144,7 @@ export function PricingModal({
             <button
               type="button"
               onClick={() => setShowSandboxHint((v) => !v)}
-              className="text-[11px] tone-brand font-bold inline-flex items-center gap-1 cursor-pointer hover:underline"
+              className="text-[11.5px] tone-brand font-bold inline-flex items-center gap-1 cursor-pointer hover:underline"
             >
               <Info className="w-3.5 h-3.5" />
               開放體驗說明
@@ -153,18 +153,18 @@ export function PricingModal({
         </div>
 
         {showSandboxHint && !enforced && (
-          <div className="text-xs text-[var(--text-secondary)] surface-elevated rounded-xl p-3.5 leading-relaxed border border-[var(--accent-brand)]/35">
-            開放預覽期間，點擊任一方案即可體驗完整 Pro／Master 功能，不會產生扣款，也可隨時切回免費版。
+          <div className="text-xs text-[var(--text-secondary)] surface-elevated rounded-[3px] p-3.5 leading-relaxed border border-[var(--accent-brand)]/35">
+            開放預覽期間，點擊任一方案即可體驗完整 Pro／Master 功能，不會產生扣款，也可隨時切回免費探索版。
           </div>
         )}
 
         {/* Billing Cycle & Payment Provider Selector */}
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="inline-flex rounded-xl p-1 surface-elevated text-xs border border-[var(--border-subtle)]">
+          <div className="inline-flex rounded-[3px] p-1 surface-elevated text-xs border border-[var(--border-subtle)]">
             <button
               type="button"
               onClick={() => setBilling("monthly")}
-              className={`px-3.5 py-1.5 rounded-lg font-bold cursor-pointer transition-colors ${
+              className={`px-3.5 py-1.5 rounded-[4px] font-bold cursor-pointer transition-colors ${
                 billing === "monthly" ? "btn-imperial" : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
               }`}
             >
@@ -173,7 +173,7 @@ export function PricingModal({
             <button
               type="button"
               onClick={() => setBilling("yearly")}
-              className={`px-3.5 py-1.5 rounded-lg font-bold cursor-pointer flex items-center gap-1.5 transition-colors ${
+              className={`px-3.5 py-1.5 rounded-[4px] font-bold cursor-pointer flex items-center gap-1.5 transition-colors ${
                 billing === "yearly" ? "btn-imperial" : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
               }`}
             >
@@ -185,20 +185,20 @@ export function PricingModal({
                     : "bg-[var(--accent-brand-bg)] tone-brand"
                 }`}
               >
-                最高省 30%
+                年繳最高約省 31%
               </span>
             </button>
           </div>
 
           <div className="flex flex-wrap items-center gap-2 text-xs">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg surface-elevated border border-[var(--border-subtle)] text-[var(--text-muted)]">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-[4px] surface-elevated border border-[var(--border-subtle)] text-[var(--text-muted)]">
               <ShieldCheck className="w-3.5 h-3.5 tone-brand" />
               {enforced ? "依官方平台安全計費管道結帳" : "開放體驗模式・免費預覽全方案"}
             </span>
             <button
               type="button"
               onClick={handleRestorePurchases}
-              className="px-2.5 py-1.5 rounded-lg surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] text-[var(--text-secondary)] hover:text-[var(--text-main)] font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+              className="px-2.5 py-1.5 rounded-[4px] surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] text-[var(--text-secondary)] hover:text-[var(--text-main)] font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors"
             >
               <RotateCcw className="w-3.5 h-3.5 tone-brand" />
               回復購買
@@ -207,7 +207,7 @@ export function PricingModal({
         </div>
 
         {notice && (
-          <div className="rounded-xl px-3.5 py-2.5 text-xs bg-[var(--accent-brand-bg)] border border-[var(--accent-brand)]/35 tone-brand font-semibold">
+          <div className="notice-banner px-3.5 py-2.5 text-xs tone-brand font-medium">
             {notice}
           </div>
         )}
@@ -232,7 +232,7 @@ export function PricingModal({
             return (
               <div
                 key={plan.tier}
-                className={`relative overflow-hidden rounded-2xl p-5 flex flex-col justify-between gap-4 border transition-colors ${
+                className={`relative overflow-hidden rounded-[3px] p-5 flex flex-col justify-between gap-4 border transition-colors ${
                   isPro
                     ? "antique-frame archival-corner-frame border-2 border-[var(--accent-brand)] bg-[var(--bg-card)]"
                     : isMaster
@@ -249,7 +249,7 @@ export function PricingModal({
                           className={`text-xs px-2.5 py-0.5 rounded-md font-bold whitespace-nowrap ${
                             isPro
                               ? "bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)]"
-                              : "bg-[#c8b08a]/15 text-[#c8b08a] border border-[#c8b08a]/40"
+                              : "bg-[var(--gold-on-dark)]/15 text-[var(--gold-on-dark)] border border-[var(--gold-on-dark)]/40"
                           }`}
                         >
                           {plan.badge}
@@ -262,13 +262,13 @@ export function PricingModal({
                       {isMaster && (
                         <span className="inline-flex items-center gap-1.5">
                           <BrandEmblem size={20} variant="obsidian" />
-                          <Crown className="w-4 h-4 text-[#c8b08a] shrink-0" />
+                          <Crown className="w-4 h-4 text-[var(--gold-on-dark)] shrink-0" />
                         </span>
                       )}
                     </div>
                     <h4
                       className={`font-serif-editorial font-bold text-base tracking-[0.03em] leading-snug ${
-                        isMaster ? "text-[#c8b08a]" : "text-[var(--text-main)]"
+                        isMaster ? "text-[var(--gold-on-dark)]" : "text-[var(--text-main)]"
                       }`}
                     >
                       {plan.name}
@@ -303,7 +303,7 @@ export function PricingModal({
                     </div>
                     {plan.monthlyPriceTwd > 0 && (
                       <div
-                        className={`text-[11px] mt-0.5 ${
+                        className={`text-[11.5px] mt-0.5 ${
                           isMaster ? "text-[#a8987e]" : "text-[var(--text-muted)]"
                         }`}
                       >
@@ -320,7 +320,7 @@ export function PricingModal({
                   <ul
                     className={`space-y-2 pt-3 border-t text-xs ${
                       isMaster
-                        ? "border-[#c8b08a]/20 text-[#e6dfd2]"
+                        ? "border-[var(--gold-on-dark)]/20 text-[#e6dfd2]"
                         : "border-[var(--border-subtle)] text-[var(--text-secondary)]"
                     }`}
                   >
@@ -328,7 +328,7 @@ export function PricingModal({
                       <li key={h} className="flex items-start gap-2">
                         <Check
                           className={`w-3.5 h-3.5 shrink-0 mt-0.5 ${
-                            isMaster ? "text-[#c8b08a]" : "tone-brand"
+                            isMaster ? "text-[var(--gold-on-dark)]" : "tone-brand"
                           }`}
                         />
                         <span className="leading-snug">{h}</span>
@@ -341,10 +341,10 @@ export function PricingModal({
                   type="button"
                   disabled={processingTier !== null}
                   onClick={() => handleCheckout(plan.tier)}
-                  className={`relative z-10 w-full py-2.5 px-4 rounded-xl text-xs font-bold cursor-pointer transition-colors active:scale-[0.98] ${
+                  className={`relative z-10 w-full py-2.5 px-4 rounded-[3px] text-xs font-bold cursor-pointer transition-colors active:scale-[0.98] ${
                     isCurrent
                       ? isMaster
-                        ? "bg-[#c8b08a]/20 text-[#c8b08a] border border-[#c8b08a]/50"
+                        ? "bg-[var(--gold-on-dark)]/20 text-[var(--gold-on-dark)] border border-[var(--gold-on-dark)]/50"
                         : "bg-[var(--accent-brand-bg)] tone-brand border border-[var(--accent-brand)]/40"
                       : isPro
                       ? "btn-imperial"
@@ -369,7 +369,7 @@ export function PricingModal({
           <button
             type="button"
             onClick={() => setShowCompare((v) => !v)}
-            className="w-full py-2.5 px-3.5 rounded-xl reading-well hover:border-[var(--border-strong)] border border-[var(--border-subtle)] text-xs font-bold flex items-center justify-between cursor-pointer text-[var(--text-main)]"
+            className="w-full py-2.5 px-3.5 rounded-[3px] reading-well hover:border-[var(--border-strong)] border border-[var(--border-subtle)] text-xs font-bold flex items-center justify-between cursor-pointer text-[var(--text-main)]"
           >
             <span>查看完整方案權益對照表</span>
             {showCompare ? (
@@ -381,15 +381,15 @@ export function PricingModal({
 
           {showCompare && (
             <div className="mt-3 space-y-1.5">
-              <div className="sm:hidden text-[11px] text-[var(--text-muted)] text-right">左右滑動比較各方案權益</div>
-              <div className="overflow-x-auto mobile-scroll-x rounded-xl border border-[var(--border-subtle)]">
+              <div className="sm:hidden text-[11.5px] text-[var(--text-muted)] text-right">左右滑動比較各方案權益</div>
+              <div className="overflow-x-auto mobile-scroll-x rounded-[3px] border border-[var(--border-subtle)]">
               <table className="w-full min-w-[480px] text-xs border-collapse bg-[var(--bg-card)]">
                 <thead>
                   <tr className="border-b border-[var(--border-strong)] text-left bg-[var(--bg-card-elevated)]">
                     <th className="py-2.5 px-3 text-[var(--text-muted)]">解析項目</th>
-                    <th className="py-2.5 px-2.5 text-center text-[var(--text-secondary)]">探索入門</th>
-                    <th className="py-2.5 px-2.5 text-center tone-brand font-bold">Pro 深度覺察</th>
-                    <th className="py-2.5 px-3 text-center tone-gold font-bold">Master 顧問旗艦</th>
+                    <th className="py-2.5 px-2.5 text-center text-[var(--text-secondary)]">免費探索版</th>
+                    <th className="py-2.5 px-2.5 text-center tone-brand font-bold">深度探索版 Pro</th>
+                    <th className="py-2.5 px-3 text-center tone-gold font-bold">專業顧問版 Master</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[var(--border-subtle)]/60">
@@ -409,7 +409,7 @@ export function PricingModal({
         </div>
 
         {/* Dual-Platform Store Subscription Disclosure (Apple 3.1.2 & Google Play Billing) */}
-        <div className="rounded-xl reading-well border border-[var(--border-subtle)] p-3.5 text-[11px] leading-[1.75] text-[var(--text-muted)] space-y-2">
+        <div className="rounded-[3px] reading-well border border-[var(--border-subtle)] p-3.5 text-[11.5px] leading-[1.75] text-[var(--text-muted)] space-y-2">
           <p>{SUBSCRIPTION_COMPLIANCE_SUMMARY}</p>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-semibold">
             <Link href="/terms#subscriptions" onClick={onClose} className="tone-brand hover:underline">

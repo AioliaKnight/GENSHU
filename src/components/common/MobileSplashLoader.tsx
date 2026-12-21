@@ -157,9 +157,9 @@ export function MobileSplashLoader() {
 
               {/* Authentic Original Enso-Taiji Medallion — Song Ru-Celadon (Yang) or Obsidian Gold (Yin) */}
               <div
-                className={`relative z-10 w-16 h-16 rounded-2xl flex items-center justify-center genshu-enso-reveal ${
+                className={`relative z-10 w-16 h-16 rounded-[3px] flex items-center justify-center genshu-enso-reveal ${
                   isObsidianSplash
-                    ? "bg-[#161513] text-[#c8b08a] border border-[#c8b08a]/35"
+                    ? "bg-[#161513] text-[var(--gold-on-dark)] border border-[var(--gold-on-dark)]/35"
                     : "bg-[#3a6d66] text-[#f8f5ee]"
                 }`}
               >
@@ -195,7 +195,7 @@ export function MobileSplashLoader() {
             <div className="text-center space-y-2.5 genshu-splash-text">
               <div
                 className={`font-display-latin text-[22px] font-semibold tracking-[0.28em] leading-none ${
-                  isObsidianSplash ? "text-[#c8b08a]" : "text-[var(--text-main)]"
+                  isObsidianSplash ? "text-[var(--gold-on-dark)]" : "text-[var(--text-main)]"
                 }`}
               >
                 GENSHU
@@ -203,7 +203,7 @@ export function MobileSplashLoader() {
               <div className="cis-divider-gold genshu-meridian-sweep" aria-hidden="true">
                 <span
                   className={`w-1.5 h-1.5 rotate-45 shrink-0 ${
-                    isObsidianSplash ? "bg-[#c8b08a]" : "bg-[var(--accent-gold)]/75"
+                    isObsidianSplash ? "bg-[var(--gold-on-dark)]" : "bg-[var(--accent-gold)]/75"
                   }`}
                 />
               </div>
@@ -212,13 +212,13 @@ export function MobileSplashLoader() {
                   玄樞
                 </span>
                 <span
-                  className="seal-stamp seal-stamp-hanko text-[11px] genshu-seal-stamp"
+                  className="seal-stamp seal-solid seal-stamp-hanko text-[11.5px] genshu-seal-stamp"
                   style={{ animationDelay: "260ms" }}
                 >
                   開卷
                 </span>
               </div>
-              <p className="text-[11px] font-serif-editorial tracking-[0.18em] text-[var(--text-muted)]">
+              <p className="text-[11.5px] font-serif-editorial tracking-[0.18em] text-[var(--text-muted)]">
                 天文實算 × 東西十脈自我覺察書房
               </p>
             </div>

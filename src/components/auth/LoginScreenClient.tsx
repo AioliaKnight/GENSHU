@@ -32,8 +32,8 @@ import {
   STORAGE_KEYS,
   exportMingliVault,
   importMingliVault,
-  readStorage,
-  writeStorage,
+  applySavedTheme,
+  writeThemeMode,
 } from "@/lib/storage";
 import { usePreferredHomeHref } from "@/lib/useIsStandalonePwa";
 import { notifyAuthSessionChanged, useAuthSession } from "@/lib/useAuthSession";
@@ -158,14 +158,7 @@ export function LoginScreenClient() {
 
   useEffect(() => {
     try {
-      const savedTheme = readStorage<"paper" | "ink" | null>(STORAGE_KEYS.THEME, null);
-      if (savedTheme === "ink") {
-        document.documentElement.classList.add("theme-ink");
-        setIsYin(true);
-      } else {
-        document.documentElement.classList.remove("theme-ink");
-        setIsYin(false);
-      }
+      setIsYin(applySavedTheme());
 
       const sp = new URLSearchParams(window.location.search);
       const nextRaw = sp.get("returnTo") || sp.get("next");
@@ -260,7 +253,7 @@ export function LoginScreenClient() {
     if (typeof document !== "undefined") {
       document.documentElement.classList.toggle("theme-ink", next);
     }
-    writeStorage(STORAGE_KEYS.THEME, next ? "ink" : "paper");
+    writeThemeMode(next ? "ink" : "paper");
   };
 
   const handleGoogleSignIn = async () => {
@@ -463,7 +456,7 @@ export function LoginScreenClient() {
             <div className="flex items-center gap-2">
               <Link
                 href={homeHref}
-                className="min-h-[36px] px-3 py-1.5 rounded-xl surface-card border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-main)] inline-flex items-center gap-1.5 transition-colors duration-200 btn-tactile"
+                className="min-h-[36px] px-3 py-1.5 rounded-[3px] surface-card border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-main)] inline-flex items-center gap-1.5 transition-colors duration-200 btn-tactile"
               >
                 <Home className="w-3.5 h-3.5 tone-brand" />
                 <span>{isAppContext ? "首頁" : "返回"}</span>
@@ -485,14 +478,14 @@ export function LoginScreenClient() {
             className="relative w-full max-w-[436px] rounded-[24px] surface-card border border-[var(--border-strong)]/80 overflow-hidden"
           >
             {/* Exhibition Plate III — Quiet Song Study Sanctuary Header */}
-            <div className="relative aspect-[16/7] w-full overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-card-elevated)]">
+            <div className="relative aspect-[16/7] w-full overflow-hidden border-b border-[var(--border-subtle)] plate-pattern-ground">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/brand/study-sanctuary-desk.jpg"
                 alt="晨光灑落的宋代書房木案、青瓷花瓶與黃銅星盤"
-                loading="lazy"
+                loading="eager"
                 decoding="async"
-                className={`w-full h-full object-cover object-center ${isYin ? "opacity-75 brightness-90" : ""}`}
+                className={`w-full h-full object-cover object-center ${isYin ? "opacity-90 brightness-90" : ""}`}
               />
               <div
                 className="absolute inset-0 bg-gradient-to-t from-[var(--bg-card)] via-[var(--bg-card)]/20 to-transparent pointer-events-none"
@@ -500,7 +493,7 @@ export function LoginScreenClient() {
               />
               <SongCornerMarks size="sm" />
               <div className="absolute bottom-2.5 left-4 right-4 flex items-center justify-between text-[11.5px]">
-                <span className="font-mono font-semibold tracking-[0.14em] tone-gold uppercase bg-[var(--bg-card)]/85 px-2 py-0.5 rounded-md border border-[var(--border-subtle)]">
+                <span className="font-mono font-semibold tracking-[0.14em] tone-gold uppercase bg-[var(--bg-card)] px-2 py-0.5 rounded-md border border-[var(--border-subtle)]">
                   PLATE III · 書房靜室
                 </span>
                 <SongVermilionChop char="樞" />
@@ -529,7 +522,7 @@ export function LoginScreenClient() {
             {noticeText && !(user && noticeTone === "cinnabar") && (
               <div
                 role="status"
-                className={`w-full justify-center inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium ${
+                className={`w-full justify-center inline-flex items-center gap-1.5 px-3 py-2 rounded-[3px] text-xs font-medium ${
                   noticeTone === "cinnabar" ? "pill-cinnabar" : "pill-jade"
                 }`}
               >
@@ -551,7 +544,7 @@ export function LoginScreenClient() {
               /* ================= SIGNED-IN (MINIMAL) ================= */
               <div className="space-y-4">
                 {/* Clean Identity Row */}
-                <div className="rounded-2xl surface-elevated border border-[var(--border-subtle)] px-3.5 py-3 flex items-center justify-between gap-3">
+                <div className="rounded-[3px] surface-elevated border border-[var(--border-subtle)] px-3.5 py-3 flex items-center justify-between gap-3">
                   <div className="flex items-center gap-3 min-w-0">
                     {user.picture && !avatarBroken ? (
                       // eslint-disable-next-line @next/next/no-img-element
@@ -582,7 +575,7 @@ export function LoginScreenClient() {
                     type="button"
                     disabled={busy !== null}
                     onClick={handleLogout}
-                    className="min-h-[36px] px-2.5 rounded-lg text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card)] inline-flex items-center gap-1 cursor-pointer transition-colors shrink-0"
+                    className="min-h-[36px] px-2.5 rounded-[4px] text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card)] inline-flex items-center gap-1 cursor-pointer transition-colors shrink-0"
                   >
                     <LogOut className="w-3.5 h-3.5" />
                     <span>{busy === "logout" ? "登出中" : "登出"}</span>
@@ -592,9 +585,9 @@ export function LoginScreenClient() {
                 {/* Primary CTA */}
                 <Link
                   href={returnTo}
-                  className={`w-full min-h-[48px] px-5 py-3 rounded-2xl text-sm font-bold inline-flex items-center justify-center gap-2 transition-colors duration-200 btn-tactile ${
+                  className={`w-full min-h-[48px] px-5 py-3 rounded-[3px] text-sm font-bold inline-flex items-center justify-center gap-2 transition-colors duration-200 btn-tactile ${
                     isYin
-                      ? "bg-[#c8b08a] text-[#161513] hover:bg-[#d8c29d]"
+                      ? "bg-[var(--gold-on-dark)] text-[#161513] hover:bg-[var(--gold-on-dark)]"
                       : "btn-imperial"
                   }`}
                 >
@@ -609,7 +602,7 @@ export function LoginScreenClient() {
                       type="button"
                       disabled={busy !== null}
                       onClick={handleBackupNow}
-                      className="min-h-[44px] px-3 py-2 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] text-xs font-semibold text-[var(--text-main)] inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                      className="min-h-[44px] px-3 py-2 rounded-[3px] surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] text-xs font-semibold text-[var(--text-main)] inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
                     >
                       <CloudUpload className="w-3.5 h-3.5 tone-brand" />
                       <span>{busy === "backup" ? "備份中…" : "備份至雲端"}</span>
@@ -618,7 +611,7 @@ export function LoginScreenClient() {
                       type="button"
                       disabled={busy !== null || !cloudMeta}
                       onClick={handleRestoreMerge}
-                      className="min-h-[44px] px-3 py-2 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-xs font-semibold text-[var(--text-main)] inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                      className="min-h-[44px] px-3 py-2 rounded-[3px] surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-xs font-semibold text-[var(--text-main)] inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
                     >
                       <CloudDownload className="w-3.5 h-3.5 tone-gold" />
                       <span>{busy === "restore" ? "還原中…" : "從雲端還原"}</span>
@@ -653,7 +646,7 @@ export function LoginScreenClient() {
                         <button
                           type="button"
                           onClick={handleLocalExport}
-                          className="min-h-[40px] px-3 py-2 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] text-xs font-medium text-[var(--text-secondary)] inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                          className="min-h-[40px] px-3 py-2 rounded-[3px] surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] text-xs font-medium text-[var(--text-secondary)] inline-flex items-center justify-center gap-1.5 cursor-pointer"
                         >
                           <Download className="w-3.5 h-3.5 tone-brand" />
                           <span>匯出本機檔</span>
@@ -661,7 +654,7 @@ export function LoginScreenClient() {
                         <button
                           type="button"
                           onClick={() => importInputRef.current?.click()}
-                          className="min-h-[40px] px-3 py-2 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-xs font-medium text-[var(--text-secondary)] inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                          className="min-h-[40px] px-3 py-2 rounded-[3px] surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-xs font-medium text-[var(--text-secondary)] inline-flex items-center justify-center gap-1.5 cursor-pointer"
                         >
                           <Upload className="w-3.5 h-3.5 tone-gold" />
                           <span>匯入本機檔</span>
@@ -675,13 +668,13 @@ export function LoginScreenClient() {
                               type="button"
                               disabled={busy !== null}
                               onClick={() => setConfirmDeleteAccount(true)}
-                              className="w-full min-h-[38px] px-3 py-1.5 rounded-xl text-xs font-medium tone-cinnabar hover:bg-[var(--accent-cinnabar-bg)]/50 inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                              className="w-full min-h-[38px] px-3 py-1.5 rounded-[3px] text-xs font-medium tone-cinnabar hover:bg-[var(--accent-cinnabar-bg)]/50 inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
                               <span>永久刪除雲端帳號</span>
                             </button>
                           ) : (
-                            <div className="rounded-xl bg-[var(--accent-cinnabar-bg)]/50 border border-[var(--accent-cinnabar)]/30 p-3 space-y-2.5 text-center">
+                            <div className="rounded-[3px] bg-[var(--accent-cinnabar-bg)]/50 border border-[var(--accent-cinnabar)]/30 p-3 space-y-2.5 text-center">
                               <p className="text-[11.5px] text-[var(--text-secondary)] leading-relaxed">
                                 將永久刪除雲端帳號與所有雲端備份，無法復原。
                               </p>
@@ -690,7 +683,7 @@ export function LoginScreenClient() {
                                   type="button"
                                   disabled={busy !== null}
                                   onClick={() => setConfirmDeleteAccount(false)}
-                                  className="min-h-[38px] px-3 py-1.5 rounded-lg surface-card border border-[var(--border-subtle)] text-xs font-medium text-[var(--text-secondary)] cursor-pointer"
+                                  className="min-h-[38px] px-3 py-1.5 rounded-[4px] surface-card border border-[var(--border-subtle)] text-xs font-medium text-[var(--text-secondary)] cursor-pointer"
                                 >
                                   取消
                                 </button>
@@ -698,7 +691,7 @@ export function LoginScreenClient() {
                                   type="button"
                                   disabled={busy !== null}
                                   onClick={handlePermanentAccountDelete}
-                                  className="min-h-[38px] px-3 py-1.5 rounded-lg bg-[var(--accent-cinnabar)] text-[#f7f3eb] text-xs font-bold cursor-pointer"
+                                  className="min-h-[38px] px-3 py-1.5 rounded-[4px] bg-[var(--accent-cinnabar)] text-[#f7f3eb] text-xs font-bold cursor-pointer"
                                 >
                                   {busy === "delete_account" ? "刪除中…" : "確認刪除"}
                                 </button>
@@ -721,9 +714,9 @@ export function LoginScreenClient() {
                       type="button"
                       disabled={busy !== null}
                       onClick={handleGoogleSignIn}
-                      className={`w-full min-h-[50px] px-5 py-3 rounded-2xl text-sm font-bold inline-flex items-center justify-center gap-3 cursor-pointer transition-colors duration-200 btn-tactile disabled:opacity-60 ${
+                      className={`w-full min-h-[50px] px-5 py-3 rounded-[3px] text-sm font-bold inline-flex items-center justify-center gap-3 cursor-pointer transition-colors duration-200 btn-tactile disabled:opacity-60 ${
                         isYin
-                          ? "bg-[#c8b08a] text-[#161513] hover:bg-[#d8c29d]"
+                          ? "bg-[var(--gold-on-dark)] text-[#161513] hover:bg-[var(--gold-on-dark)]"
                           : "bg-[#3a6d66] text-[#f8f5ee] hover:bg-[#315d57]"
                       }`}
                     >
@@ -739,7 +732,7 @@ export function LoginScreenClient() {
                         type="button"
                         disabled={busy !== null}
                         onClick={handleAppleSignIn}
-                        className="w-full min-h-[48px] px-5 py-2.5 rounded-2xl surface-elevated border border-[var(--border-strong)]/80 hover:border-[var(--accent-brand)] text-sm font-semibold text-[var(--text-main)] inline-flex items-center justify-center gap-2.5 cursor-pointer transition-colors duration-200 btn-tactile disabled:opacity-60"
+                        className="w-full min-h-[48px] px-5 py-2.5 rounded-[3px] surface-elevated border border-[var(--border-strong)]/80 hover:border-[var(--accent-brand)] text-sm font-semibold text-[var(--text-main)] inline-flex items-center justify-center gap-2.5 cursor-pointer transition-colors duration-200 btn-tactile disabled:opacity-60"
                       >
                         <AppleMarkSvg className="w-4 h-4 shrink-0" />
                         <span>使用 Apple 帳號登入</span>
@@ -753,7 +746,7 @@ export function LoginScreenClient() {
                           <button
                             type="button"
                             onClick={() => setShowEmailForm(true)}
-                            className="w-full min-h-[40px] rounded-xl text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card-elevated)] inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                            className="w-full min-h-[40px] rounded-[3px] text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card-elevated)] inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
                           >
                             <Mail className="w-3.5 h-3.5 tone-brand" />
                             <span>改用 Email 免密碼登入</span>
@@ -774,12 +767,12 @@ export function LoginScreenClient() {
                                 value={emailInput}
                                 onChange={(e) => setEmailInput(e.target.value)}
                                 placeholder="輸入 Email 信箱"
-                                className="flex-1 min-w-0 min-h-[44px] px-3.5 py-2 rounded-xl surface-elevated border border-[var(--border-strong)] focus:border-[var(--accent-brand)] focus:outline-none text-base sm:text-sm text-[var(--text-main)] placeholder:text-[var(--text-muted)]"
+                                className="flex-1 min-w-0 min-h-[44px] px-3.5 py-2 rounded-[3px] surface-elevated border border-[var(--border-strong)] focus:border-[var(--accent-brand)] focus:outline-none text-base sm:text-sm text-[var(--text-main)] placeholder:text-[var(--text-muted)]"
                               />
                               <button
                                 type="submit"
                                 disabled={busy !== null}
-                                className="min-h-[44px] px-4 rounded-xl surface-elevated border border-[var(--accent-brand)]/60 hover:bg-[var(--accent-brand-bg)] tone-brand text-xs font-bold cursor-pointer transition-colors shrink-0 disabled:opacity-50"
+                                className="min-h-[44px] px-4 rounded-[3px] surface-elevated border border-[var(--accent-brand)]/60 hover:bg-[var(--accent-brand-bg)] tone-brand text-xs font-bold cursor-pointer transition-colors shrink-0 disabled:opacity-50"
                               >
                                 {busy === "magic" ? "寄送中" : "寄送"}
                               </button>
@@ -810,7 +803,7 @@ export function LoginScreenClient() {
                 {/* Guest Skip CTA (Apple 5.1.1(v)) */}
                 <Link
                   href={returnTo}
-                  className="w-full min-h-[46px] px-5 py-2.5 rounded-2xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-sm font-semibold text-[var(--text-main)] inline-flex items-center justify-center gap-1.5 transition-colors duration-200 btn-tactile"
+                  className="w-full min-h-[46px] px-5 py-2.5 rounded-[3px] surface-elevated border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-sm font-semibold text-[var(--text-main)] inline-flex items-center justify-center gap-1.5 transition-colors duration-200 btn-tactile"
                 >
                   <span>先不登入・直接進入</span>
                   <ArrowRight className="w-4 h-4 tone-brand" />

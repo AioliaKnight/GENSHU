@@ -26,8 +26,7 @@
   --font-serif: "Erilaz", var(--font-latin-serif), var(--font-noto-serif-tc), "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
   --font-display-latin: var(--font-latin-display), var(--font-latin-serif), Georgia, serif;
   --bg-page: #e3dcd0;             /* 溫潤古宣 Warm Unbleached Archival Xuan Paper (Tier 0 Canvas) */
-  --bg-glow: radial-gradient(ellipse 68% 46% at 92% 4%, rgba(52, 46, 38, 0.055) 0%, transparent 62%),
-             radial-gradient(ellipse 56% 42% at 6% 96%, rgba(60, 110, 103, 0.045) 0%, transparent 64%);
+  --bg-glow: none; /* museum flat ground: no diagonal colour blocks across text */
   --bg-card: #f7f2e8;             /* 暖素宣箋 Crisp Handmade Xuan-Paper Folio (Tier 1 Primary Card) */
   --bg-card-elevated: #ece5d8;    /* 淺麻書函 Distinct Recessed Warm Linen Well (Tier 2 Sub-Card) */
   --bg-reading-well: #f0eadf;     /* 專注閱讀紙井 Dedicated Anti-Glare Reading Surface (Tier 3 Inset) */
@@ -82,8 +81,12 @@
   /* Harmonized Muted Song Ceramic Glazes */
   --accent-jade: var(--wuxing-wood);
   --accent-jade-bg: var(--wuxing-wood-bg);
-  --accent-gold: #82602d;         /* 溫潤茶金 Warm Editorial Tea-Gold */
-  --accent-gold-bg: rgba(148, 114, 61, 0.092);
+  /* 金單一化（第二期）：全站只有兩種金——淺底文字金與深底金。
+     淺底禁以金作小字（<14px 改用 --text-muted 或天青）；金只作細線／大字／印記。 */
+  --gold-on-light: #82602d;
+  --gold-on-dark: #dfc79a;
+  --accent-gold: var(--gold-on-light);
+  --accent-gold-bg: rgba(130, 96, 45, 0.092);
   --accent-cinnabar: var(--wuxing-fire);
   --accent-cinnabar-bg: var(--wuxing-fire-bg);
   --accent-cyan: var(--wuxing-water);
@@ -112,8 +115,7 @@
 .theme-ink {
   color-scheme: dark;
   --bg-page: #11100e;             /* 深潤松煙墨 Deep Velvety Pine-Soot (Tier 0 Canvas) */
-  --bg-glow: radial-gradient(ellipse 68% 46% at 92% 4%, rgba(135, 188, 178, 0.05) 0%, transparent 60%),
-             radial-gradient(ellipse 56% 42% at 6% 96%, rgba(209, 181, 130, 0.04) 0%, transparent 62%);
+  --bg-glow: none; /* museum flat ground: no diagonal colour blocks across text */
   --bg-card: #1b1916;             /* 暖玉墨硯 Warm Matte Inkstone Folio (Tier 1 Primary Card) */
   --bg-card-elevated: #25221d;    /* 溫岩淺硯 Distinct Warm Basalt Well (Tier 2 Sub-Card) */
   --bg-reading-well: #201d19;     /* 夜讀墨井 Nocturnal Reading Surface (Tier 3 Inset) */
@@ -165,8 +167,8 @@
   /* Quiet Luminous Song Glazes on Warm Obsidian */
   --accent-jade: var(--wuxing-wood);
   --accent-jade-bg: var(--wuxing-wood-bg);
-  --accent-gold: #d1b582;         /* 月華茶金 Pale Champagne Tea-Gold */
-  --accent-gold-bg: rgba(209, 181, 130, 0.095);
+  --accent-gold: var(--gold-on-dark); /* 深底金（唯一） */
+  --accent-gold-bg: rgba(223, 199, 154, 0.095);
   --accent-cinnabar: var(--wuxing-fire);
   --accent-cinnabar-bg: var(--wuxing-fire-bg);
   --accent-cyan: var(--wuxing-water);
@@ -186,6 +188,75 @@
   --shadow-card: none;
   --shadow-card-hover: none;
 }
+
+/* =========================================================================
+   第二期・系統收斂紀律層（Museum Discipline Layer）
+   強調色只留天青（--accent-brand）＋朱砂（--accent-cinnabar）；
+   分類色降級中性＋編號，五行／星曜等數據語意色保留礦物色系但只作數據編碼。
+   ========================================================================= */
+:root {
+  /* 狀態色：成功天青／警告暖赭／錯誤淡朱／資訊中性墨 */
+  --status-success: var(--accent-brand);
+  --status-warning: var(--wuxing-earth);
+  --status-error: #b04038;
+  --status-info: var(--text-muted);
+  /* 圓角系統：卡片直角微圓 3px、按鈕微圓 4px、膠囊只留真標籤 */
+  --radius-card: 3px;
+  --radius-btn: 4px;
+  --radius-tag: 999px;
+  /* 字級六階（11.5px 為中文底線，僅紫微宮格盤面豁免） */
+  --type-caption: 11.5px;
+  --type-meta: 12.5px;
+  --type-body: 14px;
+  --type-lead: 15.5px;
+  --type-title: 20px;
+  --type-display: 28px;
+}
+.theme-ink {
+  --status-error: var(--wuxing-fire);
+}
+.type-caption { font-size: var(--type-caption); line-height: 1.6; }
+.type-meta { font-size: var(--type-meta); line-height: 1.65; }
+.type-body { font-size: var(--type-body); line-height: 1.8; }
+.type-lead { font-size: var(--type-lead); line-height: 1.85; }
+.type-title { font-size: var(--type-title); line-height: 1.45; }
+.type-display { font-size: var(--type-display); line-height: 1.35; }
+
+/* 按鈕三式：主（天青實底）／次（墨線框）／文字（無框）。新按鈕一律用此三式，
+   不再手刻 bg/border/radius 組合。字重紀律：按鈕 medium，粗體只給展品名與結論。 */
+/* 三式只定皮膚（底／框／字色／圓角／字重），版面尺寸由使用處決定，
+   避免覆寫既有按鈕的 padding/min-height；新按鈕可加 .btn-layout 取標準版面。 */
+.btn-primary, .btn-secondary, .btn-text {
+  border-radius: var(--radius-btn);
+  font-weight: 500; letter-spacing: 0.02em;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  touch-action: manipulation; cursor: pointer;
+}
+.btn-layout {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+  min-height: 42px; padding: 0 1.1rem; font-size: var(--type-body); white-space: nowrap;
+}
+.btn-primary { background-color: var(--btn-primary-bg); color: var(--btn-primary-text); border: 1px solid var(--btn-primary-bg); }
+.btn-primary:hover { background-color: color-mix(in srgb, var(--btn-primary-bg) 88%, var(--text-main)); }
+.btn-secondary { background-color: transparent; color: var(--text-main); border: 1px solid var(--border-strong); }
+.btn-secondary:hover { border-color: var(--accent-brand); color: var(--accent-brand); }
+.btn-text { background-color: transparent; color: var(--accent-brand); border: 1px solid transparent; }
+.btn-text:hover { text-decoration: underline; text-underline-offset: 4px; }
+.btn-primary:disabled, .btn-secondary:disabled, .btn-text:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* 選中態：天青細框＋淡天青底，不用金、不用粗體跳動 */
+.museum-selectable[aria-pressed="true"], .museum-selectable.is-selected {
+  border-color: var(--accent-brand) !important;
+  background-color: var(--accent-brand-bg) !important;
+  color: var(--text-main);
+}
+
+/* Toast 狀態色（sonner）：左側 2.5px 狀態色線，底維持紙面 */
+[data-sonner-toast][data-type="success"] { border-left: 2.5px solid var(--status-success) !important; }
+[data-sonner-toast][data-type="warning"] { border-left: 2.5px solid var(--status-warning) !important; }
+[data-sonner-toast][data-type="error"] { border-left: 2.5px solid var(--status-error) !important; }
+[data-sonner-toast][data-type="info"] { border-left: 2.5px solid var(--status-info) !important; }
+
 
 html {
   max-width: 100%;
@@ -383,7 +454,7 @@ td {
 .reading-well {
   background-color: var(--bg-reading-well);
   border: 1px solid var(--border-subtle);
-  border-radius: 0.625rem;
+  border-radius: var(--radius-card);
   color: var(--text-secondary);
   line-height: 1.88;
   text-autospace: normal;
@@ -392,14 +463,9 @@ td {
 
 .reading-well-accent {
   background-color: color-mix(in srgb, var(--accent-brand) 5%, var(--bg-reading-well));
-  background-image: linear-gradient(
-    90deg,
-    color-mix(in srgb, var(--accent-brand) 6.5%, transparent) 0%,
-    transparent 38%
-  );
   border: 1px solid color-mix(in srgb, var(--accent-brand) 22%, var(--border-subtle));
   border-left: 2.5px solid var(--accent-brand);
-  border-radius: 0.625rem;
+  border-radius: var(--radius-card);
   color: var(--text-secondary);
   line-height: 1.88;
 }
@@ -407,6 +473,7 @@ td {
 /* Song-Edition Bespoke Brand Header (Subtle Celadon-Gold Top Hairline & Frosted Xuan Glass) */
 .header-gallery {
   position: sticky;
+  background-color: var(--bg-page);
   box-shadow: none;
 }
 .header-brand-hairline {
@@ -428,12 +495,6 @@ td {
   position: relative;
   overflow: hidden;
   background-color: var(--bg-card);
-  background-image: linear-gradient(
-    135deg,
-    color-mix(in srgb, var(--accent-brand) 6%, var(--bg-card)) 0%,
-    var(--bg-card) 56%,
-    color-mix(in srgb, var(--accent-gold) 5.5%, var(--bg-card)) 100%
-  );
   border: 1px solid color-mix(in srgb, var(--accent-gold) 28%, var(--border-subtle));
 }
 .mobile-dossier-ribbon::before {
@@ -453,16 +514,12 @@ td {
 }
 
 .mobile-dock-glass {
-  background-color: color-mix(in srgb, var(--bg-card) 92%, transparent);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  background-color: var(--bg-card);
   border: 1px solid color-mix(in srgb, var(--accent-gold) 34%, var(--border-subtle));
   box-shadow: 0 10px 28px -14px rgba(20, 18, 15, 0.28), 0 1px 0 color-mix(in srgb, var(--bg-card) 70%, transparent) inset;
 }
 .theme-ink .mobile-dock-glass {
-  background-color: color-mix(in srgb, var(--bg-card) 92%, transparent);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  background-color: var(--bg-card);
   border: 1px solid color-mix(in srgb, var(--accent-brand) 36%, var(--border-subtle));
   box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.72), 0 1px 0 color-mix(in srgb, var(--accent-brand) 14%, transparent) inset;
 }
@@ -574,9 +631,9 @@ td {
   user-select: none;
 }
 .monogram-seal-female {
-  background-color: var(--accent-cinnabar-bg);
-  border: 1px solid color-mix(in srgb, var(--accent-cinnabar) 36%, transparent);
-  color: var(--accent-cinnabar);
+  background-color: var(--accent-gold-bg);
+  border: 1px solid color-mix(in srgb, var(--accent-gold) 36%, transparent);
+  color: var(--accent-gold);
   line-height: 1;
   letter-spacing: 0;
   user-select: none;
@@ -600,14 +657,6 @@ td {
 .antique-frame {
   position: relative;
   background-color: var(--bg-card);
-  background-image:
-    radial-gradient(ellipse 56% 62% at 100% 0%, color-mix(in srgb, var(--accent-brand) 6.5%, transparent) 0%, transparent 72%),
-    radial-gradient(ellipse 46% 52% at 0% 100%, color-mix(in srgb, var(--accent-gold) 5%, transparent) 0%, transparent 74%),
-    linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--accent-gold) 5.5%, var(--bg-card)) 0%,
-      var(--bg-card) 100%
-    );
   border: 1px solid color-mix(in srgb, var(--accent-gold) 36%, var(--border-subtle));
   box-shadow: inset 0 1px 0 rgba(255, 253, 248, 0.74);
   transition: border-color 0.22s ease;
@@ -640,17 +689,27 @@ td {
   animation: palaceBreath 2.8s ease-in-out infinite;
 }
 
-/* Soft Song Pale-Cinnabar Silk Hanko Seal (淡朱砂細線雅印 — graceful, never heavy red plastic!) */
+/* Neutral paper slip label (素箋標籤): ink text + hairline. Cinnabar is reserved
+   for the pivot dot and the one true solid seal (.seal-solid) per page. */
 .seal-stamp {
   font-family: var(--font-serif), "Noto Serif TC", "Songti TC", Georgia, serif;
   letter-spacing: 0.08em;
   white-space: nowrap;
   line-height: 1.15;
   font-variant-numeric: tabular-nums;
-  background-color: color-mix(in srgb, var(--wuxing-fire) 9%, var(--bg-card));
-  color: var(--wuxing-fire);
-  border: 1px solid color-mix(in srgb, var(--wuxing-fire) 40%, var(--border-subtle));
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--wuxing-fire) 14%, transparent);
+  background-color: var(--bg-reading-well);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-strong);
+  box-shadow: none;
+}
+
+/* True white-text seal (白文印): solid cinnabar ground, paper-white glyphs.
+   Use at most once per page (e.g. splash 開卷). */
+.seal-solid {
+  background-color: #a63a30;
+  color: #f8f3ea;
+  border: 1px solid #a63a30;
+  box-shadow: none;
 }
 
 /* Oblong 2-Character Song Hanko Stamp (宋版扁方朱砂雅印 — prevents square-box CJK wrap & optically centers tracking) */
@@ -810,18 +869,10 @@ td {
 
 /* Song-Edition Dialog Archival Header Wash (彈窗頁首宣紙青釉微暈 — Zero Drop Shadow) */
 .song-dialog-header {
-  background-image: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--accent-brand) 4.5%, var(--bg-card)) 0%,
-    var(--bg-card) 100%
-  );
+  background-color: var(--bg-card);
 }
 .theme-ink .song-dialog-header {
-  background-image: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--accent-brand) 7%, var(--bg-card)) 0%,
-    var(--bg-card) 100%
-  );
+  background-color: var(--bg-card);
 }
 
 /* Song-Edition Engraved Hanko Colophon Stamp (宋版藏書方印標章 — Pure Flat Double-Rule) */
@@ -851,12 +902,12 @@ td {
   position: relative;
   background-color: #161513;
   color: #ece7de;
-  border: 1px solid rgba(196, 170, 128, 0.24);
+  border: 1px solid rgba(223, 199, 154, 0.24);
   box-shadow: inset 0 0 0 3px rgba(124, 178, 168, 0.05);
 }
 .theme-ink .gallery-stage-dark {
   background-color: #141311;
-  border-color: rgba(196, 170, 128, 0.22);
+  border-color: rgba(223, 199, 154, 0.22);
   box-shadow: inset 0 0 0 3px rgba(124, 178, 168, 0.04);
 }
 
@@ -864,7 +915,7 @@ td {
 .brand-backdrop-day {
   display: block;
   mix-blend-mode: multiply;
-  opacity: 0.34;
+  opacity: 0.2;
 }
 .brand-backdrop-night {
   display: none;
@@ -875,11 +926,11 @@ td {
 .theme-ink .brand-backdrop-night {
   display: block;
   mix-blend-mode: screen;
-  opacity: 0.24;
+  opacity: 0.16;
 }
 .brand-backdrop-mask-right {
-  -webkit-mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.96) 0%, rgba(0, 0, 0, 0.65) 36%, rgba(0, 0, 0, 0.12) 64%, transparent 86%);
-  mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.96) 0%, rgba(0, 0, 0, 0.65) 36%, rgba(0, 0, 0, 0.12) 64%, transparent 86%);
+  -webkit-mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.45) 30%, rgba(0, 0, 0, 0.08) 52%, transparent 68%);
+  mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.45) 30%, rgba(0, 0, 0, 0.08) 52%, transparent 68%);
 }
 .brand-backdrop-mask-center {
   opacity: 0.36;
@@ -890,7 +941,7 @@ td {
   opacity: 0.28;
 }
 
-/* Pure Flat Taiji Polarity Primary Button (Zero Glare Sweep, Zero Drop Shadow) */
+/* 主按鈕舊名 alias（btn-imperial ≡ btn-primary 皮膚層；新程式用 .btn-primary 三式） */
 .btn-imperial {
   background-color: var(--btn-primary-bg);
   color: var(--btn-primary-text);
@@ -970,9 +1021,10 @@ td {
   border: 1px solid color-mix(in srgb, var(--accent-brand) 25%, var(--border-subtle));
 }
 .pill-gold {
-  background-color: color-mix(in srgb, var(--accent-gold) 8.5%, var(--bg-card));
-  color: var(--accent-gold);
-  border: 1px solid color-mix(in srgb, var(--accent-gold) 25%, var(--border-subtle));
+  /* 第二期分類色降級：中性墨＋髮絲線，類別以文字／編號傳意，不以顏色編碼 */
+  background-color: var(--bg-card-elevated);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
 }
 .pill-cinnabar {
   background-color: color-mix(in srgb, var(--accent-cinnabar) 8%, var(--bg-card));
@@ -985,14 +1037,16 @@ td {
   border: 1px solid color-mix(in srgb, var(--accent-jade) 24%, var(--border-subtle));
 }
 .pill-indigo {
-  background-color: color-mix(in srgb, var(--accent-cyan) 8%, var(--bg-card));
-  color: var(--accent-cyan);
-  border: 1px solid color-mix(in srgb, var(--accent-cyan) 24%, var(--border-subtle));
+  /* 第二期分類色降級：中性墨＋髮絲線，類別以文字／編號傳意，不以顏色編碼 */
+  background-color: var(--bg-card-elevated);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
 }
 .pill-ochre {
-  background-color: color-mix(in srgb, var(--accent-ochre) 8.5%, var(--bg-card));
-  color: var(--accent-ochre);
-  border: 1px solid color-mix(in srgb, var(--accent-ochre) 25%, var(--border-subtle));
+  /* 第二期分類色降級：中性墨＋髮絲線，類別以文字／編號傳意，不以顏色編碼 */
+  background-color: var(--bg-card-elevated);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
 }
 
 .theme-ink .pill-brand {
@@ -1000,8 +1054,8 @@ td {
   border-color: color-mix(in srgb, var(--accent-brand) 28%, var(--border-subtle));
 }
 .theme-ink .pill-gold {
-  background-color: color-mix(in srgb, var(--accent-gold) 13%, var(--bg-card-elevated));
-  border-color: color-mix(in srgb, var(--accent-gold) 28%, var(--border-subtle));
+  background-color: var(--bg-card-elevated);
+  border-color: var(--border-subtle);
 }
 .theme-ink .pill-cinnabar {
   background-color: color-mix(in srgb, var(--accent-cinnabar) 13%, var(--bg-card-elevated));
@@ -1012,12 +1066,12 @@ td {
   border-color: color-mix(in srgb, var(--accent-jade) 28%, var(--border-subtle));
 }
 .theme-ink .pill-indigo {
-  background-color: color-mix(in srgb, var(--accent-cyan) 13%, var(--bg-card-elevated));
-  border-color: color-mix(in srgb, var(--accent-cyan) 28%, var(--border-subtle));
+  background-color: var(--bg-card-elevated);
+  border-color: var(--border-subtle);
 }
 .theme-ink .pill-ochre {
-  background-color: color-mix(in srgb, var(--accent-ochre) 13%, var(--bg-card-elevated));
-  border-color: color-mix(in srgb, var(--accent-ochre) 28%, var(--border-subtle));
+  background-color: var(--bg-card-elevated);
+  border-color: var(--border-subtle);
 }
 
 /* Unify legacy rounded-full SaaS pills onto GENSHU's 6px Song Archival Book-Slip silhouette */
@@ -1222,7 +1276,7 @@ a.tag-slip:hover {
 /* Song-Edition Woodblock Poetic Calligraphy Plate (宋版刻本詩批字藝框) */
 .song-couplet-plate {
   position: relative;
-  border-radius: 0.625rem;
+  border-radius: var(--radius-card);
   padding: 1.05rem 1.25rem;
   border: 1px solid color-mix(in srgb, var(--accent-brand) 18%, var(--border-subtle));
   border-left: 3px solid var(--accent-brand);
@@ -1336,7 +1390,7 @@ a.tag-slip:hover {
 
 .editorial-callout {
   position: relative;
-  border-radius: 0.625rem;
+  border-radius: var(--radius-card);
   padding: 0.95rem 1.1rem;
   border: 1px solid var(--border-subtle);
   background-color: var(--bg-card-elevated);
@@ -2193,7 +2247,7 @@ a.tag-slip:hover {
   .surface-obsidian-gold {
     background: #161513 !important;
     color: #f0ebe2 !important;
-    border-color: rgba(200, 176, 138, 0.45) !important;
+    border-color: rgba(223, 199, 154, 0.45) !important;
     break-inside: avoid;
   }
   h1,
@@ -3042,7 +3096,7 @@ body {
 }
 
 .living-lab-stage .costar-kicker {
-  font-size: 10px;
+  font-size: 11.5px;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -3197,6 +3251,9 @@ html {
    Preserves original Cinzel + Noto Serif TC typography and exact Enso-Taiji
    ========================================================================= */
 .surface-obsidian-gold {
+  --text-main: #f3ead8;
+  --text-secondary: #dfc79a;
+  --text-muted: #b8a37d;
   background-color: #141311;
   background-image: radial-gradient(circle at 50% 18%, rgba(223, 199, 154, 0.085) 0%, rgba(20, 19, 17, 0) 62%);
   color: #f3ead8;
@@ -3277,19 +3334,19 @@ html {
   height: 1px;
   flex: 1;
   max-width: 56px;
-  background: linear-gradient(90deg, transparent, rgba(200, 176, 138, 0.65), transparent);
+  background: linear-gradient(90deg, transparent, rgba(223, 199, 154, 0.65), transparent);
 }
 
 .btn-obsidian-gold {
   background-color: #161513;
-  color: #c8b08a;
-  border: 1px solid rgba(200, 176, 138, 0.42);
+  color: var(--gold-on-dark);
+  border: 1px solid rgba(223, 199, 154, 0.42);
   transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 120ms ease;
 }
 
 .btn-obsidian-gold:hover {
   background-color: #211f1b;
-  border-color: rgba(200, 176, 138, 0.72);
+  border-color: rgba(223, 199, 154, 0.72);
   color: #e4d1b0;
 }
 
@@ -3310,20 +3367,20 @@ html {
 }
 .theme-ink [data-logo-colorway="celadon"] {
   --logo-tile-bg: #161513;
-  --logo-enso-fg: #c8b08a;
+  --logo-enso-fg: var(--gold-on-dark);
   --logo-pivot-fg: #dc6046;
-  --logo-border: rgba(200, 176, 138, 0.36);
-  --logo-divider: rgba(200, 176, 138, 0.58);
-  --logo-hairline: #c8b08a;
+  --logo-border: rgba(223, 199, 154, 0.36);
+  --logo-divider: rgba(223, 199, 154, 0.58);
+  --logo-hairline: var(--gold-on-dark);
 }
 
 [data-logo-colorway="obsidian"] {
   --logo-tile-bg: #161513;
-  --logo-enso-fg: #c8b08a;
+  --logo-enso-fg: var(--gold-on-dark);
   --logo-pivot-fg: #dc6046;
-  --logo-border: rgba(200, 176, 138, 0.38);
+  --logo-border: rgba(223, 199, 154, 0.38);
   --logo-divider: rgba(220, 96, 70, 0.72);
-  --logo-hairline: #c8b08a;
+  --logo-hairline: var(--gold-on-dark);
 }
 
 .cis-divider-adaptive {
@@ -3355,11 +3412,14 @@ html {
   --ground-celadon-deep: #224b45;
   --ground-celadon-ink: #f8f5ee;
   --ground-celadon-muted: #d8e7e3;
-  --ground-celadon-gold: #d8c29d;
+  --ground-celadon-gold: var(--gold-on-dark);
   --ground-celadon-border: rgba(248, 245, 238, 0.22);
 }
 
 .celadon-ground {
+  --text-main: var(--ground-celadon-ink);
+  --text-secondary: var(--ground-celadon-muted);
+  --text-muted: var(--ground-celadon-muted);
   background-color: var(--ground-celadon);
   color: var(--ground-celadon-ink);
   border: 1px solid var(--ground-celadon-border);
@@ -3420,5 +3480,186 @@ html {
 @media (prefers-reduced-motion: reduce) {
   .lift-on-hover:hover {
     transform: none;
+  }
+}
+
+/* =========================================================================
+   Museum stopgap layer (phase 1): resident chrome, icons, native controls,
+   toasts, exhibition plates. Flat grounds; decoration never crosses text.
+   ========================================================================= */
+
+/* Icons inside flex buttons/links must never collapse to zero width
+   (empty icon boxes in the profile ribbon / 輸入生辰 button). */
+:where(button, a, [role="button"]) > svg {
+  flex-shrink: 0;
+}
+
+/* Native controls follow the brand accent, never the OS saturated blue. */
+input[type="checkbox"],
+input[type="radio"],
+input[type="range"] {
+  accent-color: var(--accent-brand);
+}
+
+/* Headings wrap instead of clipping on narrow screens. */
+h1, h2, h3, h4 {
+  overflow-wrap: break-word;
+}
+
+/* Exhibition plate ground: VI song-lattice pattern on reading-well paper,
+   so a slow/failed photo never leaves a blank or black box. */
+.plate-pattern-ground {
+  background-color: var(--bg-reading-well);
+  background-image: url("/brand/vi/pattern/pattern-song-lattice-celadon.svg");
+  background-size: 220px 220px;
+  background-position: center;
+}
+.theme-ink .plate-pattern-ground {
+  background-image: url("/brand/vi/pattern/pattern-song-lattice-obsidian.svg");
+}
+
+/* Toasts in brand paper/ink (sonner richColors mint/green retired). */
+[data-sonner-toast] {
+  background-color: var(--bg-card) !important;
+  color: var(--text-main) !important;
+  border: 1px solid var(--border-strong) !important;
+  box-shadow: 0 12px 32px -16px rgba(20, 18, 15, 0.35) !important;
+}
+[data-sonner-toast] [data-icon] {
+  color: var(--accent-brand) !important;
+}
+[data-sonner-toast][data-type="error"] [data-icon] {
+  color: var(--accent-cinnabar) !important;
+}
+[data-sonner-toast] [data-close-button] {
+  background-color: var(--bg-card-elevated) !important;
+  color: var(--text-muted) !important;
+  border-color: var(--border-subtle) !important;
+}
+
+/* =========================================================================
+   Museum phase 3: exhibition reading layer + unified notice system.
+   One ground (xuan paper / pine-soot ink), one hairline (celadon + gold),
+   Song-serif titles, generous whitespace. No SaaS radius/shadow/colour icons.
+   ========================================================================= */
+.exhibit-plate {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-top: 2px solid color-mix(in srgb, var(--accent-brand) 55%, var(--accent-gold));
+  border-radius: 3px;
+  box-shadow: none;
+}
+.exhibit-caption {
+  font-size: 11.5px;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+}
+.curator-note {
+  border-left: 2px solid color-mix(in srgb, var(--accent-gold) 65%, transparent);
+  padding-left: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.85;
+}
+.source-label {
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.source-label::before { content: "〔"; opacity: 0.55; }
+.source-label::after { content: "〕"; opacity: 0.55; }
+
+/* Layered disclosure: second-layer data walls fold behind a quiet rule. */
+details.exhibit-fold { border-top: 1px solid var(--border-subtle); }
+details.exhibit-fold > summary {
+  cursor: pointer;
+  list-style: none;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 0.1rem;
+  font-family: var(--font-serif-tc), serif;
+  font-size: 13.5px;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+}
+details.exhibit-fold > summary::-webkit-details-marker { display: none; }
+details.exhibit-fold > summary::after {
+  content: "展開";
+  font-family: var(--font-sans), sans-serif;
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  color: var(--accent-brand);
+  flex-shrink: 0;
+}
+details.exhibit-fold[open] > summary::after { content: "收起"; }
+details.exhibit-fold > summary:hover { color: var(--text-main); }
+details.exhibit-fold > summary:focus-visible {
+  outline: 2px solid var(--accent-brand);
+  outline-offset: 2px;
+}
+
+/* Unified notices: toast / modal / banner share paper, ink, gold hairline. */
+.notice-surface {
+  background-color: var(--bg-card);
+  color: var(--text-main);
+  border: 1px solid var(--border-strong);
+  border-top: 2px solid color-mix(in srgb, var(--accent-brand) 55%, var(--accent-gold));
+  border-radius: 3px;
+  box-shadow: none;
+}
+.notice-title {
+  font-family: var(--font-serif-tc), serif;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--text-main);
+}
+.notice-banner {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-left: 2px solid color-mix(in srgb, var(--accent-brand) 60%, var(--accent-gold));
+  border-radius: 3px;
+  box-shadow: none;
+}
+[data-sonner-toast] {
+  border-radius: 3px !important;
+  border-top: 2px solid color-mix(in srgb, var(--accent-brand) 55%, var(--accent-gold)) !important;
+  box-shadow: none !important;
+  padding: 14px 16px !important;
+  font-family: var(--font-sans), sans-serif !important;
+  letter-spacing: 0.02em;
+}
+[data-sonner-toast] [data-title] {
+  font-family: var(--font-serif-tc), serif;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+[data-sonner-toast] [data-description] { color: var(--text-secondary) !important; }
+[data-sonner-toast] [data-icon] { color: var(--accent-brand) !important; }
+[data-sonner-toast][data-type="error"] [data-icon] { color: var(--accent-cinnabar) !important; }
+[data-sonner-toast][data-type="warning"] [data-icon] { color: var(--accent-ochre) !important; }
+
+/* Mascot quota: one per page, never upscaled past its 256px master. */
+.mascot-quota img, img.mascot-quota {
+  max-width: 256px;
+  max-height: 256px;
+  object-fit: contain;
+}
+
+/* Result share bar: quiet exhibition label row, print hides chrome. */
+.result-share-bar { border-top: 1px solid var(--border-subtle); }
+@media print {
+  .result-share-bar, .notice-banner { display: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-sonner-toast],
+  details.exhibit-fold > summary,
+  .animate-modal-spring,
+  .animate-modal-fade {
+    animation: none !important;
+    transition: none !important;
   }
 }

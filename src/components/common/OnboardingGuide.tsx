@@ -227,7 +227,7 @@ export function OnboardingTourDialog({
       <div className="p-4 sm:p-5 space-y-4 text-xs">
         {/* 2-Mode Segmented Switcher: Intent Quick-Start vs 4-Step Tour */}
         <div
-          className="grid grid-cols-2 gap-1 p-1 rounded-2xl segmented-track"
+          className="grid grid-cols-2 gap-1 p-1 rounded-[3px] segmented-track"
           role="tablist"
           aria-label="導覽模式切換"
         >
@@ -236,7 +236,7 @@ export function OnboardingTourDialog({
             role="tab"
             aria-selected={mode === "intent"}
             onClick={() => setMode("intent")}
-            className={`py-2 px-3 rounded-xl font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
+            className={`py-2 px-3 rounded-[3px] font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
               mode === "intent"
                 ? "btn-imperial"
                 : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -250,7 +250,7 @@ export function OnboardingTourDialog({
             role="tab"
             aria-selected={mode === "tour"}
             onClick={() => setMode("tour")}
-            className={`py-2 px-3 rounded-xl font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
+            className={`py-2 px-3 rounded-[3px] font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
               mode === "tour"
                 ? "btn-imperial"
                 : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -318,11 +318,11 @@ export function OnboardingTourDialog({
                         ease: SONG_EASE,
                       }}
                       onClick={() => handleIntentPick(item.tab)}
-                      className="w-full text-left profile-vault-card rounded-2xl p-3.5 flex items-center justify-between gap-3 cursor-pointer group"
+                      className="w-full text-left profile-vault-card rounded-[3px] p-3.5 flex items-center justify-between gap-3 cursor-pointer group"
                     >
                       <div className="flex items-start gap-3 min-w-0">
                         <div className="relative shrink-0 mt-0.5">
-                          <div className={`w-9 h-9 rounded-xl flex items-center justify-center ${item.pill}`}>
+                          <div className={`w-9 h-9 rounded-[3px] flex items-center justify-center ${item.pill}`}>
                             <ItemIcon className="w-4 h-4" />
                           </div>
                           <span
@@ -351,9 +351,9 @@ export function OnboardingTourDialog({
               </div>
 
               {/* Interactive Jargon Teaser Strip */}
-              <div className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-2">
+              <div className="surface-elevated rounded-[3px] p-3.5 border border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-2">
                 <div className="space-y-1.5">
-                  <div className="text-[11px] font-bold tone-indigo flex items-center gap-1.5">
+                  <div className="text-[11.5px] font-bold tone-indigo flex items-center gap-1.5">
                     <HelpCircle className="w-3.5 h-3.5" />
                     點一下就能看白話翻譯（立即試試看）：
                   </div>
@@ -371,7 +371,7 @@ export function OnboardingTourDialog({
                       onOpenChange(false);
                       onOpenGlossary();
                     }}
-                    className="px-3 py-1.5 rounded-xl surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-[11px] font-bold inline-flex items-center gap-1.5 cursor-pointer shrink-0"
+                    className="px-3 py-1.5 rounded-[3px] surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-[11.5px] font-bold inline-flex items-center gap-1.5 cursor-pointer shrink-0"
                   >
                     <BookMarked className="w-3.5 h-3.5 tone-gold" />
                     翻閱全部原典百科
@@ -408,7 +408,7 @@ export function OnboardingTourDialog({
                     key={s.step}
                     type="button"
                     onClick={() => setStepIdx(idx)}
-                    className={`py-1.5 px-2 rounded-xl text-xs font-bold transition-all cursor-pointer border ${
+                    className={`py-1.5 px-2 rounded-[3px] text-xs font-bold transition-all cursor-pointer border ${
                       idx === stepIdx
                         ? "pill-cinnabar border-[var(--accent-cinnabar)]/40"
                         : idx < stepIdx
@@ -463,7 +463,7 @@ export function OnboardingTourDialog({
 
                   {current.showInteractiveDemo && (
                     <div className="pt-2 border-t border-[var(--border-subtle)]/60 flex flex-wrap items-center gap-1.5">
-                      <span className="text-[11px] font-bold tone-gold mr-1">立即試點：</span>
+                      <span className="text-[11.5px] font-bold tone-gold mr-1">立即試點：</span>
                       <TermExplain term="喜用神" variant="chip" />
                       <TermExplain term="三方四正" variant="chip" />
                       <TermExplain term="內在權威" variant="chip" />
@@ -480,7 +480,7 @@ export function OnboardingTourDialog({
                     type="button"
                     disabled={stepIdx === 0}
                     onClick={() => setStepIdx((i) => Math.max(0, i - 1))}
-                    className="px-3 py-2 rounded-xl surface-elevated font-bold inline-flex items-center gap-1 cursor-pointer disabled:opacity-40"
+                    className="px-3 py-2 rounded-[3px] surface-elevated font-bold inline-flex items-center gap-1 cursor-pointer disabled:opacity-40"
                   >
                     <ChevronLeft className="w-3.5 h-3.5" />
                     上一步
@@ -489,7 +489,7 @@ export function OnboardingTourDialog({
                     <button
                       type="button"
                       onClick={() => setStepIdx((i) => Math.min(TOUR_STEPS.length - 1, i + 1))}
-                      className="px-3 py-2 rounded-xl pill-gold font-bold inline-flex items-center gap-1 cursor-pointer"
+                      className="px-3 py-2 rounded-[3px] pill-gold font-bold inline-flex items-center gap-1 cursor-pointer"
                     >
                       下一步
                       <ChevronRight className="w-3.5 h-3.5" />
@@ -500,7 +500,7 @@ export function OnboardingTourDialog({
                 <button
                   type="button"
                   onClick={handleAction}
-                  className="px-4 py-2 rounded-xl btn-imperial font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                  className="px-4 py-2 rounded-[3px] btn-imperial font-bold inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   {current.actionLabel}
                   <ArrowRight className="w-3.5 h-3.5" />

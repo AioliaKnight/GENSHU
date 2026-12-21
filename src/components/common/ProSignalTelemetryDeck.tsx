@@ -99,7 +99,7 @@ export function ProSignalTelemetryDeck({
   const triggerCount = (ap?.natalTriggers?.length || 0) + (conflict?.conflicts?.length || 0);
 
   return (
-    <section className="surface-card rounded-xl p-5 sm:p-6 space-y-4 border border-[var(--accent-indigo)]/35">
+    <section className="surface-card rounded-[3px] p-5 sm:p-6 space-y-4 border border-[var(--accent-indigo)]/35">
       <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border-subtle)]">
         <div className="flex items-center gap-2 flex-wrap">
           <Radio className="w-4 h-4 tone-indigo shrink-0" />
@@ -107,7 +107,7 @@ export function ProSignalTelemetryDeck({
             {title}
           </h3>
         </div>
-        <div className="flex items-center gap-2 text-[11px] font-mono text-[var(--text-muted)]">
+        <div className="flex items-center gap-2 text-[11.5px] font-mono text-[var(--text-muted)]">
           <span>流年 {data.meta.targetYear} {ap?.ganZhi || ""}</span>
           <span>·</span>
           <span>真太陽時 {bazi.trueSolar.trueSolarTime}</span>
@@ -119,7 +119,7 @@ export function ProSignalTelemetryDeck({
         {signalCards.map((card) => (
           <div
             key={card.label}
-            className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-2"
+            className="surface-elevated rounded-[3px] p-3.5 border border-[var(--border-subtle)] space-y-2"
           >
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-bold text-[var(--text-main)] flex items-center gap-1.5">
@@ -127,7 +127,7 @@ export function ProSignalTelemetryDeck({
                 {card.label}
               </span>
             </div>
-            <div className="font-mono text-xs font-bold tone-brand bg-[var(--bg-card)] rounded-lg px-2.5 py-1.5 border border-[var(--border-subtle)]">
+            <div className="font-mono text-xs font-bold tone-brand bg-[var(--bg-card)] rounded-[4px] px-2.5 py-1.5 border border-[var(--border-subtle)]">
               {card.primary}
             </div>
             <ul className="space-y-1 text-[11.5px] leading-[1.65] text-[var(--text-secondary)]">
@@ -152,12 +152,12 @@ export function ProSignalTelemetryDeck({
           syncOpen={forceOpen}
         >
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 text-xs">
-            <div className="surface-card rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-2">
+            <div className="surface-card rounded-[3px] p-3.5 border border-[var(--border-subtle)] space-y-2">
               <div className="font-bold tone-gold flex items-center gap-1.5">
                 <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
                 流年原局觸發與太歲訊號（{data.meta.targetYear} {ap?.ganZhi || ""}）
               </div>
-              <div className="flex flex-wrap gap-1.5 font-mono text-[11px]">
+              <div className="flex flex-wrap gap-1.5 font-mono text-[11.5px]">
                 {ap && (
                   <span className="px-2 py-0.5 rounded pill-gold font-bold">
                     天干{ap.ganTenGod} × 地支{ap.zhiTenGod}
@@ -181,7 +181,7 @@ export function ProSignalTelemetryDeck({
               </div>
             </div>
 
-            <div className="surface-card rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-2">
+            <div className="surface-card rounded-[3px] p-3.5 border border-[var(--border-subtle)] space-y-2">
               <div className="font-bold tone-cinnabar flex items-center gap-1.5">
                 <Activity className="w-3.5 h-3.5 shrink-0" />
                 具名派系衝突訊號佇列（依張力排序）
@@ -190,7 +190,7 @@ export function ProSignalTelemetryDeck({
                 {(conflict?.conflicts || []).map((c) => (
                   <div
                     key={c.id}
-                    className="flex items-center justify-between gap-2 text-[11px] bg-[var(--bg-elevated)] rounded-md px-2.5 py-1 border border-[var(--border-subtle)]"
+                    className="flex items-center justify-between gap-2 text-[11.5px] bg-[var(--bg-elevated)] rounded-md px-2.5 py-1 border border-[var(--border-subtle)]"
                   >
                     <span className="truncate font-medium text-[var(--text-main)]">
                       <span className="font-mono text-[11.5px] text-[var(--text-muted)] mr-1.5">
@@ -217,8 +217,8 @@ export function ProSignalTelemetryDeck({
         icon={<ShieldCheck className="w-4 h-4 tone-jade" />}
         syncOpen={forceOpen}
       >
-        <div className="sm:hidden text-[11px] text-[var(--text-muted)] text-right mb-1">左右滑動檢視完整訊號表</div>
-        <div className="overflow-x-auto mobile-scroll-x rounded-xl border border-[var(--border-subtle)] surface-card">
+        <div className="sm:hidden text-[11.5px] text-[var(--text-muted)] text-right mb-1">左右滑動檢視完整訊號表</div>
+        <div className="overflow-x-auto mobile-scroll-x rounded-[3px] border border-[var(--border-subtle)] surface-card">
           <table className="w-full text-left text-[11.5px] min-w-[600px]">
             <thead className="border-b border-[var(--border-subtle)] text-xs text-[var(--text-muted)] font-mono">
               <tr>
@@ -278,7 +278,7 @@ export function ProSignalTelemetryDeck({
                         {dim.eastWestStatus || dim.signalType}
                       </span>
                     </td>
-                    <td className="py-2 px-3 text-[11px] text-[var(--text-secondary)] max-w-[260px] truncate">
+                    <td className="py-2 px-3 text-[11.5px] text-[var(--text-secondary)] max-w-[260px] truncate">
                       {dim.strongestVoice || "多脈平穩"}
                       {dim.sharpestDissent ? ` ｜ 反證：${dim.sharpestDissent}` : ""}
                     </td>

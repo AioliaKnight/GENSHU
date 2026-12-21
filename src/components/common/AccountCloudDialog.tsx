@@ -435,7 +435,7 @@ export function AccountCloudDialog({
         {statusBanner && (
           <div
             role="status"
-            className="rounded-xl px-3.5 py-2 pill-jade text-xs font-medium flex items-center gap-2"
+            className="rounded-[3px] px-3.5 py-2 pill-jade text-xs font-medium flex items-center gap-2"
           >
             <CheckCircle2 className="w-4 h-4 shrink-0" />
             <span>{statusBanner}</span>
@@ -465,7 +465,7 @@ export function AccountCloudDialog({
           {session.authenticated && session.user ? (
             <div className="space-y-3">
               {/* Signed-In Identity Row */}
-              <div className="rounded-2xl surface-elevated border border-[var(--border-subtle)] px-3.5 py-3 flex items-center justify-between gap-3">
+              <div className="rounded-[3px] surface-elevated border border-[var(--border-subtle)] px-3.5 py-3 flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5 min-w-0">
                   {session.user.picture ? (
                     // eslint-disable-next-line @next/next/no-img-element
@@ -495,7 +495,7 @@ export function AccountCloudDialog({
                   type="button"
                   disabled={busyAction !== null}
                   onClick={handleLogout}
-                  className="min-h-[36px] px-2.5 rounded-lg text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card)] inline-flex items-center gap-1 cursor-pointer shrink-0"
+                  className="min-h-[36px] px-2.5 rounded-[4px] text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card)] inline-flex items-center gap-1 cursor-pointer shrink-0"
                 >
                   <LogOut className="w-3.5 h-3.5" />
                   <span>{busyAction === "logout" ? "登出中" : "登出"}</span>
@@ -508,7 +508,7 @@ export function AccountCloudDialog({
                   type="button"
                   disabled={busyAction !== null}
                   onClick={handleCloudBackup}
-                  className="min-h-[44px] px-3 py-2 rounded-xl btn-imperial text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer btn-tactile"
+                  className="min-h-[44px] px-3 py-2 rounded-[3px] btn-imperial text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer btn-tactile"
                 >
                   <CloudUpload className="w-4 h-4 shrink-0" />
                   <span>{busyAction === "backup" ? "備份中…" : "立即備份"}</span>
@@ -517,7 +517,7 @@ export function AccountCloudDialog({
                   type="button"
                   disabled={busyAction !== null || !cloudMeta}
                   onClick={() => void handleCloudRestore("merge")}
-                  className="min-h-[44px] px-3 py-2 rounded-xl surface-elevated border border-[var(--border-strong)] hover:border-[var(--accent-brand)] text-xs font-semibold text-[var(--text-main)] inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed btn-tactile"
+                  className="min-h-[44px] px-3 py-2 rounded-[3px] surface-elevated border border-[var(--border-strong)] hover:border-[var(--accent-brand)] text-xs font-semibold text-[var(--text-main)] inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed btn-tactile"
                 >
                   <CloudDownload className="w-4 h-4 shrink-0 tone-brand" />
                   <span>{busyAction === "restore_merge" ? "還原中…" : "從雲端還原"}</span>
@@ -541,20 +541,20 @@ export function AccountCloudDialog({
                 </button>
 
                 {showAdvanced && (
-                  <div className="mt-2 rounded-xl surface-elevated border border-[var(--border-subtle)] p-3 space-y-2.5">
+                  <div className="mt-2 rounded-[3px] surface-elevated border border-[var(--border-subtle)] p-3 space-y-2.5">
                     {cloudMeta && (
                       <div className="space-y-2">
                         <button
                           type="button"
                           disabled={busyAction !== null}
                           onClick={() => setConfirmOverwrite((v) => !v)}
-                          className="w-full min-h-[38px] px-3 py-1.5 rounded-lg surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-xs font-medium text-[var(--text-secondary)] inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                          className="w-full min-h-[38px] px-3 py-1.5 rounded-[4px] surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-xs font-medium text-[var(--text-secondary)] inline-flex items-center justify-center gap-1.5 cursor-pointer"
                         >
                           <RefreshCw className="w-3.5 h-3.5 tone-gold" />
                           <span>以雲端完整覆蓋本機</span>
                         </button>
                         {confirmOverwrite && (
-                          <div className="rounded-lg surface-card border border-[var(--accent-gold)]/50 p-2.5 space-y-2 text-center">
+                          <div className="rounded-[4px] surface-card border border-[var(--accent-gold)]/50 p-2.5 space-y-2 text-center">
                             <p className="text-[11.5px] text-[var(--text-secondary)] flex items-center justify-center gap-1">
                               <ShieldAlert className="w-3.5 h-3.5 tone-gold shrink-0" />
                               <span>確定覆蓋？本機未備份紀錄將被取代。</span>
@@ -563,7 +563,7 @@ export function AccountCloudDialog({
                               <button
                                 type="button"
                                 onClick={() => setConfirmOverwrite(false)}
-                                className="min-h-[34px] rounded-lg surface-elevated text-xs text-[var(--text-secondary)] cursor-pointer"
+                                className="min-h-[34px] rounded-[4px] surface-elevated text-xs text-[var(--text-secondary)] cursor-pointer"
                               >
                                 取消
                               </button>
@@ -571,7 +571,7 @@ export function AccountCloudDialog({
                                 type="button"
                                 disabled={busyAction !== null}
                                 onClick={() => void handleCloudRestore("overwrite")}
-                                className="min-h-[34px] rounded-lg btn-imperial text-xs font-bold cursor-pointer"
+                                className="min-h-[34px] rounded-[4px] btn-imperial text-xs font-bold cursor-pointer"
                               >
                                 {busyAction === "restore_overwrite" ? "覆蓋中…" : "確認覆蓋"}
                               </button>
@@ -586,19 +586,19 @@ export function AccountCloudDialog({
                         type="button"
                         disabled={busyAction !== null}
                         onClick={() => setConfirmCloudDelete(true)}
-                        className="w-full min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-medium tone-cinnabar hover:bg-[var(--accent-cinnabar-bg)]/50 inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                        className="w-full min-h-[38px] px-3 py-1.5 rounded-[4px] text-xs font-medium tone-cinnabar hover:bg-[var(--accent-cinnabar-bg)]/50 inline-flex items-center justify-center gap-1.5 cursor-pointer"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                         <span>{isSupabaseUser ? "刪除雲端備份或永久刪除帳號" : "刪除雲端備份"}</span>
                       </button>
                     ) : (
-                      <div className="rounded-lg bg-[var(--accent-cinnabar-bg)]/50 border border-[var(--accent-cinnabar)]/30 p-2.5 space-y-2">
+                      <div className="rounded-[4px] bg-[var(--accent-cinnabar-bg)]/50 border border-[var(--accent-cinnabar)]/30 p-2.5 space-y-2">
                         <div className="grid grid-cols-1 gap-1.5">
                           <button
                             type="button"
                             disabled={busyAction !== null}
                             onClick={() => void handleCloudDelete(false)}
-                            className="min-h-[36px] px-3 rounded-lg surface-card border border-[var(--accent-cinnabar)]/45 tone-cinnabar text-xs font-semibold cursor-pointer"
+                            className="min-h-[36px] px-3 rounded-[4px] surface-card border border-[var(--accent-cinnabar)]/45 tone-cinnabar text-xs font-semibold cursor-pointer"
                           >
                             {busyAction === "delete" ? "刪除中…" : "僅刪除雲端備份"}
                           </button>
@@ -606,7 +606,7 @@ export function AccountCloudDialog({
                             type="button"
                             disabled={busyAction !== null}
                             onClick={() => void handleCloudDelete(true)}
-                            className="min-h-[36px] px-3 rounded-lg bg-[var(--accent-cinnabar)] text-[#f7f3eb] text-xs font-bold cursor-pointer"
+                            className="min-h-[36px] px-3 rounded-[4px] bg-[var(--accent-cinnabar)] text-[#f7f3eb] text-xs font-bold cursor-pointer"
                           >
                             {busyAction === "delete_account"
                               ? "永久刪除中…"
@@ -617,7 +617,7 @@ export function AccountCloudDialog({
                           <button
                             type="button"
                             onClick={() => setConfirmCloudDelete(false)}
-                            className="min-h-[34px] px-3 rounded-lg text-xs text-[var(--text-secondary)] cursor-pointer"
+                            className="min-h-[34px] px-3 rounded-[4px] text-xs text-[var(--text-secondary)] cursor-pointer"
                           >
                             取消
                           </button>
@@ -634,7 +634,7 @@ export function AccountCloudDialog({
                 type="button"
                 disabled={busyAction !== null}
                 onClick={handleGoogleSignIn}
-                className="w-full min-h-[46px] px-4 py-2.5 rounded-xl btn-imperial text-xs font-bold inline-flex items-center justify-center gap-2.5 cursor-pointer btn-tactile"
+                className="w-full min-h-[46px] px-4 py-2.5 rounded-[3px] btn-imperial text-xs font-bold inline-flex items-center justify-center gap-2.5 cursor-pointer btn-tactile"
               >
                 <span className="w-6 h-6 rounded-full bg-white flex items-center justify-center shrink-0">
                   <GoogleMarkIcon className="w-3.5 h-3.5" />
@@ -647,7 +647,7 @@ export function AccountCloudDialog({
                   type="button"
                   disabled={busyAction !== null}
                   onClick={handleAppleSignIn}
-                  className="w-full min-h-[44px] px-4 py-2 rounded-xl surface-elevated border border-[var(--border-strong)] hover:border-[var(--accent-brand)] text-xs font-bold text-[var(--text-main)] inline-flex items-center justify-center gap-2 cursor-pointer btn-tactile"
+                  className="w-full min-h-[44px] px-4 py-2 rounded-[3px] surface-elevated border border-[var(--border-strong)] hover:border-[var(--accent-brand)] text-xs font-bold text-[var(--text-main)] inline-flex items-center justify-center gap-2 cursor-pointer btn-tactile"
                 >
                   <AppleMarkIcon className="w-3.5 h-3.5 shrink-0" />
                   <span>使用 Apple 帳號登入</span>
@@ -660,7 +660,7 @@ export function AccountCloudDialog({
                     <button
                       type="button"
                       onClick={() => setShowEmailForm(true)}
-                      className="w-full min-h-[38px] rounded-xl text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card-elevated)] inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                      className="w-full min-h-[38px] rounded-[3px] text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card-elevated)] inline-flex items-center justify-center gap-1.5 cursor-pointer"
                     >
                       <Mail className="w-3.5 h-3.5 tone-brand" />
                       <span>改用 Email 免密碼登入</span>
@@ -677,12 +677,12 @@ export function AccountCloudDialog({
                           value={emailInput}
                           onChange={(e) => setEmailInput(e.target.value)}
                           placeholder="輸入 Email 信箱"
-                          className="flex-1 min-w-0 min-h-[42px] px-3 py-1.5 rounded-xl surface-elevated border border-[var(--border-strong)] focus:border-[var(--accent-brand)] focus:outline-none text-base sm:text-xs text-[var(--text-main)] placeholder:text-[var(--text-muted)]"
+                          className="flex-1 min-w-0 min-h-[42px] px-3 py-1.5 rounded-[3px] surface-elevated border border-[var(--border-strong)] focus:border-[var(--accent-brand)] focus:outline-none text-base sm:text-xs text-[var(--text-main)] placeholder:text-[var(--text-muted)]"
                         />
                         <button
                           type="submit"
                           disabled={busyAction !== null}
-                          className="min-h-[42px] px-3.5 rounded-xl surface-elevated border border-[var(--accent-brand)]/55 hover:bg-[var(--accent-brand-bg)] tone-brand text-xs font-bold cursor-pointer shrink-0"
+                          className="min-h-[42px] px-3.5 rounded-[3px] surface-elevated border border-[var(--accent-brand)]/55 hover:bg-[var(--accent-brand-bg)] tone-brand text-xs font-bold cursor-pointer shrink-0"
                         >
                           {busyAction === "magic" ? "寄送中" : "寄送"}
                         </button>
@@ -698,7 +698,7 @@ export function AccountCloudDialog({
               )}
             </div>
           ) : (
-            <div className="rounded-xl surface-elevated border border-[var(--border-subtle)] p-3 flex items-center gap-2 text-[var(--text-muted)]">
+            <div className="rounded-[3px] surface-elevated border border-[var(--border-subtle)] p-3 flex items-center gap-2 text-[var(--text-muted)]">
               <CloudOff className="w-4 h-4 tone-gold shrink-0" />
               <span>目前為免登入本機模式，可使用下方離線備份。</span>
             </div>
@@ -716,7 +716,7 @@ export function AccountCloudDialog({
             <button
               type="button"
               onClick={handleLocalExportJson}
-              className="min-h-[44px] px-2.5 py-2 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] text-xs font-medium text-[var(--text-main)] inline-flex flex-col items-center justify-center gap-1 cursor-pointer"
+              className="min-h-[44px] px-2.5 py-2 rounded-[3px] surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] text-xs font-medium text-[var(--text-main)] inline-flex flex-col items-center justify-center gap-1 cursor-pointer"
             >
               <Download className="w-3.5 h-3.5 tone-brand" />
               <span>匯出備份</span>
@@ -724,7 +724,7 @@ export function AccountCloudDialog({
             <button
               type="button"
               onClick={() => importInputRef.current?.click()}
-              className="min-h-[44px] px-2.5 py-2 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-jade)] text-xs font-medium text-[var(--text-main)] inline-flex flex-col items-center justify-center gap-1 cursor-pointer"
+              className="min-h-[44px] px-2.5 py-2 rounded-[3px] surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-jade)] text-xs font-medium text-[var(--text-main)] inline-flex flex-col items-center justify-center gap-1 cursor-pointer"
             >
               <Upload className="w-3.5 h-3.5 tone-jade" />
               <span>匯入還原</span>
@@ -732,7 +732,7 @@ export function AccountCloudDialog({
             <button
               type="button"
               onClick={() => void handleLocalExportJournal()}
-              className="min-h-[44px] px-2.5 py-2 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-xs font-medium text-[var(--text-main)] inline-flex flex-col items-center justify-center gap-1 cursor-pointer"
+              className="min-h-[44px] px-2.5 py-2 rounded-[3px] surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-xs font-medium text-[var(--text-main)] inline-flex flex-col items-center justify-center gap-1 cursor-pointer"
             >
               <FileText className="w-3.5 h-3.5 tone-gold" />
               <span>匯出日誌</span>

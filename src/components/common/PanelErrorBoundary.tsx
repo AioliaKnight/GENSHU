@@ -64,10 +64,10 @@ export class PanelErrorBoundary extends React.Component<
     return (
       <div
         role="alert"
-        className="surface-card rounded-2xl border border-[var(--border-strong)] p-5 sm:p-6 my-3"
+        className="surface-card rounded-[3px] border border-[var(--border-strong)] p-5 sm:p-6 my-3"
       >
         <div className="flex items-start gap-3.5">
-          <div className="w-10 h-10 rounded-xl surface-elevated border border-[var(--border-strong)] flex items-center justify-center shrink-0 text-[var(--accent-brand)]">
+          <div className="w-10 h-10 rounded-[3px] surface-elevated border border-[var(--border-strong)] flex items-center justify-center shrink-0 text-[var(--accent-brand)]">
             <AlertTriangle className="w-5 h-5" />
           </div>
           <div className="min-w-0 flex-1 space-y-2">
@@ -84,7 +84,7 @@ export class PanelErrorBoundary extends React.Component<
             </div>
 
             {this.state.errorMessage && (
-              <div className="reading-well rounded-xl px-3.5 py-2 text-[11px] font-mono text-[var(--text-muted)] break-all">
+              <div className="reading-well rounded-[3px] px-3.5 py-2 text-[11.5px] font-mono text-[var(--text-muted)] break-all">
                 {this.state.errorMessage}
               </div>
             )}
@@ -93,7 +93,7 @@ export class PanelErrorBoundary extends React.Component<
               <button
                 type="button"
                 onClick={this.handleRetry}
-                className="btn-imperial inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer"
+                className="btn-imperial inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[3px] text-xs font-semibold cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 重新載入此模組
@@ -105,7 +105,7 @@ export class PanelErrorBoundary extends React.Component<
                     this.handleRetry();
                     this.props.onFallbackAction?.();
                   }}
-                  className="surface-elevated border border-[var(--border-strong)] hover:border-[var(--accent-brand)] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-[var(--text-main)] cursor-pointer transition-colors"
+                  className="surface-elevated border border-[var(--border-strong)] hover:border-[var(--accent-brand)] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[3px] text-xs font-semibold text-[var(--text-main)] cursor-pointer transition-colors"
                 >
                   <Compass className="w-3.5 h-3.5 text-[var(--accent-brand)]" />
                   {this.props.fallbackActionLabel || "回到命盤總覽"}

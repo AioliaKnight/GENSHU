@@ -778,6 +778,25 @@ export async function run(ctx) {
         monthBranch: "卯",
       });
       assert.ok(balancedAudit.shenfengPrescription.syndromeName.includes("真神得用"), "Balanced chart must map to 真神得用");
+      // Regression（第二期）：正印格＋正官透干不得被子字串誤判為正官格
+      const zhengYinAudit = auditZipingShenfengCanon({
+        patternName: "正印格",
+        dayMasterStrength: "中和",
+        usefulGods: ["火"],
+        avoidGods: ["金"],
+        monthBranch: "卯",
+        tenGodSummary: "正官 正印 比肩 偏財",
+      });
+      assert.equal(zhengYinAudit.zipingPattern.patternName, "正印格", "正印格+正官透干 must stay 正印格");
+      const unknownAudit = auditZipingShenfengCanon({
+        patternName: "比肩格",
+        dayMasterStrength: "身強",
+        usefulGods: ["金"],
+        avoidGods: ["水"],
+        monthBranch: "寅",
+        tenGodSummary: "正官 比肩 比肩 正財",
+      });
+      assert.notEqual(unknownAudit.zipingPattern.patternName, "正官格", "Unknown pattern must not fall back to 正官格");
       assert.equal(codeLeakRe.test(balancedAudit.synthesisBrief), false, `synthesisBrief must not expose system codes: ${balancedAudit.synthesisBrief}`);
 
       const bz = calculateBazi(sampleInput);

@@ -7,15 +7,15 @@
 
 | Metric | Live Value | Source of Truth |
 | :--- | :--- | :--- |
-| **Package Version / SW Cache** | `12.281.0` (`v12.281`) / `v82` | `package.json` · `public/sw.js` |
+| **Package Version / SW Cache** | `12.282.0` (`v12.282`) / `v82` | `package.json` · `public/sw.js` |
 | **SEO Release Timestamp** | `2026-12-21T00:00:00.000Z` | `src/lib/seoRoutes.ts` (`SITE_RELEASE_LASTMOD`) |
-| **Audited Classical & Narrative DBs** | **108 modules** (`3486 KB` / `52,835 lines`) | `src/lib/data/kbManifest.generated.ts` |
+| **Audited Classical & Narrative DBs** | **108 modules** (`3415.7 KB` / `52,833 lines`) | `src/lib/data/kbManifest.generated.ts` |
 | **Deterministic Engine Modules** | **99 files** | `src/lib/engines/**/*.ts` |
 | **Serverless API Endpoints** | **18 routes** (+ `/auth/callback`) | `src/app/api/**/route.ts` |
 | **Canonical Studio Modules** | **20 modules** | `src/lib/seoRoutes.ts` (`STUDIO_ROUTES`) |
 | **Standalone Child Apps** | **1 PWA** (`/tarot-app`) | `src/lib/seoRoutes.ts` (`STANDALONE_CHILD_APPS`) |
 | **Static Tarot Card SEO Pages** | **78 pages** (`/tarot-app/cards/[cardId]`) | `src/app/tarot-app/cards/[cardId]/page.tsx` |
-| **Total Sitemap Public Routes** | **107 URLs** (core 8 + studio 20 + child 1 + cards 78) | `src/app/sitemap.ts` |
+| **Total Sitemap Public Routes** | **108 URLs** (core 9 + studio 20 + child 1 + cards 78) | `src/app/sitemap.ts` |
 | **Tarot Academy Handcrafted Quiz** | **132 questions** · **36 Golden Dawn Decans** | `academyQuizDB.ts` · `goldenDawnDecansDB.ts` |
 | **Curated Static Assets** | **78** Tarot JPGs · **4** AI Audio MP3s · **57** Mascot PNGs · **18** Emblem SVGs | `public/tarot/` · `public/mascot/` |
 | **Agent Skills & Test Suites** | **15 skills** · **5 modular test suites** | `skills/*/SKILL.md` · `scripts/tests/*.mjs` |
@@ -23,7 +23,7 @@
 ## 2. Mandatory Verification & Release Commands (`package.json`)
 
 - `npm run release` → `node scripts/release-bump.mjs`
-- `npm run verify` → `npm run kb:audit && npm run tarot:audit && npm run sync:audit && npm run test:engines && npm run typecheck`
+- `npm run verify` → `npm run kb:audit && npm run tarot:audit && npm run sync:audit && npm run design:audit && npm run test:engines && npm run typecheck`
 - `npm run docs:sync` → `node scripts/sync-docs.mjs`
 - `npm run kb:audit` → `node scripts/sync-knowledge-db.mjs --audit-only`
 - `npm run tarot:audit` → `node scripts/audit-tarot-quiz.mjs`

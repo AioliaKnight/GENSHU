@@ -12,14 +12,20 @@ import { hasFeatureAccess, type PlanTier } from "@/lib/entitlements";
 import {
   bootstrapVaultDB,
   buildAnalysisCacheKey,
+  ANALYSIS_ENGINE_VERSION,
   clearAllMingliMemory,
   getCachedChartAnalysis,
   readStorage,
+  readThemeMode,
   setCachedChartAnalysis,
   STORAGE_KEYS,
   subscribeVaultChanges,
   writeStorage,
+  writeThemeMode,
 } from "@/lib/storage";
+import { taipeiToday } from "@/lib/utils/taipeiTime";
+import { SAMPLE_CHART, SAMPLE_CHART_LABEL, isSampleChartForm } from "@/lib/sampleChart";
+import { resolveXiYong } from "@/lib/xiYongSource";
 import type { BirthInput, UnifiedAnalysisResponse } from "@/lib/types";
 import { OnboardingWelcomeBanner } from "@/components/common/OnboardingWelcomeBanner";
 import { PanelErrorBoundary } from "@/components/common/PanelErrorBoundary";
@@ -40,7 +46,7 @@ import { AppDialog } from "@/components/common/AppDialog";
 
 function PanelLoadingSkeleton() {
   return (
-    <div className="antique-frame rounded-xl p-6 space-y-5" role="status" aria-label="正在載入專館與校準星曆">
+    <div className="antique-frame rounded-[3px] p-6 space-y-5" role="status" aria-label="正在載入專館與校準星曆">
       <div className="flex items-center gap-3.5">
         <div className="relative w-10 h-10 flex items-center justify-center shrink-0">
           <svg viewBox="0 0 48 48" className="w-10 h-10" aria-hidden="true">
@@ -79,8 +85,8 @@ function PanelLoadingSkeleton() {
         </div>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="h-40 rounded-xl skeleton-shimmer" />
-        <div className="h-40 rounded-xl skeleton-shimmer" />
+        <div className="h-40 rounded-[3px] skeleton-shimmer" />
+        <div className="h-40 rounded-[3px] skeleton-shimmer" />
       </div>
     </div>
   );
@@ -229,17 +235,17 @@ import {
 } from "lucide-react";
 
 const DEFAULT_FORM: BirthFormState = {
-  name: "陳宇軒",
+  name: SAMPLE_CHART.name,
   formerName: "",
   calendarType: "solar",
   isLeapMonth: false,
-  year: 1992,
-  month: 8,
-  day: 18,
-  hour: 9,
-  minute: 30,
+  year: SAMPLE_CHART.year,
+  month: SAMPLE_CHART.month,
+  day: SAMPLE_CHART.day,
+  hour: SAMPLE_CHART.hour,
+  minute: SAMPLE_CHART.minute,
   unknownTime: false,
-  gender: "male",
+  gender: SAMPLE_CHART.gender,
   cityIdx: 0,
   targetYear: new Date().getFullYear(),
 };
@@ -322,9 +328,10 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
     // Also validate schema completeness so upgraded paipan fields (pillarShenSha / annualTransit / daoistProfile) always populate!
     if (!showToast) {
       const cached = await getCachedChartAnalysis<UnifiedAnalysisResponse>(cacheKey);
-      const todayIso = new Date().toISOString().slice(0, 10);
+      const todayIso = taipeiToday(); // 快取新鮮度以台北曆日為準
       const isFreshSchema = Boolean(
-        cached?.bazi?.pillars?.every((p) => Array.isArray(p.pillarShenSha) && Boolean(p.selfLifeStage)) &&
+        (cached as { engineVersion?: string } | null)?.engineVersion === ANALYSIS_ENGINE_VERSION &&
+          cached?.bazi?.pillars?.every((p) => Array.isArray(p.pillarShenSha) && Boolean(p.selfLifeStage)) &&
           cached?.bazi?.annualTransit &&
           cached?.bazi?.daoistProfile?.boneWeight?.components &&
           cached?.bazi?.monthCommander &&
@@ -381,6 +388,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
       });
       const json = (await res.json()) as UnifiedAnalysisResponse & { error?: string };
       if (!res.ok) throw new Error(json.error || "排盤失敗");
+      (json as { engineVersion?: string }).engineVersion = ANALYSIS_ENGINE_VERSION;
       setAnalysis(json);
       void setCachedChartAnalysis(
         cacheKey,
@@ -453,9 +461,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
         setTier(savedTier);
       }
 
-      const savedTheme = readStorage<"paper" | "ink" | null>(STORAGE_KEYS.THEME, null);
-      if (savedTheme === "ink") setInkNightMode(true);
-      else if (savedTheme === "paper") setInkNightMode(false);
+      setInkNightMode(readThemeMode() === "ink");
 
       const savedMode = readStorage<"explorer" | "pro" | null>(STORAGE_KEYS.WORKSPACE_MODE, null);
       if (savedMode === "pro" || savedMode === "explorer") setWorkspaceMode(savedMode);
@@ -553,7 +559,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
     document.documentElement.setAttribute("data-theme-switching", "true");
     setInkNightMode((v) => {
       const next = !v;
-      writeStorage(STORAGE_KEYS.THEME, next ? "ink" : "paper");
+      writeThemeMode(next ? "ink" : "paper");
       toast.info(next ? "已切換至 陰・松煙墨硯（溫潤深墨護眼）" : "已切換至 陽・汝窯素宣（宋瓷和紙日間）");
       return next;
     });
@@ -853,12 +859,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
     return () => window.removeEventListener("popstate", handlePopState);
   }, []);
 
-  const isDefaultDemo =
-    !hasSavedMemory &&
-    form.name === DEFAULT_FORM.name &&
-    form.year === DEFAULT_FORM.year &&
-    form.month === DEFAULT_FORM.month &&
-    form.day === DEFAULT_FORM.day;
+  const isDefaultDemo = !hasSavedMemory && isSampleChartForm(form);
 
   const sidebarQuickProfiles = [...savedProfiles]
     .sort((a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned)))
@@ -902,20 +903,22 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
         />
 
         <div className="relative z-10 max-w-[1380px] mx-auto px-3 sm:px-6 py-3 sm:py-7">
-          {/* PWA Mobile Install Prompt Banner */}
-          <div className="mb-3 no-print">
-            <PwaInstallBanner />
-          </div>
+          {/* PWA install prompt only on overview surfaces — never interrupt a task page (tarot/bazi/…) */}
+          {(activeTab === "overview" || activeTab === "personal") && (
+            <div className="mb-3 no-print">
+              <PwaInstallBanner />
+            </div>
+          )}
 
           {/* Serene 2-Column Editorial Layout on Desktop (lg+) */}
           <div className="lg:grid lg:grid-cols-[252px_minmax(0,1fr)] lg:gap-9 items-start">
             {/* Minimalist Left Sticky Sidebar */}
             <aside ref={sidebarAsideRef} className="hidden lg:block sticky top-[calc(4.75rem+env(safe-area-inset-top))] max-h-[calc(100dvh-5.25rem-env(safe-area-inset-top))] overflow-y-auto overscroll-contain pr-1.5 pb-6 desktop-sidebar-scroll space-y-3.5 no-print">
               {/* Upgraded Editorial Profile & Collection Switcher Card */}
-              <div className="antique-frame rounded-xl p-3.5 space-y-2.5">
+              <div className="antique-frame rounded-[3px] p-3.5 space-y-2.5">
                 <div className="flex items-center gap-2.5 min-w-0">
                   <div
-                    className={`w-9 h-9 rounded-xl flex items-center justify-center font-serif-editorial font-bold text-sm shrink-0 ${
+                    className={`w-9 h-9 rounded-[3px] flex items-center justify-center font-serif-editorial font-bold text-sm shrink-0 ${
                       form.gender === "male" ? "monogram-seal-male" : "monogram-seal-female"
                     }`}
                   >
@@ -929,6 +932,11 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                       <span className={`text-xs px-1.5 py-0 rounded font-bold shrink-0 ${PROFILE_TAG_PILL[form.profileTag || "本人"]}`}>
                         {form.profileTag || "本人"}
                       </span>
+                      {isDefaultDemo && (
+                        <span className="text-xs px-1.5 py-0 rounded-[3px] border border-[var(--accent-cinnabar)] text-[var(--accent-cinnabar)] font-medium shrink-0">
+                          {SAMPLE_CHART_LABEL}
+                        </span>
+                      )}
                     </div>
                     <div className="text-xs font-mono text-[var(--text-muted)] truncate mt-0.5">
                       {form.gender === "male" ? "乾造" : "坤造"} · {form.year}-{pad2(form.month)}-{pad2(form.day)} · {form.targetYear}
@@ -941,7 +949,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                   <button
                     type="button"
                     onClick={() => openBirthStudio("create")}
-                    className="py-1.5 px-2 rounded-lg surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] font-semibold inline-flex items-center justify-center gap-1 cursor-pointer transition-colors"
+                    className="py-1.5 px-2 rounded-[4px] surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] font-semibold inline-flex items-center justify-center gap-1 cursor-pointer transition-colors"
                   >
                     <SlidersHorizontal className="w-3 h-3 text-[var(--text-muted)]" />
                     <span>{isDefaultDemo ? "輸入生辰" : "編輯生辰"}</span>
@@ -949,7 +957,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                   <button
                     type="button"
                     onClick={() => openBirthStudio("saved")}
-                    className="py-1.5 px-2 rounded-lg surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] font-semibold inline-flex items-center justify-center gap-1 cursor-pointer transition-colors"
+                    className="py-1.5 px-2 rounded-[4px] surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] font-semibold inline-flex items-center justify-center gap-1 cursor-pointer transition-colors"
                   >
                     <Star className="w-3 h-3 text-[var(--text-muted)]" />
                     <span>收藏 ({savedProfiles.length})</span>
@@ -995,7 +1003,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
               </div>
 
               {/* Song-Edition Archival Folio Directory (Clear 6-Layer Zoning & Active Bookmark) */}
-              <nav className="surface-card rounded-xl p-3 space-y-3" aria-label="典籍卷目側欄導覽">
+              <nav className="surface-card rounded-[3px] p-3 space-y-3" aria-label="典籍卷目側欄導覽">
                 <div className="flex items-center justify-between gap-2 px-1.5 pb-2.5 border-b border-[var(--border-subtle)]">
                   <div className="min-w-0">
                     <div className="font-display-latin text-xs font-semibold tracking-[0.2em] uppercase tone-gold leading-none">
@@ -1008,7 +1016,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                   <Link
                     href={homeHref}
                     title={isAppContext ? "返回 GENSHU · 玄樞 APP 首頁" : "返回 GENSHU · 玄樞產品介紹頁"}
-                    className="px-2.5 py-1.5 rounded-lg surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-[var(--text-secondary)] hover:text-[var(--text-main)] transition-colors shrink-0 btn-tactile"
+                    className="px-2.5 py-1.5 rounded-[4px] surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-[var(--text-secondary)] hover:text-[var(--text-main)] transition-colors shrink-0 btn-tactile"
                   >
                     <Home className="w-3.5 h-3.5 tone-gold shrink-0" />
                     <span className="font-serif-editorial tracking-[0.06em]">{isAppContext ? "APP 首頁" : "首頁"}</span>
@@ -1063,7 +1071,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                               title={desc}
                               aria-current={active ? "page" : undefined}
                               onClick={() => handleNavigate(key)}
-                              className={`relative w-full text-left px-3 py-1.5 rounded-lg flex items-center gap-2.5 transition-colors duration-150 cursor-pointer ${
+                              className={`relative w-full text-left px-3 py-1.5 rounded-[4px] flex items-center gap-2.5 transition-colors duration-150 cursor-pointer ${
                                 active
                                   ? "tone-brand font-bold"
                                   : "hover:bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-main)]"
@@ -1074,7 +1082,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                                   <m.span
                                     layoutId="sidebar-active-pill"
                                     transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
-                                    className="absolute inset-0 rounded-lg bg-[var(--accent-brand-bg)] border border-[var(--accent-brand)]/30"
+                                    className="absolute inset-0 rounded-[4px] bg-[var(--accent-brand-bg)] border border-[var(--accent-brand)]/30"
                                   />
                                   <m.span
                                     layoutId="sidebar-active-bar"
@@ -1108,12 +1116,12 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
               </nav>
 
               {/* Secondary Workspace Mode & Membership Utility Card */}
-              <div className="surface-card rounded-xl p-3 space-y-2.5">
+              <div className="surface-card rounded-[3px] p-3 space-y-2.5">
                 <button
                   type="button"
                   onClick={() => handleSetWorkspaceMode(workspaceMode === "pro" ? "explorer" : "pro")}
                   aria-pressed={workspaceMode === "pro"}
-                  className={`w-full py-1.5 px-2.5 rounded-lg border text-[11.5px] font-semibold flex items-center justify-between gap-1.5 cursor-pointer transition-colors ${
+                  className={`w-full py-1.5 px-2.5 rounded-[4px] border text-[11.5px] font-semibold flex items-center justify-between gap-1.5 cursor-pointer transition-colors ${
                     workspaceMode === "pro"
                       ? "bg-[var(--accent-brand-bg)] tone-brand border-[var(--accent-brand)]/40"
                       : "surface-elevated border-[var(--border-subtle)] hover:border-[var(--accent-brand)] text-[var(--text-main)]"
@@ -1132,7 +1140,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                 <button
                   type="button"
                   onClick={() => setShowOnboardingTour(true)}
-                  className="w-full py-1.5 px-2.5 rounded-lg surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] text-[11.5px] font-semibold text-[var(--text-main)] flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                  className="w-full py-1.5 px-2.5 rounded-[4px] surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] text-[11.5px] font-semibold text-[var(--text-main)] flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
                 >
                   <Compass className="w-3.5 h-3.5 tone-brand" />
                   <span>新手導覽・場景快導</span>
@@ -1142,13 +1150,13 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                   <button
                     type="button"
                     onClick={() => setShowPricing(true)}
-                    className="w-full py-1.5 px-2.5 rounded-lg btn-secondary text-[11.5px] font-semibold flex items-center justify-center gap-1.5 cursor-pointer active:scale-[0.98]"
+                    className="w-full py-1.5 px-2.5 rounded-[4px] btn-secondary text-[11.5px] font-semibold flex items-center justify-center gap-1.5 cursor-pointer active:scale-[0.98]"
                   >
                     <Crown className="w-3.5 h-3.5 tone-gold" />
                     解鎖全卷會員
                   </button>
                 ) : (
-                  <div className="text-xs text-center py-1 rounded-lg pill-jade font-bold">
+                  <div className="text-xs text-center py-1 rounded-[4px] pill-jade font-bold">
                     ✦ {tierLabel} 權限啟用中
                   </div>
                 )}
@@ -1160,7 +1168,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
             {/* Main Reading & Analysis Column */}
             <main id="main-content" className="min-w-0 space-y-3.5 sm:space-y-5">
               {/* Unified Single-Row Mobile/Tablet Identity & Transit Year Ribbon (Song-Edition CIS) */}
-              <div className="lg:hidden w-full mobile-dossier-ribbon rounded-xl px-2.5 py-2 flex items-center justify-between gap-2 no-print">
+              <div className="lg:hidden w-full mobile-dossier-ribbon rounded-[3px] px-2.5 py-2 flex items-center justify-between gap-2 no-print">
                 <button
                   type="button"
                   onClick={() => openBirthStudio("create")}
@@ -1168,7 +1176,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                   title="點擊編輯生辰或切換命盤"
                 >
                   <div
-                    className={`w-8 h-8 rounded-lg flex items-center justify-center font-serif-editorial font-bold text-[13px] shrink-0 ${
+                    className={`w-8 h-8 rounded-[4px] flex items-center justify-center font-serif-editorial font-bold text-[13px] shrink-0 ${
                       form.gender === "male" ? "monogram-seal-male" : "monogram-seal-female"
                     }`}
                   >
@@ -1183,7 +1191,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                         {form.gender === "male" ? "乾造" : "坤造"}
                       </span>
                     </div>
-                    <div className="text-[11.5px] font-mono tabular-nums text-[var(--text-muted)] truncate leading-tight mt-0.5">
+                    <div className="text-[11.5px] sm:text-[11.5px] font-mono tabular-nums whitespace-nowrap text-[var(--text-muted)] leading-tight mt-0.5">
                       {form.year}/{pad2(form.month)}/{pad2(form.day)} · {form.unknownTime ? "時辰待定" : `${pad2(form.hour)}:${pad2(form.minute)}`}
                     </div>
                   </div>
@@ -1200,7 +1208,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                   <button
                     type="button"
                     onClick={() => openBirthStudio("saved")}
-                    className="h-8 px-2 rounded-lg reading-well border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] text-[11.5px] font-semibold inline-flex items-center justify-center gap-1 cursor-pointer touch-manipulation transition-colors text-[var(--text-main)]"
+                    className="h-8 px-1.5 sm:px-2 rounded-[4px] reading-well border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] text-[11.5px] font-semibold inline-flex items-center justify-center gap-1 cursor-pointer touch-manipulation transition-colors text-[var(--text-main)]"
                     aria-label="開啟命造收藏庫"
                     title="命造收藏庫"
                   >
@@ -1210,7 +1218,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                   <button
                     type="button"
                     onClick={() => openBirthStudio("create")}
-                    className="h-8 w-8 sm:w-auto sm:px-2.5 rounded-lg reading-well border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] text-[11.5px] font-semibold inline-flex items-center justify-center gap-1 cursor-pointer touch-manipulation transition-colors text-[var(--text-main)]"
+                    className="h-8 w-8 sm:w-auto sm:px-2.5 rounded-[4px] reading-well border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] text-[11.5px] font-semibold inline-flex items-center justify-center gap-1 cursor-pointer touch-manipulation transition-colors text-[var(--text-main)]"
                     aria-label={isDefaultDemo ? "輸入生辰" : "編輯生辰或切換命盤"}
                     title={isDefaultDemo ? "輸入生辰" : "換命盤"}
                   >
@@ -1254,7 +1262,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                     : "grid-cols-3";
                 return (
                   <div
-                    className={`md:hidden p-1 rounded-xl segmented-track text-[11.5px] no-print grid ${gridCols} gap-1`}
+                    className={`md:hidden p-1 rounded-[3px] segmented-track text-[11.5px] no-print grid ${gridCols} gap-1`}
                   >
                     {activeGroup.items.map((item) => {
                       const Icon = item.icon;
@@ -1265,7 +1273,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                           type="button"
                           aria-current={isActive ? "page" : undefined}
                           onClick={() => handleNavigate(item.key)}
-                          className={`min-h-[40px] py-2 px-2 rounded-lg font-bold flex items-center justify-center gap-1.5 cursor-pointer touch-manipulation active:scale-[0.97] transition-colors ${
+                          className={`min-h-[40px] py-2 px-2 rounded-[4px] font-bold flex items-center justify-center gap-1.5 cursor-pointer touch-manipulation active:scale-[0.97] transition-colors ${
                             isActive
                               ? "btn-imperial text-[var(--btn-primary-text)]"
                               : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -1290,7 +1298,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
               </div>
 
               {error && (
-                <div className="rounded-xl p-4 pill-cinnabar text-sm font-medium">
+                <div className="rounded-[3px] p-4 pill-cinnabar text-sm font-medium">
                   {error}
                 </div>
               )}
@@ -1365,7 +1373,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                   natalTarot={analysis?.natalTarot}
                   natalChart={analysis?.natalChart}
                   targetYear={analysis?.meta.targetYear}
-                  userXiYong={analysis?.bazi.dayMaster.xiYong}
+                  userXiYong={resolveXiYong(analysis).elements}
                   onOpenNatal={() => handleNavigate("natal")}
                   onOpenKabbalah={() => {
                     handleNavigate("kabbalah");
@@ -1380,7 +1388,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                 <RunesPanel
                   birthRune={analysis?.birthRune}
                   numerology={analysis?.numerology}
-                  baziXiYong={analysis?.bazi.dayMaster.xiYong}
+                  baziXiYong={resolveXiYong(analysis).elements}
                   baziWeakElements={
                     analysis?.bazi.elements
                       ? (["木", "火", "土", "金", "水"] as const)
@@ -1535,7 +1543,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                 </>
               ) : (
                 <div className="space-y-4">
-                  <div className="relative antique-frame archival-corner-frame rounded-xl p-6 space-y-4 overflow-hidden">
+                  <div className="relative antique-frame archival-corner-frame rounded-[3px] p-6 space-y-4 overflow-hidden">
                     <CelestialArchivalBackdrop />
                     <div className="relative z-10 flex items-center gap-3">
                       <BrandEmblem size={36} variant="gold" />
@@ -1546,16 +1554,16 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
                       <div className="md:col-span-7 space-y-2.5">
-                        <div className="h-8 w-3/4 rounded-lg skeleton-shimmer" />
-                        <div className="h-16 w-full rounded-xl skeleton-shimmer" />
+                        <div className="h-8 w-3/4 rounded-[4px] skeleton-shimmer" />
+                        <div className="h-16 w-full rounded-[3px] skeleton-shimmer" />
                         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
-                          <div className="h-14 rounded-xl skeleton-shimmer" />
-                          <div className="h-14 rounded-xl skeleton-shimmer" />
-                          <div className="h-14 rounded-xl skeleton-shimmer" />
-                          <div className="h-14 rounded-xl skeleton-shimmer" />
+                          <div className="h-14 rounded-[3px] skeleton-shimmer" />
+                          <div className="h-14 rounded-[3px] skeleton-shimmer" />
+                          <div className="h-14 rounded-[3px] skeleton-shimmer" />
+                          <div className="h-14 rounded-[3px] skeleton-shimmer" />
                         </div>
                       </div>
-                      <div className="md:col-span-5 h-56 rounded-2xl skeleton-shimmer" />
+                      <div className="md:col-span-5 h-56 rounded-[3px] skeleton-shimmer" />
                     </div>
                     <div className="text-center text-xs text-[var(--text-muted)] font-serif-editorial tracking-widest pt-1">
                       ✦ 正在同步推演東西十脈命盤、6×10 共振熱力矩陣與六維盤勢雷達...

@@ -86,7 +86,7 @@ export function CommercialInfoModal({
       bodyClassName="flex-1 min-h-0 flex flex-col overflow-hidden !pb-0"
     >
       <div className="px-5 pt-3 pb-2.5 border-b border-[var(--border-subtle)] bg-[var(--bg-card)] shrink-0">
-        <div className="inline-flex flex-wrap gap-1 p-1 rounded-2xl segmented-track text-xs">
+        <div className="inline-flex flex-wrap gap-1 p-1 rounded-[3px] segmented-track text-xs">
           {(
             [
               ["brand", "關於GENSHU · 玄樞", Compass],
@@ -99,7 +99,7 @@ export function CommercialInfoModal({
               key={k}
               type="button"
               onClick={() => setTab(k)}
-              className={`px-3 py-1.5 rounded-xl font-bold flex items-center gap-1.5 cursor-pointer transition-all ${
+              className={`px-3 py-1.5 rounded-[3px] font-bold flex items-center gap-1.5 cursor-pointer transition-all ${
                 tab === k ? "btn-imperial " : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
               }`}
             >
@@ -114,18 +114,18 @@ export function CommercialInfoModal({
           {tab === "brand" && (
             <div className="space-y-4">
               {/* 1. Brand Story */}
-              <div className="rounded-xl bg-[var(--accent-gold-bg)]/45 border border-[var(--accent-gold)]/30 p-4 sm:p-5 space-y-2.5">
+              <div className="rounded-[3px] bg-[var(--accent-gold-bg)]/45 border border-[var(--accent-gold)]/30 p-4 sm:p-5 space-y-2.5">
                 <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--accent-gold)]/20">
                   <BrandLockup size="sm" variant="seal" />
                   <Link
                     href="/brand"
                     onClick={onClose}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-brand)]/45 text-[10.5px] font-mono tracking-[0.06em] text-[var(--text-secondary)] hover:text-[var(--text-main)] transition-colors"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-brand)]/45 text-[11.5px] font-mono tracking-[0.06em] text-[var(--text-secondary)] hover:text-[var(--text-main)] transition-colors"
                   >
                     <span>探索品牌理念</span>
                   </Link>
                 </div>
-                <div className="text-[11px] font-bold tracking-[0.14em] tone-gold flex items-center gap-1.5">
+                <div className="text-[11.5px] font-bold tracking-[0.14em] tone-gold flex items-center gap-1.5">
                   <Sparkles className="w-3.5 h-3.5" />
                   {BRAND_IDENTITY.brandStory.eyebrow}
                 </div>
@@ -148,8 +148,8 @@ export function CommercialInfoModal({
               </div>
 
               {/* 2. Why "Human Operating Manual" */}
-              <div className="surface-elevated rounded-xl p-4 space-y-1.5 border border-[var(--border-subtle)]">
-                <div className="text-[11px] font-bold tone-cinnabar">
+              <div className="surface-elevated rounded-[3px] p-4 space-y-1.5 border border-[var(--border-subtle)]">
+                <div className="text-[11.5px] font-bold tone-cinnabar">
                   {BRAND_IDENTITY.coreMetaphor.label}
                 </div>
                 <div className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
@@ -161,9 +161,9 @@ export function CommercialInfoModal({
               </div>
 
               {/* 2.5 Seven Pillars of Destiny & Human Agency */}
-              <div className="surface-elevated rounded-xl p-4 space-y-2.5 border border-[var(--border-subtle)]">
+              <div className="surface-elevated rounded-[3px] p-4 space-y-2.5 border border-[var(--border-subtle)]">
                 <div className="flex items-baseline justify-between gap-2 flex-wrap">
-                  <div className="text-[11px] font-bold tracking-[0.12em] tone-brand">
+                  <div className="text-[11.5px] font-bold tracking-[0.12em] tone-brand">
                     一命二運三風水，四積陰德五讀書，六名七相
                   </div>
                   <span className="font-display-latin text-[11.5px] tracking-[0.14em] text-[var(--text-muted)] uppercase">
@@ -177,7 +177,7 @@ export function CommercialInfoModal({
                   {BRAND_IDENTITY.sevenPillarsOfDestiny.map((stage) => (
                     <div
                       key={stage.order}
-                      className="rounded-lg bg-[var(--bg-card)] p-2.5 border border-[var(--border-subtle)] space-y-1"
+                      className="rounded-[4px] bg-[var(--bg-card)] p-2.5 border border-[var(--border-subtle)] space-y-1"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <span className="font-serif-editorial font-bold text-xs text-[var(--text-main)]">
@@ -187,7 +187,7 @@ export function CommercialInfoModal({
                           {stage.tier}
                         </span>
                       </div>
-                      <p className="text-[11px] text-[var(--text-secondary)] leading-relaxed">
+                      <p className="text-[11.5px] text-[var(--text-secondary)] leading-relaxed">
                         {stage.meaning}
                       </p>
                       <div className="text-[11.5px] tone-brand font-medium">
@@ -200,7 +200,7 @@ export function CommercialInfoModal({
 
               {/* 3. For Every Journey */}
               <div className="space-y-2">
-                <div className="text-[11px] font-bold tracking-[0.12em] tone-brand flex items-center gap-1.5">
+                <div className="text-[11.5px] font-bold tracking-[0.12em] tone-brand flex items-center gap-1.5">
                   <Users className="w-3.5 h-3.5" />
                   FOR EVERY JOURNEY · 無論你此刻帶著什麼問題而來
                 </div>
@@ -208,7 +208,7 @@ export function CommercialInfoModal({
                   {BRAND_IDENTITY.targetAudiences.map((ta, idx) => (
                     <div
                       key={ta.id}
-                      className="surface-elevated rounded-xl p-3.5 space-y-1.5 border border-[var(--border-subtle)]"
+                      className="surface-elevated rounded-[3px] p-3.5 space-y-1.5 border border-[var(--border-subtle)]"
                     >
                       <div className="font-display-latin text-[11.5px] tracking-[0.14em] uppercase tone-gold">
                         0{idx + 1} · {ta.english}
@@ -233,8 +233,8 @@ export function CommercialInfoModal({
               </div>
 
               {/* 4. Lifestyle Moments */}
-              <div className="surface-elevated rounded-xl p-4 space-y-2.5 border border-[var(--border-subtle)]">
-                <div className="text-[11px] font-bold tracking-[0.12em] tone-gold flex items-center gap-1.5">
+              <div className="surface-elevated rounded-[3px] p-4 space-y-2.5 border border-[var(--border-subtle)]">
+                <div className="text-[11.5px] font-bold tracking-[0.12em] tone-gold flex items-center gap-1.5">
                   <Layers className="w-3.5 h-3.5" />
                   MOMENTS OF CLARITY · 在生活的這些時刻，打開GENSHU · 玄樞
                 </div>
@@ -242,7 +242,7 @@ export function CommercialInfoModal({
                   {BRAND_IDENTITY.lifestyleMoments.map((m, idx) => (
                     <div
                       key={m.id}
-                      className="rounded-lg bg-[var(--bg-card)] p-3 border border-[var(--border-subtle)] space-y-1"
+                      className="rounded-[4px] bg-[var(--bg-card)] p-3 border border-[var(--border-subtle)] space-y-1"
                     >
                       <div className="font-serif-editorial font-bold text-xs text-[var(--text-main)]">
                         <span className="font-mono text-[11.5px] tone-brand mr-1.5">
@@ -263,7 +263,7 @@ export function CommercialInfoModal({
                 {BRAND_IDENTITY.pillars.map((p) => (
                   <div
                     key={p.id}
-                    className="surface-elevated rounded-xl p-3.5 space-y-1.5 border border-[var(--border-subtle)]"
+                    className="surface-elevated rounded-[3px] p-3.5 space-y-1.5 border border-[var(--border-subtle)]"
                   >
                     <div className="text-[11.5px] font-mono tracking-wider text-[var(--text-muted)]">
                       {p.code}
@@ -272,7 +272,7 @@ export function CommercialInfoModal({
                       {p.title}
                     </div>
                     <p className="text-[var(--text-muted)] leading-relaxed">{p.summary}</p>
-                    <div className="pt-1 text-[11px] font-semibold tone-jade">
+                    <div className="pt-1 text-[11.5px] font-semibold tone-jade">
                       ✓ {p.evidence}
                     </div>
                   </div>
@@ -280,7 +280,7 @@ export function CommercialInfoModal({
               </div>
 
               {/* 6. Transparent Calculation Craft */}
-              <div className="surface-elevated rounded-xl p-4 space-y-2.5 border border-[var(--border-subtle)]">
+              <div className="surface-elevated rounded-[3px] p-4 space-y-2.5 border border-[var(--border-subtle)]">
                 <div className="font-bold text-xs text-[var(--text-main)]">
                   我們如何計算你的命盤（公開曆法與排盤基準）
                 </div>
@@ -288,12 +288,12 @@ export function CommercialInfoModal({
                   {CALCULATION_CONVENTIONS.map((c, idx) => (
                     <div
                       key={idx}
-                      className="rounded-lg bg-[var(--bg-card)] p-2.5 border border-[var(--border-subtle)] space-y-0.5"
+                      className="rounded-[4px] bg-[var(--bg-card)] p-2.5 border border-[var(--border-subtle)] space-y-0.5"
                     >
                       <div className="font-bold text-[11.5px] text-[var(--text-main)]">
                         {c.system} · <span className="tone-gold">{c.parameter}</span>
                       </div>
-                      <div className="text-[11px] text-[var(--text-muted)]">
+                      <div className="text-[11.5px] text-[var(--text-muted)]">
                         標準：{c.adoptedStandard}
                       </div>
                       <div className="text-xs tone-jade">依據：{c.scientificBasis}</div>
@@ -303,7 +303,7 @@ export function CommercialInfoModal({
               </div>
 
               {/* 7. Our Promise */}
-              <div className="surface-elevated rounded-xl p-4 space-y-2 border border-[var(--border-subtle)]">
+              <div className="surface-elevated rounded-[3px] p-4 space-y-2 border border-[var(--border-subtle)]">
                 <div className="font-bold text-xs text-[var(--text-main)]">
                   我們的堅持
                 </div>
@@ -318,7 +318,7 @@ export function CommercialInfoModal({
 
           {tab === "faq" &&
             FAQ_ITEMS.map((item, idx) => (
-              <div key={idx} className="surface-elevated rounded-xl p-4 space-y-1.5">
+              <div key={idx} className="surface-elevated rounded-[3px] p-4 space-y-1.5">
                 <div className="font-bold text-sm tone-cinnabar">
                   Q{idx + 1}. {item.q}
                 </div>
@@ -327,7 +327,7 @@ export function CommercialInfoModal({
             ))}
 
           {tab === "privacy" && (
-            <div className="space-y-3.5 surface-elevated rounded-xl p-4 sm:p-5 leading-[1.85]">
+            <div className="space-y-3.5 surface-elevated rounded-[3px] p-4 sm:p-5 leading-[1.85]">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h4 className="font-serif-editorial font-bold text-sm tone-gold">
                   隱私權保護政策（Privacy Policy · 雙平台合規摘要）
@@ -343,7 +343,7 @@ export function CommercialInfoModal({
                 {DATA_SAFETY_MATRIX.slice(0, 4).map((row) => (
                   <div
                     key={row.category}
-                    className="rounded-lg bg-[var(--bg-card)] p-3 border border-[var(--border-subtle)] space-y-0.5"
+                    className="rounded-[4px] bg-[var(--bg-card)] p-3 border border-[var(--border-subtle)] space-y-0.5"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-1.5">
                       <span className="font-bold text-[11.5px] text-[var(--text-main)]">
@@ -351,13 +351,13 @@ export function CommercialInfoModal({
                       </span>
                       <span className="text-[11.5px] tone-jade font-semibold">{row.sharedOrSold}</span>
                     </div>
-                    <div className="text-[11px] text-[var(--text-secondary)]">
+                    <div className="text-[11.5px] text-[var(--text-secondary)]">
                       {row.storageAndRetention}
                     </div>
                   </div>
                 ))}
               </div>
-              <div className="rounded-lg bg-[var(--bg-card)] p-3 border border-[var(--border-subtle)] space-y-1 text-[11px]">
+              <div className="rounded-[4px] bg-[var(--bg-card)] p-3 border border-[var(--border-subtle)] space-y-1 text-[11.5px]">
                 <div className="font-bold text-[var(--text-main)]">權限、兒童隱私與資料刪除</div>
                 <p className="text-[var(--text-secondary)]">
                   • {PERMISSION_DISCLOSURES[0].permission}：{PERMISSION_DISCLOSURES[0].handling}
@@ -377,14 +377,14 @@ export function CommercialInfoModal({
                 <Link
                   href="/privacy"
                   onClick={onClose}
-                  className="min-h-[36px] px-3.5 py-1.5 rounded-xl btn-imperial text-xs font-semibold inline-flex items-center"
+                  className="min-h-[36px] px-3.5 py-1.5 rounded-[3px] btn-imperial text-xs font-semibold inline-flex items-center"
                 >
                   開啟完整隱私權政策專頁
                 </Link>
                 <Link
                   href="/privacy#data-deletion"
                   onClick={onClose}
-                  className="min-h-[36px] px-3.5 py-1.5 rounded-xl surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] text-xs font-semibold text-[var(--text-main)] inline-flex items-center"
+                  className="min-h-[36px] px-3.5 py-1.5 rounded-[3px] surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] text-xs font-semibold text-[var(--text-main)] inline-flex items-center"
                 >
                   前往一鍵清除資料工具
                 </Link>
@@ -393,7 +393,7 @@ export function CommercialInfoModal({
           )}
 
           {tab === "terms" && (
-            <div className="space-y-3.5 surface-elevated rounded-xl p-4 sm:p-5 leading-[1.85]">
+            <div className="space-y-3.5 surface-elevated rounded-[3px] p-4 sm:p-5 leading-[1.85]">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h4 className="font-serif-editorial font-bold text-sm tone-gold">
                   服務條款、訂閱規範與免責聲明（Terms of Service）
@@ -412,7 +412,7 @@ export function CommercialInfoModal({
                   </p>
                 ))}
               </div>
-              <div className="rounded-lg bg-[var(--bg-card)] p-3 border border-[var(--border-subtle)] space-y-1.5 text-[11px]">
+              <div className="rounded-[4px] bg-[var(--bg-card)] p-3 border border-[var(--border-subtle)] space-y-1.5 text-[11.5px]">
                 <div className="font-bold text-[var(--text-main)]">
                   訂閱、自動續訂與回復購買（Apple App Store / Google Play / Web）
                 </div>
@@ -427,14 +427,14 @@ export function CommercialInfoModal({
                 <Link
                   href="/terms"
                   onClick={onClose}
-                  className="min-h-[36px] px-3.5 py-1.5 rounded-xl btn-imperial text-xs font-semibold inline-flex items-center"
+                  className="min-h-[36px] px-3.5 py-1.5 rounded-[3px] btn-imperial text-xs font-semibold inline-flex items-center"
                 >
                   閱讀完整服務條款專頁
                 </Link>
                 <Link
                   href="/support"
                   onClick={onClose}
-                  className="min-h-[36px] px-3.5 py-1.5 rounded-xl surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] text-xs font-semibold text-[var(--text-main)] inline-flex items-center"
+                  className="min-h-[36px] px-3.5 py-1.5 rounded-[3px] surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] text-xs font-semibold text-[var(--text-main)] inline-flex items-center"
                 >
                   前往支援與取消教學
                 </Link>
