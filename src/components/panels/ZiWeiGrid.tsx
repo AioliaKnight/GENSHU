@@ -299,6 +299,7 @@ export function ZiWeiGrid({
       yearlyMutagenMap={yearlyMutagenMap}
       flyingTags={showFlyingStars ? flyingStarData.byPalaceIdx.get(p.index) : undefined}
       onSelect={setActiveIdx}
+      onFlyFromStem={(idx) => { setActiveIdx(idx); setShowFlyingStars(true); }}
     />
   );
 

@@ -56,3 +56,38 @@ export function getCapacitorPlugins() {
   if (typeof window === "undefined") return undefined;
   return (window as CapacitorWindow).Capacitor?.Plugins;
 }
+
+export type TarotHapticKind = "tick" | "pick" | "shuffle" | "flip";
+
+/**
+ * Subtle tactile feedback for Tarot ritual moments.
+ * Prefers native Capacitor Haptics on iOS/Android, gracefully falls back to
+ * Web Vibration API on supported mobile browsers, and respects reduced-motion.
+ */
+export function triggerHaptic(kind: TarotHapticKind): void {
+  if (typeof window === "undefined") return;
+  if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+  const plugins = getCapacitorPlugins();
+  if (plugins?.Haptics) {
+    try {
+      if (kind === "tick") {
+        void plugins.Haptics.selectionChanged();
+      } else {
+        const style = kind === "flip" ? "MEDIUM" : "LIGHT";
+        void plugins.Haptics.impact({ style });
+      }
+      return;
+    } catch {
+      // ignore native bridge error
+    }
+  }
+  if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
+    const pattern =
+      kind === "tick" ? 8 : kind === "pick" ? 18 : kind === "flip" ? 24 : [12, 36, 12];
+    try {
+      navigator.vibrate(pattern);
+    } catch {
+      // ignore unsupported vibration call
+    }
+  }
+}

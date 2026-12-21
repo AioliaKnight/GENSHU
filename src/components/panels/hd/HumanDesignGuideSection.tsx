@@ -93,7 +93,7 @@ export function HumanDesignGuideSection({
         <div className="space-y-0.5">
           <h4 className="font-serif-editorial font-bold text-sm sm:text-base flex items-center gap-2 text-[var(--text-main)]">
             <BookOpen className="w-4 h-4 tone-brand shrink-0" />
-            人類圖核心概念與五大類型全書
+            讀懂你的能量使用說明書
           </h4>
           <p className="text-[11.5px] text-[var(--text-muted)]">
             已自動標註你的原廠設定（{hd.type} · {hd.authority.split("（")[0]} · {hd.definition} · {hd.profile}），也可自由切換對照親友與同事類型。
@@ -107,10 +107,10 @@ export function HumanDesignGuideSection({
         >
           {(
             [
-              ["types", "五大能量類型"],
-              ["authorities", "七大內在權威"],
-              ["definitions", "定義與九大中心"],
-              ["lines", "六爻與人生角色"],
+              ["types", "我的能量怎麼運作？"],
+              ["authorities", "我該怎麼做決定？"],
+              ["definitions", "能量哪裡容易耗竭？"],
+              ["lines", "我的人生角色怎麼演？"],
             ] as const
           ).map(([key, label]) => {
             const active = subTab === key;

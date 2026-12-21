@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { TAROT_CARD_BACK_IMG } from "../core";
 import { Shuffle } from "lucide-react";
+import { triggerHaptic } from "../platform/capacitorBridge";
 
 interface InteractiveCardFanProps {
   /** Number of face-down cards displayed in the curved fan (default 11) */
@@ -38,6 +39,7 @@ export function InteractiveCardFan({
 
   const triggerShuffle = () => {
     if (disabled || shuffling) return;
+    triggerHaptic("shuffle");
     onShuffle?.();
     if (reducedMotion) return;
     setShuffling(true);
@@ -48,12 +50,15 @@ export function InteractiveCardFan({
     if (disabled) return;
     if (e.key === "ArrowRight") {
       e.preventDefault();
+      triggerHaptic("tick");
       setFocusedIdx((prev) => (prev + 1) % cardCount);
     } else if (e.key === "ArrowLeft") {
       e.preventDefault();
+      triggerHaptic("tick");
       setFocusedIdx((prev) => (prev - 1 + cardCount) % cardCount);
     } else if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
+      triggerHaptic("pick");
       onPickCard(focusedIdx);
     }
   };
@@ -108,7 +113,7 @@ export function InteractiveCardFan({
                 disabled={disabled}
                 onMouseEnter={() => setFocusedIdx(idx)}
                 onFocus={() => setFocusedIdx(idx)}
-                onClick={() => onPickCard(idx)}
+                onClick={() => { triggerHaptic("pick"); onPickCard(idx); }}
                 style={{
                   transform: reducedMotion
                     ? isFocused

@@ -35,6 +35,7 @@ export interface ZiWeiGridCellProps {
   yearlyMutagenMap: Map<string, "祿" | "權" | "科" | "忌">;
   flyingTags?: { mutagen: "祿" | "權" | "科" | "忌"; star: string; isSelf: boolean }[];
   onSelect: (index: number) => void;
+  onFlyFromStem?: (index: number) => void;
 }
 
 export function ZiWeiGridCell({
@@ -51,6 +52,7 @@ export function ZiWeiGridCell({
   yearlyMutagenMap,
   flyingTags,
   onSelect,
+  onFlyFromStem,
 }: ZiWeiGridCellProps) {
   const isSelected = p.index === activeIdx;
   const isOpp = p.index === oppIdx;
@@ -304,7 +306,27 @@ export function ZiWeiGridCell({
               </span>
             )}
           </div>
-          <span className="text-[11.5px] sm:text-[11.5px] font-mono font-bold tone-gold shrink-0">
+          <span
+            role="button"
+            tabIndex={0}
+            title={`點擊 ${p.heavenlyStem}干 立即點亮此宮飛星四化（祿・權・科・忌）`}
+            onClick={(e) => {
+              e.stopPropagation();
+              if (onFlyFromStem) onFlyFromStem(p.index);
+              else onSelect(p.index);
+            }}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                e.stopPropagation();
+                if (onFlyFromStem) onFlyFromStem(p.index);
+                else onSelect(p.index);
+              }
+            }}
+            className={`text-[11px] font-mono font-bold tone-gold shrink-0 px-1 py-[1px] rounded transition-colors hover:bg-[var(--accent-gold-bg)] border border-transparent hover:border-[var(--accent-gold)]/45 cursor-pointer ${
+              isSelected ? "bg-[var(--accent-gold-bg)] border-[var(--accent-gold)]/45" : ""
+            }`}
+          >
             {p.heavenlyStem}
             {p.earthlyBranch}
           </span>

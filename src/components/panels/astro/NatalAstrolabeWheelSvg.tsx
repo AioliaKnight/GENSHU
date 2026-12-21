@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import type {
   NatalAspect,
   NatalChartResult,
@@ -91,8 +91,22 @@ export function NatalAstrolabeWheelSvg({
   onOpenTarotBridgeTab,
 }: NatalAstrolabeWheelSvgProps) {
   const [hoveredDecanIdx, setHoveredDecanIdx] = useState<number | null>(null);
-  const [wheelStageTheme, setWheelStageTheme] = useState<"obsidian" | "xuan">("obsidian");
-  const isObsidianStage = wheelStageTheme === "obsidian";
+  const [wheelStageTheme, setWheelStageTheme] = useState<"auto" | "xuan" | "obsidian">("auto");
+  const [isSiteInkTheme, setIsSiteInkTheme] = useState(false);
+
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+    const syncTheme = () => {
+      setIsSiteInkTheme(document.documentElement.classList.contains("theme-ink"));
+    };
+    syncTheme();
+    const obs = new MutationObserver(syncTheme);
+    obs.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    return () => obs.disconnect();
+  }, []);
+
+  const isObsidianStage =
+    wheelStageTheme === "obsidian" || (wheelStageTheme === "auto" && isSiteInkTheme);
 
   // Museum-Grade Celestial Astrolabe Geometry (540 x 540)
   const size = 540;
@@ -153,6 +167,32 @@ export function NatalAstrolabeWheelSvg({
       lanes.push({ lon: p.longitude, lane: chosenLane });
       const radiusByLane = [124, 103, 136][chosenLane] ?? 124;
       laneMap.set(p.key, { displayLon: p.longitude, r: radiusByLane });
+    }
+
+    // Second-pass angular push for same-lane stelliums (inspired by AstroChart collision solver)
+    for (let l = 0; l < 3; l++) {
+      const group = sorted
+        .filter((p) => {
+          const rVal = laneMap.get(p.key)?.r ?? 124;
+          return rVal === ([124, 103, 136][l] ?? 124);
+        })
+        .map((p) => ({ key: p.key, lon: laneMap.get(p.key)!.displayLon, r: laneMap.get(p.key)!.r }));
+      if (group.length < 2) continue;
+      for (let pass = 0; pass < 3; pass++) {
+        for (let i = 0; i < group.length; i++) {
+          const curr = group[i];
+          const next = group[(i + 1) % group.length];
+          let diff = (next.lon - curr.lon + 360) % 360;
+          if (diff < 11.5) {
+            const shift = (11.5 - diff) * 0.5;
+            curr.lon = (curr.lon - shift + 360) % 360;
+            next.lon = (next.lon + shift) % 360;
+          }
+        }
+      }
+      for (const item of group) {
+        laneMap.set(item.key, { displayLon: item.lon, r: item.r });
+      }
     }
 
     return chart.planets.map((p) => {
@@ -248,10 +288,10 @@ export function NatalAstrolabeWheelSvg({
 
   return (
     <div
-      className={`rounded-2xl p-3.5 sm:p-5 flex flex-col items-center space-y-3.5 transition-colors ${
+      className={`relative rounded-2xl p-3.5 sm:p-5 flex flex-col items-center space-y-3.5 transition-colors duration-300 ${
         isObsidianStage
           ? "surface-obsidian-astrolabe"
-          : "surface-card border border-[var(--border-subtle)]"
+          : "surface-card border border-[var(--border-subtle)] bg-[radial-gradient(circle_at_50%_46%,var(--accent-gold-bg)_0%,var(--bg-card)_62%)]"
       }`}
     >
       {/* Control Toolbar: Aspect Filters + Celestial & Tarot Layers */}
@@ -320,15 +360,25 @@ export function NatalAstrolabeWheelSvg({
           </button>
           <button
             type="button"
-            onClick={() => setWheelStageTheme((prev) => (prev === "obsidian" ? "xuan" : "obsidian"))}
+            onClick={() =>
+              setWheelStageTheme((prev) =>
+                prev === "auto" ? "xuan" : prev === "xuan" ? "obsidian" : "auto"
+              )
+            }
             className={`px-2 py-1 rounded-lg font-semibold transition-all cursor-pointer active:scale-95 border ${
-              isObsidianStage
+              wheelStageTheme === "obsidian"
                 ? "border-[#dfc79a]/45 bg-[#dfc79a]/12 text-[#dfc79a]"
-                : "surface-elevated border-transparent text-[var(--text-muted)]"
+                : wheelStageTheme === "xuan"
+                ? "pill-gold border-[var(--accent-gold)]/45"
+                : "surface-elevated border-[var(--border-subtle)] text-[var(--text-secondary)]"
             }`}
-            title="切換黑金星盤或日間素宣星盤"
+            title="星盤預設跟隨全站陰陽主題切換；點擊可手動切換「跟隨主題／素宣／玄墨」"
           >
-            {isObsidianStage ? "黑金星盤" : "素宣星盤"}
+            {wheelStageTheme === "auto"
+              ? "跟隨主題"
+              : wheelStageTheme === "xuan"
+              ? "素宣星盤"
+              : "玄墨星盤"}
           </button>
           {chart.liveTransits?.retrogradeRadar && (
             <button
@@ -385,6 +435,40 @@ export function NatalAstrolabeWheelSvg({
           <circle cx={cx} cy={cy} r={rDecanOuter + 14} fill="url(#astroPlateBg)" />
 
           {/* CIS v7.4 Obsidian Gold Constellation Star-Map & Brushed-Gold Orbital Halo */}
+          {!isObsidianStage && (
+            <g aria-hidden="true" className="pointer-events-none">
+              <circle
+                cx={cx}
+                cy={cy}
+                r={rCompass + 6}
+                fill="none"
+                stroke="var(--border-strong)"
+                strokeWidth="0.7"
+                strokeOpacity="0.32"
+              />
+              <g stroke="var(--accent-gold)" strokeWidth="0.6" strokeOpacity="0.28" fill="none">
+                <line x1="28" y1="270" x2="512" y2="270" strokeOpacity="0.16" strokeDasharray="1.5 6" />
+                <line x1="270" y1="28" x2="270" y2="512" strokeOpacity="0.16" strokeDasharray="1.5 6" />
+                <polyline points="42,92 68,66 106,52" strokeOpacity="0.25" />
+                <polyline points="412,68 448,54 484,82" strokeOpacity="0.25" />
+                <polyline points="54,432 82,468 122,482" strokeOpacity="0.25" />
+                <polyline points="426,472 462,456 492,424" strokeOpacity="0.25" />
+              </g>
+              <text
+                x={cx}
+                y="17"
+                textAnchor="middle"
+                fill="var(--text-muted)"
+                fillOpacity="0.62"
+                fontSize="8.5"
+                letterSpacing="4.5"
+                fontFamily="Cinzel, Georgia, serif"
+              >
+                GENSHU · CELESTIAL ASTROLABE
+              </text>
+            </g>
+          )}
+
           {isObsidianStage && (
             <g aria-hidden="true" className="pointer-events-none">
               <circle cx={cx} cy={cy} r={rCompass + 8} fill="url(#astroObsidianRimHalo)" />
