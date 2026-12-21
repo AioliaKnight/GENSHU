@@ -46,6 +46,44 @@ GENSHU · 玄樞的起點，是一個簡單的問題：如果命盤被好好整�
 
 ---
 
+### 看完，關掉頁面，好好生活
+
+有些命理產品希望你每天回來：今天犯小人、明天有血光，提醒一條接一條，讓人越算越不安，越不安越想再算。焦慮成了留存的手段，命盤成了離不開的拐杖。
+
+玄樞想走另一條路。命盤是地圖，不是住處。你來，是為了看清自己站在哪裡、眼前是什麼季節、手邊有什麼可以做的事；看懂了，就把地圖收起來，回到日子裡去。該推進的時候推進，該休息的時候休息，陪家人吃一頓飯，把手邊的工作做好，睡一個完整的覺。這些看似平凡的事，才是命運真正發生的地方。
+
+所以我們的每日一句有結尾，報告有行動建議也有收束，提醒只在流月與節氣的節點輕輕敲門，不用無限捲動把你留住，也不用焦慮推播把你叫回來。我們不追求你停留多久，只在意你離開的時候，是不是比進來時更安定、更清楚下一步。
+
+看完，關掉頁面，好好生活。這不是一句口號，是我們設計每一個畫面時，先問自己的問題：這一頁，是讓人更自由，還是更依賴？
+
+#### 短句庫（頁尾／字卡／社群／每日一句結尾）
+
+1. 看完，關掉頁面，好好生活。
+2. 命盤是地圖，不是住處；看懂了，就出發。
+3. 今天的答案夠了，剩下的交給日子。
+4. 不用每天算命，節氣到了我們再提醒你。
+5. 順風張帆，逆風修船，其餘時間好好過日子。
+6. 看懂自己的季節，就不用羨慕別人的天氣。
+7. 答案不在下一頁，在你接下來的選擇裡。
+8. 把命盤收好，把晚餐吃好。
+9. 安定地離開，是我們最想給你的結果。
+10. 下次見面，是下一個節氣；這段時間，請好好生活。
+
+#### 產品設計對應（理念落地）
+
+- 每日一句有結束感：給結論、給依據、給一句收尾，不留懸念鉤子。
+- 報告有行動建議與收束：最後一段永遠回到生活——下一步做什麼、何時再看。
+- 不用無限捲動與焦慮推播：提醒只在流月、節氣等時間節點，且可關閉。
+- 成功指標不看停留時長，看「安定離開」：看完能做決定、能放下手機。
+
+#### 頁面結尾文案（首頁／品牌頁／總覽）
+
+- 首頁結尾：「看懂自己的地形與季節，然後關掉頁面，好好生活。」
+- 品牌頁結尾：「歡迎進來，慢慢看；看完之後，回到你的日子裡。」
+- 總覽結尾：「今天先看到這裡。把一句話帶走，其餘的交給生活。」
+
+---
+
 ## English Introduction (~100 words)
 
 GENSHU is a multi-perspective platform for Eastern and Western metaphysics. BaZi, Zi Wei Dou Shu, I Ching, natal astrology, Human Design, Tarot and more stand side by side on one page. Different schools keep their own voices, each labeled with its sources; disagreements stay visible instead of being flattened into a single verdict. Charts are free, computed deterministically from astronomical calendars with true solar time correction, and 108 classical canons are rewritten in plain modern language. No fear, no fatalism — just a quiet, beautiful place to learn to read your own chart.
