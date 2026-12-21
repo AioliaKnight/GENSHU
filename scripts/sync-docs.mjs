@@ -91,7 +91,7 @@ const tarotAudio = listFiles("public/tarot/audio", (f) => f.endsWith(".mp3"));
 const skills = listFiles("skills", (_, name) => name === "SKILL.md").map((f) => f.replace(/\/SKILL\.md$/, ""));
 const testSuites = listFiles("scripts/tests", (f) => f.endsWith(".mjs"));
 
-const totalStaticSitemapRoutes = 7 + studioRoutes.length + childApps.length + tarotCards.length;
+const totalStaticSitemapRoutes = 8 + studioRoutes.length + childApps.length + tarotCards.length;
 
 const markdown = `# GENSHU · 玄樞 — Live Project State Snapshot (Auto-Generated)
 
@@ -110,7 +110,7 @@ const markdown = `# GENSHU · 玄樞 — Live Project State Snapshot (Auto-Gener
 | **Canonical Studio Modules** | **${studioRoutes.length} modules** | \`src/lib/seoRoutes.ts\` (\`STUDIO_ROUTES\`) |
 | **Standalone Child Apps** | **${childApps.length} PWA** (${childApps.map((a) => `\`${a.path}\``).join(", ")}) | \`src/lib/seoRoutes.ts\` (\`STANDALONE_CHILD_APPS\`) |
 | **Static Tarot Card SEO Pages** | **${tarotCards.length} pages** (\`/tarot-app/cards/[cardId]\`) | \`src/app/tarot-app/cards/[cardId]/page.tsx\` |
-| **Total Sitemap Public Routes** | **${totalStaticSitemapRoutes} URLs** (core 7 + studio ${studioRoutes.length} + child ${childApps.length} + cards ${tarotCards.length}) | \`src/app/sitemap.ts\` |
+| **Total Sitemap Public Routes** | **${totalStaticSitemapRoutes} URLs** (core 8 + studio ${studioRoutes.length} + child ${childApps.length} + cards ${tarotCards.length}) | \`src/app/sitemap.ts\` |
 | **Tarot Academy Handcrafted Quiz** | **${tarotQuizCount} questions** · **${decanCount} Golden Dawn Decans** | \`academyQuizDB.ts\` · \`goldenDawnDecansDB.ts\` |
 | **Curated Static Assets** | **${tarotCards.length}** Tarot JPGs · **${tarotAudio.length}** AI Audio MP3s · **${mascotPngs.length}** Mascot PNGs · **${mascotSvgs.length}** Emblem SVGs | \`public/tarot/\` · \`public/mascot/\` |
 | **Agent Skills & Test Suites** | **${skills.length} skills** · **${testSuites.length} modular test suites** | \`skills/*/SKILL.md\` · \`scripts/tests/*.mjs\` |

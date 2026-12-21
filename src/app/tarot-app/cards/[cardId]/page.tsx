@@ -17,6 +17,7 @@ import {
 import { SITE_BRAND, SITE_URL, buildTarotCardJsonLd } from "@/lib/seoRoutes";
 
 export const dynamic = "force-static";
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return TAROT_78_DECK.map((card) => ({ cardId: card.id }));

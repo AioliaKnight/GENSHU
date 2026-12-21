@@ -57,6 +57,7 @@ export function GET() {
 - Canonical Studio Modules: ${STUDIO_ROUTES.length}
 - Standalone Child Apps: ${STANDALONE_CHILD_APPS.length}
 - Static Tarot Card Encyclopedia Pages: ${TAROT_78_DECK.length}
+- Public Knowledge Graph Wiki: ${SITE_URL}/wiki
 
 ## Seven Pillars of Destiny (玄樞七階哲學)
 ${sevenPillars}

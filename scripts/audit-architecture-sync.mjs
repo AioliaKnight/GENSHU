@@ -39,14 +39,18 @@ assertIncludes("src/app/sitemap.ts", sitemap, "STANDALONE_CHILD_APPS", "STANDALO
 assertIncludes("src/app/sitemap.ts", sitemap, "SITE_RELEASE_LASTMOD", "deterministic lastModified");
 assertIncludes("src/app/sitemap.ts", sitemap, "TAROT_78_DECK", "78-card sitemap generation");
 assertIncludes("src/app/sitemap.ts", sitemap, '"x-default"', "hreflang x-default");
+assertIncludes("src/app/sitemap.ts", sitemap, '"/wiki"', "/wiki sitemap entry");
 
 const robots = readText("src/app/robots.ts");
 assertIncludes("src/app/robots.ts", robots, '"/api/mcp"', "MCP crawler allow rule");
 assertIncludes("src/app/robots.ts", robots, '"/tarot-app"', "Tarot child app crawler allow rule");
+assertIncludes("src/app/robots.ts", robots, '"/auth/"', "/auth/ disallow rule");
 
 const llms = readText("src/app/llms.txt/route.ts");
 assertIncludes("src/app/llms.txt/route.ts", llms, "STANDALONE_CHILD_APPS", "child app registry in llms.txt");
 assertIncludes("src/app/llms.txt/route.ts", llms, "SITE_URL", "SSOT SITE_URL in llms.txt");
+assertIncludes("src/app/llms.txt/route.ts", llms, "/wiki", "/wiki in llms.txt");
+assertIncludes("src/app/llms.txt/route.ts", llms, "/.well-known/mcp.json", "MCP discovery manifest in llms.txt");
 
 const llmsFull = readText("src/app/llms-full.txt/route.ts");
 assertIncludes("src/app/llms-full.txt/route.ts", llmsFull, "STANDALONE_CHILD_APPS", "child app registry in llms-full.txt");
@@ -61,6 +65,10 @@ readText("src/app/tarot-app/opengraph-image.tsx");
 const cardPage = readText("src/app/tarot-app/cards/[cardId]/page.tsx");
 assertIncludes("src/app/tarot-app/cards/[cardId]/page.tsx", cardPage, "generateStaticParams", "78-card static params");
 assertIncludes("src/app/tarot-app/cards/[cardId]/page.tsx", cardPage, "buildTarotCardJsonLd", "Card JSON-LD");
+assertIncludes("src/app/tarot-app/cards/[cardId]/page.tsx", cardPage, "export const dynamicParams = false", "Card static dynamicParams=false guard");
+const proxySrc = readText("src/proxy.ts");
+assertIncludes("src/proxy.ts", proxySrc, "sitemap\\\\.xml", "Proxy matcher excludes sitemap.xml");
+assertIncludes("src/proxy.ts", proxySrc, "llms\\\\.txt", "Proxy matcher excludes llms.txt");
 
 // 3. Verify 78-card Practice DB & 36-Decan DB completeness
 const practiceDb = readText("src/features/tarot/core/tarotAffirmationShadowDB.ts");

@@ -12,7 +12,7 @@ const AI_SEARCH_CRAWLERS = [
   "Applebot-Extended",
 ];
 
-const PUBLIC_ALLOW_PATHS = ["/", "/tarot-app", "/llms.txt", "/llms-full.txt", "/api/mcp"];
+const PUBLIC_ALLOW_PATHS = ["/", "/wiki", "/tarot-app", "/llms.txt", "/llms-full.txt", "/api/mcp"];
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -20,12 +20,12 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: PUBLIC_ALLOW_PATHS,
-        disallow: ["/api/", "/login"],
+        disallow: ["/api/", "/login", "/auth/"],
       },
       ...AI_SEARCH_CRAWLERS.map((userAgent) => ({
         userAgent,
         allow: PUBLIC_ALLOW_PATHS,
-        disallow: ["/api/", "/login"],
+        disallow: ["/api/", "/login", "/auth/"],
       })),
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,

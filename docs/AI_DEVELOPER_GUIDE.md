@@ -189,7 +189,7 @@ To support the **Unbundle (Vertical Subscription Apps) -> Rebundle (Flagship 10-
 
 ## 8. Routing, Bundle Budgets & Frontend Performance Standards (`v12.15`, verified `v12.107`)
 
-All 106+ public page routes (8 core/legal routes + 20 module routes + `/tarot-app` + 78 static `/tarot-app/cards/[cardId]` pages) (8 core/legal routes + 20 module routes generated via `src/app/[module]/page.tsx` `generateStaticParams` with `dynamicParams = false`, plus 1 permanent `308` redirect `/hd -> /humandesign` and 16 `/api/*` routes) must stay pre-rendered (`x-nextjs-prerender: 1`) and adhere to the following engineering guardrails:
+All 107 public sitemap routes (8 core/wiki/legal routes + 20 module routes via `src/app/[module]/page.tsx` + `/tarot-app` + 78 static `/tarot-app/cards/[cardId]` pages, both dynamic segments enforcing `dynamicParams = false`, plus 1 permanent `308` redirect `/hd -> /humandesign` and 18 `/api/*` routes) must stay pre-rendered (`x-nextjs-prerender: 1`) and adhere to the following engineering guardrails:
 
 ### A. Hard Performance Budgets (Gzip Transfer)
 - **Brand Landing (`/`)**: HTML `<= 30 KB`, First-Load JS `<= 350 KB`, First-Load CSS `<= 40 KB`.

@@ -1,7 +1,7 @@
 # GENSHU · 玄樞｜完整商業藍圖、全站架構盤點、市場競品與募資計畫書（Business Blueprint v3.0）
 
 > **文件定位**：面向創辦人戰略決策、策略合作夥伴與早期投資人（Angel / Pre-Seed / Seed）之機構級商業營運、產品架構與募資計畫書  
-> **對應基準**：GENSHU · 玄樞 `v12.220`（`package.json 12.1.210`｜Next.js 16.5.1 × React 19.1 × TypeScript 5.8 × Tailwind CSS 4.3｜**96 座確定性推演引擎**｜**108 座已稽核古典與白話詞庫模組 3,486.0 KB / 52,835 行**｜**118 座介面面板元件**｜**106 個公開 SEO/GEO 路由（含 `/tarot-app` 與 78 張塔羅牌典頁） × 18 個 API 端點**｜**`GENSHU | TAROT` 獨立子品牌 App（`/tarot-app`）**｜**Supabase Auth + PostgreSQL RLS 雲端帳號底座**｜**活盤實驗室動態心理校準儀式**）  
+> **對應基準**：GENSHU · 玄樞 `v12.220`（`package.json 12.1.210`｜Next.js 16.5.1 × React 19.1 × TypeScript 5.8 × Tailwind CSS 4.3｜**96 座確定性推演引擎**｜**108 座已稽核古典與白話詞庫模組 3,486.0 KB / 52,835 行**｜**118 座介面面板元件**｜**107 個公開 SEO/GEO 路由（含 `/tarot-app` 與 78 張塔羅牌典頁） × 18 個 API 端點**｜**`GENSHU | TAROT` 獨立子品牌 App（`/tarot-app`）**｜**Supabase Auth + PostgreSQL RLS 雲端帳號底座**｜**活盤實驗室動態心理校準儀式**）  
 > **關聯文件**：[全倉文件總索引 (`docs/README.md`)](./README.md) ｜ [品牌口吻與調性準則 (`BRAND_VOICE_AND_TONE.md`)](./BRAND_VOICE_AND_TONE.md) ｜ [品牌識別指南 (`BRAND_CIS.md`)](../BRAND_CIS.md) ｜ [活盤理論與模型架構 (`LIVING_CHART_THEORY_AND_ARCHITECTURE.md`)](./LIVING_CHART_THEORY_AND_ARCHITECTURE.md) ｜ [12 頁募資簡報講稿 (`PITCH_DECK_SCRIPT.md`)](./PITCH_DECK_SCRIPT.md) ｜ [技術架構總覽 (`ARCHITECTURE.md`)](../ARCHITECTURE.md) ｜ [全平台登入・金流・App 落地規劃 (`PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md`)](./PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md)
 
 ---
@@ -13,7 +13,7 @@
 ### 為什麼現在是投資 GENSHU 的非對稱時間點？
 
 1. **零融資即完成機構級全棧資產（已跨過最昂貴的研發驗證期）**：
-   - 在尚未動用外部資金前，團隊已獨立建成完整純 TypeScript 確定性運算底座：**96 座推演引擎**、**108 座已通過離線稽核的原典與詞庫模組（3,486.0 KB、52,835 行）**、**118 座模組化面板元件**、**`GENSHU | TAROT` 獨立塔羅子品牌 App（`/tarot-app`）**、**106 個公開靜態／混合路由（含 20 座 canonical 專館）**、**18 個後端與機器可讀 API（含 `/api/mcp`、`/llms.txt`、`/llms-full.txt`）**，並已正式接通 **Supabase Auth + PostgreSQL RLS 雲端帳號與金庫資料表**。
+   - 在尚未動用外部資金前，團隊已獨立建成完整純 TypeScript 確定性運算底座：**96 座推演引擎**、**108 座已通過離線稽核的原典與詞庫模組（3,486.0 KB、52,835 行）**、**118 座模組化面板元件**、**`GENSHU | TAROT` 獨立塔羅子品牌 App（`/tarot-app`）**、**107 個公開靜態／混合路由（含 20 座 canonical 專館）**、**18 個後端與機器可讀 API（含 `/api/mcp`、`/llms.txt`、`/llms-full.txt`）**，並已正式接通 **Supabase Auth + PostgreSQL RLS 雲端帳號與金庫資料表**。
    - **本輪募資無須拿來賭「產品做不做得出來」**，而是 100% 投入收費閉環、用戶增長飛輪、雙平台原生 App 與跨區規模化。
 2. **反共識的極致單位經濟（Zero-Token 92%–96% 軟體毛利）**：
    - 市面湧現大量 AI 套殼算命 App，本質為 LLM Prompt 包裝：每百萬次推演皆須向模型大廠支付高昂 Token 成本，且同一生辰反覆詢問常出現干支算錯、節氣漂移與前後矛盾。
@@ -118,7 +118,7 @@
 
 | 維度 | 核心項目與具體事實 |
 | :--- | :--- |
-| **Strengths（內部優勢）** | 1. **非對稱技術與內容完成度**：零融資即完成 96 座引擎、108 座原典詞庫、117 座面板、106 個公開 SEO/GEO 路由（含 `/tarot-app` 與 78 張塔羅牌典頁）、活盤實驗室 40 題心理儀式與統一頂部導覽 `SiteMasthead`。<br>2. **極致軟體毛利結構**：Zero-Token 架構讓訂閱毛利達 **92%–96%**，不受大模型 API 漲價或限流威脅。<br>3. **雙軌留存飛輪**：既有工具與校準深度（活盤 30 天 3D 預測、八字三層歲運穿透、45 年 K 線、B2P 顧問報告），又有日常溫度（三靈獸陪伴、定心打卡與白話名詞即時解說）。<br>4. **跨端單一程式碼庫**：純 TypeScript 核心無瀏覽器依賴，Web / PWA / Capacitor iOS & Android / MCP API 同步迭代，研發人效極高。 |
+| **Strengths（內部優勢）** | 1. **非對稱技術與內容完成度**：零融資即完成 96 座引擎、108 座原典詞庫、117 座面板、107 個公開 SEO/GEO 路由（含 `/tarot-app` 與 78 張塔羅牌典頁）、活盤實驗室 40 題心理儀式與統一頂部導覽 `SiteMasthead`。<br>2. **極致軟體毛利結構**：Zero-Token 架構讓訂閱毛利達 **92%–96%**，不受大模型 API 漲價或限流威脅。<br>3. **雙軌留存飛輪**：既有工具與校準深度（活盤 30 天 3D 預測、八字三層歲運穿透、45 年 K 線、B2P 顧問報告），又有日常溫度（三靈獸陪伴、定心打卡與白話名詞即時解說）。<br>4. **跨端單一程式碼庫**：純 TypeScript 核心無瀏覽器依賴，Web / PWA / Capacitor iOS & Android / MCP API 同步迭代，研發人效極高。 |
 | **Weaknesses（內部劣勢）** | 1. **早期商業數據尚待累積**：剛完成產品全棧建設與 UX 精修，尚未跑出大規模付費交易流水與 6 個月以上實際 D90 留存曲線。<br>2. **初期精實團隊頻寬有限**：創辦人兼顧研發、內容策展與商業拓展，在社群日更、導師營運與日／英在地化推進上需要關鍵夥伴補強。<br>3. **產品功能廣度高，需持續優化首日漏斗**：20 座專館內容極深，雖已透過四大旗艦入口、四步啟盤、活盤新手導引與白話包裝大幅降低門檻，仍需於上線後以真實數據持續 A/B 測試付費牆時機。 |
 | **Opportunities（外部機會）** | 1. **亞太高速成長＋高度分散格局**：亞太佔全球占星 App 38.1% 且增速第一，前五大僅佔 25%–30%，存在明確的旗艦整合紅利。<br>2. **CHANI 模式驗證「身心靈生活化」高溢價**：用戶正從「算一次命」轉向「每日定心、動態節律追蹤與自我覺察」，願意支付 US$10–$12/月高客單。<br>3. **GEO 與 AI 搜尋紅利窗口**：傳統 SEO 流量正向 ChatGPT Search、Perplexity 與 Google AI Overviews 轉移，具備 `/llms.txt`、Schema.org `FAQPage` 與零幻覺事實層的垂直品牌正迎來低成本引用紅利。<br>4. **日本與海外華人高 ARPU 藍海**：日本四柱推命與占星付費意願極強，且與宋韻侘寂審美天然契合。 |
 | **Threats（外部威脅）** | 1. **通用大模型持續進化**：OpenAI / Google / Anthropic 若內建更高精度曆法外掛，可能壓縮淺層命理問答產品的生存空間。<br>2. **App Store / 社群廣告合規審查**：Apple 4.2 原生功能規範、Meta/TikTok 對「算命／玄學」關鍵字投放偶有誤判限流。<br>3. **既有大廠跨界模仿**：中國頭部（如測測）或歐美頭部（如 Co-Star、Nebula）若投入跨東西體系與美學改版，將加劇中長期獲客競爭。 |
@@ -141,7 +141,7 @@
   - 通用大模型透過 Tool Use 掛載曆法外掛後，確實會快速壓縮「單次提問型淺層算命（Thin-Wrapper Prompting）」與純文字聊天室的生存空間。
   - 然而，通用對話式 AI 在四個結構性維度存在長期瓶頸：(1) **跨體系多派仲裁缺乏確定性與可追溯性**（同生辰不同對話仍易因語境漂移給出矛盾建議）；(2) **缺乏跨月／跨年的個人化狀態機**（無法自動維護 40 題心理量表後驗權重、每日 15 秒打卡軌跡與 30 天預測命中復盤）；(3) **視覺化多維決策儀表板門檻**（45 年人生 K 線、30 天 3D 節律互動球、雙人三脈合盤矩陣、實體塔羅錄入與 12 脈聯動難以僅靠對話框承載）；(4) **商業誘因不同**（大模型以泛用安全回覆為目標，不會深耕 108 座東西方原典與五派古法分歧考證）。
 - **四層可執行解決方案**：
-  1. **從「競爭對手」轉化為「大模型上游事實層（Fact Layer via MCP & GEO）」**：透過既有 `POST /api/mcp`（JSON-RPC 2.0 唯讀確定性引擎）、`/llms.txt`、`/llms-full.txt` 與 106 路由 Schema.org `@graph`，主動讓 ChatGPT / Claude / Gemini / Perplexity 引用並呼叫 GENSHU 作為高精度天文與十脈事實底座，把 AI 搜尋流量轉化為免費品牌曝光與回流入口。
+  1. **從「競爭對手」轉化為「大模型上游事實層（Fact Layer via MCP & GEO）」**：透過既有 `POST /api/mcp`（JSON-RPC 2.0 唯讀確定性引擎）、`/llms.txt`、`/llms-full.txt` 與 107 路由 Schema.org `@graph`，主動讓 ChatGPT / Claude / Gemini / Perplexity 引用並呼叫 GENSHU 作為高精度天文與十脈事實底座，把 AI 搜尋流量轉化為免費品牌曝光與回流入口。
   2. **做深「個人長期狀態機」切換成本（Living-Chart State Moat）**：將用戶核心資產沉澱於通用對話框無法取代的 **本機優先個人命造金庫（IndexedDB＋Google Drive 加密同步）**、**40 題心理校準後驗曲線**、**每日 15 秒打卡 × 30 天 3D 預測記分本** 與 **親友合盤關係檔案**；使用越久，個人校準模型越貼合真實生命經驗，自然形成高切換成本。
   3. **108 座原典證據鏈與白話分歧透明化**：堅持「每項結論皆可回溯至具體原典條目與五派共識度」，結合 `siteWideLexiconDB` 防複讀語料與「微幅波動／變動提醒／轉折高峰」一鍵白話解說，同時滿足專業學習者的考證需求與大眾用戶的易讀性。
   4. **Zero-Token 毛利不對稱定價優勢**：當 AI 套殼競品長期承擔 Token 成本與限額壓力時，GENSHU 以純 TypeScript 離線確定性架構維持 **92%–96% 訂閱毛利**，得以大方提供免費基礎排盤與 108 座白話百科，在獲客漏斗頂層建立壓倒性性價比。
@@ -155,7 +155,7 @@
   1. **Apple 4.2 原生功能實裝清單（詳見 `docs/APP_STORE_COMPLIANCE.md` Section 3.5）**：以「108 座原典庫零網路離線確定性排盤」為核心，結合 Capacitor 原生本地推播（每日定心儀軌提醒）、iOS WidgetKit 鎖屏／桌面今日節律小工具、原生 Haptics 觸覺回饋（塔羅抽牌／易經擲幣／盧恩擲石）、Apple Sign-In 與 StoreKit 2 原生訂閱；送審時隨附「開啟飛航模式仍可完整排盤」之實機錄影與原生能力清單。
   2. **社群廣告「自我覺察語彙白名單（Safe-Copy Playbook）」（詳見 `docs/APP_STORE_COMPLIANCE.md` Section 4）**：全站文案與廣告素材全面導入紅綠燈詞庫管理——禁用宿命恐嚇、醫療療效與投資獲利承諾，統一以「**自我探索、節律管理、性格分析、心理校準、東方美學、每日定心儀式、決策框架**」作為對外溝通主軸，並由 `scripts/tests/04-editorial-guards.mjs` 自動化測試守住原始碼防線。
   3. **廣告帳戶與落地頁防火牆（Account & Funnel Hygiene）**：付費投廣優先導向「心理校準與品牌體驗頁（`/living-chart`、`/brand`、`/onboarding`）」而非高敏感術數單頁；建立雙廣告帳號備援機制與標準申訴文件（明確定位為「文化典籍資料庫＋心理計量自我覺察工具」）。
-  4. **有機流量主導結構（Organic-First 65%+ 防風險）**：堅持 **106 路由 SEO 長尾＋GEO `/llms.txt`＋Threads/IG 宋窯美學圖卡＋雙人三脈合盤裂變＋B2B2C 創始導師聯盟** 貢獻 `>= 65%` 新增流量，確保任一廣告平台政策波動皆不致動搖營運命脈。
+  4. **有機流量主導結構（Organic-First 65%+ 防風險）**：堅持 **107 路由 SEO 長尾＋GEO `/llms.txt`＋Threads/IG 宋窯美學圖卡＋雙人三脈合盤裂變＋B2B2C 創始導師聯盟** 貢獻 `>= 65%` 新增流量，確保任一廣告平台政策波動皆不致動搖營運命脈。
 - **防禦檢核指標（KPI）**：App Store / Google Play 首次送審與改版過審率 `>= 90%`；社群付費廣告素材拒審率 `< 5%`；自然有機獲客佔比穩定維持 `>= 65%`。
 
 #### 威脅 3｜既有大廠跨界模仿（測測、Co-Star、Nebula 跨東西體系與美學改版）
@@ -209,7 +209,7 @@
 ## 7. 增長飛輪與 Go-To-Market 執行策略（Growth Flywheel & GTM）
 
 ### 7.1 六條產品內建自然增長與留存飛輪
-1. **106 路由 SEO 長尾護城河**：20 座獨立 SSG 專館＋`/brand`、`/onboarding`、`/home`、`/support` 全數具備多語系 canonical、動態 OG 圖卡與 Schema.org `WebApplication` / `FAQPage` / `HowTo` / `DefinedTermSet`，長期收割零邊際成本搜尋流量。
+1. **107 路由 SEO 長尾護城河**：20 座獨立 SSG 專館＋`/brand`、`/onboarding`、`/home`、`/support` 全數具備多語系 canonical、動態 OG 圖卡與 Schema.org `WebApplication` / `FAQPage` / `HowTo` / `DefinedTermSet`，長期收割零邊際成本搜尋流量。
 2. **GEO（生成式引擎優化）與 AI 事實層引用飛輪**：`robots.ts` 主動歡迎 `OAI-SearchBot`、`PerplexityBot`、`ClaudeBot`、`Google-Extended` 讀取 `/llms.txt` 與 `/llms-full.txt`，搭配權威引用 Q&A 與白話名詞對照表，搶佔 AI 搜尋摘要推薦位。
 3. **活盤 40 題心理儀式與圓相結業分享裂變**：進入活盤實驗室自動觸發沉浸式心理問答，完成 40/40 題點亮青瓷金印三原型總覽與 3 張專屬校準籤卡，天然具備極高完成成就感與社群曬圖動力。
 4. **Threads / IG 宋版金句卡與東西反差討論**：美術館級純平面視覺分享卡直接消除「算命截圖羞恥感」，以白話東西反差洞見（如「八字喜木卻星盤火重」「為什麼今天出現變動提醒並非壞事」）激發自然留言與轉發。
@@ -320,10 +320,10 @@
 2. **The Problem（市場痛點）**：傳統算命恐嚇晦澀 vs AI 套殼幻覺燒錢——分散的高成長市場缺乏值得信賴的新世代旗艦。
 3. **The Solution（產品解方）**：確定性天文演算 × 東西十脈交叉印證 × 活盤實驗室動態心理校準 × 宋瓷美術館美學。
 4. **Why Now & Market Size（市場規模與時機）**：2026 全球占星科技 $8.28B（亞太佔 38.1% 增速第一）、前五大僅佔 25%–30%、CHANI 驗證生活化高溢價與 GEO 搜尋紅利；TAM/SAM/SOM。
-5. **Product & Unfair Asset（非對稱已建成資產）**：零融資完成的 96 座引擎、108 座原典白話庫、117 座面板、106 路由 SEO/GEO 與活盤 40 題沉浸式儀式。
+5. **Product & Unfair Asset（非對稱已建成資產）**：零融資完成的 96 座引擎、108 座原典白話庫、117 座面板、107 路由 SEO/GEO 與活盤 40 題沉浸式儀式。
 6. **Secret Sauce & Moat（護城河與 Zero-Token 經濟）**：92%–96% 軟體毛利 vs AI 套殼、活盤數據複利與三靈獸留存飛輪、GEO + MCP 權威事實層。
 7. **Business Model（五級階梯 × 四引擎變現）**：單次破冰 → Pro B2C → Master B2P → 輕庫存文創 → 導師與 MCP API。
-8. **Go-To-Market & Viral Loops（增長飛輪）**：106 路由 SEO × `/llms.txt` GEO × 活盤結業籤卡 × 雙人合盤 K-Factor × 創始命理師 B2B2C 聯盟。
+8. **Go-To-Market & Viral Loops（增長飛輪）**：107 路由 SEO × `/llms.txt` GEO × 活盤結業籤卡 × 雙人合盤 K-Factor × 創始命理師 B2B2C 聯盟。
 9. **Competitive Landscape & SWOT（競品拆解與防禦）**：具名對比 Co-Star、CHANI、測測、問真八字、科技紫微網，呈現右上象限獨佔與核心風險防線。
 10. **Roadmap & 90-Day Proof（多階段藍圖與 90 天衝刺）**：Phase 0→4 四軌清晰路線圖與 90 天收費驗證節奏。
 11. **Financials & Unit Economics（三年財測與三情境敏感度）**：Year 1–3 營收（460 萬 → 2,280 萬 → 6,800 萬）、LTV/CAC 與 Year 2 損平。

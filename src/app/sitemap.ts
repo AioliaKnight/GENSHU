@@ -47,6 +47,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.88,
     },
+    {
+      ...withLangAlternates("/wiki"),
+      lastModified: SITE_RELEASE_LASTMOD,
+      changeFrequency: "weekly",
+      priority: 0.86,
+    },
     ...STANDALONE_CHILD_APPS.map((app) => ({
       ...withLangAlternates(app.path),
       lastModified: SITE_RELEASE_LASTMOD,

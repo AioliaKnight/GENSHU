@@ -15,7 +15,7 @@
 | **Canonical Studio Modules** | **20 modules** | `src/lib/seoRoutes.ts` (`STUDIO_ROUTES`) |
 | **Standalone Child Apps** | **1 PWA** (`/tarot-app`) | `src/lib/seoRoutes.ts` (`STANDALONE_CHILD_APPS`) |
 | **Static Tarot Card SEO Pages** | **78 pages** (`/tarot-app/cards/[cardId]`) | `src/app/tarot-app/cards/[cardId]/page.tsx` |
-| **Total Sitemap Public Routes** | **106 URLs** (core 7 + studio 20 + child 1 + cards 78) | `src/app/sitemap.ts` |
+| **Total Sitemap Public Routes** | **107 URLs** (core 8 + studio 20 + child 1 + cards 78) | `src/app/sitemap.ts` |
 | **Tarot Academy Handcrafted Quiz** | **132 questions** · **36 Golden Dawn Decans** | `academyQuizDB.ts` · `goldenDawnDecansDB.ts` |
 | **Curated Static Assets** | **78** Tarot JPGs · **4** AI Audio MP3s · **57** Mascot PNGs · **18** Emblem SVGs | `public/tarot/` · `public/mascot/` |
 | **Agent Skills & Test Suites** | **15 skills** · **5 modular test suites** | `skills/*/SKILL.md` · `scripts/tests/*.mjs` |
