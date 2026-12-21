@@ -1,5 +1,9 @@
 # Changelog
 
+## [v12.239] — 2026-12-21
+- **移除自訂牌陣與自由桌面功能及組件**：刪除 `CustomSpreadStudio.tsx`、`FreeformTabletopStudio.tsx` 與 `TarotAppShell.tsx` 內占卜模式切換條，讓「占卜」分頁回歸純粹專注的經典 10 大牌陣工作台，並清理 `SettingsDrawer.tsx` 對應殘留鍵值。
+- **版本同步**：`package.json` 升版至 `12.1.229`，Service Worker 升版至 `v75`。
+
 ## [v12.238] — 2026-12-21
 - **塔羅 APP 文案去技術化與移除開源來源顯示（`academyCurriculumDB.ts`、`AcademyResourcesLab.tsx`、`JournalView.tsx`、`CustomSpreadStudio.tsx`、`PhysicalReadingLoggerPanel.tsx`、`AchievementsSection.tsx`、`SettingsDrawer.tsx`、`GoldenDawnDecanLab.tsx`）**：
   - 移除學院資源頁中的 8 項 GitHub 開源專案清單、篩選按鈕與外部 GitHub 連結，僅保留純粹的經典塔羅原典書單。

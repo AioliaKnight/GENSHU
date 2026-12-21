@@ -44,7 +44,6 @@ const TAROT_EXTRA_STORAGE_KEYS = [
   "genshu_tarot_achievements_v1",
   "genshu_tarot_atlas_notes_v1",
   "genshu_tarot_daily_streak_v1",
-  "genshu_tarot_custom_spreads_v1",
   "genshu_tarot_mascot_collapsed_v1",
 ] as const;
 

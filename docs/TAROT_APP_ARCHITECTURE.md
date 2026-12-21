@@ -199,3 +199,4 @@ export default config;
 - **v12.236（頂部導航欄 UI/UX 重構）**：`TarotAppShell.tsx` 桌面端改採 `lg:grid-cols-[1fr_auto_1fr]` 精準置中主導覽、`whitespace-nowrap shrink-0` 杜絕分頁直排折行，右側收斂為統一工具膠囊＋登入主按鈕。
 - **v12.237（精簡依賴＋子 APP 登入精準回跳）**：移除未用 `@vercel/otel`／`@opentelemetry/api-logs`；Supabase OAuth 改採 `genshu_auth_return_to` Cookie＋精準 `/auth/callback`＋`proxy.ts` `/?code=` 防護，確保於 `/tarot-app` 登入後原路返回不跳回主站。
 - **v12.238（文案去技術化與移除開源來源顯示）**：移除學院資源區所有 GitHub 開源來源條目與連結，僅保留經典書單；全站 UI 移除 JSON／CSV／Markdown／SRS／演算法／引擎等系統技術詞彙。
+- **v12.239（聚焦經典牌陣工作台）**：移除 `CustomSpreadStudio.tsx` 與 `FreeformTabletopStudio.tsx` 及其模式切換條，占卜分頁直達經典 10 大牌陣工作台。

@@ -4,8 +4,6 @@ import React, { useEffect, useState } from "react";
 import { TarotProvider, useTarotApp } from "./TarotProvider";
 import { AppSwitcherMenu } from "./AppSwitcherMenu";
 import { TarotMascotCompanion } from "../components/TarotMascotCompanion";
-import { CustomSpreadStudio } from "../components/CustomSpreadStudio";
-import { FreeformTabletopStudio } from "../components/FreeformTabletopStudio";
 import { TAROT_APP_CONFIG } from "./standaloneConfig";
 import { TarotLogo } from "../brand/TarotLogo";
 import { TarotSplashLoader } from "../brand/TarotSplashLoader";
@@ -36,8 +34,6 @@ import {
   Moon,
   NotebookPen,
   Settings,
-  SlidersHorizontal,
-  Sparkles,
   Sun,
   Volume2,
   VolumeX,
@@ -81,7 +77,6 @@ function TarotAppShellInner() {
   const { session, refresh: refreshAuthSession } = useAuthSession();
   const [accountDialogOpen, setAccountDialogOpen] = useState(false);
   const [avatarBroken, setAvatarBroken] = useState(false);
-  const [divinationMode, setDivinationMode] = useState<"classic" | "custom" | "freeform">("classic");
 
   useEffect(() => {
     platform.hideNativeSplash().catch(() => {});
@@ -90,12 +85,6 @@ function TarotAppShellInner() {
   useEffect(() => {
     setAvatarBroken(false);
   }, [session.user?.picture]);
-
-  useEffect(() => {
-    if (quickStartPreset?.nonce) {
-      setDivinationMode("classic");
-    }
-  }, [quickStartPreset?.nonce]);
 
   const handleReadingComplete = (data: TarotSpreadResult) => {
     if (settings.enableHaptics) {
@@ -396,87 +385,21 @@ function TarotAppShellInner() {
       >
         {activeTab === "today" && <TodayView />}
         {activeTab === "divination" && (
-          <div className="space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-2">
-              <div
-                role="tablist"
-                aria-label="占卜模式切換"
-                className="inline-flex items-center gap-1 rounded-xl bg-[var(--bg-reading-well)] p-1 border border-[var(--border-subtle)]"
-              >
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={divinationMode === "classic"}
-                  onClick={() => setDivinationMode("classic")}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[13px] font-medium transition-colors touch-manipulation ${
-                    divinationMode === "classic"
-                      ? "bg-[#284664] text-[#f7f2e8] border border-[#c9a66b]/45"
-                      : "text-[var(--text-secondary)] hover:text-[var(--text-main)] border border-transparent"
-                  }`}
-                >
-                  <Layers className="w-3.5 h-3.5" />
-                  經典 10 大牌陣
-                </button>
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={divinationMode === "custom"}
-                  onClick={() => setDivinationMode("custom")}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[13px] font-medium transition-colors touch-manipulation ${
-                    divinationMode === "custom"
-                      ? "bg-[#284664] text-[#f7f2e8] border border-[#c9a66b]/45"
-                      : "text-[var(--text-secondary)] hover:text-[var(--text-main)] border border-transparent"
-                  }`}
-                >
-                  <SlidersHorizontal className="w-3.5 h-3.5" />
-                  自訂牌陣工坊
-                </button>
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={divinationMode === "freeform"}
-                  onClick={() => setDivinationMode("freeform")}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[13px] font-medium transition-colors touch-manipulation ${
-                    divinationMode === "freeform"
-                      ? "bg-[#284664] text-[#f7f2e8] border border-[#c9a66b]/45"
-                      : "text-[var(--text-secondary)] hover:text-[var(--text-main)] border border-transparent"
-                  }`}
-                >
-                  <Sparkles className="w-3.5 h-3.5" />
-                  自由桌面
-                </button>
-              </div>
-              <span className="hidden lg:inline text-[12px] text-[var(--text-muted)]">
-                {divinationMode === "classic"
-                  ? "內建單牌至塞爾特十字 10 組經典牌陣與星盤共振"
-                  : divinationMode === "custom"
-                  ? "自由編排 1–7 牌位，抽牌結果可一鍵寫入占卜日誌"
-                  : "不設固定牌位，逐張直覺抽牌並隨時追加補牌"}
-              </span>
-            </div>
-
-            {divinationMode === "classic" ? (
-              <TarotDivinationWorkspace
-                natalTarot={hostBridge.natalTarot}
-                natalChart={hostBridge.natalChart}
-                targetYear={hostBridge.targetYear}
-                userXiYong={hostBridge.userXiYong}
-                onOpenKabbalah={hostBridge.onOpenKabbalah}
-                onOpenNatal={hostBridge.onOpenNatal}
-                embeddedInAppShell
-                defaultAllowReversed={settings.allowReversed}
-                presetSpreadId={quickStartPreset?.spreadId}
-                presetQuestion={quickStartPreset?.question}
-                presetNonce={quickStartPreset?.nonce}
-                onConsumePreset={consumeQuickStartPreset}
-                onReadingComplete={handleReadingComplete}
-              />
-            ) : divinationMode === "custom" ? (
-              <CustomSpreadStudio />
-            ) : (
-              <FreeformTabletopStudio />
-            )}
-          </div>
+          <TarotDivinationWorkspace
+            natalTarot={hostBridge.natalTarot}
+            natalChart={hostBridge.natalChart}
+            targetYear={hostBridge.targetYear}
+            userXiYong={hostBridge.userXiYong}
+            onOpenKabbalah={hostBridge.onOpenKabbalah}
+            onOpenNatal={hostBridge.onOpenNatal}
+            embeddedInAppShell
+            defaultAllowReversed={settings.allowReversed}
+            presetSpreadId={quickStartPreset?.spreadId}
+            presetQuestion={quickStartPreset?.question}
+            presetNonce={quickStartPreset?.nonce}
+            onConsumePreset={consumeQuickStartPreset}
+            onReadingComplete={handleReadingComplete}
+          />
         )}
         {activeTab === "atlas" && <AtlasView />}
         {activeTab === "academy" && <AcademyView />}
