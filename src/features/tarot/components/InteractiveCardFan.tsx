@@ -1,0 +1,145 @@
+"use client";
+
+import React, { useEffect, useState } from "react";
+import { TAROT_CARD_BACK_IMG } from "../core";
+import { Shuffle } from "lucide-react";
+
+interface InteractiveCardFanProps {
+  /** Number of face-down cards displayed in the curved fan (default 11) */
+  cardCount?: number;
+  /** Compact mode for tighter spaces like TodayView QuickYesNoOracleCard */
+  compact?: boolean;
+  disabled?: boolean;
+  label?: string;
+  onPickCard: (fanIndex: number) => void;
+  onShuffle?: () => void;
+}
+
+export function InteractiveCardFan({
+  cardCount = 11,
+  compact = false,
+  disabled = false,
+  label = "憑直覺點選或以左右方向鍵挑選一張牌",
+  onPickCard,
+  onShuffle,
+}: InteractiveCardFanProps) {
+  const [focusedIdx, setFocusedIdx] = useState<number>(Math.floor(cardCount / 2));
+  const [shuffling, setShuffling] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === "undefined" || !window.matchMedia) return;
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setReducedMotion(mq.matches);
+    const onChange = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
+    mq.addEventListener?.("change", onChange);
+    return () => mq.removeEventListener?.("change", onChange);
+  }, []);
+
+  const triggerShuffle = () => {
+    if (disabled || shuffling) return;
+    onShuffle?.();
+    if (reducedMotion) return;
+    setShuffling(true);
+    window.setTimeout(() => setShuffling(false), 480);
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (disabled) return;
+    if (e.key === "ArrowRight") {
+      e.preventDefault();
+      setFocusedIdx((prev) => (prev + 1) % cardCount);
+    } else if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      setFocusedIdx((prev) => (prev - 1 + cardCount) % cardCount);
+    } else if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      onPickCard(focusedIdx);
+    }
+  };
+
+  const mid = (cardCount - 1) / 2;
+
+  return (
+    <div className="space-y-2.5">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="text-[12px] text-[var(--text-muted)]">{label}</span>
+        <button
+          type="button"
+          onClick={triggerShuffle}
+          disabled={disabled || shuffling}
+          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[12px] font-medium border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:border-[#c9a66b]/60 disabled:opacity-45 transition-colors touch-manipulation"
+        >
+          <Shuffle className={`w-3.5 h-3.5 ${shuffling ? "animate-spin" : ""}`} />
+          洗牌切牌
+        </button>
+      </div>
+
+      <div
+        role="listbox"
+        tabIndex={disabled ? -1 : 0}
+        aria-label="扇形塔羅抽牌區（支援左右方向鍵與 Enter 抽牌）"
+        onKeyDown={handleKeyDown}
+        className={`relative w-full overflow-x-auto no-scrollbar rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] px-3 focus:outline-none focus:ring-2 focus:ring-[#c9a66b]/55 ${
+          compact ? "py-4" : "py-6"
+        }`}
+      >
+        <div
+          className={`flex items-end justify-center mx-auto ${
+            compact ? "min-w-[300px] h-[108px]" : "min-w-[340px] h-[136px]"
+          }`}
+        >
+          {Array.from({ length: cardCount }).map((_, idx) => {
+            const offset = idx - mid;
+            const angle = offset * (compact ? 4.2 : 4.8);
+            const arcDrop = Math.abs(offset) * Math.abs(offset) * (compact ? 1.15 : 1.45);
+            const isFocused = focusedIdx === idx;
+            const shuffleOffset = shuffling
+              ? (idx % 2 === 0 ? -1 : 1) * 10
+              : 0;
+
+            return (
+              <button
+                key={idx}
+                type="button"
+                role="option"
+                aria-selected={isFocused}
+                aria-label={`抽取扇形牌疊第 ${idx + 1} 張`}
+                disabled={disabled}
+                onMouseEnter={() => setFocusedIdx(idx)}
+                onFocus={() => setFocusedIdx(idx)}
+                onClick={() => onPickCard(idx)}
+                style={{
+                  transform: reducedMotion
+                    ? isFocused
+                      ? "translateY(-8px)"
+                      : "none"
+                    : `translateY(${arcDrop - (isFocused ? 14 : 0) + shuffleOffset}px) rotate(${
+                        shuffling ? angle * 0.35 : angle
+                      }deg)`,
+                  zIndex: isFocused ? 30 : 10 + idx,
+                }}
+                className={`relative shrink-0 rounded-lg border transition-all duration-200 ease-out cursor-pointer touch-manipulation disabled:opacity-45 ${
+                  compact
+                    ? "w-[54px] sm:w-[62px] -mx-3 sm:-mx-2.5"
+                    : "w-[62px] sm:w-[74px] -mx-3.5 sm:-mx-3"
+                } aspect-[2/3] overflow-hidden bg-[#0e0d0b] ${
+                  isFocused
+                    ? "border-[#c9a66b] ring-2 ring-[#c9a66b]/45"
+                    : "border-[#c9a66b]/35 hover:border-[#c9a66b]/80"
+                }`}
+              >
+                <img
+                  src={TAROT_CARD_BACK_IMG}
+                  alt=""
+                  draggable={false}
+                  className="w-full h-full object-cover select-none pointer-events-none"
+                />
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+}

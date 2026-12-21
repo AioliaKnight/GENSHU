@@ -11,6 +11,7 @@ import {
   type TarotCardDef,
 } from "../core";
 import { useTarotApp } from "../app/TarotProvider";
+import { InteractiveCardFan } from "./InteractiveCardFan";
 
 export function QuickYesNoOracleCard() {
   const { settings, addJournalEntry, openAtlasCard, platform } = useTarotApp();
@@ -101,7 +102,7 @@ export function QuickYesNoOracleCard() {
           value={question}
           onChange={(e) => setQuestion(e.target.value)}
           placeholder="心中默念一個是非問題（例：這週適合主動提出提案嗎？）"
-          className="flex-1 h-10 px-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[14px] text-[var(--text-main)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[#284664]"
+          className="flex-1 h-10 px-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[16px] sm:text-[14px] text-[var(--text-main)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[#284664]"
         />
         <button
           type="button"
@@ -112,6 +113,19 @@ export function QuickYesNoOracleCard() {
           直覺抽一張
         </button>
       </div>
+
+      {!drawn && (
+        <InteractiveCardFan
+          cardCount={9}
+          compact
+          label="默念問題後，點擊扇形中感應最強的一張牌"
+          onPickCard={() => handleQuickDraw()}
+          onShuffle={() => {
+            if (settings.enableSound) platform.playTone("breath");
+            if (settings.enableHaptics) platform.haptic("light").catch(() => {});
+          }}
+        />
+      )}
 
       {drawn && meta && polarity && (
         <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] p-3.5 flex flex-col sm:flex-row gap-3.5 items-start">

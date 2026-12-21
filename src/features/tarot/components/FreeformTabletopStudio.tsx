@@ -11,6 +11,7 @@ import {
   type TarotCardDef,
 } from "../core";
 import { useTarotApp } from "../app/TarotProvider";
+import { InteractiveCardFan } from "./InteractiveCardFan";
 import {
   BookOpen,
   Check,
@@ -221,6 +222,17 @@ export function FreeformTabletopStudio() {
             </button>
           </div>
         </div>
+
+        <InteractiveCardFan
+          cardCount={13}
+          disabled={slots.length >= 12}
+          label="從扇形牌疊憑直覺點選一張（或按左右方向鍵 + Enter）"
+          onPickCard={() => handleDrawCard()}
+          onShuffle={() => {
+            if (settings.enableSound) platform.playTone("breath");
+            if (settings.enableHaptics) platform.haptic("light").catch(() => {});
+          }}
+        />
 
         {slots.length > 0 && (
           <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--border-subtle)]">

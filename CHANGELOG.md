@@ -1,5 +1,11 @@
 # Changelog
 
+## [v12.233] - 2026-12-21
+### Added & Improved
+- **GENSHU | TAROT 觸覺互動儀式與雙牌對照實驗室升級**：
+  - **可互動扇形選牌與洗牌切牌儀式（`InteractiveCardFan.tsx`、`FreeformTabletopStudio.tsx`、`QuickYesNoOracleCard.tsx`）**：借鏡 `CaTarot` 與 `ChronoTarot` 互動規格，實作弧形扇面牌疊，支援滑鼠懸停浮起、行動端直覺點選、鍵盤左右方向鍵＋Enter 選牌、「洗牌切牌」微動效，並自動尊重系統 `prefers-reduced-motion` 無障礙設定；同時修正 `QuickYesNoOracleCard` 行動端輸入框字級（`16px`）避免 iOS Safari 自動縮放。
+  - **雙牌並列對照與四元素張力實驗室（`CardComparisonPanel.tsx`、`AtlasView.tsx`）**：於牌典新增「雙牌對照」模式，支援任選兩張牌並列檢視、直接點擊牌面 180° 旋轉切換正／逆位、即時解析四元素共振／助燃／張力關係，並補上牌典鍵盤 `←`／`→` 快捷切牌（`SW v69`）。
+
 ## [v12.232] - 2026-12-21
 ### Added & Improved
 - **GENSHU | TAROT 標竿對齊三大旗艦體驗升級**：

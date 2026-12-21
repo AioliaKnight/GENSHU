@@ -16,8 +16,10 @@ import {
   type TarotSuit,
 } from "../core";
 import { useTarotApp } from "../app/TarotProvider";
+import { CardComparisonPanel } from "../components/CardComparisonPanel";
 import {
   ArrowLeft,
+  ArrowLeftRight,
   Bookmark,
   BookMarked,
   Check,
@@ -547,6 +549,7 @@ export function AtlasView() {
   const [elementFilter, setElementFilter] = useState<ElementFilter>("全部");
   const [favoritesOnly, setFavoritesOnly] = useState(false);
   const [showSymbolBrowser, setShowSymbolBrowser] = useState(false);
+  const [showCompare, setShowCompare] = useState(false);
   const [polarityFilter, setPolarityFilter] = useState<"all" | TarotYesNoPolarity>("all");
   const [rankFilter, setRankFilter] = useState<RankFilter>("all");
   const [symbolMotifId, setSymbolMotifId] = useState<string>("all");
@@ -758,6 +761,32 @@ export function AtlasView() {
     elementFilter !== "全部" ||
     favoritesOnly;
 
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (lightboxOpen) return;
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.tagName === "SELECT" ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        handleStepCard(-1);
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        handleStepCard(1);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  });
+
   return (
     <div className="space-y-4">
       {/* Sticky Mobile-First Search & Filter Toolbar */}
@@ -893,6 +922,19 @@ export function AtlasView() {
               <Compass className="w-3 h-3" />
               符號與對應{activeAdvancedFilterCount > 0 ? `（${activeAdvancedFilterCount}）` : ""}
             </button>
+
+            <button
+              type="button"
+              onClick={() => setShowCompare((v) => !v)}
+              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[12px] font-medium whitespace-nowrap border transition-colors touch-manipulation ${
+                showCompare
+                  ? "border-[#c9a66b]/65 bg-[#284664] text-[#f7f2e8]"
+                  : "border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
+              }`}
+            >
+              <ArrowLeftRight className="w-3 h-3" />
+              雙牌對照
+            </button>
           </div>
 
           <div className="flex items-center gap-2 ml-auto">
@@ -1005,6 +1047,14 @@ export function AtlasView() {
       </div>
 
       {/* Main Content: Natural-Scroll Card Collection (Mobile) + Sticky Split Inspector (Desktop lg+) */}
+      {showCompare && (
+        <CardComparisonPanel
+          initialLeftId={activeCard.id}
+          onSelectCardInAtlas={handleSelectCard}
+          onClose={() => setShowCompare(false)}
+        />
+      )}
+
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         <div className="lg:col-span-5">
           {filteredCards.length === 0 ? (
