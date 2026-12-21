@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { toast } from "sonner";
 import {
   getCardKabbalahProfile,
@@ -36,6 +37,7 @@ import {
   NotebookPen,
   RotateCw,
   Search,
+  SlidersHorizontal,
   Sparkles,
   Type,
   X,
@@ -761,6 +763,12 @@ export function AtlasView() {
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [personalNotes, setPersonalNotes] = useState<Record<string, string>>({});
   const sheetBodyRef = useRef<HTMLDivElement | null>(null);
+  const desktopInspectorRef = useRef<HTMLDivElement | null>(null);
+  const [portalMounted, setPortalMounted] = useState(false);
+
+  useEffect(() => {
+    setPortalMounted(true);
+  }, []);
 
   useEffect(() => {
     try {
@@ -819,7 +827,7 @@ export function AtlasView() {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         if (lightboxOpen) setLightboxOpen(false);
-        else setMobileSheetOpen(false);
+        else closeMobileSheet();
       }
     };
     document.addEventListener("keydown", onKeyDown);
@@ -829,14 +837,43 @@ export function AtlasView() {
     };
   }, [mobileSheetOpen, lightboxOpen]);
 
-  // Reset mobile sheet scroll position when stepping between cards
+  // Reset sheet & desktop inspector scroll position when stepping between cards
   useEffect(() => {
     if (mobileSheetOpen && sheetBodyRef.current) {
       sheetBodyRef.current.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
     }
+    if (desktopInspectorRef.current) {
+      desktopInspectorRef.current.scrollTo({ top: 0, behavior: "smooth" });
+    }
   }, [selectedId, mobileSheetOpen]);
 
+  // Let browser / iOS / Android back gesture close the card detail sheet instead of leaving the app
+  useEffect(() => {
+    if (typeof window === "undefined" || !mobileSheetOpen) return;
+    const stateTag = { genshuAtlasDetail: true };
+    window.history.pushState(stateTag, "");
+    const onPopState = () => {
+      setMobileSheetOpen(false);
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => {
+      window.removeEventListener("popstate", onPopState);
+    };
+  }, [mobileSheetOpen]);
+
+  const closeMobileSheet = () => {
+    if (
+      typeof window !== "undefined" &&
+      (window.history.state as { genshuAtlasDetail?: boolean } | null)?.genshuAtlasDetail
+    ) {
+      window.history.back();
+    } else {
+      setMobileSheetOpen(false);
+    }
+  };
+
   const activeAdvancedFilterCount =
+    (elementFilter !== "全部" ? 1 : 0) +
     (polarityFilter !== "all" ? 1 : 0) +
     (rankFilter !== "all" ? 1 : 0) +
     (symbolMotifId !== "all" ? 1 : 0);
@@ -953,13 +990,19 @@ export function AtlasView() {
     setSuitFilter("all");
     setElementFilter("全部");
     setFavoritesOnly(false);
+    setPolarityFilter("all");
+    setRankFilter("all");
+    setSymbolMotifId("all");
   };
 
   const hasActiveFilter =
     query.trim().length > 0 ||
     suitFilter !== "all" ||
     elementFilter !== "全部" ||
-    favoritesOnly;
+    favoritesOnly ||
+    polarityFilter !== "all" ||
+    rankFilter !== "all" ||
+    symbolMotifId !== "all";
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -989,176 +1032,166 @@ export function AtlasView() {
 
   return (
     <div className="space-y-4">
-      {/* Sticky Mobile-First Search & Filter Toolbar */}
+      {/* Clean 2-Row Sticky Search & Suit Toolbar */}
       <div
-        className={`surface-card rounded-2xl p-3.5 sm:p-4 space-y-3 ${
+        className={`surface-card rounded-2xl p-3 sm:p-3.5 space-y-2.5 ${
           mode === "standalone"
             ? "sticky top-0 md:top-[64px] z-20"
             : ""
         }`}
       >
-        {/* Row 1: Search Input + Random Card + View Mode */}
-        <div className="flex items-center gap-2">
+        {/* Row 1: Search + Compact Filter Drawer Toggle + Favorites + Random + View Switch */}
+        <div className="flex items-center gap-1.5 sm:gap-2">
           <div className="relative flex-1 min-w-0">
             <Search className="w-4 h-4 text-[var(--text-muted)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="搜尋牌名、英文、星座、關鍵字或筆記..."
+              placeholder="搜尋牌名、星座、關鍵字或筆記..."
               aria-label="搜尋 78 張塔羅牌典"
-              className="w-full h-11 pl-9 pr-9 text-[16px] sm:text-[14px] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[var(--text-main)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent-starlight)]"
+              className="w-full h-10 pl-9 pr-8 text-[15px] sm:text-[13.5px] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[var(--text-main)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent-starlight)]"
             />
             {query && (
               <button
                 type="button"
                 onClick={() => setQuery("")}
                 aria-label="清除搜尋字詞"
-                className="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-lg inline-flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                className="absolute right-1.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-lg inline-flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--text-main)]"
               >
-                <X className="w-4 h-4" />
+                <X className="w-3.5 h-3.5" />
               </button>
             )}
           </div>
 
           <button
             type="button"
-            onClick={handleRandomCard}
-            title="隨機抽一張牌學習"
-            className="inline-flex items-center justify-center gap-1.5 h-11 px-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] text-[12.5px] font-medium text-[var(--text-main)] hover:border-[var(--accent-starlight)] transition-colors touch-manipulation shrink-0"
+            onClick={() => setShowSymbolBrowser((v) => !v)}
+            aria-expanded={showSymbolBrowser}
+            className={`inline-flex items-center justify-center gap-1.5 h-10 px-2.5 sm:px-3 rounded-xl border text-[12.5px] font-medium transition-colors touch-manipulation shrink-0 ${
+              showSymbolBrowser || activeAdvancedFilterCount > 0
+                ? "border-[#c9a66b]/60 bg-[#284664] text-[#f7f2e8]"
+                : "border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-main)]"
+            }`}
           >
-            <Dices className="w-4 h-4 text-[var(--accent-gold)]" />
-            <span className="hidden sm:inline">隨機學習</span>
+            <SlidersHorizontal className="w-3.5 h-3.5" />
+            <span className="hidden xs:inline">篩選</span>
+            {activeAdvancedFilterCount > 0 && (
+              <span className="px-1.5 py-0.2 rounded-full bg-[#c9a66b]/25 text-[11px] font-semibold tabular-nums">
+                {activeAdvancedFilterCount}
+              </span>
+            )}
           </button>
 
-          <div className="hidden sm:flex items-center gap-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-1 shrink-0">
-            <button
-              type="button"
-              onClick={() => setViewMode("grid")}
-              aria-label="格狀檢視"
-              className={`w-8 h-8 rounded-lg inline-flex items-center justify-center transition-colors ${
-                viewMode === "grid"
-                  ? "bg-[#284664] text-[#f7f2e8]"
-                  : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
-              }`}
-            >
-              <LayoutGrid className="w-4 h-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => setViewMode("list")}
-              aria-label="清單檢視"
-              className={`w-8 h-8 rounded-lg inline-flex items-center justify-center transition-colors ${
-                viewMode === "list"
-                  ? "bg-[#284664] text-[#f7f2e8]"
-                  : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
-              }`}
-            >
-              <List className="w-4 h-4" />
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => setFavoritesOnly((v) => !v)}
+            title="僅顯示收藏牌面"
+            aria-pressed={favoritesOnly}
+            className={`inline-flex items-center justify-center gap-1 h-10 px-2.5 rounded-xl border text-[12.5px] font-medium transition-colors touch-manipulation shrink-0 ${
+              favoritesOnly
+                ? "border-[#b04038]/55 bg-[var(--accent-cinnabar-bg)] text-[var(--accent-cinnabar)]"
+                : "border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-main)]"
+            }`}
+          >
+            <Bookmark className={`w-3.5 h-3.5 ${favoritesOnly ? "fill-current" : ""}`} />
+            <span className="hidden sm:inline">收藏</span>
+            {favoriteCardIds.length > 0 && (
+              <span className="text-[11px] tabular-nums opacity-80">{favoriteCardIds.length}</span>
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={handleRandomCard}
+            title="隨機抽一張牌學習"
+            aria-label="隨機學習一張牌"
+            className="inline-flex items-center justify-center gap-1.5 h-10 w-10 sm:w-auto sm:px-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] text-[12.5px] font-medium text-[var(--text-main)] hover:border-[var(--accent-starlight)] transition-colors touch-manipulation shrink-0"
+          >
+            <Dices className="w-4 h-4 text-[var(--accent-gold)]" />
+            <span className="hidden md:inline">隨機</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setViewMode((m) => (m === "grid" ? "list" : "grid"))}
+            aria-label={viewMode === "grid" ? "切換為清單檢視" : "切換為格狀檢視"}
+            title={viewMode === "grid" ? "切換為清單檢視" : "切換為格狀檢視"}
+            className="w-10 h-10 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] inline-flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-main)] transition-colors touch-manipulation shrink-0"
+          >
+            {viewMode === "grid" ? <List className="w-4 h-4" /> : <LayoutGrid className="w-4 h-4" />}
+          </button>
         </div>
 
-        {/* Row 2: Suit Filter Pills */}
-        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar -mx-1 px-1 pb-0.5">
-          {SUIT_TABS.map((t) => (
-            <button
-              key={t.id}
-              type="button"
-              onClick={() => setSuitFilter(t.id)}
-              className={`px-3.5 py-2 rounded-xl text-[13px] font-medium whitespace-nowrap transition-colors border touch-manipulation shrink-0 ${
-                suitFilter === t.id
-                  ? "bg-[#284664] text-[#f7f2e8] border-[#c9a66b]/45"
-                  : "bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:border-[var(--border-strong)] hover:text-[var(--text-main)]"
-              }`}
-            >
-              {t.label}
-            </button>
-          ))}
-        </div>
-
-        {/* Row 3: Element Chips + Favorites Filter + Mobile View Mode + Count */}
-        <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
-          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-            {ELEMENT_FILTERS.map((el) => (
+        {/* Row 2: Clean Suit Strip + Live Result Counter */}
+        <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar flex-1 min-w-0">
+            {SUIT_TABS.map((t) => (
               <button
-                key={el}
+                key={t.id}
                 type="button"
-                onClick={() => setElementFilter(el)}
-                className={`px-2.5 py-1 rounded-lg text-[12px] font-medium whitespace-nowrap border transition-colors touch-manipulation ${
-                  elementFilter === el
-                    ? "border-[var(--accent-starlight)] bg-[var(--accent-starlight-bg)] text-[var(--accent-starlight)]"
-                    : "border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                onClick={() => setSuitFilter(t.id)}
+                className={`px-3 py-1.5 rounded-lg text-[12.5px] font-medium whitespace-nowrap transition-colors border touch-manipulation shrink-0 ${
+                  suitFilter === t.id
+                    ? "bg-[#284664] text-[#f7f2e8] border-[#c9a66b]/45"
+                    : "bg-[var(--bg-reading-well)] text-[var(--text-secondary)] border-transparent hover:border-[var(--border-subtle)] hover:text-[var(--text-main)]"
                 }`}
               >
-                {el === "全部" ? "全元素" : `${el}象`}
+                {t.label}
               </button>
             ))}
-
-            <button
-              type="button"
-              onClick={() => setFavoritesOnly((v) => !v)}
-              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[12px] font-medium whitespace-nowrap border transition-colors touch-manipulation ${
-                favoritesOnly
-                  ? "border-[#b04038]/55 bg-[var(--accent-cinnabar-bg)] text-[var(--accent-cinnabar)]"
-                  : "border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
-              }`}
-            >
-              <Bookmark
-                className={`w-3 h-3 ${favoritesOnly ? "fill-current" : ""}`}
-              />
-              收藏（{favoriteCardIds.length}）
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setShowSymbolBrowser((v) => !v)}
-              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[12px] font-medium whitespace-nowrap border transition-colors touch-manipulation ${
-                showSymbolBrowser || activeAdvancedFilterCount > 0
-                  ? "border-[#c9a66b]/65 bg-[#284664] text-[#f7f2e8]"
-                  : "border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
-              }`}
-            >
-              <Compass className="w-3 h-3" />
-              符號與對應{activeAdvancedFilterCount > 0 ? `（${activeAdvancedFilterCount}）` : ""}
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setShowCompare((v) => !v)}
-              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[12px] font-medium whitespace-nowrap border transition-colors touch-manipulation ${
-                showCompare
-                  ? "border-[#c9a66b]/65 bg-[#284664] text-[#f7f2e8]"
-                  : "border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
-              }`}
-            >
-              <ArrowLeftRight className="w-3 h-3" />
-              雙牌對照
-            </button>
           </div>
-
-          <div className="flex items-center gap-2 ml-auto">
-            <span className="text-[12px] text-[var(--text-muted)] tabular-nums">
-              {filteredCards.length} / 78 張
+          <div className="flex items-center gap-2 shrink-0 pl-1">
+            {hasActiveFilter && (
+              <button
+                type="button"
+                onClick={resetAllFilters}
+                className="text-[11.5px] font-medium text-[var(--accent-cinnabar)] hover:underline whitespace-nowrap"
+              >
+                重設
+              </button>
+            )}
+            <span className="text-[11.5px] text-[var(--text-muted)] tabular-nums whitespace-nowrap">
+              {filteredCards.length} / 78
             </span>
-            <button
-              type="button"
-              onClick={() => setViewMode((m) => (m === "grid" ? "list" : "grid"))}
-              aria-label={viewMode === "grid" ? "切換為清單檢視" : "切換為格狀檢視"}
-              className="sm:hidden w-8 h-8 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] inline-flex items-center justify-center text-[var(--text-secondary)]"
-            >
-              {viewMode === "grid" ? (
-                <List className="w-4 h-4" />
-              ) : (
-                <LayoutGrid className="w-4 h-4" />
-              )}
-            </button>
           </div>
         </div>
 
-        {/* Row 4: Expandable Symbol, Numerology Rank & Polarity Correspondence Browser */}
+        {/* Collapsible Advanced Filters & Dual-Card Compare Drawer (Hidden by default for clean canvas) */}
         {showSymbolBrowser && (
-          <div className="pt-2.5 mt-1 border-t border-[var(--border-subtle)] space-y-2.5">
+          <div className="pt-2.5 border-t border-[var(--border-subtle)] space-y-2.5">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="text-[11.5px] font-semibold text-[var(--text-muted)] mr-1">
+                四元素：
+              </span>
+              {ELEMENT_FILTERS.map((el) => (
+                <button
+                  key={el}
+                  type="button"
+                  onClick={() => setElementFilter(el)}
+                  className={`px-2.5 py-1 rounded-lg text-[11.5px] font-medium border transition-colors touch-manipulation ${
+                    elementFilter === el
+                      ? "bg-[#284664] text-[#f7f2e8] border-[#c9a66b]/55"
+                      : "bg-[var(--bg-reading-well)] text-[var(--text-secondary)] border-[var(--border-subtle)]"
+                  }`}
+                >
+                  {el === "全部" ? "全元素" : `${el}象`}
+                </button>
+              ))}
+              <button
+                type="button"
+                onClick={() => setShowCompare((v) => !v)}
+                className={`ml-auto inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11.5px] font-medium border transition-colors touch-manipulation ${
+                  showCompare
+                    ? "border-[#c9a66b]/65 bg-[#284664] text-[#f7f2e8]"
+                    : "border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-main)]"
+                }`}
+              >
+                <ArrowLeftRight className="w-3 h-3" />
+                {showCompare ? "收合雙牌對照" : "開啟雙牌對照"}
+              </button>
+            </div>
+
             <div className="flex flex-wrap items-center gap-1.5">
               <span className="text-[11.5px] font-semibold text-[var(--text-muted)] mr-1">
                 正位極性：
@@ -1228,19 +1261,6 @@ export function AtlasView() {
                   {m.label}
                 </button>
               ))}
-              {activeAdvancedFilterCount > 0 && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setPolarityFilter("all");
-                    setRankFilter("all");
-                    setSymbolMotifId("all");
-                  }}
-                  className="ml-auto text-[11.5px] font-medium text-[var(--accent-cinnabar)] hover:underline"
-                >
-                  清除對應篩選
-                </button>
-              )}
             </div>
           </div>
         )}
@@ -1395,7 +1415,10 @@ export function AtlasView() {
         </div>
 
         {/* Desktop (lg+) Sticky Split Inspector */}
-        <div className="hidden lg:block lg:col-span-7 surface-card rounded-2xl p-6 lg:sticky lg:top-[84px] lg:max-h-[calc(100dvh-6.5rem)] lg:overflow-y-auto overscroll-contain tarot-atlas-scroll">
+        <div
+          ref={desktopInspectorRef}
+          className="hidden lg:block lg:col-span-7 surface-card rounded-2xl p-6 lg:sticky lg:top-[84px] lg:max-h-[calc(100dvh-6.5rem)] lg:overflow-y-auto overscroll-contain tarot-atlas-scroll"
+        >
           <div className="flex items-center justify-between pb-3.5 mb-5 border-b border-[var(--border-subtle)]">
             <span className="text-[12.5px] text-[var(--text-muted)] tabular-nums">
               {activeIndexInFiltered >= 0
@@ -1439,134 +1462,155 @@ export function AtlasView() {
         </div>
       </div>
 
-      {/* Mobile (< lg) Full-Height Native Card Inspector Sheet */}
-      {mobileSheetOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={`${activeCard.name} 牌義詳解`}
-          className="lg:hidden fixed inset-0 z-[70] flex flex-col bg-[var(--bg-card)] text-[var(--text-main)]"
-          style={{
-            paddingTop: "env(safe-area-inset-top)",
-            paddingBottom: "env(safe-area-inset-bottom)",
-          }}
-        >
-          {/* Fixed Sheet Header */}
-          <div className="h-14 px-3 border-b border-[var(--border-subtle)] flex items-center justify-between gap-2 shrink-0 bg-[var(--bg-card)]">
-            <button
-              type="button"
-              onClick={() => setMobileSheetOpen(false)}
-              className="inline-flex items-center gap-1.5 px-2.5 h-10 rounded-xl text-[14px] font-medium text-[var(--text-main)] hover:bg-[var(--bg-card-elevated)] touch-manipulation"
-            >
-              <ArrowLeft className="w-4 h-4" />
-              返回牌典
-            </button>
-
-            <span className="text-[12.5px] font-medium text-[var(--text-muted)] tabular-nums truncate">
-              {activeIndexInFiltered >= 0
-                ? `${activeIndexInFiltered + 1} / ${filteredCards.length}`
-                : activeCard.roman}
-            </span>
-
-            <button
-              type="button"
-              onClick={() => toggleFavoriteCard(activeCard.id)}
-              aria-label={favoriteCardIds.includes(activeCard.id) ? "取消收藏" : "收藏此牌"}
-              className={`w-10 h-10 rounded-xl inline-flex items-center justify-center touch-manipulation ${
-                favoriteCardIds.includes(activeCard.id)
-                  ? "text-[#b04038] bg-[var(--accent-cinnabar-bg)]"
-                  : "text-[var(--text-secondary)] hover:bg-[var(--bg-card-elevated)]"
-              }`}
-            >
-              <Bookmark
-                className={`w-4 h-4 ${
-                  favoriteCardIds.includes(activeCard.id) ? "fill-current" : ""
-                }`}
-              />
-            </button>
-          </div>
-
-          {/* Dedicated Smooth-Scrolling Reading Body */}
+      {/* Mobile & Tablet (< lg) Portaled Full-Screen Card Detail Sheet */}
+      {portalMounted &&
+        mobileSheetOpen &&
+        createPortal(
           <div
-            ref={sheetBodyRef}
-            className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-4 py-5"
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${activeCard.name} 牌義詳解`}
+            className="lg:hidden fixed inset-0 z-[90] flex flex-col bg-[var(--bg-card)] text-[var(--text-main)]"
+            style={{
+              paddingTop: "env(safe-area-inset-top)",
+              paddingBottom: "env(safe-area-inset-bottom)",
+            }}
           >
-            <CardDetailContent
-              card={activeCard}
-              previewReversed={previewReversed}
-              largeText={largeText}
-              personalNote={personalNotes[activeCard.id] || ""}
-              onToggleLargeText={() => setLargeText((v) => !v)}
-              onToggleReversed={handleToggleReversed}
-              onOpenLightbox={() => setLightboxOpen(true)}
-              isFavorite={favoriteCardIds.includes(activeCard.id)}
-              onToggleFavorite={() => toggleFavoriteCard(activeCard.id)}
-              onSavePersonalNote={(note) => handleSavePersonalNote(activeCard.id, note)}
-              onSelectRelatedCard={(cid) => handleSelectCard(cid)}
-              onCopySummary={handleCopySummary}
-            />
-          </div>
+            {/* Unmistakable High-Contrast Sticky Return Bar */}
+            <div className="h-14 px-3 border-b border-[var(--border-subtle)] flex items-center justify-between gap-2 shrink-0 bg-[var(--bg-card)]/96 backdrop-blur-md">
+              <button
+                type="button"
+                onClick={closeMobileSheet}
+                className="inline-flex items-center gap-1.5 px-3 h-9 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] text-[13.5px] font-semibold text-[var(--text-main)] active:scale-[0.98] transition-all touch-manipulation shrink-0"
+              >
+                <ArrowLeft className="w-4 h-4" />
+                返回牌典
+              </button>
 
-          {/* Fixed Bottom Prev / Next Stepper */}
-          <div className="px-3.5 py-2.5 border-t border-[var(--border-subtle)] bg-[var(--bg-card)] flex items-center gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={() => handleStepCard(-1)}
-              className="flex-1 h-11 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] inline-flex items-center justify-center gap-1 text-[13.5px] font-medium text-[var(--text-main)] touch-manipulation"
-            >
-              <ChevronLeft className="w-4 h-4" />
-              上一張
-            </button>
-            <button
-              type="button"
-              onClick={handleRandomCard}
-              aria-label="隨機學習一張牌"
-              className="w-11 h-11 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] inline-flex items-center justify-center text-[var(--accent-gold)] shrink-0 touch-manipulation"
-            >
-              <Dices className="w-4 h-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => handleStepCard(1)}
-              className="flex-1 h-11 rounded-xl bg-[#284664] text-[#f7f2e8] border border-[#c9a66b]/45 inline-flex items-center justify-center gap-1 text-[13.5px] font-medium touch-manipulation"
-            >
-              下一張
-              <ChevronRight className="w-4 h-4" />
-            </button>
-          </div>
-        </div>
-      )}
+              <div className="min-w-0 text-center">
+                <div className="text-[13.5px] font-serif-editorial font-semibold text-[var(--text-main)] truncate">
+                  {activeCard.name}
+                </div>
+                <div className="text-[11px] text-[var(--text-muted)] tabular-nums leading-tight">
+                  {activeIndexInFiltered >= 0
+                    ? `${activeIndexInFiltered + 1} / ${filteredCards.length}`
+                    : activeCard.roman}
+                </div>
+              </div>
 
-      {/* Fullscreen High-Res Borderless Artwork Lightbox */}
-      {lightboxOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          onClick={() => setLightboxOpen(false)}
-          className="fixed inset-0 z-[85] bg-black/88 flex flex-col items-center justify-center p-4"
-        >
-          <button
-            type="button"
+              <div className="flex items-center gap-1 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => toggleFavoriteCard(activeCard.id)}
+                  aria-label={favoriteCardIds.includes(activeCard.id) ? "取消收藏" : "收藏此牌"}
+                  className={`w-9 h-9 rounded-xl inline-flex items-center justify-center touch-manipulation ${
+                    favoriteCardIds.includes(activeCard.id)
+                      ? "text-[#b04038] bg-[var(--accent-cinnabar-bg)]"
+                      : "text-[var(--text-secondary)] hover:bg-[var(--bg-card-elevated)]"
+                  }`}
+                >
+                  <Bookmark
+                    className={`w-4 h-4 ${
+                      favoriteCardIds.includes(activeCard.id) ? "fill-current" : ""
+                    }`}
+                  />
+                </button>
+                <button
+                  type="button"
+                  onClick={closeMobileSheet}
+                  aria-label="關閉詳情並返回牌典"
+                  className="w-9 h-9 rounded-xl inline-flex items-center justify-center text-[var(--text-secondary)] hover:bg-[var(--bg-card-elevated)] touch-manipulation"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+
+            {/* Dedicated Smooth-Scrolling Reading Body */}
+            <div
+              ref={sheetBodyRef}
+              className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-4 py-5"
+            >
+              <CardDetailContent
+                card={activeCard}
+                previewReversed={previewReversed}
+                largeText={largeText}
+                personalNote={personalNotes[activeCard.id] || ""}
+                onToggleLargeText={() => setLargeText((v) => !v)}
+                onToggleReversed={handleToggleReversed}
+                onOpenLightbox={() => setLightboxOpen(true)}
+                isFavorite={favoriteCardIds.includes(activeCard.id)}
+                onToggleFavorite={() => toggleFavoriteCard(activeCard.id)}
+                onSavePersonalNote={(note) => handleSavePersonalNote(activeCard.id, note)}
+                onSelectRelatedCard={(cid) => handleSelectCard(cid)}
+                onCopySummary={handleCopySummary}
+              />
+            </div>
+
+            {/* Fixed Bottom Prev / Next Stepper */}
+            <div className="px-3.5 py-2.5 border-t border-[var(--border-subtle)] bg-[var(--bg-card)] flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => handleStepCard(-1)}
+                className="flex-1 h-11 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] inline-flex items-center justify-center gap-1 text-[13.5px] font-medium text-[var(--text-main)] touch-manipulation"
+              >
+                <ChevronLeft className="w-4 h-4" />
+                上一張
+              </button>
+              <button
+                type="button"
+                onClick={handleRandomCard}
+                aria-label="隨機學習一張牌"
+                className="w-11 h-11 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] inline-flex items-center justify-center text-[var(--accent-gold)] shrink-0 touch-manipulation"
+              >
+                <Dices className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => handleStepCard(1)}
+                className="flex-1 h-11 rounded-xl bg-[#284664] text-[#f7f2e8] border border-[#c9a66b]/45 inline-flex items-center justify-center gap-1 text-[13.5px] font-medium touch-manipulation"
+              >
+                下一張
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
+          </div>,
+          document.body
+        )}
+
+      {/* Fullscreen High-Res Borderless Artwork Lightbox (Portaled above Sheet) */}
+      {portalMounted &&
+        lightboxOpen &&
+        createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
             onClick={() => setLightboxOpen(false)}
-            aria-label="關閉大圖"
-            className="absolute top-4 right-4 w-10 h-10 rounded-full bg-[var(--bg-card)] text-[var(--text-main)] border border-[var(--border-strong)] inline-flex items-center justify-center"
-            style={{ top: "max(1rem, env(safe-area-inset-top))" }}
+            className="fixed inset-0 z-[95] bg-black/88 flex flex-col items-center justify-center p-4"
           >
-            <X className="w-5 h-5" />
-          </button>
-          <img
-            src={getTarotArtworkPath(activeCard.id)}
-            alt={activeCard.name}
-            onClick={(e) => e.stopPropagation()}
-            className={`max-h-[78dvh] w-auto rounded-2xl bg-[#0e0d0b] ${
-              previewReversed ? "rotate-180" : ""
-            }`}
-          />
-          <p className="mt-3 text-[15px] font-serif-editorial font-medium text-[#f7f2e8]">
-            {activeCard.roman} · {activeCard.name}（{activeCard.nameEn}）
-          </p>
-        </div>
-      )}
+            <button
+              type="button"
+              onClick={() => setLightboxOpen(false)}
+              aria-label="關閉大圖"
+              className="absolute top-4 right-4 w-10 h-10 rounded-full bg-[var(--bg-card)] text-[var(--text-main)] border border-[var(--border-strong)] inline-flex items-center justify-center"
+              style={{ top: "max(1rem, env(safe-area-inset-top))" }}
+            >
+              <X className="w-5 h-5" />
+            </button>
+            <img
+              src={getTarotArtworkPath(activeCard.id)}
+              alt={activeCard.name}
+              onClick={(e) => e.stopPropagation()}
+              className={`max-h-[78dvh] w-auto rounded-2xl bg-[#0e0d0b] ${
+                previewReversed ? "rotate-180" : ""
+              }`}
+            />
+            <p className="mt-3 text-[15px] font-serif-editorial font-medium text-[#f7f2e8]">
+              {activeCard.roman} · {activeCard.name}（{activeCard.nameEn}）
+            </p>
+          </div>,
+          document.body
+        )}
     </div>
   );
 }

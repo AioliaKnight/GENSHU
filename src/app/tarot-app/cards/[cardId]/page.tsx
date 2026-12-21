@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowLeft, Layers } from "lucide-react";
 import { notFound } from "next/navigation";
 import {
   TAROT_78_DECK,
@@ -150,29 +151,46 @@ export default async function TarotCardEncyclopediaPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-8">
-        {/* Breadcrumb + Back to App CTA */}
+      {/* Sticky Top Return Bar */}
+      <header className="sticky top-0 z-30 border-b border-[var(--border-subtle)] bg-[var(--bg-page)]/92 backdrop-blur-md">
+        <div className="max-w-4xl mx-auto h-14 px-4 sm:px-6 flex items-center justify-between gap-3">
+          <Link
+            href="/tarot-app?tab=atlas"
+            className="inline-flex items-center gap-1.5 px-3 h-9 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card)] text-[13px] font-medium text-[var(--text-main)] hover:border-[var(--accent-starlight)] transition-colors touch-manipulation shrink-0"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            返回牌典查詢
+          </Link>
+
+          <span className="hidden sm:inline text-[13px] font-serif-editorial font-medium text-[var(--text-muted)] truncate">
+            {card.roman} · {card.name}
+          </span>
+
+          <Link
+            href="/tarot-app?tab=divination"
+            className="inline-flex items-center gap-1.5 px-3.5 h-9 rounded-xl bg-[#284664] text-[#f7f2e8] border border-[#c9a66b]/50 text-[12.5px] font-medium hover:bg-[#315477] transition-colors touch-manipulation shrink-0"
+          >
+            <Layers className="w-3.5 h-3.5" />
+            前往抽牌
+          </Link>
+        </div>
+      </header>
+
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-6">
+        {/* Compact Breadcrumb */}
         <nav
           aria-label="麵包屑導覽"
-          className="flex flex-wrap items-center justify-between gap-3 text-[13px] text-[var(--text-muted)]"
+          className="flex flex-wrap items-center gap-2 text-[12.5px] text-[var(--text-muted)]"
         >
-          <div className="flex items-center gap-2">
-            <Link href="/home" className="hover:text-[var(--text-main)] transition-colors">
-              GENSHU · 玄樞
-            </Link>
-            <span>/</span>
-            <Link href="/tarot-app" className="hover:text-[var(--text-main)] transition-colors">
-              玄樞塔羅
-            </Link>
-            <span>/</span>
-            <span className="text-[var(--text-main)] font-medium">{card.name}</span>
-          </div>
-          <Link
-            href="/tarot-app"
-            className="inline-flex items-center px-3.5 h-9 rounded-xl bg-[#284664] text-[#f7f2e8] border border-[#c9a66b]/50 text-[12.5px] font-medium hover:bg-[#315477] transition-colors"
-          >
-            前往玄樞塔羅抽牌
+          <Link href="/home" className="hover:text-[var(--text-main)] transition-colors">
+            GENSHU · 玄樞
           </Link>
+          <span>/</span>
+          <Link href="/tarot-app?tab=atlas" className="hover:text-[var(--text-main)] transition-colors">
+            玄樞塔羅牌典
+          </Link>
+          <span>/</span>
+          <span className="text-[var(--text-main)] font-medium">{card.name}</span>
         </nav>
 
         {/* Hero Section */}
@@ -429,6 +447,24 @@ export default async function TarotCardEncyclopediaPage({
             </section>
           )}
         </article>
+
+        {/* Bottom Quick Return Footer */}
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+          <Link
+            href="/tarot-app?tab=atlas"
+            className="inline-flex items-center gap-1.5 px-4 h-10 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card)] text-[13px] font-medium text-[var(--text-main)] hover:border-[var(--accent-starlight)] transition-colors"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            返回 78 張牌典總覽
+          </Link>
+          <Link
+            href="/tarot-app?tab=divination"
+            className="inline-flex items-center gap-1.5 px-4 h-10 rounded-xl bg-[#284664] text-[#f7f2e8] border border-[#c9a66b]/50 text-[13px] font-medium hover:bg-[#315477] transition-colors"
+          >
+            <Layers className="w-3.5 h-3.5" />
+            前往玄樞塔羅抽牌
+          </Link>
+        </div>
       </div>
     </main>
   );

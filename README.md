@@ -77,7 +77,7 @@ npm run test:e2e
 
 ### 部署至 Vercel 與正式網域
 - **正式主網域**：`https://www.genshu.app/`（建議於 Vercel Domains 設定 `www.genshu.app` 為主網域，並將裸域 `genshu.app` 308 永久轉址至 `https://www.genshu.app`）。
-- 前往 [vercel.com/new](https://vercel.com/new) 匯入 `AioliaKnight/mingli-studio` 即可自動部署（Node.js 版本請設為 `22.x`）。
+- 前往 [vercel.com/new](https://vercel.com/new) 匯入 `AioliaKnight/GENSHU` 即可自動部署（Node.js 版本請設為 `22.x`）。
 
 #### 商業與網域環境變數
 - `NEXT_PUBLIC_SITE_URL=https://www.genshu.app`（Canonical、OpenGraph、Sitemap 與 OAuth 回呼預設值已對齊此正式網域）

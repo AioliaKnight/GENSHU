@@ -127,19 +127,46 @@ export function TarotProvider({
     try {
       const url = new URL(window.location.href);
       const fromParam = url.searchParams.get("from");
+      const tabParam = url.searchParams.get("tab") as TarotAppTab | null;
+      const cardParam = url.searchParams.get("card");
+      let urlChanged = false;
+
       if (fromParam === "genshu") {
         window.sessionStorage.setItem(TAROT_APP_CONFIG.storageKeys.parentHostSession, "1");
         setHasParentHost(true);
-        // Keep URL bar crisp as /tarot-app
         url.searchParams.delete("from");
-        const cleanPath = `${url.pathname}${url.search}${url.hash}`;
-        window.history.replaceState({}, "", cleanPath);
+        urlChanged = true;
       } else if (
         window.sessionStorage.getItem(TAROT_APP_CONFIG.storageKeys.parentHostSession) === "1"
       ) {
         setHasParentHost(true);
       } else {
         setHasParentHost(false);
+      }
+
+      if (
+        tabParam &&
+        (["today", "divination", "atlas", "academy", "journal"] as const).includes(tabParam)
+      ) {
+        setActiveTabState(tabParam);
+        url.searchParams.delete("tab");
+        urlChanged = true;
+      }
+
+      if (cardParam) {
+        setActiveTabState("atlas");
+        setAtlasTarget({
+          cardId: cardParam,
+          openSheetOnMobile: true,
+          nonce: Date.now(),
+        });
+        url.searchParams.delete("card");
+        urlChanged = true;
+      }
+
+      if (urlChanged) {
+        const cleanPath = `${url.pathname}${url.search}${url.hash}`;
+        window.history.replaceState({}, "", cleanPath);
       }
     } catch {
       setHasParentHost(false);
