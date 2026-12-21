@@ -47,3 +47,14 @@ export {
   type TarotYesNoPolarity,
   type TarotYesNoTimingMeta,
 } from "@/lib/data/tarotYesNoTimingDB";
+
+export {
+  GOLDEN_DAWN_36_DECANS,
+  getActiveDecanForDate,
+  getDecanByCardId,
+  evaluateElementPair,
+  evaluateThreeCardDignity,
+  type ChaldeanPlanet,
+  type GoldenDawnDecan,
+  type ThreeCardDignityReport,
+} from "./goldenDawnDecansDB";

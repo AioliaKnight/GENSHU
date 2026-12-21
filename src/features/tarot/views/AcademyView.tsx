@@ -26,6 +26,7 @@ import { AchievementsSection } from "./AchievementsSection";
 import { LightningQuizPanel } from "./LightningQuizPanel";
 import { TripleSpreadQuizPanel } from "./TripleSpreadQuizPanel";
 import { ReversedNineVisualSection } from "./ReversedNineVisualSection";
+import { GoldenDawnDecanLab } from "../components/GoldenDawnDecanLab";
 import {
   AcademyStudyResourcesSection,
   RwsSymbolMotifsSection,
@@ -77,7 +78,7 @@ function pickQuizIndex(length: number, seed: number, randomOrder: boolean): numb
   return h;
 }
 
-type AcademySection = "structure" | "spreads" | "practice" | "flashcards" | "quiz" | "achievements";
+type AcademySection = "structure" | "spreads" | "practice" | "decans" | "flashcards" | "quiz" | "achievements";
 type QuizPool = "all" | "major" | "minor";
 
 const MISTAKE_STORAGE_KEY = "genshu_tarot_academy_mistakes_v1";
@@ -90,6 +91,7 @@ const SECTION_TABS: Array<{
   { id: "structure", label: "牌組結構", icon: Layers },
   { id: "spreads", label: "牌陣資源", icon: Compass },
   { id: "practice", label: "正逆心法", icon: Sparkles },
+  { id: "decans", label: "旬度尊貴", icon: Compass },
   { id: "flashcards", label: "記憶翻卡", icon: BrainCircuit },
   { id: "quiz", label: "互動測驗", icon: HelpCircle },
   { id: "achievements", label: "成就殿堂", icon: Trophy },
@@ -1001,6 +1003,9 @@ export function AcademyView() {
 
       {/* Section 3: Visual 9 Reversed Methods & Interactive Elemental Dignity Lab */}
       {section === "practice" && <ReversedNineVisualSection />}
+
+      {/* Section 3.5: Golden Dawn 36 Decans Wheel & 78-Card Elemental Dignities Engine */}
+      {section === "decans" && <GoldenDawnDecanLab />}
 
       {/* Section 4: 3D Spaced-Repetition Flashcard Lab (Leitner 5-Box SRS) */}
       {section === "flashcards" && (

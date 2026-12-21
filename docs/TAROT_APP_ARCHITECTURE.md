@@ -18,7 +18,8 @@ src/features/tarot/
 │   ├── academyQuizDB.ts          # 102 題長度平衡 11 模式認證題庫、三階公正給分與確定性洗牌
 │   ├── achievements.ts           # 24 枚成就勳章、10 段 XP 等級、每日修煉任務與 0–100 精通指數
 │   ├── flashcardSRS.ts           # 5 箱 Leitner/SM-2 間隔記憶排程與答錯自動回流 Box 0
-│   └── lunarRitual.ts            # 離線月相與四時辰聖殿問候運算
+│   ├── lunarRitual.ts            # 離線月相與四時辰聖殿問候運算
+│   └── goldenDawnDecansDB.ts     # 黃金黎明 36 旬度完整資料與 78 張真牌三牌元素尊貴引擎
 ├── platform/                     # Web / PWA / Capacitor 跨平台適配層
 │   ├── types.ts                  # Storage / Haptics / Share / Audio / AstroBridge 統一介面
 │   ├── capacitorBridge.ts        # Capacitor 執行環境偵測與原生插件安全掛鉤（無插件時自動降級）
@@ -45,7 +46,8 @@ src/features/tarot/
 │   ├── PhysicalReadingLoggerPanel.tsx # 實體牌手動錄入面板（78 張搜尋、正逆位、實體牌組標籤）
 │   ├── FreeformTabletopStudio.tsx # 自由桌面直覺抽牌（逐張抽牌、一鍵抽補牌、整桌存日誌）
 │   ├── InteractiveCardFan.tsx     # 弧形扇面選牌與洗牌切牌互動元件（鍵盤支援＋降動效無障礙）
-│   └── CardComparisonPanel.tsx    # 雙牌並列對照與四元素張力互動實驗室
+│   ├── CardComparisonPanel.tsx    # 雙牌並列對照與四元素張力互動實驗室
+│   └── GoldenDawnDecanLab.tsx     # 36 旬度互動黃道輪盤與三牌元素尊貴實戰引擎
 │   └── SettingsDrawer.tsx        # 偏好設定、Supabase Auth（Google/Apple/Email）、法務直達與兩段清除本機資料
 └── app/
     ├── standaloneConfig.ts       # 子品牌常數、Icon 路徑與 Capacitor 打包配置
