@@ -161,12 +161,12 @@ function TarotAppShellInner() {
         <div
           className={
             mode === "standalone"
-              ? "max-w-6xl mx-auto h-14 px-3 sm:px-6 flex items-center justify-between gap-2"
-              : "w-full flex items-center justify-between gap-2"
+              ? "max-w-6xl mx-auto h-[60px] px-3 sm:px-6 flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] gap-2.5"
+              : "w-full flex items-center justify-between gap-2.5"
           }
         >
-          {/* Left: Pure Sovereign Brand (New Standalone User) OR Seamless Parent-Child Switcher */}
-          <div className="flex items-center gap-2 min-w-0 shrink-0">
+          {/* Left: Pure Sovereign Brand OR Seamless Parent-Child Switcher */}
+          <div className="flex items-center gap-2 min-w-0 justify-self-start">
             {hasParentHost ? (
               <>
                 <AppSwitcherMenu mode={mode} />
@@ -174,9 +174,9 @@ function TarotAppShellInner() {
                   <a
                     href="/home"
                     title="返回 GENSHU 玄樞主站"
-                    className="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] text-[12px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:border-[var(--border-strong)] transition-colors shrink-0"
+                    className="hidden 2xl:inline-flex items-center gap-1.5 px-2.5 h-8 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)]/80 text-[12px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:border-[var(--border-strong)] transition-colors whitespace-nowrap shrink-0"
                   >
-                    <BrandEmblem size={18} kiln="flagship" />
+                    <BrandEmblem size={16} kiln="flagship" />
                     玄樞主站
                   </a>
                 )}
@@ -186,7 +186,7 @@ function TarotAppShellInner() {
                 type="button"
                 onClick={() => setActiveTab("today")}
                 aria-label="GENSHU | TAROT 返回今日首頁"
-                className="inline-flex items-center py-1 min-h-[40px] rounded-xl text-left touch-manipulation"
+                className="inline-flex items-center py-1 min-h-[40px] rounded-xl text-left touch-manipulation shrink-0"
               >
                 <span className="sm:hidden">
                   <TarotLogo variant="compact" size="sm" />
@@ -198,10 +198,10 @@ function TarotAppShellInner() {
             )}
           </div>
 
-          {/* Center: Desktop 5-Tab Navigation */}
+          {/* Center: Single-Line Mathematically Centered Desktop 5-Tab Navigation */}
           <nav
             aria-label="GENSHU | TAROT 主導覽"
-            className="hidden md:flex items-center gap-1 rounded-xl bg-[var(--bg-card-elevated)] p-1 border border-[var(--border-subtle)]"
+            className="hidden md:flex items-center gap-0.5 rounded-xl bg-[var(--bg-card-elevated)]/90 p-1 border border-[var(--border-subtle)] shrink-0 justify-self-center"
           >
             {NAV_ITEMS.map((item) => {
               const Icon = item.icon;
@@ -211,146 +211,144 @@ function TarotAppShellInner() {
                   key={item.id}
                   type="button"
                   onClick={() => setActiveTab(item.id)}
-                  className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-[13px] font-medium transition-colors ${
+                  aria-current={active ? "page" : undefined}
+                  className={`inline-flex items-center justify-center gap-1.5 h-8 px-2.5 lg:px-3.5 rounded-lg text-[13px] font-medium whitespace-nowrap shrink-0 transition-all duration-150 touch-manipulation ${
                     active
-                      ? "bg-[#284664] text-[#f7f2e8] border border-[#c9a66b]/45"
+                      ? "bg-[#284664] text-[#f7f2e8] border border-[#c9a66b]/55 shadow-xs"
                       : "text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card)] border border-transparent"
                   }`}
                 >
-                  <Icon className="w-3.5 h-3.5" />
-                  {item.label}
+                  <Icon className={`w-3.5 h-3.5 shrink-0 ${active ? "text-[#c9a66b]" : ""}`} />
+                  <span>{item.label}</span>
                 </button>
               );
             })}
           </nav>
 
-          {/* Right: Clean Single-Row Utility Controls */}
-          <div className="flex items-center gap-1.5 shrink-0">
-            {/* 1-Tap Healing Soundscape Toggle */}
-            <button
-              type="button"
-              onClick={toggleAmbient}
-              aria-label={ambientPlaying ? "關閉療癒背景音樂" : "開啟療癒背景音樂"}
-              title={
-                ambientPlaying
-                  ? `正在播放：${activeTrackLabel}（點擊靜音）`
-                  : `開啟療癒背景音樂（${activeTrackLabel}）`
-              }
-              className={`relative inline-flex items-center justify-center gap-1.5 h-9 min-w-[36px] px-2 sm:px-2.5 rounded-xl border text-[12.5px] font-medium transition-colors touch-manipulation ${
-                ambientPlaying
-                  ? "border-[var(--accent-starlight)] bg-[var(--accent-starlight-bg)] text-[var(--accent-starlight)]"
-                  : "border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:border-[var(--border-strong)]"
-              }`}
-            >
-              {ambientPlaying ? (
-                <Volume2 className="w-4 h-4" />
-              ) : (
-                <VolumeX className="w-4 h-4" />
-              )}
-              {ambientPlaying && (
-                <span
-                  className="sm:hidden absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-[#b04038]"
-                  aria-hidden="true"
-                />
-              )}
-              <span className="hidden xl:inline">
-                {ambientPlaying ? activeTrackLabel : "靜心音樂"}
-              </span>
-            </button>
-
-            {/* Standalone Mode: Web Google Account Button (Hidden in Native Capacitor to satisfy Apple 4.8) + Desktop Theme Toggle */}
-            {mode === "standalone" && (
-              <>
-                {!platform.isNative && (
-                  session.user ? (
-                    <button
-                      type="button"
-                      onClick={() => setAccountDialogOpen(true)}
-                      title={`已登入 ${session.user.name} · 管理 Google 帳號與雲端同步`}
-                      className="inline-flex items-center gap-1.5 h-9 pl-1.5 pr-2 sm:pr-2.5 rounded-xl border border-[var(--accent-starlight)]/45 bg-[var(--bg-card-elevated)] hover:border-[var(--accent-starlight)] text-[12.5px] font-medium text-[var(--text-main)] transition-colors touch-manipulation"
-                    >
-                      {session.user.picture && !avatarBroken ? (
-                        <img
-                          src={session.user.picture}
-                          alt={session.user.name}
-                          referrerPolicy="no-referrer"
-                          onError={() => setAvatarBroken(true)}
-                          className="w-6 h-6 rounded-full object-cover border border-[var(--border-strong)]"
-                        />
-                      ) : (
-                        <span className="w-6 h-6 rounded-full bg-[#284664] text-[#f7f2e8] text-[11px] font-semibold flex items-center justify-center">
-                          {userInitial}
-                        </span>
-                      )}
-                      <span className="hidden sm:inline max-w-[82px] truncate">
-                        {session.user.name}
-                      </span>
-                      <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-jade)]" />
-                    </button>
-                  ) : session.loaded ? (
-                    <button
-                      type="button"
-                      onClick={() => setAccountDialogOpen(true)}
-                      aria-label="登入 Google 帳號"
-                      title="登入 Google 帳號與雲端同步"
-                      className="inline-flex items-center justify-center gap-1.5 h-9 min-w-[36px] px-2 sm:px-2.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] hover:border-[var(--accent-starlight)] text-[12.5px] font-medium text-[var(--text-main)] transition-colors touch-manipulation"
-                    >
-                      <LogIn className="w-4 h-4 sm:w-3.5 sm:h-3.5 text-[var(--accent-starlight)]" />
-                      <span className="hidden sm:inline">登入</span>
-                    </button>
-                  ) : (
-                    <span
-                      aria-busy="true"
-                      className="w-9 sm:w-14 h-9 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)]/65 animate-pulse"
-                    />
-                  )
-                )}
-
-                <button
-                  type="button"
-                  onClick={toggleTheme}
-                  aria-label={isInkTheme ? "切換至汝窯素宣（淺色）" : "切換至松煙墨硯（深色）"}
-                  title={isInkTheme ? "切換至汝窯素宣（淺色）" : "切換至松煙墨硯（深色）"}
-                  className="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] hover:text-[var(--accent-starlight)] hover:border-[var(--border-strong)] transition-colors"
-                >
-                  {isInkTheme ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-                </button>
-              </>
-            )}
-
-            {/* Embedded Mode: Clean 1-Tap Fullscreen Pop-Out (Preserves Parent Return Bridge) */}
+          {/* Right: Grouped Segmented Utility Cluster + Primary Account Pill */}
+          <div className="flex items-center gap-2 shrink-0 justify-self-end">
+            {/* Embedded Mode: Clean 1-Tap Fullscreen Pop-Out */}
             {mode === "embedded" && (
               <a
                 href={TAROT_APP_CONFIG.standaloneFromParentPath}
                 title="以獨立全螢幕塔羅 APP 模式開啟"
-                className="hidden sm:inline-flex items-center gap-1.5 h-9 px-2.5 rounded-xl border border-[var(--border-strong)] bg-[var(--accent-starlight-bg)] text-[12px] font-medium text-[var(--accent-starlight)] hover:opacity-85 transition-opacity"
+                className="hidden sm:inline-flex items-center gap-1.5 h-9 px-2.5 rounded-xl border border-[var(--border-strong)] bg-[var(--accent-starlight-bg)] text-[12px] font-medium text-[var(--accent-starlight)] hover:opacity-85 transition-opacity whitespace-nowrap shrink-0"
               >
-                <Maximize2 className="w-3.5 h-3.5" />
-                全螢幕 APP
+                <Maximize2 className="w-3.5 h-3.5 shrink-0" />
+                全螢幕
               </a>
             )}
 
-            {mode === "standalone" && (
+            {/* Unified Utility Icon Bar (Soundscape · Theme · Focus · Settings) */}
+            <div className="inline-flex items-center gap-0.5 p-0.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)]/90">
               <button
                 type="button"
-                onClick={toggleFocusMode}
-                aria-label="進入沉浸專注模式"
-                title="沉浸專注模式（隱藏導覽列專心抽牌與閱讀）"
-                className="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] hover:text-[var(--accent-starlight)] hover:border-[var(--border-strong)] transition-colors touch-manipulation"
+                onClick={toggleAmbient}
+                aria-label={ambientPlaying ? "關閉療癒背景音樂" : "開啟療癒背景音樂"}
+                title={
+                  ambientPlaying
+                    ? `正在播放：${activeTrackLabel}（點擊靜音）`
+                    : `開啟療癒背景音樂（${activeTrackLabel}）`
+                }
+                className={`relative inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors touch-manipulation ${
+                  ambientPlaying
+                    ? "bg-[var(--accent-starlight-bg)] text-[var(--accent-starlight)]"
+                    : "text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card)]"
+                }`}
               >
-                <Eye className="w-4 h-4" />
+                {ambientPlaying ? (
+                  <Volume2 className="w-4 h-4" />
+                ) : (
+                  <VolumeX className="w-4 h-4" />
+                )}
+                {ambientPlaying && (
+                  <span
+                    className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-[#3c6e67]"
+                    aria-hidden="true"
+                  />
+                )}
               </button>
-            )}
 
-            <button
-              type="button"
-              onClick={() => setSettingsOpen(true)}
-              aria-label="開啟 GENSHU | TAROT 設定"
-              className="inline-flex items-center justify-center gap-1.5 h-9 min-w-[36px] px-2 sm:px-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] text-[12.5px] text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:border-[var(--border-strong)] transition-colors touch-manipulation"
-            >
-              <Settings className="w-4 h-4" />
-              <span className="hidden sm:inline">設定</span>
-            </button>
+              {mode === "standalone" && (
+                <>
+                  <button
+                    type="button"
+                    onClick={toggleTheme}
+                    aria-label={isInkTheme ? "切換至汝窯素宣（淺色）" : "切換至松煙墨硯（深色）"}
+                    title={isInkTheme ? "切換至汝窯素宣（淺色）" : "切換至松煙墨硯（深色）"}
+                    className="hidden sm:inline-flex items-center justify-center w-8 h-8 rounded-lg text-[var(--text-secondary)] hover:text-[var(--accent-starlight)] hover:bg-[var(--bg-card)] transition-colors touch-manipulation"
+                  >
+                    {isInkTheme ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={toggleFocusMode}
+                    aria-label="進入沉浸專注模式"
+                    title="沉浸專注模式（隱藏導覽列專心抽牌與閱讀）"
+                    className="hidden sm:inline-flex items-center justify-center w-8 h-8 rounded-lg text-[var(--text-secondary)] hover:text-[var(--accent-starlight)] hover:bg-[var(--bg-card)] transition-colors touch-manipulation"
+                  >
+                    <Eye className="w-4 h-4" />
+                  </button>
+                </>
+              )}
+
+              <button
+                type="button"
+                onClick={() => setSettingsOpen(true)}
+                aria-label="開啟 GENSHU | TAROT 設定"
+                title="偏好設定與牌面顯示"
+                className="inline-flex items-center justify-center w-8 h-8 rounded-lg text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card)] transition-colors touch-manipulation"
+              >
+                <Settings className="w-4 h-4" />
+              </button>
+            </div>
+
+            {/* Standalone Mode: Primary Google Account / Sign-In Pill (Hidden in Native Capacitor to satisfy Apple 4.8) */}
+            {mode === "standalone" && !platform.isNative && (
+              session.user ? (
+                <button
+                  type="button"
+                  onClick={() => setAccountDialogOpen(true)}
+                  title={`已登入 ${session.user.name} · 管理 Google 帳號與雲端同步`}
+                  className="inline-flex items-center gap-1.5 h-9 pl-1.5 pr-2 sm:pr-2.5 rounded-xl border border-[var(--accent-starlight)]/45 bg-[var(--bg-card-elevated)] hover:border-[var(--accent-starlight)] text-[12.5px] font-medium text-[var(--text-main)] transition-colors whitespace-nowrap shrink-0 touch-manipulation"
+                >
+                  {session.user.picture && !avatarBroken ? (
+                    <img
+                      src={session.user.picture}
+                      alt={session.user.name}
+                      referrerPolicy="no-referrer"
+                      onError={() => setAvatarBroken(true)}
+                      className="w-6 h-6 rounded-full object-cover border border-[var(--border-strong)] shrink-0"
+                    />
+                  ) : (
+                    <span className="w-6 h-6 rounded-full bg-[#284664] text-[#f7f2e8] text-[11px] font-semibold flex items-center justify-center shrink-0">
+                      {userInitial}
+                    </span>
+                  )}
+                  <span className="hidden xl:inline max-w-[82px] truncate">
+                    {session.user.name}
+                  </span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-jade)] shrink-0" />
+                </button>
+              ) : session.loaded ? (
+                <button
+                  type="button"
+                  onClick={() => setAccountDialogOpen(true)}
+                  aria-label="登入 Google 帳號"
+                  title="登入 Google 帳號與雲端同步"
+                  className="inline-flex items-center justify-center gap-1.5 h-9 px-2.5 sm:px-3 rounded-xl border border-[#c9a66b]/50 bg-[#284664] hover:bg-[#315477] text-[12.5px] font-medium text-[#f7f2e8] transition-colors whitespace-nowrap shrink-0 touch-manipulation"
+                >
+                  <LogIn className="w-3.5 h-3.5 text-[#c9a66b] shrink-0" />
+                  <span className="hidden sm:inline">登入</span>
+                </button>
+              ) : (
+                <span
+                  aria-busy="true"
+                  className="w-9 sm:w-16 h-9 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)]/65 animate-pulse shrink-0"
+                />
+              )
+            )}
           </div>
         </div>
 

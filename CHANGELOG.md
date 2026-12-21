@@ -1,5 +1,11 @@
 # Changelog
 
+## [v12.236] — 2026-12-21
+- **頂部導航欄 UI/UX 重構（`src/features/tarot/app/TarotAppShell.tsx`）**：
+  - 徹底修復桌面／筆電寬度下中央五分頁（今日／占卜／牌典／學院／日誌）因空間擠壓導致文字直排折行並撐出頂欄邊界的問題：全分頁補齊 `whitespace-nowrap shrink-0`、調整頂欄高度為 `60px`，並於 `lg:` 以上改採三欄網格（`grid-cols-[1fr_auto_1fr]`）讓主導覽膠囊永遠精準置中。
+  - 簡化右側視覺雜訊：將原本 5 顆零散外框按鈕收斂為「單一整合工具膠囊（療癒聲景、日夜主題、沉浸模式、設定）」＋「主視覺登入／帳號同步膠囊」，並將冗餘的獨立「玄樞主站」按鈕延後至 `2xl:` 顯示（`md–xl` 透過左側品牌切換選單直達）。
+  - 版本同步：`package.json` 升版至 `12.1.226`，Service Worker 升版至 `v72`。
+
 ## [v12.235] — 2026-12-21
 - **78 張牌實踐與陰影覺察資料庫（`src/features/tarot/core/tarotAffirmationShadowDB.ts`）**：借鏡 Biddy Tarot 與 Benebell Wen《Holistic Tarot》結構，為全部 78 張偉特牌建立專屬「每日肯定語、正位落地行動、逆位修復微調、陰影覺察提問」資料庫（Zero-Emoji，78/78 全覆蓋），並匯出至 `src/features/tarot/core/index.ts`。
 - **牌義詳情頁全面升級（`src/features/tarot/views/AtlasView.tsx`）**：
