@@ -232,7 +232,8 @@ export async function run({ assert, test }) {
     let firstInput = null;
     let firstSnapshot = null;
 
-    for (let i = 0; i < 100; i++) {
+    const FUZZ_COUNT = Math.max(10, Math.min(100, Number(process.env.FUZZ_COUNT) || 100));
+    for (let i = 0; i < FUZZ_COUNT; i++) {
       const year = 1930 + Math.floor(rand() * 96); // 1930..2025
       const month = 1 + Math.floor(rand() * 12);
       const day = 1 + Math.floor(rand() * 28);
