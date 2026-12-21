@@ -164,7 +164,7 @@ export function GoldenDawnDecanLab() {
               黃金黎明 36 旬度黃道對應輪
             </h2>
             <p className="text-[13px] text-[var(--text-secondary)] mt-0.5 leading-relaxed">
-              依《Book T》與《Liber 777》將黃道 360° 劃為 36 旬（每 10° 對應一張小阿爾克那 2–10 與一顆迦勒底守護星），點擊輪盤任一扇區即可聯動檢視星座與行星大牌。
+              依《Book T》與《Liber 777》將黃道 360° 劃為 36 旬，每 10° 對應一張小阿爾克那 2–10 與一顆迦勒底守護星。
             </p>
           </div>
           <button
@@ -386,7 +386,7 @@ export function GoldenDawnDecanLab() {
             {/* 3-Card Golden Dawn Lineage: Sign Major -> Decan Pip -> Planet Major */}
             <div className="pt-3 border-t border-[var(--border-subtle)] space-y-2">
               <div className="text-[12px] font-semibold text-[var(--text-muted)]">
-                本旬星象大牌聯動鏈（點擊可直達牌典）
+                本旬星象大牌聯動
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 {[

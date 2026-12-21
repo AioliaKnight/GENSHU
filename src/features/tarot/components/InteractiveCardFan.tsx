@@ -19,7 +19,7 @@ export function InteractiveCardFan({
   cardCount = 11,
   compact = false,
   disabled = false,
-  label = "憑直覺點選或以左右方向鍵挑選一張牌",
+  label = "憑直覺挑選一張牌",
   onPickCard,
   onShuffle,
 }: InteractiveCardFanProps) {

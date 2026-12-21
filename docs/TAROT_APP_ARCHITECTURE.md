@@ -200,3 +200,4 @@ export default config;
 - **v12.237（精簡依賴＋子 APP 登入精準回跳）**：移除未用 `@vercel/otel`／`@opentelemetry/api-logs`；Supabase OAuth 改採 `genshu_auth_return_to` Cookie＋精準 `/auth/callback`＋`proxy.ts` `/?code=` 防護，確保於 `/tarot-app` 登入後原路返回不跳回主站。
 - **v12.238（文案去技術化與移除開源來源顯示）**：移除學院資源區所有 GitHub 開源來源條目與連結，僅保留經典書單；全站 UI 移除 JSON／CSV／Markdown／SRS／演算法／引擎等系統技術詞彙。
 - **v12.239（聚焦經典牌陣工作台）**：移除 `CustomSpreadStudio.tsx` 與 `FreeformTabletopStudio.tsx` 及其模式切換條，占卜分頁直達經典 10 大牌陣工作台。
+- **v12.240（靈獸 UI/UX 精煉與全站去冗餘文案）**：重構 `TarotMascotCompanion` 移除底部冗餘說明列並改為分段切換膠囊；全面精簡 11 個塔羅頁面與組件中的操作教學贅字。

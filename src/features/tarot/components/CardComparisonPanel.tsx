@@ -108,7 +108,7 @@ export function CardComparisonPanel({
             雙牌並列對照與元素互動
           </h3>
           <p className="text-[12.5px] text-[var(--text-secondary)] mt-0.5">
-            直接點擊任一張牌面即可 180° 翻轉切換正／逆位，快速比較兩張牌的張力、極性與陰影差異。
+            並排對照兩張牌的元素張力、正逆極性與陰影差異。
           </p>
         </div>
         <div className="flex items-center gap-1.5 shrink-0">

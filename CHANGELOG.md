@@ -1,5 +1,10 @@
 # Changelog
 
+## [v12.240] — 2026-12-21
+- **靈獸伴讀 UI/UX 精煉（`TarotMascotCompanion.tsx`）**：刪除「點一下換姿勢與靈感小語」與「與主站靈獸同步」冗餘說明列，改以精簡分段切換膠囊（玄狐／樞鶴／曜猊）與右側小巧換句／收合圖示呈現，點選靈獸圖或語錄本身即可互動換姿勢與小語；同步移除語錄中 `Box 0`、`XP` 等技術／遊戲化詞彙。
+- **全站頁面與組件去冗餘文案**：全面清理 `JournalView`、`AchievementsSection`、`AcademyView`、`AcademyResourcesLab`、`FlashcardLabSection`、`ReversedNineVisualSection`、`CardComparisonPanel`、`GoldenDawnDecanLab`、`InteractiveCardFan`、`QuickYesNoOracleCard` 與 `PhysicalReadingLoggerPanel` 中的「點擊直達牌典」、「點擊可快速篩選」、「點此切換」等重複提示字眼，讓畫面更純淨聚焦。
+- **版本同步**：`package.json` 升版至 `12.1.230`，Service Worker 升版至 `v76`。
+
 ## [v12.239] — 2026-12-21
 - **移除自訂牌陣與自由桌面功能及組件**：刪除 `CustomSpreadStudio.tsx`、`FreeformTabletopStudio.tsx` 與 `TarotAppShell.tsx` 內占卜模式切換條，讓「占卜」分頁回歸純粹專注的經典 10 大牌陣工作台，並清理 `SettingsDrawer.tsx` 對應殘留鍵值。
 - **版本同步**：`package.json` 升版至 `12.1.229`，Service Worker 升版至 `v75`。

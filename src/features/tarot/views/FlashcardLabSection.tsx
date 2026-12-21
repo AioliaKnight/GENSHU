@@ -263,7 +263,7 @@ export function FlashcardLabSection({
                 ) : (
                   <ListOrdered className="w-3.5 h-3.5" />
                 )}
-                {randomOrder ? "隨機出現（已開啟）" : "順序出現（點此切換隨機）"}
+                {randomOrder ? "隨機出題" : "順序出題"}
               </button>
 
               {randomOrder && queue.length > 1 && (

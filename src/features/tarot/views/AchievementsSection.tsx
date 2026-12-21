@@ -413,7 +413,7 @@ export function AchievementsSection({
       <div className="surface-card rounded-2xl p-4 sm:p-5 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h4 className="text-[15.5px] font-serif-editorial font-semibold text-[var(--text-main)]">
-            78 張牌組熟練度圖譜（點擊直達牌典）
+            78 張牌組熟練度圖譜
           </h4>
           <div className="flex items-center gap-3 text-[11px] text-[var(--text-muted)]">
             <span className="inline-flex items-center gap-1">

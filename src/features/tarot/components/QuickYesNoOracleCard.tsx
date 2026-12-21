@@ -118,7 +118,7 @@ export function QuickYesNoOracleCard() {
         <InteractiveCardFan
           cardCount={9}
           compact
-          label="默念問題後，點擊扇形中感應最強的一張牌"
+          label="默念問題，憑直覺抽一張牌"
           onPickCard={() => handleQuickDraw()}
           onShuffle={() => {
             if (settings.enableSound) platform.playTone("breath");

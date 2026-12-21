@@ -46,7 +46,7 @@ export function RwsSymbolMotifsSection() {
             1909 偉特圖像密碼庫
           </div>
           <h3 className="text-[15.5px] font-serif-editorial font-semibold text-[var(--text-main)] mt-0.5">
-            八大跨牌高頻象徵符號（點擊牌面直達原典）
+            八大跨牌高頻象徵符號
           </h3>
         </div>
         <span className="tag-slip text-[11px]">看懂畫作就能免死背</span>

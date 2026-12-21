@@ -465,7 +465,7 @@ export function ReversedNineVisualSection() {
                 逆位解讀九式・實圖視覺對照
               </h3>
               <p className="text-[12px] text-[var(--text-muted)] mt-0.5">
-                點擊任一張 1909 偉特牌面即可 180° 翻轉對照，直觀感受能量與畫面變化
+                翻轉 1909 偉特牌面，直觀對照正逆能量與畫面變化
               </p>
             </div>
             <button
@@ -728,7 +728,7 @@ export function ReversedNineVisualSection() {
                 完整 10 組雙元素交互全圖鑑（含同源、相助、對立與中性轉化）
               </h4>
               <p className="text-[12px] text-[var(--text-muted)] mt-0.5">
-                涵蓋四元素全部 10 種組合，點擊右側實圖可直達牌典對照
+                涵蓋四元素全部 10 種組合與實牌對照
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-1.5">

@@ -562,8 +562,8 @@ export function JournalView() {
               <div className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[var(--text-main)]">
                 <Repeat className="w-3.5 h-3.5 text-[#b04038]" />
                 {stats.stalkerCards.length > 0
-                  ? "重複顯現牌（Stalker Cards · 點擊查牌典）"
-                  : "最常抽到的牌面（點擊查牌典）"}
+                  ? "重複顯現牌"
+                  : "最常抽到的牌面"}
               </div>
               {stats.stalkerCards.length > 0 && (
                 <span className="text-[11px] font-medium text-[#b04038] bg-[#b04038]/10 px-2 py-0.5 rounded-full tabular-nums">
@@ -655,7 +655,7 @@ export function JournalView() {
                 近 12 週練習熱度日曆（活躍 {heatmapData.activeDays} 天）
               </div>
               <div className="flex items-center gap-2 text-[11.5px] text-[var(--text-muted)]">
-                {selectedDateKey ? (
+                {selectedDateKey && (
                   <button
                     type="button"
                     onClick={() => setSelectedDateKey(null)}
@@ -663,8 +663,6 @@ export function JournalView() {
                   >
                     篩選日期：{selectedDateKey} ×
                   </button>
-                ) : (
-                  <span>點擊有紀錄的日期可快速篩選</span>
                 )}
               </div>
             </div>

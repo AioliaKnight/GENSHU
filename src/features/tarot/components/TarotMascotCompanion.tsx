@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
-import { ChevronDown, ChevronUp, Sparkles } from "lucide-react";
+import { ChevronDown, ChevronUp, RefreshCw, Sparkles } from "lucide-react";
 import {
   GENSHU_MASCOT_TRIO,
   type MascotId,
@@ -117,13 +117,13 @@ const TAB_WHISPERS: Record<TarotAppTab, Record<MascotId, readonly string[]>> = {
   academy: {
     xuanhu: [
       "咻咻～看本狐轉扇助陣！三牌敘事與雙牌組合若抓到合理切入點，都會給茶金肯定喔。",
-      "嚶嗚，答錯的牌會自動排進記憶翻卡 Box 0，多翻兩輪就能把盲區徹底練熟！",
+      "嚶嗚，答錯的牌會自動排進記憶翻卡待複習清單，多翻兩輪就能把盲區徹底練熟！",
       "嗷嗚！連對的時候別太得意，每題選項長度都已校正平衡，要靠真功夫看懂牌意。",
     ],
     shuhe: [
       "啾啾～銅鈴一響，開考大吉！先做幾張記憶翻卡熱身，再挑戰三牌敘事會更順手。",
       "嘎咕！逆位解讀九式跟元素尊貴都是進階高分關鍵，答完記得順便看解析小卡片。",
-      "噗嚕噗嚕，每次練習累積的 XP 都會記在成就殿堂裡，本鶴替你敲鈴見證每一階段突破！",
+      "噗嚕噗嚕，每次練習累積的積分都會記在成就殿堂裡，本鶴替你敲鈴見證每一階段突破！",
     ],
     yaoni: [
       "汪嗚！小猊舉起星辰牌幫你加油！就算選到『合理但未全面』也不會算錯、照樣保連對喔。",
@@ -267,32 +267,32 @@ export function TarotMascotCompanion({ activeTab }: { activeTab: TarotAppTab }) 
   return (
     <section
       aria-label="玄樞三靈獸塔羅伴讀"
-      className="mt-6 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)]/90 px-3.5 py-3 sm:px-4 sm:py-3.5 transition-colors"
+      className="mt-6 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)]/95 px-3.5 py-3 sm:px-4 sm:py-3.5 transition-colors"
     >
-      <div className="flex items-start gap-3">
+      <div className="flex items-center gap-3.5">
         {/* Interactive Mascot Sprite */}
         <button
           type="button"
           onClick={handlePoke}
-          title={`輕點與${mascot.nameZh}互動換姿勢`}
-          className="relative shrink-0 w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-2xl border border-[#c9a66b]/35 bg-[var(--bg-reading-well)] flex items-center justify-center overflow-hidden hover:border-[#c9a66b]/70 transition-all touch-manipulation group"
+          aria-label={`與${mascot.nameZh}互動`}
+          className="relative shrink-0 w-16 h-16 sm:w-[70px] sm:h-[70px] rounded-2xl border border-[#c9a66b]/40 bg-[var(--bg-reading-well)] flex items-center justify-center overflow-hidden hover:border-[#c9a66b]/80 active:scale-[0.97] transition-all touch-manipulation group"
         >
           <img
             src={activeSprite}
-            alt={`${mascot.nameZh}塔羅陪伴`}
-            width={68}
-            height={68}
-            className={`w-14 h-14 sm:w-16 sm:h-16 object-contain transition-transform duration-300 ${
+            alt={mascot.nameZh}
+            width={64}
+            height={64}
+            className={`w-14 h-14 sm:w-[62px] sm:h-[62px] object-contain transition-transform duration-300 ${
               isBouncing ? "-translate-y-1.5 scale-105" : "group-hover:scale-105"
             }`}
           />
         </button>
 
-        {/* Whisper & Controls */}
+        {/* Whisper & Compact Controls */}
         <div className="flex-1 min-w-0 space-y-1.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-1.5 min-w-0">
-              <span className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#284664] dark:text-[#8bb4db]">
+              <span className="inline-flex items-center gap-1 text-[12.5px] font-semibold text-[#284664] dark:text-[#8bb4db]">
                 <Sparkles className="w-3.5 h-3.5 text-[#c9a66b] shrink-0" />
                 {mascot.nameZh}
               </span>
@@ -302,28 +302,39 @@ export function TarotMascotCompanion({ activeTab }: { activeTab: TarotAppTab }) 
             </div>
 
             <div className="flex items-center gap-1">
-              {MASCOT_ORDER.map((id) => {
-                const item = GENSHU_MASCOT_TRIO[id];
-                const active = id === mascotId;
-                return (
-                  <button
-                    key={id}
-                    type="button"
-                    onClick={() => handleSelectMascot(id)}
-                    className={`px-2 py-0.5 rounded-full text-[11px] font-medium transition-colors touch-manipulation ${
-                      active
-                        ? "bg-[#284664] text-[#f7f2e8] border border-[#284664]"
-                        : "bg-[var(--bg-reading-well)] text-[var(--text-secondary)] border border-[var(--border-subtle)] hover:text-[var(--text-main)]"
-                    }`}
-                  >
-                    {item.nameZh}
-                  </button>
-                );
-              })}
+              <div className="inline-flex items-center gap-0.5 p-0.5 rounded-full bg-[var(--bg-reading-well)] border border-[var(--border-subtle)]">
+                {MASCOT_ORDER.map((id) => {
+                  const item = GENSHU_MASCOT_TRIO[id];
+                  const active = id === mascotId;
+                  return (
+                    <button
+                      key={id}
+                      type="button"
+                      onClick={() => handleSelectMascot(id)}
+                      className={`px-2 py-0.5 rounded-full text-[11px] font-medium transition-colors whitespace-nowrap touch-manipulation ${
+                        active
+                          ? "bg-[#284664] text-[#f7f2e8]"
+                          : "text-[var(--text-secondary)] hover:text-[var(--text-main)]"
+                      }`}
+                    >
+                      {item.nameZh}
+                    </button>
+                  );
+                })}
+              </div>
+              <button
+                type="button"
+                onClick={handlePoke}
+                aria-label="換一句靈獸小語"
+                title="換一句"
+                className="w-6 h-6 inline-flex items-center justify-center rounded-full text-[var(--text-muted)] hover:text-[var(--accent-starlight)] hover:bg-[var(--bg-reading-well)] transition-colors touch-manipulation"
+              >
+                <RefreshCw className="w-3 h-3" />
+              </button>
               <button
                 type="button"
                 onClick={toggleCollapsed}
-                aria-label="收合靈獸伴讀列"
+                aria-label="收合靈獸伴讀"
                 title="收合"
                 className="w-6 h-6 inline-flex items-center justify-center rounded-full text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-reading-well)] transition-colors touch-manipulation"
               >
@@ -332,22 +343,12 @@ export function TarotMascotCompanion({ activeTab }: { activeTab: TarotAppTab }) 
             </div>
           </div>
 
-          <p className="text-[13px] leading-[1.7] text-[var(--text-secondary)]">
+          <p
+            onClick={handlePoke}
+            className="text-[13px] leading-[1.72] text-[var(--text-secondary)] cursor-pointer select-none"
+          >
             {activeWhisper}
           </p>
-
-          <div className="flex items-center justify-between pt-0.5">
-            <button
-              type="button"
-              onClick={handlePoke}
-              className="text-[11.5px] font-medium text-[#3c6e67] dark:text-[#7db3aa] hover:underline touch-manipulation"
-            >
-              點一下換姿勢與靈感小語
-            </button>
-            <span className="text-[10.5px] text-[var(--text-muted)]">
-              與主站靈獸同步
-            </span>
-          </div>
         </div>
       </div>
     </section>
