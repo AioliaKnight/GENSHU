@@ -195,7 +195,7 @@ export function DailyTarotCard({
                 <img
                   src={getTarotArtworkPath(reading.card.id)}
                   alt={reading.card.name}
-                  className={`w-full h-full object-contain ${isReversed ? "rotate-180" : ""}`}
+                  className={`w-full h-full object-cover ${isReversed ? "rotate-180" : ""}`}
                 />
               </div>
             </div>
@@ -236,7 +236,7 @@ export function DailyTarotCard({
                 <img
                   src={getTarotArtworkPath(reading.card.id)}
                   alt={reading.card.name}
-                  className={`w-full h-full object-contain transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  className={`w-full h-full object-cover transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                     isReversed ? "rotate-180" : ""
                   }`}
                   loading="lazy"

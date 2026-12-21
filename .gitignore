@@ -8,3 +8,6 @@ out/
 *.tsbuildinfo
 next-env.d.ts
 *.patch
+
+# High-res 300 DPI Tarot print masters (190MB+ local/archival, excluded from web git bundle)
+print-masters/

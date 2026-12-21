@@ -611,7 +611,7 @@ export function TarotDivinationWorkspace({
               <img
                 src={getTarotArtworkPath(`major-${natalTarot.soulCard.number}`)}
                 alt={natalTarot.soulCard.name}
-                className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" loading="lazy" decoding="async" />
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" decoding="async" />
               <div className="absolute top-1 right-1 p-1 rounded-full bg-black/55 text-[#ece7de] opacity-0 group-hover:opacity-100 transition-opacity">
                 <ZoomIn className="w-3 h-3" />
               </div>
@@ -659,7 +659,7 @@ export function TarotDivinationWorkspace({
               <img
                 src={getTarotArtworkPath(`major-${natalTarot.yearCard.number}`)}
                 alt={natalTarot.yearCard.name}
-                className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" loading="lazy" decoding="async" />
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" decoding="async" />
               <div className="absolute top-1 right-1 p-1 rounded-full bg-black/55 text-[#ece7de] opacity-0 group-hover:opacity-100 transition-opacity">
                 <ZoomIn className="w-3 h-3" />
               </div>
@@ -1317,7 +1317,7 @@ export function TarotDivinationWorkspace({
                 <img
                   src={lightboxCard.src}
                   alt={lightboxCard.title}
-                  className={`w-full aspect-[100/171] object-contain bg-[#0e0d0b] ${lightboxCard.isReversed ? "rotate-180" : ""}`} loading="lazy" decoding="async" />
+                  className={`w-full aspect-[100/171] object-cover bg-[#0e0d0b] ${lightboxCard.isReversed ? "rotate-180" : ""}`} loading="lazy" decoding="async" />
               </div>
               <div className="space-y-0.5">
                 <div className="font-serif-editorial font-bold text-lg text-[#ece7de] tracking-wider">

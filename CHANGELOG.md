@@ -2,6 +2,10 @@
 
 > Active recent releases (`v12.230`–latest). Older historical releases are preserved in [`docs/archive/CHANGELOG_ARCHIVE.md`](./docs/archive/CHANGELOG_ARCHIVE.md).
 
+## [12.275.0] - 2026-12-21
+### Changed
+- **全套 78 張塔羅正面升級為精準 `1:1.71` 滿版高畫質與 300 DPI 印前母版 (`public/tarot/*.jpg`, `src/lib/data/tarot78DB.ts`, 抽牌／牌典元件)**：將 75 張正面原畫以 2K（`1530×2720`）四邊含安全邊界垂直延展重繪（完整保留原版人物姿態、視線、物件與水彩配色），另 3 張（`major-15`／`major-20`／`major-21`）保留原畫無損 300 DPI 出血延展；全數輸出 300 DPI 印刷母版（`898×1488 px`, `76×126 mm`）至本地 `print-masters/tarot/front/`，並由無損母版裁切產生 `900×1539 px`（`1:1.7100`）漸進式網頁 JPEG（`q=78`，總計 `22.7 MB`）；全面恢復滿版 `object-cover` 並更新 `getTarotArtworkPath` 快取參數至 `?v=12275`。
+
 ## [12.274.0] - 2026-12-21
 ### Added
 - **塔羅牌專業印刷與數位雙軌規格架構 (`docs/TAROT_PRINT_SPEC.md`, `scripts/prepare-tarot-print.py`, `print-masters/tarot/`)**：確立國際標準塔羅尺寸規範（成品 `70×120 mm`／四邊出血 `3 mm` → `76×126 mm` @ `300 DPI` `898×1488 px`／安全邊界內縮 `4 mm` → `62×112 mm` `732×1323 px`／刀模圓角 `R=3.5 mm` 參考不預切），並提供自動產生印前母版、三色檢核校樣圖（Bleed／Trim／Safe）與網頁 Trim 裁切檔（`900×1539 px`、`1:1.7100`）之可重複執行管線。

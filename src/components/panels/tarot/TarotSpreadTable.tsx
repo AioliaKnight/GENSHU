@@ -217,7 +217,7 @@ export function TarotSpreadTable({
                 loading="eager"
                 decoding="async"
                 draggable={false}
-                className={`w-full h-full object-contain transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                className={`w-full h-full object-cover transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                   c.isReversed ? "rotate-180" : ""
                 }`}
               />
