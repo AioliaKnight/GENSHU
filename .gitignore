@@ -9,5 +9,5 @@ out/
 next-env.d.ts
 *.patch
 
-# High-res 300 DPI Tarot print masters (190MB+ local/archival, excluded from web git bundle)
-print-masters/
+# Local-only 2K raw Tarot outpaint intermediates (~400MB+); 300 DPI front/ & back/ masters are tracked
+print-masters/tarot/raw-2k/
