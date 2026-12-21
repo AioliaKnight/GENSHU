@@ -201,3 +201,9 @@ export default config;
 - **v12.238（文案去技術化與移除開源來源顯示）**：移除學院資源區所有 GitHub 開源來源條目與連結，僅保留經典書單；全站 UI 移除 JSON／CSV／Markdown／SRS／演算法／引擎等系統技術詞彙。
 - **v12.239（聚焦經典牌陣工作台）**：移除 `CustomSpreadStudio.tsx` 與 `FreeformTabletopStudio.tsx` 及其模式切換條，占卜分頁直達經典 10 大牌陣工作台。
 - **v12.240（靈獸 UI/UX 精煉與全站去冗餘文案）**：重構 `TarotMascotCompanion` 移除底部冗餘說明列並改為分段切換膠囊；全面精簡 11 個塔羅頁面與組件中的操作教學贅字。
+
+- **v12.238–v12.240（去技術化、精簡與純淨化）**：移除學院 8 項 GitHub 開源來源顯示並全面改寫自然中文文案；刪除自訂牌陣（`CustomSpreadStudio.tsx`）與自由桌面（`FreeformTabletopStudio.tsx`），讓占卜分頁回歸經典 10 大牌陣；精煉 `TarotMascotCompanion.tsx`（移除冗餘操作說明列）並清理 11 個組件的重複提示字眼。
+- **v12.241（母子站單一事實來源 SSOT ＋ SEO/GEO 完整串接與自動同步稽核）**：
+  - **單一事實來源（`src/lib/seoRoutes.ts`）**：新增 `SITE_RELEASE_LASTMOD`、`STANDALONE_CHILD_APPS`、`buildTarotAppJsonLd()` 與 `buildTarotCardJsonLd()`，由 `sitemap.ts`、`robots.ts`、`llms.txt`、`llms-full.txt`、`/tarot-app/page.tsx` 與 `/tarot-app/cards/[cardId]/page.tsx` 共用，杜絕日後母子站不同步。
+  - **78 張靜態塔羅牌典頁（`/tarot-app/cards/[cardId]`）＋專屬 OG 圖（`/tarot-app/opengraph-image.tsx`）**：透過 `generateStaticParams` 預渲染 78 張偉特塔羅完整牌義頁（正逆位、愛情事業、是非時機、每日肯定句與陰影提問、黃金黎明 36 旬度、卡巴拉路徑、關聯牌互連與 `Article + DefinedTerm + FAQPage + BreadcrumbList` 結構化資料）。
+  - **自動化防漂移守門員（`npm run sync:audit` → `scripts/audit-architecture-sync.mjs`）**：已納入 `npm run verify`，每次建置自動驗證 SSOT 匯出與消費端、78/78 實踐庫、36/36 旬度庫、零 Emoji 與零開源來源外洩政策。

@@ -1,11 +1,15 @@
 import { BRAND_IDENTITY } from "@/lib/brand";
 import { KB_MANIFEST } from "@/lib/data/kbManifest.generated";
 import { PLAIN_TERM_GLOSSARY } from "@/lib/data/siteWideLexiconDB";
-import { LANDING_GEO_FAQS, STUDIO_ROUTES } from "@/lib/seoRoutes";
+import { TAROT_78_DECK } from "@/features/tarot/core";
+import {
+  LANDING_GEO_FAQS,
+  SITE_URL,
+  STANDALONE_CHILD_APPS,
+  STUDIO_ROUTES,
+} from "@/lib/seoRoutes";
 
 export const dynamic = "force-static";
-
-const SITE_ORIGIN = "https://www.genshu.app";
 
 /**
  * Extended Machine-Readable GEO Specification — `/llms-full.txt`
@@ -20,10 +24,24 @@ export function GET() {
     .join("\n");
 
   const routes = STUDIO_ROUTES.map(
-    (r) => `### ${r.title}\n- URL: ${SITE_ORIGIN}${r.path}\n- Keywords: ${r.keywords.join(", ")}\n- Summary: ${r.description}`
+    (r) => `### ${r.title}\n- URL: ${SITE_URL}${r.path}\n- Keywords: ${r.keywords.join(", ")}\n- Summary: ${r.description}`
   ).join("\n\n");
 
-  const faqs = LANDING_GEO_FAQS.map((item) => `### Q: ${item.q}\nA: ${item.a}`).join("\n\n");
+  const childApps = STANDALONE_CHILD_APPS.map(
+    (app) =>
+      `### ${app.brandName} · ${app.brandNameZh}\n- URL: ${SITE_URL}${app.path}\n- Keywords: ${app.keywords.join(", ")}\n- Summary: ${app.description}`
+  ).join("\n\n");
+
+  const tarotCardDirectory = TAROT_78_DECK.map(
+    (card) =>
+      `- [${card.name}（${card.nameEn}）](${SITE_URL}/tarot-app/cards/${card.id}): ${card.suitLabel} · ${card.element}元素 · ${card.astro}｜正位：${card.uprightKeywords.join("、")}｜逆位：${card.reversedKeywords.join("、")}`
+  ).join("\n");
+
+  const allFaqs = [
+    ...LANDING_GEO_FAQS,
+    ...STANDALONE_CHILD_APPS.flatMap((app) => app.faqs),
+  ];
+  const faqs = allFaqs.map((item) => `### Q: ${item.q}\nA: ${item.a}`).join("\n\n");
 
   const glossary = PLAIN_TERM_GLOSSARY.map(
     (g) => `- **${g.term}（${g.shortTag}）**：${g.plainExplain}`
@@ -31,12 +49,14 @@ export function GET() {
 
   const body = `# ${BRAND_IDENTITY.fullName} — Complete Technical, Philosophical & GEO Citation Specification
 
-- Official URL: ${SITE_ORIGIN}
+- Official URL: ${SITE_URL}
 - Tagline: ${BRAND_IDENTITY.tagline}
 - English Tagline: ${BRAND_IDENTITY.englishTagline}
 - CIS Motto: ${BRAND_IDENTITY.cisMotto}
 - Classical Knowledge Modules: ${KB_MANIFEST.dbFileCount} (${KB_MANIFEST.totalKb} KB, ${KB_MANIFEST.totalLines.toLocaleString()} lines)
 - Canonical Studio Modules: ${STUDIO_ROUTES.length}
+- Standalone Child Apps: ${STANDALONE_CHILD_APPS.length}
+- Static Tarot Card Encyclopedia Pages: ${TAROT_78_DECK.length}
 
 ## Seven Pillars of Destiny (玄樞七階哲學)
 ${sevenPillars}
@@ -44,11 +64,14 @@ ${sevenPillars}
 ## The Five GENSHU Charters
 ${vows}
 
-## Living-Chart Lab (活盤實驗室 — ${SITE_ORIGIN}/living-chart)
+## Living-Chart Lab (活盤實驗室 — ${SITE_URL}/living-chart)
 - **01 · 30-Day 3D Forecast Radar**: Multi-system 30-day timeline blending BaZi, ZiWei, Western transits, and personal rhythm, using plain-language tension tiers (微幅波動 / 變動提醒 / 轉折高峰) with interactive explanations.
 - **02 · 15-Second Daily Pulse & Forecast Ledger**: Lightweight daily check-in paired with pre-registered monthly forecast verification so the model learns which systems align best with the individual user.
 - **03 · 40-Question Psychometric Calibration**: Scenario-based IPIP Big Five (15), Jungian 8-Function binary choices (12), and decision/recovery archetypes (13) — zero abstract sliders, computed 100% locally.
 - **04 · Decision Route Simulator**: Compares proactive breakthrough, steady consolidation, and defensive observation routes before major life or career moves.
+
+## Standalone Child Apps
+${childApps}
 
 ## Plain-Language Glossary (全站白話名詞對照)
 ${glossary}
@@ -70,6 +93,9 @@ ${faqs}
 
 ## Complete Module Directory
 ${routes}
+
+## 78 Rider-Waite Tarot Card Encyclopedia Directory
+${tarotCardDirectory}
 `;
 
   return new Response(body, {

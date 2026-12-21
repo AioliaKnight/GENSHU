@@ -665,3 +665,216 @@ export function buildHomeJsonLd(): Record<string, unknown> {
     ],
   };
 }
+
+/** Deterministic release timestamp shared by sitemap & structured data (SSOT) */
+export const SITE_RELEASE_LASTMOD = new Date("2026-12-21T00:00:00Z");
+
+export interface StandaloneChildAppConfig {
+  id: string;
+  path: string;
+  brandName: string;
+  brandNameZh: string;
+  title: string;
+  description: string;
+  keywords: string[];
+  priority: number;
+  changeFrequency: "daily" | "weekly";
+  faqs: ReadonlyArray<{ q: string; a: string }>;
+}
+
+/**
+ * Single Source of Truth (SSOT) registry for all Standalone Child Apps.
+ * Consumed automatically by sitemap.ts, llms.txt, llms-full.txt, and child-app page metadata.
+ */
+export const STANDALONE_CHILD_APPS: readonly StandaloneChildAppConfig[] = [
+  {
+    id: "tarot-app",
+    path: "/tarot-app",
+    brandName: "GENSHU | TAROT",
+    brandNameZh: "玄樞塔羅",
+    title: "GENSHU | TAROT 玄樞塔羅｜78 張 1909 偉特塔羅占卜、牌典百科、黃金黎明旬度與塔羅學院",
+    description:
+      "獨立靜心塔羅 PWA：完整 78 張 1909 萊德偉特牌面與正逆位牌義、10 款經典牌陣、實體牌紀錄、每日靜心抽牌、36 旬度黃金黎明 Book T 系統與 132 題互動學院測驗。",
+    keywords: [
+      "玄樞塔羅",
+      "GENSHU TAROT",
+      "偉特塔羅線上占卜",
+      "78張塔羅牌義",
+      "塔羅牌陣",
+      "每日塔羅",
+      "黃金黎明旬度",
+      "Book T 塔羅",
+      "塔羅學院測驗",
+      "實體塔羅紀錄",
+    ],
+    priority: 0.95,
+    changeFrequency: "daily",
+    faqs: [
+      {
+        q: "玄樞塔羅（GENSHU | TAROT）與主站 GENSHU · 玄樞有什麼關係？",
+        a: "玄樞塔羅是 GENSHU · 玄樞推出的獨立塔羅靜心子應用，專注於 78 張 1909 萊德偉特牌組占卜、牌典百科、學院測驗與占卜日誌，並可透過同一組 Google 帳號與主站同步雲端紀錄與靈獸陪伴。",
+      },
+      {
+        q: "玄樞塔羅支援實體塔羅牌占卜紀錄嗎？",
+        a: "支援。除了線上洗牌抽牌，也內建實體塔羅牌面輸入與占卜日誌功能，可記錄自己用實體牌組抽出的正逆位牌陣，並即時檢視元素平衡、陰影提醒與過去同張牌的出現脈絡。",
+      },
+      {
+        q: "78 張塔羅牌典包含哪些深度資料？",
+        a: "每張牌皆收錄正逆位關鍵字與解析、愛情與事業指引、是非傾向與時機節奏、每日肯定句與陰影覺察提問、卡巴拉生命之樹路徑對映，以及小阿爾克那 2 至 10 號對應的黃金黎明 36 旬度（Book T）占星系統。",
+      },
+      {
+        q: "玄樞塔羅是否免費？我的占卜日誌會外流嗎？",
+        a: "核心每日抽牌、經典牌陣、78 張完整牌典與塔羅學院測驗皆可免費使用。占卜日誌預設 100% 儲存在本機瀏覽器，登入帳號後才會選擇性同步至你的個人雲端保險箱，絕無廣告追蹤。",
+      },
+    ],
+  },
+] as const;
+
+export function getStandaloneChildApp(id: string): StandaloneChildAppConfig {
+  return STANDALONE_CHILD_APPS.find((app) => app.id === id) ?? STANDALONE_CHILD_APPS[0];
+}
+
+/** Generate Schema.org WebApplication + FAQPage + BreadcrumbList JSON-LD for "/tarot-app" */
+export function buildTarotAppJsonLd(): Record<string, unknown> {
+  const app = getStandaloneChildApp("tarot-app");
+  const fullUrl = `${SITE_URL}${app.path}`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": `${fullUrl}#app`,
+        name: `${app.brandName} · ${app.brandNameZh}`,
+        url: fullUrl,
+        applicationCategory: "LifestyleApplication",
+        operatingSystem: "Web, iOS, Android (PWA)",
+        inLanguage: "zh-Hant",
+        description: app.description,
+        isPartOf: {
+          "@id": `${SITE_URL}#website`,
+          "@type": "WebSite",
+          name: SITE_BRAND,
+          url: SITE_URL,
+        },
+        offers: {
+          "@type": "Offer",
+          price: "0",
+          priceCurrency: "TWD",
+          availability: "https://schema.org/InStock",
+        },
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${fullUrl}#faq`,
+        mainEntity: app.faqs.map((item) => ({
+          "@type": "Question",
+          name: item.q,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: item.a,
+          },
+        })),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: SITE_BRAND, item: SITE_URL },
+          { "@type": "ListItem", position: 2, name: `${app.brandName} ${app.brandNameZh}`, item: fullUrl },
+        ],
+      },
+    ],
+  };
+}
+
+export interface TarotCardJsonLdInput {
+  card: {
+    id: string;
+    name: string;
+    nameEn: string;
+    suit: string;
+    suitLabel: string;
+    element: string;
+    astro: string;
+    uprightKeywords: string[];
+    reversedKeywords: string[];
+    uprightMeaning: string;
+    reversedMeaning: string;
+    loveAdvice: string;
+    careerWealthAdvice: string;
+  };
+  yesNoLabel?: string;
+  yesNoReversedLabel?: string;
+  timing?: string;
+  shadowPitfall?: string;
+  affirmation?: string;
+  decanTitle?: string;
+}
+
+/** Generate Schema.org Article + DefinedTerm + FAQPage + BreadcrumbList JSON-LD for "/tarot-app/cards/[cardId]" */
+export function buildTarotCardJsonLd(input: TarotCardJsonLdInput): Record<string, unknown> {
+  const { card, yesNoLabel, yesNoReversedLabel, timing, shadowPitfall, affirmation, decanTitle } = input;
+  const cardUrl = `${SITE_URL}/tarot-app/cards/${card.id}`;
+  const tarotAppUrl = `${SITE_URL}/tarot-app`;
+
+  const faqs: Array<{ q: string; a: string }> = [
+    {
+      q: `${card.name}（${card.nameEn}）正位與逆位代表什麼意思？`,
+      a: `正位核心關鍵字為「${card.uprightKeywords.join("、")}」：${card.uprightMeaning} 逆位核心關鍵字為「${card.reversedKeywords.join("、")}」：${card.reversedMeaning}`,
+    },
+    {
+      q: `抽到${card.name}在愛情與事業上該怎麼解讀？`,
+      a: `感情方面：${card.loveAdvice} 事業與行動方面：${card.careerWealthAdvice}`,
+    },
+  ];
+
+  if (yesNoLabel) {
+    faqs.push({
+      q: `${card.name}在是非占卜（Yes/No）中代表是還是否？`,
+      a: `正位傾向「${yesNoLabel}」${yesNoReversedLabel ? `，逆位傾向「${yesNoReversedLabel}」` : ""}。${timing ? `時機與節奏參考：${timing}。` : ""}${shadowPitfall ? `需留意的盲點：${shadowPitfall}` : ""}`,
+    });
+  }
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": `${cardUrl}#article`,
+        headline: `${card.name}（${card.nameEn}）完整塔羅牌義・正逆位、愛情事業與實踐覺察`,
+        description: `${card.name}（${card.suitLabel} · ${card.element}元素 · ${card.astro}）正逆位解析、愛情事業與實踐指引。${decanTitle ? `黃金黎明旬度：${decanTitle}。` : ""}`,
+        inLanguage: "zh-Hant",
+        dateModified: SITE_RELEASE_LASTMOD.toISOString(),
+        mainEntityOfPage: cardUrl,
+        author: { "@type": "Organization", name: SITE_BRAND, url: SITE_URL },
+        publisher: { "@type": "Organization", name: SITE_BRAND, url: SITE_URL },
+      },
+      {
+        "@type": "DefinedTerm",
+        "@id": `${cardUrl}#term`,
+        name: `${card.name} (${card.nameEn})`,
+        description: `${card.uprightMeaning}${affirmation ? ` 今日肯定句：${affirmation}` : ""}`,
+        inDefinedTermSet: `${tarotAppUrl}#deck-78`,
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${cardUrl}#faq`,
+        mainEntity: faqs.map((item) => ({
+          "@type": "Question",
+          name: item.q,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: item.a,
+          },
+        })),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: SITE_BRAND, item: SITE_URL },
+          { "@type": "ListItem", position: 2, name: "GENSHU | TAROT 玄樞塔羅", item: tarotAppUrl },
+          { "@type": "ListItem", position: 3, name: `${card.name}（${card.nameEn}）`, item: cardUrl },
+        ],
+      },
+    ],
+  };
+}

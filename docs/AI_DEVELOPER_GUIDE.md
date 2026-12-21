@@ -221,3 +221,21 @@ All 28 public page routes (8 core/legal routes + 20 module routes generated via 
 - **Supabase Single GENSHU ID (`v12.220–v12.222`)**: `src/lib/supabase/{config,client,server,authActions,vaultSync}.ts`, `src/proxy.ts` (`@supabase/ssr` cookie refresh), `supabase/migrations/` (`user_profiles`, `user_vault_snapshots`, `user_entitlements` with strict `auth.uid()` RLS), `src/lib/useAuthSession.ts` (Supabase-first with legacy fallback), `/login` (`LoginScreenClient.tsx`) & `AccountCloudDialog.tsx` (Google / Apple / Email Magic Link + RLS vault backup/restore + 2-step `DELETE /api/account/delete` for Apple 5.1.1(v) compliance).
 - **Unified Navigation & Lexicon**: All 7 page types converge on `src/components/layout/SiteMasthead.tsx`; `src/lib/data/siteWideLexiconDB.ts` provides FNV-1a anti-echo Song-editorial copy rotation plus `TRANSIT_TENSION_PROFILES` (`微幅波動 / 變動提醒 / 轉折高峰`) and `PLAIN_TERM_GLOSSARY`.
 - **SEO × GEO & Ad Compliance**: `robots.ts` whitelists AI search bots, `sitemap.ts` publishes 27 canonical `zh-Hant`/`zh-TW` URLs, `/llms.txt` & `/llms-full.txt` expose structured machine-readable manifests, and `docs/APP_STORE_COMPLIANCE.md` Section 4 governs ad-safe copy.
+
+---
+
+## 9. Parent–Child Single Source of Truth (SSOT) & SEO/GEO Sync Contract (`v12.241`)
+
+To prevent future drift between the flagship main app (`GENSHU · 玄樞`) and standalone child apps (`GENSHU | TAROT` at `/tarot-app` and future vertical apps), all routing, metadata, sitemap, crawler, and GEO endpoints follow one strict SSOT registry:
+
+1. **Single Registry (`src/lib/seoRoutes.ts`)**:
+   - `SITE_URL` & `SITE_RELEASE_LASTMOD`: Canonical domain and deterministic release date (never hardcode `SITE_ORIGIN` or `new Date()` in `sitemap.ts`, `robots.ts`, `llms.txt`, or `llms-full.txt`).
+   - `STUDIO_ROUTES`: All 20 flagship modules.
+   - `STANDALONE_CHILD_APPS`: Every standalone child PWA (starting with `tarot-app`) with canonical path, title, description, keywords, priority, and GEO FAQs.
+   - `buildTarotAppJsonLd()` & `buildTarotCardJsonLd()`: Centralized Schema.org JSON-LD builders (`WebApplication`, `Article`, `DefinedTerm`, `FAQPage`, `BreadcrumbList`).
+2. **Automatic Consumers**:
+   - `src/app/sitemap.ts` automatically emits all core routes, `STANDALONE_CHILD_APPS`, `STUDIO_ROUTES`, and all 78 pre-rendered `/tarot-app/cards/[cardId]` pages with `zh-Hant`, `zh-TW`, and `x-default` alternates.
+   - `src/app/robots.ts` explicitly allows `/`, `/tarot-app`, `/llms.txt`, `/llms-full.txt`, and `/api/mcp` for both general and AI search crawlers.
+   - `src/app/llms.txt/route.ts` and `src/app/llms-full.txt/route.ts` dynamically read `SITE_URL`, `STANDALONE_CHILD_APPS`, `STUDIO_ROUTES`, and `TAROT_78_DECK`.
+3. **CI / Pre-Release Guard (`npm run sync:audit`)**:
+   - `scripts/audit-architecture-sync.mjs` runs inside `npm run verify` (`kb:audit && tarot:audit && sync:audit && test:engines && typecheck`) and fails immediately if any SSOT export, consumer link, 78/78 practice DB entry, 36/36 Golden Dawn Decan entry, Zero-Emoji rule, or Zero Open-Source Attribution rule drifts.

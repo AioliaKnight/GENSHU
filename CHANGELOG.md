@@ -1,5 +1,14 @@
 # Changelog
 
+## [v12.241] — 2026-12-21
+- **母子站單一事實來源（SSOT）與 SEO／GEO 全站整合（`seoRoutes.ts`、`sitemap.ts`、`robots.ts`、`llms.txt`、`llms-full.txt`、`tarot-app/page.tsx`）**：
+  - 於 `src/lib/seoRoutes.ts` 建立 `SITE_RELEASE_LASTMOD`、`STANDALONE_CHILD_APPS` 子應用註冊表與 `buildTarotAppJsonLd`／`buildTarotCardJsonLd` 結構化資料建構器，由 `sitemap.ts`、`robots.ts`、`llms.txt`、`llms-full.txt` 與塔羅頁面統一消費，防止日後維護與主站不同步。
+  - 補齊 `/tarot-app` 獨立頁之 `canonical`、`hreflang`（含 `x-default`）、OpenGraph／Twitter Card、專屬宋瓷 OG 預覽圖（`src/app/tarot-app/opengraph-image.tsx`）與 `WebApplication + FAQPage + BreadcrumbList` JSON-LD。
+  - `robots.ts` 明確開放 `/tarot-app` 與 `/api/mcp` 供搜尋引擎與 AI 檢索爬蟲讀取；`sitemap.ts` 改採固定發版時間 `SITE_RELEASE_LASTMOD` 並自動收錄子應用與全部 78 張塔羅牌典頁。
+- **78 張靜態預渲染塔羅牌典頁（`src/app/tarot-app/cards/[cardId]/page.tsx`）**：透過 `generateStaticParams` 靜態生成 78 張 1909 偉特塔羅完整牌義頁（正逆位、愛情事業、是非時機、每日肯定句與陰影提問、黃金黎明 36 旬度、卡巴拉路徑、關聯牌內鏈與 `Article + DefinedTerm + FAQPage + BreadcrumbList` JSON-LD），並同步納入 `sitemap.xml` 與 `/llms-full.txt`。
+- **自動化母子架構防漂移稽核（`scripts/audit-architecture-sync.mjs`）**：新增 `npm run sync:audit` 並併入 `npm run verify`，自動驗證 SSOT 註冊與消費端、78/78 實踐庫、36/36 旬度庫、零 Emoji 與零開源來源外洩政策；同步更新 `docs/TAROT_APP_ARCHITECTURE.md` 與 `docs/AI_DEVELOPER_GUIDE.md`。
+- **版本同步**：`package.json` 升版至 `12.1.231`，Service Worker 升版至 `v77`。
+
 ## [v12.240] — 2026-12-21
 - **靈獸伴讀 UI/UX 精煉（`TarotMascotCompanion.tsx`）**：刪除「點一下換姿勢與靈感小語」與「與主站靈獸同步」冗餘說明列，改以精簡分段切換膠囊（玄狐／樞鶴／曜猊）與右側小巧換句／收合圖示呈現，點選靈獸圖或語錄本身即可互動換姿勢與小語；同步移除語錄中 `Box 0`、`XP` 等技術／遊戲化詞彙。
 - **全站頁面與組件去冗餘文案**：全面清理 `JournalView`、`AchievementsSection`、`AcademyView`、`AcademyResourcesLab`、`FlashcardLabSection`、`ReversedNineVisualSection`、`CardComparisonPanel`、`GoldenDawnDecanLab`、`InteractiveCardFan`、`QuickYesNoOracleCard` 與 `PhysicalReadingLoggerPanel` 中的「點擊直達牌典」、「點擊可快速篩選」、「點此切換」等重複提示字眼，讓畫面更純淨聚焦。

@@ -1,11 +1,42 @@
 import type { Metadata, Viewport } from "next";
 import { TarotAppShell } from "@/features/tarot/app/TarotAppShell";
 import { TAROT_APP_CONFIG } from "@/features/tarot/app/standaloneConfig";
+import {
+  SITE_BRAND,
+  SITE_URL,
+  buildTarotAppJsonLd,
+  getStandaloneChildApp,
+} from "@/lib/seoRoutes";
+
+const tarotChildApp = getStandaloneChildApp("tarot-app");
+const canonicalUrl = `${SITE_URL}${tarotChildApp.path}`;
 
 export const metadata: Metadata = {
-  title: `${TAROT_APP_CONFIG.brandName} · ${TAROT_APP_CONFIG.brandNameZh}`,
-  description: TAROT_APP_CONFIG.tagline,
+  title: { absolute: tarotChildApp.title },
+  description: tarotChildApp.description,
+  keywords: tarotChildApp.keywords,
   manifest: TAROT_APP_CONFIG.manifestPath,
+  alternates: {
+    canonical: tarotChildApp.path,
+    languages: {
+      "zh-Hant": tarotChildApp.path,
+      "zh-TW": tarotChildApp.path,
+      "x-default": tarotChildApp.path,
+    },
+  },
+  openGraph: {
+    type: "website",
+    locale: "zh_TW",
+    url: canonicalUrl,
+    siteName: SITE_BRAND,
+    title: tarotChildApp.title,
+    description: tarotChildApp.description,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: tarotChildApp.title,
+    description: tarotChildApp.description,
+  },
   icons: {
     icon: [
       { url: TAROT_APP_CONFIG.icons.icon192, sizes: "192x192", type: "image/png" },
@@ -26,5 +57,14 @@ export const viewport: Viewport = {
 };
 
 export default function StandaloneTarotAppPage() {
-  return <TarotAppShell mode="standalone" initialTab="today" />;
+  const jsonLd = buildTarotAppJsonLd();
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <TarotAppShell mode="standalone" initialTab="today" />
+    </>
+  );
 }

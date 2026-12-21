@@ -1,6 +1,5 @@
 import type { MetadataRoute } from "next";
-
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.genshu.app";
+import { SITE_URL } from "@/lib/seoRoutes";
 
 const AI_SEARCH_CRAWLERS = [
   "OAI-SearchBot",
@@ -13,17 +12,19 @@ const AI_SEARCH_CRAWLERS = [
   "Applebot-Extended",
 ];
 
+const PUBLIC_ALLOW_PATHS = ["/", "/tarot-app", "/llms.txt", "/llms-full.txt", "/api/mcp"];
+
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
       {
         userAgent: "*",
-        allow: ["/", "/llms.txt", "/llms-full.txt"],
+        allow: PUBLIC_ALLOW_PATHS,
         disallow: ["/api/", "/login"],
       },
       ...AI_SEARCH_CRAWLERS.map((userAgent) => ({
         userAgent,
-        allow: ["/", "/llms.txt", "/llms-full.txt"],
+        allow: PUBLIC_ALLOW_PATHS,
         disallow: ["/api/", "/login"],
       })),
     ],
