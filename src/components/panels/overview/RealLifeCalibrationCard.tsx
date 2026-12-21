@@ -68,7 +68,7 @@ export function RealLifeCalibrationCard({ report }: RealLifeCalibrationCardProps
   return (
     <section
       aria-label="寫實人生校準與流年事件領域分析"
-      className="surface-card rounded-2xl p-4 sm:p-5 space-y-4 border border-[var(--border-subtle)]"
+      className="surface-card rounded-[3px] p-4 sm:p-5 space-y-4 border border-[var(--border-subtle)]"
     >
       {/* Header + 4-Tab Toggle */}
       <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-3 pb-3 border-b border-[var(--border-subtle)]">
@@ -82,11 +82,11 @@ export function RealLifeCalibrationCard({ report }: RealLifeCalibrationCardProps
           </h3>
         </div>
 
-        <div className="inline-flex flex-wrap p-1 rounded-xl segmented-track text-xs self-start xl:self-center shrink-0 gap-1">
+        <div className="inline-flex flex-wrap p-1 rounded-[3px] segmented-track text-xs self-start xl:self-center shrink-0 gap-1">
           <button
             type="button"
             onClick={() => setView("events")}
-            className={`px-3 py-1.5 rounded-lg font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors touch-manipulation ${
+            className={`px-3 py-1.5 rounded-[4px] font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors touch-manipulation ${
               view === "events"
                 ? "btn-imperial"
                 : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -99,7 +99,7 @@ export function RealLifeCalibrationCard({ report }: RealLifeCalibrationCardProps
             <button
               type="button"
               onClick={() => setView("baseline")}
-              className={`px-3 py-1.5 rounded-lg font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors touch-manipulation ${
+              className={`px-3 py-1.5 rounded-[4px] font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors touch-manipulation ${
                 view === "baseline"
                   ? "btn-imperial"
                   : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -112,7 +112,7 @@ export function RealLifeCalibrationCard({ report }: RealLifeCalibrationCardProps
           <button
             type="button"
             onClick={() => setView("marriageOrigin")}
-            className={`px-3 py-1.5 rounded-lg font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors touch-manipulation ${
+            className={`px-3 py-1.5 rounded-[4px] font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors touch-manipulation ${
               view === "marriageOrigin"
                 ? "btn-imperial"
                 : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -124,7 +124,7 @@ export function RealLifeCalibrationCard({ report }: RealLifeCalibrationCardProps
           <button
             type="button"
             onClick={() => setView("stress")}
-            className={`px-3 py-1.5 rounded-lg font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors touch-manipulation ${
+            className={`px-3 py-1.5 rounded-[4px] font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors touch-manipulation ${
               view === "stress"
                 ? "btn-imperial"
                 : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -140,7 +140,7 @@ export function RealLifeCalibrationCard({ report }: RealLifeCalibrationCardProps
       {view === "events" && (
         <div className="space-y-3">
           <div
-            className={`reading-well rounded-xl px-3.5 py-2.5 border text-[12px] leading-[1.78] ${
+            className={`reading-well rounded-[3px] px-3.5 py-2.5 border text-[12px] leading-[1.78] ${
               report.isCalmBaselineYear
                 ? "border-[var(--accent-jade)]/40 text-[var(--text-secondary)]"
                 : "border-[var(--accent-gold)]/40 text-[var(--text-secondary)]"
@@ -156,7 +156,7 @@ export function RealLifeCalibrationCard({ report }: RealLifeCalibrationCardProps
             {visibleDomains.map((dom, idx) => (
               <article
                 key={dom.key}
-                className={`surface-elevated rounded-xl p-3.5 border space-y-2 ${
+                className={`surface-elevated rounded-[3px] p-3.5 border space-y-2 ${
                   idx === 0 ? "border-[var(--accent-gold)]" : "border-[var(--border-subtle)]"
                 }`}
               >
@@ -211,7 +211,7 @@ export function RealLifeCalibrationCard({ report }: RealLifeCalibrationCardProps
               <button
                 type="button"
                 onClick={() => setShowAllDomains((prev) => !prev)}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg btn-secondary text-[11px] font-semibold cursor-pointer touch-manipulation"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-[4px] btn-secondary text-[11.5px] font-semibold cursor-pointer touch-manipulation"
               >
                 {showAllDomains ? (
                   <>
@@ -234,48 +234,48 @@ export function RealLifeCalibrationCard({ report }: RealLifeCalibrationCardProps
       {view === "baseline" && baseline && (
         <div className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
-            <div className="surface-elevated rounded-xl p-3 border border-[var(--border-subtle)] space-y-1">
+            <div className="surface-elevated rounded-[3px] p-3 border border-[var(--border-subtle)] space-y-1">
               <div className="text-xs font-semibold text-[var(--text-muted)]">出身與起步</div>
               <div className="font-serif-editorial font-bold text-sm tone-gold">
                 {baseline.originTier}
               </div>
-              <div className="text-[11px] text-[var(--text-secondary)]">
+              <div className="text-[11.5px] text-[var(--text-secondary)]">
                 {report.earlyOrigin.originSupportLevel}
               </div>
             </div>
-            <div className="surface-elevated rounded-xl p-3 border border-[var(--border-subtle)] space-y-1">
+            <div className="surface-elevated rounded-[3px] p-3 border border-[var(--border-subtle)] space-y-1">
               <div className="text-xs font-semibold text-[var(--text-muted)]">財富承載模式</div>
               <div className="font-serif-editorial font-bold text-sm tone-brand">
                 {baseline.wealthTier}
               </div>
-              <div className="text-[11px] text-[var(--text-secondary)]">
+              <div className="text-[11.5px] text-[var(--text-secondary)]">
                 八字財印 × 紫微財帛
               </div>
             </div>
-            <div className="surface-elevated rounded-xl p-3 border border-[var(--border-subtle)] space-y-1">
+            <div className="surface-elevated rounded-[3px] p-3 border border-[var(--border-subtle)] space-y-1">
               <div className="text-xs font-semibold text-[var(--text-muted)]">性格決策軸</div>
               <div className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
                 {baseline.temperamentAxis}
               </div>
-              <div className="text-[11px] text-[var(--text-secondary)]">
+              <div className="text-[11.5px] text-[var(--text-secondary)]">
                 日主強弱 × 命宮星系
               </div>
             </div>
-            <div className="surface-elevated rounded-xl p-3 border border-[var(--border-subtle)] space-y-1">
+            <div className="surface-elevated rounded-[3px] p-3 border border-[var(--border-subtle)] space-y-1">
               <div className="text-xs font-semibold text-[var(--text-muted)]">適配事業原型</div>
               <div className="font-serif-editorial font-bold text-sm tone-jade">
                 {baseline.careerArchetype}
               </div>
-              <div className="text-[11px] text-[var(--text-secondary)]">
+              <div className="text-[11.5px] text-[var(--text-secondary)]">
                 官殺印星 × 官祿主星
               </div>
             </div>
-            <div className="surface-elevated rounded-xl p-3 border border-[var(--border-subtle)] space-y-1">
+            <div className="surface-elevated rounded-[3px] p-3 border border-[var(--border-subtle)] space-y-1">
               <div className="text-xs font-semibold text-[var(--text-muted)]">學歷與進修軸</div>
               <div className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
                 Lv.{baseline.educationTierRank} · {report.earlyOrigin.learningTag.split("（")[0]}
               </div>
-              <div className="text-[11px] text-[var(--text-secondary)]">
+              <div className="text-[11.5px] text-[var(--text-secondary)]">
                 {EDU_RANK_LABEL[baseline.educationTierRank]}
               </div>
             </div>
@@ -286,7 +286,7 @@ export function RealLifeCalibrationCard({ report }: RealLifeCalibrationCardProps
               {evidenceGroups.map((grp) => (
                 <div
                   key={grp.title}
-                  className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-2.5"
+                  className="surface-elevated rounded-[3px] p-3.5 border border-[var(--border-subtle)] space-y-2.5"
                 >
                   <div className="text-xs font-serif-editorial font-bold text-[var(--text-main)] pb-1.5 border-b border-[var(--border-subtle)]">
                     {grp.title}
@@ -323,7 +323,7 @@ export function RealLifeCalibrationCard({ report }: RealLifeCalibrationCardProps
       {view === "marriageOrigin" && (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
           {/* Marriage 4-Quadrant Card */}
-          <article className="surface-elevated rounded-xl p-4 border border-[var(--border-subtle)] space-y-2.5">
+          <article className="surface-elevated rounded-[3px] p-4 border border-[var(--border-subtle)] space-y-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="font-serif-editorial font-bold text-sm text-[var(--text-main)] flex items-center gap-1.5">
                 <HeartHandshake className="w-4 h-4 tone-brand shrink-0" />
@@ -362,7 +362,7 @@ export function RealLifeCalibrationCard({ report }: RealLifeCalibrationCardProps
           </article>
 
           {/* Early-Life Origin & Learning Card */}
-          <article className="surface-elevated rounded-xl p-4 border border-[var(--border-subtle)] space-y-2.5">
+          <article className="surface-elevated rounded-[3px] p-4 border border-[var(--border-subtle)] space-y-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="font-serif-editorial font-bold text-sm text-[var(--text-main)] flex items-center gap-1.5">
                 <Sparkles className="w-4 h-4 tone-gold shrink-0" />
@@ -372,7 +372,7 @@ export function RealLifeCalibrationCard({ report }: RealLifeCalibrationCardProps
                 {report.earlyOrigin.originSupportLevel}
               </span>
             </div>
-            <div className="text-[11px] font-mono text-[var(--text-muted)]">
+            <div className="text-[11.5px] font-mono text-[var(--text-muted)]">
               {report.earlyOrigin.earlyDaYunSummary}
             </div>
             <p className="text-[12.5px] leading-[1.8] text-[var(--text-main)]/92">
@@ -400,7 +400,7 @@ export function RealLifeCalibrationCard({ report }: RealLifeCalibrationCardProps
               {baseline.topHealthElements.map((item) => (
                 <div
                   key={`${item.element}-${item.polarity}`}
-                  className="surface-elevated rounded-xl p-3 border border-[var(--border-subtle)] space-y-1.5"
+                  className="surface-elevated rounded-[3px] p-3 border border-[var(--border-subtle)] space-y-1.5"
                 >
                   <div className="flex items-center justify-between gap-2 text-xs">
                     <span className="font-serif-editorial font-bold text-[var(--text-main)]">
@@ -444,7 +444,7 @@ export function RealLifeCalibrationCard({ report }: RealLifeCalibrationCardProps
               <span className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
                 五行偏枯 × 流年引動負荷評估：{report.elementStress.stressLevel}
               </span>
-              <div className="flex flex-wrap gap-1.5 font-mono text-[11px]">
+              <div className="flex flex-wrap gap-1.5 font-mono text-[11.5px]">
                 <span className="tag-neutral">最旺 {report.elementStress.dominantElement}</span>
                 <span className="tag-neutral">最弱 {report.elementStress.weakestElement}</span>
               </div>
@@ -457,7 +457,7 @@ export function RealLifeCalibrationCard({ report }: RealLifeCalibrationCardProps
               <strong className="font-semibold tone-brand">節律調整建議：</strong>
               {report.elementStress.wellnessPlainAdvice}
             </p>
-            <p className="text-[11px] text-[var(--text-muted)] leading-relaxed pt-1 border-t border-[var(--border-subtle)]">
+            <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed pt-1 border-t border-[var(--border-subtle)]">
               {report.elementStress.boundaryNote}
             </p>
           </div>

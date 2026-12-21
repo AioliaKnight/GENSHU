@@ -248,7 +248,7 @@ export function TarotMascotCompanion({ activeTab }: { activeTab: TarotAppTab }) 
         <button
           type="button"
           onClick={toggleCollapsed}
-          className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[12px] text-[var(--text-secondary)] hover:border-[#c9a66b]/60 hover:text-[var(--text-main)] transition-colors touch-manipulation"
+          className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[12px] text-[var(--text-secondary)] hover:border-[var(--gold-on-dark)]/60 hover:text-[var(--text-main)] transition-colors touch-manipulation"
         >
           <img
             src={activeSprite}
@@ -267,7 +267,7 @@ export function TarotMascotCompanion({ activeTab }: { activeTab: TarotAppTab }) 
   return (
     <section
       aria-label="玄樞三靈獸塔羅伴讀"
-      className="mt-6 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)]/95 px-3.5 py-3 sm:px-4 sm:py-3.5 transition-colors"
+      className="mt-6 rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-card)]/95 px-3.5 py-3 sm:px-4 sm:py-3.5 transition-colors"
     >
       <div className="flex items-center gap-3.5">
         {/* Interactive Mascot Sprite */}
@@ -275,7 +275,7 @@ export function TarotMascotCompanion({ activeTab }: { activeTab: TarotAppTab }) 
           type="button"
           onClick={handlePoke}
           aria-label={`與${mascot.nameZh}互動`}
-          className="relative shrink-0 w-16 h-16 sm:w-[70px] sm:h-[70px] rounded-2xl border border-[#c9a66b]/40 bg-[var(--bg-reading-well)] flex items-center justify-center overflow-hidden hover:border-[#c9a66b]/80 active:scale-[0.97] transition-all touch-manipulation group"
+          className="relative shrink-0 w-16 h-16 sm:w-[70px] sm:h-[70px] rounded-[3px] border border-[var(--gold-on-dark)]/40 bg-[var(--bg-reading-well)] flex items-center justify-center overflow-hidden hover:border-[var(--gold-on-dark)]/80 active:scale-[0.97] transition-all touch-manipulation group"
         >
           <img
             src={activeSprite}
@@ -293,10 +293,10 @@ export function TarotMascotCompanion({ activeTab }: { activeTab: TarotAppTab }) 
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-1.5 min-w-0">
               <span className="inline-flex items-center gap-1 text-[12.5px] font-semibold text-[#284664] dark:text-[#8bb4db]">
-                <Sparkles className="w-3.5 h-3.5 text-[#c9a66b] shrink-0" />
+                <Sparkles className="w-3.5 h-3.5 text-[var(--gold-on-dark)] shrink-0" />
                 {mascot.nameZh}
               </span>
-              <span className="text-[11px] text-[var(--text-muted)] truncate hidden sm:inline">
+              <span className="text-[11.5px] text-[var(--text-muted)] truncate hidden sm:inline">
                 {mascot.epithet}
               </span>
             </div>
@@ -311,7 +311,7 @@ export function TarotMascotCompanion({ activeTab }: { activeTab: TarotAppTab }) 
                       key={id}
                       type="button"
                       onClick={() => handleSelectMascot(id)}
-                      className={`px-2 py-0.5 rounded-full text-[11px] font-medium transition-colors whitespace-nowrap touch-manipulation ${
+                      className={`px-2 py-0.5 rounded-full text-[11.5px] font-medium transition-colors whitespace-nowrap touch-manipulation ${
                         active
                           ? "bg-[#284664] text-[#f7f2e8]"
                           : "text-[var(--text-secondary)] hover:text-[var(--text-main)]"

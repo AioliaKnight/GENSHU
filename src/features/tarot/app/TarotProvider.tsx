@@ -173,10 +173,19 @@ export function TarotProvider({
     }
   }, [mode]);
 
-  // Sync initial theme state from documentElement
+  // Sync initial theme from the shared site key (legacy tarot key tolerated)
   useEffect(() => {
     if (typeof document === "undefined") return;
-    setIsInkTheme(document.documentElement.classList.contains("theme-ink"));
+    try {
+      const raw =
+        window.localStorage.getItem("mingli_theme_v1") ??
+        window.localStorage.getItem("genshu_theme_mode");
+      const ink = (raw ?? "").replace(/^"+|"+$/g, "") === "ink";
+      document.documentElement.classList.toggle("theme-ink", ink);
+      setIsInkTheme(ink);
+    } catch {
+      setIsInkTheme(document.documentElement.classList.contains("theme-ink"));
+    }
   }, []);
 
   // Hydrate persisted settings, journal, favorites & quiz stats via TarotPlatformAdapter
@@ -242,7 +251,8 @@ export function TarotProvider({
     document.documentElement.classList.toggle("theme-ink", nextInk);
     setIsInkTheme(nextInk);
     try {
-      window.localStorage.setItem("genshu_theme_mode", nextInk ? "ink" : "paper");
+      window.localStorage.setItem("mingli_theme_v1", nextInk ? "ink" : "paper");
+      window.localStorage.removeItem("genshu_theme_mode");
     } catch {
       // Ignore storage restrictions
     }

@@ -136,15 +136,15 @@ export function PhysicalReadingLoggerPanel({
   return (
     <form
       onSubmit={handleSave}
-      className="surface-card rounded-2xl border border-[#c9a66b]/55 p-4 sm:p-5 space-y-4"
+      className="surface-card rounded-[3px] border border-[var(--gold-on-dark)]/55 p-4 sm:p-5 space-y-4"
     >
       <div className="flex items-start justify-between gap-2">
         <div>
-          <p className="text-[11px] uppercase tracking-[0.2em] font-display-latin text-[var(--accent-starlight)]">
+          <p className="text-[11.5px] uppercase tracking-[0.2em] font-display-latin text-[var(--accent-starlight)]">
             PHYSICAL DECK LOGGER
           </p>
           <h3 className="text-[16.5px] font-serif-editorial font-semibold text-[var(--text-main)] mt-0.5 inline-flex items-center gap-1.5">
-            <BookMarked className="w-4 h-4 text-[#c9a66b]" />
+            <BookMarked className="w-4 h-4 text-[var(--gold-on-dark)]" />
             錄入實體牌占卜
           </h3>
           <p className="text-[12.5px] text-[var(--text-secondary)] mt-0.5">
@@ -155,7 +155,7 @@ export function PhysicalReadingLoggerPanel({
           type="button"
           onClick={onClose}
           aria-label="關閉實體牌錄入表單"
-          className="w-8 h-8 rounded-lg inline-flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card-elevated)]"
+          className="w-8 h-8 rounded-[4px] inline-flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card-elevated)]"
         >
           <X className="w-4 h-4" />
         </button>
@@ -172,7 +172,7 @@ export function PhysicalReadingLoggerPanel({
             value={question}
             onChange={(e) => setQuestion(e.target.value)}
             placeholder="例如：這個月新專案該如何調整推進節奏？"
-            className="w-full h-10 px-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[16px] sm:text-[13.5px] text-[var(--text-main)] focus:outline-none focus:border-[var(--accent-starlight)]"
+            className="w-full h-10 px-3 rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[16px] sm:text-[13.5px] text-[var(--text-main)] focus:outline-none focus:border-[var(--accent-starlight)]"
           />
         </div>
         <div>
@@ -184,7 +184,7 @@ export function PhysicalReadingLoggerPanel({
             value={spreadName}
             onChange={(e) => setSpreadName(e.target.value)}
             placeholder="例如：實體三牌時間流"
-            className="w-full h-10 px-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[16px] sm:text-[13.5px] text-[var(--text-main)] focus:outline-none focus:border-[var(--accent-starlight)]"
+            className="w-full h-10 px-3 rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[16px] sm:text-[13.5px] text-[var(--text-main)] focus:outline-none focus:border-[var(--accent-starlight)]"
           />
         </div>
       </div>
@@ -200,9 +200,9 @@ export function PhysicalReadingLoggerPanel({
               key={preset}
               type="button"
               onClick={() => setDeckName(preset)}
-              className={`px-2.5 py-1 rounded-lg text-[12px] font-medium border transition-colors touch-manipulation ${
+              className={`px-2.5 py-1 rounded-[4px] text-[12px] font-medium border transition-colors touch-manipulation ${
                 deckName === preset
-                  ? "bg-[#284664] text-[#f7f2e8] border-[#c9a66b]/55"
+                  ? "bg-[#284664] text-[#f7f2e8] border-[var(--gold-on-dark)]/55"
                   : "bg-[var(--bg-reading-well)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
               }`}
             >
@@ -215,7 +215,7 @@ export function PhysicalReadingLoggerPanel({
             onChange={(e) => setDeckName(e.target.value)}
             aria-label="自訂實體牌組名稱"
             placeholder="或輸入牌組名稱..."
-            className="h-8 px-2.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[16px] sm:text-[12.5px] text-[var(--text-main)] focus:outline-none focus:border-[var(--accent-starlight)] min-w-[140px]"
+            className="h-8 px-2.5 rounded-[4px] border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[16px] sm:text-[12.5px] text-[var(--text-main)] focus:outline-none focus:border-[var(--accent-starlight)] min-w-[140px]"
           />
         </div>
       </div>
@@ -234,7 +234,7 @@ export function PhysicalReadingLoggerPanel({
             value={cardSearch}
             onChange={(e) => setCardSearch(e.target.value)}
             placeholder="輸入牌名搜尋（如：愚者、星星、權杖三、Moon...）"
-            className="w-full h-10 pl-9 pr-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[16px] sm:text-[13.5px] text-[var(--text-main)] focus:outline-none focus:border-[var(--accent-starlight)]"
+            className="w-full h-10 pl-9 pr-3 rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[16px] sm:text-[13.5px] text-[var(--text-main)] focus:outline-none focus:border-[var(--accent-starlight)]"
           />
         </div>
 
@@ -244,7 +244,7 @@ export function PhysicalReadingLoggerPanel({
               key={card.id}
               type="button"
               onClick={() => handleAddCard(card)}
-              className="flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] px-2 py-1.5 text-left hover:border-[var(--accent-starlight)] transition-colors touch-manipulation"
+              className="flex items-center gap-2 rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] px-2 py-1.5 text-left hover:border-[var(--accent-starlight)] transition-colors touch-manipulation"
             >
               <img
                 src={getTarotArtworkPath(card.id)}
@@ -255,7 +255,7 @@ export function PhysicalReadingLoggerPanel({
                 <div className="text-[12.5px] font-medium text-[var(--text-main)] truncate">
                   {card.name}
                 </div>
-                <div className="text-[11px] text-[var(--text-muted)] truncate">
+                <div className="text-[11.5px] text-[var(--text-muted)] truncate">
                   {card.element}元素
                 </div>
               </div>
@@ -275,7 +275,7 @@ export function PhysicalReadingLoggerPanel({
             {pickedCards.map((item) => (
               <div
                 key={item.uid}
-                className="flex items-center gap-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-2"
+                className="flex items-center gap-2.5 rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-2"
               >
                 <img
                   src={getTarotArtworkPath(item.card.id)}
@@ -294,7 +294,7 @@ export function PhysicalReadingLoggerPanel({
                     value={item.positionLabel}
                     onChange={(e) => handleUpdatePosition(item.uid, e.target.value)}
                     aria-label={`${item.card.name} 牌位名稱`}
-                    className="w-full h-7 px-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[12px] text-[var(--text-main)] focus:outline-none focus:border-[var(--accent-starlight)]"
+                    className="w-full h-7 px-2 rounded-[4px] border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[12px] text-[var(--text-main)] focus:outline-none focus:border-[var(--accent-starlight)]"
                   />
                 </div>
                 <div className="flex flex-col gap-1 shrink-0">
@@ -302,7 +302,7 @@ export function PhysicalReadingLoggerPanel({
                     type="button"
                     onClick={() => handleToggleReversed(item.uid)}
                     title="切換正／逆位"
-                    className={`px-2 py-1 rounded-lg text-[11px] font-medium border inline-flex items-center gap-1 transition-colors touch-manipulation ${
+                    className={`px-2 py-1 rounded-[4px] text-[11.5px] font-medium border inline-flex items-center gap-1 transition-colors touch-manipulation ${
                       item.reversed
                         ? "bg-[#b04038]/15 text-[#b04038] border-[#b04038]/40"
                         : "bg-[var(--bg-reading-well)] text-[var(--text-secondary)] border-[var(--border-subtle)]"
@@ -315,7 +315,7 @@ export function PhysicalReadingLoggerPanel({
                     type="button"
                     onClick={() => handleRemoveCard(item.uid)}
                     aria-label={`移除 ${item.card.name}`}
-                    className="px-2 py-1 rounded-lg text-[11px] text-[var(--text-muted)] hover:text-[var(--accent-cinnabar)] inline-flex items-center justify-center"
+                    className="px-2 py-1 rounded-[4px] text-[11.5px] text-[var(--text-muted)] hover:text-[var(--accent-cinnabar)] inline-flex items-center justify-center"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
@@ -336,7 +336,7 @@ export function PhysicalReadingLoggerPanel({
           onChange={(e) => setNote(e.target.value)}
           rows={2}
           placeholder="記下抽牌時的靈感、畫面細節或待觀察重點..."
-          className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] p-2.5 text-[16px] sm:text-[13.5px] text-[var(--text-main)] focus:outline-none focus:border-[var(--accent-starlight)]"
+          className="w-full rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] p-2.5 text-[16px] sm:text-[13.5px] text-[var(--text-main)] focus:outline-none focus:border-[var(--accent-starlight)]"
         />
       </div>
 
@@ -344,16 +344,16 @@ export function PhysicalReadingLoggerPanel({
         <button
           type="button"
           onClick={onClose}
-          className="px-4 min-h-[40px] rounded-xl text-[13px] font-medium border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-main)]"
+          className="px-4 min-h-[40px] rounded-[3px] text-[13px] font-medium border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-main)]"
         >
           取消
         </button>
         <button
           type="submit"
           disabled={pickedCards.length === 0}
-          className="inline-flex items-center gap-1.5 px-4 min-h-[40px] rounded-xl text-[13px] font-semibold bg-[#284664] text-[#f7f2e8] border border-[#c9a66b]/55 hover:bg-[#315477] disabled:opacity-45 transition-colors touch-manipulation"
+          className="inline-flex items-center gap-1.5 px-4 min-h-[40px] rounded-[3px] text-[13px] font-semibold bg-[#284664] text-[#f7f2e8] border border-[var(--gold-on-dark)]/55 hover:bg-[#315477] disabled:opacity-45 transition-colors touch-manipulation"
         >
-          <Check className="w-4 h-4 text-[#c9a66b]" />
+          <Check className="w-4 h-4 text-[var(--gold-on-dark)]" />
           寫入占卜日誌
         </button>
       </div>

@@ -99,7 +99,7 @@ export function HumanManualCard({ data, userName, onJumpTab }: HumanManualCardPr
   return (
     <section
       aria-label="你的天賦使用手冊"
-      className="relative antique-frame archival-corner-frame rounded-xl p-5 sm:p-6 space-y-4 overflow-hidden"
+      className="relative antique-frame archival-corner-frame rounded-[3px] p-5 sm:p-6 space-y-4 overflow-hidden"
     >
       <CelestialArchivalBackdrop />
       {/* Editorial Manual Header */}

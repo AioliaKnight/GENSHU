@@ -617,7 +617,7 @@ export function rarityMeta(rarity: AchievementRarity): {
     case "gold":
       return {
         label: "輝金",
-        badgeCls: "border-[#c9a66b]/55 bg-[#c9a66b]/15 text-[#9c7838]",
+        badgeCls: "border-[var(--gold-on-dark)]/55 bg-[var(--gold-on-dark)]/15 text-[var(--gold-on-light)]",
       };
     case "silver":
       return {

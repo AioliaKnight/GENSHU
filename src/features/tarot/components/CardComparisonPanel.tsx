@@ -97,14 +97,14 @@ export function CardComparisonPanel({
   };
 
   return (
-    <section className="surface-card rounded-2xl border border-[#c9a66b]/55 p-4 sm:p-5 space-y-4">
+    <section className="surface-card rounded-[3px] border border-[var(--gold-on-dark)]/55 p-4 sm:p-5 space-y-4">
       <div className="flex items-start justify-between gap-2">
         <div>
-          <p className="text-[11px] uppercase tracking-[0.2em] font-display-latin text-[var(--accent-starlight)]">
+          <p className="text-[11.5px] uppercase tracking-[0.2em] font-display-latin text-[var(--accent-starlight)]">
             CARD COMPARISON LAB
           </p>
           <h3 className="text-[16.5px] font-serif-editorial font-semibold text-[var(--text-main)] mt-0.5 inline-flex items-center gap-1.5">
-            <Sparkles className="w-4 h-4 text-[#c9a66b]" />
+            <Sparkles className="w-4 h-4 text-[var(--gold-on-dark)]" />
             雙牌並列對照與元素互動
           </h3>
           <p className="text-[12.5px] text-[var(--text-secondary)] mt-0.5">
@@ -116,7 +116,7 @@ export function CardComparisonPanel({
             type="button"
             onClick={handleSwap}
             title="互換左右兩張牌"
-            className="inline-flex items-center gap-1 px-2.5 h-8 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[12px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)] touch-manipulation"
+            className="inline-flex items-center gap-1 px-2.5 h-8 rounded-[4px] border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[12px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)] touch-manipulation"
           >
             <ArrowLeftRight className="w-3.5 h-3.5" />
             互換
@@ -125,7 +125,7 @@ export function CardComparisonPanel({
             type="button"
             onClick={onClose}
             aria-label="關閉雙牌對照面板"
-            className="w-8 h-8 rounded-lg inline-flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card-elevated)]"
+            className="w-8 h-8 rounded-[4px] inline-flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card-elevated)]"
           >
             <X className="w-4 h-4" />
           </button>
@@ -134,12 +134,12 @@ export function CardComparisonPanel({
 
       {/* Element Interaction Banner */}
       <div
-        className={`rounded-xl border px-3.5 py-2.5 text-[13px] ${
+        className={`rounded-[3px] border px-3.5 py-2.5 text-[13px] ${
           relation.tone === "harmony"
             ? "border-[#3c6e67]/40 bg-[#3c6e67]/10"
             : relation.tone === "tension"
             ? "border-[#b04038]/40 bg-[#b04038]/10"
-            : "border-[#c9a66b]/45 bg-[var(--bg-reading-well)]"
+            : "border-[var(--gold-on-dark)]/45 bg-[var(--bg-reading-well)]"
         }`}
       >
         <div className="font-semibold text-[var(--text-main)]">{relation.tag}</div>
@@ -178,14 +178,14 @@ export function CardComparisonPanel({
           return (
             <div
               key={col.side}
-              className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] p-3.5 space-y-3"
+              className="rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] p-3.5 space-y-3"
             >
               <div className="flex items-center gap-2">
                 <select
                   value={col.card.id}
                   onChange={(e) => col.setId(e.target.value)}
                   aria-label={col.side === "left" ? "選擇左側對照牌" : "選擇右側對照牌"}
-                  className="flex-1 h-9 px-2.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card)] text-[14px] sm:text-[13px] font-medium text-[var(--text-main)] focus:outline-none focus:border-[var(--accent-starlight)]"
+                  className="flex-1 h-9 px-2.5 rounded-[4px] border border-[var(--border-strong)] bg-[var(--bg-card)] text-[14px] sm:text-[13px] font-medium text-[var(--text-main)] focus:outline-none focus:border-[var(--accent-starlight)]"
                 >
                   {TAROT_78_DECK.map((c) => (
                     <option key={c.id} value={c.id}>
@@ -196,7 +196,7 @@ export function CardComparisonPanel({
                 <button
                   type="button"
                   onClick={col.toggleRev}
-                  className={`inline-flex items-center gap-1 px-2.5 h-9 rounded-lg text-[12px] font-medium border transition-colors touch-manipulation shrink-0 ${
+                  className={`inline-flex items-center gap-1 px-2.5 h-9 rounded-[4px] text-[12px] font-medium border transition-colors touch-manipulation shrink-0 ${
                     col.reversed
                       ? "bg-[#b04038]/14 text-[#b04038] border-[#b04038]/40"
                       : "bg-[var(--bg-card)] text-[var(--text-secondary)] border-[var(--border-subtle)]"
@@ -217,7 +217,7 @@ export function CardComparisonPanel({
                   <img
                     src={getTarotArtworkPath(col.card.id)}
                     alt={col.card.name}
-                    className={`w-20 sm:w-24 aspect-[2/3] rounded-lg object-cover bg-[#0e0d0b] transition-transform duration-300 ${
+                    className={`w-20 sm:w-24 aspect-[2/3] rounded-[4px] object-cover bg-[#0e0d0b] transition-transform duration-300 ${
                       col.reversed ? "rotate-180" : ""
                     }`}
                   />

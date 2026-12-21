@@ -234,7 +234,7 @@ function CardDetailContent({
           <button
             type="button"
             onClick={onOpenLightbox}
-            className="relative block w-full group rounded-xl overflow-hidden bg-[#0e0d0b] touch-manipulation"
+            className="relative block w-full group rounded-[3px] overflow-hidden bg-[#0e0d0b] touch-manipulation"
           >
             <img
               src={getTarotArtworkPath(card.id)}
@@ -243,7 +243,7 @@ function CardDetailContent({
                 previewReversed ? "rotate-180" : ""
               }`}
             />
-            <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#284664]/90 text-[11.5px] text-[#f7f2e8]">
+            <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-[4px] bg-[#284664]/90 text-[11.5px] text-[#f7f2e8]">
               <ZoomIn className="w-3.5 h-3.5" />
               原畫放大
             </span>
@@ -253,7 +253,7 @@ function CardDetailContent({
             <button
               type="button"
               onClick={onToggleReversed}
-              className="inline-flex items-center justify-center gap-1.5 min-h-[40px] rounded-xl text-[12.5px] font-medium border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] text-[var(--text-main)] hover:border-[var(--accent-starlight)] transition-colors touch-manipulation"
+              className="inline-flex items-center justify-center gap-1.5 min-h-[40px] rounded-[3px] text-[12.5px] font-medium border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] text-[var(--text-main)] hover:border-[var(--accent-starlight)] transition-colors touch-manipulation"
             >
               <RotateCw className="w-3.5 h-3.5" />
               {previewReversed ? "切回正位" : "逆位預覽"}
@@ -261,7 +261,7 @@ function CardDetailContent({
             <button
               type="button"
               onClick={onToggleFavorite}
-              className={`inline-flex items-center justify-center gap-1.5 min-h-[40px] rounded-xl text-[12.5px] font-medium border transition-colors touch-manipulation ${
+              className={`inline-flex items-center justify-center gap-1.5 min-h-[40px] rounded-[3px] text-[12.5px] font-medium border transition-colors touch-manipulation ${
                 isFavorite
                   ? "border-[#b04038]/55 bg-[var(--accent-cinnabar-bg)] text-[var(--accent-cinnabar)]"
                   : "border-[var(--border-strong)] bg-[var(--bg-card-elevated)] text-[var(--text-main)] hover:border-[var(--accent-starlight)]"
@@ -300,7 +300,7 @@ function CardDetailContent({
                 type="button"
                 onClick={onToggleLargeText}
                 title="切換閱讀字級"
-                className={`inline-flex items-center gap-1 px-2.5 h-8 rounded-lg border text-[12px] font-medium transition-colors touch-manipulation ${
+                className={`inline-flex items-center gap-1 px-2.5 h-8 rounded-[4px] border text-[12px] font-medium transition-colors touch-manipulation ${
                   largeText
                     ? "border-[var(--accent-starlight)] bg-[var(--accent-starlight-bg)] text-[var(--accent-starlight)]"
                     : "border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] text-[var(--text-secondary)]"
@@ -313,7 +313,7 @@ function CardDetailContent({
                 type="button"
                 onClick={onCopySummary}
                 title="複製牌義摘要"
-                className="inline-flex items-center gap-1 px-2.5 h-8 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] text-[12px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)] transition-colors touch-manipulation"
+                className="inline-flex items-center gap-1 px-2.5 h-8 rounded-[4px] border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] text-[12px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)] transition-colors touch-manipulation"
               >
                 <Copy className="w-3.5 h-3.5" />
                 複製
@@ -322,27 +322,27 @@ function CardDetailContent({
           </div>
 
           {/* 4-Cell Editorial Metadata Grid */}
-          <div className="grid grid-cols-2 gap-px rounded-xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--border-subtle)]">
+          <div className="grid grid-cols-2 gap-px rounded-[3px] overflow-hidden border border-[var(--border-subtle)] bg-[var(--border-subtle)]">
             <div className="bg-[var(--bg-reading-well)] px-3 py-2.5">
-              <div className="text-[11px] text-[var(--text-muted)] tracking-wider">元素屬性</div>
+              <div className="text-[11.5px] text-[var(--text-muted)] tracking-wider">元素屬性</div>
               <div className="text-[13.5px] font-semibold text-[var(--text-main)] mt-0.5">
                 {card.element}元素
               </div>
             </div>
             <div className="bg-[var(--bg-reading-well)] px-3 py-2.5">
-              <div className="text-[11px] text-[var(--text-muted)] tracking-wider">占星對應</div>
+              <div className="text-[11.5px] text-[var(--text-muted)] tracking-wider">占星對應</div>
               <div className="text-[13.5px] font-semibold text-[var(--text-main)] mt-0.5 truncate">
                 {card.astro}
               </div>
             </div>
             <div className="bg-[var(--bg-reading-well)] px-3 py-2.5">
-              <div className="text-[11px] text-[var(--text-muted)] tracking-wider">黃金黎明頭銜</div>
+              <div className="text-[11.5px] text-[var(--text-muted)] tracking-wider">黃金黎明頭銜</div>
               <div className="text-[13px] font-medium text-[var(--text-main)] mt-0.5 truncate">
                 {esoteric?.goldenDawnTitle || card.suitLabel}
               </div>
             </div>
             <div className="bg-[var(--bg-reading-well)] px-3 py-2.5">
-              <div className="text-[11px] text-[var(--text-muted)] tracking-wider">卡巴拉脈絡</div>
+              <div className="text-[11.5px] text-[var(--text-muted)] tracking-wider">卡巴拉脈絡</div>
               <div className="text-[13px] font-medium text-[var(--text-main)] mt-0.5 truncate">
                 {kabbalah ? `${kabbalah.world.zhName} · ${kabbalah.pillarLabel}` : card.roman}
               </div>
@@ -365,7 +365,7 @@ function CardDetailContent({
                 ? "text-[var(--accent-cinnabar)]"
                 : "text-[var(--accent-gold)]";
             return (
-              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] p-3.5 space-y-2.5">
+              <div className="rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] p-3.5 space-y-2.5">
                 <div className="grid grid-cols-3 gap-2.5 text-[12px]">
                   <div>
                     <div className="text-[11.5px] text-[var(--text-muted)]">正位傾向</div>
@@ -399,7 +399,7 @@ function CardDetailContent({
       {/* 2. Upright & Reversed Monograph Reading Sections */}
       <div className="space-y-3.5">
         <div
-          className={`rounded-2xl p-4 sm:p-5 border transition-colors space-y-3 ${
+          className={`rounded-[3px] p-4 sm:p-5 border transition-colors space-y-3 ${
             !previewReversed
               ? "bg-[var(--bg-reading-well)] border-[var(--accent-starlight)]/55"
               : "bg-[var(--bg-reading-well)] border-[var(--border-subtle)]"
@@ -424,7 +424,7 @@ function CardDetailContent({
         </div>
 
         <div
-          className={`rounded-2xl p-4 sm:p-5 border transition-colors space-y-3 ${
+          className={`rounded-[3px] p-4 sm:p-5 border transition-colors space-y-3 ${
             previewReversed
               ? "bg-[var(--bg-reading-well)] border-[var(--accent-cinnabar)]/55"
               : "bg-[var(--bg-reading-well)] border-[var(--border-subtle)]"
@@ -451,14 +451,14 @@ function CardDetailContent({
 
       {/* 3. Applied Life Domains: Love & Career */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] p-4 sm:p-5 space-y-2">
+        <div className="rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] p-4 sm:p-5 space-y-2">
           <div className="inline-flex items-center gap-1.5 text-[13.5px] font-serif-editorial font-semibold text-[var(--text-main)]">
             <Sparkles className="w-4 h-4 text-[var(--accent-cinnabar)]" />
             情感與關係指引
           </div>
           <p className={bodyCls}>{card.loveAdvice}</p>
         </div>
-        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] p-4 sm:p-5 space-y-2">
+        <div className="rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] p-4 sm:p-5 space-y-2">
           <div className="inline-flex items-center gap-1.5 text-[13.5px] font-serif-editorial font-semibold text-[var(--text-main)]">
             <Compass className="w-4 h-4 text-[var(--accent-starlight)]" />
             事業與現實行動
@@ -469,18 +469,18 @@ function CardDetailContent({
 
       {/* 3.5 Daily Affirmation, Concrete Action & Shadow-Work Prompt */}
       {practiceGuide && (
-        <div className="rounded-2xl border border-[#c9a66b]/35 bg-[var(--bg-reading-well)] p-4 sm:p-5 space-y-3.5">
+        <div className="rounded-[3px] border border-[var(--gold-on-dark)]/35 bg-[var(--bg-reading-well)] p-4 sm:p-5 space-y-3.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-[11.5px] uppercase tracking-[0.18em] font-display-latin text-[#c9a66b] font-semibold">
+            <span className="text-[11.5px] uppercase tracking-[0.18em] font-display-latin text-[var(--gold-on-dark)] font-semibold">
               PRACTICE &amp; SHADOW WORK · 實踐與陰影覺察
             </span>
           </div>
-          <blockquote className="border-l-[3px] border-l-[#c9a66b] pl-3.5 py-0.5 font-serif-editorial text-[15px] leading-[1.85] text-[var(--text-main)]">
+          <blockquote className="border-l-[3px] border-l-[var(--gold-on-dark)] pl-3.5 py-0.5 font-serif-editorial text-[15px] leading-[1.85] text-[var(--text-main)]">
             「{practiceGuide.affirmation}」
           </blockquote>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div
-              className={`rounded-xl border p-3 space-y-1 ${
+              className={`rounded-[3px] border p-3 space-y-1 ${
                 !previewReversed
                   ? "border-[var(--accent-jade)]/50 bg-[var(--bg-card)]"
                   : "border-[var(--border-subtle)] bg-[var(--bg-card)]/60"
@@ -494,7 +494,7 @@ function CardDetailContent({
               </p>
             </div>
             <div
-              className={`rounded-xl border p-3 space-y-1 ${
+              className={`rounded-[3px] border p-3 space-y-1 ${
                 previewReversed
                   ? "border-[var(--accent-cinnabar)]/50 bg-[var(--bg-card)]"
                   : "border-[var(--border-subtle)] bg-[var(--bg-card)]/60"
@@ -508,7 +508,7 @@ function CardDetailContent({
               </p>
             </div>
           </div>
-          <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div className="rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div className="text-[13px] leading-[1.7] text-[var(--text-secondary)]">
               <span className="font-semibold text-[var(--text-main)]">陰影覺察提問：</span>
               {practiceGuide.shadowQuestion}
@@ -524,7 +524,7 @@ function CardDetailContent({
                 setNoteSaved(false);
                 toast.success("已帶入下方解牌心得筆記");
               }}
-              className="shrink-0 px-2.5 h-8 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] text-[11.5px] font-medium text-[var(--text-main)] hover:border-[var(--accent-starlight)] transition-colors touch-manipulation"
+              className="shrink-0 px-2.5 h-8 rounded-[4px] border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] text-[11.5px] font-medium text-[var(--text-main)] hover:border-[var(--accent-starlight)] transition-colors touch-manipulation"
             >
               帶入筆記
             </button>
@@ -534,7 +534,7 @@ function CardDetailContent({
 
       {/* 3.8 Golden Dawn Book T Decan Lineage (36 Minor Pips 2–10) */}
       {decanMeta && (
-        <div className="rounded-2xl border border-[#284664]/35 bg-[var(--bg-reading-well)] p-4 sm:p-5 space-y-3">
+        <div className="rounded-[3px] border border-[#284664]/35 bg-[var(--bg-reading-well)] p-4 sm:p-5 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="text-[13.5px] font-serif-editorial font-semibold text-[var(--text-main)]">
               黃金黎明 36 旬度脈絡 · {decanMeta.bookTTitle}
@@ -553,7 +553,7 @@ function CardDetailContent({
                 <button
                   type="button"
                   onClick={() => onSelectRelatedCard(decanSignCard.id)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card)] text-[12px] text-[var(--text-main)] hover:border-[var(--accent-starlight)] transition-colors touch-manipulation"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[4px] border border-[var(--border-strong)] bg-[var(--bg-card)] text-[12px] text-[var(--text-main)] hover:border-[var(--accent-starlight)] transition-colors touch-manipulation"
                 >
                   <span className="text-[var(--text-muted)]">星座大牌</span>
                   <span className="font-semibold">{decanSignCard.name}</span>
@@ -563,7 +563,7 @@ function CardDetailContent({
                 <button
                   type="button"
                   onClick={() => onSelectRelatedCard(decanPlanetCard.id)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card)] text-[12px] text-[var(--text-main)] hover:border-[var(--accent-starlight)] transition-colors touch-manipulation"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[4px] border border-[var(--border-strong)] bg-[var(--bg-card)] text-[12px] text-[var(--text-main)] hover:border-[var(--accent-starlight)] transition-colors touch-manipulation"
                 >
                   <span className="text-[var(--text-muted)]">主星大牌</span>
                   <span className="font-semibold">{decanPlanetCard.name}</span>
@@ -576,7 +576,7 @@ function CardDetailContent({
 
       {/* 4. 1909 Rider-Waite Symbolism & Esoteric Context */}
       {(visual || esoteric || minorStage) && (
-        <div className="editorial-callout rounded-2xl p-4 sm:p-5 space-y-3">
+        <div className="editorial-callout rounded-[3px] p-4 sm:p-5 space-y-3">
           <div className="inline-flex items-center gap-1.5 text-[14px] font-serif-editorial font-semibold text-[var(--text-main)]">
             <BookMarked className="w-4 h-4 text-[var(--accent-gold)]" />
             1909 偉特牌面象徵與深層脈絡
@@ -611,7 +611,7 @@ function CardDetailContent({
       {/* 5. Personal Study Notes (Per-Card Persistence) */}
       <form
         onSubmit={handleSaveNoteSubmit}
-        className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] p-4 sm:p-5 space-y-3"
+        className="rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] p-4 sm:p-5 space-y-3"
       >
         <div className="flex items-center justify-between gap-2">
           <span className="inline-flex items-center gap-1.5 text-[13.5px] font-serif-editorial font-semibold text-[var(--text-main)]">
@@ -633,12 +633,12 @@ function CardDetailContent({
             setNoteSaved(false);
           }}
           placeholder={`記下你對《${card.name}》的專屬聯想、實際應驗案例或關鍵字...`}
-          className="w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card)] px-3.5 py-2.5 text-[16px] sm:text-[13.5px] leading-[1.75] text-[var(--text-main)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent-starlight)] resize-none"
+          className="w-full rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card)] px-3.5 py-2.5 text-[16px] sm:text-[13.5px] leading-[1.75] text-[var(--text-main)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent-starlight)] resize-none"
         />
         <div className="flex justify-end">
           <button
             type="submit"
-            className="px-4 min-h-[38px] rounded-xl bg-[#284664] text-[#f7f2e8] border border-[#c9a66b]/45 text-[12.5px] font-medium hover:bg-[#315477] transition-colors touch-manipulation"
+            className="px-4 min-h-[38px] rounded-[3px] bg-[#284664] text-[#f7f2e8] border border-[var(--gold-on-dark)]/45 text-[12.5px] font-medium hover:bg-[#315477] transition-colors touch-manipulation"
           >
             儲存此牌筆記
           </button>
@@ -646,7 +646,7 @@ function CardDetailContent({
       </form>
 
       {/* 5.5 Past Encounters Timeline (Cross-referenced from Journal) */}
-      <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] p-4 sm:p-5 space-y-3">
+      <div className="rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] p-4 sm:p-5 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="inline-flex items-center gap-1.5 text-[13.5px] font-serif-editorial font-semibold text-[var(--text-main)]">
             <CalendarClock className="w-4 h-4 text-[var(--accent-starlight)]" />
@@ -667,7 +667,7 @@ function CardDetailContent({
             {pastEncounters.slice(0, 6).map((enc, idx) => (
               <div
                 key={`${enc.entryId}-${idx}`}
-                className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3.5 py-2.5 space-y-1"
+                className="rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3.5 py-2.5 space-y-1"
               >
                 <div className="flex flex-wrap items-center justify-between gap-1.5 text-[11.5px]">
                   <span className="font-mono text-[var(--text-muted)]">
@@ -711,7 +711,7 @@ function CardDetailContent({
                 onClick={() => onSelectRelatedCard(rel.id)}
                 className="group text-left transition-transform active:scale-[0.98] touch-manipulation"
               >
-                <div className="overflow-hidden rounded-lg bg-[#0e0d0b]">
+                <div className="overflow-hidden rounded-[4px] bg-[#0e0d0b]">
                   <img
                     src={getTarotArtworkPath(rel.id)}
                     alt={rel.name}
@@ -723,7 +723,7 @@ function CardDetailContent({
                 <div className="mt-1.5 text-[12.5px] font-semibold text-[var(--text-main)] truncate">
                   {rel.name}
                 </div>
-                <div className="text-[11px] text-[var(--text-muted)] truncate">
+                <div className="text-[11.5px] text-[var(--text-muted)] truncate">
                   {rel.roman} · {rel.element}
                 </div>
               </button>
@@ -1034,7 +1034,7 @@ export function AtlasView() {
     <div className="space-y-4">
       {/* Clean 2-Row Sticky Search & Suit Toolbar */}
       <div
-        className={`surface-card rounded-2xl p-3 sm:p-3.5 space-y-2.5 ${
+        className={`surface-card rounded-[3px] p-3 sm:p-3.5 space-y-2.5 ${
           mode === "standalone"
             ? "sticky top-0 md:top-[64px] z-20"
             : ""
@@ -1050,14 +1050,14 @@ export function AtlasView() {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="搜尋牌名、星座、關鍵字或筆記..."
               aria-label="搜尋 78 張塔羅牌典"
-              className="w-full h-10 pl-9 pr-8 text-[15px] sm:text-[13.5px] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[var(--text-main)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent-starlight)]"
+              className="w-full h-10 pl-9 pr-8 text-[15px] sm:text-[13.5px] rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[var(--text-main)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent-starlight)]"
             />
             {query && (
               <button
                 type="button"
                 onClick={() => setQuery("")}
                 aria-label="清除搜尋字詞"
-                className="absolute right-1.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-lg inline-flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                className="absolute right-1.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-[4px] inline-flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--text-main)]"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -1068,16 +1068,16 @@ export function AtlasView() {
             type="button"
             onClick={() => setShowSymbolBrowser((v) => !v)}
             aria-expanded={showSymbolBrowser}
-            className={`inline-flex items-center justify-center gap-1.5 h-10 px-2.5 sm:px-3 rounded-xl border text-[12.5px] font-medium transition-colors touch-manipulation shrink-0 ${
+            className={`inline-flex items-center justify-center gap-1.5 h-10 px-2.5 sm:px-3 rounded-[3px] border text-[12.5px] font-medium transition-colors touch-manipulation shrink-0 ${
               showSymbolBrowser || activeAdvancedFilterCount > 0
-                ? "border-[#c9a66b]/60 bg-[#284664] text-[#f7f2e8]"
+                ? "border-[var(--gold-on-dark)]/60 bg-[#284664] text-[#f7f2e8]"
                 : "border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-main)]"
             }`}
           >
             <SlidersHorizontal className="w-3.5 h-3.5" />
             <span className="hidden xs:inline">篩選</span>
             {activeAdvancedFilterCount > 0 && (
-              <span className="px-1.5 py-0.2 rounded-full bg-[#c9a66b]/25 text-[11px] font-semibold tabular-nums">
+              <span className="px-1.5 py-0.2 rounded-full bg-[var(--gold-on-dark)]/25 text-[11.5px] font-semibold tabular-nums">
                 {activeAdvancedFilterCount}
               </span>
             )}
@@ -1088,7 +1088,7 @@ export function AtlasView() {
             onClick={() => setFavoritesOnly((v) => !v)}
             title="僅顯示收藏牌面"
             aria-pressed={favoritesOnly}
-            className={`inline-flex items-center justify-center gap-1 h-10 px-2.5 rounded-xl border text-[12.5px] font-medium transition-colors touch-manipulation shrink-0 ${
+            className={`inline-flex items-center justify-center gap-1 h-10 px-2.5 rounded-[3px] border text-[12.5px] font-medium transition-colors touch-manipulation shrink-0 ${
               favoritesOnly
                 ? "border-[#b04038]/55 bg-[var(--accent-cinnabar-bg)] text-[var(--accent-cinnabar)]"
                 : "border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-main)]"
@@ -1097,7 +1097,7 @@ export function AtlasView() {
             <Bookmark className={`w-3.5 h-3.5 ${favoritesOnly ? "fill-current" : ""}`} />
             <span className="hidden sm:inline">收藏</span>
             {favoriteCardIds.length > 0 && (
-              <span className="text-[11px] tabular-nums opacity-80">{favoriteCardIds.length}</span>
+              <span className="text-[11.5px] tabular-nums opacity-80">{favoriteCardIds.length}</span>
             )}
           </button>
 
@@ -1106,7 +1106,7 @@ export function AtlasView() {
             onClick={handleRandomCard}
             title="隨機抽一張牌學習"
             aria-label="隨機學習一張牌"
-            className="inline-flex items-center justify-center gap-1.5 h-10 w-10 sm:w-auto sm:px-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] text-[12.5px] font-medium text-[var(--text-main)] hover:border-[var(--accent-starlight)] transition-colors touch-manipulation shrink-0"
+            className="inline-flex items-center justify-center gap-1.5 h-10 w-10 sm:w-auto sm:px-3 rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] text-[12.5px] font-medium text-[var(--text-main)] hover:border-[var(--accent-starlight)] transition-colors touch-manipulation shrink-0"
           >
             <Dices className="w-4 h-4 text-[var(--accent-gold)]" />
             <span className="hidden md:inline">隨機</span>
@@ -1117,7 +1117,7 @@ export function AtlasView() {
             onClick={() => setViewMode((m) => (m === "grid" ? "list" : "grid"))}
             aria-label={viewMode === "grid" ? "切換為清單檢視" : "切換為格狀檢視"}
             title={viewMode === "grid" ? "切換為清單檢視" : "切換為格狀檢視"}
-            className="w-10 h-10 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] inline-flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-main)] transition-colors touch-manipulation shrink-0"
+            className="w-10 h-10 rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] inline-flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-main)] transition-colors touch-manipulation shrink-0"
           >
             {viewMode === "grid" ? <List className="w-4 h-4" /> : <LayoutGrid className="w-4 h-4" />}
           </button>
@@ -1131,9 +1131,9 @@ export function AtlasView() {
                 key={t.id}
                 type="button"
                 onClick={() => setSuitFilter(t.id)}
-                className={`px-3 py-1.5 rounded-lg text-[12.5px] font-medium whitespace-nowrap transition-colors border touch-manipulation shrink-0 ${
+                className={`px-3 py-1.5 rounded-[4px] text-[12.5px] font-medium whitespace-nowrap transition-colors border touch-manipulation shrink-0 ${
                   suitFilter === t.id
-                    ? "bg-[#284664] text-[#f7f2e8] border-[#c9a66b]/45"
+                    ? "bg-[#284664] text-[#f7f2e8] border-[var(--gold-on-dark)]/45"
                     : "bg-[var(--bg-reading-well)] text-[var(--text-secondary)] border-transparent hover:border-[var(--border-subtle)] hover:text-[var(--text-main)]"
                 }`}
               >
@@ -1169,9 +1169,9 @@ export function AtlasView() {
                   key={el}
                   type="button"
                   onClick={() => setElementFilter(el)}
-                  className={`px-2.5 py-1 rounded-lg text-[11.5px] font-medium border transition-colors touch-manipulation ${
+                  className={`px-2.5 py-1 rounded-[4px] text-[11.5px] font-medium border transition-colors touch-manipulation ${
                     elementFilter === el
-                      ? "bg-[#284664] text-[#f7f2e8] border-[#c9a66b]/55"
+                      ? "bg-[#284664] text-[#f7f2e8] border-[var(--gold-on-dark)]/55"
                       : "bg-[var(--bg-reading-well)] text-[var(--text-secondary)] border-[var(--border-subtle)]"
                   }`}
                 >
@@ -1181,9 +1181,9 @@ export function AtlasView() {
               <button
                 type="button"
                 onClick={() => setShowCompare((v) => !v)}
-                className={`ml-auto inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11.5px] font-medium border transition-colors touch-manipulation ${
+                className={`ml-auto inline-flex items-center gap-1 px-2.5 py-1 rounded-[4px] text-[11.5px] font-medium border transition-colors touch-manipulation ${
                   showCompare
-                    ? "border-[#c9a66b]/65 bg-[#284664] text-[#f7f2e8]"
+                    ? "border-[var(--gold-on-dark)]/65 bg-[#284664] text-[#f7f2e8]"
                     : "border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-main)]"
                 }`}
               >
@@ -1201,9 +1201,9 @@ export function AtlasView() {
                   key={p.id}
                   type="button"
                   onClick={() => setPolarityFilter(p.id)}
-                  className={`px-2.5 py-1 rounded-lg text-[11.5px] font-medium border transition-colors touch-manipulation ${
+                  className={`px-2.5 py-1 rounded-[4px] text-[11.5px] font-medium border transition-colors touch-manipulation ${
                     polarityFilter === p.id
-                      ? "bg-[#284664] text-[#f7f2e8] border-[#c9a66b]/55"
+                      ? "bg-[#284664] text-[#f7f2e8] border-[var(--gold-on-dark)]/55"
                       : "bg-[var(--bg-reading-well)] text-[var(--text-secondary)] border-[var(--border-subtle)]"
                   }`}
                 >
@@ -1221,9 +1221,9 @@ export function AtlasView() {
                   key={r.id}
                   type="button"
                   onClick={() => setRankFilter(r.id)}
-                  className={`px-2.5 py-1 rounded-lg text-[11.5px] font-medium border transition-colors touch-manipulation ${
+                  className={`px-2.5 py-1 rounded-[4px] text-[11.5px] font-medium border transition-colors touch-manipulation ${
                     rankFilter === r.id
-                      ? "bg-[#284664] text-[#f7f2e8] border-[#c9a66b]/55"
+                      ? "bg-[#284664] text-[#f7f2e8] border-[var(--gold-on-dark)]/55"
                       : "bg-[var(--bg-reading-well)] text-[var(--text-secondary)] border-[var(--border-subtle)]"
                   }`}
                 >
@@ -1239,9 +1239,9 @@ export function AtlasView() {
               <button
                 type="button"
                 onClick={() => setSymbolMotifId("all")}
-                className={`px-2.5 py-1 rounded-lg text-[11.5px] font-medium border transition-colors touch-manipulation ${
+                className={`px-2.5 py-1 rounded-[4px] text-[11.5px] font-medium border transition-colors touch-manipulation ${
                   symbolMotifId === "all"
-                    ? "bg-[#284664] text-[#f7f2e8] border-[#c9a66b]/55"
+                    ? "bg-[#284664] text-[#f7f2e8] border-[var(--gold-on-dark)]/55"
                     : "bg-[var(--bg-reading-well)] text-[var(--text-secondary)] border-[var(--border-subtle)]"
                 }`}
               >
@@ -1252,9 +1252,9 @@ export function AtlasView() {
                   key={m.id}
                   type="button"
                   onClick={() => setSymbolMotifId(m.id)}
-                  className={`px-2.5 py-1 rounded-lg text-[11.5px] font-medium border transition-colors touch-manipulation ${
+                  className={`px-2.5 py-1 rounded-[4px] text-[11.5px] font-medium border transition-colors touch-manipulation ${
                     symbolMotifId === m.id
-                      ? "bg-[#284664] text-[#f7f2e8] border-[#c9a66b]/55"
+                      ? "bg-[#284664] text-[#f7f2e8] border-[var(--gold-on-dark)]/55"
                       : "bg-[var(--bg-reading-well)] text-[var(--text-secondary)] border-[var(--border-subtle)]"
                   }`}
                 >
@@ -1278,7 +1278,7 @@ export function AtlasView() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         <div className="lg:col-span-5">
           {filteredCards.length === 0 ? (
-            <div className="surface-card rounded-2xl p-8 text-center space-y-3">
+            <div className="surface-card rounded-[3px] p-8 text-center space-y-3">
               <p className="text-[15px] font-serif-editorial font-semibold text-[var(--text-main)]">
                 {favoritesOnly
                   ? "目前尚未收藏任何塔羅牌"
@@ -1293,7 +1293,7 @@ export function AtlasView() {
                 <button
                   type="button"
                   onClick={resetAllFilters}
-                  className="px-4 py-2 rounded-xl text-[13px] font-medium bg-[#284664] text-[#f7f2e8] border border-[#c9a66b]/45"
+                  className="px-4 py-2 rounded-[3px] text-[13px] font-medium bg-[#284664] text-[#f7f2e8] border border-[var(--gold-on-dark)]/45"
                 >
                   顯示全部 78 張牌
                 </button>
@@ -1313,7 +1313,7 @@ export function AtlasView() {
                     className="group relative text-left transition-transform active:scale-[0.98] touch-manipulation focus:outline-none"
                   >
                     <div
-                      className={`relative overflow-hidden rounded-xl bg-[#0e0d0b] transition-all ${
+                      className={`relative overflow-hidden rounded-[3px] bg-[#0e0d0b] transition-all ${
                         isSelected
                           ? "ring-2 ring-[var(--accent-starlight)] ring-offset-2 ring-offset-[var(--bg-page)]"
                           : ""
@@ -1330,7 +1330,7 @@ export function AtlasView() {
                         <div className="absolute top-2 right-2 flex items-center gap-1">
                           {hasNote && (
                             <span
-                              className="w-6 h-6 rounded-full bg-[#284664]/85 text-[#c9a66b] flex items-center justify-center"
+                              className="w-6 h-6 rounded-full bg-[#284664]/85 text-[var(--gold-on-dark)] flex items-center justify-center"
                               aria-label="已有個人筆記"
                             >
                               <NotebookPen className="w-3 h-3" />
@@ -1374,7 +1374,7 @@ export function AtlasView() {
                     key={c.id}
                     type="button"
                     onClick={() => handleSelectCard(c.id)}
-                    className={`w-full text-left rounded-xl p-2.5 border flex items-center gap-3.5 transition-colors touch-manipulation bg-[var(--bg-card)] ${
+                    className={`w-full text-left rounded-[3px] p-2.5 border flex items-center gap-3.5 transition-colors touch-manipulation bg-[var(--bg-card)] ${
                       isSelected
                         ? "border-[var(--accent-starlight)] bg-[var(--accent-starlight-bg)]"
                         : "border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
@@ -1385,7 +1385,7 @@ export function AtlasView() {
                       alt={c.name}
                       loading="lazy"
                       decoding="async"
-                      className="w-14 aspect-[100/171] rounded-lg object-cover bg-[#0e0d0b] shrink-0"
+                      className="w-14 aspect-[100/171] rounded-[4px] object-cover bg-[#0e0d0b] shrink-0"
                     />
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-1.5">
@@ -1417,7 +1417,7 @@ export function AtlasView() {
         {/* Desktop (lg+) Sticky Split Inspector */}
         <div
           ref={desktopInspectorRef}
-          className="hidden lg:block lg:col-span-7 surface-card rounded-2xl p-6 lg:sticky lg:top-[84px] lg:max-h-[calc(100dvh-6.5rem)] lg:overflow-y-auto overscroll-contain tarot-atlas-scroll"
+          className="hidden lg:block lg:col-span-7 surface-card rounded-[3px] p-6 lg:sticky lg:top-[84px] lg:max-h-[calc(100dvh-6.5rem)] lg:overflow-y-auto overscroll-contain tarot-atlas-scroll"
         >
           <div className="flex items-center justify-between pb-3.5 mb-5 border-b border-[var(--border-subtle)]">
             <span className="text-[12.5px] text-[var(--text-muted)] tabular-nums">
@@ -1429,7 +1429,7 @@ export function AtlasView() {
               <button
                 type="button"
                 onClick={() => handleStepCard(-1)}
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] text-[12px] text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:border-[var(--border-strong)] transition-colors"
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-[4px] border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] text-[12px] text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:border-[var(--border-strong)] transition-colors"
               >
                 <ChevronLeft className="w-3.5 h-3.5" />
                 上一張
@@ -1437,7 +1437,7 @@ export function AtlasView() {
               <button
                 type="button"
                 onClick={() => handleStepCard(1)}
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] text-[12px] text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:border-[var(--border-strong)] transition-colors"
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-[4px] border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] text-[12px] text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:border-[var(--border-strong)] transition-colors"
               >
                 下一張
                 <ChevronRight className="w-3.5 h-3.5" />
@@ -1481,7 +1481,7 @@ export function AtlasView() {
               <button
                 type="button"
                 onClick={closeMobileSheet}
-                className="inline-flex items-center gap-1.5 px-3 h-9 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] text-[13.5px] font-semibold text-[var(--text-main)] active:scale-[0.98] transition-all touch-manipulation shrink-0"
+                className="inline-flex items-center gap-1.5 px-3 h-9 rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] text-[13.5px] font-semibold text-[var(--text-main)] active:scale-[0.98] transition-all touch-manipulation shrink-0"
               >
                 <ArrowLeft className="w-4 h-4" />
                 返回牌典
@@ -1491,7 +1491,7 @@ export function AtlasView() {
                 <div className="text-[13.5px] font-serif-editorial font-semibold text-[var(--text-main)] truncate">
                   {activeCard.name}
                 </div>
-                <div className="text-[11px] text-[var(--text-muted)] tabular-nums leading-tight">
+                <div className="text-[11.5px] text-[var(--text-muted)] tabular-nums leading-tight">
                   {activeIndexInFiltered >= 0
                     ? `${activeIndexInFiltered + 1} / ${filteredCards.length}`
                     : activeCard.roman}
@@ -1503,7 +1503,7 @@ export function AtlasView() {
                   type="button"
                   onClick={() => toggleFavoriteCard(activeCard.id)}
                   aria-label={favoriteCardIds.includes(activeCard.id) ? "取消收藏" : "收藏此牌"}
-                  className={`w-9 h-9 rounded-xl inline-flex items-center justify-center touch-manipulation ${
+                  className={`w-9 h-9 rounded-[3px] inline-flex items-center justify-center touch-manipulation ${
                     favoriteCardIds.includes(activeCard.id)
                       ? "text-[#b04038] bg-[var(--accent-cinnabar-bg)]"
                       : "text-[var(--text-secondary)] hover:bg-[var(--bg-card-elevated)]"
@@ -1519,7 +1519,7 @@ export function AtlasView() {
                   type="button"
                   onClick={closeMobileSheet}
                   aria-label="關閉詳情並返回牌典"
-                  className="w-9 h-9 rounded-xl inline-flex items-center justify-center text-[var(--text-secondary)] hover:bg-[var(--bg-card-elevated)] touch-manipulation"
+                  className="w-9 h-9 rounded-[3px] inline-flex items-center justify-center text-[var(--text-secondary)] hover:bg-[var(--bg-card-elevated)] touch-manipulation"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -1552,7 +1552,7 @@ export function AtlasView() {
               <button
                 type="button"
                 onClick={() => handleStepCard(-1)}
-                className="flex-1 h-11 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] inline-flex items-center justify-center gap-1 text-[13.5px] font-medium text-[var(--text-main)] touch-manipulation"
+                className="flex-1 h-11 rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] inline-flex items-center justify-center gap-1 text-[13.5px] font-medium text-[var(--text-main)] touch-manipulation"
               >
                 <ChevronLeft className="w-4 h-4" />
                 上一張
@@ -1561,14 +1561,14 @@ export function AtlasView() {
                 type="button"
                 onClick={handleRandomCard}
                 aria-label="隨機學習一張牌"
-                className="w-11 h-11 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] inline-flex items-center justify-center text-[var(--accent-gold)] shrink-0 touch-manipulation"
+                className="w-11 h-11 rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] inline-flex items-center justify-center text-[var(--accent-gold)] shrink-0 touch-manipulation"
               >
                 <Dices className="w-4 h-4" />
               </button>
               <button
                 type="button"
                 onClick={() => handleStepCard(1)}
-                className="flex-1 h-11 rounded-xl bg-[#284664] text-[#f7f2e8] border border-[#c9a66b]/45 inline-flex items-center justify-center gap-1 text-[13.5px] font-medium touch-manipulation"
+                className="flex-1 h-11 rounded-[3px] bg-[#284664] text-[#f7f2e8] border border-[var(--gold-on-dark)]/45 inline-flex items-center justify-center gap-1 text-[13.5px] font-medium touch-manipulation"
               >
                 下一張
                 <ChevronRight className="w-4 h-4" />
@@ -1601,7 +1601,7 @@ export function AtlasView() {
               src={getTarotArtworkPath(activeCard.id)}
               alt={activeCard.name}
               onClick={(e) => e.stopPropagation()}
-              className={`max-h-[78dvh] w-auto rounded-2xl bg-[#0e0d0b] ${
+              className={`max-h-[78dvh] w-auto rounded-[3px] bg-[#0e0d0b] ${
                 previewReversed ? "rotate-180" : ""
               }`}
             />

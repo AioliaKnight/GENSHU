@@ -26,25 +26,25 @@ const TAROT_LOGO_COLORWAYS: Record<
     border: string;
   }
 > = {
-  // Primary: Starry Deep Indigo (#284664) × Tea-Gold (#c9a66b) × Circular Crimson Ruby (#b04038)
+  // Primary: Starry Deep Indigo (#284664) × Tea-Gold (var(--gold-on-dark)) × Circular Crimson Ruby (#b04038)
   indigo: {
     tile: "#284664",
     enso: "#f7f2e8",
-    gold: "#c9a66b",
+    gold: "var(--gold-on-dark)",
     rubyMain: "#b04038",
     rubyDark: "#871b22",
     rubyLight: "#e8949a",
-    border: "rgba(201, 166, 107, 0.42)",
+    border: "rgba(223, 199, 154, 0.42)",
   },
-  // Collector Alt: Matte Obsidian (#141311) × Champagne Gold (#c8b08a) × Circular Crimson Ruby
+  // Collector Alt: Matte Obsidian (#141311) × Champagne Gold (var(--gold-on-dark)) × Circular Crimson Ruby
   obsidian: {
     tile: "#141311",
     enso: "#e8decb",
-    gold: "#c8b08a",
+    gold: "var(--gold-on-dark)",
     rubyMain: "#c22d36",
     rubyDark: "#8c1b22",
     rubyLight: "#eda0a6",
-    border: "rgba(200, 176, 138, 0.4)",
+    border: "rgba(223, 199, 154, 0.4)",
   },
 };
 
@@ -81,7 +81,7 @@ export function TarotLogo({
 
   const emblem = (
     <span
-      className="inline-flex items-center justify-center shrink-0 rounded-lg border select-none overflow-hidden"
+      className="inline-flex items-center justify-center shrink-0 rounded-[4px] border select-none overflow-hidden"
       style={{
         width: iconPx,
         height: iconPx,
@@ -168,7 +168,7 @@ export function TarotLogo({
           <span
             className="mx-1.5 sm:mx-2 inline-block w-px h-3"
             style={{
-              backgroundColor: onDark ? "rgba(201,166,107,0.55)" : "var(--accent-gold)",
+              backgroundColor: onDark ? "rgba(223, 199, 154,0.55)" : "var(--accent-gold)",
               opacity: onDark ? 1 : 0.65,
             }}
             aria-hidden="true"
@@ -183,7 +183,7 @@ export function TarotLogo({
         </span>
         {variant === "horizontal" && (
           <span
-            className="mt-1 text-[10.5px] tracking-[0.2em]"
+            className="mt-1 text-[11.5px] tracking-[0.2em]"
             style={{
               color: onDark ? "rgba(247,243,235,0.72)" : "var(--text-muted)",
             }}

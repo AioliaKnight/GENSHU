@@ -91,7 +91,7 @@ const GRADE_BUTTONS: Array<{
   {
     grade: "easy",
     label: "非常熟練",
-    tone: "border-[#c9a66b]/55 bg-[#284664] text-[#f7f2e8]",
+    tone: "border-[var(--gold-on-dark)]/55 bg-[#284664] text-[#f7f2e8]",
   },
 ];
 
@@ -201,19 +201,19 @@ export function FlashcardLabSection({
     <div className="space-y-4">
       {/* SRS Progress Overview */}
       <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
-        <div className="surface-card rounded-xl p-3 text-center">
+        <div className="surface-card rounded-[3px] p-3 text-center">
           <div className="text-[11.5px] text-[var(--text-muted)]">今日待複習</div>
           <div className="text-[18px] font-semibold text-[var(--accent-cinnabar)] tabular-nums mt-0.5">
             {summary.dueNow}
           </div>
         </div>
-        <div className="surface-card rounded-xl p-3 text-center">
+        <div className="surface-card rounded-[3px] p-3 text-center">
           <div className="text-[11.5px] text-[var(--text-muted)]">已熟練牌面</div>
           <div className="text-[18px] font-semibold text-[var(--accent-jade)] tabular-nums mt-0.5">
             {summary.mastered} / 78
           </div>
         </div>
-        <div className="surface-card rounded-xl p-3 text-center">
+        <div className="surface-card rounded-[3px] p-3 text-center">
           <div className="text-[11.5px] text-[var(--text-muted)]">本次完成</div>
           <div className="text-[18px] font-semibold text-[var(--accent-starlight)] tabular-nums mt-0.5">
             {sessionDone}
@@ -222,7 +222,7 @@ export function FlashcardLabSection({
       </div>
 
       {/* Main Flashcard Stage */}
-      <div className="surface-card rounded-2xl p-4 sm:p-6 space-y-5">
+      <div className="surface-card rounded-[3px] p-4 sm:p-6 space-y-5">
         {/* Filter Pills + Study Options */}
         <div className="space-y-2.5 pb-3 border-b border-[var(--border-subtle)]">
           <div className="flex flex-wrap items-center gap-1.5 pb-0.5">
@@ -236,9 +236,9 @@ export function FlashcardLabSection({
                   setFlipped(false);
                   if (randomOrder) setShuffleSeed(makeFreshSeed());
                 }}
-                className={`px-3 py-1.5 rounded-xl text-[12.5px] font-medium whitespace-nowrap border transition-colors touch-manipulation ${
+                className={`px-3 py-1.5 rounded-[3px] text-[12.5px] font-medium whitespace-nowrap border transition-colors touch-manipulation ${
                   deckFilter === t.id
-                    ? "bg-[#284664] text-[#f7f2e8] border-[#c9a66b]/45"
+                    ? "bg-[#284664] text-[#f7f2e8] border-[var(--gold-on-dark)]/45"
                     : "bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] border-[var(--border-subtle)]"
                 }`}
               >
@@ -252,14 +252,14 @@ export function FlashcardLabSection({
               <button
                 type="button"
                 onClick={toggleRandomOrder}
-                className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[12px] font-medium border transition-colors touch-manipulation ${
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-[4px] text-[12px] font-medium border transition-colors touch-manipulation ${
                   randomOrder
-                    ? "bg-[#284664] text-[#f7f2e8] border-[#c9a66b]/55"
+                    ? "bg-[#284664] text-[#f7f2e8] border-[var(--gold-on-dark)]/55"
                     : "border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]"
                 }`}
               >
                 {randomOrder ? (
-                  <Shuffle className="w-3.5 h-3.5 text-[#c9a66b]" />
+                  <Shuffle className="w-3.5 h-3.5 text-[var(--gold-on-dark)]" />
                 ) : (
                   <ListOrdered className="w-3.5 h-3.5" />
                 )}
@@ -270,7 +270,7 @@ export function FlashcardLabSection({
                 <button
                   type="button"
                   onClick={handleReshuffle}
-                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[12px] font-medium border border-[var(--border-strong)] bg-[var(--bg-reading-well)] text-[var(--text-main)] hover:border-[var(--accent-starlight)] transition-colors touch-manipulation"
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-[4px] text-[12px] font-medium border border-[var(--border-strong)] bg-[var(--bg-reading-well)] text-[var(--text-main)] hover:border-[var(--accent-starlight)] transition-colors touch-manipulation"
                 >
                   <Shuffle className="w-3.5 h-3.5 text-[var(--accent-starlight)]" />
                   重新洗牌
@@ -280,7 +280,7 @@ export function FlashcardLabSection({
               <button
                 type="button"
                 onClick={() => setBlindMode((v) => !v)}
-                className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[12px] font-medium border transition-colors touch-manipulation ${
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-[4px] text-[12px] font-medium border transition-colors touch-manipulation ${
                   blindMode
                     ? "border-[var(--accent-starlight)] bg-[var(--accent-starlight-bg)] text-[var(--accent-starlight)]"
                     : "border-[var(--border-subtle)] text-[var(--text-muted)]"
@@ -292,7 +292,7 @@ export function FlashcardLabSection({
               <button
                 type="button"
                 onClick={() => setIncludeReversed((v) => !v)}
-                className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[12px] font-medium border transition-colors touch-manipulation ${
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-[4px] text-[12px] font-medium border transition-colors touch-manipulation ${
                   includeReversed
                     ? "border-[var(--accent-gold)]/60 bg-[var(--bg-reading-well)] text-[var(--text-main)]"
                     : "border-[var(--border-subtle)] text-[var(--text-muted)]"
@@ -322,7 +322,7 @@ export function FlashcardLabSection({
             <button
               type="button"
               onClick={() => setDeckFilter("all")}
-              className="mt-2 px-4 min-h-[40px] rounded-xl bg-[#284664] text-[#f7f2e8] border border-[#c9a66b]/45 text-[13px] font-medium"
+              className="mt-2 px-4 min-h-[40px] rounded-[3px] bg-[#284664] text-[#f7f2e8] border border-[var(--gold-on-dark)]/45 text-[13px] font-medium"
             >
               瀏覽全部 78 張記憶卡
             </button>
@@ -346,7 +346,7 @@ export function FlashcardLabSection({
               >
                 {/* Front Face: Pure Borderless Raw Artwork */}
                 <div
-                  className="absolute inset-0 rounded-2xl overflow-hidden bg-[#0e0d0b]"
+                  className="absolute inset-0 rounded-[3px] overflow-hidden bg-[#0e0d0b]"
                   style={{ backfaceVisibility: "hidden" }}
                 >
                   <img
@@ -370,7 +370,7 @@ export function FlashcardLabSection({
 
                 {/* Back Face: Structured Study Answer */}
                 <div
-                  className="absolute inset-0 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-reading-well)] p-5 flex flex-col justify-between text-left"
+                  className="absolute inset-0 rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-reading-well)] p-5 flex flex-col justify-between text-left"
                   style={{
                     backfaceVisibility: "hidden",
                     transform: "rotateY(180deg)",
@@ -378,7 +378,7 @@ export function FlashcardLabSection({
                 >
                   <div className="space-y-2.5 overflow-y-auto no-scrollbar">
                     <div>
-                      <div className="text-[11px] uppercase tracking-[0.18em] font-display-latin text-[var(--accent-starlight)]">
+                      <div className="text-[11.5px] uppercase tracking-[0.18em] font-display-latin text-[var(--accent-starlight)]">
                         {currentCard.suitLabel} · {currentCard.roman}
                         {isReversedPreview ? " · 逆位" : " · 正位"}
                       </div>
@@ -431,7 +431,7 @@ export function FlashcardLabSection({
                 <button
                   type="button"
                   onClick={handleFlip}
-                  className="w-full min-h-[44px] rounded-xl bg-[#284664] text-[#f7f2e8] border border-[#c9a66b]/45 text-[14px] font-medium touch-manipulation"
+                  className="w-full min-h-[44px] rounded-[3px] bg-[#284664] text-[#f7f2e8] border border-[var(--gold-on-dark)]/45 text-[14px] font-medium touch-manipulation"
                 >
                   翻面查看答案
                 </button>
@@ -444,10 +444,10 @@ export function FlashcardLabSection({
                       key={btn.grade}
                       type="button"
                       onClick={() => handleGrade(btn.grade)}
-                      className={`rounded-xl border px-2.5 py-2.5 text-center transition-colors touch-manipulation ${btn.tone}`}
+                      className={`rounded-[3px] border px-2.5 py-2.5 text-center transition-colors touch-manipulation ${btn.tone}`}
                     >
                       <div className="text-[13px] font-semibold">{btn.label}</div>
-                      <div className="text-[11px] opacity-80 mt-0.5 tabular-nums">
+                      <div className="text-[11.5px] opacity-80 mt-0.5 tabular-nums">
                         {previewIntervalLabel(currentProgress, btn.grade)}
                       </div>
                     </button>
@@ -470,7 +470,7 @@ export function FlashcardLabSection({
       </div>
 
       {/* 5-Suit Mastery Progress Bars */}
-      <div className="surface-card rounded-2xl p-4 sm:p-5 space-y-3">
+      <div className="surface-card rounded-[3px] p-4 sm:p-5 space-y-3">
         <h3 className="text-[14.5px] font-serif-editorial font-semibold text-[var(--text-main)]">
           五大牌組長期記憶熟練度（Lv.3 以上計入熟練）
         </h3>

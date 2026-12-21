@@ -197,7 +197,7 @@ export function PsychConstellationCanvas({
         ctx.fill();
 
         const isYinMode = typeof document !== "undefined" && document.documentElement.classList.contains("theme-ink");
-        ctx.fillStyle = isSel ? (isYinMode ? "#d1b582" : "#82602d") : isYinMode ? `rgba(240, 235, 226, ${(alpha * 0.92).toFixed(2)})` : `rgba(33, 30, 27, ${(alpha * 0.9).toFixed(2)})`;
+        ctx.fillStyle = isSel ? (isYinMode ? "#dfc79a" : "#82602d") : isYinMode ? `rgba(240, 235, 226, ${(alpha * 0.92).toFixed(2)})` : `rgba(33, 30, 27, ${(alpha * 0.9).toFixed(2)})`;
         ctx.fillText(`${pt.node.code} ${Math.round(pt.node.score)}`, pt.x, pt.y - dotR - 9);
         nextHits.push({ id: pt.node.id, x: pt.x, y: pt.y });
       }
@@ -213,7 +213,7 @@ export function PsychConstellationCanvas({
   }, [nodes, activeNode?.id]);
 
   return (
-    <div className="relative rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] overflow-hidden select-none">
+    <div className="relative rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] overflow-hidden select-none">
       <div className="flex items-center justify-between gap-2 px-4 pt-3 pb-2 border-b border-[var(--border-subtle)] bg-[var(--bg-card)]">
         <div className="min-w-0">
           <div className="text-[11.5px] font-mono uppercase tracking-[0.18em] text-[var(--accent-brand)] font-semibold">
@@ -282,7 +282,7 @@ export function PsychConstellationCanvas({
         />
       </div>
 
-      <div className="px-4 py-2.5 border-t border-[var(--border-subtle)] bg-[var(--bg-card)] text-[11px] text-[var(--text-secondary)] leading-relaxed">
+      <div className="px-4 py-2.5 border-t border-[var(--border-subtle)] bg-[var(--bg-card)] text-[11.5px] text-[var(--text-secondary)] leading-relaxed">
         {subline}
       </div>
     </div>

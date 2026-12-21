@@ -161,7 +161,7 @@ export function LivingChartPsychSuiteCard({
   return (
     <section
       id="lab-mod-psych-suite"
-      className="relative scroll-mt-24 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)] overflow-hidden"
+      className="relative scroll-mt-24 rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card)] overflow-hidden"
     >
       <div className="lab-holo-beam w-full" aria-hidden="true" />
       {/* Top Neo-Lab Header */}
@@ -173,7 +173,7 @@ export function LivingChartPsychSuiteCard({
         }}
       >
         <div className="space-y-1">
-          <div className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-[0.14em] text-[var(--accent-brand)] font-bold">
+          <div className="inline-flex items-center gap-1.5 text-[11.5px] font-mono uppercase tracking-[0.14em] text-[var(--accent-brand)] font-bold">
             <Pillar3DOrbBadge active />
             <span>自我探索互動測驗室</span>
           </div>
@@ -189,7 +189,7 @@ export function LivingChartPsychSuiteCard({
           <button
             type="button"
             onClick={() => setShowBriefing((v) => !v)}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card)] hover:border-[var(--accent-brand)] px-3 py-2 text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-main)] transition-colors duration-200 cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card)] hover:border-[var(--accent-brand)] px-3 py-2 text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-main)] transition-colors duration-200 cursor-pointer"
           >
             <BookOpen className="w-3.5 h-3.5 tone-brand" />
             <span>{showBriefing ? "收合測驗說明" : "測驗與演算法說明"}</span>
@@ -198,7 +198,7 @@ export function LivingChartPsychSuiteCard({
             <button
               type="button"
               onClick={onOpenImmersiveModal}
-              className="btn-imperial btn-tactile inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold cursor-pointer"
+              className="btn-imperial btn-tactile inline-flex items-center gap-1.5 rounded-[3px] px-3.5 py-2 text-xs font-semibold cursor-pointer"
             >
               <Wind className="w-3.5 h-3.5" />
               <span>
@@ -208,8 +208,8 @@ export function LivingChartPsychSuiteCard({
               </span>
             </button>
           )}
-          <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card)] px-3 py-2 text-right">
-            <div className="text-[11px] font-mono text-[var(--text-muted)]">洞察清晰度</div>
+          <div className="rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card)] px-3 py-2 text-right">
+            <div className="text-[11.5px] font-mono text-[var(--text-muted)]">洞察清晰度</div>
             <div className="text-sm font-mono font-bold text-[var(--accent-brand)]">
               +{evalResult.irt.precisionGainPct}% · {evalResult.irt.answeredTotal}/{evalResult.irt.totalQuestions} 題
             </div>
@@ -221,10 +221,10 @@ export function LivingChartPsychSuiteCard({
       <div className="p-4 sm:p-6 space-y-5">
         {/* Serene Upfront Briefing & Algorithm Guide (Never ambush with Question 1 without explanation) */}
         {showBriefing && (
-          <div className="rounded-2xl border border-[var(--accent-brand)]/35 bg-[var(--bg-card-elevated)] p-4 sm:p-5 space-y-3.5">
+          <div className="rounded-[3px] border border-[var(--accent-brand)]/35 bg-[var(--bg-card-elevated)] p-4 sm:p-5 space-y-3.5">
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div className="space-y-1">
-                <div className="text-[11px] font-mono uppercase tracking-[0.14em] tone-brand font-bold">
+                <div className="text-[11.5px] font-mono uppercase tracking-[0.14em] tone-brand font-bold">
                   METHODOLOGY &amp; MBTI 4-TYPE ARCHITECTURE
                 </div>
                 <h3 className="font-serif-editorial text-sm sm:text-base font-bold text-[var(--text-main)]">
@@ -250,11 +250,11 @@ export function LivingChartPsychSuiteCard({
                 return (
                   <div
                     key={qt}
-                    className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-3 space-y-1"
+                    className="rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-card)] p-3 space-y-1"
                   >
-                    <div className="text-[10.5px] font-mono font-bold tone-gold">{meta.badge}</div>
+                    <div className="text-[11.5px] font-mono font-bold tone-gold">{meta.badge}</div>
                     <div className="text-xs font-bold text-[var(--text-main)]">{meta.label}</div>
-                    <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">{meta.desc}</p>
+                    <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">{meta.desc}</p>
                   </div>
                 );
               })}
@@ -279,12 +279,12 @@ export function LivingChartPsychSuiteCard({
                       <Icon className="h-4 w-4 text-[var(--accent-brand)] shrink-0" />
                       <span>{tab.title}</span>
                     </span>
-                    <span className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-[var(--accent-brand)]">
+                    <span className="inline-flex items-center gap-1 font-mono text-[11.5px] font-semibold text-[var(--accent-brand)]">
                       {complete && <CheckCircle2 className="h-3.5 w-3.5" />}
                       {tab.done}/{tab.total}
                     </span>
                   </div>
-                  <div className="text-[11px] text-[var(--text-muted)] mt-1">{tab.subtitle}</div>
+                  <div className="text-[11.5px] text-[var(--text-muted)] mt-1">{tab.subtitle}</div>
                   <div className="mt-2 h-1 w-full rounded-full bg-[var(--border-subtle)] overflow-hidden">
                     <div
                       className="h-full rounded-full transition-all duration-300"
@@ -309,7 +309,7 @@ export function LivingChartPsychSuiteCard({
         />
 
         {/* Editorial Direct-Truth Insight Banner */}
-        <div className="costar-quote-bar rounded-r-xl px-4 py-3 space-y-1">
+        <div className="costar-quote-bar rounded-r-[3px] px-4 py-3 space-y-1">
           <div className="costar-kicker">TODAY&apos;S MIRROR · 當下自我映照</div>
           <p className="font-serif-editorial text-sm sm:text-[15px] text-[var(--text-main)] leading-relaxed">
             {evalResult.synthesisHeadline} — {constellationSubline}
@@ -333,7 +333,7 @@ export function LivingChartPsychSuiteCard({
           ((activeTest === "ocean" && evalResult.ocean.isComplete) ||
             (activeTest === "jung8" && evalResult.jung8.isComplete) ||
             (activeTest === "decision" && evalResult.decision.isComplete)) && (
-            <div className="rounded-2xl border border-[var(--accent-jade)]/45 bg-[var(--accent-brand-bg)] px-4 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="rounded-[3px] border border-[var(--accent-jade)]/45 bg-[var(--accent-brand-bg)] px-4 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex items-start gap-2.5">
                 <CheckCircle2 className="w-4 h-4 tone-jade shrink-0 mt-0.5" />
                 <div className="space-y-0.5">
@@ -360,7 +360,7 @@ export function LivingChartPsychSuiteCard({
                       : "decision",
                   )
                 }
-                className="btn-imperial inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold cursor-pointer shrink-0"
+                className="btn-imperial inline-flex items-center gap-1.5 rounded-[3px] px-3.5 py-2 text-xs font-semibold cursor-pointer shrink-0"
               >
                 <span>前往下一幕</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -372,7 +372,7 @@ export function LivingChartPsychSuiteCard({
         {activeTest === "ocean" && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
             {/* Interactive Question Stage */}
-            <div className="lg:col-span-6 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4 sm:p-5 flex flex-col justify-between gap-4">
+            <div className="lg:col-span-6 rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4 sm:p-5 flex flex-col justify-between gap-4">
               <div className="space-y-3">
                 <div className="flex items-center justify-between gap-2 text-xs">
                   <span className="font-mono font-bold text-[var(--accent-brand)]">
@@ -382,7 +382,7 @@ export function LivingChartPsychSuiteCard({
                     <button
                       type="button"
                       onClick={() => handleResetTest("ocean")}
-                      className="inline-flex items-center gap-1 text-[11px] text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer"
+                      className="inline-flex items-center gap-1 text-[11.5px] text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer"
                     >
                       <RotateCcw className="h-3 w-3" />
                       重測
@@ -412,7 +412,7 @@ export function LivingChartPsychSuiteCard({
                             setStepIndex((p) => ({ ...p, ocean: currentOceanIdx + 1 }));
                           }
                         }}
-                        className={`rounded-xl border px-1.5 py-2.5 text-center transition-all cursor-pointer ${
+                        className={`rounded-[3px] border px-1.5 py-2.5 text-center transition-all cursor-pointer ${
                           selected
                             ? "border-[var(--accent-brand)] bg-[var(--accent-brand)] text-white"
                             : "border-[var(--border-strong)] bg-[var(--bg-card)] text-[var(--text-main)] hover:border-[var(--accent-brand)]"
@@ -456,7 +456,7 @@ export function LivingChartPsychSuiteCard({
             </div>
 
             {/* Live OCEAN Result & East-West Resonance */}
-            <div className="lg:col-span-6 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4 sm:p-5 space-y-3.5">
+            <div className="lg:col-span-6 rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4 sm:p-5 space-y-3.5">
               <div className="flex items-center justify-between gap-2">
                 <div>
                   <div className="text-xs font-mono uppercase tracking-[0.12em] text-[var(--accent-gold)] font-bold">
@@ -466,7 +466,7 @@ export function LivingChartPsychSuiteCard({
                     主導原型：{evalResult.ocean.archetypeTitle}
                   </div>
                 </div>
-                <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] px-2.5 py-0.5 text-[11px] font-mono text-[var(--accent-brand)]">
+                <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] px-2.5 py-0.5 text-[11.5px] font-mono text-[var(--accent-brand)]">
                   {evalResult.ocean.isComplete ? "已完成校準" : `進度 ${evalResult.ocean.completedCount}/${evalResult.ocean.totalCount}`}
                 </span>
               </div>
@@ -478,7 +478,7 @@ export function LivingChartPsychSuiteCard({
                       <span className="font-semibold text-[var(--text-main)]">
                         {d.domain} · {d.label}
                       </span>
-                      <span className="font-mono text-[11px] text-[var(--text-muted)]">
+                      <span className="font-mono text-[11.5px] text-[var(--text-muted)]">
                         {d.levelLabel} · <strong className="text-[var(--accent-brand)]">{d.score}</strong>
                       </span>
                     </div>
@@ -495,7 +495,7 @@ export function LivingChartPsychSuiteCard({
                 ))}
               </div>
 
-              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-3 text-xs leading-relaxed text-[var(--text-secondary)] space-y-1.5">
+              <div className="rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-card)] p-3 text-xs leading-relaxed text-[var(--text-secondary)] space-y-1.5">
                 <p>{evalResult.ocean.eastWestResonance}</p>
                 <p className="text-[var(--text-muted)]">行動建議：{evalResult.ocean.actionAdvice}</p>
               </div>
@@ -506,14 +506,14 @@ export function LivingChartPsychSuiteCard({
         {/* TEST 2: JUNGIAN 8-COGNITIVE FUNCTIONS */}
         {activeTest === "jung8" && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-            <div className="lg:col-span-6 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4 sm:p-5 flex flex-col justify-between gap-4">
+            <div className="lg:col-span-6 rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4 sm:p-5 flex flex-col justify-between gap-4">
               <div className="space-y-3">
                 <div className="flex items-center justify-between gap-2 text-xs">
                   <div className="flex flex-wrap items-center gap-1.5">
                     <span className="font-mono font-bold text-[var(--accent-brand)]">
                       情境 {currentJungIdx + 1} / {JUNG8_ITEMS.length}
                     </span>
-                    <span className="pill-gold text-[10.5px] px-2 py-0.5 rounded-full font-semibold">
+                    <span className="pill-gold text-[11.5px] px-2 py-0.5 rounded-full font-semibold">
                       {MBTI_QUESTION_TYPE_META[JUNG8_ITEMS[currentJungIdx].questionType].badge}
                     </span>
                   </div>
@@ -521,7 +521,7 @@ export function LivingChartPsychSuiteCard({
                     <button
                       type="button"
                       onClick={() => handleResetTest("jung8")}
-                      className="inline-flex items-center gap-1 text-[11px] text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer"
+                      className="inline-flex items-center gap-1 text-[11.5px] text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer"
                     >
                       <RotateCcw className="h-3 w-3" />
                       重測
@@ -552,7 +552,7 @@ export function LivingChartPsychSuiteCard({
                             setStepIndex((p) => ({ ...p, jung8: currentJungIdx + 1 }));
                           }
                         }}
-                        className={`text-left rounded-xl border p-3.5 transition-all cursor-pointer ${
+                        className={`text-left rounded-[3px] border p-3.5 transition-all cursor-pointer ${
                           selected
                             ? "border-[var(--accent-brand)] bg-[var(--accent-brand)] text-white"
                             : "border-[var(--border-strong)] bg-[var(--bg-card)] text-[var(--text-main)] hover:border-[var(--accent-brand)]"
@@ -568,7 +568,7 @@ export function LivingChartPsychSuiteCard({
                             {opt.fn} · {opt.pole}
                           </span>
                         </div>
-                        <div className={`text-[11px] mt-1 ${selected ? "text-white/85" : "text-[var(--text-muted)]"}`}>
+                        <div className={`text-[11.5px] mt-1 ${selected ? "text-white/85" : "text-[var(--text-muted)]"}`}>
                           {opt.sub}
                         </div>
                       </button>
@@ -601,13 +601,13 @@ export function LivingChartPsychSuiteCard({
               </div>
             </div>
 
-            <div className="lg:col-span-6 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4 sm:p-5 space-y-4">
+            <div className="lg:col-span-6 rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4 sm:p-5 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="text-xs font-mono uppercase tracking-[0.12em] text-[var(--accent-gold)] font-bold">
                   MBTI 四維極性 × 三大思維原型
                 </div>
                 {evalResult.jung8.completedCount > 0 && (
-                  <span className="text-[11px] font-mono text-[var(--text-muted)]">
+                  <span className="text-[11.5px] font-mono text-[var(--text-muted)]">
                     軸線一致度 {evalResult.jung8.axisConsistencyPct}% · 領先幅度 +{evalResult.jung8.confidenceMarginPct}%
                   </span>
                 )}
@@ -618,17 +618,17 @@ export function LivingChartPsychSuiteCard({
                 {evalResult.jung8.mbtiAxes.map((ax) => (
                   <div
                     key={ax.key}
-                    className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-2.5 space-y-1.5"
+                    className="rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-card)] p-2.5 space-y-1.5"
                   >
-                    <div className="flex items-center justify-between text-[11px]">
+                    <div className="flex items-center justify-between text-[11.5px]">
                       <span className="font-semibold text-[var(--text-main)]">
                         {ax.title}（{ax.dominantPole}）
                       </span>
-                      <span className="font-mono text-[10.5px] tone-brand font-semibold">
+                      <span className="font-mono text-[11.5px] tone-brand font-semibold">
                         {ax.clarityLabel}
                       </span>
                     </div>
-                    <div className="flex items-center justify-between text-[10.5px] font-mono text-[var(--text-muted)]">
+                    <div className="flex items-center justify-between text-[11.5px] font-mono text-[var(--text-muted)]">
                       <span>{ax.leftLabel} {ax.leftPct}%</span>
                       <span>{ax.rightPct}% {ax.rightLabel}</span>
                     </div>
@@ -647,7 +647,7 @@ export function LivingChartPsychSuiteCard({
                 {evalResult.jung8.topMatches.map((m, i) => (
                   <div
                     key={m.code}
-                    className={`rounded-xl border p-3 ${
+                    className={`rounded-[3px] border p-3 ${
                       i === 0
                         ? "border-[var(--accent-brand)] bg-[var(--accent-brand-bg)]"
                         : "border-[var(--border-subtle)] bg-[var(--bg-card)]"
@@ -658,7 +658,7 @@ export function LivingChartPsychSuiteCard({
                       <span>{m.similarityPct}%</span>
                     </div>
                     <div className="text-xs font-bold text-[var(--text-main)] mt-1">{m.title}</div>
-                    <div className="text-[11px] font-mono text-[var(--text-muted)] mt-1">
+                    <div className="text-[11.5px] font-mono text-[var(--text-muted)] mt-1">
                       {m.stack.join(" → ")}
                     </div>
                   </div>
@@ -667,28 +667,28 @@ export function LivingChartPsychSuiteCard({
 
               {/* 4 MBTI Question-Type Diagnostic Breakdown */}
               <div className="space-y-2">
-                <div className="text-[11px] font-mono uppercase tracking-[0.12em] tone-brand font-bold">
+                <div className="text-[11.5px] font-mono uppercase tracking-[0.12em] tone-brand font-bold">
                   四大 MBTI 題型剖析
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   {evalResult.jung8.questionTypeBreakdown.map((qt) => (
                     <div
                       key={qt.type}
-                      className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-2.5 space-y-1"
+                      className="rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-card)] p-2.5 space-y-1"
                     >
-                      <div className="flex items-center justify-between gap-1 text-[11px]">
+                      <div className="flex items-center justify-between gap-1 text-[11.5px]">
                         <span className="font-bold text-[var(--text-main)]">{qt.label}</span>
-                        <span className="font-mono text-[10.5px] tone-gold font-semibold">
+                        <span className="font-mono text-[11.5px] tone-gold font-semibold">
                           {qt.answered}/{qt.total} · {qt.dominantSignal}
                         </span>
                       </div>
-                      <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">{qt.insight}</p>
+                      <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">{qt.insight}</p>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-3 text-xs leading-relaxed text-[var(--text-secondary)] space-y-1.5">
+              <div className="rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-card)] p-3 text-xs leading-relaxed text-[var(--text-secondary)] space-y-1.5">
                 <p>{evalResult.jung8.eastWestResonance}</p>
                 <p className="text-[var(--text-muted)]">{evalResult.jung8.gripWarning}</p>
               </div>
@@ -699,7 +699,7 @@ export function LivingChartPsychSuiteCard({
         {/* TEST 3: DECISION & STRESS RECOVERY ARCHETYPE */}
         {activeTest === "decision" && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-            <div className="lg:col-span-6 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4 sm:p-5 flex flex-col justify-between gap-4">
+            <div className="lg:col-span-6 rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4 sm:p-5 flex flex-col justify-between gap-4">
               <div className="space-y-3">
                 <div className="flex items-center justify-between gap-2 text-xs">
                   <span className="font-mono font-bold text-[var(--accent-brand)]">
@@ -709,7 +709,7 @@ export function LivingChartPsychSuiteCard({
                     <button
                       type="button"
                       onClick={() => handleResetTest("decision")}
-                      className="inline-flex items-center gap-1 text-[11px] text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer"
+                      className="inline-flex items-center gap-1 text-[11.5px] text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer"
                     >
                       <RotateCcw className="h-3 w-3" />
                       重測
@@ -739,14 +739,14 @@ export function LivingChartPsychSuiteCard({
                             setStepIndex((p) => ({ ...p, decision: currentDecIdx + 1 }));
                           }
                         }}
-                        className={`text-left rounded-xl border p-3 transition-all cursor-pointer ${
+                        className={`text-left rounded-[3px] border p-3 transition-all cursor-pointer ${
                           selected
                             ? "border-[var(--accent-brand)] bg-[var(--accent-brand)] text-white"
                             : "border-[var(--border-strong)] bg-[var(--bg-card)] text-[var(--text-main)] hover:border-[var(--accent-brand)]"
                         }`}
                       >
                         <div className="text-xs font-bold">{opt.label}</div>
-                        <div className={`text-[11px] mt-0.5 ${selected ? "text-white/85" : "text-[var(--text-muted)]"}`}>
+                        <div className={`text-[11.5px] mt-0.5 ${selected ? "text-white/85" : "text-[var(--text-muted)]"}`}>
                           {opt.detail}
                         </div>
                       </button>
@@ -779,7 +779,7 @@ export function LivingChartPsychSuiteCard({
               </div>
             </div>
 
-            <div className="lg:col-span-6 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4 sm:p-5 space-y-3.5">
+            <div className="lg:col-span-6 rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4 sm:p-5 space-y-3.5">
               <div>
                 <div className="text-xs font-mono uppercase tracking-[0.12em] text-[var(--accent-gold)] font-bold">
                   決策與修復原型結果
@@ -796,8 +796,8 @@ export function LivingChartPsychSuiteCard({
                   { label: "自主掌控需求", score: evalResult.decision.autonomyScore },
                   { label: "抗壓回彈韌性", score: evalResult.decision.recoveryScore },
                 ].map((m) => (
-                  <div key={m.label} className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-2.5">
-                    <div className="flex items-center justify-between text-[11px] text-[var(--text-muted)]">
+                  <div key={m.label} className="rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-card)] p-2.5">
+                    <div className="flex items-center justify-between text-[11.5px] text-[var(--text-muted)]">
                       <span>{m.label}</span>
                       <span className="font-mono font-bold text-[var(--accent-brand)]">{m.score}</span>
                     </div>
@@ -811,7 +811,7 @@ export function LivingChartPsychSuiteCard({
                 ))}
               </div>
 
-              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-3 text-xs leading-relaxed text-[var(--text-secondary)] space-y-1.5">
+              <div className="rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-card)] p-3 text-xs leading-relaxed text-[var(--text-secondary)] space-y-1.5">
                 <p>{evalResult.decision.archetypeSummary}</p>
                 <p className="text-[var(--text-muted)]">專屬護欄：{evalResult.decision.guardrailAdvice}</p>
                 <p className="text-[var(--text-muted)] pt-1 border-t border-[var(--border-subtle)]">

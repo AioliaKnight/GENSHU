@@ -54,7 +54,7 @@ export function AppSwitcherMenu({ mode }: AppSwitcherMenuProps) {
         aria-expanded={open}
         aria-haspopup="menu"
         aria-label="切換 GENSHU 玄樞主站與塔羅子 APP"
-        className="group inline-flex items-center gap-1.5 sm:gap-2 rounded-xl pr-1.5 sm:pr-2 py-1 min-h-[40px] hover:bg-[var(--bg-card-elevated)] transition-colors text-left touch-manipulation"
+        className="group inline-flex items-center gap-1.5 sm:gap-2 rounded-[3px] pr-1.5 sm:pr-2 py-1 min-h-[40px] hover:bg-[var(--bg-card-elevated)] transition-colors text-left touch-manipulation"
       >
         <span className="sm:hidden">
           <TarotLogo variant="compact" size="sm" />
@@ -80,7 +80,7 @@ export function AppSwitcherMenu({ mode }: AppSwitcherMenuProps) {
 
           <div
             role="menu"
-            className="fixed inset-x-3 top-[calc(58px+env(safe-area-inset-top))] sm:absolute sm:inset-x-auto sm:left-0 sm:top-[calc(100%+8px)] z-[70] sm:w-[324px] max-h-[calc(100dvh-5.5rem)] overflow-y-auto overscroll-contain rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)] p-3.5 space-y-3"
+            className="fixed inset-x-3 top-[calc(58px+env(safe-area-inset-top))] sm:absolute sm:inset-x-auto sm:left-0 sm:top-[calc(100%+8px)] z-[70] sm:w-[324px] max-h-[calc(100dvh-5.5rem)] overflow-y-auto overscroll-contain rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card)] p-3.5 space-y-3"
           >
             {/* Mobile Sheet Title */}
             <div className="flex sm:hidden items-center justify-between pb-2 border-b border-[var(--border-subtle)]">
@@ -91,14 +91,14 @@ export function AppSwitcherMenu({ mode }: AppSwitcherMenuProps) {
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="關閉切換選單"
-                className="w-8 h-8 rounded-lg inline-flex items-center justify-center text-[var(--text-muted)] hover:bg-[var(--bg-card-elevated)]"
+                className="w-8 h-8 rounded-[4px] inline-flex items-center justify-center text-[var(--text-muted)] hover:bg-[var(--bg-card-elevated)]"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             {/* Current Child App Context */}
-            <div className="rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] px-3 py-2.5 flex items-center justify-between gap-2.5">
+            <div className="rounded-[3px] bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] px-3 py-2.5 flex items-center justify-between gap-2.5">
               <div className="flex items-center gap-2.5 min-w-0">
                 <BrandEmblem size={30} kiln="tarot" />
                 <div className="min-w-0">
@@ -110,7 +110,7 @@ export function AppSwitcherMenu({ mode }: AppSwitcherMenuProps) {
                   </div>
                 </div>
               </div>
-              <span className="pill-indigo text-[11px] shrink-0">使用中</span>
+              <span className="pill-indigo text-[11.5px] shrink-0">使用中</span>
             </div>
 
             {/* Seamless Mode Switch */}
@@ -120,9 +120,9 @@ export function AppSwitcherMenu({ mode }: AppSwitcherMenuProps) {
                   role="menuitem"
                   href={TAROT_APP_CONFIG.standaloneFromParentPath}
                   onClick={() => setOpen(false)}
-                  className="flex items-center gap-3 rounded-xl px-3 py-2.5 min-h-[48px] text-[13.5px] font-medium text-[var(--text-main)] hover:bg-[var(--accent-starlight-bg)] hover:text-[var(--accent-starlight)] transition-colors"
+                  className="flex items-center gap-3 rounded-[3px] px-3 py-2.5 min-h-[48px] text-[13.5px] font-medium text-[var(--text-main)] hover:bg-[var(--accent-starlight-bg)] hover:text-[var(--accent-starlight)] transition-colors"
                 >
-                  <span className="w-8 h-8 rounded-lg bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)] flex items-center justify-center shrink-0">
+                  <span className="w-8 h-8 rounded-[4px] bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)] flex items-center justify-center shrink-0">
                     <Maximize2 className="w-4 h-4 text-[var(--accent-starlight)]" />
                   </span>
                   <div className="min-w-0">
@@ -138,7 +138,7 @@ export function AppSwitcherMenu({ mode }: AppSwitcherMenuProps) {
                     role="menuitem"
                     href="/home"
                     onClick={() => setOpen(false)}
-                    className="flex items-center gap-3 rounded-xl px-3 py-2.5 min-h-[48px] text-[13.5px] font-medium text-[var(--text-main)] hover:bg-[var(--bg-card-elevated)] transition-colors"
+                    className="flex items-center gap-3 rounded-[3px] px-3 py-2.5 min-h-[48px] text-[13.5px] font-medium text-[var(--text-main)] hover:bg-[var(--bg-card-elevated)] transition-colors"
                   >
                     <BrandEmblem size={30} kiln="flagship" />
                     <div className="min-w-0">
@@ -152,9 +152,9 @@ export function AppSwitcherMenu({ mode }: AppSwitcherMenuProps) {
                     role="menuitem"
                     href="/overview"
                     onClick={() => setOpen(false)}
-                    className="flex items-center gap-3 rounded-xl px-3 py-2.5 min-h-[48px] text-[13.5px] font-medium text-[var(--text-main)] hover:bg-[var(--bg-card-elevated)] transition-colors"
+                    className="flex items-center gap-3 rounded-[3px] px-3 py-2.5 min-h-[48px] text-[13.5px] font-medium text-[var(--text-main)] hover:bg-[var(--bg-card-elevated)] transition-colors"
                   >
-                    <span className="w-8 h-8 rounded-lg bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)] flex items-center justify-center shrink-0">
+                    <span className="w-8 h-8 rounded-[4px] bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)] flex items-center justify-center shrink-0">
                       <Sparkles className="w-4 h-4 text-[var(--accent-brand)]" />
                     </span>
                     <div className="min-w-0">
@@ -170,7 +170,7 @@ export function AppSwitcherMenu({ mode }: AppSwitcherMenuProps) {
 
             {/* Quick Jump to Parent GENSHU Studios */}
             <div className="pt-2.5 border-t border-[var(--border-subtle)]">
-              <div className="px-1 pb-2 text-[11px] font-medium tracking-[0.14em] uppercase text-[var(--text-muted)]">
+              <div className="px-1 pb-2 text-[11.5px] font-medium tracking-[0.14em] uppercase text-[var(--text-muted)]">
                 玄樞母站專館直達
               </div>
               <div className="grid grid-cols-2 gap-2">
@@ -180,14 +180,14 @@ export function AppSwitcherMenu({ mode }: AppSwitcherMenuProps) {
                     role="menuitem"
                     href={st.href}
                     onClick={() => setOpen(false)}
-                    className="flex items-center gap-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] hover:border-[var(--border-strong)] px-2.5 py-2.5 min-h-[48px] transition-colors"
+                    className="flex items-center gap-2.5 rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] hover:border-[var(--border-strong)] px-2.5 py-2.5 min-h-[48px] transition-colors"
                   >
                     <BrandEmblem size={26} kiln={st.kiln} />
                     <div className="min-w-0">
                       <div className="text-[13px] font-semibold text-[var(--text-main)] truncate">
                         {st.label}
                       </div>
-                      <div className="text-[11px] text-[var(--text-muted)] truncate">
+                      <div className="text-[11.5px] text-[var(--text-muted)] truncate">
                         {st.sub}
                       </div>
                     </div>
@@ -197,7 +197,7 @@ export function AppSwitcherMenu({ mode }: AppSwitcherMenuProps) {
                   role="menuitem"
                   href="/natal"
                   onClick={() => setOpen(false)}
-                  className="flex items-center gap-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] hover:border-[var(--border-strong)] px-2.5 py-2.5 min-h-[48px] transition-colors"
+                  className="flex items-center gap-2.5 rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] hover:border-[var(--border-strong)] px-2.5 py-2.5 min-h-[48px] transition-colors"
                 >
                   <span className="w-6 h-6 rounded-md bg-[var(--bg-card)] border border-[var(--border-subtle)] flex items-center justify-center shrink-0">
                     <Compass className="w-3.5 h-3.5 text-[var(--accent-starlight)]" />
@@ -206,7 +206,7 @@ export function AppSwitcherMenu({ mode }: AppSwitcherMenuProps) {
                     <div className="text-[13px] font-semibold text-[var(--text-main)] truncate">
                       西洋星盤
                     </div>
-                    <div className="text-[11px] text-[var(--text-muted)] truncate">
+                    <div className="text-[11.5px] text-[var(--text-muted)] truncate">
                       星曆與行運
                     </div>
                   </div>
@@ -215,7 +215,7 @@ export function AppSwitcherMenu({ mode }: AppSwitcherMenuProps) {
                   role="menuitem"
                   href="/living-chart"
                   onClick={() => setOpen(false)}
-                  className="flex items-center gap-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] hover:border-[var(--border-strong)] px-2.5 py-2.5 min-h-[48px] transition-colors"
+                  className="flex items-center gap-2.5 rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] hover:border-[var(--border-strong)] px-2.5 py-2.5 min-h-[48px] transition-colors"
                 >
                   <span className="w-6 h-6 rounded-md bg-[var(--bg-card)] border border-[var(--border-subtle)] flex items-center justify-center shrink-0">
                     <Activity className="w-3.5 h-3.5 text-[var(--accent-jade)]" />
@@ -224,7 +224,7 @@ export function AppSwitcherMenu({ mode }: AppSwitcherMenuProps) {
                     <div className="text-[13px] font-semibold text-[var(--text-main)] truncate">
                       活盤實驗室
                     </div>
-                    <div className="text-[11px] text-[var(--text-muted)] truncate">
+                    <div className="text-[11.5px] text-[var(--text-muted)] truncate">
                       30 天動態節奏
                     </div>
                   </div>
@@ -236,7 +236,7 @@ export function AppSwitcherMenu({ mode }: AppSwitcherMenuProps) {
                   role="menuitem"
                   href="/home"
                   onClick={() => setOpen(false)}
-                  className="mt-2 flex items-center justify-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] hover:border-[var(--border-strong)] py-2 min-h-[42px] text-[12.5px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)] transition-colors"
+                  className="mt-2 flex items-center justify-center gap-1.5 rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] hover:border-[var(--border-strong)] py-2 min-h-[42px] text-[12.5px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)] transition-colors"
                 >
                   <Home className="w-3.5 h-3.5" />
                   回到玄樞每日書房

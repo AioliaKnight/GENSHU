@@ -171,7 +171,7 @@ export function TarotRitualStage({
       : activeSpread.positions.slice(0, 5);
 
   return (
-    <section className="antique-frame archival-corner-frame tarot-altar-glow rounded-2xl p-4 sm:p-6 space-y-5 animate-scroll-reveal">
+    <section className="antique-frame archival-corner-frame tarot-altar-glow rounded-[3px] p-4 sm:p-6 space-y-5 animate-scroll-reveal">
       {/* 1. Clean Masthead + Collapsible Advanced Settings Toggle */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
@@ -190,7 +190,7 @@ export function TarotRitualStage({
         <button
           type="button"
           onClick={() => setShowAdvanced((v) => !v)}
-          className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-semibold cursor-pointer transition-colors shrink-0 ${
+          className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[3px] border text-xs font-semibold cursor-pointer transition-colors shrink-0 ${
             showAdvanced || showSeedInput || Boolean(customSeed.trim())
               ? "pill-gold border-[var(--accent-gold)]/50"
               : "surface-elevated border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -206,14 +206,14 @@ export function TarotRitualStage({
 
       {/* 2. Collapsible Advanced Drawer */}
       {showAdvanced && (
-        <div className="surface-elevated rounded-xl px-3.5 py-3 border border-[var(--border-subtle)] space-y-3 text-xs animate-tab-enter">
+        <div className="surface-elevated rounded-[3px] px-3.5 py-3 border border-[var(--border-subtle)] space-y-3 text-xs animate-tab-enter">
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-[11px] font-bold text-[var(--text-muted)]">牌組：</span>
+              <span className="text-[11.5px] font-bold text-[var(--text-muted)]">牌組：</span>
               <div
                 role="group"
                 aria-label="牌組張數切換"
-                className="inline-flex rounded-lg p-0.5 surface-card border border-[var(--border-subtle)]"
+                className="inline-flex rounded-[4px] p-0.5 surface-card border border-[var(--border-subtle)]"
               >
                 <button
                   type="button"
@@ -244,7 +244,7 @@ export function TarotRitualStage({
                 role="switch"
                 aria-checked={allowReversed}
                 onClick={() => onChangeAllowReversed(!allowReversed)}
-                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border font-semibold cursor-pointer transition-colors ${
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] border font-semibold cursor-pointer transition-colors ${
                   allowReversed
                     ? "pill-cinnabar border-[var(--accent-cinnabar)]/35"
                     : "surface-card border-[var(--border-subtle)] text-[var(--text-muted)]"
@@ -265,7 +265,7 @@ export function TarotRitualStage({
               <button
                 type="button"
                 onClick={onToggleSeedInput}
-                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border cursor-pointer font-semibold transition-colors ${
+                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-[4px] border cursor-pointer font-semibold transition-colors ${
                   showSeedInput || customSeed.trim()
                     ? "pill-gold border-[var(--accent-gold)]/45"
                     : "surface-card border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -280,7 +280,7 @@ export function TarotRitualStage({
               <button
                 type="button"
                 onClick={onOpenPhysicalDeck}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border cursor-pointer font-semibold pill-indigo hover:opacity-90 active:scale-95"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] border cursor-pointer font-semibold pill-indigo hover:opacity-90 active:scale-95"
               >
                 <Hand className="w-3.5 h-3.5" />
                 輸入實體牌
@@ -288,7 +288,7 @@ export function TarotRitualStage({
               <button
                 type="button"
                 onClick={onOpenDeckAtlas}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border cursor-pointer font-semibold surface-card border-[var(--border-subtle)] text-[var(--text-main)] hover:border-[var(--accent-gold)] active:scale-95"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] border cursor-pointer font-semibold surface-card border-[var(--border-subtle)] text-[var(--text-main)] hover:border-[var(--accent-gold)] active:scale-95"
               >
                 <BookMarked className="w-3.5 h-3.5 tone-gold" />
                 78 牌圖鑑
@@ -296,7 +296,7 @@ export function TarotRitualStage({
               <button
                 type="button"
                 onClick={onOpenLineage}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border cursor-pointer font-semibold surface-card border-[var(--border-subtle)] text-[var(--text-main)] hover:border-[var(--accent-gold)] active:scale-95"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] border cursor-pointer font-semibold surface-card border-[var(--border-subtle)] text-[var(--text-main)] hover:border-[var(--accent-gold)] active:scale-95"
               >
                 <Layers className="w-3.5 h-3.5 tone-indigo" />
                 解牌說明
@@ -312,13 +312,13 @@ export function TarotRitualStage({
                 value={customSeed}
                 onChange={(e) => onChangeCustomSeed(e.target.value.toUpperCase().slice(0, 16))}
                 placeholder="留空為正常隨機洗牌；貼上舊編號可重現同一副牌"
-                className="flex-1 min-w-[180px] rounded-lg px-2.5 py-1 text-xs font-mono surface-card border border-[var(--border-subtle)] focus:outline-none focus:ring-1 focus:ring-[var(--accent-gold)]"
+                className="flex-1 min-w-[180px] rounded-[4px] px-2.5 py-1 text-xs font-mono surface-card border border-[var(--border-subtle)] focus:outline-none focus:ring-1 focus:ring-[var(--accent-gold)]"
               />
               {customSeed && (
                 <button
                   type="button"
                   onClick={() => onChangeCustomSeed("")}
-                  className="text-[11px] tone-cinnabar font-bold cursor-pointer"
+                  className="text-[11.5px] tone-cinnabar font-bold cursor-pointer"
                 >
                   清除
                 </button>
@@ -340,7 +340,7 @@ export function TarotRitualStage({
             </span>
           </div>
 
-          <div className="inline-flex flex-wrap items-center gap-1 p-0.5 rounded-xl segmented-track text-xs">
+          <div className="inline-flex flex-wrap items-center gap-1 p-0.5 rounded-[3px] segmented-track text-xs">
             {CATEGORY_TABS.map((cat) => {
               const isCatActive = spreadCategory === cat.id;
               return (
@@ -348,7 +348,7 @@ export function TarotRitualStage({
                   key={cat.id}
                   type="button"
                   onClick={() => setSpreadCategory(cat.id)}
-                  className={`px-2.5 py-1 rounded-lg font-semibold cursor-pointer transition-colors ${
+                  className={`px-2.5 py-1 rounded-[4px] font-semibold cursor-pointer transition-colors ${
                     isCatActive
                       ? "btn-imperial"
                       : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -381,7 +381,7 @@ export function TarotRitualStage({
                 role="radio"
                 aria-checked={active}
                 onClick={() => handleSelectSpread(sp.id)}
-                className={`rounded-xl p-3 text-left transition-all cursor-pointer border flex flex-col justify-between gap-2 focus:outline-none active:scale-[0.98] min-h-[100px] ${
+                className={`rounded-[3px] p-3 text-left transition-all cursor-pointer border flex flex-col justify-between gap-2 focus:outline-none active:scale-[0.98] min-h-[100px] ${
                   active
                     ? "btn-imperial border-transparent"
                     : "surface-card border-[var(--border-subtle)] hover:border-[var(--accent-brand)]/50"
@@ -402,7 +402,7 @@ export function TarotRitualStage({
                     {sp.name.split("（")[0]}
                   </div>
                   <div
-                    className={`text-[11px] line-clamp-2 leading-snug ${
+                    className={`text-[11.5px] line-clamp-2 leading-snug ${
                       active ? "opacity-90" : "text-[var(--text-muted)]"
                     }`}
                   >
@@ -415,7 +415,7 @@ export function TarotRitualStage({
         </div>
 
         {/* Structured Active Spread Usage Guide Card */}
-        <div className="rounded-xl p-3.5 sm:p-4 surface-elevated border border-[var(--border-subtle)] space-y-2.5 text-xs">
+        <div className="rounded-[3px] p-3.5 sm:p-4 surface-elevated border border-[var(--border-subtle)] space-y-2.5 text-xs">
           <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--border-subtle)]/75">
             <div className="flex items-center gap-2 flex-wrap">
               <BookOpen className="w-3.5 h-3.5 tone-gold shrink-0" />
@@ -437,7 +437,7 @@ export function TarotRitualStage({
               <button
                 type="button"
                 onClick={() => setShowAllSlots((v) => !v)}
-                className="text-[11px] font-semibold tone-indigo hover:underline cursor-pointer"
+                className="text-[11.5px] font-semibold tone-indigo hover:underline cursor-pointer"
               >
                 {showAllSlots
                   ? "收合部分牌位"
@@ -448,11 +448,11 @@ export function TarotRitualStage({
 
           {activeGuide && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-[11.5px] leading-relaxed">
-              <div className="rounded-lg px-2.5 py-1.5 surface-card border border-[var(--border-subtle)]">
+              <div className="rounded-[4px] px-2.5 py-1.5 surface-card border border-[var(--border-subtle)]">
                 <strong className="tone-cinnabar mr-1">什麼時候用：</strong>
                 <span className="text-[var(--text-main)]/90">{activeGuide.bestFor}</span>
               </div>
-              <div className="rounded-lg px-2.5 py-1.5 surface-card border border-[var(--border-subtle)]">
+              <div className="rounded-[4px] px-2.5 py-1.5 surface-card border border-[var(--border-subtle)]">
                 <strong className="tone-indigo mr-1">怎麼看結果：</strong>
                 <span className="text-[var(--text-main)]/90">{activeGuide.readOrderTip}</span>
               </div>
@@ -463,7 +463,7 @@ export function TarotRitualStage({
             {displayedPositions.map((pos, idx) => (
               <div
                 key={`${pos.label}-${idx}`}
-                className="flex items-start gap-2 rounded-lg px-2.5 py-1.5 surface-card border border-[var(--border-subtle)]/80"
+                className="flex items-start gap-2 rounded-[4px] px-2.5 py-1.5 surface-card border border-[var(--border-subtle)]/80"
               >
                 <span className="font-mono font-bold text-xs px-1.5 py-0.5 rounded pill-gold shrink-0 mt-0.5">
                   #{idx + 1}
@@ -496,11 +496,11 @@ export function TarotRitualStage({
           </div>
 
           {/* Question Topic Tabs */}
-          <div className="flex flex-wrap items-center gap-1 p-0.5 rounded-xl segmented-track text-[11.5px]">
+          <div className="flex flex-wrap items-center gap-1 p-0.5 rounded-[3px] segmented-track text-[11.5px]">
             <button
               type="button"
               onClick={() => setQuestionTab("recommended")}
-              className={`px-2.5 py-1 rounded-lg font-semibold cursor-pointer transition-colors ${
+              className={`px-2.5 py-1 rounded-[4px] font-semibold cursor-pointer transition-colors ${
                 questionTab === "recommended"
                   ? "btn-imperial"
                   : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -515,7 +515,7 @@ export function TarotRitualStage({
                   key={cat.id}
                   type="button"
                   onClick={() => setQuestionTab(cat.id)}
-                  className={`px-2.5 py-1 rounded-lg font-semibold cursor-pointer transition-colors ${
+                  className={`px-2.5 py-1 rounded-[4px] font-semibold cursor-pointer transition-colors ${
                     active
                       ? "btn-imperial"
                       : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -530,7 +530,7 @@ export function TarotRitualStage({
 
         {/* Pre-Draw Option A / Option B Lock Box (Authentic Two-Choice Practice!) */}
         {spreadId === "choice_two" && (
-          <div className="rounded-xl p-3.5 surface-elevated border border-[var(--accent-gold)]/45 space-y-2.5">
+          <div className="rounded-[3px] p-3.5 surface-elevated border border-[var(--accent-gold)]/45 space-y-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-xs font-bold tone-gold">
                 抽牌前先鎖定選項 A 與選項 B（避免抽完反悔對調）
@@ -556,7 +556,7 @@ export function TarotRitualStage({
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <label className="space-y-1">
-                <span className="text-[11px] font-bold tone-cinnabar block">
+                <span className="text-[11.5px] font-bold tone-cinnabar block">
                   左翼・選項 A（#2 過程 → #4 結果）
                 </span>
                 <input
@@ -564,11 +564,11 @@ export function TarotRitualStage({
                   value={choiceOptA}
                   onChange={(e) => applyChoiceOptions(e.target.value, choiceOptB)}
                   placeholder="例如：留在現職爭取內部升遷"
-                  className="w-full rounded-lg px-3 py-1.5 text-xs surface-card border border-[var(--accent-cinnabar)]/40 focus:outline-none focus:ring-1 focus:ring-[var(--accent-cinnabar)]"
+                  className="w-full rounded-[4px] px-3 py-1.5 text-xs surface-card border border-[var(--accent-cinnabar)]/40 focus:outline-none focus:ring-1 focus:ring-[var(--accent-cinnabar)]"
                 />
               </label>
               <label className="space-y-1">
-                <span className="text-[11px] font-bold tone-indigo block">
+                <span className="text-[11.5px] font-bold tone-indigo block">
                   右翼・選項 B（#3 過程 → #5 結果）
                 </span>
                 <input
@@ -576,7 +576,7 @@ export function TarotRitualStage({
                   value={choiceOptB}
                   onChange={(e) => applyChoiceOptions(choiceOptA, e.target.value)}
                   placeholder="例如：接受新公司 offer 轉職"
-                  className="w-full rounded-lg px-3 py-1.5 text-xs surface-card border border-[var(--accent-indigo)]/40 focus:outline-none focus:ring-1 focus:ring-[var(--accent-indigo)]"
+                  className="w-full rounded-[4px] px-3 py-1.5 text-xs surface-card border border-[var(--accent-indigo)]/40 focus:outline-none focus:ring-1 focus:ring-[var(--accent-indigo)]"
                 />
               </label>
             </div>
@@ -601,7 +601,7 @@ export function TarotRitualStage({
                   onChangeQuestion(q);
                   setIsCustomEditing(false);
                 }}
-                className={`rounded-xl px-3.5 py-2.5 text-left text-xs sm:text-[13px] leading-snug border transition-all cursor-pointer flex items-center justify-between gap-2.5 active:scale-[0.99] ${
+                className={`rounded-[3px] px-3.5 py-2.5 text-left text-xs sm:text-[13px] leading-snug border transition-all cursor-pointer flex items-center justify-between gap-2.5 active:scale-[0.99] ${
                   selected
                     ? "surface-elevated border-[var(--accent-cinnabar)] ring-1 ring-[var(--accent-cinnabar)]/35 font-semibold text-[var(--text-main)]"
                     : "surface-card border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--accent-gold)]/70 hover:text-[var(--text-main)]"
@@ -623,15 +623,15 @@ export function TarotRitualStage({
         </div>
 
         {/* Selected Question Confirmation + Optional Custom Edit + Primary Draw CTA */}
-        <div className="rounded-xl p-3 surface-elevated border border-[var(--border-strong)]/50 space-y-2.5">
+        <div className="rounded-[3px] p-3 surface-elevated border border-[var(--border-strong)]/50 space-y-2.5">
           <div className="flex flex-col sm:flex-row sm:items-center gap-2.5">
             <div className="flex-1 min-w-0 space-y-1">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[11px] font-bold tone-gold">目前占卜題目</span>
+                <span className="text-[11.5px] font-bold tone-gold">目前占卜題目</span>
                 <button
                   type="button"
                   onClick={() => setIsCustomEditing((v) => !v)}
-                  className="inline-flex items-center gap-1 text-[11px] font-semibold tone-indigo hover:underline cursor-pointer"
+                  className="inline-flex items-center gap-1 text-[11.5px] font-semibold tone-indigo hover:underline cursor-pointer"
                 >
                   <PencilLine className="w-3 h-3" />
                   {isCustomEditing ? "收合編輯" : "自訂或微調題目"}
@@ -644,7 +644,7 @@ export function TarotRitualStage({
                   value={question}
                   onChange={(e) => onChangeQuestion(e.target.value)}
                   placeholder="輸入你想問的具體問題，例如：這個合作值得投入嗎？"
-                  className="w-full rounded-lg px-3 py-2 text-sm surface-card border border-[var(--accent-gold)]/60 focus:outline-none focus:ring-2 focus:ring-[var(--accent-gold)]/45"
+                  className="w-full rounded-[4px] px-3 py-2 text-sm surface-card border border-[var(--accent-gold)]/60 focus:outline-none focus:ring-2 focus:ring-[var(--accent-gold)]/45"
                   autoFocus
                 />
               ) : (
@@ -657,7 +657,7 @@ export function TarotRitualStage({
             <button
               type="button"
               onClick={onStartShuffle}
-              className="px-6 py-3 rounded-xl btn-imperial font-bold text-sm flex items-center justify-center gap-2 cursor-pointer shrink-0 active:scale-[0.98]"
+              className="px-6 py-3 rounded-[3px] btn-imperial font-bold text-sm flex items-center justify-center gap-2 cursor-pointer shrink-0 active:scale-[0.98]"
             >
               <Shuffle className="w-4 h-4" />
               開始洗牌（抽 {activeSpread.cardCount} 張）
@@ -666,7 +666,7 @@ export function TarotRitualStage({
 
           {/* Guided Question Reframer (Only shown when user types a custom question that needs focus) */}
           {isCustomEditing && !isPresetQuestion && questionReframe && (
-            <div className="flex flex-wrap items-center justify-between gap-2 text-xs px-3 py-2 rounded-lg surface-card border border-[var(--accent-cyan)]/45">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs px-3 py-2 rounded-[4px] surface-card border border-[var(--accent-cyan)]/45">
               <div className="space-y-0.5 flex-1 min-w-[220px]">
                 <div className="font-bold tone-indigo">{questionReframe.issueTag}</div>
                 <div className="text-[var(--text-main)]/90">「{questionReframe.reframedQuestion}」</div>
@@ -678,7 +678,7 @@ export function TarotRitualStage({
                   onChangeQuestion(questionReframe.reframedQuestion);
                   toast.success("已換成更具體的問法");
                 }}
-                className="text-[11px] px-2.5 py-1 rounded-lg pill-indigo font-bold cursor-pointer hover:opacity-90 shrink-0"
+                className="text-[11.5px] px-2.5 py-1 rounded-[4px] pill-indigo font-bold cursor-pointer hover:opacity-90 shrink-0"
               >
                 改用這句 →
               </button>
@@ -687,7 +687,7 @@ export function TarotRitualStage({
 
           {/* Question-to-Spread Fit Suggestion */}
           {smartSpreadRec && smartSpreadRec.spreadId !== spreadId && (
-            <div className="flex flex-wrap items-center justify-between gap-2 text-xs px-3 py-2 rounded-lg surface-card border border-[var(--accent-gold)]/45">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs px-3 py-2 rounded-[4px] surface-card border border-[var(--accent-gold)]/45">
               <span className="text-[var(--text-muted)]">
                 <strong className="tone-gold">牌陣建議：</strong>
                 {smartSpreadRec.reason}，建議改用{" "}
@@ -702,7 +702,7 @@ export function TarotRitualStage({
                   setSpreadCategory(SPREAD_CATEGORY_MAP[smartSpreadRec.spreadId] || "all");
                   toast.success(`已切換至「${smartSpreadRec.spreadName.split("（")[0]}」`);
                 }}
-                className="text-[11px] px-2.5 py-1 rounded-lg pill-cinnabar font-bold cursor-pointer hover:opacity-90 shrink-0"
+                className="text-[11.5px] px-2.5 py-1 rounded-[4px] pill-cinnabar font-bold cursor-pointer hover:opacity-90 shrink-0"
               >
                 切換牌陣 →
               </button>
@@ -713,7 +713,7 @@ export function TarotRitualStage({
 
       {/* 5. Recent Saved Tarot History Pills */}
       {history.length > 0 && (
-        <div className="flex items-center gap-1.5 overflow-x-auto pt-3 border-t border-[var(--border-subtle)] no-scrollbar text-[11px]">
+        <div className="flex items-center gap-1.5 overflow-x-auto pt-3 border-t border-[var(--border-subtle)] no-scrollbar text-[11.5px]">
           <span className="text-[var(--text-muted)] shrink-0 flex items-center gap-1 font-semibold">
             <History className="w-3.5 h-3.5 tone-gold" />
             最近紀錄：

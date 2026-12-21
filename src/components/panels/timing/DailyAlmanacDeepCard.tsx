@@ -26,9 +26,9 @@ function exportDailyAlmanacCardPng(
         outer: "#11100e",
         card: "#161513",
         well: "#1f1d1a",
-        borderOuter: "rgba(200, 176, 138, 0.42)",
-        borderInner: "rgba(200, 176, 138, 0.18)",
-        gold: "#c8b08a",
+        borderOuter: "rgba(223, 199, 154, 0.42)",
+        borderInner: "rgba(223, 199, 154, 0.18)",
+        gold: "var(--gold-on-dark)",
         ink: "#f0ebe2",
         muted: "#a8987e",
         brand: "#87bcb2",
@@ -39,12 +39,12 @@ function exportDailyAlmanacCardPng(
         outer: "#2b544e",
         card: "#3a6d66",
         well: "#315f59",
-        borderOuter: "rgba(216, 194, 157, 0.46)",
+        borderOuter: "rgba(223, 199, 154, 0.46)",
         borderInner: "rgba(248, 245, 238, 0.22)",
-        gold: "#d8c29d",
+        gold: "#dfc79a",
         ink: "#f8f5ee",
         muted: "#d8e7e3",
-        brand: "#a6dfd0",
+        brand: "#87bcb2",
         cinnabar: "#f29482",
       }
     : {
@@ -74,7 +74,7 @@ function exportDailyAlmanacCardPng(
 
   // Subtle Astronomical Astrolabe Ring Watermark
   ctx.save();
-  ctx.strokeStyle = isObsidian ? "rgba(200, 176, 138, 0.08)" : "rgba(60, 110, 103, 0.08)";
+  ctx.strokeStyle = isObsidian ? "rgba(223, 199, 154, 0.08)" : "rgba(60, 110, 103, 0.08)";
   ctx.lineWidth = 1.4;
   ctx.beginPath();
   ctx.arc(540, 440, 240, 0, Math.PI * 2);
@@ -95,7 +95,7 @@ function exportDailyAlmanacCardPng(
   ctx.fillStyle = isObsidian ? "#1f1d1a" : isCeladon ? "#315f59" : "#ffffff";
   ctx.fill();
   if (isObsidian) {
-    ctx.strokeStyle = "rgba(200, 176, 138, 0.42)";
+    ctx.strokeStyle = "rgba(223, 199, 154, 0.42)";
     ctx.lineWidth = 1.5;
     ctx.stroke();
   }
@@ -103,7 +103,7 @@ function exportDailyAlmanacCardPng(
   const sc = (box - pad * 2) / 40;
   ctx.translate(bx + pad, by + pad);
   ctx.scale(sc, sc);
-  ctx.fillStyle = isObsidian ? "#c8b08a" : isCeladon ? "#f8f5ee" : "#3c6e67";
+  ctx.fillStyle = isObsidian ? "#dfc79a" : isCeladon ? "#f8f5ee" : "#3c6e67";
   ctx.fill(new Path2D(GENSHU_ENSO_PATH));
   ctx.fill(new Path2D(GENSHU_TAIJI_PATH));
   ctx.beginPath();
@@ -278,7 +278,7 @@ export function DailyAlmanacDeepCard({
       : "pill-indigo";
 
   return (
-    <section className="surface-card rounded-2xl p-4 sm:p-5 space-y-4">
+    <section className="surface-card rounded-[3px] p-4 sm:p-5 space-y-4">
       <div className="flex items-start justify-between gap-3 flex-wrap">
         <div className="space-y-0.5">
           <div className="flex items-center gap-2 flex-wrap">
@@ -286,7 +286,7 @@ export function DailyAlmanacDeepCard({
             <h3 className="font-serif-editorial font-bold text-sm sm:text-base text-[var(--text-main)]">
               深度黃曆神煞・財喜方位與個人生肖沖煞（{info.dateStr} · {info.dayGanZhi}日）
             </h3>
-            <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold ${relPill}`}>
+            <span className={`px-2.5 py-0.5 rounded-full text-[11.5px] font-bold ${relPill}`}>
               屬{rel.userZodiac}：{rel.status}
             </span>
           </div>
@@ -297,15 +297,15 @@ export function DailyAlmanacDeepCard({
           <button
             type="button"
             onClick={() => exportDailyAlmanacCardPng(info, gods, "celadon")}
-            className="text-[11px] px-2.5 py-1.5 rounded-md bg-[#3a6d66] text-[#f8f5ee] hover:bg-[#315f59] border border-[#3a6d66] font-semibold inline-flex items-center gap-1 cursor-pointer transition-colors"
+            className="text-[11.5px] px-2.5 py-1.5 rounded-md bg-[#3a6d66] text-[#f8f5ee] hover:bg-[#315f59] border border-[#3a6d66] font-semibold inline-flex items-center gap-1 cursor-pointer transition-colors"
           >
-            <Download className="w-3 h-3 text-[#d8c29d]" />
+            <Download className="w-3 h-3 text-[#dfc79a]" />
             青瓷底日曆卡
           </button>
           <button
             type="button"
             onClick={() => exportDailyAlmanacCardPng(info, gods, "xuan")}
-            className="text-[11px] px-2.5 py-1.5 rounded-md btn-secondary font-semibold inline-flex items-center gap-1 cursor-pointer"
+            className="text-[11.5px] px-2.5 py-1.5 rounded-md btn-secondary font-semibold inline-flex items-center gap-1 cursor-pointer"
           >
             <Download className="w-3 h-3 tone-brand" />
             白底宣紙卡
@@ -313,16 +313,16 @@ export function DailyAlmanacDeepCard({
           <button
             type="button"
             onClick={() => exportDailyAlmanacCardPng(info, gods, "obsidian")}
-            className="text-[11px] px-2.5 py-1.5 rounded-md btn-obsidian-gold font-semibold inline-flex items-center gap-1 cursor-pointer"
+            className="text-[11.5px] px-2.5 py-1.5 rounded-md btn-obsidian-gold font-semibold inline-flex items-center gap-1 cursor-pointer"
           >
-            <Download className="w-3 h-3 text-[#c8b08a]" />
+            <Download className="w-3 h-3 text-[var(--gold-on-dark)]" />
             黑底鎏金卡
           </button>
         </div>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
-        <div className="rounded-xl p-3 surface-elevated border border-[var(--border-subtle)] space-y-1">
+        <div className="rounded-[3px] p-3 surface-elevated border border-[var(--border-subtle)] space-y-1">
           <div className="text-xs text-[var(--text-muted)]">財神／喜神／福神方位</div>
           <div className="font-serif-editorial font-bold text-[var(--text-main)] space-y-0.5">
             <div>財神：{info.caiShenDir} · 喜神：{info.xiShenDir}</div>
@@ -330,13 +330,13 @@ export function DailyAlmanacDeepCard({
           </div>
         </div>
 
-        <div className="rounded-xl p-3 surface-elevated border border-[var(--border-subtle)] space-y-1">
+        <div className="rounded-[3px] p-3 surface-elevated border border-[var(--border-subtle)] space-y-1">
           <div className="text-xs text-[var(--text-muted)]">二十八宿值日星官</div>
           <div className="font-serif-editorial font-bold text-sm tone-indigo flex items-center gap-1.5">
             <Sparkles className="w-3.5 h-3.5 tone-gold" />
             {info.xiu28}（{info.xiuLuck}）
           </div>
-          <div className="text-[11px] text-[var(--text-muted)]">
+          <div className="text-[11.5px] text-[var(--text-muted)]">
             {gods.mansion.group} · 沖{info.chongDesc} · 煞{info.shaDir}
           </div>
           <div className="text-[11.5px] tone-brand font-medium leading-snug">
@@ -344,7 +344,7 @@ export function DailyAlmanacDeepCard({
           </div>
         </div>
 
-        <div className="rounded-xl p-3 surface-elevated border border-[var(--border-subtle)] space-y-1">
+        <div className="rounded-[3px] p-3 surface-elevated border border-[var(--border-subtle)] space-y-1">
           <div className="text-xs text-[var(--text-muted)]">彭祖百忌提醒</div>
           <div className="text-[11.5px] text-[var(--text-main)]/90 leading-relaxed space-y-0.5">
             <div>{gods.pengzuGan}</div>
@@ -352,7 +352,7 @@ export function DailyAlmanacDeepCard({
           </div>
         </div>
 
-        <div className="rounded-xl p-3 surface-elevated border border-[var(--border-subtle)] space-y-1">
+        <div className="rounded-[3px] p-3 surface-elevated border border-[var(--border-subtle)] space-y-1">
           <div className="text-xs text-[var(--text-muted)] flex items-center gap-1">
             <ShieldAlert className="w-3 h-3 tone-cinnabar" />
             今日胎神占方

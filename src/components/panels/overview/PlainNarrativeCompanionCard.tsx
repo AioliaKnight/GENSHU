@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import type { PlainJargonTranslation, PlainLanguageDigest, ProThreeYearNode } from "@/lib/types";
+import { SentenceUsedSet } from "@/lib/utils/dedupeNarrative";
 import {
   Activity,
   ArrowRight,
@@ -33,6 +34,12 @@ export function PlainNarrativeCompanionCard({
     digest.jargonTranslations.find((item) => item.key === activeJargonKey) ||
     digest.jargonTranslations[0];
   const displayName = userName?.trim() || "緣主";
+  // 同句同頁只出現一次：底色句先佔位，今年三格重複句剔除
+  const usedSentences = new SentenceUsedSet();
+  usedSentences.claim(digest.oneLineWhoYouAre);
+  const showFeeling = usedSentences.claim(digest.thisYearFeeling);
+  const showTurning = usedSentences.claim(digest.thisYearTurningPoint);
+  const showBestMove = usedSentences.claim(digest.thisYearBestMove);
   const dampingPct = Math.max(15, Math.min(100, Math.round(digest.pacingCalibration.dampingFactor * 100)));
   const peakNode =
     digest.peakTransitionYear ||
@@ -54,7 +61,7 @@ export function PlainNarrativeCompanionCard({
   return (
     <section
       aria-label="全盤白話導讀與節奏校準"
-      className="surface-card rounded-2xl p-4 sm:p-5 space-y-4 border border-[var(--border-subtle)]"
+      className="surface-card rounded-[3px] p-4 sm:p-5 space-y-4 border border-[var(--border-subtle)]"
     >
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[var(--border-subtle)]">
@@ -71,7 +78,7 @@ export function PlainNarrativeCompanionCard({
           </p>
         </div>
         <span
-          className={`tag-slip text-[11px] font-semibold self-start sm:self-center shrink-0 ${
+          className={`tag-slip text-[11.5px] font-semibold self-start sm:self-center shrink-0 ${
             digest.pacingCalibration.isDamped ? "pill-gold" : "pill-jade"
           }`}
         >
@@ -80,10 +87,10 @@ export function PlainNarrativeCompanionCard({
       </div>
 
       {/* 1. One-line Who You Are */}
-      <div className="reading-well rounded-xl p-3.5 sm:p-4 space-y-1.5 border border-[var(--border-subtle)] border-l-3 border-l-[var(--accent-gold)]">
-        <div className="text-[11px] font-bold tracking-wider uppercase tone-gold flex items-center gap-1.5">
+      <div className="reading-well rounded-[3px] p-3.5 sm:p-4 space-y-1.5 border border-[var(--border-subtle)] border-l-3 border-l-[var(--accent-gold)]">
+        <div className="text-[11.5px] font-bold tracking-wider uppercase tone-gold flex items-center gap-1.5">
           <Sparkles className="w-3.5 h-3.5 shrink-0" />
-          天生底色
+          天生底色 · 視角：本命格局（八字子平）
         </div>
         <p className="text-[13.5px] sm:text-[14px] leading-[1.88] text-[var(--text-main)]/95">
           {digest.oneLineWhoYouAre}
@@ -92,33 +99,33 @@ export function PlainNarrativeCompanionCard({
 
       {/* 2. 3-Part Plain Narrative of Target Year */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
-        <article className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] border-t-2 border-t-[var(--accent-brand)] space-y-1.5">
+        <article className="surface-elevated rounded-[3px] p-3.5 border border-[var(--border-subtle)] border-t-2 border-t-[var(--accent-brand)] space-y-1.5">
           <div className="text-xs font-serif-editorial font-bold tone-brand flex items-center gap-1.5">
             <Compass className="w-3.5 h-3.5 shrink-0" />
-            01 · 今年整體體感
+            01 · 今年整體體感（視角：今年盤勢）
           </div>
           <p className="text-[12.5px] leading-[1.82] text-[var(--text-secondary)]">
-            {digest.thisYearFeeling}
+            {showFeeling ? digest.thisYearFeeling : "（同上，不重複陳述）"}
           </p>
         </article>
 
-        <article className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] border-t-2 border-t-[var(--accent-cinnabar)] space-y-1.5">
+        <article className="surface-elevated rounded-[3px] p-3.5 border border-[var(--border-subtle)] border-t-2 border-t-[var(--accent-cinnabar)] space-y-1.5">
           <div className="text-xs font-serif-editorial font-bold tone-cinnabar flex items-center gap-1.5">
             <Activity className="w-3.5 h-3.5 shrink-0" />
-            02 · 最容易有感的轉折點
+            02 · 最容易有感的轉折點（視角：今年盤勢）
           </div>
           <p className="text-[12.5px] leading-[1.82] text-[var(--text-secondary)]">
-            {digest.thisYearTurningPoint}
+            {showTurning ? digest.thisYearTurningPoint : "（同上，不重複陳述）"}
           </p>
         </article>
 
-        <article className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] border-t-2 border-t-[var(--accent-jade)] space-y-1.5">
+        <article className="surface-elevated rounded-[3px] p-3.5 border border-[var(--border-subtle)] border-t-2 border-t-[var(--accent-jade)] space-y-1.5">
           <div className="text-xs font-serif-editorial font-bold tone-jade flex items-center gap-1.5">
             <TrendingUp className="w-3.5 h-3.5 shrink-0" />
-            03 · 今年最划算的一件事
+            03 · 今年最划算的一件事（視角：今年盤勢）
           </div>
           <p className="text-[12.5px] leading-[1.82] text-[var(--text-secondary)]">
-            {digest.thisYearBestMove}
+            {showBestMove ? digest.thisYearBestMove : "（同上，不重複陳述）"}
           </p>
         </article>
       </div>
@@ -138,8 +145,8 @@ export function PlainNarrativeCompanionCard({
             )}
             節奏校準：{digest.pacingCalibration.headline}
           </div>
-          <span className="font-mono text-[11px] font-bold tag-neutral">
-            目前餘裕度 {dampingPct}%
+          <span className="font-mono text-[11.5px] font-bold tag-neutral">
+            本命承載餘裕（證據） {dampingPct}%
           </span>
         </div>
         <div className="h-1.5 rounded-full bar-track overflow-hidden">
@@ -156,20 +163,20 @@ export function PlainNarrativeCompanionCard({
         <p className="text-[12.5px] sm:text-[13px] leading-[1.82] text-[var(--text-main)]/92">
           {digest.pacingCalibration.plainAdvice}
         </p>
-        <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">
+        <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
           {digest.pacingCalibration.tierNote}
         </p>
       </div>
 
       {/* 4. Interactive Jargon-to-Plain-Language Translator */}
       {digest.jargonTranslations.length > 0 && activeJargon && (
-        <div className="surface-elevated rounded-xl p-3.5 sm:p-4 border border-[var(--border-subtle)] space-y-3">
+        <div className="surface-elevated rounded-[3px] p-3.5 sm:p-4 border border-[var(--border-subtle)] space-y-3">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <div className="text-xs font-serif-editorial font-bold text-[var(--text-main)]">
                 本盤四大關鍵詞・白話翻譯對照
               </div>
-              <p className="text-[11px] text-[var(--text-muted)]">
+              <p className="text-[11.5px] text-[var(--text-muted)]">
                 點選任一項目，直接把盤面專有名詞翻譯成日常白話與做法
               </p>
             </div>
@@ -181,7 +188,7 @@ export function PlainNarrativeCompanionCard({
                     key={item.key}
                     type="button"
                     onClick={() => setActiveJargonKey(item.key)}
-                    className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold cursor-pointer transition-colors touch-manipulation ${
+                    className={`px-2.5 py-1 rounded-[4px] text-[11.5px] font-semibold cursor-pointer transition-colors touch-manipulation ${
                       isActive
                         ? "btn-imperial"
                         : "surface-card border border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -194,12 +201,12 @@ export function PlainNarrativeCompanionCard({
             </div>
           </div>
 
-          <div className="surface-card rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-2">
+          <div className="surface-card rounded-[3px] p-3.5 border border-[var(--border-subtle)] space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="font-serif-editorial font-bold text-[13px] tone-brand">
                 {activeJargon.label}
               </span>
-              <span className="tag-neutral font-mono text-[11px]">
+              <span className="tag-neutral font-mono text-[11.5px]">
                 你的盤面：{activeJargon.yourChartValue}
               </span>
             </div>
@@ -217,7 +224,7 @@ export function PlainNarrativeCompanionCard({
 
       {/* 5. Consolidated Peak Transition Year Spotlight (No duplicate 3-year grid; deep link to Strategy Roadmap) */}
       {peakNode && (
-        <div className="surface-elevated rounded-xl px-3.5 py-3 border border-[var(--accent-gold)]/55 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div className="surface-elevated rounded-[3px] px-3.5 py-3 border border-[var(--accent-gold)]/55 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
           <div className="space-y-1 min-w-0">
             <div className="flex flex-wrap items-center gap-2 text-xs">
               <span className="font-serif-editorial font-bold text-[var(--text-main)]">
@@ -240,7 +247,7 @@ export function PlainNarrativeCompanionCard({
             <button
               type="button"
               onClick={onJumpStrategy}
-              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg btn-secondary text-[11px] font-semibold cursor-pointer touch-manipulation shrink-0 self-start sm:self-center"
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-[4px] btn-secondary text-[11.5px] font-semibold cursor-pointer touch-manipulation shrink-0 self-start sm:self-center"
             >
               展開完整三年藍圖
               <ArrowRight className="w-3.5 h-3.5" />

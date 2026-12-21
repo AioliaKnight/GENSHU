@@ -245,10 +245,10 @@ export function TarotSplashLoader({
 
         {/* Sovereign Starry Deep Indigo Emblem Tile */}
         <div
-          className="relative w-[112px] h-[112px] rounded-2xl flex items-center justify-center border overflow-hidden"
+          className="relative w-[112px] h-[112px] rounded-[3px] flex items-center justify-center border overflow-hidden"
           style={{
             backgroundColor: "#284664",
-            borderColor: "rgba(201, 166, 107, 0.58)",
+            borderColor: "rgba(223, 199, 154, 0.58)",
             animation: "gtTileRise 0.62s cubic-bezier(0.22,1,0.36,1) 0.08s both",
           }}
         >
@@ -272,7 +272,7 @@ export function TarotSplashLoader({
               width="25.2"
               height="33"
               rx="2.5"
-              stroke="#c9a66b"
+              stroke="var(--gold-on-dark)"
               strokeWidth="1.15"
               strokeDasharray="122"
               style={{
@@ -283,7 +283,7 @@ export function TarotSplashLoader({
             {/* Corner Bezel Brackets */}
             <path
               d="M9.6 8.0V5.7H11.9 M30.4 8.0V5.7H28.1 M9.6 32.0V34.3H11.9 M30.4 32.0V34.3H28.1"
-              stroke="#c9a66b"
+              stroke="var(--gold-on-dark)"
               strokeWidth="0.8"
               strokeLinecap="square"
               style={{ animation: "gtSubtitleFade 0.45s ease-out 0.35s both" }}
@@ -292,7 +292,7 @@ export function TarotSplashLoader({
             {/* Upper Crescent Moon */}
             <path
               d="M21.45 6.45 A2.15 2.15 0 1 0 21.45 10.15 A1.68 1.68 0 1 1 21.45 6.45 Z"
-              fill="#c9a66b"
+              fill="var(--gold-on-dark)"
               style={{ animation: "gtSubtitleFade 0.5s ease-out 0.38s both" }}
             />
 
@@ -313,7 +313,7 @@ export function TarotSplashLoader({
               cx="20"
               cy="20.2"
               r="5.73"
-              stroke="#c9a66b"
+              stroke="var(--gold-on-dark)"
               strokeWidth="0.65"
               style={{
                 transformOrigin: "20px 20.2px",
@@ -332,7 +332,7 @@ export function TarotSplashLoader({
                 cx="20"
                 cy="20.2"
                 r="5.73"
-                stroke="#c9a66b"
+                stroke="var(--gold-on-dark)"
                 strokeWidth="0.58"
                 opacity="0.88"
               />
@@ -355,7 +355,7 @@ export function TarotSplashLoader({
             {/* Lower 8-Point Tarot Star */}
             <polygon
               points={EIGHT_POINT_STAR}
-              fill="#c9a66b"
+              fill="var(--gold-on-dark)"
               style={{ animation: "gtSubtitleFade 0.5s ease-out 0.44s both" }}
             />
           </svg>

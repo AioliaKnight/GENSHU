@@ -104,7 +104,7 @@ export function ZiWeiSixDomainsWorkbench({
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setActiveId(d.id)}
-                className={`w-full min-h-[84px] rounded-xl p-2.5 text-left transition-all cursor-pointer touch-manipulation border flex flex-col justify-between ${
+                className={`w-full min-h-[84px] rounded-[3px] p-2.5 text-left transition-all cursor-pointer touch-manipulation border flex flex-col justify-between ${
                   isActive
                     ? "btn-imperial border-transparent"
                     : "surface-card border-[var(--border-subtle)] hover:border-[var(--accent-brand)]/45 btn-tactile"
@@ -119,7 +119,7 @@ export function ZiWeiSixDomainsWorkbench({
                     />
                     {isPeak && (
                       <span
-                        className={`text-[11px] font-bold px-1.5 py-0.2 rounded whitespace-nowrap ${
+                        className={`text-[11.5px] font-bold px-1.5 py-0.2 rounded whitespace-nowrap ${
                           isActive ? "bg-white/20 text-[var(--btn-primary-text)]" : "pill-jade"
                         }`}
                       >
@@ -128,7 +128,7 @@ export function ZiWeiSixDomainsWorkbench({
                     )}
                     {isLow && (
                       <span
-                        className={`text-[11px] font-bold px-1.5 py-0.2 rounded whitespace-nowrap ${
+                        className={`text-[11.5px] font-bold px-1.5 py-0.2 rounded whitespace-nowrap ${
                           isActive ? "bg-white/20 text-[var(--btn-primary-text)]" : "pill-cinnabar"
                         }`}
                       >
@@ -180,7 +180,7 @@ export function ZiWeiSixDomainsWorkbench({
       {/* 2. Active Domain Full Monograph Reader */}
       <article
         key={active.id}
-        className="surface-card rounded-xl p-4 sm:p-5 border border-[var(--border-strong)]/60 space-y-4 animate-scroll-reveal"
+        className="surface-card rounded-[3px] p-4 sm:p-5 border border-[var(--border-strong)]/60 space-y-4 animate-scroll-reveal"
       >
         {/* Header Bar */}
         <div className="flex flex-wrap items-start justify-between gap-3 pb-3.5 border-b border-[var(--border-subtle)]">
@@ -249,7 +249,7 @@ export function ZiWeiSixDomainsWorkbench({
           </div>
         )}
 
-        <div className="antique-frame rounded-xl p-3.5 space-y-1.5">
+        <div className="antique-frame rounded-[3px] p-3.5 space-y-1.5">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-bold tone-gold inline-flex items-center gap-1.5">
               <BookOpen className="w-3.5 h-3.5 shrink-0" />
@@ -276,7 +276,7 @@ export function ZiWeiSixDomainsWorkbench({
         <div
           role="tablist"
           aria-label="專論深度切面切換"
-          className="segmented-track inline-flex flex-wrap items-center gap-1 rounded-lg p-1 text-xs"
+          className="segmented-track inline-flex flex-wrap items-center gap-1 rounded-[4px] p-1 text-xs"
         >
           {(
             [
@@ -326,7 +326,7 @@ export function ZiWeiSixDomainsWorkbench({
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 text-[13px]">
-              <div className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-1.5">
+              <div className="surface-elevated rounded-[3px] p-3.5 border border-[var(--border-subtle)] space-y-1.5">
                 <div className="text-xs font-bold tone-brand tracking-wide">
                   主星底層運作機制
                 </div>
@@ -334,7 +334,7 @@ export function ZiWeiSixDomainsWorkbench({
                   {active.deepMonograph.coreMechanism}
                 </p>
               </div>
-              <div className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-1.5">
+              <div className="surface-elevated rounded-[3px] p-3.5 border border-[var(--border-subtle)] space-y-1.5">
                 <div className="text-xs font-bold tone-indigo tracking-wide">
                   對宮軸線與三方會照
                 </div>
@@ -345,14 +345,14 @@ export function ZiWeiSixDomainsWorkbench({
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 text-[13px]">
-              <div className="rounded-xl p-3.5 bg-[var(--accent-jade)]/8 border border-[var(--accent-jade)]/22 space-y-1">
+              <div className="rounded-[3px] p-3.5 bg-[var(--accent-jade)]/8 border border-[var(--accent-jade)]/22 space-y-1">
                 <div className="text-xs font-bold tone-jade flex items-center gap-1.5">
                   <Sparkles className="w-3.5 h-3.5 shrink-0" />
                   主星破局槓桿
                 </div>
                 <p className="leading-[1.76] text-[var(--text-main)]/92">{active.starLeverage}</p>
               </div>
-              <div className="rounded-xl p-3.5 bg-[var(--accent-cinnabar)]/6 border border-[var(--accent-cinnabar)]/20 space-y-1">
+              <div className="rounded-[3px] p-3.5 bg-[var(--accent-cinnabar)]/6 border border-[var(--accent-cinnabar)]/20 space-y-1">
                 <div className="text-xs font-bold tone-cinnabar">
                   結構盲點警示
                 </div>
@@ -365,7 +365,7 @@ export function ZiWeiSixDomainsWorkbench({
         {/* SUB-TAB 2: 4-Vector Flying-Star Traces + Decadal/Yearly Timing Resonance */}
         {subTab === "flying" && (
           <div className="space-y-3.5">
-            <div className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-1.5 text-[13px]">
+            <div className="surface-elevated rounded-[3px] p-3.5 border border-[var(--border-subtle)] space-y-1.5 text-[13px]">
               <div className="text-xs font-bold tone-cinnabar inline-flex items-center gap-1.5">
                 <Orbit className="w-3.5 h-3.5 shrink-0" />
                 {active.palaceName}飛星四化因果總覽
@@ -382,7 +382,7 @@ export function ZiWeiSixDomainsWorkbench({
                     key={tr.sihua}
                     type="button"
                     onClick={() => onJumpToPalaceAndFocus(tr.targetIndex)}
-                    className="text-left surface-elevated rounded-xl p-3 border border-[var(--border-subtle)] hover:border-[var(--accent-gold)]/55 transition-colors cursor-pointer space-y-1.5"
+                    className="text-left surface-elevated rounded-[3px] p-3 border border-[var(--border-subtle)] hover:border-[var(--accent-gold)]/55 transition-colors cursor-pointer space-y-1.5"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-1.5 flex-wrap">
@@ -393,7 +393,7 @@ export function ZiWeiSixDomainsWorkbench({
                           {tr.star} → {tr.targetPalace}
                         </span>
                         {tr.isSelf && (
-                          <span className="text-[11px] px-1.5 py-0.2 rounded pill-gold font-bold">
+                          <span className="text-[11.5px] px-1.5 py-0.2 rounded pill-gold font-bold">
                             自化
                           </span>
                         )}
@@ -433,7 +433,7 @@ export function ZiWeiSixDomainsWorkbench({
               {active.lifeStages.map((st, idx) => (
                 <div
                   key={st.stage}
-                  className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-1.5"
+                  className="surface-elevated rounded-[3px] p-3.5 border border-[var(--border-subtle)] space-y-1.5"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-serif-editorial font-bold text-[13px] tone-brand">
@@ -458,7 +458,7 @@ export function ZiWeiSixDomainsWorkbench({
                 {active.decisionChecklist.map((q, i) => (
                   <div
                     key={i}
-                    className="surface-elevated rounded-xl p-3 border border-[var(--border-subtle)] text-xs leading-[1.72] text-[var(--text-main)]/92 flex items-start gap-2"
+                    className="surface-elevated rounded-[3px] p-3 border border-[var(--border-subtle)] text-xs leading-[1.72] text-[var(--text-main)]/92 flex items-start gap-2"
                   >
                     <CheckCircle2 className="w-3.5 h-3.5 tone-jade shrink-0 mt-0.5" />
                     <span>{q}</span>
@@ -485,7 +485,7 @@ export function ZiWeiSixDomainsWorkbench({
               <button
                 type="button"
                 onClick={() => setActiveId(prevDomain.id)}
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)]/45 font-semibold text-[var(--text-main)] cursor-pointer transition-colors"
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-[4px] surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)]/45 font-semibold text-[var(--text-main)] cursor-pointer transition-colors"
               >
                 <ChevronLeft className="w-3.5 h-3.5" />
                 上一專論：{prevDomain.label}
@@ -496,7 +496,7 @@ export function ZiWeiSixDomainsWorkbench({
             <button
               type="button"
               onClick={() => setActiveId(nextDomain.id)}
-              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)]/45 font-semibold tone-brand cursor-pointer transition-colors"
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-[4px] surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)]/45 font-semibold tone-brand cursor-pointer transition-colors"
             >
               下一專論：{nextDomain.label}
               <ChevronRight className="w-3.5 h-3.5" />

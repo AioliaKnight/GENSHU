@@ -725,10 +725,10 @@ export function AcademyView() {
   return (
     <div className="space-y-4 sm:space-y-5">
       {/* Header + Mastery Rank Badge */}
-      <div className="surface-card rounded-2xl p-4 sm:p-5 space-y-3.5">
+      <div className="surface-card rounded-[3px] p-4 sm:p-5 space-y-3.5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <p className="text-[11px] uppercase tracking-[0.2em] font-display-latin text-[var(--accent-starlight)]">
+            <p className="text-[11.5px] uppercase tracking-[0.2em] font-display-latin text-[var(--accent-starlight)]">
               TAROT ACADEMY
             </p>
             <h2 className="text-[18px] sm:text-[19px] font-serif-editorial font-semibold text-[var(--text-main)] mt-0.5 leading-snug">
@@ -738,13 +738,13 @@ export function AcademyView() {
               結合 1909 偉特圖像化「逆位解讀九式」、四層解牌權重與元素交互、提問改寫教練、Leitner 5 箱隨機翻卡與 112 題 11 模式零套話實戰測驗（含找碴避坑）。
             </p>
           </div>
-          <div className="inline-flex items-center gap-2 rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] px-3 py-2 shrink-0">
+          <div className="inline-flex items-center gap-2 rounded-[3px] bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] px-3 py-2 shrink-0">
             <GraduationCap className="w-4 h-4 text-[var(--accent-gold)] shrink-0" />
             <div className="text-left">
               <div className="text-[12.5px] font-semibold text-[var(--text-main)] leading-tight">
                 {mastery.title}
               </div>
-              <div className="text-[11px] text-[var(--text-muted)] tabular-nums">
+              <div className="text-[11.5px] text-[var(--text-muted)] tabular-nums">
                 累計答對 {quizStats.correct} / {mastery.nextGoal} 題
               </div>
             </div>
@@ -756,9 +756,9 @@ export function AcademyView() {
           const todayDecan = getActiveDecanForDate(new Date());
           const decanCard = TAROT_78_DECK.find((c) => c.id === todayDecan.cardId);
           return (
-            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#c9a66b]/35 bg-[var(--bg-reading-well)] px-3.5 py-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-[3px] border border-[var(--gold-on-dark)]/35 bg-[var(--bg-reading-well)] px-3.5 py-2.5">
               <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[12.5px]">
-                <span className="font-semibold text-[#c9a66b]">今日太陽旬度</span>
+                <span className="font-semibold text-[var(--gold-on-dark)]">今日太陽旬度</span>
                 <span className="text-[var(--text-main)] font-medium">
                   {todayDecan.sign} {todayDecan.degreeRange}（{todayDecan.dateRange}）
                 </span>
@@ -771,14 +771,14 @@ export function AcademyView() {
                 <button
                   type="button"
                   onClick={() => openAtlasCard(todayDecan.cardId)}
-                  className="px-2.5 h-7 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card)] text-[11.5px] font-medium text-[var(--text-main)] hover:border-[var(--accent-starlight)] transition-colors touch-manipulation"
+                  className="px-2.5 h-7 rounded-[4px] border border-[var(--border-strong)] bg-[var(--bg-card)] text-[11.5px] font-medium text-[var(--text-main)] hover:border-[var(--accent-starlight)] transition-colors touch-manipulation"
                 >
                   看牌典
                 </button>
                 <button
                   type="button"
                   onClick={() => setSection("decans")}
-                  className="px-2.5 h-7 rounded-lg bg-[#284664] hover:bg-[#315477] text-[#f7f2e8] text-[11.5px] font-medium transition-colors touch-manipulation"
+                  className="px-2.5 h-7 rounded-[4px] bg-[#284664] hover:bg-[#315477] text-[#f7f2e8] text-[11.5px] font-medium transition-colors touch-manipulation"
                 >
                   進入旬度輪
                 </button>
@@ -788,7 +788,7 @@ export function AcademyView() {
         })()}
 
         {/* 7 Mobile-Friendly Section Tabs */}
-        <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-7 gap-1 rounded-xl bg-[var(--bg-card-elevated)] p-1 border border-[var(--border-subtle)]">
+        <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-7 gap-1 rounded-[3px] bg-[var(--bg-card-elevated)] p-1 border border-[var(--border-subtle)]">
           {SECTION_TABS.map((t) => {
             const Icon = t.icon;
             const active = section === t.id;
@@ -797,9 +797,9 @@ export function AcademyView() {
                 key={t.id}
                 type="button"
                 onClick={() => setSection(t.id)}
-                className={`inline-flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 py-2 px-1.5 rounded-lg text-[12px] sm:text-[13px] font-medium transition-colors touch-manipulation ${
+                className={`inline-flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 py-2 px-1.5 rounded-[4px] text-[12px] sm:text-[13px] font-medium transition-colors touch-manipulation ${
                   active
-                    ? "bg-[#284664] text-[#f7f2e8] border border-[#c9a66b]/45"
+                    ? "bg-[#284664] text-[#f7f2e8] border border-[var(--gold-on-dark)]/45"
                     : "text-[var(--text-secondary)] hover:text-[var(--text-main)] border border-transparent"
                 }`}
               >
@@ -824,19 +824,19 @@ export function AcademyView() {
                   key={p.title}
                   type="button"
                   onClick={() => openAtlasSuit(p.suit)}
-                  className="group text-left surface-card rounded-2xl p-4 flex gap-3.5 items-start hover:border-[var(--accent-starlight)] transition-colors touch-manipulation"
+                  className="group text-left surface-card rounded-[3px] p-4 flex gap-3.5 items-start hover:border-[var(--accent-starlight)] transition-colors touch-manipulation"
                 >
                   <img
                     src={getTarotArtworkPath(p.sampleId)}
                     alt={p.title}
-                    className="w-18 aspect-[2/3] rounded-lg object-cover bg-[#0e0d0b] shrink-0"
+                    className="w-18 aspect-[2/3] rounded-[4px] object-cover bg-[#0e0d0b] shrink-0"
                   />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-2">
                       <div className="text-[15px] font-semibold text-[var(--text-main)]">
                         {p.title}
                       </div>
-                      <span className="tag-slip text-[11px] shrink-0">{p.count}</span>
+                      <span className="tag-slip text-[11.5px] shrink-0">{p.count}</span>
                     </div>
                     <div className="text-[12px] text-[var(--accent-starlight)] mt-0.5">
                       {p.element}
@@ -850,7 +850,7 @@ export function AcademyView() {
             </div>
           </section>
 
-          <section className="surface-card rounded-2xl p-4 sm:p-5 space-y-3">
+          <section className="surface-card rounded-[3px] p-4 sm:p-5 space-y-3">
             <h3 className="text-[15.5px] font-serif-editorial font-semibold text-[var(--text-main)]">
               大阿爾克那・愚人之旅三階段
             </h3>
@@ -858,7 +858,7 @@ export function AcademyView() {
               {FOOL_STAGES.map((stage) => (
                 <div
                   key={stage.range}
-                  className="rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-4 flex flex-col justify-between gap-3"
+                  className="rounded-[3px] bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-4 flex flex-col justify-between gap-3"
                 >
                   <div className="space-y-1.5">
                     <div className="text-[11.5px] font-mono text-[var(--accent-starlight)] tracking-wider">
@@ -888,7 +888,7 @@ export function AcademyView() {
                               className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
                             />
                           </div>
-                          <span className="text-[11px] text-[var(--text-muted)] group-hover:text-[var(--accent-starlight)] truncate max-w-full">
+                          <span className="text-[11.5px] text-[var(--text-muted)] group-hover:text-[var(--accent-starlight)] truncate max-w-full">
                             {card.name}
                           </span>
                         </button>
@@ -906,7 +906,7 @@ export function AcademyView() {
           {/* 1909 Rider-Waite Visual Symbol Motifs */}
           <RwsSymbolMotifsSection />
 
-          <section className="surface-card rounded-2xl p-4 sm:p-5 space-y-3">
+          <section className="surface-card rounded-[3px] p-4 sm:p-5 space-y-3">
             <h3 className="text-[15.5px] font-serif-editorial font-semibold text-[var(--text-main)]">
               小阿爾克那・數字能量速查（Ace – X）
             </h3>
@@ -914,9 +914,9 @@ export function AcademyView() {
               {MINOR_NUMEROLOGY_GUIDE.map((item) => (
                 <div
                   key={item.num}
-                  className="rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-3.5 flex items-start gap-3"
+                  className="rounded-[3px] bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-3.5 flex items-start gap-3"
                 >
-                  <span className="w-10 h-10 rounded-lg bg-[#284664] text-[#f7f2e8] border border-[#c9a66b]/45 flex items-center justify-center font-mono text-[12.5px] font-semibold shrink-0">
+                  <span className="w-10 h-10 rounded-[4px] bg-[#284664] text-[#f7f2e8] border border-[var(--gold-on-dark)]/45 flex items-center justify-center font-mono text-[12.5px] font-semibold shrink-0">
                     {item.num}
                   </span>
                   <div className="min-w-0">
@@ -932,7 +932,7 @@ export function AcademyView() {
             </div>
           </section>
 
-          <section className="surface-card rounded-2xl p-4 sm:p-5 space-y-3">
+          <section className="surface-card rounded-[3px] p-4 sm:p-5 space-y-3">
             <h3 className="text-[15.5px] font-serif-editorial font-semibold text-[var(--text-main)]">
               宮廷牌四階角色速查
             </h3>
@@ -940,7 +940,7 @@ export function AcademyView() {
               {COURT_ROLES_GUIDE.map((c) => (
                 <div
                   key={c.rank}
-                  className="rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-3.5 space-y-1"
+                  className="rounded-[3px] bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-3.5 space-y-1"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[14.5px] font-semibold text-[var(--text-main)]">
@@ -961,12 +961,12 @@ export function AcademyView() {
       {/* Section 2: Spread Selection & Question Framing */}
       {section === "spreads" && (
         <div className="space-y-4">
-          <section className="surface-card rounded-2xl p-4 sm:p-5 space-y-3">
+          <section className="surface-card rounded-[3px] p-4 sm:p-5 space-y-3">
             <h3 className="text-[15.5px] font-serif-editorial font-semibold text-[var(--text-main)]">
               好問題的三個黃金原則
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-              <div className="rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-4 space-y-1.5">
+              <div className="rounded-[3px] bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-4 space-y-1.5">
                 <div className="text-[14px] font-semibold text-[var(--text-main)]">
                   1. 以「我」為主詞
                 </div>
@@ -974,7 +974,7 @@ export function AcademyView() {
                   與其問「他會不會找我」，改問「我目前如何調整互動，能讓關係更健康推進？」
                 </p>
               </div>
-              <div className="rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-4 space-y-1.5">
+              <div className="rounded-[3px] bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-4 space-y-1.5">
                 <div className="text-[14px] font-semibold text-[var(--text-main)]">
                   2. 加上時間範圍
                 </div>
@@ -982,7 +982,7 @@ export function AcademyView() {
                   塔羅擅長捕捉 1–6 個月內的能量趨勢，加入「未來三個月」能讓解牌更具體可落地。
                 </p>
               </div>
-              <div className="rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-4 space-y-1.5">
+              <div className="rounded-[3px] bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-4 space-y-1.5">
                 <div className="text-[14px] font-semibold text-[var(--text-main)]">
                   3. 開放式提問
                 </div>
@@ -1001,7 +1001,7 @@ export function AcademyView() {
               {SPREAD_GUIDE_CARDS.map((sp) => (
                 <div
                   key={sp.spreadId}
-                  className="surface-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3.5"
+                  className="surface-card rounded-[3px] p-4 sm:p-5 flex flex-col justify-between gap-3.5"
                 >
                   <div className="space-y-2">
                     <div className="flex items-center justify-between gap-2">
@@ -1020,7 +1020,7 @@ export function AcademyView() {
                   <button
                     type="button"
                     onClick={() => launchQuickDivination(sp.spreadId, sp.sampleQuestion)}
-                    className="inline-flex items-center justify-center gap-1.5 px-4 min-h-[42px] rounded-xl bg-[#284664] text-[#f7f2e8] border border-[#c9a66b]/45 text-[13px] font-medium hover:bg-[#315477] transition-colors touch-manipulation"
+                    className="inline-flex items-center justify-center gap-1.5 px-4 min-h-[42px] rounded-[3px] bg-[#284664] text-[#f7f2e8] border border-[var(--gold-on-dark)]/45 text-[13px] font-medium hover:bg-[#315477] transition-colors touch-manipulation"
                   >
                     立即使用此牌陣占卜
                     <ArrowRight className="w-4 h-4" />
@@ -1077,25 +1077,25 @@ export function AcademyView() {
         <section className="space-y-4">
           {/* Stats & Mastery Strip */}
           <div className="grid grid-cols-4 gap-2 sm:gap-3">
-            <div className="surface-card rounded-xl p-3 text-center">
+            <div className="surface-card rounded-[3px] p-3 text-center">
               <div className="text-[11.5px] text-[var(--text-muted)]">已練習</div>
               <div className="text-[17px] font-semibold text-[var(--text-main)] tabular-nums mt-0.5">
                 {quizStats.answered}
               </div>
             </div>
-            <div className="surface-card rounded-xl p-3 text-center">
+            <div className="surface-card rounded-[3px] p-3 text-center">
               <div className="text-[11.5px] text-[var(--text-muted)]">正確率</div>
               <div className="text-[17px] font-semibold text-[var(--accent-jade)] tabular-nums mt-0.5">
                 {accuracyPct}%
               </div>
             </div>
-            <div className="surface-card rounded-xl p-3 text-center">
+            <div className="surface-card rounded-[3px] p-3 text-center">
               <div className="text-[11.5px] text-[var(--text-muted)]">目前連對</div>
               <div className="text-[17px] font-semibold text-[var(--accent-starlight)] tabular-nums mt-0.5">
                 {quizStats.streak}
               </div>
             </div>
-            <div className="surface-card rounded-xl p-3 text-center">
+            <div className="surface-card rounded-[3px] p-3 text-center">
               <div className="text-[11.5px] text-[var(--text-muted)]">最佳紀錄</div>
               <div className="text-[17px] font-semibold text-[var(--accent-gold)] tabular-nums mt-0.5">
                 {quizStats.bestStreak}
@@ -1103,17 +1103,17 @@ export function AcademyView() {
             </div>
           </div>
 
-          <div className="surface-card rounded-2xl p-3.5 sm:p-6 space-y-4">
+          <div className="surface-card rounded-[3px] p-3.5 sm:p-6 space-y-4">
             {/* Active Mode Summary Header + Mobile Collapsible 11-Mode Hub */}
             <div className="space-y-3">
-              <div className="flex items-center justify-between gap-2.5 rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] px-3.5 py-2.5">
+              <div className="flex items-center justify-between gap-2.5 rounded-[3px] bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] px-3.5 py-2.5">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="text-[14px] font-serif-editorial font-semibold text-[var(--text-main)]">
                       {activeModeMeta.label}
                     </span>
                     {activeBankProgress && (
-                      <span className="text-[11px] font-mono text-[var(--accent-starlight)] bg-[var(--bg-card)] border border-[var(--border-subtle)] px-2 py-0.5 rounded-full tabular-nums">
+                      <span className="text-[11.5px] font-mono text-[var(--accent-starlight)] bg-[var(--bg-card)] border border-[var(--border-subtle)] px-2 py-0.5 rounded-full tabular-nums">
                         {randomQuizOrder ? "隨機" : "順序"} · 第 {activeBankProgress.current} / {activeBankProgress.total} 題
                       </span>
                     )}
@@ -1126,7 +1126,7 @@ export function AcademyView() {
                 <button
                   type="button"
                   onClick={() => setModePickerOpen((v) => !v)}
-                  className="sm:hidden inline-flex items-center gap-1 px-2.5 min-h-[36px] rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card)] text-[12px] font-medium text-[var(--text-main)] shrink-0 touch-manipulation"
+                  className="sm:hidden inline-flex items-center gap-1 px-2.5 min-h-[36px] rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card)] text-[12px] font-medium text-[var(--text-main)] shrink-0 touch-manipulation"
                 >
                   切換模式
                   {modePickerOpen ? (
@@ -1141,7 +1141,7 @@ export function AcademyView() {
               <div className={`${modePickerOpen ? "block" : "hidden"} sm:block space-y-2`}>
                 {QUIZ_MODE_GROUPS.map((group) => (
                   <div key={group.title} className="flex flex-wrap items-center gap-1.5">
-                    <span className="text-[11px] font-medium text-[var(--text-muted)] w-14 shrink-0">
+                    <span className="text-[11.5px] font-medium text-[var(--text-muted)] w-14 shrink-0">
                       {group.title}
                     </span>
                     {group.ids.map((id) => {
@@ -1164,9 +1164,9 @@ export function AcademyView() {
                               setReviewMistakesOnly(false);
                             }
                           }}
-                          className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[12.5px] font-medium border transition-colors touch-manipulation active:scale-[0.98] ${
+                          className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[3px] text-[12.5px] font-medium border transition-colors touch-manipulation active:scale-[0.98] ${
                             active
-                              ? "bg-[#284664] text-[#f7f2e8] border-[#c9a66b]/55"
+                              ? "bg-[#284664] text-[#f7f2e8] border-[var(--gold-on-dark)]/55"
                               : "bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
                           }`}
                         >
@@ -1203,7 +1203,7 @@ export function AcademyView() {
               <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border-subtle)]">
                 <div className="flex flex-wrap items-center gap-1.5">
                   {/* Difficulty Selector */}
-                  <div className="inline-flex items-center rounded-lg bg-[var(--bg-reading-well)] p-0.5 border border-[var(--border-subtle)]">
+                  <div className="inline-flex items-center rounded-[4px] bg-[var(--bg-reading-well)] p-0.5 border border-[var(--border-subtle)]">
                     {DIFFICULTY_OPTIONS.map((d) => (
                       <button
                         key={d.id}
@@ -1231,14 +1231,14 @@ export function AcademyView() {
                     <button
                       type="button"
                       onClick={toggleRandomQuizOrder}
-                      className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[12px] font-medium border transition-colors touch-manipulation ${
+                      className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-[4px] text-[12px] font-medium border transition-colors touch-manipulation ${
                         randomQuizOrder
-                          ? "bg-[#284664] text-[#f7f2e8] border-[#c9a66b]/55"
+                          ? "bg-[#284664] text-[#f7f2e8] border-[var(--gold-on-dark)]/55"
                           : "border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]"
                       }`}
                     >
                       {randomQuizOrder ? (
-                        <Shuffle className="w-3.5 h-3.5 text-[#c9a66b]" />
+                        <Shuffle className="w-3.5 h-3.5 text-[var(--gold-on-dark)]" />
                       ) : (
                         <ListOrdered className="w-3.5 h-3.5" />
                       )}
@@ -1267,7 +1267,7 @@ export function AcademyView() {
                             setShowHint(false);
                             setQuizSeed((s) => s + 1);
                           }}
-                          className={`px-2.5 py-1 rounded-lg text-[12px] font-medium border transition-colors touch-manipulation ${
+                          className={`px-2.5 py-1 rounded-[4px] text-[12px] font-medium border transition-colors touch-manipulation ${
                             !reviewMistakesOnly && quizPool === p.id
                               ? "border-[var(--accent-starlight)] bg-[var(--accent-starlight-bg)] text-[var(--accent-starlight)]"
                               : "border-[var(--border-subtle)] text-[var(--text-muted)]"
@@ -1287,7 +1287,7 @@ export function AcademyView() {
                             setShowHint(false);
                             setQuizSeed((s) => s + 1);
                           }}
-                          className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[12px] font-medium border transition-colors touch-manipulation ${
+                          className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-[4px] text-[12px] font-medium border transition-colors touch-manipulation ${
                             reviewMistakesOnly
                               ? "border-[var(--accent-cinnabar)] bg-[var(--accent-cinnabar-bg)] text-[var(--accent-cinnabar)]"
                               : "border-[var(--border-subtle)] text-[var(--text-secondary)]"
@@ -1302,7 +1302,7 @@ export function AcademyView() {
                 </div>
 
                 <div className="flex items-center gap-3 ml-auto">
-                  <span className="hidden lg:inline text-[11px] text-[var(--text-muted)]">
+                  <span className="hidden lg:inline text-[11.5px] text-[var(--text-muted)]">
                     快捷鍵 1–4 作答 · Enter 下一題
                   </span>
                   {quizStats.answered > 0 && (
@@ -1335,7 +1335,7 @@ export function AcademyView() {
                     type="button"
                     disabled={!selectedChoice}
                     onClick={() => selectedChoice && openAtlasCard(dynamicQuiz.target.id)}
-                    className={`w-44 aspect-[2/3] rounded-xl overflow-hidden bg-[#0e0d0b] shrink-0 ${
+                    className={`w-44 aspect-[2/3] rounded-[3px] overflow-hidden bg-[#0e0d0b] shrink-0 ${
                       selectedChoice ? "cursor-pointer group" : "cursor-default"
                     }`}
                     title={selectedChoice ? `檢視 ${dynamicQuiz.target.name} 牌典` : undefined}
@@ -1374,7 +1374,7 @@ export function AcademyView() {
                   </div>
 
                   {showHint && !selectedChoice && (
-                    <div className="rounded-xl bg-[#c9a66b]/10 border border-[#c9a66b]/40 px-3 py-2 text-[12.5px] text-[var(--text-secondary)] leading-[1.65]">
+                    <div className="rounded-[3px] bg-[var(--gold-on-dark)]/10 border border-[var(--gold-on-dark)]/40 px-3 py-2 text-[12.5px] text-[var(--text-secondary)] leading-[1.65]">
                       提示線索：屬於「{dynamicQuiz.target.suitLabel} · {dynamicQuiz.target.element}元素」，
                       對應星象為「{dynamicQuiz.target.astro}」。
                     </div>
@@ -1410,7 +1410,7 @@ export function AcademyView() {
                           key={opt.id}
                           type="button"
                           onClick={() => handleChooseAnswer(opt.id, isRight, dynamicQuiz.target.id)}
-                          className={`text-left px-3.5 py-3 min-h-[48px] rounded-xl border text-[14px] transition-all active:scale-[0.99] touch-manipulation flex items-center justify-between gap-2.5 ${cls}`}
+                          className={`text-left px-3.5 py-3 min-h-[48px] rounded-[3px] border text-[14px] transition-all active:scale-[0.99] touch-manipulation flex items-center justify-between gap-2.5 ${cls}`}
                         >
                           <div className="flex items-center gap-2.5 min-w-0">
                             <span
@@ -1474,7 +1474,7 @@ export function AcademyView() {
                         title={`查閱 ${cardA.name} 牌典`}
                         className="group w-28 sm:w-32 text-center space-y-1.5 touch-manipulation"
                       >
-                        <div className="w-full aspect-[2/3] rounded-xl overflow-hidden bg-[#0e0d0b]">
+                        <div className="w-full aspect-[2/3] rounded-[3px] overflow-hidden bg-[#0e0d0b]">
                           <img
                             src={getTarotArtworkPath(cardA.id)}
                             alt={cardA.name}
@@ -1497,7 +1497,7 @@ export function AcademyView() {
                         title={`查閱 ${cardB.name} 牌典`}
                         className="group w-28 sm:w-32 text-center space-y-1.5 touch-manipulation"
                       >
-                        <div className="w-full aspect-[2/3] rounded-xl overflow-hidden bg-[#0e0d0b]">
+                        <div className="w-full aspect-[2/3] rounded-[3px] overflow-hidden bg-[#0e0d0b]">
                           <img
                             src={getTarotArtworkPath(cardB.id)}
                             alt={cardB.name}
@@ -1530,11 +1530,11 @@ export function AcademyView() {
                         )}
                       </div>
                       {showHint && !selectedChoice && (
-                        <div className="rounded-xl bg-[#c9a66b]/10 border border-[#c9a66b]/40 px-3 py-2 text-[12.5px] text-[var(--text-secondary)] leading-[1.65]">
+                        <div className="rounded-[3px] bg-[var(--gold-on-dark)]/10 border border-[var(--gold-on-dark)]/40 px-3 py-2 text-[12.5px] text-[var(--text-secondary)] leading-[1.65]">
                           提示線索：{cardA.name}（{cardA.element}：{cardA.uprightKeywords.slice(0, 2).join("、")}）× {cardB.name}（{cardB.element}：{cardB.uprightKeywords.slice(0, 2).join("、")}）——試著找兩張牌合起來說的「動態轉折」。
                         </div>
                       )}
-                      <div className="rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-3.5 text-[14px] leading-[1.75] text-[var(--text-secondary)]">
+                      <div className="rounded-[3px] bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-3.5 text-[14px] leading-[1.75] text-[var(--text-secondary)]">
                         {comboQuiz.spreadContext}
                       </div>
                       <p className="text-[15.5px] font-serif-editorial font-semibold text-[var(--text-main)] leading-relaxed">
@@ -1561,8 +1561,8 @@ export function AcademyView() {
                           badgeCls = "bg-[#3c6e67] border-[#3c6e67] text-[#f7f2e8]";
                         } else if (chosen && isPartial) {
                           cls =
-                            "border-[#c9a66b] bg-[#c9a66b]/15 text-[var(--text-main)]";
-                          badgeCls = "bg-[#c9a66b] border-[#c9a66b] text-[#141311]";
+                            "border-[var(--gold-on-dark)] bg-[var(--gold-on-dark)]/15 text-[var(--text-main)]";
+                          badgeCls = "bg-[var(--gold-on-dark)] border-[var(--gold-on-dark)] text-[#141311]";
                         } else if (chosen) {
                           cls =
                             "border-[#b04038] bg-[#b04038]/12 text-[var(--text-main)]";
@@ -1579,7 +1579,7 @@ export function AcademyView() {
                           onClick={() =>
                             handleChooseAnswer(key, isRight, comboQuiz.cardAId, isPartial)
                           }
-                          className={`text-left px-3.5 py-3 min-h-[48px] rounded-xl border text-[13.5px] leading-[1.7] transition-all active:scale-[0.99] touch-manipulation flex items-start justify-between gap-2.5 ${cls}`}
+                          className={`text-left px-3.5 py-3 min-h-[48px] rounded-[3px] border text-[13.5px] leading-[1.7] transition-all active:scale-[0.99] touch-manipulation flex items-start justify-between gap-2.5 ${cls}`}
                         >
                           <div className="flex items-start gap-2.5">
                             <span
@@ -1593,7 +1593,7 @@ export function AcademyView() {
                             <CheckCircle2 className="w-4 h-4 text-[#3c6e67] shrink-0 mt-1" />
                           )}
                           {selectedChoice && chosen && isPartial && (
-                            <Award className="w-4 h-4 text-[#9c7838] shrink-0 mt-1" />
+                            <Award className="w-4 h-4 text-[var(--gold-on-light)] shrink-0 mt-1" />
                           )}
                           {selectedChoice && chosen && !isRight && !isPartial && (
                             <XCircle className="w-4 h-4 text-[#b04038] shrink-0 mt-1" />
@@ -1632,7 +1632,7 @@ export function AcademyView() {
                     title={`查閱 ${card.name} 牌典`}
                     className="group w-40 shrink-0 text-center space-y-1.5 touch-manipulation"
                   >
-                    <div className="w-full aspect-[2/3] rounded-xl overflow-hidden bg-[#0e0d0b]">
+                    <div className="w-full aspect-[2/3] rounded-[3px] overflow-hidden bg-[#0e0d0b]">
                       <img
                         src={getTarotArtworkPath(card.id)}
                         alt={card.name}
@@ -1671,11 +1671,11 @@ export function AcademyView() {
                       )}
                     </div>
                     {showHint && !selectedChoice && (
-                      <div className="rounded-xl bg-[#c9a66b]/10 border border-[#c9a66b]/40 px-3 py-2 text-[12.5px] text-[var(--text-secondary)] leading-[1.65]">
+                      <div className="rounded-[3px] bg-[var(--gold-on-dark)]/10 border border-[var(--gold-on-dark)]/40 px-3 py-2 text-[12.5px] text-[var(--text-secondary)] leading-[1.65]">
                         提示線索：{card.name}核心特質為「{(scenarioQuiz.reversed ? card.reversedKeywords : card.uprightKeywords).slice(0, 3).join("、")}」，先對齊提問者的處境與牌位角色再判斷。
                       </div>
                     )}
-                    <div className="rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-3.5 text-[14px] leading-[1.75] text-[var(--text-secondary)]">
+                    <div className="rounded-[3px] bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-3.5 text-[14px] leading-[1.75] text-[var(--text-secondary)]">
                       {scenarioQuiz.scenario}
                     </div>
                     <p className="text-[15.5px] font-serif-editorial font-semibold text-[var(--text-main)] leading-relaxed">
@@ -1709,7 +1709,7 @@ export function AcademyView() {
                             key={key}
                             type="button"
                             onClick={() => handleChooseAnswer(key, isRight, scenarioQuiz.cardId)}
-                            className={`text-left px-3.5 py-3 min-h-[48px] rounded-xl border text-[13.5px] leading-[1.7] transition-all active:scale-[0.99] touch-manipulation flex items-start justify-between gap-2.5 ${cls}`}
+                            className={`text-left px-3.5 py-3 min-h-[48px] rounded-[3px] border text-[13.5px] leading-[1.7] transition-all active:scale-[0.99] touch-manipulation flex items-start justify-between gap-2.5 ${cls}`}
                           >
                             <div className="flex items-start gap-2.5">
                               <span
@@ -1759,7 +1759,7 @@ export function AcademyView() {
                     title={`查閱 ${card.name} 牌典`}
                     className="group w-40 shrink-0 text-center space-y-1.5 touch-manipulation"
                   >
-                    <div className="w-full aspect-[2/3] rounded-xl overflow-hidden bg-[#0e0d0b]">
+                    <div className="w-full aspect-[2/3] rounded-[3px] overflow-hidden bg-[#0e0d0b]">
                       <img
                         src={getTarotArtworkPath(card.id)}
                         alt={card.name}
@@ -1795,7 +1795,7 @@ export function AcademyView() {
                       )}
                     </div>
                     {showHint && !selectedChoice && (
-                      <div className="rounded-xl bg-[#c9a66b]/10 border border-[#c9a66b]/40 px-3 py-2 text-[12.5px] text-[var(--text-secondary)] leading-[1.65]">
+                      <div className="rounded-[3px] bg-[var(--gold-on-dark)]/10 border border-[var(--gold-on-dark)]/40 px-3 py-2 text-[12.5px] text-[var(--text-secondary)] leading-[1.65]">
                         提示線索：仔細觀察《{card.name}》畫面細節，其對應元素為「{card.element}」、星象歸屬為「{card.astro}」。
                       </div>
                     )}
@@ -1830,7 +1830,7 @@ export function AcademyView() {
                             key={key}
                             type="button"
                             onClick={() => handleChooseAnswer(key, isRight, symbolQuiz.cardId)}
-                            className={`text-left px-3.5 py-3 min-h-[48px] rounded-xl border text-[13.5px] leading-[1.7] transition-all active:scale-[0.99] touch-manipulation flex items-start justify-between gap-2.5 ${cls}`}
+                            className={`text-left px-3.5 py-3 min-h-[48px] rounded-[3px] border text-[13.5px] leading-[1.7] transition-all active:scale-[0.99] touch-manipulation flex items-start justify-between gap-2.5 ${cls}`}
                           >
                             <div className="flex items-start gap-2.5">
                               <span
@@ -1883,7 +1883,7 @@ export function AcademyView() {
                     title={`查閱 ${card.name} 牌典`}
                     className="group w-40 shrink-0 text-center space-y-1.5 touch-manipulation"
                   >
-                    <div className="w-full aspect-[2/3] rounded-xl overflow-hidden bg-[#0e0d0b]">
+                    <div className="w-full aspect-[2/3] rounded-[3px] overflow-hidden bg-[#0e0d0b]">
                       <img
                         src={getTarotArtworkPath(card.id)}
                         alt={card.name}
@@ -1937,14 +1937,14 @@ export function AcademyView() {
                       )}
                     </div>
                     {showHint && !selectedChoice && (
-                      <div className="rounded-xl bg-[#c9a66b]/10 border border-[#c9a66b]/40 px-3 py-2 text-[12.5px] text-[var(--text-secondary)] leading-[1.65]">
+                      <div className="rounded-[3px] bg-[var(--gold-on-dark)]/10 border border-[var(--gold-on-dark)]/40 px-3 py-2 text-[12.5px] text-[var(--text-secondary)] leading-[1.65]">
                         {isIntruder
                           ? "提示線索：檢查哪一句犯了「把輔助條件當絕對斷言」「忽略牌位與圖像」或「越過諮詢倫理」的毛病。"
                           : `提示線索：《${card.name}》屬「${card.element}」元素，先對齊牌位語境與原典特質「${card.uprightKeywords.slice(0, 2).join("、")}」。`}
                       </div>
                     )}
                     {activeQ.contextBox && (
-                      <div className="rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-3.5 text-[14px] leading-[1.75] text-[var(--text-secondary)]">
+                      <div className="rounded-[3px] bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-3.5 text-[14px] leading-[1.75] text-[var(--text-secondary)]">
                         {activeQ.contextBox}
                       </div>
                     )}
@@ -1979,7 +1979,7 @@ export function AcademyView() {
                             key={key}
                             type="button"
                             onClick={() => handleChooseAnswer(key, isRight, activeQ.cardId)}
-                            className={`text-left px-3.5 py-3 min-h-[48px] rounded-xl border text-[13.5px] leading-[1.7] transition-all active:scale-[0.99] touch-manipulation flex items-start justify-between gap-2.5 ${cls}`}
+                            className={`text-left px-3.5 py-3 min-h-[48px] rounded-[3px] border text-[13.5px] leading-[1.7] transition-all active:scale-[0.99] touch-manipulation flex items-start justify-between gap-2.5 ${cls}`}
                           >
                             <div className="flex items-start gap-2.5">
                               <span
@@ -2110,7 +2110,7 @@ export function AcademyView() {
                           <img
                             src={getTarotArtworkPath(currentSprintQ.cardId)}
                             alt="考題牌面"
-                            className={`w-36 sm:w-40 aspect-[2/3] rounded-xl object-cover bg-[#0e0d0b] ${
+                            className={`w-36 sm:w-40 aspect-[2/3] rounded-[3px] object-cover bg-[#0e0d0b] ${
                               currentSprintQ.cardReversed ? "rotate-180" : ""
                             }`}
                           />
@@ -2118,7 +2118,7 @@ export function AcademyView() {
                             <img
                               src={getTarotArtworkPath(currentSprintQ.cardBId)}
                               alt="考題第二張牌面"
-                              className={`w-36 sm:w-40 aspect-[2/3] rounded-xl object-cover bg-[#0e0d0b] ${
+                              className={`w-36 sm:w-40 aspect-[2/3] rounded-[3px] object-cover bg-[#0e0d0b] ${
                                 currentSprintQ.cardBReversed ? "rotate-180" : ""
                               }`}
                             />
@@ -2128,7 +2128,7 @@ export function AcademyView() {
 
                       <div className="flex-1 w-full space-y-3">
                         {currentSprintQ.contextBox && (
-                          <div className="rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-3.5 text-[14px] leading-[1.75] text-[var(--text-secondary)]">
+                          <div className="rounded-[3px] bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-3.5 text-[14px] leading-[1.75] text-[var(--text-secondary)]">
                             {currentSprintQ.contextBox}
                           </div>
                         )}
@@ -2163,7 +2163,7 @@ export function AcademyView() {
                                 key={idx}
                                 type="button"
                                 onClick={() => handleSprintAnswer(idx)}
-                                className={`text-left px-3.5 py-3 min-h-[48px] rounded-xl border text-[13.5px] leading-[1.7] transition-all active:scale-[0.99] touch-manipulation flex items-start justify-between gap-2.5 ${cls}`}
+                                className={`text-left px-3.5 py-3 min-h-[48px] rounded-[3px] border text-[13.5px] leading-[1.7] transition-all active:scale-[0.99] touch-manipulation flex items-start justify-between gap-2.5 ${cls}`}
                               >
                                 <div className="flex items-start gap-2.5">
                                   <span
@@ -2186,7 +2186,7 @@ export function AcademyView() {
 
                         {sprintChoice !== null && (
                           <div
-                            className={`rounded-xl border p-4 space-y-3 ${
+                            className={`rounded-[3px] border p-4 space-y-3 ${
                               sprintChoice === currentSprintQ.correctIndex
                                 ? "border-[#3c6e67]/45 bg-[#3c6e67]/8"
                                 : "border-[#b04038]/40 bg-[#b04038]/8"
@@ -2211,7 +2211,7 @@ export function AcademyView() {
                             <button
                               type="button"
                               onClick={handleSprintNext}
-                              className="inline-flex items-center justify-center gap-1.5 px-4 min-h-[42px] rounded-xl bg-[#284664] text-[#f7f2e8] border border-[#c9a66b]/45 text-[13px] font-medium touch-manipulation"
+                              className="inline-flex items-center justify-center gap-1.5 px-4 min-h-[42px] rounded-[3px] bg-[#284664] text-[#f7f2e8] border border-[var(--gold-on-dark)]/45 text-[13px] font-medium touch-manipulation"
                             >
                               {sprintIdx + 1 < sprintQuestions.length
                                 ? "進入下一題"
@@ -2241,9 +2241,9 @@ export function AcademyView() {
 
                     return (
                       <div className="space-y-4 py-2">
-                        <div className="rounded-2xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div className="rounded-[3px] bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
                           <div className="flex items-center gap-4">
-                            <div className="w-16 h-16 rounded-2xl bg-[#284664] text-[#c9a66b] border border-[#c9a66b]/55 flex flex-col items-center justify-center shrink-0">
+                            <div className="w-16 h-16 rounded-[3px] bg-[#284664] text-[var(--gold-on-dark)] border border-[var(--gold-on-dark)]/55 flex flex-col items-center justify-center shrink-0">
                               <Trophy className="w-4 h-4 mb-0.5" />
                               <span className="font-display-latin text-[22px] font-bold leading-none">
                                 {grade}
@@ -2262,7 +2262,7 @@ export function AcademyView() {
                           <button
                             type="button"
                             onClick={handleRestartSprint}
-                            className="inline-flex items-center justify-center gap-1.5 px-4 min-h-[42px] rounded-xl bg-[#284664] text-[#f7f2e8] border border-[#c9a66b]/45 text-[13px] font-medium touch-manipulation shrink-0"
+                            className="inline-flex items-center justify-center gap-1.5 px-4 min-h-[42px] rounded-[3px] bg-[#284664] text-[#f7f2e8] border border-[var(--gold-on-dark)]/45 text-[13px] font-medium touch-manipulation shrink-0"
                           >
                             <RefreshCw className="w-4 h-4" />
                             再挑戰一輪新題組
@@ -2280,7 +2280,7 @@ export function AcademyView() {
                                 return (
                                   <div
                                     key={item.q.uid}
-                                    className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-3.5 flex items-start gap-3"
+                                    className="rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-3.5 flex items-start gap-3"
                                   >
                                     <img
                                       src={getTarotArtworkPath(c.id)}
@@ -2327,16 +2327,16 @@ export function AcademyView() {
       {unlockToast && (() => {
         const r = rarityMeta(unlockToast.rarity);
         return (
-          <div className="fixed bottom-20 sm:bottom-6 right-4 left-4 sm:left-auto sm:w-[340px] z-50 rounded-2xl border border-[#c9a66b]/65 ring-1 ring-[#c9a66b]/30 bg-[#284664] text-[#f7f2e8] p-4 flex items-start gap-3 animate-in fade-in slide-in-from-bottom-4 duration-300">
-            <div className="w-10 h-10 rounded-xl bg-[#c9a66b]/20 border border-[#c9a66b]/55 text-[#c9a66b] flex items-center justify-center shrink-0">
+          <div className="fixed bottom-20 sm:bottom-6 right-4 left-4 sm:left-auto sm:w-[340px] z-50 rounded-[3px] border border-[var(--gold-on-dark)]/65 ring-1 ring-[var(--gold-on-dark)]/30 bg-[#284664] text-[#f7f2e8] p-4 flex items-start gap-3 animate-in fade-in slide-in-from-bottom-4 duration-300">
+            <div className="w-10 h-10 rounded-[3px] bg-[var(--gold-on-dark)]/20 border border-[var(--gold-on-dark)]/55 text-[var(--gold-on-dark)] flex items-center justify-center shrink-0">
               <Trophy className="w-5 h-5" />
             </div>
             <div className="min-w-0 flex-1 space-y-1">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[11px] uppercase tracking-[0.16em] text-[#c9a66b] font-semibold">
+                <span className="text-[11.5px] uppercase tracking-[0.16em] text-[var(--gold-on-dark)] font-semibold">
                   解鎖成就 · {r.label}
                 </span>
-                <span className="text-[11px] font-mono text-[#c9a66b]">
+                <span className="text-[11.5px] font-mono text-[var(--gold-on-dark)]">
                   +{unlockToast.xp} XP
                 </span>
               </div>
@@ -2352,7 +2352,7 @@ export function AcademyView() {
                   setUnlockToast(null);
                   setSection("achievements");
                 }}
-                className="text-[12px] font-medium text-[#c9a66b] hover:underline pt-0.5"
+                className="text-[12px] font-medium text-[var(--gold-on-dark)] hover:underline pt-0.5"
               >
                 前往成就殿堂查看 →
               </button>
@@ -2390,11 +2390,11 @@ function QuizFeedbackBox({
     status === "correct"
       ? "border-[#3c6e67]/45 bg-[#3c6e67]/8"
       : status === "partial"
-        ? "border-[#c9a66b]/60 bg-[#c9a66b]/10"
+        ? "border-[var(--gold-on-dark)]/60 bg-[var(--gold-on-dark)]/10"
         : "border-[#b04038]/40 bg-[#b04038]/8";
 
   return (
-    <div className={`rounded-xl border p-4 space-y-3 ${frameCls}`}>
+    <div className={`rounded-[3px] border p-4 space-y-3 ${frameCls}`}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="inline-flex items-center gap-1.5 text-[13px] font-semibold">
           {status === "correct" && (
@@ -2405,7 +2405,7 @@ function QuizFeedbackBox({
           )}
           {status === "partial" && (
             <>
-              <Award className="w-4 h-4 text-[#9c7838]" />
+              <Award className="w-4 h-4 text-[var(--gold-on-light)]" />
               <span className="text-[#7a5a26] dark:text-[#e3c995]">
                 合理但未全面（不算錯 · 保留連對）
               </span>
@@ -2422,15 +2422,15 @@ function QuizFeedbackBox({
         </div>
 
         {(status === "correct" || status === "partial") && streak >= 2 && (
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#284664] text-[#f7f2e8] border border-[#c9a66b]/45 text-[11px] font-semibold tabular-nums">
-            <Flame className="w-3 h-3 text-[#c9a66b]" />
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#284664] text-[#f7f2e8] border border-[var(--gold-on-dark)]/45 text-[11.5px] font-semibold tabular-nums">
+            <Flame className="w-3 h-3 text-[var(--gold-on-dark)]" />
             連對 {streak} 題
           </span>
         )}
       </div>
 
       {status === "partial" && partialNote && (
-        <div className="text-[12.5px] leading-[1.7] text-[#7a5a26] dark:text-[#e3c995] font-medium border-l-2 border-[#c9a66b] pl-2.5">
+        <div className="text-[12.5px] leading-[1.7] text-[#7a5a26] dark:text-[#e3c995] font-medium border-l-2 border-[var(--gold-on-dark)] pl-2.5">
           {partialNote}
         </div>
       )}
@@ -2446,7 +2446,7 @@ function QuizFeedbackBox({
         <button
           type="button"
           onClick={onNext}
-          className="inline-flex items-center justify-center gap-1.5 px-4 min-h-[40px] rounded-xl bg-[#284664] text-[#f7f2e8] border border-[#c9a66b]/45 text-[13px] font-medium hover:bg-[#315477] transition-colors touch-manipulation"
+          className="inline-flex items-center justify-center gap-1.5 px-4 min-h-[40px] rounded-[3px] bg-[#284664] text-[#f7f2e8] border border-[var(--gold-on-dark)]/45 text-[13px] font-medium hover:bg-[#315477] transition-colors touch-manipulation"
         >
           下一題
           <ArrowRight className="w-4 h-4" />
@@ -2454,7 +2454,7 @@ function QuizFeedbackBox({
         <button
           type="button"
           onClick={onOpenAtlas}
-          className="inline-flex items-center justify-center gap-1.5 px-3.5 min-h-[40px] rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card)] text-[13px] font-medium text-[var(--text-main)] touch-manipulation"
+          className="inline-flex items-center justify-center gap-1.5 px-3.5 min-h-[40px] rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card)] text-[13px] font-medium text-[var(--text-main)] touch-manipulation"
         >
           <BookOpen className="w-3.5 h-3.5 text-[var(--accent-starlight)]" />
           查牌典
@@ -2462,7 +2462,7 @@ function QuizFeedbackBox({
         <button
           type="button"
           onClick={onToggleFavorite}
-          className={`inline-flex items-center justify-center gap-1.5 px-3.5 min-h-[40px] rounded-xl border text-[13px] font-medium touch-manipulation ${
+          className={`inline-flex items-center justify-center gap-1.5 px-3.5 min-h-[40px] rounded-[3px] border text-[13px] font-medium touch-manipulation ${
             isFavorite
               ? "border-[#b04038]/55 bg-[var(--accent-cinnabar-bg)] text-[var(--accent-cinnabar)]"
               : "border-[var(--border-strong)] bg-[var(--bg-card)] text-[var(--text-secondary)]"

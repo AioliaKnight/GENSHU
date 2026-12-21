@@ -91,15 +91,15 @@ export function InteractiveCardFan({
             type="button"
             onClick={handleToggleSound}
             aria-label={soundOn ? "關閉抽牌音效" : "開啟抽牌音效"}
-            className="w-7 h-7 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:border-[#c9a66b]/60 inline-flex items-center justify-center touch-manipulation"
+            className="w-7 h-7 rounded-[4px] border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:border-[var(--gold-on-dark)]/60 inline-flex items-center justify-center touch-manipulation"
           >
-            {soundOn ? <Volume2 className="w-3.5 h-3.5 text-[#c9a66b]" /> : <VolumeX className="w-3.5 h-3.5 text-[var(--text-muted)]" />}
+            {soundOn ? <Volume2 className="w-3.5 h-3.5 text-[var(--gold-on-dark)]" /> : <VolumeX className="w-3.5 h-3.5 text-[var(--text-muted)]" />}
           </button>
           <button
             type="button"
             onClick={triggerShuffle}
             disabled={disabled || shuffling}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[12px] font-medium border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:border-[#c9a66b]/60 disabled:opacity-45 transition-colors touch-manipulation"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] text-[12px] font-medium border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:border-[var(--gold-on-dark)]/60 disabled:opacity-45 transition-colors touch-manipulation"
           >
             <Shuffle className={`w-3.5 h-3.5 ${shuffling ? "animate-spin" : ""}`} />
             洗牌
@@ -112,20 +112,20 @@ export function InteractiveCardFan({
         tabIndex={disabled ? -1 : 0}
         aria-label="扇形塔羅抽牌區（支援左右方向鍵與 Enter 抽牌）"
         onKeyDown={handleKeyDown}
-        className={`relative w-full overflow-x-auto no-scrollbar rounded-2xl border border-[#c9a66b]/30 bg-gradient-to-b from-[var(--bg-reading-well)] via-[var(--bg-card-elevated)]/80 to-[var(--bg-reading-well)] px-3 focus:outline-none focus:ring-2 focus:ring-[#c9a66b]/55 ${
+        className={`relative w-full overflow-x-auto no-scrollbar rounded-[3px] border border-[var(--gold-on-dark)]/30 bg-gradient-to-b from-[var(--bg-reading-well)] via-[var(--bg-card-elevated)]/80 to-[var(--bg-reading-well)] px-3 focus:outline-none focus:ring-2 focus:ring-[var(--gold-on-dark)]/55 ${
           compact ? "pt-6 pb-4" : "pt-8 pb-6"
         }`}
       >
         {/* Subtle Ceremonial Corner Hairlines */}
-        <span aria-hidden="true" className="pointer-events-none absolute top-2.5 left-2.5 w-3 h-3 border-t border-l border-[#c9a66b]/45" />
-        <span aria-hidden="true" className="pointer-events-none absolute top-2.5 right-2.5 w-3 h-3 border-t border-r border-[#c9a66b]/45" />
-        <span aria-hidden="true" className="pointer-events-none absolute bottom-2.5 left-2.5 w-3 h-3 border-b border-l border-[#c9a66b]/45" />
-        <span aria-hidden="true" className="pointer-events-none absolute bottom-2.5 right-2.5 w-3 h-3 border-b border-r border-[#c9a66b]/45" />
+        <span aria-hidden="true" className="pointer-events-none absolute top-2.5 left-2.5 w-3 h-3 border-t border-l border-[var(--gold-on-dark)]/45" />
+        <span aria-hidden="true" className="pointer-events-none absolute top-2.5 right-2.5 w-3 h-3 border-t border-r border-[var(--gold-on-dark)]/45" />
+        <span aria-hidden="true" className="pointer-events-none absolute bottom-2.5 left-2.5 w-3 h-3 border-b border-l border-[var(--gold-on-dark)]/45" />
+        <span aria-hidden="true" className="pointer-events-none absolute bottom-2.5 right-2.5 w-3 h-3 border-b border-r border-[var(--gold-on-dark)]/45" />
         {/* Soft Altar Arc Glow */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-6 bottom-0 h-20 opacity-70"
-          style={{ background: "radial-gradient(ellipse at 50% 100%, rgba(201,166,107,0.22), transparent 72%)" }}
+          style={{ background: "radial-gradient(ellipse at 50% 100%, rgba(223, 199, 154,0.22), transparent 72%)" }}
         />
         <div
           className={`flex items-end justify-center mx-auto ${
@@ -175,7 +175,7 @@ export function InteractiveCardFan({
                 } aspect-[100/171] overflow-hidden bg-[#151412] ${
                   isFocused
                     ? "ring-2 ring-[#d9bb86]"
-                    : "ring-1 ring-[#c9a66b]/40 hover:ring-[#d9bb86]/80"
+                    : "ring-1 ring-[var(--gold-on-dark)]/40 hover:ring-[#d9bb86]/80"
                 }`}
               >
                 <img

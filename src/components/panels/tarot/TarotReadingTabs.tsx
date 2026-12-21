@@ -23,7 +23,7 @@ export function TarotReadingTabs({
     return (
       <div className="space-y-4 animate-tab-enter text-xs">
         {/* Compact 4-Tier Map Banner linking seamlessly to Layer 2 (Pictorial Interaction) */}
-        <div className="rounded-xl px-3.5 py-2.5 surface-card border border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-2 text-[11px]">
+        <div className="rounded-[3px] px-3.5 py-2.5 surface-card border border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-2 text-[11.5px]">
           <div className="text-[var(--text-muted)] leading-relaxed">
             <strong className="tone-gold">四層解牌對照：</strong>
             本頁呈現
@@ -36,14 +36,14 @@ export function TarotReadingTabs({
           <button
             type="button"
             onClick={onOpenPictorialTab}
-            className="px-2.5 py-1 rounded-lg pill-indigo font-bold text-xs cursor-pointer hover:opacity-90 shrink-0"
+            className="px-2.5 py-1 rounded-[4px] pill-indigo font-bold text-xs cursor-pointer hover:opacity-90 shrink-0"
           >
             前往層次二・牌面互動 →
           </button>
         </div>
 
         {/* Tier 1: Waite Original + Golden Dawn Single-Card Correspondences (Applies to ALL 10 Spreads!) */}
-        <div className="rounded-xl p-4 surface-elevated border border-[var(--border-subtle)] space-y-2.5">
+        <div className="rounded-[3px] p-4 surface-elevated border border-[var(--border-subtle)] space-y-2.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="font-serif-editorial font-bold text-sm tone-gold flex items-center gap-1.5">
               <BookOpen className="w-4 h-4" />
@@ -57,7 +57,7 @@ export function TarotReadingTabs({
             {result.cards.map((c) => (
               <div
                 key={c.positionIndex}
-                className="surface-card rounded-xl p-2.5 space-y-1 border border-[var(--border-subtle)]"
+                className="surface-card rounded-[3px] p-2.5 space-y-1 border border-[var(--border-subtle)]"
               >
                 <div className="flex items-center justify-between gap-1">
                   <span className="font-bold truncate">
@@ -86,7 +86,7 @@ export function TarotReadingTabs({
         </div>
 
         {/* Tier 3: Book T Elemental Dignities (Strictly 3-card / Simple Cross / Two-Choice; calm explanation on others!) */}
-        <div className="rounded-xl p-4 antique-frame space-y-3">
+        <div className="rounded-[3px] p-4 antique-frame space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <div className="font-serif-editorial font-bold text-sm tone-indigo flex items-center gap-1.5">
@@ -94,7 +94,7 @@ export function TarotReadingTabs({
                 層次三｜黃金黎明《Book T》・元素尊貴鄰牌夾擊
               </div>
               {result.elementalDignityNote && (
-                <p className="text-[11px] text-[var(--text-muted)] mt-0.5 leading-relaxed">
+                <p className="text-[11.5px] text-[var(--text-muted)] mt-0.5 leading-relaxed">
                   {result.elementalDignityNote}
                 </p>
               )}
@@ -128,7 +128,7 @@ export function TarotReadingTabs({
                   return (
                     <div
                       key={pIdx}
-                      className={`surface-elevated rounded-xl p-3.5 space-y-2 border border-[var(--border-subtle)] ${
+                      className={`surface-elevated rounded-[3px] p-3.5 space-y-2 border border-[var(--border-subtle)] ${
                         result.elementalDignityPaths!.length === 1 ? "md:col-span-2" : ""
                       }`}
                     >
@@ -138,7 +138,7 @@ export function TarotReadingTabs({
                           {path.dignityLevel}
                         </span>
                       </div>
-                      <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+                      <div className="flex flex-wrap items-center gap-1.5 text-[11.5px]">
                         <span className="px-2 py-0.5 rounded surface-card text-[var(--text-muted)]">
                           護衛：{path.leftLabel}
                         </span>
@@ -165,7 +165,7 @@ export function TarotReadingTabs({
         </div>
 
         {/* Tier 4: Modern Whole-Spread Element Stats + Missing Elements + East-West Extension */}
-        <div className="rounded-xl p-4 surface-elevated border border-[var(--border-subtle)] space-y-3">
+        <div className="rounded-[3px] p-4 surface-elevated border border-[var(--border-subtle)] space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="font-serif-editorial font-bold text-sm tone-gold">
               層次四｜現代心理全陣元素統計 × 缺失平衡 × 東西五行延伸
@@ -182,7 +182,7 @@ export function TarotReadingTabs({
               return (
                 <div
                   key={el}
-                  className="surface-card rounded-xl p-2.5 space-y-1.5 border border-[var(--border-subtle)]"
+                  className="surface-card rounded-[3px] p-2.5 space-y-1.5 border border-[var(--border-subtle)]"
                 >
                   <div className="flex items-center justify-between">
                     <span className="font-bold">
@@ -207,7 +207,7 @@ export function TarotReadingTabs({
           {result.missingElementsReport && (
             <div className="space-y-2.5 pt-1">
               <div
-                className={`text-[11px] px-3 py-2 rounded-xl ${
+                className={`text-[11.5px] px-3 py-2 rounded-[3px] ${
                   result.missingElementsReport.isSignificant
                     ? "pill-gold font-semibold"
                     : "surface-card text-[var(--text-muted)]"
@@ -217,7 +217,7 @@ export function TarotReadingTabs({
               </div>
 
               {result.missingElementsReport.allBalancedNote ? (
-                <div className="rounded-xl p-3 pill-jade font-semibold">
+                <div className="rounded-[3px] p-3 pill-jade font-semibold">
                   ✦ {result.missingElementsReport.allBalancedNote}
                 </div>
               ) : (
@@ -225,7 +225,7 @@ export function TarotReadingTabs({
                   {result.missingElementsReport.missingItems.map((m) => (
                     <div
                       key={m.element}
-                      className="surface-card rounded-xl p-3 space-y-1.5 border border-[var(--border-subtle)]"
+                      className="surface-card rounded-[3px] p-3 space-y-1.5 border border-[var(--border-subtle)]"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <span className="font-bold tone-cinnabar">缺席【{m.suitLabel}】</span>
@@ -237,7 +237,7 @@ export function TarotReadingTabs({
                         <strong className="tone-gold">核心盲點：</strong>
                         {m.blindSpot}
                       </div>
-                      <p className="text-[11px] tone-jade leading-relaxed font-medium">
+                      <p className="text-[11.5px] tone-jade leading-relaxed font-medium">
                         ▸ 平衡補氣：{m.rebalanceAction}
                       </p>
                     </div>
@@ -248,7 +248,7 @@ export function TarotReadingTabs({
           )}
 
           {/* Modern East-West Five-Elements Extension */}
-          <div className="rounded-xl px-3.5 py-3 surface-card border-l-3 border-[var(--accent-cyan)] space-y-1">
+          <div className="rounded-[3px] px-3.5 py-3 surface-card border-l-3 border-[var(--accent-cyan)] space-y-1">
             <div className="flex items-center justify-between gap-2 flex-wrap">
               <span className="font-bold tone-indigo">東西五行延伸參考</span>
               <span className="text-[11.5px] px-2 py-0.5 rounded-full pill-indigo font-semibold">
@@ -282,13 +282,13 @@ export function TarotReadingTabs({
                   ["⑤ 回響", result.narrativeArc.echo, "pill-gold"],
                 ] as const
               ).map(([title, body, badge]) => (
-                <div key={title} className="surface-elevated rounded-xl p-3 space-y-1.5">
+                <div key={title} className="surface-elevated rounded-[3px] p-3 space-y-1.5">
                   <span
                     className={`inline-block text-[11.5px] px-2 py-0.5 rounded-full font-bold ${badge}`}
                   >
                     {title}
                   </span>
-                  <p className="text-[11px] leading-relaxed text-[var(--text-main)]/90">{body}</p>
+                  <p className="text-[11.5px] leading-relaxed text-[var(--text-main)]/90">{body}</p>
                 </div>
               ))}
             </div>
@@ -311,7 +311,7 @@ export function TarotReadingTabs({
                     ? "pill-gold"
                     : "pill-indigo";
                 return (
-                  <div key={rIdx} className="surface-elevated rounded-xl p-3 space-y-1">
+                  <div key={rIdx} className="surface-elevated rounded-[3px] p-3 space-y-1">
                     <div className="flex items-center justify-between gap-2 flex-wrap">
                       <span className="font-bold text-[var(--text-main)]">
                         {rel.cardsLabel}
@@ -324,7 +324,7 @@ export function TarotReadingTabs({
                       </span>
                     </div>
                     <div className="text-xs tone-gold font-semibold">依據：{rel.basis}</div>
-                    <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">
+                    <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
                       {rel.insight}
                     </p>
                   </div>
@@ -336,7 +336,7 @@ export function TarotReadingTabs({
 
         {/* Spread-Wide Visual Motif Echoes & Carl Jung Psychological Axis */}
         {result.visualArchetypeSynthesis && (
-          <div className="surface-elevated rounded-xl p-4 space-y-3 border border-[var(--border-subtle)]">
+          <div className="surface-elevated rounded-[3px] p-4 space-y-3 border border-[var(--border-subtle)]">
             <div className="flex items-center justify-between gap-2 flex-wrap">
               <div className="font-bold tone-indigo flex items-center gap-1.5">
                 <Compass className="w-3.5 h-3.5" />
@@ -351,8 +351,8 @@ export function TarotReadingTabs({
               {result.visualArchetypeSynthesis.colorAtmosphereNote}
             </p>
 
-            <div className="surface-card rounded-xl p-3 border-l-3 border-[var(--accent-cyan)] space-y-2">
-              <div className="font-bold tone-indigo text-[11px]">榮格原型互動對話</div>
+            <div className="surface-card rounded-[3px] p-3 border-l-3 border-[var(--accent-cyan)] space-y-2">
+              <div className="font-bold tone-indigo text-[11.5px]">榮格原型互動對話</div>
               <p className="text-[11.5px] leading-relaxed text-[var(--text-main)]/92">
                 {result.visualArchetypeSynthesis.archetypeDialogue}
               </p>
@@ -370,12 +370,12 @@ export function TarotReadingTabs({
 
             {result.visualArchetypeSynthesis.recurringMotifs.length > 0 && (
               <div className="space-y-1.5">
-                <div className="text-[11px] font-bold tone-gold">跨牌重複視覺意象共鳴</div>
+                <div className="text-[11.5px] font-bold tone-gold">跨牌重複視覺意象共鳴</div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
                   {result.visualArchetypeSynthesis.recurringMotifs.map((m) => (
                     <div
                       key={m.motif}
-                      className="surface-card rounded-xl p-2.5 border border-[var(--border-subtle)] space-y-1"
+                      className="surface-card rounded-[3px] p-2.5 border border-[var(--border-subtle)] space-y-1"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <span className="font-bold tone-cinnabar">✦ {m.motif}</span>
@@ -383,7 +383,7 @@ export function TarotReadingTabs({
                           共鳴 ×{m.count}（{m.cards.join("、")}）
                         </span>
                       </div>
-                      <p className="text-[11px] leading-relaxed text-[var(--text-muted)]">
+                      <p className="text-[11.5px] leading-relaxed text-[var(--text-muted)]">
                         {m.insight}
                       </p>
                     </div>
@@ -396,7 +396,7 @@ export function TarotReadingTabs({
 
         {/* 1-10 Minor Arcana Numerological Lifecycle Progression (King7D / julianduque inspired) */}
         {result.numerologyProgression && (
-          <div className="surface-elevated rounded-xl p-4 space-y-2.5 border border-[var(--border-subtle)]">
+          <div className="surface-elevated rounded-[3px] p-4 space-y-2.5 border border-[var(--border-subtle)]">
             <div className="flex items-center justify-between gap-2 flex-wrap">
               <div className="font-bold tone-gold">小牌 1–10 數字生命週期進程</div>
               <span className="text-xs px-2.5 py-0.5 rounded-full pill-gold font-bold">
@@ -419,7 +419,7 @@ export function TarotReadingTabs({
               ).map(([lbl, cnt, cls]) => (
                 <div
                   key={lbl}
-                  className={`rounded-lg px-2 py-1.5 ${
+                  className={`rounded-[4px] px-2 py-1.5 ${
                     cnt > 0 ? `${cls} font-bold` : "surface-card text-[var(--text-muted)] opacity-60"
                   }`}
                 >
@@ -436,7 +436,7 @@ export function TarotReadingTabs({
             {result.numerologyPatterns.map((pat, i) => (
               <div
                 key={i}
-                className="rounded-xl px-3.5 py-2 pill-gold text-xs leading-relaxed font-medium"
+                className="rounded-[3px] px-3.5 py-2 pill-gold text-xs leading-relaxed font-medium"
               >
                 ✦ {pat}
               </div>
@@ -449,7 +449,7 @@ export function TarotReadingTabs({
 
   return (
     <div className="space-y-3 animate-tab-enter text-xs">
-      <p className="text-[11.5px] leading-relaxed text-[var(--text-muted)] surface-elevated rounded-xl px-3.5 py-2.5">
+      <p className="text-[11.5px] leading-relaxed text-[var(--text-muted)] surface-elevated rounded-[3px] px-3.5 py-2.5">
         <strong className="tone-gold mr-1">輔助說明：</strong>
         {result.auxiliaryRoleNote ||
           "「隱藏牌」就像桌子底下的背景音樂，代表潛意識顧慮或次要氛圍；僅佔 ≤15% 輔助權重，絕不推翻主牌陣本身的好壞與勝負結論。"}
@@ -457,7 +457,7 @@ export function TarotReadingTabs({
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
         {result.shadowCard && (
-          <div className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] flex items-start gap-3.5">
+          <div className="surface-elevated rounded-[3px] p-3.5 border border-[var(--border-subtle)] flex items-start gap-3.5">
             <button
               type="button"
               onClick={() =>
@@ -467,7 +467,7 @@ export function TarotReadingTabs({
                   subtitle: `牌底隱藏暗牌（低權重輔助背景）· ${result.shadowCard!.element}象`,
                 })
               }
-              className="w-20 sm:w-22 aspect-[2/3] rounded-lg overflow-hidden bg-[#0e0d0b] shrink-0 cursor-pointer"
+              className="w-20 sm:w-22 aspect-[2/3] rounded-[4px] overflow-hidden bg-[#0e0d0b] shrink-0 cursor-pointer"
             >
               <img
                 src={getTarotArtworkPath(result.shadowCard.cardId)}
@@ -484,7 +484,7 @@ export function TarotReadingTabs({
               <div className="font-serif-editorial font-bold text-sm">
                 {result.shadowCard.roman}. {result.shadowCard.name}
               </div>
-              <p className="text-[11px] leading-relaxed text-[var(--text-muted)]">
+              <p className="text-[11.5px] leading-relaxed text-[var(--text-muted)]">
                 <strong className="text-[var(--text-main)]">白話定位：</strong>
                 藏在幕後的潛意識顧慮或次要環境底色——「
                 {result.shadowCard.keywords.slice(0, 2).join("、")}」。
@@ -495,7 +495,7 @@ export function TarotReadingTabs({
         )}
 
         {result.quintessenceCard && (
-          <div className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] flex items-start gap-3.5">
+          <div className="surface-elevated rounded-[3px] p-3.5 border border-[var(--border-subtle)] flex items-start gap-3.5">
             <button
               type="button"
               onClick={() =>
@@ -505,7 +505,7 @@ export function TarotReadingTabs({
                   subtitle: `靈數精髓心法牌（Mary K. Greer 1984 縮算法 · 總數 ${result.quintessenceCard!.sumTotal}）`,
                 })
               }
-              className="w-20 sm:w-22 aspect-[2/3] rounded-lg overflow-hidden bg-[#0e0d0b] shrink-0 cursor-pointer"
+              className="w-20 sm:w-22 aspect-[2/3] rounded-[4px] overflow-hidden bg-[#0e0d0b] shrink-0 cursor-pointer"
             >
               <img
                 src={getTarotArtworkPath(result.quintessenceCard.cardId)}
@@ -525,7 +525,7 @@ export function TarotReadingTabs({
                   總數 {result.quintessenceCard.sumTotal} 縮算
                 </span>
               </div>
-              <p className="text-[11px] leading-relaxed text-[var(--text-muted)]">
+              <p className="text-[11.5px] leading-relaxed text-[var(--text-muted)]">
                 <strong className="text-[var(--text-main)]">白話定位：</strong>
                 依主牌數字加總提煉出的處世心法（非實體抽牌位），供作收尾溫和提醒：
                 {result.quintessenceCard.meaning}

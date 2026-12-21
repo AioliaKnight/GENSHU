@@ -23,7 +23,7 @@ export function TarotLineageDialog({ open, onOpenChange }: TarotLineageDialogPro
     >
       <div className="p-4 sm:p-5 space-y-4 text-xs leading-relaxed">
         {/* 1. Decision Weight Bar (Visual Hierarchy at a Glance) */}
-        <div className="rounded-xl p-3.5 antique-frame space-y-2.5">
+        <div className="rounded-[3px] p-3.5 antique-frame space-y-2.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="font-serif-editorial font-bold text-sm tone-cinnabar flex items-center gap-1.5">
               <Scale className="w-4 h-4" />
@@ -45,20 +45,20 @@ export function TarotLineageDialog({ open, onOpenChange }: TarotLineageDialogPro
               title="牌底暗牌與靈數精髓（≤15% 輔助）"
             />
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px]">
-            <div className="surface-card rounded-xl px-2.5 py-2 border border-[var(--border-subtle)]">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11.5px]">
+            <div className="surface-card rounded-[3px] px-2.5 py-2 border border-[var(--border-subtle)]">
               <div className="font-bold tone-cinnabar">主牌陣核心定調（≥85%）</div>
               <p className="text-[var(--text-muted)] text-xs mt-0.5">
                 牌位正逆位、終局主牌與是非傾向皆以主牌陣本身為唯一主軸。
               </p>
             </div>
-            <div className="surface-card rounded-xl px-2.5 py-2 border border-[var(--border-subtle)]">
+            <div className="surface-card rounded-[3px] px-2.5 py-2 border border-[var(--border-subtle)]">
               <div className="font-bold tone-gold">隱藏暗牌與靈數（≤15%）</div>
               <p className="text-[var(--text-muted)] text-xs mt-0.5">
                 如同背景配樂，僅補充潛意識氛圍，絕不翻轉主牌陣的核心能量狀態結論。
               </p>
             </div>
-            <div className="surface-card rounded-xl px-2.5 py-2 border border-[var(--border-subtle)]">
+            <div className="surface-card rounded-[3px] px-2.5 py-2 border border-[var(--border-subtle)]">
               <div className="font-bold tone-indigo">補牌紀律（嚴格 ≤1 張）</div>
               <p className="text-[var(--text-muted)] text-xs mt-0.5">
                 從同一副剩餘牌堆最多補抽 1 張，杜絕反覆重抽的確認偏誤。
@@ -115,8 +115,8 @@ export function TarotLineageDialog({ open, onOpenChange }: TarotLineageDialogPro
         </div>
 
         {/* 3. Ritual Integrity & Verified Sources */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-[11px]">
-          <div className="surface-card rounded-xl p-3 border border-[var(--border-subtle)] space-y-1">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-[11.5px]">
+          <div className="surface-card rounded-[3px] p-3 border border-[var(--border-subtle)] space-y-1">
             <div className="font-bold text-[var(--text-main)]">✦ 抽牌與逆位實務規範</div>
             <ul className="space-y-1 text-[var(--text-muted)] list-disc pl-4">
               <li>採用加密亂數 Fisher-Yates 全 78 張洗牌＋三疊切牌（亦支援實體牌手動入陣）。</li>
@@ -124,7 +124,7 @@ export function TarotLineageDialog({ open, onOpenChange }: TarotLineageDialogPro
               <li>所有直斷皆採「優勢明講 × 風險直說 × 具體行動」中立立場。</li>
             </ul>
           </div>
-          <div className="surface-card rounded-xl p-3 border border-[var(--border-subtle)] space-y-1">
+          <div className="surface-card rounded-[3px] p-3 border border-[var(--border-subtle)] space-y-1">
             <div className="font-bold text-[var(--text-main)]">✦ 古典書目與原型考證</div>
             <ul className="space-y-1 text-[var(--text-muted)] list-disc pl-4">
               <li>A.E. Waite《The Pictorial Key to the Tarot (1910)》</li>
@@ -138,7 +138,7 @@ export function TarotLineageDialog({ open, onOpenChange }: TarotLineageDialogPro
         <button
           type="button"
           onClick={() => onOpenChange(false)}
-          className="w-full min-h-[42px] rounded-xl btn-imperial font-bold cursor-pointer active:scale-[0.98]"
+          className="w-full min-h-[42px] rounded-[3px] btn-imperial font-bold cursor-pointer active:scale-[0.98]"
         >
           清楚了，返回解牌
         </button>

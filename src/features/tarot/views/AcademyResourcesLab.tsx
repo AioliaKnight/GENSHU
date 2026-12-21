@@ -38,7 +38,7 @@ export function RwsSymbolMotifsSection() {
     TAROT_78_DECK.find((c) => c.id === id)?.name ?? id;
 
   return (
-    <section className="surface-card rounded-2xl p-4 sm:p-5 space-y-3.5">
+    <section className="surface-card rounded-[3px] p-4 sm:p-5 space-y-3.5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <div className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-[var(--accent-starlight)]">
@@ -49,21 +49,21 @@ export function RwsSymbolMotifsSection() {
             八大跨牌高頻象徵符號
           </h3>
         </div>
-        <span className="tag-slip text-[11px]">看懂畫作就能免死背</span>
+        <span className="tag-slip text-[11.5px]">看懂畫作就能免死背</span>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
         {RWS_SYMBOL_MOTIFS.map((motif) => (
           <div
             key={motif.id}
-            className="rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-3.5 space-y-2.5 flex flex-col justify-between"
+            className="rounded-[3px] bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-3.5 space-y-2.5 flex flex-col justify-between"
           >
             <div className="space-y-1.5">
               <div className="flex items-baseline justify-between gap-2">
                 <h4 className="text-[14.5px] font-semibold text-[var(--text-main)]">
                   {motif.title}
                 </h4>
-                <span className="text-[11px] font-display-latin text-[var(--text-muted)] shrink-0">
+                <span className="text-[11.5px] font-display-latin text-[var(--text-muted)] shrink-0">
                   {motif.enTitle}
                 </span>
               </div>
@@ -90,7 +90,7 @@ export function RwsSymbolMotifsSection() {
                       className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
                     />
                   </div>
-                  <span className="text-[11px] font-medium text-[var(--text-secondary)] group-hover:text-[var(--accent-starlight)] leading-tight truncate max-w-full">
+                  <span className="text-[11.5px] font-medium text-[var(--text-secondary)] group-hover:text-[var(--accent-starlight)] leading-tight truncate max-w-full">
                     {getCardName(cardId)}
                   </span>
                 </button>
@@ -158,7 +158,7 @@ export function TarotBirthCardLab() {
   }, [profile]);
 
   return (
-    <section className="surface-card rounded-2xl p-4 sm:p-5 space-y-4">
+    <section className="surface-card rounded-[3px] p-4 sm:p-5 space-y-4">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <div className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-[var(--accent-starlight)]">
@@ -183,14 +183,14 @@ export function TarotBirthCardLab() {
             min="1920-01-01"
             max={maxIsoDate || undefined}
             onChange={(e) => setBirthDate(e.target.value)}
-            className="min-h-[42px] px-3 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-reading-well)] text-[16px] sm:text-[14px] text-[var(--text-main)] font-mono focus:outline-none focus:border-[var(--accent-starlight)]"
+            className="min-h-[42px] px-3 rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-reading-well)] text-[16px] sm:text-[14px] text-[var(--text-main)] font-mono focus:outline-none focus:border-[var(--accent-starlight)]"
           />
         </label>
       </div>
 
       {profile && (
         <div className="space-y-3">
-          <div className="text-[12px] font-mono text-[var(--text-muted)] bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] rounded-xl px-3 py-2">
+          <div className="text-[12px] font-mono text-[var(--text-muted)] bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] rounded-[3px] px-3 py-2">
             推算脈絡：{profile.formulaNote}
           </div>
 
@@ -206,9 +206,9 @@ export function TarotBirthCardLab() {
                   key={`${slot.role}-${slot.cardId}`}
                   type="button"
                   onClick={() => openAtlasCard(card.id)}
-                  className="group text-left rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] hover:border-[var(--accent-starlight)] p-3.5 flex items-start gap-3 transition-colors touch-manipulation"
+                  className="group text-left rounded-[3px] bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] hover:border-[var(--accent-starlight)] p-3.5 flex items-start gap-3 transition-colors touch-manipulation"
                 >
-                  <div className="w-[64px] aspect-[2/3] rounded-lg overflow-hidden bg-[#0e0d0b] shrink-0">
+                  <div className="w-[64px] aspect-[2/3] rounded-[4px] overflow-hidden bg-[#0e0d0b] shrink-0">
                     <img
                       src={getTarotArtworkPath(card.id)}
                       alt={card.name}
@@ -216,7 +216,7 @@ export function TarotBirthCardLab() {
                     />
                   </div>
                   <div className="min-w-0 flex-1 space-y-1">
-                    <span className="pill-gold text-[10.5px] inline-block">
+                    <span className="pill-gold text-[11.5px] inline-block">
                       {slot.role}
                     </span>
                     <div className="text-[14.5px] font-serif-editorial font-semibold text-[var(--text-main)] leading-snug">
@@ -267,7 +267,7 @@ export function AcademyStudyResourcesSection({
   return (
     <div className="space-y-4">
       {/* Interactive Question Reframing Coach (Before -> After) */}
-      <section className="surface-card rounded-2xl p-4 sm:p-5 space-y-3.5">
+      <section className="surface-card rounded-[3px] p-4 sm:p-5 space-y-3.5">
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div>
             <div className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-[var(--accent-starlight)]">
@@ -291,9 +291,9 @@ export function AcademyStudyResourcesSection({
                 key={item.id}
                 type="button"
                 onClick={() => setActiveReframeId(item.id)}
-                className={`px-3 py-1.5 rounded-xl text-[12px] font-medium border transition-colors touch-manipulation ${
+                className={`px-3 py-1.5 rounded-[3px] text-[12px] font-medium border transition-colors touch-manipulation ${
                   active
-                    ? "bg-[#284664] text-[#f7f2e8] border-[#c9a66b]/45"
+                    ? "bg-[#284664] text-[#f7f2e8] border-[var(--gold-on-dark)]/45"
                     : "bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
                 }`}
               >
@@ -304,7 +304,7 @@ export function AcademyStudyResourcesSection({
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-          <div className="rounded-xl bg-[#b04038]/6 border border-[#b04038]/25 p-3.5 space-y-1.5">
+          <div className="rounded-[3px] bg-[#b04038]/6 border border-[#b04038]/25 p-3.5 space-y-1.5">
             <div className="text-[11.5px] font-semibold text-[#b04038]">
               較不建議的問法（被動／封閉）
             </div>
@@ -316,13 +316,13 @@ export function AcademyStudyResourcesSection({
             </p>
           </div>
 
-          <div className="rounded-xl bg-[#3c6e67]/8 border border-[#3c6e67]/35 p-3.5 space-y-2 flex flex-col justify-between">
+          <div className="rounded-[3px] bg-[#3c6e67]/8 border border-[#3c6e67]/35 p-3.5 space-y-2 flex flex-col justify-between">
             <div className="space-y-1.5">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-[11.5px] font-semibold text-[#3c6e67]">
                   推薦改寫（以我為主詞 · 具時間軸）
                 </span>
-                <span className="pill-gold text-[10.5px]">{activeReframe.spreadLabel}</span>
+                <span className="pill-gold text-[11.5px]">{activeReframe.spreadLabel}</span>
               </div>
               <p className="text-[14px] font-semibold text-[var(--text-main)] leading-[1.65]">
                 「{activeReframe.afterQuestion}」
@@ -337,7 +337,7 @@ export function AcademyStudyResourcesSection({
               onClick={() =>
                 launchQuickDivination(activeReframe.spreadId, activeReframe.afterQuestion)
               }
-              className="inline-flex items-center justify-center gap-1.5 px-3.5 min-h-[38px] rounded-xl bg-[#284664] text-[#f7f2e8] border border-[#c9a66b]/45 text-[12.5px] font-medium hover:bg-[#315477] transition-colors touch-manipulation"
+              className="inline-flex items-center justify-center gap-1.5 px-3.5 min-h-[38px] rounded-[3px] bg-[#284664] text-[#f7f2e8] border border-[var(--gold-on-dark)]/45 text-[12.5px] font-medium hover:bg-[#315477] transition-colors touch-manipulation"
             >
               直接用這個好問題開牌（{activeReframe.spreadLabel}）
               <ArrowRight className="w-3.5 h-3.5" />
@@ -347,7 +347,7 @@ export function AcademyStudyResourcesSection({
       </section>
 
       {/* 5-Step Practical Reading Protocol */}
-      <section className="surface-card rounded-2xl p-4 sm:p-5 space-y-3.5">
+      <section className="surface-card rounded-[3px] p-4 sm:p-5 space-y-3.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h3 className="text-[15.5px] font-serif-editorial font-semibold text-[var(--text-main)]">
@@ -370,7 +370,7 @@ export function AcademyStudyResourcesSection({
                 key={item.step}
                 type="button"
                 onClick={() => toggleStep(item.step)}
-                className={`w-full text-left rounded-xl p-3.5 border transition-colors flex items-start gap-3 touch-manipulation ${
+                className={`w-full text-left rounded-[3px] p-3.5 border transition-colors flex items-start gap-3 touch-manipulation ${
                   done
                     ? "bg-[#3c6e67]/8 border-[#3c6e67]/40"
                     : "bg-[var(--bg-reading-well)] border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
@@ -385,7 +385,7 @@ export function AcademyStudyResourcesSection({
                 </span>
                 <div className="min-w-0 flex-1 space-y-0.5">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-[11px] font-mono font-semibold text-[#c9a66b] bg-[#284664] px-1.5 py-0.5 rounded">
+                    <span className="text-[11.5px] font-mono font-semibold text-[var(--gold-on-dark)] bg-[#284664] px-1.5 py-0.5 rounded">
                       STEP {item.step}
                     </span>
                     <span className="text-[14px] font-semibold text-[var(--text-main)]">
@@ -406,7 +406,7 @@ export function AcademyStudyResourcesSection({
       </section>
 
       {/* 4-Stage Learning Roadmap */}
-      <section className="surface-card rounded-2xl p-4 sm:p-5 space-y-3.5">
+      <section className="surface-card rounded-[3px] p-4 sm:p-5 space-y-3.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <GraduationCap className="w-4 h-4 text-[var(--accent-gold)] shrink-0" />
@@ -414,18 +414,18 @@ export function AcademyStudyResourcesSection({
               四階塔羅進修路線圖（從入門到認證大師）
             </h3>
           </div>
-          <span className="tag-slip text-[11px]">直連學院各實戰模組</span>
+          <span className="tag-slip text-[11.5px]">直連學院各實戰模組</span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {ACADEMY_LEARNING_ROADMAP.map((stage) => (
             <div
               key={stage.stage}
-              className="rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-4 flex flex-col justify-between gap-3"
+              className="rounded-[3px] bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-4 flex flex-col justify-between gap-3"
             >
               <div className="space-y-2">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[11px] font-mono font-semibold text-[#c9a66b] bg-[#284664] px-2 py-0.5 rounded">
+                  <span className="text-[11.5px] font-mono font-semibold text-[var(--gold-on-dark)] bg-[#284664] px-2 py-0.5 rounded">
                     {stage.stage}
                   </span>
                   <span className="text-[11.5px] text-[var(--text-muted)]">
@@ -454,7 +454,7 @@ export function AcademyStudyResourcesSection({
               <button
                 type="button"
                 onClick={() => onJumpSection(stage.targetSection)}
-                className="inline-flex items-center justify-center gap-1.5 px-3.5 min-h-[40px] rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card)] text-[12.5px] font-medium text-[var(--text-main)] hover:border-[var(--accent-starlight)] hover:text-[var(--accent-starlight)] transition-colors touch-manipulation"
+                className="inline-flex items-center justify-center gap-1.5 px-3.5 min-h-[40px] rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card)] text-[12.5px] font-medium text-[var(--text-main)] hover:border-[var(--accent-starlight)] hover:text-[var(--accent-starlight)] transition-colors touch-manipulation"
               >
                 {stage.actionLabel}
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -465,7 +465,7 @@ export function AcademyStudyResourcesSection({
       </section>
 
       {/* Curated Classical Bibliography */}
-      <section className="surface-card rounded-2xl p-4 sm:p-5 space-y-4">
+      <section className="surface-card rounded-[3px] p-4 sm:p-5 space-y-4">
         <div>
           <div className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-[var(--accent-starlight)]">
             <Library className="w-3.5 h-3.5" />
@@ -483,14 +483,14 @@ export function AcademyStudyResourcesSection({
           {filteredResources.map((res) => (
             <div
               key={res.id}
-              className="rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-4 flex flex-col justify-between gap-2.5"
+              className="rounded-[3px] bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-4 flex flex-col justify-between gap-2.5"
             >
               <div className="space-y-1.5">
                 <div className="flex flex-wrap items-center justify-between gap-1.5">
-                  <span className="text-[11px] font-medium px-2 py-0.5 rounded-md pill-gold">
+                  <span className="text-[11.5px] font-medium px-2 py-0.5 rounded-md pill-gold">
                     {res.tier}
                   </span>
-                  <span className="inline-flex items-center gap-1 text-[11px] text-[var(--text-muted)] truncate max-w-[220px]">
+                  <span className="inline-flex items-center gap-1 text-[11.5px] text-[var(--text-muted)] truncate max-w-[220px]">
                     <BookMarked className="w-3 h-3 shrink-0" />
                     {res.authorOrRepo}
                   </span>

@@ -70,13 +70,13 @@ export function QuickYesNoOracleCard() {
       ? "bg-[#3c6e67] text-[#f7f2e8]"
       : polarity === "no"
         ? "bg-[#b04038] text-[#f7f2e8]"
-        : "bg-[#c9a66b] text-[#1f1c18]";
+        : "bg-[var(--gold-on-dark)] text-[#1f1c18]";
 
   return (
-    <section className="surface-card rounded-2xl p-4 sm:p-5 space-y-3.5">
+    <section className="surface-card rounded-[3px] p-4 sm:p-5 space-y-3.5">
       <div className="flex items-center justify-between gap-2">
         <div>
-          <div className="flex items-center gap-1.5 text-[11px] uppercase tracking-[0.16em] font-display-latin text-[#c9a66b] font-semibold">
+          <div className="flex items-center gap-1.5 text-[11.5px] uppercase tracking-[0.16em] font-display-latin text-[var(--gold-on-dark)] font-semibold">
             <Compass className="w-3.5 h-3.5" />
             QUICK YES / NO ORACLE
           </div>
@@ -88,7 +88,7 @@ export function QuickYesNoOracleCard() {
           <button
             type="button"
             onClick={handleQuickDraw}
-            className="inline-flex items-center gap-1 px-2.5 h-8 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[12px] text-[var(--text-secondary)] hover:text-[var(--text-main)] touch-manipulation"
+            className="inline-flex items-center gap-1 px-2.5 h-8 rounded-[4px] border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[12px] text-[var(--text-secondary)] hover:text-[var(--text-main)] touch-manipulation"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             重抽
@@ -102,14 +102,14 @@ export function QuickYesNoOracleCard() {
           value={question}
           onChange={(e) => setQuestion(e.target.value)}
           placeholder="心中默念一個是非問題（例：這週適合主動提出提案嗎？）"
-          className="flex-1 h-10 px-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[16px] sm:text-[14px] text-[var(--text-main)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[#284664]"
+          className="flex-1 h-10 px-3 rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[16px] sm:text-[14px] text-[var(--text-main)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[#284664]"
         />
         <button
           type="button"
           onClick={handleQuickDraw}
-          className="inline-flex items-center justify-center gap-1.5 px-4 h-10 rounded-xl bg-[#284664] hover:bg-[#315477] text-[#f7f2e8] text-[13px] font-medium shrink-0 transition-colors touch-manipulation"
+          className="inline-flex items-center justify-center gap-1.5 px-4 h-10 rounded-[3px] bg-[#284664] hover:bg-[#315477] text-[#f7f2e8] text-[13px] font-medium shrink-0 transition-colors touch-manipulation"
         >
-          <Sparkles className="w-3.5 h-3.5 text-[#c9a66b]" />
+          <Sparkles className="w-3.5 h-3.5 text-[var(--gold-on-dark)]" />
           直覺抽一張
         </button>
       </div>
@@ -128,7 +128,7 @@ export function QuickYesNoOracleCard() {
       )}
 
       {drawn && meta && polarity && (
-        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] p-3.5 flex flex-col sm:flex-row gap-3.5 items-start">
+        <div className="rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] p-3.5 flex flex-col sm:flex-row gap-3.5 items-start">
           <button
             type="button"
             onClick={() => openAtlasCard(drawn.card.id)}
@@ -137,7 +137,7 @@ export function QuickYesNoOracleCard() {
             <img
               src={getTarotArtworkPath(drawn.card.id)}
               alt={drawn.card.name}
-              className={`w-full aspect-[2/3] rounded-lg object-cover bg-[#0e0d0b] transition-transform duration-200 group-hover:scale-[1.03] ${
+              className={`w-full aspect-[2/3] rounded-[4px] object-cover bg-[#0e0d0b] transition-transform duration-200 group-hover:scale-[1.03] ${
                 drawn.reversed ? "rotate-180" : ""
               }`}
             />
@@ -171,7 +171,7 @@ export function QuickYesNoOracleCard() {
                 type="button"
                 onClick={handleSave}
                 disabled={saved}
-                className={`inline-flex items-center gap-1 px-3 h-8 rounded-lg text-[12px] font-medium transition-colors touch-manipulation ${
+                className={`inline-flex items-center gap-1 px-3 h-8 rounded-[4px] text-[12px] font-medium transition-colors touch-manipulation ${
                   saved
                     ? "bg-[#3c6e67]/15 text-[#3c6e67] border border-[#3c6e67]/40"
                     : "bg-[#3c6e67] hover:bg-[#325d57] text-[#f7f2e8]"
@@ -183,7 +183,7 @@ export function QuickYesNoOracleCard() {
               <button
                 type="button"
                 onClick={() => openAtlasCard(drawn.card.id)}
-                className="inline-flex items-center gap-1 px-3 h-8 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[12px] text-[var(--text-secondary)] hover:text-[var(--text-main)] touch-manipulation"
+                className="inline-flex items-center gap-1 px-3 h-8 rounded-[4px] border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[12px] text-[var(--text-secondary)] hover:text-[var(--text-main)] touch-manipulation"
               >
                 <BookOpen className="w-3.5 h-3.5" />
                 看完整牌典

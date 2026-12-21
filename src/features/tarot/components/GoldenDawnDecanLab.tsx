@@ -27,7 +27,7 @@ import {
 
 const ELEMENT_WHEEL_COLOR: Record<TarotElement, { fill: string; active: string; badge: string }> = {
   火: { fill: "#b04038", active: "#c85249", badge: "bg-[#b04038]/14 text-[#b04038]" },
-  土: { fill: "#9c7e47", active: "#c9a66b", badge: "bg-[#c9a66b]/20 text-[#7d6230] dark:text-[#e8d5b3]" },
+  土: { fill: "#9c7e47", active: "var(--gold-on-dark)", badge: "bg-[var(--gold-on-dark)]/20 text-[#7d6230] dark:text-[#e8d5b3]" },
   風: { fill: "#284664", active: "#3b658f", badge: "bg-[#284664]/14 text-[#284664] dark:text-[#9ec0e0]" },
   水: { fill: "#3c6e67", active: "#4f8d84", badge: "bg-[#3c6e67]/14 text-[#3c6e67] dark:text-[#9bd3ca]" },
 };
@@ -148,19 +148,19 @@ export function GoldenDawnDecanLab() {
       ? "border-[#3c6e67]/45 bg-[#3c6e67]/12 text-[#3c6e67] dark:text-[#9bd3ca]"
       : dignityReport.verdict === "ill_dignified" || dignityReport.verdict === "weakened"
       ? "border-[#b04038]/45 bg-[#b04038]/12 text-[#b04038]"
-      : "border-[#c9a66b]/55 bg-[#c9a66b]/15 text-[var(--text-main)]";
+      : "border-[var(--gold-on-dark)]/55 bg-[var(--gold-on-dark)]/15 text-[var(--text-main)]";
 
   return (
     <div className="space-y-5">
       {/* PART A: Interactive Golden Dawn 36-Decan Wheel */}
-      <section className="surface-card rounded-2xl p-4 sm:p-5 space-y-4">
+      <section className="surface-card rounded-[3px] p-4 sm:p-5 space-y-4">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <p className="text-[11px] uppercase tracking-[0.2em] font-display-latin text-[var(--accent-starlight)]">
+            <p className="text-[11.5px] uppercase tracking-[0.2em] font-display-latin text-[var(--accent-starlight)]">
               GOLDEN DAWN · 36 DECANS WHEEL
             </p>
             <h2 className="text-[18px] font-serif-editorial font-semibold text-[var(--text-main)] mt-0.5 inline-flex items-center gap-1.5">
-              <Compass className="w-4 h-4 text-[#c9a66b]" />
+              <Compass className="w-4 h-4 text-[var(--gold-on-dark)]" />
               黃金黎明 36 旬度黃道對應輪
             </h2>
             <p className="text-[13px] text-[var(--text-secondary)] mt-0.5 leading-relaxed">
@@ -170,9 +170,9 @@ export function GoldenDawnDecanLab() {
           <button
             type="button"
             onClick={() => handleSelectDecan(todayDecan.index)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[12px] font-semibold bg-[#284664] text-[#f7f2e8] border border-[#c9a66b]/55 hover:bg-[#315477] transition-colors touch-manipulation shrink-0"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[3px] text-[12px] font-semibold bg-[#284664] text-[#f7f2e8] border border-[var(--gold-on-dark)]/55 hover:bg-[#315477] transition-colors touch-manipulation shrink-0"
           >
-            <Sparkles className="w-3.5 h-3.5 text-[#c9a66b]" />
+            <Sparkles className="w-3.5 h-3.5 text-[var(--gold-on-dark)]" />
             今日太陽旬度：{todayDecan.sign} {todayDecan.decanRoman}
           </button>
         </div>
@@ -187,9 +187,9 @@ export function GoldenDawnDecanLab() {
               key={planet}
               type="button"
               onClick={() => setPlanetFilter(planet)}
-              className={`px-2.5 py-1 rounded-lg text-[12px] font-medium whitespace-nowrap border transition-colors touch-manipulation shrink-0 ${
+              className={`px-2.5 py-1 rounded-[4px] text-[12px] font-medium whitespace-nowrap border transition-colors touch-manipulation shrink-0 ${
                 planetFilter === planet
-                  ? "bg-[#284664] text-[#f7f2e8] border-[#c9a66b]/55"
+                  ? "bg-[#284664] text-[#f7f2e8] border-[var(--gold-on-dark)]/55"
                   : "bg-[var(--bg-reading-well)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
               }`}
             >
@@ -252,7 +252,7 @@ export function GoldenDawnDecanLab() {
                     d={describeRingSector(160, 160, 74, 125, start + 0.35, end - 0.35)}
                     fill={isSelected ? palette.active : palette.fill}
                     fillOpacity={isSelected ? 1 : matchesPlanet ? 0.68 : 0.16}
-                    stroke={isSelected ? "#f7f2e8" : isToday ? "#c9a66b" : "var(--bg-card)"}
+                    stroke={isSelected ? "#f7f2e8" : isToday ? "var(--gold-on-dark)" : "var(--bg-card)"}
                     strokeWidth={isSelected ? "2" : isToday ? "1.6" : "0.8"}
                     className="cursor-pointer transition-opacity hover:opacity-100"
                     onClick={() => handleSelectDecan(dec.index)}
@@ -270,7 +270,7 @@ export function GoldenDawnDecanLab() {
                 cy="160"
                 r="66"
                 fill="var(--bg-card)"
-                stroke="#c9a66b"
+                stroke="var(--gold-on-dark)"
                 strokeWidth="1.2"
               />
               <text
@@ -298,7 +298,7 @@ export function GoldenDawnDecanLab() {
                 textAnchor="middle"
                 fontSize="11"
                 fontWeight="600"
-                fill="#c9a66b"
+                fill="var(--gold-on-dark)"
               >
                 {decanCard.name} · {activeDecan.ruler}
               </text>
@@ -320,7 +320,7 @@ export function GoldenDawnDecanLab() {
           </div>
 
           {/* Right: Selected Decan Inspector & 3-Card Astrological Chain */}
-          <div className="lg:col-span-7 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] p-4 space-y-4">
+          <div className="lg:col-span-7 rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] p-4 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-1.5">
                 <span
@@ -357,12 +357,12 @@ export function GoldenDawnDecanLab() {
                 <img
                   src={getTarotArtworkPath(decanCard.id)}
                   alt={decanCard.name}
-                  className="w-24 sm:w-28 aspect-[2/3] rounded-xl object-cover bg-[#0e0d0b] transition-transform group-hover:scale-[1.03]"
+                  className="w-24 sm:w-28 aspect-[2/3] rounded-[3px] object-cover bg-[#0e0d0b] transition-transform group-hover:scale-[1.03]"
                 />
               </button>
               <div className="min-w-0 flex-1 space-y-2">
                 <div>
-                  <div className="text-[11.5px] font-display-latin tracking-wider text-[#c9a66b] font-semibold">
+                  <div className="text-[11.5px] font-display-latin tracking-wider text-[var(--gold-on-dark)] font-semibold">
                     {activeDecan.bookTTitleEn}
                   </div>
                   <h3 className="text-[18px] font-serif-editorial font-semibold text-[var(--text-main)]">
@@ -397,7 +397,7 @@ export function GoldenDawnDecanLab() {
                     key={link.label}
                     type="button"
                     onClick={() => openAtlasCard(link.card.id)}
-                    className="flex items-center gap-2.5 rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)] hover:border-[var(--accent-starlight)] p-2 text-left transition-colors touch-manipulation"
+                    className="flex items-center gap-2.5 rounded-[3px] bg-[var(--bg-card)] border border-[var(--border-subtle)] hover:border-[var(--accent-starlight)] p-2 text-left transition-colors touch-manipulation"
                   >
                     <img
                       src={getTarotArtworkPath(link.card.id)}
@@ -405,7 +405,7 @@ export function GoldenDawnDecanLab() {
                       className="w-9 aspect-[2/3] rounded object-cover bg-[#0e0d0b] shrink-0"
                     />
                     <div className="min-w-0">
-                      <div className="text-[11px] text-[var(--text-muted)]">{link.label}</div>
+                      <div className="text-[11.5px] text-[var(--text-muted)]">{link.label}</div>
                       <div className="text-[13.5px] font-semibold text-[var(--text-main)] truncate">
                         {link.card.name}
                       </div>
@@ -419,14 +419,14 @@ export function GoldenDawnDecanLab() {
       </section>
 
       {/* PART B: 78-Card Golden Dawn 3-Card Elemental Dignities Engine */}
-      <section className="surface-card rounded-2xl p-4 sm:p-5 space-y-4">
+      <section className="surface-card rounded-[3px] p-4 sm:p-5 space-y-4">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <p className="text-[11px] uppercase tracking-[0.2em] font-display-latin text-[var(--accent-starlight)]">
+            <p className="text-[11.5px] uppercase tracking-[0.2em] font-display-latin text-[var(--accent-starlight)]">
               BOOK T · ELEMENTAL DIGNITIES ENGINE
             </p>
             <h2 className="text-[18px] font-serif-editorial font-semibold text-[var(--text-main)] mt-0.5 inline-flex items-center gap-1.5">
-              <Scale className="w-4 h-4 text-[#c9a66b]" />
+              <Scale className="w-4 h-4 text-[var(--gold-on-dark)]" />
               78 張真牌「三牌元素尊貴」互動推演
             </h2>
             <p className="text-[13px] text-[var(--text-secondary)] mt-0.5 leading-relaxed">
@@ -436,9 +436,9 @@ export function GoldenDawnDecanLab() {
           <button
             type="button"
             onClick={handleRandomTriplet}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-[12.5px] font-medium border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] text-[var(--text-main)] hover:border-[var(--accent-starlight)] transition-colors touch-manipulation shrink-0"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[3px] text-[12.5px] font-medium border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] text-[var(--text-main)] hover:border-[var(--accent-starlight)] transition-colors touch-manipulation shrink-0"
           >
-            <Dices className="w-3.5 h-3.5 text-[#c9a66b]" />
+            <Dices className="w-3.5 h-3.5 text-[var(--gold-on-dark)]" />
             隨機三牌實戰
           </button>
         </div>
@@ -477,9 +477,9 @@ export function GoldenDawnDecanLab() {
             return (
               <div
                 key={slot.role}
-                className={`rounded-2xl p-3.5 space-y-2.5 border ${
+                className={`rounded-[3px] p-3.5 space-y-2.5 border ${
                   slot.isCenter
-                    ? "border-[#c9a66b] bg-[var(--bg-card-elevated)]"
+                    ? "border-[var(--gold-on-dark)] bg-[var(--bg-card-elevated)]"
                     : "border-[var(--border-subtle)] bg-[var(--bg-reading-well)]"
                 }`}
               >
@@ -491,7 +491,7 @@ export function GoldenDawnDecanLab() {
                     value={slot.card.id}
                     onChange={(e) => slot.setId(e.target.value)}
                     aria-label={slot.role}
-                    className="flex-1 min-w-0 h-9 px-2 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card)] text-[14px] sm:text-[13px] font-medium text-[var(--text-main)]"
+                    className="flex-1 min-w-0 h-9 px-2 rounded-[4px] border border-[var(--border-strong)] bg-[var(--bg-card)] text-[14px] sm:text-[13px] font-medium text-[var(--text-main)]"
                   >
                     {TAROT_78_DECK.map((c) => (
                       <option key={c.id} value={c.id}>
@@ -503,7 +503,7 @@ export function GoldenDawnDecanLab() {
                     type="button"
                     onClick={slot.toggleRev}
                     title="切換正／逆位"
-                    className={`px-2 h-9 rounded-lg text-[11.5px] font-medium border inline-flex items-center gap-1 shrink-0 touch-manipulation ${
+                    className={`px-2 h-9 rounded-[4px] text-[11.5px] font-medium border inline-flex items-center gap-1 shrink-0 touch-manipulation ${
                       slot.rev
                         ? "bg-[#b04038]/14 text-[#b04038] border-[#b04038]/40"
                         : "bg-[var(--bg-card)] text-[var(--text-secondary)] border-[var(--border-subtle)]"
@@ -523,7 +523,7 @@ export function GoldenDawnDecanLab() {
                     <img
                       src={getTarotArtworkPath(slot.card.id)}
                       alt={slot.card.name}
-                      className={`w-16 aspect-[2/3] rounded-lg object-cover bg-[#0e0d0b] transition-transform ${
+                      className={`w-16 aspect-[2/3] rounded-[4px] object-cover bg-[#0e0d0b] transition-transform ${
                         slot.rev ? "rotate-180" : ""
                       }`}
                     />
@@ -534,14 +534,14 @@ export function GoldenDawnDecanLab() {
                     </div>
                     <div className="flex flex-wrap gap-1">
                       <span
-                        className={`px-1.5 py-0.5 rounded text-[11px] font-semibold ${
+                        className={`px-1.5 py-0.5 rounded text-[11.5px] font-semibold ${
                           ELEMENT_WHEEL_COLOR[slot.card.element].badge
                         }`}
                       >
                         {slot.card.element}元素
                       </span>
                       {dec && (
-                        <span className="px-1.5 py-0.5 rounded text-[11px] bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-muted)]">
+                        <span className="px-1.5 py-0.5 rounded text-[11.5px] bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-muted)]">
                           {dec.sign} · {dec.ruler}
                         </span>
                       )}
@@ -557,7 +557,7 @@ export function GoldenDawnDecanLab() {
         </div>
 
         {/* Verdict & Interaction Breakdown */}
-        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] p-4 space-y-3.5">
+        <div className="rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] p-4 space-y-3.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2">
               <span
@@ -572,7 +572,7 @@ export function GoldenDawnDecanLab() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-[12.5px]">
-            <div className="rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)] p-3 space-y-1">
+            <div className="rounded-[3px] bg-[var(--bg-card)] border border-[var(--border-subtle)] p-3 space-y-1">
               <div className="font-semibold text-[var(--text-main)]">
                 左鄰《{leftCard.name}》→ 核心《{centerCard.name}》：{dignityReport.leftPair.label}
               </div>
@@ -580,7 +580,7 @@ export function GoldenDawnDecanLab() {
                 {dignityReport.leftPair.explanation}
               </p>
             </div>
-            <div className="rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)] p-3 space-y-1">
+            <div className="rounded-[3px] bg-[var(--bg-card)] border border-[var(--border-subtle)] p-3 space-y-1">
               <div className="font-semibold text-[var(--text-main)]">
                 右鄰《{rightCard.name}》→ 核心《{centerCard.name}》：{dignityReport.rightPair.label}
               </div>
@@ -601,7 +601,7 @@ export function GoldenDawnDecanLab() {
 
           {dignityReport.decanResonances.length > 0 && (
             <div className="pt-2.5 border-t border-[var(--border-subtle)] space-y-1.5">
-              <div className="text-[12px] font-semibold text-[#c9a66b]">
+              <div className="text-[12px] font-semibold text-[var(--gold-on-dark)]">
                 偵測到旬度與大牌星象共振
               </div>
               <ul className="space-y-1 text-[12.5px] text-[var(--text-secondary)] list-disc pl-4">

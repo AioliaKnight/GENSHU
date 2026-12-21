@@ -1,6 +1,6 @@
 /**
  * GENSHU | TAROT — Sub-brand & Standalone Packaging Configuration (CIS v7.5)
- * CIS v7.5 Palette: Guan-Kiln Deep Indigo (#284664) × Xuan Ivory (#f7f2e8) × Antique Tea-Gold (#c9a66b) × Jun-Kiln Cinnabar (#b04038)
+ * CIS v7.5 Palette: Guan-Kiln Deep Indigo (#284664) × Xuan Ivory (#f7f2e8) × Antique Tea-Gold (#dfc79a) × Jun-Kiln Cinnabar (#b04038)
  */
 
 export const TAROT_APP_CONFIG = {
@@ -13,7 +13,7 @@ export const TAROT_APP_CONFIG = {
   manifestPath: "/tarot-app/manifest.webmanifest",
   themeColor: "#284664",
   surfaceDark: "#284664",
-  accentGold: "#C9A66B",
+  accentGold: "#dfc79a",
   accentIvory: "#F7F3EB",
   icons: {
     icon512: "/tarot/brand/app-icon-512.png",

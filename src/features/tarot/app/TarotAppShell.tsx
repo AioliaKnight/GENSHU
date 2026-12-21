@@ -139,7 +139,7 @@ function TarotAppShellInner() {
         className={
           mode === "standalone"
             ? "shrink-0 md:sticky md:top-0 z-40 w-full border-b border-[var(--border-subtle)] border-t-2 border-t-[var(--accent-starlight)] bg-[var(--bg-card)]/95 backdrop-blur-md"
-            : "antique-frame border-t-2 border-t-[var(--accent-starlight)] bg-[var(--bg-card)] px-3.5 py-2.5 sm:px-5 sm:py-3 mb-4 rounded-2xl flex flex-col gap-2"
+            : "antique-frame border-t-2 border-t-[var(--accent-starlight)] bg-[var(--bg-card)] px-3.5 py-2.5 sm:px-5 sm:py-3 mb-4 rounded-[3px] flex flex-col gap-2"
         }
         style={
           mode === "standalone"
@@ -163,7 +163,7 @@ function TarotAppShellInner() {
                   <a
                     href="/home"
                     title="返回 GENSHU 玄樞主站"
-                    className="hidden 2xl:inline-flex items-center gap-1.5 px-2.5 h-8 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)]/80 text-[12px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:border-[var(--border-strong)] transition-colors whitespace-nowrap shrink-0"
+                    className="hidden 2xl:inline-flex items-center gap-1.5 px-2.5 h-8 rounded-[4px] border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)]/80 text-[12px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:border-[var(--border-strong)] transition-colors whitespace-nowrap shrink-0"
                   >
                     <BrandEmblem size={16} kiln="flagship" />
                     玄樞主站
@@ -175,7 +175,7 @@ function TarotAppShellInner() {
                 type="button"
                 onClick={() => setActiveTab("today")}
                 aria-label="GENSHU | TAROT 返回今日首頁"
-                className="inline-flex items-center py-1 min-h-[40px] rounded-xl text-left touch-manipulation shrink-0"
+                className="inline-flex items-center py-1 min-h-[40px] rounded-[3px] text-left touch-manipulation shrink-0"
               >
                 <span className="sm:hidden">
                   <TarotLogo variant="compact" size="sm" />
@@ -190,7 +190,7 @@ function TarotAppShellInner() {
           {/* Center: Single-Line Mathematically Centered Desktop 5-Tab Navigation */}
           <nav
             aria-label="GENSHU | TAROT 主導覽"
-            className="hidden md:flex items-center gap-0.5 rounded-xl bg-[var(--bg-card-elevated)]/90 p-1 border border-[var(--border-subtle)] shrink-0 justify-self-center"
+            className="hidden md:flex items-center gap-0.5 rounded-[3px] bg-[var(--bg-card-elevated)]/90 p-1 border border-[var(--border-subtle)] shrink-0 justify-self-center"
           >
             {NAV_ITEMS.map((item) => {
               const Icon = item.icon;
@@ -201,13 +201,13 @@ function TarotAppShellInner() {
                   type="button"
                   onClick={() => setActiveTab(item.id)}
                   aria-current={active ? "page" : undefined}
-                  className={`inline-flex items-center justify-center gap-1.5 h-8 px-2.5 lg:px-3.5 rounded-lg text-[13px] font-medium whitespace-nowrap shrink-0 transition-all duration-150 touch-manipulation ${
+                  className={`inline-flex items-center justify-center gap-1.5 h-8 px-2.5 lg:px-3.5 rounded-[4px] text-[13px] font-medium whitespace-nowrap shrink-0 transition-all duration-150 touch-manipulation ${
                     active
-                      ? "bg-[#284664] text-[#f7f2e8] border border-[#c9a66b]/55 shadow-xs"
+                      ? "bg-[#284664] text-[#f7f2e8] border border-[var(--gold-on-dark)]/55 shadow-xs"
                       : "text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card)] border border-transparent"
                   }`}
                 >
-                  <Icon className={`w-3.5 h-3.5 shrink-0 ${active ? "text-[#c9a66b]" : ""}`} />
+                  <Icon className={`w-3.5 h-3.5 shrink-0 ${active ? "text-[var(--gold-on-dark)]" : ""}`} />
                   <span>{item.label}</span>
                 </button>
               );
@@ -221,7 +221,7 @@ function TarotAppShellInner() {
               <a
                 href={TAROT_APP_CONFIG.standaloneFromParentPath}
                 title="以獨立全螢幕塔羅 APP 模式開啟"
-                className="hidden sm:inline-flex items-center gap-1.5 h-9 px-2.5 rounded-xl border border-[var(--border-strong)] bg-[var(--accent-starlight-bg)] text-[12px] font-medium text-[var(--accent-starlight)] hover:opacity-85 transition-opacity whitespace-nowrap shrink-0"
+                className="hidden sm:inline-flex items-center gap-1.5 h-9 px-2.5 rounded-[3px] border border-[var(--border-strong)] bg-[var(--accent-starlight-bg)] text-[12px] font-medium text-[var(--accent-starlight)] hover:opacity-85 transition-opacity whitespace-nowrap shrink-0"
               >
                 <Maximize2 className="w-3.5 h-3.5 shrink-0" />
                 全螢幕
@@ -229,7 +229,7 @@ function TarotAppShellInner() {
             )}
 
             {/* Unified Utility Icon Bar (Soundscape · Theme · Focus · Settings) */}
-            <div className="inline-flex items-center gap-0.5 p-0.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)]/90">
+            <div className="inline-flex items-center gap-0.5 p-0.5 rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)]/90">
               <button
                 type="button"
                 onClick={toggleAmbient}
@@ -239,7 +239,7 @@ function TarotAppShellInner() {
                     ? `正在播放：${activeTrackLabel}（點擊靜音）`
                     : `開啟療癒背景音樂（${activeTrackLabel}）`
                 }
-                className={`relative inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors touch-manipulation ${
+                className={`relative inline-flex items-center justify-center w-8 h-8 rounded-[4px] transition-colors touch-manipulation ${
                   ambientPlaying
                     ? "bg-[var(--accent-starlight-bg)] text-[var(--accent-starlight)]"
                     : "text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card)]"
@@ -265,7 +265,7 @@ function TarotAppShellInner() {
                     onClick={toggleTheme}
                     aria-label={isInkTheme ? "切換至汝窯素宣（淺色）" : "切換至松煙墨硯（深色）"}
                     title={isInkTheme ? "切換至汝窯素宣（淺色）" : "切換至松煙墨硯（深色）"}
-                    className="hidden sm:inline-flex items-center justify-center w-8 h-8 rounded-lg text-[var(--text-secondary)] hover:text-[var(--accent-starlight)] hover:bg-[var(--bg-card)] transition-colors touch-manipulation"
+                    className="hidden sm:inline-flex items-center justify-center w-8 h-8 rounded-[4px] text-[var(--text-secondary)] hover:text-[var(--accent-starlight)] hover:bg-[var(--bg-card)] transition-colors touch-manipulation"
                   >
                     {isInkTheme ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
                   </button>
@@ -275,7 +275,7 @@ function TarotAppShellInner() {
                     onClick={toggleFocusMode}
                     aria-label="進入沉浸專注模式"
                     title="沉浸專注模式（隱藏導覽列專心抽牌與閱讀）"
-                    className="hidden sm:inline-flex items-center justify-center w-8 h-8 rounded-lg text-[var(--text-secondary)] hover:text-[var(--accent-starlight)] hover:bg-[var(--bg-card)] transition-colors touch-manipulation"
+                    className="hidden sm:inline-flex items-center justify-center w-8 h-8 rounded-[4px] text-[var(--text-secondary)] hover:text-[var(--accent-starlight)] hover:bg-[var(--bg-card)] transition-colors touch-manipulation"
                   >
                     <Eye className="w-4 h-4" />
                   </button>
@@ -287,7 +287,7 @@ function TarotAppShellInner() {
                 onClick={() => setSettingsOpen(true)}
                 aria-label="開啟 GENSHU | TAROT 設定"
                 title="偏好設定與牌面顯示"
-                className="inline-flex items-center justify-center w-8 h-8 rounded-lg text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card)] transition-colors touch-manipulation"
+                className="inline-flex items-center justify-center w-8 h-8 rounded-[4px] text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card)] transition-colors touch-manipulation"
               >
                 <Settings className="w-4 h-4" />
               </button>
@@ -300,7 +300,7 @@ function TarotAppShellInner() {
                   type="button"
                   onClick={() => setAccountDialogOpen(true)}
                   title={`已登入 ${session.user.name} · 管理 Google 帳號與雲端同步`}
-                  className="inline-flex items-center gap-1.5 h-9 pl-1.5 pr-2 sm:pr-2.5 rounded-xl border border-[var(--accent-starlight)]/45 bg-[var(--bg-card-elevated)] hover:border-[var(--accent-starlight)] text-[12.5px] font-medium text-[var(--text-main)] transition-colors whitespace-nowrap shrink-0 touch-manipulation"
+                  className="inline-flex items-center gap-1.5 h-9 pl-1.5 pr-2 sm:pr-2.5 rounded-[3px] border border-[var(--accent-starlight)]/45 bg-[var(--bg-card-elevated)] hover:border-[var(--accent-starlight)] text-[12.5px] font-medium text-[var(--text-main)] transition-colors whitespace-nowrap shrink-0 touch-manipulation"
                 >
                   {session.user.picture && !avatarBroken ? (
                     <img
@@ -311,7 +311,7 @@ function TarotAppShellInner() {
                       className="w-6 h-6 rounded-full object-cover border border-[var(--border-strong)] shrink-0"
                     />
                   ) : (
-                    <span className="w-6 h-6 rounded-full bg-[#284664] text-[#f7f2e8] text-[11px] font-semibold flex items-center justify-center shrink-0">
+                    <span className="w-6 h-6 rounded-full bg-[#284664] text-[#f7f2e8] text-[11.5px] font-semibold flex items-center justify-center shrink-0">
                       {userInitial}
                     </span>
                   )}
@@ -326,15 +326,15 @@ function TarotAppShellInner() {
                   onClick={() => setAccountDialogOpen(true)}
                   aria-label="登入 Google 帳號"
                   title="登入 Google 帳號與雲端同步"
-                  className="inline-flex items-center justify-center gap-1.5 h-9 px-2.5 sm:px-3 rounded-xl border border-[#c9a66b]/50 bg-[#284664] hover:bg-[#315477] text-[12.5px] font-medium text-[#f7f2e8] transition-colors whitespace-nowrap shrink-0 touch-manipulation"
+                  className="inline-flex items-center justify-center gap-1.5 h-9 px-2.5 sm:px-3 rounded-[3px] border border-[var(--gold-on-dark)]/50 bg-[#284664] hover:bg-[#315477] text-[12.5px] font-medium text-[#f7f2e8] transition-colors whitespace-nowrap shrink-0 touch-manipulation"
                 >
-                  <LogIn className="w-3.5 h-3.5 text-[#c9a66b] shrink-0" />
+                  <LogIn className="w-3.5 h-3.5 text-[var(--gold-on-dark)] shrink-0" />
                   <span className="hidden sm:inline">登入</span>
                 </button>
               ) : (
                 <span
                   aria-busy="true"
-                  className="w-9 sm:w-16 h-9 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)]/65 animate-pulse shrink-0"
+                  className="w-9 sm:w-16 h-9 rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)]/65 animate-pulse shrink-0"
                 />
               )
             )}
@@ -356,9 +356,9 @@ function TarotAppShellInner() {
                   type="button"
                   onClick={() => setActiveTab(item.id)}
                   aria-current={active ? "page" : undefined}
-                  className={`flex flex-col items-center justify-center gap-0.5 min-h-[42px] py-1 rounded-xl text-[11.5px] leading-none transition-colors touch-manipulation ${
+                  className={`flex flex-col items-center justify-center gap-0.5 min-h-[42px] py-1 rounded-[3px] text-[11.5px] leading-none transition-colors touch-manipulation ${
                     active
-                      ? "bg-[#284664] text-[#f7f2e8] font-semibold border border-[#c9a66b]/45"
+                      ? "bg-[#284664] text-[#f7f2e8] font-semibold border border-[var(--gold-on-dark)]/45"
                       : "bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] font-medium border border-transparent"
                   }`}
                 >
@@ -421,9 +421,9 @@ function TarotAppShellInner() {
               : "bottom-[calc(4.75rem+env(safe-area-inset-bottom,0px))]"
           }`}
         >
-          <div className="mx-auto max-w-md md:max-w-none rounded-2xl border border-[#c9a66b]/45 bg-[#284664]/95 text-[#f7f2e8] backdrop-blur-md px-3 py-2 flex items-center justify-between gap-2">
+          <div className="mx-auto max-w-md md:max-w-none rounded-[3px] border border-[var(--gold-on-dark)]/45 bg-[#284664]/95 text-[#f7f2e8] backdrop-blur-md px-3 py-2 flex items-center justify-between gap-2">
             <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar min-w-0">
-              <Volume2 className="w-4 h-4 text-[#c9a66b] shrink-0" />
+              <Volume2 className="w-4 h-4 text-[var(--gold-on-dark)] shrink-0" />
               {TAROT_SOUNDSCAPE_CATALOG.map((track) => {
                 const active = settings.ambientTrack === track.id;
                 return (
@@ -431,9 +431,9 @@ function TarotAppShellInner() {
                     key={track.id}
                     type="button"
                     onClick={() => selectAmbientTrack(track.id)}
-                    className={`px-2.5 py-1 rounded-lg text-[12px] font-medium whitespace-nowrap transition-colors touch-manipulation ${
+                    className={`px-2.5 py-1 rounded-[4px] text-[12px] font-medium whitespace-nowrap transition-colors touch-manipulation ${
                       active
-                        ? "bg-[#c9a66b]/22 text-[#f7f2e8] border border-[#c9a66b]/55"
+                        ? "bg-[var(--gold-on-dark)]/22 text-[#f7f2e8] border border-[var(--gold-on-dark)]/55"
                         : "text-[#f7f2e8]/70 hover:text-[#f7f2e8] border border-transparent"
                     }`}
                   >
@@ -446,7 +446,7 @@ function TarotAppShellInner() {
               type="button"
               onClick={toggleAmbient}
               aria-label="停止背景聲景"
-              className="w-7 h-7 rounded-lg inline-flex items-center justify-center text-[#f7f2e8]/75 hover:text-[#f7f2e8] hover:bg-white/10 shrink-0 touch-manipulation"
+              className="w-7 h-7 rounded-[4px] inline-flex items-center justify-center text-[#f7f2e8]/75 hover:text-[#f7f2e8] hover:bg-white/10 shrink-0 touch-manipulation"
             >
               <X className="w-4 h-4" />
             </button>
@@ -463,9 +463,9 @@ function TarotAppShellInner() {
           <button
             type="button"
             onClick={toggleFocusMode}
-            className="inline-flex items-center gap-1.5 px-3.5 h-10 rounded-full bg-[#284664]/95 text-[#f7f2e8] border border-[#c9a66b]/55 text-[12.5px] font-medium backdrop-blur-md touch-manipulation"
+            className="inline-flex items-center gap-1.5 px-3.5 h-10 rounded-full bg-[#284664]/95 text-[#f7f2e8] border border-[var(--gold-on-dark)]/55 text-[12.5px] font-medium backdrop-blur-md touch-manipulation"
           >
-            <EyeOff className="w-3.5 h-3.5 text-[#c9a66b]" />
+            <EyeOff className="w-3.5 h-3.5 text-[var(--gold-on-dark)]" />
             退出沉浸模式
           </button>
         </div>
