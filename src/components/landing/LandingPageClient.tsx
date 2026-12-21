@@ -48,8 +48,8 @@ const GUIDED_SCENARIOS = [
   {
     code: "01",
     eyebrow: "時機與活盤預測",
-    title: "轉職、談薪或創業，近 30 天與今年適合衝刺還是觀望？",
-    desc: "結合八字、紫微與活盤 30 天 3D 預測曲線，標出近期順風突破窗與變動提醒日，幫你把力氣花在勝率最高的時機。",
+    title: "轉職、談薪或創業——今年適合衝刺，還是先蓄力？",
+    desc: "對照八字、紫微與未來 30 天的節奏曲線，標出適合推進的窗口與需要留白的日子，讓力氣花在對的時機。",
     primaryLabel: "體驗活盤實驗室",
     primaryHref: "/living-chart",
     secondaryLabel: "看 45 年運勢線",
@@ -60,8 +60,8 @@ const GUIDED_SCENARIOS = [
   {
     code: "02",
     eyebrow: "感情與人際",
-    title: "想看懂伴侶、曖昧對象或合作夥伴的相處眉角",
-    desc: "並排對照兩人的八字、紫微與星座星盤，看清彼此最互補的地方，以及最容易踩雷的溝通盲點。",
+    title: "想看懂你與伴侶、合作夥伴的相處節奏",
+    desc: "並排對照兩人的八字、紫微與星盤，看清彼此互補之處，以及步調不同時最容易摩擦的地方。",
     primaryLabel: "做雙人合盤",
     primaryHref: "/compat",
     secondaryLabel: "看感情人際",
@@ -73,7 +73,7 @@ const GUIDED_SCENARIOS = [
     code: "03",
     eyebrow: "當下抉擇",
     title: "心裡正卡在一個決定，想立刻理出頭緒",
-    desc: "不用填出生時間，直接抽 78 張偉特塔羅或起一卦易經，幫你把混亂的思緒收斂成具體下一步。",
+    desc: "不用填出生時間。抽一組偉特塔羅，或起一卦易經，把紛亂的思緒收斂成具體的下一步。",
     primaryLabel: "抽偉特塔羅",
     primaryHref: "/tarot",
     secondaryLabel: "用易經占一卦",
@@ -85,7 +85,7 @@ const GUIDED_SCENARIOS = [
     code: "04",
     eyebrow: "東西方對照",
     title: "八字跟星座講法不太一樣，到底該參考哪一邊？",
-    desc: "把東方命理與西方占星放在同一個畫面對照，告訴你兩邊一致的強項，以及看法不同背後的真正原因。",
+    desc: "東方看環境與時機，西方看內心與步調。並排對照，看清兩邊一致的強項，也理解分歧從何而來。",
     primaryLabel: "看東西方對照",
     primaryHref: "/cross",
     secondaryLabel: "看完整八字盤",
@@ -99,20 +99,20 @@ const THREE_STEP_RITUAL = [
   {
     step: "01",
     en: "輸入生日",
-    title: "填寫生日，系統自動幫你算準太陽時間",
-    desc: "依出生城市自動換算準確時間；如果不知道幾點出生，也會自動調整計算方式，依然準確好用。",
+    title: "填寫生辰，自動校準真太陽時",
+    desc: "依出生城市換算太陽實際位置；不確定出生時刻時，改用不依賴時辰的項目判讀，不硬湊結果。",
   },
   {
     step: "02",
     en: "先看重點",
-    title: "三分鐘看懂性格底色與今年節奏",
-    desc: "不用從頭學專有名詞，先看一頁式總覽：你的天賦強項、今年該把握的機會，以及要避開的風險。",
+    title: "先看總覽，讀懂底色與今年節奏",
+    desc: "一頁白話總覽：你的天賦強項、今年適合推進的方向，以及需要留意的節奏轉折。",
   },
   {
     step: "03",
     en: "活盤校準",
     title: "隨日常回饋持續校準",
-    desc: `依需求切換東西方各套系統，或在活盤實驗室透過日常回饋微調個人狀態，讓接下來的趨勢預測更貼近真實步調。`,
+    desc: "依需要深入東西方各卷，或在活盤實驗室記錄日常體感，讓節奏判讀逐漸貼近你的真實步調。",
   },
 ] as const;
 
@@ -126,9 +126,9 @@ const FLAGSHIP_TRIO = [
     pillClass: "pill-jade",
     toneClass: "tone-brand",
     title: "活盤實驗室・30 天預測",
-    desc: "結合十脈本命底圖與日常回饋校準，呈現隨時間演化的 3D 節律曲線。",
+    desc: "以十脈本命為底圖，結合日常回饋，呈現未來 30 天的行動、溝通與休養節奏。",
     href: "/living-chart",
-    tag: "獨家動態活盤",
+    tag: "動態校準",
   },
   {
     code: "APP 02",
@@ -139,9 +139,9 @@ const FLAGSHIP_TRIO = [
     pillClass: "pill-cinnabar",
     toneClass: "tone-cinnabar",
     title: "真太陽時・子平八字",
-    desc: "依出生地自動校準真太陽時，整合五派古法共識校驗、白話變動提醒與未來 45 年運勢起伏。",
+    desc: "依出生地校準真太陽時，白話判讀性格底色、流年節奏與未來 45 年的起伏。",
     href: "/bazi",
-    tag: "最多人使用",
+    tag: "經典入門",
   },
   {
     code: "APP 03",
@@ -154,7 +154,7 @@ const FLAGSHIP_TRIO = [
     title: "紫微斗數・十二宮詳盤",
     desc: "從命宮、事業、財帛到感情十二宮，一次看懂先天飛星四化格局與今年流年重點。",
     href: "/ziwei",
-    tag: "年度運勢必看",
+    tag: "十二宮全覽",
   },
   {
     code: "APP 04",
@@ -165,7 +165,7 @@ const FLAGSHIP_TRIO = [
     pillClass: "pill-starlight",
     toneClass: "tone-starlight",
     title: "78 張經典偉特塔羅",
-    desc: "免生日即可抽牌，亦支援實體桌牌錄入與榮格原型解析，迅速收斂具體行動建議。",
+    desc: "免生日即可抽牌，也能錄入實體桌牌；以原型意象收斂成具體的行動建議。",
     href: "/tarot",
     tag: "免生日即抽",
   },
@@ -174,47 +174,47 @@ const FLAGSHIP_TRIO = [
 const LANDING_FAQS = [
   {
     q: "什麼是「活盤實驗室」？跟一般靜態命盤差在哪裡？",
-    a: "一般排盤只停留在出生當下的靜態結論；活盤實驗室先以你的十脈本命為底圖，結合五大人格、認知風格與決策情境校準，再加上每日 15 秒體感記錄，動態推演未來 30 天的行動、溝通與休養節奏。",
+    a: "一般命盤停留在出生當下的靜態結論。活盤以十脈本命為底圖，加上每日短暫的體感記錄，動態呈現未來 30 天的行動、溝通與休養節奏。",
   },
   {
     q: "不知道自己幾點出生，也能看盤嗎？",
-    a: "可以。只要在輸入生辰時勾選「不確定時辰」，系統會自動改用不依賴精確時辰的項目（如八字年月日三柱、太陽與行星星座、生命靈數與即時塔羅占決）綜合分析，依然能保有高可靠度，絕不硬湊結果。",
+    a: "可以。勾選「不確定時辰」後，系統改用不依賴精確時辰的項目——八字年月日三柱、太陽與行星星座、生命靈數——綜合判讀，不硬湊結果。",
   },
   {
     q: "這跟直接問一般生成式聊天機器人有什麼不同？",
-    a: `一般聊天機器人常會排錯八字干支、漏算節氣交界，且同一題問兩次答案前後矛盾。GENSHU 的所有排盤皆由確定性天文曆法與星曆公式直接實算，相同生辰永遠 100% 一致；並結合 ${KB_MANIFEST.dbFileCount} 座東西方典籍與白話解讀庫，每一條建議都可回溯至具體命盤與原典依據。`,
+    a: `聊天機器人容易排錯干支、漏算節氣交界，同一題也可能前後矛盾。GENSHU 以天文曆法與星曆公式直接實算，同一組生辰每次都得到相同的盤面；判讀結合 ${KB_MANIFEST.dbFileCount} 座東西方典籍的白話轉譯，建議可回溯到命盤與原典依據。`,
   },
   {
     q: "八字、紫微跟星座、人類圖講法不太一樣時，該聽哪一邊？",
-    a: "東方命理擅長描繪「外在環境氣候與流年時機」，西方占星與人類圖擅長刻畫「內在心理動機與身體決策步調」。在「東西論證」頁面裡，系統會自動標出十脈高度一致的天賦強項，並把分歧處拆解為實用的自我覺察課題。",
+    a: "東方擅長看外在環境與流年時機，西方擅長看內在動機與決策步調。「東西論證」會標出十脈一致的強項，並把分歧拆解成可實際運用的覺察課題。",
   },
   {
     q: "算出來「身弱」「忌神」「化忌」或「空宮」，是不是代表命不好？",
-    a: "完全不是。玄樞嚴格反對宿命恐嚇：身弱代表你擅長借力聯盟與高敏銳度，忌神年提醒你先守現金流與降速練功，化忌標記你最在意且容易磨成深度的功課，空宮則代表極高的環境可塑性。所有風險提醒都附帶具體避雷邊界與行動建議。",
+    a: "不是。玄樞不做宿命恐嚇：身弱是擅長借力與高敏銳度，化忌標記你最在意、也最能磨出深度的功課，空宮代表環境可塑性高。每項提醒都附具體的界線與行動建議。",
   },
   {
     q: "什麼是「真太陽時」？為什麼排盤建議選擇出生城市？",
-    a: "我們手錶上的標準時區時間是以統一經線為準，但太陽實際經過各地天頂的時間會因經度而差上十幾分鐘到一小時以上。玄樞內建全球 42 座城市經度與歷史夏令時校準，自動換算出生地真實太陽時間，避免在時辰或節氣交界處排錯盤。",
+    a: "標準時區以統一經線為準，太陽經過各地天頂的時刻卻因經度相差十幾分鐘到一小時以上。玄樞依出生城市經度與歷史夏令時自動校準，避免在時辰與節氣交界排錯盤。",
   },
   {
     q: "晚上 23:00 到 24:00 的「晚子時」出生，系統怎麼處理流派分歧？",
-    a: "命理界對晚子時是否換日向來有「夜子時日柱不換」與「23:00 即換次日柱」兩大口徑。玄樞預設採用真太陽時校準後的標準夜子時口徑，同時在典籍指引中透明說明差異，並建議你透過頂部西元年流年器「回測過去 2–3 個轉折年份」親自驗證。",
+    a: "晚子時是否換日有兩種口徑。玄樞預設採用真太陽時校準後的夜子時口徑，並在典籍指引中說明差異；你也可以用流年切換回測過去的轉折年份，親自驗證哪種口徑更貼近自己。",
   },
   {
     q: "可以切換年份提早看明年流年，或回測過去的關鍵年份嗎？",
-    a: "可以。無論手機或桌機，頁首與側欄都內建精簡西元年流年切換器，點擊即可瞬間切換去年、今年、明年或任一目標西元年，全站八字流年、紫微流年與運勢走勢會同步重算。",
+    a: "可以。頁首與側欄都有流年切換器，選定年份後，八字、紫微與運勢走勢會同步重算。",
   },
   {
     q: "輸入的生日與姓名會被上傳或用來投放廣告嗎？",
-    a: "完全不會。你可以免註冊直接使用，所有生日資料、親友收藏庫、筆記與占卜紀錄預設只保存在你的個人裝置瀏覽器內，零廣告、不販售、不追蹤。",
+    a: "不會。免註冊即可使用；生辰、收藏、筆記與占卜紀錄預設只保存在你的裝置裡，不投放廣告、不販售、不追蹤。",
   },
   {
     q: "換手機或換電腦時，收藏的親友命盤怎麼安全轉移？",
-    a: "提供兩種完全由你掌控的方式：一是在設定中一鍵匯出本機 JSON 備份檔再於新裝置匯入；二是選用 Google 帳號登入，將資料加密備份至你自己 Google Drive 的私人隱藏空間（appDataFolder），平台本身無法讀取你的備份內容。",
+    a: "兩種方式都由你掌控：在設定中匯出本機備份檔，再於新裝置匯入；或登入帳號啟用雲端金庫同步，跨裝置接續使用。",
   },
   {
     q: "手機可以像一般 App 一樣加到桌面使用嗎？",
-    a: "可以。用 iPhone Safari 點「分享 → 加入主畫面」，或 Android Chrome 點「安裝應用程式」，就能以全螢幕獨立 App 形式開啟，並支援離線查閱白話百科與已存命盤。",
+    a: "可以。iPhone Safari 選「分享 → 加入主畫面」，Android Chrome 選「安裝應用程式」，即可全螢幕開啟，並支援離線查閱百科與已存命盤。",
   },
 ] as const;
 
@@ -396,14 +396,14 @@ export function LandingPageClient() {
           <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-12 sm:pt-12 sm:pb-16 lg:pt-14 lg:pb-18">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
               {/* Left 7 Cols: Editorial Typography & Metrics */}
-              <div className="lg:col-span-7 space-y-6 order-2 lg:order-1">
+              <div className="lg:col-span-7 space-y-6 order-1">
                 <div className="inline-flex items-center gap-2.5 text-[11.5px] font-display-latin tracking-[0.2em] uppercase text-[var(--text-muted)]">
                   <span
                     className="w-6 h-[1.5px] shrink-0"
                     style={{ backgroundColor: "var(--accent-brand)" }}
                     aria-hidden="true"
                   />
-                  <span>GENSHU | 玄樞 · 天文實算 × 十脈並觀 × 活盤動態校準</span>
+                  <span>GENSHU · 玄樞 — 天文實算 × 東西十脈</span>
                 </div>
 
                 <div className="space-y-5">
@@ -415,7 +415,7 @@ export function LandingPageClient() {
                   </h1>
 
                   <p className="editorial-prose text-[14.5px] sm:text-[15.5px] text-[var(--text-secondary)] max-w-[54ch]">
-                    從真太陽時十脈命盤到會隨你演化的「活盤實驗室」，GENSHU 把艱澀古籍翻成聽得懂的生活白話，陪你看清何時順勢衝刺、何時留白蓄力。
+                    以出生時刻與地點實算東西方十套系統，把古籍翻成聽得懂的生活白話——先看懂你的底色與今年節奏，再依需要深入每一卷。
                   </p>
                 </div>
 
@@ -429,30 +429,30 @@ export function LandingPageClient() {
                     <ArrowRight className="w-4 h-4" />
                   </Link>
                   <Link
-                    href="/home"
+                    href="/tarot"
                     className="btn-secondary btn-tactile px-5 py-3.5 rounded-full text-sm font-semibold inline-flex items-center gap-1.5"
                   >
-                    <Home className="w-4 h-4 tone-brand" />
-                    <span>進入 APP 首頁</span>
+                    <Sparkles className="w-4 h-4 tone-brand" />
+                    <span>免生日，先抽塔羅</span>
                   </Link>
                 </div>
 
                 {/* Quiet Trust Hairline */}
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11.5px] text-[var(--text-muted)]">
                   <span>免註冊即可使用</span>
-                  <span className="opacity-35" aria-hidden="true">·</span>
+                  <span className="hidden sm:inline opacity-35" aria-hidden="true">·</span>
                   <span>依出生地校準真太陽時</span>
-                  <span className="opacity-35" aria-hidden="true">·</span>
+                  <span className="hidden sm:inline opacity-35" aria-hidden="true">·</span>
                   <span>資料預設留存本機</span>
                 </div>
 
                 {/* Architectural 4-Metric Hairline Strip */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-y-4 pt-6 border-t border-[var(--border-subtle)]/80">
                   {[
-                    { value: `${KB_MANIFEST.dbFileCount}`, unit: "座", label: "古今原典白話轉譯" },
+                    { value: `${KB_MANIFEST.dbFileCount}`, unit: "座", label: "典籍原典・白話轉譯" },
                     { value: "10", unit: "脈", label: "東西方體系同頁對照" },
-                    { value: "30", unit: "日", label: "動態活盤節奏預測" },
-                    { value: "100", unit: "%", label: "天文實算・資料留存本機" },
+                    { value: "30", unit: "日", label: "活盤節奏判讀" },
+                    { value: "20", unit: "卷", label: "東西方專館同頁切換" },
                   ].map((m, idx) => (
                     <div
                       key={m.label}
@@ -471,10 +471,10 @@ export function LandingPageClient() {
               </div>
 
               {/* Right 5 Cols: Studio-Consistent Antique-Frame Armillary + Live Dossier Preview */}
-              <div className="lg:col-span-5 order-1 lg:order-2">
+              <div className="lg:col-span-5 order-2">
                 <div className="antique-frame rounded-2xl overflow-hidden flex flex-col hover:border-[var(--accent-brand)]/45 transition-colors duration-200">
                   {/* Authentic Xuan-Paper / Pine-Soot Armillary Sphere Visual (Auto Yang/Yin Swap) */}
-                  <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-[var(--border-subtle)]/80">
+                  <div className="relative aspect-[16/9] sm:aspect-[16/10] w-full overflow-hidden border-b border-[var(--border-subtle)]/80">
                     <img
                       src="/brand/landing-hero-day.jpg"
                       alt="GENSHU 玄樞 — 汝窯素宣與青瓷渾天儀星軌（陽面）"
@@ -516,18 +516,18 @@ export function LandingPageClient() {
                         </div>
                       </div>
                       <span className="text-[11.5px] font-mono px-2 py-0.5 rounded-full pill-jade font-bold shrink-0">
-                        範例預覽 · 一致 92%
+                        範例預覽
                       </span>
                     </div>
 
                     <div className="grid grid-cols-2 gap-2 text-[11.5px]">
                       <div className="rounded-xl px-3 py-2 surface-elevated border border-[var(--border-subtle)]">
                         <div className="text-[11.5px] text-[var(--text-muted)]">東方看大環境與時機</div>
-                        <div className="font-mono font-bold tone-jade mt-0.5">84 分 · 順風推進期</div>
+                        <div className="font-semibold tone-jade mt-0.5">順風推進期</div>
                       </div>
                       <div className="rounded-xl px-3 py-2 surface-elevated border border-[var(--border-subtle)]">
                         <div className="text-[11.5px] text-[var(--text-muted)]">西方看內心與狀態</div>
-                        <div className="font-mono font-bold tone-gold mt-0.5">79 分 · 能量穩定</div>
+                        <div className="font-semibold tone-gold mt-0.5">能量穩定</div>
                       </div>
                     </div>
 
@@ -555,7 +555,7 @@ export function LandingPageClient() {
           <div className="space-y-8">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
               <div className="space-y-2 max-w-2xl">
-                <div className="inline-flex items-center gap-2 text-[11.5px] font-mono tracking-[0.2em] uppercase tone-brand font-bold">
+                <div className="eyebrow-editorial">
                   <span>01 · 從你在意的事開始</span>
                   <SongVermilionChop char="問" />
                 </div>
@@ -615,7 +615,7 @@ export function LandingPageClient() {
             <SongCornerMarks size="sm" />
             <div className="flex items-center justify-between gap-3 flex-wrap">
               <h3 className="text-base sm:text-lg font-bold tracking-tight text-[var(--text-main)]">
-                只要三步，讀懂你的個人使用說明書
+                三步，讀懂你的底色與節奏
               </h3>
               <span className="text-[11.5px] font-mono tracking-[0.14em] uppercase text-[var(--text-muted)]">
                 簡單三步驟
@@ -650,7 +650,7 @@ export function LandingPageClient() {
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
               <div className="space-y-2 max-w-2xl">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <span className="text-[11.5px] font-mono tracking-[0.2em] uppercase tone-gold font-bold">
+                  <span className="eyebrow-editorial eyebrow-editorial-gold">
                     02 · 為什麼選擇玄樞
                   </span>
                   <span className="text-xs px-2 py-0.5 rounded-full surface-card border border-[var(--border-subtle)] text-[var(--text-muted)] font-serif-editorial">
@@ -668,7 +668,7 @@ export function LandingPageClient() {
                 href="/brand"
                 className="btn-secondary btn-tactile px-4.5 py-2.5 rounded-full text-xs font-semibold inline-flex items-center gap-1.5 shrink-0 self-start md:self-auto"
               >
-                <span>走進完整品牌故事與命理觀</span>
+                <span>閱讀品牌故事</span>
                 <ArrowRight className="w-3.5 h-3.5 tone-brand" />
               </Link>
             </div>
@@ -713,7 +713,7 @@ export function LandingPageClient() {
         >
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-2 max-w-2xl">
-              <div className="inline-flex items-center gap-2 text-[11.5px] font-mono tracking-[0.2em] uppercase tone-brand font-bold">
+              <div className="eyebrow-editorial">
                 <span>03 · 全部功能一覽</span>
                 <SongVermilionChop char="器" />
               </div>
@@ -722,7 +722,7 @@ export function LandingPageClient() {
               </h2>
             </div>
             <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed max-w-md">
-              可以從獨家「活盤實驗室」看未來 30 天節奏，或從最熟悉的八字、紫微與偉特塔羅出發，隨時切換全部東西方專館。
+              從活盤看未來 30 天節奏，或從熟悉的八字、紫微、塔羅出發，隨時切換全部專館。
             </p>
           </div>
 
@@ -732,7 +732,7 @@ export function LandingPageClient() {
               <Link
                 key={item.brand}
                 href={item.href}
-                className="relative overflow-hidden group surface-card rounded-2xl p-6 border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] transition-colors duration-200 flex flex-col justify-between gap-5"
+                className="relative overflow-hidden group surface-card lift-on-hover rounded-2xl p-6 border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] flex flex-col justify-between gap-5"
               >
                 <SongCornerMarks size="sm" />
                 <div className="relative z-10 space-y-3">
@@ -784,8 +784,24 @@ export function LandingPageClient() {
                     key={grp.id}
                     type="button"
                     role="tab"
+                    id={`landing-layer-tab-${grp.id}`}
                     aria-selected={active}
+                    aria-controls="landing-layer-panel"
+                    tabIndex={active ? 0 : -1}
                     onClick={() => setActiveLayerIdx(idx)}
+                    onKeyDown={(e) => {
+                      const last = NAV_GROUPS.length - 1;
+                      let next: number | null = null;
+                      if (e.key === "ArrowRight") next = idx === last ? 0 : idx + 1;
+                      else if (e.key === "ArrowLeft") next = idx === 0 ? last : idx - 1;
+                      else if (e.key === "Home") next = 0;
+                      else if (e.key === "End") next = last;
+                      if (next !== null) {
+                        e.preventDefault();
+                        setActiveLayerIdx(next);
+                        document.getElementById(`landing-layer-tab-${NAV_GROUPS[next].id}`)?.focus();
+                      }
+                    }}
                     className={`min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer touch-manipulation btn-tactile ${
                       active
                         ? "btn-imperial"
@@ -798,7 +814,7 @@ export function LandingPageClient() {
               })}
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            <div id="landing-layer-panel" role="tabpanel" aria-labelledby={`landing-layer-tab-${activeLayer.id}`} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
               {activeLayer.items.map((item) => (
                 <Link
                   key={item.key}
@@ -827,14 +843,14 @@ export function LandingPageClient() {
         >
           <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-10">
             <div className="space-y-2 max-w-2xl">
-              <div className="text-[11.5px] font-mono tracking-[0.2em] uppercase tone-brand font-bold">
+              <div className="eyebrow-editorial">
                 04 · 方案介紹
               </div>
               <h2 className="font-serif-editorial text-2xl sm:text-[32px] font-bold tracking-[0.03em] leading-snug text-[var(--text-main)]">
                 免費就能體驗核心功能，有需要再升級
               </h2>
               <p className="text-xs sm:text-sm text-[var(--text-muted)]">
-                免費版即可使用個人總覽、基礎排盤、塔羅易經與典籍百科；想把時間軸看長一點，再考慮升級。
+                免費版包含個人總覽、基礎排盤、塔羅易經與典籍百科；需要更長的時間軸與深度判讀時，再升級。
               </p>
             </div>
 
@@ -905,7 +921,7 @@ export function LandingPageClient() {
                         isHighlight ? "btn-imperial" : "btn-secondary"
                       }`}
                     >
-                      <span>{plan.ctaLabel}</span>
+                      <span>{plan.tier === "free" ? plan.ctaLabel : "登入後查看升級方式"}</span>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </Link>
                   </div>
@@ -935,7 +951,7 @@ export function LandingPageClient() {
         <section id="faq" className="scroll-mt-20 border-t border-[var(--border-subtle)]/80 py-16 sm:py-24">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-12">
             <div className="space-y-2">
-              <div className="text-[11.5px] font-mono tracking-[0.2em] uppercase tone-brand font-bold">
+              <div className="eyebrow-editorial">
                 05 · 常見問題
               </div>
               <h2 className="font-serif-editorial text-2xl sm:text-[32px] font-bold tracking-[0.03em] leading-snug text-[var(--text-main)]">
@@ -952,7 +968,8 @@ export function LandingPageClient() {
                       type="button"
                       onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
                       aria-expanded={isOpen}
-                      className="w-full flex items-center justify-between gap-4 text-left cursor-pointer"
+                      aria-controls={`landing-faq-panel-${idx}`}
+                      className="w-full min-h-[44px] flex items-center justify-between gap-4 text-left cursor-pointer"
                     >
                       <span className="text-sm sm:text-[15px] font-semibold text-[var(--text-main)]">
                         {item.q}
@@ -964,43 +981,45 @@ export function LandingPageClient() {
                       />
                     </button>
                     {isOpen && (
-                      <p className="mt-3 editorial-prose text-xs sm:text-sm text-[var(--text-secondary)] pr-6">
-                        {item.a}
-                      </p>
+                      <div id={`landing-faq-panel-${idx}`} role="region">
+                        <p className="mt-3 editorial-prose text-xs sm:text-sm text-[var(--text-secondary)] pr-6">
+                          {item.a}
+                        </p>
+                      </div>
                     )}
                   </div>
                 );
               })}
             </div>
 
-            {/* CIS v7.2 Flagship Celadon-Ground Closing Banner */}
-            <div className="relative overflow-hidden rounded-2xl p-7 sm:p-11 bg-[#3a6d66] text-[#f8f5ee] border border-[#f8f5ee]/20 text-center space-y-5">
+            {/* CIS v7.5 Flagship Celadon-Ground Closing Banner */}
+            <div className="celadon-ground relative overflow-hidden rounded-2xl p-7 sm:p-11 text-center space-y-5">
             <SongCornerMarks size="md" className="opacity-70" />
-              <div className="pointer-events-none absolute inset-2.5 rounded-xl border border-[#d8c29d]/25" aria-hidden="true" />
+              <div className="celadon-ground-frame pointer-events-none absolute inset-2.5 rounded-xl" aria-hidden="true" />
               <CelestialArchivalBackdrop motif="celestial" className="opacity-20" />
               <div className="relative z-10 space-y-5">
               <div className="flex justify-center">
                 <BrandLockup size="sm" variant="celadon-ground" layout="stacked" subtitle="WWW.GENSHU.APP" />
               </div>
-              <h2 className="font-serif-editorial text-2xl sm:text-[32px] font-bold tracking-[0.03em] leading-snug text-[#f8f5ee]">
-                準備好翻開你的個人使用說明書了嗎？
+              <h2 className="font-serif-editorial text-2xl sm:text-[32px] font-bold tracking-[0.03em] leading-snug">
+                翻開你的命盤，先看懂今年的節奏
               </h2>
-              <p className="text-xs sm:text-sm text-[#d8e7e3] max-w-lg mx-auto leading-relaxed">
-                免註冊、無廣告、資料留存本機。輸入出生時間，以天文曆法實算對照你的東西方本命與年度節奏。
+              <p className="celadon-ground-muted text-xs sm:text-sm max-w-lg mx-auto leading-relaxed">
+                免註冊、無廣告、資料留存本機。輸入生辰，以天文曆法實算對照東西方本命與年度節奏。
               </p>
               <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
                 <Link
                   href={hasSavedProfile ? "/overview" : "/onboarding"}
-                  className="bg-[#f8f5ee] text-[#224b45] hover:bg-white btn-tactile px-6 py-3 rounded-full text-sm font-bold inline-flex items-center gap-2 transition-colors"
+                  className="btn-on-celadon btn-tactile px-6 py-3 rounded-full text-sm font-bold inline-flex items-center gap-2"
                 >
                   <span>{hasSavedProfile ? "回到我的命盤" : "開始排盤"}</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
                   href="/tarot"
-                  className="border border-[#f8f5ee]/40 text-[#f8f5ee] hover:bg-white/10 btn-tactile px-5 py-3 rounded-full text-sm font-semibold inline-flex items-center gap-1.5 transition-colors"
+                  className="btn-on-celadon-outline btn-tactile px-5 py-3 rounded-full text-sm font-semibold inline-flex items-center gap-1.5"
                 >
-                  <Sparkles className="w-4 h-4 text-[#d8c29d]" />
+                  <Sparkles className="w-4 h-4" style={{ color: "var(--ground-celadon-gold)" }} />
                   <span>先抽一張塔羅</span>
                 </Link>
               </div>

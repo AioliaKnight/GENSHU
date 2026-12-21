@@ -2,6 +2,10 @@
 
 > Active recent releases (`v12.230`–latest). Older historical releases are preserved in [`docs/archive/CHANGELOG_ARCHIVE.md`](./docs/archive/CHANGELOG_ARCHIVE.md).
 
+## [12.276.0] - 2026-12-22
+### Improved
+- **品牌識別與首頁體驗去蕪存菁（`LandingPageClient.tsx`、`BrandPageClient.tsx`、`src/lib/brand.ts`、`src/lib/palette.ts`、`globals.css`）**：首頁手機版改為先讀主張再看主視覺，次要 CTA 改為「免生日，先抽塔羅」消除與 APP 首頁重複的入口競爭；指標列以「20 卷專館」取代混雜的「100%」；情境卡、三步驟、旗艦標籤與 11 題 FAQ 全面精簡，移除「勝率最高」「最多人使用」「零誤差」等未驗證宣稱，並將過時的 Google Drive 轉移說明更新為雲端金庫同步；品牌頁副標與首頁去重。視覺上新增 CIS v7.5 青瓷底官方 token（`--ground-celadon*`）與 `.celadon-ground`／`.btn-on-celadon*`／`.eyebrow-editorial`／`.lift-on-hover` 共用語彙，結尾橫幅零硬編色碼，`GENSHU_CIS_VERSION` 對齊 v7.5。無障礙：六層專館 tabs 補齊 roving tabindex、方向鍵與 `aria-controls`／`tabpanel`，FAQ 補齊 `aria-controls` 與 44px 觸控目標；品牌頁色票移除前台 hex 色碼並與 token 對齊、主 CTA 改為「開始排盤」，頁首導覽觸控目標提升至 40px，方案卡付費 CTA 改為誠實的「登入後查看升級方式」，Hero 範例預覽移除精確假分數。
+
 ## [12.275.0] - 2026-12-21
 ### Changed
 - **全套 78 張塔羅正面升級為精準 `1:1.71` 滿版高畫質與 300 DPI 印前母版 (`public/tarot/*.jpg`, `src/lib/data/tarot78DB.ts`, 抽牌／牌典元件)**：將 75 張正面原畫以 2K（`1530×2720`）四邊含安全邊界垂直延展重繪（完整保留原版人物姿態、視線、物件與水彩配色），另 3 張（`major-15`／`major-20`／`major-21`）保留原畫無損 300 DPI 出血延展；全數輸出 300 DPI 印刷母版（`898×1488 px`, `76×126 mm`）至本地 `print-masters/tarot/front/`，並由無損母版裁切產生 `900×1539 px`（`1:1.7100`）漸進式網頁 JPEG（`q=78`，總計 `22.7 MB`）；全面恢復滿版 `object-cover` 並更新 `getTarotArtworkPath` 快取參數至 `?v=12275`。

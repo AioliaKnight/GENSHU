@@ -160,7 +160,7 @@ export const BRAND_IDENTITY = {
     eyebrow: "關於 GENSHU · 玄樞",
     headline: "在喧囂的日常裡，留一面真正懂你的安靜明鏡。",
     subheadline:
-      "從真太陽時十脈命盤到會隨你演化的「活盤實驗室」，GENSHU 把艱澀古籍翻成聽得懂的生活白話，陪你看清何時順勢衝刺、何時留白蓄力。",
+      "玄樞把東西方十套系統放在同一張桌上對照：以天文實算立骨，以白話轉譯典籍，陪你在變動裡找到自己的中心點。",
     paragraphs: [
       "每個人來到這個世界的那一刻，都帶著自己獨有的性格質地、感受方式與時間步調。只是長大以後，我們太習慣照著別人的時區奔跑——直到站在轉職、感情、合作或低潮的路口，才發現心裡真正渴望的，從來不是一句非黑即白的武斷預言，而是一面不急不躁、能幫自己看清現況與方向的安靜明鏡。",
       "過去想要認識命理，總得在雜亂的排盤網頁與艱澀術語之間反覆摸索；直接詢問聊天機器人，又常遇上排錯干支、前後矛盾的困擾。玄樞選擇從最踏實的底層做起：所有排盤皆依出生地自動校準真太陽時，以天文曆法與星曆公式直接實算，確保同一個生辰無論隔了多久重算，結果都始終如一；並將橫跨東西方的古典文獻，細細轉寫成現代人一讀就懂的生活白話。",
@@ -196,7 +196,7 @@ export const BRAND_IDENTITY = {
       code: "觀點 03",
       title: "命理應該隨人成長，走向 AI 世代的新實證",
       en: "Living Metaphysics",
-      body: "出生時間給了你先天的起點，但後天的環境、閱讀、關係與每一次選擇，都在悄悄改寫你與命盤互動的方式。玄樞堅持底層天文零誤差實算，再結合活盤的日常回饋持續校準——讓千年智慧走出靜態斷言，成為陪你一起演化的當代自我覺察方法。",
+      body: "出生時間給了你先天的起點，但後天的環境、閱讀、關係與每一次選擇，都在悄悄改寫你與命盤互動的方式。玄樞堅持底層以天文曆法精確實算，再結合活盤的日常回饋持續校準——讓千年智慧走出靜態斷言，成為陪你一起演化的當代自我覺察方法。",
     },
   ] as PhilosophyPerspective[],
   sevenPillarsOfDestiny: [
@@ -468,7 +468,7 @@ export const BRAND_IDENTITY = {
       painPoint: "站在換跑道、創業或低潮的十字路口，不想被宿命標籤嚇到，只想知道此刻適合主動衝刺，還是留白蓄力。",
       howGenshuHelps: "以真太陽時十脈總覽先看清天賦底牌，再對照 45 年運勢曲線與活盤實驗室的 30 天節奏，把決定權穩穩留在自己手裡。",
       recommendedPath: [
-        { label: "原廠總論", href: "/overview" },
+        { label: "個人總覽", href: "/overview" },
         { label: "45 年運勢 K 線", href: "/kline" },
         { label: "活盤實驗室", href: "/living-chart" },
       ],
@@ -476,7 +476,7 @@ export const BRAND_IDENTITY = {
         {
           intentTag: "零基礎入門",
           q: "完全不懂八字、紫微或星盤，第一次打開玄樞該從哪裡看起？",
-          a: "直接輸入出生日期與出生地後，先從「原廠總論」與白話導讀開始即可。玄樞已把艱澀古文與星象術語轉譯成現代生活語言，第一頁就能看懂你的性格優勢、近期順逆節奏與三個具體的行動建議，不需要任何命理基礎。",
+          a: "直接輸入出生日期與出生地後，先從「個人總覽」與白話導讀開始即可。玄樞已把艱澀古文與星象術語轉譯成現代生活語言，第一頁就能看懂你的性格優勢、近期順逆節奏與三個具體的行動建議，不需要任何命理基礎。",
         },
         {
           intentTag: "轉職與時機",
@@ -547,8 +547,8 @@ export const BRAND_IDENTITY = {
       faqs: [
         {
           intentTag: "與一般 AI 差異",
-          q: "玄樞的排盤和直接問 ChatGPT 或一般 AI 聊天機器人有什麼不同？",
-          a: "一般語言模型容易算錯干支、節氣交節與行星度數；玄樞底層 100% 由天文星曆與曆法公式即時實算，相同生辰永遠零誤差一致，並支援一鍵匯出結構化命盤，讓你帶著精準座標與任何 AI 深度對話。",
+          q: "玄樞的排盤和直接問一般 AI 聊天機器人有什麼不同？",
+          a: "一般語言模型容易算錯干支、節氣交節與行星度數；玄樞底層由天文星曆與曆法公式即時實算，同一組生辰每次都得到相同的盤面，並支援一鍵匯出結構化命盤，讓你帶著精準座標與任何 AI 深度對話。",
         },
         {
           intentTag: "東西交叉驗證",
@@ -573,7 +573,7 @@ export const BRAND_IDENTITY = {
       label: "命理顧問・命名・隱私重視者",
       shortLabel: "顧問工作台與隱私",
       en: "Advisors, Naming & Privacy",
-      painPoint: "專業諮詢需要跨系統零誤差排盤、多組客戶檔案整理與結構化命書匯出，同時對個人與客戶生辰隱私有最高標準要求。",
+      painPoint: "專業諮詢需要跨系統精確排盤、多組客戶檔案整理與結構化命書匯出，同時對個人與客戶生辰隱私有最高標準要求。",
       howGenshuHelps: "免註冊即可離線建立本機命造金庫，選用加密雲端同步與衝突自動合併，並提供 13,073 康熙正字命名工坊與可攜式結構化命書匯出。",
       recommendedPath: [
         { label: "APP 書房工作台", href: "/home" },
@@ -647,7 +647,7 @@ export const BRAND_IDENTITY = {
     {
       nameZh: "汝窯天青",
       nameEn: "Ru Celadon",
-      hex: "#2F5D56",
+      hex: "#3C6E67",
       kilnOrigin: "雨過天青雲破處",
       usage: "品牌主印、核心行動鍵與書房精神底韻",
       isDarkSwatch: true,
@@ -655,7 +655,7 @@ export const BRAND_IDENTITY = {
     {
       nameZh: "古宣素紙",
       nameEn: "Xuan Paper",
-      hex: "#F4F1EA",
+      hex: "#F7F2E8",
       kilnOrigin: "陽境 · 日間閱讀底宣",
       usage: "低藍光溫潤米白，長時間讀盤雙眼仍感舒展",
       isDarkSwatch: false,
@@ -663,7 +663,7 @@ export const BRAND_IDENTITY = {
     {
       nameZh: "松煙墨硯",
       nameEn: "Pine Soot Ink",
-      hex: "#171513",
+      hex: "#11100E",
       kilnOrigin: "陰境 · 深夜靜思底墨",
       usage: "微暖深褐墨色，避開生硬純黑，夜讀柔和不刺眼",
       isDarkSwatch: true,
@@ -671,7 +671,7 @@ export const BRAND_IDENTITY = {
     {
       nameZh: "古茶鎏金",
       nameEn: "Aged Tea Gold",
-      hex: "#A8844C",
+      hex: "#82602D",
       kilnOrigin: "金繕與渾天儀刻線",
       usage: "章節編號、經緯細線與典藏標記，克制而有份量",
       isDarkSwatch: true,
@@ -679,7 +679,7 @@ export const BRAND_IDENTITY = {
     {
       nameZh: "硃砂印泥",
       nameEn: "Cinnabar Seal",
-      hex: "#B03A2E",
+      hex: "#B04038",
       kilnOrigin: "藏書落款與樞眼點睛",
       usage: "僅用於印記、關鍵轉折提示與重點落款，點到為止",
       isDarkSwatch: true,
@@ -689,7 +689,7 @@ export const BRAND_IDENTITY = {
       nameEn: "Guan Indigo",
       hex: "#284664",
       kilnOrigin: "星夜深靛 · 塔羅子館",
-      usage: "GENSHU | TAROT 獨立聖殿主色，沉靜如子夜星穹",
+      usage: "GENSHU | TAROT 獨立子館主色，沉靜如子夜星穹",
       isDarkSwatch: true,
     },
   ] as KilnColorSpecimen[],

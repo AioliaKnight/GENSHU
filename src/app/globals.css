@@ -3344,3 +3344,81 @@ html {
     transparent 100%
   );
 }
+
+/* =========================================================================
+   CIS v7.5 Refinement Layer — Official Celadon Ground & Editorial Rhythm
+   The celadon ground is a fixed official brand ground (same in Yang/Yin);
+   components must reference these tokens instead of hardcoding hex values.
+   ========================================================================= */
+:root {
+  --ground-celadon: #3a6d66;
+  --ground-celadon-deep: #224b45;
+  --ground-celadon-ink: #f8f5ee;
+  --ground-celadon-muted: #d8e7e3;
+  --ground-celadon-gold: #d8c29d;
+  --ground-celadon-border: rgba(248, 245, 238, 0.22);
+}
+
+.celadon-ground {
+  background-color: var(--ground-celadon);
+  color: var(--ground-celadon-ink);
+  border: 1px solid var(--ground-celadon-border);
+}
+.celadon-ground-frame {
+  border: 1px solid color-mix(in srgb, var(--ground-celadon-gold) 32%, transparent);
+}
+.celadon-ground-muted {
+  color: var(--ground-celadon-muted);
+}
+.btn-on-celadon {
+  background-color: var(--ground-celadon-ink);
+  color: var(--ground-celadon-deep);
+  border: 1px solid var(--ground-celadon-ink);
+  transition: background-color 150ms var(--ease-out-ui), transform 140ms var(--ease-out-ui);
+}
+.btn-on-celadon:hover {
+  background-color: #ffffff;
+}
+.btn-on-celadon-outline {
+  background-color: transparent;
+  color: var(--ground-celadon-ink);
+  border: 1px solid color-mix(in srgb, var(--ground-celadon-ink) 45%, transparent);
+  transition: background-color 150ms var(--ease-out-ui), border-color 150ms var(--ease-out-ui), transform 140ms var(--ease-out-ui);
+}
+.btn-on-celadon-outline:hover {
+  background-color: color-mix(in srgb, var(--ground-celadon-ink) 10%, transparent);
+  border-color: color-mix(in srgb, var(--ground-celadon-ink) 65%, transparent);
+}
+.celadon-ground :focus-visible {
+  outline-color: var(--ground-celadon-ink);
+}
+
+/* Unified section eyebrow: one rhythm for landing / brand editorial sections */
+.eyebrow-editorial {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent-brand);
+}
+.eyebrow-editorial-gold {
+  color: var(--accent-gold);
+}
+
+/* Quiet card lift for flagship entries (zero shadow, hairline-led) */
+@media (hover: hover) and (pointer: fine) {
+  .lift-on-hover {
+    transition: border-color 200ms var(--ease-out-ui), transform 200ms var(--ease-out-ui);
+  }
+  .lift-on-hover:hover {
+    transform: translateY(-2px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lift-on-hover:hover {
+    transform: none;
+  }
+}
