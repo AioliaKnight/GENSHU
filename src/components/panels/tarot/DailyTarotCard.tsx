@@ -147,7 +147,7 @@ export function DailyTarotCard({
             {reading.dateStr}
           </span>
         </div>
-        <span className="hidden sm:inline font-display-latin text-[11px] tracking-[0.16em] uppercase text-[var(--text-muted)]">
+        <span className="hidden sm:inline font-display-latin text-[11.5px] tracking-[0.16em] uppercase text-[var(--text-muted)]">
           Daily Arcana
         </span>
       </div>
@@ -171,7 +171,7 @@ export function DailyTarotCard({
             >
               {/* Back Face — Full-bleed borderless */}
               <div
-                className="absolute inset-0 rounded-xl overflow-hidden bg-[#0e0d0b]"
+                className="absolute inset-0 rounded-xl overflow-hidden bg-[#151412] ring-1 ring-[#c9a66b]/45"
                 style={{ backfaceVisibility: "hidden" }}
               >
                 <img
@@ -184,7 +184,7 @@ export function DailyTarotCard({
               </div>
               {/* Front Face Preview During Flip */}
               <div
-                className="absolute inset-0 rounded-xl overflow-hidden bg-[#0e0d0b]"
+                className="absolute inset-0 rounded-xl overflow-hidden bg-[#151412] ring-1 ring-[#c9a66b]/45"
                 style={{
                   backfaceVisibility: "hidden",
                   transform: "rotateY(180deg)",

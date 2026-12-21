@@ -85,10 +85,20 @@ export function InteractiveCardFan({
         tabIndex={disabled ? -1 : 0}
         aria-label="扇形塔羅抽牌區（支援左右方向鍵與 Enter 抽牌）"
         onKeyDown={handleKeyDown}
-        className={`relative w-full overflow-x-auto no-scrollbar rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] px-3 focus:outline-none focus:ring-2 focus:ring-[#c9a66b]/55 ${
-          compact ? "py-4" : "py-6"
+        className={`relative w-full overflow-x-auto no-scrollbar rounded-2xl border border-[#c9a66b]/30 bg-gradient-to-b from-[var(--bg-reading-well)] via-[var(--bg-card-elevated)]/80 to-[var(--bg-reading-well)] px-3 focus:outline-none focus:ring-2 focus:ring-[#c9a66b]/55 ${
+          compact ? "pt-6 pb-4" : "pt-8 pb-6"
         }`}
       >
+        {/* Subtle Ceremonial Corner Hairlines */}
+        <span aria-hidden="true" className="pointer-events-none absolute top-2.5 left-2.5 w-3 h-3 border-t border-l border-[#c9a66b]/45" />
+        <span aria-hidden="true" className="pointer-events-none absolute top-2.5 right-2.5 w-3 h-3 border-t border-r border-[#c9a66b]/45" />
+        <span aria-hidden="true" className="pointer-events-none absolute bottom-2.5 left-2.5 w-3 h-3 border-b border-l border-[#c9a66b]/45" />
+        <span aria-hidden="true" className="pointer-events-none absolute bottom-2.5 right-2.5 w-3 h-3 border-b border-r border-[#c9a66b]/45" />
+        {/* Soft Altar Arc Glow */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-10 bottom-2 h-16 rounded-full bg-[#c9a66b]/10 blur-2xl"
+        />
         <div
           className={`flex items-end justify-center mx-auto ${
             compact ? "min-w-[300px] h-[108px]" : "min-w-[340px] h-[136px]"
@@ -124,14 +134,14 @@ export function InteractiveCardFan({
                       }deg)`,
                   zIndex: isFocused ? 30 : 10 + idx,
                 }}
-                className={`relative shrink-0 rounded-lg border transition-all duration-200 ease-out cursor-pointer touch-manipulation disabled:opacity-45 ${
+                className={`relative shrink-0 rounded-[9px] transition-all duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer touch-manipulation disabled:opacity-45 ${
                   compact
-                    ? "w-[54px] sm:w-[62px] -mx-3 sm:-mx-2.5"
-                    : "w-[62px] sm:w-[74px] -mx-3.5 sm:-mx-3"
-                } aspect-[2/3] overflow-hidden bg-[#0e0d0b] ${
+                    ? "w-[56px] sm:w-[64px] -mx-3 sm:-mx-2.5"
+                    : "w-[64px] sm:w-[76px] -mx-3.5 sm:-mx-3"
+                } aspect-[2/3] overflow-hidden bg-[#151412] ${
                   isFocused
-                    ? "border-[#c9a66b] ring-2 ring-[#c9a66b]/45"
-                    : "border-[#c9a66b]/35 hover:border-[#c9a66b]/80"
+                    ? "ring-2 ring-[#d9bb86] brightness-105"
+                    : "ring-1 ring-[#c9a66b]/40 hover:ring-[#d9bb86]/80"
                 }`}
               >
                 <img
@@ -140,6 +150,14 @@ export function InteractiveCardFan({
                   draggable={false}
                   className="w-full h-full object-cover select-none pointer-events-none"
                 />
+                {isFocused && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#161513]/92 via-[#161513]/60 to-transparent py-0.5 text-center text-[11.5px] font-mono font-bold text-[#ebd6aa]"
+                  >
+                    #{String(idx + 1).padStart(2, "0")}
+                  </span>
+                )}
               </button>
             );
           })}

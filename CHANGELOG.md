@@ -2,6 +2,14 @@
 
 > Active recent releases (`v12.230`–latest). Older historical releases are preserved in [`docs/archive/CHANGELOG_ARCHIVE.md`](./docs/archive/CHANGELOG_ARCHIVE.md).
 
+## [12.265.0] - 2026-12-21
+### Fixed & Improved
+- **修正塔羅牌背黑邊與重構 2:3 滿版燙金雙框（`public/tarot/card-back.png`）**：裁除原圖左右 34px 與上下 16px 的死黑留邊，於無變形正圓比例下精準重塑為 `600×900`（精確 `2:3`）典藏燙金雙細框＋四角菱形對位，並維持 180° 盲抽中心對稱；同步將 `TAROT_CARD_BACK_IMG` 快取參數推進至 `?v=12265`。
+- **沉浸式抽牌與翻牌體驗升級**：
+  - `InteractiveCardFan.tsx`（獨立 `/tarot-app` 扇形抽牌）：加入四角燙金細框、柔和祭壇弧光、`ring-[#d9bb86]` 焦點光環與懸停／鍵盤選牌序號標籤（`#01–#11`），滑動選牌層次更分明。
+  - `TarotDeckPicker.tsx`（主站洗牌／切牌／78 張牌陣與滑動牌卷）：強化重疊牌緣的香檳金細環分隔感、加入 `已入陣牌位` 天青→茶金→朱砂漸層進度細線與絲滑 `cubic-bezier(0.22,1,0.36,1)` 舉牌曲線。
+  - `TarotSpreadTable.tsx` 與 `DailyTarotCard.tsx`：移除舊有 `shadow` 陰影、統一 `ring-[#c9a66b]/45` 牌緣與 `>= 11.5px` 閱讀底線。
+
 ## [12.264.0] - 2026-12-21
 ### Changed
 - **產品介紹主頁（`/`）宋版典藏誌精修**：移除最後殘留的 `shadow-sm` 投影，將 13 處 `text-[11px]` 提升至 `>= 11.5px`；於章節眉標加入朱砂落款印（`問 / 器`），並為三步驟導覽、宋瓷四窯旗艦卡（含雙環徽章）、六層專館總覽與青瓷 CTA 橫幅補齊 `SongCornerMarks` 四角書版對位線。

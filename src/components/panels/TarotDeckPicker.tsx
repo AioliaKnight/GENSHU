@@ -230,7 +230,7 @@ export function TarotDeckPicker({
                 ease: SONG_EASE,
                 delay: Math.abs(offset) * 0.035,
               }}
-              className="absolute w-28 aspect-[2/3] rounded-xl overflow-hidden bg-[#0e0d0b] will-change-transform"
+              className="absolute w-28 aspect-[2/3] rounded-[11px] overflow-hidden bg-[#151412] ring-1 ring-[#c9a66b]/45 will-change-transform"
               style={{ zIndex: 12 - Math.abs(offset) }}
             >
               <img
@@ -249,7 +249,7 @@ export function TarotDeckPicker({
           <div className="flex items-center gap-2.5">
             <GenshuMascotScene scene="tarot-shuffle" size={48} interactive={false} active />
             <div className="text-left">
-              <div className="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-0.5 rounded-full pill-gold">
+              <div className="inline-flex items-center gap-1.5 text-[11.5px] font-bold px-2.5 py-0.5 rounded-full pill-gold">
                 <Shuffle className="w-3 h-3" />
                 {totalDeckCount} 張牌組洗牌中
               </div>
@@ -285,7 +285,7 @@ export function TarotDeckPicker({
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="space-y-1">
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="px-2.5 py-0.5 rounded-full seal-stamp text-[11px] font-bold inline-flex items-center gap-1">
+              <span className="px-2.5 py-0.5 rounded-full seal-stamp text-[11.5px] font-bold inline-flex items-center gap-1">
                 <Scissors className="w-3 h-3" />
                 三疊切牌
               </span>
@@ -339,7 +339,7 @@ export function TarotDeckPicker({
                   {/* Stacked 3D deck illusion */}
                   <div className="absolute w-22 aspect-[2/3] rounded-xl bg-[#1f1d1a] border border-[var(--accent-gold)]/50 translate-x-2 translate-y-2" />
                   <div className="absolute w-22 aspect-[2/3] rounded-xl bg-[#282521] border border-[var(--accent-gold)]/65 translate-x-1 translate-y-1" />
-                  <div className="relative w-22 aspect-[2/3] rounded-xl overflow-hidden bg-[#0e0d0b] transition-transform group-hover:-translate-y-0.5">
+                  <div className="relative w-22 aspect-[2/3] rounded-[10px] overflow-hidden bg-[#151412] ring-1 ring-[#c9a66b]/45 transition-transform group-hover:-translate-y-0.5">
                     <img
                       src={TAROT_CARD_BACK_IMG}
                       alt={pile.title}
@@ -357,7 +357,7 @@ export function TarotDeckPicker({
                   <div className="font-serif-editorial font-bold text-sm group-hover:tone-cinnabar transition-colors">
                     {pile.title}
                   </div>
-                  <div className="text-[11px] text-[var(--text-muted)] leading-snug">{pile.sub}</div>
+                  <div className="text-[11.5px] text-[var(--text-muted)] leading-snug">{pile.sub}</div>
                 </div>
               </m.button>
             );
@@ -429,12 +429,12 @@ export function TarotDeckPicker({
                         ? `translate3d(0, -26px, 0) rotate(${-angle}deg) scale(1.16)`
                         : "translate3d(0, 0, 0) scale(1)",
                     }}
-                    className={`w-full h-full rounded-lg overflow-hidden bg-[#0e0d0b] transition-transform duration-200 ease-out will-change-transform ${
+                    className={`w-full h-full rounded-lg overflow-hidden bg-[#151412] transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${
                       isPicked
                         ? "opacity-0"
                         : isHovered
-                        ? "ring-2 ring-[var(--accent-cinnabar)]"
-                        : ""
+                        ? "ring-2 ring-[#d9bb86] brightness-105"
+                        : "ring-1 ring-[#c9a66b]/38"
                     }`}
                   >
                     <img
@@ -466,17 +466,17 @@ export function TarotDeckPicker({
       initial={prefersReduced ? false : { opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.28, ease: SONG_EASE }}
-      className="antique-frame tarot-altar-glow rounded-2xl min-h-[430px] sm:min-h-[470px] p-4 sm:p-6 space-y-4 sm:space-y-5"
+      className="relative overflow-hidden antique-frame tarot-altar-glow rounded-2xl min-h-[430px] sm:min-h-[470px] p-4 sm:p-6 space-y-4 sm:space-y-5"
     >
       {/* Top Ritual Command Header */}
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="space-y-1.5 min-w-0 flex-1">
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="px-2.5 py-0.5 rounded-full seal-stamp text-[11px] font-bold inline-flex items-center gap-1">
+            <span className="px-2.5 py-0.5 rounded-full seal-stamp text-[11.5px] font-bold inline-flex items-center gap-1">
               <Hand className="w-3 h-3" />
               抽牌進度 {pickedSlotIndices.length} / {positions.length}
             </span>
-            <span className="px-2.5 py-0.5 rounded-full pill-gold text-[11px] font-mono font-bold">
+            <span className="px-2.5 py-0.5 rounded-full pill-gold text-[11.5px] font-mono font-bold">
               剩餘 {remainingCount} 張
             </span>
             <h3 className="font-serif-editorial font-bold text-base sm:text-lg">
@@ -489,7 +489,7 @@ export function TarotDeckPicker({
               <strong className="tone-cinnabar font-serif-editorial">
                 {nextPosition.label}
               </strong>
-              <span className="text-[11px] text-[var(--text-muted)]">
+              <span className="text-[11.5px] text-[var(--text-muted)]">
                 — {nextPosition.role}
               </span>
             </div>
@@ -506,7 +506,7 @@ export function TarotDeckPicker({
 
         <div className="flex items-center gap-1.5 flex-wrap shrink-0">
           {/* Desktop View Mode Toggle: Dual-Arc Full Spread vs Continuous Ribbon */}
-          <div className="hidden sm:inline-flex items-center p-0.5 rounded-xl surface-elevated border border-[var(--border-subtle)] text-[11px]">
+          <div className="hidden sm:inline-flex items-center p-0.5 rounded-xl surface-elevated border border-[var(--border-subtle)] text-[11.5px]">
             <button
               type="button"
               onClick={() => setLayoutMode("arc")}
@@ -562,7 +562,7 @@ export function TarotDeckPicker({
       </div>
 
       {/* Live Hover Telemetry Bar (Desktop) */}
-      <div className="hidden sm:flex items-center justify-between px-3.5 py-1.5 rounded-xl surface-elevated border border-[var(--border-subtle)] text-[11px]">
+      <div className="hidden sm:flex items-center justify-between px-3.5 py-1.5 rounded-xl surface-elevated border border-[var(--border-subtle)] text-[11.5px]">
         <span className="text-[var(--text-muted)]">
           滑鼠移過牌背預覽編號，點選任意一張入陣（共 {totalDeckCount} 張）
         </span>
@@ -645,10 +645,10 @@ export function TarotDeckPicker({
                   }`}
                 >
                   <div
-                    className={`w-full h-full rounded-xl overflow-hidden bg-[#0e0d0b] transition-transform duration-200 ease-out will-change-transform ${
+                    className={`w-full h-full rounded-[10px] overflow-hidden bg-[#151412] ring-1 ring-[#c9a66b]/40 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${
                       isPicked
                         ? "opacity-0 -translate-y-8 scale-75"
-                        : "sm:hover:-translate-y-5 sm:hover:scale-105 active:-translate-y-4 active:scale-105"
+                        : "sm:hover:-translate-y-5 sm:hover:scale-105 sm:hover:ring-2 sm:hover:ring-[#d9bb86] active:-translate-y-4 active:scale-105 active:ring-2 active:ring-[#d9bb86]"
                     }`}
                   >
                     <img
@@ -674,9 +674,17 @@ export function TarotDeckPicker({
       </div>
 
       {/* Live Target Spread Slots beneath Deck (Fixed-size slots prevent height-jump flicker) */}
-      <div className="pt-3.5 border-t border-[var(--border-subtle)] space-y-2.5">
-        <div className="text-[11px] font-bold text-[var(--text-muted)] text-center">
-          已入陣牌位（{pickedSlotIndices.length} / {positions.length}）
+      <div className="pt-3.5 border-t border-[var(--accent-gold)]/25 space-y-2.5">
+        <div className="flex flex-col items-center gap-1.5">
+          <div className="text-[11.5px] font-bold text-[var(--text-muted)] text-center">
+            已入陣牌位（{pickedSlotIndices.length} / {positions.length}）
+          </div>
+          <div className="w-full max-w-xs h-1 rounded-full bg-[var(--border-subtle)] overflow-hidden" aria-hidden="true">
+            <div
+              className="h-full bg-gradient-to-r from-[var(--accent-brand)] via-[var(--accent-gold)] to-[var(--accent-cinnabar)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              style={{ width: `${positions.length > 0 ? Math.round((pickedSlotIndices.length / positions.length) * 100) : 0}%` }}
+            />
+          </div>
         </div>
         <div
           ref={slotRailRef}
