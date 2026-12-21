@@ -26,7 +26,7 @@ export function BaziClassicalBooksCard({ bazi }: { bazi: BaziResult }) {
   if (!qtAudit) return null;
 
   return (
-    <section className="antique-frame rounded-xl p-4 sm:p-5 space-y-4">
+    <section className="antique-frame rounded-[3px] p-4 sm:p-5 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h3 className="font-serif-editorial text-base sm:text-lg font-bold flex items-center gap-2">
@@ -37,13 +37,13 @@ export function BaziClassicalBooksCard({ bazi }: { bazi: BaziResult }) {
             切換三大古籍視角，一次檢驗原局氣候調候（月令）、晚運歸宿格局（時柱）與日主本質性情。
           </p>
         </div>
-        <span className="text-[11px] px-2.5 py-1 rounded-full pill-gold font-bold shrink-0">
+        <span className="text-[11.5px] px-2.5 py-1 rounded-full pill-gold font-bold shrink-0">
           {classicalBookTab === "sanming" && smEntry ? smEntry.tier : qtAudit.grade}
         </span>
       </div>
 
       {/* Compact 3-Book Switcher with Spring Sliding Pill */}
-      <div className="grid grid-cols-3 gap-1.5 p-1 rounded-xl surface-elevated border border-[var(--border-subtle)] text-xs">
+      <div className="grid grid-cols-3 gap-1.5 p-1 rounded-[3px] surface-elevated border border-[var(--border-subtle)] text-xs">
         {(
           [
             ["qiongtong", "《窮通寶鑑》120調候"],
@@ -57,7 +57,7 @@ export function BaziClassicalBooksCard({ bazi }: { bazi: BaziResult }) {
               key={k}
               type="button"
               onClick={() => setClassicalBookTab(k)}
-              className={`relative py-2 px-2.5 rounded-lg font-bold cursor-pointer transition-colors truncate ${
+              className={`relative py-2 px-2.5 rounded-[4px] font-bold cursor-pointer transition-colors truncate ${
                 active
                   ? "text-[var(--btn-primary-text)]"
                   : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -67,7 +67,7 @@ export function BaziClassicalBooksCard({ bazi }: { bazi: BaziResult }) {
                 <m.span
                   layoutId="bazi-classic-book-pill"
                   transition={{ type: "spring", stiffness: 400, damping: 32 }}
-                  className="absolute inset-0 rounded-lg btn-imperial "
+                  className="absolute inset-0 rounded-[4px] btn-imperial "
                 />
               )}
               <span className="relative z-10">{lbl}</span>
@@ -85,7 +85,7 @@ export function BaziClassicalBooksCard({ bazi }: { bazi: BaziResult }) {
           transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
         >
           {classicalBookTab === "qiongtong" && (
-            <div className="surface-card rounded-xl p-4 sm:p-5 border border-[var(--accent-gold)]/35 space-y-3">
+            <div className="surface-card rounded-[3px] p-4 sm:p-5 border border-[var(--accent-gold)]/35 space-y-3">
               <div className="flex items-center justify-between gap-2 flex-wrap">
                 <span className="text-xs sm:text-sm font-serif-editorial font-bold tone-cinnabar tracking-wide">
                   《窮通寶鑑（欄江網）》· {qtAudit.entry.dayMaster}{qtAudit.ditiansui.element}日主生於{qtAudit.entry.monthBranch}月（{qtAudit.entry.season}令）
@@ -108,7 +108,7 @@ export function BaziClassicalBooksCard({ bazi }: { bazi: BaziResult }) {
                   })}
                 </div>
               </div>
-              <blockquote className="text-xs sm:text-sm px-4 py-3 rounded-xl surface-elevated border-l-3 border-[var(--accent-gold)] text-[var(--text-main)]">
+              <blockquote className="text-xs sm:text-sm px-4 py-3 rounded-[3px] surface-elevated border-l-3 border-[var(--accent-gold)] text-[var(--text-main)]">
                 「{qtAudit.entry.classicalQuote}」
               </blockquote>
               <p className="text-xs sm:text-[13.5px] leading-[1.82] text-[var(--text-main)]/92">
@@ -116,11 +116,11 @@ export function BaziClassicalBooksCard({ bazi }: { bazi: BaziResult }) {
                 {qtAudit.verdict}
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs leading-relaxed">
-                <div className="surface-elevated rounded-xl p-3">
+                <div className="surface-elevated rounded-[3px] p-3">
                   <span className="font-bold tone-jade">氣候病藥：</span>
                   {qtAudit.entry.climateDiagnosis}
                 </div>
-                <div className="surface-elevated rounded-xl p-3">
+                <div className="surface-elevated rounded-[3px] p-3">
                   <span className="font-bold tone-cinnabar">破候忌諱：</span>
                   {qtAudit.entry.tabooNote}
                 </div>
@@ -129,7 +129,7 @@ export function BaziClassicalBooksCard({ bazi }: { bazi: BaziResult }) {
           )}
 
           {classicalBookTab === "sanming" && smEntry && (
-            <div className="surface-card rounded-xl p-4 sm:p-5 border border-[var(--accent-gold)]/35 space-y-3">
+            <div className="surface-card rounded-[3px] p-4 sm:p-5 border border-[var(--accent-gold)]/35 space-y-3">
               <div className="flex items-center justify-between gap-2 flex-wrap">
                 <span className="text-xs sm:text-sm font-serif-editorial font-bold tone-cinnabar tracking-wide">
                   明・萬民英《三命通會》· {smEntry.dayStem}日{smEntry.hourBranch}時「{smEntry.classicalPattern}」
@@ -148,15 +148,15 @@ export function BaziClassicalBooksCard({ bazi }: { bazi: BaziResult }) {
                   {smEntry.tier}
                 </span>
               </div>
-              <blockquote className="text-xs sm:text-sm px-4 py-3 rounded-xl surface-elevated border-l-3 border-[var(--accent-cinnabar)] text-[var(--text-main)]">
+              <blockquote className="text-xs sm:text-sm px-4 py-3 rounded-[3px] surface-elevated border-l-3 border-[var(--accent-cinnabar)] text-[var(--text-main)]">
                 「{smEntry.classicalQuote}」
               </blockquote>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-                <div className="surface-elevated rounded-xl p-3 space-y-1">
+                <div className="surface-elevated rounded-[3px] p-3 space-y-1">
                   <div className="font-bold tone-gold">▸ 晚運歸宿與事業底盤</div>
                   <p className="leading-[1.8] text-[var(--text-main)]/92">{smEntry.lateLifeSummary}</p>
                 </div>
-                <div className="surface-elevated rounded-xl p-3 space-y-1">
+                <div className="surface-elevated rounded-[3px] p-3 space-y-1">
                   <div className="font-bold tone-jade">▸ 現代長線佈局建議</div>
                   <p className="leading-[1.8] text-[var(--text-main)]/92">{smEntry.modernAction}</p>
                 </div>
@@ -165,7 +165,7 @@ export function BaziClassicalBooksCard({ bazi }: { bazi: BaziResult }) {
           )}
 
           {classicalBookTab === "ditiansui" && (
-            <div className="surface-card rounded-xl p-4 sm:p-5 border border-[var(--accent-indigo)]/35 space-y-3">
+            <div className="surface-card rounded-[3px] p-4 sm:p-5 border border-[var(--accent-indigo)]/35 space-y-3">
               <div className="flex items-center justify-between gap-2 flex-wrap">
                 <span className="text-xs sm:text-sm font-serif-editorial font-bold tone-indigo tracking-wide">
                   {qtAudit.ditiansui.sourceBook} · {qtAudit.ditiansui.stem}{qtAudit.ditiansui.element}日主「{qtAudit.ditiansui.title}」
@@ -174,15 +174,15 @@ export function BaziClassicalBooksCard({ bazi }: { bazi: BaziResult }) {
                   {qtAudit.ditiansui.yinYang}{qtAudit.ditiansui.element}
                 </span>
               </div>
-              <blockquote className="text-xs sm:text-sm px-4 py-3 rounded-xl surface-elevated border-l-3 border-[var(--accent-indigo)] text-[var(--text-main)]">
+              <blockquote className="text-xs sm:text-sm px-4 py-3 rounded-[3px] surface-elevated border-l-3 border-[var(--accent-indigo)] text-[var(--text-main)]">
                 「{qtAudit.ditiansui.originalVerse}」
               </blockquote>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-                <div className="surface-elevated rounded-xl p-3 space-y-1">
+                <div className="surface-elevated rounded-[3px] p-3 space-y-1">
                   <div className="font-bold tone-indigo">▸ 性情本質</div>
                   <p className="leading-[1.8] text-[var(--text-main)]/92">{qtAudit.ditiansui.modernTrait}</p>
                 </div>
-                <div className="surface-elevated rounded-xl p-3 space-y-1">
+                <div className="surface-elevated rounded-[3px] p-3 space-y-1">
                   <div className="font-bold tone-jade">▸ 事業天賦</div>
                   <p className="leading-[1.8] text-[var(--text-main)]/92">{qtAudit.ditiansui.careerTalent}</p>
                 </div>

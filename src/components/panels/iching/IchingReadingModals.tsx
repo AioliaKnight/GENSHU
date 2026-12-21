@@ -144,20 +144,20 @@ export function HexagramDeepReadModal({
           <button
             type="button"
             onClick={() => onSelectKingWen(prevKw)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] font-semibold cursor-pointer transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[4px] surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] font-semibold cursor-pointer transition-colors"
           >
             <ChevronLeft className="w-3.5 h-3.5" />
             <span>
               上一卦：{prevHex.unicode} {prevHex.name}
             </span>
           </button>
-          <span className="text-[11px] font-mono text-[var(--text-muted)] hidden sm:inline tracking-wider">
+          <span className="text-[11.5px] font-mono text-[var(--text-muted)] hidden sm:inline tracking-wider">
             第 {String(hex.kingWen).padStart(2, "0")} / 64 卦
           </span>
           <button
             type="button"
             onClick={() => onSelectKingWen(nextKw)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] font-semibold cursor-pointer transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[4px] surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] font-semibold cursor-pointer transition-colors"
           >
             <span>
               下一卦：{nextHex.unicode} {nextHex.name}
@@ -169,9 +169,9 @@ export function HexagramDeepReadModal({
     >
       <div className="p-4 sm:p-6 space-y-5">
         {/* Song-Edition Folio Identity Strip */}
-        <div className="surface-elevated rounded-xl p-4 border border-[var(--border-subtle)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="surface-elevated rounded-[3px] p-4 border border-[var(--border-subtle)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-4 min-w-0">
-            <div className="surface-card rounded-xl px-3.5 py-2.5 border border-[var(--border-subtle)] flex flex-col items-center gap-1.5 shrink-0">
+            <div className="surface-card rounded-[3px] px-3.5 py-2.5 border border-[var(--border-subtle)] flex flex-col items-center gap-1.5 shrink-0">
               <ModalHexagramGlyph binary={hex.binary} movingMask={movingMask} />
               <span className="text-[11.5px] font-mono text-[var(--text-muted)]">
                 {hex.upperTrigram}上{hex.lowerTrigram}下
@@ -210,7 +210,7 @@ export function HexagramDeepReadModal({
           <button
             type="button"
             onClick={() => onSelectKingWen(report.kingWenPartner.kingWen)}
-            className="surface-card rounded-xl px-3.5 py-2.5 border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-left cursor-pointer transition-colors shrink-0 sm:min-w-[148px]"
+            className="surface-card rounded-[3px] px-3.5 py-2.5 border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-left cursor-pointer transition-colors shrink-0 sm:min-w-[148px]"
             title="點擊切換檢視文王序對偶卦"
           >
             <div className="text-[11.5px] tracking-wider text-[var(--text-muted)]">
@@ -226,7 +226,7 @@ export function HexagramDeepReadModal({
         </div>
 
         {/* Inner Reading Tabs */}
-        <div className="inline-flex p-1 rounded-xl segmented-track gap-1 text-xs w-full sm:w-auto">
+        <div className="inline-flex p-1 rounded-[3px] segmented-track gap-1 text-xs w-full sm:w-auto">
           {[
             { id: "classics" as const, label: "原典四經與實戰" },
             { id: "structure" as const, label: "六爻象數與變爻" },
@@ -236,7 +236,7 @@ export function HexagramDeepReadModal({
               key={t.id}
               type="button"
               onClick={() => setSection(t.id)}
-              className={`flex-1 sm:flex-initial px-3.5 py-1.5 rounded-lg font-semibold cursor-pointer transition-colors ${
+              className={`flex-1 sm:flex-initial px-3.5 py-1.5 rounded-[4px] font-semibold cursor-pointer transition-colors ${
                 section === t.id
                   ? "btn-imperial"
                   : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -251,7 +251,7 @@ export function HexagramDeepReadModal({
           <div className="space-y-4">
             {/* Primary Zhouyi Canon Verse */}
             <div className="editorial-callout callout-gold px-4 sm:px-5 py-3.5 space-y-1">
-              <div className="text-[11px] font-bold tracking-[0.12em] tone-gold">
+              <div className="text-[11.5px] font-bold tracking-[0.12em] tone-gold">
                 周易經文・卦辭
               </div>
               <p className="font-serif-editorial text-[15.5px] sm:text-base text-[var(--text-main)] leading-[1.95] tracking-[0.04em]">
@@ -302,7 +302,7 @@ export function HexagramDeepReadModal({
             {/* Signature Iconic Yao Quote */}
             <div className="reading-well-accent p-4 sm:p-5 space-y-2">
               <div className="flex items-center justify-between gap-2 flex-wrap">
-                <span className="text-[11px] font-bold tracking-[0.1em] tone-brand">
+                <span className="text-[11.5px] font-bold tracking-[0.1em] tone-brand">
                   本卦代表名爻原典
                 </span>
                 <span className="pill-gold text-xs px-2.5 py-0.5 font-semibold">
@@ -322,7 +322,7 @@ export function HexagramDeepReadModal({
               const allYao = getHexagramYaoCi(hex.kingWen);
               const yong = getYongJiuYongLiu(hex.kingWen);
               return (
-                <div className="surface-card rounded-xl p-4 border border-[var(--border-subtle)] space-y-2.5">
+                <div className="surface-card rounded-[3px] p-4 border border-[var(--border-subtle)] space-y-2.5">
                   <div className="flex items-center justify-between gap-2 flex-wrap">
                     <div className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
                       《周易》全六爻原典爻辭（初爻～上爻{yong ? `・含${yong.title}` : ""}）
@@ -337,7 +337,7 @@ export function HexagramDeepReadModal({
                       return (
                         <div
                           key={`modal-yao-${y.line}`}
-                          className={`rounded-lg px-3 py-2 text-xs border ${
+                          className={`rounded-[4px] px-3 py-2 text-xs border ${
                             isMov
                               ? "bg-[var(--accent-cinnabar-bg)]/70 border-[var(--accent-cinnabar)]/45"
                               : "surface-elevated border-transparent"
@@ -361,7 +361,7 @@ export function HexagramDeepReadModal({
                       );
                     })}
                     {yong && (
-                      <div className="rounded-lg px-3 py-2 text-xs surface-elevated border border-[var(--accent-gold)]/40 space-y-0.5">
+                      <div className="rounded-[4px] px-3 py-2 text-xs surface-elevated border border-[var(--accent-gold)]/40 space-y-0.5">
                         <div className="text-xs font-bold tone-gold">
                           {yong.title}（六爻全變特例）
                         </div>
@@ -371,7 +371,7 @@ export function HexagramDeepReadModal({
                         <p className="font-serif-editorial text-[11.5px] tone-gold">
                           《小象》：{yong.xiaoXiang}
                         </p>
-                        <p className="text-[11px] text-[var(--text-secondary)]">{yong.plainGuide}</p>
+                        <p className="text-[11.5px] text-[var(--text-secondary)]">{yong.plainGuide}</p>
                       </div>
                     )}
                   </div>
@@ -381,7 +381,7 @@ export function HexagramDeepReadModal({
 
                         {/* Modern Practical Reading Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              <div className="surface-card rounded-xl p-4 border border-[var(--border-subtle)] space-y-2">
+              <div className="surface-card rounded-[3px] p-4 border border-[var(--border-subtle)] space-y-2">
                 <div className="font-serif-editorial font-bold text-sm tone-gold">
                   白話總斷與大象心法
                 </div>
@@ -393,7 +393,7 @@ export function HexagramDeepReadModal({
                 </p>
               </div>
 
-              <div className="surface-card rounded-xl p-4 border border-[var(--border-subtle)] space-y-2">
+              <div className="surface-card rounded-[3px] p-4 border border-[var(--border-subtle)] space-y-2">
                 <div className="font-serif-editorial font-bold text-sm tone-cinnabar">
                   現代決策原則與盲區提醒
                 </div>
@@ -406,7 +406,7 @@ export function HexagramDeepReadModal({
                 </p>
               </div>
 
-              <div className="surface-elevated rounded-xl p-4 space-y-1.5">
+              <div className="surface-elevated rounded-[3px] p-4 space-y-1.5">
                 <div className="font-serif-editorial font-bold text-[13px] text-[var(--text-main)]">
                   事業・專案執行
                 </div>
@@ -415,7 +415,7 @@ export function HexagramDeepReadModal({
                 </p>
               </div>
 
-              <div className="surface-elevated rounded-xl p-4 space-y-1.5">
+              <div className="surface-elevated rounded-[3px] p-4 space-y-1.5">
                 <div className="font-serif-editorial font-bold text-[13px] text-[var(--text-main)]">
                   財運・資源配置節奏
                 </div>
@@ -424,7 +424,7 @@ export function HexagramDeepReadModal({
                 </p>
               </div>
 
-              <div className="surface-elevated rounded-xl p-4 space-y-1.5 sm:col-span-2">
+              <div className="surface-elevated rounded-[3px] p-4 space-y-1.5 sm:col-span-2">
                 <div className="font-serif-editorial font-bold text-[13px] text-[var(--text-main)]">
                   人際・情感互動
                 </div>
@@ -449,7 +449,7 @@ export function HexagramDeepReadModal({
                 return (
                   <div
                     key={ln.line}
-                    className={`rounded-xl p-3.5 border transition-colors ${
+                    className={`rounded-[3px] p-3.5 border transition-colors ${
                       isMoving
                         ? "bg-[var(--accent-cinnabar-bg)] border-[var(--accent-cinnabar)]"
                         : "surface-elevated border-[var(--border-subtle)]"
@@ -524,7 +524,7 @@ export function HexagramDeepReadModal({
                       <button
                         type="button"
                         onClick={() => onToggleMovingAt(ln.idx)}
-                        className={`px-3 py-1 rounded-lg text-[11px] font-bold cursor-pointer transition-colors ${
+                        className={`px-3 py-1 rounded-[4px] text-[11.5px] font-bold cursor-pointer transition-colors ${
                           isMoving
                             ? "btn-imperial"
                             : "surface-card border border-[var(--border-subtle)] text-[var(--text-muted)] hover:border-[var(--accent-cinnabar)] hover:text-[var(--text-main)]"
@@ -556,7 +556,7 @@ export function HexagramDeepReadModal({
                           onOpenChange(false);
                           onSendToLiuyao(hex.binary, movingMask);
                         }}
-                        className="px-2.5 py-1 rounded-lg pill-gold text-[11px] font-bold cursor-pointer"
+                        className="px-2.5 py-1 rounded-[4px] pill-gold text-[11.5px] font-bold cursor-pointer"
                       >
                         帶入六爻納甲排盤
                       </button>
@@ -568,7 +568,7 @@ export function HexagramDeepReadModal({
                         onSelectKingWen(movingTransform.transformedHex.kingWen);
                         setSection("classics");
                       }}
-                      className="px-2.5 py-1 rounded-lg btn-imperial text-[11px] font-semibold cursor-pointer"
+                      className="px-2.5 py-1 rounded-[4px] btn-imperial text-[11.5px] font-semibold cursor-pointer"
                     >
                       跳轉詳讀之卦
                     </button>
@@ -592,13 +592,13 @@ export function HexagramDeepReadModal({
                   onSelectKingWen(t.kingWen);
                   setSection("classics");
                 }}
-                className="surface-elevated hover:border-[var(--accent-gold)] border border-[var(--border-subtle)] rounded-xl p-4 text-left space-y-2 cursor-pointer transition-colors group"
+                className="surface-elevated hover:border-[var(--accent-gold)] border border-[var(--border-subtle)] rounded-[3px] p-4 text-left space-y-2 cursor-pointer transition-colors group"
               >
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-bold tone-gold">
                     {t.role} · {t.roleTag}
                   </span>
-                  <span className="font-mono text-[11px] text-[var(--text-muted)]">
+                  <span className="font-mono text-[11.5px] text-[var(--text-muted)]">
                     第 {t.kingWen} 卦
                   </span>
                 </div>
@@ -665,7 +665,7 @@ export function TrigramEncyclopediaModal({
           const sg = getTrigramShuoGuaProfile(trigram.key);
           return (
             <div className="editorial-callout callout-gold px-4 py-3.5 space-y-2">
-              <div className="text-[11px] font-bold tracking-[0.1em] tone-gold">
+              <div className="text-[11.5px] font-bold tracking-[0.1em] tone-gold">
                 《周易・說卦傳》原典全錄（第七・五・十一章）
               </div>
               <p className="font-serif-editorial text-[13.5px] tone-cinnabar leading-[1.82]">
@@ -700,7 +700,7 @@ export function TrigramEncyclopediaModal({
           ].map(([k, v]) => (
             <div
               key={k}
-              className="surface-elevated rounded-xl p-3 border border-[var(--border-subtle)]"
+              className="surface-elevated rounded-[3px] p-3 border border-[var(--border-subtle)]"
             >
               <div className="text-xs text-[var(--text-muted)]">{k}</div>
               <div className="font-bold text-[var(--text-main)] mt-1">{v}</div>
@@ -727,7 +727,7 @@ export function TrigramEncyclopediaModal({
             <span className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
               京房「{trigram.key}宮」所屬八卦
             </span>
-            <span className="text-[11px] text-[var(--text-muted)]">點擊卦卡詳讀原典</span>
+            <span className="text-[11.5px] text-[var(--text-muted)]">點擊卦卡詳讀原典</span>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
             {palaceHexagrams.map(({ hex, meta }) => (
@@ -738,7 +738,7 @@ export function TrigramEncyclopediaModal({
                   onOpenChange(false);
                   onOpenHexagram(hex.kingWen);
                 }}
-                className="surface-elevated hover:border-[var(--accent-gold)] border border-[var(--border-subtle)] rounded-xl p-3 text-left cursor-pointer transition-colors"
+                className="surface-elevated hover:border-[var(--accent-gold)] border border-[var(--border-subtle)] rounded-[3px] p-3 text-left cursor-pointer transition-colors"
               >
                 <div className="flex items-center justify-between text-xs text-[var(--text-muted)]">
                   <span>{meta.rankName}</span>
@@ -810,11 +810,11 @@ export function CoinCastAndZhuxiModal({
       description="遵循古法三錢機率（老陰6=1/8、少陽7=3/8、少陰8=3/8、老陽9=1/8），起卦後可一鍵帶入六爻與變爻紀錄"
     >
       <div className="p-4 sm:p-6 space-y-4">
-        <div className="inline-flex p-1 rounded-xl segmented-track gap-1 text-xs">
+        <div className="inline-flex p-1 rounded-[3px] segmented-track gap-1 text-xs">
           <button
             type="button"
             onClick={() => setTab("coins")}
-            className={`px-3.5 py-1.5 rounded-lg font-semibold cursor-pointer ${
+            className={`px-3.5 py-1.5 rounded-[4px] font-semibold cursor-pointer ${
               tab === "coins" ? "btn-imperial" : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
             }`}
           >
@@ -823,7 +823,7 @@ export function CoinCastAndZhuxiModal({
           <button
             type="button"
             onClick={() => setTab("zhuxi")}
-            className={`px-3.5 py-1.5 rounded-lg font-semibold cursor-pointer ${
+            className={`px-3.5 py-1.5 rounded-[4px] font-semibold cursor-pointer ${
               tab === "zhuxi" ? "btn-imperial" : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
             }`}
           >
@@ -838,7 +838,7 @@ export function CoinCastAndZhuxiModal({
                 type="button"
                 onClick={handleTossNext}
                 disabled={tossedLines.length >= 6}
-                className="px-4 py-2 rounded-xl btn-imperial text-xs font-bold cursor-pointer disabled:opacity-50"
+                className="px-4 py-2 rounded-[3px] btn-imperial text-xs font-bold cursor-pointer disabled:opacity-50"
               >
                 {tossedLines.length < 6
                   ? `擲第 ${tossedLines.length + 1} 爻（三枚銅錢）`
@@ -847,7 +847,7 @@ export function CoinCastAndZhuxiModal({
               <button
                 type="button"
                 onClick={handleTossAll}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl pill-gold text-xs font-bold cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[3px] pill-gold text-xs font-bold cursor-pointer"
               >
                 <RefreshCw className="w-3.5 h-3.5" />
                 一鍵起滿六爻
@@ -856,7 +856,7 @@ export function CoinCastAndZhuxiModal({
                 <button
                   type="button"
                   onClick={() => setTossedLines([])}
-                  className="px-3 py-2 rounded-xl surface-elevated border border-[var(--border-subtle)] text-xs font-semibold cursor-pointer"
+                  className="px-3 py-2 rounded-[3px] surface-elevated border border-[var(--border-subtle)] text-xs font-semibold cursor-pointer"
                 >
                   清空重擲
                 </button>
@@ -870,7 +870,7 @@ export function CoinCastAndZhuxiModal({
                 return (
                   <div
                     key={idx}
-                    className={`rounded-xl px-3.5 py-2.5 border flex items-center justify-between gap-2 text-xs ${
+                    className={`rounded-[3px] px-3.5 py-2.5 border flex items-center justify-between gap-2 text-xs ${
                       res?.isMoving
                         ? "bg-[var(--accent-cinnabar-bg)] border-[var(--accent-cinnabar)]"
                         : "surface-elevated border-[var(--border-subtle)]"
@@ -881,7 +881,7 @@ export function CoinCastAndZhuxiModal({
                     </span>
                     {res ? (
                       <>
-                        <div className="flex items-center gap-1.5 font-mono text-[11px]">
+                        <div className="flex items-center gap-1.5 font-mono text-[11.5px]">
                           {res.coins.map((c, ci) => (
                             <span
                               key={ci}
@@ -910,7 +910,7 @@ export function CoinCastAndZhuxiModal({
             </div>
 
             {completeTransform && (
-              <div className="surface-card rounded-xl p-4 border border-[var(--accent-gold)] space-y-3 text-xs">
+              <div className="surface-card rounded-[3px] p-4 border border-[var(--accent-gold)] space-y-3 text-xs">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2 font-serif-editorial font-bold text-base">
                     <span>
@@ -926,7 +926,7 @@ export function CoinCastAndZhuxiModal({
                       </>
                     )}
                   </div>
-                  <span className="pill-cinnabar text-[11px] px-2.5 py-0.5 font-semibold">
+                  <span className="pill-cinnabar text-[11.5px] px-2.5 py-0.5 font-semibold">
                     {completeTransform.zhuxiRuleTitle}
                   </span>
                 </div>
@@ -943,7 +943,7 @@ export function CoinCastAndZhuxiModal({
                     );
                     onOpenChange(false);
                   }}
-                  className="w-full py-2.5 rounded-xl btn-imperial text-xs font-bold cursor-pointer"
+                  className="w-full py-2.5 rounded-[3px] btn-imperial text-xs font-bold cursor-pointer"
                 >
                   套用此六爻與變爻至典籍與紀錄面板
                 </button>
@@ -959,13 +959,13 @@ export function CoinCastAndZhuxiModal({
               {ZHUXI_MOVING_RULES_TABLE.map((row) => (
                 <div
                   key={row.count}
-                  className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-1.5"
+                  className="surface-elevated rounded-[3px] p-3.5 border border-[var(--border-subtle)] space-y-1.5"
                 >
                   <div className="flex items-center justify-between gap-2 flex-wrap">
                     <span className="font-serif-editorial font-bold text-sm tone-cinnabar">
                       {row.count}（{row.title}）
                     </span>
-                    <span className="pill-gold text-[11px] px-2.5 py-0.5 font-semibold">
+                    <span className="pill-gold text-[11.5px] px-2.5 py-0.5 font-semibold">
                       斷卦重心：{row.primaryFocus}
                     </span>
                   </div>
@@ -1006,7 +1006,7 @@ export function MeihuaReportModal({
       description={`${result.methodLabel} · 體卦 ${result.tiTrigram.key}（${result.tiTrigram.element}・月令${result.tiSeasonStrength.status}） · 動在${result.movingLineName}`}
     >
       <div className="p-4 sm:p-6 space-y-5">
-        <div className="surface-elevated rounded-xl p-4 border border-[var(--border-subtle)] space-y-2">
+        <div className="surface-elevated rounded-[3px] p-4 border border-[var(--border-subtle)] space-y-2">
           <div className="text-[11.5px] font-mono text-[var(--text-muted)]">
             {result.formulaNote}
           </div>
@@ -1055,7 +1055,7 @@ export function MeihuaReportModal({
           ].map((st) => (
             <div
               key={st.stageLabel}
-              className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-1.5"
+              className="surface-elevated rounded-[3px] p-3.5 border border-[var(--border-subtle)] space-y-1.5"
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
@@ -1100,7 +1100,7 @@ export function MeihuaReportModal({
                   onOpenChange(false);
                   onOpenHexagram(h.kingWen);
                 }}
-                className="surface-elevated hover:border-[var(--accent-gold)] border border-[var(--border-subtle)] rounded-xl p-3 text-center cursor-pointer transition-colors"
+                className="surface-elevated hover:border-[var(--accent-gold)] border border-[var(--border-subtle)] rounded-[3px] p-3 text-center cursor-pointer transition-colors"
               >
                 <div className="text-xs text-[var(--text-muted)]">{label}</div>
                 <div className="text-2xl tone-gold my-1">{h.unicode}</div>
@@ -1161,7 +1161,7 @@ export function TenWingsReaderModal({
     >
       <div className="p-4 sm:p-6 space-y-4">
         <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex flex-wrap p-1 rounded-xl segmented-track gap-1 text-xs">
+          <div className="inline-flex flex-wrap p-1 rounded-[3px] segmented-track gap-1 text-xs">
             {(
               [
                 ["xici-shang", "繫辭上"],
@@ -1179,7 +1179,7 @@ export function TenWingsReaderModal({
                   setActiveKey(k);
                   setQuery("");
                 }}
-                className={`px-3 py-1.5 rounded-lg font-bold cursor-pointer transition-colors ${
+                className={`px-3 py-1.5 rounded-[4px] font-bold cursor-pointer transition-colors ${
                   activeKey === k && !query.trim()
                     ? "btn-imperial"
                     : "text-[var(--text-secondary)] hover:text-[var(--text-main)]"
@@ -1195,7 +1195,7 @@ export function TenWingsReaderModal({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="檢索十翼名句（如 積善之家、窮則變、太極）..."
-            className="flex-1 min-w-[200px] px-3 py-1.5 rounded-lg mingli-field text-xs"
+            className="flex-1 min-w-[200px] px-3 py-1.5 rounded-[4px] mingli-field text-xs"
           />
         </div>
 
@@ -1212,9 +1212,9 @@ export function TenWingsReaderModal({
               searchHits.slice(0, 40).map((hit, idx) => (
                 <div
                   key={`tw-hit-${idx}`}
-                  className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-1"
+                  className="surface-elevated rounded-[3px] p-3.5 border border-[var(--border-subtle)] space-y-1"
                 >
-                  <div className="text-[11px] font-bold tone-gold">
+                  <div className="text-[11.5px] font-bold tone-gold">
                     {hit.sourceTitle} · {hit.chapterTitle}
                   </div>
                   <p className="font-serif-editorial text-[13.5px] leading-[1.85] text-[var(--text-main)]">
@@ -1231,7 +1231,7 @@ export function TenWingsReaderModal({
               return (
                 <div
                   key={`wy-${kw}`}
-                  className="surface-elevated rounded-xl p-4 border border-[var(--border-subtle)] space-y-2.5"
+                  className="surface-elevated rounded-[3px] p-4 border border-[var(--border-subtle)] space-y-2.5"
                 >
                   <div className="font-serif-editorial font-bold text-sm tone-gold">
                     {wy.hexName}・{wy.title}
@@ -1258,13 +1258,13 @@ export function TenWingsReaderModal({
               </div>
               {activeTreatise.slug === "shuogua" && (
                 <div className="flex flex-wrap items-center gap-1.5 pb-1">
-                  <span className="text-[11px] font-semibold text-[var(--text-muted)]">
+                  <span className="text-[11.5px] font-semibold text-[var(--text-muted)]">
                     單卦高亮聚焦：
                   </span>
                   <button
                     type="button"
                     onClick={() => setSelectedTrigramChip(null)}
-                    className={`px-2 py-0.5 rounded-md text-[11px] font-semibold cursor-pointer transition-colors ${
+                    className={`px-2 py-0.5 rounded-md text-[11.5px] font-semibold cursor-pointer transition-colors ${
                       selectedTrigramChip === null
                         ? "btn-imperial"
                         : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -1279,7 +1279,7 @@ export function TenWingsReaderModal({
                       onClick={() =>
                         setSelectedTrigramChip((prev) => (prev === tk ? null : tk))
                       }
-                      className={`px-2 py-0.5 rounded-md text-[11px] font-bold cursor-pointer transition-colors ${
+                      className={`px-2 py-0.5 rounded-md text-[11.5px] font-bold cursor-pointer transition-colors ${
                         selectedTrigramChip === tk
                           ? "btn-imperial"
                           : "surface-elevated text-[var(--text-secondary)] hover:text-[var(--text-main)]"
@@ -1293,7 +1293,7 @@ export function TenWingsReaderModal({
               {activeTreatise.chapters.map((ch, idx) => (
                 <div
                   key={`${activeTreatise.slug}-${idx}`}
-                  className="surface-elevated rounded-xl p-4 border border-[var(--border-subtle)] space-y-2"
+                  className="surface-elevated rounded-[3px] p-4 border border-[var(--border-subtle)] space-y-2"
                 >
                   <div className="font-serif-editorial font-bold text-sm tone-gold">
                     {ch.chapterTitle}
@@ -1307,7 +1307,7 @@ export function TenWingsReaderModal({
                       return (
                         <p
                           key={`${activeTreatise.slug}-${idx}-${pi}`}
-                          className={`font-serif-editorial text-[13.5px] leading-[1.9] rounded-lg transition-colors ${
+                          className={`font-serif-editorial text-[13.5px] leading-[1.9] rounded-[4px] transition-colors ${
                             isFocused
                               ? "bg-[var(--accent-gold-bg)] border-l-2 border-[var(--accent-gold)] px-3 py-1.5 text-[var(--text-main)] font-semibold"
                               : "text-[var(--text-main)]"

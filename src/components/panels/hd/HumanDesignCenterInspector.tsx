@@ -225,7 +225,7 @@ export function HumanDesignCenterInspector({
       {/* 1. Selected Center Detail Card + Connected Channels + Inline Gate Preview */}
       <div
         key={focusedCenter.key}
-        className="surface-card rounded-xl p-4 sm:p-5 border border-[var(--accent-gold)]/55 space-y-3.5 animate-scroll-reveal"
+        className="surface-card rounded-[3px] p-4 sm:p-5 border border-[var(--accent-gold)]/55 space-y-3.5 animate-scroll-reveal"
       >
         {/* Header Row */}
         <div className="flex items-start justify-between gap-2 flex-wrap">
@@ -305,7 +305,7 @@ export function HumanDesignCenterInspector({
         {/* Active Gates inside this Center + Instant Inline Gate Preview Drawer */}
         <div className="pt-2.5 border-t border-[var(--border-subtle)] space-y-2.5">
           <div className="flex items-center justify-between gap-2 flex-wrap">
-            <div className="text-[11px] font-bold text-[var(--text-muted)]">
+            <div className="text-[11.5px] font-bold text-[var(--text-muted)]">
               本中心已啟動閘門（點擊立即展開易經卦與天賦解讀）：
             </div>
             <button
@@ -328,7 +328,7 @@ export function HumanDesignCenterInspector({
                       key={gate}
                       type="button"
                       onClick={() => onSelectGate(gate)}
-                      className={`text-[11px] px-2.5 py-1 rounded-full font-bold transition-all cursor-pointer inline-flex items-center gap-1.5 border active:scale-95 ${
+                      className={`text-[11.5px] px-2.5 py-1 rounded-full font-bold transition-all cursor-pointer inline-flex items-center gap-1.5 border active:scale-95 ${
                         isSelG
                           ? "btn-imperial border-transparent"
                           : mode === "design"
@@ -345,7 +345,7 @@ export function HumanDesignCenterInspector({
                           isSelG
                             ? "bg-white/20 text-white"
                             : isConnected
-                            ? "bg-emerald-500/15 tone-jade"
+                            ? "bg-[var(--accent-jade-bg)] tone-jade"
                             : "bg-black/10 text-[var(--text-muted)]"
                         }`}
                       >
@@ -360,7 +360,7 @@ export function HumanDesignCenterInspector({
               {inlineGatePreview && (
                 <div
                   key={`inline-gate-${inlineGatePreview.gate}`}
-                  className="surface-elevated rounded-xl p-3 border border-[var(--border-subtle)] space-y-2 text-[11.5px] animate-scroll-reveal"
+                  className="surface-elevated rounded-[3px] p-3 border border-[var(--border-subtle)] space-y-2 text-[11.5px] animate-scroll-reveal"
                 >
                   <div className="flex items-center justify-between gap-2 flex-wrap">
                     <div className="font-serif-editorial font-bold text-xs sm:text-[13px] tone-cinnabar flex items-center gap-1.5 flex-wrap">
@@ -398,12 +398,12 @@ export function HumanDesignCenterInspector({
                   )}
 
                   {/* Gift vs Shadow 2-col */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px]">
-                    <div className="rounded-lg px-2.5 py-1.5 pill-jade leading-snug">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11.5px]">
+                    <div className="rounded-[4px] px-2.5 py-1.5 pill-jade leading-snug">
                       <strong>高頻天賦：</strong>
                       {inlineGatePreview.gift}
                     </div>
-                    <div className="rounded-lg px-2.5 py-1.5 pill-cinnabar leading-snug">
+                    <div className="rounded-[4px] px-2.5 py-1.5 pill-cinnabar leading-snug">
                       <strong>低頻提醒：</strong>
                       {inlineGatePreview.shadow}
                     </div>
@@ -426,7 +426,7 @@ export function HumanDesignCenterInspector({
               )}
             </>
           ) : (
-            <div className="text-[11.5px] text-[var(--text-muted)] surface-elevated rounded-lg px-3 py-2 border border-[var(--border-subtle)]">
+            <div className="text-[11.5px] text-[var(--text-muted)] surface-elevated rounded-[4px] px-3 py-2 border border-[var(--border-subtle)]">
               本中心無固定啟動閘門（完全開放吸收中心），對外界環境與流日變化高度敏銳，最具客觀洞察潛力。
             </div>
           )}
@@ -434,7 +434,7 @@ export function HumanDesignCenterInspector({
       </div>
 
       {/* 2. Connected Channels & Hanging Gates Dual-View Panel */}
-      <div className="surface-card rounded-xl p-4 sm:p-5 space-y-3">
+      <div className="surface-card rounded-[3px] p-4 sm:p-5 space-y-3">
         <div className="flex items-center justify-between flex-wrap gap-2">
           <h4 className="font-serif-editorial font-bold text-sm sm:text-base flex items-center gap-2">
             <Activity className="w-4 h-4 tone-cinnabar" />
@@ -442,7 +442,7 @@ export function HumanDesignCenterInspector({
               ? `已接通天賦通道（${hd.channels.length} 條）`
               : `懸掛閘門與半線潛能（${hangingGatesList.length} 條）`}
           </h4>
-          <div className="inline-flex p-0.5 rounded-lg segmented-track text-[11px]">
+          <div className="inline-flex p-0.5 rounded-[4px] segmented-track text-[11.5px]">
             <button
               type="button"
               onClick={() => setChannelViewTab("connected")}
@@ -518,7 +518,7 @@ export function HumanDesignCenterInspector({
                         onSelectCenter(ch.centers[0]);
                         onSelectGate(ch.gates[0]);
                       }}
-                      className={`text-left rounded-xl p-3 text-xs space-y-2 transition-all cursor-pointer border active:scale-[0.99] ${
+                      className={`text-left rounded-[3px] p-3 text-xs space-y-2 transition-all cursor-pointer border active:scale-[0.99] ${
                         isFocus
                           ? "antique-frame border-[var(--accent-cinnabar)]"
                           : "surface-elevated border-transparent hover:border-[var(--border-strong)]"
@@ -529,13 +529,13 @@ export function HumanDesignCenterInspector({
                           <Zap className="w-3.5 h-3.5 tone-gold shrink-0" />
                           {ch.name}
                         </span>
-                        <span className="font-mono text-[11px] px-2 py-0.5 rounded surface-card font-bold">
+                        <span className="font-mono text-[11.5px] px-2 py-0.5 rounded surface-card font-bold">
                           {ch.id}
                         </span>
                       </div>
 
                       {/* Visual Gate-to-Gate & Center-to-Center Flow Strip */}
-                      <div className="flex items-center justify-between gap-1 text-[11.5px] surface-card rounded-lg px-2 py-1 border border-[var(--border-subtle)]/70">
+                      <div className="flex items-center justify-between gap-1 text-[11.5px] surface-card rounded-[4px] px-2 py-1 border border-[var(--border-subtle)]/70">
                         <span className="inline-flex items-center gap-1 font-semibold">
                           <span
                             className="w-2 h-2 rounded-full inline-block"
@@ -574,7 +574,7 @@ export function HumanDesignCenterInspector({
                           {ch.keynote}
                         </div>
                       )}
-                      <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">{ch.theme}</p>
+                      <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">{ch.theme}</p>
                     </button>
                   );
                 })}
@@ -592,7 +592,7 @@ export function HumanDesignCenterInspector({
         {/* Hanging Gates View (explains all half-lit lines on BodyGraph!) */}
         {channelViewTab === "hanging" && (
           <div className="space-y-2.5">
-            <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">
+            <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
               人體圖上只亮半段的線條即為「懸掛閘門」：你已具備單端天賦，遇到帶有對岸閘門的夥伴或流日過境時便會瞬間接通產生化學反應。點擊任一張卡即可在左側人體圖高亮該半線位置。
             </p>
             {hangingGatesList.length > 0 ? (
@@ -611,7 +611,7 @@ export function HumanDesignCenterInspector({
                         onSelectCenter(item.centerKey);
                         onSelectGate(item.gate);
                       }}
-                      className={`text-left rounded-xl p-2.5 text-xs space-y-1.5 transition-all cursor-pointer border active:scale-[0.99] ${
+                      className={`text-left rounded-[3px] p-2.5 text-xs space-y-1.5 transition-all cursor-pointer border active:scale-[0.99] ${
                         isFocus
                           ? "antique-frame border-[var(--accent-cyan)]"
                           : "surface-elevated border-transparent hover:border-[var(--border-strong)]"

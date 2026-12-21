@@ -35,10 +35,10 @@ export function HumanDesignTransitCard({ hd }: { hd: HumanDesignResult }) {
   }, [hd, dateStr, useToday]);
 
   return (
-    <div className="surface-card rounded-2xl p-4 sm:p-5 border border-[var(--border-subtle)] space-y-4">
+    <div className="surface-card rounded-[3px] p-4 sm:p-5 border border-[var(--border-subtle)] space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="min-w-0">
-          <span className="text-[11px] tracking-[0.18em] uppercase tone-gold font-semibold">
+          <span className="text-[11.5px] tracking-[0.18em] uppercase tone-gold font-semibold">
             LIVE TRANSITS · 流日能量過境
           </span>
           <h4 className="text-base font-bold text-[var(--text-main)] mt-0.5">
@@ -53,13 +53,13 @@ export function HumanDesignTransitCard({ hd }: { hd: HumanDesignResult }) {
               setUseToday(false);
               setDateStr(e.target.value);
             }}
-            className="mingli-field flex-1 sm:flex-none min-h-[40px] text-xs px-2.5 py-1.5 rounded-xl font-mono"
+            className="mingli-field flex-1 sm:flex-none min-h-[40px] text-xs px-2.5 py-1.5 rounded-[3px] font-mono"
             aria-label="選擇流日過境日期"
           />
           <button
             type="button"
             onClick={() => setUseToday(true)}
-            className={`min-h-[40px] text-xs px-3.5 py-1.5 rounded-xl border transition-colors cursor-pointer touch-manipulation active:scale-[0.98] shrink-0 ${
+            className={`min-h-[40px] text-xs px-3.5 py-1.5 rounded-[3px] border transition-colors cursor-pointer touch-manipulation active:scale-[0.98] shrink-0 ${
               useToday
                 ? "border-[var(--accent-gold)] tone-gold bg-[var(--accent-gold)]/10 font-semibold"
                 : "surface-elevated border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -84,7 +84,7 @@ export function HumanDesignTransitCard({ hd }: { hd: HumanDesignResult }) {
             {transit.ephemeralChannels.map((item) => (
               <div
                 key={item.channel.id}
-                className="surface-elevated rounded-xl p-3 border border-[var(--accent-gold)]/35 space-y-1"
+                className="surface-elevated rounded-[3px] p-3 border border-[var(--accent-gold)]/35 space-y-1"
               >
                 <div className="flex flex-wrap items-center justify-between gap-1.5">
                   <span className="text-xs font-bold text-[var(--text-main)]">
@@ -117,7 +117,7 @@ export function HumanDesignTransitCard({ hd }: { hd: HumanDesignResult }) {
         <div className="flex flex-wrap items-center gap-1.5 text-xs">
           <span className="text-[var(--text-muted)]">今日暫時被點亮的空白中心：</span>
           {transit.newlyDefinedCenters.map((c) => (
-            <span key={c} className="tag-slip text-[11px] tone-cinnabar">
+            <span key={c} className="tag-slip text-[11.5px] tone-cinnabar">
               {CENTER_ZH[c]}
             </span>
           ))}
@@ -125,12 +125,12 @@ export function HumanDesignTransitCard({ hd }: { hd: HumanDesignResult }) {
       )}
 
       <div className="pt-1 border-t border-[var(--border-subtle)]/60">
-        <div className="text-[11px] text-[var(--text-muted)] mb-2">
+        <div className="text-[11.5px] text-[var(--text-muted)] mb-2">
           流日行星閘門快覽（太陽・地球・月亮・南北交與主星）
         </div>
         <div className="flex flex-wrap gap-1.5">
           {transit.transitActivations.slice(0, 8).map((a) => (
-            <span key={a.planet} className="tag-slip text-[11px] tabular-nums">
+            <span key={a.planet} className="tag-slip text-[11.5px] tabular-nums">
               {a.planet} {a.gate}.{a.line}
             </span>
           ))}

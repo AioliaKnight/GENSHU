@@ -87,7 +87,7 @@ export function HumanDesignGuideSection({
   }, [hd.profile]);
 
   return (
-    <div className="surface-card rounded-xl p-4 sm:p-5 space-y-4">
+    <div className="surface-card rounded-[3px] p-4 sm:p-5 space-y-4">
       {/* Section Header + 4-Category Sub-Navigation */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="space-y-0.5">
@@ -103,7 +103,7 @@ export function HumanDesignGuideSection({
         <div
           role="tablist"
           aria-label="人類圖全書分類"
-          className="inline-flex flex-wrap p-0.5 rounded-xl segmented-track text-[11px] gap-0.5 self-start sm:self-auto"
+          className="inline-flex flex-wrap p-0.5 rounded-[3px] segmented-track text-[11.5px] gap-0.5 self-start sm:self-auto"
         >
           {(
             [
@@ -121,7 +121,7 @@ export function HumanDesignGuideSection({
                 role="tab"
                 aria-selected={active}
                 onClick={() => setSubTab(key)}
-                className={`px-2.5 py-1.5 rounded-lg font-bold cursor-pointer transition-colors ${
+                className={`px-2.5 py-1.5 rounded-[4px] font-bold cursor-pointer transition-colors ${
                   active
                     ? "btn-imperial"
                     : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -147,7 +147,7 @@ export function HumanDesignGuideSection({
                   key={item.type}
                   type="button"
                   onClick={() => setSelectedType(item.type)}
-                  className={`relative rounded-xl p-2.5 text-left border transition-all cursor-pointer active:scale-[0.98] ${
+                  className={`relative rounded-[3px] p-2.5 text-left border transition-all cursor-pointer active:scale-[0.98] ${
                     isSelected
                       ? "bg-[var(--bg-card)] border-[var(--accent-brand)] ring-1 ring-[var(--accent-brand)]/45"
                       : "surface-elevated border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
@@ -191,7 +191,7 @@ export function HumanDesignGuideSection({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -4 }}
               transition={{ duration: 0.2, ease: SONG_EASE }}
-              className="rounded-xl surface-elevated border border-[var(--accent-gold)]/45 p-4 sm:p-5 space-y-4"
+              className="rounded-[3px] surface-elevated border border-[var(--accent-gold)]/45 p-4 sm:p-5 space-y-4"
             >
               {/* Type Header */}
               <div className="flex flex-wrap items-start justify-between gap-2.5 pb-3 border-b border-[var(--border-subtle)]">
@@ -214,11 +214,11 @@ export function HumanDesignGuideSection({
                   </p>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
-                  <span className="px-2.5 py-1 rounded-lg pill-jade font-bold">
+                <div className="flex flex-wrap items-center gap-1.5 text-[11.5px]">
+                  <span className="px-2.5 py-1 rounded-[4px] pill-jade font-bold">
                     滿足訊號：{activeTypeSpec.signature}
                   </span>
-                  <span className="px-2.5 py-1 rounded-lg pill-cinnabar font-bold">
+                  <span className="px-2.5 py-1 rounded-[4px] pill-cinnabar font-bold">
                     非我警示：{activeTypeSpec.notSelf}
                   </span>
                 </div>
@@ -226,7 +226,7 @@ export function HumanDesignGuideSection({
 
               {/* 6-Dimension Practical Guide Grid */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-                <div className="surface-card rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-1.5">
+                <div className="surface-card rounded-[3px] p-3.5 border border-[var(--border-subtle)] space-y-1.5">
                   <div className="font-bold tone-brand flex items-center gap-1.5">
                     <Sparkles className="w-3.5 h-3.5 shrink-0" />
                     氣場運作機制
@@ -236,7 +236,7 @@ export function HumanDesignGuideSection({
                   </p>
                 </div>
 
-                <div className="surface-card rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-1.5">
+                <div className="surface-card rounded-[3px] p-3.5 border border-[var(--border-subtle)] space-y-1.5">
                   <div className="font-bold tone-gold flex items-center gap-1.5">
                     <Compass className="w-3.5 h-3.5 shrink-0" />
                     人生策略：{activeTypeSpec.strategy}
@@ -246,7 +246,7 @@ export function HumanDesignGuideSection({
                   </p>
                 </div>
 
-                <div className="surface-card rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-1.5">
+                <div className="surface-card rounded-[3px] p-3.5 border border-[var(--border-subtle)] space-y-1.5">
                   <div className="font-bold tone-indigo flex items-center gap-1.5">
                     <Briefcase className="w-3.5 h-3.5 shrink-0" />
                     能量節奏與職場定位
@@ -256,7 +256,7 @@ export function HumanDesignGuideSection({
                   </p>
                 </div>
 
-                <div className="surface-card rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-1.5">
+                <div className="surface-card rounded-[3px] p-3.5 border border-[var(--border-subtle)] space-y-1.5">
                   <div className="font-bold tone-cinnabar flex items-center gap-1.5">
                     <HeartHandshake className="w-3.5 h-3.5 shrink-0" />
                     感情與人際相處
@@ -266,7 +266,7 @@ export function HumanDesignGuideSection({
                   </p>
                 </div>
 
-                <div className="surface-card rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-1.5">
+                <div className="surface-card rounded-[3px] p-3.5 border border-[var(--border-subtle)] space-y-1.5">
                   <div className="font-bold tone-jade flex items-center gap-1.5">
                     <Users className="w-3.5 h-3.5 shrink-0" />
                     如何與{activeTypeSpec.type}合作共事
@@ -276,7 +276,7 @@ export function HumanDesignGuideSection({
                   </p>
                 </div>
 
-                <div className="surface-card rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-1.5">
+                <div className="surface-card rounded-[3px] p-3.5 border border-[var(--border-subtle)] space-y-1.5">
                   <div className="font-bold text-[var(--text-main)] flex items-center gap-1.5">
                     <Moon className="w-3.5 h-3.5 tone-gold shrink-0" />
                     日常充電與睡眠衛生
@@ -290,7 +290,7 @@ export function HumanDesignGuideSection({
           </AnimatePresence>
 
           {/* Scannable 5-Type Side-by-Side Comparison Matrix */}
-          <div className="rounded-xl border border-[var(--border-subtle)] overflow-hidden">
+          <div className="rounded-[3px] border border-[var(--border-subtle)] overflow-hidden">
             <div className="px-3.5 py-2 surface-elevated border-b border-[var(--border-subtle)] flex items-center justify-between gap-2">
               <span className="font-serif-editorial font-bold text-xs text-[var(--text-main)]">
                 五大能量類型速查對照表（點擊任一列切換上方詳解）
@@ -332,7 +332,7 @@ export function HumanDesignGuideSection({
                             </span>
                           )}
                         </td>
-                        <td className="py-2 px-2.5 font-mono text-[11px] text-[var(--text-muted)] whitespace-nowrap">
+                        <td className="py-2 px-2.5 font-mono text-[11.5px] text-[var(--text-muted)] whitespace-nowrap">
                           {row.populationShare}
                         </td>
                         <td className="py-2 px-2.5 text-[var(--text-main)] whitespace-nowrap">
@@ -366,7 +366,7 @@ export function HumanDesignGuideSection({
               return (
                 <div
                   key={auth.id}
-                  className={`rounded-xl p-3.5 border space-y-2 text-xs ${
+                  className={`rounded-[3px] p-3.5 border space-y-2 text-xs ${
                     isMine
                       ? "bg-[var(--bg-card)] border-[var(--accent-brand)] ring-1 ring-[var(--accent-brand)]/35"
                       : "surface-elevated border-[var(--border-subtle)]"
@@ -392,7 +392,7 @@ export function HumanDesignGuideSection({
                       <span className="text-[11.5px] text-[var(--text-muted)]">{auth.centerLabel}</span>
                     )}
                   </div>
-                  <div className="text-[11px] font-bold tone-gold">
+                  <div className="text-[11.5px] font-bold tone-gold">
                     決策節奏：{auth.decisionTempo}
                   </div>
                   <p className="text-[11.5px] text-[var(--text-secondary)] leading-relaxed">
@@ -403,7 +403,7 @@ export function HumanDesignGuideSection({
                     <strong className="tone-jade">實戰心法：</strong>
                     {auth.practicalRule}
                   </p>
-                  <p className="text-[11px] text-[var(--text-muted)] leading-relaxed pt-1 border-t border-[var(--border-subtle)]/70">
+                  <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed pt-1 border-t border-[var(--border-subtle)]/70">
                     <strong className="tone-cinnabar">常見誤區：</strong>
                     {auth.commonTrap}
                   </p>
@@ -428,7 +428,7 @@ export function HumanDesignGuideSection({
                 return (
                   <div
                     key={def.id}
-                    className={`rounded-xl p-3.5 border space-y-1.5 ${
+                    className={`rounded-[3px] p-3.5 border space-y-1.5 ${
                       isMine
                         ? "bg-[var(--bg-card)] border-[var(--accent-gold)] ring-1 ring-[var(--accent-gold)]/35"
                         : "surface-elevated border-[var(--border-subtle)]"
@@ -450,7 +450,7 @@ export function HumanDesignGuideSection({
                     <p className="text-[11.5px] text-[var(--text-secondary)] leading-relaxed">
                       {def.processingStyle}
                     </p>
-                    <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">
+                    <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
                       <strong className="tone-brand">實用建議：</strong>
                       {def.practicalTip}
                     </p>
@@ -479,7 +479,7 @@ export function HumanDesignGuideSection({
                     key={c.key}
                     type="button"
                     onClick={() => onFocusCenter(c.key)}
-                    className={`rounded-xl p-3 border text-left space-y-1.5 transition-all cursor-pointer ${
+                    className={`rounded-[3px] p-3 border text-left space-y-1.5 transition-all cursor-pointer ${
                       isSel
                         ? "bg-[var(--bg-card)] border-[var(--accent-cinnabar)]"
                         : "surface-elevated border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
@@ -504,7 +504,7 @@ export function HumanDesignGuideSection({
                         {isDef ? "有色" : "空白"}
                       </span>
                     </div>
-                    <p className="text-[11px] text-[var(--text-secondary)] leading-relaxed">
+                    <p className="text-[11.5px] text-[var(--text-secondary)] leading-relaxed">
                       {isDef ? c.definedText : c.undefinedText}
                     </p>
                   </button>
@@ -518,7 +518,7 @@ export function HumanDesignGuideSection({
       {/* === SUB-TAB 4: SIX PROFILE LINES === */}
       {subTab === "lines" && (
         <div className="space-y-3">
-          <div className="rounded-xl surface-elevated border border-[var(--accent-gold)]/40 px-3.5 py-2.5 text-xs leading-relaxed">
+          <div className="rounded-[3px] surface-elevated border border-[var(--accent-gold)]/40 px-3.5 py-2.5 text-xs leading-relaxed">
             <strong className="tone-gold">
               你的人生角色是 {hd.profile}（{hd.profileName}）：
             </strong>
@@ -533,7 +533,7 @@ export function HumanDesignGuideSection({
               return (
                 <div
                   key={item.line}
-                  className={`rounded-xl p-3.5 border space-y-1.5 ${
+                  className={`rounded-[3px] p-3.5 border space-y-1.5 ${
                     isMine
                       ? "bg-[var(--bg-card)] border-[var(--accent-gold)] ring-1 ring-[var(--accent-gold)]/35"
                       : "surface-elevated border-[var(--border-subtle)]"
@@ -562,10 +562,10 @@ export function HumanDesignGuideSection({
                   <p className="text-[11.5px] text-[var(--text-secondary)] leading-relaxed">
                     {item.coreDrive}
                   </p>
-                  <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">
+                  <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
                     {isUnconscious && !isConscious ? item.unconsciousRole : item.consciousRole}
                   </p>
-                  <p className="text-[11px] text-[var(--text-secondary)] leading-relaxed pt-1 border-t border-[var(--border-subtle)]/70">
+                  <p className="text-[11.5px] text-[var(--text-secondary)] leading-relaxed pt-1 border-t border-[var(--border-subtle)]/70">
                     <strong className="tone-jade">成長關鍵：</strong>
                     {item.growthKey}
                   </p>

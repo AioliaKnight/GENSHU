@@ -288,14 +288,14 @@ export function NatalAstrolabeWheelSvg({
 
   return (
     <div
-      className={`relative rounded-2xl p-3.5 sm:p-5 flex flex-col items-center space-y-3.5 transition-colors duration-300 ${
+      className={`relative rounded-[3px] p-3.5 sm:p-5 flex flex-col items-center space-y-3.5 transition-colors duration-300 ${
         isObsidianStage
           ? "surface-obsidian-astrolabe"
           : "surface-card border border-[var(--border-subtle)] bg-[radial-gradient(circle_at_50%_46%,var(--accent-gold-bg)_0%,var(--bg-card)_62%)]"
       }`}
     >
       {/* Control Toolbar: Aspect Filters + Celestial & Tarot Layers */}
-      <div className="w-full flex flex-wrap items-center justify-between gap-2 text-[11px] pb-2 border-b border-[var(--border-subtle)]/70">
+      <div className="w-full flex flex-wrap items-center justify-between gap-2 text-[11.5px] pb-2 border-b border-[var(--border-subtle)]/70">
         <div className="flex flex-wrap items-center gap-1">
           <span className="text-[var(--text-muted)] font-semibold flex items-center gap-1 mr-1">
             <Filter className="w-3 h-3 tone-gold" />
@@ -316,7 +316,7 @@ export function NatalAstrolabeWheelSvg({
                 onChangeAspectFilter(k);
                 onChangeFocusedAspectIdx(null);
               }}
-              className={`px-2 py-1 rounded-lg font-semibold transition-all cursor-pointer active:scale-95 ${
+              className={`px-2 py-1 rounded-[4px] font-semibold transition-all cursor-pointer active:scale-95 ${
                 aspectFilter === k
                   ? "btn-imperial"
                   : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -331,7 +331,7 @@ export function NatalAstrolabeWheelSvg({
           <button
             type="button"
             onClick={onToggleTarotRing}
-            className={`px-2 py-1 rounded-lg font-semibold transition-all cursor-pointer active:scale-95 border inline-flex items-center gap-1 ${
+            className={`px-2 py-1 rounded-[4px] font-semibold transition-all cursor-pointer active:scale-95 border inline-flex items-center gap-1 ${
               showTarotRing
                 ? "pill-cinnabar border-[var(--accent-cinnabar)]/45"
                 : "surface-elevated border-transparent text-[var(--text-muted)]"
@@ -349,7 +349,7 @@ export function NatalAstrolabeWheelSvg({
           <button
             type="button"
             onClick={onToggleLots}
-            className={`px-2 py-1 rounded-lg font-semibold transition-all cursor-pointer active:scale-95 border ${
+            className={`px-2 py-1 rounded-[4px] font-semibold transition-all cursor-pointer active:scale-95 border ${
               showLotsOnWheel
                 ? "pill-gold border-[var(--accent-gold)]/50"
                 : "surface-elevated border-transparent text-[var(--text-muted)]"
@@ -365,7 +365,7 @@ export function NatalAstrolabeWheelSvg({
                 prev === "auto" ? "xuan" : prev === "xuan" ? "obsidian" : "auto"
               )
             }
-            className={`px-2 py-1 rounded-lg font-semibold transition-all cursor-pointer active:scale-95 border ${
+            className={`px-2 py-1 rounded-[4px] font-semibold transition-all cursor-pointer active:scale-95 border ${
               wheelStageTheme === "obsidian"
                 ? "border-[#dfc79a]/45 bg-[#dfc79a]/12 text-[#dfc79a]"
                 : wheelStageTheme === "xuan"
@@ -384,7 +384,7 @@ export function NatalAstrolabeWheelSvg({
             <button
               type="button"
               onClick={onToggleTransits}
-              className={`px-2 py-1 rounded-lg font-semibold transition-all cursor-pointer active:scale-95 border ${
+              className={`px-2 py-1 rounded-[4px] font-semibold transition-all cursor-pointer active:scale-95 border ${
                 showTransitsOnWheel
                   ? "pill-indigo border-[var(--accent-cyan)]/50"
                   : "surface-elevated border-transparent text-[var(--text-muted)]"
@@ -1157,7 +1157,7 @@ export function NatalAstrolabeWheelSvg({
 
       {/* Live Decan × Tarot Micro-HUD Strip */}
       {showTarotRing && (
-        <div className="w-full surface-elevated rounded-xl p-2.5 sm:p-3 border border-[var(--border-subtle)] flex items-center justify-between gap-3">
+        <div className="w-full surface-elevated rounded-[3px] p-2.5 sm:p-3 border border-[var(--border-subtle)] flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 min-w-0">
             <img
               src={activeDecanPreview.artworkPath}
@@ -1165,7 +1165,7 @@ export function NatalAstrolabeWheelSvg({
               className="w-9 h-14 rounded-md object-cover border border-[var(--border-strong)] shrink-0" loading="lazy" decoding="async" />
             <div className="min-w-0 space-y-0.5">
               <div className="flex items-center gap-1.5 flex-wrap">
-                <span className="text-[11px] font-bold text-[var(--text-main)]">
+                <span className="text-[11.5px] font-bold text-[var(--text-main)]">
                   {activeDecanPreview.decan.signZh}第 {activeDecanPreview.decan.decanNum} 旬
                 </span>
                 <span className="tag-slip text-[11.5px] font-mono">
@@ -1191,7 +1191,7 @@ export function NatalAstrolabeWheelSvg({
             <button
               type="button"
               onClick={onOpenTarotBridgeTab}
-              className="shrink-0 px-2.5 py-1.5 rounded-lg surface-card border border-[var(--border-soft)] hover:border-[var(--accent-gold)]/60 text-[11px] font-semibold text-[var(--text-main)] inline-flex items-center gap-1 cursor-pointer transition-colors"
+              className="shrink-0 px-2.5 py-1.5 rounded-[4px] surface-card border border-[var(--border-soft)] hover:border-[var(--accent-gold)]/60 text-[11.5px] font-semibold text-[var(--text-main)] inline-flex items-center gap-1 cursor-pointer transition-colors"
             >
               <Sparkles className="w-3 h-3 tone-gold" />
               全盤對照

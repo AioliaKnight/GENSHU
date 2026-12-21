@@ -337,7 +337,7 @@ export function ZiWeiGrid({
             {/* Zhongzhou School Heaven / Earth / Human Plate Switcher */}
             {zhongzhouPlates && (
               <div
-                className="inline-flex rounded-lg p-0.5 segmented-track text-xs"
+                className="inline-flex rounded-[4px] p-0.5 segmented-track text-xs"
                 role="group"
                 aria-label="中州派天地人盤切換"
               >
@@ -362,18 +362,13 @@ export function ZiWeiGrid({
                       }`}
                     >
                       <span>{lbl}</span>
-                      {isRec && (
-                        <span className="px-1.5 py-0.5 rounded text-[11px] leading-none pill-gold font-bold whitespace-nowrap">
-                          推
-                        </span>
-                      )}
                     </button>
                   );
                 })}
               </div>
             )}
             {/* 3-Generation Layer Switcher */}
-            <div className="inline-flex rounded-lg p-0.5 segmented-track text-xs">
+            <div className="inline-flex rounded-[4px] p-0.5 segmented-track text-xs">
               {(
                 [
                   ["natal", "本命原局"],
@@ -508,7 +503,7 @@ export function ZiWeiGrid({
 
         {/* Expandable Classical Pattern Drawer */}
         {selectedPatternName && (
-          <div className="surface-elevated rounded-xl p-3 border-l-2 border-[var(--accent-brand)] text-xs space-y-1 animate-scroll-reveal">
+          <div className="surface-elevated rounded-[3px] p-3 border-l-2 border-[var(--accent-brand)] text-xs space-y-1 animate-scroll-reveal">
             <div className="flex items-center justify-between gap-2">
               <strong className="font-serif-editorial text-sm tone-brand">
                 格局詳解：{selectedPatternName}
@@ -577,7 +572,7 @@ export function ZiWeiGrid({
             <div className="flex items-center gap-1.5 shrink-0">
               {/* 3-Mode Astrolabe Density Switcher (精簡 / 含雜曜 / 全曜神煞) */}
               <div
-                className="inline-flex rounded-lg p-0.5 segmented-track text-[11px]"
+                className="inline-flex rounded-[4px] p-0.5 segmented-track text-[11px]"
                 role="group"
                 aria-label="星盤星曜顯示密度"
               >
@@ -606,12 +601,12 @@ export function ZiWeiGrid({
                 <button
                   type="button"
                   onClick={() => setSheetOpen(true)}
-                  className="text-[11px] px-2 py-1 rounded-lg pill-cinnabar font-bold flex items-center gap-0.5 cursor-pointer"
+                  className="text-[11px] px-2 py-1 rounded-[4px] pill-cinnabar font-bold flex items-center gap-0.5 cursor-pointer"
                 >
                   <Expand className="w-3 h-3" />
                   詳解
                 </button>
-                <div className="inline-flex rounded-lg p-0.5 surface-elevated text-[11px] border border-[var(--border-subtle)]">
+                <div className="inline-flex rounded-[4px] p-0.5 surface-elevated text-[11px] border border-[var(--border-subtle)]">
                   <button
                     type="button"
                     onClick={() => setMobileView("grid")}
@@ -673,7 +668,7 @@ export function ZiWeiGrid({
             </button>
           </div>
           {showFlyingStars && flyingStarData.summary.length > 0 && (
-            <div className="flex flex-wrap items-center gap-1.5 px-2.5 py-1.5 rounded-lg surface-elevated border border-[var(--border-subtle)] text-[11px]">
+            <div className="flex flex-wrap items-center gap-1.5 px-2.5 py-1.5 rounded-[4px] surface-elevated border border-[var(--border-subtle)] text-[11px]">
               <span className="font-semibold text-[var(--text-muted)]">
                 {shortPalaceLabel(activePalace.name)}（{activePalace.heavenlyStem}干）飛化軌跡：
               </span>
@@ -699,7 +694,7 @@ export function ZiWeiGrid({
           <div
             className={`${
               mobileView === "cards" ? "hidden md:block" : "block"
-            } antique-frame rounded-xl p-1.5 sm:p-3`}
+            } antique-frame rounded-[3px] p-1.5 sm:p-3`}
           >
             <div className="relative">
               {/* Animated SanFang SiZheng Vector Overlay strictly inside Center 2x2 Palace */}
@@ -818,7 +813,7 @@ export function ZiWeiGrid({
                 {byBranch.get("辰") && renderCell(byBranch.get("辰")!)}
 
                 {/* Center 2x2 Palace: Classical Medallion with Radial Pressure Gauge */}
-                <div className="col-span-2 row-span-2 surface-card rounded-lg sm:rounded-xl p-2 sm:p-3.5 flex flex-col justify-between gap-1.5 sm:gap-2 border border-[var(--accent-gold)]/55 relative z-10 overflow-hidden">
+                <div className="col-span-2 row-span-2 surface-card rounded-[4px] sm:rounded-[3px] p-2 sm:p-3.5 flex flex-col justify-between gap-1.5 sm:gap-2 border border-[var(--accent-gold)]/55 relative z-10 overflow-hidden">
                   <span className="pointer-events-none absolute top-1 left-1 w-2.5 h-2.5 border-t-2 border-l-2 border-[var(--accent-gold)]/45 rounded-tl-xs" />
                   <span className="pointer-events-none absolute top-1 right-1 w-2.5 h-2.5 border-t-2 border-r-2 border-[var(--accent-gold)]/45 rounded-tr-xs" />
                   <span className="pointer-events-none absolute bottom-1 left-1 w-2.5 h-2.5 border-b-2 border-l-2 border-[var(--accent-gold)]/45 rounded-bl-xs" />
@@ -936,7 +931,7 @@ export function ZiWeiGrid({
                     詳看【{shortPalaceLabel(activePalace.name)}】▸
                   </button>
 
-                  <div className="hidden md:flex items-center justify-between text-[11px] px-2 py-1 rounded-lg surface-elevated text-[var(--text-muted)]">
+                  <div className="hidden md:flex items-center justify-between text-[11px] px-2 py-1 rounded-[4px] surface-elevated text-[var(--text-muted)]">
                     <span className="truncate">
                       身宮 <strong className="tone-gold">{ziwei.shenPalaceName}</strong>
                       {(() => {
@@ -1045,7 +1040,7 @@ export function ZiWeiGrid({
         </div>
 
         {/* RIGHT COLUMN (5 cols): Sticky Live Contextual Palace Inspector */}
-        <div className="xl:col-span-5 xl:sticky xl:top-20 surface-card rounded-xl p-4 sm:p-5 border border-[var(--accent-gold)]/55 transition-colors duration-200 min-w-0">
+        <div className="xl:col-span-5 xl:sticky xl:top-20 surface-card rounded-[3px] p-4 sm:p-5 border border-[var(--accent-gold)]/55 transition-colors duration-200 min-w-0">
           <div key={`inline-inner-${activePalace.index}`} className="animate-scroll-reveal">
             <ZiWeiPalaceInspector
               ziwei={ziwei}
@@ -1097,7 +1092,7 @@ export function ZiWeiGrid({
             aria-label="紫微宮位詳解抽屜"
           >
             <div
-              className="w-full sm:max-w-xl max-h-[84dvh] overflow-y-auto rounded-t-3xl sm:rounded-xl surface-card text-[var(--text-main)] p-4 sm:p-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] border-t-2 sm:border-2 border-[var(--accent-gold)] animate-sheet-up"
+              className="w-full sm:max-w-xl max-h-[84dvh] overflow-y-auto rounded-t-[3px] sm:rounded-[3px] surface-card text-[var(--text-main)] p-4 sm:p-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] border-t-2 sm:border-2 border-[var(--accent-gold)] animate-sheet-up"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="w-10 h-1 rounded-full bg-[var(--border-strong)] mx-auto mb-3 sm:hidden" />

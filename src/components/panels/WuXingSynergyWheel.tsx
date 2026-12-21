@@ -290,7 +290,7 @@ export function WuXingSynergyWheel({
   const missingXi = xiYong.filter((el) => nameUnits[el] === 0);
 
   return (
-    <section className="antique-frame rounded-xl p-5 sm:p-6 space-y-5">
+    <section className="antique-frame rounded-[3px] p-5 sm:p-6 space-y-5">
       {/* Header */}
       <div className="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-[var(--border-subtle)]">
         <div>
@@ -343,7 +343,7 @@ export function WuXingSynergyWheel({
 
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-center">
         {/* Left: Song-Kiln Kinetic Five-Element Observatory SVG */}
-        <div className="xl:col-span-5 surface-elevated rounded-xl p-4 flex flex-col items-center justify-center space-y-3 border border-[var(--border-subtle)]">
+        <div className="xl:col-span-5 surface-elevated rounded-[3px] p-4 flex flex-col items-center justify-center space-y-3 border border-[var(--border-subtle)]">
           {/* Interactive Flow Mode Filter Pills */}
           <div className="inline-flex items-center gap-1 p-1 rounded-full bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] text-[11.5px]">
             {(
@@ -715,14 +715,14 @@ export function WuXingSynergyWheel({
                   key={el}
                   type="button"
                   onClick={() => setActiveEl(el)}
-                  className={`py-1.5 rounded-lg text-xs font-bold border transition-all cursor-pointer active:scale-95 flex flex-col items-center leading-tight ${
+                  className={`py-1.5 rounded-[4px] text-xs font-bold border transition-all cursor-pointer active:scale-95 flex flex-col items-center leading-tight ${
                     isSel
                       ? "btn-imperial border-transparent "
                       : "surface-card border-[var(--border-subtle)] text-[var(--text-main)]"
                   }`}
                 >
                   <span>{el}</span>
-                  <span className={`text-[11px] font-mono ${isSel ? "opacity-90" : isXi ? "tone-jade" : "text-[var(--text-muted)]"}`}>
+                  <span className={`text-[11.5px] font-mono ${isSel ? "opacity-90" : isXi ? "tone-jade" : "text-[var(--text-muted)]"}`}>
                     {bazi.elements[el].pct}%{isXi ? "★" : ""}
                   </span>
                 </button>
@@ -730,7 +730,7 @@ export function WuXingSynergyWheel({
             })}
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 text-[11px] text-[var(--text-muted)]">
+          <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 text-[11.5px] text-[var(--text-muted)]">
             <span className="flex items-center gap-1">
               <span className="w-3 h-0.5 bg-[var(--accent-jade)] inline-block" />
               外環順行相生
@@ -749,7 +749,7 @@ export function WuXingSynergyWheel({
         {/* Right: 4-Tab Five-Elements Command Desk */}
         <div className="xl:col-span-7 space-y-3.5">
           {/* 4-Tab Switcher */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1 rounded-xl surface-elevated border border-[var(--border-subtle)] text-xs">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1 rounded-[3px] surface-elevated border border-[var(--border-subtle)] text-xs">
             {(
               [
                 ["synergy", "名命補益", Sparkles],
@@ -762,7 +762,7 @@ export function WuXingSynergyWheel({
                 key={k}
                 type="button"
                 onClick={() => setSubTab(k)}
-                className={`min-h-[36px] px-2.5 py-1.5 rounded-lg font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
+                className={`min-h-[36px] px-2.5 py-1.5 rounded-[4px] font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
                   subTab === k
                     ? "btn-imperial "
                     : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -786,17 +786,17 @@ export function WuXingSynergyWheel({
               {/* SUB-TAB 1: BaZi × Nameology Synergy & Before/After Bars */}
               {subTab === "synergy" && (
                 <>
-                  <div className="surface-card rounded-xl p-4 space-y-2.5 border border-[var(--border-strong)]/70">
+                  <div className="surface-card rounded-[3px] p-4 space-y-2.5 border border-[var(--border-strong)]/70">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
-                        <span className={`px-2.5 py-0.5 rounded-lg font-serif-editorial font-bold text-base ${activeMeta.bgPill}`}>
+                        <span className={`px-2.5 py-0.5 rounded-[4px] font-serif-editorial font-bold text-base ${activeMeta.bgPill}`}>
                           【{activeEl}】行解析
                         </span>
-                        <span className={`text-[11px] px-2.5 py-0.5 rounded-full font-bold ${activeVerdict.pill}`}>
+                        <span className={`text-[11.5px] px-2.5 py-0.5 rounded-full font-bold ${activeVerdict.pill}`}>
                           {activeVerdict.tag}
                         </span>
                       </div>
-                      <div className="text-[11px] text-[var(--text-muted)] flex items-center gap-1.5">
+                      <div className="text-[11.5px] text-[var(--text-muted)] flex items-center gap-1.5">
                         <span>生我：{activeMeta.producedBy}</span>
                         <span>｜</span>
                         <span>我生：{activeMeta.produces}</span>
@@ -809,16 +809,16 @@ export function WuXingSynergyWheel({
                       {activeVerdict.detail}
                     </p>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-2 border-t border-[var(--border-subtle)] text-[11px]">
-                      <div className="surface-elevated rounded-lg px-2.5 py-1.5">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-2 border-t border-[var(--border-subtle)] text-[11.5px]">
+                      <div className="surface-elevated rounded-[4px] px-2.5 py-1.5">
                         <span className="text-[var(--text-muted)]">對應配色：</span>
                         <strong className="text-[var(--text-main)]">{activeMeta.colorTip}</strong>
                       </div>
-                      <div className="surface-elevated rounded-lg px-2.5 py-1.5">
+                      <div className="surface-elevated rounded-[4px] px-2.5 py-1.5">
                         <span className="text-[var(--text-muted)]">對應部首：</span>
                         <strong className="tone-gold">{activeMeta.radicals}</strong>
                       </div>
-                      <div className="surface-elevated rounded-lg px-2.5 py-1.5">
+                      <div className="surface-elevated rounded-[4px] px-2.5 py-1.5">
                         <span className="text-[var(--text-muted)]">養生關注：</span>
                         <strong className="text-[var(--text-main)]">{activeMeta.organ}</strong>
                       </div>
@@ -826,13 +826,13 @@ export function WuXingSynergyWheel({
                   </div>
 
                   {/* 5-Element Before (BaZi) -> After (BaZi + Nameology) Comparison Bars */}
-                  <div className="surface-elevated rounded-xl p-4 space-y-2.5">
+                  <div className="surface-elevated rounded-[3px] p-4 space-y-2.5">
                     <div className="flex items-center justify-between text-xs">
                       <span className="font-serif-editorial font-bold flex items-center gap-1.5">
                         <Sparkles className="w-3.5 h-3.5 tone-gold" />
                         先天八字 → 融合姓名後・五行平衡對照
                       </span>
-                      <span className="text-[11px] text-[var(--text-muted)]">點擊任一行切換輪盤焦點</span>
+                      <span className="text-[11.5px] text-[var(--text-muted)]">點擊任一行切換輪盤焦點</span>
                     </div>
 
                     <div className="space-y-2">
@@ -849,7 +849,7 @@ export function WuXingSynergyWheel({
                             key={el}
                             type="button"
                             onClick={() => setActiveEl(el)}
-                            className={`w-full text-left rounded-xl px-3 py-2 transition-all cursor-pointer border ${
+                            className={`w-full text-left rounded-[3px] px-3 py-2 transition-all cursor-pointer border ${
                               isSelected
                                 ? "surface-card border-[var(--accent-gold)] "
                                 : "border-transparent hover:bg-[var(--bg-card)]/60"
@@ -858,18 +858,18 @@ export function WuXingSynergyWheel({
                             <div className="flex items-center justify-between gap-2 text-xs mb-1">
                               <div className="flex items-center gap-1.5 flex-wrap">
                                 <span className="font-bold">{el}</span>
-                                {isXi && <span className="text-[11px] px-1.5 py-0.5 rounded pill-jade font-bold">喜用</span>}
+                                {isXi && <span className="text-[11.5px] px-1.5 py-0.5 rounded pill-jade font-bold">喜用</span>}
                                 {jiShen.includes(el) && (
-                                  <span className="text-[11px] px-1.5 py-0.5 rounded pill-cinnabar font-bold">忌神</span>
+                                  <span className="text-[11.5px] px-1.5 py-0.5 rounded pill-cinnabar font-bold">忌神</span>
                                 )}
-                                <span className="text-[11px] text-[var(--text-muted)]">
+                                <span className="text-[11.5px] text-[var(--text-muted)]">
                                   {units > 0
                                     ? `姓名注入 ${units} 股（${[...nameCharHits[el], ...nameGridHits[el]].slice(0, 3).join("·")}）`
                                     : "姓名未注入"}
                                 </span>
                               </div>
 
-                              <div className="font-mono text-[11px] flex items-center gap-1 shrink-0">
+                              <div className="font-mono text-[11.5px] flex items-center gap-1 shrink-0">
                                 <span className="text-[var(--text-muted)]">{bPct}%</span>
                                 <ArrowRight className="w-3 h-3 opacity-60" />
                                 <strong className={delta > 0 && isXi ? "tone-jade" : "text-[var(--text-main)]"}>
@@ -877,7 +877,7 @@ export function WuXingSynergyWheel({
                                 </strong>
                                 {delta !== 0 && (
                                   <span
-                                    className={`text-[11px] font-bold ${
+                                    className={`text-[11.5px] font-bold ${
                                       delta > 0 ? (isXi ? "tone-jade" : "tone-ochre") : "text-[var(--text-muted)]"
                                     }`}
                                   >
@@ -907,24 +907,24 @@ export function WuXingSynergyWheel({
               {/* SUB-TAB 2: TongGuan (通關) & One-Pot Balance Diagnosis */}
               {subTab === "tongguan" && (
                 <div className="space-y-3 text-xs">
-                  <div className="surface-card rounded-xl p-4 border border-[var(--accent-gold)]/45 space-y-2.5">
+                  <div className="surface-card rounded-[3px] p-4 border border-[var(--accent-gold)]/45 space-y-2.5">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="font-serif-editorial font-bold text-sm tone-cinnabar">
                         ✦ {tongGuan.headline}
                       </span>
                       {tongGuan.bridgeFormula && (
-                        <span className="text-[11px] px-2.5 py-0.5 rounded-full pill-jade font-bold">
+                        <span className="text-[11.5px] px-2.5 py-0.5 rounded-full pill-jade font-bold">
                           {tongGuan.bridgeFormula}
                         </span>
                       )}
                     </div>
-                    <p className="text-[11.5px] leading-relaxed surface-elevated rounded-xl p-3 border-l-3 border-[var(--accent-gold)]">
+                    <p className="text-[11.5px] leading-relaxed surface-elevated rounded-[3px] p-3 border-l-3 border-[var(--accent-gold)]">
                       {tongGuan.soupPhilosophyNote}
                     </p>
                     <div className="space-y-1.5 pt-1">
                       <div className="font-bold tone-gold">三步實戰通關與補運方案：</div>
                       {tongGuan.remediationSteps.map((step, i) => (
-                        <div key={i} className="surface-elevated rounded-xl px-3 py-2 text-[11.5px] leading-relaxed flex gap-2">
+                        <div key={i} className="surface-elevated rounded-[3px] px-3 py-2 text-[11.5px] leading-relaxed flex gap-2">
                           <span className="font-mono font-bold tone-cinnabar shrink-0">0{i + 1}</span>
                           <span>{step}</span>
                         </div>
@@ -933,12 +933,12 @@ export function WuXingSynergyWheel({
                   </div>
 
                   {/* Four Pillars NaYin Five Elements Ribbon */}
-                  <div className="surface-elevated rounded-xl p-3.5 space-y-2">
+                  <div className="surface-elevated rounded-[3px] p-3.5 space-y-2">
                     <div className="font-bold text-[11.5px] text-[var(--text-muted)]">四柱納音五行共振（年／月／日／時）</div>
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                       {bazi.pillars.map((p) => (
-                        <div key={p.label} className="surface-card rounded-xl p-2 text-center border border-[var(--border-subtle)]">
-                          <div className="text-[11px] text-[var(--text-muted)]">{p.label} · {p.ganZhi}</div>
+                        <div key={p.label} className="surface-card rounded-[3px] p-2 text-center border border-[var(--border-subtle)]">
+                          <div className="text-[11.5px] text-[var(--text-muted)]">{p.label} · {p.ganZhi}</div>
                           <div className="font-serif-editorial font-bold text-xs tone-gold mt-0.5">{p.naYin}</div>
                         </div>
                       ))}
@@ -950,17 +950,17 @@ export function WuXingSynergyWheel({
               {/* SUB-TAB 3: 《黃帝內經》TCM Five-Organ & Meridian Wellness */}
               {subTab === "tcm" && (
                 <div className="space-y-3 text-xs">
-                  <div className="surface-card rounded-xl p-4 border border-[var(--border-strong)]/60 space-y-3">
+                  <div className="surface-card rounded-[3px] p-4 border border-[var(--border-strong)]/60 space-y-3">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
-                        <span className={`px-2.5 py-0.5 rounded-lg font-serif-editorial font-bold text-sm ${activeMeta.bgPill}`}>
+                        <span className={`px-2.5 py-0.5 rounded-[4px] font-serif-editorial font-bold text-sm ${activeMeta.bgPill}`}>
                           《黃帝內經》· 【{activeEl}】行藏象養生
                         </span>
-                        <span className="text-[11px] px-2 py-0.5 rounded-full surface-elevated font-mono font-bold">
+                        <span className="text-[11.5px] px-2 py-0.5 rounded-full surface-elevated font-mono font-bold">
                           本命佔比 {bazi.elements[activeEl].pct}%
                         </span>
                       </div>
-                      <span className="text-[11px] tone-jade font-bold">
+                      <span className="text-[11.5px] tone-jade font-bold">
                         {bazi.elements[activeEl].pct >= 28
                           ? "偏旺須疏泄降壓"
                           : bazi.elements[activeEl].pct <= 12
@@ -970,25 +970,25 @@ export function WuXingSynergyWheel({
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11.5px]">
-                      <div className="surface-elevated rounded-xl p-2.5 space-y-0.5">
-                        <div className="text-[11px] text-[var(--text-muted)]">對應臟腑經絡</div>
+                      <div className="surface-elevated rounded-[3px] p-2.5 space-y-0.5">
+                        <div className="text-[11.5px] text-[var(--text-muted)]">對應臟腑經絡</div>
                         <div className="font-bold text-[var(--text-main)]">{activeTcm.zangFu}</div>
                       </div>
-                      <div className="surface-elevated rounded-xl p-2.5 space-y-0.5">
-                        <div className="text-[11px] text-[var(--text-muted)]">子午流注黃金養護時段</div>
+                      <div className="surface-elevated rounded-[3px] p-2.5 space-y-0.5">
+                        <div className="text-[11.5px] text-[var(--text-muted)]">子午流注黃金養護時段</div>
                         <div className="font-bold tone-indigo">{activeTcm.meridianWindow}</div>
                       </div>
-                      <div className="surface-elevated rounded-xl p-2.5 space-y-0.5">
-                        <div className="text-[11px] text-[var(--text-muted)]">五味 × 五音共振</div>
+                      <div className="surface-elevated rounded-[3px] p-2.5 space-y-0.5">
+                        <div className="text-[11.5px] text-[var(--text-muted)]">五味 × 五音共振</div>
                         <div className="font-semibold">{activeTcm.taste}｜{activeTcm.tone}</div>
                       </div>
-                      <div className="surface-elevated rounded-xl p-2.5 space-y-0.5">
-                        <div className="text-[11px] text-[var(--text-muted)]">五志情緒與以情勝情</div>
-                        <div className="text-[11px] leading-snug">{activeTcm.emotionRemedy}</div>
+                      <div className="surface-elevated rounded-[3px] p-2.5 space-y-0.5">
+                        <div className="text-[11.5px] text-[var(--text-muted)]">五志情緒與以情勝情</div>
+                        <div className="text-[11.5px] leading-snug">{activeTcm.emotionRemedy}</div>
                       </div>
                     </div>
 
-                    <div className="surface-elevated rounded-xl p-3 border-l-3 border-[var(--accent-jade)] space-y-1">
+                    <div className="surface-elevated rounded-[3px] p-3 border-l-3 border-[var(--accent-jade)] space-y-1">
                       <div className="font-bold tone-jade">
                         針對你目前【{activeEl}行 {bazi.elements[activeEl].pct}%】之體質提醒：
                       </div>
@@ -999,15 +999,15 @@ export function WuXingSynergyWheel({
                           ? activeTcm.deficitWarning
                           : activeTcm.balancedNote}
                       </p>
-                      <p className="text-[11px] text-[var(--text-muted)]">
+                      <p className="text-[11.5px] text-[var(--text-muted)]">
                         ▸ 日常微習慣：{activeTcm.dailyHabit}
                       </p>
                     </div>
 
                     <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="text-[11px] text-[var(--text-muted)] font-semibold">天然食養清單：</span>
+                      <span className="text-[11.5px] text-[var(--text-muted)] font-semibold">天然食養清單：</span>
                       {activeTcm.foods.map((f) => (
-                        <span key={f} className="text-[11px] px-2 py-0.5 rounded-full pill-gold font-semibold">
+                        <span key={f} className="text-[11.5px] px-2 py-0.5 rounded-full pill-gold font-semibold">
                           {f}
                         </span>
                       ))}
@@ -1019,29 +1019,29 @@ export function WuXingSynergyWheel({
               {/* SUB-TAB 4: Modern Career Tracks, Color Swatches & Environmental Remediation */}
               {subTab === "career" && (
                 <div className="space-y-3 text-xs">
-                  <div className="surface-card rounded-xl p-4 border border-[var(--border-strong)]/60 space-y-3">
+                  <div className="surface-card rounded-[3px] p-4 border border-[var(--border-strong)]/60 space-y-3">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
-                        <span className={`px-2.5 py-0.5 rounded-lg font-serif-editorial font-bold text-sm ${activeMeta.bgPill}`}>
+                        <span className={`px-2.5 py-0.5 rounded-[4px] font-serif-editorial font-bold text-sm ${activeMeta.bgPill}`}>
                           【{activeEl}】行現代產業 × 環境開運
                         </span>
                         {xiYong.includes(activeEl) && (
-                          <span className="text-[11px] px-2 py-0.5 rounded-full pill-jade font-bold">
+                          <span className="text-[11.5px] px-2 py-0.5 rounded-full pill-jade font-bold">
                             ★ 命中核心喜用賽道
                           </span>
                         )}
                       </div>
-                      <span className="text-[11px] text-[var(--text-muted)]">
+                      <span className="text-[11.5px] text-[var(--text-muted)]">
                         {activeCareer.season} · 利方：{activeCareer.direction}
                       </span>
                     </div>
 
                     {/* Real Color Swatches + Materials */}
-                    <div className="flex flex-wrap items-center justify-between gap-2 surface-elevated rounded-xl p-2.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2 surface-elevated rounded-[3px] p-2.5">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="text-[11px] text-[var(--text-muted)] font-semibold">開運色票：</span>
+                        <span className="text-[11.5px] text-[var(--text-muted)] font-semibold">開運色票：</span>
                         {activeCareer.colors.map((c) => (
-                          <span key={c.name} className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full surface-card border border-[var(--border-subtle)] text-[11px] font-semibold">
+                          <span key={c.name} className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full surface-card border border-[var(--border-subtle)] text-[11.5px] font-semibold">
                             <span
                               className="w-3 h-3 rounded-full border border-black/15 shrink-0"
                               style={{ backgroundColor: c.hex }}
@@ -1050,27 +1050,27 @@ export function WuXingSynergyWheel({
                           </span>
                         ))}
                       </div>
-                      <div className="text-[11px] text-[var(--text-muted)]">
+                      <div className="text-[11.5px] text-[var(--text-muted)]">
                         材質：<strong className="text-[var(--text-main)]">{activeCareer.materials}</strong>
                       </div>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                      <div className="surface-elevated rounded-xl p-3 space-y-1.5">
+                      <div className="surface-elevated rounded-[3px] p-3 space-y-1.5">
                         <div className="font-bold tone-gold">適配現代產業賽道</div>
                         <div className="flex flex-wrap gap-1">
                           {activeCareer.industries.map((ind) => (
-                            <span key={ind} className="text-[11px] px-2 py-0.5 rounded-lg surface-card border border-[var(--border-subtle)] font-medium">
+                            <span key={ind} className="text-[11.5px] px-2 py-0.5 rounded-[4px] surface-card border border-[var(--border-subtle)] font-medium">
                               {ind}
                             </span>
                           ))}
                         </div>
                       </div>
-                      <div className="surface-elevated rounded-xl p-3 space-y-1.5">
+                      <div className="surface-elevated rounded-[3px] p-3 space-y-1.5">
                         <div className="font-bold tone-indigo">核心職能與角色定位</div>
                         <div className="flex flex-wrap gap-1">
                           {activeCareer.workRoles.map((role) => (
-                            <span key={role} className="text-[11px] px-2 py-0.5 rounded-lg pill-indigo font-semibold">
+                            <span key={role} className="text-[11.5px] px-2 py-0.5 rounded-[4px] pill-indigo font-semibold">
                               {role}
                             </span>
                           ))}
@@ -1082,7 +1082,7 @@ export function WuXingSynergyWheel({
                       <div className="font-bold tone-jade">空間與日常微開運（即可落地）：</div>
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-1.5">
                         {activeCareer.microRemedies.map((rem, idx) => (
-                          <div key={idx} className="surface-elevated rounded-lg p-2 text-[11px] leading-snug">
+                          <div key={idx} className="surface-elevated rounded-[4px] p-2 text-[11.5px] leading-snug">
                             ✦ {rem}
                           </div>
                         ))}

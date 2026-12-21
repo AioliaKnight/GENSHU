@@ -73,13 +73,13 @@ export function BaziTenGodAndFacetsSection({ bazi }: { bazi: BaziResult }) {
     <>
       {/* 3C. Interactive Five Ten-God Cluster Distribution */}
       {bazi.tenGodDistribution && bazi.tenGodDistribution.length > 0 && (
-        <section className="surface-card rounded-xl p-4 sm:p-5 space-y-4 border border-[var(--border-subtle)]">
+        <section className="surface-card rounded-[3px] p-4 sm:p-5 space-y-4 border border-[var(--border-subtle)]">
           <div>
             <h3 className="font-serif-editorial font-bold text-sm sm:text-base flex items-center gap-2">
               <Sparkles className="w-4 h-4 tone-cinnabar" />
               五類十神心性能量分佈（點擊切換深度心性與職涯槓桿）
             </h3>
-            <p className="text-[11px] text-[var(--text-muted)] mt-0.5">
+            <p className="text-[11.5px] text-[var(--text-muted)] mt-0.5">
               以四柱透干與地支本中餘氣藏干加權計算，量化你的自我、才華、變現、掌權與貴人驅動力。
             </p>
           </div>
@@ -93,7 +93,7 @@ export function BaziTenGodAndFacetsSection({ bazi }: { bazi: BaziResult }) {
                     key={cluster.key}
                     type="button"
                     onClick={() => setSelectedTenGodKey(cluster.key)}
-                    className={`w-full text-left rounded-xl px-3 py-2 border transition-all cursor-pointer ${
+                    className={`w-full text-left rounded-[3px] px-3 py-2 border transition-all cursor-pointer ${
                       isSel
                         ? "surface-elevated border-[var(--accent-cinnabar)]/70 "
                         : "surface-elevated/50 border-transparent hover:border-[var(--border-strong)]"
@@ -146,7 +146,7 @@ export function BaziTenGodAndFacetsSection({ bazi }: { bazi: BaziResult }) {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -4 }}
                     transition={{ duration: 0.18 }}
-                    className="surface-elevated rounded-xl p-4 space-y-2.5 border-l-2 border-[var(--accent-cinnabar)] text-xs"
+                    className="surface-elevated rounded-[3px] p-4 space-y-2.5 border-l-2 border-[var(--accent-cinnabar)] text-xs"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="font-serif-editorial font-bold text-sm tone-cinnabar">
@@ -159,7 +159,7 @@ export function BaziTenGodAndFacetsSection({ bazi }: { bazi: BaziResult }) {
                     <p className="leading-relaxed text-[var(--text-main)]/92">
                       {activeTenGodCluster.trait}
                     </p>
-                    <div className="text-[11px] px-2.5 py-1.5 rounded-lg pill-jade leading-relaxed">
+                    <div className="text-[11.5px] px-2.5 py-1.5 rounded-[4px] pill-jade leading-relaxed">
                       <strong>適配職涯與場景：</strong>
                       {activeTenGodCluster.careerCue}
                     </div>
@@ -175,7 +175,7 @@ export function BaziTenGodAndFacetsSection({ bazi }: { bazi: BaziResult }) {
       {(bazi.spousePalaceInsight || bazi.wealthMonetization) && (
         <section className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           {bazi.spousePalaceInsight && (
-            <div className="surface-card rounded-xl p-4 sm:p-5 space-y-3 border border-[var(--border-subtle)]">
+            <div className="surface-card rounded-[3px] p-4 sm:p-5 space-y-3 border border-[var(--border-subtle)]">
               <div className="flex items-center justify-between gap-2 flex-wrap">
                 <h3 className="font-serif-editorial font-bold text-sm sm:text-base flex items-center gap-2">
                   <Sparkles className="w-4 h-4 tone-cinnabar" />
@@ -185,7 +185,7 @@ export function BaziTenGodAndFacetsSection({ bazi }: { bazi: BaziResult }) {
                   {bazi.spousePalaceInsight.archetype}
                 </span>
               </div>
-              <div className="surface-elevated rounded-xl p-3 space-y-1.5 text-xs">
+              <div className="surface-elevated rounded-[3px] p-3 space-y-1.5 text-xs">
                 <p className="text-[var(--text-main)]/92">
                   <strong className="tone-gold">外顯氣質：</strong>
                   {bazi.spousePalaceInsight.appearanceVibe}
@@ -194,11 +194,11 @@ export function BaziTenGodAndFacetsSection({ bazi }: { bazi: BaziResult }) {
                   <strong className="tone-gold">內在性格：</strong>
                   {bazi.spousePalaceInsight.temperament}
                 </p>
-                <div className="text-[11px] px-2.5 py-1.5 rounded-lg pill-jade font-medium">
+                <div className="text-[11.5px] px-2.5 py-1.5 rounded-[4px] pill-jade font-medium">
                   ▸ 相處密碼：{bazi.spousePalaceInsight.harmonyKey}
                 </div>
                 <div
-                  className={`text-[11px] px-2.5 py-1.5 rounded-lg leading-relaxed ${
+                  className={`text-[11.5px] px-2.5 py-1.5 rounded-[4px] leading-relaxed ${
                     spouseCalibration.hasTension ? "pill-ochre" : "pill-indigo"
                   }`}
                 >
@@ -208,12 +208,12 @@ export function BaziTenGodAndFacetsSection({ bazi }: { bazi: BaziResult }) {
               </div>
               {bazi.spousePalaceInsight.windows.length > 0 && (
                 <div className="space-y-1.5">
-                  <div className="text-[11px] font-bold text-[var(--text-muted)]">
+                  <div className="text-[11.5px] font-bold text-[var(--text-muted)]">
                     未來 6 年紅鸞／天喜／夫妻宮合動良緣年份：
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     {bazi.spousePalaceInsight.windows.map((w) => (
-                      <div key={w.year} className="surface-elevated rounded-xl p-2.5 text-[11px] space-y-1 border border-[var(--border-subtle)]/70">
+                      <div key={w.year} className="surface-elevated rounded-[3px] p-2.5 text-[11.5px] space-y-1 border border-[var(--border-subtle)]/70">
                         <div className="flex items-center justify-between gap-1">
                           <span className="font-serif-editorial font-bold text-xs text-[var(--text-main)]">
                             {w.year}（{w.ganZhi}）
@@ -234,7 +234,7 @@ export function BaziTenGodAndFacetsSection({ bazi }: { bazi: BaziResult }) {
           )}
 
           {bazi.wealthMonetization && (
-            <div className="surface-card rounded-xl p-4 sm:p-5 flex flex-col justify-between gap-3 border border-[var(--border-subtle)]">
+            <div className="surface-card rounded-[3px] p-4 sm:p-5 flex flex-col justify-between gap-3 border border-[var(--border-subtle)]">
               <div className="space-y-3">
                 <div className="flex items-center justify-between gap-2 flex-wrap">
                   <h3 className="font-serif-editorial font-bold text-sm sm:text-base flex items-center gap-2">
@@ -245,7 +245,7 @@ export function BaziTenGodAndFacetsSection({ bazi }: { bazi: BaziResult }) {
                     主導十神：{bazi.wealthMonetization.primaryTenGod}
                   </span>
                 </div>
-                <div className="surface-elevated rounded-xl p-3.5 space-y-2 border-l-2 border-[var(--accent-gold)] text-xs">
+                <div className="surface-elevated rounded-[3px] p-3.5 space-y-2 border-l-2 border-[var(--accent-gold)] text-xs">
                   <div className="font-serif-editorial font-bold text-sm tone-cinnabar">
                     {bazi.wealthMonetization.modeTitle}
                   </div>
@@ -259,7 +259,7 @@ export function BaziTenGodAndFacetsSection({ bazi }: { bazi: BaziResult }) {
                   </p>
                 </div>
               </div>
-              <div className="surface-elevated rounded-xl p-3 text-xs leading-relaxed text-[var(--text-main)]/90 border border-[var(--border-subtle)]/70">
+              <div className="surface-elevated rounded-[3px] p-3 text-xs leading-relaxed text-[var(--text-main)]/90 border border-[var(--border-subtle)]/70">
                 <strong className="tone-gold">身強／身弱致富心法：</strong>
                 {bazi.wealthMonetization.strengthNote}
               </div>
@@ -282,11 +282,11 @@ export function BaziTenGodAndFacetsSection({ bazi }: { bazi: BaziResult }) {
               </p>
             </div>
 
-            <div className="inline-flex flex-wrap p-1 rounded-xl segmented-track text-[11px] gap-1 self-start md:self-auto">
+            <div className="inline-flex flex-wrap p-1 rounded-[3px] segmented-track text-[11.5px] gap-1 self-start md:self-auto">
               <button
                 type="button"
                 onClick={() => setFacetFilter("all")}
-                className={`px-2.5 py-1 rounded-lg font-semibold cursor-pointer transition-colors touch-manipulation ${
+                className={`px-2.5 py-1 rounded-[4px] font-semibold cursor-pointer transition-colors touch-manipulation ${
                   facetFilter === "all"
                     ? "btn-imperial"
                     : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -297,7 +297,7 @@ export function BaziTenGodAndFacetsSection({ bazi }: { bazi: BaziResult }) {
               <button
                 type="button"
                 onClick={() => setFacetFilter("strengths")}
-                className={`px-2.5 py-1 rounded-lg font-semibold cursor-pointer transition-colors touch-manipulation ${
+                className={`px-2.5 py-1 rounded-[4px] font-semibold cursor-pointer transition-colors touch-manipulation ${
                   facetFilter === "strengths"
                     ? "btn-imperial"
                     : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -308,7 +308,7 @@ export function BaziTenGodAndFacetsSection({ bazi }: { bazi: BaziResult }) {
               <button
                 type="button"
                 onClick={() => setFacetFilter("watchouts")}
-                className={`px-2.5 py-1 rounded-lg font-semibold cursor-pointer transition-colors touch-manipulation ${
+                className={`px-2.5 py-1 rounded-[4px] font-semibold cursor-pointer transition-colors touch-manipulation ${
                   facetFilter === "watchouts"
                     ? "btn-imperial"
                     : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -320,7 +320,7 @@ export function BaziTenGodAndFacetsSection({ bazi }: { bazi: BaziResult }) {
           </div>
 
           {facetStats && (
-            <div className="surface-elevated rounded-xl px-3.5 py-2.5 border border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div className="surface-elevated rounded-[3px] px-3.5 py-2.5 border border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-2 text-xs">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="tag-neutral font-mono">六面向均分 {facetStats.avg}</span>
                 <span className="pill-jade px-2 py-0.5 rounded font-semibold">
@@ -330,14 +330,14 @@ export function BaziTenGodAndFacetsSection({ bazi }: { bazi: BaziResult }) {
                   優先補強：{facetStats.bottom.title}（{facetStats.bottom.score}分）
                 </span>
               </div>
-              <span className="text-[11px] text-[var(--text-muted)]">
+              <span className="text-[11.5px] text-[var(--text-muted)]">
                 以 78 分為優勢與結構提醒分界
               </span>
             </div>
           )}
 
           {filteredFacets.length === 0 ? (
-            <div className="surface-elevated rounded-xl p-4 text-xs text-[var(--text-muted)] text-center border border-[var(--border-subtle)]">
+            <div className="surface-elevated rounded-[3px] p-4 text-xs text-[var(--text-muted)] text-center border border-[var(--border-subtle)]">
               目前篩選條件下無對應面向，請切換「全部」檢視完整六大面向。
             </div>
           ) : (
@@ -348,7 +348,7 @@ export function BaziTenGodAndFacetsSection({ bazi }: { bazi: BaziResult }) {
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.28, delay: idx * 0.045 }}
-                  className="surface-card rounded-xl p-4 sm:p-5 flex flex-col justify-between gap-3 card-interactive"
+                  className="surface-card rounded-[3px] p-4 sm:p-5 flex flex-col justify-between gap-3 card-interactive"
                 >
                   <div className="space-y-2.5">
                     <div className="flex items-center justify-between gap-2">
@@ -373,7 +373,7 @@ export function BaziTenGodAndFacetsSection({ bazi }: { bazi: BaziResult }) {
                         }}
                       />
                     </div>
-                    <span className="inline-block text-[11px] px-2.5 py-0.5 rounded-full pill-cinnabar font-bold">
+                    <span className="inline-block text-[11.5px] px-2.5 py-0.5 rounded-full pill-cinnabar font-bold">
                       {f.badge}
                     </span>
                     <p className="text-xs sm:text-[13px] leading-[1.8] text-[var(--text-main)]/92">
@@ -383,13 +383,13 @@ export function BaziTenGodAndFacetsSection({ bazi }: { bazi: BaziResult }) {
                     {(f.pros || f.cons) && (
                       <div className="space-y-1.5 pt-1 text-xs leading-relaxed">
                         {f.pros && (
-                          <div className="surface-elevated rounded-lg px-3 py-2 border-l-3 border-[var(--accent-jade)]">
+                          <div className="surface-elevated rounded-[4px] px-3 py-2 border-l-3 border-[var(--accent-jade)]">
                             <span className="font-bold tone-jade mr-1.5">【好】優勢明牌：</span>
                             <span className="text-[var(--text-main)]/92">{f.pros}</span>
                           </div>
                         )}
                         {f.cons && (
-                          <div className="surface-elevated rounded-lg px-3 py-2 border-l-3 border-[var(--accent-cinnabar)]">
+                          <div className="surface-elevated rounded-[4px] px-3 py-2 border-l-3 border-[var(--accent-cinnabar)]">
                             <span className="font-bold tone-cinnabar mr-1.5">【壞】結構硬傷：</span>
                             <span className="text-[var(--text-main)]/92">{f.cons}</span>
                           </div>
@@ -400,12 +400,12 @@ export function BaziTenGodAndFacetsSection({ bazi }: { bazi: BaziResult }) {
 
                   <div className="space-y-2 pt-2.5 border-t border-[var(--border-subtle)]">
                     {f.verdict && (
-                      <div className="antique-frame rounded-lg px-3 py-2 text-xs font-semibold leading-relaxed text-[var(--text-main)]">
+                      <div className="antique-frame rounded-[4px] px-3 py-2 text-xs font-semibold leading-relaxed text-[var(--text-main)]">
                         <strong className="tone-cinnabar mr-1">▸ 結論：</strong>
                         {f.verdict.replace(/^直斷：/, "")}
                       </div>
                     )}
-                    <div className="text-xs px-3 py-2 rounded-lg pill-jade leading-relaxed font-medium">
+                    <div className="text-xs px-3 py-2 rounded-[4px] pill-jade leading-relaxed font-medium">
                       <strong>▸ 實戰建議：</strong>
                       {f.advice}
                     </div>

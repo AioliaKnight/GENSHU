@@ -30,6 +30,7 @@ import {
 } from "@/lib/data/qimenCanonDeepDB";
 import { InfoExplainer } from "@/components/common/InfoExplainer";
 import { SongFolioHero } from "@/components/common/EditorialPrimitives";
+import { warningSentence } from "@/lib/data/narrativeDiversificationDB";
 
 type QimenTimeMode = "live" | "birth" | "custom";
 type QimenTopicKey = "career" | "wealth" | "love" | "negotiation";
@@ -138,6 +139,7 @@ export function QimenStudioPanel({ bazi }: { bazi: BaziResult }) {
 
   return (
     <div className="space-y-4">
+      <p className="curator-note text-xs">{warningSentence("qimen", board.dateLabel)}</p>
       {/* Top Mode & Time Command Song Folio Hero */}
       <SongFolioHero
           backdropMotif="fengshui"
@@ -162,7 +164,7 @@ export function QimenStudioPanel({ bazi }: { bazi: BaziResult }) {
         actions={
           <div className="flex flex-wrap items-center gap-1.5">
             {/* 3-Mode Perspective Switcher */}
-            <div className="inline-flex p-0.5 rounded-lg segmented-track text-xs">
+            <div className="inline-flex p-0.5 rounded-[4px] segmented-track text-xs">
               {(
                 [
                   ["live", "當下即時"],
@@ -202,7 +204,7 @@ export function QimenStudioPanel({ bazi }: { bazi: BaziResult }) {
 
         {/* Custom Date & Shichen Controls */}
         {timeMode === "custom" && (
-          <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2.5 p-3 rounded-xl surface-elevated border border-[var(--border-subtle)] text-xs">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2.5 p-3 rounded-[3px] surface-elevated border border-[var(--border-subtle)] text-xs">
             <label className="flex sm:inline-flex items-center justify-between sm:justify-start gap-2 font-semibold text-[var(--text-muted)] w-full sm:w-auto">
               <span className="inline-flex items-center gap-1.5 shrink-0">
                 <CalendarClock className="w-3.5 h-3.5 tone-gold" />
@@ -212,7 +214,7 @@ export function QimenStudioPanel({ bazi }: { bazi: BaziResult }) {
                 type="date"
                 value={customDateStr}
                 onChange={(e) => setCustomDateStr(e.target.value)}
-                className="mingli-field min-h-[40px] flex-1 sm:flex-none px-2.5 py-1.5 rounded-xl font-mono"
+                className="mingli-field min-h-[40px] flex-1 sm:flex-none px-2.5 py-1.5 rounded-[3px] font-mono"
               />
             </label>
             <label className="flex sm:inline-flex items-center justify-between sm:justify-start gap-2 font-semibold text-[var(--text-muted)] w-full sm:w-auto">
@@ -223,7 +225,7 @@ export function QimenStudioPanel({ bazi }: { bazi: BaziResult }) {
               <select
                 value={customHour}
                 onChange={(e) => setCustomHour(Number(e.target.value))}
-                className="mingli-field min-h-[40px] flex-1 sm:flex-none px-2.5 py-1.5 rounded-xl font-semibold"
+                className="mingli-field min-h-[40px] flex-1 sm:flex-none px-2.5 py-1.5 rounded-[3px] font-semibold"
               >
                 {SHICHEN_OPTIONS.map((opt) => (
                   <option key={opt.hour} value={opt.hour}>
@@ -237,7 +239,7 @@ export function QimenStudioPanel({ bazi }: { bazi: BaziResult }) {
 
         {/* Key Board Telemetry + Day vs Time Host-Guest Verdict */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-3 text-xs">
-          <div className="md:col-span-5 rounded-xl p-3 surface-elevated border border-[var(--border-subtle)] flex flex-wrap items-center gap-2">
+          <div className="md:col-span-5 rounded-[3px] p-3 surface-elevated border border-[var(--border-subtle)] flex flex-wrap items-center gap-2">
             <span className="tag-metric">值符：{board.zhiFuStar}</span>
             <span className="tag-metric">值使：{board.zhiShiDoor}（{board.zhiShiDirection}）</span>
             <span className="tag-slip pill-jade font-bold">最優吉方：{board.bestDoorSummary}</span>
@@ -288,7 +290,7 @@ export function QimenStudioPanel({ bazi }: { bazi: BaziResult }) {
       </SongFolioHero>
 
       {/* YongShen Inquiry Navigator (用神問事導航) */}
-      <div className="surface-card rounded-2xl p-4 space-y-3">
+      <div className="surface-card rounded-[3px] p-4 space-y-3">
         <div className="flex items-center justify-between flex-wrap gap-2">
           <div className="flex items-center gap-2">
             <Compass className="w-4 h-4 tone-gold" />
@@ -315,7 +317,7 @@ export function QimenStudioPanel({ bazi }: { bazi: BaziResult }) {
                   const nextFocus = analyzeQimenInquiry(board, key);
                   setSelectedPalaceNum(nextFocus.primaryPalaceNum);
                 }}
-                className={`min-h-[38px] px-2.5 py-1.5 rounded-lg text-[11px] font-bold cursor-pointer touch-manipulation active:scale-[0.98] transition-all border text-center ${
+                className={`min-h-[38px] px-2.5 py-1.5 rounded-[4px] text-[11.5px] font-bold cursor-pointer touch-manipulation active:scale-[0.98] transition-all border text-center ${
                   inquiryTopic === key
                     ? "pill-gold border-[var(--accent-gold)]"
                     : "surface-elevated border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -380,7 +382,7 @@ export function QimenStudioPanel({ bazi }: { bazi: BaziResult }) {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         {/* LEFT (7 cols): Authentic South-Top 3x3 Qimen Nine-Palace Grid */}
         <div className="lg:col-span-7 space-y-2.5">
-          <div className="flex items-center justify-between text-[11px] text-[var(--text-muted)] px-1">
+          <div className="flex items-center justify-between text-[11.5px] text-[var(--text-muted)] px-1">
             <span>傳統南上北下洛書九宮（點擊任一宮展開詳解）</span>
             <span className="font-mono">日=求測人 · 時=事體 · 符=值符 · 使=值使 · ○空 · 馬=驛馬</span>
           </div>
@@ -397,7 +399,7 @@ export function QimenStudioPanel({ bazi }: { bazi: BaziResult }) {
                     key={p.palaceNum}
                     type="button"
                     onClick={() => setSelectedPalaceNum(5)}
-                    className={`rounded-2xl p-3 text-center flex flex-col justify-between min-h-[144px] sm:min-h-[164px] border transition-all cursor-pointer ${
+                    className={`rounded-[3px] p-3 text-center flex flex-col justify-between min-h-[144px] sm:min-h-[164px] border transition-all cursor-pointer ${
                       isSel
                         ? "surface-card border-[var(--accent-gold)] ring-2 ring-[var(--accent-gold)]/25"
                         : "surface-elevated/85 border-[var(--border-strong)]/60 hover:border-[var(--accent-gold)]"
@@ -424,7 +426,7 @@ export function QimenStudioPanel({ bazi }: { bazi: BaziResult }) {
                   key={p.palaceNum}
                   type="button"
                   onClick={() => setSelectedPalaceNum(p.palaceNum)}
-                  className={`text-left rounded-2xl p-2.5 sm:p-3 flex flex-col justify-between min-h-[144px] sm:min-h-[164px] border transition-all cursor-pointer active:scale-[0.985] ${
+                  className={`text-left rounded-[3px] p-2.5 sm:p-3 flex flex-col justify-between min-h-[144px] sm:min-h-[164px] border transition-all cursor-pointer active:scale-[0.985] ${
                     isSel
                       ? "surface-card border-[var(--accent-cinnabar)] ring-2 ring-[var(--accent-cinnabar)]/25 "
                       : p.rating === "大吉奇門"
@@ -477,7 +479,7 @@ export function QimenStudioPanel({ bazi }: { bazi: BaziResult }) {
                   </div>
 
                   {/* Row 2: Nine Star + Heaven/Carried Stem */}
-                  <div className="flex items-center justify-between gap-1 text-[11px] pt-1">
+                  <div className="flex items-center justify-between gap-1 text-[11.5px] pt-1">
                     <span className="text-[var(--text-muted)] font-semibold truncate">{p.star}</span>
                     <span className="font-mono font-bold text-xs text-[var(--text-main)] shrink-0">
                       {p.heavenStem}
@@ -546,10 +548,10 @@ export function QimenStudioPanel({ bazi }: { bazi: BaziResult }) {
         </div>
 
         {/* RIGHT (5 cols): Active Palace Deep Classical & Tactical Decoder */}
-        <div className="lg:col-span-5 surface-card rounded-xl p-4 sm:p-5 border border-[var(--border-subtle)] space-y-3.5 text-xs">
+        <div className="lg:col-span-5 surface-card rounded-[3px] p-4 sm:p-5 border border-[var(--border-subtle)] space-y-3.5 text-xs">
           <div className="flex items-start justify-between gap-2">
             <div>
-              <div className="text-[11px] text-[var(--text-muted)]">
+              <div className="text-[11.5px] text-[var(--text-muted)]">
                 {activePalace.palaceName} · {activePalace.direction}
                 {activePalace.isDayStemPalace ? " · 【日干・我方宮】" : ""}
                 {activePalace.isTimeStemPalace ? " · 【時干・事體宮】" : ""}
@@ -573,7 +575,7 @@ export function QimenStudioPanel({ bazi }: { bazi: BaziResult }) {
 
           {/* 81-Pattern Classical Verse Card */}
           {activePattern && (
-            <div className="rounded-xl p-3.5 surface-elevated border border-[var(--accent-gold)]/35 space-y-2">
+            <div className="rounded-[3px] p-3.5 surface-elevated border border-[var(--accent-gold)]/35 space-y-2">
               <div className="flex items-center justify-between gap-2 flex-wrap">
                 <span className="font-serif-editorial font-bold tone-gold">
                   天盤【{activePalace.heavenStem}
@@ -592,7 +594,7 @@ export function QimenStudioPanel({ bazi }: { bazi: BaziResult }) {
                   {activePattern.patternName}
                 </span>
               </div>
-              <blockquote className="font-serif-editorial italic text-[11.5px] px-2.5 py-1.5 rounded-lg surface-card border-l-2 border-[var(--accent-gold)] text-[var(--text-main)]">
+              <blockquote className="font-serif-editorial italic text-[11.5px] px-2.5 py-1.5 rounded-[4px] surface-card border-l-2 border-[var(--accent-gold)] text-[var(--text-main)]">
                 「{activePattern.classicalVerse}」
               </blockquote>
               <p className="text-[11.5px] leading-relaxed text-[var(--text-main)]/92">
@@ -636,8 +638,8 @@ export function QimenStudioPanel({ bazi }: { bazi: BaziResult }) {
           )}
 
           {/* Door × Star × Deity 3-Layer Breakdown */}
-          <div className="space-y-1.5 rounded-xl p-3 surface-elevated border border-[var(--border-subtle)]">
-            <div className="text-[11px] font-bold tone-gold flex items-center gap-1">
+          <div className="space-y-1.5 rounded-[3px] p-3 surface-elevated border border-[var(--border-subtle)]">
+            <div className="text-[11.5px] font-bold tone-gold flex items-center gap-1">
               <Sparkles className="w-3.5 h-3.5" />
               門・星・神三層原典解析
             </div>
@@ -659,7 +661,7 @@ export function QimenStudioPanel({ bazi }: { bazi: BaziResult }) {
 
           {/* 4-Topic Tactical Action Switcher */}
           <div className="space-y-2 pt-1">
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-1 p-1 rounded-xl surface-elevated border border-[var(--border-subtle)] text-xs">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-1 p-1 rounded-[3px] surface-elevated border border-[var(--border-subtle)] text-xs">
               {(
                 [
                   ["career", "事業", Briefcase],
@@ -672,7 +674,7 @@ export function QimenStudioPanel({ bazi }: { bazi: BaziResult }) {
                   key={k}
                   type="button"
                   onClick={() => setTopic(k)}
-                  className={`min-h-[38px] py-1.5 rounded-lg font-bold inline-flex items-center justify-center gap-1 cursor-pointer touch-manipulation transition-all ${
+                  className={`min-h-[38px] py-1.5 rounded-[4px] font-bold inline-flex items-center justify-center gap-1 cursor-pointer touch-manipulation transition-all ${
                     topic === k ? "btn-imperial" : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
                   }`}
                 >

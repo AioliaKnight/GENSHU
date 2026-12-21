@@ -39,7 +39,7 @@ export function BaziPillarMatrixSection({
             <Layers className="w-4 h-4 tone-cinnabar" />
             四柱八字詳盤（藏干權重・星運自坐・柱內神煞）
           </h3>
-          <div className="text-[11px] text-[var(--text-muted)] mt-0.5">
+          <div className="text-[11.5px] text-[var(--text-muted)] mt-0.5">
             經度修正 {trueSolar.longitudeOffsetMin >= 0 ? "+" : ""}
             {trueSolar.longitudeOffsetMin}m ｜ 天文均時差{" "}
             {trueSolar.equationOfTimeMin >= 0 ? "+" : ""}
@@ -47,11 +47,11 @@ export function BaziPillarMatrixSection({
             {bazi.startLuckInfo ? ` ｜ ${bazi.startLuckInfo.direction}` : ""}
           </div>
         </div>
-        <div className="inline-flex items-center p-1 rounded-xl surface-card border border-[var(--border-subtle)] text-[11px]">
+        <div className="inline-flex items-center p-1 rounded-[3px] surface-card border border-[var(--border-subtle)] text-[11.5px]">
           <button
             type="button"
             onClick={() => setPillarViewMode("classical")}
-            className={`px-2.5 py-1 rounded-lg font-bold inline-flex items-center gap-1 transition-all cursor-pointer ${
+            className={`px-2.5 py-1 rounded-[4px] font-bold inline-flex items-center gap-1 transition-all cursor-pointer ${
               pillarViewMode === "classical"
                 ? "pill-cinnabar "
                 : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -63,7 +63,7 @@ export function BaziPillarMatrixSection({
           <button
             type="button"
             onClick={() => setPillarViewMode("cards")}
-            className={`px-2.5 py-1 rounded-lg font-bold inline-flex items-center gap-1 transition-all cursor-pointer ${
+            className={`px-2.5 py-1 rounded-[4px] font-bold inline-flex items-center gap-1 transition-all cursor-pointer ${
               pillarViewMode === "cards"
                 ? "pill-cinnabar "
                 : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -83,10 +83,10 @@ export function BaziPillarMatrixSection({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.18 }}
-            className="antique-frame rounded-xl p-3 sm:p-4 space-y-3"
+            className="antique-frame rounded-[3px] p-3 sm:p-4 space-y-3"
           >
             {/* Crisp Sub-Toolbar: Mobile Scroll Hint + ShenSha Expand/Collapse All */}
-            <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-[11.5px]">
               <div className="flex items-center gap-2 flex-wrap text-[var(--text-muted)]">
                 <span className="inline-flex items-center gap-1">
                   <span className="w-2 h-2 rounded-full bg-[var(--accent-jade)]" />
@@ -106,7 +106,7 @@ export function BaziPillarMatrixSection({
                   <button
                     type="button"
                     onClick={onToggleExpandAllShenSha}
-                    className={`px-2.5 py-1 rounded-lg text-xs font-bold cursor-pointer transition-all border ${
+                    className={`px-2.5 py-1 rounded-[4px] text-xs font-bold cursor-pointer transition-all border ${
                       expandAllPillarShenSha
                         ? "pill-gold border-current"
                         : "surface-elevated border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -117,7 +117,7 @@ export function BaziPillarMatrixSection({
                 )}
                 <a
                   href="#bazi-shensha-encyclopedia"
-                  className="px-2.5 py-1 rounded-lg surface-elevated border border-[var(--border-subtle)] text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--text-main)] transition-colors"
+                  className="px-2.5 py-1 rounded-[4px] surface-elevated border border-[var(--border-subtle)] text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--text-main)] transition-colors"
                 >
                   56 神煞辨證 ↓
                 </a>
@@ -125,8 +125,8 @@ export function BaziPillarMatrixSection({
             </div>
 
             {/* Fixed-Layout Zero-Warp Classical Four-Pillar Table */}
-            <div className="sm:hidden text-[11px] text-[var(--text-muted)] text-right mb-1">左右滑動檢視完整四柱矩陣</div>
-          <div className="overflow-x-auto mobile-scroll-x rounded-xl border border-[var(--border-subtle)] surface-card">
+            <div className="sm:hidden text-[11.5px] text-[var(--text-muted)] text-right mb-1">左右滑動檢視完整四柱矩陣</div>
+          <div className="overflow-x-auto mobile-scroll-x rounded-[3px] border border-[var(--border-subtle)] surface-card">
               <table className="w-full min-w-[740px] table-fixed text-center border-collapse text-xs">
                 <colgroup>
                   <col className="w-[86px]" />
@@ -138,7 +138,7 @@ export function BaziPillarMatrixSection({
                   ))}
                 </colgroup>
                 <thead>
-                  <tr className="border-b border-[var(--border-subtle)] bg-[var(--bg-card-elevated)]/70 text-[11px] text-[var(--text-muted)]">
+                  <tr className="border-b border-[var(--border-subtle)] bg-[var(--bg-card-elevated)]/70 text-[11.5px] text-[var(--text-muted)]">
                     <th className="py-2.5 px-2.5 text-left font-bold sticky left-0 z-10 bg-[var(--bg-card-elevated)] border-r border-[var(--border-subtle)]/70">
                       排盤項目
                     </th>
@@ -184,7 +184,7 @@ export function BaziPillarMatrixSection({
                 </thead>
                 <tbody className="divide-y divide-[var(--border-subtle)]/65">
                   <tr>
-                    <td className="py-2 px-2.5 text-left text-[11px] font-semibold text-[var(--text-muted)] sticky left-0 z-10 bg-[var(--bg-card)] border-r border-[var(--border-subtle)]/70">
+                    <td className="py-2 px-2.5 text-left text-[11.5px] font-semibold text-[var(--text-muted)] sticky left-0 z-10 bg-[var(--bg-card)] border-r border-[var(--border-subtle)]/70">
                       主星十神
                     </td>
                     {bazi.pillars.map((p) => (
@@ -197,7 +197,7 @@ export function BaziPillarMatrixSection({
                         }`}
                       >
                         <span
-                          className={`inline-block whitespace-nowrap px-2 py-0.5 rounded-md font-bold text-[11px] ${
+                          className={`inline-block whitespace-nowrap px-2 py-0.5 rounded-md font-bold text-[11.5px] ${
                             p.label === "日柱" ? "pill-cinnabar" : "pill-gold"
                           }`}
                         >
@@ -217,7 +217,7 @@ export function BaziPillarMatrixSection({
                     ))}
                   </tr>
                   <tr>
-                    <td className="py-2.5 px-2.5 text-left text-[11px] font-semibold text-[var(--text-muted)] sticky left-0 z-10 bg-[var(--bg-card)] border-r border-[var(--border-subtle)]/70">
+                    <td className="py-2.5 px-2.5 text-left text-[11.5px] font-semibold text-[var(--text-muted)] sticky left-0 z-10 bg-[var(--bg-card)] border-r border-[var(--border-subtle)]/70">
                       天干
                     </td>
                     {bazi.pillars.map((p) => (
@@ -231,7 +231,7 @@ export function BaziPillarMatrixSection({
                       >
                         <div className="inline-flex flex-col items-center gap-0.5">
                           <span
-                            className={`inline-flex items-center justify-center w-10 h-10 rounded-xl font-serif-editorial text-xl font-bold  ${EL_COLOR[p.ganElement]}`}
+                            className={`inline-flex items-center justify-center w-10 h-10 rounded-[3px] font-serif-editorial text-xl font-bold  ${EL_COLOR[p.ganElement]}`}
                           >
                             {p.gan}
                           </span>
@@ -253,7 +253,7 @@ export function BaziPillarMatrixSection({
                     ))}
                   </tr>
                   <tr>
-                    <td className="py-2.5 px-2.5 text-left text-[11px] font-semibold text-[var(--text-muted)] sticky left-0 z-10 bg-[var(--bg-card)] border-r border-[var(--border-subtle)]/70">
+                    <td className="py-2.5 px-2.5 text-left text-[11.5px] font-semibold text-[var(--text-muted)] sticky left-0 z-10 bg-[var(--bg-card)] border-r border-[var(--border-subtle)]/70">
                       地支
                     </td>
                     {bazi.pillars.map((p) => (
@@ -267,7 +267,7 @@ export function BaziPillarMatrixSection({
                       >
                         <div className="inline-flex flex-col items-center gap-0.5">
                           <span
-                            className={`inline-flex items-center justify-center w-10 h-10 rounded-xl font-serif-editorial text-xl font-bold  ${EL_COLOR[p.zhiElement]}`}
+                            className={`inline-flex items-center justify-center w-10 h-10 rounded-[3px] font-serif-editorial text-xl font-bold  ${EL_COLOR[p.zhiElement]}`}
                           >
                             {p.zhi}
                           </span>
@@ -289,7 +289,7 @@ export function BaziPillarMatrixSection({
                     ))}
                   </tr>
                   <tr>
-                    <td className="py-2 px-2.5 text-left text-[11px] font-semibold text-[var(--text-muted)] sticky left-0 z-10 bg-[var(--bg-card)] border-r border-[var(--border-subtle)]/70 align-top">
+                    <td className="py-2 px-2.5 text-left text-[11.5px] font-semibold text-[var(--text-muted)] sticky left-0 z-10 bg-[var(--bg-card)] border-r border-[var(--border-subtle)]/70 align-top">
                       藏干副星
                     </td>
                     {bazi.pillars.map((p) => (
@@ -329,13 +329,13 @@ export function BaziPillarMatrixSection({
                     ))}
                   </tr>
                   <tr>
-                    <td className="py-2 px-2.5 text-left text-[11px] font-semibold text-[var(--text-muted)] sticky left-0 z-10 bg-[var(--bg-card)] border-r border-[var(--border-subtle)]/70">
+                    <td className="py-2 px-2.5 text-left text-[11.5px] font-semibold text-[var(--text-muted)] sticky left-0 z-10 bg-[var(--bg-card)] border-r border-[var(--border-subtle)]/70">
                       星運 / 自坐
                     </td>
                     {bazi.pillars.map((p) => (
                       <td
                         key={p.label}
-                        className={`py-2 px-1 text-[11px] font-medium whitespace-nowrap ${
+                        className={`py-2 px-1 text-[11.5px] font-medium whitespace-nowrap ${
                           p.label === "日柱"
                             ? "bg-[var(--accent-cinnabar)]/5 border-x border-[var(--accent-cinnabar)]/20"
                             : ""
@@ -357,13 +357,13 @@ export function BaziPillarMatrixSection({
                     ))}
                   </tr>
                   <tr>
-                    <td className="py-2 px-2.5 text-left text-[11px] font-semibold text-[var(--text-muted)] sticky left-0 z-10 bg-[var(--bg-card)] border-r border-[var(--border-subtle)]/70">
+                    <td className="py-2 px-2.5 text-left text-[11.5px] font-semibold text-[var(--text-muted)] sticky left-0 z-10 bg-[var(--bg-card)] border-r border-[var(--border-subtle)]/70">
                       納音
                     </td>
                     {bazi.pillars.map((p) => (
                       <td
                         key={p.label}
-                        className={`py-2 px-1 text-[11px] whitespace-nowrap ${
+                        className={`py-2 px-1 text-[11.5px] whitespace-nowrap ${
                           p.label === "日柱"
                             ? "bg-[var(--accent-cinnabar)]/5 border-x border-[var(--accent-cinnabar)]/20"
                             : ""
@@ -384,13 +384,13 @@ export function BaziPillarMatrixSection({
                     ))}
                   </tr>
                   <tr>
-                    <td className="py-2 px-2.5 text-left text-[11px] font-semibold text-[var(--text-muted)] sticky left-0 z-10 bg-[var(--bg-card)] border-r border-[var(--border-subtle)]/70">
+                    <td className="py-2 px-2.5 text-left text-[11.5px] font-semibold text-[var(--text-muted)] sticky left-0 z-10 bg-[var(--bg-card)] border-r border-[var(--border-subtle)]/70">
                       旬空
                     </td>
                     {bazi.pillars.map((p) => (
                       <td
                         key={p.label}
-                        className={`py-2 px-1 font-mono text-[11px] text-[var(--text-muted)] ${
+                        className={`py-2 px-1 font-mono text-[11.5px] text-[var(--text-muted)] ${
                           p.label === "日柱"
                             ? "bg-[var(--accent-cinnabar)]/5 border-x border-[var(--accent-cinnabar)]/20"
                             : ""
@@ -412,7 +412,7 @@ export function BaziPillarMatrixSection({
                   </tr>
                   {/* Redesigned Zero-Warp Per-Pillar ShenSha Row: Clean Vertical Stack + Smart Collapse */}
                   <tr className="bg-[var(--bg-card-elevated)]/45">
-                    <td className="py-3 px-2.5 text-left text-[11px] font-bold tone-cinnabar align-top sticky left-0 z-10 bg-[var(--bg-card-elevated)] border-r border-[var(--border-subtle)]/70">
+                    <td className="py-3 px-2.5 text-left text-[11.5px] font-bold tone-cinnabar align-top sticky left-0 z-10 bg-[var(--bg-card-elevated)] border-r border-[var(--border-subtle)]/70">
                       <div>柱內神煞</div>
                       <div className="text-xs font-normal text-[var(--text-muted)] mt-0.5">
                         點擊看原典
@@ -502,7 +502,7 @@ export function BaziPillarMatrixSection({
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.28, delay: idx * 0.045 }}
-                  className={`surface-card rounded-xl p-3.5 sm:p-4 flex flex-col justify-between gap-3 h-full card-interactive relative overflow-hidden ${
+                  className={`surface-card rounded-[3px] p-3.5 sm:p-4 flex flex-col justify-between gap-3 h-full card-interactive relative overflow-hidden ${
                     isDay ? "border-[var(--accent-cinnabar)]/70 ring-1 ring-[var(--accent-cinnabar)]/20" : ""
                   }`}
                 >
@@ -521,7 +521,7 @@ export function BaziPillarMatrixSection({
                         </span>
                       </div>
                       <span
-                        className={`text-[11px] px-2 py-0.5 rounded-md font-bold whitespace-nowrap ${
+                        className={`text-[11.5px] px-2 py-0.5 rounded-md font-bold whitespace-nowrap ${
                           isDay ? "pill-cinnabar" : "pill-gold"
                         }`}
                       >
@@ -535,7 +535,7 @@ export function BaziPillarMatrixSection({
 
                     <div className="flex items-center justify-center gap-2.5 py-1">
                       <div
-                        className={`w-12 h-12 sm:w-14 sm:h-14 rounded-xl border flex flex-col items-center justify-center  ${EL_COLOR[p.ganElement]}`}
+                        className={`w-12 h-12 sm:w-14 sm:h-14 rounded-[3px] border flex flex-col items-center justify-center  ${EL_COLOR[p.ganElement]}`}
                       >
                         <span className="font-serif-editorial text-xl sm:text-2xl font-bold leading-none">
                           {p.gan}
@@ -543,7 +543,7 @@ export function BaziPillarMatrixSection({
                         <span className="text-[11.5px] mt-1 opacity-85">{p.ganElement}</span>
                       </div>
                       <div
-                        className={`w-12 h-12 sm:w-14 sm:h-14 rounded-xl border flex flex-col items-center justify-center  ${EL_COLOR[p.zhiElement]}`}
+                        className={`w-12 h-12 sm:w-14 sm:h-14 rounded-[3px] border flex flex-col items-center justify-center  ${EL_COLOR[p.zhiElement]}`}
                       >
                         <span className="font-serif-editorial text-xl sm:text-2xl font-bold leading-none">
                           {p.zhi}
@@ -552,7 +552,7 @@ export function BaziPillarMatrixSection({
                       </div>
                     </div>
 
-                    <div className="space-y-1.5 text-[11px] border-t border-[var(--border-subtle)] pt-2.5">
+                    <div className="space-y-1.5 text-[11.5px] border-t border-[var(--border-subtle)] pt-2.5">
                       <div className="space-y-1">
                         <span className="text-[11.5px] text-[var(--text-muted)]">地支藏干（本／中／餘氣）</span>
                         <div className="flex flex-wrap gap-1">
@@ -586,7 +586,7 @@ export function BaziPillarMatrixSection({
                     </div>
 
                     {/* Equal-Rhythm Per-Pillar ShenSha Tray (2-col clean grid + smart expand) */}
-                    <div className="rounded-xl p-2.5 surface-elevated border border-[var(--border-subtle)]/80 space-y-1.5">
+                    <div className="rounded-[3px] p-2.5 surface-elevated border border-[var(--border-subtle)]/80 space-y-1.5">
                       <div className="text-[11.5px] font-bold tone-cinnabar flex items-center justify-between">
                         <span>柱內神煞</span>
                         <span className="font-mono text-xs font-normal text-[var(--text-muted)]">
@@ -637,7 +637,7 @@ export function BaziPillarMatrixSection({
 
       {/* Three-Yuan Extra Pillars (胎元・胎息・命宮・身宮) + MangPai Work Mechanics */}
       {(bazi.threePillarsExtra || bazi.mangPaiWork) && (
-        <div className="surface-card rounded-xl p-4 sm:p-5 space-y-3.5 border border-[var(--border-subtle)]">
+        <div className="surface-card rounded-[3px] p-4 sm:p-5 space-y-3.5 border border-[var(--border-subtle)]">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="font-serif-editorial font-bold text-sm sm:text-base flex items-center gap-2">
               <Sparkles className="w-4 h-4 tone-gold" />
@@ -667,7 +667,7 @@ export function BaziPillarMatrixSection({
               .map((pl) => `${pl.label}(${pl.zhi})`);
             const shenCol = (bazi.threePillarsExtra || []).find((e) => e.label === "身宮");
             return (
-              <div className="reading-well rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-2 text-[12px] leading-[1.78] text-[var(--text-secondary)]">
+              <div className="reading-well rounded-[3px] p-3.5 border border-[var(--border-subtle)] space-y-2 text-[12px] leading-[1.78] text-[var(--text-secondary)]">
                 <div className="font-serif-editorial font-bold text-xs text-[var(--text-main)]">
                   白話讀懂：日柱十二長生 × 旬空（空亡）× 身宮
                 </div>
@@ -698,7 +698,7 @@ export function BaziPillarMatrixSection({
           })()}
 
           {bazi.mangPaiWork && (
-              <span className="text-[11px] px-2.5 py-0.5 rounded-full pill-gold font-bold">
+              <span className="text-[11.5px] px-2.5 py-0.5 rounded-full pill-gold font-bold">
                 {bazi.mangPaiWork.primaryType}
               </span>
             )}
@@ -709,10 +709,10 @@ export function BaziPillarMatrixSection({
               {bazi.threePillarsExtra.map((ep) => (
                 <div
                   key={ep.label}
-                  className="surface-elevated rounded-xl p-3 space-y-1 border border-[var(--border-subtle)]/70"
+                  className="surface-elevated rounded-[3px] p-3 space-y-1 border border-[var(--border-subtle)]/70"
                 >
                   <div className="flex items-center justify-between gap-1">
-                    <span className="text-[11px] font-bold tone-gold">{ep.label}</span>
+                    <span className="text-[11.5px] font-bold tone-gold">{ep.label}</span>
                     <span className="text-[11.5px] text-[var(--text-muted)]">{ep.naYin}</span>
                   </div>
                   <div className="font-serif-editorial text-lg font-bold text-[var(--text-main)] leading-tight">
@@ -725,13 +725,13 @@ export function BaziPillarMatrixSection({
           )}
 
           {bazi.mangPaiWork && (
-            <div className="rounded-xl px-3.5 py-2.5 surface-elevated text-xs leading-relaxed space-y-1.5 border-l-2 border-[var(--accent-cinnabar)]">
+            <div className="rounded-[3px] px-3.5 py-2.5 surface-elevated text-xs leading-relaxed space-y-1.5 border-l-2 border-[var(--accent-cinnabar)]">
               <p className="text-[var(--text-main)]/92">
                 <strong className="tone-cinnabar">盲派做功判讀：</strong>
                 {bazi.mangPaiWork.mechanism}
               </p>
               {bazi.mangPaiWork.chuanAlerts.length > 0 && (
-                <p className="text-[11px] text-[var(--text-muted)]">
+                <p className="text-[11.5px] text-[var(--text-muted)]">
                   <strong className="tone-gold">盲派六穿留意：</strong>
                   {bazi.mangPaiWork.chuanAlerts.join("；")}
                 </p>
@@ -743,7 +743,7 @@ export function BaziPillarMatrixSection({
 
       {/* BaziQA v2.3.0: Late-Zi (23:00-23:59) Dual Day-Pillar Transparency Card (alternatives.day_kept_at_23h) */}
       {bazi.lateZiAlternative && (
-        <div className="rounded-xl p-3.5 sm:p-4 surface-card border border-[var(--accent-cinnabar)]/45 space-y-2 text-xs">
+        <div className="rounded-[3px] p-3.5 sm:p-4 surface-card border border-[var(--accent-cinnabar)]/45 space-y-2 text-xs">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="font-serif-editorial font-bold text-sm tone-cinnabar flex items-center gap-1.5">
               <Clock className="w-4 h-4" />
@@ -754,13 +754,13 @@ export function BaziPillarMatrixSection({
             </span>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <div className="surface-elevated rounded-lg p-2.5 border border-[var(--accent-jade)]/40">
+            <div className="surface-elevated rounded-[4px] p-2.5 border border-[var(--accent-jade)]/40">
               <div className="text-xs font-bold tone-jade">本盤採行・23:00 子初換日（Sect 1）</div>
               <div className="font-serif-editorial font-bold text-sm mt-0.5">
                 日柱 {bazi.pillars[2]?.ganZhi}（{bazi.dayMaster.gan}{bazi.dayMaster.element}日主） · 時柱 {bazi.pillars[3]?.ganZhi}
               </div>
             </div>
-            <div className="surface-elevated rounded-lg p-2.5 border border-[var(--border-subtle)]">
+            <div className="surface-elevated rounded-[4px] p-2.5 border border-[var(--border-subtle)]">
               <div className="text-xs font-bold tone-gold">對照參考・傳統夜子不換日（day_kept_at_23h）</div>
               <div className="font-serif-editorial font-bold text-sm mt-0.5">
                 日柱 {bazi.lateZiAlternative.dayGanZhi}（{bazi.lateZiAlternative.dayMasterGan}{bazi.lateZiAlternative.dayMasterElement}日主） · 時柱 {bazi.lateZiAlternative.timeGanZhi}
@@ -775,7 +775,7 @@ export function BaziPillarMatrixSection({
 
       {/* BaziQA Boundary-Hour & Adjacent 3-Shichen Calibration Drawer */}
       {bazi.adjacentHourAudit && (
-        <div className="rounded-xl surface-elevated border border-[var(--border-subtle)] overflow-hidden text-xs">
+        <div className="rounded-[3px] surface-elevated border border-[var(--border-subtle)] overflow-hidden text-xs">
           <button
             type="button"
             onClick={() => setShowHourCalibration((v) => !v)}
@@ -796,7 +796,7 @@ export function BaziPillarMatrixSection({
                   : `時柱穩定（距交界 ${bazi.adjacentHourAudit.minutesToBoundary} 分）`}
               </span>
             </div>
-            <span className="inline-flex items-center gap-1 text-[11px] text-[var(--text-muted)]">
+            <span className="inline-flex items-center gap-1 text-[11.5px] text-[var(--text-muted)]">
               {showHourCalibration ? "收合對照" : "展開早／本／晚三時辰"}
               {showHourCalibration ? (
                 <ChevronUp className="w-3.5 h-3.5" />
@@ -819,7 +819,7 @@ export function BaziPillarMatrixSection({
                 ].map((slot) => (
                   <div
                     key={slot.label}
-                    className={`rounded-lg p-2.5 border space-y-1 ${
+                    className={`rounded-[4px] p-2.5 border space-y-1 ${
                       slot.active
                         ? "surface-card border-[var(--accent-gold)]/70"
                         : "surface-card/60 border-[var(--border-subtle)]"
@@ -837,7 +837,7 @@ export function BaziPillarMatrixSection({
                     </div>
                     <div className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
                       時柱 {slot.hourGanZhi}
-                      <span className="text-[11px] font-sans font-semibold text-[var(--text-muted)] ml-1.5">
+                      <span className="text-[11.5px] font-sans font-semibold text-[var(--text-muted)] ml-1.5">
                         {slot.hourTenGod}
                       </span>
                     </div>

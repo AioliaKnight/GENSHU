@@ -48,7 +48,7 @@ export function BaziBenchmarkDomainLedgerCard({
   );
 
   return (
-    <section className="surface-card rounded-2xl p-5 sm:p-6 space-y-4">
+    <section className="surface-card rounded-[3px] p-5 sm:p-6 space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2">
@@ -76,7 +76,7 @@ export function BaziBenchmarkDomainLedgerCard({
                 key={yr}
                 type="button"
                 onClick={() => setSelectedYear(yr)}
-                className={`px-2.5 py-1.5 rounded-lg text-xs font-mono font-semibold cursor-pointer touch-manipulation transition-colors ${
+                className={`px-2.5 py-1.5 rounded-[4px] text-xs font-mono font-semibold cursor-pointer touch-manipulation transition-colors ${
                   active
                     ? "btn-imperial"
                     : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -97,7 +97,7 @@ export function BaziBenchmarkDomainLedgerCard({
                 key={f.key}
                 type="button"
                 onClick={() => setSelectedDomain(f.key)}
-                className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer touch-manipulation transition-colors ${
+                className={`px-2.5 py-1.5 rounded-[4px] text-xs font-semibold cursor-pointer touch-manipulation transition-colors ${
                   active
                     ? "btn-imperial"
                     : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -115,7 +115,7 @@ export function BaziBenchmarkDomainLedgerCard({
         {rows.map((item) => (
           <div
             key={`${item.year}-${item.domain}`}
-            className="surface-elevated rounded-xl p-4 border border-[var(--border-subtle)] space-y-2.5"
+            className="surface-elevated rounded-[3px] p-4 border border-[var(--border-subtle)] space-y-2.5"
           >
             <div className="flex items-center justify-between gap-2 flex-wrap">
               <div className="flex items-center gap-2">
@@ -136,7 +136,7 @@ export function BaziBenchmarkDomainLedgerCard({
             </p>
 
             {/* Fact Layer */}
-            <div className="surface-card rounded-lg p-2.5 border border-[var(--border-subtle)]/80 space-y-1">
+            <div className="surface-card rounded-[4px] p-2.5 border border-[var(--border-subtle)]/80 space-y-1">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-[11.5px] font-bold text-[var(--text-muted)]">
                   命盤脈絡與原典依據

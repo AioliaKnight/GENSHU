@@ -124,7 +124,7 @@ export function AstroTarotBridgeSection({
               <button
                 type="button"
                 onClick={onOpenTarot}
-                className="btn-imperial px-3 py-1 rounded-lg text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer"
+                className="btn-imperial px-3 py-1 rounded-[4px] text-[11.5px] font-semibold inline-flex items-center gap-1 cursor-pointer"
               >
                 <Wand2 className="w-3 h-3" />
                 前往塔羅抽牌驗證
@@ -135,7 +135,7 @@ export function AstroTarotBridgeSection({
               <button
                 type="button"
                 onClick={onOpenKabbalah}
-                className="surface-card border border-[var(--border-soft)] hover:border-[var(--accent-gold)]/60 px-2.5 py-1 rounded-lg text-[11px] font-semibold text-[var(--text-main)] inline-flex items-center gap-1 cursor-pointer transition-colors"
+                className="surface-card border border-[var(--border-soft)] hover:border-[var(--accent-gold)]/60 px-2.5 py-1 rounded-[4px] text-[11.5px] font-semibold text-[var(--text-main)] inline-flex items-center gap-1 cursor-pointer transition-colors"
               >
                 <Compass className="w-3 h-3 tone-gold" />
                 生命之樹三方聯動
@@ -158,7 +158,7 @@ export function AstroTarotBridgeSection({
           {fourPillars.map((pillar) => (
             <div
               key={pillar.key}
-              className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-2.5 card-interactive"
+              className="surface-elevated rounded-[3px] p-3.5 border border-[var(--border-subtle)] space-y-2.5 card-interactive"
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-bold text-[var(--text-main)]">
@@ -169,7 +169,7 @@ export function AstroTarotBridgeSection({
 
               <div className="grid grid-cols-2 gap-2.5">
                 {/* Zodiac Major Arcana */}
-                <div className="surface-card rounded-lg p-2 border border-[var(--border-subtle)]/80 flex items-center gap-2">
+                <div className="surface-card rounded-[4px] p-2 border border-[var(--border-subtle)]/80 flex items-center gap-2">
                   <img
                     src={pillar.majorArt}
                     alt={pillar.majorCard.name}
@@ -186,7 +186,7 @@ export function AstroTarotBridgeSection({
                 </div>
 
                 {/* Exact 10° Decan Minor Arcana */}
-                <div className="surface-card rounded-lg p-2 border border-[var(--border-subtle)]/80 flex items-center gap-2">
+                <div className="surface-card rounded-[4px] p-2 border border-[var(--border-subtle)]/80 flex items-center gap-2">
                   <img
                     src={pillar.decanArt}
                     alt={pillar.decanCard.name}
@@ -224,7 +224,7 @@ export function AstroTarotBridgeSection({
       </div>
 
       {/* 2. Live Latest Tarot Spread -> Natal Chart Projection */}
-      <div className="surface-card rounded-xl p-4 border border-[var(--border-subtle)] space-y-3">
+      <div className="surface-card rounded-[3px] p-4 border border-[var(--border-subtle)] space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="section-kicker tone-cinnabar">
             <Layers className="w-3.5 h-3.5" />
@@ -248,7 +248,7 @@ export function AstroTarotBridgeSection({
 
             {tarotSpreadReport.activatedHouses.length > 0 && (
               <div className="flex flex-wrap items-center gap-1.5">
-                <span className="text-[11px] font-semibold text-[var(--text-muted)]">
+                <span className="text-[11.5px] font-semibold text-[var(--text-muted)]">
                   點亮宮位：
                 </span>
                 {tarotSpreadReport.activatedHouses.slice(0, 4).map((h) => (
@@ -266,7 +266,7 @@ export function AstroTarotBridgeSection({
               {tarotSpreadReport.hits.map((hit, idx) => (
                 <div
                   key={`${hit.card.id}-${idx}`}
-                  className="surface-elevated rounded-xl p-3 border border-[var(--border-subtle)] flex items-start gap-2.5"
+                  className="surface-elevated rounded-[3px] p-3 border border-[var(--border-subtle)] flex items-start gap-2.5"
                 >
                   <img
                     src={hit.artworkPath}
@@ -287,7 +287,7 @@ export function AstroTarotBridgeSection({
                     <div className="text-xs tone-gold font-semibold">
                       {hit.attribution.astroLabel}
                     </div>
-                    <p className="text-[11px] leading-[1.68] text-[var(--text-secondary)]">
+                    <p className="text-[11.5px] leading-[1.68] text-[var(--text-secondary)]">
                       {hit.plainInterpretation}
                     </p>
                   </div>
@@ -296,7 +296,7 @@ export function AstroTarotBridgeSection({
             </div>
           </div>
         ) : (
-          <div className="surface-elevated rounded-xl p-4 text-center space-y-2.5 border border-dashed border-[var(--border-strong)]">
+          <div className="surface-elevated rounded-[3px] p-4 text-center space-y-2.5 border border-dashed border-[var(--border-strong)]">
             <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
               尚未偵測到近期塔羅抽牌紀錄。前往塔羅神諭工坊抽出牌陣後，系統會自動把每張牌的黃道旬度、星座與行星投影回上方天文儀星盤，並即時標記點亮的本命宮位與星體。
             </p>
@@ -304,7 +304,7 @@ export function AstroTarotBridgeSection({
               <button
                 type="button"
                 onClick={onOpenTarot}
-                className="btn-imperial px-4 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+                className="btn-imperial px-4 py-1.5 rounded-[4px] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <Wand2 className="w-3.5 h-3.5" />
                 立即前往塔羅抽牌並連動星盤
@@ -331,14 +331,14 @@ export function AstroTarotBridgeSection({
                   const found = planets.find((p) => p.key === item.planetKey);
                   if (found) onSelectPlanet(found);
                 }}
-                className={`text-left rounded-xl p-2.5 border transition-all cursor-pointer flex items-center justify-between gap-2 ${
+                className={`text-left rounded-[3px] p-2.5 border transition-all cursor-pointer flex items-center justify-between gap-2 ${
                   isSel
                     ? "surface-card border-[var(--accent-gold)]"
                     : "surface-elevated border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
                 }`}
               >
                 <div className="flex items-center gap-2 min-w-0">
-                  <span className="w-7 h-7 rounded-lg surface-card border border-[var(--border-soft)] flex items-center justify-center text-sm font-bold tone-gold shrink-0">
+                  <span className="w-7 h-7 rounded-[4px] surface-card border border-[var(--border-soft)] flex items-center justify-center text-sm font-bold tone-gold shrink-0">
                     {item.planetSymbol}
                   </span>
                   <div className="min-w-0">
@@ -365,10 +365,10 @@ export function AstroTarotBridgeSection({
         {bridge.elementSuits.map((es) => (
           <div
             key={es.element}
-            className="surface-elevated rounded-xl p-3 border border-[var(--border-subtle)] space-y-1.5"
+            className="surface-elevated rounded-[3px] p-3 border border-[var(--border-subtle)] space-y-1.5"
           >
             <div className="flex items-center justify-between gap-1">
-              <span className={`text-[11px] font-bold px-1.5 py-0.5 rounded ${EL_PILL_CLASS[es.element]}`}>
+              <span className={`text-[11.5px] font-bold px-1.5 py-0.5 rounded ${EL_PILL_CLASS[es.element]}`}>
                 {es.element} · {es.suitZh.split(" ")[0]}
               </span>
               <span className="font-mono text-xs font-bold text-[var(--text-main)]">
