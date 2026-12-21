@@ -48,6 +48,146 @@ function triggerSoftHaptic(pattern: number | number[] = 10) {
   }
 }
 
+const ArcCardButton = React.memo(function ArcCardButton({
+  slotIndex,
+  isPicked,
+  isHovered,
+  isCommitting,
+  hasNextPosition,
+  totalDeckCount,
+  isFull78,
+  localIdx,
+  overlapPx,
+  angle,
+  arcDropY,
+  onEnter,
+  onLeave,
+  onPick,
+}: {
+  slotIndex: number;
+  isPicked: boolean;
+  isHovered: boolean;
+  isCommitting: boolean;
+  hasNextPosition: boolean;
+  totalDeckCount: number;
+  isFull78: boolean;
+  localIdx: number;
+  overlapPx: number;
+  angle: number;
+  arcDropY: number;
+  onEnter: (idx: number) => void;
+  onLeave: (idx: number) => void;
+  onPick: (idx: number) => void;
+}) {
+  return (
+    <button
+      type="button"
+      disabled={isPicked || isCommitting || !hasNextPosition}
+      onMouseEnter={() => onEnter(slotIndex)}
+      onMouseLeave={() => onLeave(slotIndex)}
+      onFocus={() => onEnter(slotIndex)}
+      onBlur={() => onLeave(slotIndex)}
+      onClick={() => onPick(slotIndex)}
+      aria-label={`從完整 ${totalDeckCount} 張牌組選取第 ${slotIndex + 1} 張牌`}
+      style={{
+        marginLeft: localIdx === 0 ? 0 : overlapPx,
+        transform: `translate3d(0, ${arcDropY}px, 0) rotate(${angle}deg)`,
+        zIndex: isHovered ? 60 : localIdx + 1,
+      }}
+      className={`relative ${
+        isFull78 ? "w-[64px]" : "w-[78px]"
+      } aspect-[2/3] focus:outline-none select-none ${
+        isPicked ? "pointer-events-none" : "cursor-pointer"
+      }`}
+    >
+      <div
+        style={{
+          transform: isPicked
+            ? "translate3d(0, -44px, 0) scale(0.78)"
+            : isHovered
+            ? `translate3d(0, -24px, 0) rotate(${-angle}deg) scale(1.14)`
+            : "translate3d(0, 0, 0) scale(1)",
+        }}
+        className={`w-full h-full rounded-lg overflow-hidden bg-[#151412] transition-transform duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          isPicked
+            ? "opacity-0"
+            : isHovered
+            ? "ring-2 ring-[#d9bb86]"
+            : "ring-1 ring-[#c9a66b]/38"
+        }`}
+      >
+        <img
+          src={TAROT_CARD_BACK_IMG}
+          alt={`第 ${slotIndex + 1} 張牌背`}
+          loading="lazy"
+          decoding="async"
+          draggable={false}
+          className="w-full h-full object-cover"
+        />
+        {isHovered && !isPicked && (
+          <span className="absolute inset-x-0 bottom-0 bg-[#181714]/90 text-[#ebd6aa] text-xs font-mono font-bold py-0.5 text-center">
+            #{String(slotIndex + 1).padStart(2, "0")}
+          </span>
+        )}
+      </div>
+    </button>
+  );
+});
+
+const RibbonCardButton = React.memo(function RibbonCardButton({
+  slotIndex,
+  idx,
+  isPicked,
+  isCommitting,
+  hasNextPosition,
+  totalDeckCount,
+  onPick,
+}: {
+  slotIndex: number;
+  idx: number;
+  isPicked: boolean;
+  isCommitting: boolean;
+  hasNextPosition: boolean;
+  totalDeckCount: number;
+  onPick: (idx: number) => void;
+}) {
+  return (
+    <button
+      type="button"
+      disabled={isPicked || isCommitting || !hasNextPosition}
+      onClick={() => onPick(slotIndex)}
+      aria-label={`從完整 ${totalDeckCount} 張牌組選取第 ${slotIndex + 1} 張牌`}
+      style={{
+        marginLeft: idx === 0 ? 0 : -24,
+        zIndex: idx + 1,
+      }}
+      className={`relative w-[70px] sm:w-[76px] shrink-0 aspect-[2/3] focus:outline-none ${
+        isPicked ? "pointer-events-none" : "cursor-pointer"
+      }`}
+    >
+      <div
+        className={`w-full h-full rounded-[10px] overflow-hidden bg-[#151412] ring-1 ring-[#c9a66b]/40 transition-transform duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          isPicked
+            ? "opacity-0 -translate-y-8 scale-75"
+            : "sm:hover:-translate-y-4 sm:hover:scale-105 sm:hover:ring-2 sm:hover:ring-[#d9bb86] active:-translate-y-3 active:scale-105 active:ring-2 active:ring-[#d9bb86]"
+        }`}
+      >
+        <img
+          src={TAROT_CARD_BACK_IMG}
+          alt={`第 ${slotIndex + 1} 張牌背`}
+          loading="lazy"
+          decoding="async"
+          draggable={false}
+          className="w-full h-full object-cover"
+        />
+        <span className="absolute bottom-1 right-1 text-[11.5px] font-mono font-bold px-1 rounded bg-[#161513]/82 text-[#ebd6aa]">
+          {slotIndex + 1}
+        </span>
+      </div>
+    </button>
+  );
+});
+
 export function TarotDeckPicker({
   stage,
   question,
@@ -67,6 +207,8 @@ export function TarotDeckPicker({
   const [layoutMode, setLayoutMode] = useState<"arc" | "ribbon">("arc");
   const [cuttingPile, setCuttingPile] = useState<number | null>(null);
   const [activeRibbonSection, setActiveRibbonSection] = useState<0 | 1 | 2>(0);
+  const [isDesktop, setIsDesktop] = useState(true);
+  const scrollRafRef = useRef<number | null>(null);
   const ribbonRef = useRef<HTMLDivElement | null>(null);
   const slotRailRef = useRef<HTMLDivElement | null>(null);
   const slotItemRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -86,6 +228,23 @@ export function TarotDeckPicker({
     pickedSlotIndices.length < positions.length ? positions[pickedSlotIndices.length] : null;
   const progressPct =
     positions.length > 0 ? Math.min(100, Math.round((pickedSlotIndices.length / positions.length) * 100)) : 0;
+
+  useEffect(() => {
+    if (typeof window === "undefined" || !window.matchMedia) return;
+    const mq = window.matchMedia("(min-width: 640px)");
+    const sync = () => setIsDesktop(mq.matches);
+    sync();
+    mq.addEventListener?.("change", sync);
+    return () => mq.removeEventListener?.("change", sync);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (scrollRafRef.current !== null) {
+        window.cancelAnimationFrame(scrollRafRef.current);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     setCuttingPile(null);
@@ -122,6 +281,14 @@ export function TarotDeckPicker({
     }, prefersReduced ? 120 : 540);
   };
 
+  const handleHoverEnter = useCallback((slotIndex: number) => {
+    setHoveredSlot(slotIndex);
+  }, []);
+
+  const handleHoverLeave = useCallback((slotIndex: number) => {
+    setHoveredSlot((prev) => (prev === slotIndex ? null : prev));
+  }, []);
+
   const handlePickCard = useCallback(
     (slotIndex: number) => {
       if (dragStateRef.current.moved) return;
@@ -144,15 +311,17 @@ export function TarotDeckPicker({
   };
 
   const handleRibbonScroll = () => {
-    const el = ribbonRef.current;
-    if (!el) return;
-    const maxScroll = el.scrollWidth - el.clientWidth;
-    if (maxScroll <= 0) return;
-    const ratio = el.scrollLeft / maxScroll;
-    const nextSec: 0 | 1 | 2 = ratio < 0.33 ? 0 : ratio < 0.68 ? 1 : 2;
-    if (nextSec !== activeRibbonSection) {
-      setActiveRibbonSection(nextSec);
-    }
+    if (scrollRafRef.current !== null) return;
+    scrollRafRef.current = window.requestAnimationFrame(() => {
+      scrollRafRef.current = null;
+      const el = ribbonRef.current;
+      if (!el) return;
+      const maxScroll = el.scrollWidth - el.clientWidth;
+      if (maxScroll <= 0) return;
+      const ratio = el.scrollLeft / maxScroll;
+      const nextSec: 0 | 1 | 2 = ratio < 0.33 ? 0 : ratio < 0.68 ? 1 : 2;
+      setActiveRibbonSection((prev) => (prev === nextSec ? prev : nextSec));
+    });
   };
 
   const handleRibbonPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -207,30 +376,30 @@ export function TarotDeckPicker({
         )}
 
         <div className="relative w-64 h-48 flex items-center justify-center">
-          <m.div
-            animate={prefersReduced ? undefined : { scale: [0.92, 1.15, 0.96], opacity: [0.2, 0.45, 0.2] }}
-            transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-            className="w-44 h-44 rounded-full bg-[var(--accent-gold)]/25 blur-2xl absolute pointer-events-none"
+          <div
+            aria-hidden="true"
+            className="w-52 h-52 rounded-full absolute pointer-events-none opacity-80"
+            style={{ background: "radial-gradient(circle, rgba(201,166,107,0.22) 0%, transparent 68%)" }}
           />
-          {[-3, -2, -1, 0, 1, 2, 3].map((offset) => (
+          {[-2, -1, 0, 1, 2].map((offset) => (
             <m.div
               key={offset}
-              initial={{ x: offset * 28, rotate: offset * 7, y: Math.abs(offset) * 4, opacity: 0.92 }}
+              initial={{ x: offset * 24, rotate: offset * 6, y: Math.abs(offset) * 3 }}
               animate={
                 prefersReduced
-                  ? { x: 0, rotate: 0, y: 0, opacity: 1 }
+                  ? { x: 0, rotate: 0, y: 0 }
                   : {
-                      x: [offset * 34, offset * -26, offset * 22, offset * -10, 0],
-                      rotate: [offset * 9, offset * -7, offset * 5, offset * -2, 0],
-                      y: [Math.abs(offset) * 5, -12 + Math.abs(offset) * 3, Math.abs(offset) * 4, -4, 0],
+                      x: [offset * 28, offset * -20, offset * 12, 0],
+                      rotate: [offset * 7, offset * -5, offset * 3, 0],
+                      y: [Math.abs(offset) * 4, -8 + Math.abs(offset) * 2, 0],
                     }
               }
               transition={{
-                duration: 1.45,
+                duration: 0.92,
                 ease: SONG_EASE,
-                delay: Math.abs(offset) * 0.035,
+                delay: Math.abs(offset) * 0.03,
               }}
-              className="absolute w-28 aspect-[2/3] rounded-[11px] overflow-hidden bg-[#151412] ring-1 ring-[#c9a66b]/45 will-change-transform"
+              className="absolute w-28 aspect-[2/3] rounded-[11px] overflow-hidden bg-[#151412] ring-1 ring-[#c9a66b]/45"
               style={{ zIndex: 12 - Math.abs(offset) }}
             >
               <img
@@ -392,66 +561,26 @@ export function TarotDeckPicker({
         <div className="flex items-end justify-center pt-10 pb-5 px-4 overflow-visible min-h-[158px]">
           <div className="flex items-end justify-center">
             {rowSlots.map((slot, localIdx) => {
-              const isPicked = pickedSlotIndices.includes(slot.slotIndex);
-              const isHovered = hoveredSlot === slot.slotIndex;
               const offset = localIdx - mid;
-              const norm = mid > 0 ? offset / mid : 0; // -1 .. +1
-              const angle = offset * stepDeg;
-              const arcDropY = norm * norm * (isFull78 ? 24 : 28);
-
+              const norm = mid > 0 ? offset / mid : 0;
               return (
-                <button
+                <ArcCardButton
                   key={slot.slotIndex}
-                  type="button"
-                  disabled={isPicked || isCommitting || !nextPosition}
-                  onMouseEnter={() => setHoveredSlot(slot.slotIndex)}
-                  onMouseLeave={() => setHoveredSlot((prev) => (prev === slot.slotIndex ? null : prev))}
-                  onFocus={() => setHoveredSlot(slot.slotIndex)}
-                  onBlur={() => setHoveredSlot((prev) => (prev === slot.slotIndex ? null : prev))}
-                  onClick={() => handlePickCard(slot.slotIndex)}
-                  aria-label={`從完整 ${totalDeckCount} 張牌組選取第 ${slot.slotIndex + 1} 張牌`}
-                  style={{
-                    marginLeft: localIdx === 0 ? 0 : overlapPx,
-                    transform: `translate3d(0, ${arcDropY}px, 0) rotate(${angle}deg)`,
-                    zIndex: isHovered ? 60 : localIdx + 1,
-                  }}
-                  className={`relative ${
-                    isFull78 ? "w-[64px]" : "w-[78px]"
-                  } aspect-[2/3] focus:outline-none select-none ${
-                    isPicked ? "pointer-events-none" : "cursor-pointer"
-                  }`}
-                >
-                  <div
-                    style={{
-                      transform: isPicked
-                        ? "translate3d(0, -48px, 0) scale(0.76)"
-                        : isHovered
-                        ? `translate3d(0, -26px, 0) rotate(${-angle}deg) scale(1.16)`
-                        : "translate3d(0, 0, 0) scale(1)",
-                    }}
-                    className={`w-full h-full rounded-lg overflow-hidden bg-[#151412] transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${
-                      isPicked
-                        ? "opacity-0"
-                        : isHovered
-                        ? "ring-2 ring-[#d9bb86] brightness-105"
-                        : "ring-1 ring-[#c9a66b]/38"
-                    }`}
-                  >
-                    <img
-                      src={TAROT_CARD_BACK_IMG}
-                      alt={`第 ${slot.slotIndex + 1} 張牌背`}
-                      loading="eager"
-                      decoding="async"
-                      draggable={false}
-                      className="w-full h-full object-cover"
-                    />
-                    {isHovered && !isPicked && (
-                      <span className="absolute inset-x-0 bottom-0 bg-[#181714]/90 text-[#ede8df] text-xs font-mono font-bold py-0.5 text-center">
-                        #{String(slot.slotIndex + 1).padStart(2, "0")}
-                      </span>
-                    )}
-                  </div>
-                </button>
+                  slotIndex={slot.slotIndex}
+                  isPicked={pickedSlotIndices.includes(slot.slotIndex)}
+                  isHovered={hoveredSlot === slot.slotIndex}
+                  isCommitting={isCommitting}
+                  hasNextPosition={Boolean(nextPosition)}
+                  totalDeckCount={totalDeckCount}
+                  isFull78={isFull78}
+                  localIdx={localIdx}
+                  overlapPx={overlapPx}
+                  angle={offset * stepDeg}
+                  arcDropY={norm * norm * (isFull78 ? 24 : 28)}
+                  onEnter={handleHoverEnter}
+                  onLeave={handleHoverLeave}
+                  onPick={handlePickCard}
+                />
               );
             })}
           </div>
@@ -573,16 +702,17 @@ export function TarotDeckPicker({
         </span>
       </div>
 
-      {/* DESKTOP VIEW A: FULL 78-CARD DUAL-ARC (or 22-CARD SINGLE ARC) */}
-      {layoutMode === "arc" && (
-        <div className="hidden sm:block space-y-2 py-1">
+      {/* DESKTOP VIEW A: FULL 78-CARD DUAL-ARC (or 22-CARD SINGLE ARC) — conditionally mounted to cut DOM/GPU layers in half */}
+      {isDesktop && layoutMode === "arc" && (
+        <div className="space-y-2 py-1">
           {renderArcRow(upperRow, isFull78 ? "上弧星軌（前半牌組）" : "22 張大阿爾克那全展星軌")}
           {isFull78 && lowerRow.length > 0 && renderArcRow(lowerRow, "下弧星軌（後半牌組）")}
         </div>
       )}
 
-      {/* CONTINUOUS 78-CARD SILK RIBBON (Always on Mobile < sm, or Desktop when "ribbon" selected) */}
-      <div className={`${layoutMode === "ribbon" ? "block" : "sm:hidden"} space-y-2.5`}>
+      {/* CONTINUOUS 78-CARD SILK RIBBON — only mounted on Mobile (< sm) or when explicitly selected */}
+      {(!isDesktop || layoutMode === "ribbon") && (
+      <div className="space-y-2.5">
         {isFull78 && (
           <div className="flex items-center justify-center gap-1.5 text-xs">
             {(
@@ -627,51 +757,25 @@ export function TarotDeckPicker({
             onPointerLeave={handleRibbonPointerUp}
             className="flex flex-nowrap items-end overflow-x-auto overscroll-x-contain touch-pan-x pt-8 pb-4 px-6 no-scrollbar select-none cursor-grab active:cursor-grabbing"
           >
-            {shuffledDeck.map((slot, idx) => {
-              const isPicked = pickedSlotIndices.includes(slot.slotIndex);
-              return (
-                <button
-                  key={slot.slotIndex}
-                  type="button"
-                  disabled={isPicked || isCommitting || !nextPosition}
-                  onClick={() => handlePickCard(slot.slotIndex)}
-                  aria-label={`從完整 ${totalDeckCount} 張牌組選取第 ${slot.slotIndex + 1} 張牌`}
-                  style={{
-                    marginLeft: idx === 0 ? 0 : -24,
-                    zIndex: idx + 1,
-                  }}
-                  className={`relative w-[70px] sm:w-[76px] shrink-0 aspect-[2/3] focus:outline-none ${
-                    isPicked ? "pointer-events-none" : "cursor-pointer"
-                  }`}
-                >
-                  <div
-                    className={`w-full h-full rounded-[10px] overflow-hidden bg-[#151412] ring-1 ring-[#c9a66b]/40 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${
-                      isPicked
-                        ? "opacity-0 -translate-y-8 scale-75"
-                        : "sm:hover:-translate-y-5 sm:hover:scale-105 sm:hover:ring-2 sm:hover:ring-[#d9bb86] active:-translate-y-4 active:scale-105 active:ring-2 active:ring-[#d9bb86]"
-                    }`}
-                  >
-                    <img
-                      src={TAROT_CARD_BACK_IMG}
-                      alt={`第 ${slot.slotIndex + 1} 張牌背`}
-                      loading="eager"
-                      decoding="async"
-                      draggable={false}
-                      className="w-full h-full object-cover"
-                    />
-                    <span className="absolute bottom-1 right-1 text-[11.5px] font-mono font-bold px-1 rounded bg-black/72 text-[#ede8df]">
-                      {slot.slotIndex + 1}
-                    </span>
-                  </div>
-                </button>
-              );
-            })}
+            {shuffledDeck.map((slot, idx) => (
+              <RibbonCardButton
+                key={slot.slotIndex}
+                slotIndex={slot.slotIndex}
+                idx={idx}
+                isPicked={pickedSlotIndices.includes(slot.slotIndex)}
+                isCommitting={isCommitting}
+                hasNextPosition={Boolean(nextPosition)}
+                totalDeckCount={totalDeckCount}
+                onPick={handlePickCard}
+              />
+            ))}
           </div>
         </div>
         <div className="text-xs text-center text-[var(--text-muted)]">
           ← 左右滑動牌卷，憑直覺輕點選牌 →
         </div>
       </div>
+      )}
 
       {/* Live Target Spread Slots beneath Deck (Fixed-size slots prevent height-jump flicker) */}
       <div className="pt-3.5 border-t border-[var(--accent-gold)]/25 space-y-2.5">
@@ -728,7 +832,7 @@ export function TarotDeckPicker({
                         initial={prefersReduced ? false : { y: -22, scale: 0.86, opacity: 0 }}
                         animate={{ y: 0, scale: 1, opacity: 1 }}
                         transition={{ type: "spring", stiffness: 380, damping: 26 }}
-                        className="absolute inset-0 will-change-transform"
+                        className="absolute inset-0"
                       >
                         <img
                           src={TAROT_CARD_BACK_IMG}

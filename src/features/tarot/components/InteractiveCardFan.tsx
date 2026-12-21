@@ -97,7 +97,8 @@ export function InteractiveCardFan({
         {/* Soft Altar Arc Glow */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-10 bottom-2 h-16 rounded-full bg-[#c9a66b]/10 blur-2xl"
+          className="pointer-events-none absolute inset-x-6 bottom-0 h-20 opacity-70"
+          style={{ background: "radial-gradient(ellipse at 50% 100%, rgba(201,166,107,0.22), transparent 72%)" }}
         />
         <div
           className={`flex items-end justify-center mx-auto ${
@@ -134,13 +135,13 @@ export function InteractiveCardFan({
                       }deg)`,
                   zIndex: isFocused ? 30 : 10 + idx,
                 }}
-                className={`relative shrink-0 rounded-[9px] transition-all duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer touch-manipulation disabled:opacity-45 ${
+                className={`relative shrink-0 rounded-[9px] transition-transform duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer touch-manipulation disabled:opacity-45 ${
                   compact
                     ? "w-[56px] sm:w-[64px] -mx-3 sm:-mx-2.5"
                     : "w-[64px] sm:w-[76px] -mx-3.5 sm:-mx-3"
                 } aspect-[2/3] overflow-hidden bg-[#151412] ${
                   isFocused
-                    ? "ring-2 ring-[#d9bb86] brightness-105"
+                    ? "ring-2 ring-[#d9bb86]"
                     : "ring-1 ring-[#c9a66b]/40 hover:ring-[#d9bb86]/80"
                 }`}
               >

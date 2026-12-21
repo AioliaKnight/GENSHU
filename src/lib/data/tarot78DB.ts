@@ -837,7 +837,7 @@ export const TAROT_78_DECK: TarotCardDef[] = [...MAJOR_ARCANA, ...MINOR_ARCANA];
  * Maps every one of the 78 Tarot cards 1-to-1 to its dedicated Rider-Waite-Smith artwork plate
  * (preserving authentic RWS colors, left/right character poses, and symbolic objects).
  */
-export const TAROT_CARD_BACK_IMG = "/tarot/card-back.png?v=12265";
+export const TAROT_CARD_BACK_IMG = "/tarot/card-back.png?v=12266";
 
 export function getTarotArtworkPath(cardId: string): string {
   if (/^(major-(?:[0-9]|1[0-9]|2[0-1])|(?:wands|cups|swords|pentacles)-(?:[1-9]|1[0-4]))$/.test(cardId)) {

@@ -192,7 +192,7 @@ export function TarotSpreadTable({
             }`}
           >
             {/* BACK FACE */}
-            <div className="tarot-face tarot-shimmer bg-[#151412] ring-1 ring-[#c9a66b]/45 group-hover:scale-[1.02] group-hover:ring-[#d9bb86]/80 transition-all">
+            <div className="tarot-face tarot-shimmer bg-[#151412] ring-1 ring-[#c9a66b]/45 group-hover:scale-[1.02] group-hover:ring-[#d9bb86]/80 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]">
               <img
                 src={TAROT_CARD_BACK_IMG}
                 alt="塔羅牌背"

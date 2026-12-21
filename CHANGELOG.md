@@ -2,6 +2,14 @@
 
 > Active recent releases (`v12.230`–latest). Older historical releases are preserved in [`docs/archive/CHANGELOG_ARCHIVE.md`](./docs/archive/CHANGELOG_ARCHIVE.md).
 
+## [12.266.0] - 2026-12-21
+### Fixed & Performance
+- **根治塔羅抽牌動畫卡頓（`TarotDeckPicker.tsx`、`InteractiveCardFan.tsx`、`TarotSpreadTable.tsx`）**：
+  - **減半 DOM 與 GPU 圖層數量**：桌機與手機原本同時掛載「雙弧星軌 78 張」＋「絲綢長卷 78 張」共 **156 張** `loading="eager"` 牌背與 78+ 個永久 `will-change-transform` 圖層；改為依斷點條件掛載（僅渲染當前模式 78 張），並抽出 `React.memo` 記憶化 `ArcCardButton`／`RibbonCardButton`，滑鼠掃過牌面不再整組 78 張重繪。
+  - **消除高耗能濾鏡與非合成屬性動畫**：將洗牌祭壇與扇形牌桌的 `blur-2xl` 動態模糊濾鏡改為零成本純 CSS `radial-gradient` 弧光；移除 `transition-all` 與 `brightness-105` 濾鏡過渡，全面改採純 GPU `translate3d` 合成轉換（`150ms cubic-bezier(0.22,1,0.36,1)`）。
+  - **洗牌節奏與捲動節流**：洗牌階段由 7 張／1.45s 精煉為俐落流暢的 5 張／0.92s；絲綢長卷捲動事件加上 `requestAnimationFrame` 節流。
+  - **牌背貼圖輕量化（`public/tarot/card-back.png`）**：最佳化為 `480×720`（249.9 KB，仍逾 2.5x Retina 銳利度），並推進快取參數至 `?v=12266`。
+
 ## [12.265.0] - 2026-12-21
 ### Fixed & Improved
 - **修正塔羅牌背黑邊與重構 2:3 滿版燙金雙框（`public/tarot/card-back.png`）**：裁除原圖左右 34px 與上下 16px 的死黑留邊，於無變形正圓比例下精準重塑為 `600×900`（精確 `2:3`）典藏燙金雙細框＋四角菱形對位，並維持 180° 盲抽中心對稱；同步將 `TAROT_CARD_BACK_IMG` 快取參數推進至 `?v=12265`。
