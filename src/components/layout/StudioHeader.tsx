@@ -79,7 +79,7 @@ export function StudioHeader({
             <span className="text-[11.5px] tracking-[0.08em] text-[var(--text-secondary)] font-medium truncate leading-snug">
               {BRAND_IDENTITY.shortSubtitle}
             </span>
-            <span className="text-[10.5px] font-mono tracking-[0.06em] text-[var(--text-muted)] truncate leading-snug">
+            <span className="text-[11.5px] font-mono tracking-[0.06em] text-[var(--text-muted)] truncate leading-snug">
               天文曆法實算 · 東西命理參照
             </span>
           </div>
@@ -113,14 +113,14 @@ export function StudioHeader({
             href="/home"
             title="前往 GENSHU · 玄樞 APP 首頁"
             aria-label="前往 APP 首頁"
-            className="hidden md:inline-flex min-h-[36px] items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card-elevated)] border border-transparent hover:border-[var(--border-subtle)] transition-colors btn-tactile whitespace-nowrap"
+            className="hidden md:inline-flex min-h-[36px] items-center gap-1.5 px-3 py-1.5 rounded-[3px] text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card-elevated)] border border-transparent hover:border-[var(--border-subtle)] transition-colors btn-tactile whitespace-nowrap"
           >
             <Home className="w-3.5 h-3.5 tone-gold shrink-0" />
             <span>APP 首頁</span>
           </Link>
 
           {/* Tablet-only Quick Birth/Tour */}
-          <div className="hidden md:inline-flex lg:hidden items-center rounded-xl surface-card overflow-hidden">
+          <div className="hidden md:inline-flex lg:hidden items-center rounded-[3px] surface-card overflow-hidden">
             <button
               type="button"
               onClick={() => onOpenBirthStudio("create")}
@@ -151,7 +151,7 @@ export function StudioHeader({
           <button
             type="button"
             onClick={onOpenOnboardingTour}
-            className="hidden md:flex lg:hidden min-h-[36px] w-9 text-xs rounded-xl surface-card hover:border-[var(--border-strong)] items-center justify-center cursor-pointer font-semibold active:scale-95"
+            className="hidden md:flex lg:hidden min-h-[36px] w-9 text-xs rounded-[3px] surface-card hover:border-[var(--border-strong)] items-center justify-center cursor-pointer font-semibold active:scale-95"
             aria-label="開啟新手互動導覽與場景快導"
             title="新手 1 分鐘互動導覽與場景快導"
           >
@@ -161,7 +161,7 @@ export function StudioHeader({
           <button
             type="button"
             onClick={onOpenCommandPalette}
-            className="min-h-[40px] sm:min-h-[36px] min-w-[40px] sm:min-w-0 sm:w-auto text-xs sm:px-3 py-1.5 rounded-xl surface-card hover:border-[var(--border-strong)] flex items-center justify-center gap-1.5 cursor-pointer touch-manipulation font-semibold btn-tactile shrink-0"
+            className="min-h-[40px] sm:min-h-[36px] min-w-[40px] sm:min-w-0 sm:w-auto text-xs sm:px-3 py-1.5 rounded-[3px] surface-card hover:border-[var(--border-strong)] flex items-center justify-center gap-1.5 cursor-pointer touch-manipulation font-semibold btn-tactile shrink-0"
             aria-label="開啟全域快速跳轉面板"
             title={`快速跳轉 ${STUDIO_ROUTES.length} 專館與工作台指令（快捷鍵 ⌘K / Ctrl+K）`}
           >
@@ -175,7 +175,7 @@ export function StudioHeader({
           <button
             type="button"
             onClick={onOpenGlossary}
-            className="hidden sm:flex min-h-[36px] text-xs px-3 py-1.5 rounded-xl surface-card hover:border-[var(--border-strong)] items-center justify-center gap-1.5 cursor-pointer touch-manipulation font-semibold btn-tactile"
+            className="hidden sm:flex min-h-[36px] text-xs px-3 py-1.5 rounded-[3px] surface-card hover:border-[var(--border-strong)] items-center justify-center gap-1.5 cursor-pointer touch-manipulation font-semibold btn-tactile"
             aria-label="開啟十脈典籍百科"
             title="十脈典籍百科與資料庫管理（快捷鍵 ⌘/ / Ctrl+/）"
           >
@@ -188,7 +188,7 @@ export function StudioHeader({
 
           <Link
             href="/login?returnTo=/overview"
-            className={`min-h-[40px] sm:min-h-[36px] min-w-[40px] sm:min-w-0 px-2.5 sm:px-3 py-1.5 rounded-xl surface-card hover:border-[var(--border-strong)] inline-flex items-center justify-center gap-1.5 text-xs touch-manipulation font-semibold btn-tactile shrink-0 ${
+            className={`min-h-[40px] sm:min-h-[36px] min-w-[40px] sm:min-w-0 px-2.5 sm:px-3 py-1.5 rounded-[3px] surface-card hover:border-[var(--border-strong)] inline-flex items-center justify-center gap-1.5 text-xs touch-manipulation font-semibold btn-tactile shrink-0 ${
               authUser ? "border-[var(--accent-brand)]/45" : ""
             }`}
             aria-label={authUser ? `帳號與備份設定：${authUser.name}` : "帳號登入與資料備份"}

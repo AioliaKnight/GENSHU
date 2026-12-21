@@ -40,8 +40,10 @@ import {
   STORAGE_KEYS,
   bootstrapVaultDB,
   idbListDivinationLogs,
+  applySavedTheme,
   readStorage,
   writeStorage,
+  writeThemeMode,
   type UnifiedDivinationLog,
 } from "@/lib/storage";
 import type { BirthFormState, SavedProfileItem } from "@/components/common/BirthProfileForm";
@@ -124,7 +126,7 @@ const CompanionDockCard = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="h-56 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] skeleton-shimmer" />
+      <div className="h-56 rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-card)] skeleton-shimmer" />
     ),
   }
 );
@@ -508,14 +510,7 @@ export function AppHomeClient() {
     markAppHomeSession(true);
     setTimeMeta(computeLiveShichenMeta());
     try {
-      const savedTheme = readStorage<"paper" | "ink" | null>(STORAGE_KEYS.THEME, null);
-      if (savedTheme === "ink") {
-        document.documentElement.classList.add("theme-ink");
-        setIsYin(true);
-      } else {
-        document.documentElement.classList.remove("theme-ink");
-        setIsYin(false);
-      }
+      setIsYin(applySavedTheme());
 
       const sp = new URLSearchParams(window.location.search);
       const authStatus = sp.get("auth");
@@ -602,7 +597,7 @@ export function AppHomeClient() {
     if (typeof document !== "undefined") {
       document.documentElement.classList.toggle("theme-ink", next);
     }
-    writeStorage(STORAGE_KEYS.THEME, next ? "ink" : "paper");
+    writeThemeMode(next ? "ink" : "paper");
   };
 
   const handleQuickSwitchProfile = (profile: SavedProfileItem) => {
@@ -1149,7 +1144,7 @@ export function AppHomeClient() {
                 type="button"
                 whileTap={prefersReduced ? undefined : { scale: 0.94 }}
                 onClick={handleFocusStudioSearch}
-                className="hidden sm:inline-flex min-h-[38px] min-w-[38px] px-2.5 py-1.5 rounded-xl surface-card border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-xs font-semibold items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                className="hidden sm:inline-flex min-h-[38px] min-w-[38px] px-2.5 py-1.5 rounded-[3px] surface-card border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-xs font-semibold items-center justify-center gap-1.5 cursor-pointer transition-colors"
                 aria-label="快速搜尋功能"
                 title="快速搜尋功能"
               >
@@ -1160,7 +1155,7 @@ export function AppHomeClient() {
                 type="button"
                 whileTap={prefersReduced ? undefined : { scale: 0.94 }}
                 onClick={() => setShowNotifModal(true)}
-                className={`relative min-h-[40px] min-w-[40px] sm:min-h-[36px] sm:min-w-[36px] px-2.5 py-1.5 rounded-xl surface-card border text-xs font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors shrink-0 ${
+                className={`relative min-h-[40px] min-w-[40px] sm:min-h-[36px] sm:min-w-[36px] px-2.5 py-1.5 rounded-[3px] surface-card border text-xs font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors shrink-0 ${
                   isNotifActive
                     ? "border-[var(--accent-brand)]/45"
                     : "border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
@@ -1203,7 +1198,7 @@ export function AppHomeClient() {
           {/* 1. Unified Celestial Shichen Hero & Active Profile Card — CIS v7.6 Song Monograph */}
           <m.section
             {...fadeUp(0)}
-            className="relative antique-frame archival-corner-frame rounded-2xl p-5 sm:p-6 overflow-hidden"
+            className="relative antique-frame archival-corner-frame rounded-[3px] p-5 sm:p-6 overflow-hidden"
           >
             <div className="song-hero-glaze" aria-hidden="true" />
             {/* Bespoke Song-Dynasty Misty Celadon Mountain Horizon Backdrop */}
@@ -1310,7 +1305,7 @@ export function AppHomeClient() {
                     transition={{ duration: 0.22, ease: SONG_EASE }}
                     className="overflow-visible"
                   >
-                    <div className="relative rounded-xl surface-elevated border border-[var(--accent-brand)]/40 px-3.5 py-2.5 flex items-start justify-between gap-2.5">
+                    <div className="relative rounded-[3px] surface-elevated border border-[var(--accent-brand)]/40 px-3.5 py-2.5 flex items-start justify-between gap-2.5">
                       <span
                         aria-hidden="true"
                         className="absolute -top-1.5 right-7 w-2.5 h-2.5 rotate-45 bg-[var(--bg-card-elevated)] border-t border-l border-[var(--accent-brand)]/40"
@@ -1360,11 +1355,11 @@ export function AppHomeClient() {
               >
                 <Link
                   href={activeForm ? "/overview" : "/onboarding"}
-                  className="flex items-center justify-between gap-3 rounded-xl surface-elevated border border-[var(--border-strong)]/70 border-l-2 border-l-[var(--accent-brand)]/75 hover:border-[var(--accent-brand)] px-3.5 py-3 transition-colors group"
+                  className="flex items-center justify-between gap-3 rounded-[3px] surface-elevated border border-[var(--border-strong)]/70 border-l-2 border-l-[var(--accent-brand)]/75 hover:border-[var(--accent-brand)] px-3.5 py-3 transition-colors group"
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <span
-                      className={`w-10 h-10 rounded-xl flex items-center justify-center font-serif-editorial font-bold text-sm shrink-0 ${
+                      className={`w-10 h-10 rounded-[3px] flex items-center justify-center font-serif-editorial font-bold text-sm shrink-0 ${
                         activeForm?.gender === "female"
                           ? "monogram-seal-female"
                           : "monogram-seal-male"
@@ -1376,13 +1371,13 @@ export function AppHomeClient() {
                       <div className="font-bold text-[13.5px] text-[var(--text-main)] truncate">
                         {activeName || "建立你的專屬命盤"}
                       </div>
-                      <div className="text-[11.5px] font-mono text-[var(--text-muted)] truncate mt-0.5">
-                        {activeBirthSummary || "輸入出生時間，同步開啟東西方十脈與每日運勢"}
+                      <div className="text-[11.5px] font-mono text-[var(--text-muted)] leading-snug mt-0.5">
+                        {activeBirthSummary || "輸入出生時間，開啟十脈命盤"}
                       </div>
                     </div>
                   </div>
 
-                  <span className="min-h-[36px] px-3.5 py-1.5 rounded-lg btn-imperial text-xs font-bold inline-flex items-center gap-1 shrink-0">
+                  <span className="min-h-[36px] px-3.5 py-1.5 rounded-[4px] btn-imperial text-xs font-bold inline-flex items-center gap-1 shrink-0">
                     <span>{activeForm ? "十脈總論" : "開始排盤"}</span>
                     <ChevronRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
                   </span>
@@ -1394,13 +1389,13 @@ export function AppHomeClient() {
                 <button
                   type="button"
                   onClick={() => setShowSettlingModal(true)}
-                  className={`min-h-[56px] rounded-xl px-3 py-2.5 border text-left transition-all duration-200 hover:-translate-y-0.5 flex items-center gap-2.5 cursor-pointer group ${
+                  className={`min-h-[56px] rounded-[3px] px-3 py-2.5 border text-left transition-all duration-200 hover:-translate-y-0.5 flex items-center gap-2.5 cursor-pointer group ${
                     sealedToday
                       ? "pill-jade border-[var(--accent-jade)]/45 hover:opacity-90"
                       : "surface-elevated border-[var(--accent-cinnabar)]/40 hover:border-[var(--accent-cinnabar)]"
                   }`}
                 >
-                  <span className="w-8 h-8 rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)] flex items-center justify-center shrink-0">
+                  <span className="w-8 h-8 rounded-[4px] bg-[var(--bg-card)] border border-[var(--border-subtle)] flex items-center justify-center shrink-0">
                     <Sparkles className={`w-4 h-4 ${sealedToday ? "tone-jade" : "tone-cinnabar"}`} />
                   </span>
                   <div className="min-w-0">
@@ -1446,12 +1441,12 @@ export function AppHomeClient() {
                     <Link
                       key={item.href}
                       href={item.href}
-                      className="rounded-xl surface-elevated px-3 py-2.5 border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] transition-colors flex items-center gap-2.5 group min-w-0"
+                      className="rounded-[3px] surface-elevated px-3 py-2.5 border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] transition-colors flex items-center gap-2.5 group min-w-0"
                     >
                       {item.useTarotEmblem ? (
                         <BrandEmblem size={32} kiln="tarot" />
                       ) : (
-                        <span className="w-8 h-8 rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)] flex items-center justify-center shrink-0">
+                        <span className="w-8 h-8 rounded-[4px] bg-[var(--bg-card)] border border-[var(--border-subtle)] flex items-center justify-center shrink-0">
                           <Icon className={`w-4 h-4 ${item.tone}`} />
                         </span>
                       )}
@@ -1487,7 +1482,7 @@ export function AppHomeClient() {
                   <div
                     role="tablist"
                     aria-label="今日中樞切換"
-                    className="inline-flex flex-wrap items-center gap-1 p-0.5 rounded-xl surface-elevated border border-[var(--border-subtle)]"
+                    className="inline-flex flex-wrap items-center gap-1 p-0.5 rounded-[3px] surface-elevated border border-[var(--border-subtle)]"
                   >
                     <button
                       type="button"
@@ -1548,7 +1543,7 @@ export function AppHomeClient() {
                 <button
                   type="button"
                   onClick={() => setShowBothDaily((v) => !v)}
-                  className="text-[11.5px] font-semibold text-[var(--text-muted)] hover:text-[var(--accent-brand)] inline-flex items-center gap-1 px-2 py-1 rounded-lg surface-card border border-[var(--border-subtle)] cursor-pointer transition-colors"
+                  className="text-[11.5px] font-semibold text-[var(--text-muted)] hover:text-[var(--accent-brand)] inline-flex items-center gap-1 px-2 py-1 rounded-[4px] surface-card border border-[var(--border-subtle)] cursor-pointer transition-colors"
                 >
                   <Columns2 className="w-3.5 h-3.5" />
                   <span>{showBothDaily ? "單區聚焦" : "雙區展開"}</span>
@@ -1691,7 +1686,7 @@ export function AppHomeClient() {
                 >
                   <Link
                     href={tile.href}
-                    className="relative overflow-hidden h-full surface-card rounded-2xl p-3.5 sm:p-4 border border-[var(--border-subtle)] hover:border-[var(--accent-brand)]/60 transition-colors duration-200 flex flex-col justify-between gap-3 group"
+                    className="relative overflow-hidden h-full surface-card rounded-[3px] p-3.5 sm:p-4 border border-[var(--border-subtle)] hover:border-[var(--accent-brand)]/60 transition-colors duration-200 flex flex-col justify-between gap-3 group"
                   >
                     <SongCornerMarks size="sm" />
                     <div className="relative z-10 flex items-start justify-between gap-2">
@@ -1718,14 +1713,14 @@ export function AppHomeClient() {
           {/* 4. Unified Personal Shelf (Animated Segmented Switcher: 收藏命造 | 近期日誌) */}
           <m.section
             {...fadeUp(0.16)}
-            className="relative overflow-hidden lg:col-span-5 antique-frame rounded-2xl p-4 sm:p-5 space-y-3.5"
+            className="relative overflow-hidden lg:col-span-5 antique-frame rounded-[3px] p-4 sm:p-5 space-y-3.5"
           >
             <SongCornerMarks size="sm" />
             <div className="flex items-center justify-between gap-2">
               <div
                 role="tablist"
                 aria-label="我的書房紀錄"
-                className="inline-grid grid-cols-2 p-0.5 rounded-xl surface-elevated border border-[var(--border-subtle)]"
+                className="inline-grid grid-cols-2 p-0.5 rounded-[3px] surface-elevated border border-[var(--border-subtle)]"
               >
                 {[
                   {
@@ -1816,7 +1811,7 @@ export function AppHomeClient() {
                     activeForm ? (
                       <Link
                         href="/onboarding"
-                        className="flex items-center justify-between gap-3 rounded-xl reading-well border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] px-3.5 py-3 transition-colors group"
+                        className="flex items-center justify-between gap-3 rounded-[3px] reading-well border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] px-3.5 py-3 transition-colors group"
                       >
                         <span className="text-xs text-[var(--text-muted)]">
                           尚未釘選親友檔案，可隨時新增
@@ -1827,7 +1822,7 @@ export function AppHomeClient() {
                         </span>
                       </Link>
                     ) : (
-                      <div className="flex items-center gap-3 rounded-xl reading-well border border-[var(--border-subtle)] px-3.5 py-2.5 text-xs text-[var(--text-muted)]">
+                      <div className="flex items-center gap-3 rounded-[3px] reading-well border border-[var(--border-subtle)] px-3.5 py-2.5 text-xs text-[var(--text-muted)]">
                         <GenshuMascotScene scene="home-empty-shelf" size={46} bubbleAlign="left" />
                         <span>建立個人或親友檔案後，會自動收錄於此，方便隨時切換對照。</span>
                       </div>
@@ -1840,10 +1835,10 @@ export function AppHomeClient() {
                           type="button"
                           whileTap={prefersReduced ? undefined : { scale: 0.97 }}
                           onClick={() => handleQuickSwitchProfile(p)}
-                          className="text-left rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] px-3 py-2.5 flex items-center gap-2.5 cursor-pointer transition-colors"
+                          className="text-left rounded-[3px] surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] px-3 py-2.5 flex items-center gap-2.5 cursor-pointer transition-colors"
                         >
                           <span
-                            className={`w-8 h-8 rounded-lg flex items-center justify-center font-serif-editorial font-bold text-xs shrink-0 ${
+                            className={`w-8 h-8 rounded-[4px] flex items-center justify-center font-serif-editorial font-bold text-xs shrink-0 ${
                               p.gender === "female"
                                 ? "monogram-seal-female"
                                 : "monogram-seal-male"
@@ -1874,7 +1869,7 @@ export function AppHomeClient() {
                   transition={{ duration: 0.18, ease: SONG_EASE }}
                 >
                   {recentLogs.length === 0 ? (
-                    <div className="flex items-center justify-between gap-2 rounded-xl reading-well border border-[var(--border-subtle)] px-3.5 py-3 text-xs">
+                    <div className="flex items-center justify-between gap-2 rounded-[3px] reading-well border border-[var(--border-subtle)] px-3.5 py-3 text-xs">
                       <span className="text-[var(--text-muted)]">尚無近期占卜紀錄</span>
                       <div className="flex items-center gap-3 font-bold shrink-0">
                         <Link href="/tarot" className="tone-brand hover:underline">
@@ -1900,7 +1895,7 @@ export function AppHomeClient() {
                               ? "/runes"
                               : "/liuyao"
                           }
-                          className="flex items-center justify-between gap-2 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] px-3 py-2.5 transition-colors"
+                          className="flex items-center justify-between gap-2 rounded-[3px] surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] px-3 py-2.5 transition-colors"
                         >
                           <div className="min-w-0">
                             <div className="text-xs font-bold text-[var(--text-main)] truncate">
@@ -1956,14 +1951,14 @@ export function AppHomeClient() {
                 onChange={(e) => setStudioQuery(e.target.value)}
                 placeholder="搜尋功能（八字、紫微、水逆、塔羅、合盤…）"
                 aria-label="搜尋功能"
-                className="w-full min-h-[40px] pl-9 pr-9 py-2 rounded-xl surface-card border border-[var(--border-subtle)] focus:border-[var(--accent-brand)] focus:outline-none text-xs text-[var(--text-main)] placeholder:text-[var(--text-muted)] transition-colors"
+                className="w-full min-h-[40px] pl-9 pr-9 py-2 rounded-[3px] surface-card border border-[var(--border-subtle)] focus:border-[var(--accent-brand)] focus:outline-none text-xs text-[var(--text-main)] placeholder:text-[var(--text-muted)] transition-colors"
               />
               {studioQuery && (
                 <button
                   type="button"
                   onClick={() => setStudioQuery("")}
                   aria-label="清除搜尋字詞"
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg inline-flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-[4px] inline-flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -1979,10 +1974,10 @@ export function AppHomeClient() {
                       <Link
                         key={item.key}
                         href={getPathForTab(item.key)}
-                        className="surface-card rounded-xl px-3.5 py-3 border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] transition-colors flex items-start justify-between gap-2.5 group"
+                        className="surface-card rounded-[3px] px-3.5 py-3 border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] transition-colors flex items-start justify-between gap-2.5 group"
                       >
                         <div className="flex items-start gap-2.5 min-w-0">
-                          <span className="w-8 h-8 rounded-lg surface-elevated border border-[var(--border-subtle)] flex items-center justify-center shrink-0 mt-0.5">
+                          <span className="w-8 h-8 rounded-[4px] surface-elevated border border-[var(--border-subtle)] flex items-center justify-center shrink-0 mt-0.5">
                             <Icon className="w-4 h-4 tone-brand" />
                           </span>
                           <div className="min-w-0">
@@ -2000,7 +1995,7 @@ export function AppHomeClient() {
                   })}
                 </div>
               ) : (
-                <div className="rounded-xl reading-well border border-[var(--border-subtle)] px-4 py-3 text-xs text-[var(--text-muted)] flex items-center justify-between gap-2">
+                <div className="rounded-[3px] reading-well border border-[var(--border-subtle)] px-4 py-3 text-xs text-[var(--text-muted)] flex items-center justify-between gap-2">
                   <span>找不到符合「{studioQuery}」的專館，試試八字、紫微、塔羅或合盤。</span>
                   <button
                     type="button"
@@ -2028,7 +2023,7 @@ export function AppHomeClient() {
                         role="tab"
                         aria-selected={active}
                         onClick={() => setActiveLayerCode(group.code)}
-                        className={`relative min-h-[38px] px-2 py-1.5 rounded-xl text-xs font-semibold cursor-pointer transition-colors border ${
+                        className={`relative min-h-[38px] px-2 py-1.5 rounded-[3px] text-xs font-semibold cursor-pointer transition-colors border ${
                           active
                             ? "border-[var(--accent-brand)]/55 text-[var(--text-main)]"
                             : "border-[var(--border-subtle)] surface-card text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -2038,7 +2033,7 @@ export function AppHomeClient() {
                           <m.span
                             layoutId="home-layer-pill"
                             transition={{ type: "spring", stiffness: 460, damping: 34 }}
-                            className="absolute inset-0 rounded-xl surface-elevated"
+                            className="absolute inset-0 rounded-[3px] surface-elevated"
                           />
                         )}
                         <span className="relative z-10 inline-flex items-center justify-center gap-1">
@@ -2069,10 +2064,10 @@ export function AppHomeClient() {
                         >
                           <Link
                             href={getPathForTab(item.key)}
-                            className="h-full surface-card rounded-xl px-3.5 py-3 border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] transition-colors flex items-center justify-between gap-2 group"
+                            className="h-full surface-card rounded-[3px] px-3.5 py-3 border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] transition-colors flex items-center justify-between gap-2 group"
                           >
                             <div className="flex items-center gap-2.5 min-w-0">
-                              <span className="w-7 h-7 rounded-lg surface-elevated border border-[var(--border-subtle)] flex items-center justify-center shrink-0">
+                              <span className="w-7 h-7 rounded-[4px] surface-elevated border border-[var(--border-subtle)] flex items-center justify-center shrink-0">
                                 <Icon className="w-3.5 h-3.5 tone-brand" />
                               </span>
                               <span className="text-xs font-bold text-[var(--text-main)] group-hover:text-[var(--accent-brand)] truncate transition-colors">
@@ -2097,7 +2092,7 @@ export function AppHomeClient() {
                 {NAV_GROUPS.map((group) => (
                   <div
                     key={group.code}
-                    className="relative overflow-hidden surface-card rounded-2xl p-3.5 border border-[var(--border-subtle)] space-y-2"
+                    className="relative overflow-hidden surface-card rounded-[3px] p-3.5 border border-[var(--border-subtle)] space-y-2"
                   >
                     <div className="flex items-center gap-2 pb-1.5 border-b border-[var(--border-subtle)]/70">
                       <span className="font-mono text-[11.5px] font-bold tone-gold">
@@ -2114,7 +2109,7 @@ export function AppHomeClient() {
                           <Link
                             key={item.key}
                             href={getPathForTab(item.key)}
-                            className="flex items-center gap-2 px-2.5 py-2 rounded-lg hover:bg-[var(--bg-card-elevated)] transition-colors group"
+                            className="flex items-center gap-2 px-2.5 py-2 rounded-[4px] hover:bg-[var(--bg-card-elevated)] transition-colors group"
                           >
                             <Icon className="w-3.5 h-3.5 tone-brand shrink-0" />
                             <span className="text-xs font-semibold text-[var(--text-main)] group-hover:text-[var(--accent-brand)] truncate">

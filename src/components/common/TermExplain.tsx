@@ -66,7 +66,7 @@ export function TermExplain({
           sideOffset={8}
           collisionPadding={14}
           onClick={(e) => e.stopPropagation()}
-          className="z-[120] w-[min(92vw,376px)] max-h-[min(calc(var(--radix-popover-content-available-height)-16px),78vh)] flex flex-col bg-[var(--bg-card)] text-[var(--text-main)] rounded-xl border border-[var(--border-strong)] overflow-hidden focus:outline-none animate-modal-fade"
+          className="z-[120] w-[min(92vw,376px)] max-h-[min(calc(var(--radix-popover-content-available-height)-16px),78vh)] flex flex-col bg-[var(--bg-card)] text-[var(--text-main)] rounded-[3px] border border-[var(--border-strong)] overflow-hidden focus:outline-none animate-modal-fade"
         >
           {/* Solid Song Celadon Top Hairline */}
           <div className="h-[2px] w-full bg-[var(--accent-brand)] shrink-0" />
@@ -82,7 +82,7 @@ export function TermExplain({
               <button
                 type="button"
                 aria-label="關閉名詞白話解說"
-                className="p-1 rounded-lg surface-elevated cursor-pointer hover:border-[var(--border-strong)] transition-colors"
+                className="p-1 rounded-[4px] surface-elevated cursor-pointer hover:border-[var(--border-strong)] transition-colors"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -100,7 +100,7 @@ export function TermExplain({
               </p>
             </div>
 
-            <div className="studio-step-card rounded-xl p-3 space-y-0.5">
+            <div className="studio-step-card rounded-[3px] p-3 space-y-0.5">
               <div className="text-xs font-bold tone-cinnabar flex items-center gap-1">
                 <Sparkles className="w-3 h-3" />
                 02 一句話白話翻譯

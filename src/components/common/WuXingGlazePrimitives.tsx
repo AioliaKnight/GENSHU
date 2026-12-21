@@ -133,7 +133,7 @@ export function WuXingBalanceRibbon({
                 : {})}
               onMouseEnter={() => setHoveredEl(el)}
               onMouseLeave={() => setHoveredEl(null)}
-              className={`relative overflow-hidden rounded-lg px-1.5 py-2 text-center border transition-all duration-200 ${
+              className={`relative overflow-hidden rounded-[4px] px-1.5 py-2 text-center border transition-all duration-200 ${
                 isXi
                   ? `${spec.pillClass}`
                   : "bg-[var(--bg-reading-well)] border-[var(--border-subtle)] text-[var(--text-main)]"

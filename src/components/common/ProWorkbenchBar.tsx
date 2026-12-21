@@ -44,7 +44,7 @@ export function ProWorkbenchBar({
       <div className="hidden print:flex items-center justify-between gap-4 mb-5 pb-3 border-b border-[#3c6e67]/45">
         <div className="space-y-1">
           <BrandLockup size="md" variant="white" />
-          <div className="text-[11px] font-serif-editorial text-[#595249] tracking-[0.08em]">
+          <div className="text-[11.5px] font-serif-editorial text-[#595249] tracking-[0.08em]">
             {studioSignature.trim()
               ? `${studioSignature.trim()} · 專屬命理顧問卷宗`
               : "NATAL MONOGRAPH · REPORT 本命星紀"}
@@ -54,13 +54,13 @@ export function ProWorkbenchBar({
           <div className="font-serif-editorial text-sm font-bold text-[#211e1b]">
             命造：{userName} · {data.meta.targetYear} 流年卷
           </div>
-          <div className="text-[10.5px] font-mono text-[#595249]">
+          <div className="text-[11.5px] font-mono text-[#595249]">
             日柱 {dayPillar} · {data.ziwei.fiveElementsClass} · GENSHU.APP
           </div>
         </div>
       </div>
 
-      <section className="antique-frame rounded-xl p-3.5 sm:p-4 space-y-3 no-print border-[var(--accent-brand)]/35">
+      <section className="antique-frame rounded-[3px] p-3.5 sm:p-4 space-y-3 no-print border-[var(--accent-brand)]/35">
         <div className="flex flex-wrap items-center justify-between gap-2.5">
           <div className="flex items-center gap-2 flex-wrap min-w-0">
             <span className="tag-verdict pill-brand">
@@ -82,7 +82,7 @@ export function ProWorkbenchBar({
             <button
               type="button"
               onClick={() => setExpanded((v) => !v)}
-              className="px-2.5 py-1.5 rounded-md btn-secondary text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer active:scale-95"
+              className="px-2.5 py-1.5 rounded-md btn-secondary text-[11.5px] font-semibold inline-flex items-center gap-1 cursor-pointer active:scale-95"
             >
               <NotebookPen className="w-3.5 h-3.5 tone-brand" />
               筆記／署名
@@ -114,7 +114,7 @@ export function ProWorkbenchBar({
                 value={studioSignature}
                 onChange={(e) => onChangeStudioSignature(e.target.value)}
                 placeholder="例如：澄明命理工作室 · 陳老師親批"
-                className="w-full rounded-xl px-3 py-2 text-xs surface-card border border-[var(--border-subtle)] focus:outline-none focus:ring-1 focus:ring-[var(--accent-gold)]"
+                className="w-full rounded-[3px] px-3 py-2 text-xs surface-card border border-[var(--border-subtle)] focus:outline-none focus:ring-1 focus:ring-[var(--accent-gold)]"
               />
               <p className="text-xs text-[var(--text-muted)]">
                 設定後將自動保存為你的專屬工作室署名（僅存於本機瀏覽器）。
@@ -136,7 +136,7 @@ export function ProWorkbenchBar({
                 value={clientNote}
                 onChange={(e) => onChangeClientNote(e.target.value)}
                 placeholder="記錄關鍵提問、實際應驗事件與流年追蹤筆記（自動保存於本機）…"
-                className="w-full rounded-xl px-3 py-2 text-xs surface-card border border-[var(--border-subtle)] focus:outline-none focus:ring-1 focus:ring-[var(--accent-cyan)] resize-y"
+                className="w-full rounded-[3px] px-3 py-2 text-xs surface-card border border-[var(--border-subtle)] focus:outline-none focus:ring-1 focus:ring-[var(--accent-cyan)] resize-y"
               />
             </div>
           </div>

@@ -37,7 +37,7 @@ export function HomeLiveSkyStrip() {
   return (
     <section
       aria-label="即時天象與 90 天節氣行事曆"
-      className="surface-card rounded-2xl px-4 py-3.5 sm:px-5 sm:py-4 border border-[var(--border-subtle)]"
+      className="surface-card rounded-[3px] px-4 py-3.5 sm:px-5 sm:py-4 border border-[var(--border-subtle)]"
     >
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div className="space-y-1 min-w-0">
@@ -48,7 +48,7 @@ export function HomeLiveSkyStrip() {
             </span>
             {sky ? (
               <>
-                <span className="text-xs px-2.5 py-0.5 rounded-lg pill-indigo font-bold tabular-metrics">
+                <span className="text-xs px-2.5 py-0.5 rounded-[4px] pill-indigo font-bold tabular-metrics">
                   {sky.phaseName} {sky.illumPct}% · 月亮在{sky.moonSign}
                 </span>
                 <span className="meta-dot-strip">
@@ -68,7 +68,7 @@ export function HomeLiveSkyStrip() {
         <button
           type="button"
           onClick={handleDownloadIcs}
-          className="min-h-[38px] px-3.5 py-1.5 rounded-xl pill-gold border border-[var(--accent-gold)]/45 hover:opacity-90 text-xs font-bold inline-flex items-center gap-1.5 shrink-0 cursor-pointer self-start md:self-center transition-opacity"
+          className="min-h-[38px] px-3.5 py-1.5 rounded-[3px] pill-gold border border-[var(--accent-gold)]/45 hover:opacity-90 text-xs font-bold inline-flex items-center gap-1.5 shrink-0 cursor-pointer self-start md:self-center transition-opacity"
         >
           <CalendarPlus className="w-3.5 h-3.5" />
           <span>匯出 90 天天象 .ics</span>

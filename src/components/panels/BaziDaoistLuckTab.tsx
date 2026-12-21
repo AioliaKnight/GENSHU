@@ -41,7 +41,7 @@ export function BaziDaoistLuckTab({
     <div className="space-y-6">
       {/* 1. Daoist Metaphysics Canonical Dossier */}
       {bazi.daoistProfile && (
-        <section className="surface-card rounded-xl p-5 sm:p-6 space-y-4 border border-[var(--border-strong)]/60">
+        <section className="surface-card rounded-[3px] p-5 sm:p-6 space-y-4 border border-[var(--border-strong)]/60">
           <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border-subtle)]">
             <div>
               <h3 className="font-serif-editorial text-base sm:text-lg font-bold flex items-center gap-2">
@@ -59,13 +59,13 @@ export function BaziDaoistLuckTab({
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
             {/* TaiSui */}
-            <div className="surface-elevated rounded-xl p-4 space-y-2.5 border border-[var(--border-subtle)]">
+            <div className="surface-elevated rounded-[3px] p-4 space-y-2.5 border border-[var(--border-subtle)]">
               <div className="flex items-center justify-between gap-2 flex-wrap">
                 <span className="font-serif-editorial font-bold text-sm tone-cinnabar">
                   六十甲子太歲星君 × {bazi.daoistProfile.taiSui.targetYear} 歲運檢測
                 </span>
                 <span
-                  className={`text-[11px] px-2.5 py-0.5 rounded-full font-bold ${
+                  className={`text-[11.5px] px-2.5 py-0.5 rounded-full font-bold ${
                     bazi.daoistProfile.taiSui.status === "犯太歲宜慎"
                       ? "pill-cinnabar"
                       : bazi.daoistProfile.taiSui.status === "微動留意"
@@ -77,7 +77,7 @@ export function BaziDaoistLuckTab({
                 </span>
               </div>
               <div className="grid grid-cols-2 gap-2 text-xs">
-                <div className="surface-card rounded-lg p-2.5">
+                <div className="surface-card rounded-[4px] p-2.5">
                   <div className="text-[11.5px] text-[var(--text-muted)]">
                     本命太歲（{bazi.daoistProfile.taiSui.birthYearGanZhi}）
                   </div>
@@ -85,7 +85,7 @@ export function BaziDaoistLuckTab({
                     {bazi.daoistProfile.taiSui.benMingGeneral}
                   </div>
                 </div>
-                <div className="surface-card rounded-lg p-2.5">
+                <div className="surface-card rounded-[4px] p-2.5">
                   <div className="text-[11.5px] text-[var(--text-muted)]">
                     {bazi.daoistProfile.taiSui.targetYear} 值年太歲（{bazi.daoistProfile.taiSui.targetYearGanZhi}）
                   </div>
@@ -109,20 +109,20 @@ export function BaziDaoistLuckTab({
             </div>
 
             {/* BeiDou */}
-            <div className="surface-elevated rounded-xl p-4 space-y-2.5 border border-[var(--border-subtle)]">
+            <div className="surface-elevated rounded-[3px] p-4 space-y-2.5 border border-[var(--border-subtle)]">
               <div className="flex items-center justify-between gap-2 flex-wrap">
                 <span className="font-serif-editorial font-bold text-sm tone-indigo">
                   《北斗本命延生真經》本命星君
                 </span>
-                <span className="text-[11px] px-2.5 py-0.5 rounded-full pill-indigo font-bold">
+                <span className="text-[11.5px] px-2.5 py-0.5 rounded-full pill-indigo font-bold">
                   {bazi.daoistProfile.beiDouStar.palaceName}
                 </span>
               </div>
-              <div className="surface-card rounded-lg p-3 space-y-1">
+              <div className="surface-card rounded-[4px] p-3 space-y-1">
                 <div className="font-serif-editorial font-bold text-base text-[var(--text-main)]">
                   {bazi.daoistProfile.beiDouStar.canonicalTitle}
                 </div>
-                <div className="text-[11px] font-semibold tone-gold">
+                <div className="text-[11.5px] font-semibold tone-gold">
                   星君氣場：{bazi.daoistProfile.beiDouStar.archetype}
                 </div>
               </div>
@@ -133,23 +133,23 @@ export function BaziDaoistLuckTab({
             </div>
 
             {/* SanYuan JiuYun + 28 Xiu */}
-            <div className="surface-elevated rounded-xl p-4 space-y-2.5 border border-[var(--border-subtle)]">
+            <div className="surface-elevated rounded-[3px] p-4 space-y-2.5 border border-[var(--border-subtle)]">
               <div className="flex items-center justify-between gap-2 flex-wrap">
                 <span className="font-serif-editorial font-bold text-sm tone-cinnabar">
                   {bazi.daoistProfile.jiuYun.epochName}（{bazi.daoistProfile.jiuYun.span}）
                 </span>
-                <span className="text-[11px] px-2.5 py-0.5 rounded-full pill-jade font-bold">
+                <span className="text-[11.5px] px-2.5 py-0.5 rounded-full pill-jade font-bold">
                   {bazi.daoistProfile.jiuYun.fitLevel}
                 </span>
               </div>
               <p className="text-xs leading-relaxed text-[var(--text-main)]/90">
                 {bazi.daoistProfile.jiuYun.summary}
               </p>
-              <div className="text-[11px] px-2.5 py-1.5 rounded-lg pill-gold leading-relaxed">
+              <div className="text-[11.5px] px-2.5 py-1.5 rounded-[4px] pill-gold leading-relaxed">
                 <strong>時代行動建議：</strong>
                 {bazi.daoistProfile.jiuYun.actionTip}
               </div>
-              <div className="pt-2 border-t border-[var(--border-subtle)] space-y-1 text-[11px] text-[var(--text-muted)]">
+              <div className="pt-2 border-t border-[var(--border-subtle)] space-y-1 text-[11.5px] text-[var(--text-muted)]">
                 <div>
                   <strong className="text-[var(--text-main)]">本命二十八星宿：</strong>
                   {bazi.daoistProfile.natalXiu.fourSymbol}・{bazi.daoistProfile.natalXiu.name}（{bazi.daoistProfile.natalXiu.luck}）｜建除：{bazi.daoistProfile.natalZhiXing}
@@ -175,7 +175,7 @@ export function BaziDaoistLuckTab({
 
       {/* 2. Annual LiuNian Transit + Interactive 12-Month Rhythm */}
       {bazi.annualTransit && (
-        <section className="surface-card rounded-xl p-4 sm:p-5 space-y-4 border border-[var(--border-subtle)]">
+        <section className="surface-card rounded-[3px] p-4 sm:p-5 space-y-4 border border-[var(--border-subtle)]">
           <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[var(--border-subtle)]">
             <div>
               <h3 className="font-serif-editorial font-bold text-sm sm:text-base flex items-center gap-2">
@@ -205,7 +205,7 @@ export function BaziDaoistLuckTab({
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 text-xs">
-            <div className="lg:col-span-7 surface-elevated rounded-xl p-3.5 space-y-2 border-l-2 border-[var(--accent-gold)]">
+            <div className="lg:col-span-7 surface-elevated rounded-[3px] p-3.5 space-y-2 border-l-2 border-[var(--accent-gold)]">
               <p className="leading-relaxed text-[var(--text-main)]/92 font-medium">
                 {bazi.annualTransit.summary}
               </p>
@@ -215,9 +215,9 @@ export function BaziDaoistLuckTab({
               </p>
               {bazi.annualTransit.natalInteractions.length > 0 && (
                 <div className="pt-1.5 border-t border-[var(--border-subtle)] space-y-1">
-                  <div className="text-[11px] font-bold text-[var(--text-muted)]">流年引動原局四柱：</div>
+                  <div className="text-[11.5px] font-bold text-[var(--text-muted)]">流年引動原局四柱：</div>
                   {bazi.annualTransit.natalInteractions.slice(0, 4).map((ni) => (
-                    <div key={ni} className="text-[11px] text-[var(--text-main)]/90 flex items-start gap-1.5">
+                    <div key={ni} className="text-[11.5px] text-[var(--text-main)]/90 flex items-start gap-1.5">
                       <span className="tone-cinnabar font-bold">•</span>
                       <span>{ni}</span>
                     </div>
@@ -226,19 +226,19 @@ export function BaziDaoistLuckTab({
               )}
             </div>
             <div className="lg:col-span-5 flex flex-col justify-between gap-2.5">
-              <div className="surface-elevated rounded-xl p-3 space-y-1 border border-[var(--border-subtle)]">
-                <div className="text-[11px] font-bold tone-jade">年度順風進攻窗口</div>
+              <div className="surface-elevated rounded-[3px] p-3 space-y-1 border border-[var(--border-subtle)]">
+                <div className="text-[11.5px] font-bold tone-jade">年度順風進攻窗口</div>
                 <p className="leading-relaxed text-[var(--text-main)]/90">{bazi.annualTransit.opportunities}</p>
               </div>
-              <div className="surface-elevated rounded-xl p-3 space-y-1 border border-[var(--border-subtle)]">
-                <div className="text-[11px] font-bold tone-cinnabar">年度風控留意節點</div>
+              <div className="surface-elevated rounded-[3px] p-3 space-y-1 border border-[var(--border-subtle)]">
+                <div className="text-[11.5px] font-bold tone-cinnabar">年度風控留意節點</div>
                 <p className="leading-relaxed text-[var(--text-main)]/90">{bazi.annualTransit.risks}</p>
               </div>
             </div>
           </div>
 
           <div className="space-y-2.5 pt-1">
-            <div className="flex items-center justify-between text-[11px] text-[var(--text-muted)]">
+            <div className="flex items-center justify-between text-[11.5px] text-[var(--text-muted)]">
               <span className="font-bold text-[var(--text-main)]">
                 {bazi.annualTransit.year} 年十二流月能量起伏（五虎遁月法・點擊月份查看戰略）
               </span>
@@ -258,7 +258,7 @@ export function BaziDaoistLuckTab({
                     key={m.monthNum}
                     type="button"
                     onClick={() => setModalMonthIdx(idx)}
-                    className="flex flex-col items-center gap-1 rounded-xl py-1.5 px-1 border border-transparent hover:surface-elevated hover:border-[var(--accent-gold)] transition-all cursor-pointer active:scale-95"
+                    className="flex flex-col items-center gap-1 rounded-[3px] py-1.5 px-1 border border-transparent hover:surface-elevated hover:border-[var(--accent-gold)] transition-all cursor-pointer active:scale-95"
                   >
                     <span className="text-xs font-mono font-bold text-[var(--text-muted)]">
                       {m.score}
@@ -272,7 +272,7 @@ export function BaziDaoistLuckTab({
                         style={{ backgroundColor: barColor, opacity: 0.85 }}
                       />
                     </div>
-                    <span className="font-serif-editorial text-[11px] font-bold leading-none">
+                    <span className="font-serif-editorial text-[11.5px] font-bold leading-none">
                       {m.ganZhi}
                     </span>
                     <span className="text-xs text-[var(--text-muted)] leading-none">
@@ -299,7 +299,7 @@ export function BaziDaoistLuckTab({
         ]}
         onUpgradeClick={onUpgradeClick}
       >
-        <div className="surface-card rounded-xl p-4 sm:p-5 space-y-4">
+        <div className="surface-card rounded-[3px] p-4 sm:p-5 space-y-4">
           <div className="flex items-center justify-between flex-wrap gap-2">
             <h3 className="font-serif-editorial font-bold text-sm sm:text-base flex items-center gap-2">
               <BookOpen className="w-4 h-4 tone-gold" />
@@ -309,7 +309,7 @@ export function BaziDaoistLuckTab({
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
             {bazi.citations.map((c) => (
-              <div key={c.book + c.topic} className="surface-elevated rounded-xl p-4 space-y-2">
+              <div key={c.book + c.topic} className="surface-elevated rounded-[3px] p-4 space-y-2">
                 <div className="flex items-center justify-between gap-2 flex-wrap">
                   <span className="text-xs font-bold px-2 py-0.5 rounded pill-gold">{c.book}</span>
                   <span className="text-xs font-semibold">{c.topic}</span>
@@ -317,12 +317,12 @@ export function BaziDaoistLuckTab({
                 <p className="text-xs italic text-[var(--text-muted)] leading-relaxed">{c.excerpt}</p>
                 <p className="text-sm leading-relaxed">{c.interpretation}</p>
                 {c.plainTranslation && (
-                  <div className="text-xs px-3 py-2 rounded-lg pill-jade leading-relaxed">
+                  <div className="text-xs px-3 py-2 rounded-[4px] pill-jade leading-relaxed">
                     <strong>白話直譯：</strong>
                     {c.plainTranslation}
                   </div>
                 )}
-                <div className="text-[11px] text-[var(--text-muted)] pt-1.5 border-t border-[var(--border-subtle)]">
+                <div className="text-[11.5px] text-[var(--text-muted)] pt-1.5 border-t border-[var(--border-subtle)]">
                   溯源依據：{c.basis}
                 </div>
               </div>
@@ -332,7 +332,7 @@ export function BaziDaoistLuckTab({
       </PaywallGate>
 
       {/* 4. DaYun 10-Year Timeline */}
-      <div className="surface-card rounded-xl p-4 sm:p-5 space-y-3.5">
+      <div className="surface-card rounded-[3px] p-4 sm:p-5 space-y-3.5">
         <div className="flex items-center justify-between flex-wrap gap-2">
           <div>
             <h3 className="font-serif-editorial font-bold text-sm sm:text-base flex items-center gap-2">
@@ -340,12 +340,12 @@ export function BaziDaoistLuckTab({
               八步十年大運走勢（點擊任一大運查看該十年戰略）
             </h3>
             {bazi.startLuckInfo && (
-              <div className="text-[11px] text-[var(--text-muted)] mt-0.5">
+              <div className="text-[11.5px] text-[var(--text-muted)] mt-0.5">
                 {bazi.startLuckInfo.direction} ｜ {bazi.startLuckInfo.startAgeText}（公曆 {bazi.startLuckInfo.startSolarDate} 交運）｜ {bazi.startLuckInfo.paipanRule}
               </div>
             )}
           </div>
-          <span className="text-[11px] sm:text-xs text-[var(--text-muted)] flex items-center gap-1.5 flex-wrap">
+          <span className="text-[11.5px] sm:text-xs text-[var(--text-muted)] flex items-center gap-1.5 flex-wrap">
             <span className="sm:hidden">← 左右滑動點擊十年大運 →</span>
             <span className="hidden sm:inline-flex items-center gap-1">
               松石「<TermExplain term="喜用神" label="喜用" className="tone-jade font-bold" />」宜擴張進攻，硃砂「<TermExplain term="忌神" label="忌神" className="tone-cinnabar font-bold" />」重風控守成
@@ -361,7 +361,7 @@ export function BaziDaoistLuckTab({
                 key={dy.index}
                 type="button"
                 onClick={() => setModalDaYunIdx(idx)}
-                className={`w-full text-left surface-elevated rounded-xl p-3 space-y-1.5 border transition-all cursor-pointer touch-manipulation btn-tactile group ${
+                className={`w-full text-left surface-elevated rounded-[3px] p-3 space-y-1.5 border transition-all cursor-pointer touch-manipulation btn-tactile group ${
                   isCurrent
                     ? "antique-frame border-[var(--accent-cinnabar)]/80"
                     : "border-transparent hover:border-[var(--accent-gold)]"
@@ -386,13 +386,13 @@ export function BaziDaoistLuckTab({
                     {dy.favorability}
                   </span>
                 </div>
-                <div className="text-[11px] text-[var(--text-muted)]">
-                  {dy.startAge}–{dy.endAge} 歲（{dy.startYear}–{dy.endYear}）
+                <div className="text-[11.5px] text-[var(--text-muted)]">
+                  虛歲 {dy.startAge}–{dy.endAge} 歲（西元 {dy.startYear}–{dy.endYear}）
                 </div>
                 <div className="text-xs font-semibold tone-gold">
                   {dy.ganTenGod} · 地支{dy.element}
                 </div>
-                <p className="text-[11px] text-[var(--text-muted)] leading-snug line-clamp-2">{dy.summary}</p>
+                <p className="text-[11.5px] text-[var(--text-muted)] leading-snug line-clamp-2">{dy.summary}</p>
                 <div className="text-[11.5px] font-bold tone-cinnabar pt-0.5">點擊詳解 ↗</div>
               </button>
             );
@@ -428,12 +428,12 @@ export function BaziDaoistLuckTab({
                     prev === null ? 0 : (prev - 1 + monthlyList.length) % monthlyList.length
                   )
                 }
-                className="px-3 py-1.5 rounded-xl surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] font-bold inline-flex items-center gap-1 cursor-pointer"
+                className="px-3 py-1.5 rounded-[3px] surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] font-bold inline-flex items-center gap-1 cursor-pointer"
               >
                 <ChevronLeft className="w-3.5 h-3.5" />
                 上一月
               </button>
-              <span className="font-mono text-[11px] text-[var(--text-muted)]">
+              <span className="font-mono text-[11.5px] text-[var(--text-muted)]">
                 {modalMonthIdx + 1} / {monthlyList.length}
               </span>
               <button
@@ -443,7 +443,7 @@ export function BaziDaoistLuckTab({
                     prev === null ? 0 : (prev + 1) % monthlyList.length
                   )
                 }
-                className="px-3 py-1.5 rounded-xl btn-imperial font-bold inline-flex items-center gap-1 cursor-pointer"
+                className="px-3 py-1.5 rounded-[3px] btn-imperial font-bold inline-flex items-center gap-1 cursor-pointer"
               >
                 下一月
                 <ChevronRight className="w-3.5 h-3.5" />
@@ -491,7 +491,7 @@ export function BaziDaoistLuckTab({
         }}
         title={
           modalDaYun
-            ? `${modalDaYun.ganZhi} 大運（${modalDaYun.startAge}–${modalDaYun.endAge} 歲）`
+            ? `${modalDaYun.ganZhi} 大運（虛歲 ${modalDaYun.startAge}–${modalDaYun.endAge} 歲・西元 ${modalDaYun.startYear}–${modalDaYun.endYear}）`
             : "十年大運詳解"
         }
         description={
@@ -511,12 +511,12 @@ export function BaziDaoistLuckTab({
                     prev === null ? 0 : (prev - 1 + bazi.daYun.length) % bazi.daYun.length
                   )
                 }
-                className="px-3 py-1.5 rounded-xl surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] font-bold inline-flex items-center gap-1 cursor-pointer"
+                className="px-3 py-1.5 rounded-[3px] surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] font-bold inline-flex items-center gap-1 cursor-pointer"
               >
                 <ChevronLeft className="w-3.5 h-3.5" />
                 上一步大運
               </button>
-              <span className="font-mono text-[11px] text-[var(--text-muted)]">
+              <span className="font-mono text-[11.5px] text-[var(--text-muted)]">
                 第 {modalDaYunIdx + 1} / {bazi.daYun.length} 步
               </span>
               <button
@@ -526,7 +526,7 @@ export function BaziDaoistLuckTab({
                     prev === null ? 0 : (prev + 1) % bazi.daYun.length
                   )
                 }
-                className="px-3 py-1.5 rounded-xl btn-imperial font-bold inline-flex items-center gap-1 cursor-pointer"
+                className="px-3 py-1.5 rounded-[3px] btn-imperial font-bold inline-flex items-center gap-1 cursor-pointer"
               >
                 下一步大運
                 <ChevronRight className="w-3.5 h-3.5" />
@@ -537,7 +537,7 @@ export function BaziDaoistLuckTab({
       >
         {modalDaYun && (
           <div className="p-5 space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2 surface-elevated rounded-xl p-4 border border-[var(--border-subtle)]">
+            <div className="flex flex-wrap items-center justify-between gap-2 surface-elevated rounded-[3px] p-4 border border-[var(--border-subtle)]">
               <div className="flex items-center gap-2 flex-wrap">
                 {activeYear >= modalDaYun.startYear && activeYear <= modalDaYun.endYear && (
                   <span className="text-xs px-2 py-0.5 rounded seal-stamp font-bold">現行大運</span>
@@ -558,7 +558,7 @@ export function BaziDaoistLuckTab({
                 {modalDaYun.startYear}–{modalDaYun.endYear}
               </span>
             </div>
-            <div className="surface-elevated rounded-xl p-4 border-l-2 border-[var(--accent-gold)] space-y-1.5">
+            <div className="surface-elevated rounded-[3px] p-4 border-l-2 border-[var(--accent-gold)] space-y-1.5">
               <div className="text-xs font-bold tone-gold">十年大運戰略總評</div>
               <p className="text-sm leading-[1.9] text-[var(--text-main)]/94">{modalDaYun.summary}</p>
             </div>

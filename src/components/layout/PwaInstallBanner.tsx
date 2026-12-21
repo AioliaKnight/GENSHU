@@ -237,13 +237,13 @@ export function PwaInstallBanner() {
     <div className="relative z-30 space-y-2 no-print">
       {/* Live Offline Status Pill */}
       {isOffline && (
-        <div className="surface-card rounded-xl px-3.5 py-2.5 border border-[var(--accent-gold)]/55 flex items-center justify-between gap-2 text-xs">
+        <div className="notice-banner px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs">
           <div className="flex items-center gap-2 min-w-0">
-            <span className="w-7 h-7 rounded-lg pill-gold flex items-center justify-center shrink-0">
+            <span className="w-7 h-7 rounded-[4px] pill-gold flex items-center justify-center shrink-0">
               <WifiOff className="w-3.5 h-3.5" />
             </span>
             <div className="min-w-0">
-              <span className="font-bold tone-gold">離線閱讀模式</span>
+              <span className="font-semibold tone-gold">離線閱讀模式</span>
               <span className="text-[var(--text-muted)] ml-1.5">
                 本機命盤快取、{KB_MANIFEST.dbFileCount} 座典籍百科與符印／水晶工坊皆可離線運作
               </span>
@@ -254,7 +254,7 @@ export function PwaInstallBanner() {
 
       {/* Live Service Worker Update Ready Bar */}
       {updateWaiting && (
-        <div className="relative z-30 antique-frame rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2.5 text-xs">
+        <div className="notice-banner relative z-30 px-3.5 py-2.5 flex items-center justify-between gap-2.5 text-xs">
           <div className="relative z-10 flex items-center gap-2.5 min-w-0">
             <BrandEmblem size={28} variant="celadon-ground" className="shrink-0" />
             <span className="font-semibold truncate">
@@ -268,7 +268,7 @@ export function PwaInstallBanner() {
               type="button"
               disabled={applyingUpdate}
               onClick={() => void handleApplyUpdate()}
-              className="min-h-[38px] text-[11.5px] px-3.5 py-1.5 rounded-lg btn-imperial font-bold inline-flex items-center gap-1.5 cursor-pointer touch-manipulation disabled:opacity-75 whitespace-nowrap"
+              className="min-h-[38px] text-[11.5px] px-3.5 py-1.5 rounded-[4px] btn-imperial font-semibold inline-flex items-center gap-1.5 cursor-pointer touch-manipulation disabled:opacity-75 whitespace-nowrap"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${applyingUpdate ? "animate-spin" : ""}`} />
               {applyingUpdate ? "升級中…" : "立即升級"}
@@ -279,7 +279,7 @@ export function PwaInstallBanner() {
                 onClick={() => setUpdateWaiting(false)}
                 aria-label="稍後再更新"
                 title="稍後再更新"
-                className="p-1.5 rounded-lg surface-elevated hover:border-[var(--border-strong)] cursor-pointer"
+                className="p-1.5 rounded-[4px] surface-elevated hover:border-[var(--border-strong)] cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -290,11 +290,11 @@ export function PwaInstallBanner() {
 
       {/* Smart Device-Aware Install Prompt */}
       {showInstallCard && (
-        <div className="surface-card rounded-xl px-3 py-2 sm:px-3.5 sm:py-2.5 border border-[var(--accent-gold)]/40 flex items-center justify-between gap-2 min-w-0">
+        <div className="notice-banner px-3 py-2 sm:px-3.5 sm:py-2.5 flex items-center justify-between gap-2 min-w-0">
           <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1">
             <BrandEmblem size={32} variant="celadon-ground" className="shrink-0" />
             <div className="min-w-0 flex-1">
-              <div className="text-xs font-bold leading-snug truncate">
+              <div className="text-xs font-semibold leading-snug truncate">
                 {isDesktop
                   ? "安裝「GENSHU · 玄樞」獨立桌面版 App"
                   : isInAppBrowser
@@ -303,7 +303,7 @@ export function PwaInstallBanner() {
                     : "請以外部瀏覽器開啟並安裝 App"
                   : "加入主畫面・離線全螢幕閱讀"}
               </div>
-              <div className="hidden sm:block text-[11px] text-[var(--text-muted)] leading-snug truncate">
+              <div className="hidden sm:block text-[11.5px] text-[var(--text-muted)] leading-snug truncate">
                 {isDesktop
                   ? "支援離線查盤、全螢幕流暢閱讀與捷徑直達 APP 首頁／八字／紫微"
                   : "離線查盤・全螢幕閱讀・捷徑直達命盤"}
@@ -314,7 +314,7 @@ export function PwaInstallBanner() {
             <button
               type="button"
               onClick={handleInstall}
-              className="min-h-[34px] text-[11px] px-2.5 sm:px-3 py-1 rounded-lg btn-imperial font-bold flex items-center gap-1 cursor-pointer whitespace-nowrap btn-tactile"
+              className="min-h-[34px] text-[11.5px] px-2.5 sm:px-3 py-1 rounded-[4px] btn-imperial font-semibold flex items-center gap-1 cursor-pointer whitespace-nowrap btn-tactile"
             >
               {isInAppBrowser ? (
                 <ExternalLink className="w-3 h-3" />
@@ -328,7 +328,7 @@ export function PwaInstallBanner() {
             <button
               type="button"
               onClick={handleDismiss}
-              className="p-1.5 rounded-lg surface-elevated hover:border-[var(--border-strong)] cursor-pointer"
+              className="p-1.5 rounded-[4px] surface-elevated hover:border-[var(--border-strong)] cursor-pointer"
               aria-label="暫時隱藏安裝提示（7天）"
               title="7 天內不再提示"
             >
@@ -353,12 +353,12 @@ export function PwaInstallBanner() {
       >
         <div className="p-5 space-y-3 text-xs sm:text-[13px] leading-relaxed">
           {isInAppBrowser && (
-            <div className="flex items-start gap-3 surface-card rounded-xl p-3 border border-[var(--accent-gold)]/45">
-              <span className="font-mono text-xs font-bold px-2 py-0.5 rounded-lg pill-gold shrink-0">
+            <div className="flex items-start gap-3 surface-card rounded-[3px] p-3 border border-[var(--accent-gold)]/45">
+              <span className="font-mono text-xs font-semibold px-2 py-0.5 rounded-[4px] pill-gold shrink-0">
                 00
               </span>
               <div>
-                <div className="font-bold text-[var(--text-main)]">
+                <div className="font-semibold text-[var(--text-main)]">
                   先以 Safari 瀏覽器開啟此頁
                 </div>
                 <div className="text-[11.5px] text-[var(--text-muted)] mt-0.5">
@@ -386,13 +386,13 @@ export function PwaInstallBanner() {
           ].map((item) => (
             <div
               key={item.step}
-              className="flex items-start gap-3 surface-elevated rounded-xl p-3 border border-[var(--border-subtle)]"
+              className="flex items-start gap-3 surface-elevated rounded-[3px] p-3 border border-[var(--border-subtle)]"
             >
-              <span className="font-mono text-xs font-bold px-2 py-0.5 rounded-lg pill-cinnabar shrink-0">
+              <span className="font-mono text-xs font-semibold px-2 py-0.5 rounded-[4px] pill-cinnabar shrink-0">
                 {item.step}
               </span>
               <div>
-                <div className="font-bold text-[var(--text-main)]">{item.title}</div>
+                <div className="font-semibold text-[var(--text-main)]">{item.title}</div>
                 <div className="text-[11.5px] text-[var(--text-muted)] mt-0.5">{item.desc}</div>
               </div>
             </div>

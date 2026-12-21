@@ -23,10 +23,10 @@ export const CORE_STUDIO_QUICK_LINKS: readonly CoreStudioQuickLink[] = [
 ] as const;
 
 export const MASTHEAD_NAV_TRACK_CLASS =
-  "items-center gap-0.5 px-1.5 py-1 rounded-xl surface-elevated border border-[var(--border-subtle)]/80 shrink-0";
+  "items-center gap-0.5 px-1.5 py-1 rounded-[3px] surface-elevated border border-[var(--border-subtle)]/80 shrink-0";
 
 export const MASTHEAD_NAV_ITEM_BASE =
-  "inline-flex items-center min-h-[40px] px-2.5 py-1 rounded-lg text-xs font-serif-editorial font-semibold tracking-[0.04em] transition-colors whitespace-nowrap";
+  "inline-flex items-center min-h-[40px] px-2.5 py-1 rounded-[4px] text-xs font-serif-editorial font-semibold tracking-[0.04em] transition-colors whitespace-nowrap";
 
 export const MASTHEAD_NAV_ITEM_ACTIVE =
   "bg-[var(--accent-brand-bg)] tone-brand";
@@ -35,7 +35,7 @@ export const MASTHEAD_NAV_ITEM_IDLE =
   "text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card)]";
 
 export const MASTHEAD_ACTION_BTN_CLASS =
-  "min-h-[40px] px-3 py-1.5 rounded-xl surface-card border border-[var(--border-subtle)] hover:border-[var(--border-strong)] inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-main)] transition-colors btn-tactile whitespace-nowrap shrink-0";
+  "min-h-[40px] px-3 py-1.5 rounded-[3px] surface-card border border-[var(--border-subtle)] hover:border-[var(--border-strong)] inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-main)] transition-colors btn-tactile whitespace-nowrap shrink-0";
 
 export function useHeaderScrolled(threshold = 12): boolean {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -97,7 +97,7 @@ export function SiteMasthead({
   return (
     <header
       data-scrolled={isScrolled ? "true" : undefined}
-      className={`header-gallery sticky top-0 ${zIndexClass} isolate pt-[env(safe-area-inset-top)] border-b border-[var(--border-subtle)]/85 bg-[var(--bg-page)]/92 backdrop-blur-xl select-none no-print`}
+      className={`header-gallery sticky top-0 ${zIndexClass} isolate pt-[env(safe-area-inset-top)] border-b border-[var(--border-subtle)] bg-[var(--bg-page)] select-none no-print`}
     >
       <div data-logo-colorway={accentColorway} className={`${accentColorway ? "header-brand-hairline-adaptive" : "header-brand-hairline"} w-full`} aria-hidden="true" />
       <div

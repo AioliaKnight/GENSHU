@@ -131,7 +131,7 @@ export function ArchivalBreadcrumb({
                 : "text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card-elevated)]"
             }`}
           >
-            <span className="font-display-latin text-[11px] font-bold tracking-[0.06em] tone-gold">
+            <span className="font-display-latin text-[11.5px] font-bold tracking-[0.06em] tone-gold">
               {activeGroup.code}
             </span>
             <span className="font-medium max-w-[112px] sm:max-w-none truncate">
@@ -146,7 +146,7 @@ export function ArchivalBreadcrumb({
             <div
               role="menu"
               aria-label="切換全站六層卷目"
-              className="absolute left-0 top-full mt-1.5 w-[272px] sm:w-[300px] rounded-xl bg-[var(--bg-card)] border border-[var(--border-strong)] p-1.5 space-y-0.5 z-40 animate-modal-fade"
+              className="absolute left-0 top-full mt-1.5 w-[272px] sm:w-[300px] rounded-[3px] bg-[var(--bg-card)] border border-[var(--border-strong)] p-1.5 space-y-0.5 z-40 animate-modal-fade"
             >
               <div className="px-2.5 py-1 text-xs font-mono tracking-[0.12em] text-[var(--text-muted)] uppercase">
                 六層二十卷・快速跨層切換
@@ -159,7 +159,7 @@ export function ArchivalBreadcrumb({
                     type="button"
                     role="menuitem"
                     onClick={() => handleSelectTab(grp.items[0].key)}
-                    className={`w-full text-left px-2.5 py-2 rounded-lg transition-colors cursor-pointer flex items-start justify-between gap-2 ${
+                    className={`w-full text-left px-2.5 py-2 rounded-[4px] transition-colors cursor-pointer flex items-start justify-between gap-2 ${
                       isCurrentGroup
                         ? "bg-[var(--accent-brand-bg)] border border-[var(--accent-brand)]/30"
                         : "hover:bg-[var(--bg-card-elevated)]"
@@ -167,7 +167,7 @@ export function ArchivalBreadcrumb({
                   >
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5 text-xs font-bold">
-                        <span className="font-display-latin text-[11px] font-bold tracking-[0.08em] tone-gold">
+                        <span className="font-display-latin text-[11.5px] font-bold tracking-[0.08em] tone-gold">
                           {grp.code}
                         </span>
                         <span className={isCurrentGroup ? "tone-brand" : "text-[var(--text-main)]"}>
@@ -222,7 +222,7 @@ export function ArchivalBreadcrumb({
             <div
               role="menu"
               aria-label={`切換「${activeGroup.group}」同層卷目`}
-              className="absolute left-0 top-full mt-1.5 w-[232px] rounded-xl bg-[var(--bg-card)] border border-[var(--border-strong)] p-1.5 space-y-0.5 z-40 animate-modal-fade"
+              className="absolute left-0 top-full mt-1.5 w-[232px] rounded-[3px] bg-[var(--bg-card)] border border-[var(--border-strong)] p-1.5 space-y-0.5 z-40 animate-modal-fade"
             >
               <div className="px-2.5 py-1 text-xs font-mono text-[var(--text-muted)]">
                 {activeGroup.code} {activeGroup.group}
@@ -236,7 +236,7 @@ export function ArchivalBreadcrumb({
                     type="button"
                     role="menuitem"
                     onClick={() => handleSelectTab(sib.key)}
-                    className={`w-full text-left px-2.5 py-2 rounded-lg text-xs font-semibold flex items-center gap-2 cursor-pointer transition-colors ${
+                    className={`w-full text-left px-2.5 py-2 rounded-[4px] text-xs font-semibold flex items-center gap-2 cursor-pointer transition-colors ${
                       isCurrent
                         ? "bg-[var(--accent-brand-bg)] tone-brand"
                         : "text-[var(--text-main)] hover:bg-[var(--bg-card-elevated)]"
@@ -275,7 +275,7 @@ export function ArchivalBreadcrumb({
             onClick={() => prevTab && handleSelectTab(prevTab.key)}
             aria-label={prevTab ? `上一卷：${prevTab.label}` : "已是第一卷"}
             title={prevTab ? `上一卷：${prevTab.label}` : "已是第一卷"}
-            className="h-7 px-1.5 rounded-md hover:bg-[var(--bg-card-elevated)] inline-flex items-center gap-0.5 text-[11px] text-[var(--text-secondary)] hover:text-[var(--text-main)] disabled:opacity-30 disabled:pointer-events-none cursor-pointer touch-manipulation btn-tactile"
+            className="h-7 px-1.5 rounded-md hover:bg-[var(--bg-card-elevated)] inline-flex items-center gap-0.5 text-[11.5px] text-[var(--text-secondary)] hover:text-[var(--text-main)] disabled:opacity-30 disabled:pointer-events-none cursor-pointer touch-manipulation btn-tactile"
           >
             <ChevronLeft className="w-3.5 h-3.5 shrink-0" />
             <span className="hidden xl:inline max-w-[56px] truncate">{prevTab?.shortLabel || ""}</span>
@@ -292,7 +292,7 @@ export function ArchivalBreadcrumb({
             onClick={() => nextTab && handleSelectTab(nextTab.key)}
             aria-label={nextTab ? `下一卷：${nextTab.label}` : "已是最後一卷"}
             title={nextTab ? `下一卷：${nextTab.label}` : "已是最後一卷"}
-            className="h-7 px-1.5 rounded-md hover:bg-[var(--bg-card-elevated)] inline-flex items-center gap-0.5 text-[11px] text-[var(--text-secondary)] hover:text-[var(--text-main)] disabled:opacity-30 disabled:pointer-events-none cursor-pointer touch-manipulation btn-tactile"
+            className="h-7 px-1.5 rounded-md hover:bg-[var(--bg-card-elevated)] inline-flex items-center gap-0.5 text-[11.5px] text-[var(--text-secondary)] hover:text-[var(--text-main)] disabled:opacity-30 disabled:pointer-events-none cursor-pointer touch-manipulation btn-tactile"
           >
             <span className="hidden xl:inline max-w-[56px] truncate">{nextTab?.shortLabel || ""}</span>
             <ChevronRight className="w-3.5 h-3.5 shrink-0" />

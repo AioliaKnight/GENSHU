@@ -33,7 +33,7 @@ export function SchoolConflictArbitrationChamber({
   };
 
   return (
-    <section className="surface-card rounded-xl p-5 sm:p-6 space-y-4 border border-[var(--border-strong)]/65">
+    <section className="surface-card rounded-[3px] p-5 sm:p-6 space-y-4 border border-[var(--border-strong)]/65">
       <div className="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-[var(--border-subtle)]">
         <div className="space-y-1">
           <div className="flex items-center gap-2 flex-wrap">
@@ -51,7 +51,7 @@ export function SchoolConflictArbitrationChamber({
             不同命理派系觀測維度各異；把看似矛盾的訊號攤開對話，往往藏著這張命盤最關鍵的避險與破局密碼。
           </p>
         </div>
-        <div className="surface-elevated rounded-xl px-3.5 py-2 border border-[var(--border-subtle)] text-right shrink-0">
+        <div className="surface-elevated rounded-[3px] px-3.5 py-2 border border-[var(--border-subtle)] text-right shrink-0">
           <div className="text-[11.5px] text-[var(--text-muted)]">全盤派系張力指數</div>
           <div className="font-mono font-bold text-base tone-cinnabar leading-tight">
             {report.overallTensionIndex} / 100
@@ -79,7 +79,7 @@ export function SchoolConflictArbitrationChamber({
                 role="tab"
                 aria-selected={isSel}
                 onClick={() => setSelectedId(item.id)}
-                className={`rounded-xl p-3 text-left border transition-all cursor-pointer space-y-1.5 ${
+                className={`rounded-[3px] p-3 text-left border transition-all cursor-pointer space-y-1.5 ${
                   isSel
                     ? "btn-imperial border-transparent"
                     : "surface-elevated border-[var(--border-subtle)] hover:border-[var(--accent-brand)]/45"
@@ -116,7 +116,7 @@ export function SchoolConflictArbitrationChamber({
             </h4>
           </div>
           <div className="flex items-center gap-1.5 flex-wrap">
-            <span className="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full pill-cinnabar">
+            <span className="text-[11.5px] font-mono font-bold px-2.5 py-0.5 rounded-full pill-cinnabar">
               {active.severityLabel}（{active.severity}/100）
             </span>
           </div>
@@ -124,20 +124,20 @@ export function SchoolConflictArbitrationChamber({
 
         {/* Side-by-Side School A vs School B Voices */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-[12.5px]">
-          <div className="surface-elevated rounded-xl p-3.5 border-l-2 border-[var(--accent-jade)] space-y-2">
+          <div className="surface-elevated rounded-[3px] p-3.5 border-l-2 border-[var(--accent-jade)] space-y-2">
             <div className="font-bold tone-jade text-xs">{active.schoolAName}</div>
             {true && (
-              <div className="text-[11px] px-2.5 py-1.5 rounded-lg surface-card border border-[var(--border-subtle)] text-[var(--text-main)] font-medium">
+              <div className="text-[11.5px] px-2.5 py-1.5 rounded-[4px] surface-card border border-[var(--border-subtle)] text-[var(--text-main)] font-medium">
                 實算依據：{active.evidenceA}
               </div>
             )}
             <p className="leading-[1.78] text-[var(--text-secondary)]">{active.schoolAVoice}</p>
           </div>
 
-          <div className="surface-elevated rounded-xl p-3.5 border-l-2 border-[var(--accent-cinnabar)] space-y-2">
+          <div className="surface-elevated rounded-[3px] p-3.5 border-l-2 border-[var(--accent-cinnabar)] space-y-2">
             <div className="font-bold tone-cinnabar text-xs">{active.schoolBName}</div>
             {true && (
-              <div className="text-[11px] px-2.5 py-1.5 rounded-lg surface-card border border-[var(--border-subtle)] text-[var(--text-main)] font-medium">
+              <div className="text-[11.5px] px-2.5 py-1.5 rounded-[4px] surface-card border border-[var(--border-subtle)] text-[var(--text-main)] font-medium">
                 實算依據：{active.evidenceB}
               </div>
             )}
@@ -150,7 +150,7 @@ export function SchoolConflictArbitrationChamber({
           <div className="lg:col-span-5 editorial-callout callout-gold space-y-1.5">
             <div className="font-bold text-xs tone-gold">分層裁決（誰管短期・誰管長期）</div>
             <p className="leading-[1.75] text-[var(--text-main)]/92">{active.arbitrationRule}</p>
-            <div className="flex flex-wrap gap-1.5 pt-1 text-[11px]">
+            <div className="flex flex-wrap gap-1.5 pt-1 text-[11.5px]">
               <span className="px-2 py-0.5 rounded surface-card border border-[var(--border-subtle)]">
                 短期把關：{active.shortTermOwner}
               </span>
@@ -180,25 +180,25 @@ export function SchoolConflictArbitrationChamber({
           >
             {false && (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-[11.5px]">
-                <div className="surface-card rounded-lg px-3 py-2 border border-[var(--border-subtle)] text-[var(--text-secondary)]">
+                <div className="surface-card rounded-[4px] px-3 py-2 border border-[var(--border-subtle)] text-[var(--text-secondary)]">
                   <strong className="tone-jade mr-1">{active.schoolAName}實算：</strong>
                   {active.evidenceA}
                 </div>
-                <div className="surface-card rounded-lg px-3 py-2 border border-[var(--border-subtle)] text-[var(--text-secondary)]">
+                <div className="surface-card rounded-[4px] px-3 py-2 border border-[var(--border-subtle)] text-[var(--text-secondary)]">
                   <strong className="tone-cinnabar mr-1">{active.schoolBName}實算：</strong>
                   {active.evidenceB}
                 </div>
               </div>
             )}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-[12.5px]">
-              <div className="surface-card rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-1">
+              <div className="surface-card rounded-[3px] p-3.5 border border-[var(--border-subtle)] space-y-1">
                 <div className="font-bold text-xs tone-indigo flex items-center gap-1.5">
                   <Scale className="w-3.5 h-3.5 shrink-0" />
                   為何兩派說法會相反（方法論拆解）
                 </div>
                 <p className="leading-[1.78] text-[var(--text-secondary)]">{active.whyTheyDisagree}</p>
               </div>
-              <div className="surface-card rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-1">
+              <div className="surface-card rounded-[3px] p-3.5 border border-[var(--border-subtle)] space-y-1">
                 <div className="font-bold text-xs tone-gold flex items-center gap-1.5">
                   <ShieldAlert className="w-3.5 h-3.5 shrink-0" />
                   在現實生活中的真實體感

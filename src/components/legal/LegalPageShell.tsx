@@ -14,7 +14,7 @@ import {
   SiteMasthead,
 } from "@/components/layout/SiteMasthead";
 import { LEGAL_META } from "@/lib/legal";
-import { STORAGE_KEYS } from "@/lib/storage";
+import { applySavedTheme, writeThemeMode } from "@/lib/storage";
 
 export type LegalPageKey = "privacy" | "terms" | "support";
 
@@ -45,9 +45,7 @@ export function LegalPageShell({
   const [isYin, setIsYin] = useState(false);
 
   useEffect(() => {
-    if (typeof document !== "undefined") {
-      setIsYin(document.documentElement.classList.contains("theme-ink"));
-    }
+    setIsYin(applySavedTheme());
   }, []);
 
   const handleToggleTheme = () => {
@@ -56,11 +54,7 @@ export function LegalPageShell({
     if (typeof document !== "undefined") {
       document.documentElement.classList.toggle("theme-ink", next);
     }
-    try {
-      window.localStorage.setItem(STORAGE_KEYS.THEME, next ? "ink" : "paper");
-    } catch {
-      // ignore
-    }
+    writeThemeMode(next ? "ink" : "paper");
   };
 
   return (
@@ -97,7 +91,7 @@ export function LegalPageShell({
           <>
             <Link
               href="/home"
-              className="min-h-[36px] px-3.5 py-1.5 rounded-xl btn-imperial btn-tactile text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap"
+              className="min-h-[36px] px-3.5 py-1.5 rounded-[3px] btn-imperial btn-tactile text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap"
             >
               <span>APP 首頁</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -134,7 +128,7 @@ export function LegalPageShell({
                   key={key}
                   href={href}
                   aria-current={active ? "page" : undefined}
-                  className={`min-h-[40px] sm:min-h-[36px] px-3 py-1.5 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 transition-colors touch-manipulation btn-tactile ${
+                  className={`min-h-[40px] sm:min-h-[36px] px-3 py-1.5 rounded-[3px] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors touch-manipulation btn-tactile ${
                     active
                       ? "btn-imperial"
                       : "surface-card border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:border-[var(--border-strong)]"
@@ -149,7 +143,7 @@ export function LegalPageShell({
         </div>
 
         {/* Archival Title Masthead */}
-        <section className="relative antique-frame archival-corner-frame rounded-2xl p-5 sm:p-8 space-y-3 overflow-hidden">
+        <section className="relative antique-frame archival-corner-frame rounded-[3px] p-5 sm:p-8 space-y-3 overflow-hidden">
           <div className="song-hero-glaze" aria-hidden="true" />
           <SongCornerMarks size="md" />
           <div

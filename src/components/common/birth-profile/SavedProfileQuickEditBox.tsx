@@ -42,7 +42,7 @@ export function SavedProfileQuickEditBox({
   const maxBirthYear = getMaxBirthYear();
 
   return (
-    <div className="surface-elevated rounded-xl p-2.5 space-y-2 border border-[var(--accent-gold)]/55 text-[11px]">
+    <div className="surface-elevated rounded-[3px] p-2.5 space-y-2 border border-[var(--accent-gold)]/55 text-[11.5px]">
       <div className="flex items-center justify-between">
         <span className="font-bold tone-gold">手動快改生辰</span>
         <span className="text-[11.5px] text-[var(--text-muted)]">
@@ -54,10 +54,10 @@ export function SavedProfileQuickEditBox({
         value={quickEditName}
         onChange={(e) => onNameChange(e.target.value)}
         placeholder="姓名或稱謂"
-        className="w-full rounded-lg px-2 py-1.5 text-xs font-semibold mingli-field"
+        className="w-full rounded-[4px] px-2 py-1.5 text-xs font-semibold mingli-field"
       />
       <div className="grid grid-cols-2 gap-1.5">
-        <div className="relative flex items-center rounded-lg mingli-field pr-1">
+        <div className="relative flex items-center rounded-[4px] mingli-field pr-1">
           <input
             type="text"
             value={quickEditDate}
@@ -83,7 +83,7 @@ export function SavedProfileQuickEditBox({
             </div>
           )}
         </div>
-        <div className={`relative flex items-center rounded-lg mingli-field pr-1 ${quickEditUnknownTime ? "opacity-45" : ""}`}>
+        <div className={`relative flex items-center rounded-[4px] mingli-field pr-1 ${quickEditUnknownTime ? "opacity-45" : ""}`}>
           <input
             type="text"
             disabled={quickEditUnknownTime}
@@ -123,14 +123,14 @@ export function SavedProfileQuickEditBox({
           <button
             type="button"
             onClick={onCancel}
-            className="px-2 py-1 rounded-lg surface-card text-xs font-semibold text-[var(--text-muted)] cursor-pointer"
+            className="px-2 py-1 rounded-[4px] surface-card text-xs font-semibold text-[var(--text-muted)] cursor-pointer"
           >
             取消
           </button>
           <button
             type="button"
             onClick={() => onSave(profile, isCurrent)}
-            className="px-2.5 py-1 rounded-lg btn-imperial text-xs font-bold cursor-pointer"
+            className="px-2.5 py-1 rounded-[4px] btn-imperial text-xs font-bold cursor-pointer"
           >
             儲存
           </button>

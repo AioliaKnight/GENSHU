@@ -28,7 +28,7 @@ export function BaziBoneWeightCard({
   return (
     <section
       id="bazi-bone-weight"
-      className="surface-card rounded-xl p-4 sm:p-5 space-y-4 border border-[var(--border-strong)]/60 scroll-mt-20"
+      className="surface-card rounded-[3px] p-4 sm:p-5 space-y-4 border border-[var(--border-strong)]/60 scroll-mt-20"
     >
       <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border-subtle)]">
         <div>
@@ -36,12 +36,12 @@ export function BaziBoneWeightCard({
             <Scale className="w-4 h-4 tone-cinnabar" />
             八字重量精算（唐・袁天罡稱骨算命系統）
           </h3>
-          <p className="text-[11px] text-[var(--text-muted)] mt-0.5">
+          <p className="text-[11.5px] text-[var(--text-muted)] mt-0.5">
             依農曆年干支、出生月、日與時辰精準加總斤兩，支援乾造男命／坤造女命雙版本原典歌訣與閏月古法校準。
           </p>
         </div>
         <div className="flex items-center gap-2 flex-wrap">
-          <span className="font-serif-editorial text-lg sm:text-xl font-bold px-3 py-0.5 rounded-xl pill-cinnabar">
+          <span className="font-serif-editorial text-lg sm:text-xl font-bold px-3 py-0.5 rounded-[3px] pill-cinnabar">
             {boneWeight.label}
             <span className="ml-1.5 font-mono text-xs font-bold opacity-85">({weightDecimal} 兩)</span>
           </span>
@@ -57,9 +57,9 @@ export function BaziBoneWeightCard({
             return (
               <div
                 key={comp.pillar}
-                className="surface-elevated rounded-xl p-3 space-y-1.5 border border-[var(--border-subtle)]/80"
+                className="surface-elevated rounded-[3px] p-3 space-y-1.5 border border-[var(--border-subtle)]/80"
               >
-                <div className="flex items-center justify-between text-[11px]">
+                <div className="flex items-center justify-between text-[11.5px]">
                   <span className="font-bold tone-gold">{comp.pillar}</span>
                   <span className="text-[var(--text-muted)] font-medium">{comp.sourceLabel}</span>
                 </div>
@@ -67,7 +67,7 @@ export function BaziBoneWeightCard({
                   <span className="font-serif-editorial text-base font-bold text-[var(--text-main)]">
                     {comp.weightText}
                   </span>
-                  <span className="font-mono text-[11px] tone-cinnabar font-bold">
+                  <span className="font-mono text-[11.5px] tone-cinnabar font-bold">
                     +{(comp.weightTenths / 10).toFixed(1)} 兩
                   </span>
                 </div>
@@ -90,12 +90,12 @@ export function BaziBoneWeightCard({
       )}
 
       {/* Theoretical Population Percentile Ruler */}
-      <div className="rounded-xl px-3.5 py-3 surface-elevated space-y-2 border border-[var(--border-subtle)]/70">
+      <div className="rounded-[3px] px-3.5 py-3 surface-elevated space-y-2 border border-[var(--border-subtle)]/70">
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
           <span className="font-bold text-[var(--text-main)]">
             全人群骨重分布座標（{boneWeight.breakdown}）
           </span>
-          <span className="text-[11px] px-2 py-0.5 rounded-full pill-jade font-bold">
+          <span className="text-[11.5px] px-2 py-0.5 rounded-full pill-jade font-bold">
             高於約 {percentile}% 生辰組合
           </span>
         </div>
@@ -122,7 +122,7 @@ export function BaziBoneWeightCard({
       </div>
 
       {/* Classical Verse & Modern Editorial Translation with Gender Edition Switch */}
-      <div className="surface-elevated rounded-xl p-4 space-y-2.5 border-l-2 border-[var(--accent-gold)]">
+      <div className="surface-elevated rounded-[3px] p-4 space-y-2.5 border-l-2 border-[var(--accent-gold)]">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="text-xs font-bold tone-gold flex items-center gap-1.5">
             <Sparkles className="w-3.5 h-3.5" />
@@ -132,7 +132,7 @@ export function BaziBoneWeightCard({
             <button
               type="button"
               onClick={() => setViewAltGender((v) => !v)}
-              className="text-[11px] px-2.5 py-0.5 rounded-lg surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] font-bold transition-all cursor-pointer"
+              className="text-[11.5px] px-2.5 py-0.5 rounded-[4px] surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] font-bold transition-all cursor-pointer"
             >
               切換對照：{viewAltGender ? boneWeight.genderMode : isDefaultFemale ? "乾造（男命版）" : "坤造（女命版）"}
             </button>
@@ -148,7 +148,7 @@ export function BaziBoneWeightCard({
             transition={{ duration: 0.16 }}
             className="space-y-2"
           >
-            <blockquote className="surface-card rounded-lg px-3.5 py-2.5 font-serif-editorial text-sm sm:text-[15px] leading-relaxed text-[var(--text-main)]">
+            <blockquote className="surface-card rounded-[4px] px-3.5 py-2.5 font-serif-editorial text-sm sm:text-[15px] leading-relaxed text-[var(--text-main)]">
               「{activePoem}」
             </blockquote>
             <p className="text-xs leading-relaxed text-[var(--text-main)]/92">
@@ -159,7 +159,7 @@ export function BaziBoneWeightCard({
         </AnimatePresence>
 
         {boneWeight.leapMonthNote && (
-          <div className="text-[11px] px-2.5 py-1.5 rounded-lg pill-gold leading-relaxed">
+          <div className="text-[11.5px] px-2.5 py-1.5 rounded-[4px] pill-gold leading-relaxed">
             <strong>閏月計重校準：</strong>
             {boneWeight.leapMonthNote}
           </div>

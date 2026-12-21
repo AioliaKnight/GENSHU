@@ -224,10 +224,10 @@ export function CompatibilityStudioPanel({
     entries: ZiWeiFlyingSiHuaEntry[] | undefined,
     fallbackNotes: string[]
   ) => (
-    <div className="surface-card rounded-xl p-3.5 sm:p-4 space-y-2.5 border border-[var(--border-subtle)]">
+    <div className="surface-card rounded-[3px] p-3.5 sm:p-4 space-y-2.5 border border-[var(--border-subtle)]">
       <div>
         <div className="text-xs sm:text-sm font-bold text-[var(--text-main)]">{title}</div>
-        <div className="text-[11px] text-[var(--text-muted)]">{subtitle}</div>
+        <div className="text-[11.5px] text-[var(--text-muted)]">{subtitle}</div>
       </div>
       {entries && entries.length > 0 ? (
         <div className="space-y-2">
@@ -241,11 +241,11 @@ export function CompatibilityStudioPanel({
             return (
               <div
                 key={`${item.siHua}-${item.palace}-${idx}`}
-                className={`rounded-lg surface-elevated p-2.5 space-y-1.5 border ${
+                className={`rounded-[4px] surface-elevated p-2.5 space-y-1.5 border ${
                   isFocusPalace ? activeLensMeta.activeClass.split(" ").pop() || "border-[var(--accent-gold)]/45" : "border-[var(--border-subtle)]"
                 }`}
               >
-                <div className="flex flex-wrap items-center justify-between gap-1.5 text-[11px]">
+                <div className="flex flex-wrap items-center justify-between gap-1.5 text-[11.5px]">
                   <div className="flex flex-wrap items-center gap-1.5">
                     <span
                       className={`px-2 py-0.5 rounded-md font-bold border ${st.bg} ${st.text} ${st.border}`}
@@ -265,7 +265,7 @@ export function CompatibilityStudioPanel({
                 </div>
                 <p className="text-[13px] text-[var(--text-secondary)] leading-[1.82]">{item.reading}</p>
                 {lensSpecificTip && (
-                  <p className="text-[11px] leading-relaxed text-[var(--text-main)] pt-1 border-t border-[var(--border-subtle)]/70">
+                  <p className="text-[11.5px] leading-relaxed text-[var(--text-main)] pt-1 border-t border-[var(--border-subtle)]/70">
                     <span className="font-bold">
                       {lens === "romance" ? "伴侶視角：" : "合夥視角："}
                     </span>
@@ -289,7 +289,7 @@ export function CompatibilityStudioPanel({
   );
 
   return (
-    <div className="surface-card rounded-xl p-4 sm:p-6 space-y-5">
+    <div className="surface-card rounded-[3px] p-4 sm:p-6 space-y-5">
       {/* Header & Interactive 3-Lens Mode Switcher */}
       <div className="flex flex-col gap-3">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
@@ -317,7 +317,7 @@ export function CompatibilityStudioPanel({
                 key={item.id}
                 type="button"
                 onClick={() => setLens(item.id)}
-                className={`flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl border text-left cursor-pointer transition-colors ${
+                className={`flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-[3px] border text-left cursor-pointer transition-colors ${
                   isActive
                     ? item.activeClass
                     : "surface-elevated border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)] hover:border-[var(--border-strong)]"
@@ -327,7 +327,7 @@ export function CompatibilityStudioPanel({
                   <Icon className="w-4 h-4 shrink-0" />
                   <div className="min-w-0">
                     <div className="text-xs sm:text-sm font-bold leading-tight">{item.label}</div>
-                    <div className="text-[11px] opacity-80 truncate">{item.shortDesc}</div>
+                    <div className="text-[11.5px] opacity-80 truncate">{item.shortDesc}</div>
                   </div>
                 </div>
                 {typeof previewScore === "number" && (
@@ -342,7 +342,7 @@ export function CompatibilityStudioPanel({
       </div>
 
       {/* Dual Profile Setup Strip */}
-      <div className="rounded-xl surface-elevated p-3.5 sm:p-4 space-y-3.5 border border-[var(--border-subtle)]">
+      <div className="rounded-[3px] surface-elevated p-3.5 sm:p-4 space-y-3.5 border border-[var(--border-subtle)]">
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
           <div className="flex flex-wrap items-center gap-2">
             <span className="px-2 py-0.5 rounded-md bg-[var(--accent-gold-bg)] tone-gold font-bold">
@@ -354,13 +354,13 @@ export function CompatibilityStudioPanel({
               {data.bazi.dayMaster.element}・喜用 {data.bazi.dayMaster.xiYong.join("、")}
             </span>
           </div>
-          <span className="text-[11px] text-[var(--text-muted)]">
+          <span className="text-[11.5px] text-[var(--text-muted)]">
             配對對象：{selectedPartnerName}（{partnerDate}）
           </span>
         </div>
 
         {savedProfiles.length > 0 && (
-          <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+          <div className="flex flex-wrap items-center gap-1.5 text-[11.5px]">
             <span className="text-[var(--text-muted)] font-semibold flex items-center gap-1">
               <Users className="w-3.5 h-3.5" />
               快速帶入本機命造：
@@ -377,7 +377,7 @@ export function CompatibilityStudioPanel({
                     gender: p.gender,
                   });
                 }}
-                className="px-2.5 py-1 rounded-lg bg-[var(--bg-card)] hover:border-[var(--border-strong)] border border-[var(--border-subtle)] font-semibold cursor-pointer active:scale-95"
+                className="px-2.5 py-1 rounded-[4px] bg-[var(--bg-card)] hover:border-[var(--border-strong)] border border-[var(--border-subtle)] font-semibold cursor-pointer active:scale-95"
               >
                 {p.name}（{p.date}）
               </button>
@@ -395,7 +395,7 @@ export function CompatibilityStudioPanel({
                 setSelectedPartnerName("自訂對象");
                 onUpdatePartner({ date: e.target.value });
               }}
-              className="w-full rounded-xl px-3 py-2 text-sm mingli-field"
+              className="w-full rounded-[3px] px-3 py-2 text-sm mingli-field"
             />
           </div>
           <div className="space-y-1">
@@ -404,7 +404,7 @@ export function CompatibilityStudioPanel({
               type="time"
               value={partnerTime}
               onChange={(e) => onUpdatePartner({ time: e.target.value })}
-              className="w-full rounded-xl px-3 py-2 text-sm mingli-field"
+              className="w-full rounded-[3px] px-3 py-2 text-sm mingli-field"
             />
           </div>
           <div className="space-y-1">
@@ -412,7 +412,7 @@ export function CompatibilityStudioPanel({
             <select
               value={partnerGender}
               onChange={(e) => onUpdatePartner({ gender: e.target.value as "male" | "female" })}
-              className="w-full rounded-xl px-3 py-2 text-sm mingli-field"
+              className="w-full rounded-[3px] px-3 py-2 text-sm mingli-field"
             >
               <option value="female">女命（坤造）</option>
               <option value="male">男命（乾造）</option>
@@ -422,7 +422,7 @@ export function CompatibilityStudioPanel({
             type="button"
             onClick={onRunCompat}
             disabled={loadingCompat}
-            className="py-2.5 px-4 rounded-xl btn-imperial font-bold text-sm cursor-pointer disabled:opacity-50"
+            className="py-2.5 px-4 rounded-[3px] btn-imperial font-bold text-sm cursor-pointer disabled:opacity-50"
           >
             {loadingCompat ? "三脈合盤推演中..." : "開始三脈深度合盤"}
           </button>
@@ -433,7 +433,7 @@ export function CompatibilityStudioPanel({
       {compat && activeLens && (
         <div className="space-y-5">
           {/* Lens-Driven Hero Banner */}
-          <div className="rounded-xl surface-elevated p-4 sm:p-5 border border-[var(--border-subtle)] space-y-4">
+          <div className="rounded-[3px] surface-elevated p-4 sm:p-5 border border-[var(--border-subtle)] space-y-4">
             <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
               <div className="space-y-2 flex-1">
                 <div className="flex flex-wrap items-center gap-2">
@@ -448,7 +448,7 @@ export function CompatibilityStudioPanel({
                   <span className="tag-neutral">
                     {activeLens.roleTag}
                   </span>
-                  <span className="text-[11px] text-[var(--text-muted)]">
+                  <span className="text-[11.5px] text-[var(--text-muted)]">
                     {compat.personA.dayMaster}
                     {compat.personA.element}
                     {compat.personA.stemPersona ? `(${compat.personA.stemPersona})` : ""} ×{" "}
@@ -468,7 +468,7 @@ export function CompatibilityStudioPanel({
               {/* Active Lens Score & 4 Sub-System Pills */}
               <div className="flex flex-row lg:flex-col items-center lg:items-end justify-between gap-3 shrink-0 lg:min-w-[220px]">
                 <div className="text-left lg:text-right">
-                  <div className="text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
+                  <div className="text-[11.5px] uppercase tracking-wider text-[var(--text-muted)]">
                     {activeLens.label}指數
                   </div>
                   <div className="flex items-baseline gap-1 lg:justify-end">
@@ -481,23 +481,23 @@ export function CompatibilityStudioPanel({
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 gap-1.5 text-[11px] w-full max-w-[235px]">
-                  <div className="rounded-lg bg-[var(--bg-card)] px-2.5 py-1.5 border border-[var(--border-subtle)] flex items-center justify-between">
+                <div className="grid grid-cols-2 gap-1.5 text-[11.5px] w-full max-w-[235px]">
+                  <div className="rounded-[4px] bg-[var(--bg-card)] px-2.5 py-1.5 border border-[var(--border-subtle)] flex items-center justify-between">
                     <span className="text-[var(--text-muted)]">五行互補</span>
                     <span className="font-bold tabular-nums">{compat.elementComplementScore}</span>
                   </div>
-                  <div className="rounded-lg bg-[var(--bg-card)] px-2.5 py-1.5 border border-[var(--border-subtle)] flex items-center justify-between">
+                  <div className="rounded-[4px] bg-[var(--bg-card)] px-2.5 py-1.5 border border-[var(--border-subtle)] flex items-center justify-between">
                     <span className="text-[var(--text-muted)]">日柱契合</span>
                     <span className="font-bold tabular-nums">{compat.pillarHarmonyScore}</span>
                   </div>
                   {compat.ziweiMutualSiHua && (
-                    <div className="rounded-lg bg-[var(--bg-card)] px-2.5 py-1.5 border border-[var(--border-subtle)] flex items-center justify-between">
+                    <div className="rounded-[4px] bg-[var(--bg-card)] px-2.5 py-1.5 border border-[var(--border-subtle)] flex items-center justify-between">
                       <span className="text-[var(--text-muted)]">紫微互飛</span>
                       <span className="font-bold tabular-nums">{compat.ziweiMutualSiHua.score}</span>
                     </div>
                   )}
                   {compat.westernSynastry && (
-                    <div className="rounded-lg bg-[var(--bg-card)] px-2.5 py-1.5 border border-[var(--border-subtle)] flex items-center justify-between">
+                    <div className="rounded-[4px] bg-[var(--bg-card)] px-2.5 py-1.5 border border-[var(--border-subtle)] flex items-center justify-between">
                       <span className="text-[var(--text-muted)]">七星比較</span>
                       <span className="font-bold tabular-nums">{compat.westernSynastry.score}</span>
                     </div>
@@ -508,7 +508,7 @@ export function CompatibilityStudioPanel({
 
             {/* Lens-Specific Role Split Strip */}
             <div className="reading-well p-4 space-y-2.5">
-              <div className="text-[11px] font-bold tone-gold">
+              <div className="text-[11.5px] font-bold tone-gold">
                 {lens === "romance"
                   ? "伴侶情感角色定位 × 安全感密碼"
                   : lens === "business"
@@ -516,11 +516,11 @@ export function CompatibilityStudioPanel({
                   : "雙人原廠設定定位 × 共振核心"}
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
-                <div className="rounded-lg surface-elevated px-3 py-2 border border-[var(--border-subtle)]">
+                <div className="rounded-[4px] surface-elevated px-3 py-2 border border-[var(--border-subtle)]">
                   <span className="font-bold text-[var(--text-main)]">甲方（{primaryLabel}）：</span>
                   <span className="text-[var(--text-secondary)]">{activeLens.roleSplit.aRole}</span>
                 </div>
-                <div className="rounded-lg surface-elevated px-3 py-2 border border-[var(--border-subtle)]">
+                <div className="rounded-[4px] surface-elevated px-3 py-2 border border-[var(--border-subtle)]">
                   <span className="font-bold text-[var(--text-main)]">乙方（{selectedPartnerName}）：</span>
                   <span className="text-[var(--text-secondary)]">{activeLens.roleSplit.bRole}</span>
                 </div>
@@ -547,7 +547,7 @@ export function CompatibilityStudioPanel({
                     return (
                       <div
                         key={dim.id}
-                        className={`rounded-xl reading-well p-3.5 space-y-2 border ${
+                        className={`rounded-[3px] reading-well p-3.5 space-y-2 border ${
                           isCoreForLens
                             ? "border-[var(--accent-gold)]/55"
                             : "border-[var(--border-subtle)]"
@@ -612,7 +612,7 @@ export function CompatibilityStudioPanel({
                     key={tab.id}
                     type="button"
                     onClick={() => setDeskTab(tab.id)}
-                    className={`inline-flex items-center justify-center sm:justify-start gap-1.5 min-h-[40px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold cursor-pointer touch-manipulation active:scale-[0.98] border transition-colors ${
+                    className={`inline-flex items-center justify-center sm:justify-start gap-1.5 min-h-[40px] px-3.5 py-2 rounded-[3px] text-xs sm:text-sm font-bold cursor-pointer touch-manipulation active:scale-[0.98] border transition-colors ${
                       active
                         ? "bg-[var(--accent-cinnabar-bg)] tone-cinnabar border-[var(--accent-cinnabar)]/30"
                         : "surface-elevated text-[var(--text-muted)] border-[var(--border-subtle)] hover:text-[var(--text-main)]"
@@ -635,7 +635,7 @@ export function CompatibilityStudioPanel({
                       return (
                         <div
                           key={`${lens}-${card.title}-${i}`}
-                          className={`surface-elevated rounded-xl p-4 space-y-1.5 border ${st.border}`}
+                          className={`surface-elevated rounded-[3px] p-4 space-y-1.5 border ${st.border}`}
                         >
                           <div className={`text-xs font-bold flex items-center gap-1.5 ${st.text}`}>
                             <Flame className="w-3.5 h-3.5 shrink-0" />
@@ -651,7 +651,7 @@ export function CompatibilityStudioPanel({
                 )}
 
                 {activeLens.actionRules.length > 0 && (
-                  <div className="rounded-xl bg-[var(--accent-gold-bg)]/45 border border-[var(--accent-gold)]/25 p-4 space-y-2">
+                  <div className="rounded-[3px] bg-[var(--accent-gold-bg)]/45 border border-[var(--accent-gold)]/25 p-4 space-y-2">
                     <div className="text-xs font-bold tone-gold">
                       給你們的 3 條「{activeLens.label}」專屬鐵律
                     </div>
@@ -668,13 +668,13 @@ export function CompatibilityStudioPanel({
 
                 {/* East-West Cross-Verification Dialectics Card */}
                 {compat.eastWestSynthesis && (
-                  <div className="surface-elevated rounded-xl p-4 space-y-3 border border-[var(--border-subtle)]">
+                  <div className="surface-elevated rounded-[3px] p-4 space-y-3 border border-[var(--border-subtle)]">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="text-xs sm:text-sm font-bold text-[var(--text-main)] flex items-center gap-1.5">
                         <GitCompareArrows className="w-4 h-4 text-[var(--accent-indigo)]" />
                         東西方雙人合盤交叉論證（共通共鳴 × 矛盾修煉）
                       </div>
-                      <div className="flex items-center gap-1.5 text-[11px]">
+                      <div className="flex items-center gap-1.5 text-[11.5px]">
                         <span className="px-2 py-0.5 rounded-md bg-[var(--bg-card)] border border-[var(--border-subtle)] font-semibold">
                           東方 {compat.eastWestSynthesis.eastScore} 分
                         </span>
@@ -704,7 +704,7 @@ export function CompatibilityStudioPanel({
                 )}
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-                  <div className="surface-elevated rounded-xl p-4 space-y-2 border border-[var(--border-subtle)]">
+                  <div className="surface-elevated rounded-[3px] p-4 space-y-2 border border-[var(--border-subtle)]">
                     <div className="font-bold tone-jade flex items-center gap-1.5">
                       <CheckCircle2 className="w-3.5 h-3.5" />
                       {activeLens.label}・共振亮點
@@ -716,7 +716,7 @@ export function CompatibilityStudioPanel({
                     </ul>
                   </div>
 
-                  <div className="surface-elevated rounded-xl p-4 space-y-2 border border-[var(--border-subtle)]">
+                  <div className="surface-elevated rounded-[3px] p-4 space-y-2 border border-[var(--border-subtle)]">
                     <div className="font-bold tone-ochre flex items-center gap-1.5">
                       <ShieldAlert className="w-3.5 h-3.5" />
                       {activeLens.label}・風險盲點
@@ -730,7 +730,7 @@ export function CompatibilityStudioPanel({
                 </div>
 
                 {activeLens.summaryVerdict && (
-                  <div className="surface-elevated rounded-xl p-4 text-xs sm:text-[13px] leading-relaxed border border-[var(--border-subtle)]">
+                  <div className="surface-elevated rounded-[3px] p-4 text-xs sm:text-[13px] leading-relaxed border border-[var(--border-subtle)]">
                     <span className="font-bold tone-gold">{activeLens.label}總評：</span>
                     <span className="text-[var(--text-main)]">{activeLens.summaryVerdict}</span>
                   </div>
@@ -741,12 +741,12 @@ export function CompatibilityStudioPanel({
             {/* TAB 2: BaZi Element Flow & ZiWei Mutual SiHua */}
             {deskTab === "east" && (
               <div className="space-y-4">
-                <div className="surface-elevated rounded-xl p-4 space-y-3 border border-[var(--border-subtle)]">
+                <div className="surface-elevated rounded-[3px] p-4 space-y-3 border border-[var(--border-subtle)]">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-xs sm:text-sm font-bold text-[var(--text-main)]">
                       八字雙向五行補給與日柱合沖（10 天干個性 × 12 地支細析）
                     </span>
-                    <span className="text-[11px] text-[var(--text-muted)]">
+                    <span className="text-[11.5px] text-[var(--text-muted)]">
                       五行互補 {compat.elementComplementScore} 分 ｜ 日柱契合 {compat.pillarHarmonyScore} 分
                     </span>
                   </div>
@@ -762,7 +762,7 @@ export function CompatibilityStudioPanel({
                         </span>
                         {compat.baziDetails && (
                           <span
-                            className={`px-2 py-0.5 rounded-md text-[11px] font-bold border shrink-0 ${getFeedBadgeStyle(
+                            className={`px-2 py-0.5 rounded-md text-[11.5px] font-bold border shrink-0 ${getFeedBadgeStyle(
                               compat.baziDetails.aFeedsB
                             )}`}
                           >
@@ -770,7 +770,7 @@ export function CompatibilityStudioPanel({
                           </span>
                         )}
                       </div>
-                      <div className="text-[11px] text-[var(--text-muted)]">
+                      <div className="text-[11.5px] text-[var(--text-muted)]">
                         最旺五行：{compat.personA.topElement || compat.personA.element} ｜ 喜用神：
                         {compat.personA.xiYong.join("、")}
                       </div>
@@ -786,7 +786,7 @@ export function CompatibilityStudioPanel({
                         </span>
                         {compat.baziDetails && (
                           <span
-                            className={`px-2 py-0.5 rounded-md text-[11px] font-bold border shrink-0 ${getFeedBadgeStyle(
+                            className={`px-2 py-0.5 rounded-md text-[11.5px] font-bold border shrink-0 ${getFeedBadgeStyle(
                               compat.baziDetails.bFeedsA
                             )}`}
                           >
@@ -794,7 +794,7 @@ export function CompatibilityStudioPanel({
                           </span>
                         )}
                       </div>
-                      <div className="text-[11px] text-[var(--text-muted)]">
+                      <div className="text-[11.5px] text-[var(--text-muted)]">
                         最旺五行：{compat.personB.topElement || compat.personB.element} ｜ 喜用神：
                         {compat.personB.xiYong.join("、")}
                       </div>
@@ -818,7 +818,7 @@ export function CompatibilityStudioPanel({
                         </div>
                       </div>
                       {compat.baziDetails.dayZhiDetail && (
-                        <p className="text-[11px] sm:text-xs text-[var(--text-muted)] leading-relaxed px-1">
+                        <p className="text-[11.5px] sm:text-xs text-[var(--text-muted)] leading-relaxed px-1">
                           {compat.baziDetails.dayZhiDetail}
                         </p>
                       )}
@@ -832,7 +832,7 @@ export function CompatibilityStudioPanel({
                       <span className="font-bold tone-cinnabar">
                         紫微斗數雙盤四化互飛（{compat.ziweiMutualSiHua.score} 分）
                       </span>
-                      <span className="text-[11px] text-[var(--text-muted)]">
+                      <span className="text-[11.5px] text-[var(--text-muted)]">
                         甲命宮：{compat.ziweiMutualSiHua.aMingStars} ｜ 乙命宮：
                         {compat.ziweiMutualSiHua.bMingStars}
                       </span>
@@ -859,12 +859,12 @@ export function CompatibilityStudioPanel({
             {/* TAB 3: Western 7-Planet Synastry */}
             {deskTab === "west" && compat.westernSynastry && (
               <div className="space-y-4">
-                <div className="surface-elevated rounded-xl p-4 space-y-3 border border-[var(--border-subtle)]">
+                <div className="surface-elevated rounded-[3px] p-4 space-y-3 border border-[var(--border-subtle)]">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-xs sm:text-sm font-bold tone-indigo">
                       西洋七星比較盤 Synastry（{compat.westernSynastry.score} 分・涵蓋日月水金火木土 28 組相位）
                     </span>
-                    <div className="flex flex-wrap gap-2 text-[11px]">
+                    <div className="flex flex-wrap gap-2 text-[11.5px]">
                       <span className="px-2.5 py-0.5 rounded-md bg-[var(--bg-card)] border border-[var(--border-subtle)]">
                         甲：{compat.westernSynastry.aSunMoon}
                       </span>
@@ -895,7 +895,7 @@ export function CompatibilityStudioPanel({
                       return (
                         <div
                           key={`${asp.planetA}-${asp.planetB}-${asp.type}-${i}`}
-                          className={`surface-elevated rounded-xl p-3.5 space-y-1.5 border ${
+                          className={`surface-elevated rounded-[3px] p-3.5 space-y-1.5 border ${
                             isLensSpotlight
                               ? "border-[var(--accent-indigo)]/45"
                               : "border-[var(--border-subtle)]"
@@ -918,7 +918,7 @@ export function CompatibilityStudioPanel({
                               >
                                 {asp.nature}
                               </span>
-                              <span className="text-[11px] text-[var(--text-muted)] tabular-nums">
+                              <span className="text-[11.5px] text-[var(--text-muted)] tabular-nums">
                                 容許度 {asp.orb}°
                               </span>
                             </div>
@@ -931,7 +931,7 @@ export function CompatibilityStudioPanel({
                     })}
                   </div>
                 ) : (
-                  <div className="surface-elevated rounded-xl p-4 text-xs text-[var(--text-muted)] border border-[var(--border-subtle)]">
+                  <div className="surface-elevated rounded-[3px] p-4 text-xs text-[var(--text-muted)] border border-[var(--border-subtle)]">
                     雙方七大核心行星（太陽、月亮、水星、金星、火星、木星、土星）未形成緊密硬相位或合相，屬於較少戲劇化情緒拉扯的清爽獨立型互動。
                   </div>
                 )}

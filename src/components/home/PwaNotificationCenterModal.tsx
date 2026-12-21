@@ -279,10 +279,10 @@ export function PwaNotificationCenterModal({
       bodyClassName="flex-1 min-h-0 overflow-y-auto overscroll-contain p-4 sm:p-5 space-y-4"
     >
       {/* 1. Master Status Banner */}
-      <div className="rounded-2xl surface-elevated border border-[var(--border-strong)]/75 p-4 flex items-center justify-between gap-3">
+      <div className="rounded-[3px] surface-elevated border border-[var(--border-strong)]/75 p-4 flex items-center justify-between gap-3">
         <div className="flex items-start gap-3 min-w-0">
           <span
-            className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 border ${
+            className={`w-9 h-9 rounded-[3px] flex items-center justify-center shrink-0 border ${
               isActive
                 ? "bg-[var(--accent-brand-bg)] border-[var(--accent-brand)]/35 tone-brand"
                 : "surface-card border-[var(--border-subtle)] text-[var(--text-muted)]"
@@ -325,7 +325,7 @@ export function PwaNotificationCenterModal({
           type="button"
           disabled={busy}
           onClick={handleToggleMaster}
-          className={`min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 shrink-0 cursor-pointer transition-colors btn-tactile ${
+          className={`min-h-[38px] px-3.5 py-1.5 rounded-[3px] text-xs font-bold inline-flex items-center gap-1.5 shrink-0 cursor-pointer transition-colors btn-tactile ${
             isActive
               ? "surface-card border border-[var(--border-strong)] text-[var(--text-secondary)] hover:text-[var(--text-main)]"
               : "btn-imperial"
@@ -348,14 +348,14 @@ export function PwaNotificationCenterModal({
       {/* 2. Live OS Lock-Screen Notification Preview */}
       <div className="space-y-1.5">
         <div className="flex items-center justify-between px-0.5">
-          <span className="text-[11px] font-serif-editorial font-bold tracking-[0.06em] text-[var(--text-secondary)]">
+          <span className="text-[11.5px] font-serif-editorial font-bold tracking-[0.06em] text-[var(--text-secondary)]">
             今日通知樣式預覽
           </span>
           <span className="text-xs font-mono text-[var(--text-muted)]">
             即時依所選頻道生成
           </span>
         </div>
-        <div className="rounded-2xl surface-card border border-[var(--border-strong)]/80 p-3.5">
+        <div className="rounded-[3px] surface-card border border-[var(--border-strong)]/80 p-3.5">
           <div className="flex items-start gap-3">
             <div className="shrink-0 mt-0.5">
               <BrandEmblem size={36} kiln="flagship" />
@@ -379,7 +379,7 @@ export function PwaNotificationCenterModal({
 
       {/* 3. Multi-Channel Topic Subscriptions */}
       <div className="space-y-2">
-        <div className="text-[11px] font-serif-editorial font-bold tracking-[0.06em] text-[var(--text-secondary)] px-0.5">
+        <div className="text-[11.5px] font-serif-editorial font-bold tracking-[0.06em] text-[var(--text-secondary)] px-0.5">
           通知內容頻道（結合 APP 首頁功能）
         </div>
         <div className="space-y-2">
@@ -393,14 +393,14 @@ export function PwaNotificationCenterModal({
                 role="switch"
                 aria-checked={checked}
                 onClick={() => handleToggleChannel(item.key)}
-                className={`w-full text-left rounded-xl px-3.5 py-3 border transition-colors flex items-center justify-between gap-3 cursor-pointer ${
+                className={`w-full text-left rounded-[3px] px-3.5 py-3 border transition-colors flex items-center justify-between gap-3 cursor-pointer ${
                   checked
                     ? "surface-card border-[var(--accent-brand)]/45"
                     : "surface-elevated/60 border-[var(--border-subtle)] opacity-80 hover:opacity-100"
                 }`}
               >
                 <div className="flex items-start gap-2.5 min-w-0">
-                  <span className="w-8 h-8 rounded-lg surface-elevated border border-[var(--border-subtle)] flex items-center justify-center shrink-0 mt-0.5">
+                  <span className="w-8 h-8 rounded-[4px] surface-elevated border border-[var(--border-subtle)] flex items-center justify-center shrink-0 mt-0.5">
                     <Icon className={`w-4 h-4 ${item.tone}`} />
                   </span>
                   <div className="min-w-0 space-y-0.5">
@@ -412,7 +412,7 @@ export function PwaNotificationCenterModal({
                         {item.badge}
                       </span>
                     </div>
-                    <p className="text-[11px] text-[var(--text-muted)] leading-snug">
+                    <p className="text-[11.5px] text-[var(--text-muted)] leading-snug">
                       {item.desc}
                     </p>
                   </div>
@@ -435,7 +435,7 @@ export function PwaNotificationCenterModal({
 
       {/* 4. Schedule Pickers (Morning Brief & Evening Pulse) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-        <div className="rounded-xl surface-elevated border border-[var(--border-subtle)] p-3 space-y-2">
+        <div className="rounded-[3px] surface-elevated border border-[var(--border-subtle)] p-3 space-y-2">
           <div className="flex items-center justify-between gap-2">
             <span className="inline-flex items-center gap-1.5 text-[11.5px] font-serif-editorial font-bold text-[var(--text-main)]">
               <Clock className="w-3.5 h-3.5 tone-gold" />
@@ -448,7 +448,7 @@ export function PwaNotificationCenterModal({
                 key={preset}
                 type="button"
                 onClick={() => handleMorningTimeChange(preset)}
-                className={`px-2 py-1 rounded-lg text-[11px] font-mono font-semibold border cursor-pointer transition-colors ${
+                className={`px-2 py-1 rounded-[4px] text-[11.5px] font-mono font-semibold border cursor-pointer transition-colors ${
                   (settings.morningTime || "08:00") === preset
                     ? "bg-[var(--accent-brand-bg)] border-[var(--accent-brand)] tone-brand"
                     : "surface-card border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -462,12 +462,12 @@ export function PwaNotificationCenterModal({
               aria-label="自訂晨報時間"
               value={settings.morningTime || "08:00"}
               onChange={(e) => handleMorningTimeChange(e.target.value)}
-              className="rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card)] px-2 py-0.5 text-[11px] font-mono text-[var(--text-main)]"
+              className="rounded-[4px] border border-[var(--border-strong)] bg-[var(--bg-card)] px-2 py-0.5 text-[11.5px] font-mono text-[var(--text-main)]"
             />
           </div>
         </div>
 
-        <div className="rounded-xl surface-elevated border border-[var(--border-subtle)] p-3 space-y-2">
+        <div className="rounded-[3px] surface-elevated border border-[var(--border-subtle)] p-3 space-y-2">
           <div className="flex items-center justify-between gap-2">
             <span className="inline-flex items-center gap-1.5 text-[11.5px] font-serif-editorial font-bold text-[var(--text-main)]">
               <Clock className="w-3.5 h-3.5 tone-jade" />
@@ -480,7 +480,7 @@ export function PwaNotificationCenterModal({
                 key={preset}
                 type="button"
                 onClick={() => handleEveningTimeChange(preset)}
-                className={`px-2 py-1 rounded-lg text-[11px] font-mono font-semibold border cursor-pointer transition-colors ${
+                className={`px-2 py-1 rounded-[4px] text-[11.5px] font-mono font-semibold border cursor-pointer transition-colors ${
                   settings.reminderTime === preset
                     ? "bg-[var(--accent-brand-bg)] border-[var(--accent-brand)] tone-brand"
                     : "surface-card border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -494,7 +494,7 @@ export function PwaNotificationCenterModal({
               aria-label="自訂晚間時間"
               value={settings.reminderTime}
               onChange={(e) => handleEveningTimeChange(e.target.value)}
-              className="rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card)] px-2 py-0.5 text-[11px] font-mono text-[var(--text-main)]"
+              className="rounded-[4px] border border-[var(--border-strong)] bg-[var(--bg-card)] px-2 py-0.5 text-[11.5px] font-mono text-[var(--text-main)]"
             />
           </div>
         </div>
@@ -502,7 +502,7 @@ export function PwaNotificationCenterModal({
 
       {/* 5. Feedback & iOS PWA Note */}
       {feedback && (
-        <div className="rounded-xl px-3.5 py-2.5 text-xs font-medium bg-[var(--accent-brand-bg)] border border-[var(--accent-brand)]/25 tone-brand flex items-start gap-2">
+        <div className="rounded-[3px] px-3.5 py-2.5 text-xs font-medium bg-[var(--accent-brand-bg)] border border-[var(--accent-brand)]/25 tone-brand flex items-start gap-2">
           {permStatus === "denied" || permStatus === "unsupported" ? (
             <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5" />
           ) : (
@@ -513,7 +513,7 @@ export function PwaNotificationCenterModal({
       )}
 
       <div className="flex flex-wrap items-center justify-between gap-2.5 pt-2 border-t border-[var(--border-subtle)]">
-        <p className="text-[11px] text-[var(--text-muted)] max-w-[280px] leading-snug">
+        <p className="text-[11.5px] text-[var(--text-muted)] max-w-[280px] leading-snug">
           {isAndroid
             ? "Android 若未跳出通知橫幅，請確認「系統設定 → 應用程式通知」與 Chrome 網站通知皆已允許，並關閉省電限制。"
             : "iPhone 請於 Safari 點「分享 → 加入主畫面」後開啟 APP 接收推播。"}
@@ -522,7 +522,7 @@ export function PwaNotificationCenterModal({
           <button
             type="button"
             onClick={handleExportCelestialIcs}
-            className="min-h-[38px] px-3 py-1.5 rounded-xl pill-gold border border-[var(--accent-gold)]/45 hover:opacity-90 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-opacity"
+            className="min-h-[38px] px-3 py-1.5 rounded-[3px] pill-gold border border-[var(--accent-gold)]/45 hover:opacity-90 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-opacity"
           >
             <CalendarPlus className="w-3.5 h-3.5" />
             <span>匯出 90 天天象 .ics</span>
@@ -531,7 +531,7 @@ export function PwaNotificationCenterModal({
             type="button"
             disabled={busy}
             onClick={handleSendTest}
-            className="min-h-[38px] px-3.5 py-1.5 rounded-xl surface-card border border-[var(--border-strong)] hover:border-[var(--accent-brand)] text-xs font-semibold text-[var(--text-main)] inline-flex items-center gap-1.5 cursor-pointer transition-colors btn-tactile"
+            className="min-h-[38px] px-3.5 py-1.5 rounded-[3px] surface-card border border-[var(--border-strong)] hover:border-[var(--accent-brand)] text-xs font-semibold text-[var(--text-main)] inline-flex items-center gap-1.5 cursor-pointer transition-colors btn-tactile"
           >
             <Send className="w-3.5 h-3.5 tone-brand" />
             <span>發送今日實測通知</span>

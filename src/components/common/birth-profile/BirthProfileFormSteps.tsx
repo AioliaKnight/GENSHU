@@ -123,10 +123,10 @@ export function BirthProfileFormSteps({
   return (
     <>
       {/* Step 01: Identity, Gender & Relationship Tag */}
-      <section className="studio-step-card rounded-2xl p-3.5 sm:p-4 space-y-3">
+      <section className="studio-step-card rounded-[3px] p-3.5 sm:p-4 space-y-3">
         <div className="flex items-center justify-between gap-2 flex-wrap">
           <div className="flex items-center gap-2">
-            <span className="w-6 h-6 rounded-lg pill-gold font-mono text-[11px] font-bold leading-none flex items-center justify-center shrink-0">
+            <span className="w-6 h-6 rounded-[4px] pill-gold font-mono text-[11.5px] font-bold leading-none flex items-center justify-center shrink-0">
               01
             </span>
             <h4 className="text-xs sm:text-[13px] font-bold flex items-center gap-1.5">
@@ -144,7 +144,7 @@ export function BirthProfileFormSteps({
 
         <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
           <div className="sm:col-span-7 space-y-1">
-            <label className="text-[11px] font-semibold text-[var(--text-muted)] flex items-center justify-between">
+            <label className="text-[11.5px] font-semibold text-[var(--text-muted)] flex items-center justify-between">
               <span>姓名 / 常用本名</span>
               <span className="text-[11.5px]">連動五格姓名學</span>
             </label>
@@ -153,15 +153,15 @@ export function BirthProfileFormSteps({
               placeholder="例如：陳宇軒、林雅婷"
               value={state.name}
               onChange={(e) => onChange({ name: e.target.value })}
-              className="w-full rounded-xl px-3.5 py-2.5 text-base sm:text-sm mingli-field font-medium"
+              className="w-full rounded-[3px] px-3.5 py-2.5 text-base sm:text-sm mingli-field font-medium"
             />
           </div>
 
           <div className="sm:col-span-5 space-y-1">
-            <label className="text-[11px] font-semibold text-[var(--text-muted)] block">
+            <label className="text-[11.5px] font-semibold text-[var(--text-muted)] block">
               性別（決定大運順逆）
             </label>
-            <div className="grid grid-cols-2 gap-1.5 p-1 rounded-xl segmented-track">
+            <div className="grid grid-cols-2 gap-1.5 p-1 rounded-[3px] segmented-track">
               {(
                 [
                   ["male", "男命 · 乾造"],
@@ -172,7 +172,7 @@ export function BirthProfileFormSteps({
                   key={g}
                   type="button"
                   onClick={() => onChange({ gender: g })}
-                  className={`py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                  className={`py-2 rounded-[4px] text-xs font-bold transition-all cursor-pointer ${
                     state.gender === g
                       ? g === "male"
                         ? "pill-indigo "
@@ -193,7 +193,7 @@ export function BirthProfileFormSteps({
             type="button"
             onClick={() => setShowOptionalIdentity((v) => !v)}
             aria-expanded={showOptionalIdentity}
-            className="w-full flex items-center justify-between gap-2 py-1 text-[11px] font-semibold text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer transition-colors"
+            className="w-full flex items-center justify-between gap-2 py-1 text-[11.5px] font-semibold text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer transition-colors"
           >
             <span className="flex items-center gap-1.5 flex-wrap">
               <span>進階選項（關係標籤、曾用名／英文名、備註）</span>
@@ -209,7 +209,7 @@ export function BirthProfileFormSteps({
 
           {showOptionalIdentity && (
             <div className="pt-2.5 space-y-2.5 animate-modal-fade">
-              <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+              <div className="flex flex-wrap items-center gap-1.5 text-[11.5px]">
                 <span className="text-[var(--text-muted)] font-semibold mr-0.5">關係標籤：</span>
                 {PROFILE_CATEGORY_TAGS.map((tag) => {
                   const active = (state.profileTag || "本人") === tag;
@@ -218,7 +218,7 @@ export function BirthProfileFormSteps({
                       key={tag}
                       type="button"
                       onClick={() => onChange({ profileTag: tag })}
-                      className={`px-2.5 py-1 rounded-lg font-bold cursor-pointer transition-all ${
+                      className={`px-2.5 py-1 rounded-[4px] font-bold cursor-pointer transition-all ${
                         active
                           ? PROFILE_TAG_PILL[tag]
                           : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -240,7 +240,7 @@ export function BirthProfileFormSteps({
                     placeholder="選填（例：Leo、小軒）"
                     value={state.formerName}
                     onChange={(e) => onChange({ formerName: e.target.value })}
-                    className="w-full rounded-xl px-3 py-2 text-xs mingli-field"
+                    className="w-full rounded-[3px] px-3 py-2 text-xs mingli-field"
                   />
                 </div>
                 <div className="space-y-1">
@@ -253,7 +253,7 @@ export function BirthProfileFormSteps({
                     placeholder={`例：${currentYearNow} 轉職諮詢`}
                     value={state.note || ""}
                     onChange={(e) => onChange({ note: e.target.value })}
-                    className="w-full rounded-xl px-3 py-2 text-xs mingli-field"
+                    className="w-full rounded-[3px] px-3 py-2 text-xs mingli-field"
                   />
                 </div>
               </div>
@@ -263,10 +263,10 @@ export function BirthProfileFormSteps({
       </section>
 
       {/* Step 02: Birth Date & Calendar */}
-      <section className="studio-step-card rounded-2xl p-3.5 sm:p-4 space-y-3">
+      <section className="studio-step-card rounded-[3px] p-3.5 sm:p-4 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <span className="w-6 h-6 rounded-lg pill-gold font-mono text-[11px] font-bold leading-none flex items-center justify-center shrink-0">
+            <span className="w-6 h-6 rounded-[4px] pill-gold font-mono text-[11.5px] font-bold leading-none flex items-center justify-center shrink-0">
               02
             </span>
             <h4 className="text-xs sm:text-[13px] font-bold flex items-center gap-1.5">
@@ -276,11 +276,11 @@ export function BirthProfileFormSteps({
           </div>
 
           <div className="flex items-center gap-2">
-            <div className="inline-flex rounded-xl p-0.5 segmented-track text-xs">
+            <div className="inline-flex rounded-[3px] p-0.5 segmented-track text-xs">
               <button
                 type="button"
                 onClick={() => handleYearOrMonthChange(state.year, state.month, "solar")}
-                className={`px-3 py-1 rounded-lg font-bold cursor-pointer transition-all ${
+                className={`px-3 py-1 rounded-[4px] font-bold cursor-pointer transition-all ${
                   state.calendarType === "solar"
                     ? "btn-imperial"
                     : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -291,7 +291,7 @@ export function BirthProfileFormSteps({
               <button
                 type="button"
                 onClick={() => handleYearOrMonthChange(state.year, state.month, "lunar")}
-                className={`px-3 py-1 rounded-lg font-bold cursor-pointer transition-all ${
+                className={`px-3 py-1 rounded-[4px] font-bold cursor-pointer transition-all ${
                   state.calendarType === "lunar"
                     ? "btn-imperial"
                     : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -302,7 +302,7 @@ export function BirthProfileFormSteps({
             </div>
 
             {state.calendarType === "lunar" && (
-              <label className="inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-lg surface-elevated cursor-pointer font-semibold">
+              <label className="inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-[4px] surface-elevated cursor-pointer font-semibold">
                 <input
                   type="checkbox"
                   checked={state.isLeapMonth}
@@ -318,7 +318,7 @@ export function BirthProfileFormSteps({
         {/* Unified Birth Date Combo Field: Direct Keyboard Typing + Integrated Picker in ONE Field */}
         <div className="space-y-2">
           <div
-            className={`flex items-center gap-1.5 rounded-xl px-3 py-1.5 mingli-field transition-all ${
+            className={`flex items-center gap-1.5 rounded-[3px] px-3 py-1.5 mingli-field transition-all ${
               manualDateError ? "border-[var(--accent-cinnabar)]" : ""
             }`}
           >
@@ -379,7 +379,7 @@ export function BirthProfileFormSteps({
                       nativeDateRef.current?.focus();
                     }
                   }}
-                  className="w-8 h-8 rounded-lg surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] flex items-center justify-center text-[var(--text-secondary)] hover:tone-brand transition-colors cursor-pointer"
+                  className="w-8 h-8 rounded-[4px] surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] flex items-center justify-center text-[var(--text-secondary)] hover:tone-brand transition-colors cursor-pointer"
                   title="點選日曆快速挑選"
                 >
                   <Calendar className="w-4 h-4" />
@@ -392,7 +392,7 @@ export function BirthProfileFormSteps({
               type="button"
               onClick={() => setShowDateDropdowns((v) => !v)}
               aria-expanded={showDateDropdowns || state.calendarType === "lunar"}
-              className={`h-8 px-2 rounded-lg border text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer transition-colors shrink-0 ${
+              className={`h-8 px-2 rounded-[4px] border text-[11.5px] font-semibold inline-flex items-center gap-1 cursor-pointer transition-colors shrink-0 ${
                 showDateDropdowns || state.calendarType === "lunar"
                   ? "pill-brand border-[var(--accent-brand)]/40"
                   : "surface-card border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -409,7 +409,7 @@ export function BirthProfileFormSteps({
           </div>
 
           {manualDateError ? (
-            <p className="text-[11px] tone-cinnabar font-medium px-0.5">{manualDateError}</p>
+            <p className="text-[11.5px] tone-cinnabar font-medium px-0.5">{manualDateError}</p>
           ) : (
             <p className="text-xs text-[var(--text-muted)] px-0.5">
               同欄支援鍵盤直打（如 <span className="font-mono">19920818</span>、<span className="font-mono">民81/8/18</span>）或點右側日曆／細選挑日。
@@ -426,7 +426,7 @@ export function BirthProfileFormSteps({
                 <select
                   value={state.year}
                   onChange={(e) => handleYearOrMonthChange(Number(e.target.value), state.month)}
-                  className="w-full rounded-xl px-2.5 py-2 text-xs sm:text-sm font-semibold mingli-field"
+                  className="w-full rounded-[3px] px-2.5 py-2 text-xs sm:text-sm font-semibold mingli-field"
                 >
                   {years.map((y) => (
                     <option key={y} value={y}>
@@ -443,7 +443,7 @@ export function BirthProfileFormSteps({
                 <select
                   value={state.month}
                   onChange={(e) => handleYearOrMonthChange(state.year, Number(e.target.value))}
-                  className="w-full rounded-xl px-2.5 py-2 text-xs sm:text-sm font-semibold mingli-field"
+                  className="w-full rounded-[3px] px-2.5 py-2 text-xs sm:text-sm font-semibold mingli-field"
                 >
                   {Array.from({ length: 12 }, (_, i) => i + 1).map((m) => (
                     <option key={m} value={m}>
@@ -462,7 +462,7 @@ export function BirthProfileFormSteps({
                 <select
                   value={safeDay}
                   onChange={(e) => onChange({ day: Number(e.target.value) })}
-                  className="w-full rounded-xl px-2.5 py-2 text-xs sm:text-sm font-semibold mingli-field"
+                  className="w-full rounded-[3px] px-2.5 py-2 text-xs sm:text-sm font-semibold mingli-field"
                 >
                   {Array.from({ length: maxDay }, (_, i) => i + 1).map((d) => (
                     <option key={d} value={d}>
@@ -477,7 +477,7 @@ export function BirthProfileFormSteps({
           )}
 
           {/* Decade Quick Jump Chips */}
-          <div className="flex flex-wrap items-center gap-1.5 pt-0.5 text-[11px]">
+          <div className="flex flex-wrap items-center gap-1.5 pt-0.5 text-[11.5px]">
             <span className="text-[var(--text-muted)] shrink-0 font-semibold">年代快跳：</span>
             {[1965, 1975, 1985, 1990, 1995, 2000, 2005].map((y) => (
               <button
@@ -498,10 +498,10 @@ export function BirthProfileFormSteps({
       </section>
 
       {/* Step 03: Birth Time & Birth City (True Solar Time) */}
-      <section className="studio-step-card rounded-2xl p-3.5 sm:p-4 space-y-3.5">
+      <section className="studio-step-card rounded-[3px] p-3.5 sm:p-4 space-y-3.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <span className="w-6 h-6 rounded-lg pill-gold font-mono text-[11px] font-bold leading-none flex items-center justify-center shrink-0">
+            <span className="w-6 h-6 rounded-[4px] pill-gold font-mono text-[11.5px] font-bold leading-none flex items-center justify-center shrink-0">
               03
             </span>
             <h4 className="text-xs sm:text-[13px] font-bold flex items-center gap-1.5">
@@ -511,14 +511,14 @@ export function BirthProfileFormSteps({
           </div>
 
           <div className="flex items-center gap-2">
-            <div className="inline-flex rounded-xl p-0.5 segmented-track text-xs">
+            <div className="inline-flex rounded-[3px] p-0.5 segmented-track text-xs">
               <button
                 type="button"
                 onClick={() => {
                   onChange({ unknownTime: false });
                   setTimeMode("exact");
                 }}
-                className={`px-2.5 py-1 rounded-lg font-semibold cursor-pointer transition-all ${
+                className={`px-2.5 py-1 rounded-[4px] font-semibold cursor-pointer transition-all ${
                   !state.unknownTime && timeMode === "exact"
                     ? "btn-imperial"
                     : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -532,7 +532,7 @@ export function BirthProfileFormSteps({
                   onChange({ unknownTime: false });
                   setTimeMode("shichen");
                 }}
-                className={`px-2.5 py-1 rounded-lg font-semibold cursor-pointer transition-all ${
+                className={`px-2.5 py-1 rounded-[4px] font-semibold cursor-pointer transition-all ${
                   !state.unknownTime && timeMode === "shichen"
                     ? "btn-imperial"
                     : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -543,7 +543,7 @@ export function BirthProfileFormSteps({
               <button
                 type="button"
                 onClick={() => onChange({ unknownTime: !state.unknownTime })}
-                className={`px-2.5 py-1 rounded-lg font-semibold cursor-pointer transition-all ${
+                className={`px-2.5 py-1 rounded-[4px] font-semibold cursor-pointer transition-all ${
                   state.unknownTime
                     ? "pill-ochre font-bold"
                     : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -566,7 +566,7 @@ export function BirthProfileFormSteps({
             <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-stretch">
               <div className="sm:col-span-7 space-y-1">
                 <div
-                  className={`flex items-center gap-1.5 rounded-xl px-3 py-1.5 mingli-field transition-all ${
+                  className={`flex items-center gap-1.5 rounded-[3px] px-3 py-1.5 mingli-field transition-all ${
                     manualTimeError ? "border-[var(--accent-cinnabar)]" : ""
                   }`}
                 >
@@ -617,7 +617,7 @@ export function BirthProfileFormSteps({
                           nativeTimeRef.current?.focus();
                         }
                       }}
-                      className="w-8 h-8 rounded-lg surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] flex items-center justify-center text-[var(--text-secondary)] hover:tone-brand transition-colors cursor-pointer"
+                      className="w-8 h-8 rounded-[4px] surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] flex items-center justify-center text-[var(--text-secondary)] hover:tone-brand transition-colors cursor-pointer"
                       title="點選時間轉盤快速挑選"
                     >
                       <Clock className="w-4 h-4" />
@@ -629,7 +629,7 @@ export function BirthProfileFormSteps({
                     type="button"
                     onClick={() => setShowTimeDropdowns((v) => !v)}
                     aria-expanded={showTimeDropdowns}
-                    className={`h-8 px-2 rounded-lg border text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer transition-colors shrink-0 ${
+                    className={`h-8 px-2 rounded-[4px] border text-[11.5px] font-semibold inline-flex items-center gap-1 cursor-pointer transition-colors shrink-0 ${
                       showTimeDropdowns
                         ? "pill-brand border-[var(--accent-brand)]/40"
                         : "surface-card border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -645,11 +645,11 @@ export function BirthProfileFormSteps({
                   </button>
                 </div>
                 {manualTimeError && (
-                  <p className="text-[11px] tone-cinnabar font-medium px-0.5">{manualTimeError}</p>
+                  <p className="text-[11.5px] tone-cinnabar font-medium px-0.5">{manualTimeError}</p>
                 )}
               </div>
 
-              <div className="sm:col-span-5 surface-elevated rounded-xl px-3.5 py-2 flex flex-col justify-center text-xs">
+              <div className="sm:col-span-5 surface-elevated rounded-[3px] px-3.5 py-2 flex flex-col justify-center text-xs">
                 <span className="text-xs text-[var(--text-muted)]">對應傳統時辰（經度校正前）</span>
                 <span className="font-bold tone-gold mt-0.5">
                   {SHICHEN_BUTTONS[activeShichenIdx]?.label}（{SHICHEN_BUTTONS[activeShichenIdx]?.range}:00）
@@ -665,7 +665,7 @@ export function BirthProfileFormSteps({
                   <select
                     value={state.hour}
                     onChange={(e) => onChange({ hour: Number(e.target.value) })}
-                    className="w-full rounded-xl px-3 py-2 text-xs sm:text-sm font-mono font-semibold mingli-field"
+                    className="w-full rounded-[3px] px-3 py-2 text-xs sm:text-sm font-mono font-semibold mingli-field"
                   >
                     {Array.from({ length: 24 }, (_, h) => (
                       <option key={h} value={h}>
@@ -679,7 +679,7 @@ export function BirthProfileFormSteps({
                   <select
                     value={state.minute}
                     onChange={(e) => onChange({ minute: Number(e.target.value) })}
-                    className="w-full rounded-xl px-3 py-2 text-xs sm:text-sm font-mono font-semibold mingli-field"
+                    className="w-full rounded-[3px] px-3 py-2 text-xs sm:text-sm font-mono font-semibold mingli-field"
                   >
                     {Array.from({ length: 60 }, (_, m) => (
                       <option key={m} value={m}>
@@ -698,7 +698,7 @@ export function BirthProfileFormSteps({
                 key={sc.label}
                 type="button"
                 onClick={() => onChange({ hour: sc.hour, minute: sc.minute })}
-                className={`py-2 px-1.5 rounded-xl text-center border transition-all cursor-pointer ${
+                className={`py-2 px-1.5 rounded-[3px] text-center border transition-all cursor-pointer ${
                   activeShichenIdx === idx
                     ? "pill-gold font-bold"
                     : "surface-elevated border-transparent text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -714,7 +714,7 @@ export function BirthProfileFormSteps({
         {/* Birth City with 1-Tap Hot Cities + Full 42-City Selector */}
         <div className="pt-2 border-t border-[var(--border-subtle)]/70 space-y-2">
           <div className="flex items-center justify-between gap-2 flex-wrap">
-            <label className="text-[11px] font-semibold text-[var(--text-muted)] flex items-center gap-1">
+            <label className="text-[11.5px] font-semibold text-[var(--text-muted)] flex items-center gap-1">
               <MapPin className="w-3.5 h-3.5 tone-gold" />
               出生地（自動校準經度真太陽時與歷史夏令時）
             </label>
@@ -723,7 +723,7 @@ export function BirthProfileFormSteps({
             </span>
           </div>
 
-          <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+          <div className="flex flex-wrap items-center gap-1.5 text-[11.5px]">
             {hotCityItems.map((hc) => (
               <button
                 key={hc.label}
@@ -749,7 +749,7 @@ export function BirthProfileFormSteps({
                 onChange={(e) => setCityQuery(e.target.value)}
                 placeholder="快搜全球城市（如：東京、溫哥華）"
                 aria-label="搜尋出生地城市"
-                className="w-full rounded-xl pl-8 pr-3 py-2 text-xs mingli-field"
+                className="w-full rounded-[3px] pl-8 pr-3 py-2 text-xs mingli-field"
               />
             </div>
             <div className="sm:col-span-7">
@@ -757,7 +757,7 @@ export function BirthProfileFormSteps({
                 value={state.cityIdx}
                 onChange={(e) => onChange({ cityIdx: Number(e.target.value) })}
                 aria-label="選擇出生地城市"
-                className="w-full rounded-xl px-3 py-2 text-xs sm:text-sm font-medium mingli-field"
+                className="w-full rounded-[3px] px-3 py-2 text-xs sm:text-sm font-medium mingli-field"
               >
                 {filteredCityOptions.map(({ c, idx }) => (
                   <option key={c.name} value={idx}>
@@ -771,10 +771,10 @@ export function BirthProfileFormSteps({
       </section>
 
       {/* Step 04: Target Annual Luck Focus */}
-      <section className="studio-step-card rounded-2xl p-3.5 sm:p-4 space-y-2.5">
+      <section className="studio-step-card rounded-[3px] p-3.5 sm:p-4 space-y-2.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <span className="w-6 h-6 rounded-lg pill-gold font-mono text-[11px] font-bold leading-none flex items-center justify-center shrink-0">
+            <span className="w-6 h-6 rounded-[4px] pill-gold font-mono text-[11.5px] font-bold leading-none flex items-center justify-center shrink-0">
               04
             </span>
             <div>
@@ -794,7 +794,7 @@ export function BirthProfileFormSteps({
             <button
               type="button"
               onClick={() => onChange({ targetYear: currentYearNow })}
-              className="px-2.5 py-1 rounded-lg surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] text-[11px] font-semibold tone-brand inline-flex items-center gap-1 cursor-pointer"
+              className="px-2.5 py-1 rounded-[4px] surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] text-[11.5px] font-semibold tone-brand inline-flex items-center gap-1 cursor-pointer"
             >
               <RotateCcw className="w-3 h-3" />
               <span>回到今年</span>
@@ -803,7 +803,7 @@ export function BirthProfileFormSteps({
         </div>
 
         <div className="flex items-center justify-between gap-2 flex-wrap">
-          <div className="flex items-center gap-1.5 flex-wrap text-[11px]">
+          <div className="flex items-center gap-1.5 flex-wrap text-[11.5px]">
             {[
               { yr: currentYearNow - 1, tag: "去年" },
               { yr: currentYearNow, tag: "今年" },
@@ -816,7 +816,7 @@ export function BirthProfileFormSteps({
                   key={yr}
                   type="button"
                   onClick={() => onChange({ targetYear: yr })}
-                  className={`px-2.5 py-1.5 rounded-lg font-mono font-bold cursor-pointer transition-colors ${
+                  className={`px-2.5 py-1.5 rounded-[4px] font-mono font-bold cursor-pointer transition-colors ${
                     state.targetYear === yr
                       ? "pill-cinnabar"
                       : "surface-elevated border border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -832,7 +832,7 @@ export function BirthProfileFormSteps({
             <button
               type="button"
               onClick={() => onChange({ targetYear: Math.max(1950, state.targetYear - 1) })}
-              className="w-9 h-9 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--border-strong)] font-bold cursor-pointer"
+              className="w-9 h-9 rounded-[3px] surface-elevated border border-[var(--border-subtle)] hover:border-[var(--border-strong)] font-bold cursor-pointer"
               aria-label="減少流年"
             >
               −
@@ -843,12 +843,12 @@ export function BirthProfileFormSteps({
               max={2080}
               value={state.targetYear}
               onChange={(e) => onChange({ targetYear: Number(e.target.value) || currentYearNow })}
-              className="w-20 text-center rounded-xl px-2 py-1.5 text-sm mingli-field font-mono font-bold"
+              className="w-20 text-center rounded-[3px] px-2 py-1.5 text-sm mingli-field font-mono font-bold"
             />
             <button
               type="button"
               onClick={() => onChange({ targetYear: Math.min(2080, state.targetYear + 1) })}
-              className="w-9 h-9 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--border-strong)] font-bold cursor-pointer"
+              className="w-9 h-9 rounded-[3px] surface-elevated border border-[var(--border-subtle)] hover:border-[var(--border-strong)] font-bold cursor-pointer"
               aria-label="增加流年"
             >
               +

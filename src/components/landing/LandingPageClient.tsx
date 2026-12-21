@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { BrandEmblem, BrandLockup, SongColophonRule, CelestialArchivalBackdrop } from "@/components/common/BrandEmblem";
 import { SongCornerMarks, SongVermilionChop } from "@/components/common/EditorialPrimitives";
@@ -25,7 +26,7 @@ import { PRICING_PLANS } from "@/lib/entitlements";
 import { SUBSCRIPTION_COMPLIANCE_SUMMARY } from "@/lib/legal";
 import { KB_MANIFEST } from "@/lib/data/kbManifest.generated";
 import { getPathForTab, resolveTabFromLocation } from "@/lib/seoRoutes";
-import { STORAGE_KEYS } from "@/lib/storage";
+import { STORAGE_KEYS, applySavedTheme, writeThemeMode } from "@/lib/storage";
 import { markAppHomeSession } from "@/lib/useIsStandalonePwa";
 import { useAuthSession } from "@/lib/useAuthSession";
 import { AccountStatusPill } from "@/components/common/AccountStatusPill";
@@ -33,12 +34,10 @@ import {
   ArrowRight,
   ArrowUpRight,
   Briefcase,
-  Check,
   ChevronDown,
   Cloud,
   HeartHandshake,
   Home,
-  Scale,
   ShieldCheck,
   Sparkles,
   Wand2,
@@ -49,7 +48,7 @@ const GUIDED_SCENARIOS = [
     code: "01",
     eyebrow: "時機與活盤預測",
     title: "轉職、談薪或創業——今年適合衝刺，還是先蓄力？",
-    desc: "對照八字、紫微與未來 30 天的節奏曲線，標出適合推進的窗口與需要留白的日子，讓力氣花在對的時機。",
+    desc: "對照八字、紫微與 30 天節奏，標出推進窗口與留白日子。",
     primaryLabel: "體驗活盤實驗室",
     primaryHref: "/living-chart",
     secondaryLabel: "看 45 年運勢線",
@@ -61,7 +60,7 @@ const GUIDED_SCENARIOS = [
     code: "02",
     eyebrow: "感情與人際",
     title: "想看懂你與伴侶、合作夥伴的相處節奏",
-    desc: "並排對照兩人的八字、紫微與星盤，看清彼此互補之處，以及步調不同時最容易摩擦的地方。",
+    desc: "並排兩人的八字、紫微與星盤，看互補與摩擦。",
     primaryLabel: "做雙人合盤",
     primaryHref: "/compat",
     secondaryLabel: "看感情人際",
@@ -73,25 +72,13 @@ const GUIDED_SCENARIOS = [
     code: "03",
     eyebrow: "當下抉擇",
     title: "心裡正卡在一個決定，想立刻理出頭緒",
-    desc: "不用填出生時間。抽一組偉特塔羅，或起一卦易經，把紛亂的思緒收斂成具體的下一步。",
+    desc: "免生日。抽塔羅或起一卦，收斂成下一步。",
     primaryLabel: "抽偉特塔羅",
     primaryHref: "/tarot",
     secondaryLabel: "用易經占一卦",
     secondaryHref: "/iching",
     icon: Wand2,
     toneClass: "tone-starlight",
-  },
-  {
-    code: "04",
-    eyebrow: "東西方對照",
-    title: "八字跟星座講法不太一樣，到底該參考哪一邊？",
-    desc: "東方看環境與時機，西方看內心與步調。並排對照，看清兩邊一致的強項，也理解分歧從何而來。",
-    primaryLabel: "看東西方對照",
-    primaryHref: "/cross",
-    secondaryLabel: "看完整八字盤",
-    secondaryHref: "/bazi",
-    icon: Scale,
-    toneClass: "tone-plum",
   },
 ] as const;
 
@@ -100,19 +87,19 @@ const THREE_STEP_RITUAL = [
     step: "01",
     en: "輸入生日",
     title: "填寫生辰，自動校準真太陽時",
-    desc: "依出生城市換算太陽實際位置；不確定出生時刻時，改用不依賴時辰的項目判讀，不硬湊結果。",
+    desc: "依出生城市校準；時辰不確定時改用不依賴時辰的項目。",
   },
   {
     step: "02",
     en: "先看重點",
     title: "先看總覽，讀懂底色與今年節奏",
-    desc: "一頁白話總覽：你的天賦強項、今年適合推進的方向，以及需要留意的節奏轉折。",
+    desc: "一頁看懂強項、今年方向與節奏轉折。",
   },
   {
     step: "03",
     en: "活盤校準",
     title: "隨日常回饋持續校準",
-    desc: "依需要深入東西方各卷，或在活盤實驗室記錄日常體感，讓節奏判讀逐漸貼近你的真實步調。",
+    desc: "深入各卷，或記錄日常體感校準節奏。",
   },
 ] as const;
 
@@ -126,7 +113,7 @@ const FLAGSHIP_TRIO = [
     pillClass: "pill-jade",
     toneClass: "tone-brand",
     title: "活盤實驗室・30 天預測",
-    desc: "以十脈本命為底圖，結合日常回饋，呈現未來 30 天的行動、溝通與休養節奏。",
+    desc: "十脈底圖加日常回饋，看未來 30 天節奏。",
     href: "/living-chart",
     tag: "動態校準",
   },
@@ -139,22 +126,9 @@ const FLAGSHIP_TRIO = [
     pillClass: "pill-cinnabar",
     toneClass: "tone-cinnabar",
     title: "真太陽時・子平八字",
-    desc: "依出生地校準真太陽時，白話判讀性格底色、流年節奏與未來 45 年的起伏。",
+    desc: "真太陽時校準，白話看底色與 45 年起伏。",
     href: "/bazi",
     tag: "經典入門",
-  },
-  {
-    code: "APP 03",
-    kiln: "ziwei" as const,
-    brand: SUB_BRAND_KILN_PALETTE.ziwei.lockupName,
-    kilnName: SUB_BRAND_KILN_PALETTE.ziwei.kilnName,
-    swatchHex: SUB_BRAND_KILN_PALETTE.ziwei.tileHex,
-    pillClass: "pill-plum",
-    toneClass: "tone-plum",
-    title: "紫微斗數・十二宮詳盤",
-    desc: "從命宮、事業、財帛到感情十二宮，一次看懂先天飛星四化格局與今年流年重點。",
-    href: "/ziwei",
-    tag: "十二宮全覽",
   },
   {
     code: "APP 04",
@@ -165,7 +139,7 @@ const FLAGSHIP_TRIO = [
     pillClass: "pill-starlight",
     toneClass: "tone-starlight",
     title: "78 張經典偉特塔羅",
-    desc: "免生日即可抽牌，也能錄入實體桌牌；以原型意象收斂成具體的行動建議。",
+    desc: "免生日抽牌，收斂成具體行動建議。",
     href: "/tarot",
     tag: "免生日即抽",
   },
@@ -173,48 +147,24 @@ const FLAGSHIP_TRIO = [
 
 const LANDING_FAQS = [
   {
-    q: "什麼是「活盤實驗室」？跟一般靜態命盤差在哪裡？",
-    a: "一般命盤停留在出生當下的靜態結論。活盤以十脈本命為底圖，加上每日短暫的體感記錄，動態呈現未來 30 天的行動、溝通與休養節奏。",
-  },
-  {
     q: "不知道自己幾點出生，也能看盤嗎？",
-    a: "可以。勾選「不確定時辰」後，系統改用不依賴精確時辰的項目——八字年月日三柱、太陽與行星星座、生命靈數——綜合判讀，不硬湊結果。",
+    a: "可以。勾選「不確定時辰」，改用不依賴精確時辰的項目判讀，不硬湊結果。",
   },
   {
-    q: "這跟直接問一般生成式聊天機器人有什麼不同？",
-    a: `聊天機器人容易排錯干支、漏算節氣交界，同一題也可能前後矛盾。GENSHU 以天文曆法與星曆公式直接實算，同一組生辰每次都得到相同的盤面；判讀結合 ${KB_MANIFEST.dbFileCount} 座東西方典籍的白話轉譯，建議可回溯到命盤與原典依據。`,
+    q: "八字、紫微跟星座講法不一樣時，該聽哪一邊？",
+    a: "東方看環境與時機，西方看內心與步調。兩邊並排標來源，分歧保留、附註解，不強制統一。",
   },
   {
-    q: "八字、紫微跟星座、人類圖講法不太一樣時，該聽哪一邊？",
-    a: "東方擅長看外在環境與流年時機，西方擅長看內在動機與決策步調。「東西論證」會標出十脈一致的強項，並把分歧拆解成可實際運用的覺察課題。",
+    q: "「身弱」「化忌」「空宮」是不是命不好？",
+    a: "不是。身弱擅長借力，化忌標記最在意的功課，空宮代表可塑性高；每項提醒都附行動建議。",
   },
   {
-    q: "算出來「身弱」「忌神」「化忌」或「空宮」，是不是代表命不好？",
-    a: "不是。玄樞不做宿命恐嚇：身弱是擅長借力與高敏銳度，化忌標記你最在意、也最能磨出深度的功課，空宮代表環境可塑性高。每項提醒都附具體的界線與行動建議。",
+    q: "生日與姓名會被上傳或用來投放廣告嗎？",
+    a: "不會。免註冊可用，資料預設只留本機，不投放廣告、不販售、不追蹤。",
   },
   {
-    q: "什麼是「真太陽時」？為什麼排盤建議選擇出生城市？",
-    a: "標準時區以統一經線為準，太陽經過各地天頂的時刻卻因經度相差十幾分鐘到一小時以上。玄樞依出生城市經度與歷史夏令時自動校準，避免在時辰與節氣交界排錯盤。",
-  },
-  {
-    q: "晚上 23:00 到 24:00 的「晚子時」出生，系統怎麼處理流派分歧？",
-    a: "晚子時是否換日有兩種口徑。玄樞預設採用真太陽時校準後的夜子時口徑，並在典籍指引中說明差異；你也可以用流年切換回測過去的轉折年份，親自驗證哪種口徑更貼近自己。",
-  },
-  {
-    q: "可以切換年份提早看明年流年，或回測過去的關鍵年份嗎？",
-    a: "可以。頁首與側欄都有流年切換器，選定年份後，八字、紫微與運勢走勢會同步重算。",
-  },
-  {
-    q: "輸入的生日與姓名會被上傳或用來投放廣告嗎？",
-    a: "不會。免註冊即可使用；生辰、收藏、筆記與占卜紀錄預設只保存在你的裝置裡，不投放廣告、不販售、不追蹤。",
-  },
-  {
-    q: "換手機或換電腦時，收藏的親友命盤怎麼安全轉移？",
-    a: "兩種方式都由你掌控：在設定中匯出本機備份檔，再於新裝置匯入；或登入帳號啟用雲端金庫同步，跨裝置接續使用。",
-  },
-  {
-    q: "手機可以像一般 App 一樣加到桌面使用嗎？",
-    a: "可以。iPhone Safari 選「分享 → 加入主畫面」，Android Chrome 選「安裝應用程式」，即可全螢幕開啟，並支援離線查閱百科與已存命盤。",
+    q: "免費與付費差在哪裡？",
+    a: "免費含總覽、基礎排盤、塔羅易經與百科；付費解鎖長線報告與深度判讀。對照表見定價頁。",
   },
 ] as const;
 
@@ -252,11 +202,7 @@ export function LandingPageClient() {
     try {
       const saved = window.localStorage.getItem(STORAGE_KEYS.LAST_FORM);
       if (saved) setHasSavedProfile(true);
-      const savedTheme = window.localStorage.getItem(STORAGE_KEYS.THEME);
-      if (savedTheme === "ink" || savedTheme === "dark") {
-        document.documentElement.classList.add("theme-ink");
-        setIsYin(true);
-      }
+      setIsYin(applySavedTheme());
     } catch {
       // ignore
     }
@@ -271,8 +217,8 @@ export function LandingPageClient() {
     const onScroll = () => {
       const y = window.scrollY;
       const distFromBottom = document.documentElement.scrollHeight - (y + window.innerHeight);
-      setShowMobileDock(y > 360 && distFromBottom > 340);
       if (y < 280) {
+        setShowMobileDock(false);
         setActiveSection("top");
         return;
       }
@@ -284,6 +230,7 @@ export function LandingPageClient() {
         }
       }
       setActiveSection(current);
+      setShowMobileDock(y > 360 && distFromBottom > 340 && current !== "pricing" && current !== "faq");
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -296,11 +243,7 @@ export function LandingPageClient() {
     if (typeof document !== "undefined") {
       document.documentElement.classList.toggle("theme-ink", next);
     }
-    try {
-      window.localStorage.setItem(STORAGE_KEYS.THEME, next ? "ink" : "paper");
-    } catch {
-      // ignore
-    }
+    writeThemeMode(next ? "ink" : "paper");
   };
 
 
@@ -361,7 +304,7 @@ export function LandingPageClient() {
               href="/home"
               aria-label="前往 APP 首頁"
               title="前往 APP 首頁"
-              className="inline-flex min-h-[40px] min-w-[40px] sm:min-h-[36px] sm:min-w-0 items-center justify-center gap-1.5 px-2 sm:px-3 py-1.5 rounded-xl text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)]/80 xl:border-transparent transition-colors btn-tactile whitespace-nowrap shrink-0"
+              className="inline-flex min-h-[40px] min-w-[40px] sm:min-h-[36px] sm:min-w-0 items-center justify-center gap-1.5 px-2 sm:px-3 py-1.5 rounded-[3px] text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)]/80 xl:border-transparent transition-colors btn-tactile whitespace-nowrap shrink-0"
             >
               <Home className="w-3.5 h-3.5 tone-gold shrink-0" />
               <span className="hidden min-[380px]:inline xl:hidden">APP</span>
@@ -377,7 +320,7 @@ export function LandingPageClient() {
             />
             <Link
               href={hasSavedProfile ? "/overview" : "/onboarding"}
-              className="hidden sm:inline-flex min-h-[36px] btn-imperial btn-tactile px-3.5 sm:px-4 py-1.5 rounded-xl text-xs font-semibold items-center gap-1.5 whitespace-nowrap shrink-0"
+              className="hidden sm:inline-flex min-h-[36px] btn-imperial btn-tactile px-3.5 sm:px-4 py-1.5 rounded-[3px] text-xs font-semibold items-center gap-1.5 whitespace-nowrap shrink-0"
             >
               <span>{hasSavedProfile ? "回到我的命盤" : "開始排盤"}</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -407,7 +350,7 @@ export function LandingPageClient() {
                 </div>
 
                 <div className="space-y-5">
-                  <h1 className="font-serif-editorial text-[34px] sm:text-[48px] lg:text-[54px] font-bold tracking-[0.03em] leading-[1.2] text-[var(--text-main)] text-balance">
+                  <h1 className="font-serif-editorial text-[34px] sm:text-[48px] lg:text-[54px] font-semibold tracking-[0.03em] leading-[1.2] text-[var(--text-main)] text-balance">
                     在喧囂的日常裡
                     <span className="block mt-2 font-serif-editorial font-medium tone-brand text-[24px] sm:text-[34px] lg:text-[38px] tracking-[0.06em] leading-[1.3]">
                       留一面真正懂你的安靜明鏡
@@ -423,14 +366,14 @@ export function LandingPageClient() {
                 <div className="flex flex-wrap items-center gap-3 pt-1">
                   <Link
                     href={hasSavedProfile ? "/overview" : "/onboarding"}
-                    className="btn-imperial btn-tactile px-6 py-3.5 rounded-full text-sm font-semibold inline-flex items-center gap-2"
+                    className="btn-imperial btn-tactile px-6 py-3.5 rounded-[4px] text-sm font-semibold inline-flex items-center gap-2"
                   >
                     <span>{hasSavedProfile ? "回到我的命盤" : "開始排盤"}</span>
                     <ArrowRight className="w-4 h-4" />
                   </Link>
                   <Link
                     href="/tarot"
-                    className="btn-secondary btn-tactile px-5 py-3.5 rounded-full text-sm font-semibold inline-flex items-center gap-1.5"
+                    className="btn-secondary btn-tactile px-5 py-3.5 rounded-[4px] text-sm font-semibold inline-flex items-center gap-1.5"
                   >
                     <Sparkles className="w-4 h-4 tone-brand" />
                     <span>免生日，先抽塔羅</span>
@@ -446,45 +389,34 @@ export function LandingPageClient() {
                   <span>資料預設留存本機</span>
                 </div>
 
-                {/* Architectural 4-Metric Hairline Strip */}
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-y-4 pt-6 border-t border-[var(--border-subtle)]/80">
+                {/* Curatorial preface + three routes （序廳三動線） */}
+                <p className="curator-note text-[13px] max-w-[52ch]">
+                  策展前言：這裡陳列十套東西方系統。先看結論，再依興趣深入；分歧標明來源，不替你刪掉任何一邊。
+                </p>
+                <nav aria-label="三條參觀動線" className="grid grid-cols-3 border-y border-[var(--border-subtle)] divide-x divide-[var(--border-subtle)]">
                   {[
-                    { value: `${KB_MANIFEST.dbFileCount}`, unit: "座", label: "典籍原典・白話轉譯" },
-                    { value: "10", unit: "脈", label: "東西方體系同頁對照" },
-                    { value: "30", unit: "日", label: "活盤節奏判讀" },
-                    { value: "20", unit: "卷", label: "東西方專館同頁切換" },
-                  ].map((m, idx) => (
-                    <div
-                      key={m.label}
-                      className={`pr-4 ${
-                        idx > 0 ? "sm:border-l sm:border-[var(--border-subtle)]/80 sm:pl-4" : ""
-                      }`}
-                    >
-                      <div className="font-mono tabular-metrics text-2xl sm:text-[26px] font-bold tracking-tight text-[var(--text-main)] leading-none">
-                        {m.value}
-                        <span className="text-xs font-medium tone-gold ml-0.5">{m.unit}</span>
-                      </div>
-                      <div className="text-[11.5px] text-[var(--text-muted)] mt-1.5">{m.label}</div>
-                    </div>
+                    { no: "一", label: "看我的總覽", href: hasSavedProfile ? "/overview" : "/onboarding" },
+                    { no: "二", label: "抽一張塔羅", href: "/tarot" },
+                    { no: "三", label: "讀典籍百科", href: "/wiki" },
+                  ].map((r) => (
+                    <Link key={r.no} href={r.href} className="py-3 px-2 sm:px-4 group">
+                      <span className="exhibit-caption block">動線{r.no}</span>
+                      <span className="font-serif-editorial text-sm sm:text-base text-[var(--text-main)] group-hover:tone-brand transition-colors">{r.label}</span>
+                    </Link>
                   ))}
-                </div>
+                </nav>
+                <p className="exhibit-caption">{KB_MANIFEST.dbFileCount} 座典籍 · 十脈對照 · 二十專館</p>
               </div>
 
               {/* Right 5 Cols: Studio-Consistent Antique-Frame Armillary + Live Dossier Preview */}
               <div className="lg:col-span-5 order-2">
-                <div className="antique-frame rounded-2xl overflow-hidden flex flex-col hover:border-[var(--accent-brand)]/45 transition-colors duration-200">
+                <div className="antique-frame rounded-[3px] overflow-hidden flex flex-col hover:border-[var(--accent-brand)]/45 transition-colors duration-200">
                   {/* Authentic Xuan-Paper / Pine-Soot Armillary Sphere Visual (Auto Yang/Yin Swap) */}
                   <div className="relative aspect-[16/9] sm:aspect-[16/10] w-full overflow-hidden border-b border-[var(--border-subtle)]/80">
-                    <img
-                      src="/brand/landing-hero-day.jpg"
-                      alt="GENSHU 玄樞 — 汝窯素宣與青瓷渾天儀星軌（陽面）"
-                      className="w-full h-full object-cover object-right brand-backdrop-day" loading="eager" fetchPriority="high" decoding="async" />
-                    <img
-                      src="/brand/landing-hero-night.jpg"
-                      alt="GENSHU 玄樞 — 松煙墨硯與銅金渾天儀星軌（陰面）"
-                      className="w-full h-full object-cover object-right brand-backdrop-night" loading="eager" fetchPriority="high" decoding="async" />
-                    <div className="absolute top-0 left-0 px-3 py-1.5 bg-[var(--bg-page)]/94 border-r border-b border-[var(--border-subtle)] rounded-br-lg text-[11.5px] font-mono tracking-[0.1em] text-[var(--text-secondary)]">
-                      依出生地自動校準太陽時間
+                    <Image src="/brand/vi/pattern/pattern-enso-orbit-celadon.svg" alt="圓相星軌圖紋" fill priority sizes="(max-width: 1024px) 100vw, 40vw" className="object-cover brand-backdrop-day" />
+                    <Image src="/brand/vi/pattern/pattern-enso-orbit-obsidian.svg" alt="" aria-hidden="true" fill priority sizes="(max-width: 1024px) 100vw, 40vw" className="object-cover brand-backdrop-night" />
+                    <div className="absolute top-0 left-0 px-3 py-1.5 bg-[var(--bg-page)]/94 border-r border-b border-[var(--border-subtle)] rounded-br-[4px] text-[11.5px] font-mono tracking-[0.1em] text-[var(--text-secondary)]">
+                      主展品 · 圓相星軌紋
                     </div>
                   </div>
 
@@ -493,7 +425,7 @@ export function LandingPageClient() {
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2.5 min-w-0">
                         <div
-                          className={`w-9 h-9 rounded-xl flex items-center justify-center font-serif-editorial font-bold text-sm shrink-0 ${
+                          className={`w-9 h-9 rounded-[3px] flex items-center justify-center font-serif-editorial font-semibold text-sm shrink-0 ${
                             previewSnapshot.gender === "male"
                               ? "monogram-seal-male"
                               : "monogram-seal-female"
@@ -503,7 +435,7 @@ export function LandingPageClient() {
                         </div>
                         <div className="min-w-0">
                           <div className="flex items-center gap-1.5">
-                            <span className="font-serif-editorial text-sm font-bold text-[var(--text-main)] truncate">
+                            <span className="font-serif-editorial text-sm font-semibold text-[var(--text-main)] truncate">
                               {previewSnapshot.name || "你的專屬命盤"}
                             </span>
                             <span className="text-[11.5px] px-1.5 py-0.5 rounded-md surface-elevated text-[var(--text-muted)] font-semibold">
@@ -515,17 +447,17 @@ export function LandingPageClient() {
                           </div>
                         </div>
                       </div>
-                      <span className="text-[11.5px] font-mono px-2 py-0.5 rounded-full pill-jade font-bold shrink-0">
+                      <span className="text-[11.5px] font-mono px-2 py-0.5 rounded-full pill-jade font-semibold shrink-0">
                         範例預覽
                       </span>
                     </div>
 
                     <div className="grid grid-cols-2 gap-2 text-[11.5px]">
-                      <div className="rounded-xl px-3 py-2 surface-elevated border border-[var(--border-subtle)]">
+                      <div className="rounded-[3px] px-3 py-2 surface-elevated border border-[var(--border-subtle)]">
                         <div className="text-[11.5px] text-[var(--text-muted)]">東方看大環境與時機</div>
                         <div className="font-semibold tone-jade mt-0.5">順風推進期</div>
                       </div>
-                      <div className="rounded-xl px-3 py-2 surface-elevated border border-[var(--border-subtle)]">
+                      <div className="rounded-[3px] px-3 py-2 surface-elevated border border-[var(--border-subtle)]">
                         <div className="text-[11.5px] text-[var(--text-muted)]">西方看內心與狀態</div>
                         <div className="font-semibold tone-gold mt-0.5">能量穩定</div>
                       </div>
@@ -559,30 +491,30 @@ export function LandingPageClient() {
                   <span>01 · 從你在意的事開始</span>
                   <SongVermilionChop char="問" />
                 </div>
-                <h2 className="font-serif-editorial text-2xl sm:text-[32px] font-bold tracking-[0.03em] leading-snug text-[var(--text-main)]">
-                  現在最想先看哪一個問題？
+                <h2 className="font-serif-editorial text-2xl sm:text-[32px] font-semibold tracking-[0.03em] leading-snug text-[var(--text-main)]">
+                  三個入口，選一個開始
                 </h2>
               </div>
               <p className="text-xs sm:text-sm text-[var(--text-muted)] max-w-md leading-relaxed">
-                不需要懂任何命理術語。挑一個你此刻最在意的真實問題，直接看白話解析與行動建議。
+                挑一個此刻最在意的問題，直接看白話解析。
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 border-y border-[var(--border-subtle)] divide-y md:divide-y-0">
+            <div className="grid grid-cols-1 md:grid-cols-3 border-y border-[var(--border-subtle)] divide-y md:divide-y-0">
               {GUIDED_SCENARIOS.map((sc, idx) => (
                 <article
                   key={sc.code}
                   className={`group py-7 sm:py-8 flex flex-col justify-between gap-5 transition-colors ${
-                    idx % 2 === 0 ? "md:pr-8 lg:pr-10 md:border-r md:border-[var(--border-subtle)]" : "md:pl-8 lg:pl-10"
-                  } ${idx >= 2 ? "md:border-t md:border-[var(--border-subtle)]" : ""}`}
+                    idx > 0 ? "md:pl-8 md:border-l md:border-[var(--border-subtle)]" : "md:pr-8"
+                  }`}
                 >
                   <div className="space-y-3">
                     <div className="flex items-center gap-2.5 text-[11.5px] font-mono tracking-[0.16em] text-[var(--text-muted)]">
-                      <span className={`font-bold ${sc.toneClass}`}>{sc.code}</span>
+                      <span className={`font-semibold ${sc.toneClass}`}>{sc.code}</span>
                       <span className="opacity-40">/</span>
                       <span>{sc.eyebrow}</span>
                     </div>
-                    <h3 className="font-serif-editorial text-lg sm:text-[20px] font-bold tracking-[0.02em] text-[var(--text-main)] leading-snug">
+                    <h3 className="font-serif-editorial text-lg sm:text-[20px] font-semibold tracking-[0.02em] text-[var(--text-main)] leading-snug">
                       {sc.title}
                     </h3>
                     <p className="text-[13px] sm:text-sm text-[var(--text-secondary)] leading-[1.82] max-w-[46ch]">
@@ -593,7 +525,7 @@ export function LandingPageClient() {
                   <div className="flex items-center gap-5 flex-wrap pt-1">
                     <Link
                       href={sc.primaryHref}
-                      className="text-xs sm:text-[13px] font-bold tone-brand hover:underline underline-offset-4 inline-flex items-center gap-1"
+                      className="text-xs sm:text-[13px] font-semibold tone-brand hover:underline underline-offset-4 inline-flex items-center gap-1"
                     >
                       <span>{sc.primaryLabel}</span>
                       <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -611,10 +543,12 @@ export function LandingPageClient() {
           </div>
 
           {/* Minimalist 3-Step Reading Ritual */}
-          <div className="relative overflow-hidden rounded-2xl p-6 sm:p-8 surface-elevated border border-[var(--border-subtle)] space-y-6">
+          <details className="exhibit-fold">
+            <summary>參觀方式 · 三步讀懂底色與節奏</summary>
+          <div className="relative overflow-hidden rounded-[3px] p-6 sm:p-8 surface-elevated border border-[var(--border-subtle)] space-y-6 mt-3">
             <SongCornerMarks size="sm" />
             <div className="flex items-center justify-between gap-3 flex-wrap">
-              <h3 className="text-base sm:text-lg font-bold tracking-tight text-[var(--text-main)]">
+              <h3 className="text-base sm:text-lg font-semibold tracking-tight text-[var(--text-main)]">
                 三步，讀懂你的底色與節奏
               </h3>
               <span className="text-[11.5px] font-mono tracking-[0.14em] uppercase text-[var(--text-muted)]">
@@ -628,17 +562,18 @@ export function LandingPageClient() {
                   className="space-y-2 border-t border-[var(--border-subtle)] pt-4"
                 >
                   <div className="flex items-baseline gap-2">
-                    <span className="font-mono text-xl font-bold tone-gold">{s.step}</span>
+                    <span className="font-mono text-xl font-semibold tone-gold">{s.step}</span>
                     <span className="text-[11.5px] font-mono tracking-[0.18em] text-[var(--text-muted)]">
                       {s.en}
                     </span>
                   </div>
-                  <h4 className="text-sm font-bold text-[var(--text-main)]">{s.title}</h4>
+                  <h4 className="text-sm font-semibold text-[var(--text-main)]">{s.title}</h4>
                   <p className="text-xs leading-relaxed text-[var(--text-secondary)]">{s.desc}</p>
                 </div>
               ))}
             </div>
           </div>
+          </details>
         </section>
 
         {/* 5. Section 02: Compact Brand Philosophy Bridge (Full Brand Book lives at /brand) */}
@@ -657,16 +592,16 @@ export function LandingPageClient() {
                     「{BRAND_IDENTITY.cisMotto}」
                   </span>
                 </div>
-                <h2 className="font-serif-editorial text-xl sm:text-[28px] font-bold tracking-[0.03em] leading-snug text-[var(--text-main)]">
+                <h2 className="font-serif-editorial text-xl sm:text-[28px] font-semibold tracking-[0.03em] leading-snug text-[var(--text-main)]">
                   為什麼取名為「玄樞」？
                 </h2>
                 <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-[1.85]">
-                  把古老的智慧凝練成現代人看得懂、用得上的生活參考，幫你在變動裡找到屬於自己的中心點——串連東西方十套系統交互驗證，也一步步探索屬於 AI 世代的現代命理學。
+                  玄是深處，樞是軸心。十套系統圍繞一個中心互相印證，幫你在變動裡站穩。
                 </p>
               </div>
               <Link
                 href="/brand"
-                className="btn-secondary btn-tactile px-4.5 py-2.5 rounded-full text-xs font-semibold inline-flex items-center gap-1.5 shrink-0 self-start md:self-auto"
+                className="btn-secondary btn-tactile px-4.5 py-2.5 rounded-[4px] text-xs font-semibold inline-flex items-center gap-1.5 shrink-0 self-start md:self-auto"
               >
                 <span>閱讀品牌故事</span>
                 <ArrowRight className="w-3.5 h-3.5 tone-brand" />
@@ -674,7 +609,9 @@ export function LandingPageClient() {
             </div>
 
             {/* Clean Hairline GENSHU / 玄 / 樞 Etymology Strip */}
-            <div className="grid grid-cols-1 md:grid-cols-3 border-y border-[var(--border-subtle)] divide-y md:divide-y-0 md:divide-x divide-[var(--border-subtle)]">
+            <details className="exhibit-fold">
+              <summary>字源展品 · GENSHU／玄／樞</summary>
+            <div className="grid grid-cols-1 md:grid-cols-3 border-y border-[var(--border-subtle)] divide-y md:divide-y-0 md:divide-x divide-[var(--border-subtle)] mt-2">
               {BRAND_IDENTITY.brandEtymology.items.map((et, idx) => (
                 <div
                   key={et.glyph}
@@ -686,8 +623,8 @@ export function LandingPageClient() {
                     <span
                       className={
                         et.glyph === "GENSHU"
-                          ? "font-display-latin text-xl font-bold tracking-[0.16em] text-[var(--text-main)]"
-                          : "font-serif-editorial text-2xl font-bold text-[var(--text-main)]"
+                          ? "font-display-latin text-xl font-semibold tracking-[0.16em] text-[var(--text-main)]"
+                          : "font-serif-editorial text-2xl font-semibold text-[var(--text-main)]"
                       }
                     >
                       {et.glyph}
@@ -703,6 +640,7 @@ export function LandingPageClient() {
                 </div>
               ))}
             </div>
+            </details>
           </div>
         </section>
 
@@ -717,22 +655,22 @@ export function LandingPageClient() {
                 <span>03 · 全部功能一覽</span>
                 <SongVermilionChop char="器" />
               </div>
-              <h2 className="font-serif-editorial text-2xl sm:text-[32px] font-bold tracking-[0.03em] leading-snug text-[var(--text-main)]">
-                核心入口與完整功能
+              <h2 className="font-serif-editorial text-2xl sm:text-[32px] font-semibold tracking-[0.03em] leading-snug text-[var(--text-main)]">
+                三件主展品，其餘在目錄裡
               </h2>
             </div>
             <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed max-w-md">
-              從活盤看未來 30 天節奏，或從熟悉的八字、紫微、塔羅出發，隨時切換全部專館。
+              先看主展品；二十專館收進下方目錄，展開再挑。
             </p>
           </div>
 
           {/* Flagship Quartet — Song Five-Kiln Same-Kiln Distinct-Glaze Family */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {FLAGSHIP_TRIO.map((item) => (
               <Link
                 key={item.brand}
                 href={item.href}
-                className="relative overflow-hidden group surface-card lift-on-hover rounded-2xl p-6 border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] flex flex-col justify-between gap-5"
+                className="relative overflow-hidden group surface-card lift-on-hover rounded-[3px] p-6 border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] flex flex-col justify-between gap-5"
               >
                 <SongCornerMarks size="sm" />
                 <div className="relative z-10 space-y-3">
@@ -742,11 +680,11 @@ export function LandingPageClient() {
                         <BrandEmblem
                           size={34}
                           kiln={item.kiln}
-                          className="rounded-lg transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+                          className="rounded-[4px] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
                         />
                       </span>
                       <div className="min-w-0">
-                        <div className="font-display-latin text-[11.5px] tracking-[0.16em] font-bold text-[var(--text-main)] truncate">
+                        <div className="font-display-latin text-[11.5px] tracking-[0.16em] font-semibold text-[var(--text-main)] truncate">
                           {item.brand}
                         </div>
                         <div className="text-xs font-serif-editorial text-[var(--text-muted)] tracking-[0.08em] mt-0.5">
@@ -758,7 +696,7 @@ export function LandingPageClient() {
                       {item.tag}
                     </span>
                   </div>
-                  <h3 className="font-serif-editorial text-base font-bold text-[var(--text-main)] group-hover:tone-brand transition-colors">
+                  <h3 className="font-serif-editorial text-base font-semibold text-[var(--text-main)] group-hover:tone-brand transition-colors">
                     {item.title}
                   </h3>
                   <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
@@ -774,7 +712,9 @@ export function LandingPageClient() {
           </div>
 
           {/* Zero-Horizontal-Scroll 6-Layer Interactive Atlas */}
-          <div className="relative overflow-hidden surface-card rounded-2xl p-5 sm:p-7 border border-[var(--border-subtle)] space-y-6">
+          <details className="exhibit-fold">
+            <summary>功能目錄 · 二十專館（六層）</summary>
+          <div className="relative overflow-hidden surface-card rounded-[3px] p-5 sm:p-7 border border-[var(--border-subtle)] space-y-6 mt-3">
             <SongCornerMarks size="sm" />
             <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="六層專館分類">
               {NAV_GROUPS.map((grp, idx) => {
@@ -802,7 +742,7 @@ export function LandingPageClient() {
                         document.getElementById(`landing-layer-tab-${NAV_GROUPS[next].id}`)?.focus();
                       }
                     }}
-                    className={`min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer touch-manipulation btn-tactile ${
+                    className={`min-h-[44px] px-3.5 py-2 rounded-[3px] text-xs font-semibold transition-colors cursor-pointer touch-manipulation btn-tactile ${
                       active
                         ? "btn-imperial"
                         : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -819,10 +759,10 @@ export function LandingPageClient() {
                 <Link
                   key={item.key}
                   href={getPathForTab(item.key)}
-                  className="group surface-elevated rounded-xl p-4 border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] transition-colors flex items-start justify-between gap-3"
+                  className="group surface-elevated rounded-[3px] p-4 border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] transition-colors flex items-start justify-between gap-3"
                 >
                   <div className="space-y-1 min-w-0">
-                    <div className="text-sm font-bold text-[var(--text-main)] group-hover:tone-brand transition-colors">
+                    <div className="text-sm font-semibold text-[var(--text-main)] group-hover:tone-brand transition-colors">
                       {item.label}
                     </div>
                     <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
@@ -834,6 +774,7 @@ export function LandingPageClient() {
               ))}
             </div>
           </div>
+          </details>
         </section>
 
         {/* 7. Section 04: Transparent Pricing Plans */}
@@ -846,91 +787,43 @@ export function LandingPageClient() {
               <div className="eyebrow-editorial">
                 04 · 方案介紹
               </div>
-              <h2 className="font-serif-editorial text-2xl sm:text-[32px] font-bold tracking-[0.03em] leading-snug text-[var(--text-main)]">
-                免費就能體驗核心功能，有需要再升級
+              <h2 className="font-serif-editorial text-2xl sm:text-[32px] font-semibold tracking-[0.03em] leading-snug text-[var(--text-main)]">
+                先免費逛，需要再升級
               </h2>
               <p className="text-xs sm:text-sm text-[var(--text-muted)]">
-                免費版包含個人總覽、基礎排盤、塔羅易經與典籍百科；需要更長的時間軸與深度判讀時，再升級。
+                免費含總覽、排盤、塔羅與百科。完整對照在定價頁。
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              {PRICING_PLANS.map((plan) => {
-                const isHighlight = plan.tier === "pro";
-                return (
-                  <div
-                    key={plan.tier}
-                    className={`rounded-2xl p-6 flex flex-col justify-between gap-6 border ${
-                      isHighlight
-                        ? "surface-card border-[var(--accent-brand)]"
-                        : "surface-card border-[var(--border-subtle)]"
-                    }`}
-                  >
-                    <div className="space-y-4">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-base font-bold text-[var(--text-main)]">
-                          {plan.name}
-                        </span>
-                        {plan.badge && (
-                          <span className="text-[11.5px] px-2.5 py-0.5 rounded-full pill-gold font-semibold">
-                            {plan.badge}
-                          </span>
-                        )}
-                      </div>
-                      <p className="text-xs text-[var(--text-muted)] leading-relaxed">
-                        {plan.tagline}
-                      </p>
-                      <div className="pt-1">
-                        {plan.monthlyPriceTwd === 0 ? (
-                          <div className="font-mono text-3xl font-bold text-[var(--text-main)]">
-                            NT$0
-                            <span className="text-xs font-normal text-[var(--text-muted)] ml-1">
-                              / 永久免費
-                            </span>
-                          </div>
-                        ) : (
-                          <div className="space-y-0.5">
-                            <div className="font-mono text-3xl font-bold text-[var(--text-main)]">
-                              NT${plan.monthlyPriceTwd}
-                              <span className="text-xs font-normal text-[var(--text-muted)] ml-1">
-                                / 月
-                              </span>
-                            </div>
-                            <div className="text-[11.5px] font-mono text-[var(--text-muted)]">
-                              年繳 NT${plan.yearlyPriceTwd.toLocaleString()} / 年 · 約 {plan.monthlyPriceUsd} USD/mo
-                            </div>
-                          </div>
-                        )}
-                      </div>
-                      <ul className="space-y-2 pt-3 border-t border-[var(--border-subtle)]/80">
-                        {plan.highlights.map((hl) => (
-                          <li
-                            key={hl}
-                            className="flex items-start gap-2 text-xs text-[var(--text-secondary)] leading-relaxed"
-                          >
-                            <Check className="w-3.5 h-3.5 tone-jade shrink-0 mt-0.5" />
-                            <span>{hl}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <Link
-                      href="/overview"
-                      className={`w-full py-2.5 rounded-full text-xs font-semibold text-center inline-flex items-center justify-center gap-1.5 btn-tactile ${
-                        isHighlight ? "btn-imperial" : "btn-secondary"
-                      }`}
-                    >
-                      <span>{plan.tier === "free" ? plan.ctaLabel : "登入後查看升級方式"}</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </Link>
-                  </div>
-                );
-              })}
+            <div className="overflow-x-auto rounded-[3px] border border-[var(--border-subtle)]">
+              <table className="w-full min-w-[520px] text-sm border-collapse bg-[var(--bg-card)]">
+                <thead>
+                  <tr className="border-b border-[var(--border-strong)] text-left">
+                    <th className="py-3 px-4 font-serif-editorial font-semibold">方案</th>
+                    <th className="py-3 px-4 font-serif-editorial font-semibold">月繳</th>
+                    <th className="py-3 px-4 font-serif-editorial font-semibold">年繳</th>
+                    <th className="py-3 px-4 font-serif-editorial font-semibold">定位</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {PRICING_PLANS.map((plan) => (
+                    <tr key={plan.tier} className="border-b border-[var(--border-subtle)] last:border-0">
+                      <td className="py-3 px-4 font-medium text-[var(--text-main)]">{plan.name}</td>
+                      <td className="py-3 px-4 font-mono">{plan.monthlyPriceTwd === 0 ? "NT$0" : `NT$${plan.monthlyPriceTwd}`}</td>
+                      <td className="py-3 px-4 font-mono">{plan.yearlyPriceTwd === 0 ? "—" : `NT$${plan.yearlyPriceTwd.toLocaleString()}`}</td>
+                      <td className="py-3 px-4 text-xs text-[var(--text-secondary)] leading-relaxed">{plan.tagline}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
+            <Link href="/pricing" className="inline-flex items-center gap-1.5 text-sm font-medium tone-brand hover:underline underline-offset-4">
+              看完整方案對照與權益
+              <ArrowRight className="w-4 h-4" />
+            </Link>
 
             {/* Dual-Platform Store Subscription Disclosure */}
-            <div className="reading-well rounded-xl border border-[var(--border-subtle)] p-4 text-[11.5px] leading-[1.78] text-[var(--text-muted)] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div className="reading-well rounded-[3px] border border-[var(--border-subtle)] p-4 text-[11.5px] leading-[1.78] text-[var(--text-muted)] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
               <p className="max-w-[70ch]">{SUBSCRIPTION_COMPLIANCE_SUMMARY}</p>
               <div className="flex flex-wrap items-center gap-3 shrink-0 font-semibold">
                 <Link href="/terms#subscriptions" className="tone-brand hover:underline">
@@ -954,7 +847,7 @@ export function LandingPageClient() {
               <div className="eyebrow-editorial">
                 05 · 常見問題
               </div>
-              <h2 className="font-serif-editorial text-2xl sm:text-[32px] font-bold tracking-[0.03em] leading-snug text-[var(--text-main)]">
+              <h2 className="font-serif-editorial text-2xl sm:text-[32px] font-semibold tracking-[0.03em] leading-snug text-[var(--text-main)]">
                 常見問題
               </h2>
             </div>
@@ -992,32 +885,39 @@ export function LandingPageClient() {
               })}
             </div>
 
+            <p className="text-xs text-[var(--text-muted)]">
+              完整問答收在
+              <Link href="/brand#faq" className="tone-brand hover:underline underline-offset-4 mx-1">品牌頁問答廳</Link>
+              ，帳號與訂閱問題見
+              <Link href="/support" className="tone-brand hover:underline underline-offset-4 mx-1">支援中心</Link>。
+            </p>
+
             {/* CIS v7.5 Flagship Celadon-Ground Closing Banner */}
-            <div className="celadon-ground relative overflow-hidden rounded-2xl p-7 sm:p-11 text-center space-y-5">
+            <div className="celadon-ground relative overflow-hidden rounded-[3px] p-7 sm:p-11 text-center space-y-5">
             <SongCornerMarks size="md" className="opacity-70" />
-              <div className="celadon-ground-frame pointer-events-none absolute inset-2.5 rounded-xl" aria-hidden="true" />
+              <div className="celadon-ground-frame pointer-events-none absolute inset-2.5 rounded-[3px]" aria-hidden="true" />
               <CelestialArchivalBackdrop motif="celestial" className="opacity-20" />
               <div className="relative z-10 space-y-5">
               <div className="flex justify-center">
                 <BrandLockup size="sm" variant="celadon-ground" layout="stacked" subtitle="WWW.GENSHU.APP" />
               </div>
-              <h2 className="font-serif-editorial text-2xl sm:text-[32px] font-bold tracking-[0.03em] leading-snug">
-                翻開你的命盤，先看懂今年的節奏
+              <h2 className="font-serif-editorial text-2xl sm:text-[32px] font-semibold tracking-[0.03em] leading-snug">
+                先看懂今年的節奏
               </h2>
               <p className="celadon-ground-muted text-xs sm:text-sm max-w-lg mx-auto leading-relaxed">
-                免註冊、無廣告、資料留存本機。輸入生辰，以天文曆法實算對照東西方本命與年度節奏。
+                免註冊、無廣告、資料留本機。
               </p>
               <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
                 <Link
                   href={hasSavedProfile ? "/overview" : "/onboarding"}
-                  className="btn-on-celadon btn-tactile px-6 py-3 rounded-full text-sm font-bold inline-flex items-center gap-2"
+                  className="btn-on-celadon btn-tactile px-6 py-3 rounded-[4px] text-sm font-semibold inline-flex items-center gap-2"
                 >
                   <span>{hasSavedProfile ? "回到我的命盤" : "開始排盤"}</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
                   href="/tarot"
-                  className="btn-on-celadon-outline btn-tactile px-5 py-3 rounded-full text-sm font-semibold inline-flex items-center gap-1.5"
+                  className="btn-on-celadon-outline btn-tactile px-5 py-3 rounded-[4px] text-sm font-semibold inline-flex items-center gap-1.5"
                 >
                   <Sparkles className="w-4 h-4" style={{ color: "var(--ground-celadon-gold)" }} />
                   <span>先抽一張塔羅</span>
@@ -1033,18 +933,18 @@ export function LandingPageClient() {
       {showMobileDock &&
         portalTarget &&
         createPortal(
-          <div className="md:hidden fixed inset-x-3 bottom-[calc(0.65rem+env(safe-area-inset-bottom))] z-40 px-2.5 py-2 rounded-2xl mobile-dock-glass no-print select-none">
+          <div className="md:hidden fixed inset-x-3 bottom-[calc(0.65rem+env(safe-area-inset-bottom))] z-40 px-2.5 py-2 rounded-[3px] mobile-dock-glass no-print select-none">
             <div className="flex items-center gap-2 max-w-md mx-auto">
               <Link
                 href={hasSavedProfile ? "/overview" : "/onboarding"}
-                className="flex-1 btn-imperial btn-tactile py-2.5 rounded-full text-xs font-semibold inline-flex items-center justify-center gap-1.5"
+                className="flex-1 btn-imperial btn-tactile py-2.5 rounded-[4px] text-xs font-semibold inline-flex items-center justify-center gap-1.5"
               >
                 <span>{hasSavedProfile ? "回到我的命盤" : "開始排盤"}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
               <Link
                 href="/home"
-                className="btn-secondary btn-tactile px-3 py-2.5 rounded-full text-xs font-semibold inline-flex items-center justify-center gap-1 shrink-0"
+                className="btn-secondary btn-tactile px-3 py-2.5 rounded-[4px] text-xs font-semibold inline-flex items-center justify-center gap-1 shrink-0"
               >
                 <Home className="w-3.5 h-3.5 tone-brand" />
                 <span>APP 首頁</span>
@@ -1055,7 +955,7 @@ export function LandingPageClient() {
         )}
 
       {/* Minimal Architectural Footer */}
-      <footer className="py-8 pb-10 md:pb-8">
+      <footer className="py-8 pb-28 md:pb-8">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 mb-6">
           <SongColophonRule compact />
         </div>

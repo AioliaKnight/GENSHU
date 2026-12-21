@@ -283,14 +283,14 @@ export function RelatedModulesStrip({ activeTab, onNavigate }: RelatedModulesStr
   return (
     <section
       aria-label="相關系統導覽與比較"
-      className="surface-card rounded-xl border border-[var(--border-subtle)] p-3.5 sm:p-5 space-y-3 sm:space-y-3.5 mt-5 sm:mt-6 no-print"
+      className="surface-card rounded-[3px] border border-[var(--border-subtle)] p-3.5 sm:p-5 space-y-3 sm:space-y-3.5 mt-5 sm:mt-6 no-print"
     >
       <div className="space-y-1 pb-2 sm:pb-2.5 border-b border-[var(--border-subtle)]/75">
         <h3 className="font-serif-editorial font-bold text-[14px] sm:text-base text-[var(--text-main)] leading-snug">
           <span className="sm:hidden">延伸閱讀與下一步建議</span>
           <span className="hidden sm:inline">{spec.comparisonTitle}</span>
         </h3>
-        <div className="hidden sm:flex items-center gap-1.5 text-[11px] font-mono tracking-[0.06em] text-[var(--text-muted)]">
+        <div className="hidden sm:flex items-center gap-1.5 text-[11.5px] font-mono tracking-[0.06em] text-[var(--text-muted)]">
           <Scale className="w-3 h-3 tone-brand shrink-0" />
           <span>{spec.eyebrow}</span>
         </div>
@@ -298,7 +298,7 @@ export function RelatedModulesStrip({ activeTab, onNavigate }: RelatedModulesStr
 
       {/* Peak-End Protective Takeaway (Ethical Loss-Aversion Guardrail) */}
       {(spec.guardrail || DEFAULT_GUARDRAIL[activeTab]) && (
-        <div className="reading-well-accent rounded-lg px-3 py-2 sm:px-3.5 sm:py-2.5 text-[12px] sm:text-[13px] leading-[1.68] sm:leading-[1.74] flex items-start gap-2 sm:gap-2.5">
+        <div className="reading-well-accent rounded-[4px] px-3 py-2 sm:px-3.5 sm:py-2.5 text-[12px] sm:text-[13px] leading-[1.68] sm:leading-[1.74] flex items-start gap-2 sm:gap-2.5">
           <ShieldAlert className="w-4 h-4 tone-brand shrink-0 mt-0.5" />
           <div className="space-y-0.5 min-w-0">
             <span className="font-semibold text-[var(--text-main)] mr-1">本卷提醒：</span>
@@ -322,7 +322,7 @@ export function RelatedModulesStrip({ activeTab, onNavigate }: RelatedModulesStr
               key={item.target}
               type="button"
               onClick={() => onNavigate(item.target)}
-              className={`group text-left rounded-xl p-3 sm:p-3.5 border cursor-pointer touch-manipulation btn-tactile flex flex-col justify-between gap-1.5 sm:gap-2 ${
+              className={`group text-left rounded-[3px] p-3 sm:p-3.5 border cursor-pointer touch-manipulation btn-tactile flex flex-col justify-between gap-1.5 sm:gap-2 ${
                 isPrimaryNext
                   ? "col-span-2 sm:col-span-1 bg-[var(--accent-brand-bg)] border-[var(--accent-brand)]/45 hover:border-[var(--accent-brand)]"
                   : "col-span-1 surface-elevated border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
@@ -350,7 +350,7 @@ export function RelatedModulesStrip({ activeTab, onNavigate }: RelatedModulesStr
                   <ArrowUpRight className="w-3.5 h-3.5 text-[var(--text-muted)] group-hover:text-[var(--accent-brand)] transition-colors" />
                 </span>
               </div>
-              <p className={`text-[11px] sm:text-[11.5px] leading-snug sm:leading-relaxed text-[var(--text-secondary)] ${isPrimaryNext ? "" : "line-clamp-2 sm:line-clamp-none"}`}>
+              <p className={`text-[11.5px] sm:text-[11.5px] leading-snug sm:leading-relaxed text-[var(--text-secondary)] ${isPrimaryNext ? "" : "line-clamp-2 sm:line-clamp-none"}`}>
                 {item.reason}
               </p>
             </button>

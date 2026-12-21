@@ -763,7 +763,7 @@ export function CompanionDockCard({
   return (
     <section
       aria-label="書房靈獸陪伴閣"
-      className="relative overflow-hidden surface-card rounded-2xl border border-[var(--border-subtle)] p-4 sm:p-5 space-y-3.5"
+      className="relative overflow-hidden surface-card rounded-[3px] border border-[var(--border-subtle)] p-4 sm:p-5 space-y-3.5"
     >
       <SongCornerMarks size="sm" />
       {/* Header: Title + Individual Mascot Level Pill + Switcher with Per-Mascot Levels + Dossier & Help */}
@@ -811,7 +811,7 @@ export function CompanionDockCard({
 
         <div className="flex items-center gap-1.5 flex-wrap">
           {/* Mascot Trio Switcher with Individual Live Levels */}
-          <div className="inline-flex items-center gap-1 p-0.5 rounded-xl surface-elevated border border-[var(--border-subtle)]">
+          <div className="inline-flex items-center gap-1 p-0.5 rounded-[3px] surface-elevated border border-[var(--border-subtle)]">
             {MASCOT_ORDER.map((id) => {
               const spec = GENSHU_MASCOT_TRIO[id];
               const isSelected = id === activeMascot;
@@ -821,7 +821,7 @@ export function CompanionDockCard({
                   key={id}
                   type="button"
                   onClick={() => onSelectMascot(id)}
-                  className={`px-2 py-1 rounded-lg text-[11.5px] font-serif-editorial inline-flex items-center gap-1 transition-colors cursor-pointer ${
+                  className={`px-2 py-1 rounded-[4px] text-[11.5px] font-serif-editorial inline-flex items-center gap-1 transition-colors cursor-pointer ${
                     isSelected
                       ? "bg-[var(--accent-brand)] text-white font-bold"
                       : "text-[var(--text-secondary)] hover:text-[var(--text-main)]"
@@ -849,7 +849,7 @@ export function CompanionDockCard({
               setShowHelp(false);
             }}
             aria-expanded={showDossier}
-            className={`px-2 py-1 rounded-xl border text-xs font-serif-editorial inline-flex items-center gap-1 transition-colors cursor-pointer ${
+            className={`px-2 py-1 rounded-[3px] border text-xs font-serif-editorial inline-flex items-center gap-1 transition-colors cursor-pointer ${
               showDossier
                 ? "pill-gold border-[var(--accent-gold)]/60 font-bold"
                 : "surface-elevated border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-main)]"
@@ -868,7 +868,7 @@ export function CompanionDockCard({
             }}
             aria-expanded={showHelp}
             title="靈獸系統玩法與規則說明"
-            className={`px-2 py-1 rounded-xl border text-xs font-serif-editorial inline-flex items-center gap-1 transition-colors cursor-pointer ${
+            className={`px-2 py-1 rounded-[3px] border text-xs font-serif-editorial inline-flex items-center gap-1 transition-colors cursor-pointer ${
               showHelp
                 ? "pill-brand border-[var(--accent-brand)]/60 font-bold"
                 : "surface-elevated border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-main)]"
@@ -890,7 +890,7 @@ export function CompanionDockCard({
             transition={{ duration: 0.24, ease: SONG_EASE }}
             className="overflow-hidden"
           >
-            <div className="rounded-xl surface-elevated border border-[var(--accent-brand)]/40 p-3.5 space-y-2.5 text-[11.5px]">
+            <div className="rounded-[3px] surface-elevated border border-[var(--accent-brand)]/40 p-3.5 space-y-2.5 text-[11.5px]">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <img
@@ -911,7 +911,7 @@ export function CompanionDockCard({
                 </button>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <div className="rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)] p-3 space-y-1">
+                <div className="rounded-[4px] bg-[var(--bg-card)] border border-[var(--border-subtle)] p-3 space-y-1">
                   <p className="font-serif-editorial font-bold text-[var(--text-main)]">
                     各自陪伴・獨立默契
                   </p>
@@ -919,7 +919,7 @@ export function CompanionDockCard({
                     玄小狐、樞小鶴與窯小猊各自累積默契與稱號，也各有拿手的日常互動彩蛋。
                   </p>
                 </div>
-                <div className="rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)] p-3 space-y-1">
+                <div className="rounded-[4px] bg-[var(--bg-card)] border border-[var(--border-subtle)] p-3 space-y-1">
                   <p className="font-serif-editorial font-bold text-[var(--text-main)]">
                     摸摸頭與日常互動
                   </p>
@@ -927,7 +927,7 @@ export function CompanionDockCard({
                     輕點靈獸或「摸摸頭」可觸發害羞反應；餵點心、聽笑話與抽一言籤都能陪你放鬆片刻。
                   </p>
                 </div>
-                <div className="rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)] p-3 space-y-1">
+                <div className="rounded-[4px] bg-[var(--bg-card)] border border-[var(--border-subtle)] p-3 space-y-1">
                   <p className="font-serif-editorial font-bold text-[var(--text-main)]">
                     閒聊話匣與三靈小劇場
                   </p>
@@ -935,7 +935,7 @@ export function CompanionDockCard({
                     隨時打開「閒聊話匣」和當值靈獸說說話，或在「三靈小劇場」看牠們互相吐槽與暖心鬥嘴。
                   </p>
                 </div>
-                <div className="rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)] p-3 space-y-1">
+                <div className="rounded-[4px] bg-[var(--bg-card)] border border-[var(--border-subtle)] p-3 space-y-1">
                   <p className="font-serif-editorial font-bold text-[var(--text-main)]">
                     每日定心與默契成長
                   </p>
@@ -959,9 +959,9 @@ export function CompanionDockCard({
             transition={{ duration: 0.24, ease: SONG_EASE }}
             className="overflow-hidden"
           >
-            <div className="rounded-xl surface-elevated border border-[var(--accent-brand)]/35 p-3.5 space-y-3 text-[11.5px]">
+            <div className="rounded-[3px] surface-elevated border border-[var(--accent-brand)]/35 p-3.5 space-y-3 text-[11.5px]">
               {/* Trio Resonance Summary Bar */}
-              <div className="rounded-lg bg-[var(--bg-card)] border border-[var(--accent-gold)]/45 px-2.5 py-2 flex flex-wrap items-center justify-between gap-2">
+              <div className="rounded-[4px] bg-[var(--bg-card)] border border-[var(--accent-gold)]/45 px-2.5 py-2 flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-1.5 min-w-0">
                   <span className="px-1.5 py-0.5 rounded pill-gold text-[11.5px] font-mono font-bold shrink-0">
                     三靈共鳴 Lv.{trioResonance.totalLevel}/{trioResonance.maxTotalLevel}
@@ -989,7 +989,7 @@ export function CompanionDockCard({
                       key={id}
                       type="button"
                       onClick={() => onSelectMascot(id)}
-                      className={`rounded-lg border px-2 py-1.5 text-left transition-colors cursor-pointer ${
+                      className={`rounded-[4px] border px-2 py-1.5 text-left transition-colors cursor-pointer ${
                         isCur
                           ? "bg-[var(--bg-card)] border-[var(--accent-brand)]/60"
                           : "bg-[var(--bg-card)]/60 border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
@@ -1039,7 +1039,7 @@ export function CompanionDockCard({
                   return (
                     <div
                       key={t.level}
-                      className={`rounded-lg border px-2.5 py-2 transition-colors ${
+                      className={`rounded-[4px] border px-2.5 py-2 transition-colors ${
                         isCurrent
                           ? "bg-[var(--bg-card)] border-[var(--accent-brand)]/55"
                           : unlocked
@@ -1093,7 +1093,7 @@ export function CompanionDockCard({
             transition={{ duration: 0.24, ease: SONG_EASE }}
             className="overflow-hidden"
           >
-            <div className="rounded-xl surface-elevated border border-[var(--accent-gold)]/35 p-3.5 space-y-2.5 text-[11.5px]">
+            <div className="rounded-[3px] surface-elevated border border-[var(--accent-gold)]/35 p-3.5 space-y-2.5 text-[11.5px]">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <span className="font-serif-editorial font-bold text-[var(--text-main)] text-xs">
@@ -1164,7 +1164,7 @@ export function CompanionDockCard({
               )}
 
               {tier.level >= 5 ? (
-                <div className="rounded-lg bg-[var(--bg-card)] border border-[var(--accent-gold)]/45 p-2.5 text-[11.5px] text-[var(--text-secondary)] leading-relaxed">
+                <div className="rounded-[4px] bg-[var(--bg-card)] border border-[var(--accent-gold)]/45 p-2.5 text-[11.5px] text-[var(--text-secondary)] leading-relaxed">
                   <span className="font-serif-editorial font-bold tone-gold block mb-0.5">
                     {tier.title} · 給你的心底話
                   </span>
@@ -1196,7 +1196,7 @@ export function CompanionDockCard({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={prefersReduced ? undefined : { opacity: 0, y: -4, scale: 0.97 }}
             transition={{ duration: 0.28, ease: SONG_EASE }}
-            className="rounded-xl pill-gold border border-[var(--accent-gold)]/65 px-3.5 py-2.5 flex items-start justify-between gap-2.5"
+            className="rounded-[3px] pill-gold border border-[var(--accent-gold)]/65 px-3.5 py-2.5 flex items-start justify-between gap-2.5"
           >
             <div className="flex items-start gap-2.5 min-w-0">
               <img
@@ -1228,7 +1228,7 @@ export function CompanionDockCard({
       {/* Contextual Occasion Ribbon (Birthday / Holiday / Solar Term / Life Scenario) */}
       {activeOccasion && (
         <div
-          className={`rounded-xl border px-3 py-2 flex items-center justify-between gap-2.5 ${
+          className={`rounded-[3px] border px-3 py-2 flex items-center justify-between gap-2.5 ${
             activeOccasion.tone === "cinnabar"
               ? "pill-cinnabar border-[var(--accent-cinnabar)]/55"
               : activeOccasion.tone === "gold"
@@ -1238,7 +1238,7 @@ export function CompanionDockCard({
         >
           <div className="flex items-center gap-2 min-w-0">
             <span
-              className={`px-1.5 py-0.5 rounded-md text-[10.5px] font-serif-editorial font-bold shrink-0 ${
+              className={`px-1.5 py-0.5 rounded-md text-[11.5px] font-serif-editorial font-bold shrink-0 ${
                 activeOccasion.tone === "cinnabar"
                   ? "bg-[var(--accent-cinnabar)] text-white"
                   : activeOccasion.tone === "gold"
@@ -1261,7 +1261,7 @@ export function CompanionDockCard({
           <button
             type="button"
             onClick={handleOccasionInteract}
-            className={`px-2.5 py-1 rounded-lg text-[11.5px] font-serif-editorial font-bold inline-flex items-center gap-1 transition-opacity hover:opacity-90 cursor-pointer shrink-0 ${
+            className={`px-2.5 py-1 rounded-[4px] text-[11.5px] font-serif-editorial font-bold inline-flex items-center gap-1 transition-opacity hover:opacity-90 cursor-pointer shrink-0 ${
               activeOccasion.bonusXp > 0 && !dailyQuota.occasionBonusClaimed
                 ? "bg-[var(--accent-cinnabar)] text-white"
                 : "bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-main)]"
@@ -1280,7 +1280,7 @@ export function CompanionDockCard({
       )}
 
             {/* Mascot Multi-Pose Stage (10 Poses incl. Inspire & Blush Combo + Heart Burst Engine + Lv.4 Orbital Aura) + Live Speech Bubble */}
-      <div className="flex items-start gap-3.5 rounded-xl surface-elevated border border-[var(--border-subtle)] p-3.5">
+      <div className="flex items-start gap-3.5 rounded-[3px] surface-elevated border border-[var(--border-subtle)] p-3.5">
         <div className="relative shrink-0">
           {/* Lv.4+ Unlocked Song-Kiln Rotating Star-Orbit Aura Ring */}
           {tier.level >= 4 && (
@@ -1326,7 +1326,7 @@ export function CompanionDockCard({
             type="button"
             onClick={handlePet}
             aria-label={`摸摸${mascot.nameZh}（連點可觸發心動連擊）`}
-            className="relative z-10 w-16 h-16 sm:w-[76px] sm:h-[76px] flex items-center justify-center cursor-pointer select-none touch-manipulation [-webkit-tap-highlight-color:transparent] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-cinnabar)] rounded-2xl"
+            className="relative z-10 w-16 h-16 sm:w-[76px] sm:h-[76px] flex items-center justify-center cursor-pointer select-none touch-manipulation [-webkit-tap-highlight-color:transparent] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-cinnabar)] rounded-[3px]"
           >
             <m.img
               src={activeSpriteSrc}
@@ -1461,7 +1461,7 @@ export function CompanionDockCard({
           type="button"
           whileTap={prefersReduced ? undefined : { scale: 0.92 }}
           onClick={handlePet}
-          className={`relative overflow-visible rounded-xl border py-2 px-1 flex flex-col items-center gap-0.5 cursor-pointer transition-all touch-manipulation [-webkit-tap-highlight-color:transparent] ${
+          className={`relative overflow-visible rounded-[3px] border py-2 px-1 flex flex-col items-center gap-0.5 cursor-pointer transition-all touch-manipulation [-webkit-tap-highlight-color:transparent] ${
             comboCount >= 3
               ? "pill-cinnabar border-[var(--accent-cinnabar)]/75"
               : comboCount >= 1
@@ -1497,7 +1497,7 @@ export function CompanionDockCard({
           whileTap={prefersReduced ? undefined : { scale: 0.94 }}
           onClick={handleFeedSnack}
           title={`請${mascot.nameZh}吃${favoriteSnack.name}`}
-          className={`rounded-xl surface-elevated border py-2 px-1 flex flex-col items-center gap-0.5 cursor-pointer transition-colors ${
+          className={`rounded-[3px] surface-elevated border py-2 px-1 flex flex-col items-center gap-0.5 cursor-pointer transition-colors ${
             snackLeft === 0
               ? "border-[var(--border-subtle)] opacity-70"
               : "border-[var(--border-subtle)] hover:border-[var(--accent-gold)]/70"
@@ -1520,7 +1520,7 @@ export function CompanionDockCard({
           type="button"
           whileTap={prefersReduced ? undefined : { scale: 0.94 }}
           onClick={handleJoke}
-          className={`rounded-xl surface-elevated border py-2 px-1 flex flex-col items-center gap-0.5 cursor-pointer transition-colors ${
+          className={`rounded-[3px] surface-elevated border py-2 px-1 flex flex-col items-center gap-0.5 cursor-pointer transition-colors ${
             jokeLeft === 0
               ? "border-[var(--border-subtle)] opacity-70"
               : "border-[var(--border-subtle)] hover:border-[var(--accent-gold)]/70"
@@ -1539,7 +1539,7 @@ export function CompanionDockCard({
           type="button"
           whileTap={prefersReduced ? undefined : { scale: 0.94 }}
           onClick={handleDrawSlip}
-          className={`rounded-xl surface-elevated border py-2 px-1 flex flex-col items-center gap-0.5 cursor-pointer transition-colors ${
+          className={`rounded-[3px] surface-elevated border py-2 px-1 flex flex-col items-center gap-0.5 cursor-pointer transition-colors ${
             slipLeft === 0
               ? "border-[var(--border-subtle)] opacity-70"
               : "border-[var(--border-subtle)] hover:border-[var(--accent-brand)]"
@@ -1558,7 +1558,7 @@ export function CompanionDockCard({
           type="button"
           whileTap={prefersReduced ? undefined : { scale: 0.94 }}
           onClick={onOpenSettlingRitual}
-          className={`rounded-xl border py-2 px-1 flex flex-col items-center gap-0.5 cursor-pointer transition-colors ${
+          className={`rounded-[3px] border py-2 px-1 flex flex-col items-center gap-0.5 cursor-pointer transition-colors ${
             sealedToday
               ? "pill-cinnabar border-[var(--accent-cinnabar)]/50"
               : "surface-elevated border-[var(--border-strong)] hover:border-[var(--accent-brand)]"
@@ -1579,7 +1579,7 @@ export function CompanionDockCard({
         <button
           type="button"
           onClick={handleCasualChat}
-          className="rounded-xl border px-3 py-2 flex items-center justify-center gap-1.5 transition-colors cursor-pointer surface-elevated border-[var(--accent-gold)]/45 hover:border-[var(--accent-gold)] touch-manipulation"
+          className="rounded-[3px] border px-3 py-2 flex items-center justify-center gap-1.5 transition-colors cursor-pointer surface-elevated border-[var(--accent-gold)]/45 hover:border-[var(--accent-gold)] touch-manipulation"
         >
           <MessageCircle className="w-3.5 h-3.5 tone-gold shrink-0" />
           <span className="text-xs font-serif-editorial font-bold text-[var(--text-main)] truncate">
@@ -1591,7 +1591,7 @@ export function CompanionDockCard({
           type="button"
           onClick={() => handlePlayTrioSkit()}
           aria-expanded={Boolean(activeSkit)}
-          className={`rounded-xl border px-3 py-2 flex items-center justify-center gap-1.5 transition-colors cursor-pointer touch-manipulation ${
+          className={`rounded-[3px] border px-3 py-2 flex items-center justify-center gap-1.5 transition-colors cursor-pointer touch-manipulation ${
             activeSkit
               ? "pill-brand border-[var(--accent-brand)]/70"
               : "surface-elevated border-[var(--accent-brand)]/40 hover:border-[var(--accent-brand)]"
@@ -1606,7 +1606,7 @@ export function CompanionDockCard({
         <button
           type="button"
           onClick={handleDrawTalisman}
-          className={`rounded-xl border px-2.5 py-1.5 flex items-center justify-between gap-1.5 text-left transition-colors cursor-pointer ${
+          className={`rounded-[3px] border px-2.5 py-1.5 flex items-center justify-between gap-1.5 text-left transition-colors cursor-pointer ${
             tier.level >= 4
               ? "surface-elevated border-[var(--accent-cinnabar)]/45 hover:border-[var(--accent-cinnabar)]"
               : "surface-elevated border-[var(--border-subtle)] opacity-70"
@@ -1626,7 +1626,7 @@ export function CompanionDockCard({
         <button
           type="button"
           onClick={handleReadLevelFiveWhisper}
-          className={`rounded-xl border px-2.5 py-1.5 flex items-center justify-between gap-1.5 text-left transition-colors cursor-pointer ${
+          className={`rounded-[3px] border px-2.5 py-1.5 flex items-center justify-between gap-1.5 text-left transition-colors cursor-pointer ${
             tier.level >= 5
               ? "pill-gold border-[var(--accent-gold)]/55"
               : "surface-elevated border-[var(--border-subtle)] opacity-70"
@@ -1655,7 +1655,7 @@ export function CompanionDockCard({
             transition={{ duration: 0.26, ease: SONG_EASE }}
             className="overflow-hidden"
           >
-            <div className="rounded-xl surface-elevated border border-[var(--accent-brand)]/45 p-3.5 space-y-2.5">
+            <div className="rounded-[3px] surface-elevated border border-[var(--accent-brand)]/45 p-3.5 space-y-2.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-1.5 min-w-0">
                   <span className="px-2 py-0.5 rounded-md pill-brand text-[11.5px] font-serif-editorial font-bold shrink-0">
@@ -1714,7 +1714,7 @@ export function CompanionDockCard({
                       initial={prefersReduced ? false : { opacity: 0, x: -6 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ duration: 0.22, delay: prefersReduced ? 0 : idx * 0.08, ease: SONG_EASE }}
-                      className="flex items-start gap-2.5 text-xs sm:text-[13px] rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)] px-3 py-2.5"
+                      className="flex items-start gap-2.5 text-xs sm:text-[13px] rounded-[3px] bg-[var(--bg-card)] border border-[var(--border-subtle)] px-3 py-2.5"
                     >
                       <img
                         src={sp.avatarSrc}
@@ -1746,7 +1746,7 @@ export function CompanionDockCard({
             transition={{ duration: 0.28, ease: SONG_EASE }}
             className="overflow-hidden"
           >
-            <div className="rounded-xl surface-elevated border border-[var(--accent-cinnabar)]/45 px-3.5 py-2.5 flex items-start gap-3">
+            <div className="rounded-[3px] surface-elevated border border-[var(--accent-cinnabar)]/45 px-3.5 py-2.5 flex items-start gap-3">
               <img
                 src="/mascot/emblems/celestial-scroll-seal.svg"
                 alt=""
@@ -1785,7 +1785,7 @@ export function CompanionDockCard({
             transition={{ duration: 0.28, ease: SONG_EASE }}
             className="overflow-hidden"
           >
-            <div className="rounded-xl surface-elevated border border-[var(--accent-gold)]/45 px-3.5 py-2.5 flex items-start gap-3">
+            <div className="rounded-[3px] surface-elevated border border-[var(--accent-gold)]/45 px-3.5 py-2.5 flex items-start gap-3">
               <div className="shrink-0 flex flex-col items-center gap-1">
                 <img
                   src="/mascot/emblems/fortune-tube-gold.svg"
@@ -1845,7 +1845,7 @@ export function CompanionDockCard({
       </div>
 
       {/* Daily Study Bond Quota & Full-Day Status Micro Bar */}
-      <div className="rounded-xl surface-elevated border border-[var(--border-subtle)] px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div className="rounded-[3px] surface-elevated border border-[var(--border-subtle)] px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
         <div className="flex items-center gap-2 min-w-0">
           <img
             src="/mascot/emblems/study-tea-cup.svg"
@@ -1937,14 +1937,14 @@ export function CompanionDockCard({
         <button
           type="button"
           onClick={() => onOpenAchievements("achievements")}
-          className="px-2.5 py-1 rounded-xl pill-gold border border-[var(--accent-gold)]/50 hover:border-[var(--accent-gold)] text-[11.5px] font-serif-editorial font-bold inline-flex items-center gap-1 cursor-pointer transition-colors shrink-0"
+          className="px-2.5 py-1 rounded-[3px] pill-gold border border-[var(--accent-gold)]/50 hover:border-[var(--accent-gold)] text-[11.5px] font-serif-editorial font-bold inline-flex items-center gap-1 cursor-pointer transition-colors shrink-0"
         >
           <Award className="w-3.5 h-3.5" />
           <span>
             打卡與成就 ({unlockedAchievementCount}/{totalAchievementCount})
           </span>
           {unclaimedAchievementCount > 0 && (
-            <span className="px-1.5 py-0.5 rounded-full bg-[var(--accent-cinnabar)] text-white text-[10px] font-mono font-bold leading-none">
+            <span className="px-1.5 py-0.5 rounded-full bg-[var(--accent-cinnabar)] text-white text-[11.5px] font-mono font-bold leading-none">
               待領 {unclaimedAchievementCount}
             </span>
           )}

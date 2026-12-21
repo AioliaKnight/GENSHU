@@ -119,14 +119,14 @@ export function BaziNameologyTab({
   );
 
   return (
-    <section className="surface-card rounded-xl p-5 sm:p-6 space-y-5">
+    <section className="surface-card rounded-[3px] p-5 sm:p-6 space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border-subtle)]">
         <div>
           <h3 className="font-serif-editorial text-lg font-bold flex items-center gap-2 flex-wrap">
             <Type className="w-4 h-4 tone-indigo" />
             <span>康熙五格姓名學深度剖析 × 八字補運選字（{nameology.analyzedName}）</span>
             {nameology.normalizedTraditionalName && (
-              <span className="text-[11px] px-2 py-0.5 rounded-full pill-indigo font-semibold">
+              <span className="text-[11.5px] px-2 py-0.5 rounded-full pill-indigo font-semibold">
                 康熙繁體正字：{nameology.normalizedTraditionalName}
               </span>
             )}
@@ -136,7 +136,7 @@ export function BaziNameologyTab({
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex rounded-lg p-0.5 segmented-track text-[11px]">
+          <div className="inline-flex rounded-[4px] p-0.5 segmented-track text-[11.5px]">
             {(
               [
                 ["auto", "自動"],
@@ -177,7 +177,7 @@ export function BaziNameologyTab({
 
       {/* One-to-Many Ambiguous Simplified->Traditional Selector */}
       {nameology.ambiguousChars && nameology.ambiguousChars.length > 0 && (
-        <div className="reading-well-accent rounded-xl p-3.5 space-y-2 text-xs">
+        <div className="reading-well-accent rounded-[3px] p-3.5 space-y-2 text-xs">
           <div className="font-bold tone-brand">
             一簡多繁／同形異字正字切換（點選即重算康熙五格與三才）
           </div>
@@ -197,7 +197,7 @@ export function BaziNameologyTab({
                     onClick={() =>
                       setCharOverrides((prev) => ({ ...prev, [amb.inputChar]: alt.char }))
                     }
-                    className={`min-h-[34px] px-2.5 py-1 rounded-lg text-[11px] font-bold cursor-pointer touch-manipulation border ${
+                    className={`min-h-[34px] px-2.5 py-1 rounded-[4px] text-[11.5px] font-bold cursor-pointer touch-manipulation border ${
                       amb.chosenTrad === alt.char
                         ? "btn-imperial"
                         : "surface-card border-[var(--border-subtle)] text-[var(--text-secondary)]"
@@ -217,7 +217,7 @@ export function BaziNameologyTab({
         <div className="space-y-3">
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
             {nameology.charBreakdown.map((c, idx) => (
-              <div key={`${c.char}-${idx}`} className="surface-elevated rounded-xl p-3 border border-[var(--border-subtle)] space-y-1">
+              <div key={`${c.char}-${idx}`} className="surface-elevated rounded-[3px] p-3 border border-[var(--border-subtle)] space-y-1">
                 <div className="flex items-center justify-between gap-1">
                   <span className="font-serif-editorial text-lg font-bold text-[var(--text-main)]">
                     {c.char}
@@ -238,12 +238,12 @@ export function BaziNameologyTab({
           </div>
 
           {nameology.elementDistribution && (
-            <div className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-2 text-xs">
+            <div className="surface-elevated rounded-[3px] p-3.5 border border-[var(--border-subtle)] space-y-2 text-xs">
               <div className="flex flex-wrap items-center justify-between gap-1">
                 <span className="font-bold text-[var(--text-main)]">
                   姓名雙軸五行分佈（單字字義 × 五格數理）
                 </span>
-                <span className="text-[11px] text-[var(--text-muted)]">
+                <span className="text-[11.5px] text-[var(--text-muted)]">
                   喜用：{dayMaster.xiYong.join("、")} ｜ 忌神：{dayMaster.jiShen.join("、")}
                 </span>
               </div>
@@ -253,7 +253,7 @@ export function BaziNameologyTab({
                   const isXi = dayMaster.xiYong.includes(el);
                   const isJi = dayMaster.jiShen.includes(el);
                   return (
-                    <div key={el} className="surface-card rounded-lg p-2 text-center space-y-1 border border-[var(--border-subtle)]">
+                    <div key={el} className="surface-card rounded-[4px] p-2 text-center space-y-1 border border-[var(--border-subtle)]">
                       <div className="flex items-center justify-center gap-1">
                         <span className={`px-1.5 py-0.5 rounded text-[11.5px] font-bold ${EL_COLOR[el]}`}>{el}</span>
                         {isXi && <span className="text-[11.5px] font-bold tone-jade">喜</span>}
@@ -268,7 +268,7 @@ export function BaziNameologyTab({
                 })}
               </div>
               {nameology.wuxingMethodNote && (
-                <p className="text-[11px] text-[var(--text-muted)]">{nameology.wuxingMethodNote}</p>
+                <p className="text-[11.5px] text-[var(--text-muted)]">{nameology.wuxingMethodNote}</p>
               )}
             </div>
           )}
@@ -277,13 +277,13 @@ export function BaziNameologyTab({
 
       {/* Transparent 4-Pillar 100-Point Nameology Score Breakdown */}
       {nameology.scoreBreakdown && nameology.scoreBreakdown.length > 0 && (
-        <div className="surface-elevated rounded-xl p-4 space-y-3 border border-[var(--border-subtle)]">
+        <div className="surface-elevated rounded-[3px] p-4 space-y-3 border border-[var(--border-subtle)]">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="text-xs font-bold tone-gold flex items-center gap-1.5">
               <Award className="w-3.5 h-3.5" />
               <span>姓名四維百分配分核帳（公開透明・天格祖姓不扣分）</span>
             </div>
-            <span className="text-[11px] font-mono text-[var(--text-muted)]">
+            <span className="text-[11.5px] font-mono text-[var(--text-muted)]">
               合計 <strong className="tone-cinnabar text-xs">{nameology.baziMatchScore}</strong> / 100 分
             </span>
           </div>
@@ -294,7 +294,7 @@ export function BaziNameologyTab({
               return (
                 <div
                   key={pillar.key}
-                  className="surface-card rounded-xl p-3 space-y-1.5 border border-[var(--border-subtle)]/80"
+                  className="surface-card rounded-[3px] p-3 space-y-1.5 border border-[var(--border-subtle)]/80"
                 >
                   <div className="flex items-center justify-between gap-1 text-xs">
                     <span className="font-bold text-[var(--text-main)]">{pillar.label}</span>
@@ -325,7 +325,7 @@ export function BaziNameologyTab({
       {/* Animated Visual SanCai Flow Diagram (天格 → 人格 → 地格) */}
       {nameology.sanCaiFlow && (
         <div
-          className={`surface-elevated rounded-xl p-4 space-y-3.5 border-l-2 ${
+          className={`surface-elevated rounded-[3px] p-4 space-y-3.5 border-l-2 ${
             nameology.sanCaiFlow.grade === "上吉連生"
               ? "border-[var(--accent-jade)]"
               : nameology.sanCaiFlow.grade === "磨練相克"
@@ -340,7 +340,7 @@ export function BaziNameologyTab({
                 {nameology.sanCaiFlow.relation}
               </span>
             </div>
-            <span className={`text-[11px] px-2.5 py-0.5 rounded-full font-bold ${sanCaiBadgeClass}`}>
+            <span className={`text-[11.5px] px-2.5 py-0.5 rounded-full font-bold ${sanCaiBadgeClass}`}>
               {nameology.sanCaiFlow.classicalLuck ? `${nameology.sanCaiFlow.classicalLuck}・` : ""}
               {nameology.sanCaiFlow.grade}
             </span>
@@ -356,7 +356,7 @@ export function BaziNameologyTab({
                     initial={{ opacity: 0, scale: 0.92 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ duration: 0.25, delay: i * 0.08 }}
-                    className="flex-1 rounded-xl px-2.5 py-2.5 text-center border transition-all cursor-pointer surface-card border-[var(--border-subtle)] hover:border-[var(--accent-gold)] active:scale-95"
+                    className="flex-1 rounded-[3px] px-2.5 py-2.5 text-center border transition-all cursor-pointer surface-card border-[var(--border-subtle)] hover:border-[var(--accent-gold)] active:scale-95"
                   >
                     <div className="text-[11.5px] text-[var(--text-muted)] font-bold">{node.label}</div>
                     <div className="flex items-center justify-center gap-1.5 mt-1">
@@ -394,7 +394,7 @@ export function BaziNameologyTab({
 
       {/* Real Character-by-Character Zodiac Radical Audit */}
       {nameology.zodiacAudit && (
-        <div className="surface-elevated rounded-xl p-4 space-y-2.5 border border-[var(--border-subtle)]">
+        <div className="surface-elevated rounded-[3px] p-4 space-y-2.5 border border-[var(--border-subtle)]">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="text-xs font-bold text-[var(--text-main)] flex items-center gap-1.5">
               <ShieldCheck className="w-4 h-4 tone-indigo" />
@@ -403,7 +403,7 @@ export function BaziNameologyTab({
               </span>
             </div>
             <span
-              className={`text-[11px] px-2.5 py-0.5 rounded-full font-bold ${
+              className={`text-[11.5px] px-2.5 py-0.5 rounded-full font-bold ${
                 nameology.zodiacAudit.grade === "生肖大合" || nameology.zodiacAudit.grade === "生肖偏吉"
                   ? "pill-jade"
                   : nameology.zodiacAudit.grade === "生肖須調"
@@ -418,7 +418,7 @@ export function BaziNameologyTab({
             {nameology.zodiacAudit.matchedGoodChars.map((ch) => (
               <span
                 key={`good-${ch}`}
-                className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full pill-jade font-bold text-[11px]"
+                className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full pill-jade font-bold text-[11.5px]"
               >
                 <CheckCircle2 className="w-3 h-3" />
                 喜用命中：「{ch}」
@@ -427,7 +427,7 @@ export function BaziNameologyTab({
             {nameology.zodiacAudit.matchedBadChars.map((ch) => (
               <span
                 key={`bad-${ch}`}
-                className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full pill-cinnabar font-bold text-[11px]"
+                className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full pill-cinnabar font-bold text-[11.5px]"
               >
                 <AlertTriangle className="w-3 h-3" />
                 忌用留意：「{ch}」
@@ -435,7 +435,7 @@ export function BaziNameologyTab({
             ))}
             {nameology.zodiacAudit.matchedGoodChars.length === 0 &&
               nameology.zodiacAudit.matchedBadChars.length === 0 && (
-                <span className="px-2.5 py-0.5 rounded-full pill-gold font-semibold text-[11px]">
+                <span className="px-2.5 py-0.5 rounded-full pill-gold font-semibold text-[11.5px]">
                   名用字根對屬{nameology.zodiacAudit.zodiac}呈平穩中性，無明顯沖害
                 </span>
               )}
@@ -443,7 +443,7 @@ export function BaziNameologyTab({
           <p className="text-xs leading-relaxed text-[var(--text-main)]/92">
             {nameology.zodiacAudit.summary}
           </p>
-          <p className="text-[11px] text-[var(--text-muted)] leading-relaxed pt-1 border-t border-[var(--border-subtle)]/70">
+          <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed pt-1 border-t border-[var(--border-subtle)]/70">
             {nameology.zodiacAudit.tip}
           </p>
         </div>
@@ -452,7 +452,7 @@ export function BaziNameologyTab({
       {/* Interactive 5-Grid Cards — Click Any Grid for Instant Popup Detail */}
       {detailedGrids.length > 0 && (
         <div className="space-y-2">
-          <div className="flex items-center justify-between text-[11px] text-[var(--text-muted)]">
+          <div className="flex items-center justify-between text-[11.5px] text-[var(--text-muted)]">
             <span className="font-bold text-[var(--text-main)]">五格 81 數理剖象總覽（點擊任一格位彈出完整詳解）</span>
             <span className="hidden sm:inline">天格祖姓・人格主運・地格前運・外格人脈・總格後運</span>
           </div>
@@ -469,9 +469,9 @@ export function BaziNameologyTab({
                   key={g.label}
                   type="button"
                   onClick={() => setModalGridIdx(idx)}
-                  className="relative rounded-xl py-2.5 px-1 sm:p-3 text-center transition-all cursor-pointer border active:scale-95 surface-elevated border-transparent hover:border-[var(--accent-gold)] group"
+                  className="relative rounded-[3px] py-2.5 px-1 sm:p-3 text-center transition-all cursor-pointer border active:scale-95 surface-elevated border-transparent hover:border-[var(--accent-gold)] group"
                 >
-                  <div className="text-[11.5px] sm:text-[11px] font-bold text-[var(--text-muted)] group-hover:tone-cinnabar">
+                  <div className="text-[11.5px] sm:text-[11.5px] font-bold text-[var(--text-muted)] group-hover:tone-cinnabar">
                     {g.label}
                   </div>
                   <div className="text-base sm:text-xl font-mono font-bold text-[var(--text-main)] mt-0.5 leading-none">
@@ -504,7 +504,7 @@ export function BaziNameologyTab({
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.25, delay: idx * 0.05 }}
-              className="surface-elevated rounded-xl p-4 space-y-2"
+              className="surface-elevated rounded-[3px] p-4 space-y-2"
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="font-serif-editorial font-bold text-sm flex items-center gap-1.5">
@@ -531,7 +531,7 @@ export function BaziNameologyTab({
                 />
               </div>
               <p className="text-xs leading-relaxed text-[var(--text-main)]/92">{nf.verdict}</p>
-              <div className="text-[11px] text-[var(--text-muted)] pt-1.5 border-t border-[var(--border-subtle)] flex items-start gap-1.5">
+              <div className="text-[11.5px] text-[var(--text-muted)] pt-1.5 border-t border-[var(--border-subtle)] flex items-start gap-1.5">
                 <CheckCircle2 className="w-3.5 h-3.5 tone-jade shrink-0 mt-0.5" />
                 <span>{nf.tip}</span>
               </div>
@@ -542,17 +542,17 @@ export function BaziNameologyTab({
 
       {/* Recommended Radicals & Auspicious Characters for XiYong */}
       {nameology.recommendedRadicals && nameology.recommendedRadicals.length > 0 && (
-        <div className="rounded-xl p-4 surface-elevated space-y-3 border border-[var(--border-strong)]/60">
+        <div className="rounded-[3px] p-4 surface-elevated space-y-3 border border-[var(--border-strong)]/60">
           <div className="flex items-center justify-between gap-2 flex-wrap">
             <div className="text-xs font-bold tone-cinnabar flex items-center gap-1.5">
               <Sparkles className="w-3.5 h-3.5" />
               專屬補運命名／藝名／品牌字號推薦（對齊八字喜用：{dayMaster.xiYong.join("、")}）
             </div>
-            <span className="text-[11px] text-[var(--text-muted)]">可用於英文名意象、自媒體稱呼或公司字號</span>
+            <span className="text-[11.5px] text-[var(--text-muted)]">可用於英文名意象、自媒體稱呼或公司字號</span>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {nameology.recommendedRadicals.map((rec) => (
-              <div key={rec.element} className="surface-card rounded-xl p-3 space-y-2 text-xs">
+              <div key={rec.element} className="surface-card rounded-[3px] p-3 space-y-2 text-xs">
                 <div className="flex items-center gap-2">
                   <span className={`px-2 py-0.5 rounded font-bold ${EL_COLOR[rec.element]}`}>
                     補【{rec.element}】喜用
@@ -560,7 +560,7 @@ export function BaziNameologyTab({
                   <span className="text-[var(--text-muted)]">推薦部首：{rec.radicals}</span>
                 </div>
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="text-[11px] text-[var(--text-muted)]">康熙實查吉字：</span>
+                  <span className="text-[11.5px] text-[var(--text-muted)]">康熙實查吉字：</span>
                   {rec.sampleChars.map((ch) => (
                     <span
                       key={ch}
@@ -582,7 +582,7 @@ export function BaziNameologyTab({
                 {matchedClassicalPairs.map((item) => (
                   <div
                     key={item.pair}
-                    className="surface-card rounded-lg p-2.5 border border-[var(--border-subtle)] space-y-1 text-xs"
+                    className="surface-card rounded-[4px] p-2.5 border border-[var(--border-subtle)] space-y-1 text-xs"
                   >
                     <div className="flex items-center justify-between gap-1.5">
                       <span className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
@@ -637,12 +637,12 @@ export function BaziNameologyTab({
                     prev === null ? 0 : (prev - 1 + detailedGrids.length) % detailedGrids.length
                   )
                 }
-                className="px-3 py-1.5 rounded-xl surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] font-bold inline-flex items-center gap-1 cursor-pointer"
+                className="px-3 py-1.5 rounded-[3px] surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] font-bold inline-flex items-center gap-1 cursor-pointer"
               >
                 <ChevronLeft className="w-3.5 h-3.5" />
                 上一格
               </button>
-              <span className="font-mono text-[11px] text-[var(--text-muted)]">
+              <span className="font-mono text-[11.5px] text-[var(--text-muted)]">
                 {modalGridIdx + 1} / {detailedGrids.length}
               </span>
               <button
@@ -652,7 +652,7 @@ export function BaziNameologyTab({
                     prev === null ? 0 : (prev + 1) % detailedGrids.length
                   )
                 }
-                className="px-3 py-1.5 rounded-xl btn-imperial font-bold inline-flex items-center gap-1 cursor-pointer"
+                className="px-3 py-1.5 rounded-[3px] btn-imperial font-bold inline-flex items-center gap-1 cursor-pointer"
               >
                 下一格
                 <ChevronRight className="w-3.5 h-3.5" />
@@ -663,7 +663,7 @@ export function BaziNameologyTab({
       >
         {modalGridObj && (
           <div className="p-5 space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2 surface-elevated rounded-xl p-4 border border-[var(--border-subtle)]">
+            <div className="flex flex-wrap items-center justify-between gap-2 surface-elevated rounded-[3px] p-4 border border-[var(--border-subtle)]">
               <div className="flex items-center gap-2 flex-wrap">
                 <span className={`text-xs px-2.5 py-0.5 rounded-full font-bold ${EL_COLOR[modalGridObj.element]}`}>
                   五行屬{modalGridObj.element}
@@ -688,7 +688,7 @@ export function BaziNameologyTab({
                 81 數理：{modalGridObj.luck}
               </span>
             </div>
-            <div className="surface-elevated rounded-xl p-4 border-l-2 border-[var(--accent-gold)] space-y-1.5">
+            <div className="surface-elevated rounded-[3px] p-4 border-l-2 border-[var(--accent-gold)] space-y-1.5">
               <div className="text-xs font-bold tone-gold">格位深度釋義</div>
               <p className="text-sm leading-[1.85] text-[var(--text-main)]/94">{modalGridObj.commentary}</p>
             </div>

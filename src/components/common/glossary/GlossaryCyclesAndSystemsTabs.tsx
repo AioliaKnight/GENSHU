@@ -243,7 +243,7 @@ export function GlossaryCyclesAndSystemsTabs({
           <div className="text-xs font-bold tone-gold">玄空九宮飛星完整圖鑑（下元九運 2024–2043 實戰判準）</div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             {filteredFlyingStars.map((st) => (
-              <div key={st.num} className="surface-elevated rounded-xl p-3.5 space-y-1.5 text-xs">
+              <div key={st.num} className="surface-elevated rounded-[3px] p-3.5 space-y-1.5 text-xs">
                 <div className="flex items-center justify-between gap-2">
                   <strong className="font-serif-editorial text-sm tone-cinnabar">
                     {st.name}（{st.element}行）
@@ -262,7 +262,7 @@ export function GlossaryCyclesAndSystemsTabs({
                 </div>
                 <div className="text-xs tone-indigo font-semibold">{st.period9Role}</div>
                 <div className="font-semibold text-[var(--text-main)]/92">{st.theme}</div>
-                <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">
+                <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
                   <strong>空間佈局與化解：</strong>
                   {st.remedy}
                 </p>
@@ -275,7 +275,7 @@ export function GlossaryCyclesAndSystemsTabs({
           <div className="text-xs font-bold tone-gold">《八宅明鏡》八命卦（東四命／西四命）四吉四凶總表</div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             {filteredKua.map((k) => (
-              <div key={k.kua} className="surface-elevated rounded-xl p-3.5 space-y-1.5 text-xs">
+              <div key={k.kua} className="surface-elevated rounded-[3px] p-3.5 space-y-1.5 text-xs">
                 <div className="flex items-center justify-between gap-2">
                   <strong className="font-serif-editorial text-sm tone-cinnabar">
                     {k.kua} 數 · {k.gua}（{k.element}行）
@@ -284,7 +284,7 @@ export function GlossaryCyclesAndSystemsTabs({
                     {k.group}
                   </span>
                 </div>
-                <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">{k.trait}</p>
+                <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">{k.trait}</p>
                 <div className="text-xs tone-jade">
                   <strong>✦ 四大吉方：</strong>
                   {Object.entries(k.auspicious)
@@ -309,7 +309,7 @@ export function GlossaryCyclesAndSystemsTabs({
     return (
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
         {filteredMountains.map((m) => (
-          <div key={m.name} className="surface-elevated rounded-xl p-3 space-y-1 text-xs">
+          <div key={m.name} className="surface-elevated rounded-[3px] p-3 space-y-1 text-xs">
             <div className="flex items-center justify-between gap-2">
               <strong className="font-serif-editorial text-sm tone-cinnabar">
                 {m.name}山 · {m.deg}°（{m.dir}）
@@ -322,7 +322,7 @@ export function GlossaryCyclesAndSystemsTabs({
               磁北區間 {m.rangeLabel} · 五行 {m.yinYang}
               {m.element}
             </div>
-            <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">{m.plainNote}</p>
+            <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">{m.plainNote}</p>
           </div>
         ))}
       </div>
@@ -333,7 +333,7 @@ export function GlossaryCyclesAndSystemsTabs({
     return (
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
         {filteredNakshatras.map((nk) => (
-          <div key={nk.index} className="surface-elevated rounded-xl p-3 space-y-1 text-xs">
+          <div key={nk.index} className="surface-elevated rounded-[3px] p-3 space-y-1 text-xs">
             <div className="flex items-center justify-between gap-2">
               <strong className="font-serif-editorial text-sm tone-cinnabar">
                 #{nk.index} {nk.nameZh} ({nk.nameEn})
@@ -345,7 +345,7 @@ export function GlossaryCyclesAndSystemsTabs({
             <div className="text-xs tone-gold font-semibold">
               恆星區間 {nk.siderealRange} · 圖騰【{nk.symbol}】
             </div>
-            <p className="text-[11px] leading-relaxed">
+            <p className="text-[11.5px] leading-relaxed">
               <strong className="tone-jade">✦ 核心天賦：</strong>
               {nk.gift}
             </p>
@@ -366,7 +366,7 @@ export function GlossaryCyclesAndSystemsTabs({
           <div className="text-xs font-bold tone-gold">畢達哥拉斯生命靈數（1–9 ＋ 11/22/33 大師數）</div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             {filteredLifePaths.map((lp) => (
-              <div key={lp.num} className="surface-elevated rounded-xl p-3 space-y-1 text-xs">
+              <div key={lp.num} className="surface-elevated rounded-[3px] p-3 space-y-1 text-xs">
                 <div className="flex items-center justify-between gap-2">
                   <strong className="font-serif-editorial text-sm tone-cinnabar">
                     {lp.num} 號 · {lp.title}
@@ -377,7 +377,7 @@ export function GlossaryCyclesAndSystemsTabs({
                     </span>
                   )}
                 </div>
-                <p className="text-[11px] leading-relaxed">{lp.trait}</p>
+                <p className="text-[11.5px] leading-relaxed">{lp.trait}</p>
                 <p className="text-xs text-[var(--text-muted)]">
                   <strong>▸ 行動建議：</strong>
                   {lp.advice}
@@ -391,7 +391,7 @@ export function GlossaryCyclesAndSystemsTabs({
           <div className="text-xs font-bold tone-gold">九年流年數週期（Personal Year 1–9）</div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
             {(cyclesData?.personalYears ?? []).map((py) => (
-              <div key={py.yearNum} className="surface-elevated rounded-xl p-2.5 space-y-1 text-xs">
+              <div key={py.yearNum} className="surface-elevated rounded-[3px] p-2.5 space-y-1 text-xs">
                 <div className="font-bold tone-cinnabar">
                   流年 {py.yearNum} · {py.theme}
                 </div>
@@ -405,7 +405,7 @@ export function GlossaryCyclesAndSystemsTabs({
           <div className="text-xs font-bold tone-gold">古典希臘 12 宮歲運推進法（Annual Profections）</div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             {filteredProfections.map((pf) => (
-              <div key={pf.house} className="surface-elevated rounded-xl p-3 space-y-1 text-xs">
+              <div key={pf.house} className="surface-elevated rounded-[3px] p-3 space-y-1 text-xs">
                 <div className="flex items-center justify-between gap-2">
                   <strong className="font-serif-editorial text-sm tone-cinnabar">
                     第 {pf.house} 宮 · {pf.theme}
@@ -414,7 +414,7 @@ export function GlossaryCyclesAndSystemsTabs({
                     {pf.agesExample}
                   </span>
                 </div>
-                <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">{pf.plain}</p>
+                <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">{pf.plain}</p>
               </div>
             ))}
           </div>
@@ -429,7 +429,7 @@ export function GlossaryCyclesAndSystemsTabs({
         {filteredZiweiStars.length > 0 && (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             {filteredZiweiStars.map((st) => (
-              <div key={st.name} className="surface-elevated rounded-xl p-3.5 space-y-1.5 text-xs">
+              <div key={st.name} className="surface-elevated rounded-[3px] p-3.5 space-y-1.5 text-xs">
                 <div className="flex items-center justify-between gap-2">
                   <strong className="font-serif-editorial text-sm tone-cinnabar">
                     ★ {st.name}
@@ -449,9 +449,9 @@ export function GlossaryCyclesAndSystemsTabs({
                     {st.tier}
                   </span>
                 </div>
-                <div className="text-[11px] tone-gold font-semibold">{st.huaQi}</div>
+                <div className="text-[11.5px] tone-gold font-semibold">{st.huaQi}</div>
                 <p className="leading-relaxed text-[var(--text-main)]/92">{st.mingTrait}</p>
-                <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">
+                <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
                   <strong>事業財富：</strong>
                   {st.careerWealth}
                 </p>
@@ -469,19 +469,19 @@ export function GlossaryCyclesAndSystemsTabs({
             <div className="text-xs font-bold tone-gold">經典紫微格局典籍總覽（{filteredZiweiPatterns.length} 格）</div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               {filteredZiweiPatterns.map((pt) => (
-                <div key={pt.name} className="surface-elevated rounded-xl p-3.5 space-y-1.5 text-xs">
+                <div key={pt.name} className="surface-elevated rounded-[3px] p-3.5 space-y-1.5 text-xs">
                   <div className="flex items-center justify-between gap-2">
                     <strong className="font-serif-editorial text-sm tone-cinnabar">{pt.name}</strong>
                     <span className="text-[11.5px] px-2 py-0.5 rounded-full pill-gold font-bold">
                       {pt.category}
                     </span>
                   </div>
-                  <div className="text-[11px] text-[var(--text-muted)]">
+                  <div className="text-[11.5px] text-[var(--text-muted)]">
                     <strong>成格條件：</strong>
                     {pt.condition}
                   </div>
                   <p className="leading-relaxed">{pt.meaning}</p>
-                  <div className="text-[11px] px-2.5 py-1.5 rounded-lg pill-jade">
+                  <div className="text-[11.5px] px-2.5 py-1.5 rounded-[4px] pill-jade">
                     <strong>▸ 實戰策略：</strong>
                     {pt.advice}
                   </div>
@@ -500,7 +500,7 @@ export function GlossaryCyclesAndSystemsTabs({
         {filteredIching.map((hx) => {
           const gate = ichingData?.gates?.[hx.kingWen];
           return (
-            <div key={hx.kingWen} className="surface-elevated rounded-xl p-3.5 space-y-1.5 text-xs">
+            <div key={hx.kingWen} className="surface-elevated rounded-[3px] p-3.5 space-y-1.5 text-xs">
               <div className="flex items-center justify-between gap-2">
                 <strong className="font-serif-editorial text-sm tone-cinnabar">
                   第 {hx.kingWen} 卦 · {hx.name}
@@ -511,11 +511,11 @@ export function GlossaryCyclesAndSystemsTabs({
                   </span>
                 )}
               </div>
-              <div className="text-[11px] italic text-[var(--text-muted)]">
+              <div className="text-[11.5px] italic text-[var(--text-muted)]">
                 《周易》{hx.guaCi}｜{hx.xiangZhuan}
               </div>
               <p className="leading-relaxed">{hx.plainMeaning}</p>
-              <div className="text-[11px] tone-gold">
+              <div className="text-[11.5px] tone-gold">
                 <strong>決策啟示：</strong>
                 {hx.decisionAdvice}
               </div>
@@ -536,7 +536,7 @@ export function GlossaryCyclesAndSystemsTabs({
     return (
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
         {filteredJiazi.map((jz) => (
-          <div key={jz.ganZhi} className="surface-elevated rounded-xl p-3.5 space-y-1.5 text-xs">
+          <div key={jz.ganZhi} className="surface-elevated rounded-[3px] p-3.5 space-y-1.5 text-xs">
             <div className="flex items-center justify-between gap-2">
               <strong className="font-serif-editorial text-sm tone-cinnabar">
                 {jz.ganZhi}日 · {jz.archetype}
@@ -563,8 +563,8 @@ export function GlossaryCyclesAndSystemsTabs({
     return (
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
         {filtered81.map((item) => (
-          <div key={item.num} className="surface-elevated rounded-xl p-3 flex items-start gap-2.5 text-xs">
-            <span className="w-8 h-8 rounded-lg surface-card font-mono font-bold text-sm flex items-center justify-center shrink-0 tone-cinnabar">
+          <div key={item.num} className="surface-elevated rounded-[3px] p-3 flex items-start gap-2.5 text-xs">
+            <span className="w-8 h-8 rounded-[4px] surface-card font-mono font-bold text-sm flex items-center justify-center shrink-0 tone-cinnabar">
               {item.num}
             </span>
             <div className="min-w-0 space-y-0.5">
@@ -582,7 +582,7 @@ export function GlossaryCyclesAndSystemsTabs({
                   {item.luck}
                 </span>
               </div>
-              <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">{item.meaning}</p>
+              <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">{item.meaning}</p>
             </div>
           </div>
         ))}
@@ -594,7 +594,7 @@ export function GlossaryCyclesAndSystemsTabs({
     return (
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
         {filteredChannels.map((ch) => (
-          <div key={ch.id} className="surface-elevated rounded-xl p-3 space-y-1 text-xs">
+          <div key={ch.id} className="surface-elevated rounded-[3px] p-3 space-y-1 text-xs">
             <div className="flex items-center justify-between gap-2">
               <strong className="font-serif-editorial text-sm tone-cinnabar">
                 {ch.id} · {ch.name}
@@ -603,8 +603,8 @@ export function GlossaryCyclesAndSystemsTabs({
                 {ch.circuit}
               </span>
             </div>
-            <div className="text-[11px] tone-gold font-semibold">{ch.centers}</div>
-            <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">{ch.theme}</p>
+            <div className="text-[11.5px] tone-gold font-semibold">{ch.centers}</div>
+            <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">{ch.theme}</p>
           </div>
         ))}
       </div>
@@ -615,7 +615,7 @@ export function GlossaryCyclesAndSystemsTabs({
     return (
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
         {filteredSigns.map((s) => (
-          <div key={s.sign} className="surface-elevated rounded-xl p-3.5 space-y-1.5 text-xs">
+          <div key={s.sign} className="surface-elevated rounded-[3px] p-3.5 space-y-1.5 text-xs">
             <div className="flex items-center justify-between gap-2">
               <strong className="font-serif-editorial text-sm tone-cinnabar">
                 {s.symbol} {s.sign}
@@ -624,11 +624,11 @@ export function GlossaryCyclesAndSystemsTabs({
                 {s.element}象 · {s.modality} · 守護星{s.ruler}
               </span>
             </div>
-            <p className="text-[11px] leading-relaxed">
+            <p className="text-[11.5px] leading-relaxed">
               <strong className="tone-jade">✦ 優勢：</strong>
               {s.strength}
             </p>
-            <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">
+            <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
               <strong className="tone-cinnabar">▸ 盲點：</strong>
               {s.blindSpot}
             </p>
@@ -642,7 +642,7 @@ export function GlossaryCyclesAndSystemsTabs({
     return (
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
         {filteredHouses.map((h) => (
-          <div key={h.house} className="surface-elevated rounded-xl p-3.5 space-y-1.5 text-xs">
+          <div key={h.house} className="surface-elevated rounded-[3px] p-3.5 space-y-1.5 text-xs">
             <div className="flex items-center justify-between gap-2">
               <strong className="font-serif-editorial text-sm tone-cinnabar">
                 {h.name}
@@ -651,8 +651,8 @@ export function GlossaryCyclesAndSystemsTabs({
                 {h.axis}
               </span>
             </div>
-            <p className="text-[11px] font-semibold text-[var(--text-main)]/92">{h.domain}</p>
-            <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">{h.practicalNote}</p>
+            <p className="text-[11.5px] font-semibold text-[var(--text-main)]/92">{h.domain}</p>
+            <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">{h.practicalNote}</p>
           </div>
         ))}
       </div>
@@ -666,9 +666,9 @@ export function GlossaryCyclesAndSystemsTabs({
           const vj = tarotData?.visualJung?.[t.id];
           const artSrc = `/tarot/${t.id}.jpg`;
           return (
-            <div key={t.id} className="surface-elevated rounded-xl p-3.5 text-xs space-y-2">
+            <div key={t.id} className="surface-elevated rounded-[3px] p-3.5 text-xs space-y-2">
               <div className="flex items-start gap-3">
-                <div className="w-[74px] sm:w-[82px] aspect-[2/3] rounded-lg overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-card)] shrink-0">
+                <div className="w-[74px] sm:w-[82px] aspect-[2/3] rounded-[4px] overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-card)] shrink-0">
                   <img
                     src={artSrc}
                     alt={`${t.roman}. ${t.name} (${t.nameEn})`}
@@ -682,12 +682,12 @@ export function GlossaryCyclesAndSystemsTabs({
                     <strong className="font-serif-editorial text-sm tone-cinnabar leading-snug">
                       {t.roman}. {t.name} ({t.nameEn})
                     </strong>
-                    <span className="text-[11px] px-2 py-0.5 rounded-full pill-gold font-bold shrink-0">
+                    <span className="text-[11.5px] px-2 py-0.5 rounded-full pill-gold font-bold shrink-0">
                       {t.element}象 · {t.astro}
                     </span>
                   </div>
                   {vj && (
-                    <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+                    <div className="flex flex-wrap items-center gap-1.5 text-[11.5px]">
                       <span className="px-2 py-0.5 rounded-full pill-indigo font-semibold">
                         {vj.jungianFamily}
                       </span>
@@ -697,7 +697,7 @@ export function GlossaryCyclesAndSystemsTabs({
                   <div className="text-xs tone-jade font-semibold">
                     正位：{t.uprightKeywords.join("、")}
                   </div>
-                  <p className="text-[11px] text-[var(--text-main)]/90 leading-relaxed">
+                  <p className="text-[11.5px] text-[var(--text-main)]/90 leading-relaxed">
                     {t.uprightMeaning}
                   </p>
                 </div>
@@ -732,7 +732,7 @@ export function GlossaryCyclesAndSystemsTabs({
     return (
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
         {filteredRunes.map((r) => (
-          <div key={r.id} className="surface-elevated rounded-xl p-3.5 space-y-1.5 text-xs">
+          <div key={r.id} className="surface-elevated rounded-[3px] p-3.5 space-y-1.5 text-xs">
             <div className="flex items-center justify-between gap-2">
               <strong className="font-serif-editorial text-sm tone-cinnabar">
                 #{r.index} {r.glyph} {r.nameEn} · {r.nameZh}
@@ -745,7 +745,7 @@ export function GlossaryCyclesAndSystemsTabs({
               {r.aett} · {r.element}象 · 本命半月 {r.solarRange}
             </div>
             <div className="text-xs italic text-[var(--text-muted)]">「{r.runePoem}」</div>
-            <p className="text-[11px] text-[var(--text-main)]/90 leading-relaxed">
+            <p className="text-[11.5px] text-[var(--text-main)]/90 leading-relaxed">
               <strong className="tone-jade">正位：</strong>
               {r.uprightPlain}
             </p>
