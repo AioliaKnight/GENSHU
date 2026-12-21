@@ -277,7 +277,7 @@ export function SettingsDrawer({
                 本機優先隱私保護（免登入使用）
               </div>
               <p className="text-[12.5px] leading-[1.65] text-[var(--text-secondary)]">
-                您的塔羅日誌、收藏牌面、記憶翻卡與成就進度均 100% 存放於本機裝置，零追蹤、不上傳伺服器；可隨時於「日誌」匯出 JSON 離線備份。
+                您的塔羅日誌、收藏牌面、記憶翻卡與成就進度均完整保存於本機裝置；可隨時於「日誌」匯出備份檔。
               </p>
             </div>
           ) : (

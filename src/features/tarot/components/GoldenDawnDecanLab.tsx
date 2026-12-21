@@ -427,7 +427,7 @@ export function GoldenDawnDecanLab() {
             </p>
             <h2 className="text-[18px] font-serif-editorial font-semibold text-[var(--text-main)] mt-0.5 inline-flex items-center gap-1.5">
               <Scale className="w-4 h-4 text-[#c9a66b]" />
-              78 張真牌「三牌元素尊貴」互動引擎
+              78 張真牌「三牌元素尊貴」互動推演
             </h2>
             <p className="text-[13px] text-[var(--text-secondary)] mt-0.5 leading-relaxed">
               任選三張實際牌面（左鄰－核心主牌－右鄰），自動演算黃金黎明元素生剋強度與旬度／守護星共振；請記住元素尊貴屬第四順位輔助校準，永不覆蓋主牌本身原義。

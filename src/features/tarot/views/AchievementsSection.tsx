@@ -216,7 +216,7 @@ export function AchievementsSection({
             <div className="rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] px-3 py-2 flex items-center justify-between">
               <span className="text-[11.5px] text-[var(--text-muted)] inline-flex items-center gap-1">
                 <Sparkles className="w-3.5 h-3.5 text-[var(--accent-jade)]" />
-                SRS 熟練
+                翻卡熟練
               </span>
               <span className="text-[13.5px] font-semibold text-[var(--text-main)] tabular-nums">
                 {evalCtx.srsMasteredCards}/78

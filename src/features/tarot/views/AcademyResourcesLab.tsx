@@ -16,7 +16,6 @@ import {
   BookMarked,
   CheckCircle2,
   Circle,
-  ExternalLink,
   Eye,
   GraduationCap,
   Library,
@@ -164,7 +163,7 @@ export function TarotBirthCardLab() {
         <div>
           <div className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-[var(--accent-starlight)]">
             <Sparkles className="w-3.5 h-3.5" />
-            Mary K. Greer 塔羅生命數演算法
+            Mary K. Greer 塔羅生命數推算
           </div>
           <h3 className="text-[15.5px] font-serif-editorial font-semibold text-[var(--text-main)] mt-0.5">
             本命性格牌 × 靈魂牌 × {birthDate ? `${currentYear} ` : ""}流年主牌試算
@@ -249,7 +248,6 @@ export function AcademyStudyResourcesSection({
   const { launchQuickDivination } = useTarotApp();
   const [checkedSteps, setCheckedSteps] = useState<string[]>([]);
   const [activeReframeId, setActiveReframeId] = useState(QUESTION_REFRAME_EXAMPLES[0].id);
-  const [resourceFilter, setResourceFilter] = useState<"all" | "classic-book" | "open-source">("all");
 
   const activeReframe = useMemo(
     () =>
@@ -264,10 +262,7 @@ export function AcademyStudyResourcesSection({
     );
   };
 
-  const filteredResources = useMemo(() => {
-    if (resourceFilter === "all") return ACADEMY_CURATED_RESOURCES;
-    return ACADEMY_CURATED_RESOURCES.filter((r) => r.kind === resourceFilter);
-  }, [resourceFilter]);
+  const filteredResources = ACADEMY_CURATED_RESOURCES;
 
   return (
     <div className="space-y-4">
@@ -469,44 +464,19 @@ export function AcademyStudyResourcesSection({
         </div>
       </section>
 
-      {/* Curated Classical Bibliography & GitHub Open-Source Study Library */}
+      {/* Curated Classical Bibliography */}
       <section className="surface-card rounded-2xl p-4 sm:p-5 space-y-4">
-        <div className="flex flex-wrap items-start justify-between gap-2.5">
-          <div>
-            <div className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-[var(--accent-starlight)]">
-              <Library className="w-3.5 h-3.5" />
-              經典原典書目 × 開源研究譜系
-            </div>
-            <h3 className="text-[15.5px] font-serif-editorial font-semibold text-[var(--text-main)] mt-0.5">
-              精選學習資源與國際開源塔羅專案
-            </h3>
-            <p className="text-[13px] text-[var(--text-secondary)] mt-1 leading-[1.7]">
-              收錄偉特塔羅必讀經典著作與全球開源社群維護的牌庫資料集、卡巴拉／元素尊貴計算引擎，提供進一步深造參考。
-            </p>
+        <div>
+          <div className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-[var(--accent-starlight)]">
+            <Library className="w-3.5 h-3.5" />
+            經典原典書目
           </div>
-
-          <div className="flex flex-wrap items-center gap-1.5">
-            {(
-              [
-                { id: "all", label: "全部資源" },
-                { id: "classic-book", label: "經典原典書單" },
-                { id: "open-source", label: "GitHub 開源專案" },
-              ] as const
-            ).map((f) => (
-              <button
-                key={f.id}
-                type="button"
-                onClick={() => setResourceFilter(f.id)}
-                className={`px-3 py-1.5 rounded-xl text-[12px] font-medium border transition-colors touch-manipulation ${
-                  resourceFilter === f.id
-                    ? "bg-[#284664] text-[#f7f2e8] border-[#c9a66b]/45"
-                    : "bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
-                }`}
-              >
-                {f.label}
-              </button>
-            ))}
-          </div>
+          <h3 className="text-[15.5px] font-serif-editorial font-semibold text-[var(--text-main)] mt-0.5">
+            精選塔羅必讀經典著作
+          </h3>
+          <p className="text-[13px] text-[var(--text-secondary)] mt-1 leading-[1.7]">
+            嚴選偉特塔羅原典與現代心理、逆位與系統化讀牌代表作，提供深入研讀的進階書單。
+          </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -517,16 +487,10 @@ export function AcademyStudyResourcesSection({
             >
               <div className="space-y-1.5">
                 <div className="flex flex-wrap items-center justify-between gap-1.5">
-                  <span
-                    className={`text-[11px] font-medium px-2 py-0.5 rounded-md ${
-                      res.kind === "classic-book"
-                        ? "pill-gold"
-                        : "bg-[#284664]/12 text-[var(--accent-starlight)] border border-[var(--accent-starlight)]/25"
-                    }`}
-                  >
+                  <span className="text-[11px] font-medium px-2 py-0.5 rounded-md pill-gold">
                     {res.tier}
                   </span>
-                  <span className="inline-flex items-center gap-1 text-[11px] text-[var(--text-muted)] font-mono truncate max-w-[220px]">
+                  <span className="inline-flex items-center gap-1 text-[11px] text-[var(--text-muted)] truncate max-w-[220px]">
                     <BookMarked className="w-3 h-3 shrink-0" />
                     {res.authorOrRepo}
                   </span>
@@ -539,21 +503,10 @@ export function AcademyStudyResourcesSection({
                 </p>
               </div>
 
-              <div className="pt-2 border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-2">
-                <p className="text-[12px] text-[var(--text-muted)] leading-[1.6] flex-1 min-w-0">
+              <div className="pt-2 border-t border-[var(--border-subtle)]">
+                <p className="text-[12px] text-[var(--text-muted)] leading-[1.6]">
                   重點：{res.takeaway}
                 </p>
-                {res.url && (
-                  <a
-                    href={res.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card)] text-[11.5px] font-medium text-[var(--accent-starlight)] hover:border-[var(--accent-starlight)] transition-colors shrink-0 touch-manipulation"
-                  >
-                    GitHub
-                    <ExternalLink className="w-3 h-3" />
-                  </a>
-                )}
               </div>
             </div>
           ))}

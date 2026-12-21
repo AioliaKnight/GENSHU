@@ -238,8 +238,8 @@ export function CustomSpreadStudio() {
     URL.revokeObjectURL(url);
     toast.success(
       userSpreads.length > 0
-        ? `已匯出 ${userSpreads.length} 組自訂牌陣 JSON`
-        : "已匯出目前選取牌陣範本 JSON"
+        ? `已匯出 ${userSpreads.length} 組自訂牌陣範本`
+        : "已匯出目前選取的牌陣範本"
     );
   };
 
@@ -280,7 +280,7 @@ export function CustomSpreadStudio() {
         setSelectedId(valid[0].id);
         toast.success(`已匯入 ${valid.length} 組自訂牌陣`);
       } catch {
-        toast.error("牌陣 JSON 格式不符，請確認包含 name 與 1–7 個 positions");
+        toast.error("牌陣範本格式不符，請確認檔案包含牌陣名稱與 1–7 個牌位");
       }
     };
     reader.readAsText(file);
@@ -305,7 +305,7 @@ export function CustomSpreadStudio() {
             <button
               type="button"
               onClick={handleExportSpreadsJson}
-              title="匯出自訂牌陣 JSON 分享或備份"
+              title="匯出自訂牌陣範本"
               className="inline-flex items-center gap-1 px-2.5 h-9 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] text-[var(--text-main)] hover:border-[var(--accent-starlight)] text-[12px] font-medium transition-colors touch-manipulation"
             >
               <Download className="w-3.5 h-3.5" />
@@ -314,7 +314,7 @@ export function CustomSpreadStudio() {
             <button
               type="button"
               onClick={() => importInputRef.current?.click()}
-              title="匯入牌陣 JSON 範本"
+              title="匯入自訂牌陣範本"
               className="inline-flex items-center gap-1 px-2.5 h-9 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] text-[var(--text-main)] hover:border-[var(--accent-starlight)] text-[12px] font-medium transition-colors touch-manipulation"
             >
               <Upload className="w-3.5 h-3.5" />

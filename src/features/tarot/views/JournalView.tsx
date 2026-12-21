@@ -224,7 +224,7 @@ export function JournalView() {
     a.download = `genshu-tarot-journal-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
-    toast.success("已匯出占卜日誌 JSON 備份");
+    toast.success("已匯出完整占卜備份檔");
   };
 
   const handleExportMarkdown = () => {
@@ -272,7 +272,7 @@ export function JournalView() {
     a.download = `genshu-tarot-journal-${dateSlug}.md`;
     a.click();
     URL.revokeObjectURL(url);
-    toast.success("已匯出 Markdown 占卜筆記（適用 Notion／Obsidian）");
+    toast.success("已匯出占卜筆記檔案");
   };
 
   const handleExportCsv = () => {
@@ -297,7 +297,7 @@ export function JournalView() {
     a.download = `genshu-tarot-journal-${new Date().toISOString().slice(0, 10)}.csv`;
     a.click();
     URL.revokeObjectURL(url);
-    toast.success("已匯出 CSV 試算表（適用 Excel／Google Sheets）");
+    toast.success("已匯出占卜表格紀錄");
   };
 
   const handleImportJson = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -312,7 +312,7 @@ export function JournalView() {
         replaceJournalEntries(list as TarotJournalEntry[]);
         toast.success(`已成功匯入 ${list.length} 筆占卜日誌`);
       } catch {
-        toast.error("日誌 JSON 格式無法識別");
+        toast.error("備份檔格式無法識別，請選擇正確的占卜備份檔");
       }
     };
     reader.readAsText(file);
@@ -376,31 +376,31 @@ export function JournalView() {
               type="button"
               onClick={handleExportMarkdown}
               disabled={journal.length === 0}
-              title="匯出 Markdown 筆記（適用 Notion／Obsidian）"
+              title="匯出純文字占卜筆記，方便閱讀與收藏"
               className="inline-flex items-center justify-center gap-1.5 px-3 min-h-[40px] rounded-xl text-[13px] font-medium border border-[#c9a66b]/50 bg-[#284664] text-[#f7f2e8] hover:bg-[#315477] disabled:opacity-40 transition-colors touch-manipulation"
             >
               <FileText className="w-3.5 h-3.5 text-[#c9a66b]" />
-              匯出 .md
+              匯出筆記
             </button>
             <button
               type="button"
               onClick={handleExportCsv}
               disabled={journal.length === 0}
-              title="匯出 CSV 試算表（適用 Excel／Numbers／Google Sheets）"
+              title="匯出試算表紀錄，方便整理與統計"
               className="inline-flex items-center justify-center gap-1.5 px-3 min-h-[40px] rounded-xl text-[13px] font-medium border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] text-[var(--text-main)] hover:border-[var(--accent-starlight)] disabled:opacity-40 transition-colors touch-manipulation"
             >
               <Download className="w-3.5 h-3.5" />
-              CSV
+              匯出表格
             </button>
             <button
               type="button"
               onClick={handleExportJson}
               disabled={journal.length === 0}
-              title="匯出 JSON 完整備份"
+              title="匯出完整備份檔，可供日後還原"
               className="inline-flex items-center justify-center gap-1.5 px-3 min-h-[40px] rounded-xl text-[13px] font-medium border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] text-[var(--text-main)] hover:border-[var(--accent-starlight)] disabled:opacity-40 transition-colors touch-manipulation"
             >
               <Download className="w-3.5 h-3.5" />
-              JSON
+              備份檔
             </button>
             <button
               type="button"

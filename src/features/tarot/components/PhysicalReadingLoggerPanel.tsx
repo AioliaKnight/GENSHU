@@ -148,7 +148,7 @@ export function PhysicalReadingLoggerPanel({
             錄入實體牌占卜
           </h3>
           <p className="text-[12.5px] text-[var(--text-secondary)] mt-0.5">
-            手邊抽完實體牌後直接點選牌面與正逆位，即可納入元素統計、重複顯現牌與 Markdown 匯出。
+            手邊抽完實體牌後直接點選牌面與正逆位，即可納入元素統計、重複顯現牌與筆記匯出。
           </p>
         </div>
         <button

@@ -1,5 +1,11 @@
 # Changelog
 
+## [v12.238] — 2026-12-21
+- **塔羅 APP 文案去技術化與移除開源來源顯示（`academyCurriculumDB.ts`、`AcademyResourcesLab.tsx`、`JournalView.tsx`、`CustomSpreadStudio.tsx`、`PhysicalReadingLoggerPanel.tsx`、`AchievementsSection.tsx`、`SettingsDrawer.tsx`、`GoldenDawnDecanLab.tsx`）**：
+  - 移除學院資源頁中的 8 項 GitHub 開源專案清單、篩選按鈕與外部 GitHub 連結，僅保留純粹的經典塔羅原典書單。
+  - 全站使用者介面改寫為直覺優雅的自然中文文案：將「匯出 .md／CSV／JSON」、「SRS 熟練」、「演算法」、「互動引擎」、「Notion／Obsidian／Excel」等工程術語全面替換為「匯出筆記／匯出表格／備份檔」、「翻卡熟練」、「推算／互動推演」等日常用語。
+  - 版本同步：`package.json` 升版至 `12.1.228`，Service Worker 升版至 `v74`。
+
 ## [v12.237] — 2026-12-21
 - **修正塔羅子 APP 登入後誤跳回主站的問題（`authActions.ts`、`auth/callback/route.ts`、`AccountCloudDialog.tsx`、`proxy.ts`）**：
   - OAuth 登入改採精準 `/auth/callback`（不夾帶易被 Supabase Redirect URL allowlist 濾除的 `?next=` 參數），改以短期 `SameSite=Lax` Cookie（`genshu_auth_return_to`）保存完整來源路徑與查詢參數（如 `/tarot-app?from=genshu`），並於 `/auth/callback` 讀取還原後立即清除。

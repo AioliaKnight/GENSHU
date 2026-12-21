@@ -813,13 +813,12 @@ export const ACADEMY_LEARNING_ROADMAP: AcademyRoadmapStage[] = [
 
 export interface CuratedLearningResource {
   id: string;
-  kind: "classic-book" | "open-source";
+  kind: "classic-book";
   title: string;
   authorOrRepo: string;
   tier: string;
   summary: string;
   takeaway: string;
-  url?: string;
 }
 
 export const ACADEMY_CURATED_RESOURCES: CuratedLearningResource[] = [
@@ -867,86 +866,6 @@ export const ACADEMY_CURATED_RESOURCES: CuratedLearningResource[] = [
     tier: "大師百科",
     summary: "現代最嚴謹的系統工具書，涵蓋黃金黎明元素尊貴、牌陣結構設計、諮詢倫理與復盤筆記法。",
     takeaway: "建立專業結構化讀牌與倫理界線的最佳進階參考。",
-  },
-  {
-    id: "gh-tarotoo",
-    kind: "open-source",
-    title: "Tarotoo Rider-Waite-Smith 78-Card Dataset",
-    authorOrRepo: "github.com/Tarotoo-com/tarotoo-tarot-dataset",
-    tier: "開源資料集",
-    summary: "結構化 78 張偉特塔羅 JSON/CSV 開放資料集，涵蓋正逆位屬性、四元素、行星與星座對應。",
-    takeaway: "啟發學院盲牌、逆位辨析與跨牌對應的標準化結構設計。",
-    url: "https://github.com/Tarotoo-com/tarotoo-tarot-dataset",
-  },
-  {
-    id: "gh-kaabalah",
-    kind: "open-source",
-    title: "Kaabalah — Esoteric & Elemental Dignity Toolkit",
-    authorOrRepo: "github.com/mdnm/kaabalah",
-    tier: "卡巴拉引擎",
-    summary: "TypeScript 神秘學計算引擎，完整實作黃金黎明元素尊貴、黃道旬度（Decans）、生命之樹與希伯來數理。",
-    takeaway: "啟發本學院「黃金黎明三牌元素尊貴試算器」與卡巴拉路徑檢定題型。",
-    url: "https://github.com/mdnm/kaabalah",
-  },
-  {
-    id: "gh-toth-handbook",
-    kind: "open-source",
-    title: "Interactive Tarot & Tree of Life Handbook",
-    authorOrRepo: "github.com/ctrlaltjakub/Toth-Tarot-Handbook",
-    tier: "互動圖鑑",
-    summary: "現代 React/TS 互動塔羅百科範例，示範如何將牌面圖像、占星旬度與生命之樹做跨牌雙向跳轉。",
-    takeaway: "啟發本學院「偉特圖像符號跨牌對照庫」一鍵直達牌典的學習動線。",
-    url: "https://github.com/ctrlaltjakub/Toth-Tarot-Handbook",
-  },
-  {
-    id: "gh-awesome-tarot",
-    kind: "open-source",
-    title: "Awesome Tarot Resources",
-    authorOrRepo: "github.com/secondwindlimited/awesome-tarot-resources",
-    tier: "開源索引",
-    summary: "社群策展的塔羅開放資源總表，彙整公開牌庫、讀牌教學架構與開發者工具。",
-    takeaway: "協助進階學習者探索更多跨系統開源塔羅文獻與資料標準。",
-    url: "https://github.com/secondwindlimited/awesome-tarot-resources",
-  },
-  {
-    id: "gh-wanderwildwood",
-    kind: "open-source",
-    title: "Wanderwildwood Open-Source RWS Tarot App",
-    authorOrRepo: "github.com/wanderwildwood/tarot",
-    tier: "離線實踐",
-    summary: "GPL-3.0 開源 1909 偉特塔羅應用，實作離線每日一牌、正逆位配置與 JSON 占卜日誌匯出。",
-    takeaway: "驗證 100% 本地優先隱私與純離線學習體驗的最佳實務。",
-    url: "https://github.com/wanderwildwood/tarot",
-  },
-  {
-    id: "gh-tarot-arcana",
-    kind: "open-source",
-    title: "Tarot Arcana — Context-Guarded RWS Reading App",
-    authorOrRepo: "github.com/julianduque/tarot-arcana",
-    tier: "語境守護",
-    summary: "現代 Next.js 開源偉特塔羅應用，結合 1910 A.E. Waite 公版原典、牌陣脈絡與解讀邊界守護機制。",
-    takeaway: "啟發學院「提問改寫教練」與「找碴避坑」測驗的語境優先與防過度斷言設計。",
-    url: "https://github.com/julianduque/tarot-arcana",
-  },
-  {
-    id: "gh-ootk-thoth",
-    kind: "open-source",
-    title: "Opening of the Key — Golden Dawn Dignity Engine",
-    authorOrRepo: "github.com/hampshirecottage-ai/ootk-thoth-engine",
-    tier: "尊貴演算法",
-    summary: "專注黃金黎明體系元素尊貴、黃道旬度與 Liber 777 對應之開源計算引擎，完整拆解多牌交互權重。",
-    takeaway: "協助釐清「元素尊貴屬輔助權重層、須置於牌位與牌面原義之後」的教學分層。",
-    url: "https://github.com/hampshirecottage-ai/ootk-thoth-engine",
-  },
-  {
-    id: "gh-king7d-tarot",
-    kind: "open-source",
-    title: "King7D Multi-Spread & Elemental Balance Engine",
-    authorOrRepo: "github.com/King7D/Tarot",
-    tier: "多維解盤",
-    summary: "開源多牌陣解讀引擎，將單牌牌義、正逆方向、元素分布與數字進程分層拆解呈現。",
-    takeaway: "啟發學院「四元素過旺 vs 缺失全景診斷表」與分層解牌檢核架構。",
-    url: "https://github.com/King7D/Tarot",
   },
 ];
 
