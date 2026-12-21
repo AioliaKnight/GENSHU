@@ -2,6 +2,12 @@
 
 > Active recent releases (`v12.230`–latest). Older historical releases are preserved in [`docs/archive/CHANGELOG_ARCHIVE.md`](./docs/archive/CHANGELOG_ARCHIVE.md).
 
+## [12.264.0] - 2026-12-21
+### Changed
+- **產品介紹主頁（`/`）宋版典藏誌精修**：移除最後殘留的 `shadow-sm` 投影，將 13 處 `text-[11px]` 提升至 `>= 11.5px`；於章節眉標加入朱砂落款印（`問 / 器`），並為三步驟導覽、宋瓷四窯旗艦卡（含雙環徽章）、六層專館總覽與青瓷 CTA 橫幅補齊 `SongCornerMarks` 四角書版對位線。
+- **全站外框與子路由統一（`/onboarding`、`/privacy`、20 專館殼層）**：同步將 `RitualOnboardingClient.tsx`、`StudioHeader.tsx`、`StudioAppClient.tsx` 與 `src/app/privacy/page.tsx` 共 25 處 `text-[11px]` 統一升級至 `text-[11.5px]` 閱讀底線，並於啟盤首步與隱私權承諾卡補齊朱砂印與四角對位線。
+- **CIS 文件同步**：更新 `BRAND_CIS.md` 全站套用矩陣。
+
 ## [12.263.0] - 2026-12-21
 ### Added & Changed
 - **APP 首頁（`/home`）宋版典藏誌美學升級**：新增寬幅宋代遠山晨霧水墨底圖 `public/brand/home-study-horizon.jpg`（1260×540，39.2 KB，零文字）融入時辰書房 Hero 卡片，搭配 `SongCornerMarks` 四角書版對位線、章節朱砂單字印（`樞 / 運 / 藏 / 卷`）、今日一句茶金菱形分界、四大專館禮儀雙環徽章與 `antique-frame` 個人書房紀錄區。

@@ -73,7 +73,7 @@ function PanelLoadingSkeleton() {
           <div className="font-serif-editorial text-sm font-bold text-[var(--text-main)]">
             正在校準真太陽時與典籍座標…
           </div>
-          <div className="text-[11px] text-[var(--text-muted)]">
+          <div className="text-[11.5px] text-[var(--text-muted)]">
             正在為你推演命盤與節奏
           </div>
         </div>
@@ -937,7 +937,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                 </div>
 
                 {/* Dual Quick Actions: Edit Birth + Saved Collection */}
-                <div className="grid grid-cols-2 gap-1.5 text-[11px]">
+                <div className="grid grid-cols-2 gap-1.5 text-[11.5px]">
                   <button
                     type="button"
                     onClick={() => openBirthStudio("create")}
@@ -1008,7 +1008,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                   <Link
                     href={homeHref}
                     title={isAppContext ? "返回 GENSHU · 玄樞 APP 首頁" : "返回 GENSHU · 玄樞產品介紹頁"}
-                    className="px-2.5 py-1.5 rounded-lg surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] inline-flex items-center gap-1.5 text-[11px] font-semibold text-[var(--text-secondary)] hover:text-[var(--text-main)] transition-colors shrink-0 btn-tactile"
+                    className="px-2.5 py-1.5 rounded-lg surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-[var(--text-secondary)] hover:text-[var(--text-main)] transition-colors shrink-0 btn-tactile"
                   >
                     <Home className="w-3.5 h-3.5 tone-gold shrink-0" />
                     <span className="font-serif-editorial tracking-[0.06em]">{isAppContext ? "APP 首頁" : "首頁"}</span>
@@ -1030,21 +1030,21 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                       >
                         <div className="flex items-center gap-1.5 min-w-0">
                           <span
-                            className={`text-[11px] font-display-latin font-bold tracking-[0.1em] shrink-0 tabular-nums ${
+                            className={`text-[11.5px] font-display-latin font-bold tracking-[0.1em] shrink-0 tabular-nums ${
                               isGroupActive ? "tone-brand" : "tone-gold"
                             }`}
                           >
                             {grp.code}
                           </span>
                           <span
-                            className={`text-[11px] font-serif-editorial font-bold tracking-[0.1em] truncate ${
+                            className={`text-[11.5px] font-serif-editorial font-bold tracking-[0.1em] truncate ${
                               isGroupActive ? "text-[var(--text-main)]" : "text-[var(--text-muted)]"
                             }`}
                           >
                             {grp.group}
                           </span>
                         </div>
-                        <span className="inline-flex items-center gap-1 text-[11px] font-mono tabular-nums text-[var(--text-muted)]/75 shrink-0">
+                        <span className="inline-flex items-center gap-1 text-[11.5px] font-mono tabular-nums text-[var(--text-muted)]/75 shrink-0">
                           <span>{grp.items.length}</span>
                           <ChevronDown
                             className={`w-3 h-3 transition-transform duration-200 ${isCollapsed ? "-rotate-90" : ""}`}
@@ -1124,7 +1124,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                     <Briefcase className="w-3.5 h-3.5 tone-brand shrink-0" />
                     <span>顧問報告工具列</span>
                   </span>
-                  <span className="text-[11px] font-mono text-[var(--text-muted)]">
+                  <span className="text-[11.5px] font-mono text-[var(--text-muted)]">
                     {workspaceMode === "pro" ? "已開啟" : "收合"}
                   </span>
                 </button>
@@ -1132,7 +1132,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                 <button
                   type="button"
                   onClick={() => setShowOnboardingTour(true)}
-                  className="w-full py-1.5 px-2.5 rounded-lg surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] text-[11px] font-semibold text-[var(--text-main)] flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                  className="w-full py-1.5 px-2.5 rounded-lg surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] text-[11.5px] font-semibold text-[var(--text-main)] flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
                 >
                   <Compass className="w-3.5 h-3.5 tone-brand" />
                   <span>新手導覽・場景快導</span>
@@ -1142,7 +1142,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                   <button
                     type="button"
                     onClick={() => setShowPricing(true)}
-                    className="w-full py-1.5 px-2.5 rounded-lg btn-secondary text-[11px] font-semibold flex items-center justify-center gap-1.5 cursor-pointer active:scale-[0.98]"
+                    className="w-full py-1.5 px-2.5 rounded-lg btn-secondary text-[11.5px] font-semibold flex items-center justify-center gap-1.5 cursor-pointer active:scale-[0.98]"
                   >
                     <Crown className="w-3.5 h-3.5 tone-gold" />
                     解鎖全卷會員
@@ -1183,7 +1183,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                         {form.gender === "male" ? "乾造" : "坤造"}
                       </span>
                     </div>
-                    <div className="text-[11px] font-mono tabular-nums text-[var(--text-muted)] truncate leading-tight mt-0.5">
+                    <div className="text-[11.5px] font-mono tabular-nums text-[var(--text-muted)] truncate leading-tight mt-0.5">
                       {form.year}/{pad2(form.month)}/{pad2(form.day)} · {form.unknownTime ? "時辰待定" : `${pad2(form.hour)}:${pad2(form.minute)}`}
                     </div>
                   </div>
@@ -1200,7 +1200,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                   <button
                     type="button"
                     onClick={() => openBirthStudio("saved")}
-                    className="h-8 px-2 rounded-lg reading-well border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] text-[11px] font-semibold inline-flex items-center justify-center gap-1 cursor-pointer touch-manipulation transition-colors text-[var(--text-main)]"
+                    className="h-8 px-2 rounded-lg reading-well border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] text-[11.5px] font-semibold inline-flex items-center justify-center gap-1 cursor-pointer touch-manipulation transition-colors text-[var(--text-main)]"
                     aria-label="開啟命造收藏庫"
                     title="命造收藏庫"
                   >
@@ -1210,7 +1210,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                   <button
                     type="button"
                     onClick={() => openBirthStudio("create")}
-                    className="h-8 w-8 sm:w-auto sm:px-2.5 rounded-lg reading-well border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] text-[11px] font-semibold inline-flex items-center justify-center gap-1 cursor-pointer touch-manipulation transition-colors text-[var(--text-main)]"
+                    className="h-8 w-8 sm:w-auto sm:px-2.5 rounded-lg reading-well border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] text-[11.5px] font-semibold inline-flex items-center justify-center gap-1 cursor-pointer touch-manipulation transition-colors text-[var(--text-main)]"
                     aria-label={isDefaultDemo ? "輸入生辰" : "編輯生辰或切換命盤"}
                     title={isDefaultDemo ? "輸入生辰" : "換命盤"}
                   >

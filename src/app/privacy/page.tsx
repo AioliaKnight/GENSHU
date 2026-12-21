@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalPageShell } from "@/components/legal/LegalPageShell";
+import { SongCornerMarks } from "@/components/common/EditorialPrimitives";
 import { LocalDataEraserCard } from "@/components/legal/LocalDataEraserCard";
 import {
   DATA_DELETION_STEPS,
@@ -33,7 +34,8 @@ export default function PrivacyPolicyPage() {
       subtitle={`本政策適用於 ${LEGAL_META.coveredProducts}（以下合稱「本服務」），採本機優先、最小化資料處理與零廣告追蹤設計，完整公開我們於 Web、PWA、iOS（App Store）與 Android（Google Play）平台對資料的處理方式、權限用途與您的自主刪除權利。`}
     >
       {/* 1. Core Privacy Highlights */}
-      <section className="surface-card rounded-2xl p-5 sm:p-6 border border-[var(--border-subtle)] space-y-4">
+      <section className="relative overflow-hidden surface-card rounded-2xl p-5 sm:p-6 border border-[var(--border-subtle)] space-y-4">
+        <SongCornerMarks size="sm" />
         <h2 className="font-serif-editorial text-lg sm:text-xl font-bold text-[var(--text-main)]">
           一、核心隱私承諾
         </h2>
@@ -178,7 +180,7 @@ export default function PrivacyPolicyPage() {
               key={item.step}
               className="reading-well rounded-xl p-4 border border-[var(--border-subtle)] space-y-1.5"
             >
-              <div className="font-display-latin text-[11px] font-bold tracking-[0.14em] tone-gold tabular-nums">
+              <div className="font-display-latin text-[11.5px] font-bold tracking-[0.14em] tone-gold tabular-nums">
                 STEP {item.step}
               </div>
               <div className="font-serif-editorial text-xs sm:text-sm font-bold text-[var(--text-main)]">

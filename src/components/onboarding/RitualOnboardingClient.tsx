@@ -17,6 +17,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { BrandLockup, CelestialArchivalBackdrop } from "@/components/common/BrandEmblem";
+import { SongVermilionChop } from "@/components/common/EditorialPrimitives";
 import { CelestialCalibrationMandala } from "@/components/common/InteractiveAstrolabeOrb";
 import { GenshuMascotScene } from "@/components/common/GenshuMascotScene";
 import { TaijiThemeToggle } from "@/components/common/TaijiThemeToggle";
@@ -451,7 +452,7 @@ function CelestialCalibrationStage({
               exit={{ opacity: 0 }}
               transition={{ duration: 0.25 }}
               onClick={onSkipEarly}
-              className="text-[11px] font-serif-editorial text-[var(--text-muted)] hover:text-[var(--text-main)] underline underline-offset-4 cursor-pointer transition-colors"
+              className="text-[11.5px] font-serif-editorial text-[var(--text-muted)] hover:text-[var(--text-main)] underline underline-offset-4 cursor-pointer transition-colors"
             >
               排盤已就緒・提前揭卷
             </m.button>
@@ -837,7 +838,7 @@ export function RitualOnboardingClient() {
                         disabled={idx > step}
                         onClick={() => jumpToStep(node.step)}
                         aria-label={`第 ${idx + 1} 步：${node.label}`}
-                        className={`relative w-7 h-7 rounded-full font-serif-editorial text-[11px] font-bold flex items-center justify-center transition-all border ${
+                        className={`relative w-7 h-7 rounded-full font-serif-editorial text-[11.5px] font-bold flex items-center justify-center transition-all border ${
                           isActive
                             ? "bg-[var(--accent-brand)] text-[#f8f5ee] border-[var(--accent-brand)] scale-105 cursor-default"
                             : isDone
@@ -917,7 +918,7 @@ export function RitualOnboardingClient() {
 
                           <div className="space-y-2">
                             <div className="inline-flex items-center gap-2 text-xs font-mono tracking-[0.22em] tone-gold font-bold">
-                              <span>01 / 04 · 立名定儀</span>
+                              <span>01 / 04 · 立名定儀</span><SongVermilionChop char="名" />
                             </div>
                             <h1 className="font-serif-editorial text-2xl sm:text-3xl font-bold tracking-[0.04em] text-[var(--text-main)] leading-snug">
                               我們該如何稱呼你？
@@ -1060,7 +1061,7 @@ export function RitualOnboardingClient() {
                             <span className="text-[var(--text-muted)] mx-1.5">.</span>
                             {pad2(safeDay)}
                           </div>
-                          <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full surface-card border border-[var(--border-subtle)] text-[11px] font-serif-editorial tone-gold">
+                          <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full surface-card border border-[var(--border-subtle)] text-[11.5px] font-serif-editorial tone-gold">
                             <span>{ganzhiYearLabel}</span>
                           </div>
                         </div>
@@ -1219,7 +1220,7 @@ export function RitualOnboardingClient() {
                                       setHour(sc.hour);
                                       setMinute(sc.minute);
                                     }}
-                                    className={`min-h-[36px] rounded-lg border text-[11px] font-semibold cursor-pointer transition-colors ${
+                                    className={`min-h-[36px] rounded-lg border text-[11.5px] font-semibold cursor-pointer transition-colors ${
                                       isSel
                                         ? "pill-brand border-[var(--accent-brand)]"
                                         : "surface-card border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -1269,7 +1270,7 @@ export function RitualOnboardingClient() {
                           <h1 className="font-serif-editorial text-2xl sm:text-3xl font-bold tracking-[0.04em] text-[var(--text-main)] leading-snug">
                             你的第一口呼吸，在哪裡？
                           </h1>
-                          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full surface-card border border-[var(--border-subtle)] text-[11px] font-mono text-[var(--text-muted)]">
+                          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full surface-card border border-[var(--border-subtle)] text-[11.5px] font-mono text-[var(--text-muted)]">
                             <MapPin className="w-3.5 h-3.5 tone-brand" />
                             <span>
                               {selectedCity.name} · {Math.abs(selectedCity.latitude).toFixed(2)}°
@@ -1348,7 +1349,7 @@ export function RitualOnboardingClient() {
 
                         {/* Final Inscribed Coordinates Ledger Preview */}
                         <div className="pt-1">
-                          <div className="px-3.5 py-2 rounded-xl surface-elevated border border-[var(--border-subtle)] text-[11px] font-mono text-[var(--text-secondary)]">
+                          <div className="px-3.5 py-2 rounded-xl surface-elevated border border-[var(--border-subtle)] text-[11.5px] font-mono text-[var(--text-secondary)]">
                             <span className="tone-gold font-bold mr-1.5">待啟座標</span>
                             {inscribedSummary}
                           </div>

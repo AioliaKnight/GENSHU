@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { BrandEmblem, BrandLockup, SongColophonRule, CelestialArchivalBackdrop } from "@/components/common/BrandEmblem";
+import { SongCornerMarks, SongVermilionChop } from "@/components/common/EditorialPrimitives";
 import {
   QuickBirthChartBar,
   type QuickBirthPreviewSnapshot,
@@ -396,7 +397,7 @@ export function LandingPageClient() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
               {/* Left 7 Cols: Editorial Typography & Metrics */}
               <div className="lg:col-span-7 space-y-6 order-2 lg:order-1">
-                <div className="inline-flex items-center gap-2.5 text-[11px] font-display-latin tracking-[0.2em] uppercase text-[var(--text-muted)]">
+                <div className="inline-flex items-center gap-2.5 text-[11.5px] font-display-latin tracking-[0.2em] uppercase text-[var(--text-muted)]">
                   <span
                     className="w-6 h-[1.5px] shrink-0"
                     style={{ backgroundColor: "var(--accent-brand)" }}
@@ -463,7 +464,7 @@ export function LandingPageClient() {
                         {m.value}
                         <span className="text-xs font-medium tone-gold ml-0.5">{m.unit}</span>
                       </div>
-                      <div className="text-[11px] text-[var(--text-muted)] mt-1.5">{m.label}</div>
+                      <div className="text-[11.5px] text-[var(--text-muted)] mt-1.5">{m.label}</div>
                     </div>
                   ))}
                 </div>
@@ -519,7 +520,7 @@ export function LandingPageClient() {
                       </span>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-2 text-[11px]">
+                    <div className="grid grid-cols-2 gap-2 text-[11.5px]">
                       <div className="rounded-xl px-3 py-2 surface-elevated border border-[var(--border-subtle)]">
                         <div className="text-[11.5px] text-[var(--text-muted)]">東方看大環境與時機</div>
                         <div className="font-mono font-bold tone-jade mt-0.5">84 分 · 順風推進期</div>
@@ -530,7 +531,7 @@ export function LandingPageClient() {
                       </div>
                     </div>
 
-                    <p className="text-[11px] leading-relaxed text-[var(--text-secondary)]">
+                    <p className="text-[11.5px] leading-relaxed text-[var(--text-secondary)]">
                       今年重心：把力氣留在最能發揮的舞台；提醒：簽約與重大決定前替自己多留一步緩衝。
                     </p>
                   </div>
@@ -554,8 +555,9 @@ export function LandingPageClient() {
           <div className="space-y-8">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
               <div className="space-y-2 max-w-2xl">
-                <div className="text-[11px] font-mono tracking-[0.2em] uppercase tone-brand font-bold">
-                  01 · 從你在意的事開始
+                <div className="inline-flex items-center gap-2 text-[11.5px] font-mono tracking-[0.2em] uppercase tone-brand font-bold">
+                  <span>01 · 從你在意的事開始</span>
+                  <SongVermilionChop char="問" />
                 </div>
                 <h2 className="font-serif-editorial text-2xl sm:text-[32px] font-bold tracking-[0.03em] leading-snug text-[var(--text-main)]">
                   現在最想先看哪一個問題？
@@ -575,7 +577,7 @@ export function LandingPageClient() {
                   } ${idx >= 2 ? "md:border-t md:border-[var(--border-subtle)]" : ""}`}
                 >
                   <div className="space-y-3">
-                    <div className="flex items-center gap-2.5 text-[11px] font-mono tracking-[0.16em] text-[var(--text-muted)]">
+                    <div className="flex items-center gap-2.5 text-[11.5px] font-mono tracking-[0.16em] text-[var(--text-muted)]">
                       <span className={`font-bold ${sc.toneClass}`}>{sc.code}</span>
                       <span className="opacity-40">/</span>
                       <span>{sc.eyebrow}</span>
@@ -609,12 +611,13 @@ export function LandingPageClient() {
           </div>
 
           {/* Minimalist 3-Step Reading Ritual */}
-          <div className="rounded-2xl p-6 sm:p-8 surface-elevated border border-[var(--border-subtle)] space-y-6">
+          <div className="relative overflow-hidden rounded-2xl p-6 sm:p-8 surface-elevated border border-[var(--border-subtle)] space-y-6">
+            <SongCornerMarks size="sm" />
             <div className="flex items-center justify-between gap-3 flex-wrap">
               <h3 className="text-base sm:text-lg font-bold tracking-tight text-[var(--text-main)]">
                 只要三步，讀懂你的個人使用說明書
               </h3>
-              <span className="text-[11px] font-mono tracking-[0.14em] uppercase text-[var(--text-muted)]">
+              <span className="text-[11.5px] font-mono tracking-[0.14em] uppercase text-[var(--text-muted)]">
                 簡單三步驟
               </span>
             </div>
@@ -647,7 +650,7 @@ export function LandingPageClient() {
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
               <div className="space-y-2 max-w-2xl">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <span className="text-[11px] font-mono tracking-[0.2em] uppercase tone-gold font-bold">
+                  <span className="text-[11.5px] font-mono tracking-[0.2em] uppercase tone-gold font-bold">
                     02 · 為什麼選擇玄樞
                   </span>
                   <span className="text-xs px-2 py-0.5 rounded-full surface-card border border-[var(--border-subtle)] text-[var(--text-muted)] font-serif-editorial">
@@ -689,7 +692,7 @@ export function LandingPageClient() {
                     >
                       {et.glyph}
                     </span>
-                    <span className="text-[11px] font-serif-editorial font-semibold tone-gold">
+                    <span className="text-[11.5px] font-serif-editorial font-semibold tone-gold">
                       {et.roman}
                     </span>
                   </div>
@@ -710,8 +713,9 @@ export function LandingPageClient() {
         >
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-2 max-w-2xl">
-              <div className="text-[11px] font-mono tracking-[0.2em] uppercase tone-brand font-bold">
-                03 · 全部功能一覽
+              <div className="inline-flex items-center gap-2 text-[11.5px] font-mono tracking-[0.2em] uppercase tone-brand font-bold">
+                <span>03 · 全部功能一覽</span>
+                <SongVermilionChop char="器" />
               </div>
               <h2 className="font-serif-editorial text-2xl sm:text-[32px] font-bold tracking-[0.03em] leading-snug text-[var(--text-main)]">
                 核心入口與完整功能
@@ -728,16 +732,19 @@ export function LandingPageClient() {
               <Link
                 key={item.brand}
                 href={item.href}
-                className="group surface-card rounded-2xl p-6 border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] transition-colors duration-200 flex flex-col justify-between gap-5"
+                className="relative overflow-hidden group surface-card rounded-2xl p-6 border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] transition-colors duration-200 flex flex-col justify-between gap-5"
               >
-                <div className="space-y-3">
+                <SongCornerMarks size="sm" />
+                <div className="relative z-10 space-y-3">
                   <div className="flex items-start justify-between gap-2.5">
                     <div className="flex items-center gap-3 min-w-0">
-                      <BrandEmblem
-                        size={38}
-                        kiln={item.kiln}
-                        className="rounded-xl transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
-                      />
+                      <span className="inline-flex items-center justify-center rounded-full p-1 border border-[var(--accent-gold)]/30 bg-[var(--bg-card-elevated)]/65 shrink-0">
+                        <BrandEmblem
+                          size={34}
+                          kiln={item.kiln}
+                          className="rounded-lg transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+                        />
+                      </span>
                       <div className="min-w-0">
                         <div className="font-display-latin text-[11.5px] tracking-[0.16em] font-bold text-[var(--text-main)] truncate">
                           {item.brand}
@@ -767,7 +774,8 @@ export function LandingPageClient() {
           </div>
 
           {/* Zero-Horizontal-Scroll 6-Layer Interactive Atlas */}
-          <div className="surface-card rounded-2xl p-5 sm:p-7 border border-[var(--border-subtle)] space-y-6">
+          <div className="relative overflow-hidden surface-card rounded-2xl p-5 sm:p-7 border border-[var(--border-subtle)] space-y-6">
+            <SongCornerMarks size="sm" />
             <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="六層專館分類">
               {NAV_GROUPS.map((grp, idx) => {
                 const active = idx === activeLayerIdx;
@@ -819,7 +827,7 @@ export function LandingPageClient() {
         >
           <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-10">
             <div className="space-y-2 max-w-2xl">
-              <div className="text-[11px] font-mono tracking-[0.2em] uppercase tone-brand font-bold">
+              <div className="text-[11.5px] font-mono tracking-[0.2em] uppercase tone-brand font-bold">
                 04 · 方案介紹
               </div>
               <h2 className="font-serif-editorial text-2xl sm:text-[32px] font-bold tracking-[0.03em] leading-snug text-[var(--text-main)]">
@@ -872,7 +880,7 @@ export function LandingPageClient() {
                                 / 月
                               </span>
                             </div>
-                            <div className="text-[11px] font-mono text-[var(--text-muted)]">
+                            <div className="text-[11.5px] font-mono text-[var(--text-muted)]">
                               年繳 NT${plan.yearlyPriceTwd.toLocaleString()} / 年 · 約 {plan.monthlyPriceUsd} USD/mo
                             </div>
                           </div>
@@ -927,7 +935,7 @@ export function LandingPageClient() {
         <section id="faq" className="scroll-mt-20 border-t border-[var(--border-subtle)]/80 py-16 sm:py-24">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-12">
             <div className="space-y-2">
-              <div className="text-[11px] font-mono tracking-[0.2em] uppercase tone-brand font-bold">
+              <div className="text-[11.5px] font-mono tracking-[0.2em] uppercase tone-brand font-bold">
                 05 · 常見問題
               </div>
               <h2 className="font-serif-editorial text-2xl sm:text-[32px] font-bold tracking-[0.03em] leading-snug text-[var(--text-main)]">
@@ -966,7 +974,8 @@ export function LandingPageClient() {
             </div>
 
             {/* CIS v7.2 Flagship Celadon-Ground Closing Banner */}
-            <div className="relative overflow-hidden rounded-2xl p-7 sm:p-11 bg-[#3a6d66] text-[#f8f5ee] border border-[#f8f5ee]/20 text-center space-y-5 shadow-sm">
+            <div className="relative overflow-hidden rounded-2xl p-7 sm:p-11 bg-[#3a6d66] text-[#f8f5ee] border border-[#f8f5ee]/20 text-center space-y-5">
+            <SongCornerMarks size="md" className="opacity-70" />
               <div className="pointer-events-none absolute inset-2.5 rounded-xl border border-[#d8c29d]/25" aria-hidden="true" />
               <CelestialArchivalBackdrop motif="celestial" className="opacity-20" />
               <div className="relative z-10 space-y-5">
