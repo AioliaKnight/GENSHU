@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Mail, RefreshCw, ShieldCheck } from "lucide-react";
 import { LegalPageShell } from "@/components/legal/LegalPageShell";
+import { SongCornerMarks, SongExhibitionPlate, SongVermilionChop } from "@/components/common/EditorialPrimitives";
 import { LocalDataEraserCard } from "@/components/legal/LocalDataEraserCard";
 import { DATA_DELETION_STEPS, LEGAL_META, SUPPORT_FAQS } from "@/lib/legal";
 import { buildSupportJsonLd, SITE_URL } from "@/lib/seoRoutes";
@@ -37,6 +38,15 @@ export default function SupportPage() {
       title="客服支援、訂閱管理與資料刪除"
       subtitle={`無論您是在 Web、iOS 或 Android 使用 ${LEGAL_META.coveredProducts}，皆可於本頁快速查詢訂閱取消與回復購買步驟、排盤與塔羅常見問題，或直接一鍵清除本機所有個人資料。`}
     >
+      {/* 0. Exhibition Plate IV — Song Celadon Seal & Paper Charter */}
+      <SongExhibitionPlate
+        src="/brand/support-charter-seal.jpg"
+        alt="宋代汝窯青瓷印泥盒、壽山石印章與茶金細線繫結的手工宣紙契書"
+        plateNo="PLATE IV · 書房約定"
+        caption="本機優先・資料自主・透明訂閱之雙平台服務承諾"
+        aspectClass="aspect-[16/7] sm:aspect-[24/8]"
+      />
+
       {/* 1. Direct Contact & SLA Cards */}
       <section className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
         <div className="surface-card rounded-2xl p-5 border border-[var(--border-subtle)] space-y-2">
@@ -88,12 +98,16 @@ export default function SupportPage() {
       {/* 2. Self-Service Account & Data Deletion (#data-deletion) */}
       <section
         id="data-deletion"
-        className="scroll-mt-24 surface-card rounded-2xl p-5 sm:p-6 border border-[var(--border-subtle)] space-y-4"
+        className="relative scroll-mt-24 surface-card rounded-2xl p-5 sm:p-6 border border-[var(--border-subtle)] space-y-4"
       >
+        <SongCornerMarks size="sm" />
         <div className="space-y-1">
-          <h2 className="font-serif-editorial text-lg sm:text-xl font-bold text-[var(--text-main)]">
-            帳號與個人資料刪除中心
-          </h2>
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="font-serif-editorial text-lg sm:text-xl font-bold text-[var(--text-main)]">
+              帳號與個人資料刪除中心
+            </h2>
+            <SongVermilionChop char="約" />
+          </div>
           <p className="text-xs text-[var(--text-secondary)]">
             依 Apple App Store（Guideline 5.1.1(v)）與 Google Play 資料刪除規範，您可隨時透過以下三步驟完整刪除本機與任何客服／雲端聯繫紀錄：
           </p>
@@ -105,7 +119,7 @@ export default function SupportPage() {
               key={item.step}
               className="reading-well rounded-xl p-4 border border-[var(--border-subtle)] space-y-1.5"
             >
-              <div className="font-display-latin text-[11px] font-bold tracking-[0.14em] tone-gold tabular-nums">
+              <div className="font-display-latin text-[11.5px] font-bold tracking-[0.14em] tone-gold tabular-nums">
                 STEP {item.step}
               </div>
               <div className="font-serif-editorial text-xs sm:text-sm font-bold text-[var(--text-main)]">

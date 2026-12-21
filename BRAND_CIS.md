@@ -418,6 +418,9 @@ GENSHU 尊重傳統五術的清醒位階——**「一命二運三風水，四�
 | `public/brand/iching-plum-{day,night}.jpg` | 宋代墨梅 × 易經雲霧卦象日夜底圖（`iching`） | 子平八字、京房六爻、易經梅花專館 |
 | `public/brand/tarot-tree-{day,night}.jpg` | 卡巴拉生命之樹 × 月相銅版線刻日夜底圖（`tarot`） | 偉特塔羅、北歐盧恩、合成符文、卡巴拉 |
 | `public/brand/fengshui-mountain-{day,night}.jpg` | 宋代青綠雲山 × 羅盤細線日夜底圖（`fengshui`） | 奇門六壬羅盤、專屬擇吉、雙人合盤、五行水晶工坊 |
+| `public/brand/wiki-archive-scroll.jpg` | **CIS v7.6 宋版典籍書案圖版**（1200×675，94.5 KB，零文字） | `/wiki` 典籍知識圖譜百科 `PLATE II` 美術館圖版 |
+| `public/brand/study-sanctuary-desk.jpg` | **CIS v7.6 書房靜室光影圖版**（1200×675，104.5 KB，零文字） | `/login` 玄樞書房登入靜室 `PLATE III` 門首圖版 |
+| `public/brand/support-charter-seal.jpg` | **CIS v7.6 青瓷印泥契書圖版**（1200×675，85.0 KB，零文字） | `/support` 支援與資料刪除中心 `PLATE IV` 書房約定圖版 |
 | `public/fonts/Erilaz-Regular.woff2` | 自託管古北歐盧恩碑文字型（SIL OFL 1.1） | 24 古弗薩克盧恩符文專區（限定 `U+16A0–16FF`） |
 | `public/tarot/` | 78 張 1909 偉特塔羅高解析實圖 ＋ `card-back.png`（CIS v7.5 黑底鎏金立體雕金渾儀 180° 盲抽典藏高解析 PNG 牌背） | 塔羅抽牌、牌面互動分析與 78 牌百科 |
 | `public/mascot/` | 書房三靈獸（玄小狐・樞小鶴・窯小猊）57 張零白邊透明 PNG 姿勢圖（9 態含害羞連擊） | APP 首頁陪伴閣、開卷四步、六爻、塔羅與定心儀式 |
@@ -457,3 +460,23 @@ GENSHU 尊重傳統五術的清醒位階——**「一命二運三風水，四�
 - **四窯單品識別**：全站首頁與單品矩陣擴編為宋瓷四窯旗艦（`GENSHU · LIVING` 汝窯天青、`GENSHU · TAROT` 官窯深花青靛、`GENSHU · BAZI` 鈞窯海棠暗朱、`GENSHU · ZIWEI` 紫檀星靛），共用統一頂部導覽 `SiteMasthead.tsx`。
 - **防複讀白話語彙層**：新增 `siteWideLexiconDB.ts`（第 108 座原典詞庫），以 FNV-1a 決定性輪替消弭制式文案重複，並將內部碰撞定級全面轉譯為「微幅波動／變動提醒／轉折高峰」與一鍵白話解說。
 - **對外合規語彙對齊**：所有廣告素材、商店描述與社群卡片同步遵循 `docs/APP_STORE_COMPLIANCE.md` Section 4「自我覺察語彙白名單」，嚴禁宿命恐嚇、醫療療效與投資承諾字眼。
+### 增補：CIS v7.6 宋版典藏誌美學系統、全站字卡與編輯圖版規範（`v12.258–v12.262`）
+承襲 CIS v6.2 編輯語調、CIS v6.3 零陰影與中文 `>= 11.5px` 閱讀底線、CIS v7.5 三大官方基底 LOGO，CIS v7.6 將 `/brand` 品牌誌淬鍊出的「宋版典藏誌（Song-Edition Archival Monograph）」視覺語彙抽離為全站共用元件（`src/components/common/EditorialPrimitives.tsx`），統一延伸至 20 座命理專館與消費端路由：
+
+1. **五大宋版典藏誌共用語彙**：
+   - **四角書版對位線（`SongCornerMarks`）**：以 `1px` 茶金細線 L 型裁切角標構築書版秩序，完全取代投影陰影（Zero `shadow-*`）。
+   - **禮儀雙環徽章（Ceremonial Double-Ring Crest）**：於 `BrandEmblem` 外圍加設 `1px` 茶金呼吸細環，用於品牌扉頁、20 座專館 `SongFolioHero` 頁首、`/login` 書房門首與 `/onboarding` 字卡落款。
+   - **朱砂單字落款印（`SongVermilionChop`）**：採 `20px–24px` 圓角方印搭配淡朱砂底韻，依場域賦予專屬印文：`樞`（品牌與書房總樞）、`典`（`/wiki` 典籍百科）、`約`（`/support` 隱私與資料刪除約定）、`印 / 箴 / 和`（`/onboarding` 命格字卡三部曲）。
+   - **美術館圖版框（`SongExhibitionPlate`）**：以 16:9／24:8 寬幅比例承載宋瓷靜物編輯插畫，內嵌四角對位線與底部 `PLATE I–IV` 雙欄圖說列（等寬羅馬編號 × 宋版明朝中文副標）。
+   - **頂部閱讀進度細線（Scroll Progress Hairline）**：於 `/brand` 長篇品牌誌頂部配置 `2px` 天青→茶金→朱砂漸層進度細線，低干擾標示閱讀深度。
+2. **全站路由與字卡套用矩陣**：
+   - **`/brand`**：品牌誌母艦（`PLATE I`、書房序言、4×2 七階哲學畫廊、不對稱承諾契約帳本、4 大受眾情境與 16 題 FAQ）。
+   - **20 座命理專館（`SongFolioHero` / `EmptyGalleryState`）**：全面升級四角書版對位線、禮儀雙環徽章、`11.5px` 眉標底線與可選朱砂單字印。
+   - **`/wiki`**：導入 `PLATE II · 典籍書案`（`wiki-archive-scroll.jpg`）與「典」字朱砂印，全頁統一 `>= 11.5px` 字級底線。
+   - **`/login`**：導入 `PLATE III · 書房靜室`（`study-sanctuary-desk.jpg`）、禮儀雙環徽章、「樞」字朱砂印與頁尾書眉收束線。
+   - **`/support`、`/privacy`、`/terms`**：`LegalPageShell` 升級四角對位線與禮儀雙環徽章；`/support` 導入 `PLATE IV · 書房約定`（`support-charter-seal.jpg`）與「約」字朱砂印。
+   - **`/onboarding` 命格字卡（`OnboardingArtCards.tsx`）**：三張分享字卡統一加入四角對位線、專屬朱砂落款印（`印`／`箴`／`和`）與雙環徽章頁尾。
+3. **AI 輔助編輯插畫製程紀律（Editorial Artwork Guardrails）**：
+   - 嚴禁於圖面內生成任何中英文字、書法印文、標誌或浮水印（文字與印記一律由前端 DOM 與向量元件疊加，確保跨語系與高解析銳利度）。
+   - 色票嚴格鎖定汝窯天青（`#2F5D56`）、暖宣紙（`#F4F1EA`）、茶金（`#A8844C`）、松煙墨與淡朱砂，保留充足侘寂負空間。
+   - 單張輸出統一壓縮為 `1200×675` 漸進式 JPEG 且檔案體積 `<= 120 KB`，前端非首屏一律加上 `loading="lazy" decoding="async"`。

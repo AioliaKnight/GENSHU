@@ -4,7 +4,8 @@ import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import type { getPublicKnowledgeCatalog } from "@/lib/data/knowledgeGraphIndex";
 import { ArrowLeft, BookOpen, Compass, Layers, Search, Sparkles } from "lucide-react";
-import { BrandLockup, SongColophonRule } from "@/components/common/BrandEmblem";
+import { BrandEmblem, BrandLockup, SongColophonRule } from "@/components/common/BrandEmblem";
+import { SongCornerMarks, SongExhibitionPlate, SongFolioRunningLine, SongVermilionChop } from "@/components/common/EditorialPrimitives";
 import { TaijiThemeToggle } from "@/components/common/TaijiThemeToggle";
 import { SiteMasthead } from "@/components/layout/SiteMasthead";
 import { STORAGE_KEYS } from "@/lib/storage";
@@ -117,7 +118,7 @@ export function WikiEncyclopediaClient({ catalog }: { catalog: CatalogData }) {
             <Link href="/" className="flex items-center shrink-0 group">
               <BrandLockup size="md" variant="seal" interactive />
             </Link>
-            <span className="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-lg text-[11px] font-bold pill-gold whitespace-nowrap">
+            <span className="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-lg text-[11.5px] font-bold pill-gold whitespace-nowrap">
               典籍百科
             </span>
           </>
@@ -136,9 +137,20 @@ export function WikiEncyclopediaClient({ catalog }: { catalog: CatalogData }) {
       />
       <main className="flex-1 px-4 py-6 sm:px-6 lg:px-10">
         <div className="max-w-6xl mx-auto space-y-6">
-        {/* Top Header */}
-        <header className="antique-frame rounded-2xl p-5 sm:p-7 space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3">
+        {/* Top Header — CIS v7.6 Song-Edition Archival Monograph Masthead */}
+        <header className="relative antique-frame archival-corner-frame rounded-2xl p-5 sm:p-7 space-y-5 overflow-hidden">
+          <div className="song-hero-glaze" aria-hidden="true" />
+          <SongCornerMarks size="md" />
+          <div
+            className="hidden sm:flex items-center justify-center absolute top-6 right-6 pointer-events-none select-none song-folio-watermark"
+            aria-hidden="true"
+          >
+            <span className="inline-flex items-center justify-center rounded-full p-1.5 border border-[var(--accent-gold)]/25">
+              <BrandEmblem size={42} variant="outline" className="!bg-transparent border-[var(--accent-gold)]/40" />
+            </span>
+          </div>
+
+          <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 sm:pr-16">
             <Link
               href="/"
               className="inline-flex items-center gap-1.5 text-xs font-semibold tone-brand hover:underline"
@@ -162,13 +174,28 @@ export function WikiEncyclopediaClient({ catalog }: { catalog: CatalogData }) {
             </div>
           </div>
 
-          <div className="space-y-1.5">
+          <div className="relative z-10 space-y-2 sm:pr-16">
+            <div className="flex items-center gap-2 flex-wrap">
+              <SongFolioRunningLine label="典藏百科 · ARCHIVAL KNOWLEDGE GRAPH" />
+              <SongVermilionChop char="典" />
+            </div>
             <h1 className="font-serif-editorial text-2xl sm:text-3xl font-bold tracking-[0.04em]">
               GENSHU | 玄樞公開典籍知識圖譜百科
             </h1>
-            <p className="text-sm text-[var(--text-secondary)] leading-relaxed max-w-3xl">
+            <p className="text-sm text-[var(--text-secondary)] leading-[1.82] max-w-3xl">
               收錄《紫微斗數全書》《太微賦》《骨髓賦》《中州派講義》與《協紀辨方書》結構化條目：涵蓋 83 條紫微古典格局（含破格與救應）、14 主星原典、十二宮心法、六大人生軸線專論與二十八宿擇吉索引。
             </p>
+          </div>
+
+          {/* Exhibition Plate II — Bespoke Song-Dynasty Archival Desk Artwork */}
+          <div className="relative z-10">
+            <SongExhibitionPlate
+              src="/brand/wiki-archive-scroll.jpg"
+              alt="宋版書案上的線裝古籍卷軸、汝窯青瓷茶壺與黃銅渾儀羅盤"
+              plateNo="PLATE II · 典籍書案"
+              caption="古籍原典 × 天文星曆 · 結構化白話對照索引"
+              aspectClass="aspect-[16/7] sm:aspect-[24/8]"
+            />
           </div>
 
           {/* Search & Tab Controls */}
@@ -256,7 +283,7 @@ export function WikiEncyclopediaClient({ catalog }: { catalog: CatalogData }) {
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="font-mono text-[11px] px-1.5 py-0.5 rounded surface-elevated text-[var(--text-muted)]">
+                        <span className="font-mono text-[11.5px] px-1.5 py-0.5 rounded surface-elevated text-[var(--text-muted)]">
                           {p.id}
                         </span>
                         <h2 className="font-serif-editorial font-bold text-base text-[var(--text-main)]">
@@ -264,7 +291,7 @@ export function WikiEncyclopediaClient({ catalog }: { catalog: CatalogData }) {
                         </h2>
                         <span className={`tag-slip font-bold ${gradePill}`}>{p.grade}</span>
                       </div>
-                      <span className="text-[11px] text-[var(--text-muted)] shrink-0">
+                      <span className="text-[11.5px] text-[var(--text-muted)] shrink-0">
                         {p.source}
                       </span>
                     </div>
@@ -304,7 +331,7 @@ export function WikiEncyclopediaClient({ catalog }: { catalog: CatalogData }) {
                   <h2 className="font-serif-editorial font-bold text-base tone-cinnabar">
                     {st.starName}
                   </h2>
-                  <span className="text-[11px] text-[var(--text-muted)]">
+                  <span className="text-[11.5px] text-[var(--text-muted)]">
                     {st.classicalSource}
                   </span>
                 </div>
@@ -346,7 +373,7 @@ export function WikiEncyclopediaClient({ catalog }: { catalog: CatalogData }) {
                   <h2 className="font-serif-editorial font-bold text-base tone-brand">
                     {pal.palaceName}
                   </h2>
-                  <span className="text-[11px] text-[var(--text-muted)]">
+                  <span className="text-[11.5px] text-[var(--text-muted)]">
                     {pal.classicalSource}
                   </span>
                 </div>
@@ -373,7 +400,7 @@ export function WikiEncyclopediaClient({ catalog }: { catalog: CatalogData }) {
                   <h2 className="font-serif-editorial font-bold text-base text-[var(--text-main)]">
                     {dm.title}（{dm.axisName}）
                   </h2>
-                  <span className="text-[11px] text-[var(--text-muted)]">
+                  <span className="text-[11.5px] text-[var(--text-muted)]">
                     {dm.classicalSource}
                   </span>
                 </div>
@@ -403,14 +430,14 @@ export function WikiEncyclopediaClient({ catalog }: { catalog: CatalogData }) {
                     {m.fullName}
                   </h2>
                   <span
-                    className={`tag-slip text-[11px] font-bold ${
+                    className={`tag-slip text-[11.5px] font-bold ${
                       m.auspice === "吉" ? "pill-jade" : "pill-cinnabar"
                     }`}
                   >
                     {m.auspice}
                   </span>
                 </div>
-                <div className="text-[11px] text-[var(--text-muted)]">{m.group}</div>
+                <div className="text-[11.5px] text-[var(--text-muted)]">{m.group}</div>
                 <p className="leading-relaxed text-[var(--text-secondary)]">{m.meaning}</p>
                 <p className="leading-relaxed tone-brand font-medium">▸ {m.modernTip}</p>
               </article>

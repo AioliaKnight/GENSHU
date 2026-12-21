@@ -23,7 +23,9 @@ import {
   BrandEmblem,
   BrandLockup,
   CelestialArchivalBackdrop,
+  SongColophonRule,
 } from "@/components/common/BrandEmblem";
+import { SongCornerMarks, SongVermilionChop } from "@/components/common/EditorialPrimitives";
 import { TaijiThemeToggle } from "@/components/common/TaijiThemeToggle";
 import { SiteMasthead } from "@/components/layout/SiteMasthead";
 import {
@@ -480,22 +482,48 @@ export function LoginScreenClient() {
             initial={prefersReduced ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.28, ease: SONG_EASE }}
-            className="w-full max-w-[400px] rounded-[24px] surface-card border border-[var(--border-strong)]/80 px-6 py-8 sm:px-8 sm:py-9 space-y-6"
+            className="relative w-full max-w-[436px] rounded-[24px] surface-card border border-[var(--border-strong)]/80 overflow-hidden"
           >
-            {/* Brand Seal Header */}
-            <div className="flex flex-col items-center text-center space-y-3">
-              <BrandEmblem size={44} variant={isYin ? "obsidian" : "celadon-ground"} />
-              <div className="space-y-1">
-                <h1 className="font-serif-editorial text-[22px] sm:text-2xl font-bold tracking-[0.04em] text-[var(--text-main)]">
-                  {user ? "已登入玄樞書房" : "登入玄樞書房"}
-                </h1>
-                <p className="text-xs text-[var(--text-muted)] leading-relaxed">
-                  {user
-                    ? "跨裝置同步命盤、占卜日誌與活盤紀錄"
-                    : "同步您的命盤與日誌，或直接免登入使用"}
-                </p>
+            {/* Exhibition Plate III — Quiet Song Study Sanctuary Header */}
+            <div className="relative aspect-[16/7] w-full overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-card-elevated)]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/brand/study-sanctuary-desk.jpg"
+                alt="晨光灑落的宋代書房木案、青瓷花瓶與黃銅星盤"
+                loading="lazy"
+                decoding="async"
+                className={`w-full h-full object-cover object-center ${isYin ? "opacity-75 brightness-90" : ""}`}
+              />
+              <div
+                className="absolute inset-0 bg-gradient-to-t from-[var(--bg-card)] via-[var(--bg-card)]/20 to-transparent pointer-events-none"
+                aria-hidden="true"
+              />
+              <SongCornerMarks size="sm" />
+              <div className="absolute bottom-2.5 left-4 right-4 flex items-center justify-between text-[11.5px]">
+                <span className="font-mono font-semibold tracking-[0.14em] tone-gold uppercase bg-[var(--bg-card)]/85 px-2 py-0.5 rounded-md border border-[var(--border-subtle)]">
+                  PLATE III · 書房靜室
+                </span>
+                <SongVermilionChop char="樞" />
               </div>
             </div>
+
+            <div className="relative px-6 py-7 sm:px-8 sm:py-8 space-y-6">
+              {/* Ceremonial Double-Ring Brand Seal Header */}
+              <div className="flex flex-col items-center text-center space-y-3">
+                <span className="inline-flex items-center justify-center rounded-full p-2 border border-[var(--accent-gold)]/35 bg-[var(--bg-card-elevated)]/60">
+                  <BrandEmblem size={42} variant={isYin ? "obsidian" : "celadon-ground"} />
+                </span>
+                <div className="space-y-1">
+                  <h1 className="font-serif-editorial text-[22px] sm:text-2xl font-bold tracking-[0.04em] text-[var(--text-main)]">
+                    {user ? "已登入玄樞書房" : "登入玄樞書房"}
+                  </h1>
+                  <p className="text-xs text-[var(--text-muted)] leading-relaxed">
+                    {user
+                      ? "跨裝置同步命盤、占卜日誌與活盤紀錄"
+                      : "同步您的命盤與日誌，或直接免登入使用"}
+                  </p>
+                </div>
+              </div>
 
             {/* Callback Status Pill (never show an error pill if the user is already signed in) */}
             {noticeText && !(user && noticeTone === "cinnabar") && (
@@ -794,18 +822,22 @@ export function LoginScreenClient() {
               </div>
             )}
 
-            <input
-              ref={importInputRef}
-              type="file"
-              accept="application/json,.json"
-              onChange={handleLocalImport}
-              className="hidden"
-            />
+              <input
+                ref={importInputRef}
+                type="file"
+                accept="application/json,.json"
+                onChange={handleLocalImport}
+                className="hidden"
+              />
+            </div>
           </m.div>
         </main>
 
         {/* Minimal Single-Line Legal Footer */}
-        <footer className="relative z-20 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-3 px-5 text-center">
+        <footer className="relative z-20 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-2 px-5 text-center space-y-3">
+          <div className="max-w-xs mx-auto">
+            <SongColophonRule compact />
+          </div>
           <div className="flex flex-wrap items-center justify-center gap-3 text-[11.5px] text-[var(--text-muted)]">
             <Link href="/terms" className="hover:text-[var(--text-main)] transition-colors">
               服務條款

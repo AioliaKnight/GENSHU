@@ -259,6 +259,117 @@ export function ArchivalSpecStamp({ code, label, className = "" }: ArchivalSpecS
   );
 }
 
+/**
+ * CIS v7.6 Song-Edition Archival Corner Registration Marks (宋版四角書版對位線).
+ * Four hairline L-brackets evoking classical woodblock colophon frames without box shadows.
+ */
+export function SongCornerMarks({
+  size = "md",
+  className = "",
+}: {
+  size?: "sm" | "md";
+  className?: string;
+}) {
+  const pos =
+    size === "sm"
+      ? {
+          tl: "top-2.5 left-2.5 w-2.5 h-2.5",
+          tr: "top-2.5 right-2.5 w-2.5 h-2.5",
+          bl: "bottom-2.5 left-2.5 w-2.5 h-2.5",
+          br: "bottom-2.5 right-2.5 w-2.5 h-2.5",
+        }
+      : {
+          tl: "top-3 left-3 w-3.5 h-3.5",
+          tr: "top-3 right-3 w-3.5 h-3.5",
+          bl: "bottom-3 left-3 w-3.5 h-3.5",
+          br: "bottom-3 right-3 w-3.5 h-3.5",
+        };
+  return (
+    <div className={`pointer-events-none select-none ${className}`} aria-hidden="true">
+      <span className={`absolute ${pos.tl} border-t border-l border-[var(--accent-gold)]/45`} />
+      <span className={`absolute ${pos.tr} border-t border-r border-[var(--accent-gold)]/45`} />
+      <span className={`absolute ${pos.bl} border-b border-l border-[var(--accent-gold)]/45`} />
+      <span className={`absolute ${pos.br} border-b border-r border-[var(--accent-gold)]/45`} />
+    </div>
+  );
+}
+
+/**
+ * CIS v7.6 Song-Edition Vermilion Single-Character Seal Chop (朱砂單字落款印).
+ */
+export function SongVermilionChop({
+  char,
+  size = "sm",
+  className = "",
+}: {
+  char: string;
+  size?: "sm" | "md";
+  className?: string;
+}) {
+  const box = size === "md" ? "w-6 h-6 text-[12px]" : "w-5 h-5 text-[11.5px]";
+  return (
+    <span
+      aria-hidden="true"
+      className={`inline-flex items-center justify-center rounded-[4px] border border-[var(--accent-cinnabar)]/55 bg-[var(--accent-cinnabar)]/[0.07] font-serif-editorial font-bold leading-none tone-cinnabar shrink-0 select-none ${box} ${className}`}
+    >
+      {char}
+    </span>
+  );
+}
+
+/**
+ * CIS v7.6 Museum Exhibition Plate Frame (宋版美術館圖版框).
+ * Enforces flat wabi-sabi hairline framing, corner registration marks, dark-mode glaze harmony,
+ * and lazy async decoding for non-hero editorial artworks.
+ */
+export function SongExhibitionPlate({
+  src,
+  alt,
+  plateNo,
+  caption,
+  aspectClass = "aspect-[21/9] sm:aspect-[24/9]",
+  priority = false,
+  className = "",
+}: {
+  src: string;
+  alt: string;
+  plateNo: string;
+  caption: string;
+  aspectClass?: string;
+  priority?: boolean;
+  className?: string;
+}) {
+  return (
+    <figure
+      className={`relative rounded-2xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] ${className}`}
+    >
+      <div className={`relative w-full overflow-hidden ${aspectClass}`}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={src}
+          alt={alt}
+          loading={priority ? "eager" : "lazy"}
+          decoding="async"
+          className="w-full h-full object-cover object-center transition-transform duration-700 ease-out"
+        />
+        <div
+          className="absolute inset-0 pointer-events-none bg-gradient-to-t from-[var(--bg-card)]/45 via-transparent to-transparent"
+          aria-hidden="true"
+        />
+        <SongCornerMarks size="sm" />
+      </div>
+      <figcaption className="px-4 py-2.5 border-t border-[var(--border-subtle)] bg-[var(--bg-card)]/90 flex flex-wrap items-center justify-between gap-2 text-[11.5px]">
+        <span className="font-mono font-semibold tracking-[0.14em] tone-gold uppercase">
+          {plateNo}
+        </span>
+        <span className="font-serif-editorial text-[var(--text-secondary)] tracking-[0.04em]">
+          {caption}
+        </span>
+      </figcaption>
+    </figure>
+  );
+}
+
 export interface SongFolioHeroProps {
   /** Internal archival folio code (placed quietly in Row 3 internal colophon) */
   eyebrow: string;
@@ -270,6 +381,8 @@ export interface SongFolioHeroProps {
   icon?: React.ReactNode;
   /** Optional classical folio colophon label (e.g., "卷五・子平八字", placed in Row 3) */
   sealLabel?: string;
+  /** Optional single-character vermilion seal chop (CIS v7.6) */
+  sealChar?: string;
   /**
    * Row 1 (優先・第一排): Interactive controls — expandable explainers (InfoExplainer),
    * navigation links, mode switchers, export/share buttons.
@@ -311,7 +424,7 @@ export function SongFolioRunningLine({
 }) {
   return (
     <div
-      className={`inline-flex items-center gap-2 text-[11px] font-serif-editorial font-semibold tracking-[0.16em] tone-gold ${className}`}
+      className={`inline-flex items-center gap-2 text-[11.5px] font-serif-editorial font-semibold tracking-[0.16em] tone-gold ${className}`}
     >
       <span className="w-3.5 h-[1.5px] bg-[var(--accent-brand)]/75 shrink-0" aria-hidden="true" />
       <span className="w-1 h-1 rotate-45 bg-[var(--accent-gold)]/85 shrink-0" aria-hidden="true" />
@@ -330,6 +443,7 @@ export function SongFolioHero({
   subtitle,
   icon,
   sealLabel,
+  sealChar,
   actions,
   tags,
   meta,
@@ -346,17 +460,25 @@ export function SongFolioHero({
       className={`relative antique-frame archival-corner-frame rounded-xl p-4 sm:p-6 overflow-hidden ${className}`}
     >
       <div className="song-hero-glaze" aria-hidden="true" />
+      <SongCornerMarks size="sm" />
       <CelestialArchivalBackdrop align={backdropAlign} motif={backdropMotif} />
       <div
         className="hidden sm:flex items-center justify-center absolute top-5 right-5 pointer-events-none select-none song-folio-watermark"
         aria-hidden="true"
       >
-        <BrandEmblem size={42} variant="outline" className="!bg-transparent border-[var(--accent-gold)]/35" />
+        <span className="inline-flex items-center justify-center rounded-full p-1.5 border border-[var(--accent-gold)]/25">
+          <BrandEmblem size={40} variant="outline" className="!bg-transparent border-[var(--accent-gold)]/40" />
+        </span>
       </div>
       <div className="relative z-10 space-y-2.5 sm:space-y-4">
         {/* Graphic Typography Masthead: Quiet Song Running-Line + Pure Display Title */}
-        <div className="space-y-1.5 sm:space-y-2 min-w-0 sm:pr-12">
-          {sealLabel && <SongFolioRunningLine label={sealLabel} />}
+        <div className="space-y-1.5 sm:space-y-2 min-w-0 sm:pr-14">
+          {(sealLabel || sealChar) && (
+            <div className="flex items-center gap-2 flex-wrap">
+              {sealLabel && <SongFolioRunningLine label={sealLabel} />}
+              {sealChar && <SongVermilionChop char={sealChar} />}
+            </div>
+          )}
           <h2 className="folio-title flex items-center gap-2 sm:gap-2.5 flex-wrap">
             {icon && <span className="tone-brand shrink-0 inline-flex items-center">{icon}</span>}
             <span>{title}</span>
@@ -404,10 +526,13 @@ export function EmptyGalleryState({
       className={`relative antique-frame archival-corner-frame rounded-xl p-6 sm:p-8 text-center space-y-3 overflow-hidden ${className}`}
     >
       <div className="song-hero-glaze" aria-hidden="true" />
+      <SongCornerMarks size="sm" />
       <CelestialArchivalBackdrop align="center" />
       <div className="relative z-10 space-y-3">
         <div className="flex justify-center">
-          <BrandEmblem size={44} variant="gold" />
+          <span className="inline-flex items-center justify-center rounded-full p-2 border border-[var(--accent-gold)]/30 bg-[var(--bg-card)]/70">
+            <BrandEmblem size={42} variant="gold" />
+          </span>
         </div>
         <div className="space-y-1">
           <h4 className="font-serif-editorial font-bold text-sm sm:text-base text-[var(--text-main)]">

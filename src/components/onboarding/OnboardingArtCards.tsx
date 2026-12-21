@@ -3,6 +3,7 @@
 import React from "react";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { BrandEmblem } from "@/components/common/BrandEmblem";
+import { SongCornerMarks, SongVermilionChop } from "@/components/common/EditorialPrimitives";
 import { TactileFolioCard } from "@/components/common/TactileFolioCard";
 import type { UnifiedAnalysisResponse } from "@/lib/types";
 import {
@@ -251,6 +252,7 @@ export function OnboardingArtCards({
         transition={{ duration: 0.42, ease: SONG_EASE }}
         className="relative antique-frame ritual-corner-frame rounded-2xl overflow-hidden bg-[var(--bg-card)]"
       >
+        <SongCornerMarks size="sm" className="z-20" />
         {/* Top Celadon Editorial Hairline Sweep */}
         <m.div
           aria-hidden="true"
@@ -264,12 +266,15 @@ export function OnboardingArtCards({
         <div className="relative z-10 p-5 sm:p-6 space-y-5">
           {/* Archival Issue Metadata Strip */}
           <div className="flex items-center justify-between gap-2 pb-3 border-b border-[var(--border-subtle)] text-[11.5px] font-mono tracking-[0.14em] text-[var(--text-muted)]">
-            <span className="tone-gold font-bold">
-              {variant === "origin"
-                ? "NO. 01 · ORIGIN SEAL"
-                : variant === "axiom"
-                ? "NO. 02 · DAILY AXIOM"
-                : "NO. 03 · TEN-PULSE HARMONIC"}
+            <span className="inline-flex items-center gap-2 tone-gold font-bold">
+              <SongVermilionChop char={variant === "origin" ? "印" : variant === "axiom" ? "箴" : "和"} />
+              <span>
+                {variant === "origin"
+                  ? "NO. 01 · ORIGIN SEAL"
+                  : variant === "axiom"
+                  ? "NO. 02 · DAILY AXIOM"
+                  : "NO. 03 · TEN-PULSE HARMONIC"}
+              </span>
             </span>
             <span className="truncate">
               {cityShort} · 真太陽時 {analysis.bazi.trueSolar.trueSolarTime}
@@ -455,7 +460,7 @@ export function OnboardingArtCards({
                 </m.div>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-[var(--text-muted)]">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-[11.5px] font-mono text-[var(--text-muted)]">
                 <span>喜用：{analysis.bazi.dayMaster.xiYong.join("・")}</span>
                 <span>
                   人類圖：{analysis.humanDesign.type} {analysis.humanDesign.profile}
@@ -500,7 +505,7 @@ export function OnboardingArtCards({
                         delay: prefersReduced ? 0 : 0.32 + idx * 0.05,
                         ease: SONG_EASE,
                       }}
-                      className="text-[11px] px-2.5 py-1 rounded-lg surface-elevated border border-[var(--border-subtle)] text-[var(--text-secondary)] font-medium"
+                      className="text-[11.5px] px-2.5 py-1 rounded-lg surface-elevated border border-[var(--border-subtle)] text-[var(--text-secondary)] font-medium"
                     >
                       {kw}
                     </m.span>
@@ -513,7 +518,7 @@ export function OnboardingArtCards({
           {/* Archival Colophon Footer */}
           <div className="pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between gap-2">
             <div className="flex items-center gap-2.5 min-w-0">
-              <BrandEmblem size={28} kiln="flagship" />
+              <span className="inline-flex items-center justify-center rounded-full p-1 border border-[var(--accent-gold)]/30 bg-[var(--bg-card-elevated)]/70"><BrandEmblem size={26} kiln="flagship" /></span>
               <div className="min-w-0 text-left">
                 <div className="font-serif-editorial text-xs font-bold text-[var(--text-main)] tracking-[0.06em]">
                   GENSHU · 玄樞

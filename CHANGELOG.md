@@ -2,6 +2,13 @@
 
 > Active recent releases (`v12.230`–latest). Older historical releases are preserved in [`docs/archive/CHANGELOG_ARCHIVE.md`](./docs/archive/CHANGELOG_ARCHIVE.md).
 
+## [12.262.0] - 2026-12-21
+### Added & Changed
+- **CIS v7.6 宋版典藏誌全站美學延伸（Shared Monograph Primitives）**：於 `EditorialPrimitives.tsx` 抽出 `SongCornerMarks`（四角書版對位線）、`SongVermilionChop`（朱砂單字落款印）與 `SongExhibitionPlate`（美術館圖版框），同步升級 `SongFolioHero` 與 `EmptyGalleryState`，讓 20 座命理專館一致繼承宋版典藏誌視覺工藝與 `>= 11.5px` 字級底線。
+- **三張 AI 宋瓷靜物編輯插畫（`< 120 KB` 漸進式 JPEG、零文字）**：新增 `public/brand/wiki-archive-scroll.jpg`（94.5 KB）、`public/brand/study-sanctuary-desk.jpg`（104.5 KB）與 `public/brand/support-charter-seal.jpg`（85.0 KB），以 `loading="lazy" decoding="async"` 實裝至 `/wiki`（`PLATE II`）、`/login`（`PLATE III`）與 `/support`（`PLATE IV`）。
+- **多路由與命格字卡升級**：同步將四角對位線、禮儀雙環徽章與專屬朱砂印（`典 / 樞 / 約 / 印 / 箴 / 和`）套用至 `/wiki`、`/login`、`LegalPageShell`（`/support`、`/privacy`、`/terms`）與 `/onboarding` 三張分享字卡（`OnboardingArtCards.tsx`）。
+- **CIS 與品牌識別文件同步**：更新 `BRAND_CIS.md`（新增 CIS v7.6 全站字卡與 AI 編輯插畫製程規範、資產目錄）與 `docs/BRAND_VOICE_AND_TONE.md`（受眾問答與圖版落款語氣規範）。
+
 ## [12.261.0] — 2026-12-21
 - **Brand Chronicle (`/brand`) Full-Page Editorial Rhythm & Content Polish**:
   - Added a scroll-driven celadon-gold-cinnabar reading progress hairline along the bottom edge of `SiteMasthead` on `/brand`.
