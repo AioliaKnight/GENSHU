@@ -6,6 +6,10 @@ on:
   pull_request:
     branches: [main]
 
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   verify-and-build:
     runs-on: ubuntu-latest
@@ -17,7 +21,18 @@ jobs:
           node-version: "22"
           cache: "npm"
       - run: npm ci
-      - run: npm run verify
+      - name: Verify · KB audit
+        run: npm run kb:audit
+      - name: Verify · Tarot audit
+        run: npm run tarot:audit
+      - name: Verify · Sync audit (docs/version/links)
+        run: npm run sync:audit
+      - name: Verify · Design audit
+        run: npm run design:audit
+      - name: Verify · Engine tests
+        run: npm run test:engines
+      - name: Verify · Typecheck
+        run: npm run typecheck
       - run: npm run build
       - name: Playwright 20-Route Browser Smoke Test
         run: |
