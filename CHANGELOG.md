@@ -2,6 +2,20 @@
 
 > Active recent releases (`v12.230`–latest). Older historical releases are preserved in [`docs/archive/CHANGELOG_ARCHIVE.md`](./docs/archive/CHANGELOG_ARCHIVE.md).
 
+## [12.261.0] — 2026-12-21
+- **Brand Chronicle (`/brand`) Full-Page Editorial Rhythm & Content Polish**:
+  - Added a scroll-driven celadon-gold-cinnabar reading progress hairline along the bottom edge of `SiteMasthead` on `/brand`.
+  - Elevated Section 01 (`#etymology`) with subtle calligraphic watermark glyphs (`書・玄・樞`), gold-accented classical citations, and closing epigraph strip (`以玄觀心 · 以樞定軸 · 以書載道`).
+  - Added `BRAND_IDENTITY.founderLetter` («書房序言 · Founder's Note») with corner registration marks and vermilion `序` seal chop plus `PLATE I` museum caption under the dual-mirror visual in Section 02 (`#story`).
+  - Replaced cramped 5-column and 7-column card strips with gallery-grade editorial layouts: a spacious 4×2 Museum Grid for the Seven Pillars of Destiny (+ 8th `總綱` Synthesis Plaque), an asymmetric 12-column hairline Vow Ledger + Privacy Charter (`約`) for Section 04, and a rhythmic 2+3 Bento + clickable 10-system studio links for Section 05.
+
+## [12.260.0] — 2026-12-21
+- **TA-Segmented Brand Scenarios, 16-FAQ SEO/GEO SSOT & Gallery Visual Upgrade**:
+  - Added `BRAND_IDENTITY.taFaqGroups` in `src/lib/brand.ts` as the single source of truth for 4 distinct Target Audiences (轉職與人生決策、感情與雙人合盤、典籍與塔羅自學、顧問工作台與隱私) with tailored pain points, 3-step clickable reading journeys, and 16 high-intent FAQs.
+  - Upgraded `BrandPageClient.tsx` `#faq` into an interactive 4-TA Scenario Spotlight & Accordion Gallery (with one-click "展開全部 16 題" mode), added `SongColophonRule` exhibition pacing, and elevated the Closing Navigation Bridge with direct links to `/home`, `/tarot-app`, and `/`.
+  - Upgraded SEO & GEO: enriched `src/app/brand/page.tsx` keywords/metadata, upgraded `buildBrandJsonLd()` in `src/lib/seoRoutes.ts` with Schema.org `Audience` + 16-question `FAQPage` `@graph`, and wired `src/app/llms-full.txt/route.ts` to publish all 4 TA scenarios and 16 TA FAQs for AI search engines.
+  - Synced internal architecture docs (`ARCHITECTURE.md`, `docs/AI_DEVELOPER_GUIDE.md`, `docs/PROJECT_STATE.generated.md`, and 4 `AUTO-SYNC` living docs).
+
 ## [12.259.0] — 2026-12-21
 - **Brand Story Page (`/brand`) Narrative & Song-Kiln CIS Gallery Enrichment**:
   - Extended `src/lib/brand.ts` with `brandChronicle` (Three-Act origin & AI-era narrative), `kilnColorSpecimens` (6 Song-kiln pigment swatches with hex & cultural context), and `brandSanctuaries` (`GENSHU · 玄樞` flagship × `GENSHU | TAROT` standalone bridge).

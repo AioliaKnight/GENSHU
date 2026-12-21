@@ -61,6 +61,14 @@ export interface BrandMoatItem {
   summary: string;
 }
 
+export interface BrandFounderLetter {
+  eyebrow: string;
+  title: string;
+  paragraphs: readonly string[];
+  signature: string;
+  sealChar: string;
+}
+
 export interface BrandChronicleAct {
   numeral: string;
   phase: string;
@@ -596,6 +604,16 @@ export const BRAND_IDENTITY = {
       ],
     },
   ] as readonly BrandTaFaqGroup[],
+  founderLetter: {
+    eyebrow: "書房序言 · FOUNDER'S NOTE",
+    title: "為什麼我們花這麼多心思，只為做出一座安靜的書房？",
+    paragraphs: [
+      "做玄樞的過程中，我們常常問自己一個問題：當一個人深夜打開命盤時，他真正需要的是什麼？多半時候，答案很簡單——有人把眼前混亂的線索理出順序，溫柔而誠實地告訴他此刻處在哪個季節，然後把選擇權完整留給他自己。",
+      "因此我們寧可把力氣花在看不見的底層：一筆一劃校準真太陽時、整理上百座東西方典籍脈絡、反覆打磨字級與宣紙明度，讓每一個畫面都經得起靜心細讀。願這面安靜的明鏡，在你需要時永遠清澈如初。",
+    ],
+    signature: "GENSHU · 玄樞書房 敬誌",
+    sealChar: "序",
+  } as BrandFounderLetter,
   brandChronicle: [
     {
       numeral: "壹",
