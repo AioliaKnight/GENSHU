@@ -71,8 +71,8 @@ flowchart TB
 | `src/lib/mcp/` | MCP 2026 協議層 | JSON-RPC 2.0 規格宣告與執行器（`/api/mcp`） |
 | `public/` | 品牌套件 + 78 塔羅圖 + Erilaz 字型 + PWA | `brand/`、`tarot/`、`fonts/Erilaz-Regular.woff2`（含 `Erilaz-OFL.txt`）、`sw.js`、`manifest.webmanifest` |
 | `scripts/` | 3 支稽核腳本 + 5 套模組化測試 + Playwright 煙霧實測 | `sync-knowledge-db.mjs`（`kb:audit`）、`audit-tarot-quiz.mjs`（`tarot:audit`）、`audit-architecture-sync.mjs`（`sync:audit`）、`test-engines.mjs` Orchestrator、`tests/01–05`、`smoke-e2e.mjs` |
-| `.agent/` | Antigravity 代理目錄 | `CATALOG.md`（14 套 Skill 角色套件包）、`rules/genshu-core.md`（自動載入核心規則）、`workflows/`（4 條標準作業流） |
-| `skills/` | 14 套專案工作流 Skill | `mingli-unified`（十脈核心）、`metaphysics-algorithms`（演算法公式與 TDD 演進）、`react-nextjs-perf`（Vercel Next/React 效能）、`cis-editorial-design`（CIS v7.5 美學與 A11y）、`svg-craft`（流線 SVG 繪製）、`monorepo-and-monetization`（Monorepo／Supabase RLS／RevenueCat IAP／i18n） |
+| `.agent/` | Antigravity 代理目錄 | `CATALOG.md`（15 套 Skill 角色套件包）、`rules/genshu-core.md`（自動載入核心規則）、`workflows/`（4 條標準作業流） |
+| `skills/` | 15 套專案工作流 Skill | `mingli-unified`（十脈核心）、`metaphysics-algorithms`（演算法公式與 TDD 演進）、`react-nextjs-perf`（Vercel Next/React 效能）、`cis-editorial-design`（CIS v7.5 美學與 A11y）、`svg-craft`（流線 SVG 繪製）、`monorepo-and-monetization`（Monorepo／Supabase RLS／RevenueCat IAP／i18n） |
 | `docs/` | 深度架構、AI 開發／演算法圖譜、靈獸系統與商業文件 | 文件中樞（`README.md`）、AI 開發者導覽（`AI_DEVELOPER_GUIDE.md`）、確定性演算法規格圖譜（`ALGORITHM_SPEC_ATLAS.md`）、書房三靈獸與定心成就規格（`MASCOT_COMPANION_AND_RITUAL_SYSTEM.md`）、商業藍圖與募資計畫（`BUSINESS_BLUEPRINT.md`）、計算玄學架構、現代玄學數學理論、全平台演進規劃 |
 
 ### 嚴格單向依賴規則（Test #66 零違規守衛）

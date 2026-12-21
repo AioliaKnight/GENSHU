@@ -31,8 +31,9 @@
 
 | 文件 | 職責與何時閱讀 |
 | :--- | :--- |
-| [`.agent/CATALOG.md`](../.agent/CATALOG.md) · [`.agent/workflows/`](../.agent/workflows/) | **Google Antigravity 代理中樞**：14 套 Skill 角色套件包（`skills/*/SKILL.md`）、`.agent/rules/genshu-core.md` 常駐規則與 4 條可執行工作流 |
-| [`AGENTS.md`](../AGENTS.md) | **AI 代理最高契約**：不可違反的工程不變量、CIS v7.5 規範、變更路由對照表與歷史踩坑速查 |
+| [`.agent/CATALOG.md`](../.agent/CATALOG.md) · [`.agent/workflows/`](../.agent/workflows/) | **Google Antigravity 代理中樞**：15 套 Skill 角色套件包（`skills/*/SKILL.md`）、`.agent/rules/genshu-core.md` 常駐規則與 4 條可執行工作流 |
+| [`AGENTS.md`](../AGENTS.md) | **AI 代理最高契約**：不可違反的工程不變量、Always/Ask First/Never 三段邊界、巢狀子目錄契約與變更路由對照表 |
+| [`docs/DEVIATIONS.md`](./DEVIATIONS.md) | **刻意架構決策與差異登錄簿**：記錄現行程式碼與歷史設計文件間的刻意分歧，防止 AI 誤改既有產品決策 |
 | [`docs/AI_DEVELOPER_GUIDE.md`](./AI_DEVELOPER_GUIDE.md) | **完整程式碼圖譜與操作手冊**：5 層單向依賴、6 層 20 頁「UI ↔ Engine ↔ DB」對照矩陣、18 支 API 契約、Playbooks 與第 9 節母子站 SSOT 同步契約 |
 | [`docs/TAROT_APP_ARCHITECTURE.md`](./TAROT_APP_ARCHITECTURE.md) | **GENSHU \| TAROT 獨立塔羅 APP 與 Capacitor 原生打包架構**：`src/features/tarot/` 五層解耦、78 張無框重繪牌面、3 軌 AI 無縫療癒配樂、132 題 11 模式學院、78 張靜態牌典 SEO 頁與雙商店合規規範 |
 | [`docs/ALGORITHM_SPEC_ATLAS.md`](./ALGORITHM_SPEC_ATLAS.md) | **確定性演算法與公式規格圖譜**：端對端運算管線、東西十脈＋活盤核心公式、硬性數學／古法不變量，以及每項演算法對應的回歸測試編號 |

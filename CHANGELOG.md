@@ -1,5 +1,12 @@
 # Changelog
 
+## [v12.246] — 2026-12-21
+- **導入 `mksglu/context-mode` 上下文工程實務與刻意決策登錄簿（`skills/context-mode-hygiene/SKILL.md`、`docs/DEVIATIONS.md`）**：
+  - 新增第 15 套代理 Skill `context-mode-hygiene`（註冊於 `.agent/CATALOG.md`），落實 Think-in-Code 腳本過濾、16 KB 大檔讀取上限、FTS5/BM25 友善的標題分段寫作（`<= 4 KB`），並附註本機可選 `npx -y context-mode` MCP 設定與 ELv2 授權邊界。
+  - 借鏡 `context-mode` 的 `DEVIATIONS.md` 模式，建立 [`docs/DEVIATIONS.md`](./docs/DEVIATIONS.md) 集中記錄刻意設計決策（零 LLM、依賴精簡、移除自訂牌陣與開源顯示、OAuth Cookie 回跳），防止 AI 日後誤改既有決策。
+  - 同步更新 `AGENTS.md`、`.agent/rules/genshu-core.md`、`docs/README.md`、`ARCHITECTURE.md` 與自動快照 `docs/PROJECT_STATE.generated.md`。
+- **版本同步**：`package.json` 升版至 `12.1.236`，Service Worker 升版至 `v82`。
+
 ## [v12.245] — 2026-12-21
 - **導入 GitHub 最佳實務：巢狀 `AGENTS.md`、三段操作邊界、Diátaxis 架構瘦身與 Skill 自動稽核**：
   - 新增 2 份巢狀子目錄代理契約：`src/features/tarot/AGENTS.md`（塔羅子站離線／去術語／零開源紅線）與 `src/lib/engines/AGENTS.md`（純確定性引擎／立春／繁體化守則），並於根目錄 `AGENTS.md` 新增 **Always / Ask First / Never** 三段操作邊界與 `<!-- BEGIN USER-SPECIFIED -->` 保護規範。

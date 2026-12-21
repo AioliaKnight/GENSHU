@@ -7,7 +7,7 @@
 
 | Metric | Live Value | Source of Truth |
 | :--- | :--- | :--- |
-| **Package Version / SW Cache** | `12.1.235` / `v81` | `package.json` · `public/sw.js` |
+| **Package Version / SW Cache** | `12.1.236` / `v82` | `package.json` · `public/sw.js` |
 | **SEO Release Timestamp** | `2026-12-21T00:00:00Z` | `src/lib/seoRoutes.ts` (`SITE_RELEASE_LASTMOD`) |
 | **Audited Classical & Narrative DBs** | **108 modules** (`3486 KB` / `52,835 lines`) | `src/lib/data/kbManifest.generated.ts` |
 | **Deterministic Engine Modules** | **99 files** | `src/lib/engines/**/*.ts` |
@@ -18,7 +18,7 @@
 | **Total Sitemap Public Routes** | **106 URLs** (core 7 + studio 20 + child 1 + cards 78) | `src/app/sitemap.ts` |
 | **Tarot Academy Handcrafted Quiz** | **132 questions** · **36 Golden Dawn Decans** | `academyQuizDB.ts` · `goldenDawnDecansDB.ts` |
 | **Curated Static Assets** | **78** Tarot JPGs · **4** AI Audio MP3s · **57** Mascot PNGs · **18** Emblem SVGs | `public/tarot/` · `public/mascot/` |
-| **Agent Skills & Test Suites** | **14 skills** · **5 modular test suites** | `skills/*/SKILL.md` · `scripts/tests/*.mjs` |
+| **Agent Skills & Test Suites** | **15 skills** · **5 modular test suites** | `skills/*/SKILL.md` · `scripts/tests/*.mjs` |
 
 ## 2. Mandatory Verification Commands (`package.json`)
 
@@ -66,7 +66,7 @@
 
 ## 6. Active Agent Skills & Test Suites
 
-- **Skills (14)**: `cis-editorial-design`, `cross-tradition-dialectics`, `design-engineering-motion`, `geo-mcp-and-pwa`, `i18n-and-offline-storage`, `metaphysics-algorithms`, `mingli-unified`, `mobile-ux-and-a11y`, `monorepo-and-monetization`, `playwright-e2e-and-tdd`, `react-nextjs-perf`, `security-csp-and-a11y`, `surgical-tdd-workflow`, `svg-craft`
+- **Skills (15)**: `cis-editorial-design`, `context-mode-hygiene`, `cross-tradition-dialectics`, `design-engineering-motion`, `geo-mcp-and-pwa`, `i18n-and-offline-storage`, `metaphysics-algorithms`, `mingli-unified`, `mobile-ux-and-a11y`, `monorepo-and-monetization`, `playwright-e2e-and-tdd`, `react-nextjs-perf`, `security-csp-and-a11y`, `surgical-tdd-workflow`, `svg-craft`
 - **Test Suites (5)**: `scripts/tests/01-classic-engines.mjs`, `scripts/tests/02-living-chart.mjs`, `scripts/tests/03-api-and-routes.mjs`, `scripts/tests/04-editorial-guards.mjs`, `scripts/tests/05-golden-and-fuzz.mjs`
 
 ## 7. Five-Layer Documentation Map (L0–L4)

@@ -3,7 +3,7 @@
 > Structured after `sickn33/antigravity-awesome-skills` for instant auto-discovery across **Google Antigravity IDE**, **Gemini CLI**, **Claude Code**, **Cursor**, and **Codex CLI**.
 > Canonical skill sources live in `skills/*/SKILL.md` (single source of truth — never duplicate `SKILL.md` bodies).
 
-## 1. Master Skill Index (14 Production Skills)
+## 1. Master Skill Index (15 Production Skills)
 
 | Skill ID | Canonical Path | Domain | Load When... |
 | :--- | :--- | :--- | :--- |
@@ -21,13 +21,14 @@
 | `i18n-and-offline-storage` | [`skills/i18n-and-offline-storage/SKILL.md`](../skills/i18n-and-offline-storage/SKILL.md) | i18n & IndexedDB | Planning `en`/`ja` localization (`i18next`/`next-intl`), Dexie.js offline storage, or SW cache versioning |
 | `design-engineering-motion` | [`skills/design-engineering-motion/SKILL.md`](../skills/design-engineering-motion/SKILL.md) | Motion & Craft | Auditing/building transitions (`<= 300ms`), GPU-only transforms, hover isolation, or gesture craft (`emilkowalski/skills`) |
 | `surgical-tdd-workflow` | [`skills/surgical-tdd-workflow/SKILL.md`](../skills/surgical-tdd-workflow/SKILL.md) | Surgical Diff & TDD | Planning multi-file features, minimal diffs, Red/Green TDD, and Skills+Hooks gates (`mattpocock/skills` × `andrej-karpathy-skills`) |
+| `context-mode-hygiene` | [`skills/context-mode-hygiene/SKILL.md`](../skills/context-mode-hygiene/SKILL.md) | Context Engineering | Auditing >16 KB files/DBs, Think-in-Code scripts, FTS5/BM25-friendly docs, `docs/DEVIATIONS.md`, or local `context-mode` MCP |
 
 ## 2. Role-Based Skill Bundles (Load by Task Type)
 
 - **Bundle A — Metaphysics Algorithm Engineer**: `mingli-unified` + `metaphysics-algorithms` + `cross-tradition-dialectics` + `surgical-tdd-workflow` + `playwright-e2e-and-tdd`
 - **Bundle B — CIS & Mobile-First UI Designer**: `cis-editorial-design` + `design-engineering-motion` + `mobile-ux-and-a11y` + `react-nextjs-perf` + `svg-craft`
 - **Bundle C — Monorepo, Growth & i18n Architect**: `monorepo-and-monetization` + `geo-mcp-and-pwa` + `i18n-and-offline-storage` + `react-nextjs-perf`
-- **Bundle D — Release, Security & A11y Auditor**: `security-csp-and-a11y` + `playwright-e2e-and-tdd` + `cis-editorial-design` + `monorepo-and-monetization`
+- **Bundle D — Release, Security & A11y Auditor**: `security-csp-and-a11y` + `playwright-e2e-and-tdd` + `cis-editorial-design` + `monorepo-and-monetization` + `context-mode-hygiene`
 
 ## 3. Executable Workflows (`.agent/workflows/`)
 
