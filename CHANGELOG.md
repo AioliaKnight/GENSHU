@@ -2,6 +2,10 @@
 
 > Active recent releases (`v12.230`–latest). Older historical releases are preserved in [`docs/archive/CHANGELOG_ARCHIVE.md`](./docs/archive/CHANGELOG_ARCHIVE.md).
 
+## [12.280.0] - 2026-12-22
+### Added
+- **商業藍圖競品章節（`docs/BUSINESS_BLUEPRINT.md` §4.3）**：明定科技紫微網 Click108 為台灣市場最大競品——2000 年創立、張盛舒、官方宣稱全球會員突破 1,000 萬（累計口徑、活躍未公開）、定盤專利（ZL01104337.7，官方宣稱）、知命造命不恐嚇理論與 GENSHU 雷同、二十餘年會員資料存量護城河；相似與差異對照表（系統範圍、權威模式、產品形態、資料架構、客群、獲客）；資料護城河三裂縫與小蝦米打鯨魚策略（不正面拼流量、結構性差異、客群錯位、GEO 新戰場、資料密度而非資料量）；其他競品簡述（桃桃喜、測測、FateChart／FateTell、歐美 Co-Star／CHANI／The Pattern 定價帶 US$9–15）。數字皆標來源與宣稱性質，不灌水。文件層變更，不改定價權益與引擎。
+
 ## [12.279.0] - 2026-12-22
 ### Changed
 - **商業化文件 v3.1 優化（`docs/BUSINESS_BLUEPRINT.md`、`docs/PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md`、`docs/PITCH_DECK_SCRIPT.md`）**：定位收斂為「命理多元觀點策展平台：不同流派並列呈現、標明依據、不恐嚇」；免費排盤明確定為 SEO/GEO 流量累積引擎（107 路由、20 專館、78 牌典頁、`/llms.txt`），核心功能不收窄，付費賣策展深度與事件報告；財測 Base 只計訂閱＋單次報告，文創／導師／B2B API 移至 Upside；單位經濟與毛利全面標明假設待實測，軟體／混合毛利分開標示；募資門檻改硬指標（收費閉環、100 付費、D30 留存實測、Master 顧問付費 ≥20），補月 burn 框架；護城河改以可演算的觀點系統（判詞身分證／衝突仲裁／去重守衛）為核心；新增倫理、隱私與合規章節。路線圖 Phase 1 收費閉環列唯一 P0，併入免費排盤 SEO/GEO 累積計畫（wiki 獨立網址、牌義頁補圖出處、結構化資料、`llms.txt` 維護）、單次報告四件套與課程／策展信輕收入線，文創降級、導師市集延後、出海條件式。Pitch 講稿數字口徑統一（99 引擎／108 座／107 路由）、市場改 bottom-up 框架、團隊頁補創辦人李品憲、Q&A 補輸出層優化與 key-man。文件層變更，不改定價權益與引擎。
