@@ -102,7 +102,7 @@ const ArcCardButton = React.memo(function ArcCardButton({
       }}
       className={`relative ${
         isFull78 ? "w-[64px]" : "w-[78px]"
-      } aspect-[2/3] focus:outline-none select-none ${
+      } aspect-[100/171] focus:outline-none select-none ${
         isPicked ? "pointer-events-none" : "cursor-pointer"
       }`}
     >
@@ -167,7 +167,7 @@ const RibbonCardButton = React.memo(function RibbonCardButton({
         marginLeft: idx === 0 ? 0 : -24,
         zIndex: idx + 1,
       }}
-      className={`relative w-[70px] sm:w-[76px] shrink-0 aspect-[2/3] focus:outline-none ${
+      className={`relative w-[70px] sm:w-[76px] shrink-0 aspect-[100/171] focus:outline-none ${
         isPicked ? "pointer-events-none" : "cursor-pointer"
       }`}
     >
@@ -423,7 +423,7 @@ export function TarotDeckPicker({
                 ease: SONG_EASE,
                 delay: Math.abs(offset) * 0.03,
               }}
-              className="absolute w-28 aspect-[2/3] rounded-[11px] overflow-hidden bg-[#151412] ring-1 ring-[#c9a66b]/45"
+              className="absolute w-28 aspect-[100/171] rounded-[11px] overflow-hidden bg-[#151412] ring-1 ring-[#c9a66b]/45"
               style={{ zIndex: 12 - Math.abs(offset) }}
             >
               <img
@@ -530,9 +530,9 @@ export function TarotDeckPicker({
               >
                 <div className="relative w-24 h-36 flex items-center justify-center my-1">
                   {/* Stacked 3D deck illusion */}
-                  <div className="absolute w-22 aspect-[2/3] rounded-xl bg-[#1f1d1a] border border-[var(--accent-gold)]/50 translate-x-2 translate-y-2" />
-                  <div className="absolute w-22 aspect-[2/3] rounded-xl bg-[#282521] border border-[var(--accent-gold)]/65 translate-x-1 translate-y-1" />
-                  <div className="relative w-22 aspect-[2/3] rounded-[10px] overflow-hidden bg-[#151412] ring-1 ring-[#c9a66b]/45 transition-transform group-hover:-translate-y-0.5">
+                  <div className="absolute w-22 aspect-[100/171] rounded-xl bg-[#1f1d1a] border border-[var(--accent-gold)]/50 translate-x-2 translate-y-2" />
+                  <div className="absolute w-22 aspect-[100/171] rounded-xl bg-[#282521] border border-[var(--accent-gold)]/65 translate-x-1 translate-y-1" />
+                  <div className="relative w-22 aspect-[100/171] rounded-[10px] overflow-hidden bg-[#151412] ring-1 ring-[#c9a66b]/45 transition-transform group-hover:-translate-y-0.5">
                     <img
                       src={TAROT_CARD_BACK_IMG}
                       alt={pile.title}
@@ -862,7 +862,7 @@ export function TarotDeckPicker({
                 className="w-[74px] sm:w-[88px] shrink-0 space-y-1 text-center"
               >
                 <div
-                  className={`relative aspect-[2/3] rounded-xl flex items-center justify-center overflow-hidden transition-colors ${
+                  className={`relative aspect-[100/171] rounded-xl flex items-center justify-center overflow-hidden transition-colors ${
                     filled
                       ? "border-2 border-[var(--accent-cinnabar)]"
                       : isNext

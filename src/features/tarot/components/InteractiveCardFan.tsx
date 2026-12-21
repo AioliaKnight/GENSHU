@@ -172,7 +172,7 @@ export function InteractiveCardFan({
                   compact
                     ? "w-[56px] sm:w-[64px] -mx-3 sm:-mx-2.5"
                     : "w-[64px] sm:w-[76px] -mx-3.5 sm:-mx-3"
-                } aspect-[2/3] overflow-hidden bg-[#151412] ${
+                } aspect-[100/171] overflow-hidden bg-[#151412] ${
                   isFocused
                     ? "ring-2 ring-[#d9bb86]"
                     : "ring-1 ring-[#c9a66b]/40 hover:ring-[#d9bb86]/80"

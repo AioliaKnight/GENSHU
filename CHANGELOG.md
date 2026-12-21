@@ -2,6 +2,12 @@
 
 > Active recent releases (`v12.230`–latest). Older historical releases are preserved in [`docs/archive/CHANGELOG_ARCHIVE.md`](./docs/archive/CHANGELOG_ARCHIVE.md).
 
+## [12.270.0] - 2026-12-21
+### Improved
+- **修正塔羅牌背字體與調整為精準 `1:1.71` 修長比例（`public/tarot/card-back.png`，`?v=12270`）**：
+  - 將上下鏡像 `GENSHU` 字標升級為纖細典雅的 **Cinzel 古典羅馬碑銘體** 搭配極簡茶金底線，移除多餘卷草裝飾。
+  - 重新以 `9:16` 生成並無失真精準裁切輸出為 **`500×855`（精準 `1:1.71`）** 全彩 24-bit RGB PNG，同步將 `TarotDeckPicker.tsx`、`InteractiveCardFan.tsx` 與 `DailyTarotCard.tsx` 牌背容器比例對齊為 `aspect-[100/171]`，確保極簡雙金細框完整零裁切呈現。
+
 ## [12.269.0] - 2026-12-21
 ### Improved
 - **簡化塔羅牌背外框線條（`public/tarot/card-back.png`，`?v=12269`）**：移除繁複的網格滾邊、點珠邊條與角落卷草雕花，改以極簡幾何雙金細框搭配純淨霧面松煙黑留白，讓中央 24K 鎏金渾儀與刻面鴿血紅寶石成為唯一視覺焦點，並維持 180° 盲抽中心對稱與全彩 24-bit RGB 輸出。

@@ -161,7 +161,7 @@ export function DailyTarotCard({
             type="button"
             onClick={handleReveal}
             style={{ perspective: "1000px" }}
-            className="w-44 sm:w-44 aspect-[2/3] shrink-0 cursor-pointer touch-manipulation focus:outline-none"
+            className="w-44 sm:w-44 aspect-[100/171] shrink-0 cursor-pointer touch-manipulation focus:outline-none"
             aria-label="翻開今日一牌"
           >
             <div
