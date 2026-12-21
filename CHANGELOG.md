@@ -1,5 +1,12 @@
 # Changelog
 
+## [v12.244] — 2026-12-21
+- **自動化專案狀態快照與 AI 三段式文件載入架構（`scripts/sync-docs.mjs`、`docs/PROJECT_STATE.generated.md`、`scripts/audit-architecture-sync.mjs`）**：
+  - 新增 `npm run docs:sync`／`npm run docs:check`，直接從程式碼與靜態資產自動產出 `docs/PROJECT_STATE.generated.md`（L0 即時快照：版本號、108 座典籍、引擎數、18 支 API、20 專館與子應用路由、132 題塔羅題庫、36 旬度、57 張靈獸圖、現行 `src/features/tarot/` 目錄樹與 L0–L4 五層文件地圖）。
+  - 於 `AGENTS.md`、`.agent/rules/genshu-core.md` 與 `docs/README.md` 確立 **AI 三段式載入協定**（L0 即時快照 → L1 硬性契約 → L2/L3/L4 領域規格與 Skill Bundle），防止日後上下文重疊與維護漂移。
+  - 升級 `npm run sync:audit` 強制執行 `docs:check` 快照一致性比對與全倉 Markdown 相對路徑零斷鏈掃描。
+- **版本同步**：`package.json` 升版至 `12.1.234`，Service Worker 升版至 `v80`。
+
 ## [v12.243] — 2026-12-21
 - **全倉代理規則、Skill、品牌、合規與商業文件深度對齊（16 份文件）**：
   - 代理與協作層（`.agent/rules/genshu-core.md`、`.agent/workflows/ship-feature.md`、`CONTRIBUTING.md`、`skills/geo-mcp-and-pwa/SKILL.md`、`skills/mingli-unified/SKILL.md`、`skills/metaphysics-algorithms/SKILL.md`）：同步納入 `seoRoutes.ts` 母子站 SSOT、`npm run sync:audit`、132 題塔羅題庫、`tests/01–05` 與 CIS v7.5 規範。

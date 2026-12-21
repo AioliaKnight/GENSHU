@@ -8,6 +8,7 @@
 
 | 資訊類型 | 唯一權威來源 | 說明 |
 | :--- | :--- | :--- |
+| **AI 全域即時狀態快照（L0）** | [`docs/PROJECT_STATE.generated.md`](./PROJECT_STATE.generated.md) (`npm run docs:sync`) | 由 `scripts/sync-docs.mjs` 即時掃描版本、DB、API、路由、靈獸與塔羅模組樹自動產出，禁止手改；`sync:audit` 強制比對零落差 |
 | **典籍模組數、總容量與條目稽核** | [`src/lib/data/kbManifest.generated.ts`](../src/lib/data/kbManifest.generated.ts)<br>[`src/lib/data/githubResearchCatalog.generated.ts`](../src/lib/data/githubResearchCatalog.generated.ts) | 由 `npm run kb:sync`、`node scripts/sync-knowledge-db.mjs --manifest-only` 與 `npm run kb:audit` 自動生成與稽核，禁止手改 |
 | **正式網域、母子站路由與 SEO／GEO 註冊表** | [`src/lib/seoRoutes.ts`](../src/lib/seoRoutes.ts) · [`src/app/sitemap.ts`](../src/app/sitemap.ts) · [`src/app/robots.ts`](../src/app/robots.ts) · [`src/app/llms.txt/route.ts`](../src/app/llms.txt/route.ts) · [`src/app/llms-full.txt/route.ts`](../src/app/llms-full.txt/route.ts) | 唯一主網域 `https://www.genshu.app/`；`SITE_RELEASE_LASTMOD`、`STUDIO_ROUTES`（20 專館）、`STANDALONE_CHILD_APPS`（`/tarot-app`）與 78 張靜態塔羅牌典頁（`/tarot-app/cards/[cardId]`）統一由此同步 |
 | **母子站架構與文件防漂移守衛** | [`scripts/audit-architecture-sync.mjs`](../scripts/audit-architecture-sync.mjs) (`npm run sync:audit`) | 已併入 `npm run verify`，自動檢核 SSOT 串接、78/78 塔羅實踐庫、36/36 旬度庫、零 Emoji、零開源來源外洩與核心文件口徑同步 |
@@ -22,7 +23,9 @@
 
 ---
 
-## 2. 按對象分類之全倉文件地圖
+## 2. 五層文件分類架構（L0–L4）與全倉文件地圖
+
+> **AI 三段式載入協定**：開工先讀 **L0**（`docs/PROJECT_STATE.generated.md`）拿 100% 即時事實 → 再讀 **L1**（`AGENTS.md`）確認紅線與變更路由 → 最後依 `.agent/CATALOG.md` 僅載入該任務對應的單一 **L2／L3／L4** 規格與 Skill。
 
 ### A. AI 代理與工程師必讀（Engineering & AI Onboarding）
 

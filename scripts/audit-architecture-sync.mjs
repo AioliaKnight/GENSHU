@@ -7,6 +7,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import { spawnSync } from "node:child_process";
 
 const ROOT = process.cwd();
 const errors = [];
@@ -139,6 +140,42 @@ assertIncludes("AGENTS.md", readText("AGENTS.md"), "sync:audit", "sync:audit in 
 assertIncludes("docs/README.md", readText("docs/README.md"), "sync:audit", "sync:audit in docs/README.md");
 assertIncludes("docs/README.md", readText("docs/README.md"), "STANDALONE_CHILD_APPS", "STANDALONE_CHILD_APPS in docs/README.md");
 
+
+// 6. Verify Auto-Generated Live Project State Snapshot & Zero Broken Markdown Links
+const docsCheck = spawnSync(process.execPath, [path.join(ROOT, "scripts/sync-docs.mjs"), "--check"], {
+  cwd: ROOT,
+  encoding: "utf8",
+});
+if (docsCheck.status !== 0) {
+  errors.push(`[DOCS-SYNC] docs/PROJECT_STATE.generated.md is out of sync (run: npm run docs:sync)`);
+}
+
+function walkMarkdown(dir) {
+  const results = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (entry.name === "node_modules" || entry.name === ".next" || entry.name === ".git") continue;
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) results.push(...walkMarkdown(full));
+    else if (entry.name.endsWith(".md") && entry.name !== "CHANGELOG.md") results.push(full);
+  }
+  return results;
+}
+const mdLinkRe = /\[[^\]]+\]\(([^)]+)\)/g;
+for (const absMd of walkMarkdown(ROOT)) {
+  const relMd = path.relative(ROOT, absMd);
+  const txt = fs.readFileSync(absMd, "utf8");
+  for (const m of txt.matchAll(mdLinkRe)) {
+    const raw = m[1].trim();
+    if (/^(https?:|mailto:|#)/.test(raw)) continue;
+    const clean = raw.split("#")[0].split("?")[0];
+    if (!clean) continue;
+    const target = path.resolve(path.dirname(absMd), clean);
+    if (!fs.existsSync(target)) {
+      errors.push(`[BROKEN-LINK] ${relMd} -> ${raw}`);
+    }
+  }
+}
+
 console.log("=== GENSHU · Parent-Child Architecture & SEO/GEO Sync Audit ===");
 if (errors.length > 0) {
   for (const err of errors) console.error(`✗ ${err}`);
@@ -149,4 +186,5 @@ console.log("✓ Standalone /tarot-app canonical, OG image & JSON-LD verified");
 console.log("✓ 78-card static SEO/GEO pages + 78/78 Practice DB + 36/36 Decans verified");
 console.log("✓ Zero-Emoji & Zero Open-Source Attribution policy verified across Tarot UI");
 console.log("✓ Core internal documentation alignment (Zero Doc-Drift) verified");
+console.log("✓ Live PROJECT_STATE.generated.md snapshot & zero broken Markdown links verified");
 console.log("=== ARCHITECTURE SYNC AUDIT PASSED ===");
