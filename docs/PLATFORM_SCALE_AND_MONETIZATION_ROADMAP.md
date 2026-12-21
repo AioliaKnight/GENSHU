@@ -5,9 +5,9 @@
 > **文件導覽**：[全倉文件總索引 (`docs/README.md`)](./README.md) ｜ [品牌口吻與調性準則 (`BRAND_VOICE_AND_TONE.md`)](./BRAND_VOICE_AND_TONE.md) ｜ [AI 開發者圖譜 (`AI_DEVELOPER_GUIDE.md`)](./AI_DEVELOPER_GUIDE.md) ｜ [商業藍圖 (`BUSINESS_BLUEPRINT.md`)](./BUSINESS_BLUEPRINT.md)
 
 <!-- AUTO-SYNC:ROADMAP-BASELINE:START -->
-## 1. 現行系統基準（v12.278）與待解瓶頸
+## 1. 現行系統基準（v12.279）與待解瓶頸
 
-截至 `v12.278`（`package.json 12.278.0` · SW `v82` · 99 座引擎 · 108 座詞庫 `3486 KB / 52,835 行` · 107 個公開路由 · 18 支 API），專案已完成以下關鍵地基：
+截至 `v12.279`（`package.json 12.279.0` · SW `v82` · 99 座引擎 · 108 座詞庫 `3486 KB / 52,835 行` · 107 個公開路由 · 18 支 API），專案已完成以下關鍵地基：
 <!-- AUTO-SYNC:ROADMAP-BASELINE:END -->
 
 - **零外部 AI 依賴的確定性架構**：全站已完全移除天機顧問（`/api/consult`、`MasterConsultantModal`）與外部 LLM（`OPENAI_*`）串接；核心排盤與塔羅占卜 100% 離線確定性運算，達成毫秒級推演與零 Token 成本。
@@ -15,7 +15,7 @@
 - **Supabase Single GENSHU ID 與 RLS 雲端底座（已完成部署）**：已於正式專案 `GENSHU`（`cuowhzsogsfvrdflxdze`）上線 `user_profiles`（含註冊自動建檔觸發器）、`user_vault_snapshots`、`user_entitlements` 三張嚴格 `auth.uid()` RLS 資料表；前端與 Next.js 16 端已完成 `src/proxy.ts`、`src/lib/supabase/*`、`/auth/callback`、`DELETE /api/account/delete`（Apple 5.1.1(v)）與 `GET /api/supabase/health`。
 - **API 層統一安全防護（`src/lib/apiGuard.ts`）**：18 支 API 路由全面接上 IP 滑動視窗限流（`429` + `Retry-After`）、Payload 容量上限（`413`）、安全 JSON 解析（`400`）、統一 `validateBirthInput` 與錯誤遮蔽；`/api/mcp` 支援選用 `MCP_API_KEY` Bearer 認證，另提供 `/api/mcp-export` 結構化匯出。
 - **高純度核心資產與已完成之模組化瘦身**：
-  - `src/lib/engines/`（96 支確定性引擎）與 `src/lib/data/`（108 座已稽核古典原典與實戰敘事庫，即時統計見 `kbManifest.generated.ts`）皆為純 TypeScript、零瀏覽器 DOM 依賴（Test #66 強制零跨層違規），可直接抽離為跨平台共用核心。
+  - `src/lib/engines/`（99 座確定性引擎）與 `src/lib/data/`（108 座已稽核古典原典與實戰敘事庫，即時統計見 `kbManifest.generated.ts`）皆為純 TypeScript、零瀏覽器 DOM 依賴（Test #66 強制零跨層違規），可直接抽離為跨平台共用核心。
   - `src/lib/types.ts` 已拆分為 5 個領域模組（`src/lib/types/{core,eastern,western,tarotRunes,synthesis}.ts` + Barrel）；五大 2,000+ 行前端巨型面板（`TarotPanel`、`FengShuiLuopan`、`BaziPanel`、`GlossaryModal`、`BirthProfileForm`）已拆解為 20 個高內聚子元件。
   - 已建立 `npm run verify`（5 套模組化回歸／邊界／文件守衛／黃金基準與百盤壓測 + `tsc --noEmit`）與 `npm run test:e2e`（Playwright 20 路由 × Desktop/Mobile × Yang/Yin 實機瀏覽器煙霧測試）。
 
@@ -28,7 +28,22 @@
 
 ## 2. 四階段全平台架構演進藍圖
 
-### Phase 1｜單一雲端帳號與跨裝置同步（個人身分即可啟動）
+### Phase 1｜收費閉環（唯一 P0）＋免費排盤 SEO/GEO 累積＋單一雲端帳號
+
+> **優先序（2026-12-22 決策）**：Phase 1 唯一 P0 是**收費閉環**——後端權益帳本（`user_entitlements` 為唯一真相來源）＋金流 webhook 驗簽（藍新／Paddle）＋冪等入帳。免費排盤核心功能**不收窄**，定位為 SEO/GEO 流量累積引擎：107 路由與 20 專館持續收割自然搜尋，`/llms.txt` 與結構化資料搶佔 AI 回答引用。付費賣策展深度與事件報告，不賣排盤解鎖。
+
+**免費排盤 SEO/GEO 累積計畫（Phase 1 並行）**：
+- wiki 條目獨立網址（83 格局、14 主星、12 宮位等卡片由分頁改為可索引、可分享的條目頁，附出處版本與更新日期）。
+- 78 張塔羅牌義頁補牌圖主視覺、偉特原典出處、作者／編輯與更新日期，補齊全站頁首頁尾與相關牌連結，消除孤兒模板。
+- 結構化資料深化：`DefinedTermSet`、`FAQPage`、`HowTo` 與條目頁 `Article` schema 一致化；sitemap 與 `seoRoutes.ts` 單一真相來源維持。
+- `/llms.txt`、`/llms-full.txt` 持續維護：免費排盤入口、流派對照說明與引用格式，讓 AI 回答引擎引用 GENSHU 作為確定性事實層。
+- 衡量：自然搜尋曝光／點擊、GEO 引用回流、免費排盤完成率、免費→單次報告轉換率（實測後填入，不預寫目標值為事實）。
+
+**單次報告四件套（事件驅動破冰）**：年度命書、雙人合盤、擇吉吉日包、姓名報告——高意圖單次商品先行，訂閱賣策展深度與持續陪跑。課程／策展信為輕收入線：流派對照付費專欄、每週策展信（免費版獲客、付費版深度），成本低且反哺 SEO 權威。
+
+**降級與延後**：實體文創降為品牌延伸與送禮 SKU（先驗證單品，不支撐財測 Base）；導師市集媒合延後，先做 Founding Master 工具訂閱與推薦分潤，供給達 50+ 再評估市集；四窯單品與出海改為條件式（台灣付費轉換與 D30 留存達標後啟動），不與收費閉環搶資源。
+
+#### 帳號與同步（Phase 1 基礎）
 
 - **認證與資料庫選型**：採用 **Supabase Auth + PostgreSQL**（免費層涵蓋 50,000 MAU，內建 Google / Apple OAuth Provider 與 Row Level Security）。避免從零自建 OAuth 簽章、JWT Refresh 與密碼重設流程。
 - **登入方式配置**：

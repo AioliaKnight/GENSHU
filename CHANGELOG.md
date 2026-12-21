@@ -2,6 +2,10 @@
 
 > Active recent releases (`v12.230`–latest). Older historical releases are preserved in [`docs/archive/CHANGELOG_ARCHIVE.md`](./docs/archive/CHANGELOG_ARCHIVE.md).
 
+## [12.279.0] - 2026-12-22
+### Changed
+- **商業化文件 v3.1 優化（`docs/BUSINESS_BLUEPRINT.md`、`docs/PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md`、`docs/PITCH_DECK_SCRIPT.md`）**：定位收斂為「命理多元觀點策展平台：不同流派並列呈現、標明依據、不恐嚇」；免費排盤明確定為 SEO/GEO 流量累積引擎（107 路由、20 專館、78 牌典頁、`/llms.txt`），核心功能不收窄，付費賣策展深度與事件報告；財測 Base 只計訂閱＋單次報告，文創／導師／B2B API 移至 Upside；單位經濟與毛利全面標明假設待實測，軟體／混合毛利分開標示；募資門檻改硬指標（收費閉環、100 付費、D30 留存實測、Master 顧問付費 ≥20），補月 burn 框架；護城河改以可演算的觀點系統（判詞身分證／衝突仲裁／去重守衛）為核心；新增倫理、隱私與合規章節。路線圖 Phase 1 收費閉環列唯一 P0，併入免費排盤 SEO/GEO 累積計畫（wiki 獨立網址、牌義頁補圖出處、結構化資料、`llms.txt` 維護）、單次報告四件套與課程／策展信輕收入線，文創降級、導師市集延後、出海條件式。Pitch 講稿數字口徑統一（99 引擎／108 座／107 路由）、市場改 bottom-up 框架、團隊頁補創辦人李品憲、Q&A 補輸出層優化與 key-man。文件層變更，不改定價權益與引擎。
+
 ## [12.278.0] - 2026-12-22
 ### Added
 - **VI 延伸應用系統（`brand/pattern|subbrand|application/`、`brand/social/`、`/brand` 下載區）**：在 v12.277 Logo 核心上新增 104 件 SVG——圖紋系統 31 件（圓相星軌／太極格／星軌／宋版格紋／青瓷冰裂紋無縫平鋪 × 青瓷／宣白／黑金三基底、紋理底圖、分隔線／章節裝飾／宋版角框）；子品牌 42 件（`GENSHU · TAROT` 花青靛純英文、`GENSHU · BAZI` 海棠暗朱、`GENSHU · ZIWEI` 紫檀星靛，各含橫式 lockup 五色版、直式三色版、圖標五色版與 App Icon，文字轉外框）；社群延伸 14 件（IG 貼文四款、限動三基底、頭像框、YouTube／Threads 橫幅、分享印卡 v2）；產品應用 17 件（Splash 三規格、PWA 安裝卡、電子郵件簽名、簡報三版型、A4 命書內頁、證書、提袋／禮盒／封口貼／吊牌）。`brand:png` 升級為 90 件高畫質輸出（lockup @2x/@3x、OG／社群 @2x、紋理 3840×2160、印刷 300dpi 含 density metadata，PNG 不入庫）；`/brand` 識別章節新增 VI 資產展示與 SVG 下載區；`brand:check` 守衛涵蓋全部 394 件資產。
