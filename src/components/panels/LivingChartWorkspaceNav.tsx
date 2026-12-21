@@ -298,12 +298,12 @@ export function LivingChartWorkspaceNav({
   return (
     <nav
       aria-label="活盤實驗室主導航"
-      className="relative md:sticky md:top-[calc(4.375rem+env(safe-area-inset-top))] z-20 overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)]/95 backdrop-blur-md px-3 py-2 shadow-sm"
+      className="relative md:sticky md:top-[calc(4.375rem+env(safe-area-inset-top))] z-20 overflow-hidden rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card)]/95 backdrop-blur-md px-3 py-2 shadow-sm"
     >
       <div className="lab-holo-beam absolute inset-x-0 top-0 pointer-events-none" aria-hidden="true" />
       <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2">
         {/* Authoritative 4-Step Predictive Loop */}
-        <div className="grid grid-cols-4 sm:inline-flex items-center gap-1 p-1 rounded-xl segmented-track">
+        <div className="grid grid-cols-4 sm:inline-flex items-center gap-1 p-1 rounded-[3px] segmented-track">
           {PRIMARY_TABS.map((tab) => {
             const Icon = tab.icon;
             const isActive = activeTab === tab.id;
@@ -321,13 +321,13 @@ export function LivingChartWorkspaceNav({
                   onSelectTab(tab.id);
                 }}
                 aria-current={isActive ? "page" : undefined}
-                className={`min-h-[38px] inline-flex items-center justify-center gap-1.5 rounded-lg px-2 sm:px-3.5 py-1.5 text-[11.5px] sm:text-xs font-semibold transition-colors cursor-pointer touch-manipulation ${
+                className={`min-h-[38px] inline-flex items-center justify-center gap-1.5 rounded-[4px] px-2 sm:px-3.5 py-1.5 text-[11.5px] sm:text-xs font-semibold transition-colors cursor-pointer touch-manipulation ${
                   isActive
                     ? "btn-imperial"
                     : "text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card)]"
                 }`}
               >
-                <span className="hidden md:inline font-mono text-[11px] opacity-75">
+                <span className="hidden md:inline font-mono text-[11.5px] opacity-75">
                   {tab.code}
                 </span>
                 <Icon className="h-3.5 w-3.5 shrink-0 hidden sm:inline" />
@@ -365,7 +365,7 @@ export function LivingChartWorkspaceNav({
                 setShowBackupDrawer(false);
                 onToggleOnboarding();
               }}
-              className={`inline-flex items-center justify-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[11.5px] sm:text-xs font-semibold transition-colors cursor-pointer ${
+              className={`inline-flex items-center justify-center gap-1.5 rounded-[4px] border px-2.5 py-1.5 text-[11.5px] sm:text-xs font-semibold transition-colors cursor-pointer ${
                 showOnboarding
                   ? "btn-imperial border-transparent"
                   : "border-[var(--accent-gold)]/45 bg-[var(--bg-card-elevated)] text-[var(--text-main)] hover:border-[var(--accent-gold)]"
@@ -382,7 +382,7 @@ export function LivingChartWorkspaceNav({
               setShowBackupDrawer(false);
               setShowDirectory((v) => !v);
             }}
-            className={`inline-flex items-center justify-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[11.5px] sm:text-xs font-semibold transition-colors cursor-pointer ${
+            className={`inline-flex items-center justify-center gap-1.5 rounded-[4px] border px-2.5 py-1.5 text-[11.5px] sm:text-xs font-semibold transition-colors cursor-pointer ${
               showDirectory
                 ? "btn-imperial border-transparent"
                 : "border-[var(--accent-brand)]/40 bg-[var(--accent-brand-bg)] text-[var(--accent-brand)] hover:border-[var(--accent-brand)]"
@@ -403,7 +403,7 @@ export function LivingChartWorkspaceNav({
               setShowBackupDrawer(false);
               onSelectTab("theory");
             }}
-            className={`inline-flex items-center justify-center gap-1 rounded-lg border px-2.5 py-1.5 text-[11.5px] sm:text-xs font-medium transition-colors cursor-pointer ${
+            className={`inline-flex items-center justify-center gap-1 rounded-[4px] border px-2.5 py-1.5 text-[11.5px] sm:text-xs font-medium transition-colors cursor-pointer ${
               activeTab === "theory"
                 ? "border-[var(--accent-brand)] bg-[var(--accent-brand-bg)] text-[var(--accent-brand)] font-semibold"
                 : "border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-main)]"
@@ -421,7 +421,7 @@ export function LivingChartWorkspaceNav({
                 setShowBackupDrawer((v) => !v);
               }}
               aria-label="本機隱私與資料備份"
-              className={`inline-flex items-center justify-center gap-1 rounded-lg border px-2.5 py-1.5 text-[11.5px] sm:text-xs font-medium transition-colors cursor-pointer ${
+              className={`inline-flex items-center justify-center gap-1 rounded-[4px] border px-2.5 py-1.5 text-[11.5px] sm:text-xs font-medium transition-colors cursor-pointer ${
                 showBackupDrawer
                   ? "border-[var(--accent-brand)] bg-[var(--accent-brand-bg)] text-[var(--accent-brand)] font-semibold"
                   : "border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-main)]"
@@ -450,7 +450,7 @@ export function LivingChartWorkspaceNav({
                 <button
                   type="button"
                   onClick={onTriggerImportBackup}
-                  className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-main)] hover:border-[var(--accent-brand)] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1 rounded-[4px] border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] px-2.5 py-1 text-[11.5px] font-medium text-[var(--text-main)] hover:border-[var(--accent-brand)] transition-colors cursor-pointer"
                 >
                   <Upload className="w-3 h-3 text-[var(--accent-gold)]" />
                   匯入還原
@@ -460,7 +460,7 @@ export function LivingChartWorkspaceNav({
                 <button
                   type="button"
                   onClick={onResetAll}
-                  className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-strong)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-muted)] hover:text-[var(--text-main)] hover:border-[var(--accent-brand)] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1 rounded-[4px] border border-[var(--border-strong)] px-2.5 py-1 text-[11.5px] font-medium text-[var(--text-muted)] hover:text-[var(--text-main)] hover:border-[var(--accent-brand)] transition-colors cursor-pointer"
                 >
                   <RotateCcw className="w-3 h-3" />
                   重設校準
@@ -469,7 +469,7 @@ export function LivingChartWorkspaceNav({
             </div>
           </div>
           {backupNotice && (
-            <div className="rounded-lg border border-[var(--accent-brand)]/35 bg-[var(--accent-brand-bg)] px-3 py-1.5 text-[11px] text-[var(--accent-brand)] font-medium">
+            <div className="rounded-[4px] border border-[var(--accent-brand)]/35 bg-[var(--accent-brand-bg)] px-3 py-1.5 text-[11.5px] text-[var(--accent-brand)] font-medium">
               {backupNotice}
             </div>
           )}
@@ -483,7 +483,7 @@ export function LivingChartWorkspaceNav({
             {LAB_PILLAR_CATALOG.map((pillar) => (
               <div
                 key={pillar.tab}
-                className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-3 space-y-2"
+                className="rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-3 space-y-2"
               >
                 <button
                   type="button"
@@ -496,7 +496,7 @@ export function LivingChartWorkspaceNav({
                   <span className="text-xs font-bold text-[var(--accent-brand)] group-hover:underline">
                     {pillar.pillarCode} · {pillar.title}
                   </span>
-                  <span className="text-[11px] font-mono text-[var(--text-muted)]">
+                  <span className="text-[11.5px] font-mono text-[var(--text-muted)]">
                     {pillar.modules.length} 模組 →
                   </span>
                 </button>
@@ -509,12 +509,12 @@ export function LivingChartWorkspaceNav({
                           setShowDirectory(false);
                           onJumpToModule(pillar.tab, mod.anchorId);
                         }}
-                        className="w-full text-left rounded-lg px-2 py-1.5 text-[11px] hover:bg-[var(--bg-card)] transition-colors flex items-center justify-between gap-2 cursor-pointer"
+                        className="w-full text-left rounded-[4px] px-2 py-1.5 text-[11.5px] hover:bg-[var(--bg-card)] transition-colors flex items-center justify-between gap-2 cursor-pointer"
                       >
                         <span className="text-[var(--text-main)] font-medium truncate">
                           {mod.title}
                         </span>
-                        <span className="font-mono text-[11px] text-[var(--accent-gold)] shrink-0">
+                        <span className="font-mono text-[11.5px] text-[var(--accent-gold)] shrink-0">
                           {mod.badge}
                         </span>
                       </button>
@@ -524,7 +524,7 @@ export function LivingChartWorkspaceNav({
               </div>
             ))}
           </div>
-          <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] pt-1 border-t border-[var(--border-subtle)]">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-[11.5px] pt-1 border-t border-[var(--border-subtle)]">
             <span className="text-[var(--text-muted)]">
               想先看活盤實驗室完整功能總覽與設計理念？
             </span>
@@ -562,9 +562,9 @@ export function LabPillarJumpBar({ tab }: { tab: PrimaryLabPillar }) {
   };
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] px-4 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+    <div className="relative overflow-hidden rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] px-4 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
       <div className="flex items-center gap-2 min-w-0">
-        <span className="font-mono text-[11px] font-bold text-[var(--accent-brand)] shrink-0">
+        <span className="font-mono text-[11.5px] font-bold text-[var(--accent-brand)] shrink-0">
           {pillar.pillarCode} · {pillar.title}
         </span>
         <span className="text-xs text-[var(--text-muted)] truncate hidden md:inline">
@@ -577,7 +577,7 @@ export function LabPillarJumpBar({ tab }: { tab: PrimaryLabPillar }) {
             key={mod.id}
             type="button"
             onClick={() => scrollToAnchor(mod.anchorId)}
-            className="inline-flex items-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] hover:border-[var(--accent-brand)] hover:text-[var(--accent-brand)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-main)] transition-colors cursor-pointer"
+            className="inline-flex items-center rounded-[4px] border border-[var(--border-subtle)] bg-[var(--bg-card)] hover:border-[var(--accent-brand)] hover:text-[var(--accent-brand)] px-2.5 py-1 text-[11.5px] font-medium text-[var(--text-main)] transition-colors cursor-pointer"
           >
             {mod.shortLabel}
           </button>
@@ -607,7 +607,7 @@ export function LabPillarFooterNav({
   const currentPillar = LAB_PILLAR_CATALOG[idx] ?? LAB_PILLAR_CATALOG[0];
 
   return (
-    <div className="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)] p-4 sm:p-5 space-y-3">
+    <div className="rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card)] p-4 sm:p-5 space-y-3">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
         <div className="space-y-0.5">
           <div className="font-serif-editorial text-sm font-bold text-[var(--text-main)]">
@@ -623,7 +623,7 @@ export function LabPillarFooterNav({
             <button
               type="button"
               onClick={() => onSelectTab(prevPillar.tab)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] hover:border-[var(--accent-brand)] px-3.5 py-2 text-xs font-semibold text-[var(--text-main)] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-[4px] border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] hover:border-[var(--accent-brand)] px-3.5 py-2 text-xs font-semibold text-[var(--text-main)] transition-colors cursor-pointer"
             >
               <ArrowLeft className="h-3.5 w-3.5 text-[var(--accent-brand)]" />
               <span>
@@ -634,7 +634,7 @@ export function LabPillarFooterNav({
           <button
             type="button"
             onClick={() => onSelectTab(nextPillar.tab)}
-            className="btn-imperial inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-semibold cursor-pointer"
+            className="btn-imperial inline-flex items-center gap-1.5 rounded-[4px] px-4 py-2 text-xs font-semibold cursor-pointer"
           >
             <span>
               {idx === LAB_PILLAR_CATALOG.length - 1
@@ -665,7 +665,7 @@ export function LivingChartMobileBottomNav({
   return (
     <div
       data-mobile-subdock="true"
-      className="md:hidden fixed bottom-[calc(4.85rem+env(safe-area-inset-bottom))] left-[max(0.625rem,env(safe-area-inset-left))] right-[max(0.625rem,env(safe-area-inset-right))] z-30 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)]/92 backdrop-blur-xl px-1.5 py-1.5 shadow-[0_8px_24px_-14px_rgba(20,18,15,0.28)] select-none no-print"
+      className="md:hidden fixed bottom-[calc(4.85rem+env(safe-area-inset-bottom))] left-[max(0.625rem,env(safe-area-inset-left))] right-[max(0.625rem,env(safe-area-inset-right))] z-30 rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card)]/92 backdrop-blur-xl px-1.5 py-1.5 shadow-[0_8px_24px_-14px_rgba(20,18,15,0.28)] select-none no-print"
     >
       <div className="grid grid-cols-4 gap-1">
         {PRIMARY_TABS.map((tab) => {
@@ -677,7 +677,7 @@ export function LivingChartMobileBottomNav({
               type="button"
               aria-current={isActive ? "page" : undefined}
               onClick={() => onSelectTab(tab.id)}
-              className={`min-h-[44px] flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[11px] font-semibold transition-colors cursor-pointer touch-manipulation [-webkit-tap-highlight-color:transparent] active:scale-95 ${
+              className={`min-h-[44px] flex flex-col items-center justify-center gap-0.5 rounded-[3px] py-1.5 text-[11.5px] font-semibold transition-colors cursor-pointer touch-manipulation [-webkit-tap-highlight-color:transparent] active:scale-95 ${
                 isActive
                   ? "btn-imperial"
                   : "text-[var(--text-secondary)] hover:bg-[var(--bg-card-elevated)]"

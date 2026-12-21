@@ -841,7 +841,7 @@ export function FengShuiLuopan({
             <h3 className="font-serif-editorial font-bold text-base sm:text-lg tracking-tight">
               {fengShui.targetYear} 實景八卦奇門羅盤
             </h3>
-            <span className="text-[11px] px-2.5 py-0.5 rounded-full pill-indigo font-bold">
+            <span className="text-[11.5px] px-2.5 py-0.5 rounded-full pill-indigo font-bold">
               {liveQimen.dunType}{liveQimen.juNumber}局 · {activeSlot.label}
             </span>
             {mounted && isLiveNow && (
@@ -880,7 +880,7 @@ export function FengShuiLuopan({
                 requestMobileCompass();
               }
             }}
-            className={`col-span-2 sm:col-span-1 min-h-[40px] sm:min-h-[36px] px-3.5 py-1.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-all active:scale-[0.97] ${
+            className={`col-span-2 sm:col-span-1 min-h-[40px] sm:min-h-[36px] px-3.5 py-1.5 rounded-[3px] text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-all active:scale-[0.97] ${
               sensorMode === "live"
                 ? "pill-jade ring-1 ring-[var(--accent-jade)]/45"
                 : sensorMode === "needs_permission" || sensorMode === "sim" || sensorMode === "denied"
@@ -919,7 +919,7 @@ export function FengShuiLuopan({
           <button
             type="button"
             onClick={toggleLock}
-            className={`min-h-[40px] sm:min-h-[36px] px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer transition-all active:scale-[0.97] ${
+            className={`min-h-[40px] sm:min-h-[36px] px-3 py-1.5 rounded-[3px] text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer transition-all active:scale-[0.97] ${
               isLocked ? "pill-cinnabar font-bold" : "surface-elevated hover:border-[var(--border-strong)]"
             }`}
           >
@@ -936,7 +936,7 @@ export function FengShuiLuopan({
                 moveToTargetDeg(0, false);
                 toast.info("羅盤已歸北 0°（正北・子山）");
               }}
-              className="min-h-[40px] sm:min-h-[36px] px-2.5 py-1.5 rounded-xl surface-elevated text-xs font-semibold flex items-center justify-center gap-1 cursor-pointer hover:border-[var(--border-strong)] active:scale-[0.97]"
+              className="min-h-[40px] sm:min-h-[36px] px-2.5 py-1.5 rounded-[3px] surface-elevated text-xs font-semibold flex items-center justify-center gap-1 cursor-pointer hover:border-[var(--border-strong)] active:scale-[0.97]"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               歸北
@@ -948,7 +948,7 @@ export function FengShuiLuopan({
                 setModalTab("guide");
                 setShowCompassModal(true);
               }}
-              className="min-h-[40px] sm:min-h-[36px] px-2.5 py-1.5 rounded-xl surface-elevated text-xs font-semibold flex items-center justify-center gap-1 cursor-pointer hover:border-[var(--border-strong)] active:scale-[0.97]"
+              className="min-h-[40px] sm:min-h-[36px] px-2.5 py-1.5 rounded-[3px] surface-elevated text-xs font-semibold flex items-center justify-center gap-1 cursor-pointer hover:border-[var(--border-strong)] active:scale-[0.97]"
             >
               <HelpCircle className="w-3.5 h-3.5 tone-indigo" />
               圖鑑
@@ -959,7 +959,7 @@ export function FengShuiLuopan({
 
       {/* 2. Practical One-Click Scenario Bar (Answers "What do I want to find right now?") */}
       <div className="space-y-2">
-        <div className="flex items-center justify-between gap-2 text-[11px] text-[var(--text-muted)]">
+        <div className="flex items-center justify-between gap-2 text-[11.5px] text-[var(--text-muted)]">
           <span className="font-semibold">一鍵實用場景（點選想找的位置，羅盤磁針自動轉向定位）</span>
           <span className="hidden sm:inline">支援滑鼠／手指直接轉動盤面，或拖曳下方度數尺</span>
         </div>
@@ -993,7 +993,7 @@ export function FengShuiLuopan({
                   setInsightTab("detail");
                   aimAtDirection(sc.dir, `已轉向【${sc.title}】：${sc.dir}（${sc.badge}）`);
                 }}
-                className={`text-left rounded-xl p-3 border transition-all cursor-pointer active:scale-[0.98] space-y-1.5 ${
+                className={`text-left rounded-[3px] p-3 border transition-all cursor-pointer active:scale-[0.98] space-y-1.5 ${
                   isActive
                     ? activeBorder
                     : "surface-elevated border-[var(--border-subtle)] hover:border-[var(--border-strong)]"

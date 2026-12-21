@@ -438,12 +438,12 @@ export function NsCmV9FrontierCard({
   return (
     <section
       id="lab-mod-nscm-v9"
-      className="scroll-mt-24 antique-frame rounded-2xl p-5 sm:p-6 space-y-5"
+      className="scroll-mt-24 antique-frame rounded-[3px] p-5 sm:p-6 space-y-5"
     >
       {/* Strict 3-Tier Header */}
       <div className="space-y-3">
         <div>
-          <p className="text-[11px] tracking-[0.14em] uppercase text-[var(--accent-brand)] font-semibold">
+          <p className="text-[11.5px] tracking-[0.14em] uppercase text-[var(--accent-brand)] font-semibold">
             07 · 因果牽動與多目標平衡
           </p>
           <h2 className="text-lg sm:text-xl font-serif font-bold text-[var(--text-main)] mt-0.5 flex items-center gap-2">
@@ -497,7 +497,7 @@ export function NsCmV9FrontierCard({
         </div>
 
         {/* Row 3: Internal engine colophon */}
-        <div className="flex flex-wrap items-center gap-3 text-[11px] text-[var(--text-muted)]">
+        <div className="flex flex-wrap items-center gap-3 text-[11.5px] text-[var(--text-muted)]">
           <span className="tier-meta-item">純本機運算</span>
           <span className="tier-meta-item">
             根據個人紀錄推估前後影響與最佳平衡點
@@ -510,7 +510,7 @@ export function NsCmV9FrontierCard({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
           <div className="lg:col-span-5">
             <TemporalCausalSvg graph={causalGraph} />
-            <div className="mt-2 flex items-center justify-center gap-4 text-[11px] text-[var(--text-muted)]">
+            <div className="mt-2 flex items-center justify-center gap-4 text-[11.5px] text-[var(--text-muted)]">
               <span className="inline-flex items-center gap-1.5">
                 <span className="inline-block w-4 h-0.5 bg-[var(--accent-brand)]" />
                 隔日正向驅動（t-1 → t）
@@ -529,7 +529,7 @@ export function NsCmV9FrontierCard({
                   ? `已啟用真實 ${causalGraph.dayCount} 天脈搏序列`
                   : `預設預覽（已記錄 ${causalGraph.dayCount}/7 天）`}
               </span>
-              <span className="font-mono text-[11px] text-[var(--accent-brand)]">
+              <span className="font-mono text-[11.5px] text-[var(--accent-brand)]">
                 {causalGraph.dayCount} 天脈搏追蹤
               </span>
             </div>
@@ -540,18 +540,18 @@ export function NsCmV9FrontierCard({
               {causalGraph.edges.slice(0, 5).map((edge) => (
                 <div
                   key={`${edge.source}-${edge.target}`}
-                  className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] px-3.5 py-2.5 text-xs flex items-center justify-between gap-3"
+                  className="rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] px-3.5 py-2.5 text-xs flex items-center justify-between gap-3"
                 >
                   <div>
                     <div className="font-semibold text-[var(--text-main)]">
                       {edge.sourceLabel}（昨日）→ {edge.targetLabel}（今日）
                     </div>
-                    <div className="text-[11px] text-[var(--text-muted)] mt-0.5">
+                    <div className="text-[11.5px] text-[var(--text-muted)] mt-0.5">
                       {edge.interpretation}
                     </div>
                   </div>
                   <span
-                    className={`tier-tag-static font-mono text-[11px] shrink-0 ${
+                    className={`tier-tag-static font-mono text-[11.5px] shrink-0 ${
                       edge.beta >= 0 ? "pill-brand" : "pill-gold"
                     }`}
                   >
@@ -568,7 +568,7 @@ export function NsCmV9FrontierCard({
       {/* Tab 2: CausalImpact BSTS Counterfactual */}
       {subTab === "causal_impact" && (
         <div className="space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] px-4 py-2.5 text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] px-4 py-2.5 text-xs">
             <span className="font-semibold text-[var(--text-main)]">
               選擇檢驗轉折節點：{causalImpact.eventLabel}
             </span>
@@ -578,7 +578,7 @@ export function NsCmV9FrontierCard({
                   key={idx}
                   type="button"
                   onClick={() => setTransitionIdx(idx)}
-                  className="rounded-full border px-2.5 py-1 text-[11px] font-medium cursor-pointer"
+                  className="rounded-full border px-2.5 py-1 text-[11.5px] font-medium cursor-pointer"
                   style={{
                     borderColor:
                       transitionIdx === idx ? "var(--accent-brand)" : "var(--border-strong)",
@@ -595,9 +595,9 @@ export function NsCmV9FrontierCard({
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
-            <div className="lg:col-span-7 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-3.5">
+            <div className="lg:col-span-7 rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-3.5">
               <CausalImpactSvg report={causalImpact} />
-              <div className="mt-1 flex items-center justify-center gap-4 text-[11px] text-[var(--text-muted)]">
+              <div className="mt-1 flex items-center justify-center gap-4 text-[11.5px] text-[var(--text-muted)]">
                 <span className="inline-flex items-center gap-1.5">
                   <span className="inline-block w-4 h-0.5 bg-[var(--accent-brand)]" />
                   實際人生軌跡
@@ -610,14 +610,14 @@ export function NsCmV9FrontierCard({
             </div>
 
             <div className="lg:col-span-5 space-y-2.5 text-xs">
-              <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-3.5">
-                <div className="text-[11px] text-[var(--text-muted)]">
+              <div className="rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-3.5">
+                <div className="text-[11.5px] text-[var(--text-muted)]">
                   轉折前後影響評估
                 </div>
                 <div className="text-base font-serif font-bold text-[var(--accent-brand)] mt-1">
                   {causalImpact.verdictLabel}
                 </div>
-                <div className="text-[11px] text-[var(--text-muted)] mt-1">
+                <div className="text-[11.5px] text-[var(--text-muted)] mt-1">
                   淨變化 {causalImpact.pointEffect >= 0 ? "+" : ""}
                   {causalImpact.pointEffect} 分 · 累積影響 {causalImpact.cumulativeEffect >= 0 ? "+" : ""}
                   {causalImpact.cumulativeEffect} 分
@@ -634,7 +634,7 @@ export function NsCmV9FrontierCard({
       {/* Tab 3: Heterogeneous Treatment Effects (DML / CATE) */}
       {subTab === "cate_uplift" && (
         <div className="space-y-3.5">
-          <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] px-4 py-3 text-xs space-y-1">
+          <div className="rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] px-4 py-3 text-xs space-y-1">
             <div className="font-semibold text-[var(--text-main)]">
               專屬你的條件背景：{cateResult.covariateSummary}
             </div>
@@ -647,7 +647,7 @@ export function NsCmV9FrontierCard({
             {cateResult.strategies.map((st) => (
               <div
                 key={st.strategyId}
-                className="rounded-xl border bg-[var(--bg-card-elevated)] p-4 space-y-1.5 text-xs"
+                className="rounded-[3px] border bg-[var(--bg-card-elevated)] p-4 space-y-1.5 text-xs"
                 style={{
                   borderColor: st.isOptimalPolicy
                     ? "var(--accent-brand)"
@@ -667,7 +667,7 @@ export function NsCmV9FrontierCard({
                     {st.cateUpliftPts} 分
                   </span>
                 </div>
-                <div className="text-[11px] text-[var(--text-muted)]">
+                <div className="text-[11.5px] text-[var(--text-muted)]">
                   合理範圍 [{st.ciLower}, {st.ciUpper}] · 一般人平均 +{st.populationBaseAte}
                 </div>
                 <p className="text-[var(--text-muted)] leading-relaxed">
@@ -684,7 +684,7 @@ export function NsCmV9FrontierCard({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
           <div className="lg:col-span-5">
             <ParetoFrontierSvg pareto={paretoResult} />
-            <div className="mt-1 flex items-center justify-center gap-3 text-[11px] text-[var(--text-muted)]">
+            <div className="mt-1 flex items-center justify-center gap-3 text-[11.5px] text-[var(--text-muted)]">
               <span>● 藍綠：最穩健平衡點</span>
               <span>● 茶金：優質平衡解</span>
               <span>● 灰：不建議選項</span>
@@ -699,7 +699,7 @@ export function NsCmV9FrontierCard({
               {paretoResult.portfolios.map((pt) => (
                 <div
                   key={pt.id}
-                  className="rounded-xl border bg-[var(--bg-card-elevated)] px-3.5 py-2.5 text-xs space-y-1"
+                  className="rounded-[3px] border bg-[var(--bg-card-elevated)] px-3.5 py-2.5 text-xs space-y-1"
                   style={{
                     borderColor: pt.isKneePick ? "var(--accent-brand)" : "var(--border-strong)",
                   }}
@@ -718,11 +718,11 @@ export function NsCmV9FrontierCard({
                         </span>
                       )}
                     </div>
-                    <span className="font-mono text-[11px] text-[var(--accent-brand)]">
+                    <span className="font-mono text-[11.5px] text-[var(--accent-brand)]">
                       最壞情況保底 {pt.mvarFloor}
                     </span>
                   </div>
-                  <div className="text-[11px] text-[var(--text-muted)]">
+                  <div className="text-[11.5px] text-[var(--text-muted)]">
                     事業 {pt.careerBreakthrough} · 韌性 {pt.emotionalResilience} · 關係{" "}
                     {pt.relationalHarmony} — {pt.tradeoffNote}
                   </div>

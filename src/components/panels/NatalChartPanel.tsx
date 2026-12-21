@@ -236,7 +236,7 @@ export function NatalChartPanel({
           ].map((b, i) => (
             <div
               key={b.label}
-              className={`surface-elevated rounded-xl p-3 sm:p-3.5 space-y-1 border border-[var(--border-soft)] border-l-2 ${b.spine} card-interactive animate-scroll-reveal stagger-${i + 1}`}
+              className={`surface-elevated rounded-[3px] p-3 sm:p-3.5 space-y-1 border border-[var(--border-soft)] border-l-2 ${b.spine} card-interactive animate-scroll-reveal stagger-${i + 1}`}
             >
               <div className="text-xs text-[var(--text-muted)] tracking-wider font-semibold">{b.label}</div>
               <div className={`text-sm sm:text-base font-serif-editorial font-bold ${b.tone}`}>{b.val}</div>
@@ -300,12 +300,12 @@ export function NatalChartPanel({
                         {hit.nature} · {hit.orb}°
                       </span>
                     </div>
-                    <p className="text-[11px] leading-[1.7] text-[var(--text-muted)]">{hit.advice}</p>
+                    <p className="text-[11.5px] leading-[1.7] text-[var(--text-muted)]">{hit.advice}</p>
                   </div>
                 ))}
               </div>
             ) : (
-              <div className="text-[11.5px] text-[var(--text-muted)] surface-elevated rounded-xl px-3.5 py-2">
+              <div className="text-[11.5px] text-[var(--text-muted)] surface-elevated rounded-[3px] px-3.5 py-2">
                 目前五大外行星與本命個人行星未形成緊密精確相位（容許度 4.5° 內），屬平穩自主推進期，以流年主星與本命格局節奏為主。
               </div>
             )}
@@ -352,7 +352,7 @@ export function NatalChartPanel({
                     setSelectedPlanet(p);
                     setFocusedAspectIdx(null);
                   }}
-                  className={`snap-start shrink-0 px-2.5 py-1.5 rounded-full text-[11px] font-bold border transition-all cursor-pointer active:scale-95 ${
+                  className={`snap-start shrink-0 px-2.5 py-1.5 rounded-full text-[11.5px] font-bold border transition-all cursor-pointer active:scale-95 ${
                     active
                       ? "btn-imperial border-transparent"
                       : "surface-elevated border-[var(--border-subtle)] text-[var(--text-main)]"
@@ -374,11 +374,11 @@ export function NatalChartPanel({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-              className="surface-card rounded-xl p-4 sm:p-5 border border-[var(--accent-cyan)]/50 space-y-3"
+              className="surface-card rounded-[3px] p-4 sm:p-5 border border-[var(--accent-cyan)]/50 space-y-3"
             >
             <div className="flex items-start justify-between gap-2">
               <div className="flex items-center gap-2.5">
-                <span className="w-11 h-11 rounded-xl surface-elevated border border-[var(--border-strong)] flex items-center justify-center text-2xl tone-cinnabar shrink-0">
+                <span className="w-11 h-11 rounded-[3px] surface-elevated border border-[var(--border-strong)] flex items-center justify-center text-2xl tone-cinnabar shrink-0">
                   {selectedPlanet.symbol}
                 </span>
                 <div>
@@ -422,7 +422,7 @@ export function NatalChartPanel({
             </div>
 
             {/* Plain-Language One-Line Summary */}
-            <div className="rounded-xl surface-elevated border border-[var(--accent-brand)]/35 px-3.5 py-2.5 space-y-1">
+            <div className="rounded-[3px] surface-elevated border border-[var(--accent-brand)]/35 px-3.5 py-2.5 space-y-1">
               <div className="text-xs font-bold tone-brand tracking-wider">核心摘要</div>
               <p className="text-xs sm:text-[13px] leading-[1.8] text-[var(--text-main)]">
                 {plainReading.oneLineVerdict}
@@ -430,14 +430,14 @@ export function NatalChartPanel({
             </div>
 
             {selectedDignity && (
-              <div className="text-[11.5px] leading-relaxed surface-elevated rounded-xl px-3 py-2 border-l-2 border-[var(--accent-gold)]">
+              <div className="text-[11.5px] leading-relaxed surface-elevated rounded-[3px] px-3 py-2 border-l-2 border-[var(--accent-gold)]">
                 <strong className="tone-gold">古典尊貴判讀：</strong>
                 {selectedDignity.plainComment}
               </div>
             )}
 
             {plainReading.retroNote && (
-              <div className="text-[11.5px] leading-relaxed surface-elevated rounded-xl px-3 py-2 border-l-2 border-[var(--accent-cinnabar)]">
+              <div className="text-[11.5px] leading-relaxed surface-elevated rounded-[3px] px-3 py-2 border-l-2 border-[var(--accent-cinnabar)]">
                 <strong className="tone-cinnabar">逆行（℞）白話翻譯：</strong>
                 {plainReading.retroNote}
               </div>
@@ -449,17 +449,17 @@ export function NatalChartPanel({
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11.5px]">
-              <div className="surface-elevated rounded-xl p-2.5 space-y-1 border border-[var(--border-subtle)]">
+              <div className="surface-elevated rounded-[3px] p-2.5 space-y-1 border border-[var(--border-subtle)]">
                 <div className="font-bold tone-indigo text-xs">日常感受場景</div>
                 <p className="leading-[1.75] text-[var(--text-secondary)]">{plainReading.dailyScene}</p>
               </div>
-              <div className="surface-elevated rounded-xl p-2.5 space-y-1 border border-[var(--border-subtle)]">
+              <div className="surface-elevated rounded-[3px] p-2.5 space-y-1 border border-[var(--border-subtle)]">
                 <div className="font-bold tone-jade text-xs">順手微調建議</div>
                 <p className="leading-[1.75] text-[var(--text-secondary)]">{plainReading.growthTip}</p>
               </div>
             </div>
 
-            <div className="text-xs text-[var(--text-muted)] leading-relaxed surface-elevated rounded-xl p-3 space-y-1">
+            <div className="text-xs text-[var(--text-muted)] leading-relaxed surface-elevated rounded-[3px] p-3 space-y-1">
               <div>
                 <strong className="text-[var(--text-main)]">第 {selectedPlanet.house} 宮場景（{plainReading.houseScene}）：</strong>
                 {ASTRO_HOUSES_DB[selectedPlanet.house]?.domain}
@@ -469,20 +469,20 @@ export function NatalChartPanel({
                   ▸ {ASTRO_HOUSES_DB[selectedPlanet.house].practicalNote}
                 </span>
               )}
-              <div className="pt-1 text-[11px] tone-gold font-medium">
+              <div className="pt-1 text-[11.5px] tone-gold font-medium">
                 自我檢核問句：{plainReading.houseQuestion}
               </div>
             </div>
 
             {ASTRO_SIGNS_DB[selectedPlanet.sign] && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
-                <div className="surface-elevated rounded-lg px-2.5 py-2">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11.5px]">
+                <div className="surface-elevated rounded-[4px] px-2.5 py-2">
                   <strong className="tone-jade">
                     ✦ {selectedPlanet.sign}天賦（{ASTRO_SIGNS_DB[selectedPlanet.sign].modality}・守護星{ASTRO_SIGNS_DB[selectedPlanet.sign].ruler}）：
                   </strong>
                   {ASTRO_SIGNS_DB[selectedPlanet.sign].strength}
                 </div>
-                <div className="surface-elevated rounded-lg px-2.5 py-2">
+                <div className="surface-elevated rounded-[4px] px-2.5 py-2">
                   <strong className="tone-cinnabar">▸ 盲點提醒：</strong>
                   {ASTRO_SIGNS_DB[selectedPlanet.sign].blindSpot}
                 </div>
@@ -493,7 +493,7 @@ export function NatalChartPanel({
             {selectedPlanetTarot && (
               <div className="pt-2 border-t border-[var(--border-subtle)] space-y-2">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[11px] font-bold tone-gold flex items-center gap-1">
+                  <span className="text-[11.5px] font-bold tone-gold flex items-center gap-1">
                     <Wand2 className="w-3 h-3" />
                     對應金色黎明塔羅牌組（10° 旬度 × 星座大牌）
                   </span>
@@ -506,7 +506,7 @@ export function NatalChartPanel({
                   </button>
                 </div>
                 <div className="grid grid-cols-2 gap-2">
-                  <div className="surface-elevated rounded-lg p-2 border border-[var(--border-subtle)] flex items-center gap-2">
+                  <div className="surface-elevated rounded-[4px] p-2 border border-[var(--border-subtle)] flex items-center gap-2">
                     <img
                       src={selectedPlanetTarot.decanCardArt}
                       alt={selectedPlanetTarot.decanCard.name}
@@ -523,7 +523,7 @@ export function NatalChartPanel({
                       </div>
                     </div>
                   </div>
-                  <div className="surface-elevated rounded-lg p-2 border border-[var(--border-subtle)] flex items-center gap-2">
+                  <div className="surface-elevated rounded-[4px] p-2 border border-[var(--border-subtle)] flex items-center gap-2">
                     <img
                       src={selectedPlanetTarot.signMajorArt}
                       alt={selectedPlanetTarot.signMajorCard.name}
@@ -548,7 +548,7 @@ export function NatalChartPanel({
             {selectedPlanetAspects.length > 0 && (
               <div className="pt-2 border-t border-[var(--border-subtle)] space-y-1.5">
                 <div className="flex flex-wrap items-center justify-between gap-1">
-                  <div className="text-[11px] font-bold tone-gold">
+                  <div className="text-[11.5px] font-bold tone-gold">
                     與【{selectedPlanet.name}】相連的相位（{selectedPlanetAspects.length} 組）
                   </div>
                   <span className="text-[11.5px] text-[var(--text-muted)]">
@@ -581,7 +581,7 @@ export function NatalChartPanel({
           </AnimatePresence>
 
           {/* All 11 Planetary Chips */}
-          <div className="surface-card rounded-xl p-4 space-y-2.5">
+          <div className="surface-card rounded-[3px] p-4 space-y-2.5">
             <div className="flex flex-wrap items-center justify-between gap-1.5">
               <div className="text-xs font-bold text-[var(--text-muted)]">
                 十大行星與真北交點落位（點擊切換天文儀焦點）
@@ -601,7 +601,7 @@ export function NatalChartPanel({
                       setSelectedPlanet(p);
                       setFocusedAspectIdx(null);
                     }}
-                    className={`text-left px-2.5 py-2 rounded-xl text-xs transition-all cursor-pointer border active:scale-95 ${
+                    className={`text-left px-2.5 py-2 rounded-[3px] text-xs transition-all cursor-pointer border active:scale-95 ${
                       active
                         ? "bg-[var(--accent-cinnabar-bg)] border-[var(--accent-cinnabar)] "
                         : "surface-elevated border-transparent hover:border-[var(--border-strong)]"
@@ -613,7 +613,7 @@ export function NatalChartPanel({
                       </span>
                       <span className="text-[11.5px] text-[var(--text-muted)] shrink-0">{p.house}宮</span>
                     </div>
-                    <div className="text-[11px] tone-gold mt-0.5 flex items-center justify-between">
+                    <div className="text-[11.5px] tone-gold mt-0.5 flex items-center justify-between">
                       <span>
                         {p.signSymbol} {p.sign.replace("座", "")} {p.degreeInSign}°
                       </span>
@@ -628,14 +628,14 @@ export function NatalChartPanel({
       </div>
 
       {/* 8-Tab Comprehensive Astrology Deep Analysis & Commentary Desk */}
-      <section className="surface-card rounded-xl p-4 sm:p-6 space-y-5">
+      <section className="surface-card rounded-[3px] p-4 sm:p-6 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border-subtle)]">
           <div>
             <h4 className="font-serif-editorial font-bold text-base sm:text-lg flex items-center gap-2">
               <Sparkles className="w-4 h-4 tone-gold" />
               西洋星盤全面深度分析與大師總評
             </h4>
-            <p className="text-[11px] text-[var(--text-muted)] mt-0.5">
+            <p className="text-[11.5px] text-[var(--text-muted)] mt-0.5">
               融合古典希臘占星（宗派・尊貴・互容・希臘點・法達星限）與現代心理占星（月相・半球重心・相位幾何格局）
             </p>
           </div>
@@ -646,7 +646,7 @@ export function NatalChartPanel({
 
         {/* Unified 8-Tab Switcher (All 8 Tabs Visible at a Glance: 2-Col Mobile + 4-Col Desktop) */}
         <div
-          className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1.5 rounded-xl surface-elevated border border-[var(--border-subtle)] text-xs"
+          className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1.5 rounded-[3px] surface-elevated border border-[var(--border-subtle)] text-xs"
           role="tablist"
           aria-label="西洋星盤深度分析分頁"
         >
@@ -670,7 +670,7 @@ export function NatalChartPanel({
                 role="tab"
                 aria-selected={active}
                 onClick={() => setDeskTab(k)}
-                className={`relative min-h-[40px] px-2 sm:px-3 py-1.5 rounded-xl font-bold flex items-center justify-center gap-1.5 cursor-pointer touch-manipulation transition-colors text-center ${
+                className={`relative min-h-[40px] px-2 sm:px-3 py-1.5 rounded-[3px] font-bold flex items-center justify-center gap-1.5 cursor-pointer touch-manipulation transition-colors text-center ${
                   active
                     ? "text-[var(--btn-primary-text)]"
                     : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -680,7 +680,7 @@ export function NatalChartPanel({
                   <m.span
                     layoutId="astroDeskTabPill"
                     transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                    className="absolute inset-0 rounded-xl btn-imperial "
+                    className="absolute inset-0 rounded-[3px] btn-imperial "
                   />
                 )}
                 <Icon className="w-3.5 h-3.5 shrink-0 relative z-10" />
@@ -719,25 +719,25 @@ export function NatalChartPanel({
             {deskTab === "commentary" && (
               <div className="space-y-5">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs sm:text-[13px]">
-                  <div className="antique-frame rounded-xl p-4 space-y-1.5">
+                  <div className="antique-frame rounded-[3px] p-4 space-y-1.5">
                     <div className="font-serif-editorial font-bold text-sm tone-cinnabar">
                       壹 · 命盤定調與核心人格架構
                     </div>
                     {renderStructuredCommentary(deep.masterCommentary.coreIdentity)}
                   </div>
-                  <div className="antique-frame rounded-xl p-4 space-y-1.5">
+                  <div className="antique-frame rounded-[3px] p-4 space-y-1.5">
                     <div className="font-serif-editorial font-bold text-sm tone-gold">
                       貳 · 事業變現與福點天賦賽道
                     </div>
                     {renderStructuredCommentary(deep.masterCommentary.careerAndWealth)}
                   </div>
-                  <div className="antique-frame rounded-xl p-4 space-y-1.5">
+                  <div className="antique-frame rounded-[3px] p-4 space-y-1.5">
                     <div className="font-serif-editorial font-bold text-sm tone-indigo">
                       參 · 內在張力與破局防禦開關
                     </div>
                     {renderStructuredCommentary(deep.masterCommentary.tensionAndBreakthrough)}
                   </div>
-                  <div className="antique-frame rounded-xl p-4 space-y-1.5">
+                  <div className="antique-frame rounded-[3px] p-4 space-y-1.5">
                     <div className="font-serif-editorial font-bold text-sm tone-jade">
                       肆 · 當前法達星限 × 流年運勢校準
                     </div>
@@ -747,7 +747,7 @@ export function NatalChartPanel({
 
                 {/* Elements + Modalities + Hemisphere Emphasis */}
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-                  <div className="lg:col-span-6 surface-elevated rounded-xl p-4 space-y-3.5">
+                  <div className="lg:col-span-6 surface-elevated rounded-[3px] p-4 space-y-3.5">
                     <div className="font-serif-editorial font-bold text-sm flex items-center gap-2">
                       <Sparkles className="w-4 h-4 tone-gold" />
                       占星四元素 × 三模式能量分佈
@@ -779,8 +779,8 @@ export function NatalChartPanel({
                           ["變動", modalityBalance.變動, "靈活轉向"],
                         ] as const
                       ).map(([m, pct, desc]) => (
-                        <div key={m} className="surface-card rounded-xl p-2 border border-[var(--border-subtle)]">
-                          <div className="text-[11px] font-bold tone-gold">{m}星座</div>
+                        <div key={m} className="surface-card rounded-[3px] p-2 border border-[var(--border-subtle)]">
+                          <div className="text-[11.5px] font-bold tone-gold">{m}星座</div>
                           <div className="text-sm font-mono font-bold">{pct}%</div>
                           <div className="text-[11.5px] text-[var(--text-muted)]">{desc}</div>
                         </div>
@@ -792,12 +792,12 @@ export function NatalChartPanel({
                     </p>
                   </div>
 
-                  <div className="lg:col-span-6 surface-elevated rounded-xl p-4 space-y-3.5">
+                  <div className="lg:col-span-6 surface-elevated rounded-[3px] p-4 space-y-3.5">
                     <div className="font-serif-editorial font-bold text-sm flex items-center gap-2">
                       <Compass className="w-4 h-4 tone-indigo" />
                       晝夜宗派・本命月相・半球重心
                     </div>
-                    <div className="surface-card rounded-xl p-3 space-y-1 text-xs border border-[var(--border-subtle)]">
+                    <div className="surface-card rounded-[3px] p-3 space-y-1 text-xs border border-[var(--border-subtle)]">
                       <div className="font-bold tone-gold">{deep.sect.label}</div>
                       <div className="flex flex-wrap gap-1.5 text-xs py-0.5">
                         <span className="px-2 py-0.5 rounded-full pill-gold font-semibold">{deep.sect.sectLight}</span>
@@ -808,8 +808,8 @@ export function NatalChartPanel({
                     </div>
 
                     <div className="grid grid-cols-2 gap-2 text-xs">
-                      <div className="surface-card rounded-xl p-2.5 space-y-1 border border-[var(--border-subtle)]">
-                        <div className="flex justify-between text-[11px] font-bold">
+                      <div className="surface-card rounded-[3px] p-2.5 space-y-1 border border-[var(--border-subtle)]">
+                        <div className="flex justify-between text-[11.5px] font-bold">
                           <span className="tone-cinnabar">東半球 {deep.hemispheres.eastPct}%</span>
                           <span className="tone-indigo">西半球 {deep.hemispheres.westPct}%</span>
                         </div>
@@ -819,8 +819,8 @@ export function NatalChartPanel({
                         </div>
                         <div className="text-[11.5px] text-[var(--text-muted)]">自主掌舵 vs 合作借力</div>
                       </div>
-                      <div className="surface-card rounded-xl p-2.5 space-y-1 border border-[var(--border-subtle)]">
-                        <div className="flex justify-between text-[11px] font-bold">
+                      <div className="surface-card rounded-[3px] p-2.5 space-y-1 border border-[var(--border-subtle)]">
+                        <div className="flex justify-between text-[11.5px] font-bold">
                           <span className="tone-gold">南半球 {deep.hemispheres.southPct}%</span>
                           <span className="tone-jade">北半球 {deep.hemispheres.northPct}%</span>
                         </div>
@@ -845,7 +845,7 @@ export function NatalChartPanel({
                     ascendantDegree: chart.ascendantDegree,
                   });
                   return (
-                    <div className="surface-elevated rounded-xl p-4 sm:p-5 space-y-3 border border-[var(--border-subtle)]">
+                    <div className="surface-elevated rounded-[3px] p-4 sm:p-5 space-y-3 border border-[var(--border-subtle)]">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="font-serif-editorial font-bold text-sm sm:text-base text-[var(--text-main)]">
                           希臘化古典原典核帳（Ptolemy × Vettius Valens × William Lilly）
@@ -861,7 +861,7 @@ export function NatalChartPanel({
                       {(hellenisticAudit.mutualReceptions.length > 0 || hellenisticAudit.royalStarHits.length > 0) && (
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
                           {hellenisticAudit.mutualReceptions.map((mr, i) => (
-                            <div key={`mr-${i}`} className="surface-card rounded-lg p-3 border border-[var(--border-subtle)] space-y-1">
+                            <div key={`mr-${i}`} className="surface-card rounded-[4px] p-3 border border-[var(--border-subtle)] space-y-1">
                               <div className="font-bold tone-jade">
                                 古典廟垣互容：{mr.planetA} × {mr.planetB}
                               </div>
@@ -869,7 +869,7 @@ export function NatalChartPanel({
                             </div>
                           ))}
                           {hellenisticAudit.royalStarHits.map((hit, i) => (
-                            <div key={`star-${i}`} className="surface-card rounded-lg p-3 border border-[var(--border-subtle)] space-y-1">
+                            <div key={`star-${i}`} className="surface-card rounded-[4px] p-3 border border-[var(--border-subtle)] space-y-1">
                               <div className="font-bold tone-gold">
                                 {hit.star.isRoyalWatcher ? "波斯皇家恆星" : "古典典籍恆星"}：{hit.star.nameZh}（{hit.planetName}合相 {hit.orbDeg}°）
                               </div>
@@ -889,7 +889,7 @@ export function NatalChartPanel({
                 {(() => {
                   const classicalAudit = evaluateClassicalAstroDignities(chart);
                   return (
-                    <div className="surface-elevated rounded-xl p-4 sm:p-5 space-y-4 border border-[var(--border-subtle)]">
+                    <div className="surface-elevated rounded-[3px] p-4 sm:p-5 space-y-4 border border-[var(--border-subtle)]">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="font-serif-editorial font-bold text-sm sm:text-base flex items-center gap-2">
                           <Award className="w-4 h-4 tone-gold" />
@@ -912,7 +912,7 @@ export function NatalChartPanel({
                           return (
                             <div
                               key={d.key}
-                              className="surface-card rounded-xl p-2.5 border border-[var(--border-subtle)] space-y-1 text-xs"
+                              className="surface-card rounded-[3px] p-2.5 border border-[var(--border-subtle)] space-y-1 text-xs"
                             >
                               <div className="flex items-center justify-between gap-1">
                                 <span className="font-bold text-[var(--text-main)]">
@@ -922,7 +922,7 @@ export function NatalChartPanel({
                                   {d.statusTag} {d.score >= 0 ? `+${d.score}` : d.score}
                                 </span>
                               </div>
-                              <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">
+                              <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
                                 {d.plainComment}
                               </p>
                             </div>
@@ -973,7 +973,7 @@ export function NatalChartPanel({
             {deskTab === "dignities" && (
               <div className="space-y-4 text-xs">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                  <div className="surface-elevated rounded-xl p-3.5 space-y-1 border-l-3 border-[var(--accent-gold)]">
+                  <div className="surface-elevated rounded-[3px] p-3.5 space-y-1 border-l-3 border-[var(--accent-gold)]">
                     <div className="font-bold tone-gold">命主星（Chart Ruler）與最終定位核心</div>
                     <p className="text-[11.5px] leading-relaxed text-[var(--text-main)]/92">
                       {deep.chartRuler.summary}
@@ -983,7 +983,7 @@ export function NatalChartPanel({
                     </p>
                   </div>
                   {deep.solarConditions && deep.solarConditions.length > 0 && (
-                    <div className="surface-elevated rounded-xl p-3.5 space-y-2 border-l-3 border-[var(--accent-gold)] md:col-span-2">
+                    <div className="surface-elevated rounded-[3px] p-3.5 space-y-2 border-l-3 border-[var(--accent-gold)] md:col-span-2">
                       <div className="flex items-center justify-between gap-2 flex-wrap">
                         <div className="font-bold tone-gold">
                           古典日光狀態（Cazimi 日心 / Combust 焦傷 / 日光下）
@@ -996,7 +996,7 @@ export function NatalChartPanel({
                         {deep.solarConditions.map((sc) => (
                           <div
                             key={sc.planet}
-                            className="rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)] p-2.5 space-y-1"
+                            className="rounded-[4px] bg-[var(--bg-card)] border border-[var(--border-subtle)] p-2.5 space-y-1"
                           >
                             <div className="flex items-center justify-between gap-1.5">
                               <span className="font-semibold text-[11.5px] text-[var(--text-main)]">
@@ -1016,7 +1016,7 @@ export function NatalChartPanel({
                                 {sc.status} · {sc.distanceDeg}°
                               </span>
                             </div>
-                            <p className="text-[11px] leading-relaxed text-[var(--text-secondary)]">
+                            <p className="text-[11.5px] leading-relaxed text-[var(--text-secondary)]">
                               {sc.insight}
                             </p>
                           </div>
@@ -1024,7 +1024,7 @@ export function NatalChartPanel({
                       </div>
                     </div>
                   )}
-                  <div className="surface-elevated rounded-xl p-3.5 space-y-1 border-l-3 border-[var(--accent-jade)]">
+                  <div className="surface-elevated rounded-[3px] p-3.5 space-y-1 border-l-3 border-[var(--accent-jade)]">
                     <div className="font-bold tone-jade">
                       古典行星互容（Mutual Reception · {deep.mutualReceptions.length} 組）
                     </div>
@@ -1055,7 +1055,7 @@ export function NatalChartPanel({
                         onClick={() => {
                           if (pObj) setSelectedPlanet(pObj);
                         }}
-                        className="text-left surface-elevated rounded-xl p-3 space-y-1.5 border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] transition-all cursor-pointer"
+                        className="text-left surface-elevated rounded-[3px] p-3 space-y-1.5 border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] transition-all cursor-pointer"
                       >
                         <div className="flex items-center justify-between gap-2">
                           <span className="font-serif-editorial font-bold text-sm">
@@ -1084,7 +1084,7 @@ export function NatalChartPanel({
                             <span className="px-1.5 py-0.5 rounded pill-gold font-bold">✦ 喜樂宮</span>
                           )}
                         </div>
-                        <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">{d.plainComment}</p>
+                        <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">{d.plainComment}</p>
                       </button>
                     );
                   })}
@@ -1101,7 +1101,7 @@ export function NatalChartPanel({
                     {deep.patterns.map((pat, idx) => (
                       <div
                         key={idx}
-                        className={`rounded-2xl p-3.5 space-y-1.5 border ${
+                        className={`rounded-[3px] p-3.5 space-y-1.5 border ${
                           pat.tone === "harmony"
                             ? "surface-elevated border-[var(--accent-jade)]/45"
                             : pat.tone === "tension"
@@ -1129,7 +1129,7 @@ export function NatalChartPanel({
                 )}
 
                 {/* Classical Ptolemaic Triangular Aspect Matrix Grid */}
-                <div className="surface-elevated rounded-xl p-3.5 sm:p-4 space-y-2.5 overflow-x-auto mobile-scroll-x overscroll-x-contain">
+                <div className="surface-elevated rounded-[3px] p-3.5 sm:p-4 space-y-2.5 overflow-x-auto mobile-scroll-x overscroll-x-contain">
                   <div className="flex items-center justify-between flex-wrap gap-2">
                     <div className="font-serif-editorial font-bold text-sm flex items-center gap-1.5">
                       <Grid3X3 className="w-4 h-4 tone-indigo" />
@@ -1140,7 +1140,7 @@ export function NatalChartPanel({
                     </span>
                   </div>
                   <div className="min-w-[440px]">
-                    <table className="w-full border-collapse text-center text-[11px]">
+                    <table className="w-full border-collapse text-center text-[11.5px]">
                       <tbody>
                         {chart.planets.slice(0, 10).map((rowP, rIdx) => (
                           <tr key={rowP.key}>
@@ -1212,7 +1212,7 @@ export function NatalChartPanel({
                           const pA = chart.planets.find((p) => `${p.symbol}${p.name}` === asp.planetA);
                           if (pA) setSelectedPlanet(pA);
                         }}
-                        className={`text-left rounded-xl p-3 text-xs space-y-1 transition-all cursor-pointer border active:scale-[0.99] ${
+                        className={`text-left rounded-[3px] p-3 text-xs space-y-1 transition-all cursor-pointer border active:scale-[0.99] ${
                           isHighlighted
                             ? "antique-frame border-[var(--accent-cinnabar)] "
                             : "surface-elevated border-transparent hover:border-[var(--border-strong)]"
@@ -1234,7 +1234,7 @@ export function NatalChartPanel({
                             {asp.nature} · {asp.orb}°
                           </span>
                         </div>
-                        <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">{asp.note}</p>
+                        <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">{asp.note}</p>
                       </button>
                     );
                   })}
@@ -1256,7 +1256,7 @@ export function NatalChartPanel({
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     {deep.lots.map((lot) => (
-                      <div key={lot.key} className="antique-frame rounded-xl p-3.5 space-y-1.5">
+                      <div key={lot.key} className="antique-frame rounded-[3px] p-3.5 space-y-1.5">
                         <div className="flex items-center justify-between gap-2">
                           <span className="font-serif-editorial font-bold text-sm tone-cinnabar">
                             {lot.symbol} {lot.name}
@@ -1273,14 +1273,14 @@ export function NatalChartPanel({
                 </div>
 
                 {/* 75-Year Firdaria Planetary Periods Timeline */}
-                <div className="surface-elevated rounded-xl p-4 space-y-3">
+                <div className="surface-elevated rounded-[3px] p-4 space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
                       <div className="font-serif-editorial font-bold text-sm flex items-center gap-1.5">
                         <Clock className="w-4 h-4 tone-indigo" />
                         波斯古典法達星限大運（Firdaria · 75 年行星輪值週期）
                       </div>
-                      <div className="text-[11px] text-[var(--text-muted)] mt-0.5">
+                      <div className="text-[11.5px] text-[var(--text-muted)] mt-0.5">
                         {deep.firdaria.sectLabel}｜當前主限：
                         <strong className="tone-cinnabar">
                           {deep.firdaria.currentMajor.symbol} {deep.firdaria.currentMajor.zhName}（{deep.firdaria.currentMajor.startAge}–{deep.firdaria.currentMajor.endAge} 歲）
@@ -1301,7 +1301,7 @@ export function NatalChartPanel({
                     {deep.firdaria.timeline.map((item) => (
                       <div
                         key={`${item.planet}-${item.startAge}`}
-                        className={`rounded-xl p-2.5 space-y-1 border transition-all ${
+                        className={`rounded-[3px] p-2.5 space-y-1 border transition-all ${
                           item.isCurrent
                             ? "antique-frame border-[var(--accent-cinnabar)] "
                             : "surface-card border-[var(--border-subtle)] opacity-85"
@@ -1333,36 +1333,36 @@ export function NatalChartPanel({
                 {(annualProfection || vedicNakshatra) ? (
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {annualProfection && (
-                      <div className="antique-frame rounded-xl p-4 sm:p-5 space-y-3">
+                      <div className="antique-frame rounded-[3px] p-4 sm:p-5 space-y-3">
                         <div className="flex items-center justify-between gap-2 flex-wrap">
                           <h4 className="font-serif-editorial font-bold text-sm sm:text-base flex items-center gap-1.5">
                             <Sparkles className="w-4 h-4 tone-gold" />
                             古典希臘歲運推進法 · Annual Profections
                           </h4>
-                          <span className="text-[11px] px-2.5 py-0.5 rounded-full pill-cinnabar font-bold">
+                          <span className="text-[11.5px] px-2.5 py-0.5 rounded-full pill-cinnabar font-bold">
                             第 {annualProfection.activatedHouse} 宮主年
                           </span>
                         </div>
                         <div className="flex flex-wrap gap-2 text-xs">
-                          <span className="px-2.5 py-1 rounded-lg surface-elevated font-semibold">
+                          <span className="px-2.5 py-1 rounded-[4px] surface-elevated font-semibold">
                             實歲 {annualProfection.age} 歲
                           </span>
-                          <span className="px-2.5 py-1 rounded-lg pill-gold font-bold">
+                          <span className="px-2.5 py-1 rounded-[4px] pill-gold font-bold">
                             啟動星座：{annualProfection.profectedSign}
                           </span>
-                          <span className="px-2.5 py-1 rounded-lg pill-indigo font-bold">
+                          <span className="px-2.5 py-1 rounded-[4px] pill-indigo font-bold">
                             年度主星：{annualProfection.timeLord}
                           </span>
                         </div>
                         <div className="text-sm font-serif-editorial font-bold tone-cinnabar">
                           年度主軸：{annualProfection.theme}
                         </div>
-                        <p className="text-xs sm:text-sm leading-relaxed surface-elevated rounded-xl p-3 text-[var(--text-main)]/92">
+                        <p className="text-xs sm:text-sm leading-relaxed surface-elevated rounded-[3px] p-3 text-[var(--text-main)]/92">
                           {annualProfection.plainGuide}
                         </p>
                         {annualProfection.lordActivationAdvice && (
-                          <div className="rounded-xl p-3 surface-elevated border-l-2 border-[var(--accent-gold)] space-y-1">
-                            <div className="flex items-center justify-between gap-2 flex-wrap text-[11px]">
+                          <div className="rounded-[3px] p-3 surface-elevated border-l-2 border-[var(--accent-gold)] space-y-1">
+                            <div className="flex items-center justify-between gap-2 flex-wrap text-[11.5px]">
                               <span className="font-bold tone-gold">年度主星實盤定位（希臘古典歲運推進法）</span>
                               {annualProfection.lordNatalHouse && annualProfection.lordNatalSign && (
                                 <span className="font-mono text-xs px-2 py-0.5 rounded-full pill-gold font-semibold">
@@ -1379,39 +1379,39 @@ export function NatalChartPanel({
                     )}
 
                     {vedicNakshatra && (
-                      <div className="antique-frame rounded-xl p-4 sm:p-5 space-y-3">
+                      <div className="antique-frame rounded-[3px] p-4 sm:p-5 space-y-3">
                         <div className="flex items-center justify-between gap-2 flex-wrap">
                           <h4 className="font-serif-editorial font-bold text-sm sm:text-base flex items-center gap-1.5">
                             <Orbit className="w-4 h-4 tone-indigo" />
                             印度占星 27 月宿 · Vedic Nakshatra
                           </h4>
-                          <span className="text-[11px] px-2.5 py-0.5 rounded-full pill-indigo font-bold">
+                          <span className="text-[11.5px] px-2.5 py-0.5 rounded-full pill-indigo font-bold">
                             Lahiri 恆星歲差
                           </span>
                         </div>
                         <div className="flex flex-wrap gap-2 text-xs">
-                          <span className="px-2.5 py-1 rounded-lg pill-gold font-bold">
+                          <span className="px-2.5 py-1 rounded-[4px] pill-gold font-bold">
                             第 {vedicNakshatra.index} 宿・{vedicNakshatra.nameZh} ({vedicNakshatra.nameEn})
                           </span>
-                          <span className="px-2.5 py-1 rounded-lg surface-elevated font-mono font-semibold">
+                          <span className="px-2.5 py-1 rounded-[4px] surface-elevated font-mono font-semibold">
                             第 {vedicNakshatra.pada} 區 · {vedicNakshatra.siderealMoonDeg}°
                           </span>
-                          <span className="px-2.5 py-1 rounded-lg pill-jade font-bold">
+                          <span className="px-2.5 py-1 rounded-[4px] pill-jade font-bold">
                             主宰星：{vedicNakshatra.ruler}
                           </span>
                         </div>
                         <div className="text-sm font-serif-editorial font-bold tone-indigo">
                           靈魂潛能與天賦底色
                         </div>
-                        <p className="text-xs sm:text-sm leading-relaxed surface-elevated rounded-xl p-3 text-[var(--text-main)]/92">
+                        <p className="text-xs sm:text-sm leading-relaxed surface-elevated rounded-[3px] p-3 text-[var(--text-main)]/92">
                           {vedicNakshatra.gift}（印度古占以「恆星黃道月亮落宿」觀察一個人的內心本能、潛意識情緒與人際磁場，與西洋回歸黃道星盤形成跨維度互補。）
                         </p>
                         {(vedicNakshatra.panchang || vedicNakshatra.navamshaMoon || vedicNakshatra.sadeSati) && (
                           <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 pt-1">
                             {vedicNakshatra.panchang && (
-                              <div className="surface-elevated rounded-xl p-3 space-y-1.5 border border-[var(--border-soft)]">
+                              <div className="surface-elevated rounded-[3px] p-3 space-y-1.5 border border-[var(--border-soft)]">
                                 <div className="flex items-center justify-between gap-1 flex-wrap">
-                                  <span className="text-[11px] font-bold tone-gold">Panchangam 五曜曆法</span>
+                                  <span className="text-[11.5px] font-bold tone-gold">Panchangam 五曜曆法</span>
                                   <span className="tag-slip text-[11.5px]">{vedicNakshatra.panchang.yogaQuality}</span>
                                 </div>
                                 <div className="text-xs font-bold text-[var(--text-main)]">
@@ -1423,9 +1423,9 @@ export function NatalChartPanel({
                               </div>
                             )}
                             {vedicNakshatra.navamshaMoon && (
-                              <div className="surface-elevated rounded-xl p-3 space-y-1.5 border border-[var(--border-soft)]">
+                              <div className="surface-elevated rounded-[3px] p-3 space-y-1.5 border border-[var(--border-soft)]">
                                 <div className="flex items-center justify-between gap-1 flex-wrap">
-                                  <span className="text-[11px] font-bold tone-indigo">D9 九分盤月亮</span>
+                                  <span className="text-[11.5px] font-bold tone-indigo">D9 九分盤月亮</span>
                                   <span className="tag-slip text-[11.5px]">{vedicNakshatra.navamshaMoon.sanskrit}</span>
                                 </div>
                                 <div className="text-xs font-bold text-[var(--text-main)]">
@@ -1437,9 +1437,9 @@ export function NatalChartPanel({
                               </div>
                             )}
                             {vedicNakshatra.sadeSati && (
-                              <div className="surface-elevated rounded-xl p-3 space-y-1.5 border border-[var(--border-soft)]">
+                              <div className="surface-elevated rounded-[3px] p-3 space-y-1.5 border border-[var(--border-soft)]">
                                 <div className="flex items-center justify-between gap-1 flex-wrap">
-                                  <span className="text-[11px] font-bold tone-jade">Sade Sati 土星七年半</span>
+                                  <span className="text-[11.5px] font-bold tone-jade">Sade Sati 土星七年半</span>
                                   <span className={`tag-slip text-[11.5px] ${vedicNakshatra.sadeSati.phase === "peak" ? "pill-cinnabar" : vedicNakshatra.sadeSati.phase === "clear" ? "pill-jade" : "pill-gold"}`}>
                                     {vedicNakshatra.sadeSati.severity}
                                   </span>
@@ -1455,7 +1455,7 @@ export function NatalChartPanel({
                           </div>
                         )}
                         {vedicNakshatra.vimshottari && (
-                          <div className="rounded-xl p-3.5 surface-elevated border-l-2 border-[var(--accent-indigo)] space-y-2 mt-2">
+                          <div className="rounded-[3px] p-3.5 surface-elevated border-l-2 border-[var(--accent-indigo)] space-y-2 mt-2">
                             <div className="flex items-center justify-between gap-2 flex-wrap">
                               <span className="text-xs font-bold tone-indigo">
                                 Vimshottari 大運 × 流年次運（Mahadasha × Antardasha）
@@ -1465,11 +1465,11 @@ export function NatalChartPanel({
                               </span>
                             </div>
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11.5px]">
-                              <div className="rounded-lg px-2.5 py-1.5 surface-card">
+                              <div className="rounded-[4px] px-2.5 py-1.5 surface-card">
                                 <span className="text-[var(--text-muted)]">大運區間：</span>
                                 <strong className="font-mono">{vedicNakshatra.vimshottari.mahadashaPeriod}</strong>
                               </div>
-                              <div className="rounded-lg px-2.5 py-1.5 surface-card">
+                              <div className="rounded-[4px] px-2.5 py-1.5 surface-card">
                                 <span className="text-[var(--text-muted)]">流年次運：</span>
                                 <strong className="font-mono">{vedicNakshatra.vimshottari.antardashaPeriod}</strong>
                               </div>
@@ -1526,7 +1526,7 @@ export function NatalChartPanel({
                   依據你的真黃道經度精準檢索古典 36 旬度（每 10° 一旬，對接小阿爾克那 2–10）與 15 顆皇家恆星合相（容許度 ≤ 2.2°）。
                 </p>
               </div>
-              <span className="text-[11px] px-2.5 py-0.5 rounded-full pill-indigo font-bold">
+              <span className="text-[11.5px] px-2.5 py-0.5 rounded-full pill-indigo font-bold">
                 {classics.fixedStarHits.length > 0
                   ? `偵測到 ${classics.fixedStarHits.length} 組恆星合相`
                   : "三軸旬度已定位"}
@@ -1537,7 +1537,7 @@ export function NatalChartPanel({
             <MotionStaggerGrid className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
               {decanCards.map(({ role, decan, tone }) => (
                 <MotionStaggerItem key={role}>
-                  <div className="surface-card card-interactive rounded-xl p-4 border border-[var(--border-subtle)] space-y-2.5 h-full">
+                  <div className="surface-card card-interactive rounded-[3px] p-4 border border-[var(--border-subtle)] space-y-2.5 h-full">
                     <div className="flex items-center justify-between gap-1.5 flex-wrap">
                       <span className={`text-[11.5px] px-2.5 py-0.5 rounded-full font-bold ${tone}`}>
                         {role}
@@ -1579,7 +1579,7 @@ export function NatalChartPanel({
                   {classics.fixedStarHits.map((hit) => (
                     <div
                       key={`${hit.planetName}-${hit.star.id}`}
-                      className="surface-elevated rounded-xl p-3 border border-[var(--accent-gold)]/35 space-y-1.5"
+                      className="surface-elevated rounded-[3px] p-3 border border-[var(--accent-gold)]/35 space-y-1.5"
                     >
                       <div className="flex items-center justify-between gap-2 flex-wrap">
                         <span className="text-xs font-bold text-[var(--text-main)]">
@@ -1589,7 +1589,7 @@ export function NatalChartPanel({
                           誤差 {hit.orbDeg}° · {hit.star.constellationZh}
                         </span>
                       </div>
-                      <div className="text-[11px] font-semibold tone-cinnabar">
+                      <div className="text-[11.5px] font-semibold tone-cinnabar">
                         ✦ {hit.star.classicalBlessing}
                       </div>
                       <p className="text-xs leading-relaxed text-[var(--text-main)]/90">
@@ -1603,7 +1603,7 @@ export function NatalChartPanel({
                 </div>
               </div>
             ) : (
-              <div className="text-[11.5px] surface-elevated rounded-xl px-3.5 py-2.5 text-[var(--text-muted)]">
+              <div className="text-[11.5px] surface-elevated rounded-[3px] px-3.5 py-2.5 text-[var(--text-muted)]">
                 ✦ 已掃描全部 15 顆中世紀貝赫尼亞皇家恆星（畢宿五、天狼星、軒轅十四、角宿一、心宿二、織女星、北落師門等，容許度 ≤ 2.2°）：本命主軸星體以純淨行星相位與上方三軸黃道旬度（Decans）主導表現。
               </div>
             )}
@@ -1631,7 +1631,7 @@ export function NatalChartPanel({
                   </div>
 
                   {/* Active Mahadasha Card */}
-                  <div className="surface-card rounded-xl p-3.5 border border-[var(--accent-indigo)]/35 space-y-2 text-xs">
+                  <div className="surface-card rounded-[3px] p-3.5 border border-[var(--accent-indigo)]/35 space-y-2 text-xs">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
                         {cur.planet.nameZh}（{cur.planet.sanskrit}）大運 · {cur.startAge}–{cur.endAge} 歲（{Math.round(cur.startYear)}–{Math.round(cur.endYear)}）
@@ -1642,11 +1642,11 @@ export function NatalChartPanel({
                     </div>
                     <div className="font-semibold tone-indigo">✦ 主軸課題：{cur.planet.coreTheme}</div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                      <div className="surface-elevated rounded-lg p-2.5">
+                      <div className="surface-elevated rounded-[4px] p-2.5">
                         <strong className="tone-jade">▸ 事業財富紅利：</strong>
                         {cur.planet.careerWealth}
                       </div>
-                      <div className="surface-elevated rounded-lg p-2.5">
+                      <div className="surface-elevated rounded-[4px] p-2.5">
                         <strong className="tone-cinnabar">▸ 週期風控提醒：</strong>
                         {cur.planet.cautionNote}
                       </div>
@@ -1658,7 +1658,7 @@ export function NatalChartPanel({
                     {dasha.periods.map((p) => (
                       <div
                         key={`${p.planet.id}-${p.startAge}`}
-                        className={`rounded-lg p-2 text-center border text-[11.5px] transition-all ${
+                        className={`rounded-[4px] p-2 text-center border text-[11.5px] transition-all ${
                           p.isCurrent
                             ? "pill-gold border-[var(--accent-gold)] font-bold"
                             : "surface-elevated border-[var(--border-subtle)] text-[var(--text-muted)]"

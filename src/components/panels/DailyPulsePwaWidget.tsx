@@ -206,7 +206,7 @@ export function DailyPulsePwaWidget({ compact = false }: { compact?: boolean }) 
             };
 
   return (
-    <section className="antique-frame rounded-2xl p-5 sm:p-6 space-y-4">
+    <section className="antique-frame rounded-[3px] p-5 sm:p-6 space-y-4">
       {/* Header — CIS v5.1: Title -> Row 1 Action -> Row 2 Pure Tags -> Row 3 Internal Meta */}
       <div className="space-y-3">
         <div className="space-y-1">
@@ -247,7 +247,7 @@ export function DailyPulsePwaWidget({ compact = false }: { compact?: boolean }) 
       </div>
 
       {/* Question Card */}
-      <div className="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4 sm:p-5 space-y-3.5">
+      <div className="rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4 sm:p-5 space-y-3.5">
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="font-semibold text-[var(--accent-brand)]">
@@ -259,7 +259,7 @@ export function DailyPulsePwaWidget({ compact = false }: { compact?: boolean }) 
           </div>
           <span className="text-[var(--text-muted)]">{activeQuestion.whyItHelps}</span>
         </div>
-        <div className="text-[11px] text-[var(--text-muted)] bg-[var(--bg-reading-well)] rounded-lg px-2.5 py-1.5">
+        <div className="text-[11.5px] text-[var(--text-muted)] bg-[var(--bg-reading-well)] rounded-[4px] px-2.5 py-1.5">
           {adaptiveSelection.selectionReason}
         </div>
 
@@ -277,7 +277,7 @@ export function DailyPulsePwaWidget({ compact = false }: { compact?: boolean }) 
                   key={val}
                   type="button"
                   onClick={() => handleAnswer(val)}
-                  className="rounded-xl border py-2.5 text-sm font-bold transition cursor-pointer"
+                  className="rounded-[3px] border py-2.5 text-sm font-bold transition cursor-pointer"
                   style={{
                     backgroundColor: selected ? "var(--accent-brand)" : "var(--bg-card-elevated)",
                     borderColor: selected ? "var(--accent-brand)" : "var(--border-strong)",
@@ -289,14 +289,14 @@ export function DailyPulsePwaWidget({ compact = false }: { compact?: boolean }) 
               );
             })}
           </div>
-          <div className="flex justify-between text-[11px] text-[var(--text-muted)] px-0.5">
+          <div className="flex justify-between text-[11.5px] text-[var(--text-muted)] px-0.5">
             <span>1・{activeQuestion.lowAnchor}</span>
             <span>5・{activeQuestion.highAnchor}</span>
           </div>
         </div>
 
         {isCurrentAnswered && peakInsight && (
-          <div className="rounded-xl border border-[var(--accent-brand)]/35 bg-[var(--accent-brand-bg)] p-3.5 sm:p-4 space-y-2">
+          <div className="rounded-[3px] border border-[var(--accent-brand)]/35 bg-[var(--accent-brand-bg)] p-3.5 sm:p-4 space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--accent-brand)]">
                 <CheckCircle2 className="h-4 w-4 shrink-0" />
@@ -319,7 +319,7 @@ export function DailyPulsePwaWidget({ compact = false }: { compact?: boolean }) 
       </div>
 
       {/* Precision Curve — CIS v5.1 Dual-Theme Surface + Endowment Progress */}
-      <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-4 space-y-2">
+      <div className="rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-4 space-y-2">
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
           <span className="inline-flex items-center gap-1.5 font-semibold text-[var(--text-main)]">
             <TrendingUp className="h-3.5 w-3.5 text-[var(--accent-brand)]" />
@@ -338,7 +338,7 @@ export function DailyPulsePwaWidget({ compact = false }: { compact?: boolean }) 
             }}
           />
         </div>
-        <div className="grid grid-cols-3 text-[11px] text-[var(--text-muted)] pt-0.5">
+        <div className="grid grid-cols-3 text-[11.5px] text-[var(--text-muted)] pt-0.5">
           <span>Day 1・先天底稿 (58%)</span>
           <span className="text-center">Day 7・解鎖個人波峰 (76%)</span>
           <span className="text-right">Day 21・高精準活盤 (92%+)</span>
@@ -347,11 +347,11 @@ export function DailyPulsePwaWidget({ compact = false }: { compact?: boolean }) 
 
       {/* PWA Daily Notification Control */}
       {!compact && (
-        <div className="rounded-2xl surface-elevated border border-[var(--border-strong)]/70 p-4 space-y-3">
+        <div className="rounded-[3px] surface-elevated border border-[var(--border-strong)]/70 p-4 space-y-3">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div className="flex items-start gap-3">
               <span
-                className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 border ${
+                className={`w-8 h-8 rounded-[3px] flex items-center justify-center shrink-0 border ${
                   reminder.enabled && permStatus === "granted"
                     ? "bg-[var(--accent-brand-bg)] border-[var(--accent-brand)]/35 tone-brand"
                     : "surface-card border-[var(--border-subtle)] text-[var(--text-muted)]"
@@ -376,7 +376,7 @@ export function DailyPulsePwaWidget({ compact = false }: { compact?: boolean }) 
                     {reminder.enabled && permStatus === "granted" ? "運行中" : "未開啟"}
                   </span>
                 </div>
-                <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">
+                <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
                   與 APP 首頁「每日星座運勢・黃曆晨報」共用通知設定。iPhone 請於 Safari 點分享 →「加入主畫面」開啟即可接收推播。
                 </p>
               </div>
@@ -388,12 +388,12 @@ export function DailyPulsePwaWidget({ compact = false }: { compact?: boolean }) 
                 aria-label="每日提醒時間"
                 value={reminder.reminderTime}
                 onChange={(e) => handleTimeChange(e.target.value)}
-                className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card)] px-2.5 py-1.5 text-xs font-mono text-[var(--text-main)]"
+                className="rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card)] px-2.5 py-1.5 text-xs font-mono text-[var(--text-main)]"
               />
               <button
                 type="button"
                 onClick={handleToggleReminder}
-                className="inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-[3px] px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer"
                 style={{
                   backgroundColor:
                     reminder.enabled && permStatus === "granted"
@@ -420,7 +420,7 @@ export function DailyPulsePwaWidget({ compact = false }: { compact?: boolean }) 
               <button
                 type="button"
                 onClick={handleTestNotification}
-                className="rounded-xl border border-[var(--border-strong)] px-3 py-1.5 text-xs font-medium text-[var(--text-main)] hover:bg-[var(--bg-track)] transition cursor-pointer"
+                className="rounded-[3px] border border-[var(--border-strong)] px-3 py-1.5 text-xs font-medium text-[var(--text-main)] hover:bg-[var(--bg-track)] transition cursor-pointer"
               >
                 發送測試通知
               </button>
@@ -428,7 +428,7 @@ export function DailyPulsePwaWidget({ compact = false }: { compact?: boolean }) 
           </div>
 
           {notifFeedback && (
-            <div className="text-xs text-[var(--accent-brand)] font-medium bg-[var(--accent-brand)]/8 rounded-lg px-3 py-2">
+            <div className="text-xs text-[var(--accent-brand)] font-medium bg-[var(--accent-brand)]/8 rounded-[4px] px-3 py-2">
               {notifFeedback}
             </div>
           )}

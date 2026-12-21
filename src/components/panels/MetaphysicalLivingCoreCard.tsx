@@ -12,12 +12,12 @@ export function MetaphysicalLivingCoreCard({
   return (
     <section
       id="lab-mod-metaphysical-core"
-      className="scroll-mt-24 antique-frame rounded-2xl p-5 sm:p-6 space-y-5"
+      className="scroll-mt-24 antique-frame rounded-[3px] p-5 sm:p-6 space-y-5"
     >
       {/* Strict 3-Tier Header */}
       <div className="space-y-3">
         <div>
-          <p className="text-[11px] tracking-[0.14em] uppercase text-[var(--accent-brand)] font-semibold">
+          <p className="text-[11.5px] tracking-[0.14em] uppercase text-[var(--accent-brand)] font-semibold">
             00 · 命理活盤本體狀態
           </p>
           <h2 className="text-lg sm:text-xl font-serif font-bold text-[var(--text-main)] mt-0.5 flex items-center gap-2">
@@ -63,7 +63,7 @@ export function MetaphysicalLivingCoreCard({
           <span className="font-bold text-[var(--text-main)]">
             五行實測氣機流轉（先天命盤 vs. 加入近況觀測後）
           </span>
-          <span className="text-[11px] text-[var(--text-muted)]">
+          <span className="text-[11.5px] text-[var(--text-muted)]">
             {core.dayMasterShiftNote}
           </span>
         </div>
@@ -75,7 +75,7 @@ export function MetaphysicalLivingCoreCard({
             return (
               <div
                 key={row.element}
-                className="rounded-xl border bg-[var(--bg-card-elevated)] p-3.5 space-y-1.5"
+                className="rounded-[3px] border bg-[var(--bg-card-elevated)] p-3.5 space-y-1.5"
                 style={{
                   borderColor: isWeak
                     ? "var(--accent-gold)"
@@ -111,7 +111,7 @@ export function MetaphysicalLivingCoreCard({
                       : `${row.deltaPct > 0 ? "+" : ""}${row.deltaPct}%`}
                   </span>
                 </div>
-                <div className="text-[11px] font-semibold text-[var(--text-main)]">
+                <div className="text-[11.5px] font-semibold text-[var(--text-main)]">
                   {row.statusLabel}
                 </div>
               </div>
@@ -123,7 +123,7 @@ export function MetaphysicalLivingCoreCard({
       {/* 2. Ten-God Tension & 4-Layer YongShen Mode Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
         {/* Left: Ten Gods */}
-        <div className="lg:col-span-7 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4 space-y-3">
+        <div className="lg:col-span-7 rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4 space-y-3">
           <div className="text-xs font-bold text-[var(--text-main)]">
             十神體用張力（把外在壓力、才華輸出與修復底氣分開看）
           </div>
@@ -133,7 +133,7 @@ export function MetaphysicalLivingCoreCard({
                 <div className="flex items-center justify-between text-xs">
                   <div>
                     <span className="font-semibold text-[var(--text-main)]">{god.name}</span>
-                    <span className="text-[11px] text-[var(--text-muted)] ml-2">
+                    <span className="text-[11.5px] text-[var(--text-muted)] ml-2">
                       {god.plainRole}
                     </span>
                   </div>
@@ -164,7 +164,7 @@ export function MetaphysicalLivingCoreCard({
         </div>
 
         {/* Right: Four-Layer YongShen Mode Posterior */}
-        <div className="lg:col-span-5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4 space-y-3">
+        <div className="lg:col-span-5 rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4 space-y-3">
           <div className="text-xs font-bold text-[var(--text-main)]">
             四層用神實測優先順序
           </div>
@@ -172,7 +172,7 @@ export function MetaphysicalLivingCoreCard({
             {core.liveYongShenModes.map((mode) => (
               <div
                 key={mode.id}
-                className="rounded-lg border px-3 py-2 text-xs space-y-1"
+                className="rounded-[4px] border px-3 py-2 text-xs space-y-1"
                 style={{
                   borderColor: mode.isPrimaryActive
                     ? "var(--accent-brand)"
@@ -190,11 +190,11 @@ export function MetaphysicalLivingCoreCard({
                     {mode.posteriorWeightPct}%
                   </span>
                 </div>
-                <div className="text-[11px] text-[var(--text-muted)]">
+                <div className="text-[11.5px] text-[var(--text-muted)]">
                   重點元素／方向：<strong className="text-[var(--text-main)]">{mode.targetElements}</strong>
                 </div>
                 {mode.isPrimaryActive && (
-                  <p className="text-[11px] text-[var(--accent-brand)] leading-relaxed">
+                  <p className="text-[11.5px] text-[var(--accent-brand)] leading-relaxed">
                     {mode.triggerEvidence}
                   </p>
                 )}
@@ -205,19 +205,19 @@ export function MetaphysicalLivingCoreCard({
       </div>
 
       {/* 3. Metaphysics-First Action Prescription */}
-      <div className="rounded-xl border border-[var(--accent-brand)]/35 bg-[var(--accent-brand-bg)] p-4 space-y-2 text-xs">
+      <div className="rounded-[3px] border border-[var(--accent-brand)]/35 bg-[var(--accent-brand-bg)] p-4 space-y-2 text-xs">
         <div className="flex items-center gap-1.5 font-bold text-[var(--accent-brand)]">
           <ShieldCheck className="h-4 w-4 shrink-0" />
           <span>{core.prescription.headline}</span>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-          <div className="rounded-lg bg-[var(--bg-card)]/80 border border-[var(--border-subtle)] p-3 space-y-1">
+          <div className="rounded-[4px] bg-[var(--bg-card)]/80 border border-[var(--border-subtle)] p-3 space-y-1">
             <div className="font-semibold text-[var(--text-main)]">今日建議調候行動</div>
             <p className="text-[var(--text-muted)] leading-relaxed">
               {core.prescription.dailyPractice}
             </p>
           </div>
-          <div className="rounded-lg bg-[var(--bg-card)]/80 border border-[var(--border-subtle)] p-3 space-y-1">
+          <div className="rounded-[4px] bg-[var(--bg-card)]/80 border border-[var(--border-subtle)] p-3 space-y-1">
             <div className="font-semibold text-[var(--accent-gold)]">今日避雷提醒</div>
             <p className="text-[var(--text-muted)] leading-relaxed">
               {core.prescription.avoidanceCue}
@@ -229,18 +229,18 @@ export function MetaphysicalLivingCoreCard({
       {/* 4. v2.0 High-Dimensional Plain-Language Insights */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 pt-1">
         {/* 4A. Phase Transition & Structural Balance */}
-        <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4 space-y-3 text-xs">
+        <div className="rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4 space-y-3 text-xs">
           <div className="flex items-center justify-between gap-2">
             <span className="font-bold text-[var(--text-main)] flex items-center gap-1.5">
               <Activity className="h-3.5 w-3.5 text-[var(--accent-brand)]" />
               應期轉折與三合結構偵測
             </span>
-            <span className="font-mono text-[11px] font-semibold text-[var(--accent-brand)]">
+            <span className="font-mono text-[11.5px] font-semibold text-[var(--accent-brand)]">
               同步度 {Math.round(core.v2Dynamics.kuramoto.orderParameterR * 100)}%
             </span>
           </div>
 
-          <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] p-3 space-y-1">
+          <div className="rounded-[4px] border border-[var(--border-subtle)] bg-[var(--bg-card)] p-3 space-y-1">
             <div className="flex items-center justify-between">
               <span className="font-semibold text-[var(--text-main)]">
                 時間節奏狀態：{core.v2Dynamics.kuramoto.regime}
@@ -249,12 +249,12 @@ export function MetaphysicalLivingCoreCard({
                 臨界比 {core.v2Dynamics.kuramoto.couplingRatio}x
               </span>
             </div>
-            <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">
+            <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
               {core.v2Dynamics.kuramoto.plainSummary}
             </p>
           </div>
 
-          <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] p-3 space-y-2">
+          <div className="rounded-[4px] border border-[var(--border-subtle)] bg-[var(--bg-card)] p-3 space-y-2">
             <div className="flex items-center justify-between">
               <span className="font-semibold text-[var(--text-main)] flex items-center gap-1">
                 <GitMerge className="h-3.5 w-3.5 text-[var(--accent-gold)]" />
@@ -264,7 +264,7 @@ export function MetaphysicalLivingCoreCard({
                 建議通關：「{core.v2Dynamics.hypergraphBalance.optimalTongGuanElement}」
               </span>
             </div>
-            <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">
+            <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
               {core.v2Dynamics.hypergraphBalance.tongGuanGainNote}
             </p>
             <div className="flex flex-wrap gap-1.5 pt-0.5">
@@ -287,14 +287,14 @@ export function MetaphysicalLivingCoreCard({
         </div>
 
         {/* 4B. Active Classical Rules & Model Humility Audit */}
-        <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4 space-y-3 text-xs">
+        <div className="rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4 space-y-3 text-xs">
           <div className="flex items-center justify-between gap-2">
             <span className="font-bold text-[var(--text-main)] flex items-center gap-1.5">
               <Scale className="h-3.5 w-3.5 text-[var(--accent-brand)]" />
               當下真正起作用的古訣與校準檢核
             </span>
             {core.v2Dynamics.calibrationAudit.calibrationQualityPct !== null && (
-              <span className="font-mono text-[11px] font-semibold text-[var(--accent-brand)]">
+              <span className="font-mono text-[11.5px] font-semibold text-[var(--accent-brand)]">
                 實測吻合 {core.v2Dynamics.calibrationAudit.calibrationQualityPct}%
               </span>
             )}
@@ -304,7 +304,7 @@ export function MetaphysicalLivingCoreCard({
             {core.v2Dynamics.sindyRules.map((rule) => (
               <div
                 key={rule.id}
-                className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] p-2.5 space-y-1"
+                className="rounded-[4px] border border-[var(--border-subtle)] bg-[var(--bg-card)] p-2.5 space-y-1"
               >
                 <div className="flex items-center justify-between">
                   <span className="font-semibold text-[var(--text-main)]">{rule.ruleName}</span>
@@ -320,15 +320,15 @@ export function MetaphysicalLivingCoreCard({
                     {rule.direction} · 強度 {rule.activationScore}
                   </span>
                 </div>
-                <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">
+                <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
                   {rule.plainInsight}
                 </p>
               </div>
             ))}
           </div>
 
-          <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] p-2.5 space-y-1">
-            <div className="flex items-center justify-between text-[11px]">
+          <div className="rounded-[4px] border border-[var(--border-subtle)] bg-[var(--bg-card)] p-2.5 space-y-1">
+            <div className="flex items-center justify-between text-[11.5px]">
               <span className="font-semibold text-[var(--text-main)]">命盤趨勢 vs. 現代作息干擾</span>
               {core.v2Dynamics.calibrationAudit.hasObservation && (
                 <span className="text-[var(--text-muted)]">
@@ -336,7 +336,7 @@ export function MetaphysicalLivingCoreCard({
                 </span>
               )}
             </div>
-            <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">
+            <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
               {core.v2Dynamics.calibrationAudit.humilityNote}
             </p>
           </div>

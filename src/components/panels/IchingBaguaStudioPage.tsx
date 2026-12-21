@@ -1,6 +1,8 @@
 "use client";
 
 import { SongFolioRunningLine } from "@/components/common/EditorialPrimitives";
+import { ResultShareBar } from "@/components/common/ResultShareBar";
+import { warningSentence } from "@/lib/data/narrativeDiversificationDB";
 import { BrandEmblem, CelestialArchivalBackdrop } from "@/components/common/BrandEmblem";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { readUrlSubTab, syncUrlSubTab } from "@/lib/urlSync";
@@ -511,7 +513,7 @@ export function IchingBaguaStudioPage({
   return (
     <div className="space-y-5 animate-tab-enter">
       {/* Unified Song-Edition Zhouyi & Divination Studio Masthead (卷七・周易八卦) */}
-      <section className="relative antique-frame archival-corner-frame rounded-xl p-4 sm:p-6 space-y-3.5 overflow-hidden">
+      <section className="relative antique-frame archival-corner-frame rounded-[3px] p-4 sm:p-6 space-y-3.5 overflow-hidden">
         <div className="song-hero-glaze" aria-hidden="true" />
         <CelestialArchivalBackdrop align="right" motif="sumi" />
         <div
@@ -533,7 +535,7 @@ export function IchingBaguaStudioPage({
           <button
             type="button"
             onClick={() => setShowMethodCompare((v) => !v)}
-            className="btn-ghost-utility rounded-lg px-2.5 py-1.5 text-[11px] font-semibold inline-flex items-center gap-1 shrink-0 cursor-pointer"
+            className="btn-ghost-utility rounded-[4px] px-2.5 py-1.5 text-[11.5px] font-semibold inline-flex items-center gap-1 shrink-0 cursor-pointer"
           >
             <HelpCircle className="w-3.5 h-3.5 tone-gold" />
             <span>{showMethodCompare ? "收合五法定位" : "怎麼選？五大體系對照"}</span>
@@ -547,7 +549,7 @@ export function IchingBaguaStudioPage({
 
         {/* 5 Intent-Driven Zero-Hidden Studio Tabs (All 5 Features Always Visible on Mobile & Desktop) */}
         <div
-          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-1.5 p-1 rounded-xl segmented-track text-xs"
+          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-1.5 p-1 rounded-[3px] segmented-track text-xs"
           role="tablist"
           aria-label="周易占卜與六爻專館分頁"
         >
@@ -570,7 +572,7 @@ export function IchingBaguaStudioPage({
                 onClick={() => setActiveTab(k)}
                 className={`${
                   idx === 4 ? "col-span-2 sm:col-span-1" : ""
-                } min-h-[46px] px-2.5 sm:px-3 py-2 rounded-lg flex flex-col items-start lg:items-center justify-center gap-0.5 cursor-pointer transition-all text-left lg:text-center ${
+                } min-h-[46px] px-2.5 sm:px-3 py-2 rounded-[4px] flex flex-col items-start lg:items-center justify-center gap-0.5 cursor-pointer transition-all text-left lg:text-center ${
                   active
                     ? "btn-imperial"
                     : "text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card)]/60"
@@ -602,7 +604,7 @@ export function IchingBaguaStudioPage({
                   key={tabKey}
                   type="button"
                   onClick={() => setActiveTab(tabKey)}
-                  className={`text-left rounded-lg p-2.5 border transition-colors cursor-pointer space-y-1 ${
+                  className={`text-left rounded-[4px] p-2.5 border transition-colors cursor-pointer space-y-1 ${
                     isCurrent
                       ? "bg-[var(--bg-card)] border-[var(--accent-brand)]"
                       : "bg-[var(--bg-card)]/75 border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
@@ -618,7 +620,7 @@ export function IchingBaguaStudioPage({
                       </span>
                     )}
                   </div>
-                  <p className="text-[11px] text-[var(--text-secondary)] leading-relaxed">
+                  <p className="text-[11.5px] text-[var(--text-secondary)] leading-relaxed">
                     {g.bestFor}
                   </p>
                   <p className="text-xs text-[var(--text-muted)] leading-relaxed">
@@ -630,6 +632,8 @@ export function IchingBaguaStudioPage({
           </div>
         )}
       </section>
+      <p className="curator-note text-xs">{warningSentence("iching", String(selectedKingWen))}</p>
+      <ResultShareBar title="GENSHU 易經" conclusion={`目前檢視第 ${selectedKingWen} 卦，詳見頁面卦辭與變爻解析。`} />
 
       {/* TAB 0: Jing Fang LiuYao & Da Liu Ren Practical Divination */}
       {activeTab === "liuyao" && (

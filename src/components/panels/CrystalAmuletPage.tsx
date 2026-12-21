@@ -11,9 +11,9 @@ const CrystalBraceletStudio = dynamic(
   () => import("./CrystalBraceletStudio").then((m) => m.CrystalBraceletStudio),
   {
     loading: () => (
-      <div className="surface-card rounded-xl p-6 space-y-4">
+      <div className="surface-card rounded-[3px] p-6 space-y-4">
         <div className="h-5 w-48 rounded skeleton-shimmer" />
-        <div className="h-64 w-full rounded-xl skeleton-shimmer" />
+        <div className="h-64 w-full rounded-[3px] skeleton-shimmer" />
       </div>
     ),
   }

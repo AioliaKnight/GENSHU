@@ -59,7 +59,7 @@ function TechDetailDrawer({
 }) {
   const [open, setOpen] = useState(false);
   return (
-    <div className="rounded-xl border border-[var(--border-subtle)] bg-black/[0.02]">
+    <div className="rounded-[3px] border border-[var(--border-subtle)] bg-black/[0.02]">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
@@ -87,7 +87,7 @@ export function ExperimentalLabBadgeBanner({
   return (
     <div className="space-y-4">
       <div
-        className="rounded-2xl border px-4 py-3.5 sm:px-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
+        className="rounded-[3px] border px-4 py-3.5 sm:px-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
         style={{
           background:
             "linear-gradient(135deg, rgba(60, 110, 103, 0.09), rgba(182, 146, 86, 0.08))",
@@ -96,7 +96,7 @@ export function ExperimentalLabBadgeBanner({
       >
         <div className="flex items-start gap-3">
           <span
-            className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border"
+            className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[3px] border"
             style={{
               backgroundColor: "rgba(60, 110, 103, 0.12)",
               borderColor: "rgba(60, 110, 103, 0.32)",
@@ -108,7 +108,7 @@ export function ExperimentalLabBadgeBanner({
           <div className="space-y-1">
             <div className="flex flex-wrap items-center gap-2">
               <span
-                className="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold tracking-wide"
+                className="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11.5px] font-semibold tracking-wide"
                 style={{
                   backgroundColor: "var(--accent-brand)",
                   color: "var(--btn-primary-text)",
@@ -116,7 +116,7 @@ export function ExperimentalLabBadgeBanner({
               >
                 活盤互動空間・本機演算
               </span>
-              <span className="text-[11px] text-[var(--text-muted)]">
+              <span className="text-[11.5px] text-[var(--text-muted)]">
                 獨立運作・不影響現有經典排盤
               </span>
             </div>
@@ -156,7 +156,7 @@ export function ExperimentalLabBadgeBanner({
               key={item.id}
               type="button"
               onClick={() => onChangeView(item.id)}
-              className="text-left rounded-2xl border px-4 py-3.5 transition-all cursor-pointer"
+              className="text-left rounded-[3px] border px-4 py-3.5 transition-all cursor-pointer"
               style={{
                 backgroundColor: isActive ? "var(--accent-brand)" : "var(--bg-card-elevated)",
                 borderColor: isActive ? "var(--accent-brand)" : "var(--border-strong)",
@@ -264,7 +264,7 @@ export function LivingChartMarketingLanding({
   return (
     <div className="space-y-7">
       {/* Human-First Editorial Hero — 2-Column Asymmetrical Layout with Strict 3-Tier Rhythm */}
-      <section className="antique-frame rounded-2xl p-6 sm:p-8 lg:p-10">
+      <section className="antique-frame rounded-[3px] p-6 sm:p-8 lg:p-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
           {/* Left: Story & Strict 3-Tier Action / Tag / Meta Rhythm */}
           <div className="lg:col-span-7 space-y-5">
@@ -282,7 +282,7 @@ export function LivingChartMarketingLanding({
               <button
                 type="button"
                 onClick={onEnterLab}
-                className="inline-flex items-center gap-2 rounded-xl px-6 py-3.5 text-sm font-semibold text-[var(--btn-primary-text)] transition hover:opacity-95 cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-[3px] px-6 py-3.5 text-sm font-semibold text-[var(--btn-primary-text)] transition hover:opacity-95 cursor-pointer"
                 style={{ backgroundColor: "var(--accent-brand)" }}
               >
                 <span>進入今日脈搏・開始 15 秒校準</span>
@@ -291,7 +291,7 @@ export function LivingChartMarketingLanding({
               <button
                 type="button"
                 onClick={onEnterTheory}
-                className="inline-flex items-center gap-2 rounded-xl border px-5 py-3.5 text-sm font-semibold bg-[var(--bg-card-elevated)] transition hover:bg-[var(--bg-card)] cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-[3px] border px-5 py-3.5 text-sm font-semibold bg-[var(--bg-card-elevated)] transition hover:bg-[var(--bg-card)] cursor-pointer"
                 style={{
                   borderColor: "var(--border-strong)",
                   color: "var(--text-main)",
@@ -316,7 +316,7 @@ export function LivingChartMarketingLanding({
             </div>
 
             {/* Row 3: Internal Colophon / Engine Metadata */}
-            <div className="flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-[var(--text-muted)]">
+            <div className="flex flex-wrap gap-x-4 gap-y-1 text-[11.5px] text-[var(--text-muted)]">
               <span className="tier-meta-item">純本機運算</span>
               <span className="tier-meta-item">隔離實驗艙（零侵入經典十脈排盤）</span>
               <span className="tier-meta-item">個人隱私絕不上傳</span>
@@ -325,21 +325,21 @@ export function LivingChartMarketingLanding({
 
           {/* Right: Live NS-CM v8.0 Personal Snapshot Card */}
           <div className="lg:col-span-5">
-            <div className="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-5 space-y-3">
+            <div className="rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-5 space-y-3">
               <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-2.5">
                 <span className="text-xs font-bold text-[var(--accent-brand)] inline-flex items-center gap-1.5">
                   <Sparkles className="h-3.5 w-3.5" />
                   你的即時活盤速寫
                 </span>
-                <span className="text-[11px] font-mono text-[var(--text-muted)]">
+                <span className="text-[11.5px] font-mono text-[var(--text-muted)]">
                   即時狀態
                 </span>
               </div>
 
               <div className="space-y-2.5">
-                <div className="rounded-xl bg-[var(--bg-reading-well)] p-3 flex items-center justify-between gap-3">
+                <div className="rounded-[3px] bg-[var(--bg-reading-well)] p-3 flex items-center justify-between gap-3">
                   <div>
-                    <div className="text-[11px] text-[var(--text-muted)]">生時誤差安全度（±30 分）</div>
+                    <div className="text-[11.5px] text-[var(--text-muted)]">生時誤差安全度（±30 分）</div>
                     <div className="text-xs font-semibold text-[var(--text-main)] mt-0.5">
                       {birthSens.grade}・核心格局不受微小誤差動搖
                     </div>
@@ -349,9 +349,9 @@ export function LivingChartMarketingLanding({
                   </div>
                 </div>
 
-                <div className="rounded-xl bg-[var(--bg-reading-well)] p-3 space-y-1">
+                <div className="rounded-[3px] bg-[var(--bg-reading-well)] p-3 space-y-1">
                   <div className="flex items-center justify-between">
-                    <span className="text-[11px] text-[var(--text-muted)]">跨十脈天氣 × 能量流向</span>
+                    <span className="text-[11.5px] text-[var(--text-muted)]">跨十脈天氣 × 能量流向</span>
                     <span className="text-xs font-bold" style={{ color: weatherBadge.color }}>
                       {weatherBadge.label}
                     </span>
@@ -362,9 +362,9 @@ export function LivingChartMarketingLanding({
                   </div>
                 </div>
 
-                <div className="rounded-xl bg-[var(--bg-reading-well)] p-3 flex items-center justify-between gap-3">
+                <div className="rounded-[3px] bg-[var(--bg-reading-well)] p-3 flex items-center justify-between gap-3">
                   <div>
-                    <div className="text-[11px] text-[var(--text-muted)]">
+                    <div className="text-[11.5px] text-[var(--text-muted)]">
                       90% 安全誤差範圍 × 關鍵帶動特質
                     </div>
                     <div className="text-xs font-semibold text-[var(--text-main)] mt-0.5">
@@ -376,12 +376,12 @@ export function LivingChartMarketingLanding({
                   </div>
                 </div>
 
-                <div className="rounded-xl bg-[var(--accent-brand)]/8 border border-[var(--accent-brand)]/25 p-3 space-y-1">
+                <div className="rounded-[3px] bg-[var(--accent-brand)]/8 border border-[var(--accent-brand)]/25 p-3 space-y-1">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[11px] text-[var(--accent-brand)] font-semibold">
+                    <span className="text-[11.5px] text-[var(--accent-brand)] font-semibold">
                       目前步調建議 × 今日首選小行動
                     </span>
-                    <span className="font-mono text-[11px] font-bold text-[var(--accent-brand)] shrink-0">
+                    <span className="font-mono text-[11.5px] font-bold text-[var(--accent-brand)] shrink-0">
                       探索 {aiCompass.epistemicPct}% / 收割 {aiCompass.pragmaticPct}%
                     </span>
                   </div>
@@ -413,10 +413,10 @@ export function LivingChartMarketingLanding({
               key={pillar.tab}
               type="button"
               onClick={() => (onSelectPillar ? onSelectPillar(pillar.tab) : onEnterLab())}
-              className="text-left rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)] hover:border-[var(--accent-brand)] p-4 space-y-2 transition cursor-pointer"
+              className="text-left rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card)] hover:border-[var(--accent-brand)] p-4 space-y-2 transition cursor-pointer"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-[11px] font-bold text-[var(--accent-brand)]">
+                <span className="font-mono text-[11.5px] font-bold text-[var(--accent-brand)]">
                   PILLAR {pillar.code}
                 </span>
                 <span className="tier-tag-static text-[11.5px] font-medium">
@@ -438,7 +438,7 @@ export function LivingChartMarketingLanding({
       <DailyPulsePwaWidget />
 
       {/* Before vs After Comparison — Persuasive Marketing Block */}
-      <section className="rounded-3xl border border-[var(--border-strong)] bg-[var(--bg-card)] p-5 sm:p-7 space-y-4">
+      <section className="rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card)] p-5 sm:p-7 space-y-4">
         <div className="space-y-1">
           <span className="text-xs font-semibold text-[var(--accent-brand)]">
             靜態排盤與活盤的差別
@@ -448,7 +448,7 @@ export function LivingChartMarketingLanding({
           </h3>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] p-5 space-y-2.5">
+          <div className="rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] p-5 space-y-2.5">
             <div className="text-xs font-bold text-[var(--text-muted)]">過去常見的算命體驗</div>
             <ul className="space-y-2 text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
               <li>• 出生就定終身，給一堆人人適用的模糊好壞標籤</li>
@@ -459,7 +459,7 @@ export function LivingChartMarketingLanding({
             </ul>
           </div>
           <div
-            className="rounded-2xl border p-5 space-y-2.5"
+            className="rounded-[3px] border p-5 space-y-2.5"
             style={{
               borderColor: "rgba(60, 110, 103, 0.35)",
               backgroundColor: "rgba(60, 110, 103, 0.06)",
@@ -550,9 +550,9 @@ export function LivingChartMarketingLanding({
           ].map((card) => (
             <div
               key={card.tag}
-              className="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)] p-4 space-y-2"
+              className="rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card)] p-4 space-y-2"
             >
-              <span className="inline-block text-[11px] font-semibold text-[var(--accent-brand)]">
+              <span className="inline-block text-[11.5px] font-semibold text-[var(--accent-brand)]">
                 {card.tag}
               </span>
               <h4 className="font-serif text-sm sm:text-base font-bold text-[var(--text-main)] leading-snug">
@@ -577,7 +577,7 @@ export function LabStageSubNav({
   onChangeStage: (s: LabStageTab) => void;
 }) {
   return (
-    <div className="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)] p-2 flex flex-col sm:flex-row gap-2">
+    <div className="rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card)] p-2 flex flex-col sm:flex-row gap-2">
       {[
         {
           id: "checkup" as const,
@@ -606,7 +606,7 @@ export function LabStageSubNav({
             key={tab.id}
             type="button"
             onClick={() => onChangeStage(tab.id)}
-            className="flex-1 rounded-xl px-3.5 py-2.5 text-left transition cursor-pointer"
+            className="flex-1 rounded-[3px] px-3.5 py-2.5 text-left transition cursor-pointer"
             style={{
               backgroundColor: active ? "var(--accent-brand)" : "transparent",
               color: active ? "var(--btn-primary-text)" : "var(--text-main)",
@@ -651,7 +651,7 @@ export function NeuroSymbolicCheckupStage({
   return (
     <div className="space-y-6">
       {/* 1. Birth-Time Safety Check */}
-      <section id="lab-mod-birth-sens" className="scroll-mt-24 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)] p-5 sm:p-6 space-y-4">
+      <section id="lab-mod-birth-sens" className="scroll-mt-24 rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card)] p-5 sm:p-6 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
           <div className="space-y-1">
             <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-brand)]">
@@ -673,7 +673,7 @@ export function NeuroSymbolicCheckupStage({
                 key={min}
                 type="button"
                 onClick={() => setUncertaintyMinutes(min)}
-                className="rounded-xl border px-3 py-1.5 text-xs font-semibold transition cursor-pointer"
+                className="rounded-[3px] border px-3 py-1.5 text-xs font-semibold transition cursor-pointer"
                 style={{
                   backgroundColor:
                     uncertaintyMinutes === min ? "var(--accent-brand)" : "transparent",
@@ -692,7 +692,7 @@ export function NeuroSymbolicCheckupStage({
           {birthSens.features.map((f) => (
             <div
               key={f.featureName}
-              className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-4 space-y-2"
+              className="rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-4 space-y-2"
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="text-sm font-semibold text-[var(--text-main)]">
@@ -737,14 +737,14 @@ export function NeuroSymbolicCheckupStage({
           ))}
         </div>
 
-        <div className="rounded-xl bg-[var(--accent-brand)]/8 border border-[var(--accent-brand)]/25 px-4 py-3 text-xs sm:text-sm text-[var(--text-main)] leading-relaxed">
+        <div className="rounded-[3px] bg-[var(--accent-brand)]/8 border border-[var(--accent-brand)]/25 px-4 py-3 text-xs sm:text-sm text-[var(--text-main)] leading-relaxed">
           <strong>白話建議：</strong>
           {birthSens.rectificationHint}
         </div>
       </section>
 
       {/* 2. BaZi Dynamic Element Flow & 4-Layer Prescription */}
-      <section id="lab-mod-bazi-flow" className="scroll-mt-24 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)] p-5 sm:p-6 space-y-4">
+      <section id="lab-mod-bazi-flow" className="scroll-mt-24 rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card)] p-5 sm:p-6 space-y-4">
         <div className="space-y-1">
           <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-brand)]">
             <Layers className="h-4 w-4" />
@@ -762,12 +762,12 @@ export function NeuroSymbolicCheckupStage({
           {baziAudit.flowRows.map((row) => (
             <div
               key={row.element}
-              className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-3.5 text-center space-y-1.5"
+              className="rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-3.5 text-center space-y-1.5"
             >
               <div className="font-serif text-lg font-bold text-[var(--text-main)]">
                 {row.element}
               </div>
-              <div className="text-[11px] text-[var(--text-muted)]">
+              <div className="text-[11.5px] text-[var(--text-muted)]">
                 原始 {row.rawPct}% → 流動後 <strong className="text-[var(--text-main)]">{row.postFlowPct}%</strong>
               </div>
               <div
@@ -778,7 +778,7 @@ export function NeuroSymbolicCheckupStage({
               >
                 {row.deltaPct >= 0 ? `流動增強 +${row.deltaPct}%` : `流動消耗 ${row.deltaPct}%`}
               </div>
-              <span className="inline-block text-[11px] px-2.5 py-0.5 rounded-full bg-[var(--bg-track)] text-[var(--text-main)] font-medium">
+              <span className="inline-block text-[11.5px] px-2.5 py-0.5 rounded-full bg-[var(--bg-track)] text-[var(--text-main)] font-medium">
                 {row.role}
               </span>
             </div>
@@ -810,7 +810,7 @@ export function NeuroSymbolicCheckupStage({
           ].map((layer) => (
             <div
               key={layer.title}
-              className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-4 space-y-1.5"
+              className="rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-4 space-y-1.5"
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-semibold text-[var(--text-main)]">
@@ -826,7 +826,7 @@ export function NeuroSymbolicCheckupStage({
         </div>
 
         {baziAudit.fourLayerYongShen.diseases.length > 0 && (
-          <div className="rounded-xl border border-[#b69256]/45 bg-[#b69256]/10 p-4 space-y-2">
+          <div className="rounded-[3px] border border-[#b69256]/45 bg-[#b69256]/10 p-4 space-y-2">
             <div className="text-xs font-bold text-[var(--accent-gold)]">
               系統幫你抓到的結構性盲點與解法
             </div>
@@ -855,7 +855,7 @@ export function NeuroSymbolicCheckupStage({
 
       {/* 3. ZiWei Energy Map & Cross-System Conflict Weather */}
       <section id="lab-mod-ziwei-ds" className="scroll-mt-24 grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div className="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)] p-5 space-y-4">
+        <div className="rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card)] p-5 space-y-4">
           <div className="space-y-1">
             <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-brand)]">
               <GitBranch className="h-4 w-4" />
@@ -867,26 +867,26 @@ export function NeuroSymbolicCheckupStage({
           </div>
 
           <div className="grid grid-cols-2 gap-3">
-            <div className="rounded-xl border border-[var(--accent-brand)]/35 bg-[var(--accent-brand)]/8 p-3.5 space-y-1">
-              <div className="text-[11px] font-medium text-[var(--text-muted)]">
+            <div className="rounded-[3px] border border-[var(--accent-brand)]/35 bg-[var(--accent-brand)]/8 p-3.5 space-y-1">
+              <div className="text-[11.5px] font-medium text-[var(--text-muted)]">
                 最容易聚財／聚資源的領域
               </div>
               <div className="font-serif text-lg font-bold text-[var(--accent-brand)]">
                 {zwGraph.topResourcePalace.palaceName}
               </div>
-              <div className="text-[11px] text-[var(--text-muted)]">
+              <div className="text-[11.5px] text-[var(--text-muted)]">
                 正向匯聚強度 {Math.round(zwGraph.topResourcePalace.resourceInterval[0] * 100)}%–
                 {Math.round(zwGraph.topResourcePalace.resourceInterval[1] * 100)}%
               </div>
             </div>
-            <div className="rounded-xl border border-[#b94137]/35 bg-[#b94137]/8 p-3.5 space-y-1">
-              <div className="text-[11px] font-medium text-[var(--text-muted)]">
+            <div className="rounded-[3px] border border-[#b94137]/35 bg-[#b94137]/8 p-3.5 space-y-1">
+              <div className="text-[11.5px] font-medium text-[var(--text-muted)]">
                 最容易內耗／承壓的領域
               </div>
               <div className="font-serif text-lg font-bold text-[var(--accent-cinnabar)]">
                 {zwGraph.topPressurePalace.palaceName}
               </div>
-              <div className="text-[11px] text-[var(--text-muted)]">
+              <div className="text-[11.5px] text-[var(--text-muted)]">
                 壓力聚焦強度 {Math.round(zwGraph.topPressurePalace.pressureInterval[0] * 100)}%–
                 {Math.round(zwGraph.topPressurePalace.pressureInterval[1] * 100)}%
               </div>
@@ -902,7 +902,7 @@ export function NeuroSymbolicCheckupStage({
                 {zwGraph.multiHopChains.slice(0, 3).map((chain, idx) => (
                   <li
                     key={idx}
-                    className="rounded-xl bg-[var(--bg-card-elevated)] border border-[var(--border-strong)]/55 px-3 py-2 text-xs leading-relaxed text-[var(--text-main)]"
+                    className="rounded-[3px] bg-[var(--bg-card-elevated)] border border-[var(--border-strong)]/55 px-3 py-2 text-xs leading-relaxed text-[var(--text-main)]"
                   >
                     {chain}
                   </li>
@@ -917,7 +917,7 @@ export function NeuroSymbolicCheckupStage({
         </div>
 
         {/* Cross-System Weather */}
-        <div className="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)] p-5 space-y-4">
+        <div className="rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card)] p-5 space-y-4">
           <div className="space-y-1">
             <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-gold)]">
               <Scale className="h-4 w-4" />
@@ -979,7 +979,7 @@ export function NeuroSymbolicCheckupStage({
         <button
           type="button"
           onClick={onNextStage}
-          className="inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-[var(--btn-primary-text)] cursor-pointer"
+          className="inline-flex items-center gap-2 rounded-[3px] px-5 py-2.5 text-sm font-semibold text-[var(--btn-primary-text)] cursor-pointer"
           style={{ backgroundColor: "var(--accent-brand)" }}
         >
           <span>下一步：做 30 秒現代心理狀態快測</span>
@@ -1039,7 +1039,7 @@ export function ModernPsychologyWellbeingStage({
           <ForecastAuditLedgerCard analysis={analysis} livingVector={livingVector} />
         </>
       )}
-      <section id="lab-mod-psych-v4" className="scroll-mt-24 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)] p-5 sm:p-6 space-y-5">
+      <section id="lab-mod-psych-v4" className="scroll-mt-24 rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card)] p-5 sm:p-6 space-y-5">
         <div className="space-y-1">
           <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-brand)]">
             <HeartHandshake className="h-4 w-4" />
@@ -1055,7 +1055,7 @@ export function ModernPsychologyWellbeingStage({
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
           {/* Friendly Controls */}
-          <div className="space-y-5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-5">
+          <div className="space-y-5 rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-5">
             <div className="space-y-2">
               <label className="text-sm font-semibold text-[var(--text-main)] block">
                 1. 你現階段心底最在意的人生核心價值是？
@@ -1066,7 +1066,7 @@ export function ModernPsychologyWellbeingStage({
                     key={opt.id}
                     type="button"
                     onClick={() => setPrimaryValue(opt.id)}
-                    className="rounded-xl border px-3 py-2 text-xs font-medium transition cursor-pointer"
+                    className="rounded-[3px] border px-3 py-2 text-xs font-medium transition cursor-pointer"
                     style={{
                       backgroundColor:
                         primaryValue === opt.id ? "var(--accent-brand)" : "transparent",
@@ -1096,7 +1096,7 @@ export function ModernPsychologyWellbeingStage({
                     key={opt.val}
                     type="button"
                     onClick={() => setHonestyHumility(opt.val)}
-                    className={`rounded-xl border px-2.5 py-2 text-xs font-semibold transition cursor-pointer ${
+                    className={`rounded-[3px] border px-2.5 py-2 text-xs font-semibold transition cursor-pointer ${
                       Math.abs(honestyHumility - opt.val) <= 10
                         ? "border-[var(--accent-brand)] bg-[var(--accent-brand)] text-white"
                         : "border-[var(--border-strong)] bg-[var(--bg-card)] text-[var(--text-main)] hover:border-[var(--accent-brand)]"
@@ -1120,7 +1120,7 @@ export function ModernPsychologyWellbeingStage({
                 ].map((ctrl) => (
                   <div
                     key={ctrl.label}
-                    className="rounded-xl border border-[var(--border-subtle)] bg-black/[0.02] p-3 space-y-2"
+                    className="rounded-[3px] border border-[var(--border-subtle)] bg-black/[0.02] p-3 space-y-2"
                   >
                     <div className="flex justify-between text-xs text-[var(--text-main)]">
                       <span>{ctrl.label}</span>
@@ -1152,7 +1152,7 @@ export function ModernPsychologyWellbeingStage({
 
           {/* Warm Human Coaching Outputs */}
           <div className="space-y-3.5">
-            <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-4 space-y-1.5">
+            <div className="rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-4 space-y-1.5">
               <div className="flex items-center justify-between text-xs">
                 <span className="font-bold text-[var(--text-main)]">
                   你的生活與內心渴望有多對齊？
@@ -1169,7 +1169,7 @@ export function ModernPsychologyWellbeingStage({
               </p>
             </div>
 
-            <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-4 space-y-1.5">
+            <div className="rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-4 space-y-1.5">
               <div className="flex items-center justify-between text-xs">
                 <span className="font-bold text-[var(--text-main)]">
                   這是「太累了」還是「運勢低潮」？
@@ -1193,7 +1193,7 @@ export function ModernPsychologyWellbeingStage({
             </div>
 
             <div
-              className="rounded-2xl border p-4 space-y-2"
+              className="rounded-[3px] border p-4 space-y-2"
               style={{
                 borderColor: "rgba(60, 110, 103, 0.38)",
                 backgroundColor: "rgba(60, 110, 103, 0.07)",
@@ -1220,7 +1220,7 @@ export function ModernPsychologyWellbeingStage({
 
         {/* Warm Regional Safety Guardrail */}
         <div
-          className="rounded-2xl border p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
+          className="rounded-[3px] border p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
           style={{
             backgroundColor: psychV4.safetyAlertTriggered
               ? "rgba(185, 65, 55, 0.10)"
@@ -1249,7 +1249,7 @@ export function ModernPsychologyWellbeingStage({
             {psychV4.regionalSafetyResources.map((res) => (
               <span
                 key={res.phone}
-                className="inline-flex items-center gap-1 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] px-3 py-1.5 text-xs font-semibold text-[var(--text-main)]"
+                className="inline-flex items-center gap-1 rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] px-3 py-1.5 text-xs font-semibold text-[var(--text-main)]"
                 title={res.note}
               >
                 <PhoneCall className="h-3.5 w-3.5 text-[var(--accent-brand)]" />
@@ -1529,7 +1529,7 @@ export function LivingChartTheoryWhitepaper({
   return (
     <div className="space-y-6">
       {/* Intro Hero with Strict 3-Tier Ordering */}
-      <section className="antique-frame rounded-2xl p-6 sm:p-7 space-y-4">
+      <section className="antique-frame rounded-[3px] p-6 sm:p-7 space-y-4">
         <div className="space-y-1.5">
           <div className="inline-flex items-center gap-2 text-xs font-semibold text-[var(--accent-brand)]">
             <Compass className="h-4 w-4" />
@@ -1555,7 +1555,7 @@ export function LivingChartTheoryWhitepaper({
                 key={mode.id}
                 type="button"
                 onClick={() => setTheoryDepth(mode.id)}
-                className="rounded-xl border px-3.5 py-2 text-xs font-semibold transition cursor-pointer"
+                className="rounded-[3px] border px-3.5 py-2 text-xs font-semibold transition cursor-pointer"
                 style={{
                   borderColor: active ? "var(--accent-gold)" : "var(--border-strong)",
                   backgroundColor: active ? "var(--accent-brand-bg)" : "var(--bg-card-elevated)",
@@ -1600,7 +1600,7 @@ export function LivingChartTheoryWhitepaper({
         </div>
 
         {/* Row 3: Internal colophon */}
-        <div className="flex flex-wrap items-center gap-3 text-[11px] text-[var(--text-muted)]">
+        <div className="flex flex-wrap items-center gap-3 text-[11.5px] text-[var(--text-muted)]">
           <span className="tier-meta-item">獨立運算引擎・絕不影響經典排盤</span>
         </div>
       </section>
@@ -1608,7 +1608,7 @@ export function LivingChartTheoryWhitepaper({
       {theoryDepth === "architecture" && (
         <div className="space-y-5">
           {/* 1. Four Axioms */}
-          <section className="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)] p-5 sm:p-6 space-y-4">
+          <section className="rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card)] p-5 sm:p-6 space-y-4">
             <div className="space-y-1">
               <span className="text-xs font-semibold text-[var(--accent-brand)]">
                 一、公理化理論基礎（NS-CM Four Axioms）
@@ -1619,8 +1619,8 @@ export function LivingChartTheoryWhitepaper({
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               {fourAxioms.map((ax) => (
-                <div key={ax.code} className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-4 space-y-1.5">
-                  <span className="text-[11px] font-mono font-bold tone-gold">{ax.code}</span>
+                <div key={ax.code} className="rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-4 space-y-1.5">
+                  <span className="text-[11.5px] font-mono font-bold tone-gold">{ax.code}</span>
                   <div className="font-serif text-sm font-bold text-[var(--text-main)]">{ax.title}</div>
                   <p className="text-xs leading-relaxed text-[var(--text-muted)]">{ax.desc}</p>
                 </div>
@@ -1629,7 +1629,7 @@ export function LivingChartTheoryWhitepaper({
           </section>
 
           {/* 2. Eight Core Algorithm Modules M1-M8 */}
-          <section className="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)] p-5 sm:p-6 space-y-4">
+          <section className="rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card)] p-5 sm:p-6 space-y-4">
             <div className="space-y-1">
               <span className="text-xs font-semibold text-[var(--accent-brand)]">
                 二、八大核心演算法模組（M1–M8）與冷啟動成熟度閘門
@@ -1640,24 +1640,24 @@ export function LivingChartTheoryWhitepaper({
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               {eightModules.map((mod) => (
-                <div key={mod.code} className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-4 space-y-1.5">
+                <div key={mod.code} className="rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-4 space-y-1.5">
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-mono text-xs font-bold tone-brand">{mod.code}</span>
-                    <span className="text-[11px] font-mono text-[var(--text-muted)] truncate">{mod.formula}</span>
+                    <span className="text-[11.5px] font-mono text-[var(--text-muted)] truncate">{mod.formula}</span>
                   </div>
                   <div className="font-serif text-sm font-bold text-[var(--text-main)]">{mod.name}</div>
                   <p className="text-xs leading-relaxed text-[var(--text-muted)]">{mod.desc}</p>
                 </div>
               ))}
             </div>
-            <div className="rounded-xl reading-well p-3.5 text-xs text-[var(--text-muted)] leading-relaxed">
+            <div className="rounded-[3px] reading-well p-3.5 text-xs text-[var(--text-muted)] leading-relaxed">
               <strong className="text-[var(--text-main)]">三階段誠實成熟度治理：</strong>
               階段一（0–2 天實測）明確標示為先天先驗預覽；階段二（3–6 天或心理作答 ≥ 10 題）啟用 52 題 IRT-EAP 精準度增益與貝氏偏移；階段三（7 天以上實測）全線解鎖 OU 慣性、Cosinor、Online Hedge 個人權重與月度 Brier 回測帳本。
             </div>
           </section>
 
           {/* 3. Six Grand Unified Existing-Engine Couplings */}
-          <section className="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)] p-5 sm:p-6 space-y-4">
+          <section className="rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card)] p-5 sm:p-6 space-y-4">
             <div className="space-y-1">
               <span className="text-xs font-semibold text-[var(--accent-brand)]">
                 三、全站既有引擎反向耦合大一統藍圖（Grand Unified v2.0）
@@ -1668,9 +1668,9 @@ export function LivingChartTheoryWhitepaper({
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
               {unifiedCouplings.map((cp) => (
-                <div key={cp.title} className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-4 space-y-1.5">
+                <div key={cp.title} className="rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-4 space-y-1.5">
                   <div className="font-serif text-sm font-bold text-[var(--text-main)]">{cp.title}</div>
-                  <div className="text-[11px] font-mono tone-gold leading-snug">{cp.engines}</div>
+                  <div className="text-[11.5px] font-mono tone-gold leading-snug">{cp.engines}</div>
                   <p className="text-xs leading-relaxed text-[var(--text-muted)]">{cp.value}</p>
                 </div>
               ))}
@@ -1682,7 +1682,7 @@ export function LivingChartTheoryWhitepaper({
       {theoryDepth === "plain" && (
       <>
       {/* Plain-Language 7-Layer Closed-Loop Architecture Blueprint */}
-      <section className="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)] p-5 sm:p-6 space-y-4">
+      <section className="rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card)] p-5 sm:p-6 space-y-4">
         <div className="space-y-1">
           <span className="text-xs font-semibold text-[var(--accent-brand)]">
             活盤運作流程
@@ -1695,7 +1695,7 @@ export function LivingChartTheoryWhitepaper({
           {architectureLayers.map((layer) => (
             <div
               key={layer.code}
-              className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4 space-y-2"
+              className="rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4 space-y-2"
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="font-mono text-xs font-bold text-[var(--accent-brand)]">
@@ -1725,10 +1725,10 @@ export function LivingChartTheoryWhitepaper({
         {visiblePillars.map((p) => (
           <div
             key={p.badge}
-            className="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)] p-5 sm:p-6 space-y-3"
+            className="rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card)] p-5 sm:p-6 space-y-3"
           >
             <div className="space-y-1">
-              <span className="inline-block text-[11px] font-semibold text-[var(--accent-brand)]">
+              <span className="inline-block text-[11.5px] font-semibold text-[var(--accent-brand)]">
                 {p.badge}
               </span>
               <h3 className="font-serif text-lg font-bold text-[var(--text-main)]">
@@ -1736,15 +1736,15 @@ export function LivingChartTheoryWhitepaper({
               </h3>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs leading-relaxed">
-              <div className="rounded-xl bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)] p-3.5 space-y-1">
+              <div className="rounded-[3px] bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)] p-3.5 space-y-1">
                 <div className="font-bold text-[var(--accent-brand)]">生活比喻</div>
                 <p className="text-[var(--text-main)]">{p.metaphor}</p>
               </div>
-              <div className="rounded-xl bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)] p-3.5 space-y-1">
+              <div className="rounded-[3px] bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)] p-3.5 space-y-1">
                 <div className="font-bold text-[var(--accent-gold)]">解決什麼痛點</div>
                 <p className="text-[var(--text-muted)]">{p.problem}</p>
               </div>
-              <div className="rounded-xl bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)] p-3.5 space-y-1">
+              <div className="rounded-[3px] bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)] p-3.5 space-y-1">
                 <div className="font-bold text-[var(--text-main)]">系統如何幫你推演</div>
                 <p className="text-[var(--text-muted)]">{p.howItWorks}</p>
               </div>
@@ -1757,7 +1757,7 @@ export function LivingChartTheoryWhitepaper({
       )}
 
       {/* Clean Privacy & Transparency Note + CTA */}
-      <section className="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)] p-5 sm:p-6 space-y-4">
+      <section className="rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card)] p-5 sm:p-6 space-y-4">
         <div className="space-y-1.5">
           <h3 className="font-serif text-base font-bold text-[var(--text-main)]">
             本機隱私與確定性運算說明
@@ -1771,7 +1771,7 @@ export function LivingChartTheoryWhitepaper({
           <button
             type="button"
             onClick={onEnterLab}
-            className="inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-[var(--btn-primary-text)] cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-[3px] px-5 py-2.5 text-sm font-semibold text-[var(--btn-primary-text)] cursor-pointer"
             style={{ backgroundColor: "var(--accent-brand)" }}
           >
             <span>馬上體驗互動活盤工具</span>

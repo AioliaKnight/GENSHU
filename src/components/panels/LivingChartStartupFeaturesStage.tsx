@@ -82,16 +82,16 @@ export function LivingChartStartupFeaturesStage({
 
   return (
     <div className="space-y-4">
-      <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+      <div className="rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
         <div className="space-y-0.5">
-          <div className="font-mono text-[11px] font-bold text-[var(--accent-brand)]">
+          <div className="font-mono text-[11.5px] font-bold text-[var(--accent-brand)]">
             04 · 路線模擬與決策推演
           </div>
           <p className="text-[11.5px] text-[var(--text-muted)]">
             出手前先比對三條平行策略、宜居文化節奏，或以過往大事反推時辰。
           </p>
         </div>
-        <div className="flex flex-wrap items-center gap-1 p-1 rounded-xl segmented-track">
+        <div className="flex flex-wrap items-center gap-1 p-1 rounded-[3px] segmented-track">
           {[
             { id: "compass_worldline" as ExploreFocus, label: "行動指南 × 平行路線" },
             { id: "culture_rhythm" as ExploreFocus, label: "宜居城市 × 五運六氣" },
@@ -104,7 +104,7 @@ export function LivingChartStartupFeaturesStage({
                 key={tab.id}
                 type="button"
                 onClick={() => setFocus(tab.id)}
-                className={`rounded-lg px-3 py-1 text-xs font-semibold transition-colors cursor-pointer ${
+                className={`rounded-[4px] px-3 py-1 text-xs font-semibold transition-colors cursor-pointer ${
                   active
                     ? "btn-imperial"
                     : "text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card)]"
@@ -130,7 +130,7 @@ export function LivingChartStartupFeaturesStage({
       {showCulture && (
         <div className="space-y-5">
       {/* 1. Cross-Cultural Ecosystem Match (Hofstede x WVS) */}
-      <section id="lab-mod-culture" className="scroll-mt-24 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)] p-5 sm:p-6 space-y-4">
+      <section id="lab-mod-culture" className="scroll-mt-24 rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card)] p-5 sm:p-6 space-y-4">
         <div className="space-y-1">
           <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-brand)]">
             <Globe2 className="h-4 w-4" />
@@ -148,10 +148,10 @@ export function LivingChartStartupFeaturesStage({
           {culturalMatch.topMatches.map((item, idx) => (
             <div
               key={item.hub.id}
-              className="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4 space-y-2"
+              className="rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4 space-y-2"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[11px] font-bold text-[var(--accent-gold)]">
+                <span className="text-[11.5px] font-bold text-[var(--accent-gold)]">
                   TOP {idx + 1}・{item.hub.region}
                 </span>
                 <span className="font-mono text-xs font-bold px-2 py-0.5 rounded-full bg-[var(--accent-brand)]/12 text-[var(--accent-brand)]">
@@ -167,14 +167,14 @@ export function LivingChartStartupFeaturesStage({
               <p className="text-xs text-[var(--text-muted)] leading-relaxed">
                 {item.hub.idealFitSummary}
               </p>
-              <div className="text-[11px] text-[var(--text-muted)] pt-1 border-t border-[var(--border-subtle)]">
+              <div className="text-[11.5px] text-[var(--text-muted)] pt-1 border-t border-[var(--border-subtle)]">
                 留意：{item.hub.watchOut}
               </div>
             </div>
           ))}
         </div>
 
-        <div className="rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] px-4 py-3 text-xs text-[var(--text-muted)] leading-relaxed">
+        <div className="rounded-[3px] bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] px-4 py-3 text-xs text-[var(--text-muted)] leading-relaxed">
           <strong>文化反差提醒：</strong>若你長期處在偏向「
           <strong className="text-[var(--text-main)]">{culturalMatch.contrastHub.hub.cityName}</strong>
           （{culturalMatch.contrastHub.hub.tagline}）」型態的組織文化（契合度{" "}
@@ -184,7 +184,7 @@ export function LivingChartStartupFeaturesStage({
 
       {/* 2. Anthropological Life Stage (Rites of Passage) & Moral Foundations */}
       <section id="lab-mod-stage-wuyun" className="scroll-mt-24 grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div className="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)] p-5 space-y-3.5">
+        <div className="rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card)] p-5 space-y-3.5">
           <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-brand)]">
             <Compass className="h-4 w-4" />
             <span>新創模組二・人類學生命禮儀 × 英雄旅程定位</span>
@@ -205,7 +205,7 @@ export function LivingChartStartupFeaturesStage({
           <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
             {lifeStage.stage.plainSummary}
           </p>
-          <div className="rounded-xl border border-[var(--accent-brand)]/30 bg-[var(--accent-brand)]/7 p-3.5 text-xs text-[var(--text-main)] leading-relaxed">
+          <div className="rounded-[3px] border border-[var(--accent-brand)]/30 bg-[var(--accent-brand)]/7 p-3.5 text-xs text-[var(--text-main)] leading-relaxed">
             <strong>此階段的關鍵成年禮行動：</strong>
             {lifeStage.stage.keyRiteAction}
           </div>
@@ -217,13 +217,13 @@ export function LivingChartStartupFeaturesStage({
               {lifeStage.topMoralFoundations.map((mf) => (
                 <div
                   key={mf.id}
-                  className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-3 space-y-1"
+                  className="rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-3 space-y-1"
                 >
                   <div className="text-xs font-bold text-[var(--accent-brand)]">{mf.name}</div>
-                  <div className="text-[11px] text-[var(--accent-gold)] font-medium">
+                  <div className="text-[11.5px] text-[var(--accent-gold)] font-medium">
                     {mf.classicalVirtue}
                   </div>
-                  <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">
+                  <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
                     {mf.plainDescription}
                   </p>
                 </div>
@@ -233,7 +233,7 @@ export function LivingChartStartupFeaturesStage({
         </div>
 
         {/* 4. WuYun LiuQi Lifestyle Rhythm */}
-        <div className="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)] p-5 space-y-3.5">
+        <div className="rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card)] p-5 space-y-3.5">
           <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-gold)]">
             <Leaf className="h-4 w-4" />
             <span>新創模組三・五運六氣 × 年度生活節律調頻</span>
@@ -249,17 +249,17 @@ export function LivingChartStartupFeaturesStage({
           <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
             {wuyun.yearTone}
           </p>
-          <div className="rounded-xl bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)] p-3.5 space-y-1.5 text-xs">
+          <div className="rounded-[3px] bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)] p-3.5 space-y-1.5 text-xs">
             <div className="font-bold text-[var(--text-main)]">上下半年節奏建議</div>
             <p className="text-[var(--text-muted)] leading-relaxed">{wuyun.rhythmTip}</p>
           </div>
-          <div className="rounded-xl bg-[var(--accent-brand)]/8 border border-[var(--accent-brand)]/25 p-3.5 space-y-1 text-xs">
+          <div className="rounded-[3px] bg-[var(--accent-brand)]/8 border border-[var(--accent-brand)]/25 p-3.5 space-y-1 text-xs">
             <div className="font-bold text-[var(--accent-brand)]">
               與你個人命盤的年度共振
             </div>
             <p className="text-[var(--text-main)] leading-relaxed">{wuyun.personalSynergyNote}</p>
           </div>
-          <div className="rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-3 space-y-1 text-[11px] text-[var(--text-muted)] leading-relaxed">
+          <div className="rounded-[3px] bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-3 space-y-1 text-[11.5px] text-[var(--text-muted)] leading-relaxed">
             <div className="flex items-center justify-between gap-2">
               <span className="font-semibold text-[var(--text-main)]">五運六氣古典口訣註解</span>
               <span className="font-mono text-[11.5px] text-[var(--accent-brand)] font-semibold">
@@ -278,7 +278,7 @@ export function LivingChartStartupFeaturesStage({
       {showWorldline && (
         <div className="space-y-5">
       {/* 3. Bayesian Worldline Branch Simulator (I Ching 5D Concept) */}
-      <section id="lab-mod-worldline" className="scroll-mt-24 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)] p-5 sm:p-6 space-y-4">
+      <section id="lab-mod-worldline" className="scroll-mt-24 rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card)] p-5 sm:p-6 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
           <div className="space-y-1">
             <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-brand)]">
@@ -298,7 +298,7 @@ export function LivingChartStartupFeaturesStage({
                 key={opt.id}
                 type="button"
                 onClick={() => setDilemma(opt.id)}
-                className="rounded-xl border px-3 py-1.5 text-xs font-semibold transition cursor-pointer"
+                className="rounded-[3px] border px-3 py-1.5 text-xs font-semibold transition cursor-pointer"
                 style={{
                   backgroundColor: dilemma === opt.id ? "var(--accent-brand)" : "transparent",
                   borderColor: dilemma === opt.id ? "var(--accent-brand)" : "var(--border-strong)",
@@ -315,7 +315,7 @@ export function LivingChartStartupFeaturesStage({
           {worldlines.branches.map((b) => (
             <div
               key={b.branchId}
-              className="rounded-2xl border p-4 space-y-2.5 flex flex-col justify-between"
+              className="rounded-[3px] border p-4 space-y-2.5 flex flex-col justify-between"
               style={{
                 backgroundColor: b.recommendedTag
                   ? "var(--accent-brand-bg)"
@@ -327,11 +327,11 @@ export function LivingChartStartupFeaturesStage({
             >
               <div className="space-y-2">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[11px] font-mono text-[var(--accent-gold)] font-semibold">
+                  <span className="text-[11.5px] font-mono text-[var(--accent-gold)] font-semibold">
                     {b.hexagramTransition}
                   </span>
                   {b.recommendedTag && (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-[var(--accent-brand)] text-[var(--btn-primary-text)] px-2 py-0.5 text-[11.5px] font-semibold">
+                    <span className="inline-flex items-center gap-1 rounded-[4px] bg-[var(--accent-brand)] text-[var(--btn-primary-text)] px-2 py-0.5 text-[11.5px] font-semibold">
                       <Sparkles className="h-3 w-3" />
                       最平衡路線
                     </span>
@@ -341,7 +341,7 @@ export function LivingChartStartupFeaturesStage({
                   {b.branchName}
                 </h4>
 
-                <div className="space-y-1.5 text-[11px]">
+                <div className="space-y-1.5 text-[11.5px]">
                   <div className="flex justify-between">
                     <span className="text-[var(--text-muted)]">推進動能</span>
                     <span className="font-mono font-bold text-[var(--accent-brand)]">
@@ -374,7 +374,7 @@ export function LivingChartStartupFeaturesStage({
                 </p>
               </div>
 
-              <div className="rounded-xl bg-[var(--bg-reading-well)] px-3 py-2 text-[11px] text-[var(--text-main)] leading-relaxed">
+              <div className="rounded-[3px] bg-[var(--bg-reading-well)] px-3 py-2 text-[11.5px] text-[var(--text-main)] leading-relaxed">
                 <strong>護欄提醒：</strong>
                 {b.guardrail}
               </div>
@@ -389,7 +389,7 @@ export function LivingChartStartupFeaturesStage({
 
       {showRectification && (
         <div className="space-y-5">
-      <section id="lab-mod-rectification" className="scroll-mt-24 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)] p-5 sm:p-6 space-y-4">
+      <section id="lab-mod-rectification" className="scroll-mt-24 rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card)] p-5 sm:p-6 space-y-4">
         <div className="space-y-1">
           <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-brand)]">
             <Clock className="h-4 w-4" />
@@ -401,7 +401,7 @@ export function LivingChartStartupFeaturesStage({
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          <div className="space-y-3.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-4 text-xs">
+          <div className="space-y-3.5 rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-4 text-xs">
             <div className="space-y-1.5">
               <div className="font-semibold text-[var(--text-main)]">
                 1. 30 歲前是否曾有大幅度搬遷、轉行或人生軌道急轉？
@@ -416,7 +416,7 @@ export function LivingChartStartupFeaturesStage({
                     key={opt.id}
                     type="button"
                     onClick={() => setCues((c) => ({ ...c, majorChangeBefore30: opt.id }))}
-                    className="rounded-lg border px-3 py-1.5 transition cursor-pointer"
+                    className="rounded-[4px] border px-3 py-1.5 transition cursor-pointer"
                     style={{
                       backgroundColor:
                         cues.majorChangeBefore30 === opt.id ? "var(--accent-brand)" : "transparent",
@@ -447,7 +447,7 @@ export function LivingChartStartupFeaturesStage({
                     key={opt.id}
                     type="button"
                     onClick={() => setCues((c) => ({ ...c, stressStyle: opt.id }))}
-                    className="rounded-lg border px-3 py-1.5 transition cursor-pointer"
+                    className="rounded-[4px] border px-3 py-1.5 transition cursor-pointer"
                     style={{
                       backgroundColor:
                         cues.stressStyle === opt.id ? "var(--accent-brand)" : "transparent",
@@ -476,7 +476,7 @@ export function LivingChartStartupFeaturesStage({
                     key={opt.id}
                     type="button"
                     onClick={() => setCues((c) => ({ ...c, achievementSource: opt.id }))}
-                    className="rounded-lg border px-3 py-1.5 transition cursor-pointer"
+                    className="rounded-[4px] border px-3 py-1.5 transition cursor-pointer"
                     style={{
                       backgroundColor:
                         cues.achievementSource === opt.id ? "var(--accent-brand)" : "transparent",
@@ -498,7 +498,7 @@ export function LivingChartStartupFeaturesStage({
             {rectification.slots.map((slot) => (
               <div
                 key={slot.slotId}
-                className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-3.5 space-y-1.5"
+                className="rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-3.5 space-y-1.5"
               >
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-semibold text-[var(--text-main)]">{slot.label}</span>
@@ -518,12 +518,12 @@ export function LivingChartStartupFeaturesStage({
                     }}
                   />
                 </div>
-                <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">
+                <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
                   {slot.rationale}
                 </p>
               </div>
             ))}
-            <div className="rounded-xl bg-[var(--accent-brand)]/8 border border-[var(--accent-brand)]/25 px-3.5 py-2.5 text-xs text-[var(--text-main)] leading-relaxed">
+            <div className="rounded-[3px] bg-[var(--accent-brand)]/8 border border-[var(--accent-brand)]/25 px-3.5 py-2.5 text-xs text-[var(--text-main)] leading-relaxed">
               {rectification.confidenceNote}
             </div>
           </div>

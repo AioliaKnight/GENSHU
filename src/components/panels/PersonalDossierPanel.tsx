@@ -56,7 +56,7 @@ function drawOriginalEnsoEmblem(
   ctx.fillStyle = isObsidian ? "#1f1d1a" : isCeladon ? "#315f59" : "#ffffff";
   ctx.fill();
   ctx.strokeStyle = isObsidian
-    ? "rgba(200, 176, 138, 0.42)"
+    ? "rgba(223, 199, 154, 0.42)"
     : isCeladon
     ? "rgba(248, 245, 238, 0.34)"
     : "rgba(60, 110, 103, 0.28)";
@@ -68,7 +68,7 @@ function drawOriginalEnsoEmblem(
   ctx.translate(x + pad, y + pad);
   ctx.scale(scale, scale);
 
-  const ensoColor = isObsidian ? "#c8b08a" : isCeladon ? "#f8f5ee" : "#3c6e67";
+  const ensoColor = isObsidian ? "var(--gold-on-dark)" : isCeladon ? "#f8f5ee" : "#3c6e67";
   const cutoutColor = isObsidian ? "#1f1d1a" : isCeladon ? "#315f59" : "#ffffff";
   ctx.fillStyle = ensoColor;
   ctx.fill(new Path2D(GENSHU_ENSO_PATH));
@@ -107,17 +107,17 @@ function generateAntiqueShareCardPng(
         outerBg: "#11100e",
         cardBg: "#161513",
         wellBg: "#1f1d1a",
-        borderOuter: "rgba(200, 176, 138, 0.42)",
-        borderInner: "rgba(200, 176, 138, 0.18)",
-        accentLine: "#c8b08a",
-        accentSubtle: "rgba(200, 176, 138, 0.16)",
-        titleInk: "#c8b08a",
+        borderOuter: "rgba(223, 199, 154, 0.42)",
+        borderInner: "rgba(223, 199, 154, 0.18)",
+        accentLine: "var(--gold-on-dark)",
+        accentSubtle: "rgba(223, 199, 154, 0.16)",
+        titleInk: "var(--gold-on-dark)",
         bodyInk: "#f0ebe2",
         mutedInk: "#a8987e",
-        brandTone: "#c8b08a",
+        brandTone: "var(--gold-on-dark)",
         dividerTone: "rgba(220, 96, 70, 0.78)",
         barTrack: "#2a2621",
-        barHigh: "#c8b08a",
+        barHigh: "var(--gold-on-dark)",
         barMid: "#87bcb2",
         barLow: "#dc6046",
       }
@@ -126,18 +126,18 @@ function generateAntiqueShareCardPng(
         outerBg: "#2b544e",
         cardBg: "#3a6d66",
         wellBg: "#315f59",
-        borderOuter: "rgba(216, 194, 157, 0.46)",
+        borderOuter: "rgba(223, 199, 154, 0.46)",
         borderInner: "rgba(248, 245, 238, 0.22)",
-        accentLine: "#d8c29d",
+        accentLine: "#dfc79a",
         accentSubtle: "rgba(248, 245, 238, 0.16)",
         titleInk: "#f8f5ee",
         bodyInk: "#f8f5ee",
         mutedInk: "#d8e7e3",
-        brandTone: "#d8c29d",
-        dividerTone: "rgba(216, 194, 157, 0.72)",
+        brandTone: "#dfc79a",
+        dividerTone: "rgba(223, 199, 154, 0.72)",
         barTrack: "#2a524c",
-        barHigh: "#d8c29d",
-        barMid: "#a6dfd0",
+        barHigh: "#dfc79a",
+        barMid: "#87bcb2",
         barLow: "#f29482",
       }
     : {
@@ -155,7 +155,7 @@ function generateAntiqueShareCardPng(
         dividerTone: "rgba(60, 110, 103, 0.58)",
         barTrack: "#dfd8ca",
         barHigh: "#2e5b55",
-        barMid: "#8b6f47",
+        barMid: "#82602d",
         barLow: "#9c3d32",
       };
 
@@ -225,7 +225,7 @@ function generateAntiqueShareCardPng(
   ctx.fillRect(92, 388, 896, 134);
   ctx.fillStyle = palette.accentLine;
   ctx.fillRect(92, 388, 6, 134);
-  ctx.fillStyle = isObsidian ? "#c8b08a" : "#82602d";
+  ctx.fillStyle = isObsidian ? "#dfc79a" : "#82602d";
   ctx.font = "bold 21px 'Noto Sans TC', sans-serif";
   ctx.fillText("典籍判詞 · 命格詩批", 126, 430);
   ctx.fillStyle = palette.bodyInk;
@@ -238,7 +238,7 @@ function generateAntiqueShareCardPng(
       k: "子平八字",
       v: `${data.bazi.pillars[2].ganZhi}日柱 · ${data.bazi.dayMaster.patternName}`,
       sub: `${data.bazi.dayMaster.strengthLabel} · 喜用${data.bazi.dayMaster.xiYong.join("、")}`,
-      col: isObsidian ? "#c8b08a" : "#8b6f47",
+      col: isObsidian ? "var(--gold-on-dark)" : "#82602d",
     },
     {
       k: "紫微斗數",
@@ -313,7 +313,7 @@ function generateAntiqueShareCardPng(
   ctx.fillStyle = palette.brandTone;
   ctx.font = "bold 21px 'Noto Sans TC', sans-serif";
   ctx.fillText(`★ ${prof.bestMonthsSummary}`, 116, 1194);
-  ctx.fillStyle = isObsidian ? "#c8b08a" : "#82602d";
+  ctx.fillStyle = isObsidian ? "#dfc79a" : "#82602d";
   ctx.font = "19px 'Noto Sans TC', sans-serif";
   ctx.fillText(
     `開運喜用：${syn.luckyElementsGuide.xiYong.join("、")} ｜ 奇門利方：${data.qimen.auspiciousDirection}`,
@@ -417,7 +417,7 @@ export function PersonalDossierPanel({
               onClick={() => generateAntiqueShareCardPng(data, userName, "celadon")}
               className="text-xs px-3 py-1.5 rounded-md bg-[#3a6d66] text-[#f8f5ee] hover:bg-[#315f59] border border-[#3a6d66] font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors"
             >
-              <Download className="w-3.5 h-3.5 text-[#d8c29d]" />
+              <Download className="w-3.5 h-3.5 text-[#dfc79a]" />
               青瓷底印卡
             </button>
             <button
@@ -433,7 +433,7 @@ export function PersonalDossierPanel({
               onClick={() => generateAntiqueShareCardPng(data, userName, "obsidian")}
               className="text-xs px-3.5 py-1.5 rounded-md btn-obsidian-gold font-semibold inline-flex items-center gap-1.5 cursor-pointer"
             >
-              <Download className="w-3.5 h-3.5 text-[#c8b08a]" />
+              <Download className="w-3.5 h-3.5 text-[var(--gold-on-dark)]" />
               黑底鎏金印卡
             </button>
           </div>
@@ -456,10 +456,10 @@ export function PersonalDossierPanel({
       {/* 2. Six Comprehensive Personal Life Topics (Personality / Career / Wealth / Love / Health / Social) */}
       <section className="space-y-3.5" aria-label="六大人生專論分類">
         <div className="flex items-center justify-between gap-2 px-0.5">
-          <span className="text-[11px] font-bold tracking-wider uppercase text-[var(--text-muted)]">
+          <span className="text-[11.5px] font-bold tracking-wider uppercase text-[var(--text-muted)]">
             六大人生專論・點選任一領域切換詳解
           </span>
-          <span className="text-[11px] font-mono tabular-nums text-[var(--text-muted)]">
+          <span className="text-[11.5px] font-mono tabular-nums text-[var(--text-muted)]">
             {Math.max(1, prof.topics.findIndex((t) => t.key === activeTopicKey) + 1)} / {prof.topics.length}
           </span>
         </div>
@@ -490,7 +490,7 @@ export function PersonalDossierPanel({
                 role="tab"
                 aria-selected={active}
                 onClick={() => setActiveTopicKey(topic.key)}
-                className={`w-full min-h-[84px] rounded-xl p-2.5 sm:p-3 text-left transition-all cursor-pointer touch-manipulation border flex flex-col justify-between ${
+                className={`w-full min-h-[84px] rounded-[3px] p-2.5 sm:p-3 text-left transition-all cursor-pointer touch-manipulation border flex flex-col justify-between ${
                   active
                     ? "btn-imperial border-transparent"
                     : "surface-card border-[var(--border-subtle)] hover:border-[var(--accent-brand)]/45 btn-tactile"
@@ -583,12 +583,12 @@ export function PersonalDossierPanel({
       </section>
 
       {/* 2B–4 Unified Annual Rhythm & Golden Decades Console (Replaces 3 Stacked Sections!) */}
-      <section className="surface-card rounded-xl p-4 sm:p-5 space-y-4 border border-[var(--border-strong)]/65">
+      <section className="surface-card rounded-[3px] p-4 sm:p-5 space-y-4 border border-[var(--border-strong)]/65">
         <div className="flex flex-wrap items-center justify-between gap-2.5 pb-3 border-b border-[var(--border-subtle)]">
           <div
             role="tablist"
             aria-label="年度節奏與大運總控分頁"
-            className="segmented-track inline-flex flex-wrap items-center gap-1 rounded-lg p-1 text-xs"
+            className="segmented-track inline-flex flex-wrap items-center gap-1 rounded-[4px] p-1 text-xs"
           >
             {([
               { id: "playbook", label: "年度紅綠燈宜忌", badge: "3 宜 / 3 忌" },
@@ -621,7 +621,7 @@ export function PersonalDossierPanel({
               );
             })}
           </div>
-          <span className="text-[11px] text-[var(--text-muted)]">
+          <span className="text-[11.5px] text-[var(--text-muted)]">
             點選分頁快速切換年度行動紅綠燈、旺守流月節點與人生八步大運
           </span>
         </div>
@@ -629,7 +629,7 @@ export function PersonalDossierPanel({
         {/* RHYTHM TAB 1: Annual Executive Traffic-Light Playbook */}
         {rhythmTab === "playbook" && (prof.practicalTopDo?.length || prof.practicalTopDont?.length) && (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <div className="surface-elevated rounded-xl p-4 sm:p-5 space-y-3 border-l-2 border-[#1b664f]">
+            <div className="surface-elevated rounded-[3px] p-4 sm:p-5 space-y-3 border-l-2 border-[#2f635c]">
               <div className="flex items-center justify-between gap-2">
                 <h3 className="font-serif-editorial text-sm sm:text-base font-bold tone-jade flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4" />
@@ -641,9 +641,9 @@ export function PersonalDossierPanel({
                 {(prof.practicalTopDo || []).map((item, idx) => (
                   <div
                     key={idx}
-                    className="surface-card rounded-xl px-3.5 py-2.5 text-xs leading-relaxed flex items-start gap-2.5 border border-[var(--border-subtle)]"
+                    className="surface-card rounded-[3px] px-3.5 py-2.5 text-xs leading-relaxed flex items-start gap-2.5 border border-[var(--border-subtle)]"
                   >
-                    <span className="font-mono text-[11px] font-bold px-1.5 py-0.5 rounded-md pill-jade shrink-0">
+                    <span className="font-mono text-[11.5px] font-bold px-1.5 py-0.5 rounded-md pill-jade shrink-0">
                       0{idx + 1}
                     </span>
                     <span className="text-[var(--text-main)]/93">{item}</span>
@@ -652,7 +652,7 @@ export function PersonalDossierPanel({
               </div>
             </div>
 
-            <div className="surface-elevated rounded-xl p-4 sm:p-5 space-y-3 border-l-2 border-[#a62c22]">
+            <div className="surface-elevated rounded-[3px] p-4 sm:p-5 space-y-3 border-l-2 border-[#a62c22]">
               <div className="flex items-center justify-between gap-2">
                 <h3 className="font-serif-editorial text-sm sm:text-base font-bold tone-cinnabar flex items-center gap-1.5">
                   <ShieldAlert className="w-4 h-4" />
@@ -664,9 +664,9 @@ export function PersonalDossierPanel({
                 {(prof.practicalTopDont || []).map((item, idx) => (
                   <div
                     key={idx}
-                    className="surface-card rounded-xl px-3.5 py-2.5 text-xs leading-relaxed flex items-start gap-2.5 border border-[var(--border-subtle)]"
+                    className="surface-card rounded-[3px] px-3.5 py-2.5 text-xs leading-relaxed flex items-start gap-2.5 border border-[var(--border-subtle)]"
                   >
-                    <span className="font-mono text-[11px] font-bold px-1.5 py-0.5 rounded-md pill-cinnabar shrink-0">
+                    <span className="font-mono text-[11.5px] font-bold px-1.5 py-0.5 rounded-md pill-cinnabar shrink-0">
                       忌{idx + 1}
                     </span>
                     <span className="text-[var(--text-main)]/93">{item}</span>
@@ -686,7 +686,7 @@ export function PersonalDossierPanel({
                   <CalendarDays className="w-4 h-4 tone-cinnabar" />
                   {data.meta.targetYear} 年關鍵流月節點速覽（點選月份即開詳解彈窗）
                 </h3>
-                <p className="text-[11px] text-[var(--text-muted)] mt-0.5">
+                <p className="text-[11.5px] text-[var(--text-muted)] mt-0.5">
                   精選今年最強 3 個進攻月與最須防守的 3 個月份；完整 12 月柱狀圖請見「全盤總論」。
                 </p>
               </div>
@@ -694,7 +694,7 @@ export function PersonalDossierPanel({
                 <button
                   type="button"
                   onClick={() => onNavigate("overview")}
-                  className="text-[11px] px-3 py-1.5 rounded-xl surface-elevated font-bold tone-gold hover:border-[var(--border-strong)] inline-flex items-center gap-1 cursor-pointer"
+                  className="text-[11.5px] px-3 py-1.5 rounded-[3px] surface-elevated font-bold tone-gold hover:border-[var(--border-strong)] inline-flex items-center gap-1 cursor-pointer"
                 >
                   看 12 月完整脈動圖 <ArrowRight className="w-3 h-3" />
                 </button>
@@ -707,15 +707,15 @@ export function PersonalDossierPanel({
               const lowTop3 = [...indexed].sort((a, b) => a.m.score - b.m.score).slice(0, 3);
               return (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                  <div className="surface-elevated rounded-xl p-3 space-y-2 border border-[var(--border-subtle)]">
-                    <div className="text-[11px] font-bold tone-jade">✦ 三大黃金衝刺月（提案・談薪・簽約優先）</div>
+                  <div className="surface-elevated rounded-[3px] p-3 space-y-2 border border-[var(--border-subtle)]">
+                    <div className="text-[11.5px] font-bold tone-jade">✦ 三大黃金衝刺月（提案・談薪・簽約優先）</div>
                     <div className="grid grid-cols-3 gap-2">
                       {peakTop3.map(({ m, idx }) => (
                         <button
                           key={m.month}
                           type="button"
                           onClick={() => setModalMonthIdx(idx)}
-                          className="surface-card rounded-lg p-2.5 text-left hover:border-[var(--accent-jade)] border border-transparent transition-all cursor-pointer active:scale-[0.98]"
+                          className="surface-card rounded-[4px] p-2.5 text-left hover:border-[var(--accent-jade)] border border-transparent transition-all cursor-pointer active:scale-[0.98]"
                         >
                           <div className="flex items-center justify-between">
                             <span className="font-serif-editorial font-bold text-xs">{m.monthLabel}</span>
@@ -729,8 +729,8 @@ export function PersonalDossierPanel({
                     </div>
                   </div>
 
-                  <div className="surface-elevated rounded-xl p-3 space-y-2 border border-[var(--border-subtle)]">
-                    <div className="text-[11px] font-bold tone-cinnabar flex items-center gap-1">
+                  <div className="surface-elevated rounded-[3px] p-3 space-y-2 border border-[var(--border-subtle)]">
+                    <div className="text-[11.5px] font-bold tone-cinnabar flex items-center gap-1">
                       <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
                       三大風控守成月（嚴忌加槓桿與情緒異動）
                     </div>
@@ -740,7 +740,7 @@ export function PersonalDossierPanel({
                           key={m.month}
                           type="button"
                           onClick={() => setModalMonthIdx(idx)}
-                          className="surface-card rounded-lg p-2.5 text-left hover:border-[var(--accent-cinnabar)] border border-transparent transition-all cursor-pointer active:scale-[0.98]"
+                          className="surface-card rounded-[4px] p-2.5 text-left hover:border-[var(--accent-cinnabar)] border border-transparent transition-all cursor-pointer active:scale-[0.98]"
                         >
                           <div className="flex items-center justify-between">
                             <span className="font-serif-editorial font-bold text-xs">{m.monthLabel}</span>
@@ -779,7 +779,7 @@ export function PersonalDossierPanel({
                     const pi = prof.goldenDecades.findIndex((g) => g.ganZhi === peakDecade.ganZhi && g.ageRange === peakDecade.ageRange);
                     if (pi >= 0) setModalDecadeIdx(pi);
                   }}
-                  className="text-xs px-3 py-1.5 rounded-lg btn-secondary font-semibold flex items-center gap-1.5 shrink-0 cursor-pointer active:scale-95"
+                  className="text-xs px-3 py-1.5 rounded-[4px] btn-secondary font-semibold flex items-center gap-1.5 shrink-0 cursor-pointer active:scale-95"
                 >
                   <Sparkles className="w-3.5 h-3.5 tone-brand" />
                   一生最強十年：{peakDecade.ganZhi}（{peakDecade.ageRange} · {peakDecade.score}分）
@@ -804,7 +804,7 @@ export function PersonalDossierPanel({
                     key={gd.ganZhi + gd.ageRange}
                     type="button"
                     onClick={() => setModalDecadeIdx(idx)}
-                    className={`text-left rounded-xl p-3.5 space-y-2 border transition-colors cursor-pointer active:scale-[0.98] flex flex-col justify-between group ${
+                    className={`text-left rounded-[3px] p-3.5 space-y-2 border transition-colors cursor-pointer active:scale-[0.98] flex flex-col justify-between group ${
                       isCurrent
                         ? "antique-frame border-[var(--accent-brand)]/65"
                         : "surface-elevated border-[var(--border-subtle)] hover:border-[var(--accent-brand)]/45"
@@ -824,7 +824,7 @@ export function PersonalDossierPanel({
                           {gd.rating} · {gd.score}
                         </span>
                       </div>
-                      <div className="flex items-center justify-between gap-1 text-[11px]">
+                      <div className="flex items-center justify-between gap-1 text-[11.5px]">
                         <span className="font-mono text-[var(--text-muted)]">
                           {gd.ageRange}（{gd.yearRange}）
                         </span>
@@ -838,16 +838,16 @@ export function PersonalDossierPanel({
                           style={{
                             width: `${gd.score}%`,
                             backgroundColor:
-                              gd.score >= 84 ? "#1b664f" : gd.score >= 71 ? "#8c5a14" : gd.score >= 58 ? "#3a5c8f" : "#a62c22",
+                              gd.score >= 84 ? "#2f635c" : gd.score >= 71 ? "#8c5a14" : gd.score >= 58 ? "#3a5c8f" : "#a62c22",
                           }}
                         />
                       </div>
                       {gd.themeTitle && (
-                        <div className="text-[11px] font-bold text-[var(--text-main)] leading-snug">
+                        <div className="text-[11.5px] font-bold text-[var(--text-main)] leading-snug">
                           {gd.themeTitle}
                         </div>
                       )}
-                      <p className="text-[11px] leading-relaxed text-[var(--text-muted)] line-clamp-2">
+                      <p className="text-[11.5px] leading-relaxed text-[var(--text-muted)] line-clamp-2">
                         {gd.focus}
                       </p>
                     </div>
@@ -890,12 +890,12 @@ export function PersonalDossierPanel({
                     prev === null ? 0 : (prev - 1 + prof.monthlyForecast.length) % prof.monthlyForecast.length
                   )
                 }
-                className="px-3 py-1.5 rounded-xl surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] font-bold inline-flex items-center gap-1 cursor-pointer"
+                className="px-3 py-1.5 rounded-[3px] surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] font-bold inline-flex items-center gap-1 cursor-pointer"
               >
                 <ChevronLeft className="w-3.5 h-3.5" />
                 上一月
               </button>
-              <span className="font-mono text-[11px] text-[var(--text-muted)]">
+              <span className="font-mono text-[11.5px] text-[var(--text-muted)]">
                 {modalMonthIdx + 1} / {prof.monthlyForecast.length}
               </span>
               <button
@@ -905,7 +905,7 @@ export function PersonalDossierPanel({
                     prev === null ? 0 : (prev + 1) % prof.monthlyForecast.length
                   )
                 }
-                className="px-3 py-1.5 rounded-xl btn-imperial font-bold inline-flex items-center gap-1 cursor-pointer"
+                className="px-3 py-1.5 rounded-[3px] btn-imperial font-bold inline-flex items-center gap-1 cursor-pointer"
               >
                 下一月
                 <ChevronRight className="w-3.5 h-3.5" />
@@ -975,12 +975,12 @@ export function PersonalDossierPanel({
                     prev === null ? 0 : (prev - 1 + prof.goldenDecades.length) % prof.goldenDecades.length
                   )
                 }
-                className="px-3 py-1.5 rounded-xl surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] font-bold inline-flex items-center gap-1 cursor-pointer"
+                className="px-3 py-1.5 rounded-[3px] surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] font-bold inline-flex items-center gap-1 cursor-pointer"
               >
                 <ChevronLeft className="w-3.5 h-3.5" />
                 上一步大運
               </button>
-              <span className="font-mono text-[11px] text-[var(--text-muted)]">
+              <span className="font-mono text-[11.5px] text-[var(--text-muted)]">
                 第 {modalDecadeIdx + 1} 步 / 共 {prof.goldenDecades.length} 步大運
               </span>
               <button
@@ -990,7 +990,7 @@ export function PersonalDossierPanel({
                     prev === null ? 0 : (prev + 1) % prof.goldenDecades.length
                   )
                 }
-                className="px-3 py-1.5 rounded-xl btn-imperial font-bold inline-flex items-center gap-1 cursor-pointer"
+                className="px-3 py-1.5 rounded-[3px] btn-imperial font-bold inline-flex items-center gap-1 cursor-pointer"
               >
                 下一步大運
                 <ChevronRight className="w-3.5 h-3.5" />
@@ -1001,21 +1001,21 @@ export function PersonalDossierPanel({
       >
         {modalDecade && (
           <div className="p-5 space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 surface-elevated rounded-xl p-4 border border-[var(--border-subtle)]">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 surface-elevated rounded-[3px] p-4 border border-[var(--border-subtle)]">
               <div className="space-y-1.5 min-w-0">
                 <div className="flex items-center gap-1.5 flex-wrap">
                   {modalDecade.stageLabel && (
-                    <span className="text-[11px] px-2 py-0.5 rounded-full pill-indigo font-bold">
+                    <span className="text-[11.5px] px-2 py-0.5 rounded-full pill-indigo font-bold">
                       {modalDecade.stageLabel}
                     </span>
                   )}
                   {modalDecade.ganTenGod && modalDecade.zhiTenGod && (
-                    <span className="text-[11px] px-2 py-0.5 rounded-full pill-gold font-bold">
+                    <span className="text-[11.5px] px-2 py-0.5 rounded-full pill-gold font-bold">
                       天干{modalDecade.ganTenGod} × 地支{modalDecade.zhiTenGod}
                     </span>
                   )}
                   {modalDecade.natalTrigger && (
-                    <span className="text-[11px] px-2 py-0.5 rounded-full surface-card border border-[var(--border-subtle)] font-semibold tone-gold">
+                    <span className="text-[11.5px] px-2 py-0.5 rounded-full surface-card border border-[var(--border-subtle)] font-semibold tone-gold">
                       {modalDecade.natalTrigger}
                     </span>
                   )}
@@ -1026,7 +1026,7 @@ export function PersonalDossierPanel({
                   </div>
                 )}
               </div>
-              <div className="surface-card rounded-xl px-3.5 py-2 border border-[var(--border-subtle)] text-left sm:text-right shrink-0">
+              <div className="surface-card rounded-[3px] px-3.5 py-2 border border-[var(--border-subtle)] text-left sm:text-right shrink-0">
                 <div className="text-[11.5px] text-[var(--text-muted)]">大運評級</div>
                 <div className="font-mono font-bold text-base tone-cinnabar leading-none mt-0.5 whitespace-nowrap">
                   {modalDecade.score} 分 · {modalDecade.rating}
@@ -1039,13 +1039,13 @@ export function PersonalDossierPanel({
             {(modalDecade.firstFiveYears || modalDecade.lastFiveYears) && (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                 {modalDecade.firstFiveYears && (
-                  <div className="surface-elevated rounded-xl p-3.5 border-l-2 border-[var(--accent-gold)] space-y-1">
+                  <div className="surface-elevated rounded-[3px] p-3.5 border-l-2 border-[var(--accent-gold)] space-y-1">
                     <div className="font-bold tone-gold">① 前五年節奏（天干外顯）</div>
                     <p className="leading-relaxed text-[var(--text-main)]/92">{modalDecade.firstFiveYears}</p>
                   </div>
                 )}
                 {modalDecade.lastFiveYears && (
-                  <div className="surface-elevated rounded-xl p-3.5 border-l-2 border-[#1b664f] space-y-1">
+                  <div className="surface-elevated rounded-[3px] p-3.5 border-l-2 border-[#2f635c] space-y-1">
                     <div className="font-bold tone-jade">② 後五年落實（地支收成）</div>
                     <p className="leading-relaxed text-[var(--text-main)]/92">{modalDecade.lastFiveYears}</p>
                   </div>
@@ -1067,7 +1067,7 @@ export function PersonalDossierPanel({
                 )}
               </div>
               {modalDecade.caution && (
-                <div className="surface-elevated rounded-xl px-3.5 py-2.5 text-[11.5px] leading-relaxed text-[var(--text-muted)]">
+                <div className="surface-elevated rounded-[3px] px-3.5 py-2.5 text-[11.5px] leading-relaxed text-[var(--text-muted)]">
                   {modalDecade.caution}
                 </div>
               )}
@@ -1110,7 +1110,7 @@ function TopicReadingCard({
       : "bg-[var(--accent-cinnabar)]";
 
   return (
-    <article className="surface-card rounded-xl p-5 sm:p-6 space-y-4">
+    <article className="surface-card rounded-[3px] p-5 sm:p-6 space-y-4">
       <div className="flex flex-wrap items-start justify-between gap-3 pb-3.5 border-b border-[var(--border-subtle)]">
         <div className="space-y-1.5">
           <div className="flex items-center gap-2.5 flex-wrap">
@@ -1139,7 +1139,7 @@ function TopicReadingCard({
 
       {/* Classical & Astronomical Basis Citations */}
       {showProSignals && topic.citations.length > 0 && (
-        <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+        <div className="flex flex-wrap items-center gap-1.5 text-[11.5px]">
           <span className="text-[var(--text-muted)] font-medium mr-0.5">原典依據</span>
           {topic.citations.slice(0, 3).map((c) => (
             <span key={c} className="px-2 py-0.5 rounded surface-elevated border border-[var(--border-subtle)] text-xs text-[var(--text-secondary)]">
@@ -1155,7 +1155,7 @@ function TopicReadingCard({
       </div>
 
       {topic.verdict && (
-        <div className="antique-frame rounded-xl px-4 py-2.5 text-[13.5px] font-semibold leading-[1.78] text-[var(--text-main)]">
+        <div className="antique-frame rounded-[3px] px-4 py-2.5 text-[13.5px] font-semibold leading-[1.78] text-[var(--text-main)]">
           <strong className="tone-cinnabar mr-1.5">▸ 客觀結論：</strong>
           {topic.verdict.replace(/^直斷：/, "")}
         </div>
@@ -1166,7 +1166,7 @@ function TopicReadingCard({
         <div
           role="tablist"
           aria-label="專論內容分頁"
-          className="segmented-track inline-flex flex-wrap items-center gap-1 rounded-lg p-1 text-xs"
+          className="segmented-track inline-flex flex-wrap items-center gap-1 rounded-[4px] p-1 text-xs"
         >
           {(
             [
@@ -1245,7 +1245,7 @@ function TopicReadingCard({
                 {topic.deepDossier.derivationSteps.map((ds) => (
                   <div
                     key={ds.step}
-                    className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-1.5"
+                    className="surface-elevated rounded-[3px] p-3.5 border border-[var(--border-subtle)] space-y-1.5"
                   >
                     <div className="flex items-center gap-1.5 text-xs font-bold text-[var(--text-main)]">
                       <span className="font-mono text-xs px-1.5 py-0.5 rounded pill-indigo shrink-0">
@@ -1276,9 +1276,9 @@ function TopicReadingCard({
               {topic.deepDossier.stagedRoadmap.map((st, idx) => (
                 <div
                   key={st.stage}
-                  className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-1.5"
+                  className="surface-elevated rounded-[3px] p-3.5 border border-[var(--border-subtle)] space-y-1.5"
                 >
-                  <div className="flex items-center justify-between gap-2 text-[11px]">
+                  <div className="flex items-center justify-between gap-2 text-[11.5px]">
                     <span className="font-serif-editorial font-bold text-[12.5px] tone-brand">
                       {st.stage}
                     </span>
@@ -1306,17 +1306,17 @@ function TopicReadingCard({
               {topic.deepDossier.realLifeCases.map((rc, i) => (
                 <div
                   key={i}
-                  className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-2 text-[12.5px]"
+                  className="surface-elevated rounded-[3px] p-3.5 border border-[var(--border-subtle)] space-y-2 text-[12.5px]"
                 >
                   <div className="font-serif-editorial font-bold text-[13px] text-[var(--text-main)]">
                     情境 {i + 1}：{rc.scene}
                   </div>
-                  <div className="rounded-lg bg-[var(--bg-card)] px-3 py-2 border-l-2 border-[var(--accent-cinnabar)] space-y-0.5">
-                    <div className="text-[11px] font-bold tone-cinnabar">常不小心落入的慣性</div>
+                  <div className="rounded-[4px] bg-[var(--bg-card)] px-3 py-2 border-l-2 border-[var(--accent-cinnabar)] space-y-0.5">
+                    <div className="text-[11.5px] font-bold tone-cinnabar">常不小心落入的慣性</div>
                     <p className="leading-[1.7] text-[var(--text-secondary)]">{rc.commonTrap}</p>
                   </div>
-                  <div className="rounded-lg bg-[var(--bg-card)] px-3 py-2 border-l-2 border-[var(--accent-jade)] space-y-0.5">
-                    <div className="text-[11px] font-bold tone-jade">更省力的轉念做法</div>
+                  <div className="rounded-[4px] bg-[var(--bg-card)] px-3 py-2 border-l-2 border-[var(--accent-jade)] space-y-0.5">
+                    <div className="text-[11.5px] font-bold tone-jade">更省力的轉念做法</div>
                     <p className="leading-[1.7] text-[var(--text-main)]/92">{rc.betterMove}</p>
                   </div>
                 </div>
@@ -1324,7 +1324,7 @@ function TopicReadingCard({
             </div>
           </div>
 
-          <div className="antique-frame rounded-xl px-4 py-3 text-[13px] leading-[1.8] text-[var(--text-main)]">
+          <div className="antique-frame rounded-[3px] px-4 py-3 text-[13px] leading-[1.8] text-[var(--text-main)]">
             <strong className="tone-brand font-serif-editorial mr-1.5">▸ 一分鐘決策自檢：</strong>
             「{topic.deepDossier.selfCheckQuestion}」
           </div>
@@ -1373,7 +1373,7 @@ function TopicReadingCard({
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
               {topic.actionTips.map((tip, i) => (
-                <div key={i} className="surface-elevated rounded-xl p-3.5 text-[12.5px] leading-[1.75] flex items-start gap-2 border border-[var(--border-subtle)]/80">
+                <div key={i} className="surface-elevated rounded-[3px] p-3.5 text-[12.5px] leading-[1.75] flex items-start gap-2 border border-[var(--border-subtle)]/80">
                   <CheckCircle2 className="w-3.5 h-3.5 tone-jade shrink-0 mt-1" />
                   <span>{tip}</span>
                 </div>
@@ -1399,7 +1399,7 @@ function TopicReadingCard({
               <button
                 type="button"
                 onClick={() => onSelectTopic(prevTopic.key)}
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)]/45 font-semibold text-[var(--text-main)] cursor-pointer transition-colors"
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-[4px] surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)]/45 font-semibold text-[var(--text-main)] cursor-pointer transition-colors"
               >
                 <ChevronLeft className="w-3.5 h-3.5" />
                 上一專論：{prevTopic.label}
@@ -1409,7 +1409,7 @@ function TopicReadingCard({
               <button
                 type="button"
                 onClick={() => onNavigate("overview")}
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer transition-colors"
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-[4px] text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer transition-colors"
               >
                 返回全盤總論
               </button>
@@ -1419,7 +1419,7 @@ function TopicReadingCard({
             <button
               type="button"
               onClick={() => onSelectTopic(nextTopic.key)}
-              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)]/45 font-semibold tone-brand cursor-pointer transition-colors"
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-[4px] surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)]/45 font-semibold tone-brand cursor-pointer transition-colors"
             >
               下一專論：{nextTopic.label}
               <ChevronRight className="w-3.5 h-3.5" />
