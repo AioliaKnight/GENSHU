@@ -2,6 +2,10 @@
 
 > Active recent releases (`v12.230`–latest). Older historical releases are preserved in [`docs/archive/CHANGELOG_ARCHIVE.md`](./docs/archive/CHANGELOG_ARCHIVE.md).
 
+## [12.274.0] - 2026-12-21
+### Added
+- **塔羅牌專業印刷與數位雙軌規格架構 (`docs/TAROT_PRINT_SPEC.md`, `scripts/prepare-tarot-print.py`, `print-masters/tarot/`)**：確立國際標準塔羅尺寸規範（成品 `70×120 mm`／四邊出血 `3 mm` → `76×126 mm` @ `300 DPI` `898×1488 px`／安全邊界內縮 `4 mm` → `62×112 mm` `732×1323 px`／刀模圓角 `R=3.5 mm` 參考不預切），並提供自動產生印前母版、三色檢核校樣圖（Bleed／Trim／Safe）與網頁 Trim 裁切檔（`900×1539 px`、`1:1.7100`）之可重複執行管線。
+
 ## [12.273.0] - 2026-12-21
 ### Fixed
 - **統一全站抽牌與牌典容器比例至 `1:1.71` (`globals.css`, `TarotSpreadTable.tsx`, `DailyTarotCard.tsx`, `AtlasView.tsx`, `TarotDeckAtlasModal.tsx`, `TarotCardInspector.tsx`, `TarotPanel.tsx`, `cards/[cardId]/page.tsx`)**：修正 `.tarot-flip-inner` 舊 `2:3` 比例裁切 `card-back.png`（`900×1539`, `1:1.71`）上下雙金邊框與每日翻牌高度跳動問題，統一翻牌正反面、補牌建議位、本命靈魂牌／年度牌、78 張牌典列表與單牌頁為 `aspect-[100/171]`；所有 `800×1200`（`2:3`）無邊框正面牌畫改用 `object-contain` 搭配 `#0e0d0b` 曜石底襯，完整保留原畫左右構圖不裁邊。
