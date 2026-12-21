@@ -41,7 +41,9 @@ src/features/tarot/
 ├── components/                   # 獨立擴充互動元件
 │   ├── TarotMascotCompanion.tsx  # 三靈獸伴讀小劇場（同步主站靈獸與五分頁情境）
 │   ├── CustomSpreadStudio.tsx    # 自訂 1–7 牌位牌陣工坊（範本、持久化、抽牌與一鍵存日誌）
-│   └── QuickYesNoOracleCard.tsx  # 是非直覺快問單牌占卜（極性印記、應期、陰影提醒）
+│   ├── QuickYesNoOracleCard.tsx  # 是非直覺快問單牌占卜（極性印記、應期、陰影提醒）
+│   ├── PhysicalReadingLoggerPanel.tsx # 實體牌手動錄入面板（78 張搜尋、正逆位、實體牌組標籤）
+│   └── FreeformTabletopStudio.tsx # 自由桌面直覺抽牌（逐張抽牌、一鍵抽補牌、整桌存日誌）
 │   └── SettingsDrawer.tsx        # 偏好設定、Supabase Auth（Google/Apple/Email）、法務直達與兩段清除本機資料
 └── app/
     ├── standaloneConfig.ts       # 子品牌常數、Icon 路徑與 Capacitor 打包配置

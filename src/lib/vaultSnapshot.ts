@@ -34,6 +34,7 @@ export const VAULT_EXTENDED_STATIC_KEYS = [
   "genshu_living_chart_pwa_reminder_v1",
   "genshu_nscm_v8_bandit_v1",
   "genshu_facial_scan_latest_v1",
+  "genshu_active_mascot_v1",
 ] as const;
 
 const CORE_KEY_SET = new Set<string>(Object.values(STORAGE_KEYS));
@@ -43,10 +44,20 @@ export function isAllowedCoreVaultKey(key: string): key is StorageKeyValue {
   return CORE_KEY_SET.has(key);
 }
 
+const EPHEMERAL_TAROT_SESSION_KEYS = new Set<string>([
+  "genshu_tarot_splash_seen_v1",
+  "genshu_tarot_parent_host_v1",
+]);
+
 export function isAllowedExtendedVaultKey(key: string): boolean {
   if (EXTENDED_KEY_SET.has(key)) return true;
   if (key.length > 96) return false;
-  return key.startsWith("genshu_living_chart_") || key.startsWith("genshu_daily_ema_");
+  if (EPHEMERAL_TAROT_SESSION_KEYS.has(key)) return false;
+  return (
+    key.startsWith("genshu_living_chart_") ||
+    key.startsWith("genshu_daily_ema_") ||
+    key.startsWith("genshu_tarot_")
+  );
 }
 
 export interface MingliVaultSnapshot {

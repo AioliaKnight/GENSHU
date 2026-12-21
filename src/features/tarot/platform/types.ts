@@ -69,6 +69,8 @@ export interface TarotJournalEntry {
   cards: TarotJournalCardSnapshot[];
   note: string;
   verifiedStatus?: "pending" | "resonated" | "shifted";
+  source?: "digital" | "physical";
+  deckName?: string;
 }
 
 export interface TarotHostBridge {

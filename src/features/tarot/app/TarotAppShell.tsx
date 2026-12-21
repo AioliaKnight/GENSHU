@@ -5,6 +5,7 @@ import { TarotProvider, useTarotApp } from "./TarotProvider";
 import { AppSwitcherMenu } from "./AppSwitcherMenu";
 import { TarotMascotCompanion } from "../components/TarotMascotCompanion";
 import { CustomSpreadStudio } from "../components/CustomSpreadStudio";
+import { FreeformTabletopStudio } from "../components/FreeformTabletopStudio";
 import { TAROT_APP_CONFIG } from "./standaloneConfig";
 import { TarotLogo } from "../brand/TarotLogo";
 import { TarotSplashLoader } from "../brand/TarotSplashLoader";
@@ -36,6 +37,7 @@ import {
   NotebookPen,
   Settings,
   SlidersHorizontal,
+  Sparkles,
   Sun,
   Volume2,
   VolumeX,
@@ -79,7 +81,7 @@ function TarotAppShellInner() {
   const { session, refresh: refreshAuthSession } = useAuthSession();
   const [accountDialogOpen, setAccountDialogOpen] = useState(false);
   const [avatarBroken, setAvatarBroken] = useState(false);
-  const [divinationMode, setDivinationMode] = useState<"classic" | "custom">("classic");
+  const [divinationMode, setDivinationMode] = useState<"classic" | "custom" | "freeform">("classic");
 
   useEffect(() => {
     platform.hideNativeSplash().catch(() => {});
@@ -431,11 +433,27 @@ function TarotAppShellInner() {
                   <SlidersHorizontal className="w-3.5 h-3.5" />
                   自訂牌陣工坊
                 </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={divinationMode === "freeform"}
+                  onClick={() => setDivinationMode("freeform")}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[13px] font-medium transition-colors touch-manipulation ${
+                    divinationMode === "freeform"
+                      ? "bg-[#284664] text-[#f7f2e8] border border-[#c9a66b]/45"
+                      : "text-[var(--text-secondary)] hover:text-[var(--text-main)] border border-transparent"
+                  }`}
+                >
+                  <Sparkles className="w-3.5 h-3.5" />
+                  自由桌面
+                </button>
               </div>
-              <span className="hidden sm:inline text-[12px] text-[var(--text-muted)]">
+              <span className="hidden lg:inline text-[12px] text-[var(--text-muted)]">
                 {divinationMode === "classic"
                   ? "內建單牌至塞爾特十字 10 組經典牌陣與星盤共振"
-                  : "自由編排 1–7 牌位，抽牌結果可一鍵寫入占卜日誌"}
+                  : divinationMode === "custom"
+                  ? "自由編排 1–7 牌位，抽牌結果可一鍵寫入占卜日誌"
+                  : "不設固定牌位，逐張直覺抽牌並隨時追加補牌"}
               </span>
             </div>
 
@@ -455,8 +473,10 @@ function TarotAppShellInner() {
                 onConsumePreset={consumeQuickStartPreset}
                 onReadingComplete={handleReadingComplete}
               />
-            ) : (
+            ) : divinationMode === "custom" ? (
               <CustomSpreadStudio />
+            ) : (
+              <FreeformTabletopStudio />
             )}
           </div>
         )}

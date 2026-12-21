@@ -49,6 +49,39 @@ const SUIT_TABS: Array<{ id: "all" | TarotSuit; label: string }> = [
 ];
 
 const ELEMENT_FILTERS = ["全部", "火", "水", "風", "土"] as const;
+
+type RankFilter = "all" | "ace" | "pip" | "court";
+const RANK_FILTERS: Array<{ id: RankFilter; label: string }> = [
+  { id: "all", label: "全部階層" },
+  { id: "ace", label: "Ace 起點" },
+  { id: "pip", label: "2–10 數字牌" },
+  { id: "court", label: "宮廷牌（侍／騎／后／王）" },
+];
+
+const POLARITY_FILTERS: Array<{ id: "all" | TarotYesNoPolarity; label: string }> = [
+  { id: "all", label: "全極性" },
+  { id: "yes", label: "偏向「是」" },
+  { id: "maybe", label: "視條件／保留" },
+  { id: "no", label: "偏向「否」" },
+];
+
+const SYMBOL_MOTIFS: Array<{ id: string; label: string; keywords: string[] }> = [
+  { id: "sun", label: "太陽與光", keywords: ["太陽", "陽光", "光芒", "向日葵", "晨曦"] },
+  { id: "moon", label: "月亮與星", keywords: ["月", "星", "夜空", "新月", "滿月"] },
+  { id: "water", label: "水域河流", keywords: ["水", "河", "海", "泉", "湖", "浪", "杯"] },
+  { id: "mountain", label: "山巒道路", keywords: ["山", "懸崖", "道路", "峰", "石"] },
+  { id: "crown", label: "王冠權柄", keywords: ["冠", "寶座", "王座", "權杖", "寶劍"] },
+  { id: "pillar", label: "城牆與柱", keywords: ["柱", "城", "門", "塔", "教堂", "拱門"] },
+  { id: "flora", label: "花草果實", keywords: ["花", "玫瑰", "百合", "樹", "果", "藤", "麥"] },
+  { id: "steed", label: "白馬飛鳥", keywords: ["馬", "鳥", "鷹", "獅", "狗", "蝴蝶", "翼"] },
+];
+
+function getCardRankGroup(card: TarotCardDef): Exclude<RankFilter, "all"> | "major" {
+  if (card.suit === "major") return "major";
+  if (card.number === 1) return "ace";
+  if (card.number >= 11) return "court";
+  return "pip";
+}
 type ElementFilter = (typeof ELEMENT_FILTERS)[number];
 
 function getRelatedCards(card: TarotCardDef): {
@@ -513,6 +546,10 @@ export function AtlasView() {
   const [suitFilter, setSuitFilter] = useState<"all" | TarotSuit>("all");
   const [elementFilter, setElementFilter] = useState<ElementFilter>("全部");
   const [favoritesOnly, setFavoritesOnly] = useState(false);
+  const [showSymbolBrowser, setShowSymbolBrowser] = useState(false);
+  const [polarityFilter, setPolarityFilter] = useState<"all" | TarotYesNoPolarity>("all");
+  const [rankFilter, setRankFilter] = useState<RankFilter>("all");
+  const [symbolMotifId, setSymbolMotifId] = useState<string>("all");
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
   const [selectedId, setSelectedId] = useState("major-0");
   const [previewReversed, setPreviewReversed] = useState(false);
@@ -596,12 +633,36 @@ export function AtlasView() {
     }
   }, [selectedId, mobileSheetOpen]);
 
+  const activeAdvancedFilterCount =
+    (polarityFilter !== "all" ? 1 : 0) +
+    (rankFilter !== "all" ? 1 : 0) +
+    (symbolMotifId !== "all" ? 1 : 0);
+
   const filteredCards = useMemo(() => {
     const q = query.trim().toLowerCase();
+    const motif = SYMBOL_MOTIFS.find((m) => m.id === symbolMotifId);
     return TAROT_78_DECK.filter((c) => {
       if (favoritesOnly && !favoriteCardIds.includes(c.id)) return false;
       if (suitFilter !== "all" && c.suit !== suitFilter) return false;
       if (elementFilter !== "全部" && c.element !== elementFilter) return false;
+      if (polarityFilter !== "all") {
+        const yn = getTarotYesNoTiming(c.id);
+        if (!yn || yn.yesNo !== polarityFilter) return false;
+      }
+      if (rankFilter !== "all") {
+        if (getCardRankGroup(c) !== rankFilter) return false;
+      }
+      if (motif) {
+        const sym = getTarotVisualSymbolism(c, false);
+        const corpus = [
+          c.name,
+          c.astro,
+          sym.palette,
+          sym.keyMotifs,
+          ...(sym.motifTags || []),
+        ].join(" ");
+        if (!motif.keywords.some((kw) => corpus.includes(kw))) return false;
+      }
       if (!q) return true;
       return (
         c.name.toLowerCase().includes(q) ||
@@ -614,7 +675,7 @@ export function AtlasView() {
         (personalNotes[c.id] || "").toLowerCase().includes(q)
       );
     });
-  }, [query, suitFilter, elementFilter, favoritesOnly, favoriteCardIds, personalNotes]);
+  }, [query, suitFilter, elementFilter, favoritesOnly, favoriteCardIds, personalNotes, polarityFilter, rankFilter, symbolMotifId]);
 
   const activeCard = useMemo(
     () =>
@@ -819,6 +880,19 @@ export function AtlasView() {
               />
               收藏（{favoriteCardIds.length}）
             </button>
+
+            <button
+              type="button"
+              onClick={() => setShowSymbolBrowser((v) => !v)}
+              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[12px] font-medium whitespace-nowrap border transition-colors touch-manipulation ${
+                showSymbolBrowser || activeAdvancedFilterCount > 0
+                  ? "border-[#c9a66b]/65 bg-[#284664] text-[#f7f2e8]"
+                  : "border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
+              }`}
+            >
+              <Compass className="w-3 h-3" />
+              符號與對應{activeAdvancedFilterCount > 0 ? `（${activeAdvancedFilterCount}）` : ""}
+            </button>
           </div>
 
           <div className="flex items-center gap-2 ml-auto">
@@ -839,6 +913,95 @@ export function AtlasView() {
             </button>
           </div>
         </div>
+
+        {/* Row 4: Expandable Symbol, Numerology Rank & Polarity Correspondence Browser */}
+        {showSymbolBrowser && (
+          <div className="pt-2.5 mt-1 border-t border-[var(--border-subtle)] space-y-2.5">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="text-[11.5px] font-semibold text-[var(--text-muted)] mr-1">
+                正位極性：
+              </span>
+              {POLARITY_FILTERS.map((p) => (
+                <button
+                  key={p.id}
+                  type="button"
+                  onClick={() => setPolarityFilter(p.id)}
+                  className={`px-2.5 py-1 rounded-lg text-[11.5px] font-medium border transition-colors touch-manipulation ${
+                    polarityFilter === p.id
+                      ? "bg-[#284664] text-[#f7f2e8] border-[#c9a66b]/55"
+                      : "bg-[var(--bg-reading-well)] text-[var(--text-secondary)] border-[var(--border-subtle)]"
+                  }`}
+                >
+                  {p.label}
+                </button>
+              ))}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="text-[11.5px] font-semibold text-[var(--text-muted)] mr-1">
+                數字階層：
+              </span>
+              {RANK_FILTERS.map((r) => (
+                <button
+                  key={r.id}
+                  type="button"
+                  onClick={() => setRankFilter(r.id)}
+                  className={`px-2.5 py-1 rounded-lg text-[11.5px] font-medium border transition-colors touch-manipulation ${
+                    rankFilter === r.id
+                      ? "bg-[#284664] text-[#f7f2e8] border-[#c9a66b]/55"
+                      : "bg-[var(--bg-reading-well)] text-[var(--text-secondary)] border-[var(--border-subtle)]"
+                  }`}
+                >
+                  {r.label}
+                </button>
+              ))}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="text-[11.5px] font-semibold text-[var(--text-muted)] mr-1">
+                共通象徵：
+              </span>
+              <button
+                type="button"
+                onClick={() => setSymbolMotifId("all")}
+                className={`px-2.5 py-1 rounded-lg text-[11.5px] font-medium border transition-colors touch-manipulation ${
+                  symbolMotifId === "all"
+                    ? "bg-[#284664] text-[#f7f2e8] border-[#c9a66b]/55"
+                    : "bg-[var(--bg-reading-well)] text-[var(--text-secondary)] border-[var(--border-subtle)]"
+                }`}
+              >
+                全部意象
+              </button>
+              {SYMBOL_MOTIFS.map((m) => (
+                <button
+                  key={m.id}
+                  type="button"
+                  onClick={() => setSymbolMotifId(m.id)}
+                  className={`px-2.5 py-1 rounded-lg text-[11.5px] font-medium border transition-colors touch-manipulation ${
+                    symbolMotifId === m.id
+                      ? "bg-[#284664] text-[#f7f2e8] border-[#c9a66b]/55"
+                      : "bg-[var(--bg-reading-well)] text-[var(--text-secondary)] border-[var(--border-subtle)]"
+                  }`}
+                >
+                  {m.label}
+                </button>
+              ))}
+              {activeAdvancedFilterCount > 0 && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setPolarityFilter("all");
+                    setRankFilter("all");
+                    setSymbolMotifId("all");
+                  }}
+                  className="ml-auto text-[11.5px] font-medium text-[var(--accent-cinnabar)] hover:underline"
+                >
+                  清除對應篩選
+                </button>
+              )}
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Main Content: Natural-Scroll Card Collection (Mobile) + Sticky Split Inspector (Desktop lg+) */}

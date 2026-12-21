@@ -1,5 +1,22 @@
 # Changelog
 
+## [v12.232] - 2026-12-21
+### Added & Improved
+- **GENSHU | TAROT 標竿對齊三大旗艦體驗升級**：
+  - **自由桌面直覺抽牌（`FreeformTabletopStudio.tsx`、`TarotAppShell.tsx`）**：於占卜分頁擴充為三模式切換（經典 10 大牌陣／自訂牌陣工坊／自由桌面），支援不設牌位限制逐張抽牌、點牌翻開或抽即翻開、任一張牌一鍵抽補牌（Clarifier）、自訂牌位標籤與整桌寫入日誌。
+  - **日誌 12 週練習熱度日曆與五大牌系分布（`JournalView.tsx`）**：新增近 84 天靜心練習熱度格（支援點擊有紀錄日期即時篩選當日占卜）以及大牌／權杖／聖杯／寶劍／錢幣五大牌系張數統計。
+  - **牌典共通象徵符號、數字階層與是非極性索引（`AtlasView.tsx`）**：新增可收合「符號與對應」篩選列，支援依正位是非極性（是／視條件／否）、數字階層（Ace／2–10 數字牌／宮廷牌）與八大原典視覺母題（太陽、月亮、水域、山巒、王冠、城牆、花草、白馬飛鳥）跨 78 張牌橫向探索（`SW v68`）。
+
+## [v12.231] - 2026-12-21
+### Fixed & Optimized
+- **根治兩項隱藏架構缺陷並強化跨平台與雲端同步一致性**：
+  - **補齊雲端備份涵蓋獨立塔羅 APP 全量資料（`src/lib/vaultSnapshot.ts`）**：將 `genshu_tarot_*`（排除一次性啟動頁／母站旗標）與 `genshu_active_mascot_v1` 納入 `isAllowedExtendedVaultKey` 白名單，使 Supabase 雲端備份與本機 Vault 快照能完整同步塔羅日誌、收藏、牌典筆記、自訂牌陣、SRS 記憶進度、成就與連續打卡天數。
+  - **修復牌典筆記成就統計長期歸零問題（`src/features/tarot/core/achievements.ts`）**：將 `countSavedCardNotes()` 鍵名由舊名 `genshu_tarot_card_notes_v1` 修正為 `AtlasView` 實際寫入的 `genshu_tarot_atlas_notes_v1`（並相容合併舊鍵）。
+  - **補齊 Capacitor 原生持久化與完整重置覆蓋（`CustomSpreadStudio.tsx`、`SettingsDrawer.tsx`）**：將自訂牌陣改由 `platform.getItem/setItem` 存取以相容 `@capacitor/preferences`，並於設定抽屜重置清單補入 `genshu_tarot_custom_spreads_v1` 與 `genshu_tarot_mascot_collapsed_v1`。
+- **升級占卜日誌為實體牌錄入與週期鏡像儀表板（`PhysicalReadingLoggerPanel.tsx`、`JournalView.tsx`、`platform/types.ts`）**：
+  - 新增「錄入實體牌占卜」快捷表單，支援搜尋 78 張牌、正逆位切換、牌位命名與實體牌組標籤（1909 偉特／托特／馬賽／自訂），並同步納入統計與 Markdown 匯出。
+  - 新增「全期／近 7 天／近 30 天／近 90 天」鏡像復盤週期切換，以及「同局反覆共現組合（Pair Co-occurrence）」雙牌共振分析（`SW v67`）。
+
 ## [v12.230] - 2026-12-21
 ### Added & Improved
 - **GENSHU | TAROT 獨立塔羅 APP 三大進階功能擴充（參考開源標竿專案補齊核心工作流）**：

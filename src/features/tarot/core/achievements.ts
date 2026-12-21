@@ -137,12 +137,19 @@ export function saveAchievementState(state: AchievementProgressState): void {
 export function countSavedCardNotes(): number {
   if (typeof window === "undefined") return 0;
   try {
-    const raw = window.localStorage.getItem("genshu_tarot_card_notes_v1");
-    if (!raw) return 0;
-    const parsed = JSON.parse(raw) as Record<string, string>;
-    if (!parsed || typeof parsed !== "object") return 0;
-    return Object.values(parsed).filter((v) => typeof v === "string" && v.trim().length > 0)
-      .length;
+    const notedCardIds = new Set<string>();
+    for (const key of ["genshu_tarot_atlas_notes_v1", "genshu_tarot_card_notes_v1"]) {
+      const raw = window.localStorage.getItem(key);
+      if (!raw) continue;
+      const parsed = JSON.parse(raw) as Record<string, string>;
+      if (!parsed || typeof parsed !== "object") continue;
+      for (const [cardId, text] of Object.entries(parsed)) {
+        if (typeof text === "string" && text.trim().length > 0) {
+          notedCardIds.add(cardId);
+        }
+      }
+    }
+    return notedCardIds.size;
   } catch {
     return 0;
   }

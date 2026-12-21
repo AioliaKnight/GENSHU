@@ -2,12 +2,16 @@
 
 import React, { useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
-import { MAJOR_ARCANA, getTarotArtworkPath } from "../core";
+import { MAJOR_ARCANA, TAROT_78_DECK, getTarotArtworkPath } from "../core";
 import { useTarotApp } from "../app/TarotProvider";
+import { PhysicalReadingLoggerPanel } from "../components/PhysicalReadingLoggerPanel";
 import type { TarotJournalEntry } from "../platform/types";
 import {
+  BookMarked,
+  CalendarDays,
   Download,
   FileText,
+  Link2,
   NotebookPen,
   Repeat,
   Search,
@@ -18,8 +22,26 @@ import {
 } from "lucide-react";
 
 const MAJOR_ID_SET = new Set(MAJOR_ARCANA.map((c) => c.id));
+const CARD_SUIT_MAP = new Map(TAROT_78_DECK.map((c) => [c.id, c.suit]));
+
+function toLocalDateKey(dateInput: string | Date): string {
+  const d = typeof dateInput === "string" ? new Date(dateInput) : dateInput;
+  if (Number.isNaN(d.getTime())) return "";
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
 
 type StatusFilter = "all" | NonNullable<TarotJournalEntry["verifiedStatus"]>;
+type MirrorWindow = "all" | "7d" | "30d" | "90d";
+
+const MIRROR_WINDOWS: Array<{ id: MirrorWindow; label: string; days: number | null }> = [
+  { id: "all", label: "全期", days: null },
+  { id: "7d", label: "近 7 天", days: 7 },
+  { id: "30d", label: "近 30 天", days: 30 },
+  { id: "90d", label: "近 90 天", days: 90 },
+];
 
 const STATUS_LABELS: Record<
   NonNullable<TarotJournalEntry["verifiedStatus"]>,
@@ -43,6 +65,9 @@ export function JournalView() {
 
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
+  const [mirrorWindow, setMirrorWindow] = useState<MirrorWindow>("all");
+  const [showPhysicalLogger, setShowPhysicalLogger] = useState(false);
+  const [selectedDateKey, setSelectedDateKey] = useState<string | null>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [draftNote, setDraftNote] = useState("");
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
@@ -51,6 +76,9 @@ export function JournalView() {
   const filteredJournal = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return journal.filter((entry) => {
+      if (selectedDateKey && toLocalDateKey(entry.createdAt) !== selectedDateKey) {
+        return false;
+      }
       const st = entry.verifiedStatus || "pending";
       if (statusFilter !== "all" && st !== statusFilter) return false;
       if (!q) return true;
@@ -65,26 +93,95 @@ export function JournalView() {
         )
       );
     });
-  }, [journal, searchQuery, statusFilter]);
+  }, [journal, searchQuery, statusFilter, selectedDateKey]);
+
+  const windowedJournal = useMemo(() => {
+    const cfg = MIRROR_WINDOWS.find((w) => w.id === mirrorWindow);
+    if (!cfg?.days) return journal;
+    const cutoff = Date.now() - cfg.days * 86400 * 1000;
+    return journal.filter((entry) => {
+      const ts = new Date(entry.createdAt).getTime();
+      return Number.isFinite(ts) && ts >= cutoff;
+    });
+  }, [journal, mirrorWindow]);
+
+  const heatmapData = useMemo(() => {
+    const countsByDay: Record<string, number> = {};
+    journal.forEach((entry) => {
+      const k = toLocalDateKey(entry.createdAt);
+      if (k) countsByDay[k] = (countsByDay[k] || 0) + 1;
+    });
+    const days: Array<{ key: string; label: string; count: number }> = [];
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    for (let offset = 83; offset >= 0; offset -= 1) {
+      const d = new Date(today.getTime() - offset * 86400 * 1000);
+      const key = toLocalDateKey(d);
+      days.push({
+        key,
+        label: `${d.getMonth() + 1}/${d.getDate()}`,
+        count: countsByDay[key] || 0,
+      });
+    }
+    const activeDays = days.filter((d) => d.count > 0).length;
+    return { days, activeDays };
+  }, [journal]);
 
   const stats = useMemo(() => {
     const elementCounts: Record<string, number> = { 火: 0, 水: 0, 風: 0, 土: 0 };
+    const suitCounts: Record<string, number> = {
+      major: 0,
+      wands: 0,
+      cups: 0,
+      swords: 0,
+      pentacles: 0,
+    };
     const cardFreq: Record<string, { name: string; count: number }> = {};
+    const pairFreq: Record<
+      string,
+      { aId: string; aName: string; bId: string; bName: string; count: number }
+    > = {};
     let totalCards = 0;
     let reversedCards = 0;
     let majorCards = 0;
+    let physicalCount = 0;
 
-    journal.forEach((entry) => {
+    windowedJournal.forEach((entry) => {
+      if (entry.source === "physical") physicalCount += 1;
       entry.cards.forEach((c) => {
         totalCards += 1;
         if (c.reversed) reversedCards += 1;
         if (MAJOR_ID_SET.has(c.cardId)) majorCards += 1;
         if (c.element in elementCounts) elementCounts[c.element] += 1;
+        const sKey = CARD_SUIT_MAP.get(c.cardId);
+        if (sKey && sKey in suitCounts) suitCounts[sKey] += 1;
         if (!cardFreq[c.cardId]) {
           cardFreq[c.cardId] = { name: c.name, count: 0 };
         }
         cardFreq[c.cardId].count += 1;
       });
+
+      // Distinct pair co-occurrence within the same reading
+      const uniqueInReading = Array.from(
+        new Map(entry.cards.map((c) => [c.cardId, c])).values()
+      ).sort((a, b) => a.cardId.localeCompare(b.cardId));
+      for (let i = 0; i < uniqueInReading.length; i += 1) {
+        for (let j = i + 1; j < uniqueInReading.length; j += 1) {
+          const a = uniqueInReading[i];
+          const b = uniqueInReading[j];
+          const key = `${a.cardId}::${b.cardId}`;
+          if (!pairFreq[key]) {
+            pairFreq[key] = {
+              aId: a.cardId,
+              aName: a.name,
+              bId: b.cardId,
+              bName: b.name,
+              count: 0,
+            };
+          }
+          pairFreq[key].count += 1;
+        }
+      }
     });
 
     const minorCards = totalCards - majorCards;
@@ -94,19 +191,27 @@ export function JournalView() {
     const sortedCards = Object.entries(cardFreq).sort((a, b) => b[1].count - a[1].count);
     const topCards = sortedCards.slice(0, 4);
     const stalkerCards = sortedCards.filter(([, info]) => info.count >= 2).slice(0, 6);
+    const pairCombos = Object.values(pairFreq)
+      .filter((p) => p.count >= 2)
+      .sort((a, b) => b.count - a.count)
+      .slice(0, 4);
 
     return {
       elementCounts,
+      suitCounts,
       topCards,
       stalkerCards,
+      pairCombos,
       totalCards,
       reversedCards,
       majorCards,
       minorCards,
       majorPct,
       reversedPct,
+      physicalCount,
+      readingCount: windowedJournal.length,
     };
-  }, [journal]);
+  }, [windowedJournal]);
 
   const handleExportJson = () => {
     const blob = new Blob(
@@ -148,7 +253,7 @@ export function JournalView() {
       return [
         `## ${index + 1}. ${entry.question}`,
         `- 時間：${dt}`,
-        `- 牌陣：${entry.spreadName}`,
+        `- 牌陣：${entry.spreadName}${entry.source === "physical" ? `（實體牌：${entry.deckName || "自訂牌組"}）` : ""}`,
         `- 驗證狀態：${statusLabel}`,
         "- 牌面明細：",
         cardsMd,
@@ -230,6 +335,18 @@ export function JournalView() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setShowPhysicalLogger((prev) => !prev)}
+              className={`inline-flex items-center justify-center gap-1.5 px-3 min-h-[40px] rounded-xl text-[13px] font-medium border transition-colors touch-manipulation ${
+                showPhysicalLogger
+                  ? "border-[#b04038]/55 bg-[#b04038]/12 text-[#b04038]"
+                  : "border-[var(--border-strong)] bg-[var(--bg-card-elevated)] text-[var(--text-main)] hover:border-[var(--accent-starlight)]"
+              }`}
+            >
+              <BookMarked className="w-3.5 h-3.5" />
+              錄入實體牌
+            </button>
             <button
               type="button"
               onClick={handleExportMarkdown}
@@ -320,9 +437,39 @@ export function JournalView() {
         )}
       </div>
 
+      {showPhysicalLogger && (
+        <PhysicalReadingLoggerPanel onClose={() => setShowPhysicalLogger(false)} />
+      )}
+
       {/* Stats & Pattern Analytics Strip */}
-      {stats.totalCards > 0 && (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+      {journal.length > 0 && (
+        <div className="space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 px-1">
+            <div className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-[var(--text-secondary)]">
+              <CalendarDays className="w-3.5 h-3.5 text-[var(--accent-starlight)]" />
+              鏡像復盤週期（{stats.readingCount} 筆 · {stats.totalCards} 張牌
+              {stats.physicalCount > 0 ? ` · 含 ${stats.physicalCount} 筆實體牌` : ""}）
+            </div>
+            <div className="inline-flex items-center gap-1 rounded-xl bg-[var(--bg-card)] p-1 border border-[var(--border-subtle)]">
+              {MIRROR_WINDOWS.map((win) => (
+                <button
+                  key={win.id}
+                  type="button"
+                  onClick={() => setMirrorWindow(win.id)}
+                  className={`px-2.5 py-1 rounded-lg text-[12px] font-medium transition-colors touch-manipulation ${
+                    mirrorWindow === win.id
+                      ? "bg-[#284664] text-[#f7f2e8]"
+                      : "text-[var(--text-secondary)] hover:text-[var(--text-main)]"
+                  }`}
+                >
+                  {win.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {stats.totalCards > 0 && (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           <div className="surface-card rounded-2xl p-4 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="text-[13px] font-semibold text-[var(--text-main)]">
@@ -354,6 +501,24 @@ export function JournalView() {
                   </div>
                 );
               })}
+            </div>
+            <div className="flex flex-wrap items-center gap-1.5 pt-1 text-[11.5px] text-[var(--text-secondary)] tabular-nums">
+              {(
+                [
+                  { id: "major", label: "大牌" },
+                  { id: "wands", label: "權杖" },
+                  { id: "cups", label: "聖杯" },
+                  { id: "swords", label: "寶劍" },
+                  { id: "pentacles", label: "錢幣" },
+                ] as const
+              ).map((s) => (
+                <span
+                  key={s.id}
+                  className="px-2 py-0.5 rounded-md bg-[var(--bg-reading-well)] border border-[var(--border-subtle)]"
+                >
+                  {s.label} {stats.suitCounts[s.id]}
+                </span>
+              ))}
             </div>
           </div>
 
@@ -408,6 +573,94 @@ export function JournalView() {
                 }
               )}
             </div>
+
+            {stats.pairCombos.length > 0 && (
+              <div className="pt-2.5 border-t border-[var(--border-subtle)] space-y-2">
+                <div className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[var(--text-secondary)]">
+                  <Link2 className="w-3.5 h-3.5 text-[#c9a66b]" />
+                  同局反覆共現組合（雙牌共振）
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {stats.pairCombos.map((pair) => (
+                    <div
+                      key={`${pair.aId}-${pair.bId}`}
+                      className="inline-flex items-center gap-1 rounded-lg bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] px-2 py-1 text-[12px]"
+                    >
+                      <button
+                        type="button"
+                        onClick={() => openAtlasCard(pair.aId)}
+                        className="font-medium text-[var(--text-main)] hover:text-[var(--accent-starlight)] hover:underline"
+                      >
+                        {pair.aName}
+                      </button>
+                      <span className="text-[var(--text-muted)]">×</span>
+                      <button
+                        type="button"
+                        onClick={() => openAtlasCard(pair.bId)}
+                        className="font-medium text-[var(--text-main)] hover:text-[var(--accent-starlight)] hover:underline"
+                      >
+                        {pair.bName}
+                      </button>
+                      <span className="ml-0.5 text-[11px] font-semibold tabular-nums text-[#284664] bg-[#c9a66b]/20 px-1.5 py-0.2 rounded">
+                        {pair.count} 次
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+          )}
+
+          {/* 12-Week (84-Day) Practice Heatmap Calendar */}
+          <div className="surface-card rounded-2xl p-4 space-y-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="text-[12.5px] font-semibold text-[var(--text-main)]">
+                近 12 週練習熱度日曆（活躍 {heatmapData.activeDays} 天）
+              </div>
+              <div className="flex items-center gap-2 text-[11.5px] text-[var(--text-muted)]">
+                {selectedDateKey ? (
+                  <button
+                    type="button"
+                    onClick={() => setSelectedDateKey(null)}
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#284664] text-[#f7f2e8] font-medium"
+                  >
+                    篩選日期：{selectedDateKey} ×
+                  </button>
+                ) : (
+                  <span>點擊有紀錄的日期可快速篩選</span>
+                )}
+              </div>
+            </div>
+            <div className="grid grid-cols-12 sm:grid-cols-21 md:grid-cols-28 gap-1">
+              {heatmapData.days.map((d) => {
+                const isSelected = selectedDateKey === d.key;
+                const intensityClass =
+                  d.count === 0
+                    ? "bg-[var(--bg-reading-well)] border-[var(--border-subtle)]"
+                    : d.count === 1
+                    ? "bg-[#284664]/45 border-[#284664]/50"
+                    : d.count === 2
+                    ? "bg-[#284664]/78 border-[#c9a66b]/50"
+                    : "bg-[#284664] border-[#c9a66b]";
+                return (
+                  <button
+                    key={d.key}
+                    type="button"
+                    disabled={d.count === 0}
+                    onClick={() =>
+                      setSelectedDateKey((prev) => (prev === d.key ? null : d.key))
+                    }
+                    title={`${d.key}：${d.count} 筆占卜`}
+                    aria-label={`${d.key}，共 ${d.count} 筆占卜`}
+                    className={`h-3.5 rounded-[3px] border transition-transform ${intensityClass} ${
+                      d.count > 0 ? "cursor-pointer hover:scale-110" : "cursor-default opacity-65"
+                    } ${isSelected ? "ring-2 ring-[#b04038] ring-offset-1" : ""}`}
+                  />
+                );
+              })}
+            </div>
           </div>
         </div>
       )}
@@ -440,6 +693,7 @@ export function JournalView() {
             onClick={() => {
               setSearchQuery("");
               setStatusFilter("all");
+              setSelectedDateKey(null);
             }}
             className="text-[13.5px] font-medium text-[var(--accent-starlight)] hover:underline"
           >
@@ -458,8 +712,15 @@ export function JournalView() {
               >
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2.5">
                   <div className="min-w-0">
-                    <div className="text-[12px] text-[var(--text-muted)] tabular-nums">
-                      {new Date(entry.createdAt).toLocaleString("zh-TW")} · {entry.spreadName}
+                    <div className="flex flex-wrap items-center gap-1.5 text-[12px] text-[var(--text-muted)] tabular-nums">
+                      <span>
+                        {new Date(entry.createdAt).toLocaleString("zh-TW")} · {entry.spreadName}
+                      </span>
+                      {entry.source === "physical" && (
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-[#c9a66b]/18 text-[var(--text-main)] border border-[#c9a66b]/40">
+                          實體牌{entry.deckName ? ` · ${entry.deckName}` : ""}
+                        </span>
+                      )}
                     </div>
                     <h3 className="text-[16px] font-serif-editorial font-semibold text-[var(--text-main)] mt-1 leading-snug">
                       {entry.question}

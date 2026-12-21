@@ -100,9 +100,11 @@ export function CustomSpreadStudio() {
   ]);
 
   useEffect(() => {
-    try {
-      const raw = window.localStorage.getItem(STORAGE_KEY);
-      if (raw) {
+    let cancelled = false;
+    platform
+      .getItem(STORAGE_KEY)
+      .then((raw) => {
+        if (cancelled || !raw) return;
         const parsed = JSON.parse(raw);
         if (Array.isArray(parsed)) {
           setUserSpreads(
@@ -116,19 +118,18 @@ export function CustomSpreadStudio() {
             )
           );
         }
-      }
-    } catch {
-      // ignore storage errors
-    }
-  }, []);
+      })
+      .catch(() => {
+        // ignore storage errors
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [platform]);
 
   const persistUserSpreads = (next: CustomSpreadTemplate[]) => {
     setUserSpreads(next);
-    try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-    } catch {
-      // ignore
-    }
+    void platform.setItem(STORAGE_KEY, JSON.stringify(next)).catch(() => {});
   };
 
   const allSpreads = useMemo(
