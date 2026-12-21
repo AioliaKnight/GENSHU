@@ -462,13 +462,21 @@ export function auditZipingShenfengCanon(params: {
   tenGodSummary?: string;
 }): ZipingShenfengAuditResult {
   const patText = `${params.patternName || ""} ${params.tenGodSummary || ""}`;
-  let matchedZiping = ZIPING_ZHENQUAN_10_PATTERNS[0];
-  for (const entry of ZIPING_ZHENQUAN_10_PATTERNS) {
-    if (entry.aliases.some((alias) => patText.includes(alias))) {
-      matchedZiping = entry;
-      break;
-    }
-  }
+  // 格局比對紀律（第二期信任修復）：只認 patternName 本身的精確比對。
+  // 十神透干摘要（tenGodSummary）僅供神峰證型參照，絕不可參與格局判定——
+  // 否則「正印格＋正官透干」會被子字串誤判為正官格（同系統內部矛盾）。
+  const rawPattern = (params.patternName || "").trim();
+  const corePattern = rawPattern.replace(/（[^）]*）/g, "").trim();
+  const matchedZiping =
+    ZIPING_ZHENQUAN_10_PATTERNS.find((entry) => entry.patternName === rawPattern) ??
+    ZIPING_ZHENQUAN_10_PATTERNS.find(
+      (entry) =>
+        entry.patternName.replace(/（[^）]*）/g, "") === corePattern ||
+        entry.aliases.some((alias) => alias === corePattern || `${alias}格` === corePattern),
+    ) ??
+    // 無對應原典條目（如比肩格／劫財格）時退至建祿格（月劫）中性條目，
+    // 不再默默冒充正官格。
+    ZIPING_ZHENQUAN_10_PATTERNS.find((entry) => entry.patternName === "建祿格")!;
 
   const strength = params.dayMasterStrength || "";
   const isBalanced = strength.includes("中和") || strength.includes("平衡");

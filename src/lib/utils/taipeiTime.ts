@@ -1,0 +1,73 @@
+/**
+ * Asia/Taipei 日期工具（第二期信任修復：日期統一台北時區）。
+ *
+ * 「今天」一律以台北曆日為準：人類圖流日、每日塔羅、小六壬、每日簡報、
+ * 快取新鮮度等凡以曆日切換者，都不得用 UTC 日期（toISOString）或
+ * 執行環境本地時區，否則台北清晨 00:00–08:00 會讀到「昨天」。
+ * 純函數、無 DOM 依賴，可供 engines / components / api 共用。
+ */
+export const TAIPEI_TIME_ZONE = "Asia/Taipei" as const;
+
+const taipeiDateFmt = new Intl.DateTimeFormat("en-CA", {
+  timeZone: TAIPEI_TIME_ZONE,
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+});
+
+const taipeiPartsFmt = new Intl.DateTimeFormat("en-US", {
+  timeZone: TAIPEI_TIME_ZONE,
+  year: "numeric",
+  month: "numeric",
+  day: "numeric",
+  hour: "numeric",
+  hourCycle: "h23",
+  weekday: "short",
+});
+
+/** 任一時刻在台北的曆日（YYYY-MM-DD）。 */
+export function taipeiDateString(date: Date = new Date()): string {
+  return taipeiDateFmt.format(date);
+}
+
+/** 台北的「今天」（YYYY-MM-DD）。 */
+export function taipeiToday(): string {
+  return taipeiDateString(new Date());
+}
+
+export interface TaipeiDateParts {
+  year: number;
+  month: number; // 1-12
+  day: number;
+  hour: number; // 0-23
+  weekday: number; // 0=日 … 6=六
+}
+
+const WEEKDAY_INDEX: Record<string, number> = {
+  Sun: 0,
+  Mon: 1,
+  Tue: 2,
+  Wed: 3,
+  Thu: 4,
+  Fri: 5,
+  Sat: 6,
+};
+
+/** 任一時刻在台北的年月日時與星期。 */
+export function taipeiDateParts(date: Date = new Date()): TaipeiDateParts {
+  const parts = Object.fromEntries(
+    taipeiPartsFmt.formatToParts(date).map((p) => [p.type, p.value]),
+  );
+  return {
+    year: Number(parts.year),
+    month: Number(parts.month),
+    day: Number(parts.day),
+    hour: Number(parts.hour) % 24,
+    weekday: WEEKDAY_INDEX[parts.weekday] ?? 0,
+  };
+}
+
+/** 台北曆日的年份（流年切換以台北為準）。 */
+export function taipeiYear(date: Date = new Date()): number {
+  return taipeiDateParts(date).year;
+}

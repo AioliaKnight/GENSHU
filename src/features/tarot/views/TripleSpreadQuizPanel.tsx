@@ -102,7 +102,7 @@ export function TripleSpreadQuizPanel({
       </div>
 
       {/* Context */}
-      <div className="rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-3.5 text-[14px] leading-[1.75] text-[var(--text-secondary)]">
+      <div className="rounded-[3px] bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-3.5 text-[14px] leading-[1.75] text-[var(--text-secondary)]">
         {question.context}
       </div>
 
@@ -112,7 +112,7 @@ export function TripleSpreadQuizPanel({
           const card = getCard(slot.cardId);
           return (
             <div key={`${slot.cardId}-${i}`} className="text-center space-y-1.5">
-              <div className="text-[11px] font-medium text-[var(--accent-starlight)] tracking-wide">
+              <div className="text-[11.5px] font-medium text-[var(--accent-starlight)] tracking-wide">
                 {i + 1}. {slot.position}
               </div>
               <button
@@ -124,7 +124,7 @@ export function TripleSpreadQuizPanel({
                 <img
                   src={getTarotArtworkPath(card.id)}
                   alt={`${slot.position}：${card.name}`}
-                  className={`w-full aspect-[2/3] rounded-xl object-cover bg-[#0e0d0b] transition-transform duration-200 group-hover:scale-[1.03] ${
+                  className={`w-full aspect-[2/3] rounded-[3px] object-cover bg-[#0e0d0b] transition-transform duration-200 group-hover:scale-[1.03] ${
                     slot.reversed ? "rotate-180" : ""
                   }`}
                 />
@@ -166,8 +166,8 @@ export function TripleSpreadQuizPanel({
               badgeCls = "bg-[#3c6e67] border-[#3c6e67] text-[#f7f2e8]";
             } else if (isPartial && chosen) {
               cls =
-                "border-[#c9a66b] bg-[#c9a66b]/15 text-[var(--text-main)]";
-              badgeCls = "bg-[#c9a66b] border-[#c9a66b] text-[#141311]";
+                "border-[var(--gold-on-dark)] bg-[var(--gold-on-dark)]/15 text-[var(--text-main)]";
+              badgeCls = "bg-[var(--gold-on-dark)] border-[var(--gold-on-dark)] text-[#141311]";
             } else if (chosen) {
               cls =
                 "border-[#b04038] bg-[#b04038]/12 text-[var(--text-main)]";
@@ -182,7 +182,7 @@ export function TripleSpreadQuizPanel({
               key={idx}
               type="button"
               onClick={() => onSelect(idx, grade, question.cards[1].cardId)}
-              className={`text-left px-3.5 py-3 min-h-[48px] rounded-xl border text-[13.5px] leading-[1.7] transition-all active:scale-[0.99] touch-manipulation flex items-start justify-between gap-2.5 ${cls}`}
+              className={`text-left px-3.5 py-3 min-h-[48px] rounded-[3px] border text-[13.5px] leading-[1.7] transition-all active:scale-[0.99] touch-manipulation flex items-start justify-between gap-2.5 ${cls}`}
             >
               <div className="flex items-start gap-2.5">
                 <span
@@ -196,7 +196,7 @@ export function TripleSpreadQuizPanel({
                 <CheckCircle2 className="w-4 h-4 text-[#3c6e67] shrink-0 mt-1" />
               )}
               {selectedIndex !== null && chosen && isPartial && (
-                <Award className="w-4 h-4 text-[#9c7838] shrink-0 mt-1" />
+                <Award className="w-4 h-4 text-[var(--gold-on-light)] shrink-0 mt-1" />
               )}
               {selectedIndex !== null && chosen && !isRight && !isPartial && (
                 <XCircle className="w-4 h-4 text-[#b04038] shrink-0 mt-1" />
@@ -212,11 +212,11 @@ export function TripleSpreadQuizPanel({
           shuffled.partialIndex !== undefined && selectedIndex === shuffled.partialIndex;
         return (
         <div
-          className={`rounded-xl border p-4 space-y-3 ${
+          className={`rounded-[3px] border p-4 space-y-3 ${
             pickedRight
               ? "border-[#3c6e67]/45 bg-[#3c6e67]/8"
               : pickedPartial
-                ? "border-[#c9a66b]/65 bg-[#c9a66b]/10"
+                ? "border-[var(--gold-on-dark)]/65 bg-[var(--gold-on-dark)]/10"
                 : "border-[#b04038]/40 bg-[#b04038]/8"
           }`}
         >
@@ -229,7 +229,7 @@ export function TripleSpreadQuizPanel({
             )}
             {pickedPartial && (
               <>
-                <Award className="w-4 h-4 text-[#9c7838]" />
+                <Award className="w-4 h-4 text-[var(--gold-on-light)]" />
                 <span className="text-[#7a5a26] dark:text-[#e3c995]">
                   合理但未全面（不算錯 · 保留連對）
                 </span>
@@ -245,7 +245,7 @@ export function TripleSpreadQuizPanel({
             )}
           </div>
           {pickedPartial && question.partialNote && (
-            <div className="text-[12.5px] leading-[1.7] text-[#7a5a26] dark:text-[#e3c995] font-medium border-l-2 border-[#c9a66b] pl-2.5">
+            <div className="text-[12.5px] leading-[1.7] text-[#7a5a26] dark:text-[#e3c995] font-medium border-l-2 border-[var(--gold-on-dark)] pl-2.5">
               {question.partialNote}
             </div>
           )}
@@ -260,7 +260,7 @@ export function TripleSpreadQuizPanel({
             <button
               type="button"
               onClick={onNext}
-              className="inline-flex items-center justify-center gap-1.5 px-4 min-h-[40px] rounded-xl bg-[#284664] text-[#f7f2e8] border border-[#c9a66b]/45 text-[13px] font-medium touch-manipulation"
+              className="inline-flex items-center justify-center gap-1.5 px-4 min-h-[40px] rounded-[3px] bg-[#284664] text-[#f7f2e8] border border-[var(--gold-on-dark)]/45 text-[13px] font-medium touch-manipulation"
             >
               下一題
               <ArrowRight className="w-4 h-4" />
@@ -268,7 +268,7 @@ export function TripleSpreadQuizPanel({
             <button
               type="button"
               onClick={() => onOpenAtlas(question.cards[1].cardId)}
-              className="inline-flex items-center justify-center gap-1.5 px-3.5 min-h-[40px] rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card)] text-[13px] font-medium text-[var(--text-main)] touch-manipulation"
+              className="inline-flex items-center justify-center gap-1.5 px-3.5 min-h-[40px] rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card)] text-[13px] font-medium text-[var(--text-main)] touch-manipulation"
             >
               <BookOpen className="w-3.5 h-3.5 text-[var(--accent-starlight)]" />
               查核心牌典

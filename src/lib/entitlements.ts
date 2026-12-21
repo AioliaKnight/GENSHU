@@ -50,7 +50,7 @@ export const PRICING_PLANS: PricingPlan[] = [
     monthlyPriceTwd: 299,
     yearlyPriceTwd: 2490,
     monthlyPriceUsd: "$9.9",
-    badge: "最受歡迎・年繳最高省 30%",
+    badge: "年繳約省 31%",
     highlights: [
       "解鎖「未來三年年度規劃 × 四季進退建議 × 財運事業節奏」完整報告",
       "解鎖全部六大主題東西方完整對照、差異解析與生活行動指南",
@@ -68,7 +68,7 @@ export const PRICING_PLANS: PricingPlan[] = [
     monthlyPriceTwd: 699,
     yearlyPriceTwd: 5990,
     monthlyPriceUsd: "$22.9",
-    badge: "專業顧問首選",
+    badge: "顧問工具",
     highlights: [
       "包含深度探索版 Pro 全部功能與無限組命盤收藏",
       "開啟「專業核帳模式」（完整古籍原文、星盤細節與各派權重明細）",

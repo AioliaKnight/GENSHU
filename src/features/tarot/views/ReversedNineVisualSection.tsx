@@ -72,7 +72,7 @@ function ReversedEnergyDiagram({
   isReversed: boolean;
 }) {
   const strokePrimary = isReversed ? "#b04038" : "#284664";
-  const strokeAccent = "#c9a66b";
+  const strokeAccent = "var(--gold-on-dark)";
   const strokeSubtle = "currentColor";
 
   return (
@@ -183,7 +183,7 @@ function ReversedMethodVisualCard({
   const isPrecedingMethod = Boolean(item.precedingCardId);
 
   return (
-    <article className="rounded-2xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-4 flex flex-col justify-between gap-3.5">
+    <article className="rounded-[3px] bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-4 flex flex-col justify-between gap-3.5">
       {/* Header Row */}
       <div className="space-y-2">
         <div className="flex items-start justify-between gap-2.5">
@@ -191,15 +191,15 @@ function ReversedMethodVisualCard({
             <ReversedEnergyDiagram kind={item.diagram} isReversed={isReversed} />
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-1.5">
-                <span className="text-[11px] font-mono font-semibold text-[#c9a66b] bg-[#284664] px-1.5 py-0.5 rounded shrink-0">
+                <span className="text-[11.5px] font-mono font-semibold text-[var(--gold-on-dark)] bg-[#284664] px-1.5 py-0.5 rounded shrink-0">
                   {item.num}
                 </span>
-                <span className="tag-slip text-[11px] shrink-0">{item.tag}</span>
+                <span className="tag-slip text-[11.5px] shrink-0">{item.tag}</span>
               </div>
               <h4 className="text-[15px] font-serif-editorial font-semibold text-[var(--text-main)] leading-snug mt-1">
                 {item.title}
               </h4>
-              <p className="text-[11px] font-display-latin tracking-wider text-[var(--text-muted)]">
+              <p className="text-[11.5px] font-display-latin tracking-wider text-[var(--text-muted)]">
                 {item.enTitle}
               </p>
             </div>
@@ -212,7 +212,7 @@ function ReversedMethodVisualCard({
       </div>
 
       {/* Visual Card Stage: Real 1909 RWS Full-Bleed Artwork with Interactive 180° Flip */}
-      <div className="rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)] p-3 space-y-2.5">
+      <div className="rounded-[3px] bg-[var(--bg-card)] border border-[var(--border-subtle)] p-3 space-y-2.5">
         {isPrecedingMethod && item.precedingCardId ? (
           <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
             {/* Preceding Card (Upright Lesson) */}
@@ -222,7 +222,7 @@ function ReversedMethodVisualCard({
               className="group flex flex-col items-center gap-1.5 text-center touch-manipulation"
               title={`檢視前位牌：${item.precedingCardLabel}`}
             >
-              <div className="w-[74px] sm:w-[82px] aspect-[2/3] rounded-lg overflow-hidden bg-[#0e0d0b]">
+              <div className="w-[74px] sm:w-[82px] aspect-[2/3] rounded-[4px] overflow-hidden bg-[#0e0d0b]">
                 <img
                   src={getTarotArtworkPath(item.precedingCardId)}
                   alt={item.precedingCardLabel || "前位牌"}
@@ -235,9 +235,9 @@ function ReversedMethodVisualCard({
             </button>
 
             <div className="flex flex-col items-center gap-1 text-[var(--accent-starlight)]">
-              <span className="text-[10.5px] font-mono text-[var(--text-muted)]">前課</span>
+              <span className="text-[11.5px] font-mono text-[var(--text-muted)]">前課</span>
               <ArrowRight className="w-4 h-4" />
-              <span className="text-[10.5px] font-mono text-[#b04038]">回修</span>
+              <span className="text-[11.5px] font-mono text-[#b04038]">回修</span>
             </div>
 
             {/* Current Reversed Card */}
@@ -245,7 +245,7 @@ function ReversedMethodVisualCard({
               <button
                 type="button"
                 onClick={() => setLocalOverride(!isReversed)}
-                className="w-[74px] sm:w-[82px] aspect-[2/3] rounded-lg overflow-hidden bg-[#0e0d0b] cursor-pointer touch-manipulation"
+                className="w-[74px] sm:w-[82px] aspect-[2/3] rounded-[4px] overflow-hidden bg-[#0e0d0b] cursor-pointer touch-manipulation"
                 title="點擊翻轉正逆位對照"
               >
                 <img
@@ -269,7 +269,7 @@ function ReversedMethodVisualCard({
                 type="button"
                 onClick={() => setLocalOverride(!isReversed)}
                 aria-label={`翻轉 ${displayCardLabel} 觀察${isReversed ? "正位" : "逆位"}`}
-                className="w-[82px] sm:w-[88px] aspect-[2/3] rounded-lg overflow-hidden bg-[#0e0d0b] cursor-pointer touch-manipulation"
+                className="w-[82px] sm:w-[88px] aspect-[2/3] rounded-[4px] overflow-hidden bg-[#0e0d0b] cursor-pointer touch-manipulation"
               >
                 <img
                   src={getTarotArtworkPath(displayCardId)}
@@ -280,7 +280,7 @@ function ReversedMethodVisualCard({
                 />
               </button>
               <span
-                className={`text-[11px] font-semibold px-2 py-0.5 rounded-full ${
+                className={`text-[11.5px] font-semibold px-2 py-0.5 rounded-full ${
                   isReversed
                     ? "bg-[#b04038]/12 text-[#b04038] border border-[#b04038]/30"
                     : "bg-[#3c6e67]/12 text-[#3c6e67] border border-[#3c6e67]/30"
@@ -300,7 +300,7 @@ function ReversedMethodVisualCard({
                   <button
                     type="button"
                     onClick={() => setLocalOverride(!isReversed)}
-                    className="inline-flex items-center gap-1 px-2 py-1 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] text-[11.5px] font-medium text-[var(--text-main)] hover:border-[var(--accent-starlight)] transition-colors touch-manipulation"
+                    className="inline-flex items-center gap-1 px-2 py-1 rounded-[4px] border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] text-[11.5px] font-medium text-[var(--text-main)] hover:border-[var(--accent-starlight)] transition-colors touch-manipulation"
                   >
                     <RotateCw className="w-3 h-3 text-[var(--accent-starlight)]" />
                     翻轉
@@ -308,7 +308,7 @@ function ReversedMethodVisualCard({
                   <button
                     type="button"
                     onClick={() => onOpenCard(displayCardId)}
-                    className="inline-flex items-center gap-1 px-2 py-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[11.5px] text-[var(--text-secondary)] hover:text-[var(--accent-starlight)] transition-colors touch-manipulation"
+                    className="inline-flex items-center gap-1 px-2 py-1 rounded-[4px] border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[11.5px] text-[var(--text-secondary)] hover:text-[var(--accent-starlight)] transition-colors touch-manipulation"
                   >
                     <BookOpen className="w-3 h-3" />
                     牌典
@@ -327,15 +327,15 @@ function ReversedMethodVisualCard({
         {/* Method 08 Multi-Card Visual Switcher */}
         {item.showcaseCards && item.showcaseCards.length > 1 && (
           <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-[var(--border-subtle)]">
-            <span className="text-[11px] text-[var(--text-muted)] mr-0.5">切換範例：</span>
+            <span className="text-[11.5px] text-[var(--text-muted)] mr-0.5">切換範例：</span>
             {item.showcaseCards.map((sc, idx) => (
               <button
                 key={sc.cardId}
                 type="button"
                 onClick={() => setShowcaseIdx(idx)}
-                className={`px-2 py-1 rounded-lg text-[11.5px] font-medium border transition-colors touch-manipulation ${
+                className={`px-2 py-1 rounded-[4px] text-[11.5px] font-medium border transition-colors touch-manipulation ${
                   showcaseIdx === idx
-                    ? "bg-[#284664] text-[#f7f2e8] border-[#c9a66b]/45"
+                    ? "bg-[#284664] text-[#f7f2e8] border-[var(--gold-on-dark)]/45"
                     : "bg-[var(--bg-reading-well)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
                 }`}
               >
@@ -357,23 +357,23 @@ function ReversedMethodVisualCard({
       {/* Upright vs Reversed Contrast Strip */}
       <div className="grid grid-cols-2 gap-2 text-[12px] leading-[1.55]">
         <div
-          className={`rounded-xl p-2.5 border transition-colors ${
+          className={`rounded-[3px] p-2.5 border transition-colors ${
             !isReversed
               ? "border-[#3c6e67]/45 bg-[#3c6e67]/8"
               : "border-[var(--border-subtle)] bg-[var(--bg-card)]/60"
           }`}
         >
-          <div className="text-[11px] font-semibold text-[#3c6e67] mb-0.5">正位基準</div>
+          <div className="text-[11.5px] font-semibold text-[#3c6e67] mb-0.5">正位基準</div>
           <p className="text-[var(--text-secondary)]">{item.uprightBaseline}</p>
         </div>
         <div
-          className={`rounded-xl p-2.5 border transition-colors ${
+          className={`rounded-[3px] p-2.5 border transition-colors ${
             isReversed
               ? "border-[#b04038]/45 bg-[#b04038]/8"
               : "border-[var(--border-subtle)] bg-[var(--bg-card)]/60"
           }`}
         >
-          <div className="text-[11px] font-semibold text-[#b04038] mb-0.5">逆位轉化</div>
+          <div className="text-[11.5px] font-semibold text-[#b04038] mb-0.5">逆位轉化</div>
           <p className="text-[var(--text-secondary)]">{item.reversedShift}</p>
         </div>
       </div>
@@ -389,20 +389,20 @@ function ReversedMethodVisualCard({
             <HelpCircle className="w-3.5 h-3.5" />
             {showTips ? "收合判讀自問與常見誤區" : "展開判讀自問與常見誤區"}
           </span>
-          <span className="text-[11px] text-[var(--text-muted)]">
+          <span className="text-[11.5px] text-[var(--text-muted)]">
             {showTips ? "收合" : "實戰心法"}
           </span>
         </button>
 
         {showTips && (
           <div className="space-y-2 pt-1 text-[12px] leading-[1.65]">
-            <div className="rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)] p-2.5">
+            <div className="rounded-[4px] bg-[var(--bg-card)] border border-[var(--border-subtle)] p-2.5">
               <div className="font-semibold text-[var(--text-main)] mb-0.5">
                 實戰判讀自問
               </div>
               <p className="text-[var(--text-secondary)]">{item.diagnosticQuestion}</p>
             </div>
-            <div className="rounded-lg bg-[#b04038]/6 border border-[#b04038]/25 p-2.5 flex items-start gap-2">
+            <div className="rounded-[4px] bg-[#b04038]/6 border border-[#b04038]/25 p-2.5 flex items-start gap-2">
               <ShieldAlert className="w-3.5 h-3.5 text-[#b04038] shrink-0 mt-0.5" />
               <div>
                 <span className="font-semibold text-[#b04038]">常見誤區：</span>
@@ -457,7 +457,7 @@ export function ReversedNineVisualSection() {
   return (
     <div className="space-y-4">
       {/* Part 1: Visual 9 Reversed Methods */}
-      <section className="surface-card rounded-2xl p-4 sm:p-5 space-y-4">
+      <section className="surface-card rounded-[3px] p-4 sm:p-5 space-y-4">
         <div className="space-y-2.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -471,9 +471,9 @@ export function ReversedNineVisualSection() {
             <button
               type="button"
               onClick={() => setGlobalReversed((v) => !v)}
-              className="inline-flex items-center gap-1.5 px-3 min-h-[38px] rounded-xl bg-[#284664] text-[#f7f2e8] border border-[#c9a66b]/45 text-[12.5px] font-medium hover:bg-[#315477] transition-colors touch-manipulation shrink-0"
+              className="inline-flex items-center gap-1.5 px-3 min-h-[38px] rounded-[3px] bg-[#284664] text-[#f7f2e8] border border-[var(--gold-on-dark)]/45 text-[12.5px] font-medium hover:bg-[#315477] transition-colors touch-manipulation shrink-0"
             >
-              <RotateCw className="w-3.5 h-3.5 text-[#c9a66b]" />
+              <RotateCw className="w-3.5 h-3.5 text-[var(--gold-on-dark)]" />
               {globalReversed ? "全部翻回正位對照" : "全部轉為逆位觀察"}
             </button>
           </div>
@@ -491,9 +491,9 @@ export function ReversedNineVisualSection() {
                   key={f.id}
                   type="button"
                   onClick={() => setCategory(f.id)}
-                  className={`px-3 py-1.5 rounded-xl text-[12px] font-medium border transition-colors touch-manipulation ${
+                  className={`px-3 py-1.5 rounded-[3px] text-[12px] font-medium border transition-colors touch-manipulation ${
                     active
-                      ? "bg-[#284664] text-[#f7f2e8] border-[#c9a66b]/45"
+                      ? "bg-[#284664] text-[#f7f2e8] border-[var(--gold-on-dark)]/45"
                       : "bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
                   }`}
                 >
@@ -517,7 +517,7 @@ export function ReversedNineVisualSection() {
       </section>
 
       {/* Part 2: Interactive Golden Dawn 3-Card Elemental Dignity Lab */}
-      <section className="surface-card rounded-2xl p-4 sm:p-5 space-y-4">
+      <section className="surface-card rounded-[3px] p-4 sm:p-5 space-y-4">
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div>
             <div className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-[var(--accent-starlight)]">
@@ -535,7 +535,7 @@ export function ReversedNineVisualSection() {
         </div>
 
         {/* Explicit Pedagogical Boundary Callout + 4-Tier Reading Priority Ladder */}
-        <div className="rounded-xl bg-[#b04038]/6 border border-[#b04038]/30 p-3.5 sm:p-4 space-y-3">
+        <div className="rounded-[3px] bg-[#b04038]/6 border border-[#b04038]/30 p-3.5 sm:p-4 space-y-3">
           <div className="flex items-start gap-2">
             <ShieldAlert className="w-4 h-4 text-[#b04038] shrink-0 mt-0.5" />
             <div className="space-y-1">
@@ -552,24 +552,24 @@ export function ReversedNineVisualSection() {
             {READING_PRIORITY_HIERARCHY.map((tier) => (
               <div
                 key={tier.rank}
-                className={`rounded-xl p-2.5 border text-[12px] leading-[1.55] space-y-1 ${
+                className={`rounded-[3px] p-2.5 border text-[12px] leading-[1.55] space-y-1 ${
                   tier.isCurrentFocus
-                    ? "bg-[#284664] text-[#f7f2e8] border-[#c9a66b]/60"
+                    ? "bg-[#284664] text-[#f7f2e8] border-[var(--gold-on-dark)]/60"
                     : "bg-[var(--bg-card)] text-[var(--text-main)] border-[var(--border-subtle)]"
                 }`}
               >
                 <div className="flex items-center justify-between gap-1.5">
                   <span
-                    className={`font-mono text-[11px] font-semibold px-1.5 py-0.5 rounded ${
+                    className={`font-mono text-[11.5px] font-semibold px-1.5 py-0.5 rounded ${
                       tier.isCurrentFocus
-                        ? "bg-[#c9a66b]/25 text-[#f7f2e8]"
+                        ? "bg-[var(--gold-on-dark)]/25 text-[#f7f2e8]"
                         : "bg-[var(--bg-reading-well)] text-[var(--accent-starlight)]"
                     }`}
                   >
                     順位 {tier.rank}
                   </span>
                   <span
-                    className={`text-[10.5px] font-medium ${
+                    className={`text-[11.5px] font-medium ${
                       tier.isCurrentFocus ? "text-[#e8d5b3]" : "text-[var(--text-muted)]"
                     }`}
                   >
@@ -612,9 +612,9 @@ export function ReversedNineVisualSection() {
                     setRightEl(preset.elements[2]);
                   }}
                   title={preset.tagline}
-                  className={`px-2.5 py-1.5 rounded-xl text-[12px] font-medium border transition-colors touch-manipulation ${
+                  className={`px-2.5 py-1.5 rounded-[3px] text-[12px] font-medium border transition-colors touch-manipulation ${
                     active
-                      ? "bg-[#284664] text-[#f7f2e8] border-[#c9a66b]/55"
+                      ? "bg-[#284664] text-[#f7f2e8] border-[var(--gold-on-dark)]/55"
                       : "bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
                   }`}
                 >
@@ -636,7 +636,7 @@ export function ReversedNineVisualSection() {
           ).map(({ slot, val, set }, idx) => (
             <div
               key={slot}
-              className={`rounded-xl p-3 border space-y-2 ${
+              className={`rounded-[3px] p-3 border space-y-2 ${
                 idx === 1
                   ? "bg-[var(--bg-card)] border-[var(--accent-starlight)]/55"
                   : "bg-[var(--bg-reading-well)] border-[var(--border-subtle)]"
@@ -646,7 +646,7 @@ export function ReversedNineVisualSection() {
                 <span className="text-[12px] font-semibold text-[var(--text-main)]">
                   {slot}
                 </span>
-                <span className="text-[11px] text-[var(--text-muted)]">
+                <span className="text-[11.5px] text-[var(--text-muted)]">
                   {DIGNITY_ELEMENTS.find((e) => e.id === val)?.suitLabel}
                 </span>
               </div>
@@ -658,9 +658,9 @@ export function ReversedNineVisualSection() {
                       key={el.id}
                       type="button"
                       onClick={() => set(el.id)}
-                      className={`min-h-[38px] rounded-lg text-[12.5px] font-semibold border transition-colors touch-manipulation ${
+                      className={`min-h-[38px] rounded-[4px] text-[12.5px] font-semibold border transition-colors touch-manipulation ${
                         active
-                          ? "bg-[#284664] text-[#f7f2e8] border-[#c9a66b]/55"
+                          ? "bg-[#284664] text-[#f7f2e8] border-[var(--gold-on-dark)]/55"
                           : "bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
                       }`}
                     >
@@ -674,7 +674,7 @@ export function ReversedNineVisualSection() {
         </div>
 
         {/* Live Triplet Visual Preview + Verdict */}
-        <div className="rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-4 space-y-3.5">
+        <div className="rounded-[3px] bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-4 space-y-3.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="inline-flex items-center gap-1.5 text-[14.5px] font-serif-editorial font-semibold text-[var(--text-main)]">
               <Sparkles className="w-4 h-4 text-[var(--accent-gold)] shrink-0" />
@@ -695,8 +695,8 @@ export function ReversedNineVisualSection() {
                 className="group flex flex-col items-center gap-1.5 text-center touch-manipulation"
               >
                 <div
-                  className={`w-full max-w-[96px] aspect-[2/3] rounded-lg overflow-hidden bg-[#0e0d0b] ${
-                    idx === 1 ? "ring-2 ring-[#c9a66b]" : ""
+                  className={`w-full max-w-[96px] aspect-[2/3] rounded-[4px] overflow-hidden bg-[#0e0d0b] ${
+                    idx === 1 ? "ring-2 ring-[var(--gold-on-dark)]" : ""
                   }`}
                 >
                   <img
@@ -737,9 +737,9 @@ export function ReversedNineVisualSection() {
                   key={f.id}
                   type="button"
                   onClick={() => setPairFilter(f.id)}
-                  className={`px-2.5 py-1 rounded-xl text-[11.5px] font-medium border transition-colors touch-manipulation ${
+                  className={`px-2.5 py-1 rounded-[3px] text-[11.5px] font-medium border transition-colors touch-manipulation ${
                     pairFilter === f.id
-                      ? "bg-[#284664] text-[#f7f2e8] border-[#c9a66b]/45"
+                      ? "bg-[#284664] text-[#f7f2e8] border-[var(--gold-on-dark)]/45"
                       : "bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
                   }`}
                 >
@@ -753,7 +753,7 @@ export function ReversedNineVisualSection() {
             {filteredPairs.map((item) => (
               <div
                 key={item.id}
-                className="rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-3.5 space-y-2.5 flex flex-col justify-between"
+                className="rounded-[3px] bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-3.5 space-y-2.5 flex flex-col justify-between"
               >
                 <div className="space-y-1.5">
                   <div className="flex flex-wrap items-center justify-between gap-1.5">
@@ -761,7 +761,7 @@ export function ReversedNineVisualSection() {
                       {item.pair}
                     </span>
                     <span
-                      className={`text-[11px] font-semibold px-2 py-0.5 rounded-full border ${
+                      className={`text-[11.5px] font-semibold px-2 py-0.5 rounded-full border ${
                         item.category === "friendly"
                           ? "bg-[#3c6e67]/12 text-[#3c6e67] border-[#3c6e67]/35"
                           : item.category === "hostile"
@@ -811,7 +811,7 @@ export function ReversedNineVisualSection() {
       </section>
 
       {/* Part 3: Spread Elemental Excess vs. Deficit Diagnostic */}
-      <section className="surface-card rounded-2xl p-4 sm:p-5 space-y-3.5">
+      <section className="surface-card rounded-[3px] p-4 sm:p-5 space-y-3.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <div className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-[var(--accent-starlight)]">
@@ -831,11 +831,11 @@ export function ReversedNineVisualSection() {
           {ELEMENTAL_BALANCE_GUIDE.map((entry) => (
             <div
               key={entry.element}
-              className="rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-3.5 space-y-2.5"
+              className="rounded-[3px] bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-3.5 space-y-2.5"
             >
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <span className="w-7 h-7 rounded-lg bg-[#284664] text-[#f7f2e8] border border-[#c9a66b]/45 flex items-center justify-center text-[13px] font-semibold shrink-0">
+                  <span className="w-7 h-7 rounded-[4px] bg-[#284664] text-[#f7f2e8] border border-[var(--gold-on-dark)]/45 flex items-center justify-center text-[13px] font-semibold shrink-0">
                     {entry.element}
                   </span>
                   <span className="text-[14px] font-semibold text-[var(--text-main)]">
@@ -852,11 +852,11 @@ export function ReversedNineVisualSection() {
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[12px] leading-[1.6]">
-                <div className="rounded-lg bg-[#b04038]/8 border border-[#b04038]/25 p-2.5">
+                <div className="rounded-[4px] bg-[#b04038]/8 border border-[#b04038]/25 p-2.5">
                   <div className="font-semibold text-[#b04038] mb-0.5">過旺（3 張以上）</div>
                   <p className="text-[var(--text-secondary)]">{entry.excessSign}</p>
                 </div>
-                <div className="rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)] p-2.5">
+                <div className="rounded-[4px] bg-[var(--bg-card)] border border-[var(--border-subtle)] p-2.5">
                   <div className="font-semibold text-[var(--accent-starlight)] mb-0.5">缺失（0 張缺席）</div>
                   <p className="text-[var(--text-secondary)]">{entry.deficitSign}</p>
                 </div>
@@ -871,7 +871,7 @@ export function ReversedNineVisualSection() {
       </section>
 
       {/* Part 4: Golden Dawn 16 Court Cards Dual-Element Fusion Matrix */}
-      <section className="surface-card rounded-2xl p-4 sm:p-5 space-y-3.5">
+      <section className="surface-card rounded-[3px] p-4 sm:p-5 space-y-3.5">
         <div className="flex flex-wrap items-start justify-between gap-2.5">
           <div>
             <div className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-[var(--accent-starlight)]">
@@ -892,9 +892,9 @@ export function ReversedNineVisualSection() {
                 key={f.id}
                 type="button"
                 onClick={() => setCourtFilter(f.id)}
-                className={`px-2.5 py-1 rounded-xl text-[11.5px] font-medium border transition-colors touch-manipulation ${
+                className={`px-2.5 py-1 rounded-[3px] text-[11.5px] font-medium border transition-colors touch-manipulation ${
                   courtFilter === f.id
-                    ? "bg-[#284664] text-[#f7f2e8] border-[#c9a66b]/45"
+                    ? "bg-[#284664] text-[#f7f2e8] border-[var(--gold-on-dark)]/45"
                     : "bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
                 }`}
               >
@@ -910,7 +910,7 @@ export function ReversedNineVisualSection() {
               key={cell.cardId}
               type="button"
               onClick={() => openAtlasCard(cell.cardId)}
-              className="group text-left rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] hover:border-[var(--accent-starlight)] p-3 flex items-start gap-2.5 transition-colors touch-manipulation"
+              className="group text-left rounded-[3px] bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] hover:border-[var(--accent-starlight)] p-3 flex items-start gap-2.5 transition-colors touch-manipulation"
             >
               <div className="w-12 aspect-[2/3] rounded-md overflow-hidden bg-[#0e0d0b] shrink-0">
                 <img
@@ -925,7 +925,7 @@ export function ReversedNineVisualSection() {
                     {cell.name}
                   </span>
                 </div>
-                <span className="pill-gold text-[10.5px] inline-block">
+                <span className="pill-gold text-[11.5px] inline-block">
                   {cell.fusionLabel}（{cell.rankLabel}·{cell.rankElement}）
                 </span>
                 <p className="text-[11.5px] leading-[1.55] text-[var(--text-secondary)]">

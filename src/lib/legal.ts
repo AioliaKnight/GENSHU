@@ -10,6 +10,8 @@
 
 import { KB_MANIFEST } from "@/lib/data/kbManifest.generated";
 
+// TODO（營運主體，第三期標記）：operatorName 目前為產品團隊名義；
+// 正式公司名稱／統一編號／登記地址待 Lee 提供後補入，勿臆測填寫。
 export const LEGAL_META = {
   brandName: "GENSHU · 玄樞",
   coveredProducts: "GENSHU · 玄樞（旗艦版）與 GENSHU | TAROT（玄樞塔羅獨立版）",
@@ -109,7 +111,7 @@ export const SUBSCRIPTION_COMPLIANCE_SUMMARY =
 export const SUBSCRIPTION_POLICY_ITEMS = [
   {
     title: "方案透明與計費週期",
-    body: "GENSHU · 玄樞提供探索入門版（免費）、深度覺察版 Pro（月繳／年繳）與顧問旗艦版 Master（月繳／年繳）。所有價格、幣別與扣款週期於確認訂購前均清楚揭露，無隱藏費用。",
+    body: "GENSHU · 玄樞提供免費探索版、深度探索版 Pro（月繳／年繳）與專業顧問版 Master（月繳／年繳）。所有價格、幣別與扣款週期於確認訂購前均清楚揭露，無隱藏費用。",
   },
   {
     title: "自動續訂與取消方式（Apple 3.1.2 / Google Play 規範）",

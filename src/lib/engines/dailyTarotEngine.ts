@@ -5,6 +5,7 @@ import {
   type TarotElement4,
 } from "../data/actionAndNarrativePlaybookDB";
 import { fnv1a32 } from "../utils/mathCore";
+import { taipeiToday } from "../utils/taipeiTime";
 import { DAILY_TAROT_MANTRA_FRAMES, pickSiteLexicon } from "../data/siteWideLexiconDB";
 
 export interface DailyTarotReading {
@@ -53,7 +54,7 @@ function resolveArcanaTier(
  * calendar date and personal seed (e.g. user name + birth date).
  */
 export function drawDailyTarotCard(dateStr: string, userSeed = "guest"): DailyTarotReading {
-  const cleanDate = dateStr.trim() || new Date().toISOString().slice(0, 10);
+  const cleanDate = dateStr.trim() || taipeiToday();
   const cleanSeed = userSeed.trim() || "guest";
   const h1 = fnv1a32(`GENSHU_DAILY_ARCANA|${cleanDate}|${cleanSeed}`);
   const h2 = fnv1a32(`GENSHU_DAILY_ORIENT|${cleanDate}|${cleanSeed}`);

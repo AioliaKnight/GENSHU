@@ -163,7 +163,7 @@ function buildZiWeiPlateSnapshot(
         pressureScore += 14;
         huaJiAlerts.push({
           level: "高壓",
-          description: `現行大限【${decadalJiStar}化忌】與本命【${natalJi.star}化忌】同軸交會（${formatZiWeiPalaceName(decadalJiPalace.name)}↔${natalJiPalFull}），此十年大運須以穩健守成與結構化風控為先。`,
+          description: `現行大限【${decadalJiStar}化忌】與本命【${natalJi.star}化忌】同軸交會（${formatZiWeiPalaceName(decadalJiPalace.name)}↔${natalJiPalFull}），此大限（十年）須以穩健守成與結構化風控為先。`,
           basis: `本命忌 × 大限忌 十年同軸疊加`,
         });
       }

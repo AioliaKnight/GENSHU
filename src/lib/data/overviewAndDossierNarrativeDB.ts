@@ -517,7 +517,7 @@ export function composePacingCalibrationCopy(params: {
   if (isDamped) {
     return {
       modeLabel: "溫和穩盤模式（已啟動保護提醒）",
-      headline: `目前餘裕度 ${pct}%｜先顧好身心與現金流，小步前進更安心`,
+      headline: `本命承載餘裕（證據） ${pct}%｜先顧好身心與現金流，小步前進更安心`,
       plainAdvice: sanitizeOdZh(
         pickOdVariant(`${seed}|pace-damp`, [
           `盤面觀察到你這段期間同時承載了幾股壓力（${flagsStr}），因此我們主動替你收斂了過於激進的冒險建議。這段時間先穩住日常收入與睡眠節律，用小步試水溫取代孤注一擲，反而能把主動權握得更牢。`,
@@ -532,7 +532,7 @@ export function composePacingCalibrationCopy(params: {
 
   return {
     modeLabel: "順勢推進模式（底盤餘裕充足）",
-    headline: `目前餘裕度 ${pct}%｜結構穩定，可依節奏大方推進`,
+    headline: `本命承載餘裕（證據） ${pct}%｜結構穩定，可依節奏大方推進`,
     plainAdvice: sanitizeOdZh(
       pickOdVariant(`${seed}|pace-go`, [
         `你的日主底盤與整體承載力都在健康區間，沒有明顯的過載訊號。把握 ${peakMonthStr} 等順風月份大方推進重要計畫，平時維持基本的儲蓄與作息界線即可。`,

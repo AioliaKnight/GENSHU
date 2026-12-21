@@ -1,5 +1,5 @@
 import type { UnifiedAnalysisResponse } from "../types";
-import { GENSHU_PALETTE, GENSHU_ENSO_PATH, GENSHU_TAIJI_PATH } from "../palette";
+import { GENSHU_PALETTE, GENSHU_ENSO_PATH, GENSHU_TAIJI_PATH, SHARE_CARD_MATERIALS } from "../palette";
 
 export type ShareCardTheme = "celadon" | "parchment" | "obsidian";
 
@@ -124,19 +124,7 @@ export function renderDestinyShareCardDataUrl(
         borderSubtle: og.borderSoft,
       }
     : isCeladon
-    ? {
-        ...GENSHU_PALETTE.yin,
-        canvas: "#2b544e",
-        card: "#3a6d66",
-        elevated: "#315f59",
-        ink: "#f8f5ee",
-        muted: "#d8e7e3",
-        gold: "#d8c29d",
-        cinnabar: "#f29482",
-        jade: "#a6dfd0",
-        indigo: "#a8d2f2",
-        borderSubtle: "rgba(248, 245, 238, 0.22)",
-      }
+    ? { ...GENSHU_PALETTE.yin, ...SHARE_CARD_MATERIALS.celadon }
     : GENSHU_PALETTE.yang;
 
   // 1. Pure Flat Mineral Canvas (Zero blurry glow orbs)
@@ -148,7 +136,7 @@ export function renderDestinyShareCardDataUrl(
   ctx.fillStyle = pal.card;
   ctx.fill();
   ctx.lineWidth = 2;
-  ctx.strokeStyle = isDark ? "rgba(215, 180, 114, 0.36)" : isCeladon ? "rgba(216, 194, 157, 0.42)" : "rgba(145, 106, 46, 0.42)";
+  ctx.strokeStyle = isDark ? "rgba(215, 180, 114, 0.36)" : isCeladon ? "rgba(223, 199, 154, 0.42)" : "rgba(145, 106, 46, 0.42)";
   ctx.stroke();
 
   drawRoundedRect(ctx, 62, 62, W - 124, H - 124, 16);
@@ -159,7 +147,7 @@ export function renderDestinyShareCardDataUrl(
   // 2B. Archival 4-Corner Song Micro-Registration Ticks (Matches .archival-corner-frame)
   const tickInset = 76;
   const tickLen = 22;
-  ctx.strokeStyle = isDark ? "rgba(142, 194, 184, 0.42)" : isCeladon ? "rgba(216, 194, 157, 0.52)" : "rgba(58, 109, 102, 0.42)";
+  ctx.strokeStyle = isDark ? "rgba(142, 194, 184, 0.42)" : isCeladon ? "rgba(223, 199, 154, 0.52)" : "rgba(58, 109, 102, 0.42)";
   ctx.lineWidth = 1.6;
   const corners: Array<[number, number, number, number]> = [
     [tickInset, tickInset, 1, 1],
@@ -177,7 +165,7 @@ export function renderDestinyShareCardDataUrl(
 
   // 2C. Song Ru-Celadon to Tea-Gold Top Archival Glaze Hairline + Diamond Pivot
   const topGlaze = ctx.createLinearGradient(108, 0, W - 108, 0);
-  topGlaze.addColorStop(0, isDark ? "#8ec2b8" : isCeladon ? "#d8c29d" : "#3a6d66");
+  topGlaze.addColorStop(0, isDark ? "#8ec2b8" : isCeladon ? "#dfc79a" : "#3a6d66");
   topGlaze.addColorStop(0.36, pal.gold);
   topGlaze.addColorStop(0.72, isDark ? "rgba(142, 194, 184, 0.28)" : "rgba(58, 109, 102, 0.24)");
   topGlaze.addColorStop(1, "rgba(0, 0, 0, 0)");
@@ -191,9 +179,9 @@ export function renderDestinyShareCardDataUrl(
     124,
     74,
     isDark ? "#1f1d1a" : isCeladon ? "#315f59" : "#ffffff",
-    isDark ? "#c8b08a" : isCeladon ? "#f8f5ee" : "#3c6e67",
-    "#dc6046",
-    isDark ? "rgba(200, 176, 138, 0.45)" : isCeladon ? "rgba(248, 245, 238, 0.35)" : "rgba(60, 110, 103, 0.28)"
+    isDark ? "#dfc79a" : isCeladon ? "#f8f5ee" : GENSHU_PALETTE.yang.brand,
+    og.cinnabar,
+    isDark ? "rgba(223, 199, 154, 0.45)" : isCeladon ? "rgba(248, 245, 238, 0.35)" : "rgba(60, 110, 103, 0.28)"
   );
 
   ctx.textAlign = "left";
@@ -206,11 +194,11 @@ export function renderDestinyShareCardDataUrl(
     144
   );
 
-  ctx.fillStyle = isDark ? "#c8b08a" : pal.ink;
+  ctx.fillStyle = isDark ? "#dfc79a" : pal.ink;
   ctx.font = '600 32px "Cinzel", Georgia, serif';
   ctx.fillText("G E N S H U", 204, 188);
 
-  ctx.fillStyle = isDark ? "rgba(220, 96, 70, 0.78)" : isCeladon ? "rgba(216, 194, 157, 0.72)" : "rgba(60, 110, 103, 0.62)";
+  ctx.fillStyle = isDark ? "rgba(220, 96, 70, 0.78)" : isCeladon ? "rgba(223, 199, 154, 0.72)" : "rgba(60, 110, 103, 0.62)";
   ctx.fillRect(436, 162, 2, 28);
 
   ctx.fillStyle = pal.ink;
@@ -229,7 +217,7 @@ export function renderDestinyShareCardDataUrl(
   );
 
   // Song-Edition Architectural Divider (Celadon Lead + Rotated Tea-Gold Diamond + Trailing Rule)
-  ctx.fillStyle = isDark ? "#8ec2b8" : isCeladon ? "#d8c29d" : "#3a6d66";
+  ctx.fillStyle = isDark ? "#8ec2b8" : isCeladon ? "#dfc79a" : "#3a6d66";
   ctx.fillRect(108, 259, 44, 2.5);
   ctx.save();
   ctx.translate(166, 260);
@@ -378,10 +366,10 @@ export function renderDestinyShareCardDataUrl(
 
   // Authentic Cinnabar Hanko Chop Seal (玄樞之印)
   ctx.save();
-  ctx.strokeStyle = isDark || isCeladon ? "#dc6046" : "#b04038";
+  ctx.strokeStyle = isDark || isCeladon ? og.cinnabar : GENSHU_PALETTE.yang.cinnabar;
   ctx.lineWidth = 2;
   ctx.strokeRect(W - 166, 1204, 58, 58);
-  ctx.fillStyle = isDark || isCeladon ? "#dc6046" : "#b04038";
+  ctx.fillStyle = isDark || isCeladon ? og.cinnabar : GENSHU_PALETTE.yang.cinnabar;
   ctx.font = '700 18px "Noto Serif TC", serif';
   ctx.textAlign = "center";
   ctx.fillText("玄樞", W - 137, 1229);

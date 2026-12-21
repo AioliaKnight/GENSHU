@@ -50,7 +50,7 @@ export const GENSHU_PALETTE = {
     brand: "#87bcb2",         // 秘色柔青 Soft Secret Celadon (Yin Brand Signature)
     primaryBg: "#386961",     // 深窯柔青 Soft Deep Kiln Celadon
     primaryText: "#f7f4ec",
-    gold: "#d1b582",          // 月華茶金 Pale Champagne Tea-Gold
+    gold: "#dfc79a",          // 月華茶金 Pale Champagne Tea-Gold
     cinnabar: "#e8847a",      // 珊瑚柔朱 Soft Coral Vermilion (火)
     jade: "#7bc490",          // 翠竹柔綠 Luminous Bamboo Green (木)
     indigo: "#76b3e2",        // 煙雨縹藍 Clear Misty Sky-Indigo (水)
@@ -66,12 +66,28 @@ export const GENSHU_PALETTE = {
     card: "#1a1917",          // 暖黑典藏盒 Warm Obsidian Collector Surface
     elevated: "#23201c",      // 墨金微階 Recessed Obsidian Well
     ink: "#f0ebe2",           // 宣紙象牙白 Ivory Editorial Ink
-    gold: "#c8b08a",          // 香檳鎏金 Champagne Bronze-Gold Foil
-    goldDeep: "#9f8458",      // 古銅暗金 Deep Antique Bronze
+    gold: "#dfc79a",          // 香檳鎏金 Champagne Bronze-Gold Foil
+    goldDeep: "#82602d",      // 淺底文字金（金單一化後與 --gold-on-light 同值）
     cinnabar: "#dc6046",      // 硃砂樞點 Single Cinnabar Pivot Dot
     celadonRibbon: "#3c6e67", // 汝窯青暗扣 Signature Ru-Celadon Ribbon Accent
-    borderHairline: "rgba(200, 176, 138, 0.28)",
-    borderSoft: "rgba(200, 176, 138, 0.16)",
+    borderHairline: "rgba(223, 199, 154, 0.28)",
+    borderSoft: "rgba(223, 199, 154, 0.16)",
+  },
+} as const;
+
+/** 印卡材質色票單一來源（第三期）：shareCardRenderer 只讀此表，不再散落 hex。 */
+export const SHARE_CARD_MATERIALS = {
+  celadon: {
+    canvas: "#2b544e",
+    card: "#3a6d66",
+    elevated: "#315f59",
+    ink: "#f8f5ee",
+    muted: "#d8e7e3",
+    gold: "#dfc79a",
+    cinnabar: "#f29482",
+    jade: "#a6dfd0",
+    indigo: "#a8d2f2",
+    borderSubtle: "rgba(248, 245, 238, 0.22)",
   },
 } as const;
 
@@ -376,7 +392,7 @@ export const SUB_BRAND_KILN_PALETTE: Record<SubBrandKilnSpec["id"], SubBrandKiln
     lockupName: "GENSHU | TAROT",
     kilnName: "星夜深靛",
     tileHex: "#182635",
-    pivotHex: "#c9a66b",
+    pivotHex: "#dfc79a",
     lineHex: "#f7f3eb",
     canvasHex: "#e3dcd0",
   },
@@ -385,7 +401,7 @@ export const SUB_BRAND_KILN_PALETTE: Record<SubBrandKilnSpec["id"], SubBrandKiln
     lockupName: "GENSHU · BAZI",
     kilnName: "鈞窯海棠暗朱",
     tileHex: "#8f3b35",
-    pivotHex: "#c9a66b",
+    pivotHex: "#dfc79a",
     lineHex: "#f7f3eb",
     canvasHex: "#e3dcd0",
   },
@@ -432,7 +448,7 @@ export const LOGO_COLORWAY_SPECS: Record<LogoColorwayId, LogoColorwaySpec> = {
     yangEnso: "#f8f5ee",
     yangPivot: "#dc6046",
     yinTile: "#161513",
-    yinEnso: "#c8b08a",
+    yinEnso: "#dfc79a",
     yinPivot: "#dc6046",
     hairlineHex: "#3c6e67",
     svgAsset: "/brand/genshu-mark-celadon.svg",
@@ -443,12 +459,12 @@ export const LOGO_COLORWAY_SPECS: Record<LogoColorwayId, LogoColorwaySpec> = {
     enName: "Obsidian Collector Gold",
     routesLabel: "VIP 典藏・深色特輯・年度印卡",
     yangTile: "#161513",
-    yangEnso: "#c8b08a",
+    yangEnso: "#dfc79a",
     yangPivot: "#dc6046",
     yinTile: "#161513",
-    yinEnso: "#c8b08a",
+    yinEnso: "#dfc79a",
     yinPivot: "#dc6046",
-    hairlineHex: "#c8b08a",
+    hairlineHex: "#dfc79a",
     svgAsset: "/brand/genshu-mark-gold.svg",
   },
 };
@@ -499,7 +515,7 @@ export const TRI_GROUND_VI_SPECS: Record<TriGroundId, TriGroundVISpec> = {
     ensoHex: "#F8F5EE",
     wordmarkEnHex: "#F8F5EE",
     wordmarkZhHex: "#F8F5EE",
-    dividerHex: "#D8C29D",
+    dividerHex: "#dfc79a",
     pivotHex: "#DC6046",
     subtitleHex: "#D8E7E3",
     luminanceRule: "品牌專色底（#3A6D66 / #3C6E67）",
@@ -511,7 +527,7 @@ export const TRI_GROUND_VI_SPECS: Record<TriGroundId, TriGroundVISpec> = {
     swatches: [
       { hex: "#3A6D66", label: "汝窯天青底" },
       { hex: "#F8F5EE", label: "宣紙象牙紋" },
-      { hex: "#D8C29D", label: "茶金細線" },
+      { hex: "#dfc79a", label: "茶金細線" },
       { hex: "#DC6046", label: "硃砂樞點" },
     ],
     assets: {
@@ -562,7 +578,7 @@ export const TRI_GROUND_VI_SPECS: Record<TriGroundId, TriGroundVISpec> = {
     surfaceBorderHex: "rgba(223, 199, 154, 0.34)",
     ensoHex: "#DFC79A",
     wordmarkEnHex: "#DFC79A",
-    wordmarkZhHex: "#C8B08A",
+    wordmarkZhHex: "#dfc79a",
     dividerHex: "#DC6046",
     pivotHex: "#DC6046",
     subtitleHex: "#A8987E",
@@ -574,7 +590,7 @@ export const TRI_GROUND_VI_SPECS: Record<TriGroundId, TriGroundVISpec> = {
     scenarios: "暗色模式頁首、Master VIP 尊榮卡、精裝硬殼命書、典藏分享圖與實體禮盒燙金",
     swatches: [
       { hex: "#161513", label: "松煙玄墨底" },
-      { hex: "#C8B08A", label: "香檳鎏金紋" },
+      { hex: "#dfc79a", label: "香檳鎏金紋" },
       { hex: "#F0EBE2", label: "宣紙象牙字" },
       { hex: "#DC6046", label: "硃砂樞點" },
     ],

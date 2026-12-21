@@ -277,7 +277,42 @@ export const STUDIO_ROUTES: readonly StudioRouteConfig[] = [
     priority: 0.92,
     changeFrequency: "weekly",
   },
+ ] as const;
+
+/** Core public pages outside the 20 studio modules (SEO contract registry). */
+export const CORE_PUBLIC_ROUTES = [
+  {
+    path: "/pricing",
+    name: "方案與定價",
+    title: "方案與定價・免費探索版／深度探索版 Pro／專業顧問版 Master",
+    description:
+      "GENSHU 玄樞三方案完整對照：免費探索版、深度探索版 Pro 與專業顧問版 Master 的月繳、年繳與權益，以定價常數為唯一真相來源。",
+    priority: 0.82,
+    changeFrequency: "weekly" as const,
+  },
 ] as const;
+
+export function buildPricingMetadata(): Metadata {
+  const route = CORE_PUBLIC_ROUTES[0];
+  return {
+    title: route.title,
+    description: route.description,
+    keywords: ["GENSHU", "玄樞", "定價", "訂閱方案", "Pro", "Master"],
+    alternates: {
+      canonical: route.path,
+      languages: { "zh-Hant": route.path, "zh-TW": route.path, "x-default": route.path },
+    },
+    openGraph: {
+      type: "website",
+      locale: "zh_TW",
+      url: `${SITE_URL}${route.path}`,
+      siteName: SITE_BRAND,
+      title: `${route.name}｜${SITE_BRAND}`,
+      description: route.description,
+    },
+    twitter: { card: "summary_large_image", title: `${route.name}｜${SITE_BRAND}`, description: route.description },
+  };
+}
 
 const ROUTE_BY_TAB = new Map<TabKey, StudioRouteConfig>(
   STUDIO_ROUTES.map((r) => [r.tab, r])
@@ -383,7 +418,7 @@ export const LANDING_GEO_FAQS: ReadonlyArray<{ q: string; a: string }> = [
   },
   {
     q: "免費入門版與 Pro／Master 訂閱版的主要差異是什麼？",
-    a: "探索入門版（免費）即可完成真太陽時八字、紫微斗數、西洋星盤、易經、塔羅與活盤基礎體驗；Pro 與 Master 版則解鎖深度多維報告、顧問級 PDF 命書匯出、無上限親友合盤檔案與專業工作台工具。",
+    a: "免費探索版即可完成真太陽時八字、紫微斗數、西洋星盤、易經、塔羅與活盤基礎體驗；Pro 與 Master 版則解鎖深度多維報告、顧問級 PDF 命書匯出、無上限親友合盤檔案與專業工作台工具。",
   },
 ];
 

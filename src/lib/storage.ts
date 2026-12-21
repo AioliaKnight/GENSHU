@@ -159,6 +159,49 @@ export function writeStorage<T>(key: string, value: T): void {
   }
 }
 
+/**
+ * Theme mode is the one value every page must read identically.
+ * Historical writers disagreed: some stored raw `ink`, others JSON `"ink"`,
+ * and Tarot used a separate `genshu_theme_mode` key — so the theme flipped
+ * depending on which page wrote last. Canonical form is raw `ink` | `paper`
+ * under STORAGE_KEYS.THEME; reads tolerate every legacy shape.
+ */
+export type ThemeMode = "paper" | "ink";
+
+export function readThemeMode(): ThemeMode {
+  if (typeof window === "undefined") return "paper";
+  try {
+    const raw =
+      window.localStorage.getItem(STORAGE_KEYS.THEME) ??
+      window.localStorage.getItem("genshu_theme_mode");
+    if (!raw) return "paper";
+    const value = raw.replace(/^"+|"+$/g, "").trim().toLowerCase();
+    return value === "ink" || value === "dark" ? "ink" : "paper";
+  } catch {
+    return "paper";
+  }
+}
+
+export function writeThemeMode(mode: ThemeMode): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(STORAGE_KEYS.THEME, mode);
+    window.localStorage.removeItem("genshu_theme_mode");
+  } catch {
+    // ignore storage errors
+  }
+  document.documentElement.classList.toggle("theme-ink", mode === "ink");
+}
+
+/** Apply the saved theme to <html> and report whether Yin is active. */
+export function applySavedTheme(): boolean {
+  const ink = readThemeMode() === "ink";
+  if (typeof document !== "undefined") {
+    document.documentElement.classList.toggle("theme-ink", ink);
+  }
+  return ink;
+}
+
 export function removeStorage(key: string): void {
   if (typeof window === "undefined") return;
   try {
@@ -238,6 +281,13 @@ export async function bootstrapVaultDB(): Promise<void> {
 }
 
 /**
+ * 分析引擎版本（第二期信任修復）：引擎輸出語意有變（格局判定、大運事實、
+ * 喜用來源等）就 bump 此值；cache key 與 isFreshSchema 雙重驗證，
+ * 舊版快取自動失效，不會把修好的 bug 又從快取讀回來。
+ */
+export const ANALYSIS_ENGINE_VERSION = "engine-2026.12-phase2" as const;
+
+/**
  * Deterministic cache key for /api/analyze results
  */
 export function buildAnalysisCacheKey(input: {
@@ -255,6 +305,7 @@ export function buildAnalysisCacheKey(input: {
 }): string {
   const sig = [
     "v13",
+    ANALYSIS_ENGINE_VERSION,
     (input.name || "").trim(),
     (input.formerName || "").trim(),
     input.calendarType || "solar",

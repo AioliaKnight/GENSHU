@@ -89,8 +89,8 @@ export function LightningQuizPanel({
 
   if (phase === "idle") {
     return (
-      <div className="rounded-2xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-6 text-center space-y-4">
-        <div className="w-14 h-14 mx-auto rounded-2xl bg-[#284664] border border-[#c9a66b]/55 text-[#c9a66b] flex items-center justify-center">
+      <div className="rounded-[3px] bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-6 text-center space-y-4">
+        <div className="w-14 h-14 mx-auto rounded-[3px] bg-[#284664] border border-[var(--gold-on-dark)]/55 text-[var(--gold-on-dark)] flex items-center justify-center">
           <Zap className="w-6 h-6" />
         </div>
         <div className="space-y-1.5 max-w-md mx-auto">
@@ -109,7 +109,7 @@ export function LightningQuizPanel({
         <button
           type="button"
           onClick={start}
-          className="inline-flex items-center justify-center gap-2 px-6 min-h-[46px] rounded-xl bg-[#284664] text-[#f7f2e8] border border-[#c9a66b]/45 text-[14px] font-medium touch-manipulation hover:bg-[#315477] transition-colors"
+          className="inline-flex items-center justify-center gap-2 px-6 min-h-[46px] rounded-[3px] bg-[#284664] text-[#f7f2e8] border border-[var(--gold-on-dark)]/45 text-[14px] font-medium touch-manipulation hover:bg-[#315477] transition-colors"
         >
           <Play className="w-4 h-4" />
           立即開始計時
@@ -122,8 +122,8 @@ export function LightningQuizPanel({
     const isNewBest = score > bestScore;
     const acc = answered > 0 ? Math.round((score / answered) * 100) : 0;
     return (
-      <div className="rounded-2xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-6 text-center space-y-4">
-        <div className="w-16 h-16 mx-auto rounded-2xl bg-[#284664] border border-[#c9a66b]/55 text-[#c9a66b] flex items-center justify-center">
+      <div className="rounded-[3px] bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-6 text-center space-y-4">
+        <div className="w-16 h-16 mx-auto rounded-[3px] bg-[#284664] border border-[var(--gold-on-dark)]/55 text-[var(--gold-on-dark)] flex items-center justify-center">
           <Trophy className="w-7 h-7" />
         </div>
         <div className="space-y-1">
@@ -138,7 +138,7 @@ export function LightningQuizPanel({
         <button
           type="button"
           onClick={start}
-          className="inline-flex items-center justify-center gap-2 px-5 min-h-[44px] rounded-xl bg-[#284664] text-[#f7f2e8] border border-[#c9a66b]/45 text-[13.5px] font-medium touch-manipulation"
+          className="inline-flex items-center justify-center gap-2 px-5 min-h-[44px] rounded-[3px] bg-[#284664] text-[#f7f2e8] border border-[var(--gold-on-dark)]/45 text-[13.5px] font-medium touch-manipulation"
         >
           <RotateCcw className="w-4 h-4" />
           再戰 60 秒
@@ -180,7 +180,7 @@ export function LightningQuizPanel({
       </div>
 
       <div
-        className={`flex flex-col sm:flex-row gap-4 items-center sm:items-start rounded-2xl p-2 transition-colors ${
+        className={`flex flex-col sm:flex-row gap-4 items-center sm:items-start rounded-[3px] p-2 transition-colors ${
           flash === "ok"
             ? "bg-[var(--accent-jade-bg)]"
             : flash === "bad"
@@ -192,7 +192,7 @@ export function LightningQuizPanel({
           <img
             src={getTarotArtworkPath(currentQ.target.id)}
             alt="閃電考牌面"
-            className="w-36 sm:w-40 aspect-[2/3] rounded-xl object-cover bg-[#0e0d0b] shrink-0"
+            className="w-36 sm:w-40 aspect-[2/3] rounded-[3px] object-cover bg-[#0e0d0b] shrink-0"
           />
         )}
         <div className="flex-1 w-full space-y-3">
@@ -205,7 +205,7 @@ export function LightningQuizPanel({
                 key={opt.id}
                 type="button"
                 onClick={() => handlePick(opt.id)}
-                className="text-left px-3.5 py-3 min-h-[48px] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[14px] font-semibold text-[var(--text-main)] hover:border-[var(--accent-starlight)] active:scale-[0.98] transition-all touch-manipulation"
+                className="text-left px-3.5 py-3 min-h-[48px] rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[14px] font-semibold text-[var(--text-main)] hover:border-[var(--accent-starlight)] active:scale-[0.98] transition-all touch-manipulation"
               >
                 {opt.name}
               </button>

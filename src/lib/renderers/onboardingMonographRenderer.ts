@@ -118,7 +118,7 @@ function drawFlatGenshuSeal(
   ctx.save();
   const r = Math.round(size * 0.22);
   const tileBg = isYin ? "#161513" : "#3a6d66";
-  const ensoColor = isYin ? "#c8b08a" : "#f8f5ee";
+  const ensoColor = isYin ? "#dfc79a" : "#f8f5ee";
   const pivotColor = "#dc6046";
 
   ctx.beginPath();
@@ -132,7 +132,7 @@ function drawFlatGenshuSeal(
   ctx.fill();
 
   if (isYin) {
-    ctx.strokeStyle = "rgba(200, 176, 138, 0.42)";
+    ctx.strokeStyle = "rgba(223, 199, 154, 0.42)";
     ctx.lineWidth = 1.5;
     ctx.stroke();
   }
@@ -194,7 +194,7 @@ export function renderOnboardingMonographPng(
   const ink = pal.ink;
   const secondary = pal.secondaryInk;
   const muted = pal.muted;
-  const brand = opts.isYin ? "#c8b08a" : "#3a6d66";
+  const brand = opts.isYin ? "#dfc79a" : "#3a6d66";
   const gold = pal.gold;
   const cinnabar = opts.isYin ? "#dc6850" : "#dc6046";
   const hairline = opts.isYin ? "rgba(237,232,223,0.18)" : "rgba(46,38,29,0.18)";
@@ -501,7 +501,7 @@ export function renderOnboardingMonographPng(
   // CIS v7.2 Proposal 01 Vertical-Hairline Wordmark (GENSHU | 玄樞)
   const wordX = innerX + 90;
   ctx.textAlign = "left";
-  ctx.fillStyle = opts.isYin ? "#c8b08a" : ink;
+  ctx.fillStyle = opts.isYin ? "#dfc79a" : ink;
   ctx.font = `700 29px "Cinzel", ${serif}`;
   ctx.fillText("GENSHU", wordX, footY + 66);
   const latinWidth = ctx.measureText("GENSHU").width;

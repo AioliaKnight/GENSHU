@@ -461,7 +461,7 @@ export function buildMasterSynthesis(params: {
       : "防禦蓄能期";
 
   const currentDaYunBrief = currentDaYun
-    ? `現行 ${currentDaYun.startAge}–${currentDaYun.endAge} 歲【${currentDaYun.ganZhi}】大運（${currentDaYun.ganTenGod}・${currentDaYun.element}行${currentDaYun.favorability}，${currentDaYun.startYear}–${currentDaYun.endYear}）`
+    ? `現行虛歲 ${currentDaYun.startAge}–${currentDaYun.endAge} 歲【${currentDaYun.ganZhi}】大運（${currentDaYun.ganTenGod}・${currentDaYun.element}行${currentDaYun.favorability}，西元 ${currentDaYun.startYear}–${currentDaYun.endYear}）`
     : "現行本命盤大運過渡區間";
 
   // Build Rich 10-System Target-Year Annual Panorama (Zero boilerplate across years!)

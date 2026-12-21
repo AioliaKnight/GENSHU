@@ -1,7 +1,7 @@
 /**
  * GENSHU · 玄樞 — 跨派系衝突仲裁劇本知識庫（第 62 座典藏資料庫）
  *
- * 專收東方內部、派別法門、西方內部與東西跨脈 12 組高頻真實衝突劇本：
+ * 專收東方內部、派別法門、西方內部與東西跨脈 30 組高頻真實衝突劇本（第三期由 14 組擴充）：
  * 明確交代「兩派為何說法相反」「現實生活中的真實體感」「分層裁決原則」與「雙軌化解策略」。
  * 恪守零對比句模板循環、零圖片表情符號、100% 確定性可重現。
  */
@@ -27,7 +27,23 @@ export type SchoolConflictId =
   | "CROSS_NAME_GAP_VS_NATAL_STRENGTH"
   | "CROSS_BAZI_SHARPNESS_VS_WEST_WATER_CAUTION"
   | "WEST_HD_SPLIT_DEF_VS_SINGLE_FOCUS"
-  | "CROSS_HIGH_CONSENSUS_GUARD";
+  | "CROSS_HIGH_CONSENSUS_GUARD"
+  | "EAST_BAZI_OFFICER_VS_ZIWEI_CAREER_HUAJI"
+  | "EAST_ZIWEI_SPOUSE_VS_BAZI_DAYBRANCH"
+  | "EAST_QIMEN_GOOD_DOOR_VS_BAZI_JISHEN_YEAR"
+  | "EAST_LIUYAO_GOOD_VS_MEIHUA_TI_YONG"
+  | "WEST_MERCURY_RETRO_VS_HD_AUTHORITY"
+  | "WEST_VENUS_HARMONY_VS_MARS_DRIVE"
+  | "WEST_HD_EMOTIONAL_WAVE_VS_ASTRO_MOON_STABLE"
+  | "CROSS_EAST_LUCK_YEAR_VS_WEST_SATURN_RETURN"
+  | "CROSS_TAROT_POSITIVE_VS_BAZI_GUARD_YEAR"
+  | "CROSS_ICHING_CHANGE_VS_ZIWEI_STABLE_PALACE"
+  | "CROSS_RUNES_GUARD_VS_NATAL_EXPANSION"
+  | "EAST_NAME_STRONG_VS_BAZI_WEAK"
+  | "WEST_NATAL_FIRE_VS_VEDIC_EARTH"
+  | "CROSS_FENGSHUI_GOOD_VS_TIMING_BAD_DAY"
+  | "EAST_ZIWEI_HUALU_CAREER_VS_BAZI_WEALTH_LEAK"
+  | "CROSS_COMPAT_HIGH_VS_TIMING_LOW";
 
 export interface SchoolConflictScript {
   id: SchoolConflictId;
@@ -312,4 +328,250 @@ export const SCHOOL_CONFLICT_ARBITRATION_DB: Record<SchoolConflictId, SchoolConf
     shortTermOwner: "十脈同頻動能（把握旺月果斷執行）",
     longTermOwner: "事前風控紀律（將順風成果鎖成跨年護城河）",
   },
+  EAST_BAZI_OFFICER_VS_ZIWEI_CAREER_HUAJI: {
+    id: "EAST_BAZI_OFFICER_VS_ZIWEI_CAREER_HUAJI",
+    category: "東方內部衝突",
+    title: "八字官星得力 × 紫微官祿化忌",
+    schoolAName: "子平八字（正官）",
+    schoolBName: "紫微斗數（官祿宮）",
+    schoolAVoice: "官星清透，體制與名分運佳。",
+    schoolBVoice: "官祿宮化忌，職場人事與責任邊界易卡關。",
+    whyTheyDisagree: "八字看名分機會，紫微看職場現場摩擦。",
+    realLifeFeeling: "升遷機會來了，團隊人事卻特別耗神。",
+    arbitrationRule: "接名分、守邊界：重要承諾書面化。",
+    dualTrackAction: "接下能累積名聲的任務，人事糾紛交流程處理。",
+    shortTermOwner: "紫微官祿（人事風控）",
+    longTermOwner: "八字官星（名分累積）",
+  },
+  EAST_ZIWEI_SPOUSE_VS_BAZI_DAYBRANCH: {
+    id: "EAST_ZIWEI_SPOUSE_VS_BAZI_DAYBRANCH",
+    category: "東方內部衝突",
+    title: "紫微夫妻宮熱絡 × 八字日支受沖",
+    schoolAName: "紫微斗數（夫妻宮）",
+    schoolBName: "子平八字（日支）",
+    schoolAVoice: "夫妻宮星曜熱絡，感情機會與互動強。",
+    schoolBVoice: "日支受沖，親密關係的日常節奏易動盪。",
+    whyTheyDisagree: "紫微看緣分場，八字看相處底盤。",
+    realLifeFeeling: "桃花與機會多，穩定相處卻需要磨合。",
+    arbitrationRule: "先穩日常節奏，再談承諾升級。",
+    dualTrackAction: "約定相處規則與獨處時間，重大決定延後複核。",
+    shortTermOwner: "八字日支（日常穩定）",
+    longTermOwner: "紫微夫妻（緣分經營）",
+  },
+  EAST_QIMEN_GOOD_DOOR_VS_BAZI_JISHEN_YEAR: {
+    id: "EAST_QIMEN_GOOD_DOOR_VS_BAZI_JISHEN_YEAR",
+    category: "流派法門差異",
+    title: "奇門吉門開 × 八字忌神年",
+    schoolAName: "奇門遁甲（八門）",
+    schoolBName: "子平八字（流年喜忌）",
+    schoolAVoice: "當下時空吉門開啟，適合啟動。",
+    schoolBVoice: "流年忌神當令，大勢宜守。",
+    whyTheyDisagree: "奇門看時點，八字看年份大勢。",
+    realLifeFeeling: "某幾天特別順，整體年份卻偏守。",
+    arbitrationRule: "小步啟動、大勢守成，規模分級。",
+    dualTrackAction: "用吉門時段談判試水，重押等流年轉換。",
+    shortTermOwner: "八字流年（規模控管）",
+    longTermOwner: "奇門時點（窗口運用）",
+  },
+  EAST_LIUYAO_GOOD_VS_MEIHUA_TI_YONG: {
+    id: "EAST_LIUYAO_GOOD_VS_MEIHUA_TI_YONG",
+    category: "流派法門差異",
+    title: "六爻用神旺 × 梅花體用受剋",
+    schoolAName: "京房六爻（用神）",
+    schoolBName: "梅花易數（體用）",
+    schoolAVoice: "用神旺相，所問之事有力。",
+    schoolBVoice: "體用相剋，過程消耗偏高。",
+    whyTheyDisagree: "六爻看事成與否，梅花看體感成本。",
+    realLifeFeeling: "事情能成，但過程比預期累。",
+    arbitrationRule: "成事優先，預留恢復與成本上限。",
+    dualTrackAction: "設定投入上限，達標即收尾。",
+    shortTermOwner: "梅花體用（成本控管）",
+    longTermOwner: "六爻用神（目標達成）",
+  },
+  WEST_MERCURY_RETRO_VS_HD_AUTHORITY: {
+    id: "WEST_MERCURY_RETRO_VS_HD_AUTHORITY",
+    category: "西方內部衝突",
+    title: "水星逆行溝通亂 × 人類圖權威清晰",
+    schoolAName: "西洋星盤（行運水逆）",
+    schoolBName: "人類圖（內在權威）",
+    schoolAVoice: "水逆期溝通與文件易出錯。",
+    schoolBVoice: "權威訊號清晰，內在知道答案。",
+    whyTheyDisagree: "星盤看外部訊息品質，人類圖看決策來源。",
+    realLifeFeeling: "心裡有底，溝通卻頻頻誤會。",
+    arbitrationRule: "決策可定，溝通加倍確認。",
+    dualTrackAction: "重要訊息書面複述，合約逐條核對。",
+    shortTermOwner: "星盤水逆（溝通防呆）",
+    longTermOwner: "人類圖權威（決策定錨）",
+  },
+  WEST_VENUS_HARMONY_VS_MARS_DRIVE: {
+    id: "WEST_VENUS_HARMONY_VS_MARS_DRIVE",
+    category: "西方內部衝突",
+    title: "金星求和 × 火星想衝",
+    schoolAName: "西洋星盤（金星）",
+    schoolBName: "西洋星盤（火星）",
+    schoolAVoice: "金星強調和諧與被喜歡。",
+    schoolBVoice: "火星推動競爭與直接爭取。",
+    whyTheyDisagree: "同一星盤內，關係需求與行動慾拉扯。",
+    realLifeFeeling: "想爭取又怕破壞關係。",
+    arbitrationRule: "分場合：談判直接、相處柔和。",
+    dualTrackAction: "把訴求寫成方案，用數據代替情緒施壓。",
+    shortTermOwner: "金星（關係維護）",
+    longTermOwner: "火星（目標推進）",
+  },
+  WEST_HD_EMOTIONAL_WAVE_VS_ASTRO_MOON_STABLE: {
+    id: "WEST_HD_EMOTIONAL_WAVE_VS_ASTRO_MOON_STABLE",
+    category: "西方內部衝突",
+    title: "人類圖情緒波 × 星盤月亮穩定",
+    schoolAName: "人類圖（情緒中心）",
+    schoolBName: "西洋星盤（月亮）",
+    schoolAVoice: "情緒權威需要時間走完波浪。",
+    schoolBVoice: "月亮相位穩定，日常情緒底盤穩。",
+    whyTheyDisagree: "人類圖看決策時機，星盤看情緒底色。",
+    realLifeFeeling: "平日穩定，重大決定前情緒起伏大。",
+    arbitrationRule: "小事即決，大事等波浪走完。",
+    dualTrackAction: "重大承諾至少隔一夜再答覆。",
+    shortTermOwner: "人類圖情緒（決策時機）",
+    longTermOwner: "星盤月亮（日常安頓）",
+  },
+  CROSS_EAST_LUCK_YEAR_VS_WEST_SATURN_RETURN: {
+    id: "CROSS_EAST_LUCK_YEAR_VS_WEST_SATURN_RETURN",
+    category: "東西跨脈衝突",
+    title: "東方流年順風 × 西方土星回歸",
+    schoolAName: "八字紫微（流年）",
+    schoolBName: "西洋星盤（土星回歸）",
+    schoolAVoice: "流年喜用，外部機會順。",
+    schoolBVoice: "土星回歸要求結構重整與責任升級。",
+    whyTheyDisagree: "東方看機會，西看人生階段功課。",
+    realLifeFeeling: "機會來了，同時被要求長大。",
+    arbitrationRule: "接機會、補結構，雙線並行。",
+    dualTrackAction: "把新機會做成制度與長期資產。",
+    shortTermOwner: "土星回歸（結構重整）",
+    longTermOwner: "東方流年（機會把握）",
+  },
+  CROSS_TAROT_POSITIVE_VS_BAZI_GUARD_YEAR: {
+    id: "CROSS_TAROT_POSITIVE_VS_BAZI_GUARD_YEAR",
+    category: "東西跨脈衝突",
+    title: "塔羅牌面積極 × 八字守成年",
+    schoolAName: "偉特塔羅（當下牌陣）",
+    schoolBName: "子平八字（流年）",
+    schoolAVoice: "牌面指向行動與突破。",
+    schoolBVoice: "流年宜守，忌大額重押。",
+    whyTheyDisagree: "塔羅看當下心念，八字看年份節奏。",
+    realLifeFeeling: "心很想衝，年份卻提醒收斂。",
+    arbitrationRule: "小規模試行，驗證後再加碼。",
+    dualTrackAction: "先做低成本版本，數據說話再擴大。",
+    shortTermOwner: "八字流年（規模）",
+    longTermOwner: "塔羅（方向）",
+  },
+  CROSS_ICHING_CHANGE_VS_ZIWEI_STABLE_PALACE: {
+    id: "CROSS_ICHING_CHANGE_VS_ZIWEI_STABLE_PALACE",
+    category: "東西跨脈衝突",
+    title: "易經變卦動象 × 紫微宮位穩定",
+    schoolAName: "周易（變爻）",
+    schoolBName: "紫微斗數（本命宮位）",
+    schoolAVoice: "變爻顯示局勢正在轉換。",
+    schoolBVoice: "本命宮位結構穩定，底盤不變。",
+    whyTheyDisagree: "易經看事件變化，紫微看人生結構。",
+    realLifeFeeling: "眼前事在變，長期方向其實沒變。",
+    arbitrationRule: "應變不換道，守住主軸。",
+    dualTrackAction: "調整做法，保留目標與底線。",
+    shortTermOwner: "易經變爻（應變）",
+    longTermOwner: "紫微宮位（主軸）",
+  },
+  CROSS_RUNES_GUARD_VS_NATAL_EXPANSION: {
+    id: "CROSS_RUNES_GUARD_VS_NATAL_EXPANSION",
+    category: "東西跨脈衝突",
+    title: "盧恩守勢符 × 星盤擴張相位",
+    schoolAName: "北歐盧恩（抽石）",
+    schoolBName: "西洋星盤（木星相位）",
+    schoolAVoice: "符石提醒守護與等待。",
+    schoolBVoice: "木星相位帶來擴張機會。",
+    whyTheyDisagree: "盧恩看當下訊號，星盤看長期格局。",
+    realLifeFeeling: "機會在眼前，直覺卻說先等。",
+    arbitrationRule: "先查證條件，再決定進場規模。",
+    dualTrackAction: "核實合約與現金流，條件齊備再進。",
+    shortTermOwner: "盧恩（時點警示）",
+    longTermOwner: "星盤木星（格局）",
+  },
+  EAST_NAME_STRONG_VS_BAZI_WEAK: {
+    id: "EAST_NAME_STRONG_VS_BAZI_WEAK",
+    category: "東方內部衝突",
+    title: "姓名五格強 × 八字身弱",
+    schoolAName: "康熙姓名（五格）",
+    schoolBName: "子平八字（日主）",
+    schoolAVoice: "姓名格局強，社會形象有力。",
+    schoolBVoice: "日主偏弱，需要借力與休息。",
+    whyTheyDisagree: "姓名看外顯標籤，八字看內在電池。",
+    realLifeFeeling: "外人覺得你很強，自己卻容易累。",
+    arbitrationRule: "形象續用，節奏降載。",
+    dualTrackAction: "把強勢形象用在關鍵場合，日常保留恢復。",
+    shortTermOwner: "八字身弱（精力）",
+    longTermOwner: "姓名五格（形象）",
+  },
+  WEST_NATAL_FIRE_VS_VEDIC_EARTH: {
+    id: "WEST_NATAL_FIRE_VS_VEDIC_EARTH",
+    category: "西方內部衝突",
+    title: "西洋火象強 × 吠陀土象穩",
+    schoolAName: "西洋星盤（元素）",
+    schoolBName: "印度吠陀（月宿）",
+    schoolAVoice: "火象強，行動與熱情旺。",
+    schoolBVoice: "月宿偏土，重視穩定與累積。",
+    whyTheyDisagree: "西洋看表達，吠陀看心智底色。",
+    realLifeFeeling: "外表熱情，內心其實求穩。",
+    arbitrationRule: "熱情開場，制度收尾。",
+    dualTrackAction: "新計畫先試行，穩定後制度化。",
+    shortTermOwner: "吠陀月宿（底盤）",
+    longTermOwner: "西洋火象（啟動）",
+  },
+  CROSS_FENGSHUI_GOOD_VS_TIMING_BAD_DAY: {
+    id: "CROSS_FENGSHUI_GOOD_VS_TIMING_BAD_DAY",
+    category: "東西跨脈衝突",
+    title: "風水方位佳 × 擇吉日課差",
+    schoolAName: "玄空風水（方位）",
+    schoolBName: "黃曆擇吉（日課）",
+    schoolAVoice: "方位氣場佳，適合佈局。",
+    schoolBVoice: "當日日課不利啟動。",
+    whyTheyDisagree: "風水看空間，擇吉看時間。",
+    realLifeFeeling: "地方對了，日子不對。",
+    arbitrationRule: "先佈局、後啟動，分兩步。",
+    dualTrackAction: "先整理空間，選好日再正式啟用。",
+    shortTermOwner: "擇吉（時點）",
+    longTermOwner: "風水（空間）",
+  },
+  EAST_ZIWEI_HUALU_CAREER_VS_BAZI_WEALTH_LEAK: {
+    id: "EAST_ZIWEI_HUALU_CAREER_VS_BAZI_WEALTH_LEAK",
+    category: "東方內部衝突",
+    title: "紫微官祿化祿 × 八字財星受制",
+    schoolAName: "紫微斗數（官祿化祿）",
+    schoolBName: "子平八字（財星）",
+    schoolAVoice: "事業資源與名聲進帳順。",
+    schoolBVoice: "財星受制，留存與變現卡關。",
+    whyTheyDisagree: "紫微看事業場，八字看財的流向。",
+    realLifeFeeling: "工作機會多，錢卻留不住。",
+    arbitrationRule: "事業衝刺，財務分帳。",
+    dualTrackAction: "收入自動分帳，投資延後決策。",
+    shortTermOwner: "八字財星（留存）",
+    longTermOwner: "紫微官祿（事業）",
+  },
+  CROSS_COMPAT_HIGH_VS_TIMING_LOW: {
+    id: "CROSS_COMPAT_HIGH_VS_TIMING_LOW",
+    category: "東西跨脈衝突",
+    title: "合盤契合高 × 當下時機低",
+    schoolAName: "雙人合盤（契合）",
+    schoolBName: "擇吉流年（時機）",
+    schoolAVoice: "兩人底盤契合，互補性高。",
+    schoolBVoice: "當下時機不利重大承諾。",
+    whyTheyDisagree: "合盤看關係底盤，時機看事件窗口。",
+    realLifeFeeling: "人對了，時間還沒到。",
+    arbitrationRule: "經營關係，延後重大承諾。",
+    dualTrackAction: "先累積共同經驗，好窗口再拍板。",
+    shortTermOwner: "時機（窗口）",
+    longTermOwner: "合盤（底盤）",
+  },
 };
+
+/** 共識模板（第三期補齊 10 組）：多系統同向時的策展句。 */
+export const CONSENSUS_TEMPLATES: readonly string[] = ["兩邊同向時，把力氣集中在一條主線，順風更要留緩衝。", "共識出現代表雜訊低，適合把決定寫成制度。", "東西同頻的年份，先完成代表作再開新局。", "多系統一致看多時，仍要設定停損與現金底線。", "共識是窗口，不是保證；進場規模照計畫。", "兩派同聲時，溝通成本最低，適合談長期合作。", "同向訊號連續出現，代表節奏已對齊，可加速。", "共識期最適合累積信用與作品，複利在此發生。", "一致看守時，先修復底盤，不必硬找機會。", "共識與體感一致時，相信節奏，減少反覆占問。"];
+
+/** 互補模板（第三期補齊 10 組）：不同視角分工時的策展句。 */
+export const COMPLEMENT_TEMPLATES: readonly string[] = ["一邊看時機、一邊看體感，互補使用最完整。", "東方定方向，西方定步調，分工不打架。", "格局給舞台，調候給溫度，兩者都要顧。", "牌面看心念，命盤看節奏，合起來下決定。", "空間對了再等時間，風水與擇吉互補。", "姓名是標籤，八字是電池，外顯與內在分開經營。", "星盤看天賦， 人類圖看決策方式，互補不重疊。", "六爻看成敗，梅花看成本，兩問合一更準。", "合盤看底盤，流年看窗口，人與時分開判斷。", "盧恩提醒當下，星盤指向長線，短長互補。"];

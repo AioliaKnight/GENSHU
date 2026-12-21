@@ -27,6 +27,7 @@ import type {
   HumanDesignResult,
 } from "../types";
 import { birthInputToUtcDate, getGeocentricLongitude, normalizeDeg } from "./natalChartEngine";
+import { taipeiDateString } from "../utils/taipeiTime";
 
 // Exact official 64-Gate Rave I-Ching Mandala order (Jovian Archive / Ra Uru Hu)
 // Gate 41 Line 1 begins at EXACTLY 302° 15' 00" (2°15'00" Aquarius = 302.25° tropical longitude)
@@ -671,7 +672,7 @@ export function calculateHumanDesignTransits(
 
   const newlyDefinedCenters = Array.from(tempDefinedCenters).filter((c) => !natalCenterSet.has(c));
   const sunTransit = transitActivations[0];
-  const dateText = targetDate.toISOString().slice(0, 10);
+  const dateText = taipeiDateString(targetDate); // 流日曆日以台北時區為準
 
   const sunGateMeta = HD_GATE_TRANSIT_ACTION_DB[sunTransit.gate];
   const sunGateBrief = sunGateMeta

@@ -82,11 +82,11 @@ function LunarGlyph({ phaseIndex }: { phaseIndex: number }) {
       aria-hidden="true"
       className="shrink-0"
     >
-      <circle cx="18" cy="18" r="16.5" fill="#284664" stroke="#c9a66b" strokeWidth="1" />
+      <circle cx="18" cy="18" r="16.5" fill="#284664" stroke="var(--gold-on-dark)" strokeWidth="1" />
       {phaseIndex === 0 && (
-        <circle cx="18" cy="18" r="8.5" stroke="#c9a66b" strokeWidth="1.2" opacity="0.7" />
+        <circle cx="18" cy="18" r="8.5" stroke="var(--gold-on-dark)" strokeWidth="1.2" opacity="0.7" />
       )}
-      {phaseIndex === 4 && <circle cx="18" cy="18" r="8.5" fill="#c9a66b" />}
+      {phaseIndex === 4 && <circle cx="18" cy="18" r="8.5" fill="var(--gold-on-dark)" />}
       {(phaseIndex === 1 || phaseIndex === 2 || phaseIndex === 3) && (
         <path
           d={
@@ -96,7 +96,7 @@ function LunarGlyph({ phaseIndex }: { phaseIndex: number }) {
               ? "M18 9.5 A8.5 8.5 0 0 1 18 26.5 Z"
               : "M18 9.5 A8.5 8.5 0 0 1 18 26.5 A4.5 8.5 0 0 1 18 9.5 Z"
           }
-          fill="#c9a66b"
+          fill="var(--gold-on-dark)"
         />
       )}
       {(phaseIndex === 5 || phaseIndex === 6 || phaseIndex === 7) && (
@@ -108,10 +108,10 @@ function LunarGlyph({ phaseIndex }: { phaseIndex: number }) {
               ? "M18 9.5 A8.5 8.5 0 0 0 18 26.5 Z"
               : "M18 9.5 A8.5 8.5 0 0 0 18 26.5 A4.5 8.5 0 0 0 18 9.5 Z"
           }
-          fill="#c9a66b"
+          fill="var(--gold-on-dark)"
         />
       )}
-      <circle cx="18" cy="18" r="11.8" stroke="#c9a66b" strokeWidth="0.5" opacity="0.4" />
+      <circle cx="18" cy="18" r="11.8" stroke="var(--gold-on-dark)" strokeWidth="0.5" opacity="0.4" />
     </svg>
   );
 }
@@ -196,20 +196,20 @@ export function TodayView() {
   return (
     <div className="space-y-4 sm:space-y-5">
       {/* 1. Compact Sanctuary Header + Collapsible 12s Breathing & Soundscape Bar */}
-      <section className="antique-frame rounded-2xl bg-[var(--bg-card)] border-l-[3px] border-l-[#b04038] p-4 sm:p-5 space-y-3.5">
+      <section className="antique-frame rounded-[3px] bg-[var(--bg-card)] border-l-[3px] border-l-[#b04038] p-4 sm:p-5 space-y-3.5">
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-start gap-3 min-w-0">
             <LunarGlyph phaseIndex={lunar.phaseIndex} />
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-[11px] uppercase tracking-[0.2em] font-display-latin text-[var(--accent-starlight)]">
+                <span className="text-[11.5px] uppercase tracking-[0.2em] font-display-latin text-[var(--accent-starlight)]">
                   {sanctuaryTime.periodEn}
                 </span>
                 <span className="text-[11.5px] font-medium text-[var(--text-muted)] tabular-nums">
                   {lunar.name} · 月明 {lunar.illuminationPct}%
                 </span>
                 {dailyStreak > 0 && (
-                  <span className="pill-gold text-[11px] tabular-nums">
+                  <span className="pill-gold text-[11.5px] tabular-nums">
                     連續靜心 {dailyStreak} 天
                   </span>
                 )}
@@ -227,9 +227,9 @@ export function TodayView() {
             <button
               type="button"
               onClick={handleToggleBreath}
-              className={`inline-flex items-center gap-1.5 px-3 min-h-[38px] rounded-xl text-[12.5px] font-medium border transition-colors touch-manipulation ${
+              className={`inline-flex items-center gap-1.5 px-3 min-h-[38px] rounded-[3px] text-[12.5px] font-medium border transition-colors touch-manipulation ${
                 breathing
-                  ? "bg-[#284664] text-[#f7f2e8] border-[#c9a66b]/45"
+                  ? "bg-[#284664] text-[#f7f2e8] border-[var(--gold-on-dark)]/45"
                   : "bg-[var(--bg-reading-well)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:border-[var(--border-strong)] hover:text-[var(--text-main)]"
               }`}
             >
@@ -239,14 +239,14 @@ export function TodayView() {
             <button
               type="button"
               onClick={toggleAmbient}
-              className={`inline-flex items-center gap-1.5 px-3 min-h-[38px] rounded-xl text-[12.5px] font-medium border transition-colors touch-manipulation ${
+              className={`inline-flex items-center gap-1.5 px-3 min-h-[38px] rounded-[3px] text-[12.5px] font-medium border transition-colors touch-manipulation ${
                 ambientPlaying
-                  ? "bg-[#284664] text-[#f7f2e8] border-[#c9a66b]/45"
+                  ? "bg-[#284664] text-[#f7f2e8] border-[var(--gold-on-dark)]/45"
                   : "bg-[var(--bg-reading-well)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:border-[var(--border-strong)] hover:text-[var(--text-main)]"
               }`}
             >
               {ambientPlaying ? (
-                <Volume2 className="w-3.5 h-3.5 text-[#c9a66b]" />
+                <Volume2 className="w-3.5 h-3.5 text-[var(--gold-on-dark)]" />
               ) : (
                 <VolumeX className="w-3.5 h-3.5" />
               )}
@@ -260,9 +260,9 @@ export function TodayView() {
           <button
             type="button"
             onClick={handleToggleBreath}
-            className={`sm:hidden inline-flex items-center gap-1.5 px-3 min-h-[36px] rounded-xl text-[12.5px] font-medium border whitespace-nowrap shrink-0 transition-colors touch-manipulation ${
+            className={`sm:hidden inline-flex items-center gap-1.5 px-3 min-h-[36px] rounded-[3px] text-[12.5px] font-medium border whitespace-nowrap shrink-0 transition-colors touch-manipulation ${
               breathing
-                ? "bg-[#284664] text-[#f7f2e8] border-[#c9a66b]/45"
+                ? "bg-[#284664] text-[#f7f2e8] border-[var(--gold-on-dark)]/45"
                 : "bg-[var(--bg-reading-well)] text-[var(--text-secondary)] border-[var(--border-subtle)]"
             }`}
           >
@@ -278,14 +278,14 @@ export function TodayView() {
                 onClick={() =>
                   active ? toggleAmbient() : selectAmbientTrack(track.id)
                 }
-                className={`inline-flex items-center gap-1.5 px-3 min-h-[36px] rounded-xl text-[12.5px] font-medium border whitespace-nowrap transition-colors touch-manipulation shrink-0 ${
+                className={`inline-flex items-center gap-1.5 px-3 min-h-[36px] rounded-[3px] text-[12.5px] font-medium border whitespace-nowrap transition-colors touch-manipulation shrink-0 ${
                   active
-                    ? "bg-[#284664] text-[#f7f2e8] border-[#c9a66b]/45"
+                    ? "bg-[#284664] text-[#f7f2e8] border-[var(--gold-on-dark)]/45"
                     : "bg-[var(--bg-reading-well)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:border-[var(--border-strong)] hover:text-[var(--text-main)]"
                 }`}
               >
                 {active ? (
-                  <Volume2 className="w-3.5 h-3.5 text-[#c9a66b]" />
+                  <Volume2 className="w-3.5 h-3.5 text-[var(--gold-on-dark)]" />
                 ) : (
                   <VolumeX className="w-3.5 h-3.5 opacity-60" />
                 )}
@@ -297,7 +297,7 @@ export function TodayView() {
 
         {/* Expandable Concentric Breathing Ring (appears only while active) */}
         {breathing && (
-          <div className="flex items-center gap-4 rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-3.5">
+          <div className="flex items-center gap-4 rounded-[3px] bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-3.5">
             <button
               type="button"
               onClick={handleToggleBreath}
@@ -305,13 +305,13 @@ export function TodayView() {
               aria-label="結束靜心呼吸"
             >
               <span
-                className="absolute inset-0 rounded-full border border-[#c9a66b]/60 transition-transform duration-1000 ease-in-out"
+                className="absolute inset-0 rounded-full border border-[var(--gold-on-dark)]/60 transition-transform duration-1000 ease-in-out"
                 style={{
                   transform: `scale(${currentPhase.scale})`,
                   backgroundColor: "rgba(24, 38, 53, 0.14)",
                 }}
               />
-              <span className="relative w-10 h-10 rounded-full flex items-center justify-center border bg-[#284664] text-[#f7f2e8] border-[#c9a66b]/65">
+              <span className="relative w-10 h-10 rounded-full flex items-center justify-center border bg-[#284664] text-[#f7f2e8] border-[var(--gold-on-dark)]/65">
                 <span className="text-[14px] font-semibold tabular-nums">
                   {breathSecLeft}
                 </span>
@@ -368,10 +368,10 @@ export function TodayView() {
       <QuickYesNoOracleCard />
 
       {/* 3. Direct Intent-to-Spread Launcher (User enters real question + picks spread) */}
-      <section className="surface-card rounded-2xl p-4 sm:p-5 space-y-4">
+      <section className="surface-card rounded-[3px] p-4 sm:p-5 space-y-4">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
-            <p className="text-[11px] uppercase tracking-[0.2em] font-display-latin text-[var(--accent-starlight)]">
+            <p className="text-[11.5px] uppercase tracking-[0.2em] font-display-latin text-[var(--accent-starlight)]">
               START A READING
             </p>
             <h2 className="text-[17px] font-serif-editorial font-semibold text-[var(--text-main)] mt-0.5 leading-snug">
@@ -396,9 +396,9 @@ export function TodayView() {
                 key={item.id}
                 type="button"
                 onClick={() => setSelectedSpreadId(item.id)}
-                className={`text-left rounded-xl border px-3 py-2.5 transition-colors touch-manipulation ${
+                className={`text-left rounded-[3px] border px-3 py-2.5 transition-colors touch-manipulation ${
                   active
-                    ? "bg-[#284664] text-[#f7f2e8] border-[#c9a66b]/55"
+                    ? "bg-[#284664] text-[#f7f2e8] border-[var(--gold-on-dark)]/55"
                     : "bg-[var(--bg-reading-well)] text-[var(--text-main)] border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
                 }`}
               >
@@ -407,21 +407,21 @@ export function TodayView() {
                     {item.icon === "sparkles" && (
                       <Sparkles
                         className={`w-3.5 h-3.5 ${
-                          active ? "text-[#c9a66b]" : "text-[var(--accent-jade)]"
+                          active ? "text-[var(--gold-on-dark)]" : "text-[var(--accent-jade)]"
                         }`}
                       />
                     )}
                     {item.icon === "compass" && (
                       <Compass
                         className={`w-3.5 h-3.5 ${
-                          active ? "text-[#c9a66b]" : "text-[var(--accent-starlight)]"
+                          active ? "text-[var(--gold-on-dark)]" : "text-[var(--accent-starlight)]"
                         }`}
                       />
                     )}
                     {item.icon === "scale" && (
                       <Scale
                         className={`w-3.5 h-3.5 ${
-                          active ? "text-[#c9a66b]" : "text-[var(--accent-gold)]"
+                          active ? "text-[var(--gold-on-dark)]" : "text-[var(--accent-gold)]"
                         }`}
                       />
                     )}
@@ -435,7 +435,7 @@ export function TodayView() {
                     {item.label}
                   </span>
                   <span
-                    className={`text-[11px] font-mono ${
+                    className={`text-[11.5px] font-mono ${
                       active ? "text-[#e8d5b3]" : "text-[var(--text-muted)]"
                     }`}
                   >
@@ -453,11 +453,11 @@ export function TodayView() {
             value={customQuestion}
             onChange={(e) => setCustomQuestion(e.target.value)}
             placeholder={activeIntent.placeholder}
-            className="flex-1 min-h-[46px] px-4 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-reading-well)] text-[16px] sm:text-[14px] text-[var(--text-main)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent-starlight)]"
+            className="flex-1 min-h-[46px] px-4 rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-reading-well)] text-[16px] sm:text-[14px] text-[var(--text-main)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent-starlight)]"
           />
           <button
             type="submit"
-            className="inline-flex items-center justify-center gap-1.5 px-5 min-h-[46px] rounded-xl btn-imperial text-[14px] font-bold cursor-pointer touch-manipulation shrink-0"
+            className="inline-flex items-center justify-center gap-1.5 px-5 min-h-[46px] rounded-[3px] btn-imperial text-[14px] font-bold cursor-pointer touch-manipulation shrink-0"
           >
             開始洗牌抽牌
             <ArrowRight className="w-4 h-4" />
@@ -467,7 +467,7 @@ export function TodayView() {
 
       {/* 4. Contextual Review Strip (Only shown when user actually has a journal reading to revisit) */}
       {pendingEntry && (
-        <section className="surface-card rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <section className="surface-card rounded-[3px] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3.5 min-w-0">
             <div className="flex items-center -space-x-2 shrink-0">
               {pendingEntry.cards.slice(0, 3).map((c, idx) => (
@@ -505,7 +505,7 @@ export function TodayView() {
           <button
             type="button"
             onClick={() => setActiveTab("journal")}
-            className="inline-flex items-center justify-center gap-1.5 px-4 min-h-[40px] rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] text-[13px] font-medium text-[var(--text-main)] hover:border-[var(--accent-starlight)] transition-colors touch-manipulation shrink-0"
+            className="inline-flex items-center justify-center gap-1.5 px-4 min-h-[40px] rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] text-[13px] font-medium text-[var(--text-main)] hover:border-[var(--accent-starlight)] transition-colors touch-manipulation shrink-0"
           >
             記錄應驗與復盤
             <ArrowRight className="w-3.5 h-3.5" />

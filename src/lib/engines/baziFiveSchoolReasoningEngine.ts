@@ -390,7 +390,12 @@ export function computeBaziFiveSchoolReasoning(
       : undefined;
 
   // 6. Static vs. Temporal 6 Real-Life Dimensions (BaziQA / MingLi-Bench / mingyu aligned)
-  const activeDaYun = bazi.daYun?.[0];
+  // 現行大運以目標流年落點判定，不可永遠取第一步（童限／未起運時為 undefined）
+  const targetYearForDaYun = bazi.annualTransit?.year;
+  const activeDaYun =
+    targetYearForDaYun != null
+      ? bazi.daYun?.find((d) => targetYearForDaYun >= d.startYear && targetYearForDaYun <= d.endYear)
+      : undefined;
   const currentAnnual = bazi.annualTransit;
   const dimSeed = pillars.reduce((acc, pl, idx) => acc + pl.ganZhi.charCodeAt(0) * (idx + 3) + pl.ganZhi.charCodeAt(1), 0);
   const pickDim = <T,>(arr: readonly T[], salt: number): T => arr[(dimSeed + salt) % arr.length];
@@ -478,7 +483,7 @@ export function computeBaziFiveSchoolReasoning(
       domain: "歲運時間組合觸發",
       layer: "歲運組合",
       confidence: toolTier,
-      verdict: `結合大運【${activeDaYun ? `${activeDaYun.ganZhi}（${activeDaYun.startAge}–${activeDaYun.endAge}歲）` : "原局基準"}】與目標流年【${
+      verdict: `結合大運【${activeDaYun ? `${activeDaYun.ganZhi}（虛歲 ${activeDaYun.startAge}–${activeDaYun.endAge} 歲・西元 ${activeDaYun.startYear}–${activeDaYun.endYear}）` : "原局基準"}】與目標流年【${
         currentAnnual ? `${currentAnnual.year} ${currentAnnual.ganZhi}` : "當年度"
       }】，同時對照原局做功主線與歲運切入五行，無劇烈刑沖時採平實穩健的現實預期。`,
       evidence: "靜態原局結構 × 歲運流年交會雙層檢核",

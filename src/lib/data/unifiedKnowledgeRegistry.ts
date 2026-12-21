@@ -1771,6 +1771,7 @@ export function searchUnifiedKnowledge(rawQuery: string, limit = 18): UnifiedSea
     if (t === q) return 3;
     if (t.startsWith(q)) return 2;
     if (t.includes(q)) return 1;
+    if (h.source.toLowerCase().includes(q)) return 1;
     return 0;
   };
   return hits

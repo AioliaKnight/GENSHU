@@ -2,6 +2,7 @@ import { Solar } from "lunar-typescript";
 import { computeDailyAlmanacDeep, type DailyAlmanacDeepInfo } from "./almanacDeepEngine";
 import { toTraditionalDaoistText } from "../data/daoistMetaphysicsDB";
 import { fnv1a32 } from "../utils/mathCore";
+import { taipeiDateParts } from "../utils/taipeiTime";
 import { DAILY_HOROSCOPE_EXTRA_THEMES, DAILY_RITUAL_CLOSING_WHISPERS, SONG_KILN_EXTRA_COLORS, pickSiteLexicon } from "../data/siteWideLexiconDB";
 
 /**
@@ -253,12 +254,11 @@ export function computeDailyBriefing(params: {
   userChineseZodiac?: string;
 }): DailyHoroscopeBriefing {
   const now = params.date ?? new Date();
-  const y = now.getFullYear();
-  const m = now.getMonth() + 1;
-  const d = now.getDate();
+  // 每日簡報曆日統一台北時區，不隨執行環境時區漂移
+  const { year: y, month: m, day: d, weekday } = taipeiDateParts(now);
   const dateKey = `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
   const weekdays = ["日", "一", "二", "三", "四", "五", "六"];
-  const dateLabel = `${m}月${d}日 週${weekdays[now.getDay()]}`;
+  const dateLabel = `${m}月${d}日 週${weekdays[weekday]}`;
 
   const sign = ZODIAC_SIGNS.find((s) => s.id === params.signId) ?? ZODIAC_SIGNS[4];
   const signIdx = ZODIAC_SIGNS.findIndex((s) => s.id === sign.id);

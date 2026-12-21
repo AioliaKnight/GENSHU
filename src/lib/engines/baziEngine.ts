@@ -834,8 +834,11 @@ export function calculateBazi(input: BirthInput): BaziResult {
     午: "丁", 未: "己", 申: "庚", 酉: "辛", 戌: "戊", 亥: "壬",
   };
   const tyZhiTenGod = getTenGod(dayGan, tyZhiMainStem[tyZhi] || dayGan);
-  const activeDyForTarget =
-    daYun.find((d) => targetYearVal >= d.startYear && targetYearVal <= d.endYear) || daYun[0];
+  // 目標年在 大運表外（童限未起運／超出表列）時不冒充第一步大運，
+  // annualTransit 以「原局為準」標示，favorability 不吃大運加權。
+  const activeDyForTarget = daYun.find(
+    (d) => targetYearVal >= d.startYear && targetYearVal <= d.endYear
+  );
 
   const tyFavRaw =
     (xiYong.includes(tyGanEl) ? 1.2 : jiShen.includes(tyGanEl) ? -1.1 : 0) +
@@ -884,7 +887,7 @@ export function calculateBazi(input: BirthInput): BaziResult {
   // DaYun × Target Year resonance
   let daYunResonance = activeDyForTarget
     ? `現行【${activeDyForTarget.ganZhi}大運（${activeDyForTarget.favorability}）】遇【${targetYearVal} ${targetYearGZ}流年】`
-    : `${targetYearVal} ${targetYearGZ}流年當值`;
+    : `${targetYearVal} ${targetYearGZ}流年當值（目標年不在大運表內，屬童限未起運或超出表列，以原局為準）`;
   if (activeDyForTarget) {
     const dyG = activeDyForTarget.ganZhi[0];
     const dyZ = activeDyForTarget.ganZhi[1];
