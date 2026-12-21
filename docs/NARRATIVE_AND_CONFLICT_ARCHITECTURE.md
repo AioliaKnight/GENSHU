@@ -1,4 +1,4 @@
-# GENSHU · 玄樞 — 敘事策展引擎、跨派系衝突仲裁與三層時間縱深架構規格書（v11.0）
+# GENSHU · 玄樞 — 敘事整理引擎、跨派系衝突仲裁與三層時間縱深架構規格書（v11.0）
 
 本文件定義 **GENSHU · 玄樞（`mingli-studio`）** 從「高精準度命理檢索與欄位填詞（Slot-Filling）」全面升級為「**確定性敘事編排（Deterministic Narrative Composition）＋ 跨派系衝突仲裁圖譜（School Conflict Graph）＋ 三層時間縱深敘事（Temporal Layer Synthesis）**」的資料庫與演算法架構。
 

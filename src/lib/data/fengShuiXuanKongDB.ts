@@ -680,7 +680,7 @@ export const SPECIAL_STAR_COMBOS: Record<string, Omit<StarComboVerdict, "pairKey
   "4-4": {
     title: "四四雙文昌・才思泉湧利創作教學",
     tier: "大吉疊旺",
-    classicalHint: "雙四綠巽風疊會，大旺寫作、研究、策展、進修與溫和人緣。",
+    classicalHint: "雙四綠巽風疊會，大旺寫作、研究、編輯整理、進修與溫和人緣。",
     plainAdvice: "極適合設為閱讀寫作角、線上課程錄製位或考試衝刺書桌，靈感連綿不斷。",
     remedy: "保持空氣流通與書桌整潔，放四枝水培綠植或青瓷筆筒更佳。",
   },

@@ -319,7 +319,7 @@ export function SongVermilionChop({
 }
 
 /**
- * CIS v7.6 Museum Exhibition Plate Frame (宋版美術館圖版框).
+ * CIS v7.6 Exhibition Plate Frame (宋版圖版框).
  * Enforces flat wabi-sabi hairline framing, corner registration marks, dark-mode glaze harmony,
  * and lazy async decoding for non-hero editorial artworks.
  */

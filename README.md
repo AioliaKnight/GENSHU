@@ -4,7 +4,7 @@
 *The Human Operating Manual — East-West Scientific & Classical Synthesis*  
 **正式官網**：[https://www.genshu.app/](https://www.genshu.app/)  
 <!-- AUTO-SYNC:README-BASELINE:START -->
-**目前版本**：`v12.283`（`package.json 12.283.0` · SW `v82` · **99** 座確定性引擎 · **108** 座已稽核原典與敘事詞庫 `3415.7 KB / 52,833 行` · **108** 個公開 SEO/GEO 路由 · **18** 支 API · **132** 題塔羅測驗）
+**目前版本**：`v12.285`（`package.json 12.285.0` · SW `v82` · **99** 座確定性引擎 · **108** 座已稽核原典與敘事詞庫 `3415.7 KB / 52,833 行` · **108** 個公開 SEO/GEO 路由 · **18** 支 API · **132** 題塔羅測驗）
 <!-- AUTO-SYNC:README-BASELINE:END -->
 
 > **品牌核心宗旨**：**「一陽一陰謂之道，去繁存真謂之樞。」** **`GEN`** 代表出生原點與命理新世代（Generation），**`SHU`** 音同「書」（東西方活體百科）而字落「樞」（統籌串聯的核心中樞）。**GENSHU · 玄樞**以零誤差真太陽時與天文星曆實算立骨，整合 **108 座東西方古典原典**（即時規模見 `kbManifest.generated.ts`），讓東方五脈與西方五脈展開**跨文明交互驗證**；並透過**活盤實驗室長期回饋**與 **MCP AI 就緒事實層**，串連命理新世代，持續研發屬於 **AI 世代的新一代現代命理學**。
@@ -47,7 +47,7 @@
    - 當使用者閱讀總論或遭遇重大人生決策需要真人深度對談時，自然導流至站內「認證導師專區」——依專長流派（八字、紫微、西洋占星、塔羅、人類圖、姓名擇日等）分類媒合付費諮詢，平台提供預約分潤與標準化排盤底稿。
 3. **命理小工具 × 實體電商（Tool-to-Commerce）**
    - 將高流量工坊直接串聯實體選物與客製化商品：開運水晶手串實物訂製、符印雕刻飾品／手機殼、新生兒精裝命名冊與實體典藏命書。
-4. **IP 名人聯名與原生策展廣告（Native IP Co-Branding）**
+4. **IP 名人聯名與原生內容廣告（Native IP Co-Branding）**
    - 依循 `BRAND_CIS.md` 畫廊書腰規範，於章節分隔與小工具結果頁提供不破壞宋代侘寂美學的原生 IP 聯名橫幅與限定主題（如名人聯名符印、聯名水晶配色、專欄合作）。
 
 ---
@@ -55,7 +55,7 @@
 ## 技術規格與品質稽核（CIS v7.5）
 
 - **技術棧**：Next.js `16.5.1`（App Router + Turbopack + Edge SWR Caching）+ React `19.1` + TypeScript `5.8`（`strict: true`）+ Tailwind CSS `4.3`（Oxide）+ Framer Motion `15`（Async `LazyMotion` `domMax` + `strict` 全站 `m.*` 零冗餘打包）+ Recharts `3` + Three.js `0.187` + Radix UI + `astronomy-engine`／`iztro`／`lunar-typescript`／`perfect-freehand`。
-- **確定性引擎核心與潔淨分層**：零外部資料庫依賴、零 LLM 幻覺風險；核心分層為 `src/lib/utils/`（`mathCore`／`astroCore`／`ganZhiCore` 單一來源）、`src/lib/engines/`（含 `living-chart/` 計算命理子套件、跨派系衝突仲裁圖譜與四幕敘事策展引擎）、`src/lib/renderers/`（手串與古風印卡渲染層）與 108 座離線古典原典／實戰敘事資料庫（即時統計見 [`kbManifest.generated.ts`](./src/lib/data/kbManifest.generated.ts)）。
+- **確定性引擎核心與潔淨分層**：零外部資料庫依賴、零 LLM 幻覺風險；核心分層為 `src/lib/utils/`（`mathCore`／`astroCore`／`ganZhiCore` 單一來源）、`src/lib/engines/`（含 `living-chart/` 計算命理子套件、跨派系衝突仲裁圖譜與四幕敘事整理引擎）、`src/lib/renderers/`（手串與古風印卡渲染層）與 108 座離線古典原典／實戰敘事資料庫（即時統計見 [`kbManifest.generated.ts`](./src/lib/data/kbManifest.generated.ts)）。
 - **雙軌閱讀視角與漸進式降噪介面**：全站同步「生活敘事／雙軌全覽／專業訊號」三段視角切換，兼顧一般讀者的零術語白話年度長信與專業命理師的高信噪比 `SIG-*` 核帳總表，並透過 `ProgressiveDrawer` 宣紙摺頁控制視覺密度。
 - **視覺識別與字型規範（CIS v7.5）**：統一聚焦「**青瓷底（`#3A6D66`）× 白底（`#FFFFFF`/`#F7F2E8`）× 黑底（`#141311` × `#DFC79A`）**」純淨三大官方基底 LOGO（9 件核心 SVG ＋ 1080×1350 三基底分享印卡 ＋ A4 白底列印信頭 ＋ Master 黑金卷宗；`Cinzel` + `Cormorant Garamond` + `Noto Serif TC` + 自託管 `Erilaz` 古盧恩碑文字型，詳見 [`BRAND_CIS.md`](./BRAND_CIS.md) 與 `./BRAND_CIS.md`）。
 - **沉浸式儀式與三靈獸陪伴打卡系統**：全站實裝 **玄小狐・樞小鶴・窯小猊** 57 款零白邊水彩動作圖（9 態含全新害羞連擊姿勢）、18 組宋窯器物向量徽章（`public/mascot/emblems/`）與零跨物種錯亂轉場引擎；APP 首頁內建「三靈獸各自獨立 5 階等級與專屬被動／摸摸頭心動連擊 Combo／閒聊話匣（45 則主題對話）／Lv.1 即解鎖分類『三靈小劇場』（36 齣）／36 句四時辰問候與零裁切內嵌語錄卡／餵點心／聽笑話（138 則）／一言籤（48 支）／御守錦囊・千年私房話／每日溫柔配額／三模式 Web Audio 定心儀式」與 14 日硃砂印曆、20 項成就解鎖系統（詳見 [`docs/MASCOT_COMPANION_AND_RITUAL_SYSTEM.md`](./docs/MASCOT_COMPANION_AND_RITUAL_SYSTEM.md)）。
@@ -90,5 +90,5 @@ npm run test:e2e
 - `STRIPE_SECRET_KEY` / `STRIPE_WEBHOOK_SECRET` / `ECPAY_MERCHANT_ID`（接入正式網頁金流；iOS / Android 原生版採官方商店內購）
 - *(註：`OPENAI_API_KEY` 與「天機問事」LLM 串接已列為暫時停用／下線項目，核心產品全面回歸純確定性天文與古典原典推演。)*
 
-- 敘事策展引擎、跨派系衝突仲裁圖譜與三層時間縱深架構規格：[`docs/NARRATIVE_AND_CONFLICT_ARCHITECTURE.md`](./docs/NARRATIVE_AND_CONFLICT_ARCHITECTURE.md)
+- 敘事整理引擎、跨派系衝突仲裁圖譜與三層時間縱深架構規格：[`docs/NARRATIVE_AND_CONFLICT_ARCHITECTURE.md`](./docs/NARRATIVE_AND_CONFLICT_ARCHITECTURE.md)
 - 書房三靈獸陪伴系統、宋窯器物圖檔與定心打卡成就規格：[`docs/MASCOT_COMPANION_AND_RITUAL_SYSTEM.md`](./docs/MASCOT_COMPANION_AND_RITUAL_SYSTEM.md)

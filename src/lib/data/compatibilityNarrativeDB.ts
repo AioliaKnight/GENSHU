@@ -69,10 +69,10 @@ export const DAY_MASTER_RELATION_TRAITS_DB: Record<string, DayMasterRelationTrai
   乙: {
     stem: "乙",
     element: "木",
-    title: "柔韌策展家",
+    title: "柔韌編輯整理家",
     romanceRole: "溫柔體貼型伴侶（擅長營造生活質感與情緒默契）",
     romanceNeed: "需要穩定回應與被細膩理解，最怕冷暴力與粗暴指責",
-    businessRole: "品牌策展 / 跨界商務整合者",
+    businessRole: "品牌編輯 / 跨界商務整合者",
     businessEdge: "善用人脈與彈性身段把硬局聊成雙贏局",
     blindSpot: "太顧全大局時容易委屈自己或延後做關鍵取捨",
   },
@@ -510,9 +510,9 @@ export const ELEMENT_PAIR_ARCHETYPES_DB: Record<string, ElementPairArchetype> = 
       "溫柔體貼、情緒價值給得很滿，但兩個人都容易替對方多想而委屈自己。練習「有話直說、不必猜心」，會讓彼此愛得更輕鬆長久。",
     cohabitationScript:
       "兩人都重氛圍與感官體驗，容易把家佈置得像精品民宿；日常帳單與採買建議設自動化提醒，省去瑣事消耗。",
-    businessHeadline: "創意策展與跨境整合雙核，成敗關鍵在「落地截止日」",
+    businessHeadline: "創意編輯與跨境整合雙核，成敗關鍵在「落地截止日」",
     businessScript:
-      "創意、策展、內容、跨境貿易與人際整合力都很突出；合作時建議搭配明確的週進度表與硬性截止日，把源源不絕的靈感真正變現。",
+      "創意、編輯整理、內容、跨境貿易與人際整合力都很突出；合作時建議搭配明確的週進度表與硬性截止日，把源源不絕的靈感真正變現。",
     businessEquityScript:
       "兩人重感覺與默契，合夥初期務必請會計/法務把帳務與分潤寫成固定公式，避免未來因記憶落差產生心結。",
     businessRiskScript:

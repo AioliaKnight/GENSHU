@@ -2,21 +2,25 @@
 
 > Active recent releases (`v12.230`–latest). Older historical releases are preserved in [`docs/archive/CHANGELOG_ARCHIVE.md`](./docs/archive/CHANGELOG_ARCHIVE.md).
 
+## [12.285.0] - 2026-12-22
+### Changed
+- **內部設計語言不放上頁面（創辦人指示）**：「策展」全站 152 處（頁面文案、品牌故事、商業文件、輸出句庫）與「美術館」頁面／對外文案 20 處，改寫為使用者有感的說法——不同流派並列、標明依據、安靜好看像讀一本好書、看懂自己的命盤、不恐嚇不宿命；一句話定位以「不同流派並列，看懂自己的命盤。」為主，平台表述改「東西方命理多元觀點平台」。設計風格保留，但不說出來。只改文字不改邏輯與引擎。
+
 ## [12.283.0] - 2026-12-22
 ### Changed
-- **品牌故事與介紹重新包裝（`docs/BRAND_STORY.md`、`src/lib/brand.ts`）**：定位主軸由「安靜明鏡」升級為「命理的多元觀點策展平台——不同流派並列、標明依據、不恐嚇」，美術館策展比喻貫穿長版故事（緣起／多元流派／不恐嚇／免費排盤／玄樞之名）；新增品牌介紹短版、一句話定位三版、英文短介紹與一句話、品牌頁八章文案骨架、IG／Threads／YouTube 社群簡介與文案使用守則（不寫創辦人私人細節、不未驗證宣稱、免費排盤長期承諾）。品牌頁文案來源同步：`brandStory` 標題改「不同流派並列，看懂自己的命盤。」、`founderLetter` 改創辦人李品憲第一人稱序言；只改文案不改邏輯，文件索引同步登記。
+- **品牌故事與介紹重新包裝（`docs/BRAND_STORY.md`、`src/lib/brand.ts`）**：定位主軸由「安靜明鏡」升級為「命理的多元觀點平台——不同流派並列、標明依據、不恐嚇」，安靜好看的閱讀體驗貫穿長版故事（緣起／多元流派／不恐嚇／免費排盤／玄樞之名）；新增品牌介紹短版、一句話定位三版、英文短介紹與一句話、品牌頁八章文案骨架、IG／Threads／YouTube 社群簡介與文案使用守則（不寫創辦人私人細節、不未驗證宣稱、免費排盤長期承諾）。品牌頁文案來源同步：`brandStory` 標題改「不同流派並列，看懂自己的命盤。」、`founderLetter` 改創辦人李品憲第一人稱序言；只改文案不改邏輯，文件索引同步登記。
 
 ## [12.282.0] - 2026-12-22
 ### Changed
-- **美術館化三期工程整合發布（引擎不動、無廣告位；254 檔變更，基準 v12.278，併入 v12.279–v12.281 商業／內容文件）**：
+- **安靜好看的閱讀空間化三期工程整合發布（引擎不動、無廣告位；254 檔變更，基準 v12.278，併入 v12.279–v12.281 商業／內容文件）**：
   - **第一期・止血**：信任與呈現止血——範例盤單一常數（`src/lib/sampleChart.ts`，全站一套範例命造、常駐「範例盤」徽章、性別不預選）、指數假精確降級（`src/lib/scoreBands.ts`，60 中性基準＋五分帶定性標籤）、儀式不預演假結果（盧恩等初始狀態為 null，未起卦不呈現結果）、未驗證宣稱與假精確數字清除。
-  - **第二期・系統收斂**：設計系統收斂——金單一化（`--gold-on-light #82602d`／`--gold-on-dark #dfc79a`，舊金色票零容忍、淺底禁金作小字）、強調色只留天青＋朱砂、分類色降級為中性墨＋編號、字級階梯 token（caption/meta/body/lead/title/display）、圓角收斂（card 3px／btn 4px）、平面美術館底（移除斜向色塊 glow）；`BRAND_CIS.md` 重寫為現行設計紀律手冊（商業論述移出至 `docs/BUSINESS_BLUEPRINT.md`，每條規範對應自動檢查）；新增 `npm run design:audit`（`scripts/audit-design-tokens.mjs` ratchet 守衛）並納入 `npm run verify`。
+  - **第二期・系統收斂**：設計系統收斂——金單一化（`--gold-on-light #82602d`／`--gold-on-dark #dfc79a`，舊金色票零容忍、淺底禁金作小字）、強調色只留天青＋朱砂、分類色降級為中性墨＋編號、字級階梯 token（caption/meta/body/lead/title/display）、圓角收斂（card 3px／btn 4px）、平面安靜好看的閱讀空間底（移除斜向色塊 glow）；`BRAND_CIS.md` 重寫為現行設計紀律手冊（商業論述移出至 `docs/BUSINESS_BLUEPRINT.md`，每條規範對應自動檢查）；新增 `npm run design:audit`（`scripts/audit-design-tokens.mjs` ratchet 守衛）並納入 `npm run verify`。
   - **第三期・展廳化＋詞庫＋資料庫四項**：(1) 展廳化呈現——結論（展品）先行、證據與原典在後，沉浸閱讀與克制留白全站落地（首頁／品牌／20 專館／塔羅子品牌／登入／法務頁），新增 `/pricing` 方案頁（公開路由 107→108）與 `ResultShareBar` 結果分享列；月相呈現統一走 astronomy-engine 實算（`src/lib/moonPhase.ts`）。(2) VerdictUnit 判詞身分證（`src/lib/verdictUnit.ts`：system/school/lens/timeScope/stance/confidence/source/eraNote/variants）＋全頁去重管線（`dedupeVerdicts`／`src/lib/utils/dedupeNarrative.ts`，總覽字卡已接）——不同流派並列、標明依據、不強制統一。(3) 跨派衝突劇本 14→30 組（`schoolConflictArbitrationDB`，共識／互補模板各 10 組），警示層句庫（塔羅／易經／奇門已掛三館）與分數基準說明句庫（`narrativeDiversificationDB`）。(4) 術語詞典擴至 454 詞（`plainGuides`）＋八字神煞 56 詞 hover，共 510 詞可查；台北時間與喜用神來源等呈現層工具（`src/lib/utils/taipeiTime.ts`、`src/lib/xiYongSource.ts`）統一口徑。
   - **中期計畫**：資料庫後續（馬賽派塔羅視角、紫微四派對照、八字五派獨立句庫、占星三視角、時代語境庫、流日敘事）見 [`docs/DATABASE_ROADMAP.md`](./docs/DATABASE_ROADMAP.md)；紀律：不新增知識庫座（108 不變）、分歧標來源不強制統一、警示克制不恐嚇。法務營運主體（公司名稱／統編／登記地址）待 Lee 提供，`src/lib/legal.ts` 已標 TODO，未臆測填寫。
 
 ## [12.281.0] - 2026-12-22
 ### Added
-- **AI 短影音結合命理應用藍圖（`docs/AI_SHORT_VIDEO_BLUEPRINT.md`）**：創辦人決策不學大師 IP 路線——競品科技紫微網以真人影片於落地頁導流強化付費，GENSHU 以策展短影音回應，信任來自透明（標明流派與原典依據）。藍圖涵蓋策略定位（產品即內容）、六大內容支柱（流派對照、每日一句／節氣流月、命盤字卡動畫、原典故事、匿名授權用戶案例、術語白話）、AI 生產管線（判詞身分證組裝腳本、VI 模板程式化渲染、吉祥物小樞出鏡不用真人、字幕多語、批量生成與品質守衛）、平台漏斗（Threads／IG Reels／YouTube Shorts／TikTok → 免費排盤 → 字卡分享迴圈 → 事件報告 → Pro，同步站內文字頁餵養 GEO）、個人化影音（生日字卡影片、流年預告、合盤短片、印卡影片版）、成本節奏估算（標明待實測）、風險倫理（AI 生成標示、不用真人肖像、出生資料隱私、不恐嚇、平台政策）與 MVP 里程碑（3 模板＋10 支、驗證指標與擴大條件）。商業藍圖 §7.2 與文件索引同步引用。文件層變更，不改定價權益與引擎。
+- **AI 短影音結合命理應用藍圖（`docs/AI_SHORT_VIDEO_BLUEPRINT.md`）**：創辦人決策不學大師 IP 路線——競品科技紫微網以真人影片於落地頁導流強化付費，GENSHU 以觀點對照短影音回應，信任來自透明（標明流派與原典依據）。藍圖涵蓋策略定位（產品即內容）、六大內容支柱（流派對照、每日一句／節氣流月、命盤字卡動畫、原典故事、匿名授權用戶案例、術語白話）、AI 生產管線（判詞身分證組裝腳本、VI 模板程式化渲染、吉祥物小樞出鏡不用真人、字幕多語、批量生成與品質守衛）、平台漏斗（Threads／IG Reels／YouTube Shorts／TikTok → 免費排盤 → 字卡分享迴圈 → 事件報告 → Pro，同步站內文字頁餵養 GEO）、個人化影音（生日字卡影片、流年預告、合盤短片、印卡影片版）、成本節奏估算（標明待實測）、風險倫理（AI 生成標示、不用真人肖像、出生資料隱私、不恐嚇、平台政策）與 MVP 里程碑（3 模板＋10 支、驗證指標與擴大條件）。商業藍圖 §7.2 與文件索引同步引用。文件層變更，不改定價權益與引擎。
 
 ## [12.280.0] - 2026-12-22
 ### Added
@@ -24,7 +28,7 @@
 
 ## [12.279.0] - 2026-12-22
 ### Changed
-- **商業化文件 v3.1 優化（`docs/BUSINESS_BLUEPRINT.md`、`docs/PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md`、`docs/PITCH_DECK_SCRIPT.md`）**：定位收斂為「命理多元觀點策展平台：不同流派並列呈現、標明依據、不恐嚇」；免費排盤明確定為 SEO/GEO 流量累積引擎（107 路由、20 專館、78 牌典頁、`/llms.txt`），核心功能不收窄，付費賣策展深度與事件報告；財測 Base 只計訂閱＋單次報告，文創／導師／B2B API 移至 Upside；單位經濟與毛利全面標明假設待實測，軟體／混合毛利分開標示；募資門檻改硬指標（收費閉環、100 付費、D30 留存實測、Master 顧問付費 ≥20），補月 burn 框架；護城河改以可演算的觀點系統（判詞身分證／衝突仲裁／去重守衛）為核心；新增倫理、隱私與合規章節。路線圖 Phase 1 收費閉環列唯一 P0，併入免費排盤 SEO/GEO 累積計畫（wiki 獨立網址、牌義頁補圖出處、結構化資料、`llms.txt` 維護）、單次報告四件套與課程／策展信輕收入線，文創降級、導師市集延後、出海條件式。Pitch 講稿數字口徑統一（99 引擎／108 座／107 路由）、市場改 bottom-up 框架、團隊頁補創辦人李品憲、Q&A 補輸出層優化與 key-man。文件層變更，不改定價權益與引擎。
+- **商業化文件 v3.1 優化（`docs/BUSINESS_BLUEPRINT.md`、`docs/PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md`、`docs/PITCH_DECK_SCRIPT.md`）**：定位收斂為「命理多元觀點平台：不同流派並列呈現、標明依據、不恐嚇」；免費排盤明確定為 SEO/GEO 流量累積引擎（107 路由、20 專館、78 牌典頁、`/llms.txt`），核心功能不收窄，付費賣解讀深度與事件報告；財測 Base 只計訂閱＋單次報告，文創／導師／B2B API 移至 Upside；單位經濟與毛利全面標明假設待實測，軟體／混合毛利分開標示；募資門檻改硬指標（收費閉環、100 付費、D30 留存實測、Master 顧問付費 ≥20），補月 burn 框架；護城河改以可演算的觀點系統（判詞身分證／衝突仲裁／去重守衛）為核心；新增倫理、隱私與合規章節。路線圖 Phase 1 收費閉環列唯一 P0，併入免費排盤 SEO/GEO 累積計畫（wiki 獨立網址、牌義頁補圖出處、結構化資料、`llms.txt` 維護）、單次報告四件套與課程／觀點對照信輕收入線，文創降級、導師市集延後、出海條件式。Pitch 講稿數字口徑統一（99 引擎／108 座／107 路由）、市場改 bottom-up 框架、團隊頁補創辦人李品憲、Q&A 補輸出層優化與 key-man。文件層變更，不改定價權益與引擎。
 
 ## [12.278.0] - 2026-12-22
 ### Added
@@ -106,7 +110,7 @@
 
 ## [12.262.0] - 2026-12-21
 ### Added & Changed
-- **CIS v7.6 宋版典藏誌全站美學延伸（Shared Monograph Primitives）**：於 `EditorialPrimitives.tsx` 抽出 `SongCornerMarks`（四角書版對位線）、`SongVermilionChop`（朱砂單字落款印）與 `SongExhibitionPlate`（美術館圖版框），同步升級 `SongFolioHero` 與 `EmptyGalleryState`，讓 20 座命理專館一致繼承宋版典藏誌視覺工藝與 `>= 11.5px` 字級底線。
+- **CIS v7.6 宋版典藏誌全站美學延伸（Shared Monograph Primitives）**：於 `EditorialPrimitives.tsx` 抽出 `SongCornerMarks`（四角書版對位線）、`SongVermilionChop`（朱砂單字落款印）與 `SongExhibitionPlate`（安靜好看的閱讀空間圖版框），同步升級 `SongFolioHero` 與 `EmptyGalleryState`，讓 20 座命理專館一致繼承宋版典藏誌視覺工藝與 `>= 11.5px` 字級底線。
 - **三張 AI 宋瓷靜物編輯插畫（`< 120 KB` 漸進式 JPEG、零文字）**：新增 `public/brand/wiki-archive-scroll.jpg`（94.5 KB）、`public/brand/study-sanctuary-desk.jpg`（104.5 KB）與 `public/brand/support-charter-seal.jpg`（85.0 KB），以 `loading="lazy" decoding="async"` 實裝至 `/wiki`（`PLATE II`）、`/login`（`PLATE III`）與 `/support`（`PLATE IV`）。
 - **多路由與命格字卡升級**：同步將四角對位線、禮儀雙環徽章與專屬朱砂印（`典 / 樞 / 約 / 印 / 箴 / 和`）套用至 `/wiki`、`/login`、`LegalPageShell`（`/support`、`/privacy`、`/terms`）與 `/onboarding` 三張分享字卡（`OnboardingArtCards.tsx`）。
 - **CIS 與品牌識別文件同步**：更新 `BRAND_CIS.md`（新增 CIS v7.6 全站字卡與 AI 編輯插畫製程規範、資產目錄）與 `docs/BRAND_VOICE_AND_TONE.md`（受眾問答與圖版落款語氣規範）。

@@ -254,7 +254,7 @@ export const VEDIC_DASAMSA_12_DB: VedicDasamsaSignCanon[] = [
   { d10SignIndex: 1, signZh: "金牛座", sanskrit: "Vrishabha", careerArchetype: "實業資產・美學變現", executiveGuide: "擅長打造高質感品牌、財務資產管理、實體供應鏈與長線穩定現金流。", classicalBasis: "《BPHS・Dasamsa》金星主宰 D10：事業以品味累積與實質財富見長。" },
   { d10SignIndex: 2, signZh: "雙子座", sanskrit: "Mithuna", careerArchetype: "資訊樞紐・跨域溝通", executiveGuide: "適合媒體內容、商業談判、顧問教學、科技產品與多邊資源撮合。", classicalBasis: "《BPHS・Dasamsa》水星主宰 D10：事業勝在語言、資訊整合與彈性應變。" },
   { d10SignIndex: 3, signZh: "巨蟹座", sanskrit: "Karka", careerArchetype: "群眾口碑・滋養照護", executiveGuide: "適合社群經營、健康照護、餐飲旅宿、空間美學或高黏著度會員服務。", classicalBasis: "《BPHS・Dasamsa》月亮主宰 D10：事業重心在人心共鳴與群眾信任。" },
-  { d10SignIndex: 4, signZh: "獅子座", sanskrit: "Simha", careerArchetype: "公眾領袖・權威舞台", executiveGuide: "具備天然台前領導力，適合高階管理、品牌代言、公眾演說與獨立策展。", classicalBasis: "《BPHS・Dasamsa》太陽主宰 D10：事業以名望、主導權與舞台影響力顯貴。" },
+  { d10SignIndex: 4, signZh: "獅子座", sanskrit: "Simha", careerArchetype: "公眾領袖・權威舞台", executiveGuide: "具備天然台前領導力，適合高階管理、品牌代言、公眾演說與獨立編輯。", classicalBasis: "《BPHS・Dasamsa》太陽主宰 D10：事業以名望、主導權與舞台影響力顯貴。" },
   { d10SignIndex: 5, signZh: "處女座", sanskrit: "Kanya", careerArchetype: "精密系統・專業工藝", executiveGuide: "適合數據分析、工程研發、法務稽核、醫療精準服務與流程優化專家。", classicalBasis: "《BPHS・Dasamsa》水星土象 D10：事業靠細節精準度與不可替代的硬核技能立身。" },
   { d10SignIndex: 6, signZh: "天秤座", sanskrit: "Tula", careerArchetype: "商務聯盟・平衡外交", executiveGuide: "適合合夥經營、商務拓展、公關協調、設計美學與高階客戶關係維護。", classicalBasis: "《BPHS・Dasamsa》金星風象 D10：事業藉平等合作、談判美學與口碑擴張。" },
   { d10SignIndex: 7, signZh: "天蠍座", sanskrit: "Vrishchika", careerArchetype: "深度轉化・危機破局", executiveGuide: "擅長重整難題、投資研究、心理洞察、資安風控或幕後關鍵策略操盤。", classicalBasis: "《BPHS・Dasamsa》火星水象 D10：事業長於洞察底層真相與逆勢翻盤。" },

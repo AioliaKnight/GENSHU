@@ -51,7 +51,7 @@ export const COMPANY_INDUSTRY_WUXING_DB: CompanyIndustrySpec[] = [
   { id: "beauty-fashion", label: "美容保養／時尚服飾", primaryElement: "木", secondaryElement: "水", desc: "織品天然植萃屬木、水潤保濕柔美屬水", defaultSuffix: "有限公司", vibeKeywords: ["純粹", "優雅", "光采"] },
   { id: "gaming-ip", label: "遊戲娛樂／IP 內容", primaryElement: "火", secondaryElement: "木", desc: "聲光互動熱情屬火、故事世界觀建構屬木", defaultSuffix: "數位有限公司", vibeKeywords: ["想像", "沉浸", "活力"] },
   { id: "agri-organic", label: "農業食品／有機生鮮", primaryElement: "木", secondaryElement: "土", desc: "農作蔬果生機屬木、厚土沃野孕育屬土", defaultSuffix: "企業社", vibeKeywords: ["天然", "豐收", "誠實"] },
-  { id: "wellness-art", label: "身心靈／藝文策展", primaryElement: "火", secondaryElement: "木", desc: "心靈覺察光亮屬火、藝術滋養療癒屬木", defaultSuffix: "工作室", vibeKeywords: ["澄明", "療癒", "雅韻"] },
+  { id: "wellness-art", label: "身心靈／藝文展覽", primaryElement: "火", secondaryElement: "木", desc: "心靈覺察光亮屬火、藝術滋養療癒屬木", defaultSuffix: "工作室", vibeKeywords: ["澄明", "療癒", "雅韻"] },
 ];
 
 /**

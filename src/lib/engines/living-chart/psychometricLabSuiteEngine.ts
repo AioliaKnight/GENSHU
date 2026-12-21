@@ -599,7 +599,7 @@ const JUNG_STACKS_16: readonly {
   { code: "INTP", title: "本體解構師", stack: ["Ti", "Ne", "Si", "Fe"], shadow: ["Te", "Ni", "Se", "Fi"] },
   { code: "INFP", title: "靈韻守望者", stack: ["Fi", "Ne", "Si", "Te"], shadow: ["Fe", "Ni", "Se", "Ti"] },
   { code: "ENTP", title: "跨域破局者", stack: ["Ne", "Ti", "Fe", "Si"], shadow: ["Ni", "Te", "Fi", "Se"] },
-  { code: "ENFP", title: "星火策展人", stack: ["Ne", "Fi", "Te", "Si"], shadow: ["Ni", "Fe", "Ti", "Se"] },
+  { code: "ENFP", title: "星火展覽規劃人", stack: ["Ne", "Fi", "Te", "Si"], shadow: ["Ni", "Fe", "Ti", "Se"] },
   { code: "ISTJ", title: "典章守護者", stack: ["Si", "Te", "Fi", "Ne"], shadow: ["Se", "Ti", "Fe", "Ni"] },
   { code: "ISFJ", title: "溫潤承載者", stack: ["Si", "Fe", "Ti", "Ne"], shadow: ["Se", "Fi", "Te", "Ni"] },
   { code: "ESTJ", title: "秩序建構者", stack: ["Te", "Si", "Ne", "Fi"], shadow: ["Ti", "Se", "Ni", "Fe"] },

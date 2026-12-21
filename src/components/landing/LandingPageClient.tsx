@@ -389,9 +389,9 @@ export function LandingPageClient() {
                   <span>資料預設留存本機</span>
                 </div>
 
-                {/* Curatorial preface + three routes （序廳三動線） */}
+                {/* Preface + three routes （序廳三動線） */}
                 <p className="curator-note text-[13px] max-w-[52ch]">
-                  策展前言：這裡陳列十套東西方系統。先看結論，再依興趣深入；分歧標明來源，不替你刪掉任何一邊。
+                  前言：這裡陳列十套東西方系統。先看結論，再依興趣深入；分歧標明來源，不替你刪掉任何一邊。
                 </p>
                 <nav aria-label="三條參觀動線" className="grid grid-cols-3 border-y border-[var(--border-subtle)] divide-x divide-[var(--border-subtle)]">
                   {[

@@ -470,7 +470,7 @@ export const DAILY_HOROSCOPE_EXTRA_THEMES: Record<"fire" | "earth" | "air" | "wa
     },
     {
       tag: "美感療癒",
-      headline: "審美敏銳度走高，利於設計、策展與內容打磨",
+      headline: "審美敏銳度走高，利於設計、編輯整理與內容打磨",
       summary: "對色彩、文字語氣與空間氛圍的直覺極佳，適合整理品牌素材、挑禮物或優化視覺呈現。",
       advice: "把今天打動你的一個細節記錄下來，會成為日後創作的珍貴養分。",
     },

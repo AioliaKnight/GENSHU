@@ -63,7 +63,7 @@ flowchart TB
 | `src/components/common/` | 共用元件與子目錄（含 `glossary/`、`birth-profile/`） | `EditorialPrimitives`（`SongFolioHero` 等）、`BirthProfileForm`、`GlossaryModal`、`PaywallGate`、`PanelErrorBoundary`、`PricingModal` |
 | `src/components/layout/` | 版面導覽元件 | `SiteMasthead`、`MobileBottomNav`（5 格嚴格互斥覆蓋 20 頁，由 `04-editorial-guards.mjs` 守衛）、`ArchivalBreadcrumb`、`PwaInstallBanner` |
 | `src/lib/types/` | 5 個領域型別模組 + `src/lib/types.ts` Barrel | `core.ts`、`eastern.ts`、`western.ts`、`tarotRunes.ts`、`synthesis.ts`；外部維持統一從 `@/lib/types` 匯入 |
-| `src/lib/engines/` | 純確定性引擎群（含 `index.ts` 與 `living-chart/`） | 天文真太陽時、東西十脈、河洛理數、敘事策展（`narrativeComposerEngine.ts`）、派系仲裁（`schoolConflictGraphEngine.ts`）、盧恩合體符、康熙命名；計算玄學／活盤 14 支引擎收斂於 `engines/living-chart/`（原路徑保留相容 re-export）；禁止匯入 `components/` 或 `@/app/*` |
+| `src/lib/engines/` | 純確定性引擎群（含 `index.ts` 與 `living-chart/`） | 天文真太陽時、東西十脈、河洛理數、敘事整理（`narrativeComposerEngine.ts`）、派系仲裁（`schoolConflictGraphEngine.ts`）、盧恩合體符、康熙命名；計算玄學／活盤 14 支引擎收斂於 `engines/living-chart/`（原路徑保留相容 re-export）；禁止匯入 `components/` 或 `@/app/*` |
 | `src/lib/renderers/` | 純繪圖與印卡渲染層 | `crystalBraceletRenderer.ts`（手串 SVG/3D 幾何渲染）、`shareCardRenderer.ts`（宋代古風命格 PNG 印卡）；與純計算引擎職責分離 |
 | `src/lib/data/` | 離線典籍與敘事 DB + 自動生成清單 + `index.ts`（即時規模見 `kbManifest.generated.ts`） | 窮通寶鑑 120、三命通會 120、滴天髓、八字 56 神煞、紫微 36 古賦＋48 飛星四化、奇門 81 格、大六壬、周易 64 卦＋384 爻辭＋384 小象＋十翼、河洛理數、偉特 78 牌視覺與榮格原型、Erilaz 24 盧恩三次貝茲輪廓等；**嚴格純資料層，禁止匯入 `engines/`** |
 | `src/lib/utils/` | 共用底層單一來源核心 | `mathCore.ts`（`clamp`/`round1-3`/`fnv1a32`/`mulberry32`）、`astroCore.ts`（`ZODIAC_SIGNS`/`norm360`/古典守護星）、`ganZhiCore.ts`（干支十神五行）、`organicSvgStroke.ts`（`perfect-freehand` 向量筆觸） |
@@ -112,7 +112,7 @@ src/lib/data/  ──(純資料，零反向依賴)──▶  src/lib/utils/  ─
    - **分級訂閱制（Free / Pro / Master）**：Free 開放全盤總覽、基礎排盤、社群分享卡與小工具預覽；Pro 解鎖 20 卷深層原典與完整交叉論證；Master 提供專業命理師客戶金庫與署名命書匯出。
    - **認證命理導師媒合網（Phase 2 規劃）**：於合盤預警、流年轉折、命名決策頁自然導流真人認證導師付費對談。
    - **造物工坊 × 實體電商（Tool-to-Commerce）**：串聯開運水晶手串（15 種天然礦石珠徑實算）、合體盧恩符印微刺青／鎖屏、康熙五格新生兒精裝命名冊。
-   - **IP 名人聯名原生書腰（Native Co-Branding）**：依循 `BRAND_CIS.md` 畫廊策展書腰規範，不破壞宋代宣紙／松煙視覺美學。
+   - **IP 名人聯名原生書腰（Native Co-Branding）**：依循 `BRAND_CIS.md` 畫廊展覽書腰規範，不破壞宋代宣紙／松煙視覺美學。
 
 ---
 
@@ -175,7 +175,7 @@ src/lib/data/  ──(純資料，零反向依賴)──▶  src/lib/utils/  ─
 - [x] **Milestone 2.5（已完成，v11.69–v11.90）**：完成獨立 APP 首頁（`/home`）與統一五格底欄、Google OAuth 2.0 PKCE 登入與 Google Drive 個人雲端備份還原；擴建 **13,073 康熙正字 × 13,040 聲調** 萬字級資料庫並完成個人／公司命名反字數膨脹與反 AI 高分膨脹校準（69 座典籍模組）；全面落地**書房三靈獸陪伴系統**（48 張零白邊動作圖（9 態姿勢）、12 組宋窯器物 SVG、零跨物種錯亂鎖定、五階默契解鎖（三靈小劇場／才藝秀／御守錦囊／千年私房話／星軌光環與配額擴容）、專屬點心投餵、每日互動配額、120 則笑話、48 支一言籤、四時辰問候、3 模式 Web Audio 定心儀式與 14 日打卡＋20 枚成就系統）；並參考 2026 開源八字架構完成八字展館升級（大運→流年→流月三層穿透推演器、R-01 至 R-05 五階用神決策樹仲裁、天干地支雙軌弧線與一鍵複製確定性 AI 命盤）；完成三層頁面分流（`/home` APP 首頁 × `/` 產品介紹 × `/brand` 獨立品牌故事頁）與全站文案排版精修，並升級 `BUSINESS_BLUEPRINT.md` 與 `PITCH_DECK_SCRIPT.md` 至 v2.0（2025–2026 市場規模、7 大具名競品矩陣、SWOT × TOWS 策略與 2026–2029 四軌路線圖）。
 - [x] **Milestone 2.12（已完成，v12.252–v12.256）**：全盤總論與個人專論導入多變體同理心白話敘事庫（`overviewAndDossierNarrativeDB.ts`）與反套版守衛；重構 `GENSHU | TAROT` 牌典雙列極簡工具列、行動端 `createPortal` 詳情抽屜與原生 `popstate` 返回手勢及 `?tab=`/`?card=` 深層連結；建立 `package.json` 單一版本真相源（SSOT）＋ `scripts/release-bump.mjs`（`npm run release`）＋ 4 份活文件 `AUTO-SYNC` 零漂移機制；完成全倉 AI 文件生命週期治理（`AGENTS.md` 瘦身、`CHANGELOG_ARCHIVE.md` 分流與 5 份核心架構／子目錄合約補齊）；落地 Supabase 樂觀鎖 `revision`／跨 App 生辰漫遊遷移與超大型詞庫模組化拆分（`naming/`、`quiz/`）；重構 `/brand` 宋版典籍主視覺、宋瓷美學展廳（`#cis`）及四大 TA 專屬情境 × 16 題 SEO/GEO 單一真相源問答。
 - [ ] **Milestone 2.13（詳見 [`docs/PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md`](./docs/PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md)）**：於 Supabase Dashboard 填入正式 Google / Apple OAuth Client 憑證、擴充塔羅獨立日誌同步至 `user_vault_snapshots (app_scope='tarot')` 與 RevenueCat／藍新／Paddle 雙軌金流 Webhook 寫入 `user_entitlements`。
-- [ ] **Milestone 3–4（商業擴充）**：認證命理導師媒合網、造物工坊實體電商結帳與 `CuratedPartnerSlot` IP 聯名原生策展橫幅。
+- [ ] **Milestone 3–4（商業擴充）**：認證命理導師媒合網、造物工坊實體電商結帳與 `CuratedPartnerSlot` IP 聯名原生內容橫幅。
 
 ---
 

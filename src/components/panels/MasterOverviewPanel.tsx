@@ -330,7 +330,7 @@ export function MasterOverviewPanel({
   const verdictUnits = dedupeVerdicts([
     makeVerdict({
       text: conclusionSentence,
-      system: "十脈合參", school: "跨系統策展", lens: "結論",
+      system: "十脈合參", school: "跨系統並列", lens: "結論",
       timeScope: `${data.meta.targetYear} 流年`, stance: "neutral",
       confidence: "medium", source: "總覽定調輸出",
     }),
@@ -729,7 +729,7 @@ export function MasterOverviewPanel({
         <div className="flex flex-wrap items-center justify-between gap-2.5 pb-3 border-b border-[var(--border-subtle)]">
           <div
             role="tablist"
-            aria-label="核心總覽策展分頁"
+            aria-label="核心總覽總覽分頁"
             className="segmented-track inline-flex flex-wrap items-center gap-1 rounded-[4px] p-1 text-xs"
           >
             {([
@@ -842,9 +842,9 @@ export function MasterOverviewPanel({
                   <strong className="font-serif-editorial font-semibold tone-brand mr-1.5">▸ 最終定論（跨系統合參視角）：</strong>
                   {syn.honestVerdict.decisiveConclusion.replace(/^最終總斷：/, "")}
                 </div>
-                {/* 策展人註解：不同系統結論並存是特色，不是矛盾——標明各自看什麼 */}
+                {/* 編輯註解：不同系統結論並存是特色，不是矛盾——標明各自看什麼 */}
                 <p className="text-[12px] leading-[1.8] text-[var(--text-muted)] border-l-2 border-[var(--accent-gold)] pl-3">
-                  策展註解：本頁結論來自不同視角——「天生底色」看本命格局（你是什麼底盤），
+                  編輯註解：本頁結論來自不同視角——「天生底色」看本命格局（你是什麼底盤），
                   「今年體感」看今年盤勢（今年走什麼節奏），「最終定論」是跨系統合參。
                   若底盤說攻、今年說守，兩者都成立：底盤強的人在守的年份，做法是把力氣收進
                   代表作與現金流，等節奏轉攻再放大；八字看攻、紫微看守時亦同理——

@@ -81,7 +81,7 @@ export const ZIWEI_DUAL_STAR_24_DB: ZiweiDualStarCanonEntry[] = [
     classicalQuote: "紫微貪狼同宮卯酉，無吉為桃花犯主；見左輔右弼空曜，反成風流儒雅與公關藝文名家。",
     chemistry: "帝星尊貴遇第一桃花欲望星，交際手腕、審美品味與商業企圖心極強；若無紀律收束則易分心貪多。",
     sihuaTrigger: "喜貪狼化祿／化權或見地空、截空收斂物慾轉為玄學藝術；忌貪狼化忌配咸池天姚致情感與財務耗損。",
-    modernGuidance: "極適合品牌公關、高端顧問、文創策展、跨界商務開發；建立明確的財務與時間邊界，魅力就能穩定變現。",
+    modernGuidance: "極適合品牌公關、高端顧問、文創展覽、跨界商務開發；建立明確的財務與時間邊界，魅力就能穩定變現。",
   },
   {
     ruleId: "ZWDS-03",

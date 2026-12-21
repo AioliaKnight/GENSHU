@@ -91,7 +91,7 @@ export const CULTURAL_HUB_DB: CulturalHubProfile[] = [
     region: "跨文化人文金融圈",
     tagline: "多元文化碰撞 × 制度與創意並存",
     cultureVector: { autonomy: 86, structure: 56, egalitarian: 76, longTerm: 68, exploration: 84, harmony: 62 },
-    idealFitSummary: "兼具人文底蘊、跨界溝通力與全球視野的敘事者與策展型人才。",
+    idealFitSummary: "兼具人文底蘊、跨界溝通力與全球視野的敘事者與展覽規劃型人才。",
     watchOut: "生活節奏快且隱性階層文化細膩，需學會解讀高語境溝通。",
   },
   {

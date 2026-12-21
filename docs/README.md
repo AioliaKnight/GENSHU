@@ -44,7 +44,7 @@
 | [`docs/AI_DEVELOPER_GUIDE.md`](./AI_DEVELOPER_GUIDE.md) | `[AUTO]`+`[LIVING]` | **L2 完整程式碼圖譜**：5 層單向依賴、20 頁「UI ↔ Engine ↔ DB」矩陣、API 契約與母子站 SSOT 規範 |
 | [`docs/TAROT_APP_ARCHITECTURE.md`](./TAROT_APP_ARCHITECTURE.md) | `[LIVING]` | **L2 獨立塔羅 APP 架構**：`src/features/tarot/` 五層解耦、78 張無框牌面、配樂、學院與雙商店合規 |
 | [`docs/ALGORITHM_SPEC_ATLAS.md`](./ALGORITHM_SPEC_ATLAS.md) | `[LIVING]` | **L2 確定性演算法圖譜**：端對端運算管線、東西十脈＋活盤公式與硬性數學／古法不變量 |
-| [`docs/NARRATIVE_AND_CONFLICT_ARCHITECTURE.md`](./NARRATIVE_AND_CONFLICT_ARCHITECTURE.md) | `[LIVING]` | **L2 敘事策展與衝突仲裁規格**：確定性四幕敘事、14 組派系衝突裁決與三層時間縱深模型 |
+| [`docs/NARRATIVE_AND_CONFLICT_ARCHITECTURE.md`](./NARRATIVE_AND_CONFLICT_ARCHITECTURE.md) | `[LIVING]` | **L2 敘事整理與衝突仲裁規格**：確定性四幕敘事、14 組派系衝突裁決與三層時間縱深模型 |
 | [`docs/MASCOT_COMPANION_AND_RITUAL_SYSTEM.md`](./MASCOT_COMPANION_AND_RITUAL_SYSTEM.md) | `[LIVING]` | **L2 書房三靈獸陪伴與打卡規格**：三靈獸角色聖經、零跨物種錯亂表與 20 項成就 Schema |
 | [`ARCHITECTURE.md`](../ARCHITECTURE.md) | `[LIVING]` | **L2 系統與商業生態架構白皮書**：Mermaid 高階架構圖、目錄清單、效能邊界與 CI/CD 閘門 |
 | [`CONTRIBUTING.md`](../CONTRIBUTING.md) | `[LIVING]` | **L1 協作與提交流程規範**：環境需求、必跑閘門、Conventional Commits 與雙主題規範 |
@@ -68,7 +68,7 @@
 | [`docs/APP_STORE_COMPLIANCE.md`](./APP_STORE_COMPLIANCE.md) | `[STABLE]` | **雙平台 App 上線合規規範書**：`/privacy`・`/terms`・`/support`、隱私標籤、Apple 5.1.1(v) 與廣告安全詞庫 |
 | [`docs/PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md`](./PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md) | `[AUTO]`+`[STABLE]` | **全平台帳號、金流與台灣營運規劃**：頂部系統基準自動同步；涵蓋 Supabase、金流與營運落地 |
 | [`docs/BUSINESS_BLUEPRINT.md`](./BUSINESS_BLUEPRINT.md) | `[AUTO]`+`[STABLE]` | **完整商業藍圖與募資計畫書**：頂部對應基準自動同步；涵蓋市場規模、競品、定價與 2026–2029 路線圖 |
-| [`docs/AI_SHORT_VIDEO_BLUEPRINT.md`](./AI_SHORT_VIDEO_BLUEPRINT.md) | `[STABLE]` | **AI 短影音結合命理應用藍圖**：策展短影音定位、內容支柱、判詞身分證生產管線、平台漏斗、個人化影音與 MVP 里程碑 |
+| [`docs/AI_SHORT_VIDEO_BLUEPRINT.md`](./AI_SHORT_VIDEO_BLUEPRINT.md) | `[STABLE]` | **AI 短影音結合命理應用藍圖**：觀點對照短影音定位、內容支柱、判詞身分證生產管線、平台漏斗、個人化影音與 MVP 里程碑 |
 | [`docs/PITCH_DECK_SCRIPT.md`](./PITCH_DECK_SCRIPT.md) | `[STABLE]` | **12 頁投資人募資簡報講稿**：搭配 [`public/pitch/index.html`](../public/pitch/index.html) 使用 |
 | [`README.md`](../README.md) | `[AUTO]`+`[LIVING]` | **專案對外首頁總覽**：版本與即時規模自動同步；涵蓋產品導覽、技術棧、本機安裝與 Vercel 部署 |
 

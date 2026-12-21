@@ -339,7 +339,7 @@ export const ZIWEI_STARS_DB: Record<string, ZiWeiStarClassic> = {
     element: "戊土（陽土）",
     huaQi: "審美儀態與空間美學星",
     mingTrait: "重視居家空間、視覺儀容與生活格調，談吐得體且擅長營造體面氛圍。",
-    careerWealth: "利空間設計、時尚美學、文創策展與精品品牌營運。",
+    careerWealth: "利空間設計、時尚美學、文創展覽與精品品牌營運。",
     siHuaNote: "入田宅宮利居住質感提升；與龍池並見最能放大藝術與口碑附加值。",
   },
   孤辰: {

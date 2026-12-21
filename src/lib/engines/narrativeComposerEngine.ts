@@ -6,7 +6,7 @@ import type { TemporalLayerNarrative } from "../data/temporalLayerNarrativeDB";
 import { fnv1a32 } from "../utils/mathCore";
 
 /**
- * GENSHU · 玄樞 — 確定性四幕敘事與個人長信策展引擎（v11.29 反套版多變體版）
+ * GENSHU · 玄樞 — 確定性四幕敘事與個人長信整理引擎（v11.29 反套版多變體版）
  *
  * 升級要點：
  * 1. 內建 Anti-Echo MotifTracker（跨幕反重複去重器）與獨立偏移索引，確保白話長信與四幕內文零撞句

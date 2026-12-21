@@ -1550,7 +1550,7 @@
 
 ## [v12.09] - 2026-12-17
 ### Enhanced / Visual Craft
-- **宋版古籍 × 汝瓷青釉視覺工藝全面昇華 (`EditorialPrimitives.tsx`、`globals.css`)**：嚴守 CIS v6.2 純平面侘寂原則（零外部投影、零視覺噪點），將全站核心卷首與區塊元件升級為更具策展藝術感的裝幀語彙：
+- **宋版古籍 × 汝瓷青釉視覺工藝全面昇華 (`EditorialPrimitives.tsx`、`globals.css`)**：嚴守 CIS v6.2 純平面侘寂原則（零外部投影、零視覺噪點），將全站核心卷首與區塊元件升級為更具展覽藝術感的裝幀語彙：
   1. **卷首版畫框與藏書水印 (`SongFolioHero`、`EmptyGalleryState`)**：啟用 `.archival-corner-frame` 四角宋版微距對位線，搭配頂緣 `2px` 天青至茶金漸層釉線（`.song-hero-glaze`）、精修「天青起筆 × 茶金菱樞 × 漸隱尾線」卷目眉行，並於桌面端右上留白處置入低調壓印式 `BrandEmblem` 藏書水印（`.song-folio-watermark`）。
   2. **宋版建築分隔線 (`EditorialSectionHeader`)**：將 `ornament` 分隔線升級為 `.song-divider-rule`（天青起筆段＋茶金菱樞節點＋漸隱界線），統一全站章節節奏。
   3. **紙面裝幀與細節潤飾 (`globals.css`)**：優化 `.antique-frame` 5px 內縮雙線界欄與對角天青／茶金微光紙暈、為行動端 `.mobile-dossier-ribbon` 補上頂緣 `1.5px` 書籤釉線，並潤飾 `.reading-well-accent` 左側天青釉邊與漸層底韻。
@@ -2473,9 +2473,9 @@
   - 派系仲裁室預設優先呈現「兩派核心主張 × 分層裁決 × 雙軌實戰策略」，將「方法論拆解與現實生活體感」收斂進抽屜，減少同時並列的巢狀卡片數量。
 - **人生專論（`/personal`）底部三區塊整合**：將原本垂直堆疊的「年度紅綠燈宜忌」、「關鍵流月速覽」與「黃金十年大運路線圖」整併為單一 3 分頁「年度節奏與大運總控台」，大幅縮短頁面縱深並完整保留所有月份／大運彈窗詳解。
 
-## [v11.3] — 2026-12-16 — 全站資訊架構收斂與沉浸式分頁策展（消除頁面分散與垂直長牆）
+## [v11.3] — 2026-12-16 — 全站資訊架構收斂與沉浸式分頁整理（消除頁面分散與垂直長牆）
 
-- **原廠總論（`/overview`）大收斂**：將原本主標題下方垂直堆疊的 7 個大型區塊（專業訊號總表、十脈矩陣與七大古籍、人類使用說明書、客觀直斷、四幕敘事卷宗、三層時間縱深、跨派系衝突仲裁室）整併為單一清爽的 **4 分頁核心策展工作台**（`敘事總斷`／`時間縱深`／`派系仲裁`／`專業訊號與十脈`），並與頂部雙軌閱讀切換連動（切至「專業訊號」自動跳轉至訊號核帳頁，切至「生活敘事」自動回到敘事總斷頁）。
+- **原廠總論（`/overview`）大收斂**：將原本主標題下方垂直堆疊的 7 個大型區塊（專業訊號總表、十脈矩陣與七大古籍、人類使用說明書、客觀直斷、四幕敘事卷宗、三層時間縱深、跨派系衝突仲裁室）整併為單一清爽的 **4 分頁核心整理工作台**（`敘事總斷`／`時間縱深`／`派系仲裁`／`專業訊號與十脈`），並與頂部雙軌閱讀切換連動（切至「專業訊號」自動跳轉至訊號核帳頁，切至「生活敘事」自動回到敘事總斷頁）。
 - **人生六大專論（`/personal`）分頁收納**：重構 `TopicReadingCard`，保留頂部摘要、客觀結論與 `SIG-*` 專業訊號核帳條常駐顯示，將下方深度內容收斂為 **3 個聚焦子分頁**（`核心詳解與推導`／`三階段與生活情境`／`實戰 SOP 與避雷`），消除長頁捲動疲勞並 100% 保留完整文字厚度。
 - **東西驗證（`/cross`）工作台整合**：移除原本掛載在頁面尾端的分散區塊，將「派系仲裁室」與「專業訊號核帳總表」直接收納進既有工作台分頁列（新增 `派系仲裁與訊號` 分頁），並將雙軌視角切換器置於工作台工具列右側。
 
@@ -2495,13 +2495,13 @@
 - **個人專論六領域原生推導語彙與純文字卷宗整合**：
   - `studioDeepNarrativeDB.ts` 為六大人生專論全面改寫為領域專屬推導步驟；`overallSynthesisEngine.ts` 同步將三層時間縱深、跨派系衝突仲裁與四幕收束金句寫入可複製／列印純文字卷宗（`plainTextBrief`）。
 
-## [v11.0] — 2026-12-16 — 敘事策展引擎 × 跨派系衝突仲裁圖譜 × 三層時間縱深系統（Phase 1–3 全量整合）
+## [v11.0] — 2026-12-16 — 敘事整理引擎 × 跨派系衝突仲裁圖譜 × 三層時間縱深系統（Phase 1–3 全量整合）
 
 - **專案內部架構文件**：新增 `docs/NARRATIVE_AND_CONFLICT_ARCHITECTURE.md`，完整定義零 AI 幻覺前提下的確定性敘事架構、四大衝突類型仲裁協議與三層時間縱深模型。
 - **Phase 1 — 跨派系衝突仲裁圖譜（第 62 座 DB `schoolConflictArbitrationDB.ts` ＋ `schoolConflictGraphEngine.ts`）**：
   - 建置 12 組具名派系衝突劇本，涵蓋東方內部（八字喜用 vs. 紫微化忌、日主身強 vs. 紫微高壓、喜用流年 vs. 地支刑沖）、流派法門（子平格局 vs. 窮通調候）、西方內部（星盤火象衝勁 vs. 人類圖等待權威、和諧與張力相位、太陽企圖 vs. 月亮安全感）及東西跨脈（外在紅利 vs. 心理過載、流年收斂 vs. 心智覺醒、事業高點 vs. 情感拉扯）。
   - 即時計算全盤派系張力指數（0–100）、擷取真實命盤雙邊證據節點，於 `SchoolConflictArbitrationChamber` 元件同時整合進 `/overview` 與 `/cross`。
-- **Phase 2 — 確定性四幕敘事策展與五大聲線引擎（第 63 座 DB `narrativeVoiceAndMetaphorDB.ts` ＋ `narrativeComposerEngine.ts`）**：
+- **Phase 2 — 確定性四幕敘事整理與五大聲線引擎（第 63 座 DB `narrativeVoiceAndMetaphorDB.ts` ＋ `narrativeComposerEngine.ts`）**：
   - 建立五大五行命格敘事聲線（生木建築師、明火舞台家、厚土守成家、銳金策士、活水縱橫家），搭配命盤特徵確定性雜湊種子（`computeChartNarrativeSeed`），輸出四幕式連貫專論（現況破題 → 結構溯源 → 派系對話 → 破局劇本）與專屬收束金句，徹底消除跨命盤模板感。
 - **Phase 3 — 本命 × 大運 × 流年三層時間縱深敘事（第 64 座 DB `temporalLayerNarrativeDB.ts`）**：
   - 建立 8 大生命時間原型（雙喜乘龍局、猛虎遇淺灘、順風借勢局、主動換軌窗、厚積破繭局、深水築牆局、蓄勢待發窗、穩健定錨期），串聯先天底盤、十年舞台與今年考題，於 `/overview` 提供跨年長線操作策略。
@@ -2561,7 +2561,7 @@
 
 ## [v10.3] — 2026-12-16 — GENSHU 英文品牌主軸整合與當代藝術生活行銷文案全面同步
 - **品牌單一事實源整合升級（`src/lib/brand.ts`）**：
-  - 正式確立以國際設計字標 **`GENSHU`** 為第一主軸（「玄樞」作為東方文化印記與副標），結合當代光影美術館策展語彙與慢活生活行銷文字，全面移除防禦性字眼，改以「雙鏡並置」「天文精密刻度」「咖啡桌旁古籍」「一人專屬展廳」四大差異化優勢領銜敘事，並升級為 `The GENSHU Charter` 五項美學承諾。
+  - 正式確立以國際設計字標 **`GENSHU`** 為第一主軸（「玄樞」作為東方文化印記與副標），結合當代光影美術館展覽語彙與慢活生活行銷文字，全面移除防禦性字眼，改以「雙鏡並置」「天文精密刻度」「咖啡桌旁古籍」「一人專屬展廳」四大差異化優勢領銜敘事，並升級為 `The GENSHU Charter` 五項美學承諾。
 - **首頁與內部核心文件零漂移同步（`LandingPageClient.tsx`、`BRAND_CIS.md`、`README.md`）**：
   - 同步更新首頁哲學延伸卡片、`THE GENSHU CHARTER` 承諾清單與五大生活瞬間標題，並將 `BRAND_CIS.md`（1.1–1.3 節）與 `README.md` 品牌宗旨對齊最新 `GENSHU` 英文主軸與藝術生活調性。
 
@@ -2574,11 +2574,11 @@
   - **六大生活領域卡片大幅減噪**：每張卡片聚焦 4 項必看重點（領域與白話狀態、一句話結論、可以這樣做、記得先留意），將東西方細節與 10 大系統逐項投票收入單一摺疊抽屜。
   - **互動式 6 題白話問答手風琴**：在「東西觀點白話對照」分頁中將「白話翻譯：為什麼兩邊會這樣說？」置於最上方，並將 6 題東西方命理常見疑問升級為手風琴互動（預設展開第 1 題），徹底消除長文壓迫感。
 
-## [v10.1] — 2026-12-16 — 品牌故事與策展文案深度擴充（名號溯源、玄樞五誓、策展美學主張與五大生活瞬間）
+## [v10.1] — 2026-12-16 — 品牌故事與編輯文案深度擴充（名號溯源、玄樞五誓、展覽美學主張與五大生活瞬間）
 - **品牌單一事實源擴充（`src/lib/brand.ts`）**：
-  - 新增 `brandEtymology`（名號溯源：拆解「玄」「樞」古籍出處與國際字標 `GENSHU` 定位）、`brandVows`（玄樞五誓：絕不恐嚇焦慮、絕不說模糊套話、絕不隨機飄移、絕不掩蓋分歧、絕不窺探隱私）與 `aestheticCharter`（策展美學主張：留白即呼吸、晝夜陰陽雙境、零干擾專注感）。
+  - 新增 `brandEtymology`（名號溯源：拆解「玄」「樞」古籍出處與國際字標 `GENSHU` 定位）、`brandVows`（玄樞五誓：絕不恐嚇焦慮、絕不說模糊套話、絕不隨機飄移、絕不掩蓋分歧、絕不窺探隱私）與 `aestheticCharter`（展覽美學主張：留白即呼吸、晝夜陰陽雙境、零干擾專注感）。
 - **首頁品牌宇宙區塊全面升級（`src/components/landing/LandingPageClient.tsx`）**：
-  - 新增三座高品牌辨識度策展專章：「**名號溯源（玄 · 樞 · GENSHU）**」大字級碑銘展示、「**玄樞五誓**」瑞士細線承諾清單，以及「**策展美學主張 × 五大生活瞬間**」（內建一鍵切換陽／陰雙境互動體驗鈕），全面拉升旗艦品牌質感。
+  - 新增三座高品牌辨識度專章：「**名號溯源（玄 · 樞 · GENSHU）**」大字級碑銘展示、「**玄樞五誓**」瑞士細線承諾清單，以及「**展覽美學主張 × 五大生活瞬間**」（內建一鍵切換陽／陰雙境互動體驗鈕），全面拉升旗艦品牌質感。
 
 ## [v10.0.1] — 2026-12-16 — 修復 Android 手機瀏覽端無法正常滑動捲動的根本問題
 - **消除 Chromium / Android WebView 雙層捲動鎖定（`src/app/globals.css`）**：
@@ -2587,10 +2587,10 @@
 - **啟動過場動畫零觸控阻擋（`src/components/common/MobileSplashLoader.tsx`）**：
   - 為行動端啟動動畫覆蓋層加上 `pointer-events-none`，確保任何 Android 裝置即使在進場動畫期間或省電計時器節流狀態下皆能立即滑動與點擊。
 
-## [v10.0] — 2026-12-16 — 當代美術館光影策展首頁全面改版（全新 AI 光影雕塑雙主題主視覺 × 瑞士策展編號排版）
+## [v10.0] — 2026-12-16 — 當代美術館光影展覽首頁全面改版（全新 AI 光影雕塑雙主題主視覺 × 瑞士展品編號排版）
 - **全新 AI 生成當代美術館光影裝置主視覺（`public/brand/landing-art-day.jpg` / `landing-art-night.jpg`）**：
   - 跳脫傳統古風水墨視覺，改以當代美術館雕塑與光影空間裝置（James Turrell × 野口勇風格）重新打造陽面（石膏礦石拱門 × 黃銅星環 × 天青與暖琥珀光束）與陰面（深曜石天窗光場 × 懸浮星軌環 × 煙燻玻璃球）雙主題主視覺，隨 `TaijiThemeToggle` 無縫切換。
-- **瑞士策展編輯風首頁全面重構（`src/components/landing/LandingPageClient.tsx`）**：
+- **瑞士展覽編輯風首頁全面重構（`src/components/landing/LandingPageClient.tsx`）**：
   - 導入柔和環境光場（Ambient Light Field）、超大現代無襯線主標與等寬數據字級對比、1px 建築細線四項指標帶，以及覆蓋於光影畫框底部的霧面玻璃「雙鏡辯證實景樣張卡（`東方五脈 84 × 西方五脈 79 · 東西同頻 92%`）」。
   - 全面對接新版 `BRAND_IDENTITY` 品牌敘事、五大品牌哲學延伸卡、四張當下情境入口卡、三步驟閱讀儀式、三大垂直主力入口與 6 層 20 卷零橫滑互動圖譜；全站連結（`/overview`、`/cross`、`/natal`、`/tarot` 等）與 `--bg-page` 變數皆完成驗證。
 
@@ -2623,9 +2623,9 @@
   - 建立 `skills/cross-tradition-dialectics/SKILL.md` 並註冊至 `.agent/CATALOG.md`（納入 Bundle A 演算法工程師技能組），沉澱「先定結構後論應期、陣營內聚度優先、看淨收益不看零風險、分歧公開解析、量表門檻零漂移」五大法則。
   - 於 `scripts/sync-knowledge-db.mjs` 新收錄 6 項 2026 高價值開源專案：`TheCrazyAnt/bazi-ziwei`、`Unforced-Dev/open-human-design`、`singkitlee/vedic-astro-pyjhora-skill`、`astroahava/astro-sweph`、`master12coder/daiv-ai` 與 `OTH-RCODE-SPACE/origincalcu`。
 
-## [v9.98] — 2026-12-16 — 首頁主視覺與區塊架構重新設計（策展式非對稱首屏、情境問題導引、三步驟閱讀路徑與完整品牌故事包裝）
-- **策展式非對稱首屏主視覺與實景樣張預覽（`LandingPageClient.tsx`）**：
-  - 桌機端改採 7:5 非對稱策展構圖：左側聚焦核心定位標語、雙行動主次按鈕與四項實算指標；右側以畫框式裝幀呈現 AI 生成宋代汝窯星象墨圓（隨陽／陰主題切換），並疊嵌「天賦出廠手冊」實景預覽樣張卡片，讓首次造訪者在起盤前即直觀看見多脈交匯的輸出質感。
+## [v9.98] — 2026-12-16 — 首頁主視覺與區塊架構重新設計（編輯式非對稱首屏、情境問題導引、三步驟閱讀路徑與完整品牌故事包裝）
+- **編輯式非對稱首屏主視覺與實景樣張預覽（`LandingPageClient.tsx`）**：
+  - 桌機端改採 7:5 非對稱展覽構圖：左側聚焦核心定位標語、雙行動主次按鈕與四項實算指標；右側以畫框式裝幀呈現 AI 生成宋代汝窯星象墨圓（隨陽／陰主題切換），並疊嵌「天賦出廠手冊」實景預覽樣張卡片，讓首次造訪者在起盤前即直觀看見多脈交匯的輸出質感。
   - 手機端保留獨立 `16:10` 展演畫幅與底部毛玻璃拇指懸浮欄，確保首屏文字與畫面互不干擾。
 - **情境式問題導引與三步驟閱讀路徑（Guided UX）**：
   - 新增「你現在正卡在哪一個選擇？」四張情境導引卡（職涯轉折與談薪、流年時機與風險、伴侶合盤與人際、當下困惑與即占），引導使用者依真實生活問題一鍵直達對應專館（`/personal`、`/kline`、`/compat`、`/tarot`、`/iching`、`/cross`、`/bazi`）。
@@ -2738,7 +2738,7 @@
 
 ## [v9.85] — 2026-12-16 — 全站品牌文案質感升級（「你的天賦出廠手冊 · 東西十脈映照」）
 - **行銷與編輯語調升級（Editorial Luxury Copywriting）**：
-  - 將偏硬體教科書感的「人類原廠使用說明書 · 東西十脈論證」與偏論文答辯感的「科學與古典交叉論證平台」，全面升級為更溫潤且具當代策展質感的 **「你的天賦出廠手冊 · 東西十脈映照」** 與 **「你的天賦出廠手冊｜天文實算 × 東西十脈自我覺察平台」**。
+  - 將偏硬體教科書感的「人類原廠使用說明書 · 東西十脈論證」與偏論文答辯感的「科學與古典交叉論證平台」，全面升級為更溫潤且具當代展覽質感的 **「你的天賦出廠手冊 · 東西十脈映照」** 與 **「你的天賦出廠手冊｜天文實算 × 東西十脈自我覺察平台」**。
   - 同步潤飾全站高曝光觸點文案：`OnboardingWelcomeBanner.tsx`（`範例盤預覽中 · 填寫生辰解鎖你的天賦手冊`）、`StudioAppClient.tsx` 頁尾標語（`本機隱私運算・僅供自我覺察與生活規劃參考`）、`not-found.tsx`（`此處卷軸暫時留白`）、`MobileBottomNav.tsx`（`天賦總覽・十脈映照`）、`HumanManualCard.tsx`、分享卡落款、SVG 組合標誌、PWA 清單與 `03-api-and-routes.mjs` 測試斷言，同時保留「人類原廠／出廠使用說明書」於內文概念與 SEO 關鍵字中。
 
 ## [v9.84] — 2026-12-16 — 品牌識別升級為左右並排「GENSHU · 玄樞」（CIS v6.1）、全站與內部文件同步及頁首 UI/UX 精簡
@@ -3113,8 +3113,8 @@
 - **標誌性太極黑白雙色主題切換（`TaijiThemeToggle.tsx` + `page.tsx`）**：以 180° 旋轉純扁平單色太極（`陽` / `陰`）開關取代傳統日／月圖示，點擊即整站執行太極鏡像反轉（陽 `#f3efe6` 宣紙 × `#191816` 松煙墨按鈕 ↔ 陰 `#11110f` 玄墨 × `#ece8df` 飛白按鈕）。
 - **全面扁平侘寂視覺架構翻新（`globals.css` + `AppDialog.tsx` + `MasterOverviewPanel.tsx`）**：全站去陰影化（`--shadow-card: none`）、取消背景模糊光球與按鍵反光掃光、重塑 `.antique-frame` 為宋版古籍雙線細框、新增 `.vertical-seal-tag` 豎排卷次章、收斂 `AppDialog` 為單色細頂線與俐落圓角，並升級 Test #35 驗證 CIS 資產與單色扁平不變量（`35/35` 全數通過）。
 
-## [2026-12-13] — 全站品牌藝術指導與視覺系統統一（策展原語 × 彈窗全面收斂 × 色票純淨化）
-- **專屬品牌徽章與策展級視覺原語（`BrandEmblem.tsx` + `public/brand/*` + `EditorialPrimitives.tsx` + `globals.css`）**：全面替換粗略線條 SVG，改以專業生成之「朱砂漆印 × 鎏金渾天星盤羅盤」品牌徽章（`emblem-seal.png`）與日夜雙版專屬館藏底圖（日間宣紙水墨星軌 `hero-art-day.jpg` × 夜間玄玉鎏金渾天儀 `hero-art-night.jpg`，附漸層遮罩與 CSS 零閃爍切換）；同步建立 `EditorialSectionHeader`、`SegmentedTabs`、`ArchivalSpecStamp`、`EmptyGalleryState` 四大原語，並於 `globals.css` 新增 `.archival-corner-frame`、`.editorial-eyebrow` 與 `.gallery-stage-dark`。
+## [2026-12-13] — 全站品牌藝術指導與視覺系統統一（編輯原語 × 彈窗全面收斂 × 色票純淨化）
+- **專屬品牌徽章與展覽級視覺原語（`BrandEmblem.tsx` + `public/brand/*` + `EditorialPrimitives.tsx` + `globals.css`）**：全面替換粗略線條 SVG，改以專業生成之「朱砂漆印 × 鎏金渾天星盤羅盤」品牌徽章（`emblem-seal.png`）與日夜雙版專屬館藏底圖（日間宣紙水墨星軌 `hero-art-day.jpg` × 夜間玄玉鎏金渾天儀 `hero-art-night.jpg`，附漸層遮罩與 CSS 零閃爍切換）；同步建立 `EditorialSectionHeader`、`SegmentedTabs`、`ArchivalSpecStamp`、`EmptyGalleryState` 四大原語，並於 `globals.css` 新增 `.archival-corner-frame`、`.editorial-eyebrow` 與 `.gallery-stage-dark`。
 - **全站四大核心彈窗統一收斂至 `AppDialog`**：將 `PricingModal.tsx`、`CommercialInfoModal.tsx`、`GlossaryModal.tsx` 與 `MasterConsultantModal.tsx` 全面移除手寫 `createPortal`／手動捲動鎖定，統一收斂為 `AppDialog`（共享礦物漸層頂線、Flexbox 零跳動置中與無障礙焦點管理）。
 - **色票純淨化與深色工坊畫框融合**：清除 `RunesPanel.tsx`、`LiuYaoPanel.tsx`、`FengShuiLuopan.tsx`、`KabbalahTreeVisualizer.tsx` 與 `KabbalahTree3DCanvas.tsx` 內硬編碼 Tailwind 色票（改接語意礦物變數），為 3D/2D 卡巴拉星際舞台套用 `.gallery-stage-dark` 漆器鎏金畫框，並節制 `.seal-stamp` 使用焦點。
 - **首屏、頁首、頁尾與容錯頁全面品牌化**：於 `page.tsx`（頁首雙行 Wordmark、載入骨架、頁尾版權印記）、`MasterOverviewPanel.tsx`（英雄主卡星軌水印與真太陽時規格戳）、`HumanManualCard.tsx`（出廠型號規格戳與點詞秒懂）、`not-found.tsx` 與 `error.tsx` 全面貫穿 `BrandEmblem`；新增 Test #35 品牌藝術指導與零色票漂移回歸驗證（`35/35` 全數通過）。
@@ -3195,9 +3195,9 @@
 - **技術棧與核心依賴全面升級（Next.js 16 + Turbopack + Tailwind CSS 4.3）**：
   - 升級核心框架與依賴：`next` `15.5.29` → `16.5.1`（啟用 Turbopack 正式建置）、`tailwindcss` / `@tailwindcss/postcss` `4.1.8` → `4.3.5`、`lucide-react` `0.511.0` → `1.91.0`、`framer-motion` `15.0.1` → `15.0.2`、`@radix-ui/react-dialog` & `react-popover` `1.3.2` → `1.3.4`、`lunar-typescript` `1.8.7` → `1.8.8`。
   - 移除 `src/app/opengraph-image.tsx` 已棄用的 `edge` runtime，全面對齊 Next.js 16 Node.js runtime 與 `tsconfig.json` React 19 `react-jsx` 自動轉換，並擴充 `next.config.ts` 的 `optimizePackageImports`。
-- **全新視覺設計系統與 UI/UX 重塑（「新東方當代策展美學 · Neo-Oriental Editorial Gallery」）**：
+- **全新視覺設計系統與 UI/UX 重塑（「新東方當代展覽美學 · Neo-Oriental Editorial Gallery」）**：
   - 重寫 `src/app/globals.css` 日間「月白宣紙（`#f7f4ee`）」與夜間「玄玉夜覽（`#0f0e0d`）」雙主題色彩與陰影系統，移除老舊橫紋底噪與厚重雙層暗框，改以極細髮絲邊框、純淨白卡片與館藏級礦物色系（硃砂／霧金／青瓷／黛藍）建立高對比留白閱讀感。
-  - 重設 `src/app/page.tsx` 與 `src/components/layout/MobileBottomNav.tsx`：採用極簡霧面玻璃頂欄、現代無框感側欄導覽列（柔和硃砂淡底＋左側細指示條）、策展式章節眉標標題與手機版毛玻璃底部浮動列，同步更新 PWA `manifest.webmanifest` 與動態 `theme-color`。
+  - 重設 `src/app/page.tsx` 與 `src/components/layout/MobileBottomNav.tsx`：採用極簡霧面玻璃頂欄、現代無框感側欄導覽列（柔和硃砂淡底＋左側細指示條）、編輯式章節眉標標題與手機版毛玻璃底部浮動列，同步更新 PWA `manifest.webmanifest` 與動態 `theme-color`。
 
 ### Changed & Improved
 - **手機瀏覽體驗 UI/UX 升級與全站防選取複製保護 (`MobileBottomNav.tsx`, `globals.css`, `layout.tsx`, `page.tsx`)**：

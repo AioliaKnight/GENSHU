@@ -134,7 +134,7 @@ BirthInput (raw)
 - **Test #83 (12-Case Extreme Golden Benchmark)**: Guards exact LiChun 2024 flip (`癸卯/兔` → `甲辰/龍`), Late Zi hour, Latitude-Aware China 1988 DST (Shanghai `-60m` vs Singapore `0m`), Lunar Leap & 12th Month `zh-TW` purity, Southern/High-Lat/Western hemispheres, HD 88.0000° convergence (`< 0.001°`), NASA Solar Return (`< 0.001°`), and ZiWei empty-palace SiHua non-duplication.
 - **Test #84 (100-Chart Property/Fuzz Audit 1930–2026)**: Deterministically audits 100 diverse global charts for exact `100` WuXing sum, disjoint `xiYong`/`jiShen`, finite calibrated scores (spread `>= 14`, stdDev `>= 3.0`), zero `zh-CN` / `。。` / `NaN` leaks, and strict repeat determinism.
 
-### 2.12 確定性敘事策展、跨派系衝突仲裁與三層時間縱深（v11.0–v11.5）
+### 2.12 確定性敘事整理、跨派系衝突仲裁與三層時間縱深（v11.0–v11.5）
 - **Files**: `src/lib/engines/schoolConflictGraphEngine.ts`, `src/lib/engines/narrativeComposerEngine.ts`, `src/lib/data/schoolConflictArbitrationDB.ts`, `src/lib/data/narrativeVoiceAndMetaphorDB.ts`, `src/lib/data/temporalLayerNarrativeDB.ts`, `src/lib/data/studioDeepNarrativeDB.ts`
 - **Core Formulas & Invariants**:
   - **14-Script Cross-School Conflict Graph (`schoolConflictGraphEngine.ts`)**: Evaluates Eastern-internal, Methodological (子平格局 vs. 窮通調候), Western-internal, and East-West clashes; computes peak-weighted tension index (`0.55 * maxSeverity + 0.45 * avgSeverity + dispersionAdjustment`), selects category-diverse top conflicts (`selectDiverseTopConflicts`), and dynamically extracts real `strongestVoice` / `sharpestDissent` evidence.

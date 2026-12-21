@@ -62,7 +62,7 @@ export const QIANLI_10_TENGOD_CANONS: readonly QianliTenGodCanon[] = [
     classicSource: "《千里命稿》",
     classicalQuote: "偏印（梟神）機敏過人，善察幽微與非典型路徑；過重則多疑孤僻，得偏財制之反成奇才。",
     temperamentCore: "洞察力銳利、擅長冷門專精與逆向思考，對表面客套不感興趣。",
-    careerFit: "深度研發、演算法架構、玄學心理分析、偵查稽核、設計與獨立策展。",
+    careerFit: "深度研發、演算法架構、玄學心理分析、偵查稽核、設計與獨立編輯。",
     modernDecisionAdvice: "定期用真實市場反饋校準直覺，別讓過度防備阻隔了願意合作的好夥伴。",
   },
   {

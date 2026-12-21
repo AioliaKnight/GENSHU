@@ -129,7 +129,7 @@ const RAW_THIRTY_AXES: RawStarAxisSpec[] = [
         polarity: "才藝公關",
         earlyStage: "早年興趣多元、交際力與審美突出，易在多線並行中分散焦點。",
         midStage: "中年後將人脈與品味收斂至單一高毛利領域，商業影響力迅速放大。",
-        lateStage: "晚年轉向藝術、哲學、身心修養或高端策展，魅力歷久不衰。",
+        lateStage: "晚年轉向藝術、哲學、身心修養或高端展覽，魅力歷久不衰。",
         favoredStars: "左輔右弼、火星鈴星、截空地空（收桃花轉藝能）",
         cautionStars: "咸池天姚疊化忌、無吉流於浮華分心",
         classicalEssence: "卯酉紫貪，見空曜與左右反成儒雅名家，無吉則易受物慾牽動。",
