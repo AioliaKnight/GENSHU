@@ -7,7 +7,7 @@ export async function run(ctx) {
   void ROOT;
 
 
-  await test("23. Tone & Anti-Determinism / Zero Dev-Leak Regression Audit", async () => {
+  await test("04.1 Tone & Anti-Determinism / Zero Dev-Leak Regression Audit", async () => {
     const { runUnifiedAnalysis } = await import("@/lib/engines/multiSystemEngine");
     const res = runUnifiedAnalysis(sampleInput);
     const proseCorpus = [
@@ -26,7 +26,7 @@ export async function run(ctx) {
       assert.equal(proseCorpus.includes(bad), false, `Output prose must not contain forbidden token: ${bad}`);
     }
   });
-  await test("25. Brand Identity, Human Manual Positioning & Zero Stale Commercial Copy Audit", async () => {
+  await test("04.2 Brand Identity, Human Manual Positioning & Zero Stale Commercial Copy", async () => {
     const { BRAND_IDENTITY } = await import("@/lib/brand");
     const { PRICING_PLANS } = await import("@/lib/entitlements");
     const { KB_MANIFEST } = await import("@/lib/data/kbManifest.generated");
@@ -58,7 +58,7 @@ export async function run(ctx) {
       assert.equal(ossLeakRe.test(nonComment), false, `${uiFile} must not expose open-source repo names or GitHub references in user-facing copy`);
     }
   });
-  await test("33. Birth Profile Studio 3-Tab UX, Safe 2-Step Deletion & Gallery Visual Primitives Audit", async () => {
+  await test("04.3 Birth Profile Studio 3-Tab UX, Safe 2-Step Deletion & Gallery Primitives", async () => {
     const fs = await import("node:fs");
     const formSrc = fs.readFileSync("src/components/common/BirthProfileForm.tsx", "utf-8");
     const cssSrc = fs.readFileSync("src/app/globals.css", "utf-8");
@@ -92,7 +92,7 @@ export async function run(ctx) {
     assert.ok(pageSrc.includes("openBirthStudio"), "page.tsx must support direct tab opening for birth studio & saved collection");
     assert.ok(pageSrc.includes("handleUpdateProfile"), "page.tsx must support inline saved profile metadata updates");
   });
-  await test("34. Site-Wide Beginner Onboarding, 11-Module Plain Guides & Instant Jargon Translation Audit", async () => {
+  await test("04.4 Site-Wide Beginner Onboarding, Plain Guides & Instant Jargon Translation", async () => {
     const fs = await import("node:fs");
     const {
       PLAIN_TERM_DICTIONARY,
@@ -152,7 +152,7 @@ export async function run(ctx) {
     assert.ok(pageSrc.includes("SECTION_PLAIN_GUIDES"), "page.tsx must wire contextual 11-module plain-language guides");
     assert.ok(pageSrc.includes("新手導覽・場景快導"), "page.tsx sidebar must provide permanent re-entry to beginner onboarding tour");
   });
-  await test("35. GENSHU Flat Wabi-Sabi CIS, Taiji Polarity, Unified AppDialog & Pigment Purity Audit", async () => {
+  await test("04.5 GENSHU Flat Wabi-Sabi CIS, Taiji Polarity, AppDialog & Pigment Purity", async () => {
     const fs = await import("node:fs");
 
     for (const requiredArtFile of [
@@ -319,7 +319,7 @@ export async function run(ctx) {
       );
     }
   });
-  await test("45. Expanded Glossary (+18 entries), Unified Full-Text Search & 14-Book Classical Encyclopedia (v7.3)", async () => {
+  await test("04.6 Expanded Glossary, Unified Full-Text Search & Classical Encyclopedia", async () => {
     const { GLOSSARY_LIST } = await import("@/lib/glossary");
     const { searchUnifiedKnowledge } = await import("@/lib/data/unifiedKnowledgeRegistry");
 
@@ -339,7 +339,7 @@ export async function run(ctx) {
     const p9Hits = searchUnifiedKnowledge("九運", 15);
     assert.ok(p9Hits.some((h) => h.id.startsWith("xk-p9-")), "Unified search must index Period-9 Xuan Kong 24 Mountains DB");
   });
-  await test("48. GENSHU CIS v6.2: Official SVG Brand Kit, SVG Favicon, Per-Module OG Images, Commercial Thesis & Complete BI/EI Guidelines", async () => {
+  await test("04.7 GENSHU CIS Brand Kit: SVG Favicon, Per-Module OG Images & BI/EI Docs", async () => {
     const requiredBrandAssets = [
       "public/favicon.svg",
       "public/brand/genshu-mark-yang.svg",
@@ -423,7 +423,7 @@ export async function run(ctx) {
     assert.ok(checkoutSrc.includes("深度覺察版 Pro") && checkoutSrc.includes("顧問旗艦版 Master"), "checkout API must use official CIS tier names");
   });
   // Test #62: Zero-Emoji Editorial Policy Regression Guard (v9.21)
-  await test("62. Zero-Emoji Editorial Policy: Zero Pictorial Emojis Across src/ & Policy Documented", async () => {
+  await test("04.8 Zero-Emoji Editorial Policy Across src/ & Documentation", async () => {
     const emojiRe = /[\u{1F300}-\u{1F6FF}\u{1F900}-\u{1FAFF}\u26A0\u26A1\u2702-\u2705\u2728\u274C\u274E\u2753-\u2755\u2757\u2764\u2B50\u2B55\u23F0-\u23F3]/u;
     const violations = [];
     const walk = (dir) => {
@@ -446,7 +446,7 @@ export async function run(ctx) {
   });
 
   // Test #66: Clean Architecture Layer Boundary Guard (app -> components -> engines -> data -> types)
-  await test("66. Clean Architecture Layer Boundary Guard (0 cross-layer violations)", async () => {
+  await test("04.9 Clean Architecture Layer Boundary Guard (0 cross-layer violations)", async () => {
     const violations = [];
     const impRe = /from\s+["']([^"']+)["']/g;
     const walk = (dir) => {
@@ -477,7 +477,7 @@ export async function run(ctx) {
   });
 
   // Test #68: Zhouyi 384 XiaoXiang & Ten Wings Completeness Guard (v9.35)
-  await test("68. Zhouyi 384 XiaoXiang & Ten Wings (繫辭・說卦・序卦・雜卦・文言) Completeness Guard", async () => {
+  await test("04.10 Zhouyi 384 XiaoXiang & Ten Wings Completeness Guard", async () => {
     const yaoSrc = fs.readFileSync(path.join(process.cwd(), "src/lib/data/iching384YaoCiDB.ts"), "utf8");
     const xxMatches = yaoSrc.match(/xiaoXiang:\s*"[^"]+"/g) || [];
     assert.ok(xxMatches.length >= 384 && xxMatches.length <= 386, `Expected 384-386 xiaoXiang entries (384 Yao + YongJiu/YongLiu), found ${xxMatches.length}`);
@@ -490,7 +490,7 @@ export async function run(ctx) {
   });
 
   // Test #69: Runes Engine Manual Casting, Multi-Dialect Transliterator & Epigraphic Canon Guard (v9.37-v9.39)
-  await test("69. Runes Engine Manual Casting, Multi-Dialect Transliterator & Epigraphic Canon Guard", async () => {
+  await test("04.11 Runes Engine Manual Casting, Transliterator & Epigraphic Canon Guard", async () => {
     const runesEngineSrc = fs.readFileSync(path.join(process.cwd(), "src/lib/engines/runesEngine.ts"), "utf8");
     for (const fn of ["export function evaluateManualRunes", "export function transliterateToRunes", "export function decodeRunesToLatin"]) {
       assert.ok(runesEngineSrc.includes(fn), `runesEngine.ts must export ${fn}`);
@@ -577,7 +577,7 @@ export async function run(ctx) {
     }
   });
 
-  await test("Modular Pillar Sub-Components Editorial & CIS Purity Guard", () => {
+  await test("04.12 Modular Pillar Sub-Components CIS & Zero-Jargon Guard", () => {
     const driftRe = /\b(bg|text|border)-(emerald|amber|rose|violet|sky|slate)-[0-9]{2,3}\b/;
     const emojiRe = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{26FF}]/u;
     const devJargonRe = /\b(v9\.[0-9]+|astronomy-engine|lunar-typescript|iztro)\b/i;
@@ -604,7 +604,7 @@ export async function run(ctx) {
   });
 
   // Test #70: AI-Readiness, Modular Types Barrel, Inline Script Syntax & Doc-Drift Guard (v9.65)
-  await test("70. AI-Readiness: Modular Types Barrel, Inline Layout Script Syntax & Zero Doc-Drift Guard", () => {
+  await test("04.13 AI-Readiness: Types Barrel, Layout Scripts, Domain SSOT & Mobile UX", () => {
     // 1. Verify src/lib/types.ts stays a lightweight barrel re-exporting all 5 domain modules
     const typesBarrel = fs.readFileSync(path.join(process.cwd(), "src/lib/types.ts"), "utf8");
     assert.ok(typesBarrel.split("\n").length <= 60, "src/lib/types.ts must remain a lightweight barrel facade (<= 60 lines)");
@@ -631,28 +631,7 @@ export async function run(ctx) {
       assert.doesNotThrow(() => new Function(scriptBody), `${constName} in layout.tsx must be valid JS syntax`);
     }
 
-    // 4. Prevent stale legacy count drift in AI/developer contract docs & ensure docs/README.md hub exists
-    assert.ok(fs.existsSync(path.join(process.cwd(), "docs/README.md")), "docs/README.md master documentation hub must exist");
-    const staleDocCountRe = /\b(54 DBs|55 DBs|55 Classical|58 classical DB|59 Classical|59 DBs|48 engines|69 tests|69\/69|83\/83|52-route|52 條建置路由|52 建置路由|35\/35|16\/16)\b/;
-    for (const docFile of [
-      "AGENTS.md",
-      "README.md",
-      "ARCHITECTURE.md",
-      "CONTRIBUTING.md",
-      "docs/README.md",
-      "docs/AI_DEVELOPER_GUIDE.md",
-      "docs/BUSINESS_BLUEPRINT.md",
-      "docs/PITCH_DECK_SCRIPT.md",
-      "src/app/llms.txt/route.ts",
-      ".agent/rules/genshu-core.md",
-      "skills/mingli-unified/SKILL.md",
-      "skills/playwright-e2e-and-tdd/SKILL.md",
-      ".github/pull_request_template.md",
-    ]) {
-      const docSrc = fs.readFileSync(path.join(process.cwd(), docFile), "utf8");
-      const match = docSrc.match(staleDocCountRe);
-      assert.equal(match, null, `${docFile} contains stale hardcoded count (${match?.[0]}); defer to kbManifest.generated.ts / npm run verify`);
-    }
+    // 4. Ensure mingli-unified skill does not list sunset /api/consult (broader doc-drift is enforced by npm run sync:audit)
     const skillSrc = fs.readFileSync(path.join(process.cwd(), "skills/mingli-unified/SKILL.md"), "utf8");
     assert.equal(skillSrc.includes("POST /api/consult"), false, "skills/mingli-unified/SKILL.md must not list sunset POST /api/consult endpoint");
 
@@ -825,15 +804,7 @@ export async function run(ctx) {
     assert.ok(lockupYang.includes("GENSHU") && lockupYang.includes("玄樞") && !lockupYang.includes("天機玄樞"), "genshu-lockup-yang.svg must use side-by-side GENSHU · 玄樞");
     const studioSrc = fs.readFileSync(path.join(SRC, "components", "StudioAppClient.tsx"), "utf8");
     assert.ok(!studioSrc.includes("天機玄樞"), "StudioAppClient.tsx must not contain legacy 天機玄樞 in active UI");
-    // 13. Antigravity .agent/ Skill Catalog, Rules & Workflows Integrity Guard (v9.89)
-    const catalogPath = path.join(ROOT, ".agent", "CATALOG.md");
-    assert.ok(fs.existsSync(catalogPath), ".agent/CATALOG.md must exist for Antigravity auto-discovery");
-    assert.ok(fs.existsSync(path.join(ROOT, ".agent", "rules", "genshu-core.md")), ".agent/rules/genshu-core.md must exist");
-    const catalogSrc = fs.readFileSync(catalogPath, "utf8");
-    const skillDirs = fs.readdirSync(path.join(ROOT, "skills"), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);
-    for (const sName of skillDirs) {
-      assert.ok(catalogSrc.includes(sName), `.agent/CATALOG.md must index skill: ${sName}`);
-    }
+    // 13. Antigravity .agent/ Workflows Integrity Guard (skill catalog parity is enforced by npm run sync:audit)
     for (const wf of ["ship-feature.md", "algorithm-tdd.md", "extract-vertical-app.md", "security-and-cis-audit.md"]) {
       assert.ok(fs.existsSync(path.join(ROOT, ".agent", "workflows", wf)), `.agent/workflows/${wf} must exist`);
     }
@@ -873,11 +844,10 @@ export async function run(ctx) {
       gcSrc.includes("CANON_LINEAGES") && gcSrc.includes("activeBookMeta"),
       "GlossaryCanonsTab must provide lineage filter pills and active book archival metadata header"
     );
-    // 15. Official Production Domain Guard (v9.95: https://www.genshu.app)
+    // 15. Official Production Domain Guard (https://www.genshu.app SSOT)
     for (const domainFile of [
       path.join(ROOT, ".env.example"),
       path.join(SRC, "app", "layout.tsx"),
-      path.join(SRC, "app", "robots.ts"),
       path.join(SRC, "lib", "seoRoutes.ts"),
     ]) {
       const dSrc = fs.readFileSync(domainFile, "utf8");
@@ -886,6 +856,11 @@ export async function run(ctx) {
         `${path.relative(ROOT, domainFile)} must default to official domain https://www.genshu.app`
       );
     }
+    const robotsDomainSrc = fs.readFileSync(path.join(SRC, "app", "robots.ts"), "utf8");
+    assert.ok(
+      robotsDomainSrc.includes('from "@/lib/seoRoutes"') && robotsDomainSrc.includes("SITE_URL") && !robotsDomainSrc.includes("mingli-studio.vercel.app"),
+      "src/app/robots.ts must derive official domain from @/lib/seoRoutes SITE_URL SSOT"
+    );
     // 16. Dedicated Landing Page, AI Gallery Artworks & Mobile Splash Loader Guard (v9.96)
     for (const art of [
       "public/brand/landing-hero-day.jpg",
@@ -901,7 +876,7 @@ export async function run(ctx) {
   });
 
   // Test #71: Single-Source Core Hygiene & Direct Barrel Guard (v11.9)
-  await test("71. Single-Source Core Hygiene (0 duplicate FNV-1a/Mulberry32 in engines + direct barrel exports)", () => {
+  await test("04.14 Single-Source Core Hygiene (0 duplicate FNV-1a/Mulberry32 + barrels)", () => {
     const violations = [];
     const enginesDir = path.join(SRC, "lib", "engines");
     const walk = (dir) => {
@@ -930,7 +905,7 @@ export async function run(ctx) {
   });
 
   // Test #72: Living-Chart 4-Step Predictive UX, Dual-Theme Parity & Retired-Card Guard (v12.32)
-  await test("72. Living-Chart UX Guard: 01->02->03->04 order, Yang/Yin CSS parity & retired cards absent", () => {
+  await test("04.15 Living-Chart UX Guard: 01->02->03->04 Order & Yang/Yin Parity", () => {
     const navSrc = fs.readFileSync(path.join(SRC, "components", "panels", "LivingChartWorkspaceNav.tsx"), "utf8");
     const tabMatches = [...navSrc.matchAll(/tab:\s*"(radar|pulse|checkup|explore)"/g)].map((m) => m[1]);
     assert.deepEqual(
@@ -954,7 +929,7 @@ export async function run(ctx) {
   });
 
   // Test #73: Studio Consumer UI Zero System-Code / Benchmark-Jargon Guard (v12.168-v12.169)
-  await test("73. Studio Consumer UI Guard: zero internal ruleId/ZPZQ/SFTK/BQA/benchmark jargon rendered to users", () => {
+  await test("04.16 Studio Consumer UI Guard: Zero Internal Rule/Benchmark Jargon", () => {
     const uiFiles = [
       "components/panels/bazi/BaziFiveSchoolAuditCard.tsx",
       "components/panels/bazi/BaziBenchmarkDomainLedgerCard.tsx",

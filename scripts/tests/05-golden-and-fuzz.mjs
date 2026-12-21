@@ -19,7 +19,7 @@ function mulberry32(seed) {
 }
 
 export async function run({ assert, test }) {
-  await test("83. Golden Reference Benchmark: 12 Extreme Astronomical, Calendar, DST, HD 88-deg, ZiWei & Solar Return Boundaries", async () => {
+  await test("05.1 Golden Reference Benchmark: 12 Extreme Astronomical, Calendar, DST, HD 88-deg, ZiWei & Solar Return Boundaries", async () => {
     const { runUnifiedAnalysis } = await import("@/lib/engines/multiSystemEngine");
     const { calculateBazi } = await import("@/lib/engines/baziEngine");
     const { findDesignDate } = await import("@/lib/engines/humanDesignEngine");
@@ -212,7 +212,7 @@ export async function run({ assert, test }) {
     assert.ok(lateZi.ziwei.siHuaSummary.length <= 4, `Natal SiHua must have <= 4 unique transforms, got ${lateZi.ziwei.siHuaSummary.length}`);
   });
 
-  await test("84. 100-Chart Cross-Century Property & Fuzz Invariant Audit (1930-2026)", async () => {
+  await test("05.2 100-Chart Cross-Century Property & Fuzz Invariant Audit (1930-2026)", async () => {
     const { runUnifiedAnalysis } = await import("@/lib/engines/multiSystemEngine");
     const rand = mulberry32(20261215);
 
@@ -325,7 +325,7 @@ export async function run({ assert, test }) {
     assert.equal(rerunSnapshot, firstSnapshot, "Repeated unified analysis on identical input must be 100% deterministic");
   });
 
-  await test("85. ZiWei 38 Adjective Stars (雜曜), 48 Twelve-Gods (長生/博士/將前/歲前), Palace Diversity & KB Search Audit", async () => {
+  await test("05.3 ZiWei 38 Adjective Stars (雜曜), 48 Twelve-Gods (長生/博士/將前/歲前), Palace Diversity & KB Search Audit", async () => {
     const { calculateZiWei } = await import("@/lib/engines/ziweiEngine");
     const {
       ZIWEI_ADJECTIVE_STARS_38_DB,

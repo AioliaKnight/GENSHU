@@ -216,9 +216,7 @@ export function TarotDivinationWorkspace({
   const [showPhysicalModal, setShowPhysicalModal] = useState(false);
   const [manualSlots, setManualSlots] = useState<{ cardId: string; isReversed: boolean }[]>([]);
   const [submittingManual, setSubmittingManual] = useState(false);
-  const tarotAbortRef = useRef<AbortController | null>(null);
   useEffect(() => () => {
-    tarotAbortRef.current?.abort();
     clearRitualTimers();
   }, []);
   const [showDeckAtlasModal, setShowDeckAtlasModal] = useState(false);

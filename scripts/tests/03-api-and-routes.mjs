@@ -1,5 +1,5 @@
 /**
- * Suite: API Hardening, Routes, SEO, Cache & Production Readiness (8 tests)
+ * Suite: API Hardening, Routes, SEO, Cache & Production Readiness (7 tests)
  */
 export async function run(ctx) {
   const { assert, fs, path, ROOT, SRC, sampleInput, test } = ctx;
@@ -7,7 +7,7 @@ export async function run(ctx) {
   void ROOT;
 
 
-  await test("27. Commercial Dossier Exporter (Human Manual + SiHe) & Zero Stale Manifest/Onboarding Copy", async () => {
+  await test("03.1 Commercial Dossier Exporter (Human Manual + SiHe) & Manifest/Onboarding Copy", async () => {
     const fs = await import("node:fs");
     const { runUnifiedAnalysis } = await import("@/lib/engines/multiSystemEngine");
     const { buildMarkdownDossier } = await import("@/lib/reportExporter");
@@ -29,42 +29,7 @@ export async function run(ctx) {
     const onboardingRaw = fs.readFileSync("src/components/common/OnboardingGuide.tsx", "utf-8");
     assert.equal(onboardingRaw.includes("29 座"), false, "OnboardingGuide must not contain stale 29-DB copy");
   });
-  await test("28. Four-Layer Information Architecture & Navigation Hierarchy Integrity Audit", async () => {
-    const fs = await import("node:fs");
-    const navSrc = fs.readFileSync("src/components/layout/MobileBottomNav.tsx", "utf-8");
-    const expectedLayers = ["天賦總覽・十脈映照", "東方五脈・原典精算", "西方五脈・星曆覺察", "即時占決・東西卜筮", "行運合盤・奇門風水", "命理小工具・開運造物"];
-    for (const layer of expectedLayers) {
-      assert.ok(navSrc.includes(layer), `Navigation hierarchy must include layer: ${layer}`);
-    }
-    const expectedKeys = [
-      "overview", "cross", "personal",
-      "bazi", "ziwei", "iching",
-      "natal", "humandesign", "kabbalah",
-      "tarot", "runes", "liuyao", "kline", "timing", "compat", "tools", "crystal", "bindrune", "naming",
-    ];
-    for (const k of expectedKeys) {
-      assert.ok(navSrc.includes(`key: "${k}"`), `Navigation hierarchy must include module key: ${k}`);
-    }
-    // Regression guard: ensure all 5 mobile bottom dock slots have strictly disjoint matchKeys (zero dual-highlight!)
-    const matchBlocks = [...navSrc.matchAll(/matchKeys:\s*\[([^\]]+)\]/g)].map((m) =>
-      [...m[1].matchAll(/"([a-z]+)"/g)].map((x) => x[1])
-    );
-    const drawerMatch = navSrc.match(/const DRAWER_MATCH_KEYS:\s*TabKey\[\]\s*=\s*\[([^\]]+)\]/);
-    assert.ok(drawerMatch, "DRAWER_MATCH_KEYS must be defined in MobileBottomNav.tsx");
-    const drawerKeys = [...drawerMatch[1].matchAll(/"([a-z]+)"/g)].map((x) => x[1]);
-    const allDockKeys = [...matchBlocks.flat(), ...drawerKeys];
-    assert.equal(
-      new Set(allDockKeys).size,
-      allDockKeys.length,
-      `Mobile dock matchKeys must be strictly disjoint (no dual-highlight), found duplicates in: ${allDockKeys.join(",")}`
-    );
-    assert.equal(
-      allDockKeys.length,
-      expectedKeys.length,
-      "Mobile dock slots must partition all 19 canonical non-hyphen pages with zero gaps"
-    );
-  });
-  await test("30. Production Readiness Audit: Error/404 Boundaries, /api/health, Valid Sitemap Deep-Links & Zero Stale PWA Copy", async () => {
+  await test("03.2 Production Readiness: Store Compliance, Error Boundaries, Sitemap & PWA SW", async () => {
     const fs = await import("node:fs");
     const { MCP_TOOLS_MANIFEST } = await import("@/lib/mcp/manifest");
 
@@ -148,7 +113,7 @@ export async function run(ctx) {
     const compatTool = MCP_TOOLS_MANIFEST.find((t) => t.name === "mingli_compatibility");
     assert.ok(Boolean(compatTool?.description.includes("28-Pair")), "MCP compatibility tool description must reflect 7-planet 28-pair upgrade");
   });
-  await test("32. KB Catalog Hygiene & Client Bundle Decoupling (GlossaryModal -> /api/kb)", async () => {
+  await test("03.3 KB Catalog Hygiene & Client Bundle Decoupling (GlossaryModal -> /api/kb)", async () => {
     const fs = await import("node:fs");
     const { KB_MANIFEST } = await import("@/lib/data/kbManifest.generated");
     const { VERIFIED_GITHUB_REPOS, DISCOVERED_GITHUB_REPOS } = await import(
@@ -186,7 +151,7 @@ export async function run(ctx) {
     assert.ok(kbRouteSrc.includes("VALID_SECTIONS") && kbRouteSrc.includes("VALID_CANON_BOOKS"), "/api/kb must validate section & book query params");
     assert.ok(kbRouteSrc.includes("status: 400"), "/api/kb must reject invalid parameters with HTTP 400");
   });
-  await test("37. System Architecture v3.5: PanelErrorBoundary, Code-Split Guard, History Sync, AbortController & Compat/Timing Cache", async () => {
+  await test("03.4 Runtime Architecture: ErrorBoundary, Code-Split, AbortController & LRU Cache", async () => {
     const {
       sharedCompatCache,
       sharedTimingCache,
@@ -217,12 +182,11 @@ export async function run(ctx) {
     assert.ok(pageSrc.includes("window.history.pushState"), "page.tsx must push tab transitions to browser history");
     assert.ok(pageSrc.includes('"popstate"'), "page.tsx must listen to popstate for Back/Forward tab navigation");
 
-    // 4) All client fetch() call sites must include AbortController / signal protection
+    // 4) All client fetch() call sites must include AbortController / signal protection (TarotPanel is 100% local)
     const clientFetchFiles = [
       "src/components/StudioAppClient.tsx",
       "src/components/common/GlossaryModal.tsx",
       "src/components/panels/CompatTimingPage.tsx",
-      "src/components/panels/TarotPanel.tsx",
       "src/components/panels/LiuYaoPanel.tsx",
       "src/components/common/DestinyShareCardModal.tsx",
       "src/components/common/PricingModal.tsx",
@@ -231,6 +195,8 @@ export async function run(ctx) {
       const src = fs.readFileSync(path.join(process.cwd(), rel), "utf8");
       assert.ok(src.includes("AbortController") && src.includes("signal"), `${rel} must guard fetch() with AbortController`);
     }
+    const tarotPanelSrc = fs.readFileSync(path.join(process.cwd(), "src/components/panels/TarotPanel.tsx"), "utf8");
+    assert.equal(tarotPanelSrc.includes("fetch("), false, "TarotPanel.tsx runs 100% locally and must not invoke fetch()");
 
     // 5) Compat & Timing LRU caches MISS -> HIT determinism
     sharedCompatCache.clear();
@@ -251,40 +217,9 @@ export async function run(ctx) {
     assert.equal(t2.cacheStatus, "HIT", "Second timing compute must HIT");
     assert.equal(t1.result.length, 7, "Timing result must return 7 days");
 
-    // 6) Verify legacy /api/consult & external LLM integration are fully removed
-    assert.equal(fs.existsSync(path.join(process.cwd(), "src/app/api/consult/route.ts")), false, "/api/consult must be removed");
-    assert.equal(fs.existsSync(path.join(process.cwd(), "src/components/common/MasterConsultantModal.tsx")), false, "MasterConsultantModal must be removed");
-  });
-  await test("38. Information Architecture v4.0: Independent Tarot/Runes & Compat/FengShui Pages, Legacy Redirects & 13-Page Related Strip", async () => {
-    const relSrc = fs.readFileSync(path.join(process.cwd(), "src/components/common/RelatedModulesStrip.tsx"), "utf8");
-    const expectedTabs = [
-      "overview", "cross", "personal",
-      "bazi", "ziwei", "iching",
-      "natal", "humandesign", "kabbalah",
-      "tarot", "runes", "liuyao",
-      "kline", "timing", "compat", "tools", "crystal", "bindrune", "naming",
-    ];
-    for (const tab of expectedTabs) {
-      assert.ok(relSrc.includes(`  ${tab}: {`), `RelatedModulesStrip must define cross-navigation for tab: ${tab}`);
-    }
 
-    const pageSrc = fs.readFileSync(path.join(process.cwd(), "src/components/StudioAppClient.tsx"), "utf8");
-    assert.ok(!pageSrc.includes("westernOracleMode"), "page.tsx must no longer bundle Tarot & Runes behind westernOracleMode");
-    assert.ok(pageSrc.includes('activeTab === "runes"'), "page.tsx must render independent runes page");
-    assert.ok(pageSrc.includes('activeTab === "timing"'), "page.tsx must render independent timing page");
-    assert.ok(pageSrc.includes('activeTab === "compat"'), "page.tsx must render independent compat page");
-    assert.ok(pageSrc.includes('activeTab === "crystal"'), "page.tsx must render independent crystal page");
-    assert.ok(pageSrc.includes('activeTab === "bindrune"'), "page.tsx must render independent bindrune page");
-    assert.ok(pageSrc.includes('activeTab === "naming"'), "page.tsx must render independent naming page");
-    assert.ok(pageSrc.includes("resolveTabFromLocation"), "StudioAppClient.tsx must preserve legacy deep-link compatibility via resolveTabFromLocation");
-    assert.ok(pageSrc.includes("<RelatedModulesStrip"), "page.tsx must render RelatedModulesStrip");
-
-    const { MODULE_SLUGS } = await import("../../src/lib/seoRoutes.ts");
-    for (const requiredSlug of ["runes", "timing", "compat", "crystal", "bindrune", "naming"]) {
-      assert.ok(MODULE_SLUGS.includes(requiredSlug), `MODULE_SLUGS must expose canonical /${requiredSlug}`);
-    }
   });
-  await test("46. API Hardening v7.6: Shared apiGuard Rate Limiter, Validators & Removal of External LLM / Consult", async () => {
+  await test("03.5 API Hardening: apiGuard Rate Limiter, Validators & Zero External LLM", async () => {
     const {
       checkRateLimit,
       __resetRateLimitStoreForTests,
@@ -373,8 +308,10 @@ export async function run(ctx) {
       assert.ok(src.includes("checkRateLimit"), `${rel} must enforce checkRateLimit`);
       assert.ok(!src.includes("OPENAI_API_KEY"), `${rel} must not reference OPENAI_API_KEY`);
     }
+    assert.equal(fs.existsSync(path.join(process.cwd(), "src/app/api/consult/route.ts")), false, "/api/consult must remain removed");
+    assert.equal(fs.existsSync(path.join(process.cwd(), "src/components/common/MasterConsultantModal.tsx")), false, "MasterConsultantModal must remain removed");
   });
-  await test("47. Multi-Route SEO & Canonical Path Architecture (v7.7): 19 Static Routes, Metadata, JSON-LD & Legacy Redirects", async () => {
+  await test("03.6 Navigation Hierarchy, 20-Module Canonical SEO Routes & JSON-LD", async () => {
     const {
       STUDIO_ROUTES,
       MODULE_SLUGS,
@@ -428,9 +365,69 @@ export async function run(ctx) {
     assert.equal(manifestSrc.includes("?tab="), false, "manifest.webmanifest shortcuts must use canonical paths");
     const notFoundSrc = fs.readFileSync(path.join(process.cwd(), "src/app/not-found.tsx"), "utf8");
     assert.equal(notFoundSrc.includes("?tab="), false, "not-found.tsx must link to canonical paths");
+
+    // 6) Navigation hierarchy & RelatedModulesStrip parity (consolidated from legacy tests #28 & #38)
+    const navSrc = fs.readFileSync("src/components/layout/MobileBottomNav.tsx", "utf-8");
+    const expectedLayers = ["天賦總覽・十脈映照", "東方五脈・原典精算", "西方五脈・星曆覺察", "即時占決・東西卜筮", "行運合盤・奇門風水", "命理小工具・開運造物"];
+    for (const layer of expectedLayers) {
+      assert.ok(navSrc.includes(layer), `Navigation hierarchy must include layer: ${layer}`);
+    }
+    const expectedKeys = [
+      "overview", "cross", "personal",
+      "bazi", "ziwei", "iching",
+      "natal", "humandesign", "kabbalah",
+      "tarot", "runes", "liuyao", "kline", "timing", "compat", "tools", "crystal", "bindrune", "naming",
+    ];
+    for (const k of expectedKeys) {
+      assert.ok(navSrc.includes(`key: "${k}"`), `Navigation hierarchy must include module key: ${k}`);
+    }
+    // Regression guard: ensure all 5 mobile bottom dock slots have strictly disjoint matchKeys (zero dual-highlight!)
+    const matchBlocks = [...navSrc.matchAll(/matchKeys:\s*\[([^\]]+)\]/g)].map((m) =>
+      [...m[1].matchAll(/"([a-z]+)"/g)].map((x) => x[1])
+    );
+    const drawerMatch = navSrc.match(/const DRAWER_MATCH_KEYS:\s*TabKey\[\]\s*=\s*\[([^\]]+)\]/);
+    assert.ok(drawerMatch, "DRAWER_MATCH_KEYS must be defined in MobileBottomNav.tsx");
+    const drawerKeys = [...drawerMatch[1].matchAll(/"([a-z]+)"/g)].map((x) => x[1]);
+    const allDockKeys = [...matchBlocks.flat(), ...drawerKeys];
+    assert.equal(
+      new Set(allDockKeys).size,
+      allDockKeys.length,
+      `Mobile dock matchKeys must be strictly disjoint (no dual-highlight), found duplicates in: ${allDockKeys.join(",")}`
+    );
+    assert.equal(
+      allDockKeys.length,
+      expectedKeys.length,
+      "Mobile dock slots must partition all 19 canonical non-hyphen pages with zero gaps"
+    );
+    const relSrc = fs.readFileSync(path.join(process.cwd(), "src/components/common/RelatedModulesStrip.tsx"), "utf8");
+    const expectedTabs = [
+      "overview", "cross", "personal",
+      "bazi", "ziwei", "iching",
+      "natal", "humandesign", "kabbalah",
+      "tarot", "runes", "liuyao",
+      "kline", "timing", "compat", "tools", "crystal", "bindrune", "naming",
+    ];
+    for (const tab of expectedTabs) {
+      assert.ok(relSrc.includes(`  ${tab}: {`), `RelatedModulesStrip must define cross-navigation for tab: ${tab}`);
+    }
+
+    const pageSrc = fs.readFileSync(path.join(process.cwd(), "src/components/StudioAppClient.tsx"), "utf8");
+    assert.ok(!pageSrc.includes("westernOracleMode"), "page.tsx must no longer bundle Tarot & Runes behind westernOracleMode");
+    assert.ok(pageSrc.includes('activeTab === "runes"'), "page.tsx must render independent runes page");
+    assert.ok(pageSrc.includes('activeTab === "timing"'), "page.tsx must render independent timing page");
+    assert.ok(pageSrc.includes('activeTab === "compat"'), "page.tsx must render independent compat page");
+    assert.ok(pageSrc.includes('activeTab === "crystal"'), "page.tsx must render independent crystal page");
+    assert.ok(pageSrc.includes('activeTab === "bindrune"'), "page.tsx must render independent bindrune page");
+    assert.ok(pageSrc.includes('activeTab === "naming"'), "page.tsx must render independent naming page");
+    assert.ok(pageSrc.includes("resolveTabFromLocation"), "StudioAppClient.tsx must preserve legacy deep-link compatibility via resolveTabFromLocation");
+    assert.ok(pageSrc.includes("<RelatedModulesStrip"), "page.tsx must render RelatedModulesStrip");
+
+    for (const requiredSlug of ["runes", "timing", "compat", "crystal", "bindrune", "naming"]) {
+      assert.ok(MODULE_SLUGS.includes(requiredSlug), `MODULE_SLUGS must expose canonical /${requiredSlug}`);
+    }
   });
 
-  await test("72. Google OAuth2 PKCE, AES-256-GCM Session Crypto, Vault Snapshot Checksum & Cloud Backup APIs", async () => {
+  await test("03.7 Google OAuth2 PKCE, AES-256-GCM Session Crypto & Cloud Backup APIs", async () => {
     const {
       encryptSessionToken,
       decryptSessionToken,

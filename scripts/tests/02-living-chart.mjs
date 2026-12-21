@@ -7,7 +7,7 @@ export async function run(ctx) {
   void ROOT;
 
 
-  await test("49. Next-Gen Computational Metaphysics Phase 1: 6D Prior Vector, Conjugate Bayesian Living-Chart, Softmax Weights & Anti-Barnum Audit", async () => {
+  await test("02.1 Next-Gen Computational Metaphysics Phase 1: 6D Prior Vector, Conjugate Bayesian Living-Chart, Softmax Weights & Anti-Barnum Audit", async () => {
     const { runUnifiedAnalysis } = await import("../../src/lib/engines/multiSystemEngine.ts");
     const {
       extractTenSystemPriorVector,
@@ -69,7 +69,7 @@ export async function run(ctx) {
     const { getStudioRouteBySlug } = await import("../../src/lib/seoRoutes.ts");
     assert.equal(getStudioRouteBySlug("living-chart")?.tab, "living-chart", "/living-chart route must resolve to living-chart tab");
   });
-  await test("50. Computational Metaphysics v2.0: Prior-Initialized IRT/CAT, ECR-R Attachment, Cosinor OLS & SCM DoWhy Refutation", async () => {
+  await test("02.2 Computational Metaphysics v2.0: Prior-Initialized IRT/CAT, ECR-R Attachment, Cosinor OLS & SCM DoWhy Refutation", async () => {
     const { runUnifiedAnalysis } = await import("../../src/lib/engines/multiSystemEngine.ts");
     const {
       extractTenSystemPriorVector,
@@ -143,7 +143,7 @@ export async function run(ctx) {
     const docSrc = fs.readFileSync(path.join(process.cwd(), "docs/COMPUTATIONAL_METAPHYSICS_ARCHITECTURE.md"), "utf8");
     assert.ok(docSrc.includes("v2.0") && docSrc.includes("Cosinor") && docSrc.toLowerCase().includes("dowhy"), "Architecture doc must reflect v2.0 upgrades");
   });
-  await test("51. NS-CM v5.0 Experimental Neuro-Symbolic & Modern Psychology Lab Engine", async () => {
+  await test("02.3 NS-CM v5.0 Experimental Neuro-Symbolic & Modern Psychology Lab Engine", async () => {
     const { runUnifiedAnalysis } = await import("../../src/lib/engines/multiSystemEngine.ts");
     const {
       extractTenSystemPriorVector,
@@ -210,7 +210,7 @@ export async function run(ctx) {
     assert.equal(psych.safetyAlertTriggered, true, "Extreme distress state must trigger regional safety alert");
     assert.ok(psych.regionalSafetyResources.some((r) => r.phone === "1925"), "Must include Taiwan 1925 safety hotline");
   });
-  await test("52. NS-CM v6.0 Bio-Psycho-Cultural Anthropology, Worldline Simulator & Bayesian Birth Rectification", async () => {
+  await test("02.4 NS-CM v6.0 Bio-Psycho-Cultural Anthropology, Worldline Simulator & Bayesian Birth Rectification", async () => {
     const { runUnifiedAnalysis } = await import("../../src/lib/engines/multiSystemEngine.ts");
     const { extractTenSystemPriorVector, computeBayesianLivingChart } = await import(
       "../../src/lib/engines/computationalMetaphysicsEngine.ts"
@@ -266,7 +266,7 @@ export async function run(ctx) {
     const pctSum = rect.slots.reduce((acc, s) => acc + s.posteriorPct, 0);
     assert.equal(pctSum, 100, `Posterior probabilities must sum to 100 (got ${pctSum})`);
   });
-  await test("53. Daily Rotating EMA Pulse (21-Day Bank), Precision Convergence & PWA Notification SW", async () => {
+  await test("02.5 Daily Rotating EMA Pulse (21-Day Bank), Precision Convergence & PWA Notification SW", async () => {
     const fs = await import("node:fs");
     const path = await import("node:path");
     const {
@@ -310,7 +310,7 @@ export async function run(ctx) {
     const swSrc = fs.readFileSync(path.join(process.cwd(), "public/sw.js"), "utf8");
     assert.ok(swSrc.includes("notificationclick") && swSrc.includes("/living-chart"), "sw.js must handle notificationclick to /living-chart");
   });
-  await test("54. Idiographic N=1 Continuous-Time Dynamics, EMA QC, Solar-Term Pixels, Life-Line Overlay & VAPID Web Push", async () => {
+  await test("02.6 Idiographic N=1 Continuous-Time Dynamics, EMA QC, Solar-Term Pixels, Life-Line Overlay & VAPID Web Push", async () => {
     const fs = await import("node:fs");
     const path = await import("node:path");
     const { runUnifiedAnalysis } = await import("../../src/lib/engines/multiSystemEngine.ts");
@@ -370,7 +370,7 @@ export async function run(ctx) {
     assert.ok(fs.existsSync(pushRoutePath), "VAPID /api/push/subscribe route must exist");
   });
   // Test #55: NS-CM v7.0 (v8.9) — WuYun LiuQi Classical Formula, IRT Adaptive EMA, Active Inference & Frozen-Forecast Brier Ledger
-  await test("55. NS-CM v7.0 (v8.9) IRT-EMA + Active Inference + Frozen-Forecast Ledger + WuYun Formula", async () => {
+  await test("02.7 NS-CM v7.0 (v8.9) IRT-EMA + Active Inference + Frozen-Forecast Ledger + WuYun Formula", async () => {
     const { runUnifiedAnalysis } = await import("../../src/lib/engines/multiSystemEngine.ts");
     const { computeWuYunLiuQiRhythm } = await import("../../src/lib/engines/neuroSymbolicLabEngine.ts");
     const { selectAdaptiveEmaQuestion } = await import("../../src/lib/engines/dailyEmaPulseEngine.ts");
@@ -432,7 +432,7 @@ export async function run(ctx) {
     assert.ok(cal.brierScore !== null && cal.brierScore >= 0 && cal.brierScore <= 1, "Brier score must be in [0, 1]");
   });
   // Test #56: NS-CM v8.0 (v9.9) — Adaptive Conformal Prediction (MAPIE), Page-Hinkley/ADWIN Changepoint (river), Contextual Action Bandit (MABWiser) & 6D Keystone Network (bootnet)
-  await test("56. NS-CM v8.0 (v9.9) Conformal ACI + Page-Hinkley CPD + Contextual UCB1 Bandit + 6D Keystone Network", async () => {
+  await test("02.8 NS-CM v8.0 (v9.9) Conformal ACI + Page-Hinkley CPD + Contextual UCB1 Bandit + 6D Keystone Network", async () => {
     const { runUnifiedAnalysis } = await import("../../src/lib/engines/multiSystemEngine.ts");
     const {
       extractTenSystemPriorVector,
@@ -517,7 +517,7 @@ export async function run(ctx) {
     assert.ok(docSrc.includes("NS-CM v8.0") && docSrc.includes("MAPIE") && docSrc.includes("mabwiser"), "Architecture doc must document NS-CM v8.0 GitHub references");
   });
   // Test #57: NS-CM v9.0 (v9.11) — tigramite PCMCI+ Lagged Causal Discovery, CausalImpact BSTS, EconML CATE Uplift & BoTorch Robust Pareto MVaR
-  await test("57. NS-CM v9.0 (v9.11) tigramite PCMCI+ + CausalImpact BSTS + DML CATE + BoTorch Robust Pareto MVaR", async () => {
+  await test("02.9 NS-CM v9.0 (v9.11) tigramite PCMCI+ + CausalImpact BSTS + DML CATE + BoTorch Robust Pareto MVaR", async () => {
     const { runUnifiedAnalysis } = await import("../../src/lib/engines/multiSystemEngine.ts");
     const {
       extractTenSystemPriorVector,
@@ -580,7 +580,7 @@ export async function run(ctx) {
     assert.ok(docSrc.includes("NS-CM v9.0") && docSrc.includes("tigramite") && docSrc.includes("CausalImpact") && docSrc.includes("EconML") && docSrc.includes("botorch"), "Architecture doc must document NS-CM v9.0 GitHub benchmarks");
   });
   // Test #58: NS-CM v10.0 — Craniofacial Social Lens, FACS/EAR Fatigue & Dual-Band POS rPPG
-  await test("58. NS-CM v10.0 Craniofacial Lens + FACS/EAR Glare Guard + Dual-Band POS rPPG", async () => {
+  await test("02.10 NS-CM v10.0 Craniofacial Lens + FACS/EAR Glare Guard + Dual-Band POS rPPG", async () => {
     const { runUnifiedAnalysis } = await import("../../src/lib/engines/multiSystemEngine.ts");
     const {
       extractTenSystemPriorVector,
@@ -667,7 +667,7 @@ export async function run(ctx) {
     assert.ok(fusion.selfReportTrustWeight < 0.85, "High Duchenne masking must downweight self-report trust");
   });
   // Test #59: Metaphysics-First Living Core Engine (Five-Element Qi, Ten-God Tension, Four-Layer YongShen Calibration)
-  await test("59. Metaphysics-First Living Core: Five Elements, Ten Gods & Sensor-Driven YongShen Shift", async () => {
+  await test("02.11 Metaphysics-First Living Core: Five Elements, Ten Gods & Sensor-Driven YongShen Shift", async () => {
     const { runUnifiedAnalysis } = await import("../../src/lib/engines/multiSystemEngine.ts");
     const {
       extractMetaphysicalPriorState,
@@ -728,7 +728,7 @@ export async function run(ctx) {
     assert.ok(docSrc.includes("Metaphysics-First Living Core"), "Architecture doc must document Section 15 Metaphysics-First Living Core");
   });
   // Test #60: Modern Metaphysics v2.0 Modules (Kuramoto, Hypergraph/Signed Balance, PySINDy, CRPS+KOH)
-  await test("60. Modern Metaphysics v2.0: Kuramoto Phase Trigger, Hypergraph Balance, PySINDy Rules & CRPS+KOH", async () => {
+  await test("02.12 Modern Metaphysics v2.0: Kuramoto Phase Trigger, Hypergraph Balance, PySINDy Rules & CRPS+KOH", async () => {
     const { runUnifiedAnalysis } = await import("../../src/lib/engines/multiSystemEngine.ts");
     const {
       METAPHYSICAL_CORE_VERSION,
@@ -785,7 +785,7 @@ export async function run(ctx) {
     );
   });
   // Test #61: Living-Chart Unified Facade & Longitudinal JSON Backup/Restore Integrity
-  await test("61. Living-Chart v2.0 Facade & JSON Backup/Restore Checksum + Allowlist Guard", async () => {
+  await test("02.13 Living-Chart v2.0 Facade & JSON Backup/Restore Checksum + Allowlist Guard", async () => {
     const {
       LIVING_CHART_BACKUP_VERSION,
       createLivingChartBackupPayload,
@@ -813,7 +813,7 @@ export async function run(ctx) {
   });
 
   // Test #86: Predictive New Metaphysics Engine (Online Hedge + 30-Day Hazard + Falsifiable Forecasts)
-  await test("86. Predictive Forecast Engine: Online Hedge 100% sum, Brier shift, 30-day timeline & 3 falsifiable cards", async () => {
+  await test("02.14 Predictive Forecast Engine: Online Hedge 100% sum, Brier shift, 30-day timeline & 3 falsifiable cards", async () => {
     const { runUnifiedAnalysis } = await import("../../src/lib/engines/multiSystemEngine.ts");
     const {
       extractTenSystemPriorVector,
@@ -908,7 +908,7 @@ export async function run(ctx) {
   });
 
   // Test #87: Psychometric Lab Suite (OCEAN + Jung8 + Decision -> IRT-EAP Precision Gain)
-  await test("87. Psychometric Lab Suite: 3-in-1 battery scoring & monotonic IRT-EAP precision gain", async () => {
+  await test("02.15 Psychometric Lab Suite: 3-in-1 battery scoring & monotonic IRT-EAP precision gain", async () => {
     const { runUnifiedAnalysis } = await import("../../src/lib/engines/multiSystemEngine.ts");
     const {
       OCEAN_ITEMS,
