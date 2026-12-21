@@ -37,6 +37,7 @@ import {
   deleteSupabaseVaultSnapshot,
   fetchSupabaseVaultMeta,
   restoreVaultFromSupabase,
+  type SupabaseVaultFileMeta,
 } from "@/lib/supabase/vaultSync";
 import {
   exportDivinationJournalMarkdown,
@@ -110,7 +111,7 @@ export function AccountCloudDialog({
   const sbProviders = useSupabaseAuthProviders();
   const isSupabaseUser = session.provider === "supabase";
 
-  const [cloudMeta, setCloudMeta] = useState<CloudBackupFileMeta | null>(null);
+  const [cloudMeta, setCloudMeta] = useState<SupabaseVaultFileMeta | null>(null);
   const [loadingMeta, setLoadingMeta] = useState(false);
   const [busyAction, setBusyAction] = useState<
     null | "oauth" | "magic" | "backup" | "restore_merge" | "restore_overwrite" | "delete" | "delete_account" | "logout"
@@ -239,9 +240,20 @@ export function AccountCloudDialog({
     try {
       const snapshot = exportMingliVault();
       if (isSupabaseUser) {
-        const res = await backupVaultToSupabase(snapshot, "genshu");
+        const res = await backupVaultToSupabase(snapshot, "genshu", {
+          expectedRevision: cloudMeta?.revision,
+          expectedChecksum: cloudMeta?.checksum,
+        });
         if (!res.ok) {
           toast.error(res.error || "雲端備份失敗");
+          return;
+        }
+        if (res.mergedWithRemote && res.mergedSnapshot) {
+          importMingliVault(JSON.stringify(res.mergedSnapshot), "merge");
+          onVaultRestored?.();
+          setCloudMeta(res.metadata);
+          setStatusBanner("偵測到跨裝置較新備份，已自動合併雙方紀錄並完成同步");
+          toast.success("已自動合併跨裝置紀錄並完成雲端備份");
           return;
         }
         setCloudMeta(res.metadata);

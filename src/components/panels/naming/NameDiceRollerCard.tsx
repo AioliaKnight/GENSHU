@@ -20,7 +20,7 @@ import {
   type NamingCorpusTag,
   type NamingGenderTag,
   type NamingStyleTag,
-} from "@/lib/data/namingLexiconDB";
+} from "@/lib/data/naming/personalNamingLexicon";
 import { ZODIAC_RADICAL_RULES } from "@/lib/data/nameologyDeepDB";
 import {
   rollDiceNameBatch,

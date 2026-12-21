@@ -71,7 +71,7 @@ flowchart TB
 | `src/lib/mcp/` | MCP 2026 協議層 | JSON-RPC 2.0 規格宣告與執行器（`/api/mcp`） |
 | `public/` | 品牌套件 + 78 塔羅圖 + Erilaz 字型 + PWA | `brand/`、`tarot/`、`fonts/Erilaz-Regular.woff2`（含 `Erilaz-OFL.txt`）、`sw.js`、`manifest.webmanifest` |
 | `scripts/` | 12 支自動化工具與測試腳本 | `release-bump.mjs`（`npm run release` 一鍵升版與多檔 `AUTO-SYNC`）、`sync-docs.mjs`（`docs:sync`/`docs:check`）、`sync-knowledge-db.mjs`（`kb:audit`）、`audit-tarot-quiz.mjs`（`tarot:audit`）、`audit-architecture-sync.mjs`（`sync:audit`）、`test-engines.mjs` Orchestrator、`tests/01–05`（32 項整合測試）、`smoke-e2e.mjs` |
-| `supabase/migrations/` | PostgreSQL RLS 結構遷移 | `user_profiles`、`user_vault_snapshots`、`user_entitlements` 嚴格 `auth.uid()` 列級安全與級聯刪除策略 |
+| `supabase/migrations/` | PostgreSQL RLS 結構遷移 | `user_profiles`（含跨 App `default_birth_profile` 漫遊）、`user_vault_snapshots`（含 `revision` 樂觀鎖與衝突自動合併）、`user_entitlements` 嚴格 `auth.uid()` RLS、自動 `updated_at` Trigger 與級聯刪除策略 |
 | `.agent/` | Antigravity 代理目錄 | `CATALOG.md`（15 套 Skill 角色套件包）、`rules/genshu-core.md`（自動載入核心規則）、`workflows/`（4 條標準作業流） |
 | `skills/` | 15 套專案工作流 Skill | `mingli-unified`（十脈核心）、`metaphysics-algorithms`（演算法公式與 TDD 演進）、`react-nextjs-perf`（Vercel Next/React 效能）、`cis-editorial-design`（CIS v7.5 美學與 A11y）、`svg-craft`（流線 SVG 繪製）、`monorepo-and-monetization`（Monorepo／Supabase RLS／RevenueCat IAP／i18n） |
 | `docs/` | 深度架構、AI 開發／演算法圖譜、靈獸系統與商業文件 | 文件中樞（`README.md`）、AI 開發者導覽（`AI_DEVELOPER_GUIDE.md`）、確定性演算法規格圖譜（`ALGORITHM_SPEC_ATLAS.md`）、書房三靈獸與定心成就規格（`MASCOT_COMPANION_AND_RITUAL_SYSTEM.md`）、商業藍圖與募資計畫（`BUSINESS_BLUEPRINT.md`）、計算玄學架構、現代玄學數學理論、全平台演進規劃 |

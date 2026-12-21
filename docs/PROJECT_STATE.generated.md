@@ -7,7 +7,7 @@
 
 | Metric | Live Value | Source of Truth |
 | :--- | :--- | :--- |
-| **Package Version / SW Cache** | `12.256.0` (`v12.256`) / `v82` | `package.json` · `public/sw.js` |
+| **Package Version / SW Cache** | `12.257.0` (`v12.257`) / `v82` | `package.json` · `public/sw.js` |
 | **SEO Release Timestamp** | `2026-12-21T00:00:00.000Z` | `src/lib/seoRoutes.ts` (`SITE_RELEASE_LASTMOD`) |
 | **Audited Classical & Narrative DBs** | **108 modules** (`3486 KB` / `52,835 lines`) | `src/lib/data/kbManifest.generated.ts` |
 | **Deterministic Engine Modules** | **99 files** | `src/lib/engines/**/*.ts` |
@@ -16,7 +16,7 @@
 | **Standalone Child Apps** | **1 PWA** (`/tarot-app`) | `src/lib/seoRoutes.ts` (`STANDALONE_CHILD_APPS`) |
 | **Static Tarot Card SEO Pages** | **78 pages** (`/tarot-app/cards/[cardId]`) | `src/app/tarot-app/cards/[cardId]/page.tsx` |
 | **Total Sitemap Public Routes** | **107 URLs** (core 8 + studio 20 + child 1 + cards 78) | `src/app/sitemap.ts` |
-| **Tarot Academy Handcrafted Quiz** | **132 questions** · **36 Golden Dawn Decans** | `academyQuizDB.ts` · `goldenDawnDecansDB.ts` |
+| **Tarot Academy Handcrafted Quiz** | **0 questions** · **36 Golden Dawn Decans** | `academyQuizDB.ts` · `goldenDawnDecansDB.ts` |
 | **Curated Static Assets** | **78** Tarot JPGs · **4** AI Audio MP3s · **57** Mascot PNGs · **18** Emblem SVGs | `public/tarot/` · `public/mascot/` |
 | **Agent Skills & Test Suites** | **15 skills** · **5 modular test suites** | `skills/*/SKILL.md` · `scripts/tests/*.mjs` |
 
@@ -37,7 +37,7 @@
 
 ## 4. Active Standalone Tarot Module Tree (`src/features/tarot/`)
 
-- `src/features/tarot/core/` (8): `academyCurriculumDB.ts`, `academyQuizDB.ts`, `achievements.ts`, `flashcardSRS.ts`, `goldenDawnDecansDB.ts`, `index.ts`, `lunarRitual.ts`, `tarotAffirmationShadowDB.ts`
+- `src/features/tarot/core/` (12): `academyCurriculumDB.ts`, `academyQuizDB.ts`, `achievements.ts`, `flashcardSRS.ts`, `goldenDawnDecansDB.ts`, `index.ts`, `lunarRitual.ts`, `quiz/scenarioAndComboBank.ts`, `quiz/symbolPositionCourtBank.ts`, `quiz/tripleIntruderAndSprint.ts`, `quiz/typesAndGuides.ts`, `tarotAffirmationShadowDB.ts`
 - `src/features/tarot/platform/` (4): `capacitorBridge.ts`, `soundscapeEngine.ts`, `types.ts`, `webAdapter.ts`
 - `src/features/tarot/brand/` (2): `TarotLogo.tsx`, `TarotSplashLoader.tsx`
 - `src/features/tarot/views/` (11): `AcademyResourcesLab.tsx`, `AcademyView.tsx`, `AchievementsSection.tsx`, `AtlasView.tsx`, `FlashcardLabSection.tsx`, `JournalView.tsx`, `LightningQuizPanel.tsx`, `ReversedNineVisualSection.tsx`, `SettingsDrawer.tsx`, `TodayView.tsx`, `TripleSpreadQuizPanel.tsx`

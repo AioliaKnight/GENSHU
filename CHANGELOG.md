@@ -2,6 +2,12 @@
 
 > Active recent releases (`v12.230`–latest). Older historical releases are preserved in [`docs/archive/CHANGELOG_ARCHIVE.md`](./docs/archive/CHANGELOG_ARCHIVE.md).
 
+## [12.257.0] — 2026-12-21
+- **Database Architecture Optimization (Cloud RLS + Conflict-Safe Sync + Modular Lexicons)**:
+  - Added Supabase migration `supabase/migrations/20261221200000_genshu_vault_optimistic_lock_and_roaming.sql` with automatic `BEFORE UPDATE` `touch_updated_at()` triggers across all 3 user tables, `revision` optimistic concurrency column + `bump_vault_revision()` trigger & index on `user_vault_snapshots`, and `default_birth_profile jsonb` on `user_profiles` for cross-app birth-profile roaming.
+  - Added pure `mergeVaultSnapshots()` & `extractTarotScopedSnapshot()` in `src/lib/vaultSnapshot.ts`, upgraded `src/lib/supabase/vaultSync.ts` with `revision`-aware optimistic locking, automatic conflict-merge on concurrent multi-device writes, `app_scope="tarot"` sync helpers, and `fetchRoamingBirthProfile()` / `saveRoamingBirthProfile()`, and wired `AccountCloudDialog.tsx` to apply merged snapshots locally.
+  - Modularized the two largest monolithic DB files into focused sub-modules with 100% backward-compatible barrels: `src/lib/data/namingLexiconDB.ts` -> `src/lib/data/naming/{personalNamingLexicon,companyNamingLexicon}.ts` (pointing `CompanyNamingWorkspace` and `NameDiceRollerCard` directly to their respective sub-modules), and `src/features/tarot/core/academyQuizDB.ts` -> `src/features/tarot/core/quiz/{typesAndGuides,scenarioAndComboBank,symbolPositionCourtBank,tripleIntruderAndSprint}.ts` (updating `scripts/audit-tarot-quiz.mjs` to audit all quiz sub-modules).
+
 ## [12.256.0] — 2026-12-21
 - **Architecture Review & Internal Docs Completion**: Audited live `src/` (12 public pages, 18 API routes, `src/proxy.ts`), `scripts/` (12 automation & test suites), and `supabase/migrations/`. Updated `ARCHITECTURE.md` and `docs/AI_DEVELOPER_GUIDE.md` with `AioliaKnight/GENSHU` repo identity, `/wiki`, `/onboarding`, `supabase/migrations`, `scripts/release-bump.mjs` (`npm run release`), `05-golden-and-fuzz.mjs`, and `Milestone 2.12`, replacing legacy monolithic test IDs (`Test #28/#32/#66/#70/#71`) with modular suite names. Completed `docs/TAROT_APP_ARCHITECTURE.md`, `src/features/tarot/AGENTS.md` (`AtlasView` 2-row toolbar, `< lg` `createPortal` mobile sheet + `popstate`, `?tab=`/`?card=` deep-links, `triggerHaptic`), and `src/lib/engines/AGENTS.md` (`overviewAndDossierNarrativeDB.ts` empathetic composers & anti-template guard).
 

@@ -64,7 +64,14 @@ if (invalidRefs.length > 0) {
 
 // 3. Parse academyQuizDB.ts handcrafted questions
 const quizPath = path.join(ROOT, "src/features/tarot/core/academyQuizDB.ts");
-const quizSrc = fs.readFileSync(quizPath, "utf8");
+const quizDir = path.join(ROOT, "src/features/tarot/core/quiz");
+const quizFiles = [quizPath];
+if (fs.existsSync(quizDir)) {
+  for (const f of fs.readdirSync(quizDir).sort()) {
+    if (f.endsWith(".ts")) quizFiles.push(path.join(quizDir, f));
+  }
+}
+const quizSrc = quizFiles.map((fp) => fs.readFileSync(fp, "utf8")).join("\n");
 const blockRe = /id:\s*"([^"]+)"[\s\S]*?options:\s*\[([\s\S]*?)\],\s*correctIndex:\s*(\d+),([\s\S]*?)explanation:/g;
 
 let totalQ = 0;

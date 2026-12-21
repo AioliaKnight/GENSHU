@@ -185,3 +185,160 @@ export function validateVaultSnapshotPayload(raw: unknown): VaultSnapshotValidat
     totalKeys,
   };
 }
+
+function extractRecordIdentity(item: unknown, fallbackIndex: number): string {
+  if (item && typeof item === "object" && !Array.isArray(item)) {
+    const rec = item as Record<string, unknown>;
+    if (typeof rec.id === "string" && rec.id.trim()) return `id:${rec.id.trim()}`;
+    if (typeof rec.createdAt === "string" && rec.createdAt.trim()) return `at:${rec.createdAt.trim()}`;
+    if (typeof rec.timestamp === "string" && rec.timestamp.trim()) return `ts:${rec.timestamp.trim()}`;
+    if (typeof rec.date === "string" && typeof rec.label === "string") return `dl:${rec.label}:${rec.date}`;
+  }
+  return `hash:${computeVaultChecksumHex(JSON.stringify(item) ?? String(fallbackIndex))}`;
+}
+
+function extractRecordTimestamp(item: unknown): number {
+  if (item && typeof item === "object" && !Array.isArray(item)) {
+    const rec = item as Record<string, unknown>;
+    const raw = rec.updatedAt ?? rec.createdAt ?? rec.timestamp ?? rec.savedAt ?? rec.date;
+    if (typeof raw === "number" && Number.isFinite(raw)) return raw;
+    if (typeof raw === "string") {
+      const parsed = Date.parse(raw);
+      if (!Number.isNaN(parsed)) return parsed;
+    }
+  }
+  return 0;
+}
+
+function mergeArrayRecords(localArr: unknown[], remoteArr: unknown[], maxItems = 300): unknown[] {
+  const merged = new Map<string, { item: unknown; ts: number; order: number }>();
+  let order = 0;
+
+  // Seed with remote items first, then overlay local items (keeping whichever is newer on ID collision)
+  for (let i = 0; i < remoteArr.length; i += 1) {
+    const item = remoteArr[i];
+    const key = extractRecordIdentity(item, i);
+    merged.set(key, { item, ts: extractRecordTimestamp(item), order: order++ });
+  }
+  for (let i = 0; i < localArr.length; i += 1) {
+    const item = localArr[i];
+    const key = extractRecordIdentity(item, i);
+    const localTs = extractRecordTimestamp(item);
+    const existing = merged.get(key);
+    if (!existing || localTs >= existing.ts) {
+      merged.set(key, { item, ts: Math.max(localTs, existing?.ts ?? 0), order: existing?.order ?? order++ });
+    }
+  }
+
+  return Array.from(merged.values())
+    .sort((a, b) => (b.ts !== a.ts ? b.ts - a.ts : a.order - b.order))
+    .slice(0, maxItems)
+    .map((entry) => entry.item);
+}
+
+function mergeVaultValue(localVal: unknown, remoteVal: unknown): unknown {
+  if (localVal === undefined) return remoteVal;
+  if (remoteVal === undefined) return localVal;
+
+  if (Array.isArray(localVal) && Array.isArray(remoteVal)) {
+    return mergeArrayRecords(localVal, remoteVal);
+  }
+
+  if (
+    localVal &&
+    remoteVal &&
+    typeof localVal === "object" &&
+    typeof remoteVal === "object" &&
+    !Array.isArray(localVal) &&
+    !Array.isArray(remoteVal)
+  ) {
+    return {
+      ...(remoteVal as Record<string, unknown>),
+      ...(localVal as Record<string, unknown>),
+    };
+  }
+
+  return localVal;
+}
+
+/**
+ * Pure, conflict-safe merger for two vault snapshots (e.g. local device vs. newer remote cloud snapshot).
+ * Deduplicates array logs/profiles by ID/timestamp, preserves remote-only keys, and recomputes FNV-1a checksum.
+ */
+export function mergeVaultSnapshots(
+  local: MingliVaultSnapshot,
+  remote: MingliVaultSnapshot
+): MingliVaultSnapshot {
+  const mergedEntries: Partial<Record<StorageKeyValue, unknown>> = {};
+  const coreKeys = new Set<string>([
+    ...Object.keys(remote.entries ?? {}),
+    ...Object.keys(local.entries ?? {}),
+  ]);
+
+  for (const key of coreKeys) {
+    if (!isAllowedCoreVaultKey(key)) continue;
+    const val = mergeVaultValue(local.entries?.[key], remote.entries?.[key]);
+    if (val !== undefined) {
+      mergedEntries[key] = val;
+    }
+  }
+
+  const mergedExtended: Record<string, unknown> = {};
+  const extKeys = new Set<string>([
+    ...Object.keys(remote.extendedEntries ?? {}),
+    ...Object.keys(local.extendedEntries ?? {}),
+  ]);
+
+  for (const key of extKeys) {
+    if (!isAllowedExtendedVaultKey(key)) continue;
+    const val = mergeVaultValue(local.extendedEntries?.[key], remote.extendedEntries?.[key]);
+    if (val !== undefined) {
+      mergedExtended[key] = val;
+    }
+  }
+
+  const hasExtended = Object.keys(mergedExtended).length > 0;
+  const finalChecksum = computeSnapshotChecksum(
+    mergedEntries,
+    hasExtended ? mergedExtended : undefined
+  );
+
+  return {
+    schema: "mingli-studio-vault-v3",
+    schemaVersion: 3,
+    exportedAt: new Date().toISOString(),
+    checksum: finalChecksum,
+    entries: mergedEntries,
+    ...(hasExtended ? { extendedEntries: mergedExtended } : {}),
+  };
+}
+
+/**
+ * Extracts a standalone Tarot-scoped vault snapshot (`genshu_tarot_*` + `TAROT_HISTORY`)
+ * for `user_vault_snapshots (app_scope = 'tarot')`.
+ */
+export function extractTarotScopedSnapshot(full: MingliVaultSnapshot): MingliVaultSnapshot {
+  const tarotEntries: Partial<Record<StorageKeyValue, unknown>> = {};
+  if (full.entries?.[STORAGE_KEYS.TAROT_HISTORY] !== undefined) {
+    tarotEntries[STORAGE_KEYS.TAROT_HISTORY] = full.entries[STORAGE_KEYS.TAROT_HISTORY];
+  }
+  const tarotExtended: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(full.extendedEntries ?? {})) {
+    if (k.startsWith("genshu_tarot_") && isAllowedExtendedVaultKey(k) && v !== undefined) {
+      tarotExtended[k] = v;
+    }
+  }
+  const hasExtended = Object.keys(tarotExtended).length > 0;
+  const checksum = computeSnapshotChecksum(
+    tarotEntries,
+    hasExtended ? tarotExtended : undefined
+  );
+  return {
+    schema: "mingli-studio-vault-v3",
+    schemaVersion: 3,
+    exportedAt: full.exportedAt || new Date().toISOString(),
+    checksum,
+    entries: tarotEntries,
+    ...(hasExtended ? { extendedEntries: tarotExtended } : {}),
+  };
+}

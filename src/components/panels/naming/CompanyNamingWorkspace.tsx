@@ -6,7 +6,7 @@ import {
   COMPANY_BRAND_STYLE_META,
   COMPANY_INDUSTRY_WUXING_DB,
   type CompanyBrandStyle,
-} from "@/lib/data/namingLexiconDB";
+} from "@/lib/data/naming/companyNamingLexicon";
 import {
   COMPANY_SUFFIX_OPTIONS,
   analyzeCompanyName,
