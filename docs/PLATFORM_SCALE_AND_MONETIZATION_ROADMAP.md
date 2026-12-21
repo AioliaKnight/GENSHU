@@ -4,9 +4,11 @@
 > **適用範圍**：Web（Next.js App Router PWA）＋ 未來雙系統 App（iOS / Android）之帳號體系、跨平台訂閱制、金流架構、前端演進與台灣營運主體決策參考。  
 > **文件導覽**：[全倉文件總索引 (`docs/README.md`)](./README.md) ｜ [品牌口吻與調性準則 (`BRAND_VOICE_AND_TONE.md`)](./BRAND_VOICE_AND_TONE.md) ｜ [AI 開發者圖譜 (`AI_DEVELOPER_GUIDE.md`)](./AI_DEVELOPER_GUIDE.md) ｜ [商業藍圖 (`BUSINESS_BLUEPRINT.md`)](./BUSINESS_BLUEPRINT.md)
 
-## 1. 現行系統基準（v12.220）與待解瓶頸
+<!-- AUTO-SYNC:ROADMAP-BASELINE:START -->
+## 1. 現行系統基準（v12.254）與待解瓶頸
 
-截至 `v12.220`（`package.json 12.1.210`），專案已完成以下關鍵地基：
+截至 `v12.254`（`package.json 12.254.0` · SW `v82` · 99 座引擎 · 108 座詞庫 `3486 KB / 52,835 行` · 107 個公開路由 · 18 支 API），專案已完成以下關鍵地基：
+<!-- AUTO-SYNC:ROADMAP-BASELINE:END -->
 
 - **零外部 AI 依賴的確定性架構**：全站已完全移除天機顧問（`/api/consult`、`MasterConsultantModal`）與外部 LLM（`OPENAI_*`）串接；核心排盤與塔羅占卜 100% 離線確定性運算，達成毫秒級推演與零 Token 成本。
 - **正式網域與多路由靜態 SEO 架構**：正式主網域已啟用 **`https://www.genshu.app/`**（`NEXT_PUBLIC_SITE_URL=https://www.genshu.app`；未來垂直子品預留 `tarot.genshu.app` / `bazi.genshu.app` / `ziwei.genshu.app`，OAuth Callback 統一掛載於 `https://www.genshu.app/auth/callback`）。6 層 × 20 個核心專館＋獨立塔羅子品牌 `/tarot-app` 具備獨立 Metadata、Canonical、動態 OG 圖、JSON-LD（`WebPage` + `BreadcrumbList`）與舊版 `/?tab=` 自動升級相容。

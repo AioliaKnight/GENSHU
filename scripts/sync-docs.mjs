@@ -1,9 +1,12 @@
 #!/usr/bin/env node
 /**
- * GENSHU · 玄樞 — Automated Project State Snapshot Generator (`npm run docs:sync`)
+ * GENSHU · 玄樞 — Automated Project State & Multi-Doc SSOT Sync (`npm run docs:sync`)
  *
- * Scans live codebase & static assets to generate `docs/PROJECT_STATE.generated.md`
- * (Zero hand-edit). Supports `--check` mode for CI / `npm run sync:audit` verification.
+ * 1. Scans live codebase & static assets to generate `docs/PROJECT_STATE.generated.md`.
+ * 2. Syncs `<!-- AUTO-SYNC:<ID>:START --> ... <!-- AUTO-SYNC:<ID>:END -->` managed
+ *    baseline blocks across core living docs (`README.md`, `docs/AI_DEVELOPER_GUIDE.md`,
+ *    `docs/BUSINESS_BLUEPRINT.md`, `docs/PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md`).
+ * 3. Supports `--check` mode for CI / `npm run sync:audit` zero-drift enforcement.
  */
 
 import fs from "node:fs";
@@ -41,6 +44,7 @@ function listFiles(relDir, predicate) {
 const pkg = JSON.parse(readUtf8("package.json"));
 const swSrc = readUtf8("public/sw.js");
 const swVersion = (swSrc.match(/CACHE_VERSION\s*=\s*"([^"]+)"/) || [])[1] || "unknown";
+const shortVer = `v${pkg.version.replace(/\.0$/, "")}`;
 
 // 2. Knowledge Base Manifest
 const kbSrc = readUtf8("src/lib/data/kbManifest.generated.ts");
@@ -78,12 +82,13 @@ for (const sub of tarotSubdirs) {
   tarotTreeLines.push(`- \`src/features/tarot/${sub}/\` (${files.length}): ${files.map((f) => `\`${f}\``).join(", ")}`);
 }
 
-// 5. APIs, Engines, Assets, Skills & Tests
+// 5. APIs, Engines, Components, Assets, Skills & Tests
 const apiRoutes = listFiles("src/app/api", (_, name) => name === "route.ts")
   .map((f) => `/api/${f.replace(/\/route\.ts$/, "")}`)
   .sort();
 
 const engineFiles = listFiles("src/lib/engines", (f) => f.endsWith(".ts") && !f.endsWith("index.ts"));
+const panelFiles = listFiles("src/components/panels", (f) => f.endsWith(".tsx"));
 const mascotPngs = listFiles("public/mascot", (f) => !f.includes("/") && f.endsWith(".png"));
 const mascotSvgs = listFiles("public/mascot/emblems", (f) => f.endsWith(".svg"));
 const tarotCards = listFiles("public/tarot", (f) => !f.includes("/") && f.endsWith(".jpg"));
@@ -92,7 +97,12 @@ const skills = listFiles("skills", (_, name) => name === "SKILL.md").map((f) => 
 const testSuites = listFiles("scripts/tests", (f) => f.endsWith(".mjs"));
 
 const totalStaticSitemapRoutes = 8 + studioRoutes.length + childApps.length + tarotCards.length;
+const nextVer = (pkg.dependencies?.next || "16.5.1").replace(/^[\^~]/, "");
+const reactVer = (pkg.dependencies?.react || "19.1.0").replace(/^[\^~]/, "");
+const tsVer = (pkg.devDependencies?.typescript || "5.8.3").replace(/^[\^~]/, "");
+const twVer = (pkg.devDependencies?.tailwindcss || "4.3.5").replace(/^[\^~]/, "");
 
+// 6. Generate Live Project State Snapshot
 const markdown = `# GENSHU · 玄樞 — Live Project State Snapshot (Auto-Generated)
 
 > **DO NOT HAND-EDIT.** Generated automatically by \`npm run docs:sync\` (\`scripts/sync-docs.mjs\`) and enforced by \`npm run sync:audit\`.
@@ -102,7 +112,7 @@ const markdown = `# GENSHU · 玄樞 — Live Project State Snapshot (Auto-Gener
 
 | Metric | Live Value | Source of Truth |
 | :--- | :--- | :--- |
-| **Package Version / SW Cache** | \`${pkg.version}\` / \`${swVersion}\` | \`package.json\` · \`public/sw.js\` |
+| **Package Version / SW Cache** | \`${pkg.version}\` (\`${shortVer}\`) / \`${swVersion}\` | \`package.json\` · \`public/sw.js\` |
 | **SEO Release Timestamp** | \`${releaseLastmod}\` | \`src/lib/seoRoutes.ts\` (\`SITE_RELEASE_LASTMOD\`) |
 | **Audited Classical & Narrative DBs** | **${kbCount} modules** (\`${kbSize} KB\` / \`${kbLines.toLocaleString()} lines\`) | \`src/lib/data/kbManifest.generated.ts\` |
 | **Deterministic Engine Modules** | **${engineFiles.length} files** | \`src/lib/engines/**/*.ts\` |
@@ -115,8 +125,9 @@ const markdown = `# GENSHU · 玄樞 — Live Project State Snapshot (Auto-Gener
 | **Curated Static Assets** | **${tarotCards.length}** Tarot JPGs · **${tarotAudio.length}** AI Audio MP3s · **${mascotPngs.length}** Mascot PNGs · **${mascotSvgs.length}** Emblem SVGs | \`public/tarot/\` · \`public/mascot/\` |
 | **Agent Skills & Test Suites** | **${skills.length} skills** · **${testSuites.length} modular test suites** | \`skills/*/SKILL.md\` · \`scripts/tests/*.mjs\` |
 
-## 2. Mandatory Verification Commands (\`package.json\`)
+## 2. Mandatory Verification & Release Commands (\`package.json\`)
 
+- \`npm run release\` → \`${pkg.scripts.release || "node scripts/release-bump.mjs"}\`
 - \`npm run verify\` → \`${pkg.scripts.verify}\`
 - \`npm run docs:sync\` → \`${pkg.scripts["docs:sync"]}\`
 - \`npm run kb:audit\` → \`${pkg.scripts["kb:audit"]}\`
@@ -127,7 +138,7 @@ const markdown = `# GENSHU · 玄樞 — Live Project State Snapshot (Auto-Gener
 ## 3. Standalone Child Apps & Canonical Studio Routes (\`src/lib/seoRoutes.ts\`)
 
 - **Child PWAs**: ${childApps.map((a) => `\`${a.path}\` (${a.brandName} ${a.brandNameZh})`).join(" · ")}
-- **Flagship 20 Modules**: ${studioRoutes.map((r) => `\`${r.path}\` (${r.name})`).join(" · ")}
+- **Flagship ${studioRoutes.length} Modules**: ${studioRoutes.map((r) => `\`${r.path}\` (${r.name})`).join(" · ")}
 
 ## 4. Active Standalone Tarot Module Tree (\`src/features/tarot/\`)
 
@@ -151,19 +162,87 @@ ${apiRoutes.map((r) => `- \`${r}\``).join("\n")}
 - **L4 · Brand, Compliance & Commercialization**: \`BRAND_CIS.md\`, \`docs/BRAND_VOICE_AND_TONE.md\`, \`docs/APP_STORE_COMPLIANCE.md\`, \`docs/BUSINESS_BLUEPRINT.md\`, \`docs/PITCH_DECK_SCRIPT.md\`, \`docs/PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md\`, \`README.md\`
 `;
 
+// 7. Managed AUTO-SYNC Baseline Blocks across Core Living Docs
+const managedBlocks = [
+  {
+    file: "README.md",
+    marker: "README-BASELINE",
+    content: `**目前版本**：\`${shortVer}\`（\`package.json ${pkg.version}\` · SW \`${swVersion}\` · **${engineFiles.length}** 座確定性引擎 · **${kbCount}** 座已稽核原典與敘事詞庫 \`${kbSize} KB / ${kbLines.toLocaleString()} 行\` · **${totalStaticSitemapRoutes}** 個公開 SEO/GEO 路由 · **${apiRoutes.length}** 支 API · **${tarotQuizCount}** 題塔羅測驗）`,
+  },
+  {
+    file: "docs/AI_DEVELOPER_GUIDE.md",
+    marker: "DEV-BASELINE",
+    content: `> **Live Baseline (${shortVer} · \`package.json ${pkg.version}\` · SW \`${swVersion}\`)**: **3-Tier Top-Level Architecture (\`/\` Product Intro × \`/home\` APP Home × \`/brand\` Brand Story) + 6 Layers × ${studioRoutes.length} Canonical Studio Pages + \`/tarot-app\` + ${tarotCards.length} static \`/tarot-app/cards/[cardId]\` pages (${totalStaticSitemapRoutes} public sitemap URLs), \`/login\`, \`/auth/callback\`, \`/privacy\`, \`/terms\`, \`/support\`** ｜ **${apiRoutes.length} Serverless API Routes + \`src/proxy.ts\` (Supabase SSR Session Refresh)** ｜ **${engineFiles.length} Deterministic Engine Modules & ${panelFiles.length} Modular Panel Components** ｜ **${kbCount} Audited Knowledge DBs (\`kbManifest.generated.ts\`: \`${kbSize} KB / ${kbLines.toLocaleString()} lines\`)** ｜ **GENSHU \\| TAROT Standalone (\`src/features/tarot/\`, ${tarotCards.length} Borderless Cards, ${tarotAudio.length} AI Audio Tracks, ${tarotQuizCount}q Quiz + ${decanCount} Decans)** ｜ **${skills.length} Agent Skills & ${testSuites.length} Modular Test Suites + Playwright Smoke Suite (\`npm run test:e2e\`)**.`,
+  },
+  {
+    file: "docs/BUSINESS_BLUEPRINT.md",
+    marker: "BIZ-BASELINE",
+    content: `> **對應基準**：GENSHU · 玄樞 \`${shortVer}\`（\`package.json ${pkg.version}\`｜Next.js ${nextVer} × React ${reactVer} × TypeScript ${tsVer} × Tailwind CSS ${twVer}｜**${engineFiles.length} 座確定性推演引擎**｜**${kbCount} 座已稽核古典與白話詞庫模組 ${kbSize} KB / ${kbLines.toLocaleString()} 行**｜**${panelFiles.length} 座介面面板元件**｜**${totalStaticSitemapRoutes} 個公開 SEO/GEO 路由（含 \`/tarot-app\` 與 ${tarotCards.length} 張塔羅牌典頁） × ${apiRoutes.length} 個 API 端點**｜**\`GENSHU | TAROT\` 獨立子品牌 App（\`/tarot-app\`）**｜**Supabase Auth + PostgreSQL RLS 雲端帳號底座**｜**活盤實驗室動態心理校準儀式**）  `,
+  },
+  {
+    file: "docs/PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md",
+    marker: "ROADMAP-BASELINE",
+    content: `## 1. 現行系統基準（${shortVer}）與待解瓶頸\n\n截至 \`${shortVer}\`（\`package.json ${pkg.version}\` · SW \`${swVersion}\` · ${engineFiles.length} 座引擎 · ${kbCount} 座詞庫 \`${kbSize} KB / ${kbLines.toLocaleString()} 行\` · ${totalStaticSitemapRoutes} 個公開路由 · ${apiRoutes.length} 支 API），專案已完成以下關鍵地基：`,
+  },
+];
+
+function applyManagedBlock(src, marker, body) {
+  const startTag = `<!-- AUTO-SYNC:${marker}:START -->`;
+  const endTag = `<!-- AUTO-SYNC:${marker}:END -->`;
+  const startIdx = src.indexOf(startTag);
+  const endIdx = src.indexOf(endTag);
+  if (startIdx === -1 || endIdx === -1 || endIdx < startIdx) {
+    return { ok: false, next: src, error: `Missing markers ${startTag} ... ${endTag}` };
+  }
+  const next = `${src.slice(0, startIdx + startTag.length)}\n${body}\n${src.slice(endIdx)}`;
+  return { ok: true, next };
+}
+
+const drifted = [];
+let syncedCount = 0;
+
+// Check or write PROJECT_STATE.generated.md
 if (CHECK_ONLY) {
-  if (!fs.existsSync(OUT_ABS)) {
-    console.error(`✗ Missing ${OUT_REL}. Run: npm run docs:sync`);
+  if (!fs.existsSync(OUT_ABS) || fs.readFileSync(OUT_ABS, "utf8") !== markdown) {
+    drifted.push(OUT_REL);
+  }
+} else {
+  fs.writeFileSync(OUT_ABS, markdown, "utf8");
+  syncedCount++;
+}
+
+// Check or write all managed AUTO-SYNC blocks
+for (const item of managedBlocks) {
+  const abs = path.join(ROOT, item.file);
+  if (!fs.existsSync(abs)) {
+    drifted.push(`${item.file} (missing file)`);
+    continue;
+  }
+  const current = fs.readFileSync(abs, "utf8");
+  const res = applyManagedBlock(current, item.marker, item.content);
+  if (!res.ok) {
+    drifted.push(`${item.file} (${res.error})`);
+    continue;
+  }
+  if (CHECK_ONLY) {
+    if (res.next !== current) {
+      drifted.push(`${item.file} [${item.marker}]`);
+    }
+  } else if (res.next !== current) {
+    fs.writeFileSync(abs, res.next, "utf8");
+    syncedCount++;
+  }
+}
+
+if (CHECK_ONLY) {
+  if (drifted.length > 0) {
+    console.error(`✗ Out-of-sync docs detected:\n${drifted.map((d) => `  - ${d}`).join("\n")}\nRun: npm run docs:sync`);
     process.exit(1);
   }
-  const existing = fs.readFileSync(OUT_ABS, "utf8");
-  if (existing !== markdown) {
-    console.error(`✗ ${OUT_REL} is out of sync with live codebase. Run: npm run docs:sync`);
-    process.exit(1);
-  }
-  console.log(`✓ ${OUT_REL} is 100% synchronized with live codebase`);
+  console.log(`✓ ${OUT_REL} + ${managedBlocks.length} AUTO-SYNC living docs are 100% synchronized (${shortVer})`);
   process.exit(0);
 }
 
-fs.writeFileSync(OUT_ABS, markdown, "utf8");
-console.log(`✓ Generated ${OUT_REL} (v${pkg.version} / ${swVersion} / ${kbCount} DBs / ${apiRoutes.length} APIs / ${tarotQuizCount} Tarot Qs / ${totalStaticSitemapRoutes} Sitemap URLs)`);
+console.log(
+  `✓ Synced ${OUT_REL} + ${managedBlocks.length} AUTO-SYNC docs (${shortVer} / pkg ${pkg.version} / ${swVersion} / ${kbCount} DBs / ${apiRoutes.length} APIs / ${tarotQuizCount} Tarot Qs / ${totalStaticSitemapRoutes} Sitemap URLs; ${syncedCount} files updated)`
+);

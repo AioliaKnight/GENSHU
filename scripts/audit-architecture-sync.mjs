@@ -155,7 +155,7 @@ const docsCheck = spawnSync(process.execPath, [path.join(ROOT, "scripts/sync-doc
   encoding: "utf8",
 });
 if (docsCheck.status !== 0) {
-  errors.push(`[DOCS-SYNC] docs/PROJECT_STATE.generated.md is out of sync (run: npm run docs:sync)`);
+  errors.push(`[DOCS-SYNC] PROJECT_STATE.generated.md or AUTO-SYNC living docs are out of sync (run: npm run docs:sync)`);
 }
 
 function walkMarkdown(dir) {
@@ -216,6 +216,6 @@ console.log("✓ Standalone /tarot-app canonical, OG image & JSON-LD verified");
 console.log("✓ 78-card static SEO/GEO pages + 78/78 Practice DB + 36/36 Decans verified");
 console.log("✓ Zero-Emoji & Zero Open-Source Attribution policy verified across Tarot UI");
 console.log("✓ Core internal documentation alignment (Zero Doc-Drift) verified");
-console.log("✓ Live PROJECT_STATE.generated.md snapshot & zero broken Markdown links verified");
+console.log("✓ Live PROJECT_STATE.generated.md + 4 AUTO-SYNC living docs & zero broken Markdown links verified");
 console.log("✓ Skills frontmatter, .agent/CATALOG.md parity & nested AGENTS.md contracts verified");
 console.log("=== ARCHITECTURE SYNC AUDIT PASSED ===");

@@ -7,8 +7,8 @@
 
 | Metric | Live Value | Source of Truth |
 | :--- | :--- | :--- |
-| **Package Version / SW Cache** | `12.1.236` / `v82` | `package.json` · `public/sw.js` |
-| **SEO Release Timestamp** | `2026-12-21T00:00:00Z` | `src/lib/seoRoutes.ts` (`SITE_RELEASE_LASTMOD`) |
+| **Package Version / SW Cache** | `12.254.0` (`v12.254`) / `v82` | `package.json` · `public/sw.js` |
+| **SEO Release Timestamp** | `2026-12-21T00:00:00.000Z` | `src/lib/seoRoutes.ts` (`SITE_RELEASE_LASTMOD`) |
 | **Audited Classical & Narrative DBs** | **108 modules** (`3486 KB` / `52,835 lines`) | `src/lib/data/kbManifest.generated.ts` |
 | **Deterministic Engine Modules** | **99 files** | `src/lib/engines/**/*.ts` |
 | **Serverless API Endpoints** | **18 routes** (+ `/auth/callback`) | `src/app/api/**/route.ts` |
@@ -20,8 +20,9 @@
 | **Curated Static Assets** | **78** Tarot JPGs · **4** AI Audio MP3s · **57** Mascot PNGs · **18** Emblem SVGs | `public/tarot/` · `public/mascot/` |
 | **Agent Skills & Test Suites** | **15 skills** · **5 modular test suites** | `skills/*/SKILL.md` · `scripts/tests/*.mjs` |
 
-## 2. Mandatory Verification Commands (`package.json`)
+## 2. Mandatory Verification & Release Commands (`package.json`)
 
+- `npm run release` → `node scripts/release-bump.mjs`
 - `npm run verify` → `npm run kb:audit && npm run tarot:audit && npm run sync:audit && npm run test:engines && npm run typecheck`
 - `npm run docs:sync` → `node scripts/sync-docs.mjs`
 - `npm run kb:audit` → `node scripts/sync-knowledge-db.mjs --audit-only`
