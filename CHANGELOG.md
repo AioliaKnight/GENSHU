@@ -2,6 +2,12 @@
 
 > Active recent releases (`v12.230`–latest). Older historical releases are preserved in [`docs/archive/CHANGELOG_ARCHIVE.md`](./docs/archive/CHANGELOG_ARCHIVE.md).
 
+## [12.268.0] - 2026-12-21
+### Improved
+- **重新設計塔羅典藏牌背（`public/tarot/card-back.png`，`?v=12268`）**：
+  - 全面升級為高級製錶雕金質感（24K 緞面香檳金＋微滾邊雙金框，零黑邊滿版 `2:3` 構圖）與高飽和刻面鴿血紅寶石（璀璨內火彩、星芒高光與星環赤光映照），保留 180° 盲抽中心對稱與純英文 `GENSHU` 雙向字標。
+  - 改採全彩 **24-bit RGB PNG** 輸出，徹底消除先前 160 色量化造成的金屬漸層斷層與寶石黯淡失真。
+
 ## [12.267.0] - 2026-12-21
 ### Added & Improved
 - **程序化 Web Audio 塔羅紙牌音效（預設開啟，零外部音檔，`src/lib/audio/tarotFoley.ts`）**：內建 `tick`（滑過牌緣沙沙聲，60ms 節流）、`shuffle`（4 拍洗牌紙音）、`pick`（抽離與木質落位）與 `flip`（翻牌與青瓷泛音；大阿爾克那搭配更沉穩雙音共鳴），預設開啟並記憶於 `localStorage`。
