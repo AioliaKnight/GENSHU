@@ -2,6 +2,10 @@
 
 > Active recent releases (`v12.230`–latest). Older historical releases are preserved in [`docs/archive/CHANGELOG_ARCHIVE.md`](./docs/archive/CHANGELOG_ARCHIVE.md).
 
+## [12.269.0] - 2026-12-21
+### Improved
+- **簡化塔羅牌背外框線條（`public/tarot/card-back.png`，`?v=12269`）**：移除繁複的網格滾邊、點珠邊條與角落卷草雕花，改以極簡幾何雙金細框搭配純淨霧面松煙黑留白，讓中央 24K 鎏金渾儀與刻面鴿血紅寶石成為唯一視覺焦點，並維持 180° 盲抽中心對稱與全彩 24-bit RGB 輸出。
+
 ## [12.268.0] - 2026-12-21
 ### Improved
 - **重新設計塔羅典藏牌背（`public/tarot/card-back.png`，`?v=12268`）**：
