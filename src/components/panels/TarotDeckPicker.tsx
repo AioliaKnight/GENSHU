@@ -3,6 +3,7 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { TAROT_CARD_BACK_IMG } from "@/lib/data/tarot78DB";
+import { isTarotSoundEnabled, playTarotFoley, setTarotSoundEnabled } from "@/lib/audio/tarotFoley";
 import type { SpreadPositionDef } from "@/lib/engines/tarotEngine";
 import { GenshuMascotScene } from "@/components/common/GenshuMascotScene";
 import {
@@ -13,6 +14,8 @@ import {
   Scissors,
   Shuffle,
   Sparkles,
+  Volume2,
+  VolumeX,
 } from "lucide-react";
 
 export interface ShuffledDeckSlot {
@@ -60,6 +63,7 @@ const ArcCardButton = React.memo(function ArcCardButton({
   overlapPx,
   angle,
   arcDropY,
+  neighborShift,
   onEnter,
   onLeave,
   onPick,
@@ -75,6 +79,7 @@ const ArcCardButton = React.memo(function ArcCardButton({
   overlapPx: number;
   angle: number;
   arcDropY: number;
+  neighborShift: number;
   onEnter: (idx: number) => void;
   onLeave: (idx: number) => void;
   onPick: (idx: number) => void;
@@ -91,8 +96,9 @@ const ArcCardButton = React.memo(function ArcCardButton({
       aria-label={`從完整 ${totalDeckCount} 張牌組選取第 ${slotIndex + 1} 張牌`}
       style={{
         marginLeft: localIdx === 0 ? 0 : overlapPx,
-        transform: `translate3d(0, ${arcDropY}px, 0) rotate(${angle}deg)`,
+        transform: `translate3d(${neighborShift}px, ${arcDropY}px, 0) rotate(${angle}deg)`,
         zIndex: isHovered ? 60 : localIdx + 1,
+        transition: "transform 160ms cubic-bezier(0.22, 1, 0.36, 1)",
       }}
       className={`relative ${
         isFull78 ? "w-[64px]" : "w-[78px]"
@@ -208,6 +214,7 @@ export function TarotDeckPicker({
   const [cuttingPile, setCuttingPile] = useState<number | null>(null);
   const [activeRibbonSection, setActiveRibbonSection] = useState<0 | 1 | 2>(0);
   const [isDesktop, setIsDesktop] = useState(true);
+  const [soundOn, setSoundOn] = useState(true);
   const scrollRafRef = useRef<number | null>(null);
   const ribbonRef = useRef<HTMLDivElement | null>(null);
   const slotRailRef = useRef<HTMLDivElement | null>(null);
@@ -228,6 +235,19 @@ export function TarotDeckPicker({
     pickedSlotIndices.length < positions.length ? positions[pickedSlotIndices.length] : null;
   const progressPct =
     positions.length > 0 ? Math.min(100, Math.round((pickedSlotIndices.length / positions.length) * 100)) : 0;
+
+  useEffect(() => {
+    setSoundOn(isTarotSoundEnabled());
+  }, []);
+
+  const handleToggleSound = useCallback(() => {
+    setSoundOn((prev) => {
+      const next = !prev;
+      setTarotSoundEnabled(next);
+      if (next) playTarotFoley("tick");
+      return next;
+    });
+  }, []);
 
   useEffect(() => {
     if (typeof window === "undefined" || !window.matchMedia) return;
@@ -274,6 +294,7 @@ export function TarotDeckPicker({
   const handleSelectCutPile = (pile: 0 | 1 | 2) => {
     if (cuttingPile !== null) return;
     setCuttingPile(pile);
+    playTarotFoley("shuffle");
     triggerSoftHaptic([10, 24, 14]);
     if (cutTimerRef.current) window.clearTimeout(cutTimerRef.current);
     cutTimerRef.current = window.setTimeout(() => {
@@ -282,6 +303,8 @@ export function TarotDeckPicker({
   };
 
   const handleHoverEnter = useCallback((slotIndex: number) => {
+    playTarotFoley("tick");
+    triggerSoftHaptic(6);
     setHoveredSlot(slotIndex);
   }, []);
 
@@ -292,7 +315,8 @@ export function TarotDeckPicker({
   const handlePickCard = useCallback(
     (slotIndex: number) => {
       if (dragStateRef.current.moved) return;
-      triggerSoftHaptic(12);
+      playTarotFoley("pick");
+      triggerSoftHaptic(14);
       setHoveredSlot((prev) => (prev === slotIndex ? null : prev));
       onPickSlot(slotIndex);
     },
@@ -428,7 +452,7 @@ export function TarotDeckPicker({
             </div>
           </div>
           <p className="text-xs text-[var(--text-muted)] max-w-md leading-relaxed">
-            心裡想著：「<strong className="text-[var(--text-main)]">{question}</strong>」，馬上進入切牌。
+            靜心默念：「<strong className="text-[var(--text-main)]">{question}</strong>」
           </p>
         </div>
       </m.section>
@@ -577,6 +601,15 @@ export function TarotDeckPicker({
                   overlapPx={overlapPx}
                   angle={offset * stepDeg}
                   arcDropY={norm * norm * (isFull78 ? 24 : 28)}
+                  neighborShift={
+                    hoveredSlot === null || hoveredSlot === slot.slotIndex
+                      ? 0
+                      : Math.abs(hoveredSlot - slot.slotIndex) === 1
+                      ? (slot.slotIndex < hoveredSlot ? -9 : 9)
+                      : Math.abs(hoveredSlot - slot.slotIndex) === 2
+                      ? (slot.slotIndex < hoveredSlot ? -4 : 4)
+                      : 0
+                  }
                   onEnter={handleHoverEnter}
                   onLeave={handleHoverLeave}
                   onPick={handlePickCard}
@@ -614,7 +647,7 @@ export function TarotDeckPicker({
           </div>
           {nextPosition ? (
             <div className="inline-flex flex-wrap items-center gap-1.5 px-3 py-1.5 rounded-xl surface-elevated border border-[var(--accent-gold)]/45 text-xs">
-              <span className="text-[var(--text-muted)] font-medium">正在抽取第 {pickedSlotIndices.length + 1} 張：</span>
+              <span className="text-[var(--text-muted)] font-medium">第 {pickedSlotIndices.length + 1} 張：</span>
               <strong className="tone-cinnabar font-serif-editorial">
                 {nextPosition.label}
               </strong>
@@ -627,7 +660,7 @@ export function TarotDeckPicker({
               <GenshuMascotScene scene="tarot-drawn" size={38} interactive={false} active />
               <p className="text-xs tone-jade font-bold inline-flex items-center gap-1.5">
                 <Sparkles className="w-3.5 h-3.5 animate-pulse" />
-                已選滿 {positions.length} 張牌，正在展開牌桌與互動解析…
+                展開牌桌中…
               </p>
             </div>
           )}
@@ -660,10 +693,27 @@ export function TarotDeckPicker({
 
           <button
             type="button"
+            onClick={handleToggleSound}
+            aria-label={soundOn ? "關閉抽牌音效" : "開啟抽牌音效"}
+            title={soundOn ? "音效已開" : "音效已關"}
+            className="w-8 h-8 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)]/60 inline-flex items-center justify-center cursor-pointer active:scale-95"
+          >
+            {soundOn ? (
+              <Volume2 className="w-3.5 h-3.5 tone-gold" />
+            ) : (
+              <VolumeX className="w-3.5 h-3.5 text-[var(--text-muted)]" />
+            )}
+          </button>
+
+          <button
+            type="button"
             disabled={isCommitting}
-            onClick={onReshuffle}
+            onClick={() => {
+              playTarotFoley("shuffle");
+              onReshuffle();
+            }}
             className="text-xs px-2.5 py-1.5 rounded-xl surface-elevated hover:border-[var(--border-strong)] font-semibold inline-flex items-center gap-1 cursor-pointer active:scale-95 disabled:opacity-50"
-            title="重新洗牌與切牌"
+            title="重新洗牌"
           >
             <RefreshCw className="w-3 h-3 tone-gold" />
             重洗
@@ -672,10 +722,13 @@ export function TarotDeckPicker({
           <button
             type="button"
             disabled={isCommitting || !nextPosition}
-            onClick={onAutoPickRemaining}
+            onClick={() => {
+              playTarotFoley("pick");
+              onAutoPickRemaining();
+            }}
             className="text-xs px-3 py-1.5 rounded-xl pill-gold font-bold hover:opacity-90 cursor-pointer active:scale-95 disabled:opacity-50"
           >
-            直覺自動抽完 ▸
+            自動抽完
           </button>
         </div>
       </div>
@@ -693,7 +746,7 @@ export function TarotDeckPicker({
       {/* Live Hover Telemetry Bar (Desktop) */}
       <div className="hidden sm:flex items-center justify-between px-3.5 py-1.5 rounded-xl surface-elevated border border-[var(--border-subtle)] text-[11.5px]">
         <span className="text-[var(--text-muted)]">
-          滑鼠移過牌背預覽編號，點選任意一張入陣（共 {totalDeckCount} 張）
+          輕移選牌 · 共 {totalDeckCount} 張
         </span>
         <span className="font-mono font-bold tone-cinnabar tabular-nums">
           {hoveredSlot !== null
@@ -772,7 +825,7 @@ export function TarotDeckPicker({
           </div>
         </div>
         <div className="text-xs text-center text-[var(--text-muted)]">
-          ← 左右滑動牌卷，憑直覺輕點選牌 →
+          左右滑動・輕點抽牌
         </div>
       </div>
       )}

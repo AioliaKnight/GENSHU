@@ -2,6 +2,7 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import { getTarotArtworkPath, TAROT_CARD_BACK_IMG } from "@/lib/data/tarot78DB";
+import { playTarotFoley } from "@/lib/audio/tarotFoley";
 import { drawDailyTarotCard } from "@/lib/engines/dailyTarotEngine";
 import { BookOpen, Check, Sparkles, Sun } from "lucide-react";
 
@@ -76,6 +77,7 @@ export function DailyTarotCard({
   );
 
   const handleReveal = () => {
+    playTarotFoley("flip", { isMajor: String(reading.card.id).startsWith("major") || String(reading.card.id).startsWith("m_") });
     if (revealed || flipping) return;
     setFlipping(true);
     onRevealSound?.();
@@ -201,10 +203,10 @@ export function DailyTarotCard({
 
           <div className="space-y-3 text-center sm:text-left flex-1">
             <div className="font-serif-editorial font-bold text-[17px] text-[var(--text-main)] leading-snug">
-              靜下心深呼吸一次，輕觸牌背翻開今天的指引
+              深呼吸一次，輕觸翻牌
             </div>
             <p className="text-[14px] text-[var(--text-secondary)] leading-[1.8]">
-              每日穩定生成屬於你今天的唯一一張原型牌，不隨重新整理變動，陪你在忙碌前定下清醒步調。
+              今日專屬一牌，為你定下今天的步調。
             </p>
             <button
               type="button"

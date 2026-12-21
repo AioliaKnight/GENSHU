@@ -2,7 +2,8 @@
 
 import React, { useEffect, useState } from "react";
 import { TAROT_CARD_BACK_IMG } from "../core";
-import { Shuffle } from "lucide-react";
+import { Shuffle, Volume2, VolumeX } from "lucide-react";
+import { isTarotSoundEnabled, playTarotFoley, setTarotSoundEnabled } from "@/lib/audio/tarotFoley";
 import { triggerHaptic } from "../platform/capacitorBridge";
 
 interface InteractiveCardFanProps {
@@ -20,13 +21,25 @@ export function InteractiveCardFan({
   cardCount = 11,
   compact = false,
   disabled = false,
-  label = "憑直覺挑選一張牌",
+  label = "輕觸選牌",
   onPickCard,
   onShuffle,
 }: InteractiveCardFanProps) {
   const [focusedIdx, setFocusedIdx] = useState<number>(Math.floor(cardCount / 2));
   const [shuffling, setShuffling] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
+  const [soundOn, setSoundOn] = useState(true);
+
+  useEffect(() => {
+    setSoundOn(isTarotSoundEnabled());
+  }, []);
+
+  const handleToggleSound = () => {
+    const next = !soundOn;
+    setSoundOn(next);
+    setTarotSoundEnabled(next);
+    if (next) playTarotFoley("tick");
+  };
 
   useEffect(() => {
     if (typeof window === "undefined" || !window.matchMedia) return;
@@ -40,6 +53,7 @@ export function InteractiveCardFan({
   const triggerShuffle = () => {
     if (disabled || shuffling) return;
     triggerHaptic("shuffle");
+    playTarotFoley("shuffle");
     onShuffle?.();
     if (reducedMotion) return;
     setShuffling(true);
@@ -51,14 +65,17 @@ export function InteractiveCardFan({
     if (e.key === "ArrowRight") {
       e.preventDefault();
       triggerHaptic("tick");
+      playTarotFoley("tick");
       setFocusedIdx((prev) => (prev + 1) % cardCount);
     } else if (e.key === "ArrowLeft") {
       e.preventDefault();
       triggerHaptic("tick");
+      playTarotFoley("tick");
       setFocusedIdx((prev) => (prev - 1 + cardCount) % cardCount);
     } else if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
       triggerHaptic("pick");
+      playTarotFoley("pick");
       onPickCard(focusedIdx);
     }
   };
@@ -69,15 +86,25 @@ export function InteractiveCardFan({
     <div className="space-y-2.5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="text-[12px] text-[var(--text-muted)]">{label}</span>
-        <button
-          type="button"
-          onClick={triggerShuffle}
-          disabled={disabled || shuffling}
-          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[12px] font-medium border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:border-[#c9a66b]/60 disabled:opacity-45 transition-colors touch-manipulation"
-        >
-          <Shuffle className={`w-3.5 h-3.5 ${shuffling ? "animate-spin" : ""}`} />
-          洗牌切牌
-        </button>
+        <div className="inline-flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={handleToggleSound}
+            aria-label={soundOn ? "關閉抽牌音效" : "開啟抽牌音效"}
+            className="w-7 h-7 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:border-[#c9a66b]/60 inline-flex items-center justify-center touch-manipulation"
+          >
+            {soundOn ? <Volume2 className="w-3.5 h-3.5 text-[#c9a66b]" /> : <VolumeX className="w-3.5 h-3.5 text-[var(--text-muted)]" />}
+          </button>
+          <button
+            type="button"
+            onClick={triggerShuffle}
+            disabled={disabled || shuffling}
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[12px] font-medium border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:border-[#c9a66b]/60 disabled:opacity-45 transition-colors touch-manipulation"
+          >
+            <Shuffle className={`w-3.5 h-3.5 ${shuffling ? "animate-spin" : ""}`} />
+            洗牌
+          </button>
+        </div>
       </div>
 
       <div
@@ -122,15 +149,21 @@ export function InteractiveCardFan({
                 aria-selected={isFocused}
                 aria-label={`抽取扇形牌疊第 ${idx + 1} 張`}
                 disabled={disabled}
-                onMouseEnter={() => setFocusedIdx(idx)}
+                onMouseEnter={() => { if (focusedIdx !== idx) { triggerHaptic("tick"); playTarotFoley("tick"); } setFocusedIdx(idx); }}
                 onFocus={() => setFocusedIdx(idx)}
-                onClick={() => { triggerHaptic("pick"); onPickCard(idx); }}
+                onClick={() => { triggerHaptic("pick"); playTarotFoley("pick"); onPickCard(idx); }}
                 style={{
                   transform: reducedMotion
                     ? isFocused
                       ? "translateY(-8px)"
                       : "none"
-                    : `translateY(${arcDrop - (isFocused ? 14 : 0) + shuffleOffset}px) rotate(${
+                    : `translate3d(${
+                        idx === focusedIdx || Math.abs(idx - focusedIdx) > 1
+                          ? 0
+                          : idx < focusedIdx
+                          ? -7
+                          : 7
+                      }px, ${arcDrop - (isFocused ? 14 : 0) + shuffleOffset}px, 0) rotate(${
                         shuffling ? angle * 0.35 : angle
                       }deg)`,
                   zIndex: isFocused ? 30 : 10 + idx,

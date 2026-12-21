@@ -2,6 +2,12 @@
 
 > Active recent releases (`v12.230`–latest). Older historical releases are preserved in [`docs/archive/CHANGELOG_ARCHIVE.md`](./docs/archive/CHANGELOG_ARCHIVE.md).
 
+## [12.267.0] - 2026-12-21
+### Added & Improved
+- **程序化 Web Audio 塔羅紙牌音效（預設開啟，零外部音檔，`src/lib/audio/tarotFoley.ts`）**：內建 `tick`（滑過牌緣沙沙聲，60ms 節流）、`shuffle`（4 拍洗牌紙音）、`pick`（抽離與木質落位）與 `flip`（翻牌與青瓷泛音；大阿爾克那搭配更沉穩雙音共鳴），預設開啟並記憶於 `localStorage`。
+- **極簡音效開關與精簡文案**：於 `TarotDeckPicker.tsx` 與 `InteractiveCardFan.tsx` 工具列旁新增單一圖示靜音切換鈕（零繁複設定彈窗），並精簡提示文字為「輕移選牌」「左右滑動・輕點抽牌」「重洗」「自動抽完」「洗牌」。
+- **物理撥牌微讓位觸感**：在雙弧星軌與獨立 `/tarot-app` 扇形牌桌中，當游標／手指／方向鍵停在第 N 張牌上，相鄰牌會以純 GPU `translate3d` 微幅讓位（`±9px`／`±4px`），並整合 `DailyTarotCard.tsx` 與 `TarotSpreadTable.tsx` 翻牌音效。
+
 ## [12.266.0] - 2026-12-21
 ### Fixed & Performance
 - **根治塔羅抽牌動畫卡頓（`TarotDeckPicker.tsx`、`InteractiveCardFan.tsx`、`TarotSpreadTable.tsx`）**：

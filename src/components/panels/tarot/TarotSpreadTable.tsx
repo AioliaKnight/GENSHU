@@ -12,6 +12,7 @@ import {
   Scale,
 } from "lucide-react";
 import { getTarotArtworkPath, TAROT_CARD_BACK_IMG } from "@/lib/data/tarot78DB";
+import { playTarotFoley } from "@/lib/audio/tarotFoley";
 import type {
   TarotChoiceComparison,
   TarotClarifierCard,
@@ -180,7 +181,7 @@ export function TarotSpreadTable({
 
         <button
           type="button"
-          onClick={() => onCardClick(idx)}
+          onClick={() => { if (!isFlipped) playTarotFoley("flip", { isMajor: c.cardId.startsWith("major") || c.cardId.startsWith("m_") }); onCardClick(idx); }}
           className="w-full tarot-perspective cursor-pointer group focus:outline-none"
           aria-label={isFlipped ? `查看 ${c.name}` : `翻開第 ${c.positionIndex} 張牌`}
         >
