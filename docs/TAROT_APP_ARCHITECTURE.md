@@ -15,7 +15,8 @@ src/features/tarot/
 ├── core/                         # 純 TypeScript 引擎與資料庫出口（零 UI、零 Next.js、零 DOM 依賴）
 │   ├── index.ts                  # 統一匯出塔羅原典 DB、tarotEngine、dailyTarotEngine、tarotDecisionEngine
 │   ├── academyCurriculumDB.ts    # 圖像化逆位九式、四層解牌權重階梯、10 組雙元素、16 宮廷矩陣與提問改寫庫
-│   ├── academyQuizDB.ts          # 102 題長度平衡 11 模式認證題庫、三階公正給分與確定性洗牌
+│   ├── academyQuizDB.ts          # 132 題長度平衡 11 模式認證題庫、三階公正給分與確定性洗牌
+│   ├── tarotAffirmationShadowDB.ts # 78 張每日肯定語、正位落地行動、逆位修復與陰影覺察提問
 │   ├── achievements.ts           # 24 枚成就勳章、10 段 XP 等級、每日修煉任務與 0–100 精通指數
 │   ├── flashcardSRS.ts           # 5 箱 Leitner/SM-2 間隔記憶排程與答錯自動回流 Box 0
 │   ├── lunarRitual.ts            # 離線月相與四時辰聖殿問候運算
@@ -31,9 +32,9 @@ src/features/tarot/
 ├── views/                        # 五大 App 主頁面、學院互動實驗室與設定抽屜
 │   ├── TodayView.tsx             # 今日：每日一牌 3D 翻牌、心情反思、連續打卡、快速情境開牌與呼吸環
 │   ├── AtlasView.tsx             # 牌典：全頁式 78 張無框典藏牌、個人筆記、同數／四元素關聯牌與大小字切換
-│   ├── AcademyView.tsx           # 學院：4 分頁學習中樞、11 模式可收合測驗、思維提示與 8 維度段位考
+│   ├── AcademyView.tsx           # 學院：7 分頁學習中樞、今日太陽旬度速覽、11 模式可收合測驗與 8 維度段位考
 │   ├── ReversedNineVisualSection.tsx  # 圖像化逆位九式 180° 互動翻轉＋四層解牌權重階梯＋元素尊貴互動區
-│   ├── AcademyResourcesLab.tsx   # 提問改寫教練、本命主牌試算器、八大圖像符號庫與經典書單／開源資源
+│   ├── AcademyResourcesLab.tsx   # 提問改寫教練、本命主牌試算器、八大圖像符號庫與經典塔羅原典書單
 │   ├── FlashcardLabSection.tsx   # 3D 間隔記憶翻卡（支援順序／隨機無重複洗牌與逆位視角）
 │   ├── AchievementsSection.tsx   # 24 枚勳章殿堂、78 張熟練度熱度圖與每日任務
 │   ├── LightningQuizPanel.tsx    # 60 秒限時閃電挑戰模式
@@ -41,10 +42,8 @@ src/features/tarot/
 │   ├── JournalView.tsx           # 日誌：占卜紀錄、復盤筆記、大/小牌與逆位比例、重複顯現牌（Stalker Cards）、Markdown/JSON 匯出
 ├── components/                   # 獨立擴充互動元件
 │   ├── TarotMascotCompanion.tsx  # 三靈獸伴讀小劇場（同步主站靈獸與五分頁情境）
-│   ├── CustomSpreadStudio.tsx    # 自訂 1–7 牌位牌陣工坊（範本、持久化、抽牌與一鍵存日誌）
 │   ├── QuickYesNoOracleCard.tsx  # 是非直覺快問單牌占卜（極性印記、應期、陰影提醒）
 │   ├── PhysicalReadingLoggerPanel.tsx # 實體牌手動錄入面板（78 張搜尋、正逆位、實體牌組標籤）
-│   ├── FreeformTabletopStudio.tsx # 自由桌面直覺抽牌（逐張抽牌、一鍵抽補牌、整桌存日誌）
 │   ├── InteractiveCardFan.tsx     # 弧形扇面選牌與洗牌切牌互動元件（鍵盤支援＋降動效無障礙）
 │   ├── CardComparisonPanel.tsx    # 雙牌並列對照與四元素張力互動實驗室
 │   └── GoldenDawnDecanLab.tsx     # 36 旬度互動黃道輪盤與三牌元素尊貴實戰引擎

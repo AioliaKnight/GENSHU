@@ -1,5 +1,13 @@
 # Changelog
 
+## [v12.242] — 2026-12-21
+- **全倉內部文件架構對齊與自動化防漂移升級（`README.md`、`AGENTS.md`、`ARCHITECTURE.md`、`docs/README.md`、`docs/TAROT_APP_ARCHITECTURE.md`、`docs/AI_DEVELOPER_GUIDE.md`、`scripts/audit-architecture-sync.mjs`）**：
+  - 全面對齊典籍庫數（108 座）、塔羅學院題庫（132 題）、Skill 數量（14 套）、模組化測試套件（5 套）與 CIS v7.5 版本口徑，清除跨檔數字漂移。
+  - 重整 `docs/README.md` 第 1 節回歸純粹單一事實來源（SSOT）對照表，於第 2 節補齊 `LIVING_CHART_THEORY_AND_ARCHITECTURE.md` 與 `BRAND_VOICE_AND_TONE.md` 索引。
+  - 清理 `docs/TAROT_APP_ARCHITECTURE.md` 現行目錄樹中已刪除的 `CustomSpreadStudio.tsx` 與 `FreeformTabletopStudio.tsx`，並於 `ARCHITECTURE.md` 與 `AGENTS.md` 補入 `src/features/tarot/`、78 張靜態塔羅牌典頁與 `npm run sync:audit` 變更路由。
+  - 擴充 `scripts/audit-architecture-sync.mjs` 新增第 5 類「核心文件防漂移守衛」，防止過時數據或已刪組件回流。
+- **版本同步**：`package.json` 升版至 `12.1.232`，Service Worker 升版至 `v78`。
+
 ## [v12.241] — 2026-12-21
 - **母子站單一事實來源（SSOT）與 SEO／GEO 全站整合（`seoRoutes.ts`、`sitemap.ts`、`robots.ts`、`llms.txt`、`llms-full.txt`、`tarot-app/page.tsx`）**：
   - 於 `src/lib/seoRoutes.ts` 建立 `SITE_RELEASE_LASTMOD`、`STANDALONE_CHILD_APPS` 子應用註冊表與 `buildTarotAppJsonLd`／`buildTarotCardJsonLd` 結構化資料建構器，由 `sitemap.ts`、`robots.ts`、`llms.txt`、`llms-full.txt` 與塔羅頁面統一消費，防止日後維護與主站不同步。

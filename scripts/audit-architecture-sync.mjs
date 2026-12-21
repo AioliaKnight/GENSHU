@@ -100,6 +100,35 @@ for (const rel of [...walkDir("src/features/tarot/views"), ...walkDir("src/featu
   if (openSourceLeakRe.test(txt)) errors.push(`[POLICY] Open-source attribution leak detected in ${rel}`);
 }
 
+
+// 5. Verify Core Internal Documentation Alignment (Zero Doc-Drift)
+const coreDocsToAudit = [
+  "README.md",
+  "AGENTS.md",
+  "ARCHITECTURE.md",
+  "docs/README.md",
+  "docs/AI_DEVELOPER_GUIDE.md",
+];
+const staleDocPatterns = [
+  { re: /107 座|107 classical/, label: "stale 107 DB count (should be 108)" },
+  { re: /102 題|112 題|112q|112-question/, label: "stale Tarot quiz count (should be 132)" },
+  { re: /12 套專案工作流 Skill|12 套 Skill/, label: "stale 12 Skill count (should be 14)" },
+  { re: /4 套模組化測試/, label: "stale 4 test suites count (should be 5)" },
+];
+for (const docPath of coreDocsToAudit) {
+  const txt = readText(docPath);
+  for (const { re, label } of staleDocPatterns) {
+    if (re.test(txt)) errors.push(`[DOC-DRIFT] ${docPath} contains ${label}`);
+  }
+}
+const tarotArchDoc = readText("docs/TAROT_APP_ARCHITECTURE.md");
+if (/├── CustomSpreadStudio\.tsx|├── FreeformTabletopStudio\.tsx/.test(tarotArchDoc)) {
+  errors.push("[DOC-DRIFT] docs/TAROT_APP_ARCHITECTURE.md active directory tree still lists deleted studios");
+}
+assertIncludes("AGENTS.md", readText("AGENTS.md"), "sync:audit", "sync:audit in AGENTS.md");
+assertIncludes("docs/README.md", readText("docs/README.md"), "sync:audit", "sync:audit in docs/README.md");
+assertIncludes("docs/README.md", readText("docs/README.md"), "STANDALONE_CHILD_APPS", "STANDALONE_CHILD_APPS in docs/README.md");
+
 console.log("=== GENSHU · Parent-Child Architecture & SEO/GEO Sync Audit ===");
 if (errors.length > 0) {
   for (const err of errors) console.error(`✗ ${err}`);
@@ -109,4 +138,5 @@ console.log("✓ Unified SSOT registry (seoRoutes -> sitemap, llms.txt, llms-ful
 console.log("✓ Standalone /tarot-app canonical, OG image & JSON-LD verified");
 console.log("✓ 78-card static SEO/GEO pages + 78/78 Practice DB + 36/36 Decans verified");
 console.log("✓ Zero-Emoji & Zero Open-Source Attribution policy verified across Tarot UI");
+console.log("✓ Core internal documentation alignment (Zero Doc-Drift) verified");
 console.log("=== ARCHITECTURE SYNC AUDIT PASSED ===");
