@@ -2,6 +2,11 @@
 
 > Active recent releases (`v12.230`–latest). Older historical releases are preserved in [`docs/archive/CHANGELOG_ARCHIVE.md`](./docs/archive/CHANGELOG_ARCHIVE.md).
 
+## [12.259.0] — 2026-12-21
+- **Brand Story Page (`/brand`) Narrative & Song-Kiln CIS Gallery Enrichment**:
+  - Extended `src/lib/brand.ts` with `brandChronicle` (Three-Act origin & AI-era narrative), `kilnColorSpecimens` (6 Song-kiln pigment swatches with hex & cultural context), and `brandSanctuaries` (`GENSHU · 玄樞` flagship × `GENSHU | TAROT` standalone bridge).
+  - Enriched `BrandPageClient.tsx` with the Three-Act Brand Chronicle under `#story`, authentic `archetypeTag` + `signatureMotto` quotes on the `#companions` Mascot Trio cards, a brand-new `07 · 視覺識別與宋瓷美學` (`#cis`) section (fixing the previously missing `#cis` masthead anchor) featuring Emblem Anatomy with live Yang/Yin theme preview, the 6-swatch Song-Kiln palette gallery, Aesthetic Charter principles, and Ecosystem Sanctuaries, plus expanded `#faq` (`08 · 常見問答`, 8 questions) and CIS v7.5 `>= 11.5px` typography floor enforcement.
+
 ## [12.258.0] — 2026-12-21
 - **Brand Story Page (`/brand`) & Masthead Editorial Art Redesign**:
   - Fixed left-slot clipping collision in `SiteMasthead.tsx` (`shrink-0`) and refined `BrandPageClient.tsx` masthead into an uncluttered Song-edition gallery rail (replacing the cramped 8-item pill box and colliding gold badge with a hairline `品牌誌` subtitle and airy 2-character classical chapter anchors `起源・故事・觀點・原則・用途・靈獸・識別・問答` with gold bottom hairline indicators).

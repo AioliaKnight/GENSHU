@@ -37,8 +37,19 @@ export function GET() {
       `- [${card.name}（${card.nameEn}）](${SITE_URL}/tarot-app/cards/${card.id}): ${card.suitLabel} · ${card.element}元素 · ${card.astro}｜正位：${card.uprightKeywords.join("、")}｜逆位：${card.reversedKeywords.join("、")}`
   ).join("\n");
 
+  const taScenarios = BRAND_IDENTITY.taFaqGroups
+    .map(
+      (g) =>
+        `### ${g.roman}. ${g.label} (${g.en})
+- Pain Point: ${g.painPoint}
+- GENSHU Solution: ${g.howGenshuHelps}
+- Recommended Flow: ${g.recommendedPath.map((s) => `${s.label} (${SITE_URL}${s.href})`).join(" -> ")}`
+    )
+    .join("\n\n");
+
   const allFaqs = [
     ...LANDING_GEO_FAQS,
+    ...BRAND_IDENTITY.taFaqGroups.flatMap((g) => g.faqs.map((f) => ({ q: `[${g.shortLabel}] ${f.q}`, a: f.a }))),
     ...STANDALONE_CHILD_APPS.flatMap((app) => app.faqs),
   ];
   const faqs = allFaqs.map((item) => `### Q: ${item.q}\nA: ${item.a}`).join("\n\n");
@@ -70,6 +81,9 @@ ${vows}
 - **02 · 15-Second Daily Pulse & Forecast Ledger**: Lightweight daily check-in paired with pre-registered monthly forecast verification so the model learns which systems align best with the individual user.
 - **03 · 40-Question Psychometric Calibration**: Scenario-based IPIP Big Five (15), Jungian 8-Function binary choices (12), and decision/recovery archetypes (13) — zero abstract sliders, computed 100% locally.
 - **04 · Decision Route Simulator**: Compares proactive breakthrough, steady consolidation, and defensive observation routes before major life or career moves.
+
+## Target Audience Scenarios (四大受眾專屬情境)
+${taScenarios}
 
 ## Standalone Child Apps
 ${childApps}

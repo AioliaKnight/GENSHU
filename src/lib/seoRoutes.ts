@@ -538,6 +538,16 @@ export function buildRouteJsonLd(tab: TabKey): Record<string, unknown> {
 /** Generate Schema.org AboutPage + DefinedTermSet + BreadcrumbList JSON-LD for "/brand" */
 export function buildBrandJsonLd(): Record<string, unknown> {
   const fullUrl = `${SITE_URL}/brand`;
+  const taFaqs = BRAND_IDENTITY.taFaqGroups.flatMap((group) =>
+    group.faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.q,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.a,
+      },
+    }))
+  );
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -545,10 +555,21 @@ export function buildBrandJsonLd(): Record<string, unknown> {
         "@type": "AboutPage",
         "@id": `${fullUrl}#about`,
         url: fullUrl,
-        name: `品牌介紹｜${SITE_BRAND}`,
+        name: `品牌介紹與常見問答｜${SITE_BRAND}`,
         description: `${BRAND_IDENTITY.brandStory.headline} ${BRAND_IDENTITY.brandStory.subheadline}`,
         inLanguage: "zh-Hant",
         isPartOf: { "@id": `${SITE_URL}#website` },
+        audience: BRAND_IDENTITY.taFaqGroups.map((group) => ({
+          "@type": "Audience",
+          audienceType: group.label,
+          description: `${group.painPoint} ${group.howGenshuHelps}`,
+        })),
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${fullUrl}#faq`,
+        inLanguage: "zh-Hant",
+        mainEntity: taFaqs,
       },
       {
         "@type": "DefinedTermSet",
@@ -565,7 +586,7 @@ export function buildBrandJsonLd(): Record<string, unknown> {
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: SITE_BRAND, item: SITE_URL },
-          { "@type": "ListItem", position: 2, name: "品牌介紹", item: fullUrl },
+          { "@type": "ListItem", position: 2, name: "品牌介紹與常見問答", item: fullUrl },
         ],
       },
     ],

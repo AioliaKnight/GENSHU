@@ -61,6 +61,56 @@ export interface BrandMoatItem {
   summary: string;
 }
 
+export interface BrandChronicleAct {
+  numeral: string;
+  phase: string;
+  title: string;
+  en: string;
+  narrative: string;
+  milestone: string;
+}
+
+export interface KilnColorSpecimen {
+  nameZh: string;
+  nameEn: string;
+  hex: string;
+  kilnOrigin: string;
+  usage: string;
+  isDarkSwatch?: boolean;
+}
+
+export interface BrandTaFaqItem {
+  q: string;
+  a: string;
+  intentTag: string;
+}
+
+export interface BrandTaJourneyStep {
+  label: string;
+  href: string;
+}
+
+export interface BrandTaFaqGroup {
+  id: "career" | "relationship" | "learner" | "practitioner";
+  roman: string;
+  label: string;
+  shortLabel: string;
+  en: string;
+  painPoint: string;
+  howGenshuHelps: string;
+  recommendedPath: readonly BrandTaJourneyStep[];
+  faqs: readonly BrandTaFaqItem[];
+}
+
+export interface BrandSanctuaryItem {
+  id: string;
+  badge: string;
+  name: string;
+  href: string;
+  tagline: string;
+  description: string;
+}
+
 export interface AestheticPrinciple {
   code: string;
   title: string;
@@ -400,6 +450,251 @@ export const BRAND_IDENTITY = {
       promise: "免註冊即可體驗，無干擾彈窗，所有生辰與日誌預設只留存在你的個人裝置裡，隨時可帶走或清空。",
     },
   ] as BrandVowItem[],
+  taFaqGroups: [
+    {
+      id: "career",
+      roman: "I",
+      label: "轉職・決策・自我覺察者",
+      shortLabel: "轉職與人生決策",
+      en: "Career & Life Crossroads",
+      painPoint: "站在換跑道、創業或低潮的十字路口，不想被宿命標籤嚇到，只想知道此刻適合主動衝刺，還是留白蓄力。",
+      howGenshuHelps: "以真太陽時十脈總覽先看清天賦底牌，再對照 45 年運勢曲線與活盤實驗室的 30 天節奏，把決定權穩穩留在自己手裡。",
+      recommendedPath: [
+        { label: "原廠總論", href: "/overview" },
+        { label: "45 年運勢 K 線", href: "/kline" },
+        { label: "活盤實驗室", href: "/living-chart" },
+      ],
+      faqs: [
+        {
+          intentTag: "零基礎入門",
+          q: "完全不懂八字、紫微或星盤，第一次打開玄樞該從哪裡看起？",
+          a: "直接輸入出生日期與出生地後，先從「原廠總論」與白話導讀開始即可。玄樞已把艱澀古文與星象術語轉譯成現代生活語言，第一頁就能看懂你的性格優勢、近期順逆節奏與三個具體的行動建議，不需要任何命理基礎。",
+        },
+        {
+          intentTag: "轉職與時機",
+          q: "正在猶豫該換工作、創業還是先留原職，玄樞怎麼幫我判斷時機？",
+          a: "建議先看「45 年運勢 K 線」掌握所處大運與流年屬於順風推進或低檔打底，再打開「活盤實驗室」比較主動突破、穩健累積與保守觀察三種路線的張力變化，協助你在對的季節做對的佈局。",
+        },
+        {
+          intentTag: "不確定時辰",
+          q: "如果我不確定確切出生時間（時辰），排盤結果還能參考嗎？",
+          a: "可以。排盤表單支援勾選「不確定時辰」，系統會自動把分析重心移往不受時辰影響的年柱、月柱、日柱與行星落座，並清楚標示跨時辰的差異範圍，不必為了猜測時辰而焦慮。",
+        },
+        {
+          intentTag: "面對低潮與化忌",
+          q: "看到流年低點、化忌或行星逆行時容易緊張，玄樞如何解讀逆風期？",
+          a: "玄樞將所有起伏視為階段氣候提醒。逆風期代表適合修補底盤、調整合作邊界與保護精力，每個風險提醒都會搭配可執行的日常緩衝做法，幫助你安心度過整理期。",
+        },
+      ],
+    },
+    {
+      id: "relationship",
+      roman: "II",
+      label: "感情・合盤・關係經營者",
+      shortLabel: "感情與雙人合盤",
+      en: "Love & Relationship Clarity",
+      painPoint: "想知道和伴侶、曖昧對象或事業夥伴真正合不合，為什麼兩人明明在意彼此，卻總在同一個溝通點反覆卡關。",
+      howGenshuHelps: "透過八字五行互補、紫微四化互飛與西洋比較盤三脈同頁合參，加上每日塔羅覺察與個人化擇吉，把摩擦翻譯成彼此理解的語言。",
+      recommendedPath: [
+        { label: "三脈雙人合盤", href: "/compat" },
+        { label: "GENSHU | TAROT", href: "/tarot-app" },
+        { label: "專屬擇吉", href: "/timing" },
+      ],
+      faqs: [
+        {
+          intentTag: "三脈雙人合盤",
+          q: "玄樞的雙人合盤只看星座或生肖嗎？怎麼判斷兩個人真正合不合？",
+          a: "玄樞同時整合東方八字五行互補、紫微斗數四化互飛（誰容易牽動誰的情緒與資源）與西洋占星比較盤相位，從價值觀、溝通步調、情感安全感與長期磨合四個維度立體對照，遠比單看星座或生肖更貼近真實相處。",
+        },
+        {
+          intentTag: "關係磨合指南",
+          q: "如果合盤分數不算高，代表兩個人不適合在一起嗎？",
+          a: "合盤分數高低呈現的是相處阻力的大小，高分代表天然順手，中低分則提醒兩人需要更明確的溝通協議與相處邊界。玄樞會直接標出彼此最容易踩雷的互動習慣與化解建議，讓關係有跡可循。",
+        },
+        {
+          intentTag: "感情與簽約擇吉",
+          q: "想替求婚、登記結婚、搬家或合作簽約挑個順心的好日子，該怎麼用？",
+          a: "打開「專屬擇吉」輸入你的生辰，系統會結合傳統黃曆建除十二神、個人八字喜忌與星象節奏，篩選出未來 7 到 30 天內真正契合你個人命盤的良辰吉日，避開泛用農民曆與個人相沖的盲區。",
+        },
+        {
+          intentTag: "深夜靜心抽牌",
+          q: "深夜心情混亂、只想安靜釐清一段關係當下的訊號，適合用哪個功能？",
+          a: "可切換至柔和的「陰・松煙墨硯」主題並進入 GENSHU | TAROT（/tarot-app），搭配療癒聲景進行人際關係牌陣或單牌是非直覺占卜，協助你在安靜無干擾的空間裡聽見內心真正的需求。",
+        },
+      ],
+    },
+    {
+      id: "learner",
+      roman: "III",
+      label: "命理自學者・塔羅修習者",
+      shortLabel: "典籍與塔羅自學",
+      en: "Metaphysics & Tarot Learners",
+      painPoint: "想系統化讀懂八字、紫微、易經或偉特塔羅，但網路教學零散矛盾、古籍生硬難啃，AI 聊天又常把干支與牌義張冠李戴。",
+      howGenshuHelps: "所有排盤採離線天文公式實算並附上原典出處；獨立塔羅子館內建 132 題分級題庫、逆位九式與 36 旬度輪盤，邊查邊練自然內化。",
+      recommendedPath: [
+        { label: "十脈交叉驗證", href: "/cross" },
+        { label: "塔羅學院", href: "/tarot-app?tab=academy" },
+        { label: "公開知識圖譜", href: "/wiki" },
+      ],
+      faqs: [
+        {
+          intentTag: "與一般 AI 差異",
+          q: "玄樞的排盤和直接問 ChatGPT 或一般 AI 聊天機器人有什麼不同？",
+          a: "一般語言模型容易算錯干支、節氣交節與行星度數；玄樞底層 100% 由天文星曆與曆法公式即時實算，相同生辰永遠零誤差一致，並支援一鍵匯出結構化命盤，讓你帶著精準座標與任何 AI 深度對話。",
+        },
+        {
+          intentTag: "東西交叉驗證",
+          q: "為什麼要同時學東方（八字／紫微）與西方（星盤／人類圖）？兩邊結論不同怎麼辦？",
+          a: "東方系統長於觀察外在環境與流年風向，西方系統善於描繪內在需求與心理步調。當十脈交叉驗證出現一致處，能幫你篤定核心特質；出現分歧時，往往正好揭示外在機會與內心步調的時間差。",
+        },
+        {
+          intentTag: "塔羅系統學習",
+          q: "想從零學好 78 張偉特塔羅與逆位解讀，GENSHU | TAROT 提供哪些練習？",
+          a: "獨立塔羅子館（/tarot-app）完整收錄 78 張無框重繪牌典、圖像化「逆位解讀九式」、黃金黎明 36 旬度輪盤、5 箱間隔記憶翻卡與 132 題 11 模式認證題庫，免聯網即可隨時自學複習。",
+        },
+        {
+          intentTag: "原典出處查詢",
+          q: "書上常看到的窮通寶鑑、滴天髓、周易十翼或紫微古賦，玄樞查得到依據嗎？",
+          a: `玄樞內建 ${KB_MANIFEST.dbFileCount} 座經過稽核的東西方離線典籍與敘事資料庫，涵蓋窮通寶鑑 120 調候、三命通會 120 日時、紫微 48 飛星四化與周易 64 卦 384 爻辭，每段關鍵解析皆標明出處與白話對照。`,
+        },
+      ],
+    },
+    {
+      id: "practitioner",
+      roman: "IV",
+      label: "命理顧問・命名・隱私重視者",
+      shortLabel: "顧問工作台與隱私",
+      en: "Advisors, Naming & Privacy",
+      painPoint: "專業諮詢需要跨系統零誤差排盤、多組客戶檔案整理與結構化命書匯出，同時對個人與客戶生辰隱私有最高標準要求。",
+      howGenshuHelps: "免註冊即可離線建立本機命造金庫，選用加密雲端同步與衝突自動合併，並提供 13,073 康熙正字命名工坊與可攜式結構化命書匯出。",
+      recommendedPath: [
+        { label: "APP 書房工作台", href: "/home" },
+        { label: "康熙五格命名", href: "/naming" },
+        { label: "典籍與匯出工具", href: "/tools" },
+      ],
+      faqs: [
+        {
+          intentTag: "顧問與命書匯出",
+          q: "專業命理師或生涯諮詢師如何用玄樞管理多位客戶命盤並匯出命書？",
+          a: "書房內建本機多組命造金庫與客戶備註功能，可一鍵切換不同命造並保留排盤快取；同時提供結構化 Markdown／JSON 命書匯出與列印友善版面，把繁瑣換算交給系統，把時間留給現場深度對話。",
+        },
+        {
+          intentTag: "新生兒與公司命名",
+          q: "想替新生兒取名或為新創公司命名，玄樞的姓名學計算基準是什麼？",
+          a: "命名工坊內建 13,073 字康熙正字筆畫與 13,040 字聲調韻律庫，嚴格區分「字義五行」與「五格數理五行」雙軸，並針對字數與高分膨脹進行校準，同步支援個人命名與企業品牌命名評估。",
+        },
+        {
+          intentTag: "隱私與資料主權",
+          q: "我的生日、伴侶與客戶資料會被上傳、販售或拿去訓練 AI 嗎？",
+          a: "完全不會。玄樞採本機優先架構，免註冊即可使用，所有命造與占卜日誌預設只留存在你自己的裝置；若啟用選用雲端同步，資料受帳號專屬列級安全（RLS）隔離保護，隨時可完整匯出或一鍵永久刪除。",
+        },
+        {
+          intentTag: "宋瓷美學與離線體驗",
+          q: "為什麼玄樞堅持宋瓷素宣與松煙墨硯純平面介面，且支援離線 PWA 使用？",
+          a: "長篇命書與自我覺察需要平靜的視覺環境。玄樞取法北宋汝窯天青與紙本書籍秩序，去除干擾式彈窗與刺眼陰影，並完整支援 PWA 離線快取，讓你在飛航模式或深夜片刻都能零延遲靜心開卷。",
+        },
+      ],
+    },
+  ] as readonly BrandTaFaqGroup[],
+  brandChronicle: [
+    {
+      numeral: "壹",
+      phase: "起心動念 · 破霧",
+      title: "從混亂的命理網頁裡，騰出一張安靜的書桌",
+      en: "Act I · Clearing the Fog",
+      narrative:
+        "多數人第一次接觸命理，往往伴隨著高飽和度的廣告、令人心慌的凶煞紅字，以及互不相通的門派術語。我們想留住千年典籍裡真正撫慰人心的洞察，同時徹底拿掉焦慮與喧囂，讓讀盤回到像翻開一本宋版好書般的寧靜。",
+      milestone: "確立 CIS 零陰影素宣／墨硯雙境與白話轉譯原則",
+    },
+    {
+      numeral: "貳",
+      phase: "底層築基 · 並觀",
+      title: "以天文星曆實算為骨，讓東西十脈同席對談",
+      en: "Act II · Astronomical Backbone",
+      narrative:
+        "拒絕把命運交給容易產生幻覺的隨機生成。我們從真太陽時、節氣交節與行星星曆做起，將八字、紫微、易經、奇門、六壬與西洋星盤、人類圖、基因天命、卡巴拉、塔羅盧恩收束在同一套離線實算引擎裡，彼此校準、互相印證。",
+      milestone: `累積 ${KB_MANIFEST.dbFileCount} 座離線原典與實戰敘事資料庫`,
+    },
+    {
+      numeral: "參",
+      phase: "當代演化 · 活盤",
+      title: "讓靜態本命隨日常呼吸，走向 AI 世代的新命理學",
+      en: "Act III · Living Metaphysics",
+      narrative:
+        "人生從來不會停在出生那一刻。透過「活盤實驗室」的日常體感紀錄與微校準，先天命盤得以與你的後天成長、選擇與環境節奏持續對話；並進一步延伸出純淨專注的獨立塔羅子館，陪你在日常片刻隨時定心。",
+      milestone: "旗艦 20 卷書房 × 獨立子館 GENSHU | TAROT 雙軌共行",
+    },
+  ] as BrandChronicleAct[],
+  kilnColorSpecimens: [
+    {
+      nameZh: "汝窯天青",
+      nameEn: "Ru Celadon",
+      hex: "#2F5D56",
+      kilnOrigin: "雨過天青雲破處",
+      usage: "品牌主印、核心行動鍵與書房精神底韻",
+      isDarkSwatch: true,
+    },
+    {
+      nameZh: "古宣素紙",
+      nameEn: "Xuan Paper",
+      hex: "#F4F1EA",
+      kilnOrigin: "陽境 · 日間閱讀底宣",
+      usage: "低藍光溫潤米白，長時間讀盤雙眼仍感舒展",
+      isDarkSwatch: false,
+    },
+    {
+      nameZh: "松煙墨硯",
+      nameEn: "Pine Soot Ink",
+      hex: "#171513",
+      kilnOrigin: "陰境 · 深夜靜思底墨",
+      usage: "微暖深褐墨色，避開生硬純黑，夜讀柔和不刺眼",
+      isDarkSwatch: true,
+    },
+    {
+      nameZh: "古茶鎏金",
+      nameEn: "Aged Tea Gold",
+      hex: "#A8844C",
+      kilnOrigin: "金繕與渾天儀刻線",
+      usage: "章節編號、經緯細線與典藏標記，克制而有份量",
+      isDarkSwatch: true,
+    },
+    {
+      nameZh: "硃砂印泥",
+      nameEn: "Cinnabar Seal",
+      hex: "#B03A2E",
+      kilnOrigin: "藏書落款與樞眼點睛",
+      usage: "僅用於印記、關鍵轉折提示與重點落款，點到為止",
+      isDarkSwatch: true,
+    },
+    {
+      nameZh: "官窯花青",
+      nameEn: "Guan Indigo",
+      hex: "#284664",
+      kilnOrigin: "星夜深靛 · 塔羅子館",
+      usage: "GENSHU | TAROT 獨立聖殿主色，沉靜如子夜星穹",
+      isDarkSwatch: true,
+    },
+  ] as KilnColorSpecimen[],
+  brandSanctuaries: [
+    {
+      id: "flagship",
+      badge: "FLAGSHIP · 20 卷旗艦書房",
+      name: "GENSHU · 玄樞",
+      href: "/home",
+      tagline: "東西十脈交叉驗證 × 45 年運勢曲線 × 活盤實驗室",
+      description:
+        "完整收錄八字、紫微、易經、奇門、六壬、星盤、人類圖、卡巴拉、盧恩與造物工坊，適合深度認識自己與規劃長線節奏。",
+    },
+    {
+      id: "tarot",
+      badge: "STANDALONE · 獨立塔羅聖殿",
+      name: "GENSHU | TAROT",
+      href: "/tarot-app",
+      tagline: "78 張無框典藏偉特牌 × 每日靜心抽牌 × 132 題塔羅學院",
+      description:
+        "專為直覺占卜與系統化學習打造的純淨獨立子館，支援 100% 離線抽牌、療癒聲景、黃金黎明 36 旬度與個人塔羅日誌。",
+    },
+  ] as BrandSanctuaryItem[],
   aestheticCharter: {
     eyebrow: "設計語言",
     title: "為長文閱讀而生的宋瓷介面",
