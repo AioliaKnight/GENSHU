@@ -13,6 +13,17 @@ export async function proxy(request: NextRequest) {
     return NextResponse.next({ request });
   }
 
+  // If Supabase fell back to Site URL (`/?code=...`) after OAuth, forward cleanly
+  // to `/auth/callback` so PKCE exchange completes and returns to the originating app (e.g. `/tarot-app`).
+  if (
+    request.nextUrl.pathname === "/" &&
+    (request.nextUrl.searchParams.has("code") || request.nextUrl.searchParams.has("token_hash"))
+  ) {
+    const cbUrl = request.nextUrl.clone();
+    cbUrl.pathname = "/auth/callback";
+    return NextResponse.redirect(cbUrl, { status: 302 });
+  }
+
   const cfg = getSupabasePublicConfig();
   if (!cfg) {
     return NextResponse.next({ request });

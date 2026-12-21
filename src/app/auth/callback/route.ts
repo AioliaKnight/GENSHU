@@ -27,8 +27,25 @@ export async function GET(request: NextRequest) {
   const oauthError = searchParams.get("error");
   const oauthErrorCode = searchParams.get("error_code") || "";
   const oauthErrorDesc = searchParams.get("error_description") || "";
-  const rawNext = searchParams.get("next") || "/overview";
+  const rawCookieNext = request.cookies.get("genshu_auth_return_to")?.value;
+  let decodedCookieNext: string | undefined;
+  if (rawCookieNext) {
+    try {
+      decodedCookieNext = decodeURIComponent(rawCookieNext);
+    } catch {
+      decodedCookieNext = rawCookieNext;
+    }
+  }
+  const rawNext = searchParams.get("next") || decodedCookieNext || "/overview";
   const safeNext = sanitizeReturnTo(rawNext);
+  const clearReturnCookie = (res: NextResponse) => {
+    res.cookies.set("genshu_auth_return_to", "", {
+      path: "/",
+      maxAge: 0,
+      sameSite: "lax",
+    });
+    return res;
+  };
 
   const forwardedHost = request.headers.get("x-forwarded-host");
   const isLocal = process.env.NODE_ENV === "development";
@@ -49,14 +66,14 @@ export async function GET(request: NextRequest) {
     }
     const cancelRes = NextResponse.redirect(cancelled.toString(), { status: 302 });
     cancelRes.headers.set("Cache-Control", "no-store");
-    return cancelRes;
+    return clearReturnCookie(cancelRes);
   }
 
   const cfg = getSupabasePublicConfig();
   let errorReason = "supabase_callback_failed";
 
   if (cfg) {
-    const response = NextResponse.redirect(destUrl, { status: 302 });
+    const response = clearReturnCookie(NextResponse.redirect(destUrl, { status: 302 }));
     response.headers.set("Cache-Control", "no-store");
 
     const supabase = createServerClient(cfg.url, cfg.publishableKey, {
@@ -116,5 +133,5 @@ export async function GET(request: NextRequest) {
   }
   const errRes = NextResponse.redirect(fallback.toString(), { status: 302 });
   errRes.headers.set("Cache-Control", "no-store");
-  return errRes;
+  return clearReturnCookie(errRes);
 }

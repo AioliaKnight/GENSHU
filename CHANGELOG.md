@@ -1,5 +1,12 @@
 # Changelog
 
+## [v12.237] — 2026-12-21
+- **修正塔羅子 APP 登入後誤跳回主站的問題（`authActions.ts`、`auth/callback/route.ts`、`AccountCloudDialog.tsx`、`proxy.ts`）**：
+  - OAuth 登入改採精準 `/auth/callback`（不夾帶易被 Supabase Redirect URL allowlist 濾除的 `?next=` 參數），改以短期 `SameSite=Lax` Cookie（`genshu_auth_return_to`）保存完整來源路徑與查詢參數（如 `/tarot-app?from=genshu`），並於 `/auth/callback` 讀取還原後立即清除。
+  - `AccountCloudDialog.tsx` 補齊保留 `window.location.search`，避免 `/tarot-app?from=genshu` 遺失母子站脈絡；`proxy.ts` 新增根路徑 `/?code=` 自動轉送 `/auth/callback` 防護，杜絕 Site URL 回退跳回主頁。
+- **依賴精簡（`package.json`）**：移除未實際引用的 `@vercel/otel` 與 `@opentelemetry/api-logs`，僅保留 `src/app/api/mcp/route.ts` 實際使用的 `@opentelemetry/api`。
+- **版本同步**：`package.json` 升版至 `12.1.227`，Service Worker 升版至 `v73`。
+
 ## [v12.236] — 2026-12-21
 - **頂部導航欄 UI/UX 重構（`src/features/tarot/app/TarotAppShell.tsx`）**：
   - 徹底修復桌面／筆電寬度下中央五分頁（今日／占卜／牌典／學院／日誌）因空間擠壓導致文字直排折行並撐出頂欄邊界的問題：全分頁補齊 `whitespace-nowrap shrink-0`、調整頂欄高度為 `60px`，並於 `lg:` 以上改採三欄網格（`grid-cols-[1fr_auto_1fr]`）讓主導覽膠囊永遠精準置中。

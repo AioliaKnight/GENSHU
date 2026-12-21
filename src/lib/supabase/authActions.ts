@@ -115,11 +115,24 @@ function sanitizeNextPath(raw?: string): string {
   }
 }
 
-function buildAuthCallbackUrl(returnTo?: string): string {
+const AUTH_RETURN_TO_COOKIE = "genshu_auth_return_to";
+
+function persistAuthReturnToCookie(nextPath: string): void {
+  if (typeof document === "undefined" || typeof window === "undefined") return;
+  const secureAttr = window.location.protocol === "https:" ? "; Secure" : "";
+  document.cookie = `${AUTH_RETURN_TO_COOKIE}=${encodeURIComponent(
+    nextPath
+  )}; Path=/; Max-Age=600; SameSite=Lax${secureAttr}`;
+}
+
+function buildAuthCallbackUrl(returnTo?: string, includeQueryNext = true): string {
   if (typeof window === "undefined") return "/auth/callback";
   const nextPath = sanitizeNextPath(returnTo);
+  persistAuthReturnToCookie(nextPath);
   const url = new URL("/auth/callback", window.location.origin);
-  url.searchParams.set("next", nextPath);
+  if (includeQueryNext) {
+    url.searchParams.set("next", nextPath);
+  }
   return url.toString();
 }
 
@@ -131,10 +144,12 @@ export async function signInWithSupabaseOAuth(
   if (!supabase) {
     return { ok: false, error: "Supabase 尚未設定，無法啟動登入。" };
   }
+  // Use exact `/auth/callback` without query params so Supabase Redirect URL allowlists
+  // never strip `?next=` or fall back to Site URL; return path is carried via SameSite=Lax cookie.
   const { error } = await supabase.auth.signInWithOAuth({
     provider,
     options: {
-      redirectTo: buildAuthCallbackUrl(returnTo),
+      redirectTo: buildAuthCallbackUrl(returnTo, false),
     },
   });
   if (error) {
@@ -158,7 +173,7 @@ export async function signInWithSupabaseMagicLink(
   const { error } = await supabase.auth.signInWithOtp({
     email: trimmed,
     options: {
-      emailRedirectTo: buildAuthCallbackUrl(returnTo),
+      emailRedirectTo: buildAuthCallbackUrl(returnTo, true),
     },
   });
   if (error) {

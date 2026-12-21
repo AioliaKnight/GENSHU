@@ -169,7 +169,7 @@ export function AccountCloudDialog({
 
   const handleGoogleSignIn = async () => {
     const returnTo =
-      typeof window !== "undefined" ? window.location.pathname || "/overview" : "/overview";
+      typeof window !== "undefined" ? `${window.location.pathname}${window.location.search}` || "/overview" : "/overview";
     if (supabaseReady) {
       setBusyAction("oauth");
       const liveProviders =
@@ -191,7 +191,7 @@ export function AccountCloudDialog({
 
   const handleAppleSignIn = async () => {
     const returnTo =
-      typeof window !== "undefined" ? window.location.pathname || "/overview" : "/overview";
+      typeof window !== "undefined" ? `${window.location.pathname}${window.location.search}` || "/overview" : "/overview";
     setBusyAction("oauth");
     const res = await signInWithSupabaseOAuth("apple", returnTo);
     if (!res.ok) {
@@ -203,7 +203,7 @@ export function AccountCloudDialog({
   const handleMagicLinkSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const returnTo =
-      typeof window !== "undefined" ? window.location.pathname || "/overview" : "/overview";
+      typeof window !== "undefined" ? `${window.location.pathname}${window.location.search}` || "/overview" : "/overview";
     setBusyAction("magic");
     const res = await signInWithSupabaseMagicLink(emailInput, returnTo);
     setBusyAction(null);

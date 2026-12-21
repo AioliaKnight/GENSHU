@@ -197,3 +197,4 @@ export default config;
 - **v12.228 (SW v64)**: 整合玄樞三靈獸伴讀組件 `TarotMascotCompanion.tsx` 至獨立版 `TarotAppShell.tsx`，新增 3 張塔羅專屬動作圖檔並完成全部 57 張 `public/mascot/*.png` 零閒置掛接。
 - **v12.235（DB / Atlas / Academy / Quiz 全面擴充）**：新增 `tarotAffirmationShadowDB.ts`（78/78 肯定語、正逆行動、陰影提問）；`AtlasView` 整合實踐卡、36 旬度 Book T 脈絡卡與日誌連動「歷史遇見時間軸」；`academyQuizDB.ts` 擴充至 132 題手寫題庫；`AcademyView` 修正 7 分頁網格並新增「今日太陽旬度」速覽條；`JournalView` 新增 CSV 匯出、`CustomSpreadStudio` 新增自訂牌陣 JSON 匯出／匯入。
 - **v12.236（頂部導航欄 UI/UX 重構）**：`TarotAppShell.tsx` 桌面端改採 `lg:grid-cols-[1fr_auto_1fr]` 精準置中主導覽、`whitespace-nowrap shrink-0` 杜絕分頁直排折行，右側收斂為統一工具膠囊＋登入主按鈕。
+- **v12.237（精簡依賴＋子 APP 登入精準回跳）**：移除未用 `@vercel/otel`／`@opentelemetry/api-logs`；Supabase OAuth 改採 `genshu_auth_return_to` Cookie＋精準 `/auth/callback`＋`proxy.ts` `/?code=` 防護，確保於 `/tarot-app` 登入後原路返回不跳回主站。
