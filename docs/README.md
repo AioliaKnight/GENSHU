@@ -67,6 +67,7 @@
 | [`docs/APP_STORE_COMPLIANCE.md`](./APP_STORE_COMPLIANCE.md) | `[STABLE]` | **雙平台 App 上線合規規範書**：`/privacy`・`/terms`・`/support`、隱私標籤、Apple 5.1.1(v) 與廣告安全詞庫 |
 | [`docs/PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md`](./PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md) | `[AUTO]`+`[STABLE]` | **全平台帳號、金流與台灣營運規劃**：頂部系統基準自動同步；涵蓋 Supabase、金流與營運落地 |
 | [`docs/BUSINESS_BLUEPRINT.md`](./BUSINESS_BLUEPRINT.md) | `[AUTO]`+`[STABLE]` | **完整商業藍圖與募資計畫書**：頂部對應基準自動同步；涵蓋市場規模、競品、定價與 2026–2029 路線圖 |
+| [`docs/AI_SHORT_VIDEO_BLUEPRINT.md`](./AI_SHORT_VIDEO_BLUEPRINT.md) | `[STABLE]` | **AI 短影音結合命理應用藍圖**：策展短影音定位、內容支柱、判詞身分證生產管線、平台漏斗、個人化影音與 MVP 里程碑 |
 | [`docs/PITCH_DECK_SCRIPT.md`](./PITCH_DECK_SCRIPT.md) | `[STABLE]` | **12 頁投資人募資簡報講稿**：搭配 [`public/pitch/index.html`](../public/pitch/index.html) 使用 |
 | [`README.md`](../README.md) | `[AUTO]`+`[LIVING]` | **專案對外首頁總覽**：版本與即時規模自動同步；涵蓋產品導覽、技術棧、本機安裝與 Vercel 部署 |
 
