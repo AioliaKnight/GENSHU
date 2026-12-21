@@ -98,13 +98,13 @@ export function TarotCardInspector({
                   isReversed: activeCard.isReversed,
                 })
               }
-              className="w-44 md:w-full max-w-[208px] aspect-[2/3] rounded-xl overflow-hidden bg-[#0e0d0b] relative group cursor-pointer focus:outline-none"
+              className="w-44 md:w-full max-w-[208px] aspect-[100/171] rounded-xl overflow-hidden bg-[#0e0d0b] relative group cursor-pointer focus:outline-none"
               title="點擊放大鑑賞原畫"
             >
               <img
                 src={getTarotArtworkPath(activeCard.cardId)}
                 alt={activeCard.name}
-                className={`w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 ${
+                className={`w-full h-full object-contain group-hover:scale-105 transition-transform duration-300 ${
                   activeCard.isReversed ? "rotate-180" : ""
                 }`} loading="lazy" decoding="async" />
               <div className="absolute top-2 right-2 p-1.5 rounded-full bg-black/60 text-[#ece7de] opacity-85 group-hover:opacity-100">

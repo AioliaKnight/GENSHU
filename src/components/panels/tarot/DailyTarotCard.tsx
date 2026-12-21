@@ -186,7 +186,7 @@ export function DailyTarotCard({
               </div>
               {/* Front Face Preview During Flip */}
               <div
-                className="absolute inset-0 rounded-xl overflow-hidden bg-[#151412] ring-1 ring-[#c9a66b]/45"
+                className="absolute inset-0 rounded-xl overflow-hidden bg-[#0e0d0b] ring-1 ring-[#c9a66b]/45"
                 style={{
                   backfaceVisibility: "hidden",
                   transform: "rotateY(180deg)",
@@ -195,7 +195,7 @@ export function DailyTarotCard({
                 <img
                   src={getTarotArtworkPath(reading.card.id)}
                   alt={reading.card.name}
-                  className={`w-full h-full object-cover ${isReversed ? "rotate-180" : ""}`}
+                  className={`w-full h-full object-contain ${isReversed ? "rotate-180" : ""}`}
                 />
               </div>
             </div>
@@ -228,7 +228,7 @@ export function DailyTarotCard({
                 type="button"
                 onClick={() => onInspectCard?.(reading.card.id)}
                 disabled={!onInspectCard}
-                className={`w-full aspect-[2/3] rounded-xl overflow-hidden bg-[#0e0d0b] ${
+                className={`w-full aspect-[100/171] rounded-xl overflow-hidden bg-[#0e0d0b] ${
                   onInspectCard ? "cursor-pointer touch-manipulation" : "cursor-default"
                 }`}
                 aria-label={onInspectCard ? `在牌典查看 ${reading.card.name}` : reading.card.name}
@@ -236,7 +236,7 @@ export function DailyTarotCard({
                 <img
                   src={getTarotArtworkPath(reading.card.id)}
                   alt={reading.card.name}
-                  className={`w-full h-full object-cover transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  className={`w-full h-full object-contain transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                     isReversed ? "rotate-180" : ""
                   }`}
                   loading="lazy"

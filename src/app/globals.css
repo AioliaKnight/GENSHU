@@ -1437,7 +1437,7 @@ a.tag-slip:hover {
 .tarot-flip-inner {
   position: relative;
   width: 100%;
-  aspect-ratio: 2 / 3;
+  aspect-ratio: 100 / 171;
   transform-style: preserve-3d;
   transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
   will-change: transform;

@@ -200,7 +200,7 @@ export default async function TarotCardEncyclopediaPage({
               <img
                 src={getTarotArtworkPath(card.id)}
                 alt={`${card.name} (${card.nameEn}) 1909 偉特塔羅牌面`}
-                className="w-full aspect-[2/3] object-cover"
+                className="w-full aspect-[100/171] object-contain bg-[#0e0d0b]"
               />
             </div>
 
@@ -431,7 +431,7 @@ export default async function TarotCardEncyclopediaPage({
                     <img
                       src={getTarotArtworkPath(rel.id)}
                       alt={rel.name}
-                      className="w-11 aspect-[2/3] rounded-md object-cover bg-[#0e0d0b] shrink-0"
+                      className="w-11 aspect-[100/171] rounded-md object-contain bg-[#0e0d0b] shrink-0"
                     />
                     <div className="min-w-0">
                       <div className="text-[13.5px] font-semibold text-[var(--text-main)] truncate">

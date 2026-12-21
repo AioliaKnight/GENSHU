@@ -217,7 +217,7 @@ export function TarotSpreadTable({
                 loading="eager"
                 decoding="async"
                 draggable={false}
-                className={`w-full h-full object-cover transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                className={`w-full h-full object-contain transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                   c.isReversed ? "rotate-180" : ""
                 }`}
               />
@@ -373,7 +373,7 @@ export function TarotSpreadTable({
               type="button"
               onClick={() => onDrawClarifier()}
               aria-label="從剩餘牌堆抽補牌"
-              className="w-full aspect-[2/3] rounded-2xl border-2 border-dashed border-[var(--accent-gold)]/85 hover:border-[var(--accent-cinnabar)] bg-[var(--accent-gold-bg)]/45 hover:bg-[var(--accent-gold-bg)]/80 transition-all flex flex-col items-center justify-center gap-2 px-2.5 py-4 cursor-pointer group active:scale-[0.97]"
+              className="w-full aspect-[100/171] rounded-2xl border-2 border-dashed border-[var(--accent-gold)]/85 hover:border-[var(--accent-cinnabar)] bg-[var(--accent-gold-bg)]/45 hover:bg-[var(--accent-gold-bg)]/80 transition-all flex flex-col items-center justify-center gap-2 px-2.5 py-4 cursor-pointer group active:scale-[0.97]"
             >
               <div className="w-10 h-10 rounded-full seal-stamp flex items-center justify-center group-hover:scale-110 transition-transform">
                 <Plus className="w-5 h-5" />

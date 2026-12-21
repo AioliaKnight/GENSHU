@@ -205,7 +205,7 @@ export function TarotDeckAtlasModal({
                       src={getTarotArtworkPath(c.id)}
                       alt={c.name}
                       loading="lazy"
-                      className="w-9 aspect-[2/3] rounded-md object-cover bg-[#0e0d0b] shrink-0" decoding="async" />
+                      className="w-9 aspect-[100/171] rounded-md object-contain bg-[#0e0d0b] shrink-0" decoding="async" />
                     <div className="min-w-0 flex-1">
                       <div className="font-bold truncate text-[12px]">
                         {c.roman}. {c.name}
@@ -294,13 +294,13 @@ export function TarotDeckAtlasModal({
                           subtitle: `${selectedAtlasCard.suitLabel} · ${selectedAtlasCard.astro} · ${eso.goldenDawnTitle}`,
                         })
                       }
-                      className="w-32 sm:w-36 aspect-[2/3] rounded-xl overflow-hidden bg-[#0e0d0b] shrink-0 relative group cursor-pointer focus:outline-none"
+                      className="w-32 sm:w-36 aspect-[100/171] rounded-xl overflow-hidden bg-[#0e0d0b] shrink-0 relative group cursor-pointer focus:outline-none"
                       title="點擊放大鑑賞原畫"
                     >
                       <img
                         src={getTarotArtworkPath(selectedAtlasCard.id)}
                         alt={selectedAtlasCard.name}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" decoding="async" />
+                        className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" loading="lazy" decoding="async" />
                       <span className="absolute bottom-1.5 right-1.5 p-1 rounded-full bg-black/65 text-[#fcf4e3]">
                         <ZoomIn className="w-3 h-3" />
                       </span>

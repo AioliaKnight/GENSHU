@@ -605,13 +605,13 @@ export function TarotDivinationWorkspace({
                   subtitle: `本命靈魂牌 · ${natalTarot.soulCard.element}象 · ${natalTarot.soulCard.astro}`,
                 })
               }
-              className="w-20 sm:w-24 aspect-[2/3] rounded-lg overflow-hidden bg-[#0e0d0b] shrink-0 relative group cursor-pointer focus:outline-none"
+              className="w-20 sm:w-24 aspect-[100/171] rounded-lg overflow-hidden bg-[#0e0d0b] shrink-0 relative group cursor-pointer focus:outline-none"
               title="點擊放大鑑賞原畫"
             >
               <img
                 src={getTarotArtworkPath(`major-${natalTarot.soulCard.number}`)}
                 alt={natalTarot.soulCard.name}
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" decoding="async" />
+                className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" loading="lazy" decoding="async" />
               <div className="absolute top-1 right-1 p-1 rounded-full bg-black/55 text-[#ece7de] opacity-0 group-hover:opacity-100 transition-opacity">
                 <ZoomIn className="w-3 h-3" />
               </div>
@@ -653,13 +653,13 @@ export function TarotDivinationWorkspace({
                   subtitle: `${targetYear || new Date().getFullYear()} 流年年度牌 · ${natalTarot.yearCard.element}象 · ${natalTarot.yearCard.astro}`,
                 })
               }
-              className="w-20 sm:w-24 aspect-[2/3] rounded-lg overflow-hidden bg-[#0e0d0b] shrink-0 relative group cursor-pointer focus:outline-none"
+              className="w-20 sm:w-24 aspect-[100/171] rounded-lg overflow-hidden bg-[#0e0d0b] shrink-0 relative group cursor-pointer focus:outline-none"
               title="點擊放大鑑賞原畫"
             >
               <img
                 src={getTarotArtworkPath(`major-${natalTarot.yearCard.number}`)}
                 alt={natalTarot.yearCard.name}
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" decoding="async" />
+                className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" loading="lazy" decoding="async" />
               <div className="absolute top-1 right-1 p-1 rounded-full bg-black/55 text-[#ece7de] opacity-0 group-hover:opacity-100 transition-opacity">
                 <ZoomIn className="w-3 h-3" />
               </div>
@@ -1317,7 +1317,7 @@ export function TarotDivinationWorkspace({
                 <img
                   src={lightboxCard.src}
                   alt={lightboxCard.title}
-                  className={`w-full aspect-[2/3] object-cover ${lightboxCard.isReversed ? "rotate-180" : ""}`} loading="lazy" decoding="async" />
+                  className={`w-full aspect-[100/171] object-contain bg-[#0e0d0b] ${lightboxCard.isReversed ? "rotate-180" : ""}`} loading="lazy" decoding="async" />
               </div>
               <div className="space-y-0.5">
                 <div className="font-serif-editorial font-bold text-lg text-[#ece7de] tracking-wider">

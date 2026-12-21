@@ -2,6 +2,10 @@
 
 > Active recent releases (`v12.230`–latest). Older historical releases are preserved in [`docs/archive/CHANGELOG_ARCHIVE.md`](./docs/archive/CHANGELOG_ARCHIVE.md).
 
+## [12.273.0] - 2026-12-21
+### Fixed
+- **統一全站抽牌與牌典容器比例至 `1:1.71` (`globals.css`, `TarotSpreadTable.tsx`, `DailyTarotCard.tsx`, `AtlasView.tsx`, `TarotDeckAtlasModal.tsx`, `TarotCardInspector.tsx`, `TarotPanel.tsx`, `cards/[cardId]/page.tsx`)**：修正 `.tarot-flip-inner` 舊 `2:3` 比例裁切 `card-back.png`（`900×1539`, `1:1.71`）上下雙金邊框與每日翻牌高度跳動問題，統一翻牌正反面、補牌建議位、本命靈魂牌／年度牌、78 張牌典列表與單牌頁為 `aspect-[100/171]`；所有 `800×1200`（`2:3`）無邊框正面牌畫改用 `object-contain` 搭配 `#0e0d0b` 曜石底襯，完整保留原畫左右構圖不裁邊。
+
 ## [12.272.0] - 2026-12-21
 ### Changed
 - **塔羅牌背正圓羅盤修正與 2K 質感升級 (`public/tarot/card-back.png`, `src/lib/data/tarot78DB.ts`)**：重新繪製正圓對稱天體羅盤與極簡雙線軌道，消除先前縱向橢圓變形；簡化中央紅寶石鑲座為俐落倒角拉絲 24K 金圓環，提升金屬光澤與鴿血紅寶石切面通透火彩；裁切輸出為 `900×1539` px（精準比例 `1:1.7100`、全彩 24-bit RGB PNG、`1787.8 KB`，較前版像素提升 3.24 倍），同步更新 `TAROT_CARD_BACK_IMG` 快取參數至 `?v=12272`。

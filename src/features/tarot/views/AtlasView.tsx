@@ -239,7 +239,7 @@ function CardDetailContent({
             <img
               src={getTarotArtworkPath(card.id)}
               alt={`${card.name} (${card.nameEn})`}
-              className={`w-full aspect-[2/3] object-cover transition-transform duration-500 ${
+              className={`w-full aspect-[100/171] object-contain transition-transform duration-500 ${
                 previewReversed ? "rotate-180" : ""
               }`}
             />
@@ -717,7 +717,7 @@ function CardDetailContent({
                     alt={rel.name}
                     loading="lazy"
                     decoding="async"
-                    className="w-full aspect-[2/3] object-cover group-hover:scale-[1.03] transition-transform duration-300"
+                    className="w-full aspect-[100/171] object-contain group-hover:scale-[1.03] transition-transform duration-300"
                   />
                 </div>
                 <div className="mt-1.5 text-[12.5px] font-semibold text-[var(--text-main)] truncate">
@@ -1324,7 +1324,7 @@ export function AtlasView() {
                         alt={`${c.name} ${c.nameEn}`}
                         loading="lazy"
                         decoding="async"
-                        className="w-full aspect-[2/3] object-cover"
+                        className="w-full aspect-[100/171] object-contain"
                       />
                       {(isFav || hasNote) && (
                         <div className="absolute top-2 right-2 flex items-center gap-1">
@@ -1385,7 +1385,7 @@ export function AtlasView() {
                       alt={c.name}
                       loading="lazy"
                       decoding="async"
-                      className="w-14 aspect-[2/3] rounded-lg object-cover bg-[#0e0d0b] shrink-0"
+                      className="w-14 aspect-[100/171] rounded-lg object-contain bg-[#0e0d0b] shrink-0"
                     />
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-1.5">
