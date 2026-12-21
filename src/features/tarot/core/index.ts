@@ -58,3 +58,9 @@ export {
   type GoldenDawnDecan,
   type ThreeCardDignityReport,
 } from "./goldenDawnDecansDB";
+
+export {
+  TAROT_78_PRACTICE_GUIDE,
+  getTarotPracticeGuide,
+  type TarotPracticeGuide,
+} from "./tarotAffirmationShadowDB";

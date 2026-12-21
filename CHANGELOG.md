@@ -1,5 +1,17 @@
 # Changelog
 
+## [v12.235] — 2026-12-21
+- **78 張牌實踐與陰影覺察資料庫（`src/features/tarot/core/tarotAffirmationShadowDB.ts`）**：借鏡 Biddy Tarot 與 Benebell Wen《Holistic Tarot》結構，為全部 78 張偉特牌建立專屬「每日肯定語、正位落地行動、逆位修復微調、陰影覺察提問」資料庫（Zero-Emoji，78/78 全覆蓋），並匯出至 `src/features/tarot/core/index.ts`。
+- **牌義詳情頁全面升級（`src/features/tarot/views/AtlasView.tsx`）**：
+  - 整合 78 張牌實踐指引卡，支援一鍵「帶入筆記」將陰影覺察提問寫入個人解牌筆記。
+  - 為 36 張小牌 2–10 內嵌「黃金黎明 36 旬度脈絡卡（Book T 頭銜、太陽日期、迦勒底主星）」並附可點擊的星座大牌／主星大牌交叉跳轉。
+  - 新增「歷史遇見時間軸（Past Encounters）」借鏡 Tarot Sun，自動從占卜日誌彙整歷次抽中該牌的日期、牌陣、正逆統計與提問筆記。
+- **學院測驗題庫擴充至 132 題（`src/features/tarot/core/academyQuizDB.ts`）與學院介面優化（`src/features/tarot/views/AcademyView.tsx`）**：
+  - 新增 20 道高難度手寫實戰題（象徵星象 +7 涵蓋 36 旬度／Book T／迦勒底行星序／生命之樹、牌位尊貴 +5 涵蓋三牌元素尊貴邊界案例、宮廷人物 +4 涵蓋 16 種實務光明與陰影特質、個案實戰 +4 涵蓋是非時機與盲點提醒），全數通過 `tarot:audit` 心理計量檢驗。
+  - 修正 7 分頁網格排版（`lg:grid-cols-7`）、題庫數量改為動態同步，並於頂部新增「今日太陽旬度」快速導覽條（直達牌典或旬度輪）。
+- **占卜日誌 CSV 匯出與自訂牌陣 JSON 分享（`JournalView.tsx`、`CustomSpreadStudio.tsx`）**：借鏡 `w8s/obsidian-tarot-practice`，日誌新增 UTF-8 BOM `.csv` 試算表匯出，自訂牌陣工坊新增 JSON 範本匯出與匯入。
+- **版本同步**：`package.json` 升版至 `12.1.225`，Service Worker 升版至 `v71`。
+
 ## [v12.234] - 2026-12-21
 ### Added
 - **黃金黎明「36 旬度對應輪」與「78 張真牌三牌元素尊貴互動引擎」（`goldenDawnDecansDB.ts`、`GoldenDawnDecanLab.tsx`、`AcademyView.tsx`）**：

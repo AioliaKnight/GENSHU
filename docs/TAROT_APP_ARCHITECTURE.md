@@ -195,3 +195,4 @@ export default config;
 - **v12.221 (SW v57)**: 無損整合 78 張是非傾向／時機節奏／盲點結構庫（`src/lib/data/tarotYesNoTimingDB.ts` → `AtlasView.tsx`，依 CIS v6.3 字級底線與三色語意釉色優化）、全面清除 146 處干擾項套話並擴充為 **112 題 11 模式原創題庫**（含 29 題三階合理給分＋12 題找碴避坑，最長即正解率 **19.6%**），並新增 `npm run tarot:audit`（`scripts/audit-tarot-quiz.mjs`）自動化心理測量與牌組稽核腳本。
 
 - **v12.228 (SW v64)**: 整合玄樞三靈獸伴讀組件 `TarotMascotCompanion.tsx` 至獨立版 `TarotAppShell.tsx`，新增 3 張塔羅專屬動作圖檔並完成全部 57 張 `public/mascot/*.png` 零閒置掛接。
+- **v12.235（DB / Atlas / Academy / Quiz 全面擴充）**：新增 `tarotAffirmationShadowDB.ts`（78/78 肯定語、正逆行動、陰影提問）；`AtlasView` 整合實踐卡、36 旬度 Book T 脈絡卡與日誌連動「歷史遇見時間軸」；`academyQuizDB.ts` 擴充至 132 題手寫題庫；`AcademyView` 修正 7 分頁網格並新增「今日太陽旬度」速覽條；`JournalView` 新增 CSV 匯出、`CustomSpreadStudio` 新增自訂牌陣 JSON 匯出／匯入。

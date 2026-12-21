@@ -275,6 +275,31 @@ export function JournalView() {
     toast.success("已匯出 Markdown 占卜筆記（適用 Notion／Obsidian）");
   };
 
+  const handleExportCsv = () => {
+    const escapeCell = (val: string) => `"${String(val ?? "").replace(/"/g, '""')}"`;
+    const header = ["日期時間", "來源", "牌陣名稱", "驗證狀態", "提問", "牌面明細", "復盤筆記"];
+    const rows = journal.map((entry) => {
+      const dt = new Date(entry.createdAt).toLocaleString("zh-TW");
+      const src = entry.source === "physical" ? `實體牌(${entry.deckName || "自訂"})` : "線上抽牌";
+      const statusLabel = STATUS_LABELS[entry.verifiedStatus || "pending"];
+      const cardsSummary = entry.cards
+        .map((c) => `${c.positionLabel}:${c.name}(${c.reversed ? "逆" : "正"})`)
+        .join(" / ");
+      return [dt, src, entry.spreadName, statusLabel, entry.question, cardsSummary, entry.note || ""]
+        .map(escapeCell)
+        .join(",");
+    });
+    const csvContent = "\uFEFF" + [header.map(escapeCell).join(","), ...rows].join("\n");
+    const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `genshu-tarot-journal-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+    toast.success("已匯出 CSV 試算表（適用 Excel／Google Sheets）");
+  };
+
   const handleImportJson = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -356,6 +381,16 @@ export function JournalView() {
             >
               <FileText className="w-3.5 h-3.5 text-[#c9a66b]" />
               匯出 .md
+            </button>
+            <button
+              type="button"
+              onClick={handleExportCsv}
+              disabled={journal.length === 0}
+              title="匯出 CSV 試算表（適用 Excel／Numbers／Google Sheets）"
+              className="inline-flex items-center justify-center gap-1.5 px-3 min-h-[40px] rounded-xl text-[13px] font-medium border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] text-[var(--text-main)] hover:border-[var(--accent-starlight)] disabled:opacity-40 transition-colors touch-manipulation"
+            >
+              <Download className="w-3.5 h-3.5" />
+              CSV
             </button>
             <button
               type="button"

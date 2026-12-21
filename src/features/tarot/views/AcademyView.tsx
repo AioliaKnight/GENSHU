@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
-import { getTarotArtworkPath, TAROT_78_DECK, type TarotSuit } from "../core";
+import { getActiveDecanForDate, getTarotArtworkPath, TAROT_78_DECK, type TarotSuit } from "../core";
 import {
   ACADEMY_COMBO_BANK,
   ACADEMY_COURT_BANK,
@@ -104,13 +104,13 @@ const QUIZ_MODE_TABS: Array<{
 }> = [
   { id: "visual", label: "盲牌認圖", desc: "從 1909 偉特構圖辨識牌名" },
   { id: "reversed", label: "逆位辨析", desc: "辨別逆位核心提醒與失衡徵兆" },
-  { id: "combo", label: "雙牌組合", desc: "13 題兩張牌張力與逆轉解讀" },
-  { id: "triple", label: "三牌敘事", desc: "10 題過去／現況／未來三牌整合" },
-  { id: "scenario", label: "個案實戰", desc: "28 題高混淆案例（含逆位九式）" },
-  { id: "symbol", label: "象徵星象", desc: "19 題偉特符號、旬度與卡巴拉" },
-  { id: "position", label: "牌位尊貴", desc: "12 題牌位語境與元素尊貴輔助校準" },
-  { id: "intruder", label: "找碴避坑", desc: "12 題揪出偏差解讀、過度依賴元素與倫理誤區" },
-  { id: "court", label: "宮廷人物", desc: "8 題侍者／騎士／皇后／國王原型" },
+  { id: "combo", label: "雙牌組合", desc: `${ACADEMY_COMBO_BANK.length} 題兩張牌張力與逆轉解讀` },
+  { id: "triple", label: "三牌敘事", desc: `${ACADEMY_TRIPLE_BANK.length} 題過去／現況／未來三牌整合` },
+  { id: "scenario", label: "個案實戰", desc: `${ACADEMY_SCENARIO_BANK.length} 題高混淆案例（含逆位九式與時機盲點）` },
+  { id: "symbol", label: "象徵星象", desc: `${ACADEMY_SYMBOL_BANK.length} 題偉特符號、36 旬度與卡巴拉` },
+  { id: "position", label: "牌位尊貴", desc: `${ACADEMY_POSITION_BANK.length} 題牌位語境與元素尊貴互動校準` },
+  { id: "intruder", label: "找碴避坑", desc: `${ACADEMY_INTRUDER_BANK.length} 題揪出偏差解讀、過度依賴元素與倫理誤區` },
+  { id: "court", label: "宮廷人物", desc: `${ACADEMY_COURT_BANK.length} 題侍者／騎士／皇后／國王實務原型` },
   { id: "lightning", label: "閃電快考", desc: "60 秒限時盲測與逆位直覺衝刺" },
   { id: "sprint", label: "10 題段位考", desc: "橫跨 8 大維度 10 題隨機洗牌模擬檢定" },
 ];
@@ -751,8 +751,44 @@ export function AcademyView() {
           </div>
         </div>
 
-        {/* 6 Mobile-Friendly Section Tabs */}
-        <div className="grid grid-cols-3 sm:grid-cols-6 gap-1 rounded-xl bg-[var(--bg-card-elevated)] p-1 border border-[var(--border-subtle)]">
+        {/* Active Solar Decan Quick-Jump Strip */}
+        {(() => {
+          const todayDecan = getActiveDecanForDate(new Date());
+          const decanCard = TAROT_78_DECK.find((c) => c.id === todayDecan.cardId);
+          return (
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#c9a66b]/35 bg-[var(--bg-reading-well)] px-3.5 py-2.5">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[12.5px]">
+                <span className="font-semibold text-[#c9a66b]">今日太陽旬度</span>
+                <span className="text-[var(--text-main)] font-medium">
+                  {todayDecan.sign} {todayDecan.degreeRange}（{todayDecan.dateRange}）
+                </span>
+                <span className="text-[var(--text-muted)]">·</span>
+                <span className="text-[var(--text-secondary)]">
+                  {decanCard?.name ?? todayDecan.cardId}《{todayDecan.bookTTitle}》｜{todayDecan.ruler}主星
+                </span>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => openAtlasCard(todayDecan.cardId)}
+                  className="px-2.5 h-7 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card)] text-[11.5px] font-medium text-[var(--text-main)] hover:border-[var(--accent-starlight)] transition-colors touch-manipulation"
+                >
+                  看牌典
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setSection("decans")}
+                  className="px-2.5 h-7 rounded-lg bg-[#284664] hover:bg-[#315477] text-[#f7f2e8] text-[11.5px] font-medium transition-colors touch-manipulation"
+                >
+                  進入旬度輪
+                </button>
+              </div>
+            </div>
+          );
+        })()}
+
+        {/* 7 Mobile-Friendly Section Tabs */}
+        <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-7 gap-1 rounded-xl bg-[var(--bg-card-elevated)] p-1 border border-[var(--border-subtle)]">
           {SECTION_TABS.map((t) => {
             const Icon = t.icon;
             const active = section === t.id;

@@ -4,9 +4,11 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 import {
   getCardKabbalahProfile,
+  getDecanByCardId,
   getMinorNumerologyStage,
   getTarotArtworkPath,
   getTarotEsotericMeta,
+  getTarotPracticeGuide,
   getTarotYesNoTiming,
   TAROT_YES_NO_LABEL,
   type TarotYesNoPolarity,
@@ -22,6 +24,7 @@ import {
   ArrowLeftRight,
   Bookmark,
   BookMarked,
+  CalendarClock,
   Check,
   ChevronLeft,
   ChevronRight,
@@ -146,6 +149,7 @@ function CardDetailContent({
   onSelectRelatedCard,
   onCopySummary,
 }: CardDetailContentProps) {
+  const { journal } = useTarotApp();
   const [draftNote, setDraftNote] = useState(personalNote);
   const [noteSaved, setNoteSaved] = useState(false);
 
@@ -160,6 +164,43 @@ function CardDetailContent({
     [card.id, card.suit, card.number, card.element]
   );
   const yesNoMeta = useMemo(() => getTarotYesNoTiming(card.id), [card.id]);
+  const practiceGuide = useMemo(() => getTarotPracticeGuide(card.id), [card.id]);
+  const decanMeta = useMemo(() => getDecanByCardId(card.id), [card.id]);
+  const decanSignCard = useMemo(
+    () => (decanMeta ? TAROT_78_DECK.find((c) => c.id === decanMeta.signMajorId) ?? null : null),
+    [decanMeta]
+  );
+  const decanPlanetCard = useMemo(
+    () => (decanMeta ? TAROT_78_DECK.find((c) => c.id === decanMeta.rulerMajorId) ?? null : null),
+    [decanMeta]
+  );
+  const pastEncounters = useMemo(() => {
+    const matches: Array<{
+      entryId: string;
+      createdAt: string;
+      spreadName: string;
+      question: string;
+      positionLabel: string;
+      reversed: boolean;
+      note: string;
+    }> = [];
+    for (const entry of journal) {
+      for (const drawn of entry.cards) {
+        if (drawn.cardId === card.id) {
+          matches.push({
+            entryId: entry.id,
+            createdAt: entry.createdAt,
+            spreadName: entry.spreadName,
+            question: entry.question,
+            positionLabel: drawn.positionLabel,
+            reversed: drawn.reversed,
+            note: entry.note,
+          });
+        }
+      }
+    }
+    return matches;
+  }, [journal, card.id]);
   const kabbalah = useMemo(
     () =>
       getCardKabbalahProfile({
@@ -424,6 +465,113 @@ function CardDetailContent({
         </div>
       </div>
 
+      {/* 3.5 Daily Affirmation, Concrete Action & Shadow-Work Prompt */}
+      {practiceGuide && (
+        <div className="rounded-2xl border border-[#c9a66b]/35 bg-[var(--bg-reading-well)] p-4 sm:p-5 space-y-3.5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="text-[11.5px] uppercase tracking-[0.18em] font-display-latin text-[#c9a66b] font-semibold">
+              PRACTICE &amp; SHADOW WORK · 實踐與陰影覺察
+            </span>
+          </div>
+          <blockquote className="border-l-[3px] border-l-[#c9a66b] pl-3.5 py-0.5 font-serif-editorial text-[15px] leading-[1.85] text-[var(--text-main)]">
+            「{practiceGuide.affirmation}」
+          </blockquote>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div
+              className={`rounded-xl border p-3 space-y-1 ${
+                !previewReversed
+                  ? "border-[var(--accent-jade)]/50 bg-[var(--bg-card)]"
+                  : "border-[var(--border-subtle)] bg-[var(--bg-card)]/60"
+              }`}
+            >
+              <div className="text-[11.5px] font-semibold text-[var(--accent-jade)]">
+                正位落地行動
+              </div>
+              <p className="text-[13px] leading-[1.7] text-[var(--text-secondary)]">
+                {practiceGuide.uprightAction}
+              </p>
+            </div>
+            <div
+              className={`rounded-xl border p-3 space-y-1 ${
+                previewReversed
+                  ? "border-[var(--accent-cinnabar)]/50 bg-[var(--bg-card)]"
+                  : "border-[var(--border-subtle)] bg-[var(--bg-card)]/60"
+              }`}
+            >
+              <div className="text-[11.5px] font-semibold text-[var(--accent-cinnabar)]">
+                逆位修復微調
+              </div>
+              <p className="text-[13px] leading-[1.7] text-[var(--text-secondary)]">
+                {practiceGuide.reversedRepair}
+              </p>
+            </div>
+          </div>
+          <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div className="text-[13px] leading-[1.7] text-[var(--text-secondary)]">
+              <span className="font-semibold text-[var(--text-main)]">陰影覺察提問：</span>
+              {practiceGuide.shadowQuestion}
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                setDraftNote((prev) =>
+                  prev.trim()
+                    ? `${prev.trim()}\n\n【陰影提問】${practiceGuide.shadowQuestion}\n`
+                    : `【陰影提問】${practiceGuide.shadowQuestion}\n`
+                );
+                setNoteSaved(false);
+                toast.success("已帶入下方解牌心得筆記");
+              }}
+              className="shrink-0 px-2.5 h-8 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] text-[11.5px] font-medium text-[var(--text-main)] hover:border-[var(--accent-starlight)] transition-colors touch-manipulation"
+            >
+              帶入筆記
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* 3.8 Golden Dawn Book T Decan Lineage (36 Minor Pips 2–10) */}
+      {decanMeta && (
+        <div className="rounded-2xl border border-[#284664]/35 bg-[var(--bg-reading-well)] p-4 sm:p-5 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="text-[13.5px] font-serif-editorial font-semibold text-[var(--text-main)]">
+              黃金黎明 36 旬度脈絡 · {decanMeta.bookTTitle}
+            </div>
+            <span className="text-[11.5px] font-mono text-[var(--accent-starlight)]">
+              {decanMeta.sign} {decanMeta.degreeRange} · {decanMeta.dateRange}
+            </span>
+          </div>
+          <p className="text-[13px] leading-[1.75] text-[var(--text-secondary)]">
+            Book T 頭銜：<span className="font-medium text-[var(--text-main)]">{decanMeta.bookTTitleEn}</span>
+            ｜迦勒底主星：<span className="font-medium text-[var(--text-main)]">{decanMeta.ruler}</span>。{decanMeta.essence}
+          </p>
+          {(decanSignCard || decanPlanetCard) && (
+            <div className="flex flex-wrap items-center gap-2 pt-1">
+              {decanSignCard && (
+                <button
+                  type="button"
+                  onClick={() => onSelectRelatedCard(decanSignCard.id)}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card)] text-[12px] text-[var(--text-main)] hover:border-[var(--accent-starlight)] transition-colors touch-manipulation"
+                >
+                  <span className="text-[var(--text-muted)]">星座大牌</span>
+                  <span className="font-semibold">{decanSignCard.name}</span>
+                </button>
+              )}
+              {decanPlanetCard && (
+                <button
+                  type="button"
+                  onClick={() => onSelectRelatedCard(decanPlanetCard.id)}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card)] text-[12px] text-[var(--text-main)] hover:border-[var(--accent-starlight)] transition-colors touch-manipulation"
+                >
+                  <span className="text-[var(--text-muted)]">主星大牌</span>
+                  <span className="font-semibold">{decanPlanetCard.name}</span>
+                </button>
+              )}
+            </div>
+          )}
+        </div>
+      )}
+
       {/* 4. 1909 Rider-Waite Symbolism & Esoteric Context */}
       {(visual || esoteric || minorStage) && (
         <div className="editorial-callout rounded-2xl p-4 sm:p-5 space-y-3">
@@ -494,6 +642,58 @@ function CardDetailContent({
           </button>
         </div>
       </form>
+
+      {/* 5.5 Past Encounters Timeline (Cross-referenced from Journal) */}
+      <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] p-4 sm:p-5 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="inline-flex items-center gap-1.5 text-[13.5px] font-serif-editorial font-semibold text-[var(--text-main)]">
+            <CalendarClock className="w-4 h-4 text-[var(--accent-starlight)]" />
+            歷史遇見時間軸（日誌連動）
+          </span>
+          <span className="text-[12px] text-[var(--text-muted)]">
+            {pastEncounters.length > 0
+              ? `共抽中 ${pastEncounters.length} 次（正位 ${pastEncounters.filter((e) => !e.reversed).length} ／ 逆位 ${pastEncounters.filter((e) => e.reversed).length}）`
+              : "尚無抽中紀錄"}
+          </span>
+        </div>
+        {pastEncounters.length === 0 ? (
+          <p className="text-[12.5px] leading-[1.7] text-[var(--text-muted)]">
+            未來在占卜或實體牌錄入中抽到《{card.name}》時，這裡會自動彙整歷次遇見的時間、提問與牌位脈絡。
+          </p>
+        ) : (
+          <div className="space-y-2">
+            {pastEncounters.slice(0, 6).map((enc, idx) => (
+              <div
+                key={`${enc.entryId}-${idx}`}
+                className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3.5 py-2.5 space-y-1"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-1.5 text-[11.5px]">
+                  <span className="font-mono text-[var(--text-muted)]">
+                    {new Date(enc.createdAt).toLocaleDateString("zh-TW")} · {enc.spreadName}
+                  </span>
+                  <span
+                    className={`px-2 py-0.5 rounded-md font-medium ${
+                      enc.reversed
+                        ? "bg-[var(--accent-cinnabar-bg)] text-[var(--accent-cinnabar)]"
+                        : "bg-[var(--accent-starlight-bg)] text-[var(--accent-starlight)]"
+                    }`}
+                  >
+                    {enc.positionLabel} · {enc.reversed ? "逆位" : "正位"}
+                  </span>
+                </div>
+                <div className="text-[13px] font-medium text-[var(--text-main)] line-clamp-1">
+                  {enc.question}
+                </div>
+                {enc.note && (
+                  <p className="text-[12px] text-[var(--text-secondary)] line-clamp-2">
+                    {enc.note}
+                  </p>
+                )}
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
 
       {/* 6. Related Cards Cross-Reference Strip */}
       {related.cards.length > 0 && (

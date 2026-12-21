@@ -1,11 +1,13 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 import {
   BookmarkPlus,
   BookOpen,
+  Download,
   Layers,
+  Upload,
   Plus,
   RotateCcw,
   Shuffle,
@@ -84,6 +86,7 @@ export function CustomSpreadStudio() {
   const { settings, addJournalEntry, openAtlasCard, platform } = useTarotApp();
 
   const [userSpreads, setUserSpreads] = useState<CustomSpreadTemplate[]>([]);
+  const importInputRef = useRef<HTMLInputElement | null>(null);
   const [selectedId, setSelectedId] = useState<string>(BUILTIN_TEMPLATES[0].id);
   const [question, setQuestion] = useState("");
   const [drawnSlots, setDrawnSlots] = useState<DrawnCustomSlot[] | null>(null);
@@ -218,6 +221,72 @@ export function CustomSpreadStudio() {
     toast.success("已刪除自訂牌陣");
   };
 
+  const handleExportSpreadsJson = () => {
+    const payload = {
+      app: "GENSHU | TAROT Custom Spreads",
+      version: 1,
+      spreads: userSpreads.length > 0 ? userSpreads : [activeSpread],
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], {
+      type: "application/json",
+    });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `genshu-custom-spreads-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    toast.success(
+      userSpreads.length > 0
+        ? `已匯出 ${userSpreads.length} 組自訂牌陣 JSON`
+        : "已匯出目前選取牌陣範本 JSON"
+    );
+  };
+
+  const handleImportSpreadsJson = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result));
+        const rawList = Array.isArray(parsed) ? parsed : parsed?.spreads;
+        if (!Array.isArray(rawList)) throw new Error("invalid");
+        const valid: CustomSpreadTemplate[] = rawList
+          .filter(
+            (item) =>
+              item &&
+              typeof item.name === "string" &&
+              item.name.trim().length > 0 &&
+              Array.isArray(item.positions) &&
+              item.positions.length >= 1 &&
+              item.positions.length <= 7
+          )
+          .map((item, idx) => ({
+            id: `imported-${Date.now()}-${idx}`,
+            name: String(item.name).trim(),
+            description:
+              typeof item.description === "string" && item.description.trim()
+                ? item.description.trim()
+                : "匯入的自訂牌陣範本",
+            positions: item.positions
+              .map((p: unknown) => String(p ?? "").trim())
+              .filter(Boolean)
+              .slice(0, 7),
+          }))
+          .filter((s) => s.positions.length >= 1);
+        if (valid.length === 0) throw new Error("empty");
+        persistUserSpreads([...valid, ...userSpreads]);
+        setSelectedId(valid[0].id);
+        toast.success(`已匯入 ${valid.length} 組自訂牌陣`);
+      } catch {
+        toast.error("牌陣 JSON 格式不符，請確認包含 name 與 1–7 個 positions");
+      }
+    };
+    reader.readAsText(file);
+    e.target.value = "";
+  };
+
   return (
     <div className="space-y-4">
       {/* Header + Create Button */}
@@ -232,14 +301,41 @@ export function CustomSpreadStudio() {
               自訂牌陣工坊
             </h2>
           </div>
-          <button
-            type="button"
-            onClick={() => setShowBuilder((v) => !v)}
-            className="inline-flex items-center gap-1.5 px-3.5 h-9 rounded-xl bg-[#284664] hover:bg-[#315477] text-[#f7f2e8] text-[12.5px] font-medium transition-colors touch-manipulation"
-          >
-            <Plus className="w-3.5 h-3.5" />
-            {showBuilder ? "收合編輯器" : "新增自訂牌陣"}
-          </button>
+          <div className="flex flex-wrap items-center gap-1.5">
+            <button
+              type="button"
+              onClick={handleExportSpreadsJson}
+              title="匯出自訂牌陣 JSON 分享或備份"
+              className="inline-flex items-center gap-1 px-2.5 h-9 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] text-[var(--text-main)] hover:border-[var(--accent-starlight)] text-[12px] font-medium transition-colors touch-manipulation"
+            >
+              <Download className="w-3.5 h-3.5" />
+              匯出
+            </button>
+            <button
+              type="button"
+              onClick={() => importInputRef.current?.click()}
+              title="匯入牌陣 JSON 範本"
+              className="inline-flex items-center gap-1 px-2.5 h-9 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] text-[var(--text-main)] hover:border-[var(--accent-starlight)] text-[12px] font-medium transition-colors touch-manipulation"
+            >
+              <Upload className="w-3.5 h-3.5" />
+              匯入
+            </button>
+            <input
+              ref={importInputRef}
+              type="file"
+              accept="application/json"
+              onChange={handleImportSpreadsJson}
+              className="hidden"
+            />
+            <button
+              type="button"
+              onClick={() => setShowBuilder((v) => !v)}
+              className="inline-flex items-center gap-1.5 px-3.5 h-9 rounded-xl bg-[#284664] hover:bg-[#315477] text-[#f7f2e8] text-[12.5px] font-medium transition-colors touch-manipulation"
+            >
+              <Plus className="w-3.5 h-3.5" />
+              {showBuilder ? "收合編輯器" : "新增自訂牌陣"}
+            </button>
+          </div>
         </div>
 
         {/* Custom Spread Builder Form */}
