@@ -57,7 +57,7 @@ export function HomeLiveSkyStrip() {
                 </span>
               </>
             ) : (
-              <span className="text-[11px] text-[var(--text-muted)]">正在推算即時月相與節氣…</span>
+              <span className="text-[11.5px] text-[var(--text-muted)]">正在推算即時月相與節氣…</span>
             )}
           </div>
           <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">

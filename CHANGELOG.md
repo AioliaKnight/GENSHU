@@ -2,6 +2,12 @@
 
 > Active recent releases (`v12.230`–latest). Older historical releases are preserved in [`docs/archive/CHANGELOG_ARCHIVE.md`](./docs/archive/CHANGELOG_ARCHIVE.md).
 
+## [12.263.0] - 2026-12-21
+### Added & Changed
+- **APP 首頁（`/home`）宋版典藏誌美學升級**：新增寬幅宋代遠山晨霧水墨底圖 `public/brand/home-study-horizon.jpg`（1260×540，39.2 KB，零文字）融入時辰書房 Hero 卡片，搭配 `SongCornerMarks` 四角書版對位線、章節朱砂單字印（`樞 / 運 / 藏 / 卷`）、今日一句茶金菱形分界、四大專館禮儀雙環徽章與 `antique-frame` 個人書房紀錄區。
+- **零陰影與字級底線全面淨化**：移除 `/home` 殘留之 `hover:shadow-sm` 與 `shadow-[...]` 投影樣式，並將 `AppHomeClient.tsx`、`DailyBriefingCard.tsx`、`CompanionDockCard.tsx` 與 `HomeLiveSkyStrip.tsx` 共 39 處 `text-[11px]` 全面提升至 CIS v6.3 `>= 11.5px` 閱讀底線。
+- **CIS 資產同步**：於 `BRAND_CIS.md` 補錄 `home-study-horizon.jpg` 與 `/home` 套用規範。
+
 ## [12.262.0] - 2026-12-21
 ### Added & Changed
 - **CIS v7.6 宋版典藏誌全站美學延伸（Shared Monograph Primitives）**：於 `EditorialPrimitives.tsx` 抽出 `SongCornerMarks`（四角書版對位線）、`SongVermilionChop`（朱砂單字落款印）與 `SongExhibitionPlate`（美術館圖版框），同步升級 `SongFolioHero` 與 `EmptyGalleryState`，讓 20 座命理專館一致繼承宋版典藏誌視覺工藝與 `>= 11.5px` 字級底線。

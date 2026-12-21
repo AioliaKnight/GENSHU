@@ -421,6 +421,7 @@ GENSHU 尊重傳統五術的清醒位階——**「一命二運三風水，四�
 | `public/brand/wiki-archive-scroll.jpg` | **CIS v7.6 宋版典籍書案圖版**（1200×675，94.5 KB，零文字） | `/wiki` 典籍知識圖譜百科 `PLATE II` 美術館圖版 |
 | `public/brand/study-sanctuary-desk.jpg` | **CIS v7.6 書房靜室光影圖版**（1200×675，104.5 KB，零文字） | `/login` 玄樞書房登入靜室 `PLATE III` 門首圖版 |
 | `public/brand/support-charter-seal.jpg` | **CIS v7.6 青瓷印泥契書圖版**（1200×675，85.0 KB，零文字） | `/support` 支援與資料刪除中心 `PLATE IV` 書房約定圖版 |
+| `public/brand/home-study-horizon.jpg` | **CIS v7.6 宋代遠山晨霧寬幅水墨圖版**（1260×540，39.2 KB，零文字） | `/home` APP 首頁今日覺察書房 Hero 大氣留白底圖 |
 | `public/fonts/Erilaz-Regular.woff2` | 自託管古北歐盧恩碑文字型（SIL OFL 1.1） | 24 古弗薩克盧恩符文專區（限定 `U+16A0–16FF`） |
 | `public/tarot/` | 78 張 1909 偉特塔羅高解析實圖 ＋ `card-back.png`（CIS v7.5 黑底鎏金立體雕金渾儀 180° 盲抽典藏高解析 PNG 牌背） | 塔羅抽牌、牌面互動分析與 78 牌百科 |
 | `public/mascot/` | 書房三靈獸（玄小狐・樞小鶴・窯小猊）57 張零白邊透明 PNG 姿勢圖（9 態含害羞連擊） | APP 首頁陪伴閣、開卷四步、六爻、塔羅與定心儀式 |
@@ -470,6 +471,7 @@ GENSHU 尊重傳統五術的清醒位階——**「一命二運三風水，四�
    - **美術館圖版框（`SongExhibitionPlate`）**：以 16:9／24:8 寬幅比例承載宋瓷靜物編輯插畫，內嵌四角對位線與底部 `PLATE I–IV` 雙欄圖說列（等寬羅馬編號 × 宋版明朝中文副標）。
    - **頂部閱讀進度細線（Scroll Progress Hairline）**：於 `/brand` 長篇品牌誌頂部配置 `2px` 天青→茶金→朱砂漸層進度細線，低干擾標示閱讀深度。
 2. **全站路由與字卡套用矩陣**：
+   - **`/home`（APP 首頁）**：導入 `home-study-horizon.jpg` 宋代遠山晨霧寬幅水墨底圖、`SongCornerMarks` 四角對位線、三章朱砂落款印（`樞 / 運 / 藏 / 卷`）、四大專館禮儀雙環徽章，並全面清零投影陰影與 `11px` 微字級。
    - **`/brand`**：品牌誌母艦（`PLATE I`、書房序言、4×2 七階哲學畫廊、不對稱承諾契約帳本、4 大受眾情境與 16 題 FAQ）。
    - **20 座命理專館（`SongFolioHero` / `EmptyGalleryState`）**：全面升級四角書版對位線、禮儀雙環徽章、`11.5px` 眉標底線與可選朱砂單字印。
    - **`/wiki`**：導入 `PLATE II · 典籍書案`（`wiki-archive-scroll.jpg`）與「典」字朱砂印，全頁統一 `>= 11.5px` 字級底線。

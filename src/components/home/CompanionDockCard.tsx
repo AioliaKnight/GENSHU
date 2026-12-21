@@ -1,5 +1,6 @@
 "use client";
 
+import { SongCornerMarks } from "@/components/common/EditorialPrimitives";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, m, useAnimationControls, useReducedMotion } from "framer-motion";
 import {
@@ -762,8 +763,9 @@ export function CompanionDockCard({
   return (
     <section
       aria-label="書房靈獸陪伴閣"
-      className="surface-card rounded-2xl border border-[var(--border-subtle)] p-4 sm:p-5 space-y-3.5"
+      className="relative overflow-hidden surface-card rounded-2xl border border-[var(--border-subtle)] p-4 sm:p-5 space-y-3.5"
     >
+      <SongCornerMarks size="sm" />
       {/* Header: Title + Individual Mascot Level Pill + Switcher with Per-Mascot Levels + Dossier & Help */}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-1.5 sm:gap-2 min-w-0 flex-wrap">
@@ -819,7 +821,7 @@ export function CompanionDockCard({
                   key={id}
                   type="button"
                   onClick={() => onSelectMascot(id)}
-                  className={`px-2 py-1 rounded-lg text-[11px] font-serif-editorial inline-flex items-center gap-1 transition-colors cursor-pointer ${
+                  className={`px-2 py-1 rounded-lg text-[11.5px] font-serif-editorial inline-flex items-center gap-1 transition-colors cursor-pointer ${
                     isSelected
                       ? "bg-[var(--accent-brand)] text-white font-bold"
                       : "text-[var(--text-secondary)] hover:text-[var(--text-main)]"
@@ -888,7 +890,7 @@ export function CompanionDockCard({
             transition={{ duration: 0.24, ease: SONG_EASE }}
             className="overflow-hidden"
           >
-            <div className="rounded-xl surface-elevated border border-[var(--accent-brand)]/40 p-3.5 space-y-2.5 text-[11px]">
+            <div className="rounded-xl surface-elevated border border-[var(--accent-brand)]/40 p-3.5 space-y-2.5 text-[11.5px]">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <img
@@ -957,14 +959,14 @@ export function CompanionDockCard({
             transition={{ duration: 0.24, ease: SONG_EASE }}
             className="overflow-hidden"
           >
-            <div className="rounded-xl surface-elevated border border-[var(--accent-brand)]/35 p-3.5 space-y-3 text-[11px]">
+            <div className="rounded-xl surface-elevated border border-[var(--accent-brand)]/35 p-3.5 space-y-3 text-[11.5px]">
               {/* Trio Resonance Summary Bar */}
               <div className="rounded-lg bg-[var(--bg-card)] border border-[var(--accent-gold)]/45 px-2.5 py-2 flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-1.5 min-w-0">
                   <span className="px-1.5 py-0.5 rounded pill-gold text-[11.5px] font-mono font-bold shrink-0">
                     三靈共鳴 Lv.{trioResonance.totalLevel}/{trioResonance.maxTotalLevel}
                   </span>
-                  <span className="font-serif-editorial font-bold text-[11px] text-[var(--text-main)] truncate">
+                  <span className="font-serif-editorial font-bold text-[11.5px] text-[var(--text-main)] truncate">
                     {trioResonance.title} · {trioResonance.bonusDesc}
                   </span>
                 </div>
@@ -994,7 +996,7 @@ export function CompanionDockCard({
                       }`}
                     >
                       <div className="flex items-center justify-between gap-1">
-                        <span className="font-serif-editorial font-bold text-[11px] text-[var(--text-main)] truncate">
+                        <span className="font-serif-editorial font-bold text-[11.5px] text-[var(--text-main)] truncate">
                           {spec.nameZh}
                         </span>
                         <span className="text-[11.5px] font-mono tone-brand font-bold">
@@ -1097,7 +1099,7 @@ export function CompanionDockCard({
                   <span className="font-serif-editorial font-bold text-[var(--text-main)] text-xs">
                     {mascot.nameZh}（{mascot.nameEn}）
                   </span>
-                  <span className="text-[var(--text-muted)] ml-1.5 text-[11px]">
+                  <span className="text-[var(--text-muted)] ml-1.5 text-[11.5px]">
                     {mascot.archetypeTag}
                   </span>
                 </div>
@@ -1139,13 +1141,13 @@ export function CompanionDockCard({
                     {mascot.petPeeve}
                   </p>
                   <div className="space-y-1">
-                    <span className="font-semibold text-[var(--text-main)] text-[11px]">
+                    <span className="font-semibold text-[var(--text-main)] text-[11.5px]">
                       對書房夥伴的真心吐槽：
                     </span>
                     {otherMascots.map((otherId) => (
                       <p
                         key={otherId}
-                        className="text-[11px] text-[var(--text-secondary)] pl-2 border-l-2 border-[var(--accent-brand)]/35"
+                        className="text-[11.5px] text-[var(--text-secondary)] pl-2 border-l-2 border-[var(--accent-brand)]/35"
                       >
                         <strong className="text-[var(--text-main)]">
                           評 {GENSHU_MASCOT_TRIO[otherId].nameZh}：
@@ -1162,7 +1164,7 @@ export function CompanionDockCard({
               )}
 
               {tier.level >= 5 ? (
-                <div className="rounded-lg bg-[var(--bg-card)] border border-[var(--accent-gold)]/45 p-2.5 text-[11px] text-[var(--text-secondary)] leading-relaxed">
+                <div className="rounded-lg bg-[var(--bg-card)] border border-[var(--accent-gold)]/45 p-2.5 text-[11.5px] text-[var(--text-secondary)] leading-relaxed">
                   <span className="font-serif-editorial font-bold tone-gold block mb-0.5">
                     {tier.title} · 給你的心底話
                   </span>
@@ -1207,7 +1209,7 @@ export function CompanionDockCard({
                 <p className="font-serif-editorial text-xs font-bold text-[var(--text-main)]">
                   {levelUpBanner.mascotName}晉升 Lv.{levelUpBanner.level}「{levelUpBanner.title}」
                 </p>
-                <p className="text-[11px] text-[var(--text-secondary)] leading-snug">
+                <p className="text-[11.5px] text-[var(--text-secondary)] leading-snug">
                   {levelUpBanner.unlockSummary}
                 </p>
               </div>
@@ -1250,7 +1252,7 @@ export function CompanionDockCard({
               <p className="font-serif-editorial text-xs font-bold text-[var(--text-main)] truncate">
                 {activeOccasion.title}
               </p>
-              <p className="text-[11px] text-[var(--text-secondary)] truncate">
+              <p className="text-[11.5px] text-[var(--text-secondary)] truncate">
                 {activeOccasion.subtitle}
               </p>
             </div>
@@ -1259,7 +1261,7 @@ export function CompanionDockCard({
           <button
             type="button"
             onClick={handleOccasionInteract}
-            className={`px-2.5 py-1 rounded-lg text-[11px] font-serif-editorial font-bold inline-flex items-center gap-1 transition-opacity hover:opacity-90 cursor-pointer shrink-0 ${
+            className={`px-2.5 py-1 rounded-lg text-[11.5px] font-serif-editorial font-bold inline-flex items-center gap-1 transition-opacity hover:opacity-90 cursor-pointer shrink-0 ${
               activeOccasion.bonusXp > 0 && !dailyQuota.occasionBonusClaimed
                 ? "bg-[var(--accent-cinnabar)] text-white"
                 : "bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-main)]"
@@ -1474,7 +1476,7 @@ export function CompanionDockCard({
             comboCount={comboCount}
             prefersReduced={Boolean(prefersReduced)}
           />
-          <span className="text-xs sm:text-[11px] font-serif-editorial font-bold text-[var(--text-main)]">
+          <span className="text-xs sm:text-[11.5px] font-serif-editorial font-bold text-[var(--text-main)]">
             摸摸頭
           </span>
           <span
@@ -1506,7 +1508,7 @@ export function CompanionDockCard({
             alt=""
             aria-hidden="true"
             className="w-4 h-4 object-contain select-none" loading="lazy" decoding="async" />
-          <span className="text-xs sm:text-[11px] font-serif-editorial font-bold text-[var(--text-main)]">
+          <span className="text-xs sm:text-[11.5px] font-serif-editorial font-bold text-[var(--text-main)]">
             餵點心
           </span>
           <span className="text-[11.5px] font-mono text-[var(--text-muted)] leading-none">
@@ -1525,7 +1527,7 @@ export function CompanionDockCard({
           }`}
         >
           <Smile className="w-3.5 h-3.5 tone-gold" />
-          <span className="text-xs sm:text-[11px] font-serif-editorial font-bold text-[var(--text-main)]">
+          <span className="text-xs sm:text-[11.5px] font-serif-editorial font-bold text-[var(--text-main)]">
             聽笑話
           </span>
           <span className="text-[11.5px] font-mono text-[var(--text-muted)] leading-none">
@@ -1544,7 +1546,7 @@ export function CompanionDockCard({
           }`}
         >
           <ScrollText className="w-3.5 h-3.5 tone-brand" />
-          <span className="text-xs sm:text-[11px] font-serif-editorial font-bold text-[var(--text-main)]">
+          <span className="text-xs sm:text-[11.5px] font-serif-editorial font-bold text-[var(--text-main)]">
             一言籤
           </span>
           <span className="text-[11.5px] font-mono text-[var(--text-muted)] leading-none">
@@ -1563,7 +1565,7 @@ export function CompanionDockCard({
           }`}
         >
           <Wind className={`w-3.5 h-3.5 ${sealedToday ? "" : "tone-jade"}`} />
-          <span className="text-xs sm:text-[11px] font-serif-editorial font-bold">
+          <span className="text-xs sm:text-[11.5px] font-serif-editorial font-bold">
             {sealedToday ? "再定心" : "定心印"}
           </span>
           <span className="text-[11.5px] font-mono opacity-80 leading-none">
@@ -1762,7 +1764,7 @@ export function CompanionDockCard({
                 <p className="text-[11.5px] text-[var(--text-main)] leading-relaxed">
                   {activeTalisman.guidance}
                 </p>
-                <p className="text-[11px] text-[var(--text-secondary)]">
+                <p className="text-[11.5px] text-[var(--text-secondary)]">
                   <strong className="text-[var(--text-main)]">今日開運微動作：</strong>
                   {activeTalisman.microAction}
                 </p>
@@ -1804,7 +1806,7 @@ export function CompanionDockCard({
                 <p className="font-serif-editorial text-[11.5px] text-[var(--text-secondary)]">
                   「{drawnSlip.slip.verse}」
                 </p>
-                <p className="text-[11px] text-[var(--text-muted)] leading-snug">
+                <p className="text-[11.5px] text-[var(--text-muted)] leading-snug">
                   {drawnSlip.slip.tip}
                 </p>
                 {drawnSlip.xuanhuBonus && (
@@ -1935,7 +1937,7 @@ export function CompanionDockCard({
         <button
           type="button"
           onClick={() => onOpenAchievements("achievements")}
-          className="px-2.5 py-1 rounded-xl pill-gold border border-[var(--accent-gold)]/50 hover:border-[var(--accent-gold)] text-[11px] font-serif-editorial font-bold inline-flex items-center gap-1 cursor-pointer transition-colors shrink-0"
+          className="px-2.5 py-1 rounded-xl pill-gold border border-[var(--accent-gold)]/50 hover:border-[var(--accent-gold)] text-[11.5px] font-serif-editorial font-bold inline-flex items-center gap-1 cursor-pointer transition-colors shrink-0"
         >
           <Award className="w-3.5 h-3.5" />
           <span>

@@ -1,5 +1,6 @@
 "use client";
 
+import { SongCornerMarks } from "@/components/common/EditorialPrimitives";
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
@@ -145,8 +146,9 @@ export function DailyBriefingCard({
     <section
       id="daily-briefing"
       aria-label="今日運勢與黃曆簡報"
-      className="surface-card rounded-2xl p-4 sm:p-5 border border-[var(--border-subtle)] space-y-4"
+      className="relative overflow-hidden surface-card rounded-2xl p-4 sm:p-5 border border-[var(--border-subtle)] space-y-4"
     >
+      <SongCornerMarks size="sm" />
       {/* Header Row: Segmented Switcher + Date / Lunar Stamp */}
       <div className="flex flex-wrap items-center justify-between gap-2.5">
         <div
@@ -187,7 +189,7 @@ export function DailyBriefingCard({
           })}
         </div>
 
-        <div className="flex items-center gap-1.5 text-[11px] font-mono text-[var(--text-muted)]">
+        <div className="flex items-center gap-1.5 text-[11.5px] font-mono text-[var(--text-muted)]">
           <span>{briefing.dateLabel}</span>
           <span aria-hidden="true">·</span>
           <span>{briefing.almanac.dayGanZhi}日</span>
@@ -305,7 +307,7 @@ export function DailyBriefingCard({
                     </div>
                     <Link
                       href="/natal"
-                      className="inline-flex items-center gap-0.5 text-[11px] font-semibold tone-brand hover:underline underline-offset-2 shrink-0"
+                      className="inline-flex items-center gap-0.5 text-[11.5px] font-semibold tone-brand hover:underline underline-offset-2 shrink-0"
                     >
                       <span>查看本命星盤</span>
                       <ChevronRight className="w-3.5 h-3.5" />
@@ -324,7 +326,7 @@ export function DailyBriefingCard({
               <div className="grid grid-cols-3 gap-2.5 pt-2 border-t border-[var(--border-subtle)]/80">
                 {dimensionBars.map((dim) => (
                   <div key={dim.label} className="space-y-1">
-                    <div className="flex items-center justify-between text-[11px]">
+                    <div className="flex items-center justify-between text-[11.5px]">
                       <span className="text-[var(--text-muted)]">{dim.label}</span>
                       <span className="font-mono font-bold text-[var(--text-main)] tabular-nums">
                         {dim.value}
@@ -390,7 +392,7 @@ export function DailyBriefingCard({
                           }
                     }
                     aria-pressed={effectiveSealed}
-                    className={`relative overflow-hidden select-none px-3 py-1.5 rounded-xl border text-[11px] font-serif-editorial font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
+                    className={`relative overflow-hidden select-none px-3 py-1.5 rounded-xl border text-[11.5px] font-serif-editorial font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
                       effectiveSealed
                         ? "pill-cinnabar border-[var(--accent-cinnabar)]/55"
                         : "surface-elevated border-[var(--border-strong)] hover:border-[var(--accent-brand)] text-[var(--text-main)]"
@@ -450,7 +452,7 @@ export function DailyBriefingCard({
                             今日定心落印完成
                           </span>
                         </div>
-                        <p className="text-[11px] text-[var(--text-secondary)] leading-snug">
+                        <p className="text-[11.5px] text-[var(--text-secondary)] leading-snug">
                           硃砂印記已落定，把專注留給今日最值得推進的那一件事。
                         </p>
                       </div>
@@ -521,7 +523,7 @@ export function DailyBriefingCard({
                     屬{briefing.almanac.personalZodiacRelation.userZodiac} · {briefing.almanac.personalZodiacRelation.status}
                   </span>
                 </div>
-                <div className="text-[11px] text-[var(--text-muted)]">
+                <div className="text-[11.5px] text-[var(--text-muted)]">
                   {briefing.moonPhase} · 二十八宿【{briefing.almanac.xiu28}・{briefing.almanac.xiuLuck}】
                 </div>
               </div>
@@ -586,7 +588,7 @@ export function DailyBriefingCard({
               ))}
             </div>
 
-            <div className="text-[11px] text-[var(--text-muted)] px-1 leading-relaxed">
+            <div className="text-[11.5px] text-[var(--text-muted)] px-1 leading-relaxed">
               <span className="font-serif-editorial font-semibold text-[var(--text-secondary)] mr-1.5">
                 彭祖百忌：
               </span>

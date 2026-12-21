@@ -25,6 +25,7 @@ import {
   X,
 } from "lucide-react";
 import { BrandEmblem, BrandLockup, SongColophonRule } from "@/components/common/BrandEmblem";
+import { SongCornerMarks, SongVermilionChop } from "@/components/common/EditorialPrimitives";
 import { TaijiThemeToggle } from "@/components/common/TaijiThemeToggle";
 import {
   CORE_STUDIO_QUICK_LINKS,
@@ -1199,16 +1200,33 @@ export function AppHomeClient() {
         >
           <PwaInstallBanner />
 
-          {/* 1. Unified Celestial Shichen Hero & Active Profile Card */}
+          {/* 1. Unified Celestial Shichen Hero & Active Profile Card — CIS v7.6 Song Monograph */}
           <m.section
             {...fadeUp(0)}
-            className="relative antique-frame rounded-2xl p-5 sm:p-6 overflow-hidden"
+            className="relative antique-frame archival-corner-frame rounded-2xl p-5 sm:p-6 overflow-hidden"
           >
+            <div className="song-hero-glaze" aria-hidden="true" />
+            {/* Bespoke Song-Dynasty Misty Celadon Mountain Horizon Backdrop */}
+            <div className="absolute inset-0 pointer-events-none select-none overflow-hidden" aria-hidden="true">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/brand/home-study-horizon.jpg"
+                alt=""
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
+                className={`w-full h-full object-cover object-right transition-opacity duration-500 ${
+                  isYin ? "opacity-[0.12] mix-blend-screen" : "opacity-[0.52]"
+                }`}
+              />
+              <div className="absolute inset-0 bg-gradient-to-r from-[var(--bg-card)]/90 via-[var(--bg-card)]/55 to-transparent" />
+            </div>
+            <SongCornerMarks size="md" className="z-10" />
             <ShichenCelestialHalo />
 
             <div className="relative z-10 space-y-4">
               {/* Top Shichen & Storage Status Pill Row */}
-              <div className="flex items-center justify-between gap-2 text-[11px] font-mono tracking-[0.12em] text-[var(--text-muted)]">
+              <div className="flex items-center justify-between gap-2 text-[11.5px] font-mono tracking-[0.12em] text-[var(--text-muted)]">
                 <div className="flex items-center gap-2 min-w-0">
                   <span className="px-2 py-0.5 rounded-md pill-brand font-bold shrink-0">
                     {timeMeta.shichen}
@@ -1246,9 +1264,12 @@ export function AppHomeClient() {
               {/* Clean Greeting + Shichen-Aware GENSHU Mascot Trio Companion */}
               <div className="flex items-center justify-between gap-3">
                 <div className="space-y-1 min-w-0">
-                  <h1 className="font-serif-editorial text-2xl sm:text-[28px] font-bold tracking-[0.03em] text-[var(--text-main)] leading-snug">
-                    {activeName ? `${activeName}，${timeMeta.greeting}` : timeMeta.greeting}
-                  </h1>
+                  <div className="flex items-center gap-2.5 flex-wrap">
+                    <h1 className="font-serif-editorial text-2xl sm:text-[28px] font-bold tracking-[0.03em] text-[var(--text-main)] leading-snug">
+                      {activeName ? `${activeName}，${timeMeta.greeting}` : timeMeta.greeting}
+                    </h1>
+                    <SongVermilionChop char="樞" />
+                  </div>
                   <p className="text-xs sm:text-[13px] text-[var(--text-secondary)]">
                     {timeMeta.cue}
                   </p>
@@ -1321,9 +1342,10 @@ export function AppHomeClient() {
 
               {/* Quiet Daily One-Liner Divider */}
               {hydrated && dailyBriefing?.headline && (
-                <div className="pt-3 border-t border-[var(--border-subtle)]/70 flex items-baseline gap-2.5">
-                  <span className="text-[11px] font-mono tracking-[0.1em] tone-gold font-semibold shrink-0">
-                    {dailyBriefing.focusTag || "今日一句"}
+                <div className="pt-3 border-t border-[var(--accent-gold)]/25 flex items-baseline gap-2.5">
+                  <span className="inline-flex items-center gap-1.5 text-[11.5px] font-mono tracking-[0.12em] tone-gold font-semibold shrink-0">
+                    <span className="w-1.5 h-1.5 rotate-45 bg-[var(--accent-gold)]/80 shrink-0" aria-hidden="true" />
+                    <span>{dailyBriefing.focusTag || "今日一句"}</span>
                   </span>
                   <p className="text-xs sm:text-[13px] font-serif-editorial text-[var(--text-main)] leading-relaxed">
                     {dailyBriefing.headline}
@@ -1338,7 +1360,7 @@ export function AppHomeClient() {
               >
                 <Link
                   href={activeForm ? "/overview" : "/onboarding"}
-                  className="flex items-center justify-between gap-3 rounded-xl surface-elevated border border-[var(--border-strong)]/70 hover:border-[var(--accent-brand)] px-3.5 py-3 transition-colors group"
+                  className="flex items-center justify-between gap-3 rounded-xl surface-elevated border border-[var(--border-strong)]/70 border-l-2 border-l-[var(--accent-brand)]/75 hover:border-[var(--accent-brand)] px-3.5 py-3 transition-colors group"
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <span
@@ -1354,7 +1376,7 @@ export function AppHomeClient() {
                       <div className="font-bold text-[13.5px] text-[var(--text-main)] truncate">
                         {activeName || "建立你的專屬命盤"}
                       </div>
-                      <div className="text-[11px] font-mono text-[var(--text-muted)] truncate mt-0.5">
+                      <div className="text-[11.5px] font-mono text-[var(--text-muted)] truncate mt-0.5">
                         {activeBirthSummary || "輸入出生時間，同步開啟東西方十脈與每日運勢"}
                       </div>
                     </div>
@@ -1372,7 +1394,7 @@ export function AppHomeClient() {
                 <button
                   type="button"
                   onClick={() => setShowSettlingModal(true)}
-                  className={`min-h-[56px] rounded-xl px-3 py-2.5 border text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm flex items-center gap-2.5 cursor-pointer group ${
+                  className={`min-h-[56px] rounded-xl px-3 py-2.5 border text-left transition-all duration-200 hover:-translate-y-0.5 flex items-center gap-2.5 cursor-pointer group ${
                     sealedToday
                       ? "pill-jade border-[var(--accent-jade)]/45 hover:opacity-90"
                       : "surface-elevated border-[var(--accent-cinnabar)]/40 hover:border-[var(--accent-cinnabar)]"
@@ -1385,7 +1407,7 @@ export function AppHomeClient() {
                     <div className="font-serif-editorial font-bold text-xs text-[var(--text-main)] truncate">
                       {sealedToday ? "今日已定心" : "今日定心"}
                     </div>
-                    <div className="text-[11px] text-[var(--text-muted)] truncate">
+                    <div className="text-[11.5px] text-[var(--text-muted)] truncate">
                       {hydrated && settlingMetrics.currentStreak > 0
                         ? `連續 ${settlingMetrics.currentStreak} 天`
                         : "1 分鐘靜心"}
@@ -1437,7 +1459,7 @@ export function AppHomeClient() {
                         <div className="font-serif-editorial font-bold text-xs text-[var(--text-main)] group-hover:text-[var(--accent-brand)] transition-colors truncate">
                           {item.title}
                         </div>
-                        <div className="text-[11px] text-[var(--text-muted)] truncate">
+                        <div className="text-[11.5px] text-[var(--text-muted)] truncate">
                           {item.sub}
                         </div>
                       </div>
@@ -1452,10 +1474,12 @@ export function AppHomeClient() {
           <m.section {...fadeUp(0.04)} aria-label="今日中樞" className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2 px-0.5">
               <div className="flex items-center gap-2">
-                <span className="font-mono text-xs font-bold tone-gold tracking-[0.12em]">01</span>
-                <h2 className="font-serif-editorial text-[14.5px] font-bold text-[var(--text-main)] tracking-[0.04em]">
+                <span className="font-mono text-xs font-bold tone-gold tracking-[0.14em]">01</span>
+                <span className="w-1 h-1 rotate-45 bg-[var(--accent-gold)]/75 shrink-0" aria-hidden="true" />
+                <h2 className="font-serif-editorial text-[15px] font-bold text-[var(--text-main)] tracking-[0.04em]">
                   今日中樞
                 </h2>
+                <SongVermilionChop char="運" />
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
@@ -1486,7 +1510,7 @@ export function AppHomeClient() {
                       <span className="relative z-10 inline-flex items-center gap-1.5">
                         <span>氣運與黃曆</span>
                         {hydrated && (
-                          <span className="text-[11px] font-mono tone-gold">
+                          <span className="text-[11.5px] font-mono tone-gold">
                             {dailyBriefing.almanac.dayGanZhi}日
                           </span>
                         )}
@@ -1513,7 +1537,7 @@ export function AppHomeClient() {
                       )}
                       <span className="relative z-10 inline-flex items-center gap-1.5">
                         <span>靈獸陪伴閣</span>
-                        <span className="text-[11px] font-mono tone-brand">
+                        <span className="text-[11.5px] font-mono tone-brand">
                           {GENSHU_MASCOT_TRIO[activeMascot].nameZh}
                         </span>
                       </span>
@@ -1638,10 +1662,12 @@ export function AppHomeClient() {
           <div className="space-y-3">
             <div className="flex items-center justify-between px-0.5">
               <div className="flex items-center gap-2">
-                <span className="font-mono text-xs font-bold tone-gold tracking-[0.12em]">02</span>
-                <h2 className="font-serif-editorial text-[14.5px] font-bold text-[var(--text-main)] tracking-[0.04em]">
+                <span className="font-mono text-xs font-bold tone-gold tracking-[0.14em]">02</span>
+                <span className="w-1 h-1 rotate-45 bg-[var(--accent-gold)]/75 shrink-0" aria-hidden="true" />
+                <h2 className="font-serif-editorial text-[15px] font-bold text-[var(--text-main)] tracking-[0.04em]">
                   核心專館與書房紀錄
                 </h2>
+                <SongVermilionChop char="藏" />
               </div>
               <Link
                 href="/cross"
@@ -1665,17 +1691,20 @@ export function AppHomeClient() {
                 >
                   <Link
                     href={tile.href}
-                    className="h-full surface-card rounded-2xl p-3.5 sm:p-4 border border-[var(--border-subtle)] hover:border-[var(--accent-brand)]/55 transition-all duration-200 flex flex-col justify-between gap-3 group"
+                    className="relative overflow-hidden h-full surface-card rounded-2xl p-3.5 sm:p-4 border border-[var(--border-subtle)] hover:border-[var(--accent-brand)]/60 transition-colors duration-200 flex flex-col justify-between gap-3 group"
                   >
-                    <div className="flex items-start justify-between gap-2">
-                      <BrandEmblem size={32} kiln={tile.kiln} />
+                    <SongCornerMarks size="sm" />
+                    <div className="relative z-10 flex items-start justify-between gap-2">
+                      <span className="inline-flex items-center justify-center rounded-full p-1 border border-[var(--accent-gold)]/30 bg-[var(--bg-card-elevated)]/65">
+                        <BrandEmblem size={30} kiln={tile.kiln} />
+                      </span>
                       <ArrowUpRight className="w-3.5 h-3.5 text-[var(--text-muted)] group-hover:text-[var(--accent-brand)] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </div>
                     <div>
                       <div className="font-serif-editorial font-bold text-sm text-[var(--text-main)] group-hover:text-[var(--accent-brand)] transition-colors">
                         {tile.title}
                       </div>
-                      <div className="text-[11px] text-[var(--text-muted)] mt-0.5">
+                      <div className="text-[11.5px] text-[var(--text-muted)] mt-0.5">
                         {tile.sub}
                       </div>
                     </div>
@@ -1689,8 +1718,9 @@ export function AppHomeClient() {
           {/* 4. Unified Personal Shelf (Animated Segmented Switcher: 收藏命造 | 近期日誌) */}
           <m.section
             {...fadeUp(0.16)}
-            className="lg:col-span-5 surface-card rounded-2xl p-4 sm:p-5 border border-[var(--border-subtle)] shadow-[0_12px_32px_-22px_rgba(24,36,34,0.16)] space-y-3.5"
+            className="relative overflow-hidden lg:col-span-5 antique-frame rounded-2xl p-4 sm:p-5 space-y-3.5"
           >
+            <SongCornerMarks size="sm" />
             <div className="flex items-center justify-between gap-2">
               <div
                 role="tablist"
@@ -1876,7 +1906,7 @@ export function AppHomeClient() {
                             <div className="text-xs font-bold text-[var(--text-main)] truncate">
                               {log.title}
                             </div>
-                            <div className="text-[11px] text-[var(--text-muted)] truncate">
+                            <div className="text-[11.5px] text-[var(--text-muted)] truncate">
                               {log.question || log.summary}
                             </div>
                           </div>
@@ -1899,10 +1929,12 @@ export function AppHomeClient() {
           <m.section ref={studioSectionRef} {...fadeUp(0.21)} className="space-y-3 scroll-mt-20">
             <div className="flex items-center justify-between px-0.5">
               <div className="flex items-center gap-2">
-                <span className="font-mono text-xs font-bold tone-gold tracking-[0.12em]">03</span>
-                <h2 className="font-serif-editorial text-[14.5px] font-bold text-[var(--text-main)] tracking-[0.04em]">
+                <span className="font-mono text-xs font-bold tone-gold tracking-[0.14em]">03</span>
+                <span className="w-1 h-1 rotate-45 bg-[var(--accent-gold)]/75 shrink-0" aria-hidden="true" />
+                <h2 className="font-serif-editorial text-[15px] font-bold text-[var(--text-main)] tracking-[0.04em]">
                   二十專館直達
                 </h2>
+                <SongVermilionChop char="卷" />
               </div>
               <button
                 type="button"
@@ -1957,7 +1989,7 @@ export function AppHomeClient() {
                             <div className="text-xs font-bold text-[var(--text-main)] group-hover:text-[var(--accent-brand)] truncate transition-colors">
                               {item.label}
                             </div>
-                            <div className="text-[11px] text-[var(--text-muted)] line-clamp-1 mt-0.5">
+                            <div className="text-[11.5px] text-[var(--text-muted)] line-clamp-1 mt-0.5">
                               {item.desc}
                             </div>
                           </div>
@@ -2065,7 +2097,7 @@ export function AppHomeClient() {
                 {NAV_GROUPS.map((group) => (
                   <div
                     key={group.code}
-                    className="surface-card rounded-2xl p-3.5 border border-[var(--border-subtle)] space-y-2"
+                    className="relative overflow-hidden surface-card rounded-2xl p-3.5 border border-[var(--border-subtle)] space-y-2"
                   >
                     <div className="flex items-center gap-2 pb-1.5 border-b border-[var(--border-subtle)]/70">
                       <span className="font-mono text-[11.5px] font-bold tone-gold">
@@ -2101,7 +2133,7 @@ export function AppHomeClient() {
           {/* Whisper-Quiet Legal Footer */}
           <footer className="pt-3 space-y-3.5">
             <SongColophonRule compact />
-            <div className="text-[11px] text-[var(--text-muted)] flex flex-col sm:flex-row items-center justify-between gap-2.5 text-center sm:text-left">
+            <div className="text-[11.5px] text-[var(--text-muted)] flex flex-col sm:flex-row items-center justify-between gap-2.5 text-center sm:text-left">
             <span>僅供自我覺察與文化參考</span>
             <div className="flex flex-wrap items-center justify-center gap-3.5">
               <Link href="/" className="hover:text-[var(--text-main)] transition-colors">
