@@ -2,6 +2,11 @@
 
 > Active recent releases (`v12.230`–latest). Older historical releases are preserved in [`docs/archive/CHANGELOG_ARCHIVE.md`](./docs/archive/CHANGELOG_ARCHIVE.md).
 
+## [12.258.0] — 2026-12-21
+- **Brand Story Page (`/brand`) & Masthead Editorial Art Redesign**:
+  - Fixed left-slot clipping collision in `SiteMasthead.tsx` (`shrink-0`) and refined `BrandPageClient.tsx` masthead into an uncluttered Song-edition gallery rail (replacing the cramped 8-item pill box and colliding gold badge with a hairline `品牌誌` subtitle and airy 2-character classical chapter anchors `起源・故事・觀點・原則・用途・靈獸・識別・問答` with gold bottom hairline indicators).
+  - Redesigned the `/brand` Manifesto Hero from generic SaaS pill/box cards into a Song-dynasty archival monograph stage: concentric armillary meridian SVG watermark, architectural corner hairline brackets, desktop vertical folio marginalia (`卷首・品牌誌` / `FOLIO I・GENSHU`), ceremonial double-ring `BrandEmblem` crest with diamond-flanked gold hairline colophon, and calligraphic inscription motto with vermilion seal chop (`樞`).
+
 ## [12.257.0] — 2026-12-21
 - **Database Architecture Optimization (Cloud RLS + Conflict-Safe Sync + Modular Lexicons)**:
   - Added Supabase migration `supabase/migrations/20261221200000_genshu_vault_optimistic_lock_and_roaming.sql` with automatic `BEFORE UPDATE` `touch_updated_at()` triggers across all 3 user tables, `revision` optimistic concurrency column + `bump_vault_revision()` trigger & index on `user_vault_snapshots`, and `default_birth_profile jsonb` on `user_profiles` for cross-app birth-profile roaming.

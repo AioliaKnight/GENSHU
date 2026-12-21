@@ -68,7 +68,15 @@ const childApps = [...childAppsBlock.matchAll(/path:\s*"([^"]+)",\s*\n\s*brandNa
 }));
 
 // 4. Tarot Quiz, Decans & Module Tree
-const quizSrc = readUtf8("src/features/tarot/core/academyQuizDB.ts");
+const quizDirRel = "src/features/tarot/core/quiz";
+const quizDirAbs = path.join(ROOT, quizDirRel);
+const quizSrcParts = [readUtf8("src/features/tarot/core/academyQuizDB.ts")];
+if (fs.existsSync(quizDirAbs)) {
+  for (const f of fs.readdirSync(quizDirAbs).sort()) {
+    if (f.endsWith(".ts")) quizSrcParts.push(readUtf8(path.join(quizDirRel, f)));
+  }
+}
+const quizSrc = quizSrcParts.join("\n");
 const quizBlockRe = /id:\s*"([^"]+)"[\s\S]*?options:\s*\[([\s\S]*?)\],\s*correctIndex:\s*(\d+),([\s\S]*?)explanation:/g;
 const tarotQuizCount = [...quizSrc.matchAll(quizBlockRe)].length;
 

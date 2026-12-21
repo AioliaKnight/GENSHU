@@ -9,13 +9,7 @@ import {
   SongColophonRule,
 } from "@/components/common/BrandEmblem";
 import { TaijiThemeToggle } from "@/components/common/TaijiThemeToggle";
-import {
-  MASTHEAD_NAV_ITEM_ACTIVE,
-  MASTHEAD_NAV_ITEM_BASE,
-  MASTHEAD_NAV_ITEM_IDLE,
-  MASTHEAD_NAV_TRACK_CLASS,
-  SiteMasthead,
-} from "@/components/layout/SiteMasthead";
+import { SiteMasthead } from "@/components/layout/SiteMasthead";
 import { BRAND_IDENTITY } from "@/lib/brand";
 import { GENSHU_MASCOT_TRIO, type MascotId } from "@/lib/mascot/genshuTrioProfile";
 import { STORAGE_KEYS } from "@/lib/storage";
@@ -30,14 +24,14 @@ import {
 } from "lucide-react";
 
 const BRAND_SECTIONS = [
-  { id: "etymology", label: "命名起源" },
-  { id: "story", label: "品牌故事" },
-  { id: "philosophy", label: "命理觀點" },
-  { id: "vows", label: "五大原則" },
-  { id: "how-it-helps", label: "實際用途" },
-  { id: "companions", label: "書房靈獸" },
-  { id: "cis", label: "視覺識別" },
-  { id: "faq", label: "常見問答" },
+  { id: "etymology", label: "起源", fullLabel: "命名起源" },
+  { id: "story", label: "故事", fullLabel: "品牌故事" },
+  { id: "philosophy", label: "觀點", fullLabel: "命理觀點" },
+  { id: "vows", label: "原則", fullLabel: "五大原則" },
+  { id: "how-it-helps", label: "用途", fullLabel: "實際用途" },
+  { id: "companions", label: "靈獸", fullLabel: "書房靈獸" },
+  { id: "cis", label: "識別", fullLabel: "視覺識別" },
+  { id: "faq", label: "問答", fullLabel: "常見問答" },
 ] as const;
 
 type BrandSectionId = (typeof BRAND_SECTIONS)[number]["id"];
@@ -123,15 +117,19 @@ export function BrandPageClient() {
             <Link href="/" className="flex items-center shrink-0 group">
               <BrandLockup size="md" variant="seal" interactive />
             </Link>
-            <span className="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-lg text-[11px] font-bold pill-gold whitespace-nowrap">
-              品牌介紹
+            <span
+              aria-hidden="true"
+              className="hidden xl:inline-block h-3.5 w-px bg-[var(--border-strong)]/70"
+            />
+            <span className="hidden xl:inline-flex items-center text-[11.5px] font-serif-editorial tracking-[0.22em] text-[var(--text-muted)] whitespace-nowrap">
+              品牌誌
             </span>
           </>
         }
         center={
           <nav
             aria-label="品牌介紹章節導覽"
-            className={`hidden lg:flex ${MASTHEAD_NAV_TRACK_CLASS}`}
+            className="hidden lg:flex items-center gap-1 xl:gap-2 min-w-0"
           >
             {BRAND_SECTIONS.map((sec) => {
               const isActive = activeSection === sec.id;
@@ -139,12 +137,24 @@ export function BrandPageClient() {
                 <a
                   key={sec.id}
                   href={`#${sec.id}`}
+                  title={sec.fullLabel}
+                  aria-label={sec.fullLabel}
                   aria-current={isActive ? "location" : undefined}
-                  className={`${MASTHEAD_NAV_ITEM_BASE} ${
-                    isActive ? MASTHEAD_NAV_ITEM_ACTIVE : MASTHEAD_NAV_ITEM_IDLE
+                  className={`relative px-2.5 py-2 text-[12.5px] font-serif-editorial tracking-[0.14em] transition-colors whitespace-nowrap ${
+                    isActive
+                      ? "tone-brand font-bold"
+                      : "text-[var(--text-secondary)] hover:text-[var(--text-main)] font-medium"
                   }`}
                 >
-                  {sec.label}
+                  <span>{sec.label}</span>
+                  <span
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute left-2.5 right-2.5 bottom-0.5 h-[1.5px] transition-opacity ${
+                      isActive
+                        ? "opacity-100 bg-gradient-to-r from-transparent via-[var(--accent-gold)] to-transparent"
+                        : "opacity-0"
+                    }`}
+                  />
                 </a>
               );
             })}
@@ -175,44 +185,140 @@ export function BrandPageClient() {
       />
 
       <main className="flex-1">
-        {/* 2. Brand Manifesto Hero */}
-        <section className="relative overflow-hidden border-b border-[var(--border-subtle)]/80 py-14 sm:py-22">
-          <CelestialArchivalBackdrop motif="sumi" className="opacity-30" />
-          <div className="relative max-w-5xl mx-auto px-4 sm:px-6 text-center space-y-6 sm:space-y-7">
-            <div className="inline-flex max-w-full items-center gap-2 px-3.5 py-1.5 rounded-full surface-card border border-[var(--border-subtle)] text-[11px] font-mono tracking-[0.14em] uppercase tone-gold font-bold">
-              <BrandEmblem size={16} variant="seal" className="rounded" />
-              <span>ABOUT · {BRAND_IDENTITY.fullName}</span>
-            </div>
+        {/* 2. Brand Manifesto Hero — Song-Edition Archival Monograph */}
+        <section className="relative overflow-hidden border-b border-[var(--border-subtle)]/80 py-16 sm:py-24 lg:py-28">
+          <CelestialArchivalBackdrop motif="sumi" className="opacity-35" />
 
-            <div className="space-y-4">
-              <h1 className="font-serif-editorial text-3xl sm:text-5xl font-bold tracking-[0.04em] leading-[1.26] text-[var(--text-main)] text-balance max-w-3xl mx-auto">
-                {BRAND_IDENTITY.brandStory.headline}
-              </h1>
-              <p className="editorial-prose text-sm sm:text-[16px] leading-[1.9] text-[var(--text-secondary)] max-w-2xl mx-auto">
-                {BRAND_IDENTITY.brandStory.subheadline}
-              </p>
-            </div>
+          {/* Delicate Armillary Meridian Watermark (theme-adaptive, zero visual noise) */}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 640 640"
+            fill="none"
+            className="pointer-events-none select-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[480px] sm:w-[620px] h-[480px] sm:h-[620px] text-[var(--accent-gold)] opacity-[0.16]"
+          >
+            <circle cx="320" cy="320" r="290" stroke="currentColor" strokeWidth="0.75" strokeDasharray="3 7" />
+            <circle cx="320" cy="320" r="228" stroke="currentColor" strokeWidth="0.65" />
+            <circle cx="320" cy="320" r="164" stroke="currentColor" strokeWidth="0.55" strokeDasharray="2 6" />
+            <line x1="320" y1="16" x2="320" y2="624" stroke="currentColor" strokeWidth="0.5" />
+            <line x1="16" y1="320" x2="624" y2="320" stroke="currentColor" strokeWidth="0.5" />
+            <circle cx="320" cy="92" r="2.5" fill="currentColor" />
+            <circle cx="320" cy="548" r="2.5" fill="currentColor" />
+            <circle cx="92" cy="320" r="2.5" fill="currentColor" />
+            <circle cx="548" cy="320" r="2.5" fill="currentColor" />
+          </svg>
 
-            <blockquote className="inline-block max-w-full reading-well rounded-2xl px-6 sm:px-7 py-3 border border-[var(--border-subtle)] text-sm sm:text-base font-serif-editorial tracking-[0.12em] text-[var(--text-main)]">
-              「{BRAND_IDENTITY.cisMotto}」
-            </blockquote>
+          <div className="relative max-w-5xl mx-auto px-4 sm:px-8">
+            {/* Architectural Song-Folio Corner Registration Marks */}
+            <div className="relative px-2 py-4 sm:px-10 sm:py-8">
+              <span aria-hidden="true" className="hidden sm:block pointer-events-none absolute top-0 left-0 w-5 h-5 border-t border-l border-[var(--accent-gold)]/55" />
+              <span aria-hidden="true" className="hidden sm:block pointer-events-none absolute top-0 right-0 w-5 h-5 border-t border-r border-[var(--accent-gold)]/55" />
+              <span aria-hidden="true" className="hidden sm:block pointer-events-none absolute bottom-0 left-0 w-5 h-5 border-b border-l border-[var(--accent-gold)]/55" />
+              <span aria-hidden="true" className="hidden sm:block pointer-events-none absolute bottom-0 right-0 w-5 h-5 border-b border-r border-[var(--accent-gold)]/55" />
 
-            <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
-              <Link
-                href="/home"
-                className="btn-imperial btn-tactile px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 touch-manipulation"
+              {/* Quiet Vertical Monograph Marginalia (Desktop Only) */}
+              <div
+                aria-hidden="true"
+                style={{ writingMode: "vertical-rl" }}
+                className="hidden lg:flex items-center gap-3 pointer-events-none select-none absolute left-2 top-1/2 -translate-y-1/2 text-[11.5px] font-serif-editorial tracking-[0.38em] text-[var(--text-muted)]/65"
               >
-                <Home className="w-4 h-4" />
-                <span>前往 APP 首頁</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-              <Link
-                href="/"
-                className="btn-secondary btn-tactile px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 touch-manipulation"
+                <span>卷首</span>
+                <span className="w-px h-6 bg-[var(--accent-gold)]/45" />
+                <span>品牌誌</span>
+              </div>
+              <div
+                aria-hidden="true"
+                style={{ writingMode: "vertical-rl" }}
+                className="hidden lg:flex items-center gap-3 pointer-events-none select-none absolute right-2 top-1/2 -translate-y-1/2 text-[11.5px] font-mono tracking-[0.26em] uppercase text-[var(--text-muted)]/55"
               >
-                <Layers className="w-4 h-4 tone-gold" />
-                <span>瀏覽產品介紹</span>
-              </Link>
+                <span>FOLIO I</span>
+                <span className="w-px h-6 bg-[var(--accent-gold)]/45" />
+                <span>GENSHU</span>
+              </div>
+
+              <div className="text-center space-y-7 sm:space-y-9">
+                {/* Ceremonial Brand Seal Crest + Archival Hairline Colophon (Replaces SaaS Pill) */}
+                <div className="flex flex-col items-center gap-4">
+                  <div className="relative inline-flex items-center justify-center p-2 rounded-full border border-[var(--accent-gold)]/35 bg-[var(--bg-page)]/65">
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -inset-1.5 rounded-full border border-[var(--border-subtle)]/70"
+                    />
+                    <BrandEmblem size={40} variant="seal" className="rounded-full" />
+                  </div>
+
+                  <div className="inline-flex items-center justify-center gap-3 sm:gap-4 max-w-full">
+                    <span
+                      aria-hidden="true"
+                      className="h-px w-8 sm:w-16 bg-gradient-to-r from-transparent to-[var(--accent-gold)]/65"
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="w-1.5 h-1.5 rotate-45 bg-[var(--accent-gold)]/80 shrink-0"
+                    />
+                    <span className="text-[11.5px] sm:text-xs font-mono tracking-[0.26em] uppercase tone-gold font-semibold">
+                      ABOUT · {BRAND_IDENTITY.fullName}
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="w-1.5 h-1.5 rotate-45 bg-[var(--accent-gold)]/80 shrink-0"
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="h-px w-8 sm:w-16 bg-gradient-to-l from-transparent to-[var(--accent-gold)]/65"
+                    />
+                  </div>
+                </div>
+
+                {/* Editorial Display Headline & Poetic Lead */}
+                <div className="space-y-5">
+                  <h1 className="font-serif-editorial text-3xl sm:text-[46px] lg:text-[52px] font-bold tracking-[0.06em] leading-[1.28] text-[var(--text-main)] text-balance max-w-3xl mx-auto">
+                    {BRAND_IDENTITY.brandStory.headline}
+                  </h1>
+                  <p className="editorial-prose text-sm sm:text-[15.5px] leading-[1.95] text-[var(--text-secondary)] max-w-xl mx-auto">
+                    {BRAND_IDENTITY.brandStory.subheadline}
+                  </p>
+                </div>
+
+                {/* Calligraphic Inscription Motto with Vermilion Seal Chop */}
+                <figure className="flex flex-col items-center gap-3.5 pt-1">
+                  <span
+                    aria-hidden="true"
+                    className="w-20 h-px bg-gradient-to-r from-transparent via-[var(--accent-gold)]/55 to-transparent"
+                  />
+                  <blockquote className="inline-flex items-center justify-center gap-2.5 flex-wrap px-2 text-sm sm:text-[17px] font-serif-editorial tracking-[0.18em] text-[var(--text-main)]">
+                    <span>「{BRAND_IDENTITY.cisMotto}」</span>
+                    <span
+                      aria-hidden="true"
+                      className="inline-flex items-center justify-center w-5 h-5 rounded-[3px] border border-[var(--accent-cinnabar)]/55 text-[11.5px] leading-none font-serif-editorial tone-cinnabar select-none"
+                    >
+                      樞
+                    </span>
+                  </blockquote>
+                  <span
+                    aria-hidden="true"
+                    className="w-20 h-px bg-gradient-to-r from-transparent via-[var(--accent-gold)]/55 to-transparent"
+                  />
+                </figure>
+
+                {/* Gallery-Proportioned Actions */}
+                <div className="flex flex-wrap items-center justify-center gap-3.5 pt-2">
+                  <Link
+                    href="/home"
+                    className="btn-imperial btn-tactile px-7 py-3 rounded-full text-xs sm:text-sm font-semibold tracking-[0.06em] inline-flex items-center gap-2 touch-manipulation"
+                  >
+                    <Home className="w-4 h-4" />
+                    <span>前往 APP 首頁</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                  <Link
+                    href="/"
+                    className="btn-secondary btn-tactile px-6 py-3 rounded-full text-xs sm:text-sm font-semibold tracking-[0.06em] inline-flex items-center gap-2 touch-manipulation"
+                  >
+                    <Layers className="w-4 h-4 tone-gold" />
+                    <span>瀏覽產品介紹</span>
+                  </Link>
+                </div>
+              </div>
             </div>
           </div>
         </section>
