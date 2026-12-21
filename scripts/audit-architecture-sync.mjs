@@ -161,7 +161,7 @@ if (docsCheck.status !== 0) {
 function walkMarkdown(dir) {
   const results = [];
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (entry.name === "node_modules" || entry.name === ".next" || entry.name === ".git") continue;
+    if (entry.name === "node_modules" || entry.name === ".next" || entry.name === ".git" || entry.name === "archive") continue;
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) results.push(...walkMarkdown(full));
     else if (entry.name.endsWith(".md") && entry.name !== "CHANGELOG.md") results.push(full);
