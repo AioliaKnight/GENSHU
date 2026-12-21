@@ -114,7 +114,10 @@ brand/                        ← VI 資產來源（source of truth，入庫）
 ├── README.md                 ← 本文件
 ├── logo/                     ← 11 形制 × 6 色版 SVG 母檔（66 件）
 ├── digital/                  ← favicon / iOS / Android / PWA 母檔與規格
-├── social/                   ← 社群頭像、封面、OG 模板
+├── social/                   ← 社群頭像、封面、OG、IG 貼文／限動版型、橫幅、分享印卡 v2
+├── pattern/                  ← 無縫圖紋、紋理底圖、分隔線／章節裝飾（§12）
+├── subbrand/                 ← TAROT / BAZI / ZIWEI 子品牌 lockup、圖標、App Icon（§12）
+├── application/              ← Splash、PWA 安裝卡、簽名、簡報、命書內頁、證書、包裝（§12）
 └── print/                    ← CMYK / 燙金 / 印章 / 信頭 / 名片 / 命書封面 / 貼紙
 
 public/brand/
@@ -184,7 +187,7 @@ genshu-{form}-{colorway}.svg
 
 ```bash
 node scripts/generate-brand-assets.mjs           # 產生 SVG 母檔並同步 public/brand/vi/
-node scripts/generate-brand-assets.mjs --png     # 額外產出 PNG（favicon / App Icon / OG 等）
+node scripts/generate-brand-assets.mjs --png     # 額外產出 90 件 PNG（@2x/@3x、300dpi 印刷母檔等）
 node scripts/generate-brand-assets.mjs --check   # 檢查資產完整性（形制 × 色版齊全、命名、尺寸）
 ```
 
@@ -206,3 +209,17 @@ node scripts/generate-brand-assets.mjs --check   # 檢查資產完整性（形�
 | 品牌情境圖 | `public/brand/*.jpg` | 晝夜情境主視覺（非 logo，勿當標誌使用） | `BRAND_CIS.md` |
 
 子品牌資產與主 logo 的關係：可同版面共存，但須保持 §8 安全邊距，且不得拼貼成新標誌（§9）。
+
+---
+
+## 12. VI 延伸應用（v12.278）
+
+| 分類 | 位置 | 數量 | 內容與規格 |
+| :--- | :--- | :--- | :--- |
+| 圖紋系統 | `brand/pattern/` | 31 件 | 圓相星軌／太極格／星軌／宋版格紋／青瓷冰裂紋，240 單位無縫平鋪 × 青瓷／宣白／黑金三基底；4×4 重複 sheet；青瓷釉面／黑底金箔／宣紙紋理 1920×1080（同色階漸層僅限紋理，標誌維持純平面）；分隔線／章節裝飾／宋版四角框透明元件 8 件 |
+| 子品牌 | `brand/subbrand/{tarot,bazi,ziwei}/` | 42 件 | TAROT 花青靛 `#284664` 純英文（牌框 × 四芒星）、BAZI 海棠暗朱 `#8F3B35` 英主中輔（四柱刻度）、ZIWEI 紫檀星靛 `#463B57` 英主中輔（北斗軸線）；各含橫式 lockup 五色版、直式三色版、圖標五色版、1024 App Icon，文字轉外框 |
+| 社群延伸 | `brand/social/`（新增） | 14 件 | IG 貼文 1080×1350 四款、限動 1080×1920 三基底、頭像框雙色、YouTube 2560×1440、Threads 1600×900、分享印卡 v2 三基底 |
+| 產品應用 | `brand/application/` | 17 件 SVG + 1 HTML | Splash（iPhone／Android／平板）、PWA 安裝卡／橫幅、電子郵件簽名（SVG 雙基底 + HTML）、簡報封面／內頁／章節 16:9、A4 命書內頁、A4 橫式證書、提袋／禮盒／封口貼／吊牌 |
+| 高畫質 PNG | `brand/png/`（產生檔） | 90 件 | lockup @2x/@3x、圖標 2048、OG／社群 @2x、pattern 960、紋理 3840×2160、子品牌 @2x、印刷 300dpi（A4 2480×3508 等，含 density metadata） |
+
+圖紋使用原則：pattern 僅作低對比底紋（透明度建議 ≤ 55%），不得壓過標誌與文字；朱砂在圖紋中僅作樞點小面積點睛。子品牌與主品牌同版面時保持 §8 安全邊距，TAROT 載體禁止置入中文（CIS 西方脈絡鐵律）。`/brand` 品牌頁識別章節提供上述資產的展示與 SVG 下載（引用 `public/brand/vi/` 鏡像）。

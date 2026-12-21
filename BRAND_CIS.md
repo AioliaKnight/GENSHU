@@ -488,3 +488,14 @@ GENSHU 尊重傳統五術的清醒位階——**「一命二運三風水，四�
 ### 增補：VI 資產系統與檔案架構（`v12.277`）
 
 品牌識別資產由單一產生器 `scripts/generate-brand-assets.mjs`（外框字形來源 `scripts/brand-glyphs.mjs`，Cinzel／Noto Serif TC／Noto Sans TC 皆為 SIL OFL 1.1）統一產出：11 形制（圖標標準／小尺寸／印章／線稿、純英文橫／直、純中文橫／直、中英組合橫／直／英主中輔）× 6 色版（celadon／white／obsidian／transparent／mono-black／mono-white）共 66 件 Logo SVG，字標全面轉外框路徑，不依賴檢視端字體。來源母檔置於 `brand/logo|digital|social|print/`，網站輸出鏡像於 `public/brand/vi/`，舊檔 `public/brand/genshu-*.svg` 與 `public/favicon.svg` 保留相容並同步改為外框版。數位套件含 favicon、iOS 1024、Android adaptive 三層、PWA maskable、社群頭像／封面、OG／Twitter 靜態標準版；印刷套件含 CMYK 色票、燙金單色、朱砂印章、A4 信頭、名片正反、命書封面與圓形貼紙。PNG 為產生檔（`npm run brand:png`，輸出 `brand/png/` 不入庫）；資產完整性以 `npm run brand:check` 守衛。完整索引、安全邊距、最小尺寸與使用禁忌見 `brand/README.md` 與 `docs/BRAND_ASSET_INDEX.md`。
+
+### 增補：VI 延伸應用系統（`v12.278`）
+
+在 v12.277 Logo 核心之上擴充延伸 VI，全部由同一產生器產出並以 `brand:check` 守衛（394 件資產含網站鏡像）：
+
+- **品牌圖紋系統（`brand/pattern/`，31 件）**：圓相星軌、太極格、星軌、宋版格紋、青瓷冰裂紋五種 240 單位無縫平鋪 pattern × 青瓷／宣白／黑金三基底，附 4×4 重複預覽 sheet；青瓷釉面／黑底金箔／宣紙三張 1920×1080 紋理底圖（細微同色階漸層僅限紋理底圖，標誌本身維持純平面零漸層零陰影）；圓相／星軌分隔線、章節裝飾、宋版四角框共 8 件透明裝飾元件（墨／淺雙色調）。
+- **子品牌 VI（`brand/subbrand/`，42 件）**：`GENSHU · TAROT`（官窯深花青靛 `#284664`，依西方脈絡鐵律維持純英文 latin-only，圖標為塔羅牌框 × 四芒星）、`GENSHU · BAZI`（鈞窯海棠暗朱 `#8F3B35`，英主中輔「八字」，圖標為四柱節氣刻度）、`GENSHU · ZIWEI`（紫檀星靛 `#463B57`，英主中輔「紫微」，圖標為北斗星陣軸線）；各含橫式 lockup 五色版（主釉底／白底／黑底／mono 黑／mono 白）、直式 lockup 三色版、圖標五色版與 1024 App Icon，字標全面轉外框。
+- **社群延伸（`brand/social/` 新增 14 件）**：IG 貼文版型 1080×1350 四款（青瓷引言／白底編輯／黑底鎏金／日課）、限動版型 1080×1920 三基底（預留上下安全區）、頭像框雙色、YouTube 橫幅 2560×1440（置中安全區）、Threads 橫幅 1600×900、分享印卡 v2 三基底（圖紋帶 × 宋版角框 × 朱砂印）。
+- **產品應用（`brand/application/`，17 件 SVG + 電子郵件簽名 HTML）**：App 啟動畫面（iPhone 1290×2796 青瓷／黑底、Android 1080×2400、平板 2048×2732）、PWA 安裝卡與橫幅、電子郵件簽名雙基底、簡報封面／內頁／章節頁 16:9、A4 命書內頁、A4 橫式證書、包裝提袋／禮盒盒面／封口貼／吊牌。
+- **高畫質輸出**：`brand:png` 擴充至 90 件 PNG——lockup @2x/@3x（3040／4560 寬）、圖標 2048、OG／封面／頭像／分享卡／貼文／限動 @2x、pattern 960、紋理 3840×2160、子品牌 lockup @2x 與 App Icon 1024；印刷母檔 300 dpi（A4 2480×3508、證書 3508×2480、名片、60mm 貼紙、吊牌）並寫入 PNG density metadata。PNG 仍不入庫，由腳本重建。
+- **品牌頁**：`/brand` 識別章節新增 VI 資產展示與下載區，引用 `public/brand/vi/` 母檔（標誌鎖定／圖紋紋理／子品牌／社群版型），不揭露內部色碼與版號。

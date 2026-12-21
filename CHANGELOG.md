@@ -2,6 +2,10 @@
 
 > Active recent releases (`v12.230`–latest). Older historical releases are preserved in [`docs/archive/CHANGELOG_ARCHIVE.md`](./docs/archive/CHANGELOG_ARCHIVE.md).
 
+## [12.278.0] - 2026-12-22
+### Added
+- **VI 延伸應用系統（`brand/pattern|subbrand|application/`、`brand/social/`、`/brand` 下載區）**：在 v12.277 Logo 核心上新增 104 件 SVG——圖紋系統 31 件（圓相星軌／太極格／星軌／宋版格紋／青瓷冰裂紋無縫平鋪 × 青瓷／宣白／黑金三基底、紋理底圖、分隔線／章節裝飾／宋版角框）；子品牌 42 件（`GENSHU · TAROT` 花青靛純英文、`GENSHU · BAZI` 海棠暗朱、`GENSHU · ZIWEI` 紫檀星靛，各含橫式 lockup 五色版、直式三色版、圖標五色版與 App Icon，文字轉外框）；社群延伸 14 件（IG 貼文四款、限動三基底、頭像框、YouTube／Threads 橫幅、分享印卡 v2）；產品應用 17 件（Splash 三規格、PWA 安裝卡、電子郵件簽名、簡報三版型、A4 命書內頁、證書、提袋／禮盒／封口貼／吊牌）。`brand:png` 升級為 90 件高畫質輸出（lockup @2x/@3x、OG／社群 @2x、紋理 3840×2160、印刷 300dpi 含 density metadata，PNG 不入庫）；`/brand` 識別章節新增 VI 資產展示與 SVG 下載區；`brand:check` 守衛涵蓋全部 394 件資產。
+
 ## [12.277.0] - 2026-12-22
 ### Added
 - **VI 品牌識別資產系統補齊（`brand/`、`public/brand/vi/`、`scripts/generate-brand-assets.mjs`）**：新增 11 形制 × 6 色版共 66 件 Logo SVG（圖標標準／小尺寸／印章／線稿、純英文 GENSHU 橫／直、純中文玄樞橫／直、中英組合橫／直／英主中輔；celadon／white／obsidian／transparent／mono-black／mono-white），字標以 OFL 字體（Cinzel／Noto Serif TC／Noto Sans TC）全面轉外框路徑；數位套件（favicon、iOS 1024、Android adaptive 三層、PWA maskable、社群頭像／封面、OG／Twitter／分享卡靜態版）與印刷套件（CMYK 色票、燙金、朱砂印章、A4 信頭、名片、命書封面、圓貼紙）同步到位。舊檔 `public/brand/genshu-*.svg` 與 favicon 保留相容並改為外框版；新增 `brand:generate`／`brand:check`／`brand:png` 指令與 `brand/README.md`、`docs/BRAND_ASSET_INDEX.md` 資產索引，PNG 由腳本重建不入庫。

@@ -36,6 +36,46 @@ const BRAND_SECTIONS = [
 
 type BrandSectionId = (typeof BRAND_SECTIONS)[number]["id"];
 
+
+const VI_ASSET_GROUPS = [
+  {
+    title: "標誌鎖定",
+    items: [
+      { label: "英主中輔 · 青瓷底", src: "/brand/vi/logo/lockup/genshu-lockup-en-primary-celadon.svg" },
+      { label: "英主中輔 · 白底", src: "/brand/vi/logo/lockup/genshu-lockup-en-primary-white.svg" },
+      { label: "英主中輔 · 黑底鎏金", src: "/brand/vi/logo/lockup/genshu-lockup-en-primary-obsidian.svg" },
+      { label: "圓相圖標 · 青瓷底", src: "/brand/vi/logo/mark/genshu-mark-standard-celadon.svg" },
+    ],
+  },
+  {
+    title: "圖紋與紋理",
+    items: [
+      { label: "圓相星軌紋", src: "/brand/vi/pattern/pattern-enso-orbit-sheet-celadon.svg" },
+      { label: "星軌紋 · 黑底", src: "/brand/vi/pattern/pattern-star-track-obsidian.svg" },
+      { label: "宋版格紋 · 宣白", src: "/brand/vi/pattern/pattern-song-lattice-white.svg" },
+      { label: "黑底鎏金紋理", src: "/brand/vi/pattern/texture-obsidian-foil-1920x1080.svg" },
+    ],
+  },
+  {
+    title: "子品牌",
+    items: [
+      { label: "GENSHU · TAROT", src: "/brand/vi/subbrand/tarot/genshu-tarot-lockup-horizontal-ground.svg" },
+      { label: "GENSHU · BAZI 八字", src: "/brand/vi/subbrand/bazi/genshu-bazi-lockup-horizontal-ground.svg" },
+      { label: "GENSHU · ZIWEI 紫微", src: "/brand/vi/subbrand/ziwei/genshu-ziwei-lockup-horizontal-ground.svg" },
+      { label: "塔羅圖標", src: "/brand/vi/subbrand/tarot/genshu-tarot-mark-ground.svg" },
+    ],
+  },
+  {
+    title: "社群版型",
+    items: [
+      { label: "貼文 · 去繁存真", src: "/brand/vi/social/ig-post-celadon-quote-1080x1350.svg" },
+      { label: "分享印卡 · 青瓷底", src: "/brand/vi/social/share-card-v2-celadon-1080x1350.svg" },
+      { label: "限時動態 · 黑底", src: "/brand/vi/social/ig-story-obsidian-1080x1920.svg" },
+      { label: "日課貼文", src: "/brand/vi/social/ig-post-daily-1080x1350.svg" },
+    ],
+  },
+] as const;
+
 const MASCOT_IDS: MascotId[] = ["xuanhu", "shuhe", "yaoni"];
 
 
@@ -1090,6 +1130,56 @@ export function BrandPageClient() {
                     </Link>
                   ))}
                 </div>
+              </div>
+
+              {/* VI Asset Gallery + Downloads (public/brand/vi) */}
+              <div className="space-y-5">
+                <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+                  <span className="text-[11.5px] font-mono tracking-[0.2em] uppercase tone-brand font-bold">
+                    VI ASSETS · 品牌資產下載
+                  </span>
+                  <span className="text-xs text-[var(--text-muted)]">
+                    向量母檔，媒體與合作露出請直接取用，勿重打字標或改色
+                  </span>
+                </div>
+                {VI_ASSET_GROUPS.map((group) => (
+                  <div key={group.title} className="space-y-3">
+                    <h3 className="font-serif-editorial text-sm font-bold tracking-[0.08em] text-[var(--text-main)]">
+                      {group.title}
+                    </h3>
+                    <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                      {group.items.map((item) => (
+                        <figure
+                          key={item.src}
+                          className="rounded-xl overflow-hidden border border-[var(--border-subtle)] surface-elevated flex flex-col"
+                        >
+                          <div className="aspect-[4/3] flex items-center justify-center overflow-hidden bg-[var(--bg-page)]">
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img
+                              src={item.src}
+                              alt={item.label}
+                              loading="lazy"
+                              decoding="async"
+                              className="h-full w-full object-contain"
+                            />
+                          </div>
+                          <figcaption className="flex items-center justify-between gap-2 p-3">
+                            <span className="text-[11.5px] font-semibold text-[var(--text-main)] leading-snug">
+                              {item.label}
+                            </span>
+                            <a
+                              href={item.src}
+                              download
+                              className="shrink-0 text-[11.5px] font-semibold tone-brand hover:underline touch-manipulation py-1"
+                            >
+                              下載 SVG
+                            </a>
+                          </figcaption>
+                        </figure>
+                      ))}
+                    </div>
+                  </div>
+                ))}
               </div>
             </div>
 
