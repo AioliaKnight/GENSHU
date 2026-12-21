@@ -145,6 +145,16 @@ const FLAGSHIP_TRIO = [
   },
 ] as const;
 
+const DAILY_LINES = [
+  "看完，關掉頁面，好好生活。",
+  "命盤是地圖，不是住處；看懂了，就出發。",
+  "今天的答案夠了，剩下的交給日子。",
+  "順風張帆，逆風修船，其餘時間好好過日子。",
+  "看懂自己的季節，就不用羨慕別人的天氣。",
+  "答案不在下一頁，在你接下來的選擇裡。",
+  "把命盤收好，把晚餐吃好。",
+] as const;
+
 const LANDING_FAQS = [
   {
     q: "不知道自己幾點出生，也能看盤嗎？",
@@ -176,6 +186,7 @@ export function LandingPageClient() {
   const [isYin, setIsYin] = useState(false);
   const [showMobileDock, setShowMobileDock] = useState(false);
   const [portalTarget, setPortalTarget] = useState<HTMLElement | null>(null);
+  const [dailyLine, setDailyLine] = useState<string>(DAILY_LINES[0]);
   const [activeSection, setActiveSection] = useState<"top" | "guide" | "modules" | "pricing" | "faq">("top");
   const { session: authSession } = useAuthSession();
   const authUser = authSession.user;
@@ -203,6 +214,9 @@ export function LandingPageClient() {
       const saved = window.localStorage.getItem(STORAGE_KEYS.LAST_FORM);
       if (saved) setHasSavedProfile(true);
       setIsYin(applySavedTheme());
+      const now = new Date();
+      const dayIndex = Math.floor((now.getTime() - new Date(now.getFullYear(), 0, 0).getTime()) / 86400000);
+      setDailyLine(DAILY_LINES[dayIndex % DAILY_LINES.length]);
     } catch {
       // ignore
     }
@@ -230,7 +244,7 @@ export function LandingPageClient() {
         }
       }
       setActiveSection(current);
-      setShowMobileDock(y > 360 && distFromBottom > 340 && current !== "pricing" && current !== "faq");
+      setShowMobileDock(y > 1200 && distFromBottom > 340 && current !== "pricing" && current !== "faq");
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -336,7 +350,7 @@ export function LandingPageClient() {
           {/* Subtle Sumi-e Ink Wash Backdrop matching Studio Pages */}
           <CelestialArchivalBackdrop motif="sumi" className="opacity-35" />
 
-          <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-12 sm:pt-12 sm:pb-16 lg:pt-14 lg:pb-18">
+          <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-12 sm:pt-12 sm:pb-16 lg:pt-14 lg:pb-18">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
               {/* Left 7 Cols: Editorial Typography & Metrics */}
               <div className="lg:col-span-7 space-y-6 order-1">
@@ -381,7 +395,7 @@ export function LandingPageClient() {
                 </div>
 
                 {/* Quiet Trust Hairline */}
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11.5px] text-[var(--text-muted)]">
+                <div className="relative flex flex-wrap items-center gap-x-4 gap-y-1.5 py-1 leading-relaxed text-[11.5px] text-[var(--text-muted)]">
                   <span>免註冊即可使用</span>
                   <span className="hidden sm:inline opacity-35" aria-hidden="true">·</span>
                   <span>依出生地校準真太陽時</span>
@@ -390,33 +404,34 @@ export function LandingPageClient() {
                 </div>
 
                 {/* Three entry routes */}
-                <p className="curator-note text-[13px] max-w-[52ch]">
+                <p className="text-[13px] leading-relaxed text-[var(--text-secondary)] max-w-[52ch]">
                   十套系統並列，各自標明依據；結論不同也如實保留，由你判斷。
                 </p>
-                <nav aria-label="三個入口" className="grid grid-cols-3 border-y border-[var(--border-subtle)] divide-x divide-[var(--border-subtle)]">
+                <nav aria-label="快速入口" className="grid grid-cols-3 border-y border-[var(--border-subtle)] divide-x divide-[var(--border-subtle)]">
                   {[
-                    { no: "一", label: "看我的總覽", href: hasSavedProfile ? "/overview" : "/onboarding" },
-                    { no: "二", label: "抽一張塔羅", href: "/tarot" },
-                    { no: "三", label: "讀典籍百科", href: "/wiki" },
+                    { label: "看我的總覽", desc: "底色與今年節奏", href: hasSavedProfile ? "/overview" : "/onboarding" },
+                    { label: "抽一張塔羅", desc: "免生日，立刻開始", href: "/tarot" },
+                    { label: "讀典籍百科", desc: "原典白話查得到", href: "/wiki" },
                   ].map((r) => (
-                    <Link key={r.no} href={r.href} className="py-3 px-2 sm:px-4 group">
-                      <span className="exhibit-caption block">入口{r.no}</span>
+                    <Link key={r.label} href={r.href} className="py-3.5 px-2 sm:px-4 group min-h-[44px]">
                       <span className="font-serif-editorial text-sm sm:text-base text-[var(--text-main)] group-hover:tone-brand transition-colors">{r.label}</span>
+                      <span className="mt-0.5 block text-[11.5px] text-[var(--text-muted)]">{r.desc}</span>
                     </Link>
                   ))}
                 </nav>
-                <p className="exhibit-caption">{KB_MANIFEST.dbFileCount} 部典籍 · 十套對照 · 二十個功能</p>
+                <p className="text-[11.5px] tracking-[0.08em] text-[var(--text-muted)]">{KB_MANIFEST.dbFileCount} 部典籍 · 十套系統對照 · 二十個功能</p>
               </div>
 
               {/* Right 5 Cols: Studio-Consistent Antique-Frame Armillary + Live Dossier Preview */}
               <div className="lg:col-span-5 order-2">
                 <div className="antique-frame rounded-[3px] overflow-hidden flex flex-col hover:border-[var(--accent-brand)]/45 transition-colors duration-200">
                   {/* Authentic Xuan-Paper / Pine-Soot Armillary Sphere Visual (Auto Yang/Yin Swap) */}
-                  <div className="relative aspect-[16/9] sm:aspect-[16/10] w-full overflow-hidden border-b border-[var(--border-subtle)]/80">
-                    <Image src="/brand/vi/pattern/pattern-enso-orbit-celadon.svg" alt="圓相星軌圖紋" fill priority sizes="(max-width: 1024px) 100vw, 40vw" className="object-cover brand-backdrop-day" />
-                    <Image src="/brand/vi/pattern/pattern-enso-orbit-obsidian.svg" alt="" aria-hidden="true" fill priority sizes="(max-width: 1024px) 100vw, 40vw" className="object-cover brand-backdrop-night" />
-                    <div className="absolute top-0 left-0 px-3 py-1.5 bg-[var(--bg-page)]/94 border-r border-b border-[var(--border-subtle)] rounded-br-[4px] text-[11.5px] font-mono tracking-[0.1em] text-[var(--text-secondary)]">
-                      圓相星軌紋
+                  <div className="relative aspect-[16/10] sm:aspect-[16/9] w-full overflow-hidden border-b border-[var(--border-subtle)]/80">
+                    <Image src={isYin ? "/brand/landing-hero-night.jpg" : "/brand/landing-hero-day.jpg"} alt="渾天儀與星軌水墨圖" fill priority sizes="(max-width: 1024px) 100vw, 40vw" className="object-cover object-right" />
+                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/65 via-black/35 to-transparent px-4 pb-3.5 pt-12">
+                      <p className="text-[11.5px] tracking-[0.18em] text-white/75">今日一句</p>
+                      <p className="mt-1 font-serif-editorial text-[15px] sm:text-base leading-relaxed text-white">{dailyLine}</p>
+                      <p className="mt-1.5 text-[11.5px] text-white/70">八字 · 紫微 · 易經 · 星盤 · 人類圖 · 塔羅，十套系統同一頁對照</p>
                     </div>
                   </div>
 
@@ -448,7 +463,7 @@ export function LandingPageClient() {
                         </div>
                       </div>
                       <span className="text-[11.5px] font-mono px-2 py-0.5 rounded-full pill-jade font-semibold shrink-0">
-                        範例預覽
+                        {hasSavedProfile || previewSnapshot.hasSavedMemory ? "我的命盤" : "範例預覽"}
                       </span>
                     </div>
 
@@ -887,7 +902,7 @@ export function LandingPageClient() {
 
             <p className="text-xs text-[var(--text-muted)]">
               完整問答收在
-              <Link href="/brand#faq" className="tone-brand hover:underline underline-offset-4 mx-1">品牌頁問答廳</Link>
+              <Link href="/brand#faq" className="tone-brand hover:underline underline-offset-4 mx-1">品牌頁常見問題</Link>
               ，帳號與訂閱問題見
               <Link href="/support" className="tone-brand hover:underline underline-offset-4 mx-1">支援中心</Link>。
             </p>

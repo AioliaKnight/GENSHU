@@ -51,7 +51,7 @@ const VI_ASSET_GROUPS = [
   {
     title: "圖紋與紋理",
     items: [
-      { label: "圓相星軌紋", src: "/brand/vi/pattern/pattern-enso-orbit-sheet-celadon.svg" },
+      { label: "品牌圖紋", src: "/brand/vi/pattern/pattern-enso-orbit-sheet-celadon.svg" },
       { label: "星軌紋 · 黑底", src: "/brand/vi/pattern/pattern-star-track-obsidian.svg" },
       { label: "宋版格紋 · 宣白", src: "/brand/vi/pattern/pattern-song-lattice-white.svg" },
       { label: "黑底鎏金紋理", src: "/brand/vi/pattern/texture-obsidian-foil-1920x1080.svg" },
@@ -450,8 +450,7 @@ export function BrandPageClient() {
                 <figure className="rounded-[3px] overflow-hidden border border-[var(--border-subtle)] surface-card">
                   <Image src="/brand/vi/pattern/pattern-enso-orbit-sheet-celadon.svg" alt="圓相星軌圖紋" width={800} height={600} className="w-full aspect-[4/3] object-cover" />
                   <figcaption className="px-4 py-2.5 border-t border-[var(--border-subtle)]/80 flex items-center justify-between gap-2 text-[11.5px] text-[var(--text-muted)]">
-                    <span className="font-mono tracking-[0.14em] tone-gold font-semibold">PLATE I</span>
-                    <span className="font-serif-editorial tracking-[0.06em]">圓相星軌紋 · 東西雙鏡</span>
+                    <span className="font-serif-editorial tracking-[0.06em]">東西雙鏡 · 品牌圖紋</span>
                   </figcaption>
                 </figure>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

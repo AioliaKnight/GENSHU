@@ -201,16 +201,17 @@
   --status-error: #b04038;
   --status-info: var(--text-muted);
   /* 圓角系統：卡片直角微圓 3px、按鈕微圓 4px、膠囊只留真標籤 */
-  --radius-card: 3px;
-  --radius-btn: 4px;
+  --radius-card: 20px;
+  --radius-btn: 999px;
+  --radius-chip: 8px;
   --radius-tag: 999px;
   /* 字級六階（11.5px 為中文底線，僅紫微宮格盤面豁免） */
   --type-caption: 11.5px;
   --type-meta: 12.5px;
   --type-body: 14px;
-  --type-lead: 15.5px;
-  --type-title: 20px;
-  --type-display: 28px;
+  --type-lead: 17px;
+  --type-title: 24px;
+  --type-display: 36px;
 }
 .theme-ink {
   --status-error: var(--wuxing-fire);
@@ -244,11 +245,21 @@
 .btn-text:hover { text-decoration: underline; text-underline-offset: 4px; }
 .btn-primary:disabled, .btn-secondary:disabled, .btn-text:disabled { opacity: 0.45; cursor: not-allowed; }
 
-/* 選中態：天青細框＋淡天青底，不用金、不用粗體跳動 */
-.museum-selectable[aria-pressed="true"], .museum-selectable.is-selected {
-  border-color: var(--accent-brand) !important;
-  background-color: var(--accent-brand-bg) !important;
+/* 選中態（v12.289）：金框＋微光暈，廢除藍色選取態 */
+.museum-selectable[aria-pressed="true"], .museum-selectable.is-selected,
+.museum-selectable[aria-selected="true"] {
+  border-color: var(--accent-gold) !important;
+  background-color: var(--accent-gold-bg) !important;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent-gold) 45%, transparent),
+    0 2px 14px color-mix(in srgb, var(--accent-gold) 22%, transparent) !important;
   color: var(--text-main);
+}
+.gold-material {
+  background-image: linear-gradient(135deg,
+    color-mix(in srgb, var(--accent-gold) 26%, var(--bg-card)) 0%,
+    color-mix(in srgb, var(--accent-gold) 10%, var(--bg-card)) 45%,
+    color-mix(in srgb, var(--accent-gold) 22%, var(--bg-card)) 100%);
+  border-color: color-mix(in srgb, var(--accent-gold) 55%, var(--border-subtle));
 }
 
 /* Toast 狀態色（sonner）：左側 2.5px 狀態色線，底維持紙面 */
@@ -440,7 +451,7 @@ td {
 .antique-frame .surface-card,
 .surface-elevated .surface-card {
   background-color: var(--bg-reading-well);
-  border-color: var(--border-subtle);
+  border-color: transparent;
   box-shadow: none;
 }
 
@@ -662,14 +673,17 @@ td {
   transition: border-color 0.22s ease;
 }
 
-.antique-frame::before {
+/* 雙線框只留卷軸時刻 */
+.antique-frame.scroll-moment::before {
   content: "";
   position: absolute;
   inset: 5px;
   border: 1px solid color-mix(in srgb, var(--accent-gold) 16%, transparent);
-  border-radius: calc(0.75rem - 4px);
+  border-radius: calc(var(--radius-card) - 5px);
   pointer-events: none;
 }
+.antique-frame { border-radius: var(--radius-card); }
+.surface-card, .surface-elevated { border-radius: var(--radius-card); }
 
 .theme-ink .antique-frame {
   box-shadow: none;
@@ -943,6 +957,7 @@ td {
 
 /* 主按鈕舊名 alias（btn-imperial ≡ btn-primary 皮膚層；新程式用 .btn-primary 三式） */
 .btn-imperial {
+  border-radius: var(--radius-btn);
   background-color: var(--btn-primary-bg);
   color: var(--btn-primary-text);
   border: 1px solid var(--btn-primary-bg);
@@ -1006,6 +1021,8 @@ td {
 .pill-jade,
 .pill-indigo,
 .pill-ochre {
+  border-radius: var(--radius-tag) !important;
+  border-color: transparent !important;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.025em;
   line-height: 1.36;

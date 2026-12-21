@@ -1,16 +1,16 @@
 "use client";
 
 import React, { useState } from "react";
-import { Check, Copy, Printer, Share2 } from "lucide-react";
+import { Check, Copy, Share2 } from "lucide-react";
 
 /**
- * 結果頁分享入口（第三期）：印卡＋原生分享＋複製結論。
- * 結論文案由呼叫端傳入既有輸出，本元件不產生判讀、不碰引擎。
+ * 結果結尾的安靜分享列：原生分享＋複製結論。
+ * 沒有真正印卡功能的頁面不放印卡按鈕（半成品不如刪除）；
+ * 只放在結果結尾，不插在內容中間。
  */
 export function ResultShareBar({
   title,
   conclusion,
-  onPrintCard,
 }: {
   title: string;
   conclusion: string;
@@ -42,21 +42,12 @@ export function ResultShareBar({
     await copy();
   };
 
-  const printCard = () => {
-    if (onPrintCard) onPrintCard();
-    else if (typeof window !== "undefined") window.print();
-  };
 
   const btn =
-    "min-h-[40px] px-3 py-1.5 rounded-[3px] text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:border-[var(--accent-brand)]/50 transition-colors";
+    "min-h-[40px] px-4 py-1.5 rounded-full text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer text-[var(--text-muted)] hover:text-[var(--text-main)] transition-colors";
 
   return (
-    <div className="result-share-bar flex flex-wrap items-center gap-2 pt-3" aria-label="分享這份結果">
-      <span className="exhibit-caption mr-1">分享</span>
-      <button type="button" className={btn} onClick={printCard}>
-        <Printer className="w-3.5 h-3.5 tone-brand" aria-hidden="true" />
-        印卡
-      </button>
+    <div className="result-share-bar flex flex-wrap items-center gap-1 border-t border-[var(--border-subtle)] pt-4 mt-2" aria-label="分享這份結果">
       <button type="button" className={btn} onClick={share}>
         <Share2 className="w-3.5 h-3.5 tone-brand" aria-hidden="true" />
         分享

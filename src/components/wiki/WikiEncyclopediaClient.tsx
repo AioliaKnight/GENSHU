@@ -180,7 +180,7 @@ export function WikiEncyclopediaClient({ catalog }: { catalog: CatalogData }) {
             <SongExhibitionPlate
               src="/brand/wiki-archive-scroll.jpg"
               alt="宋版書案上的線裝古籍卷軸、汝窯青瓷茶壺與黃銅渾儀羅盤"
-              plateNo="PLATE II · 典籍書案"
+              plateNo="典籍書案"
               caption="古籍原典 × 天文星曆 · 結構化白話對照索引"
               aspectClass="aspect-[16/7] sm:aspect-[24/8]"
             />

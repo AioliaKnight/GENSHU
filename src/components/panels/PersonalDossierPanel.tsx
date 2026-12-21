@@ -1,5 +1,7 @@
 "use client";
 
+import { CANVAS_GOLD_ON_DARK, CANVAS_SEAL_BG, CANVAS_SEAL_INK } from "@/lib/palette";
+
 import React, { useState } from "react";
 import type { MonthlyFortuneItem, PersonalTopicReading, UnifiedAnalysisResponse } from "@/lib/types";
 import type { PlanTier } from "@/lib/entitlements";
@@ -41,6 +43,46 @@ const TOPIC_ICONS: Record<PersonalTopicReading["key"], React.ComponentType<{ cla
 
 type ShareCardEdition = "celadon" | "xuan" | "obsidian";
 
+/** Canvas-safe text fitting: shrink font until text fits maxWidth (never truncate mid-sentence). */
+function fitFont(ctx: CanvasRenderingContext2D, text: string, weight: string, size: number, family: string, maxWidth: number, minSize = 15): number {
+  let s = size;
+  ctx.font = `${weight} ${s}px ${family}`;
+  while (ctx.measureText(text).width > maxWidth && s > minSize) {
+    s -= 1;
+    ctx.font = `${weight} ${s}px ${family}`;
+  }
+  return s;
+}
+function wrapCanvasText(ctx: CanvasRenderingContext2D, text: string, maxWidth: number, maxLines: number): string[] {
+  const chars = Array.from(text.trim());
+  const lines: string[] = [];
+  let cur = "";
+  for (const ch of chars) {
+    if (ctx.measureText(cur + ch).width > maxWidth && cur) {
+      lines.push(cur); cur = ch;
+      if (lines.length >= maxLines) break;
+    } else cur += ch;
+  }
+  if (lines.length < maxLines && cur) lines.push(cur);
+  else if (lines.length === maxLines && cur) lines[maxLines - 1] = lines[maxLines - 1].slice(0, -1) + "…";
+  return lines;
+}
+/** True white-character seal: solid cinnabar ground, white glyphs (one per card). */
+function drawWhiteSeal(ctx: CanvasRenderingContext2D, x: number, y: number, size: number) {
+  ctx.save();
+  ctx.fillStyle = CANVAS_SEAL_BG;
+  ctx.beginPath();
+  ctx.roundRect(x, y, size, size, 6);
+  ctx.fill();
+  ctx.fillStyle = CANVAS_SEAL_INK;
+  ctx.font = `700 ${Math.round(size * 0.31)}px 'Noto Serif TC', serif`;
+  ctx.textAlign = "center";
+  ctx.fillText("玄樞", x + size / 2, y + size * 0.44);
+  ctx.fillText("之印", x + size / 2, y + size * 0.82);
+  ctx.restore();
+}
+
+
 function drawOriginalEnsoEmblem(
   ctx: CanvasRenderingContext2D,
   x: number,
@@ -68,7 +110,7 @@ function drawOriginalEnsoEmblem(
   ctx.translate(x + pad, y + pad);
   ctx.scale(scale, scale);
 
-  const ensoColor = isObsidian ? "var(--gold-on-dark)" : isCeladon ? "#f8f5ee" : "#3c6e67";
+  const ensoColor = isObsidian ? CANVAS_GOLD_ON_DARK : isCeladon ? "#f8f5ee" : "#3c6e67";
   const cutoutColor = isObsidian ? "#1f1d1a" : isCeladon ? "#315f59" : "#ffffff";
   ctx.fillStyle = ensoColor;
   ctx.fill(new Path2D(GENSHU_ENSO_PATH));
@@ -109,15 +151,15 @@ function generateAntiqueShareCardPng(
         wellBg: "#1f1d1a",
         borderOuter: "rgba(223, 199, 154, 0.42)",
         borderInner: "rgba(223, 199, 154, 0.18)",
-        accentLine: "var(--gold-on-dark)",
+        accentLine: CANVAS_GOLD_ON_DARK,
         accentSubtle: "rgba(223, 199, 154, 0.16)",
-        titleInk: "var(--gold-on-dark)",
+        titleInk: CANVAS_GOLD_ON_DARK,
         bodyInk: "#f0ebe2",
         mutedInk: "#a8987e",
-        brandTone: "var(--gold-on-dark)",
+        brandTone: CANVAS_GOLD_ON_DARK,
         dividerTone: "rgba(220, 96, 70, 0.78)",
         barTrack: "#2a2621",
-        barHigh: "var(--gold-on-dark)",
+        barHigh: CANVAS_GOLD_ON_DARK,
         barMid: "#87bcb2",
         barLow: "#dc6046",
       }
@@ -128,15 +170,15 @@ function generateAntiqueShareCardPng(
         wellBg: "#315f59",
         borderOuter: "rgba(223, 199, 154, 0.46)",
         borderInner: "rgba(248, 245, 238, 0.22)",
-        accentLine: "#dfc79a",
+        accentLine: CANVAS_GOLD_ON_DARK,
         accentSubtle: "rgba(248, 245, 238, 0.16)",
         titleInk: "#f8f5ee",
         bodyInk: "#f8f5ee",
         mutedInk: "#d8e7e3",
-        brandTone: "#dfc79a",
+        brandTone: CANVAS_GOLD_ON_DARK,
         dividerTone: "rgba(223, 199, 154, 0.72)",
         barTrack: "#2a524c",
-        barHigh: "#dfc79a",
+        barHigh: CANVAS_GOLD_ON_DARK,
         barMid: "#87bcb2",
         barLow: "#f29482",
       }
@@ -201,6 +243,7 @@ function generateAntiqueShareCardPng(
 
   ctx.fillStyle = palette.mutedInk;
   ctx.font = "500 22px 'Noto Sans TC', sans-serif";
+  fitFont(ctx, `命造：${userName} ｜ ${data.meta.targetYear} 流年卷 ｜ ${syn.overallGrade}`, "500", 22, "'Noto Sans TC', sans-serif", 784, 15);
   ctx.fillText(`命造：${userName} ｜ ${data.meta.targetYear} 流年卷 ｜ ${syn.overallGrade}`, 204, 176);
 
   // Divider
@@ -217,7 +260,7 @@ function generateAntiqueShareCardPng(
   ctx.fillText(`全盤綜合氣場 ${syn.overallScore} / 100 · ${syn.currentPhaseTag}`, 92, 274);
 
   ctx.fillStyle = palette.bodyInk;
-  ctx.font = "bold 52px 'Noto Serif TC', Georgia, serif";
+  fitFont(ctx, syn.archetypeTitle, "bold", 52, "'Noto Serif TC', Georgia, serif", 896, 30);
   ctx.fillText(syn.archetypeTitle, 92, 350);
 
   // Classical Poetic Couplet Box
@@ -225,12 +268,14 @@ function generateAntiqueShareCardPng(
   ctx.fillRect(92, 388, 896, 134);
   ctx.fillStyle = palette.accentLine;
   ctx.fillRect(92, 388, 6, 134);
-  ctx.fillStyle = isObsidian ? "#dfc79a" : "#82602d";
+  ctx.fillStyle = isObsidian ? CANVAS_GOLD_ON_DARK : "#82602d";
   ctx.font = "bold 21px 'Noto Sans TC', sans-serif";
   ctx.fillText("典籍判詞 · 命格詩批", 126, 430);
   ctx.fillStyle = palette.bodyInk;
-  ctx.font = "bold 34px 'Noto Serif TC', Georgia, serif";
-  ctx.fillText(`${syn.poeticCouplet[0]}，${syn.poeticCouplet[1]}。`, 126, 488);
+  ctx.font = "bold 32px 'Noto Serif TC', Georgia, serif";
+  wrapCanvasText(ctx, `${syn.poeticCouplet[0]}，${syn.poeticCouplet[1]}。`, 828, 2).forEach((ln, i) => {
+    ctx.fillText(ln, 126, 478 + i * 42);
+  });
 
   // 4-System Identity Cards (2x2)
   const badges = [
@@ -238,7 +283,7 @@ function generateAntiqueShareCardPng(
       k: "子平八字",
       v: `${data.bazi.pillars[2].ganZhi}日柱 · ${data.bazi.dayMaster.patternName}`,
       sub: `${data.bazi.dayMaster.strengthLabel} · 喜用${data.bazi.dayMaster.xiYong.join("、")}`,
-      col: isObsidian ? "var(--gold-on-dark)" : "#82602d",
+      col: isObsidian ? CANVAS_GOLD_ON_DARK : "#82602d",
     },
     {
       k: "紫微斗數",
@@ -275,11 +320,11 @@ function generateAntiqueShareCardPng(
     ctx.font = "bold 20px 'Noto Sans TC', sans-serif";
     ctx.fillText(b.k, x + 24, y + 38);
     ctx.fillStyle = b.col;
-    ctx.font = "bold 30px 'Noto Serif TC', Georgia, serif";
-    ctx.fillText(b.v.slice(0, 14), x + 24, y + 82);
+    fitFont(ctx, b.v, "bold", 30, "'Noto Serif TC', Georgia, serif", 386, 19);
+    ctx.fillText(b.v, x + 24, y + 82);
     ctx.fillStyle = palette.mutedInk;
-    ctx.font = "20px 'Noto Sans TC', sans-serif";
-    ctx.fillText(b.sub.slice(0, 22), x + 24, y + 116);
+    fitFont(ctx, b.sub, "500", 20, "'Noto Sans TC', sans-serif", 386, 15);
+    ctx.fillText(b.sub, x + 24, y + 116);
   });
 
   // 6-Dimension Bar Summary
@@ -302,8 +347,7 @@ function generateAntiqueShareCardPng(
 
     ctx.fillStyle = palette.barTrack;
     ctx.fillRect(x, y + 34, 434, 11);
-    ctx.fillStyle =
-      ax.score >= 80 ? palette.barHigh : ax.score >= 65 ? palette.barMid : palette.barLow;
+    ctx.fillStyle = palette.barHigh;
     ctx.fillRect(x, y + 34, (434 * ax.score) / 100, 11);
   });
 
@@ -311,27 +355,14 @@ function generateAntiqueShareCardPng(
   ctx.fillStyle = palette.wellBg;
   ctx.fillRect(92, 1158, 792, 86);
   ctx.fillStyle = palette.brandTone;
-  ctx.font = "bold 21px 'Noto Sans TC', sans-serif";
-  ctx.fillText(`★ ${prof.bestMonthsSummary}`, 116, 1194);
-  ctx.fillStyle = isObsidian ? "#dfc79a" : "#82602d";
-  ctx.font = "19px 'Noto Sans TC', sans-serif";
-  ctx.fillText(
-    `開運喜用：${syn.luckyElementsGuide.xiYong.join("、")} ｜ 奇門利方：${data.qimen.auspiciousDirection}`,
-    116,
-    1228
-  );
+  fitFont(ctx, prof.bestMonthsSummary, "bold", 21, "'Noto Sans TC', sans-serif", 744, 15);
+  ctx.fillText(prof.bestMonthsSummary, 116, 1194);
+  ctx.fillStyle = isObsidian ? CANVAS_GOLD_ON_DARK : isCeladon ? CANVAS_GOLD_ON_DARK : "#82602d";
+  const luckyLine = `開運喜用：${syn.luckyElementsGuide.xiYong.join("、")} ｜ 奇門利方：${data.qimen.auspiciousDirection}`;
+  fitFont(ctx, luckyLine, "500", 19, "'Noto Sans TC', sans-serif", 744, 14);
+  ctx.fillText(luckyLine, 116, 1228);
 
-  // Lower-right Cinnabar Hanko Chop Seal (玄樞之印)
-  ctx.save();
-  ctx.strokeStyle = isObsidian ? "#dc6046" : "#b04038";
-  ctx.lineWidth = 2.4;
-  ctx.strokeRect(904, 1162, 78, 78);
-  ctx.fillStyle = isObsidian ? "#dc6046" : "#b04038";
-  ctx.font = "bold 24px 'Noto Serif TC', serif";
-  ctx.textAlign = "center";
-  ctx.fillText("玄樞", 943, 1196);
-  ctx.fillText("之印", 943, 1228);
-  ctx.restore();
+  drawWhiteSeal(ctx, 904, 1162, 78);
 
   // Watermark Colophon
   ctx.fillStyle = palette.mutedInk;

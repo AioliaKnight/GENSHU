@@ -109,7 +109,7 @@ function SixDimRadarChart({
 
   return (
     <div className="space-y-2">
-      <div className="w-full h-[228px]" role="img" aria-label="六維盤勢能量互動雷達圖">
+      <div className="w-full h-[300px] sm:h-[340px]" role="img" aria-label="六維盤勢能量互動雷達圖">
         <ResponsiveContainer width="100%" height="100%">
           <RadarChart cx="50%" cy="50%" outerRadius="74%" data={chartData}>
             <PolarGrid stroke="var(--border-strong)" strokeOpacity={0.5} />
@@ -424,9 +424,9 @@ export function MasterOverviewPanel({
         </div>
 
         {/* 字卡第一屏：結論先行（標來源）＋三關鍵發現＋下一步 */}
-        <div className="relative z-10 exhibit-plate p-4 sm:p-6 space-y-4">
-          <p className="exhibit-caption">結論字卡 · {data.meta.targetYear} {ap?.ganZhi || ""} 流年</p>
-          <p className="font-serif-editorial text-lg sm:text-[22px] leading-[1.75] text-[var(--text-main)] max-w-[42ch]">
+        <div className="relative z-10 p-2 sm:p-4 space-y-5">
+          <p className="text-[11.5px] tracking-[0.18em] text-[var(--text-muted)]">{data.meta.targetYear} {ap?.ganZhi || ""} 流年 · 先說結論</p>
+          <p className="font-serif-editorial text-[26px] sm:text-[34px] leading-[1.55] text-[var(--text-main)] max-w-[30ch]">
             {verdictUnits[0]?.text ?? conclusionSentence}
           </p>
           <p className="text-[13px] leading-[1.85] text-[var(--text-secondary)] max-w-[62ch]">
@@ -434,22 +434,22 @@ export function MasterOverviewPanel({
           </p>
           <ol className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-[13px] leading-relaxed">
             <li className="border-t border-[var(--border-subtle)] pt-2.5">
-              <span className="exhibit-caption block">發現一 · 最強軸</span>
+              <span className="block text-[11.5px] tracking-[0.14em] text-[var(--text-muted)] mb-1">最強的一面</span>
               {topAxis?.label} {topAxis?.score} 分。{radarSentence}
             </li>
             <li className="border-t border-[var(--border-subtle)] pt-2.5">
-              <span className="exhibit-caption block">發現二 · 宜守軸</span>
+              <span className="block text-[11.5px] tracking-[0.14em] text-[var(--text-muted)] mb-1">需要守的一面</span>
               {lowAxis?.label} {lowAxis?.score} 分，先守底盤、緩加碼。
               <span className="source-label ml-1">六維雷達</span>
             </li>
             <li className="border-t border-[var(--border-subtle)] pt-2.5">
-              <span className="exhibit-caption block">發現三 · 今年期別</span>
+              <span className="block text-[11.5px] tracking-[0.14em] text-[var(--text-muted)] mb-1">今年的節奏</span>
               {syn.currentPhaseTag}。{shareShortText}
               <span className="source-label ml-1">十脈合參</span>
             </li>
           </ol>
           <div className="flex flex-wrap items-center gap-2">
-            <span className="exhibit-caption mr-1">下一步</span>
+            <span className="text-[11.5px] tracking-[0.14em] text-[var(--text-muted)] mr-1">下一步</span>
             <button type="button" onClick={() => onNavigate("personal")} className="min-h-[40px] px-3 py-1.5 rounded-[3px] btn-imperial text-xs font-medium cursor-pointer">看個人剖析</button>
             <button type="button" onClick={() => onNavigate("cross")} className="min-h-[40px] px-3 py-1.5 rounded-[3px] btn-secondary text-xs font-medium cursor-pointer">看東西對照</button>
             <button type="button" onClick={() => onNavigate("timing")} className="min-h-[40px] px-3 py-1.5 rounded-[3px] btn-secondary text-xs font-medium cursor-pointer">挑好日子</button>
@@ -617,7 +617,7 @@ export function MasterOverviewPanel({
           </div>
 
           {/* Right: 6-Dimension Energy Radar + Interactive Axis Detail */}
-          <div className="xl:col-span-5 surface-elevated rounded-[3px] p-4 flex flex-col justify-between gap-2.5 border border-[var(--border-subtle)]">
+          <div className="xl:col-span-5 p-2 sm:p-4 flex flex-col justify-between gap-2.5">
             <div className="flex items-center justify-between">
               <div>
                 <h3 className="font-serif-editorial font-semibold text-sm tracking-wider">

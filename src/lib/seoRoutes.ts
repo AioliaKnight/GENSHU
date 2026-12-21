@@ -446,7 +446,7 @@ export function buildLandingJsonLd() {
       {
         "@type": "ItemList",
         "@id": `${SITE_URL}#modules`,
-        name: "GENSHU · 玄樞核心專館目錄",
+        name: "GENSHU · 玄樞核心功能目錄",
         numberOfItems: STUDIO_ROUTES.length,
         itemListElement: STUDIO_ROUTES.slice(0, 12).map((route, idx) => ({
           "@type": "ListItem",
@@ -682,7 +682,7 @@ export function buildOnboardingJsonLd(): Record<string, unknown> {
           { "@type": "HowToStep", position: 1, name: "設定出生年月日", text: "選擇西曆或農曆出生日期作為天文曆法計算基準。" },
           { "@type": "HowToStep", position: 2, name: "輸入出生時刻與性別", text: "精準定位四柱時柱、紫微命宮與星盤上升點，亦支援未知時辰模式。" },
           { "@type": "HowToStep", position: 3, name: "校準出生地經緯真太陽時", text: "自動換算經度時差與均時差，並套用歷史夏令時間防呆。" },
-          { "@type": "HowToStep", position: 4, name: "領取原廠三印與進入工作台", text: "瀏覽專屬天賦字卡，並自由切換二十座東西方專館與活盤實驗室。" },
+          { "@type": "HowToStep", position: 4, name: "領取原廠三印與進入工作台", text: "瀏覽專屬天賦字卡，並自由切換二十個東西方功能與活盤實驗室。" },
         ],
       },
       {
@@ -707,7 +707,7 @@ export function buildHomeJsonLd(): Record<string, unknown> {
         "@id": `${fullUrl}#home`,
         url: fullUrl,
         name: `APP 首頁・今日覺察書房｜${SITE_BRAND}`,
-        description: `GENSHU · 玄樞隨身 APP 首頁，彙整今日塔羅、十二時辰吉時、15 秒活盤脈搏與 20 座專館（內建 ${KB_MANIFEST.dbFileCount} 座原典庫）。`,
+        description: `GENSHU · 玄樞隨身 APP 首頁，彙整今日塔羅、十二時辰吉時、15 秒活盤脈搏與 20 個功能（內建 ${KB_MANIFEST.dbFileCount} 座原典庫）。`,
         inLanguage: "zh-Hant",
         isPartOf: { "@id": `${SITE_URL}#website` },
       },

@@ -1,7 +1,6 @@
 "use client";
 
 import { SongFolioRunningLine } from "@/components/common/EditorialPrimitives";
-import { ResultShareBar } from "@/components/common/ResultShareBar";
 import { warningSentence } from "@/lib/data/narrativeDiversificationDB";
 import { BrandEmblem, CelestialArchivalBackdrop } from "@/components/common/BrandEmblem";
 import React, { useEffect, useMemo, useRef, useState } from "react";
@@ -551,7 +550,7 @@ export function IchingBaguaStudioPage({
         <div
           className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-1.5 p-1 rounded-[3px] segmented-track text-xs"
           role="tablist"
-          aria-label="周易占卜與六爻專館分頁"
+          aria-label="周易占卜與六爻分頁"
         >
           {(
             [
@@ -632,8 +631,7 @@ export function IchingBaguaStudioPage({
           </div>
         )}
       </section>
-      <p className="curator-note text-xs">{warningSentence("iching", String(selectedKingWen))}</p>
-      <ResultShareBar title="GENSHU 易經" conclusion={`目前檢視第 ${selectedKingWen} 卦，詳見頁面卦辭與變爻解析。`} />
+      <p className="text-xs text-[var(--text-muted)]">{warningSentence("iching", String(selectedKingWen))}</p>
 
       {/* TAB 0: Jing Fang LiuYao & Da Liu Ren Practical Divination */}
       {activeTab === "liuyao" && (

@@ -1,5 +1,7 @@
 "use client";
 
+import { CANVAS_GOLD_ON_DARK, CANVAS_SEAL_BG, CANVAS_SEAL_INK } from "@/lib/palette";
+
 import React, { useMemo } from "react";
 import { Compass, Download, ShieldAlert, Sparkles } from "lucide-react";
 import { computeDailyAlmanacDeep } from "@/lib/engines/almanacDeepEngine";
@@ -7,6 +9,46 @@ import { computeDailyAlmanacGods } from "@/lib/data/almanacDailyGodsDB";
 import { GENSHU_ENSO_PATH, GENSHU_TAIJI_PATH } from "@/components/common/BrandEmblem";
 
 type AlmanacCardEdition = "celadon" | "xuan" | "obsidian";
+
+/** Canvas-safe text fitting: shrink font until text fits maxWidth (never truncate mid-sentence). */
+function fitFont(ctx: CanvasRenderingContext2D, text: string, weight: string, size: number, family: string, maxWidth: number, minSize = 15): number {
+  let s = size;
+  ctx.font = `${weight} ${s}px ${family}`;
+  while (ctx.measureText(text).width > maxWidth && s > minSize) {
+    s -= 1;
+    ctx.font = `${weight} ${s}px ${family}`;
+  }
+  return s;
+}
+function wrapCanvasText(ctx: CanvasRenderingContext2D, text: string, maxWidth: number, maxLines: number): string[] {
+  const chars = Array.from(text.trim());
+  const lines: string[] = [];
+  let cur = "";
+  for (const ch of chars) {
+    if (ctx.measureText(cur + ch).width > maxWidth && cur) {
+      lines.push(cur); cur = ch;
+      if (lines.length >= maxLines) break;
+    } else cur += ch;
+  }
+  if (lines.length < maxLines && cur) lines.push(cur);
+  else if (lines.length === maxLines && cur) lines[maxLines - 1] = lines[maxLines - 1].slice(0, -1) + "…";
+  return lines;
+}
+/** True white-character seal: solid cinnabar ground, white glyphs (one per card). */
+function drawWhiteSeal(ctx: CanvasRenderingContext2D, x: number, y: number, size: number) {
+  ctx.save();
+  ctx.fillStyle = CANVAS_SEAL_BG;
+  ctx.beginPath();
+  ctx.roundRect(x, y, size, size, 6);
+  ctx.fill();
+  ctx.fillStyle = CANVAS_SEAL_INK;
+  ctx.font = `700 ${Math.round(size * 0.31)}px 'Noto Serif TC', serif`;
+  ctx.textAlign = "center";
+  ctx.fillText("玄樞", x + size / 2, y + size * 0.44);
+  ctx.fillText("之印", x + size / 2, y + size * 0.82);
+  ctx.restore();
+}
+
 
 function exportDailyAlmanacCardPng(
   info: ReturnType<typeof computeDailyAlmanacDeep>,
@@ -28,7 +70,7 @@ function exportDailyAlmanacCardPng(
         well: "#1f1d1a",
         borderOuter: "rgba(223, 199, 154, 0.42)",
         borderInner: "rgba(223, 199, 154, 0.18)",
-        gold: "var(--gold-on-dark)",
+        gold: CANVAS_GOLD_ON_DARK,
         ink: "#f0ebe2",
         muted: "#a8987e",
         brand: "#87bcb2",
@@ -41,7 +83,7 @@ function exportDailyAlmanacCardPng(
         well: "#315f59",
         borderOuter: "rgba(223, 199, 154, 0.46)",
         borderInner: "rgba(248, 245, 238, 0.22)",
-        gold: "#dfc79a",
+        gold: CANVAS_GOLD_ON_DARK,
         ink: "#f8f5ee",
         muted: "#d8e7e3",
         brand: "#87bcb2",
@@ -166,7 +208,8 @@ function exportDailyAlmanacCardPng(
   ctx.fillText(`屬${rel.userZodiac}今日感應：${rel.status}`, 540, 528);
   ctx.fillStyle = pal.muted;
   ctx.font = "500 20px 'Noto Sans TC', sans-serif";
-  ctx.fillText(rel.note.slice(0, 36), 540, 562);
+  fitFont(ctx, rel.note, "500", 20, "'Noto Sans TC', sans-serif", 744, 14);
+  ctx.fillText(rel.note, 540, 562);
 
   // 28 Lunar Mansion + Modern Tip Card
   ctx.textAlign = "left";
@@ -183,7 +226,9 @@ function exportDailyAlmanacCardPng(
   ctx.fillText(`${info.xiu28}（${info.xiuLuck}）· ${gods.mansion.group}`, 136, 706);
   ctx.fillStyle = pal.brand;
   ctx.font = "500 22px 'Noto Sans TC', sans-serif";
-  ctx.fillText(`▸ ${gods.mansion.modernTip.slice(0, 36)}`, 136, 756);
+  wrapCanvasText(ctx, gods.mansion.modernTip, 808, 2).forEach((ln, i) => {
+    ctx.fillText(i === 0 ? `▸ ${ln}` : `　${ln}`, 136, 744 + i * 32);
+  });
 
   // Compass Gods & Pengzu Taboos (2 Columns)
   const boxes = [
@@ -198,9 +243,9 @@ function exportDailyAlmanacCardPng(
     {
       title: "彭祖百忌與胎神",
       lines: [
-        gods.pengzuGan.slice(0, 18),
-        gods.pengzuZhi.slice(0, 18),
-        `胎神：${info.taiShen.slice(0, 16)}`,
+        gods.pengzuGan,
+        gods.pengzuZhi,
+        `胎神：${info.taiShen}`,
       ],
     },
   ];
@@ -219,23 +264,13 @@ function exportDailyAlmanacCardPng(
     ctx.fillText(boxItem.title, x + 28, y + 46);
 
     ctx.fillStyle = pal.ink;
-    ctx.font = "500 23px 'Noto Serif TC', Georgia, serif";
     boxItem.lines.forEach((ln, li) => {
+      fitFont(ctx, ln, "500", 23, "'Noto Serif TC', Georgia, serif", 368, 15);
       ctx.fillText(ln, x + 28, y + 102 + li * 48);
     });
   });
 
-  // Cinnabar Chop Seal (玄樞之印) + Footer Colophon
-  ctx.save();
-  ctx.strokeStyle = pal.cinnabar;
-  ctx.lineWidth = 2.4;
-  ctx.strokeRect(900, 1126, 78, 78);
-  ctx.fillStyle = pal.cinnabar;
-  ctx.font = "bold 24px 'Noto Serif TC', serif";
-  ctx.textAlign = "center";
-  ctx.fillText("玄樞", 939, 1160);
-  ctx.fillText("之印", 939, 1192);
-  ctx.restore();
+  drawWhiteSeal(ctx, 900, 1126, 78);
 
   ctx.textAlign = "left";
   ctx.fillStyle = pal.muted;

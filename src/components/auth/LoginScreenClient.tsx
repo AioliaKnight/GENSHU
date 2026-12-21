@@ -494,7 +494,7 @@ export function LoginScreenClient() {
               <SongCornerMarks size="sm" />
               <div className="absolute bottom-2.5 left-4 right-4 flex items-center justify-between text-[11.5px]">
                 <span className="font-mono font-semibold tracking-[0.14em] tone-gold uppercase bg-[var(--bg-card)] px-2 py-0.5 rounded-md border border-[var(--border-subtle)]">
-                  PLATE III · 書房靜室
+                  書房靜室
                 </span>
                 <SongVermilionChop char="樞" />
               </div>

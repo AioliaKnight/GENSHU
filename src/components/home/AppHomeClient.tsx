@@ -51,6 +51,7 @@ import { AccountStatusPill } from "@/components/common/AccountStatusPill";
 import { useAuthSession } from "@/lib/useAuthSession";
 import { markAppHomeSession } from "@/lib/useIsStandalonePwa";
 import { DailyBriefingCard } from "@/components/home/DailyBriefingCard";
+import { MascotHeroCard } from "@/components/home/MascotHeroCard";
 import { HomeLiveSkyStrip } from "@/components/home/HomeLiveSkyStrip";
 import type { CompanionInteractionKind } from "@/components/home/CompanionDockCard";
 import {
@@ -423,7 +424,7 @@ export function AppHomeClient() {
   const [emaDaysCount, setEmaDaysCount] = useState(0);
 
   const [dailyHubTab, setDailyHubTab] = useState<"briefing" | "companion">("briefing");
-  const [showBothDaily, setShowBothDaily] = useState(false);
+  const [showBothDaily, setShowBothDaily] = useState(true);
   const [shelfTab, setShelfTab] = useState<"profiles" | "logs">("profiles");
   const [activeLayerCode, setActiveLayerCode] = useState<string>(NAV_GROUPS[0]?.code ?? "01");
   const [showAllLayers, setShowAllLayers] = useState(false);
@@ -1117,7 +1118,7 @@ export function AppHomeClient() {
           }
           center={
             <nav
-              aria-label="桌面精選專館導覽"
+              aria-label="桌面精選功能導覽"
               className={`hidden lg:flex ${MASTHEAD_NAV_TRACK_CLASS}`}
             >
               {CORE_STUDIO_QUICK_LINKS.map((navItem) => (
@@ -1149,7 +1150,7 @@ export function AppHomeClient() {
                 title="快速搜尋功能"
               >
                 <Search className="w-3.5 h-3.5 text-[var(--text-secondary)]" />
-                <span>專館快搜</span>
+                <span>功能快搜</span>
               </m.button>
               <m.button
                 type="button"
@@ -1465,8 +1466,10 @@ export function AppHomeClient() {
             </div>
           </m.section>
 
+          <MascotHeroCard activeMascot={activeMascot} onSelectMascot={setActiveMascot} userName={activeName || undefined} />
+
           {/* 01. Unified Progressive-Disclosure Daily Hub (Briefing | Mascot Companion + Live Sky Strip) */}
-          <m.section {...fadeUp(0.04)} aria-label="今日中樞" className="space-y-3">
+          <m.section {...fadeUp(0.04)} id="daily-hub" aria-label="今日中樞" className="space-y-3 scroll-mt-20">
             <div className="flex flex-wrap items-center justify-between gap-2 px-0.5">
               <div className="flex items-center gap-2">
                 <span className="font-mono text-xs font-bold tone-gold tracking-[0.14em]">01</span>
@@ -1660,7 +1663,7 @@ export function AppHomeClient() {
                 <span className="font-mono text-xs font-bold tone-gold tracking-[0.14em]">02</span>
                 <span className="w-1 h-1 rotate-45 bg-[var(--accent-gold)]/75 shrink-0" aria-hidden="true" />
                 <h2 className="font-serif-editorial text-[15px] font-bold text-[var(--text-main)] tracking-[0.04em]">
-                  核心專館與書房紀錄
+                  核心功能與書房紀錄
                 </h2>
                 <SongVermilionChop char="藏" />
               </div>
@@ -1676,7 +1679,7 @@ export function AppHomeClient() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
             <div className="lg:col-span-7 space-y-5 sm:space-y-6">
           {/* 3. Four-Kiln Signature Grid (2×2 Balanced Flagship Cards) */}
-          <m.section {...fadeUp(0.08)} aria-label="四大專館">
+          <m.section {...fadeUp(0.08)} aria-label="四大功能">
             <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
               {FLAGSHIP_TILES.map((tile) => (
                 <m.div
@@ -1927,7 +1930,7 @@ export function AppHomeClient() {
                 <span className="font-mono text-xs font-bold tone-gold tracking-[0.14em]">03</span>
                 <span className="w-1 h-1 rotate-45 bg-[var(--accent-gold)]/75 shrink-0" aria-hidden="true" />
                 <h2 className="font-serif-editorial text-[15px] font-bold text-[var(--text-main)] tracking-[0.04em]">
-                  二十專館直達
+                  二十個功能直達
                 </h2>
                 <SongVermilionChop char="卷" />
               </div>
@@ -1996,7 +1999,7 @@ export function AppHomeClient() {
                 </div>
               ) : (
                 <div className="rounded-[3px] reading-well border border-[var(--border-subtle)] px-4 py-3 text-xs text-[var(--text-muted)] flex items-center justify-between gap-2">
-                  <span>找不到符合「{studioQuery}」的專館，試試八字、紫微、塔羅或合盤。</span>
+                  <span>找不到符合「{studioQuery}」的功能，試試八字、紫微、塔羅或合盤。</span>
                   <button
                     type="button"
                     onClick={() => setStudioQuery("")}
@@ -2011,7 +2014,7 @@ export function AppHomeClient() {
                 {/* 6-Layer Wrapped Grid (Zero Horizontal Scroll) */}
                 <div
                   role="tablist"
-                  aria-label="專館分類"
+                  aria-label="功能分類"
                   className="grid grid-cols-3 sm:grid-cols-6 gap-1.5"
                 >
                   {NAV_GROUPS.map((group) => {

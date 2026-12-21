@@ -270,6 +270,7 @@ export function SongCornerMarks({
   size?: "sm" | "md";
   className?: string;
 }) {
+  if (!className.includes("scroll-moment")) return null;
   const pos =
     size === "sm"
       ? {
@@ -307,12 +308,13 @@ export function SongVermilionChop({
   size?: "sm" | "md";
   className?: string;
 }) {
-  const box = size === "md" ? "w-6 h-6 text-[12px]" : "w-5 h-5 text-[11.5px]";
+  const dot = size === "md" ? "w-1.5 h-1.5" : "w-1 h-1";
   return (
     <span
       aria-hidden="true"
-      className={`inline-flex items-center justify-center rounded-[4px] border border-[var(--border-strong)] bg-[var(--bg-reading-well)] font-serif-editorial font-bold leading-none text-[var(--text-secondary)] shrink-0 select-none ${box} ${className}`}
+      className={`inline-flex items-center gap-1 font-serif-editorial text-[11.5px] leading-none text-[var(--text-muted)] shrink-0 select-none ${className}`}
     >
+      <span className={`rounded-full bg-[var(--accent-gold)] ${dot}`} />
       {char}
     </span>
   );

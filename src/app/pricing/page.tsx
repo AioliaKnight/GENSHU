@@ -15,16 +15,16 @@ export default function PricingPage() {
     <main id="main-content" className="min-h-[100dvh] bg-[var(--bg-page)] text-[var(--text-main)]">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 py-14 sm:py-20 space-y-10">
         <header className="space-y-3">
-          <p className="exhibit-caption">GENSHU · 玄樞 — 方案與定價</p>
+          <p className="text-[11.5px] tracking-[0.18em] text-[var(--text-muted)]">GENSHU · 玄樞 — 方案與定價</p>
           <h1 className="font-serif-editorial text-3xl sm:text-4xl font-semibold tracking-[0.04em]">
             先免費逛，需要再升級
           </h1>
-          <p className="curator-note text-sm max-w-[56ch]">
+          <p className="text-sm text-[var(--text-secondary)] max-w-[56ch]">
             價格以新台幣為準，實際扣款依結帳頁。
           </p>
         </header>
 
-        <div className="overflow-x-auto rounded-[3px] border border-[var(--border-subtle)]">
+        <div className="overflow-x-auto rounded-[20px] border border-[var(--border-subtle)]">
           <table className="w-full min-w-[640px] text-sm border-collapse bg-[var(--bg-card)]">
             <thead>
               <tr className="border-b border-[var(--border-strong)] text-left">
@@ -62,8 +62,19 @@ export default function PricingPage() {
 
         <section aria-label="各方案權益" className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {PRICING_PLANS.map((plan) => (
-            <article key={plan.tier} className="exhibit-plate p-5 space-y-3">
+            <article
+              key={plan.tier}
+              className={
+                plan.tier === "pro"
+                  ? "gold-material rounded-[24px] border p-6 space-y-3 md:-my-4 md:py-10 shadow-[0_18px_44px_rgba(130,96,45,0.20)]"
+                  : "surface-card rounded-[20px] p-5 space-y-3"
+              }
+            >
               <h2 className="font-serif-editorial text-base font-semibold">{plan.name}</h2>
+              <p className={plan.tier === "pro" ? "font-serif-editorial text-[44px] leading-none" : "font-serif-editorial text-lg leading-none"}>
+                {plan.monthlyPriceTwd === 0 ? "免費" : `NT$${plan.monthlyPriceTwd}`}
+                {plan.monthlyPriceTwd > 0 && <span className="text-sm text-[var(--text-muted)]">／月</span>}
+              </p>
               <ul className="space-y-2 text-xs text-[var(--text-secondary)] leading-relaxed">
                 {plan.highlights.map((h) => (
                   <li key={h} className="border-t border-[var(--border-subtle)] pt-2 first:border-0 first:pt-0">

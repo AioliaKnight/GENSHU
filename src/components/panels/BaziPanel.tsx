@@ -210,6 +210,16 @@ export function BaziPanel({
           </>
         }
       >
+        <div className="flex items-end gap-5 pt-2 pb-1">
+          <span className="font-serif-editorial leading-none text-[88px] sm:text-[112px]" aria-label={`日主${dayMaster.gan}${dayMaster.element}`}>
+            {dayMaster.gan}
+          </span>
+          <div className="space-y-1 pb-3">
+            <p className="text-[11.5px] tracking-[0.18em] text-[var(--text-muted)]">日主 · 你的底色</p>
+            <p className="font-serif-editorial text-xl sm:text-2xl">{dayMaster.gan}{dayMaster.element} · {dayMaster.patternName}</p>
+            <p className="text-sm text-[var(--text-secondary)]">{dayMaster.strengthLabel} · 喜用{dayMaster.xiYong.join("、")}</p>
+          </div>
+        </div>
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-stretch pt-1">
           {/* Left Core: BaZi Natal Summary + True Solar Time */}
           <div className="xl:col-span-7 flex flex-col justify-between gap-4">

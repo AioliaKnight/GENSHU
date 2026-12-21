@@ -1658,7 +1658,7 @@ export function LivingChartTheoryWhitepaper({
           <section className="rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card)] p-5 sm:p-6 space-y-4">
             <div className="space-y-1">
               <span className="text-xs font-semibold text-[var(--accent-brand)]">
-                三、與其他專館如何互相參照
+                三、與其他功能如何互相參照
               </span>
               <h3 className="font-serif text-lg font-bold text-[var(--text-main)]">
                 整合全站多尺度排盤、K 線波動率、空間方位、雙人合盤與 97 座典籍庫

@@ -1,5 +1,5 @@
 import type { UnifiedAnalysisResponse } from "../types";
-import { GENSHU_PALETTE, GENSHU_ENSO_PATH, GENSHU_TAIJI_PATH, SHARE_CARD_MATERIALS } from "../palette";
+import { GENSHU_PALETTE, GENSHU_ENSO_PATH, GENSHU_TAIJI_PATH, SHARE_CARD_MATERIALS, CANVAS_SEAL_BG, CANVAS_SEAL_INK } from "../palette";
 
 export type ShareCardTheme = "celadon" | "parchment" | "obsidian";
 
@@ -284,8 +284,13 @@ export function renderDestinyShareCardDataUrl(
     ctx.fillText(b.label, bx + 24, by + 38);
 
     ctx.fillStyle = pal.ink;
-    ctx.font = '700 24px "Noto Serif TC", serif';
-    ctx.fillText(b.value.slice(0, 16), bx + 24, by + 78);
+    let badgeSize = 24;
+    ctx.font = `700 ${badgeSize}px "Noto Serif TC", serif`;
+    while (ctx.measureText(b.value).width > colW - 48 && badgeSize > 16) {
+      badgeSize -= 1;
+      ctx.font = `700 ${badgeSize}px "Noto Serif TC", serif`;
+    }
+    ctx.fillText(b.value, bx + 24, by + 78);
   });
 
   // 5. Featured Destiny Headline Quote
@@ -355,7 +360,7 @@ export function renderDestinyShareCardDataUrl(
   ctx.lineTo(W - 108, 1196);
   ctx.stroke();
 
-  ctx.fillStyle = pal.gold;
+  ctx.fillStyle = isDark || isCeladon ? pal.gold : pal.ink;
   ctx.font = '600 22px "Cinzel", "Noto Serif TC", serif';
   ctx.fillText("GENSHU | 玄樞", 108, 1242);
 
@@ -364,12 +369,13 @@ export function renderDestinyShareCardDataUrl(
   ctx.font = '500 18px "Noto Sans TC", sans-serif';
   ctx.fillText("GENSHU.APP · 天文實算 × 東西十脈自我覺察書房", W - 188, 1242);
 
-  // Authentic Cinnabar Hanko Chop Seal (玄樞之印)
+  // True white-character seal: solid cinnabar, white glyphs
   ctx.save();
-  ctx.strokeStyle = isDark || isCeladon ? og.cinnabar : GENSHU_PALETTE.yang.cinnabar;
-  ctx.lineWidth = 2;
-  ctx.strokeRect(W - 166, 1204, 58, 58);
-  ctx.fillStyle = isDark || isCeladon ? og.cinnabar : GENSHU_PALETTE.yang.cinnabar;
+  ctx.fillStyle = CANVAS_SEAL_BG;
+  ctx.beginPath();
+  ctx.roundRect(W - 166, 1204, 58, 58, 5);
+  ctx.fill();
+  ctx.fillStyle = CANVAS_SEAL_INK;
   ctx.font = '700 18px "Noto Serif TC", serif';
   ctx.textAlign = "center";
   ctx.fillText("玄樞", W - 137, 1229);

@@ -12,6 +12,11 @@ import type { ElementName } from "./types";
  */
 export const GENSHU_CIS_VERSION = "v7.5" as const;
 
+/** Canvas/OG-safe solid colors (CSS var() is invalid in canvas fillStyle). */
+export const CANVAS_GOLD_ON_DARK = "#dfc79a";
+export const CANVAS_SEAL_BG = "#b8402f";
+export const CANVAS_SEAL_INK = "#fdf8ef";
+
 export const GENSHU_PALETTE = {
   yang: {
     canvas: "#e3dcd0",        // 溫潤古宣 Warm Unbleached Archival Xuan Paper (Tier 0 Canvas)

@@ -60,8 +60,8 @@
 | 錯誤 | `--status-error` | 淡朱 `#b04038`（陰：柔朱） |
 | 資訊 | `--status-info` | 中性墨（`--text-muted`） |
 
-Toast 以左側 2.5px 狀態色線呈現，底維持紙面；選中態為天青細框＋
-淡天青底（`.museum-selectable`），不用金、不用粗體跳動。
+Toast 以左側 2.5px 狀態色線呈現，底維持紙面；選中態為金框＋微光暈
+（`.museum-selectable`），不用藍、不用粗體跳動。
 圖表色：主序列天青、對照序列中性墨、警示朱砂；多序列才啟用五行礦物色，
 且必附圖例文字，不靠顏色單獨傳意。
 
@@ -83,8 +83,9 @@ Toast 以左側 2.5px 狀態色線呈現，底維持紙面；選中態為天青�
 - 字體：Cinzel（西文碑銘）／Cormorant Garamond（西文編輯）／
   Noto Serif TC（中文標題與原典）／Inter＋Noto Sans TC（介面正文）／
   Erilaz（盧恩碑文，`public/fonts/Erilaz-Regular.woff2`，限定 U+16A0–16FF）。
-- 字級六階（token `--type-*`，class `.type-*`）：caption 11.5／
-  meta 12.5／body 14／lead 15.5／title 20／display 28。
+- 字級五級落差（token `--type-*`）：caption 11.5／meta 12.5／body 14／
+  lead 17／title 24／display 36。主角數字與標題必須明顯大於內文，
+  不以邊框分隔線承擔層級。
 - **中文底線 11.5px**，唯一豁免紫微十二宮格盤面（`ZiWeiGrid.tsx` 11px）。
   守衛：`design:audit` subFloorType 上限 0。
 - 字重紀律：內文 normal／medium；**粗體只給展品名與結論**
@@ -93,9 +94,21 @@ Toast 以左側 2.5px 狀態色線呈現，底維持紙面；選中態為天青�
 
 ## 4. 版面與元件
 
-- 圓角系統：卡片直角微圓 `--radius-card: 3px`、按鈕微圓
-  `--radius-btn: 4px`、膠囊 `--radius-tag` **只留真標籤**
-  （狀態標籤、真圓點、頭像）。守衛：largeRadius 上限 0。
+- 圓角分級（v12.289 去方正）：大卡 `--radius-card: 20px`、主角卡 24px、
+  按鈕 pill `--radius-btn: 999px`、標籤 pill、干支小圓角 `--radius-chip: 8px`。
+- 框層上限：每屏最多兩層框；巢狀卡去邊框以底色階梯分層；
+  雙線框與四角括號只留卷軸時刻（`.scroll-moment`）。
+- 選取態：金框＋微光暈（`.museum-selectable`），廢除藍色選取態；
+  標籤去框，色點＋文字。
+- 每頁一個主角：主角放大約 1.6 倍（八字日主、定價 Pro、靈獸、今日牌），
+  等分網格必須破格，裝飾無意義者刪除（PLATE／圖紋標籤／小方框單字籤）。
+- 五行色彩：喜用個人化主色、節氣依五行換色、系統色用五行深淺、
+  印卡以喜用為主調；數據語意色仍只作編碼。
+- 靈獸是首頁主角之一：放大出血、問候整合、節氣語錄由靈獸說、
+  互動入口明顯，不藏分頁。節氣節日語錄庫 `src/lib/seasonalGreetings.ts`，
+  台北時間判定，節點當天與前後顯示。
+- 印卡：白文印朱砂實底白字一卡一枚；canvas 禁用 CSS var 色值
+  （用 `src/lib/palette.ts` CANVAS_* 常數）；文字自動縮字／換行不截斷。
 - 按鈕三式（`.btn-primary` 天青實底／`.btn-secondary` 墨線框／
   `.btn-text` 文字鈕）：新按鈕一律用三式，不手刻 bg／border／radius。
   一頁一個主按鈕；觸控目標 ≥40px。
@@ -182,6 +195,8 @@ Toast 以左側 2.5px 狀態色線呈現，底維持紙面；選中態為天青�
 
 ## 變更紀錄
 
+- v12.289（2026-12）：去方正重設計——圓角分級、框層上限、選取態金框、
+  主角原則、靈獸首頁主角、節氣語錄、印卡白文印與 canvas 色值紀律。
 - 第二期（2026-12）：手冊重寫為紀律手冊（商業移出、考古刪除）；
   金單一化、狀態色、按鈕三式、圓角／字級系統、design:audit 守衛；
   多元視角並列原則與信任修復紀律入冊。

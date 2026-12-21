@@ -85,7 +85,7 @@ export function AppSwitcherMenu({ mode }: AppSwitcherMenuProps) {
             {/* Mobile Sheet Title */}
             <div className="flex sm:hidden items-center justify-between pb-2 border-b border-[var(--border-subtle)]">
               <span className="text-[13px] font-semibold text-[var(--text-main)]">
-                切換 GENSHU 應用與專館
+                切換 GENSHU 應用與功能
               </span>
               <button
                 type="button"
@@ -171,7 +171,7 @@ export function AppSwitcherMenu({ mode }: AppSwitcherMenuProps) {
             {/* Quick Jump to Parent GENSHU Studios */}
             <div className="pt-2.5 border-t border-[var(--border-subtle)]">
               <div className="px-1 pb-2 text-[11.5px] font-medium tracking-[0.14em] uppercase text-[var(--text-muted)]">
-                玄樞母站專館直達
+                玄樞母站功能直達
               </div>
               <div className="grid grid-cols-2 gap-2">
                 {PARENT_STUDIOS.map((st) => (
