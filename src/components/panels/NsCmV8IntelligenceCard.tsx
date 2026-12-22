@@ -261,12 +261,12 @@ export function NsCmV8IntelligenceCard({
   return (
     <section
       id="lab-mod-nscm-v8"
-      className="scroll-mt-24 antique-frame rounded-[3px] p-5 sm:p-6 space-y-5"
+      className="scroll-mt-24 antique-frame rounded-2xl p-5 sm:p-6 space-y-5"
     >
       {/* Strict 3-Tier Header */}
       <div className="space-y-3">
         <div>
-          <p className="text-[11.5px] tracking-[0.14em] uppercase text-[var(--accent-brand)] font-semibold">
+          <p className="text-[11px] tracking-[0.14em] uppercase text-[var(--accent-brand)] font-semibold">
             06 · 個人誤差護欄與行動推薦
           </p>
           <h2 className="text-lg sm:text-xl font-serif font-bold text-[var(--text-main)] mt-0.5 flex items-center gap-2">
@@ -319,8 +319,8 @@ export function NsCmV8IntelligenceCard({
         </div>
 
         {/* Row 3: Internal metadata / colophon */}
-        <div className="flex flex-wrap items-center gap-3 text-[11.5px] text-[var(--text-muted)]">
-          <span className="tier-meta-item">資料只存在這台裝置</span>
+        <div className="flex flex-wrap items-center gap-3 text-[11px] text-[var(--text-muted)]">
+          <span className="tier-meta-item">純本機運算</span>
           <span className="tier-meta-item">
             隨你的每日打卡即時學習與校準
           </span>
@@ -331,8 +331,8 @@ export function NsCmV8IntelligenceCard({
       {subTab === "conformal" && (
         <div className="space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
-            <div className="rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4">
-              <div className="text-[11.5px] text-[var(--text-muted)]">
+            <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4">
+              <div className="text-[11px] text-[var(--text-muted)]">
                 {conformal.targetCoveragePct}% 安全預測範圍
               </div>
               <div className="text-xl font-mono font-bold text-[var(--accent-brand)] mt-1">
@@ -343,8 +343,8 @@ export function NsCmV8IntelligenceCard({
               </div>
             </div>
 
-            <div className="rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4">
-              <div className="text-[11.5px] text-[var(--text-muted)]">近期預測準確表現</div>
+            <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4">
+              <div className="text-[11px] text-[var(--text-muted)]">近期預測準確表現</div>
               <div className="text-xl font-mono font-bold text-[var(--text-main)] mt-1">
                 {conformal.empiricalCoveragePct !== null ? `${conformal.empiricalCoveragePct}%` : "累積樣本暖機中"}
               </div>
@@ -353,19 +353,19 @@ export function NsCmV8IntelligenceCard({
               </div>
             </div>
 
-            <div className="rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4">
-              <div className="text-[11.5px] text-[var(--text-muted)]">趨勢穩定度判斷</div>
+            <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4">
+              <div className="text-[11px] text-[var(--text-muted)]">趨勢穩定度判斷</div>
               <div className="text-base font-serif font-bold text-[var(--accent-gold)] mt-1.5">
                 {conformal.statusLabel}
               </div>
               <div className="text-xs text-[var(--text-muted)] mt-1">
-                近期波動變大時，安全範圍會放寬
+                當近期波動變大時，系統會自動把安全範圍放寬
               </div>
             </div>
           </div>
 
           {/* Visual Range Meter */}
-          <div className="rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4 space-y-2.5">
+          <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4 space-y-2.5">
             <div className="flex items-center justify-between text-xs text-[var(--text-muted)]">
               <span>0（低谷基準）</span>
               <span className="font-semibold text-[var(--text-main)]">
@@ -401,7 +401,7 @@ export function NsCmV8IntelligenceCard({
       {/* Tab 2: Online Changepoint & Regime-Shift Detection */}
       {subTab === "changepoint" && (
         <div className="space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] px-4 py-3 text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] px-4 py-3 text-xs">
             <div className="flex items-center gap-2 text-[var(--text-main)]">
               <Activity className="w-4 h-4 text-[var(--accent-brand)] shrink-0" />
               <span className="font-semibold">{changepoint.regimeVerdict}</span>
@@ -412,7 +412,7 @@ export function NsCmV8IntelligenceCard({
             <button
               type="button"
               onClick={() => setUseDemoShift((v) => !v)}
-              className="rounded-full border border-[var(--border-strong)] px-3 py-1 text-[11.5px] font-semibold text-[var(--accent-brand)] hover:border-[var(--accent-brand)] transition-colors cursor-pointer"
+              className="rounded-full border border-[var(--border-strong)] px-3 py-1 text-[11px] font-semibold text-[var(--accent-brand)] hover:border-[var(--accent-brand)] transition-colors cursor-pointer"
             >
               {useDemoShift ? "切回我的真實脈搏紀錄" : "載入 7 日轉折模擬"}
             </button>
@@ -427,7 +427,7 @@ export function NsCmV8IntelligenceCard({
               十年大運 × 人生曲線轉折點對照
             </div>
             {changepoint.lifeLineShifts.length === 0 ? (
-              <div className="rounded-[3px] border border-dashed border-[var(--border-strong)] px-4 py-4 text-xs text-[var(--text-muted)]">
+              <div className="rounded-xl border border-dashed border-[var(--border-strong)] px-4 py-4 text-xs text-[var(--text-muted)]">
                 目前人生曲線各年齡節點起伏平緩，尚無劇烈轉折。
               </div>
             ) : (
@@ -435,16 +435,16 @@ export function NsCmV8IntelligenceCard({
                 {changepoint.lifeLineShifts.map((shift) => (
                   <div
                     key={shift.age}
-                    className="rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs"
+                    className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs"
                   >
                     <div>
                       <div className="font-semibold text-[var(--text-main)]">{shift.label}</div>
-                      <div className="text-[11.5px] text-[var(--text-muted)] mt-0.5">
+                      <div className="text-[11px] text-[var(--text-muted)] mt-0.5">
                         區間變化 {shift.delta >= 0 ? `+${shift.delta}` : shift.delta} 分
                       </div>
                     </div>
                     <span
-                      className={`tier-tag-static text-[11.5px] font-medium ${
+                      className={`tier-tag-static text-[11px] font-medium ${
                         shift.dayunAligned ? "pill-brand" : "pill-gold"
                       }`}
                     >
@@ -469,10 +469,10 @@ export function NsCmV8IntelligenceCard({
               <button
                 type="button"
                 onClick={handleResetBandit}
-                className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] px-3 py-1 text-[11.5px] text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer"
+                className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] px-3 py-1 text-[11px] text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer"
               >
                 <RotateCcw className="w-3 h-3" />
-                重設學習紀錄 ({bandit.totalFeedbackCount})
+                重設本機學習 ({bandit.totalFeedbackCount})
               </button>
             )}
           </div>
@@ -481,7 +481,7 @@ export function NsCmV8IntelligenceCard({
             {bandit.arms.map((arm, idx) => (
               <div
                 key={arm.armId}
-                className="rounded-[3px] border bg-[var(--bg-card-elevated)] p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                className="rounded-xl border bg-[var(--bg-card-elevated)] p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                 style={{
                   borderColor: arm.isTopPick ? "var(--accent-brand)" : "var(--border-strong)",
                 }}
@@ -505,7 +505,7 @@ export function NsCmV8IntelligenceCard({
                         今日首選推薦
                       </span>
                     )}
-                    <span className="text-[11.5px] text-[var(--text-muted)]">
+                    <span className="text-[11px] text-[var(--text-muted)]">
                       {arm.durationTag} · 過往實測有感率 {arm.posteriorSuccessPct}%
                     </span>
                   </div>
@@ -518,7 +518,7 @@ export function NsCmV8IntelligenceCard({
                   <button
                     type="button"
                     onClick={() => handleBanditFeedback(arm.armId, true)}
-                    className="inline-flex items-center gap-1 rounded-[4px] border border-[var(--border-strong)] bg-[var(--bg-card)] px-2.5 py-1.5 text-[11.5px] font-medium text-[var(--accent-brand)] hover:border-[var(--accent-brand)] cursor-pointer"
+                    className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card)] px-2.5 py-1.5 text-[11px] font-medium text-[var(--accent-brand)] hover:border-[var(--accent-brand)] cursor-pointer"
                   >
                     <ThumbsUp className="w-3 h-3" />
                     有效{arm.successes > 0 ? ` (${arm.successes})` : ""}
@@ -526,7 +526,7 @@ export function NsCmV8IntelligenceCard({
                   <button
                     type="button"
                     onClick={() => handleBanditFeedback(arm.armId, false)}
-                    className="inline-flex items-center gap-1 rounded-[4px] border border-[var(--border-strong)] bg-[var(--bg-card)] px-2.5 py-1.5 text-[11.5px] font-medium text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer"
+                    className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card)] px-2.5 py-1.5 text-[11px] font-medium text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer"
                   >
                     <ThumbsDown className="w-3 h-3" />
                     無感{arm.trials - arm.successes > 0 ? ` (${arm.trials - arm.successes})` : ""}
@@ -543,7 +543,7 @@ export function NsCmV8IntelligenceCard({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
           <div className="lg:col-span-5">
             <KeystoneNetworkSvg network={network} />
-            <div className="mt-2 flex items-center justify-center gap-4 text-[11.5px] text-[var(--text-muted)]">
+            <div className="mt-2 flex items-center justify-center gap-4 text-[11px] text-[var(--text-muted)]">
               <span className="inline-flex items-center gap-1.5">
                 <span className="inline-block w-4 h-0.5 bg-[var(--accent-brand)]" />
                 互相帶動項
@@ -564,7 +564,7 @@ export function NsCmV8IntelligenceCard({
               {network.nodes.map((node) => (
                 <div
                   key={node.axisId}
-                  className="rounded-[3px] border bg-[var(--bg-card-elevated)] px-3 py-2 text-xs"
+                  className="rounded-xl border bg-[var(--bg-card-elevated)] px-3 py-2 text-xs"
                   style={{
                     borderColor: node.isKeystone ? "var(--accent-brand)" : "var(--border-strong)",
                   }}
@@ -573,12 +573,12 @@ export function NsCmV8IntelligenceCard({
                     <span className="font-semibold text-[var(--text-main)]">
                       {node.label}
                     </span>
-                    <span className="font-mono text-[11.5px] text-[var(--accent-brand)] font-bold">
+                    <span className="font-mono text-[11px] text-[var(--accent-brand)] font-bold">
                       {node.expectedInfluence >= 0 ? "+" : ""}
                       {node.expectedInfluence.toFixed(2)}
                     </span>
                   </div>
-                  <div className="text-[11.5px] text-[var(--text-muted)] mt-0.5">
+                  <div className="text-[11px] text-[var(--text-muted)] mt-0.5">
                     活盤 {node.score} · 強度 {node.strength.toFixed(2)}
                   </div>
                 </div>
@@ -586,7 +586,7 @@ export function NsCmV8IntelligenceCard({
             </div>
 
             {network.bottleneckEdge && (
-              <div className="rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] px-3.5 py-2.5 text-xs text-[var(--text-muted)]">
+              <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] px-3.5 py-2.5 text-xs text-[var(--text-muted)]">
                 <strong className="text-[var(--accent-gold)]">主要拉扯消耗點：</strong>
                 {network.bottleneckEdge.sourceLabel} ↔ {network.bottleneckEdge.targetLabel} — 整體連動緊密度 {network.networkDensityPct}%
               </div>

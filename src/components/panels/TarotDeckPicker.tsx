@@ -114,12 +114,12 @@ const ArcCardButton = React.memo(function ArcCardButton({
             ? `translate3d(0, -24px, 0) rotate(${-angle}deg) scale(1.14)`
             : "translate3d(0, 0, 0) scale(1)",
         }}
-        className={`w-full h-full rounded-[4px] overflow-hidden bg-[#151412] transition-transform duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        className={`w-full h-full rounded-lg overflow-hidden bg-[#151412] transition-transform duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           isPicked
             ? "opacity-0"
             : isHovered
             ? "ring-2 ring-[#d9bb86]"
-            : "ring-1 ring-[var(--gold-on-dark)]/38"
+            : "ring-1 ring-[#dfc79a]/38"
         }`}
       >
         <img
@@ -172,7 +172,7 @@ const RibbonCardButton = React.memo(function RibbonCardButton({
       }`}
     >
       <div
-        className={`w-full h-full rounded-[10px] overflow-hidden bg-[#151412] ring-1 ring-[var(--gold-on-dark)]/40 transition-transform duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        className={`w-full h-full rounded-[10px] overflow-hidden bg-[#151412] ring-1 ring-[#dfc79a]/40 transition-transform duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           isPicked
             ? "opacity-0 -translate-y-8 scale-75"
             : "sm:hover:-translate-y-4 sm:hover:scale-105 sm:hover:ring-2 sm:hover:ring-[#d9bb86] active:-translate-y-3 active:scale-105 active:ring-2 active:ring-[#d9bb86]"
@@ -387,7 +387,7 @@ export function TarotDeckPicker({
         initial={prefersReduced ? false : { opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.3, ease: SONG_EASE }}
-        className="antique-frame tarot-altar-glow rounded-[3px] min-h-[430px] sm:min-h-[470px] py-10 px-4 sm:px-6 flex flex-col items-center justify-center gap-6 overflow-hidden relative"
+        className="antique-frame tarot-altar-glow rounded-2xl min-h-[430px] sm:min-h-[470px] py-10 px-4 sm:px-6 flex flex-col items-center justify-center gap-6 overflow-hidden relative"
       >
         {/* Subtle Song Celestial Orbit Ring */}
         {!prefersReduced && (
@@ -403,7 +403,7 @@ export function TarotDeckPicker({
           <div
             aria-hidden="true"
             className="w-52 h-52 rounded-full absolute pointer-events-none opacity-80"
-            style={{ background: "radial-gradient(circle, rgba(223, 199, 154,0.22) 0%, transparent 68%)" }}
+            style={{ background: "radial-gradient(circle, rgba(201,166,107,0.22) 0%, transparent 68%)" }}
           />
           {[-2, -1, 0, 1, 2].map((offset) => (
             <m.div
@@ -423,7 +423,7 @@ export function TarotDeckPicker({
                 ease: SONG_EASE,
                 delay: Math.abs(offset) * 0.03,
               }}
-              className="absolute w-28 aspect-[100/171] rounded-[11px] overflow-hidden bg-[#151412] ring-1 ring-[var(--gold-on-dark)]/45"
+              className="absolute w-28 aspect-[100/171] rounded-[11px] overflow-hidden bg-[#151412] ring-1 ring-[#dfc79a]/45"
               style={{ zIndex: 12 - Math.abs(offset) }}
             >
               <img
@@ -473,7 +473,7 @@ export function TarotDeckPicker({
         initial={prefersReduced ? false : { opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.28, ease: SONG_EASE }}
-        className="antique-frame tarot-altar-glow rounded-[3px] min-h-[430px] sm:min-h-[470px] p-5 sm:p-7 flex flex-col justify-between space-y-6"
+        className="antique-frame tarot-altar-glow rounded-2xl min-h-[430px] sm:min-h-[470px] p-5 sm:p-7 flex flex-col justify-between space-y-6"
       >
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="space-y-1">
@@ -497,7 +497,7 @@ export function TarotDeckPicker({
             type="button"
             disabled={cuttingPile !== null}
             onClick={onSkipCut}
-            className="text-xs px-3 py-1.5 rounded-[3px] surface-elevated hover:border-[var(--accent-gold)] font-semibold tone-gold cursor-pointer active:scale-95 disabled:opacity-50"
+            className="text-xs px-3 py-1.5 rounded-xl surface-elevated hover:border-[var(--accent-gold)] font-semibold tone-gold cursor-pointer active:scale-95 disabled:opacity-50"
           >
             跳過切牌，直接抽牌 ▸
           </button>
@@ -522,7 +522,7 @@ export function TarotDeckPicker({
                     : { opacity: 0.35, scale: 0.96, y: 0 }
                 }
                 transition={{ type: "spring", stiffness: 320, damping: 26 }}
-                className={`surface-card rounded-[3px] p-4 border flex flex-col items-center gap-3 cursor-pointer group transition-colors will-change-transform ${
+                className={`surface-card rounded-2xl p-4 border flex flex-col items-center gap-3 cursor-pointer group transition-colors will-change-transform ${
                   selected
                     ? "border-[var(--accent-cinnabar)] ring-2 ring-[var(--accent-gold)]/55"
                     : "border-[var(--border-strong)]/60 hover:border-[var(--accent-cinnabar)]"
@@ -530,9 +530,9 @@ export function TarotDeckPicker({
               >
                 <div className="relative w-24 h-36 flex items-center justify-center my-1">
                   {/* Stacked 3D deck illusion */}
-                  <div className="absolute w-22 aspect-[100/171] rounded-[3px] bg-[#1f1d1a] border border-[var(--accent-gold)]/50 translate-x-2 translate-y-2" />
-                  <div className="absolute w-22 aspect-[100/171] rounded-[3px] bg-[#282521] border border-[var(--accent-gold)]/65 translate-x-1 translate-y-1" />
-                  <div className="relative w-22 aspect-[100/171] rounded-[10px] overflow-hidden bg-[#151412] ring-1 ring-[var(--gold-on-dark)]/45 transition-transform group-hover:-translate-y-0.5">
+                  <div className="absolute w-22 aspect-[100/171] rounded-xl bg-[#1f1d1a] border border-[var(--accent-gold)]/50 translate-x-2 translate-y-2" />
+                  <div className="absolute w-22 aspect-[100/171] rounded-xl bg-[#282521] border border-[var(--accent-gold)]/65 translate-x-1 translate-y-1" />
+                  <div className="relative w-22 aspect-[100/171] rounded-[10px] overflow-hidden bg-[#151412] ring-1 ring-[#dfc79a]/45 transition-transform group-hover:-translate-y-0.5">
                     <img
                       src={TAROT_CARD_BACK_IMG}
                       alt={pile.title}
@@ -628,7 +628,7 @@ export function TarotDeckPicker({
       initial={prefersReduced ? false : { opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.28, ease: SONG_EASE }}
-      className="relative overflow-hidden antique-frame tarot-altar-glow rounded-[3px] min-h-[430px] sm:min-h-[470px] p-4 sm:p-6 space-y-4 sm:space-y-5"
+      className="relative overflow-hidden antique-frame tarot-altar-glow rounded-2xl min-h-[430px] sm:min-h-[470px] p-4 sm:p-6 space-y-4 sm:space-y-5"
     >
       {/* Top Ritual Command Header */}
       <div className="flex flex-wrap items-start justify-between gap-3">
@@ -646,7 +646,7 @@ export function TarotDeckPicker({
             </h3>
           </div>
           {nextPosition ? (
-            <div className="inline-flex flex-wrap items-center gap-1.5 px-3 py-1.5 rounded-[3px] surface-elevated border border-[var(--accent-gold)]/45 text-xs">
+            <div className="inline-flex flex-wrap items-center gap-1.5 px-3 py-1.5 rounded-xl surface-elevated border border-[var(--accent-gold)]/45 text-xs">
               <span className="text-[var(--text-muted)] font-medium">第 {pickedSlotIndices.length + 1} 張：</span>
               <strong className="tone-cinnabar font-serif-editorial">
                 {nextPosition.label}
@@ -668,11 +668,11 @@ export function TarotDeckPicker({
 
         <div className="flex items-center gap-1.5 flex-wrap shrink-0">
           {/* Desktop View Mode Toggle: Dual-Arc Full Spread vs Continuous Ribbon */}
-          <div className="hidden sm:inline-flex items-center p-0.5 rounded-[3px] surface-elevated border border-[var(--border-subtle)] text-[11.5px]">
+          <div className="hidden sm:inline-flex items-center p-0.5 rounded-xl surface-elevated border border-[var(--border-subtle)] text-[11.5px]">
             <button
               type="button"
               onClick={() => setLayoutMode("arc")}
-              className={`px-2.5 py-1 rounded-[4px] font-bold inline-flex items-center gap-1 cursor-pointer transition-colors ${
+              className={`px-2.5 py-1 rounded-lg font-bold inline-flex items-center gap-1 cursor-pointer transition-colors ${
                 layoutMode === "arc" ? "btn-imperial" : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
               }`}
             >
@@ -682,7 +682,7 @@ export function TarotDeckPicker({
             <button
               type="button"
               onClick={() => setLayoutMode("ribbon")}
-              className={`px-2.5 py-1 rounded-[4px] font-bold inline-flex items-center gap-1 cursor-pointer transition-colors ${
+              className={`px-2.5 py-1 rounded-lg font-bold inline-flex items-center gap-1 cursor-pointer transition-colors ${
                 layoutMode === "ribbon" ? "btn-imperial" : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
               }`}
             >
@@ -696,7 +696,7 @@ export function TarotDeckPicker({
             onClick={handleToggleSound}
             aria-label={soundOn ? "關閉抽牌音效" : "開啟抽牌音效"}
             title={soundOn ? "音效已開" : "音效已關"}
-            className="w-8 h-8 rounded-[3px] surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)]/60 inline-flex items-center justify-center cursor-pointer active:scale-95"
+            className="w-8 h-8 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)]/60 inline-flex items-center justify-center cursor-pointer active:scale-95"
           >
             {soundOn ? (
               <Volume2 className="w-3.5 h-3.5 tone-gold" />
@@ -712,7 +712,7 @@ export function TarotDeckPicker({
               playTarotFoley("shuffle");
               onReshuffle();
             }}
-            className="text-xs px-2.5 py-1.5 rounded-[3px] surface-elevated hover:border-[var(--border-strong)] font-semibold inline-flex items-center gap-1 cursor-pointer active:scale-95 disabled:opacity-50"
+            className="text-xs px-2.5 py-1.5 rounded-xl surface-elevated hover:border-[var(--border-strong)] font-semibold inline-flex items-center gap-1 cursor-pointer active:scale-95 disabled:opacity-50"
             title="重新洗牌"
           >
             <RefreshCw className="w-3 h-3 tone-gold" />
@@ -726,7 +726,7 @@ export function TarotDeckPicker({
               playTarotFoley("pick");
               onAutoPickRemaining();
             }}
-            className="text-xs px-3 py-1.5 rounded-[3px] pill-gold font-bold hover:opacity-90 cursor-pointer active:scale-95 disabled:opacity-50"
+            className="text-xs px-3 py-1.5 rounded-xl pill-gold font-bold hover:opacity-90 cursor-pointer active:scale-95 disabled:opacity-50"
           >
             自動抽完
           </button>
@@ -744,7 +744,7 @@ export function TarotDeckPicker({
       </div>
 
       {/* Live Hover Telemetry Bar (Desktop) */}
-      <div className="hidden sm:flex items-center justify-between px-3.5 py-1.5 rounded-[3px] surface-elevated border border-[var(--border-subtle)] text-[11.5px]">
+      <div className="hidden sm:flex items-center justify-between px-3.5 py-1.5 rounded-xl surface-elevated border border-[var(--border-subtle)] text-[11.5px]">
         <span className="text-[var(--text-muted)]">
           輕移選牌 · 共 {totalDeckCount} 張
         </span>
@@ -795,11 +795,11 @@ export function TarotDeckPicker({
         <div className="relative">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 left-0 w-6 z-20 bg-gradient-to-r from-[var(--bg-card)]/90 to-transparent rounded-l-[3px]"
+            className="pointer-events-none absolute inset-y-0 left-0 w-6 z-20 bg-gradient-to-r from-[var(--bg-card)]/90 to-transparent rounded-l-xl"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 right-0 w-6 z-20 bg-gradient-to-l from-[var(--bg-card)]/90 to-transparent rounded-r-[3px]"
+            className="pointer-events-none absolute inset-y-0 right-0 w-6 z-20 bg-gradient-to-l from-[var(--bg-card)]/90 to-transparent rounded-r-xl"
           />
           <div
             ref={ribbonRef}
@@ -862,7 +862,7 @@ export function TarotDeckPicker({
                 className="w-[74px] sm:w-[88px] shrink-0 space-y-1 text-center"
               >
                 <div
-                  className={`relative aspect-[100/171] rounded-[3px] flex items-center justify-center overflow-hidden transition-colors ${
+                  className={`relative aspect-[100/171] rounded-xl flex items-center justify-center overflow-hidden transition-colors ${
                     filled
                       ? "border-2 border-[var(--accent-cinnabar)]"
                       : isNext

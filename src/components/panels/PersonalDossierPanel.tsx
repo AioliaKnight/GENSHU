@@ -1,7 +1,5 @@
 "use client";
 
-import { CANVAS_GOLD_ON_DARK, CANVAS_SEAL_BG, CANVAS_SEAL_INK, WUXING_SONG_GLAZE } from "@/lib/palette";
-
 import React, { useState } from "react";
 import type { MonthlyFortuneItem, PersonalTopicReading, UnifiedAnalysisResponse } from "@/lib/types";
 import type { PlanTier } from "@/lib/entitlements";
@@ -43,49 +41,6 @@ const TOPIC_ICONS: Record<PersonalTopicReading["key"], React.ComponentType<{ cla
 
 type ShareCardEdition = "celadon" | "xuan" | "obsidian";
 
-/** Canvas-safe text fitting: shrink font until text fits maxWidth (never truncate mid-sentence). */
-function fitFont(ctx: CanvasRenderingContext2D, text: string, weight: string, size: number, family: string, maxWidth: number, minSize = 15): number {
-  let s = size;
-  ctx.font = `${weight} ${s}px ${family}`;
-  while (ctx.measureText(text).width > maxWidth && s > minSize) {
-    s -= 1;
-    ctx.font = `${weight} ${s}px ${family}`;
-  }
-  return s;
-}
-function wrapCanvasText(ctx: CanvasRenderingContext2D, text: string, maxWidth: number, maxLines: number): string[] {
-  const chars = Array.from(text.trim());
-  const lines: string[] = [];
-  let cur = "";
-  for (const ch of chars) {
-    if (ctx.measureText(cur + ch).width > maxWidth && cur) {
-      lines.push(cur); cur = ch;
-      if (lines.length >= maxLines) break;
-    } else cur += ch;
-  }
-  if (lines.length < maxLines && cur) lines.push(cur);
-  else if (lines.length === maxLines && cur) lines[maxLines - 1] = lines[maxLines - 1].slice(0, -1) + "…";
-  return lines;
-}
-/** True white-character seal: solid cinnabar ground, white glyphs (one per card). */
-function drawWhiteSeal(ctx: CanvasRenderingContext2D, x: number, y: number, size: number) {
-  ctx.save();
-  ctx.fillStyle = CANVAS_SEAL_BG;
-  ctx.beginPath();
-  const w = size * 1.9;
-  ctx.roundRect(x - (w - size), y, w, size, 6);
-  ctx.fill();
-  ctx.fillStyle = CANVAS_SEAL_INK;
-  ctx.textAlign = "center";
-  // CIS §9.1 印章英文為主：GENSHU 單行完整入印，中文小字輔助
-  ctx.font = `700 ${Math.round(size * 0.34)}px Cinzel, Georgia, serif`;
-  ctx.fillText("GENSHU", x - (w - size) + w / 2, y + size * 0.52);
-  ctx.font = `500 ${Math.round(size * 0.2)}px 'Noto Serif TC', serif`;
-  ctx.fillText("玄樞", x - (w - size) + w / 2, y + size * 0.84);
-  ctx.restore();
-}
-
-
 function drawOriginalEnsoEmblem(
   ctx: CanvasRenderingContext2D,
   x: number,
@@ -101,7 +56,7 @@ function drawOriginalEnsoEmblem(
   ctx.fillStyle = isObsidian ? "#1f1d1a" : isCeladon ? "#315f59" : "#ffffff";
   ctx.fill();
   ctx.strokeStyle = isObsidian
-    ? "rgba(223, 199, 154, 0.42)"
+    ? "rgba(200, 176, 138, 0.42)"
     : isCeladon
     ? "rgba(248, 245, 238, 0.34)"
     : "rgba(60, 110, 103, 0.28)";
@@ -113,7 +68,7 @@ function drawOriginalEnsoEmblem(
   ctx.translate(x + pad, y + pad);
   ctx.scale(scale, scale);
 
-  const ensoColor = isObsidian ? CANVAS_GOLD_ON_DARK : isCeladon ? "#f8f5ee" : "#3c6e67";
+  const ensoColor = isObsidian ? "#dfc79a" : isCeladon ? "#f8f5ee" : "#3c6e67";
   const cutoutColor = isObsidian ? "#1f1d1a" : isCeladon ? "#315f59" : "#ffffff";
   ctx.fillStyle = ensoColor;
   ctx.fill(new Path2D(GENSHU_ENSO_PATH));
@@ -152,17 +107,17 @@ function generateAntiqueShareCardPng(
         outerBg: "#11100e",
         cardBg: "#161513",
         wellBg: "#1f1d1a",
-        borderOuter: "rgba(223, 199, 154, 0.42)",
-        borderInner: "rgba(223, 199, 154, 0.18)",
-        accentLine: CANVAS_GOLD_ON_DARK,
-        accentSubtle: "rgba(223, 199, 154, 0.16)",
-        titleInk: CANVAS_GOLD_ON_DARK,
+        borderOuter: "rgba(200, 176, 138, 0.42)",
+        borderInner: "rgba(200, 176, 138, 0.18)",
+        accentLine: "#dfc79a",
+        accentSubtle: "rgba(200, 176, 138, 0.16)",
+        titleInk: "#dfc79a",
         bodyInk: "#f0ebe2",
         mutedInk: "#a8987e",
-        brandTone: CANVAS_GOLD_ON_DARK,
+        brandTone: "#dfc79a",
         dividerTone: "rgba(220, 96, 70, 0.78)",
         barTrack: "#2a2621",
-        barHigh: CANVAS_GOLD_ON_DARK,
+        barHigh: "#dfc79a",
         barMid: "#87bcb2",
         barLow: "#dc6046",
       }
@@ -171,18 +126,18 @@ function generateAntiqueShareCardPng(
         outerBg: "#2b544e",
         cardBg: "#3a6d66",
         wellBg: "#315f59",
-        borderOuter: "rgba(223, 199, 154, 0.46)",
+        borderOuter: "rgba(216, 194, 157, 0.46)",
         borderInner: "rgba(248, 245, 238, 0.22)",
-        accentLine: CANVAS_GOLD_ON_DARK,
+        accentLine: "#dfc79a",
         accentSubtle: "rgba(248, 245, 238, 0.16)",
         titleInk: "#f8f5ee",
         bodyInk: "#f8f5ee",
         mutedInk: "#d8e7e3",
-        brandTone: CANVAS_GOLD_ON_DARK,
-        dividerTone: "rgba(223, 199, 154, 0.72)",
+        brandTone: "#dfc79a",
+        dividerTone: "rgba(216, 194, 157, 0.72)",
         barTrack: "#2a524c",
-        barHigh: CANVAS_GOLD_ON_DARK,
-        barMid: "#87bcb2",
+        barHigh: "#dfc79a",
+        barMid: "#a6dfd0",
         barLow: "#f29482",
       }
     : {
@@ -200,7 +155,7 @@ function generateAntiqueShareCardPng(
         dividerTone: "rgba(60, 110, 103, 0.58)",
         barTrack: "#dfd8ca",
         barHigh: "#2e5b55",
-        barMid: "#82602d",
+        barMid: "#8b6f47",
         barLow: "#9c3d32",
       };
 
@@ -208,8 +163,18 @@ function generateAntiqueShareCardPng(
   ctx.fillStyle = palette.outerBg;
   ctx.fillRect(0, 0, 1080, 1350);
 
-  ctx.fillStyle = palette.cardBg;
+  const grad = ctx.createLinearGradient(42, 42, 1038, 1308);
+  grad.addColorStop(0, palette.cardBg);
+  grad.addColorStop(0.55, palette.wellBg);
+  grad.addColorStop(1, palette.cardBg);
+  ctx.fillStyle = grad;
   ctx.fillRect(42, 42, 996, 1266);
+  // subtle material grain lines
+  ctx.save();
+  ctx.globalAlpha = 0.05;
+  ctx.strokeStyle = palette.accentLine;
+  for (let gy = 70; gy < 1300; gy += 26) { ctx.beginPath(); ctx.moveTo(54, gy); ctx.lineTo(1026, gy + 8); ctx.stroke(); }
+  ctx.restore();
   ctx.strokeStyle = palette.borderOuter;
   ctx.lineWidth = 2.2;
   ctx.strokeRect(42, 42, 996, 1266);
@@ -217,10 +182,8 @@ function generateAntiqueShareCardPng(
   ctx.lineWidth = 1.2;
   ctx.strokeRect(54, 54, 972, 1242);
 
-  // 喜用主調：頂部簽名線以喜用第一五行礦物色為主調（黑金版保留金）
-  const xiEl = data.bazi.dayMaster.xiYong[0];
-  const xiTone = xiEl ? WUXING_SONG_GLAZE[xiEl].yangHex : palette.accentLine;
-  ctx.fillStyle = isObsidian ? palette.accentLine : xiTone;
+  // Subtle top signature hairline (Ru-Celadon or Champagne Gold + Celadon ribbon tick)
+  ctx.fillStyle = palette.accentLine;
   ctx.fillRect(92, 74, 110, 3);
   if (isObsidian) {
     ctx.fillStyle = "#3c6e67";
@@ -240,15 +203,14 @@ function generateAntiqueShareCardPng(
 
   // Vertical hairline divider
   ctx.fillStyle = palette.dividerTone;
-  ctx.fillRect(490, 105, 2, 34);
+  ctx.fillRect(420, 105, 2, 34);
 
-  ctx.fillStyle = palette.bodyInk;
+  ctx.fillStyle = palette.mutedInk;
   ctx.font = "500 24px 'Noto Serif TC', Georgia, serif";
-  ctx.fillText(isObsidian ? "玄樞 · 黑金印卡" : "玄樞 · 命格印卡", 512, 133);
+  ctx.fillText(isObsidian ? "玄樞 · 黑金印卡" : "玄樞 · 命格印卡", 440, 133);
 
   ctx.fillStyle = palette.mutedInk;
   ctx.font = "500 22px 'Noto Sans TC', sans-serif";
-  fitFont(ctx, `命造：${userName} ｜ ${data.meta.targetYear} 流年卷 ｜ ${syn.overallGrade}`, "500", 22, "'Noto Sans TC', sans-serif", 784, 15);
   ctx.fillText(`命造：${userName} ｜ ${data.meta.targetYear} 流年卷 ｜ ${syn.overallGrade}`, 204, 176);
 
   // Divider
@@ -265,7 +227,7 @@ function generateAntiqueShareCardPng(
   ctx.fillText(`全盤綜合氣場 ${syn.overallScore} / 100 · ${syn.currentPhaseTag}`, 92, 274);
 
   ctx.fillStyle = palette.bodyInk;
-  fitFont(ctx, syn.archetypeTitle, "bold", 52, "'Noto Serif TC', Georgia, serif", 896, 30);
+  ctx.font = "bold 52px 'Noto Serif TC', Georgia, serif";
   ctx.fillText(syn.archetypeTitle, 92, 350);
 
   // Classical Poetic Couplet Box
@@ -273,14 +235,20 @@ function generateAntiqueShareCardPng(
   ctx.fillRect(92, 388, 896, 134);
   ctx.fillStyle = palette.accentLine;
   ctx.fillRect(92, 388, 6, 134);
-  ctx.fillStyle = isObsidian ? CANVAS_GOLD_ON_DARK : "#82602d";
+  ctx.fillStyle = isCeladon || isObsidian ? "#dfc79a" : "#82602d";
   ctx.font = "bold 21px 'Noto Sans TC', sans-serif";
-  ctx.fillText("典籍判詞 · 命格詩批", 126, 430);
+  ctx.fillText("典籍判詞 · 命格詩批", 126, 428);
   ctx.fillStyle = palette.bodyInk;
-  ctx.font = "bold 32px 'Noto Serif TC', Georgia, serif";
-  wrapCanvasText(ctx, `${syn.poeticCouplet[0]}，${syn.poeticCouplet[1]}。`, 828, 2).forEach((ln, i) => {
-    ctx.fillText(ln, 126, 478 + i * 42);
-  });
+  const couplet = `${syn.poeticCouplet[0]}，${syn.poeticCouplet[1]}。`;
+  let cSize = 33;
+  ctx.font = `bold ${cSize}px 'Noto Serif TC', Georgia, serif`;
+  while (ctx.measureText(couplet).width > 820 && cSize > 22) { cSize -= 1; ctx.font = `bold ${cSize}px 'Noto Serif TC', Georgia, serif`; }
+  if (ctx.measureText(couplet).width <= 820) {
+    ctx.fillText(couplet, 126, 482);
+  } else {
+    ctx.fillText(`${syn.poeticCouplet[0]}，`, 126, 466);
+    ctx.fillText(`${syn.poeticCouplet[1]}。`, 126, 506);
+  }
 
   // 4-System Identity Cards (2x2)
   const badges = [
@@ -288,25 +256,25 @@ function generateAntiqueShareCardPng(
       k: "子平八字",
       v: `${data.bazi.pillars[2].ganZhi}日柱 · ${data.bazi.dayMaster.patternName}`,
       sub: `${data.bazi.dayMaster.strengthLabel} · 喜用${data.bazi.dayMaster.xiYong.join("、")}`,
-      col: isObsidian ? CANVAS_GOLD_ON_DARK : "#82602d",
+      col: isCeladon ? "#f3e2b8" : isObsidian ? "#dfc79a" : "#8b6f47",
     },
     {
       k: "紫微斗數",
       v: data.ziwei.patternBadges[0],
       sub: `${data.ziwei.fiveElementsClass} · 流年壓力 ${data.ziwei.targetYearInfo.pressureScore}/100`,
-      col: isObsidian ? "#e8847a" : "#9c3d32",
+      col: isCeladon ? "#ffd9c9" : isObsidian ? "#e8847a" : "#9c3d32",
     },
     {
       k: "西洋星盤",
       v: `☉${data.natalChart.sunSign} · ☽${data.natalChart.moonSign}`,
       sub: `上升${data.natalChart.ascendantSign} · 天頂${data.natalChart.midheavenSign}`,
-      col: isObsidian ? "#8bb4db" : "#465d6e",
+      col: isCeladon ? "#d7ecff" : isObsidian ? "#8bb4db" : "#465d6e",
     },
     {
       k: "人類圖設計",
       v: `${data.humanDesign.type} ${data.humanDesign.profile}`,
       sub: `${data.humanDesign.authority.split("（")[0]} · ${data.humanDesign.channels.length}條通道`,
-      col: isObsidian ? "#87bcb2" : "#2e5b55",
+      col: isCeladon ? "#c9f0df" : isObsidian ? "#87bcb2" : "#2e5b55",
     },
   ];
 
@@ -325,11 +293,11 @@ function generateAntiqueShareCardPng(
     ctx.font = "bold 20px 'Noto Sans TC', sans-serif";
     ctx.fillText(b.k, x + 24, y + 38);
     ctx.fillStyle = b.col;
-    fitFont(ctx, b.v, "bold", 30, "'Noto Serif TC', Georgia, serif", 386, 19);
-    ctx.fillText(b.v, x + 24, y + 82);
+    ctx.font = "bold 30px 'Noto Serif TC', Georgia, serif";
+    ctx.fillText(b.v.slice(0, 14), x + 24, y + 82);
     ctx.fillStyle = palette.mutedInk;
-    fitFont(ctx, b.sub, "500", 20, "'Noto Sans TC', sans-serif", 386, 15);
-    ctx.fillText(b.sub, x + 24, y + 116);
+    ctx.font = "20px 'Noto Sans TC', sans-serif";
+    ctx.fillText(b.sub.slice(0, 22), x + 24, y + 116);
   });
 
   // 6-Dimension Bar Summary
@@ -352,7 +320,8 @@ function generateAntiqueShareCardPng(
 
     ctx.fillStyle = palette.barTrack;
     ctx.fillRect(x, y + 34, 434, 11);
-    ctx.fillStyle = palette.barHigh;
+    ctx.fillStyle =
+      ax.score >= 80 ? palette.barHigh : ax.score >= 65 ? palette.barMid : palette.barLow;
     ctx.fillRect(x, y + 34, (434 * ax.score) / 100, 11);
   });
 
@@ -360,14 +329,27 @@ function generateAntiqueShareCardPng(
   ctx.fillStyle = palette.wellBg;
   ctx.fillRect(92, 1158, 792, 86);
   ctx.fillStyle = palette.brandTone;
-  fitFont(ctx, prof.bestMonthsSummary, "bold", 21, "'Noto Sans TC', sans-serif", 744, 15);
-  ctx.fillText(prof.bestMonthsSummary, 116, 1194);
-  ctx.fillStyle = isObsidian ? CANVAS_GOLD_ON_DARK : isCeladon ? CANVAS_GOLD_ON_DARK : "#82602d";
-  const luckyLine = `開運喜用：${syn.luckyElementsGuide.xiYong.join("、")} ｜ 奇門利方：${data.qimen.auspiciousDirection}`;
-  fitFont(ctx, luckyLine, "500", 19, "'Noto Sans TC', sans-serif", 744, 14);
-  ctx.fillText(luckyLine, 116, 1228);
+  ctx.font = "bold 21px 'Noto Sans TC', sans-serif";
+  ctx.fillText(`★ ${prof.bestMonthsSummary}`, 116, 1194);
+  ctx.fillStyle = isCeladon || isObsidian ? "#e8dcc0" : "#82602d";
+  ctx.font = "19px 'Noto Sans TC', sans-serif";
+  ctx.fillText(
+    `開運喜用：${syn.luckyElementsGuide.xiYong.join("、")} ｜ 奇門利方：${data.qimen.auspiciousDirection}`,
+    116,
+    1228
+  );
 
-  drawWhiteSeal(ctx, 904, 1162, 78);
+  // Lower-right Cinnabar Hanko Chop Seal (玄樞之印)
+  ctx.save();
+  ctx.fillStyle = "#b04038";
+  ctx.beginPath(); ctx.roundRect(896, 1158, 92, 86, 8); ctx.fill();
+  ctx.fillStyle = "#fff8ee";
+  ctx.textAlign = "center";
+  ctx.font = "600 19px 'Cinzel', Georgia, serif";
+  ctx.fillText("GENSHU", 942, 1196);
+  ctx.font = "500 17px 'Noto Serif TC', serif";
+  ctx.fillText("玄樞", 942, 1224);
+  ctx.restore();
 
   // Watermark Colophon
   ctx.fillStyle = palette.mutedInk;
@@ -404,6 +386,7 @@ export function PersonalDossierPanel({
   const [activeTopicKey, setActiveTopicKey] = useState<PersonalTopicReading["key"]>("personality");
   const [modalMonthIdx, setModalMonthIdx] = useState<number | null>(null);
   const [modalDecadeIdx, setModalDecadeIdx] = useState<number | null>(null);
+  const [showCardEditions, setShowCardEditions] = useState(false);
   const [rhythmTab, setRhythmTab] = useState<"playbook" | "months" | "decades">("playbook");
 
   const activeTopicIdx = Math.max(0, prof.topics.findIndex((t) => t.key === activeTopicKey));
@@ -445,32 +428,24 @@ export function PersonalDossierPanel({
         eyebrow="01 · PERSONAL LIFE DOSSIER"
         sealLabel="卷三・人生專論"
         title={prof.personaTagline}
-        subtitle={`${userName} 的個人命盤檔案`}
+        subtitle={`${userName} 的專屬個人命運深度卷宗`}
         actions={
-          <details className="print-entry relative">
-            <summary className="btn-uniform btn-secondary list-none [&::-webkit-details-marker]:hidden">
-              <Download className="w-3.5 h-3.5 tone-brand" /> 印卡
-            </summary>
-            <div className="absolute right-0 z-30 mt-2 w-56 rounded-[16px] border border-[var(--border-subtle)] bg-[var(--bg-card)] p-2 shadow-[0_12px_36px_rgba(33,30,27,0.14)]">
-              <p className="eyebrow px-2 pb-1.5 pt-1">選版式 · 點選即下載</p>
-              {([
-                ["celadon", "青瓷", "var(--accent-brand)", "天青底 · 金線"],
-                ["xuan", "宣紙", "var(--bg-card)", "素宣底 · 墨字"],
-                ["obsidian", "黑金", "rgb(22 21 19)", "墨底 · 鎏金"],
-              ] as const).map(([edition, label, dot, note]) => (
-                <button key={edition} type="button"
-                  onClick={() => generateAntiqueShareCardPng(data, userName, edition)}
-                  className="flex w-full items-center gap-3 rounded-[12px] px-2.5 py-2.5 text-left hover:bg-[var(--bg-card-elevated)] cursor-pointer">
-                  <span className="edition-dot !h-6 !w-6 !rounded-md" style={{ background: dot }} />
-                  <span className="min-w-0">
-                    <span className="block text-[13.5px] font-medium text-[var(--text-main)]">{label}印卡</span>
-                    <span className="block text-[11.5px] text-[var(--text-muted)]">{note}</span>
-                  </span>
-                  <Download className="ml-auto w-3.5 h-3.5 text-[var(--text-muted)]" />
-                </button>
-              ))}
-            </div>
-          </details>
+          <div className="relative">
+            <button type="button" onClick={() => setShowCardEditions((v) => !v)} aria-expanded={showCardEditions}
+              className="text-xs px-3.5 py-1.5 rounded-md bg-[#3a6d66] text-[#f8f5ee] border border-[#3a6d66] font-semibold inline-flex items-center gap-1.5 cursor-pointer">
+              <Download className="w-3.5 h-3.5 text-[#dfc79a]" /> 印卡
+            </button>
+            {showCardEditions && (
+              <div className="absolute right-0 z-20 mt-2 flex flex-col gap-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-1.5 shadow-lg">
+                {([["celadon","青瓷"],["xuan","宣紙"],["obsidian","黑金"]] as const).map(([ed,label]) => (
+                  <button key={ed} type="button" onClick={() => { generateAntiqueShareCardPng(data, userName, ed); setShowCardEditions(false); }}
+                    className="whitespace-nowrap rounded-lg px-3 py-2 text-left text-xs font-medium text-[var(--text-main)] hover:bg-[var(--bg-page)] cursor-pointer">
+                    {label}印卡
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
         }
         tags={
           <>
@@ -490,10 +465,10 @@ export function PersonalDossierPanel({
       {/* 2. Six Comprehensive Personal Life Topics (Personality / Career / Wealth / Love / Health / Social) */}
       <section className="space-y-3.5" aria-label="六大人生專論分類">
         <div className="flex items-center justify-between gap-2 px-0.5">
-          <span className="text-[11.5px] font-bold tracking-wider uppercase text-[var(--text-muted)]">
+          <span className="text-[11px] font-bold tracking-wider uppercase text-[var(--text-muted)]">
             六大人生專論・點選任一領域切換詳解
           </span>
-          <span className="text-[11.5px] font-mono tabular-nums text-[var(--text-muted)]">
+          <span className="text-[11px] font-mono tabular-nums text-[var(--text-muted)]">
             {Math.max(1, prof.topics.findIndex((t) => t.key === activeTopicKey) + 1)} / {prof.topics.length}
           </span>
         </div>
@@ -501,7 +476,7 @@ export function PersonalDossierPanel({
         <div
           role="tablist"
           aria-label="六大人生專論切換"
-          className="topic-grid"
+          className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-2 sm:gap-2.5"
         >
           {prof.topics.map((topic) => {
             const Icon = TOPIC_ICONS[topic.key] || UserCheck;
@@ -510,7 +485,13 @@ export function PersonalDossierPanel({
             const shortTitle = TOPIC_SHORT_LABELS[topic.key] || topic.title;
             const isPeak = topic.key === highestTopicKey && prof.topics.length > 1;
             const isWeak = topic.key === lowestTopicKey && prof.topics.length > 1 && highestTopicKey !== lowestTopicKey;
-const barColor = isWeak ? "score-fill is-weak" : "score-fill";
+            const barColor = active
+              ? "bg-white/80"
+              : topic.score >= 76
+              ? "bg-[var(--accent-jade)]"
+              : topic.score >= 64
+              ? "bg-[var(--accent-gold)]"
+              : "bg-[var(--accent-cinnabar)]";
             return (
               <button
                 key={topic.key}
@@ -518,28 +499,38 @@ const barColor = isWeak ? "score-fill is-weak" : "score-fill";
                 role="tab"
                 aria-selected={active}
                 onClick={() => setActiveTopicKey(topic.key)}
-                className={`topic-cell ${(isPeak) ? "is-peak" : ""}`}
+                className={`w-full min-h-[84px] rounded-xl p-2.5 sm:p-3 text-left transition-all cursor-pointer touch-manipulation border flex flex-col justify-between ${
+                  active
+                    ? "btn-imperial border-transparent"
+                    : "surface-card border-[var(--border-subtle)] hover:border-[var(--accent-brand)]/45 btn-tactile"
+                }`}
               >
                 <div className="flex items-center justify-between gap-1.5 w-full">
                   <div className="flex items-center gap-1.5 min-w-0">
-                    <Icon className={`w-4 h-4 shrink-0 tone-brand`} />
+                    <Icon className={`w-4 h-4 shrink-0 ${active ? "text-[var(--btn-primary-text)]" : "tone-brand"}`} />
                     {isPeak && (
                       <span
-                        className="topic-tag"
+                        className={`text-[11.5px] font-bold px-1.5 py-0.2 rounded ${
+                          active ? "bg-white/20 text-[var(--btn-primary-text)]" : "pill-jade"
+                        }`}
                       >
                         王牌
                       </span>
                     )}
                     {isWeak && (
                       <span
-                        className="topic-tag is-weak"
+                        className={`text-[11.5px] font-bold px-1.5 py-0.2 rounded ${
+                          active ? "bg-white/20 text-[var(--btn-primary-text)]" : "pill-cinnabar"
+                        }`}
                       >
                         修補
                       </span>
                     )}
                   </div>
                   <span
-                    className="num text-[13px] text-[var(--text-muted)] shrink-0"
+                    className={`tag-metric px-2 py-0.5 text-xs font-mono tabular-nums shrink-0 ${
+                      active ? "bg-black/22 text-[var(--btn-primary-text)] border border-white/15" : "tag-neutral"
+                    }`}
                   >
                     {lockedHint ? "Pro" : `${topic.score}分`}
                   </span>
@@ -549,13 +540,13 @@ const barColor = isWeak ? "score-fill is-weak" : "score-fill";
                     <div className="font-serif-editorial font-bold text-[13px] leading-snug truncate">
                       {shortTitle}
                     </div>
-                    <div className={`text-xs truncate mt-0.5 text-[var(--text-muted)]`}>
+                    <div className={`text-xs truncate mt-0.5 ${active ? "opacity-85" : "text-[var(--text-muted)]"}`}>
                       {topic.subtitle.split("×")[0].split("・")[0]}
                     </div>
                   </div>
-                  <div className="score-track w-full">
+                  <div className={`h-1 w-full rounded-full overflow-hidden ${active ? "bg-black/20" : "bg-[var(--border-subtle)]/70"}`}>
                     <div
-                      className={barColor}
+                      className={`h-full rounded-full transition-all ${barColor}`}
                       style={{ width: `${Math.max(12, Math.min(100, topic.score))}%` }}
                     />
                   </div>
@@ -571,7 +562,7 @@ const barColor = isWeak ? "score-fill is-weak" : "score-fill";
             tier={tier}
             feature="personal_deep_dossier"
             title={`解鎖「${activeTopic.title}」完整深度專論`}
-            description="免費版可看性格剖析與事業收入；升級 Pro 再看守財、伴侶畫像與未來 12 個月逐月詳解。"
+            description="免費版已完整開放性格原廠剖析與事業變現藍圖；升級 Pro 即可解鎖財富守財風控、親密關係伴侶畫像與未來 12 個月逐月詳解。"
             bullets={[
               "紫微三財宮（財帛／兄弟／田宅）× 八字財星投資風控深度解析",
               "理想伴侶／商業合夥人五行互補畫像與情感盲區排雷",
@@ -601,12 +592,12 @@ const barColor = isWeak ? "score-fill is-weak" : "score-fill";
       </section>
 
       {/* 2B–4 Unified Annual Rhythm & Golden Decades Console (Replaces 3 Stacked Sections!) */}
-      <section className="surface-card rounded-[3px] p-4 sm:p-5 space-y-4 border border-[var(--border-strong)]/65">
+      <section className="surface-card rounded-xl p-4 sm:p-5 space-y-4 border border-[var(--border-strong)]/65">
         <div className="flex flex-wrap items-center justify-between gap-2.5 pb-3 border-b border-[var(--border-subtle)]">
           <div
             role="tablist"
             aria-label="年度節奏與大運總控分頁"
-            className="segmented-track inline-flex flex-wrap items-center gap-1 rounded-[4px] p-1 text-xs"
+            className="segmented-track inline-flex flex-wrap items-center gap-1 rounded-lg p-1 text-xs"
           >
             {([
               { id: "playbook", label: "年度紅綠燈宜忌", badge: "3 宜 / 3 忌" },
@@ -639,7 +630,7 @@ const barColor = isWeak ? "score-fill is-weak" : "score-fill";
               );
             })}
           </div>
-          <span className="text-[11.5px] text-[var(--text-muted)]">
+          <span className="text-[11px] text-[var(--text-muted)]">
             點選分頁快速切換年度行動紅綠燈、旺守流月節點與人生八步大運
           </span>
         </div>
@@ -647,7 +638,7 @@ const barColor = isWeak ? "score-fill is-weak" : "score-fill";
         {/* RHYTHM TAB 1: Annual Executive Traffic-Light Playbook */}
         {rhythmTab === "playbook" && (prof.practicalTopDo?.length || prof.practicalTopDont?.length) && (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <div className="surface-elevated rounded-[3px] p-4 sm:p-5 space-y-3 border-l-2 border-[#2f635c]">
+            <div className="surface-elevated rounded-xl p-4 sm:p-5 space-y-3 border-l-2 border-[#1b664f]">
               <div className="flex items-center justify-between gap-2">
                 <h3 className="font-serif-editorial text-sm sm:text-base font-bold tone-jade flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4" />
@@ -659,9 +650,9 @@ const barColor = isWeak ? "score-fill is-weak" : "score-fill";
                 {(prof.practicalTopDo || []).map((item, idx) => (
                   <div
                     key={idx}
-                    className="surface-card rounded-[3px] px-3.5 py-2.5 text-xs leading-relaxed flex items-start gap-2.5 border border-[var(--border-subtle)]"
+                    className="surface-card rounded-xl px-3.5 py-2.5 text-xs leading-relaxed flex items-start gap-2.5 border border-[var(--border-subtle)]"
                   >
-                    <span className="font-mono text-[11.5px] font-bold px-1.5 py-0.5 rounded-md pill-jade shrink-0">
+                    <span className="font-mono text-[11px] font-bold px-1.5 py-0.5 rounded-md pill-jade shrink-0">
                       0{idx + 1}
                     </span>
                     <span className="text-[var(--text-main)]/93">{item}</span>
@@ -670,7 +661,7 @@ const barColor = isWeak ? "score-fill is-weak" : "score-fill";
               </div>
             </div>
 
-            <div className="surface-elevated rounded-[3px] p-4 sm:p-5 space-y-3 border-l-2 border-[#a62c22]">
+            <div className="surface-elevated rounded-xl p-4 sm:p-5 space-y-3 border-l-2 border-[#a62c22]">
               <div className="flex items-center justify-between gap-2">
                 <h3 className="font-serif-editorial text-sm sm:text-base font-bold tone-cinnabar flex items-center gap-1.5">
                   <ShieldAlert className="w-4 h-4" />
@@ -682,9 +673,9 @@ const barColor = isWeak ? "score-fill is-weak" : "score-fill";
                 {(prof.practicalTopDont || []).map((item, idx) => (
                   <div
                     key={idx}
-                    className="surface-card rounded-[3px] px-3.5 py-2.5 text-xs leading-relaxed flex items-start gap-2.5 border border-[var(--border-subtle)]"
+                    className="surface-card rounded-xl px-3.5 py-2.5 text-xs leading-relaxed flex items-start gap-2.5 border border-[var(--border-subtle)]"
                   >
-                    <span className="font-mono text-[11.5px] font-bold px-1.5 py-0.5 rounded-md pill-cinnabar shrink-0">
+                    <span className="font-mono text-[11px] font-bold px-1.5 py-0.5 rounded-md pill-cinnabar shrink-0">
                       忌{idx + 1}
                     </span>
                     <span className="text-[var(--text-main)]/93">{item}</span>
@@ -702,9 +693,9 @@ const barColor = isWeak ? "score-fill is-weak" : "score-fill";
               <div>
                 <h3 className="font-serif-editorial text-sm sm:text-base font-bold flex items-center gap-2">
                   <CalendarDays className="w-4 h-4 tone-cinnabar" />
-                  {data.meta.targetYear} 年關鍵流月速覽
+                  {data.meta.targetYear} 年關鍵流月節點速覽（點選月份即開詳解彈窗）
                 </h3>
-                <p className="text-[11.5px] text-[var(--text-muted)] mt-0.5">
+                <p className="text-[11px] text-[var(--text-muted)] mt-0.5">
                   精選今年最強 3 個進攻月與最須防守的 3 個月份；完整 12 月柱狀圖請見「全盤總論」。
                 </p>
               </div>
@@ -712,7 +703,7 @@ const barColor = isWeak ? "score-fill is-weak" : "score-fill";
                 <button
                   type="button"
                   onClick={() => onNavigate("overview")}
-                  className="text-[11.5px] px-3 py-1.5 rounded-[3px] surface-elevated font-bold tone-gold hover:border-[var(--border-strong)] inline-flex items-center gap-1 cursor-pointer"
+                  className="text-[11px] px-3 py-1.5 rounded-xl surface-elevated font-bold tone-gold hover:border-[var(--border-strong)] inline-flex items-center gap-1 cursor-pointer"
                 >
                   看 12 月完整脈動圖 <ArrowRight className="w-3 h-3" />
                 </button>
@@ -725,15 +716,15 @@ const barColor = isWeak ? "score-fill is-weak" : "score-fill";
               const lowTop3 = [...indexed].sort((a, b) => a.m.score - b.m.score).slice(0, 3);
               return (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                  <div className="surface-elevated rounded-[3px] p-3 space-y-2 border border-[var(--border-subtle)]">
-                    <div className="text-[11.5px] font-bold tone-jade">✦ 三大黃金衝刺月（提案・談薪・簽約優先）</div>
+                  <div className="surface-elevated rounded-xl p-3 space-y-2 border border-[var(--border-subtle)]">
+                    <div className="text-[11px] font-bold tone-jade">✦ 三大黃金衝刺月（提案・談薪・簽約優先）</div>
                     <div className="grid grid-cols-3 gap-2">
                       {peakTop3.map(({ m, idx }) => (
                         <button
                           key={m.month}
                           type="button"
                           onClick={() => setModalMonthIdx(idx)}
-                          className="surface-card rounded-[4px] p-2.5 text-left hover:border-[var(--accent-jade)] border border-transparent transition-all cursor-pointer active:scale-[0.98]"
+                          className="surface-card rounded-lg p-2.5 text-left hover:border-[var(--accent-jade)] border border-transparent transition-all cursor-pointer active:scale-[0.98]"
                         >
                           <div className="flex items-center justify-between">
                             <span className="font-serif-editorial font-bold text-xs">{m.monthLabel}</span>
@@ -747,8 +738,8 @@ const barColor = isWeak ? "score-fill is-weak" : "score-fill";
                     </div>
                   </div>
 
-                  <div className="surface-elevated rounded-[3px] p-3 space-y-2 border border-[var(--border-subtle)]">
-                    <div className="text-[11.5px] font-bold tone-cinnabar flex items-center gap-1">
+                  <div className="surface-elevated rounded-xl p-3 space-y-2 border border-[var(--border-subtle)]">
+                    <div className="text-[11px] font-bold tone-cinnabar flex items-center gap-1">
                       <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
                       三大風控守成月（嚴忌加槓桿與情緒異動）
                     </div>
@@ -758,7 +749,7 @@ const barColor = isWeak ? "score-fill is-weak" : "score-fill";
                           key={m.month}
                           type="button"
                           onClick={() => setModalMonthIdx(idx)}
-                          className="surface-card rounded-[4px] p-2.5 text-left hover:border-[var(--accent-cinnabar)] border border-transparent transition-all cursor-pointer active:scale-[0.98]"
+                          className="surface-card rounded-lg p-2.5 text-left hover:border-[var(--accent-cinnabar)] border border-transparent transition-all cursor-pointer active:scale-[0.98]"
                         >
                           <div className="flex items-center justify-between">
                             <span className="font-serif-editorial font-bold text-xs">{m.monthLabel}</span>
@@ -797,7 +788,7 @@ const barColor = isWeak ? "score-fill is-weak" : "score-fill";
                     const pi = prof.goldenDecades.findIndex((g) => g.ganZhi === peakDecade.ganZhi && g.ageRange === peakDecade.ageRange);
                     if (pi >= 0) setModalDecadeIdx(pi);
                   }}
-                  className="text-xs px-3 py-1.5 rounded-[4px] btn-secondary font-semibold flex items-center gap-1.5 shrink-0 cursor-pointer active:scale-95"
+                  className="text-xs px-3 py-1.5 rounded-lg btn-secondary font-semibold flex items-center gap-1.5 shrink-0 cursor-pointer active:scale-95"
                 >
                   <Sparkles className="w-3.5 h-3.5 tone-brand" />
                   一生最強十年：{peakDecade.ganZhi}（{peakDecade.ageRange} · {peakDecade.score}分）
@@ -822,7 +813,7 @@ const barColor = isWeak ? "score-fill is-weak" : "score-fill";
                     key={gd.ganZhi + gd.ageRange}
                     type="button"
                     onClick={() => setModalDecadeIdx(idx)}
-                    className={`text-left rounded-[3px] p-3.5 space-y-2 border transition-colors cursor-pointer active:scale-[0.98] flex flex-col justify-between group ${
+                    className={`text-left rounded-xl p-3.5 space-y-2 border transition-colors cursor-pointer active:scale-[0.98] flex flex-col justify-between group ${
                       isCurrent
                         ? "antique-frame border-[var(--accent-brand)]/65"
                         : "surface-elevated border-[var(--border-subtle)] hover:border-[var(--accent-brand)]/45"
@@ -842,7 +833,7 @@ const barColor = isWeak ? "score-fill is-weak" : "score-fill";
                           {gd.rating} · {gd.score}
                         </span>
                       </div>
-                      <div className="flex items-center justify-between gap-1 text-[11.5px]">
+                      <div className="flex items-center justify-between gap-1 text-[11px]">
                         <span className="font-mono text-[var(--text-muted)]">
                           {gd.ageRange}（{gd.yearRange}）
                         </span>
@@ -856,16 +847,16 @@ const barColor = isWeak ? "score-fill is-weak" : "score-fill";
                           style={{
                             width: `${gd.score}%`,
                             backgroundColor:
-                              gd.score >= 84 ? "#2f635c" : gd.score >= 71 ? "#8c5a14" : gd.score >= 58 ? "#3a5c8f" : "#a62c22",
+                              gd.score >= 84 ? "#1b664f" : gd.score >= 71 ? "#8c5a14" : gd.score >= 58 ? "#3a5c8f" : "#a62c22",
                           }}
                         />
                       </div>
                       {gd.themeTitle && (
-                        <div className="text-[11.5px] font-bold text-[var(--text-main)] leading-snug">
+                        <div className="text-[11px] font-bold text-[var(--text-main)] leading-snug">
                           {gd.themeTitle}
                         </div>
                       )}
-                      <p className="text-[11.5px] leading-relaxed text-[var(--text-muted)] line-clamp-2">
+                      <p className="text-[11px] leading-relaxed text-[var(--text-muted)] line-clamp-2">
                         {gd.focus}
                       </p>
                     </div>
@@ -908,12 +899,12 @@ const barColor = isWeak ? "score-fill is-weak" : "score-fill";
                     prev === null ? 0 : (prev - 1 + prof.monthlyForecast.length) % prof.monthlyForecast.length
                   )
                 }
-                className="px-3 py-1.5 rounded-[3px] surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] font-bold inline-flex items-center gap-1 cursor-pointer"
+                className="px-3 py-1.5 rounded-xl surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] font-bold inline-flex items-center gap-1 cursor-pointer"
               >
                 <ChevronLeft className="w-3.5 h-3.5" />
                 上一月
               </button>
-              <span className="font-mono text-[11.5px] text-[var(--text-muted)]">
+              <span className="font-mono text-[11px] text-[var(--text-muted)]">
                 {modalMonthIdx + 1} / {prof.monthlyForecast.length}
               </span>
               <button
@@ -923,7 +914,7 @@ const barColor = isWeak ? "score-fill is-weak" : "score-fill";
                     prev === null ? 0 : (prev + 1) % prof.monthlyForecast.length
                   )
                 }
-                className="px-3 py-1.5 rounded-[3px] btn-imperial font-bold inline-flex items-center gap-1 cursor-pointer"
+                className="px-3 py-1.5 rounded-xl btn-imperial font-bold inline-flex items-center gap-1 cursor-pointer"
               >
                 下一月
                 <ChevronRight className="w-3.5 h-3.5" />
@@ -993,12 +984,12 @@ const barColor = isWeak ? "score-fill is-weak" : "score-fill";
                     prev === null ? 0 : (prev - 1 + prof.goldenDecades.length) % prof.goldenDecades.length
                   )
                 }
-                className="px-3 py-1.5 rounded-[3px] surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] font-bold inline-flex items-center gap-1 cursor-pointer"
+                className="px-3 py-1.5 rounded-xl surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] font-bold inline-flex items-center gap-1 cursor-pointer"
               >
                 <ChevronLeft className="w-3.5 h-3.5" />
                 上一步大運
               </button>
-              <span className="font-mono text-[11.5px] text-[var(--text-muted)]">
+              <span className="font-mono text-[11px] text-[var(--text-muted)]">
                 第 {modalDecadeIdx + 1} 步 / 共 {prof.goldenDecades.length} 步大運
               </span>
               <button
@@ -1008,7 +999,7 @@ const barColor = isWeak ? "score-fill is-weak" : "score-fill";
                     prev === null ? 0 : (prev + 1) % prof.goldenDecades.length
                   )
                 }
-                className="px-3 py-1.5 rounded-[3px] btn-imperial font-bold inline-flex items-center gap-1 cursor-pointer"
+                className="px-3 py-1.5 rounded-xl btn-imperial font-bold inline-flex items-center gap-1 cursor-pointer"
               >
                 下一步大運
                 <ChevronRight className="w-3.5 h-3.5" />
@@ -1019,21 +1010,21 @@ const barColor = isWeak ? "score-fill is-weak" : "score-fill";
       >
         {modalDecade && (
           <div className="p-5 space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 surface-elevated rounded-[3px] p-4 border border-[var(--border-subtle)]">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 surface-elevated rounded-xl p-4 border border-[var(--border-subtle)]">
               <div className="space-y-1.5 min-w-0">
                 <div className="flex items-center gap-1.5 flex-wrap">
                   {modalDecade.stageLabel && (
-                    <span className="text-[11.5px] px-2 py-0.5 rounded-full pill-indigo font-bold">
+                    <span className="text-[11px] px-2 py-0.5 rounded-full pill-indigo font-bold">
                       {modalDecade.stageLabel}
                     </span>
                   )}
                   {modalDecade.ganTenGod && modalDecade.zhiTenGod && (
-                    <span className="text-[11.5px] px-2 py-0.5 rounded-full pill-gold font-bold">
+                    <span className="text-[11px] px-2 py-0.5 rounded-full pill-gold font-bold">
                       天干{modalDecade.ganTenGod} × 地支{modalDecade.zhiTenGod}
                     </span>
                   )}
                   {modalDecade.natalTrigger && (
-                    <span className="text-[11.5px] px-2 py-0.5 rounded-full surface-card border border-[var(--border-subtle)] font-semibold tone-gold">
+                    <span className="text-[11px] px-2 py-0.5 rounded-full surface-card border border-[var(--border-subtle)] font-semibold tone-gold">
                       {modalDecade.natalTrigger}
                     </span>
                   )}
@@ -1044,7 +1035,7 @@ const barColor = isWeak ? "score-fill is-weak" : "score-fill";
                   </div>
                 )}
               </div>
-              <div className="surface-card rounded-[3px] px-3.5 py-2 border border-[var(--border-subtle)] text-left sm:text-right shrink-0">
+              <div className="surface-card rounded-xl px-3.5 py-2 border border-[var(--border-subtle)] text-left sm:text-right shrink-0">
                 <div className="text-[11.5px] text-[var(--text-muted)]">大運評級</div>
                 <div className="font-mono font-bold text-base tone-cinnabar leading-none mt-0.5 whitespace-nowrap">
                   {modalDecade.score} 分 · {modalDecade.rating}
@@ -1057,13 +1048,13 @@ const barColor = isWeak ? "score-fill is-weak" : "score-fill";
             {(modalDecade.firstFiveYears || modalDecade.lastFiveYears) && (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                 {modalDecade.firstFiveYears && (
-                  <div className="surface-elevated rounded-[3px] p-3.5 border-l-2 border-[var(--accent-gold)] space-y-1">
+                  <div className="surface-elevated rounded-xl p-3.5 border-l-2 border-[var(--accent-gold)] space-y-1">
                     <div className="font-bold tone-gold">① 前五年節奏（天干外顯）</div>
                     <p className="leading-relaxed text-[var(--text-main)]/92">{modalDecade.firstFiveYears}</p>
                   </div>
                 )}
                 {modalDecade.lastFiveYears && (
-                  <div className="surface-elevated rounded-[3px] p-3.5 border-l-2 border-[#2f635c] space-y-1">
+                  <div className="surface-elevated rounded-xl p-3.5 border-l-2 border-[#1b664f] space-y-1">
                     <div className="font-bold tone-jade">② 後五年落實（地支收成）</div>
                     <p className="leading-relaxed text-[var(--text-main)]/92">{modalDecade.lastFiveYears}</p>
                   </div>
@@ -1085,7 +1076,7 @@ const barColor = isWeak ? "score-fill is-weak" : "score-fill";
                 )}
               </div>
               {modalDecade.caution && (
-                <div className="surface-elevated rounded-[3px] px-3.5 py-2.5 text-[11.5px] leading-relaxed text-[var(--text-muted)]">
+                <div className="surface-elevated rounded-xl px-3.5 py-2.5 text-[11.5px] leading-relaxed text-[var(--text-muted)]">
                   {modalDecade.caution}
                 </div>
               )}
@@ -1128,7 +1119,7 @@ function TopicReadingCard({
       : "bg-[var(--accent-cinnabar)]";
 
   return (
-    <article className="surface-card rounded-[3px] p-5 sm:p-6 space-y-4">
+    <article className="surface-card rounded-xl p-5 sm:p-6 space-y-4">
       <div className="flex flex-wrap items-start justify-between gap-3 pb-3.5 border-b border-[var(--border-subtle)]">
         <div className="space-y-1.5">
           <div className="flex items-center gap-2.5 flex-wrap">
@@ -1157,7 +1148,7 @@ function TopicReadingCard({
 
       {/* Classical & Astronomical Basis Citations */}
       {showProSignals && topic.citations.length > 0 && (
-        <div className="flex flex-wrap items-center gap-1.5 text-[11.5px]">
+        <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
           <span className="text-[var(--text-muted)] font-medium mr-0.5">原典依據</span>
           {topic.citations.slice(0, 3).map((c) => (
             <span key={c} className="px-2 py-0.5 rounded surface-elevated border border-[var(--border-subtle)] text-xs text-[var(--text-secondary)]">
@@ -1173,7 +1164,7 @@ function TopicReadingCard({
       </div>
 
       {topic.verdict && (
-        <div className="antique-frame rounded-[3px] px-4 py-2.5 text-[13.5px] font-semibold leading-[1.78] text-[var(--text-main)]">
+        <div className="antique-frame rounded-xl px-4 py-2.5 text-[13.5px] font-semibold leading-[1.78] text-[var(--text-main)]">
           <strong className="tone-cinnabar mr-1.5">▸ 客觀結論：</strong>
           {topic.verdict.replace(/^直斷：/, "")}
         </div>
@@ -1184,7 +1175,7 @@ function TopicReadingCard({
         <div
           role="tablist"
           aria-label="專論內容分頁"
-          className="segmented-track inline-flex flex-wrap items-center gap-1 rounded-[4px] p-1 text-xs"
+          className="segmented-track inline-flex flex-wrap items-center gap-1 rounded-lg p-1 text-xs"
         >
           {(
             [
@@ -1263,7 +1254,7 @@ function TopicReadingCard({
                 {topic.deepDossier.derivationSteps.map((ds) => (
                   <div
                     key={ds.step}
-                    className="surface-elevated rounded-[3px] p-3.5 border border-[var(--border-subtle)] space-y-1.5"
+                    className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-1.5"
                   >
                     <div className="flex items-center gap-1.5 text-xs font-bold text-[var(--text-main)]">
                       <span className="font-mono text-xs px-1.5 py-0.5 rounded pill-indigo shrink-0">
@@ -1294,9 +1285,9 @@ function TopicReadingCard({
               {topic.deepDossier.stagedRoadmap.map((st, idx) => (
                 <div
                   key={st.stage}
-                  className="surface-elevated rounded-[3px] p-3.5 border border-[var(--border-subtle)] space-y-1.5"
+                  className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-1.5"
                 >
-                  <div className="flex items-center justify-between gap-2 text-[11.5px]">
+                  <div className="flex items-center justify-between gap-2 text-[11px]">
                     <span className="font-serif-editorial font-bold text-[12.5px] tone-brand">
                       {st.stage}
                     </span>
@@ -1324,17 +1315,17 @@ function TopicReadingCard({
               {topic.deepDossier.realLifeCases.map((rc, i) => (
                 <div
                   key={i}
-                  className="surface-elevated rounded-[3px] p-3.5 border border-[var(--border-subtle)] space-y-2 text-[12.5px]"
+                  className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-2 text-[12.5px]"
                 >
                   <div className="font-serif-editorial font-bold text-[13px] text-[var(--text-main)]">
                     情境 {i + 1}：{rc.scene}
                   </div>
-                  <div className="rounded-[4px] bg-[var(--bg-card)] px-3 py-2 border-l-2 border-[var(--accent-cinnabar)] space-y-0.5">
-                    <div className="text-[11.5px] font-bold tone-cinnabar">常不小心落入的慣性</div>
+                  <div className="rounded-lg bg-[var(--bg-card)] px-3 py-2 border-l-2 border-[var(--accent-cinnabar)] space-y-0.5">
+                    <div className="text-[11px] font-bold tone-cinnabar">常不小心落入的慣性</div>
                     <p className="leading-[1.7] text-[var(--text-secondary)]">{rc.commonTrap}</p>
                   </div>
-                  <div className="rounded-[4px] bg-[var(--bg-card)] px-3 py-2 border-l-2 border-[var(--accent-jade)] space-y-0.5">
-                    <div className="text-[11.5px] font-bold tone-jade">更省力的轉念做法</div>
+                  <div className="rounded-lg bg-[var(--bg-card)] px-3 py-2 border-l-2 border-[var(--accent-jade)] space-y-0.5">
+                    <div className="text-[11px] font-bold tone-jade">更省力的轉念做法</div>
                     <p className="leading-[1.7] text-[var(--text-main)]/92">{rc.betterMove}</p>
                   </div>
                 </div>
@@ -1342,7 +1333,7 @@ function TopicReadingCard({
             </div>
           </div>
 
-          <div className="antique-frame rounded-[3px] px-4 py-3 text-[13px] leading-[1.8] text-[var(--text-main)]">
+          <div className="antique-frame rounded-xl px-4 py-3 text-[13px] leading-[1.8] text-[var(--text-main)]">
             <strong className="tone-brand font-serif-editorial mr-1.5">▸ 一分鐘決策自檢：</strong>
             「{topic.deepDossier.selfCheckQuestion}」
           </div>
@@ -1391,7 +1382,7 @@ function TopicReadingCard({
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
               {topic.actionTips.map((tip, i) => (
-                <div key={i} className="surface-elevated rounded-[3px] p-3.5 text-[12.5px] leading-[1.75] flex items-start gap-2 border border-[var(--border-subtle)]/80">
+                <div key={i} className="surface-elevated rounded-xl p-3.5 text-[12.5px] leading-[1.75] flex items-start gap-2 border border-[var(--border-subtle)]/80">
                   <CheckCircle2 className="w-3.5 h-3.5 tone-jade shrink-0 mt-1" />
                   <span>{tip}</span>
                 </div>
@@ -1417,7 +1408,7 @@ function TopicReadingCard({
               <button
                 type="button"
                 onClick={() => onSelectTopic(prevTopic.key)}
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-[4px] surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)]/45 font-semibold text-[var(--text-main)] cursor-pointer transition-colors"
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)]/45 font-semibold text-[var(--text-main)] cursor-pointer transition-colors"
               >
                 <ChevronLeft className="w-3.5 h-3.5" />
                 上一專論：{prevTopic.label}
@@ -1427,7 +1418,7 @@ function TopicReadingCard({
               <button
                 type="button"
                 onClick={() => onNavigate("overview")}
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-[4px] text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer transition-colors"
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer transition-colors"
               >
                 返回全盤總論
               </button>
@@ -1437,7 +1428,7 @@ function TopicReadingCard({
             <button
               type="button"
               onClick={() => onSelectTopic(nextTopic.key)}
-              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-[4px] surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)]/45 font-semibold tone-brand cursor-pointer transition-colors"
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)]/45 font-semibold tone-brand cursor-pointer transition-colors"
             >
               下一專論：{nextTopic.label}
               <ChevronRight className="w-3.5 h-3.5" />

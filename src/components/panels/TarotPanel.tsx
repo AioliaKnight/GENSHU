@@ -13,6 +13,7 @@ import { analyzePictorialInteractions } from "@/lib/data/tarotPictorialInteracti
 import { TarotDeckPicker, type ShuffledDeckSlot } from "./TarotDeckPicker";
 import {
   buildShuffledFullDeck,
+  EL_PILL,
   SAMPLE_TAROT_QUESTIONS,
   secureRandomFloat,
   type RitualStage,
@@ -76,8 +77,6 @@ import type {
   TarotSpreadResult,
 } from "@/lib/types";
 import { InfoExplainer } from "@/components/common/InfoExplainer";
-import { ResultShareBar } from "@/components/common/ResultShareBar";
-import { warningSentence } from "@/lib/data/narrativeDiversificationDB";
 import {
   AlertTriangle,
   CheckCircle2,
@@ -566,10 +565,10 @@ export function TarotDivinationWorkspace({
     result?.overallTendency === "順風顯化"
       ? "pill-jade"
       : result?.overallTendency === "防風控險"
-      ? "pill-brand"
+      ? "pill-cinnabar"
       : result?.overallTendency === "轉折契機"
       ? "pill-gold"
-      : "pill-brand";
+      : "pill-indigo";
 
   const currentStepNum =
     stage === "setup"
@@ -596,7 +595,7 @@ export function TarotDivinationWorkspace({
       {/* 1. Compact Natal Tarot Soul Card & Annual Year Card Banner */}
       {natalTarot && (
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-4">
-          <div className="lg:col-span-6 antique-frame rounded-[3px] p-4 sm:p-4.5 flex items-center gap-3.5 sm:gap-4 card-interactive">
+          <div className="lg:col-span-6 antique-frame rounded-2xl p-4 sm:p-4.5 flex items-center gap-3.5 sm:gap-4 card-interactive">
             <button
               type="button"
               onClick={() =>
@@ -606,7 +605,7 @@ export function TarotDivinationWorkspace({
                   subtitle: `本命靈魂牌 · ${natalTarot.soulCard.element}象 · ${natalTarot.soulCard.astro}`,
                 })
               }
-              className="w-20 sm:w-24 aspect-[100/171] rounded-[4px] overflow-hidden bg-[#0e0d0b] shrink-0 relative group cursor-pointer focus:outline-none"
+              className="w-20 sm:w-24 aspect-[100/171] rounded-lg overflow-hidden bg-[#0e0d0b] shrink-0 relative group cursor-pointer focus:outline-none"
               title="點擊放大鑑賞原畫"
             >
               <img
@@ -617,7 +616,7 @@ export function TarotDivinationWorkspace({
                 <ZoomIn className="w-3 h-3" />
               </div>
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent px-1 py-1 text-center">
-                <div className="text-xs font-serif-editorial text-[#f8ecd4] font-semibold">
+                <div className="text-xs font-serif-editorial text-[#f8ecd4] font-bold">
                   {natalTarot.soulCard.roman}. {natalTarot.soulCard.name}
                 </div>
               </div>
@@ -625,11 +624,14 @@ export function TarotDivinationWorkspace({
 
             <div className="space-y-1 min-w-0 flex-1">
               <div className="flex items-center justify-between gap-2 flex-wrap">
-                <span className="text-[11.5px] font-semibold tone-brand tracking-wider">
+                <span className="text-[11px] font-bold tone-cinnabar tracking-wider">
                   本命靈魂牌（Soul Card）
                 </span>
+                <span className={`text-[11.5px] px-2 py-0.5 rounded-full font-bold ${EL_PILL[natalTarot.soulCard.element]}`}>
+                  {natalTarot.soulCard.element}象 · {natalTarot.soulCard.astro}
+                </span>
               </div>
-              <div className="font-serif-editorial text-base sm:text-lg font-semibold tone-gold">
+              <div className="font-serif-editorial text-base sm:text-lg font-bold tone-gold">
                 {natalTarot.soulCard.roman}. {natalTarot.soulCard.name}
                 <span className="text-xs text-[var(--text-muted)] font-normal ml-1.5">
                   {natalTarot.soulCard.nameEn}
@@ -641,7 +643,7 @@ export function TarotDivinationWorkspace({
             </div>
           </div>
 
-          <div className="lg:col-span-6 surface-card rounded-[3px] p-4 sm:p-4.5 flex items-center gap-3.5 sm:gap-4 border border-[var(--border-subtle)] card-interactive">
+          <div className="lg:col-span-6 surface-card rounded-2xl p-4 sm:p-4.5 flex items-center gap-3.5 sm:gap-4 border border-[var(--border-subtle)] card-interactive">
             <button
               type="button"
               onClick={() =>
@@ -651,7 +653,7 @@ export function TarotDivinationWorkspace({
                   subtitle: `${targetYear || new Date().getFullYear()} 流年年度牌 · ${natalTarot.yearCard.element}象 · ${natalTarot.yearCard.astro}`,
                 })
               }
-              className="w-20 sm:w-24 aspect-[100/171] rounded-[4px] overflow-hidden bg-[#0e0d0b] shrink-0 relative group cursor-pointer focus:outline-none"
+              className="w-20 sm:w-24 aspect-[100/171] rounded-lg overflow-hidden bg-[#0e0d0b] shrink-0 relative group cursor-pointer focus:outline-none"
               title="點擊放大鑑賞原畫"
             >
               <img
@@ -662,7 +664,7 @@ export function TarotDivinationWorkspace({
                 <ZoomIn className="w-3 h-3" />
               </div>
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent px-1 py-1 text-center">
-                <div className="text-xs font-serif-editorial text-[#f8ecd4] font-semibold">
+                <div className="text-xs font-serif-editorial text-[#f8ecd4] font-bold">
                   {natalTarot.yearCard.roman}. {natalTarot.yearCard.name}
                 </div>
               </div>
@@ -670,17 +672,20 @@ export function TarotDivinationWorkspace({
 
             <div className="space-y-1 min-w-0 flex-1">
               <div className="flex items-center justify-between gap-2 flex-wrap">
-                <span className="text-[11.5px] font-semibold text-[var(--text-secondary)] tracking-wider">
+                <span className="text-[11px] font-bold tone-indigo tracking-wider">
                   {targetYear || new Date().getFullYear()} 流年年度牌（Year Card）
                 </span>
+                <span className={`text-[11.5px] px-2 py-0.5 rounded-full font-bold ${EL_PILL[natalTarot.yearCard.element]}`}>
+                  {natalTarot.yearCard.element}象 · {natalTarot.yearCard.astro}
+                </span>
               </div>
-              <div className="font-serif-editorial text-base sm:text-lg font-semibold">
+              <div className="font-serif-editorial text-base sm:text-lg font-bold">
                 {natalTarot.yearCard.roman}. {natalTarot.yearCard.name}
               </div>
               <p className="text-xs leading-relaxed text-[var(--text-main)]/90 line-clamp-2">
                 {natalTarot.yearCard.meaning}
               </p>
-              <div className="text-xs px-2 py-1 rounded-[4px] pill-gold font-medium truncate">
+              <div className="text-xs px-2 py-1 rounded-lg pill-gold font-medium truncate">
                 ✦ {natalTarot.tarotElementAdvice}
               </div>
             </div>
@@ -691,9 +696,9 @@ export function TarotDivinationWorkspace({
       {/* 2. Sacred 4-Step Ritual Progress Bar */}
       <div
         ref={ritualAnchorRef}
-        className="scroll-mt-20 surface-card rounded-[3px] px-4 sm:px-5 py-3 border border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-2.5"
+        className="scroll-mt-20 surface-card rounded-2xl px-4 sm:px-5 py-3 border border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-2.5"
       >
-        <div className="flex flex-wrap items-center gap-1.5 sm:gap-3 text-[11.5px]">
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-3 text-[11px]">
           {(
             [
               [1, "選牌陣"],
@@ -708,7 +713,7 @@ export function TarotDivinationWorkspace({
               <React.Fragment key={num}>
                 <div className="flex items-center gap-1.5">
                   <span
-                    className={`w-5 h-5 rounded-full font-mono text-[11.5px] font-semibold flex items-center justify-center ${
+                    className={`w-5 h-5 rounded-full font-mono text-[11.5px] font-bold flex items-center justify-center ${
                       active
                         ? "btn-imperial"
                         : done
@@ -721,7 +726,7 @@ export function TarotDivinationWorkspace({
                   <span
                     className={
                       active
-                        ? "font-semibold tone-brand"
+                        ? "font-bold tone-brand"
                         : done
                         ? "font-semibold text-[var(--text-main)]"
                         : "text-[var(--text-muted)]"
@@ -741,7 +746,7 @@ export function TarotDivinationWorkspace({
             <button
               type="button"
               onClick={() => setStage("setup")}
-              className="text-[11.5px] px-2.5 py-1.5 rounded-md btn-secondary font-semibold shrink-0 cursor-pointer active:scale-95"
+              className="text-[11px] px-2.5 py-1.5 rounded-md btn-secondary font-semibold shrink-0 cursor-pointer active:scale-95"
             >
               重新抽牌
             </button>
@@ -857,26 +862,26 @@ export function TarotDivinationWorkspace({
 
           {/* Clean Master Reading Synthesis Desk (Zero Clutter, Zero Lineage Conflict!) */}
           {allFlipped && (
-            <section className="surface-card rounded-[3px] p-4 sm:p-6 space-y-5 animate-scroll-reveal">
+            <section className="surface-card rounded-xl p-4 sm:p-6 space-y-5 animate-scroll-reveal">
               {/* Top Synthesis Header */}
               <div className="flex flex-wrap items-start justify-between gap-3 pb-3.5 border-b border-[var(--border-subtle)]">
                 <div>
-                  <h4 className="font-serif-editorial font-semibold text-base sm:text-lg flex items-center gap-2 flex-wrap">
+                  <h4 className="font-serif-editorial font-bold text-base sm:text-lg flex items-center gap-2 flex-wrap">
                     <Sparkles className="w-4 h-4 tone-gold" />
                     主牌陣綜合解牌總評
                     {result.energyMotto && (
-                      <span className="exhibit-caption">
+                      <span className="text-[11px] px-2.5 py-0.5 rounded-full seal-stamp font-serif-editorial font-bold tracking-widest">
                         {result.energyMotto}
                       </span>
                     )}
                   </h4>
-                  <div className="text-[11.5px] text-[var(--text-muted)] mt-1 flex items-center gap-2 flex-wrap">
+                  <div className="text-[11px] text-[var(--text-muted)] mt-1 flex items-center gap-2 flex-wrap">
                     <span>
                       大主牌 <strong className="tone-gold">{result.majorCount}/{result.cards.length}</strong>
                     </span>
                     <span>·</span>
                     <span>
-                      逆位 <strong className="tone-brand">{result.reversedCount}/{result.cards.length}</strong>
+                      逆位 <strong className="tone-cinnabar">{result.reversedCount}/{result.cards.length}</strong>
                     </span>
                     <span>·</span>
                     <span>
@@ -885,7 +890,7 @@ export function TarotDivinationWorkspace({
                         : "全牌位綜合解讀"}
                     </span>
                     {result.drawSource === "physical_deck" && (
-                      <span className="text-[11.5px] px-2 py-0.5 rounded-full pill-brand font-semibold">
+                      <span className="text-[11.5px] px-2 py-0.5 rounded-full pill-indigo font-bold">
                         實體牌入陣
                       </span>
                     )}
@@ -896,19 +901,15 @@ export function TarotDivinationWorkspace({
                 <button
                   type="button"
                   onClick={() => setShowLineageDialog(true)}
-                  className="text-[11.5px] px-3 py-1.5 rounded-[3px] surface-elevated hover:border-[var(--accent-gold)] font-semibold text-[var(--text-secondary)] inline-flex items-center gap-1.5 cursor-pointer shrink-0 active:scale-95"
+                  className="text-[11px] px-3 py-1.5 rounded-xl surface-elevated hover:border-[var(--accent-gold)] font-semibold tone-indigo inline-flex items-center gap-1.5 cursor-pointer shrink-0 active:scale-95"
                 >
                   <HelpCircle className="w-3.5 h-3.5" />
                   流派分層說明
                 </button>
               </div>
 
-              <ResultShareBar title="GENSHU 塔羅解讀" conclusion={result.energyMotto ? `${result.energyMotto}（大主牌 ${result.majorCount}/${result.cards.length}，逆位 ${result.reversedCount}/${result.cards.length}）` : `大主牌 ${result.majorCount}/${result.cards.length}，逆位 ${result.reversedCount}/${result.cards.length}`} />
-
-              <p className="curator-note text-xs">{warningSentence("tarot", result.seed ?? "tarot")}</p>
-
               {/* Clean 7-Tab Reading Switcher (includes Pictorial Interaction Storyboard & Kabbalah Tree of Life!) */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-1.5 p-1 rounded-[3px] surface-elevated border border-[var(--border-subtle)] text-xs">
+              <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-1.5 p-1 rounded-xl surface-elevated border border-[var(--border-subtle)] text-xs">
                 {(
                   [
                     ["summary", "總評直斷", Sparkles],
@@ -924,7 +925,7 @@ export function TarotDivinationWorkspace({
                     key={k}
                     type="button"
                     onClick={() => setReadingTab(k)}
-                    className={`min-h-[38px] px-2.5 py-1.5 rounded-[4px] font-semibold flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
+                    className={`min-h-[38px] px-2.5 py-1.5 rounded-lg font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
                       readingTab === k
                         ? "btn-imperial "
                         : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -969,7 +970,7 @@ export function TarotDivinationWorkspace({
                   {result.honestVerdict && (
                     <div className="space-y-3">
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <h3 className="font-serif-editorial text-sm sm:text-base font-semibold text-[var(--text-main)] flex items-center gap-2">
+                        <h3 className="font-serif-editorial text-sm sm:text-base font-bold text-[var(--text-main)] flex items-center gap-2">
                           <span className="seal-stamp seal-stamp-hanko">直斷</span>
                           塔羅客觀總斷・好壞明講
                         </h3>
@@ -979,7 +980,7 @@ export function TarotDivinationWorkspace({
                       </div>
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-[13px]">
                         <div className="editorial-callout callout-jade space-y-1.5">
-                          <div className="font-semibold tone-jade flex items-center gap-1.5 text-xs tracking-wide">
+                          <div className="font-bold tone-jade flex items-center gap-1.5 text-xs tracking-wide">
                             <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
                             牌面助力
                           </div>
@@ -988,7 +989,7 @@ export function TarotDivinationWorkspace({
                           </p>
                         </div>
                         <div className="editorial-callout callout-cinnabar space-y-1.5">
-                          <div className="font-semibold tone-brand flex items-center gap-1.5 text-xs tracking-wide">
+                          <div className="font-bold tone-cinnabar flex items-center gap-1.5 text-xs tracking-wide">
                             <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
                             眼下阻力
                           </div>
@@ -997,8 +998,8 @@ export function TarotDivinationWorkspace({
                           </p>
                         </div>
                       </div>
-                      <div className="antique-frame rounded-[3px] px-4 py-3 text-[13.5px] font-semibold leading-[1.82] text-[var(--text-main)]">
-                        <strong className="tone-brand mr-1.5">▸ 直斷結論：</strong>
+                      <div className="antique-frame rounded-xl px-4 py-3 text-[13.5px] font-semibold leading-[1.82] text-[var(--text-main)]">
+                        <strong className="tone-cinnabar mr-1.5">▸ 直斷結論：</strong>
                         {result.honestVerdict.decisiveConclusion}
                       </div>
                     </div>
@@ -1026,15 +1027,15 @@ export function TarotDivinationWorkspace({
                   {(result.yesNoSignal || result.timingEstimate) && (
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
                       {result.yesNoSignal && (
-                        <div className="surface-elevated rounded-[3px] p-3.5 space-y-1.5 border border-[var(--border-subtle)]">
+                        <div className="surface-elevated rounded-xl p-3.5 space-y-1.5 border border-[var(--border-subtle)]">
                           <div className="flex items-center justify-between gap-2 flex-wrap">
-                            <span className="font-semibold text-[var(--text-muted)]">是非傾向參考</span>
+                            <span className="font-bold text-[var(--text-muted)]">是非傾向參考</span>
                             <span
-                              className={`text-xs px-2.5 py-0.5 rounded-full font-semibold ${
+                              className={`text-xs px-2.5 py-0.5 rounded-full font-bold ${
                                 result.yesNoSignal.verdict.includes("是")
                                   ? "pill-jade"
                                   : result.yesNoSignal.verdict.includes("否")
-                                  ? "pill-brand"
+                                  ? "pill-cinnabar"
                                   : "pill-gold"
                               }`}
                             >
@@ -1048,17 +1049,17 @@ export function TarotDivinationWorkspace({
                       )}
 
                       {result.timingEstimate && (
-                        <div className="surface-elevated rounded-[3px] p-3.5 space-y-1.5 border border-[var(--border-subtle)]">
+                        <div className="surface-elevated rounded-xl p-3.5 space-y-1.5 border border-[var(--border-subtle)]">
                           <div className="flex items-center justify-between gap-2 flex-wrap">
-                            <span className="font-semibold text-[var(--text-muted)]">牌組流速與應期參考</span>
-                            <span className="text-xs px-2.5 py-0.5 rounded-full pill-gold font-semibold">
+                            <span className="font-bold text-[var(--text-muted)]">牌組流速與應期參考</span>
+                            <span className="text-xs px-2.5 py-0.5 rounded-full pill-gold font-bold">
                               {result.timingEstimate.pace}
                             </span>
                           </div>
-                          <div className="font-semibold tone-brand">
+                          <div className="font-semibold tone-cinnabar">
                             參考窗口：{result.timingEstimate.windowLabel}
                           </div>
-                          <p className="text-[11.5px] leading-relaxed text-[var(--text-muted)]">
+                          <p className="text-[11px] leading-relaxed text-[var(--text-muted)]">
                             {result.timingEstimate.plainNote}
                           </p>
                         </div>
@@ -1067,8 +1068,8 @@ export function TarotDivinationWorkspace({
                   )}
 
                   {/* 48-Hour Action Checklist */}
-                  <div className="rounded-[3px] p-4 surface-elevated border border-[var(--border-subtle)] space-y-2.5">
-                    <div className="text-xs font-semibold tone-jade">
+                  <div className="rounded-xl p-4 surface-elevated border border-[var(--border-subtle)] space-y-2.5">
+                    <div className="text-xs font-bold tone-jade">
                       實戰行動指引（48 小時可驗證步驟・依主牌陣定調）
                     </div>
                     <div className="space-y-2">
@@ -1083,9 +1084,9 @@ export function TarotDivinationWorkspace({
 
                   {/* Quick Bridge to Coherent Pictorial Causal Chain */}
                   {livePictorialReport && (
-                    <div className="surface-elevated rounded-[3px] p-3.5 sm:p-4 border border-[var(--border-subtle)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div className="surface-elevated rounded-xl p-3.5 sm:p-4 border border-[var(--border-subtle)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                       <div className="space-y-1 min-w-0">
-                        <div className="text-xs font-semibold tone-gold flex items-center gap-1.5">
+                        <div className="text-xs font-bold tone-gold flex items-center gap-1.5">
                           <Film className="w-3.5 h-3.5 shrink-0" />
                           牌面因果主線速覽（起承轉合）
                         </div>
@@ -1096,7 +1097,7 @@ export function TarotDivinationWorkspace({
                       <button
                         type="button"
                         onClick={() => setReadingTab("pictorial")}
-                        className="px-3 py-1.5 rounded-[4px] btn-imperial text-xs font-semibold shrink-0 cursor-pointer self-start sm:self-center"
+                        className="px-3 py-1.5 rounded-lg btn-imperial text-xs font-semibold shrink-0 cursor-pointer self-start sm:self-center"
                       >
                         展開牌面互動因果鏈 →
                       </button>
@@ -1112,20 +1113,20 @@ export function TarotDivinationWorkspace({
                       .slice(0, 3);
                     if (majorCanons.length === 0) return null;
                     return (
-                      <div className="surface-elevated rounded-[3px] p-3.5 sm:p-4 border border-[var(--border-subtle)] space-y-2">
+                      <div className="surface-elevated rounded-xl p-3.5 sm:p-4 border border-[var(--border-subtle)] space-y-2">
                         <div className="flex items-center justify-between gap-2 flex-wrap">
-                          <span className="text-xs font-serif-editorial font-semibold tone-gold">
+                          <span className="text-xs font-serif-editorial font-bold tone-gold">
                             《托特塔羅之書》×《七十八度的智慧》大阿爾克那深層對照（本陣出現 {majorCanons.length} 張）
                           </span>
                         </div>
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs">
                           {majorCanons.map((mc) => (
-                            <div key={mc.ruleId} className="surface-card rounded-[3px] p-3 border border-[var(--border-subtle)] space-y-1">
+                            <div key={mc.ruleId} className="surface-card rounded-xl p-3 border border-[var(--border-subtle)] space-y-1">
                               <div className="flex items-center justify-between gap-1.5 flex-wrap">
-                                <span className="font-semibold text-[var(--text-main)]">{mc.waiteNameZh}</span>
-                                <span className="text-[11.5px] font-mono pill-gold px-1.5 py-0.5 rounded-md font-semibold">{mc.pollackArc}</span>
+                                <span className="font-bold text-[var(--text-main)]">{mc.waiteNameZh}</span>
+                                <span className="text-[11px] font-mono pill-gold px-1.5 py-0.5 rounded-md font-bold">{mc.pollackArc}</span>
                               </div>
-                              <div className="text-[11.5px] text-[var(--text-secondary)] font-medium">{mc.thothTitle} · {mc.hermeticAttribution}</div>
+                              <div className="text-[11px] tone-indigo font-medium">{mc.thothTitle} · {mc.hermeticAttribution}</div>
                               <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">{mc.pollackWisdom}</p>
                               <p className="text-[11.5px] text-[var(--text-main)]/92 leading-relaxed">
                                 <strong className="tone-jade">轉化建議：</strong>{mc.modernAction}
@@ -1145,16 +1146,16 @@ export function TarotDivinationWorkspace({
                       2
                     );
                     return (
-                      <div className="surface-elevated rounded-[3px] p-3.5 sm:p-4 border border-[var(--border-subtle)] space-y-2">
-                        <div className="text-xs font-serif-editorial font-semibold text-[var(--text-secondary)]">
+                      <div className="surface-elevated rounded-xl p-3.5 sm:p-4 border border-[var(--border-subtle)] space-y-2">
+                        <div className="text-xs font-serif-editorial font-bold tone-indigo">
                           當代分析式塔羅（Mary K. Greer × Benebell Wen）實戰視角
                         </div>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
                           {modernTarot.map((mt) => (
-                            <div key={mt.id} className="surface-card rounded-[3px] p-3 border border-[var(--border-subtle)] space-y-1">
+                            <div key={mt.id} className="surface-card rounded-xl p-3 border border-[var(--border-subtle)] space-y-1">
                               <div className="flex items-center justify-between gap-1.5 flex-wrap">
-                                <span className="font-semibold text-[var(--text-main)]">{mt.title}</span>
-                                <span className="text-[11.5px] font-mono pill-brand px-1.5 py-0.5 rounded-md font-semibold">{mt.category}</span>
+                                <span className="font-bold text-[var(--text-main)]">{mt.title}</span>
+                                <span className="text-[11px] font-mono pill-indigo px-1.5 py-0.5 rounded-md font-bold">{mt.category}</span>
                               </div>
                               <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">{mt.analyticFramework}</p>
                               <p className="text-[11.5px] text-[var(--text-main)]/92 leading-relaxed">
@@ -1169,9 +1170,9 @@ export function TarotDivinationWorkspace({
 
                   {/* Compact Bridge to Dedicated Kabbalah Tree of Life Tab */}
                   {liveKabbalahReport && (
-                    <div className="surface-elevated rounded-[3px] p-3.5 sm:p-4 border border-[var(--border-subtle)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div className="surface-elevated rounded-xl p-3.5 sm:p-4 border border-[var(--border-subtle)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                       <div className="space-y-1 min-w-0">
-                        <div className="text-xs font-semibold tone-brand flex items-center gap-1.5 flex-wrap">
+                        <div className="text-xs font-bold tone-brand flex items-center gap-1.5 flex-wrap">
                           <Compass className="w-3.5 h-3.5 shrink-0" />
                           <span>卡巴拉生命之樹・本陣能量解碼</span>
                           <span className="pill-brand text-[11.5px]">
@@ -1186,7 +1187,7 @@ export function TarotDivinationWorkspace({
                         <button
                           type="button"
                           onClick={() => setReadingTab("kabbalah")}
-                          className="px-3 py-1.5 rounded-[4px] btn-imperial text-xs font-semibold cursor-pointer"
+                          className="px-3 py-1.5 rounded-lg btn-imperial text-xs font-semibold cursor-pointer"
                         >
                           查看生命之樹分頁 →
                         </button>
@@ -1194,7 +1195,7 @@ export function TarotDivinationWorkspace({
                           <button
                             type="button"
                             onClick={onOpenKabbalah}
-                            className="px-2.5 py-1.5 rounded-[4px] btn-secondary text-xs font-semibold cursor-pointer"
+                            className="px-2.5 py-1.5 rounded-lg btn-secondary text-xs font-semibold cursor-pointer"
                           >
                             對照本命 →
                           </button>
@@ -1204,15 +1205,15 @@ export function TarotDivinationWorkspace({
                   )}
 
                   {/* Personal Tarot Reflection Journal (Auto-Saved per Reading) */}
-                  <div className="rounded-[3px] p-4 surface-card border border-[var(--border-strong)]/60 text-xs leading-relaxed space-y-2.5">
+                  <div className="rounded-xl p-4 surface-card border border-[var(--border-strong)]/60 text-xs leading-relaxed space-y-2.5">
                     <div className="flex items-center justify-between gap-2 flex-wrap">
-                      <div className="font-serif-editorial font-semibold tone-brand flex items-center gap-1.5">
+                      <div className="font-serif-editorial font-bold tone-cinnabar flex items-center gap-1.5">
                         <PenLine className="w-3.5 h-3.5" />
                         歸還主權・占卜當下覺察筆記
                       </div>
                       <div className="flex items-center gap-2 flex-wrap">
                         <span className="text-[11.5px] text-[var(--text-muted)]">
-                          保存在歷史紀錄，方便日後回顧
+                          自動保存在本機歷史紀錄，方便日後回顧對照
                         </span>
                       </div>
                     </div>
@@ -1231,7 +1232,7 @@ export function TarotDivinationWorkspace({
                         ).map((jp, idx) => (
                           <div
                             key={idx}
-                            className="text-[11.5px] text-[var(--text-main)]/90 px-2.5 py-1.5 rounded-[4px] surface-elevated"
+                            className="text-[11px] text-[var(--text-main)]/90 px-2.5 py-1.5 rounded-lg surface-elevated"
                           >
                             ▸ {jp}
                           </div>
@@ -1243,7 +1244,7 @@ export function TarotDivinationWorkspace({
                       value={journalNote}
                       onChange={(e) => handleSaveJournalNote(e.target.value)}
                       placeholder="寫下你看到這副牌陣的第一直覺、觸動你的畫面細節，或決定在 48 小時內執行的第一步…"
-                      className="w-full rounded-[3px] px-3 py-2 text-xs surface-elevated border border-[var(--border-subtle)] focus:outline-none focus:ring-1 focus:ring-[var(--accent-gold)] resize-y"
+                      className="w-full rounded-xl px-3 py-2 text-xs surface-elevated border border-[var(--border-subtle)] focus:outline-none focus:ring-1 focus:ring-[var(--accent-gold)] resize-y"
                     />
                   </div>
                 </div>
@@ -1312,14 +1313,14 @@ export function TarotDivinationWorkspace({
               >
                 <X className="w-5 h-5" />
               </button>
-              <div className="rounded-[3px] overflow-hidden border-2 border-[var(--gold-on-dark)] bg-[#181714]">
+              <div className="rounded-2xl overflow-hidden border-2 border-[#dfc79a] bg-[#181714]">
                 <img
                   src={lightboxCard.src}
                   alt={lightboxCard.title}
                   className={`w-full aspect-[100/171] object-cover bg-[#0e0d0b] ${lightboxCard.isReversed ? "rotate-180" : ""}`} loading="lazy" decoding="async" />
               </div>
               <div className="space-y-0.5">
-                <div className="font-serif-editorial font-semibold text-lg text-[#ece7de] tracking-wider">
+                <div className="font-serif-editorial font-bold text-lg text-[#ece7de] tracking-wider">
                   {lightboxCard.title}
                 </div>
                 <div className="text-xs text-[#e5cfa4]">{lightboxCard.subtitle}</div>

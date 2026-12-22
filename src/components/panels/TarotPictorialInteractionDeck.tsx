@@ -74,7 +74,7 @@ export function TarotPictorialInteractionDeck({
   return (
     <div className="space-y-4 animate-tab-enter">
       {/* Top Header + Storyboard Summary */}
-      <div className="surface-elevated rounded-[3px] p-4 border-l-2 border-[var(--accent-gold)] space-y-2">
+      <div className="surface-elevated rounded-xl p-4 border-l-2 border-[var(--accent-gold)] space-y-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="font-serif-editorial font-bold text-sm sm:text-base flex items-center gap-1.5 tone-gold">
             <Film className="w-4 h-4" />
@@ -90,16 +90,16 @@ export function TarotPictorialInteractionDeck({
       </div>
 
       {/* Interactive Visual Storyboard Stage: Cards + Clickable Gaze & Item Flow Connectors */}
-      <div className="surface-card rounded-[3px] p-4 space-y-3.5 border border-[var(--border-subtle)]">
+      <div className="surface-card rounded-xl p-4 space-y-3.5 border border-[var(--border-subtle)]">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="text-xs font-bold text-[var(--text-main)]">
-            ✦ 鄰牌視線與物品互動
+            ✦ 實圖分鏡舞台（點擊鄰牌間的「互動箭頭」切換該組視線與物品對話）
           </div>
-          <div className="inline-flex flex-wrap items-center p-0.5 rounded-[3px] surface-elevated border border-[var(--border-subtle)] text-[11.5px]">
+          <div className="inline-flex flex-wrap items-center p-0.5 rounded-xl surface-elevated border border-[var(--border-subtle)] text-[11px]">
             <button
               type="button"
               onClick={() => setSubView("chain")}
-              className={`px-2.5 py-1 rounded-[4px] font-bold inline-flex items-center gap-1 cursor-pointer transition-all ${
+              className={`px-2.5 py-1 rounded-lg font-bold inline-flex items-center gap-1 cursor-pointer transition-all ${
                 subView === "chain" ? "btn-imperial" : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
               }`}
             >
@@ -109,7 +109,7 @@ export function TarotPictorialInteractionDeck({
             <button
               type="button"
               onClick={() => setSubView("pairs")}
-              className={`px-2.5 py-1 rounded-[4px] font-bold inline-flex items-center gap-1 cursor-pointer transition-all ${
+              className={`px-2.5 py-1 rounded-lg font-bold inline-flex items-center gap-1 cursor-pointer transition-all ${
                 subView === "pairs" ? "btn-imperial" : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
               }`}
             >
@@ -119,7 +119,7 @@ export function TarotPictorialInteractionDeck({
             <button
               type="button"
               onClick={() => setSubView("overview")}
-              className={`px-2.5 py-1 rounded-[4px] font-bold inline-flex items-center gap-1 cursor-pointer transition-all ${
+              className={`px-2.5 py-1 rounded-lg font-bold inline-flex items-center gap-1 cursor-pointer transition-all ${
                 subView === "overview" ? "btn-imperial" : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
               }`}
             >
@@ -145,7 +145,7 @@ export function TarotPictorialInteractionDeck({
                 <button
                   type="button"
                   onClick={() => onSelectCard?.(idx)}
-                  className={`w-[138px] sm:w-[148px] shrink-0 surface-elevated rounded-[3px] p-2 space-y-1.5 text-left transition-all cursor-pointer border ${
+                  className={`w-[138px] sm:w-[148px] shrink-0 surface-elevated rounded-xl p-2 space-y-1.5 text-left transition-all cursor-pointer border ${
                     isHighlightedByLink
                       ? "border-[var(--accent-cinnabar)] ring-1 ring-[var(--accent-gold)]/55"
                       : "border-[var(--border-subtle)] hover:border-[var(--accent-gold)]"
@@ -157,7 +157,7 @@ export function TarotPictorialInteractionDeck({
                       {card.positionLabel}
                     </span>
                   </div>
-                  <div className="relative w-full aspect-[2/3] rounded-[4px] overflow-hidden bg-[#0e0d0b]">
+                  <div className="relative w-full aspect-[2/3] rounded-lg overflow-hidden bg-[#0e0d0b]">
                     <img
                       src={getTarotArtworkPath(card.cardId)}
                       alt={card.name}
@@ -193,7 +193,7 @@ export function TarotPictorialInteractionDeck({
                       setActiveLinkIdx(idx);
                       setSubView("pairs");
                     }}
-                    className={`shrink-0 px-2.5 py-2 rounded-[3px] border text-center space-y-1 cursor-pointer transition-all active:scale-95 max-w-[104px] ${
+                    className={`shrink-0 px-2.5 py-2 rounded-xl border text-center space-y-1 cursor-pointer transition-all active:scale-95 max-w-[104px] ${
                       subView === "pairs" && activeLinkIdx === idx
                         ? "btn-imperial border-transparent scale-105"
                         : linkAfter.tone === "synergy"
@@ -248,7 +248,7 @@ export function TarotPictorialInteractionDeck({
                 return (
                   <div
                     key={step.step}
-                    className="surface-elevated rounded-[3px] p-3.5 border border-[var(--border-subtle)] space-y-2"
+                    className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-2"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2 flex-wrap">
@@ -262,7 +262,7 @@ export function TarotPictorialInteractionDeck({
                           {step.element}象・{step.isMajor ? "大主牌" : "小牌"}
                         </span>
                       </div>
-                      <span className="text-[11.5px] font-bold tone-gold">
+                      <span className="text-[11px] font-bold tone-gold">
                         核心牌義：{step.coreMeaning}
                       </span>
                     </div>
@@ -272,7 +272,7 @@ export function TarotPictorialInteractionDeck({
                     </p>
 
                     {pairAfter && (
-                      <div className="pt-1.5 border-t border-[var(--border-subtle)]/70 flex flex-wrap items-center justify-between gap-2 text-[11.5px]">
+                      <div className="pt-1.5 border-t border-[var(--border-subtle)]/70 flex flex-wrap items-center justify-between gap-2 text-[11px]">
                         <div className="flex items-center gap-1.5 flex-wrap text-[var(--text-muted)]">
                           <span className="font-mono font-bold tone-brand">{pairAfter.arrowGlyph}</span>
                           <span className="font-semibold text-[var(--text-main)]">{pairAfter.badge}</span>
@@ -299,7 +299,7 @@ export function TarotPictorialInteractionDeck({
                 );
               })}
             </div>
-            <div className="antique-frame rounded-[3px] px-4 py-2.5 text-xs sm:text-[13px] font-semibold leading-relaxed">
+            <div className="antique-frame rounded-xl px-4 py-2.5 text-xs sm:text-[13px] font-semibold leading-relaxed">
               <strong className="tone-cinnabar mr-1">▸ 全陣因果收束：</strong>
               {report.decisiveConclusion.replace(/^牌面直斷：/, "")}
             </div>
@@ -313,12 +313,12 @@ export function TarotPictorialInteractionDeck({
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.22 }}
-            className="antique-frame rounded-[3px] p-4 space-y-3"
+            className="antique-frame rounded-xl p-4 space-y-3"
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2 flex-wrap">
                 <span
-                  className={`text-[11.5px] px-2.5 py-0.5 rounded-full font-bold ${
+                  className={`text-[11px] px-2.5 py-0.5 rounded-full font-bold ${
                     activeLink.tone === "synergy"
                       ? "pill-jade"
                       : activeLink.tone === "tension"
@@ -347,7 +347,7 @@ export function TarotPictorialInteractionDeck({
 
             {/* Causal Meaning Bridge (Why Card A's meaning leads to Card B's meaning) */}
             {activeLink.meaningBridge && (
-              <div className="surface-elevated rounded-[3px] px-3.5 py-3 border-l-2 border-[var(--accent-indigo)] space-y-1 text-xs sm:text-[13px]">
+              <div className="surface-elevated rounded-xl px-3.5 py-3 border-l-2 border-[var(--accent-indigo)] space-y-1 text-xs sm:text-[13px]">
                 <div className="font-bold tone-indigo flex items-center gap-1.5 text-xs">
                   <GitBranch className="w-3.5 h-3.5" />
                   牌義因果關聯（前牌如何推動後牌）
@@ -362,7 +362,7 @@ export function TarotPictorialInteractionDeck({
             {(activeLink.elementalChemistry || activeLink.polarityShift) && (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
                 {activeLink.elementalChemistry && (
-                  <div className="surface-elevated rounded-[3px] p-3 border border-[var(--border-subtle)] space-y-1">
+                  <div className="surface-elevated rounded-xl p-3 border border-[var(--border-subtle)] space-y-1">
                     <div className="flex items-center justify-between gap-1.5 flex-wrap">
                       <span className="font-bold tone-gold inline-flex items-center gap-1">
                         <Flame className="w-3.5 h-3.5" />
@@ -386,7 +386,7 @@ export function TarotPictorialInteractionDeck({
                   </div>
                 )}
                 {activeLink.polarityShift && (
-                  <div className="surface-elevated rounded-[3px] p-3 border border-[var(--border-subtle)] space-y-1">
+                  <div className="surface-elevated rounded-xl p-3 border border-[var(--border-subtle)] space-y-1">
                     <div className="font-bold tone-indigo inline-flex items-center gap-1">
                       <Sparkles className="w-3.5 h-3.5" />
                       正逆位與大小牌轉折
@@ -401,7 +401,7 @@ export function TarotPictorialInteractionDeck({
 
             {/* Item Cross-Card Handoff Callout */}
             {activeLink.itemInteractionNote && (
-              <div className="surface-elevated rounded-[3px] px-3.5 py-2.5 border-l-2 border-[var(--accent-gold)] space-y-1 text-xs">
+              <div className="surface-elevated rounded-xl px-3.5 py-2.5 border-l-2 border-[var(--accent-gold)] space-y-1 text-xs">
                 <div className="font-bold tone-gold">
                   {activeLink.itemInteractionBadge || "✦ 跨牌物品聯動"}
                 </div>
@@ -413,7 +413,7 @@ export function TarotPictorialInteractionDeck({
 
             {/* Split-Vector Alert (when Body & Eyes point opposite ways!) */}
             {activeLink.splitVectorAlert && (
-              <div className="surface-elevated rounded-[3px] px-3.5 py-2.5 border-l-2 border-[var(--accent-cinnabar)] text-xs leading-relaxed text-[var(--text-main)]/93">
+              <div className="surface-elevated rounded-xl px-3.5 py-2.5 border-l-2 border-[var(--accent-cinnabar)] text-xs leading-relaxed text-[var(--text-main)]/93">
                 <strong className="tone-cinnabar">身眼異向警訊：</strong>
                 {activeLink.splitVectorAlert}
               </div>
@@ -428,7 +428,7 @@ export function TarotPictorialInteractionDeck({
                 return (
                   <div
                     key={c.positionIndex}
-                    className="surface-elevated rounded-[3px] p-3 space-y-1.5 border border-[var(--border-subtle)]"
+                    className="surface-elevated rounded-xl p-3 space-y-1.5 border border-[var(--border-subtle)]"
                   >
                     <div className="flex items-center justify-between gap-1.5 flex-wrap">
                       <strong className="font-serif-editorial text-xs tone-gold">
@@ -446,7 +446,7 @@ export function TarotPictorialInteractionDeck({
                         </span>
                       ))}
                     </div>
-                    <p className="text-[11.5px] leading-relaxed text-[var(--text-main)]/90">
+                    <p className="text-[11px] leading-relaxed text-[var(--text-main)]/90">
                       {m.actionVector}
                     </p>
                     <div className="flex flex-wrap gap-1 pt-0.5">
@@ -464,7 +464,7 @@ export function TarotPictorialInteractionDeck({
               })}
             </div>
 
-            <div className="rounded-[4px] px-3 py-2 pill-jade text-xs font-medium leading-relaxed">
+            <div className="rounded-lg px-3 py-2 pill-jade text-xs font-medium leading-relaxed">
               <strong>▸ 此組互動實戰解法：</strong>
               {activeLink.practicalTakeaway}
             </div>
@@ -475,19 +475,19 @@ export function TarotPictorialInteractionDeck({
                   type="button"
                   disabled={activeLinkIdx <= 0}
                   onClick={() => setActiveLinkIdx((i) => Math.max(0, i - 1))}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-[4px] surface-elevated border border-[var(--border-subtle)] font-semibold disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg surface-elevated border border-[var(--border-subtle)] font-semibold disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
                 >
                   <ChevronLeft className="w-3.5 h-3.5" />
                   上一組關聯
                 </button>
-                <span className="font-mono text-[11.5px] text-[var(--text-muted)]">
+                <span className="font-mono text-[11px] text-[var(--text-muted)]">
                   第 {activeLinkIdx + 1} / {report.pairLinks.length} 組鄰牌
                 </span>
                 <button
                   type="button"
                   disabled={activeLinkIdx >= report.pairLinks.length - 1}
                   onClick={() => setActiveLinkIdx((i) => Math.min(report.pairLinks.length - 1, i + 1))}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-[4px] surface-elevated border border-[var(--border-subtle)] font-semibold tone-brand disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg surface-elevated border border-[var(--border-subtle)] font-semibold tone-brand disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
                 >
                   下一組關聯
                   <ChevronRight className="w-3.5 h-3.5" />
@@ -507,14 +507,14 @@ export function TarotPictorialInteractionDeck({
             className="space-y-3.5"
           >
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-              <div className="surface-elevated rounded-[3px] p-3.5 space-y-1 border border-[var(--border-subtle)]">
+              <div className="surface-elevated rounded-xl p-3.5 space-y-1 border border-[var(--border-subtle)]">
                 <div className="font-bold tone-gold flex items-center gap-1.5">
                   <Sparkles className="w-3.5 h-3.5" />
                   畫面色調與氛圍轉場
                 </div>
                 <p className="leading-[1.75] text-[var(--text-main)]/92">{report.atmosphereArc}</p>
               </div>
-              <div className="surface-elevated rounded-[3px] p-3.5 space-y-1 border border-[var(--border-subtle)]">
+              <div className="surface-elevated rounded-xl p-3.5 space-y-1 border border-[var(--border-subtle)]">
                 <div className="font-bold tone-indigo flex items-center gap-1.5">
                   <Users className="w-3.5 h-3.5" />
                   人物密度與獨處／群體節奏
@@ -526,7 +526,7 @@ export function TarotPictorialInteractionDeck({
             </div>
 
             {report.sharedMotifBridges.length > 0 && (
-              <div className="surface-elevated rounded-[3px] p-3.5 space-y-2 border border-[var(--border-subtle)]">
+              <div className="surface-elevated rounded-xl p-3.5 space-y-2 border border-[var(--border-subtle)]">
                 <div className="text-xs font-bold tone-gold flex items-center gap-1.5">
                   <Compass className="w-3.5 h-3.5" />
                   跨牌重複符號橋樑（多張牌面同時出現的 RWS 視覺密碼）
@@ -535,7 +535,7 @@ export function TarotPictorialInteractionDeck({
                   {report.sharedMotifBridges.map((bridge) => (
                     <div
                       key={bridge.motif}
-                      className="surface-card rounded-[3px] p-3 space-y-1 border border-[var(--border-subtle)]"
+                      className="surface-card rounded-xl p-3 space-y-1 border border-[var(--border-subtle)]"
                     >
                       <div className="flex items-center justify-between gap-2 flex-wrap">
                         <span className="font-bold tone-cinnabar">✦ 共用符號：{bridge.motif}</span>
@@ -552,14 +552,14 @@ export function TarotPictorialInteractionDeck({
 
             <div className="space-y-2.5">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-                <div className="surface-elevated rounded-[3px] p-3.5 border-l-2 border-[#2e5b55] space-y-1">
+                <div className="surface-elevated rounded-xl p-3.5 border-l-2 border-[#2e5b55] space-y-1">
                   <div className="font-bold tone-jade flex items-center gap-1.5">
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     牌面互動利好訊號（好）
                   </div>
                   <p className="leading-[1.75] text-[var(--text-main)]/92">{report.honestGood}</p>
                 </div>
-                <div className="surface-elevated rounded-[3px] p-3.5 border-l-2 border-[#9c3d32] space-y-1">
+                <div className="surface-elevated rounded-xl p-3.5 border-l-2 border-[#9c3d32] space-y-1">
                   <div className="font-bold tone-cinnabar flex items-center gap-1.5">
                     <AlertTriangle className="w-3.5 h-3.5" />
                     牌面互動張力警訊（壞）
@@ -567,7 +567,7 @@ export function TarotPictorialInteractionDeck({
                   <p className="leading-[1.75] text-[var(--text-main)]/92">{report.honestBad}</p>
                 </div>
               </div>
-              <div className="antique-frame rounded-[3px] px-4 py-2.5 text-xs sm:text-[13px] font-semibold leading-relaxed">
+              <div className="antique-frame rounded-xl px-4 py-2.5 text-xs sm:text-[13px] font-semibold leading-relaxed">
                 <strong className="tone-cinnabar mr-1">▸ 牌面互動結論：</strong>
                 {report.decisiveConclusion.replace(/^牌面直斷：/, "")}
               </div>

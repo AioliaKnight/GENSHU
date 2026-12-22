@@ -47,7 +47,7 @@ export function AstroPatternsAndProfectionCard({
   );
 
   return (
-    <section className="surface-card rounded-[3px] p-4 sm:p-6 space-y-4">
+    <section className="surface-card rounded-2xl p-4 sm:p-6 space-y-4">
       <div className="flex items-start justify-between gap-3 flex-wrap">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
@@ -68,7 +68,7 @@ export function AstroPatternsAndProfectionCard({
             role="tab"
             aria-selected={activeLens === "western_profection"}
             onClick={() => setActiveLens("western_profection")}
-            className={`px-3 py-1.5 rounded-[4px] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-all ${
+            className={`px-3 py-1.5 rounded-lg text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-all ${
               activeLens === "western_profection"
                 ? "btn-imperial"
                 : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -82,7 +82,7 @@ export function AstroPatternsAndProfectionCard({
             role="tab"
             aria-selected={activeLens === "dorotheus_lilly"}
             onClick={() => setActiveLens("dorotheus_lilly")}
-            className={`px-3 py-1.5 rounded-[4px] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-all ${
+            className={`px-3 py-1.5 rounded-lg text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-all ${
               activeLens === "dorotheus_lilly"
                 ? "btn-imperial"
                 : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -96,7 +96,7 @@ export function AstroPatternsAndProfectionCard({
             role="tab"
             aria-selected={activeLens === "vedic_jaimini"}
             onClick={() => setActiveLens("vedic_jaimini")}
-            className={`px-3 py-1.5 rounded-[4px] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-all ${
+            className={`px-3 py-1.5 rounded-lg text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-all ${
               activeLens === "vedic_jaimini"
                 ? "btn-imperial"
                 : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -117,7 +117,7 @@ export function AstroPatternsAndProfectionCard({
                 <Sparkles className="w-3.5 h-3.5" />
                 西洋星盤幾何格局（偵測到 {patterns.length} 組）
               </h4>
-              <span className="text-[11.5px] text-[var(--text-muted)]">
+              <span className="text-[11px] text-[var(--text-muted)]">
                 掃描大三角、風箏、T三角、大十字、上帝之指與星群聚集
               </span>
             </div>
@@ -136,7 +136,7 @@ export function AstroPatternsAndProfectionCard({
                   return (
                     <div
                       key={pt.id}
-                      className="rounded-[3px] p-3.5 surface-elevated border border-[var(--border-subtle)] space-y-1.5 text-xs"
+                      className="rounded-xl p-3.5 surface-elevated border border-[var(--border-subtle)] space-y-1.5 text-xs"
                     >
                       <div className="flex items-center justify-between gap-2 flex-wrap">
                         <span className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
@@ -155,7 +155,7 @@ export function AstroPatternsAndProfectionCard({
                 })}
               </div>
             ) : (
-              <div className="rounded-[3px] p-3.5 surface-elevated border border-[var(--border-subtle)] text-xs text-[var(--text-muted)]">
+              <div className="rounded-xl p-3.5 surface-elevated border border-[var(--border-subtle)] text-xs text-[var(--text-muted)]">
                 本盤行星分布均勻，未形成封閉式幾何大格局，反而在多領域保有高度彈性與自由度。
               </div>
             )}
@@ -167,7 +167,7 @@ export function AstroPatternsAndProfectionCard({
                 <Compass className="w-3.5 h-3.5" />
                 希臘古典年主星小限（Annual Profections · 五年滾動軸）
               </h4>
-              <span className="px-2.5 py-0.5 rounded-full pill-cinnabar text-[11.5px] font-bold">
+              <span className="px-2.5 py-0.5 rounded-full pill-cinnabar text-[11px] font-bold">
                 {profectionOverview.current.year} 年（第 {profectionOverview.current.house} 宮 · 年主星：{profectionOverview.current.timeLord}）
               </span>
             </div>
@@ -178,13 +178,13 @@ export function AstroPatternsAndProfectionCard({
                   key={item.year}
                   type="button"
                   onClick={() => setSelectedYear(item.year)}
-                  className={`w-full min-h-[78px] rounded-[3px] p-2.5 text-left border transition-all cursor-pointer touch-manipulation btn-tactile ${
+                  className={`w-full min-h-[78px] rounded-xl p-2.5 text-left border transition-all cursor-pointer touch-manipulation btn-tactile ${
                     item.isCurrent
                       ? "surface-card border-[var(--accent-gold)] ring-1 ring-[var(--accent-gold)]/30"
                       : "surface-elevated border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
                   }`}
                 >
-                  <div className="flex items-center justify-between text-[11.5px]">
+                  <div className="flex items-center justify-between text-[11px]">
                     <span className="font-mono font-bold text-[var(--text-main)]">{item.year}</span>
                     <span className="text-xs text-[var(--text-muted)]">{item.age} 歲</span>
                   </div>
@@ -220,17 +220,17 @@ export function AstroPatternsAndProfectionCard({
                 {dorotheusAudit.summary}
               </p>
             </div>
-            <span className="text-[11.5px] px-2.5 py-0.5 rounded-full pill-gold font-bold">
+            <span className="text-[11px] px-2.5 py-0.5 rounded-full pill-gold font-bold">
               {dorotheusAudit.sectLightLabel}
             </span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs">
             {dorotheusAudit.stages.map((st) => (
-              <div key={st.stageLabel} className="surface-elevated rounded-[3px] p-3 space-y-1 border border-[var(--border-subtle)]">
+              <div key={st.stageLabel} className="surface-elevated rounded-xl p-3 space-y-1 border border-[var(--border-subtle)]">
                 <div className="flex items-center justify-between">
                   <span className="font-bold tone-gold">{st.stageLabel}</span>
-                  <span className="text-[11.5px] font-mono text-[var(--text-muted)]">{st.ageRange}</span>
+                  <span className="text-[11px] font-mono text-[var(--text-muted)]">{st.ageRange}</span>
                 </div>
                 <div className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
                   主星：{st.rulerZh}
@@ -247,7 +247,7 @@ export function AstroPatternsAndProfectionCard({
               </div>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs">
                 {dorotheusAudit.flyingChains.map((fc) => (
-                  <div key={fc.ruleId} className="surface-card rounded-[3px] p-3 space-y-1 border border-[var(--border-subtle)]">
+                  <div key={fc.ruleId} className="surface-card rounded-xl p-3 space-y-1 border border-[var(--border-subtle)]">
                     <div className="font-bold text-[var(--text-main)]">{fc.title}</div>
                     <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">{fc.classicalVerdict}</p>
                     <p className="text-[11.5px] text-[var(--text-main)]/90 leading-relaxed">{fc.modernGuidance}</p>
@@ -269,10 +269,10 @@ export function AstroPatternsAndProfectionCard({
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
                   {vbList.map((vb) => (
-                    <div key={vb.ruleId} className="surface-card rounded-[3px] p-3 space-y-1 border border-[var(--border-subtle)]">
+                    <div key={vb.ruleId} className="surface-card rounded-xl p-3 space-y-1 border border-[var(--border-subtle)]">
                       <div className="flex items-center justify-between gap-2 flex-wrap">
                         <span className="font-bold text-[var(--text-main)]">{vb.title}</span>
-                        <span className="text-[11.5px] font-mono pill-indigo px-2 py-0.5 rounded-full font-bold">
+                        <span className="text-[11px] font-mono pill-indigo px-2 py-0.5 rounded-full font-bold">
                           {vb.category}
                         </span>
                       </div>
@@ -297,10 +297,10 @@ export function AstroPatternsAndProfectionCard({
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs">
                   {psychList.map((ps) => (
-                    <div key={ps.id} className="surface-card rounded-[3px] p-3 space-y-1 border border-[var(--border-subtle)]">
+                    <div key={ps.id} className="surface-card rounded-xl p-3 space-y-1 border border-[var(--border-subtle)]">
                       <div className="flex items-center justify-between gap-1.5 flex-wrap">
                         <span className="font-bold text-[var(--text-main)]">{ps.title}</span>
-                        <span className="text-[11.5px] font-mono pill-gold px-2 py-0.5 rounded-full font-bold">{ps.category}</span>
+                        <span className="text-[11px] font-mono pill-gold px-2 py-0.5 rounded-full font-bold">{ps.category}</span>
                       </div>
                       <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">{ps.psychMechanism}</p>
                       <p className="text-[11.5px] text-[var(--text-main)]/92 leading-relaxed">
@@ -309,10 +309,10 @@ export function AstroPatternsAndProfectionCard({
                     </div>
                   ))}
                   {vedicModern && (
-                    <div className="surface-card rounded-[3px] p-3 space-y-1 border border-[var(--border-subtle)]">
+                    <div className="surface-card rounded-xl p-3 space-y-1 border border-[var(--border-subtle)]">
                       <div className="flex items-center justify-between gap-1.5 flex-wrap">
                         <span className="font-bold text-[var(--text-main)]">{vedicModern.title}</span>
-                        <span className="text-[11.5px] font-mono pill-indigo px-2 py-0.5 rounded-full font-bold">{vedicModern.sourceBook}</span>
+                        <span className="text-[11px] font-mono pill-indigo px-2 py-0.5 rounded-full font-bold">{vedicModern.sourceBook}</span>
                       </div>
                       <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">{vedicModern.modernApplication}</p>
                       <p className="text-[11.5px] text-[var(--text-main)]/92 leading-relaxed">
@@ -336,7 +336,7 @@ export function AstroPatternsAndProfectionCard({
                 <Orbit className="w-3.5 h-3.5" />
                 印度吠陀《BPHS》古典瑜伽格局（Lahiri 恆星制 · 命中 {vedicAudit.yogas.length} 組）
               </h4>
-              <span className="text-[11.5px] font-mono text-[var(--text-muted)]">
+              <span className="text-[11px] font-mono text-[var(--text-muted)]">
                 恆星上升：{vedicAudit.siderealLagnaSign} · 恆星月亮：{vedicAudit.siderealMoonSign}
               </span>
             </div>
@@ -348,7 +348,7 @@ export function AstroPatternsAndProfectionCard({
                 {vedicAudit.yogas.map((yg) => (
                   <div
                     key={yg.id}
-                    className="rounded-[3px] p-3.5 surface-elevated border border-[var(--border-subtle)] space-y-1.5 text-xs"
+                    className="rounded-xl p-3.5 surface-elevated border border-[var(--border-subtle)] space-y-1.5 text-xs"
                   >
                     <div className="flex items-center justify-between gap-2 flex-wrap">
                       <span className="font-serif-editorial font-bold text-sm tone-indigo">
@@ -358,7 +358,7 @@ export function AstroPatternsAndProfectionCard({
                         {yg.category}
                       </span>
                     </div>
-                    <div className="text-[11.5px] text-[var(--text-muted)]">{yg.classicalRule}</div>
+                    <div className="text-[11px] text-[var(--text-muted)]">{yg.classicalRule}</div>
                     <p className="text-[var(--text-main)]/90 leading-relaxed">
                       {yg.modernInterpretation}
                     </p>
@@ -378,7 +378,7 @@ export function AstroPatternsAndProfectionCard({
                   {jaiminiAudit.summary}
                 </p>
               </div>
-              <span className="text-[11.5px] font-mono px-2.5 py-0.5 rounded-full pill-indigo font-bold">
+              <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full pill-indigo font-bold">
                 AK 靈魂星：{jaiminiAudit.atmakaraka.planetZh} {jaiminiAudit.atmakaraka.siderealDegreeInSign}°
               </span>
             </div>
@@ -392,13 +392,13 @@ export function AstroPatternsAndProfectionCard({
 
             <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 text-xs">
               {jaiminiAudit.karakas.map((k) => (
-                <div key={k.role.code} className="surface-elevated rounded-[4px] p-2.5 border border-[var(--border-subtle)] space-y-0.5">
+                <div key={k.role.code} className="surface-elevated rounded-lg p-2.5 border border-[var(--border-subtle)] space-y-0.5">
                   <div className="flex items-center justify-between">
                     <span className="font-mono font-bold tone-gold">{k.role.code}</span>
-                    <span className="text-[11.5px] font-mono text-[var(--text-muted)]">{k.siderealDegreeInSign}°</span>
+                    <span className="text-[11px] font-mono text-[var(--text-muted)]">{k.siderealDegreeInSign}°</span>
                   </div>
                   <div className="font-bold text-[var(--text-main)]">{k.planetZh}</div>
-                  <div className="text-[11.5px] text-[var(--text-muted)] truncate">{k.role.nameZh.split("（")[0]}</div>
+                  <div className="text-[11px] text-[var(--text-muted)] truncate">{k.role.nameZh.split("（")[0]}</div>
                 </div>
               ))}
             </div>

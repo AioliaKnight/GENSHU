@@ -337,7 +337,7 @@ export function ZiWeiGrid({
             {/* Zhongzhou School Heaven / Earth / Human Plate Switcher */}
             {zhongzhouPlates && (
               <div
-                className="inline-flex rounded-[4px] p-0.5 segmented-track text-xs"
+                className="inline-flex rounded-lg p-0.5 segmented-track text-xs"
                 role="group"
                 aria-label="中州派天地人盤切換"
               >
@@ -362,13 +362,18 @@ export function ZiWeiGrid({
                       }`}
                     >
                       <span>{lbl}</span>
+                      {isRec && (
+                        <span className="px-1.5 py-0.5 rounded text-[11px] leading-none pill-gold font-bold whitespace-nowrap">
+                          推
+                        </span>
+                      )}
                     </button>
                   );
                 })}
               </div>
             )}
             {/* 3-Generation Layer Switcher */}
-            <div className="inline-flex rounded-[4px] p-0.5 segmented-track text-xs">
+            <div className="inline-flex rounded-lg p-0.5 segmented-track text-xs">
               {(
                 [
                   ["natal", "本命原局"],
@@ -397,9 +402,9 @@ export function ZiWeiGrid({
               compact
               label="看盤要訣"
               title="「三代疊宮 × 分宮星曜語境 × 飛星四化」紫微看盤導覽"
-              summary="點任一宮，右側看該宮星曜、雙星組合、三方夾宮與飛星落宮。"
+              summary="點擊十二宮任一格，右側即時展開該宮專屬的「分宮星曜解讀 × 雙星化學反應 × 三方夾宮平衡 × 本宮飛星落宮」；不再千篇一律重複文字！"
               details={[
-                "上方切換本命原局／大限疊宮／流年疊宮。",
+                "頂部可一鍵切換「本命原局 / 大限疊宮 / 流年疊宮」，星盤即時疊加限命、流命與流年四化標記。",
                 "點擊「格局金章」展開《紫微斗數全書》成格條件與實戰策論；點擊「生年四化」或「流年四化」直接跳轉落宮。",
                 "星盤下方整合「六大人生專論」、「三代飛星四化與化忌風險閥」、「《全書》古賦原典」三大深研工作台，分類清晰零重複。",
               ]}
@@ -407,8 +412,6 @@ export function ZiWeiGrid({
           </div>
         }
       >
-        <details className="exhibit-fold">
-          <summary>盤面設定與格局四化（點開調整，方盤先行）</summary>
         {/* Zhongzhou Heaven/Earth/Human Calibration Ribbon */}
         {zhongzhouPlates && (
           <div className="flex flex-wrap items-center justify-between gap-2.5 pt-2.5 border-t border-[var(--border-subtle)]/75 text-xs">
@@ -505,7 +508,7 @@ export function ZiWeiGrid({
 
         {/* Expandable Classical Pattern Drawer */}
         {selectedPatternName && (
-          <div className="surface-elevated rounded-[3px] p-3 border-l-2 border-[var(--accent-brand)] text-xs space-y-1 animate-scroll-reveal">
+          <div className="surface-elevated rounded-xl p-3 border-l-2 border-[var(--accent-brand)] text-xs space-y-1 animate-scroll-reveal">
             <div className="flex items-center justify-between gap-2">
               <strong className="font-serif-editorial text-sm tone-brand">
                 格局詳解：{selectedPatternName}
@@ -537,7 +540,6 @@ export function ZiWeiGrid({
             )}
           </div>
         )}
-        </details>
       </SongFolioHero>
 
       {/* PRIMARY MASTER-DETAIL SPLIT WORKBENCH: 4x4 Chart (Left 7 cols) + Live Sticky Palace Decoder (Right 5 cols) */}
@@ -575,7 +577,7 @@ export function ZiWeiGrid({
             <div className="flex items-center gap-1.5 shrink-0">
               {/* 3-Mode Astrolabe Density Switcher (精簡 / 含雜曜 / 全曜神煞) */}
               <div
-                className="inline-flex rounded-[4px] p-0.5 segmented-track text-[11px]"
+                className="inline-flex rounded-lg p-0.5 segmented-track text-[11px]"
                 role="group"
                 aria-label="星盤星曜顯示密度"
               >
@@ -604,12 +606,12 @@ export function ZiWeiGrid({
                 <button
                   type="button"
                   onClick={() => setSheetOpen(true)}
-                  className="text-[11px] px-2 py-1 rounded-[4px] pill-cinnabar font-bold flex items-center gap-0.5 cursor-pointer"
+                  className="text-[11px] px-2 py-1 rounded-lg pill-cinnabar font-bold flex items-center gap-0.5 cursor-pointer"
                 >
                   <Expand className="w-3 h-3" />
                   詳解
                 </button>
-                <div className="inline-flex rounded-[4px] p-0.5 surface-elevated text-[11px] border border-[var(--border-subtle)]">
+                <div className="inline-flex rounded-lg p-0.5 surface-elevated text-[11px] border border-[var(--border-subtle)]">
                   <button
                     type="button"
                     onClick={() => setMobileView("grid")}
@@ -671,7 +673,7 @@ export function ZiWeiGrid({
             </button>
           </div>
           {showFlyingStars && flyingStarData.summary.length > 0 && (
-            <div className="flex flex-wrap items-center gap-1.5 px-2.5 py-1.5 rounded-[4px] surface-elevated border border-[var(--border-subtle)] text-[11px]">
+            <div className="flex flex-wrap items-center gap-1.5 px-2.5 py-1.5 rounded-lg surface-elevated border border-[var(--border-subtle)] text-[11px]">
               <span className="font-semibold text-[var(--text-muted)]">
                 {shortPalaceLabel(activePalace.name)}（{activePalace.heavenlyStem}干）飛化軌跡：
               </span>
@@ -697,7 +699,7 @@ export function ZiWeiGrid({
           <div
             className={`${
               mobileView === "cards" ? "hidden md:block" : "block"
-            } antique-frame rounded-[3px] p-1.5 sm:p-3`}
+            } antique-frame rounded-xl p-1.5 sm:p-3`}
           >
             <div className="relative">
               {/* Animated SanFang SiZheng Vector Overlay strictly inside Center 2x2 Palace */}
@@ -769,24 +771,19 @@ export function ZiWeiGrid({
                           "祿" | "權" | "科" | "忌",
                           { stroke: string; marker: string; width: string; dash?: string; opacity: string }
                         > = {
-                          祿: { stroke: "var(--accent-gold)", marker: "url(#zw-arrow-quan)", width: "0.9", opacity: "0.88" },
-                          權: { stroke: "var(--accent-gold)", marker: "url(#zw-arrow-quan)", width: "0.8", dash: "2.6 1.2", opacity: "0.78" },
-                          科: { stroke: "var(--accent-gold)", marker: "url(#zw-arrow-quan)", width: "0.72", dash: "1.8 1.2", opacity: "0.7" },
-                          忌: { stroke: "var(--accent-cinnabar)", marker: "url(#zw-arrow-ji)", width: "0.95", opacity: "0.9" },
+                          祿: { stroke: "var(--accent-jade)", marker: "url(#zw-arrow-lu)", width: "0.9", opacity: "0.82" },
+                          權: { stroke: "var(--accent-gold)", marker: "url(#zw-arrow-quan)", width: "0.75", dash: "2.6 1.2", opacity: "0.72" },
+                          科: { stroke: "var(--accent-cyan)", marker: "url(#zw-arrow-ke)", width: "0.72", dash: "1.8 1.2", opacity: "0.68" },
+                          忌: { stroke: "var(--accent-cinnabar)", marker: "url(#zw-arrow-ji)", width: "0.95", opacity: "0.86" },
                         };
                         const st = styleMap[item.mutagen];
-                        const mx = (sanFangLines.aSelf.x + targetAnchor.x) / 2;
-                        const my = (sanFangLines.aSelf.y + targetAnchor.y) / 2;
-                        const dx = targetAnchor.x - sanFangLines.aSelf.x;
-                        const dy = targetAnchor.y - sanFangLines.aSelf.y;
-                        const bend = Math.min(9, Math.hypot(dx, dy) * 0.22);
-                        const cx = mx - (dy / (Math.hypot(dx, dy) || 1)) * bend;
-                        const cy = my + (dx / (Math.hypot(dx, dy) || 1)) * bend;
                         return (
-                          <path
+                          <line
                             key={`fly-${item.mutagen}`}
-                            d={`M ${sanFangLines.aSelf.x} ${sanFangLines.aSelf.y} Q ${cx} ${cy} ${targetAnchor.x} ${targetAnchor.y}`}
-                            fill="none"
+                            x1={sanFangLines.aSelf.x}
+                            y1={sanFangLines.aSelf.y}
+                            x2={targetAnchor.x}
+                            y2={targetAnchor.y}
                             stroke={st.stroke}
                             strokeWidth={st.width}
                             strokeOpacity={st.opacity}
@@ -821,7 +818,7 @@ export function ZiWeiGrid({
                 {byBranch.get("辰") && renderCell(byBranch.get("辰")!)}
 
                 {/* Center 2x2 Palace: Classical Medallion with Radial Pressure Gauge */}
-                <div className="col-span-2 row-span-2 surface-card rounded-[4px] sm:rounded-[3px] p-2 sm:p-3.5 flex flex-col justify-between gap-1.5 sm:gap-2 border border-[var(--accent-gold)]/55 relative z-10 overflow-hidden">
+                <div className="col-span-2 row-span-2 surface-card rounded-lg sm:rounded-xl p-2 sm:p-3.5 flex flex-col justify-between gap-1.5 sm:gap-2 border border-[var(--accent-gold)]/55 relative z-10 overflow-hidden">
                   <span className="pointer-events-none absolute top-1 left-1 w-2.5 h-2.5 border-t-2 border-l-2 border-[var(--accent-gold)]/45 rounded-tl-xs" />
                   <span className="pointer-events-none absolute top-1 right-1 w-2.5 h-2.5 border-t-2 border-r-2 border-[var(--accent-gold)]/45 rounded-tr-xs" />
                   <span className="pointer-events-none absolute bottom-1 left-1 w-2.5 h-2.5 border-b-2 border-l-2 border-[var(--accent-gold)]/45 rounded-bl-xs" />
@@ -900,7 +897,7 @@ export function ZiWeiGrid({
                   {/* Clickable Yearly Mutagens Pills */}
                   <div className="space-y-1">
                     <div className="text-[11px] sm:text-[11px] text-[var(--text-muted)] font-semibold">
-                      {ziwei.targetYearInfo.year} 流年四化：
+                      {ziwei.targetYearInfo.year} 流年四化（點擊跳宮）：
                     </div>
                     <div className="flex flex-wrap gap-1">
                       {ziwei.targetYearInfo.yearlyMutagens.map((raw) => {
@@ -939,7 +936,7 @@ export function ZiWeiGrid({
                     詳看【{shortPalaceLabel(activePalace.name)}】▸
                   </button>
 
-                  <div className="hidden md:flex items-center justify-between text-[11px] px-2 py-1 rounded-[4px] surface-elevated text-[var(--text-muted)]">
+                  <div className="hidden md:flex items-center justify-between text-[11px] px-2 py-1 rounded-lg surface-elevated text-[var(--text-muted)]">
                     <span className="truncate">
                       身宮 <strong className="tone-gold">{ziwei.shenPalaceName}</strong>
                       {(() => {
@@ -1017,7 +1014,7 @@ export function ZiWeiGrid({
                   <span className="px-1 rounded pill-gold font-bold">來因</span>
                 </span>
               </div>
-              <span className="hidden sm:inline">點任一宮看右側解析</span>
+              <span className="hidden sm:inline">點擊十二宮即時同步右側深度解析</span>
             </div>
           </div>
 
@@ -1048,7 +1045,7 @@ export function ZiWeiGrid({
         </div>
 
         {/* RIGHT COLUMN (5 cols): Sticky Live Contextual Palace Inspector */}
-        <div className="xl:col-span-5 xl:sticky xl:top-20 surface-card rounded-[3px] p-4 sm:p-5 border border-[var(--accent-gold)]/55 transition-colors duration-200 min-w-0">
+        <div className="xl:col-span-5 xl:sticky xl:top-20 surface-card rounded-xl p-4 sm:p-5 border border-[var(--accent-gold)]/55 transition-colors duration-200 min-w-0">
           <div key={`inline-inner-${activePalace.index}`} className="animate-scroll-reveal">
             <ZiWeiPalaceInspector
               ziwei={ziwei}
@@ -1100,7 +1097,7 @@ export function ZiWeiGrid({
             aria-label="紫微宮位詳解抽屜"
           >
             <div
-              className="w-full sm:max-w-xl max-h-[84dvh] overflow-y-auto rounded-t-[3px] sm:rounded-[3px] surface-card text-[var(--text-main)] p-4 sm:p-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] border-t-2 sm:border-2 border-[var(--accent-gold)] animate-sheet-up"
+              className="w-full sm:max-w-xl max-h-[84dvh] overflow-y-auto rounded-t-3xl sm:rounded-xl surface-card text-[var(--text-main)] p-4 sm:p-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] border-t-2 sm:border-2 border-[var(--accent-gold)] animate-sheet-up"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="w-10 h-1 rounded-full bg-[var(--border-strong)] mx-auto mb-3 sm:hidden" />

@@ -56,7 +56,7 @@ export function BaziLuckDrilldownCard({
   return (
     <section
       id="bazi-luck-drilldown"
-      className="surface-card rounded-[3px] p-4 sm:p-6 space-y-5 border border-[var(--border-strong)]/60 scroll-mt-20"
+      className="surface-card rounded-xl p-4 sm:p-6 space-y-5 border border-[var(--border-strong)]/60 scroll-mt-20"
     >
       {/* Header */}
       <div className="flex flex-wrap items-start justify-between gap-2 pb-3 border-b border-[var(--border-subtle)]">
@@ -69,7 +69,7 @@ export function BaziLuckDrilldownCard({
             點擊任一十年大運，即時展開該步大運 10 年流年與「歲運並臨／一字雙沖／伏吟／天克地沖／自刑相刑／夫妻宮感應」警訊，再點擊流年穿透十二節氣喜忌流月。
           </p>
         </div>
-        <div className="flex items-center gap-1.5 text-[11.5px] font-semibold">
+        <div className="flex items-center gap-1.5 text-[11px] font-semibold">
           <span className="px-2.5 py-1 rounded-full pill-cinnabar">
             大運 {activeDaYun.ganZhi}
           </span>
@@ -105,7 +105,7 @@ export function BaziLuckDrilldownCard({
                   setSelectedDaYunIdx(idx);
                   setSelectedYear(null);
                 }}
-                className={`rounded-[3px] p-2.5 text-left transition-all cursor-pointer border ${
+                className={`rounded-xl p-2.5 text-left transition-all cursor-pointer border ${
                   isSelected
                     ? "surface-elevated border-[var(--accent-cinnabar)] ring-1 ring-[var(--accent-cinnabar)]/30"
                     : "surface-elevated border-[var(--border-subtle)] hover:border-[var(--accent-gold)]"
@@ -173,7 +173,7 @@ export function BaziLuckDrilldownCard({
                 key={ln.year}
                 type="button"
                 onClick={() => setSelectedYear(ln.year)}
-                className={`rounded-[3px] p-2.5 text-left transition-all cursor-pointer border space-y-1.5 ${
+                className={`rounded-xl p-2.5 text-left transition-all cursor-pointer border space-y-1.5 ${
                   isSelected
                     ? "surface-elevated border-[var(--accent-gold)] ring-1 ring-[var(--accent-gold)]/35"
                     : "surface-elevated border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
@@ -238,7 +238,7 @@ export function BaziLuckDrilldownCard({
 
       {/* Layer 3: Active LiuNian Real-Time Alerts + 12 LiuYue Grid */}
       {activeLiuNian && (
-        <div className="rounded-[3px] p-4 surface-elevated border border-[var(--border-subtle)] space-y-4">
+        <div className="rounded-xl p-4 surface-elevated border border-[var(--border-subtle)] space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[var(--border-subtle)]">
             <div className="flex items-center gap-2 flex-wrap">
               <Sparkles className="w-4 h-4 tone-gold" />
@@ -260,7 +260,7 @@ export function BaziLuckDrilldownCard({
           </div>
 
           {activeLiuNian.temporalCompositionSummary && (
-            <div className="rounded-[4px] px-3 py-2 surface-card border border-[var(--border-subtle)] text-[11.5px] leading-relaxed text-[var(--text-main)]/90">
+            <div className="rounded-lg px-3 py-2 surface-card border border-[var(--border-subtle)] text-[11.5px] leading-relaxed text-[var(--text-main)]/90">
               <span className="font-bold tone-gold">時間組合主軸：</span>
               {activeLiuNian.temporalCompositionSummary}
             </div>
@@ -272,7 +272,7 @@ export function BaziLuckDrilldownCard({
               {activeLiuNian.alerts.map((al) => (
                 <div
                   key={al.id}
-                  className={`rounded-[4px] p-3 surface-card border-l-2 space-y-1 ${
+                  className={`rounded-lg p-3 surface-card border-l-2 space-y-1 ${
                     al.level === "高壓警訊"
                       ? "border-[var(--accent-cinnabar)]"
                       : al.level === "重要變動"
@@ -305,10 +305,10 @@ export function BaziLuckDrilldownCard({
                       {al.severityTier ?? al.level}
                     </span>
                   </div>
-                  <p className="text-[11.5px] text-[var(--text-main)]/90 leading-relaxed">
+                  <p className="text-[11px] text-[var(--text-main)]/90 leading-relaxed">
                     {al.detail}
                   </p>
-                  <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
+                  <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">
                     <strong className="tone-jade">應對心法：</strong>
                     {al.advice}
                   </p>
@@ -316,7 +316,7 @@ export function BaziLuckDrilldownCard({
               ))}
             </div>
           ) : (
-            <div className="text-xs px-3 py-2 rounded-[4px] surface-card text-[var(--text-muted)] border border-[var(--border-subtle)]/70">
+            <div className="text-xs px-3 py-2 rounded-lg surface-card text-[var(--text-muted)] border border-[var(--border-subtle)]/70">
               本年與原局、大運無劇烈沖刑伏吟，氣機平順，適合依下方十二流月節氣穩步推進。
             </div>
           )}
@@ -330,10 +330,10 @@ export function BaziLuckDrilldownCard({
               {activeLiuNian.months.map((m) => (
                 <div
                   key={m.monthIndex}
-                  className="surface-card rounded-[4px] p-3 border border-[var(--border-subtle)]/80 space-y-1.5"
+                  className="surface-card rounded-lg p-3 border border-[var(--border-subtle)]/80 space-y-1.5"
                 >
                   <div className="flex items-center justify-between gap-1">
-                    <span className="text-[11.5px] font-bold text-[var(--text-main)]">
+                    <span className="text-[11px] font-bold text-[var(--text-main)]">
                       {m.lunarLabel}
                     </span>
                     <span

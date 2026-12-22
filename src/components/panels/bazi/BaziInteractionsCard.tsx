@@ -44,7 +44,7 @@ export function BaziInteractionsCard({ bazi, targetYear }: BaziInteractionsCardP
   return (
     <section
       aria-label="四柱地支互動強弱、流年生活引動與相鄰時辰對照"
-      className="surface-card rounded-[3px] p-5 sm:p-6 space-y-4"
+      className="surface-card rounded-xl p-5 sm:p-6 space-y-4"
     >
       {/* Header + 3-Tab Segmented Toggle */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-3.5 border-b border-[var(--border-subtle)]">
@@ -58,11 +58,11 @@ export function BaziInteractionsCard({ bazi, targetYear }: BaziInteractionsCardP
           </h3>
         </div>
 
-        <div className="inline-flex flex-wrap p-1 rounded-[3px] segmented-track text-xs self-start lg:self-center shrink-0 gap-1">
+        <div className="inline-flex flex-wrap p-1 rounded-xl segmented-track text-xs self-start lg:self-center shrink-0 gap-1">
           <button
             type="button"
             onClick={() => setView("interactions")}
-            className={`px-3 py-1.5 rounded-[4px] font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
+            className={`px-3 py-1.5 rounded-lg font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
               view === "interactions"
                 ? "btn-imperial"
                 : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -74,7 +74,7 @@ export function BaziInteractionsCard({ bazi, targetYear }: BaziInteractionsCardP
           <button
             type="button"
             onClick={() => setView("transit")}
-            className={`px-3 py-1.5 rounded-[4px] font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
+            className={`px-3 py-1.5 rounded-lg font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
               view === "transit"
                 ? "btn-imperial"
                 : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -86,7 +86,7 @@ export function BaziInteractionsCard({ bazi, targetYear }: BaziInteractionsCardP
           <button
             type="button"
             onClick={() => setView("shichen")}
-            className={`px-3 py-1.5 rounded-[4px] font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
+            className={`px-3 py-1.5 rounded-lg font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
               view === "shichen"
                 ? "btn-imperial"
                 : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -99,7 +99,7 @@ export function BaziInteractionsCard({ bazi, targetYear }: BaziInteractionsCardP
       </div>
 
       {/* Plain-Language Quick Reading Guide */}
-      <div className="reading-well rounded-[3px] px-3.5 py-2.5 border border-[var(--border-subtle)] text-[12px] leading-[1.75] text-[var(--text-secondary)]">
+      <div className="reading-well rounded-xl px-3.5 py-2.5 border border-[var(--border-subtle)] text-[12px] leading-[1.75] text-[var(--text-secondary)]">
         <strong className="font-serif-editorial font-semibold text-[var(--text-main)] mr-1.5">
           白話怎麼看：
         </strong>
@@ -114,10 +114,10 @@ export function BaziInteractionsCard({ bazi, targetYear }: BaziInteractionsCardP
       {view === "interactions" && (
         <div className="space-y-4">
           {/* 3-Tier Conflict Severity Summary Strip */}
-          <div className="rounded-[3px] surface-elevated border border-[var(--border-subtle)] p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div className="rounded-xl surface-elevated border border-[var(--border-subtle)] p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
             <div className="space-y-0.5">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-[11.5px] font-bold tone-brand inline-flex items-center gap-1">
+                <span className="text-[11px] font-bold tone-brand inline-flex items-center gap-1">
                   <ShieldAlert className="w-3.5 h-3.5" />
                   原局互動強度總覽
                 </span>
@@ -137,22 +137,22 @@ export function BaziInteractionsCard({ bazi, targetYear }: BaziInteractionsCardP
                 {report.severitySummary.headline}
               </p>
             </div>
-            <div className="flex items-center gap-2 text-[11.5px] font-mono shrink-0">
+            <div className="flex items-center gap-2 text-[11px] font-mono shrink-0">
               <span
                 title="輕微摩擦・有緩衝，日常多半只是小插曲"
-                className="px-2 py-1 rounded-[4px] bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-secondary)]"
+                className="px-2 py-1 rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-secondary)]"
               >
                 微幅波動 {report.severitySummary.level1Count}
               </span>
               <span
                 title="中度變動・留好緩衝，生活裡會有感需要微調"
-                className="px-2 py-1 rounded-[4px] bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-secondary)]"
+                className="px-2 py-1 rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-secondary)]"
               >
                 變動提醒 {report.severitySummary.level2Count}
               </span>
               <span
                 title="高度變動・提前備案，適合主動取捨的關鍵課題"
-                className="px-2 py-1 rounded-[4px] bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-main)] font-bold"
+                className="px-2 py-1 rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-main)] font-bold"
               >
                 轉折高峰 {report.severitySummary.level3Count}
               </span>
@@ -165,8 +165,8 @@ export function BaziInteractionsCard({ bazi, targetYear }: BaziInteractionsCardP
 
           {/* Same-Pillar Convergence & Clash (同柱合沖並見) */}
           {report.samePillarDuals.length > 0 && (
-            <div className="rounded-[3px] bg-[var(--accent-gold-bg)]/45 border border-[var(--accent-gold)]/35 p-4 space-y-1.5">
-              <div className="text-[11.5px] font-bold tracking-[0.1em] tone-gold flex items-center gap-1.5">
+            <div className="rounded-xl bg-[var(--accent-gold-bg)]/45 border border-[var(--accent-gold)]/35 p-4 space-y-1.5">
+              <div className="text-[11px] font-bold tracking-[0.1em] tone-gold flex items-center gap-1.5">
                 <Scale className="w-3.5 h-3.5" />
                 《子平真詮》同柱合沖並見深度提示
               </div>
@@ -181,7 +181,7 @@ export function BaziInteractionsCard({ bazi, targetYear }: BaziInteractionsCardP
           {/* 2-Column Split: Harmonies vs Tensions */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {/* Harmonies */}
-            <div className="reading-well rounded-[3px] p-4 space-y-2.5">
+            <div className="reading-well rounded-xl p-4 space-y-2.5">
               <div className="flex items-center justify-between pb-2 border-b border-[var(--border-subtle)]">
                 <span className="text-xs font-bold tone-jade flex items-center gap-1.5">
                   <Sparkles className="w-3.5 h-3.5" />
@@ -201,7 +201,7 @@ export function BaziInteractionsCard({ bazi, targetYear }: BaziInteractionsCardP
                   {report.harmonies.map((item, idx) => (
                     <div
                       key={idx}
-                      className="rounded-[4px] bg-[var(--bg-card)] border border-[var(--border-subtle)] p-3 space-y-1"
+                      className="rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)] p-3 space-y-1"
                     >
                       <div className="flex items-center justify-between gap-2 flex-wrap">
                         <span className="font-serif-editorial font-bold text-xs text-[var(--text-main)]">
@@ -209,7 +209,7 @@ export function BaziInteractionsCard({ bazi, targetYear }: BaziInteractionsCardP
                         </span>
                         <span className="tag-slip pill-jade text-[11.5px]">{item.kind}</span>
                       </div>
-                      <div className="text-[11.5px] font-medium tone-gold">{item.lifeDomain}</div>
+                      <div className="text-[11px] font-medium tone-gold">{item.lifeDomain}</div>
                       <p className="text-[11.5px] text-[var(--text-secondary)] leading-[1.72]">
                         {item.plainInsight}
                       </p>
@@ -220,7 +220,7 @@ export function BaziInteractionsCard({ bazi, targetYear }: BaziInteractionsCardP
             </div>
 
             {/* Tensions with 3-Tier Severity Badges */}
-            <div className="reading-well rounded-[3px] p-4 space-y-2.5">
+            <div className="reading-well rounded-xl p-4 space-y-2.5">
               <div className="flex items-center justify-between pb-2 border-b border-[var(--border-subtle)]">
                 <span className="text-xs font-bold tone-cinnabar flex items-center gap-1.5">
                   <Scale className="w-3.5 h-3.5" />
@@ -240,7 +240,7 @@ export function BaziInteractionsCard({ bazi, targetYear }: BaziInteractionsCardP
                   {report.tensions.map((item, idx) => (
                     <div
                       key={idx}
-                      className="rounded-[4px] bg-[var(--bg-card)] border border-[var(--border-subtle)] p-3 space-y-1.5"
+                      className="rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)] p-3 space-y-1.5"
                     >
                       <div className="flex items-center justify-between gap-2 flex-wrap">
                         <span className="font-serif-editorial font-bold text-xs text-[var(--text-main)]">
@@ -263,7 +263,7 @@ export function BaziInteractionsCard({ bazi, targetYear }: BaziInteractionsCardP
                           )}
                         </div>
                       </div>
-                      <div className="text-[11.5px] font-medium tone-gold">{item.lifeDomain}</div>
+                      <div className="text-[11px] font-medium tone-gold">{item.lifeDomain}</div>
                       <p className="text-[11.5px] text-[var(--text-secondary)] leading-[1.72]">
                         {item.plainInsight}
                       </p>
@@ -284,7 +284,7 @@ export function BaziInteractionsCard({ bazi, targetYear }: BaziInteractionsCardP
       {/* VIEW 2: Isolated Query-Filtered Transit × Natal Pillar-by-Pillar Matrix (+rel.) */}
       {view === "transit" && (
         <div className="space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-[3px] surface-elevated border border-[var(--border-subtle)] p-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl surface-elevated border border-[var(--border-subtle)] p-4">
             <div className="space-y-1">
               <div className="flex items-center gap-2 flex-wrap">
                 <span className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
@@ -310,7 +310,7 @@ export function BaziInteractionsCard({ bazi, targetYear }: BaziInteractionsCardP
               </p>
             </div>
 
-            <div className="inline-flex rounded-[4px] p-0.5 bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[11.5px] shrink-0 self-start sm:self-center">
+            <div className="inline-flex rounded-lg p-0.5 bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[11px] shrink-0 self-start sm:self-center">
               {[baseYear, baseYear + 1].map((yr) => (
                 <button
                   key={yr}
@@ -337,7 +337,7 @@ export function BaziInteractionsCard({ bazi, targetYear }: BaziInteractionsCardP
               return (
                 <div
                   key={slot.pillarLabel}
-                  className={`rounded-[3px] p-3.5 border space-y-2 ${
+                  className={`rounded-xl p-3.5 border space-y-2 ${
                     isHighTension
                       ? "border-[var(--accent-cinnabar)]/45 bg-[var(--bg-card)]"
                       : hasRel
@@ -345,7 +345,7 @@ export function BaziInteractionsCard({ bazi, targetYear }: BaziInteractionsCardP
                         : "border-[var(--border-subtle)] surface-elevated"
                   }`}
                 >
-                  <div className="flex items-center justify-between text-[11.5px]">
+                  <div className="flex items-center justify-between text-[11px]">
                     <span className="font-bold text-[var(--text-muted)]">{slot.pillarLabel}</span>
                     <span className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
                       {slot.pillarGanZhi}
@@ -370,7 +370,7 @@ export function BaziInteractionsCard({ bazi, targetYear }: BaziInteractionsCardP
                         ))}
                       </div>
                     ) : (
-                      <span className="text-[11.5px] font-mono text-[var(--text-muted)]">
+                      <span className="text-[11px] font-mono text-[var(--text-muted)]">
                         平順無干擾
                       </span>
                     )}
@@ -395,7 +395,7 @@ export function BaziInteractionsCard({ bazi, targetYear }: BaziInteractionsCardP
               return (
                 <div
                   key={item.offset}
-                  className={`rounded-[3px] p-4 space-y-2.5 border ${
+                  className={`rounded-xl p-4 space-y-2.5 border ${
                     isCurrent
                       ? "border-[var(--accent-brand)] bg-[var(--accent-brand-bg)]/40"
                       : "surface-elevated border-[var(--border-subtle)]"
@@ -411,7 +411,7 @@ export function BaziInteractionsCard({ bazi, targetYear }: BaziInteractionsCardP
                     >
                       {item.label}
                     </span>
-                    <span className="font-mono text-[11.5px] text-[var(--text-muted)]">
+                    <span className="font-mono text-[11px] text-[var(--text-muted)]">
                       {item.shichenName} {item.timeRange}
                     </span>
                   </div>
