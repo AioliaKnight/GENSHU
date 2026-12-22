@@ -181,14 +181,14 @@ export function AuspiciousTimingPage({
         eyebrow="05 · PERSONALIZED AUSPICIOUS TIMING"
         sealLabel="卷十五・專屬擇吉"
         title="個人化專屬擇吉・黃曆喜用加權"
-        subtitle="依你的八字喜忌與黃曆，挑簽約、上線與出行吉日。"
+        subtitle="結合本命八字喜忌與老黃曆建除十二神，篩選專屬簽約、上線與出行吉日。"
         icon={<Calendar className="w-4 h-4 tone-gold" />}
         actions={
           <InfoExplainer
             compact
             label="擇吉要訣"
             title="個人化擇日擇時計算原則"
-            summary="黃曆是通用指標；這裡再疊加你的喜用與忌神，挑對你順風的日期與時段。"
+            summary="傳統通書黃曆為大眾通用指標；本工坊進一步疊加你個人的八字喜用五行與忌神，篩出對你本人最順風的行動日期與三個黃金時段。"
             details={[
               "若當日干支五行落入你的喜用神且逢建除吉星（如成日、開日、滿日、定日），綜合評分會顯著提升為「上吉日」。",
               "「宜低調」不代表諸事不宜，而是建議將重要談判、簽約或高風險決策改期，當日適合內部整理、盤點與靜心規劃。",
@@ -197,15 +197,23 @@ export function AuspiciousTimingPage({
           />
         }
         tags={
-          <span className="text-[11.5px] text-[var(--text-muted)]">
-            日主 {data.bazi.dayMaster.gan}（{data.bazi.dayMaster.element}）· 喜用 {xiYong.join("、")} · 宜避 {jiShen.join("、")}
-          </span>
+          <>
+            <span className="tier-tag-static pill-gold font-semibold">
+              日主：{data.bazi.dayMaster.gan}（{data.bazi.dayMaster.element} · {data.bazi.dayMaster.strengthLabel}）
+            </span>
+            <span className="tier-tag-static pill-jade font-semibold">
+              本命喜用：{xiYong.join("、")}
+            </span>
+            <span className="tier-tag-static pill-cinnabar font-semibold">
+              宜避忌神：{jiShen.join("、")}
+            </span>
+          </>
         }
       >
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div className="flex flex-wrap items-end gap-3">
             <label className="space-y-1">
-              <span className="block text-[11.5px] font-semibold text-[var(--text-muted)]">起始日期</span>
+              <span className="block text-[11px] font-semibold text-[var(--text-muted)]">起始日期</span>
               <input
                 type="date"
                 value={startDate}
@@ -215,13 +223,13 @@ export function AuspiciousTimingPage({
                     setSelectedAlmanacDate(e.target.value);
                   }
                 }}
-                className="mingli-field px-3 py-1.5 rounded-[4px] text-xs font-medium"
+                className="mingli-field px-3 py-1.5 rounded-lg text-xs font-medium"
               />
             </label>
 
             <div className="space-y-1">
-              <span className="block text-[11.5px] font-semibold text-[var(--text-muted)]">排算區間</span>
-              <div className="segmented-track inline-flex rounded-[4px] p-0.5 text-xs">
+              <span className="block text-[11px] font-semibold text-[var(--text-muted)]">排算區間</span>
+              <div className="segmented-track inline-flex rounded-lg p-0.5 text-xs">
                 {([7, 14, 30] as const).map((n) => (
                   <button
                     key={n}
@@ -244,7 +252,7 @@ export function AuspiciousTimingPage({
             <button
               type="button"
               onClick={handleResetToday}
-              className="px-3 py-1.5 rounded-[4px] surface-elevated text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-main)] cursor-pointer transition-colors"
+              className="px-3 py-1.5 rounded-lg surface-elevated text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-main)] cursor-pointer transition-colors"
             >
               回到今日
             </button>
@@ -252,7 +260,7 @@ export function AuspiciousTimingPage({
               type="button"
               onClick={() => fetchTiming(startDate, daysCount)}
               disabled={loading}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[4px] btn-imperial text-xs font-bold cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg btn-imperial text-xs font-bold cursor-pointer disabled:opacity-50"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`} />
               {loading ? "排算中..." : "重新排算"}
@@ -263,14 +271,14 @@ export function AuspiciousTimingPage({
 
       <div ref={almanacRef} className="space-y-2 scroll-mt-20">
         {selectedAlmanacDate !== startDate && (
-          <div className="flex items-center justify-between gap-2 px-3.5 py-2 rounded-[3px] surface-elevated border border-[var(--accent-gold)]/35 text-xs">
+          <div className="flex items-center justify-between gap-2 px-3.5 py-2 rounded-xl surface-elevated border border-[var(--accent-gold)]/35 text-xs">
             <span className="text-[var(--text-secondary)]">
               目前深度黃曆正同步檢視你點選的日期：<strong className="tone-gold font-mono">{selectedAlmanacDate}</strong>
             </span>
             <button
               type="button"
               onClick={() => setSelectedAlmanacDate(startDate)}
-              className="px-2.5 py-1 rounded-[4px] surface-card text-[11.5px] font-semibold text-[var(--text-main)] hover:tone-gold transition-colors cursor-pointer shrink-0"
+              className="px-2.5 py-1 rounded-lg surface-card text-[11px] font-semibold text-[var(--text-main)] hover:tone-gold transition-colors cursor-pointer shrink-0"
             >
               切回起始日（{startDate}）
             </button>
@@ -283,7 +291,7 @@ export function AuspiciousTimingPage({
         tier={tier}
         feature="compat_and_timing"
         title="解鎖「個人化專屬擇吉」與 14 日行動窗口"
-        description="把你的喜用與忌神疊加黃曆宜忌，挑未來 7–14 天適合簽約、發表、求財與出行的日子與吉時。"
+        description="將你的八字喜用神與忌神權重疊加至傳統黃曆建除十二神與宜忌，精準挑出未來 7 至 14 天最適合簽約、發表、求財與出行的黃金日與每日 3 個專屬吉時。"
         bullets={[
           "依你專屬喜用神（" + xiYong.join("、") + "）加權計算每日個人吉凶分與評級",
           "支援自選起始日期、7 日／14 日區間與五大實戰場景（簽約、開市、出行等）篩選",
@@ -293,12 +301,12 @@ export function AuspiciousTimingPage({
       >
         <div className="space-y-5">
           {errorMsg && (
-            <div className="editorial-callout callout-cinnabar rounded-[3px] p-4 flex items-center justify-between gap-3 text-xs">
+            <div className="editorial-callout callout-cinnabar rounded-xl p-4 flex items-center justify-between gap-3 text-xs">
               <span>{errorMsg}</span>
               <button
                 type="button"
                 onClick={() => fetchTiming(startDate, daysCount)}
-                className="px-3 py-1 rounded-[4px] surface-card font-semibold cursor-pointer"
+                className="px-3 py-1 rounded-lg surface-card font-semibold cursor-pointer"
               >
                 重試
               </button>
@@ -308,7 +316,7 @@ export function AuspiciousTimingPage({
           {loading && !timingDays && (
             <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5">
               {Array.from({ length: 6 }).map((_, idx) => (
-                <div key={idx} className="surface-card rounded-[3px] p-4 h-44 skeleton-shimmer" />
+                <div key={idx} className="surface-card rounded-xl p-4 h-44 skeleton-shimmer" />
               ))}
             </div>
           )}
@@ -316,7 +324,7 @@ export function AuspiciousTimingPage({
           {bestDay && (
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
               {/* Best Day Spotlight */}
-              <div className="lg:col-span-8 antique-frame archival-corner-frame rounded-[3px] p-4 sm:p-5 space-y-3">
+              <div className="lg:col-span-8 antique-frame archival-corner-frame rounded-xl p-4 sm:p-5 space-y-3">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="space-y-1">
                     <div className="editorial-eyebrow flex items-center gap-1.5">
@@ -327,7 +335,7 @@ export function AuspiciousTimingPage({
                       <span>
                         {bestDay.date}（{bestDay.weekday}）
                       </span>
-                      <span className={`px-2 py-0.5 rounded-md text-[11.5px] font-bold ${getTagBadgeClass(bestDay.personalTag)}`}>
+                      <span className={`px-2 py-0.5 rounded-md text-[11px] font-bold ${getTagBadgeClass(bestDay.personalTag)}`}>
                         {bestDay.personalTag}
                       </span>
                     </h4>
@@ -346,14 +354,14 @@ export function AuspiciousTimingPage({
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-                  <div className="reading-well rounded-[4px] p-3 space-y-1">
-                    <div className="tone-jade font-bold text-[11.5px]">當日所宜</div>
+                  <div className="reading-well rounded-lg p-3 space-y-1">
+                    <div className="tone-jade font-bold text-[11px]">當日所宜</div>
                     <p className="leading-relaxed text-[var(--text-secondary)]">
                       {bestDay.yi.join("、") || "平常行事、穩健推進"}
                     </p>
                   </div>
-                  <div className="reading-well rounded-[4px] p-3 space-y-1">
-                    <div className="tone-cinnabar font-bold text-[11.5px]">當日所忌</div>
+                  <div className="reading-well rounded-lg p-3 space-y-1">
+                    <div className="tone-cinnabar font-bold text-[11px]">當日所忌</div>
                     <p className="leading-relaxed text-[var(--text-secondary)]">
                       {bestDay.ji.join("、") || "無重大禁忌"}
                     </p>
@@ -367,7 +375,7 @@ export function AuspiciousTimingPage({
                       專屬行動吉時：
                     </span>
                     {bestDay.bestHours.map((hr) => (
-                      <span key={hr} className="px-2.5 py-0.5 rounded-md pill-gold font-semibold text-[11.5px]">
+                      <span key={hr} className="px-2.5 py-0.5 rounded-md pill-gold font-semibold text-[11px]">
                         {hr}
                       </span>
                     ))}
@@ -375,7 +383,7 @@ export function AuspiciousTimingPage({
                   <button
                     type="button"
                     onClick={() => handleInspectAlmanacDay(bestDay.date, true)}
-                    className={`px-3 py-1.5 rounded-[4px] text-[11.5px] font-semibold transition-colors cursor-pointer shrink-0 ${
+                    className={`px-3 py-1.5 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer shrink-0 ${
                       selectedAlmanacDate === bestDay.date
                         ? "pill-gold"
                         : "surface-elevated text-[var(--text-secondary)] hover:text-[var(--text-main)]"
@@ -387,7 +395,7 @@ export function AuspiciousTimingPage({
               </div>
 
               {/* Distribution Summary */}
-              <div className="lg:col-span-4 surface-card rounded-[3px] p-4 sm:p-5 flex flex-col justify-between gap-3">
+              <div className="lg:col-span-4 surface-card rounded-xl p-4 sm:p-5 flex flex-col justify-between gap-3">
                 <div className="space-y-1">
                   <div className="editorial-eyebrow flex items-center gap-1.5">
                     <Sun className="w-3.5 h-3.5 tone-gold" />
@@ -398,24 +406,24 @@ export function AuspiciousTimingPage({
                   </h5>
                 </div>
                 <div className="grid grid-cols-2 gap-2.5 text-xs">
-                  <div className="surface-elevated rounded-[4px] p-2.5">
-                    <div className="text-[11.5px] text-[var(--text-muted)]">上吉日</div>
+                  <div className="surface-elevated rounded-lg p-2.5">
+                    <div className="text-[11px] text-[var(--text-muted)]">上吉日</div>
                     <div className="font-serif-editorial text-xl font-bold tone-jade mt-0.5">{stats.top} 天</div>
                   </div>
-                  <div className="surface-elevated rounded-[4px] p-2.5">
-                    <div className="text-[11.5px] text-[var(--text-muted)]">順遂日</div>
+                  <div className="surface-elevated rounded-lg p-2.5">
+                    <div className="text-[11px] text-[var(--text-muted)]">順遂日</div>
                     <div className="font-serif-editorial text-xl font-bold tone-gold mt-0.5">{stats.good} 天</div>
                   </div>
-                  <div className="surface-elevated rounded-[4px] p-2.5">
-                    <div className="text-[11.5px] text-[var(--text-muted)]">平穩日</div>
+                  <div className="surface-elevated rounded-lg p-2.5">
+                    <div className="text-[11px] text-[var(--text-muted)]">平穩日</div>
                     <div className="font-serif-editorial text-xl font-bold tone-indigo mt-0.5">{stats.steady} 天</div>
                   </div>
-                  <div className="surface-elevated rounded-[4px] p-2.5">
-                    <div className="text-[11.5px] text-[var(--text-muted)]">宜低調</div>
+                  <div className="surface-elevated rounded-lg p-2.5">
+                    <div className="text-[11px] text-[var(--text-muted)]">宜低調</div>
                     <div className="font-serif-editorial text-xl font-bold tone-cinnabar mt-0.5">{stats.low} 天</div>
                   </div>
                 </div>
-                <p className="text-[11.5px] leading-relaxed text-[var(--text-muted)]">
+                <p className="text-[11px] leading-relaxed text-[var(--text-muted)]">
                   重要簽約、發表與對外談判建議優先排在「上吉日／順遂日」的專屬吉時；「宜低調」日則適合盤點與沉澱。
                 </p>
               </div>
@@ -424,9 +432,9 @@ export function AuspiciousTimingPage({
 
           {/* Scene Filter Strip */}
           {timingDays && timingDays.length > 0 && (
-            <div className="surface-card rounded-[3px] p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+            <div className="surface-card rounded-xl p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap items-center gap-1.5 w-full sm:w-auto">
-                <span className="inline-flex items-center gap-1 text-[11.5px] font-semibold text-[var(--text-muted)] mr-1">
+                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--text-muted)] mr-1">
                   <Filter className="w-3.5 h-3.5" />
                   場景篩選
                 </span>
@@ -438,7 +446,7 @@ export function AuspiciousTimingPage({
                       key={opt.id}
                       type="button"
                       onClick={() => setFilterId(opt.id)}
-                      className={`inline-flex items-center gap-1.5 min-h-[38px] px-3 py-1 rounded-[4px] text-xs font-semibold shrink-0 whitespace-nowrap touch-manipulation transition-colors cursor-pointer ${
+                      className={`inline-flex items-center gap-1.5 min-h-[38px] px-3 py-1 rounded-lg text-xs font-semibold shrink-0 whitespace-nowrap touch-manipulation transition-colors cursor-pointer ${
                         active
                           ? "pill-gold"
                           : "surface-elevated text-[var(--text-secondary)] hover:text-[var(--text-main)]"
@@ -450,7 +458,7 @@ export function AuspiciousTimingPage({
                   );
                 })}
               </div>
-              <span className="text-[11.5px] text-[var(--text-muted)]">
+              <span className="text-[11px] text-[var(--text-muted)]">
                 顯示 <strong className="text-[var(--text-main)]">{filteredDays.length}</strong> / {timingDays.length} 日
               </span>
             </div>
@@ -472,7 +480,7 @@ export function AuspiciousTimingPage({
                       isTop ? "antique-frame" : "surface-card"
                     } ${
                       isSelectedAlmanac ? "ring-2 ring-[var(--accent-gold)]/70" : "hover:border-[var(--accent-gold)]/45"
-                    } rounded-[3px] p-4 flex flex-col justify-between gap-3 text-xs transition-all cursor-pointer`}
+                    } rounded-xl p-4 flex flex-col justify-between gap-3 text-xs transition-all cursor-pointer`}
                   >
                     <div className="space-y-2.5">
                       <div className="flex items-start justify-between gap-2">
@@ -486,7 +494,7 @@ export function AuspiciousTimingPage({
                               </span>
                             )}
                           </div>
-                          <div className="text-[11.5px] text-[var(--text-muted)] mt-0.5">
+                          <div className="text-[11px] text-[var(--text-muted)] mt-0.5">
                             農曆 {d.lunarDate} ｜ {d.dayGanZhi}({d.dayElement}) · {d.jianChu}
                           </div>
                         </div>
@@ -561,7 +569,7 @@ export function AuspiciousTimingPage({
           )}
 
           {timingDays && filteredDays.length === 0 && (
-            <div className="surface-card rounded-[3px] p-6 text-center space-y-2.5">
+            <div className="surface-card rounded-xl p-6 text-center space-y-2.5">
               <p className="text-sm font-semibold text-[var(--text-main)]">
                 此區間內暫無完全符合此場景的日期
               </p>
@@ -573,7 +581,7 @@ export function AuspiciousTimingPage({
                   <button
                     type="button"
                     onClick={() => setDaysCount(14)}
-                    className="px-3.5 py-1.5 rounded-[4px] btn-imperial text-xs font-bold cursor-pointer"
+                    className="px-3.5 py-1.5 rounded-lg btn-imperial text-xs font-bold cursor-pointer"
                   >
                     切換至未來 14 日
                   </button>
@@ -581,7 +589,7 @@ export function AuspiciousTimingPage({
                 <button
                   type="button"
                   onClick={() => setFilterId("all")}
-                  className="px-3.5 py-1.5 rounded-[4px] surface-elevated text-xs font-semibold cursor-pointer"
+                  className="px-3.5 py-1.5 rounded-lg surface-elevated text-xs font-semibold cursor-pointer"
                 >
                   顯示全部日期
                 </button>

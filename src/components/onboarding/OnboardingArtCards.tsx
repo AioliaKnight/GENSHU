@@ -250,7 +250,7 @@ export function OnboardingArtCards({
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={prefersReduced ? undefined : { opacity: 0, y: -10, scale: 0.985 }}
         transition={{ duration: 0.42, ease: SONG_EASE }}
-        className="relative antique-frame ritual-corner-frame rounded-[3px] overflow-hidden bg-[var(--bg-card)]"
+        className="relative antique-frame ritual-corner-frame rounded-2xl overflow-hidden bg-[var(--bg-card)]"
       >
         <SongCornerMarks size="sm" className="z-20" />
         {/* Top Celadon Editorial Hairline Sweep */}
@@ -505,7 +505,7 @@ export function OnboardingArtCards({
                         delay: prefersReduced ? 0 : 0.32 + idx * 0.05,
                         ease: SONG_EASE,
                       }}
-                      className="text-[11.5px] px-2.5 py-1 rounded-[4px] surface-elevated border border-[var(--border-subtle)] text-[var(--text-secondary)] font-medium"
+                      className="text-[11.5px] px-2.5 py-1 rounded-lg surface-elevated border border-[var(--border-subtle)] text-[var(--text-secondary)] font-medium"
                     >
                       {kw}
                     </m.span>

@@ -369,19 +369,19 @@ export function MindSettlingRitualModal({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={prefersReduced ? undefined : { opacity: 0, scale: 0.96, y: 8 }}
             transition={{ duration: 0.28, ease: SONG_EASE }}
-            className="relative w-full max-w-md rounded-[3px] surface-card border border-[var(--border-strong)] p-5 sm:p-6 space-y-4 overflow-hidden"
+            className="relative w-full max-w-md rounded-2xl surface-card border border-[var(--border-strong)] p-5 sm:p-6 space-y-4 overflow-hidden"
           >
             {/* Header */}
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2 min-w-0">
-                <span className="w-8 h-8 rounded-[3px] pill-cinnabar border border-[var(--accent-cinnabar)]/40 flex items-center justify-center shrink-0">
+                <span className="w-8 h-8 rounded-xl pill-cinnabar border border-[var(--accent-cinnabar)]/40 flex items-center justify-center shrink-0">
                   <Wind className="w-4 h-4" />
                 </span>
                 <div className="min-w-0">
                   <h2 className="font-serif-editorial text-base font-bold text-[var(--text-main)] leading-tight">
                     書房定心儀式
                   </h2>
-                  <p className="text-[11.5px] text-[var(--text-muted)]">
+                  <p className="text-[11px] text-[var(--text-muted)]">
                     {streakCount > 0 ? `已連續定心 ${streakCount} 天` : "用幾十秒把心神帶回當下"}
                   </p>
                 </div>
@@ -393,7 +393,7 @@ export function MindSettlingRitualModal({
                   onClick={() => setSoundEnabled((v) => !v)}
                   aria-label={soundEnabled ? "關閉清音" : "開啟清音"}
                   title={soundEnabled ? "清音已開啟" : "目前靜音"}
-                  className="w-8 h-8 rounded-[4px] surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-main)] cursor-pointer transition-colors"
+                  className="w-8 h-8 rounded-lg surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-main)] cursor-pointer transition-colors"
                 >
                   {soundEnabled ? <Volume2 className="w-3.5 h-3.5 tone-brand" /> : <VolumeX className="w-3.5 h-3.5" />}
                 </button>
@@ -401,7 +401,7 @@ export function MindSettlingRitualModal({
                   type="button"
                   onClick={onClose}
                   aria-label="關閉定心視窗"
-                  className="w-8 h-8 rounded-[4px] surface-elevated border border-[var(--border-subtle)] hover:border-[var(--border-strong)] flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-main)] cursor-pointer transition-colors"
+                  className="w-8 h-8 rounded-lg surface-elevated border border-[var(--border-subtle)] hover:border-[var(--border-strong)] flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-main)] cursor-pointer transition-colors"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -409,7 +409,7 @@ export function MindSettlingRitualModal({
             </div>
 
             {/* Mode Selector Pills */}
-            <div className="grid grid-cols-3 gap-1.5 p-1 rounded-[3px] surface-elevated border border-[var(--border-subtle)]">
+            <div className="grid grid-cols-3 gap-1.5 p-1 rounded-xl surface-elevated border border-[var(--border-subtle)]">
               {(
                 [
                   { id: "quick-breath", label: "三息定心", sub: "30 秒呼吸" },
@@ -423,7 +423,7 @@ export function MindSettlingRitualModal({
                     key={item.id}
                     type="button"
                     onClick={() => switchMode(item.id)}
-                    className={`rounded-[4px] px-2 py-2 text-center transition-colors cursor-pointer ${
+                    className={`rounded-lg px-2 py-2 text-center transition-colors cursor-pointer ${
                       active
                         ? "bg-[var(--accent-brand)] text-white font-bold"
                         : "text-[var(--text-secondary)] hover:text-[var(--text-main)]"
@@ -543,7 +543,7 @@ export function MindSettlingRitualModal({
                     initial={prefersReduced ? false : { scale: 1.7, rotate: -10, opacity: 0 }}
                     animate={{ scale: 1, rotate: 0, opacity: 1 }}
                     transition={{ type: "spring", stiffness: 280, damping: 18 }}
-                    className="relative z-10 w-28 h-28 rounded-[3px] pill-cinnabar border-2 border-[var(--accent-cinnabar)] flex flex-col items-center justify-center gap-0.5"
+                    className="relative z-10 w-28 h-28 rounded-2xl pill-cinnabar border-2 border-[var(--accent-cinnabar)] flex flex-col items-center justify-center gap-0.5"
                   >
                     <img
                       src="/mascot/emblems/cinnabar-seal-hanko.svg"
@@ -565,7 +565,7 @@ export function MindSettlingRitualModal({
                       src="/mascot/emblems/wooden-fish-celadon.svg"
                       alt="青瓷靜心木魚"
                       className="w-12 h-12 object-contain pointer-events-none select-none" loading="lazy" decoding="async" />
-                    <span className="text-[11.5px] font-mono tone-brand font-bold">
+                    <span className="text-[11px] font-mono tone-brand font-bold">
                       {tapCount} / {WOODEN_FISH_WORDS.length} 響
                     </span>
                     <span className="text-[11.5px] text-[var(--text-muted)]">輕敲定心</span>
@@ -575,7 +575,7 @@ export function MindSettlingRitualModal({
                     type="button"
                     whileTap={prefersReduced ? undefined : { scale: 0.94 }}
                     onClick={handleStartBreathing}
-                    className="relative z-10 w-32 h-32 rounded-[4px] btn-imperial flex flex-col items-center justify-center gap-1 cursor-pointer select-none"
+                    className="relative z-10 w-32 h-32 rounded-full btn-imperial flex flex-col items-center justify-center gap-1 cursor-pointer select-none"
                   >
                     <Sparkles className="w-5 h-5" />
                     <span className="font-serif-editorial text-sm font-bold tracking-wider">
@@ -607,7 +607,7 @@ export function MindSettlingRitualModal({
             </div>
 
             {/* Companion Presence Strip */}
-            <div className="flex items-center gap-3 rounded-[3px] surface-elevated border border-[var(--border-subtle)] px-3.5 py-2.5">
+            <div className="flex items-center gap-3 rounded-xl surface-elevated border border-[var(--border-subtle)] px-3.5 py-2.5">
               <m.img
                 key={companionPoseSrc}
                 src={companionPoseSrc}
@@ -633,7 +633,7 @@ export function MindSettlingRitualModal({
                 className="w-14 h-14 object-contain shrink-0 select-none pointer-events-none"
               />
               <div className="min-w-0 flex-1 space-y-0.5">
-                <div className="flex items-center gap-1.5 text-[11.5px]">
+                <div className="flex items-center gap-1.5 text-[11px]">
                   <span className="font-serif-editorial font-bold tone-brand">
                     {companion.nameZh}
                   </span>
@@ -662,7 +662,7 @@ export function MindSettlingRitualModal({
                     <button
                       type="button"
                       onClick={resetRitual}
-                      className="px-2.5 py-2 rounded-[3px] surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-main)] inline-flex items-center gap-1 cursor-pointer transition-colors"
+                      className="px-2.5 py-2 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-main)] inline-flex items-center gap-1 cursor-pointer transition-colors"
                     >
                       <RotateCcw className="w-3.5 h-3.5" />
                       <span>再靜心</span>
@@ -674,7 +674,7 @@ export function MindSettlingRitualModal({
                           onClose();
                           onOpenAchievements();
                         }}
-                        className="px-2.5 py-2 rounded-[3px] pill-gold border border-[var(--accent-gold)]/55 text-xs font-semibold inline-flex items-center gap-1 cursor-pointer transition-colors"
+                        className="px-2.5 py-2 rounded-xl pill-gold border border-[var(--accent-gold)]/55 text-xs font-semibold inline-flex items-center gap-1 cursor-pointer transition-colors"
                       >
                         <Award className="w-3.5 h-3.5" />
                         <span>看打卡與成就</span>
@@ -684,7 +684,7 @@ export function MindSettlingRitualModal({
                   <button
                     type="button"
                     onClick={onClose}
-                    className="px-3.5 py-2 rounded-[3px] btn-imperial text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                    className="px-3.5 py-2 rounded-xl btn-imperial text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
                   >
                     <Flame className="w-3.5 h-3.5" />
                     <span>帶著平靜出發</span>
@@ -695,16 +695,16 @@ export function MindSettlingRitualModal({
                   <button
                     type="button"
                     onClick={resetRitual}
-                    className="px-3 py-2 rounded-[3px] surface-elevated border border-[var(--border-subtle)] text-xs text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer transition-colors"
+                    className="px-3 py-2 rounded-xl surface-elevated border border-[var(--border-subtle)] text-xs text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer transition-colors"
                   >
                     重新開始
                   </button>
-                  <span className="text-[11.5px] text-[var(--text-muted)]">
+                  <span className="text-[11px] text-[var(--text-muted)]">
                     完成後將自動蓋上今日硃砂定心印
                   </span>
                 </>
               ) : (
-                <div className="w-full flex items-center justify-between text-[11.5px] text-[var(--text-muted)]">
+                <div className="w-full flex items-center justify-between text-[11px] text-[var(--text-muted)]">
                   <span>{sealedToday ? "今日已落印（可隨時重複練習）" : "完成儀式即獲得今日定心印與默契值"}</span>
                   <button
                     type="button"

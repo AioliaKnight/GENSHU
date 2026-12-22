@@ -105,14 +105,14 @@ export function CompatTimingPage({
         eyebrow="05 · THREE-SYSTEM COMPATIBILITY"
         sealLabel="卷十六・雙人合盤"
         title="三脈雙人深度合盤"
-        subtitle="八字、紫微、西洋比較盤三個角度，看伴侶與合夥默契。"
+        subtitle="八字五行互補 × 紫微四化互飛 × 西洋比較盤，三鏡頭檢視伴侶與合夥默契。"
         icon={<HeartHandshake className="w-4 h-4 tone-brand" />}
         actions={
           <InfoExplainer
             compact
             label="合盤要訣"
             title="三脈雙人深度合盤閱讀指南"
-            summary="用八字、紫微與西洋比較盤，看兩人的互動慣性、互補與溝通盲點。"
+            summary="結合八字五行互補、紫微四化互飛與西洋比較盤相位，同時評估感情伴侶與商業合夥人的互動慣性、優勢互補與溝通盲點。"
             details={[
               "雙人合盤不只看感情，也非常適合檢視創業合夥人與核心夥伴：若對方最旺五行正好補益你的喜用神，合作往往事半功倍。",
               "合盤分數偏低代表雙方節奏與決策慣性差異較大、需要刻意建立分工與溝通協議，並非不能長期相處。",
@@ -138,11 +138,11 @@ export function CompatTimingPage({
         tier={tier}
         feature="compat_and_timing"
         title="解鎖「三脈雙人深度合盤」完整分析"
-        description="看雙方如何互補、哪裡要磨合。"
+        description="計算伴侶、家人或商業合夥人的八字五行互補、紫微四化互飛與西洋比較盤相位，一次看清雙方互補紅利與磨合協議。"
         bullets={[
           "雙人五行互補評分＋天干五合／地支六合六沖與喜用補益解析",
           "紫微斗數四化互飛（化祿／化權／化科／化忌落宮）與西洋比較盤核心相位",
-          "可切換全維度、感情、事業合夥三個角度",
+          "支援全維度、伴侶感情、事業合夥三鏡頭切換與專屬相處協議",
         ]}
         onUpgradeClick={onUpgradeClick}
       >

@@ -67,7 +67,7 @@ export function LocalDataEraserCard() {
   };
 
   return (
-    <div className="surface-elevated rounded-[3px] p-4 sm:p-5 border border-[var(--border-strong)]/70 space-y-4">
+    <div className="surface-elevated rounded-xl p-4 sm:p-5 border border-[var(--border-strong)]/70 space-y-4">
       <div className="space-y-3">
         <div className="space-y-1 min-w-0">
           <div className="text-xs sm:text-sm font-serif-editorial font-bold text-[var(--text-main)] flex items-center gap-1.5">
@@ -82,13 +82,13 @@ export function LocalDataEraserCard() {
         {clearedAt ? (
           <div
             role="status"
-            className="rounded-[4px] px-3.5 py-2.5 pill-jade text-xs font-medium flex items-center gap-2"
+            className="rounded-lg px-3.5 py-2.5 pill-jade text-xs font-medium flex items-center gap-2"
           >
             <CheckCircle2 className="w-4 h-4 shrink-0" />
             <span>已於 {clearedAt} 永久清除此裝置內所有本機命盤與個人紀錄。</span>
           </div>
         ) : confirming ? (
-          <div className="rounded-[4px] p-3 reading-well border border-[var(--accent-cinnabar)]/40 space-y-2.5">
+          <div className="rounded-lg p-3 reading-well border border-[var(--accent-cinnabar)]/40 space-y-2.5">
             <div className="text-xs font-semibold tone-cinnabar flex items-center gap-1.5">
               <ShieldAlert className="w-4 h-4 shrink-0" />
               <span>請再次確認：清除後所有本機收藏與占卜紀錄將無法復原</span>
@@ -97,14 +97,14 @@ export function LocalDataEraserCard() {
               <button
                 type="button"
                 onClick={handleConfirmErase}
-                className="min-h-[40px] px-4 py-2 rounded-[3px] bg-[var(--accent-cinnabar)] text-[#f7f3eb] text-xs font-bold cursor-pointer touch-manipulation btn-tactile"
+                className="min-h-[40px] px-4 py-2 rounded-xl bg-[var(--accent-cinnabar)] text-[#f7f3eb] text-xs font-bold cursor-pointer touch-manipulation btn-tactile"
               >
                 確認永久清除全部本機資料
               </button>
               <button
                 type="button"
                 onClick={() => setConfirming(false)}
-                className="min-h-[40px] px-4 py-2 rounded-[3px] surface-card border border-[var(--border-subtle)] text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-main)] cursor-pointer touch-manipulation btn-tactile"
+                className="min-h-[40px] px-4 py-2 rounded-xl surface-card border border-[var(--border-subtle)] text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-main)] cursor-pointer touch-manipulation btn-tactile"
               >
                 取消
               </button>
@@ -115,7 +115,7 @@ export function LocalDataEraserCard() {
             <button
               type="button"
               onClick={() => setConfirming(true)}
-              className="min-h-[40px] px-4 py-2 rounded-[3px] surface-card border border-[var(--accent-cinnabar)]/50 hover:border-[var(--accent-cinnabar)] text-xs font-bold tone-cinnabar inline-flex items-center gap-1.5 cursor-pointer touch-manipulation btn-tactile"
+              className="min-h-[40px] px-4 py-2 rounded-xl surface-card border border-[var(--accent-cinnabar)]/50 hover:border-[var(--accent-cinnabar)] text-xs font-bold tone-cinnabar inline-flex items-center gap-1.5 cursor-pointer touch-manipulation btn-tactile"
             >
               <Trash2 className="w-3.5 h-3.5" />
               <span>一鍵清除本機所有資料</span>
@@ -134,7 +134,7 @@ export function LocalDataEraserCard() {
           {cloudClearedMsg ? (
             <div
               role="status"
-              className="rounded-[4px] px-3.5 py-2.5 pill-jade text-xs font-medium flex items-center gap-2"
+              className="rounded-lg px-3.5 py-2.5 pill-jade text-xs font-medium flex items-center gap-2"
             >
               <CheckCircle2 className="w-4 h-4 shrink-0" />
               <span>{cloudClearedMsg}</span>
@@ -150,14 +150,14 @@ export function LocalDataEraserCard() {
                     type="button"
                     disabled={cloudBusy}
                     onClick={() => void handleConfirmCloudErase()}
-                    className="min-h-[40px] px-4 py-2 rounded-[3px] bg-[var(--accent-cinnabar)] text-[#f7f3eb] text-xs font-bold cursor-pointer touch-manipulation btn-tactile"
+                    className="min-h-[40px] px-4 py-2 rounded-xl bg-[var(--accent-cinnabar)] text-[#f7f3eb] text-xs font-bold cursor-pointer touch-manipulation btn-tactile"
                   >
                     {cloudBusy ? "刪除中…" : "確認永久刪除雲端備份並登出"}
                   </button>
                   <button
                     type="button"
                     onClick={() => setConfirmCloud(false)}
-                    className="min-h-[40px] px-4 py-2 rounded-[3px] surface-card border border-[var(--border-subtle)] text-xs font-semibold text-[var(--text-secondary)] cursor-pointer"
+                    className="min-h-[40px] px-4 py-2 rounded-xl surface-card border border-[var(--border-subtle)] text-xs font-semibold text-[var(--text-secondary)] cursor-pointer"
                   >
                     取消
                   </button>
@@ -166,7 +166,7 @@ export function LocalDataEraserCard() {
                 <button
                   type="button"
                   onClick={() => setConfirmCloud(true)}
-                  className="min-h-[40px] px-4 py-2 rounded-[3px] surface-card border border-[var(--accent-cinnabar)]/50 hover:border-[var(--accent-cinnabar)] text-xs font-bold tone-cinnabar inline-flex items-center gap-1.5 cursor-pointer touch-manipulation btn-tactile"
+                  className="min-h-[40px] px-4 py-2 rounded-xl surface-card border border-[var(--accent-cinnabar)]/50 hover:border-[var(--accent-cinnabar)] text-xs font-bold tone-cinnabar inline-flex items-center gap-1.5 cursor-pointer touch-manipulation btn-tactile"
                 >
                   <CloudOff className="w-3.5 h-3.5" />
                   <span>刪除 Google 雲端備份並中斷連結</span>

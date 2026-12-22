@@ -25,6 +25,7 @@ import {
   X,
 } from "lucide-react";
 import { BrandEmblem, BrandLockup, SongColophonRule } from "@/components/common/BrandEmblem";
+import { MascotHeroCard } from "@/components/home/MascotHeroCard";
 import { SongCornerMarks, SongVermilionChop } from "@/components/common/EditorialPrimitives";
 import { TaijiThemeToggle } from "@/components/common/TaijiThemeToggle";
 import {
@@ -38,14 +39,10 @@ import { DESKTOP_TABS, MobileBottomNav, NAV_GROUPS, type TabKey } from "@/compon
 import { getPathForTab } from "@/lib/seoRoutes";
 import {
   STORAGE_KEYS,
-  buildAnalysisCacheKey,
-  getCachedChartAnalysis,
   bootstrapVaultDB,
   idbListDivinationLogs,
-  applySavedTheme,
   readStorage,
   writeStorage,
-  writeThemeMode,
   type UnifiedDivinationLog,
 } from "@/lib/storage";
 import type { BirthFormState, SavedProfileItem } from "@/components/common/BirthProfileForm";
@@ -53,10 +50,6 @@ import { AccountStatusPill } from "@/components/common/AccountStatusPill";
 import { useAuthSession } from "@/lib/useAuthSession";
 import { markAppHomeSession } from "@/lib/useIsStandalonePwa";
 import { DailyBriefingCard } from "@/components/home/DailyBriefingCard";
-import { MascotHeroCard } from "@/components/home/MascotHeroCard";
-import { CITY_PRESETS } from "@/lib/engines/trueSolarTime";
-import { resolveXiYong } from "@/lib/xiYongSource";
-import type { UnifiedAnalysisResponse } from "@/lib/types";
 import { HomeLiveSkyStrip } from "@/components/home/HomeLiveSkyStrip";
 import type { CompanionInteractionKind } from "@/components/home/CompanionDockCard";
 import {
@@ -132,7 +125,7 @@ const CompanionDockCard = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="h-56 rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-card)] skeleton-shimmer" />
+      <div className="h-56 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] skeleton-shimmer" />
     ),
   }
 );
@@ -429,7 +422,7 @@ export function AppHomeClient() {
   const [emaDaysCount, setEmaDaysCount] = useState(0);
 
   const [dailyHubTab, setDailyHubTab] = useState<"briefing" | "companion">("briefing");
-  const [showBothDaily, setShowBothDaily] = useState(true);
+  const [showBothDaily, setShowBothDaily] = useState(false);
   const [shelfTab, setShelfTab] = useState<"profiles" | "logs">("profiles");
   const [activeLayerCode, setActiveLayerCode] = useState<string>(NAV_GROUPS[0]?.code ?? "01");
   const [showAllLayers, setShowAllLayers] = useState(false);
@@ -516,7 +509,14 @@ export function AppHomeClient() {
     markAppHomeSession(true);
     setTimeMeta(computeLiveShichenMeta());
     try {
-      setIsYin(applySavedTheme());
+      const savedTheme = readStorage<"paper" | "ink" | null>(STORAGE_KEYS.THEME, null);
+      if (savedTheme === "ink") {
+        document.documentElement.classList.add("theme-ink");
+        setIsYin(true);
+      } else {
+        document.documentElement.classList.remove("theme-ink");
+        setIsYin(false);
+      }
 
       const sp = new URLSearchParams(window.location.search);
       const authStatus = sp.get("auth");
@@ -603,7 +603,7 @@ export function AppHomeClient() {
     if (typeof document !== "undefined") {
       document.documentElement.classList.toggle("theme-ink", next);
     }
-    writeThemeMode(next ? "ink" : "paper");
+    writeStorage(STORAGE_KEYS.THEME, next ? "ink" : "paper");
   };
 
   const handleQuickSwitchProfile = (profile: SavedProfileItem) => {
@@ -630,51 +630,6 @@ export function AppHomeClient() {
   };
 
   const activeName = activeForm?.name?.trim() || "";
-  const [activeXiYong, setActiveXiYong] = useState<string[] | null>(null);
-  const [activeDayMaster, setActiveDayMaster] = useState<{ gan: string; element: string } | null>(null);
-  useEffect(() => {
-    if (!hydrated || !activeForm?.year) { setActiveXiYong(null); setActiveDayMaster(null); return; }
-    let cancelled = false;
-    const pad = (n: number) => String(n).padStart(2, "0");
-    const city = CITY_PRESETS[activeForm.cityIdx] || CITY_PRESETS[0];
-    const payload = {
-      name: activeForm.name.trim() || "緣主",
-      formerName: activeForm.formerName?.trim() || undefined,
-      calendarType: activeForm.calendarType,
-      isLeapMonth: activeForm.calendarType === "lunar" ? activeForm.isLeapMonth : false,
-      unknownTime: activeForm.unknownTime,
-      date: `${activeForm.year}-${pad(activeForm.month)}-${pad(activeForm.day)}`,
-      time: `${pad(activeForm.hour)}:${pad(activeForm.minute)}`,
-      gender: activeForm.gender,
-      city: city.name,
-      longitude: city.longitude,
-      latitude: city.latitude,
-      timezoneOffset: city.timezoneOffset,
-      targetYear: activeForm.targetYear || new Date().getFullYear(),
-    };
-    (async () => {
-      try {
-        const cached = await getCachedChartAnalysis<UnifiedAnalysisResponse>(buildAnalysisCacheKey(payload));
-        if (!cancelled && cached?.bazi?.dayMaster?.xiYong?.length) {
-          setActiveXiYong(resolveXiYong(cached).elements);
-          setActiveDayMaster({ gan: cached.bazi.dayMaster.gan, element: cached.bazi.dayMaster.element });
-          return;
-        }
-        const res = await fetch("/api/analyze", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload),
-        });
-        if (!res.ok) return;
-        const json = (await res.json()) as UnifiedAnalysisResponse;
-        if (!cancelled) {
-          setActiveXiYong(resolveXiYong(json).elements);
-          if (json.bazi?.dayMaster) setActiveDayMaster({ gan: json.bazi.dayMaster.gan, element: json.bazi.dayMaster.element });
-        }
-      } catch { /* 節氣語錄喜用個人化失敗時退回姓名版 */ }
-    })();
-    return () => { cancelled = true; };
-  }, [hydrated, activeForm]);
   const natalSignId = useMemo<ZodiacSignId | null>(() => {
     if (!hydrated || !activeForm?.month || !activeForm?.day) return null;
     return resolveSunSignFromBirth(activeForm.month, activeForm.day);
@@ -1168,7 +1123,7 @@ export function AppHomeClient() {
           }
           center={
             <nav
-              aria-label="桌面精選功能導覽"
+              aria-label="桌面精選專館導覽"
               className={`hidden lg:flex ${MASTHEAD_NAV_TRACK_CLASS}`}
             >
               {CORE_STUDIO_QUICK_LINKS.map((navItem) => (
@@ -1195,18 +1150,18 @@ export function AppHomeClient() {
                 type="button"
                 whileTap={prefersReduced ? undefined : { scale: 0.94 }}
                 onClick={handleFocusStudioSearch}
-                className="hidden sm:inline-flex min-h-[38px] min-w-[38px] px-2.5 py-1.5 rounded-[3px] surface-card border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-xs font-semibold items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                className="hidden sm:inline-flex min-h-[38px] min-w-[38px] px-2.5 py-1.5 rounded-xl surface-card border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-xs font-semibold items-center justify-center gap-1.5 cursor-pointer transition-colors"
                 aria-label="快速搜尋功能"
                 title="快速搜尋功能"
               >
                 <Search className="w-3.5 h-3.5 text-[var(--text-secondary)]" />
-                <span>功能快搜</span>
+                <span>專館快搜</span>
               </m.button>
               <m.button
                 type="button"
                 whileTap={prefersReduced ? undefined : { scale: 0.94 }}
                 onClick={() => setShowNotifModal(true)}
-                className={`relative min-h-[40px] min-w-[40px] sm:min-h-[36px] sm:min-w-[36px] px-2.5 py-1.5 rounded-[3px] surface-card border text-xs font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors shrink-0 ${
+                className={`relative min-h-[40px] min-w-[40px] sm:min-h-[36px] sm:min-w-[36px] px-2.5 py-1.5 rounded-xl surface-card border text-xs font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors shrink-0 ${
                   isNotifActive
                     ? "border-[var(--accent-brand)]/45"
                     : "border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
@@ -1245,11 +1200,12 @@ export function AppHomeClient() {
           className="relative z-10 flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-8 space-y-6 sm:space-y-7"
         >
           <PwaInstallBanner />
+          <MascotHeroCard activeMascot={activeMascot} onSelectMascot={setActiveMascot} userName={activeName || undefined} />
 
           {/* 1. Unified Celestial Shichen Hero & Active Profile Card — CIS v7.6 Song Monograph */}
           <m.section
             {...fadeUp(0)}
-            className="relative antique-frame archival-corner-frame rounded-[3px] p-5 sm:p-6 overflow-hidden"
+            className="relative antique-frame archival-corner-frame rounded-2xl p-5 sm:p-6 overflow-hidden"
           >
             <div className="song-hero-glaze" aria-hidden="true" />
             {/* Bespoke Song-Dynasty Misty Celadon Mountain Horizon Backdrop */}
@@ -1356,7 +1312,7 @@ export function AppHomeClient() {
                     transition={{ duration: 0.22, ease: SONG_EASE }}
                     className="overflow-visible"
                   >
-                    <div className="relative rounded-[3px] surface-elevated border border-[var(--accent-brand)]/40 px-3.5 py-2.5 flex items-start justify-between gap-2.5">
+                    <div className="relative rounded-xl surface-elevated border border-[var(--accent-brand)]/40 px-3.5 py-2.5 flex items-start justify-between gap-2.5">
                       <span
                         aria-hidden="true"
                         className="absolute -top-1.5 right-7 w-2.5 h-2.5 rotate-45 bg-[var(--bg-card-elevated)] border-t border-l border-[var(--accent-brand)]/40"
@@ -1406,11 +1362,11 @@ export function AppHomeClient() {
               >
                 <Link
                   href={activeForm ? "/overview" : "/onboarding"}
-                  className="flex items-center justify-between gap-3 rounded-[3px] surface-elevated border border-[var(--border-strong)]/70 border-l-2 border-l-[var(--accent-brand)]/75 hover:border-[var(--accent-brand)] px-3.5 py-3 transition-colors group"
+                  className="flex items-center justify-between gap-3 rounded-xl surface-elevated border border-[var(--border-strong)]/70 border-l-2 border-l-[var(--accent-brand)]/75 hover:border-[var(--accent-brand)] px-3.5 py-3 transition-colors group"
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <span
-                      className={`w-10 h-10 rounded-[3px] flex items-center justify-center font-serif-editorial font-bold text-sm shrink-0 ${
+                      className={`w-10 h-10 rounded-xl flex items-center justify-center font-serif-editorial font-bold text-sm shrink-0 ${
                         activeForm?.gender === "female"
                           ? "monogram-seal-female"
                           : "monogram-seal-male"
@@ -1422,13 +1378,13 @@ export function AppHomeClient() {
                       <div className="font-bold text-[13.5px] text-[var(--text-main)] truncate">
                         {activeName || "建立你的專屬命盤"}
                       </div>
-                      <div className="text-[11.5px] font-mono text-[var(--text-muted)] leading-snug mt-0.5">
-                        {activeBirthSummary || "輸入出生時間，開啟十脈命盤"}
+                      <div className="text-[11.5px] font-mono text-[var(--text-muted)] truncate mt-0.5">
+                        {activeBirthSummary || "輸入出生時間，同步開啟東西方十脈與每日運勢"}
                       </div>
                     </div>
                   </div>
 
-                  <span className="min-h-[36px] px-3.5 py-1.5 rounded-[4px] btn-imperial text-xs font-bold inline-flex items-center gap-1 shrink-0">
+                  <span className="min-h-[36px] px-3.5 py-1.5 rounded-lg btn-imperial text-xs font-bold inline-flex items-center gap-1 shrink-0">
                     <span>{activeForm ? "十脈總論" : "開始排盤"}</span>
                     <ChevronRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
                   </span>
@@ -1440,13 +1396,13 @@ export function AppHomeClient() {
                 <button
                   type="button"
                   onClick={() => setShowSettlingModal(true)}
-                  className={`min-h-[56px] rounded-[3px] px-3 py-2.5 border text-left transition-all duration-200 hover:-translate-y-0.5 flex items-center gap-2.5 cursor-pointer group ${
+                  className={`min-h-[56px] rounded-xl px-3 py-2.5 border text-left transition-all duration-200 hover:-translate-y-0.5 flex items-center gap-2.5 cursor-pointer group ${
                     sealedToday
                       ? "pill-jade border-[var(--accent-jade)]/45 hover:opacity-90"
                       : "surface-elevated border-[var(--accent-cinnabar)]/40 hover:border-[var(--accent-cinnabar)]"
                   }`}
                 >
-                  <span className="w-8 h-8 rounded-[4px] bg-[var(--bg-card)] border border-[var(--border-subtle)] flex items-center justify-center shrink-0">
+                  <span className="w-8 h-8 rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)] flex items-center justify-center shrink-0">
                     <Sparkles className={`w-4 h-4 ${sealedToday ? "tone-jade" : "tone-cinnabar"}`} />
                   </span>
                   <div className="min-w-0">
@@ -1492,12 +1448,12 @@ export function AppHomeClient() {
                     <Link
                       key={item.href}
                       href={item.href}
-                      className="rounded-[3px] surface-elevated px-3 py-2.5 border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] transition-colors flex items-center gap-2.5 group min-w-0"
+                      className="rounded-xl surface-elevated px-3 py-2.5 border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] transition-colors flex items-center gap-2.5 group min-w-0"
                     >
                       {item.useTarotEmblem ? (
                         <BrandEmblem size={32} kiln="tarot" />
                       ) : (
-                        <span className="w-8 h-8 rounded-[4px] bg-[var(--bg-card)] border border-[var(--border-subtle)] flex items-center justify-center shrink-0">
+                        <span className="w-8 h-8 rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)] flex items-center justify-center shrink-0">
                           <Icon className={`w-4 h-4 ${item.tone}`} />
                         </span>
                       )}
@@ -1516,10 +1472,8 @@ export function AppHomeClient() {
             </div>
           </m.section>
 
-          <MascotHeroCard activeMascot={activeMascot} onSelectMascot={setActiveMascot} userName={activeName || undefined} xiYong={activeXiYong} dayMasterGan={activeDayMaster?.gan} dayMasterElement={activeDayMaster?.element} />
-
           {/* 01. Unified Progressive-Disclosure Daily Hub (Briefing | Mascot Companion + Live Sky Strip) */}
-          <m.section {...fadeUp(0.04)} id="daily-hub" aria-label="今日中樞" className="space-y-3 scroll-mt-20">
+          <m.section {...fadeUp(0.04)} aria-label="今日中樞" className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2 px-0.5">
               <div className="flex items-center gap-2">
                 <span className="font-mono text-xs font-bold tone-gold tracking-[0.14em]">01</span>
@@ -1535,7 +1489,7 @@ export function AppHomeClient() {
                   <div
                     role="tablist"
                     aria-label="今日中樞切換"
-                    className="inline-flex flex-wrap items-center gap-1 p-0.5 rounded-[3px] surface-elevated border border-[var(--border-subtle)]"
+                    className="inline-flex flex-wrap items-center gap-1 p-0.5 rounded-xl surface-elevated border border-[var(--border-subtle)]"
                   >
                     <button
                       type="button"
@@ -1596,7 +1550,7 @@ export function AppHomeClient() {
                 <button
                   type="button"
                   onClick={() => setShowBothDaily((v) => !v)}
-                  className="text-[11.5px] font-semibold text-[var(--text-muted)] hover:text-[var(--accent-brand)] inline-flex items-center gap-1 px-2 py-1 rounded-[4px] surface-card border border-[var(--border-subtle)] cursor-pointer transition-colors"
+                  className="text-[11.5px] font-semibold text-[var(--text-muted)] hover:text-[var(--accent-brand)] inline-flex items-center gap-1 px-2 py-1 rounded-lg surface-card border border-[var(--border-subtle)] cursor-pointer transition-colors"
                 >
                   <Columns2 className="w-3.5 h-3.5" />
                   <span>{showBothDaily ? "單區聚焦" : "雙區展開"}</span>
@@ -1713,7 +1667,7 @@ export function AppHomeClient() {
                 <span className="font-mono text-xs font-bold tone-gold tracking-[0.14em]">02</span>
                 <span className="w-1 h-1 rotate-45 bg-[var(--accent-gold)]/75 shrink-0" aria-hidden="true" />
                 <h2 className="font-serif-editorial text-[15px] font-bold text-[var(--text-main)] tracking-[0.04em]">
-                  核心功能與書房紀錄
+                  核心專館與書房紀錄
                 </h2>
                 <SongVermilionChop char="藏" />
               </div>
@@ -1729,7 +1683,7 @@ export function AppHomeClient() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
             <div className="lg:col-span-7 space-y-5 sm:space-y-6">
           {/* 3. Four-Kiln Signature Grid (2×2 Balanced Flagship Cards) */}
-          <m.section {...fadeUp(0.08)} aria-label="四大功能">
+          <m.section {...fadeUp(0.08)} aria-label="四大專館">
             <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
               {FLAGSHIP_TILES.map((tile) => (
                 <m.div
@@ -1739,7 +1693,7 @@ export function AppHomeClient() {
                 >
                   <Link
                     href={tile.href}
-                    className="relative overflow-hidden h-full surface-card rounded-[3px] p-3.5 sm:p-4 border border-[var(--border-subtle)] hover:border-[var(--accent-brand)]/60 transition-colors duration-200 flex flex-col justify-between gap-3 group"
+                    className="relative overflow-hidden h-full surface-card rounded-2xl p-3.5 sm:p-4 border border-[var(--border-subtle)] hover:border-[var(--accent-brand)]/60 transition-colors duration-200 flex flex-col justify-between gap-3 group"
                   >
                     <SongCornerMarks size="sm" />
                     <div className="relative z-10 flex items-start justify-between gap-2">
@@ -1766,14 +1720,14 @@ export function AppHomeClient() {
           {/* 4. Unified Personal Shelf (Animated Segmented Switcher: 收藏命造 | 近期日誌) */}
           <m.section
             {...fadeUp(0.16)}
-            className="relative overflow-hidden lg:col-span-5 antique-frame rounded-[3px] p-4 sm:p-5 space-y-3.5"
+            className="relative overflow-hidden lg:col-span-5 antique-frame rounded-2xl p-4 sm:p-5 space-y-3.5"
           >
             <SongCornerMarks size="sm" />
             <div className="flex items-center justify-between gap-2">
               <div
                 role="tablist"
                 aria-label="我的書房紀錄"
-                className="inline-grid grid-cols-2 p-0.5 rounded-[3px] surface-elevated border border-[var(--border-subtle)]"
+                className="inline-grid grid-cols-2 p-0.5 rounded-xl surface-elevated border border-[var(--border-subtle)]"
               >
                 {[
                   {
@@ -1864,7 +1818,7 @@ export function AppHomeClient() {
                     activeForm ? (
                       <Link
                         href="/onboarding"
-                        className="flex items-center justify-between gap-3 rounded-[3px] reading-well border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] px-3.5 py-3 transition-colors group"
+                        className="flex items-center justify-between gap-3 rounded-xl reading-well border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] px-3.5 py-3 transition-colors group"
                       >
                         <span className="text-xs text-[var(--text-muted)]">
                           尚未釘選親友檔案，可隨時新增
@@ -1875,7 +1829,7 @@ export function AppHomeClient() {
                         </span>
                       </Link>
                     ) : (
-                      <div className="flex items-center gap-3 rounded-[3px] reading-well border border-[var(--border-subtle)] px-3.5 py-2.5 text-xs text-[var(--text-muted)]">
+                      <div className="flex items-center gap-3 rounded-xl reading-well border border-[var(--border-subtle)] px-3.5 py-2.5 text-xs text-[var(--text-muted)]">
                         <GenshuMascotScene scene="home-empty-shelf" size={46} bubbleAlign="left" />
                         <span>建立個人或親友檔案後，會自動收錄於此，方便隨時切換對照。</span>
                       </div>
@@ -1888,10 +1842,10 @@ export function AppHomeClient() {
                           type="button"
                           whileTap={prefersReduced ? undefined : { scale: 0.97 }}
                           onClick={() => handleQuickSwitchProfile(p)}
-                          className="text-left rounded-[3px] surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] px-3 py-2.5 flex items-center gap-2.5 cursor-pointer transition-colors"
+                          className="text-left rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] px-3 py-2.5 flex items-center gap-2.5 cursor-pointer transition-colors"
                         >
                           <span
-                            className={`w-8 h-8 rounded-[4px] flex items-center justify-center font-serif-editorial font-bold text-xs shrink-0 ${
+                            className={`w-8 h-8 rounded-lg flex items-center justify-center font-serif-editorial font-bold text-xs shrink-0 ${
                               p.gender === "female"
                                 ? "monogram-seal-female"
                                 : "monogram-seal-male"
@@ -1922,7 +1876,7 @@ export function AppHomeClient() {
                   transition={{ duration: 0.18, ease: SONG_EASE }}
                 >
                   {recentLogs.length === 0 ? (
-                    <div className="flex items-center justify-between gap-2 rounded-[3px] reading-well border border-[var(--border-subtle)] px-3.5 py-3 text-xs">
+                    <div className="flex items-center justify-between gap-2 rounded-xl reading-well border border-[var(--border-subtle)] px-3.5 py-3 text-xs">
                       <span className="text-[var(--text-muted)]">尚無近期占卜紀錄</span>
                       <div className="flex items-center gap-3 font-bold shrink-0">
                         <Link href="/tarot" className="tone-brand hover:underline">
@@ -1948,7 +1902,7 @@ export function AppHomeClient() {
                               ? "/runes"
                               : "/liuyao"
                           }
-                          className="flex items-center justify-between gap-2 rounded-[3px] surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] px-3 py-2.5 transition-colors"
+                          className="flex items-center justify-between gap-2 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] px-3 py-2.5 transition-colors"
                         >
                           <div className="min-w-0">
                             <div className="text-xs font-bold text-[var(--text-main)] truncate">
@@ -1980,7 +1934,7 @@ export function AppHomeClient() {
                 <span className="font-mono text-xs font-bold tone-gold tracking-[0.14em]">03</span>
                 <span className="w-1 h-1 rotate-45 bg-[var(--accent-gold)]/75 shrink-0" aria-hidden="true" />
                 <h2 className="font-serif-editorial text-[15px] font-bold text-[var(--text-main)] tracking-[0.04em]">
-                  二十個功能直達
+                  二十專館直達
                 </h2>
                 <SongVermilionChop char="卷" />
               </div>
@@ -2004,14 +1958,14 @@ export function AppHomeClient() {
                 onChange={(e) => setStudioQuery(e.target.value)}
                 placeholder="搜尋功能（八字、紫微、水逆、塔羅、合盤…）"
                 aria-label="搜尋功能"
-                className="w-full min-h-[40px] pl-9 pr-9 py-2 rounded-[3px] surface-card border border-[var(--border-subtle)] focus:border-[var(--accent-brand)] focus:outline-none text-xs text-[var(--text-main)] placeholder:text-[var(--text-muted)] transition-colors"
+                className="w-full min-h-[40px] pl-9 pr-9 py-2 rounded-xl surface-card border border-[var(--border-subtle)] focus:border-[var(--accent-brand)] focus:outline-none text-xs text-[var(--text-main)] placeholder:text-[var(--text-muted)] transition-colors"
               />
               {studioQuery && (
                 <button
                   type="button"
                   onClick={() => setStudioQuery("")}
                   aria-label="清除搜尋字詞"
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-[4px] inline-flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg inline-flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -2027,10 +1981,10 @@ export function AppHomeClient() {
                       <Link
                         key={item.key}
                         href={getPathForTab(item.key)}
-                        className="surface-card rounded-[3px] px-3.5 py-3 border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] transition-colors flex items-start justify-between gap-2.5 group"
+                        className="surface-card rounded-xl px-3.5 py-3 border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] transition-colors flex items-start justify-between gap-2.5 group"
                       >
                         <div className="flex items-start gap-2.5 min-w-0">
-                          <span className="w-8 h-8 rounded-[4px] surface-elevated border border-[var(--border-subtle)] flex items-center justify-center shrink-0 mt-0.5">
+                          <span className="w-8 h-8 rounded-lg surface-elevated border border-[var(--border-subtle)] flex items-center justify-center shrink-0 mt-0.5">
                             <Icon className="w-4 h-4 tone-brand" />
                           </span>
                           <div className="min-w-0">
@@ -2048,8 +2002,8 @@ export function AppHomeClient() {
                   })}
                 </div>
               ) : (
-                <div className="rounded-[3px] reading-well border border-[var(--border-subtle)] px-4 py-3 text-xs text-[var(--text-muted)] flex items-center justify-between gap-2">
-                  <span>找不到符合「{studioQuery}」的功能，試試八字、紫微、塔羅或合盤。</span>
+                <div className="rounded-xl reading-well border border-[var(--border-subtle)] px-4 py-3 text-xs text-[var(--text-muted)] flex items-center justify-between gap-2">
+                  <span>找不到符合「{studioQuery}」的專館，試試八字、紫微、塔羅或合盤。</span>
                   <button
                     type="button"
                     onClick={() => setStudioQuery("")}
@@ -2064,7 +2018,7 @@ export function AppHomeClient() {
                 {/* 6-Layer Wrapped Grid (Zero Horizontal Scroll) */}
                 <div
                   role="tablist"
-                  aria-label="功能分類"
+                  aria-label="專館分類"
                   className="grid grid-cols-3 sm:grid-cols-6 gap-1.5"
                 >
                   {NAV_GROUPS.map((group) => {
@@ -2076,7 +2030,7 @@ export function AppHomeClient() {
                         role="tab"
                         aria-selected={active}
                         onClick={() => setActiveLayerCode(group.code)}
-                        className={`relative min-h-[38px] px-2 py-1.5 rounded-[3px] text-xs font-semibold cursor-pointer transition-colors border ${
+                        className={`relative min-h-[38px] px-2 py-1.5 rounded-xl text-xs font-semibold cursor-pointer transition-colors border ${
                           active
                             ? "border-[var(--accent-brand)]/55 text-[var(--text-main)]"
                             : "border-[var(--border-subtle)] surface-card text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -2086,7 +2040,7 @@ export function AppHomeClient() {
                           <m.span
                             layoutId="home-layer-pill"
                             transition={{ type: "spring", stiffness: 460, damping: 34 }}
-                            className="absolute inset-0 rounded-[3px] surface-elevated"
+                            className="absolute inset-0 rounded-xl surface-elevated"
                           />
                         )}
                         <span className="relative z-10 inline-flex items-center justify-center gap-1">
@@ -2117,10 +2071,10 @@ export function AppHomeClient() {
                         >
                           <Link
                             href={getPathForTab(item.key)}
-                            className="h-full surface-card rounded-[3px] px-3.5 py-3 border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] transition-colors flex items-center justify-between gap-2 group"
+                            className="h-full surface-card rounded-xl px-3.5 py-3 border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] transition-colors flex items-center justify-between gap-2 group"
                           >
                             <div className="flex items-center gap-2.5 min-w-0">
-                              <span className="w-7 h-7 rounded-[4px] surface-elevated border border-[var(--border-subtle)] flex items-center justify-center shrink-0">
+                              <span className="w-7 h-7 rounded-lg surface-elevated border border-[var(--border-subtle)] flex items-center justify-center shrink-0">
                                 <Icon className="w-3.5 h-3.5 tone-brand" />
                               </span>
                               <span className="text-xs font-bold text-[var(--text-main)] group-hover:text-[var(--accent-brand)] truncate transition-colors">
@@ -2145,7 +2099,7 @@ export function AppHomeClient() {
                 {NAV_GROUPS.map((group) => (
                   <div
                     key={group.code}
-                    className="relative overflow-hidden surface-card rounded-[3px] p-3.5 border border-[var(--border-subtle)] space-y-2"
+                    className="relative overflow-hidden surface-card rounded-2xl p-3.5 border border-[var(--border-subtle)] space-y-2"
                   >
                     <div className="flex items-center gap-2 pb-1.5 border-b border-[var(--border-subtle)]/70">
                       <span className="font-mono text-[11.5px] font-bold tone-gold">
@@ -2162,7 +2116,7 @@ export function AppHomeClient() {
                           <Link
                             key={item.key}
                             href={getPathForTab(item.key)}
-                            className="flex items-center gap-2 px-2.5 py-2 rounded-[4px] hover:bg-[var(--bg-card-elevated)] transition-colors group"
+                            className="flex items-center gap-2 px-2.5 py-2 rounded-lg hover:bg-[var(--bg-card-elevated)] transition-colors group"
                           >
                             <Icon className="w-3.5 h-3.5 tone-brand shrink-0" />
                             <span className="text-xs font-semibold text-[var(--text-main)] group-hover:text-[var(--accent-brand)] truncate">

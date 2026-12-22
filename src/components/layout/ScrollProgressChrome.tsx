@@ -72,7 +72,7 @@ export function MobileBackToTopButton() {
     const check = () => {
       rafId = 0;
       const y = window.scrollY;
-      const shouldShow = y > 900;
+      const shouldShow = y > 420;
       setVisible((prev) => (prev === shouldShow ? prev : shouldShow));
       const subDockPresent = Boolean(document.querySelector('[data-mobile-subdock="true"]'));
       setHasSubDock((prev) => (prev === subDockPresent ? prev : subDockPresent));
@@ -118,7 +118,7 @@ export function MobileBackToTopButton() {
         hasSubDock
           ? "bottom-[calc(9.15rem+env(safe-area-inset-bottom))]"
           : "bottom-[calc(5.45rem+env(safe-area-inset-bottom))]"
-      } md:right-6 md:bottom-6 z-30 w-11 h-11 md:w-auto md:h-10 md:px-3.5 rounded-[4px] surface-card border border-[var(--accent-brand)]/45 hover:border-[var(--accent-brand)] flex items-center justify-center gap-1.5 tone-brand cursor-pointer touch-manipulation [-webkit-tap-highlight-color:transparent] btn-tactile no-print`}
+      } md:right-6 md:bottom-6 z-30 w-11 h-11 md:w-auto md:h-10 md:px-3.5 rounded-full surface-card border border-[var(--accent-brand)]/45 hover:border-[var(--accent-brand)] flex items-center justify-center gap-1.5 tone-brand cursor-pointer touch-manipulation [-webkit-tap-highlight-color:transparent] btn-tactile no-print`}
     >
       <span className="relative inline-flex items-center justify-center w-6 h-6 shrink-0">
         <svg className="w-6 h-6 -rotate-90" viewBox="0 0 24 24" aria-hidden="true">
@@ -146,7 +146,7 @@ export function MobileBackToTopButton() {
         <ArrowUp className="w-3 h-3 absolute" />
       </span>
       <span className="hidden md:inline text-xs font-semibold tracking-wide">
-        回頂部 <span ref={pctRef} className="font-mono text-[11.5px] opacity-75 tabular-nums ml-0.5">0%</span>
+        回頂部 <span ref={pctRef} className="font-mono text-[11px] opacity-75 tabular-nums ml-0.5">0%</span>
       </span>
     </button>
   );

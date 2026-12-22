@@ -3,7 +3,6 @@
 import { SongCornerMarks } from "@/components/common/EditorialPrimitives";
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { moonPhaseName } from "@/lib/moonPhase";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { ZodiacGlyphIcon } from "@/components/common/ZodiacGlyphIcon";
 import {
@@ -147,7 +146,7 @@ export function DailyBriefingCard({
     <section
       id="daily-briefing"
       aria-label="今日運勢與黃曆簡報"
-      className="relative overflow-hidden surface-card rounded-[3px] p-4 sm:p-5 border border-[var(--border-subtle)] space-y-4"
+      className="relative overflow-hidden surface-card rounded-2xl p-4 sm:p-5 border border-[var(--border-subtle)] space-y-4"
     >
       <SongCornerMarks size="sm" />
       {/* Header Row: Segmented Switcher + Date / Lunar Stamp */}
@@ -155,7 +154,7 @@ export function DailyBriefingCard({
         <div
           role="tablist"
           aria-label="今日簡報切換"
-          className="inline-grid grid-cols-2 p-0.5 rounded-[3px] surface-elevated border border-[var(--border-subtle)]"
+          className="inline-grid grid-cols-2 p-0.5 rounded-xl surface-elevated border border-[var(--border-subtle)]"
         >
           {[
             { id: "horoscope" as const, label: "今日星座運勢", icon: Sparkles },
@@ -228,7 +227,7 @@ export function DailyBriefingCard({
                     role="radio"
                     aria-checked={isSelected}
                     onClick={() => onSelectSign(z.id)}
-                    className={`shrink-0 px-2.5 py-1.5 rounded-[3px] border text-xs font-serif-editorial font-semibold inline-flex items-center gap-1 cursor-pointer transition-colors ${
+                    className={`shrink-0 px-2.5 py-1.5 rounded-xl border text-xs font-serif-editorial font-semibold inline-flex items-center gap-1 cursor-pointer transition-colors ${
                       isSelected
                         ? "bg-[var(--accent-brand-bg)] border-[var(--accent-brand)] text-[var(--accent-brand)] font-bold"
                         : "surface-elevated border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-main)]"
@@ -251,7 +250,7 @@ export function DailyBriefingCard({
             </div>
 
             {/* Score Gauge + Editorial Headline & Guidance */}
-            <div className="rounded-[3px] surface-elevated border border-[var(--border-subtle)] p-3.5 sm:p-4 space-y-3 transition-colors">
+            <div className="rounded-xl surface-elevated border border-[var(--border-subtle)] p-3.5 sm:p-4 space-y-3 transition-colors">
               <div className="flex items-start gap-3.5">
                 {/* Song Celadon Circular Score Gauge */}
                 <div className="relative w-16 h-16 shrink-0 flex items-center justify-center">
@@ -347,7 +346,7 @@ export function DailyBriefingCard({
               </div>
 
               {/* Practical Advice Line + Trio Mood Companion + Tactile Daily Seal */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 bg-[var(--bg-card)]/75 rounded-[4px] px-3 py-2.5 border border-[var(--border-subtle)]">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 bg-[var(--bg-card)]/75 rounded-lg px-3 py-2.5 border border-[var(--border-subtle)]">
                 <div className="flex items-center gap-2.5 flex-1 min-w-0">
                   <div
                     className={`w-9 h-9 rounded-full shrink-0 flex items-center justify-center border transition-colors ${
@@ -372,7 +371,7 @@ export function DailyBriefingCard({
                       initial={{ scale: 0.85, opacity: 0.8 }}
                       animate={{ scale: 1.55, opacity: 0 }}
                       transition={{ duration: 0.75, ease: SONG_EASE }}
-                      className="pointer-events-none absolute inset-0 rounded-[3px] border border-[var(--accent-cinnabar)]"
+                      className="pointer-events-none absolute inset-0 rounded-xl border border-[var(--accent-cinnabar)]"
                     />
                   )}
                   <button
@@ -393,7 +392,7 @@ export function DailyBriefingCard({
                           }
                     }
                     aria-pressed={effectiveSealed}
-                    className={`relative overflow-hidden select-none px-3 py-1.5 rounded-[3px] border text-[11.5px] font-serif-editorial font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
+                    className={`relative overflow-hidden select-none px-3 py-1.5 rounded-xl border text-[11.5px] font-serif-editorial font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
                       effectiveSealed
                         ? "pill-cinnabar border-[var(--accent-cinnabar)]/55"
                         : "surface-elevated border-[var(--border-strong)] hover:border-[var(--accent-brand)] text-[var(--text-main)]"
@@ -439,10 +438,10 @@ export function DailyBriefingCard({
                     transition={{ duration: 0.34, ease: SONG_EASE }}
                     className="overflow-hidden"
                   >
-                    <div className="flex items-center gap-3 rounded-[3px] surface-elevated border border-[var(--accent-cinnabar)]/45 px-3.5 py-2.5">
+                    <div className="flex items-center gap-3 rounded-xl surface-elevated border border-[var(--accent-cinnabar)]/45 px-3.5 py-2.5">
                       <div
                         aria-hidden="true"
-                        className="w-9 h-9 rounded-[3px] pill-cinnabar border border-[var(--accent-cinnabar)]/40 flex items-center justify-center shrink-0 font-serif-editorial font-bold text-xs tracking-widest"
+                        className="w-9 h-9 rounded-xl pill-cinnabar border border-[var(--accent-cinnabar)]/40 flex items-center justify-center shrink-0 font-serif-editorial font-bold text-xs tracking-widest"
                       >
                         定心
                       </div>
@@ -465,7 +464,7 @@ export function DailyBriefingCard({
 
             {/* 4-Cell Tactile Lucky Strip */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-              <div className="rounded-[3px] surface-elevated border border-[var(--border-subtle)] px-3 py-2">
+              <div className="rounded-xl surface-elevated border border-[var(--border-subtle)] px-3 py-2">
                 <div className="text-[11.5px] text-[var(--text-muted)]">幸運釉色</div>
                 <div className="mt-0.5 flex items-center gap-1.5 text-xs font-serif-editorial font-bold text-[var(--text-main)]">
                   <span
@@ -476,8 +475,8 @@ export function DailyBriefingCard({
                   <span className="truncate">{safeLuckyColor.name}</span>
                 </div>
               </div>
-              <div className="rounded-[3px] surface-elevated border border-[var(--border-subtle)] px-3 py-2">
-                <div className="text-[11.5px] text-[var(--text-muted)]">今日數字<span className="source-label ml-1">日期推導</span></div>
+              <div className="rounded-xl surface-elevated border border-[var(--border-subtle)] px-3 py-2">
+                <div className="text-[11.5px] text-[var(--text-muted)]">幸運數字</div>
                 <div className="mt-0.5 text-xs font-mono font-bold text-[var(--text-main)] tabular-nums">
                   {briefing.luckyNumber}
                 </div>
@@ -485,7 +484,7 @@ export function DailyBriefingCard({
               <Link
                 href="/natal"
                 title={`前往西洋本命星盤檢視貴人星座 ${safeCompatSign.name} 相位`}
-                className="group rounded-[3px] surface-elevated border border-[var(--border-subtle)] hover:border-[var(--border-strong)] px-3 py-2 transition-colors block"
+                className="group rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--border-strong)] px-3 py-2 transition-colors block"
               >
                 <div className="flex items-center justify-between text-[11.5px] text-[var(--text-muted)]">
                   <span>貴人星座</span>
@@ -496,7 +495,7 @@ export function DailyBriefingCard({
                   <span className="truncate">{safeCompatSign.name}</span>
                 </div>
               </Link>
-              <div className="rounded-[3px] surface-elevated border border-[var(--border-subtle)] px-3 py-2">
+              <div className="rounded-xl surface-elevated border border-[var(--border-subtle)] px-3 py-2">
                 <div className="text-[11.5px] text-[var(--text-muted)]">今日財神方</div>
                 <div className="mt-0.5 text-xs font-serif-editorial font-bold tone-gold truncate">
                   {briefing.almanac.caiShenDir}
@@ -514,7 +513,7 @@ export function DailyBriefingCard({
             className="space-y-3.5"
           >
             {/* Almanac Overview Strip */}
-            <div className="rounded-[3px] surface-elevated border border-[var(--border-subtle)] p-3.5 flex flex-wrap items-center justify-between gap-2.5">
+            <div className="rounded-xl surface-elevated border border-[var(--border-subtle)] p-3.5 flex flex-wrap items-center justify-between gap-2.5">
               <div className="space-y-0.5">
                 <div className="flex items-center gap-2 flex-wrap">
                   <span className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
@@ -525,14 +524,14 @@ export function DailyBriefingCard({
                   </span>
                 </div>
                 <div className="text-[11.5px] text-[var(--text-muted)]">
-                  {moonPhaseName()}（天文實算）· 二十八宿【{briefing.almanac.xiu28}・{briefing.almanac.xiuLuck}】
+                  {briefing.moonPhase} · 二十八宿【{briefing.almanac.xiu28}・{briefing.almanac.xiuLuck}】
                 </div>
               </div>
               <Link
                 href="/timing"
                 className="text-[11.5px] font-semibold tone-brand hover:underline inline-flex items-center gap-0.5 shrink-0"
               >
-                <span>十二時辰能量狀態</span>
+                <span>十二時辰吉凶</span>
                 <ChevronRight className="w-3.5 h-3.5" />
               </Link>
             </div>
@@ -576,7 +575,7 @@ export function DailyBriefingCard({
               ].map((dir) => (
                 <div
                   key={dir.label}
-                  className="rounded-[3px] surface-elevated border border-[var(--border-subtle)] px-3 py-2 text-center"
+                  className="rounded-xl surface-elevated border border-[var(--border-subtle)] px-3 py-2 text-center"
                 >
                   <div className="text-[11.5px] text-[var(--text-muted)] inline-flex items-center gap-1">
                     <Compass className="w-3 h-3" />

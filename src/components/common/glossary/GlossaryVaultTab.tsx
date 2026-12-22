@@ -107,9 +107,9 @@ export function GlossaryVaultTab({
     a.download = `genshu-vault-v3-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
-    const msg = "已匯出備份檔，可跨裝置還原。";
+    const msg = `已匯出 Vault v3 完整性校驗備份檔（Checksum #${snap.checksum}），可跨裝置安全還原。`;
     setVaultFeedback(msg);
-    toast.success("已匯出備份");
+    toast.success("已匯出完整 JSON 資料庫備份");
     void refreshVaultPanel();
   };
 
@@ -122,8 +122,8 @@ export function GlossaryVaultTab({
     a.download = `mingli-divination-journal-${new Date().toISOString().slice(0, 10)}.md`;
     a.click();
     URL.revokeObjectURL(url);
-    setVaultFeedback("已匯出占卜日誌，可匯入 Obsidian / Notion。");
-    toast.success("已匯出占卜日誌");
+    setVaultFeedback("已匯出 Markdown 占卜覺察日誌（可直接匯入 Obsidian / Notion 收藏）。");
+    toast.success("已匯出占卜覺察日誌 (.md)");
   };
 
   const handleImportVaultFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -140,7 +140,7 @@ export function GlossaryVaultTab({
 
   const handleClearCache = async () => {
     const cleared = await idbClearAnalysisCache();
-    const msg = cleared > 0 ? `已清理 ${cleared} 筆暫存。` : "目前沒有暫存。";
+    const msg = cleared > 0 ? `已清理 ${cleared} 筆十脈排盤快取，下次切換檔案將重新即時運算。` : "目前尚無已儲存的排盤快取。";
     setVaultFeedback(msg);
     toast.success(msg);
     void refreshVaultPanel();
@@ -157,21 +157,21 @@ export function GlossaryVaultTab({
     setDivinationLogs([]);
     setVaultStats(getVaultStats());
     void refreshVaultPanel();
-    setVaultFeedback("已清空本機檔案。");
-    toast.success("已清空本機資料");
+    setVaultFeedback("已清空所有本機檔案庫與暫存紀錄。");
+    toast.success("已清空本機資料庫記憶");
   };
 
   return (
     <div className="space-y-4 text-xs">
-      <div className="antique-frame rounded-[3px] p-4 space-y-3.5">
+      <div className="antique-frame rounded-xl p-4 space-y-3.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <div className="font-serif-editorial font-bold text-sm flex items-center gap-1.5 tone-cinnabar">
               <Database className="w-4 h-4" />
-              我的檔案 · 只留本機
+              本機隱私命造金庫管理中心（雙軌離線儲存與完整性校驗）
             </div>
-            <p className="text-[11.5px] text-[var(--text-muted)] mt-0.5">
-              命盤、筆記與占卜紀錄都只存在你的裝置，可匯出備份。
+            <p className="text-[11px] text-[var(--text-muted)] mt-0.5">
+              所有命造檔案、塔羅覺察筆記、盧恩、六爻、問事紀錄與十脈排盤快取皆 100% 離線儲存於您的裝置，支援跨分頁同步與完整性校驗備份。
             </p>
           </div>
           <div className="flex items-center gap-1.5 flex-wrap">
@@ -180,21 +180,24 @@ export function GlossaryVaultTab({
                 vaultHealth?.idbAvailable ? "pill-jade" : "pill-gold"
               }`}
             >
-              {vaultHealth?.idbAvailable ? "本機保存中" : "本機模式"}
+              {vaultHealth?.idbAvailable ? "本機私密金庫已啟用" : "本機安全模式"}
+            </span>
+            <span className="font-mono text-[11px] px-2.5 py-0.5 rounded-full pill-gold font-bold">
+              鏡像 {vaultStats?.totalKB || "0.0"} KB
             </span>
           </div>
         </div>
 
         {/* Quota & Engine Health Strip */}
-        <div className="surface-elevated rounded-[3px] px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[11.5px]">
+        <div className="surface-elevated rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px]">
           <div className="flex items-center gap-2 flex-wrap">
             <HardDrive className="w-3.5 h-3.5 tone-indigo shrink-0" />
             <span>
-              暫存命盤：<strong className="tone-indigo font-mono">{vaultHealth?.cachedChartsCount ?? 0}</strong> 份
+              十脈排盤快取：<strong className="tone-indigo font-mono">{vaultHealth?.cachedChartsCount ?? 0}</strong> 份
             </span>
             <span>·</span>
             <span>
-              占卜紀錄：<strong className="tone-gold font-mono">{vaultHealth?.divinationLogsCount ?? divinationLogs.length}</strong> 筆
+              統一占卜日誌：<strong className="tone-gold font-mono">{vaultHealth?.divinationLogsCount ?? divinationLogs.length}</strong> 筆
             </span>
             {vaultHealth?.estimatedUsageMB && vaultHealth?.estimatedQuotaMB && (
               <>
@@ -208,10 +211,10 @@ export function GlossaryVaultTab({
           <button
             type="button"
             onClick={handleClearCache}
-            className="text-[11.5px] px-2.5 py-1 rounded-[4px] surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] font-semibold inline-flex items-center gap-1 cursor-pointer"
+            className="text-[11px] px-2.5 py-1 rounded-lg surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] font-semibold inline-flex items-center gap-1 cursor-pointer"
           >
             <RefreshCw className="w-3 h-3" />
-            清理暫存
+            清理排盤快取
           </button>
         </div>
 
@@ -222,7 +225,7 @@ export function GlossaryVaultTab({
             ["盧恩紀錄", vaultStats?.runesRecords ?? 0],
             ["六爻紀錄", vaultStats?.liuyaoRecords ?? 0],
           ].map(([lbl, cnt]) => (
-            <div key={lbl as string} className="surface-elevated rounded-[3px] p-2.5">
+            <div key={lbl as string} className="surface-elevated rounded-xl p-2.5">
               <div className="text-[11.5px] text-[var(--text-muted)]">{lbl}</div>
               <div className="font-mono text-base font-bold tone-gold mt-0.5">{cnt}</div>
             </div>
@@ -233,24 +236,24 @@ export function GlossaryVaultTab({
           <button
             type="button"
             onClick={handleExportVault}
-            className="px-3 py-1.5 rounded-[3px] btn-imperial font-bold flex items-center gap-1.5 cursor-pointer"
+            className="px-3 py-1.5 rounded-xl btn-imperial font-bold flex items-center gap-1.5 cursor-pointer"
           >
             <Download className="w-3.5 h-3.5" />
-            匯出備份
+            匯出完整本機備份
           </button>
           <button
             type="button"
             onClick={handleExportMarkdownJournal}
-            className="px-3 py-1.5 rounded-[3px] pill-indigo font-bold flex items-center gap-1.5 cursor-pointer"
+            className="px-3 py-1.5 rounded-xl pill-indigo font-bold flex items-center gap-1.5 cursor-pointer"
           >
             <FileText className="w-3.5 h-3.5" />
-            匯出占卜日誌
+            匯出占卜日誌 (.md)
           </button>
-          <div className="inline-flex items-center rounded-[3px] surface-elevated p-0.5 border border-[var(--border-subtle)]">
+          <div className="inline-flex items-center rounded-xl surface-elevated p-0.5 border border-[var(--border-subtle)]">
             <button
               type="button"
               onClick={() => setImportMode("merge")}
-              className={`px-2 py-1 rounded-[4px] text-xs font-bold cursor-pointer ${
+              className={`px-2 py-1 rounded-lg text-xs font-bold cursor-pointer ${
                 importMode === "merge" ? "pill-jade" : "text-[var(--text-muted)]"
               }`}
             >
@@ -259,7 +262,7 @@ export function GlossaryVaultTab({
             <button
               type="button"
               onClick={() => setImportMode("overwrite")}
-              className={`px-2 py-1 rounded-[4px] text-xs font-bold cursor-pointer ${
+              className={`px-2 py-1 rounded-lg text-xs font-bold cursor-pointer ${
                 importMode === "overwrite" ? "pill-gold" : "text-[var(--text-muted)]"
               }`}
             >
@@ -269,7 +272,7 @@ export function GlossaryVaultTab({
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="px-3 py-1.5 rounded-[3px] pill-jade font-bold flex items-center gap-1.5 cursor-pointer"
+            className="px-3 py-1.5 rounded-xl pill-jade font-bold flex items-center gap-1.5 cursor-pointer"
           >
             <Upload className="w-3.5 h-3.5" />
             選擇備份檔匯入
@@ -284,7 +287,7 @@ export function GlossaryVaultTab({
           <button
             type="button"
             onClick={handleClearVault}
-            className="px-3 py-1.5 rounded-[3px] pill-cinnabar font-bold flex items-center gap-1.5 cursor-pointer ml-auto"
+            className="px-3 py-1.5 rounded-xl pill-cinnabar font-bold flex items-center gap-1.5 cursor-pointer ml-auto"
           >
             <Trash2 className="w-3.5 h-3.5" />
             清空本機記憶
@@ -292,15 +295,15 @@ export function GlossaryVaultTab({
         </div>
 
         {vaultFeedback && (
-          <div className="rounded-[3px] px-3 py-2 pill-jade font-semibold">{vaultFeedback}</div>
+          <div className="rounded-xl px-3 py-2 pill-jade font-semibold">{vaultFeedback}</div>
         )}
       </div>
 
       {/* Unified Cross-System Divination Journal Browser (Powered by IndexedDB) */}
-      <div className="surface-elevated rounded-[3px] p-4 space-y-3">
+      <div className="surface-elevated rounded-xl p-4 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="font-serif-editorial font-bold text-sm tone-indigo">
-            占卜紀錄
+            跨系統占卜與覺察紀錄檢索庫
           </div>
           <div className="flex items-center gap-1 flex-wrap">
             {(
@@ -315,7 +318,7 @@ export function GlossaryVaultTab({
                 key={k}
                 type="button"
                 onClick={() => setLogKindFilter(k)}
-                className={`px-2 py-1 rounded-[4px] text-xs font-bold cursor-pointer ${
+                className={`px-2 py-1 rounded-lg text-xs font-bold cursor-pointer ${
                   logKindFilter === k ? "btn-imperial" : "surface-card text-[var(--text-muted)]"
                 }`}
               >
@@ -331,14 +334,14 @@ export function GlossaryVaultTab({
             type="text"
             value={logSearch}
             onChange={(e) => setLogSearch(e.target.value)}
-            placeholder="搜尋提問、牌名、卦名或筆記…"
-            className="w-full rounded-[3px] pl-8 pr-3 py-2 text-xs surface-card border border-[var(--border-subtle)] focus:outline-none focus:ring-1 focus:ring-[var(--accent-gold)]"
+            placeholder="搜尋歷史提問、牌名、卦名或個人覺察筆記…"
+            className="w-full rounded-xl pl-8 pr-3 py-2 text-xs surface-card border border-[var(--border-subtle)] focus:outline-none focus:ring-1 focus:ring-[var(--accent-gold)]"
           />
         </div>
 
         {divinationLogs.length === 0 ? (
-          <div className="surface-card rounded-[3px] py-5 px-4 text-center text-[11.5px] text-[var(--text-muted)]">
-            尚無紀錄。抽塔羅、盧恩或起卦後會自動保存，各保留 24 筆。
+          <div className="surface-card rounded-xl py-5 px-4 text-center text-[11px] text-[var(--text-muted)]">
+            目前尚無符合條件的占卜紀錄；每次進行塔羅、盧恩或六爻起卦後皆會自動歸檔於此（最多保留各 24 筆）。
           </div>
         ) : (
           <div className="space-y-2 lg:max-h-[260px] lg:overflow-y-auto lg:pr-1">
@@ -362,7 +365,7 @@ export function GlossaryVaultTab({
               return (
                 <div
                   key={item.id}
-                  className="surface-card rounded-[3px] p-3 border border-[var(--border-subtle)] space-y-1"
+                  className="surface-card rounded-xl p-3 border border-[var(--border-subtle)] space-y-1"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-1.5 min-w-0">
@@ -383,7 +386,7 @@ export function GlossaryVaultTab({
                       </button>
                     </div>
                   </div>
-                  <div className="text-[11.5px] text-[var(--text-main)]/92 font-medium">
+                  <div className="text-[11px] text-[var(--text-main)]/92 font-medium">
                     問：{item.question}
                   </div>
                   {item.summary && (
@@ -392,7 +395,7 @@ export function GlossaryVaultTab({
                     </div>
                   )}
                   {item.note && (
-                    <div className="text-xs px-2.5 py-1 rounded-[4px] surface-elevated tone-gold">
+                    <div className="text-xs px-2.5 py-1 rounded-lg surface-elevated tone-gold">
                       ✎ 覺察筆記：{item.note}
                     </div>
                   )}
@@ -404,10 +407,13 @@ export function GlossaryVaultTab({
       </div>
 
       {/* Curated Knowledge Tables Summary (All Classical Databases) */}
-      <div className="surface-elevated rounded-[3px] p-4 space-y-2.5">
+      <div className="surface-elevated rounded-xl p-4 space-y-2.5">
         <div className="font-serif-editorial font-bold text-sm tone-gold flex items-center justify-between flex-wrap gap-2">
           <span>
-            典籍總覽 · {totalRecordCount.toLocaleString()} 筆條目
+            內建 {tableCount} 座結構化典籍資料庫總覽（{totalRecordCount.toLocaleString()} 筆條目 ＋ {kangxiCharCount.toLocaleString()}+ 康熙實查字）
+          </span>
+          <span className="text-xs font-mono text-[var(--text-muted)]">
+            {KB_MANIFEST.dbFileCount} 模組 · {KB_MANIFEST.totalKb} KB · 同步 {(metaData?.catalogSyncedAt ?? KB_MANIFEST.syncedAt).slice(0, 10)}
           </span>
         </div>
         {kbStats ? (
@@ -435,14 +441,14 @@ export function GlossaryVaultTab({
                   type="text"
                   value={kbTableSearch}
                   onChange={(e) => setKbTableSearch(e.target.value)}
-                  placeholder="篩選典籍…"
-                  className="w-full pl-7 pr-2.5 py-1 rounded-[4px] surface-card border border-[var(--border-subtle)] text-[11.5px] focus:outline-none focus:ring-1 focus:ring-[var(--accent-gold)]"
+                  placeholder="篩選典籍資料庫..."
+                  className="w-full pl-7 pr-2.5 py-1 rounded-lg surface-card border border-[var(--border-subtle)] text-[11px] focus:outline-none focus:ring-1 focus:ring-[var(--accent-gold)]"
                 />
               </div>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
               {filteredKbTables.map((tb) => (
-                <div key={tb.key} className="surface-card rounded-[3px] p-2.5 space-y-0.5 border border-[var(--border-subtle)]">
+                <div key={tb.key} className="surface-card rounded-xl p-2.5 space-y-0.5 border border-[var(--border-subtle)]">
                   <div className="text-[11.5px] text-[var(--text-muted)] truncate">{tb.domain}</div>
                   <div className="font-bold truncate" title={tb.label}>{tb.label}</div>
                   <div className="font-mono text-xs font-bold tone-cinnabar tabular-nums">{tb.count} 筆</div>
@@ -450,46 +456,46 @@ export function GlossaryVaultTab({
               ))}
             </div>
             {filteredKbTables.length === 0 && (
-              <div className="text-center text-[11.5px] text-[var(--text-muted)] py-3">
-                查無「{kbTableSearch}」。
+              <div className="text-center text-[11px] text-[var(--text-muted)] py-3">
+                查無符合「{kbTableSearch}」的典籍資料表。
               </div>
             )}
           </div>
         ) : (
-          <div className="text-[11.5px] text-[var(--text-muted)] py-3 flex items-center gap-1.5">
+          <div className="text-[11px] text-[var(--text-muted)] py-3 flex items-center gap-1.5">
             <Loader2 className="w-3.5 h-3.5 animate-spin tone-gold" />
-            載入中…
+            正在載入典籍統計與研究目錄…
           </div>
         )}
       </div>
 
       {/* Formal Astronomical & Classical Editorial Standards */}
-      <div className="surface-elevated rounded-[3px] p-4 space-y-2.5 border border-[var(--border-subtle)]">
+      <div className="surface-elevated rounded-xl p-4 space-y-2.5 border border-[var(--border-subtle)]">
         <div className="flex items-center justify-between flex-wrap gap-2">
           <div className="font-serif-editorial font-bold text-sm tone-jade">
-            我們的準則
+            GENSHU · 玄樞 典籍編纂與天文曆法校驗準則
           </div>
           <span className="text-[11.5px] font-mono px-2 py-0.5 rounded-md pill-jade font-bold">
-            原典核對
+            確定性原典核對
           </span>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11.5px]">
-          <div className="surface-card rounded-[3px] p-3 space-y-1 border border-[var(--border-subtle)]">
-            <div className="font-bold text-[var(--text-main)]">實算，不猜測</div>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px]">
+          <div className="surface-card rounded-xl p-3 space-y-1 border border-[var(--border-subtle)]">
+            <div className="font-bold text-[var(--text-main)]">天文曆法實算底層</div>
             <p className="text-[var(--text-muted)] leading-relaxed">
-              依真太陽時與星曆實算，相同生辰結果一致。
+              採用秒級真太陽時、歷史夏令時校正與精密天文星曆，確保相同生辰 100% 重現一致盤面。
             </p>
           </div>
-          <div className="surface-card rounded-[3px] p-3 space-y-1 border border-[var(--border-subtle)]">
-            <div className="font-bold text-[var(--text-main)]">查得到出處</div>
+          <div className="surface-card rounded-xl p-3 space-y-1 border border-[var(--border-subtle)]">
+            <div className="font-bold text-[var(--text-main)]">歷代古籍原義溯源</div>
             <p className="text-[var(--text-muted)] leading-relaxed">
-              收錄《窮通寶鑑》《滴天髓》《三命通會》《紫微全書》《周易》等 {KB_MANIFEST.dbFileCount} 部典籍，附白話。
+              系統化收錄《窮通寶鑑》《滴天髓》《三命通會》《紫微全書》《周易》《Liber 777》等 {KB_MANIFEST.dbFileCount} 座原典與現代白話轉譯。
             </p>
           </div>
-          <div className="surface-card rounded-[3px] p-3 space-y-1 border border-[var(--border-subtle)]">
-            <div className="font-bold text-[var(--text-main)]">不恐嚇、顧隱私</div>
+          <div className="surface-card rounded-xl p-3 space-y-1 border border-[var(--border-subtle)]">
+            <div className="font-bold text-[var(--text-main)]">理性探索與隱私承諾</div>
             <p className="text-[var(--text-muted)] leading-relaxed">
-              不恐嚇，東西分歧並陳；檔案只留本機，免註冊。
+              堅持反宿命論、零恐嚇話術與東西方共通／矛盾並陳；所有命造檔案採本機雙軌隱私保存，免註冊不外流。
             </p>
           </div>
         </div>
@@ -497,13 +503,13 @@ export function GlossaryVaultTab({
 
       {/* Integrated Skills Registry */}
       {metaData && (
-        <div className="surface-elevated rounded-[3px] p-4 space-y-2.5">
+        <div className="surface-elevated rounded-xl p-4 space-y-2.5">
           <div className="font-serif-editorial font-bold text-sm tone-indigo">
-            收錄範圍 · {skillCount} 套
+            已收錄 {skillCount} 套東西方命理典籍與推演脈絡總覽
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             {metaData.skills.map((sk) => (
-              <div key={sk.id} className="surface-card rounded-[3px] p-2.5 space-y-0.5 border border-[var(--border-subtle)]">
+              <div key={sk.id} className="surface-card rounded-xl p-2.5 space-y-0.5 border border-[var(--border-subtle)]">
                 <div className="flex items-center justify-between gap-1.5">
                   <span className="font-bold flex items-center gap-1 truncate">
                     <CheckCircle2 className="w-3 h-3 tone-jade shrink-0" />
@@ -513,7 +519,7 @@ export function GlossaryVaultTab({
                     {sk.camp}
                   </span>
                 </div>
-                <div className="text-[11.5px] text-[var(--text-main)]/92 leading-snug">{sk.label}</div>
+                <div className="text-[11px] text-[var(--text-main)]/92 leading-snug">{sk.label}</div>
               </div>
             ))}
           </div>

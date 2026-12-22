@@ -12,6 +12,7 @@ import {
   SW_UPGRADE_REQUESTED_EVENT,
   type BeforeInstallPromptEvent,
 } from "@/components/layout/PwaServiceWorkerRegistrar";
+import { KB_MANIFEST } from "@/lib/data/kbManifest.generated";
 import {
   Download,
   ExternalLink,
@@ -50,7 +51,7 @@ export function PwaInstallBanner() {
         if (!navigator.onLine) {
           confirmedOffline = true;
           setIsOffline(true);
-          toast.info("已離線，命盤與百科仍可查閱");
+          toast.info("已切換至離線閱讀模式・本機命盤與典籍百科皆可正常查閱");
         }
       }, 1500);
     };
@@ -140,7 +141,7 @@ export function PwaInstallBanner() {
       setIsStandalone(true);
       setDeferredPrompt(null);
       setDismissed(true);
-      toast.success("已安裝完成");
+      toast.success("GENSHU · 玄樞 App 已安裝完成！");
     };
     window.addEventListener("appinstalled", onAppInstalled);
 
@@ -236,15 +237,15 @@ export function PwaInstallBanner() {
     <div className="relative z-30 space-y-2 no-print">
       {/* Live Offline Status Pill */}
       {isOffline && (
-        <div className="notice-banner px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs">
+        <div className="surface-card rounded-xl px-3.5 py-2.5 border border-[var(--accent-gold)]/55 flex items-center justify-between gap-2 text-xs">
           <div className="flex items-center gap-2 min-w-0">
-            <span className="w-7 h-7 rounded-[4px] pill-gold flex items-center justify-center shrink-0">
+            <span className="w-7 h-7 rounded-lg pill-gold flex items-center justify-center shrink-0">
               <WifiOff className="w-3.5 h-3.5" />
             </span>
             <div className="min-w-0">
-              <span className="font-semibold tone-gold">離線閱讀模式</span>
+              <span className="font-bold tone-gold">離線閱讀模式</span>
               <span className="text-[var(--text-muted)] ml-1.5">
-                命盤與百科可離線使用
+                本機命盤快取、{KB_MANIFEST.dbFileCount} 座典籍百科與符印／水晶工坊皆可離線運作
               </span>
             </div>
           </div>
@@ -253,13 +254,13 @@ export function PwaInstallBanner() {
 
       {/* Live Service Worker Update Ready Bar */}
       {updateWaiting && (
-        <div className="notice-banner relative z-30 px-3.5 py-2.5 flex items-center justify-between gap-2.5 text-xs">
+        <div className="relative z-30 antique-frame rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2.5 text-xs">
           <div className="relative z-10 flex items-center gap-2.5 min-w-0">
             <BrandEmblem size={28} variant="celadon-ground" className="shrink-0" />
             <span className="font-semibold truncate">
               {applyingUpdate
-                ? "正在更新…"
-                : "新版已就緒，點擊更新"}
+                ? "正在無縫切換至新版 GENSHU · 玄樞…"
+                : "偵測到新版 GENSHU · 玄樞典籍與功能已就緒，點擊立即無縫更新"}
             </span>
           </div>
           <div className="relative z-10 flex items-center gap-1.5 shrink-0">
@@ -267,7 +268,7 @@ export function PwaInstallBanner() {
               type="button"
               disabled={applyingUpdate}
               onClick={() => void handleApplyUpdate()}
-              className="min-h-[38px] text-[11.5px] px-3.5 py-1.5 rounded-[4px] btn-imperial font-semibold inline-flex items-center gap-1.5 cursor-pointer touch-manipulation disabled:opacity-75 whitespace-nowrap"
+              className="min-h-[38px] text-[11.5px] px-3.5 py-1.5 rounded-lg btn-imperial font-bold inline-flex items-center gap-1.5 cursor-pointer touch-manipulation disabled:opacity-75 whitespace-nowrap"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${applyingUpdate ? "animate-spin" : ""}`} />
               {applyingUpdate ? "升級中…" : "立即升級"}
@@ -278,7 +279,7 @@ export function PwaInstallBanner() {
                 onClick={() => setUpdateWaiting(false)}
                 aria-label="稍後再更新"
                 title="稍後再更新"
-                className="p-1.5 rounded-[4px] surface-elevated hover:border-[var(--border-strong)] cursor-pointer"
+                className="p-1.5 rounded-lg surface-elevated hover:border-[var(--border-strong)] cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -289,23 +290,23 @@ export function PwaInstallBanner() {
 
       {/* Smart Device-Aware Install Prompt */}
       {showInstallCard && (
-        <div className="notice-banner px-3 py-2 sm:px-3.5 sm:py-2.5 flex items-center justify-between gap-2 min-w-0">
+        <div className="surface-card rounded-xl px-3 py-2 sm:px-3.5 sm:py-2.5 border border-[var(--accent-gold)]/40 flex items-center justify-between gap-2 min-w-0">
           <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1">
             <BrandEmblem size={32} variant="celadon-ground" className="shrink-0" />
             <div className="min-w-0 flex-1">
-              <div className="text-xs font-semibold leading-snug truncate">
+              <div className="text-xs font-bold leading-snug truncate">
                 {isDesktop
-                  ? "安裝 GENSHU App"
+                  ? "安裝「GENSHU · 玄樞」獨立桌面版 App"
                   : isInAppBrowser
                   ? isIos
                     ? "請以 Safari 開啟並加入主畫面"
                     : "請以外部瀏覽器開啟並安裝 App"
-                  : "加入主畫面，離線閱讀"}
+                  : "加入主畫面・離線全螢幕閱讀"}
               </div>
-              <div className="hidden sm:block text-[11.5px] text-[var(--text-muted)] leading-snug truncate">
+              <div className="hidden sm:block text-[11px] text-[var(--text-muted)] leading-snug truncate">
                 {isDesktop
-                  ? "離線查盤，捷徑直達命盤"
-                  : "離線查盤，捷徑直達命盤"}
+                  ? "支援離線查盤、全螢幕流暢閱讀與捷徑直達 APP 首頁／八字／紫微"
+                  : "離線查盤・全螢幕閱讀・捷徑直達命盤"}
               </div>
             </div>
           </div>
@@ -313,7 +314,7 @@ export function PwaInstallBanner() {
             <button
               type="button"
               onClick={handleInstall}
-              className="min-h-[34px] text-[11.5px] px-2.5 sm:px-3 py-1 rounded-[4px] btn-imperial font-semibold flex items-center gap-1 cursor-pointer whitespace-nowrap btn-tactile"
+              className="min-h-[34px] text-[11px] px-2.5 sm:px-3 py-1 rounded-lg btn-imperial font-bold flex items-center gap-1 cursor-pointer whitespace-nowrap btn-tactile"
             >
               {isInAppBrowser ? (
                 <ExternalLink className="w-3 h-3" />
@@ -327,8 +328,8 @@ export function PwaInstallBanner() {
             <button
               type="button"
               onClick={handleDismiss}
-              className="p-1.5 rounded-[4px] surface-elevated hover:border-[var(--border-strong)] cursor-pointer"
-              aria-label="7 天內不再提示"
+              className="p-1.5 rounded-lg surface-elevated hover:border-[var(--border-strong)] cursor-pointer"
+              aria-label="暫時隱藏安裝提示（7天）"
               title="7 天內不再提示"
             >
               <X className="w-3.5 h-3.5" />
@@ -343,25 +344,25 @@ export function PwaInstallBanner() {
         onOpenChange={setShowIosGuide}
         title={
           isIos
-            ? "iPhone / iPad 安裝 GENSHU"
-            : "以預設瀏覽器安裝 GENSHU"
+            ? "iPhone / iPad 安裝「GENSHU · 玄樞」全螢幕 App"
+            : "以預設瀏覽器安裝「GENSHU · 玄樞」全螢幕 App"
         }
-        description="加入主畫面後直達命盤，離線也能查閱"
+        description={`加入主畫面後即直達 APP 書房，離線也能隨時查閱本機命盤與 ${KB_MANIFEST.dbFileCount} 座古籍百科`}
         icon={<BrandEmblem size={20} variant="celadon-ground" />}
         maxWidthClass="sm:max-w-md"
       >
         <div className="p-5 space-y-3 text-xs sm:text-[13px] leading-relaxed">
           {isInAppBrowser && (
-            <div className="flex items-start gap-3 surface-card rounded-[3px] p-3 border border-[var(--accent-gold)]/45">
-              <span className="font-mono text-xs font-semibold px-2 py-0.5 rounded-[4px] pill-gold shrink-0">
+            <div className="flex items-start gap-3 surface-card rounded-xl p-3 border border-[var(--accent-gold)]/45">
+              <span className="font-mono text-xs font-bold px-2 py-0.5 rounded-lg pill-gold shrink-0">
                 00
               </span>
               <div>
-                <div className="font-semibold text-[var(--text-main)]">
+                <div className="font-bold text-[var(--text-main)]">
                   先以 Safari 瀏覽器開啟此頁
                 </div>
                 <div className="text-[11.5px] text-[var(--text-muted)] mt-0.5">
-                  請先以 Safari 或預設瀏覽器開啟，再依下方步驟加入主畫面。
+                  您目前位於 App 內建瀏覽器，請點擊右上角或右下角選單並選擇「以預設瀏覽器／Safari 開啟」，再依下方步驟加入主畫面。
                 </div>
               </div>
             </div>
@@ -370,28 +371,28 @@ export function PwaInstallBanner() {
             {
               step: "01",
               title: "點擊 Safari 底部「分享」按鈕",
-              desc: "在螢幕下方工具列正中央。",
+              desc: "位於螢幕下方工具列正中央（方形加向上箭頭圖示）。",
             },
             {
               step: "02",
               title: "往下滑動點選「加入主畫面」",
-              desc: "點擊「加入主畫面」。",
+              desc: "點擊「加入主畫面（Add to Home Screen）」選項。",
             },
             {
               step: "03",
               title: "點擊右上角「新增」即完成！",
-              desc: "桌面會出現「玄樞」圖示，點擊直達命盤。",
+              desc: "桌面將出現「玄樞」專屬圖示，點擊即直達 APP 書房並支援離線閱讀。",
             },
           ].map((item) => (
             <div
               key={item.step}
-              className="flex items-start gap-3 surface-elevated rounded-[3px] p-3 border border-[var(--border-subtle)]"
+              className="flex items-start gap-3 surface-elevated rounded-xl p-3 border border-[var(--border-subtle)]"
             >
-              <span className="font-mono text-xs font-semibold px-2 py-0.5 rounded-[4px] pill-cinnabar shrink-0">
+              <span className="font-mono text-xs font-bold px-2 py-0.5 rounded-lg pill-cinnabar shrink-0">
                 {item.step}
               </span>
               <div>
-                <div className="font-semibold text-[var(--text-main)]">{item.title}</div>
+                <div className="font-bold text-[var(--text-main)]">{item.title}</div>
                 <div className="text-[11.5px] text-[var(--text-muted)] mt-0.5">{item.desc}</div>
               </div>
             </div>

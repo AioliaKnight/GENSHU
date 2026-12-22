@@ -11,9 +11,9 @@ const BindruneStudio = dynamic(
   () => import("./BindruneStudio").then((m) => m.BindruneStudio),
   {
     loading: () => (
-      <div className="surface-card rounded-[3px] p-6 space-y-4">
+      <div className="surface-card rounded-xl p-6 space-y-4">
         <div className="h-5 w-48 rounded skeleton-shimmer" />
-        <div className="h-64 w-full rounded-[3px] skeleton-shimmer" />
+        <div className="h-64 w-full rounded-xl skeleton-shimmer" />
       </div>
     ),
   }
@@ -45,7 +45,7 @@ export function BindruneAtelierPage({
         eyebrow="06 · EAST × WEST SIGIL & LOCKSCREEN ATELIER"
         sealLabel="卷十九・符印工坊"
         title="東西合璧符印・刺青＆開運鎖屏工坊"
-        subtitle="符印設計，預覽 9:16 鎖屏與刺青線稿。"
+        subtitle="東西合璧符印設計，即時預覽 9:16 開運鎖屏與無損微刺青線稿。"
         icon={<Wand2 className="w-4 h-4 tone-brand" />}
         actions={
           <InfoExplainer
@@ -54,7 +54,7 @@ export function BindruneAtelierPage({
             title="合體盧恩（Bindrune）設計與使用指南"
             summary="合體盧恩將 2 至 4 枚古弗薩克符文沿中軸共柱或鏡像疊合，凝聚單一明確意圖（如財富、守護、專注或感情），可作為刺青線稿或每日手機鎖屏視覺錨點。"
             details={[
-              "已帶入你的喜用五行與本命半月盧恩；建議 2～3 枚符文，線條最簡潔。",
+              "系統已自動帶入你的八字喜用五行與本命半月盧恩，建議以 2～3 枚符文為主，線條最簡潔有力且不易產生能量干擾。",
               "提供左右鏡像、古典中軸共柱、脊椎／前臂長柱與維京羅盤圓盾四種構圖，內建八種物理質感（含汝窯天青、故宮硃砂鎏金、青花靛藍星銀）與七種東西方聖幾何外框（先天八卦、黃道星盤、東西雙環合璧），並支援自訂鎖屏祈願題字與四字朱砂印章。",
               "完成後可直接下載無損 SVG 刺青線稿或高解析度 9:19.5 手機鎖屏桌布，隨時喚醒正向行動意圖。",
             ]}
