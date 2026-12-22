@@ -261,6 +261,16 @@ export function TarotDivinationWorkspace({
     setShowPhysicalModal(true);
   };
 
+  const handleSelectPhysicalSpread = (nextSpreadId: TarotSpreadId) => {
+    const nextMeta = TAROT_SPREADS.find((s) => s.id === nextSpreadId) || TAROT_SPREADS[1];
+    setSpreadId(nextSpreadId);
+    setManualSlots((prev) =>
+      Array.from({ length: nextMeta.cardCount }, (_, idx) =>
+        prev[idx] ? { ...prev[idx] } : { cardId: "", isReversed: false }
+      )
+    );
+  };
+
   const submitPhysicalDeck = async () => {
     const ids = manualSlots.map((s) => s.cardId).filter(Boolean);
     if (ids.length !== activeSpreadMeta.cardCount) {
@@ -276,7 +286,7 @@ export function TarotDivinationWorkspace({
       const data = drawTarotSpread({
         spreadId,
         question: question.trim() || SAMPLE_TAROT_QUESTIONS[0],
-        deckMode: "full78",
+        deckMode: spreadId === "shadow_work" ? "major22" : "full78",
         allowReversed: true,
         userXiYong,
         manualCards: manualSlots,
@@ -1273,9 +1283,14 @@ export function TarotDivinationWorkspace({
       <TarotPhysicalDeckModal
         open={showPhysicalModal}
         onOpenChange={setShowPhysicalModal}
+        spreadId={spreadId}
+        onSelectSpread={handleSelectPhysicalSpread}
         spreadName={activeSpreadMeta.name}
+        spreadSubtitle={activeSpreadMeta.subtitle}
         positions={activeSpreadMeta.positions}
-        questionDisplay={question.trim() || SAMPLE_TAROT_QUESTIONS[0]}
+        questionValue={question}
+        questionPlaceholder={SAMPLE_TAROT_QUESTIONS[0]}
+        onChangeQuestion={setQuestion}
         manualSlots={manualSlots}
         onChangeSlots={setManualSlots}
         submitting={submittingManual}

@@ -2,12 +2,14 @@
 
 import React, { useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
-import { getTarotArtworkPath, type TarotCardDef } from "../core";
+import { getTarotArtworkPath, TAROT_SPREADS, type TarotCardDef } from "../core";
 import { useTarotApp } from "../app/TarotProvider";
 import { TarotCardCatalogPicker } from "@/components/panels/tarot/TarotCardCatalogPicker";
+import type { TarotSpreadId } from "@/lib/types";
 import {
   BookMarked,
   Check,
+  LayoutGrid,
   RotateCw,
   Trash2,
   X,
@@ -20,15 +22,7 @@ const DECK_PRESETS = [
   "神諭／自訂牌組",
 ] as const;
 
-const SPREAD_PRESETS: Array<{
-  name: string;
-  slotLabels: string[];
-}> = [
-  { name: "單張核心覺察", slotLabels: ["核心提點"] },
-  { name: "三牌時間流", slotLabels: ["過去因由", "當下核心", "未來趨勢"] },
-  { name: "五牌十字陣", slotLabels: ["現況核心", "外在阻力", "內在助力", "潛在根源", "最終走向"] },
-  { name: "二選一抉擇陣", slotLabels: ["現況起點", "選項 A 過程", "選項 A 結果", "選項 B 過程", "選項 B 結果"] },
-];
+type LoggerSpreadOption = TarotSpreadId | "custom";
 
 interface PickedPhysicalCard {
   uid: string;
@@ -47,6 +41,7 @@ export function PhysicalReadingLoggerPanel({
   const { addJournalEntry, settings, platform } = useTarotApp();
 
   const [question, setQuestion] = useState("");
+  const [selectedSpreadId, setSelectedSpreadId] = useState<LoggerSpreadOption>("three_time");
   const [spreadName, setSpreadName] = useState("實體三牌時間流");
   const [deckName, setDeckName] = useState<string>(DECK_PRESETS[0]);
   const [note, setNote] = useState("");
@@ -54,9 +49,12 @@ export function PhysicalReadingLoggerPanel({
   const [pickedCards, setPickedCards] = useState<PickedPhysicalCard[]>([]);
   const uidCounterRef = useRef(0);
 
-  const activeSpreadPreset = useMemo(
-    () => SPREAD_PRESETS.find((p) => spreadName.includes(p.name)),
-    [spreadName]
+  const activeSpreadDef = useMemo(
+    () =>
+      selectedSpreadId === "custom"
+        ? null
+        : TAROT_SPREADS.find((s) => s.id === selectedSpreadId) || null,
+    [selectedSpreadId]
   );
 
   const assignedBadges = useMemo(() => {
@@ -71,6 +69,23 @@ export function PhysicalReadingLoggerPanel({
     return badges;
   }, [pickedCards]);
 
+  const handleSelectSpread = (nextId: LoggerSpreadOption) => {
+    setSelectedSpreadId(nextId);
+    if (nextId === "custom") {
+      setSpreadName("實體自訂牌陣");
+      return;
+    }
+    const def = TAROT_SPREADS.find((s) => s.id === nextId);
+    if (!def) return;
+    setSpreadName(`實體${def.name.split("（")[0]}`);
+    setPickedCards((prev) =>
+      prev.map((item, idx) => ({
+        ...item,
+        positionLabel: def.positions[idx]?.label || `牌位 ${idx + 1}`,
+      }))
+    );
+  };
+
   const handleAddCard = (card: TarotCardDef, isReversed: boolean) => {
     if (pickedCards.length >= 12) {
       toast.error("單筆實體牌紀錄最多收錄 12 張牌");
@@ -79,7 +94,7 @@ export function PhysicalReadingLoggerPanel({
     const nextIdx = pickedCards.length;
     uidCounterRef.current += 1;
     const defaultLabel =
-      activeSpreadPreset?.slotLabels[nextIdx] || `牌位 ${nextIdx + 1}`;
+      activeSpreadDef?.positions[nextIdx]?.label || `牌位 ${nextIdx + 1}`;
     setPickedCards((prev) => [
       ...prev,
       {
@@ -92,16 +107,6 @@ export function PhysicalReadingLoggerPanel({
     if (settings.enableHaptics) {
       platform.haptic("selection").catch(() => {});
     }
-  };
-
-  const handleApplySpreadPreset = (preset: (typeof SPREAD_PRESETS)[number]) => {
-    setSpreadName(`實體${preset.name}`);
-    setPickedCards((prev) =>
-      prev.map((item, idx) => ({
-        ...item,
-        positionLabel: preset.slotLabels[idx] || `牌位 ${idx + 1}`,
-      }))
-    );
   };
 
   const handleToggleReversed = (uid: string) => {
@@ -133,10 +138,16 @@ export function PhysicalReadingLoggerPanel({
     const cleanQuestion = question.trim() || "實體牌桌自我覺察紀錄";
     const cleanSpread = spreadName.trim() || "實體牌占卜";
     const cleanDeck = deckName.trim() || DECK_PRESETS[0];
+    const resolvedSpreadId: TarotSpreadId =
+      selectedSpreadId === "custom"
+        ? pickedCards.length === 1
+          ? "single"
+          : "three_time"
+        : selectedSpreadId;
 
     addJournalEntry({
       question: cleanQuestion,
-      spreadId: pickedCards.length === 1 ? "single" : "three_time",
+      spreadId: resolvedSpreadId,
       spreadName: cleanSpread,
       source: "physical",
       deckName: cleanDeck,
@@ -158,6 +169,8 @@ export function PhysicalReadingLoggerPanel({
     onClose();
   };
 
+  const nextSlotPreview = activeSpreadDef?.positions[pickedCards.length]?.label;
+
   return (
     <form
       onSubmit={handleSave}
@@ -173,7 +186,7 @@ export function PhysicalReadingLoggerPanel({
             <strong>錄入實體牌占卜</strong>
           </h3>
           <p className="text-[12.5px] text-[var(--text-secondary)] mt-0.5">
-            依大牌與四元素花色快速點選實體牌面，自動納入元素統計與復盤筆記。
+            先選定實體牌陣型，再依大牌與四元素花色點選牌面，自動帶入牌位名與元素統計。
           </p>
         </div>
         <button
@@ -184,6 +197,58 @@ export function PhysicalReadingLoggerPanel({
         >
           <X className="w-4 h-4" />
         </button>
+      </div>
+
+      {/* Full 10 Official Spreads + Custom Option */}
+      <div className="space-y-1.5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <label className="text-[12px] font-medium text-[var(--text-secondary)] inline-flex items-center gap-1.5">
+            <LayoutGrid className="w-3.5 h-3.5 tone-gold" />
+            選擇實體牌陣型（共 {TAROT_SPREADS.length} 種經典陣型）
+          </label>
+          {activeSpreadDef && (
+            <span className="text-[11.5px] text-[var(--text-muted)]">
+              {activeSpreadDef.subtitle}
+            </span>
+          )}
+        </div>
+        <div className="flex flex-wrap items-center gap-1.5" role="radiogroup" aria-label="選擇實體牌陣型">
+          {TAROT_SPREADS.map((sp) => {
+            const active = selectedSpreadId === sp.id;
+            return (
+              <button
+                key={sp.id}
+                type="button"
+                role="radio"
+                aria-checked={active}
+                onClick={() => handleSelectSpread(sp.id)}
+                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-[4px] text-[12px] font-medium border transition-colors cursor-pointer touch-manipulation ${
+                  active
+                    ? "btn-imperial border-transparent"
+                    : "bg-[var(--bg-reading-well)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
+                }`}
+              >
+                <span>{sp.name.split("（")[0]}</span>
+                <span className={`text-[11.5px] font-mono ${active ? "opacity-85" : "text-[var(--text-muted)]"}`}>
+                  {sp.cardCount}
+                </span>
+              </button>
+            );
+          })}
+          <button
+            type="button"
+            role="radio"
+            aria-checked={selectedSpreadId === "custom"}
+            onClick={() => handleSelectSpread("custom")}
+            className={`px-2.5 py-1 rounded-[4px] text-[12px] font-medium border transition-colors cursor-pointer touch-manipulation ${
+              selectedSpreadId === "custom"
+                ? "btn-imperial border-transparent"
+                : "bg-[var(--bg-reading-well)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
+            }`}
+          >
+            自由錄入（自訂）
+          </button>
+        </div>
       </div>
 
       {/* Question & Spread Name */}
@@ -214,70 +279,53 @@ export function PhysicalReadingLoggerPanel({
         </div>
       </div>
 
-      {/* Spread Presets + Deck Name Presets */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
-        <div className="space-y-1.5">
-          <label className="block text-[12px] font-medium text-[var(--text-secondary)]">
-            快速套用牌陣與牌位名
-          </label>
-          <div className="flex flex-wrap items-center gap-1.5">
-            {SPREAD_PRESETS.map((preset) => {
-              const active = spreadName.includes(preset.name);
-              return (
-                <button
-                  key={preset.name}
-                  type="button"
-                  onClick={() => handleApplySpreadPreset(preset)}
-                  className={`px-2.5 py-1 rounded-[4px] text-[12px] font-medium border transition-colors cursor-pointer touch-manipulation ${
-                    active
-                      ? "btn-imperial border-transparent"
-                      : "bg-[var(--bg-reading-well)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
-                  }`}
-                >
-                  {preset.name}（{preset.slotLabels.length}）
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        <div className="space-y-1.5">
-          <label className="block text-[12px] font-medium text-[var(--text-secondary)]">
-            使用實體牌組
-          </label>
-          <div className="flex flex-wrap items-center gap-1.5">
-            {DECK_PRESETS.map((preset) => (
-              <button
-                key={preset}
-                type="button"
-                onClick={() => setDeckName(preset)}
-                className={`px-2.5 py-1 rounded-[4px] text-[12px] font-medium border transition-colors cursor-pointer touch-manipulation ${
-                  deckName === preset
-                    ? "btn-imperial border-transparent"
-                    : "bg-[var(--bg-reading-well)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
-                }`}
-              >
-                {preset}
-              </button>
-            ))}
-            <input
-              type="text"
-              value={deckName}
-              onChange={(e) => setDeckName(e.target.value)}
-              aria-label="自訂實體牌組名稱"
-              placeholder="或輸入牌組名稱..."
-              className="h-8 px-2.5 rounded-[4px] border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[16px] sm:text-[12.5px] text-[var(--text-main)] focus:outline-none focus:border-[var(--accent-starlight)] min-w-[140px]"
-            />
-          </div>
+      {/* Deck Name Presets */}
+      <div className="space-y-1.5">
+        <label className="block text-[12px] font-medium text-[var(--text-secondary)]">
+          使用實體牌組
+        </label>
+        <div className="flex flex-wrap items-center gap-1.5">
+          {DECK_PRESETS.map((preset) => (
+            <button
+              key={preset}
+              type="button"
+              onClick={() => setDeckName(preset)}
+              className={`px-2.5 py-1 rounded-[4px] text-[12px] font-medium border transition-colors cursor-pointer touch-manipulation ${
+                deckName === preset
+                  ? "btn-imperial border-transparent"
+                  : "bg-[var(--bg-reading-well)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
+              }`}
+            >
+              {preset}
+            </button>
+          ))}
+          <input
+            type="text"
+            value={deckName}
+            onChange={(e) => setDeckName(e.target.value)}
+            aria-label="自訂實體牌組名稱"
+            placeholder="或輸入牌組名稱..."
+            className="h-8 px-2.5 rounded-[4px] border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[16px] sm:text-[12.5px] text-[var(--text-main)] focus:outline-none focus:border-[var(--accent-starlight)] min-w-[140px]"
+          />
         </div>
       </div>
 
       {/* Categorized 78-Card Visual Picker */}
       <div className="space-y-2 pt-1 border-t border-[var(--border-subtle)]">
-        <div className="flex items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <label className="text-[12px] font-medium text-[var(--text-secondary)]">
-            依牌組分類或快搜點選抽到的牌面（已選 <strong className="tone-gold">{pickedCards.length}</strong> / 12 張）
+            依牌組分類或快搜點選抽到的牌面（已選{" "}
+            <strong className="tone-gold">
+              {pickedCards.length}
+              {activeSpreadDef ? ` / ${activeSpreadDef.cardCount}` : " / 12"}
+            </strong>{" "}
+            張）
           </label>
+          {nextSlotPreview && (
+            <span className="text-[11.5px] px-2 py-0.5 rounded-[3px] pill-gold">
+              下一張將入位：#{pickedCards.length + 1} {nextSlotPreview}
+            </span>
+          )}
         </div>
 
         <TarotCardCatalogPicker
