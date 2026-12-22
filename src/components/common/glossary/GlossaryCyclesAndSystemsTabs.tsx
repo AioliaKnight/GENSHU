@@ -70,6 +70,7 @@ export function GlossaryCyclesAndSystemsTabs({
         r.glyph.includes(q) ||
         r.aett.includes(q) ||
         r.oldNorseMeaning.toLowerCase().includes(q) ||
+        (r.modernTheme ?? "").toLowerCase().includes(q) ||
         r.uprightPlain.toLowerCase().includes(q);
       return matchAett && matchQ;
     });
@@ -744,8 +745,18 @@ export function GlossaryCyclesAndSystemsTabs({
             <div className="text-xs tone-indigo font-semibold">
               {r.aett} · {r.element}象 · 本命半月 {r.solarRange}
             </div>
+            <div className="text-xs text-[var(--text-main)]/95 leading-relaxed">
+              <strong className="tone-gold">古北歐原義：</strong>
+              {r.oldNorseMeaning}
+            </div>
+            {r.modernTheme && (
+              <div className="text-xs text-[var(--text-secondary)] leading-relaxed">
+                <strong className="tone-indigo">現代延伸：</strong>
+                {r.modernTheme}
+              </div>
+            )}
             <div className="text-xs italic text-[var(--text-muted)]">「{r.runePoem}」</div>
-            <p className="text-[11px] text-[var(--text-main)]/90 leading-relaxed">
+            <p className="text-xs text-[var(--text-main)]/90 leading-relaxed">
               <strong className="tone-jade">正位：</strong>
               {r.uprightPlain}
             </p>

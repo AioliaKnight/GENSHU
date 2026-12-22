@@ -253,16 +253,20 @@ export function TarotDivinationWorkspace({
 
   const openPhysicalDeckModal = () => {
     const count = activeSpreadMeta.cardCount;
-    const defaults = TAROT_78_DECK.slice(0, count).map((c) => ({
-      cardId: c.id,
+    const emptySlots = Array.from({ length: count }, () => ({
+      cardId: "",
       isReversed: false,
     }));
-    setManualSlots(defaults);
+    setManualSlots(emptySlots);
     setShowPhysicalModal(true);
   };
 
   const submitPhysicalDeck = async () => {
-    const ids = manualSlots.map((s) => s.cardId);
+    const ids = manualSlots.map((s) => s.cardId).filter(Boolean);
+    if (ids.length !== activeSpreadMeta.cardCount) {
+      toast.error(`尚有 ${activeSpreadMeta.cardCount - ids.length} 個牌位未指定牌面，請先選齊`);
+      return;
+    }
     if (new Set(ids).size !== ids.length) {
       toast.error("同一副實體牌陣中不可重複選擇相同的牌，請調整重複牌位");
       return;

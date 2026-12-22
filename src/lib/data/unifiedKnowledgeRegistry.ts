@@ -425,6 +425,7 @@ export function searchUnifiedKnowledge(rawQuery: string, limit = 18): UnifiedSea
       r.nameEn.toLowerCase().includes(q) ||
       r.glyph.includes(q) ||
       r.oldNorseMeaning.toLowerCase().includes(q) ||
+      (r.modernTheme ?? "").toLowerCase().includes(q) ||
       r.uprightPlain.toLowerCase().includes(q)
     ) {
       hits.push({

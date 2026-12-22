@@ -447,6 +447,17 @@ export function RunesPanel({
     const slotCount = RUNE_SPREAD_META[spreadId].count;
     setManualPicks((prev) => {
       const next = [...prev];
+      const existingIdx = next.findIndex(
+        (p, idx) => idx < slotCount && idx !== activeManualSlot && p.runeId === rune.id
+      );
+      if (existingIdx !== -1) {
+        const currentPick = next[activeManualSlot] ?? { runeId: "fehu", reversed: false };
+        const currentDef = ELDER_FUTHARK_24.find((r) => r.id === currentPick.runeId);
+        next[existingIdx] = {
+          runeId: currentPick.runeId,
+          reversed: currentDef?.reversible ? currentPick.reversed : false,
+        };
+      }
       next[activeManualSlot] = {
         runeId: rune.id,
         reversed: rune.reversible ? next[activeManualSlot]?.reversed ?? false : false,
@@ -477,10 +488,41 @@ export function RunesPanel({
       if (lexiconRevFilter === "reversible" && !r.reversible) return false;
       if (lexiconRevFilter === "symmetrical" && r.reversible) return false;
       if (!q) return true;
-      const hay = `${r.index} ${r.glyph} ${r.nameEn} ${r.nameZh} ${r.protoGermanic ?? ""} ${r.oldNorseMeaning} ${r.runePoem} ${r.runePoemSource ?? ""} ${r.epigraphicNote ?? ""} ${r.uprightKeywords.join(" ")} ${r.merkstaveKeywords.join(" ")} ${r.uprightPlain}`.toLowerCase();
+      const hay = `${r.index} ${r.glyph} ${r.nameEn} ${r.nameZh} ${r.protoGermanic ?? ""} ${r.oldNorseMeaning} ${r.modernTheme ?? ""} ${r.runePoem} ${r.runePoemSource ?? ""} ${r.epigraphicNote ?? ""} ${r.uprightKeywords.join(" ")} ${r.merkstaveKeywords.join(" ")} ${r.uprightPlain}`.toLowerCase();
       return hay.includes(q);
     });
   }, [lexiconQuery, lexiconAett, lexiconElement, lexiconRevFilter]);
+
+  // Keyboard navigation (← / →) for Oracle spread stones & 24-Rune Lexicon
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.tagName === "SELECT" ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+      const delta = e.key === "ArrowRight" ? 1 : -1;
+      if (subTab === "oracle" && result && result.drawn.length > 1) {
+        e.preventDefault();
+        setSelectedIdx((prev) => (prev + delta + result.drawn.length) % result.drawn.length);
+      } else if (subTab === "lexicon" && filteredLexicon.length > 1) {
+        e.preventDefault();
+        setLexiconRune((curr) => {
+          const idx = filteredLexicon.findIndex((r) => r.id === curr.id);
+          const base = idx === -1 ? 0 : idx;
+          return filteredLexicon[(base + delta + filteredLexicon.length) % filteredLexicon.length];
+        });
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [subTab, result, filteredLexicon]);
 
   const transResult = useMemo(
     () =>
@@ -632,11 +674,11 @@ export function RunesPanel({
                   key={id}
                   type="button"
                   onClick={() => {
-                    if (castMode === "random") {
-                      handleCast(id);
-                    } else {
+                    if (id !== spreadId) {
                       setSpreadId(id);
                       setActiveManualSlot(0);
+                      setResult(null);
+                      setSelectedIdx(0);
                     }
                   }}
                   className={`text-left rounded-[3px] p-2.5 sm:p-3 transition-all cursor-pointer border active:scale-[0.98] ${
@@ -684,14 +726,14 @@ export function RunesPanel({
                     value={choiceOptA}
                     onChange={(e) => syncChoiceQuestion(e.target.value, choiceOptB)}
                     placeholder="輸入選項 A（例如：留在原團隊）"
-                    className="rounded-[4px] px-3 py-1.5 text-xs mingli-field"
+                    className="rounded-[4px] px-3 py-1.5 text-base sm:text-xs mingli-field"
                   />
                   <input
                     type="text"
                     value={choiceOptB}
                     onChange={(e) => syncChoiceQuestion(choiceOptA, e.target.value)}
                     placeholder="輸入選項 B（例如：跨界接新案）"
-                    className="rounded-[4px] px-3 py-1.5 text-xs mingli-field"
+                    className="rounded-[4px] px-3 py-1.5 text-base sm:text-xs mingli-field"
                   />
                 </div>
               </div>
@@ -699,7 +741,7 @@ export function RunesPanel({
 
             {/* Multi-Category Plain-Language Question Menu */}
             <div className="space-y-2">
-              <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+              <div className="flex flex-wrap items-center gap-1.5">
                 <button
                   type="button"
                   onClick={() => setQuestionTab("recommended")}
@@ -758,7 +800,7 @@ export function RunesPanel({
                     type="text"
                     value={question}
                     onChange={(e) => setQuestion(e.target.value)}
-                    className="w-full rounded-[3px] px-3.5 py-2.5 text-sm mingli-field"
+                    className="w-full rounded-[3px] px-3.5 py-2.5 text-base sm:text-sm mingli-field"
                   />
                 </div>
                 <div className="md:col-span-3 space-y-1">
@@ -770,7 +812,7 @@ export function RunesPanel({
                     value={customSeed}
                     onChange={(e) => setCustomSeed(e.target.value)}
                     placeholder="留空即隨機洗石"
-                    className="w-full rounded-[3px] px-3 py-2.5 text-xs font-mono mingli-field"
+                    className="w-full rounded-[3px] px-3 py-2.5 text-base sm:text-xs font-mono mingli-field"
                   />
                 </div>
                 <div className="md:col-span-3">
@@ -803,7 +845,17 @@ export function RunesPanel({
                 </div>
 
                 {/* Slots Row */}
-                <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                <div
+                  className={
+                    RUNE_SPREAD_META[spreadId].count === 1
+                      ? "grid grid-cols-1 max-w-[260px] gap-2"
+                      : RUNE_SPREAD_META[spreadId].count === 3
+                      ? "grid grid-cols-1 sm:grid-cols-3 gap-2"
+                      : RUNE_SPREAD_META[spreadId].count === 9
+                      ? "grid grid-cols-3 gap-2"
+                      : "grid grid-cols-2 sm:grid-cols-5 gap-2"
+                  }
+                >
                   {RUNE_SPREAD_META[spreadId].slots.map((slot, idx) => {
                     const pick = manualPicks[idx] || { runeId: "fehu", reversed: false };
                     const rune = ELDER_FUTHARK_24.find((r) => r.id === pick.runeId) || ELDER_FUTHARK_24[0];
@@ -854,20 +906,36 @@ export function RunesPanel({
                 {/* 24-Rune Quick Picker Grid */}
                 <div className="grid grid-cols-6 sm:grid-cols-8 md:grid-cols-12 gap-1.5">
                   {ELDER_FUTHARK_24.map((r) => {
-                    const currentId = manualPicks[activeManualSlot]?.runeId;
-                    const isCurrent = currentId === r.id;
+                    const slotCount = RUNE_SPREAD_META[spreadId].count;
+                    const assignedSlotIdx = manualPicks
+                      .slice(0, slotCount)
+                      .findIndex((p) => p.runeId === r.id);
+                    const isCurrent = assignedSlotIdx === activeManualSlot;
+                    const isAssignedElsewhere =
+                      assignedSlotIdx !== -1 && assignedSlotIdx !== activeManualSlot;
                     return (
                       <button
                         key={`pick-${r.id}`}
                         type="button"
                         onClick={() => handlePickManualRune(r)}
-                        className={`rounded-[4px] py-1.5 px-1 flex flex-col items-center gap-0.5 border cursor-pointer transition-colors ${
+                        className={`relative rounded-[4px] py-1.5 px-1 flex flex-col items-center gap-0.5 border cursor-pointer transition-colors ${
                           isCurrent
                             ? "bg-[var(--accent-cinnabar-bg)] border-[var(--accent-cinnabar)]"
+                            : isAssignedElsewhere
+                            ? "surface-card border-[var(--accent-gold)]/70"
                             : "surface-elevated border-transparent hover:border-[var(--accent-gold)]"
                         }`}
-                        title={`${r.nameEn} ${r.nameZh}`}
+                        title={
+                          isAssignedElsewhere
+                            ? `${r.nameEn} ${r.nameZh}（已配置於第 ${assignedSlotIdx + 1} 位，點選可與當前陣位對調）`
+                            : `${r.nameEn} ${r.nameZh}`
+                        }
                       >
+                        {assignedSlotIdx !== -1 && (
+                          <span className="absolute top-0.5 right-0.5 text-[11.5px] leading-none font-mono tone-gold">
+                            #{assignedSlotIdx + 1}
+                          </span>
+                        )}
                         <span className="font-runic text-lg tone-gold leading-none">{r.glyph}</span>
                         <span className="text-[11.5px] font-semibold truncate w-full text-center">
                           {r.nameZh.split("（")[0]}
@@ -1180,7 +1248,7 @@ export function RunesPanel({
                                     selected={isSelected}
                                   />
                                   <span
-                                    className={`text-[11.5px] px-1.5 py-0.5 rounded-full font-bold whitespace-nowrap shadow ${
+                                    className={`text-[11.5px] px-1.5 py-0.5 rounded-full font-bold whitespace-nowrap ${
                                       isSelected
                                         ? "bg-[var(--accent-cinnabar)] text-white"
                                         : "bg-[#181714]/88 text-[#ece7de]"
@@ -1308,8 +1376,8 @@ export function RunesPanel({
                             {focusedItem.rune.nameZh}
                           </h5>
                           <div className="text-xs text-[var(--text-muted)]">
-                            古北歐原義：{focusedItem.rune.oldNorseMeaning} ｜{" "}
                             {focusedItem.rune.aett} ｜ {focusedItem.rune.element}象
+                            {focusedItem.rune.protoGermanic ? ` ｜ ${focusedItem.rune.protoGermanic}` : ""}
                           </div>
                         </div>
                         <div className="flex items-center gap-2 flex-wrap">
@@ -1349,6 +1417,19 @@ export function RunesPanel({
                             : "正位顯化"}
                           </span>
                         </div>
+                      </div>
+
+                      <div className="surface-elevated rounded-[3px] p-3 text-xs space-y-1.5 border border-[var(--border-subtle)]">
+                        <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                          <strong className="tone-gold shrink-0">古北歐原義（歷史本字）：</strong>
+                          <span className="text-[var(--text-main)]">{focusedItem.rune.oldNorseMeaning}</span>
+                        </div>
+                        {focusedItem.rune.modernTheme && (
+                          <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 pt-1 border-t border-[var(--border-subtle)]/70">
+                            <strong className="tone-indigo shrink-0">現代延伸意象（占卜詮釋）：</strong>
+                            <span className="text-[var(--text-secondary)]">{focusedItem.rune.modernTheme}</span>
+                          </div>
+                        )}
                       </div>
 
                       <div className="flex flex-wrap gap-1.5">
@@ -1508,8 +1589,8 @@ export function RunesPanel({
                 type="text"
                 value={lexiconQuery}
                 onChange={(e) => setLexiconQuery(e.target.value)}
-                placeholder="搜尋符文名稱、英文、關鍵字或古詩（如 Fehu、財富、守護、雷神）..."
-                className="w-full pl-9 pr-8 py-2 rounded-[3px] mingli-field text-xs"
+                placeholder="搜尋符文名稱、古北歐原義、現代延伸或古詩（如 Fehu、牲畜、財富、冰雹）..."
+                className="w-full pl-9 pr-8 py-2 rounded-[3px] mingli-field text-base sm:text-xs"
               />
               {lexiconQuery && (
                 <button
@@ -1656,9 +1737,18 @@ export function RunesPanel({
                       {lexiconRune.reversible ? "可逆符（具 Merkstave 逆位）" : "對稱不可逆符"}
                     </span>
                   </div>
-                  <p className="text-xs text-[var(--text-secondary)]">
-                    古北歐原義：{lexiconRune.oldNorseMeaning}
-                  </p>
+                  <div className="surface-card rounded-[3px] p-2.5 text-xs space-y-1 border border-[var(--border-subtle)]">
+                    <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                      <strong className="tone-gold shrink-0">古北歐原義（歷史本字）：</strong>
+                      <span className="text-[var(--text-main)]">{lexiconRune.oldNorseMeaning}</span>
+                    </div>
+                    {lexiconRune.modernTheme && (
+                      <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 pt-1 border-t border-[var(--border-subtle)]/70">
+                        <strong className="tone-indigo shrink-0">現代延伸意象（占卜詮釋）：</strong>
+                        <span className="text-[var(--text-secondary)]">{lexiconRune.modernTheme}</span>
+                      </div>
+                    )}
+                  </div>
                 </div>
               </div>
 
@@ -1875,8 +1965,8 @@ export function RunesPanel({
                 type="text"
                 value={transInput}
                 onChange={(e) => setTransInput(e.target.value)}
-                placeholder="輸入英文名或短語（例如 Leo Lee、Strength）..."
-                className="w-full px-3.5 py-2.5 rounded-[3px] mingli-field text-sm"
+                placeholder="輸入英文名、古北歐語（如 Fé, Sól, Týr）或短語..."
+                className="w-full px-3.5 py-2.5 rounded-[3px] mingli-field text-base sm:text-sm"
               />
               <div className="surface-card rounded-[3px] p-4 border border-[var(--accent-gold)]/45 space-y-2">
                 <div className="text-[11.5px] text-[var(--text-muted)]">
@@ -1920,7 +2010,9 @@ export function RunesPanel({
           {transResult.matchedRunes.length > 0 && (
             <div className="space-y-2.5 pt-2 border-t border-[var(--border-subtle)]">
               <div className="text-xs font-bold tone-gold">
-                本組銘文蘊含的古弗薩克符石能量（共 {transResult.matchedRunes.length} 枚不重複古符）
+                {transDialect === "elder"
+                  ? `本組銘文蘊含的古弗薩克符石能量（共 ${transResult.matchedRunes.length} 枚不重複古符）`
+                  : `本組銘文對應回溯的古弗薩克同源符石（共 ${transResult.matchedRunes.length} 枚不重複根符）`}
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
                 {transResult.matchedRunes.map((r) => (

@@ -375,7 +375,10 @@ export interface RuneDefinition {
   svgOutlinePath?: string;
   nameEn: string;
   nameZh: string;
+  /** Strictly authentic historical Old Norse / Proto-Germanic / Old English literal root meaning (zero modern derived buzzwords) */
   oldNorseMeaning: string;
+  /** Modern symbolic / divinatory extension theme, strictly separated from historical root meaning */
+  modernTheme?: string;
   aett: RuneAett;
   element: "火" | "水" | "風" | "土";
   reversible: boolean; // 15 true, 9 false (symmetrical)

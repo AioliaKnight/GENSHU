@@ -1795,20 +1795,193 @@ export async function run(ctx) {
 
       const career = drawTarotSpread({ spreadId: "career_wealth", question: "工作轉型方向？", seed: "test-seed-2" });
       assert.equal(career.elementalDignityEligible, false, "career_wealth must NOT force Book T triad clamping");
+
+      // Categorized 78-card manual picker grouping & smart synonym search
+      const {
+        filterAndGroupTarotCards,
+        matchesTarotSearch,
+      } = await import("../../src/components/panels/tarot/tarotPickerHelpers.ts");
+      const majorGroups = filterAndGroupTarotCards({
+        query: "",
+        suitTab: "major",
+        majorSub: "all",
+        minorSub: "all",
+        allSub: "all",
+      });
+      assert.equal(majorGroups.length, 3, "Major Arcana must group into 3 Fool's Journey stages (0-7, 8-14, 15-21)");
+      assert.equal(
+        majorGroups.reduce((sum, g) => sum + g.cards.length, 0),
+        22,
+        "Major Arcana groups must sum to 22 cards"
+      );
+
+      const wandsGroups = filterAndGroupTarotCards({
+        query: "",
+        suitTab: "wands",
+        majorSub: "all",
+        minorSub: "all",
+        allSub: "all",
+      });
+      assert.equal(wandsGroups.length, 2, "Minor suits must split into Pips (A-10) and Court Cards (Page-King)");
+      assert.equal(wandsGroups[0].cards.length, 10, "Minor pips group must contain 10 cards");
+      assert.equal(wandsGroups[1].cards.length, 4, "Minor court group must contain 4 cards");
+
+      const allGroups = filterAndGroupTarotCards({
+        query: "",
+        suitTab: "all",
+        majorSub: "all",
+        minorSub: "all",
+        allSub: "all",
+      });
+      assert.equal(allGroups.length, 5, "All-78 view must group into 5 suits");
+      assert.equal(
+        allGroups.reduce((sum, g) => sum + g.cards.length, 0),
+        78,
+        "All-78 view must include all 78 cards without omission"
+      );
+
+      // Smart search: cross-suit auto-broadening + Traditional Chinese aliases + short codes
+      const wandsThreeHits = filterAndGroupTarotCards({
+        query: "權杖3",
+        suitTab: "major", // intentionally on Major tab -> must auto-broaden to find Wands 3
+        majorSub: "all",
+        minorSub: "all",
+        allSub: "all",
+      }).flatMap((g) => g.cards);
+      assert.ok(wandsThreeHits.some((c) => c.id === "wands-3"), "Search '權杖3' must auto-broaden and find wands-3");
+
+      const pentacleAliasHits = filterAndGroupTarotCards({
+        query: "星幣騎士",
+        suitTab: "major",
+        majorSub: "all",
+        minorSub: "all",
+        allSub: "all",
+      }).flatMap((g) => g.cards);
+      assert.ok(pentacleAliasHits.some((c) => c.id === "pentacles-12"), "Synonym '星幣騎士' must resolve to pentacles-12");
+
+      const starCard = TAROT_78_DECK.find((c) => c.id === "major-17");
+      const towerCard = TAROT_78_DECK.find((c) => c.id === "major-16");
+      assert.ok(starCard && matchesTarotSearch(starCard, "17"), "Numeric search '17' must match The Star (major-17)");
+      assert.ok(towerCard && matchesTarotSearch(towerCard, "高塔"), "Synonym '高塔' must match The Tower (major-16)");
     }
-    // --- 01.8 Elder Futhark 24 Runes: strict 24 runes (15 reversible / 9 symmetrical), no blank rune ---
+    // --- 01.8 Elder Futhark 24 Runes: strict 24 runes (15 reversible / 9 symmetrical), historical Old Norse purity & engine regressions ---
     {
-      const { ELDER_FUTHARK_24, castRunes } = await import("@/lib/engines/runesEngine");
+      const {
+        ELDER_FUTHARK_24,
+        buildRuneReadingCopyText,
+        calculateBirthRune,
+        castRunes,
+        evaluateManualRunes,
+        transliterateToRunes,
+      } = await import("@/lib/engines/runesEngine");
       assert.equal(ELDER_FUTHARK_24.length, 24, "Must have strictly 24 Elder Futhark runes");
       const revCount = ELDER_FUTHARK_24.filter((r) => r.reversible).length;
       assert.equal(revCount, 15, "Must have strictly 15 reversible and 9 symmetrical runes");
+
+      // Authentic Old Norse literal root purity (no modern MBA / New Age buzzwords leaking into oldNorseMeaning)
+      const bannedModernTerms = [
+        "流動資產",
+        "護城河",
+        "複利",
+        "風險預警",
+        "破局意志",
+        "價值交換",
+        "高頻顯化",
+        "協同加速",
+        "階段收官",
+        "突發洗牌",
+        "野性潛能",
+        "互惠聯盟",
+        "戰略推進",
+      ];
+      for (const r of ELDER_FUTHARK_24) {
+        assert.ok(r.oldNorseMeaning.trim().length > 0, `Rune ${r.id} must have oldNorseMeaning`);
+        assert.ok((r.modernTheme ?? "").trim().length > 0, `Rune ${r.id} must have modernTheme separated from oldNorseMeaning`);
+        for (const banned of bannedModernTerms) {
+          assert.ok(
+            !r.oldNorseMeaning.includes(banned),
+            `Rune ${r.id} oldNorseMeaning must stay historically authentic (found modern term: ${banned})`
+          );
+        }
+      }
+
+      // Birth Rune ISO timestamp parsing guard
+      assert.equal(
+        calculateBirthRune("1990-06-29T18:30:00Z").rune.id,
+        "fehu",
+        "calculateBirthRune must strip ISO timestamp before extracting month/day"
+      );
+      assert.equal(
+        calculateBirthRune("1990-01-05").rune.id,
+        "eihwaz",
+        "Jan 5 must wrap around to Eihwaz (Dec 27 - Jan 11)"
+      );
+
       const cast = castRunes({ spreadId: "three_norns", question: "近期方向？", seed: "rune-seed-1" });
       assert.equal(cast.drawn.length, 3);
       for (const item of cast.drawn) {
         if (!item.rune.reversible) {
-          assert.notEqual(item.orientation, "逆位", `Symmetrical rune ${item.rune.name} must never be reversed`);
+          assert.notEqual(item.orientation, "逆位", `Symmetrical rune ${item.rune.nameEn} must never be reversed`);
         }
       }
+      const copyText = buildRuneReadingCopyText(cast);
+      assert.ok(copyText.includes("古北歐原義："), "Copy text must include authentic Old Norse meaning");
+      assert.ok(copyText.includes("現代延伸意象："), "Copy text must include separated modern theme");
+
+      // Manual physical stone deduplication guard
+      const manualDedup = evaluateManualRunes({
+        spreadId: "norns",
+        question: "重複選符防呆測試",
+        picks: [
+          { runeId: "fehu", reversed: false },
+          { runeId: "fehu", reversed: false },
+          { runeId: "fehu", reversed: false },
+        ],
+      });
+      assert.equal(
+        new Set(manualDedup.drawn.map((d) => d.rune.id)).size,
+        3,
+        "evaluateManualRunes must never emit duplicate physical stones in one spread"
+      );
+
+      // Casting cloth inner-ring proximity weighting (inner highPos > outer tense)
+      const clothInnerGood = evaluateManualRunes({
+        spreadId: "casting_cloth",
+        question: "內環核心權重測試",
+        picks: [
+          { runeId: "sowilo", reversed: false }, // 內環核心 (1.5x)
+          { runeId: "raidho", reversed: false },
+          { runeId: "kenaz", reversed: false },
+          { runeId: "isa", reversed: false },
+          { runeId: "hagalaz", reversed: false }, // 外環環境 (0.65x)
+        ],
+      });
+      const clothInnerTense = evaluateManualRunes({
+        spreadId: "casting_cloth",
+        question: "內環核心權重測試",
+        picks: [
+          { runeId: "hagalaz", reversed: false }, // 內環核心 (1.5x)
+          { runeId: "raidho", reversed: false },
+          { runeId: "kenaz", reversed: false },
+          { runeId: "isa", reversed: false },
+          { runeId: "sowilo", reversed: false }, // 外環環境 (0.65x)
+        ],
+      });
+      assert.ok(
+        clothInnerGood.overallScore > clothInnerTense.overallScore,
+        `casting_cloth inner ring must carry higher weight (${clothInnerGood.overallScore} vs ${clothInnerTense.overallScore})`
+      );
+
+      // Old Norse accent folding + Younger Futhark cognate matchedRunes
+      const onTrans = transliterateToRunes("Fé Sól Týr", { dialect: "younger" });
+      assert.ok(
+        !/[éóýáíúǫ]/i.test(onTrans.runicText),
+        `Accented Old Norse letters must fold cleanly into runes (got: ${onTrans.runicText})`
+      );
+      assert.ok(
+        onTrans.matchedRunes.length >= 4,
+        `Younger Futhark transliteration must resolve cognate Elder Futhark stones (got ${onTrans.matchedRunes.length})`
+      );
     }
     // --- 01.30 Astro × Tarot Bidirectional Bridge v4.4: 12 Signs, 10 Planets, 36 Decans, Spread Projection & Refactored Astrolabe ---
     {

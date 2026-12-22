@@ -1,19 +1,14 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
-import {
-  TAROT_78_DECK,
-  getTarotArtworkPath,
-  type TarotCardDef,
-} from "../core";
+import { getTarotArtworkPath, type TarotCardDef } from "../core";
 import { useTarotApp } from "../app/TarotProvider";
+import { TarotCardCatalogPicker } from "@/components/panels/tarot/TarotCardCatalogPicker";
 import {
   BookMarked,
   Check,
-  Plus,
   RotateCw,
-  Search,
   Trash2,
   X,
 } from "lucide-react";
@@ -24,6 +19,16 @@ const DECK_PRESETS = [
   "馬賽塔羅",
   "神諭／自訂牌組",
 ] as const;
+
+const SPREAD_PRESETS: Array<{
+  name: string;
+  slotLabels: string[];
+}> = [
+  { name: "單張核心覺察", slotLabels: ["核心提點"] },
+  { name: "三牌時間流", slotLabels: ["過去因由", "當下核心", "未來趨勢"] },
+  { name: "五牌十字陣", slotLabels: ["現況核心", "外在阻力", "內在助力", "潛在根源", "最終走向"] },
+  { name: "二選一抉擇陣", slotLabels: ["現況起點", "選項 A 過程", "選項 A 結果", "選項 B 過程", "選項 B 結果"] },
+];
 
 interface PickedPhysicalCard {
   uid: string;
@@ -42,41 +47,61 @@ export function PhysicalReadingLoggerPanel({
   const { addJournalEntry, settings, platform } = useTarotApp();
 
   const [question, setQuestion] = useState("");
-  const [spreadName, setSpreadName] = useState("實體牌占卜");
+  const [spreadName, setSpreadName] = useState("實體三牌時間流");
   const [deckName, setDeckName] = useState<string>(DECK_PRESETS[0]);
   const [note, setNote] = useState("");
-  const [cardSearch, setCardSearch] = useState("");
+  const [defaultReversed, setDefaultReversed] = useState(false);
   const [pickedCards, setPickedCards] = useState<PickedPhysicalCard[]>([]);
+  const uidCounterRef = useRef(0);
 
-  const matchingCards = useMemo(() => {
-    const q = cardSearch.trim().toLowerCase();
-    if (!q) return TAROT_78_DECK.slice(0, 12);
-    return TAROT_78_DECK.filter(
-      (c) =>
-        c.name.toLowerCase().includes(q) ||
-        c.nameEn.toLowerCase().includes(q) ||
-        c.element.includes(q)
-    ).slice(0, 12);
-  }, [cardSearch]);
+  const activeSpreadPreset = useMemo(
+    () => SPREAD_PRESETS.find((p) => spreadName.includes(p.name)),
+    [spreadName]
+  );
 
-  const handleAddCard = (card: TarotCardDef) => {
+  const assignedBadges = useMemo(() => {
+    const counts: Record<string, number> = {};
+    for (const item of pickedCards) {
+      counts[item.card.id] = (counts[item.card.id] || 0) + 1;
+    }
+    const badges: Record<string, string> = {};
+    for (const [id, count] of Object.entries(counts)) {
+      badges[id] = count > 1 ? `已入×${count}` : "已入";
+    }
+    return badges;
+  }, [pickedCards]);
+
+  const handleAddCard = (card: TarotCardDef, isReversed: boolean) => {
     if (pickedCards.length >= 12) {
       toast.error("單筆實體牌紀錄最多收錄 12 張牌");
       return;
     }
-    const nextIdx = pickedCards.length + 1;
+    const nextIdx = pickedCards.length;
+    uidCounterRef.current += 1;
+    const defaultLabel =
+      activeSpreadPreset?.slotLabels[nextIdx] || `牌位 ${nextIdx + 1}`;
     setPickedCards((prev) => [
       ...prev,
       {
-        uid: `${card.id}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        uid: `${card.id}-${uidCounterRef.current}`,
         card,
-        positionLabel: `牌位 ${nextIdx}`,
-        reversed: false,
+        positionLabel: defaultLabel,
+        reversed: isReversed,
       },
     ]);
     if (settings.enableHaptics) {
       platform.haptic("selection").catch(() => {});
     }
+  };
+
+  const handleApplySpreadPreset = (preset: (typeof SPREAD_PRESETS)[number]) => {
+    setSpreadName(`實體${preset.name}`);
+    setPickedCards((prev) =>
+      prev.map((item, idx) => ({
+        ...item,
+        positionLabel: preset.slotLabels[idx] || `牌位 ${idx + 1}`,
+      }))
+    );
   };
 
   const handleToggleReversed = (uid: string) => {
@@ -143,19 +168,19 @@ export function PhysicalReadingLoggerPanel({
           <p className="text-[11.5px] uppercase tracking-[0.2em] font-display-latin text-[var(--accent-starlight)]">
             PHYSICAL DECK LOGGER
           </p>
-          <h3 className="text-[16.5px] font-serif-editorial font-semibold text-[var(--text-main)] mt-0.5 inline-flex items-center gap-1.5">
+          <h3 className="text-[16.5px] font-serif-editorial font-medium text-[var(--text-main)] mt-0.5 inline-flex items-center gap-1.5">
             <BookMarked className="w-4 h-4 text-[var(--gold-on-dark)]" />
-            錄入實體牌占卜
+            <strong>錄入實體牌占卜</strong>
           </h3>
           <p className="text-[12.5px] text-[var(--text-secondary)] mt-0.5">
-            記錄手邊抽出的實體牌面，自動納入元素統計與復盤筆記。
+            依大牌與四元素花色快速點選實體牌面，自動納入元素統計與復盤筆記。
           </p>
         </div>
         <button
           type="button"
           onClick={onClose}
           aria-label="關閉實體牌錄入表單"
-          className="w-8 h-8 rounded-[4px] inline-flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card-elevated)]"
+          className="w-8 h-8 rounded-[4px] inline-flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card-elevated)] cursor-pointer"
         >
           <X className="w-4 h-4" />
         </button>
@@ -189,90 +214,90 @@ export function PhysicalReadingLoggerPanel({
         </div>
       </div>
 
-      {/* Deck Name Presets + Custom */}
-      <div className="space-y-2">
-        <label className="block text-[12px] font-medium text-[var(--text-secondary)]">
-          使用實體牌組
-        </label>
-        <div className="flex flex-wrap items-center gap-1.5">
-          {DECK_PRESETS.map((preset) => (
-            <button
-              key={preset}
-              type="button"
-              onClick={() => setDeckName(preset)}
-              className={`px-2.5 py-1 rounded-[4px] text-[12px] font-medium border transition-colors touch-manipulation ${
-                deckName === preset
-                  ? "bg-[#284664] text-[#f7f2e8] border-[var(--gold-on-dark)]/55"
-                  : "bg-[var(--bg-reading-well)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
-              }`}
-            >
-              {preset}
-            </button>
-          ))}
-          <input
-            type="text"
-            value={deckName}
-            onChange={(e) => setDeckName(e.target.value)}
-            aria-label="自訂實體牌組名稱"
-            placeholder="或輸入牌組名稱..."
-            className="h-8 px-2.5 rounded-[4px] border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[16px] sm:text-[12.5px] text-[var(--text-main)] focus:outline-none focus:border-[var(--accent-starlight)] min-w-[140px]"
-          />
+      {/* Spread Presets + Deck Name Presets */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
+        <div className="space-y-1.5">
+          <label className="block text-[12px] font-medium text-[var(--text-secondary)]">
+            快速套用牌陣與牌位名
+          </label>
+          <div className="flex flex-wrap items-center gap-1.5">
+            {SPREAD_PRESETS.map((preset) => {
+              const active = spreadName.includes(preset.name);
+              return (
+                <button
+                  key={preset.name}
+                  type="button"
+                  onClick={() => handleApplySpreadPreset(preset)}
+                  className={`px-2.5 py-1 rounded-[4px] text-[12px] font-medium border transition-colors cursor-pointer touch-manipulation ${
+                    active
+                      ? "btn-imperial border-transparent"
+                      : "bg-[var(--bg-reading-well)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
+                  }`}
+                >
+                  {preset.name}（{preset.slotLabels.length}）
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="space-y-1.5">
+          <label className="block text-[12px] font-medium text-[var(--text-secondary)]">
+            使用實體牌組
+          </label>
+          <div className="flex flex-wrap items-center gap-1.5">
+            {DECK_PRESETS.map((preset) => (
+              <button
+                key={preset}
+                type="button"
+                onClick={() => setDeckName(preset)}
+                className={`px-2.5 py-1 rounded-[4px] text-[12px] font-medium border transition-colors cursor-pointer touch-manipulation ${
+                  deckName === preset
+                    ? "btn-imperial border-transparent"
+                    : "bg-[var(--bg-reading-well)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
+                }`}
+              >
+                {preset}
+              </button>
+            ))}
+            <input
+              type="text"
+              value={deckName}
+              onChange={(e) => setDeckName(e.target.value)}
+              aria-label="自訂實體牌組名稱"
+              placeholder="或輸入牌組名稱..."
+              className="h-8 px-2.5 rounded-[4px] border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[16px] sm:text-[12.5px] text-[var(--text-main)] focus:outline-none focus:border-[var(--accent-starlight)] min-w-[140px]"
+            />
+          </div>
         </div>
       </div>
 
-      {/* Card Picker */}
-      <div className="space-y-2.5">
+      {/* Categorized 78-Card Visual Picker */}
+      <div className="space-y-2 pt-1 border-t border-[var(--border-subtle)]">
         <div className="flex items-center justify-between gap-2">
           <label className="text-[12px] font-medium text-[var(--text-secondary)]">
-            搜尋並點選抽到的牌面（已選 {pickedCards.length} 張）
+            依牌組分類或快搜點選抽到的牌面（已選 <strong className="tone-gold">{pickedCards.length}</strong> / 12 張）
           </label>
         </div>
-        <div className="relative">
-          <Search className="w-4 h-4 text-[var(--text-muted)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-          <input
-            type="search"
-            value={cardSearch}
-            onChange={(e) => setCardSearch(e.target.value)}
-            placeholder="輸入牌名搜尋（如：愚者、星星、權杖三、Moon...）"
-            className="w-full h-10 pl-9 pr-3 rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[16px] sm:text-[13.5px] text-[var(--text-main)] focus:outline-none focus:border-[var(--accent-starlight)]"
-          />
-        </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 max-h-48 overflow-y-auto pr-0.5">
-          {matchingCards.map((card) => (
-            <button
-              key={card.id}
-              type="button"
-              onClick={() => handleAddCard(card)}
-              className="flex items-center gap-2 rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] px-2 py-1.5 text-left hover:border-[var(--accent-starlight)] transition-colors touch-manipulation"
-            >
-              <img
-                src={getTarotArtworkPath(card.id)}
-                alt={card.name}
-                className="w-7 aspect-[2/3] rounded object-cover bg-[#0e0d0b] shrink-0"
-              />
-              <div className="min-w-0 flex-1">
-                <div className="text-[12.5px] font-medium text-[var(--text-main)] truncate">
-                  {card.name}
-                </div>
-                <div className="text-[11.5px] text-[var(--text-muted)] truncate">
-                  {card.element}元素
-                </div>
-              </div>
-              <Plus className="w-3.5 h-3.5 text-[var(--accent-starlight)] shrink-0" />
-            </button>
-          ))}
-        </div>
+        <TarotCardCatalogPicker
+          onSelectCard={handleAddCard}
+          assignedBadges={assignedBadges}
+          defaultReversed={defaultReversed}
+          onChangeDefaultReversed={setDefaultReversed}
+          gridMaxHeightClass="max-h-64"
+          actionHint="點擊牌面即加入下方明細"
+        />
       </div>
 
       {/* Selected Cards List */}
       {pickedCards.length > 0 && (
-        <div className="space-y-2">
+        <div className="space-y-2 pt-1 border-t border-[var(--border-subtle)]">
           <div className="text-[12px] font-medium text-[var(--text-secondary)]">
             已選牌陣明細（可切換正／逆位與修改牌位標籤）
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            {pickedCards.map((item) => (
+            {pickedCards.map((item, idx) => (
               <div
                 key={item.uid}
                 className="flex items-center gap-2.5 rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-2"
@@ -280,13 +305,14 @@ export function PhysicalReadingLoggerPanel({
                 <img
                   src={getTarotArtworkPath(item.card.id)}
                   alt={item.card.name}
-                  className={`w-9 aspect-[2/3] rounded object-cover bg-[#0e0d0b] shrink-0 transition-transform ${
+                  className={`w-9 aspect-[2/3] rounded-[2px] object-cover bg-[var(--bg-reading-well)] shrink-0 transition-transform ${
                     item.reversed ? "rotate-180" : ""
                   }`}
                 />
                 <div className="min-w-0 flex-1 space-y-1">
-                  <div className="text-[13px] font-semibold text-[var(--text-main)] truncate">
-                    {item.card.name}
+                  <div className="text-[13px] font-medium text-[var(--text-main)] truncate">
+                    <span className="font-mono text-[11.5px] tone-gold mr-1">#{idx + 1}</span>
+                    <strong>{item.card.name}</strong>
                     {item.reversed ? "（逆位）" : "（正位）"}
                   </div>
                   <input
@@ -294,7 +320,7 @@ export function PhysicalReadingLoggerPanel({
                     value={item.positionLabel}
                     onChange={(e) => handleUpdatePosition(item.uid, e.target.value)}
                     aria-label={`${item.card.name} 牌位名稱`}
-                    className="w-full h-7 px-2 rounded-[4px] border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[12px] text-[var(--text-main)] focus:outline-none focus:border-[var(--accent-starlight)]"
+                    className="w-full h-7 px-2 rounded-[4px] border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[16px] sm:text-[12px] text-[var(--text-main)] focus:outline-none focus:border-[var(--accent-starlight)]"
                   />
                 </div>
                 <div className="flex flex-col gap-1 shrink-0">
@@ -302,9 +328,9 @@ export function PhysicalReadingLoggerPanel({
                     type="button"
                     onClick={() => handleToggleReversed(item.uid)}
                     title="切換正／逆位"
-                    className={`px-2 py-1 rounded-[4px] text-[11.5px] font-medium border inline-flex items-center gap-1 transition-colors touch-manipulation ${
+                    className={`px-2 py-1 rounded-[4px] text-[11.5px] font-medium border inline-flex items-center gap-1 transition-colors cursor-pointer touch-manipulation ${
                       item.reversed
-                        ? "bg-[#b04038]/15 text-[#b04038] border-[#b04038]/40"
+                        ? "pill-cinnabar border-[var(--accent-cinnabar)]/40"
                         : "bg-[var(--bg-reading-well)] text-[var(--text-secondary)] border-[var(--border-subtle)]"
                     }`}
                   >
@@ -315,7 +341,7 @@ export function PhysicalReadingLoggerPanel({
                     type="button"
                     onClick={() => handleRemoveCard(item.uid)}
                     aria-label={`移除 ${item.card.name}`}
-                    className="px-2 py-1 rounded-[4px] text-[11.5px] text-[var(--text-muted)] hover:text-[var(--accent-cinnabar)] inline-flex items-center justify-center"
+                    className="px-2 py-1 rounded-[4px] text-[11.5px] text-[var(--text-muted)] hover:text-[var(--accent-cinnabar)] inline-flex items-center justify-center cursor-pointer"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
@@ -344,16 +370,16 @@ export function PhysicalReadingLoggerPanel({
         <button
           type="button"
           onClick={onClose}
-          className="px-4 min-h-[40px] rounded-[3px] text-[13px] font-medium border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-main)]"
+          className="px-4 min-h-[40px] rounded-[3px] text-[13px] font-medium border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-main)] cursor-pointer"
         >
           取消
         </button>
         <button
           type="submit"
           disabled={pickedCards.length === 0}
-          className="inline-flex items-center gap-1.5 px-4 min-h-[40px] rounded-[3px] text-[13px] font-semibold bg-[#284664] text-[#f7f2e8] border border-[var(--gold-on-dark)]/55 hover:bg-[#315477] disabled:opacity-45 transition-colors touch-manipulation"
+          className="inline-flex items-center gap-1.5 px-4 min-h-[40px] rounded-[3px] text-[13px] font-medium btn-imperial disabled:opacity-45 transition-colors cursor-pointer touch-manipulation"
         >
-          <Check className="w-4 h-4 text-[var(--gold-on-dark)]" />
+          <Check className="w-4 h-4" />
           寫入占卜日誌
         </button>
       </div>

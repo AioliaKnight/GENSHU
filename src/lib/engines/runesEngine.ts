@@ -38,22 +38,29 @@ function xmur3(str: string) {
 }
 
 
+let fallbackSeedCounter = 0;
+
 function generateEntropySeed(): string {
   if (typeof globalThis !== "undefined" && globalThis.crypto?.getRandomValues) {
     const arr = new Uint32Array(2);
     globalThis.crypto.getRandomValues(arr);
     return `rune-${arr[0].toString(36)}${arr[1].toString(36)}`;
   }
-  return `rune-${Date.now().toString(36)}-${Math.floor(Math.random() * 1e8).toString(36)}`;
+  fallbackSeedCounter = (fallbackSeedCounter + 1) >>> 0;
+  const mix = xmur3(`${Date.now()}-${fallbackSeedCounter}`)();
+  return `rune-${Date.now().toString(36)}-${mix.toString(36)}`;
 }
 
 // =============================================================================
 // 1. Personal Half-Month Solar Birth Rune (本命盧恩符文)
 // =============================================================================
 export function calculateBirthRune(birthDate: string): BirthRuneProfile {
-  const parts = birthDate.split("-").map(Number);
-  const m = parts[1] || 1;
-  const d = parts[2] || 1;
+  const dateOnly = birthDate.trim().split("T")[0] || "";
+  const parts = dateOnly.split("-");
+  const parsedM = Number.parseInt(parts[1] ?? "", 10);
+  const parsedD = Number.parseInt(parts[2] ?? "", 10);
+  const m = Number.isFinite(parsedM) && parsedM >= 1 && parsedM <= 12 ? parsedM : 1;
+  const d = Number.isFinite(parsedD) && parsedD >= 1 && parsedD <= 31 ? parsedD : 1;
   const md = m * 100 + d;
 
   // Ordered around the solar year starting June 29 (629)
@@ -159,11 +166,15 @@ export const RUNE_SPREAD_META: Record<
 };
 
 function scoreRune(item: DrawnRuneItem): number {
-  const highPos = ["fehu", "wunjo", "sowilo", "jera", "gebo", "ansuz", "dagaz", "tiwaz", "othala", "algiz"];
-  const tense = ["hagalaz", "nauthiz", "isa", "thurisaz"];
-  let s = 68;
-  if (highPos.includes(item.rune.id)) s += 16;
-  else if (tense.includes(item.rune.id)) s -= 10;
+  const highPos = new Set(["fehu", "wunjo", "sowilo", "jera", "gebo", "ansuz", "dagaz", "tiwaz", "othala", "algiz"]);
+  const steadyPos = new Set(["uruz", "raidho", "kenaz", "berkano", "ehwaz", "ingwaz"]);
+  const reflective = new Set(["eihwaz", "perthro", "mannaz", "laguz"]);
+  const tense = new Set(["hagalaz", "nauthiz", "isa", "thurisaz"]);
+  let s = 66;
+  if (highPos.has(item.rune.id)) s = 84;
+  else if (steadyPos.has(item.rune.id)) s = 74;
+  else if (reflective.has(item.rune.id)) s = 67;
+  else if (tense.has(item.rune.id)) s = 56;
   if (item.orientation === "逆位") s -= 24;
   return Math.max(25, Math.min(96, s));
 }
@@ -286,15 +297,25 @@ function buildRuneSpreadResult(params: {
     土: 0,
   };
   let merkstaveCount = 0;
-  let avgScore = 0;
+  let weightedScoreSum = 0;
+  let totalWeight = 0;
 
   for (const item of drawn) {
     aettCounts[item.rune.aett] += 1;
     elementCounts[item.rune.element] += 1;
     if (item.orientation === "逆位") merkstaveCount += 1;
-    avgScore += scoreRune(item);
+    const weight =
+      params.spreadId === "casting_cloth"
+        ? item.clothRing === "內環核心"
+          ? 1.5
+          : item.clothRing === "外環環境"
+          ? 0.65
+          : 1.0
+        : 1.0;
+    weightedScoreSum += scoreRune(item) * weight;
+    totalWeight += weight;
   }
-  avgScore = drawn.length > 0 ? Math.round(avgScore / drawn.length) : 68;
+  const avgScore = totalWeight > 0 ? Math.round(weightedScoreSum / totalWeight) : 68;
 
   const dominantAett = (Object.entries(aettCounts).sort((a, b) => b[1] - a[1])[0]?.[0] ||
     "弗雷亞之組") as RuneAett;
@@ -466,10 +487,16 @@ export function evaluateManualRunes(input: {
 }): RuneSpreadResult {
   const spread = RUNE_SPREAD_META[input.spreadId] || RUNE_SPREAD_META.norns;
   const byId = new Map(ELDER_FUTHARK_24.map((r) => [r.id, r]));
+  const usedIds = new Set<string>();
 
   const drawn: DrawnRuneItem[] = spread.slots.map((slot, idx) => {
     const pick = input.picks[idx];
-    const rune = (pick && byId.get(pick.runeId)) || ELDER_FUTHARK_24[idx % ELDER_FUTHARK_24.length];
+    const requested = pick ? byId.get(pick.runeId) : undefined;
+    const rune =
+      requested && !usedIds.has(requested.id)
+        ? requested
+        : ELDER_FUTHARK_24.find((r) => !usedIds.has(r.id)) || ELDER_FUTHARK_24[idx % ELDER_FUTHARK_24.length];
+    usedIds.add(rune.id);
     const orientation: DrawnRuneItem["orientation"] = !rune.reversible
       ? "對稱不可逆"
       : pick?.reversed
@@ -584,10 +611,34 @@ const RUNE_TO_LATIN_MAP: Record<string, string> = {
   "ᛟ": "o", "ᛠ": "ea", "ᚣ": "y", "ᛦ": "r", "᛬": " ", "᛫": " ", "᛭": ". ",
 };
 
+const OLD_NORSE_ACCENT_FOLD: Record<string, string> = {
+  á: "a", à: "a", â: "a", ä: "a", å: "a", ā: "a",
+  é: "e", è: "e", ê: "e", ë: "e", ē: "e",
+  í: "i", ì: "i", î: "i", ï: "i", ī: "i",
+  ó: "o", ò: "o", ô: "o", ō: "o", ǫ: "o",
+  ú: "u", ù: "u", û: "u", ü: "u", ū: "u",
+  ý: "y", ÿ: "y", ȳ: "y",
+};
+
 const RUNE_BY_GLYPH = new Map<string, RuneDefinition>([
   ...ELDER_FUTHARK_24.map((r) => [r.glyph, r] as [string, RuneDefinition]),
   ["ᛊ", ELDER_FUTHARK_24[15]], // Archaic Kylver 4-stroke Sowilo variant ᛊ -> ᛋ
   ["ᛋ", ELDER_FUTHARK_24[15]],
+  // Younger Futhark & Anglo-Saxon Futhorc cognate mappings to their Elder Futhark root
+  ["ᛅ", ELDER_FUTHARK_24[3]],  // Younger Ár/Áss -> Ansuz
+  ["ᚴ", ELDER_FUTHARK_24[5]],  // Younger Kaun -> Kenaz
+  ["ᚼ", ELDER_FUTHARK_24[8]],  // Younger Hagall -> Hagalaz
+  ["ᛘ", ELDER_FUTHARK_24[19]], // Younger Maðr -> Mannaz
+  ["ᛦ", ELDER_FUTHARK_24[14]], // Younger Ýr (-R) -> Algiz
+  ["ᚪ", ELDER_FUTHARK_24[3]],  // Futhorc Āc -> Ansuz
+  ["ᚫ", ELDER_FUTHARK_24[3]],  // Futhorc Æsc -> Ansuz
+  ["ᚩ", ELDER_FUTHARK_24[3]],  // Futhorc Ōs -> Ansuz
+  ["ᚳ", ELDER_FUTHARK_24[5]],  // Futhorc Cēn -> Kenaz
+  ["ᚻ", ELDER_FUTHARK_24[8]],  // Futhorc Hægl -> Hagalaz
+  ["ᛄ", ELDER_FUTHARK_24[11]], // Futhorc Gēr -> Jera
+  ["ᛝ", ELDER_FUTHARK_24[21]], // Futhorc Ing -> Ingwaz
+  ["ᛠ", ELDER_FUTHARK_24[18]], // Futhorc Ēar -> Ehwaz
+  ["ᚣ", ELDER_FUTHARK_24[1]],  // Futhorc Ȳr -> Uruz
 ]);
 
 export function decodeRunesToLatin(runicInput: string): string {
@@ -629,7 +680,9 @@ export function transliterateToRunes(
       ? YOUNGER_SINGLE
       : FUTHORC_SINGLE;
 
-  const lower = text.trim().toLowerCase();
+  const lower = Array.from(text.trim().toLowerCase())
+    .map((ch) => OLD_NORSE_ACCENT_FOLD[ch] ?? ch)
+    .join("");
   let runic = "";
   let i = 0;
   while (i < lower.length) {
@@ -997,6 +1050,10 @@ export function buildRuneReadingCopyText(result: RuneSpreadResult): string {
     lines.push(
       `• ${item.positionLabel}：${item.rune.glyph} ${item.rune.nameEn} ${item.rune.nameZh}（${item.orientation}｜${item.rune.aett}・${item.rune.element}象）`
     );
+    lines.push(`  古北歐原義：${item.rune.oldNorseMeaning}`);
+    if (item.rune.modernTheme) {
+      lines.push(`  現代延伸意象：${item.rune.modernTheme}`);
+    }
     lines.push(`  關鍵詞：${item.activeKeywords.join("、")}`);
     lines.push(`  解讀：${item.activePlain}`);
     lines.push(`  古詩：「${item.rune.runePoem}」`);
