@@ -1199,7 +1199,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
 
           {events.length === 0 ? (
             <div className="rounded-xl border border-dashed border-[var(--border-strong)] px-4 py-5 text-center text-xs text-[var(--text-muted)]">
-              尚未記錄人生里程碑；新增 1–3 筆重要年份事件後，系統將自動為你對齊大運節奏。
+              還沒有記下里程碑。畢業、搬家、結婚、轉職，那些日子寫下來，流年對照更有感覺。
             </div>
           ) : (
             <div className="space-y-2 lg:max-h-56 lg:overflow-y-auto lg:pr-1">

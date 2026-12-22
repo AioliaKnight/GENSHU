@@ -966,7 +966,7 @@ export function NamingStudioPage({
 
         {rankedCandidates.length === 0 ? (
           <div className="reading-well rounded-xl p-5 text-center text-xs text-[var(--text-muted)]">
-            目前尚未加入候選姓名。請在上方調整測試名字後，點擊「加入候選評比」開始建立比對清單。
+            候選名單還空著。先把心裡念過幾遍的名字放進來，筆畫音韻排在一起慢慢比。
           </div>
         ) : (
           <div className="overflow-x-auto">

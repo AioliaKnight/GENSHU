@@ -205,7 +205,7 @@ export function LoginScreenClient() {
           // (e.g. after iOS Safari / PWA parallel callback prefetch) never flashes a false error.
           const errMsg =
             authError === "code_expired"
-              ? "登入連結已逾期或已使用，請重新點擊登入"
+              ? "登入連結過期了，像茶涼了重泡一杯，再點一次登入就好"
               : authError === "pkce_missing"
                 ? "請在原本開啟登入的瀏覽器完成驗證，或重新點擊登入"
                 : "登入驗證未完成，請再試一次";
@@ -347,7 +347,7 @@ export function LoginScreenClient() {
           return;
         }
         if (!res.hasBackup || !res.snapshot) {
-          toast.info("雲端尚未有備份");
+          toast.info("雲端還沒有備份，命造都好好存在這台裝置裡，放心");
           return;
         }
         const imported = importMingliVault(JSON.stringify(res.snapshot), "merge");
@@ -358,7 +358,7 @@ export function LoginScreenClient() {
       const res = await fetch("/api/cloud/backup", { cache: "no-store" });
       const data = await res.json();
       if (!res.ok || !data.hasBackup || !data.snapshot) {
-        toast.info("雲端尚未有備份");
+        toast.info("雲端還沒有備份，命造都好好存在這台裝置裡，放心");
         return;
       }
       const imported = importMingliVault(JSON.stringify(data.snapshot), "merge");

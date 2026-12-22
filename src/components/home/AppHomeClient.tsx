@@ -1813,7 +1813,7 @@ export function AppHomeClient() {
                         className="flex items-center justify-between gap-3 rounded-xl reading-well border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] px-3.5 py-3 transition-colors group"
                       >
                         <span className="text-xs text-[var(--text-muted)]">
-                          尚未釘選親友檔案，可隨時新增
+                          還沒有釘選的人，把最常惦記的那位放前面
                         </span>
                         <span className="text-xs font-bold tone-brand inline-flex items-center gap-0.5 shrink-0">
                           新增

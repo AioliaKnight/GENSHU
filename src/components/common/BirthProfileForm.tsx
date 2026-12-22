@@ -601,7 +601,7 @@ export function BirthProfileForm({
                 <Star className="w-5 h-5 tone-gold" />
               </div>
               <div className="space-y-1">
-                <div className="font-serif-editorial font-bold text-sm">尚未收藏任何命造檔案</div>
+                <div className="font-serif-editorial font-bold text-sm">書房還空著，先放進第一張命造</div>
                 <p className="text-[11.5px] text-[var(--text-muted)] max-w-sm mx-auto leading-relaxed">
                   建立自己、伴侶、家人或事業夥伴的生辰檔案後，即可在此一鍵切換十脈盤面，並直接帶入東西三脈雙人合盤。
                 </p>

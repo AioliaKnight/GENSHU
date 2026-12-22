@@ -89,7 +89,7 @@ function AppleMarkIcon({ className = "w-4 h-4" }: { className?: string }) {
 }
 
 function formatIsoTime(iso?: string): string {
-  if (!iso) return "尚未備份";
+  if (!iso) return "還沒備份，資料在本機很安全";
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return iso;
   return d.toLocaleString("zh-TW", {
@@ -293,7 +293,7 @@ export function AccountCloudDialog({
           return;
         }
         if (!res.hasBackup || !res.snapshot) {
-          toast.info("雲端尚未有備份");
+          toast.info("雲端還沒有備份，命造都好好存在這台裝置裡，放心");
           return;
         }
         const result = importMingliVault(JSON.stringify(res.snapshot), mode);
@@ -315,7 +315,7 @@ export function AccountCloudDialog({
         return;
       }
       if (!data.hasBackup || !data.snapshot) {
-        toast.info("雲端尚未有備份");
+        toast.info("雲端還沒有備份，命造都好好存在這台裝置裡，放心");
         return;
       }
       const result = importMingliVault(JSON.stringify(data.snapshot), mode);

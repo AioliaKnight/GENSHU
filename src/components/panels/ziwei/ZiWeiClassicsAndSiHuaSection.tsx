@@ -717,7 +717,7 @@ export function ZiWeiClassicsAndSiHuaSection({
             </MotionStaggerGrid>
           ) : (
             <p className="text-xs text-[var(--text-muted)] py-4 text-center">
-              此分類暫無命中原典，請切換「全部」檢視完整命中古賦。
+              這一類先空著，看看「全部」裡其他流派怎麼說。
             </p>
           )}
 

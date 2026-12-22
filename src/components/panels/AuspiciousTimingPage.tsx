@@ -571,7 +571,7 @@ export function AuspiciousTimingPage({
           {timingDays && filteredDays.length === 0 && (
             <div className="surface-card rounded-xl p-6 text-center space-y-2.5">
               <p className="text-sm font-semibold text-[var(--text-main)]">
-                此區間內暫無完全符合此場景的日期
+                這一格先空著，換個範圍看看，好日子常在旁邊
               </p>
               <p className="text-xs text-[var(--text-muted)]">
                 建議切換為「未來 14 日」擴大搜尋窗口，或檢視全部日期與個人吉時。

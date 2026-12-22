@@ -3,6 +3,7 @@
 import React, { useEffect } from "react";
 import { BrandLockup, CelestialArchivalBackdrop, SongColophonRule } from "@/components/common/BrandEmblem";
 import { RefreshCw, RotateCcw } from "lucide-react";
+import { pickWarmCopy } from "@/lib/warmCopyBank";
 
 export default function GlobalError({
   error,
@@ -34,10 +35,10 @@ export default function GlobalError({
           <div className="space-y-1.5">
             <div className="editorial-eyebrow">RECOVERY BOUNDARY</div>
             <h1 className="font-serif-editorial text-lg sm:text-xl font-bold tracking-[0.05em] text-[var(--text-main)]">
-              排盤畫面暫時中斷
+              畫面先停一停
             </h1>
             <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
-              系統在渲染這個模組時遇到未預期狀況。您的本機命造與占卜紀錄皆安全保存，點擊下方即可重新載入。
+              {pickWarmCopy("errorRecovery", 1)}
             </p>
           </div>
           {error?.digest && (

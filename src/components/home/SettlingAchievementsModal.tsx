@@ -376,7 +376,7 @@ export function SettlingAchievementsModal({
                           decoding="async"
                         />
                         <p className="text-xs font-medium text-[var(--text-secondary)]">
-                          尚未留下定心打卡紀錄
+                          還沒有留下紀錄，今天呼吸三次就是第一筆
                         </p>
                         <p className="text-[11px] text-[var(--text-muted)]">
                           完成一次三息呼吸或九響敲木魚，即可蓋下第一枚硃砂定心印並解鎖徽章。
