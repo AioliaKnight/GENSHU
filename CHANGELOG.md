@@ -2,6 +2,10 @@
 
 > Active recent releases (`v12.230`–latest). Older historical releases are preserved in [`docs/archive/CHANGELOG_ARCHIVE.md`](./docs/archive/CHANGELOG_ARCHIVE.md).
 
+## [12.311.0] - 2026-12-22
+### Fixed
+- **靈獸圖逐張審查修復**：立繪場景 6 張對最低標準錨點逐張核（完整背景、坐山石主角、雲氣山巒花草、潑墨金箔、識別）合格保留；Q 版 75 張拼圖逐張審，樞小鶴 4 態（bell-dance/happy-laugh/lantern-flight/morning-bell）右翼去背挖洞透底填回青瓷翼色，窯小猊 sticker-yawn 的 Zzz 字母氣泡重繪無字版（雲紋圍領、硃砂點、頭頂無環）。引擎未動。
+
 ## [12.310.0] - 2026-12-22
 ### Changed
 - **立繪與 Q 版徹底分開**：立繪改完整背景場景畫（陽宣紙／陰墨底，`*-standing-scene-{yang,yin}.svg`，主體坐山石、雲氣花草、潑墨金箔，一幅畫非去背貼紙），Q 版維持去背平面貼紙；圖檔、元件（`MascotStandingScene`／`MascotQInteraction`）、應用、遮罩全分開，首頁分卡分框、品牌頁改立繪場景，全站引用混用清零。識別維持定案：玄小狐雙角單尾、窯小猊無環抱空白印、樞小鶴丹頂羅盤銜卷。引擎未動。
