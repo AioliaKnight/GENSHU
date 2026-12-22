@@ -3,7 +3,7 @@
 import React from "react";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { BrandEmblem } from "@/components/common/BrandEmblem";
-import { SongCornerMarks, SongVermilionChop } from "@/components/common/EditorialPrimitives";
+import { SongCornerMarks } from "@/components/common/EditorialPrimitives";
 import { TactileFolioCard } from "@/components/common/TactileFolioCard";
 import type { UnifiedAnalysisResponse } from "@/lib/types";
 import {
@@ -267,7 +267,6 @@ export function OnboardingArtCards({
           {/* Archival Issue Metadata Strip */}
           <div className="flex items-center justify-between gap-2 pb-3 border-b border-[var(--border-subtle)] text-[11.5px] font-mono tracking-[0.14em] text-[var(--text-muted)]">
             <span className="inline-flex items-center gap-2 tone-gold font-bold">
-              <SongVermilionChop char={variant === "origin" ? "印" : variant === "axiom" ? "箴" : "和"} />
               <span>
                 {variant === "origin"
                   ? "NO. 01 · ORIGIN SEAL"

@@ -918,7 +918,7 @@ export function RitualOnboardingClient() {
 
                           <div className="space-y-2">
                             <div className="inline-flex items-center gap-2 text-xs font-mono tracking-[0.22em] tone-gold font-bold">
-                              <span>01 / 04 · 立名定儀</span><SongVermilionChop char="名" />
+                              <span>01 / 04 · 立名定儀</span>
                             </div>
                             <h1 className="font-serif-editorial text-2xl sm:text-3xl font-bold tracking-[0.04em] text-[var(--text-main)] leading-snug">
                               我們該如何稱呼你？

@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { BrandEmblem, BrandLockup, SongColophonRule, CelestialArchivalBackdrop } from "@/components/common/BrandEmblem";
-import { SongCornerMarks, SongVermilionChop } from "@/components/common/EditorialPrimitives";
+import { SongCornerMarks } from "@/components/common/EditorialPrimitives";
 import {
   QuickBirthChartBar,
   type QuickBirthPreviewSnapshot,
@@ -550,14 +550,13 @@ export function LandingPageClient() {
         {/* 4. Section 01: Guided Scenarios & 3-Step Reading Ritual */}
         <section
           id="guide"
-          className="scroll-mt-20 max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24 space-y-16"
+          className="scroll-mt-20 max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-10"
         >
           <div className="space-y-8">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
               <div className="space-y-2 max-w-2xl">
                 <div className="inline-flex items-center gap-2 text-[11.5px] font-mono tracking-[0.2em] uppercase tone-brand font-bold">
                   <span>01 · 從你在意的事開始</span>
-                  <SongVermilionChop char="問" />
                 </div>
                 <h2 className="font-serif-editorial text-2xl sm:text-[32px] font-bold tracking-[0.03em] leading-snug text-[var(--text-main)]">
                   現在最想先看哪一個問題？
@@ -644,7 +643,7 @@ export function LandingPageClient() {
         {/* 5. Section 02: Compact Brand Philosophy Bridge (Full Brand Book lives at /brand) */}
         <section
           id="brand-story"
-          className="scroll-mt-20 border-y border-[var(--border-subtle)]/80 bg-[var(--bg-card)]/45 py-12 sm:py-16"
+          className="scroll-mt-20 border-y border-[var(--border-subtle)]/80 bg-[var(--bg-card)]/45 py-9 sm:py-12"
         >
           <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-6">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
@@ -709,13 +708,12 @@ export function LandingPageClient() {
         {/* 6. Section 03: Flagship Trio & 6-Layer × 20-Module Interactive Atlas */}
         <section
           id="modules"
-          className="scroll-mt-20 max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24 space-y-12"
+          className="scroll-mt-20 max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-8"
         >
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-2 max-w-2xl">
               <div className="inline-flex items-center gap-2 text-[11.5px] font-mono tracking-[0.2em] uppercase tone-brand font-bold">
                 <span>03 · 全部功能一覽</span>
-                <SongVermilionChop char="器" />
               </div>
               <h2 className="font-serif-editorial text-2xl sm:text-[32px] font-bold tracking-[0.03em] leading-snug text-[var(--text-main)]">
                 核心入口與完整功能
@@ -823,7 +821,7 @@ export function LandingPageClient() {
         {/* 7. Section 04: Transparent Pricing Plans */}
         <section
           id="pricing"
-          className="scroll-mt-20 border-t border-[var(--border-subtle)]/80 bg-[var(--bg-card)]/40 py-16 sm:py-24"
+          className="scroll-mt-20 border-t border-[var(--border-subtle)]/80 bg-[var(--bg-card)]/40 py-10 sm:py-14"
         >
           <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-10">
             <div className="space-y-2 max-w-2xl">
@@ -932,8 +930,8 @@ export function LandingPageClient() {
         </section>
 
         {/* 8. Section 05: Compact FAQ Accordion & Closing Gallery CTA */}
-        <section id="faq" className="scroll-mt-20 border-t border-[var(--border-subtle)]/80 py-16 sm:py-24">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-12">
+        <section id="faq" className="scroll-mt-20 border-t border-[var(--border-subtle)]/80 py-10 sm:py-14">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-8">
             <div className="space-y-2">
               <div className="text-[11.5px] font-mono tracking-[0.2em] uppercase tone-brand font-bold">
                 05 · 常見問題

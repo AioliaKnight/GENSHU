@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Mail, RefreshCw, ShieldCheck } from "lucide-react";
 import { LegalPageShell } from "@/components/legal/LegalPageShell";
-import { SongCornerMarks, SongExhibitionPlate, SongVermilionChop } from "@/components/common/EditorialPrimitives";
+import { SongCornerMarks, SongExhibitionPlate } from "@/components/common/EditorialPrimitives";
 import { LocalDataEraserCard } from "@/components/legal/LocalDataEraserCard";
 import { DATA_DELETION_STEPS, LEGAL_META, SUPPORT_FAQS } from "@/lib/legal";
 import { buildSupportJsonLd, SITE_URL } from "@/lib/seoRoutes";
@@ -106,7 +106,6 @@ export default function SupportPage() {
             <h2 className="font-serif-editorial text-lg sm:text-xl font-bold text-[var(--text-main)]">
               帳號與個人資料刪除中心
             </h2>
-            <SongVermilionChop char="約" />
           </div>
           <p className="text-xs text-[var(--text-secondary)]">
             依 Apple App Store（Guideline 5.1.1(v)）與 Google Play 資料刪除規範，您可隨時透過以下三步驟完整刪除本機與任何客服／雲端聯繫紀錄：

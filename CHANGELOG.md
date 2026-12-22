@@ -2,6 +2,11 @@
 
 > Active recent releases (`v12.230`–latest). Older historical releases are preserved in [`docs/archive/CHANGELOG_ARCHIVE.md`](./docs/archive/CHANGELOG_ARCHIVE.md).
 
+## [12.296.0] - 2026-12-22
+### Changed
+- **留白優化（創辦人確認圖後推送）**：專館區改紙紋層次面板、分類編輯索引行、主角大卡破等分、紅框單字籤全站刪除、品牌與落地頁 section 間距收斂。
+- **CI #603/#604 根因修復**：本機 `public/mascot/` 多 3 張未推送的 hero PNG，使生成文件計數（60）與 CI 重算（57）漂移，sync audit 失敗；本機專屬圖移出 public，文件重新同步。引擎未動。
+
 ## [12.295.0] - 2026-12-22
 ### Changed
 - **Toast 通知系統恢復 v12.282 設計（創辦人指示）**：多數 UIUX 恢復 8cdedec 時舊 sonner `richColors` 綠色 toast 一併回來，本版找回 v12.282 統一通知設計套回現行基準——toast／modal／banner 共用宣紙墨字金線 `notice-surface`／`notice-banner`／`notice-title`，狀態只以左側色線與圖示區分（成功青瓷、警告赭石、錯誤朱砂、資訊金），陰陽雙面同一語言；AppDialog、PricingModal、PwaInstallBanner 同步套用。引擎未動。

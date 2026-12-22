@@ -7,7 +7,7 @@
 
 | Metric | Live Value | Source of Truth |
 | :--- | :--- | :--- |
-| **Package Version / SW Cache** | `12.295.0` (`v12.295`) / `v82` | `package.json` · `public/sw.js` |
+| **Package Version / SW Cache** | `12.296.0` (`v12.296`) / `v82` | `package.json` · `public/sw.js` |
 | **SEO Release Timestamp** | `2026-12-22T00:00:00.000Z` | `src/lib/seoRoutes.ts` (`SITE_RELEASE_LASTMOD`) |
 | **Audited Classical & Narrative DBs** | **108 modules** (`3415.7 KB` / `52,833 lines`) | `src/lib/data/kbManifest.generated.ts` |
 | **Deterministic Engine Modules** | **99 files** | `src/lib/engines/**/*.ts` |
@@ -17,7 +17,7 @@
 | **Static Tarot Card SEO Pages** | **78 pages** (`/tarot-app/cards/[cardId]`) | `src/app/tarot-app/cards/[cardId]/page.tsx` |
 | **Total Sitemap Public Routes** | **108 URLs** (core 9 + studio 20 + child 1 + cards 78) | `src/app/sitemap.ts` |
 | **Tarot Academy Handcrafted Quiz** | **132 questions** · **36 Golden Dawn Decans** | `academyQuizDB.ts` · `goldenDawnDecansDB.ts` |
-| **Curated Static Assets** | **78** Tarot JPGs · **4** AI Audio MP3s · **60** Mascot PNGs · **18** Emblem SVGs | `public/tarot/` · `public/mascot/` |
+| **Curated Static Assets** | **78** Tarot JPGs · **4** AI Audio MP3s · **57** Mascot PNGs · **18** Emblem SVGs | `public/tarot/` · `public/mascot/` |
 | **Agent Skills & Test Suites** | **15 skills** · **5 modular test suites** | `skills/*/SKILL.md` · `scripts/tests/*.mjs` |
 
 ## 2. Mandatory Verification & Release Commands (`package.json`)

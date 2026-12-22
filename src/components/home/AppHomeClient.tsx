@@ -26,7 +26,7 @@ import {
 } from "lucide-react";
 import { BrandEmblem, BrandLockup, SongColophonRule } from "@/components/common/BrandEmblem";
 import { MascotHeroCard } from "@/components/home/MascotHeroCard";
-import { SongCornerMarks, SongVermilionChop } from "@/components/common/EditorialPrimitives";
+import { SongCornerMarks } from "@/components/common/EditorialPrimitives";
 import { TaijiThemeToggle } from "@/components/common/TaijiThemeToggle";
 import {
   CORE_STUDIO_QUICK_LINKS,
@@ -1270,7 +1270,6 @@ export function AppHomeClient() {
                     <h1 className="font-serif-editorial text-2xl sm:text-[28px] font-bold tracking-[0.03em] text-[var(--text-main)] leading-snug">
                       {activeName ? `${activeName}，${timeMeta.greeting}` : timeMeta.greeting}
                     </h1>
-                    <SongVermilionChop char="樞" />
                   </div>
                   <p className="text-xs sm:text-[13px] text-[var(--text-secondary)]">
                     {timeMeta.cue}
@@ -1481,7 +1480,6 @@ export function AppHomeClient() {
                 <h2 className="font-serif-editorial text-[15px] font-bold text-[var(--text-main)] tracking-[0.04em]">
                   今日中樞
                 </h2>
-                <SongVermilionChop char="運" />
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
@@ -1669,7 +1667,6 @@ export function AppHomeClient() {
                 <h2 className="font-serif-editorial text-[15px] font-bold text-[var(--text-main)] tracking-[0.04em]">
                   核心專館與書房紀錄
                 </h2>
-                <SongVermilionChop char="藏" />
               </div>
               <Link
                 href="/cross"
@@ -1928,15 +1925,14 @@ export function AppHomeClient() {
           </div>
 
           {/* 5. Interactive 6-Layer Studio Index + Instant 20-Studio Filter (Zero Scroll Wall) */}
-          <m.section ref={studioSectionRef} {...fadeUp(0.21)} className="space-y-3 scroll-mt-20">
+          <m.section ref={studioSectionRef} {...fadeUp(0.21)} className="studio-index-panel relative overflow-hidden rounded-[20px] px-3.5 py-4 sm:px-5 sm:py-5 space-y-3.5 scroll-mt-20">
             <div className="flex items-center justify-between px-0.5">
               <div className="flex items-center gap-2">
                 <span className="font-mono text-xs font-bold tone-gold tracking-[0.14em]">03</span>
                 <span className="w-1 h-1 rotate-45 bg-[var(--accent-gold)]/75 shrink-0" aria-hidden="true" />
                 <h2 className="font-serif-editorial text-[15px] font-bold text-[var(--text-main)] tracking-[0.04em]">
-                  二十專館直達
+                  想看哪一門，直接進去
                 </h2>
-                <SongVermilionChop char="卷" />
               </div>
               <button
                 type="button"
@@ -1956,7 +1952,7 @@ export function AppHomeClient() {
                 type="search"
                 value={studioQuery}
                 onChange={(e) => setStudioQuery(e.target.value)}
-                placeholder="搜尋功能（八字、紫微、水逆、塔羅、合盤…）"
+                placeholder="搜尋：八字、塔羅、合盤"
                 aria-label="搜尋功能"
                 className="w-full min-h-[40px] pl-9 pr-9 py-2 rounded-xl surface-card border border-[var(--border-subtle)] focus:border-[var(--accent-brand)] focus:outline-none text-xs text-[var(--text-main)] placeholder:text-[var(--text-muted)] transition-colors"
               />
@@ -2019,7 +2015,7 @@ export function AppHomeClient() {
                 <div
                   role="tablist"
                   aria-label="專館分類"
-                  className="grid grid-cols-3 sm:grid-cols-6 gap-1.5"
+                  className="flex flex-nowrap items-baseline justify-between gap-x-2 border-b border-[var(--border-subtle)]"
                 >
                   {NAV_GROUPS.map((group) => {
                     const active = group.code === activeLayerCode;
@@ -2030,17 +2026,17 @@ export function AppHomeClient() {
                         role="tab"
                         aria-selected={active}
                         onClick={() => setActiveLayerCode(group.code)}
-                        className={`relative min-h-[38px] px-2 py-1.5 rounded-xl text-xs font-semibold cursor-pointer transition-colors border ${
+                        className={`relative min-h-[36px] px-0.5 pt-1.5 pb-2.5 text-[12.5px] whitespace-nowrap cursor-pointer transition-colors ${
                           active
-                            ? "border-[var(--accent-brand)]/55 text-[var(--text-main)]"
-                            : "border-[var(--border-subtle)] surface-card text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                            ? "font-bold text-[var(--text-main)]"
+                            : "font-medium text-[var(--text-muted)] hover:text-[var(--text-main)]"
                         }`}
                       >
                         {active && (
                           <m.span
                             layoutId="home-layer-pill"
                             transition={{ type: "spring", stiffness: 460, damping: 34 }}
-                            className="absolute inset-0 rounded-xl surface-elevated"
+                            className="absolute left-0 right-0 -bottom-px h-[2px] rounded-full bg-[linear-gradient(90deg,var(--accent-brand),var(--accent-gold))]"
                           />
                         )}
                         <span className="relative z-10 inline-flex items-center justify-center gap-1">
@@ -2062,23 +2058,27 @@ export function AppHomeClient() {
                     transition={{ duration: 0.2, ease: SONG_EASE }}
                     className="grid grid-cols-2 sm:grid-cols-3 gap-2.5"
                   >
-                    {selectedLayer.items.map((item) => {
+                    {selectedLayer.items.map((item, itemIdx) => {
                       const Icon = item.icon;
                       return (
                         <m.div
                           key={item.key}
                           whileTap={prefersReduced ? undefined : { scale: 0.97 }}
+                          className={itemIdx === 0 ? "col-span-2 sm:col-span-3" : itemIdx === selectedLayer.items.length - 1 && (selectedLayer.items.length - 1) % 2 === 1 ? "col-span-2 sm:col-span-1" : ""}
                         >
                           <Link
                             href={getPathForTab(item.key)}
-                            className="h-full surface-card rounded-xl px-3.5 py-3 border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] transition-colors flex items-center justify-between gap-2 group"
+                            className={`h-full rounded-xl border transition-colors flex items-center justify-between gap-2 group ${itemIdx === 0 ? "studio-tile-hero px-4 py-3.5" : "surface-card px-3.5 py-3 border-[var(--border-subtle)] hover:border-[var(--accent-brand)]"}`}
                           >
                             <div className="flex items-center gap-2.5 min-w-0">
-                              <span className="w-7 h-7 rounded-lg surface-elevated border border-[var(--border-subtle)] flex items-center justify-center shrink-0">
-                                <Icon className="w-3.5 h-3.5 tone-brand" />
-                              </span>
-                              <span className="text-xs font-bold text-[var(--text-main)] group-hover:text-[var(--accent-brand)] truncate transition-colors">
-                                {item.label}
+                              <Icon className={`${itemIdx === 0 ? "w-5 h-5" : "w-4 h-4"} tone-brand shrink-0`} />
+                              <span className="min-w-0">
+                                <span className={`block font-bold text-[var(--text-main)] group-hover:text-[var(--accent-brand)] truncate transition-colors ${itemIdx === 0 ? "font-serif-editorial text-[15px]" : "text-xs"}`}>
+                                  {item.label}
+                                </span>
+                                {itemIdx === 0 && item.desc && (
+                                  <span className="block text-[11.5px] leading-snug text-[var(--text-muted)] line-clamp-2 mt-0.5">{item.desc}</span>
+                                )}
                               </span>
                             </div>
                             <ChevronRight className="w-3.5 h-3.5 text-[var(--text-muted)] group-hover:text-[var(--accent-brand)] shrink-0 transition-transform group-hover:translate-x-0.5" />
@@ -2130,10 +2130,14 @@ export function AppHomeClient() {
                 ))}
               </m.div>
             )}
+            <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1 pt-1 text-[12px] leading-relaxed text-[var(--text-muted)]">
+              <span className="font-serif-editorial text-[13px] font-bold text-[var(--text-main)]">不知道從哪開始？</span>
+              <span>先看總覽，再挑一門深入。看完，關掉頁面，好好生活。</span>
+            </p>
           </m.section>
 
           {/* Whisper-Quiet Legal Footer */}
-          <footer className="pt-3 space-y-3.5">
+          <footer className="pt-1 space-y-2.5">
             <SongColophonRule compact />
             <div className="text-[11.5px] text-[var(--text-muted)] flex flex-col sm:flex-row items-center justify-between gap-2.5 text-center sm:text-left">
             <span>僅供自我覺察與文化參考</span>

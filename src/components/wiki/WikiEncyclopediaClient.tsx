@@ -5,7 +5,7 @@ import Link from "next/link";
 import type { getPublicKnowledgeCatalog } from "@/lib/data/knowledgeGraphIndex";
 import { ArrowLeft, BookOpen, Compass, Layers, Search, Sparkles } from "lucide-react";
 import { BrandEmblem, BrandLockup, SongColophonRule } from "@/components/common/BrandEmblem";
-import { SongCornerMarks, SongExhibitionPlate, SongFolioRunningLine, SongVermilionChop } from "@/components/common/EditorialPrimitives";
+import { SongCornerMarks, SongExhibitionPlate, SongFolioRunningLine } from "@/components/common/EditorialPrimitives";
 import { TaijiThemeToggle } from "@/components/common/TaijiThemeToggle";
 import { SiteMasthead } from "@/components/layout/SiteMasthead";
 import { STORAGE_KEYS } from "@/lib/storage";
@@ -177,7 +177,6 @@ export function WikiEncyclopediaClient({ catalog }: { catalog: CatalogData }) {
           <div className="relative z-10 space-y-2 sm:pr-16">
             <div className="flex items-center gap-2 flex-wrap">
               <SongFolioRunningLine label="典藏百科 · ARCHIVAL KNOWLEDGE GRAPH" />
-              <SongVermilionChop char="典" />
             </div>
             <h1 className="font-serif-editorial text-2xl sm:text-3xl font-bold tracking-[0.04em]">
               GENSHU | 玄樞公開典籍知識圖譜百科

@@ -25,7 +25,7 @@ import {
   CelestialArchivalBackdrop,
   SongColophonRule,
 } from "@/components/common/BrandEmblem";
-import { SongCornerMarks, SongVermilionChop } from "@/components/common/EditorialPrimitives";
+import { SongCornerMarks } from "@/components/common/EditorialPrimitives";
 import { TaijiThemeToggle } from "@/components/common/TaijiThemeToggle";
 import { SiteMasthead } from "@/components/layout/SiteMasthead";
 import {
@@ -503,7 +503,6 @@ export function LoginScreenClient() {
                 <span className="font-mono font-semibold tracking-[0.14em] tone-gold uppercase bg-[var(--bg-card)]/85 px-2 py-0.5 rounded-md border border-[var(--border-subtle)]">
                   PLATE III · 書房靜室
                 </span>
-                <SongVermilionChop char="樞" />
               </div>
             </div>
 
