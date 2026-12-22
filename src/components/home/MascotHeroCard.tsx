@@ -3,43 +3,48 @@
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { GENSHU_MASCOT_TRIO, type MascotId } from "@/lib/mascot/genshuTrioProfile";
-import {
-  resolveSeasonalGreeting,
-  seasonalPersonalLine,
-  type SeasonalGreetingResult,
-} from "@/lib/seasonalGreetings";
+import { resolveSeasonalGreeting, type SeasonalGreetingResult } from "@/lib/seasonalGreetings";
+import { composeMascotGreeting, type MascotGreeting } from "@/lib/mascotGreeting";
 
 /**
- * 首頁主角：靈獸與節氣語錄。宣紙底、青瓷拱門承載靈獸，
- * 文字與圖分欄不重疊；色塊只作拱門與細線，不整面塗滿。
+ * 首頁主角：靈獸與節氣敘事。宣紙底，右欄青瓷拱門由高質感靈獸圖填滿，
+ * 左欄文字行寬放寬、卡片高度收斂；問候依日主喜用流日節氣時段與靈獸性格組句。
+ * 品牌英文 GENSHU 單行主導（.brand-wordmark nowrap），中文輔助。
  */
 export function MascotHeroCard({
   activeMascot,
   onSelectMascot,
   userName,
   xiYong,
+  dayMasterGan,
+  dayMasterElement,
 }: {
   activeMascot: MascotId;
   onSelectMascot: (id: MascotId) => void;
   userName?: string;
   xiYong?: string[] | null;
+  dayMasterGan?: string | null;
+  dayMasterElement?: string | null;
 }) {
   const [seasonal, setSeasonal] = useState<SeasonalGreetingResult | null>(null);
-  const [greeting, setGreeting] = useState("今天也一起慢慢看，慢慢生活。");
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     setSeasonal(resolveSeasonalGreeting(new Date()));
-    const h = new Date().getHours();
-    setGreeting(
-      h < 6 ? "夜深了，還沒睡的話，我陪你坐一下。"
-        : h < 11 ? "早安。今天的節奏，我先替你看好了。"
-        : h < 14 ? "午安。吃飽了嗎？下午慢慢來。"
-        : h < 18 ? "下午好。累了就停一下，不用硬撐。"
-        : "晚上好。今天辛苦了，剩下的交給日子。"
-    );
+    setReady(true);
   }, []);
 
   const mascot = GENSHU_MASCOT_TRIO[activeMascot];
+  const greeting: MascotGreeting | null = ready
+    ? composeMascotGreeting({
+        mascotId: activeMascot,
+        userName,
+        dayMasterGan,
+        dayMasterElement,
+        xiYong,
+        seasonal,
+      })
+    : null;
   const scrollTo = (id: string) =>
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
 
@@ -48,8 +53,8 @@ export function MascotHeroCard({
       aria-label="靈獸問候"
       className="surface-card relative overflow-hidden rounded-[24px] border border-[var(--border-subtle)]"
     >
-      <div className="grid grid-cols-[1fr_38%] sm:grid-cols-[1fr_300px]">
-        <div className="min-w-0 space-y-3 px-5 py-6 sm:px-8 sm:py-8">
+      <div className="flex flex-col sm:grid sm:grid-cols-[1fr_300px]">
+        <div className="min-w-0 space-y-2.5 px-5 py-5 sm:px-7 sm:py-6">
           <p className="flex items-baseline gap-2 text-[11.5px] tracking-[0.18em] text-[var(--text-muted)]">
             <span className="brand-wordmark font-display-latin text-[13px] font-medium tracking-[0.22em] text-[var(--accent-brand)]">
               GENSHU
@@ -57,35 +62,37 @@ export function MascotHeroCard({
             <span aria-hidden="true" className="h-px w-6 self-center bg-[var(--accent-gold)]/70" />
             <span className="whitespace-nowrap">{mascot.nameZh} · 書房靈獸</span>
           </p>
-          <h2 className="font-serif-editorial text-[21px] leading-snug text-[var(--text-main)] sm:text-[27px]">
-            {userName ? `${userName}，` : ""}{greeting}
+          <h2 className="font-serif-editorial text-[20px] leading-snug text-[var(--text-main)] sm:text-[25px]">
+            {greeting?.headline ?? `${userName ? `${userName}，` : ""}早安。`}
           </h2>
-          {seasonal ? (
-            <div className="space-y-2">
-              <p className="text-[11.5px] tracking-[0.14em] text-[var(--accent-brand)]">
-                {seasonal.daysUntil === 0
-                  ? `今天是${seasonal.entry.name}`
-                  : seasonal.daysUntil > 0
-                    ? `${seasonal.daysUntil} 天後 · ${seasonal.entry.name}`
-                    : `昨天是${seasonal.entry.name}`}
-                {" · "}{seasonal.dateLabel}
-              </p>
-              <p className="font-serif-editorial text-[16px] leading-[1.9] text-[var(--text-main)] sm:text-[17px]">
-                「{seasonal.entry.quote}」
-              </p>
-              <p className="text-[13px] leading-relaxed text-[var(--text-secondary)]">
-                {seasonalPersonalLine(seasonal.entry, xiYong ?? null, userName)}
-              </p>
-              <p className="text-[13px] leading-relaxed text-[var(--text-main)]">
-                <span className="text-[var(--text-muted)]">今天的小事：</span>
-                {seasonal.entry.lifeTip}
-              </p>
-            </div>
-          ) : (
-            <p className="font-serif-editorial text-[15px] leading-relaxed text-[var(--text-secondary)]">
-              {mascot.signatureMotto}
+          {seasonal && greeting ? (
+            <p className="text-[11.5px] tracking-[0.14em] text-[var(--accent-brand)]">
+              {seasonal.daysUntil === 0
+                ? seasonal.entry.name
+                : seasonal.daysUntil > 0
+                  ? `${seasonal.daysUntil} 天後 · ${seasonal.entry.name}`
+                  : `昨天是${seasonal.entry.name}`}
+              {" · "}{seasonal.dateLabel}
             </p>
-          )}
+          ) : null}
+          {greeting?.paragraphs.map((p, i) => (
+            <p
+              key={i}
+              className={
+                p.startsWith("「")
+                  ? "font-serif-editorial text-[15px] leading-[1.85] text-[var(--text-main)] sm:text-[16px]"
+                  : "text-[13.5px] leading-[1.8] text-[var(--text-secondary)]"
+              }
+            >
+              {p}
+            </p>
+          ))}
+          {greeting?.lifeTip ? (
+            <p className="text-[13.5px] leading-relaxed text-[var(--text-main)]">
+              <span className="text-[var(--text-muted)]">今天的小事：</span>
+              {greeting.lifeTip}
+            </p>
+          ) : null}
           <div className="flex flex-wrap gap-2 pt-1">
             <button
               type="button"
@@ -102,7 +109,7 @@ export function MascotHeroCard({
               看今日運勢
             </button>
           </div>
-          <div className="flex flex-nowrap gap-2 pt-1" role="group" aria-label="切換靈獸">
+          <div className="flex flex-nowrap gap-2 pt-0.5" role="group" aria-label="切換靈獸">
             {(Object.keys(GENSHU_MASCOT_TRIO) as MascotId[]).map((id) => (
               <button
                 key={id}
@@ -118,27 +125,18 @@ export function MascotHeroCard({
             ))}
           </div>
         </div>
-        <div className="relative flex items-center justify-center overflow-hidden">
-          <div
-            aria-hidden="true"
-            className="absolute bottom-0 left-1/2 h-[86%] w-[128%] -translate-x-1/2 rounded-t-full opacity-90"
-            style={{
-              background:
-                "linear-gradient(180deg, color-mix(in srgb, var(--accent-brand) 26%, transparent), color-mix(in srgb, var(--accent-brand) 52%, transparent))",
-            }}
-          />
-          <div
-            aria-hidden="true"
-            className="absolute bottom-0 left-1/2 h-[86%] w-[128%] -translate-x-1/2 rounded-t-full border border-[var(--accent-gold)]/45"
-          />
-          <Image
-            src={mascot.avatarSrc}
-            alt={mascot.nameZh}
-            width={640}
-            height={640}
-            priority
-            className="relative z-10 h-auto w-[150%] max-w-none shrink-0 object-contain drop-shadow-[0_14px_22px_rgba(0,0,0,0.20)]"
-          />
+        <div className="relative order-first h-[248px] sm:order-none sm:h-auto sm:min-h-[400px]">
+          <div className="absolute inset-x-4 bottom-0 top-4 overflow-hidden rounded-t-[120px] border border-[var(--accent-gold)]/50 sm:inset-x-3 sm:rounded-t-full">
+            <Image
+              src={mascot.avatarSrc}
+              alt={mascot.nameZh}
+              width={900}
+              height={1125}
+              priority
+              unoptimized
+              className="h-full w-full object-cover object-[50%_20%] sm:object-[50%_18%]"
+            />
+          </div>
         </div>
       </div>
     </section>

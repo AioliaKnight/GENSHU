@@ -631,8 +631,9 @@ export function AppHomeClient() {
 
   const activeName = activeForm?.name?.trim() || "";
   const [activeXiYong, setActiveXiYong] = useState<string[] | null>(null);
+  const [activeDayMaster, setActiveDayMaster] = useState<{ gan: string; element: string } | null>(null);
   useEffect(() => {
-    if (!hydrated || !activeForm?.year) { setActiveXiYong(null); return; }
+    if (!hydrated || !activeForm?.year) { setActiveXiYong(null); setActiveDayMaster(null); return; }
     let cancelled = false;
     const pad = (n: number) => String(n).padStart(2, "0");
     const city = CITY_PRESETS[activeForm.cityIdx] || CITY_PRESETS[0];
@@ -656,6 +657,7 @@ export function AppHomeClient() {
         const cached = await getCachedChartAnalysis<UnifiedAnalysisResponse>(buildAnalysisCacheKey(payload));
         if (!cancelled && cached?.bazi?.dayMaster?.xiYong?.length) {
           setActiveXiYong(resolveXiYong(cached).elements);
+          setActiveDayMaster({ gan: cached.bazi.dayMaster.gan, element: cached.bazi.dayMaster.element });
           return;
         }
         const res = await fetch("/api/analyze", {
@@ -665,7 +667,10 @@ export function AppHomeClient() {
         });
         if (!res.ok) return;
         const json = (await res.json()) as UnifiedAnalysisResponse;
-        if (!cancelled) setActiveXiYong(resolveXiYong(json).elements);
+        if (!cancelled) {
+          setActiveXiYong(resolveXiYong(json).elements);
+          if (json.bazi?.dayMaster) setActiveDayMaster({ gan: json.bazi.dayMaster.gan, element: json.bazi.dayMaster.element });
+        }
       } catch { /* 節氣語錄喜用個人化失敗時退回姓名版 */ }
     })();
     return () => { cancelled = true; };
@@ -1511,7 +1516,7 @@ export function AppHomeClient() {
             </div>
           </m.section>
 
-          <MascotHeroCard activeMascot={activeMascot} onSelectMascot={setActiveMascot} userName={activeName || undefined} xiYong={activeXiYong} />
+          <MascotHeroCard activeMascot={activeMascot} onSelectMascot={setActiveMascot} userName={activeName || undefined} xiYong={activeXiYong} dayMasterGan={activeDayMaster?.gan} dayMasterElement={activeDayMaster?.element} />
 
           {/* 01. Unified Progressive-Disclosure Daily Hub (Briefing | Mascot Companion + Live Sky Strip) */}
           <m.section {...fadeUp(0.04)} id="daily-hub" aria-label="今日中樞" className="space-y-3 scroll-mt-20">
