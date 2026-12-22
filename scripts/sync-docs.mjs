@@ -97,8 +97,8 @@ const apiRoutes = listFiles("src/app/api", (_, name) => name === "route.ts")
 
 const engineFiles = listFiles("src/lib/engines", (f) => f.endsWith(".ts") && !f.endsWith("index.ts"));
 const panelFiles = listFiles("src/components/panels", (f) => f.endsWith(".tsx"));
-const mascotPngs = listFiles("public/mascot", (f) => !f.includes("/") && f.endsWith(".png"));
-const mascotSvgs = listFiles("public/mascot/emblems", (f) => f.endsWith(".svg"));
+const mascotSvgs = listFiles("public/mascot", (f) => !f.includes("/") && f.endsWith(".svg"));
+const emblemSvgs = listFiles("public/mascot/emblems", (f) => f.endsWith(".svg"));
 const tarotCards = listFiles("public/tarot", (f) => !f.includes("/") && f.endsWith(".jpg"));
 const tarotAudio = listFiles("public/tarot/audio", (f) => f.endsWith(".mp3"));
 const skills = listFiles("skills", (_, name) => name === "SKILL.md").map((f) => f.replace(/\/SKILL\.md$/, ""));
@@ -133,7 +133,7 @@ const markdown = `# GENSHU · 玄樞 — Live Project State Snapshot (Auto-Gener
 | **Static Tarot Card SEO Pages** | **${tarotCards.length} pages** (\`/tarot-app/cards/[cardId]\`) | \`src/app/tarot-app/cards/[cardId]/page.tsx\` |
 | **Total Sitemap Public Routes** | **${totalStaticSitemapRoutes} URLs** (core ${coreRouteCount} + studio ${studioRoutes.length} + child ${childApps.length} + cards ${tarotCards.length}) | \`src/app/sitemap.ts\` |
 | **Tarot Academy Handcrafted Quiz** | **${tarotQuizCount} questions** · **${decanCount} Golden Dawn Decans** | \`academyQuizDB.ts\` · \`goldenDawnDecansDB.ts\` |
-| **Curated Static Assets** | **${tarotCards.length}** Tarot JPGs · **${tarotAudio.length}** AI Audio MP3s · **${mascotPngs.length}** Mascot PNGs · **${mascotSvgs.length}** Emblem SVGs | \`public/tarot/\` · \`public/mascot/\` |
+| **Curated Static Assets** | **${tarotCards.length}** Tarot JPGs · **${tarotAudio.length}** AI Audio MP3s · **${mascotSvgs.length}** Mascot SVGs · **${emblemSvgs.length}** Emblem SVGs | \`public/tarot/\` · \`public/mascot/\` |
 | **Agent Skills & Test Suites** | **${skills.length} skills** · **${testSuites.length} modular test suites** | \`skills/*/SKILL.md\` · \`scripts/tests/*.mjs\` |
 
 ## 2. Mandatory Verification & Release Commands (\`package.json\`)

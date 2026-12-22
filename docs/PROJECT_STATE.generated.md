@@ -17,7 +17,7 @@
 | **Static Tarot Card SEO Pages** | **78 pages** (`/tarot-app/cards/[cardId]`) | `src/app/tarot-app/cards/[cardId]/page.tsx` |
 | **Total Sitemap Public Routes** | **108 URLs** (core 9 + studio 20 + child 1 + cards 78) | `src/app/sitemap.ts` |
 | **Tarot Academy Handcrafted Quiz** | **132 questions** · **36 Golden Dawn Decans** | `academyQuizDB.ts` · `goldenDawnDecansDB.ts` |
-| **Curated Static Assets** | **78** Tarot JPGs · **4** AI Audio MP3s · **0** Mascot PNGs · **18** Emblem SVGs | `public/tarot/` · `public/mascot/` |
+| **Curated Static Assets** | **78** Tarot JPGs · **4** AI Audio MP3s · **75** Mascot SVGs · **18** Emblem SVGs | `public/tarot/` · `public/mascot/` |
 | **Agent Skills & Test Suites** | **15 skills** · **5 modular test suites** | `skills/*/SKILL.md` · `scripts/tests/*.mjs` |
 
 ## 2. Mandatory Verification & Release Commands (`package.json`)
