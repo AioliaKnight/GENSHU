@@ -5,9 +5,9 @@
 > **文件導覽**：[全倉文件總索引 (`docs/README.md`)](./README.md) ｜ [品牌口吻與調性準則 (`BRAND_VOICE_AND_TONE.md`)](./BRAND_VOICE_AND_TONE.md) ｜ [AI 開發者圖譜 (`AI_DEVELOPER_GUIDE.md`)](./AI_DEVELOPER_GUIDE.md) ｜ [商業藍圖 (`BUSINESS_BLUEPRINT.md`)](./BUSINESS_BLUEPRINT.md)
 
 <!-- AUTO-SYNC:ROADMAP-BASELINE:START -->
-## 1. 現行系統基準（v12.297）與待解瓶頸
+## 1. 現行系統基準（v12.300）與待解瓶頸
 
-截至 `v12.297`（`package.json 12.297.0` · SW `v82` · 99 座引擎 · 108 座詞庫 `3415.7 KB / 52,833 行` · 108 個公開路由 · 18 支 API），專案已完成以下關鍵地基：
+截至 `v12.300`（`package.json 12.300.0` · SW `v82` · 99 座引擎 · 108 座詞庫 `3415.7 KB / 52,833 行` · 108 個公開路由 · 18 支 API），專案已完成以下關鍵地基：
 <!-- AUTO-SYNC:ROADMAP-BASELINE:END -->
 
 - **零外部 AI 依賴的確定性架構**：全站已完全移除天機顧問（`/api/consult`、`MasterConsultantModal`）與外部 LLM（`OPENAI_*`）串接；核心排盤與塔羅占卜 100% 離線確定性運算，達成毫秒級推演與零 Token 成本。

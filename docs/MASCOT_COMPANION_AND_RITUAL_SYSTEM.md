@@ -25,7 +25,7 @@
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `xuanhu` | **玄小狐**<br>*Xuan-Hu* | 星軌單尾小靈狐，白毛藍眼、青瓷小角、星紋耳、渾天儀吊墜紅寶 | 嚶嗚、嗷嗚、咻咻、呼嚕嚕 | **桂花茶酥**（`osmanthus-tea-pastry.svg`） | 占卜解盤、六爻銅錢、塔羅洗切揭牌、星軌洞察 |
 | `shuhe` | **樞小鶴**<br>*Shu-He* | 丹頂銜卷小仙鶴，羽白似定窯、頂一點丹紅 | 嘎咕、啾啾、咕嚕咕嚕、噗嚕噗嚕、唳 | **松子糖球**（`pine-nut-candy.svg`） | 四步開卷儀式、晨昏報時、黃曆吉時派送、長文導讀 |
-| `yaoni` | **窯小猊**<br>*Yao-Ni* | 宋窯雲紋小瑞獸，獅犬混血圓潤體態、配青瓷雲紋圍領 | 汪嗚、嗷嗚、哼唧、嗚哇、呼嚕嚕 | **青瓷小麻糬**（`celadon-mochi.svg`） | 書房守護、硃砂定心落印、情緒陪伴、反內耗降噪 |
+| `yaoni` | **窯小猊**<br>*Yao-Ni* | 宋窯雲紋小瑞獸，獅犬混血圓潤體態、配青瓷雲紋圍領；**頭頂無環**（Lee 2026-12-22 移除頭頂懸浮古茶金小環設定，Q 版／立繪／貼圖皆禁止復活金環、星環或任何頭頂懸浮環） | 汪嗚、嗷嗚、哼唧、嗚哇、呼嚕嚕 | **青瓷小麻糬**（`celadon-mochi.svg`） | 書房守護、硃砂定心落印、情緒陪伴、反內耗降噪 |
 
 ### 2.0 玄小狐完整角色設定（Lee 影片定調，2026-12-22）
 
@@ -257,3 +257,6 @@
 - 新增 3 張 `256×256` 透明塔羅動作圖檔（`shuhe-tarot-reading.png`、`xuanhu-tarot-shuffle.png`、`yaoni-tarot-cheer.png`），全庫達 **57 張 PNG（100% 掛接零閒置）**。
 - 擴充 `MascotPoseKey`（新增 `trick` 與 `tarot`）並註冊 9 組新場景，將原先未使用的 7 張才藝與三視圖圖檔全數接通至互動場景與 `CompanionDockCard`。
 - 新增 `src/features/tarot/components/TarotMascotCompanion.tsx` 並掛載於 `TarotAppShell.tsx`，與主站同步靈獸選擇並支援五分頁情境伴讀與收合。
+
+### 2026-12-22 窯小猊・樞小鶴定稿
+眼神回到原本大圓亮快樂眼（Lee 定稿）。窯小猊頭頂無環、抱硃砂印，立繪 `yaoni-standing.svg`／`yaoni-hero.svg`，Q 版貼圖 `yaoni-sticker-{wave,happy,seal,yawn}.svg`；樞小鶴圓幼銜卷掛羅盤，立繪 `shuhe-standing.svg`／`shuhe-hero.svg`，Q 版貼圖 `shuhe-sticker-{wave,happy,scroll,sleep}.svg`。互動：首頁靈獸卡點擊循環切換貼圖姿勢與反應句（`stickerSrcs`），57 張舊 256px 姿勢 PNG 已全數淘汰，逐態重繪為 512px 定稿風格去背圖（WebP 內嵌 SVG，`public/mascot/{xuanhu,yaoni,shuhe}-*.svg`），眼神可愛快樂。

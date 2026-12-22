@@ -28,6 +28,7 @@ export function MascotHeroCard({
 }) {
   const [seasonal, setSeasonal] = useState<SeasonalGreetingResult | null>(null);
   const [ready, setReady] = useState(false);
+  const [poseIdx, setPoseIdx] = useState(-1);
 
   useEffect(() => {
     setSeasonal(resolveSeasonalGreeting(new Date()));
@@ -116,7 +117,7 @@ export function MascotHeroCard({
                 key={id}
                 type="button"
                 aria-pressed={id === activeMascot}
-                onClick={() => onSelectMascot(id)}
+                onClick={() => { onSelectMascot(id); setPoseIdx(-1); }}
                 className={`museum-selectable min-h-[40px] whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs ${
                   id === activeMascot ? "is-selected" : "text-[var(--text-muted)]"
                 }`}
@@ -127,15 +128,31 @@ export function MascotHeroCard({
           </div>
         </div>
         <div className="mascot-stage order-first h-[236px] px-6 pt-4 sm:order-none sm:h-auto sm:min-h-[340px]">
-          <Image
-            src={mascot.avatarSrc}
-            alt={mascot.nameZh}
-            width={900}
-            height={1125}
-            priority
-            unoptimized
-            className="mascot-blend h-full w-auto max-w-[240px] sm:max-w-[280px]"
-          />
+          <button
+            type="button"
+            aria-label={`點${mascot.nameZh}互動`}
+            onClick={() => setPoseIdx((i) => (i + 1) % (mascot.stickerSrcs.length + 1) - (i + 1 === mascot.stickerSrcs.length ? mascot.stickerSrcs.length + 1 : 0))}
+            className="btn-tactile relative block h-full w-full cursor-pointer"
+          >
+            <Image
+              src={poseIdx >= 0 ? mascot.stickerSrcs[poseIdx].src : mascot.avatarSrc}
+              alt={mascot.nameZh}
+              width={900}
+              height={1125}
+              priority
+              unoptimized
+              className="mascot-blend mx-auto h-full w-auto max-w-[240px] sm:max-w-[280px]"
+            />
+            {poseIdx >= 0 ? (
+              <span className="absolute inset-x-0 bottom-1 text-center text-[13px] text-[var(--text-main)]">
+                {mascot.stickerSrcs[poseIdx].line}
+              </span>
+            ) : (
+              <span className="absolute inset-x-0 bottom-1 text-center text-[11.5px] tracking-[0.14em] text-[var(--text-muted)]">
+                點我互動
+              </span>
+            )}
+          </button>
         </div>
       </div>
     </section>

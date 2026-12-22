@@ -74,6 +74,8 @@ export interface MascotCharacterSpec {
   relationshipNotes: Record<MascotId, string>;
   innerVoice: string;
   poseSprites: Record<MascotPoseKey, string>;
+  /** 定稿 Q 版貼圖（互動點擊切換）：src + 反應句 */
+  stickerSrcs: readonly { src: string; line: string }[];
   traits: readonly string[];
   personality: string;
 }
@@ -104,19 +106,25 @@ export const GENSHU_MASCOT_TRIO: Record<MascotId, MascotCharacterSpec> = {
     },
     innerVoice: "其實我每次裝作漫不經心講冷笑話，都是因為看見你眉頭皺著。你不用永遠表現得那麼堅強，在這裡，你可以放心當個會累也會迷惘的普通人。",
     poseSprites: {
-      idle: "/mascot/xuanhu-front.png",
-      happy: "/mascot/xuanhu-joy-hop.png",
-      joke: "/mascot/xuanhu-head-tilt.png",
-      scroll: "/mascot/xuanhu-star-scroll.png",
-      zen: "/mascot/xuanhu-zen-tea.png",
-      sleep: "/mascot/xuanhu-sleep-curl.png",
-      celebrate: "/mascot/xuanhu-lantern-guide.png",
-      snack: "/mascot/xuanhu-pastry-happy.png",
-      blush: "/mascot/xuanhu-blush-combo.png",
-      inspire: "/mascot/xuanhu-moon-brush.png",
-      trick: "/mascot/xuanhu-fan-twirl.png",
-      tarot: "/mascot/xuanhu-tarot-shuffle.png",
+      idle: "/mascot/xuanhu-front.svg",
+      happy: "/mascot/xuanhu-joy-hop.svg",
+      joke: "/mascot/xuanhu-head-tilt.svg",
+      scroll: "/mascot/xuanhu-star-scroll.svg",
+      zen: "/mascot/xuanhu-zen-tea.svg",
+      sleep: "/mascot/xuanhu-sleep-curl.svg",
+      celebrate: "/mascot/xuanhu-lantern-guide.svg",
+      snack: "/mascot/xuanhu-pastry-happy.svg",
+      blush: "/mascot/xuanhu-blush-combo.svg",
+      inspire: "/mascot/xuanhu-moon-brush.svg",
+      trick: "/mascot/xuanhu-fan-twirl.svg",
+      tarot: "/mascot/xuanhu-tarot-shuffle.svg",
     },
+    stickerSrcs: [
+      { src: "/mascot/xuanhu-sticker-wave.svg", line: "嚶嗚，今天也準時來了。" },
+      { src: "/mascot/xuanhu-sticker-happy.svg", line: "哼，開心就好，別太得意。" },
+      { src: "/mascot/xuanhu-sticker-orb.svg", line: "星軌我盯著，你走你的。" },
+      { src: "/mascot/xuanhu-sticker-sleep.svg", line: "噓，讓天機睡一下。" },
+    ],
     traits: [
       "嚴格單尾設計：僅一條蓬鬆大尾，尾根雪白向尾尖漸層藍灰捲雲紋",
       "雪白長毛、星空藍大圓眼，頭頂一對青瓷小角（第一識別），雙耳深藍灰金星紋",
@@ -151,23 +159,30 @@ export const GENSHU_MASCOT_TRIO: Record<MascotId, MascotCharacterSpec> = {
     },
     innerVoice: "我每天那麼努力準時報時、催你喝水、提醒你吉時，不是想給你壓力，而是希望你知道：無論這一天多混亂，永遠有一隻小鶴在準時等著你回家。",
     poseSprites: {
-      idle: "/mascot/shuhe-front.png",
-      happy: "/mascot/shuhe-happy-laugh.png",
-      joke: "/mascot/shuhe-one-leg.png",
-      scroll: "/mascot/shuhe-scroll-carry.png",
-      zen: "/mascot/shuhe-tea-pour.png",
-      sleep: "/mascot/shuhe-sleep-puff.png",
-      celebrate: "/mascot/shuhe-wing-flap.png",
-      snack: "/mascot/shuhe-candy-happy.png",
-      blush: "/mascot/shuhe-sparkle-gift.png",
-      inspire: "/mascot/shuhe-lantern-flight.png",
-      trick: "/mascot/shuhe-bell-dance.png",
-      tarot: "/mascot/shuhe-tarot-reading.png",
+      idle: "/mascot/shuhe-sticker-wave.svg",
+      happy: "/mascot/shuhe-sticker-happy.svg",
+      joke: "/mascot/shuhe-one-leg.svg",
+      scroll: "/mascot/shuhe-sticker-scroll.svg",
+      zen: "/mascot/shuhe-tea-pour.svg",
+      sleep: "/mascot/shuhe-sticker-sleep.svg",
+      celebrate: "/mascot/shuhe-wing-flap.svg",
+      snack: "/mascot/shuhe-candy-happy.svg",
+      blush: "/mascot/shuhe-sparkle-gift.svg",
+      inspire: "/mascot/shuhe-lantern-flight.svg",
+      trick: "/mascot/shuhe-bell-dance.svg",
+      tarot: "/mascot/shuhe-tarot-reading.svg",
     },
+    stickerSrcs: [
+      { src: "/mascot/shuhe-sticker-wave.svg", line: "啾啾！好時辰我幫你盯著！" },
+      { src: "/mascot/shuhe-sticker-happy.svg", line: "嘎咕！今天也要準時出門喔！" },
+      { src: "/mascot/shuhe-sticker-scroll.svg", line: "卷軸送到，慢慢看不急。" },
+      { src: "/mascot/shuhe-sticker-sleep.svg", line: "咕嚕……報時前先睡五分鐘。" },
+    ],
     traits: [
       "圓潤蓬鬆幼鶴體態，頭頂天然淡硃砂丹頂紅冠",
       "雙翼與尾羽末梢暈染汝窯青瓷，輕拍翅膀時靈動俏皮",
       "頸間懸掛古茶金袖珍星盤羅盤，常銜古卷報訊",
+      "定稿（Lee 2026-12-22）：眼神回到原本大圓亮快樂眼；立繪 shuhe-standing.svg／shuhe-hero.svg，Q 版貼圖 shuhe-sticker-{wave,happy,scroll,sleep}.svg",
     ],
     personality:
       "準時熱忱、愛碎念又超講義氣的報時小管家，擅長把複雜天文黃曆翻成三秒看懂的白話小抄，陪新手零壓力開卷。",
@@ -197,23 +212,30 @@ export const GENSHU_MASCOT_TRIO: Record<MascotId, MascotCharacterSpec> = {
     },
     innerVoice: "我聽不懂大人世界裡那些複雜的績效和比較，我只知道你已經很努力、很勇敢了。要是哪天真的撐不住了，就回來把臉埋進我的雲紋圍領裡吧，我永遠都在。",
     poseSprites: {
-      idle: "/mascot/yaoni-front.png",
-      happy: "/mascot/yaoni-beaming-smile.png",
-      joke: "/mascot/yaoni-paws-up.png",
-      scroll: "/mascot/yaoni-orb-hug.png",
-      zen: "/mascot/yaoni-zen-meditate.png",
-      sleep: "/mascot/yaoni-big-yawn.png",
-      celebrate: "/mascot/yaoni-seal-celebrate.png",
-      snack: "/mascot/yaoni-mochi-happy.png",
-      blush: "/mascot/yaoni-happy-zoomies.png",
-      inspire: "/mascot/yaoni-drum-cheer.png",
-      trick: "/mascot/yaoni-lucky-roll.png",
-      tarot: "/mascot/yaoni-tarot-cheer.png",
+      idle: "/mascot/yaoni-sticker-wave.svg",
+      happy: "/mascot/yaoni-sticker-happy.svg",
+      joke: "/mascot/yaoni-paws-up.svg",
+      scroll: "/mascot/yaoni-orb-hug.svg",
+      zen: "/mascot/yaoni-zen-meditate.svg",
+      sleep: "/mascot/yaoni-sticker-yawn.svg",
+      celebrate: "/mascot/yaoni-sticker-seal.svg",
+      snack: "/mascot/yaoni-mochi-happy.svg",
+      blush: "/mascot/yaoni-happy-zoomies.svg",
+      inspire: "/mascot/yaoni-drum-cheer.svg",
+      trick: "/mascot/yaoni-lucky-roll.svg",
+      tarot: "/mascot/yaoni-tarot-cheer.svg",
     },
+    stickerSrcs: [
+      { src: "/mascot/yaoni-sticker-wave.svg", line: "汪嗚！你來啦，尾巴自己搖起來了！" },
+      { src: "/mascot/yaoni-sticker-happy.svg", line: "哼唧，開心就好，煩惱我擋著。" },
+      { src: "/mascot/yaoni-sticker-seal.svg", line: "硃砂印抱好，定心落印。" },
+      { src: "/mascot/yaoni-sticker-yawn.svg", line: "汪嗚……陪你打個哈欠，再一起努力。" },
+    ],
     traits: [
       "融合幼犬親和與宋代青瓷香爐瑞獸（狻猊），青瓷捲雲紋圍領與垂耳尖",
-      "單一捲雲小尾、額心淡硃砂印與頭頂懸浮古茶金小環",
+      "單一捲雲小尾、額心淡硃砂印；頭頂無環（Lee 2026-12-22 移除頭頂金環設定，禁止復活）",
       "情緒飽滿，會舉爪、翻肚打滾、捂嘴打哈欠並忠誠守護硃砂印",
+      "定稿（Lee 2026-12-22）：眼神回到原本大圓亮快樂眼、頭頂無環；立繪 yaoni-standing.svg／yaoni-hero.svg，Q 版貼圖 yaoni-sticker-{wave,happy,seal,yawn}.svg",
     ],
     personality:
       "忠誠又療癒的案頭小保鑣，順風時比你還開心、低潮時直接翻肚貼貼，永遠無條件站在你這邊。",
@@ -376,7 +398,7 @@ export const MASCOT_SCENES: Record<MascotSceneId, MascotSceneSpec> = {
   "home-morning": {
     id: "home-morning",
     mascot: "shuhe",
-    imageSrc: "/mascot/shuhe-morning-bell.png",
+    imageSrc: "/mascot/shuhe-morning-bell.svg",
     title: "晨鐘報訊",
     category: "首頁時辰",
     motion: "bell-chime",
@@ -392,7 +414,7 @@ export const MASCOT_SCENES: Record<MascotSceneId, MascotSceneSpec> = {
   "home-midday": {
     id: "home-midday",
     mascot: "xuanhu",
-    imageSrc: "/mascot/xuanhu-star-gaze.png",
+    imageSrc: "/mascot/xuanhu-star-gaze.svg",
     title: "正午觀星",
     category: "首頁時辰",
     motion: "orbit-gaze",
@@ -408,7 +430,7 @@ export const MASCOT_SCENES: Record<MascotSceneId, MascotSceneSpec> = {
   "home-dusk": {
     id: "home-dusk",
     mascot: "xuanhu",
-    imageSrc: "/mascot/xuanhu-zen-tea.png",
+    imageSrc: "/mascot/xuanhu-zen-tea.svg",
     title: "傍晚品茗",
     category: "首頁時辰",
     motion: "tea-steam",
@@ -424,7 +446,7 @@ export const MASCOT_SCENES: Record<MascotSceneId, MascotSceneSpec> = {
   "home-night": {
     id: "home-night",
     mascot: "xuanhu",
-    imageSrc: "/mascot/xuanhu-sleep-curl.png",
+    imageSrc: "/mascot/xuanhu-sleep-curl.svg",
     title: "深夜蜷睡",
     category: "首頁時辰",
     motion: "sleep-drift",
@@ -440,7 +462,7 @@ export const MASCOT_SCENES: Record<MascotSceneId, MascotSceneSpec> = {
   "home-newcomer": {
     id: "home-newcomer",
     mascot: "shuhe",
-    imageSrc: "/mascot/shuhe-scroll-carry.png",
+    imageSrc: "/mascot/shuhe-scroll-carry.svg",
     title: "銜卷迎賓",
     category: "首頁時辰",
     motion: "wing-flutter",
@@ -456,7 +478,7 @@ export const MASCOT_SCENES: Record<MascotSceneId, MascotSceneSpec> = {
   "home-empty-shelf": {
     id: "home-empty-shelf",
     mascot: "yaoni",
-    imageSrc: "/mascot/yaoni-big-yawn.png",
+    imageSrc: "/mascot/yaoni-big-yawn.svg",
     title: "書架待啟",
     category: "首頁時辰",
     motion: "sleep-drift",
@@ -474,7 +496,7 @@ export const MASCOT_SCENES: Record<MascotSceneId, MascotSceneSpec> = {
   "briefing-high": {
     id: "briefing-high",
     mascot: "yaoni",
-    imageSrc: "/mascot/yaoni-beaming-smile.png",
+    imageSrc: "/mascot/yaoni-beaming-smile.svg",
     title: "順風展顏待印",
     category: "每日簡報",
     motion: "joy-bounce",
@@ -490,7 +512,7 @@ export const MASCOT_SCENES: Record<MascotSceneId, MascotSceneSpec> = {
   "briefing-steady": {
     id: "briefing-steady",
     mascot: "yaoni",
-    imageSrc: "/mascot/yaoni-zen-meditate.png",
+    imageSrc: "/mascot/yaoni-zen-meditate.svg",
     title: "靜坐定氣待印",
     category: "每日簡報",
     motion: "float-breathe",
@@ -506,7 +528,7 @@ export const MASCOT_SCENES: Record<MascotSceneId, MascotSceneSpec> = {
   "briefing-low": {
     id: "briefing-low",
     mascot: "yaoni",
-    imageSrc: "/mascot/yaoni-belly-roll.png",
+    imageSrc: "/mascot/yaoni-belly-roll.svg",
     title: "低潮翻肚安撫",
     category: "每日簡報",
     motion: "roll-wiggle",
@@ -522,7 +544,7 @@ export const MASCOT_SCENES: Record<MascotSceneId, MascotSceneSpec> = {
   "briefing-charging": {
     id: "briefing-charging",
     mascot: "yaoni",
-    imageSrc: "/mascot/yaoni-seal-charge.png",
+    imageSrc: "/mascot/yaoni-seal-charge.svg",
     title: "舉印蓄能定心",
     category: "每日簡報",
     motion: "seal-charge",
@@ -538,7 +560,7 @@ export const MASCOT_SCENES: Record<MascotSceneId, MascotSceneSpec> = {
   "briefing-stamped": {
     id: "briefing-stamped",
     mascot: "yaoni",
-    imageSrc: "/mascot/yaoni-seal-celebrate.png",
+    imageSrc: "/mascot/yaoni-seal-celebrate.svg",
     title: "落印歡呼禮成",
     category: "每日簡報",
     motion: "joy-bounce",
@@ -554,7 +576,7 @@ export const MASCOT_SCENES: Record<MascotSceneId, MascotSceneSpec> = {
   "briefing-sealed": {
     id: "briefing-sealed",
     mascot: "yaoni",
-    imageSrc: "/mascot/yaoni-seal-guard.png",
+    imageSrc: "/mascot/yaoni-seal-guard.svg",
     title: "定心護印",
     category: "每日簡報",
     motion: "seal-pulse",
@@ -570,7 +592,7 @@ export const MASCOT_SCENES: Record<MascotSceneId, MascotSceneSpec> = {
   "briefing-almanac": {
     id: "briefing-almanac",
     mascot: "shuhe",
-    imageSrc: "/mascot/shuhe-scroll-peek.png",
+    imageSrc: "/mascot/shuhe-scroll-peek.svg",
     title: "黃曆翻卷",
     category: "每日簡報",
     motion: "peek-sway",
@@ -586,7 +608,7 @@ export const MASCOT_SCENES: Record<MascotSceneId, MascotSceneSpec> = {
   "briefing-notify": {
     id: "briefing-notify",
     mascot: "shuhe",
-    imageSrc: "/mascot/shuhe-wing-flap.png",
+    imageSrc: "/mascot/shuhe-wing-flap.svg",
     title: "晨報推播啟飛",
     category: "每日簡報",
     motion: "wing-flutter",
@@ -604,7 +626,7 @@ export const MASCOT_SCENES: Record<MascotSceneId, MascotSceneSpec> = {
   "onboarding-step1": {
     id: "onboarding-step1",
     mascot: "shuhe",
-    imageSrc: "/mascot/shuhe-three-quarter.png",
+    imageSrc: "/mascot/shuhe-three-quarter.svg",
     title: "立名定儀",
     category: "開卷儀式",
     motion: "wing-flutter",
@@ -618,7 +640,7 @@ export const MASCOT_SCENES: Record<MascotSceneId, MascotSceneSpec> = {
   "onboarding-step2": {
     id: "onboarding-step2",
     mascot: "shuhe",
-    imageSrc: "/mascot/shuhe-scroll-peek.png",
+    imageSrc: "/mascot/shuhe-scroll-peek.svg",
     title: "生辰推演",
     category: "開卷儀式",
     motion: "head-bob-wink",
@@ -632,7 +654,7 @@ export const MASCOT_SCENES: Record<MascotSceneId, MascotSceneSpec> = {
   "onboarding-step3": {
     id: "onboarding-step3",
     mascot: "shuhe",
-    imageSrc: "/mascot/shuhe-star-compass.png",
+    imageSrc: "/mascot/shuhe-star-compass.svg",
     title: "時辰校時",
     category: "開卷儀式",
     motion: "compass-tilt",
@@ -646,7 +668,7 @@ export const MASCOT_SCENES: Record<MascotSceneId, MascotSceneSpec> = {
   "onboarding-step4": {
     id: "onboarding-step4",
     mascot: "shuhe",
-    imageSrc: "/mascot/shuhe-cloud-glide.png",
+    imageSrc: "/mascot/shuhe-cloud-glide.svg",
     title: "經緯定盤",
     category: "開卷儀式",
     motion: "float-breathe",
@@ -660,7 +682,7 @@ export const MASCOT_SCENES: Record<MascotSceneId, MascotSceneSpec> = {
   "onboarding-calibrating": {
     id: "onboarding-calibrating",
     mascot: "shuhe",
-    imageSrc: "/mascot/shuhe-wing-flap.png",
+    imageSrc: "/mascot/shuhe-wing-flap.svg",
     title: "十脈校準",
     category: "開卷儀式",
     motion: "wing-flutter",
@@ -674,7 +696,7 @@ export const MASCOT_SCENES: Record<MascotSceneId, MascotSceneSpec> = {
   "onboarding-reveal": {
     id: "onboarding-reveal",
     mascot: "shuhe",
-    imageSrc: "/mascot/shuhe-happy-laugh.png",
+    imageSrc: "/mascot/shuhe-happy-laugh.svg",
     title: "揭盤賀喜",
     category: "開卷儀式",
     motion: "happy-spin-hop",
@@ -690,7 +712,7 @@ export const MASCOT_SCENES: Record<MascotSceneId, MascotSceneSpec> = {
   "iching-ready": {
     id: "iching-ready",
     mascot: "xuanhu",
-    imageSrc: "/mascot/xuanhu-bronze-coin.png",
+    imageSrc: "/mascot/xuanhu-bronze-coin.svg",
     title: "候卦捧銅錢",
     category: "占卜儀式",
     motion: "coin-shake",
@@ -706,7 +728,7 @@ export const MASCOT_SCENES: Record<MascotSceneId, MascotSceneSpec> = {
   "iching-casting": {
     id: "iching-casting",
     mascot: "xuanhu",
-    imageSrc: "/mascot/xuanhu-hug-tail.png",
+    imageSrc: "/mascot/xuanhu-hug-tail.svg",
     title: "專注搖卦中",
     category: "占卜儀式",
     motion: "coin-shake",
@@ -722,7 +744,7 @@ export const MASCOT_SCENES: Record<MascotSceneId, MascotSceneSpec> = {
   "iching-complete": {
     id: "iching-complete",
     mascot: "xuanhu",
-    imageSrc: "/mascot/xuanhu-joy-hop.png",
+    imageSrc: "/mascot/xuanhu-joy-hop.svg",
     title: "六爻成卦",
     category: "占卜儀式",
     motion: "happy-spin-hop",
@@ -736,7 +758,7 @@ export const MASCOT_SCENES: Record<MascotSceneId, MascotSceneSpec> = {
   "tarot-question": {
     id: "tarot-question",
     mascot: "xuanhu",
-    imageSrc: "/mascot/xuanhu-tarot-peek.png",
+    imageSrc: "/mascot/xuanhu-tarot-peek.svg",
     title: "塔羅暗中傾聽",
     category: "占卜儀式",
     motion: "peek-sway",
@@ -752,7 +774,7 @@ export const MASCOT_SCENES: Record<MascotSceneId, MascotSceneSpec> = {
   "tarot-shuffle": {
     id: "tarot-shuffle",
     mascot: "xuanhu",
-    imageSrc: "/mascot/xuanhu-tarot-shuffle.png",
+    imageSrc: "/mascot/xuanhu-tarot-shuffle.svg",
     title: "洗牌定念",
     category: "占卜儀式",
     motion: "lantern-sway",
@@ -766,7 +788,7 @@ export const MASCOT_SCENES: Record<MascotSceneId, MascotSceneSpec> = {
   "tarot-drawn": {
     id: "tarot-drawn",
     mascot: "xuanhu",
-    imageSrc: "/mascot/xuanhu-star-scroll.png",
+    imageSrc: "/mascot/xuanhu-star-scroll.svg",
     title: "牌陣揭曉",
     category: "占卜儀式",
     motion: "happy-spin-hop",
@@ -782,7 +804,7 @@ export const MASCOT_SCENES: Record<MascotSceneId, MascotSceneSpec> = {
   "bazi-chart": {
     id: "bazi-chart",
     mascot: "xuanhu",
-    imageSrc: "/mascot/xuanhu-front.png",
+    imageSrc: "/mascot/xuanhu-front.svg",
     title: "四柱八字",
     category: "十脈工坊",
     motion: "float-breathe",
@@ -798,7 +820,7 @@ export const MASCOT_SCENES: Record<MascotSceneId, MascotSceneSpec> = {
   "ziwei-palace": {
     id: "ziwei-palace",
     mascot: "xuanhu",
-    imageSrc: "/mascot/xuanhu-three-quarter.png",
+    imageSrc: "/mascot/xuanhu-three-quarter.svg",
     title: "紫微十二宮",
     category: "十脈工坊",
     motion: "orbit-gaze",
@@ -814,7 +836,7 @@ export const MASCOT_SCENES: Record<MascotSceneId, MascotSceneSpec> = {
   "astro-transit": {
     id: "astro-transit",
     mascot: "shuhe",
-    imageSrc: "/mascot/shuhe-cloud-glide.png",
+    imageSrc: "/mascot/shuhe-cloud-glide.svg",
     title: "西方行運星盤",
     category: "十脈工坊",
     motion: "compass-tilt",
@@ -830,7 +852,7 @@ export const MASCOT_SCENES: Record<MascotSceneId, MascotSceneSpec> = {
   "qimen-plate": {
     id: "qimen-plate",
     mascot: "shuhe",
-    imageSrc: "/mascot/shuhe-one-leg.png",
+    imageSrc: "/mascot/shuhe-one-leg.svg",
     title: "奇門遁甲盤",
     category: "十脈工坊",
     motion: "compass-tilt",
@@ -846,7 +868,7 @@ export const MASCOT_SCENES: Record<MascotSceneId, MascotSceneSpec> = {
   "runes-cast": {
     id: "runes-cast",
     mascot: "shuhe",
-    imageSrc: "/mascot/shuhe-back.png",
+    imageSrc: "/mascot/shuhe-back.svg",
     title: "北歐盧恩符文",
     category: "十脈工坊",
     motion: "float-breathe",
@@ -862,7 +884,7 @@ export const MASCOT_SCENES: Record<MascotSceneId, MascotSceneSpec> = {
   "kabbalah-tree": {
     id: "kabbalah-tree",
     mascot: "yaoni",
-    imageSrc: "/mascot/yaoni-zen-meditate.png",
+    imageSrc: "/mascot/yaoni-zen-meditate.svg",
     title: "卡巴拉生命之樹",
     category: "十脈工坊",
     motion: "tea-steam",
@@ -878,7 +900,7 @@ export const MASCOT_SCENES: Record<MascotSceneId, MascotSceneSpec> = {
   "compat-harmony": {
     id: "compat-harmony",
     mascot: "yaoni",
-    imageSrc: "/mascot/yaoni-beaming-smile.png",
+    imageSrc: "/mascot/yaoni-beaming-smile.svg",
     title: "合盤契合歡笑",
     category: "十脈工坊",
     motion: "joy-bounce",
@@ -894,7 +916,7 @@ export const MASCOT_SCENES: Record<MascotSceneId, MascotSceneSpec> = {
   "compat-reflect": {
     id: "compat-reflect",
     mascot: "yaoni",
-    imageSrc: "/mascot/yaoni-three-quarter.png",
+    imageSrc: "/mascot/yaoni-three-quarter.svg",
     title: "合盤磨合覺察",
     category: "十脈工坊",
     motion: "peek-sway",
@@ -910,7 +932,7 @@ export const MASCOT_SCENES: Record<MascotSceneId, MascotSceneSpec> = {
   "fengshui-compass": {
     id: "fengshui-compass",
     mascot: "yaoni",
-    imageSrc: "/mascot/yaoni-front.png",
+    imageSrc: "/mascot/yaoni-front.svg",
     title: "玄空風水護宅",
     category: "十脈工坊",
     motion: "seal-pulse",
@@ -926,7 +948,7 @@ export const MASCOT_SCENES: Record<MascotSceneId, MascotSceneSpec> = {
   "naming-atelier": {
     id: "naming-atelier",
     mascot: "yaoni",
-    imageSrc: "/mascot/yaoni-side.png",
+    imageSrc: "/mascot/yaoni-side.svg",
     title: "康熙命名工坊",
     category: "十脈工坊",
     motion: "float-breathe",
@@ -942,7 +964,7 @@ export const MASCOT_SCENES: Record<MascotSceneId, MascotSceneSpec> = {
   "kline-surge": {
     id: "kline-surge",
     mascot: "yaoni",
-    imageSrc: "/mascot/yaoni-back.png",
+    imageSrc: "/mascot/yaoni-back.svg",
     title: "流年運勢 K 線",
     category: "十脈工坊",
     motion: "orbit-gaze",
@@ -958,7 +980,7 @@ export const MASCOT_SCENES: Record<MascotSceneId, MascotSceneSpec> = {
   "zen-rest": {
     id: "zen-rest",
     mascot: "shuhe",
-    imageSrc: "/mascot/shuhe-sleep-puff.png",
+    imageSrc: "/mascot/shuhe-sleep-puff.svg",
     title: "書房靜心小憩",
     category: "十脈工坊",
     motion: "sleep-drift",
@@ -974,7 +996,7 @@ export const MASCOT_SCENES: Record<MascotSceneId, MascotSceneSpec> = {
   "study-brush-inspire": {
     id: "study-brush-inspire",
     mascot: "xuanhu",
-    imageSrc: "/mascot/xuanhu-moon-brush.png",
+    imageSrc: "/mascot/xuanhu-moon-brush.svg",
     title: "月下揮毫點津",
     category: "書房靈感",
     motion: "brush-swirl",
@@ -990,7 +1012,7 @@ export const MASCOT_SCENES: Record<MascotSceneId, MascotSceneSpec> = {
   "night-lantern-escort": {
     id: "night-lantern-escort",
     mascot: "shuhe",
-    imageSrc: "/mascot/shuhe-lantern-flight.png",
+    imageSrc: "/mascot/shuhe-lantern-flight.svg",
     title: "提燈凌風護航",
     category: "書房靈感",
     motion: "lantern-glide",
@@ -1006,7 +1028,7 @@ export const MASCOT_SCENES: Record<MascotSceneId, MascotSceneSpec> = {
   "drum-cheer-boost": {
     id: "drum-cheer-boost",
     mascot: "yaoni",
-    imageSrc: "/mascot/yaoni-drum-cheer.png",
+    imageSrc: "/mascot/yaoni-drum-cheer.svg",
     title: "擊鼓元氣應援",
     category: "書房靈感",
     motion: "drum-cheer-bounce",
@@ -1024,7 +1046,7 @@ export const MASCOT_SCENES: Record<MascotSceneId, MascotSceneSpec> = {
   "tarot-shuhe-reading": {
     id: "tarot-shuhe-reading",
     mascot: "shuhe",
-    imageSrc: "/mascot/shuhe-tarot-reading.png",
+    imageSrc: "/mascot/shuhe-tarot-reading.svg",
     title: "樞小鶴塔羅伴讀",
     category: "占卜儀式",
     motion: "compass-tilt",
@@ -1037,7 +1059,7 @@ export const MASCOT_SCENES: Record<MascotSceneId, MascotSceneSpec> = {
   "tarot-yaoni-cheer": {
     id: "tarot-yaoni-cheer",
     mascot: "yaoni",
-    imageSrc: "/mascot/yaoni-tarot-cheer.png",
+    imageSrc: "/mascot/yaoni-tarot-cheer.svg",
     title: "窯小猊塔羅歡呼",
     category: "占卜儀式",
     motion: "joy-bounce",
@@ -1050,7 +1072,7 @@ export const MASCOT_SCENES: Record<MascotSceneId, MascotSceneSpec> = {
   "tarot-yaoni-peek": {
     id: "tarot-yaoni-peek",
     mascot: "yaoni",
-    imageSrc: "/mascot/yaoni-floor-peek.png",
+    imageSrc: "/mascot/yaoni-floor-peek.svg",
     title: "窯小猊案頭偷瞄",
     category: "書房陪伴",
     motion: "peek-sway",
@@ -1063,7 +1085,7 @@ export const MASCOT_SCENES: Record<MascotSceneId, MascotSceneSpec> = {
   "trio-trick-xuanhu": {
     id: "trio-trick-xuanhu",
     mascot: "xuanhu",
-    imageSrc: "/mascot/xuanhu-fan-twirl.png",
+    imageSrc: "/mascot/xuanhu-fan-twirl.svg",
     title: "玄小狐轉扇獻藝",
     category: "靈獸才藝",
     motion: "celestial-twirl",
@@ -1076,7 +1098,7 @@ export const MASCOT_SCENES: Record<MascotSceneId, MascotSceneSpec> = {
   "trio-trick-shuhe": {
     id: "trio-trick-shuhe",
     mascot: "shuhe",
-    imageSrc: "/mascot/shuhe-bell-dance.png",
+    imageSrc: "/mascot/shuhe-bell-dance.svg",
     title: "樞小鶴搖鈴報喜",
     category: "靈獸才藝",
     motion: "bell-chime",
@@ -1089,7 +1111,7 @@ export const MASCOT_SCENES: Record<MascotSceneId, MascotSceneSpec> = {
   "trio-trick-yaoni": {
     id: "trio-trick-yaoni",
     mascot: "yaoni",
-    imageSrc: "/mascot/yaoni-lucky-roll.png",
+    imageSrc: "/mascot/yaoni-lucky-roll.svg",
     title: "窯小猊招財打滾",
     category: "靈獸才藝",
     motion: "belly-bounce-roll",
@@ -1102,7 +1124,7 @@ export const MASCOT_SCENES: Record<MascotSceneId, MascotSceneSpec> = {
   "trio-turnaround-xuanhu-side": {
     id: "trio-turnaround-xuanhu-side",
     mascot: "xuanhu",
-    imageSrc: "/mascot/xuanhu-side.png",
+    imageSrc: "/mascot/xuanhu-side.svg",
     title: "玄小狐側影巡案",
     category: "靈獸三視圖",
     motion: "float-breathe",
@@ -1114,7 +1136,7 @@ export const MASCOT_SCENES: Record<MascotSceneId, MascotSceneSpec> = {
   "trio-turnaround-xuanhu-back": {
     id: "trio-turnaround-xuanhu-back",
     mascot: "xuanhu",
-    imageSrc: "/mascot/xuanhu-back.png",
+    imageSrc: "/mascot/xuanhu-back.svg",
     title: "玄小狐蓬尾背影",
     category: "靈獸三視圖",
     motion: "peek-sway",
@@ -1126,7 +1148,7 @@ export const MASCOT_SCENES: Record<MascotSceneId, MascotSceneSpec> = {
   "trio-turnaround-shuhe-side": {
     id: "trio-turnaround-shuhe-side",
     mascot: "shuhe",
-    imageSrc: "/mascot/shuhe-side.png",
+    imageSrc: "/mascot/shuhe-side.svg",
     title: "樞小鶴側身理羽",
     category: "靈獸三視圖",
     motion: "wing-flutter",
