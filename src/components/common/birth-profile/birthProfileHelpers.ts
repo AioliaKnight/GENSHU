@@ -7,11 +7,11 @@ export type BirthStudioTab = "create" | "saved" | "vault";
 export const PROFILE_CATEGORY_TAGS: ProfileCategoryTag[] = ["本人", "家人", "伴侶", "客戶", "夥伴"];
 
 export const PROFILE_TAG_PILL: Record<ProfileCategoryTag, string> = {
-  本人: "pill-cinnabar",
-  家人: "pill-jade",
-  伴侶: "pill-ochre",
-  客戶: "pill-indigo",
-  夥伴: "pill-gold",
+  本人: "profile-tag-neutral profile-tag-self",
+  家人: "profile-tag-neutral",
+  伴侶: "profile-tag-neutral",
+  客戶: "profile-tag-neutral",
+  夥伴: "profile-tag-neutral",
 };
 
 export interface BirthFormState {

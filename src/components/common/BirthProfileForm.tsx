@@ -649,12 +649,23 @@ export function BirthProfileForm({
                     {/* Top Row: Monogram + Identity + Pin */}
                     <div className="flex items-start justify-between gap-2">
                       <div className="flex items-center gap-2.5 min-w-0">
-                        <div
-                          className={`w-10 h-10 rounded-xl flex items-center justify-center font-serif-editorial font-bold text-base shrink-0 ${
-                            p.gender === "male" ? "monogram-seal-male" : "monogram-seal-female"
-                          }`}
-                        >
-                          {p.name.slice(0, 1) || "緣"}
+                        <div className="relative shrink-0">
+                          <div
+                            className={`w-11 h-11 flex items-center justify-center font-serif-editorial font-bold text-lg ${
+                              p.gender === "male" ? "monogram-seal-male" : "monogram-seal-female"
+                            }`}
+                            aria-label={p.gender === "male" ? "乾造男命" : "坤造女命"}
+                          >
+                            {p.name.slice(0, 1) || "緣"}
+                          </div>
+                          <span
+                            className={`gender-corner-seal ${
+                              p.gender === "male" ? "gender-corner-seal-male" : "gender-corner-seal-female"
+                            }`}
+                            aria-hidden="true"
+                          >
+                            {p.gender === "male" ? "乾" : "坤"}
+                          </span>
                         </div>
                         <div className="min-w-0">
                           <div className="flex items-center gap-1.5 flex-wrap">
@@ -665,8 +676,8 @@ export function BirthProfileForm({
                               {p.gender === "male" ? "乾造" : "坤造"}
                             </span>
                             {isCurrent && (
-                              <span className="text-xs px-1.5 py-0.5 rounded-full pill-cinnabar font-bold inline-flex items-center gap-0.5">
-                                <Check className="w-2.5 h-2.5" />
+                              <span className="text-[11.5px] font-semibold text-[var(--accent-brand)] inline-flex items-center gap-0.5">
+                                <Check className="w-3 h-3" />
                                 檢視中
                               </span>
                             )}
@@ -701,7 +712,7 @@ export function BirthProfileForm({
                           onClick={() => onTogglePinProfile(p.id)}
                           className={`p-1.5 rounded-lg cursor-pointer transition-colors shrink-0 ${
                             p.pinned
-                              ? "pill-cinnabar"
+                              ? "pill-brand"
                               : "surface-elevated text-[var(--text-muted)] hover:text-[var(--accent-gold)]"
                           }`}
                           title={p.pinned ? "取消釘選置頂" : "釘選至側欄與列表頂端"}
