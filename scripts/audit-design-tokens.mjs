@@ -17,11 +17,12 @@ const SRC = path.join(process.cwd(), "src");
 
 // 第二期收斂後實測上限（2026-12）：hex 2464→2176、11px 1583→0（紫微宮格豁免）、
 // rounded-xl+ 3141→0、粗體 4625（紀律見 BRAND_CIS，待逐頁降級時下修）
+// 2026-12-22 創辦人指示多數 UIUX 恢復 8cdedec 基準，ratchet 重置為恢復後實測值，之後只進不退。
 const CEILINGS = {
-  hardcodedHex: 2153,
-  subFloorType: 0,
-  largeRadius: 0,
-  boldWeight: 4606,
+  hardcodedHex: 2249,
+  subFloorType: 1468,
+  largeRadius: 1989,
+  boldWeight: 4636,
 };
 
 const BANNED_GOLDS = ["#c9a66b", "#c8b08a", "#c4aa80", "#d8c29d", "#d1b582"];

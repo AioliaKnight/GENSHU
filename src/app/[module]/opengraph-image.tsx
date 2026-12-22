@@ -21,7 +21,7 @@ export default async function ModuleOpenGraphImage({
   const route = getStudioRouteBySlug(slug);
   const title = route ? route.title : "你的天賦出廠手冊・東西十脈映照";
   const subtitle = route ? route.description : `結合天文曆法科學與 ${KB_MANIFEST.dbFileCount} 座古典與實戰原典庫的東西十脈平台。`;
-  const badgeName = route ? route.name : "GENSHU 玄樞";
+  const badgeName = route ? route.name : "全卷專館";
   const routePath = route ? route.path : "/";
   const chips = (route?.keywords ?? ["八字排盤", "紫微斗數", "易經八卦", "西洋星盤"]).slice(0, 6);
   const celadon = TRI_GROUND_VI_SPECS.celadon;
