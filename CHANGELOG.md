@@ -2,6 +2,10 @@
 
 > Active recent releases (`v12.230`–latest). Older historical releases are preserved in [`docs/archive/CHANGELOG_ARCHIVE.md`](./docs/archive/CHANGELOG_ARCHIVE.md).
 
+## [12.314.0] - 2026-12-22
+### Fixed
+- **立繪黑塊取證結案**：逐一排除遮罩黑覆蓋、檔案黑圖（像素均值正常）、線上資產不一致（hash 與本機相同）、依賴版本；Lee 真機截圖立繪完整可見，證實瀏覽器工具黑塊為渲染假象，不為假象改資產。場景遮罩加宣紙／墨底 fallback。/compat 付費牆 peek 再縮短、內距收緊，價格不被底欄壓。引擎未動。
+
 ## [12.313.0] - 2026-12-22
 ### Fixed
 - **全頁審查 P0 五項**：主題全域初始化（layout 首屏前讀取、容忍舊 JSON 格式）並統一各頁讀寫為 `applySavedTheme`/`writeThemeMode`，七頁陰面與跨頁保存一致；/home 立繪改 4:5 完整呈現、底距加大不壓 Q 區；首頁主標與 CTA 優先於範例卡、紅框「緣」改青瓷中性；/tarot-app 刪啟扉提示詞、縮短啟扉、問候改 Asia/Taipei 時區修 hydration #418、工具列觸控加大；付費牆 peek 縮短使價值與價格進首屏。立繪場景 SVG 內嵌改 JPEG 提升 WebKit 解碼相容。引擎未動。

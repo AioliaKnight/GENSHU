@@ -94,7 +94,7 @@
 
 - **場景語言**（立繪與儀式）：水墨宣紙底、墨色飄帶、松影雲氣；陽面宣紙日光、陰面墨夜星塵，同一角色雙面適用。場景是氛圍，角色去背後融入介面，不貼整張圖、不加框。
 - **檔案紀律**：定稿圖檔進 `public/mascot/` 前先同步文件計數，避免文件漂移使 CI sync audit 失敗；本機專屬參考圖放工作區，不進 `public/`。
-- **實際檔名（2026-12-22 定稿落地）**：立繪場景 `public/mascot/xuanhu-standing-scene-{yang,yin}.svg`（900×1125 完整背景 WebP 內嵌 SVG）；Q 版貼圖 `xuanhu-sticker-wave.svg`（揮爪）、`xuanhu-sticker-happy.svg`（開心）、`xuanhu-sticker-orb.svg`（抱青瓷星球）、`xuanhu-sticker-sleep.svg`（睡覺），皆去背透明底。透明 PNG 原檔供貼圖社群使用。既有 12 態姿勢 PNG（`xuanhu-{pose}.png`）仍為舊風格，待逐態重繪後替換，不得當新設定驗收。
+- **實際檔名（2026-12-22 定稿落地）**：立繪場景 `public/mascot/xuanhu-standing-scene-{yang,yin}.svg`（900×1125 完整背景 JPEG 內嵌 SVG；瀏覽器工具黑塊經 Lee 真機截圖證實為工具渲染假象，真機完整可見，不為假象改資產（2026-12-22））；Q 版貼圖 `xuanhu-sticker-wave.svg`（揮爪）、`xuanhu-sticker-happy.svg`（開心）、`xuanhu-sticker-orb.svg`（抱青瓷星球）、`xuanhu-sticker-sleep.svg`（睡覺），皆去背透明底。透明 PNG 原檔供貼圖社群使用。既有 12 態姿勢 PNG（`xuanhu-{pose}.png`）仍為舊風格，待逐態重繪後替換，不得當新設定驗收。
 
 #### 2.0.8 禁忌（退稿條件）
 

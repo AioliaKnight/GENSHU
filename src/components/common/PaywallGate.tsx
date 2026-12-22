@@ -55,7 +55,7 @@ export function PaywallGate({
       {/* 1. Controlled Top Archival Peek Window — reveals genuine structure without muddy blur */}
       <div
         aria-hidden="true"
-        className="relative h-[76px] sm:h-[104px] overflow-hidden select-none pointer-events-none"
+        className="relative h-[32px] sm:h-[104px] overflow-hidden select-none pointer-events-none"
       >
         <div className="opacity-75 blur-[1.5px] scale-[0.995] origin-top">
           {children}
@@ -80,8 +80,8 @@ export function PaywallGate({
       </div>
 
       {/* 2. Natural-Flow Archival Unlock Folio (never clipped on mobile or short panels) */}
-      <div className="relative z-10 -mt-3 px-4 sm:px-6 pb-5 sm:pb-6">
-        <div className={`relative rounded-xl p-5 sm:p-6 overflow-hidden ${isMasterOnly ? "surface-obsidian-gold" : "antique-frame archival-corner-frame"}`}>
+      <div className="relative z-10 -mt-3 px-3 sm:px-6 pb-4 sm:pb-6">
+        <div className={`relative rounded-xl p-4 sm:p-6 overflow-hidden ${isMasterOnly ? "surface-obsidian-gold" : "antique-frame archival-corner-frame"}`}>
           <CelestialArchivalBackdrop align="right" motif="sumi" />
 
           <div className="relative z-10 space-y-4">
