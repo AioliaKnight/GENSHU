@@ -389,6 +389,7 @@ export function BrandPageClient() {
         </section>
 
         {/* 4. Section 02: Brand Story & Dual Mirror Pillars */}
+        <div aria-hidden className="ornament-divider mx-auto flex max-w-6xl items-center gap-4 px-4 sm:px-6 py-2 opacity-70"><span className="h-px flex-1 bg-[var(--accent-gold)]/40" /><span className="block h-2 w-2 rotate-45 border border-[var(--accent-gold)]" /><span className="block h-1.5 w-1.5 rounded-full bg-[var(--accent-cinnabar)]" /><span className="block h-2 w-2 rotate-45 border border-[var(--accent-gold)]" /><span className="h-px flex-1 bg-[var(--accent-gold)]/40" /></div>
         <section id="story" className="scroll-mt-20 border-y border-[var(--border-subtle)]/80 bg-[var(--bg-card)]/45 py-9 sm:py-12">
           <div className="max-w-6xl mx-auto px-4 sm:px-6">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">

@@ -2,6 +2,10 @@
 
 > Active recent releases (`v12.230`–latest). Older historical releases are preserved in [`docs/archive/CHANGELOG_ARCHIVE.md`](./docs/archive/CHANGELOG_ARCHIVE.md).
 
+## [12.324.0] - 2026-12-22
+### Changed
+- **VI 合規提案 v3 落地**：OG 右半嵌入當令節氣 HERO、刪標籤徽章；印卡加節氣行楷字、宣紙冰裂紋低密度底紋、落款改玄樞之印；圖紋低密度三處（品牌頁分隔、印卡底紋、封面星軌邊帶）；社群封面陰陽雙版（Threads 陽、YouTube 陰）；PNG 圖示改 Vercel build 產圖（`--png-icons`）；子品牌分類色依 Lee 裁決保留限封面與 App 圖示，CIS §3 加例外條款與 README 對齊，介面分類色仍中性。引擎未動。
+
 ## [12.322.0] - 2026-12-22
 ### Changed
 - **中文落款印定案**：依 Lee 參考圖重做朱砂白文方印「玄樞之印」（四字右起直讀、印泥斑駁毛邊、朱砂點濺），字形輪廓萃取自霞鶩文楷 TC 真排版字內嵌 SVG 路徑，替換小尺寸失效的潑墨減法印；品牌頁落款、全站單字小印同步朱砂實底白字語彙，CIS §6/§12.1 修訂（每頁至多一枚、HERO 不用）。引擎未動。

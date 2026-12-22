@@ -131,6 +131,17 @@ export function renderDestinyShareCardDataUrl(
   ctx.fillStyle = pal.canvas;
   ctx.fillRect(0, 0, W, H);
 
+  // 1B. 節氣小字（行楷）＋宣紙冰裂紋低密度底紋（≤20%，僅 parchment）
+  const termTable: Array<[number, number, string]> = [[1,5,"小寒"],[1,20,"大寒"],[2,4,"立春"],[2,19,"雨水"],[3,5,"驚蟄"],[3,20,"春分"],[4,4,"清明"],[4,20,"穀雨"],[5,5,"立夏"],[5,21,"小滿"],[6,5,"芒種"],[6,21,"夏至"],[7,7,"小暑"],[7,22,"大暑"],[8,7,"立秋"],[8,23,"處暑"],[9,7,"白露"],[9,23,"秋分"],[10,8,"寒露"],[10,23,"霜降"],[11,7,"立冬"],[11,22,"小雪"],[12,7,"大雪"],[12,21,"冬至"]];
+  const now = new Date(); const md = (now.getMonth()+1)*100+now.getDate();
+  let term = "冬至"; for (const [m,d,n] of termTable) if (md >= m*100+d) term = n;
+  if (!isDark && !isCeladon) {
+    ctx.save(); ctx.strokeStyle = "rgba(58,109,102,0.16)"; ctx.lineWidth = 1;
+    let seed = 42; const rnd = () => { seed = (seed*1103515245+12345)%2147483648; return seed/2147483648; };
+    for (let i=0;i<70;i++){ const x=rnd()*W,y=rnd()*H; ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x+(rnd()-0.5)*160,y+(rnd()-0.5)*160); ctx.lineTo(x+(rnd()-0.5)*260,y+(rnd()-0.5)*260); ctx.stroke(); }
+    ctx.restore();
+  }
+
   // 2. Song-Edition Woodblock Double-Rule Archival Frame
   drawRoundedRect(ctx, 50, 50, W - 100, H - 100, 22);
   ctx.fillStyle = pal.card;
@@ -217,6 +228,10 @@ export function renderDestinyShareCardDataUrl(
     108,
     236
   );
+
+  ctx.textAlign = "right"; ctx.fillStyle = pal.gold;
+  ctx.font = '600 30px "LXGW WenKai TC", "Noto Serif TC", serif';
+  ctx.fillText(term, W - 108, 188); ctx.textAlign = "left";
 
   // Song-Edition Architectural Divider (Celadon Lead + Rotated Tea-Gold Diamond + Trailing Rule)
   ctx.fillStyle = isDark ? "#8ec2b8" : isCeladon ? "#dfc79a" : "#3a6d66";
@@ -369,21 +384,16 @@ export function renderDestinyShareCardDataUrl(
   ctx.textAlign = "right";
   ctx.fillStyle = pal.muted;
   ctx.font = '500 18px "Noto Sans TC", sans-serif';
-  ctx.fillText("GENSHU.APP · 天文實算 × 東西十脈", W - 242, 1242);
+  ctx.fillText("GENSHU.APP · 天文實算 × 東西十脈", W - 216, 1242);
 
-  // True white-character seal: solid cinnabar, white glyphs
+  // 玄樞之印朱砂白文方印（CIS §6 定案，每卡一枚）
   ctx.save();
   ctx.fillStyle = CANVAS_SEAL_BG;
-  ctx.beginPath();
-  ctx.roundRect(W - 226, 1204, 118, 58, 5);
-  ctx.fill();
-  ctx.fillStyle = CANVAS_SEAL_INK;
-  ctx.textAlign = "center";
-  // CIS §9.1 印章英文為主：GENSHU 單行完整入印，中文小字輔助
-  ctx.font = '700 21px Cinzel, Georgia, serif';
-  ctx.fillText("GENSHU", W - 167, 1234);
-  ctx.font = '500 13px "Noto Serif TC", serif';
-  ctx.fillText("玄樞", W - 167, 1254);
+  ctx.beginPath(); ctx.roundRect(W - 196, 1172, 88, 88, 6); ctx.fill();
+  ctx.fillStyle = CANVAS_SEAL_INK; ctx.textAlign = "center";
+  ctx.font = '600 34px "LXGW WenKai TC", "Noto Serif TC", serif';
+  ctx.fillText("樞", W - 174, 1212); ctx.fillText("印", W - 174, 1250);
+  ctx.fillText("玄", W - 130, 1212); ctx.fillText("之", W - 130, 1250);
   ctx.restore();
 
   return canvas.toDataURL("image/png");

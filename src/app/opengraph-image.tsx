@@ -1,20 +1,26 @@
 import { ImageResponse } from "next/og";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { KB_MANIFEST } from "@/lib/data/kbManifest.generated";
 import { GENSHU_PALETTE } from "@/lib/palette";
 
 export const alt = "GENSHU · 玄樞｜你的天賦出廠手冊・天文實算 × 東西十脈自我覺察平台";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
+export const runtime = "nodejs";
+
+function seasonalHeroDataUri(): string | null {
+  const m = new Date().getMonth() + 1;
+  const file = m === 12 ? "genshu-hero-dongzhi.svg" : m === 1 ? "genshu-hero-xiaohan.svg" : m <= 4 ? "genshu-hero-f.svg" : m <= 7 ? "genshu-hero-summer.svg" : m <= 10 ? "genshu-hero-autumn.svg" : "genshu-hero-dongzhi.svg";
+  try {
+    const svg = readFileSync(join(process.cwd(), "public/hero", file), "utf8");
+    const match = svg.match(/href="(data:image\/jpeg;base64,[^"]+)"/);
+    return match ? match[1] : null;
+  } catch { return null; }
+}
 
 export default function OpenGraphImage() {
-  const pillars = [
-    "子平八字 × 56 神煞 × 康熙五格",
-    "紫微三代疊宮 × 48 飛星四化",
-    "天文星曆西洋盤 × 印度月宿",
-    "人類圖 × 64 基因天命",
-    "78 張實圖塔羅 × 3D 卡巴拉",
-    "易經梅花 × 奇門 81 格 × 六爻",
-  ];
+  const hero = seasonalHeroDataUri();
 
   return new ImageResponse(
     (
@@ -25,7 +31,7 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          padding: "56px 68px",
+          padding: "56px 560px 56px 68px",
           background: GENSHU_PALETTE.yang.canvas,
           color: GENSHU_PALETTE.yang.ink,
           fontFamily: "serif",
@@ -33,6 +39,7 @@ export default function OpenGraphImage() {
         }}
       >
 
+        {hero ? (<img src={hero} width={492} height={630} style={{ position: "absolute", right: 0, top: 0, width: "492px", height: "630px", objectFit: "cover" }} />) : null}
         {/* Top Brand Row */}
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "18px" }}>
@@ -71,20 +78,6 @@ export default function OpenGraphImage() {
             </div>
           </div>
 
-          <div
-            style={{
-              display: "flex",
-              padding: "9px 16px",
-              borderRadius: "8px",
-              background: GENSHU_PALETTE.yang.elevated,
-              border: "1px solid rgba(31, 30, 28, 0.16)",
-              color: GENSHU_PALETTE.yang.muted,
-              fontSize: "17px",
-              fontWeight: 700,
-            }}
-          >
-            {`${KB_MANIFEST.dbFileCount} 座古典原典庫 · 東西十脈確定性實算`}
-          </div>
         </div>
 
         {/* Center Headline */}
@@ -93,7 +86,7 @@ export default function OpenGraphImage() {
           <div
             style={{
               display: "flex",
-              fontSize: "44px",
+              fontSize: "38px",
               fontWeight: 900,
               lineHeight: 1.28,
               letterSpacing: "3px",

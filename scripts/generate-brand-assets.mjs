@@ -370,6 +370,15 @@ function socialExtAssets() {
     tileMark(880, 720, 380, COLORWAYS.celadon) + text("GENSHU", 1160, 700, 0.11, cel.ink) +
     text("ZH_TIGHT", 1168, 820, 0.06, cel.sub) + `<rect x="1168" y="862" width="220" height="4" fill="${cel.accent}"/>` +
     text("TAGLINE_ZH", 1168, 960, 0.032, cel.sub), cel.bg);
+  out["social/threads-banner-yang-1600x900.svg"] = svg(1600, 900, "GENSHU Threads banner (yang)",
+    `<defs><pattern id="p" width="240" height="240" patternUnits="userSpaceOnUse">${patternBody("star-track", cel)}</pattern></defs><rect width="1600" height="120" fill="url(#p)" opacity="0.3"/><rect y="780" width="1600" height="120" fill="url(#p)" opacity="0.3"/>` +
+    tileMark(800, 340, 300, COLORWAYS.celadon) + text("GENSHU", 800, 620, 0.07, cel.ink, "center") +
+    text("ZH_TIGHT", 800, 706, 0.045, cel.sub, "center") + divider(800, 770, 360, cel), cel.bg);
+  out["social/youtube-banner-yin-2560x1440.svg"] = svg(2560, 1440, "GENSHU YouTube banner (yin)",
+    `<defs><pattern id="p" width="240" height="240" patternUnits="userSpaceOnUse">${patternBody("enso-orbit", obs)}</pattern></defs><rect width="2560" height="180" fill="url(#p)" opacity="0.3"/><rect y="1260" width="2560" height="180" fill="url(#p)" opacity="0.3"/>` +
+    tileMark(880, 720, 380, COLORWAYS.obsidian) + text("GENSHU", 1160, 700, 0.11, obs.ink) +
+    text("ZH_TIGHT", 1168, 820, 0.06, obs.sub) + `<rect x="1168" y="862" width="220" height="4" fill="${obs.accent}"/>` +
+    text("TAGLINE_ZH", 1168, 960, 0.032, obs.sub), obs.bg);
   out["social/threads-banner-1600x900.svg"] = svg(1600, 900, "GENSHU Threads banner",
     `<defs><pattern id="p" width="240" height="240" patternUnits="userSpaceOnUse">${patternBody("star-track", obs)}</pattern></defs><rect width="1600" height="900" fill="url(#p)" opacity="0.45"/>` +
     tileMark(800, 340, 300, COLORWAYS.obsidian) + text("GENSHU", 800, 620, 0.07, obs.ink, "center") +
@@ -542,7 +551,7 @@ for (const [rel, content] of Object.entries(files)) {
 }
 console.log(`brand assets written: ${Object.keys(files).length} SVG files`);
 
-if (mode === "--png") {
+if (mode === "--png" || mode === "--png-icons") {
   const sharp = (await import("sharp")).default;
   const jobs = [];
   const add = (src, out, w, h, dpi = 144) => jobs.push([src, out, w, h, dpi]);
@@ -594,7 +603,8 @@ if (mode === "--png") {
   add("brand/print/business-card-back.svg", "brand/png/print-business-card-back-300dpi.png", 1063, 638, 300);
   add("brand/print/sticker-round-60mm.svg", "brand/png/print-sticker-round-60mm-300dpi.png", 708, 708, 300);
   add("brand/application/packaging-hang-tag.svg", "brand/png/print-hang-tag-300dpi.png", 1181, 1969, 300);
-  for (const [src, out, w, h, dpi] of jobs) {
+  const runJobs = mode === "--png-icons" ? jobs.filter(([,o]) => o.startsWith("public/")) : jobs;
+  for (const [src, out, w, h, dpi] of runJobs) {
     const p = path.join(ROOT, out);
     fs.mkdirSync(path.dirname(p), { recursive: true });
     const vb = fs.readFileSync(path.join(ROOT, src), "utf8").match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/);
@@ -602,5 +612,5 @@ if (mode === "--png") {
     await sharp(path.join(ROOT, src), { density }).resize(w, h)
       .png({ compressionLevel: 9 }).withMetadata({ density: dpi }).toFile(p);
   }
-  console.log(`brand PNG rendered: ${jobs.length} files (brand/png is gitignored; public icons updated in place)`);
+  console.log(`brand PNG rendered: ${runJobs.length} files (brand/png is gitignored; public icons updated in place)`);
 }

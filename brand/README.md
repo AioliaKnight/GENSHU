@@ -222,4 +222,4 @@ node scripts/generate-brand-assets.mjs --check   # 檢查資產完整性（形�
 | 產品應用 | `brand/application/` | 17 件 SVG + 1 HTML | Splash（iPhone／Android／平板）、PWA 安裝卡／橫幅、電子郵件簽名（SVG 雙基底 + HTML）、簡報封面／內頁／章節 16:9、A4 命書內頁、A4 橫式證書、提袋／禮盒／封口貼／吊牌 |
 | 高畫質 PNG | `brand/png/`（產生檔） | 90 件 | lockup @2x/@3x、圖標 2048、OG／社群 @2x、pattern 960、紋理 3840×2160、子品牌 @2x、印刷 300dpi（A4 2480×3508 等，含 density metadata） |
 
-圖紋使用原則：pattern 僅作低對比底紋（透明度建議 ≤ 55%），不得壓過標誌與文字；朱砂在圖紋中僅作樞點小面積點睛。子品牌與主品牌同版面時保持 §8 安全邊距，TAROT 載體禁止置入中文（CIS 西方脈絡鐵律）。`/brand` 品牌頁識別章節提供上述資產的展示與 SVG 下載（引用 `public/brand/vi/` 鏡像）。
+圖紋使用原則：pattern 僅作低對比底紋（透明度建議 ≤ 55%），不得壓過標誌與文字；朱砂在圖紋中僅作樞點小面積點睛。子品牌分類色依 CIS §3 例外條款保留，僅限封面與 App 圖示，站內介面分類色仍中性＋編號（Lee 2026-12-22 裁決）。子品牌與主品牌同版面時保持 §8 安全邊距，TAROT 載體禁止置入中文（CIS 西方脈絡鐵律）。`/brand` 品牌頁識別章節提供上述資產的展示與 SVG 下載（引用 `public/brand/vi/` 鏡像）。
