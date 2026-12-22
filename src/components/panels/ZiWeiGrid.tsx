@@ -702,12 +702,12 @@ export function ZiWeiGrid({
             } antique-frame rounded-xl p-1.5 sm:p-3`}
           >
             <div className="relative">
-              {/* Animated SanFang SiZheng Vector Overlay strictly inside Center 2x2 Palace (behind z-20 text) */}
+              {/* Animated SanFang SiZheng Vector Overlay strictly inside Center 2x2 Palace (z-30: never occluded by cells or buttons) */}
               {sanFangLines && (
                 <svg
                   viewBox="0 0 100 100"
                   preserveAspectRatio="none"
-                  className="pointer-events-none absolute inset-0 w-full h-full z-[15]"
+                  className="pointer-events-none absolute inset-0 w-full h-full z-30"
                   aria-hidden="true"
                 >
                   <defs>
@@ -730,17 +730,17 @@ export function ZiWeiGrid({
                     x2={sanFangLines.aOpp.x}
                     y2={sanFangLines.aOpp.y}
                     stroke="var(--accent-cinnabar)"
-                    strokeWidth="0.65"
-                    strokeOpacity="0.3"
+                    strokeWidth="0.75"
+                    strokeOpacity="0.52"
                     className="sanfang-line"
                   />
                   <polygon
                     points={`${sanFangLines.aSelf.x},${sanFangLines.aSelf.y} ${sanFangLines.aT1.x},${sanFangLines.aT1.y} ${sanFangLines.aT2.x},${sanFangLines.aT2.y}`}
                     fill="var(--accent-cyan)"
-                    fillOpacity="0.04"
+                    fillOpacity="0.06"
                     stroke="var(--accent-cyan)"
-                    strokeWidth="0.5"
-                    strokeOpacity="0.28"
+                    strokeWidth="0.6"
+                    strokeOpacity="0.46"
                     strokeDasharray="1.8 1.4"
                   />
                   {[sanFangLines.aSelf, sanFangLines.aOpp, sanFangLines.aT1, sanFangLines.aT2].map(
@@ -818,17 +818,13 @@ export function ZiWeiGrid({
                 {byBranch.get("辰") && renderCell(byBranch.get("辰")!)}
 
                 {/* Center 2x2 Palace: Classical Medallion with Radial Pressure Gauge */}
-                <div className="col-span-2 row-span-2 rounded-lg sm:rounded-xl p-2 sm:p-3.5 flex flex-col justify-between gap-1.5 sm:gap-2 border border-[var(--accent-gold)]/55 relative">
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 surface-card rounded-lg sm:rounded-xl z-0"
-                  />
-                  <span className="pointer-events-none absolute top-1 left-1 w-2.5 h-2.5 border-t-2 border-l-2 border-[var(--accent-gold)]/45 rounded-tl-xs z-[5]" />
-                  <span className="pointer-events-none absolute top-1 right-1 w-2.5 h-2.5 border-t-2 border-r-2 border-[var(--accent-gold)]/45 rounded-tr-xs z-[5]" />
-                  <span className="pointer-events-none absolute bottom-1 left-1 w-2.5 h-2.5 border-b-2 border-l-2 border-[var(--accent-gold)]/45 rounded-bl-xs z-[5]" />
-                  <span className="pointer-events-none absolute bottom-1 right-1 w-2.5 h-2.5 border-b-2 border-r-2 border-[var(--accent-gold)]/45 rounded-br-xs z-[5]" />
+                <div className="col-span-2 row-span-2 surface-card rounded-lg sm:rounded-xl p-2 sm:p-3.5 flex flex-col justify-between gap-1.5 sm:gap-2 border border-[var(--accent-gold)]/55 relative z-10">
+                  <span className="pointer-events-none absolute top-1 left-1 w-2.5 h-2.5 border-t-2 border-l-2 border-[var(--accent-gold)]/45 rounded-tl-xs" />
+                  <span className="pointer-events-none absolute top-1 right-1 w-2.5 h-2.5 border-t-2 border-r-2 border-[var(--accent-gold)]/45 rounded-tr-xs" />
+                  <span className="pointer-events-none absolute bottom-1 left-1 w-2.5 h-2.5 border-b-2 border-l-2 border-[var(--accent-gold)]/45 rounded-bl-xs" />
+                  <span className="pointer-events-none absolute bottom-1 right-1 w-2.5 h-2.5 border-b-2 border-r-2 border-[var(--accent-gold)]/45 rounded-br-xs" />
 
-                  <div className="relative z-20 flex items-start justify-between gap-1.5">
+                  <div className="flex items-start justify-between gap-1.5">
                     <div className="space-y-0.5 min-w-0">
                       <div className="text-[11.5px] sm:text-xs tone-gold font-bold flex items-center gap-1 leading-snug">
                         <Compass className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
@@ -883,7 +879,7 @@ export function ZiWeiGrid({
                   </div>
 
                   {/* Mobile Compact Pressure Bar */}
-                  <div className="relative z-20 sm:hidden space-y-1">
+                  <div className="sm:hidden space-y-1">
                     <div className="flex justify-between items-center text-[11.5px] leading-snug">
                       <span className="text-[var(--text-muted)]">{ziwei.targetYearInfo.year}壓力</span>
                       <span className={`font-mono font-bold ${pressure >= 65 ? "tone-cinnabar" : "tone-jade"}`}>
@@ -899,7 +895,7 @@ export function ZiWeiGrid({
                   </div>
 
                   {/* Clickable Yearly Mutagens Pills */}
-                  <div className="relative z-20 space-y-1">
+                  <div className="space-y-1">
                     <div className="text-[11.5px] text-[var(--text-muted)] font-semibold leading-snug">
                       {ziwei.targetYearInfo.year} 流年四化（點擊跳宮）：
                     </div>
@@ -935,12 +931,12 @@ export function ZiWeiGrid({
                   <button
                     type="button"
                     onClick={() => setSheetOpen(true)}
-                    className="relative z-20 md:hidden w-full py-1 px-1.5 rounded-md pill-cinnabar text-[11.5px] font-bold text-center cursor-pointer active:scale-95 leading-snug"
+                    className="md:hidden w-full py-1 px-1.5 rounded-md pill-cinnabar text-[11.5px] font-bold text-center cursor-pointer active:scale-95 leading-snug"
                   >
                     詳看【{shortPalaceLabel(activePalace.name)}】▸
                   </button>
 
-                  <div className="relative z-20 hidden md:flex flex-wrap items-center justify-between gap-1 text-[11.5px] leading-snug px-2 py-1 rounded-lg surface-elevated text-[var(--text-muted)]">
+                  <div className="hidden md:flex flex-wrap items-center justify-between gap-1 text-[11.5px] leading-snug px-2 py-1 rounded-lg surface-elevated text-[var(--text-muted)]">
                     <span className="truncate">
                       身宮 <strong className="tone-gold">{ziwei.shenPalaceName}</strong>
                       {(() => {

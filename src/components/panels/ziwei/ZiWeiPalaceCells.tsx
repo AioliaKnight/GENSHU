@@ -70,9 +70,9 @@ export function ZiWeiGridCell({
     <button
       type="button"
       onClick={() => onSelect(p.index)}
-      className={`relative z-20 min-w-0 text-left rounded-lg sm:rounded-xl p-1 sm:p-2 xl:p-2.5 transition-all duration-200 cursor-pointer flex flex-col justify-between min-h-[112px] sm:min-h-[140px] xl:min-h-[150px] border focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-gold)] active:scale-[0.98] ${
+      className={`relative min-w-0 text-left rounded-lg sm:rounded-xl p-1 sm:p-2 xl:p-2.5 transition-all duration-200 cursor-pointer flex flex-col justify-between min-h-[112px] sm:min-h-[140px] xl:min-h-[150px] border focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-gold)] active:scale-[0.98] ${
         isSelected
-          ? "bg-[var(--accent-cinnabar-bg)] border-[var(--accent-cinnabar)] palace-active-glow z-[22]"
+          ? "bg-[var(--accent-cinnabar-bg)] border-[var(--accent-cinnabar)] palace-active-glow z-10"
           : isEmphasizedByFilter
           ? "bg-[var(--accent-brand-bg)] border-[var(--accent-brand)] ring-1 ring-[var(--accent-brand)]/35"
           : isOpp
