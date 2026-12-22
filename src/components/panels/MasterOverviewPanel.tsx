@@ -426,26 +426,26 @@ export function MasterOverviewPanel({
         {/* 字卡第一屏：結論先行（標來源）＋三關鍵發現＋下一步 */}
         <div className="relative z-10 p-2 sm:p-4 space-y-5">
           <p className="text-[11.5px] tracking-[0.18em] text-[var(--text-muted)]">{data.meta.targetYear} {ap?.ganZhi || ""} 流年 · 先說結論</p>
-          <p className="font-serif-editorial text-[26px] sm:text-[34px] leading-[1.55] text-[var(--text-main)] max-w-[30ch]">
-            {verdictUnits[0]?.text ?? conclusionSentence}
-          </p>
-          <p className="text-[13px] leading-[1.85] text-[var(--text-secondary)] max-w-[62ch]">
-            {verdictUnits[1]?.text ?? gapSentence} <span className="source-label">{verdictUnits[1] ? verdictSourceLabel(verdictUnits[1]) : ""} · 東 {eastScore}／西 {westScore}</span>
-          </p>
-          <ol className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-[13px] leading-relaxed">
+          <p className="verdict-line">{conclusionSentence}</p>
+          <details className="exhibit-fold">
+            <summary>為什麼這樣說</summary>
+            <div className="evidence-note space-y-2 pb-2">
+              <p>{gapSentence}</p>
+              <p>{verdictUnits[1] ? verdictSourceLabel(verdictUnits[1]) : ""} · 東方 {eastScore}／西方 {westScore} · {syn.currentPhaseTag}</p>
+            </div>
+          </details>
+          <ol className="grid grid-cols-1 sm:grid-cols-[1.4fr_1fr_1fr] gap-4 text-[13.5px] leading-[1.85]">
             <li className="border-t border-[var(--border-subtle)] pt-2.5">
               <span className="block text-[11.5px] tracking-[0.14em] text-[var(--text-muted)] mb-1">最強的一面</span>
-              {topAxis?.label} {topAxis?.score} 分。{radarSentence}
+              {topAxis?.label}。{radarSentence}
             </li>
             <li className="border-t border-[var(--border-subtle)] pt-2.5">
               <span className="block text-[11.5px] tracking-[0.14em] text-[var(--text-muted)] mb-1">需要守的一面</span>
-              {lowAxis?.label} {lowAxis?.score} 分，先守底盤、緩加碼。
-              <span className="source-label ml-1">六維雷達</span>
+{lowAxis?.label}，先守底盤、緩加碼。
             </li>
             <li className="border-t border-[var(--border-subtle)] pt-2.5">
               <span className="block text-[11.5px] tracking-[0.14em] text-[var(--text-muted)] mb-1">今年的節奏</span>
-              {syn.currentPhaseTag}。{shareShortText}
-              <span className="source-label ml-1">十脈合參</span>
+{shareShortText}
             </li>
           </ol>
           <div className="flex flex-wrap items-center gap-2">

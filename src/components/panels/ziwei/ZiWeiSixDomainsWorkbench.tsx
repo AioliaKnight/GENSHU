@@ -34,13 +34,6 @@ function tonePillClass(tone: ZiWeiLifeArenaDossier["tone"]): string {
   return "pill-gold";
 }
 
-function scoreBarClass(score: number, active: boolean): string {
-  if (active) return "bg-white/80";
-  if (score >= 76) return "bg-[var(--accent-jade)]";
-  if (score >= 64) return "bg-[var(--accent-gold)]";
-  return "bg-[var(--accent-cinnabar)]";
-}
-
 function sihuaPillClass(sihua: "化祿" | "化權" | "化科" | "化忌"): string {
   if (sihua === "化祿") return "pill-jade";
   if (sihua === "化權") return "pill-gold";
@@ -90,7 +83,7 @@ export function ZiWeiSixDomainsWorkbench({
         <div
           role="tablist"
           aria-label="紫微六大人生專論切換"
-          className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-2"
+          className="topic-grid"
         >
           {domains.map((d) => {
             const Icon = DOMAIN_ICONS[d.id] || Briefcase;
@@ -104,11 +97,7 @@ export function ZiWeiSixDomainsWorkbench({
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setActiveId(d.id)}
-                className={`w-full min-h-[84px] rounded-[3px] p-2.5 text-left transition-all cursor-pointer touch-manipulation border flex flex-col justify-between ${
-                  isActive
-                    ? "btn-imperial border-transparent"
-                    : "surface-card border-[var(--border-subtle)] hover:border-[var(--accent-brand)]/45 btn-tactile"
-                }`}
+                className={`topic-cell ${(isPeak) ? "is-peak" : ""}`}
               >
                 <div className="flex items-center justify-between gap-1 w-full">
                   <div className="flex items-center gap-1 min-w-0">
@@ -119,29 +108,21 @@ export function ZiWeiSixDomainsWorkbench({
                     />
                     {isPeak && (
                       <span
-                        className={`text-[11.5px] font-bold px-1.5 py-0.2 rounded whitespace-nowrap ${
-                          isActive ? "bg-white/20 text-[var(--btn-primary-text)]" : "pill-jade"
-                        }`}
+                        className="topic-tag"
                       >
                         王牌
                       </span>
                     )}
                     {isLow && (
                       <span
-                        className={`text-[11.5px] font-bold px-1.5 py-0.2 rounded whitespace-nowrap ${
-                          isActive ? "bg-white/20 text-[var(--btn-primary-text)]" : "pill-cinnabar"
-                        }`}
+                        className="topic-tag is-weak"
                       >
                         修補
                       </span>
                     )}
                   </div>
                   <span
-                    className={`tag-metric px-1.5 py-0.5 text-xs font-mono tabular-nums shrink-0 ${
-                      isActive
-                        ? "bg-black/22 text-[var(--btn-primary-text)] border border-white/15"
-                        : "tag-neutral"
-                    }`}
+                    className="num text-[13px] text-[var(--text-muted)] shrink-0"
                   >
                     {d.score}分
                   </span>
@@ -161,12 +142,10 @@ export function ZiWeiSixDomainsWorkbench({
                     </div>
                   </div>
                   <div
-                    className={`h-1 w-full rounded-full overflow-hidden ${
-                      isActive ? "bg-black/20" : "bg-[var(--border-subtle)]/70"
-                    }`}
+                    className="score-track w-full"
                   >
                     <div
-                      className={`h-full rounded-full transition-all ${scoreBarClass(d.score, isActive)}`}
+                      className={isLow ? "score-fill is-weak" : "score-fill"}
                       style={{ width: `${Math.max(12, Math.min(100, d.score))}%` }}
                     />
                   </div>
@@ -225,9 +204,9 @@ export function ZiWeiSixDomainsWorkbench({
             </div>
             <div className="flex items-center gap-2 text-xs font-mono tabular-nums text-[var(--text-muted)]">
               <span>盤勢指數 {active.score}/100</span>
-              <div className="w-20 h-1.5 rounded-full bg-[var(--border-subtle)]/70 overflow-hidden">
+              <div className="score-track w-20">
                 <div
-                  className={`h-full rounded-full ${scoreBarClass(active.score, false)}`}
+                  className="score-fill"
                   style={{ width: `${active.score}%` }}
                 />
               </div>

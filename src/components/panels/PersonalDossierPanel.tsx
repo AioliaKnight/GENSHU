@@ -447,32 +447,30 @@ export function PersonalDossierPanel({
         title={prof.personaTagline}
         subtitle={`${userName} 的個人命盤檔案`}
         actions={
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={() => generateAntiqueShareCardPng(data, userName, "celadon")}
-              className="text-xs px-3 py-1.5 rounded-md bg-[#3a6d66] text-[#f8f5ee] hover:bg-[#315f59] border border-[#3a6d66] font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors"
-            >
-              <Download className="w-3.5 h-3.5 text-[#dfc79a]" />
-              青瓷底印卡
-            </button>
-            <button
-              type="button"
-              onClick={() => generateAntiqueShareCardPng(data, userName, "xuan")}
-              className="text-xs px-3 py-1.5 rounded-md btn-secondary font-semibold inline-flex items-center gap-1.5 cursor-pointer"
-            >
-              <Download className="w-3.5 h-3.5 tone-brand" />
-              白底宣紙印卡
-            </button>
-            <button
-              type="button"
-              onClick={() => generateAntiqueShareCardPng(data, userName, "obsidian")}
-              className="text-xs px-3.5 py-1.5 rounded-md btn-obsidian-gold font-semibold inline-flex items-center gap-1.5 cursor-pointer"
-            >
-              <Download className="w-3.5 h-3.5 text-[var(--gold-on-dark)]" />
-              黑底鎏金印卡
-            </button>
-          </div>
+          <details className="print-entry relative">
+            <summary className="btn-uniform btn-secondary list-none [&::-webkit-details-marker]:hidden">
+              <Download className="w-3.5 h-3.5 tone-brand" /> 印卡
+            </summary>
+            <div className="absolute right-0 z-30 mt-2 w-56 rounded-[16px] border border-[var(--border-subtle)] bg-[var(--bg-card)] p-2 shadow-[0_12px_36px_rgba(33,30,27,0.14)]">
+              <p className="eyebrow px-2 pb-1.5 pt-1">選版式 · 點選即下載</p>
+              {([
+                ["celadon", "青瓷", "var(--accent-brand)", "天青底 · 金線"],
+                ["xuan", "宣紙", "var(--bg-card)", "素宣底 · 墨字"],
+                ["obsidian", "黑金", "rgb(22 21 19)", "墨底 · 鎏金"],
+              ] as const).map(([edition, label, dot, note]) => (
+                <button key={edition} type="button"
+                  onClick={() => generateAntiqueShareCardPng(data, userName, edition)}
+                  className="flex w-full items-center gap-3 rounded-[12px] px-2.5 py-2.5 text-left hover:bg-[var(--bg-card-elevated)] cursor-pointer">
+                  <span className="edition-dot !h-6 !w-6 !rounded-md" style={{ background: dot }} />
+                  <span className="min-w-0">
+                    <span className="block text-[13.5px] font-medium text-[var(--text-main)]">{label}印卡</span>
+                    <span className="block text-[11.5px] text-[var(--text-muted)]">{note}</span>
+                  </span>
+                  <Download className="ml-auto w-3.5 h-3.5 text-[var(--text-muted)]" />
+                </button>
+              ))}
+            </div>
+          </details>
         }
         tags={
           <>
@@ -503,7 +501,7 @@ export function PersonalDossierPanel({
         <div
           role="tablist"
           aria-label="六大人生專論切換"
-          className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-2 sm:gap-2.5"
+          className="topic-grid"
         >
           {prof.topics.map((topic) => {
             const Icon = TOPIC_ICONS[topic.key] || UserCheck;
@@ -512,13 +510,7 @@ export function PersonalDossierPanel({
             const shortTitle = TOPIC_SHORT_LABELS[topic.key] || topic.title;
             const isPeak = topic.key === highestTopicKey && prof.topics.length > 1;
             const isWeak = topic.key === lowestTopicKey && prof.topics.length > 1 && highestTopicKey !== lowestTopicKey;
-            const barColor = active
-              ? "bg-white/80"
-              : topic.score >= 76
-              ? "bg-[var(--accent-jade)]"
-              : topic.score >= 64
-              ? "bg-[var(--accent-gold)]"
-              : "bg-[var(--accent-cinnabar)]";
+const barColor = isWeak ? "score-fill is-weak" : "score-fill";
             return (
               <button
                 key={topic.key}
@@ -526,38 +518,28 @@ export function PersonalDossierPanel({
                 role="tab"
                 aria-selected={active}
                 onClick={() => setActiveTopicKey(topic.key)}
-                className={`w-full min-h-[84px] rounded-[3px] p-2.5 sm:p-3 text-left transition-all cursor-pointer touch-manipulation border flex flex-col justify-between ${
-                  active
-                    ? "btn-imperial border-transparent"
-                    : "surface-card border-[var(--border-subtle)] hover:border-[var(--accent-brand)]/45 btn-tactile"
-                }`}
+                className={`topic-cell ${(isPeak) ? "is-peak" : ""}`}
               >
                 <div className="flex items-center justify-between gap-1.5 w-full">
                   <div className="flex items-center gap-1.5 min-w-0">
-                    <Icon className={`w-4 h-4 shrink-0 ${active ? "text-[var(--btn-primary-text)]" : "tone-brand"}`} />
+                    <Icon className={`w-4 h-4 shrink-0 tone-brand`} />
                     {isPeak && (
                       <span
-                        className={`text-[11.5px] font-bold px-1.5 py-0.2 rounded ${
-                          active ? "bg-white/20 text-[var(--btn-primary-text)]" : "pill-jade"
-                        }`}
+                        className="topic-tag"
                       >
                         王牌
                       </span>
                     )}
                     {isWeak && (
                       <span
-                        className={`text-[11.5px] font-bold px-1.5 py-0.2 rounded ${
-                          active ? "bg-white/20 text-[var(--btn-primary-text)]" : "pill-cinnabar"
-                        }`}
+                        className="topic-tag is-weak"
                       >
                         修補
                       </span>
                     )}
                   </div>
                   <span
-                    className={`tag-metric px-2 py-0.5 text-xs font-mono tabular-nums shrink-0 ${
-                      active ? "bg-black/22 text-[var(--btn-primary-text)] border border-white/15" : "tag-neutral"
-                    }`}
+                    className="num text-[13px] text-[var(--text-muted)] shrink-0"
                   >
                     {lockedHint ? "Pro" : `${topic.score}分`}
                   </span>
@@ -567,13 +549,13 @@ export function PersonalDossierPanel({
                     <div className="font-serif-editorial font-bold text-[13px] leading-snug truncate">
                       {shortTitle}
                     </div>
-                    <div className={`text-xs truncate mt-0.5 ${active ? "opacity-85" : "text-[var(--text-muted)]"}`}>
+                    <div className={`text-xs truncate mt-0.5 text-[var(--text-muted)]`}>
                       {topic.subtitle.split("×")[0].split("・")[0]}
                     </div>
                   </div>
-                  <div className={`h-1 w-full rounded-full overflow-hidden ${active ? "bg-black/20" : "bg-[var(--border-subtle)]/70"}`}>
+                  <div className="score-track w-full">
                     <div
-                      className={`h-full rounded-full transition-all ${barColor}`}
+                      className={barColor}
                       style={{ width: `${Math.max(12, Math.min(100, topic.score))}%` }}
                     />
                   </div>

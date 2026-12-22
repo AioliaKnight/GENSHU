@@ -153,7 +153,7 @@ export function FortuneKLineChart({
             <span>左右滑動看 45 年波段</span>
             <span className="font-mono tone-gold">← 滑動 →</span>
           </div>
-          <div className="w-full overflow-x-auto mobile-scroll-x pb-2 -mx-1 px-1">
+          <div className="chart-stage w-full overflow-x-auto mobile-scroll-x pb-2">
             <svg
               viewBox={`0 0 ${width} ${height}`}
               className="w-full min-w-[680px] h-auto select-none"

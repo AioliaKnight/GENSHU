@@ -122,86 +122,34 @@ export function composeOverviewCouplet(params: {
 }
 
 export function composeOverviewPhaseSummary(params: {
-  seed: string;
-  targetYear: number;
-  annualGZ: string;
-  yearTag: string;
-  phaseTag: MasterSynthesisReport["currentPhaseTag"];
-  annualGanTenGod: string;
-  annualScore: number;
-  yearlyPalace: string;
-  pressureScore: number;
-  taiSuiFirst?: string;
-  careerFocus: string;
-  favorablePlay: string;
-  neutralPlay: string;
-  cautionPlay: string;
-  collisionLevel: number;
+  seed: string; targetYear: number; annualGZ: string; yearTag: string;
+  phaseTag: MasterSynthesisReport["currentPhaseTag"]; annualGanTenGod: string;
+  annualScore: number; yearlyPalace: string; pressureScore: number;
+  taiSuiFirst?: string; careerFocus: string; favorablePlay: string;
+  neutralPlay: string; cautionPlay: string; collisionLevel: number;
 }): string {
-  const {
-    seed,
-    targetYear,
-    annualGZ,
-    yearTag,
-    phaseTag,
-    annualGanTenGod,
-    annualScore,
-    yearlyPalace,
-    pressureScore,
-    taiSuiFirst,
-    careerFocus,
-    favorablePlay,
-    neutralPlay,
-    cautionPlay,
-    collisionLevel,
-  } = params;
-
-  const colNote = collisionLevel >= 2 ? `（且歲運觸發 L${collisionLevel} 原局互動）` : "";
-
-  if (phaseTag === "順風擴張期") {
-    return sanitizeOdZh(
-      pickOdVariant(`${seed}|ph-exp`, [
-        `${targetYear} 年（${annualGZ}・${yearTag}）走入【順風擴張期】：八字流年【${annualGanTenGod}】帶來順勢推力（${annualScore}分），紫微流年【${yearlyPalace}】壓力也溫和（${pressureScore}/100）。可以放心把累積已久的想法端上檯面：${favorablePlay}`,
-        `今年迎來難得的【順風擴張期】（${targetYear} ${annualGZ}・${yearTag}）：天時動能達 ${annualScore} 分且身心負荷相對輕鬆（壓力 ${pressureScore}/100），適合順著這股好風把代表作推向更大的舞台——${favorablePlay}`,
-        `${targetYear} 年（${annualGZ}）屬於節奏明快的【順風擴張期】：流年透出【${annualGanTenGod}】並照會【${yearlyPalace}】，阻力偏低、回報放大。給自己多一點信心主動出手：${favorablePlay}`,
-        `這一年（${targetYear} ${annualGZ}）對你特別友善，落在【順風擴張期】：推力夠強（${annualScore}分）又不會過度透支體力（壓力 ${pressureScore}/100），把重心留給最能替你加分的事最划算——${favorablePlay}`,
-        `步入 ${targetYear} 年【順風擴張期】（${annualGZ}・${yearTag}），流年【${annualGanTenGod}】與【${yearlyPalace}】形成順暢托舉，正是把過去的默默耕耘化為可見成果的窗口：${favorablePlay}`,
-      ])
-    );
-  }
-  if (phaseTag === "結構突破期") {
-    const ts = taiSuiFirst ? `，並逢${taiSuiFirst}` : "";
-    return sanitizeOdZh(
-      pickOdVariant(`${seed}|ph-brk`, [
-        `${targetYear} 年（${annualGZ}・${yearTag}）定調為【結構突破期】：機會與張力同時拉高——八字流年動能達 ${annualScore} 分，紫微流年壓力為 ${pressureScore}/100${ts}${colNote}。這一年不用什麼都扛，收束戰線、專心把「${careerFocus}」這件事打透就夠了。`,
-        `今年進入高張力的【結構突破期】（${targetYear} ${annualGZ}）：流年【${annualGanTenGod}】替你打開清晰的突破口（${annualScore}分），同時伴隨 ${pressureScore}/100 的真實負荷${ts}。把精力留給「${careerFocus}」，適度向邊緣雜事說不，反而更容易漂亮過關。`,
-        `${targetYear} 年（${annualGZ}・${yearTag}）屬於「有勢也有壓」的【結構突破期】${colNote}：壓力感會比平常明顯，但這股推力也正是改寫局面的燃料。鎖定「${careerFocus}」主線、替自己留好喘息空檔，就能把高壓轉成實質躍升。`,
-        `面對 ${targetYear} 年【結構突破期】（${annualGZ}），盤面同時給了你 ${annualScore} 分的動能與 ${pressureScore}/100 的考驗${ts}。溫柔提醒自己不必當超人，集中資源攻克「${careerFocus}」，勝率會比多頭並行高出許多。`,
-        `${targetYear} 年（${annualGZ}）走到【結構突破期】${colNote}，舊的平衡正在鬆動、新的空間正在打開。把時間與情緒配額優先留給「${careerFocus}」，就能穩穩接住這波升級契機。`,
-      ])
-    );
-  }
-  if (phaseTag === "穩健築底期") {
-    return sanitizeOdZh(
-      pickOdVariant(`${seed}|ph-std`, [
-        `${targetYear} 年（${annualGZ}・${yearTag}）落在【穩健築底期】：天時節奏偏向中速換檔（流年 ${annualScore}分・壓力 ${pressureScore}/100）${colNote}，不必急著和外界比快，安心把底子打厚最踏實——${neutralPlay}`,
-        `今年屬於細水長流的【穩健築底期】（${targetYear} ${annualGZ}）：流年【${annualGanTenGod}】沒有劇烈硬沖（${annualScore}分），很適合靜下心把內功、流程與現金流修整得更扎實——${neutralPlay}`,
-        `${targetYear} 年（${annualGZ}）走【穩健築底期】節奏：在壓力可控（${pressureScore}/100）的平穩窗口裡，先把關鍵技能、作息與信任關係養好，時間會站在你這邊：${neutralPlay}`,
-        `這一年（${targetYear} ${annualGZ}）是難得的【穩健築底期】，少了突如其來的劇烈動盪，多了一份從容調整的餘裕（流年 ${annualScore}分）。踏實做好眼前的累積：${neutralPlay}`,
-        `進入 ${targetYear} 年【穩健築底期】（${annualGZ}・${yearTag}），盤面鼓勵你把力氣花在長線複利上，透過穩定的日常交付慢慢拉開距離——${neutralPlay}`,
-      ])
-    );
-  }
-
-  return sanitizeOdZh(
-    pickOdVariant(`${seed}|ph-def`, [
-      `${targetYear} 年（${annualGZ}・${yearTag}）走入【防禦蓄能期】：八字流年逢【${annualGanTenGod}】考驗（${annualScore}分），疊加紫微流年壓力 ${pressureScore}/100${colNote}。這一年對自己溫柔一點，把基本盤顧好就已經很了不起——${cautionPlay}`,
-      `今年進入重保護與蓄力的【防禦蓄能期】（${targetYear} ${annualGZ}）：外在變數與負荷偏高（壓力 ${pressureScore}/100），聰明的步調是先守住底牌、不跟自己硬拚速度——${cautionPlay}`,
-      `${targetYear} 年（${annualGZ}・${yearTag}）適合採用【防禦蓄能期】節奏：流年【${annualGanTenGod}】在考驗耐力與邊界感，先把現金流、睡眠與重視的人際關係護穩，就是替下一輪爬坡存下最好的本錢——${cautionPlay}`,
-      `面對 ${targetYear} 年【防禦蓄能期】（${annualGZ}），盤面提醒你先減壓再求進（壓力 ${pressureScore}/100）${colNote}。暫時收斂戰線、拒絕過度消耗的承諾，等風浪過去你會更有餘裕：${cautionPlay}`,
-      `這一年（${targetYear} ${annualGZ}）屬於沉潛修整的【防禦蓄能期】：與其勉強迎合外界期待，不如趁機整理生活與財務防線，把心力留給真正重要的人事——${cautionPlay}`,
-    ])
-  );
+  const { seed, targetYear, phaseTag, careerFocus, favorablePlay, neutralPlay, cautionPlay } = params;
+  // 結論層只留人話：分數、術語、來源一律降到展開層（CIS v12.292）
+  if (phaseTag === "順風擴張期") return sanitizeOdZh(pickOdVariant(`${seed}|ph-exp`, [
+    `${targetYear} 是順風年。把累積已久的想法端上檯面，現在正是時候。${favorablePlay}`,
+    `今年風向站在你這邊。少一點猶豫，多一點出手。${favorablePlay}`,
+    `${targetYear} 適合放大。過去默默耕耘的，今年讓人看見。${favorablePlay}`,
+  ]));
+  if (phaseTag === "結構突破期") return sanitizeOdZh(pickOdVariant(`${seed}|ph-brk`, [
+    `${targetYear} 是突破年，機會和壓力一起來。收束戰線，把「${careerFocus}」打透就夠了。`,
+    `今年舊平衡在鬆動。鎖定「${careerFocus}」主線，替自己留喘息空檔。`,
+    `${targetYear} 不用什麼都扛。專心一件事，勝過多頭並行。`,
+  ]));
+  if (phaseTag === "穩健築底期") return sanitizeOdZh(pickOdVariant(`${seed}|ph-std`, [
+    `${targetYear} 是築底年。不必和外界比快，把底子打厚最踏實。${neutralPlay}`,
+    `今年細水長流。修整內功、流程與現金流，時間站在你這邊。${neutralPlay}`,
+    `${targetYear} 適合養信任、養作息、養技能。踏實累積，就是進步。${neutralPlay}`,
+  ]));
+  return sanitizeOdZh(pickOdVariant(`${seed}|ph-def`, [
+    `${targetYear} 是蓄力年。先把自己照顧好，再談進攻。${cautionPlay}`,
+    `今年先守住底牌，不跟自己硬拚速度。睡好、吃好、心安，就是本錢。${cautionPlay}`,
+    `${targetYear} 沉潛修整。整理生活與財務防線，把心力留給真正重要的人事。${cautionPlay}`,
+  ]));
 }
 
 export function composeHonestVerdict(params: {

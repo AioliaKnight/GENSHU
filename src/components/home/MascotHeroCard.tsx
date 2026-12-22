@@ -51,6 +51,7 @@ export function MascotHeroCard({
   return (
     <section
       aria-label="靈獸問候"
+      data-season={seasonal?.entry.element}
       className="surface-card relative overflow-hidden rounded-[24px] border border-[var(--border-subtle)]"
     >
       <div className="flex flex-col sm:grid sm:grid-cols-[1fr_300px]">
@@ -62,7 +63,7 @@ export function MascotHeroCard({
             <span aria-hidden="true" className="h-px w-6 self-center bg-[var(--accent-gold)]/70" />
             <span className="whitespace-nowrap">{mascot.nameZh} · 書房靈獸</span>
           </p>
-          <h2 className="font-serif-editorial text-[20px] leading-snug text-[var(--text-main)] sm:text-[25px]">
+          <h2 className="type-title text-[var(--text-main)]">
             {greeting?.headline ?? `${userName ? `${userName}，` : ""}早安。`}
           </h2>
           {seasonal && greeting ? (
@@ -125,18 +126,16 @@ export function MascotHeroCard({
             ))}
           </div>
         </div>
-        <div className="relative order-first h-[248px] sm:order-none sm:h-auto sm:min-h-[400px]">
-          <div className="absolute inset-x-4 bottom-0 top-4 overflow-hidden rounded-t-[120px] border border-[var(--accent-gold)]/50 sm:inset-x-3 sm:rounded-t-full">
-            <Image
-              src={mascot.avatarSrc}
-              alt={mascot.nameZh}
-              width={900}
-              height={1125}
-              priority
-              unoptimized
-              className="h-full w-full object-cover object-[50%_20%] sm:object-[50%_18%]"
-            />
-          </div>
+        <div className="mascot-stage order-first h-[236px] px-6 pt-4 sm:order-none sm:h-auto sm:min-h-[340px]">
+          <Image
+            src={mascot.avatarSrc}
+            alt={mascot.nameZh}
+            width={900}
+            height={1125}
+            priority
+            unoptimized
+            className="mascot-blend h-full w-auto max-w-[240px] sm:max-w-[280px]"
+          />
         </div>
       </div>
     </section>

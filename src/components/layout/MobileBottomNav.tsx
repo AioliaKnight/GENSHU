@@ -648,7 +648,7 @@ export function MobileBottomNav({
                           {sec.subtitle}
                         </span>
                       </div>
-                      <div className="grid grid-cols-2 gap-2">
+                      <div className="menu-grid grid grid-cols-2 gap-2">
                         {sec.keys.map((k) => renderDrawerCard(TAB_ITEM_MAP[k]))}
                       </div>
                     </div>
@@ -723,7 +723,7 @@ export function MobileBottomNav({
                           {grp.subtitle}
                         </span>
                       </div>
-                      <div className="grid grid-cols-2 gap-2">
+                      <div className="menu-grid grid grid-cols-2 gap-2">
                         {grp.items.map((item) => renderDrawerCard(item))}
                       </div>
                     </div>

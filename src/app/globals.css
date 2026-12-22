@@ -3683,3 +3683,104 @@ details.exhibit-fold > summary:focus-visible {
 
 /* CIS §9.1 英文品牌字不分行：GENSHU 永遠單行完整呈現 */
 .brand-wordmark { white-space: nowrap; word-break: keep-all; flex-shrink: 0; }
+
+/* =========================================================================
+   v12.292 字體・排版・色彩完整系統（優質設計優先）
+   參考：Co-Star 克制（結論一句、依據展開）、黑金印卡（單一主角）、宋瓷留白。
+   三層字體：碑銘英文 GENSHU／中文襯線標題／無襯線內文，數字拉丁襯線對比。
+   ========================================================================= */
+:root{
+  --font-brand:var(--font-latin-display),var(--font-latin-serif),Georgia,serif;
+  --font-title:var(--font-latin-serif),var(--font-noto-serif-tc),"Noto Serif TC","Songti TC",serif;
+  --font-body:var(--font-sans),var(--font-noto-sans-tc),"Noto Sans TC","PingFang TC",sans-serif;
+  --font-numeric:var(--font-latin-serif),Georgia,serif;
+  --type-display:clamp(30px,7.2vw,40px); --type-title:clamp(21px,5vw,27px);
+  --type-lead:17px; --type-body:14.5px; --type-meta:12.5px; --type-caption:11.5px;
+  --leading-display:1.42; --leading-title:1.5; --leading-body:1.88; --leading-meta:1.65;
+  --tracking-title:.035em; --tracking-body:.018em; --tracking-eyebrow:.2em;
+  --measure:36em; --measure-narrow:26em;
+  --accent-personal:var(--accent-brand); --accent-season:var(--accent-brand);
+  --text-muted:#4f463d; /* 對比提升：宣紙底 ≥7:1 */
+}
+.theme-ink{--text-muted:#bcb3a4}
+body{font-family:var(--font-body);font-size:var(--type-body);line-height:var(--leading-body);letter-spacing:var(--tracking-body)}
+h1,h2,h3,.font-serif-editorial{font-family:var(--font-title);letter-spacing:var(--tracking-title)}
+.brand-wordmark{font-family:var(--font-brand);letter-spacing:.24em;white-space:nowrap}
+.type-display{font-family:var(--font-title);font-size:var(--type-display);line-height:var(--leading-display);font-weight:600;letter-spacing:.03em;text-wrap:balance}
+.type-title{font-family:var(--font-title);font-size:var(--type-title);line-height:var(--leading-title);font-weight:600}
+.type-lead{font-size:var(--type-lead);line-height:1.8}
+.type-body{font-size:var(--type-body);line-height:var(--leading-body)}
+.type-meta{font-size:var(--type-meta);line-height:var(--leading-meta);color:var(--text-muted)}
+.eyebrow{font-size:var(--type-caption);letter-spacing:var(--tracking-eyebrow);color:var(--text-muted);text-transform:uppercase}
+.num,.tag-metric{font-family:var(--font-numeric);font-variant-numeric:tabular-nums lining-nums;letter-spacing:.01em}
+.measure{max-width:var(--measure)} .measure-narrow{max-width:var(--measure-narrow)}
+.prose-rhythm>*+*{margin-top:.9em}
+.verdict-line{font-family:var(--font-title);font-size:var(--type-display);line-height:var(--leading-display);font-weight:600;max-width:16em;text-wrap:balance;color:var(--text-main)}
+.evidence-note{font-size:var(--type-meta);line-height:var(--leading-meta);color:var(--text-muted);max-width:var(--measure)}
+/* 五行季節／個人色：只作細線、光暈、選中框，不作大色塊 */
+[data-season="木"]{--accent-season:var(--wuxing-wood)} [data-season="火"]{--accent-season:var(--wuxing-fire)}
+[data-season="土"]{--accent-season:var(--wuxing-earth)} [data-season="金"]{--accent-season:var(--wuxing-metal)}
+[data-season="水"]{--accent-season:var(--wuxing-water)}
+.season-hairline{background:linear-gradient(90deg,var(--accent-season),var(--accent-gold),transparent);height:1px}
+/* 靈獸融合：邊緣水墨暈染融入宣紙，不硬裁、不壓文字 */
+.mascot-stage{position:relative;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;
+  background:radial-gradient(ellipse 72% 62% at 50% 42%,color-mix(in srgb,var(--accent-season) 14%,transparent),transparent 72%)}
+.mascot-blend{object-fit:contain;object-position:50% 50%;max-height:100%;
+  -webkit-mask-image:radial-gradient(ellipse 78% 76% at 50% 44%,#000 58%,transparent 96%),linear-gradient(to bottom,#000 82%,transparent 100%);
+  -webkit-mask-composite:source-in;mask-image:radial-gradient(ellipse 78% 76% at 50% 44%,#000 58%,transparent 96%),linear-gradient(to bottom,#000 82%,transparent 100%);mask-composite:intersect}
+/* 按鈕系統統一：三式同尺寸同圓角同字體，印卡三版只差小色點 */
+.btn-uniform{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:42px;
+  padding:0 1rem;border-radius:999px;font-family:var(--font-body);font-size:13px;font-weight:500;
+  letter-spacing:.03em;white-space:nowrap;cursor:pointer;transition:border-color .18s,color .18s,background-color .18s}
+.btn-uniform .edition-dot{width:9px;height:9px;border-radius:999px;flex-shrink:0;border:1px solid color-mix(in srgb,var(--text-main) 28%,transparent)}
+/* 專論格：破等分——主角（最高分）跨欄放大；選取金框不用色塊；標籤去框色點；分數條單色天青 */
+.topic-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.55rem}
+@media(min-width:640px){.topic-grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1280px){.topic-grid{grid-template-columns:repeat(6,1fr)}}
+.topic-cell{border:1px solid var(--border-subtle);border-radius:16px;background:var(--bg-card);
+  padding:.8rem;text-align:left;min-height:92px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer}
+.topic-cell.is-peak{grid-column:span 2}
+@media(min-width:1280px){.topic-cell.is-peak{grid-column:span 2}}
+.topic-cell[aria-selected="true"]{border-color:var(--accent-gold);
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--accent-gold) 55%,transparent),0 4px 18px color-mix(in srgb,var(--accent-gold) 16%,transparent);
+  background:color-mix(in srgb,var(--accent-gold) 6%,var(--bg-card))}
+.topic-tag{display:inline-flex;align-items:center;gap:.3rem;font-size:11.5px;color:var(--text-muted);letter-spacing:.08em}
+.topic-tag::before{content:"";width:6px;height:6px;border-radius:999px;background:var(--accent-brand)}
+.topic-tag.is-weak::before{background:var(--accent-cinnabar)}
+.score-track{height:3px;border-radius:999px;background:color-mix(in srgb,var(--text-main) 12%,transparent);overflow:hidden}
+.score-fill{height:100%;border-radius:999px;background:var(--accent-brand)}
+.score-fill.is-weak{background:color-mix(in srgb,var(--accent-cinnabar) 72%,transparent)}
+
+/* v12.292 深色材質層：墨黑青瓷金為場，宣紙只作局部（Lee：白色太多沒設計感） */
+:root{--bg-page:rgb(35 40 34);--bg-card-elevated:rgb(228 218 199);--bg-reading-well:rgb(238 229 211)}
+body{background:
+  radial-gradient(ellipse 90% 46% at 50% -6%,rgba(60,110,103,.5),transparent 70%),
+  radial-gradient(ellipse 60% 34% at 88% 30%,rgba(130,96,45,.2),transparent 70%),
+  linear-gradient(180deg,rgb(39 45 39) 0%,rgb(29 33 28) 46%,rgb(23 26 22) 100%);
+  background-attachment:fixed}
+.theme-ink body{background:linear-gradient(180deg,rgb(20 19 15),rgb(16 15 13))}
+.header-gallery{background-color:color-mix(in srgb,rgb(236 227 209) 94%,transparent);backdrop-filter:blur(10px)}
+.theme-ink .header-gallery{background-color:color-mix(in srgb,rgb(27 25 22) 92%,transparent)}
+.mascot-blend{mix-blend-mode:multiply}
+.theme-ink .mascot-blend{mix-blend-mode:normal}
+/* 圖表深底金線 */
+.chart-stage{background:radial-gradient(ellipse 80% 90% at 50% 0%,rgba(60,110,103,.34),transparent 72%),linear-gradient(180deg,rgb(30 36 32),rgb(20 23 20));
+  border:1px solid color-mix(in srgb,var(--gold-on-dark) 34%,transparent);border-radius:16px;
+  color:rgb(216 201 163);padding:.9rem .6rem .4rem;box-shadow:inset 0 1px 0 rgba(223,199,154,.16)}
+/* 選單深淺節奏：每組第一格深墨主角、第三格深青瓷，其餘宣紙局部 */
+.menu-grid>*{border-radius:14px!important}
+.menu-grid>*:nth-child(4n+1){--text-main:rgb(242 236 223);--text-secondary:rgb(217 208 189);--text-muted:rgb(182 171 148);
+  background:linear-gradient(150deg,rgb(43 51 44),rgb(23 26 22))!important;border-color:rgba(223,199,154,.32)!important;color:rgb(242 236 223)}
+.menu-grid>*:nth-child(4n+3){--text-main:rgb(238 243 236);--text-secondary:rgb(207 221 210);--text-muted:rgb(169 191 176);
+  background:linear-gradient(150deg,rgb(51 84 77),rgb(34 58 53))!important;border-color:rgba(223,199,154,.24)!important;color:rgb(238 243 236)}
+/* 深色場域文字：頁面層月白，宣紙卡面回墨色 */
+body{color:rgb(240 235 226)}
+.surface-card,.surface-elevated,.reading-well,.reading-well-accent,.antique-frame,.exhibit-plate,
+.notice-surface,.notice-banner,.header-gallery,.mobile-dock-glass,.song-couplet-plate{color:var(--text-main)}
+.theme-ink .surface-card,.theme-ink .surface-elevated,.theme-ink .reading-well{color:var(--text-main)}
+.on-dark{--text-main:rgb(242 236 223);--text-secondary:rgb(217 208 189);--text-muted:rgb(182 171 148);color:var(--text-main)}
+.on-dark .tone-brand{color:rgb(135 188 178)}
+table{color:rgb(33 30 27)}
+.theme-ink table{color:var(--text-main)}
+.on-dark .btn-secondary{background:rgb(247 242 232);color:rgb(33 30 27)}
+.on-dark blockquote{color:rgb(33 30 27)}

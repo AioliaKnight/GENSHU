@@ -270,7 +270,7 @@ export function BrandPageClient() {
                 <span>GENSHU</span>
               </div>
 
-              <div className="text-center space-y-7 sm:space-y-9">
+              <div className="on-dark text-center space-y-7 sm:space-y-9">
                 {/* Ceremonial Brand Seal Crest + Archival Hairline Colophon (Replaces SaaS Pill) */}
                 <div className="flex flex-col items-center gap-4">
                   <div className="relative inline-flex items-center justify-center p-2 rounded-full border border-[var(--accent-gold)]/35 bg-[var(--bg-page)]/65">
