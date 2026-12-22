@@ -1,6 +1,6 @@
 "use client";
 
-import { CANVAS_GOLD_ON_DARK, CANVAS_SEAL_BG, CANVAS_SEAL_INK } from "@/lib/palette";
+import { CANVAS_GOLD_ON_DARK, CANVAS_SEAL_BG, CANVAS_SEAL_INK, WUXING_SONG_GLAZE } from "@/lib/palette";
 
 import React, { useState } from "react";
 import type { MonthlyFortuneItem, PersonalTopicReading, UnifiedAnalysisResponse } from "@/lib/types";
@@ -72,13 +72,16 @@ function drawWhiteSeal(ctx: CanvasRenderingContext2D, x: number, y: number, size
   ctx.save();
   ctx.fillStyle = CANVAS_SEAL_BG;
   ctx.beginPath();
-  ctx.roundRect(x, y, size, size, 6);
+  const w = size * 1.9;
+  ctx.roundRect(x - (w - size), y, w, size, 6);
   ctx.fill();
   ctx.fillStyle = CANVAS_SEAL_INK;
-  ctx.font = `700 ${Math.round(size * 0.31)}px 'Noto Serif TC', serif`;
   ctx.textAlign = "center";
-  ctx.fillText("玄樞", x + size / 2, y + size * 0.44);
-  ctx.fillText("之印", x + size / 2, y + size * 0.82);
+  // CIS §9.1 印章英文為主：GENSHU 單行完整入印，中文小字輔助
+  ctx.font = `700 ${Math.round(size * 0.34)}px Cinzel, Georgia, serif`;
+  ctx.fillText("GENSHU", x - (w - size) + w / 2, y + size * 0.52);
+  ctx.font = `500 ${Math.round(size * 0.2)}px 'Noto Serif TC', serif`;
+  ctx.fillText("玄樞", x - (w - size) + w / 2, y + size * 0.84);
   ctx.restore();
 }
 
@@ -214,8 +217,10 @@ function generateAntiqueShareCardPng(
   ctx.lineWidth = 1.2;
   ctx.strokeRect(54, 54, 972, 1242);
 
-  // Subtle top signature hairline (Ru-Celadon or Champagne Gold + Celadon ribbon tick)
-  ctx.fillStyle = palette.accentLine;
+  // 喜用主調：頂部簽名線以喜用第一五行礦物色為主調（黑金版保留金）
+  const xiEl = data.bazi.dayMaster.xiYong[0];
+  const xiTone = xiEl ? WUXING_SONG_GLAZE[xiEl].yangHex : palette.accentLine;
+  ctx.fillStyle = isObsidian ? palette.accentLine : xiTone;
   ctx.fillRect(92, 74, 110, 3);
   if (isObsidian) {
     ctx.fillStyle = "#3c6e67";
@@ -231,15 +236,15 @@ function generateAntiqueShareCardPng(
   ctx.textAlign = "left";
   ctx.fillStyle = palette.titleInk;
   ctx.font = "600 40px 'Cinzel', 'Cormorant Garamond', Georgia, serif";
-  ctx.fillText("G E N S H U", 204, 136);
+  ctx.fillText("GENSHU", 204, 136);
 
   // Vertical hairline divider
   ctx.fillStyle = palette.dividerTone;
   ctx.fillRect(490, 105, 2, 34);
 
   ctx.fillStyle = palette.bodyInk;
-  ctx.font = "600 34px 'Noto Serif TC', Georgia, serif";
-  ctx.fillText(isObsidian ? "玄樞 · 黑金印卡" : "玄樞 · 命格印卡", 512, 135);
+  ctx.font = "500 24px 'Noto Serif TC', Georgia, serif";
+  ctx.fillText(isObsidian ? "玄樞 · 黑金印卡" : "玄樞 · 命格印卡", 512, 133);
 
   ctx.fillStyle = palette.mutedInk;
   ctx.font = "500 22px 'Noto Sans TC', sans-serif";

@@ -723,7 +723,7 @@ export function buildHomeJsonLd(): Record<string, unknown> {
 }
 
 /** Deterministic release timestamp shared by sitemap & structured data (SSOT) */
-export const SITE_RELEASE_LASTMOD = new Date("2026-12-21T00:00:00.000Z");
+export const SITE_RELEASE_LASTMOD = new Date("2026-12-22T00:00:00.000Z");
 
 export interface StandaloneChildAppConfig {
   id: string;

@@ -1,5 +1,5 @@
 import type { UnifiedAnalysisResponse } from "../types";
-import { GENSHU_PALETTE, GENSHU_ENSO_PATH, GENSHU_TAIJI_PATH, SHARE_CARD_MATERIALS, CANVAS_SEAL_BG, CANVAS_SEAL_INK } from "../palette";
+import { GENSHU_PALETTE, GENSHU_ENSO_PATH, GENSHU_TAIJI_PATH, SHARE_CARD_MATERIALS, CANVAS_SEAL_BG, CANVAS_SEAL_INK, WUXING_SONG_GLAZE } from "../palette";
 
 export type ShareCardTheme = "celadon" | "parchment" | "obsidian";
 
@@ -163,9 +163,11 @@ export function renderDestinyShareCardDataUrl(
     ctx.stroke();
   }
 
-  // 2C. Song Ru-Celadon to Tea-Gold Top Archival Glaze Hairline + Diamond Pivot
+  // 2C. 喜用主調：頂部釉光與左脊以喜用第一五行礦物色為主調
+  const xiEl = analysis.bazi.dayMaster.xiYong[0];
+  const xiTone = xiEl ? WUXING_SONG_GLAZE[xiEl].yangHex : pal.jade;
   const topGlaze = ctx.createLinearGradient(108, 0, W - 108, 0);
-  topGlaze.addColorStop(0, isDark ? "#8ec2b8" : isCeladon ? "#dfc79a" : "#3a6d66");
+  topGlaze.addColorStop(0, isDark || isCeladon ? "#dfc79a" : xiTone);
   topGlaze.addColorStop(0.36, pal.gold);
   topGlaze.addColorStop(0.72, isDark ? "rgba(142, 194, 184, 0.28)" : "rgba(58, 109, 102, 0.24)");
   topGlaze.addColorStop(1, "rgba(0, 0, 0, 0)");
@@ -196,7 +198,7 @@ export function renderDestinyShareCardDataUrl(
 
   ctx.fillStyle = isDark ? "#dfc79a" : pal.ink;
   ctx.font = '600 32px "Cinzel", Georgia, serif';
-  ctx.fillText("G E N S H U", 204, 188);
+  ctx.fillText("GENSHU", 204, 188);
 
   ctx.fillStyle = isDark ? "rgba(220, 96, 70, 0.78)" : isCeladon ? "rgba(223, 199, 154, 0.72)" : "rgba(60, 110, 103, 0.62)";
   ctx.fillRect(436, 162, 2, 28);
@@ -319,10 +321,10 @@ export function renderDestinyShareCardDataUrl(
   ctx.strokeStyle = pal.borderSubtle;
   ctx.stroke();
 
-  ctx.fillStyle = pal.jade;
+  ctx.fillStyle = isDark || isCeladon ? pal.gold : xiTone;
   ctx.fillRect(108, boxY + 20, 5, 256);
 
-  ctx.fillStyle = pal.jade;
+  ctx.fillStyle = isDark || isCeladon ? pal.gold : xiTone;
   ctx.font = '700 20px "Noto Sans TC", sans-serif';
   ctx.fillText("02 · 十脈白話關鍵錦囊", 142, boxY + 46);
 
@@ -367,19 +369,21 @@ export function renderDestinyShareCardDataUrl(
   ctx.textAlign = "right";
   ctx.fillStyle = pal.muted;
   ctx.font = '500 18px "Noto Sans TC", sans-serif';
-  ctx.fillText("GENSHU.APP · 天文實算 × 東西十脈自我覺察書房", W - 188, 1242);
+  ctx.fillText("GENSHU.APP · 天文實算 × 東西十脈", W - 242, 1242);
 
   // True white-character seal: solid cinnabar, white glyphs
   ctx.save();
   ctx.fillStyle = CANVAS_SEAL_BG;
   ctx.beginPath();
-  ctx.roundRect(W - 166, 1204, 58, 58, 5);
+  ctx.roundRect(W - 226, 1204, 118, 58, 5);
   ctx.fill();
   ctx.fillStyle = CANVAS_SEAL_INK;
-  ctx.font = '700 18px "Noto Serif TC", serif';
   ctx.textAlign = "center";
-  ctx.fillText("玄樞", W - 137, 1229);
-  ctx.fillText("之印", W - 137, 1252);
+  // CIS §9.1 印章英文為主：GENSHU 單行完整入印，中文小字輔助
+  ctx.font = '700 21px Cinzel, Georgia, serif';
+  ctx.fillText("GENSHU", W - 167, 1234);
+  ctx.font = '500 13px "Noto Serif TC", serif';
+  ctx.fillText("玄樞", W - 167, 1254);
   ctx.restore();
 
   return canvas.toDataURL("image/png");

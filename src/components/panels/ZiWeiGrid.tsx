@@ -407,6 +407,8 @@ export function ZiWeiGrid({
           </div>
         }
       >
+        <details className="exhibit-fold">
+          <summary>盤面設定與格局四化（點開調整，方盤先行）</summary>
         {/* Zhongzhou Heaven/Earth/Human Calibration Ribbon */}
         {zhongzhouPlates && (
           <div className="flex flex-wrap items-center justify-between gap-2.5 pt-2.5 border-t border-[var(--border-subtle)]/75 text-xs">
@@ -535,6 +537,7 @@ export function ZiWeiGrid({
             )}
           </div>
         )}
+        </details>
       </SongFolioHero>
 
       {/* PRIMARY MASTER-DETAIL SPLIT WORKBENCH: 4x4 Chart (Left 7 cols) + Live Sticky Palace Decoder (Right 5 cols) */}
@@ -766,19 +769,24 @@ export function ZiWeiGrid({
                           "祿" | "權" | "科" | "忌",
                           { stroke: string; marker: string; width: string; dash?: string; opacity: string }
                         > = {
-                          祿: { stroke: "var(--accent-jade)", marker: "url(#zw-arrow-lu)", width: "0.9", opacity: "0.82" },
-                          權: { stroke: "var(--accent-gold)", marker: "url(#zw-arrow-quan)", width: "0.75", dash: "2.6 1.2", opacity: "0.72" },
-                          科: { stroke: "var(--accent-cyan)", marker: "url(#zw-arrow-ke)", width: "0.72", dash: "1.8 1.2", opacity: "0.68" },
-                          忌: { stroke: "var(--accent-cinnabar)", marker: "url(#zw-arrow-ji)", width: "0.95", opacity: "0.86" },
+                          祿: { stroke: "var(--accent-gold)", marker: "url(#zw-arrow-quan)", width: "0.9", opacity: "0.88" },
+                          權: { stroke: "var(--accent-gold)", marker: "url(#zw-arrow-quan)", width: "0.8", dash: "2.6 1.2", opacity: "0.78" },
+                          科: { stroke: "var(--accent-gold)", marker: "url(#zw-arrow-quan)", width: "0.72", dash: "1.8 1.2", opacity: "0.7" },
+                          忌: { stroke: "var(--accent-cinnabar)", marker: "url(#zw-arrow-ji)", width: "0.95", opacity: "0.9" },
                         };
                         const st = styleMap[item.mutagen];
+                        const mx = (sanFangLines.aSelf.x + targetAnchor.x) / 2;
+                        const my = (sanFangLines.aSelf.y + targetAnchor.y) / 2;
+                        const dx = targetAnchor.x - sanFangLines.aSelf.x;
+                        const dy = targetAnchor.y - sanFangLines.aSelf.y;
+                        const bend = Math.min(9, Math.hypot(dx, dy) * 0.22);
+                        const cx = mx - (dy / (Math.hypot(dx, dy) || 1)) * bend;
+                        const cy = my + (dx / (Math.hypot(dx, dy) || 1)) * bend;
                         return (
-                          <line
+                          <path
                             key={`fly-${item.mutagen}`}
-                            x1={sanFangLines.aSelf.x}
-                            y1={sanFangLines.aSelf.y}
-                            x2={targetAnchor.x}
-                            y2={targetAnchor.y}
+                            d={`M ${sanFangLines.aSelf.x} ${sanFangLines.aSelf.y} Q ${cx} ${cy} ${targetAnchor.x} ${targetAnchor.y}`}
+                            fill="none"
                             stroke={st.stroke}
                             strokeWidth={st.width}
                             strokeOpacity={st.opacity}

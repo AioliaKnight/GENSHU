@@ -275,14 +275,16 @@ export function WikiEncyclopediaClient({ catalog }: { catalog: CatalogData }) {
                   <article
                     key={p.id}
                     id={`pattern-${p.id}`}
-                    className="surface-card rounded-[3px] p-4 border border-[var(--border-subtle)] space-y-2 text-xs scroll-mt-24"
+                    className={p.grade === "上格"
+                      ? "surface-card rounded-[20px] p-5 sm:p-6 border border-[var(--accent-gold)]/55 space-y-3 text-xs scroll-mt-24 md:col-span-2"
+                      : "surface-card rounded-[16px] p-4 border border-[var(--border-subtle)] space-y-2 text-xs scroll-mt-24"}
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="flex items-center gap-2 flex-wrap">
                         <span className="font-mono text-[11.5px] px-1.5 py-0.5 rounded surface-elevated text-[var(--text-muted)]">
                           {p.id}
                         </span>
-                        <h2 className="font-serif-editorial font-semibold text-base text-[var(--text-main)]">
+                        <h2 className={`font-serif-editorial font-semibold text-[var(--text-main)] ${p.grade === "上格" ? "text-[22px]" : "text-base"}`}>
                           {p.name}
                         </h2>
                         <span className={`tag-slip font-semibold ${gradePill}`}>{p.grade}</span>
@@ -292,7 +294,9 @@ export function WikiEncyclopediaClient({ catalog }: { catalog: CatalogData }) {
                         <a href={`#pattern-${p.id}`} className="tone-brand hover:underline" aria-label={`連結到${p.name}`}>連結</a>
                       </span>
                     </div>
-                    <p className="font-serif-editorial text-[13px] font-semibold text-[var(--text-main)]/95">
+                    <p className={p.grade === "上格"
+                      ? "font-serif-editorial text-[19px] sm:text-[21px] leading-[1.9] text-[var(--text-main)]"
+                      : "font-serif-editorial text-[13px] font-semibold text-[var(--text-main)]/95"}>
                       「{p.verse}」
                     </p>
                     <div className="space-y-1 leading-relaxed text-[var(--text-secondary)]">

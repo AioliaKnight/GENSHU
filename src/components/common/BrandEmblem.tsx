@@ -343,7 +343,7 @@ export function BrandLockup({
           }`}
         />
         <span
-          className={`font-display-latin font-semibold uppercase leading-none ${enColorClass} ${enClass}`}
+          className={`brand-wordmark font-display-latin font-semibold uppercase leading-none ${enColorClass} ${enClass}`}
         >
           GENSHU
         </span>
@@ -391,7 +391,7 @@ export function BrandLockup({
       <span className="min-w-0 flex flex-col">
         <span className="inline-flex items-center gap-2 sm:gap-2.5 min-w-0">
           <span
-            className={`font-display-latin font-semibold uppercase leading-none shrink-0 ${enColorClass} ${enClass}`}
+            className={`brand-wordmark font-display-latin font-semibold uppercase leading-none shrink-0 ${enColorClass} ${enClass}`}
           >
             GENSHU
           </span>

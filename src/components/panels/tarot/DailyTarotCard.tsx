@@ -144,7 +144,7 @@ export function DailyTarotCard({
   return (
     <section
       aria-label="今日一牌每日指引"
-      className="surface-card rounded-[3px] p-4 sm:p-6 border border-[var(--border-subtle)] space-y-5"
+      className="surface-card rounded-[24px] p-4 sm:p-6 border border-[var(--border-subtle)] space-y-5"
     >
       <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border-subtle)]">
         <div className="flex items-center gap-2">
@@ -168,7 +168,7 @@ export function DailyTarotCard({
             type="button"
             onClick={handleReveal}
             style={{ perspective: "1000px" }}
-            className="w-44 sm:w-44 aspect-[100/171] shrink-0 cursor-pointer touch-manipulation focus:outline-none"
+            className="w-56 sm:w-64 aspect-[100/171] shrink-0 cursor-pointer touch-manipulation focus:outline-none -rotate-2 drop-shadow-[0_22px_30px_rgba(0,0,0,0.30)]"
             aria-label="翻開今日一牌"
           >
             <div
@@ -180,7 +180,7 @@ export function DailyTarotCard({
             >
               {/* Back Face — Full-bleed borderless */}
               <div
-                className="absolute inset-0 rounded-[3px] overflow-hidden bg-[#151412] ring-1 ring-[var(--gold-on-dark)]/45"
+                className="absolute inset-0 rounded-[14px] overflow-hidden bg-[#151412] ring-1 ring-[var(--gold-on-dark)]/45"
                 style={{ backfaceVisibility: "hidden" }}
               >
                 <img
@@ -193,7 +193,7 @@ export function DailyTarotCard({
               </div>
               {/* Front Face Preview During Flip */}
               <div
-                className="absolute inset-0 rounded-[3px] overflow-hidden bg-[#0e0d0b] ring-1 ring-[var(--gold-on-dark)]/45"
+                className="absolute inset-0 rounded-[14px] overflow-hidden bg-[#0e0d0b] shadow-[0_22px_30px_rgba(0,0,0,0.30)] ring-1 ring-[var(--gold-on-dark)]/45"
                 style={{
                   backfaceVisibility: "hidden",
                   transform: "rotateY(180deg)",
@@ -234,12 +234,12 @@ export function DailyTarotCard({
         <div className="space-y-5">
           <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5 sm:gap-6">
             {/* Borderless Full-Bleed 2:3 Card Artwork */}
-            <div className="w-44 sm:w-44 shrink-0 flex flex-col items-center gap-2">
+            <div className="w-56 sm:w-64 shrink-0 flex flex-col items-center gap-2 -rotate-2">
               <button
                 type="button"
                 onClick={() => onInspectCard?.(reading.card.id)}
                 disabled={!onInspectCard}
-                className={`w-full aspect-[100/171] rounded-[3px] overflow-hidden bg-[#0e0d0b] ${
+                className={`w-full aspect-[100/171] rounded-[14px] overflow-hidden bg-[#0e0d0b] shadow-[0_22px_30px_rgba(0,0,0,0.30)] ${
                   onInspectCard ? "cursor-pointer touch-manipulation" : "cursor-default"
                 }`}
                 aria-label={onInspectCard ? `在牌典查看 ${reading.card.name}` : reading.card.name}

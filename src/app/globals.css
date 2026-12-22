@@ -3680,3 +3680,6 @@ details.exhibit-fold > summary:focus-visible {
     transition: none !important;
   }
 }
+
+/* CIS §9.1 英文品牌字不分行：GENSHU 永遠單行完整呈現 */
+.brand-wordmark { white-space: nowrap; word-break: keep-all; flex-shrink: 0; }

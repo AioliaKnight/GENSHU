@@ -39,13 +39,16 @@ function drawWhiteSeal(ctx: CanvasRenderingContext2D, x: number, y: number, size
   ctx.save();
   ctx.fillStyle = CANVAS_SEAL_BG;
   ctx.beginPath();
-  ctx.roundRect(x, y, size, size, 6);
+  const w = size * 1.9;
+  ctx.roundRect(x - (w - size), y, w, size, 6);
   ctx.fill();
   ctx.fillStyle = CANVAS_SEAL_INK;
-  ctx.font = `700 ${Math.round(size * 0.31)}px 'Noto Serif TC', serif`;
   ctx.textAlign = "center";
-  ctx.fillText("玄樞", x + size / 2, y + size * 0.44);
-  ctx.fillText("之印", x + size / 2, y + size * 0.82);
+  // CIS §9.1 印章英文為主：GENSHU 單行完整入印，中文小字輔助
+  ctx.font = `700 ${Math.round(size * 0.34)}px Cinzel, Georgia, serif`;
+  ctx.fillText("GENSHU", x - (w - size) + w / 2, y + size * 0.52);
+  ctx.font = `500 ${Math.round(size * 0.2)}px 'Noto Serif TC', serif`;
+  ctx.fillText("玄樞", x - (w - size) + w / 2, y + size * 0.84);
   ctx.restore();
 }
 
@@ -162,7 +165,7 @@ function exportDailyAlmanacCardPng(
   ctx.textAlign = "center";
   ctx.fillStyle = isObsidian ? pal.gold : pal.ink;
   ctx.font = "600 34px 'Cinzel', 'Cormorant Garamond', Georgia, serif";
-  ctx.fillText("G E N S H U", 540, 232);
+  ctx.fillText("GENSHU", 540, 232);
 
   // Tapered Gold Diamond Divider
   ctx.strokeStyle = pal.borderOuter;

@@ -34,6 +34,7 @@ const BaziInteractionsCard = dynamic(
   () => import("@/components/panels/bazi/BaziInteractionsCard").then((m) => m.BaziInteractionsCard),
   { ssr: false }
 );
+import { WuxingRing } from "@/components/panels/WuxingRing";
 import { BaziPillarMatrixSection } from "@/components/panels/bazi/BaziPillarMatrixSection";
 import { BaziTenGodAndFacetsSection } from "@/components/panels/bazi/BaziTenGodAndFacetsSection";
 import { BaziClassicalBooksCard } from "@/components/panels/bazi/BaziClassicalBooksCard";
@@ -1353,6 +1354,7 @@ export function BaziPanel({
                         {bazi.hourPillarExcluded ? "依年月日 6 字含藏干" : "依四柱 8 字含藏干"}
                       </span>
                     </div>
+                    <WuxingRing elements={bazi.elements} xiYong={dayMaster.xiYong} />
                     <div className="grid grid-cols-5 gap-1.5">
                       {(["木", "火", "土", "金", "水"] as ElementName[]).map((el) => {
                         const item = bazi.elements[el];

@@ -38,6 +38,8 @@ import { DESKTOP_TABS, MobileBottomNav, NAV_GROUPS, type TabKey } from "@/compon
 import { getPathForTab } from "@/lib/seoRoutes";
 import {
   STORAGE_KEYS,
+  buildAnalysisCacheKey,
+  getCachedChartAnalysis,
   bootstrapVaultDB,
   idbListDivinationLogs,
   applySavedTheme,
@@ -52,6 +54,9 @@ import { useAuthSession } from "@/lib/useAuthSession";
 import { markAppHomeSession } from "@/lib/useIsStandalonePwa";
 import { DailyBriefingCard } from "@/components/home/DailyBriefingCard";
 import { MascotHeroCard } from "@/components/home/MascotHeroCard";
+import { CITY_PRESETS } from "@/lib/engines/trueSolarTime";
+import { resolveXiYong } from "@/lib/xiYongSource";
+import type { UnifiedAnalysisResponse } from "@/lib/types";
 import { HomeLiveSkyStrip } from "@/components/home/HomeLiveSkyStrip";
 import type { CompanionInteractionKind } from "@/components/home/CompanionDockCard";
 import {
@@ -625,6 +630,46 @@ export function AppHomeClient() {
   };
 
   const activeName = activeForm?.name?.trim() || "";
+  const [activeXiYong, setActiveXiYong] = useState<string[] | null>(null);
+  useEffect(() => {
+    if (!hydrated || !activeForm?.year) { setActiveXiYong(null); return; }
+    let cancelled = false;
+    const pad = (n: number) => String(n).padStart(2, "0");
+    const city = CITY_PRESETS[activeForm.cityIdx] || CITY_PRESETS[0];
+    const payload = {
+      name: activeForm.name.trim() || "緣主",
+      formerName: activeForm.formerName?.trim() || undefined,
+      calendarType: activeForm.calendarType,
+      isLeapMonth: activeForm.calendarType === "lunar" ? activeForm.isLeapMonth : false,
+      unknownTime: activeForm.unknownTime,
+      date: `${activeForm.year}-${pad(activeForm.month)}-${pad(activeForm.day)}`,
+      time: `${pad(activeForm.hour)}:${pad(activeForm.minute)}`,
+      gender: activeForm.gender,
+      city: city.name,
+      longitude: city.longitude,
+      latitude: city.latitude,
+      timezoneOffset: city.timezoneOffset,
+      targetYear: activeForm.targetYear || new Date().getFullYear(),
+    };
+    (async () => {
+      try {
+        const cached = await getCachedChartAnalysis<UnifiedAnalysisResponse>(buildAnalysisCacheKey(payload));
+        if (!cancelled && cached?.bazi?.dayMaster?.xiYong?.length) {
+          setActiveXiYong(resolveXiYong(cached).elements);
+          return;
+        }
+        const res = await fetch("/api/analyze", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        if (!res.ok) return;
+        const json = (await res.json()) as UnifiedAnalysisResponse;
+        if (!cancelled) setActiveXiYong(resolveXiYong(json).elements);
+      } catch { /* 節氣語錄喜用個人化失敗時退回姓名版 */ }
+    })();
+    return () => { cancelled = true; };
+  }, [hydrated, activeForm]);
   const natalSignId = useMemo<ZodiacSignId | null>(() => {
     if (!hydrated || !activeForm?.month || !activeForm?.day) return null;
     return resolveSunSignFromBirth(activeForm.month, activeForm.day);
@@ -1466,7 +1511,7 @@ export function AppHomeClient() {
             </div>
           </m.section>
 
-          <MascotHeroCard activeMascot={activeMascot} onSelectMascot={setActiveMascot} userName={activeName || undefined} />
+          <MascotHeroCard activeMascot={activeMascot} onSelectMascot={setActiveMascot} userName={activeName || undefined} xiYong={activeXiYong} />
 
           {/* 01. Unified Progressive-Disclosure Daily Hub (Briefing | Mascot Companion + Live Sky Strip) */}
           <m.section {...fadeUp(0.04)} id="daily-hub" aria-label="今日中樞" className="space-y-3 scroll-mt-20">
