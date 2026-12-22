@@ -62,11 +62,11 @@ const ONBOARDING_STEPS: OnboardingStep[] = [
     title: "每日 15 秒微驗證：用最小負擔累積真實樣本",
     subtitle: "一題體感打卡 × 28 天節氣能量牆",
     summary:
-      "不用寫日記。每天 15 秒點選精力、專注度與情緒張力，就能對照前一日預測，更新節氣能量牆。",
+      "不需要寫長篇日記。每天只要花 15 秒點選當下的精力、專注度與情緒張力，系統便會將實測結果與前一日預測自動對帳，並更新你的 24 節氣能量牆。",
     keyPoints: [
-      "每次打卡都會修正用神判斷與七日精力節律。",
-      "月度紀錄會留下每次預測的命中與誤差，不事後諸葛。",
-      "紀錄只存在這台裝置，可匯出備份。",
+      "每次打卡會即時修正八字實測用神與七日精力節律曲線。",
+      "月度趨勢對帳本會誠實紀錄每次預測的命中與誤差，絕不事後諸葛。",
+      "所有個人紀錄皆僅儲存在你的本機瀏覽器，支援隨時匯出 JSON 備份。",
     ],
     actionLabel: "前往 02 · 完成今日 15 秒驗證",
     targetTab: "pulse",
@@ -75,13 +75,13 @@ const ONBOARDING_STEPS: OnboardingStep[] = [
   {
     code: "03",
     title: "52 題心理校準：五大人格 × MBTI 四題型 × 決策原型",
-    subtitle: "三幕生活情境測評",
+    subtitle: "21 節點 IRT-EAP × MBTI 榮格八維混合演算法（免滑桿）",
     summary:
-      "準備好再開始。52 題生活情境，量出後天性格，與先天十脈交叉校準。",
+      "不會突然打斷你；當你準備好時再進入測驗室。我們先提供完整測前導引，再透過 52 題生活情境（含 MBTI 能量節律、感知直覺、思考價值與高壓陰影四大題型），把你的後天性格與先天十脈底圖交叉校準。",
     keyPoints: [
-      "三幕共 52 題，自動存檔，可隨時續答。",
-      "同時看 MBTI 四維（E/I・S/N・T/F・J/P）、榮格八維與高壓盲點。",
-      "作答只存在這台裝置，完成後未來 30 天建議更貼近你。",
+      "第一幕五大人格 15 題、第二幕 MBTI × 榮格八維 24 題、第三幕決策抗壓 13 題，全程自動存檔可隨時續答。",
+      "混合模型同步計算 MBTI 四維極性（E/I・S/N・T/F・J/P）、八維認知餘弦與高壓 Grip 盲點提醒。",
+      "作答進度與分析 100% 留存於本機，完成後即時提高未來 30 天節奏預測精準度。",
     ],
     actionLabel: "前往 03 · 開始心理選擇題校準",
     targetTab: "checkup",
@@ -160,17 +160,17 @@ export function LivingChartOnboardingGuide({
   return (
     <section
       aria-label="活盤實驗室新手導引與快速上手清單"
-      className="relative z-10 antique-frame rounded-[3px] p-4 sm:p-6 space-y-5"
+      className="relative z-10 antique-frame rounded-2xl p-4 sm:p-6 space-y-5"
     >
       {/* Header Row */}
       <div className="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-[var(--border-subtle)]">
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="pill-indigo text-[11.5px] px-2.5 py-0.5 rounded-full font-bold inline-flex items-center gap-1">
+            <span className="pill-indigo text-[11px] px-2.5 py-0.5 rounded-full font-bold inline-flex items-center gap-1">
               <Compass className="w-3 h-3" />
               新手導引・2 分鐘上手活盤實驗室
             </span>
-            <span className="text-[11.5px] font-mono text-[var(--text-muted)]">
+            <span className="text-[11px] font-mono text-[var(--text-muted)]">
               目前狀態：{maturityBadge} · 實測準度 {precisionPct}%
             </span>
           </div>
@@ -183,7 +183,7 @@ export function LivingChartOnboardingGuide({
           <button
             type="button"
             onClick={onDismissPermanently}
-            className="rounded-[4px] border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] hover:border-[var(--accent-brand)] px-2.5 py-1.5 text-[11.5px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)] transition-colors cursor-pointer"
+            className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] hover:border-[var(--accent-brand)] px-2.5 py-1.5 text-[11px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)] transition-colors cursor-pointer"
           >
             我已熟悉，不再自動展開
           </button>
@@ -191,7 +191,7 @@ export function LivingChartOnboardingGuide({
             type="button"
             onClick={onClose}
             aria-label="收合新手導引"
-            className="inline-flex items-center justify-center rounded-[4px] border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] hover:border-[var(--border-strong)] p-1.5 text-[var(--text-secondary)] hover:text-[var(--text-main)] transition-colors cursor-pointer"
+            className="inline-flex items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] hover:border-[var(--border-strong)] p-1.5 text-[var(--text-secondary)] hover:text-[var(--text-main)] transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -201,7 +201,7 @@ export function LivingChartOnboardingGuide({
       {/* Main Grid: Left Interactive 4-Step Walkthrough + Right Live Quickstart Checklist */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
         {/* Left: 4-Step Interactive Tour */}
-        <div className="lg:col-span-7 surface-card rounded-[3px] border border-[var(--border-strong)] p-4 sm:p-5 flex flex-col justify-between gap-4">
+        <div className="lg:col-span-7 surface-card rounded-2xl border border-[var(--border-strong)] p-4 sm:p-5 flex flex-col justify-between gap-4">
           <div className="space-y-4">
             {/* Step Pills */}
             <div className="grid grid-cols-4 gap-1.5">
@@ -212,14 +212,14 @@ export function LivingChartOnboardingGuide({
                     key={st.code}
                     type="button"
                     onClick={() => setStepIndex(idx)}
-                    className={`rounded-[3px] px-2.5 py-2 text-left border transition-colors cursor-pointer ${
+                    className={`rounded-xl px-2.5 py-2 text-left border transition-colors cursor-pointer ${
                       isActive
                         ? "border-[var(--accent-brand)] bg-[var(--accent-brand-bg)]"
                         : "border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] hover:border-[var(--border-strong)]"
                     }`}
                   >
                     <div
-                      className={`font-mono text-[11.5px] font-bold ${
+                      className={`font-mono text-[10.5px] font-bold ${
                         isActive ? "tone-brand" : "text-[var(--text-muted)]"
                       }`}
                     >
@@ -240,11 +240,11 @@ export function LivingChartOnboardingGuide({
             {/* Active Step Body */}
             <div className="space-y-3 pt-1">
               <div className="flex items-start gap-3">
-                <div className="w-10 h-10 rounded-[3px] bg-[var(--accent-brand-bg)] border border-[var(--accent-brand)]/35 flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-[var(--accent-brand-bg)] border border-[var(--accent-brand)]/35 flex items-center justify-center shrink-0">
                   <StepIcon className="w-5 h-5 tone-brand" />
                 </div>
                 <div className="min-w-0">
-                  <div className="text-[11.5px] font-mono uppercase tracking-[0.12em] tone-gold font-semibold">
+                  <div className="text-[11px] font-mono uppercase tracking-[0.12em] tone-gold font-semibold">
                     {current.subtitle}
                   </div>
                   <h3 className="font-serif-editorial text-base sm:text-lg font-bold text-[var(--text-main)] mt-0.5">
@@ -257,7 +257,7 @@ export function LivingChartOnboardingGuide({
                 {current.summary}
               </p>
 
-              <ul className="space-y-2 rounded-[3px] reading-well p-3.5">
+              <ul className="space-y-2 rounded-xl reading-well p-3.5">
                 {current.keyPoints.map((pt, i) => (
                   <li
                     key={i}
@@ -278,7 +278,7 @@ export function LivingChartOnboardingGuide({
                 type="button"
                 disabled={stepIndex === 0}
                 onClick={() => setStepIndex((i) => Math.max(0, i - 1))}
-                className="inline-flex items-center gap-1 rounded-[4px] border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] px-2.5 py-1.5 text-xs font-medium text-[var(--text-main)] disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+                className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] px-2.5 py-1.5 text-xs font-medium text-[var(--text-main)] disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 上一步
@@ -287,7 +287,7 @@ export function LivingChartOnboardingGuide({
                 type="button"
                 disabled={stepIndex === ONBOARDING_STEPS.length - 1}
                 onClick={() => setStepIndex((i) => Math.min(ONBOARDING_STEPS.length - 1, i + 1))}
-                className="inline-flex items-center gap-1 rounded-[4px] border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] px-2.5 py-1.5 text-xs font-medium text-[var(--text-main)] disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+                className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] px-2.5 py-1.5 text-xs font-medium text-[var(--text-main)] disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
               >
                 下一步
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -304,7 +304,7 @@ export function LivingChartOnboardingGuide({
                 }
                 onClose();
               }}
-              className="btn-imperial inline-flex items-center gap-1.5 rounded-[4px] px-3.5 py-1.5 text-xs font-semibold cursor-pointer"
+              className="btn-imperial inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-semibold cursor-pointer"
             >
               <span>{current.actionLabel}</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -313,11 +313,11 @@ export function LivingChartOnboardingGuide({
         </div>
 
         {/* Right: Live 2-Minute Quickstart Checklist */}
-        <div className="lg:col-span-5 surface-elevated rounded-[3px] border border-[var(--border-subtle)] p-4 sm:p-5 flex flex-col justify-between gap-4">
+        <div className="lg:col-span-5 surface-elevated rounded-2xl border border-[var(--border-subtle)] p-4 sm:p-5 flex flex-col justify-between gap-4">
           <div className="space-y-3">
             <div className="flex items-center justify-between gap-2">
               <div>
-                <div className="text-[11.5px] font-mono uppercase tracking-[0.12em] tone-brand font-bold">
+                <div className="text-[11px] font-mono uppercase tracking-[0.12em] tone-brand font-bold">
                   QUICKSTART CHECKLIST
                 </div>
                 <h3 className="font-serif-editorial text-sm sm:text-base font-bold text-[var(--text-main)] mt-0.5">
@@ -338,7 +338,7 @@ export function LivingChartOnboardingGuide({
               {checklistItems.map((item) => (
                 <div
                   key={item.id}
-                  className="surface-card rounded-[3px] border border-[var(--border-subtle)] px-3 py-2.5 flex items-center justify-between gap-2.5"
+                  className="surface-card rounded-xl border border-[var(--border-subtle)] px-3 py-2.5 flex items-center justify-between gap-2.5"
                 >
                   <div className="flex items-start gap-2.5 min-w-0">
                     {item.done ? (
@@ -354,7 +354,7 @@ export function LivingChartOnboardingGuide({
                       >
                         {item.label}
                       </div>
-                      <div className="text-[11.5px] text-[var(--text-muted)] truncate mt-0.5">
+                      <div className="text-[11px] text-[var(--text-muted)] truncate mt-0.5">
                         {item.hint}
                       </div>
                     </div>
@@ -365,7 +365,7 @@ export function LivingChartOnboardingGuide({
                       item.onAction();
                       onClose();
                     }}
-                    className={`shrink-0 rounded-[4px] px-2.5 py-1 text-[11.5px] font-semibold transition-colors cursor-pointer ${
+                    className={`shrink-0 rounded-lg px-2.5 py-1 text-[11px] font-semibold transition-colors cursor-pointer ${
                       item.done
                         ? "border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-main)]"
                         : "btn-imperial"
@@ -378,8 +378,8 @@ export function LivingChartOnboardingGuide({
             </div>
           </div>
 
-          <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed pt-2 border-t border-[var(--border-subtle)]">
-            之後可從上方「新手導引」再看一次；進度只存在這台裝置。
+          <p className="text-[11px] text-[var(--text-muted)] leading-relaxed pt-2 border-t border-[var(--border-subtle)]">
+            隨時可點擊上方導航列的「新手導引」重新展開此教學，所有進度會自動同步保存在本機裝置中。
           </p>
         </div>
       </div>

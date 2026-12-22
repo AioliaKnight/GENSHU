@@ -49,7 +49,7 @@ export function XuanKongBaZhaiCard() {
       : "pill-indigo";
 
   return (
-    <section className="surface-card rounded-[3px] p-4 sm:p-6 space-y-6">
+    <section className="surface-card rounded-2xl p-4 sm:p-6 space-y-6">
       {/* Section 1: XuanKong Natal House Chart (山星 × 向星) */}
       <div className="space-y-4">
         <div className="flex items-start justify-between gap-3 flex-wrap">
@@ -59,7 +59,7 @@ export function XuanKongBaZhaiCard() {
               <h3 className="font-serif-editorial font-bold text-base sm:text-lg text-[var(--text-main)]">
                 玄空飛星元運宅盤（運盤 × 山星 × 向星）
               </h3>
-              <span className={`px-2.5 py-0.5 rounded-full text-[11.5px] font-bold ${formPill}`}>
+              <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold ${formPill}`}>
                 {xuanKong.formation}
               </span>
             </div>
@@ -67,13 +67,13 @@ export function XuanKongBaZhaiCard() {
           </div>
 
           <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2 text-xs w-full sm:w-auto">
-            <div className="grid grid-cols-3 sm:inline-flex rounded-[3px] p-1 surface-elevated border border-[var(--border-subtle)] gap-1">
+            <div className="grid grid-cols-3 sm:inline-flex rounded-xl p-1 surface-elevated border border-[var(--border-subtle)] gap-1">
               {([7, 8, 9] as const).map((p) => (
                 <button
                   key={p}
                   type="button"
                   onClick={() => setPeriod(p)}
-                  className={`min-h-[38px] px-3 py-1.5 rounded-[4px] font-bold cursor-pointer touch-manipulation active:scale-[0.98] transition-all ${
+                  className={`min-h-[38px] px-3 py-1.5 rounded-lg font-bold cursor-pointer touch-manipulation active:scale-[0.98] transition-all ${
                     period === p
                       ? "pill-gold"
                       : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -89,7 +89,7 @@ export function XuanKongBaZhaiCard() {
               <select
                 value={facingMountain}
                 onChange={(e) => setFacingMountain(e.target.value)}
-                className="mingli-field min-h-[40px] flex-1 sm:flex-none px-2.5 py-1.5 rounded-[3px] font-bold"
+                className="mingli-field min-h-[40px] flex-1 sm:flex-none px-2.5 py-1.5 rounded-xl font-bold"
               >
                 {MOUNTAINS_24.map((m) => (
                   <option key={m.name} value={m.name}>
@@ -115,7 +115,7 @@ export function XuanKongBaZhaiCard() {
             return (
               <div
                 key={cell.palaceNum}
-                className={`rounded-[3px] p-2 sm:p-3 surface-elevated border ${borderCls} space-y-1.5 text-xs min-w-0 flex flex-col justify-between`}
+                className={`rounded-xl p-2 sm:p-3 surface-elevated border ${borderCls} space-y-1.5 text-xs min-w-0 flex flex-col justify-between`}
               >
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-[11.5px] sm:text-xs min-w-0">
                   <span className="font-bold text-[var(--text-muted)] truncate">{cell.direction}</span>
@@ -139,7 +139,7 @@ export function XuanKongBaZhaiCard() {
                   <span className="text-xs sm:text-sm font-bold tone-jade" title="山星（人丁／健康）">
                     山{cell.mountainStar}
                   </span>
-                  <span className="text-[11.5px] sm:text-xs text-[var(--text-muted)]" title="運盤星">
+                  <span className="text-[11px] sm:text-xs text-[var(--text-muted)]" title="運盤星">
                     運{cell.baseStar}
                   </span>
                   <span className="text-xs sm:text-sm font-bold tone-gold" title="向星（財運／事業）">
@@ -147,7 +147,7 @@ export function XuanKongBaZhaiCard() {
                   </span>
                 </div>
 
-                <p className="text-xs sm:text-[11.5px] text-[var(--text-muted)] leading-snug break-words">{cell.verdict}</p>
+                <p className="text-xs sm:text-[11px] text-[var(--text-muted)] leading-snug break-words">{cell.verdict}</p>
               </div>
             );
           })}
@@ -178,7 +178,7 @@ export function XuanKongBaZhaiCard() {
             <select
               value={sittingTrigram}
               onChange={(e) => setSittingTrigram(e.target.value as TrigramHouse)}
-              className="mingli-field min-h-[40px] flex-1 sm:flex-none px-2.5 py-1.5 rounded-[3px] font-bold"
+              className="mingli-field min-h-[40px] flex-1 sm:flex-none px-2.5 py-1.5 rounded-xl font-bold"
             >
               {TRIGRAM_HOUSES.map((h) => (
                 <option key={h.key} value={h.key}>
@@ -193,7 +193,7 @@ export function XuanKongBaZhaiCard() {
           {baZhai.sectors.map((sec) => (
             <div
               key={sec.trigram}
-              className="rounded-[3px] p-3 surface-elevated border border-[var(--border-subtle)] space-y-1"
+              className="rounded-xl p-3 surface-elevated border border-[var(--border-subtle)] space-y-1"
             >
               <div className="flex items-center justify-between gap-1">
                 <span className="font-bold text-[var(--text-main)]">
@@ -207,19 +207,19 @@ export function XuanKongBaZhaiCard() {
                   {sec.starName}
                 </span>
               </div>
-              <div className="text-[11.5px] font-medium tone-gold">{sec.domain}</div>
-              <p className="text-[11.5px] text-[var(--text-muted)] leading-snug">{sec.roomAdvice}</p>
+              <div className="text-[11px] font-medium tone-gold">{sec.domain}</div>
+              <p className="text-[11px] text-[var(--text-muted)] leading-snug">{sec.roomAdvice}</p>
             </div>
           ))}
         </div>
 
         <div className="pt-3 border-t border-[var(--border-subtle)] grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-          <div className="surface-elevated rounded-[3px] p-3.5 space-y-1.5 border border-[var(--border-subtle)]">
+          <div className="surface-elevated rounded-xl p-3.5 space-y-1.5 border border-[var(--border-subtle)]">
             <div className="flex items-center justify-between gap-2">
               <span className="font-serif-editorial font-bold text-[var(--text-main)]">
                 《協紀辨方書》今日建除值神：{todayOfficer.name}
               </span>
-              <span className={`px-2 py-0.5 rounded-full text-[11.5px] font-bold ${todayOfficer.tier === "黃道吉日" ? "pill-jade" : todayOfficer.tier === "平和可用" ? "pill-gold" : "pill-cinnabar"}`}>
+              <span className={`px-2 py-0.5 rounded-full text-[11px] font-bold ${todayOfficer.tier === "黃道吉日" ? "pill-jade" : todayOfficer.tier === "平和可用" ? "pill-gold" : "pill-cinnabar"}`}>
                 {todayOfficer.tier}
               </span>
             </div>
@@ -231,12 +231,12 @@ export function XuanKongBaZhaiCard() {
               <strong className="tone-cinnabar">忌：</strong>{todayOfficer.avoidFor}
             </div>
           </div>
-          <div className="surface-elevated rounded-[3px] p-3.5 space-y-1.5 border border-[var(--border-subtle)]">
+          <div className="surface-elevated rounded-xl p-3.5 space-y-1.5 border border-[var(--border-subtle)]">
             <div className="flex items-center justify-between gap-2">
               <span className="font-serif-editorial font-bold text-[var(--text-main)]">
                 《陽宅三要》門主灶配卦：{sanyaoAudit.starType}
               </span>
-              <span className="px-2 py-0.5 rounded-full text-[11.5px] font-bold pill-indigo">
+              <span className="px-2 py-0.5 rounded-full text-[11px] font-bold pill-indigo">
                 {sanyaoAudit.group}
               </span>
             </div>
@@ -253,10 +253,10 @@ export function XuanKongBaZhaiCard() {
           return (
             <div className="pt-3 border-t border-[var(--border-subtle)] grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
               {shenList.map((sh) => (
-                <div key={sh.id} className="surface-elevated rounded-[3px] p-3.5 space-y-1.5 border border-[var(--border-subtle)]">
+                <div key={sh.id} className="surface-elevated rounded-xl p-3.5 space-y-1.5 border border-[var(--border-subtle)]">
                   <div className="flex items-center justify-between gap-2 flex-wrap">
                     <span className="font-serif-editorial font-bold text-[var(--text-main)]">{sh.title}</span>
-                    <span className="px-2 py-0.5 rounded-full text-[11.5px] font-bold pill-gold">{sh.sourceBook}</span>
+                    <span className="px-2 py-0.5 rounded-full text-[11px] font-bold pill-gold">{sh.sourceBook}</span>
                   </div>
                   <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">{sh.modernApplication}</p>
                   <div className="text-[11.5px] text-[var(--text-main)]/90">

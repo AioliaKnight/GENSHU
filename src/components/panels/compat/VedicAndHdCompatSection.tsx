@@ -61,7 +61,7 @@ export function VedicAndHdCompatSection({
   return (
     <div className="space-y-5">
       {/* 1. Vedic 36-Point Ashtakoota Guna Milan */}
-      <section className="surface-card rounded-[3px] p-4 sm:p-6 space-y-4">
+      <section className="surface-card rounded-2xl p-4 sm:p-6 space-y-4">
         <div className="flex items-start justify-between gap-3 flex-wrap">
           <div className="space-y-1">
             <div className="flex items-center gap-2 flex-wrap">
@@ -69,7 +69,7 @@ export function VedicAndHdCompatSection({
               <h3 className="font-serif-editorial font-bold text-base sm:text-lg text-[var(--text-main)]">
                 印度吠陀 36 分八重星宿合盤（Ashtakoota Guna Milan）
               </h3>
-              <span className={`px-2.5 py-0.5 rounded-full text-[11.5px] font-bold ${tierPill}`}>
+              <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold ${tierPill}`}>
                 {ashtakoota.totalScore} / 36 分・{ashtakoota.tier}
               </span>
             </div>
@@ -83,7 +83,7 @@ export function VedicAndHdCompatSection({
             return (
               <div
                 key={k.key}
-                className="rounded-[3px] p-3 surface-elevated border border-[var(--border-subtle)] space-y-1.5 text-xs"
+                className="rounded-xl p-3 surface-elevated border border-[var(--border-subtle)] space-y-1.5 text-xs"
               >
                 <div className="flex items-center justify-between gap-1">
                   <span className="font-bold text-[var(--text-main)]">
@@ -106,7 +106,7 @@ export function VedicAndHdCompatSection({
                     style={{ width: `${pct}%` }}
                   />
                 </div>
-                <p className="text-[11.5px] text-[var(--text-muted)] leading-snug">{k.detail}</p>
+                <p className="text-[11px] text-[var(--text-muted)] leading-snug">{k.detail}</p>
               </div>
             );
           })}
@@ -114,7 +114,7 @@ export function VedicAndHdCompatSection({
       </section>
 
       {/* 2. Human Design Connection Chart (雙人合圖動力) */}
-      <section className="surface-card rounded-[3px] p-4 sm:p-6 space-y-4">
+      <section className="surface-card rounded-2xl p-4 sm:p-6 space-y-4">
         <div className="flex items-start justify-between gap-3 flex-wrap">
           <div className="space-y-1">
             <div className="flex items-center gap-2 flex-wrap">
@@ -122,7 +122,7 @@ export function VedicAndHdCompatSection({
               <h3 className="font-serif-editorial font-bold text-base sm:text-lg text-[var(--text-main)]">
                 人類圖雙人合圖動力（Connection Chart）
               </h3>
-              <span className="px-2.5 py-0.5 rounded-full pill-gold text-[11.5px] font-bold">
+              <span className="px-2.5 py-0.5 rounded-full pill-gold text-[11px] font-bold">
                 能量中心組合：{hdConnection.definitionFormula}
               </span>
             </div>
@@ -143,7 +143,7 @@ export function VedicAndHdCompatSection({
             return (
               <div
                 key={dyn}
-                className="rounded-[3px] p-3 surface-elevated border border-[var(--border-subtle)] space-y-1"
+                className="rounded-xl p-3 surface-elevated border border-[var(--border-subtle)] space-y-1"
               >
                 <div className="flex items-center justify-between">
                   <span className={`px-2 py-0.5 rounded text-xs font-bold ${cls}`}>{dyn}</span>
@@ -151,7 +151,7 @@ export function VedicAndHdCompatSection({
                     {count} 條
                   </span>
                 </div>
-                <p className="text-[11.5px] text-[var(--text-muted)] leading-snug">{desc}</p>
+                <p className="text-[11px] text-[var(--text-muted)] leading-snug">{desc}</p>
               </div>
             );
           })}
@@ -162,13 +162,13 @@ export function VedicAndHdCompatSection({
             {hdConnection.channels.map((ch) => (
               <div
                 key={`${ch.channel.id}-${ch.dynamic}`}
-                className="rounded-[3px] p-3 surface-elevated border border-[var(--border-subtle)] space-y-1.5 text-xs"
+                className="rounded-xl p-3 surface-elevated border border-[var(--border-subtle)] space-y-1.5 text-xs"
               >
                 <div className="flex items-center justify-between gap-2 flex-wrap">
                   <span className="font-serif-editorial font-bold text-sm text-[var(--text-main)] flex items-center gap-1">
                     <Zap className="w-3.5 h-3.5 tone-gold shrink-0" />
                     {ch.channel.name}
-                    <span className="font-mono text-[11.5px] text-[var(--text-muted)]">({ch.channel.id})</span>
+                    <span className="font-mono text-[11px] text-[var(--text-muted)]">({ch.channel.id})</span>
                   </span>
                   <span
                     className={`px-2 py-0.5 rounded-full text-xs font-bold ${dynamicBadge(
@@ -178,13 +178,13 @@ export function VedicAndHdCompatSection({
                     {ch.dynamic}
                   </span>
                 </div>
-                <p className="text-[11.5px] text-[var(--text-main)]/85">{ch.ownerNote}</p>
+                <p className="text-[11px] text-[var(--text-main)]/85">{ch.ownerNote}</p>
                 <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">{ch.plainAdvice}</p>
               </div>
             ))}
           </div>
         ) : (
-          <div className="rounded-[3px] p-3.5 surface-elevated border border-[var(--border-subtle)] text-xs text-[var(--text-muted)] flex items-center gap-2">
+          <div className="rounded-xl p-3.5 surface-elevated border border-[var(--border-subtle)] text-xs text-[var(--text-muted)] flex items-center gap-2">
             <Activity className="w-4 h-4 tone-indigo shrink-0" />
             雙方閘門未接通固定合圖通道，保留高度自由流動的開放空間。
           </div>

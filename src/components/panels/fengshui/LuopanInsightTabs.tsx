@@ -97,11 +97,11 @@ export function LuopanInsightTabs({
   return (
     <div className="xl:col-span-7 space-y-4">
       {/* 4-Tab Insight Navigation */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-1 p-1 rounded-[3px] surface-elevated border border-[var(--border-subtle)] text-[11.5px]">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-1 p-1 rounded-xl surface-elevated border border-[var(--border-subtle)] text-[11.5px]">
         <button
           type="button"
           onClick={() => onInsightTabChange("detail")}
-          className={`min-h-[38px] rounded-[4px] font-bold flex items-center justify-center gap-1 cursor-pointer transition-all ${
+          className={`min-h-[38px] rounded-lg font-bold flex items-center justify-center gap-1 cursor-pointer transition-all ${
             insightTab === "detail" ? "btn-imperial " : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
           }`}
         >
@@ -111,7 +111,7 @@ export function LuopanInsightTabs({
         <button
           type="button"
           onClick={() => onInsightTabChange("rooms")}
-          className={`min-h-[38px] rounded-[4px] font-bold flex items-center justify-center gap-1 cursor-pointer transition-all ${
+          className={`min-h-[38px] rounded-lg font-bold flex items-center justify-center gap-1 cursor-pointer transition-all ${
             insightTab === "rooms" ? "btn-imperial " : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
           }`}
         >
@@ -121,7 +121,7 @@ export function LuopanInsightTabs({
         <button
           type="button"
           onClick={() => onInsightTabChange("schedule")}
-          className={`min-h-[38px] rounded-[4px] font-bold flex items-center justify-center gap-1 cursor-pointer transition-all ${
+          className={`min-h-[38px] rounded-lg font-bold flex items-center justify-center gap-1 cursor-pointer transition-all ${
             insightTab === "schedule" ? "btn-imperial " : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
           }`}
         >
@@ -131,7 +131,7 @@ export function LuopanInsightTabs({
         <button
           type="button"
           onClick={() => onInsightTabChange("grid")}
-          className={`min-h-[38px] rounded-[4px] font-bold flex items-center justify-center gap-1 cursor-pointer transition-all ${
+          className={`min-h-[38px] rounded-lg font-bold flex items-center justify-center gap-1 cursor-pointer transition-all ${
             insightTab === "grid" ? "btn-imperial " : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
           }`}
         >
@@ -145,7 +145,7 @@ export function LuopanInsightTabs({
         <div className="space-y-4 animate-tab-enter">
           {/* Hero Card: Executive Plain-Language Verdict (Reconciles Space vs Time cleanly!) */}
           <div
-            className={`rounded-[3px] p-4 sm:p-5 border space-y-3.5 ${
+            className={`rounded-2xl p-4 sm:p-5 border space-y-3.5 ${
               plainVerdict.tone === "cinnabar"
                 ? "bg-[var(--accent-cinnabar)]/6 border-[var(--accent-cinnabar)]/35"
                 : plainVerdict.tone === "jade"
@@ -155,7 +155,7 @@ export function LuopanInsightTabs({
           >
             <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
               <div className="space-y-1">
-                <div className="text-[11.5px] text-[var(--text-muted)] flex items-center gap-1.5 flex-wrap">
+                <div className="text-[11px] text-[var(--text-muted)] flex items-center gap-1.5 flex-wrap">
                   <span className="font-semibold text-[var(--text-main)]">
                     {facingMountain.dir}・{facingMountain.name}山（{Math.round(heading)}°）
                   </span>
@@ -178,7 +178,7 @@ export function LuopanInsightTabs({
 
               {/* Dual Meter: Long-Term Space vs Immediate Qimen Hour */}
               <div className="flex items-center gap-2 shrink-0">
-                <div className="surface-card rounded-[3px] px-2.5 py-1.5 border border-[var(--border-subtle)] text-center min-w-[70px]">
+                <div className="surface-card rounded-xl px-2.5 py-1.5 border border-[var(--border-subtle)] text-center min-w-[70px]">
                   <div className="text-xs text-[var(--text-muted)] font-semibold">長期空間</div>
                   <div
                     className={`font-mono font-bold text-sm ${
@@ -188,7 +188,7 @@ export function LuopanInsightTabs({
                     {spatialScore}分
                   </div>
                 </div>
-                <div className="surface-card rounded-[3px] px-2.5 py-1.5 border border-[var(--border-subtle)] text-center min-w-[70px]">
+                <div className="surface-card rounded-xl px-2.5 py-1.5 border border-[var(--border-subtle)] text-center min-w-[70px]">
                   <div className="text-xs text-[var(--text-muted)] font-semibold">此刻奇門</div>
                   <div
                     className={`font-mono font-bold text-sm ${
@@ -207,7 +207,7 @@ export function LuopanInsightTabs({
 
             {/* 3-Column Practical Action Strip: 宜做 / 先避開 / 簡易佈置 */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
-              <div className="surface-card rounded-[3px] p-3 border border-[var(--border-subtle)] space-y-1">
+              <div className="surface-card rounded-xl p-3 border border-[var(--border-subtle)] space-y-1">
                 <div className="text-xs font-bold tone-jade flex items-center gap-1">
                   <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
                   這方位適合做什麼
@@ -216,7 +216,7 @@ export function LuopanInsightTabs({
                   {plainVerdict.bestFor}
                 </p>
               </div>
-              <div className="surface-card rounded-[3px] p-3 border border-[var(--border-subtle)] space-y-1">
+              <div className="surface-card rounded-xl p-3 border border-[var(--border-subtle)] space-y-1">
                 <div className="text-xs font-bold tone-cinnabar flex items-center gap-1">
                   <ShieldAlert className="w-3.5 h-3.5 shrink-0" />
                   留意與避坑提醒
@@ -225,7 +225,7 @@ export function LuopanInsightTabs({
                   {plainVerdict.avoidAction}
                 </p>
               </div>
-              <div className="surface-card rounded-[3px] p-3 border border-[var(--border-subtle)] space-y-1">
+              <div className="surface-card rounded-xl p-3 border border-[var(--border-subtle)] space-y-1">
                 <div className="text-xs font-bold tone-gold flex items-center gap-1">
                   <Sparkles className="w-3.5 h-3.5 shrink-0" />
                   簡單開運／化煞佈置
@@ -239,7 +239,7 @@ export function LuopanInsightTabs({
 
           {/* Layer 2: Clean 2-Column Spatial Breakdown (流年流月雙星 × 九運24山分金) */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            <div className="rounded-[3px] p-3.5 surface-elevated border border-[var(--border-subtle)] space-y-2 text-xs">
+            <div className="rounded-xl p-3.5 surface-elevated border border-[var(--border-subtle)] space-y-2 text-xs">
               <div className="flex items-center justify-between gap-2">
                 <strong className="tone-gold text-[12px]">
                   流年 {activePalace.starNumber} 星 × {monthlyChart.solarMonthLabel.slice(0, 2)} {activeMonthlyPalace.starNum} 星
@@ -265,7 +265,7 @@ export function LuopanInsightTabs({
               </p>
             </div>
 
-            <div className="rounded-[3px] p-3.5 surface-elevated border border-[var(--border-subtle)] space-y-2 text-xs">
+            <div className="rounded-xl p-3.5 surface-elevated border border-[var(--border-subtle)] space-y-2 text-xs">
               <div className="flex items-center justify-between gap-2">
                 <strong className="tone-cinnabar text-[12px]">
                   下元九運・{facingMountain.name}山
@@ -290,7 +290,7 @@ export function LuopanInsightTabs({
           </div>
 
           {/* Layer 3: Compact Qimen Now + Personal Kua Match */}
-          <div className="rounded-[3px] p-3.5 surface-elevated border border-[var(--border-subtle)] space-y-2.5 text-xs">
+          <div className="rounded-xl p-3.5 surface-elevated border border-[var(--border-subtle)] space-y-2.5 text-xs">
             <div className="flex items-center justify-between gap-2 flex-wrap">
               <strong className="tone-indigo text-[12px]">
                 即時奇門（{activeSlot.label}・{activeQimenPalace.door}／{activeQimenPalace.deity}／{activeQimenPalace.star}）
@@ -308,7 +308,7 @@ export function LuopanInsightTabs({
               )}
             </p>
 
-            <div className="pt-2 border-t border-[var(--border-subtle)] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11.5px]">
+            <div className="pt-2 border-t border-[var(--border-subtle)] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px]">
               <span className="text-[var(--text-muted)]">
                 本命 <strong className="tone-cinnabar">{fengShui.kuaName}</strong> 對應：
                 <span className="text-[var(--text-main)] font-medium">{activePalace.personalNote}</span>
@@ -355,7 +355,7 @@ export function LuopanInsightTabs({
               return (
                 <div
                   key={room.id}
-                  className={`rounded-[3px] p-3.5 border space-y-2 transition-all ${
+                  className={`rounded-xl p-3.5 border space-y-2 transition-all ${
                     isAimed
                       ? "surface-card border-[var(--accent-cinnabar)] ring-2 ring-[var(--accent-cinnabar)]/20"
                       : "surface-elevated border-[var(--border-subtle)]"
@@ -405,7 +405,7 @@ export function LuopanInsightTabs({
               <button
                 type="button"
                 onClick={onResetToLiveNow}
-                className="px-2.5 py-1 rounded-[4px] pill-cinnabar text-[11.5px] font-bold cursor-pointer flex items-center gap-1"
+                className="px-2.5 py-1 rounded-lg pill-cinnabar text-[11px] font-bold cursor-pointer flex items-center gap-1"
               >
                 <Clock className="w-3 h-3" />
                 回到當下
@@ -414,15 +414,15 @@ export function LuopanInsightTabs({
           </div>
 
           {/* Top-3 Golden Hours Quick Strip */}
-          <div className="rounded-[3px] p-3 bg-[var(--accent-jade)]/6 border border-[var(--accent-jade)]/30 space-y-2">
-            <div className="text-[11.5px] font-bold tone-jade">今日前三大吉時</div>
+          <div className="rounded-xl p-3 bg-[var(--accent-jade)]/6 border border-[var(--accent-jade)]/30 space-y-2">
+            <div className="text-[11px] font-bold tone-jade">今日前三大黃金吉時（點擊直接切時辰並轉盤）</div>
             <div className="grid grid-cols-3 gap-2">
               {top3Shichen.map((slot) => (
                 <button
                   key={`top-${slot.index}`}
                   type="button"
                   onClick={() => onSelectShichen(slot.index)}
-                  className={`rounded-[4px] px-2.5 py-2 text-left border cursor-pointer transition-all active:scale-[0.98] ${
+                  className={`rounded-lg px-2.5 py-2 text-left border cursor-pointer transition-all active:scale-[0.98] ${
                     activeShichenIdx === slot.index
                       ? "surface-card border-[var(--accent-cinnabar)]"
                       : "surface-card/85 border-[var(--border-subtle)] hover:border-[var(--accent-jade)]"
@@ -442,7 +442,7 @@ export function LuopanInsightTabs({
           </div>
 
           {/* Active Shichen Advice */}
-          <div className="rounded-[3px] p-3 surface-elevated border border-[var(--border-subtle)] text-xs space-y-1">
+          <div className="rounded-xl p-3 surface-elevated border border-[var(--border-subtle)] text-xs space-y-1">
             <div className="flex items-center justify-between gap-2">
               <strong className="tone-cinnabar">
                 {activeSlot.label} {activeSlot.range} · {activeSlot.hourGanZhi}時
@@ -463,7 +463,7 @@ export function LuopanInsightTabs({
                   key={slot.index}
                   type="button"
                   onClick={() => onSelectShichen(slot.index)}
-                  className={`text-left rounded-[3px] p-2.5 border transition-all cursor-pointer active:scale-[0.97] space-y-0.5 ${
+                  className={`text-left rounded-xl p-2.5 border transition-all cursor-pointer active:scale-[0.97] space-y-0.5 ${
                     isSelected
                       ? "surface-card border-[var(--accent-cinnabar)] ring-2 ring-[var(--accent-cinnabar)]/20"
                       : slot.isCurrent
@@ -502,7 +502,7 @@ export function LuopanInsightTabs({
       {insightTab === "grid" && (
         <div className="space-y-3 animate-tab-enter">
           <div className="flex items-center justify-between gap-2 flex-wrap">
-            <div className="inline-flex p-0.5 rounded-[4px] surface-elevated border border-[var(--border-subtle)] text-[11.5px]">
+            <div className="inline-flex p-0.5 rounded-lg surface-elevated border border-[var(--border-subtle)] text-[11px]">
               <button
                 type="button"
                 onClick={() => onGridModeChange("qimen")}
@@ -553,7 +553,7 @@ export function LuopanInsightTabs({
                       key={qp.palaceNum}
                       type="button"
                       onClick={() => onAimAtDirection(qp.direction, `已對準奇門 ${qp.direction}・${qp.door}`)}
-                      className={`text-left rounded-[3px] p-2.5 transition-all cursor-pointer border active:scale-[0.97] space-y-1 ${
+                      className={`text-left rounded-xl p-2.5 transition-all cursor-pointer border active:scale-[0.97] space-y-1 ${
                         isSelected
                           ? "surface-card border-[var(--accent-cinnabar)] ring-2 ring-[var(--accent-cinnabar)]/20"
                           : "surface-elevated border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
@@ -611,7 +611,7 @@ export function LuopanInsightTabs({
                   : null;
                 if (!activeQp || !activePat) return null;
                 return (
-                  <div className="antique-frame rounded-[3px] p-3.5 space-y-2 text-xs">
+                  <div className="antique-frame rounded-xl p-3.5 space-y-2 text-xs">
                     <div className="flex items-center justify-between gap-2 flex-wrap">
                       <span className="font-serif-editorial font-bold tone-gold">
                         《奇門遁甲統宗》81 剋應格 · {activeQp.direction}宮（天盤{activeQp.heavenStem}＋地盤{activeQp.earthStem}）
@@ -630,7 +630,7 @@ export function LuopanInsightTabs({
                         {activePat.patternName} · {activePat.tier}
                       </span>
                     </div>
-                    <blockquote className="font-serif-editorial italic text-[11.5px] px-2.5 py-1.5 rounded-[4px] surface-elevated border-l-2 border-[var(--accent-gold)] text-[var(--text-main)]">
+                    <blockquote className="font-serif-editorial italic text-[11.5px] px-2.5 py-1.5 rounded-lg surface-elevated border-l-2 border-[var(--accent-gold)] text-[var(--text-main)]">
                       「{activePat.classicalVerse}」
                     </blockquote>
                     <p className="text-[11.5px] leading-relaxed text-[var(--text-main)]/92">
@@ -658,7 +658,7 @@ export function LuopanInsightTabs({
                     key={p.direction}
                     type="button"
                     onClick={() => onAimAtDirection(p.direction, `已對準 ${p.direction}・${p.starName}`)}
-                    className={`text-left rounded-[3px] p-2.5 transition-all cursor-pointer border active:scale-[0.97] space-y-1 ${
+                    className={`text-left rounded-xl p-2.5 transition-all cursor-pointer border active:scale-[0.97] space-y-1 ${
                       isSelected
                         ? "surface-card border-[var(--accent-cinnabar)] ring-2 ring-[var(--accent-cinnabar)]/20"
                         : "surface-elevated border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
@@ -699,7 +699,7 @@ export function LuopanInsightTabs({
                     onClick={() =>
                       onAimAtDirection(p.direction, `已對準 ${p.direction}・年${p.starNumber}×月${mp.starNum}（${combo.title}）`)
                     }
-                    className={`text-left rounded-[3px] p-2.5 transition-all cursor-pointer border active:scale-[0.97] space-y-1 ${
+                    className={`text-left rounded-xl p-2.5 transition-all cursor-pointer border active:scale-[0.97] space-y-1 ${
                       isSelected
                         ? "surface-card border-[var(--accent-cinnabar)] ring-2 ring-[var(--accent-cinnabar)]/20"
                         : "surface-elevated border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
@@ -711,7 +711,7 @@ export function LuopanInsightTabs({
                         {p.starNumber}×{mp.starNum}
                       </span>
                     </div>
-                    <div className="text-[11.5px] font-bold tone-gold truncate">{combo.title.split("・")[0]}</div>
+                    <div className="text-[11px] font-bold tone-gold truncate">{combo.title.split("・")[0]}</div>
                     <div className="text-[11.5px] text-[var(--text-muted)] truncate">
                       月飛 {mp.shortName} · {combo.tier.slice(0, 2)}
                     </div>

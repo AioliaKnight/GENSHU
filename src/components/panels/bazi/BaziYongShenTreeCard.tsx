@@ -26,7 +26,7 @@ export function BaziYongShenTreeCard({
   );
 
   return (
-    <section className="surface-card rounded-[3px] p-4 sm:p-5 space-y-4 border border-[var(--border-strong)]/60">
+    <section className="surface-card rounded-xl p-4 sm:p-5 space-y-4 border border-[var(--border-strong)]/60">
       <div className="flex flex-wrap items-start justify-between gap-2 pb-3 border-b border-[var(--border-subtle)]">
         <div className="space-y-1">
           <h3 className="font-serif-editorial font-bold text-sm sm:text-base flex items-center gap-2">
@@ -37,7 +37,7 @@ export function BaziYongShenTreeCard({
             依古籍優先序逐階裁決：先驗從格，再審寒暖調候，續定扶抑中和，終以格局與病藥通關收斂，杜絕口徑打架。
           </p>
         </div>
-        <span className="text-[11.5px] px-3 py-1 rounded-full pill-gold font-bold whitespace-nowrap">
+        <span className="text-[11px] px-3 py-1 rounded-full pill-gold font-bold whitespace-nowrap">
           {tree.finalFormula}
         </span>
       </div>
@@ -47,7 +47,7 @@ export function BaziYongShenTreeCard({
         {tree.steps.map((step, idx) => (
           <div
             key={step.ruleId}
-            className={`rounded-[3px] p-3 space-y-2 border transition-colors ${
+            className={`rounded-xl p-3 space-y-2 border transition-colors ${
               step.status === "主導定調"
                 ? "surface-elevated border-[var(--accent-cinnabar)]/45"
                 : step.status === "生效修正"
@@ -71,7 +71,7 @@ export function BaziYongShenTreeCard({
                 {step.classicSource}
               </div>
             </div>
-            <div className="text-[11.5px] font-semibold text-[var(--text-main)]/95 leading-relaxed pt-1 border-t border-[var(--border-subtle)]/60">
+            <div className="text-[11px] font-semibold text-[var(--text-main)]/95 leading-relaxed pt-1 border-t border-[var(--border-subtle)]/60">
               {step.verdict}
             </div>
             <p className="text-xs text-[var(--text-muted)] leading-relaxed">
@@ -82,7 +82,7 @@ export function BaziYongShenTreeCard({
       </div>
 
       {/* WuXing Lifestyle Tuning (Myth-Buster: Follow YongShen, Not Missing Element) */}
-      <div className="rounded-[3px] p-3.5 sm:p-4 surface-elevated border border-[var(--border-subtle)] space-y-3">
+      <div className="rounded-xl p-3.5 sm:p-4 surface-elevated border border-[var(--border-subtle)] space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 flex-wrap">
             <HeartPulse className="w-4 h-4 tone-jade" />
@@ -101,34 +101,34 @@ export function BaziYongShenTreeCard({
           </span>
         </div>
 
-        <div className="text-[11.5px] leading-relaxed p-2.5 rounded-[4px] surface-card border-l-2 border-[var(--accent-jade)] text-[var(--text-main)]/92">
+        <div className="text-[11.5px] leading-relaxed p-2.5 rounded-lg surface-card border-l-2 border-[var(--accent-jade)] text-[var(--text-main)]/92">
           <strong className="tone-jade">判讀提醒：</strong>
           {tree.lifestyle.mythBuster}
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-[11.5px]">
-          <div className="surface-card rounded-[4px] p-2.5 space-y-1 border border-[var(--border-subtle)]/70">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-[11px]">
+          <div className="surface-card rounded-lg p-2.5 space-y-1 border border-[var(--border-subtle)]/70">
             <div className="font-bold tone-gold flex items-center gap-1">
               <Compass className="w-3.5 h-3.5" />
               作息時辰
             </div>
             <p className="text-[var(--text-main)]/90 leading-relaxed">{tree.lifestyle.schedule}</p>
           </div>
-          <div className="surface-card rounded-[4px] p-2.5 space-y-1 border border-[var(--border-subtle)]/70">
+          <div className="surface-card rounded-lg p-2.5 space-y-1 border border-[var(--border-subtle)]/70">
             <div className="font-bold tone-jade flex items-center gap-1">
               <CheckCircle2 className="w-3.5 h-3.5" />
               飲食起居
             </div>
             <p className="text-[var(--text-main)]/90 leading-relaxed">{tree.lifestyle.diet}</p>
           </div>
-          <div className="surface-card rounded-[4px] p-2.5 space-y-1 border border-[var(--border-subtle)]/70">
+          <div className="surface-card rounded-lg p-2.5 space-y-1 border border-[var(--border-subtle)]/70">
             <div className="font-bold tone-indigo flex items-center gap-1">
               <Sparkles className="w-3.5 h-3.5" />
               環境色彩
             </div>
             <p className="text-[var(--text-main)]/90 leading-relaxed">{tree.lifestyle.environment}</p>
           </div>
-          <div className="surface-card rounded-[4px] p-2.5 space-y-1 border border-[var(--border-subtle)]/70">
+          <div className="surface-card rounded-lg p-2.5 space-y-1 border border-[var(--border-subtle)]/70">
             <div className="font-bold tone-cinnabar flex items-center gap-1">
               <HeartPulse className="w-3.5 h-3.5" />
               情志節律

@@ -24,22 +24,22 @@ export function YangzhaiGuaCard() {
       : "pill-cinnabar";
 
   return (
-    <div className="surface-card rounded-[3px] p-4 sm:p-5 border border-[var(--border-subtle)] space-y-4">
+    <div className="surface-card rounded-xl p-4 sm:p-5 border border-[var(--border-subtle)] space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-[3px] glass-pill flex items-center justify-center">
+          <div className="w-8 h-8 rounded-xl glass-pill flex items-center justify-center">
             <Home className="w-4 h-4 tone-gold" />
           </div>
           <div>
             <h3 className="font-serif-editorial font-bold text-sm sm:text-base">
               易經陽宅・九宮名位卦象解析
             </h3>
-            <p className="text-[11.5px] text-[var(--text-muted)]">
+            <p className="text-[11px] text-[var(--text-muted)]">
               重「神」不重「形」：依家庭成員身分 × 臥室／書房方位合成六十四卦
             </p>
           </div>
         </div>
-        <span className={`tag-slip text-[11.5px] font-bold ${statusPill}`}>
+        <span className={`tag-slip text-[11px] font-bold ${statusPill}`}>
           {result.hexagramName} · {result.status}（{result.score}分）
         </span>
       </div>
@@ -50,7 +50,7 @@ export function YangzhaiGuaCard() {
           <select
             value={roleKey}
             onChange={(e) => setRoleKey(e.target.value as YangzhaiTrigramMeta["key"])}
-            className="w-full rounded-[3px] surface-elevated border border-[var(--border-subtle)] px-3 py-2.5 text-sm font-semibold text-[var(--text-main)]"
+            className="w-full rounded-xl surface-elevated border border-[var(--border-subtle)] px-3 py-2.5 text-sm font-semibold text-[var(--text-main)]"
           >
             {YANGZHAI_TRIGRAMS.map((t) => (
               <option key={t.key} value={t.key}>
@@ -65,7 +65,7 @@ export function YangzhaiGuaCard() {
           <select
             value={dirKey}
             onChange={(e) => setDirKey(e.target.value as YangzhaiTrigramMeta["key"])}
-            className="w-full rounded-[3px] surface-elevated border border-[var(--border-subtle)] px-3 py-2.5 text-sm font-semibold text-[var(--text-main)]"
+            className="w-full rounded-xl surface-elevated border border-[var(--border-subtle)] px-3 py-2.5 text-sm font-semibold text-[var(--text-main)]"
           >
             {YANGZHAI_TRIGRAMS.map((t) => (
               <option key={t.key} value={t.key}>
@@ -76,7 +76,7 @@ export function YangzhaiGuaCard() {
         </label>
       </div>
 
-      <div className="rounded-[3px] surface-elevated border border-[var(--border-subtle)] p-3.5 space-y-2.5">
+      <div className="rounded-xl surface-elevated border border-[var(--border-subtle)] p-3.5 space-y-2.5">
         <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
           <Sparkles className="w-3.5 h-3.5 tone-gold" />
           <span>

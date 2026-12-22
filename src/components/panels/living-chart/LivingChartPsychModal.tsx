@@ -196,24 +196,24 @@ export function LivingChartPsychModal({
       aria-label="活盤沉浸式心理校準儀式"
       className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/55 backdrop-blur-md overflow-y-auto"
     >
-      <div className="relative w-full max-w-2xl my-auto rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-page)] overflow-hidden">
+      <div className="relative w-full max-w-2xl my-auto rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-page)] overflow-hidden">
         <div className="header-brand-hairline w-full" aria-hidden="true" />
 
         {/* Serene Top Bar */}
         <div className="px-4 py-3.5 sm:px-6 sm:py-4 border-b border-[var(--border-subtle)] bg-[var(--bg-card)] flex items-center justify-between gap-3">
           <div className="space-y-0.5 min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="pill-brand text-[11.5px] px-2.5 py-0.5 rounded-full font-bold inline-flex items-center gap-1">
+              <span className="pill-brand text-[11px] px-2.5 py-0.5 rounded-full font-bold inline-flex items-center gap-1">
                 <Wind className="w-3 h-3" />
                 {actLabel}
               </span>
-              <span className="text-[11.5px] font-mono text-[var(--text-muted)] tabular-nums">
+              <span className="text-[11px] font-mono text-[var(--text-muted)] tabular-nums">
                 進度 {answeredTotal} / {totalQuestions} 題（{progressPct}%）· 清晰度 +{evaluation.irt.precisionGainPct}%
               </span>
             </div>
             <div className="text-xs text-[var(--text-muted)]">
               {phase === "intro"
-                ? "先看測評說明，準備好再開始。"
+                ? "先認識三幕測評與演算法原理，準備好再依自己步調開始作答。"
                 : pointer.test === "complete"
                 ? `你已完成全部 ${totalQuestions} 題心理校準，系統已全面更新六維活盤權重。`
                 : "憑第一直覺作答即可，無對錯之分；進度自動儲存，亦可用鍵盤快選。"}
@@ -224,7 +224,7 @@ export function LivingChartPsychModal({
             type="button"
             onClick={onClose}
             aria-label="暫時關閉心理校準視窗"
-            className="inline-flex items-center justify-center rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] hover:border-[var(--border-strong)] p-2 text-[var(--text-secondary)] hover:text-[var(--text-main)] transition-colors duration-200 cursor-pointer shrink-0"
+            className="inline-flex items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] hover:border-[var(--border-strong)] p-2 text-[var(--text-secondary)] hover:text-[var(--text-main)] transition-colors duration-200 cursor-pointer shrink-0"
           >
             <X className="w-4 h-4" />
           </button>
@@ -244,20 +244,20 @@ export function LivingChartPsychModal({
             /* ================= CALM INTRODUCTION & METHODOLOGY BRIEFING ================= */
             <div className="space-y-5">
               <div className="space-y-2">
-                <div className="text-[11.5px] font-mono uppercase tracking-[0.16em] tone-brand font-bold">
+                <div className="text-[11px] font-mono uppercase tracking-[0.16em] tone-brand font-bold">
                   PSYCHOMETRIC CALIBRATION BRIEFING
                 </div>
                 <h2 className="font-serif-editorial text-xl sm:text-2xl font-bold text-[var(--text-main)] leading-snug">
                   為什麼活盤需要心理校準？
                 </h2>
                 <p className="text-xs sm:text-[13px] text-[var(--text-secondary)] leading-relaxed">
-                  十脈本命是你的先天格局；真實人生會隨環境與歷練改變。這套 {totalQuestions} 題情境測評量出你的後天性格與決策步調，讓未來 30 天的建議更貼近真實的你。
+                  十脈本命描繪的是你出廠時的「先天格局底圖」，而真實人生會隨成長環境、工作歷練與壓力習慣產生位移。透過這套 {totalQuestions} 題結構化情境測評，系統會以 **21 節點 IRT-EAP 貝氏演算法** 與 **MBTI × 榮格八維混合引擎**，把你的後天性格與決策步調校準進活盤模型，讓未來 30 天的節奏建議更貼近真實的你。
                 </p>
               </div>
 
               {/* 3-Act Structure Overview */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                <div className="rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-card)] p-3.5 space-y-1.5">
+                <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-3.5 space-y-1.5">
                   <div className="flex items-center justify-between text-xs font-mono font-bold tone-brand">
                     <span>第一幕</span>
                     <span>{OCEAN_ITEMS.length} 題</span>
@@ -268,7 +268,7 @@ export function LivingChartPsychModal({
                   </p>
                 </div>
 
-                <div className="rounded-[3px] border border-[var(--accent-brand)]/45 bg-[var(--accent-brand-bg)]/55 p-3.5 space-y-1.5">
+                <div className="rounded-xl border border-[var(--accent-brand)]/45 bg-[var(--accent-brand-bg)]/55 p-3.5 space-y-1.5">
                   <div className="flex items-center justify-between text-xs font-mono font-bold tone-brand">
                     <span>第二幕・核心升級</span>
                     <span>{JUNG8_ITEMS.length} 題</span>
@@ -279,7 +279,7 @@ export function LivingChartPsychModal({
                   </p>
                 </div>
 
-                <div className="rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-card)] p-3.5 space-y-1.5">
+                <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-3.5 space-y-1.5">
                   <div className="flex items-center justify-between text-xs font-mono font-bold tone-gold">
                     <span>第三幕</span>
                     <span>{DECISION_ITEMS.length} 題</span>
@@ -292,7 +292,7 @@ export function LivingChartPsychModal({
               </div>
 
               {/* Practical Reassurance */}
-              <div className="rounded-[3px] reading-well border border-[var(--border-subtle)] p-3.5 grid grid-cols-1 sm:grid-cols-3 gap-3 text-[11.5px] text-[var(--text-secondary)]">
+              <div className="rounded-xl reading-well border border-[var(--border-subtle)] p-3.5 grid grid-cols-1 sm:grid-cols-3 gap-3 text-[11.5px] text-[var(--text-secondary)]">
                 <div className="flex items-start gap-2">
                   <Clock className="w-3.5 h-3.5 tone-brand mt-0.5 shrink-0" />
                   <span>全程約 3–5 分鐘，支援隨時中斷，下次開啟自動從斷點續答。</span>
@@ -303,7 +303,7 @@ export function LivingChartPsychModal({
                 </div>
                 <div className="flex items-start gap-2">
                   <ShieldCheck className="w-3.5 h-3.5 tone-jade mt-0.5 shrink-0" />
-                  <span>作答與分析只存在這台裝置，不上傳。</span>
+                  <span>所有作答與分析 100% 留存於你的本機瀏覽器，不會上傳外部伺服器。</span>
                 </div>
               </div>
 
@@ -312,7 +312,7 @@ export function LivingChartPsychModal({
                 <button
                   type="button"
                   onClick={() => setPhase("quiz")}
-                  className="btn-imperial btn-tactile min-h-[46px] px-5 py-2.5 rounded-[3px] text-sm font-bold inline-flex items-center justify-center gap-2 cursor-pointer"
+                  className="btn-imperial btn-tactile min-h-[46px] px-5 py-2.5 rounded-xl text-sm font-bold inline-flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <span>
                     {answeredTotal > 0
@@ -325,7 +325,7 @@ export function LivingChartPsychModal({
                 <button
                   type="button"
                   onClick={onSnoozeSession}
-                  className="min-h-[44px] px-4 py-2 rounded-[3px] surface-card border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)] transition-colors duration-200 cursor-pointer"
+                  className="min-h-[44px] px-4 py-2 rounded-xl surface-card border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)] transition-colors duration-200 cursor-pointer"
                 >
                   稍後再測，先逛活盤
                 </button>
@@ -335,7 +335,7 @@ export function LivingChartPsychModal({
             /* ================= ACTIVE QUIZ / COMPLETION CEREMONY ================= */
             <>
               {milestoneBanner && pointer.test !== "complete" && (
-                <div className="rounded-[3px] border border-[var(--accent-jade)]/45 bg-[var(--accent-brand-bg)] px-4 py-3 flex items-start gap-2.5">
+                <div className="rounded-xl border border-[var(--accent-jade)]/45 bg-[var(--accent-brand-bg)] px-4 py-3 flex items-start gap-2.5">
                   <CheckCircle2 className="w-4 h-4 tone-jade shrink-0 mt-0.5" />
                   <div className="space-y-0.5">
                     <div className="text-xs font-bold text-[var(--text-main)]">{milestoneBanner.title}</div>
@@ -371,7 +371,7 @@ export function LivingChartPsychModal({
                             <Sparkles className="w-3.5 h-3.5" />
                             五大人格・第 {pointer.index + 1} / {OCEAN_ITEMS.length} 題（維度 {item.domain}）
                           </span>
-                          <span className="text-[11.5px] font-mono text-[var(--text-muted)]">鍵盤 1–5 快選</span>
+                          <span className="text-[11px] font-mono text-[var(--text-muted)]">鍵盤 1–5 快選</span>
                         </div>
                         <h3 className="font-serif-editorial text-lg sm:text-xl font-bold text-[var(--text-main)] leading-relaxed">
                           「{item.prompt}」
@@ -382,12 +382,12 @@ export function LivingChartPsychModal({
                               key={opt.val}
                               type="button"
                               onClick={() => handleSelectOcean(item.id, item.domain, opt.val)}
-                              className="rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card)] hover:border-[var(--accent-brand)] hover:bg-[var(--accent-brand-bg)] px-2 py-3 text-center transition-colors duration-200 cursor-pointer active:scale-95"
+                              className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card)] hover:border-[var(--accent-brand)] hover:bg-[var(--accent-brand-bg)] px-2 py-3 text-center transition-colors duration-200 cursor-pointer active:scale-95"
                             >
                               <div className="font-mono text-base font-bold text-[var(--accent-brand)]">
                                 {opt.val}
                               </div>
-                              <div className="text-[11.5px] text-[var(--text-secondary)] mt-1">
+                              <div className="text-[11px] text-[var(--text-secondary)] mt-1">
                                 {opt.label}
                               </div>
                             </button>
@@ -409,11 +409,11 @@ export function LivingChartPsychModal({
                               <Brain className="w-3.5 h-3.5" />
                               MBTI × 榮格八維・第 {pointer.index + 1} / {JUNG8_ITEMS.length} 題
                             </span>
-                            <span className="pill-gold text-[11.5px] px-2 py-0.5 rounded-full font-semibold">
+                            <span className="pill-gold text-[10.5px] px-2 py-0.5 rounded-full font-semibold">
                               {qMeta.badge}
                             </span>
                           </div>
-                          <span className="text-[11.5px] font-mono text-[var(--text-muted)]">鍵盤 A / B 快選</span>
+                          <span className="text-[11px] font-mono text-[var(--text-muted)]">鍵盤 A / B 快選</span>
                         </div>
                         <h3 className="font-serif-editorial text-lg sm:text-xl font-bold text-[var(--text-main)] leading-relaxed">
                           {item.prompt}
@@ -426,13 +426,13 @@ export function LivingChartPsychModal({
                                 key={choice}
                                 type="button"
                                 onClick={() => handleSelectJung(item.id, choice, opt.fn)}
-                                className="text-left rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card)] hover:border-[var(--accent-brand)] hover:bg-[var(--accent-brand-bg)] p-4 transition-colors duration-200 cursor-pointer active:scale-[0.99]"
+                                className="text-left rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card)] hover:border-[var(--accent-brand)] hover:bg-[var(--accent-brand-bg)] p-4 transition-colors duration-200 cursor-pointer active:scale-[0.99]"
                               >
                                 <div className="flex items-center justify-between gap-2">
                                   <span className="text-sm font-bold text-[var(--text-main)]">
                                     {choice}. {opt.label}
                                   </span>
-                                  <span className="rounded-md px-2 py-0.5 font-mono text-[11.5px] font-bold bg-[var(--accent-brand-bg)] tone-brand shrink-0">
+                                  <span className="rounded-md px-2 py-0.5 font-mono text-[11px] font-bold bg-[var(--accent-brand-bg)] tone-brand shrink-0">
                                     {opt.fn} · {opt.pole}
                                   </span>
                                 </div>
@@ -457,7 +457,7 @@ export function LivingChartPsychModal({
                             <Target className="w-3.5 h-3.5" />
                             決策與修復・第 {pointer.index + 1} / {DECISION_ITEMS.length} 題
                           </span>
-                          <span className="text-[11.5px] font-mono text-[var(--text-muted)]">鍵盤 1–4 快選</span>
+                          <span className="text-[11px] font-mono text-[var(--text-muted)]">鍵盤 1–4 快選</span>
                         </div>
                         <h3 className="font-serif-editorial text-lg sm:text-xl font-bold text-[var(--text-main)] leading-relaxed">
                           {item.prompt}
@@ -468,7 +468,7 @@ export function LivingChartPsychModal({
                               key={opt.value}
                               type="button"
                               onClick={() => handleSelectDecision(item.id, item.dimension, opt.value)}
-                              className="text-left rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card)] hover:border-[var(--accent-brand)] hover:bg-[var(--accent-brand-bg)] p-3.5 transition-colors duration-200 cursor-pointer active:scale-[0.99]"
+                              className="text-left rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card)] hover:border-[var(--accent-brand)] hover:bg-[var(--accent-brand-bg)] p-3.5 transition-colors duration-200 cursor-pointer active:scale-[0.99]"
                             >
                               <div className="text-xs sm:text-sm font-bold text-[var(--text-main)]">
                                 {opt.value}. {opt.label}
@@ -485,7 +485,7 @@ export function LivingChartPsychModal({
 
                   {/* Live Micro Feedback */}
                   {lastFeedback && (
-                    <div className="rounded-[3px] reading-well px-3.5 py-2 text-[11.5px] text-[var(--text-secondary)] flex items-center gap-2">
+                    <div className="rounded-xl reading-well px-3.5 py-2 text-[11.5px] text-[var(--text-secondary)] flex items-center gap-2">
                       <CheckCircle2 className="w-3.5 h-3.5 tone-brand shrink-0" />
                       <span>{lastFeedback}</span>
                     </div>

@@ -89,7 +89,7 @@ export function LivingChartSpiritStrip({ activeTab }: { activeTab: LabPillarTab 
 
   if (collapsed) {
     return (
-      <div className="flex items-center justify-between gap-3 rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-reading-well)]/70 px-3.5 py-2">
+      <div className="flex items-center justify-between gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-reading-well)]/70 px-3.5 py-2">
         <span className="inline-flex items-center gap-1.5 text-xs text-[var(--text-muted)]">
           <Sparkles className="w-3.5 h-3.5 tone-brand" />
           <span>
@@ -109,7 +109,7 @@ export function LivingChartSpiritStrip({ activeTab }: { activeTab: LabPillarTab 
   }
 
   return (
-    <div className="rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-reading-well)]/80 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+    <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-reading-well)]/80 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
       <div className="flex items-center gap-3 min-w-0">
         <GenshuMascotScene
           scene={cfg.scene}
@@ -135,14 +135,14 @@ export function LivingChartSpiritStrip({ activeTab }: { activeTab: LabPillarTab 
       <div className="flex items-center gap-2 shrink-0 self-end sm:self-center">
         <Link
           href="/home#spirit-sanctuary"
-          className="px-2.5 py-1.5 rounded-[4px] text-[11.5px] font-semibold surface-card border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--accent-brand)] hover:text-[var(--accent-brand)] transition-colors"
+          className="px-2.5 py-1.5 rounded-lg text-[11.5px] font-semibold surface-card border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--accent-brand)] hover:text-[var(--accent-brand)] transition-colors"
         >
           回書房互動
         </Link>
         <button
           type="button"
           onClick={toggleCollapse}
-          className="inline-flex items-center gap-0.5 px-2 py-1.5 rounded-[4px] text-[11.5px] text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer transition-colors"
+          className="inline-flex items-center gap-0.5 px-2 py-1.5 rounded-lg text-[11.5px] text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer transition-colors"
           title="暫時收合靈獸陪伴條"
         >
           <span>收合</span>

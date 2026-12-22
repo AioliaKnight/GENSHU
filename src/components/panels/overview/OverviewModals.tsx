@@ -42,12 +42,12 @@ export function OverviewChapterModal({
                   prev === null ? 0 : (prev - 1 + chapters.length) % chapters.length
                 )
               }
-              className="px-3 py-1.5 rounded-[3px] surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] font-bold inline-flex items-center gap-1 cursor-pointer"
+              className="px-3 py-1.5 rounded-xl surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] font-bold inline-flex items-center gap-1 cursor-pointer"
             >
               <ChevronLeft className="w-3.5 h-3.5" />
               上一章
             </button>
-            <span className="font-mono text-[11.5px] text-[var(--text-muted)]">
+            <span className="font-mono text-[11px] text-[var(--text-muted)]">
               第 {modalChapterIdx + 1} 章 / 共 {chapters.length} 章
             </span>
             <button
@@ -55,7 +55,7 @@ export function OverviewChapterModal({
               onClick={() =>
                 onChangeIdx((prev) => (prev === null ? 0 : (prev + 1) % chapters.length))
               }
-              className="px-3 py-1.5 rounded-[3px] btn-imperial font-bold inline-flex items-center gap-1 cursor-pointer"
+              className="px-3 py-1.5 rounded-xl btn-imperial font-bold inline-flex items-center gap-1 cursor-pointer"
             >
               下一章
               <ChevronRight className="w-3.5 h-3.5" />
@@ -66,7 +66,7 @@ export function OverviewChapterModal({
     >
       {modalChapter && (
         <div className="p-5 space-y-4">
-          <div className="text-xs sm:text-sm font-bold tone-cinnabar bg-[var(--accent-cinnabar-bg)] px-4 py-3 rounded-[3px] leading-relaxed">
+          <div className="text-xs sm:text-sm font-bold tone-cinnabar bg-[var(--accent-cinnabar-bg)] px-4 py-3 rounded-xl leading-relaxed">
             {modalChapter.headline}
           </div>
           <p className="text-sm sm:text-[15px] leading-[1.95] text-[var(--text-main)]/94">
@@ -75,13 +75,13 @@ export function OverviewChapterModal({
           {(modalChapter.brightSide || modalChapter.hardTruth) && (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs leading-relaxed">
               {modalChapter.brightSide && (
-                <div className="surface-elevated rounded-[3px] p-3 border-l-2 border-[var(--accent-jade)] space-y-1">
+                <div className="surface-elevated rounded-xl p-3 border-l-2 border-[var(--accent-jade)] space-y-1">
                   <div className="font-bold tone-jade">✦ 優勢明牌（好）</div>
                   <p className="text-[var(--text-main)]/92">{modalChapter.brightSide}</p>
                 </div>
               )}
               {modalChapter.hardTruth && (
-                <div className="surface-elevated rounded-[3px] p-3 border-l-2 border-[var(--accent-cinnabar)] space-y-1">
+                <div className="surface-elevated rounded-xl p-3 border-l-2 border-[var(--accent-cinnabar)] space-y-1">
                   <div className="font-bold tone-cinnabar">▸ 結構硬傷（壞）</div>
                   <p className="text-[var(--text-main)]/92">{modalChapter.hardTruth}</p>
                 </div>
@@ -150,15 +150,15 @@ export function OverviewClassicDossierModal({
     <AppDialog
       open={open}
       onOpenChange={onOpenChange}
-      title={`${userName} · 東西典籍對照`}
-      description="八字、紫微、占星、吠陀與人類圖原典，逐項對照你的命盤"
+      title={`${userName} · 東西七大古典典籍實盤核帳總覽`}
+      description="橫跨《窮通寶鑑》《三命通會》《滴天髓》《紫微全書》《Picatrix 旬度恆星》《吠陀 BPHS 120年大運》與《基因天命 64 閘門》"
       icon={<BookOpen className="w-4 h-4" />}
       maxWidthClass="sm:max-w-3xl"
     >
       <div className="p-4 sm:p-5 space-y-3 text-xs">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           {qt && (
-            <div className="surface-elevated rounded-[3px] p-3.5 space-y-1.5 border border-[var(--accent-gold)]/30">
+            <div className="surface-elevated rounded-xl p-3.5 space-y-1.5 border border-[var(--accent-gold)]/30">
               <div className="flex items-center justify-between gap-2">
                 <span className="font-serif-editorial font-bold tone-cinnabar">
                   1. 《窮通寶鑑》120 調候 · {qt.entry.dayMaster}生{qt.entry.monthBranch}月
@@ -171,7 +171,7 @@ export function OverviewClassicDossierModal({
           )}
 
           {sm && (
-            <div className="surface-elevated rounded-[3px] p-3.5 space-y-1.5 border border-[var(--border-subtle)]">
+            <div className="surface-elevated rounded-xl p-3.5 space-y-1.5 border border-[var(--border-subtle)]">
               <div className="flex items-center justify-between gap-2">
                 <span className="font-serif-editorial font-bold tone-gold">
                   2. 《三命通會》論日時 · {sm.classicalPattern}
@@ -184,7 +184,7 @@ export function OverviewClassicDossierModal({
           )}
 
           {qt && (
-            <div className="surface-elevated rounded-[3px] p-3.5 space-y-1.5 border border-[var(--border-subtle)]">
+            <div className="surface-elevated rounded-xl p-3.5 space-y-1.5 border border-[var(--border-subtle)]">
               <span className="font-serif-editorial font-bold tone-indigo block">
                 3. 《滴天髓・天干》· {qt.ditiansui.stem}{qt.ditiansui.element}「{qt.ditiansui.title}」
               </span>
@@ -194,7 +194,7 @@ export function OverviewClassicDossierModal({
           )}
 
           {zw.matched[0] && (
-            <div className="surface-elevated rounded-[3px] p-3.5 space-y-1.5 border border-[var(--border-subtle)]">
+            <div className="surface-elevated rounded-xl p-3.5 space-y-1.5 border border-[var(--border-subtle)]">
               <div className="flex items-center justify-between gap-2">
                 <span className="font-serif-editorial font-bold tone-cinnabar">
                   4. 《紫微全書・骨髓賦》· {zw.matched[0].name}
@@ -207,7 +207,7 @@ export function OverviewClassicDossierModal({
           )}
 
           {astroC.sunDecan && (
-            <div className="surface-elevated rounded-[3px] p-3.5 space-y-1.5 border border-[var(--border-subtle)]">
+            <div className="surface-elevated rounded-xl p-3.5 space-y-1.5 border border-[var(--border-subtle)]">
               <span className="font-serif-editorial font-bold tone-indigo block">
                 5. 古典 36 旬度 × 《Picatrix》恆星 · {astroC.sunDecan.signZh}第{astroC.sunDecan.decanNum}旬
               </span>
@@ -222,7 +222,7 @@ export function OverviewClassicDossierModal({
           )}
 
           {dasha && (
-            <div className="surface-elevated rounded-[3px] p-3.5 space-y-1.5 border border-[var(--border-subtle)]">
+            <div className="surface-elevated rounded-xl p-3.5 space-y-1.5 border border-[var(--border-subtle)]">
               <span className="font-serif-editorial font-bold tone-jade block">
                 6. 印度吠陀《BPHS》120 年大運 · {dasha.currentMahadasha.planet.nameZh}大運
               </span>
@@ -235,7 +235,7 @@ export function OverviewClassicDossierModal({
         </div>
 
         {gk && (
-          <div className="surface-card rounded-[3px] p-3.5 border border-[var(--accent-jade)]/40 space-y-1">
+          <div className="surface-card rounded-xl p-3.5 border border-[var(--accent-jade)]/40 space-y-1">
             <div className="font-serif-editorial font-bold tone-jade">
               7. 人類圖 × 基因天命（第 {gk.gate} 閘門 · {gk.hexagramZh}卦）：{gk.shadowZh.split("（")[0]} → {gk.giftZh.split("（")[0]} → {gk.siddhiZh.split("（")[0]}
             </div>

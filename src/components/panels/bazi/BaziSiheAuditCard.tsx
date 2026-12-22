@@ -20,7 +20,7 @@ export function BaziSiheAuditCard({ sihe }: BaziSiheAuditCardProps) {
   return (
     <section
       aria-label="八字四參合定用複核"
-      className="surface-card rounded-[3px] p-4 sm:p-5 space-y-4 border border-[var(--border-subtle)]"
+      className="surface-card rounded-xl p-4 sm:p-5 space-y-4 border border-[var(--border-subtle)]"
     >
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 pb-3 border-b border-[var(--border-subtle)]">
         <div className="space-y-0.5">
@@ -46,7 +46,7 @@ export function BaziSiheAuditCard({ sihe }: BaziSiheAuditCardProps) {
           {sihe.finalYongShen.map((el) => (
             <span
               key={el}
-              className="px-2.5 py-0.5 rounded-[4px] bg-[var(--accent-gold-bg)] tone-gold font-bold border border-[var(--accent-gold)]/30"
+              className="px-2.5 py-0.5 rounded-lg bg-[var(--accent-gold-bg)] tone-gold font-bold border border-[var(--accent-gold)]/30"
             >
               {el}
             </span>
@@ -59,13 +59,13 @@ export function BaziSiheAuditCard({ sihe }: BaziSiheAuditCardProps) {
         {sihe.fourFactors.map((f, idx) => (
           <div
             key={f.id}
-            className="surface-elevated rounded-[3px] p-3.5 space-y-1.5 border border-[var(--border-subtle)]"
+            className="surface-elevated rounded-xl p-3.5 space-y-1.5 border border-[var(--border-subtle)]"
           >
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-bold text-[var(--text-main)]">
                 0{idx + 1}. {f.label}
               </span>
-              <span className="text-[11.5px] font-semibold tone-jade">
+              <span className="text-[11px] font-semibold tone-jade">
                 偏向：{f.favored.join("・")}
               </span>
             </div>
@@ -77,7 +77,7 @@ export function BaziSiheAuditCard({ sihe }: BaziSiheAuditCardProps) {
 
       {/* Inter-School Disagreement Callout (if any) */}
       {sihe.hasSchoolDisagreement && sihe.disagreementNote && (
-        <div className="rounded-[3px] bg-[var(--accent-ochre)]/10 border border-[var(--accent-ochre)]/35 p-3.5 flex items-start gap-2.5 text-xs">
+        <div className="rounded-xl bg-[var(--accent-ochre)]/10 border border-[var(--accent-ochre)]/35 p-3.5 flex items-start gap-2.5 text-xs">
           <AlertTriangle className="w-4 h-4 tone-ochre shrink-0 mt-0.5" />
           <div className="space-y-1">
             <div className="font-bold tone-ochre">學派分歧透明提示（旺衰派 vs 調候派）</div>
@@ -87,7 +87,7 @@ export function BaziSiheAuditCard({ sihe }: BaziSiheAuditCardProps) {
       )}
 
       {/* Constructive Reframing Path (Anti-Fatalism) */}
-      <div className="rounded-[3px] bg-[var(--accent-jade-bg)]/40 border border-[var(--accent-jade)]/25 p-3.5 sm:p-4 space-y-2 text-xs">
+      <div className="rounded-xl bg-[var(--accent-jade-bg)]/40 border border-[var(--accent-jade)]/25 p-3.5 sm:p-4 space-y-2 text-xs">
         <div className="flex items-center gap-1.5 font-bold tone-jade">
           <Sparkles className="w-3.5 h-3.5" />
           壓力五行【{sihe.constructiveReframing.challengeElement}】正向轉化路徑（反宿命論指南）

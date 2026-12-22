@@ -97,12 +97,12 @@ export function HeluoLishuStudioTab({
 
   if (!heluo || !activeLiuNian) {
     return (
-      <section className="surface-card rounded-[3px] p-6 text-center space-y-2">
+      <section className="surface-card rounded-xl p-6 text-center space-y-2">
         <p className="font-semibold text-sm text-[var(--text-main)]">
           尚未載入出生四柱資料
         </p>
         <p className="text-xs text-[var(--text-muted)]">
-          先完成上方排盤，這裡會依你的四柱排出先天命卦、元堂爻、後天命卦、月令卦氣、12 步大運與流年值年卦。
+          請先於上方完成命造排盤，系統將自動依你的四柱天干地支計算《河洛理數》先天命卦、元堂爻、後天命卦、月令卦氣、12 步大運與流年值年卦。
         </p>
       </section>
     );
@@ -120,7 +120,7 @@ export function HeluoLishuStudioTab({
   return (
     <div className="space-y-5 animate-tab-enter">
       {/* 1. Core Summary Banner */}
-      <section className="surface-card rounded-[3px] p-4 sm:p-5 space-y-4">
+      <section className="surface-card rounded-xl p-4 sm:p-5 space-y-4">
         <div className="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-[var(--border-subtle)]">
           <div className="space-y-1">
             <div className="flex flex-wrap items-center gap-2">
@@ -152,10 +152,10 @@ export function HeluoLishuStudioTab({
         {/* 2. Xiantian vs Houtian Dual Hexagram Cards (with Exact YuanTang YaoCi) */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           {/* Xiantian Card */}
-          <div className="rounded-[4px] bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)] p-4 space-y-3">
+          <div className="rounded-lg bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)] p-4 space-y-3">
             <div className="flex items-start justify-between gap-2">
               <div>
-                <div className="text-[11.5px] font-semibold text-[var(--accent-brand)]">
+                <div className="text-[11px] font-semibold text-[var(--accent-brand)]">
                   先天命卦 · 前半生根基（1–{heluo.xiantianSpanYears} 歲）
                 </div>
                 <div className="type-heading text-lg text-[var(--text-main)] mt-0.5">
@@ -169,7 +169,7 @@ export function HeluoLishuStudioTab({
               <button
                 type="button"
                 onClick={() => onInspectHexagram(heluo.xiantianHexagram.kingWen)}
-                className="btn-secondary px-2.5 py-1.5 rounded-[4px] text-[11.5px] font-semibold cursor-pointer inline-flex items-center gap-1 shrink-0"
+                className="btn-secondary px-2.5 py-1.5 rounded-lg text-[11px] font-semibold cursor-pointer inline-flex items-center gap-1 shrink-0"
               >
                 <BookOpen className="w-3.5 h-3.5" />
                 深讀原典
@@ -182,21 +182,21 @@ export function HeluoLishuStudioTab({
                 yuanTangLine={heluo.yuanTangLine}
               />
               <div className="space-y-1.5 text-xs flex-1 min-w-0">
-                <div className="text-[11.5px] font-semibold text-[var(--text-main)]">
+                <div className="text-[11px] font-semibold text-[var(--text-main)]">
                   卦辭：{heluo.xiantianHexagram.guaCi}
                 </div>
                 <p className="text-[11.5px] text-[var(--text-secondary)] leading-relaxed">
                   {heluo.xiantianHexagram.plainMeaning}
                 </p>
-                <p className="text-[11.5px] text-[var(--text-muted)]">
+                <p className="text-[11px] text-[var(--text-muted)]">
                   {heluo.yuanTangRuleNote}
                 </p>
               </div>
             </div>
 
             {/* Xiantian YuanTang YaoCi */}
-            <div className="rounded-[4px] bg-[var(--bg-reading-well)] border border-[var(--accent-gold)]/35 p-3 space-y-1">
-              <div className="flex items-center justify-between gap-2 text-[11.5px]">
+            <div className="rounded-lg bg-[var(--bg-reading-well)] border border-[var(--accent-gold)]/35 p-3 space-y-1">
+              <div className="flex items-center justify-between gap-2 text-[11px]">
                 <span className="font-bold tone-gold">
                   先天元堂爻辭（{heluo.yuanTangLabel}）
                 </span>
@@ -207,17 +207,17 @@ export function HeluoLishuStudioTab({
               <p className="font-serif-editorial text-[13px] font-semibold text-[var(--text-main)] leading-relaxed">
                 {heluo.xiantianYuanTangYaoCi.text}
               </p>
-              <p className="text-[11.5px] text-[var(--text-secondary)] leading-relaxed">
+              <p className="text-[11px] text-[var(--text-secondary)] leading-relaxed">
                 爻位象義：{heluo.yuanTangPositionGuide.positionRole}
               </p>
             </div>
           </div>
 
           {/* Houtian Card */}
-          <div className="rounded-[4px] bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)] p-4 space-y-3">
+          <div className="rounded-lg bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)] p-4 space-y-3">
             <div className="flex items-start justify-between gap-2">
               <div>
-                <div className="text-[11.5px] font-semibold text-[var(--accent-gold)]">
+                <div className="text-[11px] font-semibold text-[var(--accent-gold)]">
                   後天命卦 · 後半生轉折（{heluo.xiantianSpanYears + 1}–
                   {heluo.xiantianSpanYears + heluo.houtianSpanYears} 歲）
                 </div>
@@ -231,7 +231,7 @@ export function HeluoLishuStudioTab({
               <button
                 type="button"
                 onClick={() => onInspectHexagram(heluo.houtianHexagram.kingWen)}
-                className="btn-secondary px-2.5 py-1.5 rounded-[4px] text-[11.5px] font-semibold cursor-pointer inline-flex items-center gap-1 shrink-0"
+                className="btn-secondary px-2.5 py-1.5 rounded-lg text-[11px] font-semibold cursor-pointer inline-flex items-center gap-1 shrink-0"
               >
                 <BookOpen className="w-3.5 h-3.5" />
                 深讀原典
@@ -244,21 +244,21 @@ export function HeluoLishuStudioTab({
                 yuanTangLine={heluo.houtianYuanTangLine}
               />
               <div className="space-y-1.5 text-xs flex-1 min-w-0">
-                <div className="text-[11.5px] font-semibold text-[var(--text-main)]">
+                <div className="text-[11px] font-semibold text-[var(--text-main)]">
                   卦辭：{heluo.houtianHexagram.guaCi}
                 </div>
                 <p className="text-[11.5px] text-[var(--text-secondary)] leading-relaxed">
                   {heluo.houtianHexagram.plainMeaning}
                 </p>
-                <p className="text-[11.5px] text-[var(--text-muted)]">
+                <p className="text-[11px] text-[var(--text-muted)]">
                   後天命卦揭示中晚年環境換軌、角色升級與最終收斂方向。
                 </p>
               </div>
             </div>
 
             {/* Houtian YuanTang YaoCi */}
-            <div className="rounded-[4px] bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-3 space-y-1">
-              <div className="flex items-center justify-between gap-2 text-[11.5px]">
+            <div className="rounded-lg bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-3 space-y-1">
+              <div className="flex items-center justify-between gap-2 text-[11px]">
                 <span className="font-bold text-[var(--accent-brand)]">
                   後天起運元堂爻辭（{heluo.houtianYuanTangLabel}）
                 </span>
@@ -269,7 +269,7 @@ export function HeluoLishuStudioTab({
               <p className="font-serif-editorial text-[13px] font-semibold text-[var(--text-main)] leading-relaxed">
                 {heluo.houtianYuanTangYaoCi.text}
               </p>
-              <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
+              <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">
                 後天運程起點爻辭，對應人生後半場主軸切換時的核心心法。
               </p>
             </div>
@@ -277,7 +277,7 @@ export function HeluoLishuStudioTab({
         </div>
 
         {/* 3. GuaQi (月令旺相休囚死) Strip */}
-        <div className="rounded-[4px] border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] px-4 py-3 space-y-1 text-xs">
+        <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] px-4 py-3 space-y-1 text-xs">
           <div className="font-bold text-[var(--text-main)] inline-flex items-center gap-1.5">
             <Compass className="w-3.5 h-3.5 text-[var(--accent-brand)]" />
             月令卦氣評斷：{heluo.guaQi.dominantState}・{heluo.guaQi.dominantLabel}
@@ -288,7 +288,7 @@ export function HeluoLishuStudioTab({
         </div>
 
         {/* 4. Current Dayun Focus Bar */}
-        <div className="rounded-[4px] border border-[var(--accent-brand)]/30 bg-[var(--accent-brand-bg)] px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div className="rounded-lg border border-[var(--accent-brand)]/30 bg-[var(--accent-brand-bg)] px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
           <div className="space-y-0.5">
             <div className="font-bold text-[var(--accent-brand)] inline-flex items-center gap-1.5">
               <CalendarClock className="w-3.5 h-3.5" />
@@ -303,7 +303,7 @@ export function HeluoLishuStudioTab({
           <button
             type="button"
             onClick={() => onInspectHexagram(cur.hexagramKingWen)}
-            className="btn-secondary px-3 py-1.5 rounded-[4px] text-[11.5px] font-semibold cursor-pointer shrink-0"
+            className="btn-secondary px-3 py-1.5 rounded-lg text-[11px] font-semibold cursor-pointer shrink-0"
           >
             檢視當運卦
           </button>
@@ -311,14 +311,14 @@ export function HeluoLishuStudioTab({
       </section>
 
       {/* 5. Interactive LiuNian (流年值年卦) & 3-Layer Synthesis */}
-      <section className="surface-card rounded-[3px] p-4 sm:p-5 space-y-4">
+      <section className="surface-card rounded-xl p-4 sm:p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="space-y-0.5">
             <div className="font-bold text-xs sm:text-sm text-[var(--text-main)] inline-flex items-center gap-1.5">
               <Target className="w-4 h-4 tone-gold" />
               流年值年卦與三層合參（本命元堂 × 大運 × 流年）
             </div>
-            <p className="text-[11.5px] text-[var(--text-muted)]">
+            <p className="text-[11px] text-[var(--text-muted)]">
               依大運陽九陰六逐年變爻法排出各年值年卦與當值爻辭，點選年份即時檢視該年重心
             </p>
           </div>
@@ -330,7 +330,7 @@ export function HeluoLishuStudioTab({
                   key={yr}
                   type="button"
                   onClick={() => setSelectedYear(yr)}
-                  className={`px-2.5 py-1 rounded-[4px] text-[11.5px] font-mono font-semibold cursor-pointer transition-colors ${
+                  className={`px-2.5 py-1 rounded-lg text-[11px] font-mono font-semibold cursor-pointer transition-colors ${
                     active
                       ? "btn-imperial"
                       : "surface-elevated text-[var(--text-secondary)] hover:text-[var(--text-main)] border border-[var(--border-subtle)]"
@@ -346,10 +346,10 @@ export function HeluoLishuStudioTab({
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
           {/* LiuNian Hexagram Card */}
-          <div className="lg:col-span-6 rounded-[3px] bg-[var(--bg-card-elevated)] border border-[var(--accent-gold)]/45 p-4 space-y-3">
+          <div className="lg:col-span-6 rounded-xl bg-[var(--bg-card-elevated)] border border-[var(--accent-gold)]/45 p-4 space-y-3">
             <div className="flex items-start justify-between gap-2">
               <div>
-                <div className="text-[11.5px] font-semibold tone-gold">
+                <div className="text-[11px] font-semibold tone-gold">
                   {activeLiuNian.year} {activeLiuNian.yearGanZhi}年（虛歲 {activeLiuNian.nominalAge} 歲 ·{" "}
                   {activeLiuNian.dayunStep.hexagramName}大運第 {activeLiuNian.yearOffsetInDayun} 年）
                 </div>
@@ -363,7 +363,7 @@ export function HeluoLishuStudioTab({
               <button
                 type="button"
                 onClick={() => onInspectHexagram(activeLiuNian.hexagram.kingWen)}
-                className="btn-secondary px-2.5 py-1 rounded-[4px] text-[11.5px] font-semibold cursor-pointer shrink-0"
+                className="btn-secondary px-2.5 py-1 rounded-lg text-[11px] font-semibold cursor-pointer shrink-0"
               >
                 詳讀流年卦
               </button>
@@ -376,8 +376,8 @@ export function HeluoLishuStudioTab({
                 activeLabel="值年"
               />
               <div className="space-y-1.5 flex-1 min-w-0">
-                <div className="rounded-[4px] bg-[var(--bg-card)] border border-[var(--border-subtle)] p-2.5 space-y-1">
-                  <div className="flex items-center justify-between gap-2 text-[11.5px]">
+                <div className="rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)] p-2.5 space-y-1">
+                  <div className="flex items-center justify-between gap-2 text-[11px]">
                     <span className="font-bold tone-gold">流年當值爻辭</span>
                     <span className="text-[11.5px] font-semibold text-[var(--text-muted)]">
                       傾向：{activeLiuNian.activeYaoCi.tendency}
@@ -395,26 +395,26 @@ export function HeluoLishuStudioTab({
           </div>
 
           {/* 3-Layer Synthesis Action Guide */}
-          <div className="lg:col-span-6 rounded-[3px] bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-4 space-y-3 text-xs">
+          <div className="lg:col-span-6 rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-4 space-y-3 text-xs">
             <div className="font-bold text-[var(--text-main)] inline-flex items-center gap-1.5">
               <Sparkles className="w-3.5 h-3.5 text-[var(--accent-brand)]" />
               {activeLiuNian.year} 年度行動著力點與宜忌（三層合參）
             </div>
-            <div className="rounded-[4px] bg-[var(--bg-card)] p-3 border border-[var(--accent-brand)]/30 space-y-1">
-              <div className="text-[11.5px] font-bold text-[var(--accent-brand)]">本年核心著力處</div>
+            <div className="rounded-lg bg-[var(--bg-card)] p-3 border border-[var(--accent-brand)]/30 space-y-1">
+              <div className="text-[11px] font-bold text-[var(--accent-brand)]">本年核心著力處</div>
               <p className="text-[12px] text-[var(--text-main)] leading-relaxed">
                 {activeLiuNian.positionGuide.focusPoint}
               </p>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <div className="rounded-[4px] bg-[var(--bg-card)] p-2.5 border border-[var(--border-subtle)] space-y-1">
-                <div className="text-[11.5px] font-bold text-[var(--accent-brand)]">年度宜行</div>
+              <div className="rounded-lg bg-[var(--bg-card)] p-2.5 border border-[var(--border-subtle)] space-y-1">
+                <div className="text-[11px] font-bold text-[var(--accent-brand)]">年度宜行</div>
                 <p className="text-[11.5px] text-[var(--text-secondary)] leading-relaxed">
                   {activeLiuNian.positionGuide.yi}；兼顧月令卦氣：{heluo.guaQi.yi}。
                 </p>
               </div>
-              <div className="rounded-[4px] bg-[var(--bg-card)] p-2.5 border border-[var(--border-subtle)] space-y-1">
-                <div className="text-[11.5px] font-bold tone-cinnabar">年度避忌</div>
+              <div className="rounded-lg bg-[var(--bg-card)] p-2.5 border border-[var(--border-subtle)] space-y-1">
+                <div className="text-[11px] font-bold tone-cinnabar">年度避忌</div>
                 <p className="text-[11.5px] text-[var(--text-secondary)] leading-relaxed">
                   {activeLiuNian.positionGuide.ji}；月令忌：{heluo.guaQi.ji}。
                 </p>
@@ -433,7 +433,7 @@ export function HeluoLishuStudioTab({
                 <span className="font-bold text-[var(--text-main)]">
                   {activeLiuNian.year} 十二流月值月卦（奇月順變・偶月應變）
                 </span>
-                <span className="text-[11.5px] text-[var(--text-muted)]">
+                <span className="text-[11px] text-[var(--text-muted)]">
                   點選月份檢視值月卦與當值爻辭
                 </span>
               </div>
@@ -445,7 +445,7 @@ export function HeluoLishuStudioTab({
                       key={m.monthIndex}
                       type="button"
                       onClick={() => setSelectedMonthIdx(m.monthIndex)}
-                      className={`rounded-[4px] p-1.5 border text-center cursor-pointer transition-colors ${
+                      className={`rounded-lg p-1.5 border text-center cursor-pointer transition-colors ${
                         isSel
                           ? "border-[var(--accent-gold)] bg-[var(--accent-gold-bg)]"
                           : "border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] hover:border-[var(--border-strong)]"
@@ -454,7 +454,7 @@ export function HeluoLishuStudioTab({
                       <div className="text-[11.5px] font-mono text-[var(--text-muted)]">
                         {m.monthName}·{m.monthBranch}
                       </div>
-                      <div className="text-[11.5px] font-bold text-[var(--text-main)] truncate">
+                      <div className="text-[11px] font-bold text-[var(--text-main)] truncate">
                         {m.hexagram.name}
                       </div>
                       <div className="text-[11.5px] text-[var(--text-secondary)]">
@@ -464,7 +464,7 @@ export function HeluoLishuStudioTab({
                   );
                 })}
               </div>
-              <div className="rounded-[4px] bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)] p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div className="rounded-lg bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)] p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
                 <div className="space-y-0.5 min-w-0 flex-1">
                   <div className="font-bold text-[var(--text-main)]">
                     {activeMonth.monthName}（{activeMonth.monthBranch}月）：第 {activeMonth.hexagram.kingWen} 卦・
@@ -477,7 +477,7 @@ export function HeluoLishuStudioTab({
                 <button
                   type="button"
                   onClick={() => onInspectHexagram(activeMonth.hexagram.kingWen)}
-                  className="btn-secondary px-2.5 py-1 rounded-[4px] text-[11.5px] font-semibold cursor-pointer shrink-0"
+                  className="btn-secondary px-2.5 py-1 rounded-lg text-[11px] font-semibold cursor-pointer shrink-0"
                 >
                   詳讀月卦
                 </button>
@@ -488,13 +488,13 @@ export function HeluoLishuStudioTab({
       </section>
 
       {/* 6. 12-Step Dayun Timeline */}
-      <section className="surface-card rounded-[3px] p-4 sm:p-5 space-y-3">
+      <section className="surface-card rounded-xl p-4 sm:p-5 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="font-bold text-xs sm:text-sm text-[var(--text-main)] inline-flex items-center gap-1.5">
             <Layers className="w-4 h-4 text-[var(--accent-brand)]" />
             十二步陽九陰六大運時間軸（先天六爻 → 後天六爻）
           </div>
-          <span className="text-[11.5px] font-mono text-[var(--text-muted)]">
+          <span className="text-[11px] font-mono text-[var(--text-muted)]">
             陽爻管 9 年 · 陰爻管 6 年 · 點擊可深讀對應卦典
           </span>
         </div>
@@ -506,7 +506,7 @@ export function HeluoLishuStudioTab({
               type="button"
               onClick={() => onInspectHexagram(step.hexagramKingWen)}
               title={`${step.hexagramName} ${step.lineLabel}：${step.yaoCi.text}`}
-              className={`text-left rounded-[4px] p-2.5 border transition-colors cursor-pointer space-y-1 ${
+              className={`text-left rounded-lg p-2.5 border transition-colors cursor-pointer space-y-1 ${
                 step.isCurrent
                   ? "border-[var(--accent-brand)] bg-[var(--accent-brand-bg)]"
                   : "border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] hover:border-[var(--border-strong)]"
@@ -546,7 +546,7 @@ export function HeluoLishuStudioTab({
 
       {/* 7. Expandable Derivation & Classical Rules */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <section className="surface-card rounded-[3px] p-4 space-y-2.5">
+        <section className="surface-card rounded-xl p-4 space-y-2.5">
           <button
             type="button"
             onClick={() => setShowDerivation((v) => !v)}
@@ -569,7 +569,7 @@ export function HeluoLishuStudioTab({
                 {heluo.pillars.map((p) => (
                   <div
                     key={p.pillarLabel}
-                    className="rounded-[4px] bg-[var(--bg-card-elevated)] p-2.5 text-center space-y-1"
+                    className="rounded-lg bg-[var(--bg-card-elevated)] p-2.5 text-center space-y-1"
                   >
                     <div className="text-xs text-[var(--text-muted)]">{p.pillarLabel}</div>
                     <div className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
@@ -585,7 +585,7 @@ export function HeluoLishuStudioTab({
                   </div>
                 ))}
               </div>
-              <div className="rounded-[4px] bg-[var(--bg-reading-well)] p-3 space-y-1 text-[11.5px] text-[var(--text-secondary)]">
+              <div className="rounded-lg bg-[var(--bg-reading-well)] p-3 space-y-1 text-[11.5px] text-[var(--text-secondary)]">
                 <div>
                   天數總和：{heluo.heavenSum} → 滿25遞減得 <strong>{heluo.heavenReduced}</strong>（
                   {heluo.heavenTrigram}）
@@ -601,7 +601,7 @@ export function HeluoLishuStudioTab({
           )}
         </section>
 
-        <section className="surface-card rounded-[3px] p-4 space-y-2.5">
+        <section className="surface-card rounded-xl p-4 space-y-2.5">
           <button
             type="button"
             onClick={() => setShowCanonRules((v) => !v)}
@@ -623,7 +623,7 @@ export function HeluoLishuStudioTab({
               {HELUO_CANON_RULES.map((rule) => (
                 <div
                   key={rule.id}
-                  className="rounded-[4px] bg-[var(--bg-card-elevated)] p-2.5 space-y-1 text-xs"
+                  className="rounded-lg bg-[var(--bg-card-elevated)] p-2.5 space-y-1 text-xs"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-bold text-[var(--text-main)]">{rule.title}</span>
@@ -632,7 +632,7 @@ export function HeluoLishuStudioTab({
                   <p className="font-serif-editorial text-[11.5px] text-[var(--accent-brand)]">
                     「{rule.classicalQuote}」
                   </p>
-                  <p className="text-[11.5px] text-[var(--text-secondary)] leading-relaxed">
+                  <p className="text-[11px] text-[var(--text-secondary)] leading-relaxed">
                     {rule.plainMeaning}
                   </p>
                 </div>

@@ -22,7 +22,7 @@ export function NamePhoneticsAndRecCard({
   );
 
   return (
-    <section className="surface-card rounded-[3px] p-4 sm:p-5 space-y-4">
+    <section className="surface-card rounded-2xl p-4 sm:p-5 space-y-4">
       <div className="flex items-start justify-between gap-2 flex-wrap">
         <div className="space-y-0.5">
           <div className="flex items-center gap-2 flex-wrap">
@@ -30,7 +30,7 @@ export function NamePhoneticsAndRecCard({
             <h3 className="font-serif-editorial font-bold text-sm sm:text-base text-[var(--text-main)]">
               聲調平仄音律共振・八字喜用推薦用字
             </h3>
-            <span className="px-2.5 py-0.5 rounded-full pill-gold text-[11.5px] font-bold">
+            <span className="px-2.5 py-0.5 rounded-full pill-gold text-[11px] font-bold">
               {result.cadenceLabel} · {result.harmonyScore} 分
             </span>
           </div>
@@ -43,7 +43,7 @@ export function NamePhoneticsAndRecCard({
         {result.chars.map((c, idx) => (
           <div
             key={`${c.char}-${idx}`}
-            className="rounded-[3px] px-3 py-2 surface-elevated border border-[var(--border-subtle)] flex items-center gap-2 text-xs"
+            className="rounded-xl px-3 py-2 surface-elevated border border-[var(--border-subtle)] flex items-center gap-2 text-xs"
           >
             <span className="font-serif-editorial font-bold text-base text-[var(--text-main)]">
               {c.char}
@@ -56,7 +56,7 @@ export function NamePhoneticsAndRecCard({
             </div>
           </div>
         ))}
-        <span className="text-xs font-mono px-2.5 py-1 rounded-[4px] surface-elevated text-[var(--text-muted)]">
+        <span className="text-xs font-mono px-2.5 py-1 rounded-lg surface-elevated text-[var(--text-muted)]">
           韻律結構：{result.pattern}
         </span>
       </div>
@@ -68,11 +68,11 @@ export function NamePhoneticsAndRecCard({
             <Sparkles className="w-3.5 h-3.5 shrink-0" />
             <span>
               依本命八字喜用五行（{xiYong.join("、")}）精選康熙實查開運字庫
-              {result.zodiacFiltered ? `（已排除屬${result.zodiacFiltered}忌用字根）` : ""}
+              {result.zodiacFiltered ? `（已自動排除屬${result.zodiacFiltered}忌用字根）` : ""}
             </span>
           </div>
           {onPickChar && (
-            <span className="text-[11.5px] text-[var(--text-muted)]">
+            <span className="text-[11px] text-[var(--text-muted)]">
               點擊任一字卡即可代入上方測試名
             </span>
           )}
@@ -81,7 +81,7 @@ export function NamePhoneticsAndRecCard({
           {result.recommendedChars.map((group) => (
             <div
               key={group.element}
-              className="rounded-[3px] p-3 surface-elevated border border-[var(--border-subtle)] space-y-2"
+              className="rounded-xl p-3 surface-elevated border border-[var(--border-subtle)] space-y-2"
             >
               <div className="text-xs font-bold tone-gold">
                 補「{group.element}」氣場精選字（{group.chars.length} 字）
@@ -117,14 +117,14 @@ export function NamePhoneticsAndRecCard({
                       key={item.char}
                       type="button"
                       onClick={() => onPickChar(item.char)}
-                      className="rounded-[4px] p-2 surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] transition-colors space-y-0.5 cursor-pointer touch-manipulation"
+                      className="rounded-lg p-2 surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] transition-colors space-y-0.5 cursor-pointer touch-manipulation"
                     >
                       {inner}
                     </button>
                   ) : (
                     <div
                       key={item.char}
-                      className="rounded-[4px] p-2 surface-card border border-[var(--border-subtle)] space-y-0.5"
+                      className="rounded-lg p-2 surface-card border border-[var(--border-subtle)] space-y-0.5"
                     >
                       {inner}
                     </div>

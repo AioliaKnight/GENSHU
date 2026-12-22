@@ -133,7 +133,7 @@ function BrandForecastAstrolabe3D({
 
       const celadon = isYin ? "#87bcb2" : "#3c6e67";
       const celadonRgb = isYin ? "135, 188, 178" : "60, 110, 103";
-      const goldRgb = isYin ? "223, 199, 154" : "130, 96, 45";
+      const goldRgb = isYin ? "209, 181, 130" : "130, 96, 45";
       const inkRgb = isYin ? "240, 235, 226" : "33, 30, 27";
 
       if (!prefersReduced) {
@@ -322,7 +322,7 @@ function BrandForecastAstrolabe3D({
           dragRef.current.active = false;
         }}
       />
-      <div className="pointer-events-none absolute bottom-1 inset-x-0 text-center text-[11.5px] font-mono text-[var(--text-muted)]">
+      <div className="pointer-events-none absolute bottom-1 inset-x-0 text-center text-[11px] font-mono text-[var(--text-muted)]">
         拖曳旋轉 3D 活盤晶體
       </div>
     </div>
@@ -334,7 +334,7 @@ const TAB_TITLES: Record<UnifiedLabTab, string> = {
   pulse: "02 · 每日驗證",
   checkup: "03 · 準度校準",
   explore: "04 · 路線模擬",
-  theory: "活盤原理",
+  theory: "NS-CM v2.0 演算法白皮書",
   landing: "活盤實驗室功能總覽",
 };
 
@@ -366,17 +366,17 @@ export function LivingChart3DObservatoryHero({
     return (
       <section
         aria-label="活盤預測精準度狀態列"
-        className="relative z-10 rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card)] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2"
+        className="relative z-10 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2"
       >
         <div className="flex flex-wrap items-center gap-2 min-w-0">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--accent-brand)]/35 bg-[var(--accent-brand-bg)] px-2.5 py-0.5 text-[11.5px] font-semibold text-[var(--accent-brand)]">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--accent-brand)]/35 bg-[var(--accent-brand-bg)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--accent-brand)]">
             <Orbit className="h-3 w-3" />
             <span>{TAB_TITLES[activeTab]}</span>
           </span>
           <span className="text-xs font-serif-editorial font-bold text-[var(--text-main)] truncate">
             {archetypeHeadline}
           </span>
-          <span className="text-[11.5px] font-mono text-[var(--text-muted)] hidden sm:inline">
+          <span className="text-[11px] font-mono text-[var(--text-muted)] hidden sm:inline">
             · 準度 <strong className="text-[var(--text-main)]">{effectivePrecision}%</strong>
             {precisionGainPct > 0 ? ` (+${precisionGainPct}%)` : ""} · 實測 {checkinCount} 天 · 心理 {answeredPsychCount}/{totalPsychCount} 題
           </span>
@@ -385,7 +385,7 @@ export function LivingChart3DObservatoryHero({
         <button
           type="button"
           onClick={() => onSelectTab("radar")}
-          className="inline-flex items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] hover:border-[var(--accent-brand)] px-3 py-1 text-[11.5px] font-semibold text-[var(--text-main)] transition-colors cursor-pointer shrink-0"
+          className="inline-flex items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] hover:border-[var(--accent-brand)] px-3 py-1 text-[11px] font-semibold text-[var(--text-main)] transition-colors cursor-pointer shrink-0"
         >
           <span>返回 01 · 3D 預測</span>
           <ArrowRight className="h-3 w-3 text-[var(--accent-brand)]" />
@@ -402,8 +402,8 @@ export function LivingChart3DObservatoryHero({
 
   return (
     <section
-      aria-label="活盤預測"
-      className="relative z-10 overflow-hidden rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card)] px-4 py-4 sm:px-6 sm:py-5"
+      aria-label="活盤預測引擎指揮台"
+      className="relative z-10 overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)] px-4 py-4 sm:px-6 sm:py-5"
     >
       <div className="lab-holo-beam absolute inset-x-0 top-0 pointer-events-none" aria-hidden="true" />
 
@@ -411,11 +411,11 @@ export function LivingChart3DObservatoryHero({
         {/* Left: Calm Editorial Identity + Live Telemetry + Single Focused CTA */}
         <div className="lg:col-span-8 space-y-3.5">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--accent-brand)]/35 bg-[var(--accent-brand-bg)] px-2.5 py-0.5 text-[11.5px] font-mono uppercase tracking-[0.14em] text-[var(--accent-brand)] font-semibold">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--accent-brand)]/35 bg-[var(--accent-brand-bg)] px-2.5 py-0.5 text-[11px] font-mono uppercase tracking-[0.14em] text-[var(--accent-brand)] font-semibold">
               <Orbit className="h-3 w-3" />
               GENSHU LIVING-CHART LAB
             </span>
-            <span className="inline-flex items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] px-2.5 py-0.5 text-[11.5px] font-medium text-[var(--text-secondary)]">
+            <span className="inline-flex items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-secondary)]">
               <Sparkles className="h-3 w-3 text-[var(--accent-gold)]" />
               {statusLabel}
             </span>
@@ -432,26 +432,26 @@ export function LivingChart3DObservatoryHero({
 
           {/* 3-Metric Live Telemetry Strip */}
           <div className="grid grid-cols-3 gap-2 max-w-xl">
-            <div className="rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] px-3 py-2">
-              <div className="text-[11.5px] text-[var(--text-muted)]">模型實測準度</div>
+            <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] px-3 py-2">
+              <div className="text-[10.5px] text-[var(--text-muted)]">模型實測準度</div>
               <div className="font-mono text-sm sm:text-base font-bold text-[var(--accent-brand)] mt-0.5 tabular-nums">
                 {effectivePrecision}%
                 {precisionGainPct > 0 && (
-                  <span className="text-[11.5px] text-[var(--accent-gold)] ml-1">+{precisionGainPct}%</span>
+                  <span className="text-[11px] text-[var(--accent-gold)] ml-1">+{precisionGainPct}%</span>
                 )}
               </div>
             </div>
-            <div className="rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] px-3 py-2">
-              <div className="text-[11.5px] text-[var(--text-muted)]">累積實測驗證</div>
+            <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] px-3 py-2">
+              <div className="text-[10.5px] text-[var(--text-muted)]">累積實測驗證</div>
               <div className="font-mono text-sm sm:text-base font-bold text-[var(--text-main)] mt-0.5 tabular-nums">
-                {checkinCount} <span className="text-[11.5px] font-normal text-[var(--text-muted)]">天</span>
+                {checkinCount} <span className="text-[11px] font-normal text-[var(--text-muted)]">天</span>
               </div>
             </div>
-            <div className="rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] px-3 py-2">
-              <div className="text-[11.5px] text-[var(--text-muted)]">心理校準進度</div>
+            <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] px-3 py-2">
+              <div className="text-[10.5px] text-[var(--text-muted)]">心理校準進度</div>
               <div className="font-mono text-sm sm:text-base font-bold text-[var(--text-main)] mt-0.5 tabular-nums">
                 {answeredPsychCount}
-                <span className="text-[11.5px] font-normal text-[var(--text-muted)]">/{totalPsychCount} 題</span>
+                <span className="text-[11px] font-normal text-[var(--text-muted)]">/{totalPsychCount} 題</span>
               </div>
             </div>
           </div>
@@ -464,7 +464,7 @@ export function LivingChart3DObservatoryHero({
                 setLocalPulse((p) => p + 1);
                 nextRecommendation.action();
               }}
-              className="btn-imperial inline-flex items-center gap-1.5 rounded-[3px] px-4 py-2 text-xs font-semibold cursor-pointer"
+              className="btn-imperial inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold cursor-pointer"
             >
               <Compass className="h-3.5 w-3.5" />
               <span>{nextRecommendation.label}</span>
@@ -474,7 +474,7 @@ export function LivingChart3DObservatoryHero({
               <button
                 type="button"
                 onClick={onOpenOnboarding}
-                className="inline-flex items-center gap-1.5 rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] hover:border-[var(--accent-brand)] px-3.5 py-2 text-xs font-medium text-[var(--text-main)] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] hover:border-[var(--accent-brand)] px-3.5 py-2 text-xs font-medium text-[var(--text-main)] transition-colors cursor-pointer"
               >
                 <span>2 分鐘新手導引</span>
               </button>
@@ -483,7 +483,7 @@ export function LivingChart3DObservatoryHero({
         </div>
 
         {/* Right: Compact Interactive 3D Astrolabe Orb */}
-        <div className="lg:col-span-4 rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] px-2 py-1">
+        <div className="lg:col-span-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] px-2 py-1">
           <BrandForecastAstrolabe3D
             priorVector={priorVector}
             posteriorVector={posteriorVector}

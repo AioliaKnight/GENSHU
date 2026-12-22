@@ -241,7 +241,7 @@ export function BronzeCoinCastRitual({
     lines.length >= 6 ? "六爻已成" : `第 ${lines.length + 1} 搖 · ${YAO_POSITIONS[lines.length]}`;
 
   return (
-    <div className="rounded-[3px] surface-elevated border border-[var(--border-subtle)] p-3.5 sm:p-4 space-y-3.5">
+    <div className="rounded-xl surface-elevated border border-[var(--border-subtle)] p-3.5 sm:p-4 space-y-3.5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <span className="seal-stamp seal-stamp-hanko text-[11.5px]">銅錢</span>
@@ -257,7 +257,7 @@ export function BronzeCoinCastRitual({
           <button
             type="button"
             onClick={handleReset}
-            className="text-[11.5px] text-[var(--text-muted)] hover:text-[var(--text-main)] inline-flex items-center gap-1 cursor-pointer transition-colors"
+            className="text-[11px] text-[var(--text-muted)] hover:text-[var(--text-main)] inline-flex items-center gap-1 cursor-pointer transition-colors"
           >
             <RotateCcw className="w-3 h-3" />
             <span>重置卦台</span>
@@ -267,7 +267,7 @@ export function BronzeCoinCastRitual({
 
       <div className="grid grid-cols-1 sm:grid-cols-12 gap-3.5 items-center">
         {/* Left 7 cols: Tactile Bronze Coin Bowl + Bagua Resonance Astrolabe */}
-        <div className="sm:col-span-7 flex flex-col items-center gap-3 rounded-[3px] bg-[var(--bg-card)]/85 border border-[var(--border-subtle)] p-4">
+        <div className="sm:col-span-7 flex flex-col items-center gap-3 rounded-xl bg-[var(--bg-card)]/85 border border-[var(--border-subtle)] p-4">
           <div className="flex items-center justify-center gap-3 sm:gap-4 py-1">
             <GenshuMascotScene
               scene={
@@ -297,7 +297,7 @@ export function BronzeCoinCastRitual({
               disabled={spinning || autoCasting || loading}
               whileTap={prefersReduced ? undefined : { scale: 0.96 }}
               onClick={handleSingleToss}
-              className="flex-1 min-w-[140px] py-2 px-3.5 rounded-[4px] btn-imperial text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-55"
+              className="flex-1 min-w-[140px] py-2 px-3.5 rounded-lg btn-imperial text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-55"
             >
               <Hand className="w-3.5 h-3.5" />
               <span>
@@ -312,7 +312,7 @@ export function BronzeCoinCastRitual({
               disabled={spinning || autoCasting || loading}
               whileTap={prefersReduced ? undefined : { scale: 0.96 }}
               onClick={handleAutoSequence}
-              className="py-2 px-3 rounded-[4px] surface-elevated border border-[var(--border-strong)] hover:border-[var(--accent-gold)] text-xs font-semibold text-[var(--text-main)] inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-55 transition-colors"
+              className="py-2 px-3 rounded-lg surface-elevated border border-[var(--border-strong)] hover:border-[var(--accent-gold)] text-xs font-semibold text-[var(--text-main)] inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-55 transition-colors"
             >
               <Sparkles className="w-3.5 h-3.5 tone-gold" />
               <span>{autoCasting ? "連搖成卦中…" : "靜心六次連搖"}</span>
@@ -321,7 +321,7 @@ export function BronzeCoinCastRitual({
         </div>
 
         {/* Right 5 cols: Live Bottom-to-Top Ink Hexagram Canvas */}
-        <div className="sm:col-span-5 rounded-[3px] bg-[var(--bg-card)]/70 border border-[var(--border-subtle)] p-3.5 space-y-2">
+        <div className="sm:col-span-5 rounded-xl bg-[var(--bg-card)]/70 border border-[var(--border-subtle)] p-3.5 space-y-2">
           <div className="flex items-center justify-between text-xs font-mono text-[var(--text-muted)]">
             <span>即時畫卦（由初至上）</span>
             <span className="inline-flex items-center gap-1">

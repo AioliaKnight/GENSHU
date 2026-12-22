@@ -123,7 +123,7 @@ export function IchingHexagramQueryBar({
   };
 
   return (
-    <div className="surface-card rounded-[3px] p-3 sm:p-4 border border-[var(--border-subtle)] space-y-2.5">
+    <div className="surface-card rounded-xl p-3 sm:p-4 border border-[var(--border-subtle)] space-y-2.5">
       {/* Row 1: Full-Width iOS-Safe Search Input (16px on mobile) + Section Filter */}
       <div className="flex flex-col sm:flex-row sm:items-center gap-2">
         <div className="relative flex-1 min-w-0">
@@ -133,7 +133,7 @@ export function IchingHexagramQueryBar({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="搜卦名、卦號、384 爻辭（潛龍）或六爻（797686）"
-            className="w-full pl-9 pr-20 py-2.5 rounded-[3px] mingli-field text-base sm:text-[13px]"
+            className="w-full pl-9 pr-20 py-2.5 rounded-xl mingli-field text-base sm:text-[13px]"
           />
           <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1">
             <span className="text-xs font-mono px-1.5 py-0.5 rounded-md surface-elevated text-[var(--text-muted)]">
@@ -152,7 +152,7 @@ export function IchingHexagramQueryBar({
           </div>
         </div>
 
-        <div className="inline-flex p-0.5 rounded-[4px] segmented-track gap-0.5 text-[11.5px] shrink-0 self-start sm:self-auto">
+        <div className="inline-flex p-0.5 rounded-lg segmented-track gap-0.5 text-[11px] shrink-0 self-start sm:self-auto">
           {(["all", "上經", "下經"] as const).map((sec) => (
             <button
               key={sec}
@@ -175,7 +175,7 @@ export function IchingHexagramQueryBar({
         <button
           type="button"
           onClick={() => setFinderMode(finderMode === "compass" ? "none" : "compass")}
-          className={`shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-[4px] border font-bold cursor-pointer transition-colors ${
+          className={`shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border font-bold cursor-pointer transition-colors ${
             finderMode === "compass"
               ? "btn-imperial border-transparent"
               : "bg-[var(--accent-gold-bg)] border-[var(--accent-gold)]/70 tone-gold hover:border-[var(--accent-gold)]"
@@ -211,7 +211,7 @@ export function IchingHexagramQueryBar({
               key={item.mode}
               type="button"
               onClick={() => setFinderMode(isOpen ? "none" : item.mode)}
-              className={`shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-[4px] border font-semibold cursor-pointer transition-colors ${
+              className={`shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border font-semibold cursor-pointer transition-colors ${
                 isOpen || item.activeCount > 0
                   ? "bg-[var(--accent-brand-bg)] border-[var(--accent-brand)] text-[var(--accent-brand)]"
                   : "surface-elevated border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--accent-gold)] hover:text-[var(--text-main)]"
@@ -232,7 +232,7 @@ export function IchingHexagramQueryBar({
           <button
             type="button"
             onClick={resetFilters}
-            className="shrink-0 px-2.5 py-1.5 rounded-[4px] pill-cinnabar text-[11.5px] font-semibold cursor-pointer"
+            className="shrink-0 px-2.5 py-1.5 rounded-lg pill-cinnabar text-[11px] font-semibold cursor-pointer"
           >
             重設
           </button>
@@ -243,7 +243,7 @@ export function IchingHexagramQueryBar({
         <button
           type="button"
           onClick={() => onOpenCoinModal("coins")}
-          className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-[4px] pill-gold font-bold cursor-pointer hover:opacity-90"
+          className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg pill-gold font-bold cursor-pointer hover:opacity-90"
         >
           <Coins className="w-3.5 h-3.5" />
           三錢起卦
@@ -251,7 +251,7 @@ export function IchingHexagramQueryBar({
         <button
           type="button"
           onClick={onOpenTenWingsModal}
-          className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-[4px] surface-elevated border border-[var(--border-soft)] hover:border-[var(--accent-gold)] font-semibold cursor-pointer"
+          className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg surface-elevated border border-[var(--border-soft)] hover:border-[var(--accent-gold)] font-semibold cursor-pointer"
         >
           <BookOpen className="w-3.5 h-3.5 tone-gold" />
           十翼通讀
@@ -259,7 +259,7 @@ export function IchingHexagramQueryBar({
         <button
           type="button"
           onClick={() => onOpenCoinModal("zhuxi")}
-          className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-[4px] surface-elevated border border-[var(--border-soft)] hover:border-[var(--accent-gold)] font-semibold cursor-pointer"
+          className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg surface-elevated border border-[var(--border-soft)] hover:border-[var(--accent-gold)] font-semibold cursor-pointer"
         >
           <HelpCircle className="w-3.5 h-3.5 tone-gold" />
           變爻斷法
@@ -293,7 +293,7 @@ export function IchingHexagramQueryBar({
       )}
 
       {parsedTextSixLines && (
-        <div className="flex items-center gap-2 text-[11.5px]">
+        <div className="flex items-center gap-2 text-[11px]">
           <span className="pill-jade text-xs px-2 py-0.5 font-mono font-bold">
             已辨識六爻：{parsedTextSixLines.join("")}（初→上）
           </span>
@@ -324,7 +324,7 @@ export function IchingHexagramQueryBar({
               <span className="text-xs font-bold text-[var(--text-main)]">
                 兩步直覺組卦：點上卦 → 點下卦，下方詳解即時切換
               </span>
-              <div className="inline-flex p-0.5 rounded-[4px] segmented-track gap-0.5 text-xs">
+              <div className="inline-flex p-0.5 rounded-lg segmented-track gap-0.5 text-xs">
                 <button
                   type="button"
                   onClick={() => setArrangement("xiantian")}
@@ -351,7 +351,7 @@ export function IchingHexagramQueryBar({
               <button
                 type="button"
                 onClick={() => setInlineCompassTarget("upper")}
-                className={`flex-1 min-w-[115px] px-3 py-2 rounded-[3px] border text-left cursor-pointer transition-all ${
+                className={`flex-1 min-w-[115px] px-3 py-2 rounded-xl border text-left cursor-pointer transition-all ${
                   inlineCompassTarget === "upper"
                     ? "bg-[var(--accent-gold-bg)] border-[var(--accent-gold)] ring-1 ring-[var(--accent-gold)]/40"
                     : "surface-elevated border-[var(--border-subtle)] hover:border-[var(--accent-gold)]"
@@ -368,7 +368,7 @@ export function IchingHexagramQueryBar({
               <button
                 type="button"
                 onClick={onCompassSwap}
-                className="p-2 rounded-[3px] surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] tone-gold cursor-pointer shrink-0"
+                className="p-2 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] tone-gold cursor-pointer shrink-0"
                 title="上下互換"
                 aria-label="上下互換"
               >
@@ -378,7 +378,7 @@ export function IchingHexagramQueryBar({
               <button
                 type="button"
                 onClick={() => setInlineCompassTarget("lower")}
-                className={`flex-1 min-w-[115px] px-3 py-2 rounded-[3px] border text-left cursor-pointer transition-all ${
+                className={`flex-1 min-w-[115px] px-3 py-2 rounded-xl border text-left cursor-pointer transition-all ${
                   inlineCompassTarget === "lower"
                     ? "bg-[var(--accent-jade-bg)] border-[var(--accent-jade)] ring-1 ring-[var(--accent-jade)]/40"
                     : "surface-elevated border-[var(--border-subtle)] hover:border-[var(--accent-jade)]"
@@ -409,7 +409,7 @@ export function IchingHexagramQueryBar({
                     type="button"
                     onClick={() => handleInlineCompassPick(t.key)}
                     title={`設為${inlineCompassTarget === "upper" ? "上" : "下"}卦 → ${previewHex.name}`}
-                    className={`min-h-[38px] rounded-[4px] border text-[11.5px] font-bold flex items-center justify-center gap-0.5 cursor-pointer transition-colors active:scale-[0.97] ${
+                    className={`min-h-[38px] rounded-lg border text-[11.5px] font-bold flex items-center justify-center gap-0.5 cursor-pointer transition-colors active:scale-[0.97] ${
                       isTargetCurrent
                         ? inlineCompassTarget === "upper"
                           ? "btn-imperial border-transparent"
@@ -424,7 +424,7 @@ export function IchingHexagramQueryBar({
               })}
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11.5px]">
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px]">
               <span className="text-[var(--text-secondary)]">
                 目前本卦：
                 <strong className="font-serif-editorial text-[var(--text-main)]">
@@ -469,7 +469,7 @@ export function IchingHexagramQueryBar({
                   onClick={() =>
                     setUpperQuickFilter(upperQuickFilter === t.key ? "all" : t.key)
                   }
-                  className={`min-h-[36px] px-1.5 py-1 rounded-[4px] font-bold cursor-pointer border transition-colors ${
+                  className={`min-h-[36px] px-1.5 py-1 rounded-lg font-bold cursor-pointer border transition-colors ${
                     upperQuickFilter === t.key
                       ? "btn-imperial border-transparent"
                       : "surface-elevated border-transparent text-[var(--text-main)] hover:border-[var(--accent-gold)]"
@@ -522,7 +522,7 @@ export function IchingHexagramQueryBar({
                   onClick={() =>
                     setLowerQuickFilter(lowerQuickFilter === t.key ? "all" : t.key)
                   }
-                  className={`min-h-[36px] px-1.5 py-1 rounded-[4px] font-bold cursor-pointer border transition-colors ${
+                  className={`min-h-[36px] px-1.5 py-1 rounded-lg font-bold cursor-pointer border transition-colors ${
                     lowerQuickFilter === t.key
                       ? "pill-jade border-[var(--accent-jade)]"
                       : "surface-elevated border-transparent text-[var(--text-main)] hover:border-[var(--accent-gold)]"
@@ -542,7 +542,7 @@ export function IchingHexagramQueryBar({
       {/* Drawer 3: 6-Line Binary Pattern Finder */}
       {finderMode === "sixline" && (
         <div className="pt-2.5 border-t border-[var(--border-subtle)]/80 space-y-2.5">
-          <div className="flex flex-wrap items-center justify-between gap-2 text-[11.5px]">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
             <span className="text-[var(--text-muted)]">
               點按各爻切換「陽／陰／不限」篩選
             </span>
@@ -596,7 +596,7 @@ export function IchingHexagramQueryBar({
                       prev.map((v, i) => (i === idx ? nextSlot : v))
                     )
                   }
-                  className={`min-h-[44px] rounded-[3px] border p-1.5 flex flex-col items-center justify-center gap-0.5 cursor-pointer transition-colors ${
+                  className={`min-h-[44px] rounded-xl border p-1.5 flex flex-col items-center justify-center gap-0.5 cursor-pointer transition-colors ${
                     slot === "1"
                       ? "bg-[var(--accent-gold-bg)] border-[var(--accent-gold)] tone-gold"
                       : slot === "0"

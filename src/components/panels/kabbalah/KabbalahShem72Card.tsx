@@ -20,7 +20,7 @@ export function KabbalahShem72Card({
   const gematria = useMemo(() => calculateMultiGematria(queryText), [queryText]);
 
   return (
-    <section className="surface-card rounded-[3px] p-4 sm:p-6 space-y-5">
+    <section className="surface-card rounded-2xl p-4 sm:p-6 space-y-5">
       {/* 1. Natal Shem HaMephorash 72 Guardian Name */}
       <div className="space-y-3">
         <div className="flex items-start justify-between gap-2 flex-wrap">
@@ -30,7 +30,7 @@ export function KabbalahShem72Card({
               <h3 className="font-serif-editorial font-bold text-base sm:text-lg text-[var(--text-main)]">
                 本命 72 聖名守護位（Shem HaMephorash）
               </h3>
-              <span className="px-2.5 py-0.5 rounded-full pill-gold text-[11.5px] font-bold">
+              <span className="px-2.5 py-0.5 rounded-full pill-gold text-[11px] font-bold">
                 第 {shem.index} 位 · {shem.sephirah}
               </span>
             </div>
@@ -40,9 +40,9 @@ export function KabbalahShem72Card({
           </div>
         </div>
 
-        <div className="rounded-[3px] p-4 surface-elevated border border-[var(--accent-gold)]/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="rounded-xl p-4 surface-elevated border border-[var(--accent-gold)]/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-4">
-            <div className="w-16 h-16 rounded-[3px] surface-card border border-[var(--accent-gold)]/50 flex items-center justify-center font-serif-editorial text-2xl font-bold tone-gold shrink-0">
+            <div className="w-16 h-16 rounded-2xl surface-card border border-[var(--accent-gold)]/50 flex items-center justify-center font-serif-editorial text-2xl font-bold tone-gold shrink-0">
               {shem.hebrew}
             </div>
             <div className="space-y-1">
@@ -73,30 +73,30 @@ export function KabbalahShem72Card({
             value={queryText}
             onChange={(e) => setQueryText(e.target.value)}
             placeholder="輸入英文名、中文名或希伯來字詞進行數秘共振解碼"
-            className="mingli-field flex-1 min-h-[42px] px-3 py-2 rounded-[3px] text-xs sm:text-sm"
+            className="mingli-field flex-1 min-h-[42px] px-3 py-2 rounded-xl text-xs sm:text-sm"
           />
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
-          <div className="rounded-[3px] p-3 surface-elevated border border-[var(--border-subtle)]">
+          <div className="rounded-xl p-3 surface-elevated border border-[var(--border-subtle)]">
             <div className="text-xs text-[var(--text-muted)]">序數總值 / 希伯來值</div>
             <div className="font-mono font-bold text-base tone-gold mt-0.5">
               {gematria.hebrewStandard > 0 ? gematria.hebrewStandard : gematria.englishOrdinal}
             </div>
           </div>
-          <div className="rounded-[3px] p-3 surface-elevated border border-[var(--border-subtle)]">
+          <div className="rounded-xl p-3 surface-elevated border border-[var(--border-subtle)]">
             <div className="text-xs text-[var(--text-muted)]">畢氏縮減靈數</div>
             <div className="font-mono font-bold text-base tone-jade mt-0.5">
               {gematria.pythagoreanReduced}
             </div>
           </div>
-          <div className="rounded-[3px] p-3 surface-elevated border border-[var(--border-subtle)]">
+          <div className="rounded-xl p-3 surface-elevated border border-[var(--border-subtle)]">
             <div className="text-xs text-[var(--text-muted)]">共振生命之樹原質</div>
             <div className="font-serif-editorial font-bold text-xs tone-indigo mt-1">
               {gematria.sephirahName}
             </div>
           </div>
-          <div className="rounded-[3px] p-3 surface-elevated border border-[var(--border-subtle)]">
+          <div className="rounded-xl p-3 surface-elevated border border-[var(--border-subtle)]">
             <div className="text-xs text-[var(--text-muted)]">共振塔羅大阿爾克那</div>
             <div className="font-serif-editorial font-bold text-xs tone-cinnabar mt-1">
               {gematria.majorArcanaIndex}. {gematria.majorArcanaName}

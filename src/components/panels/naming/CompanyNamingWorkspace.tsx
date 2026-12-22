@@ -217,13 +217,13 @@ export function CompanyNamingWorkspace({
   return (
     <div className="space-y-5">
       {/* 1. Company Input & Industry Calibration */}
-      <section className="surface-card rounded-[3px] p-4 sm:p-5 space-y-4">
+      <section className="surface-card rounded-xl p-4 sm:p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h4 className="font-serif-editorial font-bold text-sm sm:text-base flex items-center gap-2">
             <Building2 className="w-4 h-4 tone-gold" />
             公司／品牌商號設定與即時診斷
           </h4>
-          <span className="text-[11.5px] text-[var(--text-muted)]">
+          <span className="text-[11px] text-[var(--text-muted)]">
             自動分離商號核心與公司後綴・同步核對 81 商業數理與產業五行
           </span>
         </div>
@@ -233,15 +233,15 @@ export function CompanyNamingWorkspace({
           <div className="md:col-span-5 space-y-1.5">
             <label
               htmlFor="company-industry-select"
-              className="block text-[11.5px] font-semibold text-[var(--text-muted)]"
+              className="block text-[11px] font-semibold text-[var(--text-muted)]"
             >
-              所屬產業（16 大產業五行對照）
+              所屬產業（16 大產業五行自動對照）
             </label>
             <select
               id="company-industry-select"
               value={industryId}
               onChange={(e) => handleIndustryChange(e.target.value)}
-              className="w-full min-h-[42px] px-3 py-2 rounded-[4px] surface-elevated border border-[var(--border-subtle)] focus:border-[var(--accent-brand)] focus:outline-none text-xs sm:text-sm text-[var(--text-main)]"
+              className="w-full min-h-[42px] px-3 py-2 rounded-lg surface-elevated border border-[var(--border-subtle)] focus:border-[var(--accent-brand)] focus:outline-none text-xs sm:text-sm text-[var(--text-main)]"
             >
               {COMPANY_INDUSTRY_WUXING_DB.map((ind) => (
                 <option key={ind.id} value={ind.id}>
@@ -255,9 +255,9 @@ export function CompanyNamingWorkspace({
           <div className="md:col-span-4 space-y-1.5">
             <label
               htmlFor="company-core-input"
-              className="block text-[11.5px] font-semibold text-[var(--text-muted)]"
+              className="block text-[11px] font-semibold text-[var(--text-muted)]"
             >
-              商號名稱（簡繁體皆可）
+              商號名稱（可輸入簡繁體或完整公司全銜）
             </label>
             <input
               id="company-core-input"
@@ -265,7 +265,7 @@ export function CompanyNamingWorkspace({
               value={companyInput}
               onChange={(e) => setCompanyInput(e.target.value)}
               placeholder="例如：玄樞、青嵐設計"
-              className="w-full min-h-[42px] px-3 py-2 rounded-[4px] surface-elevated border border-[var(--border-subtle)] focus:border-[var(--accent-brand)] focus:outline-none text-xs sm:text-sm font-semibold text-[var(--text-main)]"
+              className="w-full min-h-[42px] px-3 py-2 rounded-lg surface-elevated border border-[var(--border-subtle)] focus:border-[var(--accent-brand)] focus:outline-none text-xs sm:text-sm font-semibold text-[var(--text-main)]"
             />
           </div>
 
@@ -273,7 +273,7 @@ export function CompanyNamingWorkspace({
           <div className="md:col-span-3 space-y-1.5">
             <label
               htmlFor="company-suffix-select"
-              className="block text-[11.5px] font-semibold text-[var(--text-muted)]"
+              className="block text-[11px] font-semibold text-[var(--text-muted)]"
             >
               組織型態後綴
             </label>
@@ -281,7 +281,7 @@ export function CompanyNamingWorkspace({
               id="company-suffix-select"
               value={suffix}
               onChange={(e) => setSuffix(e.target.value)}
-              className="w-full min-h-[42px] px-3 py-2 rounded-[4px] surface-elevated border border-[var(--border-subtle)] focus:border-[var(--accent-brand)] focus:outline-none text-xs sm:text-sm text-[var(--text-main)]"
+              className="w-full min-h-[42px] px-3 py-2 rounded-lg surface-elevated border border-[var(--border-subtle)] focus:border-[var(--accent-brand)] focus:outline-none text-xs sm:text-sm text-[var(--text-main)]"
             >
               {COMPANY_SUFFIX_OPTIONS.map((opt) => (
                 <option key={opt || "none"} value={opt}>
@@ -297,16 +297,16 @@ export function CompanyNamingWorkspace({
           <div className="flex flex-wrap items-center gap-2 text-xs">
             <span className="text-[var(--text-muted)]">產業五行：</span>
             <span
-              className={`px-2 py-0.5 rounded-md font-bold text-[11.5px] ${EL_GLAZE_CLASS[selectedIndustry.primaryElement]}`}
+              className={`px-2 py-0.5 rounded-md font-bold text-[11px] ${EL_GLAZE_CLASS[selectedIndustry.primaryElement]}`}
             >
               主行・{selectedIndustry.primaryElement}
             </span>
             <span
-              className={`px-2 py-0.5 rounded-md font-bold text-[11.5px] ${EL_GLAZE_CLASS[selectedIndustry.secondaryElement]}`}
+              className={`px-2 py-0.5 rounded-md font-bold text-[11px] ${EL_GLAZE_CLASS[selectedIndustry.secondaryElement]}`}
             >
               輔行・{selectedIndustry.secondaryElement}
             </span>
-            <span className="text-[11.5px] text-[var(--text-muted)] hidden sm:inline">
+            <span className="text-[11px] text-[var(--text-muted)] hidden sm:inline">
               {selectedIndustry.desc}
             </span>
           </div>
@@ -329,15 +329,15 @@ export function CompanyNamingWorkspace({
       </section>
 
       {/* 2. Live 4-Dimension Commercial Diagnostic Report */}
-      <section className="antique-frame rounded-[3px] p-4 sm:p-6 space-y-5">
+      <section className="antique-frame rounded-2xl p-4 sm:p-6 space-y-5">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-1.5 min-w-0">
             <div className="flex flex-wrap items-center gap-2">
               <span className="seal-stamp seal-stamp-hanko text-[11.5px]">商號診斷</span>
-              <span className={`text-[11.5px] font-bold px-2.5 py-0.5 rounded-full ${getScorePillClass(analysis.totalScore)}`}>
+              <span className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full ${getScorePillClass(analysis.totalScore)}`}>
                 {analysis.grade}
               </span>
-              <span className={`text-[11.5px] font-bold px-2.5 py-0.5 rounded-full ${getLuckPillClass(analysis.coreNum81.luck)}`}>
+              <span className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full ${getLuckPillClass(analysis.coreNum81.luck)}`}>
                 商號 {analysis.coreStrokes} 畫 · {analysis.coreNum81.title}
                 {analysis.isWealthStar ? "（財旺特吉）" : ""}
               </span>
@@ -360,7 +360,7 @@ export function CompanyNamingWorkspace({
             <button
               type="button"
               onClick={handleSaveAnalysis}
-              className="min-h-[40px] px-3.5 py-2 rounded-[3px] btn-imperial text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+              className="min-h-[40px] px-3.5 py-2 rounded-xl btn-imperial text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
             >
               {justSavedId === `${analysis.fullName}:${analysis.industry.id}` ? (
                 <>
@@ -387,9 +387,9 @@ export function CompanyNamingWorkspace({
           ].map((dim) => (
             <div
               key={dim.label}
-              className="rounded-[3px] surface-card border border-[var(--border-subtle)] p-3 space-y-1.5"
+              className="rounded-xl surface-card border border-[var(--border-subtle)] p-3 space-y-1.5"
             >
-              <div className="flex items-center justify-between gap-1 text-[11.5px]">
+              <div className="flex items-center justify-between gap-1 text-[11px]">
                 <span className="text-[var(--text-muted)] truncate">{dim.label}</span>
                 <span className="font-mono font-bold text-[var(--text-main)] tabular-nums">
                   {dim.val}
@@ -407,12 +407,12 @@ export function CompanyNamingWorkspace({
 
         {/* Per-Character Kangxi Breakdown + Full Title Numerology */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5">
-          <div className="lg:col-span-7 rounded-[3px] surface-card border border-[var(--border-subtle)] p-3.5 space-y-2.5">
+          <div className="lg:col-span-7 rounded-xl surface-card border border-[var(--border-subtle)] p-3.5 space-y-2.5">
             <div className="flex items-center justify-between text-xs">
               <span className="font-serif-editorial font-bold text-[var(--text-main)]">
                 商號核心逐字康熙拆解
               </span>
-              <span className="text-[11.5px] font-mono text-[var(--text-muted)]">
+              <span className="text-[11px] font-mono text-[var(--text-muted)]">
                 實查 {analysis.verifiedCount}/{analysis.chars.length} 字 · 平均 {analysis.avgStrokes} 畫
               </span>
             </div>
@@ -420,7 +420,7 @@ export function CompanyNamingWorkspace({
               {analysis.chars.map((c, idx) => (
                 <div
                   key={`${c.char}-${idx}`}
-                  className="rounded-[4px] surface-elevated border border-[var(--border-subtle)] p-2.5 text-center space-y-1"
+                  className="rounded-lg surface-elevated border border-[var(--border-subtle)] p-2.5 text-center space-y-1"
                 >
                   <div className="font-serif-editorial text-xl font-bold text-[var(--text-main)]">
                     {c.char}
@@ -445,37 +445,37 @@ export function CompanyNamingWorkspace({
             </div>
           </div>
 
-          <div className="lg:col-span-5 rounded-[3px] surface-card border border-[var(--border-subtle)] p-3.5 space-y-2.5">
+          <div className="lg:col-span-5 rounded-xl surface-card border border-[var(--border-subtle)] p-3.5 space-y-2.5">
             <div className="font-serif-editorial font-bold text-xs text-[var(--text-main)] flex items-center gap-1.5">
               <Compass className="w-3.5 h-3.5 tone-gold" />
               雙重 81 數理總格檢核
             </div>
             <div className="space-y-2 text-xs">
-              <div className="rounded-[4px] surface-elevated px-3 py-2 flex items-center justify-between gap-2">
+              <div className="rounded-lg surface-elevated px-3 py-2 flex items-center justify-between gap-2">
                 <div>
                   <div className="font-semibold text-[var(--text-main)]">
                     商號核心（{analysis.coreName}）
                   </div>
-                  <div className="text-[11.5px] text-[var(--text-muted)]">
+                  <div className="text-[11px] text-[var(--text-muted)]">
                     {analysis.coreStrokes} 畫 · {analysis.coreNum81.title}
                   </div>
                 </div>
-                <span className={`text-[11.5px] font-bold px-2 py-0.5 rounded-full shrink-0 ${getLuckPillClass(analysis.coreNum81.luck)}`}>
+                <span className={`text-[11px] font-bold px-2 py-0.5 rounded-full shrink-0 ${getLuckPillClass(analysis.coreNum81.luck)}`}>
                   {analysis.coreNum81.luck}
                 </span>
               </div>
 
               {analysis.suffix && (
-                <div className="rounded-[4px] surface-elevated px-3 py-2 flex items-center justify-between gap-2">
+                <div className="rounded-lg surface-elevated px-3 py-2 flex items-center justify-between gap-2">
                   <div>
                     <div className="font-semibold text-[var(--text-main)]">
                       註冊全銜（含{analysis.suffix}）
                     </div>
-                    <div className="text-[11.5px] text-[var(--text-muted)]">
+                    <div className="text-[11px] text-[var(--text-muted)]">
                       {analysis.fullStrokes} 畫 · {analysis.fullNum81.title}
                     </div>
                   </div>
-                  <span className={`text-[11.5px] font-bold px-2 py-0.5 rounded-full shrink-0 ${getLuckPillClass(analysis.fullNum81.luck)}`}>
+                  <span className={`text-[11px] font-bold px-2 py-0.5 rounded-full shrink-0 ${getLuckPillClass(analysis.fullNum81.luck)}`}>
                     {analysis.fullNum81.luck}
                   </span>
                 </div>
@@ -487,7 +487,7 @@ export function CompanyNamingWorkspace({
         {/* Strengths & Actionable Suggestions */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           {analysis.strengths.length > 0 && (
-            <div className="rounded-[3px] reading-well border border-[var(--border-subtle)] p-3.5 space-y-1.5">
+            <div className="rounded-xl reading-well border border-[var(--border-subtle)] p-3.5 space-y-1.5">
               <div className="text-xs font-bold tone-jade flex items-center gap-1.5">
                 <CheckCircle2 className="w-3.5 h-3.5" />
                 商號優勢亮點
@@ -501,7 +501,7 @@ export function CompanyNamingWorkspace({
           )}
 
           {analysis.suggestions.length > 0 && (
-            <div className="rounded-[3px] reading-well border border-[var(--border-subtle)] p-3.5 space-y-1.5">
+            <div className="rounded-xl reading-well border border-[var(--border-subtle)] p-3.5 space-y-1.5">
               <div className="text-xs font-bold tone-gold flex items-center gap-1.5">
                 <Lightbulb className="w-3.5 h-3.5" />
                 進階優化建議
@@ -517,14 +517,14 @@ export function CompanyNamingWorkspace({
       </section>
 
       {/* 3. Smart Company Name Batch Generator */}
-      <section className="surface-card rounded-[3px] p-4 sm:p-5 space-y-4">
+      <section className="surface-card rounded-xl p-4 sm:p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h4 className="font-serif-editorial font-bold text-sm sm:text-base flex items-center gap-2">
               <Sparkles className="w-4 h-4 tone-brand" />
               智慧商號靈感產生器（81 商業吉數 × 五行相生篩選）
             </h4>
-            <p className="text-[11.5px] text-[var(--text-muted)] mt-0.5">
+            <p className="text-[11px] text-[var(--text-muted)] mt-0.5">
               自動依「{selectedIndustry.label}」五行與品牌氣質組合高分商號，點選即可帶入深度診斷
             </p>
           </div>
@@ -532,7 +532,7 @@ export function CompanyNamingWorkspace({
           <button
             type="button"
             onClick={() => setBatchSeed((s) => s + 1)}
-            className="min-h-[38px] px-3.5 py-1.5 rounded-[3px] btn-imperial text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer shrink-0"
+            className="min-h-[38px] px-3.5 py-1.5 rounded-xl btn-imperial text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer shrink-0"
           >
             <Dices className="w-3.5 h-3.5" />
             換一批商號靈感
@@ -545,7 +545,7 @@ export function CompanyNamingWorkspace({
             <button
               type="button"
               onClick={() => setBrandStyle("all")}
-              className={`px-2.5 py-1 rounded-[4px] text-xs font-semibold cursor-pointer border transition-colors ${
+              className={`px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer border transition-colors ${
                 brandStyle === "all"
                   ? "bg-[var(--accent-brand-bg)] border-[var(--accent-brand)] tone-brand"
                   : "surface-elevated border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -559,7 +559,7 @@ export function CompanyNamingWorkspace({
                 type="button"
                 onClick={() => setBrandStyle(st.key)}
                 title={st.desc}
-                className={`px-2.5 py-1 rounded-[4px] text-xs font-semibold cursor-pointer border transition-colors ${
+                className={`px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer border transition-colors ${
                   brandStyle === st.key
                     ? "bg-[var(--accent-brand-bg)] border-[var(--accent-brand)] tone-brand"
                     : "surface-elevated border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -570,7 +570,7 @@ export function CompanyNamingWorkspace({
             ))}
           </div>
 
-          <div className="flex items-center gap-1 rounded-[4px] surface-elevated p-0.5 border border-[var(--border-subtle)]">
+          <div className="flex items-center gap-1 rounded-lg surface-elevated p-0.5 border border-[var(--border-subtle)]">
             {([2, 3, 4] as const).map((len) => (
               <button
                 key={len}
@@ -594,7 +594,7 @@ export function CompanyNamingWorkspace({
             onChange={(e) => setFixedChar(e.target.value)}
             placeholder="必含指定字（選填）"
             aria-label="必含指定字"
-            className="w-36 px-2.5 py-1.5 rounded-[4px] surface-elevated border border-[var(--border-subtle)] focus:border-[var(--accent-brand)] focus:outline-none text-xs text-[var(--text-main)]"
+            className="w-36 px-2.5 py-1.5 rounded-lg surface-elevated border border-[var(--border-subtle)] focus:border-[var(--accent-brand)] focus:outline-none text-xs text-[var(--text-main)]"
           />
         </div>
 
@@ -606,7 +606,7 @@ export function CompanyNamingWorkspace({
             return (
               <div
                 key={item.coreName}
-                className="rounded-[3px] surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)]/60 p-3.5 flex flex-col justify-between gap-3 transition-colors"
+                className="rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)]/60 p-3.5 flex flex-col justify-between gap-3 transition-colors"
               >
                 <div className="space-y-2">
                   <div className="flex items-start justify-between gap-2">
@@ -619,7 +619,7 @@ export function CompanyNamingWorkspace({
                           </span>
                         )}
                       </div>
-                      <div className="text-[11.5px] text-[var(--text-muted)] mt-0.5 truncate">
+                      <div className="text-[11px] text-[var(--text-muted)] mt-0.5 truncate">
                         {item.meaning}
                       </div>
                     </div>
@@ -647,14 +647,14 @@ export function CompanyNamingWorkspace({
                   <button
                     type="button"
                     onClick={() => setCompanyInput(item.coreName)}
-                    className="flex-1 py-1.5 px-2.5 rounded-[4px] surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] text-xs font-semibold text-[var(--text-main)] cursor-pointer transition-colors"
+                    className="flex-1 py-1.5 px-2.5 rounded-lg surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] text-xs font-semibold text-[var(--text-main)] cursor-pointer transition-colors"
                   >
                     帶入診斷
                   </button>
                   <button
                     type="button"
                     onClick={() => handleSaveSuggestion(item)}
-                    className={`py-1.5 px-2.5 rounded-[4px] text-xs font-semibold inline-flex items-center gap-1 cursor-pointer border transition-colors ${
+                    className={`py-1.5 px-2.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1 cursor-pointer border transition-colors ${
                       isSaved
                         ? "bg-[var(--accent-brand-bg)] border-[var(--accent-brand)]/40 tone-brand"
                         : "surface-card border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-[var(--text-secondary)]"
@@ -672,7 +672,7 @@ export function CompanyNamingWorkspace({
 
       {/* 4. Saved Company Candidates PK Shortlist */}
       {rankedSaved.length > 0 && (
-        <section className="surface-card rounded-[3px] p-4 sm:p-5 space-y-3">
+        <section className="surface-card rounded-xl p-4 sm:p-5 space-y-3">
           <div className="flex items-center justify-between gap-2">
             <h4 className="font-serif-editorial font-bold text-sm sm:text-base flex items-center gap-2">
               <Award className="w-4 h-4 tone-gold" />
@@ -681,7 +681,7 @@ export function CompanyNamingWorkspace({
             <button
               type="button"
               onClick={() => persistSavedList([])}
-              className="text-[11.5px] text-[var(--text-muted)] hover:text-[var(--accent-cinnabar)] cursor-pointer"
+              className="text-[11px] text-[var(--text-muted)] hover:text-[var(--accent-cinnabar)] cursor-pointer"
             >
               清空清單
             </button>
@@ -691,7 +691,7 @@ export function CompanyNamingWorkspace({
             {rankedSaved.map((c, idx) => (
               <div
                 key={c.id}
-                className="rounded-[3px] surface-elevated border border-[var(--border-subtle)] p-3 flex items-center justify-between gap-2.5"
+                className="rounded-xl surface-elevated border border-[var(--border-subtle)] p-3 flex items-center justify-between gap-2.5"
               >
                 <button
                   type="button"
@@ -720,7 +720,7 @@ export function CompanyNamingWorkspace({
                     type="button"
                     onClick={() => persistSavedList(savedList.filter((x) => x.id !== c.id))}
                     aria-label={`移除 ${c.fullName}`}
-                    className="w-7 h-7 rounded-[4px] inline-flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--accent-cinnabar)] cursor-pointer"
+                    className="w-7 h-7 rounded-lg inline-flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--accent-cinnabar)] cursor-pointer"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>

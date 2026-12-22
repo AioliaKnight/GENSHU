@@ -79,7 +79,7 @@ export function HumanDesignGatesMatrix({
   };
 
   return (
-    <div className="surface-card rounded-[3px] p-4 sm:p-5 space-y-4">
+    <div className="surface-card rounded-xl p-4 sm:p-5 space-y-4">
       {/* Header & Filter Bar */}
       <div className="flex flex-wrap items-center justify-between gap-2.5">
         <div className="space-y-0.5">
@@ -87,12 +87,12 @@ export function HumanDesignGatesMatrix({
             <Sparkles className="w-4 h-4 tone-gold" />
             紅黑 26 星閘門明細（共 {uniqueActiveCount} 個不重複啟動閘門）
           </h4>
-          <p className="text-[11.5px] text-[var(--text-muted)]">
+          <p className="text-[11px] text-[var(--text-muted)]">
             點擊任一行星閘門即可展開《周易》卦象、爻線解讀與基因天命光譜，並同步聚焦上方人體圖。
           </p>
         </div>
 
-        <div className="inline-flex p-0.5 rounded-[4px] segmented-track text-xs flex-wrap">
+        <div className="inline-flex p-0.5 rounded-lg segmented-track text-xs flex-wrap">
           {(
             [
               ["all", "全部 26 星"],
@@ -121,7 +121,7 @@ export function HumanDesignGatesMatrix({
       {insp && (
         <div
           key={`gate-${selectedGate}`}
-          className="surface-elevated rounded-[3px] p-4 border border-[var(--accent-gold)]/55 space-y-3 text-xs animate-scroll-reveal"
+          className="surface-elevated rounded-xl p-4 border border-[var(--accent-gold)]/55 space-y-3 text-xs animate-scroll-reveal"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <strong className="font-serif-editorial text-sm sm:text-[15px] tone-cinnabar">
@@ -146,11 +146,11 @@ export function HumanDesignGatesMatrix({
               {insp.activations.map((act, i) => (
                 <div
                   key={`${act.side}-${act.planet}-${i}`}
-                  className="surface-card rounded-[4px] px-3 py-2 border border-[var(--border-subtle)] space-y-0.5"
+                  className="surface-card rounded-lg px-3 py-2 border border-[var(--border-subtle)] space-y-0.5"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-1.5">
                     <span
-                      className={`font-bold text-[11.5px] ${
+                      className={`font-bold text-[11px] ${
                         act.side === "設計紅星" ? "tone-cinnabar" : "tone-gold"
                       }`}
                     >
@@ -160,7 +160,7 @@ export function HumanDesignGatesMatrix({
                       {act.lineTitle}
                     </span>
                   </div>
-                  <p className="text-[11.5px] leading-relaxed text-[var(--text-secondary)]">
+                  <p className="text-[11px] leading-relaxed text-[var(--text-secondary)]">
                     {act.linePlainGuide}
                   </p>
                 </div>
@@ -169,11 +169,11 @@ export function HumanDesignGatesMatrix({
           )}
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <div className="rounded-[4px] px-3 py-2 pill-jade leading-relaxed">
+            <div className="rounded-lg px-3 py-2 pill-jade leading-relaxed">
               <strong>高頻天賦：</strong>
               {insp.gift}
             </div>
-            <div className="rounded-[4px] px-3 py-2 pill-cinnabar leading-relaxed">
+            <div className="rounded-lg px-3 py-2 pill-cinnabar leading-relaxed">
               <strong>低頻提醒：</strong>
               {insp.shadow}
             </div>
@@ -187,7 +187,7 @@ export function HumanDesignGatesMatrix({
                 return (
                   <div
                     key={ch.channelId}
-                    className="rounded-[4px] px-3 py-2 surface-card border border-[var(--border-subtle)] text-[11.5px] leading-relaxed space-y-1"
+                    className="rounded-lg px-3 py-2 surface-card border border-[var(--border-subtle)] text-[11px] leading-relaxed space-y-1"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-1.5">
                       <button
@@ -216,7 +216,7 @@ export function HumanDesignGatesMatrix({
           )}
 
           {insp.geneKey && (
-            <div className="rounded-[4px] px-3 py-2 surface-card border border-[var(--border-subtle)] space-y-1 text-[11.5px]">
+            <div className="rounded-lg px-3 py-2 surface-card border border-[var(--border-subtle)] space-y-1 text-[11px]">
               <div className="flex flex-wrap items-center gap-1.5 font-serif-editorial font-bold">
                 <span className="text-[var(--text-muted)] font-sans text-xs">基因天命光譜：</span>
                 <span className="tone-cinnabar">{insp.geneKey.shadowZh.split("（")[0]}</span>
@@ -262,7 +262,7 @@ export function HumanDesignGatesMatrix({
                   key={`d-${a.planet}`}
                   type="button"
                   onClick={() => handleClickGate(a.gate)}
-                  className={`rounded-[4px] px-2.5 py-2 text-left cursor-pointer border transition-all active:scale-[0.98] space-y-0.5 ${
+                  className={`rounded-lg px-2.5 py-2 text-left cursor-pointer border transition-all active:scale-[0.98] space-y-0.5 ${
                     !visible ? "opacity-30" : ""
                   } ${
                     isSel
@@ -271,7 +271,7 @@ export function HumanDesignGatesMatrix({
                   }`}
                 >
                   <div className="flex items-center justify-between gap-1.5">
-                    <span className="text-[var(--text-muted)] text-[11.5px] font-medium">
+                    <span className="text-[var(--text-muted)] text-[11px] font-medium">
                       {a.symbol} {a.planet}
                     </span>
                     <span className="font-mono font-bold tone-cinnabar">
@@ -313,7 +313,7 @@ export function HumanDesignGatesMatrix({
                   key={`p-${a.planet}`}
                   type="button"
                   onClick={() => handleClickGate(a.gate)}
-                  className={`rounded-[4px] px-2.5 py-2 text-left cursor-pointer border transition-all active:scale-[0.98] space-y-0.5 ${
+                  className={`rounded-lg px-2.5 py-2 text-left cursor-pointer border transition-all active:scale-[0.98] space-y-0.5 ${
                     !visible ? "opacity-30" : ""
                   } ${
                     isSel
@@ -322,7 +322,7 @@ export function HumanDesignGatesMatrix({
                   }`}
                 >
                   <div className="flex items-center justify-between gap-1.5">
-                    <span className="text-[var(--text-muted)] text-[11.5px] font-medium">
+                    <span className="text-[var(--text-muted)] text-[11px] font-medium">
                       {a.symbol} {a.planet}
                     </span>
                     <span className="font-mono font-bold tone-gold">
