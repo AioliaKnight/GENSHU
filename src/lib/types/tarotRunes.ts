@@ -67,7 +67,14 @@ export interface TarotPictorialPairLink {
     detail: string;
     tone: "synergy" | "tension" | "neutral";
   };
+  polarityPattern?: "upright_upright" | "upright_reversed" | "reversed_upright" | "reversed_reversed";
+  polarityBadge?: string;
   polarityShift?: string;
+  reversalDynamics?: string;
+  supportModulation?: {
+    level: "全效助力" | "轉折解凍" | "折損緩衝" | "內耗警示" | "中性校準";
+    summary: string;
+  };
   practicalTakeaway: string;
 }
 
@@ -292,6 +299,8 @@ export interface TarotDignityPath {
   leftRelation: string;
   rightRelation: string;
   dignityLevel: "極強尊貴（雙側友善）" | "尊貴助力（單側護持）" | "張力平衡（友善與敵對並存）" | "弱勢受制（雙側敵對削弱）" | "中性專注（同象或中性）";
+  effectiveSupportGrade?: "順流放大" | "外援解凍" | "助力受折" | "內外夾壓" | "中性自持";
+  reversalModifierNote?: string;
   plainInsight: string;
 }
 

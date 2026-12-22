@@ -134,11 +134,29 @@ export function TarotReadingTabs({
                     >
                       <div className="flex items-center justify-between gap-2 flex-wrap">
                         <span className="font-bold text-[var(--text-main)]">{path.pathName}</span>
-                        <span className={`text-[11.5px] px-2 py-0.5 rounded-full font-bold ${lvlClass}`}>
-                          {path.dignityLevel}
-                        </span>
+                        <div className="flex items-center gap-1.5 flex-wrap">
+                          <span className={`text-[11.5px] px-2 py-0.5 rounded-full font-bold ${lvlClass}`}>
+                            {path.dignityLevel}
+                          </span>
+                          {path.effectiveSupportGrade && (
+                            <span
+                              className={`text-[11.5px] px-2 py-0.5 rounded-full font-medium ${
+                                path.effectiveSupportGrade === "順流放大" ||
+                                path.effectiveSupportGrade === "外援解凍"
+                                  ? "pill-jade"
+                                  : path.effectiveSupportGrade === "內外夾壓"
+                                  ? "pill-cinnabar"
+                                  : path.effectiveSupportGrade === "助力受折"
+                                  ? "pill-gold"
+                                  : "pill-indigo"
+                              }`}
+                            >
+                              實效助力：{path.effectiveSupportGrade}
+                            </span>
+                          )}
+                        </div>
                       </div>
-                      <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+                      <div className="flex flex-wrap items-center gap-1.5 text-xs">
                         <span className="px-2 py-0.5 rounded surface-card text-[var(--text-muted)]">
                           護衛：{path.leftLabel}
                         </span>
@@ -154,6 +172,12 @@ export function TarotReadingTabs({
                       <div className="text-xs tone-gold font-semibold">
                         左側關係：{path.leftRelation} ｜ 右側關係：{path.rightRelation}
                       </div>
+                      {path.reversalModifierNote && (
+                        <div className="rounded-[3px] px-2.5 py-1.5 surface-card border-l-2 border-[var(--accent-cinnabar)] text-xs text-[var(--text-secondary)] leading-relaxed">
+                          <strong className="tone-cinnabar">逆位折算校準：</strong>
+                          {path.reversalModifierNote}
+                        </div>
+                      )}
                       <p className="text-xs leading-relaxed text-[var(--text-main)]/92">
                         {path.plainInsight}
                       </p>

@@ -397,40 +397,143 @@ function evaluateGoldenDawnTriad(
   const isFriendly = (d: TarotCardRelation["dignity"]) => d === "相生助力" || d === "同象強化";
   const isHostile = (d: TarotCardRelation["dignity"]) => d === "相克張力";
 
+  const leftFriendly = isFriendly(leftDig.dignity);
+  const rightFriendly = isFriendly(rightDig.dignity);
+  const leftHostile = isHostile(leftDig.dignity);
+  const rightHostile = isHostile(rightDig.dignity);
+
+  const pickT = (salt: string, list: readonly string[]) => {
+    const key = `${left.cardId}:${left.isReversed}|${principal.cardId}:${principal.isReversed}|${right.cardId}:${right.isReversed}|${salt}`;
+    return list[fnv1a32(key) % list.length];
+  };
+
+  const tag = (c: DrawnTarotCard) => `${c.name}（${c.element}・${c.isReversed ? "逆" : "正"}）`;
+  const friendlyFlankers = [
+    ...(leftFriendly ? [left] : []),
+    ...(rightFriendly ? [right] : []),
+  ];
+  const uprightFriendlyCount = friendlyFlankers.filter((c) => !c.isReversed).length;
+  const reversedFriendlyCount = friendlyFlankers.filter((c) => c.isReversed).length;
+  const revFlankCount = (left.isReversed ? 1 : 0) + (right.isReversed ? 1 : 0);
+
   let dignityLevel: TarotDignityPath["dignityLevel"] = "中性專注（同象或中性）";
+  let effectiveSupportGrade: TarotDignityPath["effectiveSupportGrade"] = "中性自持";
+  let reversalModifierNote: string | undefined;
   let plainInsight = "";
 
-  if (isFriendly(leftDig.dignity) && isFriendly(rightDig.dignity)) {
+  if (leftFriendly && rightFriendly) {
     dignityLevel = "極強尊貴（雙側友善）";
-    plainInsight = `古典黃金黎明判定【主牌 ${principal.name}（${principal.element}）】獲左右兩側【${left.name}（${left.element}）】與【${right.name}（${right.element}）】雙重友善護持（Well-Dignified），能量極度流暢且顯化力道放大！`;
-  } else if (isHostile(leftDig.dignity) && isHostile(rightDig.dignity)) {
+    if (!principal.isReversed && reversedFriendlyCount === 0) {
+      effectiveSupportGrade = "順流放大";
+      plainInsight = pickT("strong-uu", [
+        `古典黃金黎明判定【主牌 ${tag(principal)}】獲左右正位【${tag(left)}】與【${tag(right)}】雙重友善護持（Well-Dignified），順風助力無折損，顯化力道直接放大。`,
+        `三張皆正且元素雙側相助：【${tag(left)}】與【${tag(right)}】把能量集中灌注給主牌【${principal.name}】，現在是最省力的推進窗口。`,
+      ]);
+    } else if (principal.isReversed && uprightFriendlyCount > 0) {
+      effectiveSupportGrade = "外援解凍";
+      reversalModifierNote = `主牌【${principal.name}】雖處逆位（${principal.reversalLens || "能量內縮"}），但護衛側保有 ${uprightFriendlyCount} 張正位友善牌——形成「外援解凍」格局，阻力屬於可借勢疏通型。`;
+      plainInsight = pickT("strong-rev-p", [
+        `元素底盤屬雙側友善護持，雖主牌【${tag(principal)}】目前逆位受阻，但兩側【${tag(left)}】與【${tag(right)}】替它鋪出安全網——主動向外界借力或換個切入點，很快就能解凍翻正。`,
+        `【主牌 ${tag(principal)}】雖暫時卡在內縮階段，好在左右元素完全友善護持，只要願意接住周邊提供的「${friendlyFlankers.find((c) => !c.isReversed)?.keywords[0] || left.keywords[0]}」支援，局面不會陷入死胡同。`,
+      ]);
+    } else if (!principal.isReversed && reversedFriendlyCount > 0) {
+      effectiveSupportGrade = "助力受折";
+      reversalModifierNote = `元素雖為雙側友善，但護衛牌有 ${reversedFriendlyCount} 張呈逆位——代表潛在助力確實存在，但交付會延後或需主動開口喚醒。`;
+      plainInsight = pickT("strong-rev-f", [
+        `【主牌 ${tag(principal)}】站在雙側友善位置，但護衛牌出現逆位（${friendlyFlankers.filter((c) => c.isReversed).map((c) => c.name).join("、")}），代表這份助力屬於「延遲到帳或沉睡資源」，別被動苦等，主動敲門協調就能接上線。`,
+        `元素氣流本屬大好，只因護衛側逆位讓外援步調變慢；穩住主牌【${principal.name}】的節奏並主動追進度，仍能收下大部分紅利。`,
+      ]);
+    } else {
+      effectiveSupportGrade = "內外夾壓";
+      reversalModifierNote = "三張皆呈逆位：原本雙側友善的元素放大效應暫轉為「內部蓄壓與拖延」，須先停下自檢才能重啟順流。";
+      plainInsight = pickT("strong-all-rev", [
+        `三張元素雖屬友善，卻同時落入逆位——顯示【主牌 ${tag(principal)}】與兩側資源全都處在觀望、延遲或自我懷疑中，先解除一處卡點，整條友善通道才會重新點亮。`,
+        `雙側友善遇上全逆位，屬於「滿手好牌卻還沒出牌」的悶局；縮小第一步門檻、先動起來就會迅速解鎖。`,
+      ]);
+    }
+  } else if (leftHostile && rightHostile) {
     dignityLevel = "弱勢受制（雙側敵對削弱）";
-    plainInsight = `古典黃金黎明判定【主牌 ${principal.name}（${principal.element}）】受兩側【${left.name}（${left.element}）】與【${right.name}（${right.element}）】雙重敵對削弱（Ill-Dignified），即使主牌本身是正位也會感到推不動或內耗加倍，須先拆解兩側阻力。`;
-  } else if (
-    (isFriendly(leftDig.dignity) && isHostile(rightDig.dignity)) ||
-    (isHostile(leftDig.dignity) && isFriendly(rightDig.dignity))
-  ) {
+    effectiveSupportGrade = "內外夾壓";
+    if (principal.isReversed || revFlankCount > 0) {
+      reversalModifierNote = principal.isReversed
+        ? `主牌【${principal.name}】逆位再疊加兩側元素相克，內耗與外阻雙重放大，強烈建議先止損收斂、切忌硬衝。`
+        : `敵對護衛牌夾帶逆位，代表阻力偏向暗中摩擦、延遲或資訊不透明，正面硬撞不如先摸清暗礁。`;
+    }
+    plainInsight = pickT("weak", [
+      `古典黃金黎明判定【主牌 ${tag(principal)}】受兩側【${tag(left)}】與【${tag(right)}】雙重敵對削弱（Ill-Dignified）${principal.isReversed ? "，加上主牌本身逆位，內外壓力倍增" : "，即使主牌正位也會感到推不動"}，務必先拆解兩側阻力再行動。`,
+      `兩側元素同時與主牌【${tag(principal)}】相克，代表推進環境阻力偏高；現階段以防守保本、逐一化解摩擦為主，不宜貿然加碼。`,
+    ]);
+  } else if ((leftFriendly && rightHostile) || (leftHostile && rightFriendly)) {
     dignityLevel = "張力平衡（友善與敵對並存）";
-    const supporter = isFriendly(leftDig.dignity) ? left : right;
-    const blocker = isHostile(leftDig.dignity) ? left : right;
-    plainInsight = `主牌【${principal.name}（${principal.element}）】一側獲【${supporter.name}（${supporter.element}）】相助、另一側遇【${blocker.name}（${blocker.element}）】相克，形成拉鋸平衡——善用「${supporter.keywords[0]}」去緩衝「${blocker.keywords[0]}」的摩擦。`;
-  } else if (isFriendly(leftDig.dignity) || isFriendly(rightDig.dignity)) {
+    const supporter = leftFriendly ? left : right;
+    const blocker = leftHostile ? left : right;
+    if (supporter.isReversed) {
+      effectiveSupportGrade = principal.isReversed ? "內外夾壓" : "助力受折";
+      reversalModifierNote = `友善側【${supporter.name}】呈逆位使護持力道打折，而相克側【${blocker.name}】的張力仍在，須先喚醒支援端再面對阻力。`;
+      plainInsight = pickT("bal-rev-sup", [
+        `主牌【${tag(principal)}】雖有一側【${tag(supporter)}】元素友善，但因支援牌逆位而力道偏弱，對面又遇【${tag(blocker)}】相克——先主動修補「${supporter.keywords[0]}」後盾，才撐得住「${blocker.keywords[0]}」的考驗。`,
+        `友善與敵對並存且支援端逆位：現階段阻力比助力更有感，別單打獨鬥，先把沉睡的【${supporter.name}】優勢喚醒。`,
+      ]);
+    } else if (principal.isReversed) {
+      effectiveSupportGrade = "外援解凍";
+      reversalModifierNote = `主牌【${principal.name}】逆位夾在阻助之間，正位友善牌【${supporter.name}】就是唯一破口。`;
+      plainInsight = pickT("bal-rev-p", [
+        `主牌【${tag(principal)}】逆位承受【${tag(blocker)}】拉扯，幸好正位【${tag(supporter)}】從另一側穩住氣流——緊抓「${supporter.keywords[0]}」這根槓桿，就能慢慢化解卡關。`,
+        `一助一阻之間，正位【${supporter.name}】替逆位主牌打開喘息空間；先借力穩陣，再處理【${blocker.name}】的摩擦。`,
+      ]);
+    } else {
+      effectiveSupportGrade = "中性自持";
+      plainInsight = pickT("bal-u", [
+        `主牌【${tag(principal)}】一側獲正位【${tag(supporter)}】相助、另一側遇【${tag(blocker)}】相克，形成拉鋸平衡——善用「${supporter.keywords[0]}」去緩衝「${blocker.keywords[0]}」的摩擦。`,
+        `助推與牽制力道相當：一邊是【${supporter.name}】的順風，一邊是【${blocker.name}】的門檻，懂得「借長補短」就能穩穩過關。`,
+      ]);
+    }
+  } else if (leftFriendly || rightFriendly) {
     dignityLevel = "尊貴助力（單側護持）";
-    const supporter = isFriendly(leftDig.dignity) ? left : right;
-    plainInsight = `主牌【${principal.name}（${principal.element}）】獲得【${supporter.name}（${supporter.element}）】友善強化，另一側呈中性不干擾，整體氣流順暢有利穩步推進。`;
+    const supporter = leftFriendly ? left : right;
+    if (!principal.isReversed && !supporter.isReversed) {
+      effectiveSupportGrade = "順流放大";
+      plainInsight = pickT("one-uu", [
+        `主牌【${tag(principal)}】獲得正位【${tag(supporter)}】單側友善強化，另一側呈中性不干擾，整體氣流順暢有利穩步推進。`,
+        `單側正位護持到位：【${supporter.name}】替主牌【${principal.name}】補上最缺的一股${supporter.element}象推力，照節奏落地即可見效。`,
+      ]);
+    } else if (principal.isReversed && !supporter.isReversed) {
+      effectiveSupportGrade = "外援解凍";
+      reversalModifierNote = `主牌【${principal.name}】雖逆位，但正位友善牌【${supporter.name}】提供明確外部支撐，能協助主牌由內縮轉回運作。`;
+      plainInsight = pickT("one-rev-p", [
+        `主牌【${tag(principal)}】目前處於逆位蓄勢或卡點，但正位【${tag(supporter)}】從旁注入友善${supporter.element}象助力——把重心先借道「${supporter.keywords[0]}」切入，就能帶動主牌解凍。`,
+        `【${supporter.name}正位】是這條路徑的關鍵貴人牌：即便主牌【${principal.name}】逆位偏慢，只要願意借力合作就能逐步化開阻力。`,
+      ]);
+    } else {
+      effectiveSupportGrade = principal.isReversed ? "內外夾壓" : "助力受折";
+      reversalModifierNote = `單側友善牌【${supporter.name}】呈逆位，支援力道會延遲或偏向內在潛能，須主動調度才發揮得出來。`;
+      plainInsight = pickT("one-rev-s", [
+        `【${tag(supporter)}】與主牌【${tag(principal)}】元素雖友善，卻因逆位使助力卡在半路或未被善用；主動重新啟動「${supporter.keywords[0]}」，這份加分才會真正落地。`,
+        `單側助力處於「待機狀態」：資源並未消失，只是被【${supporter.name}逆位】的遲疑或保守蓋住，主動開口整合即可重新接通。`,
+      ]);
+    }
   } else {
     dignityLevel = "中性專注（同象或中性）";
-    plainInsight = `主牌【${principal.name}（${principal.element}）】與兩側呈中性對話（${leftDig.label.split("（")[0]} / ${rightDig.label.split("（")[0]}），能量不受強烈外力扭曲，依主牌本身牌義獨立判讀即可。`;
+    effectiveSupportGrade = principal.isReversed && revFlankCount > 0 ? "助力受折" : "中性自持";
+    if (principal.isReversed) {
+      reversalModifierNote = `兩側元素皆呈中性不干擾，主牌【${principal.name}】的逆位課題全由內部節奏決定，專心自我校準最有效。`;
+    }
+    plainInsight = pickT("neutral", [
+      `主牌【${tag(principal)}】與兩側呈中性對話（${leftDig.label.split("（")[0]} / ${rightDig.label.split("（")[0]}），不受強烈外力扭曲，${principal.isReversed ? "重心放在疏通主牌本身的逆位卡點即可" : "依主牌本身牌義獨立推進即可"}。`,
+      `三張牌元素互不壓制也不過度助燃，意味外部雜訊少、局勢單純，成敗主要取決於你對【${principal.name}】的拿捏。`,
+    ]);
   }
 
   return {
     pathName,
-    leftLabel: `${left.positionLabel}：${left.name}(${left.element})`,
-    principalLabel: `${principal.positionLabel}：${principal.name}(${principal.element})`,
-    rightLabel: `${right.positionLabel}：${right.name}(${right.element})`,
+    leftLabel: `${left.positionLabel}：${left.name}(${left.element}·${left.isReversed ? "逆" : "正"})`,
+    principalLabel: `${principal.positionLabel}：${principal.name}(${principal.element}·${principal.isReversed ? "逆" : "正"})`,
+    rightLabel: `${right.positionLabel}：${right.name}(${right.element}·${right.isReversed ? "逆" : "正"})`,
     leftRelation: leftDig.label,
     rightRelation: rightDig.label,
     dignityLevel,
+    effectiveSupportGrade,
+    reversalModifierNote,
     plainInsight,
   };
 }
@@ -591,13 +694,19 @@ function analyzeCardRelations(
     const cA = idSet.get(combo.a);
     const cB = idSet.get(combo.b);
     if (cA && cB) {
+      const revSuffix =
+        cA.isReversed && cB.isReversed
+          ? "（兩牌皆呈逆位，代表此經典轉折正處於內在蘊釀與抗拒拉鋸期，先鬆開執念才會顯化。）"
+          : cA.isReversed || cB.isReversed
+          ? `（其中【${(cA.isReversed ? cA : cB).name}】逆位，提示這組效應會以較溫和、延遲或內省的方式分階段兌現。）`
+          : "";
       relations.push({
         pairLabel: `${cA.positionLabel} × ${cB.positionLabel}`,
-        cardsLabel: `${cA.name} × ${cB.name}`,
+        cardsLabel: `${cA.name}${cA.isReversed ? "逆" : "正"} × ${cB.name}${cB.isReversed ? "逆" : "正"}`,
         relationType: combo.type,
         basis: "經典名組合（現代／偉特通用）",
         dignity: "結構轉化",
-        insight: combo.meaning,
+        insight: `${combo.meaning}${revSuffix}`,
       });
     }
   }
@@ -630,32 +739,56 @@ function analyzeCardRelations(
 
     if (cur.def.suit === "major" && nxt.def.suit === "major") {
       const diff = nxt.def.number - cur.def.number;
+      const revNote =
+        cur.card.isReversed && nxt.card.isReversed
+          ? "惟兩張大牌同呈逆位，代表這段升級卡在內在心態重校，宜放慢節奏深化消化。"
+          : cur.card.isReversed && !nxt.card.isReversed
+          ? "由逆位轉入正位，象徵原本停滯的人生課題正迎來破繭明朗。"
+          : !cur.card.isReversed && nxt.card.isReversed
+          ? "後牌逆位提醒推進至新階段時切忌躁進，先補齊內在穩定度。"
+          : "";
       relations.push({
         pairLabel: `${cur.card.positionLabel} → ${nxt.card.positionLabel}`,
-        cardsLabel: `${cur.card.name} → ${nxt.card.name}`,
+        cardsLabel: `${cur.card.name}${cur.card.isReversed ? "逆" : "正"} → ${nxt.card.name}${nxt.card.isReversed ? "逆" : "正"}`,
         relationType: diff > 0 ? "遞進" : "轉折",
         basis: `愚人之旅（大牌 ${cur.def.number}→${nxt.def.number}）`,
-        dignity: diff > 0 ? "相生助力" : "結構轉化",
-        insight:
+        dignity:
+          diff > 0 && !(cur.card.isReversed && nxt.card.isReversed)
+            ? "相生助力"
+            : "結構轉化",
+        insight: `${
           diff > 0
             ? `大牌順行推進（${cur.card.name} → ${nxt.card.name}），象徵局勢正往更高階的成長階段演進。`
-            : `大牌逆序回溯（${cur.card.name} → ${nxt.card.name}），提醒先回頭補齊前期尚未解決的底層功課再衝刺。`,
+            : `大牌逆序回溯（${cur.card.name} → ${nxt.card.name}），提醒先回頭補齊前期尚未解決的底層功課再衝刺。`
+        }${revNote}`,
       });
     } else if (cur.def.suit === nxt.def.suit && cur.def.suit !== "major") {
+      const revNote =
+        cur.card.isReversed && nxt.card.isReversed
+          ? "但雙逆位提醒同花色能量正卡在內部消耗，先鬆綁舊習慣再推進。"
+          : cur.card.isReversed && !nxt.card.isReversed
+          ? "且由逆轉正，前段的滯塞正在解除、進入實際落地期。"
+          : !cur.card.isReversed && nxt.card.isReversed
+          ? "惟後牌逆位預告收口階段容易延遲或分心，記得預留緩衝。"
+          : "";
       relations.push({
         pairLabel: `${cur.card.positionLabel} → ${nxt.card.positionLabel}`,
-        cardsLabel: `${cur.card.name} → ${nxt.card.name}`,
+        cardsLabel: `${cur.card.name}${cur.card.isReversed ? "逆" : "正"} → ${nxt.card.name}${nxt.card.isReversed ? "逆" : "正"}`,
         relationType: nxt.def.number > cur.def.number ? "遞進" : "轉折",
         basis: `同花色數字演進（${cur.def.suitLabel} ${cur.def.number}→${nxt.def.number}）`,
-        dignity: nxt.def.number > cur.def.number ? "同象強化" : "結構轉化",
-        insight:
+        dignity:
+          nxt.def.number > cur.def.number && !(cur.card.isReversed && nxt.card.isReversed)
+            ? "同象強化"
+            : "結構轉化",
+        insight: `${
           nxt.def.number > cur.def.number
             ? `同一花色能量由 ${cur.def.number} 推進至 ${nxt.def.number}，脈絡連貫順行；${
                 cur.def.number === 5 || nxt.def.number === 5
                   ? "其中「5 號牌」為必經的壓力測試關卡，跨過即大幅升級。"
                   : "穩定推進即可收割階段成果。"
               }`
-            : `同花色數值由 ${cur.def.number} 回撤至 ${nxt.def.number}，象徵需要先收斂簡化、回到初心打好基本功。`,
+            : `同花色數值由 ${cur.def.number} 回撤至 ${nxt.def.number}，象徵需要先收斂簡化、回到初心打好基本功。`
+        }${revNote}`,
       });
     }
   }
@@ -801,34 +934,59 @@ export function buildClarifierInsight(
   }
 
   const dig = evaluateElementalDignity(targetCard.element, clarifier.element);
+  const tRev = targetCard.isReversed;
+  const cRev = clarifier.isReversed;
+  const targetLabelFull = `${targetCard.name}${tRev ? "（逆位）" : "（正位）"}`;
+
   const relationAction =
     dig.dignity === "相生助力"
-      ? pickC("boost", [
-          `與原牌【${targetCard.name}】形成「${dig.label}」加分互動，代表這條路有實質順風助力，放心聚焦「${kw1}」往外推進。`,
-          `和【${targetCard.name}】彼此相生（${dig.label}），說明只要把「${kw2}」補到位，原本的進展就會明顯加速。`,
-          `對【${targetCard.name}】帶來「${dig.label}」的支撐效果，是明確的加碼訊號——下一步直接從「${kw1}」切入最有效。`,
-        ])
+      ? !tRev && !cRev
+        ? pickC("boost-uu", [
+            `與原牌【${targetLabelFull}】形成「${dig.label}」全效加分互動，代表這條路有實質順風助力，放心聚焦「${kw1}」往外推進。`,
+            `和【${targetLabelFull}】彼此相生（${dig.label}），說明只要把「${kw2}」補到位，原本的進展就會明顯加速。`,
+            `對【${targetLabelFull}】帶來「${dig.label}」的直接支撐，是明確加碼訊號——下一步從「${kw1}」切入最有效。`,
+          ])
+        : tRev && !cRev
+        ? pickC("boost-ru", [
+            `對逆位原牌【${targetLabelFull}】帶來「${dig.label}」外援解凍效應！這張正位補牌正好指出破冰方法——以「${kw1}」主動切入即可鬆開原本卡點。`,
+            `原牌【${targetLabelFull}】雖處內縮卡頓，但補牌正位形成友善相生，代表只要善用「${kw2}」借力，就能把受阻能量帶回正軌。`,
+          ])
+        : !tRev && cRev
+        ? pickC("boost-ur", [
+            `與【${targetLabelFull}】元素本屬相生（${dig.label}），惟補牌呈逆位——代表助力雖在場中卻有延遲或附帶條件，須先針對「${kw1}」做內部校準才接得住。`,
+            `這份「${dig.label}」助力因補牌逆位而先打折：別急著一次到位，先補齊「${kw2}」的細節缺口就能順利兌現。`,
+          ])
+        : pickC("boost-rr", [
+            `與【${targetLabelFull}】雖同具友善元素底色，但雙雙逆位顯示助力目前鎖在內耗與猶豫裡——先放下過度顧慮、從「${kw1}」做一件最小實測來解鎖。`,
+            `雙逆相生屬於「有潛力卻尚未啟動」：先把「${kw2}」的內部阻滯排開，再談外部推進。`,
+          ])
       : dig.dignity === "相克張力"
-      ? pickC("clash", [
-          `與原牌【${targetCard.name}】形成「${dig.label}」拉扯，提醒這條路暗藏代價或衝突——務必先處理「${kw1}」再繼續加碼。`,
-          `和【${targetCard.name}】出現能量摩擦（${dig.label}），代表不能用單一蠻力硬過，須先把「${kw2}」的風險條件談清楚。`,
-          `對【${targetCard.name}】亮起「${dig.label}」警示，點出背後容易被忽略的牽制點——先修正「${kw1}」就能大幅降低耗損。`,
+      ? pickC(`clash-${tRev ? "r" : "u"}${cRev ? "r" : "u"}`, [
+          `與原牌【${targetLabelFull}】形成「${dig.label}」拉扯${tRev || cRev ? "（且夾帶逆位內耗）" : ""}，提醒這條路暗藏代價或衝突——務必先處理「${kw1}」再繼續加碼。`,
+          `和【${targetLabelFull}】出現能量摩擦（${dig.label}），代表不能用單一蠻力硬過，須先把「${kw2}」的風險條件談清楚。`,
+          `對【${targetLabelFull}】亮起「${dig.label}」警示，點出背後容易被忽略的牽制點——先修正「${kw1}」就能大幅降低耗損。`,
         ])
       : dig.dignity === "同象強化"
-      ? pickC("amp", [
-          `與原牌【${targetCard.name}】同屬${clarifier.element}象（${dig.label}），訊號雙倍放大——整件事的核心幾乎完全鎖定在「${kw2}」。`,
-          `和【${targetCard.name}】同頻共振（${dig.label}），代表這個方向的力道非常集中，順著「${kw1}」做深、做透就對了。`,
-          `兩張同象牌疊加（${dig.label}），把原本的重點再畫一次紅線：別再分心旁枝，專注落地「${kw2}」。`,
-        ])
-      : pickC("bridge", [
-          `與原牌【${targetCard.name}】呈中性互補（${dig.label}），建議拿「${kw1}」當過渡橋樑，把原本卡住的局面平順打開。`,
-          `和【${targetCard.name}】形成穩定銜接（${dig.label}），不急著大動作翻盤，先把「${kw2}」這一步踏實走完就會見效。`,
-          `為【${targetCard.name}】補上務實緩衝（${dig.label}）：透過調整「${kw1}」的節奏，就能讓局面從觀望轉為可控。`,
+      ? cRev && tRev
+        ? pickC("amp-rr", [
+            `與【${targetLabelFull}】同屬${clarifier.element}象卻雙雙逆位（${dig.label}），顯示卡點高度集中在同一慣性裡——切忌繼續用舊方法硬推，改從「${kw1}」做減法鬆綁。`,
+            `雙逆同象放大了內在停滯感：與其原地反覆打轉「${kw2}」，不如先換一個維度切入。`,
+          ])
+        : pickC(`amp-${tRev ? "r" : "u"}${cRev ? "r" : "u"}`, [
+            `與原牌【${targetLabelFull}】同屬${clarifier.element}象（${dig.label}），訊號雙倍放大——整件事的核心幾乎完全鎖定在「${kw2}」${tRev && !cRev ? "，且正位補牌正好協助原牌解凍" : ""}。`,
+            `和【${targetLabelFull}】同頻共振（${dig.label}），代表這個方向的力道非常集中，順著「${kw1}」做深、做透就對了。`,
+          ])
+      : pickC(`bridge-${tRev ? "r" : "u"}${cRev ? "r" : "u"}`, [
+          `與原牌【${targetLabelFull}】呈中性互補（${dig.label}），建議拿「${kw1}」當過渡橋樑，把原本卡住的局面平順打開。`,
+          `和【${targetLabelFull}】形成穩定銜接（${dig.label}），不急著大動作翻盤，先把「${kw2}」這一步踏實走完就會見效。`,
         ]);
+
+  const polarityTag =
+    !tRev && !cRev ? "" : tRev && !cRev ? "・逆➔正解凍" : !tRev && cRev ? "・正➔逆緩衝" : "・雙逆校準";
 
   return {
     targetLabel,
-    dignityWithTarget: `元素互動・${dig.label}`,
+    dignityWithTarget: `元素互動・${dig.label}${polarityTag}`,
     clarifierInsight: `針對 ${targetLabel} 補抽【${clarifier.roman}. ${clarifier.name}（${clarifier.isReversed ? "逆位" : "正位"}）】：${relationAction}${clarifier.isReversed && clarifier.remediationKey ? `（逆位修正：${clarifier.remediationKey}）` : ""}`,
   };
 }

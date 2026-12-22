@@ -1863,6 +1863,71 @@ export async function run(ctx) {
       const towerCard = TAROT_78_DECK.find((c) => c.id === "major-16");
       assert.ok(starCard && matchesTarotSearch(starCard, "17"), "Numeric search '17' must match The Star (major-17)");
       assert.ok(towerCard && matchesTarotSearch(towerCard, "高塔"), "Synonym '高塔' must match The Tower (major-16)");
+
+      // Reversal-aware pictorial interaction, support modulation & Book T triad calibration
+      const { buildClarifierInsight } = await import("@/lib/engines/tarotEngine");
+      const doubleRevFireAir = drawTarotSpread({
+        spreadId: "three_time",
+        question: "雙逆火風互動測試",
+        manualCards: [
+          { cardId: "wands-6", isReversed: true },   // Fire reversed (gaze flips right -> left)
+          { cardId: "swords-13", isReversed: true }, // Air reversed (gaze flips right -> left)
+          { cardId: "wands-11", isReversed: true },  // Fire reversed
+        ],
+        drawSource: "physical_deck",
+      });
+      const firstRevLink = doubleRevFireAir.pictorialInteraction?.pairLinks[0];
+      assert.ok(firstRevLink, "Must produce pair link for double-reversed spread");
+      assert.equal(firstRevLink.polarityPattern, "reversed_reversed");
+      assert.equal(firstRevLink.elementalChemistry?.tone, "tension", "Double-reversed Fire+Air must downgrade to tension");
+      assert.equal(firstRevLink.supportModulation?.level, "內耗警示", "Double-reversed pair must warn 內耗警示");
+      assert.ok((firstRevLink.reversalDynamics ?? "").length > 10, "Must provide reversalDynamics for reversed pair");
+      assert.equal(
+        doubleRevFireAir.elementalDignityPaths?.[0]?.effectiveSupportGrade,
+        "內外夾壓",
+        "All-reversed friendly Book T triad must calibrate effectiveSupportGrade to 內外夾壓"
+      );
+
+      const thawTriad = drawTarotSpread({
+        spreadId: "three_time",
+        question: "逆轉正外援解凍測試",
+        manualCards: [
+          { cardId: "cups-5", isReversed: true },    // Water reversed (reversed cups-5 turns toward next card!)
+          { cardId: "pentacles-1", isReversed: false }, // Earth upright (Water+Earth friendly, 逆->正!)
+          { cardId: "cups-2", isReversed: false },   // Water upright
+        ],
+        drawSource: "physical_deck",
+      });
+      const cups5Link = thawTriad.pictorialInteraction?.pairLinks[0];
+      assert.equal(cups5Link?.polarityPattern, "reversed_upright");
+      assert.equal(cups5Link?.supportModulation?.level, "轉折解凍");
+      assert.equal(cups5Link?.itemInteractionBadge, "逆位轉身・直面殘存資源");
+
+      const principalRevRescue = drawTarotSpread({
+        spreadId: "three_time",
+        question: "主牌逆位雙正友善護持測試",
+        manualCards: [
+          { cardId: "wands-1", isReversed: false },
+          { cardId: "swords-1", isReversed: true },
+          { cardId: "wands-6", isReversed: false },
+        ],
+        drawSource: "physical_deck",
+      });
+      const rescuePath = principalRevRescue.elementalDignityPaths?.[0];
+      assert.equal(rescuePath?.effectiveSupportGrade, "外援解凍");
+      assert.ok(rescuePath?.principalLabel.includes("逆"), "Triad label must mark reversed orientation");
+      assert.ok((rescuePath?.reversalModifierNote ?? "").length > 10, "Triad must include reversalModifierNote");
+
+      const clarifierThaw = buildClarifierInsight(
+        principalRevRescue.cards[0], // upright Fire
+        principalRevRescue.cards[1], // reversed Air
+        undefined,
+        "three_time"
+      );
+      assert.ok(
+        clarifierThaw.dignityWithTarget.includes("逆➔正解凍"),
+        "Clarifier insight must flag 逆➔正解凍 when upright friendly clarifier supports reversed target"
+      );
     }
     // --- 01.8 Elder Futhark 24 Runes: strict 24 runes (15 reversible / 9 symmetrical), historical Old Norse purity & engine regressions ---
     {
