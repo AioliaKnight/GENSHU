@@ -157,7 +157,7 @@ export const GENSHU_MASCOT_TRIO: Record<MascotId, MascotCharacterSpec> = {
       shuhe: "嘎咕！全玄樞準時率百分之百的模範幼鶴就是本鶴本人，請給我掌聲！",
       yaoni: "小猊是我最棒的點心搭檔，每次我把松子糖球滾到桌角，牠都會幫忙用鼻子頂回來。",
     },
-    innerVoice: "我每天那麼努力準時報時、催你喝水、提醒你吉時，不是想給你壓力，而是希望你知道：無論這一天多混亂，永遠有一隻小鶴在準時等著你回家。",
+    innerVoice: "我每天那麼努力準時報時、催你喝水、提醒你吉時，只希望你知道：無論這一天多混亂，永遠有一隻小鶴在準時等著你回家。",
     poseSprites: {
       idle: "/mascot/shuhe-sticker-wave.svg",
       happy: "/mascot/shuhe-sticker-happy.svg",
@@ -720,7 +720,7 @@ export const MASCOT_SCENES: Record<MascotSceneId, MascotSceneSpec> = {
     whispers: [
       "開元通寶我已經擦得亮晶晶了，心裡想好一個清楚的問題再搖喔！",
       "記得「一事一占」原則，不要問完不滿意又偷搖第二次啦，我會抓包喔。",
-      "六爻最厲害的不是猜對錯，而是幫你看清真正的阻力卡在哪裡。",
+      "六爻最厲害之處在幫你看清真正的阻力卡在哪裡。",
       "深呼吸把腦中的問題說清楚，越具體，卦象回你的話越直球！",
       "銅錢準備就緒，隨時聽你口令開搖！",
     ],

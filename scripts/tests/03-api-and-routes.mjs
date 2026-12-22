@@ -71,6 +71,8 @@ export async function run(ctx) {
 
       const checkoutSrc = fs.readFileSync("src/app/api/checkout/route.ts", "utf-8");
       assert.equal(/binance_pay|商業演示模式|STRIPE_SECRET_KEY \/ ECPAY/.test(checkoutSrc), false, "Checkout API must not expose crypto providers or raw developer jargon to consumers");
+      assert.ok(checkoutSrc.includes('NEXT_PUBLIC_PAYWALL_MODE === "enforced"') && checkoutSrc.includes("503"), "Checkout API must return 503 in enforced mode until a real gateway session exists (no fake activation)");
+      assert.equal(checkoutSrc.includes("live_gateway_ready"), false, "Checkout API must not report live_gateway_ready without a real checkout session");
 
       assert.equal(fs.existsSync("src/components/panels/FacialBioScanCard.tsx"), false, "Camera/photo FacialBioScanCard must remain removed");
 

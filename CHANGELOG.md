@@ -2,6 +2,12 @@
 
 > Active recent releases (`v12.230`–latest). Older historical releases are preserved in [`docs/archive/CHANGELOG_ARCHIVE.md`](./docs/archive/CHANGELOG_ARCHIVE.md).
 
+## [12.307.0] - 2026-12-22
+### Fixed
+- **付款假啟用防呆**：真實結帳 session 尚未實作，`PAYWALL_MODE=enforced` 一律回 503 維護中，絕不在未扣款時回傳已啟用；新增迴歸測試守護。商業藍圖補付款閉環前置清單。
+- **印卡下載溢出**：底部黃金月文字被 GENSHU 印章蓋住，`fillText` 加 maxWidth，三版印卡實際下載目視驗證完整入框。
+- **架構文件對齊**：ARCHITECTURE 靈獸圖數與雙軌分工同步、模板句修正、占卜儀式隨機例外記入 DEVIATIONS。引擎未動。
+
 ## [12.306.0] - 2026-12-22
 ### Changed
 - **三靈獸雙軌重繪定稿**：每張細節跑掉全面重繪——立繪軌宋窯青瓷潑墨細節（hero/standing，首頁主角預設、品牌頁），Q 版軌平面色塊粗輪廓（貼圖四態＋19 態姿勢，首頁點擊互動、陪伴閣、場景、塔羅伴讀）。識別特徵逐張驗收：玄小狐雙青瓷小角星紋耳渾天儀紅寶嚴格單尾、樞小鶴丹頂羅盤銜卷、窯小猊雲紋圍領（非圍巾）抱空白硃砂印頭頂無環；去背無白暈無殘片無切邊、≥7% 邊距。CIS §6 與靈獸規格書 §2.3 同步。引擎未動。

@@ -48,7 +48,9 @@ export async function POST(request: Request) {
     Boolean(process.env.STRIPE_SECRET_KEY) ||
     Boolean(process.env.ECPAY_MERCHANT_ID);
 
-  if (process.env.NEXT_PUBLIC_PAYWALL_MODE === "enforced" && !hasLiveGateway) {
+  // 真實結帳 session 建立（Stripe/ECPay）尚未實作：enforced 模式一律維護中，
+  // 絕不在未扣款時回傳已啟用，避免假啟用。接通金流時在此建立 session 並回 checkoutUrl。
+  if (process.env.NEXT_PUBLIC_PAYWALL_MODE === "enforced") {
     return apiErrorResponse(
       503,
       "線上結帳服務暫時維護中，請稍後再試或聯絡客服 support@genshu.app。",
@@ -59,7 +61,8 @@ export async function POST(request: Request) {
   // Open-preview activation response (no real charge when paywall is not enforced)
   return NextResponse.json(
     {
-      mode: hasLiveGateway ? "live_gateway_ready" : "open_preview",
+      mode: "open_preview",
+      gatewayConfigured: hasLiveGateway,
       activatedTier: tier,
       billingCycle,
       provider,

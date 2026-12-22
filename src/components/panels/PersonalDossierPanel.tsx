@@ -330,13 +330,14 @@ function generateAntiqueShareCardPng(
   ctx.fillRect(92, 1158, 792, 86);
   ctx.fillStyle = palette.brandTone;
   ctx.font = "bold 21px 'Noto Sans TC', sans-serif";
-  ctx.fillText(`★ ${prof.bestMonthsSummary}`, 116, 1194);
+  ctx.fillText(`★ ${prof.bestMonthsSummary}`, 116, 1194, 744);
   ctx.fillStyle = isCeladon || isObsidian ? "#e8dcc0" : "#82602d";
   ctx.font = "19px 'Noto Sans TC', sans-serif";
   ctx.fillText(
     `開運喜用：${syn.luckyElementsGuide.xiYong.join("、")} ｜ 奇門利方：${data.qimen.auspiciousDirection}`,
     116,
-    1228
+    1228,
+    744
   );
 
   // Lower-right Cinnabar Hanko Chop Seal (玄樞之印)

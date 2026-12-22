@@ -2,7 +2,7 @@
 
 > **文件定位**：面向創辦人戰略決策、策略合作夥伴與早期投資人（Angel / Pre-Seed / Seed）之機構級商業營運、產品架構與募資計畫書  
 <!-- AUTO-SYNC:BIZ-BASELINE:START -->
-> **對應基準**：GENSHU · 玄樞 `v12.306`（`package.json 12.306.0`｜Next.js 16.5.1 × React 19.1.0 × TypeScript 5.8.3 × Tailwind CSS 4.3.5｜**99 座確定性推演引擎**｜**108 座已稽核古典與白話詞庫模組 3415.7 KB / 52,833 行**｜**123 座介面面板元件**｜**108 個公開 SEO/GEO 路由（含 `/tarot-app` 與 78 張塔羅牌典頁） × 18 個 API 端點**｜**`GENSHU | TAROT` 獨立子品牌 App（`/tarot-app`）**｜**Supabase Auth + PostgreSQL RLS 雲端帳號底座**｜**活盤實驗室動態心理校準儀式**）  
+> **對應基準**：GENSHU · 玄樞 `v12.307`（`package.json 12.307.0`｜Next.js 16.5.1 × React 19.1.0 × TypeScript 5.8.3 × Tailwind CSS 4.3.5｜**99 座確定性推演引擎**｜**108 座已稽核古典與白話詞庫模組 3415.7 KB / 52,833 行**｜**123 座介面面板元件**｜**108 個公開 SEO/GEO 路由（含 `/tarot-app` 與 78 張塔羅牌典頁） × 18 個 API 端點**｜**`GENSHU | TAROT` 獨立子品牌 App（`/tarot-app`）**｜**Supabase Auth + PostgreSQL RLS 雲端帳號底座**｜**活盤實驗室動態心理校準儀式**）  
 <!-- AUTO-SYNC:BIZ-BASELINE:END -->
 > **關聯文件**：[全倉文件總索引 (`docs/README.md`)](./README.md) ｜ [品牌口吻與調性準則 (`BRAND_VOICE_AND_TONE.md`)](./BRAND_VOICE_AND_TONE.md) ｜ [品牌識別指南 (`BRAND_CIS.md`)](../BRAND_CIS.md) ｜ [活盤理論與模型架構 (`LIVING_CHART_THEORY_AND_ARCHITECTURE.md`)](./LIVING_CHART_THEORY_AND_ARCHITECTURE.md) ｜ [12 頁募資簡報講稿 (`PITCH_DECK_SCRIPT.md`)](./PITCH_DECK_SCRIPT.md) ｜ [技術架構總覽 (`ARCHITECTURE.md`)](../ARCHITECTURE.md) ｜ [全平台登入・金流・App 落地規劃 (`PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md`)](./PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md)
 
@@ -392,3 +392,14 @@
 10. **Roadmap & 90-Day Proof（多階段藍圖與 90 天衝刺）**：Phase 0→4 四軌清晰路線圖與 90 天收費驗證節奏。
 11. **Financials & Unit Economics（三年財測與三情境敏感度）**：Year 1–3 營收（460 萬 → 2,280 萬 → 6,800 萬）、LTV/CAC 與 Year 2 損平。
 12. **Team & The Ask（團隊與募資需求）**：本輪 NT$800–1,500 萬（18 個月 Runway）、資金用途分配與實機 Demo 邀請。
+
+## 13. 付款閉環前置清單（2026-12-22 查核）
+
+現況：`POST /api/checkout` 僅開放體驗啟用，尚未建立 Stripe/ECPay 真實結帳 session；`POST /api/webhooks/stripe` 已有 HMAC 簽章與重放窗驗證，但尚無履約寫入（訂閱狀態落庫）與事件冪等紀錄。`NEXT_PUBLIC_PAYWALL_MODE=enforced` 時結帳一律回 503 維護中，絕不假啟用（2026-12-22 防呆）。
+
+接通順序（缺一不可）：
+1. Lee 提供營運主體（公司名／統編／登記地址）補入 `src/lib/legal.ts` 與定價頁揭露。
+2. 選定金流（台灣優先藍新／綠界，海外 Stripe），申請商店並設定環境變數（金鑰只進 Vercel 環境，不進 repo）。
+3. checkout 建立真實 session 並回 `checkoutUrl`（前端 PricingModal 已支援跳轉）。
+4. webhook 履約：以事件 id 冪等落庫、更新 entitlements 來源、失敗重試與對帳。
+5. 沙箱全流程驗證（成功／失敗／取消／退款／續訂失敗）後才切 enforced。
