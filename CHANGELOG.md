@@ -2,6 +2,10 @@
 
 > Active recent releases (`v12.230`–latest). Older historical releases are preserved in [`docs/archive/CHANGELOG_ARCHIVE.md`](./docs/archive/CHANGELOG_ARCHIVE.md).
 
+## [12.312.0] - 2026-12-22
+### Changed
+- **立繪神情體態眼神個性鮮明化**：三獸立繪場景 6 張逐隻精修重繪——玄小狐銳利藍眼似笑非笑謀士坐姿、窯小猊開懷笑容前傾抱印守護、樞小鶴專注急切半展翅隨時出發，一眼分個性；潑墨金箔密度提升、毛流羽流細膩、完整背景留白。識別維持定案（雙角單尾／無環空白印／丹頂羅盤銜卷）。引擎未動。
+
 ## [12.311.0] - 2026-12-22
 ### Fixed
 - **靈獸圖逐張審查修復**：立繪場景 6 張對最低標準錨點逐張核（完整背景、坐山石主角、雲氣山巒花草、潑墨金箔、識別）合格保留；Q 版 75 張拼圖逐張審，樞小鶴 4 態（bell-dance/happy-laugh/lantern-flight/morning-bell）右翼去背挖洞透底填回青瓷翼色，窯小猊 sticker-yawn 的 Zzz 字母氣泡重繪無字版（雲紋圍領、硃砂點、頭頂無環）。引擎未動。
