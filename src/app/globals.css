@@ -3356,6 +3356,14 @@ html {
    drop-shadow 與縮放動畫不被圖框/overflow 裁掉（Lee 2026-12-22） */
 .mascot-blend { position: relative; z-index: 1; object-fit: contain; box-sizing: border-box; padding: 1.5%; overflow: visible; filter: drop-shadow(0 10px 18px rgba(0,0,0,0.18)); }
 .mascot-sprite-safe { object-fit: contain; box-sizing: border-box; padding: 4%; overflow: visible; }
+/* 立繪場景遮罩（與 Q 版 alpha 遮罩徹底分開）：矩形完整背景、object-cover 定焦主體、邊緣淡入頁面 */
+.mascot-scene-mask { border-radius: inherit; }
+.mascot-scene-mask img { object-position: 50% 64%; }
+.mascot-scene-mask::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to bottom, transparent 82%, color-mix(in srgb, var(--bg-main, transparent) 55%, transparent)); }
+.mascot-scene-yin { display: none; }
+html.theme-ink .mascot-scene-yin { display: block; }
+html.theme-ink .mascot-scene-yang { visibility: hidden; }
 .museum-selectable { border: 1px solid var(--border-subtle); color: var(--text-secondary); background: transparent; cursor: pointer; transition: border-color .2s, color .2s; }
 .museum-selectable.is-selected { border-color: var(--accent-gold); color: var(--text-main); box-shadow: 0 0 0 1px var(--accent-gold) inset; }
 

@@ -9,6 +9,7 @@ import {
   SongColophonRule,
 } from "@/components/common/BrandEmblem";
 import { TaijiThemeToggle } from "@/components/common/TaijiThemeToggle";
+import { MascotStandingScene } from "@/components/common/MascotStandingScene";
 import { SiteMasthead } from "@/components/layout/SiteMasthead";
 import { BRAND_IDENTITY } from "@/lib/brand";
 import { GENSHU_MASCOT_TRIO, type MascotId } from "@/lib/mascot/genshuTrioProfile";
@@ -861,16 +862,8 @@ export function BrandPageClient() {
                       key={m.id}
                       className="surface-card rounded-2xl p-5 border border-[var(--border-subtle)] flex flex-col justify-between gap-4"
                     >
+                      <MascotStandingScene mascot={m} className="-mx-5 -mt-5 aspect-[4/3] w-[calc(100%+2.5rem)]" />
                       <div className="flex items-center gap-4">
-                        <div className="w-16 h-16 rounded-2xl surface-elevated border border-[var(--border-subtle)] flex items-center justify-center shrink-0 overflow-hidden p-1.5">
-                          <img
-                            src={m.stickerSrcs[0].src}
-                            alt={`${m.nameZh}（${m.species}）`}
-                            className="w-full h-full object-contain"
-                            loading="lazy"
-                            decoding="async"
-                          />
-                        </div>
                         <div className="min-w-0 space-y-0.5">
                           <div className="flex items-center gap-2">
                             <h3 className="font-serif-editorial text-base font-bold text-[var(--text-main)]">

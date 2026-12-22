@@ -94,7 +94,7 @@
 
 - **場景語言**（立繪與儀式）：水墨宣紙底、墨色飄帶、松影雲氣；陽面宣紙日光、陰面墨夜星塵，同一角色雙面適用。場景是氛圍，角色去背後融入介面，不貼整張圖、不加框。
 - **檔案紀律**：定稿圖檔進 `public/mascot/` 前先同步文件計數，避免文件漂移使 CI sync audit 失敗；本機專屬參考圖放工作區，不進 `public/`。
-- **實際檔名（2026-12-22 定稿落地）**：立繪 `public/mascot/xuanhu-standing.svg`（同步為 hero `xuanhu-hero.svg`，900px 去背 WebP 內嵌 SVG）；Q 版貼圖 `xuanhu-sticker-wave.svg`（揮爪）、`xuanhu-sticker-happy.svg`（開心）、`xuanhu-sticker-orb.svg`（抱青瓷星球）、`xuanhu-sticker-sleep.svg`（睡覺），皆去背透明底。透明 PNG 原檔供貼圖社群使用。既有 12 態姿勢 PNG（`xuanhu-{pose}.png`）仍為舊風格，待逐態重繪後替換，不得當新設定驗收。
+- **實際檔名（2026-12-22 定稿落地）**：立繪場景 `public/mascot/xuanhu-standing-scene-{yang,yin}.svg`（900×1125 完整背景 WebP 內嵌 SVG）；Q 版貼圖 `xuanhu-sticker-wave.svg`（揮爪）、`xuanhu-sticker-happy.svg`（開心）、`xuanhu-sticker-orb.svg`（抱青瓷星球）、`xuanhu-sticker-sleep.svg`（睡覺），皆去背透明底。透明 PNG 原檔供貼圖社群使用。既有 12 態姿勢 PNG（`xuanhu-{pose}.png`）仍為舊風格，待逐態重繪後替換，不得當新設定驗收。
 
 #### 2.0.8 禁忌（退稿條件）
 
@@ -134,14 +134,14 @@
 
 ### 2.3 雙軌圖檔分工（2026-12-22 重繪定稿）
 
-每隻靈獸 25 張：立繪 2（hero／standing 同圖）、Q 版貼圖 4、Q 版姿勢 19。
+每隻靈獸：立繪場景 2（陽宣紙／陰墨底完整背景畫面）、Q 版貼圖 4、Q 版姿勢 19。立繪與 Q 版圖檔、元件、應用、遮罩徹底分開，不共用不互換（Lee 2026-12-22 再次強調）。立繪合格錨點：完整宣紙背景、主體坐山石為畫面主角、雲氣山巒花草環繞、潑墨暈染金箔紋飾、毛流細節、飄帶吊墜、留白呼吸、神秘氣場——是一幅畫不是去背貼紙，達不到退稿。
 
 | 軌道 | 風格 | 檔名 | 應用區塊 |
 | :--- | :--- | :--- | :--- |
-| 立繪軌 | 宋窯青瓷潑墨細節：水墨暈染、金箔飛白濺點、毛流/羽流細節、紋飾精緻、神秘氣場、場景元素（金環星塵/雲氣），青瓷釉色為主金為點綴，一眼是展品。參考技法借潑墨金箔毛流，禁止復活墨黑金紋多尾舊識別 | `public/mascot/{id}-hero.svg`、`{id}-standing.svg` | 首頁主角卡預設（`MascotHeroCard` avatarSrc）、品牌頁、成就頭像、儀式揭曉大圖 |
+| 立繪軌 | 宋窯青瓷潑墨細節：水墨暈染、金箔飛白濺點、毛流/羽流細節、紋飾精緻、神秘氣場、場景元素（金環星塵/雲氣），青瓷釉色為主金為點綴，一眼是展品。參考技法借潑墨金箔毛流，禁止復活墨黑金紋多尾舊識別 | `public/mascot/{id}-standing-scene-yang.svg`、`{id}-standing-scene-yin.svg` | 首頁主視覺（`MascotStandingScene`）、品牌頁三獸卡、報告/印卡封面、社群封面、成就展示 |
 | Q 版軌 | 平面色塊＋粗輪廓、無漸層無柔影無水彩暈染、頭身比約 1:1、表情放大、道具單一識別物、96px 小尺寸可辨，一眼是貼紙 | `public/mascot/{id}-sticker-*.svg`、19 態姿勢 | 首頁點擊循環貼圖、陪伴閣 `poseSprites`、場景庫 `MASCOT_SCENES`、塔羅伴讀、定心儀式、貼圖社群 |
 
-應用場景分工：立繪=有背景場景圖完整畫面區塊（場景遮罩、漸層淡入、無貼紙白邊圓頭像），用於主視覺/品牌/封面/印卡/成就；Q版=去背alpha貼紙（object-contain、≥7%邊距），用於互動/陪伴/塔羅/儀式/貼圖。同表面分區，禁同圖框點擊立繪跳Q版。
+徹底分開：立繪元件 `MascotStandingScene`（場景遮罩矩形 object-cover 定焦、邊緣淡入、無貼紙白邊圓頭像）只進主視覺/品牌/封面/印卡/成就展示；Q版元件 `MascotQInteraction` 與陪伴/塔羅/儀式（alpha 遮罩 object-contain、≥7%邊距）只進互動/陪伴/貼圖/反應/小頭像。兩軌不在同一卡片、同一圖框、同一切換器內，版面明確距離與各自語境。
 
 一致性驗收（逐張，缺一退稿）：玄小狐白毛藍眼、雙青瓷小角（禁單角大彎角）、深藍星紋耳、額心雲紋、渾天儀紅寶唯一紅、嚴格單尾；樞小鶴圓幼鶴短頸短喙、飽和丹頂、羅盤吊墜、銜卷；窯小猊奶白獅犬、雲紋圍領（禁圍巾）、額心硃砂點雲眉、抱空白硃砂印（禁假紋假字）、頭頂無環。去背無白暈無挖洞、四邊 ≥7% 透明邊距、無鄰圖殘片、本體不切邊、無 AI 文字（睡態 zzz 亦清除）。
 
@@ -273,7 +273,7 @@
 - 新增 `src/features/tarot/components/TarotMascotCompanion.tsx` 並掛載於 `TarotAppShell.tsx`，與主站同步靈獸選擇並支援五分頁情境伴讀與收合。
 
 ### 2026-12-22 窯小猊・樞小鶴定稿
-眼神回到原本大圓亮快樂眼（Lee 定稿）。窯小猊頭頂無環、抱硃砂印，立繪 `yaoni-standing.svg`／`yaoni-hero.svg`，Q 版貼圖 `yaoni-sticker-{wave,happy,seal,yawn}.svg`；樞小鶴圓幼銜卷掛羅盤，立繪 `shuhe-standing.svg`／`shuhe-hero.svg`，Q 版貼圖 `shuhe-sticker-{wave,happy,scroll,sleep}.svg`。互動：首頁靈獸卡點擊循環切換貼圖姿勢與反應句（`stickerSrcs`），57 張舊 256px 姿勢 PNG 已全數淘汰，逐態重繪為 512px 定稿風格去背圖（WebP 內嵌 SVG，`public/mascot/{xuanhu,yaoni,shuhe}-*.svg`），眼神可愛快樂。
+眼神回到原本大圓亮快樂眼（Lee 定稿）。窯小猊頭頂無環、抱硃砂印，立繪場景 `yaoni-standing-scene-{yang,yin}.svg`，Q 版貼圖 `yaoni-sticker-{wave,happy,seal,yawn}.svg`；樞小鶴圓幼銜卷掛羅盤，立繪場景 `shuhe-standing-scene-{yang,yin}.svg`，Q 版貼圖 `shuhe-sticker-{wave,happy,scroll,sleep}.svg`。互動：首頁獨立 Q 區塊點擊循環貼圖姿勢與反應句（`stickerSrcs`，與立繪場景分卡分框），57 張舊 256px 姿勢 PNG 已全數淘汰，逐態重繪為 512px 定稿風格去背圖（WebP 內嵌 SVG，`public/mascot/{xuanhu,yaoni,shuhe}-*.svg`），眼神可愛快樂。
 
 ### 2026-12-22 三靈獸一致性驗收（Lee：請保持一致性）
 全圖檔（75 張 `public/mascot/{xuanhu,yaoni,shuhe}-*.svg`）、角色聖經、規格書、CIS、語錄庫、介面引用逐一核對，識別鎖定：**玄小狐雙青瓷小角**（一對，禁單角、禁頭頂星環）、**窯小猊頭頂無環**（禁金環／星環復活）、**樞小鶴丹頂紅冠**（正面／側面／貼圖皆須可見，背面除外）。本次修正：玄小狐 Q 版貼圖 happy／orb／sleep 單角改雙角、樞小鶴 scroll-peek 補丹頂、語錄庫舊「星環」台詞全數改雙角／無環表述。新增圖檔或台詞前先對照本條，缺一退稿。

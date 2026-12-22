@@ -1,14 +1,15 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import Image from "next/image";
 import { GENSHU_MASCOT_TRIO, type MascotId } from "@/lib/mascot/genshuTrioProfile";
 import { resolveSeasonalGreeting, type SeasonalGreetingResult } from "@/lib/seasonalGreetings";
 import { composeMascotGreeting, type MascotGreeting } from "@/lib/mascotGreeting";
+import { MascotStandingScene } from "@/components/common/MascotStandingScene";
+import { MascotQInteraction } from "@/components/home/MascotQInteraction";
 
 /**
- * 首頁主角：靈獸與節氣敘事。去背靈獸立於柔光暈上（無拱門框），
- * 圖與反應句上下排版永不重疊，圖 contain 完整呈現不裁切；
+ * 首頁主角：靈獸與節氣敘事。立繪場景圖與 Q 版互動徹底分開：
+ * 立繪完整背景畫面在本卡主視覺區，Q 貼紙互動在下方獨立區塊；
  * 問候依日主喜用流日節氣時段與靈獸性格組句。
  * 品牌英文 GENSHU 單行主導（.brand-wordmark nowrap），中文輔助。
  */
@@ -33,7 +34,6 @@ export function MascotHeroCard({
 }) {
   const [seasonal, setSeasonal] = useState<SeasonalGreetingResult | null>(null);
   const [ready, setReady] = useState(false);
-  const [poseIdx, setPoseIdx] = useState(-1);
 
   useEffect(() => {
     setSeasonal(resolveSeasonalGreeting(new Date()));
@@ -55,6 +55,7 @@ export function MascotHeroCard({
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
 
   return (
+    <>
     <section
       aria-label="靈獸問候"
       data-season={seasonal?.entry.element}
@@ -122,7 +123,7 @@ export function MascotHeroCard({
                 key={id}
                 type="button"
                 aria-pressed={id === activeMascot}
-                onClick={() => { onSelectMascot(id); setPoseIdx(-1); }}
+                onClick={() => onSelectMascot(id)}
                 className={`museum-selectable min-h-[40px] whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs ${
                   id === activeMascot ? "is-selected" : "text-[var(--text-muted)]"
                 }`}
@@ -132,22 +133,12 @@ export function MascotHeroCard({
             ))}
           </div>
         </div>
-        <div className="mascot-stage order-first px-6 pt-5 sm:order-none sm:flex sm:flex-col sm:items-center sm:justify-center sm:py-6">
-          {/* 立繪軌：場景畫面展示區，不可點擊跳變為 Q 版 */}
-          <span className="relative mx-auto block h-[224px] w-full max-w-[280px] sm:h-[288px]">
-            <Image src={mascot.avatarSrc} alt={mascot.nameZh} width={900} height={900} priority unoptimized className="mascot-blend h-full w-full object-contain" />
-          </span>
-          {/* Q 版軌：獨立互動區，去背貼紙點擊循環，與立繪分區 */}
-          <button type="button" aria-label={`點${mascot.nameZh}互動`} onClick={() => setPoseIdx((i) => (i + 1 >= mascot.stickerSrcs.length ? 0 : i + 1))} className="btn-tactile mx-auto mt-1 flex cursor-pointer flex-col items-center">
-            <span className="relative block h-[72px] w-[72px]">
-              <Image src={mascot.stickerSrcs[Math.max(poseIdx,0)].src} alt="" width={300} height={300} unoptimized className="mascot-sprite-safe h-full w-full object-contain" />
-            </span>
-            <span aria-live="polite" className="flex min-h-[24px] items-center justify-center px-2 pt-1 text-center text-[13px] leading-snug text-[var(--text-main)]">
-              {poseIdx >= 0 ? mascot.stickerSrcs[poseIdx].line : ""}
-            </span>
-          </button>
-        </div>
+        <MascotStandingScene mascot={mascot} className="order-first aspect-[4/3] w-full sm:order-none sm:aspect-auto sm:min-h-[420px]" />
       </div>
     </section>
+    <div className="mt-4">
+      <MascotQInteraction key={mascot.id} mascot={mascot} />
+    </div>
+    </>
   );
 }

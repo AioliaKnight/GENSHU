@@ -6,8 +6,9 @@
  * 2. 樞小鶴 (Shu-He)   — 丹頂銜卷小仙鶴   · 晨間黃曆、節氣、開卷與導覽
  * 3. 窯小猊 (Yao-Ni)   — 宋窯雲紋小瑞獸   · 定心落印、情緒安撫與合盤守護
  *
- * Hero portraits `public/mascot/{xuanhu,shuhe,yaoni}-hero.svg` (900×1125 WebP embedded,
- * high-detail rice-paper illustration) are the primary avatarSrc; pose sprites remain PNG.
+ * 立繪軌 standingSceneSrc: full-background scene paintings (yang rice-paper / yin ink),
+ * display only. Q 軌 stickerSrcs/poseSprites: transparent flat stickers, interaction only.
+ * 兩軌圖檔/元件/應用/遮罩徹底分開，不共用不互換。
  */
 
 export type MascotId = "xuanhu" | "shuhe" | "yaoni";
@@ -63,7 +64,8 @@ export interface MascotCharacterSpec {
   species: string;
   epithet: string;
   domain: string;
-  avatarSrc: string;
+  /** 立繪軌：完整背景場景圖（陽宣紙／陰墨底），展示專用 */
+  standingSceneSrc: { yang: string; yin: string };
   verbalTics: readonly string[];
   signatureMotto: string;
   archetypeTag: string;
@@ -88,7 +90,7 @@ export const GENSHU_MASCOT_TRIO: Record<MascotId, MascotCharacterSpec> = {
     species: "星軌單尾小靈狐",
     epithet: "星軌渾天・單尾伴讀靈狐",
     domain: "六爻占卦、塔羅問事、八字紫微與星軌洞察",
-    avatarSrc: "/mascot/xuanhu-hero.svg",
+    standingSceneSrc: { yang: "/mascot/xuanhu-standing-scene-yang.svg", yin: "/mascot/xuanhu-standing-scene-yin.svg" },
     verbalTics: ["嚶嗚", "嗷嗚", "咻咻", "呼嚕嚕"],
     signatureMotto: "「嚶嗚～天機不是用來嚇人的，是用來讓你走得更從容的！」",
     archetypeTag: "嘴硬心軟的星軌毒舌軍師",
@@ -129,7 +131,7 @@ export const GENSHU_MASCOT_TRIO: Record<MascotId, MascotCharacterSpec> = {
       "嚴格單尾設計：僅一條蓬鬆大尾，尾根雪白向尾尖漸層藍灰捲雲紋",
       "雪白長毛、星空藍大圓眼，頭頂雙青瓷小角（一對，左右各一，第一識別；Lee 2026-12-22 定案維持兩隻，禁止單角、禁止三支以上），雙耳深藍灰金星紋",
       "額心灰藍螺旋雲紋，深藍頸圈懸金渾天儀吊墜紅寶（全角色唯一紅色）",
-      "定稿風格：宋窯青瓷水墨（Lee 2026-12-22 定稿方向 1）；立繪 xuanhu-standing.svg／xuanhu-hero.svg，Q 版貼圖 xuanhu-sticker-{wave,happy,orb,sleep}.svg",
+      "定稿風格：宋窯青瓷水墨（Lee 2026-12-22 定稿方向 1）；立繪場景 xuanhu-standing-scene-{yang,yin}.svg，Q 版貼圖 xuanhu-sticker-{wave,happy,orb,sleep}.svg",
     ],
     personality:
       "機敏毒舌中帶著滿滿溫柔的書房參謀，講求多脈交叉印證、絕不宿命恐嚇；平常愛擺高深架子，其實最愛講狐狸諧音梗哄你笑。",
@@ -141,7 +143,7 @@ export const GENSHU_MASCOT_TRIO: Record<MascotId, MascotCharacterSpec> = {
     species: "丹頂銜卷小仙鶴",
     epithet: "丹頂銜卷・天時報訊幼鶴",
     domain: "開卷四步儀式、晨間黃曆、節氣星訊與知識導覽",
-    avatarSrc: "/mascot/shuhe-hero.svg",
+    standingSceneSrc: { yang: "/mascot/shuhe-standing-scene-yang.svg", yin: "/mascot/shuhe-standing-scene-yin.svg" },
     verbalTics: ["嘎咕", "啾啾", "咕嚕咕嚕", "噗嚕噗嚕", "唳"],
     signatureMotto: "「啾啾！好時辰我幫你盯著，你只管帶著好心情出門就行！」",
     archetypeTag: "準時碎念又講義氣的圓滾滾快遞官",
@@ -182,7 +184,7 @@ export const GENSHU_MASCOT_TRIO: Record<MascotId, MascotCharacterSpec> = {
       "圓潤蓬鬆幼鶴體態，頭頂天然淡硃砂丹頂紅冠",
       "雙翼與尾羽末梢暈染汝窯青瓷，輕拍翅膀時靈動俏皮",
       "頸間懸掛古茶金袖珍星盤羅盤，常銜古卷報訊",
-      "定稿（Lee 2026-12-22）：眼神回到原本大圓亮快樂眼；立繪 shuhe-standing.svg／shuhe-hero.svg，Q 版貼圖 shuhe-sticker-{wave,happy,scroll,sleep}.svg",
+      "定稿（Lee 2026-12-22）：眼神回到原本大圓亮快樂眼；立繪場景 shuhe-standing-scene-{yang,yin}.svg，Q 版貼圖 shuhe-sticker-{wave,happy,scroll,sleep}.svg",
     ],
     personality:
       "準時熱忱、愛碎念又超講義氣的報時小管家，擅長把複雜天文黃曆翻成三秒看懂的白話小抄，陪新手零壓力開卷。",
@@ -194,7 +196,7 @@ export const GENSHU_MASCOT_TRIO: Record<MascotId, MascotCharacterSpec> = {
     species: "宋窯雲紋小瑞獸",
     epithet: "宋窯雲紋・護案定心小瑞獸",
     domain: "每日定心儀式、靜心木魚、低潮安撫與合盤守護",
-    avatarSrc: "/mascot/yaoni-hero.svg",
+    standingSceneSrc: { yang: "/mascot/yaoni-standing-scene-yang.svg", yin: "/mascot/yaoni-standing-scene-yin.svg" },
     verbalTics: ["汪嗚", "嗷嗚", "哼唧", "嗚哇", "呼嚕嚕"],
     signatureMotto: "「汪嗚！煩惱通通交給我擋在門外，你先揉我肚皮三秒消消氣！」",
     archetypeTag: "威嚴三秒破功的護案大暖男",
@@ -235,7 +237,7 @@ export const GENSHU_MASCOT_TRIO: Record<MascotId, MascotCharacterSpec> = {
       "融合幼犬親和與宋代青瓷香爐瑞獸（狻猊），青瓷捲雲紋圍領與垂耳尖",
       "單一捲雲小尾、額心淡硃砂印；頭頂無環（Lee 2026-12-22 移除頭頂金環設定，禁止復活）",
       "情緒飽滿，會舉爪、翻肚打滾、捂嘴打哈欠並忠誠守護硃砂印",
-      "定稿（Lee 2026-12-22）：眼神回到原本大圓亮快樂眼、頭頂無環；立繪 yaoni-standing.svg／yaoni-hero.svg，Q 版貼圖 yaoni-sticker-{wave,happy,seal,yawn}.svg",
+      "定稿（Lee 2026-12-22）：眼神回到原本大圓亮快樂眼、頭頂無環；立繪場景 yaoni-standing-scene-{yang,yin}.svg，Q 版貼圖 yaoni-sticker-{wave,happy,seal,yawn}.svg",
     ],
     personality:
       "忠誠又療癒的案頭小保鑣，順風時比你還開心、低潮時直接翻肚貼貼，永遠無條件站在你這邊。",
