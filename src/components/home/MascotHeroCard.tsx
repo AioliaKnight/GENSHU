@@ -139,7 +139,7 @@ export function MascotHeroCard({
             onClick={() => setPoseIdx((i) => (i + 1 >= mascot.stickerSrcs.length ? -1 : i + 1))}
             className="btn-tactile relative mx-auto flex w-full max-w-[280px] cursor-pointer flex-col items-center"
           >
-            <span className="relative block h-[208px] w-full sm:h-[272px]">
+            <span className="relative block h-[224px] w-full sm:h-[288px]">
               <Image
                 src={poseIdx >= 0 ? mascot.stickerSrcs[poseIdx].src : mascot.avatarSrc}
                 alt={mascot.nameZh}

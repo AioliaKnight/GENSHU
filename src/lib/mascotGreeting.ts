@@ -10,6 +10,18 @@ import {
   type FlowRelationId,
   type MascotLifeScenarioId,
 } from "./mascot/mascotScenarioQuoteBank";
+import {
+  pickJiShenQuote,
+  pickJourneyQuote,
+  pickLifeMomentQuote,
+  pickSlotSceneQuote,
+  pickVisitQuote,
+  pickWeatherQuote,
+  type MascotJourneyStage,
+  type MascotLifeMoment,
+  type MascotVisitContext,
+  type MascotWeatherMood,
+} from "./mascot/mascotImmersiveQuoteBank";
 
 /**
  * 靈獸問候敘事庫：依日主、喜用、流日、節氣、時段與靈獸性格組句。
@@ -29,6 +41,11 @@ export interface MascotGreetingInput {
   xiYong?: string[] | null;
   seasonal?: SeasonalGreetingResult | null;
   scenario?: MascotLifeScenarioId | null;
+  jiShen?: string[] | null;
+  weather?: MascotWeatherMood | null;
+  lifeMoment?: MascotLifeMoment | null;
+  visitContext?: MascotVisitContext | null;
+  journeyStage?: MascotJourneyStage | null;
   now?: Date;
 }
 
@@ -187,6 +204,11 @@ function personalLine(input: MascotGreetingInput, seed: number): string | null {
   } else if (dayMasterGan) {
     parts.push(`今天是${flow.ganZhi}日，屬${flow.element}。`);
   }
+  const ji = (input.jiShen ?? []).filter(Boolean);
+  if (ji.includes(flow.element) && relation !== "xi_yong_day") {
+    const jiLine = pickJiShenQuote([flow.element], mascotId, seed + 23);
+    if (jiLine) parts.push(jiLine);
+  }
   const xiLine = pickXiYongQuote(xi, mascotId, seed + 17);
   if (xiLine && relation !== "xi_yong_day") parts.push(xiLine);
   parts.push(pick(ELEMENT_CARE[flow.element], seed + flow.element.charCodeAt(0)));
@@ -233,12 +255,22 @@ export function composeMascotGreeting(input: MascotGreetingInput): MascotGreetin
   const taipeiDate = taipeiToday(now);
   const scenario = input.scenario ?? WEEKDAY_SCENARIO[taipeiDate.getDay()];
   // 首頁卡片只留一段生活情境：指定情境優先，否則情境／季節／日常三池輪替，維持減法。
-  if (input.scenario) {
+  if (input.journeyStage) {
+    paragraphs.push(pickJourneyQuote(input.journeyStage, input.mascotId, seed + 71));
+  } else if (input.lifeMoment) {
+    paragraphs.push(pickLifeMomentQuote(input.lifeMoment, input.mascotId, seed + 73));
+  } else if (input.weather) {
+    paragraphs.push(pickWeatherQuote(input.weather, input.mascotId, seed + 79));
+  } else if (input.visitContext) {
+    paragraphs.push(pickVisitQuote(input.visitContext, input.mascotId, seed + 83));
+  } else if (input.scenario) {
     paragraphs.push(pickScenarioQuote(scenario, input.mascotId, seed + 31));
-  } else if (seed % 3 === 0) {
+  } else if (seed % 4 === 0) {
     paragraphs.push(pickSeasonQuote(taipeiDate.getMonth() + 1, input.mascotId, seed + 47));
-  } else if (seed % 3 === 1) {
+  } else if (seed % 4 === 1) {
     paragraphs.push(pickScenarioQuote(scenario, input.mascotId, seed + 31));
+  } else if (seed % 4 === 2) {
+    paragraphs.push(pickSlotSceneQuote(slot, input.mascotId, seed + 61));
   } else {
     paragraphs.push(pick(DAILY_SCENES[input.mascotId], seed + 59));
   }

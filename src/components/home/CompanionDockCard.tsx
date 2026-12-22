@@ -1332,7 +1332,7 @@ export function CompanionDockCard({
               src={activeSpriteSrc}
               alt={`${mascot.nameZh}（${mascot.species}）`}
               animate={spriteControls}
-              className="w-full h-full object-contain pointer-events-none select-none will-change-transform"
+              className="mascot-sprite-safe w-full h-full pointer-events-none select-none will-change-transform"
             />
           </button>
 

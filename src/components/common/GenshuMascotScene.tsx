@@ -417,7 +417,7 @@ export function GenshuMascotScene({
             decoding="sync"
             draggable={false}
             animate={motionProps}
-            className="w-full h-full object-contain pointer-events-none will-change-transform"
+            className="mascot-sprite-safe w-full h-full pointer-events-none will-change-transform"
           />
         </m.div>
       </AnimatePresence>
