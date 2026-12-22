@@ -3,6 +3,7 @@ import { Cinzel, Cormorant_Garamond, Inter, Noto_Sans_TC, Noto_Serif_TC } from "
 import { Toaster } from "sonner";
 import { AppMotionProvider } from "@/components/common/MotionPrimitives";
 import { MobileSplashLoader } from "@/components/common/MobileSplashLoader";
+import { GenshuInkDefs } from "@/components/common/GenshuSeal";
 import { PwaServiceWorkerRegistrar } from "@/components/layout/PwaServiceWorkerRegistrar";
 import { KB_MANIFEST } from "@/lib/data/kbManifest.generated";
 import "./globals.css";
@@ -263,6 +264,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
         <AppMotionProvider>
           <PwaServiceWorkerRegistrar />
+          <GenshuInkDefs />
           <MobileSplashLoader />
           {children}
         </AppMotionProvider>

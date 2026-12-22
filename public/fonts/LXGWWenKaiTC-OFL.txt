@@ -1,0 +1,9 @@
+LXGW WenKai TC （霞鶩文楷 TC)
+Copyright (c) 2021-2024 LXGW
+Licensed under the SIL Open Font License, Version 1.1.
+Source: https://github.com/lxgw/LxgwWenKai-Lite
+
+This site ships a fixed-copy subset (LXGWWenKaiTC-Genshu.woff2: 玄樞 + 二十四節氣字）
+for web embedding under OFL 1.1. The font software is not sold by itself;
+derivative fonts must remain under OFL and must not use reserved font names.
+Full license text: https://openfontlicense.org

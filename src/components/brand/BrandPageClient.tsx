@@ -10,6 +10,7 @@ import {
 } from "@/components/common/BrandEmblem";
 import { TaijiThemeToggle } from "@/components/common/TaijiThemeToggle";
 import { MascotStandingScene } from "@/components/common/MascotStandingScene";
+import { GenshuSeal } from "@/components/common/GenshuSeal";
 import { SiteMasthead } from "@/components/layout/SiteMasthead";
 import { BRAND_IDENTITY } from "@/lib/brand";
 import { GENSHU_MASCOT_TRIO, type MascotId } from "@/lib/mascot/genshuTrioProfile";
@@ -291,12 +292,7 @@ export function BrandPageClient() {
                   />
                   <blockquote className="inline-flex items-center justify-center gap-2.5 flex-wrap px-2 text-sm sm:text-[17px] font-serif-editorial tracking-[0.18em] text-[var(--text-main)]">
                     <span>「{BRAND_IDENTITY.cisMotto}」</span>
-                    <span
-                      aria-hidden="true"
-                      className="inline-flex items-center justify-center w-5 h-5 rounded-[3px] border border-[var(--accent-cinnabar)]/55 text-[11.5px] leading-none font-serif-editorial tone-cinnabar select-none"
-                    >
-                      樞
-                    </span>
+                    <GenshuSeal size={21} />
                   </blockquote>
                   <span
                     aria-hidden="true"
