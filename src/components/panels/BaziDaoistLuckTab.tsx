@@ -337,7 +337,7 @@ export function BaziDaoistLuckTab({
           <div>
             <h3 className="font-serif-editorial font-bold text-sm sm:text-base flex items-center gap-2">
               <ShieldAlert className="w-4 h-4 tone-gold" />
-              八步十年大運走勢（點擊任一大運查看該十年戰略）
+              八步十年大運走勢
             </h3>
             {bazi.startLuckInfo && (
               <div className="text-[11px] text-[var(--text-muted)] mt-0.5">
@@ -346,7 +346,6 @@ export function BaziDaoistLuckTab({
             )}
           </div>
           <span className="text-[11px] sm:text-xs text-[var(--text-muted)] flex items-center gap-1.5 flex-wrap">
-            <span className="sm:hidden">← 左右滑動點擊十年大運 →</span>
             <span className="hidden sm:inline-flex items-center gap-1">
               松石「<TermExplain term="喜用神" label="喜用" className="tone-jade font-bold" />」宜擴張進攻，硃砂「<TermExplain term="忌神" label="忌神" className="tone-cinnabar font-bold" />」重風控守成
             </span>
@@ -393,7 +392,6 @@ export function BaziDaoistLuckTab({
                   {dy.ganTenGod} · 地支{dy.element}
                 </div>
                 <p className="text-[11px] text-[var(--text-muted)] leading-snug line-clamp-2">{dy.summary}</p>
-                <div className="text-[11.5px] font-bold tone-cinnabar pt-0.5">點擊詳解 ↗</div>
               </button>
             );
           })}

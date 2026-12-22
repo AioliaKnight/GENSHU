@@ -1089,7 +1089,6 @@ export function BindruneStudio({
                     <Layers className="w-4 h-4 tone-gold" />
                     六大幾何構圖結構（決定圖騰骨架）
                   </div>
-                  <span className="text-[11px] text-[var(--text-muted)]">點擊即時切換</span>
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                   {LAYOUT_OPTIONS.map((opt) => {
@@ -1637,7 +1636,6 @@ export function BindruneStudio({
                   <Sparkles className="w-4 h-4 tone-gold" />
                   十款東西合璧精選符印範本（一鍵套用）
                 </div>
-                <span className="text-[11px] text-[var(--text-muted)]">點擊套用構圖與符文</span>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {BINDRUNE_PRESETS.map((pr) => (

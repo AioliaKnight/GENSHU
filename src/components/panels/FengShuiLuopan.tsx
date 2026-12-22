@@ -960,7 +960,7 @@ export function FengShuiLuopan({
       {/* 2. Practical One-Click Scenario Bar (Answers "What do I want to find right now?") */}
       <div className="space-y-2">
         <div className="flex items-center justify-between gap-2 text-[11px] text-[var(--text-muted)]">
-          <span className="font-semibold">一鍵實用場景（點選想找的位置，羅盤磁針自動轉向定位）</span>
+          <span className="font-semibold">一鍵實用場景</span>
           <span className="hidden sm:inline">支援滑鼠／手指直接轉動盤面，或拖曳下方度數尺</span>
         </div>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5">

@@ -217,7 +217,6 @@ export function ProSignalTelemetryDeck({
         icon={<ShieldCheck className="w-4 h-4 tone-jade" />}
         syncOpen={forceOpen}
       >
-        <div className="sm:hidden text-[11px] text-[var(--text-muted)] text-right mb-1">左右滑動檢視完整訊號表</div>
         <div className="overflow-x-auto mobile-scroll-x rounded-xl border border-[var(--border-subtle)] surface-card">
           <table className="w-full text-left text-[11.5px] min-w-[600px]">
             <thead className="border-b border-[var(--border-subtle)] text-xs text-[var(--text-muted)] font-mono">

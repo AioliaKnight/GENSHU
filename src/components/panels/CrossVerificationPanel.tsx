@@ -1826,7 +1826,6 @@ export function CrossVerificationPanel({
                     <div className="space-y-3">
                       <div className="flex items-center justify-between text-xs text-[var(--text-muted)] px-1 flex-wrap gap-2">
                         <span className="font-semibold">進階三大領域（健康 · 流年 · 天賦）</span>
-                        <span>點選「看完整東西論證」可直接切換至該領域四階段詳解</span>
                       </div>
                       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                         {proDimensions.map((item) => {
@@ -1882,7 +1881,6 @@ export function CrossVerificationPanel({
               </div>
             </div>
 
-            <div className="sm:hidden text-[11px] text-[var(--text-muted)] text-right mb-1">左右滑動檢視完整十脈矩陣</div>
             <div className="overflow-x-auto mobile-scroll-x -mx-2 px-2">
               <table className="w-full min-w-[780px] border-separate border-spacing-1.5 text-xs">
                 <thead>

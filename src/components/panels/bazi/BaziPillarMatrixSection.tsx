@@ -125,7 +125,6 @@ export function BaziPillarMatrixSection({
             </div>
 
             {/* Fixed-Layout Zero-Warp Classical Four-Pillar Table */}
-            <div className="sm:hidden text-[11px] text-[var(--text-muted)] text-right mb-1">左右滑動檢視完整四柱矩陣</div>
           <div className="overflow-x-auto mobile-scroll-x rounded-xl border border-[var(--border-subtle)] surface-card">
               <table className="w-full min-w-[740px] table-fixed text-center border-collapse text-xs">
                 <colgroup>
@@ -479,7 +478,6 @@ export function BaziPillarMatrixSection({
 
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-muted)]">
               <span>每柱預設依「吉神 → 動能 → 警醒」優先顯示核心 3 顆，確保盤面嚴謹對齊不跑版。</span>
-              <span>點選任一神煞可看白話詳解，或展開全部檢視。</span>
             </div>
           </m.div>
         ) : (

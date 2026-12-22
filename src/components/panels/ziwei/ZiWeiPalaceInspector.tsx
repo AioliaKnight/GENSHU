@@ -702,7 +702,6 @@ export function ZiWeiPalaceInspector({
               <TermExplain term="飛星四化" className="font-bold tone-cinnabar" />
               <span className="font-normal text-[var(--text-muted)]">（{activePalaceFly.formula}）</span>
             </strong>
-            <span className="text-xs text-[var(--text-muted)]">點擊跳宮</span>
           </div>
           <div className="grid grid-cols-2 gap-1.5">
             {activePalaceFly.traces.map((tr) => {

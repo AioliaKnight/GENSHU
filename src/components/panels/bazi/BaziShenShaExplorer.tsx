@@ -364,7 +364,7 @@ export function BaziShenShaExplorer({
               </span>
             </div>
             <span className="text-xs text-[var(--text-muted)]">
-              以流年支「{annualInfo.zhi}」對照本命即時檢索・點擊查看年度詳解
+              以流年支「{annualInfo.zhi}」對照本命即時檢索
             </span>
           </div>
           <div className="flex flex-wrap gap-1.5">

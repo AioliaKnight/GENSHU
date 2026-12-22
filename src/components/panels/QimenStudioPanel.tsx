@@ -381,7 +381,7 @@ export function QimenStudioPanel({ bazi }: { bazi: BaziResult }) {
         {/* LEFT (7 cols): Authentic South-Top 3x3 Qimen Nine-Palace Grid */}
         <div className="lg:col-span-7 space-y-2.5">
           <div className="flex items-center justify-between text-[11px] text-[var(--text-muted)] px-1">
-            <span>傳統南上北下洛書九宮（點擊任一宮展開詳解）</span>
+            <span>傳統南上北下洛書九宮</span>
             <span className="font-mono">日=求測人 · 時=事體 · 符=值符 · 使=值使 · ○空 · 馬=驛馬</span>
           </div>
 

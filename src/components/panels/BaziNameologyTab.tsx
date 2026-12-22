@@ -453,7 +453,7 @@ export function BaziNameologyTab({
       {detailedGrids.length > 0 && (
         <div className="space-y-2">
           <div className="flex items-center justify-between text-[11px] text-[var(--text-muted)]">
-            <span className="font-bold text-[var(--text-main)]">五格 81 數理剖象總覽（點擊任一格位彈出完整詳解）</span>
+            <span className="font-bold text-[var(--text-main)]">五格 81 數理剖象總覽</span>
             <span className="hidden sm:inline">天格祖姓・人格主運・地格前運・外格人脈・總格後運</span>
           </div>
           <div className="grid grid-cols-5 gap-1.5 sm:gap-2.5">

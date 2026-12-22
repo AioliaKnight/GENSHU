@@ -150,7 +150,7 @@ export function FortuneKLineChart({
         >
 
           <div className="sm:hidden text-[11px] text-[var(--text-muted)] flex items-center justify-between px-0.5">
-            <span>左右滑動檢視 45 年波段，點擊任一 K 棒查看詳解</span>
+            <span>45 年波段</span>
             <span className="font-mono tone-gold">← 滑動 →</span>
           </div>
           <div className="w-full overflow-x-auto mobile-scroll-x pb-2 -mx-1 px-1">
@@ -302,7 +302,6 @@ export function FortuneKLineChart({
                       {t}
                     </span>
                   ))}
-                  <span className="text-xs font-bold tone-cinnabar">點擊開啟完整詳解彈窗 ↗</span>
                 </div>
                 <p className="text-sm line-clamp-2">{selected.highlight}</p>
               </div>
@@ -348,12 +347,10 @@ export function FortuneKLineChart({
                 近十年關鍵轉折表
               </button>
             </div>
-            <span className="text-[11px] text-[var(--text-muted)]">點擊任一年份即可聯動 K 線並開啟流年詳解</span>
           </div>
 
           {bottomView === "decade" && (
             <div className="space-y-1.5">
-          <div className="sm:hidden text-[11px] text-[var(--text-muted)] text-right">左右滑動檢視完整十年波段表</div>
           <div className="overflow-x-auto mobile-scroll-x rounded-xl border border-[var(--border-subtle)] surface-elevated">
               <table className="w-full text-left text-xs min-w-[520px]">
                 <thead className="border-b border-[var(--border-subtle)] text-[11px] text-[var(--text-muted)]">

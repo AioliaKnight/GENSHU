@@ -636,7 +636,6 @@ export function NamingStudioPage({
               <Sparkles className="w-3.5 h-3.5 tone-gold" />
               康熙喜用吉字快選（已自動排除犯生肖「{activeZodiac}」忌根之字）
             </div>
-            <span className="text-[11px] text-[var(--text-muted)]">點擊單字即可直接代入測試名字</span>
           </div>
           <div className="space-y-2">
             {recommendedCharGroups.map((grp) => (

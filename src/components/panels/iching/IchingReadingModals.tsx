@@ -727,7 +727,6 @@ export function TrigramEncyclopediaModal({
             <span className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
               京房「{trigram.key}宮」所屬八卦
             </span>
-            <span className="text-[11px] text-[var(--text-muted)]">點擊卦卡詳讀原典</span>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
             {palaceHexagrams.map(({ hex, meta }) => (

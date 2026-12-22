@@ -355,7 +355,7 @@ export function OnboardingTourDialog({
                 <div className="space-y-1.5">
                   <div className="text-[11px] font-bold tone-indigo flex items-center gap-1.5">
                     <HelpCircle className="w-3.5 h-3.5" />
-                    點一下就能看白話翻譯（立即試試看）：
+                    白話翻譯
                   </div>
                   <div className="flex flex-wrap gap-1.5">
                     <TermExplain term="人類原廠使用說明書" variant="chip" />

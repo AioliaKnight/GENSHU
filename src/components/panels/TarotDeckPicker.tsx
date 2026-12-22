@@ -824,9 +824,6 @@ export function TarotDeckPicker({
             ))}
           </div>
         </div>
-        <div className="text-xs text-center text-[var(--text-muted)]">
-          左右滑動・輕點抽牌
-        </div>
       </div>
       )}
 

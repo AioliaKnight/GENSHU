@@ -1014,7 +1014,6 @@ export function ZiWeiGrid({
                   <span className="px-1 rounded pill-gold font-bold">來因</span>
                 </span>
               </div>
-              <span className="hidden sm:inline">點擊十二宮即時同步右側深度解析</span>
             </div>
           </div>
 

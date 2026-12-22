@@ -123,7 +123,7 @@ export function TermExplain({
 
           <div className="px-4 py-2 border-t border-[var(--border-subtle)]/70 surface-elevated/60 flex items-center justify-between text-[11.5px] text-[var(--text-muted)] shrink-0">
             <span>典籍考證 × 現代白話即時對照</span>
-            <span>點擊外部或 ESC 關閉</span>
+            <span>ESC 關閉</span>
           </div>
           <Popover.Arrow className="fill-[var(--bg-card)]" />
         </Popover.Content>

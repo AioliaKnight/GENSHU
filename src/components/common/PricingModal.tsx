@@ -381,7 +381,6 @@ export function PricingModal({
 
           {showCompare && (
             <div className="mt-3 space-y-1.5">
-              <div className="sm:hidden text-[11px] text-[var(--text-muted)] text-right">左右滑動比較各方案權益</div>
               <div className="overflow-x-auto mobile-scroll-x rounded-xl border border-[var(--border-subtle)]">
               <table className="w-full min-w-[480px] text-xs border-collapse bg-[var(--bg-card)]">
                 <thead>

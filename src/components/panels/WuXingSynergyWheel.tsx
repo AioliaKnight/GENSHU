@@ -832,7 +832,6 @@ export function WuXingSynergyWheel({
                         <Sparkles className="w-3.5 h-3.5 tone-gold" />
                         先天八字 → 融合姓名後・五行平衡對照
                       </span>
-                      <span className="text-[11px] text-[var(--text-muted)]">點擊任一行切換輪盤焦點</span>
                     </div>
 
                     <div className="space-y-2">

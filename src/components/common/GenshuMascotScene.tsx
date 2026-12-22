@@ -484,7 +484,7 @@ export function GenshuMascotScene({
           type="button"
           onClick={handlePoke}
           aria-label={`${character.nameZh}（${spec.title}）— 點擊互動`}
-          title={`${character.nameZh} · ${spec.title}（點一下聽他說話）`}
+          title={`${character.nameZh} · ${spec.title}`}
           className="relative w-full h-full flex items-center justify-center cursor-pointer touch-manipulation [-webkit-tap-highlight-color:transparent] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-brand)] rounded-2xl"
         >
           {spriteVisual}

@@ -2,6 +2,11 @@
 
 > Active recent releases (`v12.230`–latest). Older historical releases are preserved in [`docs/archive/CHANGELOG_ARCHIVE.md`](./docs/archive/CHANGELOG_ARCHIVE.md).
 
+## [12.303.0] - 2026-12-22
+### Fixed
+- **樞小鶴圖修復**：hero/standing/sticker 四態臉部去背挖洞灰斑、丹頂被裁淡化——以青瓷底重繪五態（銜卷立繪/揮翼/大笑/銜卷貼圖/睡覺），丹頂飽和硃砂、完整不裁切、去背無挖洞。三獸 75 張逐態陰陽檢查，清除鄰圖殘片（one-leg/scroll-peek/three-quarter 等邊緣翅膀碎片、窯小猊打哈欠黑殘片）。
+- **多餘提示字移除**：「點我互動」「輕點翻牌」等 UI 提示標籤全站刪除，保留無障礙標籤與角色台詞。引擎未動。
+
 ## [12.297.0] - 2026-12-22
 ### Changed
 - **玄小狐定稿落地（方向 1 宋窯青瓷水墨，創辦人定稿）**：白毛藍眼、青瓷小角、星紋耳、額心雲紋、渾天儀吊墜紅寶、嚴格單尾藍灰捲雲。立繪去背 `xuanhu-standing.svg` 同步 hero，Q 版貼圖四態（wave/happy/orb/sleep）去背供互動與社群；角色聖經 `genshuTrioProfile.ts`、CIS §6、靈獸規格書 §2.0 同步。既有 12 態姿勢 PNG 仍舊風格待逐態重繪。引擎未動。

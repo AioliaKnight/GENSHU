@@ -924,7 +924,7 @@ export function CompanionDockCard({
                     摸摸頭與日常互動
                   </p>
                   <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-                    輕點靈獸或「摸摸頭」可觸發害羞反應；餵點心、聽笑話與抽一言籤都能陪你放鬆片刻。
+                    摸摸頭會觸發害羞反應；餵點心、聽笑話與抽一言籤都能陪你放鬆片刻。
                   </p>
                 </div>
                 <div className="rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)] p-3 space-y-1">

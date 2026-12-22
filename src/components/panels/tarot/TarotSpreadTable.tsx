@@ -202,11 +202,6 @@ export function TarotSpreadTable({
                 draggable={false}
                 className="w-full h-full object-cover"
               />
-              <div className="absolute inset-x-0 bottom-2.5 flex justify-center px-1">
-                <span className="text-[11.5px] sm:text-[11.5px] font-serif-editorial font-bold px-2.5 py-0.5 sm:py-1 rounded-full bg-[#181714]/86 text-[#ebd6aa] border border-[#dfc79a]/55">
-                  輕點翻牌
-                </span>
-              </div>
             </div>
 
             {/* FRONT FACE */}
@@ -261,7 +256,7 @@ export function TarotSpreadTable({
             ))}
           </div>
         ) : (
-          <div className="text-[11.5px] text-[var(--text-muted)]">點擊揭曉</div>
+          <div className="text-[11.5px] text-[var(--text-muted)]" aria-hidden="true">&nbsp;</div>
         )}
       </div>
     );

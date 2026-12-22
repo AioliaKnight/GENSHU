@@ -340,7 +340,6 @@ export function LuopanInsightTabs({
             <div className="text-[var(--text-muted)]">
               整合本命 <strong className="tone-cinnabar">{fengShui.kuaName}</strong> × {fengShui.targetYear} 流年飛星 × {monthlyChart.solarMonthLabel}
             </div>
-            <span className="tag-metric">點擊「對準」即自動轉針定位</span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -415,7 +414,7 @@ export function LuopanInsightTabs({
 
           {/* Top-3 Golden Hours Quick Strip */}
           <div className="rounded-xl p-3 bg-[var(--accent-jade)]/6 border border-[var(--accent-jade)]/30 space-y-2">
-            <div className="text-[11px] font-bold tone-jade">今日前三大黃金吉時（點擊直接切時辰並轉盤）</div>
+            <div className="text-[11px] font-bold tone-jade">今日前三大黃金吉時</div>
             <div className="grid grid-cols-3 gap-2">
               {top3Shichen.map((slot) => (
                 <button
@@ -531,7 +530,6 @@ export function LuopanInsightTabs({
                 {monthlyChart.solarMonthLabel.slice(0, 2)} 雙星交會
               </button>
             </div>
-            <span className="text-xs text-[var(--text-muted)]">點擊任一宮聯動羅盤磁針</span>
           </div>
 
           {gridMode === "qimen" ? (

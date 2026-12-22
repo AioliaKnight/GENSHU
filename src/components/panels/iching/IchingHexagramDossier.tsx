@@ -198,7 +198,6 @@ export function IchingHexagramDossier({
               movingLines={activeMovingTransform.movingLines}
               onToggleLine={onToggleMovingAt}
             />
-            <div className="text-[11.5px] text-[var(--text-muted)]">點擊爻線標記變爻</div>
           </div>
         </div>
 
@@ -623,7 +622,6 @@ export function IchingHexagramDossier({
                       <History className="w-3.5 h-3.5 tone-gold" />
                       已紀錄的六爻變卦（{savedRecords.length} 筆）
                     </span>
-                    <span className="text-xs text-[var(--text-muted)]">點擊還原至變爻斷卦</span>
                   </div>
                   <div className="space-y-1.5 lg:max-h-[200px] lg:overflow-y-auto lg:pr-1">
                     {savedRecords.map((rec) => {
