@@ -5,11 +5,10 @@ import { GENSHU_MASCOT_TRIO, type MascotId } from "@/lib/mascot/genshuTrioProfil
 import { resolveSeasonalGreeting, type SeasonalGreetingResult } from "@/lib/seasonalGreetings";
 import { composeMascotGreeting, type MascotGreeting } from "@/lib/mascotGreeting";
 import { GenshuHero } from "@/components/home/GenshuHero";
-import { MascotQInteraction } from "@/components/home/MascotQInteraction";
 
 /**
  * 首頁主角：三獸同框 HERO 隨機池（不分靈獸切換）與節氣敘事。
- * 立繪 HERO 在本卡主視覺區，Q 貼紙互動在下方獨立區塊；
+ * HERO 已壓品牌 VI，下方不重複眉標；Q 版互動入口為「陪互動」鈕進陪伴閣，不另設陪伴卡；
  * 問候依日主喜用流日節氣時段與靈獸性格組句。
  * 品牌英文 GENSHU 單行主導（.brand-wordmark nowrap），中文輔助。
  */
@@ -54,7 +53,6 @@ export function MascotHeroCard({
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
 
   return (
-    <>
     <section
       aria-label="靈獸問候"
       data-season={seasonal?.entry.element}
@@ -63,13 +61,6 @@ export function MascotHeroCard({
       <GenshuHero />
       <div>
         <div className="min-w-0 space-y-2.5 px-5 py-5 sm:px-7 sm:py-6">
-          <p className="flex items-baseline gap-2 text-[11.5px] tracking-[0.18em] text-[var(--text-muted)]">
-            <span className="brand-wordmark font-display-latin text-[13px] font-medium tracking-[0.22em] text-[var(--accent-brand)]">
-              GENSHU
-            </span>
-            <span aria-hidden="true" className="h-px w-6 self-center bg-[var(--accent-gold)]/70" />
-            <span className="whitespace-nowrap">{mascot.nameZh} · 書房靈獸</span>
-          </p>
           <h2 className="type-title text-[var(--text-main)]">
             {greeting?.headline ?? `${userName ? `${userName}，` : ""}早安。`}
           </h2>
@@ -120,9 +111,5 @@ export function MascotHeroCard({
         </div>
       </div>
     </section>
-    <div className="mt-4">
-      <MascotQInteraction key={mascot.id} mascot={mascot} />
-    </div>
-    </>
   );
 }
