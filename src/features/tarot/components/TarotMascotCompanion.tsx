@@ -15,50 +15,50 @@ const MASCOT_ORDER: readonly MascotId[] = ["xuanhu", "shuhe", "yaoni"];
 
 const TAB_SPRITE_MAP: Record<TarotAppTab, Record<MascotId, string>> = {
   today: {
-    xuanhu: "/mascot/xuanhu-tarot-peek.png",
-    shuhe: "/mascot/shuhe-tarot-reading.png",
-    yaoni: "/mascot/yaoni-floor-peek.png",
+    xuanhu: "/mascot/xuanhu-tarot-peek.svg",
+    shuhe: "/mascot/shuhe-tarot-reading.svg",
+    yaoni: "/mascot/yaoni-floor-peek.svg",
   },
   divination: {
-    xuanhu: "/mascot/xuanhu-tarot-shuffle.png",
-    shuhe: "/mascot/shuhe-star-compass.png",
-    yaoni: "/mascot/yaoni-orb-hug.png",
+    xuanhu: "/mascot/xuanhu-tarot-shuffle.svg",
+    shuhe: "/mascot/shuhe-star-compass.svg",
+    yaoni: "/mascot/yaoni-orb-hug.svg",
   },
   atlas: {
-    xuanhu: "/mascot/xuanhu-star-scroll.png",
-    shuhe: "/mascot/shuhe-tarot-reading.png",
-    yaoni: "/mascot/yaoni-zen-meditate.png",
+    xuanhu: "/mascot/xuanhu-star-scroll.svg",
+    shuhe: "/mascot/shuhe-tarot-reading.svg",
+    yaoni: "/mascot/yaoni-zen-meditate.svg",
   },
   academy: {
-    xuanhu: "/mascot/xuanhu-fan-twirl.png",
-    shuhe: "/mascot/shuhe-bell-dance.png",
-    yaoni: "/mascot/yaoni-tarot-cheer.png",
+    xuanhu: "/mascot/xuanhu-fan-twirl.svg",
+    shuhe: "/mascot/shuhe-bell-dance.svg",
+    yaoni: "/mascot/yaoni-tarot-cheer.svg",
   },
   journal: {
-    xuanhu: "/mascot/xuanhu-zen-tea.png",
-    shuhe: "/mascot/shuhe-scroll-peek.png",
-    yaoni: "/mascot/yaoni-lucky-roll.png",
+    xuanhu: "/mascot/xuanhu-zen-tea.svg",
+    shuhe: "/mascot/shuhe-scroll-peek.svg",
+    yaoni: "/mascot/yaoni-lucky-roll.svg",
   },
 };
 
 const POKE_SPRITE_CYCLE: Record<MascotId, readonly string[]> = {
   xuanhu: [
-    "/mascot/xuanhu-tarot-shuffle.png",
-    "/mascot/xuanhu-fan-twirl.png",
-    "/mascot/xuanhu-joy-hop.png",
-    "/mascot/xuanhu-blush-combo.png",
+    "/mascot/xuanhu-tarot-shuffle.svg",
+    "/mascot/xuanhu-fan-twirl.svg",
+    "/mascot/xuanhu-joy-hop.svg",
+    "/mascot/xuanhu-blush-combo.svg",
   ],
   shuhe: [
-    "/mascot/shuhe-tarot-reading.png",
-    "/mascot/shuhe-bell-dance.png",
-    "/mascot/shuhe-happy-laugh.png",
-    "/mascot/shuhe-sparkle-gift.png",
+    "/mascot/shuhe-tarot-reading.svg",
+    "/mascot/shuhe-bell-dance.svg",
+    "/mascot/shuhe-happy-laugh.svg",
+    "/mascot/shuhe-sparkle-gift.svg",
   ],
   yaoni: [
-    "/mascot/yaoni-tarot-cheer.png",
-    "/mascot/yaoni-lucky-roll.png",
-    "/mascot/yaoni-floor-peek.png",
-    "/mascot/yaoni-happy-zoomies.png",
+    "/mascot/yaoni-tarot-cheer.svg",
+    "/mascot/yaoni-lucky-roll.svg",
+    "/mascot/yaoni-floor-peek.svg",
+    "/mascot/yaoni-happy-zoomies.svg",
   ],
 };
 

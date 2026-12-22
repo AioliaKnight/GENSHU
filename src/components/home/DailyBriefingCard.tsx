@@ -65,9 +65,9 @@ export function DailyBriefingCard({
     // Preload Yao-Ni seal sequence sprites for zero-flash hold -> stamp -> guard continuity
     if (typeof window !== "undefined") {
       [
-        "/mascot/yaoni-seal-charge.png",
-        "/mascot/yaoni-seal-celebrate.png",
-        "/mascot/yaoni-seal-guard.png",
+        "/mascot/yaoni-seal-charge.svg",
+        "/mascot/yaoni-seal-celebrate.svg",
+        "/mascot/yaoni-seal-guard.svg",
       ].forEach((src) => {
         const pre = new window.Image();
         pre.src = src;

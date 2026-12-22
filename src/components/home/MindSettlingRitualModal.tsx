@@ -342,7 +342,7 @@ export function MindSettlingRitualModal({
       ? companion.poseSprites.happy
       : phase !== "idle"
       ? companionId === "yaoni"
-        ? "/mascot/yaoni-seal-charge.png"
+        ? "/mascot/yaoni-seal-charge.svg"
         : companion.poseSprites.zen
       : companion.poseSprites.idle;
 
