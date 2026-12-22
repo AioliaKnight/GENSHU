@@ -74,7 +74,7 @@ export function InfoExplainer({
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className="w-full text-left bg-[var(--bg-card)]/80 hover:bg-[var(--bg-card)] rounded-[4px] px-4 py-2.5 border border-[var(--border-subtle)] hover:border-[var(--accent-brand)]/40 flex items-center justify-between gap-3 cursor-pointer transition-colors group"
+            className="w-full text-left bg-[var(--bg-card)]/80 hover:bg-[var(--bg-card)] rounded-lg px-4 py-2.5 border border-[var(--border-subtle)] hover:border-[var(--accent-brand)]/40 flex items-center justify-between gap-3 cursor-pointer transition-colors group"
             title={title}
           >
             <div className="flex items-center gap-2.5 min-w-0">
@@ -86,7 +86,7 @@ export function InfoExplainer({
                 {summary}
               </span>
             </div>
-            <span className="text-[11.5px] font-semibold tone-brand inline-flex items-center gap-0.5 shrink-0">
+            <span className="text-[11px] font-semibold tone-brand inline-flex items-center gap-0.5 shrink-0">
               <span className="hidden sm:inline">白話速讀</span>
               <span className="sm:hidden">詳解</span>
               <ChevronRight className="w-3.5 h-3.5" />
@@ -99,16 +99,16 @@ export function InfoExplainer({
         open={open}
         onOpenChange={setOpen}
         title={title}
-        description="出處與白話解讀"
+        description="典籍出處與現代解讀"
         icon={<Sparkles className="w-4 h-4" />}
         maxWidthClass="sm:max-w-xl"
       >
         <div className="p-5 space-y-4 text-xs sm:text-[13px] leading-[1.82]">
           {/* Core Summary / Everyday Analogy */}
           <div className="editorial-callout callout-gold space-y-1.5">
-            <div className="text-[11.5px] font-bold tone-gold flex items-center gap-1.5">
+            <div className="text-[11px] font-bold tone-gold flex items-center gap-1.5">
               <Compass className="w-3.5 h-3.5" />
-              {analogy ? "一句話比喻" : "核心概念"}
+              {analogy ? "一句話白話比喻" : "本頁核心概念"}
             </div>
             <p className="font-medium text-[var(--text-main)] leading-relaxed">
               {analogy || summary}
@@ -122,17 +122,17 @@ export function InfoExplainer({
 
           {/* Numbered Beginner Reading Steps */}
           <div className="space-y-2">
-            <div className="text-[11.5px] font-bold tracking-wider tone-gold flex items-center gap-1.5">
+            <div className="text-[11px] font-bold tracking-wider tone-gold flex items-center gap-1.5">
               <Sparkles className="w-3.5 h-3.5" />
-              三步看重點
+              新手三步看盤重點
             </div>
             <div className="space-y-2">
               {details.map((line, i) => (
                 <div
                   key={i}
-                  className="studio-step-card flex items-start gap-2.5 rounded-[3px] px-3.5 py-2.5"
+                  className="studio-step-card flex items-start gap-2.5 rounded-xl px-3.5 py-2.5"
                 >
-                  <span className="w-6 h-6 rounded-md bg-[var(--accent-brand-bg)] tone-brand border border-[var(--accent-brand)]/25 font-mono text-[11.5px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+                  <span className="w-6 h-6 rounded-md bg-[var(--accent-brand-bg)] tone-brand border border-[var(--accent-brand)]/25 font-mono text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
                     0{i + 1}
                   </span>
                   <p className="text-[var(--text-main)]/92 leading-relaxed">{line}</p>
@@ -144,9 +144,9 @@ export function InfoExplainer({
           {/* Anti-Fatalism / Common Misconception Guardrail */}
           {avoidPitfall && (
             <div className="editorial-callout callout-cinnabar space-y-1">
-              <div className="text-[11.5px] font-bold tone-cinnabar flex items-center gap-1.5">
+              <div className="text-[11px] font-bold tone-cinnabar flex items-center gap-1.5">
                 <AlertCircle className="w-3.5 h-3.5" />
-                常見誤區
+                新手最常見誤區（防踩雷提醒）
               </div>
               <p className="text-xs text-[var(--text-main)]/92 leading-relaxed">{avoidPitfall}</p>
             </div>
@@ -154,10 +154,10 @@ export function InfoExplainer({
 
           {/* Clickable Interactive Jargon Chips */}
           {resolvedTerms.length > 0 && (
-            <div className="surface-elevated rounded-[3px] p-3.5 space-y-2 border border-[var(--border-subtle)]">
-              <div className="text-[11.5px] font-bold tone-indigo flex items-center gap-1.5">
+            <div className="surface-elevated rounded-xl p-3.5 space-y-2 border border-[var(--border-subtle)]">
+              <div className="text-[11px] font-bold tone-indigo flex items-center gap-1.5">
                 <HelpCircle className="w-3.5 h-3.5" />
-                關鍵術語 · 點詞看白話
+                本頁關鍵術語（點擊任一詞彙立即白話翻譯）
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {resolvedTerms.map((termKey) => (
@@ -176,22 +176,22 @@ export function InfoExplainer({
                   setOpen(false);
                   onOpenGlossary();
                 }}
-                className="px-3.5 py-2 rounded-[4px] btn-secondary text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+                className="px-3.5 py-2 rounded-lg btn-secondary text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors"
               >
                 <BookMarked className="w-3.5 h-3.5 tone-brand" />
-                打開典籍百科 ⌘K
+                打開完整典籍百科 (⌘K)
               </button>
             ) : (
-              <span className="text-[11.5px] text-[var(--text-muted)]">
-                虛線底線的詞都能點
+              <span className="text-[11px] text-[var(--text-muted)]">
+                頁面內所有帶虛線底線的詞彙皆可直接點擊翻譯
               </span>
             )}
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="min-h-[38px] px-5 py-1.5 rounded-[4px] btn-imperial text-xs font-semibold cursor-pointer active:scale-95 ml-auto"
+              className="min-h-[38px] px-5 py-1.5 rounded-lg btn-imperial text-xs font-semibold cursor-pointer active:scale-95 ml-auto"
             >
-              繼續看盤
+              了解，繼續看盤
             </button>
           </div>
         </div>

@@ -155,7 +155,7 @@ export function SegmentedTabs<T extends string>({
     <div
       role="tablist"
       aria-label={ariaLabel}
-      className={`inline-flex flex-wrap items-center gap-1 p-1 rounded-[4px] segmented-track text-xs ${className}`}
+      className={`inline-flex flex-wrap items-center gap-1 p-1 rounded-lg segmented-track text-xs ${className}`}
     >
       {items.map((item, idx) => {
         const Icon = item.icon;
@@ -216,7 +216,7 @@ export function MobileDisclosureSection({
   return (
     <details
       open={defaultOpen}
-      className={`group surface-elevated rounded-[3px] border border-[var(--border-subtle)] overflow-hidden ${className}`}
+      className={`group surface-elevated rounded-xl border border-[var(--border-subtle)] overflow-hidden ${className}`}
     >
       <summary className="list-none [&::-webkit-details-marker]:hidden min-h-[44px] px-3.5 py-2.5 flex items-center justify-between gap-2 cursor-pointer touch-manipulation select-none text-xs sm:text-[13px] font-bold text-[var(--text-main)]">
         <span className="inline-flex items-center gap-2 min-w-0">
@@ -270,7 +270,6 @@ export function SongCornerMarks({
   size?: "sm" | "md";
   className?: string;
 }) {
-  if (!className.includes("scroll-moment")) return null;
   const pos =
     size === "sm"
       ? {
@@ -296,8 +295,7 @@ export function SongCornerMarks({
 }
 
 /**
- * Single-character paper-slip chop (素箋單字籤): ink glyph + hairline.
- * Cinnabar stays reserved for the pivot dot / one true solid seal per page.
+ * CIS v7.6 Song-Edition Vermilion Single-Character Seal Chop (朱砂單字落款印).
  */
 export function SongVermilionChop({
   char,
@@ -308,20 +306,19 @@ export function SongVermilionChop({
   size?: "sm" | "md";
   className?: string;
 }) {
-  const dot = size === "md" ? "w-1.5 h-1.5" : "w-1 h-1";
+  const box = size === "md" ? "w-6 h-6 text-[12px]" : "w-5 h-5 text-[11.5px]";
   return (
     <span
       aria-hidden="true"
-      className={`inline-flex items-center gap-1 font-serif-editorial text-[11.5px] leading-none text-[var(--text-muted)] shrink-0 select-none ${className}`}
+      className={`inline-flex items-center justify-center rounded-[4px] border border-[var(--accent-cinnabar)]/55 bg-[var(--accent-cinnabar)]/[0.07] font-serif-editorial font-bold leading-none tone-cinnabar shrink-0 select-none ${box} ${className}`}
     >
-      <span className={`rounded-full bg-[var(--accent-gold)] ${dot}`} />
       {char}
     </span>
   );
 }
 
 /**
- * CIS v7.6 Exhibition Plate Frame (宋版圖版框).
+ * CIS v7.6 Museum Exhibition Plate Frame (宋版美術館圖版框).
  * Enforces flat wabi-sabi hairline framing, corner registration marks, dark-mode glaze harmony,
  * and lazy async decoding for non-hero editorial artworks.
  */
@@ -344,9 +341,9 @@ export function SongExhibitionPlate({
 }) {
   return (
     <figure
-      className={`relative rounded-[3px] overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] ${className}`}
+      className={`relative rounded-2xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] ${className}`}
     >
-      <div className={`relative w-full overflow-hidden plate-pattern-ground ${aspectClass}`}>
+      <div className={`relative w-full overflow-hidden ${aspectClass}`}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={src}
@@ -361,7 +358,7 @@ export function SongExhibitionPlate({
         />
         <SongCornerMarks size="sm" />
       </div>
-      <figcaption className="px-4 py-2.5 border-t border-[var(--border-subtle)] bg-[var(--bg-card)] flex flex-wrap items-center justify-between gap-2 text-[11.5px]">
+      <figcaption className="px-4 py-2.5 border-t border-[var(--border-subtle)] bg-[var(--bg-card)]/90 flex flex-wrap items-center justify-between gap-2 text-[11.5px]">
         <span className="font-mono font-semibold tracking-[0.14em] tone-gold uppercase">
           {plateNo}
         </span>
@@ -460,7 +457,7 @@ export function SongFolioHero({
 
   return (
     <section
-      className={`relative antique-frame archival-corner-frame rounded-[3px] p-4 sm:p-6 overflow-hidden ${className}`}
+      className={`relative antique-frame archival-corner-frame rounded-xl p-4 sm:p-6 overflow-hidden ${className}`}
     >
       <div className="song-hero-glaze" aria-hidden="true" />
       <SongCornerMarks size="sm" />
@@ -526,7 +523,7 @@ export function EmptyGalleryState({
 }: EmptyGalleryStateProps) {
   return (
     <div
-      className={`relative antique-frame archival-corner-frame rounded-[3px] p-6 sm:p-8 text-center space-y-3 overflow-hidden ${className}`}
+      className={`relative antique-frame archival-corner-frame rounded-xl p-6 sm:p-8 text-center space-y-3 overflow-hidden ${className}`}
     >
       <div className="song-hero-glaze" aria-hidden="true" />
       <SongCornerMarks size="sm" />
@@ -550,7 +547,7 @@ export function EmptyGalleryState({
             <button
               type="button"
               onClick={onAction}
-              className="min-h-[40px] px-4 py-2 rounded-[3px] btn-imperial text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer btn-tactile"
+              className="min-h-[40px] px-4 py-2 rounded-xl btn-imperial text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer btn-tactile"
             >
               {actionLabel}
             </button>

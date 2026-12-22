@@ -2,7 +2,6 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import {
   BrandEmblem,
   BrandLockup,
@@ -13,7 +12,7 @@ import { TaijiThemeToggle } from "@/components/common/TaijiThemeToggle";
 import { SiteMasthead } from "@/components/layout/SiteMasthead";
 import { BRAND_IDENTITY } from "@/lib/brand";
 import { GENSHU_MASCOT_TRIO, type MascotId } from "@/lib/mascot/genshuTrioProfile";
-import { applySavedTheme, writeThemeMode } from "@/lib/storage";
+import { STORAGE_KEYS } from "@/lib/storage";
 import {
   ArrowRight,
   ChevronDown,
@@ -36,46 +35,6 @@ const BRAND_SECTIONS = [
 ] as const;
 
 type BrandSectionId = (typeof BRAND_SECTIONS)[number]["id"];
-
-
-const VI_ASSET_GROUPS = [
-  {
-    title: "標誌鎖定",
-    items: [
-      { label: "英主中輔 · 青瓷底", src: "/brand/vi/logo/lockup/genshu-lockup-en-primary-celadon.svg" },
-      { label: "英主中輔 · 白底", src: "/brand/vi/logo/lockup/genshu-lockup-en-primary-white.svg" },
-      { label: "英主中輔 · 黑底鎏金", src: "/brand/vi/logo/lockup/genshu-lockup-en-primary-obsidian.svg" },
-      { label: "圓相圖標 · 青瓷底", src: "/brand/vi/logo/mark/genshu-mark-standard-celadon.svg" },
-    ],
-  },
-  {
-    title: "圖紋與紋理",
-    items: [
-      { label: "品牌圖紋", src: "/brand/vi/pattern/pattern-enso-orbit-sheet-celadon.svg" },
-      { label: "星軌紋 · 黑底", src: "/brand/vi/pattern/pattern-star-track-obsidian.svg" },
-      { label: "宋版格紋 · 宣白", src: "/brand/vi/pattern/pattern-song-lattice-white.svg" },
-      { label: "黑底鎏金紋理", src: "/brand/vi/pattern/texture-obsidian-foil-1920x1080.svg" },
-    ],
-  },
-  {
-    title: "子品牌",
-    items: [
-      { label: "GENSHU · TAROT", src: "/brand/vi/subbrand/tarot/genshu-tarot-lockup-horizontal-ground.svg" },
-      { label: "GENSHU · BAZI 八字", src: "/brand/vi/subbrand/bazi/genshu-bazi-lockup-horizontal-ground.svg" },
-      { label: "GENSHU · ZIWEI 紫微", src: "/brand/vi/subbrand/ziwei/genshu-ziwei-lockup-horizontal-ground.svg" },
-      { label: "塔羅圖標", src: "/brand/vi/subbrand/tarot/genshu-tarot-mark-ground.svg" },
-    ],
-  },
-  {
-    title: "社群版型",
-    items: [
-      { label: "貼文 · 去繁存真", src: "/brand/vi/social/ig-post-celadon-quote-1080x1350.svg" },
-      { label: "分享印卡 · 青瓷底", src: "/brand/vi/social/share-card-v2-celadon-1080x1350.svg" },
-      { label: "限時動態 · 黑底", src: "/brand/vi/social/ig-story-obsidian-1080x1920.svg" },
-      { label: "日課貼文", src: "/brand/vi/social/ig-post-daily-1080x1350.svg" },
-    ],
-  },
-] as const;
 
 const MASCOT_IDS: MascotId[] = ["xuanhu", "shuhe", "yaoni"];
 
@@ -105,7 +64,13 @@ export function BrandPageClient() {
       }));
 
   useEffect(() => {
-    setIsYin(applySavedTheme());
+    try {
+      const saved = localStorage.getItem(STORAGE_KEYS.THEME);
+      const dark = saved === "ink" || document.documentElement.classList.contains("theme-ink");
+      setIsYin(dark);
+    } catch {
+      setIsYin(false);
+    }
   }, []);
 
   useEffect(() => {
@@ -130,7 +95,12 @@ export function BrandPageClient() {
   const handleToggleTheme = () => {
     const next = !isYin;
     setIsYin(next);
-    writeThemeMode(next ? "ink" : "paper");
+    try {
+      localStorage.setItem(STORAGE_KEYS.THEME, next ? "ink" : "paper");
+      document.documentElement.classList.toggle("theme-ink", next);
+    } catch {
+      // ignore storage errors
+    }
   };
 
   return (
@@ -169,7 +139,7 @@ export function BrandPageClient() {
                   aria-current={isActive ? "location" : undefined}
                   className={`relative px-2.5 py-2 text-[12.5px] font-serif-editorial tracking-[0.14em] transition-colors whitespace-nowrap ${
                     isActive
-                      ? "tone-brand font-semibold"
+                      ? "tone-brand font-bold"
                       : "text-[var(--text-secondary)] hover:text-[var(--text-main)] font-medium"
                   }`}
                 >
@@ -191,7 +161,7 @@ export function BrandPageClient() {
           <>
             <Link
               href="/"
-              className="hidden sm:inline-flex min-h-[36px] items-center gap-1.5 px-3 py-1.5 rounded-[3px] text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)]/80 transition-colors btn-tactile whitespace-nowrap"
+              className="hidden sm:inline-flex min-h-[36px] items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)]/80 transition-colors btn-tactile whitespace-nowrap"
             >
               <Layers className="w-3.5 h-3.5 tone-gold shrink-0" />
               <span>產品介紹</span>
@@ -200,7 +170,7 @@ export function BrandPageClient() {
               href="/home"
               aria-label="前往 APP 首頁"
               title="前往 APP 首頁"
-              className="inline-flex min-h-[40px] sm:min-h-[36px] items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-[3px] text-xs font-semibold btn-imperial btn-tactile whitespace-nowrap touch-manipulation"
+              className="inline-flex min-h-[40px] sm:min-h-[36px] items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-xl text-xs font-semibold btn-imperial btn-tactile whitespace-nowrap touch-manipulation"
             >
               <Home className="w-3.5 h-3.5 shrink-0" />
               <span className="sm:hidden">APP</span>
@@ -306,7 +276,7 @@ export function BrandPageClient() {
 
                 {/* Editorial Display Headline & Poetic Lead */}
                 <div className="space-y-5">
-                  <h1 className="font-serif-editorial text-3xl sm:text-[46px] lg:text-[52px] font-semibold tracking-[0.06em] leading-[1.28] text-[var(--text-main)] text-balance max-w-3xl mx-auto">
+                  <h1 className="font-serif-editorial text-3xl sm:text-[46px] lg:text-[52px] font-bold tracking-[0.06em] leading-[1.28] text-[var(--text-main)] text-balance max-w-3xl mx-auto">
                     {BRAND_IDENTITY.brandStory.headline}
                   </h1>
                   <p className="editorial-prose text-sm sm:text-[15.5px] leading-[1.95] text-[var(--text-secondary)] max-w-xl mx-auto">
@@ -320,7 +290,7 @@ export function BrandPageClient() {
                     aria-hidden="true"
                     className="w-20 h-px bg-gradient-to-r from-transparent via-[var(--accent-gold)]/55 to-transparent"
                   />
-                  <blockquote className="inline-flex items-center justify-center gap-2.5 flex-wrap px-2 py-0 border-l-0 bg-transparent text-sm sm:text-[17px] font-serif-editorial tracking-[0.18em] text-[var(--text-main)]">
+                  <blockquote className="inline-flex items-center justify-center gap-2.5 flex-wrap px-2 text-sm sm:text-[17px] font-serif-editorial tracking-[0.18em] text-[var(--text-main)]">
                     <span>「{BRAND_IDENTITY.cisMotto}」</span>
                     <span
                       aria-hidden="true"
@@ -338,16 +308,16 @@ export function BrandPageClient() {
                 {/* Gallery-Proportioned Actions */}
                 <div className="flex flex-wrap items-center justify-center gap-3.5 pt-2">
                   <Link
-                    href="/onboarding"
-                    className="btn-imperial btn-tactile px-7 py-3 rounded-[4px] text-xs sm:text-sm font-semibold tracking-[0.06em] inline-flex items-center gap-2 touch-manipulation"
+                    href="/home"
+                    className="btn-imperial btn-tactile px-7 py-3 rounded-full text-xs sm:text-sm font-semibold tracking-[0.06em] inline-flex items-center gap-2 touch-manipulation"
                   >
                     <Home className="w-4 h-4" />
-                    <span>開始排盤</span>
+                    <span>前往 APP 首頁</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                   <Link
                     href="/"
-                    className="btn-secondary btn-tactile px-6 py-3 rounded-[4px] text-xs sm:text-sm font-semibold tracking-[0.06em] inline-flex items-center gap-2 touch-manipulation"
+                    className="btn-secondary btn-tactile px-6 py-3 rounded-full text-xs sm:text-sm font-semibold tracking-[0.06em] inline-flex items-center gap-2 touch-manipulation"
                   >
                     <Layers className="w-4 h-4 tone-gold" />
                     <span>瀏覽產品介紹</span>
@@ -362,10 +332,10 @@ export function BrandPageClient() {
         <section id="etymology" className="scroll-mt-20 max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 space-y-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-2 max-w-2xl">
-              <div className="eyebrow-editorial">
+              <div className="text-[11.5px] font-mono tracking-[0.2em] uppercase tone-brand font-bold">
                 01 · {BRAND_IDENTITY.brandEtymology.eyebrow}
               </div>
-              <h2 className="font-serif-editorial text-2xl sm:text-[32px] font-semibold tracking-[0.03em] leading-snug">
+              <h2 className="font-serif-editorial text-2xl sm:text-[32px] font-bold tracking-[0.03em] leading-snug">
                 {BRAND_IDENTITY.brandEtymology.title}
               </h2>
             </div>
@@ -384,7 +354,7 @@ export function BrandPageClient() {
               >
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none select-none absolute -right-1 top-3 font-serif-editorial text-7xl sm:text-8xl font-semibold text-[var(--accent-gold)] opacity-[0.07] leading-none"
+                  className="pointer-events-none select-none absolute -right-1 top-3 font-serif-editorial text-7xl sm:text-8xl font-bold text-[var(--accent-gold)] opacity-[0.07] leading-none"
                 >
                   {item.glyph === "GENSHU" ? "書" : item.glyph}
                 </span>
@@ -393,13 +363,13 @@ export function BrandPageClient() {
                     <span
                       className={
                         item.glyph === "GENSHU"
-                          ? "font-display-latin text-2xl sm:text-[28px] font-semibold tracking-[0.18em]"
-                          : "font-serif-editorial text-4xl sm:text-5xl font-semibold leading-none"
+                          ? "font-display-latin text-2xl sm:text-[28px] font-bold tracking-[0.18em]"
+                          : "font-serif-editorial text-4xl sm:text-5xl font-bold leading-none"
                       }
                     >
                       {item.glyph}
                     </span>
-                    <span className="text-[11.5px] font-mono tracking-[0.14em] tone-gold font-semibold">
+                    <span className="text-[11.5px] font-mono tracking-[0.14em] tone-gold font-bold">
                       {item.roman}
                     </span>
                   </div>
@@ -429,10 +399,10 @@ export function BrandPageClient() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
               <div className="lg:col-span-7 space-y-6">
                 <div className="space-y-2.5">
-                  <div className="eyebrow-editorial">
+                  <div className="text-[11.5px] font-mono tracking-[0.2em] uppercase tone-brand font-bold">
                     02 · 品牌故事
                   </div>
-                  <h2 className="font-serif-editorial text-2xl sm:text-[32px] font-semibold tracking-[0.03em] leading-[1.3]">
+                  <h2 className="font-serif-editorial text-2xl sm:text-[32px] font-bold tracking-[0.03em] leading-[1.3]">
                     {BRAND_IDENTITY.manifestoLead}
                   </h2>
                 </div>
@@ -447,22 +417,29 @@ export function BrandPageClient() {
               </div>
 
               <div className="lg:col-span-5 space-y-4">
-                <figure className="rounded-[3px] overflow-hidden border border-[var(--border-subtle)] surface-card">
-                  <Image src="/brand/vi/pattern/pattern-enso-orbit-sheet-celadon.svg" alt="圓相星軌圖紋" width={800} height={600} className="w-full aspect-[4/3] object-cover" />
+                <figure className="rounded-2xl overflow-hidden border border-[var(--border-subtle)] surface-card">
+                  <img
+                    src="/brand/landing-dual-mirror.jpg"
+                    alt="東方羅經與西洋星盤雙鏡映照概念視覺"
+                    className="w-full aspect-[4/3] object-cover dark:brightness-[0.84] dark:contrast-[1.05]"
+                    loading="lazy"
+                    decoding="async"
+                  />
                   <figcaption className="px-4 py-2.5 border-t border-[var(--border-subtle)]/80 flex items-center justify-between gap-2 text-[11.5px] text-[var(--text-muted)]">
-                    <span className="font-serif-editorial tracking-[0.06em]">東西雙鏡 · 品牌圖紋</span>
+                    <span className="font-mono tracking-[0.14em] tone-gold font-semibold">PLATE I</span>
+                    <span className="font-serif-editorial tracking-[0.06em]">東方羅經 × 西洋星盤雙鏡映照</span>
                   </figcaption>
                 </figure>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {BRAND_IDENTITY.pillars.map((pillar) => (
                     <div
                       key={pillar.id}
-                      className="rounded-[3px] p-4 surface-card border border-[var(--border-subtle)] space-y-1.5"
+                      className="rounded-xl p-4 surface-card border border-[var(--border-subtle)] space-y-1.5"
                     >
-                      <div className="text-xs font-mono font-semibold tone-gold">
+                      <div className="text-xs font-mono font-bold tone-gold">
                         {pillar.code}
                       </div>
-                      <div className="text-xs font-semibold text-[var(--text-main)] leading-snug">
+                      <div className="text-xs font-bold text-[var(--text-main)] leading-snug">
                         {pillar.title}
                       </div>
                       <p className="text-[11.5px] leading-relaxed text-[var(--text-muted)]">
@@ -474,9 +451,8 @@ export function BrandPageClient() {
               </div>
             </div>
 
-            <details className="exhibit-fold mt-10"><summary>展開 · 創辦人手記與演進三章</summary>
-{/* Founder's Study Note */}
-            <div className="mt-12 relative surface-card rounded-[3px] p-6 sm:p-8 border border-[var(--border-subtle)] overflow-hidden">
+            {/* Founder's Study Note */}
+            <div className="mt-12 relative surface-card rounded-2xl p-6 sm:p-8 border border-[var(--border-subtle)] overflow-hidden">
               <span aria-hidden="true" className="pointer-events-none absolute top-0 left-0 w-4 h-4 border-t border-l border-[var(--accent-gold)]/55" />
               <span aria-hidden="true" className="pointer-events-none absolute top-0 right-0 w-4 h-4 border-t border-r border-[var(--accent-gold)]/55" />
               <span aria-hidden="true" className="pointer-events-none absolute bottom-0 left-0 w-4 h-4 border-b border-l border-[var(--accent-gold)]/55" />
@@ -484,10 +460,10 @@ export function BrandPageClient() {
 
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                 <div className="lg:col-span-4 space-y-2.5">
-                  <div className="text-[11.5px] font-mono tracking-[0.18em] uppercase tone-gold font-semibold">
+                  <div className="text-[11.5px] font-mono tracking-[0.18em] uppercase tone-gold font-bold">
                     {BRAND_IDENTITY.founderLetter.eyebrow}
                   </div>
-                  <h3 className="font-serif-editorial text-lg sm:text-xl font-semibold text-[var(--text-main)] leading-snug">
+                  <h3 className="font-serif-editorial text-lg sm:text-xl font-bold text-[var(--text-main)] leading-snug">
                     {BRAND_IDENTITY.founderLetter.title}
                   </h3>
                 </div>
@@ -516,15 +492,15 @@ export function BrandPageClient() {
             <div className="mt-14 pt-12 border-t border-[var(--border-subtle)]/85 space-y-6">
               <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
                 <div className="space-y-1">
-                  <div className="text-[11.5px] font-mono tracking-[0.2em] uppercase tone-gold font-semibold">
-                    品牌演進
+                  <div className="text-[11.5px] font-mono tracking-[0.2em] uppercase tone-gold font-bold">
+                    CHRONICLE · 品牌演進三章
                   </div>
-                  <h3 className="font-serif-editorial text-lg sm:text-xl font-semibold text-[var(--text-main)]">
-                    從一張安靜的書桌，到隨身的命理書房
+                  <h3 className="font-serif-editorial text-lg sm:text-xl font-bold text-[var(--text-main)]">
+                    從一張安靜的書桌，走到隨你呼吸的當代命理書房
                   </h3>
                 </div>
                 <span className="text-xs text-[var(--text-muted)]">
-                  準確、溫潤、無壓力
+                  每一步更新，都回到「準確、溫潤、無壓力」三個起點
                 </span>
               </div>
 
@@ -532,11 +508,11 @@ export function BrandPageClient() {
                 {BRAND_IDENTITY.brandChronicle.map((act) => (
                   <article
                     key={act.numeral}
-                    className="surface-card rounded-[3px] p-5 sm:p-6 border border-[var(--border-subtle)] flex flex-col justify-between gap-4"
+                    className="surface-card rounded-2xl p-5 sm:p-6 border border-[var(--border-subtle)] flex flex-col justify-between gap-4"
                   >
                     <div className="space-y-3">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="inline-flex items-center justify-center w-8 h-8 rounded-[4px] border border-[var(--accent-gold)]/45 font-serif-editorial text-sm font-semibold tone-gold">
+                        <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-[var(--accent-gold)]/45 font-serif-editorial text-sm font-bold tone-gold">
                           {act.numeral}
                         </span>
                         <span className="text-[11.5px] font-mono tracking-[0.12em] text-[var(--text-muted)]">
@@ -547,7 +523,7 @@ export function BrandPageClient() {
                         <div className="text-[11.5px] font-semibold tone-brand tracking-[0.06em]">
                           {act.phase}
                         </div>
-                        <h4 className="font-serif-editorial text-base font-semibold text-[var(--text-main)] leading-snug">
+                        <h4 className="font-serif-editorial text-base font-bold text-[var(--text-main)] leading-snug">
                           {act.title}
                         </h4>
                       </div>
@@ -563,7 +539,6 @@ export function BrandPageClient() {
                 ))}
               </div>
             </div>
-</details>
           </div>
         </section>
 
@@ -571,10 +546,10 @@ export function BrandPageClient() {
         <section id="philosophy" className="scroll-mt-20 max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 space-y-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-2 max-w-2xl">
-              <div className="text-[11.5px] font-mono tracking-[0.2em] uppercase tone-gold font-semibold">
+              <div className="text-[11.5px] font-mono tracking-[0.2em] uppercase tone-gold font-bold">
                 03 · {BRAND_IDENTITY.coreMetaphor.label}
               </div>
-              <h2 className="font-serif-editorial text-2xl sm:text-[32px] font-semibold tracking-[0.03em] leading-snug">
+              <h2 className="font-serif-editorial text-2xl sm:text-[32px] font-bold tracking-[0.03em] leading-snug">
                 {BRAND_IDENTITY.coreMetaphor.title}
               </h2>
             </div>
@@ -583,8 +558,7 @@ export function BrandPageClient() {
             </p>
           </div>
 
-          <details className="exhibit-fold mt-10"><summary>展開 · 三種視角與七階</summary>
-{/* 3 Core Editorial Perspectives — Clean Hairline Dividers */}
+          {/* 3 Core Editorial Perspectives — Clean Hairline Dividers */}
           <div className="grid grid-cols-1 md:grid-cols-3 border-y border-[var(--border-subtle)] divide-y md:divide-y-0 md:divide-x divide-[var(--border-subtle)]">
             {BRAND_IDENTITY.philosophyPerspectives.map((item, idx) => (
               <article
@@ -594,14 +568,14 @@ export function BrandPageClient() {
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[11.5px] font-mono tracking-[0.14em] tone-gold font-semibold">
+                  <span className="text-[11.5px] font-mono tracking-[0.14em] tone-gold font-bold">
                     {item.code}
                   </span>
                   <span className="text-[11.5px] font-mono text-[var(--text-muted)]">
                     {item.en}
                   </span>
                 </div>
-                <h3 className="font-serif-editorial text-base sm:text-[17px] font-semibold text-[var(--text-main)] leading-snug">
+                <h3 className="font-serif-editorial text-base sm:text-[17px] font-bold text-[var(--text-main)] leading-snug">
                   {item.title}
                 </h3>
                 <p className="text-xs sm:text-[13.5px] leading-[1.9] text-[var(--text-secondary)]">
@@ -614,11 +588,11 @@ export function BrandPageClient() {
           {/* Classical Seven Pillars of Destiny */}
           <div className="space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
-              <div className="font-serif-editorial text-base sm:text-lg font-semibold text-[var(--text-main)]">
+              <div className="font-serif-editorial text-base sm:text-lg font-bold text-[var(--text-main)]">
                 「一命二運三風水，四積陰德五讀書，六名七相」
               </div>
               <p className="text-xs text-[var(--text-muted)]">
-                把力氣放在真正能掌握的地方
+                看清先天格局與後天自主的分層，把力氣放在真正能掌握的地方
               </p>
             </div>
 
@@ -626,21 +600,21 @@ export function BrandPageClient() {
               {BRAND_IDENTITY.sevenPillarsOfDestiny.map((stage) => (
                 <div
                   key={stage.label}
-                  className="relative overflow-hidden surface-elevated rounded-[3px] p-5 border border-[var(--border-subtle)] flex flex-col justify-between gap-3.5"
+                  className="relative overflow-hidden surface-elevated rounded-2xl p-5 border border-[var(--border-subtle)] flex flex-col justify-between gap-3.5"
                 >
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none select-none absolute right-3 top-2 font-serif-editorial text-5xl font-semibold text-[var(--accent-gold)] opacity-[0.08] leading-none"
+                    className="pointer-events-none select-none absolute right-3 top-2 font-serif-editorial text-5xl font-bold text-[var(--accent-gold)] opacity-[0.08] leading-none"
                   >
                     {stage.order}
                   </span>
                   <div className="relative space-y-2">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-serif-editorial text-lg font-semibold tone-cinnabar">
+                      <span className="font-serif-editorial text-lg font-bold tone-cinnabar">
                         {stage.label}
                       </span>
                       <span
-                        className={`text-[11.5px] px-2 py-0.5 rounded-md font-semibold ${
+                        className={`text-[11.5px] px-2 py-0.5 rounded-md font-bold ${
                           stage.tier === "先天主軸"
                             ? "pill-cinnabar"
                             : stage.tier === "後天調適"
@@ -651,7 +625,7 @@ export function BrandPageClient() {
                         {stage.tier}
                       </span>
                     </div>
-                    <div className="text-xs font-semibold text-[var(--text-main)]">{stage.role}</div>
+                    <div className="text-xs font-bold text-[var(--text-main)]">{stage.role}</div>
                     <p className="text-xs leading-[1.82] text-[var(--text-secondary)]">
                       {stage.meaning}
                     </p>
@@ -663,16 +637,16 @@ export function BrandPageClient() {
               ))}
 
               {/* 8th Slot: Editorial Synthesis Plaque */}
-              <div className="relative surface-card rounded-[3px] p-5 border border-[var(--accent-gold)]/45 flex flex-col justify-between gap-3">
+              <div className="relative surface-card rounded-2xl p-5 border border-[var(--accent-gold)]/45 flex flex-col justify-between gap-3">
                 <div className="space-y-2">
-                  <div className="text-[11.5px] font-mono tracking-[0.16em] uppercase tone-gold font-semibold">
-                    總綱
+                  <div className="text-[11.5px] font-mono tracking-[0.16em] uppercase tone-gold font-bold">
+                    SYNTHESIS · 總綱
                   </div>
-                  <h4 className="font-serif-editorial text-base font-semibold text-[var(--text-main)] leading-snug">
+                  <h4 className="font-serif-editorial text-base font-bold text-[var(--text-main)] leading-snug">
                     先天給出座標，後天由你掌舵
                   </h4>
                   <p className="text-xs leading-[1.82] text-[var(--text-secondary)]">
-                    多數時候，改變來自修身與環境。看懂命與運，是為了走得更從容。
+                    七階之中，真正握在自己手上的修身與環境調適占了絕大多數。看懂命與運，是為了讓每一步走得更從容篤定。
                   </p>
                 </div>
                 <div className="pt-2.5 border-t border-[var(--border-subtle)]/70 flex items-center justify-between text-[11.5px] font-serif-editorial tone-brand font-semibold">
@@ -684,7 +658,6 @@ export function BrandPageClient() {
               </div>
             </div>
           </div>
-</details>
         </section>
 
         {/* 6. Section 04: Five Brand Principles & Privacy Standards */}
@@ -692,15 +665,15 @@ export function BrandPageClient() {
           <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-10">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
               <div className="space-y-2 max-w-2xl">
-                <div className="eyebrow-editorial">
+                <div className="text-[11.5px] font-mono tracking-[0.2em] uppercase tone-brand font-bold">
                   04 · 五大原則
                 </div>
-                <h2 className="font-serif-editorial text-2xl sm:text-[32px] font-semibold tracking-[0.03em] leading-snug">
+                <h2 className="font-serif-editorial text-2xl sm:text-[32px] font-bold tracking-[0.03em] leading-snug">
                   我們如何對待你的命盤與信任
                 </h2>
               </div>
               <p className="text-xs sm:text-sm text-[var(--text-muted)] max-w-md leading-[1.85]">
-                這五項原則，貫穿玄樞每個頁面。
+                從天文計算、典籍詮釋到隱私保存，這五項原則貫穿玄樞的每一個頁面。
               </p>
             </div>
 
@@ -709,12 +682,12 @@ export function BrandPageClient() {
               <div className="lg:col-span-7 border-y border-[var(--border-subtle)] divide-y divide-[var(--border-subtle)]">
                 {BRAND_IDENTITY.brandVows.map((vow) => (
                   <article key={vow.code} className="py-5 sm:py-6 flex items-start gap-4 sm:gap-5">
-                    <span className="text-xs font-mono font-semibold tone-gold pt-1 shrink-0 w-7">
+                    <span className="text-xs font-mono font-bold tone-gold pt-1 shrink-0 w-7">
                       {vow.code}
                     </span>
                     <div className="space-y-1.5 min-w-0">
                       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
-                        <h3 className="font-serif-editorial text-base font-semibold text-[var(--text-main)]">
+                        <h3 className="font-serif-editorial text-base font-bold text-[var(--text-main)]">
                           {vow.title}
                         </h3>
                         <span className="text-[11.5px] font-mono text-[var(--text-muted)]">
@@ -730,9 +703,9 @@ export function BrandPageClient() {
               </div>
 
               {/* Right 5 cols: Privacy & Ethics Charter Plaque */}
-              <div className="lg:col-span-5 surface-card rounded-[3px] p-6 sm:p-7 border border-[var(--border-subtle)] space-y-5">
+              <div className="lg:col-span-5 surface-card rounded-2xl p-6 sm:p-7 border border-[var(--border-subtle)] space-y-5">
                 <div className="flex items-center justify-between gap-2 pb-3 border-b border-[var(--border-subtle)]/80">
-                  <div className="flex items-center gap-2 font-serif-editorial font-semibold text-base">
+                  <div className="flex items-center gap-2 font-serif-editorial font-bold text-base">
                     <ShieldCheck className="w-4 h-4 tone-jade" />
                     <span>書房三項基本準則</span>
                   </div>
@@ -747,9 +720,9 @@ export function BrandPageClient() {
                   {BRAND_IDENTITY.commercialStandards.map((std, i) => (
                     <div
                       key={i}
-                      className="surface-elevated rounded-[3px] p-4 text-xs sm:text-[13px] leading-[1.88] text-[var(--text-secondary)] border border-[var(--border-subtle)]/70 flex items-start gap-3"
+                      className="surface-elevated rounded-xl p-4 text-xs sm:text-[13px] leading-[1.88] text-[var(--text-secondary)] border border-[var(--border-subtle)]/70 flex items-start gap-3"
                     >
-                      <span className="text-[11.5px] font-mono font-semibold tone-jade pt-0.5 shrink-0">
+                      <span className="text-[11.5px] font-mono font-bold tone-jade pt-0.5 shrink-0">
                         0{i + 1}
                       </span>
                       <span>{std}</span>
@@ -765,35 +738,34 @@ export function BrandPageClient() {
         <section id="how-it-helps" className="scroll-mt-20 max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 space-y-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-2 max-w-2xl">
-              <div className="text-[11.5px] font-mono tracking-[0.2em] uppercase tone-gold font-semibold">
+              <div className="text-[11.5px] font-mono tracking-[0.2em] uppercase tone-gold font-bold">
                 05 · 實際用途
               </div>
-              <h2 className="font-serif-editorial text-2xl sm:text-[32px] font-semibold tracking-[0.03em] leading-snug">
-                什麼時候打開玄樞？
+              <h2 className="font-serif-editorial text-2xl sm:text-[32px] font-bold tracking-[0.03em] leading-snug">
+                什麼時候打開玄樞，最能幫上你的忙？
               </h2>
             </div>
             <p className="text-xs sm:text-sm text-[var(--text-secondary)] max-w-md leading-[1.85]">
-              從生涯轉折到日常決策，都有工具可用。
+              不用等大事發生，也不必懂命理名詞——從生涯轉折、感情相處到日常決策，都有對應的工具能直接查出方向。
             </p>
           </div>
 
-          <details className="exhibit-fold mt-10"><summary>展開 · 日常情境與東西分工</summary>
-{/* 5 Everyday Moments — Rhythmic 2+3 Editorial Bento */}
+          {/* 5 Everyday Moments — Rhythmic 2+3 Editorial Bento */}
           <div className="grid grid-cols-1 md:grid-cols-6 gap-4">
             {BRAND_IDENTITY.lifestyleMoments.map((moment, idx) => (
               <div
                 key={moment.id}
-                className={`surface-card rounded-[3px] p-6 border border-[var(--border-subtle)] space-y-3 ${
+                className={`surface-card rounded-2xl p-6 border border-[var(--border-subtle)] space-y-3 ${
                   idx < 2 ? "md:col-span-3" : "md:col-span-2"
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-mono font-semibold tone-brand">0{idx + 1}</span>
+                  <span className="text-xs font-mono font-bold tone-brand">0{idx + 1}</span>
                   <span className="text-[11.5px] font-mono text-[var(--text-muted)]">
                     {moment.english}
                   </span>
                 </div>
-                <h3 className="font-serif-editorial text-base font-semibold text-[var(--text-main)] leading-snug">
+                <h3 className="font-serif-editorial text-base font-bold text-[var(--text-main)] leading-snug">
                   {moment.title}
                 </h3>
                 <p className="text-xs sm:text-[13.5px] leading-[1.9] text-[var(--text-secondary)]">
@@ -805,13 +777,13 @@ export function BrandPageClient() {
 
           {/* Concrete East vs West Division of Insight with Direct Studio Links */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="surface-card rounded-[3px] p-6 sm:p-7 border border-[var(--border-subtle)] flex flex-col justify-between gap-4">
+            <div className="surface-card rounded-2xl p-6 sm:p-7 border border-[var(--border-subtle)] flex flex-col justify-between gap-4">
               <div className="space-y-3">
-                <div className="text-xs font-mono font-semibold tone-cinnabar tracking-[0.14em]">
+                <div className="text-xs font-mono font-bold tone-cinnabar tracking-[0.14em]">
                   東方五脈・看外在時機與格局
                 </div>
                 <p className="text-xs sm:text-[13.5px] leading-[1.92] text-[var(--text-secondary)]">
-                  看環境與時機：今年進或守、空間怎麼調整、眼前事該進該退。
+                  擅長描繪大環境的順逆起伏與時間節點：今年適合主動爭取還是保守蓄力、哪個階段容易遇到貴人或變動、居家與工作空間怎麼調整比較順手，以及眼前這件事該進還是該退。
                 </p>
               </div>
               <div className="flex flex-wrap gap-1.5 pt-3 border-t border-[var(--border-subtle)]/75">
@@ -819,13 +791,13 @@ export function BrandPageClient() {
                   { label: "子平八字", href: "/bazi" },
                   { label: "紫微斗數", href: "/ziwei" },
                   { label: "易經梅花", href: "/iching" },
-                  { label: "奇門・六壬", href: "/tools" },
+                  { label: "奇門六壬", href: "/qimen" },
                   { label: "京房六爻", href: "/liuyao" },
                 ].map((m) => (
                   <Link
                     key={m.href}
                     href={m.href}
-                    className="text-[11.5px] px-2.5 py-1 rounded-[4px] surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-cinnabar)]/60 text-[var(--text-secondary)] hover:text-[var(--text-main)] transition-colors"
+                    className="text-[11.5px] px-2.5 py-1 rounded-lg surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-cinnabar)]/60 text-[var(--text-secondary)] hover:text-[var(--text-main)] transition-colors"
                   >
                     {m.label}
                   </Link>
@@ -833,13 +805,13 @@ export function BrandPageClient() {
               </div>
             </div>
 
-            <div className="surface-card rounded-[3px] p-6 sm:p-7 border border-[var(--border-subtle)] flex flex-col justify-between gap-4">
+            <div className="surface-card rounded-2xl p-6 sm:p-7 border border-[var(--border-subtle)] flex flex-col justify-between gap-4">
               <div className="space-y-3">
-                <div className="text-xs font-mono font-semibold tone-brand tracking-[0.14em]">
+                <div className="text-xs font-mono font-bold tone-brand tracking-[0.14em]">
                   西方五脈・看內在動機與節奏
                 </div>
                 <p className="text-xs sm:text-[13.5px] leading-[1.92] text-[var(--text-secondary)]">
-                  看內心與步調：耗神點、安全感、決策時該聽直覺還是等沉澱。
+                  擅長照見你的內在需求、情緒盲點與能量運作方式：為什麼某種工作特別耗神、在感情裡真正需要什麼安全感、做決定時該聽直覺還是等情緒沉澱，並透過抽牌替當下困惑理出線索。
                 </p>
               </div>
               <div className="flex flex-wrap gap-1.5 pt-3 border-t border-[var(--border-subtle)]/75">
@@ -853,7 +825,7 @@ export function BrandPageClient() {
                   <Link
                     key={m.href}
                     href={m.href}
-                    className="text-[11.5px] px-2.5 py-1 rounded-[4px] surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)]/60 text-[var(--text-secondary)] hover:text-[var(--text-main)] transition-colors"
+                    className="text-[11.5px] px-2.5 py-1 rounded-lg surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)]/60 text-[var(--text-secondary)] hover:text-[var(--text-main)] transition-colors"
                   >
                     {m.label}
                   </Link>
@@ -861,7 +833,6 @@ export function BrandPageClient() {
               </div>
             </div>
           </div>
-</details>
         </section>
 
         {/* 8. Section 06: Bookroom Mascot Trio & Target Audiences */}
@@ -870,15 +841,15 @@ export function BrandPageClient() {
             <div className="space-y-6">
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
                 <div className="space-y-2 max-w-2xl">
-                  <div className="eyebrow-editorial">
-                    06 · 三位夥伴
+                  <div className="text-[11.5px] font-mono tracking-[0.2em] uppercase tone-brand font-bold">
+                    06 · 書房三靈獸
                   </div>
-                  <h2 className="font-serif-editorial text-2xl sm:text-[32px] font-semibold tracking-[0.03em] leading-snug">
-                    三位陪你過日子的夥伴
+                  <h2 className="font-serif-editorial text-2xl sm:text-[32px] font-bold tracking-[0.03em] leading-snug">
+                    看盤之外，三位陪你過日子的書房夥伴
                   </h2>
                 </div>
                 <p className="text-xs sm:text-sm text-[var(--text-muted)] max-w-md leading-[1.85]">
-                  陪你把命盤讀得輕鬆一點。
+                  玄小狐、樞小鶴與窯小猊守在你的書房裡——偶爾說句大實話、偶爾陪你喘口氣，讓每天打開命盤多一點輕鬆與溫度。
                 </p>
               </div>
 
@@ -888,13 +859,13 @@ export function BrandPageClient() {
                   return (
                     <div
                       key={m.id}
-                      className="surface-card rounded-[3px] p-5 border border-[var(--border-subtle)] flex flex-col justify-between gap-4"
+                      className="surface-card rounded-2xl p-5 border border-[var(--border-subtle)] flex flex-col justify-between gap-4"
                     >
                       <div className="flex items-center gap-4">
-                        <div className="w-16 h-16 rounded-[3px] surface-elevated border border-[var(--border-subtle)] flex items-center justify-center shrink-0 overflow-hidden p-1.5">
+                        <div className="w-16 h-16 rounded-2xl surface-elevated border border-[var(--border-subtle)] flex items-center justify-center shrink-0 overflow-hidden p-1.5">
                           <img
                             src={m.avatarSrc}
-                            alt={`${m.nameZh} · ${m.species}`}
+                            alt={`${m.nameZh}（${m.species}）`}
                             className="w-full h-full object-contain"
                             loading="lazy"
                             decoding="async"
@@ -902,10 +873,10 @@ export function BrandPageClient() {
                         </div>
                         <div className="min-w-0 space-y-0.5">
                           <div className="flex items-center gap-2">
-                            <h3 className="font-serif-editorial text-base font-semibold text-[var(--text-main)]">
+                            <h3 className="font-serif-editorial text-base font-bold text-[var(--text-main)]">
                               {m.nameZh}
                             </h3>
-                            <span className="text-[11.5px] font-mono uppercase tone-gold font-semibold">
+                            <span className="text-[11.5px] font-mono uppercase tone-gold font-bold">
                               {m.nameEn}
                             </span>
                           </div>
@@ -930,8 +901,7 @@ export function BrandPageClient() {
               </div>
             </div>
 
-            <details className="exhibit-fold mt-10"><summary>展開 · 誰適合使用</summary>
-{/* Target Audiences */}
+            {/* Target Audiences */}
             <div className="space-y-5">
               <div className="text-[11.5px] font-mono tracking-[0.2em] uppercase text-[var(--text-muted)]">
                 誰適合使用玄樞
@@ -940,13 +910,13 @@ export function BrandPageClient() {
                 {BRAND_IDENTITY.targetAudiences.map((aud) => (
                   <div
                     key={aud.id}
-                    className="surface-card rounded-[3px] p-5 border border-[var(--border-subtle)] flex flex-col justify-between gap-4"
+                    className="surface-card rounded-2xl p-5 border border-[var(--border-subtle)] flex flex-col justify-between gap-4"
                   >
                     <div className="space-y-2">
                       <div className="text-[11.5px] font-mono tracking-[0.14em] uppercase tone-gold">
                         {aud.english}
                       </div>
-                      <h3 className="text-base font-semibold text-[var(--text-main)]">{aud.label}</h3>
+                      <h3 className="text-base font-bold text-[var(--text-main)]">{aud.label}</h3>
                       <p className="text-xs sm:text-[13px] leading-[1.85] text-[var(--text-secondary)]">
                         {aud.promise}
                       </p>
@@ -966,15 +936,14 @@ export function BrandPageClient() {
               </div>
             </div>
 
-</details>
             {/* 9. Section 07: Visual Identity, Song-Kiln Palette & Brand Sanctuaries (#cis) */}
             <div id="cis" className="scroll-mt-24 pt-6 border-t border-[var(--border-subtle)]/80 space-y-10">
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
                 <div className="space-y-2 max-w-2xl">
-                  <div className="text-[11.5px] font-mono tracking-[0.2em] uppercase tone-gold font-semibold">
-                    07 · 視覺識別
+                  <div className="text-[11.5px] font-mono tracking-[0.2em] uppercase tone-gold font-bold">
+                    07 · 視覺識別與宋瓷美學
                   </div>
-                  <h2 className="font-serif-editorial text-2xl sm:text-[32px] font-semibold tracking-[0.03em] leading-snug">
+                  <h2 className="font-serif-editorial text-2xl sm:text-[32px] font-bold tracking-[0.03em] leading-snug">
                     {BRAND_IDENTITY.aestheticCharter.title}
                   </h2>
                 </div>
@@ -985,10 +954,10 @@ export function BrandPageClient() {
 
               {/* Emblem Anatomy + Interactive Yang/Yin Preview */}
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-                <div className="lg:col-span-5 surface-card rounded-[3px] p-6 sm:p-7 border border-[var(--border-subtle)] flex flex-col justify-between gap-6">
+                <div className="lg:col-span-5 surface-card rounded-2xl p-6 sm:p-7 border border-[var(--border-subtle)] flex flex-col justify-between gap-6">
                   <div className="flex items-center justify-between gap-3">
-                    <span className="text-[11.5px] font-mono tracking-[0.16em] uppercase tone-gold font-semibold">
-                      EMBLEM · 品牌徽印
+                    <span className="text-[11.5px] font-mono tracking-[0.16em] uppercase tone-gold font-bold">
+                      EMBLEM · 品牌徽印解構
                     </span>
                     <button
                       type="button"
@@ -1008,7 +977,7 @@ export function BrandPageClient() {
                       <BrandEmblem size={68} variant="seal" className="rounded-full" />
                     </div>
                     <div className="space-y-1">
-                      <div className="font-display-latin text-base font-semibold tracking-[0.22em] text-[var(--text-main)]">
+                      <div className="font-display-latin text-base font-bold tracking-[0.22em] text-[var(--text-main)]">
                         GENSHU · 玄樞
                       </div>
                       <div className="text-xs text-[var(--text-muted)]">
@@ -1018,18 +987,18 @@ export function BrandPageClient() {
                   </div>
 
                   <p className="text-xs leading-[1.85] text-[var(--text-secondary)] pt-3 border-t border-[var(--border-subtle)]/70">
-                    外環取「一筆圓相」，內核是陰陽太極：變動裡，也能穩住自己。
+                    外環取宋代書畫「一筆圓相」，象徵在變動裡仍能圓融自守；內核融合陰陽太極的呼吸弧線，提醒順境與逆境本是一體兩面，懂得以靜制動，心就能穩在樞軸之上。
                   </p>
                 </div>
 
                 {/* Song-Kiln 6 Pigment Specimens */}
-                <div className="lg:col-span-7 surface-card rounded-[3px] p-6 sm:p-7 border border-[var(--border-subtle)] flex flex-col justify-between gap-5">
+                <div className="lg:col-span-7 surface-card rounded-2xl p-6 sm:p-7 border border-[var(--border-subtle)] flex flex-col justify-between gap-5">
                   <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
-                    <span className="text-[11.5px] font-mono tracking-[0.16em] uppercase tone-brand font-semibold">
-                      PALETTE · 六種顏色
+                    <span className="text-[11.5px] font-mono tracking-[0.16em] uppercase tone-brand font-bold">
+                      PALETTE · 宋瓷六韻色票
                     </span>
                     <span className="text-xs text-[var(--text-muted)]">
-                      低飽和、安靜好讀
+                      零高飽和螢光色・全站純平面零陰影
                     </span>
                   </div>
 
@@ -1037,15 +1006,19 @@ export function BrandPageClient() {
                     {BRAND_IDENTITY.kilnColorSpecimens.map((swatch) => (
                       <div
                         key={swatch.nameEn}
-                        className="rounded-[3px] overflow-hidden border border-[var(--border-subtle)] surface-elevated flex flex-col"
+                        className="rounded-xl overflow-hidden border border-[var(--border-subtle)] surface-elevated flex flex-col"
                       >
                         <div
-                          className="h-14 px-3 py-2 flex items-end border-b border-[var(--border-subtle)]/60"
-                          // Swatch label ink follows the official grounds, not ad-hoc hex
-                          style={{ backgroundColor: swatch.hex, color: swatch.isDarkSwatch ? "var(--ground-celadon-ink)" : "var(--text-main)" }}
+                          style={{ backgroundColor: swatch.hex }}
+                          className={`h-14 px-3 py-2 flex items-end justify-between border-b border-[var(--border-subtle)]/60 ${
+                            swatch.isDarkSwatch ? "text-[#F7F2E8]" : "text-[#22201D]"
+                          }`}
                         >
-                          <span className="font-serif-editorial text-xs font-semibold tracking-[0.08em]">
+                          <span className="font-serif-editorial text-xs font-bold tracking-[0.08em]">
                             {swatch.nameZh}
+                          </span>
+                          <span className="text-[11.5px] font-mono opacity-85">
+                            {swatch.hex}
                           </span>
                         </div>
                         <div className="p-3 space-y-1 flex-1">
@@ -1072,14 +1045,14 @@ export function BrandPageClient() {
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[11.5px] font-mono tracking-[0.14em] tone-gold font-semibold">
+                      <span className="text-[11.5px] font-mono tracking-[0.14em] tone-gold font-bold">
                         {pr.code}
                       </span>
                       <span className="text-[11.5px] font-mono text-[var(--text-muted)]">
                         {pr.en}
                       </span>
                     </div>
-                    <h3 className="font-serif-editorial text-base font-semibold text-[var(--text-main)]">
+                    <h3 className="font-serif-editorial text-base font-bold text-[var(--text-main)]">
                       {pr.title}
                     </h3>
                     <p className="text-xs sm:text-[13.5px] leading-[1.9] text-[var(--text-secondary)]">
@@ -1092,23 +1065,23 @@ export function BrandPageClient() {
               {/* Brand Ecosystem Sanctuaries */}
               <div className="space-y-4">
                 <div className="text-[11.5px] font-mono tracking-[0.2em] uppercase text-[var(--text-muted)]">
-                  兩個入口
+                  玄樞書房雙館版圖
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {BRAND_IDENTITY.brandSanctuaries.map((sanc) => (
                     <Link
                       key={sanc.id}
                       href={sanc.href}
-                      className="group surface-card rounded-[3px] p-6 border border-[var(--border-subtle)] hover:border-[var(--accent-gold)]/70 transition-colors flex flex-col justify-between gap-4"
+                      className="group surface-card rounded-2xl p-6 border border-[var(--border-subtle)] hover:border-[var(--accent-gold)]/70 transition-colors flex flex-col justify-between gap-4"
                     >
                       <div className="space-y-2.5">
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-[11.5px] font-mono tracking-[0.14em] uppercase tone-gold font-semibold">
+                          <span className="text-[11.5px] font-mono tracking-[0.14em] uppercase tone-gold font-bold">
                             {sanc.badge}
                           </span>
                           <ArrowRight className="w-4 h-4 text-[var(--text-muted)] group-hover:translate-x-0.5 group-hover:text-[var(--text-main)] transition-transform" />
                         </div>
-                        <h3 className="font-serif-editorial text-lg font-semibold text-[var(--text-main)]">
+                        <h3 className="font-serif-editorial text-lg font-bold text-[var(--text-main)]">
                           {sanc.name}
                         </h3>
                         <div className="text-xs font-semibold tone-brand">
@@ -1122,68 +1095,17 @@ export function BrandPageClient() {
                   ))}
                 </div>
               </div>
-
-              <details className="exhibit-fold mt-10"><summary>展開品牌素材</summary>
-{/* VI Asset Gallery + Downloads (public/brand/vi) */}
-              <div className="space-y-5">
-                <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
-                  <span className="text-[11.5px] font-mono tracking-[0.2em] uppercase tone-brand font-semibold">
-                    品牌素材下載
-                  </span>
-                  <span className="text-xs text-[var(--text-muted)]">
-                    媒體與合作露出可直接取用，請勿改色或重打字標。
-                  </span>
-                </div>
-                {VI_ASSET_GROUPS.map((group) => (
-                  <div key={group.title} className="space-y-3">
-                    <h3 className="font-serif-editorial text-sm font-semibold tracking-[0.08em] text-[var(--text-main)]">
-                      {group.title}
-                    </h3>
-                    <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-                      {group.items.map((item) => (
-                        <figure
-                          key={item.src}
-                          className="rounded-[3px] overflow-hidden border border-[var(--border-subtle)] surface-elevated flex flex-col"
-                        >
-                          <div className="aspect-[4/3] flex items-center justify-center overflow-hidden bg-[var(--bg-page)]">
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img
-                              src={item.src}
-                              alt={item.label}
-                              loading="lazy"
-                              decoding="async"
-                              className="h-full w-full object-contain"
-                            />
-                          </div>
-                          <figcaption className="flex items-center justify-between gap-2 p-3">
-                            <span className="text-[11.5px] font-semibold text-[var(--text-main)] leading-snug">
-                              {item.label}
-                            </span>
-                            <a
-                              href={item.src}
-                              download
-                              className="shrink-0 text-[11.5px] font-semibold tone-brand hover:underline touch-manipulation py-1"
-                            >
-                              下載 SVG
-                            </a>
-                          </figcaption>
-                        </figure>
-                      ))}
-                    </div>
-                  </div>
-                ))}
-              </div>
-</details>
             </div>
+
             {/* 10. Section 08: TA-Segmented Scenarios & High-Intent FAQ Gallery (#faq) */}
             <div id="faq" className="scroll-mt-24 pt-8 border-t border-[var(--border-subtle)]/80 space-y-8">
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
                 <div className="space-y-2 max-w-2xl">
-                  <div className="eyebrow-editorial">
-                    08 · 常見問答
+                  <div className="text-[11.5px] font-mono tracking-[0.2em] uppercase tone-brand font-bold">
+                    08 · 受眾情境與常見問答
                   </div>
-                  <h2 className="font-serif-editorial text-2xl sm:text-[32px] font-semibold tracking-[0.03em] leading-snug text-[var(--text-main)]">
-                    依你此刻的情境，找到解答
+                  <h2 className="font-serif-editorial text-2xl sm:text-[32px] font-bold tracking-[0.03em] leading-snug text-[var(--text-main)]">
+                    依你此刻的生活情境，找到最直接的解答
                   </h2>
                 </div>
                 <div className="flex items-center gap-2">
@@ -1222,7 +1144,7 @@ export function BrandPageClient() {
                         setActiveTaId(group.id);
                         setOpenFaqKey(`${group.id}-0`);
                       }}
-                      className={`relative text-left rounded-[3px] p-4 sm:p-5 border transition-colors cursor-pointer touch-manipulation flex flex-col justify-between gap-2.5 ${
+                      className={`relative text-left rounded-2xl p-4 sm:p-5 border transition-colors cursor-pointer touch-manipulation flex flex-col justify-between gap-2.5 ${
                         selected
                           ? "surface-elevated border-[var(--accent-gold)]/75"
                           : "surface-card border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
@@ -1230,7 +1152,7 @@ export function BrandPageClient() {
                     >
                       <div className="flex items-center justify-between gap-2">
                         <span
-                          className={`inline-flex items-center justify-center w-6 h-6 rounded-md border text-[11.5px] font-serif-editorial font-semibold ${
+                          className={`inline-flex items-center justify-center w-6 h-6 rounded-md border text-[11.5px] font-serif-editorial font-bold ${
                             selected
                               ? "border-[var(--accent-gold)]/70 tone-gold"
                               : "border-[var(--border-subtle)] text-[var(--text-muted)]"
@@ -1243,7 +1165,7 @@ export function BrandPageClient() {
                         </span>
                       </div>
                       <div className="space-y-0.5">
-                        <div className={`font-serif-editorial text-sm font-semibold leading-snug ${selected ? "tone-brand" : "text-[var(--text-main)]"}`}>
+                        <div className={`font-serif-editorial text-sm font-bold leading-snug ${selected ? "tone-brand" : "text-[var(--text-main)]"}`}>
                           {group.shortLabel}
                         </div>
                         <div className="text-[11.5px] font-mono text-[var(--text-muted)] truncate">
@@ -1265,7 +1187,7 @@ export function BrandPageClient() {
 
               {/* Active TA Scenario Spotlight Folio Card */}
               {!showAllFaqs && (
-                <div className="relative surface-card rounded-[3px] p-6 sm:p-7 border border-[var(--border-subtle)] overflow-hidden">
+                <div className="relative surface-card rounded-2xl p-6 sm:p-7 border border-[var(--border-subtle)] overflow-hidden">
                   <span aria-hidden="true" className="pointer-events-none absolute top-0 left-0 w-4 h-4 border-t border-l border-[var(--accent-gold)]/60" />
                   <span aria-hidden="true" className="pointer-events-none absolute top-0 right-0 w-4 h-4 border-t border-r border-[var(--accent-gold)]/60" />
                   <span aria-hidden="true" className="pointer-events-none absolute bottom-0 left-0 w-4 h-4 border-b border-l border-[var(--accent-gold)]/60" />
@@ -1273,12 +1195,12 @@ export function BrandPageClient() {
 
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
                     <div className="lg:col-span-7 space-y-3">
-                      <div className="inline-flex items-center gap-2 text-[11.5px] font-mono tracking-[0.16em] uppercase tone-gold font-semibold">
+                      <div className="inline-flex items-center gap-2 text-[11.5px] font-mono tracking-[0.16em] uppercase tone-gold font-bold">
                         <span>SCENARIO {activeTaGroup.roman}</span>
                         <span aria-hidden="true">·</span>
                         <span>{activeTaGroup.label}</span>
                       </div>
-                      <p className="font-serif-editorial text-base sm:text-lg font-semibold text-[var(--text-main)] leading-relaxed">
+                      <p className="font-serif-editorial text-base sm:text-lg font-bold text-[var(--text-main)] leading-relaxed">
                         「{activeTaGroup.painPoint}」
                       </p>
                       <p className="text-xs sm:text-[13.5px] leading-[1.9] text-[var(--text-secondary)]">
@@ -1288,14 +1210,14 @@ export function BrandPageClient() {
 
                     <div className="lg:col-span-5 lg:border-l lg:border-[var(--border-subtle)]/80 lg:pl-6 space-y-3">
                       <div className="text-[11.5px] font-mono tracking-[0.16em] uppercase text-[var(--text-muted)] font-semibold">
-                        推薦下一步
+                        推薦閱讀動線
                       </div>
                       <div className="flex flex-wrap items-center gap-2">
                         {activeTaGroup.recommendedPath.map((step, sIdx) => (
                           <React.Fragment key={step.href}>
                             <Link
                               href={step.href}
-                              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[3px] surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)]/70 text-xs font-semibold text-[var(--text-main)] transition-colors touch-manipulation"
+                              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)]/70 text-xs font-semibold text-[var(--text-main)] transition-colors touch-manipulation"
                             >
                               <span className="text-[11.5px] font-mono tone-gold">0{sIdx + 1}</span>
                               <span>{step.label}</span>
@@ -1351,24 +1273,24 @@ export function BrandPageClient() {
             <SongColophonRule caption="GENSHU · 玄樞書房" />
 
             {/* Closing Navigation Bridge — Song-Edition Gallery Colophon */}
-            <div className="relative overflow-hidden antique-frame archival-corner-frame rounded-[3px] p-8 sm:p-12 text-center space-y-5">
+            <div className="relative overflow-hidden antique-frame archival-corner-frame rounded-2xl p-8 sm:p-12 text-center space-y-5">
               <div className="song-hero-glaze" aria-hidden="true" />
-              <div className="inline-flex items-center justify-center gap-3 text-[11.5px] font-mono uppercase tracking-[0.22em] tone-gold font-semibold">
+              <div className="inline-flex items-center justify-center gap-3 text-[11.5px] font-mono uppercase tracking-[0.22em] tone-gold font-bold">
                 <span aria-hidden="true" className="h-px w-8 bg-gradient-to-r from-transparent to-[var(--accent-gold)]/65" />
                 <Compass className="w-3.5 h-3.5" />
                 <span>STEP INTO THE STUDY</span>
                 <span aria-hidden="true" className="h-px w-8 bg-gradient-to-l from-transparent to-[var(--accent-gold)]/65" />
               </div>
-              <h2 className="font-serif-editorial text-2xl sm:text-3xl font-semibold tracking-[0.05em] text-[var(--text-main)]">
-                開始看你的命盤
+              <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold tracking-[0.05em] text-[var(--text-main)]">
+                走進你的隨身自我覺察書房
               </h2>
               <p className="text-xs sm:text-sm text-[var(--text-secondary)] max-w-xl mx-auto leading-[1.9]">
-                免註冊。輸入生辰，或直接抽牌。
+                免註冊、無干擾彈窗，輸入生辰即可展開東西十脈交互驗證，或直接步入獨立塔羅聖殿靜心抽牌。
               </p>
               <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
                 <Link
                   href="/home"
-                  className="btn-imperial btn-tactile px-7 py-3 rounded-[4px] text-xs sm:text-sm font-semibold tracking-[0.06em] inline-flex items-center gap-2 touch-manipulation"
+                  className="btn-imperial btn-tactile px-7 py-3 rounded-full text-xs sm:text-sm font-semibold tracking-[0.06em] inline-flex items-center gap-2 touch-manipulation"
                 >
                   <Home className="w-4 h-4" />
                   <span>前往 APP 首頁</span>
@@ -1376,14 +1298,14 @@ export function BrandPageClient() {
                 </Link>
                 <Link
                   href="/tarot-app"
-                  className="btn-secondary btn-tactile px-6 py-3 rounded-[4px] text-xs sm:text-sm font-semibold tracking-[0.06em] inline-flex items-center gap-2 touch-manipulation"
+                  className="btn-secondary btn-tactile px-6 py-3 rounded-full text-xs sm:text-sm font-semibold tracking-[0.06em] inline-flex items-center gap-2 touch-manipulation"
                 >
                   <Sparkles className="w-4 h-4 tone-gold" />
                   <span>探索獨立塔羅館</span>
                 </Link>
                 <Link
                   href="/"
-                  className="btn-secondary btn-tactile px-5 py-3 rounded-[4px] text-xs sm:text-sm font-semibold tracking-[0.06em] inline-flex items-center gap-2 touch-manipulation"
+                  className="btn-secondary btn-tactile px-5 py-3 rounded-full text-xs sm:text-sm font-semibold tracking-[0.06em] inline-flex items-center gap-2 touch-manipulation"
                 >
                   <Layers className="w-4 h-4 tone-brand" />
                   <span>瀏覽產品介紹</span>

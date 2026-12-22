@@ -39,7 +39,7 @@ export function ProgressiveDrawer({
 
   return (
     <div
-      className={`rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/65 transition-colors ${
+      className={`rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/65 transition-colors ${
         open ? "border-[var(--border-strong)]/70" : "hover:border-[var(--accent-brand)]/45"
       } ${className}`}
     >
@@ -69,7 +69,7 @@ export function ProgressiveDrawer({
             )}
           </div>
         </div>
-        <span className="inline-flex items-center gap-1 text-[11.5px] font-semibold text-[var(--text-muted)] shrink-0">
+        <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--text-muted)] shrink-0">
           <span className="hidden sm:inline">{open ? "收合" : "展開"}</span>
           <ChevronDown
             className={`w-4 h-4 transition-transform duration-200 ${

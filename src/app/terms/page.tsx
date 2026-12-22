@@ -31,7 +31,7 @@ export default function TermsOfServicePage() {
       subtitle={`歡迎使用 ${LEGAL_META.coveredProducts}（以下合稱「本服務」）。當您瀏覽網頁、安裝 PWA 或透過 Apple App Store／Google Play 使用本服務時，即表示您已閱讀並同意本條款之規範。`}
     >
       {/* 1. Nature of Service & Non-Medical / Non-Financial Disclaimer */}
-      <section className="surface-card rounded-[3px] p-5 sm:p-6 border border-[var(--border-subtle)] space-y-4">
+      <section className="surface-card rounded-2xl p-5 sm:p-6 border border-[var(--border-subtle)] space-y-4">
         <h2 className="font-serif-editorial text-lg sm:text-xl font-bold text-[var(--text-main)]">
           一、服務定位與重要免責聲明
         </h2>
@@ -39,7 +39,7 @@ export default function TermsOfServicePage() {
           {DISCLAIMER_HIGHLIGHTS.map((item) => (
             <div
               key={item.title}
-              className="reading-well rounded-[3px] p-4 border border-[var(--border-subtle)] space-y-1.5"
+              className="reading-well rounded-xl p-4 border border-[var(--border-subtle)] space-y-1.5"
             >
               <h3 className="font-serif-editorial text-sm font-bold text-[var(--text-main)]">
                 {item.title}
@@ -53,7 +53,7 @@ export default function TermsOfServicePage() {
       {/* 2. Auto-Renewable Subscriptions & Store Billing Compliance */}
       <section
         id="subscriptions"
-        className="scroll-mt-24 surface-card rounded-[3px] p-5 sm:p-6 border border-[var(--border-subtle)] space-y-4"
+        className="scroll-mt-24 surface-card rounded-2xl p-5 sm:p-6 border border-[var(--border-subtle)] space-y-4"
       >
         <h2 className="font-serif-editorial text-lg sm:text-xl font-bold text-[var(--text-main)]">
           二、會員方案、自動續訂與取消規範
@@ -62,7 +62,7 @@ export default function TermsOfServicePage() {
           {SUBSCRIPTION_POLICY_ITEMS.map((item, idx) => (
             <div
               key={item.title}
-              className="surface-elevated rounded-[3px] p-4 border border-[var(--border-subtle)] space-y-1"
+              className="surface-elevated rounded-xl p-4 border border-[var(--border-subtle)] space-y-1"
             >
               <div className="font-serif-editorial text-sm font-bold text-[var(--text-main)]">
                 <span className="font-mono text-xs tone-gold mr-1.5 tabular-nums">0{idx + 1}.</span>
@@ -75,7 +75,7 @@ export default function TermsOfServicePage() {
       </section>
 
       {/* 3. Acceptable Use & Fair Access */}
-      <section className="surface-card rounded-[3px] p-5 sm:p-6 border border-[var(--border-subtle)] space-y-2.5">
+      <section className="surface-card rounded-2xl p-5 sm:p-6 border border-[var(--border-subtle)] space-y-2.5">
         <h2 className="font-serif-editorial text-lg sm:text-xl font-bold text-[var(--text-main)]">
           三、使用規範與系統安全
         </h2>
@@ -93,7 +93,7 @@ export default function TermsOfServicePage() {
       </section>
 
       {/* 4. Intellectual Property */}
-      <section className="surface-card rounded-[3px] p-5 sm:p-6 border border-[var(--border-subtle)] space-y-2.5">
+      <section className="surface-card rounded-2xl p-5 sm:p-6 border border-[var(--border-subtle)] space-y-2.5">
         <h2 className="font-serif-editorial text-lg sm:text-xl font-bold text-[var(--text-main)]">
           四、智慧財產權與報告授權範圍
         </h2>
@@ -111,14 +111,14 @@ export default function TermsOfServicePage() {
       </section>
 
       {/* 5. Limitation of Liability & Governing Law */}
-      <section className="surface-card rounded-[3px] p-5 sm:p-6 border border-[var(--border-subtle)] space-y-2.5">
+      <section className="surface-card rounded-2xl p-5 sm:p-6 border border-[var(--border-subtle)] space-y-2.5">
         <h2 className="font-serif-editorial text-lg sm:text-xl font-bold text-[var(--text-main)]">
           五、服務變更、責任限制與準據法
         </h2>
         <p>
           本服務將盡力維持天文曆法計算之精準性與系統穩定，惟不對因不可抗力、電信網路中斷或使用者個人裝置故障所生之資料遺失負賠償責任（建議定期於本機匯出 JSON 備份）。本條款之解釋與適用均以{LEGAL_META.governingLaw}為準據法。
         </p>
-        <div className="reading-well rounded-[3px] p-4 border border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div className="reading-well rounded-xl p-4 border border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-3 text-xs">
           <div>
             條款相關問題或申訴請聯繫：
             <a href={`mailto:${LEGAL_META.supportEmail}`} className="font-mono tone-brand hover:underline ml-1">
@@ -128,13 +128,13 @@ export default function TermsOfServicePage() {
           <div className="flex flex-wrap gap-2">
             <Link
               href="/privacy"
-              className="min-h-[38px] px-3.5 py-1.5 rounded-[3px] surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] font-semibold text-[var(--text-main)] inline-flex items-center"
+              className="min-h-[38px] px-3.5 py-1.5 rounded-xl surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] font-semibold text-[var(--text-main)] inline-flex items-center"
             >
               閱讀隱私權政策
             </Link>
             <Link
               href="/support"
-              className="min-h-[38px] px-3.5 py-1.5 rounded-[3px] btn-imperial font-semibold inline-flex items-center"
+              className="min-h-[38px] px-3.5 py-1.5 rounded-xl btn-imperial font-semibold inline-flex items-center"
             >
               前往支援與資料刪除
             </Link>

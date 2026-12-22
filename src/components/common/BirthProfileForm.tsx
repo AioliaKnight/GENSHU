@@ -133,7 +133,7 @@ export function BirthProfileForm({
     const cal = p.calendarType || "solar";
     const parsedDate = parseManualBirthDate(quickEditDate, cal, maxBirthYear);
     if (!parsedDate) {
-      setQuickEditError("生日格式有誤，如 1992-08-18");
+      setQuickEditError("生日格式有誤（支援 1992-08-18、19920818、民81/8/18）");
       return;
     }
     let nextTime = p.time || "12:00";
@@ -141,7 +141,7 @@ export function BirthProfileForm({
     if (!quickEditUnknownTime) {
       parsedTime = parseManualBirthTime(quickEditTime);
       if (!parsedTime) {
-        setQuickEditError("時間格式有誤，如 09:30");
+        setQuickEditError("時間格式有誤（支援 09:30 或 0930）");
         return;
       }
       nextTime = parsedTime.normalized;
@@ -265,7 +265,7 @@ export function BirthProfileForm({
     const [y, m, d] = p.date.split("-").map(Number);
     const [hh, mm] = p.time.split(":").map(Number);
     onChange({
-      name: `${p.name} 副本`,
+      name: `${p.name} (副本)`,
       formerName: p.formerName || "",
       profileTag: p.tag || "夥伴",
       note: p.note || "",
@@ -281,7 +281,7 @@ export function BirthProfileForm({
       cityIdx: p.cityIdx < CITY_PRESETS.length ? p.cityIdx : 0,
     });
     setStudioTab("create");
-    toast.info(`已複製「${p.name}」`);
+    toast.info(`已複製「${p.name}」為新草稿，可微調時辰或姓名比較`);
   };
 
   const handleCycleTag = (p: SavedProfileItem) => {
@@ -300,16 +300,16 @@ export function BirthProfileForm({
       {/* Top 3-Segment Studio Navigation Bar (Sticky inside dialog body) */}
       <div className="sticky top-0 z-20 px-4 sm:px-5 pt-3 pb-2.5 bg-[var(--bg-card)]/96 backdrop-blur-md border-b border-[var(--border-subtle)]">
         <div
-          className="grid grid-cols-3 gap-1 p-1 rounded-[3px] segmented-track text-xs"
+          className="grid grid-cols-3 gap-1 p-1 rounded-2xl segmented-track text-xs"
           role="tablist"
-          aria-label="命盤設定"
+          aria-label="命造設定與收藏分頁"
         >
           <button
             type="button"
             role="tab"
             aria-selected={studioTab === "create"}
             onClick={() => setStudioTab("create")}
-            className={`py-2 px-2 rounded-[3px] font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
+            className={`py-2 px-2 rounded-xl font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
               studioTab === "create"
                 ? "btn-imperial "
                 : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -324,14 +324,14 @@ export function BirthProfileForm({
             role="tab"
             aria-selected={studioTab === "saved"}
             onClick={() => setStudioTab("saved")}
-            className={`py-2 px-2 rounded-[3px] font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
+            className={`py-2 px-2 rounded-xl font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
               studioTab === "saved"
                 ? "btn-imperial "
                 : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
             }`}
           >
             <Star className="w-3.5 h-3.5 shrink-0" />
-            <span>收藏</span>
+            <span>收藏命造庫</span>
             <span
               className={`text-[11.5px] font-mono px-1.5 py-0.5 rounded-full ${
                 studioTab === "saved"
@@ -348,7 +348,7 @@ export function BirthProfileForm({
             role="tab"
             aria-selected={studioTab === "vault"}
             onClick={() => setStudioTab("vault")}
-            className={`py-2 px-2 rounded-[3px] font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
+            className={`py-2 px-2 rounded-xl font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
               studioTab === "vault"
                 ? "btn-imperial "
                 : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -367,10 +367,10 @@ export function BirthProfileForm({
         <form onSubmit={onSubmit} className="flex flex-col">
           <div className="px-4 sm:px-5 pt-4 pb-5 space-y-4">
             {/* Live Birth Chart Preview Card */}
-            <div className="antique-frame rounded-[3px] p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+            <div className="antique-frame rounded-xl p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-3 min-w-0">
                 <div
-                  className={`w-11 h-11 rounded-[3px] flex items-center justify-center font-serif-editorial font-bold text-lg shrink-0 ${
+                  className={`w-11 h-11 rounded-2xl flex items-center justify-center font-serif-editorial font-bold text-lg shrink-0 ${
                     state.gender === "male" ? "monogram-seal-male" : "monogram-seal-female"
                   }`}
                 >
@@ -396,23 +396,23 @@ export function BirthProfileForm({
                       <span className="tag-slip pill-gold text-[11.5px]">新命造草稿</span>
                     )}
                   </div>
-                  <div className="text-[11.5px] font-mono text-[var(--text-muted)] mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                  <div className="text-[11px] font-mono text-[var(--text-muted)] mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5">
                     <span>
-                      {state.calendarType === "lunar" ? `農曆${state.isLeapMonth ? "閏" : ""}` : "陽曆"}{" "}
+                      {state.calendarType === "lunar" ? `農曆${state.isLeapMonth ? "(閏)" : ""}` : "陽曆"}{" "}
                       {currentDateStr}
-                      {state.year >= 1912 ? `· 民${state.year - 1911} ${getYearGanZhi(state.year).ganZhi}${getYearGanZhi(state.year).zodiac}` : ""}
+                      {state.year >= 1912 ? `（民${state.year - 1911} · ${getYearGanZhi(state.year).ganZhi}${getYearGanZhi(state.year).zodiac}）` : ""}
                     </span>
                     <span>·</span>
                     <span>
                       {state.unknownTime
-                        ? "時辰待定"
-                        : `${currentTimeStr} · ${SHICHEN_BUTTONS[activeShichenIdx]?.label}`}
+                        ? "時辰待定（三柱模式）"
+                        : `${currentTimeStr}（${SHICHEN_BUTTONS[activeShichenIdx]?.label}）`}
                     </span>
                     <span>·</span>
                     <span>{formatShortCity(state.cityIdx)}</span>
                     <span>·</span>
                     <span className="tone-cinnabar font-bold">
-                      {state.targetYear} {getYearGanZhi(state.targetYear).ganZhi}流年 · 虛歲 {Math.max(1, state.targetYear - state.year + 1)}
+                      {state.targetYear} {getYearGanZhi(state.targetYear).ganZhi}流年（虛歲 {Math.max(1, state.targetYear - state.year + 1)}）
                     </span>
                   </div>
                 </div>
@@ -422,8 +422,8 @@ export function BirthProfileForm({
                 <button
                   type="button"
                   onClick={handleStartBlankDraft}
-                  className="px-2.5 py-1.5 rounded-[3px] surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-[11.5px] font-bold inline-flex items-center gap-1 cursor-pointer transition-colors"
-                  title="新增一組"
+                  className="px-2.5 py-1.5 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer transition-colors"
+                  title="清空姓名與備註，快速建立新親友或客戶命造"
                 >
                   <Plus className="w-3.5 h-3.5 tone-gold" />
                   新增空白
@@ -448,8 +448,8 @@ export function BirthProfileForm({
             <button
               type="button"
               onClick={onSaveProfile}
-              className="px-3.5 py-2.5 rounded-[3px] surface-elevated border border-[var(--border-strong)]/60 hover:border-[var(--accent-gold)] flex items-center gap-1.5 text-xs font-bold cursor-pointer transition-colors shrink-0"
-              title={matchingSavedProfile ? "更新收藏" : "收藏到本機"}
+              className="px-3.5 py-2.5 rounded-xl surface-elevated border border-[var(--border-strong)]/60 hover:border-[var(--accent-gold)] flex items-center gap-1.5 text-xs font-bold cursor-pointer transition-colors shrink-0"
+              title={matchingSavedProfile ? "更新此已收藏命造的資料" : "收藏此命造至本機命造庫"}
             >
               {matchingSavedProfile ? (
                 <>
@@ -467,7 +467,7 @@ export function BirthProfileForm({
             <button
               type="submit"
               disabled={loading}
-              className="flex-1 py-2.5 px-4 rounded-[3px] btn-imperial font-bold text-sm flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+              className="flex-1 py-2.5 px-4 rounded-xl btn-imperial font-bold text-sm flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
             >
               {loading ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
               <span>{loading ? "十脈精算中…" : "立即排盤分析"}</span>
@@ -484,11 +484,11 @@ export function BirthProfileForm({
           {/* Collection Header Bar: Quota + New Chart CTA */}
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="font-serif-editorial font-bold text-sm">收藏命造庫</span>
+              <span className="font-serif-editorial font-bold text-sm">我的命造收藏庫</span>
               {isUnlimitedProfiles ? (
                 <span className="tag-slip pill-jade text-xs">
                   <Crown className="w-3 h-3" />
-                  收藏 {savedProfiles.length} 組
+                  無限收藏（{savedProfiles.length} 組）
                 </span>
               ) : (
                 <span className="tag-slip pill-gold text-xs">
@@ -501,7 +501,7 @@ export function BirthProfileForm({
                   onClick={onUpgradeClick}
                   className="text-xs font-bold tone-cinnabar hover:underline cursor-pointer"
                 >
-                  解鎖 30 組收藏 →
+                  解鎖 30 組親友／客戶庫 →
                 </button>
               )}
             </div>
@@ -509,7 +509,7 @@ export function BirthProfileForm({
             <button
               type="button"
               onClick={handleStartBlankDraft}
-              className="px-3 py-1.5 rounded-[3px] btn-imperial font-bold inline-flex items-center gap-1.5 cursor-pointer"
+              className="px-3 py-1.5 rounded-xl btn-imperial font-bold inline-flex items-center gap-1.5 cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" />
               新增命造
@@ -527,7 +527,7 @@ export function BirthProfileForm({
                     value={profileQuery}
                     onChange={(e) => setProfileQuery(e.target.value)}
                     placeholder="搜尋姓名、曾用名、年份、城市或備註…"
-                    className="w-full rounded-[3px] pl-8 pr-8 py-2 text-xs mingli-field"
+                    className="w-full rounded-xl pl-8 pr-8 py-2 text-xs mingli-field"
                   />
                   {profileQuery && (
                     <button
@@ -541,7 +541,7 @@ export function BirthProfileForm({
                   )}
                 </div>
 
-                <div className="inline-flex rounded-[3px] p-0.5 segmented-track text-[11.5px] shrink-0 self-start">
+                <div className="inline-flex rounded-xl p-0.5 segmented-track text-[11px] shrink-0 self-start">
                   {(
                     [
                       ["pinned", "置頂優先"],
@@ -553,7 +553,7 @@ export function BirthProfileForm({
                       key={sKey}
                       type="button"
                       onClick={() => setProfileSort(sKey)}
-                      className={`px-2.5 py-1.5 rounded-[4px] font-bold cursor-pointer transition-all ${
+                      className={`px-2.5 py-1.5 rounded-lg font-bold cursor-pointer transition-all ${
                         profileSort === sKey
                           ? "surface-card text-[var(--text-main)] "
                           : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -569,7 +569,7 @@ export function BirthProfileForm({
                 <button
                   type="button"
                   onClick={() => setProfileFilterTag("全部")}
-                  className={`px-2.5 py-1 rounded-full text-[11.5px] font-bold shrink-0 cursor-pointer transition-colors ${
+                  className={`px-2.5 py-1 rounded-full text-[11px] font-bold shrink-0 cursor-pointer transition-colors ${
                     profileFilterTag === "全部"
                       ? "btn-imperial"
                       : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -582,7 +582,7 @@ export function BirthProfileForm({
                     key={cat}
                     type="button"
                     onClick={() => setProfileFilterTag(cat)}
-                    className={`px-2.5 py-1 rounded-full text-[11.5px] font-bold shrink-0 cursor-pointer transition-colors ${
+                    className={`px-2.5 py-1 rounded-full text-[11px] font-bold shrink-0 cursor-pointer transition-colors ${
                       profileFilterTag === cat
                         ? PROFILE_TAG_PILL[cat]
                         : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -597,27 +597,27 @@ export function BirthProfileForm({
 
           {/* Profile Cards Grid */}
           {savedProfiles.length === 0 ? (
-            <div className="antique-frame rounded-[3px] p-7 text-center space-y-3">
-              <div className="w-12 h-12 rounded-[3px] glass-pill mx-auto flex items-center justify-center">
+            <div className="antique-frame rounded-xl p-7 text-center space-y-3">
+              <div className="w-12 h-12 rounded-2xl glass-pill mx-auto flex items-center justify-center">
                 <Star className="w-5 h-5 tone-gold" />
               </div>
               <div className="space-y-1">
                 <div className="font-serif-editorial font-bold text-sm">尚未收藏任何命造檔案</div>
                 <p className="text-[11.5px] text-[var(--text-muted)] max-w-sm mx-auto leading-relaxed">
-                  建立檔案後可一鍵切換，也能帶入雙人合盤。
+                  建立自己、伴侶、家人或事業夥伴的生辰檔案後，即可在此一鍵切換十脈盤面，並直接帶入東西三脈雙人合盤。
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setStudioTab("create")}
-                className="px-4 py-2 rounded-[3px] btn-imperial font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                className="px-4 py-2 rounded-xl btn-imperial font-bold inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <Plus className="w-4 h-4" />
-                建立第一組
+                建立第一組命造
               </button>
             </div>
           ) : sortedFilteredProfiles.length === 0 ? (
-            <div className="surface-elevated rounded-[3px] p-6 text-center text-[var(--text-muted)] space-y-2">
+            <div className="surface-elevated rounded-xl p-6 text-center text-[var(--text-muted)] space-y-2">
               <p>查無符合「{profileQuery || profileFilterTag}」的收藏命造。</p>
               <button
                 type="button"
@@ -625,9 +625,9 @@ export function BirthProfileForm({
                   setProfileQuery("");
                   setProfileFilterTag("全部");
                 }}
-                className="text-[11.5px] font-bold tone-gold hover:underline cursor-pointer"
+                className="text-[11px] font-bold tone-gold hover:underline cursor-pointer"
               >
-                重設篩選
+                重設篩選條件
               </button>
             </div>
           ) : (
@@ -642,7 +642,7 @@ export function BirthProfileForm({
                 return (
                   <div
                     key={p.id}
-                    className={`rounded-[3px] p-3.5 flex flex-col justify-between gap-3 ${
+                    className={`rounded-2xl p-3.5 flex flex-col justify-between gap-3 ${
                       isCurrent ? "profile-vault-card profile-vault-card-active" : "profile-vault-card"
                     }`}
                   >
@@ -650,7 +650,7 @@ export function BirthProfileForm({
                     <div className="flex items-start justify-between gap-2">
                       <div className="flex items-center gap-2.5 min-w-0">
                         <div
-                          className={`w-10 h-10 rounded-[3px] flex items-center justify-center font-serif-editorial font-bold text-base shrink-0 ${
+                          className={`w-10 h-10 rounded-xl flex items-center justify-center font-serif-editorial font-bold text-base shrink-0 ${
                             p.gender === "male" ? "monogram-seal-male" : "monogram-seal-female"
                           }`}
                         >
@@ -699,7 +699,7 @@ export function BirthProfileForm({
                         <button
                           type="button"
                           onClick={() => onTogglePinProfile(p.id)}
-                          className={`p-1.5 rounded-[4px] cursor-pointer transition-colors shrink-0 ${
+                          className={`p-1.5 rounded-lg cursor-pointer transition-colors shrink-0 ${
                             p.pinned
                               ? "pill-cinnabar"
                               : "surface-elevated text-[var(--text-muted)] hover:text-[var(--accent-gold)]"
@@ -739,10 +739,10 @@ export function BirthProfileForm({
                         onSave={saveQuickEditProfile}
                       />
                     ) : (
-                      <div className="surface-elevated rounded-[3px] px-2.5 py-2 space-y-1 text-[11.5px]">
+                      <div className="surface-elevated rounded-xl px-2.5 py-2 space-y-1 text-[11px]">
                         <div className="font-mono flex items-center justify-between gap-2">
                           <span className="font-semibold text-[var(--text-main)]">
-                            {p.calendarType === "lunar" ? `農曆${p.isLeapMonth ? "閏" : ""}` : "陽曆"} {p.date}
+                            {p.calendarType === "lunar" ? `農曆${p.isLeapMonth ? "(閏)" : ""}` : "陽曆"} {p.date}
                           </span>
                           <div className="flex items-center gap-1.5">
                             <span className="text-[var(--text-muted)]">
@@ -753,7 +753,7 @@ export function BirthProfileForm({
                                 type="button"
                                 onClick={() => startQuickEditProfile(p)}
                                 className="px-1.5 py-0.5 rounded-md surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-[11.5px] font-sans font-semibold tone-gold cursor-pointer"
-                                title="快速修改生日與時間"
+                                title="直接在卡片手動修改生日與出生時間"
                               >
                                 快改
                               </button>
@@ -771,7 +771,7 @@ export function BirthProfileForm({
                       <button
                         type="button"
                         onClick={() => onLoadProfile(p)}
-                        className={`flex-1 py-1.5 px-2.5 rounded-[3px] text-[11.5px] font-bold cursor-pointer transition-all ${
+                        className={`flex-1 py-1.5 px-2.5 rounded-xl text-[11.5px] font-bold cursor-pointer transition-all ${
                           isCurrent
                             ? "pill-jade"
                             : "btn-imperial"
@@ -783,17 +783,17 @@ export function BirthProfileForm({
                       <button
                         type="button"
                         onClick={() => handleEditInStudio(p)}
-                        className="p-1.5 px-2 rounded-[3px] surface-elevated hover:border-[var(--accent-gold)] text-[var(--text-muted)] hover:text-[var(--text-main)] inline-flex items-center gap-1 cursor-pointer transition-colors"
+                        className="p-1.5 px-2 rounded-xl surface-elevated hover:border-[var(--accent-gold)] text-[var(--text-muted)] hover:text-[var(--text-main)] inline-flex items-center gap-1 cursor-pointer transition-colors"
                         title="在表單中編輯此命造"
                       >
                         <Pencil className="w-3.5 h-3.5" />
-                        <span className="text-[11.5px] font-semibold">編輯</span>
+                        <span className="text-[11px] font-semibold">編輯</span>
                       </button>
 
                       <button
                         type="button"
                         onClick={() => handleDuplicateToDraft(p)}
-                        className="p-1.5 rounded-[3px] surface-elevated hover:border-[var(--accent-gold)] text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer transition-colors"
+                        className="p-1.5 rounded-xl surface-elevated hover:border-[var(--accent-gold)] text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer transition-colors"
                         title="複製建立副本"
                         aria-label="複製命造"
                       >
@@ -807,7 +807,7 @@ export function BirthProfileForm({
                             onDeleteProfile(p.id);
                             setConfirmDeleteId(null);
                           }}
-                          className="px-2 py-1.5 rounded-[3px] pill-cinnabar text-xs font-bold cursor-pointer shrink-0"
+                          className="px-2 py-1.5 rounded-xl pill-cinnabar text-xs font-bold cursor-pointer shrink-0"
                         >
                           確認刪除
                         </button>
@@ -815,7 +815,7 @@ export function BirthProfileForm({
                         <button
                           type="button"
                           onClick={() => setConfirmDeleteId(p.id)}
-                          className="p-1.5 rounded-[3px] surface-elevated hover:text-[var(--accent-cinnabar)] text-[var(--text-muted)] cursor-pointer transition-colors"
+                          className="p-1.5 rounded-xl surface-elevated hover:text-[var(--accent-cinnabar)] text-[var(--text-muted)] cursor-pointer transition-colors"
                           title="刪除此命造"
                           aria-label="刪除檔案"
                         >

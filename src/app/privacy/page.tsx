@@ -34,7 +34,7 @@ export default function PrivacyPolicyPage() {
       subtitle={`本政策適用於 ${LEGAL_META.coveredProducts}（以下合稱「本服務」），採本機優先、最小化資料處理與零廣告追蹤設計，完整公開我們於 Web、PWA、iOS（App Store）與 Android（Google Play）平台對資料的處理方式、權限用途與您的自主刪除權利。`}
     >
       {/* 1. Core Privacy Highlights */}
-      <section className="relative overflow-hidden surface-card rounded-[3px] p-5 sm:p-6 border border-[var(--border-subtle)] space-y-4">
+      <section className="relative overflow-hidden surface-card rounded-2xl p-5 sm:p-6 border border-[var(--border-subtle)] space-y-4">
         <SongCornerMarks size="sm" />
         <h2 className="font-serif-editorial text-lg sm:text-xl font-bold text-[var(--text-main)]">
           一、核心隱私承諾
@@ -56,7 +56,7 @@ export default function PrivacyPolicyPage() {
           ].map((item) => (
             <div
               key={item.title}
-              className="reading-well rounded-[3px] p-3.5 border border-[var(--border-subtle)] space-y-1"
+              className="reading-well rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-1"
             >
               <div className="font-serif-editorial font-bold text-xs sm:text-sm tone-brand">
                 {item.title}
@@ -68,7 +68,7 @@ export default function PrivacyPolicyPage() {
       </section>
 
       {/* 2. Data Safety Matrix (Apple Privacy Nutrition Label & Google Play Data Safety) */}
-      <section className="surface-card rounded-[3px] p-5 sm:p-6 border border-[var(--border-subtle)] space-y-4">
+      <section className="surface-card rounded-2xl p-5 sm:p-6 border border-[var(--border-subtle)] space-y-4">
         <div className="space-y-1">
           <h2 className="font-serif-editorial text-lg sm:text-xl font-bold text-[var(--text-main)]">
             二、資料蒐集、處理與安全對照表
@@ -82,7 +82,7 @@ export default function PrivacyPolicyPage() {
           {DATA_SAFETY_MATRIX.map((row) => (
             <div
               key={row.category}
-              className="reading-well rounded-[3px] p-4 border border-[var(--border-subtle)] space-y-2"
+              className="reading-well rounded-xl p-4 border border-[var(--border-subtle)] space-y-2"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="font-serif-editorial text-sm font-bold text-[var(--text-main)]">
@@ -116,7 +116,7 @@ export default function PrivacyPolicyPage() {
       </section>
 
       {/* 3. Optional Device Permissions */}
-      <section className="surface-card rounded-[3px] p-5 sm:p-6 border border-[var(--border-subtle)] space-y-4">
+      <section className="surface-card rounded-2xl p-5 sm:p-6 border border-[var(--border-subtle)] space-y-4">
         <h2 className="font-serif-editorial text-lg sm:text-xl font-bold text-[var(--text-main)]">
           三、裝置權限說明
         </h2>
@@ -124,7 +124,7 @@ export default function PrivacyPolicyPage() {
           {PERMISSION_DISCLOSURES.map((item) => (
             <div
               key={item.permission}
-              className="surface-elevated rounded-[3px] p-4 border border-[var(--border-subtle)] space-y-1.5"
+              className="surface-elevated rounded-xl p-4 border border-[var(--border-subtle)] space-y-1.5"
             >
               <div className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
                 {item.permission}
@@ -143,7 +143,7 @@ export default function PrivacyPolicyPage() {
       </section>
 
       {/* 4. Payments, Subscriptions & Security */}
-      <section className="surface-card rounded-[3px] p-5 sm:p-6 border border-[var(--border-subtle)] space-y-3">
+      <section className="surface-card rounded-2xl p-5 sm:p-6 border border-[var(--border-subtle)] space-y-3">
         <h2 className="font-serif-editorial text-lg sm:text-xl font-bold text-[var(--text-main)]">
           四、訂閱金流、資料傳輸加密與第三方服務
         </h2>
@@ -163,7 +163,7 @@ export default function PrivacyPolicyPage() {
       {/* 5. User Rights & Self-Service Data / Account Deletion (#data-deletion) */}
       <section
         id="data-deletion"
-        className="scroll-mt-24 surface-card rounded-[3px] p-5 sm:p-6 border border-[var(--border-subtle)] space-y-4"
+        className="scroll-mt-24 surface-card rounded-2xl p-5 sm:p-6 border border-[var(--border-subtle)] space-y-4"
       >
         <div className="space-y-1">
           <h2 className="font-serif-editorial text-lg sm:text-xl font-bold text-[var(--text-main)]">
@@ -178,7 +178,7 @@ export default function PrivacyPolicyPage() {
           {DATA_DELETION_STEPS.map((item) => (
             <div
               key={item.step}
-              className="reading-well rounded-[3px] p-4 border border-[var(--border-subtle)] space-y-1.5"
+              className="reading-well rounded-xl p-4 border border-[var(--border-subtle)] space-y-1.5"
             >
               <div className="font-display-latin text-[11.5px] font-bold tracking-[0.14em] tone-gold tabular-nums">
                 STEP {item.step}
@@ -195,7 +195,7 @@ export default function PrivacyPolicyPage() {
       </section>
 
       {/* 6. Children's Privacy (COPPA / GDPR-K) */}
-      <section className="surface-card rounded-[3px] p-5 sm:p-6 border border-[var(--border-subtle)] space-y-2.5">
+      <section className="surface-card rounded-2xl p-5 sm:p-6 border border-[var(--border-subtle)] space-y-2.5">
         <h2 className="font-serif-editorial text-lg sm:text-xl font-bold text-[var(--text-main)]">
           六、兒童與青少年隱私保護
         </h2>
@@ -209,14 +209,14 @@ export default function PrivacyPolicyPage() {
       </section>
 
       {/* 7. Policy Updates & Contact */}
-      <section className="surface-card rounded-[3px] p-5 sm:p-6 border border-[var(--border-subtle)] space-y-2.5">
+      <section className="surface-card rounded-2xl p-5 sm:p-6 border border-[var(--border-subtle)] space-y-2.5">
         <h2 className="font-serif-editorial text-lg sm:text-xl font-bold text-[var(--text-main)]">
           七、政策修訂與隱私權聯絡窗口
         </h2>
         <p>
           當法規要求或功能演進需要修訂本政策時，我們將更新本頁頂部之「最後更新日期」並於介面清楚公告。若您對本隱私權政策或資料保護有任何疑問，歡迎隨時透過以下管道聯繫：
         </p>
-        <div className="reading-well rounded-[3px] p-4 border border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div className="reading-well rounded-xl p-4 border border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-3 text-xs">
           <div className="space-y-1">
             <div>
               <strong className="text-[var(--text-main)]">資料保護聯絡信箱：</strong>
@@ -234,13 +234,13 @@ export default function PrivacyPolicyPage() {
           <div className="flex flex-wrap gap-2">
             <Link
               href="/terms"
-              className="min-h-[38px] px-3.5 py-1.5 rounded-[3px] surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] font-semibold text-[var(--text-main)] inline-flex items-center"
+              className="min-h-[38px] px-3.5 py-1.5 rounded-xl surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] font-semibold text-[var(--text-main)] inline-flex items-center"
             >
               閱讀服務條款與訂閱規範
             </Link>
             <Link
               href="/support"
-              className="min-h-[38px] px-3.5 py-1.5 rounded-[3px] btn-imperial font-semibold inline-flex items-center"
+              className="min-h-[38px] px-3.5 py-1.5 rounded-xl btn-imperial font-semibold inline-flex items-center"
             >
               前往支援中心
             </Link>

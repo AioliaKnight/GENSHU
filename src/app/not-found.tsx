@@ -5,7 +5,7 @@ import { HeartHandshake, Home, Layers } from "lucide-react";
 export default function NotFound() {
   return (
     <div className="min-h-[75dvh] flex items-center justify-center p-4 sm:p-6">
-      <div className="relative antique-frame archival-corner-frame rounded-[3px] max-w-lg w-full p-6 sm:p-8 space-y-5 text-center overflow-hidden">
+      <div className="relative antique-frame archival-corner-frame rounded-xl max-w-lg w-full p-6 sm:p-8 space-y-5 text-center overflow-hidden">
         <div className="song-hero-glaze" aria-hidden="true" />
         <CelestialArchivalBackdrop align="center" />
         <div className="relative z-10 space-y-5">
@@ -27,21 +27,21 @@ export default function NotFound() {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
             <Link
               href="/home"
-              className="min-h-[42px] flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-[3px] btn-imperial btn-tactile font-bold"
+              className="min-h-[42px] flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl btn-imperial btn-tactile font-bold"
             >
               <Home className="w-3.5 h-3.5" />
               APP 首頁
             </Link>
             <Link
               href="/overview"
-              className="min-h-[42px] flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-[3px] surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] font-semibold transition-colors"
+              className="min-h-[42px] flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] font-semibold transition-colors"
             >
               <Layers className="w-3.5 h-3.5 tone-indigo" />
               原廠總論
             </Link>
             <Link
               href="/"
-              className="min-h-[42px] flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-[3px] surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] font-semibold transition-colors"
+              className="min-h-[42px] flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] font-semibold transition-colors"
             >
               <HeartHandshake className="w-3.5 h-3.5 tone-cinnabar" />
               產品介紹

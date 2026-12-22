@@ -15,7 +15,7 @@ import { Activity, AlertTriangle, Crosshair, Radio, ShieldCheck } from "lucide-r
  */
 export function ProSignalTelemetryDeck({
   data,
-  title = "專業總表",
+  title = "專業核帳總表",
   forceOpen = false,
 }: {
   data: UnifiedAnalysisResponse;
@@ -47,11 +47,11 @@ export function ProSignalTelemetryDeck({
 
   const signalCards = [
     {
-      label: "八字",
+      label: "子平八字訊號",
       primary: `${bazi.pillars.map((p) => p.ganZhi).join(" ")}`,
       metrics: [
-        `日主 ${dm.gan}${dm.element} · 強弱 ${dm.strengthScore} ${dm.strengthLabel}`,
-        `格局：${dm.patternName}${bazi.patternAudit ? ` · ${bazi.patternAudit.grade}` : ""}`,
+        `日主 ${dm.gan}${dm.element}（強弱 ${dm.strengthScore}・${dm.strengthLabel}）`,
+        `格局：${dm.patternName}${bazi.patternAudit ? `（${bazi.patternAudit.grade}）` : ""}`,
         `喜用【${dm.xiYong.join("、")}】／ 忌【${dm.jiShen.join("、")}】`,
         qt
           ? `窮通調候：需「${qt.entry.priorityStems.join("、")}」｜已見「${qt.presentStems.join("、") || "無"}」｜缺「${qt.missingStems.join("、") || "無"}」`
@@ -59,22 +59,22 @@ export function ProSignalTelemetryDeck({
       ],
     },
     {
-      label: "紫微",
+      label: "紫微斗數訊號",
       primary: `${ziwei.fiveElementsClass} · 命宮 ${mingStars}`,
       metrics: [
-        `流年壓力：${ziwei.targetYearInfo.pressureScore}/100 · 流年宮 ${ap?.ziweiYearlyPalace || "本命聯動"}`,
+        `流年壓力指數：${ziwei.targetYearInfo.pressureScore}/100（流年宮：${ap?.ziweiYearlyPalace || "本命聯動"}）`,
         `流年四化：${ap?.ziweiYearlyMutagens?.join("、") || "依流年干引動"}`,
-        `化忌警示：${ziwei.huaJiAlerts.length} 條 · ${ziwei.huaJiAlerts[0]?.basis || "無高危化忌"}`,
+        `化忌警示數：${ziwei.huaJiAlerts.length} 條（${ziwei.huaJiAlerts[0]?.basis || "無高危化忌"}）`,
         `主軸格局：${ziwei.patternBadges.slice(0, 2).join("／")}`,
       ],
     },
     {
-      label: "星盤與週期",
+      label: "西洋星盤與週期訊號",
       primary: `太陽${natalChart.sunSign} · 月亮${natalChart.moonSign} · 上升${natalChart.ascendantSign}`,
       metrics: [
         `天頂 MC：${natalChart.midheavenSign} ｜ 相位比：和諧 ${harmonyCount} vs 張力 ${tensionCount}`,
         annualProfection
-          ? `希臘小限：第 ${annualProfection.activatedHouse} 宮 · 年主星 ${annualProfection.timeLord}`
+          ? `希臘小限：第 ${annualProfection.activatedHouse} 宮（年主星 ${annualProfection.timeLord}）`
           : `元素分佈：${natalChart.dominantElementNote}`,
         `奇門遁甲：${qimen.dunType}${qimen.juNumber}局・${qimen.zhiShiDoor.split("（")[0]}・利${qimen.auspiciousDirection.split("（")[0]}`,
         fengShui
@@ -83,15 +83,15 @@ export function ProSignalTelemetryDeck({
       ],
     },
     {
-      label: "人類圖與分歧",
+      label: "人類圖與跨脈張力訊號",
       primary: `${humanDesign.type} ${humanDesign.profile} · ${humanDesign.definition}`,
       metrics: [
-        `內在權威：${humanDesign.authority.split("（")[0]} ｜ 通道 ${humanDesign.channels.length} 條 · 定義 ${humanDesign.definedCenters.length} 中心`,
+        `內在權威：${humanDesign.authority.split("（")[0]} ｜ 通道 ${humanDesign.channels.length} 條（定義 ${humanDesign.definedCenters.length} 中心）`,
         `策略：${humanDesign.strategy} ｜ 非我警訊：${humanDesign.notSelf}`,
-        `東西一致度：${crossVerification.overallResonanceScore}% · 東均 ${crossVerification.eastAvgScore ?? "--"} / 西均 ${crossVerification.westAvgScore ?? "--"}`,
+        `東西共振：${crossVerification.overallResonanceScore}%（東均 ${crossVerification.eastAvgScore ?? "--"} vs 西均 ${crossVerification.westAvgScore ?? "--"}）`,
         conflict
-          ? `流派張力：${conflict.overallTensionIndex}/100 · ${conflict.conflicts[0]?.title || "平穩"}`
-          : "流派張力：平穩",
+          ? `派系張力指數：${conflict.overallTensionIndex}/100（首要：${conflict.conflicts[0]?.title || "平穩無衝突"}）`
+          : "派系張力：平穩同頻",
       ],
     },
   ];
@@ -99,7 +99,7 @@ export function ProSignalTelemetryDeck({
   const triggerCount = (ap?.natalTriggers?.length || 0) + (conflict?.conflicts?.length || 0);
 
   return (
-    <section className="surface-card rounded-[3px] p-5 sm:p-6 space-y-4 border border-[var(--accent-indigo)]/35">
+    <section className="surface-card rounded-xl p-5 sm:p-6 space-y-4 border border-[var(--accent-indigo)]/35">
       <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border-subtle)]">
         <div className="flex items-center gap-2 flex-wrap">
           <Radio className="w-4 h-4 tone-indigo shrink-0" />
@@ -107,7 +107,7 @@ export function ProSignalTelemetryDeck({
             {title}
           </h3>
         </div>
-        <div className="flex items-center gap-2 text-[11.5px] font-mono text-[var(--text-muted)]">
+        <div className="flex items-center gap-2 text-[11px] font-mono text-[var(--text-muted)]">
           <span>流年 {data.meta.targetYear} {ap?.ganZhi || ""}</span>
           <span>·</span>
           <span>真太陽時 {bazi.trueSolar.trueSolarTime}</span>
@@ -119,7 +119,7 @@ export function ProSignalTelemetryDeck({
         {signalCards.map((card) => (
           <div
             key={card.label}
-            className="surface-elevated rounded-[3px] p-3.5 border border-[var(--border-subtle)] space-y-2"
+            className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-2"
           >
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-bold text-[var(--text-main)] flex items-center gap-1.5">
@@ -127,7 +127,7 @@ export function ProSignalTelemetryDeck({
                 {card.label}
               </span>
             </div>
-            <div className="font-mono text-xs font-bold tone-brand bg-[var(--bg-card)] rounded-[4px] px-2.5 py-1.5 border border-[var(--border-subtle)]">
+            <div className="font-mono text-xs font-bold tone-brand bg-[var(--bg-card)] rounded-lg px-2.5 py-1.5 border border-[var(--border-subtle)]">
               {card.primary}
             </div>
             <ul className="space-y-1 text-[11.5px] leading-[1.65] text-[var(--text-secondary)]">
@@ -145,19 +145,19 @@ export function ProSignalTelemetryDeck({
       {/* Progressive Drawer 1: Annual Triggers & Conflict Flags Queue */}
       {(ap?.natalTriggers?.length || conflict?.conflicts?.length) && (
         <ProgressiveDrawer
-          title="流年觸發與流派分歧"
-          subtitle={`太歲 ${ap?.taiSuiStatus || "平穩"} · 觸發 ${ap?.natalTriggers?.length || 0} 條 · 分歧 ${conflict?.conflicts?.length || 0} 筆`}
+          title="流年原局觸發與具名派系衝突佇列"
+          subtitle={`太歲 ${ap?.taiSuiStatus || "平穩"} · 觸發 ${ap?.natalTriggers?.length || 0} 條 · 派系張力佇列 ${conflict?.conflicts?.length || 0} 筆`}
           badge={`${triggerCount} 筆訊號`}
           icon={<AlertTriangle className="w-4 h-4 tone-gold" />}
           syncOpen={forceOpen}
         >
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 text-xs">
-            <div className="surface-card rounded-[3px] p-3.5 border border-[var(--border-subtle)] space-y-2">
+            <div className="surface-card rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-2">
               <div className="font-bold tone-gold flex items-center gap-1.5">
                 <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
-                流年觸發 · {data.meta.targetYear} {ap?.ganZhi || ""}
+                流年原局觸發與太歲訊號（{data.meta.targetYear} {ap?.ganZhi || ""}）
               </div>
-              <div className="flex flex-wrap gap-1.5 font-mono text-[11.5px]">
+              <div className="flex flex-wrap gap-1.5 font-mono text-[11px]">
                 {ap && (
                   <span className="px-2 py-0.5 rounded pill-gold font-bold">
                     天干{ap.ganTenGod} × 地支{ap.zhiTenGod}
@@ -175,22 +175,22 @@ export function ProSignalTelemetryDeck({
                 ))}
                 {(!ap?.natalTriggers || ap.natalTriggers.length === 0) && (
                   <span className="px-2 py-0.5 rounded pill-jade font-bold">
-                    四柱無劇烈沖撞
+                    原局四柱地支無劇烈硬沖
                   </span>
                 )}
               </div>
             </div>
 
-            <div className="surface-card rounded-[3px] p-3.5 border border-[var(--border-subtle)] space-y-2">
+            <div className="surface-card rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-2">
               <div className="font-bold tone-cinnabar flex items-center gap-1.5">
                 <Activity className="w-3.5 h-3.5 shrink-0" />
-                流派分歧 · 依張力排序
+                具名派系衝突訊號佇列（依張力排序）
               </div>
               <div className="space-y-1">
                 {(conflict?.conflicts || []).map((c) => (
                   <div
                     key={c.id}
-                    className="flex items-center justify-between gap-2 text-[11.5px] bg-[var(--bg-elevated)] rounded-md px-2.5 py-1 border border-[var(--border-subtle)]"
+                    className="flex items-center justify-between gap-2 text-[11px] bg-[var(--bg-elevated)] rounded-md px-2.5 py-1 border border-[var(--border-subtle)]"
                   >
                     <span className="truncate font-medium text-[var(--text-main)]">
                       <span className="font-mono text-[11.5px] text-[var(--text-muted)] mr-1.5">
@@ -211,14 +211,14 @@ export function ProSignalTelemetryDeck({
 
       {/* Progressive Drawer 2: 6-Dimension Quantitative Delta & Dispersion Telemetry Table */}
       <ProgressiveDrawer
-        title="六大維度 · 東西落差"
-        subtitle={`東西一致度 ${crossVerification.overallResonanceScore}% · 展開看各維度落差與反證`}
-        badge={`${crossVerification.dimensions.length} 個維度`}
+        title="六大維度東西訊號落差（Δ）與系統離散度（σ）核帳表"
+        subtitle={`東西綜合共振 ${crossVerification.overallResonanceScore}% · 展開檢視六大領域東均／西均、Δ 落差、σ 離散度與最強反證`}
+        badge={`${crossVerification.dimensions.length} 維度明細`}
         icon={<ShieldCheck className="w-4 h-4 tone-jade" />}
         syncOpen={forceOpen}
       >
-        <div className="sm:hidden text-[11.5px] text-[var(--text-muted)] text-right mb-1">左右滑動檢視完整訊號表</div>
-        <div className="overflow-x-auto mobile-scroll-x rounded-[3px] border border-[var(--border-subtle)] surface-card">
+        <div className="sm:hidden text-[11px] text-[var(--text-muted)] text-right mb-1">左右滑動檢視完整訊號表</div>
+        <div className="overflow-x-auto mobile-scroll-x rounded-xl border border-[var(--border-subtle)] surface-card">
           <table className="w-full text-left text-[11.5px] min-w-[600px]">
             <thead className="border-b border-[var(--border-subtle)] text-xs text-[var(--text-muted)] font-mono">
               <tr>
@@ -226,7 +226,7 @@ export function ProSignalTelemetryDeck({
                 <th className="py-2 px-2.5">加權分</th>
                 <th className="py-2 px-2.5">東均 / 西均</th>
                 <th className="py-2 px-2.5">東西差 Δ</th>
-                <th className="py-2 px-2.5">分歧 σ</th>
+                <th className="py-2 px-2.5">離散 σ</th>
                 <th className="py-2 px-2.5">狀態</th>
                 <th className="py-2 px-3">最強發聲 / 最銳反證</th>
               </tr>
@@ -278,7 +278,7 @@ export function ProSignalTelemetryDeck({
                         {dim.eastWestStatus || dim.signalType}
                       </span>
                     </td>
-                    <td className="py-2 px-3 text-[11.5px] text-[var(--text-secondary)] max-w-[260px] truncate">
+                    <td className="py-2 px-3 text-[11px] text-[var(--text-secondary)] max-w-[260px] truncate">
                       {dim.strongestVoice || "多脈平穩"}
                       {dim.sharpestDissent ? ` ｜ 反證：${dim.sharpestDissent}` : ""}
                     </td>

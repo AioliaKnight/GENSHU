@@ -41,7 +41,7 @@ export function BirthProfileVaultTab({
       JSON.stringify(snap, null, 2),
       "application/json;charset=utf-8"
     );
-    toast.success("已匯出備份");
+    toast.success(`已匯出本機記憶備份（含校驗碼 ${snap.checksum}）`);
   };
 
   const handleExportJournal = async () => {
@@ -51,7 +51,7 @@ export function BirthProfileVaultTab({
       md,
       "text/markdown;charset=utf-8"
     );
-    toast.success("已匯出占卜日誌");
+    toast.success("已匯出個人占卜覺察日誌（Markdown）");
   };
 
   const handleImportFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -70,15 +70,15 @@ export function BirthProfileVaultTab({
 
   return (
     <div className="px-4 sm:px-5 py-4 space-y-4 text-xs">
-      <div className="antique-frame rounded-[3px] p-4 space-y-3">
+      <div className="antique-frame rounded-xl p-4 space-y-3">
         <div className="flex items-center justify-between gap-2 flex-wrap">
           <div>
             <h4 className="font-serif-editorial font-bold text-sm flex items-center gap-1.5 tone-jade">
               <ShieldCheck className="w-4 h-4" />
-              只留本機
+              本機私密保存（資料僅留存於你的裝置，絕不上傳雲端）
             </h4>
-            <p className="text-[11.5px] text-[var(--text-muted)] mt-0.5 leading-relaxed">
-              生辰、筆記與紀錄都只在你的裝置，不上傳。
+            <p className="text-[11px] text-[var(--text-muted)] mt-0.5 leading-relaxed">
+              所有生辰命造、論命筆記與占卜紀錄均 100% 留存於你的瀏覽器裝置，絕不上傳伺服器。
             </p>
           </div>
           {vaultStats && (
@@ -95,7 +95,7 @@ export function BirthProfileVaultTab({
               ["六爻紀錄", `${vaultStats.liuyaoRecords} 筆`],
               ["本機容量", `${vaultStats.totalKB} KB`],
             ].map(([lbl, val]) => (
-              <div key={lbl} className="surface-elevated rounded-[3px] px-2 py-2 border border-[var(--border-subtle)]/70">
+              <div key={lbl} className="surface-elevated rounded-xl px-2 py-2 border border-[var(--border-subtle)]/70">
                 <div className="text-[11.5px] text-[var(--text-muted)]">{lbl}</div>
                 <div className="font-mono font-bold text-[12px] tone-gold mt-0.5">{val}</div>
               </div>
@@ -106,23 +106,23 @@ export function BirthProfileVaultTab({
 
       {/* Optional Google Cloud Sync Entry */}
       {onOpenCloudAccount && (
-        <div className="rounded-[3px] surface-elevated border border-[var(--accent-brand)]/35 p-3.5 flex flex-wrap items-center justify-between gap-2.5">
+        <div className="rounded-xl surface-elevated border border-[var(--accent-brand)]/35 p-3.5 flex flex-wrap items-center justify-between gap-2.5">
           <div className="space-y-0.5 min-w-0">
             <div className="font-bold text-xs text-[var(--text-main)] flex items-center gap-1.5">
               <Cloud className="w-4 h-4 tone-brand shrink-0" />
-              <span>雲端備份（選用）</span>
+              <span>Google 帳號雲端備份與跨裝置還原（選用）</span>
             </div>
             <p className="text-xs text-[var(--text-muted)] leading-relaxed">
-              登入 Google 備份到你的 Drive，換裝置可還原。
+              登入 Google 帳號將所有命盤、占卜與活盤備份至個人 Google Drive 隱藏空間，換裝置隨時一鍵還原。
             </p>
           </div>
           <button
             type="button"
             onClick={onOpenCloudAccount}
-            className="min-h-[36px] px-3.5 py-1.5 rounded-[3px] btn-imperial text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer shrink-0 btn-tactile"
+            className="min-h-[36px] px-3.5 py-1.5 rounded-xl btn-imperial text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer shrink-0 btn-tactile"
           >
             <Cloud className="w-3.5 h-3.5" />
-            <span>開啟備份</span>
+            <span>開啟雲端備份中心</span>
           </button>
         </div>
       )}
@@ -132,42 +132,42 @@ export function BirthProfileVaultTab({
         <button
           type="button"
           onClick={handleExportVault}
-          className="studio-step-card rounded-[3px] p-3.5 text-left space-y-1.5 hover:border-[var(--accent-jade)] cursor-pointer transition-colors"
+          className="studio-step-card rounded-2xl p-3.5 text-left space-y-1.5 hover:border-[var(--accent-jade)] cursor-pointer transition-colors"
         >
-          <div className="w-8 h-8 rounded-[3px] pill-jade flex items-center justify-center">
+          <div className="w-8 h-8 rounded-xl pill-jade flex items-center justify-center">
             <Download className="w-4 h-4" />
           </div>
-          <div className="font-bold text-xs">匯出備份</div>
+          <div className="font-bold text-xs">匯出完整備份 (.json)</div>
           <p className="text-xs text-[var(--text-muted)] leading-relaxed">
-            打包收藏、備註與紀錄。
+            打包所有收藏命造、備註與占卜紀錄，附 FNV-1a 完整性校驗碼。
           </p>
         </button>
 
         <button
           type="button"
           onClick={() => importInputRef.current?.click()}
-          className="studio-step-card rounded-[3px] p-3.5 text-left space-y-1.5 hover:border-[var(--accent-cyan)] cursor-pointer transition-colors"
+          className="studio-step-card rounded-2xl p-3.5 text-left space-y-1.5 hover:border-[var(--accent-cyan)] cursor-pointer transition-colors"
         >
-          <div className="w-8 h-8 rounded-[3px] pill-indigo flex items-center justify-center">
+          <div className="w-8 h-8 rounded-xl pill-indigo flex items-center justify-center">
             <Upload className="w-4 h-4" />
           </div>
-          <div className="font-bold text-xs">匯入備份</div>
+          <div className="font-bold text-xs">跨裝置合併匯入</div>
           <p className="text-xs text-[var(--text-muted)] leading-relaxed">
-            選擇先前的備份檔，合併還原。
+            選擇先前匯出的 `.json` 備份檔，安全合併還原至本機。
           </p>
         </button>
 
         <button
           type="button"
           onClick={handleExportJournal}
-          className="studio-step-card rounded-[3px] p-3.5 text-left space-y-1.5 hover:border-[var(--accent-gold)] cursor-pointer transition-colors"
+          className="studio-step-card rounded-2xl p-3.5 text-left space-y-1.5 hover:border-[var(--accent-gold)] cursor-pointer transition-colors"
         >
-          <div className="w-8 h-8 rounded-[3px] pill-gold flex items-center justify-center">
+          <div className="w-8 h-8 rounded-xl pill-gold flex items-center justify-center">
             <FileText className="w-4 h-4" />
           </div>
-          <div className="font-bold text-xs">匯出占卜日誌</div>
+          <div className="font-bold text-xs">匯出覺察日誌 (.md)</div>
           <p className="text-xs text-[var(--text-muted)] leading-relaxed">
-            整理成 Markdown，可收藏到 Notion。
+            將塔羅、盧恩、六爻與問事紀錄整理為 Markdown 收藏於 Notion。
           </p>
         </button>
       </div>
@@ -182,11 +182,11 @@ export function BirthProfileVaultTab({
 
       {/* Safe 2-Step Danger Zone */}
       {hasSavedMemory && onClearMemory && (
-        <div className="rounded-[3px] p-3.5 border border-[var(--accent-cinnabar)]/28 bg-[var(--accent-cinnabar-bg)] flex flex-wrap items-center justify-between gap-2.5">
+        <div className="rounded-2xl p-3.5 border border-[var(--accent-cinnabar)]/28 bg-[var(--accent-cinnabar-bg)] flex flex-wrap items-center justify-between gap-2.5">
           <div>
-            <div className="font-bold tone-cinnabar text-xs">清除本機資料</div>
+            <div className="font-bold tone-cinnabar text-xs">重設並清除本機所有記憶</div>
             <p className="text-xs text-[var(--text-muted)] mt-0.5">
-              將清空收藏與紀錄，建議先備份。
+              將清空此瀏覽器內的收藏命造與歷史紀錄（建議先下載備份檔）。
             </p>
           </div>
           {confirmClearAll ? (
@@ -197,7 +197,7 @@ export function BirthProfileVaultTab({
                 setConfirmClearAll(false);
                 onResetToCreateTab();
               }}
-              className="px-3 py-1.5 rounded-[3px] bg-[var(--accent-cinnabar)] text-white font-bold cursor-pointer"
+              className="px-3 py-1.5 rounded-xl bg-[var(--accent-cinnabar)] text-white font-bold cursor-pointer"
             >
               確認全部清除
             </button>
@@ -205,9 +205,9 @@ export function BirthProfileVaultTab({
             <button
               type="button"
               onClick={() => setConfirmClearAll(true)}
-              className="px-3 py-1.5 rounded-[3px] surface-card border border-[var(--accent-cinnabar)]/40 tone-cinnabar font-bold cursor-pointer hover:opacity-90"
+              className="px-3 py-1.5 rounded-xl surface-card border border-[var(--accent-cinnabar)]/40 tone-cinnabar font-bold cursor-pointer hover:opacity-90"
             >
-              清除資料
+              清除本機記憶
             </button>
           )}
         </div>

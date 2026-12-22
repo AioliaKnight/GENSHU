@@ -33,11 +33,11 @@ export function TargetYearSwitcher({
         const y = MAX_TARGET_YEAR - i;
         const rel =
           y === currentYear
-            ? "今年"
+            ? "（今年）"
             : y === currentYear + 1
-            ? "明年"
+            ? "（明年）"
             : y === currentYear - 1
-            ? "去年"
+            ? "（去年）"
             : "";
         return { year: y, label: `${y}${rel}` };
       }),
@@ -52,14 +52,14 @@ export function TargetYearSwitcher({
   if (variant === "compact-pill") {
     return (
       <div
-        className={`relative inline-flex items-center justify-center gap-1 h-8 px-1.5 sm:px-2 rounded-[4px] border transition-colors shrink-0 ${
+        className={`relative inline-flex items-center justify-center gap-1 h-8 px-2 rounded-lg border transition-colors shrink-0 ${
           isCurrentYear
             ? "reading-well border-[var(--border-subtle)] text-[var(--text-main)]"
             : "bg-[var(--accent-brand-bg)] border-[var(--accent-brand)]/35 tone-brand"
         }`}
-        title={`流年 ${targetYear}，點擊切換`}
+        title={`流年 ${targetYear}（點擊切換年份）`}
       >
-        <CalendarDays className="hidden sm:block w-3 h-3 tone-brand shrink-0 pointer-events-none" />
+        <CalendarDays className="w-3 h-3 tone-brand shrink-0 pointer-events-none" />
         <span className="text-[11.5px] font-mono font-semibold tabular-nums leading-none pointer-events-none">
           {targetYear}
         </span>
@@ -100,7 +100,7 @@ export function TargetYearSwitcher({
             onClick={() => onChangeYear(currentYear)}
             disabled={loading}
             className="text-[11.5px] font-semibold tone-brand hover:underline inline-flex items-center gap-0.5 cursor-pointer disabled:opacity-50"
-            title={`回到今年 ${currentYear}`}
+            title={`回到今年 (${currentYear})`}
           >
             <RotateCcw className="w-2.5 h-2.5" />
             <span>回今年</span>
@@ -114,14 +114,14 @@ export function TargetYearSwitcher({
           type="button"
           onClick={() => stepYear(-1)}
           disabled={loading || targetYear <= MIN_TARGET_YEAR}
-          className="w-7 h-7 rounded-[4px] surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] flex items-center justify-center cursor-pointer transition-colors disabled:opacity-40 shrink-0"
+          className="w-7 h-7 rounded-lg surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] flex items-center justify-center cursor-pointer transition-colors disabled:opacity-40 shrink-0"
           aria-label="前一年流年"
           title="前一年"
         >
           <ChevronLeft className="w-3.5 h-3.5" />
         </button>
 
-        <div className="relative flex-1 min-w-0 h-7 rounded-[4px] surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] flex items-center justify-center gap-1 transition-colors">
+        <div className="relative flex-1 min-w-0 h-7 rounded-lg surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] flex items-center justify-center gap-1 transition-colors">
           <span className="text-[12px] font-mono font-bold tabular-nums text-[var(--text-main)] pointer-events-none">
             {targetYear}
           </span>
@@ -149,7 +149,7 @@ export function TargetYearSwitcher({
           type="button"
           onClick={() => stepYear(1)}
           disabled={loading || targetYear >= MAX_TARGET_YEAR}
-          className="w-7 h-7 rounded-[4px] surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] flex items-center justify-center cursor-pointer transition-colors disabled:opacity-40 shrink-0"
+          className="w-7 h-7 rounded-lg surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] flex items-center justify-center cursor-pointer transition-colors disabled:opacity-40 shrink-0"
           aria-label="後一年流年"
           title="後一年"
         >

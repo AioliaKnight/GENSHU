@@ -156,7 +156,7 @@ export default async function TarotCardEncyclopediaPage({
         <div className="max-w-4xl mx-auto h-14 px-4 sm:px-6 flex items-center justify-between gap-3">
           <Link
             href="/tarot-app?tab=atlas"
-            className="inline-flex items-center gap-1.5 px-3 h-9 rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card)] text-[13px] font-medium text-[var(--text-main)] hover:border-[var(--accent-starlight)] transition-colors touch-manipulation shrink-0"
+            className="inline-flex items-center gap-1.5 px-3 h-9 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card)] text-[13px] font-medium text-[var(--text-main)] hover:border-[var(--accent-starlight)] transition-colors touch-manipulation shrink-0"
           >
             <ArrowLeft className="w-4 h-4" />
             返回牌典查詢
@@ -168,7 +168,7 @@ export default async function TarotCardEncyclopediaPage({
 
           <Link
             href="/tarot-app?tab=divination"
-            className="inline-flex items-center gap-1.5 px-3.5 h-9 rounded-[3px] bg-[#284664] text-[#f7f2e8] border border-[var(--gold-on-dark)]/50 text-[12.5px] font-medium hover:bg-[#315477] transition-colors touch-manipulation shrink-0"
+            className="inline-flex items-center gap-1.5 px-3.5 h-9 rounded-xl bg-[#284664] text-[#f7f2e8] border border-[#dfc79a]/50 text-[12.5px] font-medium hover:bg-[#315477] transition-colors touch-manipulation shrink-0"
           >
             <Layers className="w-3.5 h-3.5" />
             前往抽牌
@@ -194,9 +194,9 @@ export default async function TarotCardEncyclopediaPage({
         </nav>
 
         {/* Hero Section */}
-        <article className="surface-card rounded-[3px] p-5 sm:p-8 space-y-7">
+        <article className="surface-card rounded-2xl p-5 sm:p-8 space-y-7">
           <div className="flex flex-col sm:flex-row gap-6 items-center sm:items-start">
-            <div className="w-[200px] sm:w-[220px] shrink-0 rounded-[3px] overflow-hidden bg-[#0e0d0b] border border-[var(--border-subtle)]">
+            <div className="w-[200px] sm:w-[220px] shrink-0 rounded-xl overflow-hidden bg-[#0e0d0b] border border-[var(--border-subtle)]">
               <img
                 src={getTarotArtworkPath(card.id)}
                 alt={`${card.name} (${card.nameEn}) 1909 偉特塔羅牌面`}
@@ -214,23 +214,23 @@ export default async function TarotCardEncyclopediaPage({
                 </h1>
               </div>
 
-              <div className="grid grid-cols-2 gap-px rounded-[3px] overflow-hidden border border-[var(--border-subtle)] bg-[var(--border-subtle)] text-[13px]">
+              <div className="grid grid-cols-2 gap-px rounded-xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--border-subtle)] text-[13px]">
                 <div className="bg-[var(--bg-reading-well)] px-3.5 py-2.5">
-                  <div className="text-[11.5px] text-[var(--text-muted)]">元素屬性</div>
+                  <div className="text-[11px] text-[var(--text-muted)]">元素屬性</div>
                   <div className="font-semibold text-[var(--text-main)] mt-0.5">{card.element}元素</div>
                 </div>
                 <div className="bg-[var(--bg-reading-well)] px-3.5 py-2.5">
-                  <div className="text-[11.5px] text-[var(--text-muted)]">占星對應</div>
+                  <div className="text-[11px] text-[var(--text-muted)]">占星對應</div>
                   <div className="font-semibold text-[var(--text-main)] mt-0.5">{card.astro}</div>
                 </div>
                 <div className="bg-[var(--bg-reading-well)] px-3.5 py-2.5">
-                  <div className="text-[11.5px] text-[var(--text-muted)]">黃金黎明頭銜</div>
+                  <div className="text-[11px] text-[var(--text-muted)]">黃金黎明頭銜</div>
                   <div className="font-medium text-[var(--text-main)] mt-0.5">
                     {esoteric?.goldenDawnTitle || card.suitLabel}
                   </div>
                 </div>
                 <div className="bg-[var(--bg-reading-well)] px-3.5 py-2.5">
-                  <div className="text-[11.5px] text-[var(--text-muted)]">卡巴拉脈絡</div>
+                  <div className="text-[11px] text-[var(--text-muted)]">卡巴拉脈絡</div>
                   <div className="font-medium text-[var(--text-main)] mt-0.5">
                     {kabbalah ? `${kabbalah.world.zhName} · ${kabbalah.pillarLabel}` : card.roman}
                   </div>
@@ -244,22 +244,22 @@ export default async function TarotCardEncyclopediaPage({
               )}
 
               {yesNo && (
-                <div className="rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] p-3.5 space-y-2 text-[13px]">
+                <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] p-3.5 space-y-2 text-[13px]">
                   <div className="grid grid-cols-3 gap-2">
                     <div>
-                      <div className="text-[11.5px] text-[var(--text-muted)]">正位是非傾向</div>
+                      <div className="text-[11px] text-[var(--text-muted)]">正位是非傾向</div>
                       <div className="font-semibold text-[var(--accent-jade)] mt-0.5">
                         {TAROT_YES_NO_LABEL[yesNo.yesNo]}
                       </div>
                     </div>
                     <div>
-                      <div className="text-[11.5px] text-[var(--text-muted)]">逆位是非傾向</div>
+                      <div className="text-[11px] text-[var(--text-muted)]">逆位是非傾向</div>
                       <div className="font-semibold text-[var(--accent-cinnabar)] mt-0.5">
                         {TAROT_YES_NO_LABEL[yesNo.yesNoReversed]}
                       </div>
                     </div>
                     <div>
-                      <div className="text-[11.5px] text-[var(--text-muted)]">時機節奏</div>
+                      <div className="text-[11px] text-[var(--text-muted)]">時機節奏</div>
                       <div className="font-semibold text-[var(--text-main)] mt-0.5">{yesNo.timing}</div>
                     </div>
                   </div>
@@ -274,7 +274,7 @@ export default async function TarotCardEncyclopediaPage({
 
           {/* Upright & Reversed */}
           <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] p-5 space-y-3">
+            <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] p-5 space-y-3">
               <h2 className="text-[16px] font-serif-editorial font-semibold text-[var(--accent-jade)]">
                 正位核心牌義
               </h2>
@@ -293,7 +293,7 @@ export default async function TarotCardEncyclopediaPage({
               </p>
             </div>
 
-            <div className="rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] p-5 space-y-3">
+            <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] p-5 space-y-3">
               <h2 className="text-[16px] font-serif-editorial font-semibold text-[var(--accent-cinnabar)]">
                 逆位提醒與調整
               </h2>
@@ -315,7 +315,7 @@ export default async function TarotCardEncyclopediaPage({
 
           {/* Love & Career */}
           <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] p-5 space-y-2">
+            <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] p-5 space-y-2">
               <h2 className="text-[15.5px] font-serif-editorial font-semibold text-[var(--text-main)]">
                 情感與關係指引
               </h2>
@@ -323,7 +323,7 @@ export default async function TarotCardEncyclopediaPage({
                 {card.loveAdvice}
               </p>
             </div>
-            <div className="rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] p-5 space-y-2">
+            <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] p-5 space-y-2">
               <h2 className="text-[15.5px] font-serif-editorial font-semibold text-[var(--text-main)]">
                 事業與現實行動
               </h2>
@@ -335,19 +335,19 @@ export default async function TarotCardEncyclopediaPage({
 
           {/* Practice Guide & Shadow Work */}
           {practice && (
-            <section className="rounded-[3px] border border-[var(--gold-on-dark)]/40 bg-[var(--bg-reading-well)] p-5 space-y-3.5">
+            <section className="rounded-2xl border border-[#dfc79a]/40 bg-[var(--bg-reading-well)] p-5 space-y-3.5">
               <h2 className="text-[15.5px] font-serif-editorial font-semibold text-[var(--text-main)]">
                 每日肯定語、行動建議與陰影覺察
               </h2>
-              <blockquote className="border-l-[3px] border-l-[var(--gold-on-dark)] pl-3.5 font-serif-editorial text-[15px] leading-[1.85] text-[var(--text-main)]">
+              <blockquote className="border-l-[3px] border-l-[#dfc79a] pl-3.5 font-serif-editorial text-[15px] leading-[1.85] text-[var(--text-main)]">
                 「{practice.affirmation}」
               </blockquote>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-[13.5px] leading-[1.75] text-[var(--text-secondary)]">
-                <div className="rounded-[3px] bg-[var(--bg-card)] border border-[var(--border-subtle)] p-3.5">
+                <div className="rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)] p-3.5">
                   <div className="font-semibold text-[var(--accent-jade)] mb-1">正位落地行動</div>
                   <p>{practice.uprightAction}</p>
                 </div>
-                <div className="rounded-[3px] bg-[var(--bg-card)] border border-[var(--border-subtle)] p-3.5">
+                <div className="rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)] p-3.5">
                   <div className="font-semibold text-[var(--accent-cinnabar)] mb-1">逆位修復微調</div>
                   <p>{practice.reversedRepair}</p>
                 </div>
@@ -361,7 +361,7 @@ export default async function TarotCardEncyclopediaPage({
 
           {/* Golden Dawn 36 Decan Lineage */}
           {decan && (
-            <section className="rounded-[3px] border border-[#284664]/35 bg-[var(--bg-reading-well)] p-5 space-y-3">
+            <section className="rounded-2xl border border-[#284664]/35 bg-[var(--bg-reading-well)] p-5 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="text-[15.5px] font-serif-editorial font-semibold text-[var(--text-main)]">
                   黃金黎明 36 旬度脈絡 · {decan.bookTTitle}
@@ -377,7 +377,7 @@ export default async function TarotCardEncyclopediaPage({
                 {decanSignCard && (
                   <Link
                     href={`/tarot-app/cards/${decanSignCard.id}`}
-                    className="px-3 py-1.5 rounded-[4px] border border-[var(--border-strong)] bg-[var(--bg-card)] text-[12.5px] hover:border-[var(--accent-starlight)] transition-colors"
+                    className="px-3 py-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card)] text-[12.5px] hover:border-[var(--accent-starlight)] transition-colors"
                   >
                     星座大牌：{decanSignCard.name}
                   </Link>
@@ -385,7 +385,7 @@ export default async function TarotCardEncyclopediaPage({
                 {decanRulerCard && (
                   <Link
                     href={`/tarot-app/cards/${decanRulerCard.id}`}
-                    className="px-3 py-1.5 rounded-[4px] border border-[var(--border-strong)] bg-[var(--bg-card)] text-[12.5px] hover:border-[var(--accent-starlight)] transition-colors"
+                    className="px-3 py-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card)] text-[12.5px] hover:border-[var(--accent-starlight)] transition-colors"
                   >
                     主星大牌：{decanRulerCard.name}
                   </Link>
@@ -396,7 +396,7 @@ export default async function TarotCardEncyclopediaPage({
 
           {/* Symbolism & Numerology */}
           {(visual || minorStage) && (
-            <section className="rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] p-5 space-y-2.5 text-[14px] leading-[1.8] text-[var(--text-secondary)]">
+            <section className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] p-5 space-y-2.5 text-[14px] leading-[1.8] text-[var(--text-secondary)]">
               <h2 className="text-[15.5px] font-serif-editorial font-semibold text-[var(--text-main)]">
                 1909 偉特牌面象徵與數字階段
               </h2>
@@ -426,7 +426,7 @@ export default async function TarotCardEncyclopediaPage({
                   <Link
                     key={rel.id}
                     href={`/tarot-app/cards/${rel.id}`}
-                    className="flex items-center gap-3 p-3 rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] hover:border-[var(--accent-starlight)] transition-colors"
+                    className="flex items-center gap-3 p-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] hover:border-[var(--accent-starlight)] transition-colors"
                   >
                     <img
                       src={getTarotArtworkPath(rel.id)}
@@ -452,14 +452,14 @@ export default async function TarotCardEncyclopediaPage({
         <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
           <Link
             href="/tarot-app?tab=atlas"
-            className="inline-flex items-center gap-1.5 px-4 h-10 rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card)] text-[13px] font-medium text-[var(--text-main)] hover:border-[var(--accent-starlight)] transition-colors"
+            className="inline-flex items-center gap-1.5 px-4 h-10 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card)] text-[13px] font-medium text-[var(--text-main)] hover:border-[var(--accent-starlight)] transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             返回 78 張牌典總覽
           </Link>
           <Link
             href="/tarot-app?tab=divination"
-            className="inline-flex items-center gap-1.5 px-4 h-10 rounded-[3px] bg-[#284664] text-[#f7f2e8] border border-[var(--gold-on-dark)]/50 text-[13px] font-medium hover:bg-[#315477] transition-colors"
+            className="inline-flex items-center gap-1.5 px-4 h-10 rounded-xl bg-[#284664] text-[#f7f2e8] border border-[#dfc79a]/50 text-[13px] font-medium hover:bg-[#315477] transition-colors"
           >
             <Layers className="w-3.5 h-3.5" />
             前往玄樞塔羅抽牌

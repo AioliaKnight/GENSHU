@@ -51,7 +51,7 @@ export function PaywallGate({
   const enforced = isPaywallEnforced();
 
   return (
-    <div className="relative rounded-[3px] overflow-hidden border border-[var(--border-strong)] bg-[var(--bg-card)]">
+    <div className="relative rounded-2xl overflow-hidden border border-[var(--border-strong)] bg-[var(--bg-card)]">
       {/* 1. Controlled Top Archival Peek Window — reveals genuine structure without muddy blur */}
       <div
         aria-hidden="true"
@@ -81,7 +81,7 @@ export function PaywallGate({
 
       {/* 2. Natural-Flow Archival Unlock Folio (never clipped on mobile or short panels) */}
       <div className="relative z-10 -mt-5 px-4 sm:px-6 pb-5 sm:pb-6">
-        <div className={`relative rounded-[3px] p-5 sm:p-6 overflow-hidden ${isMasterOnly ? "surface-obsidian-gold" : "antique-frame archival-corner-frame"}`}>
+        <div className={`relative rounded-xl p-5 sm:p-6 overflow-hidden ${isMasterOnly ? "surface-obsidian-gold" : "antique-frame archival-corner-frame"}`}>
           <CelestialArchivalBackdrop align="right" motif="sumi" />
 
           <div className="relative z-10 space-y-4">
@@ -112,7 +112,7 @@ export function PaywallGate({
                       <span className="tier-tag-static">開放體驗期・免費預覽</span>
                     )}
                     <span className="tier-tag-static">
-                      不升級，檔案與免費功能都在。
+                      既有檔案與免費功能永久保留，不升級也不會遺失。
                     </span>
                   </div>
                 </div>
@@ -122,7 +122,7 @@ export function PaywallGate({
               <div className="shrink-0 sm:text-right pl-12 sm:pl-0">
                 <div className="font-mono text-base sm:text-lg font-bold text-[var(--text-main)]">
                   NT$ {monthlyFromYearly}
-                  <span className="text-[11.5px] font-sans font-normal text-[var(--text-muted)]">
+                  <span className="text-[11px] font-sans font-normal text-[var(--text-muted)]">
                     {" "}
                     / 月起
                   </span>
@@ -135,7 +135,7 @@ export function PaywallGate({
 
             {/* Scannable 2-Column Unlock Highlights */}
             {bullets.length > 0 && (
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 reading-well rounded-[3px] p-3.5 border border-[var(--border-subtle)] text-xs text-[var(--text-secondary)]">
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 reading-well rounded-xl p-3.5 border border-[var(--border-subtle)] text-xs text-[var(--text-secondary)]">
                 {bullets.map((b, i) => (
                   <li key={i} className="flex items-start gap-2">
                     <CheckCircle2
@@ -151,7 +151,7 @@ export function PaywallGate({
 
             {/* Action & Trust Footer */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-0.5">
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11.5px] text-[var(--text-muted)]">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-[var(--text-muted)]">
                 <span className="inline-flex items-center gap-1">
                   <ShieldCheck className="w-3.5 h-3.5 tone-brand" />
                   生辰資料本機私密保存
@@ -159,7 +159,7 @@ export function PaywallGate({
                 <span>·</span>
                 <span>隨時可取消</span>
                 <span>·</span>
-                <span>官方計費 · 可回復購買</span>
+                <span>官方安全計費與回復購買</span>
                 <span>·</span>
                 <Link href="/terms#subscriptions" className="tone-brand hover:underline">
                   訂閱條款
@@ -173,7 +173,7 @@ export function PaywallGate({
               <button
                 type="button"
                 onClick={onUpgradeClick}
-                className="shrink-0 min-h-[44px] py-2.5 px-5 rounded-[3px] btn-imperial font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-2 cursor-pointer touch-manipulation btn-tactile"
+                className="shrink-0 min-h-[44px] py-2.5 px-5 rounded-xl btn-imperial font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-2 cursor-pointer touch-manipulation btn-tactile"
               >
                 <span>
                   {enforced

@@ -51,7 +51,7 @@ async function fetchKbCached<T>(key: string, url: string, signal?: AbortSignal):
   }
   const res = await fetch(url, { signal });
   if (!res.ok) {
-    throw new Error("典籍載入失敗，請重試");
+    throw new Error(`典籍載入失敗 (HTTP ${res.status})`);
   }
   const data = (await res.json()) as T;
   kbResponseCache.set(key, data);
@@ -85,11 +85,11 @@ const ZIWEI_TIERS: ("全部" | ZiWeiStarClassic["tier"] | "經典格局")[] = [
 
 const TAROT_SUIT_FILTERS: { id: "all" | TarotSuit; label: string }[] = [
   { id: "all", label: "全部 78 牌" },
-  { id: "major", label: "大阿爾克那 22" },
-  { id: "wands", label: "權杖火象 14" },
-  { id: "cups", label: "聖杯水象 14" },
-  { id: "swords", label: "寶劍風象 14" },
-  { id: "pentacles", label: "錢幣土象 14" },
+  { id: "major", label: "大阿爾克那 (22)" },
+  { id: "wands", label: "權杖火象 (14)" },
+  { id: "cups", label: "聖杯水象 (14)" },
+  { id: "swords", label: "寶劍風象 (14)" },
+  { id: "pentacles", label: "錢幣土象 (14)" },
 ];
 
 const RUNE_AETT_FILTERS = [
@@ -227,7 +227,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
       })
       .catch((err) => {
         if (!ctrl.signal.aborted) {
-          setSectionError(err instanceof Error ? err.message : "典籍載入失敗");
+          setSectionError(err instanceof Error ? err.message : "無法連線典籍伺服器");
           setSectionLoading(false);
         }
       });
@@ -285,6 +285,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
   const kangxiCharCount = kbStats?.kangxiCharCount ?? 1185;
   const skillCount = kbStats?.skillCount ?? 25;
   const glossaryList = useMemo(() => glossaryData?.items ?? [], [glossaryData]);
+  const glossaryCount = metaData?.glossaryCount ?? glossaryList.length;
 
   const queryTerms = useMemo(
     () => q.split(/\s+/).filter(Boolean),
@@ -329,8 +330,8 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
       onOpenChange={(next) => {
         if (!next) onClose();
       }}
-      title="典籍百科"
-      description={`${totalRecordCount.toLocaleString()}+ 條目 · ${KB_MANIFEST.dbFileCount} 部典籍`}
+      title={`十脈典籍百科與資料庫管理（${totalRecordCount.toLocaleString()}+ 條目）`}
+      description={`跨 ${tableCount} 座典籍庫伺服器按需檢索（${KB_MANIFEST.dbFileCount} 模組 · ${kangxiCharCount.toLocaleString()}+ 康熙字 · ${skillCount} 套推演脈絡）`}
       icon={<BookMarked className="w-4 h-4" />}
       maxWidthClass="sm:max-w-4xl"
       contentClassName="max-h-[90dvh]"
@@ -338,19 +339,19 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
     >
       {/* Top 10 Unified Library & Vault Tabs — Full Visibility Grid on Mobile, Wrap on Desktop */}
       <div className="px-4 sm:px-5 pt-2.5 pb-2 border-b border-[var(--border-subtle)] space-y-2.5 bg-[var(--bg-card)] shrink-0">
-        <div role="tablist" aria-label="百科分類" className="grid grid-cols-2 sm:flex sm:flex-wrap gap-1.5">
+        <div role="tablist" aria-label="十脈典籍庫分類" className="grid grid-cols-2 sm:flex sm:flex-wrap gap-1.5">
           {(
             [
-              ["glossary", "術語百科", ScrollText],
-              ["canons", "古籍書庫", BookOpen],
+              ["glossary", glossaryCount > 0 ? `術語百科 (${glossaryCount})` : "術語百科", ScrollText],
+              ["canons", "古籍書庫 (590+)", BookOpen],
               ["cycles", "風水・星宿・靈數", Orbit],
-              ["tarot78", "偉特塔羅 78", Wand2],
-              ["runes24", "盧恩 24", Compass],
-              ["ziwei", "紫微星格", Layers],
+              ["tarot78", "偉特塔羅 (78)", Wand2],
+              ["runes24", "古弗薩克盧恩 (24)", Compass],
+              ["ziwei", "紫微星格 (44)", Layers],
               ["iching", "64卦與閘門", Sparkles],
-              ["jiazi", "六十甲子", Compass],
+              ["jiazi", "六十甲子 (60)", Compass],
               ["numhd", "81數理・通道・星盤", BookMarked],
-              ["vault", "我的檔案", Database],
+              ["vault", `資料庫管理・${skillCount} 脈絡`, Database],
             ] as const
           ).map(([k, lbl, Icon]) => (
             <button
@@ -359,7 +360,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
               onClick={() => setLibTab(k)}
               role="tab"
               aria-selected={libTab === k}
-              className={`px-2.5 sm:px-3 py-1.5 rounded-[3px] text-[11.5px] sm:text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-all touch-manipulation min-w-0 ${
+              className={`px-2.5 sm:px-3 py-1.5 rounded-xl text-[11.5px] sm:text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-all touch-manipulation min-w-0 ${
                 libTab === k
                   ? "btn-imperial "
                   : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)] btn-tactile"
@@ -377,10 +378,10 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
           <input
             ref={searchInputRef}
             type="text"
-            placeholder="全域搜尋典籍與術語，如：窮通、喜用神…"
+            placeholder={`跨 ${tableCount} 座典籍庫全域搜尋：窮通、滴天髓、三命通會、大六壬、青龍返首、軒轅十四、骨髓賦、喜用神...`}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            className="w-full pl-9 pr-14 py-2 text-xs sm:text-sm rounded-[3px] surface-elevated focus:outline-none focus:ring-1 focus:ring-[var(--accent-gold)]"
+            className="w-full pl-9 pr-14 py-2 text-xs sm:text-sm rounded-xl surface-elevated focus:outline-none focus:ring-1 focus:ring-[var(--accent-gold)]"
           />
           {query ? (
             <button
@@ -405,7 +406,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
         {/* 1-Tap Popular Encyclopedia Search Chips (Full Wrap, Zero Horizontal Scroll) */}
         {!query && libTab !== "vault" && (
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-xs text-[var(--text-muted)] shrink-0">熱門：</span>
+            <span className="text-xs text-[var(--text-muted)] shrink-0">熱門檢索：</span>
             {["天乙貴人", "調候用神", "欽天四化", "元堂爻", "三奇貴人", "生命之樹", "十二分度", "九運", "門迫"].map((kw) => (
               <button
                 key={kw}
@@ -421,12 +422,12 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
 
         {/* Cross-Database Clickable Quick Hits Strip when typing >= 2 chars */}
         {(globalHits.length > 0 || searchingGlobal) && libTab !== "vault" && (
-          <div className="rounded-[3px] p-2.5 surface-elevated border border-[var(--accent-gold)]/45 space-y-1.5">
+          <div className="rounded-xl p-2.5 surface-elevated border border-[var(--accent-gold)]/45 space-y-1.5">
             <div className="text-xs font-bold tone-gold flex items-center justify-between">
               <span>
                 {searchingGlobal
-                  ? "搜尋中…"
-                  : `找到 ${globalHits.length} 筆，點分類查看`}
+                  ? `✦ 正在跨 ${tableCount} 座典籍資料庫即時檢索…`
+                  : `✦ 跨 ${tableCount} 座資料庫即時檢索命中（${globalHits.length} 筆，點擊卡片直達分類）`}
               </span>
               {searchingGlobal && <Loader2 className="w-3 h-3 animate-spin" />}
             </div>
@@ -451,7 +452,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                     key={hit.id}
                     type="button"
                     onClick={() => setLibTab(hit.targetTab)}
-                    className="w-full text-left surface-card rounded-[4px] p-2 text-[11.5px] space-y-0.5 border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] transition-colors cursor-pointer"
+                    className="w-full text-left surface-card rounded-lg p-2 text-[11px] space-y-0.5 border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] transition-colors cursor-pointer"
                   >
                     <div className="text-xs font-bold tone-indigo truncate">{hit.source}</div>
                     <div className="font-bold truncate">{hit.title}</div>
@@ -478,7 +479,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                   key={c}
                   type="button"
                   onClick={() => setCat(c)}
-                  className={`px-2.5 py-1 rounded-full text-[11.5px] font-semibold shrink-0 cursor-pointer ${
+                  className={`px-2.5 py-1 rounded-full text-[11px] font-semibold shrink-0 cursor-pointer ${
                     cat === c
                       ? "pill-cinnabar font-bold"
                       : "surface-elevated text-[var(--text-muted)]"
@@ -495,17 +496,17 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
           <div className="flex flex-wrap gap-1.5">
             {(
               [
-                ["fengshui", "玄空九星・八宅"],
-                ["mountains24", "羅盤二十四山"],
-                ["nakshatra27", "印度 27 月宿"],
-                ["numprof", "生命靈數・希臘歲運"],
+                ["fengshui", "玄空九星 & 八宅 (17)"],
+                ["mountains24", "羅盤二十四山 (24)"],
+                ["nakshatra27", "印度 27 月宿 (27)"],
+                ["numprof", "生命靈數 & 希臘歲運 (33)"],
               ] as const
             ).map(([k, lbl]) => (
               <button
                 key={k}
                 type="button"
                 onClick={() => setCyclesSub(k)}
-                className={`px-2.5 py-1 rounded-full text-[11.5px] font-semibold shrink-0 cursor-pointer ${
+                className={`px-2.5 py-1 rounded-full text-[11px] font-semibold shrink-0 cursor-pointer ${
                   cyclesSub === k
                     ? "pill-cinnabar font-bold"
                     : "surface-elevated text-[var(--text-muted)]"
@@ -524,7 +525,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                 key={s.id}
                 type="button"
                 onClick={() => setTarotSuit(s.id)}
-                className={`px-2.5 py-1 rounded-full text-[11.5px] font-semibold shrink-0 cursor-pointer ${
+                className={`px-2.5 py-1 rounded-full text-[11px] font-semibold shrink-0 cursor-pointer ${
                   tarotSuit === s.id
                     ? "pill-cinnabar font-bold"
                     : "surface-elevated text-[var(--text-muted)]"
@@ -543,7 +544,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                 key={a}
                 type="button"
                 onClick={() => setRuneAett(a)}
-                className={`px-2.5 py-1 rounded-full text-[11.5px] font-semibold shrink-0 cursor-pointer ${
+                className={`px-2.5 py-1 rounded-full text-[11px] font-semibold shrink-0 cursor-pointer ${
                   runeAett === a
                     ? "pill-cinnabar font-bold"
                     : "surface-elevated text-[var(--text-muted)]"
@@ -562,7 +563,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                 key={t}
                 type="button"
                 onClick={() => setZiweiTier(t)}
-                className={`px-2.5 py-1 rounded-full text-[11.5px] font-semibold shrink-0 cursor-pointer ${
+                className={`px-2.5 py-1 rounded-full text-[11px] font-semibold shrink-0 cursor-pointer ${
                   ziweiTier === t
                     ? "pill-cinnabar font-bold"
                     : "surface-elevated text-[var(--text-muted)]"
@@ -578,17 +579,17 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
           <div className="flex flex-wrap gap-1.5">
             {(
               [
-                ["81num", "熊崎 81 數理"],
-                ["hd36", "人類圖 36 通道"],
-                ["astro12", "12 星座守護"],
-                ["houses12", "12 宮位"],
+                ["81num", "熊崎 81 數理全表 (81)"],
+                ["hd36", "人類圖 36 通道全表 (36)"],
+                ["astro12", "占星 12 星座守護表 (12)"],
+                ["houses12", "占星 12 宮位實戰表 (12)"],
               ] as const
             ).map(([k, lbl]) => (
               <button
                 key={k}
                 type="button"
                 onClick={() => setNumHdSub(k)}
-                className={`px-2.5 py-1 rounded-full text-[11.5px] font-semibold shrink-0 cursor-pointer ${
+                className={`px-2.5 py-1 rounded-full text-[11px] font-semibold shrink-0 cursor-pointer ${
                   numHdSub === k
                     ? "pill-cinnabar font-bold"
                     : "surface-elevated text-[var(--text-muted)]"
@@ -601,31 +602,31 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
         )}
         {/* Active Tab Results */}
         {libTab !== "vault" && sectionError && (
-          <div className="surface-elevated rounded-[3px] p-5 text-center space-y-2.5 border border-[var(--accent-cinnabar)]/40">
+          <div className="surface-elevated rounded-xl p-5 text-center space-y-2.5 border border-[var(--accent-cinnabar)]/40">
             <p className="text-xs font-semibold tone-cinnabar">{sectionError}</p>
             <button
               type="button"
               onClick={() => setRetryTick((n) => n + 1)}
-              className="px-3 py-1.5 rounded-[3px] pill-gold text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+              className="px-3 py-1.5 rounded-xl pill-gold text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
             >
               <RefreshCw className="w-3.5 h-3.5" />
-              重新載入
+              重新載入典籍資料
             </button>
           </div>
         )}
 
         {libTab !== "vault" && sectionLoading && !sectionError && (
-          <div className="surface-elevated rounded-[3px] py-10 px-4 flex flex-col items-center justify-center gap-2.5 text-xs text-[var(--text-muted)]">
+          <div className="surface-elevated rounded-xl py-10 px-4 flex flex-col items-center justify-center gap-2.5 text-xs text-[var(--text-muted)]">
             <Loader2 className="w-5 h-5 animate-spin tone-gold" />
-            <span>載入典籍中…</span>
+            <span>正由伺服器按需載入典籍資料庫（支援離線快取）…</span>
           </div>
         )}
 
         {/* TAB 1: Glossary */}
         {!sectionLoading && !sectionError && libTab === "glossary" && (
-          <div className="flex items-center justify-between gap-2 text-[11.5px] text-[var(--text-muted)] pb-0.5">
+          <div className="flex items-center justify-between gap-2 text-[11px] text-[var(--text-muted)] pb-0.5">
             <span>
-              顯示 <strong className="text-[var(--text-main)] font-mono tabular-nums">{filteredGlossary.length}</strong> / {glossaryList.length} 筆術語
+              顯示 <strong className="text-[var(--text-main)] font-mono tabular-nums">{filteredGlossary.length}</strong> / {glossaryList.length} 筆術語（支援空白分隔多關鍵字交集搜尋）
             </span>
             {(cat !== "全部" || query.trim() !== "") && (
               <button
@@ -634,7 +635,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                   setCat("全部");
                   setQuery("");
                 }}
-                className="text-[11.5px] px-2 py-0.5 rounded-md surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-[var(--text-main)] font-semibold cursor-pointer"
+                className="text-[11px] px-2 py-0.5 rounded-md surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-[var(--text-main)] font-semibold cursor-pointer"
               >
                 重設篩選
               </button>
@@ -644,7 +645,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
         {!sectionLoading && !sectionError && libTab === "glossary" &&
           (filteredGlossary.length > 0 ? (
             filteredGlossary.map((item) => (
-              <div key={item.term} className="surface-elevated rounded-[3px] p-3.5 sm:p-4 space-y-2">
+              <div key={item.term} className="surface-elevated rounded-xl p-3.5 sm:p-4 space-y-2">
                 <div className="flex items-center justify-between gap-2 flex-wrap">
                   <h4 className="font-serif-editorial font-bold text-sm tone-cinnabar">
                     {item.term}
@@ -662,14 +663,14 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                 </div>
                 <p className="text-xs font-semibold text-[var(--text-main)]">{item.short}</p>
                 <p className="text-xs text-[var(--text-muted)] leading-relaxed">{item.detail}</p>
-                <div className="text-[11.5px] px-3 py-2 rounded-[4px] pill-gold font-medium">
-                  <span className="font-bold mr-1">怎麼用：</span>{item.practicalTip}
+                <div className="text-[11px] px-3 py-2 rounded-lg pill-gold font-medium">
+                  <span className="font-bold mr-1">實戰判讀：</span>{item.practicalTip}
                 </div>
               </div>
             ))
           ) : (
             <p className="text-center text-xs text-[var(--text-muted)] py-8">
-              查無「{query}」，換個分頁試試。
+              查無符合「{query}」的術語條目，請嘗試切換其他典籍分頁。
             </p>
           ))}
 

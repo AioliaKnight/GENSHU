@@ -10,7 +10,7 @@ interface AccountStatusPillProps {
   user: GoogleUserProfile | null;
   accountHref: string;
   loginHref: string;
-  /** "pill" for Landing Page rounded-full header; "studio" for App Home rounded-[3px] header */
+  /** "pill" for Landing Page rounded-full header; "studio" for App Home rounded-xl header */
   variant?: "pill" | "studio";
   /** Keep pill compact (avatar + status dot) below xl breakpoint on crowded nav headers */
   compactNameBelowXl?: boolean;
@@ -38,7 +38,7 @@ export function AccountStatusPill({
 
   const radiusClass =
     variant === "studio"
-      ? "rounded-[3px] min-h-[40px] sm:min-h-[36px]"
+      ? "rounded-xl min-h-[40px] sm:min-h-[36px]"
       : "rounded-full min-h-[40px] sm:min-h-[36px]";
 
   // 1. Signed in (live or instant sessionStorage hint) -> never show "登入"
@@ -47,7 +47,7 @@ export function AccountStatusPill({
     return (
       <Link
         href={accountHref}
-        title={`已登入 ${user.name} · ${user.email}`}
+        title={`已登入 ${user.name} (${user.email}) · 管理帳號與雲端同步`}
         aria-label={`已登入 ${user.name}，管理帳號與雲端同步`}
         className={`${radiusClass} inline-flex items-center gap-1.5 pl-1.5 pr-2.5 sm:pr-3 py-1 surface-card border border-[var(--accent-brand)]/45 hover:border-[var(--accent-brand)] text-xs font-semibold text-[var(--text-main)] transition-colors btn-tactile whitespace-nowrap shrink-0`}
       >
@@ -60,7 +60,7 @@ export function AccountStatusPill({
             onError={() => setAvatarBroken(true)}
             className="w-6 h-6 rounded-full object-cover border border-[var(--border-strong)] shrink-0" loading="lazy" decoding="async" />
         ) : (
-          <span className="w-6 h-6 rounded-full bg-[var(--accent-brand-bg)] tone-brand border border-[var(--accent-brand)]/35 font-serif-editorial text-[11.5px] font-bold leading-none flex items-center justify-center shrink-0">
+          <span className="w-6 h-6 rounded-full bg-[var(--accent-brand-bg)] tone-brand border border-[var(--accent-brand)]/35 font-serif-editorial text-[11px] font-bold leading-none flex items-center justify-center shrink-0">
             {initial}
           </span>
         )}

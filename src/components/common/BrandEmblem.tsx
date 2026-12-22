@@ -11,7 +11,7 @@ interface BrandEmblemProps {
    * - "seal": Flat Song Ru-Celadon tile (#3c6e67 Yang / #386961 Yin) + Ivory Enso-Taiji + single antique cinnabar pivot dot
    * - "outline": Flat paper tile with Song Ru-Celadon Enso-Taiji & 1px hairline border
    * - "gold": Flat paper tile with Tea-Bronze Enso-Taiji & Ru-Celadon pivot dot
-   * - "obsidian": Special Collector Edition Matte Obsidian (#161513) tile with Champagne Gold (var(--gold-on-dark)) Enso-Taiji & Cinnabar pivot dot
+   * - "obsidian": Special Collector Edition Matte Obsidian (#161513) tile with Champagne Gold (#dfc79a) Enso-Taiji & Cinnabar pivot dot
    */
   variant?: "seal" | "outline" | "gold" | "obsidian" | "white" | "celadon-ground";
   /**
@@ -114,7 +114,7 @@ export function BrandEmblem({
   return (
     <span
       data-logo-colorway={resolvedColorway}
-      className={`inline-flex items-center justify-center shrink-0 rounded-[4px] border ${frameClass} ${className}`}
+      className={`inline-flex items-center justify-center shrink-0 rounded-lg border ${frameClass} ${className}`}
       style={frameStyle}
       aria-hidden="true"
     >
@@ -298,13 +298,13 @@ export function BrandLockup({
     size === "lg"
       ? "text-[14px] sm:text-[18px] tracking-[0.18em] sm:tracking-[0.24em]"
       : size === "sm"
-      ? "text-[11.5px] tracking-[0.18em] sm:tracking-[0.22em]"
+      ? "text-[11px] tracking-[0.18em] sm:tracking-[0.22em]"
       : "text-[13px] sm:text-[16px] tracking-[0.17em] sm:tracking-[0.23em]";
   const zhClass =
     size === "lg"
       ? "text-[12.5px] sm:text-[15.5px] tracking-[0.14em] sm:tracking-[0.2em]"
       : size === "sm"
-      ? "text-[11.5px] tracking-[0.12em] sm:tracking-[0.16em]"
+      ? "text-[11px] tracking-[0.12em] sm:tracking-[0.16em]"
       : "text-[12px] sm:text-[14.5px] tracking-[0.14em] sm:tracking-[0.18em]";
 
   const enColorClass = isObsidian
@@ -315,7 +315,7 @@ export function BrandLockup({
     ? "text-[#211e1b]"
     : "text-[var(--text-main)]";
   const zhColorClass = isObsidian
-    ? "text-[var(--gold-on-dark)]"
+    ? "text-[#dfc79a]"
     : isCeladonGround
     ? "text-[#f8f5ee]"
     : isWhiteGround
@@ -336,14 +336,14 @@ export function BrandLockup({
           size={emblemSize}
           variant={variant}
           colorway={resolvedColorway}
-          className={`${size === "sm" ? "rounded-[4px]" : "rounded-[3px]"} ${
+          className={`${size === "sm" ? "rounded-lg" : "rounded-xl"} ${
             interactive
               ? "ring-1 ring-[var(--accent-gold)]/25 group-hover:scale-[1.04] group-active:scale-95 transition-transform"
               : ""
           }`}
         />
         <span
-          className={`brand-wordmark font-display-latin font-semibold uppercase leading-none ${enColorClass} ${enClass}`}
+          className={`font-display-latin font-semibold uppercase leading-none ${enColorClass} ${enClass}`}
         >
           GENSHU
         </span>
@@ -352,7 +352,7 @@ export function BrandLockup({
             <span className="cis-divider-gold" aria-hidden="true">
               <span
                 className={`w-1 h-1 rotate-45 shrink-0 ${
-                  isObsidian ? "bg-[#dfc79a]" : isCeladonGround ? "bg-[var(--gold-on-dark)]" : isWhiteGround ? "bg-[#3c6e67]" : "bg-[var(--accent-gold)]/75"
+                  isObsidian ? "bg-[#dfc79a]" : isCeladonGround ? "bg-[#dfc79a]" : isWhiteGround ? "bg-[#3c6e67]" : "bg-[var(--accent-gold)]/75"
                 }`}
               />
             </span>
@@ -365,7 +365,7 @@ export function BrandLockup({
         )}
         {subtitle && (
           <span
-            className={`text-[11.5px] tracking-[0.14em] leading-none mt-0.5 ${
+            className={`text-[11px] tracking-[0.14em] leading-none mt-0.5 ${
               subtitleColorClass
             }`}
           >
@@ -382,7 +382,7 @@ export function BrandLockup({
         size={emblemSize}
         variant={variant}
         colorway={resolvedColorway}
-        className={`${size === "sm" ? "rounded-md" : "rounded-[4px]"} ${
+        className={`${size === "sm" ? "rounded-md" : "rounded-lg"} ${
           interactive
             ? "ring-1 ring-[var(--accent-gold)]/22 group-hover:scale-[1.04] group-active:scale-95 transition-transform"
             : ""
@@ -391,7 +391,7 @@ export function BrandLockup({
       <span className="min-w-0 flex flex-col">
         <span className="inline-flex items-center gap-2 sm:gap-2.5 min-w-0">
           <span
-            className={`brand-wordmark font-display-latin font-semibold uppercase leading-none shrink-0 ${enColorClass} ${enClass}`}
+            className={`font-display-latin font-semibold uppercase leading-none shrink-0 ${enColorClass} ${enClass}`}
           >
             GENSHU
           </span>
@@ -400,7 +400,7 @@ export function BrandLockup({
               <span
                 className={
                   isCeladonGround
-                    ? "w-px h-4 shrink-0 bg-[var(--gold-on-dark)]/65"
+                    ? "w-px h-4 shrink-0 bg-[#dfc79a]/65"
                     : isWhiteGround
                     ? "w-px h-4 shrink-0 bg-[#3c6e67]/55"
                     : "cis-divider-adaptive"
@@ -415,7 +415,7 @@ export function BrandLockup({
             </>
           )}
           {badge && (
-            <span className="hidden xl:inline-flex items-center px-1.5 py-0.5 rounded text-[11.5px] font-serif-editorial tracking-[0.12em] bg-[var(--accent-brand-bg)] tone-brand border border-[var(--accent-brand)]/25 leading-none self-center shrink-0">
+            <span className="hidden xl:inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-serif-editorial tracking-[0.12em] bg-[var(--accent-brand-bg)] tone-brand border border-[var(--accent-brand)]/25 leading-none self-center shrink-0">
               {badge}
             </span>
           )}
@@ -518,7 +518,7 @@ export function SongHankoStamp({
 }) {
   const toneClass =
     tone === "cinnabar"
-      ? "text-[var(--text-secondary)] border-[var(--border-strong)] bg-[var(--bg-reading-well)]"
+      ? "tone-cinnabar border-[var(--accent-cinnabar)]/45 bg-[var(--accent-cinnabar-bg)]"
       : tone === "gold"
       ? "tone-gold border-[var(--accent-gold)]/45 bg-[var(--accent-gold-bg)]"
       : "tone-brand border-[var(--accent-brand)]/45 bg-[var(--accent-brand-bg)]";
@@ -559,7 +559,7 @@ export function SongColophonRule({
           className="rounded-[5px] border-[var(--accent-gold)]/35"
         />
         {caption && (
-          <span className="text-xs sm:text-[11.5px] font-serif-editorial tracking-[0.12em] text-[var(--text-muted)]">
+          <span className="text-xs sm:text-[11px] font-serif-editorial tracking-[0.12em] text-[var(--text-muted)]">
             {caption}
           </span>
         )}

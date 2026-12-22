@@ -483,9 +483,9 @@ export function GenshuMascotScene({
         <button
           type="button"
           onClick={handlePoke}
-          aria-label={`${character.nameZh} · ${spec.title}，點擊互動`}
-          title={`${character.nameZh} · ${spec.title}，點一下聽他說話`}
-          className="relative w-full h-full flex items-center justify-center cursor-pointer touch-manipulation [-webkit-tap-highlight-color:transparent] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-brand)] rounded-[3px]"
+          aria-label={`${character.nameZh}（${spec.title}）— 點擊互動`}
+          title={`${character.nameZh} · ${spec.title}（點一下聽他說話）`}
+          className="relative w-full h-full flex items-center justify-center cursor-pointer touch-manipulation [-webkit-tap-highlight-color:transparent] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-brand)] rounded-2xl"
         >
           {spriteVisual}
         </button>
@@ -511,7 +511,7 @@ export function GenshuMascotScene({
                   : { opacity: 0, y: bubblePlacement === "bottom" ? -4 : 4, scale: 0.96 }
               }
               transition={{ duration: 0.2, ease: SONG_EASE }}
-              className={`absolute z-50 w-max max-w-[min(248px,calc(100vw-3rem))] px-3 py-2 rounded-[3px] bg-[var(--bg-card-elevated)] border border-[var(--border-strong)] text-[11.5px] font-serif-editorial text-[var(--text-main)] leading-relaxed pointer-events-none ${bubblePlacementClass} ${bubbleAlignClass}`}
+              className={`absolute z-50 w-max max-w-[min(248px,calc(100vw-3rem))] px-3 py-2 rounded-xl bg-[var(--bg-card-elevated)] border border-[var(--border-strong)] text-[11.5px] font-serif-editorial text-[var(--text-main)] leading-relaxed pointer-events-none ${bubblePlacementClass} ${bubbleAlignClass}`}
             >
               <span
                 aria-hidden="true"
@@ -568,12 +568,12 @@ export function MascotTrioGalleryModal({
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="三位夥伴圖鑑"
+      aria-label="玄樞三靈獸・動態場景圖鑑"
       className="fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-5 bg-black/55 backdrop-blur-xs"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-3xl max-h-[86dvh] flex flex-col rounded-[3px] surface-card border border-[var(--border-strong)] overflow-hidden"
+        className="w-full max-w-3xl max-h-[86dvh] flex flex-col rounded-2xl surface-card border border-[var(--border-strong)] overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
@@ -582,18 +582,18 @@ export function MascotTrioGalleryModal({
             <div className="flex items-center gap-2">
               <span className="seal-stamp seal-stamp-hanko text-[11.5px]">靈獸</span>
               <h2 className="font-serif-editorial text-sm sm:text-base font-bold text-[var(--text-main)] truncate">
-                三位夥伴
+                玄樞書房三靈獸・動態場景圖鑑
               </h2>
             </div>
-            <p className="text-[11.5px] text-[var(--text-muted)] mt-0.5">
-              點任一夥伴，聽他說一句話
+            <p className="text-[11px] text-[var(--text-muted)] mt-0.5">
+              點擊任一場景中的靈獸即可觸發互動回饋與專屬宋版伴讀短語
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="關閉圖鑑"
-            className="w-8 h-8 rounded-[4px] surface-elevated border border-[var(--border-subtle)] hover:border-[var(--border-strong)] inline-flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer shrink-0"
+            className="w-8 h-8 rounded-lg surface-elevated border border-[var(--border-subtle)] hover:border-[var(--border-strong)] inline-flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer shrink-0"
           >
             <X className="w-4 h-4" />
           </button>
@@ -606,15 +606,15 @@ export function MascotTrioGalleryModal({
               { id: "all", label: `全部 ${MASCOT_SCENE_LIST.length} 場景` },
               {
                 id: "xuanhu",
-                label: `玄小狐 ${MASCOT_SCENE_LIST.filter((s) => s.mascot === "xuanhu").length}`,
+                label: `玄小狐（${MASCOT_SCENE_LIST.filter((s) => s.mascot === "xuanhu").length}）`,
               },
               {
                 id: "shuhe",
-                label: `樞小鶴 ${MASCOT_SCENE_LIST.filter((s) => s.mascot === "shuhe").length}`,
+                label: `樞小鶴（${MASCOT_SCENE_LIST.filter((s) => s.mascot === "shuhe").length}）`,
               },
               {
                 id: "yaoni",
-                label: `窯小猊 ${MASCOT_SCENE_LIST.filter((s) => s.mascot === "yaoni").length}`,
+                label: `窯小猊（${MASCOT_SCENE_LIST.filter((s) => s.mascot === "yaoni").length}）`,
               },
             ] as const
           ).map((tab) => {
@@ -624,7 +624,7 @@ export function MascotTrioGalleryModal({
                 key={tab.id}
                 type="button"
                 onClick={() => setFilter(tab.id)}
-                className={`px-3 py-1.5 rounded-[4px] text-xs font-serif-editorial font-bold cursor-pointer transition-colors ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-serif-editorial font-bold cursor-pointer transition-colors ${
                   active
                     ? "btn-imperial"
                     : "surface-card border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-main)]"
@@ -644,7 +644,7 @@ export function MascotTrioGalleryModal({
               return (
                 <div
                   key={item.id}
-                  className="rounded-[3px] surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)]/60 p-3 flex flex-col items-center text-center gap-2 transition-colors"
+                  className="rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)]/60 p-3 flex flex-col items-center text-center gap-2 transition-colors"
                 >
                   <GenshuMascotScene
                     scene={item.id}

@@ -42,14 +42,14 @@ export default function SupportPage() {
       <SongExhibitionPlate
         src="/brand/support-charter-seal.jpg"
         alt="宋代汝窯青瓷印泥盒、壽山石印章與茶金細線繫結的手工宣紙契書"
-        plateNo="書房約定"
+        plateNo="PLATE IV · 書房約定"
         caption="本機優先・資料自主・透明訂閱之雙平台服務承諾"
         aspectClass="aspect-[16/7] sm:aspect-[24/8]"
       />
 
       {/* 1. Direct Contact & SLA Cards */}
       <section className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-        <div className="surface-card rounded-[3px] p-5 border border-[var(--border-subtle)] space-y-2">
+        <div className="surface-card rounded-2xl p-5 border border-[var(--border-subtle)] space-y-2">
           <div className="inline-flex items-center gap-1.5 text-xs font-bold tone-brand">
             <Mail className="w-4 h-4" />
             <span>一般客服與訂單協助</span>
@@ -65,7 +65,7 @@ export default function SupportPage() {
           </p>
         </div>
 
-        <div className="surface-card rounded-[3px] p-5 border border-[var(--border-subtle)] space-y-2">
+        <div className="surface-card rounded-2xl p-5 border border-[var(--border-subtle)] space-y-2">
           <div className="inline-flex items-center gap-1.5 text-xs font-bold tone-gold">
             <ShieldCheck className="w-4 h-4" />
             <span>隱私權與資料刪除窗口</span>
@@ -81,7 +81,7 @@ export default function SupportPage() {
           </p>
         </div>
 
-        <div className="surface-card rounded-[3px] p-5 border border-[var(--border-subtle)] space-y-2">
+        <div className="surface-card rounded-2xl p-5 border border-[var(--border-subtle)] space-y-2">
           <div className="inline-flex items-center gap-1.5 text-xs font-bold tone-jade">
             <RefreshCw className="w-4 h-4" />
             <span>雙平台訂閱與回復購買</span>
@@ -98,7 +98,7 @@ export default function SupportPage() {
       {/* 2. Self-Service Account & Data Deletion (#data-deletion) */}
       <section
         id="data-deletion"
-        className="relative scroll-mt-24 surface-card rounded-[3px] p-5 sm:p-6 border border-[var(--border-subtle)] space-y-4"
+        className="relative scroll-mt-24 surface-card rounded-2xl p-5 sm:p-6 border border-[var(--border-subtle)] space-y-4"
       >
         <SongCornerMarks size="sm" />
         <div className="space-y-1">
@@ -117,7 +117,7 @@ export default function SupportPage() {
           {DATA_DELETION_STEPS.map((item) => (
             <div
               key={item.step}
-              className="reading-well rounded-[3px] p-4 border border-[var(--border-subtle)] space-y-1.5"
+              className="reading-well rounded-xl p-4 border border-[var(--border-subtle)] space-y-1.5"
             >
               <div className="font-display-latin text-[11.5px] font-bold tracking-[0.14em] tone-gold tabular-nums">
                 STEP {item.step}
@@ -134,7 +134,7 @@ export default function SupportPage() {
       </section>
 
       {/* 3. Support FAQs */}
-      <section className="surface-card rounded-[3px] p-5 sm:p-6 border border-[var(--border-subtle)] space-y-4">
+      <section className="surface-card rounded-2xl p-5 sm:p-6 border border-[var(--border-subtle)] space-y-4">
         <h2 className="font-serif-editorial text-lg sm:text-xl font-bold text-[var(--text-main)]">
           常見支援問題
         </h2>
@@ -142,7 +142,7 @@ export default function SupportPage() {
           {SUPPORT_FAQS.map((item, idx) => (
             <div
               key={item.q}
-              className="reading-well rounded-[3px] p-4 border border-[var(--border-subtle)] space-y-1.5"
+              className="reading-well rounded-xl p-4 border border-[var(--border-subtle)] space-y-1.5"
             >
               <h3 className="font-serif-editorial text-sm font-bold text-[var(--text-main)]">
                 <span className="font-mono text-xs tone-brand mr-1.5 tabular-nums">Q{idx + 1}.</span>
@@ -155,13 +155,13 @@ export default function SupportPage() {
         <div className="pt-2 flex flex-wrap gap-2 text-xs">
           <Link
             href="/privacy"
-            className="min-h-[38px] px-3.5 py-1.5 rounded-[3px] surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] font-semibold text-[var(--text-main)] inline-flex items-center"
+            className="min-h-[38px] px-3.5 py-1.5 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] font-semibold text-[var(--text-main)] inline-flex items-center"
           >
             檢視完整隱私權政策
           </Link>
           <Link
             href="/terms"
-            className="min-h-[38px] px-3.5 py-1.5 rounded-[3px] surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] font-semibold text-[var(--text-main)] inline-flex items-center"
+            className="min-h-[38px] px-3.5 py-1.5 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] font-semibold text-[var(--text-main)] inline-flex items-center"
           >
             檢視服務條款與訂閱規範
           </Link>

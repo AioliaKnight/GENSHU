@@ -64,27 +64,27 @@ export class PanelErrorBoundary extends React.Component<
     return (
       <div
         role="alert"
-        className="surface-card rounded-[3px] border border-[var(--border-strong)] p-5 sm:p-6 my-3"
+        className="surface-card rounded-2xl border border-[var(--border-strong)] p-5 sm:p-6 my-3"
       >
         <div className="flex items-start gap-3.5">
-          <div className="w-10 h-10 rounded-[3px] surface-elevated border border-[var(--border-strong)] flex items-center justify-center shrink-0 text-[var(--accent-brand)]">
+          <div className="w-10 h-10 rounded-xl surface-elevated border border-[var(--border-strong)] flex items-center justify-center shrink-0 text-[var(--accent-brand)]">
             <AlertTriangle className="w-5 h-5" />
           </div>
           <div className="min-w-0 flex-1 space-y-2">
             <div>
               <span className="pill-brand text-[11.5px] mb-1.5 inline-flex">
-                這一頁暫時出錯
+                單頁容錯隔離
               </span>
               <h3 className="font-serif-editorial font-bold text-base text-[var(--text-main)]">
-                「{this.props.panelName}」暫時無法顯示
+                「{this.props.panelName}」暫時發生渲染異常
               </h3>
               <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed mt-1">
-                其他功能不受影響，資料完整保留。重新載入，或先看其他頁。
+                其他命盤與功能模組不受影響，你的排盤資料皆完整保留。可先嘗試重新載入本面板，或切換至其他分頁繼續瀏覽。
               </p>
             </div>
 
             {this.state.errorMessage && (
-              <div className="reading-well rounded-[3px] px-3.5 py-2 text-[11.5px] font-mono text-[var(--text-muted)] break-all">
+              <div className="reading-well rounded-xl px-3.5 py-2 text-[11px] font-mono text-[var(--text-muted)] break-all">
                 {this.state.errorMessage}
               </div>
             )}
@@ -93,10 +93,10 @@ export class PanelErrorBoundary extends React.Component<
               <button
                 type="button"
                 onClick={this.handleRetry}
-                className="btn-imperial inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[3px] text-xs font-semibold cursor-pointer"
+                className="btn-imperial inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
-                重新載入
+                重新載入此模組
               </button>
               {this.props.onFallbackAction && (
                 <button
@@ -105,7 +105,7 @@ export class PanelErrorBoundary extends React.Component<
                     this.handleRetry();
                     this.props.onFallbackAction?.();
                   }}
-                  className="surface-elevated border border-[var(--border-strong)] hover:border-[var(--accent-brand)] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[3px] text-xs font-semibold text-[var(--text-main)] cursor-pointer transition-colors"
+                  className="surface-elevated border border-[var(--border-strong)] hover:border-[var(--accent-brand)] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-[var(--text-main)] cursor-pointer transition-colors"
                 >
                   <Compass className="w-3.5 h-3.5 text-[var(--accent-brand)]" />
                   {this.props.fallbackActionLabel || "回到命盤總覽"}

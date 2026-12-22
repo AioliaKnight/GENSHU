@@ -24,11 +24,11 @@ export function EvidenceDrawerBadge({
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="inline-flex items-center gap-1 text-[11.5px] font-semibold text-[var(--text-muted)] hover:text-[var(--accent-gold)] cursor-pointer transition-colors"
+        className="inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--text-muted)] hover:text-[var(--accent-gold)] cursor-pointer transition-colors"
       >
         <ShieldCheck className="w-3.5 h-3.5 tone-gold" />
         <span>
-          {label} · {nodes.length} 項依據
+          {label}（{nodes.length} 項盤面依據）
         </span>
         <ChevronDown
           className={`w-3.5 h-3.5 transition-transform ${open ? "rotate-180" : ""}`}
@@ -36,11 +36,11 @@ export function EvidenceDrawerBadge({
       </button>
 
       {open && (
-        <div className="mt-2 rounded-[3px] surface-elevated border border-[var(--border-subtle)] p-2.5 space-y-1.5">
+        <div className="mt-2 rounded-xl surface-elevated border border-[var(--border-subtle)] p-2.5 space-y-1.5">
           {nodes.map((node) => (
             <div
               key={node.id}
-              className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 text-[11.5px] leading-relaxed border-b border-[var(--border-subtle)]/50 last:border-b-0 pb-1.5 last:pb-0"
+              className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 text-[11px] leading-relaxed border-b border-[var(--border-subtle)]/50 last:border-b-0 pb-1.5 last:pb-0"
             >
               <div className="flex items-start gap-2 min-w-0 w-full">
                 <span
@@ -57,7 +57,7 @@ export function EvidenceDrawerBadge({
                     <span className="font-bold text-[var(--text-main)]">{node.system}</span>
                     <span className="text-[var(--text-secondary)]">{node.factor}</span>
                   </div>
-                  <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">{node.basis}</p>
+                  <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">{node.basis}</p>
                 </div>
               </div>
             </div>

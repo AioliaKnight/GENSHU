@@ -84,7 +84,7 @@ export function AppDialog({
         <Dialog.Overlay asChild>
           <m.div
             style={isMobileSheet ? { opacity: backdropOpacity } : undefined}
-            className="fixed inset-0 z-[95] bg-[var(--bg-page)]/70 backdrop-blur-[2px] animate-modal-fade overscroll-contain"
+            className="fixed inset-0 z-[95] bg-black/55 animate-modal-fade overscroll-contain"
           />
         </Dialog.Overlay>
         <div className="fixed inset-0 z-[96] flex items-end sm:items-center justify-center sm:p-4 pointer-events-none overscroll-contain">
@@ -100,7 +100,7 @@ export function AppDialog({
               dragConstraints={{ top: 0, bottom: 440 }}
               dragElastic={{ top: 0.04, bottom: 0.25 }}
               onDragEnd={isMobileSheet ? handleDragEnd : undefined}
-              className={`notice-surface pointer-events-auto relative w-full ${maxWidthClass} ${contentClassName} overflow-hidden flex flex-col focus:outline-none animate-modal-spring overscroll-contain will-change-transform`}
+              className={`pointer-events-auto relative w-full ${maxWidthClass} ${contentClassName} bg-[var(--bg-card)] text-[var(--text-main)] rounded-t-2xl sm:rounded-2xl border border-[var(--border-strong)] overflow-hidden flex flex-col focus:outline-none animate-modal-spring overscroll-contain will-change-transform`}
             >
               {/* Signature Song Ru-Celadon to Tea-Gold Glaze Hairline */}
               <div className="header-brand-hairline w-full shrink-0" aria-hidden="true" />
@@ -122,16 +122,16 @@ export function AppDialog({
               >
               <div className="flex items-center gap-2.5 min-w-0">
                 {icon && (
-                  <div className="w-9 h-9 rounded-[3px] border border-[var(--border-subtle)] tone-brand flex items-center justify-center shrink-0">
+                  <div className="w-9 h-9 rounded-xl btn-imperial flex items-center justify-center shrink-0">
                     {icon}
                   </div>
                 )}
                 <div className="min-w-0">
-                  <Dialog.Title className="notice-title text-[15px] sm:text-base truncate">
+                  <Dialog.Title className="font-serif-editorial font-bold text-[15px] sm:text-base truncate">
                     {title}
                   </Dialog.Title>
                   {description && (
-                    <Dialog.Description className="text-[11.5px] text-[var(--text-muted)] line-clamp-2 sm:truncate mt-0.5">
+                    <Dialog.Description className="text-[11px] text-[var(--text-muted)] line-clamp-2 sm:truncate mt-0.5">
                       {description}
                     </Dialog.Description>
                   )}
@@ -141,7 +141,7 @@ export function AppDialog({
                 <button
                   type="button"
                   onPointerDown={(e) => e.stopPropagation()}
-                  className="w-11 h-11 sm:w-10 sm:h-10 rounded-[3px] surface-elevated hover:border-[var(--border-strong)] flex items-center justify-center cursor-pointer touch-manipulation btn-tactile shrink-0 transition-colors"
+                  className="w-11 h-11 sm:w-10 sm:h-10 rounded-xl surface-elevated hover:border-[var(--border-strong)] flex items-center justify-center cursor-pointer touch-manipulation btn-tactile shrink-0 transition-colors"
                   aria-label="關閉視窗"
                 >
                   <X className="w-4 h-4" />

@@ -238,19 +238,14 @@ const JSON_LD = {
 
 const PWA_BOOT_GUARD = `(function(){try{var K="mingli_pwa_heal_at";function heal(){try{var last=Number(sessionStorage.getItem(K)||"0");if(Date.now()-last<15000)return;sessionStorage.setItem(K,String(Date.now()));}catch(e){}var p=[];if(typeof caches!=="undefined"){p.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));}).catch(function(){}));}if("serviceWorker"in navigator&&navigator.serviceWorker.getRegistrations){p.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.update().catch(function(){});}));}).catch(function(){}));}Promise.all(p).finally(function(){try{var u=new URL(location.href);u.searchParams.set("_r",String(Date.now()));location.replace(u.toString());}catch(e){location.reload();}});}window.addEventListener("error",function(ev){var t=ev&&ev.target;var src=t&&(t.src||t.href)||"";if(src&&src.indexOf("/_next/static/")!==-1){heal();return;}var m=ev&&ev.message||"";if(/ChunkLoadError|Loading chunk|Failed to fetch dynamically imported module/i.test(m)){heal();}},true);window.addEventListener("unhandledrejection",function(ev){var r=ev&&ev.reason;var m=typeof r==="string"?r:(r&&r.message||"");if(/ChunkLoadError|Loading chunk|Failed to fetch dynamically imported module/i.test(m)){heal();}});if("serviceWorker"in navigator){navigator.serviceWorker.addEventListener("message",function(ev){if(ev&&ev.data&&ev.data.type==="CHUNK_STALE"){heal();}});window.addEventListener("pageshow",function(ev){if(ev&&ev.persisted&&navigator.serviceWorker.getRegistrations){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.update().catch(function(){});});}).catch(function(){});}});}}catch(e){}})();`;
 
-// Pre-paint theme: one canonical key, tolerant of legacy raw/JSON/tarot shapes,
-// so every route paints in the saved Yang/Yin ground with no half-theme flash.
-const THEME_BOOT_GUARD = `(function(){try{var r=localStorage.getItem("mingli_theme_v1");if(r===null)r=localStorage.getItem("genshu_theme_mode");var v=(r||"").replace(/^"+|"+$/g,"");if(v==="ink"||v==="dark")document.documentElement.classList.add("theme-ink");}catch(e){}})();`;
-
 const ANTI_COPY_GUARD = `(function(){try{function isEditable(el){if(!el||el.nodeType!==1)return false;var tag=el.tagName;if(tag==="INPUT"||tag==="TEXTAREA"||tag==="SELECT"||el.isContentEditable)return true;return Boolean(el.closest&&el.closest("input,textarea,select,[contenteditable='true'],[contenteditable='']"));}["contextmenu","copy","cut","selectstart","dragstart"].forEach(function(evt){document.addEventListener(evt,function(e){if(isEditable(e.target))return;e.preventDefault();},true);});document.addEventListener("keydown",function(e){if(isEditable(e.target))return;var k=(e.key||"").toLowerCase();if((e.ctrlKey||e.metaKey)&&(k==="c"||k==="a"||k==="x"||k==="u"||k==="s")){e.preventDefault();}},true);}catch(e){}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="zh-Hant" suppressHydrationWarning className={`${inter.variable} ${cormorant.variable} ${cinzel.variable} ${notoSansTc.variable} ${notoSerifTc.variable}`}>
+    <html lang="zh-Hant" className={`${inter.variable} ${cormorant.variable} ${cinzel.variable} ${notoSansTc.variable} ${notoSerifTc.variable}`}>
       <head>
         <link rel="alternate" type="text/plain" title="GENSHU · 玄樞 LLMs.txt" href="/llms.txt" />
         <link rel="alternate" type="text/plain" title="GENSHU · 玄樞 LLMs-Full.txt" href="/llms-full.txt" />
-        <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_GUARD }} />
         <script dangerouslySetInnerHTML={{ __html: PWA_BOOT_GUARD }} />
         <script dangerouslySetInnerHTML={{ __html: ANTI_COPY_GUARD }} />
       </head>
@@ -273,11 +268,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Toaster
           position="top-center"
           mobileOffset={{ top: "max(12px, env(safe-area-inset-top))" }}
+          richColors
           closeButton
           duration={2600}
           toastOptions={{
-            className: "notice-surface",
             style: {
+              borderRadius: "14px",
               fontFamily: "var(--font-sans), sans-serif",
               fontSize: "13px",
             },

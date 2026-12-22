@@ -35,9 +35,9 @@ interface CommandPaletteProps {
 }
 
 const TAB_SEARCH_ALIASES: Partial<Record<TabKey, string>> = {
-  overview: "首頁 總覽 說明書 雷達 原廠 四幕 劇本 故事 雙視角 結論 字卡",
+  overview: "首頁 總覽 說明書 雷達 原廠 四幕 劇本 故事 雙視角",
   cross: "交叉驗證 十脈 矛盾 共識 論證 衝突 仲裁 訊號",
-  personal: "性格 事業 財富 感情 婚姻 專論 訊號 白話 轉職 談薪 創業 升遷",
+  personal: "性格 事業 財富 感情 婚姻 專論 訊號 白話",
   "living-chart": "活盤 心理 向量 貝氏 校準",
   bazi: "八字 四柱 子平 十神 喜用 姓名 康熙",
   ziwei: "紫微 斗數 命宮 四化 飛星 十二宮",
@@ -45,11 +45,11 @@ const TAB_SEARCH_ALIASES: Partial<Record<TabKey, string>> = {
   liuyao: "六爻 京房 納甲 世應 用神 占卜",
   natal: "西洋 星盤 占星 上升 太陽 月亮 行運 吠陀 印度 靈數",
   humandesign: "人類圖 顯示者 生產者 投射者 內在權威 基因天命",
-  tarot: "塔羅 抽牌 偉特 牌陣 78張 占卜 抉擇 猶豫",
+  tarot: "塔羅 抽牌 偉特 牌陣 78張",
   kabbalah: "卡巴拉 生命之樹 72聖名 質點 路徑",
   runes: "北歐 盧恩 符文 24符文",
-  timing: "奇門 遁甲 擇日 黃曆 通書 吉日 風水 陽宅 玄空 羅盤 搬家 簽約 開市 出行 婚期",
-  compat: "合盤 合婚 雙人 關係 配對 緣分 伴侶 合作 分手 復合",
+  timing: "奇門 遁甲 擇日 黃曆 通書 吉日 風水 陽宅 玄空 羅盤",
+  compat: "合盤 合婚 雙人 關係 配對 緣分",
   kline: "流年 K線 大運 運勢 趨勢 波段",
   tools: "工具 方位 幸運色 貴人 數字",
   crystal: "水晶 礦石 五行 能量 配戴",
@@ -117,9 +117,9 @@ export function CommandPalette({
     const actionItems: PaletteItem[] = [
       {
         id: "action:theme",
-        group: "快捷指令",
-        label: inkNightMode ? "切換至日間素宣" : "切換至夜間墨硯",
-        desc: "切換日間／夜間主題",
+        group: "快捷指令・工作台操作",
+        label: inkNightMode ? "切換至 陽・汝窯素宣（日間和紙主題）" : "切換至 陰・松煙墨硯（深墨護眼主題）",
+        desc: "零殘影即時切換全站陰陽太極色彩系統",
         keywords: "主題 深色 淺色 護眼 夜間 日間 太極 theme dark light".toLowerCase(),
         badge: inkNightMode ? "目前：陰" : "目前：陽",
         icon: SunMoon,
@@ -130,9 +130,9 @@ export function CommandPalette({
       },
       {
         id: "action:glossary",
-        group: "快捷指令",
-        label: "開啟典籍百科",
-        desc: `搜尋 ${KB_MANIFEST.dbFileCount} 部典籍與術語 · ⌘/`,
+        group: "快捷指令・工作台操作",
+        label: "開啟十脈典籍百科與名詞辭典",
+        desc: `即時檢索 ${KB_MANIFEST.dbFileCount} 座原典資料庫與白話術語對照（快捷鍵 ⌘/）`,
         keywords: "典籍 百科 辭典 名詞 術語 資料庫 glossary ⌘/".toLowerCase(),
         badge: "⌘/",
         icon: BookMarked,
@@ -145,9 +145,9 @@ export function CommandPalette({
         ? [
             {
               id: "action:cloud-account",
-              group: "快捷指令",
-              label: "帳號與備份",
-              desc: "雲端備份、還原，或匯出備份檔",
+              group: "快捷指令・工作台操作",
+              label: "Google 帳號登入與資料備份還原中心",
+              desc: "使用個人 Google Drive 隱藏空間備份與還原命盤，或匯出離線備份檔",
               keywords: "google 帳號 登入 雲端 備份 還原 匯出 匯入 account cloud backup restore".toLowerCase(),
               badge: "雲端 / 本機",
               icon: Cloud,
@@ -160,9 +160,9 @@ export function CommandPalette({
         : []),
       {
         id: "action:birth",
-        group: "快捷指令",
-        label: "編輯生辰與收藏",
-        desc: "改生日、出生地，或切換命盤",
+        group: "快捷指令・工作台操作",
+        label: "編輯生辰八字與命造收藏庫",
+        desc: "修改出生年月日時、真太陽時出生地或切換已收藏命造",
         keywords: "生辰 八字 出生 時間 收藏 命造 profile birth".toLowerCase(),
         icon: UserCheck,
         onSelect: () => {
@@ -172,9 +172,9 @@ export function CommandPalette({
       },
       {
         id: "action:mode",
-        group: "快捷指令",
+        group: "快捷指令・工作台操作",
         label: workspaceMode === "pro" ? "收合「顧問報告工具列」" : "開啟「顧問報告工具列」",
-        desc: workspaceMode === "pro" ? "隱藏報告工具列" : "顯示報告、署名與備註",
+        desc: workspaceMode === "pro" ? "隱藏頂部顧問報告匯出、署名與備註列" : "顯示頂部顧問報告匯出、工作室署名與論命備註列",
         keywords: "模式 專業 命理師 白話 工作台 pro explorer".toLowerCase(),
         badge: workspaceMode === "pro" ? "已開啟" : "已收合",
         icon: SlidersHorizontal,
@@ -185,9 +185,9 @@ export function CommandPalette({
       },
       {
         id: "action:onboarding",
-        group: "快捷指令",
-        label: "新手導覽",
-        desc: "依你的情境找到入口 · 1 分鐘",
+        group: "快捷指令・工作台操作",
+        label: "開啟 1 分鐘新手互動導覽",
+        desc: "依感情、事業、轉職或命名情境快速對應最適專館",
         keywords: "新手 導覽 教學 場景 怎麼用 onboarding guide".toLowerCase(),
         icon: HelpCircle,
         onSelect: () => {
@@ -296,13 +296,13 @@ export function CommandPalette({
       className="fixed inset-0 z-[110] flex items-start justify-center pt-[8vh] sm:pt-[12vh] px-3 sm:px-4 bg-black/55 overscroll-contain"
       role="dialog"
       aria-modal="true"
-      aria-label="搜尋功能"
+      aria-label="全域快速跳轉與指令面板"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
       onKeyDown={handleKeyDown}
     >
-      <div className="w-full max-w-xl rounded-[3px] bg-[var(--bg-card)] text-[var(--text-main)] border border-[var(--border-strong)] overflow-hidden flex flex-col max-h-[78dvh] overscroll-contain">
+      <div className="w-full max-w-xl rounded-2xl bg-[var(--bg-card)] text-[var(--text-main)] border border-[var(--border-strong)] overflow-hidden flex flex-col max-h-[78dvh] overscroll-contain">
         {/* Signature Song Ru-Celadon to Tea-Gold Glaze Hairline */}
         <div className="header-brand-hairline w-full shrink-0" aria-hidden="true" />
 
@@ -320,7 +320,7 @@ export function CommandPalette({
             }
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="搜尋功能，如：紫微、塔羅、取名…"
+            placeholder="輸入專館或指令，如：骰子取名、八卦羅盤、紫微、塔羅、切換深色..."
             className="flex-1 bg-transparent text-sm text-[var(--text-main)] placeholder:text-[var(--text-muted)] focus:outline-none min-w-0"
           />
           {query && (
@@ -328,7 +328,7 @@ export function CommandPalette({
               type="button"
               onClick={() => setQuery("")}
               aria-label="清除搜尋字詞"
-              className="w-8 h-8 rounded-[4px] hover:bg-[var(--bg-card-elevated)] flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer shrink-0"
+              className="w-8 h-8 rounded-lg hover:bg-[var(--bg-card-elevated)] flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer shrink-0"
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -336,8 +336,8 @@ export function CommandPalette({
           <button
             type="button"
             onClick={onClose}
-            aria-label="關閉搜尋"
-            className="min-h-[34px] px-2.5 rounded-[4px] surface-elevated border border-[var(--border-subtle)] text-[11.5px] font-mono text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer shrink-0"
+            aria-label="關閉快速跳轉面板"
+            className="min-h-[34px] px-2.5 rounded-lg surface-elevated border border-[var(--border-subtle)] text-[11px] font-mono text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer shrink-0"
           >
             Esc
           </button>
@@ -356,10 +356,10 @@ export function CommandPalette({
                 <BrandEmblem size={34} variant="outline" className="opacity-80" />
               </div>
               <div className="text-sm font-semibold text-[var(--text-main)]">
-                查無「{query}」
+                查無符合「{query}」的專館或快捷指令
               </div>
               <p className="text-xs text-[var(--text-muted)]">
-                試試「八字」「紫微」「塔羅」「合盤」。
+                試試輸入「八字」「紫微」「易經」「骰子」「塔羅」「合盤」「K線」或「主題」。
               </p>
             </div>
           ) : (
@@ -381,7 +381,7 @@ export function CommandPalette({
                       data-palette-idx={flatIndex}
                       onMouseEnter={() => setActiveIndex(flatIndex)}
                       onClick={item.onSelect}
-                      className={`w-full min-h-[44px] px-3 py-2 rounded-[3px] flex items-center justify-between gap-2.5 text-left cursor-pointer touch-manipulation btn-tactile ${
+                      className={`w-full min-h-[44px] px-3 py-2 rounded-xl flex items-center justify-between gap-2.5 text-left cursor-pointer touch-manipulation btn-tactile ${
                         isActive
                           ? "surface-elevated border border-[var(--accent-brand)]/65 text-[var(--text-main)]"
                           : "border border-transparent text-[var(--text-secondary)] hover:bg-[var(--bg-card-elevated)]/60"
@@ -389,7 +389,7 @@ export function CommandPalette({
                     >
                       <div className="flex items-center gap-2.5 min-w-0">
                         <span
-                          className={`w-8 h-8 rounded-[4px] flex items-center justify-center shrink-0 ${
+                          className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
                             isActive ? "btn-imperial" : "surface-elevated border border-[var(--border-subtle)] tone-brand"
                           }`}
                         >
@@ -399,7 +399,7 @@ export function CommandPalette({
                           <div className="text-xs sm:text-[13px] font-bold text-[var(--text-main)] truncate">
                             {item.label}
                           </div>
-                          <div className="text-[11.5px] text-[var(--text-muted)] truncate">
+                          <div className="text-[11px] text-[var(--text-muted)] truncate">
                             {item.desc}
                           </div>
                         </div>
@@ -425,7 +425,7 @@ export function CommandPalette({
         </div>
 
         {/* Keyboard Legend Footer */}
-        <div className="hidden sm:flex items-center justify-between px-4 py-2 border-t border-[var(--border-subtle)] surface-elevated/60 text-[11.5px] text-[var(--text-muted)] shrink-0">
+        <div className="hidden sm:flex items-center justify-between px-4 py-2 border-t border-[var(--border-subtle)] surface-elevated/60 text-[11px] text-[var(--text-muted)] shrink-0">
           <div className="flex items-center gap-3">
             <span className="inline-flex items-center gap-1">
               <kbd className="px-1.5 py-0.5 rounded surface-card border border-[var(--border-subtle)] font-mono text-[11.5px]">↑↓</kbd>
@@ -450,7 +450,7 @@ export function CommandPalette({
             <span className="opacity-30" aria-hidden="true">|</span>
             <span className="inline-flex items-center gap-1.5">
               <BrandEmblem size={16} variant="celadon-ground" />
-              <span className="font-display-latin text-[11.5px] tracking-[0.14em] text-[var(--text-secondary)]">GENSHU</span>
+              <span className="font-display-latin text-[10.5px] tracking-[0.14em] text-[var(--text-secondary)]">GENSHU</span>
             </span>
           </span>
         </div>

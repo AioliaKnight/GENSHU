@@ -66,7 +66,7 @@ export function TermExplain({
           sideOffset={8}
           collisionPadding={14}
           onClick={(e) => e.stopPropagation()}
-          className="z-[120] w-[min(92vw,376px)] max-h-[min(calc(var(--radix-popover-content-available-height)-16px),78vh)] flex flex-col bg-[var(--bg-card)] text-[var(--text-main)] rounded-[3px] border border-[var(--border-strong)] overflow-hidden focus:outline-none animate-modal-fade"
+          className="z-[120] w-[min(92vw,376px)] max-h-[min(calc(var(--radix-popover-content-available-height)-16px),78vh)] flex flex-col bg-[var(--bg-card)] text-[var(--text-main)] rounded-xl border border-[var(--border-strong)] overflow-hidden focus:outline-none animate-modal-fade"
         >
           {/* Solid Song Celadon Top Hairline */}
           <div className="h-[2px] w-full bg-[var(--accent-brand)] shrink-0" />
@@ -82,7 +82,7 @@ export function TermExplain({
               <button
                 type="button"
                 aria-label="關閉名詞白話解說"
-                className="p-1 rounded-[4px] surface-elevated cursor-pointer hover:border-[var(--border-strong)] transition-colors"
+                className="p-1 rounded-lg surface-elevated cursor-pointer hover:border-[var(--border-strong)] transition-colors"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -93,17 +93,17 @@ export function TermExplain({
             <div className="editorial-callout callout-gold !p-3 space-y-0.5">
               <div className="text-xs font-bold tone-gold flex items-center gap-1">
                 <BookOpen className="w-3 h-3" />
-                原義
+                01 典籍原義
               </div>
               <p className="text-[var(--text-main)]/90 font-serif-editorial leading-relaxed whitespace-pre-line">
                 {entry.classicalOrigin}
               </p>
             </div>
 
-            <div className="studio-step-card rounded-[3px] p-3 space-y-0.5">
+            <div className="studio-step-card rounded-xl p-3 space-y-0.5">
               <div className="text-xs font-bold tone-cinnabar flex items-center gap-1">
                 <Sparkles className="w-3 h-3" />
-                白話
+                02 一句話白話翻譯
               </div>
               <p className="text-[var(--text-main)] font-medium leading-relaxed whitespace-pre-line">
                 {entry.plainTranslation}
@@ -113,7 +113,7 @@ export function TermExplain({
             <div className="editorial-callout callout-jade !p-3 space-y-0.5">
               <div className="text-xs font-bold tone-jade flex items-center gap-1">
                 <Lightbulb className="w-3 h-3" />
-                日常怎麼用
+                03 生活實戰怎麼用
               </div>
               <p className="text-[var(--text-main)]/92 leading-relaxed whitespace-pre-line">
                 {entry.practicalTip}
@@ -122,8 +122,8 @@ export function TermExplain({
           </div>
 
           <div className="px-4 py-2 border-t border-[var(--border-subtle)]/70 surface-elevated/60 flex items-center justify-between text-[11.5px] text-[var(--text-muted)] shrink-0">
-            <span>原典 × 白話</span>
-            <span>ESC 關閉</span>
+            <span>典籍考證 × 現代白話即時對照</span>
+            <span>點擊外部或 ESC 關閉</span>
           </div>
           <Popover.Arrow className="fill-[var(--bg-card)]" />
         </Popover.Content>

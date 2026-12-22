@@ -3,7 +3,6 @@ import { TAROT_78_DECK } from "@/features/tarot/core";
 import {
   SITE_RELEASE_LASTMOD,
   SITE_URL,
-  CORE_PUBLIC_ROUTES,
   STANDALONE_CHILD_APPS,
   STUDIO_ROUTES,
 } from "@/lib/seoRoutes";
@@ -54,12 +53,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.86,
     },
-    ...CORE_PUBLIC_ROUTES.map((route) => ({
-      ...withLangAlternates(route.path),
-      lastModified: SITE_RELEASE_LASTMOD,
-      changeFrequency: route.changeFrequency,
-      priority: route.priority,
-    })),
     ...STANDALONE_CHILD_APPS.map((app) => ({
       ...withLangAlternates(app.path),
       lastModified: SITE_RELEASE_LASTMOD,
