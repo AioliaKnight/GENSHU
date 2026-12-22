@@ -30,7 +30,7 @@ export function DaLiuRenOracleSection({ activeDate }: { activeDate: Date }) {
       : "pill-cinnabar";
 
   return (
-    <section className="surface-card rounded-[3px] p-4 sm:p-6 space-y-4">
+    <section className="surface-card rounded-2xl p-4 sm:p-6 space-y-4">
       <div className="flex items-start justify-between gap-3 flex-wrap">
         <div className="space-y-1">
           <div className="flex items-center gap-2 flex-wrap">
@@ -38,7 +38,7 @@ export function DaLiuRenOracleSection({ activeDate }: { activeDate: Date }) {
             <h3 className="font-serif-editorial font-bold text-base sm:text-lg text-[var(--text-main)]">
               大六壬即時起課・月將加時與三傳十二將
             </h3>
-            <span className={`px-2.5 py-0.5 rounded-full text-[11.5px] font-bold ${tierPillClass}`}>
+            <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold ${tierPillClass}`}>
               {oracle.overallTier}
             </span>
           </div>
@@ -50,7 +50,7 @@ export function DaLiuRenOracleSection({ activeDate }: { activeDate: Date }) {
         <button
           type="button"
           onClick={() => setCastSeed((n) => n + 1)}
-          className="w-full sm:w-auto min-h-[40px] px-3.5 py-1.5 rounded-[3px] text-xs font-bold surface-elevated border border-[var(--border-strong)]/60 hover:border-[var(--accent-gold)] inline-flex items-center justify-center gap-1.5 cursor-pointer touch-manipulation active:scale-[0.98] transition-all"
+          className="w-full sm:w-auto min-h-[40px] px-3.5 py-1.5 rounded-xl text-xs font-bold surface-elevated border border-[var(--border-strong)]/60 hover:border-[var(--accent-gold)] inline-flex items-center justify-center gap-1.5 cursor-pointer touch-manipulation active:scale-[0.98] transition-all"
         >
           <RefreshCw className="w-3.5 h-3.5 tone-gold" />
           重新起課
@@ -65,7 +65,7 @@ export function DaLiuRenOracleSection({ activeDate }: { activeDate: Date }) {
             value={question}
             onChange={(e) => setQuestion(e.target.value)}
             placeholder="輸入欲占事項（例如：本季專案合作是否順利）"
-            className="mingli-field flex-1 min-h-[42px] px-3 py-2 rounded-[3px] text-xs sm:text-sm"
+            className="mingli-field flex-1 min-h-[42px] px-3 py-2 rounded-xl text-xs sm:text-sm"
           />
         </div>
         <div className="flex flex-wrap gap-1.5">
@@ -74,7 +74,7 @@ export function DaLiuRenOracleSection({ activeDate }: { activeDate: Date }) {
               key={q}
               type="button"
               onClick={() => setQuestion(q)}
-              className={`min-h-[36px] px-3 py-1.5 rounded-[4px] text-[11.5px] font-medium cursor-pointer touch-manipulation btn-tactile transition-all border ${
+              className={`min-h-[36px] px-3 py-1.5 rounded-lg text-[11px] font-medium cursor-pointer touch-manipulation btn-tactile transition-all border ${
                 question === q
                   ? "pill-gold border-[var(--accent-gold)] font-bold"
                   : "surface-elevated border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -88,19 +88,19 @@ export function DaLiuRenOracleSection({ activeDate }: { activeDate: Date }) {
 
       {/* Telemetry Strip: 月將 / 占時 / 課體 */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
-        <div className="rounded-[3px] p-3 surface-elevated border border-[var(--border-subtle)]">
+        <div className="rounded-xl p-3 surface-elevated border border-[var(--border-subtle)]">
           <div className="text-xs text-[var(--text-muted)]">月將（太陽過宮）</div>
           <div className="font-serif-editorial font-bold text-sm tone-gold mt-0.5">
             {oracle.monthGeneral}
           </div>
         </div>
-        <div className="rounded-[3px] p-3 surface-elevated border border-[var(--border-subtle)]">
+        <div className="rounded-xl p-3 surface-elevated border border-[var(--border-subtle)]">
           <div className="text-xs text-[var(--text-muted)]">占時與晝夜貴人</div>
           <div className="font-serif-editorial font-bold text-sm tone-indigo mt-0.5">
             {oracle.hourBranch}
           </div>
         </div>
-        <div className="rounded-[3px] p-3 surface-elevated border border-[var(--border-subtle)]">
+        <div className="rounded-xl p-3 surface-elevated border border-[var(--border-subtle)]">
           <div className="text-xs text-[var(--text-muted)]">九宗門課體</div>
           <div className="font-serif-editorial font-bold text-sm tone-cinnabar mt-0.5">
             {oracle.method.name}
@@ -117,10 +117,10 @@ export function DaLiuRenOracleSection({ activeDate }: { activeDate: Date }) {
           return (
             <div
               key={tr.stage}
-              className="rounded-[3px] p-3.5 surface-elevated border border-[var(--border-subtle)] space-y-2"
+              className="rounded-xl p-3.5 surface-elevated border border-[var(--border-subtle)] space-y-2"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[11.5px] font-bold text-[var(--text-muted)]">{tr.stage}</span>
+                <span className="text-[11px] font-bold text-[var(--text-muted)]">{tr.stage}</span>
                 <span
                   className={`px-2 py-0.5 rounded text-[11.5px] font-bold ${
                     isGood ? "pill-jade" : isWarn ? "pill-cinnabar" : "pill-indigo"
@@ -137,10 +137,10 @@ export function DaLiuRenOracleSection({ activeDate }: { activeDate: Date }) {
                 <span className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
                   {tr.general.name}
                 </span>
-                <span className="text-[11.5px] text-[var(--text-muted)]">（{tr.general.element}）</span>
+                <span className="text-[11px] text-[var(--text-muted)]">（{tr.general.element}）</span>
               </div>
 
-              <div className="text-[11.5px] font-medium tone-indigo">{tr.general.domain}</div>
+              <div className="text-[11px] font-medium tone-indigo">{tr.general.domain}</div>
               <p className="text-[11.5px] leading-relaxed text-[var(--text-muted)]">
                 {tr.general.modernAdvice}
               </p>

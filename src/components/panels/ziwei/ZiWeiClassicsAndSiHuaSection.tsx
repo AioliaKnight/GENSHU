@@ -103,7 +103,7 @@ export function ZiWeiClassicsAndSiHuaSection({
   }, [canonMatch.matched, classicFilter]);
 
   return (
-    <section className="antique-frame rounded-[3px] p-4 sm:p-5 space-y-4">
+    <section className="antique-frame rounded-xl p-4 sm:p-5 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h4 className="font-serif-editorial font-bold text-base sm:text-lg flex items-center gap-2">
@@ -111,15 +111,15 @@ export function ZiWeiClassicsAndSiHuaSection({
             紫微深研工作台
           </h4>
           <p className="text-xs text-[var(--text-muted)] mt-0.5">
-            六大人生面向、三代飛星四化與《全書》命中原典。
+            整合六大人生面向專論、三代飛星四化軌跡與《全書》實盤命中原典，互補不重複。
           </p>
         </div>
 
-        <div className="inline-flex flex-wrap rounded-[3px] p-1 surface-elevated border border-[var(--border-subtle)] text-xs gap-1">
+        <div className="inline-flex flex-wrap rounded-xl p-1 surface-elevated border border-[var(--border-subtle)] text-xs gap-1">
           <button
             type="button"
             onClick={() => setStudioTab("six_domains")}
-            className={`px-3 py-1.5 rounded-[4px] font-bold inline-flex items-center gap-1.5 cursor-pointer transition-all ${
+            className={`px-3 py-1.5 rounded-lg font-bold inline-flex items-center gap-1.5 cursor-pointer transition-all ${
               studioTab === "six_domains"
                 ? "btn-imperial "
                 : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -131,7 +131,7 @@ export function ZiWeiClassicsAndSiHuaSection({
           <button
             type="button"
             onClick={() => setStudioTab("flying_timing")}
-            className={`px-3 py-1.5 rounded-[4px] font-bold inline-flex items-center gap-1.5 cursor-pointer transition-all ${
+            className={`px-3 py-1.5 rounded-lg font-bold inline-flex items-center gap-1.5 cursor-pointer transition-all ${
               studioTab === "flying_timing"
                 ? "btn-imperial "
                 : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -148,7 +148,7 @@ export function ZiWeiClassicsAndSiHuaSection({
           <button
             type="button"
             onClick={() => setStudioTab("adjectives_gods")}
-            className={`px-3 py-1.5 rounded-[4px] font-bold inline-flex items-center gap-1.5 cursor-pointer transition-all ${
+            className={`px-3 py-1.5 rounded-lg font-bold inline-flex items-center gap-1.5 cursor-pointer transition-all ${
               studioTab === "adjectives_gods"
                 ? "btn-imperial "
                 : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -163,7 +163,7 @@ export function ZiWeiClassicsAndSiHuaSection({
           <button
             type="button"
             onClick={() => setStudioTab("classics")}
-            className={`px-3 py-1.5 rounded-[4px] font-bold inline-flex items-center gap-1.5 cursor-pointer transition-all ${
+            className={`px-3 py-1.5 rounded-lg font-bold inline-flex items-center gap-1.5 cursor-pointer transition-all ${
               studioTab === "classics"
                 ? "btn-imperial "
                 : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -190,13 +190,13 @@ export function ZiWeiClassicsAndSiHuaSection({
       {studioTab === "flying_timing" && (
         <div className="space-y-4">
           {/* 3-Scope Flying-Star SiHua Tracer */}
-          <div className="surface-card rounded-[3px] p-4 border border-[var(--border-subtle)] space-y-3 text-xs">
+          <div className="surface-card rounded-xl p-4 border border-[var(--border-subtle)] space-y-3 text-xs">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="section-kicker tone-cinnabar">
                 <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-cinnabar)]" />
-                北派飛星四化三代追蹤
+                北派飛星四化三代追蹤（點擊卡片直接跳宮）
               </div>
-              <div className="inline-flex rounded-[4px] p-0.5 surface-elevated border border-[var(--border-subtle)] text-[11.5px]">
+              <div className="inline-flex rounded-lg p-0.5 surface-elevated border border-[var(--border-subtle)] text-[11px]">
                 {(
                   [
                     ["ming", "本命宮干飛星"],
@@ -262,7 +262,7 @@ export function ZiWeiClassicsAndSiHuaSection({
                             {tr.isSelfTransform ? "（自化）" : tr.clashPalace ? ` 沖${tr.clashPalace}` : ""}
                           </span>
                         </div>
-                        <div className="font-bold text-[11.5px] text-[var(--text-main)] leading-snug">
+                        <div className="font-bold text-[11px] text-[var(--text-main)] leading-snug">
                           {tr.classicalCue}
                         </div>
                         <p className="text-xs leading-[1.6] text-[var(--text-muted)]">
@@ -290,12 +290,12 @@ export function ZiWeiClassicsAndSiHuaSection({
             onUpgradeClick={onUpgradeClick}
           >
             {/* Northern-School 12-Palace Self-Hua (離心/向心自化) + Lu-Ji Clash + Double-Ji Bracket */}
-            <div className="surface-card rounded-[3px] p-4 space-y-3 border border-[var(--accent-gold)]/30 mb-4">
+            <div className="surface-card rounded-xl p-4 space-y-3 border border-[var(--accent-gold)]/30 mb-4">
               <div className="flex items-center justify-between gap-2 flex-wrap">
                 <h5 className="font-serif-editorial font-bold text-sm tone-brand">
                   北派飛星・十二宮離心／向心自化與祿忌夾制診斷
                 </h5>
-                <span className="text-[11.5px] font-mono text-[var(--text-muted)]">
+                <span className="text-[11px] font-mono text-[var(--text-muted)]">
                   {flyingMaster.summaryLine}
                 </span>
               </div>
@@ -305,7 +305,7 @@ export function ZiWeiClassicsAndSiHuaSection({
                   {flyingMaster.luJiClashes.map((c) => (
                     <div
                       key={c.palaceName + c.pattern}
-                      className="surface-elevated rounded-[3px] p-3 space-y-1 border-l-3 border-[var(--accent-cinnabar)]"
+                      className="surface-elevated rounded-xl p-3 space-y-1 border-l-3 border-[var(--accent-cinnabar)]"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <strong className="text-xs text-[var(--text-main)]">{c.palaceName}</strong>
@@ -321,7 +321,7 @@ export function ZiWeiClassicsAndSiHuaSection({
                   {flyingMaster.doubleJiBrackets.map((b) => (
                     <div
                       key={b.palaceName}
-                      className="surface-elevated rounded-[3px] p-3 space-y-1 border-l-3 border-[var(--accent-gold)]"
+                      className="surface-elevated rounded-xl p-3 space-y-1 border-l-3 border-[var(--accent-gold)]"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <strong className="text-xs text-[var(--text-main)]">
@@ -340,16 +340,16 @@ export function ZiWeiClassicsAndSiHuaSection({
               )}
 
               {flyingMaster.decadalOverlayNote && (
-                <div className="surface-elevated rounded-[3px] p-3 border border-[var(--border-subtle)] space-y-2.5">
+                <div className="surface-elevated rounded-xl p-3 border border-[var(--border-subtle)] space-y-2.5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="font-bold text-xs text-[var(--text-main)]">
-                      本命 × 大限 × 流年 三代疊宮四化交會
+                      本命 × 大限 × 流年 三代疊宮四化交會（BaziQA 厚盤模型）
                     </span>
                     <span className="text-[11.5px] px-2 py-0.5 rounded pill-indigo font-semibold">
                       交會 {flyingMaster.layeredOverlays.length} 處
                     </span>
                   </div>
-                  <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
+                  <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">
                     {flyingMaster.decadalOverlayNote}
                   </p>
                   {flyingMaster.layeredOverlays.length > 0 ? (
@@ -359,7 +359,7 @@ export function ZiWeiClassicsAndSiHuaSection({
                           key={`ov-${ov.palaceIndex}-${ov.severity}-${ovIdx}`}
                           type="button"
                           onClick={() => onJumpToPalaceAndFocus(ov.palaceIndex)}
-                          className="text-left surface-card hover:border-[var(--accent-brand)]/45 border border-[var(--border-subtle)] rounded-[4px] p-2.5 space-y-1 cursor-pointer transition-colors"
+                          className="text-left surface-card hover:border-[var(--accent-brand)]/45 border border-[var(--border-subtle)] rounded-lg p-2.5 space-y-1 cursor-pointer transition-colors"
                         >
                           <div className="flex items-center justify-between gap-1.5">
                             <span className="font-semibold text-[11.5px] text-[var(--text-main)]">
@@ -382,14 +382,14 @@ export function ZiWeiClassicsAndSiHuaSection({
                           <div className="text-xs font-medium text-[var(--text-muted)]">
                             {ov.layers.join(" × ")}
                           </div>
-                          <p className="text-[11.5px] leading-relaxed text-[var(--text-secondary)]">
+                          <p className="text-[11px] leading-relaxed text-[var(--text-secondary)]">
                             {ov.reading}
                           </p>
                         </button>
                       ))}
                     </div>
                   ) : (
-                    <p className="text-[11.5px] text-[var(--text-secondary)]">
+                    <p className="text-[11px] text-[var(--text-secondary)]">
                       本年度三代四化未見同宮重疊沖忌，整體運限結構相對平順。
                     </p>
                   )}
@@ -403,7 +403,7 @@ export function ZiWeiClassicsAndSiHuaSection({
                       key={`${sh.direction}-${sh.palaceIndex}-${sh.star}-${sh.mutagen}-${idx}`}
                       type="button"
                       onClick={() => onJumpToPalaceAndFocus(sh.palaceIndex)}
-                      className="text-left surface-elevated hover:border-[var(--accent-brand)]/45 border border-[var(--border-subtle)] rounded-[4px] p-2.5 space-y-1 cursor-pointer transition-colors"
+                      className="text-left surface-elevated hover:border-[var(--accent-brand)]/45 border border-[var(--border-subtle)] rounded-lg p-2.5 space-y-1 cursor-pointer transition-colors"
                     >
                       <div className="flex items-center justify-between gap-1.5">
                         <span className="font-semibold text-[11.5px] text-[var(--text-main)]">
@@ -423,7 +423,7 @@ export function ZiWeiClassicsAndSiHuaSection({
                           {sh.direction}{sh.mutagen}
                         </span>
                       </div>
-                      <p className="text-[11.5px] leading-relaxed text-[var(--text-secondary)]">
+                      <p className="text-[11px] leading-relaxed text-[var(--text-secondary)]">
                         {sh.reading}
                       </p>
                     </button>
@@ -433,13 +433,13 @@ export function ZiWeiClassicsAndSiHuaSection({
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-              <div className="surface-card rounded-[3px] p-4 space-y-2.5 border border-[var(--border-subtle)]">
+              <div className="surface-card rounded-xl p-4 space-y-2.5 border border-[var(--border-subtle)]">
                 <h5 className="font-bold text-sm flex items-center gap-2">
                   <AlertTriangle className="w-4 h-4 tone-cinnabar" />
                   化忌疊沖與年度風險閥檢測
                 </h5>
                 {ziwei.huaJiAlerts.map((a, i) => (
-                  <div key={i} className="surface-elevated rounded-[3px] p-3 space-y-1">
+                  <div key={i} className="surface-elevated rounded-xl p-3 space-y-1">
                     <div className="flex items-center justify-between gap-2">
                       <span
                         className={`text-xs px-2 py-0.5 rounded font-bold ${
@@ -455,7 +455,7 @@ export function ZiWeiClassicsAndSiHuaSection({
                 ))}
               </div>
 
-              <div className="surface-card rounded-[3px] p-4 space-y-2.5 border border-[var(--border-subtle)]">
+              <div className="surface-card rounded-xl p-4 space-y-2.5 border border-[var(--border-subtle)]">
                 <h5 className="font-bold text-sm">空宮借對宮主星清單（70% 能量折算規則）</h5>
                 {ziwei.emptyPalaces.length > 0 ? (
                   <div className="space-y-2">
@@ -466,7 +466,7 @@ export function ZiWeiClassicsAndSiHuaSection({
                           key={ep.palace}
                           type="button"
                           onClick={() => targetP && onJumpToPalaceAndFocus(targetP.index)}
-                          className="w-full surface-elevated hover:border-[var(--accent-gold)] border border-transparent rounded-[3px] p-3 flex items-center justify-between text-xs gap-2 cursor-pointer transition-all"
+                          className="w-full surface-elevated hover:border-[var(--accent-gold)] border border-transparent rounded-xl p-3 flex items-center justify-between text-xs gap-2 cursor-pointer transition-all"
                         >
                           <div className="text-left">
                             <strong className="tone-indigo">{normalizePalaceKey(ep.palace)}</strong>
@@ -507,7 +507,7 @@ export function ZiWeiClassicsAndSiHuaSection({
               <button
                 type="button"
                 onClick={() => onJumpToPalaceAndFocus(chartAdjOverview.originalPalace!.index)}
-                className="px-3 py-1.5 rounded-[4px] btn-secondary font-bold text-[11.5px] cursor-pointer shrink-0"
+                className="px-3 py-1.5 rounded-lg btn-secondary font-bold text-[11px] cursor-pointer shrink-0"
               >
                 定位來因宮 ▸
               </button>
@@ -523,7 +523,7 @@ export function ZiWeiClassicsAndSiHuaSection({
                 {chartAdjOverview.activeCombos.map(({ combo, palaces }) => (
                   <div
                     key={combo.id}
-                    className="surface-card rounded-[3px] p-3 border border-[var(--border-subtle)] space-y-1"
+                    className="surface-card rounded-xl p-3 border border-[var(--border-subtle)] space-y-1"
                   >
                     <div className="flex items-center justify-between gap-2 flex-wrap">
                       <strong className={`text-xs ${getAdjectiveToneTextClass(combo.tone)}`}>
@@ -536,7 +536,7 @@ export function ZiWeiClassicsAndSiHuaSection({
                     <p className="text-[11.5px] leading-relaxed text-[var(--text-main)]/92">
                       {combo.summary}
                     </p>
-                    <p className="text-[11.5px] tone-jade">▸ {combo.advice}</p>
+                    <p className="text-[11px] tone-jade">▸ {combo.advice}</p>
                   </div>
                 ))}
               </div>
@@ -549,7 +549,7 @@ export function ZiWeiClassicsAndSiHuaSection({
               return (
                 <div
                   key={cat}
-                  className="surface-elevated rounded-[3px] p-3.5 border border-[var(--border-subtle)] space-y-2"
+                  className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-2"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <strong className="font-serif-editorial text-sm">{cat}</strong>
@@ -564,7 +564,7 @@ export function ZiWeiClassicsAndSiHuaSection({
                           key={`${item.palaceName}-${item.star.name}`}
                           type="button"
                           onClick={() => onJumpToPalaceAndFocus(item.palaceIndex)}
-                          className="w-full text-left surface-card rounded-[4px] px-2.5 py-2 border border-[var(--border-subtle)]/75 hover:border-[var(--accent-gold)] transition-colors cursor-pointer space-y-0.5"
+                          className="w-full text-left surface-card rounded-lg px-2.5 py-2 border border-[var(--border-subtle)]/75 hover:border-[var(--accent-gold)] transition-colors cursor-pointer space-y-0.5"
                         >
                           <div className="flex items-center justify-between gap-2">
                             <div className="flex items-center gap-1.5">
@@ -581,14 +581,14 @@ export function ZiWeiClassicsAndSiHuaSection({
                               {item.palaceName}({item.branch}) ▸
                             </span>
                           </div>
-                          <p className="text-[11.5px] leading-snug text-[var(--text-secondary)]">
+                          <p className="text-[11px] leading-snug text-[var(--text-secondary)]">
                             {item.contextualReading}
                           </p>
                         </button>
                       ))}
                     </div>
                   ) : (
-                    <p className="text-[11.5px] text-[var(--text-muted)]">此分類未落入星曜。</p>
+                    <p className="text-[11px] text-[var(--text-muted)]">此分類未落入星曜。</p>
                   )}
                 </div>
               );
@@ -610,7 +610,7 @@ export function ZiWeiClassicsAndSiHuaSection({
                 role="tab"
                 aria-selected={classicLens === "verses"}
                 onClick={() => setClassicLens("verses")}
-                className={`px-3 py-1.5 rounded-[4px] text-xs font-bold cursor-pointer transition-all ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition-all ${
                   classicLens === "verses"
                     ? "btn-imperial"
                     : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -623,7 +623,7 @@ export function ZiWeiClassicsAndSiHuaSection({
                 role="tab"
                 aria-selected={classicLens === "dual24"}
                 onClick={() => setClassicLens("dual24")}
-                className={`px-3 py-1.5 rounded-[4px] text-xs font-bold cursor-pointer transition-all ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition-all ${
                   classicLens === "dual24"
                     ? "btn-imperial"
                     : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -636,7 +636,7 @@ export function ZiWeiClassicsAndSiHuaSection({
                 role="tab"
                 aria-selected={classicLens === "zhongzhou"}
                 onClick={() => setClassicLens("zhongzhou")}
-                className={`px-3 py-1.5 rounded-[4px] text-xs font-bold cursor-pointer transition-all ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition-all ${
                   classicLens === "zhongzhou"
                     ? "btn-imperial"
                     : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -675,7 +675,7 @@ export function ZiWeiClassicsAndSiHuaSection({
             <MotionStaggerGrid className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
               {filteredVerses.slice(0, 6).map((v) => (
                 <MotionStaggerItem key={v.id}>
-                  <article className="surface-card card-interactive rounded-[3px] p-4 border border-[var(--border-subtle)] space-y-2.5 h-full flex flex-col justify-between">
+                  <article className="surface-card card-interactive rounded-xl p-4 border border-[var(--border-subtle)] space-y-2.5 h-full flex flex-col justify-between">
                     <div className="space-y-2">
                       <div className="flex items-center justify-between gap-2 flex-wrap">
                         <span className="font-serif-editorial font-bold text-sm sm:text-[15px] text-[var(--text-main)] tracking-wide">
@@ -695,7 +695,7 @@ export function ZiWeiClassicsAndSiHuaSection({
                           {v.category}
                         </span>
                       </div>
-                      <blockquote className="text-xs px-3 py-2 rounded-[4px] surface-elevated border-l-3 border-[var(--accent-gold)] text-[var(--text-main)]/95">
+                      <blockquote className="text-xs px-3 py-2 rounded-lg surface-elevated border-l-3 border-[var(--accent-gold)] text-[var(--text-main)]/95">
                         「{v.originalVerse}」
                       </blockquote>
                       <p className="text-xs leading-[1.78] text-[var(--text-main)]/90">
@@ -703,7 +703,7 @@ export function ZiWeiClassicsAndSiHuaSection({
                       </p>
                     </div>
                     <div className="space-y-1.5 pt-1">
-                      <div className="text-[11.5px] px-3 py-2 rounded-[4px] surface-elevated leading-relaxed">
+                      <div className="text-[11.5px] px-3 py-2 rounded-lg surface-elevated leading-relaxed">
                         <strong className="tone-jade">▸ 現代應用：</strong>
                         {v.modernAdvice}
                       </div>
@@ -737,7 +737,7 @@ export function ZiWeiClassicsAndSiHuaSection({
                     {dualStarAudit.summary}
                   </p>
                 </div>
-                <span className="text-[11.5px] font-mono px-2.5 py-0.5 rounded-full pill-indigo font-bold">
+                <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full pill-indigo font-bold">
                   命中 {dualStarAudit.totalHits} 組雙星（核心六宮 {dualStarAudit.coreHits.length} 組）
                 </span>
               </div>
@@ -745,26 +745,26 @@ export function ZiWeiClassicsAndSiHuaSection({
                 {dualStarAudit.allHits.map((hit) => (
                   <article
                     key={`${hit.palaceIdx}-${hit.canon.ruleId}`}
-                    className="surface-card rounded-[3px] p-4 border border-[var(--border-subtle)] space-y-2"
+                    className="surface-card rounded-xl p-4 border border-[var(--border-subtle)] space-y-2"
                   >
                     <div className="flex items-center justify-between gap-2 flex-wrap">
                       <div className="flex items-center gap-2 flex-wrap">
                         <span className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
                           {hit.palaceName}（{hit.palaceStem}{hit.palaceBranch}）· {hit.canon.pairKey}
                         </span>
-                        <span className="text-[11.5px] px-2 py-0.5 rounded-full pill-gold font-bold">
+                        <span className="text-[11px] px-2 py-0.5 rounded-full pill-gold font-bold">
                           {hit.canon.patternName}
                         </span>
                       </div>
                       <button
                         type="button"
                         onClick={() => onJumpToPalaceAndFocus(hit.palaceIdx)}
-                        className="text-[11.5px] px-2 py-0.5 rounded-md border border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer transition-colors"
+                        className="text-[11px] px-2 py-0.5 rounded-md border border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer transition-colors"
                       >
                         定位宮位
                       </button>
                     </div>
-                    <blockquote className="text-xs px-3 py-1.5 rounded-[4px] surface-elevated border-l-3 border-[var(--accent-gold)] text-[var(--text-main)]/95">
+                    <blockquote className="text-xs px-3 py-1.5 rounded-lg surface-elevated border-l-3 border-[var(--accent-gold)] text-[var(--text-main)]/95">
                       「{hit.canon.classicalQuote}」
                     </blockquote>
                     <p className="text-xs leading-relaxed text-[var(--text-main)]/90">
@@ -775,7 +775,7 @@ export function ZiWeiClassicsAndSiHuaSection({
                       <strong className="tone-gold">四化引動：</strong>
                       {hit.canon.sihuaTrigger}
                     </p>
-                    <div className="text-[11.5px] px-3 py-2 rounded-[4px] surface-elevated leading-relaxed">
+                    <div className="text-[11.5px] px-3 py-2 rounded-lg surface-elevated leading-relaxed">
                       <strong className="tone-jade">▸ 現代落地：</strong>
                       {hit.canon.modernGuidance}
                     </div>
@@ -803,7 +803,7 @@ export function ZiWeiClassicsAndSiHuaSection({
                     {zhongzhouAudit.summary}
                   </p>
                 </div>
-                <span className="text-[11.5px] font-mono px-2.5 py-0.5 rounded-full pill-gold font-bold">
+                <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full pill-gold font-bold">
                   {zhongzhouAudit.lifeSystem.entry.polarity}
                 </span>
               </div>
@@ -813,18 +813,18 @@ export function ZiWeiClassicsAndSiHuaSection({
                   return (
                     <article
                       key={`${hit.palaceName}-${hit.entry.ruleId}`}
-                      className="surface-card rounded-[3px] p-4 border border-[var(--border-subtle)] space-y-2 text-xs"
+                      className="surface-card rounded-xl p-4 border border-[var(--border-subtle)] space-y-2 text-xs"
                     >
                       <div className="flex items-center justify-between gap-2 flex-wrap">
                         <span className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
                           {hit.palaceName}（{hit.stem}{hit.branch}）· {hit.entry.systemTitle}
                         </span>
-                        <span className="text-[11.5px] px-2 py-0.5 rounded-full pill-indigo font-bold">
+                        <span className="text-[11px] px-2 py-0.5 rounded-full pill-indigo font-bold">
                           {hit.entry.polarity}
                         </span>
                       </div>
                       <p className="text-[var(--text-muted)] leading-relaxed">{hit.entry.classicalEssence}</p>
-                      <div className="grid grid-cols-1 gap-1.5 surface-elevated rounded-[4px] p-2.5">
+                      <div className="grid grid-cols-1 gap-1.5 surface-elevated rounded-lg p-2.5">
                         <div><strong className="tone-gold">早期涉世：</strong>{hit.entry.earlyStage}</div>
                         <div><strong className="tone-indigo">中年轉折：</strong>{hit.entry.midStage}</div>
                         <div><strong className="tone-jade">晚年歸宿：</strong>{hit.entry.lateStage}</div>
@@ -833,7 +833,7 @@ export function ZiWeiClassicsAndSiHuaSection({
                         <strong className="tone-jade">喜見輔星：</strong>{hit.entry.favoredStars}　｜　
                         <strong className="tone-cinnabar">忌見煞忌：</strong>{hit.entry.cautionStars}
                       </div>
-                      <div className="text-[11.5px] px-3 py-2 rounded-[4px] surface-elevated leading-relaxed">
+                      <div className="text-[11.5px] px-3 py-2 rounded-lg surface-elevated leading-relaxed">
                         <strong className="tone-jade">▸ 中州實戰建議：</strong>{hit.entry.modernAction}
                       </div>
                     </article>
@@ -854,12 +854,12 @@ export function ZiWeiClassicsAndSiHuaSection({
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
                       {matchedTw.map((tw) => (
-                        <div key={tw.ruleId} className="surface-card rounded-[3px] p-3 border border-[var(--border-subtle)] space-y-1">
+                        <div key={tw.ruleId} className="surface-card rounded-xl p-3 border border-[var(--border-subtle)] space-y-1">
                           <div className="flex items-center justify-between gap-2 flex-wrap">
                             <span className="font-bold text-[var(--text-main)]">
                               {tw.patternName}（{tw.sourceBook}）
                             </span>
-                            <span className="text-[11.5px] font-mono pill-gold px-2 py-0.5 rounded-full font-bold">
+                            <span className="text-[11px] font-mono pill-gold px-2 py-0.5 rounded-full font-bold">
                               {tw.polarity}
                             </span>
                           </div>
@@ -886,10 +886,10 @@ export function ZiWeiClassicsAndSiHuaSection({
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
                       {qtList.map((qt) => (
-                        <div key={qt.id} className="surface-card rounded-[3px] p-3 border border-[var(--border-subtle)] space-y-1">
+                        <div key={qt.id} className="surface-card rounded-xl p-3 border border-[var(--border-subtle)] space-y-1">
                           <div className="flex items-center justify-between gap-2 flex-wrap">
                             <span className="font-bold text-[var(--text-main)]">{qt.title}</span>
-                            <span className="text-[11.5px] font-mono pill-indigo px-2 py-0.5 rounded-full font-bold">{qt.sourceBook}</span>
+                            <span className="text-[11px] font-mono pill-indigo px-2 py-0.5 rounded-full font-bold">{qt.sourceBook}</span>
                           </div>
                           <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">{qt.modernLifeManifestation}</p>
                           <p className="text-[11.5px] text-[var(--text-main)]/92 leading-relaxed">

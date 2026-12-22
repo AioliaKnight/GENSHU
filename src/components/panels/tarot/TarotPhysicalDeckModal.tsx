@@ -38,12 +38,12 @@ export function TarotPhysicalDeckModal({
       open={open}
       onOpenChange={onOpenChange}
       title={`實體牌入陣 · ${spreadName.split("（")[0]}`}
-      description="已用實體牌抽好？依序輸入牌名與正逆位，看四層解讀與總評"
+      description="手邊已用實體偉特塔羅親手抽好牌？依序輸入各牌位牌名與正逆位，立即啟用完整四層流派解讀與綜合總評"
       icon={<Hand className="w-4 h-4" />}
       maxWidthClass="sm:max-w-xl"
     >
       <div className="p-5 space-y-3.5 text-xs">
-        <div className="surface-elevated rounded-[3px] px-3 py-2 text-[11.5px] text-[var(--text-muted)]">
+        <div className="surface-elevated rounded-xl px-3 py-2 text-[11px] text-[var(--text-muted)]">
           問事題目：<strong className="text-[var(--text-main)]">{questionDisplay}</strong>
         </div>
         <div className="space-y-2 max-h-[50dvh] overflow-y-auto pr-1">
@@ -55,7 +55,7 @@ export function TarotPhysicalDeckModal({
             return (
               <div
                 key={pos.label}
-                className="surface-elevated rounded-[3px] p-2.5 flex flex-wrap items-center gap-2 border border-[var(--border-subtle)]"
+                className="surface-elevated rounded-xl p-2.5 flex flex-wrap items-center gap-2 border border-[var(--border-subtle)]"
               >
                 <div className="min-w-[110px] shrink-0">
                   <div className="font-bold tone-cinnabar">
@@ -71,7 +71,7 @@ export function TarotPhysicalDeckModal({
                       prev.map((item, i) => (i === idx ? { ...item, cardId: val } : item))
                     );
                   }}
-                  className="flex-1 min-w-[160px] rounded-[4px] px-2.5 py-1.5 text-xs surface-card border border-[var(--border-strong)]/60"
+                  className="flex-1 min-w-[160px] rounded-lg px-2.5 py-1.5 text-xs surface-card border border-[var(--border-strong)]/60"
                 >
                   {TAROT_78_DECK.map((card) => (
                     <option key={card.id} value={card.id}>
@@ -86,7 +86,7 @@ export function TarotPhysicalDeckModal({
                       prev.map((item, i) => (i === idx ? { ...item, isReversed: !item.isReversed } : item))
                     )
                   }
-                  className={`px-2.5 py-1.5 rounded-[4px] font-bold cursor-pointer shrink-0 ${
+                  className={`px-2.5 py-1.5 rounded-lg font-bold cursor-pointer shrink-0 ${
                     slot.isReversed ? "pill-cinnabar" : "pill-jade"
                   }`}
                 >
@@ -100,7 +100,7 @@ export function TarotPhysicalDeckModal({
           <button
             type="button"
             onClick={() => onOpenChange(false)}
-            className="px-4 py-2 rounded-[3px] surface-elevated font-semibold cursor-pointer"
+            className="px-4 py-2 rounded-xl surface-elevated font-semibold cursor-pointer"
           >
             取消
           </button>
@@ -108,7 +108,7 @@ export function TarotPhysicalDeckModal({
             type="button"
             disabled={submitting}
             onClick={onSubmit}
-            className="px-5 py-2 rounded-[3px] btn-imperial font-bold cursor-pointer disabled:opacity-60"
+            className="px-5 py-2 rounded-xl btn-imperial font-bold cursor-pointer disabled:opacity-60"
           >
             {submitting ? "解析牌局中…" : "提交實體牌陣・立即解讀"}
           </button>

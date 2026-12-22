@@ -27,7 +27,7 @@ export function ZiWeiChartPostureCard({
       : "pill-gold";
 
   return (
-    <section className="surface-card rounded-[3px] p-4 sm:p-5 space-y-4 border border-[var(--border-subtle)]">
+    <section className="surface-card rounded-2xl p-4 sm:p-5 space-y-4 border border-[var(--border-subtle)]">
       {/* Header: Macro Archetype + Annual Tactical Stance */}
       <div className="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-[var(--border-subtle)]/80">
         <div className="space-y-1.5 min-w-0">
@@ -67,7 +67,7 @@ export function ZiWeiChartPostureCard({
 
       {/* Row 1: Archetype Summary + Strategy & LaiYin / Shen Transition */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 text-xs">
-        <div className="lg:col-span-7 rounded-[3px] p-3.5 surface-elevated border border-[var(--border-subtle)] space-y-2 leading-[1.72]">
+        <div className="lg:col-span-7 rounded-xl p-3.5 surface-elevated border border-[var(--border-subtle)] space-y-2 leading-[1.72]">
           <div className="font-bold text-xs tone-gold flex items-center gap-1.5">
             <Sparkles className="w-3.5 h-3.5 shrink-0" />
             格局骨架與破局策略
@@ -79,7 +79,7 @@ export function ZiWeiChartPostureCard({
           </p>
         </div>
 
-        <div className="lg:col-span-5 rounded-[3px] p-3.5 surface-elevated border border-[var(--border-subtle)] space-y-2.5 leading-[1.68]">
+        <div className="lg:col-span-5 rounded-xl p-3.5 surface-elevated border border-[var(--border-subtle)] space-y-2.5 leading-[1.68]">
           {posture.laiYinPalace && (
             <div className="space-y-1">
               <div className="flex items-center justify-between gap-2">
@@ -119,7 +119,7 @@ export function ZiWeiChartPostureCard({
         <div className="flex items-center justify-between gap-2 flex-wrap text-xs">
           <span className="font-bold text-[var(--text-main)] flex items-center gap-1.5">
             <Layers className="w-3.5 h-3.5 tone-indigo shrink-0" />
-            三大對宮軸線強弱
+            三大核心對宮軸線強弱診斷（點擊軸線直接跳宮）
           </span>
           <span className="text-[var(--text-muted)]">
             強勢軸：<strong className="tone-jade">{posture.strongestAxis.split("（")[0]}</strong> · 張力軸：
@@ -140,7 +140,7 @@ export function ZiWeiChartPostureCard({
             return (
               <div
                 key={ax.id}
-                className="rounded-[3px] p-3 surface-elevated border border-[var(--border-subtle)] space-y-2 text-xs"
+                className="rounded-xl p-3 surface-elevated border border-[var(--border-subtle)] space-y-2 text-xs"
               >
                 <div className="flex items-center justify-between gap-1.5">
                   <strong className="text-[var(--text-main)]">{ax.label}</strong>
@@ -183,7 +183,7 @@ export function ZiWeiChartPostureCard({
         <div className="space-y-2">
           <div className="flex items-center justify-between gap-2 text-xs">
             <span className="font-bold tone-cinnabar">
-              古典 83 格局（成格 × 破格 × 救應）
+              古典 83 格局實盤核驗（成格 × 破格 × 救應）
             </span>
             <Link
               href="/wiki"
@@ -205,18 +205,18 @@ export function ZiWeiChartPostureCard({
               return (
                 <div
                   key={pat.id}
-                  className="surface-elevated rounded-[3px] p-3 border border-[var(--border-subtle)] space-y-1.5"
+                  className="surface-elevated rounded-xl p-3 border border-[var(--border-subtle)] space-y-1.5"
                 >
                   <div className="flex items-center justify-between gap-2 flex-wrap">
                     <div className="flex items-center gap-1.5 flex-wrap">
                       <span className="font-serif-editorial font-bold text-[13px] text-[var(--text-main)]">
                         {pat.name}
                       </span>
-                      <span className={`tag-slip text-[11.5px] font-bold ${stPill}`}>
+                      <span className={`tag-slip text-[11px] font-bold ${stPill}`}>
                         {pat.status}
                       </span>
                     </div>
-                    <span className="text-[11.5px] text-[var(--text-muted)]">{pat.source}</span>
+                    <span className="text-[11px] text-[var(--text-muted)]">{pat.source}</span>
                   </div>
                   <p className="text-[12px] leading-relaxed text-[var(--text-secondary)]">
                     「{pat.verse}」

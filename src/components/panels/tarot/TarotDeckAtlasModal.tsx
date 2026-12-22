@@ -100,7 +100,7 @@ export function TarotDeckAtlasModal({
         if (!v) setAtlasMobileView("list");
       }}
       title="78 張偉特塔羅牌義・圖像・卡巴拉典籍"
-      description="可用鍵盤 ←/→ 翻頁"
+      description="雙欄獨立順滑捲動｜支援鍵盤 ←/→ 翻頁、正逆位、榮格原型與生命之樹盧里亞修復"
       icon={<BookMarked className="w-4 h-4" />}
       maxWidthClass="sm:max-w-5xl"
       contentClassName="h-[92dvh] sm:h-[86dvh]"
@@ -116,7 +116,7 @@ export function TarotDeckAtlasModal({
                 value={atlasQuery}
                 onChange={(e) => setAtlasQuery(e.target.value)}
                 placeholder="搜尋牌名、英文、星象或關鍵字（如：星星、權杖三、土星）"
-                className="w-full rounded-[3px] pl-8 pr-8 py-2 text-[16px] sm:text-xs surface-elevated border border-[var(--border-subtle)] focus:outline-none focus:ring-1 focus:ring-[var(--accent-gold)]"
+                className="w-full rounded-xl pl-8 pr-8 py-2 text-[16px] sm:text-xs surface-elevated border border-[var(--border-subtle)] focus:outline-none focus:ring-1 focus:ring-[var(--accent-gold)]"
               />
               {atlasQuery && (
                 <button
@@ -144,7 +144,7 @@ export function TarotDeckAtlasModal({
                   key={k}
                   type="button"
                   onClick={() => setAtlasSuitFilter(k)}
-                  className={`px-2.5 py-1.5 rounded-[4px] font-bold cursor-pointer transition-colors ${
+                  className={`px-2.5 py-1.5 rounded-lg font-bold cursor-pointer transition-colors ${
                     atlasSuitFilter === k
                       ? "btn-imperial"
                       : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -160,7 +160,7 @@ export function TarotDeckAtlasModal({
             <button
               type="button"
               onClick={() => setAtlasMobileView("list")}
-              className={`flex-1 py-1.5 rounded-[4px] font-bold cursor-pointer ${
+              className={`flex-1 py-1.5 rounded-lg font-bold cursor-pointer ${
                 atlasMobileView === "list" ? "btn-imperial" : "surface-elevated text-[var(--text-muted)]"
               }`}
             >
@@ -169,7 +169,7 @@ export function TarotDeckAtlasModal({
             <button
               type="button"
               onClick={() => setAtlasMobileView("detail")}
-              className={`flex-1 py-1.5 rounded-[4px] font-bold cursor-pointer truncate px-2 ${
+              className={`flex-1 py-1.5 rounded-lg font-bold cursor-pointer truncate px-2 ${
                 atlasMobileView === "detail" ? "btn-imperial" : "surface-elevated text-[var(--text-muted)]"
               }`}
             >
@@ -195,7 +195,7 @@ export function TarotDeckAtlasModal({
                       setAtlasSelectedId(c.id);
                       setAtlasMobileView("detail");
                     }}
-                    className={`w-full text-left px-2.5 py-2 rounded-[3px] flex items-center gap-2.5 cursor-pointer transition-all ${
+                    className={`w-full text-left px-2.5 py-2 rounded-xl flex items-center gap-2.5 cursor-pointer transition-all ${
                       active
                         ? "btn-imperial "
                         : "surface-card hover:border-[var(--accent-gold)] border border-transparent"
@@ -249,12 +249,12 @@ export function TarotDeckAtlasModal({
                     <button
                       type="button"
                       onClick={() => setAtlasMobileView("list")}
-                      className="md:hidden px-2.5 py-1 rounded-[4px] surface-card border border-[var(--border-subtle)] text-[11.5px] font-bold inline-flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer"
+                      className="md:hidden px-2.5 py-1 rounded-lg surface-card border border-[var(--border-subtle)] text-[11px] font-bold inline-flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer"
                     >
                       <ChevronLeft className="w-3.5 h-3.5 shrink-0" />
                       目錄
                     </button>
-                    <span className="text-[11.5px] font-semibold text-[var(--text-muted)] truncate">
+                    <span className="text-[11px] font-semibold text-[var(--text-muted)] truncate">
                       第 {selectedAtlasIndex >= 0 ? selectedAtlasIndex + 1 : 1} / {Math.max(1, filteredAtlasCards.length)} 張 · {selectedAtlasCard.suitLabel}
                     </span>
                   </div>
@@ -262,7 +262,7 @@ export function TarotDeckAtlasModal({
                     <button
                       type="button"
                       onClick={() => stepAtlasCard(-1)}
-                      className="px-2.5 py-1 rounded-[4px] surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] font-bold inline-flex items-center gap-1 cursor-pointer active:scale-95"
+                      className="px-2.5 py-1 rounded-lg surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] font-bold inline-flex items-center gap-1 cursor-pointer active:scale-95"
                       aria-label="上一張牌"
                     >
                       <ChevronLeft className="w-3.5 h-3.5" />
@@ -271,7 +271,7 @@ export function TarotDeckAtlasModal({
                     <button
                       type="button"
                       onClick={() => stepAtlasCard(1)}
-                      className="px-2.5 py-1 rounded-[4px] surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] font-bold inline-flex items-center gap-1 cursor-pointer active:scale-95"
+                      className="px-2.5 py-1 rounded-lg surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] font-bold inline-flex items-center gap-1 cursor-pointer active:scale-95"
                       aria-label="下一張牌"
                     >
                       下一張
@@ -294,7 +294,7 @@ export function TarotDeckAtlasModal({
                           subtitle: `${selectedAtlasCard.suitLabel} · ${selectedAtlasCard.astro} · ${eso.goldenDawnTitle}`,
                         })
                       }
-                      className="w-32 sm:w-36 aspect-[100/171] rounded-[3px] overflow-hidden bg-[#0e0d0b] shrink-0 relative group cursor-pointer focus:outline-none"
+                      className="w-32 sm:w-36 aspect-[100/171] rounded-xl overflow-hidden bg-[#0e0d0b] shrink-0 relative group cursor-pointer focus:outline-none"
                       title="點擊放大鑑賞原畫"
                     >
                       <img
@@ -352,13 +352,13 @@ export function TarotDeckAtlasModal({
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    <div className="surface-card rounded-[3px] p-3 space-y-1 border border-[var(--border-subtle)]">
+                    <div className="surface-card rounded-xl p-3 space-y-1 border border-[var(--border-subtle)]">
                       <div className="font-bold tone-gold">工作・學業與現實行動</div>
                       <p className="text-[11.5px] leading-relaxed text-[var(--text-muted)]">
                         {selectedAtlasCard.careerWealthAdvice}
                       </p>
                     </div>
-                    <div className="surface-card rounded-[3px] p-3 space-y-1 border border-[var(--border-subtle)]">
+                    <div className="surface-card rounded-xl p-3 space-y-1 border border-[var(--border-subtle)]">
                       <div className="font-bold tone-cinnabar">情感・人際與自我覺察</div>
                       <p className="text-[11.5px] leading-relaxed text-[var(--text-muted)]">
                         {selectedAtlasCard.loveAdvice}
@@ -366,7 +366,7 @@ export function TarotDeckAtlasModal({
                     </div>
                   </div>
 
-                  <div className="surface-elevated rounded-[3px] p-3.5 space-y-2 border border-[var(--accent-gold)]/35">
+                  <div className="surface-elevated rounded-xl p-3.5 space-y-2 border border-[var(--accent-gold)]/35">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="font-bold tone-gold flex items-center gap-1.5">
                         <Compass className="w-3.5 h-3.5" />
@@ -377,16 +377,16 @@ export function TarotDeckAtlasModal({
                       </span>
                     </div>
                     <div className="text-[11.5px] font-semibold text-[var(--text-main)]">{kb.title}</div>
-                    <div className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
+                    <div className="text-[11px] text-[var(--text-muted)] leading-relaxed">
                       {kb.subtitle}｜神聖面相（Partzuf）：<strong className="text-[var(--text-main)]">{kb.partzuf}</strong>
                     </div>
-                    <div className="surface-card rounded-[4px] p-2.5 text-[11.5px] leading-relaxed border-l-2 border-[var(--accent-jade)]">
+                    <div className="surface-card rounded-lg p-2.5 text-[11px] leading-relaxed border-l-2 border-[var(--accent-jade)]">
                       <strong className="tone-jade">盧里亞 Tikkun 修復心法：</strong>
                       {kb.lurianicTikkun}
                     </div>
                   </div>
 
-                  <div className="surface-elevated rounded-[3px] p-3.5 space-y-2.5">
+                  <div className="surface-elevated rounded-xl p-3.5 space-y-2.5">
                     <div className="flex items-center justify-between gap-2 flex-wrap">
                       <div className="font-bold tone-gold">1910 圖像符號與榮格原型 · {vis.jungianArchetype}</div>
                       {vis.jungianFamily && (
@@ -403,20 +403,20 @@ export function TarotDeckAtlasModal({
                     {vis.symbolicElements && vis.symbolicElements.length > 0 && (
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                         {vis.symbolicElements.map((s) => (
-                          <div key={s.symbol} className="surface-card rounded-[4px] p-2.5 space-y-1">
-                            <div className="text-[11.5px] font-bold tone-cinnabar">✦ {s.symbol}</div>
+                          <div key={s.symbol} className="surface-card rounded-lg p-2.5 space-y-1">
+                            <div className="text-[11px] font-bold tone-cinnabar">✦ {s.symbol}</div>
                             <div className="text-xs text-[var(--text-muted)] leading-relaxed">{s.meaning}</div>
                           </div>
                         ))}
                       </div>
                     )}
                     {vis.lightExpression && vis.shadowExpression && (
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11.5px]">
-                        <div className="surface-card rounded-[4px] p-2.5 border-l-2 border-[var(--accent-jade)]">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
+                        <div className="surface-card rounded-lg p-2.5 border-l-2 border-[var(--accent-jade)]">
                           <strong className="tone-jade">光明面：</strong>
                           {vis.lightExpression}
                         </div>
-                        <div className="surface-card rounded-[4px] p-2.5 border-l-2 border-[var(--accent-cinnabar)]">
+                        <div className="surface-card rounded-lg p-2.5 border-l-2 border-[var(--accent-cinnabar)]">
                           <strong className="tone-cinnabar">陰影面：</strong>
                           {vis.shadowExpression}
                         </div>

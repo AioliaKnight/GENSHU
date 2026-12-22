@@ -5,7 +5,6 @@ import { getTarotArtworkPath, TAROT_CARD_BACK_IMG } from "@/lib/data/tarot78DB";
 import { playTarotFoley } from "@/lib/audio/tarotFoley";
 import { drawDailyTarotCard } from "@/lib/engines/dailyTarotEngine";
 import { BookOpen, Check, Sparkles, Sun } from "lucide-react";
-import { SentenceUsedSet } from "@/lib/utils/dedupeNarrative";
 
 const DAILY_MOOD_TAGS = [
   "平靜清明",
@@ -134,17 +133,11 @@ export function DailyTarotCard({
   };
 
   const isReversed = reading.orientation === "reversed";
-  // 同句同頁只出現一次（生成管線去重）
-  const usedSentences = new SentenceUsedSet();
-  usedSentences.claim(reading.coreMessage);
-  const showTierFraming = Boolean(reading.tierFraming) && usedSentences.claim(reading.tierFraming);
-  const showMicroAction = usedSentences.claim(reading.microAction);
-  const showGentleCaution = usedSentences.claim(reading.gentleCaution);
 
   return (
     <section
       aria-label="今日一牌每日指引"
-      className="surface-card rounded-[24px] p-4 sm:p-6 border border-[var(--border-subtle)] space-y-5"
+      className="surface-card rounded-2xl p-4 sm:p-6 border border-[var(--border-subtle)] space-y-5"
     >
       <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border-subtle)]">
         <div className="flex items-center gap-2">
@@ -168,7 +161,7 @@ export function DailyTarotCard({
             type="button"
             onClick={handleReveal}
             style={{ perspective: "1000px" }}
-            className="w-56 sm:w-64 aspect-[100/171] shrink-0 cursor-pointer touch-manipulation focus:outline-none -rotate-2 drop-shadow-[0_22px_30px_rgba(0,0,0,0.30)]"
+            className="w-44 sm:w-44 aspect-[100/171] shrink-0 cursor-pointer touch-manipulation focus:outline-none"
             aria-label="翻開今日一牌"
           >
             <div
@@ -180,7 +173,7 @@ export function DailyTarotCard({
             >
               {/* Back Face — Full-bleed borderless */}
               <div
-                className="absolute inset-0 rounded-[14px] overflow-hidden bg-[#151412] ring-1 ring-[var(--gold-on-dark)]/45"
+                className="absolute inset-0 rounded-xl overflow-hidden bg-[#151412] ring-1 ring-[#dfc79a]/45"
                 style={{ backfaceVisibility: "hidden" }}
               >
                 <img
@@ -193,21 +186,17 @@ export function DailyTarotCard({
               </div>
               {/* Front Face Preview During Flip */}
               <div
-                className="absolute inset-0 rounded-[14px] overflow-hidden bg-[#0e0d0b] shadow-[0_22px_30px_rgba(0,0,0,0.30)] ring-1 ring-[var(--gold-on-dark)]/45"
+                className="absolute inset-0 rounded-xl overflow-hidden bg-[#0e0d0b] ring-1 ring-[#dfc79a]/45"
                 style={{
                   backfaceVisibility: "hidden",
                   transform: "rotateY(180deg)",
                 }}
               >
-                {/* 翻牌前不透字：正面圖僅在翻動當下掛載，alt 不洩牌名 */}
-                {flipping && (
-                  <img
-                    src={getTarotArtworkPath(reading.card.id)}
-                    alt=""
-                    aria-hidden="true"
-                    className={`w-full h-full object-cover ${isReversed ? "rotate-180" : ""}`}
-                  />
-                )}
+                <img
+                  src={getTarotArtworkPath(reading.card.id)}
+                  alt={reading.card.name}
+                  className={`w-full h-full object-cover ${isReversed ? "rotate-180" : ""}`}
+                />
               </div>
             </div>
           </button>
@@ -223,7 +212,7 @@ export function DailyTarotCard({
               type="button"
               onClick={handleReveal}
               disabled={flipping}
-              className="inline-flex items-center justify-center gap-2 px-5 min-h-[44px] rounded-[3px] btn-imperial text-[14px] font-bold cursor-pointer touch-manipulation disabled:opacity-70"
+              className="inline-flex items-center justify-center gap-2 px-5 min-h-[44px] rounded-xl btn-imperial text-[14px] font-bold cursor-pointer touch-manipulation disabled:opacity-70"
             >
               <Sparkles className="w-4 h-4" />
               {flipping ? "正在翻開牌面..." : "翻開今日指引牌"}
@@ -234,12 +223,12 @@ export function DailyTarotCard({
         <div className="space-y-5">
           <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5 sm:gap-6">
             {/* Borderless Full-Bleed 2:3 Card Artwork */}
-            <div className="w-56 sm:w-64 shrink-0 flex flex-col items-center gap-2 -rotate-2">
+            <div className="w-44 sm:w-44 shrink-0 flex flex-col items-center gap-2">
               <button
                 type="button"
                 onClick={() => onInspectCard?.(reading.card.id)}
                 disabled={!onInspectCard}
-                className={`w-full aspect-[100/171] rounded-[14px] overflow-hidden bg-[#0e0d0b] shadow-[0_22px_30px_rgba(0,0,0,0.30)] ${
+                className={`w-full aspect-[100/171] rounded-xl overflow-hidden bg-[#0e0d0b] ${
                   onInspectCard ? "cursor-pointer touch-manipulation" : "cursor-default"
                 }`}
                 aria-label={onInspectCard ? `在牌典查看 ${reading.card.name}` : reading.card.name}
@@ -307,20 +296,20 @@ export function DailyTarotCard({
               <p className="text-[14px] text-[var(--text-secondary)] leading-[1.85]">
                 {reading.coreMessage}
               </p>
-              {showTierFraming && reading.tierFraming && (
+              {reading.tierFraming && (
                 <p className="text-[13px] text-[var(--text-muted)] leading-[1.75]">
                   {reading.tierFraming}
                 </p>
               )}
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 pt-1">
-                <div className={`rounded-[3px] bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-3.5 space-y-1 ${showMicroAction ? "" : "hidden"}`}>
+                <div className="rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-3.5 space-y-1">
                   <div className="text-[12.5px] font-bold tone-jade">今日一步小行動</div>
                   <p className="text-[13.5px] text-[var(--text-secondary)] leading-[1.75]">
                     {reading.microAction}
                   </p>
                 </div>
-                <div className={`rounded-[3px] bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-3.5 space-y-1 ${showGentleCaution ? "" : "hidden"}`}>
+                <div className="rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-3.5 space-y-1">
                   <div className="text-[12.5px] font-bold tone-gold">溫柔提醒</div>
                   <p className="text-[13.5px] text-[var(--text-secondary)] leading-[1.75]">
                     {reading.gentleCaution}
@@ -355,7 +344,7 @@ export function DailyTarotCard({
                       onClick={() => handlePickMood(mood)}
                       className={`px-3 min-h-[34px] rounded-full text-[12.5px] font-medium border transition-colors touch-manipulation ${
                         active
-                          ? "bg-[#182635] text-[#f7f3eb] border-[var(--gold-on-dark)]/45"
+                          ? "bg-[#182635] text-[#f7f3eb] border-[#dfc79a]/45"
                           : "bg-[var(--bg-reading-well)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:border-[var(--border-strong)] hover:text-[var(--text-main)]"
                       }`}
                     >
@@ -374,12 +363,12 @@ export function DailyTarotCard({
                     setSavedFlag(false);
                   }}
                   placeholder="寫下看到這張牌的第一個念頭，或今天想留意的現實線索..."
-                  className="flex-1 min-h-[42px] px-3.5 rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-reading-well)] text-[16px] sm:text-[13.5px] text-[var(--text-main)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent-starlight)]"
+                  className="flex-1 min-h-[42px] px-3.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-reading-well)] text-[16px] sm:text-[13.5px] text-[var(--text-main)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent-starlight)]"
                 />
                 <button
                   type="submit"
                   disabled={!selectedMood && !reflection.trim()}
-                  className="px-4 min-h-[42px] rounded-[3px] bg-[#182635] text-[#f7f3eb] border border-[var(--gold-on-dark)]/45 text-[13px] font-medium hover:bg-[#1f3246] transition-colors disabled:opacity-45 touch-manipulation shrink-0"
+                  className="px-4 min-h-[42px] rounded-xl bg-[#182635] text-[#f7f3eb] border border-[#dfc79a]/45 text-[13px] font-medium hover:bg-[#1f3246] transition-colors disabled:opacity-45 touch-manipulation shrink-0"
                 >
                   記下此刻
                 </button>
