@@ -565,7 +565,7 @@ td {
   box-shadow: inset 2.5px 0 0 var(--accent-brand);
 }
 
-/* 名牌男女識別：乾=墨青實底金字方中帶圓；坤=朱砂柔底圓牌。一眼可辨，不靠小字。 */
+/* 名牌男女識別（品牌減法）：只靠牌色與牌形，乾=墨青實底金字方中帶圓；坤=朱砂柔底圓牌。不加乾坤字、不加牌角小印，aria-label 保留無障礙。 */
 .monogram-seal-male {
   background-color: color-mix(in srgb, var(--accent-brand) 58%, var(--text-main));
   border: 1px solid color-mix(in srgb, var(--accent-gold) 55%, transparent);
@@ -593,37 +593,6 @@ td {
 }
 .theme-ink .monogram-seal-female {
   background-color: color-mix(in srgb, var(--accent-cinnabar) 20%, var(--bg-card-elevated));
-}
-/* 牌角乾坤小印 */
-.gender-corner-seal {
-  position: absolute;
-  right: -5px;
-  bottom: -5px;
-  width: 17px;
-  height: 17px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 10px;
-  font-weight: 700;
-  line-height: 1;
-  border-radius: 5px;
-  pointer-events: none;
-}
-.gender-corner-seal-male {
-  background-color: var(--accent-gold);
-  color: var(--text-main);
-}
-.theme-ink .gender-corner-seal-male {
-  color: var(--bg-card);
-}
-.gender-corner-seal-female {
-  background-color: var(--accent-cinnabar);
-  color: var(--bg-card);
-  border-radius: 999px;
-}
-.theme-ink .gender-corner-seal-female {
-  color: var(--bg-card);
 }
 /* 關係標籤收斂中性單色，不再彩色貼紙 */
 .profile-tag-neutral {

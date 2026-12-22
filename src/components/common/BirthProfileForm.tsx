@@ -316,7 +316,7 @@ export function BirthProfileForm({
             }`}
           >
             <Sparkles className="w-3.5 h-3.5 shrink-0" />
-            <span>生成 / 編輯</span>
+            <span className="whitespace-nowrap">生成 / 編輯</span>
           </button>
 
           <button
@@ -331,7 +331,7 @@ export function BirthProfileForm({
             }`}
           >
             <Star className="w-3.5 h-3.5 shrink-0" />
-            <span>收藏命造庫</span>
+            <span className="whitespace-nowrap">收藏命造庫</span>
             <span
               className={`text-[11.5px] font-mono px-1.5 py-0.5 rounded-full ${
                 studioTab === "saved"
@@ -355,7 +355,7 @@ export function BirthProfileForm({
             }`}
           >
             <HardDrive className="w-3.5 h-3.5 shrink-0" />
-            <span>備份與金庫</span>
+            <span className="whitespace-nowrap">備份與金庫</span>
           </button>
         </div>
       </div>
@@ -373,6 +373,8 @@ export function BirthProfileForm({
                   className={`w-11 h-11 rounded-2xl flex items-center justify-center font-serif-editorial font-bold text-lg shrink-0 ${
                     state.gender === "male" ? "monogram-seal-male" : "monogram-seal-female"
                   }`}
+                  role="img"
+                  aria-label={state.gender === "male" ? "乾造男命" : "坤造女命"}
                 >
                   {monogramChar}
                 </div>
@@ -380,9 +382,6 @@ export function BirthProfileForm({
                   <div className="flex items-center gap-1.5 flex-wrap">
                     <span className="font-serif-editorial font-bold text-base truncate">
                       {state.name.trim() || "未命名緣主"}
-                    </span>
-                    <span className="tag-slip text-[11.5px]">
-                      {state.gender === "male" ? "乾造・男" : "坤造・女"}
                     </span>
                     <span className={`tag-slip text-[11.5px] ${PROFILE_TAG_PILL[state.profileTag || "本人"]}`}>
                       {state.profileTag || "本人"}
@@ -491,7 +490,7 @@ export function BirthProfileForm({
                   無限收藏（{savedProfiles.length} 組）
                 </span>
               ) : (
-                <span className="tag-slip pill-gold text-xs">
+                <span className="tag-slip profile-tag-neutral text-xs">
                   免費額度 {savedProfiles.length} / {maxProfilesCap} 組
                 </span>
               )}
@@ -499,7 +498,7 @@ export function BirthProfileForm({
                 <button
                   type="button"
                   onClick={onUpgradeClick}
-                  className="text-xs font-bold tone-cinnabar hover:underline cursor-pointer"
+                  className="text-xs font-bold text-[var(--accent-brand)] hover:underline cursor-pointer"
                 >
                   解鎖 30 組親友／客戶庫 →
                 </button>
@@ -654,26 +653,16 @@ export function BirthProfileForm({
                             className={`w-11 h-11 flex items-center justify-center font-serif-editorial font-bold text-lg ${
                               p.gender === "male" ? "monogram-seal-male" : "monogram-seal-female"
                             }`}
+                            role="img"
                             aria-label={p.gender === "male" ? "乾造男命" : "坤造女命"}
                           >
                             {p.name.slice(0, 1) || "緣"}
                           </div>
-                          <span
-                            className={`gender-corner-seal ${
-                              p.gender === "male" ? "gender-corner-seal-male" : "gender-corner-seal-female"
-                            }`}
-                            aria-hidden="true"
-                          >
-                            {p.gender === "male" ? "乾" : "坤"}
-                          </span>
                         </div>
                         <div className="min-w-0">
                           <div className="flex items-center gap-1.5 flex-wrap">
                             <span className="font-serif-editorial font-bold text-sm truncate">
                               {p.name}
-                            </span>
-                            <span className="text-[11.5px] text-[var(--text-muted)] font-semibold">
-                              {p.gender === "male" ? "乾造" : "坤造"}
                             </span>
                             {isCurrent && (
                               <span className="text-[11.5px] font-semibold text-[var(--accent-brand)] inline-flex items-center gap-0.5">
