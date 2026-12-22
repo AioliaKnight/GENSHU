@@ -2,6 +2,10 @@
 
 > Active recent releases (`v12.230`–latest). Older historical releases are preserved in [`docs/archive/CHANGELOG_ARCHIVE.md`](./docs/archive/CHANGELOG_ARCHIVE.md).
 
+## [12.295.0] - 2026-12-22
+### Changed
+- **Toast 通知系統恢復 v12.282 設計（創辦人指示）**：多數 UIUX 恢復 8cdedec 時舊 sonner `richColors` 綠色 toast 一併回來，本版找回 v12.282 統一通知設計套回現行基準——toast／modal／banner 共用宣紙墨字金線 `notice-surface`／`notice-banner`／`notice-title`，狀態只以左側色線與圖示區分（成功青瓷、警告赭石、錯誤朱砂、資訊金），陰陽雙面同一語言；AppDialog、PricingModal、PwaInstallBanner 同步套用。引擎未動。
+
 ## [12.294.0] - 2026-12-22
 ### Changed
 - **多數 UIUX 恢復 8cdedec 基準（創辦人指示）**：`src/components` 與 `src/app` 多數介面檔案恢復 v12.275 基準版，只保留明確進步——結論人話、靈獸新圖與節氣語錄、印卡單一入口、CIS 英文主導不可分行。

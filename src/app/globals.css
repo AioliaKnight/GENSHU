@@ -3358,3 +3358,60 @@ html {
 .mascot-blend { position: relative; z-index: 1; object-fit: contain; filter: drop-shadow(0 10px 18px rgba(0,0,0,0.18)); }
 .museum-selectable { border: 1px solid var(--border-subtle); color: var(--text-secondary); background: transparent; cursor: pointer; transition: border-color .2s, color .2s; }
 .museum-selectable.is-selected { border-color: var(--accent-gold); color: var(--text-main); box-shadow: 0 0 0 1px var(--accent-gold) inset; }
+
+/* Unified notices (restored v12.282): toast / modal / banner share paper, ink, gold hairline.
+   Sonner richColors mint/green retired; status shown by left line + icon only. */
+.notice-surface {
+  background-color: var(--bg-card);
+  color: var(--text-main);
+  border: 1px solid var(--border-strong);
+  border-top: 2px solid color-mix(in srgb, var(--accent-brand) 55%, var(--accent-gold));
+  border-radius: 3px;
+  box-shadow: none;
+}
+.notice-title {
+  font-family: var(--font-serif), serif;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--text-main);
+}
+.notice-banner {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-left: 2px solid color-mix(in srgb, var(--accent-brand) 60%, var(--accent-gold));
+  border-radius: 3px;
+  box-shadow: none;
+}
+[data-sonner-toast] {
+  background-color: var(--bg-card) !important;
+  color: var(--text-main) !important;
+  border: 1px solid var(--border-strong) !important;
+  border-top: 2px solid color-mix(in srgb, var(--accent-brand) 55%, var(--accent-gold)) !important;
+  border-radius: 3px !important;
+  box-shadow: none !important;
+  padding: 14px 16px !important;
+  font-family: var(--font-sans), sans-serif !important;
+  letter-spacing: 0.02em;
+}
+[data-sonner-toast][data-type="success"] { border-left: 2.5px solid var(--accent-brand) !important; }
+[data-sonner-toast][data-type="warning"] { border-left: 2.5px solid var(--accent-ochre) !important; }
+[data-sonner-toast][data-type="error"] { border-left: 2.5px solid var(--accent-cinnabar) !important; }
+[data-sonner-toast][data-type="info"] { border-left: 2.5px solid var(--accent-gold) !important; }
+[data-sonner-toast] [data-title] {
+  font-family: var(--font-serif), serif;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+[data-sonner-toast] [data-description] { color: var(--text-secondary) !important; }
+[data-sonner-toast] [data-icon] { color: var(--accent-brand) !important; }
+[data-sonner-toast][data-type="error"] [data-icon] { color: var(--accent-cinnabar) !important; }
+[data-sonner-toast][data-type="warning"] [data-icon] { color: var(--accent-ochre) !important; }
+[data-sonner-toast] [data-close-button] {
+  background-color: var(--bg-card-elevated) !important;
+  color: var(--text-muted) !important;
+  border-color: var(--border-subtle) !important;
+}
+@media print { .notice-banner { display: none !important; } }
+@media (prefers-reduced-motion: reduce) {
+  [data-sonner-toast] { animation: none !important; transition: none !important; }
+}

@@ -237,7 +237,7 @@ export function PwaInstallBanner() {
     <div className="relative z-30 space-y-2 no-print">
       {/* Live Offline Status Pill */}
       {isOffline && (
-        <div className="surface-card rounded-xl px-3.5 py-2.5 border border-[var(--accent-gold)]/55 flex items-center justify-between gap-2 text-xs">
+        <div className="notice-banner px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs">
           <div className="flex items-center gap-2 min-w-0">
             <span className="w-7 h-7 rounded-lg pill-gold flex items-center justify-center shrink-0">
               <WifiOff className="w-3.5 h-3.5" />
@@ -254,7 +254,7 @@ export function PwaInstallBanner() {
 
       {/* Live Service Worker Update Ready Bar */}
       {updateWaiting && (
-        <div className="relative z-30 antique-frame rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2.5 text-xs">
+        <div className="notice-banner relative z-30 px-3.5 py-2.5 flex items-center justify-between gap-2.5 text-xs">
           <div className="relative z-10 flex items-center gap-2.5 min-w-0">
             <BrandEmblem size={28} variant="celadon-ground" className="shrink-0" />
             <span className="font-semibold truncate">
@@ -290,7 +290,7 @@ export function PwaInstallBanner() {
 
       {/* Smart Device-Aware Install Prompt */}
       {showInstallCard && (
-        <div className="surface-card rounded-xl px-3 py-2 sm:px-3.5 sm:py-2.5 border border-[var(--accent-gold)]/40 flex items-center justify-between gap-2 min-w-0">
+        <div className="notice-banner px-3 py-2 sm:px-3.5 sm:py-2.5 flex items-center justify-between gap-2 min-w-0">
           <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1">
             <BrandEmblem size={32} variant="celadon-ground" className="shrink-0" />
             <div className="min-w-0 flex-1">

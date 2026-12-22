@@ -100,7 +100,7 @@ export function AppDialog({
               dragConstraints={{ top: 0, bottom: 440 }}
               dragElastic={{ top: 0.04, bottom: 0.25 }}
               onDragEnd={isMobileSheet ? handleDragEnd : undefined}
-              className={`pointer-events-auto relative w-full ${maxWidthClass} ${contentClassName} bg-[var(--bg-card)] text-[var(--text-main)] rounded-t-2xl sm:rounded-2xl border border-[var(--border-strong)] overflow-hidden flex flex-col focus:outline-none animate-modal-spring overscroll-contain will-change-transform`}
+              className={`notice-surface pointer-events-auto relative w-full ${maxWidthClass} ${contentClassName} overflow-hidden flex flex-col focus:outline-none animate-modal-spring overscroll-contain will-change-transform`}
             >
               {/* Signature Song Ru-Celadon to Tea-Gold Glaze Hairline */}
               <div className="header-brand-hairline w-full shrink-0" aria-hidden="true" />
@@ -127,7 +127,7 @@ export function AppDialog({
                   </div>
                 )}
                 <div className="min-w-0">
-                  <Dialog.Title className="font-serif-editorial font-bold text-[15px] sm:text-base truncate">
+                  <Dialog.Title className="notice-title text-[15px] sm:text-base truncate">
                     {title}
                   </Dialog.Title>
                   {description && (

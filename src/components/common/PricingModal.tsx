@@ -207,7 +207,7 @@ export function PricingModal({
         </div>
 
         {notice && (
-          <div className="rounded-xl px-3.5 py-2.5 text-xs bg-[var(--accent-brand-bg)] border border-[var(--accent-brand)]/35 tone-brand font-semibold">
+          <div className="notice-banner px-3.5 py-2.5 text-xs tone-brand font-medium">
             {notice}
           </div>
         )}
