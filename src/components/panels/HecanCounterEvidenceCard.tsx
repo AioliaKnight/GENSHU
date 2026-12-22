@@ -25,7 +25,7 @@ export function HecanCounterEvidenceCard({
       : "pill-cinnabar";
 
   return (
-    <section className="antique-frame rounded-[3px] p-4 sm:p-5 space-y-4">
+    <section className="antique-frame rounded-xl p-4 sm:p-5 space-y-4">
       <div className="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-[var(--border-subtle)]">
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2">
@@ -64,11 +64,11 @@ export function HecanCounterEvidenceCard({
           return (
             <div
               key={cf.label}
-              className="surface-elevated rounded-[3px] p-3 border border-[var(--border-subtle)] space-y-1"
+              className="surface-elevated rounded-xl p-3 border border-[var(--border-subtle)] space-y-1"
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="font-bold text-[var(--text-main)]">{cf.label}</span>
-                <span className={`tag-slip text-[11.5px] font-bold ${pill}`}>{cf.status}</span>
+                <span className={`tag-slip text-[11px] font-bold ${pill}`}>{cf.status}</span>
               </div>
               <p className="leading-[1.7] text-[var(--text-secondary)]">{cf.detail}</p>
             </div>
@@ -85,23 +85,23 @@ export function HecanCounterEvidenceCard({
           return (
             <div
               key={item.domain}
-              className="surface-card rounded-[3px] p-3.5 border border-[var(--border-subtle)] space-y-2"
+              className="surface-card rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-2"
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
                   {item.domain}
                 </span>
-                <span className={`tag-slip text-[11.5px] font-bold ${pill}`}>
+                <span className={`tag-slip text-[11px] font-bold ${pill}`}>
                   {item.alignment}
                 </span>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[12px]">
-                <div className="rounded-[4px] px-2.5 py-1.5 surface-elevated border border-[var(--border-subtle)]/70">
+                <div className="rounded-lg px-2.5 py-1.5 surface-elevated border border-[var(--border-subtle)]/70">
                   <span className="font-bold tone-gold">八字：</span>
                   <span className="text-[var(--text-main)]/90">{item.baziSignal}</span>
                 </div>
-                <div className="rounded-[4px] px-2.5 py-1.5 surface-elevated border border-[var(--border-subtle)]/70">
+                <div className="rounded-lg px-2.5 py-1.5 surface-elevated border border-[var(--border-subtle)]/70">
                   <span className="font-bold tone-cinnabar">紫微：</span>
                   <span className="text-[var(--text-main)]/90">{item.ziweiSignal}</span>
                 </div>
@@ -141,7 +141,7 @@ export function HecanCounterEvidenceCard({
           <span
             key={qa.rule}
             title={qa.note}
-            className={`tag-slip text-[11.5px] font-semibold ${
+            className={`tag-slip text-[11px] font-semibold ${
               qa.passed ? "pill-jade" : "pill-gold"
             }`}
           >

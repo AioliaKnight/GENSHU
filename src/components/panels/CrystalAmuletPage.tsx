@@ -11,9 +11,9 @@ const CrystalBraceletStudio = dynamic(
   () => import("./CrystalBraceletStudio").then((m) => m.CrystalBraceletStudio),
   {
     loading: () => (
-      <div className="surface-card rounded-[3px] p-6 space-y-4">
+      <div className="surface-card rounded-xl p-6 space-y-4">
         <div className="h-5 w-48 rounded skeleton-shimmer" />
-        <div className="h-64 w-full rounded-[3px] skeleton-shimmer" />
+        <div className="h-64 w-full rounded-xl skeleton-shimmer" />
       </div>
     ),
   }
@@ -42,18 +42,18 @@ export function CrystalAmuletPage({
         eyebrow="06 · FIVE-ELEMENT CRYSTAL ATELIER"
         sealLabel="卷十八・五行礦石"
         title="五行開運水晶手串工坊"
-        subtitle="依你的喜用神配礦石手串，匯出規格卡。"
+        subtitle="依本命八字喜用神客製天然礦石手串與珠數排版，匯出高解析規格卡。"
         icon={<Gem className="w-4 h-4 tone-gold" />}
         actions={
           <InfoExplainer
             compact
             label="開運要訣"
             title="五行水晶手串挑選與配戴原則"
-            summary="主石依你的喜用神，顆數依手圍排版。"
+            summary="水晶手串以你的八字喜用神作為主石能量核心，再依手圍精算顆數與對稱排版，兼具日常配戴美感與五行調候提醒。"
             details={[
               "優先選擇對應「本命喜用神」的主石（木：綠幽靈／橄欖石；火：紫水晶／紅紋石；土：黃水晶／鈦晶；金：白水晶／月光石；水：海藍寶／黑曜石）。",
               "傳統「左進右出」配戴原則：招財、人緣、事業補運系水晶通常戴於左手；避邪、排濁、防護系（如黑曜石、茶晶）多戴於右手。",
-              "可依喜用自動配珠，或自己微調；完成後下載規格卡給店家製作。",
+              "可點擊下方「依八字喜用一鍵配珠」或自由微調每顆礦石與隔珠，完成後直接下載高解析規格卡供實體訂製參考。",
             ]}
           />
         }

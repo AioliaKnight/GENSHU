@@ -48,7 +48,7 @@ export function CompatAndTimingPanel({
   return (
     <div className="space-y-5">
       {/* Focused 2-Tab Switcher: Luopan × Qimen Nine-Palace Studio */}
-      <div className="inline-flex flex-wrap p-1 rounded-[4px] segmented-track gap-1 w-full sm:w-auto">
+      <div className="inline-flex flex-wrap p-1 rounded-lg segmented-track gap-1 w-full sm:w-auto">
         <button
           type="button"
           onClick={() => setToolsSubTab("luopan")}
@@ -78,7 +78,7 @@ export function CompatAndTimingPanel({
       {toolsSubTab === "luopan" ? (
         <div className="space-y-4 animate-tab-enter">
           {fengShui && (
-            <section className="relative antique-frame archival-corner-frame rounded-[3px] p-4 sm:p-6 space-y-4 overflow-hidden">
+            <section className="relative antique-frame archival-corner-frame rounded-xl p-4 sm:p-6 space-y-4 overflow-hidden">
               <div className="song-hero-glaze" aria-hidden="true" />
               <CelestialArchivalBackdrop align="right" motif="sumi" />
               <div
@@ -94,7 +94,7 @@ export function CompatAndTimingPanel({
                     二十四山玄空飛星羅盤 × 九運方位
                   </h2>
                 </div>
-                <span className="text-[11.5px] font-mono text-[var(--text-muted)]">
+                <span className="text-[11px] font-mono text-[var(--text-muted)]">
                   {fengShui.kuaName} · 旺 {fengShui.annualHighlights.topProsperityDir.split("（")[0]}
                 </span>
               </div>
@@ -109,7 +109,7 @@ export function CompatAndTimingPanel({
           )}
 
           {/* Quiet Collapsible Birth-Hour Qimen Reference Strip with Quick Link to Full 9-Palace Workbench */}
-          <details className="surface-card rounded-[3px] px-4 py-3 text-xs group">
+          <details className="surface-card rounded-xl px-4 py-3 text-xs group">
             <summary className="cursor-pointer list-none flex items-center justify-between gap-2 font-semibold text-[var(--text-muted)] hover:text-[var(--text-main)]">
               <span className="flex items-center gap-2 min-w-0">
                 <Compass className="w-3.5 h-3.5 tone-gold shrink-0" />
@@ -127,7 +127,7 @@ export function CompatAndTimingPanel({
               <button
                 type="button"
                 onClick={() => setToolsSubTab("qimen_studio")}
-                className="px-3 py-1.5 rounded-md btn-secondary text-[11.5px] font-semibold cursor-pointer"
+                className="px-3 py-1.5 rounded-md btn-secondary text-[11px] font-semibold cursor-pointer"
               >
                 開啟完整奇門遁甲九宮占決盤（主客生剋・擊刑門迫・81剋應）→
               </button>

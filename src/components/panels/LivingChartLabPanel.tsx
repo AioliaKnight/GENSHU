@@ -648,20 +648,20 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
 
       {activeTab === "pulse" && (
         <div className="space-y-4">
-          <div className="rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+          <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
             <div className="space-y-0.5">
-              <div className="font-mono text-[11.5px] font-bold text-[var(--accent-brand)]">
-                02 · 每日驗證與回顧
+              <div className="font-mono text-[11px] font-bold text-[var(--accent-brand)]">
+                02 · 每日驗證與對帳
               </div>
               <p className="text-[11.5px] text-[var(--text-muted)]">
-                每天 15 秒記錄體感，累積 28 天節氣能量牆，月底回顧預測誤差。
+                每天 15 秒記錄真實體感，即時累積 28 天節氣能量牆與月度預測誤差對帳。
               </p>
             </div>
-            <div className="flex flex-wrap items-center gap-1 p-1 rounded-[3px] segmented-track">
+            <div className="flex flex-wrap items-center gap-1 p-1 rounded-xl segmented-track">
               {[
                 { id: "daily" as const, label: todayPulseDone ? "今日打卡（已完成）" : "今日 15 秒打卡" },
                 { id: "solar" as const, label: "28 天節氣牆" },
-                { id: "ledger" as const, label: "月度預測回顧" },
+                { id: "ledger" as const, label: "月度預測對帳" },
                 { id: "all" as const, label: "全部檢視" },
               ].map((t) => {
                 const active = pulseSubTab === t.id;
@@ -670,7 +670,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
                     key={t.id}
                     type="button"
                     onClick={() => setPulseSubTab(t.id)}
-                    className={`rounded-[4px] px-3 py-1 text-xs font-semibold transition-colors cursor-pointer ${
+                    className={`rounded-lg px-3 py-1 text-xs font-semibold transition-colors cursor-pointer ${
                       active
                         ? "btn-imperial"
                         : "text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card)]"
@@ -707,16 +707,16 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
 
       {activeTab === "checkup" && (
         <div className="space-y-4">
-          <div className="rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+          <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
             <div className="space-y-0.5">
-              <div className="font-mono text-[11.5px] font-bold text-[var(--accent-brand)]">
+              <div className="font-mono text-[11px] font-bold text-[var(--accent-brand)]">
                 03 · 準度校準與結構診斷
               </div>
               <p className="text-[11.5px] text-[var(--text-muted)]">
                 透過情境問答與本命檢核，讓活盤更貼近你的真實狀態。
               </p>
             </div>
-            <div className="flex flex-wrap items-center gap-1 p-1 rounded-[3px] segmented-track">
+            <div className="flex flex-wrap items-center gap-1 p-1 rounded-xl segmented-track">
               {[
                 { id: "psych" as const, label: `心理選擇題 (${psychSuiteEval.irt.answeredTotal}/${psychSuiteEval.irt.totalQuestions})` },
                 { id: "structure" as const, label: "生時 × 五行紫微" },
@@ -729,7 +729,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
                     key={t.id}
                     type="button"
                     onClick={() => setCheckupSubTab(t.id)}
-                    className={`rounded-[4px] px-3 py-1 text-xs font-semibold transition-colors cursor-pointer ${
+                    className={`rounded-lg px-3 py-1 text-xs font-semibold transition-colors cursor-pointer ${
                       active
                         ? "btn-imperial"
                         : "text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card)]"
@@ -796,16 +796,16 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
 
       {activeTab === "radar" && (
         <div className="space-y-4">
-          <div className="rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+          <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
             <div className="space-y-0.5">
-              <div className="font-mono text-[11.5px] font-bold text-[var(--accent-brand)]">
+              <div className="font-mono text-[11px] font-bold text-[var(--accent-brand)]">
                 01 · 未來預測與活盤核心
               </div>
               <p className="text-[11.5px] text-[var(--text-muted)]">
                 單鍵切換 30 天 3D 預測曲線、命理本體活盤與 6D 雷達、風險護欄或決策沙盤。
               </p>
             </div>
-            <div className="flex flex-wrap items-center gap-1 p-1 rounded-[3px] segmented-track">
+            <div className="flex flex-wrap items-center gap-1 p-1 rounded-xl segmented-track">
               {[
                 { id: "forecast" as const, label: "30 天 3D 預測" },
                 { id: "overview" as const, label: "命理活盤與 6D 稜柱" },
@@ -818,7 +818,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
                     key={viewOpt.id}
                     type="button"
                     onClick={() => setRadarSubView(viewOpt.id)}
-                    className={`rounded-[4px] px-3 py-1 text-xs font-semibold transition-colors cursor-pointer ${
+                    className={`rounded-lg px-3 py-1 text-xs font-semibold transition-colors cursor-pointer ${
                       active
                         ? "btn-imperial"
                         : "text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card)]"
@@ -846,10 +846,10 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
               <MetaphysicalLivingCoreCard core={metaphysicalCore} />
               <div className="space-y-6">
       {/* Section 1: 6D Unified Vector & Dual Radar */}
-      <section id="lab-mod-radar-6d" className="scroll-mt-24 antique-frame rounded-[3px] p-5 sm:p-6 space-y-5">
+      <section id="lab-mod-radar-6d" className="scroll-mt-24 antique-frame rounded-2xl p-5 sm:p-6 space-y-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <p className="text-[11.5px] tracking-[0.14em] uppercase text-[var(--accent-brand)] font-semibold">
+            <p className="text-[11px] tracking-[0.14em] uppercase text-[var(--accent-brand)] font-semibold">
               01 · 六大特質雷達對比
             </p>
             <h2 className="text-lg sm:text-xl font-serif font-bold text-[var(--text-main)] mt-0.5">
@@ -857,10 +857,10 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
             </h2>
           </div>
           <div className="flex flex-wrap gap-2 text-xs">
-            <span className="rounded-[4px] border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] px-2.5 py-1">
+            <span className="rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] px-2.5 py-1">
               跨脈共識 <strong className="text-[var(--accent-brand)]">{prior.consensusScore}</strong>
             </span>
-            <span className="rounded-[4px] border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] px-2.5 py-1">
+            <span className="rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] px-2.5 py-1">
               內在張力 <strong className="text-[var(--accent-gold)]">{prior.innerTensionIndex}</strong>
             </span>
           </div>
@@ -911,13 +911,13 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
               })}
             </div>
 
-            <div className="rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4 space-y-3">
+            <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <div className="text-sm font-bold text-[var(--text-main)]">
                     {activeAxisMeta.label}（{activeAxisMeta.enLabel}）
                   </div>
-                  <div className="text-[11.5px] text-[var(--text-muted)]">
+                  <div className="text-[11px] text-[var(--text-muted)]">
                     {activeAxisMeta.oceanLink} · 古典對應：{activeAxisMeta.classicalAnchor}
                   </div>
                 </div>
@@ -928,7 +928,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
                       {activePostAxis.posteriorMean}
                     </strong>
                   </div>
-                  <div className="text-[11.5px] text-[var(--accent-gold)]">
+                  <div className="text-[11px] text-[var(--accent-gold)]">
                     天性／後天落差 Δ = {activePostAxis.natureNurtureDelta >= 0 ? "+" : ""}
                     {activePostAxis.natureNurtureDelta}
                   </div>
@@ -945,9 +945,9 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
                   return (
                     <div
                       key={sysId}
-                      className="rounded-[4px] border border-[var(--border-subtle)] bg-[var(--bg-card)] px-2.5 py-2"
+                      className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] px-2.5 py-2"
                     >
-                      <div className="flex items-center justify-between text-[11.5px]">
+                      <div className="flex items-center justify-between text-[11px]">
                         <span className="font-medium text-[var(--text-main)]">
                           {SUBSYSTEM_LABELS[sysId].name}
                         </span>
@@ -969,10 +969,10 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
       </section>
 
       {/* Section 2: Prior-Initialized IRT/CAT Adaptive Testing + Manual Sliders + ECR-R Attachment */}
-      <section id="lab-mod-cat-ecrr" className="scroll-mt-24 antique-frame rounded-[3px] p-5 sm:p-6 space-y-5">
+      <section id="lab-mod-cat-ecrr" className="scroll-mt-24 antique-frame rounded-2xl p-5 sm:p-6 space-y-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <p className="text-[11.5px] tracking-[0.14em] uppercase text-[var(--accent-brand)] font-semibold">
+            <p className="text-[11px] tracking-[0.14em] uppercase text-[var(--accent-brand)] font-semibold">
               02 · 精選特質測評與關係安全感
             </p>
             <h2 className="text-lg font-serif font-bold text-[var(--text-main)] mt-0.5 flex items-center gap-2">
@@ -992,7 +992,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
         </div>
 
         {true ? (
-          <div className="rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4 sm:p-5 space-y-4">
+          <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4 sm:p-5 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
               <span className="text-[var(--text-muted)]">
                 作答進度 <strong className="text-[var(--text-main)]">{catSession.totalAnswered} / {catSession.maxItems}</strong> 題 · 推估精準度誤差 <strong className="text-[var(--accent-brand)]">{catSession.meanSe}</strong>
@@ -1001,7 +1001,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
                 <button
                   type="button"
                   onClick={() => setCatResponses([])}
-                  className="text-[11.5px] text-[var(--text-muted)] hover:text-[var(--accent-brand)] underline"
+                  className="text-[11px] text-[var(--text-muted)] hover:text-[var(--accent-brand)] underline"
                 >
                   重新開始測評
                 </button>
@@ -1016,7 +1016,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
             </div>
 
             {catSession.isComplete || !catSession.nextItem ? (
-              <div className="rounded-[3px] border border-[var(--accent-brand)]/30 bg-[var(--accent-brand)]/10 p-4 flex items-start gap-3">
+              <div className="rounded-xl border border-[var(--accent-brand)]/30 bg-[var(--accent-brand)]/10 p-4 flex items-start gap-3">
                 <CheckCircle2 className="w-5 h-5 text-[var(--accent-brand)] shrink-0 mt-0.5" />
                 <div className="space-y-1 text-xs">
                   <div className="font-bold text-[var(--text-main)]">
@@ -1029,7 +1029,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
               </div>
             ) : (
               <div className="space-y-3">
-                <div className="flex flex-wrap items-center gap-2 text-[11.5px]">
+                <div className="flex flex-wrap items-center gap-2 text-[11px]">
                   <span className="rounded-full bg-[var(--accent-brand)]/15 text-[var(--accent-brand)] px-2.5 py-0.5 font-semibold">
                     鎖定維度：{BEHAVIOR_AXES.find((a) => a.id === catSession.nextItem!.axis)?.label}
                   </span>
@@ -1046,7 +1046,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
                       key={opt.val}
                       type="button"
                       onClick={() => handleAnswerCat(opt.val)}
-                      className="rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card)] hover:border-[var(--accent-brand)] hover:bg-[var(--accent-brand)]/10 px-2 py-2.5 text-center transition-colors"
+                      className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card)] hover:border-[var(--accent-brand)] hover:bg-[var(--accent-brand)]/10 px-2 py-2.5 text-center transition-colors"
                     >
                       <div className="text-sm font-mono font-bold text-[var(--accent-brand)]">{opt.val}</div>
                       <div className="text-[11.5px] text-[var(--text-muted)] mt-0.5">{opt.label}</div>
@@ -1059,7 +1059,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
         ) : null}
 
         {/* ECR-R 6-Item Attachment Mini-Battery */}
-        <div className="rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4 space-y-3">
+        <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="text-sm font-bold text-[var(--text-main)] flex items-center gap-2">
               <HeartHandshake className="w-4 h-4 text-[var(--accent-gold)]" />
@@ -1075,7 +1075,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
             {ECR_R_MINI_ITEMS.map((item) => (
               <div
                 key={item.id}
-                className="rounded-[4px] border border-[var(--border-subtle)] bg-[var(--bg-card)] p-3 space-y-2"
+                className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] p-3 space-y-2"
               >
                 <p className="text-xs text-[var(--text-main)] leading-relaxed">{item.prompt}</p>
                 <div className="flex items-center gap-1.5">
@@ -1084,7 +1084,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
                       key={n}
                       type="button"
                       onClick={() => setAttachmentAnswers((prev) => ({ ...prev, [item.id]: n }))}
-                      className={`flex-1 rounded-md py-1 text-[11.5px] font-mono border transition-colors ${
+                      className={`flex-1 rounded-md py-1 text-[11px] font-mono border transition-colors ${
                         attachmentAnswers[item.id] === n
                           ? "border-[var(--accent-brand)] bg-[var(--accent-brand)] text-white font-bold"
                           : "border-[var(--border-strong)] bg-[var(--bg-card-elevated)] text-[var(--text-muted)]"
@@ -1098,7 +1098,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
             ))}
           </div>
           {attachmentResult && (
-            <div className="rounded-[4px] border border-[var(--accent-gold)]/30 bg-[var(--accent-gold)]/10 p-3 text-xs space-y-1">
+            <div className="rounded-lg border border-[var(--accent-gold)]/30 bg-[var(--accent-gold)]/10 p-3 text-xs space-y-1">
               <div className="font-semibold text-[var(--text-main)]">
                 依附焦慮 {attachmentResult.anxietyScore} · 依附逃避 {attachmentResult.avoidanceScore} —{" "}
                 {attachmentResult.styleLabel}
@@ -1120,9 +1120,9 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
       <div className="space-y-6">
       {/* Section 3: Append-Only Milestone Log + Softmax System Weights */}
       <section id="lab-mod-cosinor" className="scroll-mt-24 grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div className="lg:col-span-7 antique-frame rounded-[3px] p-5 sm:p-6 space-y-4">
+        <div className="lg:col-span-7 antique-frame rounded-2xl p-5 sm:p-6 space-y-4">
           <div>
-            <p className="text-[11.5px] tracking-[0.14em] uppercase text-[var(--accent-brand)] font-semibold">
+            <p className="text-[11px] tracking-[0.14em] uppercase text-[var(--accent-brand)] font-semibold">
               03 · 人生重大里程碑
             </p>
             <h2 className="text-lg font-serif font-bold text-[var(--text-main)] mt-0.5 flex items-center gap-2">
@@ -1139,20 +1139,20 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
               value={draftYear}
               onChange={(e) => setDraftYear(Number(e.target.value))}
               aria-label="事件年份"
-              className="sm:col-span-3 rounded-[4px] border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] px-3 py-2 text-xs text-[var(--text-main)]"
+              className="sm:col-span-3 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] px-3 py-2 text-xs text-[var(--text-main)]"
             />
             <input
               type="text"
               value={draftTitle}
               onChange={(e) => setDraftTitle(e.target.value)}
               placeholder="例如：轉換跑道、創業啟動、重大合作..."
-              className="sm:col-span-9 rounded-[4px] border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] px-3 py-2 text-xs text-[var(--text-main)]"
+              className="sm:col-span-9 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] px-3 py-2 text-xs text-[var(--text-main)]"
             />
             <select
               value={draftDomain}
               onChange={(e) => setDraftDomain(e.target.value as MilestoneResonanceEvent["domain"])}
               aria-label="事件領域"
-              className="sm:col-span-4 rounded-[4px] border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] px-3 py-2 text-xs text-[var(--text-main)]"
+              className="sm:col-span-4 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] px-3 py-2 text-xs text-[var(--text-main)]"
             >
               {Object.entries(DOMAIN_LABELS).map(([k, lbl]) => (
                 <option key={k} value={k}>
@@ -1166,7 +1166,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
                 setDraftValence(Number(e.target.value) as MilestoneResonanceEvent["valence"])
               }
               aria-label="事件順逆強度"
-              className="sm:col-span-4 rounded-[4px] border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] px-3 py-2 text-xs text-[var(--text-main)]"
+              className="sm:col-span-4 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] px-3 py-2 text-xs text-[var(--text-main)]"
             >
               {VALENCE_OPTIONS.map((opt) => (
                 <option key={opt.value} value={opt.value}>
@@ -1180,7 +1180,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
                 setDraftIntensity(Number(e.target.value) as MilestoneResonanceEvent["intensity"])
               }
               aria-label="影響權重"
-              className="sm:col-span-2 rounded-[4px] border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] px-2 py-2 text-xs text-[var(--text-main)]"
+              className="sm:col-span-2 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] px-2 py-2 text-xs text-[var(--text-main)]"
             >
               {[1, 2, 3, 4, 5].map((n) => (
                 <option key={n} value={n}>
@@ -1190,7 +1190,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
             </select>
             <button
               type="submit"
-              className="sm:col-span-2 inline-flex items-center justify-center gap-1 rounded-[4px] bg-[var(--accent-brand)] px-3 py-2 text-xs font-semibold text-white hover:opacity-90"
+              className="sm:col-span-2 inline-flex items-center justify-center gap-1 rounded-lg bg-[var(--accent-brand)] px-3 py-2 text-xs font-semibold text-white hover:opacity-90"
             >
               <Plus className="w-3.5 h-3.5" />
               記錄
@@ -1198,20 +1198,20 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
           </form>
 
           {events.length === 0 ? (
-            <div className="rounded-[3px] border border-dashed border-[var(--border-strong)] px-4 py-5 text-center text-xs text-[var(--text-muted)]">
-              還沒有里程碑；新增 1–3 筆重要年份事件後，會對照你的大運節奏。
+            <div className="rounded-xl border border-dashed border-[var(--border-strong)] px-4 py-5 text-center text-xs text-[var(--text-muted)]">
+              尚未記錄人生里程碑；新增 1–3 筆重要年份事件後，系統將自動為你對齊大運節奏。
             </div>
           ) : (
             <div className="space-y-2 lg:max-h-56 lg:overflow-y-auto lg:pr-1">
               {events.map((ev) => (
                 <div
                   key={ev.id}
-                  className="flex items-center justify-between gap-3 rounded-[4px] border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] px-3 py-2 text-xs"
+                  className="flex items-center justify-between gap-3 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] px-3 py-2 text-xs"
                 >
                   <div className="min-w-0">
                     <span className="font-mono font-bold text-[var(--accent-brand)] mr-2">{ev.year}</span>
                     <span className="font-medium text-[var(--text-main)]">{ev.title}</span>
-                    <span className="ml-2 text-[11.5px] text-[var(--text-muted)]">
+                    <span className="ml-2 text-[11px] text-[var(--text-muted)]">
                       {DOMAIN_LABELS[ev.domain]} · {ev.valence > 0 ? `+${ev.valence}` : ev.valence}
                     </span>
                   </div>
@@ -1219,7 +1219,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
                     type="button"
                     onClick={() => setEvents((prev) => prev.filter((x) => x.id !== ev.id))}
                     aria-label={`刪除 ${ev.title}`}
-                    className="text-[var(--text-muted)] hover:text-[var(--accent-cinnabar)] p-1"
+                    className="text-[var(--text-muted)] hover:text-red-500 p-1"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
@@ -1229,9 +1229,9 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
           )}
         </div>
 
-        <div className="lg:col-span-5 antique-frame rounded-[3px] p-5 sm:p-6 space-y-4">
+        <div className="lg:col-span-5 antique-frame rounded-2xl p-5 sm:p-6 space-y-4">
           <div>
-            <p className="text-[11.5px] tracking-[0.14em] uppercase text-[var(--accent-brand)] font-semibold">
+            <p className="text-[11px] tracking-[0.14em] uppercase text-[var(--accent-brand)] font-semibold">
               04 · 個人化十脈參考權重
             </p>
             <h2 className="text-lg font-serif font-bold text-[var(--text-main)] mt-0.5 flex items-center gap-2">
@@ -1244,7 +1244,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
             {living.systemWeights.map((sw, idx) => (
               <div
                 key={sw.system}
-                className="rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] px-3.5 py-2.5"
+                className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] px-3.5 py-2.5"
               >
                 <div className="flex items-center justify-between text-xs">
                   <div className="flex items-center gap-2">
@@ -1258,7 +1258,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
                       {idx + 1}
                     </span>
                     <span className="font-semibold text-[var(--text-main)]">{sw.name}</span>
-                    <span className="text-[11.5px] text-[var(--text-muted)]">{sw.tag}</span>
+                    <span className="text-[11px] text-[var(--text-muted)]">{sw.tag}</span>
                   </div>
                   <span className="font-mono text-[var(--accent-brand)] font-semibold">
                     {(sw.adaptedWeight * 100).toFixed(1)}%
@@ -1282,10 +1282,10 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
       </section>
 
       {/* Section 4: Cosinor Chronobiology Rhythm + Formal SCM Counterfactual & Refutation Sandbox */}
-      <section id="lab-mod-scm" className="scroll-mt-24 antique-frame rounded-[3px] p-5 sm:p-6 space-y-5">
+      <section id="lab-mod-scm" className="scroll-mt-24 antique-frame rounded-2xl p-5 sm:p-6 space-y-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <p className="text-[11.5px] tracking-[0.14em] uppercase text-[var(--accent-brand)] font-semibold">
+            <p className="text-[11px] tracking-[0.14em] uppercase text-[var(--accent-brand)] font-semibold">
               05 · 七日精力曲線與決定前模擬
             </p>
             <h2 className="text-lg font-serif font-bold text-[var(--text-main)] mt-0.5 flex items-center gap-2">
@@ -1312,7 +1312,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
         </div>
 
         {/* Cosinor Rhythm Fitter */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4">
           <div className="lg:col-span-6 space-y-3">
             <div className="flex items-center justify-between text-xs">
               <span className="font-bold text-[var(--text-main)] flex items-center gap-1.5">
@@ -1323,7 +1323,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
                 <button
                   type="button"
                   onClick={handleLoadSampleCosinor}
-                  className="text-[11.5px] text-[var(--accent-brand)] hover:underline"
+                  className="text-[11px] text-[var(--accent-brand)] hover:underline"
                 >
                   載入 5 日示範波形
                 </button>
@@ -1334,7 +1334,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
                 value={checkinDay}
                 onChange={(e) => setCheckinDay(Number(e.target.value))}
                 aria-label="週期第幾天"
-                className="rounded-[4px] border border-[var(--border-strong)] bg-[var(--bg-card)] px-2.5 py-1.5 text-xs text-[var(--text-main)]"
+                className="rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card)] px-2.5 py-1.5 text-xs text-[var(--text-main)]"
               >
                 {[1, 2, 3, 4, 5, 6, 7].map((d) => (
                   <option key={d} value={d}>
@@ -1349,11 +1349,11 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
                 value={checkinVal}
                 onChange={(e) => setCheckinVal(Number(e.target.value))}
                 aria-label="精力分數"
-                className="w-20 rounded-[4px] border border-[var(--border-strong)] bg-[var(--bg-card)] px-2.5 py-1.5 text-xs text-[var(--text-main)] font-mono"
+                className="w-20 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card)] px-2.5 py-1.5 text-xs text-[var(--text-main)] font-mono"
               />
               <button
                 type="submit"
-                className="inline-flex items-center gap-1 rounded-[4px] bg-[var(--accent-brand)] px-3 py-1.5 text-xs font-semibold text-white"
+                className="inline-flex items-center gap-1 rounded-lg bg-[var(--accent-brand)] px-3 py-1.5 text-xs font-semibold text-white"
               >
                 <Plus className="w-3.5 h-3.5" />
                 打卡
@@ -1362,7 +1362,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
                 <button
                   type="button"
                   onClick={() => setEnergyCheckins([])}
-                  className="text-[11.5px] text-[var(--text-muted)] hover:text-[var(--accent-cinnabar)] ml-auto"
+                  className="text-[11px] text-[var(--text-muted)] hover:text-red-500 ml-auto"
                 >
                   清空 ({energyCheckins.length})
                 </button>
@@ -1371,8 +1371,8 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
             <p className="text-xs text-[var(--text-muted)] leading-relaxed">{cosinor.summary}</p>
             {cosinor.status !== "fitted" && (
               <div className="space-y-1.5">
-                <div className="flex justify-between text-[11.5px] text-[var(--text-muted)]">
-                  <span>現在的精力狀態</span>
+                <div className="flex justify-between text-[11px] text-[var(--text-muted)]">
+                  <span>快速選擇當下精力狀態（免滑桿）</span>
                   <span className="font-mono font-bold text-[var(--accent-brand)]">{microEnergy} / 100</span>
                 </div>
                 <div className="grid grid-cols-5 gap-1.5">
@@ -1387,7 +1387,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
                       key={opt.val}
                       type="button"
                       onClick={() => setMicroEnergy(opt.val)}
-                      className={`rounded-[4px] border py-1.5 text-[11.5px] font-semibold transition-colors cursor-pointer ${
+                      className={`rounded-lg border py-1.5 text-[11px] font-semibold transition-colors cursor-pointer ${
                         Math.abs(microEnergy - opt.val) <= 8
                           ? "border-[var(--accent-brand)] bg-[var(--accent-brand)] text-white"
                           : "border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] hover:border-[var(--accent-brand)]"
@@ -1409,8 +1409,8 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
 
         {/* SCM KPI Cards: Posture, ATE Uplift, Refutation Sensitivity */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4">
-            <div className="text-[11.5px] text-[var(--text-muted)]">當下行動節奏</div>
+          <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4">
+            <div className="text-[11px] text-[var(--text-muted)]">當下行動節奏</div>
             <div className="text-xl font-serif font-bold text-[var(--accent-brand)] mt-1">
               {scmReport.posture}
             </div>
@@ -1419,8 +1419,8 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
             </div>
           </div>
 
-          <div className="rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4">
-            <div className="text-[11.5px] text-[var(--text-muted)]">設好界線後的順流幅度</div>
+          <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4">
+            <div className="text-[11px] text-[var(--text-muted)]">設好界線後的順流幅度</div>
             <div className="text-xl font-mono font-bold text-[var(--accent-brand)] mt-1">
               +{scmReport.ateWithGuardrail} 分
             </div>
@@ -1430,8 +1430,8 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
             </div>
           </div>
 
-          <div className="rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4">
-            <div className="text-[11.5px] text-[var(--text-muted)] flex items-center gap-1">
+          <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4">
+            <div className="text-[11px] text-[var(--text-muted)] flex items-center gap-1">
               <ShieldAlert className="w-3.5 h-3.5 text-[var(--accent-gold)]" />
               變數翻轉警戒線
             </div>
@@ -1442,14 +1442,14 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
           </div>
         </div>
 
-        <div className="rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4 space-y-2.5 text-xs">
+        <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4 space-y-2.5 text-xs">
           <div className="font-bold text-[var(--text-main)] flex items-center gap-1.5">
             <Sparkles className="w-3.5 h-3.5 text-[var(--accent-gold)]" />
             盲點提醒與保護護欄（{scmReport.scenarioTitle} · 盲點風險 {scmReport.blindSpotRiskPct}%）
           </div>
           <p className="text-[var(--text-muted)] leading-relaxed">{scmReport.refutationSummary}</p>
           <p className="text-[var(--text-main)] leading-relaxed">{scmReport.primaryBlindSpot}</p>
-          <div className="rounded-[4px] bg-[var(--accent-brand)]/10 border border-[var(--accent-brand)]/25 px-3 py-2 text-[var(--text-main)]">
+          <div className="rounded-lg bg-[var(--accent-brand)]/10 border border-[var(--accent-brand)]/25 px-3 py-2 text-[var(--text-main)]">
             {scmReport.cbtReframePrompt}
           </div>
           <ul className="space-y-1 text-[var(--text-muted)] list-disc pl-5 pt-1">
