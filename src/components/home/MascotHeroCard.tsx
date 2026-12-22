@@ -70,7 +70,7 @@ export function MascotHeroCard({
                 ? seasonal.entry.name
                 : seasonal.daysUntil > 0
                   ? `${seasonal.daysUntil} 天後 · ${seasonal.entry.name}`
-                  : `昨天是${seasonal.entry.name}`}
+                  : `${seasonal.entry.name}後第 ${-seasonal.daysUntil} 天${seasonal.nextName ? ` · ${seasonal.nextName}還有 ${seasonal.nextDays} 天` : ""}`}
               {" · "}{seasonal.dateLabel}
             </p>
           ) : null}

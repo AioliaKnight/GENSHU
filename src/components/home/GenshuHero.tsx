@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
-import { currentSolarTerm } from "@/lib/seasonalGreetings";
+import { currentSolarTerm, resolveSeasonalGreeting } from "@/lib/seasonalGreetings";
 
 /**
  * 首頁 HERO：三獸同框成熟進化立繪，不分靈獸切換。
@@ -69,7 +69,15 @@ export function GenshuHero() {
 
   useEffect(() => {
     setVariant(pickVariant());
-    setTermName(currentSolarTerm()?.name ?? "");
+    // 潑墨節氣字只在節氣當日顯示；區間中顯示下個節氣倒數，與下方文案一致。
+    const seasonal = resolveSeasonalGreeting(new Date());
+    setTermName(
+      seasonal && seasonal.daysUntil === 0 && seasonal.entry.kind === "solarTerm"
+        ? seasonal.entry.name
+        : seasonal?.nextName && seasonal.nextDays
+          ? `${seasonal.nextName}還有 ${seasonal.nextDays} 天`
+          : "",
+    );
   }, []);
 
   const tone = variant?.tone ?? "light";

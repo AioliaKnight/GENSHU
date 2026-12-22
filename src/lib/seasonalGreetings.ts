@@ -91,9 +91,12 @@ export const SOLAR_TERM_GREETINGS = SOLAR_TERM_ROWS.map(toEntry("solarTerm"));
 
 export interface SeasonalGreetingResult {
   entry: SeasonalGreetingEntry;
-  /** 0 = 當天，1-3 = 幾天後到來，-1 = 昨天剛過（節氣前後顯示） */
+  /** 0 = 當天，>0 = 幾天後到來，<0 = 節氣區間中（距上個節氣天數取負） */
   daysUntil: number;
   dateLabel: string;
+  /** 下一個節氣（區間顯示倒數用） */
+  nextName?: string;
+  nextDays?: number;
 }
 
 function entryFromRow(kind: SeasonalKind, name: string, el: FiveElement, q: string, tip: string): SeasonalGreetingEntry {
@@ -186,13 +189,20 @@ export function resolveSeasonalGreeting(input: Date = new Date()): SeasonalGreet
   candidates.sort((a, b) => a.daysUntil - b.daysUntil);
   if (candidates[0]) return candidates[0];
 
-  // 昨天剛過的節氣（前後顯示，餘韻一天）
+  // 節氣區間：上個節氣已過、未到下一個。顯示當前區間＋下個節氣倒數，
+  // 不再把昨天／上個節氣當「今天」顯示（2026-12-23 Lee 真機指正）。
   const prevJie = lunar.getPrevJieQi(false);
   const prevSolar = prevJie.getSolar();
   const prevDate = new Date(prevSolar.getYear(), prevSolar.getMonth() - 1, prevSolar.getDay());
-  if (daysBetween(prevDate, now) === 1) {
-    const prevEntry = SOLAR_TERM_GREETINGS.find((e) => e.name === toTraditionalDaoistText(prevJie.getName()));
-    if (prevEntry) return { entry: prevEntry, daysUntil: -1, dateLabel: `${prevDate.getMonth() + 1} 月 ${prevDate.getDate()} 日` };
+  const prevEntry = SOLAR_TERM_GREETINGS.find((e) => e.name === toTraditionalDaoistText(prevJie.getName()));
+  if (prevEntry) {
+    return {
+      entry: prevEntry,
+      daysUntil: -daysBetween(prevDate, now),
+      dateLabel: label,
+      nextName: jieEntry?.name,
+      nextDays: jieDays,
+    };
   }
   return null;
 }

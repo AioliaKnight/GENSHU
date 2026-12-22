@@ -22,6 +22,7 @@ import {
   type MascotVisitContext,
   type MascotWeatherMood,
 } from "./mascot/mascotImmersiveQuoteBank";
+import { pickHomeCompanionQuote } from "./mascot/homeCompanionQuoteBank";
 
 /**
  * 靈獸問候敘事庫：依日主、喜用、流日、節氣、時段與靈獸性格組句。
@@ -237,12 +238,12 @@ export function composeMascotGreeting(input: MascotGreetingInput): MascotGreetin
 
   const paragraphs: string[] = [];
   const personal = personalLine(input, seed);
-  if (seasonal) {
+  if (seasonal && seasonal.daysUntil >= 0) {
     if (seasonal.daysUntil !== 0) {
       paragraphs.push(
         seasonal.daysUntil > 0
           ? `再過 ${seasonal.daysUntil} 天就是${seasonal.entry.name}了，先把日子過穩，節日自然有味道。`
-          : `昨天是${seasonal.entry.name}，餘韻還在，今天慢慢收心。`,
+          : `${seasonal.entry.name}已過，現在走在往${seasonal.nextName ?? "下一個節氣"}的路上${seasonal.nextDays ? `，還有 ${seasonal.nextDays} 天` : ""}。順著節氣慢慢過，不用急。`,
       );
     }
     paragraphs.push(opener);
@@ -252,6 +253,11 @@ export function composeMascotGreeting(input: MascotGreetingInput): MascotGreetin
   }
 
   if (personal) paragraphs.push(personal);
+  if (seasonal && seasonal.daysUntil < 0) {
+    paragraphs.push(
+      `${seasonal.entry.name}已過，往${seasonal.nextName ?? "下一個節氣"}還有 ${seasonal.nextDays ?? ""} 天。順著節氣慢慢過。`,
+    );
+  }
   const taipeiDate = taipeiToday(now);
   const scenario = input.scenario ?? WEEKDAY_SCENARIO[taipeiDate.getDay()];
   // 首頁卡片只留一段生活情境：指定情境優先，否則情境／季節／日常三池輪替，維持減法。
@@ -265,14 +271,17 @@ export function composeMascotGreeting(input: MascotGreetingInput): MascotGreetin
     paragraphs.push(pickVisitQuote(input.visitContext, input.mascotId, seed + 83));
   } else if (input.scenario) {
     paragraphs.push(pickScenarioQuote(scenario, input.mascotId, seed + 31));
-  } else if (seed % 4 === 0) {
+  } else if (seed % 6 === 0) {
     paragraphs.push(pickSeasonQuote(taipeiDate.getMonth() + 1, input.mascotId, seed + 47));
-  } else if (seed % 4 === 1) {
+  } else if (seed % 6 === 1) {
     paragraphs.push(pickScenarioQuote(scenario, input.mascotId, seed + 31));
-  } else if (seed % 4 === 2) {
+  } else if (seed % 6 === 2) {
     paragraphs.push(pickSlotSceneQuote(slot, input.mascotId, seed + 61));
-  } else {
+  } else if (seed % 6 === 3) {
     paragraphs.push(pick(DAILY_SCENES[input.mascotId], seed + 59));
+  } else {
+    // 首頁陪伴專庫：時段／關係／生活／節氣／身體／收尾六類確定性輪替。
+    paragraphs.push(pickHomeCompanionQuote({ mascotId: input.mascotId, slot, seed: seed + 97 }));
   }
   return { headline, paragraphs };
 }
