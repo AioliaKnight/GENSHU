@@ -14,7 +14,7 @@ import {
   SiteMasthead,
 } from "@/components/layout/SiteMasthead";
 import { LEGAL_META } from "@/lib/legal";
-import { STORAGE_KEYS } from "@/lib/storage";
+import { STORAGE_KEYS, applySavedTheme } from "@/lib/storage";
 
 export type LegalPageKey = "privacy" | "terms" | "support";
 
@@ -45,9 +45,7 @@ export function LegalPageShell({
   const [isYin, setIsYin] = useState(false);
 
   useEffect(() => {
-    if (typeof document !== "undefined") {
-      setIsYin(document.documentElement.classList.contains("theme-ink"));
-    }
+    setIsYin(applySavedTheme());
   }, []);
 
   const handleToggleTheme = () => {

@@ -133,7 +133,7 @@ export function MascotHeroCard({
             ))}
           </div>
         </div>
-        <MascotStandingScene mascot={mascot} className="order-first aspect-[4/3] w-full sm:order-none sm:aspect-auto sm:min-h-[420px]" />
+        <MascotStandingScene mascot={mascot} className="order-first aspect-[4/5] w-full sm:order-none sm:aspect-auto sm:min-h-[420px]" />
       </div>
     </section>
     <div className="mt-4">

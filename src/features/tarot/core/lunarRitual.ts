@@ -88,7 +88,11 @@ export function getCurrentLunarPhase(date: Date = new Date()): LunarPhaseInfo {
 }
 
 export function getSanctuaryTimeContext(date: Date = new Date()): SanctuaryTimeContext {
-  const h = date.getHours();
+  // Asia/Taipei hour on both server and client: local getHours() made SSR (UTC)
+  // greeting differ from the browser and triggered hydration error #418.
+  const h = Number(
+    new Intl.DateTimeFormat("en-GB", { hour: "numeric", hourCycle: "h23", timeZone: "Asia/Taipei" }).format(date),
+  );
   if (h >= 5 && h < 11) {
     return {
       greeting: "晨光啟扉",

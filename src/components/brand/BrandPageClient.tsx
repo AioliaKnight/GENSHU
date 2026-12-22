@@ -13,7 +13,7 @@ import { MascotStandingScene } from "@/components/common/MascotStandingScene";
 import { SiteMasthead } from "@/components/layout/SiteMasthead";
 import { BRAND_IDENTITY } from "@/lib/brand";
 import { GENSHU_MASCOT_TRIO, type MascotId } from "@/lib/mascot/genshuTrioProfile";
-import { STORAGE_KEYS } from "@/lib/storage";
+import { STORAGE_KEYS, applySavedTheme } from "@/lib/storage";
 import {
   ArrowRight,
   ChevronDown,
@@ -66,9 +66,7 @@ export function BrandPageClient() {
 
   useEffect(() => {
     try {
-      const saved = localStorage.getItem(STORAGE_KEYS.THEME);
-      const dark = saved === "ink" || document.documentElement.classList.contains("theme-ink");
-      setIsYin(dark);
+      setIsYin(applySavedTheme());
     } catch {
       setIsYin(false);
     }

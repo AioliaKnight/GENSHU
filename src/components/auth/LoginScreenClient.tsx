@@ -34,6 +34,8 @@ import {
   importMingliVault,
   readStorage,
   writeStorage,
+  applySavedTheme,
+  writeThemeMode,
 } from "@/lib/storage";
 import { usePreferredHomeHref } from "@/lib/useIsStandalonePwa";
 import { notifyAuthSessionChanged, useAuthSession } from "@/lib/useAuthSession";
@@ -158,14 +160,7 @@ export function LoginScreenClient() {
 
   useEffect(() => {
     try {
-      const savedTheme = readStorage<"paper" | "ink" | null>(STORAGE_KEYS.THEME, null);
-      if (savedTheme === "ink") {
-        document.documentElement.classList.add("theme-ink");
-        setIsYin(true);
-      } else {
-        document.documentElement.classList.remove("theme-ink");
-        setIsYin(false);
-      }
+      setIsYin(applySavedTheme());
 
       const sp = new URLSearchParams(window.location.search);
       const nextRaw = sp.get("returnTo") || sp.get("next");
@@ -260,7 +255,7 @@ export function LoginScreenClient() {
     if (typeof document !== "undefined") {
       document.documentElement.classList.toggle("theme-ink", next);
     }
-    writeStorage(STORAGE_KEYS.THEME, next ? "ink" : "paper");
+    writeThemeMode(next ? "ink" : "paper");
   };
 
   const handleGoogleSignIn = async () => {

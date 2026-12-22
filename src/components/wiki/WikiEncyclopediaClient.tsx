@@ -8,7 +8,7 @@ import { BrandEmblem, BrandLockup, SongColophonRule } from "@/components/common/
 import { SongCornerMarks, SongExhibitionPlate, SongFolioRunningLine } from "@/components/common/EditorialPrimitives";
 import { TaijiThemeToggle } from "@/components/common/TaijiThemeToggle";
 import { SiteMasthead } from "@/components/layout/SiteMasthead";
-import { STORAGE_KEYS } from "@/lib/storage";
+import { STORAGE_KEYS, applySavedTheme } from "@/lib/storage";
 
 type CatalogData = ReturnType<typeof getPublicKnowledgeCatalog>;
 type WikiTab = "patterns" | "stars" | "palaces" | "domains" | "mansions";
@@ -21,8 +21,7 @@ export function WikiEncyclopediaClient({ catalog }: { catalog: CatalogData }) {
 
   useEffect(() => {
     try {
-      const saved = localStorage.getItem(STORAGE_KEYS.THEME);
-      setIsYin(saved === "ink" || document.documentElement.classList.contains("theme-ink"));
+      setIsYin(applySavedTheme());
     } catch {
       setIsYin(false);
     }

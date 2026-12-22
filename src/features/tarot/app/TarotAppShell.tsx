@@ -265,7 +265,7 @@ function TarotAppShellInner() {
                     onClick={toggleTheme}
                     aria-label={isInkTheme ? "切換至汝窯素宣（淺色）" : "切換至松煙墨硯（深色）"}
                     title={isInkTheme ? "切換至汝窯素宣（淺色）" : "切換至松煙墨硯（深色）"}
-                    className="hidden sm:inline-flex items-center justify-center w-8 h-8 rounded-[4px] text-[var(--text-secondary)] hover:text-[var(--accent-starlight)] hover:bg-[var(--bg-card)] transition-colors touch-manipulation"
+                    className="inline-flex items-center justify-center w-10 h-10 sm:w-8 sm:h-8 rounded-[4px] text-[var(--text-secondary)] hover:text-[var(--accent-starlight)] hover:bg-[var(--bg-card)] transition-colors touch-manipulation"
                   >
                     {isInkTheme ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
                   </button>
@@ -275,7 +275,7 @@ function TarotAppShellInner() {
                     onClick={toggleFocusMode}
                     aria-label="進入沉浸專注模式"
                     title="沉浸專注模式（隱藏導覽列專心抽牌與閱讀）"
-                    className="hidden sm:inline-flex items-center justify-center w-8 h-8 rounded-[4px] text-[var(--text-secondary)] hover:text-[var(--accent-starlight)] hover:bg-[var(--bg-card)] transition-colors touch-manipulation"
+                    className="inline-flex items-center justify-center w-10 h-10 sm:w-8 sm:h-8 rounded-[4px] text-[var(--text-secondary)] hover:text-[var(--accent-starlight)] hover:bg-[var(--bg-card)] transition-colors touch-manipulation"
                   >
                     <Eye className="w-4 h-4" />
                   </button>
@@ -287,7 +287,7 @@ function TarotAppShellInner() {
                 onClick={() => setSettingsOpen(true)}
                 aria-label="開啟 GENSHU | TAROT 設定"
                 title="偏好設定與牌面顯示"
-                className="inline-flex items-center justify-center w-8 h-8 rounded-[4px] text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card)] transition-colors touch-manipulation"
+                className="inline-flex items-center justify-center w-10 h-10 sm:w-8 sm:h-8 rounded-[4px] text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card)] transition-colors touch-manipulation"
               >
                 <Settings className="w-4 h-4" />
               </button>

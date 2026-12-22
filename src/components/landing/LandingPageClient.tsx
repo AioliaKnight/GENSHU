@@ -25,7 +25,7 @@ import { PRICING_PLANS } from "@/lib/entitlements";
 import { SUBSCRIPTION_COMPLIANCE_SUMMARY } from "@/lib/legal";
 import { KB_MANIFEST } from "@/lib/data/kbManifest.generated";
 import { getPathForTab, resolveTabFromLocation } from "@/lib/seoRoutes";
-import { STORAGE_KEYS } from "@/lib/storage";
+import { STORAGE_KEYS, applySavedTheme } from "@/lib/storage";
 import { markAppHomeSession } from "@/lib/useIsStandalonePwa";
 import { useAuthSession } from "@/lib/useAuthSession";
 import { AccountStatusPill } from "@/components/common/AccountStatusPill";
@@ -252,11 +252,7 @@ export function LandingPageClient() {
     try {
       const saved = window.localStorage.getItem(STORAGE_KEYS.LAST_FORM);
       if (saved) setHasSavedProfile(true);
-      const savedTheme = window.localStorage.getItem(STORAGE_KEYS.THEME);
-      if (savedTheme === "ink" || savedTheme === "dark") {
-        document.documentElement.classList.add("theme-ink");
-        setIsYin(true);
-      }
+      setIsYin(applySavedTheme());
     } catch {
       // ignore
     }
@@ -396,14 +392,14 @@ export function LandingPageClient() {
           <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-12 sm:pt-12 sm:pb-16 lg:pt-14 lg:pb-18">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
               {/* Left 7 Cols: Editorial Typography & Metrics */}
-              <div className="lg:col-span-7 space-y-6 order-2 lg:order-1">
+              <div className="lg:col-span-7 space-y-6 order-1">
                 <div className="inline-flex items-center gap-2.5 text-[11.5px] font-display-latin tracking-[0.2em] uppercase text-[var(--text-muted)]">
                   <span
                     className="w-6 h-[1.5px] shrink-0"
                     style={{ backgroundColor: "var(--accent-brand)" }}
                     aria-hidden="true"
                   />
-                  <span>GENSHU | 玄樞 · 天文實算 × 十脈並觀 × 活盤動態校準</span>
+                  <span>GENSHU | 玄樞 · 天文實算 × 十脈並觀</span>
                 </div>
 
                 <div className="space-y-5">
@@ -471,10 +467,10 @@ export function LandingPageClient() {
               </div>
 
               {/* Right 5 Cols: Studio-Consistent Antique-Frame Armillary + Live Dossier Preview */}
-              <div className="lg:col-span-5 order-1 lg:order-2">
+              <div className="lg:col-span-5 order-2">
                 <div className="antique-frame rounded-2xl overflow-hidden flex flex-col hover:border-[var(--accent-brand)]/45 transition-colors duration-200">
                   {/* Authentic Xuan-Paper / Pine-Soot Armillary Sphere Visual (Auto Yang/Yin Swap) */}
-                  <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-[var(--border-subtle)]/80">
+                  <div className="relative aspect-[16/8] sm:aspect-[16/10] w-full overflow-hidden border-b border-[var(--border-subtle)]/80">
                     <img
                       src="/brand/landing-hero-day.jpg"
                       alt="GENSHU 玄樞 — 汝窯素宣與青瓷渾天儀星軌（陽面）"

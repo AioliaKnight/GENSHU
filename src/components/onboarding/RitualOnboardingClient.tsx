@@ -45,6 +45,8 @@ import {
   readStorage,
   setCachedChartAnalysis,
   writeStorage,
+  applySavedTheme,
+  writeThemeMode,
 } from "@/lib/storage";
 import { usePreferredHomeHref } from "@/lib/useIsStandalonePwa";
 import type { BirthInput, Gender, UnifiedAnalysisResponse } from "@/lib/types";
@@ -505,14 +507,7 @@ export function RitualOnboardingClient() {
 
   useEffect(() => {
     try {
-      const savedTheme = readStorage<"paper" | "ink" | null>(STORAGE_KEYS.THEME, null);
-      if (savedTheme === "ink") {
-        document.documentElement.classList.add("theme-ink");
-        setIsYin(true);
-      } else {
-        document.documentElement.classList.remove("theme-ink");
-        setIsYin(false);
-      }
+      setIsYin(applySavedTheme());
 
       const lastForm = readStorage<BirthFormState | null>(STORAGE_KEYS.LAST_FORM, null);
       if (lastForm) {
@@ -541,7 +536,7 @@ export function RitualOnboardingClient() {
     if (typeof document !== "undefined") {
       document.documentElement.classList.toggle("theme-ink", next);
     }
-    writeStorage(STORAGE_KEYS.THEME, next ? "ink" : "paper");
+    writeThemeMode(next ? "ink" : "paper");
   };
 
   const goNext = () => {

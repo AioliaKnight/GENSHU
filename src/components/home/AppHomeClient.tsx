@@ -44,6 +44,8 @@ import {
   readStorage,
   writeStorage,
   type UnifiedDivinationLog,
+  applySavedTheme,
+  writeThemeMode,
 } from "@/lib/storage";
 import type { BirthFormState, SavedProfileItem } from "@/components/common/BirthProfileForm";
 import { AccountStatusPill } from "@/components/common/AccountStatusPill";
@@ -509,14 +511,7 @@ export function AppHomeClient() {
     markAppHomeSession(true);
     setTimeMeta(computeLiveShichenMeta());
     try {
-      const savedTheme = readStorage<"paper" | "ink" | null>(STORAGE_KEYS.THEME, null);
-      if (savedTheme === "ink") {
-        document.documentElement.classList.add("theme-ink");
-        setIsYin(true);
-      } else {
-        document.documentElement.classList.remove("theme-ink");
-        setIsYin(false);
-      }
+      setIsYin(applySavedTheme());
 
       const sp = new URLSearchParams(window.location.search);
       const authStatus = sp.get("auth");
@@ -603,7 +598,7 @@ export function AppHomeClient() {
     if (typeof document !== "undefined") {
       document.documentElement.classList.toggle("theme-ink", next);
     }
-    writeStorage(STORAGE_KEYS.THEME, next ? "ink" : "paper");
+    writeThemeMode(next ? "ink" : "paper");
   };
 
   const handleQuickSwitchProfile = (profile: SavedProfileItem) => {
@@ -1111,7 +1106,7 @@ export function AppHomeClient() {
 
   return (
     <div className={isYin ? "theme-ink min-h-[100dvh]" : "min-h-[100dvh]"}>
-      <div className="min-h-[100dvh] flex flex-col bg-[var(--bg-page)] text-[var(--text-main)] relative overflow-x-clip pb-[calc(5.25rem+env(safe-area-inset-bottom))] md:pb-10">
+      <div className="min-h-[100dvh] flex flex-col bg-[var(--bg-page)] text-[var(--text-main)] relative overflow-x-clip pb-[calc(7.5rem+env(safe-area-inset-bottom))] md:pb-10">
         {/* Unified Song-Edition Brand Masthead */}
         <SiteMasthead
           maxWidthClass="max-w-5xl"

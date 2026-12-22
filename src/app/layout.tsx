@@ -242,10 +242,11 @@ const ANTI_COPY_GUARD = `(function(){try{function isEditable(el){if(!el||el.node
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="zh-Hant" className={`${inter.variable} ${cormorant.variable} ${cinzel.variable} ${notoSansTc.variable} ${notoSerifTc.variable}`}>
+    <html lang="zh-Hant" suppressHydrationWarning className={`${inter.variable} ${cormorant.variable} ${cinzel.variable} ${notoSansTc.variable} ${notoSerifTc.variable}`}>
       <head>
         <link rel="alternate" type="text/plain" title="GENSHU · 玄樞 LLMs.txt" href="/llms.txt" />
         <link rel="alternate" type="text/plain" title="GENSHU · 玄樞 LLMs-Full.txt" href="/llms-full.txt" />
+        <script dangerouslySetInnerHTML={{ __html: `(function(){try{var r=localStorage.getItem("mingli_theme_v1")||localStorage.getItem("genshu_theme_mode")||"";var v=r.replace(/^"+|"+$/g,"").trim().toLowerCase();if(v==="ink"||v==="dark")document.documentElement.classList.add("theme-ink");}catch(e){}})();` }} />
         <script dangerouslySetInnerHTML={{ __html: PWA_BOOT_GUARD }} />
         <script dangerouslySetInnerHTML={{ __html: ANTI_COPY_GUARD }} />
       </head>

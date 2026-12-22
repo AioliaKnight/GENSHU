@@ -19,6 +19,8 @@ import {
   STORAGE_KEYS,
   subscribeVaultChanges,
   writeStorage,
+  applySavedTheme,
+  writeThemeMode,
 } from "@/lib/storage";
 import type { BirthInput, UnifiedAnalysisResponse } from "@/lib/types";
 import { OnboardingWelcomeBanner } from "@/components/common/OnboardingWelcomeBanner";
@@ -453,9 +455,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
         setTier(savedTier);
       }
 
-      const savedTheme = readStorage<"paper" | "ink" | null>(STORAGE_KEYS.THEME, null);
-      if (savedTheme === "ink") setInkNightMode(true);
-      else if (savedTheme === "paper") setInkNightMode(false);
+      setInkNightMode(applySavedTheme());
 
       const savedMode = readStorage<"explorer" | "pro" | null>(STORAGE_KEYS.WORKSPACE_MODE, null);
       if (savedMode === "pro" || savedMode === "explorer") setWorkspaceMode(savedMode);
@@ -553,7 +553,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
     document.documentElement.setAttribute("data-theme-switching", "true");
     setInkNightMode((v) => {
       const next = !v;
-      writeStorage(STORAGE_KEYS.THEME, next ? "ink" : "paper");
+      writeThemeMode(next ? "ink" : "paper");
       toast.info(next ? "已切換至 陰・松煙墨硯（溫潤深墨護眼）" : "已切換至 陽・汝窯素宣（宋瓷和紙日間）");
       return next;
     });

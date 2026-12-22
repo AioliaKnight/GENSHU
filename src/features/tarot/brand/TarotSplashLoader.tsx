@@ -74,11 +74,11 @@ export function TarotSplashLoader({
     setVisible(true);
     setFading(false);
 
-    const fadeTimer = window.setTimeout(() => setFading(true), 1750);
+    const fadeTimer = window.setTimeout(() => setFading(true), 1100);
     const doneTimer = window.setTimeout(() => {
       setVisible(false);
       onComplete?.();
-    }, 2180);
+    }, 1480);
 
     return () => {
       window.clearTimeout(fadeTimer);
@@ -420,12 +420,6 @@ export function TarotSplashLoader({
         />
       </div>
 
-      <span
-        className="mt-8 text-[11.5px] tracking-[0.2em] text-[var(--text-muted)]"
-        style={{ animation: "gtSubtitleFade 0.5s ease-out 0.95s both" }}
-      >
-        輕觸畫面立即啟扉
-      </span>
     </div>
   );
 }

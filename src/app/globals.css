@@ -574,9 +574,9 @@ td {
   user-select: none;
 }
 .monogram-seal-female {
-  background-color: var(--accent-cinnabar-bg);
-  border: 1px solid color-mix(in srgb, var(--accent-cinnabar) 36%, transparent);
-  color: var(--accent-cinnabar);
+  background-color: var(--accent-cyan-bg);
+  border: 1px solid color-mix(in srgb, var(--accent-cyan) 36%, transparent);
+  color: var(--accent-cyan);
   line-height: 1;
   letter-spacing: 0;
   user-select: none;
@@ -1817,7 +1817,7 @@ a.tag-slip:hover {
   background: linear-gradient(
     90deg,
     var(--bg-card-elevated) 25%,
-    color-mix(in srgb, var(--accent-gold) 16%, var(--bg-card)) 50%,
+    color-mix(in srgb, var(--accent-gold) 24%, var(--bg-card-elevated)) 50%,
     var(--bg-card-elevated) 75%
   );
   background-size: 220% 100%;
@@ -3358,7 +3358,7 @@ html {
 .mascot-sprite-safe { object-fit: contain; box-sizing: border-box; padding: 4%; overflow: visible; }
 /* 立繪場景遮罩（與 Q 版 alpha 遮罩徹底分開）：矩形完整背景、object-cover 定焦主體、邊緣淡入頁面 */
 .mascot-scene-mask { border-radius: inherit; }
-.mascot-scene-mask img { object-position: 50% 64%; }
+.mascot-scene-mask img { object-position: 50% 42%; }
 .mascot-scene-mask::after { content: ""; position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(to bottom, transparent 82%, color-mix(in srgb, var(--bg-main, transparent) 55%, transparent)); }
 .mascot-scene-yin { display: none; }
