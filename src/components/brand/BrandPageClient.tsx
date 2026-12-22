@@ -292,7 +292,7 @@ export function BrandPageClient() {
                   />
                   <blockquote className="inline-flex items-center justify-center gap-2.5 flex-wrap px-2 text-sm sm:text-[17px] font-serif-editorial tracking-[0.18em] text-[var(--text-main)]">
                     <span>「{BRAND_IDENTITY.cisMotto}」</span>
-                    <GenshuSeal size={21} />
+                    <GenshuSeal size={52} />
                   </blockquote>
                   <span
                     aria-hidden="true"
@@ -474,7 +474,7 @@ export function BrandPageClient() {
                     </span>
                     <span
                       aria-hidden="true"
-                      className="inline-flex items-center justify-center w-5 h-5 rounded-[3px] border border-[var(--accent-cinnabar)]/55 text-[11.5px] leading-none font-serif-editorial tone-cinnabar select-none"
+                      className="inline-flex items-center justify-center w-6 h-6 rounded-[3px] bg-[var(--seal-cinnabar)] text-[12px] leading-none font-serif-editorial font-bold text-[var(--seal-paper)] select-none -rotate-2"
                     >
                       {BRAND_IDENTITY.founderLetter.sealChar}
                     </span>
@@ -706,7 +706,7 @@ export function BrandPageClient() {
                   </div>
                   <span
                     aria-hidden="true"
-                    className="inline-flex items-center justify-center w-5 h-5 rounded-[3px] border border-[var(--accent-cinnabar)]/55 text-[11.5px] leading-none font-serif-editorial tone-cinnabar select-none"
+                    className="inline-flex items-center justify-center w-6 h-6 rounded-[3px] bg-[var(--seal-cinnabar)] text-[12px] leading-none font-serif-editorial font-bold text-[var(--seal-paper)] select-none -rotate-2"
                   >
                     約
                   </span>

@@ -34,37 +34,8 @@
    Filter def lives in GenshuSeal (global defs); fallback is plain text. */
 .ink-splash { filter: url("#genshu-ink-splash"); }
 .ink-splash-soft { filter: url("#genshu-ink-splash-soft"); }
-
-/* 丙式潑墨減法印：無框墨暈＋行楷玄樞＋朱砂一點，落款用，每頁至多一枚 */
-.genshu-seal {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35em;
-  font-family: "LXGW WenKai TC Genshu", var(--font-serif), "Noto Serif TC", serif;
-  line-height: 1;
-  white-space: nowrap;
-  user-select: none;
-}
-.genshu-seal::before {
-  content: "";
-  position: absolute;
-  inset: -38% -22%;
-  z-index: -1;
-  border-radius: 48% 52% 56% 44% / 60% 46% 54% 40%;
-  background:
-    radial-gradient(ellipse at 36% 44%, color-mix(in srgb, var(--accent-brand) 30%, transparent), transparent 68%),
-    radial-gradient(ellipse at 70% 62%, color-mix(in srgb, var(--text-main) 18%, transparent), transparent 62%);
-  filter: blur(4px);
-  transform: rotate(-2deg);
-}
-.genshu-seal-dot {
-  width: 0.32em;
-  height: 0.32em;
-  border-radius: 46% 54% 52% 48% / 54% 46% 58% 42%;
-  background: var(--accent-cinnabar);
-  flex-shrink: 0;
-}
+/* 朱砂白文落款印（Lee 2026-12-22 定案）：印泥朱砂與印面宣紙白，陰陽同色 */
+:root { --seal-cinnabar: #b23a24; --seal-paper: #f7f2e8; }
 
 /* =========================================================================
    THEME 1 (DEFAULT · 陽 YANG): 汝窯素宣 · Soft Song Ru-Ware Celadon & Silk Xuan Paper

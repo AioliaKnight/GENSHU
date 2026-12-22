@@ -295,7 +295,7 @@ export function SongCornerMarks({
 }
 
 /**
- * CIS v7.6 Song-Edition Vermilion Single-Character Seal Chop (朱砂單字落款印).
+ * 朱砂白文單字落款印（Lee 2026-12-22 定案語彙：朱砂實底白字，禁紅框描邊）。
  */
 export function SongVermilionChop({
   char,
@@ -310,7 +310,7 @@ export function SongVermilionChop({
   return (
     <span
       aria-hidden="true"
-      className={`inline-flex items-center justify-center rounded-[4px] border border-[var(--accent-cinnabar)]/55 bg-[var(--accent-cinnabar)]/[0.07] font-serif-editorial font-bold leading-none tone-cinnabar shrink-0 select-none ${box} ${className}`}
+      className={`inline-flex items-center justify-center rounded-[3px] bg-[var(--seal-cinnabar)] font-serif-editorial font-bold leading-none text-[var(--seal-paper)] shrink-0 select-none -rotate-2 ${box} ${className}`}
     >
       {char}
     </span>
