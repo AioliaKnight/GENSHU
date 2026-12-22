@@ -4,18 +4,17 @@ import React, { useEffect, useState } from "react";
 import { GENSHU_MASCOT_TRIO, type MascotId } from "@/lib/mascot/genshuTrioProfile";
 import { resolveSeasonalGreeting, type SeasonalGreetingResult } from "@/lib/seasonalGreetings";
 import { composeMascotGreeting, type MascotGreeting } from "@/lib/mascotGreeting";
-import { MascotStandingScene } from "@/components/common/MascotStandingScene";
+import { GenshuHero } from "@/components/home/GenshuHero";
 import { MascotQInteraction } from "@/components/home/MascotQInteraction";
 
 /**
- * 首頁主角：靈獸與節氣敘事。立繪場景圖與 Q 版互動徹底分開：
- * 立繪完整背景畫面在本卡主視覺區，Q 貼紙互動在下方獨立區塊；
+ * 首頁主角：三獸同框 HERO 隨機池（不分靈獸切換）與節氣敘事。
+ * 立繪 HERO 在本卡主視覺區，Q 貼紙互動在下方獨立區塊；
  * 問候依日主喜用流日節氣時段與靈獸性格組句。
  * 品牌英文 GENSHU 單行主導（.brand-wordmark nowrap），中文輔助。
  */
 export function MascotHeroCard({
   activeMascot,
-  onSelectMascot,
   userName,
   xiYong,
   dayMasterGan,
@@ -61,7 +60,8 @@ export function MascotHeroCard({
       data-season={seasonal?.entry.element}
       className="surface-card relative overflow-hidden rounded-[24px] border border-[var(--border-subtle)]"
     >
-      <div className="flex flex-col sm:grid sm:grid-cols-[1fr_300px]">
+      <GenshuHero />
+      <div>
         <div className="min-w-0 space-y-2.5 px-5 py-5 sm:px-7 sm:py-6">
           <p className="flex items-baseline gap-2 text-[11.5px] tracking-[0.18em] text-[var(--text-muted)]">
             <span className="brand-wordmark font-display-latin text-[13px] font-medium tracking-[0.22em] text-[var(--accent-brand)]">
@@ -117,23 +117,7 @@ export function MascotHeroCard({
               看今日運勢
             </button>
           </div>
-          <div className="flex flex-nowrap gap-2 pt-0.5" role="group" aria-label="切換靈獸">
-            {(Object.keys(GENSHU_MASCOT_TRIO) as MascotId[]).map((id) => (
-              <button
-                key={id}
-                type="button"
-                aria-pressed={id === activeMascot}
-                onClick={() => onSelectMascot(id)}
-                className={`museum-selectable min-h-[40px] whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs ${
-                  id === activeMascot ? "is-selected" : "text-[var(--text-muted)]"
-                }`}
-              >
-                {GENSHU_MASCOT_TRIO[id].nameZh}
-              </button>
-            ))}
-          </div>
         </div>
-        <MascotStandingScene mascot={mascot} className="order-first aspect-[4/5] w-full sm:order-none sm:aspect-auto sm:min-h-[420px]" />
       </div>
     </section>
     <div className="mt-4">

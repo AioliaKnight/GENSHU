@@ -2,7 +2,7 @@
 
 > **文件定位**：面向創辦人戰略決策、策略合作夥伴與早期投資人（Angel / Pre-Seed / Seed）之機構級商業營運、產品架構與募資計畫書  
 <!-- AUTO-SYNC:BIZ-BASELINE:START -->
-> **對應基準**：GENSHU · 玄樞 `v12.317`（`package.json 12.317.0`｜Next.js 16.5.1 × React 19.1.0 × TypeScript 5.8.3 × Tailwind CSS 4.3.5｜**99 座確定性推演引擎**｜**108 座已稽核古典與白話詞庫模組 3415.7 KB / 52,833 行**｜**123 座介面面板元件**｜**108 個公開 SEO/GEO 路由（含 `/tarot-app` 與 78 張塔羅牌典頁） × 18 個 API 端點**｜**`GENSHU | TAROT` 獨立子品牌 App（`/tarot-app`）**｜**Supabase Auth + PostgreSQL RLS 雲端帳號底座**｜**活盤實驗室動態心理校準儀式**）  
+> **對應基準**：GENSHU · 玄樞 `v12.318`（`package.json 12.318.0`｜Next.js 16.5.1 × React 19.1.0 × TypeScript 5.8.3 × Tailwind CSS 4.3.5｜**99 座確定性推演引擎**｜**108 座已稽核古典與白話詞庫模組 3415.7 KB / 52,833 行**｜**123 座介面面板元件**｜**108 個公開 SEO/GEO 路由（含 `/tarot-app` 與 78 張塔羅牌典頁） × 18 個 API 端點**｜**`GENSHU | TAROT` 獨立子品牌 App（`/tarot-app`）**｜**Supabase Auth + PostgreSQL RLS 雲端帳號底座**｜**活盤實驗室動態心理校準儀式**）  
 <!-- AUTO-SYNC:BIZ-BASELINE:END -->
 > **關聯文件**：[全倉文件總索引 (`docs/README.md`)](./README.md) ｜ [品牌口吻與調性準則 (`BRAND_VOICE_AND_TONE.md`)](./BRAND_VOICE_AND_TONE.md) ｜ [品牌識別指南 (`BRAND_CIS.md`)](../BRAND_CIS.md) ｜ [活盤理論與模型架構 (`LIVING_CHART_THEORY_AND_ARCHITECTURE.md`)](./LIVING_CHART_THEORY_AND_ARCHITECTURE.md) ｜ [12 頁募資簡報講稿 (`PITCH_DECK_SCRIPT.md`)](./PITCH_DECK_SCRIPT.md) ｜ [技術架構總覽 (`ARCHITECTURE.md`)](../ARCHITECTURE.md) ｜ [全平台登入・金流・App 落地規劃 (`PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md`)](./PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md)
 
@@ -373,7 +373,7 @@
 
 - **不恐嚇是品牌倫理，也是差異化**：全站以自動化守衛封鎖恐嚇與宿命詞彙；警示層獨立呈現、附行動建議，不以焦慮促購。定位為自我覺察與文化參考，不做醫療、財務、法律決策建議，免責聲明於條款明示。
 - **出生資料是高度敏感個資**：本機優先儲存、雲端同步加密、自助刪除帳號與資料（Apple 5.1.1(v)）；收費前補齊營運主體揭露（公司名、統編、聯絡方式）於法律頁與定價頁，個資法與 GDPR 條款完成狀態於募資文件點名。
-- **看完關掉頁面，好好生活（反焦慮留存）**：不以焦慮推播、無限捲動或懸念鉤子追求停留與回訪；每日一句有結束感、報告以行動建議收束、提醒只在流月／節氣節點。成功指標是使用者安定離開並能做決定，而非停留時長。此理念敘事與短句庫見 [`docs/BRAND_STORY.md`](./BRAND_STORY.md)。
+- **看完命盤，關掉頁面，好好生活（反焦慮留存）**：不以焦慮推播、無限捲動或懸念鉤子追求停留與回訪；每日一句有結束感、報告以行動建議收束、提醒只在流月／節氣節點。成功指標是使用者安定離開並能做決定，而非停留時長。此理念敘事與短句庫見 [`docs/BRAND_STORY.md`](./BRAND_STORY.md)。
 - **未成年使用政策**與廣告詞庫守衛（Safe-Copy）為上架與投放前置條件。
 - **Key-man 風險誠實揭露**：創辦人單人建成全棧，緩解方式為文件化（L0–L4 文件體系）、自動化守衛、顧問網絡與關鍵流程可交接化。
 

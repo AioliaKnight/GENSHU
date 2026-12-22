@@ -209,3 +209,14 @@ export function seasonalPersonalLine(entry: SeasonalGreetingEntry, xiYong: strin
   }
   return `${greet}節氣流轉，順著季節過日子，就是最好的養生。`;
 }
+
+/** 目前所在節氣（上一個節氣點），供 HERO 節氣變體優先選圖。 */
+export function currentSolarTerm(input: Date = new Date()): SeasonalGreetingEntry | null {
+  const now = taipeiToday(input);
+  const lunar = Solar.fromYmd(now.getFullYear(), now.getMonth() + 1, now.getDate()).getLunar();
+  const today = toTraditionalDaoistText(lunar.getJieQi() || "");
+  const todayEntry = SOLAR_TERM_GREETINGS.find((e) => e.name === today);
+  if (todayEntry) return todayEntry;
+  const prev = lunar.getPrevJieQi(false);
+  return SOLAR_TERM_GREETINGS.find((e) => e.name === toTraditionalDaoistText(prev.getName())) ?? null;
+}

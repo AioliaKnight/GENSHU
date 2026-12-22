@@ -2127,7 +2127,7 @@ export function AppHomeClient() {
             )}
             <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1 pt-1 text-[12px] leading-relaxed text-[var(--text-muted)]">
               <span className="font-serif-editorial text-[13px] font-bold text-[var(--text-main)]">不知道從哪開始？</span>
-              <span>先看總覽，再挑一門深入。看完，關掉頁面，好好生活。</span>
+              <span>先看總覽，再挑一門深入。看完命盤，關掉頁面，好好生活。</span>
             </p>
           </m.section>
 
