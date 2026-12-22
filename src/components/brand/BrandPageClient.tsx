@@ -191,7 +191,7 @@ export function BrandPageClient() {
 
       <main className="flex-1">
         {/* 2. Brand Manifesto Hero — Song-Edition Archival Monograph */}
-        <section className="relative overflow-hidden border-b border-[var(--border-subtle)]/80 py-16 sm:py-24 lg:py-28">
+        <section className="relative overflow-hidden border-b border-[var(--border-subtle)]/80 py-10 sm:py-14 lg:py-16">
           <CelestialArchivalBackdrop motif="sumi" className="opacity-35" />
 
           {/* Delicate Armillary Meridian Watermark (theme-adaptive, zero visual noise) */}
@@ -329,7 +329,7 @@ export function BrandPageClient() {
         </section>
 
         {/* 3. Section 01: Brand Etymology (GENSHU · 玄 · 樞) */}
-        <section id="etymology" className="scroll-mt-20 max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 space-y-8">
+        <section id="etymology" className="scroll-mt-20 max-w-6xl mx-auto px-4 sm:px-6 py-9 sm:py-12 space-y-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-2 max-w-2xl">
               <div className="text-[11.5px] font-mono tracking-[0.2em] uppercase tone-brand font-bold">
@@ -394,7 +394,7 @@ export function BrandPageClient() {
         </section>
 
         {/* 4. Section 02: Brand Story & Dual Mirror Pillars */}
-        <section id="story" className="scroll-mt-20 border-y border-[var(--border-subtle)]/80 bg-[var(--bg-card)]/45 py-14 sm:py-20">
+        <section id="story" className="scroll-mt-20 border-y border-[var(--border-subtle)]/80 bg-[var(--bg-card)]/45 py-9 sm:py-12">
           <div className="max-w-6xl mx-auto px-4 sm:px-6">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
               <div className="lg:col-span-7 space-y-6">
@@ -543,7 +543,7 @@ export function BrandPageClient() {
         </section>
 
         {/* 5. Section 03: Metaphysics Perspectives & Seven Pillars of Destiny */}
-        <section id="philosophy" className="scroll-mt-20 max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 space-y-10">
+        <section id="philosophy" className="scroll-mt-20 max-w-6xl mx-auto px-4 sm:px-6 py-9 sm:py-12 space-y-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-2 max-w-2xl">
               <div className="text-[11.5px] font-mono tracking-[0.2em] uppercase tone-gold font-bold">
@@ -661,7 +661,7 @@ export function BrandPageClient() {
         </section>
 
         {/* 6. Section 04: Five Brand Principles & Privacy Standards */}
-        <section id="vows" className="scroll-mt-20 border-y border-[var(--border-subtle)]/80 bg-[var(--bg-card)]/45 py-14 sm:py-20">
+        <section id="vows" className="scroll-mt-20 border-y border-[var(--border-subtle)]/80 bg-[var(--bg-card)]/45 py-9 sm:py-12">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-10">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
               <div className="space-y-2 max-w-2xl">
@@ -735,7 +735,7 @@ export function BrandPageClient() {
         </section>
 
         {/* 7. Section 05: Real-Life Scenarios & How East × West Systems Help */}
-        <section id="how-it-helps" className="scroll-mt-20 max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 space-y-10">
+        <section id="how-it-helps" className="scroll-mt-20 max-w-6xl mx-auto px-4 sm:px-6 py-9 sm:py-12 space-y-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-2 max-w-2xl">
               <div className="text-[11.5px] font-mono tracking-[0.2em] uppercase tone-gold font-bold">
@@ -836,7 +836,7 @@ export function BrandPageClient() {
         </section>
 
         {/* 8. Section 06: Bookroom Mascot Trio & Target Audiences */}
-        <section id="companions" className="scroll-mt-20 border-t border-[var(--border-subtle)]/80 bg-[var(--bg-card)]/45 py-14 sm:py-20">
+        <section id="companions" className="scroll-mt-20 border-t border-[var(--border-subtle)]/80 bg-[var(--bg-card)]/45 py-9 sm:py-12">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-14">
             <div className="space-y-6">
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
@@ -864,7 +864,7 @@ export function BrandPageClient() {
                       <div className="flex items-center gap-4">
                         <div className="w-16 h-16 rounded-2xl surface-elevated border border-[var(--border-subtle)] flex items-center justify-center shrink-0 overflow-hidden p-1.5">
                           <img
-                            src={m.avatarSrc}
+                            src={m.stickerSrcs[0].src}
                             alt={`${m.nameZh}（${m.species}）`}
                             className="w-full h-full object-contain"
                             loading="lazy"

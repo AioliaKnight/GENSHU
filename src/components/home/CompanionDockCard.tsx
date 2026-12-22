@@ -749,7 +749,7 @@ export function CompanionDockCard({
     showToastBadge(tier.badgeTitle);
   };
 
-  const activeSpriteSrc = mascot.poseSprites[poseKey] || mascot.avatarSrc;
+  const activeSpriteSrc = mascot.poseSprites[poseKey] || mascot.stickerSrcs[0].src;
 
   const petLeft = getRemainingQuota(dailyQuota, "pet", tier.level);
   const snackLeft = getRemainingQuota(dailyQuota, "snack", tier.level);
@@ -1717,9 +1717,9 @@ export function CompanionDockCard({
                       className="flex items-start gap-2.5 text-xs sm:text-[13px] rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)] px-3 py-2.5"
                     >
                       <img
-                        src={sp.avatarSrc}
+                        src={sp.stickerSrcs[0].src}
                         alt={sp.nameZh}
-                        className="w-7 h-7 rounded-full object-contain bg-[var(--bg-surface)] border border-[var(--border-subtle)] shrink-0 mt-0.5" loading="lazy" decoding="async" />
+                        className="w-9 h-9 object-contain mascot-sprite-safe shrink-0 mt-0.5" loading="lazy" decoding="async" />
                       <div className="min-w-0 leading-relaxed text-[var(--text-secondary)]">
                         <strong className="font-serif-editorial text-[var(--text-main)] mr-1">
                           {sp.nameZh}：

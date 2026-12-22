@@ -393,7 +393,7 @@ export function SettlingAchievementsModal({
                             >
                               <div className="flex items-center gap-2.5 min-w-0">
                                 <img
-                                  src={mascot.avatarSrc}
+                                  src={mascot.stickerSrcs[0].src}
                                   alt={mascot.nameZh}
                                   className="w-8 h-8 object-contain shrink-0 select-none"
                                   loading="lazy"

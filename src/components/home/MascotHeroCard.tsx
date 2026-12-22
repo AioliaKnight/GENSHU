@@ -132,32 +132,17 @@ export function MascotHeroCard({
             ))}
           </div>
         </div>
-        <div className="mascot-stage order-first px-6 pt-5 sm:order-none sm:flex sm:items-center sm:py-6">
-          <button
-            type="button"
-            aria-label={`點${mascot.nameZh}互動`}
-            onClick={() => setPoseIdx((i) => (i + 1 >= mascot.stickerSrcs.length ? -1 : i + 1))}
-            className="btn-tactile relative mx-auto flex w-full max-w-[280px] cursor-pointer flex-col items-center"
-          >
-            <span className="relative block h-[224px] w-full sm:h-[288px]">
-              <Image
-                src={poseIdx >= 0 ? mascot.stickerSrcs[poseIdx].src : mascot.avatarSrc}
-                alt={mascot.nameZh}
-                width={900}
-                height={900}
-                priority
-                unoptimized
-                className="mascot-blend h-full w-full object-contain"
-              />
+        <div className="mascot-stage order-first px-6 pt-5 sm:order-none sm:flex sm:flex-col sm:items-center sm:justify-center sm:py-6">
+          {/* 立繪軌：場景畫面展示區，不可點擊跳變為 Q 版 */}
+          <span className="relative mx-auto block h-[224px] w-full max-w-[280px] sm:h-[288px]">
+            <Image src={mascot.avatarSrc} alt={mascot.nameZh} width={900} height={900} priority unoptimized className="mascot-blend h-full w-full object-contain" />
+          </span>
+          {/* Q 版軌：獨立互動區，去背貼紙點擊循環，與立繪分區 */}
+          <button type="button" aria-label={`點${mascot.nameZh}互動`} onClick={() => setPoseIdx((i) => (i + 1 >= mascot.stickerSrcs.length ? 0 : i + 1))} className="btn-tactile mx-auto mt-1 flex cursor-pointer flex-col items-center">
+            <span className="relative block h-[72px] w-[72px]">
+              <Image src={mascot.stickerSrcs[Math.max(poseIdx,0)].src} alt="" width={300} height={300} unoptimized className="mascot-sprite-safe h-full w-full object-contain" />
             </span>
-            <span
-              aria-live="polite"
-              className={`flex min-h-[24px] items-center justify-center px-2 pt-1.5 text-center ${
-                poseIdx >= 0
-                  ? "text-[13px] leading-snug text-[var(--text-main)]"
-                  : "text-[11.5px] tracking-[0.14em] text-[var(--text-muted)]"
-              }`}
-            >
+            <span aria-live="polite" className="flex min-h-[24px] items-center justify-center px-2 pt-1 text-center text-[13px] leading-snug text-[var(--text-main)]">
               {poseIdx >= 0 ? mascot.stickerSrcs[poseIdx].line : ""}
             </span>
           </button>
