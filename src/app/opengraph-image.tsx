@@ -32,25 +32,6 @@ export default function OpenGraphImage() {
           position: "relative",
         }}
       >
-        {/* Song-Edition Woodblock Double-Rule Frame */}
-        <div
-          style={{
-            position: "absolute",
-            inset: "22px",
-            border: "1.5px solid rgba(31, 30, 28, 0.24)",
-            borderRadius: "12px",
-            display: "flex",
-          }}
-        />
-        <div
-          style={{
-            position: "absolute",
-            inset: "28px",
-            border: "1px solid rgba(31, 30, 28, 0.11)",
-            borderRadius: "8px",
-            display: "flex",
-          }}
-        />
 
         {/* Top Brand Row */}
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
@@ -85,7 +66,7 @@ export default function OpenGraphImage() {
                 </span>
               </div>
               <span style={{ fontSize: "17px", color: GENSHU_PALETTE.yang.brand, fontWeight: 700, letterSpacing: "2px", marginTop: "4px" }}>
-                你的天賦出廠手冊 · 天文實算 × 東西十脈自我覺察平台
+                不同流派並列，標明依據
               </span>
             </div>
           </div>
@@ -119,34 +100,11 @@ export default function OpenGraphImage() {
               color: GENSHU_PALETTE.yang.ink,
             }}
           >
-            讀懂你出生時的原廠設定：東西十脈交叉論證
+            看完命盤，關掉頁面，好好生活
           </div>
           <div style={{ display: "flex", fontSize: "20px", color: GENSHU_PALETTE.yang.muted, lineHeight: 1.6 }}>
             {`結合天文曆法實算與 ${KB_MANIFEST.dbFileCount} 座古典原典，以宋代汝窯天青與日式侘寂留白，為你展開專屬的天賦出廠手冊。`}
           </div>
-        </div>
-
-        {/* Bottom Pillar Book-Slips */}
-        <div style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
-          {pillars.map((label) => (
-            <div
-              key={label}
-              style={{
-                display: "flex",
-                width: "340px",
-                padding: "10px 16px",
-                borderRadius: "6px",
-                background: GENSHU_PALETTE.yang.card,
-                border: "1px solid rgba(62, 54, 44, 0.10)",
-                borderLeft: "2.5px solid #3c6e67",
-                fontSize: "17px",
-                fontWeight: 700,
-                color: GENSHU_PALETTE.yang.ink,
-              }}
-            >
-              {label}
-            </div>
-          ))}
         </div>
       </div>
     ),

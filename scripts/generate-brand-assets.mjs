@@ -98,7 +98,7 @@ const FORM_DIR = (f) => f.startsWith("mark-") ? "mark" : f.startsWith("wordmark-
 /* ---------------- Digital / social / print ---------------- */
 function digitalAssets() {
   const cel = COLORWAYS.celadon, obs = COLORWAYS.obsidian, whi = COLORWAYS.white;
-  const appIcon = (c, name) => svg(1024, 1024, name, mark(512, 512, 700, c), c.bg ?? "#3A6D66");
+  const appIcon = (c, name) => svg(1024, 1024, name, mark(512, 512, 800, c), c.bg ?? "#3A6D66");
   return {
     "digital/app-icon-celadon.svg": appIcon(cel, "GENSHU app icon"),
     "digital/app-icon-white.svg": svg(1024, 1024, "GENSHU app icon (white)", tileMark(512, 512, 760, whi), "#FFFFFF"),
@@ -108,13 +108,13 @@ function digitalAssets() {
     "digital/android-adaptive-monochrome.svg": svg(432, 432, "GENSHU adaptive monochrome", mark(216, 216, 264, { ...COLORWAYS["mono-white"], pivot: "#FFFFFF", cutout: "#000000" }), null),
     "digital/favicon.svg": svg(64, 64, "GENSHU favicon", tileMark(32, 32, 60, cel, { small: true }), null),
     "digital/pwa-icon-maskable.svg": svg(512, 512, "GENSHU maskable icon", mark(256, 256, 330, cel), "#3A6D66"),
-    "social/avatar-celadon.svg": svg(1080, 1080, "GENSHU avatar", tileMark(540, 470, 560, cel) + text("GENSHU", 540, 880, 0.07, cel.fg, "center"), cel.bg),
-    "social/avatar-obsidian.svg": svg(1080, 1080, "GENSHU avatar (obsidian)", tileMark(540, 470, 560, obs) + text("GENSHU", 540, 880, 0.07, obs.fg, "center"), obs.bg),
+    "social/avatar-celadon.svg": svg(1080, 1080, "GENSHU avatar", tileMark(540, 440, 660, cel) + text("GENSHU", 540, 880, 0.07, cel.fg, "center"), cel.bg),
+    "social/avatar-obsidian.svg": svg(1080, 1080, "GENSHU avatar (obsidian)", tileMark(540, 440, 660, obs) + text("GENSHU", 540, 880, 0.07, obs.fg, "center"), obs.bg),
     "social/cover-1500x500.svg": svg(1500, 500, "GENSHU cover", tileMark(250, 250, 300, cel) + text("GENSHU", 470, 248, 0.09, cel.fg) + text("ZH", 476, 348, 0.062, cel.sub) + `<rect x="470" y="382" width="180" height="3" fill="${cel.accent}"/>`, cel.bg),
-    "social/og-1200x630.svg": svg(1200, 630, "GENSHU OG image", tileMark(600, 238, 280, cel) + text("GENSHU", 600, 470, 0.075, cel.fg, "center") + text("ZH_TIGHT", 600, 548, 0.045, cel.sub, "center"), cel.bg),
-    "social/og-obsidian-1200x630.svg": svg(1200, 630, "GENSHU OG image (obsidian)", tileMark(600, 238, 280, obs) + text("GENSHU", 600, 470, 0.075, obs.fg, "center") + text("ZH_TIGHT", 600, 548, 0.045, obs.sub, "center"), obs.bg),
+    "social/og-1200x630.svg": svg(1200, 630, "GENSHU OG image", tileMark(600, 222, 340, cel) + text("GENSHU", 600, 470, 0.075, cel.fg, "center") + text("ZH_TIGHT", 600, 548, 0.045, cel.sub, "center"), cel.bg),
+    "social/og-obsidian-1200x630.svg": svg(1200, 630, "GENSHU OG image (obsidian)", tileMark(600, 222, 340, obs) + text("GENSHU", 600, 470, 0.075, obs.fg, "center") + text("ZH_TIGHT", 600, 548, 0.045, obs.sub, "center"), obs.bg),
     "social/twitter-1600x900.svg": svg(1600, 900, "GENSHU social card", tileMark(800, 340, 380, cel) + text("GENSHU", 800, 660, 0.09, cel.fg, "center") + text("ZH_TIGHT", 800, 756, 0.052, cel.sub, "center"), cel.bg),
-    "social/share-card-1080x1350.svg": svg(1080, 1350, "GENSHU share card", `<rect x="48" y="48" width="984" height="1254" fill="none" stroke="${cel.accent}" stroke-opacity="0.5" stroke-width="2"/>` + tileMark(540, 420, 420, cel) + text("GENSHU", 540, 830, 0.085, cel.fg, "center") + text("MOTTO_A", 540, 950, 0.042, cel.sub, "center") + text("MOTTO_B", 540, 1030, 0.042, cel.sub, "center") + text("GENSHU_APP", 540, 1180, 0.024, cel.accent, "center"), cel.bg),
+    "social/share-card-1080x1350.svg": svg(1080, 1350, "GENSHU share card", tileMark(540, 420, 420, cel) + text("GENSHU", 540, 830, 0.085, cel.fg, "center") + text("MOTTO_A", 540, 950, 0.042, cel.sub, "center") + text("MOTTO_B", 540, 1030, 0.042, cel.sub, "center") + text("GENSHU_APP", 540, 1180, 0.024, cel.accent, "center"), cel.bg),
   };
 }
 function printAssets() {
@@ -329,22 +329,22 @@ function socialExtAssets() {
   const out = {
     "social/ig-post-celadon-quote-1080x1350.svg": svg(1080, 1350, "GENSHU IG post — quote (celadon)",
       `<defs><pattern id="p" width="240" height="240" patternUnits="userSpaceOnUse">${patternBody("enso-orbit", cel)}</pattern></defs><rect width="1080" height="420" fill="url(#p)" opacity="0.55"/>` +
-      postFrame(cel) + tileMark(540, 330, 250, COLORWAYS.celadon) +
+      tileMark(540, 330, 250, COLORWAYS.celadon) +
       text("QUOTE_ZH", 540, 700, 0.085, cel.ink, "center") + divider(540, 790, 420, cel) +
       text("MOTTO_A", 540, 890, 0.04, cel.sub, "center") + text("MOTTO_B", 540, 962, 0.04, cel.sub, "center") +
       text("GENSHU", 540, 1160, 0.045, cel.ink, "center") + text("GENSHU_APP", 540, 1224, 0.02, cel.accent, "center"), cel.bg),
     "social/ig-post-white-editorial-1080x1350.svg": svg(1080, 1350, "GENSHU IG post — editorial (white)",
-      postFrame(whi) + tileMark(150, 170, 120, COLORWAYS.white) + text("GENSHU", 238, 192, 0.042, whi.ink) +
+      tileMark(150, 170, 120, COLORWAYS.white) + text("GENSHU", 238, 192, 0.042, whi.ink) +
       `<rect x="110" y="300" width="860" height="2" fill="${whi.accent}"/>` +
       text("HEADLINE", 110, 520, 0.11, whi.ink) + text("BODY_LINE", 112, 640, 0.045, whi.sub) + text("BODY_LINE", 112, 716, 0.045, whi.sub) +
       divider(540, 860, 420, whi) + ring(540, 1030, 86, whi.accent, 0.4, 1.6, "2 7") + star4(540, 1030, 16, whi.accent, 0.8) + text("CAPTION", 110, 1210, 0.04, whi.sub) + seal(930, 1160, 130, COLORWAYS.white), "#FFFFFF"),
     "social/ig-post-obsidian-gold-1080x1350.svg": svg(1080, 1350, "GENSHU IG post — obsidian gold",
       `<defs><pattern id="p" width="240" height="240" patternUnits="userSpaceOnUse">${patternBody("star-track", obs)}</pattern></defs><rect width="1080" height="1350" fill="url(#p)" opacity="0.5"/>` +
-      postFrame(obs) + tileMark(540, 400, 320, COLORWAYS.obsidian) +
+      tileMark(540, 400, 320, COLORWAYS.obsidian) +
       text("GENSHU", 540, 790, 0.075, obs.ink, "center") + text("ZH_TIGHT", 540, 884, 0.05, obs.sub, "center") +
       divider(540, 980, 420, obs) + text("MOTTO_A", 540, 1080, 0.038, obs.sub, "center") + text("GENSHU_APP", 540, 1200, 0.02, obs.accent, "center"), obs.bg),
     "social/ig-post-daily-1080x1350.svg": svg(1080, 1350, "GENSHU IG post — daily practice",
-      postFrame(cel) + text("DAILY_ZH", 540, 300, 0.13, cel.ink, "center") + divider(540, 410, 420, cel) +
+      text("DAILY_ZH", 540, 300, 0.13, cel.ink, "center") + divider(540, 410, 420, cel) +
       ring(540, 720, 210, cel.accent, 0.8, 2) + ring(540, 720, 178, cel.ink, 0.35, 1.5, "2 8") +
       tileMark(540, 720, 280, COLORWAYS.celadon) +
       text("HEADLINE", 540, 1080, 0.06, cel.ink, "center") + text("GENSHU_APP", 540, 1200, 0.02, cel.accent, "center"), cel.bg),
@@ -377,7 +377,7 @@ function socialExtAssets() {
   for (const [gName, g] of Object.entries(GROUNDS)) {
     out[`social/share-card-v2-${gName}-1080x1350.svg`] = svg(1080, 1350, `GENSHU share card v2 (${gName})`,
       `<defs><pattern id="p" width="240" height="240" patternUnits="userSpaceOnUse">${patternBody("song-lattice", g)}</pattern></defs><rect width="1080" height="300" fill="url(#p)" opacity="0.5"/>` +
-      postFrame(g) + tileMark(540, 470, 360, COLORWAYS[g.cw]) +
+      tileMark(540, 470, 360, COLORWAYS[g.cw]) +
       text("GENSHU", 540, 830, 0.08, g.ink, "center") + divider(540, 920, 420, g) +
       text("MOTTO_A", 540, 1020, 0.042, g.sub, "center") + text("MOTTO_B", 540, 1096, 0.042, g.sub, "center") +
       seal(930, 1180, 110, COLORWAYS[g.cw]) + text("GENSHU_APP", 150, 1210, 0.022, g.accent), g.bg);
