@@ -14,7 +14,7 @@ export default function PricingPage() {
   return (
     <main id="main-content" className="min-h-[100dvh]">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 py-14 sm:py-20 space-y-10">
-        <header className="on-dark space-y-3">
+        <header className="space-y-3">
           <p className="text-[11.5px] tracking-[0.18em] text-[var(--text-muted)]">GENSHU · 玄樞 — 方案與定價</p>
           <h1 className="font-serif-editorial text-3xl sm:text-4xl font-semibold tracking-[0.04em]">
             先免費逛，需要再升級

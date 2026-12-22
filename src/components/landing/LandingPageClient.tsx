@@ -353,7 +353,7 @@ export function LandingPageClient() {
           <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-12 sm:pt-12 sm:pb-16 lg:pt-14 lg:pb-18">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
               {/* Left 7 Cols: Editorial Typography & Metrics */}
-              <div className="on-dark lg:col-span-7 space-y-6 order-1">
+              <div className="lg:col-span-7 space-y-6 order-1">
                 <div className="inline-flex items-center gap-2.5 text-[11.5px] font-display-latin tracking-[0.2em] uppercase text-[var(--text-muted)]">
                   <span
                     className="w-6 h-[1.5px] shrink-0"
