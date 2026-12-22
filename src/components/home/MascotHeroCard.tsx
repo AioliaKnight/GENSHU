@@ -7,8 +7,9 @@ import { resolveSeasonalGreeting, type SeasonalGreetingResult } from "@/lib/seas
 import { composeMascotGreeting, type MascotGreeting } from "@/lib/mascotGreeting";
 
 /**
- * 首頁主角：靈獸與節氣敘事。宣紙底，右欄青瓷拱門由高質感靈獸圖填滿，
- * 左欄文字行寬放寬、卡片高度收斂；問候依日主喜用流日節氣時段與靈獸性格組句。
+ * 首頁主角：靈獸與節氣敘事。去背靈獸立於柔光暈上（無拱門框），
+ * 圖與反應句上下排版永不重疊，圖 contain 完整呈現不裁切；
+ * 問候依日主喜用流日節氣時段與靈獸性格組句。
  * 品牌英文 GENSHU 單行主導（.brand-wordmark nowrap），中文輔助。
  */
 export function MascotHeroCard({
@@ -18,6 +19,8 @@ export function MascotHeroCard({
   xiYong,
   dayMasterGan,
   dayMasterElement,
+  onOpenDaily,
+  onOpenCompanion,
 }: {
   activeMascot: MascotId;
   onSelectMascot: (id: MascotId) => void;
@@ -25,6 +28,8 @@ export function MascotHeroCard({
   xiYong?: string[] | null;
   dayMasterGan?: string | null;
   dayMasterElement?: string | null;
+  onOpenDaily?: () => void;
+  onOpenCompanion?: () => void;
 }) {
   const [seasonal, setSeasonal] = useState<SeasonalGreetingResult | null>(null);
   const [ready, setReady] = useState(false);
@@ -98,14 +103,14 @@ export function MascotHeroCard({
           <div className="flex flex-wrap gap-2 pt-1">
             <button
               type="button"
-              onClick={() => scrollTo("spirit-sanctuary")}
+              onClick={() => (onOpenCompanion ? onOpenCompanion() : scrollTo("spirit-sanctuary"))}
               className="btn-tactile min-h-[44px] whitespace-nowrap rounded-full bg-[var(--accent-brand)] px-5 py-2.5 text-sm font-medium text-white"
             >
               陪{mascot.nameZh}互動
             </button>
             <button
               type="button"
-              onClick={() => scrollTo("daily-hub")}
+              onClick={() => (onOpenDaily ? onOpenDaily() : scrollTo("daily-hub"))}
               className="btn-tactile min-h-[44px] whitespace-nowrap rounded-full border border-[var(--accent-brand)]/50 px-5 py-2.5 text-sm font-medium text-[var(--accent-brand)]"
             >
               看今日運勢
@@ -127,31 +132,34 @@ export function MascotHeroCard({
             ))}
           </div>
         </div>
-        <div className="mascot-stage order-first h-[236px] px-6 pt-4 sm:order-none sm:h-auto sm:min-h-[340px]">
+        <div className="mascot-stage order-first px-6 pt-5 sm:order-none sm:flex sm:items-center sm:py-6">
           <button
             type="button"
             aria-label={`點${mascot.nameZh}互動`}
-            onClick={() => setPoseIdx((i) => (i + 1) % (mascot.stickerSrcs.length + 1) - (i + 1 === mascot.stickerSrcs.length ? mascot.stickerSrcs.length + 1 : 0))}
-            className="btn-tactile relative block h-full w-full cursor-pointer"
+            onClick={() => setPoseIdx((i) => (i + 1 >= mascot.stickerSrcs.length ? -1 : i + 1))}
+            className="btn-tactile relative mx-auto flex w-full max-w-[280px] cursor-pointer flex-col items-center"
           >
-            <Image
-              src={poseIdx >= 0 ? mascot.stickerSrcs[poseIdx].src : mascot.avatarSrc}
-              alt={mascot.nameZh}
-              width={900}
-              height={1125}
-              priority
-              unoptimized
-              className="mascot-blend mx-auto h-full w-auto max-w-[240px] sm:max-w-[280px]"
-            />
-            {poseIdx >= 0 ? (
-              <span className="absolute inset-x-0 bottom-1 text-center text-[13px] text-[var(--text-main)]">
-                {mascot.stickerSrcs[poseIdx].line}
-              </span>
-            ) : (
-              <span className="absolute inset-x-0 bottom-1 text-center text-[11.5px] tracking-[0.14em] text-[var(--text-muted)]">
-                點我互動
-              </span>
-            )}
+            <span className="relative block h-[208px] w-full sm:h-[272px]">
+              <Image
+                src={poseIdx >= 0 ? mascot.stickerSrcs[poseIdx].src : mascot.avatarSrc}
+                alt={mascot.nameZh}
+                width={900}
+                height={900}
+                priority
+                unoptimized
+                className="mascot-blend h-full w-full object-contain"
+              />
+            </span>
+            <span
+              aria-live="polite"
+              className={`flex min-h-[24px] items-center justify-center px-2 pt-1.5 text-center ${
+                poseIdx >= 0
+                  ? "text-[13px] leading-snug text-[var(--text-main)]"
+                  : "text-[11.5px] tracking-[0.14em] text-[var(--text-muted)]"
+              }`}
+            >
+              {poseIdx >= 0 ? mascot.stickerSrcs[poseIdx].line : ""}
+            </span>
           </button>
         </div>
       </div>

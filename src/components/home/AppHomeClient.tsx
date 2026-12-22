@@ -1200,7 +1200,7 @@ export function AppHomeClient() {
           className="relative z-10 flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-8 space-y-6 sm:space-y-7"
         >
           <PwaInstallBanner />
-          <MascotHeroCard activeMascot={activeMascot} onSelectMascot={setActiveMascot} userName={activeName || undefined} />
+          <MascotHeroCard activeMascot={activeMascot} onSelectMascot={setActiveMascot} userName={activeName || undefined} onOpenDaily={() => { setDailyHubTab("briefing"); requestAnimationFrame(() => document.getElementById("daily-hub")?.scrollIntoView({ behavior: "smooth", block: "start" })); }} onOpenCompanion={() => { setDailyHubTab("companion"); requestAnimationFrame(() => document.getElementById("daily-hub")?.scrollIntoView({ behavior: "smooth", block: "start" })); }} />
 
           {/* 1. Unified Celestial Shichen Hero & Active Profile Card — CIS v7.6 Song Monograph */}
           <m.section
@@ -1472,7 +1472,7 @@ export function AppHomeClient() {
           </m.section>
 
           {/* 01. Unified Progressive-Disclosure Daily Hub (Briefing | Mascot Companion + Live Sky Strip) */}
-          <m.section {...fadeUp(0.04)} aria-label="今日中樞" className="space-y-3">
+          <m.section {...fadeUp(0.04)} id="daily-hub" aria-label="今日中樞" className="scroll-mt-20 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2 px-0.5">
               <div className="flex items-center gap-2">
                 <span className="font-mono text-xs font-bold tone-gold tracking-[0.14em]">01</span>
@@ -1623,7 +1623,7 @@ export function AppHomeClient() {
                   </m.div>
                 ) : (
                   <m.div
-                    key="daily-companion-pane"
+                    key="daily-companion-pane" id="spirit-sanctuary"
                     initial={prefersReduced ? false : { opacity: 0, y: 6 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={prefersReduced ? undefined : { opacity: 0, y: -4 }}

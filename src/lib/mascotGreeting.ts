@@ -1,6 +1,15 @@
 import { Solar } from "lunar-typescript";
 import type { MascotId } from "./mascot/genshuTrioProfile";
 import { taipeiToday, type FiveElement, type SeasonalGreetingResult } from "./seasonalGreetings";
+import {
+  dayMasterQuote,
+  pickFlowRelationQuote,
+  pickScenarioQuote,
+  pickSeasonQuote,
+  pickXiYongQuote,
+  type FlowRelationId,
+  type MascotLifeScenarioId,
+} from "./mascot/mascotScenarioQuoteBank";
 
 /**
  * 靈獸問候敘事庫：依日主、喜用、流日、節氣、時段與靈獸性格組句。
@@ -19,6 +28,7 @@ export interface MascotGreetingInput {
   dayMasterElement?: string | null;
   xiYong?: string[] | null;
   seasonal?: SeasonalGreetingResult | null;
+  scenario?: MascotLifeScenarioId | null;
   now?: Date;
 }
 
@@ -158,29 +168,35 @@ export function todayFlowDay(now: Date = new Date()): { ganZhi: string; element:
 }
 
 function personalLine(input: MascotGreetingInput, seed: number): string | null {
-  const { dayMasterGan, xiYong } = input;
+  const { dayMasterGan, xiYong, mascotId } = input;
   const flow = todayFlowDay(input.now ?? new Date());
   const parts: string[] = [];
-  if (dayMasterGan && GAN_LIFE_LINE[dayMasterGan]) {
-    parts.push(GAN_LIFE_LINE[dayMasterGan]);
-  }
+  const ganLine = dayMasterQuote(dayMasterGan, mascotId) ?? (dayMasterGan ? GAN_LIFE_LINE[dayMasterGan] : null);
+  if (ganLine) parts.push(ganLine);
   const xi = (xiYong ?? []).filter(Boolean);
-  if (xi.length > 0) {
-    if (xi.includes(flow.element)) {
-      parts.push(`今天是${flow.ganZhi}日，${flow.element}氣正合你的喜用，順著做事，容易事半功倍。`);
-    } else if (dayMasterGan && GENERATES[flow.element] === GAN_ELEMENT[dayMasterGan]) {
-      parts.push(`今天是${flow.ganZhi}日，${flow.element}生你的${GAN_ELEMENT[dayMasterGan]}，有人幫、事好推，開口求助不丟臉。`);
-    } else if (dayMasterGan && CONTROLS[flow.element] === GAN_ELEMENT[dayMasterGan]) {
-      parts.push(`今天是${flow.ganZhi}日，${flow.element}氣偏重，有點壓著你。慢一點、少爭一點，過了今天就鬆了。`);
-    } else {
-      parts.push(`今天是${flow.ganZhi}日，屬${flow.element}；你的喜用是${xi.join("、")}，飲食起居往喜用靠一點，身體會謝謝你。`);
-    }
+  const dmElement = dayMasterGan ? GAN_ELEMENT[dayMasterGan] : undefined;
+  let relation: FlowRelationId | null = null;
+  if (xi.includes(flow.element)) relation = "xi_yong_day";
+  else if (dmElement && GENERATES[flow.element] === dmElement) relation = "generates_me";
+  else if (dmElement && CONTROLS[flow.element] === dmElement) relation = "controls_me";
+  else if (dmElement && GENERATES[dmElement] === flow.element) relation = "i_generate";
+  else if (dmElement && CONTROLS[dmElement] === flow.element) relation = "i_control";
+  else if (dmElement && dmElement === flow.element) relation = "same_element";
+  if (relation) {
+    parts.push(`今天是${flow.ganZhi}日。${pickFlowRelationQuote(relation, mascotId, seed)}`);
   } else if (dayMasterGan) {
     parts.push(`今天是${flow.ganZhi}日，屬${flow.element}。`);
   }
+  const xiLine = pickXiYongQuote(xi, mascotId, seed + 17);
+  if (xiLine && relation !== "xi_yong_day") parts.push(xiLine);
   parts.push(pick(ELEMENT_CARE[flow.element], seed + flow.element.charCodeAt(0)));
   return parts.length > 0 ? parts.join("") : null;
 }
+
+const WEEKDAY_SCENARIO: MascotLifeScenarioId[] = [
+  "alone_time", "work_pressure", "learning", "health_body",
+  "decision_crossroad", "family_call", "celebration",
+];
 
 export function composeMascotGreeting(input: MascotGreetingInput): MascotGreeting {
   const now = input.now ?? new Date();
@@ -214,6 +230,17 @@ export function composeMascotGreeting(input: MascotGreetingInput): MascotGreetin
   }
 
   if (personal) paragraphs.push(personal);
-  paragraphs.push(pick(DAILY_SCENES[input.mascotId], seed + 31));
+  const taipeiDate = taipeiToday(now);
+  const scenario = input.scenario ?? WEEKDAY_SCENARIO[taipeiDate.getDay()];
+  // 首頁卡片只留一段生活情境：指定情境優先，否則情境／季節／日常三池輪替，維持減法。
+  if (input.scenario) {
+    paragraphs.push(pickScenarioQuote(scenario, input.mascotId, seed + 31));
+  } else if (seed % 3 === 0) {
+    paragraphs.push(pickSeasonQuote(taipeiDate.getMonth() + 1, input.mascotId, seed + 47));
+  } else if (seed % 3 === 1) {
+    paragraphs.push(pickScenarioQuote(scenario, input.mascotId, seed + 31));
+  } else {
+    paragraphs.push(pick(DAILY_SCENES[input.mascotId], seed + 59));
+  }
   return { headline, paragraphs };
 }

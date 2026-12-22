@@ -34,7 +34,7 @@ export interface MascotOccasionMatch {
 
 const BIRTHDAY_QUOTES: Record<MascotId, readonly string[]> = {
   xuanhu: [
-    "嚶嗚！{name}生日快樂！本狐一早把茶金星環擦得亮晶晶，特批你今日萬事免焦慮、好運直接加倍！",
+    "嚶嗚！{name}生日快樂！本狐一早把青瓷雙角擦得亮晶晶，特批你今日萬事免焦慮、好運直接加倍！",
     "嗷嗚～今天是你的專屬太陽返照日！新的一歲不必急著迎合誰，照著自己的節奏發光就最迷人！",
     "呼嚕嚕……本狐把最甜的那塊桂花茶酥留給你了。願你今年遇到的每個轉彎，背後都藏著溫柔的驚喜，生日快樂！",
   ],
