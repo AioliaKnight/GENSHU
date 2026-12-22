@@ -2,6 +2,10 @@
 
 > Active recent releases (`v12.230`–latest). Older historical releases are preserved in [`docs/archive/CHANGELOG_ARCHIVE.md`](./docs/archive/CHANGELOG_ARCHIVE.md).
 
+## [12.297.0] - 2026-12-22
+### Changed
+- **玄小狐定稿落地（方向 1 宋窯青瓷水墨，創辦人定稿）**：白毛藍眼、青瓷小角、星紋耳、額心雲紋、渾天儀吊墜紅寶、嚴格單尾藍灰捲雲。立繪去背 `xuanhu-standing.svg` 同步 hero，Q 版貼圖四態（wave/happy/orb/sleep）去背供互動與社群；角色聖經 `genshuTrioProfile.ts`、CIS §6、靈獸規格書 §2.0 同步。既有 12 態姿勢 PNG 仍舊風格待逐態重繪。引擎未動。
+
 ## [12.296.0] - 2026-12-22
 ### Changed
 - **留白優化（創辦人確認圖後推送）**：專館區改紙紋層次面板、分類編輯索引行、主角大卡破等分、紅框單字籤全站刪除、品牌與落地頁 section 間距收斂。

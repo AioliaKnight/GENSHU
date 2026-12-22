@@ -2,7 +2,7 @@
  * GENSHU · 玄樞 — Official Mascot Trio Character Bible & 41 Animated Scene Registry
  *
  * Canonical 3-Mascot Cast (玄樞書房三靈獸):
- * 1. 玄小狐 (Xuan-Hu)  — 宋窯青瓷單尾靈狐 · 推演、占卦、星軌與洞察
+ * 1. 玄小狐 (Xuan-Hu)  — 星軌單尾小靈狐（宋窯青瓷水墨定稿）· 推演、占卦、星軌與洞察
  * 2. 樞小鶴 (Shu-He)   — 丹頂銜卷小仙鶴   · 晨間黃曆、節氣、開卷與導覽
  * 3. 窯小猊 (Yao-Ni)   — 宋窯雲紋小瑞獸   · 定心落印、情緒安撫與合盤守護
  *
@@ -83,13 +83,13 @@ export const GENSHU_MASCOT_TRIO: Record<MascotId, MascotCharacterSpec> = {
     id: "xuanhu",
     nameZh: "玄小狐",
     nameEn: "Xuan-Hu",
-    species: "宋窯青瓷單尾靈狐",
-    epithet: "宋窯青瓷・單尾伴讀靈狐",
+    species: "星軌單尾小靈狐",
+    epithet: "星軌渾天・單尾伴讀靈狐",
     domain: "六爻占卦、塔羅問事、八字紫微與星軌洞察",
     avatarSrc: "/mascot/xuanhu-hero.svg",
     verbalTics: ["嚶嗚", "嗷嗚", "咻咻", "呼嚕嚕"],
     signatureMotto: "「嚶嗚～天機不是用來嚇人的，是用來讓你走得更從容的！」",
-    archetypeTag: "嘴硬心軟的青瓷毒舌軍師",
+    archetypeTag: "嘴硬心軟的星軌毒舌軍師",
     favoriteThings: ["把唯一一條蓬鬆大尾巴梳到發亮", "深夜泡青瓷烏龍配古籍", "用冷笑話化解主人的焦慮"],
     quirk: "嘴上說自己是最冷靜的書房軍師，一被摸耳朵後面就會瞬間破功呼嚕嚕翻尾巴。",
     petPeeve: "最怕有人問「你怎麼沒有九條尾巴？」——會立刻炸毛強調單尾才是宋窯高訂精品。",
@@ -118,9 +118,10 @@ export const GENSHU_MASCOT_TRIO: Record<MascotId, MascotCharacterSpec> = {
       tarot: "/mascot/xuanhu-tarot-shuffle.png",
     },
     traits: [
-      "嚴格單尾設計：僅一條蓬鬆大尾，尾尖淡硃砂（#DC6046）",
-      "雙耳內側施汝窯青瓷釉色（#3A6D66），頸繫青瓷緞帶領結",
-      "額心淡硃砂印、頭頂懸浮古茶金細星環（#82602d）",
+      "嚴格單尾設計：僅一條蓬鬆大尾，尾根雪白向尾尖漸層藍灰捲雲紋",
+      "雪白長毛、星空藍大圓眼，頭頂一對青瓷小角（第一識別），雙耳深藍灰金星紋",
+      "額心灰藍螺旋雲紋，深藍頸圈懸金渾天儀吊墜紅寶（全角色唯一紅色）",
+      "定稿風格：宋窯青瓷水墨（Lee 2026-12-22 定稿方向 1）；立繪 xuanhu-standing.svg／xuanhu-hero.svg，Q 版貼圖 xuanhu-sticker-{wave,happy,orb,sleep}.svg",
     ],
     personality:
       "機敏毒舌中帶著滿滿溫柔的書房參謀，講求多脈交叉印證、絕不宿命恐嚇；平常愛擺高深架子，其實最愛講狐狸諧音梗哄你笑。",
