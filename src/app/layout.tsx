@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Cinzel, Cormorant_Garamond, Inter, Noto_Sans_TC, Noto_Serif_TC } from "next/font/google";
 import { Toaster } from "sonner";
 import { AppMotionProvider } from "@/components/common/MotionPrimitives";
+import { ConsentGate } from "@/components/common/ConsentGate";
 import { MobileSplashLoader } from "@/components/common/MobileSplashLoader";
 import { GenshuInkDefs } from "@/components/common/GenshuSeal";
 import { PwaServiceWorkerRegistrar } from "@/components/layout/PwaServiceWorkerRegistrar";
@@ -263,6 +264,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <PwaServiceWorkerRegistrar />
           <GenshuInkDefs />
           <MobileSplashLoader />
+          <ConsentGate />
           {children}
         </AppMotionProvider>
         <Toaster

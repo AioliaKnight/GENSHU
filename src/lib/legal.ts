@@ -20,7 +20,7 @@ export const LEGAL_META = {
   supportEmail: "support@genshu.app",
   privacyEmail: "privacy@genshu.app",
   effectiveDate: "2026-12-17",
-  lastUpdated: "2026-12-21",
+  lastUpdated: "2026-12-23",
   deletionResponseSla: "7 個工作日內",
   supportResponseSla: "2 個工作日內",
   minimumAgeGlobal: 13,
@@ -155,6 +155,14 @@ export const DISCLAIMER_HIGHLIGHTS = [
   {
     title: "非醫療、非心理治療、非法律與非投資建議",
     body: "全站所有命盤解讀、五行養生提示、職涯財富分析與合盤建議，均不構成醫師診斷、醫療處置、心理諮商治療、法律意見或金融投資建議。面對健康、情緒困擾、法律爭議或重大財務決策時，請務必諮詢合格專業人員。",
+  },
+  {
+    title: "娛樂參考，不保證準度",
+    body: "所有排盤、預測、評分與節律曲線均為文化符號與統計模型的參考呈現，不保證準確性，也不構成任何結果承諾。活盤記分本的準度僅反映你個人紀錄的核對結果，零紀錄時不顯示實測準度。",
+  },
+  {
+    title: "情緒危機資源",
+    body: "若你正處於情緒低谷或危機之中，請優先尋求真人支持：安心專線 1925（24 小時）、生命線 1995、張老師 1980。本服務不能取代專業協助，也不應延誤你求助的時機。",
   },
   {
     title: "反宿命論與自由意志原則",
