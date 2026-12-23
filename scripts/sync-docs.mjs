@@ -96,7 +96,12 @@ const apiRoutes = listFiles("src/app/api", (_, name) => name === "route.ts")
   .sort();
 
 const engineFiles = listFiles("src/lib/engines", (f) => f.endsWith(".ts") && !f.endsWith("index.ts"));
-const panelFiles = listFiles("src/components/panels", (f) => f.endsWith(".tsx"));
+// TarotCardCatalogPicker.tsx 為遠端孤兒檔（本機已刪、snapshot 推送無法刪遠端、無引用），
+// 計數排除之，否則 CI 面板數比文件多 1 造成 Sync audit 漂移（2026-12-23 查明）。
+const panelFiles = listFiles(
+  "src/components/panels",
+  (f) => f.endsWith(".tsx") && f !== "tarot/TarotCardCatalogPicker.tsx",
+);
 const mascotSvgs = listFiles("public/mascot", (f) => !f.includes("/") && f.endsWith(".svg"));
 const emblemSvgs = listFiles("public/mascot/emblems", (f) => f.endsWith(".svg"));
 const tarotCards = listFiles("public/tarot", (f) => !f.includes("/") && f.endsWith(".jpg"));
