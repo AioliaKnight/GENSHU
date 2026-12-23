@@ -2,6 +2,10 @@
 
 > Active recent releases (`v12.230`–latest). Older historical releases are preserved in [`docs/archive/CHANGELOG_ARCHIVE.md`](./docs/archive/CHANGELOG_ARCHIVE.md).
 
+## [12.328.0] - 2026-12-23
+### Changed
+- **首頁 HERO 立繪池擴充**：新增 7 張高品質成熟進化立繪變體（清晨三獸、秋日黃昏、星河夜、夏荷清晨、三獸雲巔、玄小狐春櫻、雙獸月夜），隨機池 10→17 張，陰陽/季節匹配、壓字安全區照 CIS；識別逐張核對（雙小角單尾、無環、丹頂銜卷羅盤）。引擎未動。
+
 ## [12.327.0] - 2026-12-23
 ### Fixed
 - **CI Sync audit 漂移**：遠端孤兒檔 `TarotCardCatalogPicker.tsx`（本機已刪、snapshot 無法刪遠端）使 CI 面板計數 124 與文件 123 不符；sync-docs 計數排除已知孤兒，文件與 CI 對齊。引擎未動。

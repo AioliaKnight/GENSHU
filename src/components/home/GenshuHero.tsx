@@ -34,6 +34,13 @@ export const HERO_VARIANTS: HeroVariant[] = [
   { id: "autumn", src: "/hero/genshu-hero-autumn.svg", mood: "both", layout: "left", tone: "light", season: "秋", term: "秋分", label: "秋分楓桂" },
   { id: "dongzhi", src: "/hero/genshu-hero-dongzhi.svg", mood: "yin", layout: "left", tone: "light", season: "冬", term: "冬至", label: "冬至雪夜" },
   { id: "xiaohan", src: "/hero/genshu-hero-xiaohan.svg", mood: "yang", layout: "top", tone: "light", season: "冬", term: "小寒", label: "小寒霜梅" },
+  { id: "g", src: "/hero/genshu-hero-g.svg", mood: "yang", layout: "top", tone: "light", label: "清晨三獸" },
+  { id: "h", src: "/hero/genshu-hero-h.svg", mood: "both", layout: "left", tone: "light", season: "秋", label: "秋日黃昏" },
+  { id: "i", src: "/hero/genshu-hero-i.svg", mood: "yin", layout: "top", tone: "dark", label: "星河夜" },
+  { id: "j", src: "/hero/genshu-hero-j.svg", mood: "yang", layout: "top", tone: "light", season: "夏", label: "夏荷清晨" },
+  { id: "k", src: "/hero/genshu-hero-k.svg", mood: "yang", layout: "bottom", tone: "light", label: "三獸雲巔" },
+  { id: "l", src: "/hero/genshu-hero-l.svg", mood: "yang", layout: "top", tone: "light", season: "春", label: "玄小狐春櫻" },
+  { id: "m", src: "/hero/genshu-hero-m.svg", mood: "yin", layout: "left", tone: "dark", label: "雙獸月夜" },
 ];
 
 const TERM_LINES: Record<string, string> = {
