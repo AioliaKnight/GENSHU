@@ -100,21 +100,9 @@ export function PaywallGate({
                   <p className="text-xs sm:text-[13px] text-[var(--text-secondary)] leading-relaxed max-w-2xl">
                     {description}
                   </p>
-                  <div className="tier-tag-row pt-0.5">
-                    <span
-                      className={`tier-tag-static font-semibold ${
-                        isMasterOnly ? "pill-gold" : "pill-brand"
-                      }`}
-                    >
-                      {targetPlan.name}
-                    </span>
-                    {!enforced && (
-                      <span className="tier-tag-static">開放體驗期・免費預覽</span>
-                    )}
-                    <span className="tier-tag-static">
-                      既有檔案與免費功能永久保留，不升級也不會遺失。
-                    </span>
-                  </div>
+                  <p className="text-[11.5px] text-[var(--text-muted)]">
+                    {targetPlan.name}{!enforced ? "・開放體驗期，免費預覽" : ""}・免費功能永久保留，不升級也不會遺失
+                  </p>
                 </div>
               </div>
 
@@ -135,7 +123,7 @@ export function PaywallGate({
 
             {/* Scannable 2-Column Unlock Highlights */}
             {bullets.length > 0 && (
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 reading-well rounded-xl p-3.5 border border-[var(--border-subtle)] text-xs text-[var(--text-secondary)]">
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 text-[13px] text-[var(--text-secondary)]">
                 {bullets.map((b, i) => (
                   <li key={i} className="flex items-start gap-2">
                     <CheckCircle2
@@ -154,12 +142,8 @@ export function PaywallGate({
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-[var(--text-muted)]">
                 <span className="inline-flex items-center gap-1">
                   <ShieldCheck className="w-3.5 h-3.5 tone-brand" />
-                  生辰資料本機私密保存
+                  生辰本機保存・隨時可取消
                 </span>
-                <span>·</span>
-                <span>隨時可取消</span>
-                <span>·</span>
-                <span>官方安全計費與回復購買</span>
                 <span>·</span>
                 <Link href="/terms#subscriptions" className="tone-brand hover:underline">
                   訂閱條款

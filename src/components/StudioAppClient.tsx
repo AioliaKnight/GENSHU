@@ -1215,7 +1215,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                     aria-label={isDefaultDemo ? "輸入生辰" : "編輯生辰或切換命盤"}
                     title={isDefaultDemo ? "輸入生辰" : "換命盤"}
                   >
-                    <SlidersHorizontal className="w-3.5 h-3.5 tone-brand" />
+                    <SlidersHorizontal className="w-4 h-4 text-[var(--text-main)]" />
                     <span className="hidden sm:inline">{isDefaultDemo ? "輸生辰" : "換盤"}</span>
                   </button>
                 </div>
@@ -1251,7 +1251,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                   count === 2
                     ? "grid-cols-2"
                     : count === 4
-                    ? "grid-cols-2"
+                    ? "grid-cols-4"
                     : "grid-cols-3";
                 return (
                   <div
