@@ -3,6 +3,7 @@ import { KB_MANIFEST } from "@/lib/data/kbManifest.generated";
 import { PLAIN_TERM_GLOSSARY } from "@/lib/data/siteWideLexiconDB";
 import { TAROT_78_DECK } from "@/features/tarot/core";
 import {
+  CORE_PUBLIC_ROUTES,
   LANDING_GEO_FAQS,
   SITE_URL,
   STANDALONE_CHILD_APPS,
@@ -108,6 +109,9 @@ ${faqs}
 
 ## Complete Module Directory
 ${routes}
+
+## Core Public Pages
+${CORE_PUBLIC_ROUTES.map((r) => `### ${r.title}\n- URL: ${SITE_URL}${r.path}\n- Summary: ${r.description}`).join("\n\n")}
 
 ## 78 Rider-Waite Tarot Card Encyclopedia Directory
 ${tarotCardDirectory}

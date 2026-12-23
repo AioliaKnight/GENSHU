@@ -40,6 +40,7 @@ assertIncludes("src/app/sitemap.ts", sitemap, "SITE_RELEASE_LASTMOD", "determini
 assertIncludes("src/app/sitemap.ts", sitemap, "TAROT_78_DECK", "78-card sitemap generation");
 assertIncludes("src/app/sitemap.ts", sitemap, '"x-default"', "hreflang x-default");
 assertIncludes("src/app/sitemap.ts", sitemap, '"/wiki"', "/wiki sitemap entry");
+assertIncludes("src/app/sitemap.ts", sitemap, "CORE_PUBLIC_ROUTES", "core public routes (incl. /pricing) in sitemap");
 
 const robots = readText("src/app/robots.ts");
 assertIncludes("src/app/robots.ts", robots, '"/api/mcp"', "MCP crawler allow rule");
