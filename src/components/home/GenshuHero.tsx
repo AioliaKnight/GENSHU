@@ -22,6 +22,7 @@ export interface HeroVariant {
   season?: "春" | "夏" | "秋" | "冬";
   label: string;
   gallery?: boolean;
+  pos?: string;
 }
 
 export const HERO_VARIANTS: HeroVariant[] = [
@@ -52,6 +53,10 @@ export const HERO_VARIANTS: HeroVariant[] = [
   { id: "u", src: "/hero/genshu-hero-u.svg", mood: "both", layout: "top", tone: "light", season: "秋", label: "秋日楓溪三獸" },
   { id: "v", src: "/hero/genshu-hero-v.svg", mood: "yang", layout: "top", tone: "light", season: "夏", label: "夏日竹溪三獸" },
   { id: "w", src: "/hero/genshu-hero-w.svg", mood: "yin", layout: "top", tone: "dark", season: "冬", label: "冬雪夜三獸" },
+  { id: "x", src: "/hero/genshu-hero-x.svg", mood: "yang", layout: "top", tone: "light", label: "藝廊・東方青龍", gallery: true },
+  { id: "y", src: "/hero/genshu-hero-y.svg", mood: "yin", layout: "top", tone: "dark", label: "藝廊・西方獨角獸", gallery: true },
+  { id: "z", src: "/hero/genshu-hero-z.svg", mood: "yang", layout: "top", tone: "light", label: "玄小狐人形進化" },
+  { id: "aa", src: "/hero/genshu-hero-aa.svg", mood: "yang", layout: "top", tone: "light", label: "藝廊・鳳凰與樞小鶴", gallery: true },
 ];
 
 /** 節氣暖句：節氣資訊在首頁只出現這一處，具體生活感，不報幕不倒數訓話。 */
@@ -142,6 +147,7 @@ export function GenshuHero() {
           priority
           unoptimized
           className="genshu-hero-img h-full w-full object-cover"
+          style={variant.pos ? { objectPosition: variant.pos } : undefined}
         />
       ) : (
         <div className="genshu-hero-fallback h-full w-full" aria-hidden="true" />
