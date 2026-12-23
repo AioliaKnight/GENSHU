@@ -902,7 +902,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
           onToggleTheme={handleToggleTheme}
         />
 
-        <div className="relative z-10 max-w-[1380px] mx-auto px-3 sm:px-6 py-3 sm:py-7">
+        <div className="relative z-10 max-w-[1380px] mx-auto px-3 sm:px-6 py-2 sm:py-7">
           {/* PWA Mobile Install Prompt Banner */}
           <div className="mb-3 no-print">
             <PwaInstallBanner />
@@ -1159,9 +1159,9 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
             </aside>
 
             {/* Main Reading & Analysis Column */}
-            <main id="main-content" className="min-w-0 space-y-3.5 sm:space-y-5">
+            <main id="main-content" className="min-w-0 space-y-2.5 sm:space-y-5">
               {/* Unified Single-Row Mobile/Tablet Identity & Transit Year Ribbon (Song-Edition CIS) */}
-              <div className="lg:hidden w-full mobile-dossier-ribbon rounded-xl px-2.5 py-2 flex items-center justify-between gap-2 no-print">
+              <div className="lg:hidden w-full mobile-dossier-ribbon rounded-xl px-2.5 py-1.5 flex items-center justify-between gap-2 no-print">
                 <button
                   type="button"
                   onClick={() => openBirthStudio("create")}
@@ -1169,24 +1169,19 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                   title="點擊編輯生辰或切換命盤"
                 >
                   <div
-                    className={`w-8 h-8 rounded-lg flex items-center justify-center font-serif-editorial font-bold text-[13px] shrink-0 ${
+                    className={`w-7 h-7 rounded-lg flex items-center justify-center font-serif-editorial font-bold text-[13px] shrink-0 ${
                       form.gender === "male" ? "monogram-seal-male" : "monogram-seal-female"
                     }`}
                   >
                     {(form.name.trim() || "緣").slice(0, 1)}
                   </div>
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-1.5 min-w-0">
-                      <span className="font-serif-editorial text-[13px] font-bold text-[var(--text-main)] truncate leading-tight">
-                        {form.name || "緣主"}
-                      </span>
-                      <span className="hidden sm:inline text-[11.5px] font-mono px-1.5 py-0.5 rounded bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] text-[var(--text-secondary)] shrink-0">
-                        {form.gender === "male" ? "乾造" : "坤造"}
-                      </span>
-                    </div>
-                    <div className="text-[11.5px] font-mono tabular-nums text-[var(--text-muted)] truncate leading-tight mt-0.5">
+                  <div className="min-w-0 flex-1 flex items-baseline gap-1.5">
+                    <span className="font-serif-editorial text-[13px] font-bold text-[var(--text-main)] truncate leading-tight shrink-0 max-w-[96px]">
+                      {form.name || "緣主"}
+                    </span>
+                    <span className="hidden sm:inline text-[11.5px] font-mono tabular-nums text-[var(--text-muted)] truncate leading-tight">
                       {form.year}/{pad2(form.month)}/{pad2(form.day)} · {form.unknownTime ? "時辰待定" : `${pad2(form.hour)}:${pad2(form.minute)}`}
-                    </div>
+                    </span>
                   </div>
                 </button>
                 <div className="flex items-center gap-1.5 shrink-0">
@@ -1211,12 +1206,12 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                   <button
                     type="button"
                     onClick={() => openBirthStudio("create")}
-                    className="h-8 w-8 sm:w-auto sm:px-2.5 rounded-lg reading-well border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] text-[11.5px] font-semibold inline-flex items-center justify-center gap-1 cursor-pointer touch-manipulation transition-colors text-[var(--text-main)]"
+                    className="h-8 px-2.5 rounded-lg reading-well border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] text-[11.5px] font-semibold inline-flex items-center justify-center gap-1 cursor-pointer touch-manipulation transition-colors text-[var(--text-main)]"
                     aria-label={isDefaultDemo ? "輸入生辰" : "編輯生辰或切換命盤"}
                     title={isDefaultDemo ? "輸入生辰" : "換命盤"}
                   >
                     <SlidersHorizontal className="w-4 h-4 text-[var(--text-main)]" />
-                    <span className="hidden sm:inline">{isDefaultDemo ? "輸生辰" : "換盤"}</span>
+                    <span>{isDefaultDemo ? "輸生辰" : "換盤"}</span>
                   </button>
                 </div>
               </div>
@@ -1266,7 +1261,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                           type="button"
                           aria-current={isActive ? "page" : undefined}
                           onClick={() => handleNavigate(item.key)}
-                          className={`min-h-[40px] py-2 px-2 rounded-lg font-bold flex items-center justify-center gap-1.5 cursor-pointer touch-manipulation active:scale-[0.97] transition-colors ${
+                          className={`min-h-[40px] py-1.5 px-2 rounded-lg font-bold flex items-center justify-center gap-1.5 cursor-pointer touch-manipulation active:scale-[0.97] transition-colors ${
                             isActive
                               ? "btn-imperial text-[var(--btn-primary-text)]"
                               : "text-[var(--text-muted)] hover:text-[var(--text-main)]"

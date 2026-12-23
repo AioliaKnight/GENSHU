@@ -80,7 +80,7 @@ interface SiteMastheadProps {
 
 /**
  * GENSHU · 玄樞 Unified Song-Edition Gallery Masthead
- * Standardizes height (h-14 sm:h-16), celadon-gold hairline, dual-theme frosted glaze,
+ * Standardizes height (h-12 mobile single-row / sm:h-16), celadon-gold hairline, dual-theme frosted glaze,
  * and scroll-aware elevation across all top-level routes.
  */
 export function SiteMasthead({
@@ -101,7 +101,7 @@ export function SiteMasthead({
     >
       <div data-logo-colorway={accentColorway} className={`${accentColorway ? "header-brand-hairline-adaptive" : "header-brand-hairline"} w-full`} aria-hidden="true" />
       <div
-        className={`${maxWidthClass} mx-auto pl-[max(0.75rem,env(safe-area-inset-left))] pr-[max(0.75rem,env(safe-area-inset-right))] sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-4`}
+        className={`${maxWidthClass} mx-auto pl-[max(0.75rem,env(safe-area-inset-left))] pr-[max(0.75rem,env(safe-area-inset-right))] sm:px-6 h-12 sm:h-16 flex items-center justify-between gap-2 sm:gap-4`}
       >
         <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           {left}
