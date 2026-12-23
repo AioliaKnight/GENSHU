@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { SITE_BRAND, SITE_RELEASE_LASTMOD, SITE_URL } from "@/lib/seoRoutes";
+import { SITE_BRAND, WIKI_ARTICLE_CONTENT_LASTMOD, SITE_URL, langAlternates } from "@/lib/seoRoutes";
 import { WIKI_ARTICLES, getWikiArticleBySlug } from "@/lib/wikiArticles";
 
 export const dynamic = "force-static";
@@ -21,16 +21,12 @@ export async function generateMetadata({
   if (!article) return {};
   const canonical = `${SITE_URL}/wiki/${article.slug}`;
   return {
-    title: `${article.title} | GENSHU`,
+    title: article.title,
     description: article.description,
     keywords: article.keywords,
     alternates: {
       canonical,
-      languages: {
-        "zh-Hant": canonical,
-        "zh-TW": canonical,
-        "x-default": canonical,
-      },
+      languages: langAlternates(canonical),
     },
     openGraph: {
       type: "article",
@@ -65,7 +61,7 @@ export default async function WikiArticlePage({
         headline: article.title,
         description: article.description,
         inLanguage: "zh-Hant-TW",
-        dateModified: SITE_RELEASE_LASTMOD.toISOString(),
+        dateModified: WIKI_ARTICLE_CONTENT_LASTMOD.toISOString(),
         author: { "@type": "Organization", name: SITE_BRAND, url: SITE_URL },
         publisher: { "@type": "Organization", name: SITE_BRAND, url: SITE_URL },
         isPartOf: { "@type": "WebSite", name: SITE_BRAND, url: SITE_URL },

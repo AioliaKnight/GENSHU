@@ -1,12 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { TarotAppShell } from "@/features/tarot/app/TarotAppShell";
 import { TAROT_APP_CONFIG } from "@/features/tarot/app/standaloneConfig";
-import {
-  SITE_BRAND,
-  SITE_URL,
-  buildTarotAppJsonLd,
-  getStandaloneChildApp,
-} from "@/lib/seoRoutes";
+import { SITE_BRAND, SITE_URL, buildTarotAppJsonLd, getStandaloneChildApp, langAlternates } from "@/lib/seoRoutes";
 
 const tarotChildApp = getStandaloneChildApp("tarot-app");
 const canonicalUrl = `${SITE_URL}${tarotChildApp.path}`;
@@ -18,11 +13,7 @@ export const metadata: Metadata = {
   manifest: TAROT_APP_CONFIG.manifestPath,
   alternates: {
     canonical: tarotChildApp.path,
-    languages: {
-      "zh-Hant": tarotChildApp.path,
-      "zh-TW": tarotChildApp.path,
-      "x-default": tarotChildApp.path,
-    },
+    languages: langAlternates(tarotChildApp.path),
   },
   openGraph: {
     type: "website",

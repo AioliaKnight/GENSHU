@@ -38,7 +38,14 @@ const sitemap = readText("src/app/sitemap.ts");
 assertIncludes("src/app/sitemap.ts", sitemap, "STANDALONE_CHILD_APPS", "STANDALONE_CHILD_APPS consumption");
 assertIncludes("src/app/sitemap.ts", sitemap, "SITE_RELEASE_LASTMOD", "deterministic lastModified");
 assertIncludes("src/app/sitemap.ts", sitemap, "TAROT_78_DECK", "78-card sitemap generation");
-assertIncludes("src/app/sitemap.ts", sitemap, '"x-default"', "hreflang x-default");
+assertIncludes("src/app/sitemap.ts", sitemap, "langAlternates", "hreflang zh-Hant + x-default via langAlternates");
+assertIncludes("src/lib/seoRoutes.ts", seoRoutes, '"x-default"', "hreflang x-default in langAlternates");
+assertIncludes("src/app/sitemap.ts", sitemap, "TAROT_CARD_CONTENT_LASTMOD", "tarot card content lastmod tier");
+assertIncludes("src/app/sitemap.ts", sitemap, "WIKI_ARTICLE_CONTENT_LASTMOD", "wiki article content lastmod tier");
+assertIncludes("src/app/sitemap.ts", sitemap, "LEGAL_CONTENT_LASTMOD", "legal content lastmod tier");
+if (seoRoutes.includes('"zh-TW":') || sitemap.includes('"zh-TW":')) {
+  errors.push("[SYNC] redundant zh-TW hreflang entry reintroduced (single-language site: zh-Hant + x-default only)");
+}
 assertIncludes("src/app/sitemap.ts", sitemap, '"/wiki"', "/wiki sitemap entry");
 assertIncludes("src/app/sitemap.ts", sitemap, "CORE_PUBLIC_ROUTES", "core public routes (incl. /pricing) in sitemap");
 assertIncludes("src/app/sitemap.ts", sitemap, "WIKI_ARTICLES", "wiki article pages in sitemap");

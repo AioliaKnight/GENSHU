@@ -2,15 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getPublicKnowledgeCatalog } from "@/lib/data/knowledgeGraphIndex";
 import { WikiEncyclopediaClient } from "@/components/wiki/WikiEncyclopediaClient";
-import { SITE_BRAND, SITE_URL } from "@/lib/seoRoutes";
+import { SITE_BRAND, SITE_URL, langAlternates } from "@/lib/seoRoutes";
 import { WIKI_ARTICLE_GROUPS } from "@/lib/wikiArticles";
 
 export const dynamic = "force-static";
 
 const WIKI_CANONICAL = `${SITE_URL}/wiki`;
-const WIKI_TITLE = "玄樞公開典籍知識圖譜百科 · 83 紫微格局・14 主星・12 宮位・28 星宿 | GENSHU";
-const WIKI_DESC =
-  "GENSHU 玄樞公開命理知識圖譜：收錄 83 條紫微斗數古典格局（成格、破格與救應）、14 主星原典、十二宮心法、六大人生專論軸線與二十八宿擇吉典籍。";
+const WIKI_TITLE = "命理百科・紫微格局與十四主星";
+const WIKI_DESC = "八十三條紫微格局、十四主星、十二宮位與二十八星宿，一條一頁慢慢讀。成格條件、能量狀態與生活對照都寫清楚，查典籍不用再翻厚書。每一頁都能分享給朋友一起討論。";
 
 export const metadata: Metadata = {
   title: WIKI_TITLE,
@@ -26,11 +25,7 @@ export const metadata: Metadata = {
   ],
   alternates: {
     canonical: WIKI_CANONICAL,
-    languages: {
-      "zh-Hant": WIKI_CANONICAL,
-      "zh-TW": WIKI_CANONICAL,
-      "x-default": WIKI_CANONICAL,
-    },
+    languages: langAlternates(WIKI_CANONICAL),
   },
   openGraph: {
     type: "website",

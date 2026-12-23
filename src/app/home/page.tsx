@@ -1,19 +1,15 @@
 import type { Metadata } from "next";
 import { AppHomeClient } from "@/components/home/AppHomeClient";
-import { buildHomeJsonLd, SITE_BRAND, SITE_URL } from "@/lib/seoRoutes";
+import { buildHomeJsonLd, SITE_BRAND, SITE_URL, langAlternates } from "@/lib/seoRoutes";
 
-const HOME_DESC = `GENSHU · 玄樞每日書房：查看個人命盤、今日運勢與月相靜心、每日塔羅、十二時辰與動態活盤，資料預設留存本機，可選用 Google 帳號跨裝置同步。`;
+const HOME_DESC = "打開就是今天：今日運勢、每日塔羅、十二時辰與活盤脈搏，陪你用一分鐘看清今天的節奏。資料留存在本機，想同步再登入就好。看完就關掉頁面，好好過今天，不用一直刷。";
 
 export const metadata: Metadata = {
-  title: "APP 首頁・今日覺察書房",
+  title: "今日覺察・每日書房",
   description: HOME_DESC,
   alternates: {
     canonical: "/home",
-    languages: {
-      "zh-Hant": "/home",
-      "zh-TW": "/home",
-      "x-default": "/home",
-    },
+    languages: langAlternates("/home"),
   },
   openGraph: {
     title: `APP 首頁・今日覺察書房｜${SITE_BRAND}`,

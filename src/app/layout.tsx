@@ -6,6 +6,7 @@ import { MobileSplashLoader } from "@/components/common/MobileSplashLoader";
 import { GenshuInkDefs } from "@/components/common/GenshuSeal";
 import { PwaServiceWorkerRegistrar } from "@/components/layout/PwaServiceWorkerRegistrar";
 import { KB_MANIFEST } from "@/lib/data/kbManifest.generated";
+import { langAlternates } from "@/lib/seoRoutes";
 import "./globals.css";
 
 const inter = Inter({
@@ -44,8 +45,8 @@ const notoSerifTc = Noto_Serif_TC({
 });
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.genshu.app";
-const SITE_TITLE = "GENSHU · 玄樞｜在喧囂的日常裡，留一面真正懂你的安靜明鏡";
-const SITE_DESCRIPTION = `從真太陽時十脈命盤到會隨你演化的「活盤實驗室」，GENSHU（玄樞）整合子平八字、紫微斗數、易經、西洋星盤、人類圖、偉特塔羅與卡巴拉十套東西方體系，把艱澀古籍翻成聽得懂的生活白話，陪你看清何時順勢衝刺、何時留白蓄力。`;
+const SITE_TITLE = "GENSHU · 玄樞｜看懂自己的命盤";
+const SITE_DESCRIPTION = "八字、紫微、西洋星盤、人類圖與塔羅，十套體系用天文實算排盤，古籍翻成生活白話。看懂自己的節奏，何時衝刺、何時留白，日子過得更安心。不用註冊，資料預設留在自己的裝置。";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -99,11 +100,7 @@ export const metadata: Metadata = {
   },
   alternates: {
     canonical: "/",
-    languages: {
-      "zh-Hant": "/",
-      "zh-TW": "/",
-      "x-default": "/",
-    },
+    languages: langAlternates("/"),
   },
   openGraph: {
     type: "website",

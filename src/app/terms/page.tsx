@@ -6,13 +6,13 @@ import {
   LEGAL_META,
   SUBSCRIPTION_POLICY_ITEMS,
 } from "@/lib/legal";
-import { SITE_URL } from "@/lib/seoRoutes";
+import { SITE_URL, langAlternates } from "@/lib/seoRoutes";
 
 export const metadata: Metadata = {
   title: "服務條款與訂閱規範",
   description:
-    "GENSHU · 玄樞 服務條款、自動續訂與取消規範（符合 Apple App Store 3.1.2 與 Google Play 計費政策）、反宿命論免責聲明與智慧財產權條款。",
-  alternates: { canonical: "/terms" },
+    "訂閱、續訂與取消方式一次寫清楚，沒有藏在小字裡的陷阱。GENSHU 陪你自我覺察，重大決定仍請回到生活裡，慢慢想、好好選。有疑問先問我們，不用自己猜。",
+  alternates: { canonical: "/terms", languages: langAlternates("/terms") },
   openGraph: {
     title: `服務條款與訂閱規範｜${LEGAL_META.brandName}`,
     description:

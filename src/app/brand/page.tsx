@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { BRAND_IDENTITY } from "@/lib/brand";
-import { buildBrandJsonLd, SITE_URL } from "@/lib/seoRoutes";
+import { buildBrandJsonLd, SITE_URL, langAlternates } from "@/lib/seoRoutes";
 import { BrandPageClient } from "@/components/brand/BrandPageClient";
 
 export const metadata: Metadata = {
-  title: `品牌故事與常見問答・${BRAND_IDENTITY.shortSubtitle}`,
-  description: `${BRAND_IDENTITY.brandStory.headline} 完整解析轉職決策、雙人合盤、東西十脈自學與專業命理顧問常見問答，結合真太陽時天文實算、宋瓷雙境美學與 GENSHU | TAROT 獨立塔羅聖殿。`,
+  title: "品牌故事與常見問答",
+  description: "為什麼做 GENSHU？不同流派並列、不販賣焦慮，陪你看懂命盤然後好好生活。轉職、合盤、自學與顧問的常見問題，都在這一頁回答。有問題也歡迎寫信來聊聊。",
   keywords: [
     "GENSHU",
     "玄樞",
@@ -21,11 +21,7 @@ export const metadata: Metadata = {
   ],
   alternates: {
     canonical: "/brand",
-    languages: {
-      "zh-Hant": "/brand",
-      "zh-TW": "/brand",
-      "x-default": "/brand",
-    },
+    languages: langAlternates("/brand"),
   },
   openGraph: {
     title: `品牌介紹｜${BRAND_IDENTITY.fullName}`,

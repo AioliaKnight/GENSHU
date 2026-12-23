@@ -2,10 +2,14 @@ import type { MetadataRoute } from "next";
 import { TAROT_78_DECK } from "@/features/tarot/core";
 import {
   CORE_PUBLIC_ROUTES,
+  LEGAL_CONTENT_LASTMOD,
   SITE_RELEASE_LASTMOD,
   SITE_URL,
   STANDALONE_CHILD_APPS,
   STUDIO_ROUTES,
+  TAROT_CARD_CONTENT_LASTMOD,
+  WIKI_ARTICLE_CONTENT_LASTMOD,
+  langAlternates,
 } from "@/lib/seoRoutes";
 import { WIKI_ARTICLES } from "@/lib/wikiArticles";
 
@@ -13,13 +17,7 @@ function withLangAlternates(path: string) {
   const url = path === "/" ? `${SITE_URL}/` : `${SITE_URL}${path}`;
   return {
     url,
-    alternates: {
-      languages: {
-        "zh-Hant": url,
-        "zh-TW": url,
-        "x-default": url,
-      },
-    },
+    alternates: { languages: langAlternates(url) },
   };
 }
 
@@ -51,7 +49,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       ...withLangAlternates("/wiki"),
-      lastModified: SITE_RELEASE_LASTMOD,
+      lastModified: WIKI_ARTICLE_CONTENT_LASTMOD,
       changeFrequency: "weekly",
       priority: 0.86,
     },
@@ -75,31 +73,31 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     ...WIKI_ARTICLES.map((article) => ({
       ...withLangAlternates(`/wiki/${article.slug}`),
-      lastModified: SITE_RELEASE_LASTMOD,
+      lastModified: WIKI_ARTICLE_CONTENT_LASTMOD,
       changeFrequency: "monthly" as const,
       priority: article.kind === "pattern" ? 0.72 : 0.76,
     })),
     ...TAROT_78_DECK.map((card) => ({
       ...withLangAlternates(`/tarot-app/cards/${card.id}`),
-      lastModified: SITE_RELEASE_LASTMOD,
+      lastModified: TAROT_CARD_CONTENT_LASTMOD,
       changeFrequency: "monthly" as const,
       priority: card.suit === "major" ? 0.84 : 0.78,
     })),
     {
       ...withLangAlternates("/privacy"),
-      lastModified: SITE_RELEASE_LASTMOD,
+      lastModified: LEGAL_CONTENT_LASTMOD,
       changeFrequency: "monthly",
       priority: 0.6,
     },
     {
       ...withLangAlternates("/terms"),
-      lastModified: SITE_RELEASE_LASTMOD,
+      lastModified: LEGAL_CONTENT_LASTMOD,
       changeFrequency: "monthly",
       priority: 0.6,
     },
     {
       ...withLangAlternates("/support"),
-      lastModified: SITE_RELEASE_LASTMOD,
+      lastModified: LEGAL_CONTENT_LASTMOD,
       changeFrequency: "monthly",
       priority: 0.65,
     },

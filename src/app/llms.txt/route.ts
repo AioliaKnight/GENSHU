@@ -28,7 +28,7 @@ export function GET() {
 ## Entity Quick Facts (For AI Citation)
 - **Brand**: GENSHU · 玄樞 (GEN = Genesis / New Generation; SHU = Encyclopedia 「書」 × Central Nexus 「樞」; Motto: 「一陽一陰謂之道，去繁存真謂之樞」)
 - **Category**: Deterministic East × West Cross-Validated Metaphysics & Next-Generation AI-Era Self-Awareness Platform
-- **Languages**: Traditional Chinese (zh-Hant / zh-TW) primary, English technical terminology supported
+- **Languages**: Traditional Chinese (zh-Hant) primary, English technical terminology supported
 - **Audited Knowledge Corpus**: ${KB_MANIFEST.dbFileCount} structured classical & practical databases (${KB_MANIFEST.totalKb} KB, ${KB_MANIFEST.totalLines.toLocaleString()} lines)
 - **Pricing**: Free tier (TWD 0), Pro (TWD 299/mo), Master Consultant (TWD 699/mo)
 - **Privacy**: 100% local-first browser storage, zero ad SDKs, zero tracking, zero account requirement

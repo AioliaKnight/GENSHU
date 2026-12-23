@@ -2,11 +2,20 @@ import type { Metadata } from "next";
 import type { TabKey } from "./types";
 import { BRAND_IDENTITY } from "./brand";
 import { KB_MANIFEST } from "./data/kbManifest.generated";
-import { SUPPORT_FAQS } from "./legal";
+import { LEGAL_META, SUPPORT_FAQS } from "./legal";
 import { getModuleGuide } from "./moduleGuides";
 
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.genshu.app";
 export const SITE_BRAND = "GENSHU · 玄樞";
+/**
+ * Hreflang alternates for a single-language (Traditional Chinese) site:
+ * zh-Hant + x-default only. A zh-TW entry pointing at the same URL is
+ * redundant noise for search engines, so it is intentionally omitted.
+ */
+export function langAlternates(path: string): Record<string, string> {
+  return { "zh-Hant": path, "x-default": path };
+}
+
 
 export interface StudioRouteConfig {
   tab: TabKey;
@@ -16,9 +25,9 @@ export interface StudioRouteConfig {
   path: string;
   /** Breadcrumb & short display name */
   name: string;
-  /** Page title (combined with layout.tsx template "%s｜GENSHU · 玄樞") */
+  /** Page title; with the layout template tail it stays within ~30 chars for mobile SERP */
   title: string;
-  /** Meta description tailored for search snippets (80–145 chars) */
+  /** Meta description for search snippets (75-85 chars, warm and concrete) */
   description: string;
   /** Route-specific keywords */
   keywords: string[];
@@ -34,9 +43,9 @@ export const STUDIO_ROUTES: readonly StudioRouteConfig[] = [
     slug: "overview",
     path: "/overview",
     name: "原廠總論",
-    title: "原廠總論・十脈交叉命盤總覽",
+    title: "八字紫微十脈命盤總覽",
     description:
-      `結合天文曆法實算與 ${KB_MANIFEST.dbFileCount} 座古典與實戰原典庫的天賦出廠手冊：整合真太陽時子平八字、紫微斗數、易經梅花、高精度天文星曆西洋星盤、人類圖與 78 張偉特塔羅，透過東西十脈交叉論證提升自我覺察。`,
+      "輸入出生時刻，一次看見八字、紫微、西洋星盤與人類圖的共同訊息。十套體系並列對照，分清天賦底色與今年的節奏，看完回到生活裡慢慢驗證。不用註冊，資料留在自己的裝置裡。",
     keywords: ["GENSHU", "玄樞", "天機玄樞", "八字排盤", "紫微斗數", "西洋星盤", "人類圖", "十脈交叉驗證"],
     priority: 0.96,
     changeFrequency: "daily",
@@ -46,9 +55,9 @@ export const STUDIO_ROUTES: readonly StudioRouteConfig[] = [
     slug: "cross",
     path: "/cross",
     name: "十脈交叉論證",
-    title: "東西十脈 6×10 交叉論證矩陣・共通與矛盾反證",
+    title: "十脈交叉論證・共識與反證",
     description:
-      "將八字、紫微斗數、西洋占星、印度吠陀、人類圖與靈數並置比對，以 6×10 加權矩陣標出十脈共識亮點與張力反證，一眼看懂人生核心底牌。",
+      "同一件事，八字、紫微、星盤、人類圖各自怎麼說？把十套體系放在同一張表裡對照，亮出共識，也誠實留著矛盾，幫你判斷哪句話更值得聽。不同流派並列呈現，不強行合成一句結論。",
     keywords: ["十脈交叉驗證", "東西命理比對", "八字紫微合參", "命理科學論證", "天機玄樞"],
     priority: 0.92,
     changeFrequency: "weekly",
@@ -58,9 +67,9 @@ export const STUDIO_ROUTES: readonly StudioRouteConfig[] = [
     slug: "personal",
     path: "/personal",
     name: "個人原廠剖析",
-    title: "個人原廠深度剖析・六大主題與年度十二月行動指南",
+    title: "個人命盤剖析・六大主題",
     description:
-      "彙整性格底色、事業定位、財富節奏、情感關係、健康平衡與心靈成長六大專卷，並提供未來 12 個月紅綠燈行動指南與高勝率節奏建議。",
+      "性格、事業、財富、感情、健康與心靈，六個主題一次讀完，再附未來十二個月的節奏提醒。寫給正在做決定、想把日子過穩一點的你。讀完關掉頁面，回到生活裡一步一步來。",
     keywords: ["個人命盤剖析", "年度運勢指南", "流月分析", "職涯天賦分析", "人類原廠說明書"],
     priority: 0.92,
     changeFrequency: "weekly",
@@ -70,9 +79,9 @@ export const STUDIO_ROUTES: readonly StudioRouteConfig[] = [
     slug: "living-chart",
     path: "/living-chart",
     name: "活盤實驗室",
-    title: "活盤實驗室・30 天 3D 運勢預測 × 40 題心理測驗動態校準",
+    title: "活盤實驗室・三十天節律預測",
     description:
-      "從靜態命盤升級為個人動態活盤：整合十脈本命底圖、40 題五大人格與榮格認知情境測驗、每日 15 秒體感驗證與 30 天 3D 預測曲線，建立越用越貼近真實生活的個人節律模型。",
+      "命盤加上你的真實感受，才會越用越準。每天花十五秒打卡體感，配合四十題心理測驗，校準未來三十天的能量節律，順勢時衝刺，低潮時留白。把感覺記下來，日子就有了自己的刻度。",
     keywords: [
       "活盤實驗室",
       "30天運勢預測",
@@ -91,9 +100,9 @@ export const STUDIO_ROUTES: readonly StudioRouteConfig[] = [
     slug: "bazi",
     path: "/bazi",
     name: "子平八字排盤",
-    title: "真太陽時子平八字排盤・56 神煞全覽・窮通寶鑑與滴天髓",
+    title: "八字排盤・真太陽時免費排",
     description:
-      "採用天文真太陽時與精準節氣交節排盤，涵蓋四柱十神、五步調候通關喜用仲裁、大運流年流月三級聯動、56 顆古典神煞落位矩陣、窮通寶鑑、滴天髓與三命通會原典實證。",
+      "依出生地經緯度校準真太陽時，排出四柱十神、大運流年與喜用神，附窮通寶鑑、滴天髓原典對照。免費排盤，先看懂自己的五行底色與節奏。第一次接觸八字的人，也能順順讀完。",
     keywords: ["八字排盤", "真太陽時八字", "八字神煞", "窮通寶鑑", "滴天髓", "三命通會", "喜用神"],
     priority: 0.95,
     changeFrequency: "weekly",
@@ -103,9 +112,9 @@ export const STUDIO_ROUTES: readonly StudioRouteConfig[] = [
     slug: "ziwei",
     path: "/ziwei",
     name: "紫微斗數命盤",
-    title: "紫微斗數十二宮排盤・北派 48 飛星四化與 36 古賦實盤",
+    title: "紫微斗數排盤・十二宮免費排",
     description:
-      "完整十二宮三方四正排盤、本命大限流年三代疊宮、北派飛星 48 條四化互飛原典，與骨髓賦、太微賦等 36 條古典格局即時驗證。",
+      "完整十二宮三方四正，疊看本命、大限與流年，北派飛星四化與古典格局即時對照。免費排盤，從命宮開始，一宮一宮讀懂自己的人生地圖。想深入格局與四化，百科裡都有專頁。",
     keywords: ["紫微斗數", "紫微排盤", "飛星四化", "三代疊宮", "骨髓賦", "紫微格局"],
     priority: 0.95,
     changeFrequency: "weekly",
@@ -115,9 +124,9 @@ export const STUDIO_ROUTES: readonly StudioRouteConfig[] = [
     slug: "iching",
     path: "/iching",
     name: "易經八卦・梅花易數",
-    title: "周易 64 卦十翼原典與梅花易數體用起卦工坊",
+    title: "易經六十四卦・梅花易數起卦",
     description:
-      "收錄周易 64 卦完整卦辭、彖傳、象傳、雜卦傳與本互變綜四象推演，結合宋代邵雍梅花易數時間、報數、文字與物象起卦與體用生剋動效推演。",
+      "心裡有個決定拿不定時，來起一卦。周易六十四卦原典白話對照，梅花易數以時間、報數或文字起卦，看體用生剋，給自己一個停下來想的理由。答案不在卦裡，在你讀完之後的選擇裡。",
     keywords: ["易經64卦", "梅花易數", "線上起卦", "周易十翼", "體用生剋", "八卦查詢"],
     priority: 0.94,
     changeFrequency: "weekly",
@@ -127,9 +136,9 @@ export const STUDIO_ROUTES: readonly StudioRouteConfig[] = [
     slug: "natal",
     path: "/natal",
     name: "西洋本命星盤",
-    title: "VSOP87 天文星曆西洋本命星盤・即時行運過境與七政四餘",
+    title: "西洋星盤・本命盤免費排",
     description:
-      "以 VSOP87 高精度天文星曆計算十大行星落座宮位、古典廟旺落陷、希臘 48 幸運點、即時八星逆行雷達與個人流年法達星限。",
+      "十大行星落座與宮位、上升星座與相位一次排好，附即時行運與水星逆行提醒。免費排盤，用星盤的語言，重新認識自己的性格與人生課題。和八字紫微對照著看，輪廓會更立體。",
     keywords: ["西洋星盤", "本命盤", "天文星曆", "水星逆行", "古典占星", "行運過境"],
     priority: 0.92,
     changeFrequency: "weekly",
@@ -139,9 +148,9 @@ export const STUDIO_ROUTES: readonly StudioRouteConfig[] = [
     slug: "humandesign",
     path: "/humandesign",
     name: "人類圖・基因天命",
-    title: "人類圖 BodyGraph 排盤・64 閘門通道與基因天命",
+    title: "人類圖排盤・類型與內在權威",
     description:
-      "精準計算設計與個性雙層太陽度數，完整呈現九大能量中心、類型策略、內在權威、人生角色、四箭頭變數與 64 基因天命陰影天賦轉換。",
+      "你是哪種類型、做決定該聽誰的？排出九大能量中心、六十四閘門通道與人生角色，看懂自己的運作方式，少一點硬撐，多一點順著天賦生活。適合總覺得自己跟別人不一樣的人慢慢讀。",
     keywords: ["人類圖", "人類圖排盤", "BodyGraph", "基因天命", "內在權威", "人類圖通道"],
     priority: 0.92,
     changeFrequency: "weekly",
@@ -151,9 +160,9 @@ export const STUDIO_ROUTES: readonly StudioRouteConfig[] = [
     slug: "kabbalah",
     path: "/kabbalah",
     name: "卡巴拉生命之樹",
-    title: "3D 卡巴拉生命之樹・10 質點 22 路徑與本命星盤對映",
+    title: "卡巴拉生命之樹・十質點路徑",
     description:
-      "互動式 3D 與平面卡巴拉生命之樹，整合 10 質點、22 條希伯來字母路徑、塔羅大牌橋接、拉丁 Gematria 靈數與個人本命行星能量映射。",
+      "十個質點、二十二條路徑，連起塔羅大牌與你的本命行星。用一張樹的圖，慢慢走一遍從物質到心靈的成長階梯，適合靜下來讀的夜晚。一條路徑一張牌，邊讀邊對照自己的故事。",
     keywords: ["卡巴拉生命之樹", "卡巴拉", "生命之樹32路徑", "希伯來字母", "塔羅卡巴拉"],
     priority: 0.88,
     changeFrequency: "weekly",
@@ -163,9 +172,9 @@ export const STUDIO_ROUTES: readonly StudioRouteConfig[] = [
     slug: "tarot",
     path: "/tarot",
     name: "偉特塔羅占卜",
-    title: "78 張 1910 偉特塔羅線上抽牌・實圖三軸牌面互動與榮格解析",
+    title: "塔羅占卜・七十八張偉特牌",
     description:
-      "採用 1910 萊德偉特原典 78 張完整牌組，支援多款經典牌陣、實體牌輸入、三軸實圖視覺互動、古典四階強弱尊貴度與八字喜用元素聯動解讀。",
+      "洗牌、抽牌、看牌面說話。七十八張偉特塔羅支援多種牌陣與實體牌輸入，正逆位白話解析，陪你把心裡那團霧，一張一張看清楚。不用懂術語，牌面會先跟你說話，慢慢來就好。",
     keywords: ["偉特塔羅", "線上塔羅占卜", "78張塔羅牌", "塔羅牌陣", "塔羅牌義", "榮格塔羅"],
     priority: 0.94,
     changeFrequency: "weekly",
@@ -175,9 +184,9 @@ export const STUDIO_ROUTES: readonly StudioRouteConfig[] = [
     slug: "runes",
     path: "/runes",
     name: "北歐盧恩符文",
-    title: "北歐古盧恩 24 符文線上占卜・正逆位原典與神話意象",
+    title: "盧恩符文占卜・二十四符文",
     description:
-      "嚴格遵循歷史古盧恩 Elder Futhark 24 符文（15 可逆、9 對稱，絕不混入現代空白符），提供單符、三符與十字牌陣抽取與古典詩篇深度解讀。",
+      "北歐古盧恩二十四符文，單符、三符與十字牌陣隨心抽取，正逆位附古典詩篇意象。給正在十字路口的你，一個簡短而有力的提醒。抽完記在日誌裡，回頭看會很有意思。",
     keywords: ["盧恩符文", "北歐符文占卜", "Elder Futhark", "24盧恩", "盧恩正逆位"],
     priority: 0.88,
     changeFrequency: "weekly",
@@ -187,9 +196,9 @@ export const STUDIO_ROUTES: readonly StudioRouteConfig[] = [
     slug: "liuyao",
     path: "/liuyao",
     name: "京房六爻納甲",
-    title: "京房六爻納甲排卦・增刪卜易用神旺衰與動變解析",
+    title: "六爻排卦・京房納甲免費排",
     description:
-      "支援時間起卦、銅錢手搖與報數起卦，自動裝配六親六神、世應、旬空、月建日辰生剋與《增刪卜易》原典動變推斷。",
+      "時間起卦、銅錢手搖、報數起卦都可以，自動裝六親六神、世應與旬空，附增刪卜易動變解析。一件事問一卦，看清進退的時機再出手。問得越具體，卦象給的提醒越清楚。",
     keywords: ["六爻排盤", "京房六爻", "納甲排卦", "增刪卜易", "文王卦", "線上起卦"],
     priority: 0.90,
     changeFrequency: "weekly",
@@ -199,9 +208,9 @@ export const STUDIO_ROUTES: readonly StudioRouteConfig[] = [
     slug: "kline",
     path: "/kline",
     name: "人生運勢 K 線",
-    title: "45 年人生運勢 K 線圖・大運流年能量起伏與轉折年份",
+    title: "人生運勢K線・四十五年走勢",
     description:
-      "以金融級 OHLC K 線視覺化呈現 45 年大運與流年綜合能量走勢，標記關鍵紅利期、築底盤整期與十年大運交接轉折點。",
+      "把四十五年的大運流年畫成一條K線，哪幾年順風、哪幾年築底，一眼看清。不是預言命運，是幫你把力氣用在對的年份，安心過日子。低潮的年份也有低潮的過法，不用怕。",
     keywords: ["人生運勢K線", "大運流年圖表", "45年運勢走勢", "八字大運分析"],
     priority: 0.88,
     changeFrequency: "weekly",
@@ -211,9 +220,9 @@ export const STUDIO_ROUTES: readonly StudioRouteConfig[] = [
     slug: "timing",
     path: "/timing",
     name: "專屬擇吉日曆",
-    title: "八字喜用專屬擇吉日曆・未來 7–14 日黃金行動吉日與吉時",
+    title: "擇吉日曆・依八字喜用挑日子",
     description:
-      "依據你的個人八字喜用五行與忌神，篩選未來 7 至 14 天最適合簽約、開業、談判、求職與重要決策的個人化吉日與時辰。",
+      "簽約、開業、談判、求職，挑日子也要看自己的八字。依喜用五行篩選未來十四天的合適日期與時辰，把重要的事，放在對自己順的時刻。黃曆看大家的吉日，這裡看你自己的。",
     keywords: ["個人擇吉", "八字擇日", "黃曆吉時", "簽約吉日", "開業擇日"],
     priority: 0.90,
     changeFrequency: "weekly",
@@ -223,9 +232,9 @@ export const STUDIO_ROUTES: readonly StudioRouteConfig[] = [
     slug: "compat",
     path: "/compat",
     name: "雙人合盤工坊",
-    title: "雙人三體系合盤分析・感情伴侶與商業合夥五行互補評測",
+    title: "雙人合盤・感情與合夥對照",
     description:
-      "結合子平八字日柱合沖、紫微命宮夫妻官祿飛化與西洋星盤比較盤，區分感情、商業合夥與綜合三種視角，給出誠實的互補與磨合指南。",
+      "兩個人合不合，八字、紫微與星盤各有看法。感情、合夥兩種視角分開讀，誠實指出互補與磨合之處，幫你們把話說開，日子過得更順。合盤是為了理解，不是為了貼標籤。",
     keywords: ["雙人合盤", "八字合婚", "情侶合盤", "商業合夥合盤", "星盤合盤"],
     priority: 0.92,
     changeFrequency: "weekly",
@@ -235,9 +244,9 @@ export const STUDIO_ROUTES: readonly StudioRouteConfig[] = [
     slug: "tools",
     path: "/tools",
     name: "奇門・六壬・玄空羅盤",
-    title: "奇門遁甲 81 格・大六壬指南與九運玄空飛星羅盤",
+    title: "奇門遁甲・六壬與玄空羅盤",
     description:
-      "整合拆補轉盤奇門遁甲九宮 81 格、大六壬三傳四課十二將，與九運玄空飛星 24 山雙星斷訣互動羅盤，提供居家與辦公方位布局參考。",
+      "奇門遁甲九宮、大六壬三傳四課、九運玄空飛星羅盤，一頁齊備。搬家、佈局或臨時決策前，查一下方位與時機的能量狀態，心裡更有底。方位對了，心就先安了一半，再談佈局。",
     keywords: ["奇門遁甲", "大六壬", "玄空飛星", "九運風水", "線上羅盤", "居家風水布局"],
     priority: 0.90,
     changeFrequency: "weekly",
@@ -247,9 +256,9 @@ export const STUDIO_ROUTES: readonly StudioRouteConfig[] = [
     slug: "crystal",
     path: "/crystal",
     name: "開運水晶工坊",
-    title: "八字五行喜用開運水晶手串訂製・15 種天然礦石能量配比",
+    title: "五行水晶・依八字喜用配串",
     description:
-      "根據你的八字喜用五行與當前流年需求，精準匹配 15 種天然礦石能量屬性、珠徑比例與左右手佩戴建議，產出專屬水晶配飾規格卡。",
+      "依你的八字喜用五行與今年的節奏，配一條屬於自己的水晶手串。十五種天然礦石的能量配比與佩戴建議，一次整理成專屬規格卡。戴的是提醒，提醒自己照顧好每天的能量。",
     keywords: ["五行水晶", "八字開運水晶", "天然水晶手串", "喜用神水晶推薦"],
     priority: 0.86,
     changeFrequency: "weekly",
@@ -259,9 +268,9 @@ export const STUDIO_ROUTES: readonly StudioRouteConfig[] = [
     slug: "bindrune",
     path: "/bindrune",
     name: "合成符文工坊",
-    title: "北歐專屬合成符文 Bindrune 工坊・個人能量印記生成",
+    title: "合成符文・專屬能量印記",
     description:
-      "依個人意圖與命盤五行能量挑選 2 至 4 枚古盧恩符文，即時合成專屬 Bindrune 幾何護符並附贈傳統詮釋與下載圖卡。",
+      "寫下一個心願，挑二到四枚古盧恩符文，合成只屬於你的幾何印記，附傳統詮釋與圖卡下載。把意圖戴在身上，提醒自己往哪裡走。也可以印下來，放在書桌前陪自己走一段。",
     keywords: ["Bindrune", "合成符文", "北歐護符", "盧恩符文設計"],
     priority: 0.84,
     changeFrequency: "weekly",
@@ -271,9 +280,9 @@ export const STUDIO_ROUTES: readonly StudioRouteConfig[] = [
     slug: "naming",
     path: "/naming",
     name: "康熙命名工坊",
-    title: "康熙筆畫五格三才姓名學・新生兒八字取名與候選名評比",
+    title: "姓名學・康熙筆畫五格三才",
     description:
-      "採用正統康熙字典 13,073 正字筆畫與 13,040 聲調實查天人格地外總五格、81 靈動數理、125 組三才配置、十二生肖喜忌字根與八字五行補益，支援多組候選名字與商號評比。",
+      "幫寶寶取名，或想換個名字重新開始？以康熙筆畫實查五格三才、生肖喜忌與八字五行補益，多組候選名並列評比，慢慢挑，不將就。名字陪一輩子，值得多花一點時間。",
     keywords: ["姓名學", "康熙筆畫", "五格三才", "新生兒取名", "八字命名", "生肖姓名學"],
     priority: 0.92,
     changeFrequency: "weekly",
@@ -285,9 +294,9 @@ export const CORE_PUBLIC_ROUTES = [
   {
     path: "/pricing",
     name: "方案與定價",
-    title: "方案與定價・免費探索版／深度探索版 Pro／專業顧問版 Master",
+    title: "方案與定價・免費開始",
     description:
-      "GENSHU 玄樞三方案完整對照：免費探索版、深度探索版 Pro 與專業顧問版 Master 的月繳、年繳與權益，以定價常數為唯一真相來源。",
+      "免費版就能排八字、紫微、星盤與塔羅，先用用看；想讀得更深，再考慮 Pro 與 Master。價格與權益一次對照清楚，沒有藏起來的收費。看完命盤，關掉頁面，好好生活。",
     priority: 0.82,
     changeFrequency: "weekly" as const,
   },
@@ -301,7 +310,7 @@ export function buildPricingMetadata(): Metadata {
     keywords: ["GENSHU", "玄樞", "定價", "訂閱方案", "Pro", "Master"],
     alternates: {
       canonical: route.path,
-      languages: { "zh-Hant": route.path, "zh-TW": route.path, "x-default": route.path },
+      languages: langAlternates(route.path),
     },
     openGraph: {
       type: "website",
@@ -370,19 +379,15 @@ export function resolveTabFromLocation(pathname: string, search = ""): TabKey | 
 /** Generate complete route-specific Next.js Metadata with canonical URL & OpenGraph/Twitter tags */
 /** Generate Metadata for the official Brand Landing Page ("/") */
 export function buildLandingMetadata(): Metadata {
-  const title = "GENSHU · 玄樞｜你的天賦出廠手冊・天文實算 × 東西十脈自我覺察平台";
-  const description = `結合天文曆法實算與 ${KB_MANIFEST.dbFileCount} 座古典與實戰原典庫的天賦出廠手冊：整合真太陽時子平八字、紫微斗數、易經梅花、高精度天文星曆西洋星盤、人類圖與 78 張偉特塔羅，確定性十脈映照。`;
+  const title = "GENSHU · 玄樞｜八字紫微十脈命盤";
+  const description = "八字、紫微、西洋星盤、人類圖與塔羅，十套體系用天文實算排盤，古籍翻成生活白話。看懂自己的節奏，何時衝刺、何時留白，日子過得更安心。不用註冊，資料預設留在自己的裝置。";
   return {
     title: { absolute: title },
     description,
     keywords: ["GENSHU", "玄樞", "天賦出廠手冊", "八字排盤", "紫微斗數", "偉特塔羅", "西洋星盤", "人類圖", "十脈交叉驗證"],
     alternates: {
       canonical: "/",
-      languages: {
-        "zh-Hant": "/",
-        "zh-TW": "/",
-        "x-default": "/",
-      },
+      languages: langAlternates("/"),
     },
     openGraph: {
       type: "website",
@@ -484,11 +489,7 @@ export function buildRouteMetadata(tab: TabKey): Metadata {
     keywords: route.keywords,
     alternates: {
       canonical: route.path,
-      languages: {
-        "zh-Hant": route.path,
-        "zh-TW": route.path,
-        "x-default": route.path,
-      },
+      languages: langAlternates(route.path),
     },
     openGraph: {
       type: "website",
@@ -741,6 +742,19 @@ export function buildHomeJsonLd(): Record<string, unknown> {
 
 /** Deterministic release timestamp shared by sitemap & structured data (SSOT) */
 export const SITE_RELEASE_LASTMOD = new Date("2026-12-23T00:00:00.000Z");
+/**
+ * Content lastmod tiers (SEO batch C): static content keeps the date its
+ * content actually last changed, instead of moving with every release.
+ * Only module/core pages follow SITE_RELEASE_LASTMOD. Update a tier date
+ * only when that content itself is edited.
+ * - Tarot cards: tarot DBs (src/lib/data/tarot78DB.ts et al.) last edited 2026-12-21.
+ * - Wiki articles: 137 article pages first published 2026-12-23 (batch B).
+ * - Legal/support: LEGAL_META.lastUpdated in src/lib/legal.ts (single source).
+ */
+export const TAROT_CARD_CONTENT_LASTMOD = new Date("2026-12-21T00:00:00.000Z");
+export const WIKI_ARTICLE_CONTENT_LASTMOD = new Date("2026-12-23T00:00:00.000Z");
+export const LEGAL_CONTENT_LASTMOD = new Date(`${LEGAL_META.lastUpdated}T00:00:00.000Z`);
+
 
 export interface StandaloneChildAppConfig {
   id: string;
@@ -765,9 +779,9 @@ export const STANDALONE_CHILD_APPS: readonly StandaloneChildAppConfig[] = [
     path: "/tarot-app",
     brandName: "GENSHU | TAROT",
     brandNameZh: "玄樞塔羅",
-    title: "GENSHU | TAROT 玄樞塔羅｜78 張 1909 偉特塔羅占卜、牌典百科、黃金黎明旬度與塔羅學院",
+    title: "GENSHU | TAROT 玄樞塔羅｜偉特塔羅牌義",
     description:
-      "獨立靜心塔羅 PWA：完整 78 張 1909 萊德偉特牌面與正逆位牌義、10 款經典牌陣、實體牌紀錄、每日靜心抽牌、36 旬度黃金黎明 Book T 系統與 132 題互動學院測驗。",
+      "七十八張偉特塔羅完整牌義與正逆位解析，每日靜心抽牌、多種牌陣與實體牌紀錄，附黃金黎明旬度與塔羅學院。安靜地抽一張，聽聽心裡的聲音。占卜日誌留存在本機，安心記錄。",
     keywords: [
       "玄樞塔羅",
       "GENSHU TAROT",
@@ -916,7 +930,7 @@ export function buildTarotCardJsonLd(input: TarotCardJsonLdInput): Record<string
         headline: `${card.name}（${card.nameEn}）完整塔羅牌義・正逆位、愛情事業與實踐覺察`,
         description: `${card.name}（${card.suitLabel} · ${card.element}元素 · ${card.astro}）正逆位解析、愛情事業與實踐指引。${decanTitle ? `黃金黎明旬度：${decanTitle}。` : ""}`,
         inLanguage: "zh-Hant",
-        dateModified: SITE_RELEASE_LASTMOD.toISOString(),
+        dateModified: TAROT_CARD_CONTENT_LASTMOD.toISOString(),
         mainEntityOfPage: cardUrl,
         author: { "@type": "Organization", name: SITE_BRAND, url: SITE_URL },
         publisher: { "@type": "Organization", name: SITE_BRAND, url: SITE_URL },

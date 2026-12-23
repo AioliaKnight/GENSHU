@@ -15,7 +15,7 @@ import {
   getTarotYesNoTiming,
   type TarotCardDef,
 } from "@/features/tarot/core";
-import { SITE_BRAND, SITE_URL, buildTarotCardJsonLd } from "@/lib/seoRoutes";
+import { SITE_BRAND, SITE_URL, buildTarotCardJsonLd, langAlternates } from "@/lib/seoRoutes";
 
 export const dynamic = "force-static";
 export const dynamicParams = false;
@@ -42,7 +42,7 @@ export async function generateMetadata({
   const canonical = `${SITE_URL}/tarot-app/cards/${card.id}`;
   const yesNo = getTarotYesNoTiming(card.id);
   const decan = getDecanByCardId(card.id);
-  const title = `${card.name}（${card.nameEn}）塔羅牌義・正逆位、愛情事業、是非時機與陰影覺察`;
+  const title = `${card.name}塔羅牌義・正逆位解析`;
   const description = `${card.name}（${card.suitLabel} · ${card.element}元素 · ${card.astro}）正位關鍵字：${card.uprightKeywords.join("、")}；逆位關鍵字：${card.reversedKeywords.join("、")}。${yesNo ? `正位是非傾向「${TAROT_YES_NO_LABEL[yesNo.yesNo]}」，時機節奏：${yesNo.timing}。` : ""}${decan ? `對應黃金黎明 ${decan.sign}${decan.degreeRange}《${decan.bookTTitle}》。` : ""}`;
 
   return {
@@ -62,11 +62,7 @@ export async function generateMetadata({
     ],
     alternates: {
       canonical,
-      languages: {
-        "zh-Hant": canonical,
-        "zh-TW": canonical,
-        "x-default": canonical,
-      },
+      languages: langAlternates(canonical),
     },
     openGraph: {
       type: "article",

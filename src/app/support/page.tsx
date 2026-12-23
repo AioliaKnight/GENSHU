@@ -5,15 +5,15 @@ import { LegalPageShell } from "@/components/legal/LegalPageShell";
 import { SongCornerMarks, SongExhibitionPlate } from "@/components/common/EditorialPrimitives";
 import { LocalDataEraserCard } from "@/components/legal/LocalDataEraserCard";
 import { DATA_DELETION_STEPS, LEGAL_META, SUPPORT_FAQS } from "@/lib/legal";
-import { buildSupportJsonLd, SITE_URL } from "@/lib/seoRoutes";
+import { buildSupportJsonLd, SITE_URL, langAlternates } from "@/lib/seoRoutes";
 
 export const metadata: Metadata = {
-  title: "客服支援與資料刪除中心",
+  title: "支援中心・資料刪除與常見問題",
   description:
-    "GENSHU · 玄樞 官方支援中心：iOS App Store 與 Google Play 訂閱管理、回復購買指南、常見問題解答、客服信箱與一鍵本機資料永久刪除工具。",
+    "訂閱管理、回復購買、常見問題與資料刪除，都在這一頁。想清掉本機紀錄，一鍵就能完成；找不到答案，寫信給我們，真人回覆。我們希望你用得安心，想離開也一樣容易。",
   alternates: {
     canonical: "/support",
-    languages: { "zh-Hant": "/support", "zh-TW": "/support", "x-default": "/support" },
+    languages: langAlternates("/support"),
   },
   openGraph: {
     title: `支援與資料刪除中心｜${LEGAL_META.brandName}`,

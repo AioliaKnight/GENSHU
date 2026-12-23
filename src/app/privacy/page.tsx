@@ -9,13 +9,13 @@ import {
   LEGAL_META,
   PERMISSION_DISCLOSURES,
 } from "@/lib/legal";
-import { SITE_URL } from "@/lib/seoRoutes";
+import { SITE_URL, langAlternates } from "@/lib/seoRoutes";
 
 export const metadata: Metadata = {
   title: "隱私權保護政策",
   description:
-    "GENSHU · 玄樞 隱私權保護政策：本機優先零追蹤架構、Apple App Store 與 Google Play 資料安全揭露、裝置權限說明、兒童隱私保護與一鍵資料刪除機制。",
-  alternates: { canonical: "/privacy" },
+    "你的出生資料預設只留在自己的裝置，不賣資料、不做廣告追蹤。這一頁寫清楚我們收集什麼、不收集什麼，以及如何隨時刪除。看不懂的地方，寫信問我們就好，真人回覆。",
+  alternates: { canonical: "/privacy", languages: langAlternates("/privacy") },
   openGraph: {
     title: `隱私權保護政策｜${LEGAL_META.brandName}`,
     description:
