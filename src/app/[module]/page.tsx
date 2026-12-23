@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { StudioAppClient } from "@/components/StudioAppClient";
+import { ModuleGuideSection } from "@/components/ModuleGuideSection";
+import { getModuleGuide } from "@/lib/moduleGuides";
 import {
   buildRouteJsonLd,
   buildRouteMetadata,
@@ -37,6 +39,7 @@ export default async function StudioModulePage({
   }
 
   const jsonLd = buildRouteJsonLd(route.tab);
+  const guide = getModuleGuide(route.slug);
 
   return (
     <>
@@ -45,6 +48,7 @@ export default async function StudioModulePage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <StudioAppClient initialTab={route.tab} />
+      {guide ? <ModuleGuideSection guide={guide} /> : null}
     </>
   );
 }

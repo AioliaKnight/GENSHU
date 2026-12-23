@@ -3,6 +3,7 @@ import type { TabKey } from "./types";
 import { BRAND_IDENTITY } from "./brand";
 import { KB_MANIFEST } from "./data/kbManifest.generated";
 import { SUPPORT_FAQS } from "./legal";
+import { getModuleGuide } from "./moduleGuides";
 
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.genshu.app";
 export const SITE_BRAND = "GENSHU · 玄樞";
@@ -505,10 +506,11 @@ export function buildRouteMetadata(tab: TabKey): Metadata {
   };
 }
 
-/** Generate Schema.org WebPage + WebApplication + BreadcrumbList JSON-LD for a module route */
+/** Generate Schema.org WebPage + WebApplication + BreadcrumbList + FAQPage JSON-LD for a module route */
 export function buildRouteJsonLd(tab: TabKey): Record<string, unknown> {
   const route = getStudioRouteByTab(tab);
   const fullUrl = route.path === "/" ? SITE_URL : `${SITE_URL}${route.path}`;
+  const guide = getModuleGuide(route.slug);
 
   return {
     "@context": "https://schema.org",
@@ -566,6 +568,21 @@ export function buildRouteJsonLd(tab: TabKey): Record<string, unknown> {
             : []),
         ],
       },
+      ...(guide
+        ? [
+            {
+              "@type": "FAQPage",
+              "@id": `${fullUrl}#faq`,
+              url: fullUrl,
+              inLanguage: "zh-Hant",
+              mainEntity: guide.faqs.map((item) => ({
+                "@type": "Question",
+                name: item.q,
+                acceptedAnswer: { "@type": "Answer", text: item.a },
+              })),
+            },
+          ]
+        : []),
     ],
   };
 }
