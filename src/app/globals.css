@@ -950,6 +950,24 @@ td {
   opacity: 0.28;
 }
 
+/* Mobile: text runs full width, so the backdrop wash must stay a faint
+   right-edge tint — never a pale celadon block sitting over the words. */
+@media (max-width: 640px) {
+  .brand-backdrop-day {
+    opacity: 0.14;
+  }
+  .theme-ink .brand-backdrop-night {
+    opacity: 0.12;
+  }
+  .brand-backdrop-mask-right {
+    -webkit-mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.35) 22%, transparent 52%);
+    mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.35) 22%, transparent 52%);
+  }
+  .brand-backdrop-mask-center {
+    opacity: 0.16;
+  }
+}
+
 /* Pure Flat Taiji Polarity Primary Button (Zero Glare Sweep, Zero Drop Shadow) */
 .btn-imperial {
   background-color: var(--btn-primary-bg);

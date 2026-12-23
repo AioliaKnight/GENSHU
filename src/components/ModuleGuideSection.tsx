@@ -11,7 +11,7 @@ export function ModuleGuideSection({ guide }: { guide: ModuleGuide }) {
       aria-label={guide.heading}
       className="relative bg-[var(--bg-page)] text-[var(--text-main)]"
     >
-      <article className="mx-auto w-full max-w-2xl px-4 pb-28 pt-2 sm:px-6">
+      <article className="mx-auto w-full max-w-2xl px-4 pb-[calc(9rem+env(safe-area-inset-bottom))] pt-2 sm:px-6 md:pb-28">
         <details className="group border-t border-[var(--border-subtle)]">
           <summary className="flex min-h-[52px] cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
             <span>

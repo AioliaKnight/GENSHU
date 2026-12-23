@@ -876,7 +876,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
         className={`relative min-h-[100svh] overflow-x-clip select-none bg-[var(--bg-page)] text-[var(--text-main)] ${
           activeTab === "living-chart"
             ? "pb-[calc(10.25rem+env(safe-area-inset-bottom))]"
-            : "pb-[calc(6.75rem+env(safe-area-inset-bottom))]"
+            : "pb-[calc(8.5rem+env(safe-area-inset-bottom))]"
         } md:pb-12`}
       >
         {/* Ultra-Subtle Living Ambient Celestial Mist Orbs (GPU-composited, zero distraction) */}

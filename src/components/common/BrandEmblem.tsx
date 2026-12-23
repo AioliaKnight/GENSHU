@@ -485,7 +485,7 @@ export function CelestialArchivalBackdrop({
   return (
     <div
       aria-hidden="true"
-      className={`pointer-events-none select-none absolute inset-0 overflow-hidden rounded-[inherit] ${className}`}
+      className={`pointer-events-none select-none absolute inset-0 z-0 overflow-hidden rounded-[inherit] ${className}`}
     >
       <img
         src={asset.day}
