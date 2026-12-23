@@ -9,6 +9,7 @@ import {
   STANDALONE_CHILD_APPS,
   STUDIO_ROUTES,
 } from "@/lib/seoRoutes";
+import { WIKI_ARTICLE_GROUPS, WIKI_ARTICLES } from "@/lib/wikiArticles";
 
 export const dynamic = "force-static";
 
@@ -31,6 +32,17 @@ export function GET() {
   const childApps = STANDALONE_CHILD_APPS.map(
     (app) =>
       `### ${app.brandName} · ${app.brandNameZh}\n- URL: ${SITE_URL}${app.path}\n- Keywords: ${app.keywords.join(", ")}\n- Summary: ${app.description}`
+  ).join("\n\n");
+
+  const wikiArticleDirectory = WIKI_ARTICLE_GROUPS.map(
+    (group) =>
+      `### ${group.label} (${group.articles.length} pages)\n` +
+      group.articles
+        .map(
+          (article) =>
+            `- [${article.name}](${SITE_URL}/wiki/${article.slug}): ${article.description}`
+        )
+        .join("\n")
   ).join("\n\n");
 
   const tarotCardDirectory = TAROT_78_DECK.map(
@@ -70,6 +82,7 @@ export function GET() {
 - Standalone Child Apps: ${STANDALONE_CHILD_APPS.length}
 - Static Tarot Card Encyclopedia Pages: ${TAROT_78_DECK.length}
 - Public Knowledge Graph Wiki: ${SITE_URL}/wiki
+- Static Wiki Article Pages: ${WIKI_ARTICLES.length} (83 patterns + 14 major stars + 12 palaces + 28 lunar mansions, under /wiki/[slug])
 
 ## Seven Pillars of Destiny (玄樞七階哲學)
 ${sevenPillars}
@@ -115,6 +128,9 @@ ${CORE_PUBLIC_ROUTES.map((r) => `### ${r.title}\n- URL: ${SITE_URL}${r.path}\n- 
 
 ## 78 Rider-Waite Tarot Card Encyclopedia Directory
 ${tarotCardDirectory}
+
+## Wiki Article Directory (${WIKI_ARTICLES.length} Pages)
+${wikiArticleDirectory}
 `;
 
   return new Response(body, {

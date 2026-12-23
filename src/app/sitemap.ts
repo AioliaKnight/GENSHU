@@ -7,6 +7,7 @@ import {
   STANDALONE_CHILD_APPS,
   STUDIO_ROUTES,
 } from "@/lib/seoRoutes";
+import { WIKI_ARTICLES } from "@/lib/wikiArticles";
 
 function withLangAlternates(path: string) {
   const url = path === "/" ? `${SITE_URL}/` : `${SITE_URL}${path}`;
@@ -71,6 +72,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: SITE_RELEASE_LASTMOD,
       changeFrequency: route.changeFrequency,
       priority: route.priority,
+    })),
+    ...WIKI_ARTICLES.map((article) => ({
+      ...withLangAlternates(`/wiki/${article.slug}`),
+      lastModified: SITE_RELEASE_LASTMOD,
+      changeFrequency: "monthly" as const,
+      priority: article.kind === "pattern" ? 0.72 : 0.76,
     })),
     ...TAROT_78_DECK.map((card) => ({
       ...withLangAlternates(`/tarot-app/cards/${card.id}`),

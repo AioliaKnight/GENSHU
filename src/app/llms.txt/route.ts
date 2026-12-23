@@ -1,6 +1,7 @@
 import { BRAND_IDENTITY } from "@/lib/brand";
 import { KB_MANIFEST } from "@/lib/data/kbManifest.generated";
 import { CORE_PUBLIC_ROUTES, SITE_URL, STANDALONE_CHILD_APPS, STUDIO_ROUTES } from "@/lib/seoRoutes";
+import { WIKI_ARTICLE_GROUPS, WIKI_ARTICLES } from "@/lib/wikiArticles";
 
 export const dynamic = "force-static";
 
@@ -48,6 +49,7 @@ ${childAppLines}
 - [4-Step Ritual Onboarding](${SITE_URL}/onboarding): True solar time calibration & natal triad card generation.
 - [Brand Story & Philosophy](${SITE_URL}/brand): GENSHU etymology, Seven Pillars of Destiny, Song-kiln aesthetic charter & Mascot Trio culture.
 - [Public Knowledge Graph Wiki](${SITE_URL}/wiki): Structured classical encyclopedia covering 83 ZiWei patterns, 14 major stars, 12 palaces, and 28 lunar mansions.
+- Wiki article pages (${WIKI_ARTICLES.length} static pages under \`/wiki/[slug]\`, each with definition, traits, life context, side-by-side school views with sources, and FAQ): ${WIKI_ARTICLE_GROUPS.map((g) => `${g.label} ${g.articles.length} pages (e.g. ${SITE_URL}/wiki/${g.articles[0].slug})`).join("; ")}. Full directory in /llms-full.txt and /sitemap.xml.
 ${CORE_PUBLIC_ROUTES.map((r) => `- [${r.name}](${SITE_URL}${r.path}): ${r.description}`).join("\n")}
 ${routeLines}
 

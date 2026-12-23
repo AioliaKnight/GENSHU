@@ -41,6 +41,14 @@ assertIncludes("src/app/sitemap.ts", sitemap, "TAROT_78_DECK", "78-card sitemap 
 assertIncludes("src/app/sitemap.ts", sitemap, '"x-default"', "hreflang x-default");
 assertIncludes("src/app/sitemap.ts", sitemap, '"/wiki"', "/wiki sitemap entry");
 assertIncludes("src/app/sitemap.ts", sitemap, "CORE_PUBLIC_ROUTES", "core public routes (incl. /pricing) in sitemap");
+assertIncludes("src/app/sitemap.ts", sitemap, "WIKI_ARTICLES", "wiki article pages in sitemap");
+
+const wikiArticlePage = readText("src/app/wiki/[slug]/page.tsx");
+assertIncludes("src/app/wiki/[slug]/page.tsx", wikiArticlePage, "generateStaticParams", "wiki article static params");
+assertIncludes("src/app/wiki/[slug]/page.tsx", wikiArticlePage, "export const dynamicParams = false", "wiki article dynamicParams=false guard");
+assertIncludes("src/app/wiki/[slug]/page.tsx", wikiArticlePage, "FAQPage", "wiki article FAQ JSON-LD");
+const wikiIndexPage = readText("src/app/wiki/page.tsx");
+assertIncludes("src/app/wiki/page.tsx", wikiIndexPage, "WIKI_ARTICLE_GROUPS", "wiki index links to article pages");
 
 const robots = readText("src/app/robots.ts");
 assertIncludes("src/app/robots.ts", robots, '"/api/mcp"', "MCP crawler allow rule");
@@ -56,6 +64,8 @@ assertIncludes("src/app/llms.txt/route.ts", llms, "/.well-known/mcp.json", "MCP 
 const llmsFull = readText("src/app/llms-full.txt/route.ts");
 assertIncludes("src/app/llms-full.txt/route.ts", llmsFull, "STANDALONE_CHILD_APPS", "child app registry in llms-full.txt");
 assertIncludes("src/app/llms-full.txt/route.ts", llmsFull, "TAROT_78_DECK", "78-card index in llms-full.txt");
+assertIncludes("src/app/llms-full.txt/route.ts", llmsFull, "WIKI_ARTICLES", "wiki article directory in llms-full.txt");
+assertIncludes("src/app/llms.txt/route.ts", llms, "WIKI_ARTICLES", "wiki article pages in llms.txt");
 
 // 2. Verify Tarot App SEO & 78-Card Static Pages
 const tarotPage = readText("src/app/tarot-app/page.tsx");

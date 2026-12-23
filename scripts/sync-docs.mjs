@@ -112,7 +112,16 @@ const testSuites = listFiles("scripts/tests", (f) => f.endsWith(".mjs"));
 const corePublicBlock = (seoSrc.match(/export const CORE_PUBLIC_ROUTES[\s\S]*?\] as const;/) || [""])[0];
 const corePublicRoutes = [...corePublicBlock.matchAll(/path:\s*"([^"]+)"/g)].length;
 const coreRouteCount = 8 + corePublicRoutes;
-const totalStaticSitemapRoutes = coreRouteCount + studioRoutes.length + childApps.length + tarotCards.length;
+// Wiki article pages (/wiki/[slug]) counted from the source DBs, mirroring
+// src/lib/wikiArticles.ts: 83 patterns + 14 stars + 12 palaces + 28 mansions.
+const wikiPatternCount = [...readUtf8("src/lib/data/ziwei83PatternsDB.ts").matchAll(/^\s*p\("P\d+"/gm)].length;
+const palaceCanonSrc = readUtf8("src/lib/data/ziweiPalaceCanonDB.ts");
+const wikiStarCount = [...palaceCanonSrc.matchAll(/starName: "[^"]+"/g)].length;
+const wikiPalaceCount = [...palaceCanonSrc.matchAll(/palaceName: "[^"]+"/g)].length;
+const wikiMansionCount = [...readUtf8("src/lib/data/almanacDailyGodsDB.ts").matchAll(/fullName: "[^"]+"/g)].length;
+const wikiArticleCount = wikiPatternCount + wikiStarCount + wikiPalaceCount + wikiMansionCount;
+const totalStaticSitemapRoutes =
+  coreRouteCount + studioRoutes.length + childApps.length + tarotCards.length + wikiArticleCount;
 const nextVer = (pkg.dependencies?.next || "16.5.1").replace(/^[\^~]/, "");
 const reactVer = (pkg.dependencies?.react || "19.1.0").replace(/^[\^~]/, "");
 const tsVer = (pkg.devDependencies?.typescript || "5.8.3").replace(/^[\^~]/, "");
@@ -136,7 +145,8 @@ const markdown = `# GENSHU · 玄樞 — Live Project State Snapshot (Auto-Gener
 | **Canonical Studio Modules** | **${studioRoutes.length} modules** | \`src/lib/seoRoutes.ts\` (\`STUDIO_ROUTES\`) |
 | **Standalone Child Apps** | **${childApps.length} PWA** (${childApps.map((a) => `\`${a.path}\``).join(", ")}) | \`src/lib/seoRoutes.ts\` (\`STANDALONE_CHILD_APPS\`) |
 | **Static Tarot Card SEO Pages** | **${tarotCards.length} pages** (\`/tarot-app/cards/[cardId]\`) | \`src/app/tarot-app/cards/[cardId]/page.tsx\` |
-| **Total Sitemap Public Routes** | **${totalStaticSitemapRoutes} URLs** (core ${coreRouteCount} + studio ${studioRoutes.length} + child ${childApps.length} + cards ${tarotCards.length}) | \`src/app/sitemap.ts\` |
+| **Static Wiki Article Pages** | **${wikiArticleCount} pages** (\`/wiki/[slug]\`: patterns ${wikiPatternCount} + stars ${wikiStarCount} + palaces ${wikiPalaceCount} + mansions ${wikiMansionCount}) | \`src/lib/wikiArticles.ts\` |
+| **Total Sitemap Public Routes** | **${totalStaticSitemapRoutes} URLs** (core ${coreRouteCount} + studio ${studioRoutes.length} + child ${childApps.length} + cards ${tarotCards.length} + wiki ${wikiArticleCount}) | \`src/app/sitemap.ts\` |
 | **Tarot Academy Handcrafted Quiz** | **${tarotQuizCount} questions** · **${decanCount} Golden Dawn Decans** | \`academyQuizDB.ts\` · \`goldenDawnDecansDB.ts\` |
 | **Curated Static Assets** | **${tarotCards.length}** Tarot JPGs · **${tarotAudio.length}** AI Audio MP3s · **${mascotSvgs.length}** Mascot SVGs · **${emblemSvgs.length}** Emblem SVGs | \`public/tarot/\` · \`public/mascot/\` |
 | **Agent Skills & Test Suites** | **${skills.length} skills** · **${testSuites.length} modular test suites** | \`skills/*/SKILL.md\` · \`scripts/tests/*.mjs\` |
