@@ -2,6 +2,10 @@
 
 > Active recent releases (`v12.230`–latest). Older historical releases are preserved in [`docs/archive/CHANGELOG_ARCHIVE.md`](./docs/archive/CHANGELOG_ARCHIVE.md).
 
+## [12.329.0] - 2026-12-23
+### Fixed
+- **CI Sync audit 真根因**：`npm run release` 更新 `src/lib/seoRoutes.ts` 的 `SITE_RELEASE_LASTMOD` 並據此生成文件，但推送批次漏帶 `seoRoutes.ts`，遠端文件日期與原始碼不一致而使 Sync audit 連續短失敗；本批補推 `seoRoutes.ts` 與同步文件對齊。引擎未動。
+
 ## [12.328.0] - 2026-12-23
 ### Changed
 - **首頁 HERO 立繪池擴充**：新增 7 張高品質成熟進化立繪變體（清晨三獸、秋日黃昏、星河夜、夏荷清晨、三獸雲巔、玄小狐春櫻、雙獸月夜），隨機池 10→17 張，陰陽/季節匹配、壓字安全區照 CIS；識別逐張核對（雙小角單尾、無環、丹頂銜卷羅盤）。引擎未動。
