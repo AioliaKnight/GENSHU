@@ -2,6 +2,10 @@
 
 > Active recent releases (`v12.230`–latest). Older historical releases are preserved in [`docs/archive/CHANGELOG_ARCHIVE.md`](./docs/archive/CHANGELOG_ARCHIVE.md).
 
+## [12.354.0] - 2026-12-24
+### Fixed
+- **CI 流程修復與心情滑桿入口**：e2e 兩處 context 預置活盤同意紀錄，煙霧測試不再被同意對話框擋住；推送流程寫死須帶全部 release 生成文件（package.json、seoRoutes、PROJECT_STATE、kbManifest、AUTO-SYNC 文件），部分推送即 CI sync:audit 失敗。每日打卡卡新增心情天氣二軸滑桿（陰天↔晴天、想睡↔精神），真打卡本機保存、EMA 節奏與低落 1925 劃界接上既有引擎，非診斷。
+
 ## [12.339.0] - 2026-12-23
 ### Changed
 - **工作流程減法與 RAG 檢索層**：刪 release 內重複 audit、合併單一 gate、依批型分級驗證（文件批 verify:fast）、截圖只限視覺批；新增 `npm run rag` 先檢索證據再動手。盤點見 `docs/WORKFLOW_AUDIT_RAG.md`。引擎未動。

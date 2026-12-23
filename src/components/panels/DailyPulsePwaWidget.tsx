@@ -13,9 +13,11 @@ import {
 } from "lucide-react";
 import {
   computeDailyEmaPrecision,
+  computeMoodWeather,
   getLocalDateKey,
   selectAdaptiveEmaQuestion,
   type DailyEmaEntry,
+  type MoodWeatherEntry,
 } from "@/lib/engines/dailyEmaPulseEngine";
 import {
   getNotificationPermissionStatus,
@@ -29,12 +31,18 @@ import {
 } from "@/lib/pwaDailyReminder";
 
 const EMA_STORAGE_KEY = "genshu_daily_ema_entries_v1";
+const MOOD_STORAGE_KEY = "genshu_mood_weather_entries_v1";
 
 export function DailyPulsePwaWidget({ compact = false }: { compact?: boolean }) {
   const todayKey = useMemo(() => getLocalDateKey(), []);
   const [entries, setEntries] = useState<DailyEmaEntry[]>([]);
   const [hydrated, setHydrated] = useState(false);
   const [practiceOffset, setPracticeOffset] = useState(0);
+  // 心情天氣二軸（效價×喚醒）：真打卡資料，本機保存，非診斷
+  const [moodEntries, setMoodEntries] = useState<MoodWeatherEntry[]>([]);
+  const [valence, setValence] = useState(50);
+  const [arousal, setArousal] = useState(50);
+  const [moodSaved, setMoodSaved] = useState(false);
 
   // PWA Notification state
   const [permStatus, setPermStatus] = useState<PwaNotificationSupportStatus>("default");
@@ -50,6 +58,23 @@ export function DailyPulsePwaWidget({ compact = false }: { compact?: boolean }) 
       if (raw) {
         const parsed = JSON.parse(raw);
         if (Array.isArray(parsed)) setEntries(parsed);
+      }
+    } catch {
+      // Ignore storage read errors
+    }
+    try {
+      const rawMood = window.localStorage.getItem(MOOD_STORAGE_KEY);
+      if (rawMood) {
+        const parsedMood = JSON.parse(rawMood);
+        if (Array.isArray(parsedMood)) {
+          setMoodEntries(parsedMood);
+          const todayMood = parsedMood.find((e: MoodWeatherEntry) => e.dateKey === getLocalDateKey());
+          if (todayMood) {
+            setValence(Math.round(todayMood.valence * 100));
+            setArousal(Math.round(todayMood.arousal * 100));
+            setMoodSaved(true);
+          }
+        }
       }
     } catch {
       // Ignore storage read errors
@@ -71,6 +96,24 @@ export function DailyPulsePwaWidget({ compact = false }: { compact?: boolean }) 
   const activeQuestion = adaptiveSelection.question;
 
   const precision = useMemo(() => computeDailyEmaPrecision(entries), [entries]);
+  const moodSummary = useMemo(() => computeMoodWeather(moodEntries), [moodEntries]);
+
+  const handleSaveMood = () => {
+    const entry: MoodWeatherEntry = {
+      dateKey: todayKey,
+      valence: valence / 100,
+      arousal: arousal / 100,
+      answeredAt: new Date().toISOString(),
+    };
+    const next = [...moodEntries.filter((e) => e.dateKey !== todayKey), entry].slice(-90);
+    setMoodEntries(next);
+    setMoodSaved(true);
+    try {
+      window.localStorage.setItem(MOOD_STORAGE_KEY, JSON.stringify(next));
+    } catch {
+      // Ignore storage quota errors
+    }
+  };
 
   // Trigger in-session local PWA reminder if enabled and past reminderTime today
   useEffect(() => {
@@ -315,6 +358,36 @@ export function DailyPulsePwaWidget({ compact = false }: { compact?: boolean }) 
               <span className="tier-meta-item">{precision.nextMilestoneHint}</span>
             </div>
           </div>
+        )}
+      </div>
+
+      {/* 心情天氣二軸滑桿：陰天↔晴天、想睡↔精神，真打卡不合成，非診斷 */}
+      <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-4 sm:p-5 space-y-3">
+        <div className="space-y-0.5">
+          <h4 className="font-serif-editorial text-sm text-[var(--text-main)]">今天的心情天氣</h4>
+          <p className="text-[11.5px] text-[var(--text-muted)]">拉兩下就好，存進你自己的節奏裡。不是診斷，只是陪你看天氣。</p>
+        </div>
+        <div className="space-y-1">
+          <div className="flex justify-between text-[11.5px] text-[var(--text-muted)]"><span>陰天</span><span>晴天</span></div>
+          <input type="range" min={0} max={100} value={valence} aria-label="心情晴陰"
+            onChange={(e) => { setValence(Number(e.target.value)); setMoodSaved(false); }}
+            className="w-full h-11 cursor-pointer accent-[var(--accent-brand)]" />
+        </div>
+        <div className="space-y-1">
+          <div className="flex justify-between text-[11.5px] text-[var(--text-muted)]"><span>想睡</span><span>精神</span></div>
+          <input type="range" min={0} max={100} value={arousal} aria-label="精神程度"
+            onChange={(e) => { setArousal(Number(e.target.value)); setMoodSaved(false); }}
+            className="w-full h-11 cursor-pointer accent-[var(--accent-brand)]" />
+        </div>
+        <div className="flex flex-wrap items-center gap-3">
+          <button type="button" onClick={handleSaveMood}
+            className="btn-imperial min-h-[44px] rounded-xl px-4 py-2 text-sm cursor-pointer">
+            {moodSaved ? "已存下今天的天氣" : "存下今天的天氣"}
+          </button>
+          <span className="text-xs text-[var(--text-secondary)]">{moodSummary.weatherLabel}</span>
+        </div>
+        {moodSummary.supportNote && (
+          <p className="text-xs leading-relaxed text-[var(--text-secondary)]">{moodSummary.supportNote}</p>
         )}
       </div>
 

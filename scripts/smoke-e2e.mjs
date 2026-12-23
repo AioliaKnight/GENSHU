@@ -253,6 +253,8 @@ async function runInteractiveFlows(browser, baseUrl) {
     try {
       window.localStorage.setItem("mingli_theme_v1", JSON.stringify("paper"));
       window.localStorage.setItem("mingli_onboarding_done_v1", "true");
+      // ConsentGate（僅活盤頁）預置同意，避免煙霧測試被對話框擋住（2026-12-24 CI 修復）
+      window.localStorage.setItem("genshu_terms_consent_v1", JSON.stringify({ agreedAt: "2026-12-24T00:00:00.000Z", termsVersion: "e2e" }));
     } catch {
       // ignore
     }
@@ -436,6 +438,8 @@ async function runSuite() {
         try {
           window.localStorage.setItem("mingli_theme_v1", JSON.stringify(themeVal));
           window.localStorage.setItem("mingli_onboarding_done_v1", "true");
+      // ConsentGate（僅活盤頁）預置同意，避免煙霧測試被對話框擋住（2026-12-24 CI 修復）
+      window.localStorage.setItem("genshu_terms_consent_v1", JSON.stringify({ agreedAt: "2026-12-24T00:00:00.000Z", termsVersion: "e2e" }));
         } catch {
           // ignore
         }

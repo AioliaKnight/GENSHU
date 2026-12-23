@@ -20,6 +20,6 @@ description: End-to-end feature delivery workflow for GENSHU · 玄樞 (UI, API,
 4. **Add Regression Guards**: Add or update assertions in `scripts/tests/01–05`.
 5. **SSOT Release & Doc Sync**:
    - Run `node scripts/sync-knowledge-db.mjs --manifest-only` if local DBs changed.
-   - Add a concise entry to `CHANGELOG.md` and run `npm run release` (bumps `package.json`, updates `SITE_RELEASE_LASTMOD`, syncs docs; audits are not re-run here). Push must include `src/lib/seoRoutes.ts`.
+   - Add a concise entry to `CHANGELOG.md` and run `npm run release` (bumps `package.json`, updates `SITE_RELEASE_LASTMOD`, syncs docs; audits are not re-run here). Push must include ALL release-generated files, never a subset (2026-12-24 CI root-cause fix: partial pushes died in sync:audit): `package.json`, `src/lib/seoRoutes.ts`, `docs/PROJECT_STATE.generated.md`, `src/lib/data/kbManifest.generated.ts`, and every `AUTO-SYNC` doc touched by docs:sync (`README.md`, `CHANGELOG.md`, `ARCHITECTURE.md`, `docs/*.md`). Before pushing, list changed files and confirm no generated file is left out; after pushing, check CI final status — deployment health is not CI green.
 6. **Verify Before Completion**:
    - One gate by batch type: docs/copy `npm run verify:fast`; engine/data `npm run verify`; UI/route `npm run gate` + Yang/Yin screenshots.

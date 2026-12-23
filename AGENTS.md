@@ -11,7 +11,7 @@
 
 - **Retrieve before acting**: run `npm run rag -- "<keywords>"` (BM25 over docs/evidence, returns file:line) before proposing or generating; no hit = say unrecorded, never fabricate from memory.
 - **One gate by batch type**: docs/copy-only `npm run verify:fast`; engine/data `npm run verify`; visual/route `npm run gate` (verify+build+e2e) + Yang/Yin screenshots. Screenshots only for visual batches.
-- `npm run release` only bumps version + docs:sync (push must include `src/lib/seoRoutes.ts`); audits live solely in verify — do not re-run them inside release or report each step separately.
+- `npm run release` only bumps version + docs:sync (push must include ALL generated files: `package.json`, `src/lib/seoRoutes.ts`, `docs/PROJECT_STATE.generated.md`, `kbManifest.generated.ts`, every AUTO-SYNC doc — partial pushes die in CI sync:audit, 2026-12-24); audits live solely in verify — do not re-run them inside release or report each step separately.
 
 ## 0. Operational Boundaries (Always / Ask First / Never)
 
