@@ -11,12 +11,12 @@ export function ModuleGuideSection({ guide }: { guide: ModuleGuide }) {
       aria-label={guide.heading}
       className="relative bg-[var(--bg-page)] text-[var(--text-main)]"
     >
-      <article className="mx-auto w-full max-w-3xl px-5 pb-28 pt-2 sm:px-8">
-        <details className="group border-t border-[var(--border-subtle)] pt-6">
+      <article className="mx-auto w-full max-w-2xl px-4 pb-28 pt-2 sm:px-6">
+        <details className="group rounded-[20px] border border-[var(--border-subtle)] bg-[var(--bg-card)] px-5 py-2 sm:px-7">
           <summary className="flex min-h-[52px] cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
             <span>
               <span className="block text-[12px] tracking-[0.18em] text-[var(--text-muted)]">延伸閱讀</span>
-              <span className="font-serif-editorial mt-1 block text-[19px] font-medium leading-snug tracking-wide">{guide.heading}</span>
+              <span className="font-serif-editorial mt-1 block text-[17px] font-medium leading-snug tracking-wide">{guide.heading}</span>
             </span>
             <span aria-hidden="true" className="shrink-0 text-[var(--accent-brand)] transition-transform group-open:rotate-45">＋</span>
           </summary>
@@ -24,32 +24,32 @@ export function ModuleGuideSection({ guide }: { guide: ModuleGuide }) {
           {guide.intro.map((paragraph) => (
             <p
               key={paragraph.slice(0, 24)}
-              className="mt-5 text-[15.5px] leading-[1.95] text-[var(--text-secondary)]"
+              className="mt-4 text-[15px] leading-[1.85] text-[var(--text-secondary)]"
             >
               {paragraph}
             </p>
           ))}
         </div>
 
-        <div className="mt-12">
-          <h3 className="font-serif-editorial text-[19px] font-medium tracking-wide">
+        <div className="mt-9 border-t border-[var(--border-subtle)] pt-7">
+          <h3 className="font-serif-editorial flex items-center gap-2.5 text-[16.5px] font-medium tracking-wide before:h-4 before:w-[3px] before:rounded-full before:bg-[var(--accent-brand)] before:content-['']">
             {guide.howTitle}
           </h3>
           {guide.how.map((paragraph) => (
             <p
               key={paragraph.slice(0, 24)}
-              className="mt-4 text-[15.5px] leading-[1.95] text-[var(--text-secondary)]"
+              className="mt-3.5 text-[15px] leading-[1.85] text-[var(--text-secondary)]"
             >
               {paragraph}
             </p>
           ))}
         </div>
 
-        <div className="mt-12">
-          <h3 className="font-serif-editorial text-[19px] font-medium tracking-wide">
+        <div className="mt-9 border-t border-[var(--border-subtle)] pt-7">
+          <h3 className="font-serif-editorial flex items-center gap-2.5 text-[16.5px] font-medium tracking-wide before:h-4 before:w-[3px] before:rounded-full before:bg-[var(--accent-brand)] before:content-['']">
             不同流派怎麼看
           </h3>
-          <p className="mt-4 text-[15.5px] leading-[1.95] text-[var(--text-secondary)]">
+          <p className="mt-3.5 text-[15px] leading-[1.85] text-[var(--text-secondary)]">
             同一個主題，各派有各派的依據。並列出來，你可以對照自己的經驗，挑最有感的角度往下讀。
           </p>
           <dl className="mt-6 space-y-6">
@@ -61,7 +61,7 @@ export function ModuleGuideSection({ guide }: { guide: ModuleGuide }) {
                 <dt className="text-[15px] font-medium leading-relaxed">
                   {school.name}
                 </dt>
-                <dd className="mt-1.5 text-[15px] leading-[1.9] text-[var(--text-secondary)]">
+                <dd className="mt-1.5 text-[15px] leading-[1.8] text-[var(--text-secondary)]">
                   {school.view}
                 </dd>
               </div>
@@ -69,17 +69,17 @@ export function ModuleGuideSection({ guide }: { guide: ModuleGuide }) {
           </dl>
         </div>
 
-        <div className="mt-12">
-          <h3 className="font-serif-editorial text-[19px] font-medium tracking-wide">
+        <div className="mt-9 border-t border-[var(--border-subtle)] pt-7">
+          <h3 className="font-serif-editorial flex items-center gap-2.5 text-[16.5px] font-medium tracking-wide before:h-4 before:w-[3px] before:rounded-full before:bg-[var(--accent-brand)] before:content-['']">
             常見問題
           </h3>
           <div className="mt-2 divide-y divide-[var(--border-subtle)]">
             {guide.faqs.map((faq) => (
-              <div key={faq.q} className="py-5">
+              <div key={faq.q} className="py-4">
                 <h4 className="text-[15.5px] font-medium leading-relaxed">
                   {faq.q}
                 </h4>
-                <p className="mt-2 text-[15px] leading-[1.9] text-[var(--text-secondary)]">
+                <p className="mt-2 text-[15px] leading-[1.8] text-[var(--text-secondary)]">
                   {faq.a}
                 </p>
               </div>
@@ -87,8 +87,8 @@ export function ModuleGuideSection({ guide }: { guide: ModuleGuide }) {
           </div>
         </div>
 
-        <nav aria-label="延伸閱讀" className="mt-10">
-          <h3 className="font-serif-editorial text-[19px] font-medium tracking-wide">
+        <nav aria-label="延伸閱讀" className="mt-9 border-t border-[var(--border-subtle)] pt-7">
+          <h3 className="font-serif-editorial flex items-center gap-2.5 text-[16.5px] font-medium tracking-wide before:h-4 before:w-[3px] before:rounded-full before:bg-[var(--accent-brand)] before:content-['']">
             延伸閱讀
           </h3>
           <ul className="mt-4 divide-y divide-[var(--border-subtle)] border-y border-[var(--border-subtle)]">
