@@ -3552,3 +3552,23 @@ html.theme-ink .mascot-scene-yang { visibility: hidden; }
     visibility: hidden;
   }
 }
+
+/* iOS Safari nav drift, round 2 (v12.333): the dynamic toolbar resizes the
+   visual viewport while fixed elements anchor to the layout viewport, so a
+   floating dock visibly drifts. dvh page shells resize mid-animation and
+   amplify it (shells now use svh); the full-viewport fixed paper-grain
+   layer (SVG turbulence, mix-blend in yin) forces a repaint of a screen-
+   sized layer on every scroll frame, making fixed/sticky chrome lag and
+   briefly vanish. On phones the grain is removed, smooth scrolling and
+   rubber-banding are contained, and the sticky header is pinned to its
+   own compositor layer like the dock. */
+@media (max-width: 767px) {
+  body::before { display: none; }
+  html { scroll-behavior: auto; }
+  html, body { overscroll-behavior-y: contain; }
+  .header-gallery {
+    transform: translateZ(0);
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+  }
+}

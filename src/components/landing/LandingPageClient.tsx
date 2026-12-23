@@ -304,7 +304,7 @@ export function LandingPageClient() {
   const activeLayer = NAV_GROUPS[activeLayerIdx] ?? NAV_GROUPS[0];
 
   return (
-    <div id="top" className="min-h-[100dvh] flex flex-col relative">
+    <div id="top" className="min-h-[100svh] flex flex-col relative">
       {/* 1. Unified Song-Edition Brand Masthead */}
       <SiteMasthead
         maxWidthClass="max-w-6xl"

@@ -1105,8 +1105,8 @@ export function AppHomeClient() {
         };
 
   return (
-    <div className={isYin ? "theme-ink min-h-[100dvh]" : "min-h-[100dvh]"}>
-      <div className="min-h-[100dvh] flex flex-col bg-[var(--bg-page)] text-[var(--text-main)] relative overflow-x-clip pb-[calc(7.5rem+env(safe-area-inset-bottom))] md:pb-10">
+    <div className={isYin ? "theme-ink min-h-[100svh]" : "min-h-[100svh]"}>
+      <div className="min-h-[100svh] flex flex-col bg-[var(--bg-page)] text-[var(--text-main)] relative overflow-x-clip pb-[calc(7.5rem+env(safe-area-inset-bottom))] md:pb-10">
         {/* Unified Song-Edition Brand Masthead */}
         <SiteMasthead
           maxWidthClass="max-w-5xl"

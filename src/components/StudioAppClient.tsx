@@ -870,9 +870,9 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
   const activeTabMeta = DESKTOP_TABS.find((t) => t.key === activeTab);
 
   return (
-    <div className={inkNightMode ? "theme-ink min-h-[100dvh]" : "min-h-[100dvh]"}>
+    <div className={inkNightMode ? "theme-ink min-h-[100svh]" : "min-h-[100svh]"}>
       <div
-        className={`relative min-h-[100dvh] overflow-x-clip select-none bg-[var(--bg-page)] text-[var(--text-main)] ${
+        className={`relative min-h-[100svh] overflow-x-clip select-none bg-[var(--bg-page)] text-[var(--text-main)] ${
           activeTab === "living-chart"
             ? "pb-[calc(10.25rem+env(safe-area-inset-bottom))]"
             : "pb-[calc(6.75rem+env(safe-area-inset-bottom))]"

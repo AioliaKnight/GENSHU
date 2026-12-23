@@ -104,7 +104,7 @@ export function BrandPageClient() {
   };
 
   return (
-    <div id="top" className="min-h-[100dvh] flex flex-col relative bg-[var(--bg-page)] text-[var(--text-main)]">
+    <div id="top" className="min-h-[100svh] flex flex-col relative bg-[var(--bg-page)] text-[var(--text-main)]">
       {/* 1. Unified Song-Edition Brand Masthead */}
       <SiteMasthead
         maxWidthClass="max-w-6xl"
