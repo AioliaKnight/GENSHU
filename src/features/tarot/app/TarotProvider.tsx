@@ -508,10 +508,13 @@ export function TarotProvider({
 
   const recordDailyRitual = useCallback(() => {
     if (typeof window === "undefined") return;
+    const taipeiKey = (d: Date) =>
+      new Intl.DateTimeFormat("en-CA", {
+        year: "numeric", month: "2-digit", day: "2-digit", timeZone: "Asia/Taipei",
+      }).format(d);
     const now = new Date();
-    const todayKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
-    const yest = new Date(now.getTime() - 86400000);
-    const yestKey = `${yest.getFullYear()}-${String(yest.getMonth() + 1).padStart(2, "0")}-${String(yest.getDate()).padStart(2, "0")}`;
+    const todayKey = taipeiKey(now);
+    const yestKey = taipeiKey(new Date(now.getTime() - 86400000));
     try {
       const raw = window.localStorage.getItem("genshu_tarot_daily_streak_v1");
       const prev = raw ? (JSON.parse(raw) as { lastDate?: string; count?: number }) : {};

@@ -32,11 +32,11 @@ interface DailyTarotCardProps {
 }
 
 function getLocalDateKey(): string {
-  const now = new Date();
-  const y = now.getFullYear();
-  const m = String(now.getMonth() + 1).padStart(2, "0");
-  const d = String(now.getDate()).padStart(2, "0");
-  return `${y}-${m}-${d}`;
+  // Asia/Taipei date on both server and client: local timezone made SSR (UTC)
+  // daily card differ from the browser between 00:00-08:00 Taipei (#418).
+  return new Intl.DateTimeFormat("en-CA", {
+    year: "numeric", month: "2-digit", day: "2-digit", timeZone: "Asia/Taipei",
+  }).format(new Date());
 }
 
 export function DailyTarotCard({

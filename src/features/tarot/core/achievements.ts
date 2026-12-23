@@ -68,11 +68,10 @@ export interface DailyQuestItem {
 export const ACHIEVEMENT_STORAGE_KEY = "genshu_tarot_achievements_v1";
 
 export function getTodayKey(): string {
-  const now = new Date();
-  const y = now.getFullYear();
-  const m = String(now.getMonth() + 1).padStart(2, "0");
-  const d = String(now.getDate()).padStart(2, "0");
-  return `${y}-${m}-${d}`;
+  // Asia/Taipei date both sides to avoid SSR/client day mismatch (#418).
+  return new Intl.DateTimeFormat("en-CA", {
+    year: "numeric", month: "2-digit", day: "2-digit", timeZone: "Asia/Taipei",
+  }).format(new Date());
 }
 
 export function createDefaultAchievementState(): AchievementProgressState {
