@@ -81,7 +81,7 @@ export const STUDIO_ROUTES: readonly StudioRouteConfig[] = [
     name: "活盤實驗室",
     title: "活盤實驗室・三十天節律預測",
     description:
-      "命盤加上你的真實感受，才會越用越準。每天花十五秒打卡體感，配合四十題心理測驗，校準未來三十天的能量節律，順勢時衝刺，低潮時留白。把感覺記下來，日子就有了自己的刻度。",
+      "命盤加上你的真實感受，才會越用越準。每天花十五秒打卡體感，配合五十二題心理測驗，校準未來三十天的能量節律，順勢時衝刺，低潮時留白。把感覺記下來，日子就有了自己的刻度。",
     keywords: [
       "活盤實驗室",
       "30天運勢預測",
@@ -300,6 +300,15 @@ export const CORE_PUBLIC_ROUTES = [
     priority: 0.82,
     changeFrequency: "weekly" as const,
   },
+  {
+    path: "/research",
+    name: "原創研究與方法",
+    title: "十脈同題對照・記分本方法",
+    description:
+      "GENSHU 原創方法公開：同一道題，十套體系各自怎麼說、共識與矛盾怎麼並列；活盤預測事前寫死、事後攤開核對，分類記分不混總準度。方法與邊界一次說清，歡迎引用並標明出處。",
+    priority: 0.88,
+    changeFrequency: "weekly" as const,
+  },
 ] as const;
 
 export function buildPricingMetadata(): Metadata {
@@ -321,6 +330,57 @@ export function buildPricingMetadata(): Metadata {
       description: route.description,
     },
     twitter: { card: "summary_large_image", title: `${route.name}｜${SITE_BRAND}`, description: route.description },
+  };
+}
+
+
+export const RESEARCH_PUBLISHED = new Date("2026-12-23T00:00:00.000Z");
+
+export function buildResearchMetadata(): Metadata {
+  const route = CORE_PUBLIC_ROUTES[1];
+  return {
+    title: route.title,
+    description: route.description,
+    keywords: ["GENSHU", "玄樞", "十脈交叉", "活盤記分本", "預測核對", "命理方法"],
+    alternates: { canonical: route.path, languages: langAlternates(route.path) },
+    openGraph: {
+      type: "article",
+      locale: "zh_TW",
+      url: `${SITE_URL}${route.path}`,
+      siteName: SITE_BRAND,
+      title: `${route.name}｜${SITE_BRAND}`,
+      description: route.description,
+    },
+    twitter: { card: "summary_large_image", title: `${route.name}｜${SITE_BRAND}`, description: route.description },
+  };
+}
+
+export function buildResearchJsonLd() {
+  const url = `${SITE_URL}/research`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": `${url}#article`,
+        url,
+        headline: "十脈同題對照與活盤記分本方法｜GENSHU · 玄樞原創研究",
+        description: CORE_PUBLIC_ROUTES[1].description,
+        inLanguage: "zh-Hant-TW",
+        datePublished: RESEARCH_PUBLISHED.toISOString(),
+        dateModified: RESEARCH_PUBLISHED.toISOString(),
+        author: { "@type": "Organization", "@id": `${SITE_URL}#organization`, name: SITE_BRAND, url: SITE_URL },
+        publisher: { "@type": "Organization", "@id": `${SITE_URL}#organization`, name: SITE_BRAND, url: SITE_URL },
+        mainEntityOfPage: url,
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "GENSHU", item: SITE_URL },
+          { "@type": "ListItem", position: 2, name: "原創研究與方法", item: url },
+        ],
+      },
+    ],
   };
 }
 
@@ -930,10 +990,11 @@ export function buildTarotCardJsonLd(input: TarotCardJsonLdInput): Record<string
         headline: `${card.name}（${card.nameEn}）完整塔羅牌義・正逆位、愛情事業與實踐覺察`,
         description: `${card.name}（${card.suitLabel} · ${card.element}元素 · ${card.astro}）正逆位解析、愛情事業與實踐指引。${decanTitle ? `黃金黎明旬度：${decanTitle}。` : ""}`,
         inLanguage: "zh-Hant",
+        datePublished: TAROT_CARD_CONTENT_LASTMOD.toISOString(),
         dateModified: TAROT_CARD_CONTENT_LASTMOD.toISOString(),
         mainEntityOfPage: cardUrl,
-        author: { "@type": "Organization", name: SITE_BRAND, url: SITE_URL },
-        publisher: { "@type": "Organization", name: SITE_BRAND, url: SITE_URL },
+        author: { "@type": "Organization", "@id": `${SITE_URL}#organization`, name: SITE_BRAND, url: SITE_URL },
+        publisher: { "@type": "Organization", "@id": `${SITE_URL}#organization`, name: SITE_BRAND, url: SITE_URL },
       },
       {
         "@type": "DefinedTerm",

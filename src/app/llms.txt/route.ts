@@ -36,7 +36,7 @@ export function GET() {
 ## Core Architecture & Differentiation
 - **Zero-Hallucination Deterministic Astronomical Core**: All birth charts use true solar time (longitude + Equation of Time), historical DST guards, VSOP87 planetary ephemeris, and traditional lunisolar astronomical calendars. Identical birth inputs produce 100% reproducible outputs.
 - **East × West 6×10 Cross-Verification**: Calibrated 3-tier hierarchy (BaZi 25% + ZiWei 22% as Eastern primary core; Western Natal 16% + Vedic 10% + Human Design 9% as Western primary core; Nameology 2% secondary modifier) highlighting both consensus and counter-evidence.
-- **Living-Chart Lab (活盤實驗室 — ${SITE_URL}/living-chart)**: Upgrades static birth charts into a self-calibrating personal rhythm model across 4 pillars: (1) 30-day 3D forecast curve with plain-language tension alerts (微幅波動 / 變動提醒 / 轉折高峰), (2) 15-second daily energy check-in & forecast accuracy ledger, (3) 40-question psychometric calibration (IPIP OCEAN + Jung 8 + Decision scenarios), and (4) 3-route decision simulator.
+- **Living-Chart Lab (活盤實驗室 — ${SITE_URL}/living-chart)**: Upgrades static birth charts into a self-calibrating personal rhythm model across 4 pillars: (1) 30-day 3D forecast curve with plain-language tension alerts (微幅波動 / 變動提醒 / 轉折高峰), (2) 15-second daily energy check-in & forecast accuracy ledger, (3) 52-question psychometric calibration (IPIP OCEAN + Jung 8 + Decision scenarios), and (4) 3-route decision simulator.
 - **Seven Pillars of Destiny Philosophy**: 一命二運三風水，四積陰德五讀書，六名七相 — explicitly anti-fatalistic, framing metaphysics as a structured self-awareness & timing compass.
 
 ## Standalone Child Apps (${STANDALONE_CHILD_APPS.length} Dedicated PWAs)

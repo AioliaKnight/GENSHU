@@ -151,6 +151,7 @@ const JSON_LD = {
       name: "GENSHU · 玄樞",
       alternateName: ["GENSHU", "玄樞", "天機玄樞"],
       url: SITE_URL,
+      sameAs: ["https://github.com/AioliaKnight/GENSHU"],
       logo: {
         "@type": "ImageObject",
         url: `${SITE_URL}/icon-512.png`,
