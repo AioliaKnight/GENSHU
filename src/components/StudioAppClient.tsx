@@ -39,6 +39,7 @@ import { STUDIO_ROUTES } from "@/lib/seoRoutes";
 import { getPathForTab, getStudioRouteByTab, resolveTabFromLocation, SITE_BRAND } from "@/lib/seoRoutes";
 import type { CommercialTab } from "@/components/common/CommercialInfoModal";
 import { AppDialog } from "@/components/common/AppDialog";
+import { ConsentGate } from "@/components/common/ConsentGate";
 
 function PanelLoadingSkeleton() {
   return (
@@ -1437,7 +1438,10 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                     />
                   )}
                   {activeTab === "living-chart" && (
-                    <LivingChartLabPanel analysis={analysis} />
+                    <>
+                      <ConsentGate />
+                      <LivingChartLabPanel analysis={analysis} />
+                    </>
                   )}
                   {activeTab === "cross" && (
                     <CrossVerificationPanel

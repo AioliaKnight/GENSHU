@@ -2,11 +2,12 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import { LEGAL_META } from "@/lib/legal";
 
 const CONSENT_KEY = "genshu_terms_consent_v1";
 
 /**
- * 首次使用同意：非醫療非諮商劃界 + 條款同意紀錄（本機儲存，含同意時間與條款版本）。
+ * 活盤實驗室首次進入同意（Lee 2026-12-23：僅活盤頁，不全站彈）：非醫療非諮商劃界 + 條款同意紀錄（本機儲存，含同意時間與條款版本）。條款劃界文字常駐 /terms。
  */
 export function ConsentGate() {
   const [visible, setVisible] = useState(false);
@@ -26,7 +27,7 @@ export function ConsentGate() {
     try {
       window.localStorage.setItem(
         CONSENT_KEY,
-        JSON.stringify({ agreedAt: new Date().toISOString(), termsVersion: "2026-12-23" }),
+        JSON.stringify({ agreedAt: new Date().toISOString(), termsVersion: LEGAL_META.termsVersion }),
       );
     } catch {
       // ignore
@@ -39,7 +40,7 @@ export function ConsentGate() {
       role="dialog"
       aria-modal="true"
       aria-label="使用前先說清楚"
-      className="fixed inset-0 z-[90] flex items-end sm:items-center justify-center bg-black/45 px-4 pb-6 sm:pb-0"
+      className="fixed inset-0 z-[90] flex items-end sm:items-center justify-center bg-black/45 px-4 pb-[calc(6.5rem+env(safe-area-inset-bottom))] sm:pb-0"
     >
       <div className="w-full max-w-md rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 space-y-3">
         <h2 className="font-serif-editorial text-lg font-bold text-[var(--text-main)]">
@@ -61,7 +62,7 @@ export function ConsentGate() {
           <span>
             我已閱讀並同意
             <Link href="/terms" className="underline underline-offset-2 mx-1">
-              服務條款
+              服務條款（版本 {LEGAL_META.termsVersion}）
             </Link>
             與
             <Link href="/privacy" className="underline underline-offset-2 mx-1">
