@@ -152,7 +152,7 @@ export function buildLivingChartVernacularBrief(
     },
     {
       label: "情境心理量表",
-      plain: "40 題情境選擇題涵蓋五大人格、榮格認知與決策抗壓，每多答一題就更貼近你當下的真實性格。",
+      plain: "52 題情境選擇題涵蓋五大人格、榮格認知與決策抗壓，每多答一題就更貼近你當下的真實性格。",
     },
     {
       label: "預測準度記分本",

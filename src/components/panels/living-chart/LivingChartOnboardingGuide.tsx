@@ -89,7 +89,7 @@ const ONBOARDING_STEPS: OnboardingStep[] = [
   },
   {
     code: "04",
-    title: "出手前路線模擬：把趨勢轉成具體決策護欄",
+    title: "出手前先看路線：把趨勢變成具體選擇",
     subtitle: "行動節奏指南針 × 三條平行路線 × 宜居文化",
     summary:
       "當面對轉職、創業、合夥或搬遷等重大選擇時，你可以先在路線模擬區比較「主動突破、穩健蓄力、先觀望修正」三種策略的風險與順流幅度，再決定最佳出手窗口。",
@@ -171,7 +171,7 @@ export function LivingChartOnboardingGuide({
               新手導引・2 分鐘上手活盤實驗室
             </span>
             <span className="text-[11px] font-mono text-[var(--text-muted)]">
-              目前狀態：{maturityBadge} · 實測準度 {precisionPct}%
+              目前狀態：{maturityBadge} · {checkinCount > 0 ? `記分準度 ${precisionPct}%` : "記分本尚未開始驗證"}
             </span>
           </div>
           <h2 className="font-serif-editorial text-lg sm:text-xl font-bold text-[var(--text-main)]">
@@ -318,7 +318,7 @@ export function LivingChartOnboardingGuide({
             <div className="flex items-center justify-between gap-2">
               <div>
                 <div className="text-[11px] font-mono uppercase tracking-[0.12em] tone-brand font-bold">
-                  QUICKSTART CHECKLIST
+                  慢慢來，一步一步
                 </div>
                 <h3 className="font-serif-editorial text-sm sm:text-base font-bold text-[var(--text-main)] mt-0.5">
                   新手啟動清單（{completedCount}/{checklistItems.length}）

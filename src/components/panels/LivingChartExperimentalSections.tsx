@@ -121,7 +121,7 @@ export function ExperimentalLabBadgeBanner({
               </span>
             </div>
             <p className="text-xs sm:text-sm leading-relaxed text-[var(--text-muted)]">
-              這裡是《GENSHU · 玄樞》的新一代實驗空間，把傳統命理與現代心理學變成更好懂、能隨你生活校準的實用工具。所有設定與紀錄皆留在你的瀏覽器本機，安心試用即可。
+              這裡是《GENSHU · 玄樞》的新一代實驗空間，把傳統命理與現代心理學變成更好懂、能隨你生活校準的實用工具。所有設定與紀錄皆留在你的瀏覽器本機，安心試用即可。臉部訊號等進階模組僅屬實驗研究，不作醫療或心理診斷，也不進主流程。
             </p>
           </div>
         </div>

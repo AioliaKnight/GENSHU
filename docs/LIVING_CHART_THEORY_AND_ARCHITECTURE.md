@@ -26,7 +26,7 @@ $$\mathcal{S}(t, \mathbf{r}) = \bigl(\mathbf{z}_t,\; \mathbf{P}_t,\; \mathbf{q}_
 | 模組 | 名稱 | 核心演算法與數學形式 | 對應實作檔案 |
 | --- | --- | --- | --- |
 | M1 | 多系統先驗與衝突檢定 | 六維投影 $\mu_0$、離散度 $\sigma_0$、Dempster-Shafer 衝突質量 $K$ | `computationalMetaphysicsEngine.ts`, `neuroSymbolicLabEngine.ts` |
-| M2 | 40 題自適應心理計量 | 2PL-IRT、期望後驗（EAP）、Fisher 資訊量選題（15 OCEAN + 12 Jung8 + 13 Decision） | `psychometricLabSuiteEngine.ts`, `adaptivePsychometricsEngine.ts` |
+| M2 | 52 題自適應心理計量 | 2PL-IRT、期望後驗（EAP）、Fisher 資訊量選題（15 OCEAN + 24 Jung8 + 13 Decision） | `psychometricLabSuiteEngine.ts`, `adaptivePsychometricsEngine.ts` |
 | M3 | 連續時間貝氏狀態濾波 | Ornstein-Uhlenbeck 回歸過程 + Kalman-Bayesian 共軛更新 | `idiographicDynamicsEngine.ts`, `computationalMetaphysicsEngine.ts` |
 | M4 | 玄學本體動力學 | 五行生剋流動、喜用神後驗轉移、Cosinor 諧波、Kuramoto 相位耦合 | `metaphysicalLivingCoreEngine.ts`, `metaphysicalV2Modules.ts` |
 | M5 | 線上專家集成權重 | Online Hedge 指數乘權（遺憾上界 $\sqrt{2T\ln M}$） | `predictiveForecastEngine.ts` |
@@ -39,15 +39,15 @@ $$\mathcal{S}(t, \mathbf{r}) = \bigl(\mathbf{z}_t,\; \mathbf{P}_t,\; \mathbf{q}_
 | 成熟度階段 | 觸發條件 | 啟用模組與誠實揭露 |
 | --- | --- | --- |
 | 階段一：先天先驗預覽 | 實測 0–2 天且心理題 < 10 題 | 顯示十脈先驗與節氣預覽，明確標示高階因果僅供結構預覽 |
-| 階段二：個人節律顯影 | 實測 3–6 天或心理題 >= 10 題 | 啟用 40 題 IRT-EAP 精準度增益與貝氏後驗偏移 |
+| 階段二：個人節律顯影 | 實測 3–6 天或心理題 >= 10 題 | 啟用 52 題 IRT-EAP 精準度增益與貝氏後驗偏移 |
 | 階段三：真實實測校準 | 實測 >= 7 天（因果 >= 14 天） | 啟用 OU 慣性、Cosinor、Online Hedge 個人權重與月度 Brier 帳本 |
 
 ## 五、全站既有引擎反向耦合大一統架構（v2.0 Evolution）
 
 1. **五層嵌套時間尺度共振**：結合 `baziLuckDrilldownEngine`、`ziweiHoroscopeEngine`、`heluoLishuEngine`、`monthlyTransitEngine` 與 `qimenLiveEngine`，將外驅動升級為十年、流年、流月、流日與時辰五層疊加場，區分慢波趨勢與短波雜訊。
-2. **不確定性二分法（時辰誤差 × 流派競爭）**：結合 `baziRealLifeCalibrationEngine`、`baziFiveSchoolReasoningEngine` 與 `schoolConflictGraphEngine`，拆分 $\sigma_0^2 = \sigma_{\text{time}}^2 + \sigma_{\text{school}}^2$，以 40 題心理作答支援貝氏定時辰與流派權重競爭。
+2. **不確定性二分法（時辰誤差 × 流派競爭）**：結合 `baziRealLifeCalibrationEngine`、`baziFiveSchoolReasoningEngine` 與 `schoolConflictGraphEngine`，拆分 $\sigma_0^2 = \sigma_{\text{time}}^2 + \sigma_{\text{school}}^2$，以 52 題心理作答支援貝氏定時辰與流派權重競爭。
 3. **量化波動率與最大回撤理論**：引入 `klineQuantEngine`（MA5/MA10、黃金交叉、Max Drawdown）至風險層，從單點分數升級為「期望報酬 × 波動回撤」二維策略象限。
 4. **時空耦合場論**：整合 `qizhengAndAcgEngine`（ACG 地理占星線）、`xuankongAndBazhaiEngine` 與 `yangzhaiGuaEngine`，將空間方位 $\mathbf{r}$ 視為可主動調節的控制變數。
 5. **雙人耦合動力學**：整合 `compatibilityEngine`、`humanDesignCompositeDB` 與 `vedicYogaAndCompatEngine`，將單人 OU 狀態方程擴展為含合盤耦合矩陣 $\mathbf{\Gamma}_{AB}$ 的雙人互動系統。
 6. **慢變數活盤（體）× 快變數占卜（用）× 108 座原典與白話詞庫（證）**：將 `tarotDecisionEngine`、`liuyaoEngine` 與 `meihuaTiYongEngine` 作為 M7 世界線的事件條件輸入，並連結 `unifiedKnowledgeRegistry`（108 座原典庫）提供可追溯依據。
-7. **沉浸式 40 題心理儀式與白話張力包裝（`v12.100–v12.103`）**：未完成心理量表自動引導作答並於完賽時觸發視覺回饋，同時透過 `siteWideLexiconDB.ts` 將內部 L1/L2/L3 張力定級轉譯為「微幅波動／變動提醒／轉折高峰」與一鍵白話解說，顯著降低一般使用者理解門檻。
+7. **沉浸式 52 題心理儀式與白話張力包裝（`v12.100–v12.103`）**：未完成心理量表自動引導作答並於完賽時觸發視覺回饋，同時透過 `siteWideLexiconDB.ts` 將內部 L1/L2/L3 張力定級轉譯為「微幅波動／變動提醒／轉折高峰」與一鍵白話解說，顯著降低一般使用者理解門檻。

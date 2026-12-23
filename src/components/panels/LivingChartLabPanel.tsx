@@ -505,10 +505,10 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
 
   const statusLabel =
     living.calibrationStatus === "living_calibrated"
-      ? "多維度活盤校準完成"
+      ? "已經越來越懂你了"
       : living.calibrationStatus === "psychometric_calibrated"
-        ? "已套用真實觀測校準"
-        : "天生底色模式";
+        ? "正在用你的紀錄校準"
+        : "先看命盤，打卡後更準";
 
   const dsSummary = useMemo(() => computeDempsterShaferFusion(analysis), [analysis]);
   const compassSummary = useMemo(
@@ -576,7 +576,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
         totalPsychCount={psychSuiteEval.irt.totalQuestions}
         checkinCount={emaEntries.length}
         todayPulseDone={todayPulseDone}
-        archetypeHeadline={psychSuiteEval.synthesisHeadline}
+        archetypeHeadline={hasAnyCalibration ? psychSuiteEval.synthesisHeadline : "你的節律，從今天開始記"}
         statusLabel={statusLabel}
         pulseSignal={heroPulseSignal}
         onSelectTab={handleSelectTab}
@@ -923,7 +923,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
                 </div>
                 <div className="text-right">
                   <div className="text-xs text-[var(--text-muted)]">
-                    天生底色 {activePostAxis.priorMean} → 此刻狀態{" "}
+                    命盤底圖 {activePostAxis.priorMean} → 此刻狀態{" "}
                     <strong className="text-[var(--accent-brand)] text-sm">
                       {activePostAxis.posteriorMean}
                     </strong>

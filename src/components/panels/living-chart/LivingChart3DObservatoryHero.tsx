@@ -377,7 +377,7 @@ export function LivingChart3DObservatoryHero({
             {archetypeHeadline}
           </span>
           <span className="text-[11px] font-mono text-[var(--text-muted)] hidden sm:inline">
-            · 準度 <strong className="text-[var(--text-main)]">{effectivePrecision}%</strong>
+            · {(checkinCount ?? 0) > 0 ? <>記分準度 <strong className="text-[var(--text-main)]">{effectivePrecision}%</strong></> : "記分本尚未開始驗證"}
             {precisionGainPct > 0 ? ` (+${precisionGainPct}%)` : ""} · 實測 {checkinCount} 天 · 心理 {answeredPsychCount}/{totalPsychCount} 題
           </span>
         </div>
@@ -395,9 +395,9 @@ export function LivingChart3DObservatoryHero({
   }
 
   const nextRecommendation = !todayPulseDone
-    ? { label: "完成今日 15 秒驗證", action: onJumpToPulse }
+    ? { label: "今日打卡，15 秒就好", action: onJumpToPulse }
     : answeredPsychCount < Math.min(6, totalPsychCount)
-      ? { label: "作答心理選擇題提升準度", action: onJumpToPsychSuite }
+      ? { label: "答幾題，讓它更懂你", action: onJumpToPsychSuite }
       : { label: "進入 04 · 路線模擬", action: () => onSelectTab("explore") };
 
   return (
@@ -426,17 +426,17 @@ export function LivingChart3DObservatoryHero({
               {archetypeHeadline}
             </h1>
             <p className="text-xs sm:text-[13px] text-[var(--text-secondary)] leading-relaxed max-w-2xl">
-              以十脈先天命盤為起點，透過每日 15 秒實測與心理選擇題持續校準誤差，打造專屬於你的 30 天動態預測與決策護欄。
+              今天先花 15 秒打個卡，記分本攤開給你核對——預測準不準，不用相信我，看紀錄就好。
             </p>
           </div>
 
           {/* 3-Metric Live Telemetry Strip */}
           <div className="grid grid-cols-3 gap-2 max-w-xl">
             <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] px-3 py-2">
-              <div className="text-[10.5px] text-[var(--text-muted)]">模型實測準度</div>
+              <div className="text-[10.5px] text-[var(--text-muted)]">預測記分本</div>
               <div className="font-mono text-sm sm:text-base font-bold text-[var(--accent-brand)] mt-0.5 tabular-nums">
-                {effectivePrecision}%
-                {precisionGainPct > 0 && (
+                {(checkinCount ?? 0) > 0 ? `${effectivePrecision}%` : "尚未開始驗證"}
+                {(checkinCount ?? 0) > 0 && precisionGainPct > 0 && (
                   <span className="text-[11px] text-[var(--accent-gold)] ml-1">+{precisionGainPct}%</span>
                 )}
               </div>
