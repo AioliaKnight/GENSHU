@@ -11,11 +11,16 @@ export function ModuleGuideSection({ guide }: { guide: ModuleGuide }) {
       aria-label={guide.heading}
       className="relative bg-[var(--bg-page)] text-[var(--text-main)]"
     >
-      <article className="mx-auto w-full max-w-3xl px-5 pb-32 pt-4 sm:px-8">
-        <div className="border-t border-[var(--border-subtle)] pt-12">
-          <h2 className="font-serif-editorial text-[26px] font-medium leading-snug tracking-wide sm:text-[30px]">
-            {guide.heading}
-          </h2>
+      <article className="mx-auto w-full max-w-3xl px-5 pb-28 pt-2 sm:px-8">
+        <details className="group border-t border-[var(--border-subtle)] pt-6">
+          <summary className="flex min-h-[52px] cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
+            <span>
+              <span className="block text-[12px] tracking-[0.18em] text-[var(--text-muted)]">延伸閱讀</span>
+              <span className="font-serif-editorial mt-1 block text-[19px] font-medium leading-snug tracking-wide">{guide.heading}</span>
+            </span>
+            <span aria-hidden="true" className="shrink-0 text-[var(--accent-brand)] transition-transform group-open:rotate-45">＋</span>
+          </summary>
+          <div className="pt-2">
           {guide.intro.map((paragraph) => (
             <p
               key={paragraph.slice(0, 24)}
@@ -112,6 +117,7 @@ export function ModuleGuideSection({ guide }: { guide: ModuleGuide }) {
             看完命盤，關掉頁面，好好生活。
           </p>
         </nav>
+        </details>
       </article>
     </section>
   );
