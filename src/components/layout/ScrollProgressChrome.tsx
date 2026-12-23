@@ -146,7 +146,7 @@ export function MobileBackToTopButton() {
         <ArrowUp className="w-3 h-3 absolute" />
       </span>
       <span className="hidden md:inline text-xs font-semibold tracking-wide">
-        回頂部 <span ref={pctRef} className="font-mono text-[11px] opacity-75 tabular-nums ml-0.5">0%</span>
+        回頂部 <span ref={pctRef} className="font-mono text-[11.5px] opacity-75 tabular-nums ml-0.5">0%</span>
       </span>
     </button>
   );

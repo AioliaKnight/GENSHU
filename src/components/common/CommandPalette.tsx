@@ -337,7 +337,7 @@ export function CommandPalette({
             type="button"
             onClick={onClose}
             aria-label="關閉快速跳轉面板"
-            className="min-h-[34px] px-2.5 rounded-lg surface-elevated border border-[var(--border-subtle)] text-[11px] font-mono text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer shrink-0"
+            className="min-h-[34px] px-2.5 rounded-lg surface-elevated border border-[var(--border-subtle)] text-[11.5px] font-mono text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer shrink-0"
           >
             Esc
           </button>
@@ -399,7 +399,7 @@ export function CommandPalette({
                           <div className="text-xs sm:text-[13px] font-bold text-[var(--text-main)] truncate">
                             {item.label}
                           </div>
-                          <div className="text-[11px] text-[var(--text-muted)] truncate">
+                          <div className="text-[11.5px] text-[var(--text-muted)] truncate">
                             {item.desc}
                           </div>
                         </div>
@@ -425,7 +425,7 @@ export function CommandPalette({
         </div>
 
         {/* Keyboard Legend Footer */}
-        <div className="hidden sm:flex items-center justify-between px-4 py-2 border-t border-[var(--border-subtle)] surface-elevated/60 text-[11px] text-[var(--text-muted)] shrink-0">
+        <div className="hidden sm:flex items-center justify-between px-4 py-2 border-t border-[var(--border-subtle)] surface-elevated/60 text-[11.5px] text-[var(--text-muted)] shrink-0">
           <div className="flex items-center gap-3">
             <span className="inline-flex items-center gap-1">
               <kbd className="px-1.5 py-0.5 rounded surface-card border border-[var(--border-subtle)] font-mono text-[11.5px]">↑↓</kbd>
@@ -450,7 +450,7 @@ export function CommandPalette({
             <span className="opacity-30" aria-hidden="true">|</span>
             <span className="inline-flex items-center gap-1.5">
               <BrandEmblem size={16} variant="celadon-ground" />
-              <span className="font-display-latin text-[10.5px] tracking-[0.14em] text-[var(--text-secondary)]">GENSHU</span>
+              <span className="font-display-latin text-[11.5px] tracking-[0.14em] text-[var(--text-secondary)]">GENSHU</span>
             </span>
           </span>
         </div>

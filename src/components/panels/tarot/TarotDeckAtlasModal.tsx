@@ -249,12 +249,12 @@ export function TarotDeckAtlasModal({
                     <button
                       type="button"
                       onClick={() => setAtlasMobileView("list")}
-                      className="md:hidden px-2.5 py-1 rounded-lg surface-card border border-[var(--border-subtle)] text-[11px] font-bold inline-flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer"
+                      className="md:hidden px-2.5 py-1 rounded-lg surface-card border border-[var(--border-subtle)] text-[11.5px] font-bold inline-flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer"
                     >
                       <ChevronLeft className="w-3.5 h-3.5 shrink-0" />
                       目錄
                     </button>
-                    <span className="text-[11px] font-semibold text-[var(--text-muted)] truncate">
+                    <span className="text-[11.5px] font-semibold text-[var(--text-muted)] truncate">
                       第 {selectedAtlasIndex >= 0 ? selectedAtlasIndex + 1 : 1} / {Math.max(1, filteredAtlasCards.length)} 張 · {selectedAtlasCard.suitLabel}
                     </span>
                   </div>
@@ -377,10 +377,10 @@ export function TarotDeckAtlasModal({
                       </span>
                     </div>
                     <div className="text-[11.5px] font-semibold text-[var(--text-main)]">{kb.title}</div>
-                    <div className="text-[11px] text-[var(--text-muted)] leading-relaxed">
+                    <div className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
                       {kb.subtitle}｜神聖面相（Partzuf）：<strong className="text-[var(--text-main)]">{kb.partzuf}</strong>
                     </div>
-                    <div className="surface-card rounded-lg p-2.5 text-[11px] leading-relaxed border-l-2 border-[var(--accent-jade)]">
+                    <div className="surface-card rounded-lg p-2.5 text-[11.5px] leading-relaxed border-l-2 border-[var(--accent-jade)]">
                       <strong className="tone-jade">盧里亞 Tikkun 修復心法：</strong>
                       {kb.lurianicTikkun}
                     </div>
@@ -404,14 +404,14 @@ export function TarotDeckAtlasModal({
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                         {vis.symbolicElements.map((s) => (
                           <div key={s.symbol} className="surface-card rounded-lg p-2.5 space-y-1">
-                            <div className="text-[11px] font-bold tone-cinnabar">✦ {s.symbol}</div>
+                            <div className="text-[11.5px] font-bold tone-cinnabar">✦ {s.symbol}</div>
                             <div className="text-xs text-[var(--text-muted)] leading-relaxed">{s.meaning}</div>
                           </div>
                         ))}
                       </div>
                     )}
                     {vis.lightExpression && vis.shadowExpression && (
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11.5px]">
                         <div className="surface-card rounded-lg p-2.5 border-l-2 border-[var(--accent-jade)]">
                           <strong className="tone-jade">光明面：</strong>
                           {vis.lightExpression}

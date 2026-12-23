@@ -17,7 +17,7 @@ export function MetaphysicalLivingCoreCard({
       {/* Strict 3-Tier Header */}
       <div className="space-y-3">
         <div>
-          <p className="text-[11px] tracking-[0.14em] uppercase text-[var(--accent-brand)] font-semibold">
+          <p className="text-[11.5px] tracking-[0.14em] uppercase text-[var(--accent-brand)] font-semibold">
             00 · 命理活盤本體狀態
           </p>
           <h2 className="text-lg sm:text-xl font-serif font-bold text-[var(--text-main)] mt-0.5 flex items-center gap-2">
@@ -63,7 +63,7 @@ export function MetaphysicalLivingCoreCard({
           <span className="font-bold text-[var(--text-main)]">
             五行實測氣機流轉（先天命盤 vs. 加入近況觀測後）
           </span>
-          <span className="text-[11px] text-[var(--text-muted)]">
+          <span className="text-[11.5px] text-[var(--text-muted)]">
             {core.dayMasterShiftNote}
           </span>
         </div>
@@ -111,7 +111,7 @@ export function MetaphysicalLivingCoreCard({
                       : `${row.deltaPct > 0 ? "+" : ""}${row.deltaPct}%`}
                   </span>
                 </div>
-                <div className="text-[11px] font-semibold text-[var(--text-main)]">
+                <div className="text-[11.5px] font-semibold text-[var(--text-main)]">
                   {row.statusLabel}
                 </div>
               </div>
@@ -133,7 +133,7 @@ export function MetaphysicalLivingCoreCard({
                 <div className="flex items-center justify-between text-xs">
                   <div>
                     <span className="font-semibold text-[var(--text-main)]">{god.name}</span>
-                    <span className="text-[11px] text-[var(--text-muted)] ml-2">
+                    <span className="text-[11.5px] text-[var(--text-muted)] ml-2">
                       {god.plainRole}
                     </span>
                   </div>
@@ -190,11 +190,11 @@ export function MetaphysicalLivingCoreCard({
                     {mode.posteriorWeightPct}%
                   </span>
                 </div>
-                <div className="text-[11px] text-[var(--text-muted)]">
+                <div className="text-[11.5px] text-[var(--text-muted)]">
                   重點元素／方向：<strong className="text-[var(--text-main)]">{mode.targetElements}</strong>
                 </div>
                 {mode.isPrimaryActive && (
-                  <p className="text-[11px] text-[var(--accent-brand)] leading-relaxed">
+                  <p className="text-[11.5px] text-[var(--accent-brand)] leading-relaxed">
                     {mode.triggerEvidence}
                   </p>
                 )}
@@ -235,7 +235,7 @@ export function MetaphysicalLivingCoreCard({
               <Activity className="h-3.5 w-3.5 text-[var(--accent-brand)]" />
               應期轉折與三合結構偵測
             </span>
-            <span className="font-mono text-[11px] font-semibold text-[var(--accent-brand)]">
+            <span className="font-mono text-[11.5px] font-semibold text-[var(--accent-brand)]">
               同步度 {Math.round(core.v2Dynamics.kuramoto.orderParameterR * 100)}%
             </span>
           </div>
@@ -249,7 +249,7 @@ export function MetaphysicalLivingCoreCard({
                 臨界比 {core.v2Dynamics.kuramoto.couplingRatio}x
               </span>
             </div>
-            <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">
+            <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
               {core.v2Dynamics.kuramoto.plainSummary}
             </p>
           </div>
@@ -264,7 +264,7 @@ export function MetaphysicalLivingCoreCard({
                 建議通關：「{core.v2Dynamics.hypergraphBalance.optimalTongGuanElement}」
               </span>
             </div>
-            <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">
+            <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
               {core.v2Dynamics.hypergraphBalance.tongGuanGainNote}
             </p>
             <div className="flex flex-wrap gap-1.5 pt-0.5">
@@ -294,7 +294,7 @@ export function MetaphysicalLivingCoreCard({
               當下真正起作用的古訣與校準檢核
             </span>
             {core.v2Dynamics.calibrationAudit.calibrationQualityPct !== null && (
-              <span className="font-mono text-[11px] font-semibold text-[var(--accent-brand)]">
+              <span className="font-mono text-[11.5px] font-semibold text-[var(--accent-brand)]">
                 實測吻合 {core.v2Dynamics.calibrationAudit.calibrationQualityPct}%
               </span>
             )}
@@ -320,7 +320,7 @@ export function MetaphysicalLivingCoreCard({
                     {rule.direction} · 強度 {rule.activationScore}
                   </span>
                 </div>
-                <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">
+                <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
                   {rule.plainInsight}
                 </p>
               </div>
@@ -328,7 +328,7 @@ export function MetaphysicalLivingCoreCard({
           </div>
 
           <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] p-2.5 space-y-1">
-            <div className="flex items-center justify-between text-[11px]">
+            <div className="flex items-center justify-between text-[11.5px]">
               <span className="font-semibold text-[var(--text-main)]">命盤趨勢 vs. 現代作息干擾</span>
               {core.v2Dynamics.calibrationAudit.hasObservation && (
                 <span className="text-[var(--text-muted)]">
@@ -336,7 +336,7 @@ export function MetaphysicalLivingCoreCard({
                 </span>
               )}
             </div>
-            <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">
+            <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
               {core.v2Dynamics.calibrationAudit.humilityNote}
             </p>
           </div>

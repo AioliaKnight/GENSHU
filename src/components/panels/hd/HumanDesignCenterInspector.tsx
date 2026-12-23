@@ -305,7 +305,7 @@ export function HumanDesignCenterInspector({
         {/* Active Gates inside this Center + Instant Inline Gate Preview Drawer */}
         <div className="pt-2.5 border-t border-[var(--border-subtle)] space-y-2.5">
           <div className="flex items-center justify-between gap-2 flex-wrap">
-            <div className="text-[11px] font-bold text-[var(--text-muted)]">
+            <div className="text-[11.5px] font-bold text-[var(--text-muted)]">
               本中心已啟動閘門（點擊立即展開易經卦與天賦解讀）：
             </div>
             <button
@@ -328,7 +328,7 @@ export function HumanDesignCenterInspector({
                       key={gate}
                       type="button"
                       onClick={() => onSelectGate(gate)}
-                      className={`text-[11px] px-2.5 py-1 rounded-full font-bold transition-all cursor-pointer inline-flex items-center gap-1.5 border active:scale-95 ${
+                      className={`text-[11.5px] px-2.5 py-1 rounded-full font-bold transition-all cursor-pointer inline-flex items-center gap-1.5 border active:scale-95 ${
                         isSelG
                           ? "btn-imperial border-transparent"
                           : mode === "design"
@@ -398,7 +398,7 @@ export function HumanDesignCenterInspector({
                   )}
 
                   {/* Gift vs Shadow 2-col */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px]">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11.5px]">
                     <div className="rounded-lg px-2.5 py-1.5 pill-jade leading-snug">
                       <strong>高頻天賦：</strong>
                       {inlineGatePreview.gift}
@@ -442,7 +442,7 @@ export function HumanDesignCenterInspector({
               ? `已接通天賦通道（${hd.channels.length} 條）`
               : `懸掛閘門與半線潛能（${hangingGatesList.length} 條）`}
           </h4>
-          <div className="inline-flex p-0.5 rounded-lg segmented-track text-[11px]">
+          <div className="inline-flex p-0.5 rounded-lg segmented-track text-[11.5px]">
             <button
               type="button"
               onClick={() => setChannelViewTab("connected")}
@@ -529,7 +529,7 @@ export function HumanDesignCenterInspector({
                           <Zap className="w-3.5 h-3.5 tone-gold shrink-0" />
                           {ch.name}
                         </span>
-                        <span className="font-mono text-[11px] px-2 py-0.5 rounded surface-card font-bold">
+                        <span className="font-mono text-[11.5px] px-2 py-0.5 rounded surface-card font-bold">
                           {ch.id}
                         </span>
                       </div>
@@ -574,7 +574,7 @@ export function HumanDesignCenterInspector({
                           {ch.keynote}
                         </div>
                       )}
-                      <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">{ch.theme}</p>
+                      <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">{ch.theme}</p>
                     </button>
                   );
                 })}
@@ -592,7 +592,7 @@ export function HumanDesignCenterInspector({
         {/* Hanging Gates View (explains all half-lit lines on BodyGraph!) */}
         {channelViewTab === "hanging" && (
           <div className="space-y-2.5">
-            <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">
+            <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
               人體圖上只亮半段的線條即為「懸掛閘門」：你已具備單端天賦，遇到帶有對岸閘門的夥伴或流日過境時便會瞬間接通產生化學反應。點擊任一張卡即可在左側人體圖高亮該半線位置。
             </p>
             {hangingGatesList.length > 0 ? (

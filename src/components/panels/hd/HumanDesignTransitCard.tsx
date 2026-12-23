@@ -38,7 +38,7 @@ export function HumanDesignTransitCard({ hd }: { hd: HumanDesignResult }) {
     <div className="surface-card rounded-2xl p-4 sm:p-5 border border-[var(--border-subtle)] space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="min-w-0">
-          <span className="text-[11px] tracking-[0.18em] uppercase tone-gold font-semibold">
+          <span className="text-[11.5px] tracking-[0.18em] uppercase tone-gold font-semibold">
             LIVE TRANSITS · 流日能量過境
           </span>
           <h4 className="text-base font-bold text-[var(--text-main)] mt-0.5">
@@ -117,7 +117,7 @@ export function HumanDesignTransitCard({ hd }: { hd: HumanDesignResult }) {
         <div className="flex flex-wrap items-center gap-1.5 text-xs">
           <span className="text-[var(--text-muted)]">今日暫時被點亮的空白中心：</span>
           {transit.newlyDefinedCenters.map((c) => (
-            <span key={c} className="tag-slip text-[11px] tone-cinnabar">
+            <span key={c} className="tag-slip text-[11.5px] tone-cinnabar">
               {CENTER_ZH[c]}
             </span>
           ))}
@@ -125,12 +125,12 @@ export function HumanDesignTransitCard({ hd }: { hd: HumanDesignResult }) {
       )}
 
       <div className="pt-1 border-t border-[var(--border-subtle)]/60">
-        <div className="text-[11px] text-[var(--text-muted)] mb-2">
+        <div className="text-[11.5px] text-[var(--text-muted)] mb-2">
           流日行星閘門快覽（太陽・地球・月亮・南北交與主星）
         </div>
         <div className="flex flex-wrap gap-1.5">
           {transit.transitActivations.slice(0, 8).map((a) => (
-            <span key={a.planet} className="tag-slip text-[11px] tabular-nums">
+            <span key={a.planet} className="tag-slip text-[11.5px] tabular-nums">
               {a.planet} {a.gate}.{a.line}
             </span>
           ))}

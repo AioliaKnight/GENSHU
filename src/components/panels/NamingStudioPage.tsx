@@ -427,7 +427,7 @@ export function NamingStudioPage({
             </button>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-[var(--text-muted)] px-0.5">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-[11.5px] font-mono text-[var(--text-muted)] px-0.5">
             <span>
               康熙實查字庫 {Object.keys(KANGXI_CHAR_DB).length.toLocaleString()} 字 · 個人雅字 {NAMING_CHAR_LEXICON.length} 字 · 詩詞名組 {CLASSICAL_NAME_PAIR_DB.length} 組 · {COMPANY_INDUSTRY_WUXING_DB.length} 大產業商號庫
             </span>
@@ -453,13 +453,13 @@ export function NamingStudioPage({
                 寶寶生辰與候選姓名設定
               </h4>
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-[11px] text-[var(--text-muted)]">
+                <span className="text-[11.5px] text-[var(--text-muted)]">
                   系統即時精算寶寶八字四柱與生肖喜忌
                 </span>
                 <button
                   type="button"
                   onClick={handleQuickDiceRoll}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg pill-gold text-[11px] font-bold cursor-pointer hover:opacity-85 transition-opacity touch-manipulation"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg pill-gold text-[11.5px] font-bold cursor-pointer hover:opacity-85 transition-opacity touch-manipulation"
                 >
                   <Dices className="w-3.5 h-3.5" />
                   手氣擲骰換名
@@ -469,7 +469,7 @@ export function NamingStudioPage({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
               <label className="space-y-1">
-                <span className="block text-[11px] font-semibold text-[var(--text-muted)]">寶寶出生日期</span>
+                <span className="block text-[11.5px] font-semibold text-[var(--text-muted)]">寶寶出生日期</span>
                 <input
                   type="date"
                   value={babyDate}
@@ -479,7 +479,7 @@ export function NamingStudioPage({
               </label>
 
               <label className="space-y-1">
-                <span className="block text-[11px] font-semibold text-[var(--text-muted)]">出生時間</span>
+                <span className="block text-[11.5px] font-semibold text-[var(--text-muted)]">出生時間</span>
                 <input
                   type="time"
                   value={babyTime}
@@ -489,7 +489,7 @@ export function NamingStudioPage({
               </label>
 
               <div className="space-y-1">
-                <span className="block text-[11px] font-semibold text-[var(--text-muted)]">寶寶性別</span>
+                <span className="block text-[11.5px] font-semibold text-[var(--text-muted)]">寶寶性別</span>
                 <div className="segmented-track grid grid-cols-2 rounded-lg p-0.5 text-xs">
                   {(["male", "female"] as const).map((g) => (
                     <button
@@ -509,7 +509,7 @@ export function NamingStudioPage({
               </div>
 
               <label className="space-y-1">
-                <span className="block text-[11px] font-semibold text-[var(--text-muted)]">姓氏（支援複姓）</span>
+                <span className="block text-[11.5px] font-semibold text-[var(--text-muted)]">姓氏（支援複姓）</span>
                 <input
                   type="text"
                   maxLength={2}
@@ -521,7 +521,7 @@ export function NamingStudioPage({
               </label>
 
               <label className="space-y-1">
-                <span className="block text-[11px] font-semibold text-[var(--text-muted)]">測試名字（1～2 字・繁簡皆可）</span>
+                <span className="block text-[11.5px] font-semibold text-[var(--text-muted)]">測試名字（1～2 字・繁簡皆可）</span>
                 <input
                   type="text"
                   maxLength={2}
@@ -544,7 +544,7 @@ export function NamingStudioPage({
                 <button
                   type="button"
                   onClick={handleQuickDiceRoll}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg pill-gold text-[11px] font-bold cursor-pointer hover:opacity-85 transition-opacity touch-manipulation"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg pill-gold text-[11.5px] font-bold cursor-pointer hover:opacity-85 transition-opacity touch-manipulation"
                 >
                   <Dices className="w-3.5 h-3.5" />
                   手氣擲骰試新名
@@ -553,7 +553,7 @@ export function NamingStudioPage({
                   <button
                     type="button"
                     onClick={() => setSelfTestName(primaryInput.name || "")}
-                    className="inline-flex items-center gap-1 text-[11px] text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer"
+                    className="inline-flex items-center gap-1 text-[11.5px] text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer"
                   >
                     <RotateCcw className="w-3 h-3" />
                     還原為本名（{primaryInput.name}）
@@ -563,7 +563,7 @@ export function NamingStudioPage({
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
               <label className="sm:col-span-6 space-y-1">
-                <span className="block text-[11px] font-semibold text-[var(--text-muted)]">
+                <span className="block text-[11.5px] font-semibold text-[var(--text-muted)]">
                   輸入欲測算之全名（2～4 字，全面支援繁體與簡體姓名分析）
                 </span>
                 <input
@@ -588,7 +588,7 @@ export function NamingStudioPage({
             <div className="font-semibold text-[var(--text-main)]">
               繁體／簡體姓名分析模式
             </div>
-            <div className="text-[11px] text-[var(--text-muted)]">
+            <div className="text-[11.5px] text-[var(--text-muted)]">
               {SCRIPT_MODE_OPTIONS.find((o) => o.key === scriptMode)?.desc}
             </div>
           </div>
@@ -640,7 +640,7 @@ export function NamingStudioPage({
           <div className="space-y-2">
             {recommendedCharGroups.map((grp) => (
               <div key={grp.element} className="flex flex-wrap items-center gap-1.5 text-xs">
-                <span className="px-2 py-0.5 rounded-md pill-gold font-bold text-[11px] shrink-0">
+                <span className="px-2 py-0.5 rounded-md pill-gold font-bold text-[11.5px] shrink-0">
                   補{grp.element}（{grp.radicals}）
                 </span>
                 {grp.chars.map((item) => (
@@ -684,7 +684,7 @@ export function NamingStudioPage({
             <h4 className="font-serif-editorial text-lg sm:text-xl font-bold tracking-[0.06em] flex items-center gap-2 flex-wrap">
               <span>{analysis.analyzedName}</span>
               {analysis.normalizedTraditionalName && (
-                <span className="px-2 py-0.5 rounded-md pill-indigo text-[11px] font-semibold">
+                <span className="px-2 py-0.5 rounded-md pill-indigo text-[11.5px] font-semibold">
                   康熙正字：{analysis.normalizedTraditionalName}
                 </span>
               )}
@@ -700,7 +700,7 @@ export function NamingStudioPage({
               </span>
               {deltaFromOriginal !== null && (
                 <span
-                  className={`px-2 py-0.5 rounded-md text-[11px] font-bold ${
+                  className={`px-2 py-0.5 rounded-md text-[11.5px] font-bold ${
                     deltaFromOriginal > 0
                       ? "pill-jade"
                       : deltaFromOriginal < 0
@@ -763,7 +763,7 @@ export function NamingStudioPage({
                           onClick={() =>
                             setCharOverrides((prev) => ({ ...prev, [amb.inputChar]: alt.char }))
                           }
-                          className={`min-h-[36px] px-2.5 py-1 rounded-lg text-[11px] font-bold cursor-pointer touch-manipulation active:scale-[0.98] border transition-colors ${
+                          className={`min-h-[36px] px-2.5 py-1 rounded-lg text-[11.5px] font-bold cursor-pointer touch-manipulation active:scale-[0.98] border transition-colors ${
                             active
                               ? "btn-imperial"
                               : "surface-card border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--accent-brand)]"
@@ -790,7 +790,7 @@ export function NamingStudioPage({
                     {c.char}
                   </span>
                   {c.convertedFromSimplified && c.tradChar && (
-                    <span className="text-[11px] font-serif-editorial font-bold tone-indigo shrink-0">
+                    <span className="text-[11.5px] font-serif-editorial font-bold tone-indigo shrink-0">
                       →{c.tradChar}
                     </span>
                   )}
@@ -816,7 +816,7 @@ export function NamingStudioPage({
               <span className="font-bold text-[var(--text-main)]">
                 姓名五行氣場分佈（單字字義 × 五格數理雙軸核計）
               </span>
-              <span className="text-[11px] text-[var(--text-muted)]">
+              <span className="text-[11.5px] text-[var(--text-muted)]">
                 喜用：{activeXiYong.join("、")} ｜ 忌神：{activeJiShen.join("、")}
               </span>
             </div>
@@ -855,7 +855,7 @@ export function NamingStudioPage({
               })}
             </div>
             {analysis.wuxingMethodNote && (
-              <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">
+              <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
                 {analysis.wuxingMethodNote}
               </p>
             )}
@@ -887,7 +887,7 @@ export function NamingStudioPage({
                       style={{ width: `${Math.max(8, Math.min(100, pct))}%` }}
                     />
                   </div>
-                  <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">{pillar.detail}</p>
+                  <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">{pillar.detail}</p>
                 </div>
               );
             })}
@@ -907,10 +907,10 @@ export function NamingStudioPage({
                     {g.luck.split("·")[0]}
                   </span>
                 </div>
-                <div className="text-[11px] text-[var(--text-muted)]">
+                <div className="text-[11.5px] text-[var(--text-muted)]">
                   五行屬{g.element} · {g.domain}
                 </div>
-                <p className="text-[11px] leading-relaxed text-[var(--text-secondary)]">
+                <p className="text-[11.5px] leading-relaxed text-[var(--text-secondary)]">
                   {g.commentary}
                 </p>
               </div>
@@ -933,7 +933,7 @@ export function NamingStudioPage({
               {analysis.zodiacAudit?.summary || analysis.zodiacHint || "生肖字根平穩中和，無顯著沖害。"}
             </p>
             {analysis.zodiacAudit?.tip && (
-              <p className="text-[11px] leading-relaxed text-[var(--text-muted)]">
+              <p className="text-[11.5px] leading-relaxed text-[var(--text-muted)]">
                 {analysis.zodiacAudit.tip}
               </p>
             )}
@@ -957,7 +957,7 @@ export function NamingStudioPage({
             <button
               type="button"
               onClick={() => persistCandidates([])}
-              className="text-[11px] text-[var(--text-muted)] hover:text-[var(--accent-cinnabar)] cursor-pointer"
+              className="text-[11.5px] text-[var(--text-muted)] hover:text-[var(--accent-cinnabar)] cursor-pointer"
             >
               清空候選榜
             </button>
@@ -972,7 +972,7 @@ export function NamingStudioPage({
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="border-b border-[var(--border-subtle)] text-[11px] text-[var(--text-muted)]">
+                <tr className="border-b border-[var(--border-subtle)] text-[11.5px] text-[var(--text-muted)]">
                   <th className="py-2 pr-3 font-semibold">排名</th>
                   <th className="py-2 px-3 font-semibold">候選姓名</th>
                   <th className="py-2 px-3 font-semibold">類型／生肖</th>
@@ -994,7 +994,7 @@ export function NamingStudioPage({
                       {c.mode === "baby" ? "新生兒取名" : "改名／藝名"} · 屬{c.zodiac}
                     </td>
                     <td className="py-2.5 px-3">
-                      <span className={`px-2 py-0.5 rounded-md font-bold text-[11px] ${getScoreBadgeClass(c.score)}`}>
+                      <span className={`px-2 py-0.5 rounded-md font-bold text-[11.5px] ${getScoreBadgeClass(c.score)}`}>
                         {c.score} 分
                       </span>
                     </td>
@@ -1010,7 +1010,7 @@ export function NamingStudioPage({
                         <button
                           type="button"
                           onClick={() => handleLoadCandidate(c)}
-                          className="px-2 py-1 rounded-md surface-elevated text-[11px] font-semibold hover:text-[var(--text-main)] cursor-pointer"
+                          className="px-2 py-1 rounded-md surface-elevated text-[11.5px] font-semibold hover:text-[var(--text-main)] cursor-pointer"
                         >
                           檢視
                         </button>

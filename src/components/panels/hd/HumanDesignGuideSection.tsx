@@ -103,7 +103,7 @@ export function HumanDesignGuideSection({
         <div
           role="tablist"
           aria-label="人類圖全書分類"
-          className="inline-flex flex-wrap p-0.5 rounded-xl segmented-track text-[11px] gap-0.5 self-start sm:self-auto"
+          className="inline-flex flex-wrap p-0.5 rounded-xl segmented-track text-[11.5px] gap-0.5 self-start sm:self-auto"
         >
           {(
             [
@@ -214,7 +214,7 @@ export function HumanDesignGuideSection({
                   </p>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+                <div className="flex flex-wrap items-center gap-1.5 text-[11.5px]">
                   <span className="px-2.5 py-1 rounded-lg pill-jade font-bold">
                     滿足訊號：{activeTypeSpec.signature}
                   </span>
@@ -332,7 +332,7 @@ export function HumanDesignGuideSection({
                             </span>
                           )}
                         </td>
-                        <td className="py-2 px-2.5 font-mono text-[11px] text-[var(--text-muted)] whitespace-nowrap">
+                        <td className="py-2 px-2.5 font-mono text-[11.5px] text-[var(--text-muted)] whitespace-nowrap">
                           {row.populationShare}
                         </td>
                         <td className="py-2 px-2.5 text-[var(--text-main)] whitespace-nowrap">
@@ -392,7 +392,7 @@ export function HumanDesignGuideSection({
                       <span className="text-[11.5px] text-[var(--text-muted)]">{auth.centerLabel}</span>
                     )}
                   </div>
-                  <div className="text-[11px] font-bold tone-gold">
+                  <div className="text-[11.5px] font-bold tone-gold">
                     決策節奏：{auth.decisionTempo}
                   </div>
                   <p className="text-[11.5px] text-[var(--text-secondary)] leading-relaxed">
@@ -403,7 +403,7 @@ export function HumanDesignGuideSection({
                     <strong className="tone-jade">實戰心法：</strong>
                     {auth.practicalRule}
                   </p>
-                  <p className="text-[11px] text-[var(--text-muted)] leading-relaxed pt-1 border-t border-[var(--border-subtle)]/70">
+                  <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed pt-1 border-t border-[var(--border-subtle)]/70">
                     <strong className="tone-cinnabar">常見誤區：</strong>
                     {auth.commonTrap}
                   </p>
@@ -450,7 +450,7 @@ export function HumanDesignGuideSection({
                     <p className="text-[11.5px] text-[var(--text-secondary)] leading-relaxed">
                       {def.processingStyle}
                     </p>
-                    <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">
+                    <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
                       <strong className="tone-brand">實用建議：</strong>
                       {def.practicalTip}
                     </p>
@@ -504,7 +504,7 @@ export function HumanDesignGuideSection({
                         {isDef ? "有色" : "空白"}
                       </span>
                     </div>
-                    <p className="text-[11px] text-[var(--text-secondary)] leading-relaxed">
+                    <p className="text-[11.5px] text-[var(--text-secondary)] leading-relaxed">
                       {isDef ? c.definedText : c.undefinedText}
                     </p>
                   </button>
@@ -562,10 +562,10 @@ export function HumanDesignGuideSection({
                   <p className="text-[11.5px] text-[var(--text-secondary)] leading-relaxed">
                     {item.coreDrive}
                   </p>
-                  <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">
+                  <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
                     {isUnconscious && !isConscious ? item.unconsciousRole : item.consciousRole}
                   </p>
-                  <p className="text-[11px] text-[var(--text-secondary)] leading-relaxed pt-1 border-t border-[var(--border-subtle)]/70">
+                  <p className="text-[11.5px] text-[var(--text-secondary)] leading-relaxed pt-1 border-t border-[var(--border-subtle)]/70">
                     <strong className="tone-jade">成長關鍵：</strong>
                     {item.growthKey}
                   </p>

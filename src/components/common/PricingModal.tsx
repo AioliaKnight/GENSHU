@@ -124,7 +124,7 @@ export function PricingModal({
     >
       <div className="p-4 sm:p-5 space-y-5">
         {/* Trust & Brand Assurance Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] px-3.5 py-2.5 rounded-xl reading-well border border-[var(--border-subtle)]">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-[11.5px] px-3.5 py-2.5 rounded-xl reading-well border border-[var(--border-subtle)]">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[var(--text-muted)]">
             <span className="inline-flex items-center gap-1.5 font-semibold text-[var(--text-main)]">
               <Sparkles className="w-3.5 h-3.5 tone-brand" />
@@ -144,7 +144,7 @@ export function PricingModal({
             <button
               type="button"
               onClick={() => setShowSandboxHint((v) => !v)}
-              className="text-[11px] tone-brand font-bold inline-flex items-center gap-1 cursor-pointer hover:underline"
+              className="text-[11.5px] tone-brand font-bold inline-flex items-center gap-1 cursor-pointer hover:underline"
             >
               <Info className="w-3.5 h-3.5" />
               開放體驗說明
@@ -303,7 +303,7 @@ export function PricingModal({
                     </div>
                     {plan.monthlyPriceTwd > 0 && (
                       <div
-                        className={`text-[11px] mt-0.5 ${
+                        className={`text-[11.5px] mt-0.5 ${
                           isMaster ? "text-[#a8987e]" : "text-[var(--text-muted)]"
                         }`}
                       >
@@ -408,7 +408,7 @@ export function PricingModal({
         </div>
 
         {/* Dual-Platform Store Subscription Disclosure (Apple 3.1.2 & Google Play Billing) */}
-        <div className="rounded-xl reading-well border border-[var(--border-subtle)] p-3.5 text-[11px] leading-[1.75] text-[var(--text-muted)] space-y-2">
+        <div className="rounded-xl reading-well border border-[var(--border-subtle)] p-3.5 text-[11.5px] leading-[1.75] text-[var(--text-muted)] space-y-2">
           <p>{SUBSCRIPTION_COMPLIANCE_SUMMARY}</p>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-semibold">
             <Link href="/terms#subscriptions" onClick={onClose} className="tone-brand hover:underline">

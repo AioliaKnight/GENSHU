@@ -395,7 +395,7 @@ export function BirthProfileForm({
                       <span className="tag-slip pill-gold text-[11.5px]">新命造草稿</span>
                     )}
                   </div>
-                  <div className="text-[11px] font-mono text-[var(--text-muted)] mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                  <div className="text-[11.5px] font-mono text-[var(--text-muted)] mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5">
                     <span>
                       {state.calendarType === "lunar" ? `農曆${state.isLeapMonth ? "(閏)" : ""}` : "陽曆"}{" "}
                       {currentDateStr}
@@ -421,7 +421,7 @@ export function BirthProfileForm({
                 <button
                   type="button"
                   onClick={handleStartBlankDraft}
-                  className="px-2.5 py-1.5 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer transition-colors"
+                  className="px-2.5 py-1.5 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-[11.5px] font-bold inline-flex items-center gap-1 cursor-pointer transition-colors"
                   title="清空姓名與備註，快速建立新親友或客戶命造"
                 >
                   <Plus className="w-3.5 h-3.5 tone-gold" />
@@ -540,7 +540,7 @@ export function BirthProfileForm({
                   )}
                 </div>
 
-                <div className="inline-flex rounded-xl p-0.5 segmented-track text-[11px] shrink-0 self-start">
+                <div className="inline-flex rounded-xl p-0.5 segmented-track text-[11.5px] shrink-0 self-start">
                   {(
                     [
                       ["pinned", "置頂優先"],
@@ -568,7 +568,7 @@ export function BirthProfileForm({
                 <button
                   type="button"
                   onClick={() => setProfileFilterTag("全部")}
-                  className={`px-2.5 py-1 rounded-full text-[11px] font-bold shrink-0 cursor-pointer transition-colors ${
+                  className={`px-2.5 py-1 rounded-full text-[11.5px] font-bold shrink-0 cursor-pointer transition-colors ${
                     profileFilterTag === "全部"
                       ? "btn-imperial"
                       : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -581,7 +581,7 @@ export function BirthProfileForm({
                     key={cat}
                     type="button"
                     onClick={() => setProfileFilterTag(cat)}
-                    className={`px-2.5 py-1 rounded-full text-[11px] font-bold shrink-0 cursor-pointer transition-colors ${
+                    className={`px-2.5 py-1 rounded-full text-[11.5px] font-bold shrink-0 cursor-pointer transition-colors ${
                       profileFilterTag === cat
                         ? PROFILE_TAG_PILL[cat]
                         : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -624,7 +624,7 @@ export function BirthProfileForm({
                   setProfileQuery("");
                   setProfileFilterTag("全部");
                 }}
-                className="text-[11px] font-bold tone-gold hover:underline cursor-pointer"
+                className="text-[11.5px] font-bold tone-gold hover:underline cursor-pointer"
               >
                 重設篩選條件
               </button>
@@ -739,7 +739,7 @@ export function BirthProfileForm({
                         onSave={saveQuickEditProfile}
                       />
                     ) : (
-                      <div className="surface-elevated rounded-xl px-2.5 py-2 space-y-1 text-[11px]">
+                      <div className="surface-elevated rounded-xl px-2.5 py-2 space-y-1 text-[11.5px]">
                         <div className="font-mono flex items-center justify-between gap-2">
                           <span className="font-semibold text-[var(--text-main)]">
                             {p.calendarType === "lunar" ? `農曆${p.isLeapMonth ? "(閏)" : ""}` : "陽曆"} {p.date}
@@ -787,7 +787,7 @@ export function BirthProfileForm({
                         title="在表單中編輯此命造"
                       >
                         <Pencil className="w-3.5 h-3.5" />
-                        <span className="text-[11px] font-semibold">編輯</span>
+                        <span className="text-[11.5px] font-semibold">編輯</span>
                       </button>
 
                       <button

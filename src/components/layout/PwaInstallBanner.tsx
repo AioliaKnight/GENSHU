@@ -303,7 +303,7 @@ export function PwaInstallBanner() {
                     : "請以外部瀏覽器開啟並安裝 App"
                   : "加入主畫面・離線全螢幕閱讀"}
               </div>
-              <div className="hidden sm:block text-[11px] text-[var(--text-muted)] leading-snug truncate">
+              <div className="hidden sm:block text-[11.5px] text-[var(--text-muted)] leading-snug truncate">
                 {isDesktop
                   ? "支援離線查盤、全螢幕流暢閱讀與捷徑直達 APP 首頁／八字／紫微"
                   : "離線查盤・全螢幕閱讀・捷徑直達命盤"}
@@ -314,7 +314,7 @@ export function PwaInstallBanner() {
             <button
               type="button"
               onClick={handleInstall}
-              className="min-h-[34px] text-[11px] px-2.5 sm:px-3 py-1 rounded-lg btn-imperial font-bold flex items-center gap-1 cursor-pointer whitespace-nowrap btn-tactile"
+              className="min-h-[34px] text-[11.5px] px-2.5 sm:px-3 py-1 rounded-lg btn-imperial font-bold flex items-center gap-1 cursor-pointer whitespace-nowrap btn-tactile"
             >
               {isInAppBrowser ? (
                 <ExternalLink className="w-3 h-3" />

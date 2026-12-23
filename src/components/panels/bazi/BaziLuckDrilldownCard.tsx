@@ -69,7 +69,7 @@ export function BaziLuckDrilldownCard({
             點擊任一十年大運，即時展開該步大運 10 年流年與「歲運並臨／一字雙沖／伏吟／天克地沖／自刑相刑／夫妻宮感應」警訊，再點擊流年穿透十二節氣喜忌流月。
           </p>
         </div>
-        <div className="flex items-center gap-1.5 text-[11px] font-semibold">
+        <div className="flex items-center gap-1.5 text-[11.5px] font-semibold">
           <span className="px-2.5 py-1 rounded-full pill-cinnabar">
             大運 {activeDaYun.ganZhi}
           </span>
@@ -305,10 +305,10 @@ export function BaziLuckDrilldownCard({
                       {al.severityTier ?? al.level}
                     </span>
                   </div>
-                  <p className="text-[11px] text-[var(--text-main)]/90 leading-relaxed">
+                  <p className="text-[11.5px] text-[var(--text-main)]/90 leading-relaxed">
                     {al.detail}
                   </p>
-                  <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">
+                  <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
                     <strong className="tone-jade">應對心法：</strong>
                     {al.advice}
                   </p>
@@ -333,7 +333,7 @@ export function BaziLuckDrilldownCard({
                   className="surface-card rounded-lg p-3 border border-[var(--border-subtle)]/80 space-y-1.5"
                 >
                   <div className="flex items-center justify-between gap-1">
-                    <span className="text-[11px] font-bold text-[var(--text-main)]">
+                    <span className="text-[11.5px] font-bold text-[var(--text-main)]">
                       {m.lunarLabel}
                     </span>
                     <span

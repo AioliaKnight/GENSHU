@@ -108,7 +108,7 @@ export function ExperimentalLabBadgeBanner({
           <div className="space-y-1">
             <div className="flex flex-wrap items-center gap-2">
               <span
-                className="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold tracking-wide"
+                className="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11.5px] font-semibold tracking-wide"
                 style={{
                   backgroundColor: "var(--accent-brand)",
                   color: "var(--btn-primary-text)",
@@ -116,7 +116,7 @@ export function ExperimentalLabBadgeBanner({
               >
                 活盤互動空間・本機演算
               </span>
-              <span className="text-[11px] text-[var(--text-muted)]">
+              <span className="text-[11.5px] text-[var(--text-muted)]">
                 獨立運作・不影響現有經典排盤
               </span>
             </div>
@@ -316,7 +316,7 @@ export function LivingChartMarketingLanding({
             </div>
 
             {/* Row 3: Internal Colophon / Engine Metadata */}
-            <div className="flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-[var(--text-muted)]">
+            <div className="flex flex-wrap gap-x-4 gap-y-1 text-[11.5px] text-[var(--text-muted)]">
               <span className="tier-meta-item">純本機運算</span>
               <span className="tier-meta-item">隔離實驗艙（零侵入經典十脈排盤）</span>
               <span className="tier-meta-item">個人隱私絕不上傳</span>
@@ -331,7 +331,7 @@ export function LivingChartMarketingLanding({
                   <Sparkles className="h-3.5 w-3.5" />
                   你的即時活盤速寫
                 </span>
-                <span className="text-[11px] font-mono text-[var(--text-muted)]">
+                <span className="text-[11.5px] font-mono text-[var(--text-muted)]">
                   即時狀態
                 </span>
               </div>
@@ -339,7 +339,7 @@ export function LivingChartMarketingLanding({
               <div className="space-y-2.5">
                 <div className="rounded-xl bg-[var(--bg-reading-well)] p-3 flex items-center justify-between gap-3">
                   <div>
-                    <div className="text-[11px] text-[var(--text-muted)]">生時誤差安全度（±30 分）</div>
+                    <div className="text-[11.5px] text-[var(--text-muted)]">生時誤差安全度（±30 分）</div>
                     <div className="text-xs font-semibold text-[var(--text-main)] mt-0.5">
                       {birthSens.grade}・核心格局不受微小誤差動搖
                     </div>
@@ -351,7 +351,7 @@ export function LivingChartMarketingLanding({
 
                 <div className="rounded-xl bg-[var(--bg-reading-well)] p-3 space-y-1">
                   <div className="flex items-center justify-between">
-                    <span className="text-[11px] text-[var(--text-muted)]">跨十脈天氣 × 能量流向</span>
+                    <span className="text-[11.5px] text-[var(--text-muted)]">跨十脈天氣 × 能量流向</span>
                     <span className="text-xs font-bold" style={{ color: weatherBadge.color }}>
                       {weatherBadge.label}
                     </span>
@@ -364,7 +364,7 @@ export function LivingChartMarketingLanding({
 
                 <div className="rounded-xl bg-[var(--bg-reading-well)] p-3 flex items-center justify-between gap-3">
                   <div>
-                    <div className="text-[11px] text-[var(--text-muted)]">
+                    <div className="text-[11.5px] text-[var(--text-muted)]">
                       90% 安全誤差範圍 × 關鍵帶動特質
                     </div>
                     <div className="text-xs font-semibold text-[var(--text-main)] mt-0.5">
@@ -378,10 +378,10 @@ export function LivingChartMarketingLanding({
 
                 <div className="rounded-xl bg-[var(--accent-brand)]/8 border border-[var(--accent-brand)]/25 p-3 space-y-1">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[11px] text-[var(--accent-brand)] font-semibold">
+                    <span className="text-[11.5px] text-[var(--accent-brand)] font-semibold">
                       目前步調建議 × 今日首選小行動
                     </span>
-                    <span className="font-mono text-[11px] font-bold text-[var(--accent-brand)] shrink-0">
+                    <span className="font-mono text-[11.5px] font-bold text-[var(--accent-brand)] shrink-0">
                       探索 {aiCompass.epistemicPct}% / 收割 {aiCompass.pragmaticPct}%
                     </span>
                   </div>
@@ -416,7 +416,7 @@ export function LivingChartMarketingLanding({
               className="text-left rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)] hover:border-[var(--accent-brand)] p-4 space-y-2 transition cursor-pointer"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-[11px] font-bold text-[var(--accent-brand)]">
+                <span className="font-mono text-[11.5px] font-bold text-[var(--accent-brand)]">
                   PILLAR {pillar.code}
                 </span>
                 <span className="tier-tag-static text-[11.5px] font-medium">
@@ -552,7 +552,7 @@ export function LivingChartMarketingLanding({
               key={card.tag}
               className="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)] p-4 space-y-2"
             >
-              <span className="inline-block text-[11px] font-semibold text-[var(--accent-brand)]">
+              <span className="inline-block text-[11.5px] font-semibold text-[var(--accent-brand)]">
                 {card.tag}
               </span>
               <h4 className="font-serif text-sm sm:text-base font-bold text-[var(--text-main)] leading-snug">
@@ -767,7 +767,7 @@ export function NeuroSymbolicCheckupStage({
               <div className="font-serif text-lg font-bold text-[var(--text-main)]">
                 {row.element}
               </div>
-              <div className="text-[11px] text-[var(--text-muted)]">
+              <div className="text-[11.5px] text-[var(--text-muted)]">
                 原始 {row.rawPct}% → 流動後 <strong className="text-[var(--text-main)]">{row.postFlowPct}%</strong>
               </div>
               <div
@@ -778,7 +778,7 @@ export function NeuroSymbolicCheckupStage({
               >
                 {row.deltaPct >= 0 ? `流動增強 +${row.deltaPct}%` : `流動消耗 ${row.deltaPct}%`}
               </div>
-              <span className="inline-block text-[11px] px-2.5 py-0.5 rounded-full bg-[var(--bg-track)] text-[var(--text-main)] font-medium">
+              <span className="inline-block text-[11.5px] px-2.5 py-0.5 rounded-full bg-[var(--bg-track)] text-[var(--text-main)] font-medium">
                 {row.role}
               </span>
             </div>
@@ -868,25 +868,25 @@ export function NeuroSymbolicCheckupStage({
 
           <div className="grid grid-cols-2 gap-3">
             <div className="rounded-xl border border-[var(--accent-brand)]/35 bg-[var(--accent-brand)]/8 p-3.5 space-y-1">
-              <div className="text-[11px] font-medium text-[var(--text-muted)]">
+              <div className="text-[11.5px] font-medium text-[var(--text-muted)]">
                 最容易聚財／聚資源的領域
               </div>
               <div className="font-serif text-lg font-bold text-[var(--accent-brand)]">
                 {zwGraph.topResourcePalace.palaceName}
               </div>
-              <div className="text-[11px] text-[var(--text-muted)]">
+              <div className="text-[11.5px] text-[var(--text-muted)]">
                 正向匯聚強度 {Math.round(zwGraph.topResourcePalace.resourceInterval[0] * 100)}%–
                 {Math.round(zwGraph.topResourcePalace.resourceInterval[1] * 100)}%
               </div>
             </div>
             <div className="rounded-xl border border-[#b94137]/35 bg-[#b94137]/8 p-3.5 space-y-1">
-              <div className="text-[11px] font-medium text-[var(--text-muted)]">
+              <div className="text-[11.5px] font-medium text-[var(--text-muted)]">
                 最容易內耗／承壓的領域
               </div>
               <div className="font-serif text-lg font-bold text-[var(--accent-cinnabar)]">
                 {zwGraph.topPressurePalace.palaceName}
               </div>
-              <div className="text-[11px] text-[var(--text-muted)]">
+              <div className="text-[11.5px] text-[var(--text-muted)]">
                 壓力聚焦強度 {Math.round(zwGraph.topPressurePalace.pressureInterval[0] * 100)}%–
                 {Math.round(zwGraph.topPressurePalace.pressureInterval[1] * 100)}%
               </div>
@@ -1600,7 +1600,7 @@ export function LivingChartTheoryWhitepaper({
         </div>
 
         {/* Row 3: Internal colophon */}
-        <div className="flex flex-wrap items-center gap-3 text-[11px] text-[var(--text-muted)]">
+        <div className="flex flex-wrap items-center gap-3 text-[11.5px] text-[var(--text-muted)]">
           <span className="tier-meta-item">獨立運算引擎・絕不影響經典排盤</span>
         </div>
       </section>
@@ -1620,7 +1620,7 @@ export function LivingChartTheoryWhitepaper({
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               {fourAxioms.map((ax) => (
                 <div key={ax.code} className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-4 space-y-1.5">
-                  <span className="text-[11px] font-mono font-bold tone-gold">{ax.code}</span>
+                  <span className="text-[11.5px] font-mono font-bold tone-gold">{ax.code}</span>
                   <div className="font-serif text-sm font-bold text-[var(--text-main)]">{ax.title}</div>
                   <p className="text-xs leading-relaxed text-[var(--text-muted)]">{ax.desc}</p>
                 </div>
@@ -1643,7 +1643,7 @@ export function LivingChartTheoryWhitepaper({
                 <div key={mod.code} className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-4 space-y-1.5">
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-mono text-xs font-bold tone-brand">{mod.code}</span>
-                    <span className="text-[11px] font-mono text-[var(--text-muted)] truncate">{mod.formula}</span>
+                    <span className="text-[11.5px] font-mono text-[var(--text-muted)] truncate">{mod.formula}</span>
                   </div>
                   <div className="font-serif text-sm font-bold text-[var(--text-main)]">{mod.name}</div>
                   <p className="text-xs leading-relaxed text-[var(--text-muted)]">{mod.desc}</p>
@@ -1670,7 +1670,7 @@ export function LivingChartTheoryWhitepaper({
               {unifiedCouplings.map((cp) => (
                 <div key={cp.title} className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-4 space-y-1.5">
                   <div className="font-serif text-sm font-bold text-[var(--text-main)]">{cp.title}</div>
-                  <div className="text-[11px] font-mono tone-gold leading-snug">{cp.engines}</div>
+                  <div className="text-[11.5px] font-mono tone-gold leading-snug">{cp.engines}</div>
                   <p className="text-xs leading-relaxed text-[var(--text-muted)]">{cp.value}</p>
                 </div>
               ))}
@@ -1728,7 +1728,7 @@ export function LivingChartTheoryWhitepaper({
             className="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)] p-5 sm:p-6 space-y-3"
           >
             <div className="space-y-1">
-              <span className="inline-block text-[11px] font-semibold text-[var(--accent-brand)]">
+              <span className="inline-block text-[11.5px] font-semibold text-[var(--accent-brand)]">
                 {p.badge}
               </span>
               <h3 className="font-serif text-lg font-bold text-[var(--text-main)]">

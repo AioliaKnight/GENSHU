@@ -1238,7 +1238,7 @@ export function CompanionDockCard({
         >
           <div className="flex items-center gap-2 min-w-0">
             <span
-              className={`px-1.5 py-0.5 rounded-md text-[10.5px] font-serif-editorial font-bold shrink-0 ${
+              className={`px-1.5 py-0.5 rounded-md text-[11.5px] font-serif-editorial font-bold shrink-0 ${
                 activeOccasion.tone === "cinnabar"
                   ? "bg-[var(--accent-cinnabar)] text-white"
                   : activeOccasion.tone === "gold"
@@ -1944,7 +1944,7 @@ export function CompanionDockCard({
             打卡與成就 ({unlockedAchievementCount}/{totalAchievementCount})
           </span>
           {unclaimedAchievementCount > 0 && (
-            <span className="px-1.5 py-0.5 rounded-full bg-[var(--accent-cinnabar)] text-white text-[10px] font-mono font-bold leading-none">
+            <span className="px-1.5 py-0.5 rounded-full bg-[var(--accent-cinnabar)] text-white text-[11.5px] font-mono font-bold leading-none">
               待領 {unclaimedAchievementCount}
             </span>
           )}

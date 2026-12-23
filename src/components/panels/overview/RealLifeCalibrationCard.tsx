@@ -211,7 +211,7 @@ export function RealLifeCalibrationCard({ report }: RealLifeCalibrationCardProps
               <button
                 type="button"
                 onClick={() => setShowAllDomains((prev) => !prev)}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg btn-secondary text-[11px] font-semibold cursor-pointer touch-manipulation"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg btn-secondary text-[11.5px] font-semibold cursor-pointer touch-manipulation"
               >
                 {showAllDomains ? (
                   <>
@@ -239,7 +239,7 @@ export function RealLifeCalibrationCard({ report }: RealLifeCalibrationCardProps
               <div className="font-serif-editorial font-bold text-sm tone-gold">
                 {baseline.originTier}
               </div>
-              <div className="text-[11px] text-[var(--text-secondary)]">
+              <div className="text-[11.5px] text-[var(--text-secondary)]">
                 {report.earlyOrigin.originSupportLevel}
               </div>
             </div>
@@ -248,7 +248,7 @@ export function RealLifeCalibrationCard({ report }: RealLifeCalibrationCardProps
               <div className="font-serif-editorial font-bold text-sm tone-brand">
                 {baseline.wealthTier}
               </div>
-              <div className="text-[11px] text-[var(--text-secondary)]">
+              <div className="text-[11.5px] text-[var(--text-secondary)]">
                 八字財印 × 紫微財帛
               </div>
             </div>
@@ -257,7 +257,7 @@ export function RealLifeCalibrationCard({ report }: RealLifeCalibrationCardProps
               <div className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
                 {baseline.temperamentAxis}
               </div>
-              <div className="text-[11px] text-[var(--text-secondary)]">
+              <div className="text-[11.5px] text-[var(--text-secondary)]">
                 日主強弱 × 命宮星系
               </div>
             </div>
@@ -266,7 +266,7 @@ export function RealLifeCalibrationCard({ report }: RealLifeCalibrationCardProps
               <div className="font-serif-editorial font-bold text-sm tone-jade">
                 {baseline.careerArchetype}
               </div>
-              <div className="text-[11px] text-[var(--text-secondary)]">
+              <div className="text-[11.5px] text-[var(--text-secondary)]">
                 官殺印星 × 官祿主星
               </div>
             </div>
@@ -275,7 +275,7 @@ export function RealLifeCalibrationCard({ report }: RealLifeCalibrationCardProps
               <div className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
                 Lv.{baseline.educationTierRank} · {report.earlyOrigin.learningTag.split("（")[0]}
               </div>
-              <div className="text-[11px] text-[var(--text-secondary)]">
+              <div className="text-[11.5px] text-[var(--text-secondary)]">
                 {EDU_RANK_LABEL[baseline.educationTierRank]}
               </div>
             </div>
@@ -372,7 +372,7 @@ export function RealLifeCalibrationCard({ report }: RealLifeCalibrationCardProps
                 {report.earlyOrigin.originSupportLevel}
               </span>
             </div>
-            <div className="text-[11px] font-mono text-[var(--text-muted)]">
+            <div className="text-[11.5px] font-mono text-[var(--text-muted)]">
               {report.earlyOrigin.earlyDaYunSummary}
             </div>
             <p className="text-[12.5px] leading-[1.8] text-[var(--text-main)]/92">
@@ -444,7 +444,7 @@ export function RealLifeCalibrationCard({ report }: RealLifeCalibrationCardProps
               <span className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
                 五行偏枯 × 流年引動負荷評估：{report.elementStress.stressLevel}
               </span>
-              <div className="flex flex-wrap gap-1.5 font-mono text-[11px]">
+              <div className="flex flex-wrap gap-1.5 font-mono text-[11.5px]">
                 <span className="tag-neutral">最旺 {report.elementStress.dominantElement}</span>
                 <span className="tag-neutral">最弱 {report.elementStress.weakestElement}</span>
               </div>
@@ -457,7 +457,7 @@ export function RealLifeCalibrationCard({ report }: RealLifeCalibrationCardProps
               <strong className="font-semibold tone-brand">節律調整建議：</strong>
               {report.elementStress.wellnessPlainAdvice}
             </p>
-            <p className="text-[11px] text-[var(--text-muted)] leading-relaxed pt-1 border-t border-[var(--border-subtle)]">
+            <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed pt-1 border-t border-[var(--border-subtle)]">
               {report.elementStress.boundaryNote}
             </p>
           </div>

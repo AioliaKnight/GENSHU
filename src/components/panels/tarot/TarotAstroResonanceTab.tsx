@@ -202,7 +202,7 @@ export function TarotAstroResonanceTab({
               <button
                 type="button"
                 onClick={onOpenNatal}
-                className="btn-imperial px-3 py-1 rounded-lg text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer"
+                className="btn-imperial px-3 py-1 rounded-lg text-[11.5px] font-semibold inline-flex items-center gap-1 cursor-pointer"
               >
                 <Compass className="w-3 h-3" />
                 於西洋星盤查看投影
@@ -219,7 +219,7 @@ export function TarotAstroResonanceTab({
 
           {report && report.activatedHouses.length > 0 && (
             <div className="flex flex-wrap items-center gap-1.5 pt-1">
-              <span className="text-[11px] font-semibold text-[var(--text-muted)]">
+              <span className="text-[11.5px] font-semibold text-[var(--text-muted)]">
                 本次點亮宮位：
               </span>
               {report.activatedHouses.slice(0, 4).map((h) => (
@@ -263,7 +263,7 @@ export function TarotAstroResonanceTab({
                         共振 {hit.resonanceWeight}%
                       </span>
                     </div>
-                    <div className="text-[11px] font-semibold tone-gold">
+                    <div className="text-[11.5px] font-semibold tone-gold">
                       {hit.attribution.categoryLabel} · {hit.attribution.astroLabel}
                     </div>
                     {hit.matchedNatalPlanets.length > 0 && (
@@ -300,7 +300,7 @@ export function TarotAstroResonanceTab({
                       {drawn.positionLabel} · {drawn.name}
                       {drawn.isReversed ? "（逆位）" : ""}
                     </div>
-                    <div className="text-[11px] font-semibold tone-gold">
+                    <div className="text-[11.5px] font-semibold tone-gold">
                       {attr.categoryLabel} · {attr.astroLabel}
                     </div>
                     <p className="text-[11.5px] leading-[1.72] text-[var(--text-secondary)]">

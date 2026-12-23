@@ -30,7 +30,7 @@ export function NamePhoneticsAndRecCard({
             <h3 className="font-serif-editorial font-bold text-sm sm:text-base text-[var(--text-main)]">
               聲調平仄音律共振・八字喜用推薦用字
             </h3>
-            <span className="px-2.5 py-0.5 rounded-full pill-gold text-[11px] font-bold">
+            <span className="px-2.5 py-0.5 rounded-full pill-gold text-[11.5px] font-bold">
               {result.cadenceLabel} · {result.harmonyScore} 分
             </span>
           </div>
@@ -72,7 +72,7 @@ export function NamePhoneticsAndRecCard({
             </span>
           </div>
           {onPickChar && (
-            <span className="text-[11px] text-[var(--text-muted)]">
+            <span className="text-[11.5px] text-[var(--text-muted)]">
               點擊任一字卡即可代入上方測試名
             </span>
           )}

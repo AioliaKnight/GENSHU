@@ -79,7 +79,7 @@ export function StudioHeader({
             <span className="text-[11.5px] tracking-[0.08em] text-[var(--text-secondary)] font-medium truncate leading-snug">
               {BRAND_IDENTITY.shortSubtitle}
             </span>
-            <span className="text-[10.5px] font-mono tracking-[0.06em] text-[var(--text-muted)] truncate leading-snug">
+            <span className="text-[11.5px] font-mono tracking-[0.06em] text-[var(--text-muted)] truncate leading-snug">
               天文曆法實算 · 東西命理參照
             </span>
           </div>

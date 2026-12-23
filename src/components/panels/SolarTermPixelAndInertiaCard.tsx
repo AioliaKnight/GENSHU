@@ -77,8 +77,8 @@ export function SolarTermPixelAndInertiaCard() {
                   color: cell.score && cell.score >= 4 ? "var(--btn-primary-text)" : "var(--text-main)",
                 }}
               >
-                <div className="text-[11px] font-mono leading-tight">{cell.dayLabel}</div>
-                <div className="text-[11px] font-semibold truncate h-3.5">
+                <div className="text-[11.5px] font-mono leading-tight">{cell.dayLabel}</div>
+                <div className="text-[11.5px] font-semibold truncate h-3.5">
                   {cell.solarTermTag ?? (cell.score ? `★${cell.score}` : "·")}
                 </div>
               </div>
@@ -86,7 +86,7 @@ export function SolarTermPixelAndInertiaCard() {
           })}
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px] text-[var(--text-muted)]">
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11.5px] text-[var(--text-muted)]">
           <div className="flex flex-wrap gap-2">
             {[1, 2, 3, 4, 5].map((lv) => (
               <span key={lv} className="inline-flex items-center gap-1">
@@ -109,27 +109,27 @@ export function SolarTermPixelAndInertiaCard() {
             <Activity className="h-4 w-4" />
             <span>情緒回彈速度與個人狀態追蹤</span>
           </div>
-          <span className="rounded-full bg-[var(--accent-brand)]/12 text-[var(--accent-brand)] px-2.5 py-0.5 text-[11px] font-semibold">
+          <span className="rounded-full bg-[var(--accent-brand)]/12 text-[var(--accent-brand)] px-2.5 py-0.5 text-[11.5px] font-semibold">
             {dynamics.qc.qualityBadge}
           </span>
         </div>
 
         <div className="grid grid-cols-2 gap-3">
           <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-3.5">
-            <div className="text-[11px] text-[var(--text-muted)]">低潮回彈半衰期</div>
+            <div className="text-[11.5px] text-[var(--text-muted)]">低潮回彈半衰期</div>
             <div className="font-serif text-2xl font-bold text-[var(--accent-brand)] mt-0.5">
               {dynamics.recoveryHalfLifeDays} 天
             </div>
-            <div className="text-[11px] text-[var(--text-muted)] mt-0.5">
+            <div className="text-[11.5px] text-[var(--text-muted)] mt-0.5">
               情緒跨日延續度 {Math.round(dynamics.dailyCarryoverPhi * 100)}%
             </div>
           </div>
           <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-3.5">
-            <div className="text-[11px] text-[var(--text-muted)]">正式校準樣本數</div>
+            <div className="text-[11.5px] text-[var(--text-muted)]">正式校準樣本數</div>
             <div className="font-serif text-2xl font-bold text-[var(--text-main)] mt-0.5">
               {dynamics.qc.validDailyCount} 天
             </div>
-            <div className="text-[11px] text-[var(--text-muted)] mt-0.5">
+            <div className="text-[11.5px] text-[var(--text-muted)] mt-0.5">
               已隔離練習樣本：{dynamics.qc.practiceCount} 筆
             </div>
           </div>
@@ -140,7 +140,7 @@ export function SolarTermPixelAndInertiaCard() {
           <p className="text-[var(--text-muted)] leading-relaxed">{dynamics.inertiaGuidance}</p>
         </div>
 
-        <div className="flex items-start gap-2 rounded-xl bg-[var(--bg-reading-well)] px-3.5 py-2.5 text-[11px] text-[var(--text-muted)] leading-relaxed">
+        <div className="flex items-start gap-2 rounded-xl bg-[var(--bg-reading-well)] px-3.5 py-2.5 text-[11.5px] text-[var(--text-muted)] leading-relaxed">
           <ShieldCheck className="h-3.5 w-3.5 text-[var(--accent-brand)] shrink-0 mt-0.5" />
           <span>
             <strong className="text-[var(--text-main)]">防雜訊自動過濾：</strong>

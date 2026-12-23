@@ -101,10 +101,10 @@ export function ZhuXiMovingFocusCard({
             </span>
           </div>
           <div className="flex items-center gap-1.5 flex-wrap">
-            <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-[var(--accent-brand-bg)] text-[var(--accent-brand)] border border-[var(--accent-brand)]/35">
+            <span className="px-2 py-0.5 rounded-full text-[11.5px] font-bold bg-[var(--accent-brand-bg)] text-[var(--accent-brand)] border border-[var(--accent-brand)]/35">
               主角：{zhuxiFocus.protagonist}
             </span>
-            <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[var(--bg-card)] text-[var(--text-secondary)] border border-[var(--border-subtle)]">
+            <span className="px-2 py-0.5 rounded-full text-[11.5px] font-semibold bg-[var(--bg-card)] text-[var(--text-secondary)] border border-[var(--border-subtle)]">
               {movingLines.length} 個變爻
             </span>
           </div>
@@ -235,7 +235,7 @@ export function ZhuXiMovingFocusCard({
                 <div className="font-serif-editorial font-bold text-sm sm:text-base text-[var(--text-main)] truncate">
                   {baseHex.unicode} 第 {baseHex.kingWen} 卦・{baseHex.name}
                 </div>
-                <div className="text-[11px] text-[var(--text-muted)]">
+                <div className="text-[11.5px] text-[var(--text-muted)]">
                   {baseHex.upperTrigram}上{baseHex.lowerTrigram}下・{baseHex.palace}宮
                 </div>
               </div>
@@ -244,7 +244,7 @@ export function ZhuXiMovingFocusCard({
               <button
                 type="button"
                 onClick={() => onInspectHexagram(baseHex.kingWen)}
-                className="px-2.5 py-1 rounded-lg border border-[var(--border-subtle)] text-[11px] font-semibold text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:border-[var(--accent-brand)] cursor-pointer shrink-0"
+                className="px-2.5 py-1 rounded-lg border border-[var(--border-subtle)] text-[11.5px] font-semibold text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:border-[var(--accent-brand)] cursor-pointer shrink-0"
               >
                 詳讀本卦
               </button>
@@ -336,7 +336,7 @@ export function ZhuXiMovingFocusCard({
                   <p className="font-serif-editorial text-[12.5px] text-[var(--text-main)]">
                     {baseYong.text}
                   </p>
-                  <p className="text-[11px] text-[var(--text-muted)] mt-0.5">{baseYong.plainGuide}</p>
+                  <p className="text-[11.5px] text-[var(--text-muted)] mt-0.5">{baseYong.plainGuide}</p>
                 </div>
               )}
             </div>
@@ -372,7 +372,7 @@ export function ZhuXiMovingFocusCard({
                   <div className="font-serif-editorial font-bold text-sm sm:text-base text-[var(--text-main)] truncate">
                     {transformedHex.unicode} 第 {transformedHex.kingWen} 卦・{transformedHex.name}
                   </div>
-                  <div className="text-[11px] text-[var(--text-muted)]">
+                  <div className="text-[11.5px] text-[var(--text-muted)]">
                     {transformedHex.upperTrigram}上{transformedHex.lowerTrigram}下・{transformedHex.palace}宮
                   </div>
                 </div>
@@ -381,7 +381,7 @@ export function ZhuXiMovingFocusCard({
                 <button
                   type="button"
                   onClick={() => onInspectHexagram(transformedHex.kingWen)}
-                  className="px-2.5 py-1 rounded-lg border border-[var(--border-subtle)] text-[11px] font-semibold text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:border-[var(--accent-gold)] cursor-pointer shrink-0"
+                  className="px-2.5 py-1 rounded-lg border border-[var(--border-subtle)] text-[11.5px] font-semibold text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:border-[var(--accent-gold)] cursor-pointer shrink-0"
                 >
                   詳讀變卦
                 </button>

@@ -155,7 +155,7 @@ export function LuopanInsightTabs({
           >
             <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
               <div className="space-y-1">
-                <div className="text-[11px] text-[var(--text-muted)] flex items-center gap-1.5 flex-wrap">
+                <div className="text-[11.5px] text-[var(--text-muted)] flex items-center gap-1.5 flex-wrap">
                   <span className="font-semibold text-[var(--text-main)]">
                     {facingMountain.dir}・{facingMountain.name}山（{Math.round(heading)}°）
                   </span>
@@ -308,7 +308,7 @@ export function LuopanInsightTabs({
               )}
             </p>
 
-            <div className="pt-2 border-t border-[var(--border-subtle)] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px]">
+            <div className="pt-2 border-t border-[var(--border-subtle)] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11.5px]">
               <span className="text-[var(--text-muted)]">
                 本命 <strong className="tone-cinnabar">{fengShui.kuaName}</strong> 對應：
                 <span className="text-[var(--text-main)] font-medium">{activePalace.personalNote}</span>
@@ -404,7 +404,7 @@ export function LuopanInsightTabs({
               <button
                 type="button"
                 onClick={onResetToLiveNow}
-                className="px-2.5 py-1 rounded-lg pill-cinnabar text-[11px] font-bold cursor-pointer flex items-center gap-1"
+                className="px-2.5 py-1 rounded-lg pill-cinnabar text-[11.5px] font-bold cursor-pointer flex items-center gap-1"
               >
                 <Clock className="w-3 h-3" />
                 回到當下
@@ -414,7 +414,7 @@ export function LuopanInsightTabs({
 
           {/* Top-3 Golden Hours Quick Strip */}
           <div className="rounded-xl p-3 bg-[var(--accent-jade)]/6 border border-[var(--accent-jade)]/30 space-y-2">
-            <div className="text-[11px] font-bold tone-jade">今日前三大黃金吉時</div>
+            <div className="text-[11.5px] font-bold tone-jade">今日前三大黃金吉時</div>
             <div className="grid grid-cols-3 gap-2">
               {top3Shichen.map((slot) => (
                 <button
@@ -501,7 +501,7 @@ export function LuopanInsightTabs({
       {insightTab === "grid" && (
         <div className="space-y-3 animate-tab-enter">
           <div className="flex items-center justify-between gap-2 flex-wrap">
-            <div className="inline-flex p-0.5 rounded-lg surface-elevated border border-[var(--border-subtle)] text-[11px]">
+            <div className="inline-flex p-0.5 rounded-lg surface-elevated border border-[var(--border-subtle)] text-[11.5px]">
               <button
                 type="button"
                 onClick={() => onGridModeChange("qimen")}
@@ -709,7 +709,7 @@ export function LuopanInsightTabs({
                         {p.starNumber}×{mp.starNum}
                       </span>
                     </div>
-                    <div className="text-[11px] font-bold tone-gold truncate">{combo.title.split("・")[0]}</div>
+                    <div className="text-[11.5px] font-bold tone-gold truncate">{combo.title.split("・")[0]}</div>
                     <div className="text-[11.5px] text-[var(--text-muted)] truncate">
                       月飛 {mp.shortName} · {combo.tier.slice(0, 2)}
                     </div>

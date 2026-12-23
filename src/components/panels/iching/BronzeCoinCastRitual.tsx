@@ -257,7 +257,7 @@ export function BronzeCoinCastRitual({
           <button
             type="button"
             onClick={handleReset}
-            className="text-[11px] text-[var(--text-muted)] hover:text-[var(--text-main)] inline-flex items-center gap-1 cursor-pointer transition-colors"
+            className="text-[11.5px] text-[var(--text-muted)] hover:text-[var(--text-main)] inline-flex items-center gap-1 cursor-pointer transition-colors"
           >
             <RotateCcw className="w-3 h-3" />
             <span>重置卦台</span>

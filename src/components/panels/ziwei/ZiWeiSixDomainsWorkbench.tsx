@@ -119,7 +119,7 @@ export function ZiWeiSixDomainsWorkbench({
                     />
                     {isPeak && (
                       <span
-                        className={`text-[11px] font-bold px-1.5 py-0.2 rounded whitespace-nowrap ${
+                        className={`text-[11.5px] font-bold px-1.5 py-0.2 rounded whitespace-nowrap ${
                           isActive ? "bg-white/20 text-[var(--btn-primary-text)]" : "pill-jade"
                         }`}
                       >
@@ -128,7 +128,7 @@ export function ZiWeiSixDomainsWorkbench({
                     )}
                     {isLow && (
                       <span
-                        className={`text-[11px] font-bold px-1.5 py-0.2 rounded whitespace-nowrap ${
+                        className={`text-[11.5px] font-bold px-1.5 py-0.2 rounded whitespace-nowrap ${
                           isActive ? "bg-white/20 text-[var(--btn-primary-text)]" : "pill-cinnabar"
                         }`}
                       >
@@ -393,7 +393,7 @@ export function ZiWeiSixDomainsWorkbench({
                           {tr.star} → {tr.targetPalace}
                         </span>
                         {tr.isSelf && (
-                          <span className="text-[11px] px-1.5 py-0.2 rounded pill-gold font-bold">
+                          <span className="text-[11.5px] px-1.5 py-0.2 rounded pill-gold font-bold">
                             自化
                           </span>
                         )}

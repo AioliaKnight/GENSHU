@@ -37,7 +37,7 @@ export function BaziClassicalBooksCard({ bazi }: { bazi: BaziResult }) {
             切換三大古籍視角，一次檢驗原局氣候調候（月令）、晚運歸宿格局（時柱）與日主本質性情。
           </p>
         </div>
-        <span className="text-[11px] px-2.5 py-1 rounded-full pill-gold font-bold shrink-0">
+        <span className="text-[11.5px] px-2.5 py-1 rounded-full pill-gold font-bold shrink-0">
           {classicalBookTab === "sanming" && smEntry ? smEntry.tier : qtAudit.grade}
         </span>
       </div>

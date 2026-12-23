@@ -642,7 +642,7 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
               <span className="font-mono text-[11.5px] tone-brand">{userTypeGuide.populationShare}</span>
             </div>
             <div className="text-base font-serif-editorial font-bold tone-brand">{hd.type}</div>
-            <div className="text-[11px] text-[var(--text-muted)] truncate">
+            <div className="text-[11.5px] text-[var(--text-muted)] truncate">
               {hd.typeEn} · {hd.definition} · 點看全解
             </div>
           </button>
@@ -656,7 +656,7 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
               <span className="text-[11.5px] text-[var(--text-muted)]">點看詳解</span>
             </div>
             <div className="text-sm font-bold">{hd.strategy}</div>
-            <div className="text-[11px] tone-jade font-semibold">滿足訊號：{hd.signature}</div>
+            <div className="text-[11.5px] tone-jade font-semibold">滿足訊號：{hd.signature}</div>
           </button>
           <button
             type="button"
@@ -668,7 +668,7 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
               <span className="text-[11.5px] tone-indigo">七權威對照</span>
             </div>
             <div className="text-sm font-bold tone-indigo">{hd.authority}</div>
-            <div className="text-[11px] tone-cinnabar font-semibold">非我警示：{hd.notSelf}</div>
+            <div className="text-[11.5px] tone-cinnabar font-semibold">非我警示：{hd.notSelf}</div>
           </button>
           <button
             type="button"
@@ -682,7 +682,7 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
             <div className="text-base font-serif-editorial font-bold tone-gold">
               {hd.profile} {hd.profileName}
             </div>
-            <div className="text-[11px] text-[var(--text-muted)]">
+            <div className="text-[11.5px] text-[var(--text-muted)]">
               已定義 {hd.definedCenters.length}/9 中心 · {hd.channels.length} 條通道
             </div>
           </button>
@@ -1208,7 +1208,7 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -3 }}
               transition={{ duration: 0.16 }}
-              className="w-full rounded-xl px-3 py-2 surface-elevated border border-[var(--border-subtle)] flex items-center justify-between gap-2 text-[11px]"
+              className="w-full rounded-xl px-3 py-2 surface-elevated border border-[var(--border-subtle)] flex items-center justify-between gap-2 text-[11.5px]"
             >
               {activeChannelInspectMeta ? (
                 <>
@@ -1286,7 +1286,7 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
                     setSelectedCenter(c.key);
                     setFocusedChannelId(null);
                   }}
-                  className={`snap-start shrink-0 px-2.5 py-1.5 rounded-full text-[11px] font-bold border transition-all cursor-pointer flex items-center gap-1 active:scale-95 ${
+                  className={`snap-start shrink-0 px-2.5 py-1.5 rounded-full text-[11.5px] font-bold border transition-all cursor-pointer flex items-center gap-1 active:scale-95 ${
                     isSel
                       ? "btn-imperial border-transparent"
                       : "surface-elevated border-[var(--border-subtle)] text-[var(--text-main)]"
@@ -1329,7 +1329,7 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
                     setSelectedCenter(c.key);
                     setFocusedChannelId(null);
                   }}
-                  className={`px-2.5 py-1 rounded-full text-[11px] font-bold border transition-all cursor-pointer inline-flex items-center gap-1 active:scale-95 ${
+                  className={`px-2.5 py-1 rounded-full text-[11.5px] font-bold border transition-all cursor-pointer inline-flex items-center gap-1 active:scale-95 ${
                     isSel
                       ? "btn-imperial border-transparent"
                       : "surface-elevated border-[var(--border-subtle)] text-[var(--text-main)] hover:border-[var(--border-strong)]"
@@ -1475,7 +1475,7 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
                     className="surface-card hover:border-[var(--border-strong)] rounded-lg p-2.5 border border-[var(--border-subtle)] text-left space-y-1 cursor-pointer transition-all"
                   >
                     <div className="flex items-center justify-between gap-1.5 flex-wrap">
-                      <span className="font-bold text-[11px] tone-cinnabar">{cp.role}</span>
+                      <span className="font-bold text-[11.5px] tone-cinnabar">{cp.role}</span>
                       <span className="font-mono text-xs font-bold tone-gold">
                         閘門 {cp.gate}.{cp.line} · {cp.iching}
                       </span>
@@ -1483,7 +1483,7 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
                     <div className="text-xs text-[var(--text-muted)]">
                       {cp.sphereTag} · {cp.lineTitle}（{cp.linePlainNote}）
                     </div>
-                    <p className="text-[11px] leading-relaxed text-[var(--text-main)]/90">
+                    <p className="text-[11.5px] leading-relaxed text-[var(--text-main)]/90">
                       <strong className="tone-jade">主軸天賦：</strong>{cp.gift}
                     </p>
                     <p className="text-[11.5px] text-[var(--text-muted)] leading-snug">
@@ -1500,7 +1500,7 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
                   <div className="font-serif-editorial font-bold text-xs sm:text-sm tone-indigo">
                     四箭頭生活變數 · PHS 消化 / 環境 / 視角 / 動機
                   </div>
-                  <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full pill-indigo font-bold">
+                  <span className="text-[11.5px] font-mono px-2.5 py-0.5 rounded-full pill-indigo font-bold">
                     變數碼 {hd.variables.code}
                   </span>
                 </div>
@@ -1518,7 +1518,7 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
                       key={v.label}
                       className="surface-elevated rounded-xl p-3 border border-[var(--border-subtle)] space-y-1"
                     >
-                      <div className="flex items-center justify-between gap-1.5 text-[11px]">
+                      <div className="flex items-center justify-between gap-1.5 text-[11.5px]">
                         <span className={`font-bold ${v.tone}`}>{v.label}</span>
                         <span className="font-mono text-[11.5px] px-1.5 py-0.5 rounded surface-card text-[var(--text-muted)]">
                           {v.data.arrow === "L" ? "← 左箭頭" : "右箭頭 →"} · C{v.data.color}/T{v.data.tone}
@@ -1765,7 +1765,7 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
                             <div key={mh.id} className="surface-card rounded-xl p-3 border border-[var(--border-subtle)] space-y-1">
                               <div className="flex items-center justify-between gap-1.5 flex-wrap">
                                 <span className="font-bold text-[var(--text-main)]">{mh.title}</span>
-                                <span className="text-[11px] font-mono pill-indigo px-1.5 py-0.5 rounded-md font-bold">{mh.category}</span>
+                                <span className="text-[11.5px] font-mono pill-indigo px-1.5 py-0.5 rounded-md font-bold">{mh.category}</span>
                               </div>
                               <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">{mh.authenticWisdom}</p>
                               <p className="text-[11.5px] text-[var(--text-main)]/92 leading-relaxed">

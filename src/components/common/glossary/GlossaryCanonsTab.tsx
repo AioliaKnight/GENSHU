@@ -94,7 +94,7 @@ export function GlossaryCanonsTab({
               key={ln}
               type="button"
               onClick={() => handleSelectLineage(ln)}
-              className={`px-2.5 py-1 rounded-full text-[11px] font-semibold cursor-pointer transition-colors ${
+              className={`px-2.5 py-1 rounded-full text-[11.5px] font-semibold cursor-pointer transition-colors ${
                 lineage === ln
                   ? "pill-cinnabar font-bold"
                   : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -133,7 +133,7 @@ export function GlossaryCanonsTab({
           <span className="text-xs px-2 py-0.5 rounded-full pill-indigo font-semibold">
             {activeBookMeta.lineage}
           </span>
-          <span className="text-[11px] text-[var(--text-muted)]">
+          <span className="text-[11.5px] text-[var(--text-muted)]">
             {activeBookMeta.era}
           </span>
         </div>
@@ -203,7 +203,7 @@ export function GlossaryCanonsTab({
                     {d.stem}{d.element}（{d.yinYang}）· {d.title}
                   </div>
                   <p className="italic text-[var(--text-main)]">「{d.originalVerse}」</p>
-                  <p className="text-[11px] text-[var(--text-muted)]">{d.modernTrait} ▸ {d.careerTalent}</p>
+                  <p className="text-[11.5px] text-[var(--text-muted)]">{d.modernTrait} ▸ {d.careerTalent}</p>
                 </div>
               ))}
             </div>
@@ -372,11 +372,11 @@ export function GlossaryCanonsTab({
                   <div className="text-xs text-[var(--text-muted)]">
                     <strong className="text-[var(--text-main)]">查法：</strong>{r.checkRule}
                   </div>
-                  <p className="font-serif-editorial italic text-[11px] tone-gold">「{r.classicalVerse}」</p>
-                  <p className="text-[11px] text-[var(--text-secondary)]">
+                  <p className="font-serif-editorial italic text-[11.5px] tone-gold">「{r.classicalVerse}」</p>
+                  <p className="text-[11.5px] text-[var(--text-secondary)]">
                     <strong className="tone-jade">逢喜：</strong>{r.whenFavorable}
                   </p>
-                  <p className="text-[11px] text-[var(--text-muted)]">
+                  <p className="text-[11.5px] text-[var(--text-muted)]">
                     <strong className="tone-cinnabar">化解：</strong>{r.modernRemedy}
                   </p>
                 </div>
@@ -398,7 +398,7 @@ export function GlossaryCanonsTab({
           return (
             <div className="space-y-3">
               <div className="surface-elevated rounded-xl p-3 border border-[var(--border-subtle)] space-y-1.5">
-                <div className="font-bold tone-gold text-[11px]">十天干四化標準口訣表</div>
+                <div className="font-bold tone-gold text-[11.5px]">十天干四化標準口訣表</div>
                 <div className="grid grid-cols-2 sm:grid-cols-5 gap-1.5 text-xs">
                   {bookData.stems.map((st) => (
                     <div key={st.stem} className="surface-card rounded-lg px-2 py-1.5 border border-[var(--border-subtle)]/70">
@@ -421,8 +421,8 @@ export function GlossaryCanonsTab({
                         {r.sihua}
                       </span>
                     </div>
-                    <div className="text-[11px] font-semibold tone-gold">{r.classicalCue}</div>
-                    <p className="text-[11px] text-[var(--text-secondary)]">{r.plainMeaning}</p>
+                    <div className="text-[11.5px] font-semibold tone-gold">{r.classicalCue}</div>
+                    <p className="text-[11.5px] text-[var(--text-secondary)]">{r.plainMeaning}</p>
                     <p className="text-xs text-[var(--text-muted)]">▸ {r.actionTip}</p>
                   </div>
                 ))}
@@ -441,7 +441,7 @@ export function GlossaryCanonsTab({
           );
           return (
             <div className="space-y-3">
-              <div className="font-bold tone-gold text-[11px]">十大神聖質點（Sephiroth · {sephs.length}）</div>
+              <div className="font-bold tone-gold text-[11.5px]">十大神聖質點（Sephiroth · {sephs.length}）</div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {sephs.map((s) => (
                   <div key={s.id} className="surface-card rounded-xl p-3 border border-[var(--border-subtle)] space-y-1">
@@ -454,11 +454,11 @@ export function GlossaryCanonsTab({
                     <div className="text-xs text-[var(--text-muted)]">
                       {s.pillarLabel} · 靈魂層次：{s.soulLevel} · 美德：{s.virtue}
                     </div>
-                    <p className="text-[11px] text-[var(--text-secondary)]">{s.essence}</p>
+                    <p className="text-[11.5px] text-[var(--text-secondary)]">{s.essence}</p>
                   </div>
                 ))}
               </div>
-              <div className="font-bold tone-gold text-[11px] pt-1">二十二條智慧路徑（希伯來字母 × 塔羅大牌 · {paths.length}）</div>
+              <div className="font-bold tone-gold text-[11.5px] pt-1">二十二條智慧路徑（希伯來字母 × 塔羅大牌 · {paths.length}）</div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {paths.map((p) => (
                   <div key={p.pathNumber} className="surface-card rounded-xl p-3 border border-[var(--border-subtle)] space-y-1">
@@ -471,7 +471,7 @@ export function GlossaryCanonsTab({
                       </span>
                     </div>
                     <div className="text-xs tone-gold">{p.astroAttribution} · {p.wisdomTitle}</div>
-                    <p className="text-[11px] text-[var(--text-secondary)]">{p.keyPhrase}</p>
+                    <p className="text-[11.5px] text-[var(--text-secondary)]">{p.keyPhrase}</p>
                     <p className="text-xs text-[var(--text-muted)]">▸ {p.affirmation}</p>
                   </div>
                 ))}
@@ -490,7 +490,7 @@ export function GlossaryCanonsTab({
           );
           return (
             <div className="space-y-3">
-              <div className="font-bold tone-gold text-[11px]">下元離火九運（2024–2043）二十四山向格局（{mts.length}）</div>
+              <div className="font-bold tone-gold text-[11.5px]">下元離火九運（2024–2043）二十四山向格局（{mts.length}）</div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {mts.map((m) => (
                   <div key={m.mountain} className="surface-card rounded-xl p-3 border border-[var(--border-subtle)] space-y-1">
@@ -503,12 +503,12 @@ export function GlossaryCanonsTab({
                       </span>
                     </div>
                     <div className="text-xs font-semibold tone-gold">{m.period9Pattern}</div>
-                    <p className="text-[11px] text-[var(--text-secondary)]">{m.spatialFocus}</p>
+                    <p className="text-[11.5px] text-[var(--text-secondary)]">{m.spatialFocus}</p>
                     <p className="text-xs text-[var(--text-muted)]">▸ {m.remedyNote}</p>
                   </div>
                 ))}
               </div>
-              <div className="font-bold tone-gold text-[11px] pt-1">玄空飛星雙星組合斷訣（{combos.length}）</div>
+              <div className="font-bold tone-gold text-[11.5px] pt-1">玄空飛星雙星組合斷訣（{combos.length}）</div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {combos.map((c) => (
                   <div key={c.pairKey} className="surface-card rounded-xl p-3 border border-[var(--border-subtle)] space-y-1">
@@ -518,7 +518,7 @@ export function GlossaryCanonsTab({
                         {c.tier}
                       </span>
                     </div>
-                    <p className="text-[11px] text-[var(--text-secondary)]">{c.plainAdvice}</p>
+                    <p className="text-[11.5px] text-[var(--text-secondary)]">{c.plainAdvice}</p>
                     <p className="text-xs text-[var(--text-muted)]">▸ {c.remedy}</p>
                   </div>
                 ))}

@@ -84,7 +84,7 @@ export function LivingChartStartupFeaturesStage({
     <div className="space-y-4">
       <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
         <div className="space-y-0.5">
-          <div className="font-mono text-[11px] font-bold text-[var(--accent-brand)]">
+          <div className="font-mono text-[11.5px] font-bold text-[var(--accent-brand)]">
             04 · 路線模擬與決策推演
           </div>
           <p className="text-[11.5px] text-[var(--text-muted)]">
@@ -151,7 +151,7 @@ export function LivingChartStartupFeaturesStage({
               className="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4 space-y-2"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[11px] font-bold text-[var(--accent-gold)]">
+                <span className="text-[11.5px] font-bold text-[var(--accent-gold)]">
                   TOP {idx + 1}・{item.hub.region}
                 </span>
                 <span className="font-mono text-xs font-bold px-2 py-0.5 rounded-full bg-[var(--accent-brand)]/12 text-[var(--accent-brand)]">
@@ -167,7 +167,7 @@ export function LivingChartStartupFeaturesStage({
               <p className="text-xs text-[var(--text-muted)] leading-relaxed">
                 {item.hub.idealFitSummary}
               </p>
-              <div className="text-[11px] text-[var(--text-muted)] pt-1 border-t border-[var(--border-subtle)]">
+              <div className="text-[11.5px] text-[var(--text-muted)] pt-1 border-t border-[var(--border-subtle)]">
                 留意：{item.hub.watchOut}
               </div>
             </div>
@@ -220,10 +220,10 @@ export function LivingChartStartupFeaturesStage({
                   className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-3 space-y-1"
                 >
                   <div className="text-xs font-bold text-[var(--accent-brand)]">{mf.name}</div>
-                  <div className="text-[11px] text-[var(--accent-gold)] font-medium">
+                  <div className="text-[11.5px] text-[var(--accent-gold)] font-medium">
                     {mf.classicalVirtue}
                   </div>
-                  <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">
+                  <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
                     {mf.plainDescription}
                   </p>
                 </div>
@@ -259,7 +259,7 @@ export function LivingChartStartupFeaturesStage({
             </div>
             <p className="text-[var(--text-main)] leading-relaxed">{wuyun.personalSynergyNote}</p>
           </div>
-          <div className="rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-3 space-y-1 text-[11px] text-[var(--text-muted)] leading-relaxed">
+          <div className="rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-3 space-y-1 text-[11.5px] text-[var(--text-muted)] leading-relaxed">
             <div className="flex items-center justify-between gap-2">
               <span className="font-semibold text-[var(--text-main)]">五運六氣古典口訣註解</span>
               <span className="font-mono text-[11.5px] text-[var(--accent-brand)] font-semibold">
@@ -327,7 +327,7 @@ export function LivingChartStartupFeaturesStage({
             >
               <div className="space-y-2">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[11px] font-mono text-[var(--accent-gold)] font-semibold">
+                  <span className="text-[11.5px] font-mono text-[var(--accent-gold)] font-semibold">
                     {b.hexagramTransition}
                   </span>
                   {b.recommendedTag && (
@@ -341,7 +341,7 @@ export function LivingChartStartupFeaturesStage({
                   {b.branchName}
                 </h4>
 
-                <div className="space-y-1.5 text-[11px]">
+                <div className="space-y-1.5 text-[11.5px]">
                   <div className="flex justify-between">
                     <span className="text-[var(--text-muted)]">推進動能</span>
                     <span className="font-mono font-bold text-[var(--accent-brand)]">
@@ -374,7 +374,7 @@ export function LivingChartStartupFeaturesStage({
                 </p>
               </div>
 
-              <div className="rounded-xl bg-[var(--bg-reading-well)] px-3 py-2 text-[11px] text-[var(--text-main)] leading-relaxed">
+              <div className="rounded-xl bg-[var(--bg-reading-well)] px-3 py-2 text-[11.5px] text-[var(--text-main)] leading-relaxed">
                 <strong>護欄提醒：</strong>
                 {b.guardrail}
               </div>
@@ -518,7 +518,7 @@ export function LivingChartStartupFeaturesStage({
                     }}
                   />
                 </div>
-                <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">
+                <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
                   {slot.rationale}
                 </p>
               </div>

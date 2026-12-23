@@ -146,7 +146,7 @@ export function LuopanCompassDial({
     >
       {/* Compact Stage Toolbar */}
       <div className="w-full flex items-center justify-between gap-1.5 flex-wrap z-10">
-        <div className="inline-flex p-0.5 rounded-lg surface-card border border-[var(--border-subtle)] text-[11px]">
+        <div className="inline-flex p-0.5 rounded-lg surface-card border border-[var(--border-subtle)] text-[11.5px]">
           {(
             [
               ["hybrid", "綜合"],
@@ -169,7 +169,7 @@ export function LuopanCompassDial({
 
         <div className="inline-flex items-center gap-1.5">
           <div
-            className="inline-flex p-0.5 rounded-lg surface-card border border-[var(--border-subtle)] text-[11px]"
+            className="inline-flex p-0.5 rounded-lg surface-card border border-[var(--border-subtle)] text-[11.5px]"
             role="group"
             aria-label="羅盤轉動模式切換"
           >
@@ -227,7 +227,7 @@ export function LuopanCompassDial({
           <span className="font-serif-editorial font-bold text-[var(--text-main)] truncate">
             {facingMountain.dir}・{facingMountain.name}山
           </span>
-          <span className="text-[11px] text-[var(--text-muted)] hidden sm:inline">
+          <span className="text-[11.5px] text-[var(--text-muted)] hidden sm:inline">
             （坐{sittingMountain.name}向{facingMountain.name}）
           </span>
         </div>
@@ -249,7 +249,7 @@ export function LuopanCompassDial({
             />
           </div>
           <span
-            className={`text-[11px] font-semibold ${
+            className={`text-[11.5px] font-semibold ${
               sensorMode === "live" && hasLiveSignal
                 ? "tone-jade"
                 : sensorMode === "needs_permission"
@@ -274,45 +274,45 @@ export function LuopanCompassDial({
               <Smartphone className="w-3.5 h-3.5 shrink-0" />
               iPhone 實景感測已就緒（需點此授權）
             </div>
-            <p className="text-[11px] text-[var(--text-muted)]">
+            <p className="text-[11.5px] text-[var(--text-muted)]">
               受限於 iOS 系統安全規範，輕觸一次允許方向感測器即自動隨身測向
             </p>
           </div>
-          <span className="px-2.5 py-1 rounded-lg btn-imperial text-[11px] font-bold shrink-0">
+          <span className="px-2.5 py-1 rounded-lg btn-imperial text-[11.5px] font-bold shrink-0">
             立即開啟
           </span>
         </button>
       )}
       {mounted && sensorMode === "live" && hasLiveSignal && (
-        <div className="w-full rounded-xl px-3 py-2 bg-[var(--accent-jade)]/8 border border-[var(--accent-jade)]/30 text-[11px] flex items-center justify-between gap-2 z-10">
+        <div className="w-full rounded-xl px-3 py-2 bg-[var(--accent-jade)]/8 border border-[var(--accent-jade)]/30 text-[11.5px] flex items-center justify-between gap-2 z-10">
           <span className="tone-jade font-semibold">
             已自動開啟手機實景磁力計 · 平握轉身即同步測向
           </span>
           <button
             type="button"
             onClick={onRequestMobileCompass}
-            className="text-[11px] font-bold text-[var(--text-muted)] hover:text-[var(--text-main)] underline underline-offset-2 shrink-0 cursor-pointer"
+            className="text-[11.5px] font-bold text-[var(--text-muted)] hover:text-[var(--text-main)] underline underline-offset-2 shrink-0 cursor-pointer"
           >
             暫停改手動
           </button>
         </div>
       )}
       {mounted && sensorMode === "sim" && (
-        <div className="w-full rounded-xl px-3 py-2 surface-card border border-[var(--border-subtle)] text-[11px] flex items-center justify-between gap-2 z-10">
+        <div className="w-full rounded-xl px-3 py-2 surface-card border border-[var(--border-subtle)] text-[11.5px] flex items-center justify-between gap-2 z-10">
           <span className="text-[var(--text-muted)]">
             目前為手動模擬預覽（滑動盤面或點場景卡即可切換）
           </span>
           <button
             type="button"
             onClick={onRequestMobileCompass}
-            className="text-[11px] font-bold tone-jade hover:underline underline-offset-2 shrink-0 cursor-pointer"
+            className="text-[11.5px] font-bold tone-jade hover:underline underline-offset-2 shrink-0 cursor-pointer"
           >
             恢復實景感測
           </button>
         </div>
       )}
       {mounted && sensorMode === "unsupported" && (
-        <div className="w-full rounded-xl px-3 py-1.5 surface-card/75 border border-[var(--border-subtle)] text-[11px] text-[var(--text-muted)] flex items-center justify-between gap-2 z-10">
+        <div className="w-full rounded-xl px-3 py-1.5 surface-card/75 border border-[var(--border-subtle)] text-[11.5px] text-[var(--text-muted)] flex items-center justify-between gap-2 z-10">
           <span>預設開啟手機感測｜偵測為桌機環境，已自動切為互動模擬轉盤</span>
           <button
             type="button"
@@ -359,7 +359,7 @@ export function LuopanCompassDial({
               onOpenLockedDetailModal();
             }}
             onPointerDown={(ev) => ev.stopPropagation()}
-            className="absolute top-2.5 left-1/2 -translate-x-1/2 z-40 max-w-[92%] px-3 py-1.5 rounded-full border border-[var(--border-strong)] backdrop-blur-md flex items-center gap-1.5 text-[11px] font-bold cursor-pointer animate-sheet-up hover:scale-[1.02] active:scale-[0.98]"
+            className="absolute top-2.5 left-1/2 -translate-x-1/2 z-40 max-w-[92%] px-3 py-1.5 rounded-full border border-[var(--border-strong)] backdrop-blur-md flex items-center gap-1.5 text-[11.5px] font-bold cursor-pointer animate-sheet-up hover:scale-[1.02] active:scale-[0.98]"
             style={{ backgroundColor: "color-mix(in srgb, var(--bg-card) 94%, transparent)" }}
           >
             <span
@@ -823,7 +823,7 @@ export function LuopanCompassDial({
               key={sec.dir}
               type="button"
               onClick={() => onAimAtDirection(sec.dir)}
-              className={`min-h-[34px] rounded-lg text-[11px] font-bold cursor-pointer transition-all active:scale-95 ${
+              className={`min-h-[34px] rounded-lg text-[11.5px] font-bold cursor-pointer transition-all active:scale-95 ${
                 isAimed
                   ? "btn-imperial "
                   : "surface-card/90 text-[var(--text-muted)] border border-[var(--border-subtle)] hover:text-[var(--text-main)]"
@@ -849,7 +849,7 @@ export function LuopanCompassDial({
             aria-label="精調羅盤方位角度"
             className="luopan-slider disabled:opacity-45 cursor-pointer"
           />
-          <div className="flex justify-between text-[11px] font-mono text-[var(--text-muted)] px-0.5">
+          <div className="flex justify-between text-[11.5px] font-mono text-[var(--text-muted)] px-0.5">
             <span>0° 北</span>
             <span>90° 東</span>
             <span>180° 南</span>
@@ -872,7 +872,7 @@ export function LuopanCompassDial({
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-1.5 flex-wrap min-w-0">
               <span
-                className={`text-[11px] px-2 py-0.5 rounded-full font-bold shrink-0 ${
+                className={`text-[11.5px] px-2 py-0.5 rounded-full font-bold shrink-0 ${
                   plainVerdict.tone === "cinnabar"
                     ? "pill-cinnabar"
                     : plainVerdict.tone === "jade"
@@ -882,14 +882,14 @@ export function LuopanCompassDial({
               >
                 {plainVerdict.badgeLabel}
               </span>
-              <span className="text-[11px] font-mono font-bold text-[var(--text-main)]">
+              <span className="text-[11.5px] font-mono font-bold text-[var(--text-main)]">
                 空間 {spatialScore} · 奇門 {qimenScore}
               </span>
             </div>
             <button
               type="button"
               onClick={onOpenLockedDetailModal}
-              className="px-2.5 py-1 rounded-lg btn-imperial text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer shrink-0 active:scale-[0.97]"
+              className="px-2.5 py-1 rounded-lg btn-imperial text-[11.5px] font-bold inline-flex items-center gap-1 cursor-pointer shrink-0 active:scale-[0.97]"
             >
               <Maximize2 className="w-3 h-3" />
               詳解彈窗
@@ -898,13 +898,13 @@ export function LuopanCompassDial({
           <p className="text-xs font-bold leading-snug text-[var(--text-main)]">
             {plainVerdict.hudOneLiner}
           </p>
-          <div className="flex items-center gap-1.5 flex-wrap text-[11px]">
+          <div className="flex items-center gap-1.5 flex-wrap text-[11.5px]">
             <span className="px-2 py-0.5 rounded-md pill-jade font-semibold">{plainVerdict.hudDoTag}</span>
             <span className="px-2 py-0.5 rounded-md pill-cinnabar font-semibold">{plainVerdict.hudAvoidTag}</span>
           </div>
         </div>
 
-        <div className="flex items-center justify-between gap-1.5 flex-wrap text-[11px]">
+        <div className="flex items-center justify-between gap-1.5 flex-wrap text-[11.5px]">
           <span
             className={`tag-slip ${
               degreePrecision.tone === "jade"

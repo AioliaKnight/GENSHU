@@ -381,7 +381,7 @@ export function MindSettlingRitualModal({
                   <h2 className="font-serif-editorial text-base font-bold text-[var(--text-main)] leading-tight">
                     書房定心儀式
                   </h2>
-                  <p className="text-[11px] text-[var(--text-muted)]">
+                  <p className="text-[11.5px] text-[var(--text-muted)]">
                     {streakCount > 0 ? `已連續定心 ${streakCount} 天` : "用幾十秒把心神帶回當下"}
                   </p>
                 </div>
@@ -565,7 +565,7 @@ export function MindSettlingRitualModal({
                       src="/mascot/emblems/wooden-fish-celadon.svg"
                       alt="青瓷靜心木魚"
                       className="w-12 h-12 object-contain pointer-events-none select-none" loading="lazy" decoding="async" />
-                    <span className="text-[11px] font-mono tone-brand font-bold">
+                    <span className="text-[11.5px] font-mono tone-brand font-bold">
                       {tapCount} / {WOODEN_FISH_WORDS.length} 響
                     </span>
                     <span className="text-[11.5px] text-[var(--text-muted)]">輕敲定心</span>
@@ -633,7 +633,7 @@ export function MindSettlingRitualModal({
                 className="w-14 h-14 object-contain shrink-0 select-none pointer-events-none"
               />
               <div className="min-w-0 flex-1 space-y-0.5">
-                <div className="flex items-center gap-1.5 text-[11px]">
+                <div className="flex items-center gap-1.5 text-[11.5px]">
                   <span className="font-serif-editorial font-bold tone-brand">
                     {companion.nameZh}
                   </span>
@@ -699,12 +699,12 @@ export function MindSettlingRitualModal({
                   >
                     重新開始
                   </button>
-                  <span className="text-[11px] text-[var(--text-muted)]">
+                  <span className="text-[11.5px] text-[var(--text-muted)]">
                     完成後將自動蓋上今日硃砂定心印
                   </span>
                 </>
               ) : (
-                <div className="w-full flex items-center justify-between text-[11px] text-[var(--text-muted)]">
+                <div className="w-full flex items-center justify-between text-[11.5px] text-[var(--text-muted)]">
                   <span>{sealedToday ? "今日已落印（可隨時重複練習）" : "完成儀式即獲得今日定心印與默契值"}</span>
                   <button
                     type="button"

@@ -45,7 +45,7 @@ export function TarotLineageDialog({ open, onOpenChange }: TarotLineageDialogPro
               title="牌底暗牌與靈數精髓（≤15% 輔助）"
             />
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px]">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11.5px]">
             <div className="surface-card rounded-xl px-2.5 py-2 border border-[var(--border-subtle)]">
               <div className="font-bold tone-cinnabar">主牌陣核心定調（≥85%）</div>
               <p className="text-[var(--text-muted)] text-xs mt-0.5">
@@ -115,7 +115,7 @@ export function TarotLineageDialog({ open, onOpenChange }: TarotLineageDialogPro
         </div>
 
         {/* 3. Ritual Integrity & Verified Sources */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-[11px]">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-[11.5px]">
           <div className="surface-card rounded-xl p-3 border border-[var(--border-subtle)] space-y-1">
             <div className="font-bold text-[var(--text-main)]">✦ 抽牌與逆位實務規範</div>
             <ul className="space-y-1 text-[var(--text-muted)] list-disc pl-4">

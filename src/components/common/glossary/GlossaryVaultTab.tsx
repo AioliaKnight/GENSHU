@@ -170,7 +170,7 @@ export function GlossaryVaultTab({
               <Database className="w-4 h-4" />
               本機隱私命造金庫管理中心（雙軌離線儲存與完整性校驗）
             </div>
-            <p className="text-[11px] text-[var(--text-muted)] mt-0.5">
+            <p className="text-[11.5px] text-[var(--text-muted)] mt-0.5">
               所有命造檔案、塔羅覺察筆記、盧恩、六爻、問事紀錄與十脈排盤快取皆 100% 離線儲存於您的裝置，支援跨分頁同步與完整性校驗備份。
             </p>
           </div>
@@ -182,14 +182,14 @@ export function GlossaryVaultTab({
             >
               {vaultHealth?.idbAvailable ? "本機私密金庫已啟用" : "本機安全模式"}
             </span>
-            <span className="font-mono text-[11px] px-2.5 py-0.5 rounded-full pill-gold font-bold">
+            <span className="font-mono text-[11.5px] px-2.5 py-0.5 rounded-full pill-gold font-bold">
               鏡像 {vaultStats?.totalKB || "0.0"} KB
             </span>
           </div>
         </div>
 
         {/* Quota & Engine Health Strip */}
-        <div className="surface-elevated rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+        <div className="surface-elevated rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[11.5px]">
           <div className="flex items-center gap-2 flex-wrap">
             <HardDrive className="w-3.5 h-3.5 tone-indigo shrink-0" />
             <span>
@@ -211,7 +211,7 @@ export function GlossaryVaultTab({
           <button
             type="button"
             onClick={handleClearCache}
-            className="text-[11px] px-2.5 py-1 rounded-lg surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] font-semibold inline-flex items-center gap-1 cursor-pointer"
+            className="text-[11.5px] px-2.5 py-1 rounded-lg surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] font-semibold inline-flex items-center gap-1 cursor-pointer"
           >
             <RefreshCw className="w-3 h-3" />
             清理排盤快取
@@ -340,7 +340,7 @@ export function GlossaryVaultTab({
         </div>
 
         {divinationLogs.length === 0 ? (
-          <div className="surface-card rounded-xl py-5 px-4 text-center text-[11px] text-[var(--text-muted)]">
+          <div className="surface-card rounded-xl py-5 px-4 text-center text-[11.5px] text-[var(--text-muted)]">
             目前尚無符合條件的占卜紀錄；每次進行塔羅、盧恩或六爻起卦後皆會自動歸檔於此（最多保留各 24 筆）。
           </div>
         ) : (
@@ -386,7 +386,7 @@ export function GlossaryVaultTab({
                       </button>
                     </div>
                   </div>
-                  <div className="text-[11px] text-[var(--text-main)]/92 font-medium">
+                  <div className="text-[11.5px] text-[var(--text-main)]/92 font-medium">
                     問：{item.question}
                   </div>
                   {item.summary && (
@@ -442,7 +442,7 @@ export function GlossaryVaultTab({
                   value={kbTableSearch}
                   onChange={(e) => setKbTableSearch(e.target.value)}
                   placeholder="篩選典籍資料庫..."
-                  className="w-full pl-7 pr-2.5 py-1 rounded-lg surface-card border border-[var(--border-subtle)] text-[11px] focus:outline-none focus:ring-1 focus:ring-[var(--accent-gold)]"
+                  className="w-full pl-7 pr-2.5 py-1 rounded-lg surface-card border border-[var(--border-subtle)] text-[11.5px] focus:outline-none focus:ring-1 focus:ring-[var(--accent-gold)]"
                 />
               </div>
             </div>
@@ -456,13 +456,13 @@ export function GlossaryVaultTab({
               ))}
             </div>
             {filteredKbTables.length === 0 && (
-              <div className="text-center text-[11px] text-[var(--text-muted)] py-3">
+              <div className="text-center text-[11.5px] text-[var(--text-muted)] py-3">
                 查無符合「{kbTableSearch}」的典籍資料表。
               </div>
             )}
           </div>
         ) : (
-          <div className="text-[11px] text-[var(--text-muted)] py-3 flex items-center gap-1.5">
+          <div className="text-[11.5px] text-[var(--text-muted)] py-3 flex items-center gap-1.5">
             <Loader2 className="w-3.5 h-3.5 animate-spin tone-gold" />
             正在載入典籍統計與研究目錄…
           </div>
@@ -479,7 +479,7 @@ export function GlossaryVaultTab({
             確定性原典核對
           </span>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px]">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11.5px]">
           <div className="surface-card rounded-xl p-3 space-y-1 border border-[var(--border-subtle)]">
             <div className="font-bold text-[var(--text-main)]">天文曆法實算底層</div>
             <p className="text-[var(--text-muted)] leading-relaxed">
@@ -519,7 +519,7 @@ export function GlossaryVaultTab({
                     {sk.camp}
                   </span>
                 </div>
-                <div className="text-[11px] text-[var(--text-main)]/92 leading-snug">{sk.label}</div>
+                <div className="text-[11.5px] text-[var(--text-main)]/92 leading-snug">{sk.label}</div>
               </div>
             ))}
           </div>

@@ -94,7 +94,7 @@ export function CompatAndTimingPanel({
                     二十四山玄空飛星羅盤 × 九運方位
                   </h2>
                 </div>
-                <span className="text-[11px] font-mono text-[var(--text-muted)]">
+                <span className="text-[11.5px] font-mono text-[var(--text-muted)]">
                   {fengShui.kuaName} · 旺 {fengShui.annualHighlights.topProsperityDir.split("（")[0]}
                 </span>
               </div>
@@ -127,7 +127,7 @@ export function CompatAndTimingPanel({
               <button
                 type="button"
                 onClick={() => setToolsSubTab("qimen_studio")}
-                className="px-3 py-1.5 rounded-md btn-secondary text-[11px] font-semibold cursor-pointer"
+                className="px-3 py-1.5 rounded-md btn-secondary text-[11.5px] font-semibold cursor-pointer"
               >
                 開啟完整奇門遁甲九宮占決盤（主客生剋・擊刑門迫・81剋應）→
               </button>

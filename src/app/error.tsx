@@ -42,7 +42,7 @@ export default function GlobalError({
             </p>
           </div>
           {error?.digest && (
-            <div className="text-[11px] font-mono text-[var(--text-muted)] surface-elevated rounded-lg px-3 py-1.5 border border-[var(--border-subtle)]">
+            <div className="text-[11.5px] font-mono text-[var(--text-muted)] surface-elevated rounded-lg px-3 py-1.5 border border-[var(--border-subtle)]">
               錯誤碼：{error.digest}
             </div>
           )}

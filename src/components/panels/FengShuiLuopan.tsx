@@ -841,7 +841,7 @@ export function FengShuiLuopan({
             <h3 className="font-serif-editorial font-bold text-base sm:text-lg tracking-tight">
               {fengShui.targetYear} 實景八卦奇門羅盤
             </h3>
-            <span className="text-[11px] px-2.5 py-0.5 rounded-full pill-indigo font-bold">
+            <span className="text-[11.5px] px-2.5 py-0.5 rounded-full pill-indigo font-bold">
               {liveQimen.dunType}{liveQimen.juNumber}局 · {activeSlot.label}
             </span>
             {mounted && isLiveNow && (
@@ -959,7 +959,7 @@ export function FengShuiLuopan({
 
       {/* 2. Practical One-Click Scenario Bar (Answers "What do I want to find right now?") */}
       <div className="space-y-2">
-        <div className="flex items-center justify-between gap-2 text-[11px] text-[var(--text-muted)]">
+        <div className="flex items-center justify-between gap-2 text-[11.5px] text-[var(--text-muted)]">
           <span className="font-semibold">一鍵實用場景</span>
           <span className="hidden sm:inline">支援滑鼠／手指直接轉動盤面，或拖曳下方度數尺</span>
         </div>

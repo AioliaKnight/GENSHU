@@ -52,7 +52,7 @@ export function TarotCardInspector({
     <section className="antique-frame rounded-xl p-4 sm:p-5 overflow-hidden space-y-3.5">
       {spreadCards && spreadCards.length > 1 && onSelectCardIndex && (
         <div className="flex items-center gap-1.5 overflow-x-auto pb-2.5 border-b border-[var(--border-subtle)]/80">
-          <span className="text-[11px] font-bold text-[var(--text-muted)] shrink-0 mr-0.5">
+          <span className="text-[11.5px] font-bold text-[var(--text-muted)] shrink-0 mr-0.5">
             切換牌位解讀：
           </span>
           {spreadCards.map((sc, idx) => {
@@ -63,7 +63,7 @@ export function TarotCardInspector({
                 key={`${sc.cardId}-${sc.positionIndex}`}
                 type="button"
                 onClick={() => onSelectCardIndex(idx)}
-                className={`px-2.5 py-1 rounded-full text-[11px] font-semibold shrink-0 cursor-pointer transition-all ${
+                className={`px-2.5 py-1 rounded-full text-[11.5px] font-semibold shrink-0 cursor-pointer transition-all ${
                   isCurrent
                     ? "btn-imperial"
                     : isFlipped
@@ -194,7 +194,7 @@ export function TarotCardInspector({
             {/* Clean 3-Tab Focused Card Micro-Inspector (Zero Vertical Wall of Text!) */}
             <div className="space-y-3">
               {/* 3-Tab Switcher */}
-              <div className="grid grid-cols-3 gap-1 p-1 rounded-xl surface-elevated border border-[var(--border-subtle)] text-[11px] sm:text-xs">
+              <div className="grid grid-cols-3 gap-1 p-1 rounded-xl surface-elevated border border-[var(--border-subtle)] text-[11.5px] sm:text-xs">
                 {(
                   [
                     ["meaning", "牌義與直斷"],
@@ -228,7 +228,7 @@ export function TarotCardInspector({
                   {/* Spread-Position Contextual Interpretation (Diverse & Position-Aware) */}
                   {activeCard.positionReading && (
                     <div className="rounded-xl px-3.5 py-3 surface-elevated border-l-3 border-[var(--accent-cinnabar)] space-y-2">
-                      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-[11.5px]">
                         <span className="font-bold tone-cinnabar">
                           ▸ 當下牌位專屬解讀・{activeCard.positionLabel}
                         </span>
@@ -272,7 +272,7 @@ export function TarotCardInspector({
 
                   {/* Base Card Meaning & Waite Classical Essence */}
                   <div className="rounded-xl px-3.5 py-2.5 surface-card border border-[var(--border-subtle)] space-y-1.5">
-                    <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-[11.5px]">
                       <span className="font-bold tone-gold">
                         ✦ 牌面基礎原義（{activeCard.isReversed ? "逆位" : "正位"}）
                       </span>
@@ -291,7 +291,7 @@ export function TarotCardInspector({
                       {activeCard.interpretation}
                     </p>
                     {activeCard.classicalEssence && (
-                      <div className="pt-1.5 border-t border-[var(--border-subtle)]/70 text-[11px] leading-relaxed text-[var(--text-muted)]">
+                      <div className="pt-1.5 border-t border-[var(--border-subtle)]/70 text-[11.5px] leading-relaxed text-[var(--text-muted)]">
                         <span className="font-bold tone-indigo">
                           古典原典（偉特《塔羅圖鑰》）：
                         </span>
@@ -324,7 +324,7 @@ export function TarotCardInspector({
                         {activeCard.reversalDecode}
                       </p>
                       {activeCard.remediationKey && (
-                        <div className="text-[11px] tone-jade font-semibold pt-0.5">
+                        <div className="text-[11.5px] tone-jade font-semibold pt-0.5">
                           ▸ 轉化鑰匙：{activeCard.remediationKey}
                         </div>
                       )}
@@ -373,7 +373,7 @@ export function TarotCardInspector({
                         <button
                           type="button"
                           onClick={onOpenPictorialTab}
-                          className="text-[11px] px-2.5 py-1 rounded-lg pill-cinnabar font-bold cursor-pointer hover:opacity-90 shrink-0"
+                          className="text-[11.5px] px-2.5 py-1 rounded-lg pill-cinnabar font-bold cursor-pointer hover:opacity-90 shrink-0"
                         >
                           看跨牌互動分鏡 →
                         </button>
@@ -386,14 +386,14 @@ export function TarotCardInspector({
                     </p>
 
                     <div className="space-y-1">
-                      <div className="text-[11px] font-bold text-[var(--text-muted)]">
+                      <div className="text-[11.5px] font-bold text-[var(--text-muted)]">
                         畫面關鍵物品與所在側邊：
                       </div>
                       <div className="flex flex-wrap gap-1.5">
                         {pMeta.keyItems.map((item) => (
                           <span
                             key={item}
-                            className="text-[11px] px-2.5 py-1 rounded-lg surface-card border border-[var(--border-subtle)] font-medium text-[var(--text-main)]"
+                            className="text-[11.5px] px-2.5 py-1 rounded-lg surface-card border border-[var(--border-subtle)] font-medium text-[var(--text-main)]"
                           >
                             ✦ {item}
                           </span>
@@ -438,7 +438,7 @@ export function TarotCardInspector({
                         activeCard.visualSymbolism.shadowExpression) && (
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                           {activeCard.visualSymbolism.lightExpression && (
-                            <div className="surface-card rounded-lg px-2.5 py-2 border-l-2 border-[var(--accent-jade)] text-[11px] leading-relaxed">
+                            <div className="surface-card rounded-lg px-2.5 py-2 border-l-2 border-[var(--accent-jade)] text-[11.5px] leading-relaxed">
                               <span className="font-bold tone-jade block mb-0.5">
                                 榮格光明面（成熟顯化）
                               </span>
@@ -448,7 +448,7 @@ export function TarotCardInspector({
                             </div>
                           )}
                           {activeCard.visualSymbolism.shadowExpression && (
-                            <div className="surface-card rounded-lg px-2.5 py-2 border-l-2 border-[var(--accent-cinnabar)] text-[11px] leading-relaxed">
+                            <div className="surface-card rounded-lg px-2.5 py-2 border-l-2 border-[var(--accent-cinnabar)] text-[11.5px] leading-relaxed">
                               <span className="font-bold tone-cinnabar block mb-0.5">
                                 榮格陰影面（失衡覺察）
                               </span>
@@ -461,7 +461,7 @@ export function TarotCardInspector({
                       )}
 
                       <div className="space-y-2 pt-2 border-t border-[var(--border-subtle)]/70">
-                        <div className="flex flex-wrap items-center gap-2 text-[11px] text-[var(--text-secondary)]">
+                        <div className="flex flex-wrap items-center gap-2 text-[11.5px] text-[var(--text-secondary)]">
                           <span className="px-2 py-0.5 rounded surface-card border border-[var(--border-subtle)] font-semibold">
                             色票氣場：{activeCard.visualSymbolism.palette}
                           </span>
@@ -471,7 +471,7 @@ export function TarotCardInspector({
                             </span>
                           )}
                         </div>
-                        <p className="text-[11px] text-[var(--text-secondary)] leading-relaxed">
+                        <p className="text-[11.5px] text-[var(--text-secondary)] leading-relaxed">
                           <strong className="text-[var(--text-main)]">姿態與視線焦點：</strong>
                           {activeCard.visualSymbolism.gazeAndPosture}
                         </p>
@@ -500,7 +500,7 @@ export function TarotCardInspector({
                           {kb.world.zhName} · {kb.pillarLabel}
                         </span>
                         {activeCard.goldenDawnTitle && (
-                          <span className="text-[11px] text-[var(--text-muted)]">
+                          <span className="text-[11.5px] text-[var(--text-muted)]">
                             黃金黎明：{activeCard.goldenDawnTitle}
                           </span>
                         )}
@@ -511,7 +511,7 @@ export function TarotCardInspector({
                       {kb.lurianicTikkun}
                     </div>
                     {activeCard.numerologyStage && (
-                      <div className="text-[11px] text-[var(--text-muted)]">
+                      <div className="text-[11.5px] text-[var(--text-muted)]">
                         <strong className="tone-indigo">1–10 數字生命週期：</strong>
                         {activeCard.numerologyStage.stageTitle} —{" "}
                         {activeCard.numerologyStage.lifecycleNote}
@@ -537,7 +537,7 @@ export function TarotCardInspector({
                         <strong>外在人物（若指對象）：</strong>
                         {activeCard.courtProfile.externalPerson}
                       </p>
-                      <p className="text-[11px] tone-jade font-semibold">
+                      <p className="text-[11.5px] tone-jade font-semibold">
                         ▸ 階位策略：{activeCard.courtProfile.stageRole}
                       </p>
                     </div>

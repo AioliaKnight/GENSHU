@@ -84,7 +84,7 @@ export class PanelErrorBoundary extends React.Component<
             </div>
 
             {this.state.errorMessage && (
-              <div className="reading-well rounded-xl px-3.5 py-2 text-[11px] font-mono text-[var(--text-muted)] break-all">
+              <div className="reading-well rounded-xl px-3.5 py-2 text-[11.5px] font-mono text-[var(--text-muted)] break-all">
                 {this.state.errorMessage}
               </div>
             )}

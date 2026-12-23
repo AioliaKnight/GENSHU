@@ -71,7 +71,7 @@ export function OnboardingWelcomeBanner({
                 </>
               )}
             </div>
-            <p className="hidden sm:block text-[11px] text-[var(--text-muted)] leading-snug mt-0.5 truncate">
+            <p className="hidden sm:block text-[11.5px] text-[var(--text-muted)] leading-snug mt-0.5 truncate">
               {isDefaultDemo
                 ? "免註冊、資料留存本機。輸入出生時間，即可對照東西方十套體系。"
                 : "點選「使用導覽」可依當下需求快速切入，或點擊任何虛線術語即刻查看白話對照"}
@@ -121,7 +121,7 @@ export function OnboardingWelcomeBanner({
       </div>
 
       {/* Serene 3-Step Journey Micro-Rail (Desktop sm+ only — keeps mobile above-the-fold serene) */}
-      <div className="hidden sm:flex flex-wrap items-center gap-1.5 text-[11px] pt-2 pl-1 border-t border-[var(--border-subtle)]/65">
+      <div className="hidden sm:flex flex-wrap items-center gap-1.5 text-[11.5px] pt-2 pl-1 border-t border-[var(--border-subtle)]/65">
         <Link
           href="/onboarding"
           className={`px-2.5 py-1 rounded-md font-semibold inline-flex items-center gap-1 shrink-0 cursor-pointer border transition-colors ${

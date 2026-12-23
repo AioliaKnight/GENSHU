@@ -723,7 +723,7 @@ export function PureWhite3DForecastStage({
             onClick={() =>
               setCameraPreset((prev) => (prev === "perspective" ? "orbital" : "perspective"))
             }
-            className="inline-flex items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] hover:border-[var(--accent-brand)] px-3 py-1.5 text-[11px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] hover:border-[var(--accent-brand)] px-3 py-1.5 text-[11.5px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)] transition-colors cursor-pointer"
             title="切換 3D 觀察視角"
           >
             {cameraPreset === "perspective" ? (
@@ -743,7 +743,7 @@ export function PureWhite3DForecastStage({
 
       {/* 3-Second Inline Calibration Q&A */}
       <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-3 sm:p-3.5 space-y-2.5">
-        <div className="flex items-center justify-between text-[11px]">
+        <div className="flex items-center justify-between text-[11.5px]">
           <span className="inline-flex items-center gap-1.5 font-semibold text-[var(--text-main)]">
             <Sparkles className="h-3.5 w-3.5 text-[var(--accent-gold)]" />
             3 秒直覺問答・即時調校 3D 曲線
@@ -755,7 +755,7 @@ export function PureWhite3DForecastStage({
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
           {QUICK_QA_ITEMS.map((item) => (
             <div key={item.key} className="space-y-1.5">
-              <div className="text-[11px] font-semibold text-[var(--text-muted)]">
+              <div className="text-[11.5px] font-semibold text-[var(--text-muted)]">
                 {item.label}
               </div>
               <div className="flex flex-wrap gap-1.5">
@@ -766,7 +766,7 @@ export function PureWhite3DForecastStage({
                       key={opt.id}
                       type="button"
                       onClick={() => handleSelectQa(item.key, opt.id, opt.targetCat)}
-                      className={`rounded-lg px-2.5 py-1 text-[11px] font-medium border transition-colors cursor-pointer ${
+                      className={`rounded-lg px-2.5 py-1 text-[11.5px] font-medium border transition-colors cursor-pointer ${
                         selected
                           ? "border-[var(--accent-brand)] bg-[var(--accent-brand)] text-[var(--btn-primary-text)] font-semibold"
                           : "border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-secondary)] hover:border-[var(--accent-brand)]/60 hover:text-[var(--text-main)]"
@@ -800,7 +800,7 @@ export function PureWhite3DForecastStage({
           <div className="space-y-2">
             <div className="costar-quote-bar rounded-r-xl px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
               <div className="space-y-0.5">
-                <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-mono text-[var(--text-muted)]">
+                <div className="flex flex-wrap items-center gap-1.5 text-[11.5px] font-mono text-[var(--text-muted)]">
                   <span>
                     {activeDay.dateLabel}（{activeDay.weekdayLabel}）· {activeCategoryLabel}強度{" "}
                     <strong className="text-[var(--text-main)]">{activeScore}%</strong>
@@ -835,14 +835,14 @@ export function PureWhite3DForecastStage({
               <div className="shrink-0 flex items-center gap-2">
                 <span
                   title="八字、紫微、西洋占星與個人實測節律在同一天指向相同趨勢的共識程度。"
-                  className="font-mono text-[11px] text-[var(--accent-brand)] font-semibold"
+                  className="font-mono text-[11.5px] text-[var(--accent-brand)] font-semibold"
                 >
                   多維同步 {activeDay.resonanceIndex}%
                 </span>
                 <button
                   type="button"
                   onClick={() => setShowPlainGuide((v) => !v)}
-                  className="inline-flex items-center gap-1 px-2 py-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[11px] text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:border-[var(--accent-brand)]/40 transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1 px-2 py-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[11.5px] text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:border-[var(--accent-brand)]/40 transition-colors cursor-pointer"
                 >
                   <HelpCircle className="w-3 h-3" />
                   {showPlainGuide ? "收合白話說明" : "白話解說"}
@@ -889,7 +889,7 @@ export function PureWhite3DForecastStage({
         <div className="lg:col-span-8 space-y-2.5">
           <div className="flex items-center justify-between text-xs">
             <span className="font-semibold text-[var(--text-main)]">本月 3 條可驗證預測</span>
-            <span className="font-mono text-[11px] text-[var(--text-muted)]">
+            <span className="font-mono text-[11.5px] text-[var(--text-muted)]">
               點選實測結果，模型即時自學習
             </span>
           </div>
@@ -920,7 +920,7 @@ export function PureWhite3DForecastStage({
                         {fc.probabilityPct}%
                       </span>
                     </div>
-                    <div className="text-[11px] font-mono text-[var(--text-muted)]">
+                    <div className="text-[11.5px] font-mono text-[var(--text-muted)]">
                       {fc.dateLabel}
                     </div>
                     <p className="text-xs text-[var(--text-main)] leading-relaxed font-medium">
@@ -945,7 +945,7 @@ export function PureWhite3DForecastStage({
                           key={btn.id}
                           type="button"
                           onClick={() => handleRecordOutcome(fc.id, btn.id, fc.trackProbs)}
-                          className={`rounded-lg py-1 text-[11px] font-semibold border transition-colors cursor-pointer ${
+                          className={`rounded-lg py-1 text-[11.5px] font-semibold border transition-colors cursor-pointer ${
                             active
                               ? "btn-imperial border-transparent"
                               : "border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-secondary)] hover:border-[var(--accent-brand)] hover:text-[var(--text-main)]"
@@ -996,7 +996,7 @@ export function PureWhite3DForecastStage({
                 <div key={tr.id} className="space-y-1">
                   <div className="flex items-center justify-between text-xs">
                     <span className="font-medium text-[var(--text-main)]">{tr.label}</span>
-                    <span className="font-mono text-[11px] text-[var(--text-muted)] inline-flex items-center gap-1.5">
+                    <span className="font-mono text-[11.5px] text-[var(--text-muted)] inline-flex items-center gap-1.5">
                       {delta !== 0 && (
                         <span
                           className="font-semibold"
@@ -1030,7 +1030,7 @@ export function PureWhite3DForecastStage({
             })}
           </div>
 
-          <div className="text-[11px] text-[var(--text-muted)] pt-1 border-t border-[var(--border-subtle)] flex items-center justify-between gap-2 flex-wrap">
+          <div className="text-[11.5px] text-[var(--text-muted)] pt-1 border-t border-[var(--border-subtle)] flex items-center justify-between gap-2 flex-wrap">
             <span>
               {bundle.hedge.verifiedCount > 0
                 ? `已依 ${bundle.hedge.verifiedCount} 筆核對調整看法輕重，順風、摩擦、回血分開記分。`

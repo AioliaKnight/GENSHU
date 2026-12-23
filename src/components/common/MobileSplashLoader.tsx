@@ -212,13 +212,13 @@ export function MobileSplashLoader() {
                   玄樞
                 </span>
                 <span
-                  className="seal-stamp seal-stamp-hanko text-[11px] genshu-seal-stamp"
+                  className="seal-stamp seal-stamp-hanko text-[11.5px] genshu-seal-stamp"
                   style={{ animationDelay: "260ms" }}
                 >
                   開卷
                 </span>
               </div>
-              <p className="text-[11px] font-serif-editorial tracking-[0.18em] text-[var(--text-muted)]">
+              <p className="text-[11.5px] font-serif-editorial tracking-[0.18em] text-[var(--text-muted)]">
                 天文實算 × 東西十脈自我覺察書房
               </p>
             </div>

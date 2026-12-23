@@ -452,7 +452,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                     key={hit.id}
                     type="button"
                     onClick={() => setLibTab(hit.targetTab)}
-                    className="w-full text-left surface-card rounded-lg p-2 text-[11px] space-y-0.5 border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] transition-colors cursor-pointer"
+                    className="w-full text-left surface-card rounded-lg p-2 text-[11.5px] space-y-0.5 border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] transition-colors cursor-pointer"
                   >
                     <div className="text-xs font-bold tone-indigo truncate">{hit.source}</div>
                     <div className="font-bold truncate">{hit.title}</div>
@@ -479,7 +479,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                   key={c}
                   type="button"
                   onClick={() => setCat(c)}
-                  className={`px-2.5 py-1 rounded-full text-[11px] font-semibold shrink-0 cursor-pointer ${
+                  className={`px-2.5 py-1 rounded-full text-[11.5px] font-semibold shrink-0 cursor-pointer ${
                     cat === c
                       ? "pill-cinnabar font-bold"
                       : "surface-elevated text-[var(--text-muted)]"
@@ -506,7 +506,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                 key={k}
                 type="button"
                 onClick={() => setCyclesSub(k)}
-                className={`px-2.5 py-1 rounded-full text-[11px] font-semibold shrink-0 cursor-pointer ${
+                className={`px-2.5 py-1 rounded-full text-[11.5px] font-semibold shrink-0 cursor-pointer ${
                   cyclesSub === k
                     ? "pill-cinnabar font-bold"
                     : "surface-elevated text-[var(--text-muted)]"
@@ -525,7 +525,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                 key={s.id}
                 type="button"
                 onClick={() => setTarotSuit(s.id)}
-                className={`px-2.5 py-1 rounded-full text-[11px] font-semibold shrink-0 cursor-pointer ${
+                className={`px-2.5 py-1 rounded-full text-[11.5px] font-semibold shrink-0 cursor-pointer ${
                   tarotSuit === s.id
                     ? "pill-cinnabar font-bold"
                     : "surface-elevated text-[var(--text-muted)]"
@@ -544,7 +544,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                 key={a}
                 type="button"
                 onClick={() => setRuneAett(a)}
-                className={`px-2.5 py-1 rounded-full text-[11px] font-semibold shrink-0 cursor-pointer ${
+                className={`px-2.5 py-1 rounded-full text-[11.5px] font-semibold shrink-0 cursor-pointer ${
                   runeAett === a
                     ? "pill-cinnabar font-bold"
                     : "surface-elevated text-[var(--text-muted)]"
@@ -563,7 +563,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                 key={t}
                 type="button"
                 onClick={() => setZiweiTier(t)}
-                className={`px-2.5 py-1 rounded-full text-[11px] font-semibold shrink-0 cursor-pointer ${
+                className={`px-2.5 py-1 rounded-full text-[11.5px] font-semibold shrink-0 cursor-pointer ${
                   ziweiTier === t
                     ? "pill-cinnabar font-bold"
                     : "surface-elevated text-[var(--text-muted)]"
@@ -589,7 +589,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                 key={k}
                 type="button"
                 onClick={() => setNumHdSub(k)}
-                className={`px-2.5 py-1 rounded-full text-[11px] font-semibold shrink-0 cursor-pointer ${
+                className={`px-2.5 py-1 rounded-full text-[11.5px] font-semibold shrink-0 cursor-pointer ${
                   numHdSub === k
                     ? "pill-cinnabar font-bold"
                     : "surface-elevated text-[var(--text-muted)]"
@@ -624,7 +624,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
 
         {/* TAB 1: Glossary */}
         {!sectionLoading && !sectionError && libTab === "glossary" && (
-          <div className="flex items-center justify-between gap-2 text-[11px] text-[var(--text-muted)] pb-0.5">
+          <div className="flex items-center justify-between gap-2 text-[11.5px] text-[var(--text-muted)] pb-0.5">
             <span>
               顯示 <strong className="text-[var(--text-main)] font-mono tabular-nums">{filteredGlossary.length}</strong> / {glossaryList.length} 筆術語（支援空白分隔多關鍵字交集搜尋）
             </span>
@@ -635,7 +635,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                   setCat("全部");
                   setQuery("");
                 }}
-                className="text-[11px] px-2 py-0.5 rounded-md surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-[var(--text-main)] font-semibold cursor-pointer"
+                className="text-[11.5px] px-2 py-0.5 rounded-md surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-[var(--text-main)] font-semibold cursor-pointer"
               >
                 重設篩選
               </button>
@@ -663,7 +663,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                 </div>
                 <p className="text-xs font-semibold text-[var(--text-main)]">{item.short}</p>
                 <p className="text-xs text-[var(--text-muted)] leading-relaxed">{item.detail}</p>
-                <div className="text-[11px] px-3 py-2 rounded-lg pill-gold font-medium">
+                <div className="text-[11.5px] px-3 py-2 rounded-lg pill-gold font-medium">
                   <span className="font-bold mr-1">實戰判讀：</span>{item.practicalTip}
                 </div>
               </div>

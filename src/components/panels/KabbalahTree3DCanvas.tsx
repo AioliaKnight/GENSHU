@@ -1287,7 +1287,7 @@ export function KabbalahTree3DCanvas({
               <span className="text-[11.5px] font-mono font-semibold opacity-80">
                 {node.isHidden ? "✦" : node.number}
               </span>
-              <span className="text-[11px] font-serif-editorial font-bold">
+              <span className="text-[11.5px] font-serif-editorial font-bold">
                 {node.zhName}
               </span>
               <span className="text-[11.5px] font-medium opacity-85">{node.name}</span>
@@ -1303,7 +1303,7 @@ export function KabbalahTree3DCanvas({
 
       {/* Top-Left Live HUD Badge */}
       <div className="absolute top-3 left-3 z-20 flex flex-wrap items-center gap-1.5 pointer-events-none">
-        <span className="px-2.5 py-1 rounded-md bg-[#141311]/78 backdrop-blur-md border border-[#dfc79a]/35 text-[11px] font-semibold text-[#dfc79a] flex items-center gap-1.5">
+        <span className="px-2.5 py-1 rounded-md bg-[#141311]/78 backdrop-blur-md border border-[#dfc79a]/35 text-[11.5px] font-semibold text-[#dfc79a] flex items-center gap-1.5">
           <Compass className="w-3 h-3 text-[#dfc79a]" />
           {qliphothMode
             ? "逆樹陰影 Qliphoth 3D 透視"
@@ -1353,7 +1353,7 @@ export function KabbalahTree3DCanvas({
 
       {/* Bottom Interactive Hover Telemetry Bar */}
       <div className="absolute bottom-3 left-3 right-3 z-20 flex items-center justify-between gap-2 pointer-events-none">
-        <div className="px-3 py-1.5 rounded-lg bg-[#141311]/80 backdrop-blur-md border border-white/15 text-[11px] text-[#ece7de]/95 truncate max-w-[78%]">
+        <div className="px-3 py-1.5 rounded-lg bg-[#141311]/80 backdrop-blur-md border border-white/15 text-[11.5px] text-[#ece7de]/95 truncate max-w-[78%]">
           {hoveredInfo ||
             (flowMode === "lightning"
               ? "閃電之徑（1→10）：拖曳旋轉 3D 聖殿，點擊任一質點／路徑展開 Liber 777 詳解"

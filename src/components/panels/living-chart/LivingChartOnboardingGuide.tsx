@@ -166,11 +166,11 @@ export function LivingChartOnboardingGuide({
       <div className="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-[var(--border-subtle)]">
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="pill-indigo text-[11px] px-2.5 py-0.5 rounded-full font-bold inline-flex items-center gap-1">
+            <span className="pill-indigo text-[11.5px] px-2.5 py-0.5 rounded-full font-bold inline-flex items-center gap-1">
               <Compass className="w-3 h-3" />
               新手導引・2 分鐘上手活盤實驗室
             </span>
-            <span className="text-[11px] font-mono text-[var(--text-muted)]">
+            <span className="text-[11.5px] font-mono text-[var(--text-muted)]">
               目前狀態：{maturityBadge} · {checkinCount > 0 ? `記分準度 ${precisionPct}%` : "記分本尚未開始驗證"}
             </span>
           </div>
@@ -183,7 +183,7 @@ export function LivingChartOnboardingGuide({
           <button
             type="button"
             onClick={onDismissPermanently}
-            className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] hover:border-[var(--accent-brand)] px-2.5 py-1.5 text-[11px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)] transition-colors cursor-pointer"
+            className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] hover:border-[var(--accent-brand)] px-2.5 py-1.5 text-[11.5px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)] transition-colors cursor-pointer"
           >
             我已熟悉，不再自動展開
           </button>
@@ -219,7 +219,7 @@ export function LivingChartOnboardingGuide({
                     }`}
                   >
                     <div
-                      className={`font-mono text-[10.5px] font-bold ${
+                      className={`font-mono text-[11.5px] font-bold ${
                         isActive ? "tone-brand" : "text-[var(--text-muted)]"
                       }`}
                     >
@@ -244,7 +244,7 @@ export function LivingChartOnboardingGuide({
                   <StepIcon className="w-5 h-5 tone-brand" />
                 </div>
                 <div className="min-w-0">
-                  <div className="text-[11px] font-mono uppercase tracking-[0.12em] tone-gold font-semibold">
+                  <div className="text-[11.5px] font-mono uppercase tracking-[0.12em] tone-gold font-semibold">
                     {current.subtitle}
                   </div>
                   <h3 className="font-serif-editorial text-base sm:text-lg font-bold text-[var(--text-main)] mt-0.5">
@@ -317,7 +317,7 @@ export function LivingChartOnboardingGuide({
           <div className="space-y-3">
             <div className="flex items-center justify-between gap-2">
               <div>
-                <div className="text-[11px] font-mono uppercase tracking-[0.12em] tone-brand font-bold">
+                <div className="text-[11.5px] font-mono uppercase tracking-[0.12em] tone-brand font-bold">
                   慢慢來，一步一步
                 </div>
                 <h3 className="font-serif-editorial text-sm sm:text-base font-bold text-[var(--text-main)] mt-0.5">
@@ -354,7 +354,7 @@ export function LivingChartOnboardingGuide({
                       >
                         {item.label}
                       </div>
-                      <div className="text-[11px] text-[var(--text-muted)] truncate mt-0.5">
+                      <div className="text-[11.5px] text-[var(--text-muted)] truncate mt-0.5">
                         {item.hint}
                       </div>
                     </div>
@@ -365,7 +365,7 @@ export function LivingChartOnboardingGuide({
                       item.onAction();
                       onClose();
                     }}
-                    className={`shrink-0 rounded-lg px-2.5 py-1 text-[11px] font-semibold transition-colors cursor-pointer ${
+                    className={`shrink-0 rounded-lg px-2.5 py-1 text-[11.5px] font-semibold transition-colors cursor-pointer ${
                       item.done
                         ? "border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-main)]"
                         : "btn-imperial"
@@ -378,7 +378,7 @@ export function LivingChartOnboardingGuide({
             </div>
           </div>
 
-          <p className="text-[11px] text-[var(--text-muted)] leading-relaxed pt-2 border-t border-[var(--border-subtle)]">
+          <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed pt-2 border-t border-[var(--border-subtle)]">
             隨時可點擊上方導航列的「新手導引」重新展開此教學，所有進度會自動同步保存在本機裝置中。
           </p>
         </div>

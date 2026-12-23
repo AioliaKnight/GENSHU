@@ -71,7 +71,7 @@ export function PlainNarrativeCompanionCard({
           </p>
         </div>
         <span
-          className={`tag-slip text-[11px] font-semibold self-start sm:self-center shrink-0 ${
+          className={`tag-slip text-[11.5px] font-semibold self-start sm:self-center shrink-0 ${
             digest.pacingCalibration.isDamped ? "pill-gold" : "pill-jade"
           }`}
         >
@@ -81,7 +81,7 @@ export function PlainNarrativeCompanionCard({
 
       {/* 1. One-line Who You Are */}
       <div className="reading-well rounded-xl p-3.5 sm:p-4 space-y-1.5 border border-[var(--border-subtle)] border-l-3 border-l-[var(--accent-gold)]">
-        <div className="text-[11px] font-bold tracking-wider uppercase tone-gold flex items-center gap-1.5">
+        <div className="text-[11.5px] font-bold tracking-wider uppercase tone-gold flex items-center gap-1.5">
           <Sparkles className="w-3.5 h-3.5 shrink-0" />
           天生底色
         </div>
@@ -138,7 +138,7 @@ export function PlainNarrativeCompanionCard({
             )}
             節奏校準：{digest.pacingCalibration.headline}
           </div>
-          <span className="font-mono text-[11px] font-bold tag-neutral">
+          <span className="font-mono text-[11.5px] font-bold tag-neutral">
             目前餘裕度 {dampingPct}%
           </span>
         </div>
@@ -156,7 +156,7 @@ export function PlainNarrativeCompanionCard({
         <p className="text-[12.5px] sm:text-[13px] leading-[1.82] text-[var(--text-main)]/92">
           {digest.pacingCalibration.plainAdvice}
         </p>
-        <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">
+        <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
           {digest.pacingCalibration.tierNote}
         </p>
       </div>
@@ -169,7 +169,7 @@ export function PlainNarrativeCompanionCard({
               <div className="text-xs font-serif-editorial font-bold text-[var(--text-main)]">
                 本盤四大關鍵詞・白話翻譯對照
               </div>
-              <p className="text-[11px] text-[var(--text-muted)]">
+              <p className="text-[11.5px] text-[var(--text-muted)]">
                 點選任一項目，直接把盤面專有名詞翻譯成日常白話與做法
               </p>
             </div>
@@ -181,7 +181,7 @@ export function PlainNarrativeCompanionCard({
                     key={item.key}
                     type="button"
                     onClick={() => setActiveJargonKey(item.key)}
-                    className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold cursor-pointer transition-colors touch-manipulation ${
+                    className={`px-2.5 py-1 rounded-lg text-[11.5px] font-semibold cursor-pointer transition-colors touch-manipulation ${
                       isActive
                         ? "btn-imperial"
                         : "surface-card border border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -199,7 +199,7 @@ export function PlainNarrativeCompanionCard({
               <span className="font-serif-editorial font-bold text-[13px] tone-brand">
                 {activeJargon.label}
               </span>
-              <span className="tag-neutral font-mono text-[11px]">
+              <span className="tag-neutral font-mono text-[11.5px]">
                 你的盤面：{activeJargon.yourChartValue}
               </span>
             </div>
@@ -240,7 +240,7 @@ export function PlainNarrativeCompanionCard({
             <button
               type="button"
               onClick={onJumpStrategy}
-              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg btn-secondary text-[11px] font-semibold cursor-pointer touch-manipulation shrink-0 self-start sm:self-center"
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg btn-secondary text-[11.5px] font-semibold cursor-pointer touch-manipulation shrink-0 self-start sm:self-center"
             >
               展開完整三年藍圖
               <ArrowRight className="w-3.5 h-3.5" />

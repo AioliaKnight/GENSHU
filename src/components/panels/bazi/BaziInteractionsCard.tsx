@@ -117,7 +117,7 @@ export function BaziInteractionsCard({ bazi, targetYear }: BaziInteractionsCardP
           <div className="rounded-xl surface-elevated border border-[var(--border-subtle)] p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
             <div className="space-y-0.5">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-[11px] font-bold tone-brand inline-flex items-center gap-1">
+                <span className="text-[11.5px] font-bold tone-brand inline-flex items-center gap-1">
                   <ShieldAlert className="w-3.5 h-3.5" />
                   原局互動強度總覽
                 </span>
@@ -137,7 +137,7 @@ export function BaziInteractionsCard({ bazi, targetYear }: BaziInteractionsCardP
                 {report.severitySummary.headline}
               </p>
             </div>
-            <div className="flex items-center gap-2 text-[11px] font-mono shrink-0">
+            <div className="flex items-center gap-2 text-[11.5px] font-mono shrink-0">
               <span
                 title="輕微摩擦・有緩衝，日常多半只是小插曲"
                 className="px-2 py-1 rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-secondary)]"
@@ -166,7 +166,7 @@ export function BaziInteractionsCard({ bazi, targetYear }: BaziInteractionsCardP
           {/* Same-Pillar Convergence & Clash (同柱合沖並見) */}
           {report.samePillarDuals.length > 0 && (
             <div className="rounded-xl bg-[var(--accent-gold-bg)]/45 border border-[var(--accent-gold)]/35 p-4 space-y-1.5">
-              <div className="text-[11px] font-bold tracking-[0.1em] tone-gold flex items-center gap-1.5">
+              <div className="text-[11.5px] font-bold tracking-[0.1em] tone-gold flex items-center gap-1.5">
                 <Scale className="w-3.5 h-3.5" />
                 《子平真詮》同柱合沖並見深度提示
               </div>
@@ -209,7 +209,7 @@ export function BaziInteractionsCard({ bazi, targetYear }: BaziInteractionsCardP
                         </span>
                         <span className="tag-slip pill-jade text-[11.5px]">{item.kind}</span>
                       </div>
-                      <div className="text-[11px] font-medium tone-gold">{item.lifeDomain}</div>
+                      <div className="text-[11.5px] font-medium tone-gold">{item.lifeDomain}</div>
                       <p className="text-[11.5px] text-[var(--text-secondary)] leading-[1.72]">
                         {item.plainInsight}
                       </p>
@@ -263,7 +263,7 @@ export function BaziInteractionsCard({ bazi, targetYear }: BaziInteractionsCardP
                           )}
                         </div>
                       </div>
-                      <div className="text-[11px] font-medium tone-gold">{item.lifeDomain}</div>
+                      <div className="text-[11.5px] font-medium tone-gold">{item.lifeDomain}</div>
                       <p className="text-[11.5px] text-[var(--text-secondary)] leading-[1.72]">
                         {item.plainInsight}
                       </p>
@@ -310,7 +310,7 @@ export function BaziInteractionsCard({ bazi, targetYear }: BaziInteractionsCardP
               </p>
             </div>
 
-            <div className="inline-flex rounded-lg p-0.5 bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[11px] shrink-0 self-start sm:self-center">
+            <div className="inline-flex rounded-lg p-0.5 bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[11.5px] shrink-0 self-start sm:self-center">
               {[baseYear, baseYear + 1].map((yr) => (
                 <button
                   key={yr}
@@ -345,7 +345,7 @@ export function BaziInteractionsCard({ bazi, targetYear }: BaziInteractionsCardP
                         : "border-[var(--border-subtle)] surface-elevated"
                   }`}
                 >
-                  <div className="flex items-center justify-between text-[11px]">
+                  <div className="flex items-center justify-between text-[11.5px]">
                     <span className="font-bold text-[var(--text-muted)]">{slot.pillarLabel}</span>
                     <span className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
                       {slot.pillarGanZhi}
@@ -370,7 +370,7 @@ export function BaziInteractionsCard({ bazi, targetYear }: BaziInteractionsCardP
                         ))}
                       </div>
                     ) : (
-                      <span className="text-[11px] font-mono text-[var(--text-muted)]">
+                      <span className="text-[11.5px] font-mono text-[var(--text-muted)]">
                         平順無干擾
                       </span>
                     )}
@@ -411,7 +411,7 @@ export function BaziInteractionsCard({ bazi, targetYear }: BaziInteractionsCardP
                     >
                       {item.label}
                     </span>
-                    <span className="font-mono text-[11px] text-[var(--text-muted)]">
+                    <span className="font-mono text-[11.5px] text-[var(--text-muted)]">
                       {item.shichenName} {item.timeRange}
                     </span>
                   </div>

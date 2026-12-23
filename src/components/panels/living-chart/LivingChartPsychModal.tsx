@@ -203,11 +203,11 @@ export function LivingChartPsychModal({
         <div className="px-4 py-3.5 sm:px-6 sm:py-4 border-b border-[var(--border-subtle)] bg-[var(--bg-card)] flex items-center justify-between gap-3">
           <div className="space-y-0.5 min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="pill-brand text-[11px] px-2.5 py-0.5 rounded-full font-bold inline-flex items-center gap-1">
+              <span className="pill-brand text-[11.5px] px-2.5 py-0.5 rounded-full font-bold inline-flex items-center gap-1">
                 <Wind className="w-3 h-3" />
                 {actLabel}
               </span>
-              <span className="text-[11px] font-mono text-[var(--text-muted)] tabular-nums">
+              <span className="text-[11.5px] font-mono text-[var(--text-muted)] tabular-nums">
                 進度 {answeredTotal} / {totalQuestions} 題（{progressPct}%）· 清晰度 +{evaluation.irt.precisionGainPct}%
               </span>
             </div>
@@ -244,7 +244,7 @@ export function LivingChartPsychModal({
             /* ================= CALM INTRODUCTION & METHODOLOGY BRIEFING ================= */
             <div className="space-y-5">
               <div className="space-y-2">
-                <div className="text-[11px] font-mono uppercase tracking-[0.16em] tone-brand font-bold">
+                <div className="text-[11.5px] font-mono uppercase tracking-[0.16em] tone-brand font-bold">
                   PSYCHOMETRIC CALIBRATION BRIEFING
                 </div>
                 <h2 className="font-serif-editorial text-xl sm:text-2xl font-bold text-[var(--text-main)] leading-snug">
@@ -371,7 +371,7 @@ export function LivingChartPsychModal({
                             <Sparkles className="w-3.5 h-3.5" />
                             五大人格・第 {pointer.index + 1} / {OCEAN_ITEMS.length} 題（維度 {item.domain}）
                           </span>
-                          <span className="text-[11px] font-mono text-[var(--text-muted)]">鍵盤 1–5 快選</span>
+                          <span className="text-[11.5px] font-mono text-[var(--text-muted)]">鍵盤 1–5 快選</span>
                         </div>
                         <h3 className="font-serif-editorial text-lg sm:text-xl font-bold text-[var(--text-main)] leading-relaxed">
                           「{item.prompt}」
@@ -387,7 +387,7 @@ export function LivingChartPsychModal({
                               <div className="font-mono text-base font-bold text-[var(--accent-brand)]">
                                 {opt.val}
                               </div>
-                              <div className="text-[11px] text-[var(--text-secondary)] mt-1">
+                              <div className="text-[11.5px] text-[var(--text-secondary)] mt-1">
                                 {opt.label}
                               </div>
                             </button>
@@ -409,11 +409,11 @@ export function LivingChartPsychModal({
                               <Brain className="w-3.5 h-3.5" />
                               MBTI × 榮格八維・第 {pointer.index + 1} / {JUNG8_ITEMS.length} 題
                             </span>
-                            <span className="pill-gold text-[10.5px] px-2 py-0.5 rounded-full font-semibold">
+                            <span className="pill-gold text-[11.5px] px-2 py-0.5 rounded-full font-semibold">
                               {qMeta.badge}
                             </span>
                           </div>
-                          <span className="text-[11px] font-mono text-[var(--text-muted)]">鍵盤 A / B 快選</span>
+                          <span className="text-[11.5px] font-mono text-[var(--text-muted)]">鍵盤 A / B 快選</span>
                         </div>
                         <h3 className="font-serif-editorial text-lg sm:text-xl font-bold text-[var(--text-main)] leading-relaxed">
                           {item.prompt}
@@ -432,7 +432,7 @@ export function LivingChartPsychModal({
                                   <span className="text-sm font-bold text-[var(--text-main)]">
                                     {choice}. {opt.label}
                                   </span>
-                                  <span className="rounded-md px-2 py-0.5 font-mono text-[11px] font-bold bg-[var(--accent-brand-bg)] tone-brand shrink-0">
+                                  <span className="rounded-md px-2 py-0.5 font-mono text-[11.5px] font-bold bg-[var(--accent-brand-bg)] tone-brand shrink-0">
                                     {opt.fn} · {opt.pole}
                                   </span>
                                 </div>
@@ -457,7 +457,7 @@ export function LivingChartPsychModal({
                             <Target className="w-3.5 h-3.5" />
                             決策與修復・第 {pointer.index + 1} / {DECISION_ITEMS.length} 題
                           </span>
-                          <span className="text-[11px] font-mono text-[var(--text-muted)]">鍵盤 1–4 快選</span>
+                          <span className="text-[11.5px] font-mono text-[var(--text-muted)]">鍵盤 1–4 快選</span>
                         </div>
                         <h3 className="font-serif-editorial text-lg sm:text-xl font-bold text-[var(--text-main)] leading-relaxed">
                           {item.prompt}

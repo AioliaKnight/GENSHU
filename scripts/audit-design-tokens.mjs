@@ -20,7 +20,7 @@ const SRC = path.join(process.cwd(), "src");
 // 2026-12-22 創辦人指示多數 UIUX 恢復 8cdedec 基準，ratchet 重置為恢復後實測值，之後只進不退。
 const CEILINGS = {
   hardcodedHex: 2249,
-  subFloorType: 1468,
+  subFloorType: 13, // 2026-12-24 cardnest batch: 11px floor raised sitewide, ziwei palace exempt
   largeRadius: 1989,
   boldWeight: 4636,
 };

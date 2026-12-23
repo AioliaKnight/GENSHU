@@ -107,7 +107,7 @@ export function ProSignalTelemetryDeck({
             {title}
           </h3>
         </div>
-        <div className="flex items-center gap-2 text-[11px] font-mono text-[var(--text-muted)]">
+        <div className="flex items-center gap-2 text-[11.5px] font-mono text-[var(--text-muted)]">
           <span>流年 {data.meta.targetYear} {ap?.ganZhi || ""}</span>
           <span>·</span>
           <span>真太陽時 {bazi.trueSolar.trueSolarTime}</span>
@@ -157,7 +157,7 @@ export function ProSignalTelemetryDeck({
                 <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
                 流年原局觸發與太歲訊號（{data.meta.targetYear} {ap?.ganZhi || ""}）
               </div>
-              <div className="flex flex-wrap gap-1.5 font-mono text-[11px]">
+              <div className="flex flex-wrap gap-1.5 font-mono text-[11.5px]">
                 {ap && (
                   <span className="px-2 py-0.5 rounded pill-gold font-bold">
                     天干{ap.ganTenGod} × 地支{ap.zhiTenGod}
@@ -190,7 +190,7 @@ export function ProSignalTelemetryDeck({
                 {(conflict?.conflicts || []).map((c) => (
                   <div
                     key={c.id}
-                    className="flex items-center justify-between gap-2 text-[11px] bg-[var(--bg-elevated)] rounded-md px-2.5 py-1 border border-[var(--border-subtle)]"
+                    className="flex items-center justify-between gap-2 text-[11.5px] bg-[var(--bg-elevated)] rounded-md px-2.5 py-1 border border-[var(--border-subtle)]"
                   >
                     <span className="truncate font-medium text-[var(--text-main)]">
                       <span className="font-mono text-[11.5px] text-[var(--text-muted)] mr-1.5">
@@ -277,7 +277,7 @@ export function ProSignalTelemetryDeck({
                         {dim.eastWestStatus || dim.signalType}
                       </span>
                     </td>
-                    <td className="py-2 px-3 text-[11px] text-[var(--text-secondary)] max-w-[260px] truncate">
+                    <td className="py-2 px-3 text-[11.5px] text-[var(--text-secondary)] max-w-[260px] truncate">
                       {dim.strongestVoice || "多脈平穩"}
                       {dim.sharpestDissent ? ` ｜ 反證：${dim.sharpestDissent}` : ""}
                     </td>

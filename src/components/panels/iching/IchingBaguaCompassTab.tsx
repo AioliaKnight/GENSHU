@@ -139,7 +139,7 @@ export function IchingBaguaCompassTab({
                 : "surface-elevated border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--accent-gold)]"
             }`}
           >
-            <span className="text-[11px] font-semibold tone-gold">上卦</span>
+            <span className="text-[11.5px] font-semibold tone-gold">上卦</span>
             <span className="text-sm tone-gold">{upperEntry.unicode}</span>
             <span>
               {upperEntry.key}・{upperEntry.nature}
@@ -168,7 +168,7 @@ export function IchingBaguaCompassTab({
                 : "surface-elevated border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--accent-jade)]"
             }`}
           >
-            <span className="text-[11px] font-semibold tone-jade">下卦</span>
+            <span className="text-[11.5px] font-semibold tone-jade">下卦</span>
             <span className="text-sm tone-jade">{lowerEntry.unicode}</span>
             <span>
               {lowerEntry.key}・{lowerEntry.nature}
@@ -193,7 +193,7 @@ export function IchingBaguaCompassTab({
           <button
             type="button"
             onClick={() => onOpenShuoGuaModal(selectedTrigram)}
-            className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-[11px] font-semibold text-[var(--text-main)] cursor-pointer transition-colors"
+            className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-[11.5px] font-semibold text-[var(--text-main)] cursor-pointer transition-colors"
           >
             <ScrollText className="w-3 h-3 tone-gold" />
             說卦全典
@@ -201,7 +201,7 @@ export function IchingBaguaCompassTab({
           <button
             type="button"
             onClick={() => onJumpToHexagramArchive(combinedHex.kingWen)}
-            className="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg btn-imperial text-[11px] font-bold cursor-pointer"
+            className="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg btn-imperial text-[11.5px] font-bold cursor-pointer"
           >
             <BookOpen className="w-3 h-3" />
             進入 64 卦全典
@@ -220,7 +220,7 @@ export function IchingBaguaCompassTab({
                 <Compass className="w-3.5 h-3.5 tone-gold" />
                 先後天八卦羅盤
               </span>
-              <div className="inline-flex p-0.5 rounded-lg segmented-track gap-0.5 text-[11px]">
+              <div className="inline-flex p-0.5 rounded-lg segmented-track gap-0.5 text-[11.5px]">
                 <button
                   type="button"
                   onClick={() => setArrangement("xiantian")}
@@ -248,7 +248,7 @@ export function IchingBaguaCompassTab({
 
             {/* Crystal-Clear Tap Intent Selector: Tap Compass Directly Sets Upper / Lower / Inspect */}
             <div className="w-full flex items-center justify-between gap-2 bg-[var(--bg-elevated)]/70 rounded-xl p-1.5 border border-[var(--border-subtle)]/70">
-              <span className="text-[11px] font-semibold text-[var(--text-muted)] pl-1.5 shrink-0">
+              <span className="text-[11.5px] font-semibold text-[var(--text-muted)] pl-1.5 shrink-0">
                 點擊羅盤：
               </span>
               <div className="grid grid-cols-3 gap-1 flex-1">
@@ -271,7 +271,7 @@ export function IchingBaguaCompassTab({
                     key={m.key}
                     type="button"
                     onClick={() => setTapTarget(m.key)}
-                    className={`py-1.5 px-2 rounded-lg text-[11px] font-bold cursor-pointer transition-colors text-center ${
+                    className={`py-1.5 px-2 rounded-lg text-[11.5px] font-bold cursor-pointer transition-colors text-center ${
                       tapTarget === m.key
                         ? m.activeCls
                         : "text-[var(--text-secondary)] hover:text-[var(--text-main)]"
@@ -314,7 +314,7 @@ export function IchingBaguaCompassTab({
                     <span>{t.key}</span>
                     {(isUp || isLo) && (
                       <span
-                        className={`absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full text-[11px] font-bold text-white inline-flex items-center justify-center ${
+                        className={`absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full text-[11.5px] font-bold text-white inline-flex items-center justify-center ${
                           isUp && isLo
                             ? "bg-[var(--accent-cinnabar)]"
                             : isUp
@@ -334,7 +334,7 @@ export function IchingBaguaCompassTab({
             <button
               type="button"
               onClick={() => setShowArrangementCanon((v) => !v)}
-              className="w-full flex items-center justify-between px-3 py-2 rounded-lg surface-elevated border border-[var(--border-subtle)] text-[11px] font-semibold text-[var(--text-secondary)] hover:border-[var(--accent-gold)] cursor-pointer transition-colors"
+              className="w-full flex items-center justify-between px-3 py-2 rounded-lg surface-elevated border border-[var(--border-subtle)] text-[11.5px] font-semibold text-[var(--text-secondary)] hover:border-[var(--accent-gold)] cursor-pointer transition-colors"
             >
               <span className="tone-gold truncate">{arrangementCanon.chapterTitle}</span>
               <ChevronDown
@@ -347,13 +347,13 @@ export function IchingBaguaCompassTab({
             {showArrangementCanon && (
               <div className="w-full editorial-callout callout-gold px-3.5 py-3 space-y-1.5 text-left">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[11px] font-bold tracking-[0.06em] tone-gold">
+                  <span className="text-[11.5px] font-bold tracking-[0.06em] tone-gold">
                     {arrangementCanon.chapterTitle}
                   </span>
                   <button
                     type="button"
                     onClick={() => onOpenShuoGuaModal(selectedTrigram)}
-                    className="text-[11px] font-semibold tone-cinnabar hover:underline cursor-pointer shrink-0"
+                    className="text-[11.5px] font-semibold tone-cinnabar hover:underline cursor-pointer shrink-0"
                   >
                     展開全文 →
                   </button>
@@ -380,11 +380,11 @@ export function IchingBaguaCompassTab({
               </div>
               <div className="flex items-center gap-1.5 flex-wrap">
                 <span
-                  className={`text-[11px] px-2 py-0.5 rounded-full font-bold ${TONE_BADGE[elInteraction.tone]}`}
+                  className={`text-[11.5px] px-2 py-0.5 rounded-full font-bold ${TONE_BADGE[elInteraction.tone]}`}
                 >
                   {elInteraction.relationLabel}
                 </span>
-                <span className="text-[11px] font-mono text-[var(--text-muted)]">
+                <span className="text-[11.5px] font-mono text-[var(--text-muted)]">
                   {combinedHex.palace}宮 · {combinedHex.section}
                 </span>
               </div>
@@ -403,7 +403,7 @@ export function IchingBaguaCompassTab({
                     第 {combinedHex.kingWen} 卦・{combinedHex.name}
                   </h3>
                   <span
-                    className={`text-[11px] px-2 py-0.5 rounded-full font-bold ${TENDENCY_PILL[combinedHex.fortuneTendency]}`}
+                    className={`text-[11.5px] px-2 py-0.5 rounded-full font-bold ${TENDENCY_PILL[combinedHex.fortuneTendency]}`}
                   >
                     {combinedHex.fortuneTendency}
                   </span>
@@ -469,11 +469,11 @@ export function IchingBaguaCompassTab({
                       單卦檢視：{selectedTrigramEntry.key}卦・{selectedTrigramEntry.nature}
                     </h4>
                     <span
-                      className={`text-[11px] px-2 py-0.5 rounded-full font-bold ${EL_PILL[selectedTrigramEntry.element]}`}
+                      className={`text-[11.5px] px-2 py-0.5 rounded-full font-bold ${EL_PILL[selectedTrigramEntry.element]}`}
                     >
                       屬{selectedTrigramEntry.element}
                     </span>
-                    <span className="tag-slip text-[11px] font-mono">
+                    <span className="tag-slip text-[11.5px] font-mono">
                       先天 {selectedTrigramEntry.xiantianNum} · 洛書{" "}
                       {selectedTrigramEntry.houtianLuoshu}
                     </span>
@@ -487,7 +487,7 @@ export function IchingBaguaCompassTab({
               <button
                 type="button"
                 onClick={onOpenTrigramModal}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg surface-elevated border border-[var(--border-soft)] hover:border-[var(--accent-gold)] text-[11px] font-semibold cursor-pointer"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg surface-elevated border border-[var(--border-soft)] hover:border-[var(--accent-gold)] text-[11.5px] font-semibold cursor-pointer"
               >
                 <Eye className="w-3 h-3 tone-gold" />
                 本宮八卦
@@ -529,7 +529,7 @@ export function IchingBaguaCompassTab({
                         : "surface-elevated border-[var(--border-subtle)]"
                     }`}
                   >
-                    <div className="flex items-center justify-between text-[11px]">
+                    <div className="flex items-center justify-between text-[11.5px]">
                       <span className="font-bold tone-gold">
                         先天方位・{selectedTrigramEntry.xiantianDir}
                       </span>
@@ -548,7 +548,7 @@ export function IchingBaguaCompassTab({
                         : "surface-elevated border-[var(--border-subtle)]"
                     }`}
                   >
-                    <div className="flex items-center justify-between text-[11px]">
+                    <div className="flex items-center justify-between text-[11.5px]">
                       <span className="font-bold tone-cinnabar">
                         後天方位・{selectedTrigramEntry.houtianDir}
                       </span>
@@ -566,27 +566,27 @@ export function IchingBaguaCompassTab({
                   {selectedTrigramEntry.plainGuide}
                 </p>
 
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11.5px]">
                   <div className="surface-elevated rounded-lg p-2.5">
-                    <div className="text-[11px] text-[var(--text-muted)]">卦德性情</div>
+                    <div className="text-[11.5px] text-[var(--text-muted)]">卦德性情</div>
                     <div className="font-bold text-[var(--text-main)] mt-0.5">
                       {selectedTrigramEntry.virtue}
                     </div>
                   </div>
                   <div className="surface-elevated rounded-lg p-2.5">
-                    <div className="text-[11px] text-[var(--text-muted)]">節氣時令</div>
+                    <div className="text-[11.5px] text-[var(--text-muted)]">節氣時令</div>
                     <div className="font-bold text-[var(--text-main)] mt-0.5">
                       {selectedTrigramEntry.season}
                     </div>
                   </div>
                   <div className="surface-elevated rounded-lg p-2.5">
-                    <div className="text-[11px] text-[var(--text-muted)]">近取諸身</div>
+                    <div className="text-[11.5px] text-[var(--text-muted)]">近取諸身</div>
                     <div className="font-bold text-[var(--text-main)] mt-0.5">
                       {selectedTrigramEntry.bodyPart}
                     </div>
                   </div>
                   <div className="surface-elevated rounded-lg p-2.5">
-                    <div className="text-[11px] text-[var(--text-muted)]">遠取諸物</div>
+                    <div className="text-[11.5px] text-[var(--text-muted)]">遠取諸物</div>
                     <div className="font-bold text-[var(--text-main)] mt-0.5">
                       {selectedTrigramEntry.animal}
                     </div>
@@ -594,11 +594,11 @@ export function IchingBaguaCompassTab({
                 </div>
 
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="text-[11px] font-semibold text-[var(--text-muted)]">
+                  <span className="text-[11.5px] font-semibold text-[var(--text-muted)]">
                     現代類象：
                   </span>
                   {selectedTrigramEntry.imageryList.map((tag) => (
-                    <span key={tag} className="tag-slip text-[11px]">
+                    <span key={tag} className="tag-slip text-[11.5px]">
                       {tag}
                     </span>
                   ))}
@@ -610,13 +610,13 @@ export function IchingBaguaCompassTab({
             {inspectorTab === "shuogua" && (
               <div className="reading-well px-4 py-3 space-y-2">
                 <div className="flex items-center justify-between gap-2 flex-wrap">
-                  <span className="text-[11px] font-bold tracking-[0.08em] tone-gold">
+                  <span className="text-[11.5px] font-bold tracking-[0.08em] tone-gold">
                     《周易・說卦傳》第十一章・廣八卦之象全文
                   </span>
                   <button
                     type="button"
                     onClick={() => onOpenShuoGuaModal(selectedTrigram)}
-                    className="text-[11px] font-semibold tone-cinnabar hover:underline cursor-pointer"
+                    className="text-[11.5px] font-semibold tone-cinnabar hover:underline cursor-pointer"
                   >
                     閱讀說卦十一章全篇 →
                   </button>
@@ -637,11 +637,11 @@ export function IchingBaguaCompassTab({
             {/* Sub-Tab 3: 1-Tap Derived 8 Hexagrams (Upper or Lower = selectedTrigram) */}
             {inspectorTab === "derived" && (
               <div className="space-y-2.5">
-                <div className="flex items-center justify-between gap-2 text-[11px]">
+                <div className="flex items-center justify-between gap-2 text-[11.5px]">
                   <span className="text-[var(--text-muted)]">
                     點擊任一重卦，立即同步更新上方重卦結果：
                   </span>
-                  <div className="inline-flex p-0.5 rounded-lg segmented-track gap-0.5 text-[11px] shrink-0">
+                  <div className="inline-flex p-0.5 rounded-lg segmented-track gap-0.5 text-[11.5px] shrink-0">
                     <button
                       type="button"
                       onClick={() => setDerivedPosition("upper")}
@@ -681,7 +681,7 @@ export function IchingBaguaCompassTab({
                             : "surface-elevated border-[var(--border-subtle)]/70 hover:border-[var(--accent-gold)]"
                         }`}
                       >
-                        <div className="flex items-center justify-between text-[11px] font-mono text-[var(--text-muted)]">
+                        <div className="flex items-center justify-between text-[11.5px] font-mono text-[var(--text-muted)]">
                           <span>#{String(hex.kingWen).padStart(2, "0")}</span>
                           <span>
                             {derivedPosition === "upper"

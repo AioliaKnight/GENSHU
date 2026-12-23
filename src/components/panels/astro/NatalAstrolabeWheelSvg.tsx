@@ -295,7 +295,7 @@ export function NatalAstrolabeWheelSvg({
       }`}
     >
       {/* Control Toolbar: Aspect Filters + Celestial & Tarot Layers */}
-      <div className="w-full flex flex-wrap items-center justify-between gap-2 text-[11px] pb-2 border-b border-[var(--border-subtle)]/70">
+      <div className="w-full flex flex-wrap items-center justify-between gap-2 text-[11.5px] pb-2 border-b border-[var(--border-subtle)]/70">
         <div className="flex flex-wrap items-center gap-1">
           <span className="text-[var(--text-muted)] font-semibold flex items-center gap-1 mr-1">
             <Filter className="w-3 h-3 tone-gold" />
@@ -1165,7 +1165,7 @@ export function NatalAstrolabeWheelSvg({
               className="w-9 h-14 rounded-md object-cover border border-[var(--border-strong)] shrink-0" loading="lazy" decoding="async" />
             <div className="min-w-0 space-y-0.5">
               <div className="flex items-center gap-1.5 flex-wrap">
-                <span className="text-[11px] font-bold text-[var(--text-main)]">
+                <span className="text-[11.5px] font-bold text-[var(--text-main)]">
                   {activeDecanPreview.decan.signZh}第 {activeDecanPreview.decan.decanNum} 旬
                 </span>
                 <span className="tag-slip text-[11.5px] font-mono">
@@ -1191,7 +1191,7 @@ export function NatalAstrolabeWheelSvg({
             <button
               type="button"
               onClick={onOpenTarotBridgeTab}
-              className="shrink-0 px-2.5 py-1.5 rounded-lg surface-card border border-[var(--border-soft)] hover:border-[var(--accent-gold)]/60 text-[11px] font-semibold text-[var(--text-main)] inline-flex items-center gap-1 cursor-pointer transition-colors"
+              className="shrink-0 px-2.5 py-1.5 rounded-lg surface-card border border-[var(--border-soft)] hover:border-[var(--accent-gold)]/60 text-[11.5px] font-semibold text-[var(--text-main)] inline-flex items-center gap-1 cursor-pointer transition-colors"
             >
               <Sparkles className="w-3 h-3 tone-gold" />
               全盤對照

@@ -253,30 +253,16 @@ export function TarotDivinationWorkspace({
 
   const openPhysicalDeckModal = () => {
     const count = activeSpreadMeta.cardCount;
-    const emptySlots = Array.from({ length: count }, () => ({
-      cardId: "",
+    const defaults = TAROT_78_DECK.slice(0, count).map((c) => ({
+      cardId: c.id,
       isReversed: false,
     }));
-    setManualSlots(emptySlots);
+    setManualSlots(defaults);
     setShowPhysicalModal(true);
   };
 
-  const handleSelectPhysicalSpread = (nextSpreadId: TarotSpreadId) => {
-    const nextMeta = TAROT_SPREADS.find((s) => s.id === nextSpreadId) || TAROT_SPREADS[1];
-    setSpreadId(nextSpreadId);
-    setManualSlots((prev) =>
-      Array.from({ length: nextMeta.cardCount }, (_, idx) =>
-        prev[idx] ? { ...prev[idx] } : { cardId: "", isReversed: false }
-      )
-    );
-  };
-
   const submitPhysicalDeck = async () => {
-    const ids = manualSlots.map((s) => s.cardId).filter(Boolean);
-    if (ids.length !== activeSpreadMeta.cardCount) {
-      toast.error(`尚有 ${activeSpreadMeta.cardCount - ids.length} 個牌位未指定牌面，請先選齊`);
-      return;
-    }
+    const ids = manualSlots.map((s) => s.cardId);
     if (new Set(ids).size !== ids.length) {
       toast.error("同一副實體牌陣中不可重複選擇相同的牌，請調整重複牌位");
       return;
@@ -286,7 +272,7 @@ export function TarotDivinationWorkspace({
       const data = drawTarotSpread({
         spreadId,
         question: question.trim() || SAMPLE_TAROT_QUESTIONS[0],
-        deckMode: spreadId === "shadow_work" ? "major22" : "full78",
+        deckMode: "full78",
         allowReversed: true,
         userXiYong,
         manualCards: manualSlots,
@@ -638,7 +624,7 @@ export function TarotDivinationWorkspace({
 
             <div className="space-y-1 min-w-0 flex-1">
               <div className="flex items-center justify-between gap-2 flex-wrap">
-                <span className="text-[11px] font-bold tone-cinnabar tracking-wider">
+                <span className="text-[11.5px] font-bold tone-cinnabar tracking-wider">
                   本命靈魂牌（Soul Card）
                 </span>
                 <span className={`text-[11.5px] px-2 py-0.5 rounded-full font-bold ${EL_PILL[natalTarot.soulCard.element]}`}>
@@ -686,7 +672,7 @@ export function TarotDivinationWorkspace({
 
             <div className="space-y-1 min-w-0 flex-1">
               <div className="flex items-center justify-between gap-2 flex-wrap">
-                <span className="text-[11px] font-bold tone-indigo tracking-wider">
+                <span className="text-[11.5px] font-bold tone-indigo tracking-wider">
                   {targetYear || new Date().getFullYear()} 流年年度牌（Year Card）
                 </span>
                 <span className={`text-[11.5px] px-2 py-0.5 rounded-full font-bold ${EL_PILL[natalTarot.yearCard.element]}`}>
@@ -712,7 +698,7 @@ export function TarotDivinationWorkspace({
         ref={ritualAnchorRef}
         className="scroll-mt-20 surface-card rounded-2xl px-4 sm:px-5 py-3 border border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-2.5"
       >
-        <div className="flex flex-wrap items-center gap-1.5 sm:gap-3 text-[11px]">
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-3 text-[11.5px]">
           {(
             [
               [1, "選牌陣"],
@@ -760,7 +746,7 @@ export function TarotDivinationWorkspace({
             <button
               type="button"
               onClick={() => setStage("setup")}
-              className="text-[11px] px-2.5 py-1.5 rounded-md btn-secondary font-semibold shrink-0 cursor-pointer active:scale-95"
+              className="text-[11.5px] px-2.5 py-1.5 rounded-md btn-secondary font-semibold shrink-0 cursor-pointer active:scale-95"
             >
               重新抽牌
             </button>
@@ -884,12 +870,12 @@ export function TarotDivinationWorkspace({
                     <Sparkles className="w-4 h-4 tone-gold" />
                     主牌陣綜合解牌總評
                     {result.energyMotto && (
-                      <span className="text-[11px] px-2.5 py-0.5 rounded-full seal-stamp font-serif-editorial font-bold tracking-widest">
+                      <span className="text-[11.5px] px-2.5 py-0.5 rounded-full seal-stamp font-serif-editorial font-bold tracking-widest">
                         {result.energyMotto}
                       </span>
                     )}
                   </h4>
-                  <div className="text-[11px] text-[var(--text-muted)] mt-1 flex items-center gap-2 flex-wrap">
+                  <div className="text-[11.5px] text-[var(--text-muted)] mt-1 flex items-center gap-2 flex-wrap">
                     <span>
                       大主牌 <strong className="tone-gold">{result.majorCount}/{result.cards.length}</strong>
                     </span>
@@ -915,7 +901,7 @@ export function TarotDivinationWorkspace({
                 <button
                   type="button"
                   onClick={() => setShowLineageDialog(true)}
-                  className="text-[11px] px-3 py-1.5 rounded-xl surface-elevated hover:border-[var(--accent-gold)] font-semibold tone-indigo inline-flex items-center gap-1.5 cursor-pointer shrink-0 active:scale-95"
+                  className="text-[11.5px] px-3 py-1.5 rounded-xl surface-elevated hover:border-[var(--accent-gold)] font-semibold tone-indigo inline-flex items-center gap-1.5 cursor-pointer shrink-0 active:scale-95"
                 >
                   <HelpCircle className="w-3.5 h-3.5" />
                   流派分層說明
@@ -1073,7 +1059,7 @@ export function TarotDivinationWorkspace({
                           <div className="font-semibold tone-cinnabar">
                             參考窗口：{result.timingEstimate.windowLabel}
                           </div>
-                          <p className="text-[11px] leading-relaxed text-[var(--text-muted)]">
+                          <p className="text-[11.5px] leading-relaxed text-[var(--text-muted)]">
                             {result.timingEstimate.plainNote}
                           </p>
                         </div>
@@ -1138,9 +1124,9 @@ export function TarotDivinationWorkspace({
                             <div key={mc.ruleId} className="surface-card rounded-xl p-3 border border-[var(--border-subtle)] space-y-1">
                               <div className="flex items-center justify-between gap-1.5 flex-wrap">
                                 <span className="font-bold text-[var(--text-main)]">{mc.waiteNameZh}</span>
-                                <span className="text-[11px] font-mono pill-gold px-1.5 py-0.5 rounded-md font-bold">{mc.pollackArc}</span>
+                                <span className="text-[11.5px] font-mono pill-gold px-1.5 py-0.5 rounded-md font-bold">{mc.pollackArc}</span>
                               </div>
-                              <div className="text-[11px] tone-indigo font-medium">{mc.thothTitle} · {mc.hermeticAttribution}</div>
+                              <div className="text-[11.5px] tone-indigo font-medium">{mc.thothTitle} · {mc.hermeticAttribution}</div>
                               <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">{mc.pollackWisdom}</p>
                               <p className="text-[11.5px] text-[var(--text-main)]/92 leading-relaxed">
                                 <strong className="tone-jade">轉化建議：</strong>{mc.modernAction}
@@ -1169,7 +1155,7 @@ export function TarotDivinationWorkspace({
                             <div key={mt.id} className="surface-card rounded-xl p-3 border border-[var(--border-subtle)] space-y-1">
                               <div className="flex items-center justify-between gap-1.5 flex-wrap">
                                 <span className="font-bold text-[var(--text-main)]">{mt.title}</span>
-                                <span className="text-[11px] font-mono pill-indigo px-1.5 py-0.5 rounded-md font-bold">{mt.category}</span>
+                                <span className="text-[11.5px] font-mono pill-indigo px-1.5 py-0.5 rounded-md font-bold">{mt.category}</span>
                               </div>
                               <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">{mt.analyticFramework}</p>
                               <p className="text-[11.5px] text-[var(--text-main)]/92 leading-relaxed">
@@ -1246,7 +1232,7 @@ export function TarotDivinationWorkspace({
                         ).map((jp, idx) => (
                           <div
                             key={idx}
-                            className="text-[11px] text-[var(--text-main)]/90 px-2.5 py-1.5 rounded-lg surface-elevated"
+                            className="text-[11.5px] text-[var(--text-main)]/90 px-2.5 py-1.5 rounded-lg surface-elevated"
                           >
                             ▸ {jp}
                           </div>
@@ -1283,14 +1269,9 @@ export function TarotDivinationWorkspace({
       <TarotPhysicalDeckModal
         open={showPhysicalModal}
         onOpenChange={setShowPhysicalModal}
-        spreadId={spreadId}
-        onSelectSpread={handleSelectPhysicalSpread}
         spreadName={activeSpreadMeta.name}
-        spreadSubtitle={activeSpreadMeta.subtitle}
         positions={activeSpreadMeta.positions}
-        questionValue={question}
-        questionPlaceholder={SAMPLE_TAROT_QUESTIONS[0]}
-        onChangeQuestion={setQuestion}
+        questionDisplay={question.trim() || SAMPLE_TAROT_QUESTIONS[0]}
         manualSlots={manualSlots}
         onChangeSlots={setManualSlots}
         submitting={submittingManual}

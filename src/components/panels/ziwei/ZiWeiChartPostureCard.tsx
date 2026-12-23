@@ -212,11 +212,11 @@ export function ZiWeiChartPostureCard({
                       <span className="font-serif-editorial font-bold text-[13px] text-[var(--text-main)]">
                         {pat.name}
                       </span>
-                      <span className={`tag-slip text-[11px] font-bold ${stPill}`}>
+                      <span className={`tag-slip text-[11.5px] font-bold ${stPill}`}>
                         {pat.status}
                       </span>
                     </div>
-                    <span className="text-[11px] text-[var(--text-muted)]">{pat.source}</span>
+                    <span className="text-[11.5px] text-[var(--text-muted)]">{pat.source}</span>
                   </div>
                   <p className="text-[12px] leading-relaxed text-[var(--text-secondary)]">
                     「{pat.verse}」

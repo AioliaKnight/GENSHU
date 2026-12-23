@@ -533,7 +533,7 @@ export function IchingBaguaStudioPage({
           <button
             type="button"
             onClick={() => setShowMethodCompare((v) => !v)}
-            className="btn-ghost-utility rounded-lg px-2.5 py-1.5 text-[11px] font-semibold inline-flex items-center gap-1 shrink-0 cursor-pointer"
+            className="btn-ghost-utility rounded-lg px-2.5 py-1.5 text-[11.5px] font-semibold inline-flex items-center gap-1 shrink-0 cursor-pointer"
           >
             <HelpCircle className="w-3.5 h-3.5 tone-gold" />
             <span>{showMethodCompare ? "收合五法定位" : "怎麼選？五大體系對照"}</span>
@@ -618,7 +618,7 @@ export function IchingBaguaStudioPage({
                       </span>
                     )}
                   </div>
-                  <p className="text-[11px] text-[var(--text-secondary)] leading-relaxed">
+                  <p className="text-[11.5px] text-[var(--text-secondary)] leading-relaxed">
                     {g.bestFor}
                   </p>
                   <p className="text-xs text-[var(--text-muted)] leading-relaxed">

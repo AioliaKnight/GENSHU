@@ -152,7 +152,7 @@ export function IchingHexagramQueryBar({
           </div>
         </div>
 
-        <div className="inline-flex p-0.5 rounded-lg segmented-track gap-0.5 text-[11px] shrink-0 self-start sm:self-auto">
+        <div className="inline-flex p-0.5 rounded-lg segmented-track gap-0.5 text-[11.5px] shrink-0 self-start sm:self-auto">
           {(["all", "上經", "下經"] as const).map((sec) => (
             <button
               key={sec}
@@ -232,7 +232,7 @@ export function IchingHexagramQueryBar({
           <button
             type="button"
             onClick={resetFilters}
-            className="shrink-0 px-2.5 py-1.5 rounded-lg pill-cinnabar text-[11px] font-semibold cursor-pointer"
+            className="shrink-0 px-2.5 py-1.5 rounded-lg pill-cinnabar text-[11.5px] font-semibold cursor-pointer"
           >
             重設
           </button>
@@ -293,7 +293,7 @@ export function IchingHexagramQueryBar({
       )}
 
       {parsedTextSixLines && (
-        <div className="flex items-center gap-2 text-[11px]">
+        <div className="flex items-center gap-2 text-[11.5px]">
           <span className="pill-jade text-xs px-2 py-0.5 font-mono font-bold">
             已辨識六爻：{parsedTextSixLines.join("")}（初→上）
           </span>
@@ -424,7 +424,7 @@ export function IchingHexagramQueryBar({
               })}
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px]">
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11.5px]">
               <span className="text-[var(--text-secondary)]">
                 目前本卦：
                 <strong className="font-serif-editorial text-[var(--text-main)]">
@@ -542,7 +542,7 @@ export function IchingHexagramQueryBar({
       {/* Drawer 3: 6-Line Binary Pattern Finder */}
       {finderMode === "sixline" && (
         <div className="pt-2.5 border-t border-[var(--border-subtle)]/80 space-y-2.5">
-          <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-[11.5px]">
             <span className="text-[var(--text-muted)]">
               點按各爻切換「陽／陰／不限」篩選
             </span>

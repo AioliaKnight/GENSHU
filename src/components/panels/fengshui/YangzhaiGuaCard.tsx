@@ -34,12 +34,12 @@ export function YangzhaiGuaCard() {
             <h3 className="font-serif-editorial font-bold text-sm sm:text-base">
               易經陽宅・九宮名位卦象解析
             </h3>
-            <p className="text-[11px] text-[var(--text-muted)]">
+            <p className="text-[11.5px] text-[var(--text-muted)]">
               重「神」不重「形」：依家庭成員身分 × 臥室／書房方位合成六十四卦
             </p>
           </div>
         </div>
-        <span className={`tag-slip text-[11px] font-bold ${statusPill}`}>
+        <span className={`tag-slip text-[11.5px] font-bold ${statusPill}`}>
           {result.hexagramName} · {result.status}（{result.score}分）
         </span>
       </div>

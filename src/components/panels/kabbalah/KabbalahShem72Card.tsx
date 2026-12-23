@@ -30,7 +30,7 @@ export function KabbalahShem72Card({
               <h3 className="font-serif-editorial font-bold text-base sm:text-lg text-[var(--text-main)]">
                 本命 72 聖名守護位（Shem HaMephorash）
               </h3>
-              <span className="px-2.5 py-0.5 rounded-full pill-gold text-[11px] font-bold">
+              <span className="px-2.5 py-0.5 rounded-full pill-gold text-[11.5px] font-bold">
                 第 {shem.index} 位 · {shem.sephirah}
               </span>
             </div>

@@ -290,7 +290,7 @@ export function RelatedModulesStrip({ activeTab, onNavigate }: RelatedModulesStr
           <span className="sm:hidden">延伸閱讀與下一步建議</span>
           <span className="hidden sm:inline">{spec.comparisonTitle}</span>
         </h3>
-        <div className="hidden sm:flex items-center gap-1.5 text-[11px] font-mono tracking-[0.06em] text-[var(--text-muted)]">
+        <div className="hidden sm:flex items-center gap-1.5 text-[11.5px] font-mono tracking-[0.06em] text-[var(--text-muted)]">
           <Scale className="w-3 h-3 tone-brand shrink-0" />
           <span>{spec.eyebrow}</span>
         </div>
@@ -350,7 +350,7 @@ export function RelatedModulesStrip({ activeTab, onNavigate }: RelatedModulesStr
                   <ArrowUpRight className="w-3.5 h-3.5 text-[var(--text-muted)] group-hover:text-[var(--accent-brand)] transition-colors" />
                 </span>
               </div>
-              <p className={`text-[11px] sm:text-[11.5px] leading-snug sm:leading-relaxed text-[var(--text-secondary)] ${isPrimaryNext ? "" : "line-clamp-2 sm:line-clamp-none"}`}>
+              <p className={`text-[11.5px] sm:text-[11.5px] leading-snug sm:leading-relaxed text-[var(--text-secondary)] ${isPrimaryNext ? "" : "line-clamp-2 sm:line-clamp-none"}`}>
                 {item.reason}
               </p>
             </button>

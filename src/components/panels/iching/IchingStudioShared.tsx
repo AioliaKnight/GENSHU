@@ -175,7 +175,7 @@ export function HexagramLinesVisual({
               </>
             )}
             {isMoving && !compact && (
-              <span className="absolute -right-5 text-[11px] font-bold tone-cinnabar leading-none">
+              <span className="absolute -right-5 text-[11.5px] font-bold tone-cinnabar leading-none">
                 {symbol}
               </span>
             )}

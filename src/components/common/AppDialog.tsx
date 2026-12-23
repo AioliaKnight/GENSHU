@@ -131,7 +131,7 @@ export function AppDialog({
                     {title}
                   </Dialog.Title>
                   {description && (
-                    <Dialog.Description className="text-[11px] text-[var(--text-muted)] line-clamp-2 sm:truncate mt-0.5">
+                    <Dialog.Description className="text-[11.5px] text-[var(--text-muted)] line-clamp-2 sm:truncate mt-0.5">
                       {description}
                     </Dialog.Description>
                   )}

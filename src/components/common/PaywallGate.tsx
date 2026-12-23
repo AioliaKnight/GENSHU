@@ -110,7 +110,7 @@ export function PaywallGate({
               <div className="shrink-0 sm:text-right pl-12 sm:pl-0">
                 <div className="font-mono text-base sm:text-lg font-bold text-[var(--text-main)]">
                   NT$ {monthlyFromYearly}
-                  <span className="text-[11px] font-sans font-normal text-[var(--text-muted)]">
+                  <span className="text-[11.5px] font-sans font-normal text-[var(--text-muted)]">
                     {" "}
                     / 月起
                   </span>
@@ -139,7 +139,7 @@ export function PaywallGate({
 
             {/* Action & Trust Footer */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-0.5">
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-[var(--text-muted)]">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11.5px] text-[var(--text-muted)]">
                 <span className="inline-flex items-center gap-1">
                   <ShieldCheck className="w-3.5 h-3.5 tone-brand" />
                   生辰本機保存・隨時可取消

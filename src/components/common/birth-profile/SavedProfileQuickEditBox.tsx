@@ -42,7 +42,7 @@ export function SavedProfileQuickEditBox({
   const maxBirthYear = getMaxBirthYear();
 
   return (
-    <div className="surface-elevated rounded-xl p-2.5 space-y-2 border border-[var(--accent-gold)]/55 text-[11px]">
+    <div className="surface-elevated rounded-xl p-2.5 space-y-2 border border-[var(--accent-gold)]/55 text-[11.5px]">
       <div className="flex items-center justify-between">
         <span className="font-bold tone-gold">手動快改生辰</span>
         <span className="text-[11.5px] text-[var(--text-muted)]">

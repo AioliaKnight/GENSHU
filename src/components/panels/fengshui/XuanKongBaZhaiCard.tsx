@@ -59,7 +59,7 @@ export function XuanKongBaZhaiCard() {
               <h3 className="font-serif-editorial font-bold text-base sm:text-lg text-[var(--text-main)]">
                 玄空飛星元運宅盤（運盤 × 山星 × 向星）
               </h3>
-              <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold ${formPill}`}>
+              <span className={`px-2.5 py-0.5 rounded-full text-[11.5px] font-bold ${formPill}`}>
                 {xuanKong.formation}
               </span>
             </div>
@@ -139,7 +139,7 @@ export function XuanKongBaZhaiCard() {
                   <span className="text-xs sm:text-sm font-bold tone-jade" title="山星（人丁／健康）">
                     山{cell.mountainStar}
                   </span>
-                  <span className="text-[11px] sm:text-xs text-[var(--text-muted)]" title="運盤星">
+                  <span className="text-[11.5px] sm:text-xs text-[var(--text-muted)]" title="運盤星">
                     運{cell.baseStar}
                   </span>
                   <span className="text-xs sm:text-sm font-bold tone-gold" title="向星（財運／事業）">
@@ -147,7 +147,7 @@ export function XuanKongBaZhaiCard() {
                   </span>
                 </div>
 
-                <p className="text-xs sm:text-[11px] text-[var(--text-muted)] leading-snug break-words">{cell.verdict}</p>
+                <p className="text-xs sm:text-[11.5px] text-[var(--text-muted)] leading-snug break-words">{cell.verdict}</p>
               </div>
             );
           })}
@@ -207,8 +207,8 @@ export function XuanKongBaZhaiCard() {
                   {sec.starName}
                 </span>
               </div>
-              <div className="text-[11px] font-medium tone-gold">{sec.domain}</div>
-              <p className="text-[11px] text-[var(--text-muted)] leading-snug">{sec.roomAdvice}</p>
+              <div className="text-[11.5px] font-medium tone-gold">{sec.domain}</div>
+              <p className="text-[11.5px] text-[var(--text-muted)] leading-snug">{sec.roomAdvice}</p>
             </div>
           ))}
         </div>
@@ -219,7 +219,7 @@ export function XuanKongBaZhaiCard() {
               <span className="font-serif-editorial font-bold text-[var(--text-main)]">
                 《協紀辨方書》今日建除值神：{todayOfficer.name}
               </span>
-              <span className={`px-2 py-0.5 rounded-full text-[11px] font-bold ${todayOfficer.tier === "黃道吉日" ? "pill-jade" : todayOfficer.tier === "平和可用" ? "pill-gold" : "pill-cinnabar"}`}>
+              <span className={`px-2 py-0.5 rounded-full text-[11.5px] font-bold ${todayOfficer.tier === "黃道吉日" ? "pill-jade" : todayOfficer.tier === "平和可用" ? "pill-gold" : "pill-cinnabar"}`}>
                 {todayOfficer.tier}
               </span>
             </div>
@@ -236,7 +236,7 @@ export function XuanKongBaZhaiCard() {
               <span className="font-serif-editorial font-bold text-[var(--text-main)]">
                 《陽宅三要》門主灶配卦：{sanyaoAudit.starType}
               </span>
-              <span className="px-2 py-0.5 rounded-full text-[11px] font-bold pill-indigo">
+              <span className="px-2 py-0.5 rounded-full text-[11.5px] font-bold pill-indigo">
                 {sanyaoAudit.group}
               </span>
             </div>
@@ -256,7 +256,7 @@ export function XuanKongBaZhaiCard() {
                 <div key={sh.id} className="surface-elevated rounded-xl p-3.5 space-y-1.5 border border-[var(--border-subtle)]">
                   <div className="flex items-center justify-between gap-2 flex-wrap">
                     <span className="font-serif-editorial font-bold text-[var(--text-main)]">{sh.title}</span>
-                    <span className="px-2 py-0.5 rounded-full text-[11px] font-bold pill-gold">{sh.sourceBook}</span>
+                    <span className="px-2 py-0.5 rounded-full text-[11.5px] font-bold pill-gold">{sh.sourceBook}</span>
                   </div>
                   <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">{sh.modernApplication}</p>
                   <div className="text-[11.5px] text-[var(--text-main)]/90">

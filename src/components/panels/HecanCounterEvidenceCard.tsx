@@ -68,7 +68,7 @@ export function HecanCounterEvidenceCard({
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="font-bold text-[var(--text-main)]">{cf.label}</span>
-                <span className={`tag-slip text-[11px] font-bold ${pill}`}>{cf.status}</span>
+                <span className={`tag-slip text-[11.5px] font-bold ${pill}`}>{cf.status}</span>
               </div>
               <p className="leading-[1.7] text-[var(--text-secondary)]">{cf.detail}</p>
             </div>
@@ -91,7 +91,7 @@ export function HecanCounterEvidenceCard({
                 <span className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
                   {item.domain}
                 </span>
-                <span className={`tag-slip text-[11px] font-bold ${pill}`}>
+                <span className={`tag-slip text-[11.5px] font-bold ${pill}`}>
                   {item.alignment}
                 </span>
               </div>
@@ -141,7 +141,7 @@ export function HecanCounterEvidenceCard({
           <span
             key={qa.rule}
             title={qa.note}
-            className={`tag-slip text-[11px] font-semibold ${
+            className={`tag-slip text-[11.5px] font-semibold ${
               qa.passed ? "pill-jade" : "pill-gold"
             }`}
           >

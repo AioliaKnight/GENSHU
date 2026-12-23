@@ -47,7 +47,7 @@ export function OverviewChapterModal({
               <ChevronLeft className="w-3.5 h-3.5" />
               上一章
             </button>
-            <span className="font-mono text-[11px] text-[var(--text-muted)]">
+            <span className="font-mono text-[11.5px] text-[var(--text-muted)]">
               第 {modalChapterIdx + 1} 章 / 共 {chapters.length} 章
             </span>
             <button

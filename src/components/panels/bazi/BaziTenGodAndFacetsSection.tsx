@@ -79,7 +79,7 @@ export function BaziTenGodAndFacetsSection({ bazi }: { bazi: BaziResult }) {
               <Sparkles className="w-4 h-4 tone-cinnabar" />
               五類十神心性能量分佈（點擊切換深度心性與職涯槓桿）
             </h3>
-            <p className="text-[11px] text-[var(--text-muted)] mt-0.5">
+            <p className="text-[11.5px] text-[var(--text-muted)] mt-0.5">
               以四柱透干與地支本中餘氣藏干加權計算，量化你的自我、才華、變現、掌權與貴人驅動力。
             </p>
           </div>
@@ -159,7 +159,7 @@ export function BaziTenGodAndFacetsSection({ bazi }: { bazi: BaziResult }) {
                     <p className="leading-relaxed text-[var(--text-main)]/92">
                       {activeTenGodCluster.trait}
                     </p>
-                    <div className="text-[11px] px-2.5 py-1.5 rounded-lg pill-jade leading-relaxed">
+                    <div className="text-[11.5px] px-2.5 py-1.5 rounded-lg pill-jade leading-relaxed">
                       <strong>適配職涯與場景：</strong>
                       {activeTenGodCluster.careerCue}
                     </div>
@@ -194,11 +194,11 @@ export function BaziTenGodAndFacetsSection({ bazi }: { bazi: BaziResult }) {
                   <strong className="tone-gold">內在性格：</strong>
                   {bazi.spousePalaceInsight.temperament}
                 </p>
-                <div className="text-[11px] px-2.5 py-1.5 rounded-lg pill-jade font-medium">
+                <div className="text-[11.5px] px-2.5 py-1.5 rounded-lg pill-jade font-medium">
                   ▸ 相處密碼：{bazi.spousePalaceInsight.harmonyKey}
                 </div>
                 <div
-                  className={`text-[11px] px-2.5 py-1.5 rounded-lg leading-relaxed ${
+                  className={`text-[11.5px] px-2.5 py-1.5 rounded-lg leading-relaxed ${
                     spouseCalibration.hasTension ? "pill-ochre" : "pill-indigo"
                   }`}
                 >
@@ -208,12 +208,12 @@ export function BaziTenGodAndFacetsSection({ bazi }: { bazi: BaziResult }) {
               </div>
               {bazi.spousePalaceInsight.windows.length > 0 && (
                 <div className="space-y-1.5">
-                  <div className="text-[11px] font-bold text-[var(--text-muted)]">
+                  <div className="text-[11.5px] font-bold text-[var(--text-muted)]">
                     未來 6 年紅鸞／天喜／夫妻宮合動良緣年份：
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     {bazi.spousePalaceInsight.windows.map((w) => (
-                      <div key={w.year} className="surface-elevated rounded-xl p-2.5 text-[11px] space-y-1 border border-[var(--border-subtle)]/70">
+                      <div key={w.year} className="surface-elevated rounded-xl p-2.5 text-[11.5px] space-y-1 border border-[var(--border-subtle)]/70">
                         <div className="flex items-center justify-between gap-1">
                           <span className="font-serif-editorial font-bold text-xs text-[var(--text-main)]">
                             {w.year}（{w.ganZhi}）
@@ -282,7 +282,7 @@ export function BaziTenGodAndFacetsSection({ bazi }: { bazi: BaziResult }) {
               </p>
             </div>
 
-            <div className="inline-flex flex-wrap p-1 rounded-xl segmented-track text-[11px] gap-1 self-start md:self-auto">
+            <div className="inline-flex flex-wrap p-1 rounded-xl segmented-track text-[11.5px] gap-1 self-start md:self-auto">
               <button
                 type="button"
                 onClick={() => setFacetFilter("all")}
@@ -330,7 +330,7 @@ export function BaziTenGodAndFacetsSection({ bazi }: { bazi: BaziResult }) {
                   優先補強：{facetStats.bottom.title}（{facetStats.bottom.score}分）
                 </span>
               </div>
-              <span className="text-[11px] text-[var(--text-muted)]">
+              <span className="text-[11.5px] text-[var(--text-muted)]">
                 以 78 分為優勢與結構提醒分界
               </span>
             </div>
@@ -373,7 +373,7 @@ export function BaziTenGodAndFacetsSection({ bazi }: { bazi: BaziResult }) {
                         }}
                       />
                     </div>
-                    <span className="inline-block text-[11px] px-2.5 py-0.5 rounded-full pill-cinnabar font-bold">
+                    <span className="inline-block text-[11.5px] px-2.5 py-0.5 rounded-full pill-cinnabar font-bold">
                       {f.badge}
                     </span>
                     <p className="text-xs sm:text-[13px] leading-[1.8] text-[var(--text-main)]/92">

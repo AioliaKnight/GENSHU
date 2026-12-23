@@ -60,7 +60,7 @@ export function AccountStatusPill({
             onError={() => setAvatarBroken(true)}
             className="w-6 h-6 rounded-full object-cover border border-[var(--border-strong)] shrink-0" loading="lazy" decoding="async" />
         ) : (
-          <span className="w-6 h-6 rounded-full bg-[var(--accent-brand-bg)] tone-brand border border-[var(--accent-brand)]/35 font-serif-editorial text-[11px] font-bold leading-none flex items-center justify-center shrink-0">
+          <span className="w-6 h-6 rounded-full bg-[var(--accent-brand-bg)] tone-brand border border-[var(--accent-brand)]/35 font-serif-editorial text-[11.5px] font-bold leading-none flex items-center justify-center shrink-0">
             {initial}
           </span>
         )}

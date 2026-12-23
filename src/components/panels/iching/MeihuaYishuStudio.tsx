@@ -485,7 +485,7 @@ export function MeihuaYishuStudio({
         {/* Question Input + Quick Sample Chips */}
         <div className="relative z-10 space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <label className="text-[11px] font-bold text-[var(--text-main)]">
+            <label className="text-[11.5px] font-bold text-[var(--text-main)]">
               問占主題（聚焦單一事件，結果更精準）
             </label>
             <div className="flex gap-1.5 overflow-x-auto no-scrollbar max-w-full">
@@ -522,7 +522,7 @@ export function MeihuaYishuStudio({
                   <div className="text-xs font-bold text-[var(--text-main)]">
                     以當下農曆年月日時自動起卦（含晚子時精準校準）
                   </div>
-                  <div className="text-[11px] text-[var(--text-muted)] font-mono mt-0.5">
+                  <div className="text-[11.5px] text-[var(--text-muted)] font-mono mt-0.5">
                     {nowClock
                       ? `${nowClock.getFullYear()}/${String(nowClock.getMonth() + 1).padStart(2, "0")}/${String(nowClock.getDate()).padStart(2, "0")} ${String(nowClock.getHours()).padStart(2, "0")}:${String(nowClock.getMinutes()).padStart(2, "0")} · 當令${getCurrentShichenLabel(nowClock)}`
                       : "同步當下時辰中…"}
@@ -544,13 +544,13 @@ export function MeihuaYishuStudio({
           {meihuaMode === "number" && (
             <div className="space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-[11px] font-bold text-[var(--text-main)]">
+                <span className="text-[11.5px] font-bold text-[var(--text-main)]">
                   憑直覺輸入兩組數字（上卦數 ÷ 8、下卦數 ÷ 8，動爻預設取兩數之和 ÷ 6）
                 </span>
                 <button
                   type="button"
                   onClick={handleRandomNumbers}
-                  className="text-[11px] px-2.5 py-1 rounded-lg surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-[var(--text-main)] inline-flex items-center gap-1 cursor-pointer font-semibold"
+                  className="text-[11.5px] px-2.5 py-1 rounded-lg surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-[var(--text-main)] inline-flex items-center gap-1 cursor-pointer font-semibold"
                 >
                   <Dices className="w-3.5 h-3.5 tone-gold" />
                   隨機靈感取數
@@ -606,7 +606,7 @@ export function MeihuaYishuStudio({
           {meihuaMode === "text" && (
             <div className="space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-[11px] font-bold text-[var(--text-main)]">
+                <span className="text-[11.5px] font-bold text-[var(--text-main)]">
                   輸入心中浮現的漢字或短語（自動查核康熙正字筆畫・古法前少後多取上下卦）
                 </span>
                 <div className="flex flex-wrap gap-1">
@@ -652,7 +652,7 @@ export function MeihuaYishuStudio({
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 {/* Visual Upper Trigram Picker */}
                 <div className="space-y-1.5">
-                  <div className="text-[11px] font-bold text-[var(--text-main)]">選擇上卦（外卦）</div>
+                  <div className="text-[11.5px] font-bold text-[var(--text-main)]">選擇上卦（外卦）</div>
                   <div className="grid grid-cols-4 gap-1.5">
                     {EIGHT_TRIGRAMS_DB.map((t) => {
                       const active = manualUpper === t.key;
@@ -661,7 +661,7 @@ export function MeihuaYishuStudio({
                           key={`up-${t.key}`}
                           type="button"
                           onClick={() => setManualUpper(t.key as BaguaKey)}
-                          className={`py-1.5 px-1 rounded-lg text-[11px] font-bold cursor-pointer border transition-all text-center ${
+                          className={`py-1.5 px-1 rounded-lg text-[11.5px] font-bold cursor-pointer border transition-all text-center ${
                             active
                               ? "btn-imperial border-transparent"
                               : "surface-card border-[var(--border-subtle)] text-[var(--text-main)] hover:border-[var(--accent-gold)]"
@@ -676,7 +676,7 @@ export function MeihuaYishuStudio({
                 </div>
                 {/* Visual Lower Trigram Picker */}
                 <div className="space-y-1.5">
-                  <div className="text-[11px] font-bold text-[var(--text-main)]">選擇下卦（內卦）</div>
+                  <div className="text-[11.5px] font-bold text-[var(--text-main)]">選擇下卦（內卦）</div>
                   <div className="grid grid-cols-4 gap-1.5">
                     {EIGHT_TRIGRAMS_DB.map((t) => {
                       const active = manualLower === t.key;
@@ -685,7 +685,7 @@ export function MeihuaYishuStudio({
                           key={`lo-${t.key}`}
                           type="button"
                           onClick={() => setManualLower(t.key as BaguaKey)}
-                          className={`py-1.5 px-1 rounded-lg text-[11px] font-bold cursor-pointer border transition-all text-center ${
+                          className={`py-1.5 px-1 rounded-lg text-[11.5px] font-bold cursor-pointer border transition-all text-center ${
                             active
                               ? "btn-imperial border-transparent"
                               : "surface-card border-[var(--border-subtle)] text-[var(--text-main)] hover:border-[var(--accent-gold)]"
@@ -701,13 +701,13 @@ export function MeihuaYishuStudio({
               </div>
               <div className="flex flex-wrap items-center justify-between gap-2.5 pt-1">
                 <div className="flex items-center gap-1.5 flex-wrap">
-                  <span className="text-[11px] font-bold text-[var(--text-main)] mr-1">動爻：</span>
+                  <span className="text-[11.5px] font-bold text-[var(--text-main)] mr-1">動爻：</span>
                   {[1, 2, 3, 4, 5, 6].map((l) => (
                     <button
                       key={`mv-${l}`}
                       type="button"
                       onClick={() => setManualMoving(l)}
-                      className={`px-2.5 py-1 rounded-lg text-[11px] font-bold cursor-pointer border transition-all ${
+                      className={`px-2.5 py-1 rounded-lg text-[11.5px] font-bold cursor-pointer border transition-all ${
                         manualMoving === l
                           ? "pill-cinnabar border-current"
                           : "surface-card border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -763,7 +763,7 @@ export function MeihuaYishuStudio({
             <div className="space-y-1.5 min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
                 <span className="tag-slip text-xs">{meihuaResult.methodLabel}</span>
-                <span className={`text-[11px] px-2.5 py-0.5 rounded-full font-bold ${TONE_PILL[meihuaResult.overallTone]}`}>
+                <span className={`text-[11.5px] px-2.5 py-0.5 rounded-full font-bold ${TONE_PILL[meihuaResult.overallTone]}`}>
                   {meihuaResult.overallTrendLabel}
                 </span>
                 <span className={`text-xs px-2 py-0.5 rounded-full font-semibold ${TONE_PILL[meihuaResult.tiSeasonStrength.tone]}`}>
@@ -778,7 +778,7 @@ export function MeihuaYishuStudio({
                   （動在{meihuaResult.movingLineName}）
                 </span>
               </div>
-              <div className="text-[11px] text-[var(--text-muted)] font-mono truncate">
+              <div className="text-[11.5px] text-[var(--text-muted)] font-mono truncate">
                 {meihuaResult.formulaNote}
               </div>
             </div>
@@ -814,7 +814,7 @@ export function MeihuaYishuStudio({
         {/* Interactive SVG 體用生克五行動態圖譜 */}
         <div className="rounded-2xl p-4 surface-elevated border border-[var(--border-subtle)] space-y-3">
           <div className="flex items-center justify-between gap-2 flex-wrap">
-            <span className="text-[11px] font-bold text-[var(--text-main)] flex items-center gap-1.5">
+            <span className="text-[11.5px] font-bold text-[var(--text-main)] flex items-center gap-1.5">
               <Compass className="w-3.5 h-3.5 tone-gold" />
               體用生克五行能量圖譜
             </span>
@@ -840,7 +840,7 @@ export function MeihuaYishuStudio({
                   <div className="font-serif-editorial font-bold text-base text-[var(--text-main)]">
                     {meihuaResult.tiTrigram.unicode} {meihuaResult.tiTrigram.key}卦 · 屬{meihuaResult.tiTrigram.element}
                   </div>
-                  <div className="text-[11px] text-[var(--text-muted)]">
+                  <div className="text-[11.5px] text-[var(--text-muted)]">
                     類象：{meihuaResult.tiTrigram.imageryList.slice(0, 3).join("、")}
                   </div>
                 </div>
@@ -849,7 +849,7 @@ export function MeihuaYishuStudio({
 
             {/* Animated SVG Five-Element Energy Bridge */}
             <div className="md:col-span-3 flex flex-col items-center justify-center py-1 space-y-1.5">
-              <span className={`text-[11px] px-2.5 py-0.5 rounded-full font-bold ${TONE_PILL[initialRel.tone]}`}>
+              <span className={`text-[11.5px] px-2.5 py-0.5 rounded-full font-bold ${TONE_PILL[initialRel.tone]}`}>
                 {flowVerb}
               </span>
               <svg
@@ -937,7 +937,7 @@ export function MeihuaYishuStudio({
                   <div className="font-serif-editorial font-bold text-base text-[var(--text-main)]">
                     {meihuaResult.yongTrigram.unicode} {meihuaResult.yongTrigram.key}卦 · 屬{meihuaResult.yongTrigram.element}
                   </div>
-                  <div className="text-[11px] text-[var(--text-muted)]">
+                  <div className="text-[11.5px] text-[var(--text-muted)]">
                     類象：{meihuaResult.yongTrigram.imageryList.slice(0, 3).join("、")}
                   </div>
                 </div>
@@ -958,7 +958,7 @@ export function MeihuaYishuStudio({
             </p>
           )}
           {meihuaResult.responseTiming && (
-            <div className="pt-2.5 border-t border-[var(--border-subtle)]/70 grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px]">
+            <div className="pt-2.5 border-t border-[var(--border-subtle)]/70 grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11.5px]">
               <div className="rounded-lg px-2.5 py-2 surface-card border border-[var(--border-subtle)]/80">
                 <span className="text-[11.5px] text-[var(--text-muted)] block">克應數理基數</span>
                 <strong className="tone-gold font-mono text-xs">
@@ -1002,7 +1002,7 @@ export function MeihuaYishuStudio({
                   <p className="font-serif-editorial text-[13.5px] font-semibold text-[var(--text-main)] leading-relaxed">
                     {movingYao.text}
                   </p>
-                  <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">
+                  <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
                     變卦（之卦）【{meihuaResult.changedHex.name}】卦辭：{meihuaResult.changedHex.guaCi}（{meihuaResult.changedHex.plainMeaning}）
                   </p>
                 </div>
@@ -1117,7 +1117,7 @@ export function MeihuaYishuStudio({
                 <button
                   type="button"
                   onClick={() => onOpenHexModal(card.hex.kingWen)}
-                  className="text-[11px] font-bold tone-gold hover:underline text-left cursor-pointer pt-1 inline-flex items-center gap-1"
+                  className="text-[11.5px] font-bold tone-gold hover:underline text-left cursor-pointer pt-1 inline-flex items-center gap-1"
                 >
                   詳讀【{card.hex.name}】完整原典與十翼
                   <ArrowRight className="w-3 h-3" />
@@ -1129,7 +1129,7 @@ export function MeihuaYishuStudio({
 
         {/* 4. Lateral Perspective Strip: 錯卦 (Opposite) × 綜卦 (Inverted) */}
         <div className="rounded-xl p-3.5 surface-elevated border border-[var(--border-subtle)] space-y-2">
-          <div className="text-[11px] font-bold text-[var(--text-main)] flex items-center gap-1.5">
+          <div className="text-[11.5px] font-bold text-[var(--text-main)] flex items-center gap-1.5">
             <ArrowLeftRight className="w-3.5 h-3.5 tone-gold" />
             旁通視野：錯卦（陰陽反觀）× 綜卦（換位省思）
           </div>
@@ -1159,7 +1159,7 @@ export function MeihuaYishuStudio({
                       {side.hex.unicode} {side.hex.name}
                     </span>
                   </div>
-                  <p className="text-[11px] text-[var(--text-muted)] truncate">{side.desc}</p>
+                  <p className="text-[11.5px] text-[var(--text-muted)] truncate">{side.desc}</p>
                 </div>
                 <ArrowRight className="w-3.5 h-3.5 text-[var(--text-muted)] shrink-0" />
               </button>
@@ -1193,7 +1193,7 @@ export function MeihuaYishuStudio({
                     onSelectHistoryItem(item);
                     setRevealEpoch((n) => n + 1);
                   }}
-                  className="shrink-0 surface-elevated hover:border-[var(--accent-gold)] border border-[var(--border-subtle)] rounded-xl px-3.5 py-2.5 text-left text-[11px] space-y-1 cursor-pointer max-w-[240px] transition-colors"
+                  className="shrink-0 surface-elevated hover:border-[var(--accent-gold)] border border-[var(--border-subtle)] rounded-xl px-3.5 py-2.5 text-left text-[11.5px] space-y-1 cursor-pointer max-w-[240px] transition-colors"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-serif-editorial font-bold text-[var(--text-main)] truncate">

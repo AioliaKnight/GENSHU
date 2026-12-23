@@ -282,7 +282,7 @@ export function PsychConstellationCanvas({
         />
       </div>
 
-      <div className="px-4 py-2.5 border-t border-[var(--border-subtle)] bg-[var(--bg-card)] text-[11px] text-[var(--text-secondary)] leading-relaxed">
+      <div className="px-4 py-2.5 border-t border-[var(--border-subtle)] bg-[var(--bg-card)] text-[11.5px] text-[var(--text-secondary)] leading-relaxed">
         {subline}
       </div>
     </div>

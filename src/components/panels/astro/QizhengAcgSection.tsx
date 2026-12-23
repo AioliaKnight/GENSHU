@@ -44,7 +44,7 @@ export function QizhengAcgSection({
             中式七政四餘・二十八宿
           </button>
         </div>
-        <span className="text-[11px] text-[var(--text-muted)]">
+        <span className="text-[11.5px] text-[var(--text-muted)]">
           天文星曆實算赤經赤緯 × 《果老星宗》七政四餘
         </span>
       </div>
@@ -74,11 +74,11 @@ export function QizhengAcgSection({
                       </span>
                       <span className="text-xs text-[var(--text-muted)]">{c.region}</span>
                     </div>
-                    <span className="text-[11px] font-mono font-bold px-2 py-0.5 rounded-full pill-gold shrink-0">
+                    <span className="text-[11.5px] font-mono font-bold px-2 py-0.5 rounded-full pill-gold shrink-0">
                       {c.score}分
                     </span>
                   </div>
-                  <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+                  <div className="flex flex-wrap items-center gap-1.5 text-[11.5px]">
                     <span className="tag-slip pill-indigo font-semibold">
                       {c.planetZh} {c.angle} 線
                     </span>
@@ -121,14 +121,14 @@ export function QizhengAcgSection({
                   命宮【{qizhengSiyu.mingGongSign}】· 命度【{qizhengSiyu.mingDuMansion}】
                 </span>
               </div>
-              <span className="tag-slip pill-cinnabar text-[11px] font-bold">
+              <span className="tag-slip pill-cinnabar text-[11.5px] font-bold">
                 星氣格局：{qizhengSiyu.regime}
               </span>
             </div>
             <p className="editorial-prose text-[var(--text-main)]">{qizhengSiyu.plainSummary}</p>
             <div className="flex flex-wrap gap-1.5 pt-1">
               {qizhengSiyu.patterns.map((pt, i) => (
-                <span key={i} className="text-[11px] px-2.5 py-1 rounded-lg surface-card border border-[var(--border-subtle)] text-[var(--text-main)]">
+                <span key={i} className="text-[11.5px] px-2.5 py-1 rounded-lg surface-card border border-[var(--border-subtle)] text-[var(--text-main)]">
                   ✦ {pt}
                 </span>
               ))}
@@ -151,7 +151,7 @@ export function QizhengAcgSection({
                     {b.category}
                   </span>
                 </div>
-                <div className="text-[11px] font-semibold tone-cinnabar">
+                <div className="text-[11.5px] font-semibold tone-cinnabar">
                   {b.palace} · {b.sign}
                 </div>
                 <div className="text-xs text-[var(--text-muted)]">

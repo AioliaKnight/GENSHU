@@ -100,7 +100,7 @@ export function TarotFullSpreadReadingCard({
               全牌陣逐位牌義總覽（{spreadName}）
             </h3>
           </div>
-          <span className="text-[11px] text-[var(--text-muted)]">
+          <span className="text-[11.5px] text-[var(--text-muted)]">
             點擊任一牌位可切換上方詳細鑑賞
           </span>
         </div>
@@ -176,12 +176,12 @@ export function TarotFullSpreadReadingCard({
                           {pr.contextualMeaning}
                         </p>
                         {pr.axisContextNote && (
-                          <div className="text-[11px] text-[var(--text-secondary)] leading-relaxed">
+                          <div className="text-[11.5px] text-[var(--text-secondary)] leading-relaxed">
                             <span className="font-semibold tone-indigo">軸線對位：</span>
                             {pr.axisContextNote}
                           </div>
                         )}
-                        <div className="text-[11px] tone-jade font-semibold leading-relaxed">
+                        <div className="text-[11.5px] tone-jade font-semibold leading-relaxed">
                           ▸ {pr.positionActionTip}
                         </div>
                       </>
@@ -197,7 +197,7 @@ export function TarotFullSpreadReadingCard({
           })}
         </div>
 
-        <div className="pt-1 flex items-center gap-1.5 text-[11px] text-[var(--text-muted)]">
+        <div className="pt-1 flex items-center gap-1.5 text-[11.5px] text-[var(--text-muted)]">
           <BookOpen className="w-3.5 h-3.5 shrink-0 tone-gold" />
           <span>
             上方「單牌詳情」可進一步檢視每張牌的偉特原典、視線物品互動與卡巴拉生命之樹路徑。

@@ -77,7 +77,7 @@ export function BirthProfileVaultTab({
               <ShieldCheck className="w-4 h-4" />
               本機私密保存（資料僅留存於你的裝置，絕不上傳雲端）
             </h4>
-            <p className="text-[11px] text-[var(--text-muted)] mt-0.5 leading-relaxed">
+            <p className="text-[11.5px] text-[var(--text-muted)] mt-0.5 leading-relaxed">
               所有生辰命造、論命筆記與占卜紀錄均 100% 留存於你的瀏覽器裝置，絕不上傳伺服器。
             </p>
           </div>

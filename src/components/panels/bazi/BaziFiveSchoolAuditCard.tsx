@@ -94,11 +94,11 @@ export function BaziFiveSchoolAuditCard({ bazi }: BaziFiveSchoolAuditCardProps) 
           <div key={item.title} className="surface-elevated rounded-lg p-3 space-y-1.5">
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-bold text-[var(--text-main)]">{item.title}</span>
-              <span className={`text-[11px] px-2 py-0.5 rounded-lg font-bold tabular-metrics ${tierPillClass(item.data.tier)}`}>
+              <span className={`text-[11.5px] px-2 py-0.5 rounded-lg font-bold tabular-metrics ${tierPillClass(item.data.tier)}`}>
                 {item.data.score} 分・{item.data.tier}
               </span>
             </div>
-            <p className="text-[11px] leading-relaxed text-[var(--text-muted)]">{item.data.note}</p>
+            <p className="text-[11.5px] leading-relaxed text-[var(--text-muted)]">{item.data.note}</p>
           </div>
         ))}
       </div>
@@ -117,7 +117,7 @@ export function BaziFiveSchoolAuditCard({ bazi }: BaziFiveSchoolAuditCardProps) 
             <Compass className="w-3.5 h-3.5" />
             原局賓主能量流向（外在環境年／月 → 個人核心日／時）
           </span>
-          <span className={`text-[11px] px-2 py-0.5 rounded-lg font-bold tabular-metrics ${tierPillClass(report.mangPaiSummary.efficiency)}`}>
+          <span className={`text-[11.5px] px-2 py-0.5 rounded-lg font-bold tabular-metrics ${tierPillClass(report.mangPaiSummary.efficiency)}`}>
             盲派做功效率：{report.mangPaiSummary.efficiency}
           </span>
         </div>
@@ -128,7 +128,7 @@ export function BaziFiveSchoolAuditCard({ bazi }: BaziFiveSchoolAuditCardProps) 
               key={node.pillarKey}
               className="rounded-lg p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-surface)] space-y-1"
             >
-              <div className="flex items-center justify-between text-[11px]">
+              <div className="flex items-center justify-between text-[11.5px]">
                 <span className="font-bold text-[var(--text-muted)]">{node.pillarLabel}</span>
                 <span className={node.zone === "主位" ? "tone-gold font-bold" : "tone-indigo font-semibold"}>
                   {node.zone}
@@ -137,7 +137,7 @@ export function BaziFiveSchoolAuditCard({ bazi }: BaziFiveSchoolAuditCardProps) 
               <div className="text-sm font-serif-editorial font-bold text-[var(--text-main)]">
                 {node.ganZhi} · {node.stemTenGod}
               </div>
-              <div className="text-[11px] text-[var(--text-muted)]">
+              <div className="text-[11.5px] text-[var(--text-muted)]">
                 五行{node.element} ｜ {node.tiYongRole}
               </div>
             </div>
@@ -149,7 +149,7 @@ export function BaziFiveSchoolAuditCard({ bazi }: BaziFiveSchoolAuditCardProps) 
           {report.mangPaiSummary.guestHostSummary}
         </p>
 
-        <div className="text-[11px] text-[var(--text-muted)] space-y-0.5">
+        <div className="text-[11.5px] text-[var(--text-muted)] space-y-0.5">
           <div>
             <strong className="text-[var(--text-main)]">能量流向：</strong>
             {report.spatialTopology.energyFlowChain}
@@ -232,12 +232,12 @@ export function BaziFiveSchoolAuditCard({ bazi }: BaziFiveSchoolAuditCardProps) 
                 <div key={s.id} className="surface-elevated rounded-lg p-3 space-y-1.5">
                   <div className="flex items-center justify-between gap-1.5">
                     <span className="text-xs font-bold text-[var(--text-main)]">{s.label}</span>
-                    <span className="text-[11px] px-2 py-0.5 rounded-full pill-gold font-bold">
+                    <span className="text-[11.5px] px-2 py-0.5 rounded-full pill-gold font-bold">
                       喜 {s.favored.join("、")}
                     </span>
                   </div>
-                  <div className="text-[11px] tone-indigo font-semibold">{s.roleTag}</div>
-                  <p className="text-[11px] leading-relaxed text-[var(--text-main)]/90">{s.verdict}</p>
+                  <div className="text-[11.5px] tone-indigo font-semibold">{s.roleTag}</div>
+                  <p className="text-[11.5px] leading-relaxed text-[var(--text-main)]/90">{s.verdict}</p>
                   <div className="text-[11.5px] text-[var(--text-muted)]">依據：{s.basis}</div>
                 </div>
               ))}
@@ -274,7 +274,7 @@ export function BaziFiveSchoolAuditCard({ bazi }: BaziFiveSchoolAuditCardProps) 
               <h4 className="text-xs font-bold text-[var(--text-main)]">
                 《淵海子平》×《千里命稿》× 盲派「五種做功法」變現稽核
               </h4>
-              <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full pill-gold font-bold">
+              <span className="text-[11.5px] font-mono px-2.5 py-0.5 rounded-full pill-gold font-bold">
                 {mangpaiAudit.primaryZuogong.efficiencyTier}
               </span>
             </div>

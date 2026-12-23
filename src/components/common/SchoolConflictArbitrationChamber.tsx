@@ -116,7 +116,7 @@ export function SchoolConflictArbitrationChamber({
             </h4>
           </div>
           <div className="flex items-center gap-1.5 flex-wrap">
-            <span className="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full pill-cinnabar">
+            <span className="text-[11.5px] font-mono font-bold px-2.5 py-0.5 rounded-full pill-cinnabar">
               {active.severityLabel}（{active.severity}/100）
             </span>
           </div>
@@ -127,7 +127,7 @@ export function SchoolConflictArbitrationChamber({
           <div className="surface-elevated rounded-xl p-3.5 border-l-2 border-[var(--accent-jade)] space-y-2">
             <div className="font-bold tone-jade text-xs">{active.schoolAName}</div>
             {true && (
-              <div className="text-[11px] px-2.5 py-1.5 rounded-lg surface-card border border-[var(--border-subtle)] text-[var(--text-main)] font-medium">
+              <div className="text-[11.5px] px-2.5 py-1.5 rounded-lg surface-card border border-[var(--border-subtle)] text-[var(--text-main)] font-medium">
                 實算依據：{active.evidenceA}
               </div>
             )}
@@ -137,7 +137,7 @@ export function SchoolConflictArbitrationChamber({
           <div className="surface-elevated rounded-xl p-3.5 border-l-2 border-[var(--accent-cinnabar)] space-y-2">
             <div className="font-bold tone-cinnabar text-xs">{active.schoolBName}</div>
             {true && (
-              <div className="text-[11px] px-2.5 py-1.5 rounded-lg surface-card border border-[var(--border-subtle)] text-[var(--text-main)] font-medium">
+              <div className="text-[11.5px] px-2.5 py-1.5 rounded-lg surface-card border border-[var(--border-subtle)] text-[var(--text-main)] font-medium">
                 實算依據：{active.evidenceB}
               </div>
             )}
@@ -150,7 +150,7 @@ export function SchoolConflictArbitrationChamber({
           <div className="lg:col-span-5 editorial-callout callout-gold space-y-1.5">
             <div className="font-bold text-xs tone-gold">分層裁決（誰管短期・誰管長期）</div>
             <p className="leading-[1.75] text-[var(--text-main)]/92">{active.arbitrationRule}</p>
-            <div className="flex flex-wrap gap-1.5 pt-1 text-[11px]">
+            <div className="flex flex-wrap gap-1.5 pt-1 text-[11.5px]">
               <span className="px-2 py-0.5 rounded surface-card border border-[var(--border-subtle)]">
                 短期把關：{active.shortTermOwner}
               </span>

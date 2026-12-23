@@ -327,7 +327,7 @@ export function LivingChartWorkspaceNav({
                     : "text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card)]"
                 }`}
               >
-                <span className="hidden md:inline font-mono text-[11px] opacity-75">
+                <span className="hidden md:inline font-mono text-[11.5px] opacity-75">
                   {tab.code}
                 </span>
                 <Icon className="h-3.5 w-3.5 shrink-0 hidden sm:inline" />
@@ -450,7 +450,7 @@ export function LivingChartWorkspaceNav({
                 <button
                   type="button"
                   onClick={onTriggerImportBackup}
-                  className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-main)] hover:border-[var(--accent-brand)] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] px-2.5 py-1 text-[11.5px] font-medium text-[var(--text-main)] hover:border-[var(--accent-brand)] transition-colors cursor-pointer"
                 >
                   <Upload className="w-3 h-3 text-[var(--accent-gold)]" />
                   匯入還原
@@ -460,7 +460,7 @@ export function LivingChartWorkspaceNav({
                 <button
                   type="button"
                   onClick={onResetAll}
-                  className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-strong)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-muted)] hover:text-[var(--text-main)] hover:border-[var(--accent-brand)] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-strong)] px-2.5 py-1 text-[11.5px] font-medium text-[var(--text-muted)] hover:text-[var(--text-main)] hover:border-[var(--accent-brand)] transition-colors cursor-pointer"
                 >
                   <RotateCcw className="w-3 h-3" />
                   重設校準
@@ -469,7 +469,7 @@ export function LivingChartWorkspaceNav({
             </div>
           </div>
           {backupNotice && (
-            <div className="rounded-lg border border-[var(--accent-brand)]/35 bg-[var(--accent-brand-bg)] px-3 py-1.5 text-[11px] text-[var(--accent-brand)] font-medium">
+            <div className="rounded-lg border border-[var(--accent-brand)]/35 bg-[var(--accent-brand-bg)] px-3 py-1.5 text-[11.5px] text-[var(--accent-brand)] font-medium">
               {backupNotice}
             </div>
           )}
@@ -496,7 +496,7 @@ export function LivingChartWorkspaceNav({
                   <span className="text-xs font-bold text-[var(--accent-brand)] group-hover:underline">
                     {pillar.pillarCode} · {pillar.title}
                   </span>
-                  <span className="text-[11px] font-mono text-[var(--text-muted)]">
+                  <span className="text-[11.5px] font-mono text-[var(--text-muted)]">
                     {pillar.modules.length} 模組 →
                   </span>
                 </button>
@@ -509,12 +509,12 @@ export function LivingChartWorkspaceNav({
                           setShowDirectory(false);
                           onJumpToModule(pillar.tab, mod.anchorId);
                         }}
-                        className="w-full text-left rounded-lg px-2 py-1.5 text-[11px] hover:bg-[var(--bg-card)] transition-colors flex items-center justify-between gap-2 cursor-pointer"
+                        className="w-full text-left rounded-lg px-2 py-1.5 text-[11.5px] hover:bg-[var(--bg-card)] transition-colors flex items-center justify-between gap-2 cursor-pointer"
                       >
                         <span className="text-[var(--text-main)] font-medium truncate">
                           {mod.title}
                         </span>
-                        <span className="font-mono text-[11px] text-[var(--accent-gold)] shrink-0">
+                        <span className="font-mono text-[11.5px] text-[var(--accent-gold)] shrink-0">
                           {mod.badge}
                         </span>
                       </button>
@@ -524,7 +524,7 @@ export function LivingChartWorkspaceNav({
               </div>
             ))}
           </div>
-          <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] pt-1 border-t border-[var(--border-subtle)]">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-[11.5px] pt-1 border-t border-[var(--border-subtle)]">
             <span className="text-[var(--text-muted)]">
               想先看活盤實驗室完整功能總覽與設計理念？
             </span>
@@ -564,7 +564,7 @@ export function LabPillarJumpBar({ tab }: { tab: PrimaryLabPillar }) {
   return (
     <div className="relative overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] px-4 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
       <div className="flex items-center gap-2 min-w-0">
-        <span className="font-mono text-[11px] font-bold text-[var(--accent-brand)] shrink-0">
+        <span className="font-mono text-[11.5px] font-bold text-[var(--accent-brand)] shrink-0">
           {pillar.pillarCode} · {pillar.title}
         </span>
         <span className="text-xs text-[var(--text-muted)] truncate hidden md:inline">
@@ -577,7 +577,7 @@ export function LabPillarJumpBar({ tab }: { tab: PrimaryLabPillar }) {
             key={mod.id}
             type="button"
             onClick={() => scrollToAnchor(mod.anchorId)}
-            className="inline-flex items-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] hover:border-[var(--accent-brand)] hover:text-[var(--accent-brand)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-main)] transition-colors cursor-pointer"
+            className="inline-flex items-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] hover:border-[var(--accent-brand)] hover:text-[var(--accent-brand)] px-2.5 py-1 text-[11.5px] font-medium text-[var(--text-main)] transition-colors cursor-pointer"
           >
             {mod.shortLabel}
           </button>
@@ -677,7 +677,7 @@ export function LivingChartMobileBottomNav({
               type="button"
               aria-current={isActive ? "page" : undefined}
               onClick={() => onSelectTab(tab.id)}
-              className={`min-h-[44px] flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[11px] font-semibold transition-colors cursor-pointer touch-manipulation [-webkit-tap-highlight-color:transparent] active:scale-95 ${
+              className={`min-h-[44px] flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[11.5px] font-semibold transition-colors cursor-pointer touch-manipulation [-webkit-tap-highlight-color:transparent] active:scale-95 ${
                 isActive
                   ? "btn-imperial"
                   : "text-[var(--text-secondary)] hover:bg-[var(--bg-card-elevated)]"

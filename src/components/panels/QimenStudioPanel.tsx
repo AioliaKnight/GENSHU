@@ -315,7 +315,7 @@ export function QimenStudioPanel({ bazi }: { bazi: BaziResult }) {
                   const nextFocus = analyzeQimenInquiry(board, key);
                   setSelectedPalaceNum(nextFocus.primaryPalaceNum);
                 }}
-                className={`min-h-[38px] px-2.5 py-1.5 rounded-lg text-[11px] font-bold cursor-pointer touch-manipulation active:scale-[0.98] transition-all border text-center ${
+                className={`min-h-[38px] px-2.5 py-1.5 rounded-lg text-[11.5px] font-bold cursor-pointer touch-manipulation active:scale-[0.98] transition-all border text-center ${
                   inquiryTopic === key
                     ? "pill-gold border-[var(--accent-gold)]"
                     : "surface-elevated border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -380,7 +380,7 @@ export function QimenStudioPanel({ bazi }: { bazi: BaziResult }) {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         {/* LEFT (7 cols): Authentic South-Top 3x3 Qimen Nine-Palace Grid */}
         <div className="lg:col-span-7 space-y-2.5">
-          <div className="flex items-center justify-between text-[11px] text-[var(--text-muted)] px-1">
+          <div className="flex items-center justify-between text-[11.5px] text-[var(--text-muted)] px-1">
             <span>傳統南上北下洛書九宮</span>
             <span className="font-mono">日=求測人 · 時=事體 · 符=值符 · 使=值使 · ○空 · 馬=驛馬</span>
           </div>
@@ -477,7 +477,7 @@ export function QimenStudioPanel({ bazi }: { bazi: BaziResult }) {
                   </div>
 
                   {/* Row 2: Nine Star + Heaven/Carried Stem */}
-                  <div className="flex items-center justify-between gap-1 text-[11px] pt-1">
+                  <div className="flex items-center justify-between gap-1 text-[11.5px] pt-1">
                     <span className="text-[var(--text-muted)] font-semibold truncate">{p.star}</span>
                     <span className="font-mono font-bold text-xs text-[var(--text-main)] shrink-0">
                       {p.heavenStem}
@@ -549,7 +549,7 @@ export function QimenStudioPanel({ bazi }: { bazi: BaziResult }) {
         <div className="lg:col-span-5 surface-card rounded-xl p-4 sm:p-5 border border-[var(--border-subtle)] space-y-3.5 text-xs">
           <div className="flex items-start justify-between gap-2">
             <div>
-              <div className="text-[11px] text-[var(--text-muted)]">
+              <div className="text-[11.5px] text-[var(--text-muted)]">
                 {activePalace.palaceName} · {activePalace.direction}
                 {activePalace.isDayStemPalace ? " · 【日干・我方宮】" : ""}
                 {activePalace.isTimeStemPalace ? " · 【時干・事體宮】" : ""}
@@ -637,7 +637,7 @@ export function QimenStudioPanel({ bazi }: { bazi: BaziResult }) {
 
           {/* Door × Star × Deity 3-Layer Breakdown */}
           <div className="space-y-1.5 rounded-xl p-3 surface-elevated border border-[var(--border-subtle)]">
-            <div className="text-[11px] font-bold tone-gold flex items-center gap-1">
+            <div className="text-[11.5px] font-bold tone-gold flex items-center gap-1">
               <Sparkles className="w-3.5 h-3.5" />
               門・星・神三層原典解析
             </div>

@@ -353,7 +353,7 @@ export function OnboardingTourDialog({
               {/* Interactive Jargon Teaser Strip */}
               <div className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-2">
                 <div className="space-y-1.5">
-                  <div className="text-[11px] font-bold tone-indigo flex items-center gap-1.5">
+                  <div className="text-[11.5px] font-bold tone-indigo flex items-center gap-1.5">
                     <HelpCircle className="w-3.5 h-3.5" />
                     白話翻譯
                   </div>
@@ -371,7 +371,7 @@ export function OnboardingTourDialog({
                       onOpenChange(false);
                       onOpenGlossary();
                     }}
-                    className="px-3 py-1.5 rounded-xl surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-[11px] font-bold inline-flex items-center gap-1.5 cursor-pointer shrink-0"
+                    className="px-3 py-1.5 rounded-xl surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-[11.5px] font-bold inline-flex items-center gap-1.5 cursor-pointer shrink-0"
                   >
                     <BookMarked className="w-3.5 h-3.5 tone-gold" />
                     翻閱全部原典百科
@@ -463,7 +463,7 @@ export function OnboardingTourDialog({
 
                   {current.showInteractiveDemo && (
                     <div className="pt-2 border-t border-[var(--border-subtle)]/60 flex flex-wrap items-center gap-1.5">
-                      <span className="text-[11px] font-bold tone-gold mr-1">立即試點：</span>
+                      <span className="text-[11.5px] font-bold tone-gold mr-1">立即試點：</span>
                       <TermExplain term="喜用神" variant="chip" />
                       <TermExplain term="三方四正" variant="chip" />
                       <TermExplain term="內在權威" variant="chip" />

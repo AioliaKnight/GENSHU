@@ -305,7 +305,7 @@ export function QuickBirthChartBar({
                     本機已記憶
                   </span>
                 </div>
-                <div className="text-[11px] font-mono text-[var(--text-muted)] truncate mt-0.5">
+                <div className="text-[11.5px] font-mono text-[var(--text-muted)] truncate mt-0.5">
                   {form.gender === "male" ? "乾造" : "坤造"} ·{" "}
                   {form.calendarType === "lunar" ? `農曆${form.isLeapMonth ? "(閏)" : ""}` : "陽曆"}{" "}
                   {currentDateStr} ·{" "}
@@ -396,7 +396,7 @@ export function QuickBirthChartBar({
             </div>
             <div className="text-xs sm:text-[13px] font-bold text-[var(--text-main)] mt-0.5 truncate">
               {form.name.trim() || "輸入姓名與生辰"}
-              <span className="font-normal text-[var(--text-muted)] ml-2 font-mono text-[11px]">
+              <span className="font-normal text-[var(--text-muted)] ml-2 font-mono text-[11.5px]">
                 {form.gender === "male" ? "男性" : "女性"} ·{" "}
                 {form.calendarType === "lunar" ? `農曆${form.isLeapMonth ? "(閏)" : ""}` : "陽曆"}{" "}
                 {currentDateStr} ·{" "}
@@ -413,12 +413,12 @@ export function QuickBirthChartBar({
           <button
             type="button"
             onClick={() => setIsExpanded(false)}
-            className="px-2.5 py-1 rounded-lg surface-elevated border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-[11px] font-medium text-[var(--text-muted)] hover:text-[var(--text-main)] inline-flex items-center gap-1 cursor-pointer transition-colors"
+            className="px-2.5 py-1 rounded-lg surface-elevated border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-[11.5px] font-medium text-[var(--text-muted)] hover:text-[var(--text-main)] inline-flex items-center gap-1 cursor-pointer transition-colors"
           >
             <ChevronUp className="w-3.5 h-3.5" />
             <span>收合</span>
           </button>
-          <div className="inline-flex rounded-xl p-0.5 segmented-track text-[11px]">
+          <div className="inline-flex rounded-xl p-0.5 segmented-track text-[11.5px]">
             <button
               type="button"
               onClick={() => patchForm({ calendarType: "solar", isLeapMonth: false })}
@@ -443,7 +443,7 @@ export function QuickBirthChartBar({
             </button>
           </div>
           {form.calendarType === "lunar" && (
-            <label className="inline-flex items-center gap-1 text-[11px] px-2 py-1 rounded-lg surface-elevated cursor-pointer font-semibold">
+            <label className="inline-flex items-center gap-1 text-[11.5px] px-2 py-1 rounded-lg surface-elevated cursor-pointer font-semibold">
               <input
                 type="checkbox"
                 checked={form.isLeapMonth}
@@ -462,7 +462,7 @@ export function QuickBirthChartBar({
         <div className="lg:col-span-3 space-y-1">
           <label
             htmlFor="qs-name"
-            className="text-[11px] font-semibold text-[var(--text-muted)] flex items-center justify-between"
+            className="text-[11.5px] font-semibold text-[var(--text-muted)] flex items-center justify-between"
           >
             <span className="inline-flex items-center gap-1">
               <User className="w-3 h-3 tone-gold" />
@@ -483,7 +483,7 @@ export function QuickBirthChartBar({
 
         {/* 2. Gender (Determines Dayun Direction) */}
         <div className="lg:col-span-3 space-y-1">
-          <span className="text-[11px] font-semibold text-[var(--text-muted)] block">
+          <span className="text-[11.5px] font-semibold text-[var(--text-muted)] block">
             性別（影響運勢走向）
           </span>
           <div className="grid grid-cols-2 gap-1.5 h-11 p-1 rounded-xl segmented-track">
@@ -518,7 +518,7 @@ export function QuickBirthChartBar({
         <div className="lg:col-span-3 space-y-1">
           <label
             htmlFor="qs-date"
-            className="text-[11px] font-semibold text-[var(--text-muted)] flex items-center justify-between"
+            className="text-[11.5px] font-semibold text-[var(--text-muted)] flex items-center justify-between"
           >
             <span className="inline-flex items-center gap-1">
               <Calendar className="w-3 h-3 tone-gold" />
@@ -592,7 +592,7 @@ export function QuickBirthChartBar({
 
         {/* 4. Birth Time (Unified Keyboard + Native Picker + Unknown-Time Toggle) */}
         <div className="lg:col-span-3 space-y-1">
-          <div className="text-[11px] font-semibold text-[var(--text-muted)] flex items-center justify-between gap-1">
+          <div className="text-[11.5px] font-semibold text-[var(--text-muted)] flex items-center justify-between gap-1">
             <label htmlFor="qs-time" className="inline-flex items-center gap-1">
               <Clock className="w-3 h-3 tone-gold" />
               出生時間
@@ -615,7 +615,7 @@ export function QuickBirthChartBar({
               <button
                 type="button"
                 onClick={() => patchForm({ unknownTime: false })}
-                className="text-[11px] font-bold tone-brand hover:underline cursor-pointer"
+                className="text-[11.5px] font-bold tone-brand hover:underline cursor-pointer"
               >
                 補填時間
               </button>
@@ -702,7 +702,7 @@ export function QuickBirthChartBar({
               }`}
             />
           </button>
-          <span className="text-[11px] text-[var(--text-muted)] hidden md:inline">
+          <span className="text-[11.5px] text-[var(--text-muted)] hidden md:inline">
             支援直接輸入民國年，生日資料只存在你的裝置裡
           </span>
         </div>
@@ -730,7 +730,7 @@ export function QuickBirthChartBar({
       {/* Expandable Birth City Picker (Shared 9 Hot Cities + Full 42-City Selector) */}
       {showCityPicker && (
         <div className="pt-3 border-t border-[var(--border-subtle)]/70 space-y-2.5 animate-modal-fade">
-          <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+          <div className="flex flex-wrap items-center gap-1.5 text-[11.5px]">
             <span className="text-[var(--text-muted)] font-semibold mr-1">熱門城市：</span>
             {hotCityItems.map((hc) => (
               <button

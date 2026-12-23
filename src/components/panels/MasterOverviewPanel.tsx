@@ -143,7 +143,7 @@ function SixDimRadarChart({
               key={ax.key}
               type="button"
               onClick={() => onSelect(ax.key)}
-              className={`px-2 py-1 rounded-md text-[11px] font-semibold flex items-center justify-between gap-1 cursor-pointer transition-colors active:scale-95 ${
+              className={`px-2 py-1 rounded-md text-[11.5px] font-semibold flex items-center justify-between gap-1 cursor-pointer transition-colors active:scale-95 ${
                 active
                   ? "btn-imperial"
                   : "surface-card border border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -452,7 +452,7 @@ export function MasterOverviewPanel({
 
               {/* Song-Edition Poetic Couplet Calligraphy Plate */}
               <div className="song-couplet-plate space-y-2">
-                <div className="text-[11px] tracking-[0.22em] tone-gold font-semibold flex items-center justify-between gap-2">
+                <div className="text-[11.5px] tracking-[0.22em] tone-gold font-semibold flex items-center justify-between gap-2">
                   <span>典籍判詞 · 命格詩批</span>
                   {ap && <span className="tag-neutral tracking-normal font-sans text-xs">{ap.ganTenGod} × {ap.zhiTenGod}</span>}
                 </div>
@@ -487,7 +487,7 @@ export function MasterOverviewPanel({
                 <button
                   type="button"
                   onClick={() => onNavigate("cross")}
-                  className="text-[11px] font-bold tone-cinnabar inline-flex items-center gap-0.5 hover:underline cursor-pointer"
+                  className="text-[11.5px] font-bold tone-cinnabar inline-flex items-center gap-0.5 hover:underline cursor-pointer"
                 >
                   檢視 6×10 矩陣
                   <ArrowUpRight className="w-3 h-3" />
@@ -495,7 +495,7 @@ export function MasterOverviewPanel({
               </div>
 
               {/* Dual East vs West Progress Split */}
-              <div className="grid grid-cols-2 gap-2.5 text-[11px]">
+              <div className="grid grid-cols-2 gap-2.5 text-[11.5px]">
                 <div className="surface-card rounded-lg px-2.5 py-2 space-y-1">
                   <div className="flex items-center justify-between">
                     <span className="text-[var(--text-muted)]">東方五脈均分</span>
@@ -539,7 +539,7 @@ export function MasterOverviewPanel({
                 <h3 className="font-serif-editorial font-bold text-sm tracking-wider">
                   六維盤勢能量雷達
                 </h3>
-                <p className="text-[11px] text-[var(--text-muted)]">
+                <p className="text-[11.5px] text-[var(--text-muted)]">
                   與十脈加權驗證 100% 同步・點選看詳解
                 </p>
               </div>
@@ -603,7 +603,7 @@ export function MasterOverviewPanel({
                   <button
                     type="button"
                     onClick={() => onNavigate("personal")}
-                    className="inline-flex items-center gap-1 text-[11px] font-bold tone-brand hover:underline cursor-pointer shrink-0"
+                    className="inline-flex items-center gap-1 text-[11.5px] font-bold tone-brand hover:underline cursor-pointer shrink-0"
                   >
                     進入專論深讀
                     <ArrowRight className="w-3 h-3" />
@@ -703,7 +703,7 @@ export function MasterOverviewPanel({
               );
             })}
           </div>
-          <span className="text-[11px] text-[var(--text-muted)]">
+          <span className="text-[11.5px] text-[var(--text-muted)]">
             {"依 01 → 05 閱讀路徑逐步展開，白話與原典分層呈現"}
           </span>
         </div>
@@ -817,7 +817,7 @@ export function MasterOverviewPanel({
               <div className="space-y-3.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <div className="text-[11px] font-bold tracking-wider uppercase tone-gold">本命 × 十年大運 × 流年・三層時間縱深</div>
+                    <div className="text-[11.5px] font-bold tracking-wider uppercase tone-gold">本命 × 十年大運 × 流年・三層時間縱深</div>
                     <h3 className="font-serif-editorial text-base font-bold text-[var(--text-main)]">{syn.temporalLayerNarrative.arcTitle}</h3>
                   </div>
                   <span className="tag-verdict pill-gold">{syn.temporalLayerNarrative.arcTag}</span>
@@ -847,10 +847,10 @@ export function MasterOverviewPanel({
               <div className="pt-4 border-t border-[var(--border-subtle)] space-y-3.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <div className="text-[11px] font-bold tracking-wider uppercase tone-brand">{data.meta.targetYear} 年度盤勢 × 喜用五行三階段策論</div>
+                    <div className="text-[11.5px] font-bold tracking-wider uppercase tone-brand">{data.meta.targetYear} 年度盤勢 × 喜用五行三階段策論</div>
                     <h4 className="font-serif-editorial text-base font-bold text-[var(--text-main)]">{syn.phaseDeepDossier.phaseHeadline}</h4>
                   </div>
-                  <span className="tag-neutral text-[11px] font-semibold">{syn.currentPhaseTag} × 喜用{syn.luckyElementsGuide.xiYong[0]}</span>
+                  <span className="tag-neutral text-[11.5px] font-semibold">{syn.currentPhaseTag} × 喜用{syn.luckyElementsGuide.xiYong[0]}</span>
                 </div>
                 <div className="surface-elevated rounded-xl px-4 py-2.5 border border-[var(--border-subtle)] text-[12.5px] leading-[1.75] text-[var(--text-secondary)]">
                   <strong className="text-[var(--text-main)] mr-1">盤勢推導依據：</strong>
@@ -966,7 +966,7 @@ export function MasterOverviewPanel({
       <div className="space-y-5">
         {/* 10-System Interactive Panorama Dock (East 5 × West 5) */}
         <div className="space-y-3">
-          <div className="flex items-center justify-between text-[11px] text-[var(--text-muted)] flex-wrap gap-2">
+          <div className="flex items-center justify-between text-[11.5px] text-[var(--text-muted)] flex-wrap gap-2">
             <span className="section-kicker">
               <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-brand)]" />
               十脈全息快覽矩陣（點擊任一體系直達專頁詳盤）
@@ -1022,7 +1022,7 @@ export function MasterOverviewPanel({
 
           return (
             <div className="pt-3 border-t border-[var(--border-subtle)] space-y-2">
-              <div className="flex items-center justify-between text-[11px] text-[var(--text-muted)] flex-wrap gap-1.5">
+              <div className="flex items-center justify-between text-[11.5px] text-[var(--text-muted)] flex-wrap gap-1.5">
                 <span className="font-bold tracking-wider flex items-center gap-1.5 tone-gold">
                   <BookOpen className="w-3.5 h-3.5" />
                   古典典籍原典跨脈核帳（點擊直達專頁或彈窗全覽）
@@ -1030,7 +1030,7 @@ export function MasterOverviewPanel({
                 <button
                   type="button"
                   onClick={() => setClassicDossierOpen(true)}
-                  className="px-2.5 py-1 rounded-md btn-secondary text-[11px] font-semibold cursor-pointer inline-flex items-center gap-1"
+                  className="px-2.5 py-1 rounded-md btn-secondary text-[11.5px] font-semibold cursor-pointer inline-flex items-center gap-1"
                 >
                   <BookOpen className="w-3 h-3 tone-brand" />
                   彈窗全覽七大古籍批註
@@ -1187,7 +1187,7 @@ export function MasterOverviewPanel({
               <section className="surface-card rounded-xl p-5 sm:p-6 space-y-5">
                 <div className="flex flex-wrap items-start justify-between gap-3 pb-3.5 border-b border-[var(--border-subtle)]">
                   <div className="space-y-1">
-                    <div className="text-[11px] font-bold tracking-wider tone-cinnabar flex items-center gap-1.5">
+                    <div className="text-[11.5px] font-bold tracking-wider tone-cinnabar flex items-center gap-1.5">
                       <Flame className="w-3.5 h-3.5" />
                       十脈專屬流年司令台 · 八字太歲 × 紫微四化 × 歲運靈數飛星合參
                     </div>
@@ -1234,7 +1234,7 @@ export function MasterOverviewPanel({
                     <div className="font-serif-editorial font-bold text-sm tone-cinnabar">
                       {ap.taiSuiGeneral}
                     </div>
-                    <div className="text-[11px] text-[var(--text-muted)]">
+                    <div className="text-[11.5px] text-[var(--text-muted)]">
                       {ap.taiSuiTypes.length > 0
                         ? `引動：${ap.taiSuiTypes.join("・")}`
                         : "今年無犯太歲刑沖，氣場安穩"}
@@ -1255,7 +1255,7 @@ export function MasterOverviewPanel({
                     <div className="font-serif-editorial font-bold text-sm tone-gold">
                       流年走入【{ap.ziweiYearlyPalace}】
                     </div>
-                    <div className="text-[11px] text-[var(--text-muted)] truncate">
+                    <div className="text-[11.5px] text-[var(--text-muted)] truncate">
                       {ap.ziweiYearlyMutagens.length > 0
                         ? ap.ziweiYearlyMutagens.slice(0, 2).join(" ｜ ")
                         : "四化平穩過渡"}
@@ -1274,7 +1274,7 @@ export function MasterOverviewPanel({
                         ? `第 ${ap.profectionHouse} 宮・主星 ${ap.profectionTimeLord}`
                         : ap.personalYearTheme || "年度週期推進"}
                     </div>
-                    <div className="text-[11px] text-[var(--text-muted)] truncate">
+                    <div className="text-[11.5px] text-[var(--text-muted)] truncate">
                       {ap.personalYearTheme ? `${ap.personalYearTheme} · ` : ""}
                       {ap.tarotYearCard ? `塔羅：${ap.tarotYearCard}` : ap.profectionTheme || ""}
                     </div>
@@ -1282,10 +1282,10 @@ export function MasterOverviewPanel({
 
                   <div className="surface-elevated rounded-xl p-3.5 space-y-1 border border-[var(--border-subtle)] sm:col-span-2 lg:col-span-3">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-[11px] font-bold tone-gold">
+                      <span className="text-[11.5px] font-bold tone-gold">
                         九宮飛星流年空間佈局：{ap.flyingStarCenter}
                       </span>
-                      <div className="flex flex-wrap items-center gap-2 text-[11px]">
+                      <div className="flex flex-wrap items-center gap-2 text-[11.5px]">
                         {ap.topProsperityDir && (
                           <span className="px-2 py-0.5 rounded-full pill-jade font-bold">
                             當旺方：{ap.topProsperityDir.split("（")[0]}
@@ -1328,14 +1328,14 @@ export function MasterOverviewPanel({
                           <CalendarRange className="w-4 h-4 tone-cinnabar" />
                           {ap.year} 年五虎遁月・十二流月能量脈動（點擊任一月份柱狀看當月專屬打法）
                         </h4>
-                        <p className="text-[11px] text-[var(--text-muted)]">
+                        <p className="text-[11.5px] text-[var(--text-muted)]">
                           松石綠＝旺運衝刺（≥78）、古金色＝穩步積累、硃砂紅＝宜守控險（≤58），與八字及個人剖析 100% 同源
                         </p>
                       </div>
                       <button
                         type="button"
                         onClick={() => onNavigate("bazi")}
-                        className="text-[11px] font-bold tone-jade hover:underline inline-flex items-center gap-0.5 cursor-pointer"
+                        className="text-[11.5px] font-bold tone-jade hover:underline inline-flex items-center gap-0.5 cursor-pointer"
                       >
                         前往八字流月詳盤 <ArrowRight className="w-3 h-3" />
                       </button>
@@ -1420,7 +1420,7 @@ export function MasterOverviewPanel({
                             </span>
                             <span className="font-mono tone-jade">{pm.score} 分</span>
                           </div>
-                          <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">{pm.tip}</p>
+                          <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">{pm.tip}</p>
                         </div>
                       ))}
                     </div>
@@ -1440,7 +1440,7 @@ export function MasterOverviewPanel({
                             </span>
                             <span className="font-mono tone-cinnabar">{cm.score} 分</span>
                           </div>
-                          <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">{cm.tip}</p>
+                          <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">{cm.tip}</p>
                         </div>
                       ))}
                     </div>
@@ -1476,7 +1476,7 @@ export function MasterOverviewPanel({
                 <button
                   type="button"
                   onClick={() => onNavigate("kline")}
-                  className="text-[11px] px-2.5 py-1.5 rounded-lg surface-elevated font-semibold hover:border-[var(--border-strong)] cursor-pointer flex items-center gap-1"
+                  className="text-[11.5px] px-2.5 py-1.5 rounded-lg surface-elevated font-semibold hover:border-[var(--border-strong)] cursor-pointer flex items-center gap-1"
                 >
                   <Layers className="w-3 h-3 tone-gold" />
                   45年運勢K線
@@ -1484,7 +1484,7 @@ export function MasterOverviewPanel({
                 <button
                   type="button"
                   onClick={() => onNavigate("tools")}
-                  className="text-[11px] px-2.5 py-1.5 rounded-lg surface-elevated font-semibold hover:border-[var(--border-strong)] cursor-pointer flex items-center gap-1"
+                  className="text-[11.5px] px-2.5 py-1.5 rounded-lg surface-elevated font-semibold hover:border-[var(--border-strong)] cursor-pointer flex items-center gap-1"
                 >
                   <Orbit className="w-3 h-3 tone-indigo" />
                   合盤 / 7日擇吉
@@ -1492,7 +1492,7 @@ export function MasterOverviewPanel({
                 <button
                   type="button"
                   onClick={() => onNavigate("tarot")}
-                  className="text-[11px] px-2.5 py-1.5 rounded-lg surface-elevated font-semibold hover:border-[var(--border-strong)] cursor-pointer flex items-center gap-1"
+                  className="text-[11.5px] px-2.5 py-1.5 rounded-lg surface-elevated font-semibold hover:border-[var(--border-strong)] cursor-pointer flex items-center gap-1"
                 >
                   <Wand2 className="w-3 h-3 tone-cinnabar" />
                   偉特塔羅
@@ -1500,7 +1500,7 @@ export function MasterOverviewPanel({
                 <button
                   type="button"
                   onClick={() => onNavigate("liuyao")}
-                  className="text-[11px] px-2.5 py-1.5 rounded-lg surface-elevated font-semibold hover:border-[var(--border-strong)] cursor-pointer flex items-center gap-1"
+                  className="text-[11.5px] px-2.5 py-1.5 rounded-lg surface-elevated font-semibold hover:border-[var(--border-strong)] cursor-pointer flex items-center gap-1"
                 >
                   <Fingerprint className="w-3 h-3 tone-jade" />
                   六爻六壬
@@ -1566,7 +1566,7 @@ export function MasterOverviewPanel({
                         {ch.headline}
                       </p>
                       {(ch.brightSide || ch.hardTruth) && (
-                        <div className="space-y-1 text-[11px] leading-relaxed">
+                        <div className="space-y-1 text-[11.5px] leading-relaxed">
                           {ch.brightSide && (
                             <div className="flex items-start gap-1.5 text-[var(--text-main)]/90 line-clamp-1">
                               <span className="px-1.5 py-0.5 rounded pill-jade font-bold text-[11.5px] shrink-0">好</span>
@@ -1744,7 +1744,7 @@ export function MasterOverviewPanel({
                               {yr.posture}
                             </span>
                           </div>
-                          <div className="flex items-center justify-between text-[11px] text-[var(--text-muted)]">
+                          <div className="flex items-center justify-between text-[11.5px] text-[var(--text-muted)]">
                             <span>大運：{yr.daYun}</span>
                             <span className="font-mono font-bold tone-gold">指數 {yr.kClose}</span>
                           </div>
@@ -1792,7 +1792,7 @@ export function MasterOverviewPanel({
                           </p>
                         </div>
                         {yr.riskWatch && (
-                          <div className="pt-2 border-t border-[var(--border-subtle)] text-[11px] text-[var(--text-muted)] leading-relaxed">
+                          <div className="pt-2 border-t border-[var(--border-subtle)] text-[11.5px] text-[var(--text-muted)] leading-relaxed">
                             {yr.riskWatch}
                           </div>
                         )}
@@ -1844,7 +1844,7 @@ export function MasterOverviewPanel({
                           <strong className="tone-jade">宜：</strong>
                           {q.bestFor}
                         </p>
-                        <p className="text-[11px] leading-relaxed text-[var(--text-muted)]">
+                        <p className="text-[11.5px] leading-relaxed text-[var(--text-muted)]">
                           <strong className="tone-cinnabar">避：</strong>
                           {q.avoid}
                         </p>
@@ -2028,7 +2028,7 @@ export function MasterOverviewPanel({
                     <button
                       type="button"
                       onClick={() => onNavigate("tarot")}
-                      className="text-[11px] font-bold tone-cinnabar hover:underline cursor-pointer"
+                      className="text-[11.5px] font-bold tone-cinnabar hover:underline cursor-pointer"
                     >
                       塔羅抽牌 →
                     </button>
@@ -2045,7 +2045,7 @@ export function MasterOverviewPanel({
                   <button
                     type="button"
                     onClick={() => onNavigate("cross")}
-                    className="text-[11px] px-2.5 py-1 rounded-lg btn-imperial font-bold cursor-pointer"
+                    className="text-[11.5px] px-2.5 py-1 rounded-lg btn-imperial font-bold cursor-pointer"
                   >
                     6×10 熱力矩陣 →
                   </button>
@@ -2121,7 +2121,7 @@ export function MasterOverviewPanel({
                 <ChevronLeft className="w-3.5 h-3.5" />
                 上一月
               </button>
-              <span className="font-mono text-[11px] text-[var(--text-muted)]">
+              <span className="font-mono text-[11.5px] text-[var(--text-muted)]">
                 {modalMonthIdx + 1} / {monthlyRhythm.length}
               </span>
               <button

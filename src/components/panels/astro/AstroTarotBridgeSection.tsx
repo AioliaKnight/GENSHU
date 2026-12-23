@@ -124,7 +124,7 @@ export function AstroTarotBridgeSection({
               <button
                 type="button"
                 onClick={onOpenTarot}
-                className="btn-imperial px-3 py-1 rounded-lg text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer"
+                className="btn-imperial px-3 py-1 rounded-lg text-[11.5px] font-semibold inline-flex items-center gap-1 cursor-pointer"
               >
                 <Wand2 className="w-3 h-3" />
                 前往塔羅抽牌驗證
@@ -135,7 +135,7 @@ export function AstroTarotBridgeSection({
               <button
                 type="button"
                 onClick={onOpenKabbalah}
-                className="surface-card border border-[var(--border-soft)] hover:border-[var(--accent-gold)]/60 px-2.5 py-1 rounded-lg text-[11px] font-semibold text-[var(--text-main)] inline-flex items-center gap-1 cursor-pointer transition-colors"
+                className="surface-card border border-[var(--border-soft)] hover:border-[var(--accent-gold)]/60 px-2.5 py-1 rounded-lg text-[11.5px] font-semibold text-[var(--text-main)] inline-flex items-center gap-1 cursor-pointer transition-colors"
               >
                 <Compass className="w-3 h-3 tone-gold" />
                 生命之樹三方聯動
@@ -248,7 +248,7 @@ export function AstroTarotBridgeSection({
 
             {tarotSpreadReport.activatedHouses.length > 0 && (
               <div className="flex flex-wrap items-center gap-1.5">
-                <span className="text-[11px] font-semibold text-[var(--text-muted)]">
+                <span className="text-[11.5px] font-semibold text-[var(--text-muted)]">
                   點亮宮位：
                 </span>
                 {tarotSpreadReport.activatedHouses.slice(0, 4).map((h) => (
@@ -287,7 +287,7 @@ export function AstroTarotBridgeSection({
                     <div className="text-xs tone-gold font-semibold">
                       {hit.attribution.astroLabel}
                     </div>
-                    <p className="text-[11px] leading-[1.68] text-[var(--text-secondary)]">
+                    <p className="text-[11.5px] leading-[1.68] text-[var(--text-secondary)]">
                       {hit.plainInterpretation}
                     </p>
                   </div>
@@ -368,7 +368,7 @@ export function AstroTarotBridgeSection({
             className="surface-elevated rounded-xl p-3 border border-[var(--border-subtle)] space-y-1.5"
           >
             <div className="flex items-center justify-between gap-1">
-              <span className={`text-[11px] font-bold px-1.5 py-0.5 rounded ${EL_PILL_CLASS[es.element]}`}>
+              <span className={`text-[11.5px] font-bold px-1.5 py-0.5 rounded ${EL_PILL_CLASS[es.element]}`}>
                 {es.element} · {es.suitZh.split(" ")[0]}
               </span>
               <span className="font-mono text-xs font-bold text-[var(--text-main)]">

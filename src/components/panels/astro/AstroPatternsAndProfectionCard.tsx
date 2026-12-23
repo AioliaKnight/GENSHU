@@ -117,7 +117,7 @@ export function AstroPatternsAndProfectionCard({
                 <Sparkles className="w-3.5 h-3.5" />
                 西洋星盤幾何格局（偵測到 {patterns.length} 組）
               </h4>
-              <span className="text-[11px] text-[var(--text-muted)]">
+              <span className="text-[11.5px] text-[var(--text-muted)]">
                 掃描大三角、風箏、T三角、大十字、上帝之指與星群聚集
               </span>
             </div>
@@ -167,7 +167,7 @@ export function AstroPatternsAndProfectionCard({
                 <Compass className="w-3.5 h-3.5" />
                 希臘古典年主星小限（Annual Profections · 五年滾動軸）
               </h4>
-              <span className="px-2.5 py-0.5 rounded-full pill-cinnabar text-[11px] font-bold">
+              <span className="px-2.5 py-0.5 rounded-full pill-cinnabar text-[11.5px] font-bold">
                 {profectionOverview.current.year} 年（第 {profectionOverview.current.house} 宮 · 年主星：{profectionOverview.current.timeLord}）
               </span>
             </div>
@@ -184,7 +184,7 @@ export function AstroPatternsAndProfectionCard({
                       : "surface-elevated border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
                   }`}
                 >
-                  <div className="flex items-center justify-between text-[11px]">
+                  <div className="flex items-center justify-between text-[11.5px]">
                     <span className="font-mono font-bold text-[var(--text-main)]">{item.year}</span>
                     <span className="text-xs text-[var(--text-muted)]">{item.age} 歲</span>
                   </div>
@@ -220,7 +220,7 @@ export function AstroPatternsAndProfectionCard({
                 {dorotheusAudit.summary}
               </p>
             </div>
-            <span className="text-[11px] px-2.5 py-0.5 rounded-full pill-gold font-bold">
+            <span className="text-[11.5px] px-2.5 py-0.5 rounded-full pill-gold font-bold">
               {dorotheusAudit.sectLightLabel}
             </span>
           </div>
@@ -230,7 +230,7 @@ export function AstroPatternsAndProfectionCard({
               <div key={st.stageLabel} className="surface-elevated rounded-xl p-3 space-y-1 border border-[var(--border-subtle)]">
                 <div className="flex items-center justify-between">
                   <span className="font-bold tone-gold">{st.stageLabel}</span>
-                  <span className="text-[11px] font-mono text-[var(--text-muted)]">{st.ageRange}</span>
+                  <span className="text-[11.5px] font-mono text-[var(--text-muted)]">{st.ageRange}</span>
                 </div>
                 <div className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
                   主星：{st.rulerZh}
@@ -272,7 +272,7 @@ export function AstroPatternsAndProfectionCard({
                     <div key={vb.ruleId} className="surface-card rounded-xl p-3 space-y-1 border border-[var(--border-subtle)]">
                       <div className="flex items-center justify-between gap-2 flex-wrap">
                         <span className="font-bold text-[var(--text-main)]">{vb.title}</span>
-                        <span className="text-[11px] font-mono pill-indigo px-2 py-0.5 rounded-full font-bold">
+                        <span className="text-[11.5px] font-mono pill-indigo px-2 py-0.5 rounded-full font-bold">
                           {vb.category}
                         </span>
                       </div>
@@ -300,7 +300,7 @@ export function AstroPatternsAndProfectionCard({
                     <div key={ps.id} className="surface-card rounded-xl p-3 space-y-1 border border-[var(--border-subtle)]">
                       <div className="flex items-center justify-between gap-1.5 flex-wrap">
                         <span className="font-bold text-[var(--text-main)]">{ps.title}</span>
-                        <span className="text-[11px] font-mono pill-gold px-2 py-0.5 rounded-full font-bold">{ps.category}</span>
+                        <span className="text-[11.5px] font-mono pill-gold px-2 py-0.5 rounded-full font-bold">{ps.category}</span>
                       </div>
                       <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">{ps.psychMechanism}</p>
                       <p className="text-[11.5px] text-[var(--text-main)]/92 leading-relaxed">
@@ -312,7 +312,7 @@ export function AstroPatternsAndProfectionCard({
                     <div className="surface-card rounded-xl p-3 space-y-1 border border-[var(--border-subtle)]">
                       <div className="flex items-center justify-between gap-1.5 flex-wrap">
                         <span className="font-bold text-[var(--text-main)]">{vedicModern.title}</span>
-                        <span className="text-[11px] font-mono pill-indigo px-2 py-0.5 rounded-full font-bold">{vedicModern.sourceBook}</span>
+                        <span className="text-[11.5px] font-mono pill-indigo px-2 py-0.5 rounded-full font-bold">{vedicModern.sourceBook}</span>
                       </div>
                       <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">{vedicModern.modernApplication}</p>
                       <p className="text-[11.5px] text-[var(--text-main)]/92 leading-relaxed">
@@ -336,7 +336,7 @@ export function AstroPatternsAndProfectionCard({
                 <Orbit className="w-3.5 h-3.5" />
                 印度吠陀《BPHS》古典瑜伽格局（Lahiri 恆星制 · 命中 {vedicAudit.yogas.length} 組）
               </h4>
-              <span className="text-[11px] font-mono text-[var(--text-muted)]">
+              <span className="text-[11.5px] font-mono text-[var(--text-muted)]">
                 恆星上升：{vedicAudit.siderealLagnaSign} · 恆星月亮：{vedicAudit.siderealMoonSign}
               </span>
             </div>
@@ -358,7 +358,7 @@ export function AstroPatternsAndProfectionCard({
                         {yg.category}
                       </span>
                     </div>
-                    <div className="text-[11px] text-[var(--text-muted)]">{yg.classicalRule}</div>
+                    <div className="text-[11.5px] text-[var(--text-muted)]">{yg.classicalRule}</div>
                     <p className="text-[var(--text-main)]/90 leading-relaxed">
                       {yg.modernInterpretation}
                     </p>
@@ -378,7 +378,7 @@ export function AstroPatternsAndProfectionCard({
                   {jaiminiAudit.summary}
                 </p>
               </div>
-              <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full pill-indigo font-bold">
+              <span className="text-[11.5px] font-mono px-2.5 py-0.5 rounded-full pill-indigo font-bold">
                 AK 靈魂星：{jaiminiAudit.atmakaraka.planetZh} {jaiminiAudit.atmakaraka.siderealDegreeInSign}°
               </span>
             </div>
@@ -395,10 +395,10 @@ export function AstroPatternsAndProfectionCard({
                 <div key={k.role.code} className="surface-elevated rounded-lg p-2.5 border border-[var(--border-subtle)] space-y-0.5">
                   <div className="flex items-center justify-between">
                     <span className="font-mono font-bold tone-gold">{k.role.code}</span>
-                    <span className="text-[11px] font-mono text-[var(--text-muted)]">{k.siderealDegreeInSign}°</span>
+                    <span className="text-[11.5px] font-mono text-[var(--text-muted)]">{k.siderealDegreeInSign}°</span>
                   </div>
                   <div className="font-bold text-[var(--text-main)]">{k.planetZh}</div>
-                  <div className="text-[11px] text-[var(--text-muted)] truncate">{k.role.nameZh.split("（")[0]}</div>
+                  <div className="text-[11.5px] text-[var(--text-muted)] truncate">{k.role.nameZh.split("（")[0]}</div>
                 </div>
               ))}
             </div>

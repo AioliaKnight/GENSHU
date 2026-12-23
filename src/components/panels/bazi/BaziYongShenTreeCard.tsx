@@ -37,7 +37,7 @@ export function BaziYongShenTreeCard({
             依古籍優先序逐階裁決：先驗從格，再審寒暖調候，續定扶抑中和，終以格局與病藥通關收斂，杜絕口徑打架。
           </p>
         </div>
-        <span className="text-[11px] px-3 py-1 rounded-full pill-gold font-bold whitespace-nowrap">
+        <span className="text-[11.5px] px-3 py-1 rounded-full pill-gold font-bold whitespace-nowrap">
           {tree.finalFormula}
         </span>
       </div>
@@ -71,7 +71,7 @@ export function BaziYongShenTreeCard({
                 {step.classicSource}
               </div>
             </div>
-            <div className="text-[11px] font-semibold text-[var(--text-main)]/95 leading-relaxed pt-1 border-t border-[var(--border-subtle)]/60">
+            <div className="text-[11.5px] font-semibold text-[var(--text-main)]/95 leading-relaxed pt-1 border-t border-[var(--border-subtle)]/60">
               {step.verdict}
             </div>
             <p className="text-xs text-[var(--text-muted)] leading-relaxed">
@@ -106,7 +106,7 @@ export function BaziYongShenTreeCard({
           {tree.lifestyle.mythBuster}
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-[11px]">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-[11.5px]">
           <div className="surface-card rounded-lg p-2.5 space-y-1 border border-[var(--border-subtle)]/70">
             <div className="font-bold tone-gold flex items-center gap-1">
               <Compass className="w-3.5 h-3.5" />

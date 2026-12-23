@@ -117,7 +117,7 @@ export function ActiveInferenceCompassCard({
             時機拆解：外在環境風向 vs. 自身行動槓桿
           </div>
           <span
-            className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
+            className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11.5px] font-semibold"
             style={{
               backgroundColor: compass.causalDecomposition.placeboPassed
                 ? "rgba(60, 110, 103, 0.12)"
@@ -138,13 +138,13 @@ export function ActiveInferenceCompassCard({
 
         <div className="grid grid-cols-2 gap-3 text-xs">
           <div className="rounded-xl bg-[var(--bg-reading-well)] px-3 py-2.5">
-            <div className="text-[11px] text-[var(--text-muted)]">今年大環境影響</div>
+            <div className="text-[11.5px] text-[var(--text-muted)]">今年大環境影響</div>
             <div className="font-mono text-lg font-bold text-[var(--text-main)]">
               {compass.causalDecomposition.environmentTailwindPct}%
             </div>
           </div>
           <div className="rounded-xl bg-[var(--accent-brand)]/8 px-3 py-2.5">
-            <div className="text-[11px] text-[var(--accent-brand)]">自身策略槓桿（Treatment）</div>
+            <div className="text-[11.5px] text-[var(--accent-brand)]">自身策略槓桿（Treatment）</div>
             <div className="font-mono text-lg font-bold text-[var(--accent-brand)]">
               {compass.causalDecomposition.personalLeveragePct}%
             </div>
@@ -154,7 +154,7 @@ export function ActiveInferenceCompassCard({
         <p className="text-xs text-[var(--text-main)] leading-relaxed">
           {compass.causalDecomposition.honestVerdict}
         </p>
-        <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">
+        <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
           <strong>翻轉臨界點：</strong>
           {compass.causalDecomposition.flipThresholdNote}
         </p>
@@ -175,7 +175,7 @@ export function ActiveInferenceCompassCard({
             {compass.provenanceTags.map((tag) => (
               <div
                 key={tag.code}
-                className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-3 space-y-1 text-[11px]"
+                className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-3 space-y-1 text-[11.5px]"
               >
                 <div className="flex items-center justify-between gap-1">
                   <span className="font-mono font-bold text-[var(--accent-brand)]">{tag.code}</span>

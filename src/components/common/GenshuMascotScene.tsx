@@ -585,7 +585,7 @@ export function MascotTrioGalleryModal({
                 玄樞書房三靈獸・動態場景圖鑑
               </h2>
             </div>
-            <p className="text-[11px] text-[var(--text-muted)] mt-0.5">
+            <p className="text-[11.5px] text-[var(--text-muted)] mt-0.5">
               點擊任一場景中的靈獸即可觸發互動回饋與專屬宋版伴讀短語
             </p>
           </div>

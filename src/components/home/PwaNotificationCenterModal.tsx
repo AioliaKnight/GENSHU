@@ -348,7 +348,7 @@ export function PwaNotificationCenterModal({
       {/* 2. Live OS Lock-Screen Notification Preview */}
       <div className="space-y-1.5">
         <div className="flex items-center justify-between px-0.5">
-          <span className="text-[11px] font-serif-editorial font-bold tracking-[0.06em] text-[var(--text-secondary)]">
+          <span className="text-[11.5px] font-serif-editorial font-bold tracking-[0.06em] text-[var(--text-secondary)]">
             今日通知樣式預覽
           </span>
           <span className="text-xs font-mono text-[var(--text-muted)]">
@@ -379,7 +379,7 @@ export function PwaNotificationCenterModal({
 
       {/* 3. Multi-Channel Topic Subscriptions */}
       <div className="space-y-2">
-        <div className="text-[11px] font-serif-editorial font-bold tracking-[0.06em] text-[var(--text-secondary)] px-0.5">
+        <div className="text-[11.5px] font-serif-editorial font-bold tracking-[0.06em] text-[var(--text-secondary)] px-0.5">
           通知內容頻道（結合 APP 首頁功能）
         </div>
         <div className="space-y-2">
@@ -412,7 +412,7 @@ export function PwaNotificationCenterModal({
                         {item.badge}
                       </span>
                     </div>
-                    <p className="text-[11px] text-[var(--text-muted)] leading-snug">
+                    <p className="text-[11.5px] text-[var(--text-muted)] leading-snug">
                       {item.desc}
                     </p>
                   </div>
@@ -448,7 +448,7 @@ export function PwaNotificationCenterModal({
                 key={preset}
                 type="button"
                 onClick={() => handleMorningTimeChange(preset)}
-                className={`px-2 py-1 rounded-lg text-[11px] font-mono font-semibold border cursor-pointer transition-colors ${
+                className={`px-2 py-1 rounded-lg text-[11.5px] font-mono font-semibold border cursor-pointer transition-colors ${
                   (settings.morningTime || "08:00") === preset
                     ? "bg-[var(--accent-brand-bg)] border-[var(--accent-brand)] tone-brand"
                     : "surface-card border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -462,7 +462,7 @@ export function PwaNotificationCenterModal({
               aria-label="自訂晨報時間"
               value={settings.morningTime || "08:00"}
               onChange={(e) => handleMorningTimeChange(e.target.value)}
-              className="rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card)] px-2 py-0.5 text-[11px] font-mono text-[var(--text-main)]"
+              className="rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card)] px-2 py-0.5 text-[11.5px] font-mono text-[var(--text-main)]"
             />
           </div>
         </div>
@@ -480,7 +480,7 @@ export function PwaNotificationCenterModal({
                 key={preset}
                 type="button"
                 onClick={() => handleEveningTimeChange(preset)}
-                className={`px-2 py-1 rounded-lg text-[11px] font-mono font-semibold border cursor-pointer transition-colors ${
+                className={`px-2 py-1 rounded-lg text-[11.5px] font-mono font-semibold border cursor-pointer transition-colors ${
                   settings.reminderTime === preset
                     ? "bg-[var(--accent-brand-bg)] border-[var(--accent-brand)] tone-brand"
                     : "surface-card border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -494,7 +494,7 @@ export function PwaNotificationCenterModal({
               aria-label="自訂晚間時間"
               value={settings.reminderTime}
               onChange={(e) => handleEveningTimeChange(e.target.value)}
-              className="rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card)] px-2 py-0.5 text-[11px] font-mono text-[var(--text-main)]"
+              className="rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card)] px-2 py-0.5 text-[11.5px] font-mono text-[var(--text-main)]"
             />
           </div>
         </div>
@@ -513,7 +513,7 @@ export function PwaNotificationCenterModal({
       )}
 
       <div className="flex flex-wrap items-center justify-between gap-2.5 pt-2 border-t border-[var(--border-subtle)]">
-        <p className="text-[11px] text-[var(--text-muted)] max-w-[280px] leading-snug">
+        <p className="text-[11.5px] text-[var(--text-muted)] max-w-[280px] leading-snug">
           {isAndroid
             ? "Android 若未跳出通知橫幅，請確認「系統設定 → 應用程式通知」與 Chrome 網站通知皆已允許，並關閉省電限制。"
             : "iPhone 請於 Safari 點「分享 → 加入主畫面」後開啟 APP 接收推播。"}

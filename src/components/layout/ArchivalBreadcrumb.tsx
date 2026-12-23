@@ -131,7 +131,7 @@ export function ArchivalBreadcrumb({
                 : "text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card-elevated)]"
             }`}
           >
-            <span className="font-display-latin text-[11px] font-bold tracking-[0.06em] tone-gold">
+            <span className="font-display-latin text-[11.5px] font-bold tracking-[0.06em] tone-gold">
               {activeGroup.code}
             </span>
             <span className="font-medium max-w-[112px] sm:max-w-none truncate">
@@ -167,7 +167,7 @@ export function ArchivalBreadcrumb({
                   >
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5 text-xs font-bold">
-                        <span className="font-display-latin text-[11px] font-bold tracking-[0.08em] tone-gold">
+                        <span className="font-display-latin text-[11.5px] font-bold tracking-[0.08em] tone-gold">
                           {grp.code}
                         </span>
                         <span className={isCurrentGroup ? "tone-brand" : "text-[var(--text-main)]"}>
@@ -275,7 +275,7 @@ export function ArchivalBreadcrumb({
             onClick={() => prevTab && handleSelectTab(prevTab.key)}
             aria-label={prevTab ? `上一卷：${prevTab.label}` : "已是第一卷"}
             title={prevTab ? `上一卷：${prevTab.label}` : "已是第一卷"}
-            className="h-7 px-1.5 rounded-md hover:bg-[var(--bg-card-elevated)] inline-flex items-center gap-0.5 text-[11px] text-[var(--text-secondary)] hover:text-[var(--text-main)] disabled:opacity-30 disabled:pointer-events-none cursor-pointer touch-manipulation btn-tactile"
+            className="h-7 px-1.5 rounded-md hover:bg-[var(--bg-card-elevated)] inline-flex items-center gap-0.5 text-[11.5px] text-[var(--text-secondary)] hover:text-[var(--text-main)] disabled:opacity-30 disabled:pointer-events-none cursor-pointer touch-manipulation btn-tactile"
           >
             <ChevronLeft className="w-3.5 h-3.5 shrink-0" />
             <span className="hidden xl:inline max-w-[56px] truncate">{prevTab?.shortLabel || ""}</span>
@@ -292,7 +292,7 @@ export function ArchivalBreadcrumb({
             onClick={() => nextTab && handleSelectTab(nextTab.key)}
             aria-label={nextTab ? `下一卷：${nextTab.label}` : "已是最後一卷"}
             title={nextTab ? `下一卷：${nextTab.label}` : "已是最後一卷"}
-            className="h-7 px-1.5 rounded-md hover:bg-[var(--bg-card-elevated)] inline-flex items-center gap-0.5 text-[11px] text-[var(--text-secondary)] hover:text-[var(--text-main)] disabled:opacity-30 disabled:pointer-events-none cursor-pointer touch-manipulation btn-tactile"
+            className="h-7 px-1.5 rounded-md hover:bg-[var(--bg-card-elevated)] inline-flex items-center gap-0.5 text-[11.5px] text-[var(--text-secondary)] hover:text-[var(--text-main)] disabled:opacity-30 disabled:pointer-events-none cursor-pointer touch-manipulation btn-tactile"
           >
             <span className="hidden xl:inline max-w-[56px] truncate">{nextTab?.shortLabel || ""}</span>
             <ChevronRight className="w-3.5 h-3.5 shrink-0" />

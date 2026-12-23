@@ -126,7 +126,7 @@ export function BirthProfileFormSteps({
       <section className="studio-step-card rounded-2xl p-3.5 sm:p-4 space-y-3">
         <div className="flex items-center justify-between gap-2 flex-wrap">
           <div className="flex items-center gap-2">
-            <span className="w-6 h-6 rounded-lg pill-gold font-mono text-[11px] font-bold leading-none flex items-center justify-center shrink-0">
+            <span className="w-6 h-6 rounded-lg pill-gold font-mono text-[11.5px] font-bold leading-none flex items-center justify-center shrink-0">
               01
             </span>
             <h4 className="text-xs sm:text-[13px] font-bold flex items-center gap-1.5">
@@ -144,7 +144,7 @@ export function BirthProfileFormSteps({
 
         <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
           <div className="sm:col-span-7 space-y-1">
-            <label className="text-[11px] font-semibold text-[var(--text-muted)] flex items-center justify-between">
+            <label className="text-[11.5px] font-semibold text-[var(--text-muted)] flex items-center justify-between">
               <span>姓名 / 常用本名</span>
               <span className="text-[11.5px]">連動五格姓名學</span>
             </label>
@@ -158,7 +158,7 @@ export function BirthProfileFormSteps({
           </div>
 
           <div className="sm:col-span-5 space-y-1">
-            <label className="text-[11px] font-semibold text-[var(--text-muted)] block">
+            <label className="text-[11.5px] font-semibold text-[var(--text-muted)] block">
               性別（決定大運順逆）
             </label>
             <div className="grid grid-cols-2 gap-1.5 p-1 rounded-xl segmented-track">
@@ -193,7 +193,7 @@ export function BirthProfileFormSteps({
             type="button"
             onClick={() => setShowOptionalIdentity((v) => !v)}
             aria-expanded={showOptionalIdentity}
-            className="w-full flex items-center justify-between gap-2 py-1 text-[11px] font-semibold text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer transition-colors"
+            className="w-full flex items-center justify-between gap-2 py-1 text-[11.5px] font-semibold text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer transition-colors"
           >
             <span className="flex items-center gap-1.5 flex-wrap">
               <span>進階選項（關係標籤、曾用名／英文名、備註）</span>
@@ -209,7 +209,7 @@ export function BirthProfileFormSteps({
 
           {showOptionalIdentity && (
             <div className="pt-2.5 space-y-2.5 animate-modal-fade">
-              <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+              <div className="flex flex-wrap items-center gap-1.5 text-[11.5px]">
                 <span className="text-[var(--text-muted)] font-semibold mr-0.5">關係標籤：</span>
                 {PROFILE_CATEGORY_TAGS.map((tag) => {
                   const active = (state.profileTag || "本人") === tag;
@@ -266,7 +266,7 @@ export function BirthProfileFormSteps({
       <section className="studio-step-card rounded-2xl p-3.5 sm:p-4 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <span className="w-6 h-6 rounded-lg pill-gold font-mono text-[11px] font-bold leading-none flex items-center justify-center shrink-0">
+            <span className="w-6 h-6 rounded-lg pill-gold font-mono text-[11.5px] font-bold leading-none flex items-center justify-center shrink-0">
               02
             </span>
             <h4 className="text-xs sm:text-[13px] font-bold flex items-center gap-1.5">
@@ -392,7 +392,7 @@ export function BirthProfileFormSteps({
               type="button"
               onClick={() => setShowDateDropdowns((v) => !v)}
               aria-expanded={showDateDropdowns || state.calendarType === "lunar"}
-              className={`h-8 px-2 rounded-lg border text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer transition-colors shrink-0 ${
+              className={`h-8 px-2 rounded-lg border text-[11.5px] font-semibold inline-flex items-center gap-1 cursor-pointer transition-colors shrink-0 ${
                 showDateDropdowns || state.calendarType === "lunar"
                   ? "pill-brand border-[var(--accent-brand)]/40"
                   : "surface-card border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -409,7 +409,7 @@ export function BirthProfileFormSteps({
           </div>
 
           {manualDateError ? (
-            <p className="text-[11px] tone-cinnabar font-medium px-0.5">{manualDateError}</p>
+            <p className="text-[11.5px] tone-cinnabar font-medium px-0.5">{manualDateError}</p>
           ) : (
             <p className="text-xs text-[var(--text-muted)] px-0.5">
               同欄支援鍵盤直打（如 <span className="font-mono">19920818</span>、<span className="font-mono">民81/8/18</span>）或點右側日曆／細選挑日。
@@ -477,7 +477,7 @@ export function BirthProfileFormSteps({
           )}
 
           {/* Decade Quick Jump Chips */}
-          <div className="flex flex-wrap items-center gap-1.5 pt-0.5 text-[11px]">
+          <div className="flex flex-wrap items-center gap-1.5 pt-0.5 text-[11.5px]">
             <span className="text-[var(--text-muted)] shrink-0 font-semibold">年代快跳：</span>
             {[1965, 1975, 1985, 1990, 1995, 2000, 2005].map((y) => (
               <button
@@ -501,7 +501,7 @@ export function BirthProfileFormSteps({
       <section className="studio-step-card rounded-2xl p-3.5 sm:p-4 space-y-3.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <span className="w-6 h-6 rounded-lg pill-gold font-mono text-[11px] font-bold leading-none flex items-center justify-center shrink-0">
+            <span className="w-6 h-6 rounded-lg pill-gold font-mono text-[11.5px] font-bold leading-none flex items-center justify-center shrink-0">
               03
             </span>
             <h4 className="text-xs sm:text-[13px] font-bold flex items-center gap-1.5">
@@ -629,7 +629,7 @@ export function BirthProfileFormSteps({
                     type="button"
                     onClick={() => setShowTimeDropdowns((v) => !v)}
                     aria-expanded={showTimeDropdowns}
-                    className={`h-8 px-2 rounded-lg border text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer transition-colors shrink-0 ${
+                    className={`h-8 px-2 rounded-lg border text-[11.5px] font-semibold inline-flex items-center gap-1 cursor-pointer transition-colors shrink-0 ${
                       showTimeDropdowns
                         ? "pill-brand border-[var(--accent-brand)]/40"
                         : "surface-card border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -645,7 +645,7 @@ export function BirthProfileFormSteps({
                   </button>
                 </div>
                 {manualTimeError && (
-                  <p className="text-[11px] tone-cinnabar font-medium px-0.5">{manualTimeError}</p>
+                  <p className="text-[11.5px] tone-cinnabar font-medium px-0.5">{manualTimeError}</p>
                 )}
               </div>
 
@@ -714,7 +714,7 @@ export function BirthProfileFormSteps({
         {/* Birth City with 1-Tap Hot Cities + Full 42-City Selector */}
         <div className="pt-2 border-t border-[var(--border-subtle)]/70 space-y-2">
           <div className="flex items-center justify-between gap-2 flex-wrap">
-            <label className="text-[11px] font-semibold text-[var(--text-muted)] flex items-center gap-1">
+            <label className="text-[11.5px] font-semibold text-[var(--text-muted)] flex items-center gap-1">
               <MapPin className="w-3.5 h-3.5 tone-gold" />
               出生地（自動校準經度真太陽時與歷史夏令時）
             </label>
@@ -723,7 +723,7 @@ export function BirthProfileFormSteps({
             </span>
           </div>
 
-          <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+          <div className="flex flex-wrap items-center gap-1.5 text-[11.5px]">
             {hotCityItems.map((hc) => (
               <button
                 key={hc.label}
@@ -774,7 +774,7 @@ export function BirthProfileFormSteps({
       <section className="studio-step-card rounded-2xl p-3.5 sm:p-4 space-y-2.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <span className="w-6 h-6 rounded-lg pill-gold font-mono text-[11px] font-bold leading-none flex items-center justify-center shrink-0">
+            <span className="w-6 h-6 rounded-lg pill-gold font-mono text-[11.5px] font-bold leading-none flex items-center justify-center shrink-0">
               04
             </span>
             <div>
@@ -794,7 +794,7 @@ export function BirthProfileFormSteps({
             <button
               type="button"
               onClick={() => onChange({ targetYear: currentYearNow })}
-              className="px-2.5 py-1 rounded-lg surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] text-[11px] font-semibold tone-brand inline-flex items-center gap-1 cursor-pointer"
+              className="px-2.5 py-1 rounded-lg surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] text-[11.5px] font-semibold tone-brand inline-flex items-center gap-1 cursor-pointer"
             >
               <RotateCcw className="w-3 h-3" />
               <span>回到今年</span>
@@ -803,7 +803,7 @@ export function BirthProfileFormSteps({
         </div>
 
         <div className="flex items-center justify-between gap-2 flex-wrap">
-          <div className="flex items-center gap-1.5 flex-wrap text-[11px]">
+          <div className="flex items-center gap-1.5 flex-wrap text-[11.5px]">
             {[
               { yr: currentYearNow - 1, tag: "去年" },
               { yr: currentYearNow, tag: "今年" },

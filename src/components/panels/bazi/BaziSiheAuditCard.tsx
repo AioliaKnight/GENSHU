@@ -65,7 +65,7 @@ export function BaziSiheAuditCard({ sihe }: BaziSiheAuditCardProps) {
               <span className="text-xs font-bold text-[var(--text-main)]">
                 0{idx + 1}. {f.label}
               </span>
-              <span className="text-[11px] font-semibold tone-jade">
+              <span className="text-[11.5px] font-semibold tone-jade">
                 偏向：{f.favored.join("・")}
               </span>
             </div>

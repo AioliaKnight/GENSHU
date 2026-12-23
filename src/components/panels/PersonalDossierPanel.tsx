@@ -466,10 +466,10 @@ export function PersonalDossierPanel({
       {/* 2. Six Comprehensive Personal Life Topics (Personality / Career / Wealth / Love / Health / Social) */}
       <section className="space-y-3.5" aria-label="六大人生專論分類">
         <div className="flex items-center justify-between gap-2 px-0.5">
-          <span className="text-[11px] font-bold tracking-wider uppercase text-[var(--text-muted)]">
+          <span className="text-[11.5px] font-bold tracking-wider uppercase text-[var(--text-muted)]">
             六大人生專論・點選任一領域切換詳解
           </span>
-          <span className="text-[11px] font-mono tabular-nums text-[var(--text-muted)]">
+          <span className="text-[11.5px] font-mono tabular-nums text-[var(--text-muted)]">
             {Math.max(1, prof.topics.findIndex((t) => t.key === activeTopicKey) + 1)} / {prof.topics.length}
           </span>
         </div>
@@ -631,7 +631,7 @@ export function PersonalDossierPanel({
               );
             })}
           </div>
-          <span className="text-[11px] text-[var(--text-muted)]">
+          <span className="text-[11.5px] text-[var(--text-muted)]">
             點選分頁快速切換年度行動紅綠燈、旺守流月節點與人生八步大運
           </span>
         </div>
@@ -653,7 +653,7 @@ export function PersonalDossierPanel({
                     key={idx}
                     className="surface-card rounded-xl px-3.5 py-2.5 text-xs leading-relaxed flex items-start gap-2.5 border border-[var(--border-subtle)]"
                   >
-                    <span className="font-mono text-[11px] font-bold px-1.5 py-0.5 rounded-md pill-jade shrink-0">
+                    <span className="font-mono text-[11.5px] font-bold px-1.5 py-0.5 rounded-md pill-jade shrink-0">
                       0{idx + 1}
                     </span>
                     <span className="text-[var(--text-main)]/93">{item}</span>
@@ -676,7 +676,7 @@ export function PersonalDossierPanel({
                     key={idx}
                     className="surface-card rounded-xl px-3.5 py-2.5 text-xs leading-relaxed flex items-start gap-2.5 border border-[var(--border-subtle)]"
                   >
-                    <span className="font-mono text-[11px] font-bold px-1.5 py-0.5 rounded-md pill-cinnabar shrink-0">
+                    <span className="font-mono text-[11.5px] font-bold px-1.5 py-0.5 rounded-md pill-cinnabar shrink-0">
                       忌{idx + 1}
                     </span>
                     <span className="text-[var(--text-main)]/93">{item}</span>
@@ -696,7 +696,7 @@ export function PersonalDossierPanel({
                   <CalendarDays className="w-4 h-4 tone-cinnabar" />
                   {data.meta.targetYear} 年關鍵流月節點速覽（點選月份即開詳解彈窗）
                 </h3>
-                <p className="text-[11px] text-[var(--text-muted)] mt-0.5">
+                <p className="text-[11.5px] text-[var(--text-muted)] mt-0.5">
                   精選今年最強 3 個進攻月與最須防守的 3 個月份；完整 12 月柱狀圖請見「全盤總論」。
                 </p>
               </div>
@@ -704,7 +704,7 @@ export function PersonalDossierPanel({
                 <button
                   type="button"
                   onClick={() => onNavigate("overview")}
-                  className="text-[11px] px-3 py-1.5 rounded-xl surface-elevated font-bold tone-gold hover:border-[var(--border-strong)] inline-flex items-center gap-1 cursor-pointer"
+                  className="text-[11.5px] px-3 py-1.5 rounded-xl surface-elevated font-bold tone-gold hover:border-[var(--border-strong)] inline-flex items-center gap-1 cursor-pointer"
                 >
                   看 12 月完整脈動圖 <ArrowRight className="w-3 h-3" />
                 </button>
@@ -718,7 +718,7 @@ export function PersonalDossierPanel({
               return (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   <div className="surface-elevated rounded-xl p-3 space-y-2 border border-[var(--border-subtle)]">
-                    <div className="text-[11px] font-bold tone-jade">✦ 三大黃金衝刺月（提案・談薪・簽約優先）</div>
+                    <div className="text-[11.5px] font-bold tone-jade">✦ 三大黃金衝刺月（提案・談薪・簽約優先）</div>
                     <div className="grid grid-cols-3 gap-2">
                       {peakTop3.map(({ m, idx }) => (
                         <button
@@ -740,7 +740,7 @@ export function PersonalDossierPanel({
                   </div>
 
                   <div className="surface-elevated rounded-xl p-3 space-y-2 border border-[var(--border-subtle)]">
-                    <div className="text-[11px] font-bold tone-cinnabar flex items-center gap-1">
+                    <div className="text-[11.5px] font-bold tone-cinnabar flex items-center gap-1">
                       <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
                       三大風控守成月（嚴忌加槓桿與情緒異動）
                     </div>
@@ -834,7 +834,7 @@ export function PersonalDossierPanel({
                           {gd.rating} · {gd.score}
                         </span>
                       </div>
-                      <div className="flex items-center justify-between gap-1 text-[11px]">
+                      <div className="flex items-center justify-between gap-1 text-[11.5px]">
                         <span className="font-mono text-[var(--text-muted)]">
                           {gd.ageRange}（{gd.yearRange}）
                         </span>
@@ -853,11 +853,11 @@ export function PersonalDossierPanel({
                         />
                       </div>
                       {gd.themeTitle && (
-                        <div className="text-[11px] font-bold text-[var(--text-main)] leading-snug">
+                        <div className="text-[11.5px] font-bold text-[var(--text-main)] leading-snug">
                           {gd.themeTitle}
                         </div>
                       )}
-                      <p className="text-[11px] leading-relaxed text-[var(--text-muted)] line-clamp-2">
+                      <p className="text-[11.5px] leading-relaxed text-[var(--text-muted)] line-clamp-2">
                         {gd.focus}
                       </p>
                     </div>
@@ -905,7 +905,7 @@ export function PersonalDossierPanel({
                 <ChevronLeft className="w-3.5 h-3.5" />
                 上一月
               </button>
-              <span className="font-mono text-[11px] text-[var(--text-muted)]">
+              <span className="font-mono text-[11.5px] text-[var(--text-muted)]">
                 {modalMonthIdx + 1} / {prof.monthlyForecast.length}
               </span>
               <button
@@ -990,7 +990,7 @@ export function PersonalDossierPanel({
                 <ChevronLeft className="w-3.5 h-3.5" />
                 上一步大運
               </button>
-              <span className="font-mono text-[11px] text-[var(--text-muted)]">
+              <span className="font-mono text-[11.5px] text-[var(--text-muted)]">
                 第 {modalDecadeIdx + 1} 步 / 共 {prof.goldenDecades.length} 步大運
               </span>
               <button
@@ -1015,17 +1015,17 @@ export function PersonalDossierPanel({
               <div className="space-y-1.5 min-w-0">
                 <div className="flex items-center gap-1.5 flex-wrap">
                   {modalDecade.stageLabel && (
-                    <span className="text-[11px] px-2 py-0.5 rounded-full pill-indigo font-bold">
+                    <span className="text-[11.5px] px-2 py-0.5 rounded-full pill-indigo font-bold">
                       {modalDecade.stageLabel}
                     </span>
                   )}
                   {modalDecade.ganTenGod && modalDecade.zhiTenGod && (
-                    <span className="text-[11px] px-2 py-0.5 rounded-full pill-gold font-bold">
+                    <span className="text-[11.5px] px-2 py-0.5 rounded-full pill-gold font-bold">
                       天干{modalDecade.ganTenGod} × 地支{modalDecade.zhiTenGod}
                     </span>
                   )}
                   {modalDecade.natalTrigger && (
-                    <span className="text-[11px] px-2 py-0.5 rounded-full surface-card border border-[var(--border-subtle)] font-semibold tone-gold">
+                    <span className="text-[11.5px] px-2 py-0.5 rounded-full surface-card border border-[var(--border-subtle)] font-semibold tone-gold">
                       {modalDecade.natalTrigger}
                     </span>
                   )}
@@ -1149,7 +1149,7 @@ function TopicReadingCard({
 
       {/* Classical & Astronomical Basis Citations */}
       {showProSignals && topic.citations.length > 0 && (
-        <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+        <div className="flex flex-wrap items-center gap-1.5 text-[11.5px]">
           <span className="text-[var(--text-muted)] font-medium mr-0.5">原典依據</span>
           {topic.citations.slice(0, 3).map((c) => (
             <span key={c} className="px-2 py-0.5 rounded surface-elevated border border-[var(--border-subtle)] text-xs text-[var(--text-secondary)]">
@@ -1288,7 +1288,7 @@ function TopicReadingCard({
                   key={st.stage}
                   className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-1.5"
                 >
-                  <div className="flex items-center justify-between gap-2 text-[11px]">
+                  <div className="flex items-center justify-between gap-2 text-[11.5px]">
                     <span className="font-serif-editorial font-bold text-[12.5px] tone-brand">
                       {st.stage}
                     </span>
@@ -1322,11 +1322,11 @@ function TopicReadingCard({
                     情境 {i + 1}：{rc.scene}
                   </div>
                   <div className="rounded-lg bg-[var(--bg-card)] px-3 py-2 border-l-2 border-[var(--accent-cinnabar)] space-y-0.5">
-                    <div className="text-[11px] font-bold tone-cinnabar">常不小心落入的慣性</div>
+                    <div className="text-[11.5px] font-bold tone-cinnabar">常不小心落入的慣性</div>
                     <p className="leading-[1.7] text-[var(--text-secondary)]">{rc.commonTrap}</p>
                   </div>
                   <div className="rounded-lg bg-[var(--bg-card)] px-3 py-2 border-l-2 border-[var(--accent-jade)] space-y-0.5">
-                    <div className="text-[11px] font-bold tone-jade">更省力的轉念做法</div>
+                    <div className="text-[11.5px] font-bold tone-jade">更省力的轉念做法</div>
                     <p className="leading-[1.7] text-[var(--text-main)]/92">{rc.betterMove}</p>
                   </div>
                 </div>

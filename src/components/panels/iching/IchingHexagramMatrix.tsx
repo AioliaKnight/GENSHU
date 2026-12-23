@@ -65,7 +65,7 @@ export function IchingHexagramMatrix({
           <span className="truncate">
             {matrixOrder === "kingwen" ? "文王 64 卦" : "京房八宮"}
           </span>
-          <span className="text-[11px] font-sans font-normal text-[var(--text-muted)] shrink-0">
+          <span className="text-[11.5px] font-sans font-normal text-[var(--text-muted)] shrink-0">
             （{filteredHexagrams.length} 卦）
           </span>
         </span>
@@ -95,7 +95,7 @@ export function IchingHexagramMatrix({
       </div>
 
       {/* 1-Tap 8-Palace Quick Jump Grid (All 8 Palaces Always Visible — Zero Hidden Horizontal Scroll) */}
-      <div className="grid grid-cols-5 sm:grid-cols-9 lg:flex lg:flex-wrap items-center gap-1 text-[11px]">
+      <div className="grid grid-cols-5 sm:grid-cols-9 lg:flex lg:flex-wrap items-center gap-1 text-[11.5px]">
         <button
           type="button"
           onClick={() => setPalaceFilter("all")}

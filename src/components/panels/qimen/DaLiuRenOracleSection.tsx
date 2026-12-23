@@ -38,7 +38,7 @@ export function DaLiuRenOracleSection({ activeDate }: { activeDate: Date }) {
             <h3 className="font-serif-editorial font-bold text-base sm:text-lg text-[var(--text-main)]">
               大六壬即時起課・月將加時與三傳十二將
             </h3>
-            <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold ${tierPillClass}`}>
+            <span className={`px-2.5 py-0.5 rounded-full text-[11.5px] font-bold ${tierPillClass}`}>
               {oracle.overallTier}
             </span>
           </div>
@@ -74,7 +74,7 @@ export function DaLiuRenOracleSection({ activeDate }: { activeDate: Date }) {
               key={q}
               type="button"
               onClick={() => setQuestion(q)}
-              className={`min-h-[36px] px-3 py-1.5 rounded-lg text-[11px] font-medium cursor-pointer touch-manipulation btn-tactile transition-all border ${
+              className={`min-h-[36px] px-3 py-1.5 rounded-lg text-[11.5px] font-medium cursor-pointer touch-manipulation btn-tactile transition-all border ${
                 question === q
                   ? "pill-gold border-[var(--accent-gold)] font-bold"
                   : "surface-elevated border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -120,7 +120,7 @@ export function DaLiuRenOracleSection({ activeDate }: { activeDate: Date }) {
               className="rounded-xl p-3.5 surface-elevated border border-[var(--border-subtle)] space-y-2"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[11px] font-bold text-[var(--text-muted)]">{tr.stage}</span>
+                <span className="text-[11.5px] font-bold text-[var(--text-muted)]">{tr.stage}</span>
                 <span
                   className={`px-2 py-0.5 rounded text-[11.5px] font-bold ${
                     isGood ? "pill-jade" : isWarn ? "pill-cinnabar" : "pill-indigo"
@@ -137,10 +137,10 @@ export function DaLiuRenOracleSection({ activeDate }: { activeDate: Date }) {
                 <span className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
                   {tr.general.name}
                 </span>
-                <span className="text-[11px] text-[var(--text-muted)]">（{tr.general.element}）</span>
+                <span className="text-[11.5px] text-[var(--text-muted)]">（{tr.general.element}）</span>
               </div>
 
-              <div className="text-[11px] font-medium tone-indigo">{tr.general.domain}</div>
+              <div className="text-[11.5px] font-medium tone-indigo">{tr.general.domain}</div>
               <p className="text-[11.5px] leading-relaxed text-[var(--text-muted)]">
                 {tr.general.modernAdvice}
               </p>

@@ -44,7 +44,7 @@ export function AiChartExportCard({
           </p>
         </div>
 
-        <div className="grid grid-cols-3 sm:inline-flex rounded-xl p-1 surface-elevated border border-[var(--border-subtle)] text-[11px] w-full sm:w-auto gap-1">
+        <div className="grid grid-cols-3 sm:inline-flex rounded-xl p-1 surface-elevated border border-[var(--border-subtle)] text-[11.5px] w-full sm:w-auto gap-1">
           {(
             [
               ["all", "全體系"],
