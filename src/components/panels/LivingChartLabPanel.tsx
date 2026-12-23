@@ -17,6 +17,7 @@ import {
 import { LivingChart3DObservatoryHero } from "@/components/panels/living-chart/LivingChart3DObservatoryHero";
 import { Radar3DHologramCanvas, QuantumWave3DCanvas } from "@/components/panels/living-chart/LivingChart3DPrimitives";
 import { PureWhite3DForecastStage } from "@/components/panels/living-chart/PureWhite3DForecastStage";
+import { LivingOneRiverPrototype } from "@/components/panels/living-chart/LivingOneRiverPrototype";
 import { InteractiveCosmicField } from "@/components/common/InteractiveCosmicField";
 import { LivingChartPsychSuiteCard } from "@/components/panels/living-chart/LivingChartPsychSuiteCard";
 import { LivingChartRitualBar } from "@/components/panels/living-chart/LivingChartRitualBar";
@@ -832,6 +833,14 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
           </div>
 
           {radarSubView === "forecast" && (
+            <div className="space-y-4">
+            <LivingOneRiverPrototype
+              analysis={analysis}
+              living={living}
+              cosinor={cosinor}
+              todayPulseDone={todayPulseDone}
+              onLightStar={() => handleSelectTab("pulse")}
+            />
             <PureWhite3DForecastStage
               analysis={analysis}
               living={living}
@@ -839,6 +848,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
               onCalibrated={() => setHeroPulseSignal((n) => n + 1)}
               onNextStep={() => handleSelectTab("pulse")}
             />
+            </div>
           )}
 
           {radarSubView === "overview" && (

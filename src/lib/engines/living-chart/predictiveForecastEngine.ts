@@ -641,7 +641,26 @@ export function compute30DayHazardTimeline(params: {
   return { timeline, calibration };
 }
 
+const bundleCache = new WeakMap<object, { key: string; bundle: PredictiveForecastBundle }>();
+
 export function buildPredictiveForecastBundle(params: {
+  analysis: UnifiedAnalysisResponse;
+  living: BayesianLivingChartResult;
+  cosinor: CosinorRhythmResult;
+  verifications: StoredVerificationMap;
+  baseDate?: Date;
+}): PredictiveForecastBundle {
+  // 同日同輸入快取：一屏原型與預測舞台共用，避免 365 天校準重算兩次
+  const dayKey = (params.baseDate ?? new Date()).toDateString();
+  const key = `${dayKey}|${JSON.stringify(params.verifications)}|${JSON.stringify(params.living.posteriorVector)}|${params.cosinor.status}`;
+  const hit = bundleCache.get(params.analysis);
+  if (hit && hit.key === key) return hit.bundle;
+  const bundle = buildPredictiveForecastBundleUncached(params);
+  bundleCache.set(params.analysis, { key, bundle });
+  return bundle;
+}
+
+function buildPredictiveForecastBundleUncached(params: {
   analysis: UnifiedAnalysisResponse;
   living: BayesianLivingChartResult;
   cosinor: CosinorRhythmResult;

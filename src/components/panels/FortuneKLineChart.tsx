@@ -62,7 +62,7 @@ export function FortuneKLineChart({
 
   const width = 920;
   const height = 310;
-  const padL = 42;
+  const padL = 52;
   const padR = 16;
   const padT = 22;
   const padB = 34;
@@ -171,7 +171,7 @@ export function FortuneKLineChart({
                     strokeOpacity={0.12}
                     strokeDasharray="4 4"
                   />
-                  <text x={padL - 8} y={yScale(v) + 4} textAnchor="end" fontSize="10" fill="currentColor" opacity={0.55}>
+                  <text x={padL - 8} y={yScale(v) + 4} textAnchor="end" fontSize="16" fill="currentColor" opacity={0.55}>
                     {v}
                   </text>
                 </g>
@@ -225,7 +225,7 @@ export function FortuneKLineChart({
                         x={cx}
                         y={height - 10}
                         textAnchor="middle"
-                        fontSize="10"
+                        fontSize="16"
                         fontWeight={isTarget ? "bold" : "normal"}
                         fill={isTarget ? "var(--accent-cinnabar)" : "currentColor"}
                         opacity={isTarget ? 1 : 0.72}
