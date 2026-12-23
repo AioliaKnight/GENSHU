@@ -429,6 +429,9 @@ td {
 .header-gallery {
   position: sticky;
   box-shadow: none;
+  transform: translateZ(0);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
 }
 .header-brand-hairline {
   height: 2px;
@@ -445,6 +448,9 @@ td {
 }
 
 /* Mobile Archival Profile Ribbon & Luxury Bottom Dock */
+/* iOS Safari: fixed/sticky + backdrop-blur repaints lag the dynamic toolbar,
+   so the dock/header drift or vanish mid-scroll. Grounds were already 92%
+   opaque (blur near-invisible); solid grounds + pinned layer instead. */
 .mobile-dossier-ribbon {
   position: relative;
   overflow: hidden;
@@ -474,16 +480,15 @@ td {
 }
 
 .mobile-dock-glass {
-  background-color: color-mix(in srgb, var(--bg-card) 92%, transparent);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  background-color: var(--bg-card);
+  transform: translateZ(0);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
   border: 1px solid color-mix(in srgb, var(--accent-gold) 34%, var(--border-subtle));
   box-shadow: 0 10px 28px -14px rgba(20, 18, 15, 0.28), 0 1px 0 color-mix(in srgb, var(--bg-card) 70%, transparent) inset;
 }
 .theme-ink .mobile-dock-glass {
-  background-color: color-mix(in srgb, var(--bg-card) 92%, transparent);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  background-color: var(--bg-card);
   border: 1px solid color-mix(in srgb, var(--accent-brand) 36%, var(--border-subtle));
   box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.72), 0 1px 0 color-mix(in srgb, var(--accent-brand) 14%, transparent) inset;
 }
@@ -3529,11 +3534,21 @@ html.theme-ink .mascot-scene-yang { visibility: hidden; }
 /* View Transitions: page continuity, at most one named element (hero wordmark).
    Unsupported browsers simply navigate without animation. */
 @view-transition { navigation: auto; }
-::view-transition-old(root) { animation: modal-fade-only var(--dur-page-exit) var(--ease-exit) reverse both; }
-::view-transition-new(root) { animation: modal-fade-only var(--dur-page) var(--ease-out-ui) both; }
+/* No root crossfade: the fixed dock/header live in the root snapshot, so
+   fading root makes the navigation vanish on every page change (iOS Safari).
+   Continuity is carried by the single named wordmark only. */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
   /* Movement becomes a short fade; feedback itself stays. */
   .animate-scroll-reveal, .animate-tab-enter { animation: modal-fade-only var(--dur-menu-exit) ease both; }
   .btn-tactile:active:not(:disabled) { transform: none; opacity: 0.82; }
+}
+
+/* While the iOS keyboard is open a fixed bottom dock floats mid-screen;
+   hide it until typing ends instead of letting it drift. */
+@media (max-width: 767px) {
+  body:has(input:focus, textarea:focus, select:focus) .mobile-dock-nav {
+    visibility: hidden;
+  }
 }

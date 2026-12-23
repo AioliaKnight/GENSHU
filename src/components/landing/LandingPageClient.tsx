@@ -1008,7 +1008,7 @@ export function LandingPageClient() {
       {showMobileDock &&
         portalTarget &&
         createPortal(
-          <div className="md:hidden fixed inset-x-3 bottom-[calc(0.65rem+env(safe-area-inset-bottom))] z-40 px-2.5 py-2 rounded-2xl mobile-dock-glass no-print select-none">
+          <div className="md:hidden fixed inset-x-3 bottom-[calc(0.65rem+env(safe-area-inset-bottom))] z-40 px-2.5 py-2 rounded-2xl mobile-dock-glass mobile-dock-nav no-print select-none">
             <div className="flex items-center gap-2 max-w-md mx-auto">
               <Link
                 href={hasSavedProfile ? "/overview" : "/onboarding"}

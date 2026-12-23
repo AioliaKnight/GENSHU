@@ -152,7 +152,7 @@ export default async function TarotCardEncyclopediaPage({
       />
 
       {/* Sticky Top Return Bar */}
-      <header className="sticky top-0 z-30 border-b border-[var(--border-subtle)] bg-[var(--bg-page)]/92 backdrop-blur-md">
+      <header className="sticky top-0 z-30 border-b border-[var(--border-subtle)] bg-[var(--bg-page)]">
         <div className="max-w-4xl mx-auto h-14 px-4 sm:px-6 flex items-center justify-between gap-3">
           <Link
             href="/tarot-app?tab=atlas"

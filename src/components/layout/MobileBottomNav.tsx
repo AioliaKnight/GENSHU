@@ -738,7 +738,7 @@ export function MobileBottomNav({
       {/* Bespoke 5-Column Song Archival Bottom Dock — ALL 5 Slots Open Sub-Navigation Drawers */}
       <nav
         aria-label="手機底部導覽列"
-        className="md:hidden fixed left-[max(0.625rem,env(safe-area-inset-left))] right-[max(0.625rem,env(safe-area-inset-right))] bottom-[calc(0.5rem+env(safe-area-inset-bottom))] z-40 rounded-2xl mobile-dock-glass no-print select-none"
+        className="md:hidden fixed left-[max(0.625rem,env(safe-area-inset-left))] right-[max(0.625rem,env(safe-area-inset-right))] bottom-[calc(0.5rem+env(safe-area-inset-bottom))] z-40 rounded-2xl mobile-dock-glass mobile-dock-nav no-print select-none"
       >
         <div className="grid grid-cols-5 gap-1 px-1.5 py-1">
           {/* 1st Slot: Unified APP Home (/home) across both APP & Standard Studio */}

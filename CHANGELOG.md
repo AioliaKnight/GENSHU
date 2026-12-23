@@ -2,6 +2,10 @@
 
 > Active recent releases (`v12.230`–latest). Older historical releases are preserved in [`docs/archive/CHANGELOG_ARCHIVE.md`](./docs/archive/CHANGELOG_ARCHIVE.md).
 
+## [12.332.0] - 2026-12-23
+### Fixed
+- **導航欄飄移消失（iOS Safari）**：底欄/頂欄原為 92% 不透明底＋backdrop-blur（底欄 blur 18px、頂欄 blur 24px），iOS 動態工具列捲動時模糊重繪落後，導航飄移或短暫消失；改不透明底去 blur 並釘住合成層（translateZ/backface），活盤子底欄與塔羅卡頁頂欄同修。切頁 view-transition root 不再淡出（固定導航在 root 快照內，淡出即消失，CIS §9.4 同步），只保留 HERO wordmark 同名連續性。鍵盤開啟時手機底欄隱藏，不再浮在畫面中間。引擎未動。
+
 ## [12.331.0] - 2026-12-23
 ### Changed
 - **首頁 HERO 話語溫暖化**：主句三獸聲線去訓話（玄小狐嘴硬心軟不說教）；節氣資訊全首頁只留 HERO 潑墨字一處（節氣名＋暖句帶天數，24 節氣暖句補齊），日期行只留日期、陪伴段刪節氣重複報幕。主張句不變，引擎未動。

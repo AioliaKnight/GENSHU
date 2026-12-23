@@ -665,7 +665,7 @@ export function LivingChartMobileBottomNav({
   return (
     <div
       data-mobile-subdock="true"
-      className="md:hidden fixed bottom-[calc(4.85rem+env(safe-area-inset-bottom))] left-[max(0.625rem,env(safe-area-inset-left))] right-[max(0.625rem,env(safe-area-inset-right))] z-30 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)]/92 backdrop-blur-xl px-1.5 py-1.5 shadow-[0_8px_24px_-14px_rgba(20,18,15,0.28)] select-none no-print"
+      className="md:hidden fixed bottom-[calc(4.85rem+env(safe-area-inset-bottom))] left-[max(0.625rem,env(safe-area-inset-left))] right-[max(0.625rem,env(safe-area-inset-right))] z-30 rounded-2xl mobile-dock-nav border border-[var(--border-strong)] bg-[var(--bg-card)] px-1.5 py-1.5 shadow-[0_8px_24px_-14px_rgba(20,18,15,0.28)] select-none no-print"
     >
       <div className="grid grid-cols-4 gap-1">
         {PRIMARY_TABS.map((tab) => {

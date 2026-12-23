@@ -210,8 +210,9 @@ GENSHU 是命理、心理、AI、生活四柱的安靜明鏡：不同流派並�
 
 ### 9.4 View Transitions
 
-跨頁連續性用 `@view-transition { navigation: auto; }`，root 交叉淡入淡出
-用 page token；同名元素至多一個（首頁 HERO 的 GENSHU wordmark，
+跨頁連續性用 `@view-transition { navigation: auto; }`；root 不淡入淡出
+（固定導航欄在 root 快照內，淡出即導航消失，iOS Safari 實測），
+同名元素至多一個（首頁 HERO 的 GENSHU wordmark，
 `view-transition-name: genshu-brand`），多個同時移動會爭奪注意。
 不支援的瀏覽器直接導航，不報錯。
 

@@ -97,7 +97,7 @@ export function SiteMasthead({
   return (
     <header
       data-scrolled={isScrolled ? "true" : undefined}
-      className={`header-gallery sticky top-0 ${zIndexClass} isolate pt-[env(safe-area-inset-top)] border-b border-[var(--border-subtle)]/85 bg-[var(--bg-page)]/92 backdrop-blur-xl select-none no-print`}
+      className={`header-gallery sticky top-0 ${zIndexClass} isolate pt-[env(safe-area-inset-top)] border-b border-[var(--border-subtle)]/85 bg-[var(--bg-page)] select-none no-print`}
     >
       <div data-logo-colorway={accentColorway} className={`${accentColorway ? "header-brand-hairline-adaptive" : "header-brand-hairline"} w-full`} aria-hidden="true" />
       <div
