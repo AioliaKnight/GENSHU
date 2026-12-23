@@ -2,6 +2,14 @@
 
 > Active recent releases (`v12.230`–latest). Older historical releases are preserved in [`docs/archive/CHANGELOG_ARCHIVE.md`](./docs/archive/CHANGELOG_ARCHIVE.md).
 
+## [12.331.0] - 2026-12-23
+### Changed
+- **首頁 HERO 話語溫暖化**：主句三獸聲線去訓話（玄小狐嘴硬心軟不說教）；節氣資訊全首頁只留 HERO 潑墨字一處（節氣名＋暖句帶天數，24 節氣暖句補齊），日期行只留日期、陪伴段刪節氣重複報幕。主張句不變，引擎未動。
+
+## [12.330.0] - 2026-12-23
+### Fixed
+- **tarot hydration 與 HERO 重繪**：每日牌日期鍵統一 Asia/Taipei 修 hydration #418；HERO k/l/m 重繪空白印面、雙小角不分叉。
+
 ## [12.329.0] - 2026-12-23
 ### Fixed
 - **CI Sync audit 真根因**：`npm run release` 更新 `src/lib/seoRoutes.ts` 的 `SITE_RELEASE_LASTMOD` 並據此生成文件，但推送批次漏帶 `seoRoutes.ts`，遠端文件日期與原始碼不一致而使 Sync audit 連續短失敗；本批補推 `seoRoutes.ts` 與同步文件對齊。引擎未動。

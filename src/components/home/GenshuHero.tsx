@@ -43,12 +43,32 @@ export const HERO_VARIANTS: HeroVariant[] = [
   { id: "m", src: "/hero/genshu-hero-m.svg", mood: "yin", layout: "left", tone: "dark", label: "雙獸月夜" },
 ];
 
+/** 節氣暖句：節氣資訊在首頁只出現這一處，具體生活感，不報幕不倒數訓話。 */
 const TERM_LINES: Record<string, string> = {
-  春分: "晝夜平分，把生活調回平衡。",
-  夏至: "日最長，夜裡好好睡。",
-  秋分: "你種下的，正在結果。",
-  冬至: "一陽初生，吃碗湯圓。",
-  小寒: "守住心裡的那點火。",
+  立春: "窗打開，讓春風先進來坐坐。",
+  雨水: "雨在替大地澆水，你也喝杯溫的。",
+  驚蟄: "沉睡的都醒了，你也伸個懶腰。",
+  春分: "晝夜平分，陪家人吃頓不趕時間的飯。",
+  清明: "想念的人，放在心裡好好惦記。",
+  穀雨: "雨下得剛好，種子在土裡安心睡。",
+  立夏: "天熱起來了，冰品留一口給身邊的人。",
+  小滿: "未滿剛剛好，留一點餘地給明天。",
+  芒種: "忙著播種的人，更要記得吃飯。",
+  夏至: "白天最長，傍晚陪誰散散步都好。",
+  小暑: "天漸熱，心先涼，慢慢回訊息。",
+  大暑: "最熱的日子，躲進陰涼裡喘口氣。",
+  立秋: "暑氣退場，給自己添件薄外套。",
+  處暑: "熱到盡頭了，辛苦的你先休息。",
+  白露: "清晨微涼，出門記得帶件外套。",
+  秋分: "你種下的正在結果，慢慢收就好。",
+  寒露: "天涼了，煮鍋熱湯分給在乎的人。",
+  霜降: "秋天最後一站，把心收回來取暖。",
+  立冬: "冬天來了，吃頓熱的，提早睡。",
+  小雪: "世界安靜下來，你也留個晚上給自己。",
+  大雪: "萬物收藏，不前進的日子也是功夫。",
+  冬至: "最長的夜過後，天會一天天亮起來。",
+  小寒: "天還冷著，湯先燉上，慢慢等春天。",
+  大寒: "冷到極致就是回暖，春天在門口了。",
 };
 
 function pickVariant(): HeroVariant {
@@ -73,23 +93,28 @@ function pickVariant(): HeroVariant {
 export function GenshuHero() {
   const [variant, setVariant] = useState<HeroVariant | null>(null);
   const [termName, setTermName] = useState<string>("");
+  const [termLine, setTermLine] = useState<string>("");
 
   useEffect(() => {
     setVariant(pickVariant());
-    // 潑墨節氣字只在節氣當日顯示；區間中顯示下個節氣倒數，與下方文案一致。
+    // 節氣資訊全首頁只出現這一處：潑墨大字放節氣名，暖句帶天數。
     const seasonal = resolveSeasonalGreeting(new Date());
-    setTermName(
-      seasonal && seasonal.daysUntil === 0 && seasonal.entry.kind === "solarTerm"
-        ? seasonal.entry.name
-        : seasonal?.nextName && seasonal.nextDays
-          ? `${seasonal.nextName}還有 ${seasonal.nextDays} 天`
-          : "",
-    );
+    if (seasonal && seasonal.daysUntil === 0) {
+      setTermName(seasonal.entry.name);
+      setTermLine(TERM_LINES[seasonal.entry.name] ?? seasonal.entry.lifeTip);
+    } else if (seasonal && seasonal.daysUntil > 0) {
+      setTermName(seasonal.entry.name);
+      const warm = TERM_LINES[seasonal.entry.name] ?? seasonal.entry.lifeTip;
+      setTermLine(`還有 ${seasonal.daysUntil} 天。${warm}`);
+    } else if (seasonal?.nextName && seasonal.nextDays) {
+      setTermName(seasonal.nextName);
+      const warm = TERM_LINES[seasonal.nextName] ?? "";
+      setTermLine(`還有 ${seasonal.nextDays} 天。${warm}`);
+    }
   }, []);
 
   const tone = variant?.tone ?? "light";
   const layout = variant?.layout ?? "top";
-  const termLine = termName ? TERM_LINES[termName] : undefined;
 
   return (
     <figure

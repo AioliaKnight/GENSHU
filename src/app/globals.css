@@ -3523,7 +3523,7 @@ html.theme-ink .mascot-scene-yang { visibility: hidden; }
   background: radial-gradient(ellipse at 38% 45%, color-mix(in srgb, var(--accent-brand) 34%, transparent), transparent 68%),
               radial-gradient(ellipse at 68% 60%, color-mix(in srgb, var(--text-main) 20%, transparent), transparent 62%);
   filter: blur(3px); transform: rotate(-2deg); }
-.genshu-hero-term-name { font-family: "LXGW WenKai TC Genshu", var(--font-serif, 'Noto Serif TC', serif); font-size: clamp(23px, 6vw, 30px); font-weight: 400; letter-spacing: .3em; filter: url("#genshu-ink-splash-soft"); }
+.genshu-hero-term-name { white-space: nowrap; flex-shrink: 0; font-family: "LXGW WenKai TC Genshu", var(--font-serif, 'Noto Serif TC', serif); font-size: clamp(23px, 6vw, 30px); font-weight: 400; letter-spacing: .3em; filter: url("#genshu-ink-splash-soft"); }
 .genshu-hero-term-line { font-size: 12.5px; letter-spacing: .12em; opacity: .92; }
 
 /* View Transitions: page continuity, at most one named element (hero wordmark).

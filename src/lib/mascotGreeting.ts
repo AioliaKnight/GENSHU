@@ -78,9 +78,9 @@ const GAN_LIFE_LINE: Record<string, string> = {
 /** 今日五行對應的生活照顧：穿衣、飲食、行程，具體可做。 */
 const ELEMENT_CARE: Record<FiveElement, string[]> = {
   木: ["出門走走，曬曬晨光，讓筋骨伸展開。", "今天適合把擱著的計畫往前推一格，木氣主生發。", "吃點青綠色的，眼睛也休息一下，別一直盯著螢幕。"],
-  火: ["少喝冰的，胃暖了，心就不慌。", "今天話可以多說一句，火氣幫你把心意送出去。", "傍晚散散步，把白天的熱氣散掉再回家。"],
+  火: ["喝點熱的暖暖胃，心也跟著安下來。", "今天話可以多說一句，火氣幫你把心意送出去。", "傍晚散散步，把白天的熱氣散掉再回家。"],
   土: ["吃一頓熱的、穩的，脾胃安了，人就安了。", "今天適合整理桌面和帳目，土氣主收納。", "事情一件一件來，急不得，穩穩的反而快。"],
-  金: ["把話說清楚、說簡短，今天金氣幫你斷捨離。", "深呼吸幾次，肺氣順了，腦子也清楚。", "該放下的小事今天放下，留力氣給重要的人。"],
+  金: ["心裡的話慢慢說清楚，身邊的人會聽懂。", "深呼吸幾次，肺氣順了，腦子也清楚。", "小事就讓它小小的，力氣留給重要的人。"],
   水: ["多喝溫水，早點休息，水氣養的是你的底氣。", "今天適合靜下來想事情，答案常在安靜裡浮出來。", "出門多穿一件，護好腰和腳踝，別讓寒氣鑽空子。"],
 };
 
@@ -117,20 +117,20 @@ const VOICE_OPENERS: Record<MascotId, Record<DaySlot, string[]>> = {
     night: ["還沒睡呀，我陪你坐一下，不催你。", "腦子停不下來的時候，數數我的雲紋。", "明天再想也不遲，先讓眼睛休息。"],
   },
   xuanhu: {
-    dawn: ["醒這麼早，心裡有事。", "天未亮，人先醒，說吧。", "清晨的腦子最清楚，別浪費在焦慮上。"],
-    morning: ["今天只抓一件最重要的事，其餘放行。", "出門前照照鏡子，精神先到位。", "話少一點，事做準一點。"],
-    noon: ["上午的帳，中午結清，下午輕裝。", "吃飯時別想工作，胃不是會議室。", "卡住的事，換個角度就通了。"],
-    afternoon: ["下午的疲勞是假的，站起來就醒了。", "回訊息前停三秒，省很多麻煩。", "今天的力氣，留兩成給家人。"],
-    evening: ["今天做得夠了，剩下的交給明天。", "回家路上想想，今天哪一刻最值得。", "夜裡不做重大決定，記住。"],
-    night: ["睡不著就別硬躺，起來喝杯溫水。", "心事寫下來，腦子就肯放人了。", "明天自有明天的解法。"],
+    dawn: ["醒這麼早，心裡裝著事吧。先喝口溫水，慢慢說。", "天還沒亮，我陪你坐一下，不急著想通。", "清晨腦子清楚，先留給自己，別先給焦慮。"],
+    morning: ["早餐先吃好，今天的事一件一件來，我陪你排。", "出門前照照鏡子，你今天的樣子很好。", "今天不用拚命證明什麼，穩穩走就很好。"],
+    noon: ["忙了一上午，先吃飯，事情下午再說。", "午餐慢慢吃，胃暖了，心就定下來。", "卡住的事先放旁邊，陪我歇十分鐘。"],
+    afternoon: ["下午累了就站起來走走，我等你回來。", "回訊息不急，先把呼吸放慢一點。", "今天的力氣，留一點給回家後的人。"],
+    evening: ["今天辛苦了，剩下的交給明天吧。", "回家路上慢一點，晚霞值得看一眼。", "夜裡不做大決定，先好好吃頓晚餐。"],
+    night: ["睡不著沒關係，我陪你把心事放下來。", "心事寫下來，腦子就肯休息了。", "明天的事明天再想，今晚先睡好。"],
   },
   shuhe: {
-    dawn: ["晨光初露，宜開卷，宜立志。", "我已銜來今日的星訊，慢慢看。", "露水未乾的日子，心也清亮。"],
-    morning: ["晨鐘已響，今日宜從容啟程。", "風從東邊來，是個好兆頭。", "先定心，再定行程。"],
-    noon: ["日正當中，宜小憩，宜養神。", "午間的茶，喝慢一點。", "陽氣最盛時，記得留一點陰涼給自己。"],
+    dawn: ["晨光初露，我銜來今日的星訊，陪你慢慢看。", "我已銜來今日的星訊，慢慢看。", "露水未乾的日子，心也清亮。"],
+    morning: ["晨光正好，今日從容出門就好。", "風從東邊來，是個好兆頭。", "先定心，再定行程。"],
+    noon: ["日頭正高，歇一歇，喝杯茶再走。", "午間的茶，喝慢一點。", "陽氣最盛時，記得留一點陰涼給自己。"],
     afternoon: ["日影西斜，事情也該收尾了。", "下午的風適合整理思緒。", "未完之事，寫下來，明日再續。"],
     evening: ["暮色四合，歸鳥入林，你也該回家了。", "晚霞好看，別只顧著低頭走路。", "一天將盡，感謝今日的自己。"],
-    night: ["月上中天，宜安眠，宜放下。", "星子都睡了，你也睡吧。", "夜裡的安靜，是給明天的禮物。"],
+    night: ["月亮都上來了，今晚早點睡吧。", "星子都睡了，你也睡吧。", "夜裡的安靜，是給明天的禮物。"],
   },
 };
 
@@ -149,11 +149,11 @@ const DAILY_SCENES: Record<MascotId, string[]> = {
   xuanhu: [
     "今天的難題，拆小了就不難。先做最小的那一步。",
     "別人怎麼看你，不重要；你怎麼過日子，才重要。",
-    "錢的事慢慢算，急著翻本的，通常先翻車。",
+    "錢的事慢慢算，日子穩穩過，比什麼都強。",
     "把承諾說小一點，把事情做完一點。",
-    "累的時候別做決定，餓的時候別吵架。",
+    "累了先休息，餓了先吃飯，話等心平了再說。",
     "你的好，不需要所有人懂，懂的人會留下。",
-    "慢不是輸，亂才是。穩住節奏。",
+    "慢一點沒關係，你的節奏本來就很好。",
     "今天不跟任何人比，只跟昨天的自己比。",
   ],
   shuhe: [
@@ -201,9 +201,7 @@ function personalLine(input: MascotGreetingInput, seed: number): string | null {
   else if (dmElement && CONTROLS[dmElement] === flow.element) relation = "i_control";
   else if (dmElement && dmElement === flow.element) relation = "same_element";
   if (relation) {
-    parts.push(`今天是${flow.ganZhi}日。${pickFlowRelationQuote(relation, mascotId, seed)}`);
-  } else if (dayMasterGan) {
-    parts.push(`今天是${flow.ganZhi}日，屬${flow.element}。`);
+    parts.push(pickFlowRelationQuote(relation, mascotId, seed));
   }
   const ji = (input.jiShen ?? []).filter(Boolean);
   if (ji.includes(flow.element) && relation !== "xi_yong_day") {
@@ -232,32 +230,12 @@ export function composeMascotGreeting(input: MascotGreetingInput): MascotGreetin
   const opener = pick(VOICE_OPENERS[input.mascotId][slot], seed);
   const seasonal = input.seasonal ?? null;
 
-  const headline = seasonal && seasonal.daysUntil === 0
-    ? `${name ? `${name}，` : ""}${SLOT_GREETING[slot]}。今天是${seasonal.entry.name}。`
-    : `${name ? `${name}，` : ""}${SLOT_GREETING[slot]}。${opener}`;
+  const headline = `${name ? `${name}，` : ""}${SLOT_GREETING[slot]}。${opener}`;
 
   const paragraphs: string[] = [];
   const personal = personalLine(input, seed);
-  if (seasonal && seasonal.daysUntil >= 0) {
-    if (seasonal.daysUntil !== 0) {
-      paragraphs.push(
-        seasonal.daysUntil > 0
-          ? `再過 ${seasonal.daysUntil} 天就是${seasonal.entry.name}了，先把日子過穩，節日自然有味道。`
-          : `${seasonal.entry.name}已過，現在走在往${seasonal.nextName ?? "下一個節氣"}的路上${seasonal.nextDays ? `，還有 ${seasonal.nextDays} 天` : ""}。順著節氣慢慢過，不用急。`,
-      );
-    }
-    paragraphs.push(opener);
-    paragraphs.push(`「${seasonal.entry.quote}」`);
-    if (personal) paragraphs.push(personal);
-    return { headline, paragraphs, lifeTip: seasonal.entry.lifeTip };
-  }
-
+  // 節氣資訊只在 HERO 潑墨字出現一次；這裡只留陪伴，不重複報幕。
   if (personal) paragraphs.push(personal);
-  if (seasonal && seasonal.daysUntil < 0) {
-    paragraphs.push(
-      `${seasonal.entry.name}已過，往${seasonal.nextName ?? "下一個節氣"}還有 ${seasonal.nextDays ?? ""} 天。順著節氣慢慢過。`,
-    );
-  }
   const taipeiDate = taipeiToday(now);
   const scenario = input.scenario ?? WEEKDAY_SCENARIO[taipeiDate.getDay()];
   // 首頁卡片只留一段生活情境：指定情境優先，否則情境／季節／日常三池輪替，維持減法。
@@ -283,5 +261,9 @@ export function composeMascotGreeting(input: MascotGreetingInput): MascotGreetin
     // 首頁陪伴專庫：時段／關係／生活／節氣／身體／收尾六類確定性輪替。
     paragraphs.push(pickHomeCompanionQuote({ mascotId: input.mascotId, slot, seed: seed + 97 }));
   }
-  return { headline, paragraphs };
+  return {
+    headline,
+    paragraphs,
+    lifeTip: seasonal && seasonal.daysUntil === 0 ? seasonal.entry.lifeTip : undefined,
+  };
 }
