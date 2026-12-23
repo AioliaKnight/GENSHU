@@ -6,6 +6,10 @@ import { SITE_BRAND, SITE_URL, buildTarotAppJsonLd, getStandaloneChildApp, langA
 const tarotChildApp = getStandaloneChildApp("tarot-app");
 const canonicalUrl = `${SITE_URL}${tarotChildApp.path}`;
 
+// Daily date-bound content (briefing / daily card) must render per-request:
+// static prerender bakes build-day text and hydration mismatches (#418) after midnight Taipei.
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: { absolute: tarotChildApp.title },
   description: tarotChildApp.description,

@@ -51,7 +51,7 @@ export function PaywallGate({
   const enforced = isPaywallEnforced();
 
   return (
-    <div className="relative rounded-2xl overflow-hidden border border-[var(--border-strong)] bg-[var(--bg-card)]">
+    <div className="relative overflow-hidden border-t border-[var(--border-subtle)]">
       {/* 1. Controlled Top Archival Peek Window — reveals genuine structure without muddy blur */}
       <div
         aria-hidden="true"
@@ -80,8 +80,8 @@ export function PaywallGate({
       </div>
 
       {/* 2. Natural-Flow Archival Unlock Folio (never clipped on mobile or short panels) */}
-      <div className="relative z-10 -mt-3 px-3 sm:px-6 pb-4 sm:pb-6">
-        <div className={`relative rounded-xl p-4 sm:p-6 overflow-hidden ${isMasterOnly ? "surface-obsidian-gold" : "antique-frame archival-corner-frame"}`}>
+      <div className="relative z-10 px-1 sm:px-2 pb-2">
+        <div className={`relative py-4 sm:py-5 overflow-hidden ${isMasterOnly ? "surface-obsidian-gold rounded-xl px-4" : ""}`}>
           <CelestialArchivalBackdrop align="right" motif="sumi" />
 
           <div className="relative z-10 space-y-4">
@@ -123,7 +123,7 @@ export function PaywallGate({
 
             {/* Scannable 2-Column Unlock Highlights */}
             {bullets.length > 0 && (
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 text-[13px] text-[var(--text-secondary)]">
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5 text-[13px] text-[var(--text-secondary)]">
                 {bullets.map((b, i) => (
                   <li key={i} className="flex items-start gap-2">
                     <CheckCircle2

@@ -12,7 +12,7 @@ export function ModuleGuideSection({ guide }: { guide: ModuleGuide }) {
       className="relative bg-[var(--bg-page)] text-[var(--text-main)]"
     >
       <article className="mx-auto w-full max-w-2xl px-4 pb-28 pt-2 sm:px-6">
-        <details className="group rounded-[20px] border border-[var(--border-subtle)] bg-[var(--bg-card)] px-5 py-2 sm:px-7">
+        <details className="group border-t border-[var(--border-subtle)]">
           <summary className="flex min-h-[52px] cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
             <span>
               <span className="block text-[12px] tracking-[0.18em] text-[var(--text-muted)]">延伸閱讀</span>
