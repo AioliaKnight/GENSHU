@@ -6,6 +6,13 @@ const HOME_DESC = "打開就是今天：今日運勢、每日塔羅、十二時�
 
 export const metadata: Metadata = {
   title: "今日覺察・每日書房",
+  // SEO batch D: /home is the PWA app launcher (manifest start_url), not a
+  // content page; its search intent overlaps "/". noindex,follow keeps the
+  // launcher fully functional and lets crawlers follow its links, without
+  // diluting the landing page. Canonical stays self-referential: pointing
+  // it at "/" would misrepresent a distinct app screen and Google may
+  // ignore it. Removed from sitemap.ts in the same batch.
+  robots: { index: false, follow: true },
   description: HOME_DESC,
   alternates: {
     canonical: "/home",

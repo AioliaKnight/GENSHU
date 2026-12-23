@@ -111,7 +111,9 @@ const testSuites = listFiles("scripts/tests", (f) => f.endsWith(".mjs"));
 
 const corePublicBlock = (seoSrc.match(/export const CORE_PUBLIC_ROUTES[\s\S]*?\] as const;/) || [""])[0];
 const corePublicRoutes = [...corePublicBlock.matchAll(/path:\s*"([^"]+)"/g)].length;
-const coreRouteCount = 8 + corePublicRoutes;
+// Core sitemap entries: /, /brand, /onboarding, /wiki, /privacy, /terms,
+// /support (=7) + CORE_PUBLIC_ROUTES. /home removed in SEO batch D (noindex launcher).
+const coreRouteCount = 7 + corePublicRoutes;
 // Wiki article pages (/wiki/[slug]) counted from the source DBs, mirroring
 // src/lib/wikiArticles.ts: 83 patterns + 14 stars + 12 palaces + 28 mansions.
 const wikiPatternCount = [...readUtf8("src/lib/data/ziwei83PatternsDB.ts").matchAll(/^\s*p\("P\d+"/gm)].length;

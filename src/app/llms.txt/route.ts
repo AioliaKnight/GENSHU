@@ -45,7 +45,6 @@ ${childAppLines}
 
 ## Canonical Studio Routes (${STUDIO_ROUTES.length} Modules)
 - [Product Intro](${SITE_URL}/): Quick birth-chart onboarding, 4 life scenarios, 20-module directory, pricing & FAQ.
-- [APP Home](${SITE_URL}/home): Personal study launcher, daily almanac & zodiac briefing, Mascot Trio companion & mind-settling ritual.
 - [4-Step Ritual Onboarding](${SITE_URL}/onboarding): True solar time calibration & natal triad card generation.
 - [Brand Story & Philosophy](${SITE_URL}/brand): GENSHU etymology, Seven Pillars of Destiny, Song-kiln aesthetic charter & Mascot Trio culture.
 - [Public Knowledge Graph Wiki](${SITE_URL}/wiki): Structured classical encyclopedia covering 83 ZiWei patterns, 14 major stars, 12 palaces, and 28 lunar mansions.

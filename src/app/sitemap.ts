@@ -21,6 +21,7 @@ function withLangAlternates(path: string) {
   };
 }
 
+// /home is intentionally absent: PWA app launcher, noindex,follow (batch D).
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
@@ -28,12 +29,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: SITE_RELEASE_LASTMOD,
       changeFrequency: "daily",
       priority: 1.0,
-    },
-    {
-      ...withLangAlternates("/home"),
-      lastModified: SITE_RELEASE_LASTMOD,
-      changeFrequency: "daily",
-      priority: 0.92,
     },
     {
       ...withLangAlternates("/brand"),

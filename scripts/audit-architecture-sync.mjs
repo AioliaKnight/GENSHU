@@ -59,8 +59,21 @@ assertIncludes("src/app/wiki/page.tsx", wikiIndexPage, "WIKI_ARTICLE_GROUPS", "w
 
 const robots = readText("src/app/robots.ts");
 assertIncludes("src/app/robots.ts", robots, '"/api/mcp"', "MCP crawler allow rule");
-assertIncludes("src/app/robots.ts", robots, '"/tarot-app"', "Tarot child app crawler allow rule");
 assertIncludes("src/app/robots.ts", robots, '"/auth/"', "/auth/ disallow rule");
+// AI crawler policy (batch D): citation allowed, training disallowed.
+for (const bot of ["OAI-SearchBot", "PerplexityBot", "Claude-SearchBot", "Applebot"]) {
+  assertIncludes("src/app/robots.ts", robots, `"${bot}"`, `${bot} citation crawler listed`);
+}
+for (const bot of ["GPTBot", "ClaudeBot", "Google-Extended", "Applebot-Extended", "CCBot"]) {
+  assertIncludes("src/app/robots.ts", robots, `"${bot}"`, `${bot} training crawler listed`);
+}
+assertIncludes("src/app/robots.ts", robots, "AI_TRAINING_CRAWLERS", "training crawler group");
+if (sitemap.includes('"/home"')) {
+  errors.push("[SYNC] /home must stay out of sitemap (noindex PWA launcher, batch D)");
+}
+const homePage = readText("src/app/home/page.tsx");
+assertIncludes("src/app/home/page.tsx", homePage, "index: false", "/home noindex");
+assertIncludes("src/app/home/page.tsx", homePage, "follow: true", "/home follow");
 
 const llms = readText("src/app/llms.txt/route.ts");
 assertIncludes("src/app/llms.txt/route.ts", llms, "STANDALONE_CHILD_APPS", "child app registry in llms.txt");
