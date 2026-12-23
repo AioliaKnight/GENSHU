@@ -788,13 +788,26 @@ export async function run(ctx) {
       const baseHedge = computeOnlineHedgeWeights({});
       assert.equal(baseHedge.verifiedCount, 0);
       assert.equal(baseHedge.tracks.reduce((sum, t) => sum + t.weightPct, 0), 100, "Baseline Hedge weights must sum to 100%");
+      assert.equal(baseHedge.tracks.length, 5, "Five real tracks");
+      assert.equal(baseHedge.overallAccuracyPct, null, "No fake accuracy at zero verifications");
+      assert.ok(baseHedge.tracks.every((t) => t.weightPct === 20), "Uniform 20% start");
+      const legacyHedge = computeOnlineHedgeWeights({
+        old1: { outcome: "hit", recordedAt: "2026-01-01T00:00:00Z", trackProbs: { bazi: 0.9, ziwei: 0.5, astro: 0.5, rhythm: 0.5 } },
+      });
+      assert.equal(legacyHedge.verifiedCount, 0, "Legacy four-track records reset");
+      assert.equal(legacyHedge.resetExcludedCount, 1, "Reset count disclosed");
+      const catHedge = computeOnlineHedgeWeights({
+        "fc-friction-2026-12-29": { outcome: "hit", recordedAt: "2026-12-29T00:00:00Z", trackProbs: { bazi: 0.9, ziwei: 0.5, astro: 0.5, hd: 0.5, rhythm: 0.5 } },
+      });
+      assert.equal(catHedge.byCategory.friction.verifiedCount, 1, "Category scoring separate");
+      assert.equal(catHedge.byCategory.breakthrough.verifiedCount, 0, "Categories do not mix");
 
       // Simulate one verified forecast where bazi was confident & right while astro was wrong
       const trainedHedge = computeOnlineHedgeWeights({
         f1: {
           outcome: "hit",
           recordedAt: "2026-12-17T12:00:00Z",
-          trackProbs: { bazi: 0.9, ziwei: 0.5, astro: 0.15, rhythm: 0.6 },
+          trackProbs: { bazi: 0.9, ziwei: 0.5, astro: 0.15, hd: 0.5, rhythm: 0.6 },
         },
       });
       assert.equal(trainedHedge.verifiedCount, 1);
@@ -804,11 +817,11 @@ export async function run(ctx) {
       assert.ok(baziW > astroW, `Accurate track bazi (${baziW}%) must outweigh inaccurate astro (${astroW}%)`);
       assert.equal(trainedHedge.bestTrack.id, "bazi");
       const trimmedHedge = computeOnlineHedgeWeights({
-        v1: { outcome: "hit", recordedAt: "2026-12-01T00:00:00Z", trackProbs: { bazi: 0.9, ziwei: 0.85, astro: 0.8, rhythm: 0.8 } },
-        v2: { outcome: "hit", recordedAt: "2026-12-02T00:00:00Z", trackProbs: { bazi: 0.85, ziwei: 0.8, astro: 0.75, rhythm: 0.8 } },
-        v3: { outcome: "hit", recordedAt: "2026-12-03T00:00:00Z", trackProbs: { bazi: 0.88, ziwei: 0.82, astro: 0.78, rhythm: 0.79 } },
-        v4: { outcome: "hit", recordedAt: "2026-12-04T00:00:00Z", trackProbs: { bazi: 0.86, ziwei: 0.81, astro: 0.76, rhythm: 0.82 } },
-        v5: { outcome: "miss", recordedAt: "2026-12-05T00:00:00Z", trackProbs: { bazi: 0.95, ziwei: 0.95, astro: 0.95, rhythm: 0.95 } },
+        v1: { outcome: "hit", recordedAt: "2026-12-01T00:00:00Z", trackProbs: { bazi: 0.9, ziwei: 0.85, astro: 0.8, hd: 0.8, rhythm: 0.8 } },
+        v2: { outcome: "hit", recordedAt: "2026-12-02T00:00:00Z", trackProbs: { bazi: 0.85, ziwei: 0.8, astro: 0.75, hd: 0.8, rhythm: 0.8 } },
+        v3: { outcome: "hit", recordedAt: "2026-12-03T00:00:00Z", trackProbs: { bazi: 0.88, ziwei: 0.82, astro: 0.78, hd: 0.8, rhythm: 0.79 } },
+        v4: { outcome: "hit", recordedAt: "2026-12-04T00:00:00Z", trackProbs: { bazi: 0.86, ziwei: 0.81, astro: 0.76, hd: 0.8, rhythm: 0.82 } },
+        v5: { outcome: "miss", recordedAt: "2026-12-05T00:00:00Z", trackProbs: { bazi: 0.95, ziwei: 0.95, astro: 0.95, hd: 0.95, rhythm: 0.95 } },
       });
       assert.ok(
         trimmedHedge.trimmedAccuracyPct > trimmedHedge.overallAccuracyPct,
@@ -837,6 +850,17 @@ export async function run(ctx) {
         assert.ok(day.cues.breakthrough.length > 0 && day.cues.friction.length > 0 && day.cues.recharge.length > 0);
       }
       assert.equal(bundle.forecasts.length, 3, "Must output exactly 3 falsifiable forecasts");
+      assert.equal(bundle.calibration.length, 5, "Five-track calibration disclosed");
+      assert.ok(bundle.calibration.every((c) => c.windowDays === 365), "One-year calibration window");
+      assert.equal(bundle.calibration.find((c) => c.id === "ziwei").centerKind, "mode", "ZiWei mode-centered");
+      for (const day of bundle.timeline) {
+        for (const id of ["bazi", "astro", "hd", "ziwei", "rhythm"]) {
+          assert.ok(day.trackScores[id] >= 5 && day.trackScores[id] <= 95, `Calibrated ${id} in range`);
+        }
+      }
+      const ziweiScores = new Set(bundle.timeline.map((d) => d.trackScores.ziwei));
+      assert.ok(ziweiScores.size <= 3, "ZiWei monthly step, not fake daily");
+      assert.ok(bundle.timeline.every((d) => d.mainRiverPct === d.breakthroughPct), "One main river line");
       assert.ok(bundle.peaks.breakthrough && bundle.peaks.friction && bundle.peaks.recharge);
       assert.ok(
         bundle.natalConflictSeverity &&

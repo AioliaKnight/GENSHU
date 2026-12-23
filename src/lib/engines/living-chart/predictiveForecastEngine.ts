@@ -1,15 +1,28 @@
 /**
- * Predictive New Metaphysics Engine (v12.27)
- * Unifies 3 core falsifiable forecasting algorithms:
- * 1. Online Hedge / Multiplicative Weights Meta-Learner across 4 tracks (BaZi / ZiWei / Astro / Personal Rhythm)
- * 2. 30-Day Multi-Scale Event Hazard & Kuramoto Phase Resonance Timeline
- * 3. Pre-registered Falsifiable Forecast Verification Loop (hit / partial / miss -> live weight evolution)
+ * 活盤五軌真引擎預測（2026-12-23 Lee 批准校準落地）
  *
- * Pure deterministic TypeScript, zero external dependencies, 100% browser-local.
+ * 五軌皆為真引擎事件，不用種子相位：
+ * 1. bazi   八字看今天的日子 — 流日干支 × 本命四柱刑沖合害
+ * 2. astro  星星今天走到哪   — 真黃經流運日月水金火 × 本命七星相位
+ * 3. hd     今天被接通的開關 — 人類圖流日閘門接通通道
+ * 4. ziwei  這個月的底色     — 紫微流月四化落宮，農曆月階梯（月內不假裝每日變）
+ * 5. rhythm 你自己的節奏     — 打卡精力餘弦擬合；無打卡恆 50 平線明標未校準
+ *
+ * 校準：過去一年（365 天，不偷看未來）原始分算中心與波動，
+ * cal = clamp(50 + 12 × clamp((raw − center)/sd, −3, +3), 5, 95)，五軌同一把尺。
+ * 紫微離散階梯以眾數定心（普通月貼基準），其餘以平均定心。
+ * 分數映射與校準皆為人定選擇，公開可稽核，非準度保證；準不準由記分本核對。
+ *
+ * 權重重置：舊四軌核對紀錄（缺 hd 軌）不沿用，歸零重記並明說。
+ * 分類記分：順風／摩擦／回血各自累積核對、各自演化權重，不混總準度。
+ * 星河一條主線（mainRiverPct，五軌合成）；五股光為證據層，點開才看。
+ * 十脈交叉不當獨立看法（避免重複計算），只以共振指標呈現五軌一致程度。
+ * 純函數、確定性、零 Math.random、零網路。
  */
 
+import { Solar } from "lunar-typescript";
 import type { UnifiedAnalysisResponse } from "@/lib/types";
-import { clamp, fnv1a32 } from "../../utils/mathCore";
+import { clamp } from "../../utils/mathCore";
 import { getTransitTensionProfile } from "../../data/siteWideLexiconDB";
 import {
   analyzeBaziBranchInteractions,
@@ -17,43 +30,81 @@ import {
   computeTransitNatalCollisions,
   type ConflictSeveritySummary,
 } from "../baziInteractionsEngine";
+import { getGeocentricLongitude } from "../natalChartEngine";
+import { calculateHumanDesignTransits } from "../humanDesignEngine";
+import { calculateZiWeiMonthlyHoroscope } from "../ziweiHoroscopeEngine";
 import type {
   CosinorRhythmResult,
   BayesianLivingChartResult,
 } from "@/lib/engines/computationalMetaphysicsEngine";
 
-export type ForecastTrackId = "bazi" | "ziwei" | "astro" | "rhythm";
+export const FORECAST_ENGINE_VERSION = "five-track-calibrated-v2";
+export const FORECAST_WEIGHT_RESET_NOTICE =
+  "換了真看法，舊分數歸零重記，不沿用。五種看法一開始一樣重要，誰準誰多說一點，由記分本決定。";
+
+export type ForecastTrackId = "bazi" | "ziwei" | "astro" | "hd" | "rhythm";
 export type ForecastCategoryId = "breakthrough" | "friction" | "recharge";
 export type VerificationOutcome = "hit" | "partial" | "miss";
 
 export interface TrackWeightItem {
   id: ForecastTrackId;
   label: string;
-  weightPct: number; // 0-100, sum = 100
-  accuracyPct: number; // 0-100
-  deltaPct: number; // vs uniform 25% baseline
+  weightPct: number;
+  /** 無核對紀錄時為 null，不顯示假準度 */
+  accuracyPct: number | null;
+  deltaPct: number;
+}
+
+export interface CategoryHedgeState {
+  category: ForecastCategoryId;
+  tracks: TrackWeightItem[];
+  verifiedCount: number;
+  /** 無核對紀錄時為 null */
+  accuracyPct: number | null;
+  brierScore: number | null;
 }
 
 export interface OnlineHedgeState {
   tracks: TrackWeightItem[];
   bestTrack: TrackWeightItem;
   verifiedCount: number;
-  overallAccuracyPct: number;
-  trimmedAccuracyPct: number; // Contest-style trimmed accuracy (drops highest & lowest Brier loss when N >= 5)
-  brierScore: number; // lower is better (0..1)
+  /** 無核對紀錄時為 null，不顯示假準度 */
+  overallAccuracyPct: number | null;
+  trimmedAccuracyPct: number | null;
+  brierScore: number | null;
+  /** 分類記分：三類各自權重與準度 */
+  byCategory: Record<ForecastCategoryId, CategoryHedgeState>;
+  engineVersion: string;
+  resetNotice: string;
+  /** 舊四軌紀錄被歸零排除的筆數 */
+  resetExcludedCount: number;
+}
+
+export interface TrackCalibration {
+  id: ForecastTrackId;
+  label: string;
+  center: number;
+  sd: number;
+  centerKind: "mean" | "mode" | "flat";
+  windowDays: number;
 }
 
 export interface ForecastDayPoint {
-  dayOffset: number; // 0..29
-  dateKey: string; // YYYY-MM-DD
-  dateLabel: string; // M/D
+  dayOffset: number;
+  dateKey: string;
+  dateLabel: string;
   weekdayLabel: string;
-  breakthroughPct: number; // 5..95
-  frictionPct: number; // 5..95
-  rechargePct: number; // 5..95
-  resonanceIndex: number; // 0..100 Kuramoto cross-scale phase sync
-  transitDayGanZhi: string; // Exact astronomical Sexagenary Day Pillar (流日干支)
-  transitSeverityLevel: 0 | 1 | 2 | 3; // Daily transit × natal collision grade
+  /** 一條主河：校準後五軌合成，畫面只看這條 */
+  mainRiverPct: number;
+  breakthroughPct: number;
+  frictionPct: number;
+  rechargePct: number;
+  /** 五軌意見一致程度 0..100（校準分離散度換算，非相位假同步） */
+  resonanceIndex: number;
+  transitDayGanZhi: string;
+  transitSeverityLevel: 0 | 1 | 2 | 3;
+  /** 校準後五軌分數，50 = 平常的一天 */
+  trackScores: Record<ForecastTrackId, number>;
   trackBreakthrough: Record<ForecastTrackId, number>;
   trackFriction: Record<ForecastTrackId, number>;
   trackRecharge: Record<ForecastTrackId, number>;
@@ -70,14 +121,15 @@ export interface FalsifiableForecastCard {
   probabilityPct: number;
   statement: string;
   actionTip: string;
-  trackProbs: Record<ForecastTrackId, number>; // 0..1 per track for Online Hedge updates
+  trackProbs: Record<ForecastTrackId, number>;
 }
 
 export interface StoredVerificationMap {
   [forecastId: string]: {
     outcome: VerificationOutcome;
     recordedAt: string;
-    trackProbs: Record<ForecastTrackId, number>;
+    category?: ForecastCategoryId;
+    trackProbs: Partial<Record<ForecastTrackId, number>>;
   };
 }
 
@@ -87,16 +139,24 @@ export interface PredictiveForecastBundle {
   forecasts: FalsifiableForecastCard[];
   peaks: Record<ForecastCategoryId, ForecastDayPoint>;
   natalConflictSeverity: ConflictSeveritySummary;
+  calibration: TrackCalibration[];
+  engineVersion: string;
+  resetNotice: string;
 }
 
-const TRACK_META: Array<{ id: ForecastTrackId; label: string }> = [
-  { id: "bazi", label: "八字氣機" },
-  { id: "ziwei", label: "紫微飛星" },
-  { id: "astro", label: "行星推運" },
-  { id: "rhythm", label: "個人節律" },
+export const FORECAST_TRACK_META: Array<{ id: ForecastTrackId; label: string }> = [
+  { id: "bazi", label: "八字看今天的日子" },
+  { id: "astro", label: "星星今天走到哪" },
+  { id: "hd", label: "今天被接通的開關" },
+  { id: "ziwei", label: "這個月的底色" },
+  { id: "rhythm", label: "你自己的節奏" },
 ];
-
+const TRACK_META = FORECAST_TRACK_META;
+const CATEGORIES: ForecastCategoryId[] = ["breakthrough", "friction", "recharge"];
 const WEEKDAYS_ZH = ["日", "一", "二", "三", "四", "五", "六"];
+const CALIBRATION_WINDOW_DAYS = 365;
+const TARGET_SD = 12;
+const Z_CAP = 3;
 
 const ELEMENT_BREAKTHROUGH_ANGLE: Record<string, string> = {
   木: "展開新企劃、跨界連結或推進創意提案",
@@ -105,7 +165,6 @@ const ELEMENT_BREAKTHROUGH_ANGLE: Record<string, string> = {
   金: "做果斷決策、優化流程標準或推進關鍵談判",
   水: "切入策略布局、靈活談條件或拓展跨區合作",
 };
-
 const ELEMENT_RECHARGE_TIP: Record<string, string> = {
   木: "安排 20 分鐘戶外散步與早睡，先讓緊繃的神經與眼壓降溫",
   火: "下午減少多工與過載訊息，保留 15 分鐘安靜留白重整節奏",
@@ -113,7 +172,6 @@ const ELEMENT_RECHARGE_TIP: Record<string, string> = {
   金: "暫停過度自我要求，透過深呼吸與有氧伸展釋放肩背緊繃",
   水: "守住深度睡眠並減少無效社交，獨處復盤最能快速回血",
 };
-
 const TENGOD_CUE_STYLE: Record<string, string> = {
   正官: "制度與承諾放大",
   七殺: "魄力與外部挑戰並至",
@@ -127,311 +185,401 @@ const TENGOD_CUE_STYLE: Record<string, string> = {
   劫財: "行動衝勁高、留意資源界線",
 };
 
-
-function stableSeed(input: string): number {
-  return fnv1a32(input) / 4294967295;
+function formatDateKey(y: number, m: number, d: number): string {
+  return `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+}
+function round1(v: number): number {
+  return Math.round(v * 10) / 10;
 }
 
-function formatDateKey(d: Date): string {
-  const y = d.getFullYear();
-  const m = String(d.getMonth() + 1).padStart(2, "0");
-  const day = String(d.getDate()).padStart(2, "0");
-  return `${y}-${m}-${day}`;
+/** 校準映射（公開公式）：50 基準、上下對稱、五軌同一把尺 */
+export function calibrateTrackScore(raw: number, center: number, sd: number): number {
+  if (!Number.isFinite(sd) || sd === 0) return 50;
+  const z = clamp((raw - center) / sd, -Z_CAP, Z_CAP);
+  return round1(clamp(50 + TARGET_SD * z, 5, 95));
 }
 
-/**
- * 1. Online Hedge / Multiplicative Weights Meta-Learner
- * Updates each forecasting system's weight based on proper quadratic (Brier) loss
- * from the user's real verified outcomes.
- */
-export function computeOnlineHedgeWeights(
-  verifications: StoredVerificationMap,
-  learningRate = 1.65
-): OnlineHedgeState {
-  const entries = Object.values(verifications);
-  const lossSum: Record<ForecastTrackId, number> = {
-    bazi: 0,
-    ziwei: 0,
-    astro: 0,
-    rhythm: 0,
-  };
+export function trackCalibrationStats(
+  values: number[],
+  centerKind: "mean" | "mode"
+): { center: number; sd: number } {
+  const n = values.length || 1;
+  const mean = values.reduce((a, b) => a + b, 0) / n;
+  const sd = Math.sqrt(values.reduce((a, b) => a + (b - mean) ** 2, 0) / n);
+  if (centerKind === "mode") {
+    const freq = new Map<number, number>();
+    for (const v of values) freq.set(v, (freq.get(v) ?? 0) + 1);
+    let mode = values[0] ?? 50;
+    let best = 0;
+    for (const [v, c] of freq) {
+      if (c > best || (c === best && Math.abs(v - mean) < Math.abs(mode - mean))) {
+        mode = v;
+        best = c;
+      }
+    }
+    return { center: mode, sd };
+  }
+  return { center: mean, sd };
+}
 
-  let ensembleBrierSum = 0;
+function inferCategory(id: string, entry: StoredVerificationMap[string]): ForecastCategoryId | null {
+  if (entry.category && CATEGORIES.includes(entry.category)) return entry.category;
+  for (const c of CATEGORIES) if (id.startsWith(`fc-${c}-`)) return c;
+  return null;
+}
+
+function hedgeFromEntries(
+  entries: Array<StoredVerificationMap[string]>,
+  learningRate: number
+): { tracks: TrackWeightItem[]; brierScore: number | null; trimmedBrier: number | null } {
+  const lossSum = Object.fromEntries(TRACK_META.map((t) => [t.id, 0])) as Record<ForecastTrackId, number>;
   const ensembleLosses: number[] = [];
-
   for (const item of entries) {
     const y = item.outcome === "hit" ? 1 : item.outcome === "partial" ? 0.55 : 0;
     let avgP = 0;
     for (const { id } of TRACK_META) {
       const p = clamp(item.trackProbs[id] ?? 0.5, 0.05, 0.95);
-      lossSum[id] += (p - y) * (p - y);
-      avgP += p * 0.25;
+      lossSum[id] += (p - y) ** 2;
+      avgP += p / TRACK_META.length;
     }
-    const ensLoss = (avgP - y) * (avgP - y);
-    ensembleBrierSum += ensLoss;
-    ensembleLosses.push(ensLoss);
+    ensembleLosses.push((avgP - y) ** 2);
   }
-
-  const rawWeights: Record<ForecastTrackId, number> = {
-    bazi: Math.exp(-learningRate * lossSum.bazi),
-    ziwei: Math.exp(-learningRate * lossSum.ziwei),
-    astro: Math.exp(-learningRate * lossSum.astro),
-    rhythm: Math.exp(-learningRate * lossSum.rhythm),
-  };
-
-  const totalW =
-    rawWeights.bazi + rawWeights.ziwei + rawWeights.astro + rawWeights.rhythm || 1;
-
-  const tracks: TrackWeightItem[] = TRACK_META.map(({ id, label }) => {
-    const weightPct = Math.round((rawWeights[id] / totalW) * 100);
-    const meanLoss = entries.length > 0 ? lossSum[id] / entries.length : 0.22;
-    const accuracyPct = Math.round(clamp((1 - meanLoss) * 100, 35, 98));
+  const raw = TRACK_META.map((t) => Math.exp(-learningRate * lossSum[t.id]));
+  const total = raw.reduce((a, b) => a + b, 0) || 1;
+  const uniform = Math.round(100 / TRACK_META.length);
+  const tracks: TrackWeightItem[] = TRACK_META.map(({ id, label }, i) => {
+    const weightPct = Math.round((raw[i] / total) * 100);
     return {
       id,
       label,
       weightPct,
-      accuracyPct,
-      deltaPct: weightPct - 25,
+      accuracyPct:
+        entries.length > 0
+          ? Math.round(clamp((1 - lossSum[id] / entries.length) * 100, 0, 100))
+          : null,
+      deltaPct: weightPct - uniform,
     };
   });
-
-  // Normalize rounding drift so weights sum cleanly to 100%
-  const sumPct = tracks.reduce((acc, t) => acc + t.weightPct, 0);
-  if (sumPct !== 100 && tracks.length > 0) {
+  const sumPct = tracks.reduce((a, t) => a + t.weightPct, 0);
+  if (sumPct !== 100) {
     tracks[0].weightPct += 100 - sumPct;
-    tracks[0].deltaPct = tracks[0].weightPct - 25;
+    tracks[0].deltaPct = tracks[0].weightPct - uniform;
   }
-
-  const sorted = [...tracks].sort((a, b) => b.weightPct - a.weightPct);
-  const brierScore =
-    entries.length > 0 ? Number((ensembleBrierSum / entries.length).toFixed(3)) : 0.21;
-  const overallAccuracyPct = Math.round(clamp((1 - brierScore) * 100, 42, 97));
-  // Contest-style trimmed Brier accuracy (inspired by Global Fortune-Teller Contest / BaziQA)
-  let trimmedBrier = brierScore;
+  if (entries.length === 0) return { tracks, brierScore: null, trimmedBrier: null };
+  const brier = ensembleLosses.reduce((a, b) => a + b, 0) / ensembleLosses.length;
+  let trimmed = brier;
   if (ensembleLosses.length >= 5) {
-    const sortedLosses = [...ensembleLosses].sort((a, b) => a - b);
-    const trimmed = sortedLosses.slice(1, -1);
-    trimmedBrier = trimmed.reduce((acc, v) => acc + v, 0) / trimmed.length;
+    const s = [...ensembleLosses].sort((a, b) => a - b).slice(1, -1);
+    trimmed = s.reduce((a, b) => a + b, 0) / s.length;
   }
-  const trimmedAccuracyPct = Math.round(clamp((1 - trimmedBrier) * 100, 42, 97));
-
   return {
     tracks,
-    bestTrack: sorted[0],
-    verifiedCount: entries.length,
-    overallAccuracyPct,
-    trimmedAccuracyPct,
-    brierScore,
+    brierScore: Number(brier.toFixed(3)),
+    trimmedBrier: Number(trimmed.toFixed(3)),
   };
 }
 
 /**
- * 2. 30-Day Multi-Scale Event Hazard & Kuramoto Phase Resonance Timeline
+ * 五軌權重：誰準誰多說一點。舊四軌紀錄（缺 hd）歸零排除。
+ * 分類記分：三類各自演化，不混總準度。
  */
+export function computeOnlineHedgeWeights(
+  verifications: StoredVerificationMap,
+  learningRate = 1.65
+): OnlineHedgeState {
+  const all = Object.entries(verifications);
+  const current = all.filter(([, e]) => typeof e.trackProbs?.hd === "number");
+  const resetExcludedCount = all.length - current.length;
+  const entries = current.map(([, e]) => e);
+  const overall = hedgeFromEntries(entries, learningRate);
+
+  const byCategory = Object.fromEntries(
+    CATEGORIES.map((category) => {
+      const catEntries = current
+        .filter(([id, e]) => inferCategory(id, e) === category)
+        .map(([, e]) => e);
+      const h = hedgeFromEntries(catEntries, learningRate);
+      const state: CategoryHedgeState = {
+        category,
+        tracks: h.tracks,
+        verifiedCount: catEntries.length,
+        accuracyPct:
+          h.brierScore === null ? null : Math.round(clamp((1 - h.brierScore) * 100, 0, 100)),
+        brierScore: h.brierScore,
+      };
+      return [category, state];
+    })
+  ) as Record<ForecastCategoryId, CategoryHedgeState>;
+
+  const sorted = [...overall.tracks].sort((a, b) => b.weightPct - a.weightPct);
+  return {
+    tracks: overall.tracks,
+    bestTrack: sorted[0],
+    verifiedCount: entries.length,
+    overallAccuracyPct:
+      overall.brierScore === null
+        ? null
+        : Math.round(clamp((1 - overall.brierScore) * 100, 0, 100)),
+    trimmedAccuracyPct:
+      overall.trimmedBrier === null
+        ? null
+        : Math.round(clamp((1 - overall.trimmedBrier) * 100, 0, 100)),
+    brierScore: overall.brierScore,
+    byCategory,
+    engineVersion: FORECAST_ENGINE_VERSION,
+    resetNotice: FORECAST_WEIGHT_RESET_NOTICE,
+    resetExcludedCount,
+  };
+}
+
+interface RawDay {
+  y: number;
+  m: number;
+  d: number;
+  scores: Record<ForecastTrackId, number>;
+  transitDayGanZhi: string;
+  severityLevel: 0 | 1 | 2 | 3;
+  tenGod: string;
+  primaryTrigger: string;
+}
+
+const TONE_BASE: Record<string, number> = { jade: 65, gold: 60, indigo: 50, cinnabar: 40 };
+const ASPECTS: Array<[number, number]> = [
+  [0, 1],
+  [60, 1],
+  [120, 1],
+  [90, -1],
+  [180, -1],
+];
+
+function buildRawScoreFn(params: {
+  analysis: UnifiedAnalysisResponse;
+  cosinor: CosinorRhythmResult;
+  baseUtcMs: number;
+}) {
+  const { analysis, cosinor } = params;
+  const natalPillars = analysis.bazi.pillars.slice(0, 4).map((p) => ({
+    label: p.label,
+    ganZhi: p.ganZhi,
+  }));
+  const natalPlanets = (analysis.natalChart?.planets ?? []).filter((p) =>
+    ["Sun", "Moon", "Mercury", "Venus", "Mars", "Jupiter", "Saturn"].includes(p.key)
+  );
+  const gender: "male" | "female" =
+    analysis.bazi.daoistProfile?.boneWeight?.genderMode === "坤造（女命版）" ? "female" : "male";
+  const ziweiByLunarYear = new Map<number, ReturnType<typeof calculateZiWeiMonthlyHoroscope>>();
+  const ziweiSlots = (lunarYear: number) => {
+    let hit = ziweiByLunarYear.get(lunarYear);
+    if (!hit) {
+      // 流月引擎只吃本命盤面 + 目標年；換年只換 targetYearInfo，不重排本命
+      const ziweiForYear = {
+        ...analysis.ziwei,
+        targetYearInfo: {
+          ...analysis.ziwei.targetYearInfo,
+          year: lunarYear,
+          yearlyStem: "",
+        },
+      };
+      hit = calculateZiWeiMonthlyHoroscope(ziweiForYear, gender);
+      ziweiByLunarYear.set(lunarYear, hit);
+    }
+    return hit;
+  };
+
+  return (utcMs: number): RawDay => {
+    const dt = new Date(utcMs);
+    const y = dt.getUTCFullYear();
+    const m = dt.getUTCMonth() + 1;
+    const d = dt.getUTCDate();
+    const noonTaipei = new Date(Date.UTC(y, m - 1, d, 4, 0, 0));
+
+    // 1. 八字流日真沖合（刪正弦底線）
+    const gz = computeSexagenaryDayPillar(y, m, d);
+    const col = computeTransitNatalCollisions({
+      natalPillars,
+      dayMasterGan: analysis.bazi.dayMaster.gan,
+      transitGanZhi: gz,
+      transitLabel: "流日",
+    });
+    const bazi = clamp(50 + 10 * col.harmonyCount - 12 * col.severityLevel - 4 * col.tensionCount, 5, 95);
+
+    // 2. 星盤真黃經相位
+    let astroSum = 0;
+    for (const body of ["Sun", "Moon", "Mercury", "Venus", "Mars"]) {
+      const lon = getGeocentricLongitude(body, noonTaipei);
+      for (const np of natalPlanets) {
+        let diff = Math.abs((((lon - np.longitude) % 360) + 360) % 360);
+        if (diff > 180) diff = 360 - diff;
+        for (const [ang, sign] of ASPECTS) {
+          const orb = Math.abs(diff - ang);
+          if (orb <= 6) astroSum += sign * (1 - orb / 6);
+        }
+      }
+    }
+    const astro = clamp(50 + 6 * astroSum, 5, 95);
+
+    // 3. 人類圖流日接通
+    const tr = calculateHumanDesignTransits(analysis.humanDesign, noonTaipei);
+    const hd = clamp(
+      15 + 9 * tr.ephemeralChannels.length + 4 * tr.transitOnlyChannels.length + 2 * tr.newlyDefinedCenters.length,
+      5,
+      95
+    );
+
+    // 4. 紫微流月階梯（農曆月）
+    const lunar = Solar.fromYmd(y, m, d).getLunar();
+    const slot = ziweiSlots(lunar.getYear()).months[Math.abs(lunar.getMonth()) - 1];
+    const ziwei = slot
+      ? clamp((TONE_BASE[slot.tone] ?? 50) + (slot.hitsNatalLu ? 8 : 0) - (slot.hitsNatalJi ? 8 : 0), 5, 95)
+      : 50;
+
+    // 5. 個人節奏：無打卡平線 50 明標未校準；有擬合才畫曲線
+    let rhythm = 50;
+    if (cosinor.status === "fitted" && cosinor.amplitude > 0) {
+      const dayOffset = Math.round((utcMs - params.baseUtcMs) / 86400000);
+      const period = Math.max(4, cosinor.periodDays || 7);
+      rhythm = clamp(
+        cosinor.mesor + cosinor.amplitude * Math.cos(((2 * Math.PI) / period) * dayOffset + cosinor.acrophaseRad),
+        5,
+        95
+      );
+    }
+
+    return {
+      y,
+      m,
+      d,
+      scores: { bazi: round1(bazi), astro: round1(astro), hd: round1(hd), ziwei: round1(ziwei), rhythm: round1(rhythm) },
+      transitDayGanZhi: gz,
+      severityLevel: col.severityLevel,
+      tenGod: col.transitTenGod,
+      primaryTrigger: col.primaryTrigger,
+    };
+  };
+}
+
 export function compute30DayHazardTimeline(params: {
   analysis: UnifiedAnalysisResponse;
   living: BayesianLivingChartResult;
   cosinor: CosinorRhythmResult;
   hedge: OnlineHedgeState;
   baseDate?: Date;
-}): ForecastDayPoint[] {
-  const { analysis, living, cosinor, hedge, baseDate = new Date() } = params;
+}): { timeline: ForecastDayPoint[]; calibration: TrackCalibration[] } {
+  const { analysis, cosinor, hedge, baseDate = new Date() } = params;
+  // 台北日界：以台北曆日為第 0 天
+  const taipeiNow = new Date(baseDate.getTime() + 8 * 3600000);
+  const baseUtcMs = Date.UTC(taipeiNow.getUTCFullYear(), taipeiNow.getUTCMonth(), taipeiNow.getUTCDate());
+  const rawFn = buildRawScoreFn({ analysis, cosinor, baseUtcMs });
 
-  const dayStem = analysis.bazi.pillars[2]?.ganZhi || "甲子";
-  const branchSeverity = analyzeBaziBranchInteractions(
-    analysis.bazi.pillars.map((p) => p.zhi)
-  ).severitySummary;
-  // BaziQA SRP Severity Calibration: only Level 2–3 unmitigated conflicts raise BaZi friction hazard;
-  // Level 1 harmony-mitigated tensions gently buffer false-positive spikes.
-  const baziSeverityOffset = clamp(
-    branchSeverity.level3Count * 6 +
-      branchSeverity.level2Count * 2.5 -
-      branchSeverity.level1Count * 2,
-    -6,
-    12
-  );
-  const ziweiClass = analysis.ziwei.fiveElementsClass || "水二局";
-  const sunSign = analysis.natalChart?.planets?.[0]?.sign || "Aries";
+  const calibRows: RawDay[] = [];
+  for (let i = CALIBRATION_WINDOW_DAYS; i >= 1; i--) {
+    calibRows.push(rawFn(baseUtcMs - i * 86400000));
+  }
+  const calibration: TrackCalibration[] = TRACK_META.map(({ id, label }) => {
+    const values = calibRows.map((r) => r.scores[id]);
+    if (id === "rhythm" && cosinor.status !== "fitted") {
+      return { id, label, center: 50, sd: 0, centerKind: "flat" as const, windowDays: CALIBRATION_WINDOW_DAYS };
+    }
+    const kind = id === "ziwei" ? "mode" : "mean";
+    const { center, sd } = trackCalibrationStats(values, kind);
+    return {
+      id,
+      label,
+      center: round1(center),
+      sd: round1(sd),
+      centerKind: kind as "mean" | "mode",
+      windowDays: CALIBRATION_WINDOW_DAYS,
+    };
+  });
+  const calibMap = Object.fromEntries(calibration.map((c) => [c.id, c])) as Record<
+    ForecastTrackId,
+    TrackCalibration
+  >;
+
+  const weightOf = (category: ForecastCategoryId) => {
+    const map = {} as Record<ForecastTrackId, number>;
+    for (const t of hedge.byCategory[category].tracks) map[t.id] = t.weightPct / 100;
+    return map;
+  };
+  const wBreak = weightOf("breakthrough");
+  const wFriction = weightOf("friction");
+  const wRecharge = weightOf("recharge");
+
   const dmElement = analysis.bazi.dayMaster.element || "木";
   const xiYongPrimary = analysis.bazi.dayMaster.xiYong[0] || dmElement;
   const btAngle = ELEMENT_BREAKTHROUGH_ANGLE[xiYongPrimary] || ELEMENT_BREAKTHROUGH_ANGLE[dmElement];
   const rcTip = ELEMENT_RECHARGE_TIP[dmElement] || ELEMENT_RECHARGE_TIP["水"];
 
-  const seedBazi = stableSeed(dayStem) * Math.PI * 2;
-  const seedZiwei = stableSeed(ziweiClass) * Math.PI * 2;
-  const seedAstro = stableSeed(sunSign) * Math.PI * 2;
-
-  const weightMap: Record<ForecastTrackId, number> = {
-    bazi: 0.25,
-    ziwei: 0.25,
-    astro: 0.25,
-    rhythm: 0.25,
-  };
-  for (const t of hedge.tracks) {
-    weightMap[t.id] = t.weightPct / 100;
-  }
-
-  // Extract living posterior modifiers (0..100)
-  const agency = living.posteriorVector.O ?? 55;
-  const discipline = living.posteriorVector.C ?? 55;
-  const relational = living.posteriorVector.A ?? 55;
-  const stability = living.posteriorVector.S ?? 55;
-  const resilience = living.posteriorVector.R ?? 55;
-
-  const period = Math.max(4, cosinor.periodDays || 7);
-  const acro = cosinor.acrophaseRad || 0;
-
-  const points: ForecastDayPoint[] = [];
-
+  const timeline: ForecastDayPoint[] = [];
   for (let d = 0; d < 30; d++) {
-    const dt = new Date(baseDate.getFullYear(), baseDate.getMonth(), baseDate.getDate() + d);
-    const dateKey = formatDateKey(dt);
-    const dateLabel = `${dt.getMonth() + 1}/${dt.getDate()}`;
-    const weekdayLabel = `週${WEEKDAYS_ZH[dt.getDay()]}`;
+    const raw = rawFn(baseUtcMs + d * 86400000);
+    const trackScores = Object.fromEntries(
+      TRACK_META.map(({ id }) => [
+        id,
+        calibrateTrackScore(raw.scores[id], calibMap[id].center, calibMap[id].sd),
+      ])
+    ) as Record<ForecastTrackId, number>;
+    const inverse = Object.fromEntries(
+      TRACK_META.map(({ id }) => [id, round1(100 - trackScores[id])])
+    ) as Record<ForecastTrackId, number>;
 
-    // Real astronomical Sexagenary Day Pillar × Natal Pillar-by-Pillar Collision (arXiv:2611.13597v2)
-    const transitDayGanZhi = computeSexagenaryDayPillar(
-      dt.getFullYear(),
-      dt.getMonth() + 1,
-      dt.getDate()
-    );
-    const dailyCollision = computeTransitNatalCollisions({
-      natalPillars: analysis.bazi.pillars.slice(0, 4).map((p) => ({
-        label: p.label,
-        ganZhi: p.ganZhi,
-      })),
-      dayMasterGan: analysis.bazi.dayMaster.gan,
-      transitGanZhi: transitDayGanZhi,
-      transitLabel: "流日",
-    });
-    const dailyFrictionBoost =
-      dailyCollision.severityLevel === 3
-        ? 11
-        : dailyCollision.severityLevel === 2
-          ? 5
-          : dailyCollision.harmonyCount > 0 && dailyCollision.tensionCount === 0
-            ? -3
-            : 0;
-    const dailyBreakthroughBoost =
-      dailyCollision.harmonyCount > 0 && dailyCollision.severityLevel <= 1 ? 6 : 0;
-
-    // 4 multi-scale phase angles (radians)
-    const phiBazi = seedBazi + (d / 15) * Math.PI; // ~30-day solar-term cycle
-    const phiZiwei = seedZiwei + (d / 12) * Math.PI; // 12-palace flow cycle
-    const phiAstro = seedAstro + (d / 14.76) * Math.PI; // lunar synodic harmonic
-    const phiRhythm = ((2 * Math.PI) / period) * d + acro; // personal bio-rhythm
-
-    // Kuramoto order parameter R(t) = |1/N sum e^{i phi_j}|
-    const sumCos =
-      Math.cos(phiBazi) + Math.cos(phiZiwei) + Math.cos(phiAstro) + Math.cos(phiRhythm);
-    const sumSin =
-      Math.sin(phiBazi) + Math.sin(phiZiwei) + Math.sin(phiAstro) + Math.sin(phiRhythm);
-    const kuramotoR = Math.hypot(sumCos, sumSin) / 4; // 0..1
-    const resonanceIndex = Math.round(kuramotoR * 100);
-
-    // Per-track Breakthrough intensity (5..95)
-    const tb: Record<ForecastTrackId, number> = {
-      bazi: clamp(50 + dailyBreakthroughBoost + Math.sin(phiBazi) * 28 + (agency - 50) * 0.25, 10, 95),
-      ziwei: clamp(50 + Math.cos(phiZiwei) * 26 + (discipline - 50) * 0.22, 10, 95),
-      astro: clamp(50 + Math.sin(phiAstro + 0.6) * 25 + kuramotoR * 14, 10, 95),
-      rhythm: clamp(52 + Math.cos(phiRhythm) * 30 + (resilience - 50) * 0.2, 10, 95),
-    };
-
-    // Per-track Friction hazard (5..95)
-    const tf: Record<ForecastTrackId, number> = {
-      bazi: clamp(44 + baziSeverityOffset + dailyFrictionBoost + Math.cos(phiBazi * 1.3 + 1.1) * 27 - (stability - 50) * 0.22, 8, 92),
-      ziwei: clamp(46 + Math.sin(phiZiwei * 1.4 - 0.5) * 28 - (relational - 50) * 0.2, 8, 92),
-      astro: clamp(45 + Math.cos(phiAstro * 1.2 + 2.0) * 26 + (1 - kuramotoR) * 14, 8, 92),
-      rhythm: clamp(42 - Math.cos(phiRhythm) * 24 + (50 - stability) * 0.2, 8, 92),
-    };
-
-    // Per-track Energy Recharge need (5..95)
-    const tr: Record<ForecastTrackId, number> = {
-      bazi: clamp(46 - Math.sin(phiBazi + 0.4) * 24, 10, 92),
-      ziwei: clamp(45 - Math.cos(phiZiwei + 0.7) * 22, 10, 92),
-      astro: clamp(48 - Math.sin(phiAstro - 0.3) * 23, 10, 92),
-      rhythm: clamp(50 - Math.cos(phiRhythm) * 32 - (resilience - 50) * 0.22, 10, 94),
-    };
-
-    const breakthroughPct = Math.round(
-      clamp(
-        tb.bazi * weightMap.bazi +
-          tb.ziwei * weightMap.ziwei +
-          tb.astro * weightMap.astro +
-          tb.rhythm * weightMap.rhythm +
-          (kuramotoR - 0.5) * 12,
-        8,
-        96
-      )
-    );
-
-    const frictionPct = Math.round(
-      clamp(
-        tf.bazi * weightMap.bazi +
-          tf.ziwei * weightMap.ziwei +
-          tf.astro * weightMap.astro +
-          tf.rhythm * weightMap.rhythm,
-        8,
-        94
-      )
-    );
-
+    const weighted = (vals: Record<ForecastTrackId, number>, w: Record<ForecastTrackId, number>) =>
+      TRACK_META.reduce((acc, { id }) => acc + vals[id] * w[id], 0);
+    const breakthroughPct = Math.round(clamp(weighted(trackScores, wBreak), 5, 95));
+    const frictionPct = Math.round(clamp(weighted(inverse, wFriction), 5, 95));
+    // 回血以自己的節奏為主，其餘看法為輔
     const rechargePct = Math.round(
-      clamp(
-        tr.bazi * weightMap.bazi +
-          tr.ziwei * weightMap.ziwei +
-          tr.astro * weightMap.astro +
-          tr.rhythm * weightMap.rhythm,
-        8,
-        94
-      )
+      clamp(0.5 * inverse.rhythm + 0.5 * weighted(inverse, wRecharge), 5, 95)
     );
+    const vals = TRACK_META.map(({ id }) => trackScores[id]);
+    const mean = vals.reduce((a, b) => a + b, 0) / vals.length;
+    const sd = Math.sqrt(vals.reduce((a, b) => a + (b - mean) ** 2, 0) / vals.length);
+    const resonanceIndex = Math.round(clamp(100 - 2.5 * sd, 0, 100));
+    const weekday = new Date(Date.UTC(raw.y, raw.m - 1, raw.d)).getUTCDay();
 
-    points.push({
+    timeline.push({
       dayOffset: d,
-      dateKey,
-      dateLabel,
-      weekdayLabel,
+      dateKey: formatDateKey(raw.y, raw.m, raw.d),
+      dateLabel: `${raw.m}/${raw.d}`,
+      weekdayLabel: `週${WEEKDAYS_ZH[weekday]}`,
+      mainRiverPct: breakthroughPct,
       breakthroughPct,
       frictionPct,
       rechargePct,
       resonanceIndex,
-      transitDayGanZhi,
-      transitSeverityLevel: dailyCollision.severityLevel,
-      trackBreakthrough: tb,
-      trackFriction: tf,
-      trackRecharge: tr,
+      transitDayGanZhi: raw.transitDayGanZhi,
+      transitSeverityLevel: raw.severityLevel,
+      trackScores,
+      trackBreakthrough: trackScores,
+      trackFriction: inverse,
+      trackRecharge: inverse,
       cues: {
         breakthrough:
-          breakthroughPct >= 72
-            ? `流日${transitDayGanZhi}（${dailyCollision.transitTenGod}，${TENGOD_CUE_STYLE[dailyCollision.transitTenGod] || "氣機活絡"}），順風窗口開啟，適合${btAngle}。`
-            : breakthroughPct >= 52
-              ? `流日${transitDayGanZhi}（${dailyCollision.transitTenGod}）節奏平穩上升，適合穩紮穩打完成手邊關鍵里程碑。`
-              : `流日${transitDayGanZhi}外在推力較緩，先盤點方向與籌碼，把主力留給高同步窗口。`,
+          breakthroughPct >= 62
+            ? `這天比平常順，適合${btAngle}。`
+            : breakthroughPct >= 50
+              ? "節奏平穩，穩紮穩打完成手邊重要的事。"
+              : "外在推力較緩，先盤點方向，把力氣留給較順的日子。",
         friction:
-          dailyCollision.severityLevel >= 2
-            ? `${dailyCollision.primaryTrigger}，重要回覆與決策建議先緩衝 2 小時再送出。`
-            : frictionPct >= 70
-              ? `流日${transitDayGanZhi}（${dailyCollision.transitTenGod}）溝通張力偏高，關鍵訊息先放 2 小時再送出。`
+          raw.severityLevel >= 2
+            ? `${raw.primaryTrigger}，重要回覆先緩一緩再送出。`
+            : frictionPct >= 62
+              ? "溝通容易擦槍，關鍵訊息先放兩小時再送出。"
               : frictionPct >= 50
-                ? `流日${transitDayGanZhi}留意細節預期落差，重要約定以文字二次確認最穩妥。`
-                : `流日${transitDayGanZhi}人際磁場和緩，適合展開坦誠對話與修補關係。`,
+                ? "留意預期落差，重要約定用文字再確認一次。"
+                : "人際磁場和緩，適合坦誠對話與修補關係。",
         recharge:
-          rechargePct >= 70
-            ? `流日${transitDayGanZhi}精力進入低谷保護期，建議${rcTip}。`
+          rechargePct >= 62
+            ? `電量進入保護期，建議${rcTip}。`
             : rechargePct >= 50
-              ? `流日${transitDayGanZhi}電量中等，維持單線專注比多工切換更省力。`
-              : `流日${transitDayGanZhi}身心電量充沛，可承接高強度創意產出或重要社交。`,
+              ? "電量中等，單線專注比多工切換更省力。"
+              : "身心電量充沛，可承接高強度產出或重要社交。",
       },
     });
   }
-
-  return points;
+  return { timeline, calibration };
 }
 
-/**
- * 3. Generate 3 concrete, falsifiable short-term predictions for the verification loop.
- */
 export function buildPredictiveForecastBundle(params: {
   analysis: UnifiedAnalysisResponse;
   living: BayesianLivingChartResult;
@@ -440,7 +588,7 @@ export function buildPredictiveForecastBundle(params: {
   baseDate?: Date;
 }): PredictiveForecastBundle {
   const hedge = computeOnlineHedgeWeights(params.verifications);
-  const timeline = compute30DayHazardTimeline({
+  const { timeline, calibration } = compute30DayHazardTimeline({
     analysis: params.analysis,
     living: params.living,
     cosinor: params.cosinor,
@@ -448,84 +596,71 @@ export function buildPredictiveForecastBundle(params: {
     baseDate: params.baseDate,
   });
 
-  const windowSlice = timeline.slice(1, 21); // Next 20 days for actionable short-term verification
-  const peakBreakthrough = [...windowSlice].sort(
-    (a, b) => b.breakthroughPct - a.breakthroughPct
-  )[0] ?? timeline[0];
-  const peakFriction = [...windowSlice].sort(
-    (a, b) => b.frictionPct - a.frictionPct
-  )[0] ?? timeline[0];
-  const peakRecharge = [...windowSlice].sort(
-    (a, b) => b.rechargePct - a.rechargePct
-  )[0] ?? timeline[0];
+  const windowSlice = timeline.slice(1, 21);
+  const peakOf = (key: "breakthroughPct" | "frictionPct" | "rechargePct") =>
+    [...windowSlice].sort((a, b) => b[key] - a[key])[0] ?? timeline[0];
+  const peaks = {
+    breakthrough: peakOf("breakthroughPct"),
+    friction: peakOf("frictionPct"),
+    recharge: peakOf("rechargePct"),
+  };
+  const probs = (day: ForecastDayPoint, cat: ForecastCategoryId) =>
+    Object.fromEntries(
+      TRACK_META.map(({ id }) => [
+        id,
+        (cat === "breakthrough" ? day.trackBreakthrough[id] : cat === "friction" ? day.trackFriction[id] : day.trackRecharge[id]) / 100,
+      ])
+    ) as Record<ForecastTrackId, number>;
 
   const forecasts: FalsifiableForecastCard[] = [
     {
-      id: `fc-breakthrough-${peakBreakthrough.dateKey}`,
+      id: `fc-breakthrough-${peaks.breakthrough.dateKey}`,
       category: "breakthrough",
       categoryLabel: "順風突破",
-      dateKey: peakBreakthrough.dateKey,
-      dateLabel: `${peakBreakthrough.dateLabel}（${peakBreakthrough.weekdayLabel}）`,
-      dayOffset: peakBreakthrough.dayOffset,
-      probabilityPct: peakBreakthrough.breakthroughPct,
-      statement: `預計在 ${peakBreakthrough.dateLabel}（流日${peakBreakthrough.transitDayGanZhi}）前後迎來順風窗口，特別有利於${ELEMENT_BREAKTHROUGH_ANGLE[params.analysis.bazi.dayMaster.xiYong[0] || params.analysis.bazi.dayMaster.element] || "主動提案與推進關鍵合作"}。`,
-      actionTip: `將本週最關鍵的推進或對話安排在 ${peakBreakthrough.dateLabel} 前後 24 小時內。`,
-      trackProbs: {
-        bazi: peakBreakthrough.trackBreakthrough.bazi / 100,
-        ziwei: peakBreakthrough.trackBreakthrough.ziwei / 100,
-        astro: peakBreakthrough.trackBreakthrough.astro / 100,
-        rhythm: peakBreakthrough.trackBreakthrough.rhythm / 100,
-      },
+      dateKey: peaks.breakthrough.dateKey,
+      dateLabel: `${peaks.breakthrough.dateLabel}（${peaks.breakthrough.weekdayLabel}）`,
+      dayOffset: peaks.breakthrough.dayOffset,
+      probabilityPct: peaks.breakthrough.breakthroughPct,
+      statement: `預計 ${peaks.breakthrough.dateLabel} 前後比平常順，適合${ELEMENT_BREAKTHROUGH_ANGLE[params.analysis.bazi.dayMaster.xiYong[0] || params.analysis.bazi.dayMaster.element] || "主動提案與推進關鍵合作"}。事前寫死，事後攤開核對。`,
+      actionTip: `把最關鍵的推進或對話安排在 ${peaks.breakthrough.dateLabel} 前後一天。`,
+      trackProbs: probs(peaks.breakthrough, "breakthrough"),
     },
     {
-      id: `fc-friction-${peakFriction.dateKey}`,
+      id: `fc-friction-${peaks.friction.dateKey}`,
       category: "friction",
       categoryLabel: "人際摩擦",
-      dateKey: peakFriction.dateKey,
-      dateLabel: `${peakFriction.dateLabel}（${peakFriction.weekdayLabel}）`,
-      dayOffset: peakFriction.dayOffset,
-      probabilityPct: peakFriction.frictionPct,
-      statement: `預計在 ${peakFriction.dateLabel}（流日${peakFriction.transitDayGanZhi}${peakFriction.transitSeverityLevel >= 2 ? `・${getTransitTensionProfile(peakFriction.transitSeverityLevel).badgeLabel}` : ""}）前後溝通張力升高，容易出現計畫微調、預期落差或節奏拉扯。`,
-      actionTip: "當天遇到分歧或臨時變動先延後 2 小時再拍板，能避開多數內耗。",
-      trackProbs: {
-        bazi: peakFriction.trackFriction.bazi / 100,
-        ziwei: peakFriction.trackFriction.ziwei / 100,
-        astro: peakFriction.trackFriction.astro / 100,
-        rhythm: peakFriction.trackFriction.rhythm / 100,
-      },
+      dateKey: peaks.friction.dateKey,
+      dateLabel: `${peaks.friction.dateLabel}（${peaks.friction.weekdayLabel}）`,
+      dayOffset: peaks.friction.dayOffset,
+      probabilityPct: peaks.friction.frictionPct,
+      statement: `預計 ${peaks.friction.dateLabel} 前後溝通張力升高，容易出現計畫微調或預期落差${peaks.friction.transitSeverityLevel >= 2 ? `（${getTransitTensionProfile(peaks.friction.transitSeverityLevel).badgeLabel}）` : ""}。事前寫死，事後攤開核對。`,
+      actionTip: "當天遇到分歧先延後兩小時再拍板，能避開多數內耗。",
+      trackProbs: probs(peaks.friction, "friction"),
     },
     {
-      id: `fc-recharge-${peakRecharge.dateKey}`,
+      id: `fc-recharge-${peaks.recharge.dateKey}`,
       category: "recharge",
       categoryLabel: "能量低谷",
-      dateKey: peakRecharge.dateKey,
-      dateLabel: `${peakRecharge.dateLabel}（${peakRecharge.weekdayLabel}）`,
-      dayOffset: peakRecharge.dayOffset,
-      probabilityPct: peakRecharge.rechargePct,
-      statement: `預計在 ${peakRecharge.dateLabel}（流日${peakRecharge.transitDayGanZhi}）前後身心電量進入保護期，專注力易受雜訊消耗。`,
+      dateKey: peaks.recharge.dateKey,
+      dateLabel: `${peaks.recharge.dateLabel}（${peaks.recharge.weekdayLabel}）`,
+      dayOffset: peaks.recharge.dayOffset,
+      probabilityPct: peaks.recharge.rechargePct,
+      statement: `預計 ${peaks.recharge.dateLabel} 前後身心電量進入保護期，專注力易受雜訊消耗。事前寫死，事後攤開核對。`,
       actionTip: `提早留出空白時段，${ELEMENT_RECHARGE_TIP[params.analysis.bazi.dayMaster.element] || "避免把硬仗排在電量最低點"}。`,
-      trackProbs: {
-        bazi: peakRecharge.trackRecharge.bazi / 100,
-        ziwei: peakRecharge.trackRecharge.ziwei / 100,
-        astro: peakRecharge.trackRecharge.astro / 100,
-        rhythm: peakRecharge.trackRecharge.rhythm / 100,
-      },
+      trackProbs: probs(peaks.recharge, "recharge"),
     },
   ];
-
-  const natalConflictSeverity = analyzeBaziBranchInteractions(
-    params.analysis.bazi.pillars.map((p) => p.zhi)
-  ).severitySummary;
 
   return {
     hedge,
     timeline,
     forecasts,
-    peaks: {
-      breakthrough: peakBreakthrough,
-      friction: peakFriction,
-      recharge: peakRecharge,
-    },
-    natalConflictSeverity,
+    peaks,
+    natalConflictSeverity: analyzeBaziBranchInteractions(
+      params.analysis.bazi.pillars.map((p) => p.zhi)
+    ).severitySummary,
+    calibration,
+    engineVersion: FORECAST_ENGINE_VERSION,
+    resetNotice: FORECAST_WEIGHT_RESET_NOTICE,
   };
 }

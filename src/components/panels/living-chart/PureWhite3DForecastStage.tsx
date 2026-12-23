@@ -16,7 +16,8 @@ import {
   type VerificationOutcome,
 } from "@/lib/engines/living-chart/predictiveForecastEngine";
 
-const VERIFICATION_STORAGE_KEY = "genshu_forecast_verifications_v1";
+// 五軌校準版：舊四軌紀錄歸零重記，不沿用
+const VERIFICATION_STORAGE_KEY = "genshu_forecast_verifications_v2";
 const QUICK_QA_STORAGE_KEY = "genshu_forecast_quick_qa_v1";
 
 interface QuickForecastQaState {
@@ -643,7 +644,7 @@ export function PureWhite3DForecastStage({
   const handleRecordOutcome = (
     forecastId: string,
     outcome: VerificationOutcome,
-    trackProbs: Record<"bazi" | "ziwei" | "astro" | "rhythm", number>
+    trackProbs: Record<"bazi" | "ziwei" | "astro" | "hd" | "rhythm", number>
   ) => {
     const next: StoredVerificationMap = {
       ...verifications,
@@ -656,7 +657,7 @@ export function PureWhite3DForecastStage({
     setVerifications(next);
     setPulseKey((k) => k + 1);
     onCalibrated?.();
-    showTransientFeedback("演算法已依實測即時重算權重");
+    showTransientFeedback("記下了，誰準誰多說一點");
     try {
       window.localStorage.setItem(VERIFICATION_STORAGE_KEY, JSON.stringify(next));
     } catch {
@@ -961,19 +962,23 @@ export function PureWhite3DForecastStage({
           <div className="flex items-center justify-between gap-2">
             <div>
               <div className="text-[11.5px] font-mono uppercase tracking-[0.14em] text-[var(--text-muted)]">
-                SELF-LEARNING WEIGHTS
+                五種看法，誰準誰多說一點
               </div>
               <div className="text-sm font-serif-editorial font-bold text-[var(--text-main)]">
-                目前最準：{bundle.hedge.bestTrack.label}
+{bundle.hedge.verifiedCount > 0
+                  ? `目前最準：${bundle.hedge.bestTrack.label}`
+                  : "五種看法一開始一樣重要"}
               </div>
             </div>
             <div className="text-right">
               <div className="font-mono text-xs font-bold text-[var(--accent-brand)]">
-                準度 {bundle.hedge.overallAccuracyPct}%
+{bundle.hedge.overallAccuracyPct === null
+                  ? "尚未開始驗證"
+                  : `準度 ${bundle.hedge.overallAccuracyPct}%`}
               </div>
               {bundle.hedge.verifiedCount >= 5 && (
                 <div className="font-mono text-[11.5px] text-[var(--text-muted)]">
-                  穩定準度 {bundle.hedge.trimmedAccuracyPct}%
+穩定準度 {bundle.hedge.trimmedAccuracyPct}%
                 </div>
               )}
             </div>
@@ -1023,8 +1028,8 @@ export function PureWhite3DForecastStage({
           <div className="text-[11px] text-[var(--text-muted)] pt-1 border-t border-[var(--border-subtle)] flex items-center justify-between gap-2 flex-wrap">
             <span>
               {bundle.hedge.verifiedCount > 0
-                ? `已依 ${bundle.hedge.verifiedCount} 筆實測自動校準權重。`
-                : "點選左側「準 / 偏 / 無」觀察權重演進。"}
+                ? `已依 ${bundle.hedge.verifiedCount} 筆核對調整看法輕重，順風、摩擦、回血分開記分。`
+                : "換了真看法，舊分數歸零重記。點左側「準 / 偏 / 無」開始核對。"}
             </span>
             <span className="font-mono text-xs text-[var(--text-secondary)]">
               原局沖刑 L{bundle.natalConflictSeverity.maxLevel}
