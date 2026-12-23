@@ -7,7 +7,7 @@
 
 | Metric | Live Value | Source of Truth |
 | :--- | :--- | :--- |
-| **Package Version / SW Cache** | `12.338.0` (`v12.338`) / `v82` | `package.json` · `public/sw.js` |
+| **Package Version / SW Cache** | `12.339.0` (`v12.339`) / `v82` | `package.json` · `public/sw.js` |
 | **SEO Release Timestamp** | `2026-12-23T00:00:00.000Z` | `src/lib/seoRoutes.ts` (`SITE_RELEASE_LASTMOD`) |
 | **Audited Classical & Narrative DBs** | **108 modules** (`3415.7 KB` / `52,833 lines`) | `src/lib/data/kbManifest.generated.ts` |
 | **Deterministic Engine Modules** | **99 files** | `src/lib/engines/**/*.ts` |
@@ -24,7 +24,7 @@
 ## 2. Mandatory Verification & Release Commands (`package.json`)
 
 - `npm run release` → `node scripts/release-bump.mjs`
-- `npm run verify` → `npm run kb:audit && npm run tarot:audit && npm run sync:audit && npm run design:audit && npm run test:engines && npm run typecheck`
+- `npm run verify` → `node scripts/verify.mjs`
 - `npm run docs:sync` → `node scripts/sync-docs.mjs`
 - `npm run kb:audit` → `node scripts/sync-knowledge-db.mjs --audit-only`
 - `npm run tarot:audit` → `node scripts/audit-tarot-quiz.mjs`

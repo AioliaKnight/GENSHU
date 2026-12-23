@@ -2,6 +2,10 @@
 
 > Active recent releases (`v12.230`–latest). Older historical releases are preserved in [`docs/archive/CHANGELOG_ARCHIVE.md`](./docs/archive/CHANGELOG_ARCHIVE.md).
 
+## [12.339.0] - 2026-12-23
+### Changed
+- **工作流程減法與 RAG 檢索層**：刪 release 內重複 audit、合併單一 gate、依批型分級驗證（文件批 verify:fast）、截圖只限視覺批；新增 `npm run rag` 先檢索證據再動手。盤點見 `docs/WORKFLOW_AUDIT_RAG.md`。引擎未動。
+
 ## [12.332.0] - 2026-12-23
 ### Fixed
 - **導航欄飄移消失（iOS Safari）**：底欄/頂欄原為 92% 不透明底＋backdrop-blur（底欄 blur 18px、頂欄 blur 24px），iOS 動態工具列捲動時模糊重繪落後，導航飄移或短暫消失；改不透明底去 blur 並釘住合成層（translateZ/backface），活盤子底欄與塔羅卡頁頂欄同修。切頁 view-transition root 不再淡出（固定導航在 root 快照內，淡出即消失，CIS §9.4 同步），只保留 HERO wordmark 同名連續性。鍵盤開啟時手機底欄隱藏，不再浮在畫面中間。引擎未動。

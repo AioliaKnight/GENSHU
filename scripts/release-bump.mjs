@@ -109,8 +109,8 @@ if (fs.existsSync(seoPath)) {
 }
 
 // 4. Sync Knowledge DB manifest, all living docs & run architecture sync audit
-runStep(onlineKb ? "kb:sync" : "kb:audit", "scripts/sync-knowledge-db.mjs", onlineKb ? [] : ["--audit-only"]);
+if (onlineKb) runStep("kb:sync", "scripts/sync-knowledge-db.mjs", []);
 runStep("docs:sync", "scripts/sync-docs.mjs");
-runStep("sync:audit", "scripts/audit-architecture-sync.mjs");
+// sync:audit removed: duplicate of verify gate (2026-12-23 workflow subtraction)
 
 console.log(`\n=== GENSHU Release SSOT Sync Complete (v${nextVersion.replace(/\.0$/, "")}) ===`);

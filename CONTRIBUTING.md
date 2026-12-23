@@ -8,7 +8,7 @@
 - **環境變數**：複製 `.env.example` 為 `.env.local` 進行本機選填功能測試（全站採 100% 確定性離線演算法，無需任何外部 API Key 即可完整運行所有十脈排盤與推演；完整檔案地圖與 AI 協作規範請參閱 [`docs/AI_DEVELOPER_GUIDE.md`](./docs/AI_DEVELOPER_GUIDE.md) 與 [`AGENTS.md`](./AGENTS.md)）。
 
 ## 2. 提交前必跑驗證閘門（Mandatory Gates）
-每次提交或開啟 PR 前，必須在本機確認以下指令 **零錯誤通過**：
+先 `npm run rag -- "關鍵詞"` 檢索既有證據再動手。依批型選一閘門零錯誤通過：文件/文案 `npm run verify:fast`；引擎/資料 `npm run verify`；視覺/路由 `npm run gate`（verify+build+e2e）加陰陽截圖。完整盤點見 `docs/WORKFLOW_AUDIT_RAG.md`。全套指令：
 
 ```bash
 npm run verify   # 1) kb:audit（離線典籍與敘事庫完整性稽核；即時數值見 kbManifest.generated.ts）

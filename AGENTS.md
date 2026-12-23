@@ -7,6 +7,12 @@
 > 2. **L1 Hard Invariants**: Read this `AGENTS.md` for non-negotiable guardrails, verification gates, and change routing.
 > 3. **L2 Scoped Spec + Skill**: Load only the matching Skill Bundle from [`.agent/CATALOG.md`](./.agent/CATALOG.md) and the single domain spec needed from [`docs/README.md`](./docs/README.md).
 
+## Workflow Subtraction & RAG First (2026-12-23)
+
+- **Retrieve before acting**: run `npm run rag -- "<keywords>"` (BM25 over docs/evidence, returns file:line) before proposing or generating; no hit = say unrecorded, never fabricate from memory.
+- **One gate by batch type**: docs/copy-only `npm run verify:fast`; engine/data `npm run verify`; visual/route `npm run gate` (verify+build+e2e) + Yang/Yin screenshots. Screenshots only for visual batches.
+- `npm run release` only bumps version + docs:sync (push must include `src/lib/seoRoutes.ts`); audits live solely in verify — do not re-run them inside release or report each step separately.
+
 ## 0. Operational Boundaries (Always / Ask First / Never)
 
 - **Nested Subtree Contracts**: When editing Tarot or Engines, also load [`src/features/tarot/AGENTS.md`](./src/features/tarot/AGENTS.md) or [`src/lib/engines/AGENTS.md`](./src/lib/engines/AGENTS.md).
@@ -72,3 +78,21 @@
 ## 5. Multi-App Monorepo Strategy (Unbundle -> Rebundle)
 
 Do **not** fork repositories when extracting vertical apps (`GENSHU · TAROT`, `GENSHU · BAZI`, `GENSHU · ZIWEI`). Preserve one codebase cleanly aligned to the Layer DAG so `src/lib/{data,utils,engines,types}` maps directly to `packages/core`, `src/lib/renderers/` to `packages/renderers`, `src/components/common/` + CIS tokens to `packages/ui`, and `src/lib/entitlements.ts` to `packages/entitlements` (Single GENSHU ID with Flagship downward unlock).
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
