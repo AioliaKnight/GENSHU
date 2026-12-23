@@ -11,7 +11,8 @@
  */
 
 import type { ElementName, UnifiedAnalysisResponse } from "@/lib/types";
-import { clamp, fnv1a32, round2 } from "../../utils/mathCore";
+import { clamp, round2 } from "../../utils/mathCore";
+import { BRANCHES } from "../../utils/ganZhiCore";
 
 export interface KuramotoPhaseTriggerResult {
   orderParameterR: number; // 0..1 global phase coherence
@@ -92,8 +93,19 @@ function normalPdf(z: number): number {
   return Math.exp(-0.5 * z * z) / Math.sqrt(2 * Math.PI);
 }
 
+/** Kuramoto 序參量 R = |平均 e^(iθ)|：同相位 R=1，均勻分散 R≈0。公開數學定義。 */
+export function kuramotoOrderParameter(phasesRad: number[]): number {
+  if (phasesRad.length === 0) return 0;
+  const cos = phasesRad.reduce((a, t) => a + Math.cos(t), 0) / phasesRad.length;
+  const sin = phasesRad.reduce((a, t) => a + Math.sin(t), 0) / phasesRad.length;
+  return Math.hypot(cos, sin);
+}
+
 /**
  * 1. Kuramoto Phase-Coupled Resonance & Triggering
+ * 相位來源（2026-12-24 修復）：真事件，不用命盤雜湊種子。
+ * 大運宮位、流年宮位、命宮地支、官殺/印星實測分數、EMA 壓力變化，
+ * 各自映射到圓周相位；R 只量測這些真事件此刻有多同向。
  */
 export function computeKuramotoPhaseTrigger(params: {
   analysis: UnifiedAnalysisResponse;
@@ -110,7 +122,7 @@ export function computeKuramotoPhaseTrigger(params: {
   const huaJiCount = (analysis.ziwei.huaJiAlerts ?? []).length;
 
   // 5 coupled oscillators: 大運, 流年, 節氣, 日主生理, 外境壓力
-  const labels = ["大運節律", "流年歲君", "節氣月令", "生理節律", "外境張力"];
+  const labels = ["大運宮位", "流年宮位", "命宮位置", "印星狀態", "外境張力"];
   const omega = [0.62, 0.85, 1.05, 1.18, 1.32];
   const meanOmega = omega.reduce((a, b) => a + b, 0) / omega.length;
   const sigmaOmega = Math.sqrt(
@@ -131,47 +143,29 @@ export function computeKuramotoPhaseTrigger(params: {
       Math.max(0, emaStressDelta) * 0.02,
   );
 
-  // Deterministic initial phases seeded from chart stem/branch hash
-  const seedStr = `${analysis.bazi.solarText}|${analysis.ziwei.mingPalaceBranch}`;
-  const hash = fnv1a32(seedStr);
-  const theta = labels.map((_, idx) => {
-    const raw = ((hash >>> (idx * 5)) & 0x1f) / 31;
-    return raw * 2 * Math.PI * 0.7; // bounded deterministic spread
-  });
-
-  // 24-step RK2 Kuramoto integration
-  const dt = 0.2;
-  const N = theta.length;
-  const deriv = (th: number[]) =>
-    th.map((ti, i) => {
-      let sumSin = 0;
-      for (let j = 0; j < N; j++) {
-        sumSin += Math.sin(th[j] - ti);
-      }
-      return omega[i] + (effectiveCouplingKeff / N) * sumSin;
-    });
-
-  for (let step = 0; step < 24; step++) {
-    const k1 = deriv(theta);
-    const mid = theta.map((v, i) => v + 0.5 * dt * k1[i]);
-    const k2 = deriv(mid);
-    for (let i = 0; i < N; i++) {
-      theta[i] = (theta[i] + dt * k2[i]) % (2 * Math.PI);
-    }
-  }
-
-  let cosSum = 0;
-  let sinSum = 0;
-  for (const t of theta) {
-    cosSum += Math.cos(t);
-    sinSum += Math.sin(t);
-  }
-  const orderParameterR = round2(Math.hypot(cosSum / N, sinSum / N));
+  // 真事件相位：宮位/地支在十二宮圓周上的位置 + 實測分數映射
+  const palacePhase = (name: string | undefined) => {
+    const idx = analysis.ziwei.palaces.findIndex((pl) => pl.name === name);
+    return ((idx >= 0 ? idx : 0) / 12) * 2 * Math.PI;
+  };
+  const branchPhase = (branch: string | undefined) => {
+    const idx = BRANCHES.indexOf((branch ?? "子") as (typeof BRANCHES)[number]);
+    return ((idx >= 0 ? idx : 0) / 12) * 2 * Math.PI;
+  };
+  const scorePhase = (score: number) => (clamp(score, 0, 100) / 100) * 2 * Math.PI;
+  const theta = [
+    palacePhase(analysis.ziwei.targetYearInfo.decadalPalace),
+    palacePhase(analysis.ziwei.targetYearInfo.yearlyPalace),
+    branchPhase(analysis.ziwei.mingPalaceBranch),
+    scorePhase(yinxingScore),
+    scorePhase(guanshaScore + Math.max(0, emaStressDelta) * 2),
+  ];
+  const orderParameterR = round2(kuramotoOrderParameter(theta));
   const couplingRatio = round2(effectiveCouplingKeff / Math.max(0.05, criticalCouplingKc));
 
   let regime: KuramotoPhaseTriggerResult["regime"] = "相位分散（緩衝期）";
   let plainSummary =
-    "大運、流年與生理節律目前保持錯峰分散，外在變數不易同時疊加引爆，適合穩步調整節奏。";
+    "大運、流年與命宮位置目前保持錯峰分散，外在變數不易同時疊加引爆，適合穩步調整節奏。";
 
   if (couplingRatio >= 0.92 && couplingRatio <= 1.2 && orderParameterR >= 0.65) {
     regime = "相變臨界（應期將至）";
@@ -180,7 +174,7 @@ export function computeKuramotoPhaseTrigger(params: {
   } else if (orderParameterR >= 0.78 && couplingRatio > 1.2) {
     regime = "高度共振（順勢放大）";
     plainSummary =
-      "流年、月令與個人狀態已進入高度同頻鎖定，做對方向會事半功倍，但若硬扛壓力也會被同頻放大。";
+      "流年、命宮與個人狀態已進入高度同頻鎖定，做對方向會事半功倍，但若硬扛壓力也會被同頻放大。";
   }
 
   return {

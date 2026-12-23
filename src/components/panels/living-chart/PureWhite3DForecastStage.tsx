@@ -10,13 +10,14 @@ import type {
 } from "@/lib/engines/computationalMetaphysicsEngine";
 import {
   buildPredictiveForecastBundle,
+  FORECAST_ENGINE_VERSION,
   type ForecastCategoryId,
   type ForecastDayPoint,
   type StoredVerificationMap,
   type VerificationOutcome,
 } from "@/lib/engines/living-chart/predictiveForecastEngine";
 
-// 五軌校準版：舊四軌紀錄歸零重記，不沿用
+// 紫微流日＋心情天氣版：舊版紀錄歸零重記，不沿用
 const VERIFICATION_STORAGE_KEY = "genshu_forecast_verifications_v2";
 const QUICK_QA_STORAGE_KEY = "genshu_forecast_quick_qa_v1";
 
@@ -80,6 +81,7 @@ const CATEGORY_TABS: Array<{
   { id: "breakthrough", label: "順風突破" },
   { id: "friction", label: "人際摩擦" },
   { id: "recharge", label: "能量低谷" },
+  { id: "mood", label: "心情天氣" },
 ];
 
 function getDayValue(day: ForecastDayPoint, cat: ForecastCategoryId, qa: QuickForecastQaState): number {
@@ -88,7 +90,9 @@ function getDayValue(day: ForecastDayPoint, cat: ForecastCategoryId, qa: QuickFo
       ? day.breakthroughPct
       : cat === "friction"
         ? day.frictionPct
-        : day.rechargePct;
+        : cat === "mood"
+          ? day.moodPct
+          : day.rechargePct;
 
   if (cat === "breakthrough") {
     if (qa.energy === "high") base += 5;
@@ -651,6 +655,7 @@ export function PureWhite3DForecastStage({
       [forecastId]: {
         outcome,
         recordedAt: new Date().toISOString(),
+        engineVersion: FORECAST_ENGINE_VERSION,
         trackProbs,
       },
     };

@@ -783,7 +783,10 @@ export async function run(ctx) {
       const {
         computeOnlineHedgeWeights,
         buildPredictiveForecastBundle,
+        computeZiWeiDailyTransit,
+        FORECAST_ENGINE_VERSION,
       } = await import("../../src/lib/engines/living-chart/predictiveForecastEngine.ts");
+      const V = FORECAST_ENGINE_VERSION;
 
       const baseHedge = computeOnlineHedgeWeights({});
       assert.equal(baseHedge.verifiedCount, 0);
@@ -797,7 +800,7 @@ export async function run(ctx) {
       assert.equal(legacyHedge.verifiedCount, 0, "Legacy four-track records reset");
       assert.equal(legacyHedge.resetExcludedCount, 1, "Reset count disclosed");
       const catHedge = computeOnlineHedgeWeights({
-        "fc-friction-2026-12-29": { outcome: "hit", recordedAt: "2026-12-29T00:00:00Z", trackProbs: { bazi: 0.9, ziwei: 0.5, astro: 0.5, hd: 0.5, rhythm: 0.5 } },
+        "fc-friction-2026-12-29": { outcome: "hit", recordedAt: "2026-12-29T00:00:00Z", engineVersion: V, trackProbs: { bazi: 0.9, ziwei: 0.5, astro: 0.5, hd: 0.5, rhythm: 0.5 } },
       });
       assert.equal(catHedge.byCategory.friction.verifiedCount, 1, "Category scoring separate");
       assert.equal(catHedge.byCategory.breakthrough.verifiedCount, 0, "Categories do not mix");
@@ -807,7 +810,7 @@ export async function run(ctx) {
         f1: {
           outcome: "hit",
           recordedAt: "2026-12-17T12:00:00Z",
-          trackProbs: { bazi: 0.9, ziwei: 0.5, astro: 0.15, hd: 0.5, rhythm: 0.6 },
+          engineVersion: V, trackProbs: { bazi: 0.9, ziwei: 0.5, astro: 0.15, hd: 0.5, rhythm: 0.6 },
         },
       });
       assert.equal(trainedHedge.verifiedCount, 1);
@@ -817,11 +820,11 @@ export async function run(ctx) {
       assert.ok(baziW > astroW, `Accurate track bazi (${baziW}%) must outweigh inaccurate astro (${astroW}%)`);
       assert.equal(trainedHedge.bestTrack.id, "bazi");
       const trimmedHedge = computeOnlineHedgeWeights({
-        v1: { outcome: "hit", recordedAt: "2026-12-01T00:00:00Z", trackProbs: { bazi: 0.9, ziwei: 0.85, astro: 0.8, hd: 0.8, rhythm: 0.8 } },
-        v2: { outcome: "hit", recordedAt: "2026-12-02T00:00:00Z", trackProbs: { bazi: 0.85, ziwei: 0.8, astro: 0.75, hd: 0.8, rhythm: 0.8 } },
-        v3: { outcome: "hit", recordedAt: "2026-12-03T00:00:00Z", trackProbs: { bazi: 0.88, ziwei: 0.82, astro: 0.78, hd: 0.8, rhythm: 0.79 } },
-        v4: { outcome: "hit", recordedAt: "2026-12-04T00:00:00Z", trackProbs: { bazi: 0.86, ziwei: 0.81, astro: 0.76, hd: 0.8, rhythm: 0.82 } },
-        v5: { outcome: "miss", recordedAt: "2026-12-05T00:00:00Z", trackProbs: { bazi: 0.95, ziwei: 0.95, astro: 0.95, hd: 0.95, rhythm: 0.95 } },
+        v1: { outcome: "hit", recordedAt: "2026-12-01T00:00:00Z", engineVersion: V, trackProbs: { bazi: 0.9, ziwei: 0.85, astro: 0.8, hd: 0.8, rhythm: 0.8 } },
+        v2: { outcome: "hit", recordedAt: "2026-12-02T00:00:00Z", engineVersion: V, trackProbs: { bazi: 0.85, ziwei: 0.8, astro: 0.75, hd: 0.8, rhythm: 0.8 } },
+        v3: { outcome: "hit", recordedAt: "2026-12-03T00:00:00Z", engineVersion: V, trackProbs: { bazi: 0.88, ziwei: 0.82, astro: 0.78, hd: 0.8, rhythm: 0.79 } },
+        v4: { outcome: "hit", recordedAt: "2026-12-04T00:00:00Z", engineVersion: V, trackProbs: { bazi: 0.86, ziwei: 0.81, astro: 0.76, hd: 0.8, rhythm: 0.82 } },
+        v5: { outcome: "miss", recordedAt: "2026-12-05T00:00:00Z", engineVersion: V, trackProbs: { bazi: 0.95, ziwei: 0.95, astro: 0.95, hd: 0.95, rhythm: 0.95 } },
       });
       assert.ok(
         trimmedHedge.trimmedAccuracyPct > trimmedHedge.overallAccuracyPct,
@@ -849,17 +852,17 @@ export async function run(ctx) {
         assert.ok(day.transitSeverityLevel >= 0 && day.transitSeverityLevel <= 3);
         assert.ok(day.cues.breakthrough.length > 0 && day.cues.friction.length > 0 && day.cues.recharge.length > 0);
       }
-      assert.equal(bundle.forecasts.length, 3, "Must output exactly 3 falsifiable forecasts");
+      assert.equal(bundle.forecasts.length, 4, "Must output exactly 4 falsifiable forecasts (incl. mood)");
       assert.equal(bundle.calibration.length, 5, "Five-track calibration disclosed");
       assert.ok(bundle.calibration.every((c) => c.windowDays === 365), "One-year calibration window");
-      assert.equal(bundle.calibration.find((c) => c.id === "ziwei").centerKind, "mode", "ZiWei mode-centered");
+      assert.equal(bundle.calibration.find((c) => c.id === "ziwei").centerKind, "mean", "ZiWei daily varies, mean-centered");
       for (const day of bundle.timeline) {
         for (const id of ["bazi", "astro", "hd", "ziwei", "rhythm"]) {
           assert.ok(day.trackScores[id] >= 5 && day.trackScores[id] <= 95, `Calibrated ${id} in range`);
         }
       }
       const ziweiScores = new Set(bundle.timeline.map((d) => d.trackScores.ziwei));
-      assert.ok(ziweiScores.size <= 3, "ZiWei monthly step, not fake daily");
+      assert.ok(ziweiScores.size >= 3, "ZiWei monthly base + daily rhythm varies by day");
       assert.ok(bundle.timeline.every((d) => d.mainRiverPct === d.breakthroughPct), "One main river line");
       assert.ok(bundle.peaks.breakthrough && bundle.peaks.friction && bundle.peaks.recharge);
       assert.ok(
@@ -889,6 +892,62 @@ export async function run(ctx) {
         altBundle.forecasts.map((f) => f.statement).join("|"),
         "Distinct natal charts must produce personalized, non-boilerplate forecast statements"
       );
+      // --- 紫微流日交叉驗證：自寫口徑 vs iztro 公開口徑（MIT，只核對不抄碼）---
+      {
+        const { astro } = await import("iztro");
+        const { Solar } = await import("lunar-typescript");
+        const { computeSexagenaryDayPillar } = await import("../../src/lib/engines/baziInteractionsEngine.ts");
+        const astrolabe = astro.bySolar("1991-8-4", 5, "male", true, "zh-TW");
+        for (const [y, m, d] of [[2026, 12, 24], [2026, 12, 25], [2027, 1, 8], [2027, 1, 22], [2027, 2, 17]]) {
+          const h = astrolabe.horoscope(`${y}-${m}-${d}`, 6);
+          const lunar = Solar.fromYmd(y, m, d).getLunar();
+          const mine = computeZiWeiDailyTransit({
+            monthlyPalaceIndex: h.monthly.index,
+            lunarDay: lunar.getDay(),
+            dayStem: computeSexagenaryDayPillar(y, m, d).slice(0, 1),
+          });
+          assert.equal(mine.dailyPalaceIndex, h.daily.index, `ZiWei daily palace must match iztro ${y}-${m}-${d}`);
+          assert.deepEqual(mine.mutagens, [...h.daily.mutagen], `ZiWei daily mutagens must match iztro ${y}-${m}-${d}`);
+        }
+        // 心情天氣分類記分不混其他類
+        assert.ok(bundle.forecasts.some((f) => f.category === "mood"), "Mood forecast card exists");
+        assert.ok(bundle.timeline.every((day) => day.moodPct >= 5 && day.moodPct <= 95), "Mood pct in range");
+        assert.ok(bundle.timeline[0].cues.mood.length > 0, "Mood cue plain language");
+        const moodHedge = computeOnlineHedgeWeights({
+          "fc-mood-2026-12-29": { outcome: "hit", recordedAt: "2026-12-29T00:00:00Z", engineVersion: V, trackProbs: { bazi: 0.8, ziwei: 0.6, astro: 0.5, hd: 0.5, rhythm: 0.7 } },
+        });
+        assert.equal(moodHedge.byCategory.mood.verifiedCount, 1, "Mood scored separately");
+        assert.equal(moodHedge.byCategory.friction.verifiedCount, 0, "Mood does not mix into friction");
+        // 舊版（無版本標記）歸零排除
+        const oldV = computeOnlineHedgeWeights({
+          x: { outcome: "hit", recordedAt: "2026-12-01T00:00:00Z", trackProbs: { bazi: 0.9, ziwei: 0.5, astro: 0.5, hd: 0.5, rhythm: 0.5 } },
+        });
+        assert.equal(oldV.verifiedCount, 0, "Old engine-version records reset");
+        assert.equal(oldV.resetExcludedCount, 1, "Reset disclosed");
+      }
+      // --- 共振真事件：R 邊界 + 無雜湊種子 ---
+      {
+        const { kuramotoOrderParameter } = await import("../../src/lib/engines/living-chart/metaphysicalV2Modules.ts");
+        assert.ok(Math.abs(kuramotoOrderParameter([0, 0, 0, 0, 0]) - 1) < 1e-9, "Same phase R=1");
+        const spread = [0, 1, 2, 3, 4].map((i) => (i / 5) * 2 * Math.PI);
+        assert.ok(kuramotoOrderParameter(spread) < 0.01, "Uniform spread R~0");
+        const src = fs.readFileSync(path.join(process.cwd(), "src/lib/engines/living-chart/metaphysicalV2Modules.ts"), "utf8");
+        assert.ok(!src.includes("fnv1a32"), "Resonance must not use hash seed phases");
+      }
+      // --- 心情 EMA 二軸 ---
+      {
+        const { computeMoodWeather } = await import("../../src/lib/engines/living-chart/dailyEmaPulseEngine.ts");
+        const few = computeMoodWeather([{ dateKey: "2026-12-24", valence: 0.8, arousal: 0.6, answeredAt: "2026-12-24T10:00:00Z" }]);
+        assert.equal(few.status, "insufficient_data", "No synthetic mood sequence");
+        assert.equal(few.valenceEma, null);
+        const ready = computeMoodWeather([
+          { dateKey: "2026-12-22", valence: 0.2, arousal: 0.3, answeredAt: "2026-12-22T10:00:00Z" },
+          { dateKey: "2026-12-23", valence: 0.3, arousal: 0.4, answeredAt: "2026-12-23T10:00:00Z" },
+          { dateKey: "2026-12-24", valence: 0.9, arousal: 0.8, answeredAt: "2026-12-24T10:00:00Z" },
+        ]);
+        assert.equal(ready.status, "ready");
+        assert.ok(ready.valenceEma > 0.3 && ready.valenceEma < 0.9, "EMA smooths, not last value");
+      }
     }
   });
 

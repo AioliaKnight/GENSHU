@@ -437,3 +437,61 @@ export function selectAdaptiveEmaQuestion(
     selectionReason,
   };
 }
+
+/**
+ * 心情天氣二軸打卡（2026-12-24，Lee 批准）
+ * 效價 valence（陰天↔晴天）× 喚醒 arousal（想睡↔精神），各 0..1、中心 0.5。
+ * 概念借 Affective Slider 二軸量測（CC），視覺與文案用 GENSHU 自己的語言。
+ * 真資料：使用者每日打卡；EMA 平滑個人節律；無打卡明說資料不足，不合成。
+ * 非診斷、非諮商；持續低落顯示 1925。
+ */
+export interface MoodWeatherEntry {
+  dateKey: string;
+  valence: number; // 0 陰天 .. 1 晴天
+  arousal: number; // 0 想睡 .. 1 精神
+  answeredAt: string;
+}
+
+export interface MoodWeatherSummary {
+  status: "insufficient_data" | "ready";
+  sampleCount: number;
+  valenceEma: number | null;
+  arousalEma: number | null;
+  weatherLabel: string;
+  supportNote: string | null;
+}
+
+export function computeMoodWeather(entries: MoodWeatherEntry[], alpha = 0.35): MoodWeatherSummary {
+  const sorted = [...entries]
+    .filter((e) => Number.isFinite(e.valence) && Number.isFinite(e.arousal))
+    .sort((a, b) => a.dateKey.localeCompare(b.dateKey));
+  if (sorted.length < 3) {
+    return {
+      status: "insufficient_data",
+      sampleCount: sorted.length,
+      valenceEma: null,
+      arousalEma: null,
+      weatherLabel: "心情天氣還在累積，點星三天後開始看節奏",
+      supportNote: null,
+    };
+  }
+  const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
+  let v = clamp01(sorted[0].valence);
+  let a = clamp01(sorted[0].arousal);
+  for (const e of sorted.slice(1)) {
+    v = alpha * clamp01(e.valence) + (1 - alpha) * v;
+    a = alpha * clamp01(e.arousal) + (1 - alpha) * a;
+  }
+  const weatherLabel =
+    v >= 0.65 ? (a >= 0.55 ? "晴天有風，精神不錯" : "晴天微涼，舒服放鬆")
+    : v >= 0.45 ? (a >= 0.55 ? "多雲轉晴，忙但不悶" : "多雲，慢慢來就好")
+    : a >= 0.55 ? "陰天悶熱，先降溫再說話" : "陰天想睡，先休息不自責";
+  return {
+    status: "ready",
+    sampleCount: sorted.length,
+    valenceEma: Math.round(v * 1000) / 1000,
+    arousalEma: Math.round(a * 1000) / 1000,
+    weatherLabel,
+    supportNote: v < 0.35 ? "若低落持續，請撥 1925 安心專線，或找信任的人聊聊。" : null,
+  };
+}

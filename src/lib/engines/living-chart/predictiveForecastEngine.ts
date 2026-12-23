@@ -5,7 +5,10 @@
  * 1. bazi   八字看今天的日子 — 流日干支 × 本命四柱刑沖合害
  * 2. astro  星星今天走到哪   — 真黃經流運日月水金火 × 本命七星相位
  * 3. hd     今天被接通的開關 — 人類圖流日閘門接通通道
- * 4. ziwei  這個月的底色     — 紫微流月四化落宮，農曆月階梯（月內不假裝每日變）
+ * 4. ziwei  這個月的底色     — 紫微流月四化落宮（月底色）＋流日宮位/日干四化（日節奏）
+ *    流日口徑（2026-12-24，Lee 批准）：流月命宮起初一、逐日順行一宮；
+ *    流日四化採當日日干（中州表）。與 iztro 公開口徑交叉驗證一致（測試 02.5）。
+ *    閏月以農曆月絕對值計，流派差異（斗君法/飛星宮干）不混算，證據層標明。
  * 5. rhythm 你自己的節奏     — 打卡精力餘弦擬合；無打卡恆 50 平線明標未校準
  *
  * 校準：過去一年（365 天，不偷看未來）原始分算中心與波動，
@@ -33,17 +36,18 @@ import {
 import { getGeocentricLongitude } from "../natalChartEngine";
 import { calculateHumanDesignTransits } from "../humanDesignEngine";
 import { calculateZiWeiMonthlyHoroscope } from "../ziweiHoroscopeEngine";
+import { ZIWEI_SIHUA_ZHONGZHOU } from "../classicalConstants";
 import type {
   CosinorRhythmResult,
   BayesianLivingChartResult,
 } from "@/lib/engines/computationalMetaphysicsEngine";
 
-export const FORECAST_ENGINE_VERSION = "five-track-calibrated-v2";
+export const FORECAST_ENGINE_VERSION = "five-track-calibrated-v3-ziwei-daily-mood";
 export const FORECAST_WEIGHT_RESET_NOTICE =
-  "換了真看法，舊分數歸零重記，不沿用。五種看法一開始一樣重要，誰準誰多說一點，由記分本決定。";
+  "紫微看法升級為流月加流日、心情天氣新加入，舊分數歸零重記，不沿用。五種看法一開始一樣重要，誰準誰多說一點，由記分本決定。";
 
 export type ForecastTrackId = "bazi" | "ziwei" | "astro" | "hd" | "rhythm";
-export type ForecastCategoryId = "breakthrough" | "friction" | "recharge";
+export type ForecastCategoryId = "breakthrough" | "friction" | "recharge" | "mood";
 export type VerificationOutcome = "hit" | "partial" | "miss";
 
 export interface TrackWeightItem {
@@ -99,6 +103,8 @@ export interface ForecastDayPoint {
   breakthroughPct: number;
   frictionPct: number;
   rechargePct: number;
+  /** 心情天氣：摩擦反向與個人節奏合成，非診斷 */
+  moodPct: number;
   /** 五軌意見一致程度 0..100（校準分離散度換算，非相位假同步） */
   resonanceIndex: number;
   transitDayGanZhi: string;
@@ -108,6 +114,7 @@ export interface ForecastDayPoint {
   trackBreakthrough: Record<ForecastTrackId, number>;
   trackFriction: Record<ForecastTrackId, number>;
   trackRecharge: Record<ForecastTrackId, number>;
+  trackMood: Record<ForecastTrackId, number>;
   cues: Record<ForecastCategoryId, string>;
 }
 
@@ -129,6 +136,7 @@ export interface StoredVerificationMap {
     outcome: VerificationOutcome;
     recordedAt: string;
     category?: ForecastCategoryId;
+    engineVersion?: string;
     trackProbs: Partial<Record<ForecastTrackId, number>>;
   };
 }
@@ -148,11 +156,11 @@ export const FORECAST_TRACK_META: Array<{ id: ForecastTrackId; label: string }> 
   { id: "bazi", label: "八字看今天的日子" },
   { id: "astro", label: "星星今天走到哪" },
   { id: "hd", label: "今天被接通的開關" },
-  { id: "ziwei", label: "這個月的底色" },
+  { id: "ziwei", label: "這個月與今天的宮位" },
   { id: "rhythm", label: "你自己的節奏" },
 ];
 const TRACK_META = FORECAST_TRACK_META;
-const CATEGORIES: ForecastCategoryId[] = ["breakthrough", "friction", "recharge"];
+const CATEGORIES: ForecastCategoryId[] = ["breakthrough", "friction", "recharge", "mood"];
 const WEEKDAYS_ZH = ["日", "一", "二", "三", "四", "五", "六"];
 const CALIBRATION_WINDOW_DAYS = 365;
 const TARGET_SD = 12;
@@ -280,7 +288,7 @@ function hedgeFromEntries(
 }
 
 /**
- * 五軌權重：誰準誰多說一點。舊四軌紀錄（缺 hd）歸零排除。
+ * 五軌權重：誰準誰多說一點。舊版紀錄（缺 hd 或引擎版本不同）歸零排除並明說筆數。
  * 分類記分：三類各自演化，不混總準度。
  */
 export function computeOnlineHedgeWeights(
@@ -288,7 +296,7 @@ export function computeOnlineHedgeWeights(
   learningRate = 1.65
 ): OnlineHedgeState {
   const all = Object.entries(verifications);
-  const current = all.filter(([, e]) => typeof e.trackProbs?.hd === "number");
+  const current = all.filter(([, e]) => typeof e.trackProbs?.hd === "number" && e.engineVersion === FORECAST_ENGINE_VERSION);
   const resetExcludedCount = all.length - current.length;
   const entries = current.map(([, e]) => e);
   const overall = hedgeFromEntries(entries, learningRate);
@@ -351,6 +359,21 @@ const ASPECTS: Array<[number, number]> = [
   [90, -1],
   [180, -1],
 ];
+
+/**
+ * 紫微流日（自寫，口徑公開）：流月命宮起初一、逐日順行一宮；
+ * 流日四化採當日日干（中州表）。回傳流日宮位索引與四化星，
+ * 供測試與 iztro 公開口徑交叉驗證（不抄碼）。
+ */
+export function computeZiWeiDailyTransit(params: {
+  monthlyPalaceIndex: number;
+  lunarDay: number;
+  dayStem: string;
+}): { dailyPalaceIndex: number; mutagens: [string, string, string, string] } {
+  const dailyPalaceIndex = (((params.monthlyPalaceIndex + params.lunarDay - 1) % 12) + 12) % 12;
+  const table = ZIWEI_SIHUA_ZHONGZHOU[params.dayStem] || ZIWEI_SIHUA_ZHONGZHOU["甲"];
+  return { dailyPalaceIndex, mutagens: [table[0], table[1], table[2], table[3]] };
+}
 
 function buildRawScoreFn(params: {
   analysis: UnifiedAnalysisResponse;
@@ -426,12 +449,37 @@ function buildRawScoreFn(params: {
       95
     );
 
-    // 4. 紫微流月階梯（農曆月）
+    // 4. 紫微：流月月底色（55%）＋流日日節奏（45%）
     const lunar = Solar.fromYmd(y, m, d).getLunar();
     const slot = ziweiSlots(lunar.getYear()).months[Math.abs(lunar.getMonth()) - 1];
-    const ziwei = slot
+    const monthScore = slot
       ? clamp((TONE_BASE[slot.tone] ?? 50) + (slot.hitsNatalLu ? 8 : 0) - (slot.hitsNatalJi ? 8 : 0), 5, 95)
       : 50;
+    let dailyScore = 50;
+    if (slot) {
+      const daily = computeZiWeiDailyTransit({
+        monthlyPalaceIndex: slot.palaceIndex,
+        lunarDay: lunar.getDay(),
+        dayStem: gz.slice(0, 1),
+      });
+      const dailyPalace = analysis.ziwei.palaces[daily.dailyPalaceIndex];
+      const natalLuPalace = analysis.ziwei.siHuaSummary.find((x) => x.mutagen === "祿")?.palace;
+      const natalJiPalace = analysis.ziwei.siHuaSummary.find((x) => x.mutagen === "忌")?.palace;
+      const starPalace = (star: string) =>
+        analysis.ziwei.palaces.find((pl) =>
+          pl.majorStars.filter((st) => !st.borrowed).concat(pl.minorStars).some((st) => st.name === star)
+        )?.name;
+      dailyScore = clamp(
+        50 +
+          (dailyPalace?.name === natalLuPalace ? 10 : 0) -
+          (dailyPalace?.name === natalJiPalace ? 10 : 0) +
+          (starPalace(daily.mutagens[0]) === natalLuPalace ? 6 : 0) -
+          (starPalace(daily.mutagens[3]) === natalJiPalace ? 6 : 0),
+        5,
+        95
+      );
+    }
+    const ziwei = clamp(0.55 * monthScore + 0.45 * dailyScore, 5, 95);
 
     // 5. 個人節奏：無打卡平線 50 明標未校準；有擬合才畫曲線
     let rhythm = 50;
@@ -480,7 +528,7 @@ export function compute30DayHazardTimeline(params: {
     if (id === "rhythm" && cosinor.status !== "fitted") {
       return { id, label, center: 50, sd: 0, centerKind: "flat" as const, windowDays: CALIBRATION_WINDOW_DAYS };
     }
-    const kind = id === "ziwei" ? "mode" : "mean";
+    const kind = "mean" as const;
     const { center, sd } = trackCalibrationStats(values, kind);
     return {
       id,
@@ -504,6 +552,7 @@ export function compute30DayHazardTimeline(params: {
   const wBreak = weightOf("breakthrough");
   const wFriction = weightOf("friction");
   const wRecharge = weightOf("recharge");
+  const wMood = weightOf("mood");
 
   const dmElement = analysis.bazi.dayMaster.element || "木";
   const xiYongPrimary = analysis.bazi.dayMaster.xiYong[0] || dmElement;
@@ -531,6 +580,10 @@ export function compute30DayHazardTimeline(params: {
     const rechargePct = Math.round(
       clamp(0.5 * inverse.rhythm + 0.5 * weighted(inverse, wRecharge), 5, 95)
     );
+    // 心情天氣：摩擦越低、個人節奏越穩，心情越晴；非診斷、非諮商
+    const moodPct = Math.round(
+      clamp(0.5 * (100 - frictionPct) + 0.5 * weighted(trackScores, wMood) * 0.5 + 0.25 * trackScores.rhythm, 5, 95)
+    );
     const vals = TRACK_META.map(({ id }) => trackScores[id]);
     const mean = vals.reduce((a, b) => a + b, 0) / vals.length;
     const sd = Math.sqrt(vals.reduce((a, b) => a + (b - mean) ** 2, 0) / vals.length);
@@ -546,6 +599,7 @@ export function compute30DayHazardTimeline(params: {
       breakthroughPct,
       frictionPct,
       rechargePct,
+      moodPct,
       resonanceIndex,
       transitDayGanZhi: raw.transitDayGanZhi,
       transitSeverityLevel: raw.severityLevel,
@@ -553,6 +607,7 @@ export function compute30DayHazardTimeline(params: {
       trackBreakthrough: trackScores,
       trackFriction: inverse,
       trackRecharge: inverse,
+      trackMood: trackScores,
       cues: {
         breakthrough:
           breakthroughPct >= 62
@@ -568,6 +623,12 @@ export function compute30DayHazardTimeline(params: {
               : frictionPct >= 50
                 ? "留意預期落差，重要約定用文字再確認一次。"
                 : "人際磁場和緩，適合坦誠對話與修補關係。",
+        mood:
+          moodPct >= 62
+            ? "心情天氣偏晴，適合把想說的話好好說完。"
+            : moodPct >= 50
+              ? "心情多雲，給自己留一點空白，不用硬撐晴天。"
+              : "心情偏陰，先照顧睡眠與吃飯；若持續低落，請撥 1925 安心專線聊聊。",
         recharge:
           rechargePct >= 62
             ? `電量進入保護期，建議${rcTip}。`
@@ -597,18 +658,19 @@ export function buildPredictiveForecastBundle(params: {
   });
 
   const windowSlice = timeline.slice(1, 21);
-  const peakOf = (key: "breakthroughPct" | "frictionPct" | "rechargePct") =>
+  const peakOf = (key: "breakthroughPct" | "frictionPct" | "rechargePct" | "moodPct") =>
     [...windowSlice].sort((a, b) => b[key] - a[key])[0] ?? timeline[0];
   const peaks = {
     breakthrough: peakOf("breakthroughPct"),
     friction: peakOf("frictionPct"),
     recharge: peakOf("rechargePct"),
+    mood: peakOf("moodPct"),
   };
   const probs = (day: ForecastDayPoint, cat: ForecastCategoryId) =>
     Object.fromEntries(
       TRACK_META.map(({ id }) => [
         id,
-        (cat === "breakthrough" ? day.trackBreakthrough[id] : cat === "friction" ? day.trackFriction[id] : day.trackRecharge[id]) / 100,
+        (cat === "breakthrough" ? day.trackBreakthrough[id] : cat === "friction" ? day.trackFriction[id] : cat === "mood" ? day.trackMood[id] : day.trackRecharge[id]) / 100,
       ])
     ) as Record<ForecastTrackId, number>;
 
@@ -648,6 +710,18 @@ export function buildPredictiveForecastBundle(params: {
       statement: `預計 ${peaks.recharge.dateLabel} 前後身心電量進入保護期，專注力易受雜訊消耗。事前寫死，事後攤開核對。`,
       actionTip: `提早留出空白時段，${ELEMENT_RECHARGE_TIP[params.analysis.bazi.dayMaster.element] || "避免把硬仗排在電量最低點"}。`,
       trackProbs: probs(peaks.recharge, "recharge"),
+    },
+    {
+      id: `fc-mood-${peaks.mood.dateKey}`,
+      category: "mood",
+      categoryLabel: "心情天氣",
+      dateKey: peaks.mood.dateKey,
+      dateLabel: `${peaks.mood.dateLabel}（${peaks.mood.weekdayLabel}）`,
+      dayOffset: peaks.mood.dayOffset,
+      probabilityPct: peaks.mood.moodPct,
+      statement: `預計 ${peaks.mood.dateLabel} 前後心情天氣偏晴，摩擦較低、節奏較穩。事前寫死，事後攤開核對；這是節奏整理，不是診斷。`,
+      actionTip: "把想好好說的話、想見的人，排在心情偏晴的日子。",
+      trackProbs: probs(peaks.mood, "mood"),
     },
   ];
 
