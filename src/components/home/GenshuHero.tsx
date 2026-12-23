@@ -21,6 +21,7 @@ export interface HeroVariant {
   term?: string;
   season?: "春" | "夏" | "秋" | "冬";
   label: string;
+  gallery?: boolean;
 }
 
 export const HERO_VARIANTS: HeroVariant[] = [
@@ -41,6 +42,16 @@ export const HERO_VARIANTS: HeroVariant[] = [
   { id: "k", src: "/hero/genshu-hero-k.svg", mood: "yang", layout: "bottom", tone: "light", label: "三獸雲巔" },
   { id: "l", src: "/hero/genshu-hero-l.svg", mood: "yang", layout: "top", tone: "light", season: "春", label: "玄小狐春櫻" },
   { id: "m", src: "/hero/genshu-hero-m.svg", mood: "yin", layout: "left", tone: "dark", label: "雙獸月夜" },
+  { id: "n", src: "/hero/genshu-hero-n.svg", mood: "yang", layout: "top", tone: "light", season: "春", label: "窯小猊單隻" },
+  { id: "o", src: "/hero/genshu-hero-o.svg", mood: "yang", layout: "top", tone: "light", label: "玄小狐與樞小鶴" },
+  { id: "p", src: "/hero/genshu-hero-p.svg", mood: "yang", layout: "top", tone: "light", season: "春", label: "早春梅溪三獸" },
+  { id: "q", src: "/hero/genshu-hero-q.svg", mood: "both", layout: "top", tone: "light", label: "藝廊・西方獅鷲", gallery: true },
+  { id: "r", src: "/hero/genshu-hero-r.svg", mood: "both", layout: "top", tone: "light", label: "藝廊・東方九尾", gallery: true },
+  { id: "s", src: "/hero/genshu-hero-s.svg", mood: "yang", layout: "top", tone: "light", season: "夏", label: "夏荷竹三獸" },
+  { id: "t", src: "/hero/genshu-hero-t.svg", mood: "both", layout: "top", tone: "light", season: "秋", label: "秋楓晚三獸" },
+  { id: "u", src: "/hero/genshu-hero-u.svg", mood: "both", layout: "top", tone: "light", season: "秋", label: "秋日楓溪三獸" },
+  { id: "v", src: "/hero/genshu-hero-v.svg", mood: "yang", layout: "top", tone: "light", season: "夏", label: "夏日竹溪三獸" },
+  { id: "w", src: "/hero/genshu-hero-w.svg", mood: "yin", layout: "top", tone: "dark", season: "冬", label: "冬雪夜三獸" },
 ];
 
 /** 節氣暖句：節氣資訊在首頁只出現這一處，具體生活感，不報幕不倒數訓話。 */
@@ -125,7 +136,7 @@ export function GenshuHero() {
       {variant ? (
         <Image
           src={variant.src}
-          alt="玄小狐、窯小猊、樞小鶴三靈獸立繪"
+          alt={variant.label}
           width={900}
           height={1125}
           priority
@@ -144,6 +155,7 @@ export function GenshuHero() {
           <span aria-hidden="true" className="genshu-hero-rule" />
           <span className="genshu-hero-slogan">看完命盤，關掉頁面，好好生活</span>
         </span>
+        {variant?.gallery ? <span className="genshu-hero-gallery">{variant.label}</span> : null}
         {termName ? (
           <span className="genshu-hero-term">
             <span className="genshu-hero-term-name">{termName}</span>
