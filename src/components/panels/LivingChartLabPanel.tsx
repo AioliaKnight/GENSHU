@@ -17,7 +17,7 @@ import {
 import { LivingChart3DObservatoryHero } from "@/components/panels/living-chart/LivingChart3DObservatoryHero";
 import { Radar3DHologramCanvas, QuantumWave3DCanvas } from "@/components/panels/living-chart/LivingChart3DPrimitives";
 import { PureWhite3DForecastStage } from "@/components/panels/living-chart/PureWhite3DForecastStage";
-import { LivingOneRiverPrototype } from "@/components/panels/living-chart/LivingOneRiverPrototype";
+import { LivingImmersiveJourney } from "@/components/panels/living-chart/LivingImmersiveJourney";
 import { InteractiveCosmicField } from "@/components/common/InteractiveCosmicField";
 import { LivingChartPsychSuiteCard } from "@/components/panels/living-chart/LivingChartPsychSuiteCard";
 import { LivingChartRitualBar } from "@/components/panels/living-chart/LivingChartRitualBar";
@@ -834,12 +834,16 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
 
           {radarSubView === "forecast" && (
             <div className="space-y-4">
-            <LivingOneRiverPrototype
+            <LivingImmersiveJourney
               analysis={analysis}
               living={living}
               cosinor={cosinor}
               todayPulseDone={todayPulseDone}
+              checkinCount={emaEntries.length}
+              psychAnsweredCount={psychSuiteEval.irt.answeredTotal}
+              psychTotalCount={psychSuiteEval.irt.totalQuestions}
               onLightStar={() => handleSelectTab("pulse")}
+              onChat={() => handleJumpToModule("checkup", "lab-mod-psych-suite")}
             />
             <PureWhite3DForecastStage
               analysis={analysis}
