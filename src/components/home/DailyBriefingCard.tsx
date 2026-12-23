@@ -345,6 +345,18 @@ export function DailyBriefingCard({
                 ))}
               </div>
 
+              {briefing.transitEvidence?.length > 0 && (
+                <details className="text-[11.5px] leading-relaxed text-[var(--text-muted)]">
+                  <summary className="cursor-pointer font-semibold text-[var(--text-secondary)]">今日星位依據</summary>
+                  <ul className="mt-1.5 space-y-0.5">
+                    {briefing.transitEvidence.map((line) => (
+                      <li key={line}>{line}</li>
+                    ))}
+                  </ul>
+                  <p className="mt-1.5">{briefing.scoreBasis}</p>
+                </details>
+              )}
+
               {/* Practical Advice Line + Trio Mood Companion + Tactile Daily Seal */}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 bg-[var(--bg-card)]/75 rounded-lg px-3 py-2.5 border border-[var(--border-subtle)]">
                 <div className="flex items-center gap-2.5 flex-1 min-w-0">
@@ -465,7 +477,7 @@ export function DailyBriefingCard({
             {/* 4-Cell Tactile Lucky Strip */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
               <div className="rounded-xl surface-elevated border border-[var(--border-subtle)] px-3 py-2">
-                <div className="text-[11.5px] text-[var(--text-muted)]">幸運釉色</div>
+                <div className="text-[11.5px] text-[var(--text-muted)]">今日釉色</div>
                 <div className="mt-0.5 flex items-center gap-1.5 text-xs font-serif-editorial font-bold text-[var(--text-main)]">
                   <span
                     aria-hidden="true"
@@ -476,18 +488,18 @@ export function DailyBriefingCard({
                 </div>
               </div>
               <div className="rounded-xl surface-elevated border border-[var(--border-subtle)] px-3 py-2">
-                <div className="text-[11.5px] text-[var(--text-muted)]">幸運數字</div>
+                <div className="text-[11.5px] text-[var(--text-muted)]">月亮宮位</div>
                 <div className="mt-0.5 text-xs font-mono font-bold text-[var(--text-main)] tabular-nums">
                   {briefing.luckyNumber}
                 </div>
               </div>
               <Link
                 href="/natal"
-                title={`前往西洋本命星盤檢視貴人星座 ${safeCompatSign.name} 相位`}
+                title={`前往西洋本命星盤檢視金星今日所在 ${safeCompatSign.name}`}
                 className="group rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--border-strong)] px-3 py-2 transition-colors block"
               >
                 <div className="flex items-center justify-between text-[11.5px] text-[var(--text-muted)]">
-                  <span>貴人星座</span>
+                  <span>金星所在</span>
                   <ChevronRight className="w-3 h-3 opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" />
                 </div>
                 <div className="mt-0.5 flex items-center gap-1 text-xs font-serif-editorial font-bold text-[var(--text-main)] group-hover:text-[var(--accent-brand)] transition-colors truncate">

@@ -244,7 +244,7 @@ export function PwaNotificationCenterModal({
       key: "horoscope",
       icon: Sparkles,
       title: "每日星座運勢晨報",
-      desc: `${briefing.sign.name}今日綜合 ${briefing.overallScore} 分・四維運勢、幸運色與貴人方位`,
+      desc: `${briefing.sign.name}今日綜合 ${briefing.overallScore} 分・今日星位依據與黃曆`,
       tone: "tone-gold",
       badge: "晨報",
     },

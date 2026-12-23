@@ -5,7 +5,6 @@ export * from "./activeInferenceCausalEngine";
 export * from "./adaptivePsychometricsEngine";
 export * from "./computationalMetaphysicsEngine";
 export * from "./dailyEmaPulseEngine";
-export * from "./facialBioSignalEngine";
 export * from "./forecastAuditLedger";
 export * from "./idiographicDynamicsEngine";
 export * from "./livingChartBackup";

@@ -95,7 +95,8 @@ const apiRoutes = listFiles("src/app/api", (_, name) => name === "route.ts")
   .map((f) => `/api/${f.replace(/\/route\.ts$/, "")}`)
   .sort();
 
-const engineFiles = listFiles("src/lib/engines", (f) => f.endsWith(".ts") && !f.endsWith("index.ts"));
+// facialBioSignalEngine 兩檔已刪（醫療邊界死碼），遠端孤兒無引用，計數排除同下。
+const engineFiles = listFiles("src/lib/engines", (f) => f.endsWith(".ts") && !f.endsWith("index.ts") && !f.endsWith("facialBioSignalEngine.ts"));
 // TarotCardCatalogPicker.tsx 為遠端孤兒檔（本機已刪、snapshot 推送無法刪遠端、無引用），
 // 計數排除之，否則 CI 面板數比文件多 1 造成 Sync audit 漂移（2026-12-23 查明）。
 const panelFiles = listFiles(

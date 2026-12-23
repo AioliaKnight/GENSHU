@@ -7,10 +7,10 @@
 
 | Metric | Live Value | Source of Truth |
 | :--- | :--- | :--- |
-| **Package Version / SW Cache** | `12.350.0` (`v12.350`) / `v82` | `package.json` · `public/sw.js` |
+| **Package Version / SW Cache** | `12.351.0` (`v12.351`) / `v82` | `package.json` · `public/sw.js` |
 | **SEO Release Timestamp** | `2026-12-23T00:00:00.000Z` | `src/lib/seoRoutes.ts` (`SITE_RELEASE_LASTMOD`) |
 | **Audited Classical & Narrative DBs** | **108 modules** (`3415.7 KB` / `52,833 lines`) | `src/lib/data/kbManifest.generated.ts` |
-| **Deterministic Engine Modules** | **99 files** | `src/lib/engines/**/*.ts` |
+| **Deterministic Engine Modules** | **97 files** | `src/lib/engines/**/*.ts` |
 | **Serverless API Endpoints** | **18 routes** (+ `/auth/callback`) | `src/app/api/**/route.ts` |
 | **Canonical Studio Modules** | **20 modules** | `src/lib/seoRoutes.ts` (`STUDIO_ROUTES`) |
 | **Standalone Child Apps** | **1 PWA** (`/tarot-app`) | `src/lib/seoRoutes.ts` (`STANDALONE_CHILD_APPS`) |

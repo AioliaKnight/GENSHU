@@ -1,17 +1,20 @@
 import { Solar } from "lunar-typescript";
 import { computeDailyAlmanacDeep, type DailyAlmanacDeepInfo } from "./almanacDeepEngine";
 import { toTraditionalDaoistText } from "../data/daoistMetaphysicsDB";
-import { fnv1a32 } from "../utils/mathCore";
+import { clamp } from "../utils/mathCore";
+import { getGeocentricLongitude } from "./natalChartEngine";
 import { taipeiDateParts } from "../utils/taipeiTime";
 import { DAILY_HOROSCOPE_EXTRA_THEMES, DAILY_RITUAL_CLOSING_WHISPERS, SONG_KILN_EXTRA_COLORS, pickSiteLexicon } from "../data/siteWideLexiconDB";
 
 /**
  * GENSHU · 玄樞 — Deterministic East × West Daily Briefing Engine (v11.52)
  *
- * Combines Western 12-Zodiac daily transit scoring with real lunar-typescript
- * Eastern Almanac calculations (農曆、流日干支、宜忌、二十八宿、財喜福神、月相).
- * 100% deterministic & offline-first: identical date + zodiac always yields
- * consistent readings without external API latency or failure modes.
+ * Western scores come from real geocentric ecliptic longitudes (astronomy-engine
+ * via natalChartEngine) at Taipei noon, read as a whole-sign solar chart:
+ * each transiting body activates the house counted from the sign itself.
+ * Dimension scores are a published GENSHU event mapping (house weights x body
+ * relevance + retrograde adjustments, base 50) — not an accuracy claim.
+ * Eastern side uses real lunar-typescript almanac calculations.
  */
 
 export type ZodiacSignId =
@@ -201,8 +204,13 @@ export interface DailyHoroscopeBriefing {
   summary: string;
   advice: string;
   luckyColor: SongKilnColor;
+  /** Moon's whole-sign house today (1-12), shown instead of a lucky number. */
   luckyNumber: number;
+  /** Sign Venus transits today, shown instead of a compatible-sign claim. */
   compatibleSign: ZodiacSignMeta;
+  /** Plain-language true-transit evidence behind the scores. */
+  transitEvidence: string[];
+  scoreBasis: string;
   almanac: DailyAlmanacDeepInfo;
   yiList: string[];
   jiList: string[];
@@ -278,41 +286,74 @@ export function computeDailyBriefing(params: {
   const rawYi = (lunar.getDayYi() || []).slice(0, 6).map((s) => toTraditionalDaoistText(s));
   const rawJi = (lunar.getDayJi() || []).slice(0, 5).map((s) => toTraditionalDaoistText(s));
 
-  // Element harmony bonus with current solar season sign
-  const seasonSignId = resolveSunSignFromBirth(m, d);
-  const seasonSign = ZODIAC_SIGNS.find((s) => s.id === seasonSignId) ?? ZODIAC_SIGNS[0];
-  const harmonyPairs: Record<WesternElement, WesternElement[]> = {
-    fire: ["fire", "air"],
-    air: ["air", "fire"],
-    earth: ["earth", "water"],
-    water: ["water", "earth"],
+  // --- True transit (whole-sign solar chart, Taipei noon) ---
+  const noonTaipei = new Date(`${dateKey}T04:00:00.000Z`);
+  const bodies = [
+    { key: "Sun", label: "太陽" },
+    { key: "Moon", label: "月亮" },
+    { key: "Mercury", label: "水星" },
+    { key: "Venus", label: "金星" },
+    { key: "Mars", label: "火星" },
+    { key: "Jupiter", label: "木星" },
+    { key: "Saturn", label: "土星" },
+  ] as const;
+  const houseLabels = ["自我", "錢財", "溝通", "家庭", "創作感情", "日常工作", "伴侶合作", "共享與深處", "遠行學習", "事業", "朋友社群", "休息沉澱"];
+  const transits = bodies.map((b) => {
+    const lon = getGeocentricLongitude(b.key, noonTaipei);
+    const bodySignIdx = Math.floor(lon / 30) % 12;
+    const house = ((bodySignIdx - signIdx + 12) % 12) + 1;
+    let retrograde = false;
+    if (b.key !== "Sun" && b.key !== "Moon") {
+      const before = getGeocentricLongitude(b.key, new Date(noonTaipei.getTime() - 12 * 3600e3));
+      const after = getGeocentricLongitude(b.key, new Date(noonTaipei.getTime() + 12 * 3600e3));
+      let diff = after - before;
+      if (diff > 180) diff -= 360;
+      if (diff < -180) diff += 360;
+      retrograde = diff < 0;
+    }
+    return { ...b, lon, bodySignIdx, house, retrograde };
+  });
+  const byKey = Object.fromEntries(transits.map((t) => [t.key, t]));
+  // Published event mapping: base 50 + house weight x body relevance + retrograde.
+  const houseWeights: Record<"career" | "love" | "wellness", number[]> = {
+    career: [4, 5, 3, 0, 3, 6, 4, -3, 5, 10, 7, -6],
+    love: [6, 3, 4, 5, 10, -3, 10, 2, 3, 2, 6, -5],
+    wellness: [6, 2, 2, 6, 5, 4, 3, -4, 4, 0, 4, -2],
   };
-  const elementBonus = harmonyPairs[sign.element].includes(seasonSign.element) ? 6 : 0;
-
-  // Deterministic dimension scores (66..96)
-  const h1 = fnv1a32(`${dateKey}:${sign.id}:career`);
-  const h2 = fnv1a32(`${dateKey}:${sign.id}:love`);
-  const h3 = fnv1a32(`${dateKey}:${sign.id}:wellness`);
-  const hMeta = fnv1a32(`${dateKey}:${sign.id}:meta`);
-
-  const career = Math.min(96, 68 + (h1 % 23) + elementBonus);
-  const love = Math.min(96, 66 + (h2 % 25) + Math.floor(elementBonus / 2));
-  const wellness = Math.min(96, 68 + (h3 % 23) + Math.floor(elementBonus / 2));
+  const relevance: Record<string, Record<"career" | "love" | "wellness", number>> = {
+    Sun: { career: 1, love: 0.4, wellness: 0.8 },
+    Moon: { career: 0.3, love: 0.9, wellness: 1 },
+    Mercury: { career: 0.8, love: 0.5, wellness: 0.4 },
+    Venus: { career: 0.3, love: 1, wellness: 0.5 },
+    Mars: { career: 0.9, love: 0.6, wellness: 0.6 },
+    Jupiter: { career: 0.8, love: 0.6, wellness: 0.5 },
+    Saturn: { career: 0.7, love: 0.3, wellness: 0.6 },
+  };
+  const retroAdjust: Record<string, Partial<Record<"career" | "love" | "wellness", number>>> = {
+    Mercury: { career: -3 },
+    Venus: { love: -4 },
+    Mars: { career: -3, wellness: -2 },
+    Saturn: { career: -2 },
+  };
+  const dimScore = (dim: "career" | "love" | "wellness") =>
+    Math.round(clamp(50 + transits.reduce((sum, t) =>
+      sum + houseWeights[dim][t.house - 1] * relevance[t.key][dim] +
+      (t.retrograde ? (retroAdjust[t.key]?.[dim] ?? 0) : 0), 0), 30, 92));
+  const career = dimScore("career");
+  const love = dimScore("love");
+  const wellness = dimScore("wellness");
   const overall = Math.round(career * 0.36 + love * 0.32 + wellness * 0.32);
+  const transitEvidence = transits.map((t) =>
+    `${t.label}在${ZODIAC_SIGNS[t.bodySignIdx].name}，落在你的${houseLabels[t.house - 1]}宮${t.retrograde ? "（逆行中）" : ""}`);
+  const scoreBasis = "分數由今日真實星位落入的宮位換算（整宮制太陽盤），是 GENSHU 的整理方式，不是準度保證；身心節奏不是醫療判斷。";
 
   const themes = [...FOCUS_THEMES[sign.element], ...DAILY_HOROSCOPE_EXTRA_THEMES[sign.element]];
-  const theme = themes[(hMeta >>> 0) % themes.length] ?? themes[0];
+  const theme = themes[byKey.Moon.bodySignIdx % themes.length] ?? themes[0];
   const allKilnColors = [...SONG_LUCKY_COLORS, ...SONG_KILN_EXTRA_COLORS];
-  const luckyColor =
-    allKilnColors[(hMeta >>> 4) % allKilnColors.length] ?? allKilnColors[0];
+  const luckyColor = allKilnColors[byKey.Venus.bodySignIdx % allKilnColors.length] ?? allKilnColors[0];
   const closingWhisper = pickSiteLexicon(DAILY_RITUAL_CLOSING_WHISPERS, `${dateKey}:${sign.id}:whisper`);
-  const luckyNumber = ((hMeta >>> 8) % 9) + 1;
-
-  // Compatible sign from harmonious element (prefer trine / sextile offset: +4, +8, +2)
-  const compatOffsets = [4, 8, 2, 10];
-  const compatOffset = compatOffsets[(hMeta >>> 12) % compatOffsets.length] ?? 4;
-  const compatIdx = (((signIdx >= 0 ? signIdx : 0) + compatOffset) % 12 + 12) % 12;
-  const compatibleSign = ZODIAC_SIGNS[compatIdx] ?? ZODIAC_SIGNS[0];
+  const luckyNumber = byKey.Moon.house;
+  const compatibleSign = ZODIAC_SIGNS[byKey.Venus.bodySignIdx] ?? ZODIAC_SIGNS[0];
 
   return {
     dateKey,
@@ -335,6 +376,8 @@ export function computeDailyBriefing(params: {
     luckyColor,
     luckyNumber,
     compatibleSign,
+    transitEvidence,
+    scoreBasis,
     almanac,
     yiList: rawYi.length > 0 ? rawYi : ["靜心", "籌劃", "閱讀"],
     jiList: rawJi.length > 0 ? rawJi : ["急躁", "盲從"],
@@ -359,7 +402,7 @@ export function buildDailyNotificationCopy(
       : "";
     return {
       title: `GENSHU 玄樞・${briefing.sign.name}今日運勢 ${briefing.overallScore} 分`,
-      body: `【${briefing.focusTag}】${briefing.headline}。幸運色「${briefing.luckyColor.name}」${almanacTail}，點開查看完整四維解析。`,
+      body: `【${briefing.focusTag}】${briefing.headline}。今日釉色「${briefing.luckyColor.name}」${almanacTail}，點開看今日星位依據。`,
       url: "/home#daily-briefing",
       tag: `genshu-daily-horoscope-${briefing.dateKey}`,
     };

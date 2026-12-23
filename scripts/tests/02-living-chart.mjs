@@ -585,8 +585,8 @@ export async function run(ctx) {
 
       // 1) N=1 Lagged Temporal Causal Discovery (preview vs >=7-day empirical stream)
       const previewGraph = discoverTemporalCausalGraph([], living);
-      assert.equal(previewGraph.mode, "prior_seeded_preview");
-      assert.ok(previewGraph.edges.length >= 3, "Preview causal graph must emit >= 3 lagged edges");
+      assert.equal(previewGraph.mode, "insufficient_data");
+      assert.equal(previewGraph.edges.length, 0, "Insufficient data must not fabricate causal edges");
 
       const tenDayEma = Array.from({ length: 10 }, (_, i) => ({
         dateKey: `2026-12-${String(i + 1).padStart(2, "0")}`,

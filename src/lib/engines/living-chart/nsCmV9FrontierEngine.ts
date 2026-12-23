@@ -49,7 +49,7 @@ export interface TemporalCausalEdge {
 
 export interface TemporalCausalDiscoveryResult {
   ruleCode: string;
-  mode: "empirical_stream" | "prior_seeded_preview";
+  mode: "empirical_stream" | "insufficient_data";
   dayCount: number;
   driverAxis: BehaviorAxisId;
   driverLabel: string;
@@ -99,52 +99,36 @@ export function discoverTemporalCausalGraph(
   // Build dense T x 6 matrix using carry-forward + posterior prior anchoring
   const uniqueDates = Array.from(new Set(validDaily.map((e) => e.dateKey))).sort();
   const mode: TemporalCausalDiscoveryResult["mode"] =
-    uniqueDates.length >= 7 ? "empirical_stream" : "prior_seeded_preview";
+    uniqueDates.length >= 7 ? "empirical_stream" : "insufficient_data";
 
-  const series: Record<BehaviorAxisId, number[]> = {
-    O: [],
-    C: [],
-    E: [],
-    A: [],
-    S: [],
-    R: [],
-  };
+  if (mode === "insufficient_data") {
+    // Honest stop: fewer than 7 real days cannot support lag-1 causal claims.
+    // No synthetic series is generated and no edges are reported.
+    return {
+      ruleCode: "TGM-PCMCI-01",
+      mode,
+      dayCount: uniqueDates.length,
+      driverAxis: "S",
+      driverLabel: labelMap.S,
+      receiverAxis: "E",
+      receiverLabel: labelMap.E,
+      edges: [],
+      plainSummary: `目前實測 ${uniqueDates.length} 天，還不足以判斷誰牽動明天。累積滿 7 天真實打卡後，這裡才會開始計算，不先用模擬數字充數。`,
+    };
+  }
 
-  if (mode === "empirical_stream") {
-    const lastState: AxisVector = { ...living.posteriorVector };
-    for (const dateKey of uniqueDates) {
-      const dayItems = validDaily.filter((e) => e.dateKey === dateKey);
-      for (const id of axisIds) {
-        // Gentle mean reversion toward posterior + direct observation update
-        const obs = dayItems.find((d) => d.axis === id);
-        if (obs) {
-          lastState[id] = clamp((obs.score - 1) * 25, 0, 100);
-        } else {
-          lastState[id] = clamp(
-            lastState[id] * 0.72 + living.posteriorVector[id] * 0.28,
-            0,
-            100,
-          );
-        }
-        series[id].push(lastState[id]);
+  const series: Record<BehaviorAxisId, number[]> = { O: [], C: [], E: [], A: [], S: [], R: [] };
+  const lastState: AxisVector = { ...living.posteriorVector };
+  for (const dateKey of uniqueDates) {
+    const dayItems = validDaily.filter((e) => e.dateKey === dateKey);
+    for (const id of axisIds) {
+      const obs = dayItems.find((d) => d.axis === id);
+      if (obs) {
+        lastState[id] = clamp((obs.score - 1) * 25, 0, 100);
+      } else {
+        lastState[id] = clamp(lastState[id] * 0.72 + living.posteriorVector[id] * 0.28, 0, 100);
       }
-    }
-  } else {
-    // Deterministic 14-day synthetic prior-seeded preview when < 7 real days exist
-    const T = 14;
-    for (let t = 0; t < T; t++) {
-      for (let i = 0; i < axisIds.length; i++) {
-        const id = axisIds[i];
-        const base = living.posteriorVector[id];
-        const prevS = t > 0 ? series.S[t - 1] - living.posteriorVector.S : 0;
-        const prevC = t > 0 ? series.C[t - 1] - living.posteriorVector.C : 0;
-        const wave = Math.sin((t + i * 0.9) * 0.85) * 9;
-        let val = base + wave;
-        if (id === "E") val += prevS * 0.48;
-        if (id === "R") val += prevS * 0.35 - prevC * 0.22;
-        if (id === "O") val += (t > 0 ? series.E[t - 1] - living.posteriorVector.E : 0) * 0.41;
-        series[id].push(clamp(val, 5, 98));
-      }
+      series[id].push(lastState[id]);
     }
   }
 
@@ -201,10 +185,7 @@ export function discoverTemporalCausalGraph(
   const driverAxis = [...axisIds].sort((a, b) => outStrength[b] - outStrength[a])[0];
   const receiverAxis = [...axisIds].sort((a, b) => inStrength[b] - inStrength[a])[0];
 
-  const plainSummary =
-    mode === "empirical_stream"
-      ? `已從你真實累積的 ${uniqueDates.length} 天脈搏序列執行 PCMCI+ 滯後因果篩選（控制自迴歸干擾）。目前「${labelMap[driverAxis]}」是最強的時間因果驅動源，會跨日傳導至「${labelMap[receiverAxis]}」。`
-      : `目前實測日數為 ${uniqueDates.length} 天（建議 ≥7 天啟動純實測序列），先以你的六維活盤後驗生成 14 天模擬序列示範 PCMCI+ 滯後因果圖；「${labelMap[driverAxis]}」最容易在隔日牽動「${labelMap[receiverAxis]}」。`;
+  const plainSummary = `已從你真實累積的 ${uniqueDates.length} 天脈搏序列執行滯後因果篩選（控制自迴歸干擾）。目前「${labelMap[driverAxis]}」是最強的時間因果驅動源，會跨日傳導至「${labelMap[receiverAxis]}」。`;
 
   return {
     ruleCode: "TGM-PCMCI-01",
