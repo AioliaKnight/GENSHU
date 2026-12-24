@@ -1,7 +1,11 @@
 /**
- * Pure Offline Astronomical Lunar Phase & Time-of-Day Sanctuary Utility
- * Zero external network calls — 100% Capacitor & PWA offline-ready.
+ * Offline Astronomical Lunar Phase & Time-of-Day Sanctuary Utility
+ * Zero network calls — 100% Capacitor & PWA offline-ready.
+ * Phase angle and illumination come from astronomy-engine (true ephemeris),
+ * the same source as src/lib/moonPhase.ts. The previous mean-synodic
+ * approximation drifted up to ~9% illumination / ~10° phase within a year.
  */
+import { Body, Illumination, MoonPhase } from "astronomy-engine";
 
 export interface LunarPhaseInfo {
   phaseIndex: number; // 0..7
@@ -19,8 +23,6 @@ export interface SanctuaryTimeContext {
 }
 
 const SYNODIC_MONTH = 29.53058867;
-// Reference New Moon: 2000-01-06 18:14 UTC
-const REF_NEW_MOON_MS = Date.UTC(2000, 0, 6, 18, 14, 0);
 
 const LUNAR_PHASES: Array<{
   name: string;
@@ -70,11 +72,11 @@ const LUNAR_PHASES: Array<{
 ];
 
 export function getCurrentLunarPhase(date: Date = new Date()): LunarPhaseInfo {
-  const diffDays = (date.getTime() - REF_NEW_MOON_MS) / 86400000;
-  const age = ((diffDays % SYNODIC_MONTH) + SYNODIC_MONTH) % SYNODIC_MONTH;
-  const cycleRatio = age / SYNODIC_MONTH; // 0..1
-  const illuminationPct = Math.round(((1 - Math.cos(2 * Math.PI * cycleRatio)) / 2) * 100);
-  const phaseIndex = Math.floor(((age + SYNODIC_MONTH / 16) % SYNODIC_MONTH) / (SYNODIC_MONTH / 8));
+  // True phase angle: 0° new, 90° first quarter, 180° full, 270° last quarter.
+  const phaseDeg = ((MoonPhase(date) % 360) + 360) % 360;
+  const age = (phaseDeg / 360) * SYNODIC_MONTH;
+  const illuminationPct = Math.round(Illumination(Body.Moon, date).phase_fraction * 100);
+  const phaseIndex = Math.floor(((phaseDeg + 22.5) % 360) / 45);
   const meta = LUNAR_PHASES[phaseIndex] ?? LUNAR_PHASES[0];
 
   return {

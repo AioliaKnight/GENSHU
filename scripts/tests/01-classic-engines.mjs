@@ -49,6 +49,15 @@ export async function run(ctx) {
       assert.ok(otherSign.transitEvidence[0].includes("伴侶合作宮"), "Opposite sign sees Sun in house 7");
       const dailySrc = fs.readFileSync(path.join(process.cwd(), "src/lib/engines/dailyHoroscopeEngine.ts"), "utf8");
       assert.ok(!dailySrc.includes("fnv1a32"), "Daily scores must not use hash pseudo-random");
+      // Tarot lunar phase: true ephemeris, not mean-synodic approximation.
+      // 2026-12-24 01:28 UTC is exact full moon; 2026-12-01 true illum ~47%
+      // (the old approximation said 56%).
+      const { getCurrentLunarPhase } = await import("@/features/tarot/core/lunarRitual");
+      const full = getCurrentLunarPhase(new Date("2026-12-24T01:28:00Z"));
+      assert.equal(full.name, "滿月", "Exact full moon must read 滿月");
+      assert.ok(full.illuminationPct >= 99, "Full moon illumination >=99%");
+      const dec1 = getCurrentLunarPhase(new Date("2026-12-01T12:00:00Z"));
+      assert.ok(Math.abs(dec1.illuminationPct - 47) <= 1, "Illumination must match true ephemeris");
       assert.ok(Boolean(retroCheck.mercury.currentWindow?.endDate), "Retrograde window must include endDate");
     }
   });

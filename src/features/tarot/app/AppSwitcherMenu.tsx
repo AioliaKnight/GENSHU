@@ -63,7 +63,7 @@ export function AppSwitcherMenu({ mode }: AppSwitcherMenuProps) {
           <TarotLogo variant="horizontal" size="md" />
         </span>
         <ChevronDown
-          className={`w-4 h-4 text-[var(--text-muted)] group-hover:text-[var(--text-main)] transition-transform shrink-0 ${
+          className={`hidden min-[420px]:block w-4 h-4 text-[var(--text-muted)] group-hover:text-[var(--text-main)] transition-transform shrink-0 ${
             open ? "rotate-180" : ""
           }`}
         />
