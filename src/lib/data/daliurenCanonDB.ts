@@ -7,8 +7,8 @@ import type { ElementName } from "../types";
  * 3. Deterministic Live DaLiuRen Oracle (`castDaLiuRenOracle`) computing Month General (月將),
  *    Hour Branch (占時), Heaven-Earth Plate rotation, Three Transmissions (初傳／中傳／末傳),
  *    and Celestial General Verdict!
- * Research lineage: 明・陳公獻《大六壬指南》、清・《壬歸》、cross-referenced with live GitHub repos
- * `kentang2017/kinliuren` (★120), `banderzhm/ZhouYiLab` (★171), & `ChesterRa/mingpan` (★143).
+ * 4. Plan B 就地加深：《六壬大全》入手法／神將釋原典條目，以及《畢法賦》斷課心法。
+ * 原典底本：明・郭載騋校《六壬大全》四庫本；《畢法賦》宋・凌福之，見該書卷九、卷十。
  */
 
 export interface DaLiuRenGeneral {
@@ -178,3 +178,189 @@ export function castDaLiuRenOracle(question: string, now = new Date()): DaLiuRen
     actionGuide,
   };
 }
+
+/** 《六壬大全》《畢法賦》原典條目共用欄位 */
+export interface DaLiuRenClassicalPassage {
+  ruleId: string;
+  title: string;
+  citation: string;
+  classicalQuote: string;
+  plainInterpretation: string;
+}
+
+/** 《六壬大全》入手法、神將釋核心原典（不改既有十二天將／九宗門結構） */
+export const DALIUREN_CANON_RULES_DB: readonly DaLiuRenClassicalPassage[] = [
+  {
+    ruleId: "DLRQ-01",
+    title: "十干寄宮",
+    citation: "《六壬大全・卷一・入手法》",
+    classicalQuote: "甲課寅兮乙課辰，丙戊課巳不須論，丁巳課未庚申土，辛戌壬亥是其真。癸課原來丑宮坐，分明不用四正神。",
+    plainInterpretation: "天干寄在固定地支宮位，四課由此起算。起課先把日干落到寄宮，後續取傳才有著落。",
+  },
+  {
+    ruleId: "DLRQ-02",
+    title: "賊剋法為入式第一",
+    citation: "《六壬大全・卷一・入手法》",
+    classicalQuote: "取課先從下賊呼，如無下賊上克初。初傳之上名中次，中上加臨是末居。三傳既定天盤將，此是入式法第一。",
+    plainInterpretation: "發用先看下賊上，沒有再取上克下。初傳既定，中末依次上推。這是九宗門裡最先使用的取傳法。",
+  },
+  {
+    ruleId: "DLRQ-03",
+    title: "比用即知一",
+    citation: "《六壬大全・卷一・入手法》",
+    classicalQuote: "下賊或三二四侵，若逢上克亦同云。常將天日比神用，陽日用陽陰用陰。若或俱比俱不比，立法別有涉害陳。",
+    plainInterpretation: "同時出現兩三處克時，改取與日干陰陽相同的那一神。陰陽都比或都不比，再轉入涉害法。",
+  },
+  {
+    ruleId: "DLRQ-04",
+    title: "涉害深淺",
+    citation: "《六壬大全・卷一・入手法》",
+    classicalQuote: "涉害行來本家止，路逢多克為用取。孟深仲淺季當休，復等柔辰剛日宜。",
+    plainInterpretation: "比用仍分不出時，看各神歸本家路上受克次數。受克較深者先發用；若再相等，再依剛日柔日取捨。",
+  },
+  {
+    ruleId: "DLRQ-05",
+    title: "遙剋分蒿矢彈射",
+    citation: "《六壬大全・卷一・入手法》",
+    classicalQuote: "四課無克號為遙，日與神兮遞互招。先取神遙克其日，如無方取日來遙。或有日克乎兩神，復有兩神來克日，擇與日干比者用，陽日用陽陰用陰。",
+    plainInterpretation: "四課沒有直接上下克時，改看遠距相克。先取神來克日，再取日去克神；仍有多處時，再以陰陽比用收斂。",
+  },
+  {
+    ruleId: "DLRQ-06",
+    title: "昴星取酉",
+    citation: "《六壬大全・卷一・入手法》",
+    classicalQuote: "無遙無克昴星窮，陽仰陰俯酉位中。剛日先辰而後日，柔日先日而後辰。",
+    plainInterpretation: "既無克也無遙克時，從酉位取用。陽日陰日取法不同，中末傳也依剛柔日調整次序。",
+  },
+  {
+    ruleId: "DLRQ-07",
+    title: "別責補不足之課",
+    citation: "《六壬大全・卷一・入手法》",
+    classicalQuote: "四課不全三課備，無遙無克別責例。剛日干合上頭神，柔日支前三合取，皆以天上作初傳。",
+    plainInterpretation: "四課缺一、又無克無遙時，改用別責。剛日取干合上神，柔日取支前三合，把不足的課補成可讀的初傳。",
+  },
+  {
+    ruleId: "DLRQ-08",
+    title: "八專干支同位",
+    citation: "《六壬大全・卷一・入手法》",
+    classicalQuote: "兩課無克號八專，陽日陽順行三，陰日辰陰逆三位，中末總向日上眠。",
+    plainInterpretation: "干支同位、只剩兩課又無克，稱為八專。陽日順數、陰日逆數，中末傳回到日上，提醒主客界線容易黏在一起。",
+  },
+  {
+    ruleId: "DLRQ-09",
+    title: "伏吟刑遞為傳",
+    citation: "《六壬大全・卷一・入手法》",
+    classicalQuote: "伏吟有克還為用，無克剛干柔取辰，迤邐刑之作中末。若也自刑為發用，次傳顛倒日辰併。",
+    plainInterpretation: "天地盤不動時，有克仍以克為用；無克則剛日取干、柔日取支，再依刑的次序推出中末。事情偏於停滯，宜先看內部刑絆。",
+  },
+  {
+    ruleId: "DLRQ-10",
+    title: "返吟對沖往復",
+    citation: "《六壬大全・卷一・入手法》",
+    classicalQuote: "返吟有克亦為用，無克別有井欄名。",
+    plainInterpretation: "天地盤對沖時，有克仍先取克；無克則另有井欄取法。局勢容易來回，方案宜預留改期與重談的空間。",
+  },
+  {
+    ruleId: "DLRQ-11",
+    title: "十二神與月將",
+    citation: "《六壬大全・卷二・神將釋》",
+    classicalQuote: "十二支神有陰陽之分，各司其事。……以太陽躔度過宮而言，則登明為首逆布。逆布者謂之月將，其實即十二神也。壬課取用配合皆曰神不曰將，視其加於日辰年命，或生或克或刑或合，而休咎判矣。",
+    plainInterpretation: "月將是太陽過宮後逆布的十二神。斷課看這些神加在日、辰、年命上，是生、克、刑還是合，再判斷事情往哪邊走。",
+  },
+  {
+    ruleId: "DLRQ-12",
+    title: "天將以天盤乘神決之",
+    citation: "《六壬大全・卷二・天將總論》",
+    classicalQuote: "十二天將，天乙貴人為主，居中。前有五位：一蛇、二雀、三合、四勾、五龍；後有五位：一后、二陰、三玄、四常、五虎。凡壬課吉凶係於天將，五行雖各有所屬，而用者專取天盤乘神決之。如貴人屬土，若乘亥子則屬水矣，生克皆以水論。",
+    plainInterpretation: "天將以貴人為首，順逆布列。真正斷事時，要看天將乘在哪個天盤神上：貴人雖屬土，乘亥子就改以水論生克。",
+  },
+];
+
+/** 《畢法賦》斷課心法精選（原賦見《六壬大全》卷九、卷十） */
+export const BIFA_FU_CORE_DB: readonly DaLiuRenClassicalPassage[] = [
+  {
+    ruleId: "BIFF-01",
+    title: "前後引從",
+    citation: "《六壬大全・卷九・畢法賦》",
+    classicalQuote: "前後引從陞遷吉。夫前引後從格者有二等：如遇初傳居干前為引，末傳居干後為從，值此格者必陞擢官職；又如遇初傳居支前為引，末傳居支後為從，值此格者宜遷修家宅。",
+    plainInterpretation: "初末傳把日干或日支夾在中間，像前後有人引路。問仕進多看成有人提攜；問家宅則偏向搬遷修整的時機。",
+  },
+  {
+    ruleId: "BIFF-02",
+    title: "簾幕貴人",
+    citation: "《六壬大全・卷九・畢法賦》",
+    classicalQuote: "簾幕貴人高甲第。簾幕官者，晝占乃夜貴，夜占乃晝貴。如占科目，專視此神臨於占人年命之上，或臨日干上。",
+    plainInterpretation: "簾幕貴人是晝夜貴人互換後的考試、文書之象。問考核、升等、公開評選時，看此神有沒有臨年命或日干。",
+  },
+  {
+    ruleId: "BIFF-03",
+    title: "催官使者",
+    citation: "《六壬大全・卷九・畢法賦》",
+    classicalQuote: "催官使者赴官期。縱是遠缺，必催速赴任也。如催官使者空亡，又是虛信，或被遣差。",
+    plainInterpretation: "出現催官之象時，職務或行程常被往前推。若同時空亡，消息可能只是催促、尚未落實，宜再核對正式文件。",
+  },
+  {
+    ruleId: "BIFF-04",
+    title: "六陽數足須公用",
+    citation: "《六壬大全・卷九・畢法賦》",
+    classicalQuote: "六陽數足須公用，六陰相繼儘昏迷。",
+    plainInterpretation: "課傳純陽時，事情適合公開辦理、走正式程序；陰氣相繼時，資訊較不明，宜放慢、先把事實問清楚。",
+  },
+  {
+    ruleId: "BIFF-05",
+    title: "避難逃生須棄舊",
+    citation: "《六壬大全・卷九・畢法賦》",
+    classicalQuote: "避難逃生須棄舊，朽木難雕別作為。",
+    plainInterpretation: "舊局已難再修時，與其死守，不如換一條還有生路的做法。重點在辨認哪一段已經朽壞，把力氣轉到還能成形的地方。",
+  },
+  {
+    ruleId: "BIFF-06",
+    title: "眾鬼雖彰全不畏",
+    citation: "《六壬大全・卷九・畢法賦》",
+    classicalQuote: "眾鬼雖彰全不畏，須憂狐假虎威儀。",
+    plainInterpretation: "表面壓力很多時，先分辨哪些是真正克日的力量，哪些只是借勢張揚。把來源拆開，焦慮會下降，對策也比較具體。",
+  },
+  {
+    ruleId: "BIFF-07",
+    title: "傳財化鬼",
+    citation: "《六壬大全・卷九・畢法賦》",
+    classicalQuote: "傳財化鬼財休覓，傳鬼化財財險危。",
+    plainInterpretation: "財傳化成克身之鬼時，這筆利益後面跟著代價；鬼傳化財則是先難後得、過程帶風險。問求財宜把後續責任一起算進去。",
+  },
+  {
+    ruleId: "BIFF-08",
+    title: "空上逢空事莫追",
+    citation: "《六壬大全・卷九・畢法賦》",
+    classicalQuote: "脫上逢脫防虛詐，空上逢空事莫追。",
+    plainInterpretation: "一路落空或層層脫氣時，承諾與進度容易落空。此時追問細節不如先停看，確認對方與資源是否還在。",
+  },
+  {
+    ruleId: "BIFF-09",
+    title: "干支皆敗勢傾頽",
+    citation: "《六壬大全・卷九・畢法賦》",
+    classicalQuote: "人宅受脫俱招盜，干支皆敗勢傾頽。",
+    plainInterpretation: "人與事所坐的位置都落到敗地，底盤偏軟。宜先補根基、減少同時展開的戰線，再談推進。",
+  },
+  {
+    ruleId: "BIFF-10",
+    title: "彼此猜忌害相隨",
+    citation: "《六壬大全・卷九・畢法賦》",
+    classicalQuote: "賓主不投形在上，彼此猜忌害相隨。",
+    plainInterpretation: "主客之氣不投時，表面應對客氣，底下容易互相防備。合作前把權責、時程與退出條件寫清楚，比急著成交更穩。",
+  },
+  {
+    ruleId: "BIFF-11",
+    title: "魁度天門關隔定",
+    citation: "《六壬大全・卷十・畢法賦》",
+    classicalQuote: "魁度天門關隔定。謂戌為天魁，亥為天門。凡戌加亥為用者，凡占謀用皆被阻隔。",
+    plainInterpretation: "戌加亥發用，事情多半卡在關口：等人、等文件、等對方回音。宜把等待本身排進行程，避免把延誤誤判成拒絕。",
+  },
+  {
+    ruleId: "BIFF-12",
+    title: "三六合萬事喜忻",
+    citation: "《六壬大全・卷十・畢法賦》",
+    classicalQuote: "萬事喜忻三六合。謂三傳寅午戌等，或干上或支上見未；三傳亥卯未等，或干支上見戌；三傳申子辰等，或干支上見丑；三傳巳酉丑等，或干支上見辰。",
+    plainInterpretation: "三傳成三合，又見合神時，人事較容易談攏。適合簽約、協調、把分散的條件收成同一個版本。",
+  },
+];
+

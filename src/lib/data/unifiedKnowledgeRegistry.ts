@@ -57,7 +57,7 @@ import {
   DITIANSUI_10_STEMS_DB,
   QIONGTONG_120_DB,
 } from "./baziQiongtongDitiansuiDB";
-import { SANMING_RISHI_120_DB } from "./sanmingRishi120DB";
+import { SANMING_CORE_PASSAGES_DB, SANMING_RISHI_120_DB } from "./sanmingRishi120DB";
 import {
   ZIPING_ZHENQUAN_18_PATTERNS,
   SHENFENG_BINGYAO_10_SYNDROMES,
@@ -69,6 +69,8 @@ import {
 import {
   DALIUREN_12_GENERALS_DB,
   DALIUREN_9_METHODS_DB,
+  DALIUREN_CANON_RULES_DB,
+  BIFA_FU_CORE_DB,
 } from "./daliurenCanonDB";
 import { VIMSHOTTARI_9_DASHAS_DB } from "./vedicDasha9DB";
 import { VEDIC_CLASSICAL_YOGAS_22_DB } from "./vedicClassicalYogasDB";
@@ -78,7 +80,7 @@ import { MANGPAI_FIVE_ZUOGONG_DB, YUANHAI_QIANLI_12_VERSES } from "./baziMangpai
 import { BONATTI_6_CONSIDERATIONS_DB, DOROTHEUS_TRIPLICITY_4_DB, LILLY_HOUSE_RULER_12_DB } from "./astroDorotheusLillyCanonDB";
 import { ATMAKARAKA_7_SOUL_LESSONS_DB, JAIMINI_7_KARAKA_ROLES_DB } from "./vedicJaiminiKarakasDB";
 import { HUANGJINCE_6_DOMAINS_DB, JIAOSHI_YILIN_16_IMAGES_DB } from "./ichingHuangjinceYilinDB";
-import { XIEJI_12_JIANCHU_DB, YANGZHAI_SANYAO_8_DB } from "./fengShuiXiejiSanyaoDB";
+import { XIEJI_12_JIANCHU_DB, XIEJI_CORE_PASSAGES_DB, YANGZHAI_SANYAO_8_DB } from "./fengShuiXiejiSanyaoDB";
 import { QIANLI_10_TENGOD_CANONS, ZAOHUA_10_DAYMASTER_CANONS } from "./baziQianliZaohuaCanonDB";
 import { TAIWEI_GUSUI_20_CANONS } from "./ziweiTaiweiGusuiCanonDB";
 import { VALENS_BONATTI_18_CANONS } from "./astroValensBonattiCanonDB";
@@ -109,6 +111,7 @@ import {
   ZODIAC_DECANS_36_DB,
 } from "./astroClassicsCanonDB";
 import { QIMEN_81_PATTERNS_DB } from "./qimen81PatternsDB";
+import { QIMEN_YANYI_CORE_DB, YANBO_DIAOSOU_CORE_DB } from "./qimenCanonDeepDB";
 import { PERIOD9_24_MOUNTAIN_DB } from "./fengShuiXuanKongDB";
 import {
   ZENGSHAN_BUYI_16_RULES,
@@ -223,6 +226,8 @@ export function getKnowledgeBaseStats(): KnowledgeBaseStats {
         JIAOSHI_YILIN_16_IMAGES_DB.length +
         DALIUREN_12_GENERALS_DB.length +
         DALIUREN_9_METHODS_DB.length +
+        DALIUREN_CANON_RULES_DB.length +
+        BIFA_FU_CORE_DB.length +
         MEIHUA_QIANZAODU_16_CANONS.length + FENGSHUI_TAKASHIMA_VEDIC_MODERN_18_DB.length,
       domain: "易經六壬",
     },
@@ -244,6 +249,7 @@ export function getKnowledgeBaseStats(): KnowledgeBaseStats {
       count:
         Object.keys(QIONGTONG_120_DB).length +
         Object.keys(SANMING_RISHI_120_DB).length +
+        SANMING_CORE_PASSAGES_DB.length +
         Object.keys(DITIANSUI_10_STEMS_DB).length +
         ZIPING_ZHENQUAN_18_PATTERNS.length +
         SHENFENG_BINGYAO_10_SYNDROMES.length +
@@ -290,7 +296,10 @@ export function getKnowledgeBaseStats(): KnowledgeBaseStats {
         Object.keys(FLYING_STARS_9_DB).length +
         Object.keys(BAZHAI_KUA_8_DB).length +
         Object.keys(QIMEN_81_PATTERNS_DB).length +
+        QIMEN_YANYI_CORE_DB.length +
+        YANBO_DIAOSOU_CORE_DB.length +
         XIEJI_12_JIANCHU_DB.length +
+        XIEJI_CORE_PASSAGES_DB.length +
         YANGZHAI_SANYAO_8_DB.length,
       domain: "風水奇門",
     },
@@ -766,6 +775,63 @@ export function searchUnifiedKnowledge(rawQuery: string, limit = 18): UnifiedSea
     }
   }
 
+  for (const rule of QIMEN_YANYI_CORE_DB) {
+    if (
+      rule.ruleId.toLowerCase().includes(q) ||
+      rule.title.includes(q) ||
+      rule.citation.includes(q) ||
+      rule.classicalQuote.includes(q) ||
+      rule.plainInterpretation.includes(q)
+    ) {
+      hits.push({
+        id: `qmdy-${rule.ruleId}`,
+        source: rule.citation,
+        title: rule.title,
+        subtitle: rule.classicalQuote,
+        snippet: rule.plainInterpretation,
+        targetTab: "glossary",
+      });
+    }
+  }
+
+  for (const rule of YANBO_DIAOSOU_CORE_DB) {
+    if (
+      rule.ruleId.toLowerCase().includes(q) ||
+      rule.title.includes(q) ||
+      rule.citation.includes(q) ||
+      rule.classicalQuote.includes(q) ||
+      rule.plainInterpretation.includes(q)
+    ) {
+      hits.push({
+        id: `ybds-${rule.ruleId}`,
+        source: rule.citation,
+        title: rule.title,
+        subtitle: rule.classicalQuote,
+        snippet: rule.plainInterpretation,
+        targetTab: "glossary",
+      });
+    }
+  }
+
+  for (const xjCore of XIEJI_CORE_PASSAGES_DB) {
+    if (
+      xjCore.ruleId.toLowerCase().includes(q) ||
+      xjCore.title.includes(q) ||
+      xjCore.citation.includes(q) ||
+      xjCore.classicalQuote.includes(q) ||
+      xjCore.plainInterpretation.includes(q)
+    ) {
+      hits.push({
+        id: `xjbf-${xjCore.ruleId}`,
+        source: xjCore.citation,
+        title: `${xjCore.title}（${xjCore.category}）`,
+        subtitle: xjCore.classicalQuote,
+        snippet: xjCore.plainInterpretation,
+        targetTab: "cycles",
+      });
+    }
+  }
+
   for (const gk of Object.values(GENE_KEYS_64_DB)) {
     if (
       String(gk.gate) === q ||
@@ -816,6 +882,25 @@ export function searchUnifiedKnowledge(rawQuery: string, limit = 18): UnifiedSea
     }
   }
 
+  for (const sm of SANMING_CORE_PASSAGES_DB) {
+    if (
+      sm.ruleId.toLowerCase().includes(q) ||
+      sm.title.includes(q) ||
+      sm.citation.includes(q) ||
+      sm.classicalQuote.includes(q) ||
+      sm.plainInterpretation.includes(q)
+    ) {
+      hits.push({
+        id: `smth-${sm.ruleId}`,
+        source: sm.citation,
+        title: `${sm.title}（${sm.category}）`,
+        subtitle: sm.classicalQuote,
+        snippet: sm.plainInterpretation,
+        targetTab: "jiazi",
+      });
+    }
+  }
+
   for (const g of DALIUREN_12_GENERALS_DB) {
     if (g.name.includes(q) || g.domain.includes(q) || g.classicalNote.includes(q)) {
       hits.push({
@@ -824,6 +909,44 @@ export function searchUnifiedKnowledge(rawQuery: string, limit = 18): UnifiedSea
         title: `${g.name}（${g.element}）`,
         subtitle: g.domain,
         snippet: `${g.classicalNote} ▸ ${g.modernAdvice}`,
+        targetTab: "iching",
+      });
+    }
+  }
+
+  for (const rule of DALIUREN_CANON_RULES_DB) {
+    if (
+      rule.ruleId.toLowerCase().includes(q) ||
+      rule.title.includes(q) ||
+      rule.citation.includes(q) ||
+      rule.classicalQuote.includes(q) ||
+      rule.plainInterpretation.includes(q)
+    ) {
+      hits.push({
+        id: `dlrq-${rule.ruleId}`,
+        source: rule.citation,
+        title: rule.title,
+        subtitle: rule.classicalQuote,
+        snippet: rule.plainInterpretation,
+        targetTab: "iching",
+      });
+    }
+  }
+
+  for (const rule of BIFA_FU_CORE_DB) {
+    if (
+      rule.ruleId.toLowerCase().includes(q) ||
+      rule.title.includes(q) ||
+      rule.citation.includes(q) ||
+      rule.classicalQuote.includes(q) ||
+      rule.plainInterpretation.includes(q)
+    ) {
+      hits.push({
+        id: `biff-${rule.ruleId}`,
+        source: rule.citation,
+        title: rule.title,
+        subtitle: rule.classicalQuote,
+        snippet: rule.plainInterpretation,
         targetTab: "iching",
       });
     }
