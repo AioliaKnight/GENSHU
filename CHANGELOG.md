@@ -2,6 +2,11 @@
 
 > Active recent releases (`v12.230`–latest). Older historical releases are preserved in [`docs/archive/CHANGELOG_ARCHIVE.md`](./docs/archive/CHANGELOG_ARCHIVE.md).
 
+## Unreleased
+### Changed
+- **紫微口徑透明揭露與黃金測試加固（Plan A）**：`conventions.ts`／`mingli_conventions` 增列閏月 `fixLeap: true` 前十五／後十六分割、晚子時進日日界、壬干「壬梁紫左武」（並列《全書》「壬梁紫府武」）。計算表與盤面輸出未改。`05-golden-and-fuzz.mjs` 鎖定閏月前後半月與晚子時命宮。
+- **演算法 Skill 與知識庫同步（Plan C）**：`skills/metaphysics-algorithms/SKILL.md` 增列先宣告口徑、敘事與盤面事實一致、典籍出處可追溯。`CURATED_REPOS` 補納甲規則表與 Kanripo KR3g《三命通會》；自動發現兼採 `updated` 排序與基準／古籍定向查詢，避免低星高訊號資料集被純星數截斷。
+
 ## [12.375.0] - 2026-12-24
 ### Fixed
 - **文件漂移 P0/P1 補齊**：BUSINESS_BLUEPRINT 內文數字改真值（97 引擎／245 路由／3,415.7KB／52,833 行）、爬蟲政策改要引用不要訓練；BRAND_STORY 99→97；facial 三處標已移除（v12.351）；docs 索引補登 7 份；CIS 與 brand README 版號改引用 PROJECT_STATE 防漂移、立繪池擴充登記；LIVING_THEORY 補紫微流日／心情天氣／共振真事件／錢明標準備中；PITCH 與 BLUEPRINT「美術館」對外語轉譯；MODERN／ARCHITECTURE 歷史標示；DEVIATIONS 與 WORKFLOW 補登 12-24 決策。引擎未動。

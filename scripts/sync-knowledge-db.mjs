@@ -127,6 +127,8 @@ const CURATED_REPOS = [
   { repo: "ai-freer/fortune-skill", domain: "八字紫微・雙時基與節氣／子時交界防護", camp: "東方古法", books: ["子平真詮", "紫微斗數全書"] },
   { repo: "Johnson-Jia/ziwei-bazi-reading", domain: "八字四參合定用（旺衰×格局×調候×流通）與正向轉化", camp: "跨體系演算法", books: ["子平真詮", "窮通寶鑑", "紫微斗數"] },
   { repo: "LouisLin0723/ziwei-bench", domain: "紫微斗數確定性排盤評測與流派慣例基準", camp: "東方古法", books: ["紫微斗數流派慣例"] },
+  { repo: "AdrienSterling/yigram-najia-rules", domain: "京房六爻納甲靜態規則表（宮位・六親・世應・用神）", camp: "東方古法", books: ["卜筮正宗", "京房納甲"] },
+  { repo: "kanripo/KR3g0042", domain: "Kanripo KR3g 術數古籍：《三命通會》明本數位原典", camp: "東方古法", books: ["三命通會"] },
   { repo: "TheCrazyAnt/bazi-ziwei", domain: "八字×紫微確定性排盤與四步回測分析方法論", camp: "跨體系演算法", books: ["子平真詮", "紫微斗數全書", "回測驗運與淨收益方法論"] },
   { repo: "mm7382/free-iching-bazi-ziwei-astrology-learning", domain: "易經六十四卦・八字・紫微與星盤白話學習資源庫", camp: "跨體系演算法", books: ["周易六十四卦白話註解", "東西方入門詞典"] },
   { repo: "Crazycreate/liuyao", domain: "六爻×大六壬同刻雙盤四維度互證確定性架構", camp: "東方古法", books: ["增刪卜易", "大六壬指南", "四維度雙盤互證"] },
@@ -188,6 +190,9 @@ const DISCOVERY_TOPICS = [
   { topic: "周易六爻奇門", query: "iching OR liuyao OR qimen OR 奇门遁甲" },
   { topic: "西洋與印度占星", query: "ephemeris astrology OR jyotish vedic" },
   { topic: "偉特塔羅與卡巴拉", query: "rider-waite tarot dataset OR tarot meanings json" },
+  { topic: "紫微評測與流派基準", query: "ziwei-bench OR ziwei benchmark OR 紫微斗數流派" },
+  { topic: "六爻納甲規則表", query: "najia liuyao rules OR 納甲六爻" },
+  { topic: "Kanripo 術數古籍", query: "org:kanripo KR3g" },
 ];
 
 let cachedGhToken = process.env.GITHUB_TOKEN || "";
@@ -251,37 +256,49 @@ const NOISE_REPO_RE =
 async function discoverFreshRepos(curatedSet) {
   const discovered = [];
   const seen = new Set(Array.from(curatedSet, (r) => r.toLowerCase()));
+  const relevanceRe =
+    /(bazi|ziwei|iztro|iching|i-ching|liuyao|najia|qimen|daliuren|astrolog|ephemeris|jyotish|vedic|tarot|futhark|runes|kabbalah|mingli|human.?design|benchmark|kanripo|kr3g|八字|紫微|易經|易经|奇門|奇门|六爻|六壬|納甲|纳甲|三命|通會|通会|占星|命理|玄學|玄学|塔羅|塔罗|風水|风水)/;
+  const ingestItems = (items, topic) => {
+    for (const r of items || []) {
+      if (!r.full_name) continue;
+      const normalizedName = r.full_name.toLowerCase();
+      if (seen.has(normalizedName)) continue;
+      const hay = `${r.full_name} ${r.description || ""}`.toLowerCase();
+      if (NOISE_REPO_RE.test(hay)) continue;
+      if (!relevanceRe.test(hay)) continue;
+      seen.add(normalizedName);
+      discovered.push({
+        repo: r.full_name,
+        topic,
+        stars: Number(r.stargazers_count || 0),
+        pushedAt: String(r.pushed_at || "").slice(0, 10),
+        language: String(r.language || "Multi"),
+        description: sanitizeRepoDescription(r.description, 140),
+        htmlUrl: String(r.html_url || `https://github.com/${r.full_name}`),
+      });
+    }
+  };
   for (const t of DISCOVERY_TOPICS) {
-    try {
-      const url = `https://api.github.com/search/repositories?q=${encodeURIComponent(t.query)}&sort=stars&order=desc&per_page=10`;
-      const res = await fetch(url, { headers: ghHeaders() });
-      if (!res.ok) continue;
-      const json = await res.json();
-      for (const r of json.items || []) {
-        if (!r.full_name) continue;
-        const normalizedName = r.full_name.toLowerCase();
-        if (seen.has(normalizedName)) continue;
-        // Filter out non-metaphysics & political/off-topic noise repos
-        const hay = `${r.full_name} ${r.description || ""}`.toLowerCase();
-        if (NOISE_REPO_RE.test(hay)) continue;
-        const relevant = /(bazi|ziwei|iztro|iching|i-ching|liuyao|qimen|daliuren|astrolog|ephemeris|jyotish|vedic|tarot|futhark|runes|kabbalah|mingli|human.?design|八字|紫微|易經|易经|奇門|奇门|六爻|六壬|占星|命理|玄學|玄学|塔羅|塔罗|風水|风水)/.test(hay);
-        if (!relevant) continue;
-        seen.add(normalizedName);
-        discovered.push({
-          repo: r.full_name,
-          topic: t.topic,
-          stars: Number(r.stargazers_count || 0),
-          pushedAt: String(r.pushed_at || "").slice(0, 10),
-          language: String(r.language || "Multi"),
-          description: sanitizeRepoDescription(r.description, 140),
-          htmlUrl: String(r.html_url || `https://github.com/${r.full_name}`),
-        });
+    for (const sort of ["stars", "updated"]) {
+      try {
+        const url = `https://api.github.com/search/repositories?q=${encodeURIComponent(t.query)}&sort=${sort}&order=desc&per_page=10`;
+        const res = await fetch(url, { headers: ghHeaders() });
+        if (!res.ok) continue;
+        const json = await res.json();
+        ingestItems(json.items, t.topic);
+      } catch {
+        // keep resilient under rate limits
       }
-    } catch {
-      // keep resilient under rate limits
     }
   }
-  return discovered.sort((a, b) => b.stars - a.stars).slice(0, 12);
+  const byStars = [...discovered].sort((a, b) => b.stars - a.stars);
+  const starHead = byStars.slice(0, 12);
+  const starHeadSet = new Set(starHead.map((r) => r.repo.toLowerCase()));
+  const recentTail = [...discovered]
+    .filter((r) => !starHeadSet.has(r.repo.toLowerCase()))
+    .sort((a, b) => String(b.pushedAt).localeCompare(String(a.pushedAt)))
+    .slice(0, 8);
+  return [...starHead, ...recentTail];
 }
 
 /** Static-safe audit of every local classical canon file (counts exported entries cleanly) */

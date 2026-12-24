@@ -40,6 +40,24 @@ export const CALCULATION_CONVENTIONS: CalculationConvention[] = [
     scientificBasis: "確定性安星訣與三代疊宮（本命／大限／流年）化忌壓力量化",
   },
   {
+    system: "紫微斗數 (Zi Wei Dou Shu)",
+    parameter: "閏月安星分割",
+    adoptedStandard: "現行採閏月分割安星（fixLeap: true）：閏月十五日（含）以前作本月（所閏之月），十六日起作次月。例如閏二月十五日前按二月安星，十六日起按三月安星",
+    scientificBasis: "並列派別：《紫微斗數全書》一系將閏月整月作次月安星。本系統固定採用前十五／後十六分割，便於同一生辰重現同一命宮",
+  },
+  {
+    system: "紫微斗數 (Zi Wei Dou Shu)",
+    parameter: "晚子時（23:00–23:59）日界",
+    adoptedStandard: "紫微晚子時採進日安星：真太陽時落入 23:00–23:59 時，農曆日進至次日，時辰作次日早子安星；命宮與日柱對齊次日早子時，與同日亥時盤分開",
+    scientificBasis: "子平八字主盤採子初換日（Sect 1），晚子時日柱亦換次日，與紫微日界對齊。並列派別：夜子時日柱不換、晚子仍作當日安星",
+  },
+  {
+    system: "紫微斗數 (Zi Wei Dou Shu)",
+    parameter: "壬干四化表",
+    adoptedStandard: "現行十干四化採「壬梁紫左武」：天梁化祿、紫微化權、左輔化科、武曲化忌（北派／《紫微斗數全集》口徑）",
+    scientificBasis: "並列派別：《紫微斗數全書》作「壬梁紫府武」，天府化科。本系統計算固定採用左輔化科，全書天府化科僅作流派對照揭露",
+  },
+  {
     system: "西洋占星與印度吠陀 (Astrology & Vedic)",
     parameter: "黃道制與宮位制",
     adoptedStandard: "西洋採回歸黃道（Tropical / VSOP87）；印度吠陀採 Lahiri Ayanamsa 恆星黃道（27 月宿＋120 年 Vimshottari 大運）",

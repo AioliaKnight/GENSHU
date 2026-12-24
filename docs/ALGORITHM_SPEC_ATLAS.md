@@ -67,6 +67,7 @@ BirthInput (raw)
 - **Core Rules**:
   - Powered by `iztro` astrolabe core + 36 classical verses (`ziweiClassicsCanonDB.ts`) + 48 Northern-School Flying-Star SiHua canons (`ziweiSiHuaFeiXingDB.ts`) + 70 contextual domain-star readings + 24 dual-star combos (`ziweiSynthesisDB.ts`, `ziweiSixDomainsDB.ts`).
   - **Classical Small Limit (小限)**: Strictly follows 《紫微斗數全書》 SanHe opposite start (`寅午戌起辰、申子辰起戌、巳酉丑起未、亥卯未起丑`), stepping by nominal age (`虛歲`, male clockwise / female counter-clockwise). Never approximate with `(mingIdx + year) % 12`.
+  - **Active conventions (disclosure only; do not silently change)**: Leap month uses `fixLeap: true`（十五日含以前作本月、十六日起作次月；《全書》並列為閏月整月作次月）。晚子時 23:00–23:59 進日作次日早子安星，與八字 Sect 1 子初換日對齊。壬干四化現行「壬梁紫左武」（左輔化科）；《全書》並列「壬梁紫府武」（天府化科）。詳見 `src/lib/conventions.ts`。
   - **Triple-Level SiHua Pressure & Alerts (v11.5)**: Detects all three cross-level double-Ji collisions (`本命忌 × 大限忌`, `大限忌 × 流年忌`, and `本命忌 × 流年忌` same-star resonance) alongside normalized 4-palace Flying-Star Self-Mutagen (`自化忌/自化祿`).
   - **12-Month Horoscope**: Combines palace domain context (`palaceAndTransitNarrativeDB.ts`), resident major stars, monthly SiHua activation (化祿/化忌), and flow stars (流祿/流羊/流陀/流馬).
 - **Guard Tests**: Tests #3, #11, #15, #71.

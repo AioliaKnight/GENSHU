@@ -167,6 +167,12 @@ export async function run(ctx) {
       assert.equal(MCP_TOOLS_MANIFEST.length, 9, "MCP manifest must expose all 9 canonical tools");
       const convRes = executeMcpTool("mingli_conventions", {});
       assert.equal(convRes.conventions.length, CALCULATION_CONVENTIONS.length);
+      const convParams = convRes.conventions.map((c) => `${c.parameter} ${c.adoptedStandard} ${c.scientificBasis}`).join("\n");
+      assert.ok(convParams.includes("fixLeap: true"), "mingli_conventions must disclose leap-month fixLeap: true");
+      assert.ok(convParams.includes("閏月") && convParams.includes("十五"), "mingli_conventions must disclose leap-month 15-day split");
+      assert.ok(convParams.includes("晚子時") && convParams.includes("23:00"), "mingli_conventions must disclose late-Zi day boundary");
+      assert.ok(convParams.includes("壬梁紫左武") && convParams.includes("左輔"), "mingli_conventions must disclose active 壬干四化 左輔化科");
+      assert.ok(convParams.includes("壬梁紫府武") && convParams.includes("天府"), "mingli_conventions must disclose 《全書》 壬干四化 parallel variant");
       const siheRes = executeMcpTool("mingli_bazi_sihe", {
         date: "1992-08-18",
         time: "09:30",

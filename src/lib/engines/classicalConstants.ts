@@ -8,7 +8,7 @@ import { CLASSICAL_RULER_KEY, CLASSICAL_RULER_ZH, ZODIAC_SIGNS } from "../utils/
 
 export type ZiWeiSiHuaTuple = [string, string, string, string]; // [祿, 權, 科, 忌]
 
-/** 中州派／現代三合主流十干四化表: [化祿, 化權, 化科, 化忌] */
+/** 現行十干四化表（壬干「壬梁紫左武」，左輔化科；《紫微斗數全書》並列「壬梁紫府武」天府化科）: [化祿, 化權, 化科, 化忌] */
 export const ZIWEI_SIHUA_ZHONGZHOU: Readonly<Record<string, ZiWeiSiHuaTuple>> = {
   甲: ["廉貞", "破軍", "武曲", "太陽"],
   乙: ["天機", "天梁", "紫微", "太陰"],
