@@ -116,10 +116,10 @@ export default async function WikiArticlePage({
 
       <article className="mx-auto w-full max-w-3xl px-4 pb-10 pt-4 sm:px-6 space-y-5">
         <header className="antique-frame archival-corner-frame rounded-2xl p-5 sm:p-6 space-y-3.5">
-          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full pill-brand text-[11.5px] font-bold tracking-[0.14em]">
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full pill-brand text-[11.5px] font-medium tracking-[0.14em]">
             {article.eyebrow}
           </span>
-          <h1 className="font-serif-editorial text-[28px] font-bold leading-snug tracking-wide sm:text-[34px]">
+          <h1 className="font-serif-editorial text-[28px] font-medium leading-snug tracking-wide sm:text-[34px]">
             {article.name}
           </h1>
           <div className="space-y-3">
@@ -145,13 +145,13 @@ export default async function WikiArticlePage({
         </header>
 
         <section aria-label="特徵" className="surface-card rounded-2xl border border-[var(--border-subtle)] p-5 sm:p-6 space-y-3">
-          <h2 className="font-serif-editorial flex items-center gap-2.5 text-[19px] font-bold tracking-wide before:h-4 before:w-[3px] before:rounded-full before:bg-[var(--accent-brand)] before:content-['']">
+          <h2 className="font-serif-editorial flex items-center gap-2.5 text-[19px] font-medium tracking-wide before:h-4 before:w-[3px] before:rounded-full before:bg-[var(--accent-brand)] before:content-['']">
             核心特徵
           </h2>
           <div className="divide-y divide-[var(--border-subtle)]">
             {article.features.map((feature) => (
               <div key={feature.heading} className="py-3.5 first:pt-1 last:pb-0">
-                <h3 className="font-serif-editorial text-[15.5px] font-semibold leading-relaxed text-[var(--text-main)]">
+                <h3 className="font-serif-editorial text-[15.5px] font-medium leading-relaxed text-[var(--text-main)]">
                   {feature.heading}
                 </h3>
                 <p className="mt-1.5 text-[14.5px] leading-[1.85] text-[var(--text-secondary)]">
@@ -163,7 +163,7 @@ export default async function WikiArticlePage({
         </section>
 
         <section aria-label="生活對照" className="surface-card rounded-2xl border border-[var(--border-subtle)] p-5 sm:p-6 space-y-3">
-          <h2 className="font-serif-editorial flex items-center gap-2.5 text-[19px] font-bold tracking-wide before:h-4 before:w-[3px] before:rounded-full before:bg-[var(--accent-gold)] before:content-['']">
+          <h2 className="font-serif-editorial flex items-center gap-2.5 text-[19px] font-medium tracking-wide before:h-4 before:w-[3px] before:rounded-full before:bg-[var(--accent-gold)] before:content-['']">
             放回生活裡看
           </h2>
           <div className="space-y-3">
@@ -179,7 +179,7 @@ export default async function WikiArticlePage({
         </section>
 
         <section aria-label="不同流派怎麼看" className="surface-card rounded-2xl border border-[var(--border-subtle)] p-5 sm:p-6 space-y-3.5">
-          <h2 className="font-serif-editorial flex items-center gap-2.5 text-[19px] font-bold tracking-wide before:h-4 before:w-[3px] before:rounded-full before:bg-[var(--accent-brand)] before:content-['']">
+          <h2 className="font-serif-editorial flex items-center gap-2.5 text-[19px] font-medium tracking-wide before:h-4 before:w-[3px] before:rounded-full before:bg-[var(--accent-brand)] before:content-['']">
             不同流派怎麼看
           </h2>
           <p className="text-[14px] leading-[1.8] text-[var(--text-muted)]">
@@ -191,7 +191,7 @@ export default async function WikiArticlePage({
                 key={school.name}
                 className="reading-well rounded-xl border border-[var(--border-subtle)] border-l-[3px] border-l-[var(--accent-brand)] px-4 py-3"
               >
-                <dt className="font-serif-editorial text-[14.5px] font-bold leading-relaxed text-[var(--text-main)]">
+                <dt className="font-serif-editorial text-[14.5px] font-medium leading-relaxed text-[var(--text-main)]">
                   {school.name}
                 </dt>
                 <dd className="mt-1 text-[14.5px] leading-[1.82] text-[var(--text-secondary)]">
@@ -203,13 +203,13 @@ export default async function WikiArticlePage({
         </section>
 
         <section aria-label="常見問題" className="surface-card rounded-2xl border border-[var(--border-subtle)] p-5 sm:p-6 space-y-3">
-          <h2 className="font-serif-editorial flex items-center gap-2.5 text-[19px] font-bold tracking-wide before:h-4 before:w-[3px] before:rounded-full before:bg-[var(--accent-gold)] before:content-['']">
+          <h2 className="font-serif-editorial flex items-center gap-2.5 text-[19px] font-medium tracking-wide before:h-4 before:w-[3px] before:rounded-full before:bg-[var(--accent-gold)] before:content-['']">
             常見問題
           </h2>
           <div className="space-y-2.5">
             {article.faqs.map((faq) => (
               <div key={faq.q} className="reading-well rounded-xl border border-[var(--border-subtle)] p-3.5 sm:p-4">
-                <h3 className="font-serif-editorial text-[15px] font-bold leading-relaxed text-[var(--text-main)]">
+                <h3 className="font-serif-editorial text-[15px] font-medium leading-relaxed text-[var(--text-main)]">
                   {faq.q}
                 </h3>
                 <p className="mt-1.5 text-[14.5px] leading-[1.82] text-[var(--text-secondary)]">
@@ -221,7 +221,7 @@ export default async function WikiArticlePage({
         </section>
 
         <nav aria-label="延伸閱讀" className="surface-card rounded-2xl border border-[var(--border-subtle)] p-5 sm:p-6 space-y-3">
-          <h2 className="font-serif-editorial flex items-center gap-2.5 text-[19px] font-bold tracking-wide before:h-4 before:w-[3px] before:rounded-full before:bg-[var(--accent-brand)] before:content-['']">
+          <h2 className="font-serif-editorial flex items-center gap-2.5 text-[19px] font-medium tracking-wide before:h-4 before:w-[3px] before:rounded-full before:bg-[var(--accent-brand)] before:content-['']">
             延伸閱讀
           </h2>
           <ul className="divide-y divide-[var(--border-subtle)] border-y border-[var(--border-subtle)]">

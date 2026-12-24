@@ -68,10 +68,10 @@ export default function WikiPage() {
         <div className="mx-auto w-full max-w-6xl surface-card rounded-2xl border border-[var(--border-subtle)] p-5 sm:p-6 space-y-5">
           <div className="space-y-1.5 border-b border-[var(--border-subtle)] pb-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="font-serif-editorial flex items-center gap-2.5 text-xl sm:text-2xl font-bold tracking-wide text-[var(--text-main)] before:h-5 before:w-[3px] before:rounded-full before:bg-[var(--accent-brand)] before:content-['']">
+              <h2 className="font-serif-editorial flex items-center gap-2.5 text-xl sm:text-2xl font-medium tracking-wide text-[var(--text-main)] before:h-5 before:w-[3px] before:rounded-full before:bg-[var(--accent-brand)] before:content-['']">
                 百科專頁索引目錄
               </h2>
-              <span className="text-[11.5px] font-mono px-2.5 py-0.5 rounded-full pill-gold font-semibold">
+              <span className="text-[11.5px] font-mono px-2.5 py-0.5 rounded-full pill-gold font-medium">
                 {WIKI_ARTICLE_GROUPS.reduce((sum, g) => sum + g.articles.length, 0)} 篇獨立條目
               </span>
             </div>
@@ -86,7 +86,7 @@ export default function WikiPage() {
                 className="reading-well rounded-xl border border-[var(--border-subtle)] p-4 space-y-3"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <h3 className="font-serif-editorial text-base font-bold tracking-wide text-[var(--text-main)]">
+                  <h3 className="font-serif-editorial text-base font-medium tracking-wide text-[var(--text-main)]">
                     {group.label}
                   </h3>
                   <span className="text-[11.5px] font-mono px-2 py-0.5 rounded-md surface-card border border-[var(--border-subtle)] text-[var(--text-muted)]">

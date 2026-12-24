@@ -169,7 +169,7 @@ export function TarotPhysicalDeckModal({
         <div className="px-4 sm:px-5 py-3 border-t border-[var(--border-subtle)] bg-[var(--bg-card)]/95 flex flex-wrap items-center justify-between gap-2.5">
           <div className="flex items-center gap-2 text-xs">
             <span
-              className={`px-2.5 py-1 rounded-full font-bold font-mono tabular-nums ${
+              className={`px-2.5 py-1 rounded-full font-medium font-mono tabular-nums ${
                 allFilled ? "pill-jade" : "pill-gold"
               }`}
             >
@@ -191,7 +191,7 @@ export function TarotPhysicalDeckModal({
             <button
               type="button"
               onClick={() => onOpenChange(false)}
-              className="px-4 py-2 rounded-xl surface-elevated border border-[var(--border-subtle)] text-xs font-semibold cursor-pointer hover:border-[var(--border-strong)] transition-colors"
+              className="px-4 py-2 rounded-xl surface-elevated border border-[var(--border-subtle)] text-xs font-medium cursor-pointer hover:border-[var(--border-strong)] transition-colors"
             >
               取消
             </button>
@@ -199,7 +199,7 @@ export function TarotPhysicalDeckModal({
               type="button"
               disabled={submitting || !allFilled}
               onClick={onSubmit}
-              className="px-5 py-2 rounded-xl btn-imperial text-xs font-bold cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed transition-opacity"
+              className="px-5 py-2 rounded-xl btn-imperial text-xs font-medium cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed transition-opacity"
             >
               {submitting
                 ? "解析牌局中…"
@@ -218,7 +218,7 @@ export function TarotPhysicalDeckModal({
             問事題目：<strong className="text-[var(--text-main)]">{questionDisplay}</strong>
           </div>
           <div className="flex items-center gap-1.5 shrink-0">
-            <span className="text-[11.5px] px-2 py-0.5 rounded-full pill-indigo font-bold">
+            <span className="text-[11.5px] px-2 py-0.5 rounded-full pill-indigo font-medium">
               {formationLabel}
             </span>
             {spreadId === "shadow_work" && (
@@ -249,15 +249,15 @@ export function TarotPhysicalDeckModal({
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5 flex-wrap">
-                      <span className="text-[11px] font-mono font-bold px-1.5 py-0.5 rounded bg-[var(--accent-cinnabar)] text-[#fbf9f4]">
+                      <span className="text-[11.5px] font-mono font-medium px-1.5 py-0.5 rounded bg-[var(--accent-cinnabar)] text-white">
                         第 {safeActiveIdx + 1} 位
                       </span>
-                      <span className="font-serif-editorial font-bold text-[13.5px] text-[var(--text-main)]">
+                      <span className="font-serif-editorial font-medium text-[13.5px] text-[var(--text-main)]">
                         {activePos.label}
                       </span>
                       {activeCard && (
                         <span
-                          className={`text-[11px] px-2 py-0.5 rounded-full font-bold ${
+                          className={`text-[11.5px] px-2 py-0.5 rounded-full font-medium ${
                             activeSlot.isReversed ? "pill-cinnabar" : "pill-jade"
                           }`}
                         >
@@ -300,7 +300,7 @@ export function TarotPhysicalDeckModal({
                     <button
                       type="button"
                       onClick={() => handleToggleReverse(safeActiveIdx)}
-                      className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11.5px] font-bold cursor-pointer transition-colors ${
+                      className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11.5px] font-medium cursor-pointer transition-colors ${
                         activeSlot.isReversed ? "pill-cinnabar" : "pill-jade"
                       }`}
                     >

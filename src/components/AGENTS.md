@@ -8,7 +8,7 @@
 - Import `m` from `framer-motion` under async `LazyMotion (domMax, strict)`. Use `AppMotionProvider` in `src/components/common/MotionPrimitives.tsx`.
 - Use CIS v7.5 semantic tokens from `src/app/globals.css` and `src/lib/palette.ts`. Check Yang and Yin parity on every visual change.
 - Keep CJK type `>= 11.5px` (`11px` only in `ZiWeiPalaceCells.tsx`). Touch targets **`>= 40px`（緊湊網格例外 `>= 38px`）**. Mobile search inputs stay `text-base`.
-- Frame portraits and card art so heads, seals, and borders stay fully visible (`object-contain` or a deliberate `object-position`; never clip faces or card edges).
+- Frame portraits (`aspect-[4/5]`) and Tarot card art (`aspect-[100/171]`, never `aspect-[2/3]`) so heads, seals, and borders stay fully visible without pillarbox squeeze or edge clipping. Run `npm run design:audit` after visual/UI edits to enforce token ratchets, whitespace, and Song-edition framing.
 - Keep each component cohesive (guideline `< 800` lines); split new tabs into `panels/<module>/` or `common/<feature>/`.
 - Prefer `plainLanguageDigest` / `plainReason` ahead of raw jargon.
 

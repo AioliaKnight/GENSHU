@@ -64,7 +64,7 @@ export function TarotSpreadFormationBoard({
       >
         {extraTag && (
           <span
-            className={`text-[10px] px-1.5 py-0.5 rounded-full font-bold leading-none whitespace-nowrap ${extraTag.toneClass}`}
+            className={`text-[11.5px] px-1.5 py-0.5 rounded-full font-medium leading-none whitespace-nowrap ${extraTag.toneClass}`}
           >
             {extraTag.text}
           </span>
@@ -98,26 +98,26 @@ export function TarotSpreadFormationBoard({
                   loading="eager"
                   decoding="async"
                   draggable={false}
-                  className={`w-full h-full object-cover bg-[#0e0d0b] transition-transform duration-300 ${
+                  className={`w-full h-full object-cover bg-black transition-transform duration-300 ${
                     slot.isReversed ? "rotate-180" : ""
                   }`}
                 />
                 <div className="absolute top-1 inset-x-1 flex items-center justify-between gap-0.5 pointer-events-none">
-                  <span className="text-[10px] font-mono font-bold px-1 py-0.5 rounded bg-[#181714]/86 text-[#ece7de] border border-[#dfc79a]/45 leading-none">
+                  <span className="text-[11.5px] font-mono font-medium px-1 py-0.5 rounded bg-black/85 text-white border border-[var(--accent-gold)]/55 leading-none">
                     #{idx + 1}
                   </span>
                   <span
-                    className={`text-[9.5px] font-bold px-1 py-0.5 rounded-full leading-none ${
+                    className={`text-[11.5px] font-medium px-1 py-0.5 rounded-full leading-none ${
                       slot.isReversed
-                        ? "bg-[var(--accent-cinnabar)]/92 text-[#fbf9f4]"
-                        : "bg-[var(--accent-jade)]/92 text-[#fbf9f4]"
+                        ? "bg-[var(--accent-cinnabar)]/92 text-white"
+                        : "bg-[var(--accent-jade)]/92 text-white"
                     }`}
                   >
                     {slot.isReversed ? "逆" : "正"}
                   </span>
                 </div>
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#141311]/95 via-[#141311]/72 to-transparent pt-4 pb-1 px-1 pointer-events-none">
-                  <div className="font-serif-editorial font-bold text-[10.5px] sm:text-[11px] text-[#f3ede2] leading-tight truncate">
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/92 via-black/70 to-transparent pt-4 pb-1 px-1 pointer-events-none">
+                  <div className="font-serif-editorial font-medium text-[11.5px] sm:text-[11.5px] text-white leading-tight truncate">
                     {card.name}
                   </div>
                 </div>
@@ -125,20 +125,20 @@ export function TarotSpreadFormationBoard({
             ) : (
               <div className="w-full h-full flex flex-col items-center justify-center p-1.5 gap-1">
                 <span
-                  className={`w-6 h-6 rounded-full font-mono text-[11px] font-bold inline-flex items-center justify-center ${
+                  className={`w-6 h-6 rounded-full font-mono text-[11.5px] font-medium inline-flex items-center justify-center ${
                     isActive
-                      ? "bg-[var(--accent-cinnabar)] text-[#fbf9f4]"
+                      ? "bg-[var(--accent-cinnabar)] text-white"
                       : "surface-elevated border border-[var(--border-subtle)] tone-gold"
                   }`}
                 >
                   {idx + 1}
                 </span>
-                <span className="font-serif-editorial text-[10.5px] font-semibold text-[var(--text-main)] leading-tight line-clamp-2">
+                <span className="font-serif-editorial text-[11.5px] font-medium text-[var(--text-main)] leading-tight line-clamp-2">
                   {pos.label}
                 </span>
                 <span
-                  className={`text-[9.5px] leading-none ${
-                    isActive ? "tone-cinnabar font-bold" : "text-[var(--text-muted)]"
+                  className={`text-[11.5px] leading-none ${
+                    isActive ? "tone-cinnabar font-medium" : "text-[var(--text-muted)]"
                   }`}
                 >
                   {isActive ? "請選牌" : "待入陣"}
@@ -158,7 +158,7 @@ export function TarotSpreadFormationBoard({
                   }}
                   title="切換正／逆位"
                   aria-label={`切換第 ${idx + 1} 位正逆位`}
-                  className="w-5 h-5 rounded-full bg-[#181714]/90 text-[#f3ede2] border border-[#dfc79a]/60 hover:bg-[var(--accent-brand)] inline-flex items-center justify-center cursor-pointer transition-colors"
+                  className="w-5 h-5 rounded-full bg-black/88 text-white border border-[var(--accent-gold)]/60 hover:bg-[var(--accent-brand)] inline-flex items-center justify-center cursor-pointer transition-colors"
                 >
                   <RotateCw className="w-2.5 h-2.5" />
                 </button>
@@ -172,7 +172,7 @@ export function TarotSpreadFormationBoard({
                   }}
                   title="清除此牌位"
                   aria-label={`清除第 ${idx + 1} 位`}
-                  className="w-5 h-5 rounded-full bg-[#181714]/90 text-[#f3ede2] border border-[#dfc79a]/60 hover:bg-[var(--accent-cinnabar)] inline-flex items-center justify-center cursor-pointer transition-colors"
+                  className="w-5 h-5 rounded-full bg-black/88 text-white border border-[var(--accent-gold)]/60 hover:bg-[var(--accent-cinnabar)] inline-flex items-center justify-center cursor-pointer transition-colors"
                 >
                   <X className="w-2.5 h-2.5" />
                 </button>
@@ -182,8 +182,8 @@ export function TarotSpreadFormationBoard({
         </div>
 
         <div
-          className={`text-[10.5px] leading-tight truncate w-full ${
-            isActive ? "tone-cinnabar font-bold" : "text-[var(--text-muted)]"
+          className={`text-[11.5px] leading-tight truncate w-full ${
+            isActive ? "tone-cinnabar font-medium" : "text-[var(--text-muted)]"
           }`}
           title={`#${idx + 1} ${pos.label}：${pos.role}`}
         >
@@ -271,8 +271,8 @@ export function TarotSpreadFormationBoard({
               {renderSlot(1, crossW, { text: "上弦推進", toneClass: "pill-jade" })}
             </div>
             <div className="col-start-2 row-start-2 flex flex-col items-center justify-center text-center px-1">
-              <span className="text-[11px] font-serif-editorial font-bold tone-gold">月相循環</span>
-              <span className="text-[10px] font-mono text-[var(--text-muted)]">#1→#2→#3→#4</span>
+              <span className="text-[11.5px] font-serif-editorial font-medium tone-gold">月相循環</span>
+              <span className="text-[11.5px] font-mono text-[var(--text-muted)]">#1→#2→#3→#4</span>
             </div>
             <div className="col-start-3 row-start-2">
               {renderSlot(3, crossW, { text: "下弦釋放", toneClass: "pill-indigo" })}
@@ -479,7 +479,7 @@ export function TarotSpreadFormationBoard({
         <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-3 items-center max-w-[540px] mx-auto py-1">
           {/* Left: 6-Card Cross (#1–#6) */}
           <div className="space-y-1">
-            <div className="text-[10.5px] font-medium text-[var(--text-muted)] text-center">
+            <div className="text-[11.5px] font-medium text-[var(--text-muted)] text-center">
               凱爾特核心十字（#1–#6）
             </div>
             <div className="relative py-1">
@@ -506,7 +506,7 @@ export function TarotSpreadFormationBoard({
 
           {/* Right: Vertical Staff (#10 -> #7) */}
           <div className="space-y-1 sm:border-l sm:border-[var(--border-subtle)] sm:pl-3">
-            <div className="text-[10.5px] font-medium text-[var(--text-muted)] text-center">
+            <div className="text-[11.5px] font-medium text-[var(--text-muted)] text-center">
               權杖縱軸（#7→#10）
             </div>
             <div className="grid grid-cols-4 sm:grid-cols-1 gap-1.5 justify-items-center">

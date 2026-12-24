@@ -15,8 +15,8 @@ export function ModuleGuideSection({ guide }: { guide: ModuleGuide }) {
         <details className="group surface-card rounded-2xl border border-[var(--border-subtle)] px-5 py-3.5 sm:px-6">
           <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
             <span className="space-y-1">
-              <span className="inline-flex items-center px-2 py-0.5 rounded-full pill-brand text-[11px] font-bold tracking-[0.12em]">延伸閱讀</span>
-              <span className="font-serif-editorial block text-[17px] font-bold leading-snug tracking-wide text-[var(--text-main)]">{guide.heading}</span>
+              <span className="inline-flex items-center px-2 py-0.5 rounded-full pill-brand text-[11.5px] font-medium tracking-[0.12em]">延伸閱讀</span>
+              <span className="font-serif-editorial block text-[17px] font-medium leading-snug tracking-wide text-[var(--text-main)]">{guide.heading}</span>
             </span>
             <span aria-hidden="true" className="w-7 h-7 rounded-lg surface-elevated border border-[var(--border-subtle)] inline-flex items-center justify-center shrink-0 text-[var(--accent-brand)] transition-transform group-open:rotate-45">＋</span>
           </summary>

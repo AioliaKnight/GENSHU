@@ -19,7 +19,7 @@ export default function PricingPage() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-7 space-y-6">
         <header className="space-y-3">
           <p className="text-[11.5px] tracking-[0.18em] text-[var(--text-muted)]">GENSHU · 玄樞 — 方案與定價</p>
-          <h1 className="font-serif-editorial text-3xl sm:text-4xl font-semibold tracking-[0.04em]">
+          <h1 className="font-serif-editorial text-3xl sm:text-4xl font-medium tracking-[0.04em]">
             先免費逛，需要再升級
           </h1>
           <p className="text-sm text-[var(--text-secondary)] max-w-[56ch]">
@@ -31,11 +31,11 @@ export default function PricingPage() {
           <table className="w-full min-w-[640px] text-sm border-collapse bg-[var(--bg-card)]">
             <thead>
               <tr className="border-b border-[var(--border-strong)] text-left">
-                <th className="py-3 px-4 font-serif-editorial font-semibold">方案</th>
-                <th className="py-3 px-4 font-serif-editorial font-semibold">月繳</th>
-                <th className="py-3 px-4 font-serif-editorial font-semibold">年繳</th>
-                <th className="py-3 px-4 font-serif-editorial font-semibold">約美元／月</th>
-                <th className="py-3 px-4 font-serif-editorial font-semibold">定位</th>
+                <th className="py-3 px-4 font-serif-editorial font-medium">方案</th>
+                <th className="py-3 px-4 font-serif-editorial font-medium">月繳</th>
+                <th className="py-3 px-4 font-serif-editorial font-medium">年繳</th>
+                <th className="py-3 px-4 font-serif-editorial font-medium">約美元／月</th>
+                <th className="py-3 px-4 font-serif-editorial font-medium">定位</th>
               </tr>
             </thead>
             <tbody>
@@ -75,14 +75,14 @@ export default function PricingPage() {
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between gap-2">
-                  <h2 className="font-serif-editorial text-lg font-bold text-[var(--text-main)]">{plan.name}</h2>
+                  <h2 className="font-serif-editorial text-lg font-medium text-[var(--text-main)]">{plan.name}</h2>
                   {plan.badge && (
-                    <span className="text-[11px] font-bold px-2 py-0.5 rounded-full pill-gold shrink-0">
+                    <span className="text-[11.5px] font-medium px-2 py-0.5 rounded-full pill-gold shrink-0">
                       {plan.badge}
                     </span>
                   )}
                 </div>
-                <p className="font-serif-editorial text-[32px] font-bold leading-none text-[var(--text-main)]">
+                <p className="font-serif-editorial text-[32px] font-medium leading-none text-[var(--text-main)]">
                   {plan.monthlyPriceTwd === 0 ? "免費" : `NT$${plan.monthlyPriceTwd}`}
                   {plan.monthlyPriceTwd > 0 && <span className="text-sm font-normal text-[var(--text-muted)] ml-1">／月</span>}
                 </p>
@@ -96,7 +96,7 @@ export default function PricingPage() {
               </div>
               <Link
                 href={plan.tier === "free" ? "/overview" : "/login?returnTo=/pricing"}
-                className={`inline-flex items-center justify-center min-h-[40px] px-4 py-2 rounded-xl text-xs font-bold transition-colors ${
+                className={`inline-flex items-center justify-center min-h-[40px] px-4 py-2 rounded-xl text-xs font-medium transition-colors ${
                   plan.tier === "pro"
                     ? "btn-imperial"
                     : "surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] text-[var(--text-main)]"
