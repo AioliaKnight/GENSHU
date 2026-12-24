@@ -19,7 +19,7 @@ Do not restate the Layer DAG, directory map, or monorepo target here. Read [`ARC
 - API: [`src/app/api/AGENTS.md`](../src/app/api/AGENTS.md)
 - Tarot PWA: [`src/features/tarot/AGENTS.md`](../src/features/tarot/AGENTS.md)
 
-Hard invariants and gate selection: [`AGENTS.md`](../AGENTS.md). Twelve-category routing: [`docs/AGENT_ROUTING.md`](./AGENT_ROUTING.md).
+Hard invariants and gate selection: [`AGENTS.md`](../AGENTS.md) (vendor-neutral SSOT for Muse, Codex, and general agents). Gemini pointer: [`GEMINI.md`](../GEMINI.md). Cursor pointer: [`.cursor/rules/genshu-core.mdc`](../.cursor/rules/genshu-core.mdc). Twelve-category routing: [`docs/AGENT_ROUTING.md`](./AGENT_ROUTING.md).
 
 Bundle isolation reminders that belong to playbooks: never statically import large `src/lib/data/*` modules inside `"use client"` components; lazy-load heavy tabs with `next/dynamic(..., { ssr: false })`; import `m` (never `motion`) from `framer-motion`.
 
