@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { BookMarked, HelpCircle, Home, LogIn, Search, Star } from "lucide-react";
 import type { GoogleUserProfile } from "@/lib/auth/sessionCrypto";
 import { BrandLockup } from "@/components/common/BrandEmblem";
+import { GenshuHallIcon, getHallIconByRoute } from "@/components/brand/GenshuHallIcons";
 import { TaijiThemeToggle } from "@/components/common/TaijiThemeToggle";
 import { ScrollProgressBar } from "@/components/layout/ScrollProgressChrome";
 import {
@@ -92,6 +93,7 @@ export function StudioHeader({
         >
           {CORE_STUDIO_QUICK_LINKS.map((item) => {
             const isCurrent = pathname === item.href;
+            const hallId = getHallIconByRoute(item.href);
             return (
               <Link
                 key={item.href}
@@ -101,7 +103,8 @@ export function StudioHeader({
                   isCurrent ? MASTHEAD_NAV_ITEM_ACTIVE : MASTHEAD_NAV_ITEM_IDLE
                 }`}
               >
-                {item.label}
+                {hallId && <GenshuHallIcon id={hallId} size={15} className="shrink-0" decorative />}
+                <span>{item.label}</span>
               </Link>
             );
           })}

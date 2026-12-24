@@ -26,7 +26,7 @@ export const MASTHEAD_NAV_TRACK_CLASS =
   "items-center gap-0.5 px-1.5 py-1 rounded-xl surface-elevated border border-[var(--border-subtle)]/80 shrink-0";
 
 export const MASTHEAD_NAV_ITEM_BASE =
-  "px-2.5 py-1 rounded-lg text-xs font-serif-editorial font-semibold tracking-[0.04em] transition-colors whitespace-nowrap";
+  "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-serif-editorial font-semibold tracking-[0.04em] transition-colors whitespace-nowrap";
 
 export const MASTHEAD_NAV_ITEM_ACTIVE =
   "bg-[var(--accent-brand-bg)] tone-brand";

@@ -319,3 +319,37 @@ export function GenshuHallIcon({
     </svg>
   );
 }
+
+function createHallIconComponent(
+  id: HallIconId
+): React.ComponentType<{ className?: string }> {
+  const BoundHallIcon = ({ className }: { className?: string }) => (
+    <GenshuHallIcon id={id} size={20} className={className} decorative />
+  );
+  BoundHallIcon.displayName = `GenshuHallIcon(${id})`;
+  return BoundHallIcon;
+}
+
+/**
+ * 供 NAV_GROUPS、導覽列、CommandPalette 與首頁專館卡片直接掛載的 16 館圖標元件表。
+ */
+export const HALL_ICON_COMPONENTS: Readonly<
+  Record<HallIconId, React.ComponentType<{ className?: string }>>
+> = {
+  bazi: createHallIconComponent("bazi"),
+  ziwei: createHallIconComponent("ziwei"),
+  iching: createHallIconComponent("iching"),
+  natal: createHallIconComponent("natal"),
+  humandesign: createHallIconComponent("humandesign"),
+  kabbalah: createHallIconComponent("kabbalah"),
+  tarot: createHallIconComponent("tarot"),
+  runes: createHallIconComponent("runes"),
+  liuyao: createHallIconComponent("liuyao"),
+  kline: createHallIconComponent("kline"),
+  tools: createHallIconComponent("tools"),
+  naming: createHallIconComponent("naming"),
+  timing: createHallIconComponent("timing"),
+  compat: createHallIconComponent("compat"),
+  crystal: createHallIconComponent("crystal"),
+  bindrune: createHallIconComponent("bindrune"),
+};
