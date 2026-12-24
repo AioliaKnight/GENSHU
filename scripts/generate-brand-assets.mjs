@@ -199,24 +199,120 @@ function patternBody(motif, g) {
       [52, 92, 132].map((rad, i) => `<circle cx="${r(dx + rad * Math.cos(0.7 + i))}" cy="${r(dy + rad * Math.sin(0.7 + i))}" r="${4 - i * 0.7}" fill="${i === 0 ? g.pivot : g.ink}" fill-opacity="0.9"/>`).join(""));
     wrap((dx, dy) => star4(150 + dx, 70 + dy, 10, g.ink, 0.8) + star4(70 + dx, 170 + dy, 7, g.accent, 0.8) + star4(200 + dx, 200 + dy, 6, g.ink, 0.6));
   } else if (motif === "song-lattice") {
-    const cell = (cx, cy) => [52, 36, 20].map((s, i) =>
-      `<rect x="${r(cx - s)}" y="${r(cy - s)}" width="${s * 2}" height="${s * 2}" fill="none" stroke="${i === 1 ? g.accent : g.ink}" stroke-opacity="${0.5 - i * 0.1}" stroke-width="1.6"/>`).join("") +
-      `<circle cx="${cx}" cy="${cy}" r="3.5" fill="${g.pivot}"/>`;
-    wrap((dx, dy) => cell(60 + dx, 60 + dy) + cell(180 + dx, 180 + dy) +
-      ring(180 + dx, 60 + dy, 15, g.accent, 0.45, 1.4, "2 5") + ring(60 + dx, 180 + dy, 15, g.accent, 0.45, 1.4, "2 5"));
-  } else { /* celadon-crackle: deterministic ice-crack network, wrapped */
-    let seed = 20261222; const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
-    const N = 6, cell = T / N, grid = [];
-    for (let i = 0; i < N; i++) { grid.push([]); for (let j = 0; j < N; j++)
-      grid[i].push([j * cell + cell / 2 + (rnd() - 0.5) * cell * 0.72, i * cell + cell / 2 + (rnd() - 0.5) * cell * 0.72]); }
-    const seg = (a, b) => `<path d="M${r(a[0])} ${r(a[1])} L${r((a[0] + b[0]) / 2 + 3)} ${r((a[1] + b[1]) / 2 - 2)} L${r(b[0])} ${r(b[1])}" fill="none" stroke="${g.ink}" stroke-opacity="0.3" stroke-width="1.3"/>`;
+    /* Song Dynasty Bubu-Jin (步步錦) architectural timber window lattice — seamless 240x240 */
+    const H = 120;
+    const bay = (bx, by, horiz) => {
+      const ox = horiz ? 16 : 26, oy = horiz ? 26 : 16;
+      const iw = H - ox * 2, ih = H - oy * 2;
+      const in2 = 10;
+      const struts =
+        `<line x1="${r(bx + H / 2)}" y1="${r(by)}" x2="${r(bx + H / 2)}" y2="${r(by + oy)}" stroke="${g.ink}" stroke-opacity="0.34" stroke-width="1.5"/>` +
+        `<line x1="${r(bx + H / 2)}" y1="${r(by + H - oy)}" x2="${r(bx + H / 2)}" y2="${r(by + H)}" stroke="${g.ink}" stroke-opacity="0.34" stroke-width="1.5"/>` +
+        `<line x1="${r(bx)}" y1="${r(by + H / 2)}" x2="${r(bx + ox)}" y2="${r(by + H / 2)}" stroke="${g.ink}" stroke-opacity="0.34" stroke-width="1.5"/>` +
+        `<line x1="${r(bx + H - ox)}" y1="${r(by + H / 2)}" x2="${r(bx + H)}" y2="${r(by + H / 2)}" stroke="${g.ink}" stroke-opacity="0.34" stroke-width="1.5"/>`;
+      const outer = `<rect x="${r(bx + ox)}" y="${r(by + oy)}" width="${r(iw)}" height="${r(ih)}" fill="none" stroke="${g.ink}" stroke-opacity="0.40" stroke-width="1.6"/>`;
+      const inner = `<rect x="${r(bx + ox + in2)}" y="${r(by + oy + in2)}" width="${r(iw - in2 * 2)}" height="${r(ih - in2 * 2)}" fill="none" stroke="${g.accent}" stroke-opacity="0.50" stroke-width="0.95"/>`;
+      const midBar = horiz
+        ? `<line x1="${r(bx + ox + in2 + 10)}" y1="${r(by + H / 2)}" x2="${r(bx + H - ox - in2 - 10)}" y2="${r(by + H / 2)}" stroke="${g.accent}" stroke-opacity="0.38" stroke-width="0.9"/>`
+        : `<line x1="${r(bx + H / 2)}" y1="${r(by + oy + in2 + 10)}" x2="${r(bx + H / 2)}" y2="${r(by + H - oy - in2 - 10)}" stroke="${g.accent}" stroke-opacity="0.38" stroke-width="0.9"/>`;
+      return struts + outer + inner + midBar;
+    };
+    const pin = (px, py, accentDot) =>
+      `<path d="M${r(px)} ${r(py - 4.5)} L${r(px + 4.5)} ${r(py)} L${r(px)} ${r(py + 4.5)} L${r(px - 4.5)} ${r(py)} Z" fill="${g.bg}" stroke="${g.accent}" stroke-opacity="0.72" stroke-width="1.1"/>` +
+      (accentDot ? `<circle cx="${r(px)}" cy="${r(py)}" r="1.7" fill="${g.pivot}" fill-opacity="0.82"/>` : "");
+    /* Primary mullions on 0 / 120 / 240 */
+    out += `<path d="M0 0 H240 M0 120 H240 M0 240 H240 M0 0 V240 M120 0 V240 M240 0 V240" fill="none" stroke="${g.ink}" stroke-opacity="0.28" stroke-width="1.5"/>`;
+    out += bay(0, 0, true) + bay(120, 0, false) + bay(0, 120, false) + bay(120, 120, true);
+    wrap((dx, dy) => pin(dx, dy, true) + pin(120 + dx, 120 + dy, true) + pin(120 + dx, dy, false) + pin(dx, 120 + dy, false));
+  } else { /* celadon-crackle: periodic Voronoi organic glaze crackle (哥窯金絲鐵線), seamless 240x240 */
+    let seed = 20261224;
+    const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
+    const N = 4, cell = T / N, pts = [];
     for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
-      const a = grid[i][j];
-      const right = grid[i][(j + 1) % N]; out += seg(a, [right[0] + (j === N - 1 ? T : 0), right[1]]);
-      const down = grid[(i + 1) % N][j]; out += seg(a, [down[0], down[1] + (i === N - 1 ? T : 0)]);
-      if ((i + j) % 3 === 0) { const diag = grid[(i + 1) % N][(j + 1) % N];
-        out += seg(a, [diag[0] + (j === N - 1 ? T : 0), diag[1] + (i === N - 1 ? T : 0)]); }
+      pts.push([
+        j * cell + cell * (0.14 + rnd() * 0.72),
+        i * cell + cell * (0.14 + rnd() * 0.72),
+      ]);
     }
+    const clipPoly = (poly, ax, ay, nx, ny) => {
+      const res = [];
+      for (let i = 0; i < poly.length; i++) {
+        const p1 = poly[i], p2 = poly[(i + 1) % poly.length];
+        const d1 = (p1[0] - ax) * nx + (p1[1] - ay) * ny;
+        const d2 = (p2[0] - ax) * nx + (p2[1] - ay) * ny;
+        if (d1 >= -1e-6) res.push(p1);
+        if ((d1 >= 0 && d2 < 0) || (d1 < 0 && d2 >= 0)) {
+          const t = d1 / (d1 - d2);
+          res.push([p1[0] + (p2[0] - p1[0]) * t, p1[1] + (p2[1] - p1[1]) * t]);
+        }
+      }
+      return res;
+    };
+    const cells = pts.map(([sx, sy], idx) => {
+      let poly = [[sx - T, sy - T], [sx + T, sy - T], [sx + T, sy + T], [sx - T, sy + T]];
+      for (let j = 0; j < pts.length; j++) {
+        for (const dx of [-T, 0, T]) for (const dy of [-T, 0, T]) {
+          if (j === idx && dx === 0 && dy === 0) continue;
+          const ox = pts[j][0] + dx, oy = pts[j][1] + dy;
+          const vx = sx - ox, vy = sy - oy;
+          if (vx * vx + vy * vy > T * T * 1.4) continue;
+          poly = clipPoly(poly, (sx + ox) / 2, (sy + oy) / 2, vx, vy);
+          if (!poly.length) return [];
+        }
+      }
+      return poly;
+    });
+    const seen = new Set();
+    const primaryEdges = [];
+    const goldThreads = [];
+    const edgeKey = (a, b) => {
+      const k1 = `${Math.round(a[0] * 10)},${Math.round(a[1] * 10)}`;
+      const k2 = `${Math.round(b[0] * 10)},${Math.round(b[1] * 10)}`;
+      return k1 < k2 ? `${k1}|${k2}` : `${k2}|${k1}`;
+    };
+    for (let ci = 0; ci < cells.length; ci++) {
+      const basePoly = cells[ci];
+      if (basePoly.length < 3) continue;
+      for (const dx of [-T, 0, T]) for (const dy of [-T, 0, T]) {
+        const poly = basePoly.map(([x, y]) => [x + dx, y + dy]);
+        let minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9;
+        for (const [x, y] of poly) {
+          if (x < minX) minX = x; if (x > maxX) maxX = x;
+          if (y < minY) minY = y; if (y > maxY) maxY = y;
+        }
+        if (maxX < -6 || minX > T + 6 || maxY < -6 || minY > T + 6) continue;
+        for (let i = 0; i < poly.length; i++) {
+          const a = poly[i], b = poly[(i + 1) % poly.length];
+          if ((a[0] < -6 && b[0] < -6) || (a[0] > T + 6 && b[0] > T + 6) ||
+              (a[1] < -6 && b[1] < -6) || (a[1] > T + 6 && b[1] > T + 6)) continue;
+          const key = edgeKey(a, b);
+          if (seen.has(key)) continue;
+          seen.add(key);
+          const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+          if (len < 1.5) continue;
+          /* Deterministic micro-deflection along perpendicular for ceramic fracture feel */
+          let h = 0;
+          for (let k = 0; k < key.length; k++) h = (h * 31 + key.charCodeAt(k)) % 997;
+          const jitter = ((h / 997) - 0.5) * Math.min(2.6, len * 0.08);
+          const nx = -(b[1] - a[1]) / len, ny = (b[0] - a[0]) / len;
+          const mx = (a[0] + b[0]) / 2 + nx * jitter, my = (a[1] + b[1]) / 2 + ny * jitter;
+          primaryEdges.push(`<path d="M${r(a[0])} ${r(a[1])} Q${r(mx)} ${r(my)} ${r(b[0])} ${r(b[1])}" fill="none" stroke="${g.ink}" stroke-opacity="0.34" stroke-width="1.35" stroke-linecap="round"/>`);
+        }
+        /* Secondary Ge-ware gold-thread craze (金絲次開片) inside larger polygons */
+        if (poly.length >= 5) {
+          const i1 = ci % poly.length;
+          const i2 = (i1 + Math.floor(poly.length / 2)) % poly.length;
+          const a1 = poly[i1], a2 = poly[(i1 + 1) % poly.length];
+          const b1 = poly[i2], b2 = poly[(i2 + 1) % poly.length];
+          const m1 = [(a1[0] + a2[0]) / 2, (a1[1] + a2[1]) / 2];
+          const m2 = [(b1[0] + b2[0]) / 2, (b1[1] + b2[1]) / 2];
+          const cx = (m1[0] + m2[0]) / 2 + ((ci % 2 ? 1 : -1) * 2.2);
+          const cy = (m1[1] + m2[1]) / 2 + ((ci % 3 ? -1.8 : 1.8));
+          goldThreads.push(`<path d="M${r(m1[0])} ${r(m1[1])} Q${r(cx)} ${r(cy)} ${r(m2[0])} ${r(m2[1])}" fill="none" stroke="${g.accent}" stroke-opacity="0.32" stroke-width="0.85" stroke-linecap="round"/>`);
+        }
+      }
+    }
+    out += goldThreads.join("") + primaryEdges.join("");
   }
   return out;
 }
@@ -280,18 +376,71 @@ function subCW(sub, kind) {
 }
 function subMark(cx, cy, size, id, c) {
   const rad = size * 0.22;
-  let motif = "";
-  if (id === "tarot") motif = `<rect x="${r(cx - size * 0.31)}" y="${r(cy - size * 0.42)}" width="${r(size * 0.62)}" height="${r(size * 0.84)}" rx="${r(size * 0.05)}" fill="none" stroke="${c.accent}" stroke-opacity="0.85" stroke-width="${r(size * 0.014)}"/>` + star4(cx, cy - size * 0.33, size * 0.045, c.accent, 0.95);
-  if (id === "bazi") motif = [-0.27, -0.09, 0.09, 0.27].map((dx, i) =>
-    `<rect x="${r(cx + dx * size - size * 0.011)}" y="${r(cy + size * (0.3 - (i % 2) * 0.05))}" width="${r(size * 0.022)}" height="${r(size * (0.13 + (i % 2) * 0.05))}" fill="${c.accent}" fill-opacity="0.9"/>`).join("");
-  if (id === "ziwei") {
-    const pts = [[-0.36, -0.34], [-0.24, -0.4], [-0.13, -0.33], [-0.02, -0.38], [0.12, -0.34], [0.24, -0.4], [0.36, -0.44]];
-    motif = `<path d="${pts.map(([dx, dy], i) => `${i ? "L" : "M"}${r(cx + dx * size)} ${r(cy + dy * size)}`).join(" ")}" fill="none" stroke="${c.accent}" stroke-opacity="0.75" stroke-width="${r(size * 0.01)}"/>` +
-      pts.map(([dx, dy]) => `<circle cx="${r(cx + dx * size)}" cy="${r(cy + dy * size)}" r="${r(size * 0.016)}" fill="${c.accent}"/>`).join("");
+  const tileFrame =
+    `<rect x="${r(cx - size / 2)}" y="${r(cy - size / 2)}" width="${r(size)}" height="${r(size)}" rx="${r(rad)}" fill="${c.tile}"/>` +
+    `<rect x="${r(cx - size * 0.47)}" y="${r(cy - size * 0.47)}" width="${r(size * 0.94)}" height="${r(size * 0.94)}" rx="${r(rad * 0.88)}" fill="none" stroke="${c.enso}" stroke-opacity="0.18" stroke-width="${r(size * 0.008)}"/>`;
+
+  if (id === "tarot") {
+    /* Authentic 100:171 Tarot archival double-ruled card silhouette + North Star + centered F6 Enso */
+    const ch = size * 0.82, cw = ch * (100 / 171);
+    const ins = size * 0.034;
+    const x0 = cx - cw / 2, y0 = cy - ch / 2;
+    const ix = x0 + ins, iy = y0 + ins, iw = cw - ins * 2, ih = ch - ins * 2;
+    const pr = size * 0.011;
+    const pips = [[ix, iy], [ix + iw, iy], [ix, iy + ih], [ix + iw, iy + ih]]
+      .map(([px, py]) => `<circle cx="${r(px)}" cy="${r(py)}" r="${r(pr)}" fill="${c.accent}" fill-opacity="0.82"/>`).join("");
+    return tileFrame +
+      `<rect x="${r(x0)}" y="${r(y0)}" width="${r(cw)}" height="${r(ch)}" rx="${r(size * 0.032)}" fill="none" stroke="${c.accent}" stroke-opacity="0.88" stroke-width="${r(size * 0.014)}"/>` +
+      `<rect x="${r(ix)}" y="${r(iy)}" width="${r(iw)}" height="${r(ih)}" rx="${r(size * 0.014)}" fill="none" stroke="${c.accent}" stroke-opacity="0.42" stroke-width="${r(size * 0.007)}"/>` +
+      pips +
+      star4(cx, cy - ch * 0.34, size * 0.044, c.accent, 0.96) +
+      star4(cx, cy + ch * 0.34, size * 0.026, c.accent, 0.72) +
+      mark(cx, cy, size * 0.39, c);
   }
-  return `<rect x="${r(cx - size / 2)}" y="${r(cy - size / 2)}" width="${size}" height="${size}" rx="${r(rad)}" fill="${c.tile}"/>` +
-    `<rect x="${r(cx - size * 0.48)}" y="${r(cy - size * 0.48)}" width="${r(size * 0.96)}" height="${r(size * 0.96)}" rx="${r(rad * 0.9)}" fill="none" stroke="${c.enso}" stroke-opacity="0.22"/>` +
-    mark(cx, cy - size * 0.03, size * 0.6, c) + motif;
+
+  if (id === "bazi") {
+    /* Song Four-Pillar Seal Grid (宋版四柱天干地支印格) + central medallion framing F6 Enso */
+    const fw = size * 0.74, fh = size * 0.74;
+    const fx = cx - fw / 2, fy = cy - fh / 2;
+    const medR = size * 0.255;
+    const cols = [-0.22, -0.075, 0.075, 0.22];
+    const pillars = cols.map((dx) => {
+      const px = cx + dx * size;
+      const capW = size * 0.032;
+      return `<line x1="${r(px)}" y1="${r(fy)}" x2="${r(px)}" y2="${r(fy + fh)}" stroke="${c.accent}" stroke-opacity="0.48" stroke-width="${r(size * 0.011)}"/>` +
+        `<line x1="${r(px - capW / 2)}" y1="${r(fy + size * 0.045)}" x2="${r(px + capW / 2)}" y2="${r(fy + size * 0.045)}" stroke="${c.accent}" stroke-opacity="0.82" stroke-width="${r(size * 0.011)}"/>` +
+        `<line x1="${r(px - capW / 2)}" y1="${r(fy + fh - size * 0.045)}" x2="${r(px + capW / 2)}" y2="${r(fy + fh - size * 0.045)}" stroke="${c.accent}" stroke-opacity="0.82" stroke-width="${r(size * 0.011)}"/>`;
+    }).join("");
+    const cardinals = [[0, -medR], [medR, 0], [0, medR], [-medR, 0]]
+      .map(([dx, dy]) => `<circle cx="${r(cx + dx)}" cy="${r(cy + dy)}" r="${r(size * 0.015)}" fill="${c.accent}" fill-opacity="0.92"/>`).join("");
+    return tileFrame +
+      `<rect x="${r(fx)}" y="${r(fy)}" width="${r(fw)}" height="${r(fh)}" rx="${r(size * 0.055)}" fill="none" stroke="${c.accent}" stroke-opacity="0.78" stroke-width="${r(size * 0.014)}"/>` +
+      pillars +
+      `<circle cx="${r(cx)}" cy="${r(cy)}" r="${r(medR)}" fill="${c.tile}" stroke="${c.accent}" stroke-opacity="0.86" stroke-width="${r(size * 0.013)}"/>` +
+      cardinals +
+      mark(cx, cy, size * 0.42, c);
+  }
+
+  /* ziwei: Ziwei Twelve-Palace Celestial Armillary Ring (紫微垣十二宮星環 + 紫微帝星) */
+  const outerR = size * 0.375, innerR = size * 0.305, tickIn = size * 0.336;
+  let ticks = "";
+  for (let i = 1; i < 12; i++) {
+    const a = (i * 30 - 90) * Math.PI / 180;
+    const isCard = i % 3 === 0;
+    const tIn = isCard ? size * 0.324 : tickIn;
+    ticks += `<line x1="${r(cx + tIn * Math.cos(a))}" y1="${r(cy + tIn * Math.sin(a))}" x2="${r(cx + outerR * Math.cos(a))}" y2="${r(cy + outerR * Math.sin(a))}" stroke="${c.accent}" stroke-opacity="${isCard ? 0.88 : 0.48}" stroke-width="${r(size * (isCard ? 0.013 : 0.009))}"/>`;
+  }
+  const companions = [-30, 30].map((deg) => {
+    const a = (deg - 90) * Math.PI / 180;
+    return `<circle cx="${r(cx + outerR * Math.cos(a))}" cy="${r(cy + outerR * Math.sin(a))}" r="${r(size * 0.015)}" fill="${c.accent}" fill-opacity="0.88"/>`;
+  }).join("");
+  return tileFrame +
+    ring(cx, cy, outerR, c.accent, 0.72, size * 0.012) +
+    ring(cx, cy, innerR, c.accent, 0.36, size * 0.008, `${r(size * 0.012)} ${r(size * 0.022)}`) +
+    ticks +
+    companions +
+    star4(cx, cy - outerR, size * 0.056, c.accent, 0.98) +
+    mark(cx, cy, size * 0.44, c);
 }
 function subBrandAssets() {
   const out = {};
