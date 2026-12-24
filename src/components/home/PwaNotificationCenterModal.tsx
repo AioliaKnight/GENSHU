@@ -243,24 +243,24 @@ export function PwaNotificationCenterModal({
     {
       key: "horoscope",
       icon: Sparkles,
-      title: "每日星座運勢晨報",
-      desc: `${briefing.sign.name}今日綜合 ${briefing.overallScore} 分・今日星位依據與黃曆`,
+      title: "晨間今日一句",
+      desc: "玄小狐陪你看今天的節奏，一句話就好，看完關掉好好生活",
       tone: "tone-gold",
       badge: "晨報",
     },
     {
       key: "almanac",
       icon: Calendar,
-      title: "今日黃曆・宜忌與吉時",
-      desc: `${briefing.almanac.dayGanZhi} 日（${briefing.lunarDateLabel}）・財喜神方位與生肖合沖提醒`,
+      title: "節氣印記到了",
+      desc: "樞小鶴報時辰，節氣那天提醒你蓋印，缺席不取消資格",
       tone: "tone-brand",
       badge: "晨報",
     },
     {
       key: "livingChart",
       icon: Activity,
-      title: "活盤脈搏 15 秒晚間覺察",
-      desc: "溫柔提醒記錄今日體感與決策節奏，持續提升個人活盤校準精準度",
+      title: "記分核對與點星",
+      desc: "窯小猊守門，15 秒點亮今天的星，斷簽不催、星不會熄",
       tone: "tone-jade",
       badge: "晚間",
     },
@@ -273,7 +273,7 @@ export function PwaNotificationCenterModal({
         if (!nextOpen) onClose();
       }}
       title="玄樞每日通知中心"
-      description="宋版極簡晨報與晚間覺察提醒・純本機優先、零外部廣告追蹤"
+      description="溫柔三種提醒，時間你選、可以全部關閉・純本機優先、零外部廣告追蹤"
       icon={<BellRing className="w-4 h-4 tone-brand" />}
       maxWidthClass="sm:max-w-lg"
       bodyClassName="flex-1 min-h-0 overflow-y-auto overscroll-contain p-4 sm:p-5 space-y-4"
@@ -316,7 +316,7 @@ export function PwaNotificationCenterModal({
             <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
               {isActive
                 ? `晨報 ${settings.morningTime || "08:00"}・晚間覺察 ${settings.reminderTime}`
-                : "開啟後每天自動彙整你的星座運勢、流日黃曆與活盤打卡。"}
+                : "三種就好：晨間今日一句、節氣印記、記分核對。時間你選，隨時全部關閉。"}
             </p>
           </div>
         </div>
@@ -471,7 +471,7 @@ export function PwaNotificationCenterModal({
           <div className="flex items-center justify-between gap-2">
             <span className="inline-flex items-center gap-1.5 text-[11.5px] font-serif-editorial font-bold text-[var(--text-main)]">
               <Clock className="w-3.5 h-3.5 tone-jade" />
-              晚間時間（活盤脈搏）
+              晚間時間（點星）
             </span>
           </div>
           <div className="flex items-center gap-1.5 flex-wrap">

@@ -401,8 +401,8 @@ export function buildDailyNotificationCopy(
       ? `・${briefing.almanac.dayGanZhi}日財神${briefing.almanac.caiShenDir}`
       : "";
     return {
-      title: `GENSHU 玄樞・${briefing.sign.name}今日運勢 ${briefing.overallScore} 分`,
-      body: `【${briefing.focusTag}】${briefing.headline}。今日釉色「${briefing.luckyColor.name}」${almanacTail}，點開看今日星位依據。`,
+      title: `GENSHU・玄小狐陪你看今天`,
+      body: `${briefing.headline}。今天的節奏先看一眼就好${almanacTail}，看完關掉，好好過今天。`,
       url: "/home#daily-briefing",
       tag: `genshu-daily-horoscope-${briefing.dateKey}`,
     };
@@ -410,15 +410,15 @@ export function buildDailyNotificationCopy(
   if (channels.almanac) {
     const yiTop = briefing.yiList.slice(0, 3).join("、");
     return {
-      title: `GENSHU 玄樞・今日 ${briefing.almanac.dayGanZhi} 日黃曆晨報`,
-      body: `${briefing.lunarDateLabel}・${briefing.almanac.personalZodiacRelation.status}・宜${yiTop}・財神方位${briefing.almanac.caiShenDir}。`,
+      title: `GENSHU・樞小鶴報時辰`,
+      body: `${briefing.lunarDateLabel}，宜${yiTop}。節氣印記到了會提醒你，缺席也不取消資格。`,
       url: "/timing",
       tag: `genshu-daily-almanac-${briefing.dateKey}`,
     };
   }
   return {
-    title: "GENSHU 玄樞・今日 15 秒活盤脈搏打卡",
-    body: `${briefing.dateLabel}（${briefing.almanac.dayGanZhi}日）輪替校準已備妥，記錄今日體感讓個人活盤更精準。`,
+    title: "GENSHU・窯小猊守門",
+    body: "今天的星還沒點亮，15 秒就好。忙就先放著，星不會熄，斷簽不催你。",
     url: "/living-chart",
     tag: `genshu-daily-ema-${briefing.dateKey}`,
   };
