@@ -99,9 +99,17 @@ const apiRoutes = listFiles("src/app/api", (_, name) => name === "route.ts")
 const engineFiles = listFiles("src/lib/engines", (f) => f.endsWith(".ts") && !f.endsWith("index.ts") && !f.endsWith("facialBioSignalEngine.ts"));
 // TarotCardCatalogPicker.tsx 為遠端孤兒檔（本機已刪、snapshot 推送無法刪遠端、無引用），
 // 計數排除之，否則 CI 面板數比文件多 1 造成 Sync audit 漂移（2026-12-23 查明）。
+// 2026-12-24 檢視再刪四孤兒（DestinyShareCardModal 在 common 不計面板；
+// WuxingRing／LivingOneRiverPrototype／AiChartExportCard 遠端殘留同法排除，待手動刪）。
+const REMOTE_ORPHAN_PANELS = new Set([
+  "tarot/TarotCardCatalogPicker.tsx",
+  "WuxingRing.tsx",
+  "living-chart/LivingOneRiverPrototype.tsx",
+  "overview/AiChartExportCard.tsx",
+]);
 const panelFiles = listFiles(
   "src/components/panels",
-  (f) => f.endsWith(".tsx") && f !== "tarot/TarotCardCatalogPicker.tsx",
+  (f) => f.endsWith(".tsx") && !REMOTE_ORPHAN_PANELS.has(f),
 );
 const mascotSvgs = listFiles("public/mascot", (f) => !f.includes("/") && f.endsWith(".svg"));
 const emblemSvgs = listFiles("public/mascot/emblems", (f) => f.endsWith(".svg"));

@@ -211,7 +211,6 @@ export async function run(ctx) {
       // Verify external brand touchpoints carry GENSHU (no stale MingLi Studio brand drift)
       for (const touchpoint of [
         "src/lib/renderers/shareCardRenderer.ts",
-        "src/components/common/DestinyShareCardModal.tsx",
         "src/lib/reportExporter.ts",
         "public/offline.html",
       ]) {

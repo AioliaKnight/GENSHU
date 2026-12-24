@@ -191,7 +191,6 @@ export async function run(ctx) {
         "src/components/common/GlossaryModal.tsx",
         "src/components/panels/CompatTimingPage.tsx",
         "src/components/panels/LiuYaoPanel.tsx",
-        "src/components/common/DestinyShareCardModal.tsx",
         "src/components/common/PricingModal.tsx",
       ];
       for (const rel of clientFetchFiles) {

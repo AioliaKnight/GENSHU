@@ -645,7 +645,7 @@ export function MasterOverviewPanel({
         <div className="flex flex-wrap items-center justify-between gap-2.5 pb-3 border-b border-[var(--border-subtle)]">
           <div
             role="tablist"
-            aria-label="核心總覽策展分頁"
+            aria-label="核心總覽分頁"
             className="segmented-track inline-flex flex-wrap items-center gap-1 rounded-lg p-1 text-xs"
           >
             {([
