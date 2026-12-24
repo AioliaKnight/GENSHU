@@ -31,7 +31,7 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 
 | File | Lines |
 | :--- | ---: |
-| `scripts/tests/01-classic-engines.mjs` | 3258 |
+| `scripts/tests/01-classic-engines.mjs` | 3447 |
 | `src/app/globals.css` | 3641 |
 | `src/components/home/AppHomeClient.tsx` | 2048 |
 | `src/components/home/CompanionDockCard.tsx` | 1956 |
@@ -49,7 +49,7 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `src/components/StudioAppClient.tsx` | 1786 |
 | `src/features/tarot/views/AcademyView.tsx` | 2477 |
 | `src/features/tarot/views/AtlasView.tsx` | 1616 |
-| `src/lib/engines/crossVerificationEngine.ts` | 1582 |
+| `src/lib/engines/crossVerificationEngine.ts` | 1607 |
 | `src/lib/engines/overallSynthesisEngine.ts` | 1520 |
 | `src/lib/engines/tarotEngine.ts` | 1786 |
 | `src/lib/glossary.ts` | 1552 |
@@ -102,7 +102,7 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `src/lib/engines/companyNamingEngine.ts` | 576 | — | 2 | `src/components/panels/naming/CompanyNamingWorkspace.tsx`, `src/lib/engines/index.ts` | `src/components/panels/naming/CompanyNamingWorkspace.tsx` | — |
 | `src/lib/engines/compatibilityEngine.ts` | 882 | — | 2 | `src/lib/engines/index.ts`, `src/lib/engines/multiSystemEngine.ts` | — | `scripts/tests/04-editorial-guards.mjs` |
 | `src/lib/engines/computationalMetaphysicsEngine.ts` | 2 | shim | 17 | `scripts/tests/02-living-chart.mjs`, `src/components/panels/ActiveInferenceCompassCard.tsx`, `src/components/panels/ForecastAuditLedgerCard.tsx`, `src/components/panels/living-chart/LivingChart3DObservatoryHero.tsx` | `src/components/panels/ActiveInferenceCompassCard.tsx`, `src/components/panels/ForecastAuditLedgerCard.tsx`, `src/components/panels/living-chart/LivingChart3DObservatoryHero.tsx`, `src/components/panels/living-chart/LivingChart3DPrimitives.tsx` | `scripts/tests/02-living-chart.mjs` |
-| `src/lib/engines/crossVerificationEngine.ts` | 1582 | >1500L | 2 | `src/lib/engines/index.ts`, `src/lib/engines/multiSystemEngine.ts` | — | `scripts/tests/04-editorial-guards.mjs` |
+| `src/lib/engines/crossVerificationEngine.ts` | 1607 | >1500L | 2 | `src/lib/engines/index.ts`, `src/lib/engines/multiSystemEngine.ts` | — | `scripts/tests/04-editorial-guards.mjs` |
 | `src/lib/engines/crossVerificationProvenance.ts` | 78 | — | 2 | `src/lib/engines/crossVerificationEngine.ts`, `src/lib/engines/overallSynthesisEngine.ts` | — | — |
 | `src/lib/engines/crystalBraceletEngine.ts` | 426 | — | 3 | `src/components/panels/CrystalBraceletStudio.tsx`, `src/lib/engines/index.ts`, `src/lib/renderers/crystalBraceletRenderer.ts` | `src/components/panels/CrystalBraceletStudio.tsx` | — |
 | `src/lib/engines/crystalBraceletRenderer.ts` | 2 | shim | 0 | — | — | `scripts/tests/04-editorial-guards.mjs` |
@@ -112,7 +112,7 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `src/lib/engines/daliurenEngine.ts` | 511 | — | 6 | `scripts/benchmark-copy-diversity.mjs`, `scripts/tests/01-classic-engines.mjs`, `src/components/panels/LiuYaoPanel.tsx`, `src/components/panels/qimen/DaLiuRenOracleSection.tsx` | `src/components/panels/LiuYaoPanel.tsx`, `src/components/panels/qimen/DaLiuRenOracleSection.tsx` | `scripts/tests/01-classic-engines.mjs` |
 | `src/lib/engines/fengShuiAndCyclesEngine.ts` | 604 | — | 3 | `scripts/tests/01-classic-engines.mjs`, `src/lib/engines/index.ts`, `src/lib/engines/multiSystemEngine.ts` | — | `scripts/tests/01-classic-engines.mjs` |
 | `src/lib/engines/forecastAuditLedger.ts` | 2 | shim | 3 | `scripts/tests/02-living-chart.mjs`, `src/components/panels/ForecastAuditLedgerCard.tsx`, `src/components/panels/NsCmV8IntelligenceCard.tsx` | `src/components/panels/ForecastAuditLedgerCard.tsx`, `src/components/panels/NsCmV8IntelligenceCard.tsx` | `scripts/tests/02-living-chart.mjs` |
-| `src/lib/engines/hecanCounterEvidenceEngine.ts` | 242 | — | 2 | `scripts/tests/01-classic-engines.mjs`, `src/components/panels/HecanCounterEvidenceCard.tsx` | `src/components/panels/HecanCounterEvidenceCard.tsx` | `scripts/tests/01-classic-engines.mjs` |
+| `src/lib/engines/hecanCounterEvidenceEngine.ts` | 335 | — | 2 | `scripts/tests/01-classic-engines.mjs`, `src/components/panels/HecanCounterEvidenceCard.tsx` | `src/components/panels/HecanCounterEvidenceCard.tsx` | `scripts/tests/01-classic-engines.mjs` |
 | `src/lib/engines/heluoLishuEngine.ts` | 675 | — | 5 | `scripts/tests/01-classic-engines.mjs`, `src/components/panels/iching/HeluoLishuStudioTab.tsx`, `src/lib/engines/aiChartExportEngine.ts`, `src/lib/engines/baziMultiYearEventEngine.ts` | `src/components/panels/iching/HeluoLishuStudioTab.tsx` | `scripts/tests/01-classic-engines.mjs` |
 | `src/lib/engines/historicalDstAndDaYunEngine.ts` | 197 | — | 3 | `scripts/tests/01-classic-engines.mjs`, `src/lib/engines/baziEngine.ts`, `src/lib/engines/hecanCounterEvidenceEngine.ts` | — | `scripts/tests/01-classic-engines.mjs` |
 | `src/lib/engines/humanDesignEngine.ts` | 840 | — | 8 | `scripts/tests/01-classic-engines.mjs`, `scripts/tests/05-golden-and-fuzz.mjs`, `src/components/panels/compat/VedicAndHdCompatSection.tsx`, `src/components/panels/hd/HumanDesignTransitCard.tsx` | `src/components/panels/compat/VedicAndHdCompatSection.tsx`, `src/components/panels/hd/HumanDesignTransitCard.tsx` | `scripts/tests/01-classic-engines.mjs`, `scripts/tests/05-golden-and-fuzz.mjs` |
@@ -122,8 +122,8 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `src/lib/engines/kabbalahGematriaEngine.ts` | 310 | — | 4 | `scripts/tests/01-classic-engines.mjs`, `src/components/panels/KabbalahStudioPage.tsx`, `src/components/panels/KabbalahTreeVisualizer.tsx`, `src/lib/engines/index.ts` | `src/components/panels/KabbalahStudioPage.tsx`, `src/components/panels/KabbalahTreeVisualizer.tsx` | `scripts/tests/01-classic-engines.mjs` |
 | `src/lib/engines/kabbalahShem72Engine.ts` | 205 | — | 2 | `scripts/tests/01-classic-engines.mjs`, `src/components/panels/kabbalah/KabbalahShem72Card.tsx` | `src/components/panels/kabbalah/KabbalahShem72Card.tsx` | `scripts/tests/01-classic-engines.mjs` |
 | `src/lib/engines/klineQuantEngine.ts` | 241 | — | 3 | `scripts/tests/01-classic-engines.mjs`, `src/components/panels/FortuneKLineChart.tsx`, `src/lib/engines/index.ts` | `src/components/panels/FortuneKLineChart.tsx` | `scripts/tests/01-classic-engines.mjs` |
-| `src/lib/engines/liuyaoDaliurenCrossEngine.ts` | 179 | — | 2 | `src/components/panels/LiuYaoPanel.tsx`, `src/lib/engines/index.ts` | `src/components/panels/LiuYaoPanel.tsx` | — |
-| `src/lib/engines/liuyaoEngine.ts` | 679 | — | 4 | `scripts/tests/01-classic-engines.mjs`, `src/app/api/liuyao/route.ts`, `src/components/panels/iching/LiuYaoYingQiCard.tsx`, `src/lib/engines/index.ts` | `src/app/api/liuyao/route.ts`, `src/components/panels/iching/LiuYaoYingQiCard.tsx` | `scripts/tests/01-classic-engines.mjs` |
+| `src/lib/engines/liuyaoDaliurenCrossEngine.ts` | 183 | — | 3 | `scripts/tests/01-classic-engines.mjs`, `src/components/panels/LiuYaoPanel.tsx`, `src/lib/engines/index.ts` | `src/components/panels/LiuYaoPanel.tsx` | `scripts/tests/01-classic-engines.mjs` |
+| `src/lib/engines/liuyaoEngine.ts` | 701 | — | 4 | `scripts/tests/01-classic-engines.mjs`, `src/app/api/liuyao/route.ts`, `src/components/panels/iching/LiuYaoYingQiCard.tsx`, `src/lib/engines/index.ts` | `src/app/api/liuyao/route.ts`, `src/components/panels/iching/LiuYaoYingQiCard.tsx` | `scripts/tests/01-classic-engines.mjs` |
 | `src/lib/engines/living-chart/activeInferenceCausalEngine.ts` | 167 | — | 3 | `src/lib/engines/activeInferenceCausalEngine.ts`, `src/lib/engines/living-chart/index.ts`, `src/lib/engines/living-chart/nsCmV8DecisionEngine.ts` | — | `scripts/tests/02-living-chart.mjs`, `scripts/tests/04-editorial-guards.mjs` |
 | `src/lib/engines/living-chart/adaptivePsychometricsEngine.ts` | 315 | — | 2 | `src/lib/engines/adaptivePsychometricsEngine.ts`, `src/lib/engines/living-chart/index.ts` | — | `scripts/tests/02-living-chart.mjs` |
 | `src/lib/engines/living-chart/computationalMetaphysicsEngine.ts` | 1108 | — | 11 | `src/lib/engines/computationalMetaphysicsEngine.ts`, `src/lib/engines/living-chart/activeInferenceCausalEngine.ts`, `src/lib/engines/living-chart/adaptivePsychometricsEngine.ts`, `src/lib/engines/living-chart/dailyEmaPulseEngine.ts` | — | `scripts/tests/02-living-chart.mjs` |
@@ -147,7 +147,7 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `src/lib/engines/meihuaTiYongEngine.ts` | 629 | — | 6 | `scripts/tests/01-classic-engines.mjs`, `src/components/panels/iching/IchingReadingModals.tsx`, `src/components/panels/iching/MeihuaYishuStudio.tsx`, `src/components/panels/IchingBaguaStudioPage.tsx` | `src/components/panels/iching/IchingReadingModals.tsx`, `src/components/panels/iching/MeihuaYishuStudio.tsx`, `src/components/panels/IchingBaguaStudioPage.tsx` | `scripts/tests/01-classic-engines.mjs` |
 | `src/lib/engines/metaphysicalLivingCoreEngine.ts` | 2 | shim | 2 | `scripts/tests/02-living-chart.mjs`, `src/components/panels/MetaphysicalLivingCoreCard.tsx` | `src/components/panels/MetaphysicalLivingCoreCard.tsx` | `scripts/tests/02-living-chart.mjs` |
 | `src/lib/engines/metaphysicalV2Modules.ts` | 2 | shim | 0 | — | — | `scripts/tests/02-living-chart.mjs` |
-| `src/lib/engines/monthlyTransitEngine.ts` | 454 | — | 3 | `src/lib/engines/baziEngine.ts`, `src/lib/engines/index.ts`, `src/lib/engines/personalProfileEngine.ts` | — | — |
+| `src/lib/engines/monthlyTransitEngine.ts` | 459 | — | 3 | `src/lib/engines/baziEngine.ts`, `src/lib/engines/index.ts`, `src/lib/engines/personalProfileEngine.ts` | — | — |
 | `src/lib/engines/multiSystemEngine.ts` | 416 | — | 11 | `scripts/benchmark-copy-diversity.mjs`, `scripts/test-engines.mjs`, `scripts/tests/01-classic-engines.mjs`, `scripts/tests/02-living-chart.mjs` | `src/app/api/analyze/route.ts`, `src/app/api/compat-timing/route.ts` | `scripts/tests/01-classic-engines.mjs`, `scripts/tests/02-living-chart.mjs`, `scripts/tests/03-api-and-routes.mjs`, `scripts/tests/04-editorial-guards.mjs`, `scripts/tests/05-golden-and-fuzz.mjs` |
 | `src/lib/engines/nameDiceEngine.ts` | 298 | — | 3 | `scripts/tests/01-classic-engines.mjs`, `src/components/panels/naming/NameDiceRollerCard.tsx`, `src/components/panels/NamingStudioPage.tsx` | `src/components/panels/naming/NameDiceRollerCard.tsx`, `src/components/panels/NamingStudioPage.tsx` | `scripts/tests/01-classic-engines.mjs` |
 | `src/lib/engines/nameologyEngine.ts` | 793 | — | 6 | `scripts/tests/01-classic-engines.mjs`, `src/components/panels/BaziNameologyTab.tsx`, `src/components/panels/NamingStudioPage.tsx`, `src/lib/engines/index.ts` | `src/components/panels/BaziNameologyTab.tsx`, `src/components/panels/NamingStudioPage.tsx` | `scripts/tests/01-classic-engines.mjs` |
@@ -406,7 +406,7 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `scripts/sync-docs.mjs` | 284 | — | 0 | — | — | — |
 | `scripts/sync-knowledge-db.mjs` | 866 | — | 0 | — | — | — |
 | `scripts/test-engines.mjs` | 128 | — | 0 | — | — | — |
-| `scripts/tests/01-classic-engines.mjs` | 3258 | >1500L | 0 | — | — | — |
+| `scripts/tests/01-classic-engines.mjs` | 3447 | >1500L | 0 | — | — | — |
 | `scripts/tests/02-living-chart.mjs` | 957 | — | 0 | — | — | — |
 | `scripts/tests/03-api-and-routes.mjs` | 584 | — | 0 | — | — | — |
 | `scripts/tests/04-editorial-guards.mjs` | 1025 | — | 0 | — | — | — |
