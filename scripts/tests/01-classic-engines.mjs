@@ -2077,6 +2077,48 @@ export async function run(ctx) {
       const dlr = castDaLiuRenOracle("近期合作專案能否順成", testDate);
       assert.equal(dlr.transmissions.length, 3, "DaLiuRen oracle must produce 3 transmissions");
       assert.ok(dlr.monthGeneral.length > 0 && dlr.method.name.length > 0);
+
+      const { SANMING_CORE_PASSAGES_DB, SANMING_RISHI_120_DB } = await import("@/lib/data/sanmingRishi120DB");
+      const { DALIUREN_CANON_RULES_DB, BIFA_FU_CORE_DB, DALIUREN_12_GENERALS_DB, DALIUREN_9_METHODS_DB } = await import("@/lib/data/daliurenCanonDB");
+      const { QIMEN_YANYI_CORE_DB, YANBO_DIAOSOU_CORE_DB } = await import("@/lib/data/qimenCanonDeepDB");
+      const { XIEJI_CORE_PASSAGES_DB, XIEJI_12_JIANCHU_DB, YANGZHAI_SANYAO_8_DB } = await import("@/lib/data/fengShuiXiejiSanyaoDB");
+      const { searchUnifiedKnowledge } = await import("@/lib/data/unifiedKnowledgeRegistry");
+      const { KB_MANIFEST } = await import("@/lib/data/kbManifest.generated");
+
+      assert.equal(Object.keys(SANMING_RISHI_120_DB).length, 120, "Sanming 120 rishi rows must stay intact");
+      assert.equal(DALIUREN_12_GENERALS_DB.length, 12, "DaLiuRen 12 generals must stay intact");
+      assert.equal(DALIUREN_9_METHODS_DB.length, 9, "DaLiuRen 9 methods must stay intact");
+      assert.equal(XIEJI_12_JIANCHU_DB.length, 12, "Xieji 12 jianchu must stay intact");
+      assert.equal(YANGZHAI_SANYAO_8_DB.length, 8, "Yangzhai sanyao 8 must stay intact");
+      assert.equal(KB_MANIFEST.dbFileCount, 108, "Plan B must keep 108 audited lexicon modules");
+
+      assert.equal(SANMING_CORE_PASSAGES_DB.length, 18, "Sanming core passages must be 18");
+      assert.equal(DALIUREN_CANON_RULES_DB.length, 12, "Liuren daquan canon rules must be 12");
+      assert.equal(BIFA_FU_CORE_DB.length, 12, "Bifa Fu core entries must be 12");
+      assert.equal(QIMEN_YANYI_CORE_DB.length, 10, "Dunjia Yanyi core entries must be 10");
+      assert.equal(YANBO_DIAOSOU_CORE_DB.length, 8, "Yanbo Diaosou core entries must be 8");
+      assert.equal(XIEJI_CORE_PASSAGES_DB.length, 18, "Xieji core passages must be 18");
+
+      for (const row of [
+        ...SANMING_CORE_PASSAGES_DB,
+        ...DALIUREN_CANON_RULES_DB,
+        ...BIFA_FU_CORE_DB,
+        ...QIMEN_YANYI_CORE_DB,
+        ...YANBO_DIAOSOU_CORE_DB,
+        ...XIEJI_CORE_PASSAGES_DB,
+      ]) {
+        assert.ok(row.citation.includes("《") && row.citation.includes("・"), `${row.ruleId} must cite book and juan`);
+        assert.ok(row.classicalQuote.length >= 12, `${row.ruleId} must keep classical original text`);
+        assert.ok(row.plainInterpretation.length >= 12, `${row.ruleId} must include plain interpretation`);
+        assert.equal(/kanripo|github\.com|開源/i.test(`${row.citation}${row.classicalQuote}${row.plainInterpretation}`), false, `${row.ruleId} must not leak source-repo names`);
+      }
+
+      assert.ok(searchUnifiedKnowledge("用神不可損傷", 10).some((h) => h.id.startsWith("smth-")), "KB search must index 三命通會 core passages");
+      assert.ok(searchUnifiedKnowledge("十干寄宮", 10).some((h) => h.id.startsWith("dlrq-")), "KB search must index 六壬大全 canon rules");
+      assert.ok(searchUnifiedKnowledge("前後引從", 10).some((h) => h.id.startsWith("biff-")), "KB search must index 畢法賦");
+      assert.ok(searchUnifiedKnowledge("青龍回首", 10).some((h) => h.id.startsWith("qmdy-")), "KB search must index 遁甲演義");
+      assert.ok(searchUnifiedKnowledge("煙波釣叟", 10).some((h) => h.id.startsWith("ybds-")), "KB search must index 煙波釣叟");
+      assert.ok(searchUnifiedKnowledge("歲德合", 10).some((h) => h.id.startsWith("xjbf-")), "KB search must index 協紀辨方書");
     }
     // --- 01.45 FengShui XuanKong Natal House Chart (9 Palaces × 3 Stars) & BaZhai Eight Mansions ---
     {

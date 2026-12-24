@@ -1,8 +1,8 @@
 /**
  * MingLi Studio Classical Canon DB — 明・萬民英《三命通會》十日干 × 十二時辰 = 120 局「論日時斷」原典庫
  * Covers all 10 Day Masters × 12 Hour Branches (甲子時～癸亥時) for Hour Pillar (時柱：晚運、子女、事業歸宿與成格要訣).
- * Research lineage: 明・萬民英《三命通會・卷八至九・論日時斷》、cross-referenced with live GitHub repos
- * `jinchenma94/bazi-skill` (★4,369), `banderzhm/ZhouYiLab` (★171), & `ChesterRa/mingpan` (★143).
+ * Plan B 就地加深：另收《三命通會》總論格局、用神、喜忌、歲運原典條目（SANMING_CORE_PASSAGES_DB）。
+ * 原典底本：明・萬民英《三命通會》四庫本；卷次以通行十二卷本為準。
  */
 
 export interface SanmingRishiEntry {
@@ -183,3 +183,161 @@ export function lookupSanmingRishi(dayStem: string, hourBranch: string): Sanming
   const key = `${(dayStem || "").trim().charAt(0)}${(hourBranch || "").trim().charAt(0)}`;
   return SANMING_RISHI_120_DB[key] || null;
 }
+
+/** 《三命通會》總論格局／用神／喜忌／歲運原典條目（Plan B 就地加深，不另立詞庫檔） */
+export interface SanmingCorePassage {
+  ruleId: string;
+  title: string;
+  category: "總論" | "格局" | "用神" | "喜忌" | "歲運";
+  citation: string;
+  classicalQuote: string;
+  plainInterpretation: string;
+}
+
+export const SANMING_CORE_PASSAGES_DB: readonly SanmingCorePassage[] = [
+  {
+    ruleId: "SMTH-01",
+    title: "先觀氣象規模",
+    category: "總論",
+    citation: "《三命通會・卷十一・氣象篇》",
+    classicalQuote: "先觀氣象規模，乃富貴貧賤之綱領；次論用神出處，盡死生窮達之精微。不須八字繁華，只要五行中和。",
+    plainInterpretation: "讀盤先看全局氣勢是否勻稱，再追查用神從何處出來、能否落地。柱面熱鬧與否居次，五行能否互相流通才是主軸。",
+  },
+  {
+    ruleId: "SMTH-02",
+    title: "日主健旺・用神不可損傷",
+    category: "用神",
+    citation: "《三命通會・卷十一・喜忌篇》",
+    classicalQuote: "日主最宜健旺，用神不可損傷。",
+    plainInterpretation: "日主有根氣，才扛得住財官與歲運。用神一旦被刑沖合化傷到，原先可用的結構就會鬆動，宜先護住這條主線。",
+  },
+  {
+    ruleId: "SMTH-03",
+    title: "取用憑於生月",
+    category: "用神",
+    citation: "《三命通會・卷十一・喜忌篇》",
+    classicalQuote: "取用憑於生月，當推究其淺深；發覺在於日時，要消詳於強弱。",
+    plainInterpretation: "格局深淺先看月令當不當令，成敗顯隱再看日時是否有力。月令定方向，日時看這股氣能不能真正用出來。",
+  },
+  {
+    ruleId: "SMTH-04",
+    title: "官煞混雜宜清",
+    category: "喜忌",
+    citation: "《三命通會・卷十一・喜忌篇》",
+    classicalQuote: "歲月時中，大怕官煞混雜。",
+    plainInterpretation: "正官與七煞同時透出又無制化時，責任與壓力會互相打架。宜先分清哪一顆可用、哪一顆該制，再談升遷或承擔。",
+  },
+  {
+    ruleId: "SMTH-05",
+    title: "正官為六格之首",
+    category: "格局",
+    citation: "《三命通會・卷五・論正官》",
+    classicalQuote: "正官者，乃甲見辛、乙見庚之例，陰陽配合，相制有用，成其道也。故正官為六格之首，止許一位，多則不宜。正官先看月令，然後方看其餘。",
+    plainInterpretation: "正官講的是名分與制度：一位清純最有力，重疊則易變成拘束。先看月令有沒有官星正氣，再看財印是否來輔。",
+  },
+  {
+    ruleId: "SMTH-06",
+    title: "偏官有制則為權",
+    category: "格局",
+    citation: "《三命通會・卷五・論偏官》",
+    classicalQuote: "偏官者，乃甲見庚、乙見辛之例。……有制謂之偏官，無制謂之七煞。如日主健旺，有印綬助化，即經云煞見印而顯。",
+    plainInterpretation: "七煞本身是高壓課題。日主站得住、又有印星轉化時，壓力可轉成決斷與職權；無制無化則只剩消耗。",
+  },
+  {
+    ruleId: "SMTH-07",
+    title: "財要得時・身要有力",
+    category: "格局",
+    citation: "《三命通會・卷五・論正財》",
+    classicalQuote: "正財者，乃甲見己、乙見戊之例，受我克制，為我之妻。……故財要得時乘旺，不偏正混亂，不重疊多見，自家日主有力，皆能發福。",
+    plainInterpretation: "財星代表可掌握的資源。財旺而身弱，看得到卻未必拿得住；身強而財清，才比較能把資源轉成穩定生活。",
+  },
+  {
+    ruleId: "SMTH-08",
+    title: "偏財怕分奪空亡",
+    category: "格局",
+    citation: "《三命通會・卷五・論偏財》",
+    classicalQuote: "何謂偏財？乃甲見戊、乙見己之例，非妻所帶，乃眾人之財也。切忌有姊妹兄弟分奪。柱無官星，禍患百出。經曰：偏財好出亦不懼藏，唯怕分奪及落空亡。",
+    plainInterpretation: "偏財偏向流動機會與外緣資源。最怕被分奪、落空，或只有財而無官星收束。機會來時，先確認自己能否承接、權責是否清楚。",
+  },
+  {
+    ruleId: "SMTH-09",
+    title: "印綬為生氣之源",
+    category: "格局",
+    citation: "《三命通會・卷五・論印綬》",
+    classicalQuote: "印綬者，乃五行生我之名，如甲乙在亥子月、丙丁在寅卯月之類，乃我氣之源，為生氣，為父母，能護我官星，使無傷克。……有官無印即非真官，有印有官方成厚福。忌財星，以財能破印。",
+    plainInterpretation: "印星像支持系統：學養、長輩、制度庇護。官印相生較能把責任做成可長可久的位置；財星太重時，要留意支持系統被抽空。",
+  },
+  {
+    ruleId: "SMTH-10",
+    title: "食神能制煞生財",
+    category: "格局",
+    citation: "《三命通會・卷五・論食神》",
+    classicalQuote: "食神者，日干所生，順數第三位，乃甲食丙、乙食丁之例。……其食神丙火能制伏庚煞，使不得克傷甲木；能生戊財，使為甲木所用。凡命遇財煞之地，食神旺相，煞被食制不敢為禍，財被食生，充裕不竭。",
+    plainInterpretation: "食神是把能力溫和輸出：既能生財，也能化解過猛的壓力。日主與食神都有氣時，技藝與產出比較容易變成可持續的報酬。",
+  },
+  {
+    ruleId: "SMTH-11",
+    title: "傷官宜傷盡生財",
+    category: "格局",
+    citation: "《三命通會・卷五・論傷官》",
+    classicalQuote: "傷官者，我生彼之謂，乃甲見丁、乙見丙之類。……傷官格務要傷盡，方作貴看。元有官星，傷之則重。經云：傷官見官，禍患百端。傷官雖頑，乃我所生，自家之物；傷盡則能生財，財旺則能生官，造化展轉有情。",
+    plainInterpretation: "傷官是鋒利的表達與改革力。原局已有官星再被傷，容易與制度摩擦；傷官清而能生財時，才華反而找得到出口。",
+  },
+  {
+    ruleId: "SMTH-12",
+    title: "陽刃旺極宜有制",
+    category: "格局",
+    citation: "《三命通會・卷五・論陽刃》",
+    classicalQuote: "陽者陰陽之陽，刃者刀刃之刃，即祿前一位，言旺越其分，故險。……惟甲丙戊庚壬五陽干有刃，乙丁己辛癸五陰干無刃，故曰陽刃。",
+    plainInterpretation: "陽刃是日主旺過了頭。能量足是資產，也容易過剛。宜用紀律、合作或專業規範把銳氣收成可用的執行力。",
+  },
+  {
+    ruleId: "SMTH-13",
+    title: "建祿身旺另尋財官",
+    category: "格局",
+    citation: "《三命通會・卷五・論建祿》",
+    classicalQuote: "建祿者，乃甲日寅月、乙日卯月，五行臨官之位是也。甲用金為官，金絕在寅；用土為財，土病於寅。以身旺太過，財官俱不得。若別無財官可取，再遇劫奪，頗宜時帶偏官、偏財或食神。",
+    plainInterpretation: "月令就是日主的祿地時，自身能量很足，但財官未必現成。宜另尋時柱或他柱的財、官、食傷，把旺氣導向具體成果。",
+  },
+  {
+    ruleId: "SMTH-14",
+    title: "時逢七煞未必為忌",
+    category: "喜忌",
+    citation: "《三命通會・卷十一・喜忌篇》",
+    classicalQuote: "若乃時逢七煞，見之未必為忌。月制干強，其煞反為權印。",
+    plainInterpretation: "時柱見七煞，不必先下結論。月令能制、日主又強時，這股壓力常轉成晚年的決斷與職權。",
+  },
+  {
+    ruleId: "SMTH-15",
+    title: "印綬之名・忌見財星",
+    category: "喜忌",
+    citation: "《三命通會・卷十一・喜忌篇》",
+    classicalQuote: "月生日干，無天財，乃印綬之名。",
+    plainInterpretation: "月令生扶日主、天干又不透財來破印，才構成清楚的印格。讀印格時，先確認支持系統有沒有被財星抽走。",
+  },
+  {
+    ruleId: "SMTH-16",
+    title: "先論根基後言運氣",
+    category: "歲運",
+    citation: "《三命通會・卷二・論大運》",
+    classicalQuote: "夫運者，人生之傳舍。探命之說，先以三元四柱五行生死格局配合，以定根基，然後考覈運氣，協而從之，以定平生之趨向也。且根基如木，運氣如春。春無木而不著，木無春而不榮。",
+    plainInterpretation: "大運像季節，原局像樹木。先把原局根氣看清楚，再談十年節奏；根淺遇順運仍有限度，根厚遇寒歲也較能撐住。",
+  },
+  {
+    ruleId: "SMTH-17",
+    title: "歲運相為表裡",
+    category: "歲運",
+    citation: "《三命通會・卷二・總論歲運》",
+    classicalQuote: "夫太歲者，一歲諸神煞之尊，統正方位，遞送六氣，遷運四時，以成歲功。……運與流年二者相為表裡。行運以生月為運元，最怕行運與太歲沖克。",
+    plainInterpretation: "流年是當年的主調，大運是十年的底色，兩者要一起看。歲運交沖月令時，變動感會特別明顯，宜把重大決策拆成可逆的小步驟。",
+  },
+  {
+    ruleId: "SMTH-18",
+    title: "專執用神・切詳喜忌",
+    category: "用神",
+    citation: "《三命通會・卷十》",
+    classicalQuote: "專執用神，切詳喜忌。天干專論生克制化，地支專取刑沖破害。",
+    plainInterpretation: "用神一旦選定，喜忌就要前後一致。天干看生克制化是否順，地支看刑沖破害有沒有把根氣拔掉。",
+  },
+];
+

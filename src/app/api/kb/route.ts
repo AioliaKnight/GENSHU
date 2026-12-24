@@ -39,12 +39,14 @@ import {
   DITIANSUI_10_STEMS_DB,
   QIONGTONG_120_DB,
 } from "@/lib/data/baziQiongtongDitiansuiDB";
-import { SANMING_RISHI_120_DB } from "@/lib/data/sanmingRishi120DB";
+import { SANMING_CORE_PASSAGES_DB, SANMING_RISHI_120_DB } from "@/lib/data/sanmingRishi120DB";
 import { ZIWEI_CLASSICS_36_DB } from "@/lib/data/ziweiClassicsCanonDB";
 import { QIMEN_81_PATTERNS_DB } from "@/lib/data/qimen81PatternsDB";
 import {
   DALIUREN_12_GENERALS_DB,
   DALIUREN_9_METHODS_DB,
+  DALIUREN_CANON_RULES_DB,
+  BIFA_FU_CORE_DB,
 } from "@/lib/data/daliurenCanonDB";
 import {
   BEHENIAN_FIXED_STARS_15_DB,
@@ -111,7 +113,11 @@ function buildCanonBookPayload(book: KbCanonBookKey): KbCanonBookPayloads[KbCano
     case "qiongtong":
       return { book, rows: Object.values(QIONGTONG_120_DB) };
     case "sanming":
-      return { book, rows: Object.values(SANMING_RISHI_120_DB) };
+      return {
+        book,
+        rows: Object.values(SANMING_RISHI_120_DB),
+        corePassages: SANMING_CORE_PASSAGES_DB,
+      };
     case "ditiansui":
       return { book, rows: Object.values(DITIANSUI_10_STEMS_DB) };
     case "ziwei36":
@@ -123,6 +129,8 @@ function buildCanonBookPayload(book: KbCanonBookKey): KbCanonBookPayloads[KbCano
         book,
         generals: DALIUREN_12_GENERALS_DB,
         methods: DALIUREN_9_METHODS_DB,
+        canonRules: DALIUREN_CANON_RULES_DB,
+        bifafu: BIFA_FU_CORE_DB,
       };
     case "zengshan":
       return { book, rows: ZENGSHAN_BUYI_16_RULES };

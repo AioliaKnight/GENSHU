@@ -38,12 +38,14 @@ import type {
   DITIANSUI_10_STEMS_DB,
   QIONGTONG_120_DB,
 } from "@/lib/data/baziQiongtongDitiansuiDB";
-import type { SANMING_RISHI_120_DB } from "@/lib/data/sanmingRishi120DB";
+import type { SANMING_CORE_PASSAGES_DB, SANMING_RISHI_120_DB } from "@/lib/data/sanmingRishi120DB";
 import type { ZIWEI_CLASSICS_36_DB } from "@/lib/data/ziweiClassicsCanonDB";
 import type { QIMEN_81_PATTERNS_DB } from "@/lib/data/qimen81PatternsDB";
 import type {
   DALIUREN_12_GENERALS_DB,
   DALIUREN_9_METHODS_DB,
+  DALIUREN_CANON_RULES_DB,
+  BIFA_FU_CORE_DB,
 } from "@/lib/data/daliurenCanonDB";
 import type {
   BEHENIAN_FIXED_STARS_15_DB,
@@ -147,7 +149,11 @@ export interface KbNumHdPayload {
 
 export type KbCanonBookPayloads = {
   qiongtong: { book: "qiongtong"; rows: (typeof QIONGTONG_120_DB)[keyof typeof QIONGTONG_120_DB][] };
-  sanming: { book: "sanming"; rows: (typeof SANMING_RISHI_120_DB)[keyof typeof SANMING_RISHI_120_DB][] };
+  sanming: {
+    book: "sanming";
+    rows: (typeof SANMING_RISHI_120_DB)[keyof typeof SANMING_RISHI_120_DB][];
+    corePassages: typeof SANMING_CORE_PASSAGES_DB;
+  };
   ditiansui: { book: "ditiansui"; rows: (typeof DITIANSUI_10_STEMS_DB)[keyof typeof DITIANSUI_10_STEMS_DB][] };
   ziwei36: { book: "ziwei36"; rows: typeof ZIWEI_CLASSICS_36_DB };
   qimen81: { book: "qimen81"; rows: (typeof QIMEN_81_PATTERNS_DB)[keyof typeof QIMEN_81_PATTERNS_DB][] };
@@ -155,6 +161,8 @@ export type KbCanonBookPayloads = {
     book: "daliuren";
     generals: typeof DALIUREN_12_GENERALS_DB;
     methods: typeof DALIUREN_9_METHODS_DB;
+    canonRules: typeof DALIUREN_CANON_RULES_DB;
+    bifafu: typeof BIFA_FU_CORE_DB;
   };
   zengshan: { book: "zengshan"; rows: typeof ZENGSHAN_BUYI_16_RULES };
   decans_stars: {

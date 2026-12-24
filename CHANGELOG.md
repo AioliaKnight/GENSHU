@@ -4,6 +4,7 @@
 
 ## Unreleased
 ### Changed
+- **古典詞庫就地加深（Plan B）**：維持 108 座稽核詞庫，不新增檔案。`sanmingRishi120DB.ts` 增收《三命通會》格局／用神／喜忌／歲運 18 條；`daliurenCanonDB.ts` 增收《六壬大全》12 條與《畢法賦》12 條；`qimenCanonDeepDB.ts` 增收《遁甲演義》10 條與《煙波釣叟賦》8 條；`fengShuiXiejiSanyaoDB.ts` 增收《欽定協紀辨方書》本原／義例／立成／宜忌／神煞 18 條。新條目均附卷次、原典原文與白話轉譯，並接入 `unifiedKnowledgeRegistry` 與 `/api/kb` 檢索。既有 120 論日時、十二天將、九宗門、建除十二神與門主灶結構未改。
 - **紫微口徑透明揭露與黃金測試加固（Plan A）**：`conventions.ts`／`mingli_conventions` 增列閏月 `fixLeap: true` 前十五／後十六分割、晚子時進日日界、壬干「壬梁紫左武」（並列《全書》「壬梁紫府武」）。計算表與盤面輸出未改。`05-golden-and-fuzz.mjs` 鎖定閏月前後半月與晚子時命宮。
 - **演算法 Skill 與知識庫同步（Plan C）**：`skills/metaphysics-algorithms/SKILL.md` 增列先宣告口徑、敘事與盤面事實一致、典籍出處可追溯。`CURATED_REPOS` 補納甲規則表與 Kanripo KR3g《三命通會》；自動發現兼採 `updated` 排序與基準／古籍定向查詢，避免低星高訊號資料集被純星數截斷。
 
