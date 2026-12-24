@@ -103,7 +103,9 @@
   /* Harmonized Muted Song Ceramic Glazes */
   --accent-jade: var(--wuxing-wood);
   --accent-jade-bg: var(--wuxing-wood-bg);
-  --accent-gold: #82602d;         /* 溫潤茶金 Warm Editorial Tea-Gold */
+  --accent-gold: #82602d;         /* 溫潤茶金 Warm Editorial Tea-Gold (文字金 5.14:1 / 淺麻 4.58:1) */
+  --accent-gold-ornament: rgb(166 126 62); /* 古銅鎏金 Antique Gold Ornament (器物裝飾金 3.32:1，僅作細線/框線/飾線，禁作文字) */
+  --card-inner-sheen: rgba(255, 255, 255, 0.68);
   --gold-on-dark: #dfc79a;       /* 深底茶金（塔羅星夜靛底專用，勿刪：多處引用） */
   --moon-night: color-mix(in srgb, var(--wuxing-water-deep) 72%, black);
   --moon-face-hi: color-mix(in srgb, var(--gold-on-dark) 32%, white);
@@ -206,7 +208,9 @@
   /* Quiet Luminous Song Glazes on Warm Obsidian */
   --accent-jade: var(--wuxing-wood);
   --accent-jade-bg: var(--wuxing-wood-bg);
-  --accent-gold: #dfc79a;         /* 月華茶金 Pale Champagne Tea-Gold */
+  --accent-gold: #dfc79a;         /* 月華茶金 Pale Champagne Tea-Gold (10.67:1) */
+  --accent-gold-ornament: var(--accent-gold); /* 陰面裝飾金與月華金共用 */
+  --card-inner-sheen: rgba(223, 199, 154, 0.08);
   --gold-on-dark: #dfc79a;       /* 深底茶金（塔羅星夜靛底專用，勿刪：多處引用） */
   --moon-night: color-mix(in srgb, var(--wuxing-water-deep) 72%, black);
   --moon-face-hi: color-mix(in srgb, var(--gold-on-dark) 32%, white);
@@ -475,7 +479,7 @@ td {
   background-image: linear-gradient(
     90deg,
     color-mix(in srgb, var(--accent-brand) 85%, transparent) 0%,
-    color-mix(in srgb, var(--accent-gold) 70%, transparent) 38%,
+    color-mix(in srgb, var(--accent-gold-ornament) 78%, transparent) 38%,
     color-mix(in srgb, var(--accent-brand) 65%, transparent) 72%,
     transparent 100%
   );
@@ -498,7 +502,7 @@ td {
     var(--bg-card) 56%,
     color-mix(in srgb, var(--accent-gold) 5.5%, var(--bg-card)) 100%
   );
-  border: 1px solid color-mix(in srgb, var(--accent-gold) 28%, var(--border-subtle));
+  border: 1px solid color-mix(in srgb, var(--accent-gold-ornament) 38%, var(--border-subtle));
 }
 .mobile-dossier-ribbon::before {
   content: "";
@@ -511,7 +515,7 @@ td {
   background-image: linear-gradient(
     90deg,
     color-mix(in srgb, var(--accent-brand) 78%, transparent) 0%,
-    color-mix(in srgb, var(--accent-gold) 62%, transparent) 44%,
+    color-mix(in srgb, var(--accent-gold-ornament) 72%, transparent) 44%,
     transparent 100%
   );
 }
@@ -521,7 +525,7 @@ td {
   transform: translateZ(0);
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
-  border: 1px solid color-mix(in srgb, var(--accent-gold) 34%, var(--border-subtle));
+  border: 1px solid color-mix(in srgb, var(--accent-gold-ornament) 44%, var(--border-subtle));
   box-shadow: 0 10px 28px -14px rgba(20, 18, 15, 0.28), 0 1px 0 color-mix(in srgb, var(--bg-card) 70%, transparent) inset;
 }
 .theme-ink .mobile-dock-glass {
@@ -675,8 +679,8 @@ td {
     90deg,
     var(--accent-brand) 0px,
     var(--accent-brand) 44px,
-    color-mix(in srgb, var(--accent-gold) 55%, transparent) 44px,
-    color-mix(in srgb, var(--accent-gold) 55%, transparent) 96px,
+    color-mix(in srgb, var(--accent-gold-ornament) 68%, transparent) 44px,
+    color-mix(in srgb, var(--accent-gold-ornament) 68%, transparent) 96px,
     var(--border-subtle) 96px,
     transparent 100%
   );
@@ -694,8 +698,8 @@ td {
       color-mix(in srgb, var(--accent-gold) 5.5%, var(--bg-card)) 0%,
       var(--bg-card) 100%
     );
-  border: 1px solid color-mix(in srgb, var(--accent-gold) 36%, var(--border-subtle));
-  box-shadow: inset 0 1px 0 rgba(255, 253, 248, 0.74);
+  border: 1px solid color-mix(in srgb, var(--accent-gold-ornament) 45%, var(--border-subtle));
+  box-shadow: inset 0 1px 0 var(--card-inner-sheen);
   transition: border-color 0.22s ease;
 }
 
