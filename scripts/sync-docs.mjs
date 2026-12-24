@@ -192,7 +192,7 @@ ${apiRoutes.map((r) => `- \`${r}\``).join("\n")}
 ## 7. Five-Layer Documentation Map (L0–L4)
 
 - **L0 · Auto-Generated Live Snapshots (Never Hand-Edit)**: \`docs/PROJECT_STATE.generated.md\`, \`src/lib/data/kbManifest.generated.ts\`
-- **L1 · AI Entry Contracts & Guardrails**: \`AGENTS.md\`, \`.agent/rules/genshu-core.md\`, \`.agent/CATALOG.md\`, \`CONTRIBUTING.md\`, \`docs/README.md\`
+- **L1 · AI Entry Contracts & Guardrails**: \`AGENTS.md\`, \`GEMINI.md\`, \`.cursor/rules/genshu-core.mdc\`, \`.agent/rules/genshu-core.md\`, \`.agent/CATALOG.md\`, \`docs/AGENT_ROUTING.md\`, \`CONTRIBUTING.md\`, \`docs/README.md\`
 - **L2 · System & Module Architecture**: \`ARCHITECTURE.md\`, \`docs/AI_DEVELOPER_GUIDE.md\`, \`docs/TAROT_APP_ARCHITECTURE.md\`, \`docs/ALGORITHM_SPEC_ATLAS.md\`, \`docs/NARRATIVE_AND_CONFLICT_ARCHITECTURE.md\`, \`docs/MASCOT_COMPANION_AND_RITUAL_SYSTEM.md\`
 - **L3 · Computational & Mathematical Research (Stable)**: \`docs/LIVING_CHART_THEORY_AND_ARCHITECTURE.md\`, \`docs/COMPUTATIONAL_METAPHYSICS_ARCHITECTURE.md\`, \`docs/MODERN_METAPHYSICS_MATHEMATICAL_THEORY.md\`
 - **L4 · Brand, Compliance & Commercialization**: \`BRAND_CIS.md\`, \`docs/BRAND_VOICE_AND_TONE.md\`, \`docs/APP_STORE_COMPLIANCE.md\`, \`docs/BUSINESS_BLUEPRINT.md\`, \`docs/PITCH_DECK_SCRIPT.md\`, \`docs/PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md\`, \`README.md\`

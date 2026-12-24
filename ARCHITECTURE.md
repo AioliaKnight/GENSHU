@@ -1,6 +1,6 @@
 # ARCHITECTURE.md — GENSHU · 玄樞 系統架構與 Layer DAG
 
-本文件是 **GENSHU · 玄樞**（`https://www.genshu.app/`，GitHub `AioliaKnight/GENSHU`）的系統架構與單向分層權威參考。即時版號、模組數、路由與 API 清單以 [`docs/PROJECT_STATE.generated.md`](./docs/PROJECT_STATE.generated.md) 為準；分層檔案、行數、相容 shim 與 `>1500L` 警示以 [`docs/CODEBASE_MAP.generated.md`](./docs/CODEBASE_MAP.generated.md) 為準。開發劇本與 20 頁擁有權見 [`docs/AI_DEVELOPER_GUIDE.md`](./docs/AI_DEVELOPER_GUIDE.md)；任務分流見 [`docs/AGENT_ROUTING.md`](./docs/AGENT_ROUTING.md)；品牌規範見 [`BRAND_CIS.md`](./BRAND_CIS.md)。歷史里程碑見 [`CHANGELOG.md`](./CHANGELOG.md)。
+本文件是 **GENSHU · 玄樞**（`https://www.genshu.app/`，GitHub `AioliaKnight/GENSHU`）的系統架構與單向分層權威參考。即時版號、模組數、路由與 API 清單以 [`docs/PROJECT_STATE.generated.md`](./docs/PROJECT_STATE.generated.md) 為準；分層檔案、行數、相容 shim 與 `>1500L` 警示以 [`docs/CODEBASE_MAP.generated.md`](./docs/CODEBASE_MAP.generated.md) 為準。代理開工契約見廠商中立的 [`AGENTS.md`](./AGENTS.md)（Muse／Codex／一般代理）；Gemini 由 [`GEMINI.md`](./GEMINI.md) 轉入；Cursor 由 [`.cursor/rules/genshu-core.mdc`](./.cursor/rules/genshu-core.mdc) 轉入。開發劇本與 20 頁擁有權見 [`docs/AI_DEVELOPER_GUIDE.md`](./docs/AI_DEVELOPER_GUIDE.md)；任務分流見 [`docs/AGENT_ROUTING.md`](./docs/AGENT_ROUTING.md)；品牌規範見 [`BRAND_CIS.md`](./BRAND_CIS.md)。歷史里程碑見 [`CHANGELOG.md`](./CHANGELOG.md)。
 
 頂層資訊架構為三層：`/` 產品介紹 × `/home` APP 首頁 × `/brand` 品牌故事，加上 20 條 SSG 專館、`/wiki`、`/onboarding`、`/tarot-app`（含 78 張靜態牌典頁）、`/login` 與法務頁。
 

@@ -393,7 +393,7 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 
 | Module | Lines | Flags | Importers | Key callers | Related routes / panels | Tests |
 | :--- | ---: | :--- | ---: | :--- | :--- | :--- |
-| `scripts/audit-architecture-sync.mjs` | 289 | — | 0 | — | — | — |
+| `scripts/audit-architecture-sync.mjs` | 340 | — | 0 | — | — | — |
 | `scripts/audit-design-tokens.mjs` | 77 | — | 0 | — | — | — |
 | `scripts/audit-tarot-quiz.mjs` | 146 | — | 0 | — | — | — |
 | `scripts/benchmark-baziqa.mjs` | 202 | — | 0 | — | — | — |

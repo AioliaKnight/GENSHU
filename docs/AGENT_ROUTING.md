@@ -1,6 +1,6 @@
 # GENSHU · 玄樞 — 任務對檔案路由矩陣（AGENT_ROUTING）
 
-> 本頁是 AI 代理的任務分流表。開工仍先讀 L0 [`docs/PROJECT_STATE.generated.md`](./PROJECT_STATE.generated.md) 與 [`docs/CODEBASE_MAP.generated.md`](./CODEBASE_MAP.generated.md)，再讀根目錄 [`AGENTS.md`](../AGENTS.md)。Claude Code 由 [`CLAUDE.md`](../CLAUDE.md) 轉入；Cursor 由 [`.cursor/rules/genshu-core.mdc`](../.cursor/rules/genshu-core.mdc) 轉入。
+> 本頁是 AI 代理的任務分流表。開工仍先讀 L0 [`docs/PROJECT_STATE.generated.md`](./PROJECT_STATE.generated.md) 與 [`docs/CODEBASE_MAP.generated.md`](./CODEBASE_MAP.generated.md)，再讀根目錄 [`AGENTS.md`](../AGENTS.md)（Muse／Codex／一般代理的中立入口）。Gemini 由 [`GEMINI.md`](../GEMINI.md) 轉入；Cursor 由 [`.cursor/rules/genshu-core.mdc`](../.cursor/rules/genshu-core.mdc) 轉入。
 > 每一列只載入該列「必讀文件」與「對應 Skill 套件」。Ask-First 檔案未經人類確認不得改。  
 > 分數帶對照見 [`docs/SCORE_THRESHOLDS.md`](./SCORE_THRESHOLDS.md)。觸控標準：**`>= 40px`（緊湊網格例外 `>= 38px`）**。
 
@@ -29,7 +29,7 @@
 | 9. 品牌／CIS | [`BRAND_CIS.md`](../BRAND_CIS.md)、[`docs/BRAND_VOICE_AND_TONE.md`](./BRAND_VOICE_AND_TONE.md)、[`docs/BRAND_ASSET_INDEX.md`](./BRAND_ASSET_INDEX.md)、[`docs/archive/BRAND_UIUX_COMPARISON_8cdedec.md`](./archive/BRAND_UIUX_COMPARISON_8cdedec.md) | `src/lib/brand.ts`、`src/lib/palette.ts`、`src/app/globals.css`、`src/components/common/BrandEmblem.tsx` | 不得改測試守衛的 CIS 專有名詞；歷史對照只讀 archive | `04-editorial-guards.mjs` 所在之 `npm run verify` + 陽／陰檢查 | `cis-editorial-design` + `svg-craft` |
 | 10. 靈獸系統 | [`docs/MASCOT_COMPANION_AND_RITUAL_SYSTEM.md`](./MASCOT_COMPANION_AND_RITUAL_SYSTEM.md)、[`BRAND_CIS.md`](../BRAND_CIS.md) 附錄 B | `src/lib/mascot/`、`src/components/home/`、`public/mascot/` | 禁止跨物種替換：易經／塔羅用 `xuanhu`，Onboarding 用 `shuhe` | UI 批 `npm run gate`；純文案 `npm run verify:fast` | `cis-editorial-design` + `mobile-ux-and-a11y` |
 | 11. QA／發版 | [`docs/WORKFLOW_AUDIT_RAG.md`](./WORKFLOW_AUDIT_RAG.md)、[`CONTRIBUTING.md`](../CONTRIBUTING.md)、[`docs/AI_DEVELOPER_GUIDE.md`](./AI_DEVELOPER_GUIDE.md) §6.I | `scripts/verify.mjs`、`scripts/tests/`、`CHANGELOG.md`、`package.json`（發版才 bump） | 不得手改 generated／AUTO-SYNC；release 推送必須帶齊生成檔 | 依批型：`verify:fast`／`verify`／`gate`；發版 `npm run release` | Bundle D：`security-csp-and-a11y` + `playwright-e2e-and-tdd` + `cis-editorial-design` + `monorepo-and-monetization` + `context-mode-hygiene` |
-| 12. 純文件 | [`docs/README.md`](./README.md)、本頁、[`AGENTS.md`](../AGENTS.md)、[`CLAUDE.md`](../CLAUDE.md)、[`ARCHITECTURE.md`](../ARCHITECTURE.md)、[`docs/AI_DEVELOPER_GUIDE.md`](./AI_DEVELOPER_GUIDE.md) | `docs/**`（AUTO-SYNC 區塊除外）、`AGENTS.md`、`CLAUDE.md`、`.cursor/rules/`、子目錄 `AGENTS.md`、`.agent/`、`.github/pull_request_template.md` | 禁止手改 `docs/PROJECT_STATE.generated.md`、`docs/CODEBASE_MAP.generated.md`、`<!-- AUTO-SYNC:* -->` | `npm run docs:check` + `npm run map:check` + `npm run verify:fast` | `context-mode-hygiene` |
+| 12. 純文件 | [`docs/README.md`](./README.md)、本頁、[`AGENTS.md`](../AGENTS.md)、[`GEMINI.md`](../GEMINI.md)、[`ARCHITECTURE.md`](../ARCHITECTURE.md)、[`docs/AI_DEVELOPER_GUIDE.md`](./AI_DEVELOPER_GUIDE.md) | `docs/**`（AUTO-SYNC 區塊除外）、`AGENTS.md`、`GEMINI.md`、`.cursor/rules/`、子目錄 `AGENTS.md`、`.agent/`、`.github/pull_request_template.md` | 禁止手改 `docs/PROJECT_STATE.generated.md`、`docs/CODEBASE_MAP.generated.md`、`<!-- AUTO-SYNC:* -->` | `npm run docs:check` + `npm run map:check` + `npm run verify:fast` | `context-mode-hygiene` |
 
 ## 使用規則
 

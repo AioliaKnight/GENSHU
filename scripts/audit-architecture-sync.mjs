@@ -145,6 +145,7 @@ for (const rel of [...walkDir("src/features/tarot/views"), ...walkDir("src/featu
 const coreDocsToAudit = [
   "README.md",
   "AGENTS.md",
+  "GEMINI.md",
   "ARCHITECTURE.md",
   "CONTRIBUTING.md",
   "BRAND_CIS.md",
@@ -211,7 +212,7 @@ function assertMarkdownLinks(relPath) {
     }
   }
 }
-for (const rel of ["AGENTS.md", "docs/README.md", "docs/AGENT_ROUTING.md"]) {
+for (const rel of ["AGENTS.md", "GEMINI.md", "docs/README.md", "docs/AGENT_ROUTING.md"]) {
   assertMarkdownLinks(rel);
 }
 
@@ -269,8 +270,57 @@ if (fs.existsSync(skillsDir)) {
     }
   }
 }
-for (const nestedAgents of ["src/features/tarot/AGENTS.md", "src/lib/engines/AGENTS.md"]) {
+const nestedAgentContracts = [
+  "src/lib/data/AGENTS.md",
+  "src/lib/engines/AGENTS.md",
+  "src/components/AGENTS.md",
+  "src/app/api/AGENTS.md",
+  "src/features/tarot/AGENTS.md",
+];
+for (const nestedAgents of nestedAgentContracts) {
   readText(nestedAgents);
+}
+
+// 8. Vendor-neutral agent entrypoints (AGENTS.md SSOT + thin Gemini/Cursor pointers)
+const agentsTxt = readText("AGENTS.md");
+const geminiTxt = readText("GEMINI.md");
+const cursorRuleTxt = readText(".cursor/rules/genshu-core.mdc");
+assertIncludes("AGENTS.md", agentsTxt, "GEMINI.md", "Gemini pointer in AGENTS.md");
+assertIncludes("AGENTS.md", agentsTxt, ".cursor/rules/genshu-core.mdc", "Cursor pointer in AGENTS.md");
+assertIncludes("AGENTS.md", agentsTxt, "docs/AGENT_ROUTING.md", "task routing in AGENTS.md");
+assertIncludes("GEMINI.md", geminiTxt, "AGENTS.md", "AGENTS.md SSOT in GEMINI.md");
+assertIncludes("GEMINI.md", geminiTxt, "docs/AGENT_ROUTING.md", "task routing in GEMINI.md");
+assertIncludes("GEMINI.md", geminiTxt, "docs/CODEBASE_MAP.generated.md", "codebase map in GEMINI.md");
+assertIncludes("GEMINI.md", geminiTxt, "docs/PROJECT_STATE.generated.md", "L0 snapshot in GEMINI.md");
+for (const nestedAgents of nestedAgentContracts) {
+  assertIncludes("GEMINI.md", geminiTxt, nestedAgents, `${nestedAgents} in GEMINI.md`);
+}
+assertIncludes(".cursor/rules/genshu-core.mdc", cursorRuleTxt, "AGENTS.md", "AGENTS.md SSOT in Cursor rules");
+assertIncludes(".cursor/rules/genshu-core.mdc", cursorRuleTxt, "GEMINI.md", "Gemini pointer in Cursor rules");
+assertIncludes("docs/AGENT_ROUTING.md", readText("docs/AGENT_ROUTING.md"), "GEMINI.md", "Gemini pointer in AGENT_ROUTING");
+assertIncludes("docs/README.md", readText("docs/README.md"), "GEMINI.md", "Gemini pointer in docs/README.md");
+
+const retiredClaudeEntrypoint = ["CLAUDE", "md"].join(".");
+if (fs.existsSync(path.join(ROOT, retiredClaudeEntrypoint))) {
+  errors.push("[ENTRYPOINT] Retired Claude-specific root entry file must be removed; use vendor-neutral AGENTS.md");
+}
+
+function walkActiveTextFiles(dir) {
+  const results = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (entry.name === "node_modules" || entry.name === ".next" || entry.name === ".git" || entry.name === "archive") continue;
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) results.push(...walkActiveTextFiles(full));
+    else if (/\.(md|mdc|mjs|js|ts|tsx|json|yml|yaml)$/.test(entry.name)) results.push(full);
+  }
+  return results;
+}
+for (const absFile of walkActiveTextFiles(ROOT)) {
+  const relFile = path.relative(ROOT, absFile);
+  const txt = fs.readFileSync(absFile, "utf8");
+  if (txt.includes(retiredClaudeEntrypoint)) {
+    errors.push(`[ENTRYPOINT] ${relFile} still references the retired Claude-specific entry file`);
+  }
 }
 
 console.log("=== GENSHU · Parent-Child Architecture & SEO/GEO Sync Audit ===");
@@ -286,4 +336,5 @@ console.log("✓ Core internal documentation alignment (Zero Doc-Drift) verified
 console.log("✓ Live PROJECT_STATE.generated.md + 4 AUTO-SYNC living docs & zero broken Markdown links verified");
 console.log("✓ CODEBASE_MAP.generated.md sync + AGENTS/README/AGENT_ROUTING internal links verified");
 console.log("✓ Skills frontmatter, .agent/CATALOG.md parity & nested AGENTS.md contracts verified");
+console.log("✓ Vendor-neutral AGENTS.md + GEMINI.md + Cursor pointer entrypoints verified");
 console.log("=== ARCHITECTURE SYNC AUDIT PASSED ===");
