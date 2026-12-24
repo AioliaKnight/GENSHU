@@ -49,10 +49,12 @@ export function BaziYongShenTreeCard({
             key={step.ruleId}
             className={`rounded-xl p-3 space-y-2 border transition-colors ${
               step.status === "主導定調"
-                ? "surface-elevated border-[var(--accent-cinnabar)]/45"
+                ? "surface-elevated border-[var(--accent-cinnabar)]/55 border-t-2 border-t-[var(--accent-cinnabar)]"
                 : step.status === "生效修正"
-                ? "surface-elevated border-[var(--accent-gold)]/45"
-                : "surface-elevated border-[var(--border-subtle)]/80"
+                ? "surface-elevated border-[var(--accent-gold)]/50 border-t-2 border-t-[var(--accent-gold)]"
+                : step.status === "未觸發"
+                ? "surface-elevated border-[var(--border-subtle)]/70 opacity-70"
+                : "surface-elevated border-[var(--border-subtle)]/85"
             }`}
           >
             <div className="flex items-center justify-between gap-1.5">
@@ -86,14 +88,11 @@ export function BaziYongShenTreeCard({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 flex-wrap">
             <HeartPulse className="w-4 h-4 tone-jade" />
-            <span className="font-serif-editorial font-bold text-xs sm:text-sm text-[var(--text-main)]">
-              喜用神五行日常調養指南（主軸：
+            <span className="font-serif-editorial font-medium text-xs sm:text-sm text-[var(--text-main)]">
+              喜用神五行日常調養指南
             </span>
-            <span className={`text-xs px-2 py-0.5 rounded font-bold ${EL_COLOR[tree.lifestyle.targetElement]}`}>
-              {tree.lifestyle.targetElement}
-            </span>
-            <span className="font-serif-editorial font-bold text-xs sm:text-sm text-[var(--text-main)]">
-              ）
+            <span className={`text-xs px-2 py-0.5 rounded font-medium ${EL_COLOR[tree.lifestyle.targetElement]}`}>
+              主軸 · {tree.lifestyle.targetElement}
             </span>
           </div>
           <span className="text-[11.5px] px-2 py-0.5 rounded-full surface-card text-[var(--text-muted)] border border-[var(--border-subtle)]">

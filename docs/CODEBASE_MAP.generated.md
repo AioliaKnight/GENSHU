@@ -32,7 +32,7 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | File | Lines |
 | :--- | ---: |
 | `scripts/tests/01-classic-engines.mjs` | 3569 |
-| `src/app/globals.css` | 3628 |
+| `src/app/globals.css` | 3625 |
 | `src/components/home/AppHomeClient.tsx` | 2048 |
 | `src/components/home/CompanionDockCard.tsx` | 1956 |
 | `src/components/onboarding/RitualOnboardingClient.tsx` | 1538 |
@@ -202,14 +202,14 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `src/components/panels/bazi/BaziClassicalBooksCard.tsx` | 200 | — | 1 | `src/components/panels/BaziPanel.tsx` | `src/components/panels/BaziPanel.tsx` | — |
 | `src/components/panels/bazi/BaziFiveSchoolAuditCard.tsx` | 309 | — | 1 | `src/components/panels/BaziPanel.tsx` | `src/components/panels/BaziPanel.tsx` | `scripts/tests/04-editorial-guards.mjs` |
 | `src/components/panels/bazi/baziHelpers.ts` | 156 | — | 4 | `src/components/panels/bazi/BaziLuckDrilldownCard.tsx`, `src/components/panels/bazi/BaziPillarMatrixSection.tsx`, `src/components/panels/bazi/BaziYongShenTreeCard.tsx`, `src/components/panels/BaziPanel.tsx` | `src/components/panels/bazi/BaziLuckDrilldownCard.tsx`, `src/components/panels/bazi/BaziPillarMatrixSection.tsx`, `src/components/panels/bazi/BaziYongShenTreeCard.tsx`, `src/components/panels/BaziPanel.tsx` | — |
-| `src/components/panels/bazi/BaziInteractionsCard.tsx` | 455 | — | 1 | `src/components/panels/BaziPanel.tsx` | `src/components/panels/BaziPanel.tsx` | — |
+| `src/components/panels/bazi/BaziInteractionsCard.tsx` | 469 | — | 1 | `src/components/panels/BaziPanel.tsx` | `src/components/panels/BaziPanel.tsx` | — |
 | `src/components/panels/bazi/BaziLuckDrilldownCard.tsx` | 390 | — | 1 | `src/components/panels/BaziPanel.tsx` | `src/components/panels/BaziPanel.tsx` | — |
 | `src/components/panels/bazi/BaziPillarMatrixSection.tsx` | 854 | — | 1 | `src/components/panels/BaziPanel.tsx` | `src/components/panels/BaziPanel.tsx` | `scripts/tests/04-editorial-guards.mjs` |
 | `src/components/panels/bazi/BaziReverseAndRectifyCard.tsx` | 253 | — | 1 | `src/components/panels/BaziPanel.tsx` | `src/components/panels/BaziPanel.tsx` | — |
 | `src/components/panels/bazi/BaziShenShaExplorer.tsx` | 713 | — | 1 | `src/components/panels/BaziPanel.tsx` | `src/components/panels/BaziPanel.tsx` | `scripts/tests/04-editorial-guards.mjs` |
 | `src/components/panels/bazi/BaziSiheAuditCard.tsx` | 118 | — | 1 | `src/components/panels/BaziPanel.tsx` | `src/components/panels/BaziPanel.tsx` | — |
 | `src/components/panels/bazi/BaziTenGodAndFacetsSection.tsx` | 418 | — | 1 | `src/components/panels/BaziPanel.tsx` | `src/components/panels/BaziPanel.tsx` | — |
-| `src/components/panels/bazi/BaziYongShenTreeCard.tsx` | 142 | — | 1 | `src/components/panels/BaziPanel.tsx` | `src/components/panels/BaziPanel.tsx` | `scripts/tests/04-editorial-guards.mjs` |
+| `src/components/panels/bazi/BaziYongShenTreeCard.tsx` | 141 | — | 1 | `src/components/panels/BaziPanel.tsx` | `src/components/panels/BaziPanel.tsx` | `scripts/tests/04-editorial-guards.mjs` |
 | `src/components/panels/BaziBoneWeightCard.tsx` | 173 | — | 1 | `src/components/panels/BaziDaoistLuckTab.tsx` | `src/components/panels/BaziDaoistLuckTab.tsx` | — |
 | `src/components/panels/BaziDaoistLuckTab.tsx` | 568 | — | 1 | `src/components/panels/BaziPanel.tsx` | `src/components/panels/BaziPanel.tsx` | — |
 | `src/components/panels/BaziNameologyTab.tsx` | 700 | — | 1 | `src/components/panels/BaziPanel.tsx` | `src/components/panels/BaziPanel.tsx` | — |
@@ -395,7 +395,7 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | Module | Lines | Flags | Importers | Key callers | Related routes / panels | Tests |
 | :--- | ---: | :--- | ---: | :--- | :--- | :--- |
 | `scripts/audit-architecture-sync.mjs` | 407 | — | 0 | — | — | — |
-| `scripts/audit-design-tokens.mjs` | 229 | — | 0 | — | — | — |
+| `scripts/audit-design-tokens.mjs` | 232 | — | 0 | — | — | — |
 | `scripts/audit-tarot-quiz.mjs` | 146 | — | 0 | — | — | — |
 | `scripts/benchmark-baziqa.mjs` | 202 | — | 0 | — | — | — |
 | `scripts/benchmark-copy-diversity.mjs` | 153 | — | 0 | — | — | — |

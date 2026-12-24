@@ -401,29 +401,26 @@ td {
   border: 1px solid color-mix(in srgb, var(--border-subtle) 115%, transparent);
 }
 
-/* Nested cards flatten (2026-12-24 card-in-card batch): one frame per
-   surface; inner cards keep layout, lose frame and fill so content sits
-   directly on the page. Interactive nested cards regain a hairline on hover. */
-.surface-card .surface-card,
-.antique-frame .surface-card,
-.surface-elevated .surface-card,
-.reading-well .surface-card,
-.surface-card .surface-elevated,
-.surface-card .antique-frame,
-.antique-frame .antique-frame,
-.surface-card .reading-well,
-.antique-frame .reading-well {
-  background-color: transparent;
+/* Song-Edition 2-Layer Nested Surface Stepping (BRAND_CIS §5):
+   Level 2 nested cards use a subtle tonal step (--bg-reading-well) + whisper hairline
+   with zero drop-shadow so grid cards never float as bare text in whitespace.
+   Wrapped in :where() so deliberate semantic accent borders (cinnabar/gold/jade/brand)
+   on active or callout cards are preserved cleanly. */
+:where(.surface-card, .antique-frame) :where(.surface-card, .surface-elevated, .reading-well, .antique-frame) {
+  background-color: var(--bg-reading-well);
   background-image: none;
-  border-color: transparent;
+  border: 1px solid color-mix(in srgb, var(--border-subtle) 82%, transparent);
   box-shadow: none;
 }
 
-.surface-card button.surface-card:hover,
-.surface-card a.surface-card:hover,
-.antique-frame button.surface-card:hover,
-.antique-frame a.surface-card:hover {
-  border-color: var(--border-subtle);
+/* Level 3 nested items step gently back toward card paper with an ultra-light hairline */
+:where(.surface-card, .antique-frame) :where(.surface-elevated, .reading-well, .surface-card) :where(.surface-card, .surface-elevated, .reading-well) {
+  background-color: color-mix(in srgb, var(--bg-card) 74%, var(--bg-reading-well));
+  border-color: color-mix(in srgb, var(--border-subtle) 64%, transparent);
+}
+
+:where(.surface-card, .antique-frame) :where(button.surface-card, a.surface-card, button.surface-elevated, a.surface-elevated):hover {
+  border-color: color-mix(in srgb, var(--accent-brand) 55%, var(--border-strong));
 }
 
 /* Dedicated Anti-Glare Reading Well for Long-Form Chinese Prose */

@@ -99,7 +99,7 @@ export function BaziInteractionsCard({ bazi, targetYear }: BaziInteractionsCardP
       </div>
 
       {/* Plain-Language Quick Reading Guide */}
-      <div className="reading-well rounded-xl px-3.5 py-2.5 border border-[var(--border-subtle)] text-[12px] leading-[1.75] text-[var(--text-secondary)]">
+      <div className="reading-well rounded-xl px-3.5 py-2.5 border border-[var(--border-subtle)] border-l-[3px] border-l-[var(--accent-brand)] text-[12.5px] leading-[1.75] text-[var(--text-secondary)]">
         <strong className="font-serif-editorial font-semibold text-[var(--text-main)] mr-1.5">
           白話怎麼看：
         </strong>
@@ -122,7 +122,7 @@ export function BaziInteractionsCard({ bazi, targetYear }: BaziInteractionsCardP
                   原局互動強度總覽
                 </span>
                 <span
-                  className={`tag-slip text-[11.5px] font-bold ${
+                  className={`tag-slip text-[11.5px] font-medium ${
                     report.severitySummary.maxLevel === 3
                       ? "pill-cinnabar"
                       : report.severitySummary.maxLevel === 2
@@ -130,32 +130,46 @@ export function BaziInteractionsCard({ bazi, targetYear }: BaziInteractionsCardP
                         : "pill-jade"
                   }`}
                 >
-                  {getTransitTensionProfile(report.severitySummary.maxLevel).badgeLabel} · {getTransitTensionProfile(report.severitySummary.maxLevel).shortLabel}
+                  {report.severitySummary.maxLevel === 0
+                    ? "清純平穩 · 無刑沖破害"
+                    : `${getTransitTensionProfile(report.severitySummary.maxLevel).badgeLabel} · ${getTransitTensionProfile(report.severitySummary.maxLevel).shortLabel}`}
                 </span>
               </div>
-              <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+              <p className="text-[12.5px] text-[var(--text-secondary)] leading-relaxed">
                 {report.severitySummary.headline}
               </p>
             </div>
-            <div className="flex items-center gap-2 text-[11.5px] font-mono shrink-0">
-              <span
-                title="輕微摩擦・有緩衝，日常多半只是小插曲"
-                className="px-2 py-1 rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-secondary)]"
-              >
-                微幅波動 {report.severitySummary.level1Count}
-              </span>
-              <span
-                title="中度變動・留好緩衝，生活裡會有感需要微調"
-                className="px-2 py-1 rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-secondary)]"
-              >
-                變動提醒 {report.severitySummary.level2Count}
-              </span>
-              <span
-                title="高度變動・提前備案，適合主動取捨的關鍵課題"
-                className="px-2 py-1 rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-main)] font-bold"
-              >
-                轉折高峰 {report.severitySummary.level3Count}
-              </span>
+            <div className="flex items-center gap-2 text-[11.5px] font-mono shrink-0 flex-wrap">
+              {report.severitySummary.maxLevel === 0 ? (
+                <span className="px-2.5 py-1 rounded-lg surface-card border border-[var(--border-subtle)] text-[var(--text-secondary)]">
+                  相合助力 {report.harmonies.length} · 衝突 0
+                </span>
+              ) : (
+                <>
+                  <span
+                    title="輕微摩擦・有緩衝，日常多半只是小插曲"
+                    className="px-2 py-1 rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-secondary)]"
+                  >
+                    微幅波動 {report.severitySummary.level1Count}
+                  </span>
+                  <span
+                    title="中度變動・留好緩衝，生活裡會有感需要微調"
+                    className="px-2 py-1 rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-secondary)]"
+                  >
+                    變動提醒 {report.severitySummary.level2Count}
+                  </span>
+                  <span
+                    title="高度變動・提前備案，適合主動取捨的關鍵課題"
+                    className={`px-2 py-1 rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)] ${
+                      report.severitySummary.level3Count > 0
+                        ? "text-[var(--accent-cinnabar)] font-medium"
+                        : "text-[var(--text-secondary)]"
+                    }`}
+                  >
+                    轉折高峰 {report.severitySummary.level3Count}
+                  </span>
+                </>
+              )}
             </div>
           </div>
 

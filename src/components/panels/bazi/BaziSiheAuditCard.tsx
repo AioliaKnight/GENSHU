@@ -59,7 +59,7 @@ export function BaziSiheAuditCard({ sihe }: BaziSiheAuditCardProps) {
         {sihe.fourFactors.map((f, idx) => (
           <div
             key={f.id}
-            className="surface-elevated rounded-xl p-3.5 space-y-1.5 border border-[var(--border-subtle)]"
+            className="surface-elevated rounded-xl p-3.5 space-y-1.5 border border-[var(--border-subtle)] border-l-[3px] border-l-[var(--accent-brand)]/65"
           >
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-bold text-[var(--text-main)]">
@@ -69,7 +69,7 @@ export function BaziSiheAuditCard({ sihe }: BaziSiheAuditCardProps) {
                 偏向：{f.favored.join("・")}
               </span>
             </div>
-            <p className="text-xs text-[var(--text-main)]/88 leading-relaxed">{f.verdict}</p>
+            <p className="text-[13px] text-[var(--text-main)]/90 leading-[1.78]">{f.verdict}</p>
             <div className="text-xs text-[var(--text-muted)]">依據：{f.basis}</div>
           </div>
         ))}

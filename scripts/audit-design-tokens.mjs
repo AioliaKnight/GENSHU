@@ -27,7 +27,7 @@ const CEILINGS = {
   hardcodedHex: 2240,
   subFloorType: 7,
   largeRadius: 1960,
-  boldWeight: 4624,
+  boldWeight: 4619,
 };
 
 const BANNED_GOLDS = ["#c9a66b", "#c8b08a", "#c4aa80", "#d8c29d", "#d1b582"];
@@ -155,6 +155,9 @@ if (css.includes("aspect-ratio: 5 / 4; max-height: min(38dvh, 292px)")) {
 }
 if (css.includes("calc(min(46dvh, 392px) * 4 / 5)")) {
   framingErrors.push("globals.css: 禁止退回 PR12 居中窄柱縮圖");
+}
+if (!css.includes(":where(.surface-card, .antique-frame) :where(.surface-card, .surface-elevated, .reading-well, .antique-frame)")) {
+  framingErrors.push("globals.css: 必須保留二層宋版巢狀卡底色階梯（禁整站清空為透明裸字）");
 }
 if (tarotCropHits.length > 0) {
   framingErrors.push(`塔羅牌框必須使用原生 aspect-[100/171]，發現 aspect-[2/3]: ${tarotCropHits.join(", ")}`);
