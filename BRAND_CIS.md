@@ -317,6 +317,19 @@ GENSHU 守住四大支柱——**多派並列、實算透明、溫柔有界、�
 | 主排盤載入器 | `GenshuChartLoader` | 外環飾金刻度 11s 順旋、內核太極 16s 逆轉，支援 `done` 定樞靜止態 |
 | 輕量與起卦載入 | `GenshuInlineSpinner` / `GenshuBreathLoader` | 16–48px 按鈕星軌微旋與 3.8s 宋版菱圓呼吸過場；全數內建 `prefers-reduced-motion` 無障礙靜止降級 |
 
+### 9.3 十六大命理專館現代藝術幾何圖標系統（Iconography V2）
+
+全站 16 大命理與工坊專館採統一 `24×24` 現代藝術幾何圖標系統，封裝於共用元件 `src/components/brand/GenshuHallIcons.tsx`（支援 `surface="auto" | "yang" | "celadon" | "obsidian"` 與路由反查 `getHallIconByRoute()`）：
+
+| 語意圖層 | 造型與線寬規格 | 材質基底對映 | 設計作用 |
+| :--- | :--- | :--- | :--- |
+| Layer 1 · 幾何色面 | 無描邊偏移幾何塊面（圓、菱、切面碑、扇形、雙牌影） | `auto` 採 `color-mix(in srgb, var(--accent-gold-ornament) 17%, transparent)`；青瓷 18%／玄墨 15% 流金 | 建立當代版畫套印景深，不干擾 18px 縮圖辨識 |
+| Layer 2 · 器物金輔線 | `1.05px–1.25px` 圓頭收鋒（軌跡、刻度、虛線、折射脈） | `var(--accent-gold-ornament)`（陽面 `#A67E3E`／青瓷與陰面 `#DFC79A`） | 構成星象儀與建築製圖秩序，與粗墨線拉開視覺權重 |
+| Layer 3 · 主骨架墨線 | `1.55px–1.75px` 開角與不對稱主輪廓 | `var(--text-primary)`（陽面 `#18191B`／青瓷 `#F8F5EE`／陰面 `#F3EDE2`） | 維持 18px–20px 導覽列與行動裝置高對比、零糊邊 |
+| Layer 4 · 硃砂樞心點 | 康丁斯基單點配重 `r=1.4–1.6`（姓名五格採微型方印） | `var(--accent-cinnabar)`（陽面 `#B23A24`／青瓷亮硃砂 `#E87058`／陰面 `#DC6046`） | 延續玄樞 F6 標誌單點硃砂基因，全套 16 館統一視覺收斂點 |
+
+完整收錄 16 館：`bazi`（`/bazi`）、`ziwei`（`/ziwei`）、`iching`（`/iching`）、`natal`（`/natal`）、`humandesign`（`/humandesign`）、`kabbalah`（`/kabbalah`）、`tarot`（`/tarot`）、`runes`（`/runes`）、`liuyao`（`/liuyao`）、`kline`（`/kline`）、`tools`（`/tools`）、`naming`（`/naming`）、`timing`（`/timing`）、`compat`（`/compat`）、`crystal`（`/crystal`）、`bindrune`（`/bindrune`）。
+
 ## 變更紀錄
 
 - 2026-12-25 動態品牌識別（Motion VI）落地：於 `src/app/globals.css` 寫入宋版緩動與儀式時長 Tokens（`--ease-genshu-settle`／`--ease-genshu-ritual`／`--ease-genshu-breath`）與 `prefers-reduced-motion` 無障礙降級，並新增共用元件 `src/components/brand/GenshuMotion.tsx`（`GenshuLogoReveal`、`GenshuChartLoader`、`GenshuInlineSpinner`、`GenshuBreathLoader`）。
