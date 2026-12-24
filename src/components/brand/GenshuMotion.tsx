@@ -42,7 +42,7 @@ export function GenshuLogoReveal({
       <div className="relative flex h-28 w-28 items-center justify-center">
         <div
           className="genshu-reveal-halo pointer-events-none absolute -inset-3 rounded-full border"
-          style={{ borderColor: "rgb(var(--accent-gold-ornament))" }}
+          style={{ borderColor: "var(--accent-gold-ornament)" }}
         />
         <svg viewBox="0 0 40 40" className="h-24 w-24" aria-hidden="true">
           <defs>
@@ -68,7 +68,7 @@ export function GenshuLogoReveal({
           />
           <g className="genshu-reveal-taiji">
             <path d={GENSHU_TAIJI_PATH} fill="var(--accent-brand)" />
-            <circle cx="18.45" cy="24.76" r="1.7" fill="var(--bg-primary)" />
+            <circle cx="18.45" cy="24.76" r="1.7" fill="var(--bg-page)" />
           </g>
           <circle
             className="genshu-reveal-pivot"
@@ -83,13 +83,13 @@ export function GenshuLogoReveal({
       <div className="flex flex-col items-center gap-2">
         <span
           className="genshu-reveal-en font-serif text-2xl font-medium tracking-[0.34em] pl-[0.34em]"
-          style={{ color: "var(--text-primary)" }}
+          style={{ color: "var(--text-main)" }}
         >
           GENSHU
         </span>
         <span
           className="genshu-reveal-rule block h-px w-20"
-          style={{ backgroundColor: "rgb(var(--accent-gold-ornament))" }}
+          style={{ backgroundColor: "var(--accent-gold-ornament)" }}
         />
         <span
           className="genshu-reveal-zh font-serif text-base tracking-[0.38em] pl-[0.38em]"
@@ -161,7 +161,7 @@ export function GenshuChartLoader({
             cy="60"
             r="50"
             fill="none"
-            stroke="rgb(var(--accent-gold-ornament))"
+            stroke="var(--accent-gold-ornament)"
             strokeOpacity="0.38"
             strokeWidth="1"
             strokeDasharray="3 6"
@@ -169,21 +169,21 @@ export function GenshuChartLoader({
           <path
             d="M 60 10 A 50 50 0 0 1 106 40"
             fill="none"
-            stroke="rgb(var(--accent-gold-ornament))"
+            stroke="var(--accent-gold-ornament)"
             strokeWidth="1.6"
             strokeLinecap="round"
           />
-          <line x1="60" y1="6" x2="60" y2="14" stroke="rgb(var(--accent-gold-ornament))" strokeWidth="1.4" />
-          <line x1="60" y1="106" x2="60" y2="114" stroke="rgb(var(--accent-gold-ornament))" strokeWidth="1.4" />
-          <line x1="6" y1="60" x2="14" y2="60" stroke="rgb(var(--accent-gold-ornament))" strokeWidth="1.4" />
-          <line x1="106" y1="60" x2="114" y2="60" stroke="rgb(var(--accent-gold-ornament))" strokeWidth="1.4" />
+          <line x1="60" y1="6" x2="60" y2="14" stroke="var(--accent-gold-ornament)" strokeWidth="1.4" />
+          <line x1="60" y1="106" x2="60" y2="114" stroke="var(--accent-gold-ornament)" strokeWidth="1.4" />
+          <line x1="6" y1="60" x2="14" y2="60" stroke="var(--accent-gold-ornament)" strokeWidth="1.4" />
+          <line x1="106" y1="60" x2="114" y2="60" stroke="var(--accent-gold-ornament)" strokeWidth="1.4" />
         </g>
         <g transform="translate(32 32) scale(1.4)">
           <path d={GENSHU_ENSO_PATH} fill="var(--accent-brand)" opacity="0.92" />
           <g className="genshu-orbit-inner">
             <path d={GENSHU_TAIJI_PATH} fill="var(--accent-brand)" />
             <circle cx="21.55" cy="15.24" r="2.22" fill="var(--accent-cinnabar)" />
-            <circle cx="18.45" cy="24.76" r="1.7" fill="var(--bg-primary)" />
+            <circle cx="18.45" cy="24.76" r="1.7" fill="var(--bg-page)" />
           </g>
         </g>
       </svg>
@@ -226,7 +226,7 @@ export function GenshuInlineSpinner({
         cy="20"
         r="15.5"
         fill="none"
-        stroke="rgb(var(--accent-gold-ornament))"
+        stroke="var(--accent-gold-ornament)"
         strokeOpacity="0.32"
         strokeWidth={strokeW}
       />
@@ -270,7 +270,7 @@ export function GenshuBreathLoader({
           cy="60"
           r="46"
           fill="none"
-          stroke="rgb(var(--accent-gold-ornament))"
+          stroke="var(--accent-gold-ornament)"
           strokeWidth="1"
           strokeDasharray="2 5"
         />
@@ -282,7 +282,7 @@ export function GenshuBreathLoader({
           height="52"
           rx="3"
           fill="none"
-          stroke="rgb(var(--accent-gold-ornament))"
+          stroke="var(--accent-gold-ornament)"
           strokeWidth="1.3"
         />
         <circle

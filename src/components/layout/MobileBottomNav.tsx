@@ -474,13 +474,13 @@ export function MobileBottomNav({
         }`}
       >
         <span
-          className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 mt-0.5 ${
+          className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 mt-0.5 ${
             active
-              ? "bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)]"
-              : "bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-muted)]"
+              ? "bg-[var(--bg-card-elevated)] border border-[var(--accent-brand)]/60 text-[var(--accent-brand)]"
+              : "bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-main)]"
           }`}
         >
-          <Icon className="w-4 h-4" />
+          <Icon className="w-[22px] h-[22px]" />
         </span>
         <div className="min-w-0 flex-1">
           <div className="flex items-center justify-between gap-1">

@@ -69,10 +69,10 @@ interface SurfacePalette {
 
 const SURFACE_PALETTES: Readonly<Record<HallIconSurface, SurfacePalette>> = {
   auto: {
-    ink: "var(--text-primary)",
-    gold: "var(--accent-gold-ornament)",
-    wash: "color-mix(in srgb, var(--accent-gold-ornament) 17%, transparent)",
-    cin: "var(--accent-cinnabar)",
+    ink: "var(--text-main, rgb(24 25 27))",
+    gold: "var(--accent-gold-ornament, rgb(166 126 62))",
+    wash: "color-mix(in srgb, var(--accent-gold-ornament, rgb(166 126 62)) 18%, transparent)",
+    cin: "var(--accent-cinnabar, rgb(178 58 36))",
   },
   yang: {
     ink: "rgb(24 25 27)",
