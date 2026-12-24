@@ -175,7 +175,7 @@ export default async function TarotCardEncyclopediaPage({
         </div>
       </div>
 
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-6">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-5 sm:py-7 space-y-5">
         {/* Compact Breadcrumb */}
         <nav
           aria-label="麵包屑導覽"
@@ -193,7 +193,7 @@ export default async function TarotCardEncyclopediaPage({
         </nav>
 
         {/* Hero Section */}
-        <article className="surface-card rounded-2xl p-5 sm:p-8 space-y-7">
+        <article className="surface-card rounded-2xl p-4 sm:p-6 space-y-5">
           <div className="flex flex-col sm:flex-row gap-6 lg:gap-8 items-center sm:items-start">
             <div className="w-[200px] sm:w-[230px] lg:w-[250px] lg:sticky lg:top-20 shrink-0 rounded-xl overflow-hidden bg-[#0e0d0b] border border-[var(--border-subtle)]">
               <img

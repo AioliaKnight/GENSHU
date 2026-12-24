@@ -60,7 +60,7 @@ export default function SupportPage() {
           >
             {LEGAL_META.supportEmail}
           </a>
-          <p className="text-xs text-[var(--text-muted)] leading-relaxed">
+          <p className="text-[13px] text-[var(--text-secondary)] leading-[1.75]">
             排盤疑問、訂閱異常或退費諮詢，我們將於 {LEGAL_META.supportResponseSla} 回覆。
           </p>
         </div>
@@ -76,7 +76,7 @@ export default function SupportPage() {
           >
             {LEGAL_META.privacyEmail}
           </a>
-          <p className="text-xs text-[var(--text-muted)] leading-relaxed">
+          <p className="text-[13px] text-[var(--text-secondary)] leading-[1.75]">
             個人資料查閱或雲端紀錄刪除申請，將於核實身分後 {LEGAL_META.deletionResponseSla} 完成。
           </p>
         </div>
@@ -89,7 +89,7 @@ export default function SupportPage() {
           <div className="text-xs font-semibold text-[var(--text-main)]">
             App Store / Google Play
           </div>
-          <p className="text-xs text-[var(--text-muted)] leading-relaxed">
+          <p className="text-[13px] text-[var(--text-secondary)] leading-[1.75]">
             換機或重裝請使用原 Apple ID／Google 帳號點擊「回復購買」；取消請於到期前 24 小時至商店訂閱設定操作。
           </p>
         </div>
@@ -107,7 +107,7 @@ export default function SupportPage() {
               帳號與個人資料刪除中心
             </h2>
           </div>
-          <p className="text-xs text-[var(--text-secondary)]">
+          <p className="text-[13.5px] sm:text-sm text-[var(--text-secondary)] leading-[1.78]">
             依 Apple App Store（Guideline 5.1.1(v)）與 Google Play 資料刪除規範，您可隨時透過以下三步驟完整刪除本機與任何客服／雲端聯繫紀錄：
           </p>
         </div>
@@ -124,7 +124,7 @@ export default function SupportPage() {
               <div className="font-serif-editorial text-xs sm:text-sm font-bold text-[var(--text-main)]">
                 {item.title}
               </div>
-              <p className="text-xs text-[var(--text-secondary)] leading-relaxed">{item.detail}</p>
+              <p className="text-[13px] sm:text-[13.5px] text-[var(--text-secondary)] leading-[1.78]">{item.detail}</p>
             </div>
           ))}
         </div>
@@ -147,7 +147,7 @@ export default function SupportPage() {
                 <span className="font-mono text-xs tone-brand mr-1.5 tabular-nums">Q{idx + 1}.</span>
                 {item.q}
               </h3>
-              <p className="text-xs text-[var(--text-secondary)] leading-[1.82]">{item.a}</p>
+              <p className="text-[13.5px] sm:text-sm text-[var(--text-secondary)] leading-[1.85]">{item.a}</p>
             </div>
           ))}
         </div>

@@ -1019,7 +1019,7 @@ export function AppHomeClient() {
 
         <main
           id="main-content"
-          className="relative z-10 flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-4 sm:py-6 space-y-4 sm:space-y-6"
+          className="relative z-10 flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-4 sm:py-5 space-y-4 sm:space-y-5"
         >
           <PwaInstallBanner />
           <MascotHeroCard seasonal={homeSeasonal} activeMascot={activeMascot} onSelectMascot={setActiveMascot} userName={activeName || undefined} onOpenDaily={() => { setDailyHubTab("briefing"); requestAnimationFrame(() => document.getElementById("daily-hub")?.scrollIntoView({ behavior: "smooth", block: "start" })); }} onOpenCompanion={() => { setDailyHubTab("companion"); requestAnimationFrame(() => document.getElementById("daily-hub")?.scrollIntoView({ behavior: "smooth", block: "start" })); }} />
@@ -1143,7 +1143,7 @@ export function AppHomeClient() {
                         initial={prefersReduced ? false : { opacity: 0.45, y: 2 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.16, ease: SONG_EASE }}
-                        className="relative text-xs font-serif-editorial text-[var(--text-main)] leading-relaxed"
+                        className="relative text-[13px] sm:text-[13.5px] font-serif-editorial text-[var(--text-main)] leading-[1.75]"
                       >
                         <span className="tone-brand font-bold mr-1">
                           {heroMascotWhisper.mascotName}：
@@ -1170,7 +1170,7 @@ export function AppHomeClient() {
                     <span className="w-1.5 h-1.5 rotate-45 bg-[var(--accent-gold)]/80 shrink-0" aria-hidden="true" />
                     <span>{dailyBriefing.focusTag || "今日一句"}</span>
                   </span>
-                  <p className="text-xs sm:text-[13px] font-serif-editorial text-[var(--text-main)] leading-relaxed">
+                  <p className="text-[13.5px] sm:text-sm font-serif-editorial text-[var(--text-main)] leading-[1.78]">
                     {dailyBriefing.headline}
                   </p>
                 </div>

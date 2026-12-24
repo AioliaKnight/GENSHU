@@ -902,14 +902,14 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
           onToggleTheme={handleToggleTheme}
         />
 
-        <div className="relative z-10 max-w-[1380px] mx-auto px-3 sm:px-6 py-1.5 sm:py-7">
+        <div className="relative z-10 max-w-[1380px] mx-auto px-3 sm:px-6 py-2 sm:py-5">
           {/* PWA Mobile Install Prompt Banner */}
           <div className="mb-2 sm:mb-3 no-print">
             <PwaInstallBanner />
           </div>
 
           {/* Serene 2-Column Editorial Layout on Desktop (lg+) */}
-          <div className="lg:grid lg:grid-cols-[252px_minmax(0,1fr)] lg:gap-9 items-start">
+          <div className="lg:grid lg:grid-cols-[252px_minmax(0,1fr)] lg:gap-7 items-start">
             {/* Minimalist Left Sticky Sidebar */}
             <aside ref={sidebarAsideRef} className="hidden lg:block sticky top-[calc(4.75rem+env(safe-area-inset-top))] max-h-[calc(100dvh-5.25rem-env(safe-area-inset-top))] overflow-y-auto overscroll-contain pr-1.5 pb-6 desktop-sidebar-scroll space-y-3.5 no-print">
               {/* Upgraded Editorial Profile & Collection Switcher Card */}

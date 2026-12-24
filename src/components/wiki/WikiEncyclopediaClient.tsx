@@ -134,10 +134,10 @@ export function WikiEncyclopediaClient({ catalog }: { catalog: CatalogData }) {
           </div>
         }
       />
-      <main className="flex-1 px-4 py-6 sm:px-6 lg:px-10">
-        <div className="max-w-6xl mx-auto space-y-6">
+      <main className="flex-1 px-4 py-5 sm:px-6 lg:px-10">
+        <div className="max-w-6xl mx-auto space-y-5">
         {/* Top Header — CIS v7.6 Song-Edition Archival Monograph Masthead */}
-        <header className="relative antique-frame archival-corner-frame rounded-2xl p-5 sm:p-7 space-y-5 overflow-hidden">
+        <header className="relative antique-frame archival-corner-frame rounded-2xl p-4 sm:p-6 space-y-4 overflow-hidden">
           <div className="song-hero-glaze" aria-hidden="true" />
           <SongCornerMarks size="md" />
           <div
@@ -277,7 +277,7 @@ export function WikiEncyclopediaClient({ catalog }: { catalog: CatalogData }) {
                 return (
                   <article
                     key={p.id}
-                    className="surface-card rounded-xl p-4 border border-[var(--border-subtle)] space-y-2 text-xs"
+                    className="surface-card rounded-xl p-4 border border-[var(--border-subtle)] space-y-2.5 text-[13.5px] sm:text-sm"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="flex items-center gap-2 flex-wrap">
@@ -293,10 +293,10 @@ export function WikiEncyclopediaClient({ catalog }: { catalog: CatalogData }) {
                         {p.source}
                       </span>
                     </div>
-                    <p className="font-serif-editorial text-[13px] font-semibold text-[var(--text-main)]/95">
+                    <p className="font-serif-editorial text-[14px] font-semibold text-[var(--text-main)]/95">
                       「{p.verse}」
                     </p>
-                    <div className="space-y-1 leading-relaxed text-[var(--text-secondary)]">
+                    <div className="space-y-1.5 leading-[1.8] text-[var(--text-secondary)]">
                       <div>
                         <strong className="tone-brand">成格條件：</strong>
                         {p.formingSummary}
@@ -323,7 +323,7 @@ export function WikiEncyclopediaClient({ catalog }: { catalog: CatalogData }) {
             {filteredStars.map((st) => (
               <article
                 key={st.starName}
-                className="surface-card rounded-xl p-4 border border-[var(--border-subtle)] space-y-2 text-xs"
+                className="surface-card rounded-xl p-4 border border-[var(--border-subtle)] space-y-2.5 text-[13.5px] sm:text-sm"
               >
                 <div className="flex items-center justify-between gap-2">
                   <h2 className="font-serif-editorial font-bold text-base tone-cinnabar">
@@ -333,10 +333,10 @@ export function WikiEncyclopediaClient({ catalog }: { catalog: CatalogData }) {
                     {st.classicalSource}
                   </span>
                 </div>
-                <p className="font-serif-editorial text-[13px] font-semibold text-[var(--text-main)]">
+                <p className="font-serif-editorial text-[14px] font-semibold text-[var(--text-main)]">
                   「{st.classicalVerse}」
                 </p>
-                <div className="space-y-1 text-[var(--text-secondary)] leading-relaxed">
+                <div className="space-y-1.5 text-[var(--text-secondary)] leading-[1.8]">
                   <div>
                     <strong className="tone-jade">廟旺：</strong>
                     {st.brightNote}
@@ -365,7 +365,7 @@ export function WikiEncyclopediaClient({ catalog }: { catalog: CatalogData }) {
             {filteredPalaces.map((pal) => (
               <article
                 key={pal.palaceName}
-                className="surface-card rounded-xl p-4 border border-[var(--border-subtle)] space-y-2 text-xs"
+                className="surface-card rounded-xl p-4 border border-[var(--border-subtle)] space-y-2.5 text-[13.5px] sm:text-sm"
               >
                 <div className="flex items-center justify-between gap-2">
                   <h2 className="font-serif-editorial font-bold text-base tone-brand">
@@ -375,10 +375,10 @@ export function WikiEncyclopediaClient({ catalog }: { catalog: CatalogData }) {
                     {pal.classicalSource}
                   </span>
                 </div>
-                <p className="font-serif-editorial text-[13px] font-semibold text-[var(--text-main)]">
+                <p className="font-serif-editorial text-[14px] font-semibold text-[var(--text-main)]">
                   「{pal.classicalVerse}」
                 </p>
-                <p className="leading-[1.75] text-[var(--text-secondary)]">
+                <p className="leading-[1.82] text-[var(--text-secondary)]">
                   {pal.palacePrinciple}
                 </p>
               </article>
@@ -392,7 +392,7 @@ export function WikiEncyclopediaClient({ catalog }: { catalog: CatalogData }) {
             {filteredDomains.map((dm) => (
               <article
                 key={dm.domainKey}
-                className="surface-card rounded-xl p-4 border border-[var(--border-subtle)] space-y-2 text-xs"
+                className="surface-card rounded-xl p-4 border border-[var(--border-subtle)] space-y-2.5 text-[13.5px] sm:text-sm"
               >
                 <div className="flex items-center justify-between gap-2 flex-wrap">
                   <h2 className="font-serif-editorial font-bold text-base text-[var(--text-main)]">
@@ -402,11 +402,11 @@ export function WikiEncyclopediaClient({ catalog }: { catalog: CatalogData }) {
                     {dm.classicalSource}
                   </span>
                 </div>
-                <p className="font-serif-editorial text-[13px] font-semibold text-[var(--text-main)]">
+                <p className="font-serif-editorial text-[14px] font-semibold text-[var(--text-main)]">
                   「{dm.verse}」
                 </p>
-                <p className="leading-[1.75] text-[var(--text-secondary)]">{dm.heartMethod}</p>
-                <p className="leading-[1.72] text-[var(--text-main)]/90">
+                <p className="leading-[1.82] text-[var(--text-secondary)]">{dm.heartMethod}</p>
+                <p className="leading-[1.8] text-[var(--text-main)]/90">
                   <strong className="tone-indigo">軸線心法：</strong>
                   {dm.axisPrinciple}
                 </p>
@@ -421,7 +421,7 @@ export function WikiEncyclopediaClient({ catalog }: { catalog: CatalogData }) {
             {filteredMansions.map((m) => (
               <article
                 key={m.name}
-                className="surface-card rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-1.5 text-xs"
+                className="surface-card rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-2 text-[13px] leading-[1.7]"
               >
                 <div className="flex items-center justify-between gap-2">
                   <h2 className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">

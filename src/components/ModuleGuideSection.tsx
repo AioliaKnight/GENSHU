@@ -11,7 +11,7 @@ export function ModuleGuideSection({ guide }: { guide: ModuleGuide }) {
       aria-label={guide.heading}
       className="relative bg-[var(--bg-page)] text-[var(--text-main)]"
     >
-      <article className="mx-auto w-full max-w-2xl px-4 pb-[calc(9rem+env(safe-area-inset-bottom))] pt-2 sm:px-6 md:pb-28">
+      <article className="mx-auto w-full max-w-2xl px-4 pb-[calc(6rem+env(safe-area-inset-bottom))] pt-2 sm:px-6 md:pb-16">
         <details className="group border-t border-[var(--border-subtle)]">
           <summary className="flex min-h-[52px] cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
             <span>
@@ -31,7 +31,7 @@ export function ModuleGuideSection({ guide }: { guide: ModuleGuide }) {
           ))}
         </div>
 
-        <div className="mt-9 border-t border-[var(--border-subtle)] pt-7">
+        <div className="mt-7 border-t border-[var(--border-subtle)] pt-6">
           <h3 className="font-serif-editorial flex items-center gap-2.5 text-[16.5px] font-medium tracking-wide before:h-4 before:w-[3px] before:rounded-full before:bg-[var(--accent-brand)] before:content-['']">
             {guide.howTitle}
           </h3>
@@ -45,7 +45,7 @@ export function ModuleGuideSection({ guide }: { guide: ModuleGuide }) {
           ))}
         </div>
 
-        <div className="mt-9 border-t border-[var(--border-subtle)] pt-7">
+        <div className="mt-7 border-t border-[var(--border-subtle)] pt-6">
           <h3 className="font-serif-editorial flex items-center gap-2.5 text-[16.5px] font-medium tracking-wide before:h-4 before:w-[3px] before:rounded-full before:bg-[var(--accent-brand)] before:content-['']">
             不同流派怎麼看
           </h3>
@@ -69,7 +69,7 @@ export function ModuleGuideSection({ guide }: { guide: ModuleGuide }) {
           </dl>
         </div>
 
-        <div className="mt-9 border-t border-[var(--border-subtle)] pt-7">
+        <div className="mt-7 border-t border-[var(--border-subtle)] pt-6">
           <h3 className="font-serif-editorial flex items-center gap-2.5 text-[16.5px] font-medium tracking-wide before:h-4 before:w-[3px] before:rounded-full before:bg-[var(--accent-brand)] before:content-['']">
             常見問題
           </h3>
@@ -87,7 +87,7 @@ export function ModuleGuideSection({ guide }: { guide: ModuleGuide }) {
           </div>
         </div>
 
-        <nav aria-label="延伸閱讀" className="mt-9 border-t border-[var(--border-subtle)] pt-7">
+        <nav aria-label="延伸閱讀" className="mt-7 border-t border-[var(--border-subtle)] pt-6">
           <h3 className="font-serif-editorial flex items-center gap-2.5 text-[16.5px] font-medium tracking-wide before:h-4 before:w-[3px] before:rounded-full before:bg-[var(--accent-brand)] before:content-['']">
             延伸閱讀
           </h3>
