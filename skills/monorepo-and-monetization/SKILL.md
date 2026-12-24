@@ -99,6 +99,6 @@ Follow the `paywalls` skill principles across `PaywallGate.tsx`, `PricingModal.t
 Before shipping any Web/PWA shell or running `npx cap sync` for iOS / Android:
 
 1. **Viewport Units**: Never use `100vh` on mobile drawers or modals; always use `dvh` (`92dvh` / `100dvh`) so iOS Safari / Android Chrome toolbars never clip content.
-2. **Touch & Narrow Screens**: Enforce `>= 44px` interactive targets on primary CTAs/tabs and test down to `280px` foldable widths with zero horizontal overflow.
+2. **Touch & Narrow Screens**: Enforce touch targets **`>= 40px`（緊湊網格例外 `>= 38px`）** on primary CTAs/tabs and test down to `280px` foldable widths with zero horizontal overflow.
 3. **Offline-First Resilience**: Verify cached charts and classical DBs remain readable offline, and never assume live network for deterministic engines.
 4. **No Hover-Only Controls**: Gate hover-only micro-interactions behind `@media (hover: hover) and (pointer: fine)` so touch devices never suffer sticky hover states.

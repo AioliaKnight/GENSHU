@@ -29,5 +29,5 @@ Every canonical route audited by Playwright must pass these non-negotiable acces
 1. **Landmark Integrity**: Exactly one visible `<main>` (or `role="main"`) landmark per page.
 2. **Image Alt Hygiene**: Zero `<img>` elements missing an `alt` attribute (decorative images must explicitly set `alt=""`).
 3. **Interactive Control Naming**: Zero visible `<button>` elements lacking both visible text and an accessible name (`aria-label`, `aria-labelledby`, or `title`).
-4. **Touch Target & Contrast**: Minimum `40px–44px` interactive tap target on mobile and `>= 4.5:1` contrast ratio in both Yang (Xuan-Paper `#e3dcd0`) and Yin (Obsidian `#11100e`) palettes.
+4. **Touch Target & Contrast**: Minimum touch targets **`>= 40px`（緊湊網格例外 `>= 38px`）** on mobile and `>= 4.5:1` contrast ratio in both Yang (Xuan-Paper `#e3dcd0`) and Yin (Obsidian `#11100e`) palettes.
 5. **Reduced Motion**: Respect `@media (prefers-reduced-motion: reduce)` for Framer Motion and CSS transitions.

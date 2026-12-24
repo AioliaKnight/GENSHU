@@ -59,7 +59,9 @@ BirthInput (raw)
   4. **Traditional Chinese Before Scoring**: All `lunar-typescript` strings (`getMonthInChinese`, `getDayYi`, `getDayJi`, `getZhiXing`, `getPengZu*`, `getXiu`, `getDayPosition*`) MUST pass through `toTraditionalDaoistText()` before scoring or returning.
   5. **Unknown-Time Isolation**: When `unknownTime: true`, hour pillar is masked and hour-dependent ShenSha/interactions are isolated cleanly (Tests #10, #81).
   8. **Month Commander uses previous Jie (`getPrevJie(false)`)**: On a Jie day before the exact minute, `daysAfterJie` must not clamp to 1 against the upcoming Jie.
-  9. **Four-state pattern (`patternState`)**: 正格／假從／真從／專旺（曲直、炎上、稼穡、從革、潤下）, with clash-root decay weighted by pillar distance. Day-master strong threshold is `>= 50` across BaZi and cross-verification.
+  9. **Four-state pattern (`patternState`)**: 正格／假從／真從／專旺（曲直、炎上、稼穡、從革、潤下）, with clash-root decay weighted by pillar distance. 正格扶抑與交叉驗證 `isStrong` 仍用 `strengthScore >= 50`。消費者文案改走 `src/lib/utils/dayMasterStrength.ts` 三檔：`>= 56` 身強、`44–55` 中和、`<= 43` 身弱。
+  10. **專旺／假從喜用神（Wave-2）**: 真從或假從取旺勢中最強兩個非扶元素為喜用、忌印比；專旺取日主五行＋食傷為喜用、忌官殺與印。正格仍以 `>= 50` 分流，避免改寫黃金盤喜用。見 `baziEngine.ts` 與 `docs/DEVIATIONS.md`。
+  11. **共用刑害破與主觸發（Wave-2）**: 合盤／敘事地支分類走 `src/lib/utils/earthBranchInteractions.ts`（優先序：同支 → 六合 → 六沖 → 刑 → 害 → 破 → 三合 → 平穩；六合先於破／刑，故寅亥、巳申維持六合）。合盤分數扣減見 `compatibilityEngine.ts`（六沖 −18、刑 −12、害 −8、破 −6）。敘事主觸發走 `src/lib/utils/primaryTrigger.ts`（天剋地沖 > 六沖 > 刑 > 害／破 > 伏吟 > 合）。
   6. **Zero-Drift K-Line AR(1) Equilibrium (v11.5)**: 45-year Fortune K-Line recurrence carries zero constant upward bias; adjustments derive strictly from DaYun favorability (with proper post-8th-DaYun & pre-DaYun bounds), 六沖/六合 branch interactions, and 歲運並臨 volatility.
   7. **3-Level DaYun → LiuNian → LiuYue Drill-Down & 5-Step YongShen Arbitration (v11.85)** (`src/lib/engines/baziLuckDrilldownEngine.ts`): Deterministically expands each 10-year DaYun into 10 LiuNian (with real-time 歲運並臨, 伏吟, 天克地沖/反吟, 沖月令提綱, and 夫妻宮感應 alerts) and 12 solar-term LiuYue via Five-Tiger Method (五虎遁月法), provides rule-ID traceable `R-01`–`R-05` YongShen arbitration + WuXing lifestyle myth-busting, and exports a zero-hallucination Markdown chart bundle for external LLMs.
 - **Guard Tests**: Tests #2, #10, #11, #17, #26, #43, #44, #72, #81, #82.
@@ -150,6 +152,11 @@ BirthInput (raw)
   - `mathCore.ts`: Canonical `clamp` (NaN-safe), `round1` / `round2` / `round3`, `fnv1a32`, `mulberry32` — **never** re-declare local copies inside engines (strictly enforced by Suite 04 Test #71, including `companyNamingEngine.ts` and `dailyHoroscopeEngine.ts`).
   - `astroCore.ts`: Canonical `ZODIAC_SIGNS`, `norm360`, `CLASSICAL_RULER_ZH`, `CLASSICAL_RULER_KEY`.
   - `ganZhiCore.ts`: Canonical `STEMS`, `BRANCHES`, `ZHI_MAIN_STEM`, `GAN_ELEMENT`, `ZHI_ELEMENT`, `computeTenGod`, and WuXing tables.
+  - `dayMasterStrength.ts`: Consumer 3-tier day-master band (`>= 56` 身強 / `44–55` 中和 / `<= 43` 身弱) plus wealth/drive copy helpers.
+  - `earthBranchInteractions.ts`: Canonical 六合／三合／六沖／刑／害／破 tables and `classifyEarthBranchRelation`.
+  - `primaryTrigger.ts`: Severity-ranked natal/transit trigger picker.
+  - `dedupeNarrative.ts`: Sentence-level copy dedupe and join hygiene.
+  - `taipeiTime.ts`: `Asia/Taipei` civil-time helpers for daily cuts.
 - **Visual Renderers (`src/lib/renderers/`)**: `crystalBraceletRenderer.ts` and `shareCardRenderer.ts` live outside `src/lib/engines/` so computational engines remain 100% pure calculation modules.
 ### 2.14 人類圖分定義橋接圖論、雙人連線合盤與印度吠陀 D10／Karana（v11.32–v11.35）
 

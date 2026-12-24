@@ -22,7 +22,7 @@
 | **典籍模組數、總容量與條目稽核** | [`src/lib/data/kbManifest.generated.ts`](../src/lib/data/kbManifest.generated.ts) · [`src/lib/data/githubResearchCatalog.generated.ts`](../src/lib/data/githubResearchCatalog.generated.ts) | 由 `npm run kb:audit` / `node scripts/sync-knowledge-db.mjs --manifest-only` 自動稽核與生成，禁止手改 |
 | **正式網域、母子站路由與 SEO／GEO 註冊表** | [`src/lib/seoRoutes.ts`](../src/lib/seoRoutes.ts) · [`src/app/sitemap.ts`](../src/app/sitemap.ts) · [`src/app/robots.ts`](../src/app/robots.ts) · [`src/app/llms.txt/route.ts`](../src/app/llms.txt/route.ts) · [`src/app/llms-full.txt/route.ts`](../src/app/llms-full.txt/route.ts) | 唯一主網域 `https://www.genshu.app/`；`SITE_RELEASE_LASTMOD`、`STUDIO_ROUTES`、`STANDALONE_CHILD_APPS` 與 78 張靜態塔羅牌典頁統一由此同步 |
 | **母子站架構與文件防漂移守衛** | [`scripts/audit-architecture-sync.mjs`](../scripts/audit-architecture-sync.mjs) (`npm run sync:audit`) | 併入 `npm run verify`，自動檢核 SSOT 串接、78/78 塔羅實踐庫、36/36 旬度庫、零 Emoji、零開源來源外洩、L0 快照、程式地圖與 4 支 `AUTO-SYNC` 核心文件同步 |
-| **回歸測試與架構守衛** | `npm run verify`（[`scripts/test-engines.mjs`](../scripts/test-engines.mjs)） | 串聯 `kb:audit` → `tarot:audit` → `sync:audit` → 5 套領域化測試（`scripts/tests/01–05`，32 項核心測試）→ TypeScript 嚴格檢查 |
+| **回歸測試與架構守衛** | `npm run verify`（[`scripts/test-engines.mjs`](../scripts/test-engines.mjs)） | 串聯 `kb:audit` → `tarot:audit` → `sync:audit` → 5 套領域化測試（`scripts/tests/01–05`，36 項核心測試）→ TypeScript 嚴格檢查 |
 | **實機瀏覽器與雙主題渲染驗證** | `npm run test:e2e`（[`scripts/smoke-e2e.mjs`](../scripts/smoke-e2e.mjs)） | Playwright 實測 20 個 `/[module]` 專館 ＋ `/`・`/home`・`/brand` ＋ `/privacy`・`/terms`・`/support` × Desktop/Mobile × Yang/Yin |
 | **品牌色彩、三大基底 LOGO、語氣與商品權益** | [`src/lib/palette.ts`](../src/lib/palette.ts) · [`src/components/common/BrandEmblem.tsx`](../src/components/common/BrandEmblem.tsx) · [`src/lib/brand.ts`](../src/lib/brand.ts) · [`docs/BRAND_VOICE_AND_TONE.md`](./BRAND_VOICE_AND_TONE.md) · [`src/lib/entitlements.ts`](../src/lib/entitlements.ts) | CIS v7.5 青瓷底 × 白底 × 黑底三大官方基底 LOGO、全站語氣規範與 Free／Pro／Master 分級權益 |
 | **雙平台法務與合規內容** | [`src/lib/legal.ts`](../src/lib/legal.ts) · [`docs/APP_STORE_COMPLIANCE.md`](./APP_STORE_COMPLIANCE.md) | `/privacy`、`/terms`、`/support` 公開頁、Apple 5.1.1(v) 自助刪除帳號與社群廣告安全詞庫 |
@@ -46,7 +46,7 @@
 | [`GEMINI.md`](../GEMINI.md) | `[LIVING]` | **L1 Gemini 入口**：只指向 `AGENTS.md`、L0 快照、任務路由、程式地圖與子目錄契約，不另寫一套規則 |
 | [`.cursor/rules/genshu-core.mdc`](../.cursor/rules/genshu-core.mdc) | `[LIVING]` | **L1 Cursor／Grok Build 常駐規則**：`alwaysApply` 指標，載入根契約、任務路由與子目錄 `AGENTS.md` |
 | [`docs/AGENT_ROUTING.md`](./AGENT_ROUTING.md) | `[LIVING]` | **L1 任務對檔案路由**：12 類任務的必讀文件、修改路徑、Ask-First、Gate 與 Skill 套件 |
-| [`src/lib/data/AGENTS.md`](../src/lib/data/AGENTS.md) · [`src/lib/engines/AGENTS.md`](../src/lib/engines/AGENTS.md) · [`src/components/AGENTS.md`](../src/components/AGENTS.md) · [`src/app/api/AGENTS.md`](../src/app/api/AGENTS.md) · [`src/features/tarot/AGENTS.md`](../src/features/tarot/AGENTS.md) | `[LIVING]` | **L1 子目錄契約**：詞庫 108 上限、引擎確定性、UI 工效、API／MCP 事實層、塔羅離線子站 |
+| [`src/lib/data/AGENTS.md`](../src/lib/data/AGENTS.md) · [`src/lib/utils/AGENTS.md`](../src/lib/utils/AGENTS.md) · [`src/lib/engines/AGENTS.md`](../src/lib/engines/AGENTS.md) · [`src/lib/renderers/AGENTS.md`](../src/lib/renderers/AGENTS.md) · [`src/components/AGENTS.md`](../src/components/AGENTS.md) · [`src/app/api/AGENTS.md`](../src/app/api/AGENTS.md) · [`src/features/tarot/AGENTS.md`](../src/features/tarot/AGENTS.md) | `[LIVING]` | **L1 子目錄契約**：詞庫 108 上限、共用工具、引擎確定性、渲染器、UI 工效、API／MCP 事實層、塔羅離線子站 |
 | [`.agent/CATALOG.md`](../.agent/CATALOG.md) · [`.agent/workflows/`](../.agent/workflows/) | `[LIVING]` | **L1 代理技能中樞**：15 套 Skill 角色套件包、常駐規則 `genshu-core.md` 與 4 條工作流 |
 | [`docs/DEVIATIONS.md`](./DEVIATIONS.md) | `[LIVING]` | **L1 刻意架構決策登錄簿**：記錄程式碼與歷史文件間的刻意取捨，防止 AI 誤改既有決策 |
 | [`docs/WORKFLOW_AUDIT_RAG.md`](./WORKFLOW_AUDIT_RAG.md) | `[LIVING]` | **L1 工作流減法與 RAG**：先檢索再動手、依批型只跑一個閘門 |
@@ -57,6 +57,12 @@
 | [`docs/ALGORITHM_SPEC_ATLAS.md`](./ALGORITHM_SPEC_ATLAS.md) | `[LIVING]` | **L2 確定性演算法圖譜**：端對端運算管線、東西十脈＋活盤公式與硬性數學／古法不變量 |
 | [`docs/NARRATIVE_AND_CONFLICT_ARCHITECTURE.md`](./NARRATIVE_AND_CONFLICT_ARCHITECTURE.md) | `[LIVING]` | **L2 敘事整理與衝突仲裁規格**：確定性四幕敘事、派系衝突裁決與三層時間縱深模型 |
 | [`docs/MASCOT_COMPANION_AND_RITUAL_SYSTEM.md`](./MASCOT_COMPANION_AND_RITUAL_SYSTEM.md) | `[LIVING]` | **L2 書房三靈獸陪伴與打卡規格**：三靈獸角色聖經、零跨物種錯亂表與成就 Schema |
+| [`docs/CONTENT_AND_COPY_ARCHITECTURE.md`](./CONTENT_AND_COPY_ARCHITECTURE.md) | `[LIVING]` | **L2 內容與文案架構**：古典散文組裝、盤指紋多樣性、去重、語氣禁忌與編輯守衛 |
+| [`docs/SCORING_AND_CROSS_VERIFICATION.md`](./SCORING_AND_CROSS_VERIFICATION.md) | `[LIVING]` | **L2 評分與交叉驗證**：三引擎職責、十脈權重、極性與分數帶對齊 |
+| [`docs/API_AND_MCP_CONTRACT.md`](./API_AND_MCP_CONTRACT.md) | `[LIVING]` | **L2 API／MCP 契約**：18 路由、九工具、發現文件與錯誤／限流約定 |
+| [`docs/LEXICON_TAXONOMY_108.md`](./LEXICON_TAXONOMY_108.md) | `[LIVING]` | **L2 詞庫分類**：108 座依傳統分域、稽核指令與四庫加深規則 |
+| [`docs/FRONTEND_ROUTES_AND_PERSISTENCE.md`](./FRONTEND_ROUTES_AND_PERSISTENCE.md) | `[LIVING]` | **L2 前台路由與持久化**：三層 IA、20 專館、IndexedDB／localStorage／雲端邊界 |
+| [`docs/TESTING_AND_BENCHMARKS.md`](./TESTING_AND_BENCHMARKS.md) | `[LIVING]` | **L2 測試與基準**：五套 36 項、黃金案例、E2E 矩陣與閘門選擇 |
 | [`docs/DATABASE_ROADMAP.md`](./DATABASE_ROADMAP.md) | `[LIVING]` | **L2 詞庫加深路線**：維持 108 座上限，就地擴充既有敘事檔 |
 | [`docs/SEO_CRAWLER_POLICY_AND_SUBMISSION.md`](./SEO_CRAWLER_POLICY_AND_SUBMISSION.md) | `[LIVING]` | **L2 爬蟲政策**：要引用、不要訓練，以及搜尋引擎提交清單 |
 | [`ARCHITECTURE.md`](../ARCHITECTURE.md) | `[LIVING]` | **L2 系統架構與 Layer DAG**：高階架構圖、單向分層、API 契約總覽與多殼演進；即時規模改指向 L0 快照與程式地圖 |

@@ -272,7 +272,9 @@ if (fs.existsSync(skillsDir)) {
 }
 const nestedAgentContracts = [
   "src/lib/data/AGENTS.md",
+  "src/lib/utils/AGENTS.md",
   "src/lib/engines/AGENTS.md",
+  "src/lib/renderers/AGENTS.md",
   "src/components/AGENTS.md",
   "src/app/api/AGENTS.md",
   "src/features/tarot/AGENTS.md",
@@ -299,6 +301,70 @@ assertIncludes(".cursor/rules/genshu-core.mdc", cursorRuleTxt, "AGENTS.md", "AGE
 assertIncludes(".cursor/rules/genshu-core.mdc", cursorRuleTxt, "GEMINI.md", "Gemini pointer in Cursor rules");
 assertIncludes("docs/AGENT_ROUTING.md", readText("docs/AGENT_ROUTING.md"), "GEMINI.md", "Gemini pointer in AGENT_ROUTING");
 assertIncludes("docs/README.md", readText("docs/README.md"), "GEMINI.md", "Gemini pointer in docs/README.md");
+
+// 9. Dedicated L2 specs, panel filename truth, and dead ReadingLensToggle guard
+const dedicatedL2Specs = [
+  "docs/CONTENT_AND_COPY_ARCHITECTURE.md",
+  "docs/SCORING_AND_CROSS_VERIFICATION.md",
+  "docs/API_AND_MCP_CONTRACT.md",
+  "docs/LEXICON_TAXONOMY_108.md",
+  "docs/FRONTEND_ROUTES_AND_PERSISTENCE.md",
+  "docs/TESTING_AND_BENCHMARKS.md",
+];
+for (const spec of dedicatedL2Specs) {
+  readText(spec);
+  assertMarkdownLinks(spec);
+  assertIncludes("docs/README.md", readText("docs/README.md"), spec.replace("docs/", "./"), `${spec} registered in docs/README.md`);
+  assertIncludes("docs/AGENT_ROUTING.md", readText("docs/AGENT_ROUTING.md"), spec.replace("docs/", "./"), `${spec} registered in docs/AGENT_ROUTING.md`);
+}
+
+const aiGuide = readText("docs/AI_DEVELOPER_GUIDE.md");
+const section2 = (aiGuide.split("## 2. Six-Layer")[1] || "").split("## 3.")[0] || "";
+const panelNameRe = /`([A-Za-z0-9_./-]+\.tsx)`/g;
+function findComponentFile(fileName) {
+  const roots = ["src/components/panels", "src/components"];
+  for (const root of roots) {
+    const direct = path.join(ROOT, root, fileName);
+    if (fs.existsSync(direct)) return direct;
+  }
+  const base = path.basename(fileName);
+  const stack = [path.join(ROOT, "src/components")];
+  while (stack.length) {
+    const dir = stack.pop();
+    if (!fs.existsSync(dir)) continue;
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) stack.push(full);
+      else if (entry.name === base) return full;
+    }
+  }
+  return null;
+}
+for (const m of section2.matchAll(panelNameRe)) {
+  const name = m[1];
+  if (name.includes("*")) continue;
+  if (!findComponentFile(name)) {
+    errors.push(`[DOC-DRIFT] docs/AI_DEVELOPER_GUIDE.md §2 references missing panel ${name}`);
+  }
+}
+
+function walkActiveMarkdown(dir) {
+  const results = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (entry.name === "node_modules" || entry.name === ".next" || entry.name === ".git" || entry.name === "archive") continue;
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) results.push(...walkActiveMarkdown(full));
+    else if (entry.name.endsWith(".md") || entry.name.endsWith(".mdc")) results.push(full);
+  }
+  return results;
+}
+for (const absMd of walkActiveMarkdown(ROOT)) {
+  const relMd = path.relative(ROOT, absMd);
+  const txt = fs.readFileSync(absMd, "utf8");
+  if (txt.includes("ReadingLensToggle.tsx")) {
+    errors.push(`[DOC-DRIFT] ${relMd} still references deleted ReadingLensToggle.tsx`);
+  }
+}
 
 const retiredClaudeEntrypoint = ["CLAUDE", "md"].join(".");
 if (fs.existsSync(path.join(ROOT, retiredClaudeEntrypoint))) {
@@ -337,4 +403,5 @@ console.log("✓ Live PROJECT_STATE.generated.md + 4 AUTO-SYNC living docs & zer
 console.log("✓ CODEBASE_MAP.generated.md sync + AGENTS/README/AGENT_ROUTING internal links verified");
 console.log("✓ Skills frontmatter, .agent/CATALOG.md parity & nested AGENTS.md contracts verified");
 console.log("✓ Vendor-neutral AGENTS.md + GEMINI.md + Cursor pointer entrypoints verified");
+console.log("✓ Dedicated L2 specs, AI guide panel filenames & ReadingLensToggle dead-ref guard verified");
 console.log("=== ARCHITECTURE SYNC AUDIT PASSED ===");

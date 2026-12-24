@@ -10,7 +10,9 @@ This file is a pointer for Gemini CLI and other Gemini agents. The single source
 
 Nested contracts load with the matching tree:
 - [`src/lib/data/AGENTS.md`](./src/lib/data/AGENTS.md)
+- [`src/lib/utils/AGENTS.md`](./src/lib/utils/AGENTS.md)
 - [`src/lib/engines/AGENTS.md`](./src/lib/engines/AGENTS.md)
+- [`src/lib/renderers/AGENTS.md`](./src/lib/renderers/AGENTS.md)
 - [`src/components/AGENTS.md`](./src/components/AGENTS.md)
 - [`src/app/api/AGENTS.md`](./src/app/api/AGENTS.md)
 - [`src/features/tarot/AGENTS.md`](./src/features/tarot/AGENTS.md)

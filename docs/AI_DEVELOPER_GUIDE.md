@@ -14,7 +14,9 @@
 Do not restate the Layer DAG, directory map, or monorepo target here. Read [`ARCHITECTURE.md`](../ARCHITECTURE.md) sections 1–3 and 8. Nested edit contracts:
 
 - Lexicon: [`src/lib/data/AGENTS.md`](../src/lib/data/AGENTS.md)
+- Utils: [`src/lib/utils/AGENTS.md`](../src/lib/utils/AGENTS.md)
 - Engines: [`src/lib/engines/AGENTS.md`](../src/lib/engines/AGENTS.md)
+- Renderers: [`src/lib/renderers/AGENTS.md`](../src/lib/renderers/AGENTS.md)
 - UI: [`src/components/AGENTS.md`](../src/components/AGENTS.md)
 - API: [`src/app/api/AGENTS.md`](../src/app/api/AGENTS.md)
 - Tarot PWA: [`src/features/tarot/AGENTS.md`](../src/features/tarot/AGENTS.md)
@@ -31,13 +33,13 @@ All 20 canonical studio modules render through `src/app/[module]/page.tsx` and `
 
 | Layer | Module Key (`/[module]`) | Primary UI Panel (`src/components/panels/`) | Core Engine(s) (`src/lib/engines/`) | Primary DB(s) (`src/lib/data/`) |
 | :--- | :--- | :--- | :--- | :--- |
-| **01 · 總論層** | `overview` | `MasterOverviewPanel.tsx`, `overview/DailySkyRitualCard.tsx`, `PlainNarrativeCompanionCard.tsx`, `RealLifeCalibrationCard.tsx`, `HumanManualCard.tsx` | `overallSynthesisEngine.ts`, `multiSystemEngine.ts`, `baziMultiYearEventEngine.ts`, `baziRealLifeCalibrationEngine.ts` | `overviewAndDossierNarrativeDB.ts`, `vernacularNarrativeDB.ts`, `editorialCommentaryDB.ts`, `palaceAndTransitNarrativeDB.ts` |
-| **01 · 總論層** | `personal` | `PersonalProfilePanel.tsx` | `personalProfileEngine.ts`, `overallSynthesisEngine.ts` | `personalPlaybookDB.ts`, `vernacularNarrativeDB.ts` |
+| **01 · 總論層** | `overview` | `MasterOverviewPanel.tsx`, `overview/DailySkyRitualCard.tsx`, `overview/PlainNarrativeCompanionCard.tsx`, `overview/RealLifeCalibrationCard.tsx`, `overview/HumanManualCard.tsx` | `overallSynthesisEngine.ts`, `multiSystemEngine.ts`, `baziMultiYearEventEngine.ts`, `baziRealLifeCalibrationEngine.ts` | `overviewAndDossierNarrativeDB.ts`, `vernacularNarrativeDB.ts`, `editorialCommentaryDB.ts`, `palaceAndTransitNarrativeDB.ts` |
+| **01 · 總論層** | `personal` | `PersonalDossierPanel.tsx` | `personalProfileEngine.ts`, `overallSynthesisEngine.ts` | `personalPlaybookDB.ts`, `vernacularNarrativeDB.ts` |
 | **02 · 論證層** | `cross` | `CrossVerificationPanel.tsx` | `crossVerificationEngine.ts` (6×10 weighted matrix), `multiSystemEngine.ts` | `annualNarrativeDB.ts`, `vernacularNarrativeDB.ts` |
 | **02 · 論證層** | `living-chart` | `LivingChartLabPanel.tsx` | `livingChartFacade.ts`, `computationalMetaphysicsEngine.ts`, `metaphysicalLivingCoreEngine.ts` | `anthropologyPsychMetaphysicsDb.ts` |
 | **02 · 論證層** | `kline` | `FortuneKLineChart.tsx` | `baziEngine.ts`, `klineQuantEngine.ts` (MA5/MA10 + Regime/Volatility) | `baziSixtyJiazi.ts`, `annualNarrativeDB.ts`, `actionAndNarrativePlaybookDB.ts` |
 | **02 · 論證層** | `compat` | `CompatibilityStudioPanel.tsx` | `compatibilityEngine.ts`, `vedicYogaAndCompatEngine.ts`, `humanDesignEngine.ts` | `compatibilityNarrativeDB.ts` |
-| **02 · 論證層** | `timing` | `AuspiciousTimingPage.tsx`, `DailyAlmanacDeepCard.tsx` | `multiSystemEngine.ts`, `almanacDeepEngine.ts` | `daoistMetaphysicsDB.ts`, `palaceAndTransitNarrativeDB.ts` |
+| **02 · 論證層** | `timing` | `AuspiciousTimingPage.tsx`, `timing/DailyAlmanacDeepCard.tsx` | `multiSystemEngine.ts`, `almanacDeepEngine.ts` | `daoistMetaphysicsDB.ts`, `palaceAndTransitNarrativeDB.ts` |
 | **03 · 東方五脈** | `bazi` | `BaziPanel.tsx` | `baziEngine.ts`, `baziClassicsAndRules.ts`, `baziShenShaEngine.ts`, `baziInteractionsEngine.ts`, `baziSiheEngine.ts`, `trueSolarTime.ts` | `baziClassicalDeepDB.ts`, `baziQiongtongDitiansuiDB.ts`, `sanmingRishi120DB.ts`, `baziShenShaCanonDB.ts`, `baziTwelveStagesDB.ts`, `wuxingDeepDB.ts` |
 | **03 · 東方五脈** | `ziwei` | `ZiWeiGrid.tsx`, `ziwei/*` | `ziweiEngine.ts`, `ziweiHoroscopeEngine.ts` | `ziweiStarsDB.ts`, `ziweiAdjectiveStarsDB.ts`, `ziweiTwelvePalacesDB.ts`, `ziweiSixDomainsDB.ts`, `ziweiClassicsCanonDB.ts`, `ziweiSiHuaFeiXingDB.ts`, `palaceAndTransitNarrativeDB.ts` |
 | **03 · 東方五脈** | `iching` | `IchingBaguaStudioPage.tsx`, `iching/*` (`BaguaCompassSvg`, `IchingBaguaCompassTab`, `IchingHexagramQueryBar`, `IchingHexagramMatrix`, `IchingHexagramDossier`) | `ichingStructureEngine.ts`, `meihuaEngine.ts`, `meihuaTiYongEngine.ts`, `heluoLishuEngine.ts` | `iching64Hexagrams.ts`, `iching384YaoCiDB.ts`, `ichingTenWingsDB.ts`, `ichingClassicsCanonDB.ts`, `heluoLishuCanonDB.ts` |
@@ -50,7 +52,7 @@ All 20 canonical studio modules render through `src/app/[module]/page.tsx` and `
 | **04 · 西方五脈** | `runes` | `RunesPanel.tsx` | `runesEngine.ts`, `fengShuiAndCyclesEngine.ts` (Numerology) | `runesElderFutharkDB.ts`, `fengShuiAndCyclesDB.ts` |
 | **06 · 造物工坊** | `crystal` | `CrystalAmuletPage.tsx`, `CrystalBraceletStudio.tsx` | `crystalBraceletEngine.ts` | `wuxingDeepDB.ts` |
 | **06 · 造物工坊** | `bindrune` | `BindruneAtelierPage.tsx`, `BindruneStudio.tsx` | `bindruneEngine.ts` | `runesElderFutharkDB.ts` |
-| **06 · 造物工坊** | `naming` | `NameologyPanel.tsx` | `nameologyEngine.ts`, `namePhoneticsEngine.ts` | `kangxiAnd81DB.ts`, `nameologyDeepDB.ts` |
+| **06 · 造物工坊** | `naming` | `NamingStudioPage.tsx` | `nameologyEngine.ts`, `namePhoneticsEngine.ts` | `kangxiAnd81DB.ts`, `nameologyDeepDB.ts` |
 
 ---
 

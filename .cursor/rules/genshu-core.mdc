@@ -11,7 +11,9 @@ Follow root [`AGENTS.md`](../../AGENTS.md) as the single source of truth. This r
 2. Also read [`docs/CODEBASE_MAP.generated.md`](../../docs/CODEBASE_MAP.generated.md) before editing engines, shims, or `>1500L` files.
 3. Load the nested contract for the tree you edit:
    - [`src/lib/data/AGENTS.md`](../../src/lib/data/AGENTS.md)
+   - [`src/lib/utils/AGENTS.md`](../../src/lib/utils/AGENTS.md)
    - [`src/lib/engines/AGENTS.md`](../../src/lib/engines/AGENTS.md)
+   - [`src/lib/renderers/AGENTS.md`](../../src/lib/renderers/AGENTS.md)
    - [`src/components/AGENTS.md`](../../src/components/AGENTS.md)
    - [`src/app/api/AGENTS.md`](../../src/app/api/AGENTS.md)
    - [`src/features/tarot/AGENTS.md`](../../src/features/tarot/AGENTS.md)

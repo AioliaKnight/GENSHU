@@ -21,4 +21,4 @@ description: Unbundle a vertical subscription app (GENSHU · TAROT / BAZI / ZIWE
 5. **Capacitor + RevenueCat Pre-Flight (`RevenueCat/purchases-capacitor`)**:
    - Persist auth sessions in `@capacitor/preferences` (prevent iOS WebKit `localStorage` eviction).
    - Call `Purchases.logIn(user.id)` immediately after login; allow `capacitor://localhost` and `http://localhost` in CORS.
-   - Verify Restore Purchases, in-app Account Deletion (Apple 5.1.1(v)), `dvh` viewports, and `>= 44px` touch targets before `npx cap sync`.
+   - Verify Restore Purchases, in-app Account Deletion (Apple 5.1.1(v)), `dvh` viewports, and touch targets **`>= 40px`（緊湊網格例外 `>= 38px`）** before `npx cap sync`.
