@@ -212,6 +212,47 @@ export function taipeiToday(now: Date = new Date()): Date {
   return new Date(get("year"), get("month") - 1, get("day"), 12);
 }
 
+/** 節慶限定立繪窗口：節慶前後各 3 天（含當天）才出現，平日不進隨機池。 */
+export const FESTIVAL_HERO_WINDOW_DAYS = 3;
+
+function easterDate(year: number): Date {
+  const a = year % 19, b = Math.floor(year / 100), c = year % 100;
+  const dv = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3);
+  const h = (19 * a + b - dv - g + 15) % 30, i = Math.floor(c / 4), k = c % 4;
+  const l = (32 + 2 * e + 2 * i - h - k) % 7, mm = Math.floor((a + 11 * h + 22 * l) / 451);
+  const em = Math.floor((h + l - 7 * mm + 114) / 31), ed = ((h + l - 7 * mm + 114) % 31) + 1;
+  return new Date(year, em - 1, ed);
+}
+
+/**
+ * 今天（台北日期）落在節慶限定立繪窗口內時回傳節慶名，否則 null。
+ * 窗口＝節慶前 3 天至後 3 天（含當天）；多節慶重疊取距當天最近者。
+ * 平安夜／跨年夜／除夕不另設窗口，分別由聖誕節／元旦／農曆新年窗口涵蓋。
+ */
+export function activeFestivalHeroName(input: Date = new Date()): string | null {
+  const now = taipeiToday(input);
+  const y = now.getFullYear();
+  let best: { name: string; abs: number } | null = null;
+  for (const year of [y - 1, y, y + 1]) {
+    const dates: Array<[string, Date]> = [
+      ["元旦", new Date(year, 0, 1)],
+      ["情人節", new Date(year, 1, 14)],
+      ["復活節", easterDate(year)],
+      ["萬聖節", new Date(year, 9, 31)],
+      ["聖誕節", new Date(year, 11, 25)],
+    ];
+    try {
+      const s = Lunar.fromYmd(year, 1, 1).getSolar();
+      dates.push(["農曆新年", new Date(s.getYear(), s.getMonth() - 1, s.getDay())]);
+    } catch { /* 曆法邊界略過 */ }
+    for (const [name, date] of dates) {
+      const abs = Math.abs(daysBetween(now, date));
+      if (abs <= FESTIVAL_HERO_WINDOW_DAYS && (!best || abs < best.abs)) best = { name, abs };
+    }
+  }
+  return best?.name ?? null;
+}
+
 export function resolveSeasonalGreeting(input: Date = new Date()): SeasonalGreetingResult | null {
   const now = taipeiToday(input);
   greetingVariantSeed = now.getFullYear();

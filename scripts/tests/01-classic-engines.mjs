@@ -2941,7 +2941,16 @@ export async function run(ctx) {
       } = await import("../../src/lib/mascot/companionAchievements.ts");
 
       assert.equal(Object.keys(MASCOT_HOLIDAY_BANK).length, 18, "Must define all 18 holiday occasion sets");
-      const { allSeasonalGreetingLines, resolveSeasonalGreeting } = await import("../../src/lib/seasonalGreetings.ts");
+      const { allSeasonalGreetingLines, resolveSeasonalGreeting, activeFestivalHeroName } = await import("../../src/lib/seasonalGreetings.ts");
+      // 節慶限定立繪窗口：前後 3 天含當天才出現（台北日期，UTC+8 換算以 T04:00Z=正午台北）
+      assert.equal(activeFestivalHeroName(new Date("2026-12-22T04:00:00Z")), "聖誕節", "Christmas hero window opens 3 days before");
+      assert.equal(activeFestivalHeroName(new Date("2026-12-24T04:00:00Z")), "聖誕節", "Christmas Eve inside hero window");
+      assert.equal(activeFestivalHeroName(new Date("2026-12-28T04:00:00Z")), "聖誕節", "Christmas hero window closes 3 days after");
+      assert.equal(activeFestivalHeroName(new Date("2026-12-21T04:00:00Z")), null, "No festival hero 4 days before Christmas");
+      assert.equal(activeFestivalHeroName(new Date("2026-12-29T04:00:00Z")), "元旦", "New Year hero window opens Dec 29");
+      assert.equal(activeFestivalHeroName(new Date("2026-07-15T04:00:00Z")), null, "No festival hero on ordinary days");
+      assert.equal(activeFestivalHeroName(new Date("2026-02-17T04:00:00Z")), "農曆新年", "Lunar New Year hero on the day");
+      assert.equal(activeFestivalHeroName(new Date("2026-10-31T04:00:00Z")), "萬聖節", "Halloween hero on the day");
       const { allHomeCompanionLines } = await import("../../src/lib/mascot/homeCompanionQuoteBank.ts");
       const { allWarmCopyLines } = await import("../../src/lib/warmCopyBank.ts");
       for (const [label, lines, floor] of [["seasonal", allSeasonalGreetingLines(), 212], ["home", allHomeCompanionLines(), 420], ["warm", allWarmCopyLines(), 103]]) {

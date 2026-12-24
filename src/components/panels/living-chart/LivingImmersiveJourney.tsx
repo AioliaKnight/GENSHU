@@ -14,7 +14,7 @@ import {
 import { calculateZiWeiMonthlyHoroscope } from "@/lib/engines/ziweiHoroscopeEngine";
 import { HERO_VARIANTS } from "@/components/home/GenshuHero";
 import { GenshuSeal } from "@/components/common/GenshuSeal";
-import { currentSolarTerm, resolveSeasonalGreeting, taipeiToday } from "@/lib/seasonalGreetings";
+import { activeFestivalHeroName, currentSolarTerm, resolveSeasonalGreeting, taipeiToday } from "@/lib/seasonalGreetings";
 
 /**
  * 活盤沉浸串接（2026-12-24 Lee）：六屏一條捲動旅程。
@@ -145,7 +145,9 @@ export function LivingImmersiveJourney({
   }, []);
 
   const hero = useMemo(() => {
-    const pool = HERO_VARIANTS.filter((v) => !v.gallery && (v.mood === "both" || (ink ? v.mood === "yin" : v.mood === "yang")));
+    // 節慶限定立繪只在節慶前後 3 天（含當天）出現，平日排除。
+    const festName = activeFestivalHeroName();
+    const pool = HERO_VARIANTS.filter((v) => !v.gallery && (!v.festival || v.festival === festName) && (v.mood === "both" || (ink ? v.mood === "yin" : v.mood === "yang")));
     const t = taipeiToday();
     const seed = t.getFullYear() * 372 + (t.getMonth() + 1) * 31 + t.getDate();
     return pool[seed % pool.length] ?? HERO_VARIANTS[0];
