@@ -372,7 +372,12 @@ export function evaluateMonthlyTransit(ctx: MonthlyEvaluationContext): MonthlyEv
   const doActions: string[] = [];
   const avoidActions: string[] = [];
 
-  if (score >= 76) {
+  const hasChong = isClash || monthRel.kind === "clash" || annualRel.kind === "clash";
+
+  if (score >= 76 && hasChong) {
+    doActions.push("本月分數雖有支撐，惟見沖象，先核對合約、人際邊界與既有交付，再決定是否加碼");
+    doActions.push(ganMeta.monthGuard);
+  } else if (score >= 76) {
     doActions.push(`${ganMeta.careerFocus}`);
     doActions.push(
       hasTianYi
@@ -421,9 +426,9 @@ export function evaluateMonthlyTransit(ctx: MonthlyEvaluationContext): MonthlyEv
   const pmNote = personalMonthNum ? `呼應靈數「${PERSONAL_MONTH_THEMES[personalMonthNum]}」：` : "";
 
   const basePlay =
-    score >= 76
+    score >= 76 && !hasChong
       ? ganMeta.monthBoost
-      : score <= 58 || isClash
+      : score <= 58 || hasChong
       ? ganMeta.monthGuard
       : ganMeta.monthSteady;
 

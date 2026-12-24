@@ -399,13 +399,35 @@ export function calculateLiuYao(input: LiuYaoInput): LiuYaoResult {
     ? `【《周易》卦意：${baseClassic.plainMeaning}${chgClassic && chgMeta.name !== baseMeta.name ? ` → 終局趨向「${chgClassic.name}」：${chgClassic.plainMeaning}` : ""}】`
     : "";
 
+  const yingShengShi = ELEMENT_PRODUCED_BY[shiLine.element] === yingLine.element;
+  const yingKeShi = ELEMENT_CONTROLLED_BY[shiLine.element] === yingLine.element;
+  const movingHelp = movingLines.some((ml) => ml.moveEffect.includes("回頭生") || ml.moveEffect.includes("化進神"));
+  const movingHinder = movingLines.some((ml) => ml.moveEffect.includes("回頭克") || ml.moveEffect.includes("化退神"));
+  const shiStatusShort = shiStrength.status.split("（")[0];
+  const favorableCauses: string[] = [];
+  if (shiStrength.delta > 0) favorableCauses.push(`世爻${shiStatusShort}`);
+  if (yingShengShi) favorableCauses.push("應爻生世");
+  if (movingLines.length > 0 && movingHelp) favorableCauses.push("動爻助益");
+  else if (movingLines.length > 0) favorableCauses.push(`見${movingLines.length}處動爻`);
+  if (favorableCauses.length === 0) favorableCauses.push("月日氣勢尚可");
+
+  const hinderCauses: string[] = [`世爻${shiStatusShort}`];
+  if (yingKeShi) hinderCauses.push("應爻克世");
+  if (movingHinder) hinderCauses.push("動爻化克或化退");
+  if (shiLine.isKongWang) hinderCauses.push("世爻旬空");
+  if (movingLines.length === 0 && !yingKeShi && !shiLine.isKongWang) hinderCauses.push("靜卦氣勢未展");
+
   const summary =
     (tendency === "偏吉"
-      ? `卦象【${baseMeta.name}】之【${chgMeta.name}】得月日氣勢與動爻助益，世爻【${shiStrength.status.split("（")[0]}】，所問之事具備推進條件。`
+      ? shiLine.isKongWang
+        ? `卦象【${baseMeta.name}】之【${chgMeta.name}】雖見${favorableCauses.join("、")}，但世爻逢旬空，所問之事宜先觀望驗證，待出空填實再推進。`
+        : `卦象【${baseMeta.name}】之【${chgMeta.name}】得${favorableCauses.join("、")}，所問之事具備推進條件。`
       : tendency === "阻礙較多"
-      ? `卦象【${baseMeta.name}】阻力訊號明顯（世爻${shiStrength.status.split("（")[0]}、應克世或動爻化克退），建議先守住底線、延後高風險拍板。`
+      ? `卦象【${baseMeta.name}】阻力訊號明顯（${hinderCauses.join("、")}），建議先守住底線、延後高風險拍板。`
       : tendency === "動中求變"
       ? `多爻齊動（共 ${movingLines.length} 動爻），局勢正處快速變化期，需盯緊變卦【${chgMeta.name}】的轉折節點。`
+      : shiLine.isKongWang
+      ? `卦象【${baseMeta.name}】整體中平且世爻逢旬空，宜補齊籌碼與資訊、待條件落地後再行決斷。`
       : `卦象【${baseMeta.name}】整體中平，尚欠臨門一腳，宜補齊籌碼與資訊後再行決斷。`) +
     (classicTail ? ` ${classicTail}` : "");
 

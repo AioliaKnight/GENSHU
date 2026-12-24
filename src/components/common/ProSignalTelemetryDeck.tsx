@@ -268,7 +268,9 @@ export function ProSignalTelemetryDeck({
                       <span
                         className={`px-1.5 py-0.5 rounded text-[11.5px] font-bold ${
                           dim.signalType === "強共識信號"
-                            ? "pill-jade"
+                            ? (dim.weightedScore ?? dim.confidence) >= 60
+                              ? "pill-jade"
+                              : "pill-gold"
                             : dim.signalType === "矛盾信號"
                             ? "pill-cinnabar"
                             : "pill-gold"
