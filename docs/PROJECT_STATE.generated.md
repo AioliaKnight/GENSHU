@@ -10,7 +10,7 @@
 | **Package Version / SW Cache** | `12.376.0` (`v12.376`) / `v82` | `package.json` · `public/sw.js` |
 | **SEO Release Timestamp** | `2026-12-24T00:00:00.000Z` | `src/lib/seoRoutes.ts` (`SITE_RELEASE_LASTMOD`) |
 | **Audited Classical & Narrative DBs** | **108 modules** (`3512.9 KB` / `54,369 lines`) | `src/lib/data/kbManifest.generated.ts` |
-| **Deterministic Engine Modules** | **101 files** | `src/lib/engines/**/*.ts` |
+| **Deterministic Engine Modules** | **102 files** | `src/lib/engines/**/*.ts` |
 | **Serverless API Endpoints** | **18 routes** (+ `/auth/callback`) | `src/app/api/**/route.ts` |
 | **Canonical Studio Modules** | **20 modules** | `src/lib/seoRoutes.ts` (`STUDIO_ROUTES`) |
 | **Standalone Child Apps** | **1 PWA** (`/tarot-app`) | `src/lib/seoRoutes.ts` (`STANDALONE_CHILD_APPS`) |

@@ -18,6 +18,7 @@ import { analyzeBaziBranchInteractions } from "@/lib/engines/baziInteractionsEng
 import { buildDaYunDrilldown } from "@/lib/engines/baziLuckDrilldownEngine";
 import type { BaziResult } from "@/lib/types";
 import { reverseLookupBaziDates } from "@/lib/engines/baziReverseLookupEngine";
+import { calculateZiWeiStressHeatmap } from "@/lib/engines/ziweiStressHeatmapEngine";
 import {
   calculateAuspiciousDays,
   calculateCompatibility,
@@ -234,6 +235,45 @@ export const MCP_TOOLS_MANIFEST: McpToolDefinition[] = [
       required: ["question"],
       properties: {
         question: { type: "string", description: "User question in Traditional Chinese or English" },
+      },
+    },
+  },
+  {
+    name: "mingli_ziwei_stress_heatmap",
+    title: "ZiWei Multi-Year Triple-Ji Stress Heatmap & Borrowed-Star Decay",
+    annotations: READ_ONLY_DETERMINISTIC("ZiWei Multi-Year Triple-Ji Stress Heatmap"),
+    description:
+      "Scan 1-10 consecutive annual transits for Natal/Decadal/Yearly Hua-Ji overlap stress (>=2.5 high risk, >=1.5 watch) and compute exact borrowed-star energy decay multipliers (0.70 normal / 0.50 with opposite Sha stars) with a transparent calculation receipt.",
+    inputSchema: {
+      type: "object",
+      required: ["date", "time", "gender"],
+      properties: {
+        date: { type: "string", description: "Solar birth date YYYY-MM-DD" },
+        time: { type: "string", description: "Birth time HH:MM (24h)" },
+        gender: { type: "string", enum: ["male", "female"] },
+        longitude: { type: "number", default: 121.56 },
+        latitude: { type: "number", default: 25.03 },
+        timezoneOffset: { type: "number", default: 8 },
+        startYear: { type: "number", description: "First year to scan (default: current year)" },
+        spanYears: { type: "number", default: 5, description: "Number of consecutive years (1-10, default 5)" },
+        siHuaSchool: { type: "string", enum: ["zhongzhou", "quanshu"], default: "zhongzhou" },
+      },
+    },
+  },
+  {
+    name: "mingli_pattern_catalog",
+    title: "GENSHU Calculation & Pattern Rule Catalog",
+    annotations: READ_ONLY_DETERMINISTIC("GENSHU Calculation & Pattern Rule Catalog"),
+    description:
+      "Inspect GENSHU's transparent calculation conventions, ZiWei stress heatmap thresholds, borrowed-star decay rules, and supported East-West chart systems (mode: catalog).",
+    inputSchema: {
+      type: "object",
+      properties: {
+        domain: {
+          type: "string",
+          enum: ["all", "ziwei", "bazi", "western", "eastern"],
+          default: "all",
+        },
       },
     },
   },
@@ -727,6 +767,57 @@ export function executeMcpTool(name: string, args: Record<string, unknown> = {})
       return {
         question,
         ...routeMetaphysicsIntent(question),
+      };
+    }
+    case "mingli_ziwei_stress_heatmap": {
+      const birthInput: BirthInput = {
+        name: typeof args.name === "string" ? args.name : "受測者",
+        date: String(args.date || "1990-01-01"),
+        time: String(args.time || "12:00"),
+        gender: args.gender === "female" ? "female" : "male",
+        longitude: typeof args.longitude === "number" ? args.longitude : 121.56,
+        latitude: typeof args.latitude === "number" ? args.latitude : 25.03,
+        timezoneOffset: typeof args.timezoneOffset === "number" ? args.timezoneOffset : 8,
+        siHuaSchool: args.siHuaSchool === "quanshu" ? "quanshu" : "zhongzhou",
+      };
+      const startYear = typeof args.startYear === "number" ? args.startYear : new Date().getFullYear();
+      const spanYears = typeof args.spanYears === "number" ? args.spanYears : 5;
+      const result = calculateZiWeiStressHeatmap(birthInput, { startYear, spanYears });
+      return {
+        calculationReceipt: {
+          brand: BRAND_IDENTITY.nameEn,
+          protocolVersion: MCP_PROTOCOL_VERSION,
+          siHuaSchool: birthInput.siHuaSchool,
+          longitude: birthInput.longitude,
+          timezoneOffset: birthInput.timezoneOffset,
+          method: "iztro + GENSHU Triple-Ji Overlap & Borrowed-Star Decay",
+        },
+        ...result,
+      };
+    }
+    case "mingli_pattern_catalog": {
+      const domain = typeof args.domain === "string" ? args.domain : "all";
+      return {
+        mode: "catalog",
+        domain,
+        protocolVersion: MCP_PROTOCOL_VERSION,
+        dbFileCount: KB_MANIFEST.dbFileCount,
+        supportedSystems: [
+          "BaZi (Four Pillars + 5-School Topology + 68 ShenSha)",
+          "ZiWei Dou Shu (Zhongzhou/Quanshu + 83 Patterns + Triple-Ji Stress Heatmap + Borrowed-Star Decay 0.70/0.50)",
+          "Western Astrology (Natal + Transit + Synastry + Solar Return + Aspect Geometries)",
+          "Vedic Jyotish (Lahiri Ayanamsa + D9/D10 + 22 BPHS Yogas)",
+          "Human Design & Gene Keys",
+          "I-Ching 64 Hexagrams (384 YaoCi) & Meihua Yishu",
+          "Kabbalah Tree of Life, Elder Futhark Runes & 78-Card Tarot",
+        ],
+        ziweiThresholds: {
+          highRiskOverlap: 2.5,
+          watchOverlap: 1.5,
+          borrowedStarNormalMultiplier: 0.7,
+          borrowedStarWithShaMultiplier: 0.5,
+        },
+        conventions: CALCULATION_CONVENTIONS,
       };
     }
     default: {

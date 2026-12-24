@@ -71,7 +71,7 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `src/lib/utils/primaryTrigger.ts` | 64 | — | 3 | `scripts/tests/01-classic-engines.mjs`, `src/lib/engines/overallSynthesisEngine.ts`, `src/lib/engines/schoolConflictGraphEngine.ts` | — | `scripts/tests/01-classic-engines.mjs` |
 | `src/lib/utils/taipeiTime.ts` | 119 | — | 10 | `scripts/benchmark-copy-diversity.mjs`, `src/lib/engines/dailyHoroscopeEngine.ts`, `src/lib/engines/dailyTarotEngine.ts`, `src/lib/engines/daliurenEngine.ts` | — | — |
 
-## 4. Layer · `src/lib/engines` (103)
+## 4. Layer · `src/lib/engines` (104)
 
 | Module | Lines | Flags | Importers | Key callers | Related routes / panels | Tests |
 | :--- | ---: | :--- | ---: | :--- | :--- | :--- |
@@ -121,7 +121,7 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `src/lib/engines/humanDesignEngine.ts` | 840 | — | 8 | `scripts/tests/01-classic-engines.mjs`, `scripts/tests/05-golden-and-fuzz.mjs`, `src/components/panels/compat/VedicAndHdCompatSection.tsx`, `src/components/panels/hd/HumanDesignTransitCard.tsx` | `src/components/panels/compat/VedicAndHdCompatSection.tsx`, `src/components/panels/hd/HumanDesignTransitCard.tsx` | `scripts/tests/01-classic-engines.mjs`, `scripts/tests/05-golden-and-fuzz.mjs` |
 | `src/lib/engines/ichingStructureEngine.ts` | 276 | — | 6 | `scripts/tests/01-classic-engines.mjs`, `src/components/panels/iching/IchingHexagramDossier.tsx`, `src/components/panels/iching/IchingHexagramMatrix.tsx`, `src/components/panels/iching/IchingReadingModals.tsx` | `src/components/panels/iching/IchingHexagramDossier.tsx`, `src/components/panels/iching/IchingHexagramMatrix.tsx`, `src/components/panels/iching/IchingReadingModals.tsx`, `src/components/panels/IchingBaguaStudioPage.tsx` | `scripts/tests/01-classic-engines.mjs` |
 | `src/lib/engines/idiographicDynamicsEngine.ts` | 2 | shim | 3 | `scripts/tests/02-living-chart.mjs`, `src/components/panels/ActiveInferenceCompassCard.tsx`, `src/components/panels/SolarTermPixelAndInertiaCard.tsx` | `src/components/panels/ActiveInferenceCompassCard.tsx`, `src/components/panels/SolarTermPixelAndInertiaCard.tsx` | `scripts/tests/02-living-chart.mjs` |
-| `src/lib/engines/index.ts` | 84 | — | 0 | — | — | — |
+| `src/lib/engines/index.ts` | 92 | — | 0 | — | — | — |
 | `src/lib/engines/kabbalahGematriaEngine.ts` | 310 | — | 4 | `scripts/tests/01-classic-engines.mjs`, `src/components/panels/KabbalahStudioPage.tsx`, `src/components/panels/KabbalahTreeVisualizer.tsx`, `src/lib/engines/index.ts` | `src/components/panels/KabbalahStudioPage.tsx`, `src/components/panels/KabbalahTreeVisualizer.tsx` | `scripts/tests/01-classic-engines.mjs` |
 | `src/lib/engines/kabbalahShem72Engine.ts` | 205 | — | 2 | `scripts/tests/01-classic-engines.mjs`, `src/components/panels/kabbalah/KabbalahShem72Card.tsx` | `src/components/panels/kabbalah/KabbalahShem72Card.tsx` | `scripts/tests/01-classic-engines.mjs` |
 | `src/lib/engines/klineQuantEngine.ts` | 241 | — | 3 | `scripts/tests/01-classic-engines.mjs`, `src/components/panels/FortuneKLineChart.tsx`, `src/lib/engines/index.ts` | `src/components/panels/FortuneKLineChart.tsx` | `scripts/tests/01-classic-engines.mjs` |
@@ -175,9 +175,10 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `src/lib/engines/xuankongAndBazhaiEngine.ts` | 266 | — | 3 | `scripts/tests/01-classic-engines.mjs`, `src/components/panels/fengshui/XuanKongBaZhaiCard.tsx`, `src/lib/engines/index.ts` | `src/components/panels/fengshui/XuanKongBaZhaiCard.tsx` | `scripts/tests/01-classic-engines.mjs` |
 | `src/lib/engines/yangzhaiGuaEngine.ts` | 135 | — | 3 | `scripts/tests/01-classic-engines.mjs`, `src/components/panels/fengshui/YangzhaiGuaCard.tsx`, `src/lib/engines/index.ts` | `src/components/panels/fengshui/YangzhaiGuaCard.tsx` | `scripts/tests/01-classic-engines.mjs` |
 | `src/lib/engines/ziweiChartPostureEngine.ts` | 368 | — | 2 | `scripts/tests/01-classic-engines.mjs`, `src/components/panels/ziwei/ZiWeiChartPostureCard.tsx` | `src/components/panels/ziwei/ZiWeiChartPostureCard.tsx` | `scripts/tests/01-classic-engines.mjs` |
-| `src/lib/engines/ziweiEngine.ts` | 531 | — | 7 | `scripts/tests/01-classic-engines.mjs`, `scripts/tests/05-golden-and-fuzz.mjs`, `src/lib/engines/baziMultiYearEventEngine.ts`, `src/lib/engines/baziReverseAndRectifyEngine.ts` | — | `scripts/tests/01-classic-engines.mjs`, `scripts/tests/05-golden-and-fuzz.mjs` |
+| `src/lib/engines/ziweiEngine.ts` | 531 | — | 8 | `scripts/tests/01-classic-engines.mjs`, `scripts/tests/05-golden-and-fuzz.mjs`, `src/lib/engines/baziMultiYearEventEngine.ts`, `src/lib/engines/baziReverseAndRectifyEngine.ts` | — | `scripts/tests/01-classic-engines.mjs`, `scripts/tests/05-golden-and-fuzz.mjs` |
 | `src/lib/engines/ziweiFlyingStarMasterEngine.ts` | 542 | — | 10 | `scripts/tests/01-classic-engines.mjs`, `src/components/panels/ziwei/ZiWeiClassicsAndSiHuaSection.tsx`, `src/components/panels/ziwei/ZiWeiPalaceInspector.tsx`, `src/lib/engines/aiChartExportEngine.ts` | `src/components/panels/ziwei/ZiWeiClassicsAndSiHuaSection.tsx`, `src/components/panels/ziwei/ZiWeiPalaceInspector.tsx` | `scripts/tests/01-classic-engines.mjs` |
 | `src/lib/engines/ziweiHoroscopeEngine.ts` | 390 | — | 6 | `scripts/tests/01-classic-engines.mjs`, `scripts/tests/05-golden-and-fuzz.mjs`, `src/components/panels/living-chart/LivingImmersiveJourney.tsx`, `src/components/panels/ziwei/ZiWeiMonthlyHoroscopeCard.tsx` | `src/components/panels/living-chart/LivingImmersiveJourney.tsx`, `src/components/panels/ziwei/ZiWeiMonthlyHoroscopeCard.tsx` | `scripts/tests/01-classic-engines.mjs`, `scripts/tests/05-golden-and-fuzz.mjs` |
+| `src/lib/engines/ziweiStressHeatmapEngine.ts` | 185 | — | 2 | `src/lib/engines/index.ts`, `src/lib/mcp/manifest.ts` | — | — |
 
 ## 5. Layer · `src/lib/renderers` (3)
 

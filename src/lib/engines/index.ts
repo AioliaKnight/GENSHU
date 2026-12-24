@@ -82,3 +82,11 @@ export * from "../renderers/shareCardRenderer";
 export * from "./living-chart/livingChartFacade";
 export * from "./living-chart/livingChartBackup";
 export * from "./baziRealLifeCalibrationEngine";
+
+export {
+  calculateZiWeiStressHeatmap,
+  computeBorrowedPalaceDecay,
+  type ZiWeiStressHeatmapResult,
+  type YearlyStressCell,
+  type BorrowedPalaceDecayEntry,
+} from "./ziweiStressHeatmapEngine";
