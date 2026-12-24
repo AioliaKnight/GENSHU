@@ -70,6 +70,10 @@ export const HERO_VARIANTS: HeroVariant[] = [
   { id: "christmas-yaoni-hearth", src: "/hero/genshu-hero-christmas-yaoni-hearth.svg", mood: "yang", layout: "top", tone: "light", season: "冬", festival: "聖誕節", label: "聖誕窯小猊壁爐" },
   { id: "christmas-shuhe-market", src: "/hero/genshu-hero-christmas-shuhe-market.svg", mood: "yin", layout: "top", tone: "dark", season: "冬", festival: "聖誕節", label: "聖誕樞小鶴市集" },
   { id: "christmas-rooftop", src: "/hero/genshu-hero-christmas-rooftop.svg", mood: "yin", layout: "top", tone: "dark", season: "冬", festival: "聖誕節", label: "聖誕三獸屋頂" },
+  { id: "xuanhu-starriver", src: "/hero/genshu-hero-xuanhu-starriver.svg", mood: "yin", layout: "top", tone: "dark", label: "玄小狐踏星河" },
+  { id: "yaoni-kiln", src: "/hero/genshu-hero-yaoni-kiln.svg", mood: "both", layout: "top", tone: "light", label: "窯小猊守窯" },
+  { id: "shuhe-dive", src: "/hero/genshu-hero-shuhe-dive.svg", mood: "yang", layout: "top", tone: "light", label: "樞小鶴穿雲" },
+  { id: "trio-study", src: "/hero/genshu-hero-trio-study.svg", mood: "yin", layout: "top", tone: "dark", label: "三獸書房夜讀" },
 ];
 
 /** 節氣暖句：節氣資訊在首頁只出現這一處，具體生活感，不報幕不倒數訓話。 */
