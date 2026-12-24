@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
-import { currentSolarTerm, resolveSeasonalGreeting } from "@/lib/seasonalGreetings";
+import { activeFestivalHeroName, currentSolarTerm, resolveSeasonalGreeting } from "@/lib/seasonalGreetings";
 
 /**
  * 首頁 HERO：三獸同框成熟進化立繪，不分靈獸切換。
@@ -66,6 +66,10 @@ export const HERO_VARIANTS: HeroVariant[] = [
   { id: "christmas-yaoni", src: "/hero/genshu-hero-christmas-yaoni.svg", mood: "yang", layout: "top", tone: "light", season: "冬", festival: "聖誕節", label: "聖誕窯小猊" },
   { id: "newyear-shuhe", src: "/hero/genshu-hero-newyear-shuhe.svg", mood: "yang", layout: "top", tone: "light", season: "冬", festival: "元旦", label: "元旦樞小鶴" },
   { id: "lunar-newyear-yaoni", src: "/hero/genshu-hero-lunar-newyear-yaoni.svg", mood: "yang", layout: "top", tone: "light", season: "春", festival: "農曆新年", label: "新年窯小猊守門" },
+  { id: "christmas-xuanhu-window", src: "/hero/genshu-hero-christmas-xuanhu-window.svg", mood: "both", layout: "top", tone: "light", season: "冬", festival: "聖誕節", label: "聖誕玄小狐窗邊" },
+  { id: "christmas-yaoni-hearth", src: "/hero/genshu-hero-christmas-yaoni-hearth.svg", mood: "yang", layout: "top", tone: "light", season: "冬", festival: "聖誕節", label: "聖誕窯小猊壁爐" },
+  { id: "christmas-shuhe-market", src: "/hero/genshu-hero-christmas-shuhe-market.svg", mood: "yin", layout: "top", tone: "dark", season: "冬", festival: "聖誕節", label: "聖誕樞小鶴市集" },
+  { id: "christmas-rooftop", src: "/hero/genshu-hero-christmas-rooftop.svg", mood: "yin", layout: "top", tone: "dark", season: "冬", festival: "聖誕節", label: "聖誕三獸屋頂" },
 ];
 
 /** 節氣暖句：節氣資訊在首頁只出現這一處，具體生活感，不報幕不倒數訓話。 */
@@ -136,9 +140,8 @@ function pickVariant(): HeroVariant {
   const ink = document.documentElement.classList.contains("theme-ink");
   const term = currentSolarTerm();
   const last = sessionStorage.getItem("genshu-hero-last");
-  const greet = resolveSeasonalGreeting(new Date());
-  const FEST_ALIAS: Record<string, string> = { 平安夜: "聖誕節", 跨年夜: "元旦", 除夕: "農曆新年" };
-  const festName = greet && greet.daysUntil === 0 ? (FEST_ALIAS[greet.entry.name] ?? greet.entry.name) : null;
+  // 節慶限定立繪只在節慶前後 3 天（含當天）出現，窗口內優先；平日池排除節慶圖。
+  const festName = activeFestivalHeroName();
   const fest = festName ? HERO_VARIANTS.filter((v) => v.festival === festName) : [];
   if (fest.length) {
     const fresh = fest.filter((v) => v.id !== last);
@@ -154,7 +157,7 @@ function pickVariant(): HeroVariant {
     sessionStorage.setItem("genshu-hero-last", v.id);
     return v;
   }
-  let pool = HERO_VARIANTS.filter((v) => v.mood === "both" || (ink ? v.mood === "yin" : v.mood === "yang"));
+  let pool = HERO_VARIANTS.filter((v) => !v.festival && (v.mood === "both" || (ink ? v.mood === "yin" : v.mood === "yang")));
   const fresh = pool.filter((v) => v.id !== last);
   if (fresh.length) pool = fresh;
   const v = pool[Math.floor(Math.random() * pool.length)];
