@@ -368,3 +368,46 @@ export function currentSolarTerm(input: Date = new Date()): SeasonalGreetingEntr
   const prev = lunar.getPrevJieQi(false);
   return SOLAR_TERM_GREETINGS.find((e) => e.name === toTraditionalDaoistText(prev.getName())) ?? null;
 }
+
+export interface SolarTermInterval {
+  current: SeasonalGreetingEntry;
+  /** 0 = 節氣當天，>0 = 節氣後第 N 天 */
+  daysSince: number;
+  next: SeasonalGreetingEntry | null;
+  nextDays: number | null;
+  /** 白話標籤：當天「冬至」，區間「冬至後第 2 天」——不把區間冒充當天 */
+  label: string;
+}
+
+/**
+ * 節氣區間（與節日問候分開算）：節日當天 resolveSeasonalGreeting 會回節日，
+ * 活盤印記若只靠它就失去下個節氣倒數，看起來像文案卡在上個節氣
+ * （2026-12-24 平安夜，Lee 指正「還在冬至」）。此函式永遠回區間與倒數。
+ */
+export function solarTermInterval(input: Date = new Date()): SolarTermInterval | null {
+  const now = taipeiToday(input);
+  const lunar = Solar.fromYmd(now.getFullYear(), now.getMonth() + 1, now.getDate()).getLunar();
+  // getPrevJieQi 在節氣當天回上一節氣，先判當天
+  const todayName = toTraditionalDaoistText(lunar.getJieQi() || "");
+  const todayEntry = SOLAR_TERM_GREETINGS.find((e) => e.name === todayName);
+  const prev = lunar.getPrevJieQi(false);
+  const prevSolar = prev.getSolar();
+  const prevDate = new Date(prevSolar.getYear(), prevSolar.getMonth() - 1, prevSolar.getDay());
+  const current = todayEntry ?? SOLAR_TERM_GREETINGS.find((e) => e.name === toTraditionalDaoistText(prev.getName()));
+  if (!current) return null;
+  const daysSince = todayEntry ? 0 : daysBetween(prevDate, now);
+  const nextBase = todayEntry
+    ? Solar.fromYmd(now.getFullYear(), now.getMonth() + 1, now.getDate() + 1).getLunar()
+    : lunar;
+  const nextJie = nextBase.getNextJieQi(false);
+  const nextSolar = nextJie.getSolar();
+  const nextDate = new Date(nextSolar.getYear(), nextSolar.getMonth() - 1, nextSolar.getDay());
+  const next = SOLAR_TERM_GREETINGS.find((e) => e.name === toTraditionalDaoistText(nextJie.getName())) ?? null;
+  return {
+    current,
+    daysSince,
+    next,
+    nextDays: next ? daysBetween(now, nextDate) : null,
+    label: daysSince === 0 ? current.name : `${current.name}後第 ${daysSince} 天`,
+  };
+}

@@ -2941,7 +2941,7 @@ export async function run(ctx) {
       } = await import("../../src/lib/mascot/companionAchievements.ts");
 
       assert.equal(Object.keys(MASCOT_HOLIDAY_BANK).length, 18, "Must define all 18 holiday occasion sets");
-      const { allSeasonalGreetingLines, resolveSeasonalGreeting, activeFestivalHeroName } = await import("../../src/lib/seasonalGreetings.ts");
+      const { allSeasonalGreetingLines, resolveSeasonalGreeting, activeFestivalHeroName, solarTermInterval } = await import("../../src/lib/seasonalGreetings.ts");
       // 節慶限定立繪窗口：前後 3 天含當天才出現（台北日期，UTC+8 換算以 T04:00Z=正午台北）
       assert.equal(activeFestivalHeroName(new Date("2026-12-22T04:00:00Z")), "聖誕節", "Christmas hero window opens 3 days before");
       assert.equal(activeFestivalHeroName(new Date("2026-12-24T04:00:00Z")), "聖誕節", "Christmas Eve inside hero window");
@@ -2963,6 +2963,12 @@ export async function run(ctx) {
         "Festival greeting alternates by year",
       );
       assert.equal(resolveActiveMascotOccasion({ now: new Date("2026-12-24T04:00:00Z") }).title, "平安夜");
+      // 節氣區間不被節日覆蓋：2026 冬至 12/22，平安夜是冬至後第 2 天、小寒（1/5）還有 12 天
+      const eve = solarTermInterval(new Date("2026-12-24T04:00:00Z"));
+      assert.equal(eve.label, "冬至後第 2 天", "Living term label advances past solstice day");
+      assert.equal(eve.next.name, "小寒"); assert.equal(eve.nextDays, 12);
+      assert.equal(solarTermInterval(new Date("2026-12-22T04:00:00Z")).label, "冬至", "Term day label is bare name");
+      assert.equal(solarTermInterval(new Date("2027-01-05T04:00:00Z")).label, "小寒", "Interval rolls to next term automatically");
       assert.equal(Object.keys(MASCOT_SCENARIO_BANK).length, 7, "Must define all 7 life scenario sets");
 
       // Solar Birthday priority over Christmas

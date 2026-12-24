@@ -14,7 +14,7 @@ import {
 import { calculateZiWeiMonthlyHoroscope } from "@/lib/engines/ziweiHoroscopeEngine";
 import { HERO_VARIANTS } from "@/components/home/GenshuHero";
 import { GenshuSeal } from "@/components/common/GenshuSeal";
-import { activeFestivalHeroName, currentSolarTerm, resolveSeasonalGreeting, taipeiToday } from "@/lib/seasonalGreetings";
+import { activeFestivalHeroName, solarTermInterval, taipeiToday } from "@/lib/seasonalGreetings";
 
 /**
  * 活盤沉浸串接（2026-12-24 Lee）：六屏一條捲動旅程。
@@ -170,8 +170,9 @@ export function LivingImmersiveJourney({
     return { monthlyIndex: slot?.palaceIndex ?? -1, dailyIndex: daily?.dailyPalaceIndex ?? -1 };
   }, [analysis, today.transitDayGanZhi]);
 
-  const seasonal = useMemo(() => resolveSeasonalGreeting(new Date()), []);
-  const term = useMemo(() => currentSolarTerm(), []);
+  // 節氣區間與節日分開算：平安夜等節日當天也不能讓印記卡在上個節氣沒倒數
+  const termInterval = useMemo(() => solarTermInterval(), []);
+  const term = termInterval?.current ?? null;
   const sel = days[selected] ?? today;
   const todayLine =
     today.mainRiverPct >= 58
@@ -249,7 +250,7 @@ export function LivingImmersiveJourney({
           <div className="absolute inset-x-0 bottom-0 space-y-2 px-5 pb-6 text-white">
             <p className="text-[11.5px] tracking-[0.22em] text-white/85">
               {today.dateLabel}（{today.weekdayLabel}）・{stateWord(today.mainRiverPct)}
-              {term ? `・${term.name}` : ""}
+              {termInterval ? `・${termInterval.label}` : ""}
             </p>
             <h2 className="font-serif-editorial text-[1.7rem] leading-snug sm:text-4xl">{todayLine}</h2>
             <p className="text-sm text-white/85">往下走，看這三十天的河。</p>
@@ -416,7 +417,7 @@ export function LivingImmersiveJourney({
           <div className="space-y-0.5">
             <p className="text-sm text-[var(--text-main)]">
               {term ? `${term.name}的印記` : "節氣印記"}
-              {seasonal?.nextName && seasonal.nextDays ? `・${seasonal.nextName}還有 ${seasonal.nextDays} 天` : ""}
+              {termInterval?.next && termInterval.nextDays ? `・${termInterval.next.name}還有 ${termInterval.nextDays} 天` : ""}
             </p>
             <p className="text-[11.5px] text-[var(--text-muted)]">節氣到了自然蓋章，缺席也不取消資格。三十天，成一本小冊子。</p>
           </div>
