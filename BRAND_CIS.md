@@ -1,4 +1,4 @@
-# GENSHU · 玄樞 — 品牌識別手冊（CIS 現行版 v12.293）
+# GENSHU · 玄樞 — 品牌識別手冊（CIS 現行版，版號以 docs/PROJECT_STATE.generated.md 為準）
 
 > 本手冊為現行唯一規範，與網站實作同步：`src/app/globals.css` token、
 > `src/lib/palette.ts`、`src/lib/brand.ts`。每條規範對應自動檢查或人工審查點。

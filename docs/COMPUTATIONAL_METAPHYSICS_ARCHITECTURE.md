@@ -224,7 +224,7 @@ $$A = \sqrt{\beta^2 + \gamma^2}, \qquad \phi = \text{atan2}(\gamma, \beta) \bmod
 
 ## 14. NS-CM v10.0 端側氣色神韻 × FACS 眼部疲勞 × 雙頻段 POS rPPG 架構（實驗階段）
 
-本節將古典面相「骨相 vs. 氣色神韻」轉譯為嚴格隔離的零上傳端側多模態引擎（`src/lib/engines/facialBioSignalEngine.ts`）：
+【已移除 v12.351】facialBioSignalEngine 已刪除（科學爭議與醫療法規風險），以下為歷史設計紀錄，不代表現行功能：
 
 1. **靜態骨相社會濾鏡（`PHYS-LENS-01`）**：以三停比例與臉部寬高比（fWHR）量化他人第一印象與溝通阻力，嚴格不作為性格或吉凶定論。
 2. **FACS 慢性負荷與 EAR / PERCLOS 眼部疲勞（`FACS-EAR-02`）**：追蹤 AU4 皺眉、AU6/AU12 杜興氏真偽笑掩飾差，以及眨眼閉合比 PERCLOS 與 EAR 變異數（內建強光環境防呆旗標）。

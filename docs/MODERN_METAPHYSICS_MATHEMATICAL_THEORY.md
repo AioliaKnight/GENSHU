@@ -1,7 +1,7 @@
 # 現代計算命理學：高維進化數學理論與演算法推導
 
 > **核心公理（Metaphysics-First Axiom）**：本理論體系以傳統東方命理學之陰陽消長、五行生剋制化、十神體用、四層用神與紫微十二宮飛星作為**主要潛在狀態空間（Primary Latent State Space）**；現代統計推論、心理計量與端側生理感測則作為**後天觀測算子（Observation Sensors）**與**可證偽驗證器（Falsifiable Validators）**。  
-> **文件版本**：`v2.2`（對應專案 `v12.49` / `package.json 12.1.39`）  
+> **文件版本**：`v2.2`（對應專案 `v12.49（歷史版號標示，現行版號見 PROJECT_STATE.generated.md）` / `package.json 12.1.39`）  
 > **關聯文件**：[全倉文件總索引 (`docs/README.md`)](./README.md) ｜ [演算法規格總覽 (`ALGORITHM_SPEC_ATLAS.md`)](./ALGORITHM_SPEC_ATLAS.md) ｜ [計算命理架構規格 (`COMPUTATIONAL_METAPHYSICS_ARCHITECTURE.md`)](./COMPUTATIONAL_METAPHYSICS_ARCHITECTURE.md) ｜ [系統架構白皮書 (`ARCHITECTURE.md`)](../ARCHITECTURE.md)
 
 ## 第一章 總體狀態空間與時空耦合動態場論（維度躍遷一）
@@ -374,7 +374,7 @@ $$
 | :--- | :--- | :--- | :--- |
 | 第一章 1.1–1.2 | 五行耦合場 $\mathbf{A}_{\text{eff}}$、十神承壓比 $\Psi_{\text{strain}}$、氣候差 $\Delta_{\text{climate}}$ | `living-chart/metaphysicalLivingCoreEngine.ts`、`baziEngine.ts` | 已上線 |
 | 第二章 2.1 | FNV-1a 事前封存指紋、Brier Skill Score、十脈 Softmax 權重 | `living-chart/forecastAuditLedger.ts`、`crossVerificationEngine.ts` | 已上線 |
-| 第二章 2.2 | 四層用神貝氏後驗、日主強弱修正、生時歸屬機率 | `living-chart/metaphysicalLivingCoreEngine.ts`、`living-chart/facialBioSignalEngine.ts` | 已上線 |
+| 第二章 2.2 | 四層用神貝氏後驗、日主強弱修正、生時歸屬機率 | `living-chart/metaphysicalLivingCoreEngine.ts`（facialBioSignalEngine 已於 v12.351 移除） | 已上線（facial 已移除） |
 | 第三章 3.1–3.3 | 雙盤五行互補 $\mathcal{C}(B\to A)$、跨盤宮位飛星張量、團隊拓撲 | `compatibilityEngine.ts`、`ziweiFlyingStarMasterEngine.ts` | 雙盤已上線／團隊規劃中 |
 | 第四章 4.1–4.2 | 結構因果主權分離 $\delta_U^*$、主動推論與 $\text{CVaR}_\alpha$ 控制 | `living-chart/activeInferenceCausalEngine.ts`、`living-chart/nsCmV8DecisionEngine.ts` | 已上線 |
 | 第五章 5.1–5.5 | 確定性盲審、Kuramoto 相變、超圖平衡、稀疏規則與 CRPS/KOH | `living-chart/metaphysicalV2Modules.ts`、`living-chart/nsCmV9FrontierEngine.ts`、`schoolConflictGraphEngine.ts` | 已上線（核心模擬） |

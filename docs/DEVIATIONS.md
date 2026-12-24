@@ -14,3 +14,11 @@
 | 2026-12-21 | `package.json` · `scripts/sync-docs.mjs` · `scripts/release-bump.mjs` | Why use `AUTO-SYNC` HTML markers in 4 core living docs instead of manually updating version numbers? | Single version SSOT in `package.json` + automated `npm run release` (`v12.254`). | Eliminates dual-track version drift (`12.1.x` vs `v12.2xx`) and stale KB/route counts across README, AI Developer Guide, Business Blueprint, and Roadmap while keeping hand-written prose untouched. |
 | 2026-12-21 | `CHANGELOG.md` · `docs/archive/CHANGELOG_ARCHIVE.md` | Why archive pre-`v12.230` release entries out of root `CHANGELOG.md`? | Split active recent changelog from historical archive (`v12.255`). | Root `CHANGELOG.md` had grown to 588 KB (>50% of all repo Markdown bytes), degrading AI context-window scans; archiving keeps 100% history intact while cutting active changelog size by >95%. |
 | 2026-12-22 | `src/lib/engines/{ichingStructure,nameDice,runes,tarot}Engine.ts` | Why Math.random in engines despite deterministic rule? | Ritual divination only (coin toss, shuffle, dice, id); chart calculation remains deterministic. | 占卜儀式本質隨機，排盤計算仍確定性；禁止擴散至排盤引擎。 |
+
+
+## 2026-12-24 補登
+- 同意畫面僅放活盤實驗室（v12.342），不全站。
+- 節慶限定立繪僅節慶前後 3 天窗口出現（v12.365），平日池排除。
+- 通知溫柔三種（晨間一句／節慶印記／記分核對），可全關、斷簽不催（v12.362）。
+- 主 App 首頁是今日書房不是活盤；活盤為 20 模組之一。
+- facial 引擎移除（v12.351），文件標已移除。

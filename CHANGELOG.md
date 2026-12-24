@@ -2,6 +2,10 @@
 
 > Active recent releases (`v12.230`–latest). Older historical releases are preserved in [`docs/archive/CHANGELOG_ARCHIVE.md`](./docs/archive/CHANGELOG_ARCHIVE.md).
 
+## [12.375.0] - 2026-12-24
+### Fixed
+- **文件漂移 P0/P1 補齊**：BUSINESS_BLUEPRINT 內文數字改真值（97 引擎／245 路由／3,415.7KB／52,833 行）、爬蟲政策改要引用不要訓練；BRAND_STORY 99→97；facial 三處標已移除（v12.351）；docs 索引補登 7 份；CIS 與 brand README 版號改引用 PROJECT_STATE 防漂移、立繪池擴充登記；LIVING_THEORY 補紫微流日／心情天氣／共振真事件／錢明標準備中；PITCH 與 BLUEPRINT「美術館」對外語轉譯；MODERN／ARCHITECTURE 歷史標示；DEVIATIONS 與 WORKFLOW 補登 12-24 決策。引擎未動。
+
 ## [12.374.0] - 2026-12-24
 ### Fixed
 - **文件組件檢視修正**：CHANGELOG 補記 12.355–12.373（下）；刪四個無引用孤兒組件（DestinyShareCardModal、WuxingRing、LivingOneRiverPrototype、AiChartExportCard，遠端殘留計數排除待手動刪）；aria-label「核心總覽策展分頁」去內部設計語言改「核心總覽分頁」。引擎未動。

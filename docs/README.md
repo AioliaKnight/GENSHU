@@ -79,3 +79,15 @@
 1. **禁止手寫動態數字**：所有現況版號、DB 數量與路由數一律走 `package.json` + `npm run release`（自動同步 `PROJECT_STATE.generated.md` 與 4 支 `AUTO-SYNC` 核心文件），並由 `scripts/tests/04-editorial-guards.mjs` 與 `npm run sync:audit` 強制把關。
 2. **歷史紀錄分層存放**：近期發版紀錄寫入 `CHANGELOG.md`，早期歷史集中於 `docs/archive/CHANGELOG_ARCHIVE.md`，避免 AI 代理被數千行舊日誌淹沒上下文。
 3. **修改受守衛文件前先跑驗證**：`BRAND_CIS.md` 與 `docs/COMPUTATIONAL_METAPHYSICS_ARCHITECTURE.md` 受自動化測試檢核關鍵專有名詞，任何修改後必須通過 `npm run verify`。
+
+### 補登文件（2026-12-24 文件審計補齊）
+
+| 文件 | 模式 | 職責 |
+| :--- | :---: | :--- |
+| [`docs/BRAND_ASSET_INDEX.md`](./BRAND_ASSET_INDEX.md) | `[LIVING]` | 品牌資產精簡索引 |
+| [`docs/BRAND_UIUX_COMPARISON_8cdedec.md`](./BRAND_UIUX_COMPARISON_8cdedec.md) | `[ARCHIVE]` | 歷史 UIUX 對照（8cdedec 基準） |
+| [`docs/DATABASE_ROADMAP.md`](./DATABASE_ROADMAP.md) | `[LIVING]` | 資料庫擴充路線 |
+| [`docs/LIVING_CHART_FREE_PRO_SPLIT.md`](./LIVING_CHART_FREE_PRO_SPLIT.md) | `[LIVING]` | 活盤免費／Pro 切分 |
+| [`docs/SEO_CRAWLER_POLICY_AND_SUBMISSION.md`](./SEO_CRAWLER_POLICY_AND_SUBMISSION.md) | `[LIVING]` | 爬蟲政策（要引用不要訓練）與提交 |
+| [`docs/TAROT_PRINT_SPEC.md`](./TAROT_PRINT_SPEC.md) | `[STABLE]` | 塔羅印刷規格 |
+| [`docs/WORKFLOW_AUDIT_RAG.md`](./WORKFLOW_AUDIT_RAG.md) | `[LIVING]` | 工作流減法與 RAG 檢索 |
