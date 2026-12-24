@@ -107,7 +107,7 @@
 ## 七、v11.2 雙軌閱讀視角：一般使用者「生活敘事」× 專業工作者「專業訊號」
 
 為同時滿足一般使用者對深度生活化故事的需求，以及專業命理師／諮詢師對高信噪比盤面訊號的檢索效率，新增跨頁同步的雙軌視角系統：
-- **共用切換元件（`src/components/common/ReadingLensToggle.tsx`）**：支援「生活敘事（`narrative`）」、「雙軌全覽（`both`）」與「專業訊號（`pro`）」三段切換，透過 `localStorage` 與跨元件事件即時同步 `/overview`、`/cross`、`/personal` 與 `SchoolConflictArbitrationChamber`。
+- **閱讀視角現況**：三段切換元件已於 v12.80 移除。總覽與交叉驗證改以頁內分頁與 `src/components/common/ProSignalTelemetryDeck.tsx` 並列白話敘事與專業核帳；`localStorage` 仍保留 `genshu_reading_lens_v1` 鍵供舊備份相容。
 - **一般使用者深度生活長信（`narrativeComposerEngine.ts`）**：新增 `everydayStory` 模組，以零生硬術語、強生活體感的雙段年度長信，將盤勢、內外拉扯與旺守月份自然轉譯為日常行動指引。
 - **專業工作者訊號核帳總表（`src/components/common/ProSignalTelemetryDeck.tsx`）**：集中呈現四柱調候得缺天干、紫微流年壓力與四化化忌、星盤和諧／張力相位比、奇門局數與玄空飛星旺煞方、人類圖定義與非我警訊、原局刑沖觸發、具名衝突規則代碼（`RULE: ...`）以及六大維度東西落差 `Δ` 與系統離散度 `σ` 核帳表。
 ---
@@ -120,4 +120,4 @@
    - 透過 `pickDistinctBySeed` 與順序索引輪轉（`idx % N`），確保同頁多張卡片（四幕敘事、雙人合盤三視角、人類圖橋接閘門、64 基因天命活化序列、八字十年大運、紫微十二流月）**鄰近卡片不撞句**，並全面禁絕「不是／並非／不在於……而是……」的機械對比句式。
 3. **白話敘事 × 典籍緣故雙軌並陳（v11.31–v11.35）**：
    - 在保持白話易讀的同時，每張核心分析卡皆附上可查證的原典依據：《滴天髓》《窮通寶鑑》《三命通會》《淵海子平》《子平真詮》《紫微斗數全書》《周易》卦辭與大象傳、《托勒密四書 Tetrabiblos》、《Rave I'Ching》、《人類圖全書》、《Gene Keys》與《Brihat Parashara Hora Shastra（BPHS）》。
-   - 典籍資料庫即時統計以 `src/lib/data/kbManifest.generated.ts` 為單一權威來源（目前為 65 座，包含 `src/lib/data/humanDesignCompositeDB.ts`）。
+   - 典籍資料庫即時統計以 `src/lib/data/kbManifest.generated.ts` 為單一權威來源（現行 **108** 座，含 `src/lib/data/humanDesignCompositeDB.ts`）。分類見 [`docs/LEXICON_TAXONOMY_108.md`](./LEXICON_TAXONOMY_108.md)。

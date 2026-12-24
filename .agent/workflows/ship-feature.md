@@ -13,7 +13,7 @@ description: End-to-end feature delivery workflow for GENSHU · 玄樞 (UI, API,
    - Keep pure logic in `src/lib/engines/` (zero DOM/Next.js imports).
    - Lazy-load heavy panels/modals via `next/dynamic(..., { ssr: false })` wrapped in `PanelErrorBoundary`.
    - Use CIS v7.5 semantic tokens (`surface-card`, `reading-well`, `tone-brand`, `tone-gold`, `btn-imperial`, `btn-tactile`) and `>= 11.5px` typography floor.
-   - Enforce `min-h-[44px]` primary touch targets, `dvh` viewport units, `text-base` search inputs (anti-iOS zoom), and zero `overflow-x-auto` studio feature menus.
+   - Enforce touch targets **`>= 40px`（緊湊網格例外 `>= 38px`）**, `dvh` viewport units, `text-base` search inputs (anti-iOS zoom), and zero `overflow-x-auto` studio feature menus.
 3. **Editorial & Brand Check**:
    - Use `GENSHU · 玄樞` for flagship/Eastern domains and pure Latin `GENSHU` for Tarot/Western domains.
    - Zero pictorial emojis, zero internal version badges (`v12.xx`), zero `不是……而是……` / `並非……而是……` template loops.

@@ -10,7 +10,7 @@
 | `mingli-unified` | [`skills/mingli-unified/SKILL.md`](../skills/mingli-unified/SKILL.md) | 10-System Core & MCP | Working on cross-system readings, Tarot 4-layer rules, `/api/analyze`, or `/api/mcp` |
 | `metaphysics-algorithms` | [`skills/metaphysics-algorithms/SKILL.md`](../skills/metaphysics-algorithms/SKILL.md) | Algorithm Engineering | Modifying or adding deterministic engines in `src/lib/engines/` or DBs in `src/lib/data/` |
 | `cis-editorial-design` | [`skills/cis-editorial-design/SKILL.md`](../skills/cis-editorial-design/SKILL.md) | CIS v7.5 & Editorial | Designing UI, Tri-Ground LOGO/VI, typography, Yang/Yin themes, copywriting, or modals |
-| `mobile-ux-and-a11y` | [`skills/mobile-ux-and-a11y/SKILL.md`](../skills/mobile-ux-and-a11y/SKILL.md) | Mobile UX & WCAG 2.2 | Refactoring mobile layouts, tablists, drawers, touch targets (`>= 44px`), or keyboard nav |
+| `mobile-ux-and-a11y` | [`skills/mobile-ux-and-a11y/SKILL.md`](../skills/mobile-ux-and-a11y/SKILL.md) | Mobile UX & WCAG 2.2 | Refactoring mobile layouts, tablists, drawers, touch targets (`>= 40px`, compact grid `>= 38px`), or keyboard nav |
 | `react-nextjs-perf` | [`skills/react-nextjs-perf/SKILL.md`](../skills/react-nextjs-perf/SKILL.md) | Next.js 16 / React 19 | Optimizing bundles, `next/dynamic`, `LazyMotion`, `startTransition`, or API routes |
 | `svg-craft` | [`skills/svg-craft/SKILL.md`](../skills/svg-craft/SKILL.md) | Organic SVG & Glyphs | Creating or editing brand marks, runes, Bindrunes, compasses, or sacred geometry |
 | `playwright-e2e-and-tdd` | [`skills/playwright-e2e-and-tdd/SKILL.md`](../skills/playwright-e2e-and-tdd/SKILL.md) | Debugging, TDD & E2E | Debugging CI failures, writing guard tests (`scripts/tests/01–05`), or running Playwright |

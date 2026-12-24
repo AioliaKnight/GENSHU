@@ -21,7 +21,7 @@ description: Pre-release security, local-first privacy, CIS v7.5 visual & Tri-Gr
    - Zero `不是……而是……` / `並非……而是……` loops in core narrative files (Test #70).
 3. **Mobile-First & Ethical Paywall Audit**:
    - Zero `overflow-x-auto` on studio `role="tablist"` / feature menus (Test #70).
-   - Zero `100vh` (use `dvh`), `>= 44px` primary CTA touch targets, and ethical `PaywallGate` / `PricingModal` (zero fake countdowns or dark patterns).
+   - Zero `100vh` (use `dvh`), primary CTA touch targets **`>= 40px`（緊湊網格例外 `>= 38px`）**, and ethical `PaywallGate` / `PricingModal` (zero fake countdowns or dark patterns).
 4. **Execute Full Verification Ladder**:
    - `npm run tarot:audit`
    - `npm run kb:audit`

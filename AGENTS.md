@@ -7,7 +7,7 @@ This file is the vendor-neutral canonical agent contract for Muse, Gemini, Curso
 ## 3-Step Onboarding
 
 1. **L0 Live Snapshot**: Read [`docs/PROJECT_STATE.generated.md`](./docs/PROJECT_STATE.generated.md) and [`docs/CODEBASE_MAP.generated.md`](./docs/CODEBASE_MAP.generated.md). Never guess counts. Never edit the 15 compatibility shims or `>1500L` files listed in the map without a filter script (`skills/context-mode-hygiene/SKILL.md`: no raw dumps >16 KB).
-2. **L1 Hard Invariants**: Read this file, then route the task via [`docs/AGENT_ROUTING.md`](./docs/AGENT_ROUTING.md). Nested contracts: [`src/lib/data/AGENTS.md`](./src/lib/data/AGENTS.md), [`src/lib/engines/AGENTS.md`](./src/lib/engines/AGENTS.md), [`src/components/AGENTS.md`](./src/components/AGENTS.md), [`src/app/api/AGENTS.md`](./src/app/api/AGENTS.md), [`src/features/tarot/AGENTS.md`](./src/features/tarot/AGENTS.md). Vendor-neutral start: this file (Muse / Codex / general agents). Thin pointers: [`GEMINI.md`](./GEMINI.md) (Gemini), [`.cursor/rules/genshu-core.mdc`](./.cursor/rules/genshu-core.mdc) (Cursor).
+2. **L1 Hard Invariants**: Read this file, then route the task via [`docs/AGENT_ROUTING.md`](./docs/AGENT_ROUTING.md). Nested contracts: [`src/lib/data/AGENTS.md`](./src/lib/data/AGENTS.md), [`src/lib/utils/AGENTS.md`](./src/lib/utils/AGENTS.md), [`src/lib/engines/AGENTS.md`](./src/lib/engines/AGENTS.md), [`src/lib/renderers/AGENTS.md`](./src/lib/renderers/AGENTS.md), [`src/components/AGENTS.md`](./src/components/AGENTS.md), [`src/app/api/AGENTS.md`](./src/app/api/AGENTS.md), [`src/features/tarot/AGENTS.md`](./src/features/tarot/AGENTS.md). Vendor-neutral start: this file (Muse / Codex / general agents). Thin pointers: [`GEMINI.md`](./GEMINI.md) (Gemini), [`.cursor/rules/genshu-core.mdc`](./.cursor/rules/genshu-core.mdc) (Cursor).
 3. **L2 Scoped Spec + Skill**: Load only the matching Skill Bundle from [`.agent/CATALOG.md`](./.agent/CATALOG.md) and one domain spec from [`docs/README.md`](./docs/README.md). Retrieve first: `npm run rag -- "<keywords>"`. No hit = unrecorded; never fabricate from memory.
 
 ## Always / Ask First / Never
@@ -35,7 +35,7 @@ This file is the vendor-neutral canonical agent contract for Muse, Gemini, Curso
 | Visual / route / navigation | `npm run gate` (`verify` + `build` + `test:e2e`) and Yang/Yin screenshots |
 | Versioned release | `npm run release` only bumps version + `docs:sync`; push every generated file (`package.json`, `src/lib/seoRoutes.ts`, `docs/PROJECT_STATE.generated.md`, `kbManifest.generated.ts`, every AUTO-SYNC doc). Audits live solely in verify. |
 
-`npm run verify` = `kb:audit` -> `tarot:audit` -> `sync:audit` -> `design:audit` -> `test:engines` (5 suites, 32 tests) -> `tsc --noEmit`.
+`npm run verify` = `kb:audit` -> `tarot:audit` -> `sync:audit` -> `design:audit` -> `test:engines` (5 suites, 36 tests) -> `tsc --noEmit`.
 
 `npm run verify:fast` runs the same audits + `tsc --noEmit` and skips `test:engines`.
 

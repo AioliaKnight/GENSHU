@@ -10,7 +10,7 @@ Lee 指示：自動檢查思考進化，刪除重複但沒有意義的工作流�
 | tarot:audit | 0.3s | 題庫/牌庫完整性 | 保留，平行 |
 | sync:audit | 0.4s | 文件計數漂移、seoRoutes 漏推（CI 連紅真根因） | 保留一次；刪 release 內重複執行 |
 | design:audit | 0.9s | token 漂移 | 保留，平行 |
-| test:engines | 35.4s | 引擎回歸（32 項） | 保留；文件/文案批不跑 |
+| test:engines | 35.4s | 引擎回歸（36 項） | 保留；文件/文案批不跑 |
 | typecheck | 7.8s | 型別錯誤 | 保留，與 engines 平行 |
 | build | 約 1–2 分 | 路由/SSG 錯誤 | 視覺/路由批才跑 |
 | test:e2e | 約 1 分 | hydration #418、溢出、console 錯誤 | 視覺/路由批才跑 |

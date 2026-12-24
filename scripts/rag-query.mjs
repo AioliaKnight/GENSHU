@@ -3,7 +3,7 @@
  * GENSHU RAG retrieval layer (`npm run rag -- "關鍵詞"`)
  * 先檢索再動手: BM25-ish ranking over project docs/evidence.
  * Corpus: AGENTS.md, GEMINI.md, BRAND_CIS.md, CONTRIBUTING.md, ARCHITECTURE.md,
- * CHANGELOG.md, docs/*.md, .agent/**, skills SKILL.md
+ * CHANGELOG.md, docs/*.md, nested src AGENTS.md contracts, .agent/**, skills SKILL.md
  * Output: top snippets with file:line so claims trace to source.
  */
 import fs from "node:fs";
@@ -21,6 +21,7 @@ const walk = (dir, pred) => { const abs = path.join(ROOT, dir); if (!fs.existsSy
 walk("docs", (f) => f.endsWith(".md") && !f.includes("/archive/"));
 walk(".agent", (f) => f.endsWith(".md"));
 walk("skills", (f) => f.endsWith("SKILL.md"));
+walk("src", (f) => f.endsWith("/AGENTS.md") || f.endsWith("AGENTS.md"));
 // tokenize: latin words + CJK bigrams
 const tokens = (s) => { const t = [];
   for (const m of s.toLowerCase().matchAll(/[a-z0-9_.-]{2,}/g)) t.push(m[0]);
