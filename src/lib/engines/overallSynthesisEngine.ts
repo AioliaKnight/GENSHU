@@ -33,6 +33,7 @@ import {
   computeTransitNatalCollisions,
 } from "./baziInteractionsEngine";
 import { analyzeZiWeiFlyingStarMaster } from "./ziweiFlyingStarMasterEngine";
+import { buildCrossVerificationProvenance } from "./crossVerificationProvenance";
 import { computeDayMasterDampingProfile } from "./baziMultiYearEventEngine";
 import { buildRealLifeCalibrationReport } from "./baziRealLifeCalibrationEngine";
 import { composeTemporalLayerSynthesis } from "../data/temporalLayerNarrativeDB";
@@ -1455,5 +1456,19 @@ export function buildMasterSynthesis(params: {
     plainLanguageDigest,
     realLifeCalibration,
     plainTextBrief: enrichedPlainTextBrief.replace(/。。+/g, "。"),
+    ...buildCrossVerificationProvenance({
+      bazi,
+      qimen,
+      western: {
+        sunSign: natalChart.sunSign,
+        sunElement: "",
+        ascendantApprox: natalChart.ascendantSign,
+        modality: "",
+        keyTrait: "",
+        transitNote: "",
+      },
+      vedicNakshatra,
+      overallResonanceScore,
+    }),
   };
 }

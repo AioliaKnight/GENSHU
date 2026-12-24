@@ -23,6 +23,8 @@ export interface BirthInput {
   baziSect?: 1 | 2; // 1 = 子初換日 (23:00 換日柱，預設), 2 = 晚子時日柱不換 (00:00 換日柱)
   /** Birth time convention aligned with BaziQA v2.3.0: true_solar (default), stated (DST-adjusted local standard), or clock (raw civil) */
   timeConvention?: BirthTimeConvention;
+  /** 紫微生年四化流派：預設中州／三合「壬梁紫左武」；全書古典派為「壬梁紫府武」。 */
+  siHuaSchool?: "zhongzhou" | "quanshu";
 }
 
 export interface TrueSolarTimeResult {

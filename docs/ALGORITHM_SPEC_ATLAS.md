@@ -58,6 +58,8 @@ BirthInput (raw)
   3. **LiChun-Anchored Zodiac**: `bazi.zodiac` MUST derive from the LiChun-anchored `yearZhi` Traditional map (`子→鼠 ... 亥→豬`), NEVER `lunar.getYearShengXiao()`.
   4. **Traditional Chinese Before Scoring**: All `lunar-typescript` strings (`getMonthInChinese`, `getDayYi`, `getDayJi`, `getZhiXing`, `getPengZu*`, `getXiu`, `getDayPosition*`) MUST pass through `toTraditionalDaoistText()` before scoring or returning.
   5. **Unknown-Time Isolation**: When `unknownTime: true`, hour pillar is masked and hour-dependent ShenSha/interactions are isolated cleanly (Tests #10, #81).
+  8. **Month Commander uses previous Jie (`getPrevJie(false)`)**: On a Jie day before the exact minute, `daysAfterJie` must not clamp to 1 against the upcoming Jie.
+  9. **Four-state pattern (`patternState`)**: 正格／假從／真從／專旺（曲直、炎上、稼穡、從革、潤下）, with clash-root decay weighted by pillar distance. Day-master strong threshold is `>= 50` across BaZi and cross-verification.
   6. **Zero-Drift K-Line AR(1) Equilibrium (v11.5)**: 45-year Fortune K-Line recurrence carries zero constant upward bias; adjustments derive strictly from DaYun favorability (with proper post-8th-DaYun & pre-DaYun bounds), 六沖/六合 branch interactions, and 歲運並臨 volatility.
   7. **3-Level DaYun → LiuNian → LiuYue Drill-Down & 5-Step YongShen Arbitration (v11.85)** (`src/lib/engines/baziLuckDrilldownEngine.ts`): Deterministically expands each 10-year DaYun into 10 LiuNian (with real-time 歲運並臨, 伏吟, 天克地沖/反吟, 沖月令提綱, and 夫妻宮感應 alerts) and 12 solar-term LiuYue via Five-Tiger Method (五虎遁月法), provides rule-ID traceable `R-01`–`R-05` YongShen arbitration + WuXing lifestyle myth-busting, and exports a zero-hallucination Markdown chart bundle for external LLMs.
 - **Guard Tests**: Tests #2, #10, #11, #17, #26, #43, #44, #72, #81, #82.
@@ -67,7 +69,7 @@ BirthInput (raw)
 - **Core Rules**:
   - Powered by `iztro` astrolabe core + 36 classical verses (`ziweiClassicsCanonDB.ts`) + 48 Northern-School Flying-Star SiHua canons (`ziweiSiHuaFeiXingDB.ts`) + 70 contextual domain-star readings + 24 dual-star combos (`ziweiSynthesisDB.ts`, `ziweiSixDomainsDB.ts`).
   - **Classical Small Limit (小限)**: Strictly follows 《紫微斗數全書》 SanHe opposite start (`寅午戌起辰、申子辰起戌、巳酉丑起未、亥卯未起丑`), stepping by nominal age (`虛歲`, male clockwise / female counter-clockwise). Never approximate with `(mingIdx + year) % 12`.
-  - **Active conventions (disclosure only; do not silently change)**: Leap month uses `fixLeap: true`（十五日含以前作本月、十六日起作次月；《全書》並列為閏月整月作次月）。晚子時 23:00–23:59 進日作次日早子安星，與八字 Sect 1 子初換日對齊。壬干四化現行「壬梁紫左武」（左輔化科）；《全書》並列「壬梁紫府武」（天府化科）。詳見 `src/lib/conventions.ts`。
+  - **Active conventions (disclosure only; do not silently change)**: Leap month uses `fixLeap: true`（十五日含以前作本月、十六日起作次月；《全書》並列為閏月整月作次月）。晚子時 23:00–23:59 進日作次日早子安星，與八字 Sect 1 子初換日對齊。壬干四化預設「壬梁紫左武」（左輔化科）；可選 `siHuaSchool=quanshu` 改用《全書》「壬梁紫府武」（天府化科），以盤後映射完成、不改 iztro 全域設定。詳見 `src/lib/conventions.ts`。
   - **Triple-Level SiHua Pressure & Alerts (v11.5)**: Detects all three cross-level double-Ji collisions (`本命忌 × 大限忌`, `大限忌 × 流年忌`, and `本命忌 × 流年忌` same-star resonance) alongside normalized 4-palace Flying-Star Self-Mutagen (`自化忌/自化祿`).
   - **12-Month Horoscope**: Combines palace domain context (`palaceAndTransitNarrativeDB.ts`), resident major stars, monthly SiHua activation (化祿/化忌), and flow stars (流祿/流羊/流陀/流馬).
 - **Guard Tests**: Tests #3, #11, #15, #71.
@@ -78,7 +80,7 @@ BirthInput (raw)
   - Real NASA VSOP87 planetary ephemeris via `astronomy-engine` (10+ bodies, exact aspects, live retrograde radar for 8 planets + Mercury retrograde status).
   - Essential Dignities (Domicile/Exaltation/Triplicity/Term/Face/Detriment/Fall), Sect (Day/Night chart), Hellenistic Lots & Annual Profections, **NASA VSOP87 Newton-Secant Solar Return (`calculateSolarReturn`, `< 0.001°` precision)**, 36 Decans, 15 Behenian Fixed Stars.
   - **Domain-Accurate Synthesis (`astroLotsAndHousesDB.ts`, `natalChartEngine.ts`, `astroDeepAnalysisEngine.ts`, `astroPatternsEngine.ts`)**: Every planet renders specific Planet × Sign × Element × House prose (`describePlanetPlacement`), every aspect renders planet-pair-specific interpretation (`describeAspectPair`), `careerAndWealth` uses Midheaven career track + weak-dignity workplace risk (zero romantic Venus bleed-over), `coreIdentity` checks real Sun/Moon/ASC elemental alignment, `timingGuidance` inspects the active Firdaria major lord's natal dignity & house, and `detectChartAspectPatterns` normalizes planet glyphs (`☉☽☿♀♂♃♄♅♆♇☊℞`) before matching Grand Trine/Kite/T-Square/Grand Cross/Yod.
-  - Vedic Sidereal Lahiri Ayanamsa: 27 Nakshatras, Panchangam (30 Tithi / 27 Yoga), D9 Navamsha, Sade Sati, Vimshottari Mahadasha/Antardasha, Classical Yogas, and 36-point Ashtakoota Guna Milan.
+  - Vedic Sidereal Lahiri Ayanamsa: Julian-century Lahiri (optional nutation) computed separately for birth epoch and target transit epoch. Sade Sati subtracts target-year ayanamsa. Vimshottari uses fractional age from birth month/day. 27 Nakshatras, Panchangam (30 Tithi / 27 Yoga), D9 Navamsha, Classical Yogas, and 36-point Ashtakoota Guna Milan.
 - **Guard Tests**: Tests #4, #13, #17, #18, #20, #22, #70, #83.
 
 ### 2.5 人類圖與基因天命（Human Design & Gene Keys）
@@ -92,7 +94,8 @@ BirthInput (raw)
 ### 2.6 奇門遁甲・大六壬・玄空風水・深度黃曆
 - **Files**: `src/lib/engines/qimenLiveEngine.ts`, `src/lib/engines/fengShuiAndCyclesEngine.ts`, `src/lib/engines/xuankongAndBazhaiEngine.ts`, `src/lib/engines/yangzhaiGuaEngine.ts`, `src/lib/engines/almanacDeepEngine.ts`
 - **Core Rules**:
-  - **Qimen ChaiBu Rotating Plate**: Solar-term JieQi boundary, Yang/Yin Dun Ju number, TianQin carried stem (`寄宮`), JiXing/MenPo/JiuDun/81 Stem Patterns (`qimen81PatternsDB.ts`), Host-Guest & YongShen inquiry navigation + DaLiuRen 12 Generals / 9 Methods.
+  - **Qimen ChaiBu Rotating Plate**: Solar-term JieQi boundary, Yang/Yin Dun Ju number, TianQin carried stem (`寄宮`), JiXing/MenPo/JiuDun/81 Stem Patterns (`qimen81PatternsDB.ts`), Host-Guest & YongShen inquiry navigation. Optional `method` (`chaibu`/`zhirun`/`maoshan`, default `chaibu`) and `jiGong` (`kun2`/`yinyang`, default `kun2`); additive `darkStems`. Late-Zi uses Sect 1; civil time is always `Asia/Taipei`.
+  - **DaLiuRen classical engine (`daliurenEngine.ts`)**: Exact solar-longitude 中氣 monthly general, 十干寄宮, four classes, full nine-zongmen three transmissions, day/night GuiRen. `daliurenCanonDB.ts` remains data/types only.
   - **Xuan Kong & BaZhai**: Period-9 (下元九運 2024–2043) 24-Mountain Natal House Chart (9 Palaces × 3 Stars: Mountain/Water/Base), 45 Dual-Star Canons, Monthly Flying Stars, BaZhai MingGua, and Yijing Yangzhai 64-Gua.
   - **Deep Almanac (`almanacDeepEngine.ts`)**: Full earthly-branch Punishment (相刑: 無恩/恃勢/無禮/自刑), Six Harmony (六合), Three Harmony (三合), Six Clash (六沖), 28 Mansions (二十八宿), and Joy/Wealth God directions — all wrapped in `toTraditionalDaoistText()` before scoring.
 - **Guard Tests**: Tests #12, #14, #22, #69, #73, #75.
@@ -101,7 +104,7 @@ BirthInput (raw)
 - **Files**: `src/lib/engines/ichingStructureEngine.ts`, `src/lib/engines/liuyaoEngine.ts`, `src/lib/engines/meihuaEngine.ts`, `src/lib/engines/meihuaTiYongEngine.ts`, `src/lib/engines/heluoLishuEngine.ts`
 - **Core Rules**:
   - Complete 64 Hexagrams (`iching64Hexagrams.ts`) + 384 YaoCi & 384 XiaoXiang (`iching384YaoCiDB.ts`) + Ten Wings (`ichingTenWingsDB.ts`), 4-View transforms (本/變/互/錯/綜), Zhu Xi 0–6 moving-line focus rules.
-  - Jingfang Eight Palaces NaJia LiuYao (Six Relatives, Six Gods, World/Response, 30-day YingQi timing predictor).
+  - Jingfang Eight Palaces NaJia LiuYao (Six Relatives, Six Gods, World/Response, 30-day YingQi timing predictor). Late-Zi Sect 1 + `Asia/Taipei`. Additive 《增刪卜易》 fields: `sanHeJu`, `fourSpirits`, `fuShenEmergence`.
   - Heluo Lishu Xiantian/Houtian Hexagram & 12-Step Dayun/LiuNian GuaQi synthesis.
 - **Guard Tests**: Tests #9, #13, #42, #63, #64, #68, #73.
 

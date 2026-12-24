@@ -6,6 +6,7 @@ import {
 } from "../data/vernacularNarrativeDB";
 import { analyzeWuXingTongGuan } from "../data/wuxingDeepDB";
 import { findZiWeiPalace } from "../data/ziweiSynthesisDB";
+import { buildCrossVerificationProvenance } from "./crossVerificationProvenance";
 import type {
   BaziResult,
   BirthRuneProfile,
@@ -1537,7 +1538,7 @@ export function buildCrossVerification(
       userName: extras?.userName || "你",
       targetYear,
       dayMasterStem: bazi.dayMaster.gan,
-      isStrong: bazi.dayMaster.strengthScore >= 52,
+      isStrong: bazi.dayMaster.strengthScore >= 50,
       primaryXi: bazi.dayMaster.xiYong[0] || "木",
       watchElement: (["木", "火", "土", "金", "水"] as const).slice().sort((a, b) => (bazi.elements[b]?.weight || 0) - (bazi.elements[a]?.weight || 0))[0] || "火",
       ziweiMingStar: (findZiWeiPalace(ziwei.palaces, "命宮")?.majorStars || []).map((s) => s.name).join("・") || "空宮借對宮",
@@ -1563,5 +1564,12 @@ export function buildCrossVerification(
     }),
     eastWestEpistemology,
     dimensions,
+    ...buildCrossVerificationProvenance({
+      bazi,
+      qimen,
+      western,
+      vedicNakshatra,
+      overallResonanceScore,
+    }),
   };
 }

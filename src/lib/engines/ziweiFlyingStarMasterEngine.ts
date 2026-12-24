@@ -1,5 +1,8 @@
 import type { ZiWeiPalaceView, ZiWeiResult } from "@/lib/types";
-import { ZIWEI_SIHUA_ZHONGZHOU as TEN_STEM_SIHUA } from "@/lib/engines/classicalConstants";
+import {
+  ZIWEI_SIHUA_QUANSHU,
+  ZIWEI_SIHUA_ZHONGZHOU,
+} from "@/lib/engines/classicalConstants";
 import { STEMS } from "@/lib/utils/ganZhiCore";
 
 export type ZiWeiMutagenKey = "祿" | "權" | "科" | "忌";
@@ -272,6 +275,7 @@ function findStarPalaceIndex(palaces: ZiWeiPalaceView[], starName: string): numb
  * - 3-Layer Natal × Decadal × Annual SiHua Overlay Matrix (本命 × 大限 × 流年疊宮四化)
  */
 export function analyzeZiWeiFlyingStarMaster(ziwei: ZiWeiResult): ZiWeiFlyingStarMasterReport {
+  const TEN_STEM_SIHUA = ziwei.siHuaSchool === "quanshu" ? ZIWEI_SIHUA_QUANSHU : ZIWEI_SIHUA_ZHONGZHOU;
   const palaces = ziwei.palaces || [];
   if (palaces.length !== 12) {
     return {

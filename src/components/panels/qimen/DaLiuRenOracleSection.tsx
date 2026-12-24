@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import { Compass, RefreshCw, ScrollText, ShieldAlert, Sparkles } from "lucide-react";
-import { castDaLiuRenOracle } from "@/lib/data/daliurenCanonDB";
+import { castDaLiuRenOracle } from "@/lib/engines/daliurenEngine";
 
 const PRESET_QUESTIONS = [
   "近期事業推進與轉折決策",

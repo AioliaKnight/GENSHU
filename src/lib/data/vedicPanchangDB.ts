@@ -176,6 +176,7 @@ export function computeVedicPanchangAndD9(params: {
   tropicalMoonDeg: number;
   ayanamsa: number;
   transitTropicalSaturnDeg?: number;
+  transitAyanamsa?: number;
 }): {
   tithi: VedicTithiCanon;
   yoga: VedicYogaCanon;
@@ -205,7 +206,7 @@ export function computeVedicPanchangAndD9(params: {
   // 4. Sade Sati (Live Sidereal Saturn Rashi relative to Natal Sidereal Moon Rashi)
   let phase: VedicSadeSatiCanon["phase"] = "clear";
   if (typeof params.transitTropicalSaturnDeg === "number") {
-    const siderealSaturn = norm(params.transitTropicalSaturnDeg - params.ayanamsa);
+    const siderealSaturn = norm(params.transitTropicalSaturnDeg - (params.transitAyanamsa ?? params.ayanamsa));
     const moonRashi = Math.floor(siderealMoon / 30);
     const saturnRashi = Math.floor(siderealSaturn / 30);
     const rel = (saturnRashi - moonRashi + 12) % 12;

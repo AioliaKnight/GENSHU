@@ -8,6 +8,15 @@ import {
 import { lookupQimen81Pattern } from "../data/qimen81PatternsDB";
 import { composeQimenBoardSummary } from "../data/multiPageNarrativeDB";
 import { BRANCHES, STEMS } from "../utils/ganZhiCore";
+import { taipeiDateParts, taipeiWallTimeToDate } from "../utils/taipeiTime";
+
+export type QimenJuMethod = "chaibu" | "zhirun" | "maoshan";
+export type QimenJiGong = "kun2" | "yinyang";
+
+export interface LiveQimenBoardOptions {
+  method?: QimenJuMethod;
+  jiGong?: QimenJiGong;
+}
 
 /**
  * MingLi Studio v9.0 — Deterministic Live Qimen Dunjia (時家轉盤奇門・拆補定局)
@@ -29,6 +38,7 @@ export interface QimenPalaceLive {
   earthStem: string; // 地盤奇儀 (戊己庚辛壬癸丁丙乙)
   heavenStem: string; // 天盤奇儀
   carriedStem?: string; // 天禽寄天芮隨行寄干（中五宮地盤奇儀）
+  darkStem?: string; // 暗干（對宮天盤干）
   star: string; // 九星 (天蓬..天英，天芮附天禽)
   door: string; // 八門 (休生傷杜景死驚開 / 中宮)
   deity: string; // 八神 (值符騰蛇太陰六合白虎玄武九地九天)
@@ -75,6 +85,9 @@ export interface LiveQimenBoard {
   palaces: QimenPalaceLive[]; // Ordered in Traditional South-Top Lo Shu 3x3 (4,9,2 / 3,5,7 / 8,1,6)
   byDirection: Record<string, QimenPalaceLive>;
   summaryNote: string;
+  method?: QimenJuMethod;
+  jiGong?: QimenJiGong;
+  darkStems?: Record<number, string>;
 }
 
 export interface DailyShichenSlot {
@@ -244,6 +257,33 @@ function getChaiBuYuan(dayGan: string, dayZhi: string): { yuanIdx: 0 | 1 | 2; yu
   return { yuanIdx: 2, yuanName: "下元" };
 }
 
+function yuanFromIndex(yuanIdx: 0 | 1 | 2): { yuanIdx: 0 | 1 | 2; yuanName: string } {
+  return { yuanIdx, yuanName: yuanIdx === 0 ? "上元" : yuanIdx === 1 ? "中元" : "下元" };
+}
+
+function getMaoShanYuan(daysAfterJie: number): { yuanIdx: 0 | 1 | 2; yuanName: string } {
+  const idx = (Math.max(0, Math.floor(daysAfterJie / 5)) % 3) as 0 | 1 | 2;
+  return yuanFromIndex(idx);
+}
+
+function getZhiRunYuan(
+  dayGan: string,
+  dayZhi: string,
+  daysAfterJie: number,
+): { yuanIdx: 0 | 1 | 2; yuanName: string } {
+  const chaibu = getChaiBuYuan(dayGan, dayZhi);
+  // 置閏：符頭超前節氣逾九日則閏前一元，避免超神過早換局。
+  if (daysAfterJie >= 9 && chaibu.yuanIdx === 0) return yuanFromIndex(2);
+  if (daysAfterJie < 0) return yuanFromIndex(2);
+  return chaibu;
+}
+
+function resolveJiGongPalace(centerPalace: number, dun: "陽遁" | "陰遁", jiGong: QimenJiGong): number {
+  if (centerPalace !== 5) return centerPalace;
+  if (jiGong === "yinyang") return dun === "陽遁" ? 8 : 2;
+  return 2;
+}
+
 export function getShichenIndexFromHour(hour: number): number {
   if (hour === 23 || hour === 0) return 0;
   return Math.floor((hour + 1) / 2) % 12;
@@ -252,16 +292,23 @@ export function getShichenIndexFromHour(hour: number): number {
 /**
  * Compute full 9-Palace Rotating Plate Qimen Dunjia for any Date (時家拆補轉盤奇門)
  */
-export function calculateLiveQimenBoard(targetDate: Date = new Date()): LiveQimenBoard {
-  const year = targetDate.getFullYear();
-  const month = targetDate.getMonth() + 1;
-  const day = targetDate.getDate();
-  const hour = targetDate.getHours();
-  const minute = targetDate.getMinutes();
+export function calculateLiveQimenBoard(
+  targetDate: Date = new Date(),
+  options: LiveQimenBoardOptions = {},
+): LiveQimenBoard {
+  const method: QimenJuMethod = options.method ?? "chaibu";
+  const jiGong: QimenJiGong = options.jiGong ?? "kun2";
+  const parts = taipeiDateParts(targetDate);
+  const year = parts.year;
+  const month = parts.month;
+  const day = parts.day;
+  const hour = parts.hour;
+  const minute = parts.minute;
 
   const solar = Solar.fromYmdHms(year, month, day, hour, minute, 0);
   const lunar = solar.getLunar();
   const ec = lunar.getEightChar();
+  ec.setSect(1);
 
   const yearGZ = ec.getYear();
   const monthGZ = ec.getMonth();
@@ -284,7 +331,30 @@ export function calculateLiveQimenBoard(targetDate: Date = new Date()): LiveQime
   };
   const jieQi = JIEQI_TRAD[rawJieQi] || rawJieQi;
   const cfg = QIMEN_JIEQI_JU[jieQi] || { dun: "陽遁" as const, ju: [1, 7, 4] as [number, number, number] };
-  const { yuanIdx, yuanName } = getChaiBuYuan(dayGan, dayZhi);
+  const prevJieSolar = prevJie?.getSolar();
+  const daysAfterJie = prevJieSolar
+    ? Math.max(
+        0,
+        Math.floor(
+          (Date.UTC(year, month - 1, day, hour, minute) -
+            Date.UTC(
+              prevJieSolar.getYear(),
+              prevJieSolar.getMonth() - 1,
+              prevJieSolar.getDay(),
+              prevJieSolar.getHour(),
+              prevJieSolar.getMinute(),
+            )) /
+            86400000,
+        ),
+      )
+    : 0;
+  const yuan =
+    method === "maoshan"
+      ? getMaoShanYuan(daysAfterJie)
+      : method === "zhirun"
+        ? getZhiRunYuan(dayGan, dayZhi, daysAfterJie)
+        : getChaiBuYuan(dayGan, dayZhi);
+  const { yuanIdx, yuanName } = yuan;
   const juNumber = cfg.ju[yuanIdx];
 
   // 1. Lay Earth Plate (地盤九宮奇儀)
@@ -319,7 +389,7 @@ export function calculateLiveQimenBoard(targetDate: Date = new Date()): LiveQime
       break;
     }
   }
-  const effectiveXunPalace = xunPalace === 5 ? 2 : xunPalace;
+  const effectiveXunPalace = resolveJiGongPalace(xunPalace, cfg.dun, jiGong);
   const xunRingIdx = RING_ORDER.indexOf(effectiveXunPalace as (typeof RING_ORDER)[number]);
 
   const zhiFuStar = xunPalace === 5 ? "天禽(寄芮)" : RING_STARS[xunRingIdx];
@@ -330,7 +400,7 @@ export function calculateLiveQimenBoard(targetDate: Date = new Date()): LiveQime
   let zhiFuDestPalace = effectiveXunPalace;
   for (let p = 1; p <= 9; p++) {
     if (earthPlate[p] === targetStemForZhiFu) {
-      zhiFuDestPalace = p === 5 ? 2 : p;
+      zhiFuDestPalace = resolveJiGongPalace(p, cfg.dun, jiGong);
       break;
     }
   }
@@ -341,7 +411,7 @@ export function calculateLiveQimenBoard(targetDate: Date = new Date()): LiveQime
     cfg.dun === "陽遁"
       ? ((xunPalace - 1 + timeGanIdx) % 9) + 1
       : (((xunPalace - 1 - timeGanIdx) % 9) + 9) % 9 + 1;
-  const zhiShiDestPalace = zhiShiRawPalace === 5 ? 2 : zhiShiRawPalace;
+  const zhiShiDestPalace = resolveJiGongPalace(zhiShiRawPalace, cfg.dun, jiGong);
   const zhiShiDestRingIdx = RING_ORDER.indexOf(zhiShiDestPalace as (typeof RING_ORDER)[number]);
 
   // 5. Rotate Stars + Heaven Stems (值符隨時干，天禽隨天芮帶中宮寄干), Doors (值使隨時宮), Deities (陽順陰逆)
@@ -407,7 +477,7 @@ export function calculateLiveQimenBoard(targetDate: Date = new Date()): LiveQime
     for (const pNum of RING_ORDER) {
       if (heavenPlate[pNum] === stem || carriedPlate[pNum] === stem) return pNum;
     }
-    return 2;
+    return resolveJiGongPalace(5, cfg.dun, jiGong);
   };
   const dayStemPalace = findHeavenPalace(effectiveDayStem);
   const timeStemPalace = findHeavenPalace(effectiveTimeStem);
@@ -484,6 +554,7 @@ export function calculateLiveQimenBoard(targetDate: Date = new Date()): LiveQime
       earthStem: eStem,
       heavenStem: hStem,
       carriedStem: cStem,
+      darkStem: heavenPlate[pNum === 5 ? 5 : 10 - pNum] || eStem,
       star,
       door,
       deity,
@@ -537,6 +608,9 @@ export function calculateLiveQimenBoard(targetDate: Date = new Date()): LiveQime
     palaces,
     byDirection,
     summaryNote: composeQimenBoardSummary({ seed: `${year}-${month}-${day}-${timeGZ}-${juNumber}`, jieQi, yuanName, dunType: cfg.dun, juNumber, timeGZ, boardFormation, zhiFuStar, zhiShiDoor, zhiShiDir: PALACE_META[zhiShiDestPalace].direction, relationLabel: hostGuestRelation.relationLabel, bestDir: bestPalace.direction, bestDoor: bestPalace.door, bestDeity: bestPalace.deity }),
+    method,
+    jiGong,
+    darkStems: Object.fromEntries(palaces.map((p) => [p.palaceNum, p.darkStem || p.earthStem])),
   };
 }
 
@@ -551,10 +625,11 @@ export function calculateDailyShichenSchedule(
   xiYong: ElementName[] = [],
   jiShen: ElementName[] = []
 ): DailyScheduleSummary {
-  const year = baseDate.getFullYear();
-  const month = baseDate.getMonth() + 1;
-  const day = baseDate.getDate();
-  const currentShichenIndex = getShichenIndexFromHour(baseDate.getHours());
+  const taipei = taipeiDateParts(baseDate);
+  const year = taipei.year;
+  const month = taipei.month;
+  const day = taipei.day;
+  const currentShichenIndex = getShichenIndexFromHour(taipei.hour);
 
   const noonSolar = Solar.fromYmdHms(year, month, day, 12, 0, 0);
   const noonLunar = noonSolar.getLunar();
@@ -564,7 +639,7 @@ export function calculateDailyShichenSchedule(
   const qingLongStart = QINGLONG_START_BY_DAY_ZHI[dayZhi] ?? 0;
 
   const slots: DailyShichenSlot[] = SHICHEN_META.map((slot, idx) => {
-    const slotDate = new Date(year, month - 1, day, slot.sampleHour, 30, 0);
+    const slotDate = taipeiWallTimeToDate(year, month, day, slot.sampleHour, 30);
     const qimen = calculateLiveQimenBoard(slotDate);
     const hourGZ = qimen.fourPillars.time;
     const hourGan = hourGZ[0] || "甲";
