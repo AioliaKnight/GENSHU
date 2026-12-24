@@ -204,7 +204,7 @@ export function GenshuHero({ seasonal: seasonalProp }: { seasonal?: SeasonalGree
     <figure
       aria-label="GENSHU 三靈獸主視覺"
       data-hero-variant={variant?.id ?? "loading"}
-      className="genshu-hero relative m-0 aspect-[4/5] w-full overflow-hidden sm:aspect-[16/10]"
+      className="genshu-hero relative m-0 w-full overflow-hidden"
     >
       {variant ? (
         <Image

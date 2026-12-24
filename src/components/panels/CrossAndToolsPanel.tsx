@@ -48,7 +48,7 @@ export function CompatAndTimingPanel({
   return (
     <div className="space-y-5">
       {/* Focused 2-Tab Switcher: Luopan × Qimen Nine-Palace Studio */}
-      <div className="inline-flex flex-wrap p-1 rounded-lg segmented-track gap-1 w-full sm:w-auto">
+      <div className="inline-flex flex-wrap p-0.5 sm:p-1 rounded-lg segmented-track gap-1 w-full sm:w-auto">
         <button
           type="button"
           onClick={() => setToolsSubTab("luopan")}

@@ -902,9 +902,9 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
           onToggleTheme={handleToggleTheme}
         />
 
-        <div className="relative z-10 max-w-[1380px] mx-auto px-3 sm:px-6 py-2 sm:py-7">
+        <div className="relative z-10 max-w-[1380px] mx-auto px-3 sm:px-6 py-1.5 sm:py-7">
           {/* PWA Mobile Install Prompt Banner */}
-          <div className="mb-3 no-print">
+          <div className="mb-2 sm:mb-3 no-print">
             <PwaInstallBanner />
           </div>
 
@@ -931,8 +931,9 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                         {form.profileTag || "本人"}
                       </span>
                     </div>
-                    <div className="text-xs font-mono text-[var(--text-muted)] truncate mt-0.5">
-                      {form.gender === "male" ? "乾造" : "坤造"} · {form.year}-{pad2(form.month)}-{pad2(form.day)} · {form.targetYear}
+                    <div className="text-xs font-mono text-[var(--text-muted)] mt-0.5 leading-snug break-words">
+                      {form.gender === "male" ? "乾造" : "坤造"} · {form.year}-{pad2(form.month)}-{pad2(form.day)}
+                      {form.unknownTime ? " · 時辰待定" : ` · ${pad2(form.hour)}:${pad2(form.minute)}`}
                     </div>
                   </div>
                 </div>
@@ -1159,9 +1160,9 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
             </aside>
 
             {/* Main Reading & Analysis Column */}
-            <main id="main-content" className="min-w-0 space-y-2.5 sm:space-y-5">
+            <main id="main-content" className="min-w-0 space-y-2 sm:space-y-5">
               {/* Unified Single-Row Mobile/Tablet Identity & Transit Year Ribbon (Song-Edition CIS) */}
-              <div className="lg:hidden w-full mobile-dossier-ribbon rounded-xl px-2.5 py-1.5 flex items-center justify-between gap-2 no-print">
+              <div className="lg:hidden w-full mobile-dossier-ribbon rounded-xl px-2 py-1 flex items-center justify-between gap-2 no-print">
                 <button
                   type="button"
                   onClick={() => openBirthStudio("create")}
@@ -1250,7 +1251,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                     : "grid-cols-3";
                 return (
                   <div
-                    className={`md:hidden p-1 rounded-xl segmented-track text-[11.5px] no-print grid ${gridCols} gap-1`}
+                    className={`md:hidden p-0.5 rounded-xl segmented-track text-[11.5px] no-print grid ${gridCols} gap-0.5`}
                   >
                     {activeGroup.items.map((item) => {
                       const Icon = item.icon;
@@ -1261,7 +1262,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                           type="button"
                           aria-current={isActive ? "page" : undefined}
                           onClick={() => handleNavigate(item.key)}
-                          className={`min-h-[40px] py-1.5 px-2 rounded-lg font-bold flex items-center justify-center gap-1.5 cursor-pointer touch-manipulation active:scale-[0.97] transition-colors ${
+                          className={`min-h-[38px] py-1 px-1.5 rounded-lg font-bold flex items-center justify-center gap-1 cursor-pointer touch-manipulation active:scale-[0.97] transition-colors ${
                             isActive
                               ? "btn-imperial text-[var(--btn-primary-text)]"
                               : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -1284,6 +1285,12 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                   onOpenGlossary={() => setShowGlossary(true)}
                 />
               </div>
+
+              {activeTab !== "living-chart" && (
+                <h1 className="font-serif-editorial text-[15px] sm:text-xl font-semibold tracking-[0.04em] text-[var(--text-main)] leading-snug px-0.5">
+                  {getStudioRouteByTab(activeTab).name}
+                </h1>
+              )}
 
               {error && (
                 <div className="rounded-xl p-4 pill-cinnabar text-sm font-medium">

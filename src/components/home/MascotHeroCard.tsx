@@ -64,7 +64,7 @@ export function MascotHeroCard({
     >
       <GenshuHero seasonal={seasonal} />
       <div>
-        <div className="min-w-0 space-y-2.5 px-5 py-5 sm:px-7 sm:py-6">
+        <div className="min-w-0 space-y-2 px-4 py-3.5 sm:px-7 sm:py-5">
           <h2 className="type-title text-[var(--text-main)]">
             {greeting?.headline ?? `${userName ? `${userName}，` : ""}早安。`}
           </h2>
@@ -78,8 +78,8 @@ export function MascotHeroCard({
               key={i}
               className={
                 p.startsWith("「")
-                  ? "font-serif-editorial text-[15px] leading-[1.85] text-[var(--text-main)] sm:text-[16px]"
-                  : "text-[13.5px] leading-[1.8] text-[var(--text-secondary)]"
+                  ? "font-serif-editorial text-[15px] leading-[1.7] text-[var(--text-main)] sm:text-[16px] sm:leading-[1.85]"
+                  : "text-[13.5px] leading-[1.65] text-[var(--text-secondary)] sm:leading-[1.8]"
               }
             >
               {p}
@@ -91,7 +91,7 @@ export function MascotHeroCard({
               {greeting.lifeTip}
             </p>
           ) : null}
-          <div className="flex flex-wrap gap-2 pt-1">
+          <div className="flex flex-wrap gap-2 pt-0.5">
             <button
               type="button"
               onClick={() => (onOpenCompanion ? onOpenCompanion() : scrollTo("spirit-sanctuary"))}

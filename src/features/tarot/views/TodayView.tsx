@@ -229,9 +229,9 @@ export function TodayView() {
   };
 
   return (
-    <div className="space-y-4 sm:space-y-5">
+    <div className="space-y-3 sm:space-y-5">
       {/* 1. Compact Sanctuary Header + Collapsible 12s Breathing & Soundscape Bar */}
-      <section className="antique-frame rounded-[3px] bg-[var(--bg-card)] border-l-[3px] border-l-[#b04038] p-4 sm:p-5 space-y-3.5">
+      <section className="antique-frame rounded-[3px] bg-[var(--bg-card)] border-l-[3px] border-l-[#b04038] p-3.5 sm:p-5 space-y-2.5 sm:space-y-3.5">
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-start gap-3 min-w-0">
             <LunarGlyph phaseDeg={lunar.phaseDeg} illuminationPct={lunar.illuminationPct} name={lunar.name} />
@@ -291,7 +291,8 @@ export function TodayView() {
         </div>
 
         {/* Mobile compact ritual controls + Soundscape pills */}
-        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+        <div className="relative">
+        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5 pr-6">
           <button
             type="button"
             onClick={handleToggleBreath}
@@ -328,6 +329,11 @@ export function TodayView() {
               </button>
             );
           })}
+        </div>
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-[var(--bg-card)] to-transparent sm:hidden"
+          />
         </div>
 
         {/* Expandable Concentric Breathing Ring (appears only while active) */}

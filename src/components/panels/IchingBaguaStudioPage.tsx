@@ -511,7 +511,7 @@ export function IchingBaguaStudioPage({
   return (
     <div className="space-y-5 animate-tab-enter">
       {/* Unified Song-Edition Zhouyi & Divination Studio Masthead (卷七・周易八卦) */}
-      <section className="relative antique-frame archival-corner-frame rounded-xl p-4 sm:p-6 space-y-3.5 overflow-hidden">
+      <section className="relative antique-frame archival-corner-frame rounded-xl p-3 sm:p-6 space-y-2.5 sm:space-y-3.5 overflow-hidden">
         <div className="song-hero-glaze" aria-hidden="true" />
         <CelestialArchivalBackdrop align="right" motif="sumi" />
         <div
@@ -520,7 +520,7 @@ export function IchingBaguaStudioPage({
         >
           <BrandEmblem size={42} variant="outline" className="!bg-transparent border-[var(--accent-gold)]/35" />
         </div>
-        <div className="relative z-10 flex flex-wrap items-start justify-between gap-3 sm:pr-12">
+        <div className="relative z-10 hidden sm:flex flex-wrap items-start justify-between gap-3 sm:pr-12">
           <div className="space-y-1.5 min-w-0">
             <SongFolioRunningLine label="卷七・周易八卦" />
             <h2 className="folio-title">
@@ -547,19 +547,19 @@ export function IchingBaguaStudioPage({
 
         {/* 5 Intent-Driven Zero-Hidden Studio Tabs (All 5 Features Always Visible on Mobile & Desktop) */}
         <div
-          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-1.5 p-1 rounded-xl segmented-track text-xs"
+          className="grid grid-cols-5 sm:grid-cols-3 lg:grid-cols-5 gap-1 p-0.5 sm:p-1 rounded-xl segmented-track text-xs"
           role="tablist"
           aria-label="周易占卜與六爻專館分頁"
         >
           {(
             [
-              ["liuyao", "京房六爻・大六壬", "問具體事・成敗應期", Coins],
-              ["heluo", "河洛理數・命卦", "八字轉卦・先後天大運", Layers],
-              ["meihua", "梅花易數・體用", "靈感起卦・快速看勢", Sparkles],
-              ["hexagrams", "64 卦全典・變爻", "384 爻辭・朱熹變爻", BookOpen],
-              ["bagua", "先後天八卦羅盤", "基礎意象・手動組卦", Compass],
+              ["liuyao", "京房六爻・大六壬", "六爻", "問具體事・成敗應期", Coins],
+              ["heluo", "河洛理數・命卦", "河洛", "八字轉卦・先後天大運", Layers],
+              ["meihua", "梅花易數・體用", "梅花", "靈感起卦・快速看勢", Sparkles],
+              ["hexagrams", "64 卦全典・變爻", "64卦", "384 爻辭・朱熹變爻", BookOpen],
+              ["bagua", "先後天八卦羅盤", "八卦", "基礎意象・手動組卦", Compass],
             ] as const
-          ).map(([k, lbl, sub, Icon], idx) => {
+          ).map(([k, lbl, shortLbl, sub, Icon]) => {
             const active = activeTab === k;
             return (
               <button
@@ -568,20 +568,19 @@ export function IchingBaguaStudioPage({
                 role="tab"
                 aria-selected={active}
                 onClick={() => setActiveTab(k)}
-                className={`${
-                  idx === 4 ? "col-span-2 sm:col-span-1" : ""
-                } min-h-[46px] px-2.5 sm:px-3 py-2 rounded-lg flex flex-col items-start lg:items-center justify-center gap-0.5 cursor-pointer transition-all text-left lg:text-center ${
+                className={`min-h-[40px] sm:min-h-[46px] px-1 sm:px-3 py-1.5 sm:py-2 rounded-lg flex flex-col items-center justify-center gap-0.5 cursor-pointer transition-colors text-center ${
                   active
                     ? "btn-imperial"
                     : "text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card)]/60"
                 }`}
               >
-                <span className="font-bold inline-flex items-center gap-1.5 leading-tight">
-                  <Icon className="w-3.5 h-3.5 shrink-0" />
-                  <span>{lbl}</span>
+                <span className="font-bold inline-flex items-center gap-1 leading-tight">
+                  <Icon className="hidden sm:inline w-3.5 h-3.5 shrink-0" />
+                  <span className="sm:hidden">{shortLbl}</span>
+                  <span className="hidden sm:inline">{lbl}</span>
                 </span>
                 <span
-                  className={`text-xs leading-tight ${
+                  className={`hidden sm:inline text-xs leading-tight ${
                     active ? "opacity-85" : "text-[var(--text-muted)]"
                   }`}
                 >

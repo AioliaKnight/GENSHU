@@ -933,7 +933,7 @@ export function AppHomeClient() {
 
   return (
     <div className={isYin ? "theme-ink min-h-[100svh]" : "min-h-[100svh]"}>
-      <div className="min-h-[100svh] flex flex-col bg-[var(--bg-page)] text-[var(--text-main)] relative overflow-x-clip pb-[calc(7.5rem+env(safe-area-inset-bottom))] md:pb-10">
+      <div className="min-h-[100svh] flex flex-col bg-[var(--bg-page)] text-[var(--text-main)] relative overflow-x-clip pb-[calc(8.25rem+env(safe-area-inset-bottom))] md:pb-10">
         {/* Unified Song-Edition Brand Masthead */}
         <SiteMasthead
           maxWidthClass="max-w-5xl"
@@ -1019,7 +1019,7 @@ export function AppHomeClient() {
 
         <main
           id="main-content"
-          className="relative z-10 flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-8 space-y-6 sm:space-y-7"
+          className="relative z-10 flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-4 sm:py-6 space-y-4 sm:space-y-6"
         >
           <PwaInstallBanner />
           <MascotHeroCard seasonal={homeSeasonal} activeMascot={activeMascot} onSelectMascot={setActiveMascot} userName={activeName || undefined} onOpenDaily={() => { setDailyHubTab("briefing"); requestAnimationFrame(() => document.getElementById("daily-hub")?.scrollIntoView({ behavior: "smooth", block: "start" })); }} onOpenCompanion={() => { setDailyHubTab("companion"); requestAnimationFrame(() => document.getElementById("daily-hub")?.scrollIntoView({ behavior: "smooth", block: "start" })); }} />

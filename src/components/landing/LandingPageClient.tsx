@@ -434,11 +434,11 @@ export function LandingPageClient() {
                 </div>
 
                 {/* Quiet Trust Hairline */}
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11.5px] text-[var(--text-muted)]">
+                <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-y-1 sm:gap-x-3 text-[11.5px] text-[var(--text-muted)]">
                   <span>免註冊即可使用</span>
-                  <span className="opacity-35" aria-hidden="true">·</span>
+                  <span className="hidden sm:inline opacity-35" aria-hidden="true">·</span>
                   <span>依出生地校準真太陽時</span>
-                  <span className="opacity-35" aria-hidden="true">·</span>
+                  <span className="hidden sm:inline opacity-35" aria-hidden="true">·</span>
                   <span>資料預設留存本機</span>
                 </div>
 
@@ -506,7 +506,7 @@ export function LandingPageClient() {
                               {previewSnapshot.gender === "male" ? "男性" : "女性"}
                             </span>
                           </div>
-                          <div className="text-xs font-mono text-[var(--text-muted)] truncate">
+                          <div className="text-xs font-mono text-[var(--text-muted)] leading-snug break-words">
                             {previewSnapshot.dateLabel} · {previewSnapshot.timeLabel} · {previewSnapshot.cityLabel}
                           </div>
                         </div>

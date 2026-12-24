@@ -116,8 +116,8 @@ function ResonanceDualRingGauge({
   resonance: number;
   eastWestSync: number;
 }) {
-  const outerR = 46;
-  const innerR = 34;
+  const outerR = 51;
+  const innerR = 37;
   const outerC = 2 * Math.PI * outerR;
   const innerC = 2 * Math.PI * innerR;
   const outerOff = outerC * (1 - Math.max(0, Math.min(100, resonance)) / 100);
@@ -125,22 +125,22 @@ function ResonanceDualRingGauge({
 
   return (
     <div className="flex flex-col items-center gap-2 shrink-0">
-      <div className="relative w-[132px] h-[132px]">
+      <div className="relative w-[168px] h-[168px]">
         <svg
           viewBox="0 0 120 120"
           className="w-full h-full -rotate-90 select-none"
           role="img"
           aria-label="東西方十脈綜合順暢度與默契儀表"
         >
-          <circle cx="60" cy="60" r={outerR} fill="none" stroke="var(--bg-track)" strokeWidth="7" />
-          <circle cx="60" cy="60" r={innerR} fill="none" stroke="var(--bg-track)" strokeWidth="5.5" />
+          <circle cx="60" cy="60" r={outerR} fill="none" stroke="var(--bg-track)" strokeWidth="6" />
+          <circle cx="60" cy="60" r={innerR} fill="none" stroke="var(--bg-track)" strokeWidth="4.5" />
           <circle
             cx="60"
             cy="60"
             r={outerR}
             fill="none"
             stroke="var(--accent-gold)"
-            strokeWidth="7"
+            strokeWidth="6"
             strokeLinecap="round"
             strokeDasharray={outerC}
             strokeDashoffset={outerOff}
@@ -152,21 +152,21 @@ function ResonanceDualRingGauge({
             r={innerR}
             fill="none"
             stroke="var(--accent-jade)"
-            strokeWidth="5.5"
+            strokeWidth="4.5"
             strokeLinecap="round"
             strokeDasharray={innerC}
             strokeDashoffset={innerOff}
             className="animate-gauge-draw"
           />
         </svg>
-        <div className="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
-          <span className="text-[11.5px] tracking-wider text-[var(--text-muted)] font-medium">
+        <div className="absolute inset-[26%] flex flex-col items-center justify-center text-center pointer-events-none gap-0.5">
+          <span className="text-[11.5px] tracking-[0.02em] text-[var(--text-muted)] font-medium leading-none">
             綜合順暢度
           </span>
-          <span className="text-2xl font-mono font-bold tone-gold leading-none mt-0.5">
+          <span className="text-[22px] font-mono font-bold tone-gold leading-none">
             {resonance}
           </span>
-          <span className="text-[11.5px] tone-jade font-mono font-bold mt-1">
+          <span className="text-[11.5px] tone-jade font-mono font-bold leading-none">
             默契 {eastWestSync}%
           </span>
         </div>
@@ -1267,9 +1267,11 @@ export function CrossVerificationPanel({
                 <button
                   type="button"
                   onClick={() => setCanonDrawerOpen((v) => !v)}
-                  className="min-h-[40px] text-xs font-medium tone-gold cursor-pointer"
+                  aria-expanded={canonDrawerOpen}
+                  className="inline-flex items-center gap-1.5 min-h-[40px] px-3 py-1.5 rounded-full border border-[var(--accent-gold)]/45 bg-[var(--bg-card)] text-xs font-semibold tone-gold cursor-pointer touch-manipulation"
                 >
-                  {canonDrawerOpen ? "收合典籍與推演依據" : "典籍與推演依據"}
+                  <span>{canonDrawerOpen ? "收合典籍與推演依據" : "典籍與推演依據"}</span>
+                  <ChevronDown className={`w-3.5 h-3.5 transition-transform ${canonDrawerOpen ? "rotate-180" : ""}`} />
                 </button>
                 {canonDrawerOpen && (
                   <div className="mt-2 space-y-2">

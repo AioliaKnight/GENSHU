@@ -72,7 +72,7 @@ export function MobileBackToTopButton() {
     const check = () => {
       rafId = 0;
       const y = window.scrollY;
-      const shouldShow = y > 420;
+      const shouldShow = y > 640;
       setVisible((prev) => (prev === shouldShow ? prev : shouldShow));
       const subDockPresent = Boolean(document.querySelector('[data-mobile-subdock="true"]'));
       setHasSubDock((prev) => (prev === subDockPresent ? prev : subDockPresent));
@@ -114,10 +114,10 @@ export function MobileBackToTopButton() {
       onClick={handleScrollTop}
       aria-label="回到頂部"
       title="回到頁面頂部"
-      className={`fixed right-[max(0.875rem,env(safe-area-inset-right))] ${
+      className={`fixed right-[max(0.5rem,env(safe-area-inset-right))] ${
         hasSubDock
-          ? "bottom-[calc(9.15rem+env(safe-area-inset-bottom))]"
-          : "bottom-[calc(5.45rem+env(safe-area-inset-bottom))]"
+          ? "bottom-[calc(9.65rem+env(safe-area-inset-bottom))]"
+          : "bottom-[calc(6.15rem+env(safe-area-inset-bottom))]"
       } md:right-6 md:bottom-6 z-30 w-11 h-11 md:w-auto md:h-10 md:px-3.5 rounded-full surface-card border border-[var(--accent-brand)]/45 hover:border-[var(--accent-brand)] flex items-center justify-center gap-1.5 tone-brand cursor-pointer touch-manipulation [-webkit-tap-highlight-color:transparent] btn-tactile no-print`}
     >
       <span className="relative inline-flex items-center justify-center w-6 h-6 shrink-0">

@@ -103,8 +103,10 @@ export function LuopanSensorModal({
         typeof document !== "undefined" &&
         createPortal(
           <div
-            className="fixed bottom-[calc(5.25rem+env(safe-area-inset-bottom))] left-3 right-3 sm:left-auto sm:right-5 sm:bottom-5 sm:w-[356px] z-50 rounded-2xl p-2.5 border border-[var(--border-strong)] backdrop-blur-md flex items-center gap-2.5 animate-sheet-up touch-manipulation"
-            style={{ backgroundColor: "color-mix(in srgb, var(--bg-card) 94%, transparent)" }}
+            className="fixed z-40 flex items-center gap-2 animate-sheet-up touch-manipulation border border-[var(--border-strong)]
+              left-3 right-3 bottom-[calc(5.35rem+env(safe-area-inset-bottom))] rounded-full px-2 py-1.5
+              sm:left-auto sm:right-5 sm:bottom-5 sm:w-[356px] sm:rounded-2xl sm:p-2.5 sm:gap-2.5 sm:z-50"
+            style={{ backgroundColor: "color-mix(in srgb, var(--bg-card) 96%, transparent)" }}
             role="region"
             aria-label="浮動即時羅盤快報"
           >
@@ -112,10 +114,10 @@ export function LuopanSensorModal({
             <button
               type="button"
               onClick={onScrollToStage}
-              className="relative w-11 h-11 rounded-full shrink-0 bg-[#1b140e] border-2 border-[#dfc79a] flex items-center justify-center cursor-pointer"
+              className="relative w-9 h-9 sm:w-11 sm:h-11 rounded-full shrink-0 bg-[#1b140e] border-2 border-[#dfc79a] flex items-center justify-center cursor-pointer"
               title="點擊平滑捲回完整羅盤"
             >
-              <svg viewBox="0 0 40 40" className="w-9 h-9">
+              <svg viewBox="0 0 40 40" className="w-7 h-7 sm:w-9 sm:h-9">
                 <circle cx="20" cy="20" r="18" fill="none" stroke="#b3976c" strokeWidth="0.7" strokeOpacity="0.55" />
                 <text x="20" y="7" textAnchor="middle" fill="#f48a7a" fontSize="5.5" fontWeight="900">北</text>
                 <g style={{ transform: `rotate(${Math.round(heading)}deg)`, transformOrigin: "20px 20px", transition: "transform 280ms ease-out" }}>
@@ -127,8 +129,8 @@ export function LuopanSensorModal({
             </button>
 
             <div className="min-w-0 flex-1 space-y-0.5">
-              <div className="flex items-center gap-1.5 text-[11.5px]">
-                <span className="font-mono font-bold text-[var(--text-main)]">
+              <div className="flex items-center gap-1.5 text-[11.5px] min-w-0">
+                <span className="font-mono font-bold text-[var(--text-main)] truncate">
                   {String(Math.round(heading)).padStart(3, "0")}° {facingMountain.dir}·{facingMountain.name}山
                 </span>
                 <span
@@ -143,7 +145,7 @@ export function LuopanSensorModal({
                   {plainVerdict.badgeLabel}
                 </span>
               </div>
-              <p className="text-[11.5px] text-[var(--text-muted)] truncate">
+              <p className="hidden sm:block text-[11.5px] text-[var(--text-muted)] truncate">
                 {plainVerdict.hudOneLiner}
               </p>
             </div>
@@ -152,14 +154,14 @@ export function LuopanSensorModal({
               <button
                 type="button"
                 onClick={onOpenLockedDetailModal}
-                className="px-2.5 py-1.5 rounded-xl btn-imperial text-xs font-bold cursor-pointer active:scale-95"
+                className="min-h-[36px] px-2.5 py-1.5 rounded-full sm:rounded-xl btn-imperial text-xs font-bold cursor-pointer active:scale-95"
               >
                 詳解
               </button>
               <button
                 type="button"
                 onClick={onScrollToStage}
-                className="p-1.5 rounded-xl surface-elevated border border-[var(--border-subtle)] text-[var(--text-main)] cursor-pointer hover:border-[var(--border-strong)] active:scale-95"
+                className="p-1.5 rounded-full sm:rounded-xl surface-elevated border border-[var(--border-subtle)] text-[var(--text-main)] cursor-pointer hover:border-[var(--border-strong)] active:scale-95"
                 title="回到羅盤"
                 aria-label="回到羅盤"
               >

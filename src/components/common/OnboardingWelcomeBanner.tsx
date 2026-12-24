@@ -51,26 +51,35 @@ export function OnboardingWelcomeBanner({
 
       <div className="flex items-center justify-between gap-2 pl-1">
         <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1">
-          <BrandEmblem size={28} variant="seal" className="hidden sm:block shrink-0" />
+          <span className="hidden sm:inline-flex shrink-0">
+            <BrandEmblem size={28} variant="seal" />
+          </span>
           <div className="min-w-0">
-            <div className="text-xs sm:text-[13px] font-bold text-[var(--text-main)] flex items-center gap-1.5 flex-wrap">
+            <div className="text-xs sm:text-[13px] font-bold text-[var(--text-main)] flex items-center gap-1.5">
               {isDefaultDemo ? (
                 <>
-                  <span className="truncate font-serif-editorial">
-                    <span className="sm:hidden">目前為範例盤 · 輸入生辰開始排盤</span>
+                  <span className="font-serif-editorial whitespace-nowrap">
+                    <span className="sm:hidden">範例盤瀏覽中</span>
                     <span className="hidden sm:inline">初次造訪？輸入出生時間即可開始排盤</span>
                   </span>
-                  <span className="hidden sm:inline tag-neutral text-xs px-1.5 py-0 rounded">範例盤瀏覽中</span>
+                  <span className="hidden sm:inline-flex">
+                    <span className="inline-flex items-center whitespace-nowrap tag-neutral text-xs px-1.5 py-0.5 rounded">範例盤瀏覽中</span>
+                  </span>
                 </>
               ) : (
                 <>
-                  <span className="tone-brand truncate font-serif-editorial">
-                    已私密收藏 {Math.max(1, profileCount)} 組命盤
+                  <span className="tone-brand font-serif-editorial whitespace-nowrap">
+                    已收藏 {Math.max(1, profileCount)} 組命盤
                   </span>
-                  <span className="hidden sm:inline tag-neutral text-xs px-1.5 py-0 rounded">僅留存於本機</span>
+                  <span className="hidden sm:inline-flex">
+                    <span className="tag-neutral text-xs px-1.5 py-0 rounded">僅留存於本機</span>
+                  </span>
                 </>
               )}
             </div>
+            <p className="sm:hidden text-[11.5px] text-[var(--text-muted)] leading-snug mt-0.5 whitespace-nowrap">
+              {isDefaultDemo ? "輸入生辰即可開始排盤" : "點右側可更換命盤"}
+            </p>
             <p className="hidden sm:block text-[11.5px] text-[var(--text-muted)] leading-snug mt-0.5 truncate">
               {isDefaultDemo
                 ? "免註冊、資料留存本機。輸入出生時間，即可對照東西方十套體系。"
@@ -83,7 +92,7 @@ export function OnboardingWelcomeBanner({
           {isDefaultDemo && (
             <Link
               href="/onboarding"
-              className="min-h-[34px] px-2.5 sm:px-3 py-1 rounded-lg btn-imperial text-[11.5px] sm:text-xs font-semibold inline-flex items-center gap-1 cursor-pointer touch-manipulation btn-tactile"
+              className="min-h-[40px] px-2.5 sm:px-3 py-1 rounded-lg btn-imperial text-[11.5px] sm:text-xs font-semibold inline-flex items-center gap-1 cursor-pointer touch-manipulation btn-tactile"
             >
               <Sparkles className="w-3.5 h-3.5 shrink-0" />
               <span>開始排盤</span>
@@ -92,8 +101,8 @@ export function OnboardingWelcomeBanner({
           <button
             type="button"
             onClick={onOpenBirthForm}
-            className={`min-h-[34px] px-2.5 sm:px-3 py-1 rounded-lg text-[11.5px] sm:text-xs font-semibold inline-flex items-center gap-1 cursor-pointer touch-manipulation btn-tactile ${
-              isDefaultDemo ? "hidden sm:inline-flex btn-secondary" : "btn-imperial"
+            className={`min-h-[40px] px-2.5 sm:px-3 py-1 rounded-lg text-[11.5px] sm:text-xs font-semibold items-center gap-1 cursor-pointer touch-manipulation btn-tactile ${
+              isDefaultDemo ? "hidden sm:inline-flex btn-secondary" : "inline-flex btn-imperial"
             }`}
           >
             <SlidersHorizontal className="w-3.5 h-3.5 shrink-0" />
@@ -111,7 +120,7 @@ export function OnboardingWelcomeBanner({
           <button
             type="button"
             onClick={onDismiss}
-            className="w-8 h-8 rounded-lg flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card-elevated)] cursor-pointer transition-colors"
+            className="w-10 h-10 rounded-lg flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card-elevated)] cursor-pointer transition-colors"
             aria-label="關閉快速提示"
             title="關閉提示（隨時可由側欄或頁尾重新打開導覽）"
           >
