@@ -474,7 +474,7 @@ export function castDaLiuRenOracle(question: string, now = new Date()): DaLiuRen
   const total = scoreOf(t1.general) + scoreOf(t2.general) + scoreOf(t3.general) * 1.4;
   let overallTier: DaLiuRenOracleResult["overallTier"];
   if (total >= 2.5) overallTier = "大吉順成";
-  else if (scoreOf(t3.general) > scoreOf(t1.general)) overallTier = "先曲後直";
+  else if (total >= -1 && scoreOf(t3.general) > scoreOf(t1.general)) overallTier = "先曲後直";
   else if (total >= -1) overallTier = "穩守化解";
   else overallTier = "警戒避險";
 

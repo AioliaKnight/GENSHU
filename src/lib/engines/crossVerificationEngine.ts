@@ -43,6 +43,17 @@ function scoreToPolarity(score: number): CrossSystemVote["polarity"] {
   return "中性";
 }
 
+function contradictionLead(
+  topVote: CrossSystemVote,
+  bullish: string,
+  cautious: string,
+  neutral: string
+): string {
+  if (topVote.polarity === "利好") return bullish;
+  if (topVote.polarity === "警示") return cautious;
+  return neutral;
+}
+
 function luckTextToScore(luck: string): number {
   if (luck.includes("大吉")) return 86;
   if (luck.includes("吉")) return 74;
@@ -413,6 +424,8 @@ export function buildCrossVerification(
       eastWestStatus: NonNullable<CrossVerificationItem["eastWestStatus"]>;
       topVote: CrossSystemVote;
       bottomVote: CrossSystemVote;
+      cautionW: number;
+      bullW: number;
     }) => { consensusVerdict: string; counterEvidence: string }
   ): CrossVerificationItem => {
     const totalBaseW = rawVotes.reduce((s, v) => s + baseWeights[v.systemKey], 0) || 1;
@@ -509,6 +522,8 @@ export function buildCrossVerification(
       eastWestStatus,
       topVote,
       bottomVote,
+      cautionW,
+      bullW,
     });
 
     const dispersion = Math.round(stdDev * 10) / 10;
@@ -713,12 +728,14 @@ export function buildCrossVerification(
           ]
         : []),
     ],
-    ({ signalType, weightedScore, eastWestStatus, topVote, bottomVote }) => ({
+    ({ signalType, weightedScore, eastWestStatus, topVote, bottomVote, cautionW }) => ({
       consensusVerdict:
-        signalType === "強共識信號" && weightedScore >= 65
+        signalType === "強共識信號" && weightedScore >= 65 && cautionW < 0.6
           ? `東西十脈高度共鳴（綜合 ${weightedScore} 分・${eastWestStatus}），最強推力來自「${topVote.system}（${topVote.score}分）」：八字【${bazi.dayMaster.patternName}】、紫微官祿【${careerPalace.majorStars.map((s) => s.name).join("·") || "借星"}】與西洋天頂【${natalChart?.midheavenSign || western.sunSign}】同步指向具專業護城河的事業主場。`
+          : signalType === "強共識信號" && (cautionW >= 0.6 || weightedScore < 60)
+          ? `事業多體系同步偏向守勢（綜合 ${weightedScore} 分・${eastWestStatus}），「${bottomVote.system}（${bottomVote.score}分）」壓力較顯著，宜先鞏固交付品質與現金緩衝，再評估擴張節奏。`
           : signalType === "矛盾信號"
-          ? `事業呈現跨體系拉鋸（綜合 ${weightedScore} 分・${eastWestStatus}）：「${topVote.system}（${topVote.score}分）」亮出推進舞台，但「${bottomVote.system}（${bottomVote.score}分）」同步示警阻力考核，宜集中火力打單一主戰場。`
+          ? `事業呈現跨體系拉鋸（綜合 ${weightedScore} 分・${eastWestStatus}）：「${topVote.system}（${topVote.score}分）」${contradictionLead(topVote, "亮出推進舞台", "同步偏向守勢考核", "訊號偏中性")}，同時「${bottomVote.system}（${bottomVote.score}分）」示警阻力，宜集中火力打單一主戰場。`
           : `事業加權 ${weightedScore} 分（${eastWestStatus}），由「${topVote.system}（${topVote.score}分）」領銜，適合靠長期專業作品與穩定交付累積不可替代性。`,
       counterEvidence: `先留意煞車點（「${bottomVote.system}」${bottomVote.score}分）：${bottomVote.finding}——推進重要職涯異動前，先針對此系統提醒的短板預留備案與現金緩衝。`,
     })
@@ -826,12 +843,14 @@ export function buildCrossVerification(
           ]
         : []),
     ],
-    ({ signalType, weightedScore, eastWestStatus, topVote, bottomVote }) => ({
+    ({ signalType, weightedScore, eastWestStatus, topVote, bottomVote, cautionW }) => ({
       consensusVerdict:
-        signalType === "強共識信號" && weightedScore >= 66
+        signalType === "強共識信號" && weightedScore >= 66 && cautionW < 0.6
           ? `多體系交叉印證財庫蓄能紮實（綜合 ${weightedScore} 分・${eastWestStatus}），核心優勢落在「${topVote.system}（${topVote.score}分）」；順應喜用【${bazi.dayMaster.xiYong[0]}】大運佈局長期複利勝率高。`
+          : signalType === "強共識信號" && (cautionW >= 0.6 || weightedScore < 60)
+          ? `財運多體系同步提示守成（綜合 ${weightedScore} 分・${eastWestStatus}），「${bottomVote.system}（${bottomVote.score}分）」風控權重偏高，宜先鎖安全墊、嚴控槓桿，再談加碼開源。`
           : signalType === "矛盾信號"
-          ? `財運呈現「有進帳管道但須防波動破口」（綜合 ${weightedScore} 分・${eastWestStatus}）：「${topVote.system}（${topVote.score}分）」利好開源，但「${bottomVote.system}（${bottomVote.score}分）」拉響風控提醒，宜嚴控槓桿倉位。`
+          ? `財運呈現進帳與波動並存（綜合 ${weightedScore} 分・${eastWestStatus}）：「${topVote.system}（${topVote.score}分）」${contradictionLead(topVote, "利好開源", "同步偏向守成風控", "訊號偏中性")}，同時「${bottomVote.system}（${bottomVote.score}分）」拉響提醒，宜嚴控槓桿倉位。`
           : `財運加權 ${weightedScore} 分（${eastWestStatus}），以「${topVote.system}（${topVote.score}分）」為首，走專業現金流與分帳儲蓄最能留住淨利。`,
       counterEvidence: `先留意煞車點（「${bottomVote.system}」${bottomVote.score}分）：${bottomVote.finding}——若逢忌神【${bazi.dayMaster.jiShen[0]}】流月切忌追高或重壓單一標的。`,
     })
@@ -907,11 +926,15 @@ export function buildCrossVerification(
           ]
         : []),
     ],
-    ({ signalType, weightedScore, eastWestStatus, topVote, bottomVote }) => ({
+    ({ signalType, weightedScore, eastWestStatus, topVote, bottomVote, cautionW }) => ({
       consensusVerdict:
         signalType === "矛盾信號" || spouseHasJi
-          ? `感情人際呈現張力與期待並存（綜合 ${weightedScore} 分・${eastWestStatus}）：「${topVote.system}（${topVote.score}分）」提供吸引與共鳴，但「${bottomVote.system}（${bottomVote.score}分）」提醒互動磨合點，宜立清溝通邊界。`
-          : `八字日支【${bazi.pillars[2].zhi}】、紫微夫妻宮與西洋月亮【${natalChart?.moonSign || western.sunSign}】互動協調（綜合 ${weightedScore} 分・${eastWestStatus}），以「${topVote.system}（${topVote.score}分）」最加分。`,
+          ? `感情人際呈現張力與期待並存（綜合 ${weightedScore} 分・${eastWestStatus}）：「${topVote.system}（${topVote.score}分）」${contradictionLead(topVote, "提供吸引與共鳴", "同步偏向磨合考核", "訊號偏中性")}，同時「${bottomVote.system}（${bottomVote.score}分）」提醒互動磨合點，宜立清溝通邊界。`
+          : signalType === "強共識信號" && (cautionW >= 0.6 || weightedScore < 60)
+          ? `感情人際多體系同步偏向謹慎（綜合 ${weightedScore} 分・${eastWestStatus}），「${bottomVote.system}（${bottomVote.score}分）」提醒互動成本偏高，宜先對齊期待與界線，再談推進關係。`
+          : weightedScore >= 60
+          ? `八字日支【${bazi.pillars[2].zhi}】、紫微夫妻宮與西洋月亮【${natalChart?.moonSign || western.sunSign}】互動協調（綜合 ${weightedScore} 分・${eastWestStatus}），以「${topVote.system}（${topVote.score}分）」最加分。`
+          : `感情人際加權 ${weightedScore} 分（${eastWestStatus}），整體偏向磨合觀察，以「${bottomVote.system}（${bottomVote.score}分）」作為溝通煞車線，先求節奏穩定。`,
       counterEvidence: `先留意煞車點（「${bottomVote.system}」${bottomVote.score}分）：${bottomVote.finding}——重要關係或合夥前建議同步用「雙人合盤」實測雙方五行互補度。`,
     })
   );
@@ -1095,13 +1118,15 @@ export function buildCrossVerification(
           ]
         : []),
     ],
-    ({ signalType, weightedScore, eastWestStatus, topVote, bottomVote }) => ({
+    ({ signalType, weightedScore, eastWestStatus, topVote, bottomVote, cautionW }) => ({
       consensusVerdict:
-        signalType === "強共識信號" && weightedScore >= 66
+        signalType === "強共識信號" && weightedScore >= 66 && cautionW < 0.6
           ? `${targetYear} 年（${kPoint?.ganZhi}）東西多體系同步看多（綜合 ${weightedScore} 分・${eastWestStatus}），由「${topVote.system}（${topVote.score}分）」領銜點火，屬於順風推進年！`
-          : signalType === "強共識信號" && weightedScore < 56
+          : signalType === "強共識信號" && (cautionW >= 0.6 || weightedScore < 56)
           ? `${targetYear} 年多體系一致提示防禦築底（綜合 ${weightedScore} 分・${eastWestStatus}），「${bottomVote.system}（${bottomVote.score}分）」壓力顯著，今年最大勝率來自嚴控槓桿與蓄積底盤。`
-          : `${targetYear} 年呈現機會與考驗並存（綜合 ${weightedScore} 分・${eastWestStatus}）：「${topVote.system}（${topVote.score}分）」帶來突破口，同時「${bottomVote.system}（${bottomVote.score}分）」提醒先試點驗證再加碼。`,
+          : signalType === "矛盾信號"
+          ? `${targetYear} 年呈現跨體系拉鋸（綜合 ${weightedScore} 分・${eastWestStatus}）：「${topVote.system}（${topVote.score}分）」${contradictionLead(topVote, "帶來突破口", "同步偏向守勢", "訊號偏中性")}，同時「${bottomVote.system}（${bottomVote.score}分）」提醒先試點驗證再加碼。`
+          : `${targetYear} 年呈現機會與考驗並存（綜合 ${weightedScore} 分・${eastWestStatus}）：「${topVote.system}（${topVote.score}分）」${contradictionLead(topVote, "帶來突破口", "偏向守勢提醒", "訊號偏中性")}，同時「${bottomVote.system}（${bottomVote.score}分）」提醒先試點驗證再加碼。`,
       counterEvidence: `先留意煞車點（「${bottomVote.system}」${bottomVote.score}分）：${bottomVote.finding}——今年推進重大計畫時務必以這項最低分訊號作為風控煞車線。`,
     })
   );

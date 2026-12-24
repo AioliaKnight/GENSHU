@@ -8,7 +8,8 @@
  */
 
 import type { BaziResult, ZiWeiResult } from "../types";
-import { buildZiWeiSixDomainsV2 } from "../data/ziweiSixDomainsDB";
+import { buildZiWeiSixDomainsV2, type ZiWeiLifeArenaDossier } from "../data/ziweiSixDomainsDB";
+import { scoreBandLabel } from "../scoreBands";
 import { detectHistoricalDst } from "./historicalDstAndDaYunEngine";
 
 export interface CounterEvidenceItem {
@@ -36,6 +37,61 @@ export interface HecanAuditReport {
   qaChecklist: { rule: string; passed: boolean; note: string }[];
 }
 
+type DomainPolarity = "順" | "中" | "逆";
+
+function domainPolarity(domain: ZiWeiLifeArenaDossier | undefined, fallbackScore = 68): DomainPolarity {
+  if (domain?.polarity) return domain.polarity;
+  const score = domain?.score ?? fallbackScore;
+  const band = scoreBandLabel(score);
+  if (score >= 68 || band === "強勢順風" || band === "偏順") return "順";
+  if (score <= 54) return "逆";
+  return "中";
+}
+
+function palaceTensionLabels(domain: ZiWeiLifeArenaDossier | undefined): string[] {
+  if (!domain) return [];
+  const labels: string[] = [];
+  if (domain.nativeJi) labels.push("化忌");
+  if (domain.hasKongJie) labels.push("空劫");
+  if (domain.nativeMal) labels.push("煞星");
+  if (domain.dimMajor) labels.push("主星落陷");
+  return labels;
+}
+
+function palaceTensionPhrase(domain: ZiWeiLifeArenaDossier | undefined, palaceName: string): string {
+  const labels = palaceTensionLabels(domain);
+  if (labels.length > 0) return `${palaceName}見${labels.join("、")}`;
+  const polarity = domainPolarity(domain);
+  if (polarity === "逆") return `${palaceName}分數落在宜守帶`;
+  if (polarity === "中") return `${palaceName}盤勢中性平穩`;
+  return `${palaceName}盤勢相對平穩`;
+}
+
+function alignByPolarity(
+  baziStrong: boolean,
+  zwPolarity: DomainPolarity,
+  mismatch: "顯著反證" | "部分分歧"
+): CounterEvidenceItem["alignment"] {
+  if (zwPolarity === "中") return "部分分歧";
+  const zwStrong = zwPolarity === "順";
+  return baziStrong === zwStrong ? "雙盤共振" : mismatch;
+}
+
+function dayBranchTensionKinds(bazi: BaziResult): string[] {
+  const dayZhi = bazi.pillars[2]?.zhi || "";
+  const kinds = new Set<string>();
+  for (const note of bazi.branchInteractions || []) {
+    const involvesDay = note.includes("日") || (note.includes("三刑") && Boolean(dayZhi) && note.includes(dayZhi));
+    if (!involvesDay) continue;
+    if (note.includes("沖")) kinds.add("沖");
+    if (note.includes("刑") || note.includes("三刑")) kinds.add("刑");
+    if (note.includes("害")) kinds.add("害");
+    if (note.includes("破")) kinds.add("破");
+    if (note.includes("三刑")) kinds.add("三刑");
+  }
+  return [...kinds];
+}
+
 export function runBaziZiWeiCounterEvidenceAudit(
   bazi: BaziResult,
   ziwei: ZiWeiResult
@@ -52,7 +108,6 @@ export function runBaziZiWeiCounterEvidenceAudit(
   const annualScore = bazi.annualTransit?.score ?? 68;
   const zwPressure = ziwei.targetYearInfo.pressureScore;
 
-  // Check if BaZi has strong wealth/official ten-god presence aligned with XiYong
   const tenGodList = bazi.tenGodDistribution || [];
   const wealthTg = tenGodList.filter((t) => t.key === "caiXing").reduce((s, t) => s + t.count, 0);
   const careerTg = tenGodList.filter((t) => t.key === "guanSha").reduce((s, t) => s + t.count, 0);
@@ -61,88 +116,125 @@ export function runBaziZiWeiCounterEvidenceAudit(
 
   // 1. Career Arena
   const bzCareerStrong = careerTg >= 1 && (bazi.patternAudit?.grade === "清純成格" || bazi.patternAudit?.grade === "成格帶救" || !bazi.patternAudit);
-  const zwCareerStrong = (zwCareer?.score ?? 68) >= 70;
+  const zwCareerPolarity = domainPolarity(zwCareer);
+  const careerAlignment = alignByPolarity(bzCareerStrong, zwCareerPolarity, "顯著反證");
+  const careerZwWeaker = bzCareerStrong && zwCareerPolarity !== "順";
+  const careerBzWeaker = !bzCareerStrong && zwCareerPolarity === "順";
   items.push({
     domain: "事業官祿",
     baziSignal: `${bazi.dayMaster.patternName}（${bazi.patternAudit?.grade || "常格"}・官殺 ${careerTg} 見）`,
-    ziweiSignal: `官祿宮【${zwCareer?.starsLabel || "主星"}】${zwCareer?.score ?? 68} 分（${zwCareer?.headline || "平衡"}）`,
-    alignment: bzCareerStrong === zwCareerStrong ? "雙盤共振" : "顯著反證",
+    ziweiSignal: `官祿宮【${zwCareer?.starsLabel || "主星"}】${zwCareer?.score ?? 68} 分（${zwCareer?.headline || "平衡"}・${zwCareerPolarity}）`,
+    alignment: careerAlignment,
     divergenceNote:
-      bzCareerStrong === zwCareerStrong
+      careerAlignment === "雙盤共振"
         ? "八字格局結構與紫微官祿盤勢方向一致，職涯主軸清晰可驗證。"
-        : bzCareerStrong && !zwCareerStrong
-        ? "反證提示：八字官殺成格有企圖心，但紫微官祿宮見煞忌或張力，代表外在舞台阻力高、易「有實力但升遷／資源卡關」。"
-        : "反證提示：紫微官祿星氣亮眼，但八字原局格局較雜或官殺偏弱，代表外在頭銜機會多但須強化長期制度落地。",
+        : careerAlignment === "部分分歧"
+        ? `八字與紫微官祿節奏未完全同頻：${palaceTensionPhrase(zwCareer, "官祿宮")}，宜把中性盤勢當成校準期，先補齊可驗證成果再擴舞台。`
+        : careerZwWeaker
+        ? `反證提示：八字官殺成格有企圖心，但${palaceTensionPhrase(zwCareer, "紫微官祿宮")}，弱側落在紫微官祿，代表外在舞台阻力偏高、容易有實力卻在升遷或資源上卡關。`
+        : careerBzWeaker
+        ? "反證提示：紫微官祿星氣較亮，但八字原局格局較雜或官殺偏弱，弱側落在八字職涯底盤，外在頭銜機會多但須強化長期制度落地。"
+        : `反證提示：事業兩盤方向不一致，弱側需先對齊；${palaceTensionPhrase(zwCareer, "官祿宮")}。`,
     resolutionAdvice:
-      bzCareerStrong === zwCareerStrong
+      careerAlignment === "雙盤共振"
         ? "順勢押注核心代表作賽道，將兩盤共識優勢最大化。"
         : "以「弱側防線」為優先校準：先補強短板（流程／人際／資源談判），再擴大舞台規模。",
   });
 
   // 2. Wealth Arena
-  const bzWealthStrong = wealthTg >= 1 && dmScore >= 40;
-  const zwWealthStrong = (zwWealth?.score ?? 68) >= 70;
+  const bzWealthStrong = wealthTg >= 1 && dmScore >= 50;
+  const zwWealthPolarity = domainPolarity(zwWealth);
+  const wealthAlignment = alignByPolarity(bzWealthStrong, zwWealthPolarity, "顯著反證");
+  const wealthZwWeaker = bzWealthStrong && zwWealthPolarity !== "順";
   items.push({
     domain: "財富現金流",
     baziSignal: `日主${bazi.dayMaster.strengthLabel}（${dmScore}分）・財星 ${wealthTg} 見・喜用${bazi.dayMaster.xiYong.join("、")}`,
-    ziweiSignal: `財帛宮【${zwWealth?.starsLabel || "主星"}】${zwWealth?.score ?? 68} 分（${zwWealth?.headline || "平衡"}）`,
-    alignment: bzWealthStrong === zwWealthStrong ? "雙盤共振" : "顯著反證",
+    ziweiSignal: `財帛宮【${zwWealth?.starsLabel || "主星"}】${zwWealth?.score ?? 68} 分（${zwWealth?.headline || "平衡"}・${zwWealthPolarity}）`,
+    alignment: wealthAlignment,
     divergenceNote:
-      bzWealthStrong === zwWealthStrong
+      wealthAlignment === "雙盤共振"
         ? "八字承財底盤與紫微財帛現金流訊號同頻，理財節奏容易抓準。"
-        : bzWealthStrong && !zwWealthStrong
-        ? "反證提示：八字具備進財底氣，但紫微財帛宮帶破口或空劫／化忌，屬「賺得到但留不住／資金週轉耗損」訊號。"
-        : "反證提示：紫微財星聚氣，但八字身弱難任重財或財星偏淡，切忌高槓桿博弈，宜採專業變現＋穩健定投。",
+        : wealthAlignment === "部分分歧"
+        ? `八字承財與紫微財帛尚未完全同頻：${palaceTensionPhrase(zwWealth, "財帛宮")}，宜先把現金流節奏對齊再談加碼。`
+        : wealthZwWeaker
+        ? `反證提示：八字具備進財底氣，但${palaceTensionPhrase(zwWealth, "紫微財帛宮")}，弱側落在紫微財帛，屬進帳與留存節奏不一致的訊號。`
+        : `反證提示：紫微財帛盤勢較順，但八字${dmScore < 50 ? "日主承財力未達中和門檻" : "財星偏淡"}，弱側落在八字承財底盤，宜採專業變現與穩健配置。`,
     resolutionAdvice:
-      bzWealthStrong === zwWealthStrong
+      wealthAlignment === "雙盤共振"
         ? "維持既定開源與資產配置紀律，逢喜用流年加碼核心部位。"
         : "採取「雙帳戶隔離」：進帳先自動鎖入 25–30% 不可動用底倉，堵住弱側破口。",
   });
 
   // 3. Relationship Arena
-  const spouseClash = (bazi.branchInteractions || []).some(
-    (t) => t.includes("沖") && t.includes("日")
-  );
-  const bzLoveSmooth = !spouseClash;
-  const zwLoveSmooth = (zwLove?.score ?? 68) >= 68;
+  const spouseTensionKinds = dayBranchTensionKinds(bazi);
+  const spouseTense = spouseTensionKinds.length > 0;
+  const bzLoveSmooth = !spouseTense;
+  const zwLovePolarity = domainPolarity(zwLove);
+  const zwLoveSmooth = zwLovePolarity === "順";
+  const loveAlignment: CounterEvidenceItem["alignment"] =
+    zwLovePolarity === "中" ? "部分分歧" : bzLoveSmooth === zwLoveSmooth ? "雙盤共振" : "部分分歧";
   items.push({
     domain: "感情伴侶",
-    baziSignal: `日支【${bazi.pillars[2]?.zhi || ""}】${spouseClash ? "見六沖張力" : "夫妻宮地支安穩"}`,
-    ziweiSignal: `夫妻宮【${zwLove?.starsLabel || "主星"}】${zwLove?.score ?? 68} 分（${zwLove?.headline || "平衡"}）`,
-    alignment: bzLoveSmooth === zwLoveSmooth ? "雙盤共振" : "部分分歧",
+    baziSignal: `日支【${bazi.pillars[2]?.zhi || ""}】${
+      spouseTense ? `見${spouseTensionKinds.join("、")}張力` : "夫妻宮地支安穩"
+    }`,
+    ziweiSignal: `夫妻宮【${zwLove?.starsLabel || "主星"}】${zwLove?.score ?? 68} 分（${zwLove?.headline || "平衡"}・${zwLovePolarity}）`,
+    alignment: loveAlignment,
     divergenceNote:
-      bzLoveSmooth === zwLoveSmooth
+      loveAlignment === "雙盤共振"
         ? "八字日支穩定度與紫微夫妻宮互動劇本高度吻合。"
+        : spouseTense && zwLoveSmooth
+        ? `八字日支見${spouseTensionKinds.join("、")}，紫微夫妻宮相對平順，弱側落在日支互動，日常相處宜先處理沖刑害破帶來的節奏摩擦。`
+        : spouseTense
+        ? `八字日支見${spouseTensionKinds.join("、")}，${palaceTensionPhrase(zwLove, "紫微夫妻宮")}，兩盤都提示關係節奏需要先對齊界線與冷靜機制。`
+        : !spouseTense && zwLovePolarity !== "順"
+        ? `八字日支相對安穩，但${palaceTensionPhrase(zwLove, "紫微夫妻宮")}，弱側落在夫妻宮期待與溝通邊界。`
         : "兩盤對親密關係的考驗層面不同：一方偏重日常相處節奏或外部環境變動，另一方偏重內在期待與溝通邊界。",
     resolutionAdvice: "關係維繫優先對齊「金錢觀、時間分配與衝突冷靜機制」，用明確約定取代猜心。",
   });
 
   // 4. Mind & Resilience Arena
   const bzBalanced = dmScore >= 38 && dmScore <= 68;
-  const zwMindSmooth = (zwMind?.score ?? 68) >= 68;
+  const bzExtremeWeak = dmScore < 38;
+  const bzExtremeStrong = dmScore > 68;
+  const zwMindPolarity = domainPolarity(zwMind);
+  const zwMindSmooth = zwMindPolarity === "順";
+  const mindAlignment: CounterEvidenceItem["alignment"] =
+    zwMindPolarity === "中" ? "部分分歧" : bzBalanced === zwMindSmooth ? "雙盤共振" : "部分分歧";
   items.push({
     domain: "福德身心",
     baziSignal: `五行強弱 ${bazi.dayMaster.strengthLabel}（${dmScore}分）`,
-    ziweiSignal: `福德宮【${zwMind?.starsLabel || "主星"}】${zwMind?.score ?? 68} 分（${zwMind?.headline || "平衡"}）`,
-    alignment: bzBalanced === zwMindSmooth ? "雙盤共振" : "部分分歧",
+    ziweiSignal: `福德宮【${zwMind?.starsLabel || "主星"}】${zwMind?.score ?? 68} 分（${zwMind?.headline || "平衡"}・${zwMindPolarity}）`,
+    alignment: mindAlignment,
     divergenceNote:
-      bzBalanced === zwMindSmooth
+      mindAlignment === "雙盤共振"
         ? "八字五行寒暖燥濕與紫微福德抗壓指標一致，情緒修復曲線可預期。"
-        : "表面體力或理性看似能扛，但潛意識思慮或睡眠節律存在隱性耗損，不宜等到疲憊爆發才休息。",
+        : bzBalanced && !zwMindSmooth
+        ? `八字五行相對平衡，但${palaceTensionPhrase(zwMind, "紫微福德宮")}，弱側落在福德身心；表面能扛，潛意識思慮或睡眠節律仍可能暗耗，休息宜前置。`
+        : !bzBalanced && zwMindSmooth
+        ? `紫微福德心境相對平順，但八字日主呈${bzExtremeWeak ? "身弱" : bzExtremeStrong ? "偏旺" : bazi.dayMaster.strengthLabel}，弱側落在八字體質負荷，作息與運動量需依日主強弱另行校準。`
+        : `身心兩盤尚未同頻：${palaceTensionPhrase(zwMind, "福德宮")}，同時日主強弱落在${bazi.dayMaster.strengthLabel}，修復節奏宜分開看。`,
     resolutionAdvice: "每週安排固定離線充電與規律運動，把情緒修復前置到高壓專案之前。",
   });
 
   // 5. External Expansion Arena
   const hasXiTravel = xiYongSet.has(bazi.pillars[0]?.ganElement || "木") || xiYongSet.has(bazi.pillars[3]?.ganElement || "火");
-  const zwMigStrong = (zwMig?.score ?? 68) >= 70;
+  const zwMigPolarity = domainPolarity(zwMig);
+  const zwMigStrong = zwMigPolarity === "順";
+  const migAlignment: CounterEvidenceItem["alignment"] =
+    zwMigPolarity === "中" ? "部分分歧" : hasXiTravel === zwMigStrong ? "雙盤共振" : "部分分歧";
   items.push({
     domain: "外拓貴人",
     baziSignal: `年月時柱喜用照應${hasXiTravel ? "偏旺" : "平穩"}`,
-    ziweiSignal: `遷移宮【${zwMig?.starsLabel || "主星"}】${zwMig?.score ?? 68} 分（${zwMig?.headline || "平衡"}）`,
-    alignment: hasXiTravel === zwMigStrong ? "雙盤共振" : "部分分歧",
+    ziweiSignal: `遷移宮【${zwMig?.starsLabel || "主星"}】${zwMig?.score ?? 68} 分（${zwMig?.headline || "平衡"}・${zwMigPolarity}）`,
+    alignment: migAlignment,
     divergenceNote:
-      hasXiTravel === zwMigStrong
+      migAlignment === "雙盤共振"
         ? "外在平台能見度與貴人磁場訊號同步，主動跨圈連結回報率高。"
+        : hasXiTravel && zwMigPolarity !== "順"
+        ? `八字外拓喜用較有照應，但${palaceTensionPhrase(zwMig, "紫微遷移宮")}，弱側落在遷移宮，跨區合作須提高篩選成本。`
+        : !hasXiTravel && zwMigStrong
+        ? "紫微遷移舞台較開，但八字年月時柱喜用照應平穩，弱側落在八字外拓底盤，宜先深耕少數守信盟友。"
         : "外部機會存在但篩選成本較高，跨區合作須兼顧信用背調與合約留痕。",
     resolutionAdvice: "鎖定 3–5 位長期守信的核心盟友深耕，遠勝廣撒無效社交。",
   });
@@ -170,6 +262,7 @@ export function runBaziZiWeiCounterEvidenceAudit(
   });
 
   const convergenceCount = items.filter((i) => i.alignment === "雙盤共振").length;
+  const partialCount = items.filter((i) => i.alignment === "部分分歧").length;
   const divergenceCount = items.filter((i) => i.alignment === "顯著反證").length;
 
   // Confidence Breakdown (Shichen boundary, DST, Cross-System Consensus)
@@ -198,7 +291,7 @@ export function runBaziZiWeiCounterEvidenceAudit(
     {
       label: "八字×紫微共識率",
       status: divergenceCount >= 3 ? "留意" : "穩定",
-      detail: `六大核心切面中 ${convergenceCount} 項雙盤共振、${divergenceCount} 項顯著反證；反證處正是現實中最需建立防線的結構盲點。`,
+      detail: `六大核心切面中 ${convergenceCount} 項雙盤共振、${partialCount} 項部分分歧、${divergenceCount} 項顯著反證；反證處正是現實中最需建立防線的結構盲點。`,
     },
   ];
 
@@ -216,7 +309,7 @@ export function runBaziZiWeiCounterEvidenceAudit(
     {
       rule: "跨系統反證強制揭露",
       passed: true,
-      note: `已完整並列 ${divergenceCount} 項反證與弱側防線建議，杜絕報喜不報憂`,
+      note: `已完整並列 ${divergenceCount} 項反證、${partialCount} 項部分分歧與弱側防線建議，杜絕報喜不報憂`,
     },
     {
       rule: "歷史夏令時與真太陽時基準",
