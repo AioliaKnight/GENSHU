@@ -312,7 +312,7 @@ export function buildRealLifeCalibrationReport(params: {
         score,
         level: score >= 68 ? "高度有感" : score >= 50 ? "中度牽動" : "平穩觀察",
         phenomenon:
-          score >= 58
+          score >= 50
             ? pickEditorial(`${chartSeed}-wea-h`, [
                 `${targetYear} 年流年走「${annualGanTenGod}×${annualZhiTenGod}」，容易遇到額外開銷、人情週轉、熟人邀約合夥或高報酬誘因，帳面流動與實際留存易出現落差。`,
                 `對 ${dmTag} 而言，今年財務面暗藏「看得到流水、留不住淨利」的考驗，合夥分潤不清或衝動加碼特別容易吃掉安全墊。`,
@@ -325,7 +325,7 @@ export function buildRealLifeCalibrationReport(params: {
               ]),
         trigger: triggerText,
         action:
-          score >= 58
+          score >= 50
             ? pickEditorial(`${chartSeed}-wea-ah`, [
                 `今年嚴守「不作保、不口頭合夥、不碰看不懂的高報酬項目」，凡超過月收入三成的支出強制留 48 小時冷靜期。`,
                 `先把 6 個月緊急預備金鎖進獨立帳戶，所有合作出資一律先看白紙黑字權責與退場條款再談情面。`,
@@ -361,7 +361,7 @@ export function buildRealLifeCalibrationReport(params: {
         score,
         level: score >= 68 ? "高度有感" : score >= 50 ? "中度牽動" : "平穩觀察",
         phenomenon:
-          score >= 60
+          score >= 50
             ? pickEditorial(`${chartSeed}-hlt-h`, [
                 `${targetYear} 年工作與心理負荷容易疊加（原局${maxEl}氣 ${Math.round(maxPct)}%），若持續熬夜硬撐，睡眠品質、體力恢復與情緒韌性會明顯下降。`,
                 `今年流年壓力指數達 ${ziwei.targetYearInfo.pressureScore}/100，${dmTag} 較容易因為思慮停不下來或責任過重而出現慢性疲勞。`,
@@ -374,7 +374,7 @@ export function buildRealLifeCalibrationReport(params: {
               ]),
         trigger: triggerText,
         action:
-          score >= 60
+          score >= 50
             ? pickEditorial(`${chartSeed}-hlt-ah`, [
                 `把年度例行健檢、固定運動與就寢底線排進日程，並特別照顧「${ELEMENT_STRESS_MAP[maxEl].organAxis}」；低落時主動找親友或專業人員聊聊。`,
                 `每週預留至少兩個「零訊息干擾」的修復時段，減少咖啡因硬撐與深夜滑手機，先把睡眠品質救回來。`,
@@ -392,12 +392,16 @@ export function buildRealLifeCalibrationReport(params: {
         30 +
           (natalHasPostHorseClash ? 26 : isPostHorseYear ? 10 : 0) +
           (hasHard(monthSlot?.relations) ? 20 : 0) +
-          (careerOv?.severity === "高壓疊忌" ? 14 : careerOv?.severity === "雙祿共振" ? 18 : 0) +
-          (travelOv?.severity === "高壓疊忌" || travelOv?.severity === "雙祿共振" ? 14 : 0)
+          (careerOv?.severity === "高壓疊忌" ? 14 : 0) +
+          (travelOv?.severity === "高壓疊忌" ? 14 : 0)
       );
       const monthRels = monthSlot ? monthSlot.relations.filter((r) => r !== "無") : [];
       const triggerText = [
-        natalHasPostHorseClash ? `驛馬(${transitBranch})沖動原局` : isPostHorseYear ? `流年見驛馬(${transitBranch})` : "",
+        natalHasPostHorseClash
+          ? `原局驛馬支受流年【${transitBranch}】沖動`
+          : isPostHorseYear
+          ? `流年地支【${transitBranch}】本身即驛馬`
+          : "",
         monthRels.length > 0
           ? `月柱(${monthP.ganZhi})見「${monthRels.join("、")}」`
           : "",
@@ -412,7 +416,7 @@ export function buildRealLifeCalibrationReport(params: {
         score,
         level: score >= 68 ? "高度有感" : score >= 50 ? "中度牽動" : "平穩觀察",
         phenomenon:
-          score >= 60
+          score >= 50
             ? pickEditorial(`${chartSeed}-car-h`, [
                 `${targetYear} 年月柱 ${monthP.ganZhi} 與遷移動能同步抬頭，職務調整、轉職面試、跨城出差、搬遷或接觸異地／海外機會的機率明顯升高。`,
                 `對 ${dmTag} 而言，今年 ${annualGanZhi} 帶來明顯的「動中求變」訊號，工作內容重組、跨部門調度或拓展外地市場特別有感。`,
@@ -425,7 +429,7 @@ export function buildRealLifeCalibrationReport(params: {
               ]),
         trigger: triggerText,
         action:
-          score >= 60
+          score >= 50
             ? pickEditorial(`${chartSeed}-car-ah`, [
                 `提前更新履歷、作品集與備案計畫；任何換軌或遠行前先確認合約權責與 6 個月現金緩衝是否足夠。`,
                 `把變動當成談判籌碼而非被動接受：主動接觸跨區專案或外部市場行情，讓自己手握至少兩個選項。`,

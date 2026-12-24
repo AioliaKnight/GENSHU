@@ -61,6 +61,7 @@ import {
   classifyBaziPatternState,
   computeClashRootDecay,
 } from "./baziPatternStateEngine";
+import { dayMasterStrengthTier, dayMasterWealthCopy } from "../utils/dayMasterStrength";
 
 export {
   GAN_ELEMENT,
@@ -279,6 +280,8 @@ export function calculateBazi(input: BirthInput, precomputedTrueSolar?: TrueSola
   else strengthLabel = "身弱";
 
   const isStrong = strengthScore >= 50;
+  const strengthTier = dayMasterStrengthTier(strengthScore);
+  const wealthCopy = dayMasterWealthCopy(strengthScore);
 
   // Seasonal TiaoHou urgency score for ranking XiYong candidates (respecting FuYi polarity!)
   const seasonUrgencyBonus = (el: ElementName): number => {
@@ -292,12 +295,15 @@ export function calculateBazi(input: BirthInput, precomputedTrueSolar?: TrueSola
   // True Follow-Weak (從格) follows the dominant non-support elements instead of fighting them!
   let xiYong: ElementName[];
   let jiShen: ElementName[];
-  if (isTrueFollow) {
+  if (isTrueFollow || patternState.kind === "假從") {
     const dominantNonSupport = ([outputEl, wealthEl, powerEl] as ElementName[]).sort(
       (a, b) => weights[b] - weights[a]
     );
     xiYong = dominantNonSupport.slice(0, 2);
     jiShen = [resourceEl, dmEl];
+  } else if (patternState.kind === "專旺") {
+    xiYong = [dmEl, outputEl];
+    jiShen = [powerEl, resourceEl];
   } else if (isStrong) {
     // Prioritize seasonal climate urgent & scarcer elements among [output, wealth, power] for true balance
     const baseOrder: ElementName[] = [outputEl, wealthEl, powerEl];
@@ -568,9 +574,7 @@ export function calculateBazi(input: BirthInput, precomputedTrueSolar?: TrueSola
     modeTitle: wealthModeBase.modeTitle,
     coreLeverage: wealthModeBase.coreLeverage,
     pitfall: wealthModeBase.pitfall,
-    strengthNote: isStrong
-      ? `日主${strengthLabel}（${strengthScore}分），屬「主動開源扛壓型」——敢於承擔業務波動與高難度交付，利於放大個人定價權與主動資產配置。`
-      : `日主${strengthLabel}（${strengthScore}分），屬「借平台與系統複利型」——切忌單兵硬扛高槓桿，透過優質團隊、自動化產品或高信任顧問模式最能穩健致富。`,
+    strengthNote: `日主${strengthLabel}（${strengthScore}分），${wealthCopy.analysisLead}`,
   };
 
   // Authentic Nine-Classics Verbatim Citations + Modern Plain-Language Translations
@@ -597,13 +601,17 @@ export function calculateBazi(input: BirthInput, precomputedTrueSolar?: TrueSola
       excerpt: DI_TIAN_SUI_STEM[dayGan] || "「能知衰旺之真機，其於三命之奧，思過半矣。」",
       interpretation: isTrueFollow
         ? `原局印比無根（得地 0 柱，幫身比重僅 ${strengthScore}%），呈「從格傾向」，依《滴天髓》順勢而從，喜順從【${xiYong.join("、")}】大勢，切忌逆勢微弱印比破格（仍須結合大運驗證真假從）。`
-        : isStrong
+        : strengthTier === "身強"
         ? `命局印比幫身比重達 ${strengthScore}%（得令：${deLing ? "是" : "否"}，得地 ${deDiCount} 柱，含藏干加權），氣勢偏旺，宜以【${xiYong.join("、")}】洩秀耗身取貴。`
+        : strengthTier === "中和"
+        ? `命局印比幫身比重為 ${strengthScore}%（得令：${deLing ? "是" : "否"}，得地 ${deDiCount} 柱，含藏干加權），日主落在中和帶，宜以【${xiYong.join("、")}】維持流通，隨歲運微調補洩。`
         : `命局印比幫身比重為 ${strengthScore}%（得令：${deLing ? "是" : "否"}，得地 ${deDiCount} 柱，含藏干加權），宜以【${xiYong.join("、")}】生扶強根，忌再逢【${jiShen.slice(0, 2).join("、")}】過度克洩。`,
       plainTranslation: isTrueFollow
         ? `你天生具備極高的環境適應與「借大勢起飛」天賦，關鍵是選對賽道與平台順勢而行，不必硬碰硬跟大趨勢對作。`
-        : isStrong
+        : strengthTier === "身強"
         ? `【${dayGan}${GAN_ELEMENT[dayGan]}】本元蓄電量足（身強指數 ${strengthScore}%），抗壓與執行底氣夠厚；別把能量悶在心裡空轉，越敢主動輸出作品、扛關鍵專案並往【${xiYong.join("、")}】賽道釋放，回報放大越明顯。`
+        : strengthTier === "中和"
+        ? `【${dayGan}${GAN_ELEMENT[dayGan]}】落在中和帶（身強指數 ${strengthScore}%），既能扛日常開拓，也適合搭配平台與制度；把力氣放在【${xiYong.join("、")}】賽道，比把自己誤判成弱勢更貼近盤面。`
         : `【${dayGan}${GAN_ELEMENT[dayGan]}】屬於反應細膩、擅長順勢借力的體質（身強指數 ${strengthScore}%），單打硬扛最容易耗乾電力；挑對能撐腰的平台、導師或補【${xiYong.join("、")}】氣場的夥伴，反而能四兩撥千斤。`,
       basis: `藏干加權五行：木${elements.木.pct}% 火${elements.火.pct}% 土${elements.土.pct}% 金${elements.金.pct}% 水${elements.水.pct}%`,
     },
@@ -1042,9 +1050,7 @@ export function calculateBazi(input: BirthInput, precomputedTrueSolar?: TrueSola
       pros: `${dmEd.gift}`,
       cons: `${dmEd.shadow}`,
       verdict: `直斷：${dmEd.bottomLine}`,
-      advice: isStrong
-        ? `你能量底盤厚、主見硬，最該把銳氣投向高門檻作品與開疆任務，少在日常小事上跟人爭輸贏。`
-        : `你心思細、觀察深，勝在借勢協作與精準切入；切忌為了證明自己而把所有責任硬扛上身。`,
+      advice: wealthCopy.careerAdvice,
       basis: `日柱${pillars[2].ganZhi}(${pillars[2].naYin})｜強弱 ${strengthScore} 分`,
     },
     {
@@ -1083,15 +1089,13 @@ export function calculateBazi(input: BirthInput, precomputedTrueSolar?: TrueSola
             (hasClash ? -5 : 2)
         )
       ),
-      badge: isStrong ? "身強任財・主動創富" : "身弱借勢・系統蓄財",
-      analysis: `原局五行【${dominantElEntry?.[0]}】最旺（${dominantElEntry?.[1].pct}%）、【${weakestElEntry?.[0]}】最弱（${weakestElEntry?.[1].pct}%）。${dmEd.moneyTruth} ${isStrong ? "身強能承受較高市場波動，逢喜用財星與食傷歲運具備拉開資產級距的爆發力。" : "身偏弱代表財來時容易伴隨極大工作負荷或情緒壓力，切忌單兵高槓桿硬拚，靠團隊分潤、專業訂閱與長期定投反而留得住大錢。"}`,
+      badge: wealthCopy.badge,
+      analysis: `原局五行【${dominantElEntry?.[0]}】最旺（${dominantElEntry?.[1].pct}%）、【${weakestElEntry?.[0]}】最弱（${weakestElEntry?.[1].pct}%）。${dmEd.moneyTruth} ${wealthCopy.analysisLead}`,
       pros: hasWealthStar
-        ? `命局自帶財星氣機且${isStrong ? "身強能承財" : "懂得精算現金流"}，只要踩對【${xiYong.join("、")}】行業，變現效率不差。`
+        ? `命局自帶財星氣機且${strengthTier === "身弱" ? "懂得精算現金流" : "承財節奏清楚"}，只要踩對【${xiYong.join("、")}】行業，變現效率不差。`
         : `雖非單純靠財星露白之局，但可憑「專業壁壘／權責定價」換取高毛利收入，反而較少捲入低價紅海。`,
-      cons: isStrong
-        ? `最怕順風年自信過頭、盲目擴張或替人扛風險，賺得快但守不住淨利。`
-        : `最怕「見財心急、硬扛超額槓桿」，一旦遇忌神【${jiShen[0]}】年份，資金鏈與體力會同時吃緊。`,
-      verdict: `直斷：${isStrong ? "你能賺波段大錢，但必須用冷酷分帳強制鎖利" : "你的大財在系統與長期複利，絕不碰高槓桿短線博弈"}。`,
+      cons: strengthTier === "身弱" ? `最怕「見財心急、硬扛超額槓桿」，一旦遇忌神【${jiShen[0]}】年份，資金鏈與體力會同時吃緊。` : wealthCopy.wealthCons,
+      verdict: `直斷：${wealthCopy.wealthVerdict}。`,
       advice: `嚴守「喜用【${xiYong.join("、")}】年份放大底倉、忌神【${jiShen[0]}】年份現金為王」鐵律。`,
       basis: `喜用神【${xiYong.join("、")}】｜忌神【${jiShen.join("、")}】`,
     },

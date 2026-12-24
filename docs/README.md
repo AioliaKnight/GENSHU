@@ -34,7 +34,7 @@
 
 ## 2. 五層文件分類架構（L0–L4）與全倉地圖
 
-> **AI 三段式載入協定**：開工先讀 **L0**（`docs/PROJECT_STATE.generated.md`、`docs/CODEBASE_MAP.generated.md`）拿 100% 即時事實 → 再讀 **L1**（`AGENTS.md`、`docs/AGENT_ROUTING.md`）確認紅線與變更路由 → 最後依 `.agent/CATALOG.md` 僅載入該任務對應的單一 **L2／L3／L4** 規格與 Skill。
+> **AI 三段式載入協定**：開工先讀 **L0**（`docs/PROJECT_STATE.generated.md`、`docs/CODEBASE_MAP.generated.md`）拿 100% 即時事實 → 再讀 **L1**（`AGENTS.md`、`docs/AGENT_ROUTING.md`；Claude Code 由 `CLAUDE.md` 轉入，Cursor 由 `.cursor/rules/genshu-core.mdc` 轉入）確認紅線與變更路由 → 最後依 `.agent/CATALOG.md` 僅載入該任務對應的單一 **L2／L3／L4** 規格與 Skill。
 
 ### A. AI 代理與工程師必讀（L0–L2 Engineering & AI Onboarding）
 
@@ -43,11 +43,14 @@
 | [`docs/PROJECT_STATE.generated.md`](./PROJECT_STATE.generated.md) | `[AUTO]` | **L0 全域即時快照**：版本、DB、引擎、API、路由、靈獸與塔羅模組樹唯一即時清單 |
 | [`docs/CODEBASE_MAP.generated.md`](./CODEBASE_MAP.generated.md) | `[AUTO]` | **L0 程式地圖**：分層模組、行數、匯入者、shim 與 `>1500L` 警示、npm scripts 矩陣 |
 | [`AGENTS.md`](../AGENTS.md) | `[LIVING]` | **L1 AI 代理最高契約**：不可違反的工程不變量、Always/Ask First/Never 邊界與閘門選擇 |
+| [`CLAUDE.md`](../CLAUDE.md) | `[LIVING]` | **L1 Claude Code 入口**：只指向 `AGENTS.md`、L0 快照、任務路由與程式地圖，不另寫一套規則 |
+| [`.cursor/rules/genshu-core.mdc`](../.cursor/rules/genshu-core.mdc) | `[LIVING]` | **L1 Cursor／Grok Build 常駐規則**：`alwaysApply` 指標，載入根契約、任務路由與子目錄 `AGENTS.md` |
 | [`docs/AGENT_ROUTING.md`](./AGENT_ROUTING.md) | `[LIVING]` | **L1 任務對檔案路由**：12 類任務的必讀文件、修改路徑、Ask-First、Gate 與 Skill 套件 |
+| [`src/lib/data/AGENTS.md`](../src/lib/data/AGENTS.md) · [`src/lib/engines/AGENTS.md`](../src/lib/engines/AGENTS.md) · [`src/components/AGENTS.md`](../src/components/AGENTS.md) · [`src/app/api/AGENTS.md`](../src/app/api/AGENTS.md) · [`src/features/tarot/AGENTS.md`](../src/features/tarot/AGENTS.md) | `[LIVING]` | **L1 子目錄契約**：詞庫 108 上限、引擎確定性、UI 工效、API／MCP 事實層、塔羅離線子站 |
 | [`.agent/CATALOG.md`](../.agent/CATALOG.md) · [`.agent/workflows/`](../.agent/workflows/) | `[LIVING]` | **L1 代理技能中樞**：15 套 Skill 角色套件包、常駐規則 `genshu-core.md` 與 4 條工作流 |
 | [`docs/DEVIATIONS.md`](./DEVIATIONS.md) | `[LIVING]` | **L1 刻意架構決策登錄簿**：記錄程式碼與歷史文件間的刻意取捨，防止 AI 誤改既有決策 |
 | [`docs/WORKFLOW_AUDIT_RAG.md`](./WORKFLOW_AUDIT_RAG.md) | `[LIVING]` | **L1 工作流減法與 RAG**：先檢索再動手、依批型只跑一個閘門 |
-| [`docs/AI_DEVELOPER_GUIDE.md`](./AI_DEVELOPER_GUIDE.md) | `[AUTO]`+`[LIVING]` | **L2 完整程式碼圖譜**：5 層單向依賴、20 頁「UI ↔ Engine ↔ DB」矩陣、API 契約、任務劇本與母子站 SSOT |
+| [`docs/AI_DEVELOPER_GUIDE.md`](./AI_DEVELOPER_GUIDE.md) | `[AUTO]`+`[LIVING]` | **L2 開發劇本與頁面擁有權**：20 頁「UI ↔ Engine ↔ DB」矩陣、領域陷阱、§6 任務劇本與 SEO SSOT；架構 DAG 改指向 `ARCHITECTURE.md` |
 | [`docs/SCORE_THRESHOLDS.md`](./SCORE_THRESHOLDS.md) | `[LIVING]` | **L2 分數門檻登錄簿**：`scoreBands.ts` 與各引擎／元件硬編碼門檻（含檔名行號） |
 | [`docs/TAROT_APP_ARCHITECTURE.md`](./TAROT_APP_ARCHITECTURE.md) | `[LIVING]` | **L2 獨立塔羅 APP 架構**：`src/features/tarot/` 五層解耦、78 張無框牌面、配樂、學院與雙商店合規 |
 | [`docs/TAROT_PRINT_SPEC.md`](./TAROT_PRINT_SPEC.md) | `[STABLE]` | **L2 塔羅印刷規格**：成品尺寸、出血、安全邊界與印前母版管線 |
@@ -56,7 +59,7 @@
 | [`docs/MASCOT_COMPANION_AND_RITUAL_SYSTEM.md`](./MASCOT_COMPANION_AND_RITUAL_SYSTEM.md) | `[LIVING]` | **L2 書房三靈獸陪伴與打卡規格**：三靈獸角色聖經、零跨物種錯亂表與成就 Schema |
 | [`docs/DATABASE_ROADMAP.md`](./DATABASE_ROADMAP.md) | `[LIVING]` | **L2 詞庫加深路線**：維持 108 座上限，就地擴充既有敘事檔 |
 | [`docs/SEO_CRAWLER_POLICY_AND_SUBMISSION.md`](./SEO_CRAWLER_POLICY_AND_SUBMISSION.md) | `[LIVING]` | **L2 爬蟲政策**：要引用、不要訓練，以及搜尋引擎提交清單 |
-| [`ARCHITECTURE.md`](../ARCHITECTURE.md) | `[LIVING]` | **L2 系統與商業生態架構白皮書**：Mermaid 高階架構圖、目錄清單、效能邊界與 CI/CD 閘門 |
+| [`ARCHITECTURE.md`](../ARCHITECTURE.md) | `[LIVING]` | **L2 系統架構與 Layer DAG**：高階架構圖、單向分層、API 契約總覽與多殼演進；即時規模改指向 L0 快照與程式地圖 |
 | [`CONTRIBUTING.md`](../CONTRIBUTING.md) | `[LIVING]` | **L1 協作與提交流程規範**：環境需求、必跑閘門、Conventional Commits 與雙主題規範 |
 | [`CHANGELOG.md`](../CHANGELOG.md) | `[LIVING]` | **近期版本變更日誌**：保留近期發版紀錄；早期完整歷史歸檔於 [`docs/archive/CHANGELOG_ARCHIVE.md`](./archive/CHANGELOG_ARCHIVE.md)（`[ARCHIVE]`） |
 

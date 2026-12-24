@@ -114,11 +114,16 @@ export function calculateFengShui(
     const personalBad = meta.inauspicious[slot.dir];
 
     const isMalefic = sm.nature === "凶煞須化";
+    const isAuspiciousStar = sm.nature === "大吉旺星" || sm.nature === "吉星";
     let personalMatch: FengShuiAnnualPalace["personalMatch"] = "中宮總樞";
     if (personalGood) {
-      personalMatch = isMalefic ? "個人吉方・流年須化煞" : "雙吉疊旺（年度首選）";
+      personalMatch = isMalefic
+        ? "個人吉方・流年須化煞"
+        : isAuspiciousStar
+        ? "雙吉疊旺（年度首選）"
+        : "個人吉方・流年平星";
     } else if (personalBad) {
-      personalMatch = sm.nature === "大吉旺星" || sm.nature === "吉星" ? "流年吉星・可借勢活用" : "雙重留意（宜靜守化煞）";
+      personalMatch = isAuspiciousStar ? "流年吉星・可借勢活用" : "雙重留意（宜靜守化煞）";
     }
 
     const actionMeta = buildFengShuiPalaceAction({

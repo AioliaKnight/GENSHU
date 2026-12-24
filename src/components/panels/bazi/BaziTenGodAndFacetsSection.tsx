@@ -9,6 +9,7 @@ import {
   computeSexagenaryYearPillar,
   computeTransitNatalCollisions,
 } from "@/lib/engines/baziInteractionsEngine";
+import { scoreBandBarColor, scoreBandPillClass } from "@/lib/scoreBands";
 
 type FacetFilterMode = "all" | "strengths" | "watchouts";
 
@@ -57,15 +58,15 @@ export function BaziTenGodAndFacetsSection({ bazi }: { bazi: BaziResult }) {
       avg,
       top: sorted[0],
       bottom: sorted[sorted.length - 1],
-      highCount: list.filter((f) => f.score >= 78).length,
-      watchCount: list.filter((f) => f.score < 78).length,
+      highCount: list.filter((f) => f.score >= 68).length,
+      watchCount: list.filter((f) => f.score < 68).length,
     };
   }, [bazi.facetCommentaries]);
 
   const filteredFacets = useMemo(() => {
     const list = bazi.facetCommentaries || [];
-    if (facetFilter === "strengths") return list.filter((f) => f.score >= 78);
-    if (facetFilter === "watchouts") return list.filter((f) => f.score < 78);
+    if (facetFilter === "strengths") return list.filter((f) => f.score >= 68);
+    if (facetFilter === "watchouts") return list.filter((f) => f.score < 68);
     return list;
   }, [bazi.facetCommentaries, facetFilter]);
 
@@ -331,7 +332,7 @@ export function BaziTenGodAndFacetsSection({ bazi }: { bazi: BaziResult }) {
                 </span>
               </div>
               <span className="text-[11.5px] text-[var(--text-muted)]">
-                以 78 分為優勢與結構提醒分界
+                以 68 分（偏順）為優勢與結構提醒分界
               </span>
             </div>
           )}
@@ -353,7 +354,7 @@ export function BaziTenGodAndFacetsSection({ bazi }: { bazi: BaziResult }) {
                   <div className="space-y-2.5">
                     <div className="flex items-center justify-between gap-2">
                       <h4 className="font-serif-editorial font-bold text-base">{f.title}</h4>
-                      <span className="text-xs font-mono font-bold px-2 py-0.5 rounded-md pill-gold">
+                      <span className={`text-xs font-mono font-bold px-2 py-0.5 rounded-md ${scoreBandPillClass(f.score)}`}>
                         {f.score} 分
                       </span>
                     </div>
@@ -364,16 +365,11 @@ export function BaziTenGodAndFacetsSection({ bazi }: { bazi: BaziResult }) {
                         animate={{ width: `${Math.min(100, Math.max(15, f.score))}%` }}
                         transition={{ duration: 0.6, delay: 0.1 + idx * 0.04 }}
                         style={{
-                          backgroundColor:
-                            f.score >= 82
-                              ? "var(--accent-jade)"
-                              : f.score >= 70
-                              ? "var(--accent-gold)"
-                              : "var(--accent-cinnabar)",
+                          backgroundColor: scoreBandBarColor(f.score),
                         }}
                       />
                     </div>
-                    <span className="inline-block text-[11.5px] px-2.5 py-0.5 rounded-full pill-cinnabar font-bold">
+                    <span className={`inline-block text-[11.5px] px-2.5 py-0.5 rounded-full font-bold ${scoreBandPillClass(f.score)}`}>
                       {f.badge}
                     </span>
                     <p className="text-xs sm:text-[13px] leading-[1.8] text-[var(--text-main)]/92">
