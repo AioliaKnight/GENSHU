@@ -317,9 +317,9 @@ GENSHU 守住四大支柱——**多派並列、實算透明、溫柔有界、�
 | 主排盤載入器 | `GenshuChartLoader` | 外環飾金刻度 11s 順旋、內核太極 16s 逆轉，支援 `done` 定樞靜止態 |
 | 輕量與起卦載入 | `GenshuInlineSpinner` / `GenshuBreathLoader` | 16–48px 按鈕星軌微旋與 3.8s 宋版菱圓呼吸過場；全數內建 `prefers-reduced-motion` 無障礙靜止降級 |
 
-### 9.3 十六大命理專館現代藝術幾何圖標系統（Iconography V2）
+### 9.3 二十大專館青瓷高對比現代藝術幾何圖標系統（Iconography V3）
 
-全站 16 大命理與工坊專館採統一 `24×24` 現代藝術幾何圖標系統，封裝於共用元件 `src/components/brand/GenshuHallIcons.tsx`（支援 `surface="auto" | "yang" | "celadon" | "obsidian"` 與路由反查 `getHallIconByRoute()`）：
+全站 20 大模組與命理專館（含總覽、東西論證、人生專論、活盤實驗室）採統一 `24×24` 青瓷高對比現代藝術幾何圖標系統，主骨架 `1.85px–2.0px` 濃墨線搭配 22% 官窯青幾何色面與單點硃砂，封裝於共用元件 `src/components/brand/GenshuHallIcons.tsx`（支援 `surface="auto" | "yang" | "celadon" | "obsidian"` 與路由反查 `getHallIconByRoute()`）：
 
 | 語意圖層 | 造型與線寬規格 | 材質基底對映 | 設計作用 |
 | :--- | :--- | :--- | :--- |

@@ -10,7 +10,6 @@ import { BrandEmblem, BrandLockup } from "@/components/common/BrandEmblem";
 import { HALL_ICON_COMPONENTS } from "@/components/brand/GenshuHallIcons";
 import { STUDIO_ROUTES } from "@/lib/seoRoutes";
 import {
-  Activity,
   ArrowRight,
   BookMarked,
   BookOpen,
@@ -20,11 +19,9 @@ import {
   LayoutGrid,
   Moon,
   Orbit,
-  Scale,
   ScrollText,
   Search,
   Sun,
-  UserCheck,
   X,
 } from "lucide-react";
 
@@ -68,28 +65,28 @@ export const NAV_GROUPS: NavGroupConfig[] = [
         label: "原廠總論",
         shortLabel: "總論",
         desc: "一頁看懂你的天賦強項、年度節奏與個人長信",
-        icon: ScrollText,
+        icon: HALL_ICON_COMPONENTS.overview,
       },
       {
         key: "cross",
         label: "東西論證",
         shortLabel: "論證",
         desc: "把東方命理與西方占星擺在一起對照・看清優勢與差異",
-        icon: Scale,
+        icon: HALL_ICON_COMPONENTS.cross,
       },
       {
         key: "personal",
         label: "人生專論",
         shortLabel: "專論",
         desc: "性格、職涯、財富、感情、健康與貴人六大生活指南",
-        icon: UserCheck,
+        icon: HALL_ICON_COMPONENTS.personal,
       },
       {
         key: "living-chart",
         label: "活盤實驗室",
         shortLabel: "活盤",
         desc: "隨時間更新的活盤紀錄・日常回饋與狀態追蹤",
-        icon: Activity,
+        icon: HALL_ICON_COMPONENTS["living-chart"],
       },
     ],
   },
@@ -474,13 +471,13 @@ export function MobileBottomNav({
         }`}
       >
         <span
-          className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 mt-0.5 ${
+          className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 mt-0.5 ${
             active
-              ? "bg-[var(--bg-card-elevated)] border border-[var(--accent-brand)]/60 text-[var(--accent-brand)]"
-              : "bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-main)]"
+              ? "bg-[var(--bg-card-elevated)] border border-[var(--accent-brand)]/65 text-[var(--accent-brand)]"
+              : "bg-[var(--bg-card)] border border-[var(--accent-brand)]/20 text-[var(--text-main)]"
           }`}
         >
-          <Icon className="w-[22px] h-[22px]" />
+          <Icon className="w-7 h-7" />
         </span>
         <div className="min-w-0 flex-1">
           <div className="flex items-center justify-between gap-1">

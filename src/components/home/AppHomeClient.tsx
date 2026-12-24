@@ -957,7 +957,7 @@ export function AppHomeClient() {
                     href={navItem.href}
                     className={`${MASTHEAD_NAV_ITEM_BASE} ${MASTHEAD_NAV_ITEM_IDLE}`}
                   >
-                    {hallId && <GenshuHallIcon id={hallId} size={15} className="shrink-0" decorative />}
+                    {hallId && <GenshuHallIcon id={hallId} size={18} className="shrink-0" decorative />}
                     <span>{navItem.label}</span>
                   </Link>
                 );
@@ -1898,7 +1898,7 @@ export function AppHomeClient() {
                             className={`h-full rounded-xl border transition-colors flex items-center justify-between gap-2 group ${itemIdx === 0 ? "studio-tile-hero px-4 py-3.5" : "surface-card px-3.5 py-3 border-[var(--border-subtle)] hover:border-[var(--accent-brand)]"}`}
                           >
                             <div className="flex items-center gap-2.5 min-w-0">
-                              <Icon className={`${itemIdx === 0 ? "w-6 h-6" : "w-5 h-5"} tone-brand shrink-0`} />
+                              <Icon className={`${itemIdx === 0 ? "w-7 h-7" : "w-6 h-6"} tone-brand shrink-0`} />
                               <span className="min-w-0">
                                 <span className={`block font-bold text-[var(--text-main)] group-hover:text-[var(--accent-brand)] truncate transition-colors ${itemIdx === 0 ? "font-serif-editorial text-[15px]" : "text-xs"}`}>
                                   {item.label}
@@ -1945,7 +1945,7 @@ export function AppHomeClient() {
                             href={getPathForTab(item.key)}
                             className="flex items-center gap-2 px-2.5 py-2 rounded-lg hover:bg-[var(--bg-card-elevated)] transition-colors group"
                           >
-                            <Icon className="w-[18px] h-[18px] tone-brand shrink-0" />
+                            <Icon className="w-6 h-6 tone-brand shrink-0" />
                             <span className="text-xs font-semibold text-[var(--text-main)] group-hover:text-[var(--accent-brand)] truncate">
                               {item.label}
                             </span>

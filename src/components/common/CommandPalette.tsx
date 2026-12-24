@@ -393,7 +393,7 @@ export function CommandPalette({
                             isActive ? "btn-imperial" : "surface-elevated border border-[var(--border-subtle)] tone-brand"
                           }`}
                         >
-                          <Icon className="w-4 h-4" />
+                          <Icon className="w-5 h-5" />
                         </span>
                         <div className="min-w-0">
                           <div className="text-xs sm:text-[13px] font-bold text-[var(--text-main)] truncate">

@@ -1232,7 +1232,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                           : "surface-card text-[var(--text-muted)] hover:text-[var(--text-main)]"
                       }`}
                     >
-                      <Icon className="w-3.5 h-3.5" />
+                      <Icon className="w-5 h-5" />
                       {label}
                     </button>
                   );
@@ -1268,7 +1268,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                               : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
                           }`}
                         >
-                          <Icon className="w-3.5 h-3.5 shrink-0" />
+                          <Icon className="w-5 h-5 shrink-0" />
                           <span className="truncate">{item.shortLabel || item.label}</span>
                         </button>
                       );

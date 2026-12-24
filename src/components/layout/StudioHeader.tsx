@@ -103,7 +103,7 @@ export function StudioHeader({
                   isCurrent ? MASTHEAD_NAV_ITEM_ACTIVE : MASTHEAD_NAV_ITEM_IDLE
                 }`}
               >
-                {hallId && <GenshuHallIcon id={hallId} size={15} className="shrink-0" decorative />}
+                {hallId && <GenshuHallIcon id={hallId} size={18} className="shrink-0" decorative />}
                 <span>{item.label}</span>
               </Link>
             );
