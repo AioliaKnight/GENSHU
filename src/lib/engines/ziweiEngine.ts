@@ -373,6 +373,8 @@ export function calculateZiWei(input: BirthInput): ZiWeiResult {
   const genderLabel = input.gender === "male" ? "男" : "女";
   const targetYear = input.targetYear || new Date().getFullYear();
 
+  // 閏月：fixLeap: true（十五日含以前作本月，十六日起作次月）。晚子時：時辰索引 12，預設進日作次日早子安星。
+  // 計算口徑維持不變；流派並列說明見 src/lib/conventions.ts。
   const heavenAstrolabe = astro.bySolar(solarStr, trueSolar.shichenIndex, genderLabel, true, "zh-TW");
   const heavenSnap = buildZiWeiPlateSnapshot(
     heavenAstrolabe,
@@ -387,7 +389,7 @@ export function calculateZiWei(input: BirthInput): ZiWeiResult {
     dateStr: solarStr,
     timeIndex: trueSolar.shichenIndex,
     gender: genderLabel,
-    fixLeap: true,
+    fixLeap: true, // 與天盤相同：閏月前十五／後十六分割，禁止改為整月作次月
     language: "zh-TW",
     astroType: "earth",
     config: { algorithm: "zhongzhou" },

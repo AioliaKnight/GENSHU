@@ -31,6 +31,12 @@ metadata:
    - Never emit double periods (`。。`) or copy-paste generic advice across charts.
    - Anchor narrative variation in concrete chart variables (Day Master, Season/TiaoHou, XiYong/JiShen, ZiWei major stars & SiHua, Sun/Moon/Asc, HD Type/Authority/Open Centers, Active Transit).
    - Avoid repetitive `不是……而是……` / `並非……而是……` sentence templates.
+6. **先宣告口徑（Convention Declaration）**：
+   - 任何涉及流派分歧的引擎（如閏月分割、晚子時日界、四化表、神煞起例）必須在 `src/lib/conventions.ts` 與 MCP `mingli_conventions` 明確揭露現行採用口徑與並列派別，不得隱性寫死。
+7. **敘事與盤面事實一致（Deterministic Fact Consistency）**：
+   - 敘事層／判詞中凡提及確定性盤面事實（宮位、主星、四化、干支、六親、世應、本卦／變卦），必須直接取自引擎結構化輸出並有回歸驗證，禁止敘事與盤面數據矛盾。
+8. **典籍出處可追溯（Traceable Classical Basis）**：
+   - 凡引用古典判例或口訣必須標註明確典籍出處；若屬現代歸納或無明確古籍依據，須清楚標示（不得偽造古籍出處，消費者 UI 仍維持不露開源 repo 來源）。
 
 ---
 

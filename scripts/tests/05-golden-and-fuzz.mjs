@@ -84,6 +84,43 @@ export async function run({ assert, test }) {
       nextDayEarly.pillars[2].ganZhi,
       "BaziQA v2.3.0 Sect 1: Late Zi (23:30) day pillar must match next day early Zi (00:15)",
     );
+    const { calculateZiWei } = await import("@/lib/engines/ziweiEngine");
+    const lateZiWei = lateZi.ziwei;
+    const nextDayEarlyZiWei = calculateZiWei({
+      name: "次日早子紫微對照",
+      calendarType: "solar",
+      date: "1995-05-21",
+      time: "00:15",
+      gender: "female",
+      longitude: 121.5654,
+      latitude: 25.033,
+      timezoneOffset: 8,
+      targetYear: 2026,
+    });
+    const sameDayHaiZiWei = calculateZiWei({
+      name: "同日亥時紫微對照",
+      calendarType: "solar",
+      date: "1995-05-20",
+      time: "22:20",
+      gender: "female",
+      longitude: 121.5654,
+      latitude: 25.033,
+      timezoneOffset: 8,
+      targetYear: 2026,
+    });
+    assert.equal(lateZiWei.mingPalaceBranch, "巳", "Late Zi 1995-05-20 23:30 Ming palace branch must stay 巳");
+    assert.equal(
+      lateZiWei.mingPalaceBranch,
+      nextDayEarlyZiWei.mingPalaceBranch,
+      "Late Zi Ming palace must match next-day early Zi (dayDivide forward / 進日安星)",
+    );
+    assert.equal(lateZiWei.chineseDate, nextDayEarlyZiWei.chineseDate, "Late Zi lunar GanZhi day must match next-day early Zi");
+    assert.equal(lateZi.bazi.pillars[2].ganZhi, "壬子", "Late Zi Bazi day pillar must advance to next day 壬子");
+    assert.notEqual(
+      lateZiWei.mingPalaceBranch,
+      sameDayHaiZiWei.mingPalaceBranch,
+      "Late Zi Ming palace must differ from same-calendar-day Hai hour chart",
+    );
 
     // BaziQA 2018_C5 historical timezone benchmark: Taiwan 1940 (UTC+9) & SG 1975 (UTC+7:30)
     const tw1940 = calculateBazi({
@@ -169,6 +206,74 @@ export async function run({ assert, test }) {
     });
     assert.equal(/[腊闰龙马鸡猪]/.test(leapLunar.bazi.lunarText + leapLunar.bazi.zodiac), false, "Leap lunar output must be pure zh-TW");
     assert.equal(/[腊闰龙马鸡猪]/.test(twelfthLunar.bazi.lunarText + twelfthLunar.bazi.zodiac), false, "12th lunar month output must be pure zh-TW (臘月)");
+
+    // Leap-month ZiWei Ming palace: fixLeap first half (days 1–15) vs second half (days 16+)
+    const leapFirstHalf = runUnifiedAnalysis({
+      name: "閏月前半基準",
+      calendarType: "lunar",
+      isLeapMonth: true,
+      date: "2023-02-08",
+      time: "14:00",
+      gender: "female",
+      longitude: 121.5654,
+      latitude: 25.033,
+      timezoneOffset: 8,
+      targetYear: 2026,
+    });
+    const leapSecondHalf = runUnifiedAnalysis({
+      name: "閏月後半基準",
+      calendarType: "lunar",
+      isLeapMonth: true,
+      date: "2023-02-20",
+      time: "14:00",
+      gender: "female",
+      longitude: 121.5654,
+      latitude: 25.033,
+      timezoneOffset: 8,
+      targetYear: 2026,
+    });
+    const regularSecondMonth = runUnifiedAnalysis({
+      name: "二月初八對照",
+      calendarType: "lunar",
+      isLeapMonth: false,
+      date: "2023-02-08",
+      time: "14:00",
+      gender: "female",
+      longitude: 121.5654,
+      latitude: 25.033,
+      timezoneOffset: 8,
+      targetYear: 2026,
+    });
+    const regularThirdMonth = runUnifiedAnalysis({
+      name: "三月二十對照",
+      calendarType: "lunar",
+      isLeapMonth: false,
+      date: "2023-03-20",
+      time: "14:00",
+      gender: "female",
+      longitude: 121.5654,
+      latitude: 25.033,
+      timezoneOffset: 8,
+      targetYear: 2026,
+    });
+    assert.equal(leapLunar.ziwei.mingPalaceBranch, "申", "Leap month day 15 (inclusive first half) Ming palace must stay 申");
+    assert.equal(leapFirstHalf.ziwei.mingPalaceBranch, "申", "Leap month first-half day 8 Ming palace must be 申");
+    assert.equal(
+      leapFirstHalf.ziwei.mingPalaceBranch,
+      regularSecondMonth.ziwei.mingPalaceBranch,
+      "Leap month days 1–15 must place Ming palace as the intercalated month (二月)",
+    );
+    assert.equal(leapSecondHalf.ziwei.mingPalaceBranch, "酉", "Leap month second-half day 20 Ming palace must be 酉");
+    assert.equal(
+      leapSecondHalf.ziwei.mingPalaceBranch,
+      regularThirdMonth.ziwei.mingPalaceBranch,
+      "Leap month days 16+ must place Ming palace as the next month (三月)",
+    );
+    assert.notEqual(
+      leapFirstHalf.ziwei.mingPalaceBranch,
+      leapSecondHalf.ziwei.mingPalaceBranch,
+      "Leap month first-half and second-half Ming palaces must diverge under fixLeap split",
+    );
 
     // 7, 8, 9. Global Geography (Sydney Southern Hemisphere, Stockholm High-Lat, New York West)
     const geoCases = [

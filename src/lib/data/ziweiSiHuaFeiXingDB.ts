@@ -36,7 +36,7 @@ export interface StemSiHuaRow {
   化忌: string;
 }
 
-/** Authentic Classical 10-Stem SiHua Table (中州／北派通用標準口訣) */
+/** 現行十干四化表：壬干採「壬梁紫左武」（左輔化科，北派／《紫微斗數全集》口徑）。《紫微斗數全書》並列作「壬梁紫府武」（天府化科），僅作流派對照，不改本表計算。 */
 export const TEN_STEM_SIHUA_TABLE: Record<string, StemSiHuaRow> = {
   甲: { stem: "甲", formula: "甲廉破武陽", 化祿: "廉貞", 化權: "破軍", 化科: "武曲", 化忌: "太陽" },
   乙: { stem: "乙", formula: "乙機梁紫陰", 化祿: "天機", 化權: "天梁", 化科: "紫微", 化忌: "太陰" },
