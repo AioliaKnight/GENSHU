@@ -4,13 +4,8 @@ description: Core always-on Antigravity IDE rules for GENSHU · 玄樞 (AioliaKn
 
 # GENSHU · 玄樞 — Always-On Agent Rules
 
-1. **3-Step Read Before Editing**: Load `docs/PROJECT_STATE.generated.md` (L0 live snapshot) -> `AGENTS.md` (L1 hard invariants) -> matching Skill Bundle in `.agent/CATALOG.md` before modifying code.
-2. **Zero-LLM Deterministic Core**: Never introduce external LLM calls or `Math.random()` inside `src/lib/engines/`.
-3. **Clean Layer DAG (`04-editorial-guards.mjs`)**: `src/lib/data/` -> `src/lib/utils/` (`mathCore`, `astroCore`, `ganZhiCore`, `organicSvgStroke`) -> `src/lib/engines/` (+ `living-chart/`) & `src/lib/renderers/` -> `src/app/api/` & `src/components/` -> `src/app/`. Keep `src/lib/{data,utils,engines,types}` 100% DOM-free for future `packages/core` extraction.
-4. **Reuse Shared Primitives**: Import `clamp`, `round1–3`, `fnv1a32`, `mulberry32` from `src/lib/utils/mathCore.ts`, `norm360` / `ZODIAC_SIGNS` from `astroCore.ts`, and `STEMS` / `BRANCHES` / `computeTenGod` from `ganZhiCore.ts` instead of duplicating local helpers.
-5. **CIS v7.5, LazyMotion Strict & Editorial Purity**: Preserve 3-tier top-level separation (`/` × `/home` × `/brand`). Import `m` (never `motion`) from `framer-motion` under async `LazyMotion (domMax, strict)`. Enforce CIS v7.5 Tri-Ground LOGO (`celadon-ground` / `white` / `obsidian`; pure Latin `GENSHU` via `scriptMode="latin-only"` on Tarot & Western artifacts), semantic CSS tokens only (no Tailwind rainbow hues or drop shadows), zero pictorial emojis in `src/`, zero `不是……而是……` / `並非……而是……` template loops, and zero hidden `overflow-x-auto` studio feature menus (`04-editorial-guards.mjs`).
-6. **Single Source of Truth & Release Sync**: Canonical production URL (`https://www.genshu.app`), `SITE_RELEASE_LASTMOD`, `STUDIO_ROUTES`, and `STANDALONE_CHILD_APPS` live in `src/lib/seoRoutes.ts`. Package version SSOT lives in `package.json`. Never hand-edit `*.generated.ts`, `*.generated.md`, or `<!-- AUTO-SYNC:* -->` blocks; run `npm run release` (or `npm run docs:sync`) to keep all living docs synchronized.
-7. **Mandatory Gates**: Pass `npm run verify` (`kb:audit` -> `tarot:audit` -> `sync:audit` -> 5 modular test suites -> `tsc --noEmit`), plus `npm run build && npm run test:e2e` on UI/route changes.
-8. **Surgical Diff & Motion Craft**: Write the minimum clean code for the exact task (no speculative abstractions or unrelated refactors), remove orphaned imports, avoid `transition-all` on UI controls, keep interactive transitions `<= 300ms`, and isolate hover states with `@media (hover: hover) and (pointer: fine)`.
-9. **Supabase Auth, CSP & Standalone Tarot Guardrails**: Keep `https://*.supabase.co wss://*.supabase.co` in `next.config.ts` CSP `connect-src` and bypass `/auth/` in `public/sw.js`; never commit `.env.local` or `supabase/.temp/`; preserve `src/features/tarot/` 100% offline zero-API autonomy, zero-fatalism (`能量狀態`, never `吉凶`/`大凶`), and Apple 4.8 / 5.1.1(v) dual-store compliance.
-10. **Context-Mode Hygiene & Deliberate Deviations**: For multi-file scans or files >16 KB, write a short Node/Python filter script instead of dumping raw files into context; keep active `CHANGELOG.md` lean (archive older history under `docs/archive/`); record intentional design-vs-code decisions in `docs/DEVIATIONS.md`.
+以根目錄 [`AGENTS.md`](../../AGENTS.md) 為唯一規則來源。本檔不重複展開 CIS、Layer DAG 或閘門全文。
+
+1. 開工順序：`docs/PROJECT_STATE.generated.md` → `AGENTS.md` → `docs/AGENT_ROUTING.md` → `.agent/CATALOG.md` 對應 Skill。
+2. 引擎保持零 LLM、零 `Math.random()` 排盤；禁止手改 `*.generated.*` 與 `AUTO-SYNC` 區塊。
+3. 依變更類型只跑一個閘門：文件 `verify:fast`／`docs:check`；引擎 `verify`；視覺路由 `gate`。

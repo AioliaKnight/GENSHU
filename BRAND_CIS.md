@@ -326,7 +326,7 @@ GENSHU 是命理、心理、AI、生活四柱的安靜明鏡：不同流派並�
   （`#161513` × 深底金），英文主、中文輔、垂直細線鎖定 `GENSHU | 玄樞`；
   西方脈絡純英文。印刷：專色平印、原漿黑卡、霧面香檳金箔、出血 3mm、
   安全距 ≥4mm、燙金線 ≥0.35pt；塔羅 70×120mm 黑芯卡、牌背純英文。
-- 對照檢查報告：`docs/BRAND_UIUX_COMPARISON_8cdedec.md`。
+- 對照檢查報告：`docs/archive/BRAND_UIUX_COMPARISON_8cdedec.md`。
 
 
 ## 附錄 B. 靈獸圖檔規範
