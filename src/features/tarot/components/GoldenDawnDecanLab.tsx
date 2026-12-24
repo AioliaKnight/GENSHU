@@ -357,7 +357,7 @@ export function GoldenDawnDecanLab() {
                 <img
                   src={getTarotArtworkPath(decanCard.id)}
                   alt={decanCard.name}
-                  className="w-24 sm:w-28 aspect-[2/3] rounded-[3px] object-cover bg-[#0e0d0b] transition-transform group-hover:scale-[1.03]"
+                  className="w-24 sm:w-28 aspect-[100/171] rounded-[3px] object-cover bg-[#0e0d0b] transition-transform group-hover:scale-[1.03]"
                 />
               </button>
               <div className="min-w-0 flex-1 space-y-2">
@@ -402,7 +402,7 @@ export function GoldenDawnDecanLab() {
                     <img
                       src={getTarotArtworkPath(link.card.id)}
                       alt={link.card.name}
-                      className="w-9 aspect-[2/3] rounded object-cover bg-[#0e0d0b] shrink-0"
+                      className="w-9 aspect-[100/171] rounded object-cover bg-[#0e0d0b] shrink-0"
                     />
                     <div className="min-w-0">
                       <div className="text-[11.5px] text-[var(--text-muted)]">{link.label}</div>
@@ -523,7 +523,7 @@ export function GoldenDawnDecanLab() {
                     <img
                       src={getTarotArtworkPath(slot.card.id)}
                       alt={slot.card.name}
-                      className={`w-16 aspect-[2/3] rounded-[4px] object-cover bg-[#0e0d0b] transition-transform ${
+                      className={`w-16 aspect-[100/171] rounded-[4px] object-cover bg-[#0e0d0b] transition-transform ${
                         slot.rev ? "rotate-180" : ""
                       }`}
                     />

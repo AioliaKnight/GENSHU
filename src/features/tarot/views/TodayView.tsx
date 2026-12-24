@@ -522,7 +522,7 @@ export function TodayView() {
                   <img
                     src={getTarotArtworkPath(c.cardId)}
                     alt={c.name}
-                    className={`w-11 aspect-[2/3] rounded-md object-cover bg-[#0e0d0b] ${
+                    className={`w-11 aspect-[100/171] rounded-md object-cover bg-[#0e0d0b] ${
                       c.reversed ? "rotate-180" : ""
                     }`}
                   />

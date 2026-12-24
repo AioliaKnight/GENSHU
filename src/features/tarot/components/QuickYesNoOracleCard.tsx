@@ -137,7 +137,7 @@ export function QuickYesNoOracleCard() {
             <img
               src={getTarotArtworkPath(drawn.card.id)}
               alt={drawn.card.name}
-              className={`w-full aspect-[2/3] rounded-[4px] object-cover bg-[#0e0d0b] transition-transform duration-200 group-hover:scale-[1.03] ${
+              className={`w-full aspect-[100/171] rounded-[4px] object-cover bg-[#0e0d0b] transition-transform duration-200 group-hover:scale-[1.03] ${
                 drawn.reversed ? "rotate-180" : ""
               }`}
             />

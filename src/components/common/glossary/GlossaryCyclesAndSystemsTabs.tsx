@@ -668,7 +668,7 @@ export function GlossaryCyclesAndSystemsTabs({
           return (
             <div key={t.id} className="surface-elevated rounded-xl p-3.5 text-xs space-y-2">
               <div className="flex items-start gap-3">
-                <div className="w-[74px] sm:w-[82px] aspect-[2/3] rounded-lg overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-card)] shrink-0">
+                <div className="w-[74px] sm:w-[82px] aspect-[100/171] rounded-lg overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-card)] shrink-0">
                   <img
                     src={artSrc}
                     alt={`${t.roman}. ${t.name} (${t.nameEn})`}

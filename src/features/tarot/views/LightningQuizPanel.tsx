@@ -192,7 +192,7 @@ export function LightningQuizPanel({
           <img
             src={getTarotArtworkPath(currentQ.target.id)}
             alt="閃電考牌面"
-            className="w-36 sm:w-40 aspect-[2/3] rounded-[3px] object-cover bg-[#0e0d0b] shrink-0"
+            className="w-36 sm:w-40 aspect-[100/171] rounded-[3px] object-cover bg-[#0e0d0b] shrink-0"
           />
         )}
         <div className="flex-1 w-full space-y-3">

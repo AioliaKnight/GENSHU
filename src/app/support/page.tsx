@@ -44,7 +44,7 @@ export default function SupportPage() {
         alt="宋代汝窯青瓷印泥盒、壽山石印章與茶金細線繫結的手工宣紙契書"
         plateNo="PLATE IV · 書房約定"
         caption="本機優先・資料自主・透明訂閱之雙平台服務承諾"
-        aspectClass="aspect-[16/7] sm:aspect-[24/8]"
+        aspectClass="aspect-[16/9]"
       />
 
       {/* 1. Direct Contact & SLA Cards */}

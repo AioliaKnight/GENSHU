@@ -25,7 +25,7 @@ export function MascotStandingScene({
         height={1125}
         priority
         unoptimized
-        className="mascot-scene-yang h-full w-full object-cover"
+        className="mascot-scene-yang h-full w-full object-cover object-center"
       />
       <Image
         src={mascot.standingSceneSrc.yin}
@@ -34,7 +34,7 @@ export function MascotStandingScene({
         width={900}
         height={1125}
         unoptimized
-        className="mascot-scene-yin absolute inset-0 h-full w-full object-cover"
+        className="mascot-scene-yin absolute inset-0 h-full w-full object-cover object-center"
       />
     </figure>
   );

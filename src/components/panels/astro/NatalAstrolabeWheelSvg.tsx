@@ -1162,7 +1162,7 @@ export function NatalAstrolabeWheelSvg({
             <img
               src={activeDecanPreview.artworkPath}
               alt={activeDecanPreview.card.name}
-              className="w-9 h-14 rounded-md object-cover border border-[var(--border-strong)] shrink-0" loading="lazy" decoding="async" />
+              className="w-9 aspect-[100/171] rounded-md object-cover border border-[var(--border-strong)] shrink-0" loading="lazy" decoding="async" />
             <div className="min-w-0 space-y-0.5">
               <div className="flex items-center gap-1.5 flex-wrap">
                 <span className="text-[11.5px] font-bold text-[var(--text-main)]">

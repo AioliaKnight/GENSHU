@@ -334,7 +334,7 @@ export function FlashcardLabSection({
               type="button"
               onClick={handleFlip}
               style={{ perspective: "1100px" }}
-              className="w-full max-w-[270px] aspect-[2/3] cursor-pointer focus:outline-none touch-manipulation"
+              className="w-full max-w-[270px] aspect-[100/171] cursor-pointer focus:outline-none touch-manipulation"
               aria-label={flipped ? "翻回牌面" : "翻開查看牌義解答"}
             >
               <div

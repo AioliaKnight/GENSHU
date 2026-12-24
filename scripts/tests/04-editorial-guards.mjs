@@ -1022,4 +1022,33 @@ export async function run(ctx) {
     }
   });
 
+  await test("04.8 Portrait, Standing Scene & Tarot Card Frames Must Not Crop Artwork", async () => {
+    const css = fs.readFileSync(path.join(process.cwd(), "src/app/globals.css"), "utf8");
+    assert.ok(css.includes(".genshu-hero {") && css.includes("aspect-ratio: 4 / 5"), "Home hero must keep native 4:5 portrait framing");
+    assert.ok(!css.includes("aspect-ratio: 5 / 4; max-height: min(38dvh, 292px)"), "Home hero must not reintroduce the PR6 landscape crop");
+    assert.ok(css.includes("width: min(100%, calc(min(46dvh, 392px) * 4 / 5))"), "Home hero frame must match native 4:5 so the full 立繪 stays visible");
+    assert.ok(css.includes("max-height: min(46dvh, 392px)"), "Mobile home hero must leave room for CTA above the bottom nav");
+
+    const brand = fs.readFileSync(path.join(process.cwd(), "src/components/brand/BrandPageClient.tsx"), "utf8");
+    assert.ok(brand.includes("aspect-[4/5]"), "Brand standing 立繪 frames must match 4:5 artwork");
+    assert.ok(!brand.includes("MascotStandingScene mascot={m} className=\"-mx-5 -mt-5 aspect-[4/3]"), "Brand standing 立繪 must not use 4:3 cover crop");
+
+    const living = fs.readFileSync(path.join(process.cwd(), "src/components/panels/living-chart/LivingImmersiveJourney.tsx"), "utf8");
+    assert.ok(living.includes("aspect-[4/5]") && living.includes("object-contain"), "Living-chart today 立繪 must show the full portrait");
+
+    const tarotHits = [];
+    const walk = (dir) => {
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) walk(full);
+        else if (entry.name.endsWith(".tsx")) {
+          const content = fs.readFileSync(full, "utf8");
+          if (content.includes("aspect-[2/3]")) tarotHits.push(path.relative(process.cwd(), full));
+        }
+      }
+    };
+    walk(path.join(process.cwd(), "src"));
+    assert.equal(tarotHits.length, 0, `Tarot card frames must use native 100/171, found 2/3 crop in: ${tarotHits.join(", ")}`);
+  });
+
 }

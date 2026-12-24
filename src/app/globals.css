@@ -3467,7 +3467,7 @@ html {
 /* 立繪場景遮罩（與 Q 版 alpha 遮罩徹底分開）：矩形完整背景、object-cover 定焦主體、邊緣淡入頁面 */
 .mascot-scene-mask { border-radius: inherit; background: #f7f2e8; }
 html.theme-ink .mascot-scene-mask { background: #141311; }
-.mascot-scene-mask img { object-position: 50% 42%; }
+.mascot-scene-mask img { object-position: 50% 50%; }
 .mascot-scene-mask::after { content: ""; position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(to bottom, transparent 82%, color-mix(in srgb, var(--bg-main, transparent) 55%, transparent)); }
 .mascot-scene-yin { display: none; }
@@ -3549,12 +3549,12 @@ html.theme-ink .mascot-scene-yang { visibility: hidden; }
 .studio-tile-hero:hover{border-color:var(--accent-gold)}
 
 /* 首頁 HERO 三獸同框隨機池：品牌VI真排版壓圖、節氣潑墨字（無印章） */
-.genshu-hero { background: color-mix(in srgb, var(--accent-brand) 14%, var(--bg-card)); aspect-ratio: 5 / 4; max-height: min(38dvh, 292px); }
+.genshu-hero { background: color-mix(in srgb, var(--accent-brand) 14%, var(--bg-card)); aspect-ratio: 4 / 5; width: min(100%, calc(min(46dvh, 392px) * 4 / 5)); max-height: min(46dvh, 392px); margin-inline: auto; }
 @media (min-width: 640px) {
-  .genshu-hero { aspect-ratio: 16 / 8; max-height: min(42dvh, 368px); }
+  .genshu-hero { width: min(100%, calc(min(56dvh, 520px) * 4 / 5)); height: min(56dvh, 520px); max-height: none; }
 }
 .genshu-hero-fallback { background: linear-gradient(160deg, color-mix(in srgb, var(--accent-brand) 22%, transparent), transparent 60%); }
-.genshu-hero-img { object-position: 50% 38%; animation: genshu-hero-in .9s ease both; }
+.genshu-hero-img { object-fit: cover; object-position: 50% 50%; animation: genshu-hero-in .9s ease both; }
 @keyframes genshu-hero-in { from { opacity: 0; transform: scale(1.015); } to { opacity: 1; transform: none; } }
 .genshu-hero::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background:
@@ -3578,9 +3578,12 @@ html.theme-ink .mascot-scene-yang { visibility: hidden; }
 .genshu-hero-bottom { left: 0; right: 0; bottom: 0; align-items: center; text-align: center; padding: 40px 16px 16px;
   background: linear-gradient(to top, color-mix(in srgb, var(--bg-page) 78%, transparent), transparent); }
 .genshu-hero-wordmark { view-transition-name: genshu-brand; font-size: clamp(28px, 8vw, 48px); font-weight: 600; letter-spacing: .24em; line-height: 1.1; }
-.genshu-hero-zh { display: flex; align-items: center; gap: 10px; }
+.genshu-hero-zh { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 10px; }
 .genshu-hero-zh-name { font-family: "LXGW WenKai TC Genshu", var(--font-serif, 'Noto Serif TC', serif); font-size: 17px; font-weight: 400; letter-spacing: .42em; margin-right: -.42em; }
-.genshu-hero-slogan { font-size: 12.5px; font-weight: 500; letter-spacing: .12em; opacity: .96; }
+.genshu-hero-slogan { font-size: 12.5px; font-weight: 500; letter-spacing: .08em; opacity: .96; }
+@media (max-width: 639px) {
+  .genshu-hero-slogan { flex-basis: 100%; text-align: center; letter-spacing: .06em; }
+}
 .genshu-hero-left .genshu-hero-zh { flex-direction: column; align-items: flex-start; gap: 7px; }
 .genshu-hero-left .genshu-hero-rule { width: 44px; }
 .genshu-hero-rule { display: inline-block; width: 34px; height: 1px; background: var(--accent-gold); }

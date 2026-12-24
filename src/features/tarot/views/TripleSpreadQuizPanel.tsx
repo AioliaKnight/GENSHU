@@ -124,7 +124,7 @@ export function TripleSpreadQuizPanel({
                 <img
                   src={getTarotArtworkPath(card.id)}
                   alt={`${slot.position}：${card.name}`}
-                  className={`w-full aspect-[2/3] rounded-[3px] object-cover bg-[#0e0d0b] transition-transform duration-200 group-hover:scale-[1.03] ${
+                  className={`w-full aspect-[100/171] rounded-[3px] object-cover bg-[#0e0d0b] transition-transform duration-200 group-hover:scale-[1.03] ${
                     slot.reversed ? "rotate-180" : ""
                   }`}
                 />

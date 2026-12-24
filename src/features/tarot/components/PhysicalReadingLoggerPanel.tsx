@@ -353,7 +353,7 @@ export function PhysicalReadingLoggerPanel({
                 <img
                   src={getTarotArtworkPath(item.card.id)}
                   alt={item.card.name}
-                  className={`w-9 aspect-[2/3] rounded-[2px] object-cover bg-[var(--bg-reading-well)] shrink-0 transition-transform ${
+                  className={`w-9 aspect-[100/171] rounded-[2px] object-cover bg-[var(--bg-reading-well)] shrink-0 transition-transform ${
                     item.reversed ? "rotate-180" : ""
                   }`}
                 />
