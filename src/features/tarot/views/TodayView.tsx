@@ -72,46 +72,81 @@ const BREATH_PHASES = [
   { label: "慢慢吐氣", sec: 5, scale: 0.86, hint: "放下預設立場，準備迎接牌面訊息" },
 ] as const;
 
-function LunarGlyph({ phaseIndex }: { phaseIndex: number }) {
+function LunarGlyph({
+  phaseDeg,
+  illuminationPct,
+  name,
+}: {
+  phaseDeg: number;
+  illuminationPct: number;
+  name: string;
+}) {
+  // True moon face: continuous terminator from the real phase angle, not
+  // eight buckets. Waxing lights the right limb, waning the left; the
+  // terminator x at height y is cos(phase) * half-chord (waxing).
+  const uid = React.useId().replace(/[^a-zA-Z0-9]/g, "");
+  const cx = 24;
+  const cy = 24;
+  const r = 15;
+  const rad = (phaseDeg * Math.PI) / 180;
+  const cos = Math.cos(rad);
+  const waxing = phaseDeg <= 180;
+  const steps = 28;
+  const litPts: string[] = [];
+  for (let i = 0; i <= steps; i += 1) {
+    const y = -r + (2 * r * i) / steps;
+    const half = Math.sqrt(Math.max(0, r * r - y * y));
+    const xTerm = waxing ? cos * half : -cos * half;
+    litPts.push(`${(cx + xTerm).toFixed(2)},${(cy + y).toFixed(2)}`);
+  }
+  for (let i = steps; i >= 0; i -= 1) {
+    const y = -r + (2 * r * i) / steps;
+    const half = Math.sqrt(Math.max(0, r * r - y * y));
+    const xLimb = waxing ? half : -half;
+    litPts.push(`${(cx + xLimb).toFixed(2)},${(cy + y).toFixed(2)}`);
+  }
+  const glow = Math.max(0, (illuminationPct - 55) / 45);
   return (
     <svg
-      viewBox="0 0 36 36"
-      width={36}
-      height={36}
+      viewBox="0 0 48 48"
+      width={48}
+      height={48}
       fill="none"
-      aria-hidden="true"
+      role="img"
+      aria-label={`${name}，月明 ${illuminationPct}%`}
       className="shrink-0"
     >
-      <circle cx="18" cy="18" r="16.5" fill="#284664" stroke="var(--gold-on-dark)" strokeWidth="1" />
-      {phaseIndex === 0 && (
-        <circle cx="18" cy="18" r="8.5" stroke="var(--gold-on-dark)" strokeWidth="1.2" opacity="0.7" />
+      <defs>
+        <radialGradient id={`moonFace${uid}`} cx="38%" cy="34%" r="80%">
+          <stop offset="0%" stopColor="var(--moon-face-hi)" />
+          <stop offset="55%" stopColor="var(--moon-face)" />
+          <stop offset="100%" stopColor="var(--moon-face-lo)" />
+        </radialGradient>
+        <clipPath id={`moonLit${uid}`}>
+          <polygon points={litPts.join(" ")} />
+        </clipPath>
+      </defs>
+      <circle cx={cx} cy={cy} r="22.5" fill="var(--moon-night)" stroke="var(--gold-on-dark)" strokeWidth="1" />
+      {glow > 0 && (
+        <circle cx={cx} cy={cy} r="18.5" fill="none" stroke="var(--gold-on-dark)" strokeWidth="2.5" opacity={0.35 * glow} />
       )}
-      {phaseIndex === 4 && <circle cx="18" cy="18" r="8.5" fill="var(--gold-on-dark)" />}
-      {(phaseIndex === 1 || phaseIndex === 2 || phaseIndex === 3) && (
-        <path
-          d={
-            phaseIndex === 1
-              ? "M18 9.5 A8.5 8.5 0 0 1 18 26.5 A5 8.5 0 0 0 18 9.5 Z"
-              : phaseIndex === 2
-              ? "M18 9.5 A8.5 8.5 0 0 1 18 26.5 Z"
-              : "M18 9.5 A8.5 8.5 0 0 1 18 26.5 A4.5 8.5 0 0 1 18 9.5 Z"
-          }
-          fill="var(--gold-on-dark)"
-        />
-      )}
-      {(phaseIndex === 5 || phaseIndex === 6 || phaseIndex === 7) && (
-        <path
-          d={
-            phaseIndex === 7
-              ? "M18 9.5 A8.5 8.5 0 0 0 18 26.5 A5 8.5 0 0 1 18 9.5 Z"
-              : phaseIndex === 6
-              ? "M18 9.5 A8.5 8.5 0 0 0 18 26.5 Z"
-              : "M18 9.5 A8.5 8.5 0 0 0 18 26.5 A4.5 8.5 0 0 0 18 9.5 Z"
-          }
-          fill="var(--gold-on-dark)"
-        />
-      )}
-      <circle cx="18" cy="18" r="11.8" stroke="var(--gold-on-dark)" strokeWidth="0.5" opacity="0.4" />
+      <circle cx="10" cy="13" r="1" fill="var(--gold-on-dark)" opacity="0.8" />
+      <circle cx="39" cy="11" r="0.8" fill="var(--gold-on-dark)" opacity="0.6" />
+      <circle cx="41" cy="36" r="1" fill="var(--gold-on-dark)" opacity="0.7" />
+      <circle cx="8" cy="37" r="0.8" fill="var(--gold-on-dark)" opacity="0.5" />
+      {/* earthshine: the dark limb stays faintly visible */}
+      <circle cx={cx} cy={cy} r={r} fill="var(--moon-earthshine)" opacity="0.55" />
+      <g clipPath={`url(#moonLit${uid})`}>
+        <circle cx={cx} cy={cy} r={r} fill={`url(#moonFace${uid})`} />
+        {/* maria: the familiar dark seas of the real moon face */}
+        <ellipse cx="19" cy="19" rx="4.6" ry="3.6" fill="var(--moon-maria)" opacity="0.55" />
+        <ellipse cx="27.5" cy="16.5" rx="3.4" ry="2.7" fill="var(--moon-maria)" opacity="0.5" />
+        <ellipse cx="29" cy="25" rx="4.2" ry="3.4" fill="var(--moon-maria)" opacity="0.5" />
+        <ellipse cx="20.5" cy="29.5" rx="3" ry="2.4" fill="var(--moon-maria)" opacity="0.45" />
+        <circle cx="24" cy="33" r="1.5" fill="var(--moon-maria-deep)" opacity="0.5" />
+        <circle cx="15.5" cy="25" r="1.2" fill="var(--moon-maria-deep)" opacity="0.45" />
+      </g>
+      <circle cx={cx} cy={cy} r={r} fill="none" stroke="var(--gold-on-dark)" strokeWidth="0.8" opacity="0.85" />
     </svg>
   );
 }
@@ -199,7 +234,7 @@ export function TodayView() {
       <section className="antique-frame rounded-[3px] bg-[var(--bg-card)] border-l-[3px] border-l-[#b04038] p-4 sm:p-5 space-y-3.5">
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-start gap-3 min-w-0">
-            <LunarGlyph phaseIndex={lunar.phaseIndex} />
+            <LunarGlyph phaseDeg={lunar.phaseDeg} illuminationPct={lunar.illuminationPct} name={lunar.name} />
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="text-[11.5px] uppercase tracking-[0.2em] font-display-latin text-[var(--accent-starlight)]">

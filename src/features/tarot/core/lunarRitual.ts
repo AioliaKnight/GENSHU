@@ -13,6 +13,7 @@ export interface LunarPhaseInfo {
   nameEn: string;
   lunarAgeDays: number;
   illuminationPct: number;
+  phaseDeg: number; // 0 new, 90 first quarter, 180 full, 270 last quarter
   tarotCue: string;
 }
 
@@ -85,6 +86,7 @@ export function getCurrentLunarPhase(date: Date = new Date()): LunarPhaseInfo {
     nameEn: meta.nameEn,
     lunarAgeDays: Math.round(age * 10) / 10,
     illuminationPct,
+    phaseDeg: Math.round(phaseDeg * 10) / 10,
     tarotCue: meta.tarotCue,
   };
 }

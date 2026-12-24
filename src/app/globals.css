@@ -104,6 +104,14 @@
   --accent-jade: var(--wuxing-wood);
   --accent-jade-bg: var(--wuxing-wood-bg);
   --accent-gold: #82602d;         /* 溫潤茶金 Warm Editorial Tea-Gold */
+  --gold-on-dark: #dfc79a;       /* 深底茶金（塔羅星夜靛底專用，勿刪：多處引用） */
+  --moon-night: color-mix(in srgb, var(--wuxing-water-deep) 72%, black);
+  --moon-face-hi: color-mix(in srgb, var(--gold-on-dark) 32%, white);
+  --moon-face: color-mix(in srgb, var(--gold-on-dark) 72%, white);
+  --moon-face-lo: color-mix(in srgb, var(--gold-on-dark) 82%, black);
+  --moon-maria: color-mix(in srgb, var(--gold-on-dark) 58%, black);
+  --moon-maria-deep: color-mix(in srgb, var(--gold-on-dark) 42%, black);
+  --moon-earthshine: color-mix(in srgb, var(--wuxing-water-deep) 55%, white);
   --accent-gold-bg: rgba(148, 114, 61, 0.092);
   --accent-cinnabar: var(--wuxing-fire);
   --accent-cinnabar-bg: var(--wuxing-fire-bg);
@@ -187,6 +195,14 @@
   --accent-jade: var(--wuxing-wood);
   --accent-jade-bg: var(--wuxing-wood-bg);
   --accent-gold: #dfc79a;         /* 月華茶金 Pale Champagne Tea-Gold */
+  --gold-on-dark: #dfc79a;       /* 深底茶金（塔羅星夜靛底專用，勿刪：多處引用） */
+  --moon-night: color-mix(in srgb, var(--wuxing-water-deep) 72%, black);
+  --moon-face-hi: color-mix(in srgb, var(--gold-on-dark) 32%, white);
+  --moon-face: color-mix(in srgb, var(--gold-on-dark) 72%, white);
+  --moon-face-lo: color-mix(in srgb, var(--gold-on-dark) 82%, black);
+  --moon-maria: color-mix(in srgb, var(--gold-on-dark) 58%, black);
+  --moon-maria-deep: color-mix(in srgb, var(--gold-on-dark) 42%, black);
+  --moon-earthshine: color-mix(in srgb, var(--wuxing-water-deep) 55%, white);
   --accent-gold-bg: rgba(209, 181, 130, 0.095);
   --accent-cinnabar: var(--wuxing-fire);
   --accent-cinnabar-bg: var(--wuxing-fire-bg);
