@@ -821,10 +821,15 @@ export function analyzeQimenInquiry(
   if (primaryPalace.menPo) warnings.push(`門迫：${primaryPalace.menPo}`);
   if (primaryPalace.jiXing) warnings.push(`擊刑：${primaryPalace.jiXing}`);
   if (primaryPalace.ruMu) warnings.push(`入墓：${primaryPalace.ruMu}`);
+  if (board.boardFormation !== "常規活局") {
+    warnings.push(`盤面見${board.boardFormation}，宜先核對星門反吟／伏吟結構再下判斷`);
+  }
 
   const tone: QimenYongShenFocus["tone"] =
     warnings.length >= 2
       ? "cinnabar"
+      : warnings.length >= 1
+      ? "gold"
       : primaryPalace.score >= 78 && rel.tone !== "cinnabar"
       ? "jade"
       : rel.tone;

@@ -720,6 +720,7 @@ export interface FengShuiAnnualPalace {
   personalMatch:
     | "雙吉疊旺（年度首選）"
     | "個人吉方・流年須化煞"
+    | "個人吉方・流年平星"
     | "流年吉星・可借勢活用"
     | "雙重留意（宜靜守化煞）"
     | "中宮總樞";

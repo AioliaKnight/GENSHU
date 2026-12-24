@@ -104,6 +104,14 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
   let hasGanCombo = false;
   const hasZhiCombo = branchDetail.type === "六合" || branchDetail.type === "三合";
   const hasZhiClash = branchDetail.type === "六沖";
+  const hasZhiFriction =
+    hasZhiClash || branchDetail.type === "刑" || branchDetail.type === "害" || branchDetail.type === "破";
+  const frictionScoreDelta =
+    branchDetail.type === "六沖" ? -18 : branchDetail.type === "刑" ? -12 : branchDetail.type === "害" ? -8 : branchDetail.type === "破" ? -6 : 0;
+  const frictionEmotionDelta =
+    branchDetail.type === "六沖" ? -18 : branchDetail.type === "刑" ? -10 : branchDetail.type === "害" ? -7 : branchDetail.type === "破" ? -5 : 0;
+  const frictionLongevityDelta =
+    branchDetail.type === "六沖" ? -5 : branchDetail.type === "刑" ? -3 : branchDetail.type === "害" || branchDetail.type === "破" ? -2 : 4;
 
   if (ganCombos[dayGanPair]) {
     harmonyScore += 22;
@@ -146,6 +154,9 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
     highlights.push(`日支【${dayZhiPair}】成${branchDetail.tag}：${branchDetail.romance}`);
   } else if (branchDetail.type === "六沖") {
     harmonyScore -= 18;
+    cautions.push(`日支【${dayZhiPair}】逢${branchDetail.tag}：${branchDetail.romance}`);
+  } else if (branchDetail.type === "刑" || branchDetail.type === "害" || branchDetail.type === "破") {
+    harmonyScore += frictionScoreDelta;
     cautions.push(`日支【${dayZhiPair}】逢${branchDetail.tag}：${branchDetail.romance}`);
   } else if (branchDetail.type === "同支") {
     harmonyScore += 6;
@@ -378,7 +389,7 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
   );
   const emotionScore = clampDim(
     58 +
-      (branchDetail.type === "六合" ? 15 : branchDetail.type === "三合" ? 9 : hasZhiClash ? -18 : 2) +
+      (branchDetail.type === "六合" ? 15 : branchDetail.type === "三合" ? 9 : hasZhiFriction ? frictionEmotionDelta : 2) +
       Math.max(-16, Math.min(16, moonEmotionBonus)) +
       (flyAB.hits.emotion + flyBA.hits.emotion) * 0.8
   );
@@ -401,7 +412,7 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
       pillarHarmonyScore * 0.32 +
       ziweiScore * 0.22 +
       Math.max(-8, Math.min(12, saturnLongevityBonus)) +
-      (hasZhiClash ? -5 : 4)
+      frictionLongevityDelta
   );
 
   const fiveDimensions: CompatibilityDimensionScore[] = [
@@ -422,7 +433,7 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
       summary:
         branchDetail.type === "六合" || branchDetail.type === "三合"
           ? `${branchDetail.tag}加分：${branchDetail.romance}`
-          : hasZhiClash
+          : hasZhiFriction
           ? `${branchDetail.tag}提醒：${branchDetail.romance}`
           : `月亮落在${ncA.moonSign}與${ncB.moonSign}，留意雙方壓力大時一個需要傾訴、一個需要安靜的差異。`,
     },
@@ -433,7 +444,11 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
       summary:
         careerScore >= 78
           ? `由「${stemTraitA.businessRole.split(" / ")[0]}」搭檔「${stemTraitB.businessRole.split(" / ")[0]}」，明確切分前端開拓與後端把關能打出 1+1>2 戰力。`
-          : `雙方工作節奏與風險偏好不同（${branchDetail.tag}），合作前把決策權限、交付標準與停損點寫清楚最穩妥。`,
+          : hasZhiCombo
+          ? `日支成${branchDetail.tag}，合作默契有底，仍建議把決策權限、交付標準與停損點寫清楚，避免把順暢誤當成可以省略覆盤。`
+          : hasZhiFriction
+          ? `日支【${dayZhiPair}】逢${branchDetail.tag}，合作前把決策權限、交付標準與停損點寫清楚最穩妥。`
+          : `雙方工作節奏與風險偏好可能不同（${branchDetail.tag}），合作前把決策權限、交付標準與停損點寫清楚最穩妥。`,
     },
     {
       id: "wealth",
@@ -467,6 +482,8 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
       : `每週保留一次不談帳單與工作進度的純粹相處時光，維持兩人最初的輕鬆默契。`,
     hasZhiClash
       ? `日支【${dayZhiPair}】逢沖必設「情緒冷卻暗號」：起爭執時先各自離場 20 分鐘，等語氣降溫再只針對單一事件找解法。`
+      : hasZhiFriction
+      ? `日支【${dayZhiPair}】逢${branchDetail.type}，先把期待、帳目與行程寫清楚，爭執時只處理當下這一件事。`
       : synAspects.some((s) => s.nature === "張力")
       ? `面對比較盤張力相位（${synAspects.find((s) => s.nature === "張力")?.planetA}×${synAspects.find((s) => s.nature === "張力")?.planetB}），記得先接住對方情緒再討論對錯。`
       : `維持「7 成共同目標＋3 成各自獨處空間」的黃金比例，讓這段「${archetypeEntry.relationTag}」關係長久保鮮。`,
@@ -502,6 +519,8 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
       ? `核心修煉題：東方紫微化忌觸動【${abJi.palace}】，西方比較盤同步點出【甲${tensionAsp.planetA}×乙${tensionAsp.planetB} ${tensionAsp.type}】張力——這代表雙方最在意也最怕受傷的區域重合，練習「不猜心、不冷戰、直接說需求」就能把阻力翻成深度信任。`
       : hasZhiClash
       ? `核心修煉題：日支【${dayZhiPair}】六沖提醒生活與節奏差異，但這正幫彼此補足原廠盲點——${archetypeEntry.eastWestTheme}`
+      : hasZhiFriction
+      ? `核心修煉題：日支【${dayZhiPair}】逢${branchDetail.tag}，提醒把期待與分工講白——${archetypeEntry.eastWestTheme}`
       : `核心修煉題：${archetypeEntry.eastWestTheme}`;
 
   // 9. Build 3 Genuinely Distinct Lens Profiles (all / romance / business)
@@ -554,7 +573,7 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
   }
 
   const romanceCautions: string[] = [];
-  if (hasZhiClash) {
+  if (hasZhiFriction) {
     romanceCautions.push(`夫妻宮【${dayZhiPair}】${branchDetail.tag}：${branchDetail.romance}`);
   }
   const loveJi = [...flyAB.entries, ...flyBA.entries].find(
@@ -599,7 +618,7 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
   if (aFeedsB === "偏忌神" || bFeedsA === "偏忌神") {
     businessCautions.push(`五行存在偏忌神壓力流向，切忌「口頭合夥」或混用私人帳戶，所有授權與支出上限須白紙黑字。`);
   }
-  if (hasZhiClash) {
+  if (hasZhiFriction) {
     businessCautions.push(`地支【${dayZhiPair}】${branchDetail.tag}：${branchDetail.business}`);
   }
   const bizJi = [...flyAB.entries, ...flyBA.entries].find(
@@ -681,7 +700,7 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
       label: "伴侶感情模式",
       score: romanceScore,
       grade: gradeFromScore(romanceScore),
-      roleTag: `伴侶默契・${branchDetail.type === "六合" ? "夫妻宮六合" : branchDetail.type === "六沖" ? "節奏磨合型" : archetypeEntry.relationTag}`,
+      roleTag: `伴侶默契・${branchDetail.type === "六合" ? "夫妻宮六合" : hasZhiFriction ? "節奏磨合型" : archetypeEntry.relationTag}`,
       headline: archetypeEntry.romanceHeadline,
       narrative: `從親密關係拆解：甲方【${a.dayMaster.gan}${a.dayMaster.element}】屬於${stemTraitA.romanceRole}，乙方【${b.dayMaster.gan}${b.dayMaster.element}】屬於${stemTraitB.romanceRole}。雙方月亮落在${ncA.moonSign}與${ncB.moonSign}，${branchDetail.romance}`,
       roleSplit: {
@@ -723,6 +742,8 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
           : `每週保留一次「不聊工作與帳單」的專屬約會夜，讓 ${a.dayMaster.element}×${b.dayMaster.element} 的熱度維持在線。`,
         hasZhiClash
           ? `夫妻宮【${dayZhiPair}】帶六沖，約定吵架超過 5 分鐘立刻啟動「20 分鐘冷靜倒數」再回來抱一下講和。`
+          : hasZhiFriction
+          ? `夫妻宮【${dayZhiPair}】帶${branchDetail.type}，約定先把感受講完再下結論，避免細節裂縫累積成冷戰。`
           : `建立「共同生活公帳＋各自自由零用金」制度，避開日常小錢磨損原本很棒的情感濾鏡。`,
       ],
       highlights: romanceHighlights,
