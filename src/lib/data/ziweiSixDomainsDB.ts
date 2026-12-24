@@ -18,6 +18,7 @@
  */
 
 import type { ZiWeiPalaceView, ZiWeiResult } from "../types";
+import { scoreBandLabel } from "../scoreBands";
 import { computeZiWeiFlyingSiHua, type ZiWeiPalaceShort } from "./ziweiSiHuaFeiXingDB";
 import { findZiWeiPalace, formatZiWeiPalaceName, matchDualStarCombo } from "./ziweiSynthesisDB";
 import { SIX_DOMAIN_CANON_DB, SIHUA_SIX_DOMAIN_MATRIX, ZIWEI_STAR_DOMAIN_DEEP_DB, type SiHuaKind } from "./ziweiSixDomainsCanonDB";
@@ -168,6 +169,13 @@ export interface ZiWeiLifeArenaDossier {
   headline: string;
   tone: "jade" | "gold" | "cinnabar" | "indigo";
   score: number;
+  nativeJi: boolean;
+  hasKongJie: boolean;
+  nativeMal: boolean;
+  dimMajor: boolean;
+  reliefs: boolean;
+  nativeBen: boolean;
+  polarity: "順" | "中" | "逆";
   axisLabel: string;
   oppositePalaceName: string;
   oppositePalaceIndex: number;
@@ -204,6 +212,28 @@ const SIX_MALEFICS = new Set(["擎羊", "陀羅", "火星", "鈴星", "地空", 
 const ROMANCE_STARS = new Set(["紅鸞", "天喜", "天姚", "咸池"]);
 const SOLITUDE_STARS = new Set(["孤辰", "寡宿"]);
 const RELIEF_STARS = new Set(["解神", "年解", "天德", "月德", "天福", "天壽"]);
+
+function resolveDomainPolarity(
+  score: number,
+  flags: { nativeJi: boolean; hasKongJie: boolean; nativeMal: boolean; dimMajor: boolean }
+): "順" | "中" | "逆" {
+  const band = scoreBandLabel(score);
+  let polarity: "順" | "中" | "逆" =
+    score >= 68 || band === "強勢順風" || band === "偏順" ? "順" : score <= 54 ? "逆" : "中";
+  const structuralTension = flags.nativeJi || flags.hasKongJie || flags.nativeMal || flags.dimMajor;
+  if (polarity === "順" && structuralTension) polarity = "中";
+  return polarity;
+}
+
+function cautiousHeadline(
+  flags: { nativeJi: boolean; hasKongJie: boolean; nativeMal: boolean; dimMajor: boolean },
+  copy: { ji: string; kong: string; mal: string; dim: string }
+): string {
+  if (flags.nativeJi) return copy.ji;
+  if (flags.hasKongJie) return copy.kong;
+  if (flags.nativeMal) return copy.mal;
+  return copy.dim;
+}
 const WEALTH_MAJOR = new Set(["武曲", "天府", "太陰", "貪狼", "紫微"]);
 const ASSET_MAJOR = new Set(["天府", "太陰", "武曲", "紫微", "天梁"]);
 
@@ -276,6 +306,15 @@ export function buildZiWeiSixDomainsV2(ziwei: ZiWeiResult): ZiWeiLifeArenaDossie
     const hasLuCun = nativeNames.has("祿存") || sfNames.has("祿存");
     const hasTianMa = nativeNames.has("天馬") || sfNames.has("天馬");
     const hasKongJie = sfNames.has("地空") || sfNames.has("地劫");
+    const reliefStars = adj.filter((a) => RELIEF_STARS.has(a));
+    const structuralFlags = {
+      nativeJi: Boolean(nativeJi),
+      hasKongJie,
+      nativeMal: nativeMal.length > 0,
+      dimMajor: dimMajor.length > 0,
+    };
+    const structuralTension =
+      structuralFlags.nativeJi || structuralFlags.hasKongJie || structuralFlags.nativeMal || structuralFlags.dimMajor;
 
     const fly = computeZiWeiFlyingSiHua(ziwei.palaces, sp.target, p.name, p.heavenlyStem);
     const luTr = fly?.traces.find((t) => t.sihua === "化祿");
@@ -349,9 +388,17 @@ export function buildZiWeiSixDomainsV2(ziwei: ZiWeiResult): ZiWeiLifeArenaDossie
           ? "選平台與團隊比單純埋頭苦幹重要，專案推進一律留存交付紀錄與明確驗收節點。"
           : `順著官祿干化祿落入【${luTr ? fmtShortPal(luTr.targetPalaceShort) : "財帛宮"}】的方向借力，主動爭取能累積公開代表作的核心任務。`;
 
-      if ((brightMajor.length > 0 && !p.isEmptyPalace) || nativeQuan || nativeLu) {
+      if (!structuralTension && ((brightMajor.length > 0 && !p.isEmptyPalace) || nativeQuan || nativeLu)) {
         headline = "職涯順風・主導有成";
         tone = "jade";
+      } else if (structuralTension) {
+        headline = cautiousHeadline(structuralFlags, {
+          ji: "職涯緊繃・先穩交付",
+          kong: "舞台有缺口・先補條件",
+          mal: "高壓磨礪・實力破局",
+          dim: "主星偏柔・作品說話",
+        });
+        tone = "cinnabar";
       } else if (nativeJi || nativeMal.length > 0 || p.isEmptyPalace) {
         headline = p.isEmptyPalace ? "借勢選台・彈性致勝" : "高壓磨礪・實力破局";
         tone = p.isEmptyPalace ? "indigo" : "cinnabar";
@@ -394,11 +441,16 @@ export function buildZiWeiSixDomainsV2(ziwei: ZiWeiResult): ZiWeiLifeArenaDossie
           ? "落實「收入一進帳先自動轉存 30% 安全墊、剩餘再支出與投資」雙帳戶紀律，杜絕情緒破財。"
           : `善用財帛宮干化祿飛入【${luTr ? fmtShortPal(luTr.targetPalaceShort) : "官祿宮"}】的連動，把最穩定的專業能力包裝成可複利變現的產品。`;
 
-      if (nativeNames.has("祿存") || nativeLu || (hasWealthStar && brightMajor.length > 0 && !hasKongJie)) {
+      if (!structuralTension && (nativeNames.has("祿存") || nativeLu || (hasWealthStar && brightMajor.length > 0 && !hasKongJie))) {
         headline = "財星得位・現金流穩";
         tone = "jade";
-      } else if (nativeJi || hasKongJie) {
-        headline = "財波起伏・先鎖安全墊";
+      } else if (structuralTension) {
+        headline = cautiousHeadline(structuralFlags, {
+          ji: "財波起伏・先鎖安全墊",
+          kong: "財波起伏・先鎖安全墊",
+          mal: "求財有磨・先留預備金",
+          dim: "財星偏柔・紀律守成",
+        });
         tone = "cinnabar";
       } else {
         headline = "專業生財・紀律複利";
@@ -449,11 +501,16 @@ export function buildZiWeiSixDomainsV2(ziwei: ZiWeiResult): ZiWeiLifeArenaDossie
           ? "遇到摩擦時約定「先冷靜 30 分鐘再復盤」，對事講共識、對人留溫柔，關係信任感會大幅升級。"
           : `善用夫妻宮干化祿落入【${luTr ? fmtShortPal(luTr.targetPalaceShort) : "命宮"}】的助力，讓感情與生活彼此成就而非互相消耗。`;
 
-      if ((brightMajor.length > 0 && nativeMal.length === 0 && !nativeJi) || romances.length > 0) {
+      if (!structuralTension && ((brightMajor.length > 0 && nativeMal.length === 0 && !nativeJi) || romances.length > 0)) {
         headline = "互動有溫・彼此成就";
         tone = "jade";
-      } else if (nativeJi || nativeMal.length > 0) {
-        headline = "情深有張力・貴在溝通";
+      } else if (structuralTension) {
+        headline = cautiousHeadline(structuralFlags, {
+          ji: "情深有張力・貴在溝通",
+          kong: "關係宜留白・界線先行",
+          mal: "情深有張力・貴在溝通",
+          dim: "期待宜說清・慢熱經營",
+        });
         tone = "cinnabar";
       } else {
         headline = "細水長流・默契養分";
@@ -496,18 +553,23 @@ export function buildZiWeiSixDomainsV2(ziwei: ZiWeiResult): ZiWeiLifeArenaDossie
           ? "大膽把舞台往外拉——積極經營跨區市場、公開分享專業觀點或參與高質量論壇，你的好運常來自外界連結。"
           : `對外合作前多做一次細節確認，順著遷移干化祿飛入【${luTr ? fmtShortPal(luTr.targetPalaceShort) : "命宮"}】的脈絡主動連結關鍵人脈。`;
 
-      if (hasGuiRen || hasTianMa || nativeBen.length > 0 || (brightMajor.length > 0 && !p.isEmptyPalace)) {
+      if (!structuralTension && (hasGuiRen || hasTianMa || nativeBen.length > 0 || (brightMajor.length > 0 && !p.isEmptyPalace))) {
         headline = "外拓逢貴・舞台開闊";
         tone = "jade";
-      } else if (nativeJi || nativeMal.length > 0) {
-        headline = "出外宜慎・備案先行";
+      } else if (structuralTension) {
+        headline = cautiousHeadline(structuralFlags, {
+          ji: "出外宜慎・備案先行",
+          kong: "外拓宜核・備案先行",
+          mal: "出外宜慎・備案先行",
+          dim: "外場偏柔・節奏放緩",
+        });
         tone = "cinnabar";
       } else {
         headline = "表裡如一・以境聚人";
         tone = "indigo";
       }
     } else if (sp.id === "mind") {
-      const reliefs = adj.filter((a) => RELIEF_STARS.has(a));
+      const reliefs = reliefStars;
       const hasMentalDrain =
         nativeMal.some((m) => m.name === "陀羅" || m.name === "鈴星" || m.name === "地空" || m.name === "地劫") ||
         adj.some((a) => a === "天哭" || a === "天虛" || a === "陰煞");
@@ -544,11 +606,18 @@ export function buildZiWeiSixDomainsV2(ziwei: ZiWeiResult): ZiWeiLifeArenaDossie
           ? "焦慮上來時別在腦裡反覆打轉——把擔心寫成紙上三點，挑一件 10 分鐘能做完的小行動立刻切斷內耗。"
           : "把閱讀、散步、旅行或專注興趣當作固定行程表，你最好的直覺與財富點子幾乎都誕生在心境放鬆的時候。";
 
-      if (reliefs.length > 0 || nativeBen.length > 0 || (brightMajor.length > 0 && !nativeJi && !hasMentalDrain)) {
+      if (!structuralTension && (reliefs.length > 0 || nativeBen.length > 0 || (brightMajor.length > 0 && !nativeJi && !hasMentalDrain))) {
         headline = "心境清明・自癒力佳";
         tone = "jade";
-      } else if (nativeJi || hasMentalDrain) {
-        headline = "思慮偏深・重減壓留白";
+      } else if (structuralTension || nativeJi || hasMentalDrain) {
+        headline = structuralTension
+          ? cautiousHeadline(structuralFlags, {
+              ji: "思慮偏深・重減壓留白",
+              kong: "念頭易空轉・重減壓留白",
+              mal: "心緒易緊・重減壓留白",
+              dim: "心境宜養・留白修復",
+            })
+          : "思慮偏深・重減壓留白";
         tone = "cinnabar";
       } else {
         headline = "精神豐沛・動靜平衡";
@@ -626,6 +695,7 @@ export function buildZiWeiSixDomainsV2(ziwei: ZiWeiResult): ZiWeiLifeArenaDossie
     if (hasKongJie && (sp.id === "wealth" || sp.id === "assets")) rawScore -= 4;
     if (p.isEmptyPalace) rawScore -= 2;
     const score = Math.max(42, Math.min(96, Math.round(rawScore)));
+    const polarity = resolveDomainPolarity(score, structuralFlags);
 
     const primaryDeep = primaryStar ? ZIWEI_STAR_DOMAIN_DEEP_DB[primaryStar]?.[sp.id] : undefined;
     const secondaryDeep = secondaryStar && !p.isEmptyPalace ? ZIWEI_STAR_DOMAIN_DEEP_DB[secondaryStar]?.[sp.id] : undefined;
@@ -717,6 +787,13 @@ export function buildZiWeiSixDomainsV2(ziwei: ZiWeiResult): ZiWeiLifeArenaDossie
       headline,
       tone,
       score,
+      nativeJi: structuralFlags.nativeJi,
+      hasKongJie: structuralFlags.hasKongJie,
+      nativeMal: structuralFlags.nativeMal,
+      dimMajor: structuralFlags.dimMajor,
+      reliefs: reliefStars.length > 0,
+      nativeBen: nativeBen.length > 0,
+      polarity,
       axisLabel: canon.axisName,
       oppositePalaceName: canon.oppositePalaceName,
       oppositePalaceIndex: oppPalace.index,

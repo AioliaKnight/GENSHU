@@ -1243,6 +1243,195 @@ export async function run(ctx) {
       assert.equal(audit.confidenceBreakdown.length, 3);
       assert.equal(audit.qaChecklist.length, 4);
 
+      const { buildZiWeiSixDomainsV2 } = await import("@/lib/data/ziweiSixDomainsDB");
+      const six = buildZiWeiSixDomainsV2(zw);
+      for (const d of six) {
+        assert.equal(typeof d.nativeJi, "boolean", `${d.id} must expose nativeJi`);
+        assert.equal(typeof d.hasKongJie, "boolean", `${d.id} must expose hasKongJie`);
+        assert.equal(typeof d.nativeMal, "boolean", `${d.id} must expose nativeMal`);
+        assert.equal(typeof d.dimMajor, "boolean", `${d.id} must expose dimMajor`);
+        assert.equal(typeof d.reliefs, "boolean", `${d.id} must expose reliefs`);
+        assert.equal(typeof d.nativeBen, "boolean", `${d.id} must expose nativeBen`);
+        assert.ok(["順", "中", "逆"].includes(d.polarity), `${d.id} polarity must be 順/中/逆`);
+        const tension = d.nativeJi || d.hasKongJie || d.nativeMal || d.dimMajor;
+        if (d.score >= 68 && !tension) assert.equal(d.polarity, "順");
+        if (d.score <= 54) assert.equal(d.polarity, "逆");
+        if (d.score >= 55 && d.score <= 67) assert.equal(d.polarity, "中");
+        if (tension && d.score >= 68) assert.equal(d.polarity, "中", `${d.id} structural tension must temper 順`);
+        if (tension) {
+          assert.notEqual(d.headline, "財星得位・現金流穩", `${d.id} must not keep cash-stable headline under tension`);
+          assert.notEqual(d.headline, "心境清明・自癒力佳", `${d.id} must not keep clear-mind headline under tension`);
+          assert.notEqual(d.headline, "職涯順風・主導有成", `${d.id} must not keep career-tailwind headline under tension`);
+        }
+      }
+
+      const wealthItem = audit.items.find((i) => i.domain === "財富現金流");
+      const careerItem = audit.items.find((i) => i.domain === "事業官祿");
+      const loveItem = audit.items.find((i) => i.domain === "感情伴侶");
+      const mindItem = audit.items.find((i) => i.domain === "福德身心");
+      const wealthDom = six.find((d) => d.id === "wealth");
+      const careerDom = six.find((d) => d.id === "career");
+      const loveDom = six.find((d) => d.id === "love");
+      const mindDom = six.find((d) => d.id === "mind");
+      const migDom = six.find((d) => d.id === "migration");
+      const hecanBlob = audit.items.map((i) => `${i.divergenceNote}${i.baziSignal}${i.ziweiSignal}`).join("｜");
+      if (!wealthDom.hasKongJie && !careerDom.hasKongJie && !loveDom.hasKongJie && !mindDom.hasKongJie && !migDom.hasKongJie) {
+        assert.equal(hecanBlob.includes("空劫"), false, "hecan must not mention 空劫 unless a scanned palace actually has it");
+      }
+      if (!wealthDom.nativeJi && !careerDom.nativeJi && !loveDom.nativeJi && !mindDom.nativeJi && !migDom.nativeJi) {
+        assert.equal(hecanBlob.includes("化忌"), false, "hecan must not mention 化忌 unless a scanned palace actually has it");
+      }
+      if (wealthDom.headline.includes("財星得位・現金流穩")) {
+        assert.equal(
+          wealthItem.divergenceNote.includes("弱側落在紫微財帛"),
+          false,
+          "positive wealth headline must not pair with 顯著反證 claiming a Ziwei wealth breach"
+        );
+        if (wealthItem.alignment === "顯著反證") {
+          assert.ok(wealthItem.divergenceNote.includes("弱側落在八字"), "wealth 顯著反證 with a positive Ziwei headline must name BaZi as the weaker side");
+        }
+      }
+      if (wealthDom.polarity === "中" || careerDom.polarity === "中") {
+        if (wealthDom.polarity === "中") assert.notEqual(wealthItem.alignment, "顯著反證");
+        if (careerDom.polarity === "中") assert.notEqual(careerItem.alignment, "顯著反證");
+      }
+
+      const partialCount = audit.items.filter((i) => i.alignment === "部分分歧").length;
+      const consensusDetail = audit.confidenceBreakdown.find((c) => c.label === "八字×紫微共識率")?.detail || "";
+      assert.ok(consensusDetail.includes(`${audit.convergenceCount} 項雙盤共振`));
+      assert.ok(consensusDetail.includes(`${partialCount} 項部分分歧`));
+      assert.ok(consensusDetail.includes(`${audit.divergenceCount} 項顯著反證`));
+      assert.equal(audit.convergenceCount + partialCount + audit.divergenceCount, 6, "hecan summary counts must add up to 6");
+
+      const probeInputs = [
+        sampleInput,
+        { ...sampleInput, date: "1988-03-12", time: "14:20", gender: "female" },
+        { ...sampleInput, date: "1976-11-02", time: "21:10" },
+        { ...sampleInput, date: "1995-06-21", time: "05:40", gender: "female" },
+        { ...sampleInput, date: "1983-01-18", time: "11:05" },
+        { ...sampleInput, date: "2001-09-09", time: "18:30", gender: "female" },
+        { ...sampleInput, date: "1969-04-27", time: "08:15" },
+        { ...sampleInput, date: "1990-12-03", time: "23:20" },
+      ];
+      let sawSpouseTension = false;
+      let sawMindFlipA = false;
+      let sawMindFlipB = false;
+      let sawNoKongJieChart = false;
+      let sawNoJiChart = false;
+      for (const input of probeInputs) {
+        const pb = calculateBazi(input);
+        const pz = calculateZiWei(input);
+        const pa = runBaziZiWeiCounterEvidenceAudit(pb, pz);
+        const psix = buildZiWeiSixDomainsV2(pz);
+        const pWealth = psix.find((d) => d.id === "wealth");
+        const pCareer = psix.find((d) => d.id === "career");
+        const pLove = psix.find((d) => d.id === "love");
+        const pMind = psix.find((d) => d.id === "mind");
+        const pMig = psix.find((d) => d.id === "migration");
+        const blob = pa.items.map((i) => `${i.divergenceNote}${i.baziSignal}${i.ziweiSignal}`).join("｜");
+        const anyKong = [pWealth, pCareer, pLove, pMind, pMig].some((d) => d.hasKongJie);
+        const anyJi = [pWealth, pCareer, pLove, pMind, pMig].some((d) => d.nativeJi);
+        if (!anyKong) {
+          sawNoKongJieChart = true;
+          assert.equal(blob.includes("空劫"), false, `chart ${input.date} must not mention 空劫 without the flag`);
+        }
+        if (!anyJi) {
+          sawNoJiChart = true;
+          assert.equal(blob.includes("化忌"), false, `chart ${input.date} must not mention 化忌 without the flag`);
+        }
+        const love = pa.items.find((i) => i.domain === "感情伴侶");
+        const dayNotes = pb.branchInteractions || [];
+        const dayZhi = pb.pillars[2]?.zhi || "";
+        const dayHit = dayNotes.some((n) => {
+          const involvesDay = n.includes("日") || (n.includes("三刑") && dayZhi && n.includes(dayZhi));
+          return involvesDay && (n.includes("沖") || n.includes("刑") || n.includes("害") || n.includes("破") || n.includes("三刑"));
+        });
+        if (dayHit) {
+          sawSpouseTension = true;
+          assert.equal(love.baziSignal.includes("夫妻宮地支安穩"), false, "spouse palace must not be labeled 安穩 under 沖/刑/害/破/三刑");
+        }
+        const mind = pa.items.find((i) => i.domain === "福德身心");
+        const dm = pb.dayMaster.strengthScore;
+        const bzBalanced = dm >= 38 && dm <= 68;
+        if (bzBalanced && pMind.polarity !== "順") {
+          sawMindFlipA = true;
+          assert.ok(mind.divergenceNote.includes("弱側落在福德") || mind.alignment === "雙盤共振" || mind.alignment === "部分分歧");
+          if (mind.alignment !== "雙盤共振") {
+            assert.ok(mind.divergenceNote.includes("福德"), "balanced BaZi + strained Ziwei mind must name 福德 as the weaker side");
+          }
+        }
+        if (!bzBalanced && pMind.polarity === "順") {
+          sawMindFlipB = true;
+          assert.ok(mind.divergenceNote.includes("弱側落在八字"), "extreme BaZi + smooth Ziwei mind must flip weaker side to BaZi");
+        }
+        if (pWealth.headline.includes("財星得位・現金流穩")) {
+          const wItem = pa.items.find((i) => i.domain === "財富現金流");
+          assert.equal(wItem.divergenceNote.includes("弱側落在紫微財帛"), false);
+        }
+        void pCareer;
+      }
+      assert.equal(sawNoKongJieChart || sawNoJiChart, true, "probe set must include at least one chart without 空劫 or 化忌 on scanned palaces");
+      assert.equal(sawSpouseTension, true, "probe set must catch at least one 日支 沖/刑/害/破/三刑 chart");
+      assert.equal(sawMindFlipA || sawMindFlipB, true, "probe set must exercise at least one mind-direction divergence");
+
+      const { calculateLiuYao } = await import("@/lib/engines/liuyaoEngine");
+      const stillLy = calculateLiuYao({
+        method: "coins",
+        coinSums: [7, 8, 7, 8, 7, 8],
+        question: "靜卦是否宜進？",
+        castDate: "2026-06-15T10:30",
+      });
+      assert.equal(stillLy.movingPositions.length, 0, "all 7/8 lines must be a still hexagram");
+      assert.equal(stillLy.verdict.summary.includes("動爻助益"), false, "0 moving lines must never print 動爻助益");
+      const { computeLiuYaoDaLiuRenCross } = await import("@/lib/engines/liuyaoDaliurenCrossEngine");
+      const stillCross = computeLiuYaoDaLiuRenCross(stillLy, new Date("2026-06-15T10:30:00+08:00"));
+      const timingDim = stillCross.dimensions.find((d) => d.id === "timing");
+      assert.equal(timingDim.synthesis.includes("氣勢推進明快"), false, "still hexagram must not be summarized as 氣勢推進明快");
+
+      let kongShi = null;
+      outerKong: for (let day = 1; day <= 28; day++) {
+        const castDate = `2026-03-${String(day).padStart(2, "0")}T09:00`;
+        for (const sums of [
+          [7, 7, 7, 7, 7, 7],
+          [8, 8, 8, 8, 8, 8],
+          [7, 8, 7, 8, 7, 8],
+          [8, 7, 8, 7, 8, 7],
+          [9, 8, 7, 8, 7, 8],
+        ]) {
+          const ly = calculateLiuYao({ method: "coins", coinSums: sums, question: "世爻空亡如何？", castDate });
+          const shi = ly.lines.find((l) => l.isShi);
+          if (shi?.isKongWang) {
+            kongShi = ly;
+            break outerKong;
+          }
+        }
+      }
+      assert.ok(kongShi, "must find a deterministic 世爻旬空 case");
+      assert.equal(kongShi.verdict.summary.includes("具備推進條件"), false, "世爻旬空 must not claim 具備推進條件");
+      assert.ok(
+        kongShi.verdict.summary.includes("旬空") || kongShi.verdict.actionAdvice.includes("旬空") || kongShi.verdict.actionAdvice.includes("觀望"),
+        "世爻旬空 advice must stay cautionary"
+      );
+
+      const clashMonth = (bz.monthlyRhythm || []).find((m) =>
+        (m.natalTriggers || []).some((t) => t.includes("沖")) || (m.tip || "").includes("沖")
+      );
+      if (clashMonth && clashMonth.score >= 76) {
+        const joinedDo = (clashMonth.doActions || []).join("｜");
+        assert.equal(joinedDo.includes("跨區拜訪"), false, "沖月 even with high score must temper expansive 宜做");
+        assert.ok(joinedDo.includes("沖") || joinedDo.includes("核對"), "沖月 宜做 must align with guard tone");
+      }
+
+      const { castDaLiuRenOracle } = await import("@/lib/engines/daliurenEngine");
+      for (const hour of [1, 5, 9, 13, 17, 21]) {
+        const dlr = castDaLiuRenOracle("總分守門", new Date(`2026-06-15T${String(hour).padStart(2, "0")}:10:00+08:00`));
+        if (dlr.overallTier === "先曲後直") {
+          const scoreOf = (g) => (g.auspiciousness === "大吉將" ? 2 : g.auspiciousness === "中吉將" ? 1 : g.auspiciousness === "平性將" ? 0 : -2);
+          const total = scoreOf(dlr.transmissions[0].general) + scoreOf(dlr.transmissions[1].general) + scoreOf(dlr.transmissions[2].general) * 1.4;
+          assert.ok(total >= -1, "strongly negative DaLiuRen total must not be classified as 先曲後直");
+        }
+      }
+
       assert.equal(Object.keys(TWENTY_EIGHT_MANSIONS_DB).length, 28);
       const alm = computeDailyAlmanacGods("2026-12-20", ["木", "火"]);
       assert.ok(alm.directions.xiShen.length > 0 && alm.directions.yangGui.length > 0 && alm.pengzuGan.length > 4);
