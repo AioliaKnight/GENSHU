@@ -303,8 +303,23 @@ GENSHU 守住四大支柱——**多派並列、實算透明、溫柔有界、�
 
 `brand:check` 說明：401 件 VI 母檔與網站輸出全數 0 漂移並內建禁用舊金硬守衛（2026-12-24 已將產生器殘留之 `#D8C29D`／`#C8B08A`／`#C9A66B` 統一對齊為陽面 `#82602D`、陰面 `#DFC79A` 與銀灰 `#ABA397`）；子品牌底色依 §3 例外條款保留（限封面與 App 圖示）。
 
+
+### 9.2 動態品牌識別（Motion VI）與儀式載入器
+
+玄樞全站動效遵守「快啟慢收、零彈跳過衝」原則，落地於 `src/app/globals.css` 與共用元件 `src/components/brand/GenshuMotion.tsx`：
+
+| 層級 | CSS Token / 元件 | 規格與用途 |
+| :--- | :--- | :--- |
+| 宋版收斂緩動 | `--ease-genshu-settle` | `cubic-bezier(0.22, 1, 0.36, 1)`；卡片、分頁、抽屜標準收斂曲線，禁止彈跳過衝 |
+| 儀式定樞緩動 | `--ease-genshu-ritual` | `cubic-bezier(0.16, 1, 0.30, 1)`；品牌開屏與硃砂落款印定案專用 |
+| 呼吸定念緩動 | `--ease-genshu-breath` | `cubic-bezier(0.45, 0.05, 0.55, 0.95)`；塔羅洗牌與易經起卦 3.8s 呼吸節奏 |
+| 品牌開屏動畫 | `GenshuLogoReveal` | 支援 `quick`（1.6s）與 `ritual`（2.2s）雙節奏：一筆成圓 → 太極定樞 → 字標現世 → 飾金收線 |
+| 主排盤載入器 | `GenshuChartLoader` | 外環飾金刻度 11s 順旋、內核太極 16s 逆轉，支援 `done` 定樞靜止態 |
+| 輕量與起卦載入 | `GenshuInlineSpinner` / `GenshuBreathLoader` | 16–48px 按鈕星軌微旋與 3.8s 宋版菱圓呼吸過場；全數內建 `prefers-reduced-motion` 無障礙靜止降級 |
+
 ## 變更紀錄
 
+- 2026-12-25 動態品牌識別（Motion VI）落地：於 `src/app/globals.css` 寫入宋版緩動與儀式時長 Tokens（`--ease-genshu-settle`／`--ease-genshu-ritual`／`--ease-genshu-breath`）與 `prefers-reduced-motion` 無障礙降級，並新增共用元件 `src/components/brand/GenshuMotion.tsx`（`GenshuLogoReveal`、`GenshuChartLoader`、`GenshuInlineSpinner`、`GenshuBreathLoader`）。
 - 2026-12-25 圓相印記與說文小篆落款印家族重製：圓相印記（`mark-seal` 六色盤）升級雕石方廓＋內細方框＋微光圓環＋F6 圓相太極；硃砂落款印全面改採公有領域《說文解字》小篆原字向量與像素級光學置中，同步收錄 2A 雙字方章漢白文（`seal-cinnabar.svg` 主印）、2B 雙字方章朱文細邊（`seal-cinnabar-zhuwen.svg`）、2C 雙字長方直排腰章（`seal-cinnabar-vertical.svg`）與古典四字「玄樞之印」（`seal-cinnabar-four.svg`），合計 401 件品牌資產零漂移。
 - 2026-12-24 閱讀體驗與設計紀律收斂：全站導覽列統一 `max-w-6xl`、修補 `/wiki`／`/research`／`/pricing`／`/terms` 與專館延伸閱讀無樣式裸文與過度留白、塔羅實體牌升級 10 陣型實景視覺化排列；`design:audit` 四項 ratchet 全面下修（hex ≤2240、subFloor ≤7、largeRadius ≤1960、boldWeight ≤4624）並新增霓虹色、原生比例、導覽對齊、留白與長文排版五道硬守衛。
 - 2026-12-22 CIS 文件一致性修訂：章節重號修正（EI／BI／多元視角／信任／資產／治理順延為 §8–§13）；token 與 class 名稱對照實作校正，未落地項目明標待落地；對比值改實算登記；新增 §4.2 粗細搭配表。

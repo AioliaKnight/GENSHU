@@ -2750,6 +2750,15 @@ div[id] {
      text and tables arrive without it. */
   --ease-exit: cubic-bezier(0.4, 0, 1, 1);
   --spring-touch: linear(0, .22 9%, .69 22%, .94 34%, 1.03 45%, 1.04 54%, 1.01 72%, 1);
+  /* Motion VI (CIS §9): Song-kiln settle easing — zero bounce/overshoot */
+  --ease-genshu-settle: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-genshu-ritual: cubic-bezier(0.16, 1, 0.30, 1);
+  --ease-genshu-breath: cubic-bezier(0.45, 0.05, 0.55, 0.95);
+  --dur-reveal-quick: 1600ms;
+  --dur-reveal-ritual: 2200ms;
+  --dur-orbit-outer: 11000ms;
+  --dur-orbit-inner: 16000ms;
+  --dur-breath-ritual: 3800ms;
 }
 
 /* Suppress transitional color smear when toggling Yang/Yin theme polarity */
@@ -3744,4 +3753,131 @@ html.theme-ink .mascot-scene-yang { visibility: hidden; }
 }
 .chart-bar-weak {
   background-color: var(--accent-cinnabar);
+}
+
+/* =========================================================================
+   GENSHU · 玄樞 Motion VI — Logo Reveal & Chart Calculation Loaders
+   ========================================================================= */
+.genshu-reveal-sweep {
+  stroke-dasharray: 120;
+  stroke-dashoffset: 120;
+  animation: genshuSweepReveal calc(var(--genshu-reveal-dur, var(--dur-reveal-ritual)) * 0.46) var(--ease-genshu-ritual) forwards;
+}
+.genshu-reveal-taiji {
+  transform-origin: 20px 20px;
+  opacity: 0;
+  transform: rotate(-16deg) scale(0.94);
+  animation: genshuTaijiSettle calc(var(--genshu-reveal-dur, var(--dur-reveal-ritual)) * 0.38) var(--ease-genshu-settle) calc(var(--genshu-reveal-dur, var(--dur-reveal-ritual)) * 0.24) forwards;
+}
+.genshu-reveal-pivot {
+  transform-origin: 21.55px 15.24px;
+  opacity: 0;
+  transform: scale(0.5);
+  animation: genshuPivotAppear calc(var(--genshu-reveal-dur, var(--dur-reveal-ritual)) * 0.22) var(--ease-genshu-settle) calc(var(--genshu-reveal-dur, var(--dur-reveal-ritual)) * 0.44) forwards;
+}
+.genshu-reveal-halo {
+  opacity: 0;
+  transform: scale(0.92);
+  animation: genshuHaloSettle calc(var(--genshu-reveal-dur, var(--dur-reveal-ritual)) * 0.45) var(--ease-genshu-ritual) calc(var(--genshu-reveal-dur, var(--dur-reveal-ritual)) * 0.30) forwards;
+}
+.genshu-reveal-en {
+  opacity: 0;
+  transform: translateY(9px);
+  animation: genshuRiseFade calc(var(--genshu-reveal-dur, var(--dur-reveal-ritual)) * 0.34) var(--ease-genshu-settle) calc(var(--genshu-reveal-dur, var(--dur-reveal-ritual)) * 0.48) forwards;
+}
+.genshu-reveal-rule {
+  transform: scaleX(0);
+  animation: genshuRuleExpand calc(var(--genshu-reveal-dur, var(--dur-reveal-ritual)) * 0.30) var(--ease-genshu-settle) calc(var(--genshu-reveal-dur, var(--dur-reveal-ritual)) * 0.56) forwards;
+}
+.genshu-reveal-zh {
+  opacity: 0;
+  transform: translateY(8px);
+  animation: genshuRiseFade calc(var(--genshu-reveal-dur, var(--dur-reveal-ritual)) * 0.30) var(--ease-genshu-settle) calc(var(--genshu-reveal-dur, var(--dur-reveal-ritual)) * 0.60) forwards;
+}
+.genshu-reveal-motto {
+  opacity: 0;
+  transform: translateY(6px);
+  animation: genshuRiseFade calc(var(--genshu-reveal-dur, var(--dur-reveal-ritual)) * 0.26) var(--ease-genshu-settle) calc(var(--genshu-reveal-dur, var(--dur-reveal-ritual)) * 0.76) forwards;
+}
+
+.genshu-orbit-outer {
+  transform-origin: 60px 60px;
+  animation: genshuSpinCW var(--dur-orbit-outer) linear infinite;
+}
+.genshu-orbit-inner {
+  transform-origin: 20px 20px;
+  animation: genshuSpinCCW var(--dur-orbit-inner) linear infinite;
+}
+.genshu-orbit-paused .genshu-orbit-outer,
+.genshu-orbit-paused .genshu-orbit-inner {
+  animation-play-state: paused;
+}
+.genshu-spinner-arc {
+  transform-origin: 20px 20px;
+  animation: genshuSpinCW 1.45s linear infinite;
+}
+.genshu-breath-outer {
+  transform-origin: 60px 60px;
+  animation: genshuBreathOuter var(--dur-breath-ritual) var(--ease-genshu-breath) infinite;
+}
+.genshu-breath-diamond {
+  transform-origin: 60px 60px;
+  animation: genshuBreathDiamond var(--dur-breath-ritual) var(--ease-genshu-breath) infinite;
+}
+
+@keyframes genshuSweepReveal {
+  0% { stroke-dashoffset: 120; }
+  100% { stroke-dashoffset: 0; }
+}
+@keyframes genshuTaijiSettle {
+  0% { opacity: 0; transform: rotate(-16deg) scale(0.94); }
+  100% { opacity: 1; transform: rotate(0deg) scale(1); }
+}
+@keyframes genshuPivotAppear {
+  0% { opacity: 0; transform: scale(0.5); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes genshuHaloSettle {
+  0% { opacity: 0; transform: scale(0.92); }
+  100% { opacity: 0.28; transform: scale(1); }
+}
+@keyframes genshuRiseFade {
+  0% { opacity: 0; transform: translateY(9px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes genshuRuleExpand {
+  0% { transform: scaleX(0); }
+  100% { transform: scaleX(1); }
+}
+@keyframes genshuSpinCW {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes genshuSpinCCW {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+@keyframes genshuBreathOuter {
+  0%, 100% { transform: scale(0.95); opacity: 0.35; }
+  50% { transform: scale(1.04); opacity: 0.85; }
+}
+@keyframes genshuBreathDiamond {
+  0%, 100% { transform: scale(1.02) rotate(0deg); opacity: 0.7; }
+  50% { transform: scale(0.95) rotate(45deg); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .genshu-reveal-sweep { animation: none; stroke-dashoffset: 0; }
+  .genshu-reveal-taiji,
+  .genshu-reveal-pivot,
+  .genshu-reveal-en,
+  .genshu-reveal-zh,
+  .genshu-reveal-motto { animation: none; opacity: 1; transform: none; }
+  .genshu-reveal-halo { animation: none; opacity: 0.28; transform: none; }
+  .genshu-reveal-rule { animation: none; transform: scaleX(1); }
+  .genshu-orbit-outer,
+  .genshu-orbit-inner,
+  .genshu-spinner-arc,
+  .genshu-breath-outer,
+  .genshu-breath-diamond { animation: none; }
 }
