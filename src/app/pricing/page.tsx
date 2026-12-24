@@ -16,7 +16,7 @@ export default function PricingPage() {
     <div className="min-h-[100dvh] bg-[var(--bg-page)] text-[var(--text-main)]">
       <PublicSiteMasthead currentPath="/pricing" />
     <main id="main-content" className="min-h-[100dvh]">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-9 space-y-7">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-7 space-y-6">
         <header className="space-y-3">
           <p className="text-[11.5px] tracking-[0.18em] text-[var(--text-muted)]">GENSHU · 玄樞 — 方案與定價</p>
           <h1 className="font-serif-editorial text-3xl sm:text-4xl font-semibold tracking-[0.04em]">
@@ -56,38 +56,51 @@ export default function PricingPage() {
                       : `NT$${plan.yearlyPriceTwd.toLocaleString()} · 約 NT$${Math.round(plan.yearlyPriceTwd / 12)}／月`}
                   </td>
                   <td className="py-3 px-4 font-mono">{plan.monthlyPriceUsd}</td>
-                  <td className="py-3 px-4 text-xs text-[var(--text-secondary)] leading-relaxed">{plan.tagline}</td>
+                  <td className="py-3 px-4 text-[13px] text-[var(--text-secondary)] leading-relaxed">{plan.tagline}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
 
-        <section aria-label="各方案權益" className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <section aria-label="各方案權益" className="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
           {PRICING_PLANS.map((plan) => (
             <article
               key={plan.tier}
               className={
                 plan.tier === "pro"
-                  ? "gold-material rounded-[24px] border p-6 space-y-3 md:-my-4 md:py-10 shadow-[0_18px_44px_rgba(130,96,45,0.20)]"
-                  : "surface-card rounded-[20px] p-5 space-y-3"
+                  ? "gold-material rounded-2xl border p-5 sm:p-6 flex flex-col justify-between gap-4 shadow-[0_14px_34px_rgba(130,96,45,0.16)]"
+                  : "surface-card rounded-2xl border border-[var(--border-subtle)] p-5 sm:p-6 flex flex-col justify-between gap-4"
               }
             >
-              <h2 className="font-serif-editorial text-base font-semibold">{plan.name}</h2>
-              <p className={plan.tier === "pro" ? "font-serif-editorial text-[44px] leading-none" : "font-serif-editorial text-lg leading-none"}>
-                {plan.monthlyPriceTwd === 0 ? "免費" : `NT$${plan.monthlyPriceTwd}`}
-                {plan.monthlyPriceTwd > 0 && <span className="text-sm text-[var(--text-muted)]">／月</span>}
-              </p>
-              <ul className="space-y-2 text-xs text-[var(--text-secondary)] leading-relaxed">
-                {plan.highlights.map((h) => (
-                  <li key={h} className="border-t border-[var(--border-subtle)] pt-2 first:border-0 first:pt-0">
-                    {h}
-                  </li>
-                ))}
-              </ul>
+              <div className="space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <h2 className="font-serif-editorial text-lg font-bold text-[var(--text-main)]">{plan.name}</h2>
+                  {plan.badge && (
+                    <span className="text-[11px] font-bold px-2 py-0.5 rounded-full pill-gold shrink-0">
+                      {plan.badge}
+                    </span>
+                  )}
+                </div>
+                <p className="font-serif-editorial text-[32px] font-bold leading-none text-[var(--text-main)]">
+                  {plan.monthlyPriceTwd === 0 ? "免費" : `NT$${plan.monthlyPriceTwd}`}
+                  {plan.monthlyPriceTwd > 0 && <span className="text-sm font-normal text-[var(--text-muted)] ml-1">／月</span>}
+                </p>
+                <ul className="space-y-2 text-[13.5px] text-[var(--text-secondary)] leading-[1.75] pt-1">
+                  {plan.highlights.map((h) => (
+                    <li key={h} className="border-t border-[var(--border-subtle)] pt-2 first:border-0 first:pt-0">
+                      {h}
+                    </li>
+                  ))}
+                </ul>
+              </div>
               <Link
                 href={plan.tier === "free" ? "/overview" : "/login?returnTo=/pricing"}
-                className="inline-block text-xs font-medium tone-brand hover:underline underline-offset-4"
+                className={`inline-flex items-center justify-center min-h-[40px] px-4 py-2 rounded-xl text-xs font-bold transition-colors ${
+                  plan.tier === "pro"
+                    ? "btn-imperial"
+                    : "surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] text-[var(--text-main)]"
+                }`}
               >
                 {plan.tier === "free" ? plan.ctaLabel : "登入後查看升級方式"}
               </Link>

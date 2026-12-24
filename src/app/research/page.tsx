@@ -59,38 +59,51 @@ export default function ResearchPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <article className="mx-auto w-full max-w-3xl px-5 pb-14 pt-6 sm:px-8">
-        <p className="text-[13px] tracking-[0.18em] text-[var(--accent-brand)]">
-          原創研究與方法 · 2026-12-23 發布
-        </p>
-        <h1 className="font-serif-editorial mt-3 text-[32px] font-medium leading-snug tracking-wide sm:text-[38px]">
-          十脈同題對照，記分本攤開核對
-        </h1>
-        <p className="mt-5 text-[15.5px] leading-[1.95] text-[var(--text-secondary)]">
-          這一頁公開 GENSHU · 玄樞兩個原創方法：多套體系同題並列對照，以及活盤預測事前凍結、事後核對的記分本。方法與邊界都寫在這裡，歡迎引用，引用時請標明出處 GENSHU · 玄樞。
-        </p>
+      <article className="mx-auto w-full max-w-3xl px-4 pb-10 pt-5 sm:px-6 space-y-5">
+        <header className="antique-frame archival-corner-frame rounded-2xl p-5 sm:p-6 space-y-3">
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full pill-brand text-[11.5px] font-bold tracking-[0.14em]">
+            原創研究與方法 · 2026-12-23 發布
+          </span>
+          <h1 className="font-serif-editorial text-[28px] font-bold leading-snug tracking-wide sm:text-[34px]">
+            十脈同題對照，記分本攤開核對
+          </h1>
+          <p className="text-[15px] leading-[1.88] text-[var(--text-secondary)]">
+            這一頁公開 GENSHU · 玄樞兩個原創方法：多套體系同題並列對照，以及活盤預測事前凍結、事後核對的記分本。方法與邊界都寫在這裡，歡迎引用，引用時請標明出處 GENSHU · 玄樞。
+          </p>
+        </header>
 
-        {SECTIONS.map((section) => (
-          <section key={section.heading} aria-label={section.heading} className="mt-8">
-            <h2 className="font-serif-editorial text-[21px] font-medium tracking-wide">
-              {section.heading}
-            </h2>
-            {section.body.map((paragraph) => (
-              <p
-                key={paragraph.slice(0, 24)}
-                className="mt-4 text-[15.5px] leading-[1.95] text-[var(--text-secondary)]"
-              >
-                {paragraph}
-              </p>
-            ))}
+        {SECTIONS.map((section, idx) => (
+          <section
+            key={section.heading}
+            aria-label={section.heading}
+            className="surface-card rounded-2xl border border-[var(--border-subtle)] p-5 sm:p-6 space-y-3"
+          >
+            <div className="flex items-start gap-2.5">
+              <span className="font-mono text-[11.5px] font-bold px-2 py-0.5 rounded-md pill-gold shrink-0 mt-0.5">
+                0{idx + 1}
+              </span>
+              <h2 className="font-serif-editorial text-[19px] font-bold tracking-wide leading-snug text-[var(--text-main)]">
+                {section.heading}
+              </h2>
+            </div>
+            <div className="space-y-3">
+              {section.body.map((paragraph) => (
+                <p
+                  key={paragraph.slice(0, 24)}
+                  className="text-[14.5px] leading-[1.88] text-[var(--text-secondary)]"
+                >
+                  {paragraph}
+                </p>
+              ))}
+            </div>
           </section>
         ))}
 
-        <nav aria-label="延伸閱讀" className="mt-8">
-          <h2 className="font-serif-editorial text-[21px] font-medium tracking-wide">
+        <nav aria-label="延伸閱讀" className="surface-card rounded-2xl border border-[var(--border-subtle)] p-5 sm:p-6 space-y-3.5">
+          <h2 className="font-serif-editorial flex items-center gap-2.5 text-[19px] font-bold tracking-wide before:h-4 before:w-[3px] before:rounded-full before:bg-[var(--accent-brand)] before:content-['']">
             親自試試
           </h2>
-          <ul className="mt-4 divide-y divide-[var(--border-subtle)] border-y border-[var(--border-subtle)]">
+          <ul className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
             {[
               { href: "/cross", label: "十脈交叉論證", note: "同一件事，十套體系並列對照" },
               { href: "/living-chart", label: "活盤實驗室", note: "每天十五秒，記分本攤開核對" },
@@ -99,24 +112,24 @@ export default function ResearchPage() {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="flex min-h-[52px] items-center justify-between gap-4 py-3 transition-colors hover:text-[var(--accent-brand)]"
+                  className="reading-well flex h-full flex-col justify-between gap-2 rounded-xl border border-[var(--border-subtle)] p-3.5 transition-colors hover:border-[var(--accent-brand)] group"
                 >
-                  <span className="min-w-0">
-                    <span className="block text-[15px] font-medium leading-relaxed">
+                  <div>
+                    <span className="block font-serif-editorial text-[14.5px] font-bold text-[var(--text-main)] group-hover:text-[var(--accent-brand)] transition-colors">
                       {link.label}
                     </span>
-                    <span className="block text-[13.5px] leading-relaxed text-[var(--text-muted)]">
+                    <span className="mt-1 block text-[13px] leading-relaxed text-[var(--text-muted)]">
                       {link.note}
                     </span>
-                  </span>
-                  <span aria-hidden="true" className="shrink-0 text-[var(--accent-brand)]">
-                    →
+                  </div>
+                  <span aria-hidden="true" className="text-xs font-semibold text-[var(--accent-brand)]">
+                    前往體驗 →
                   </span>
                 </Link>
               </li>
             ))}
           </ul>
-          <p className="mt-8 text-center text-[13.5px] leading-relaxed text-[var(--text-muted)]">
+          <p className="pt-2 text-center text-[13px] leading-relaxed text-[var(--text-muted)]">
             看完命盤，關掉頁面，好好生活。
           </p>
         </nav>

@@ -45,7 +45,7 @@ export default function TermsOfServicePage() {
               <h3 className="font-serif-editorial text-sm font-bold text-[var(--text-main)]">
                 {item.title}
               </h3>
-              <p className="text-xs text-[var(--text-secondary)] leading-relaxed">{item.body}</p>
+              <p className="text-[13px] sm:text-[13.5px] text-[var(--text-secondary)] leading-[1.78]">{item.body}</p>
             </div>
           ))}
         </div>
@@ -58,12 +58,12 @@ export default function TermsOfServicePage() {
         <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
           生效日期 {LEGAL_META.effectiveDate}，最後修訂 {LEGAL_META.lastUpdated}。{LEGAL_META.operatorNote}
         </p>
-        <div className="space-y-4">
+        <div className="space-y-2.5">
           {TERMS_ARTICLES.map((article) => (
-            <article key={article.title} className="space-y-1.5">
-              <h3 className="font-serif-editorial text-sm font-bold text-[var(--text-main)]">{article.title}</h3>
+            <article key={article.title} className="reading-well rounded-xl border border-[var(--border-subtle)] p-3.5 sm:p-4 space-y-1.5">
+              <h3 className="font-serif-editorial text-[14.5px] font-bold text-[var(--text-main)]">{article.title}</h3>
               {article.paragraphs.map((para) => (
-                <p key={para.slice(0, 24)} className="text-xs text-[var(--text-secondary)] leading-[1.82]">{para}</p>
+                <p key={para.slice(0, 24)} className="text-[13.5px] text-[var(--text-secondary)] leading-[1.82]">{para}</p>
               ))}
             </article>
           ))}

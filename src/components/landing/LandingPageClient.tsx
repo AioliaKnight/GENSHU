@@ -390,7 +390,7 @@ export function LandingPageClient() {
           <CelestialArchivalBackdrop motif="sumi" className="opacity-35" />
 
           <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-8 sm:pt-8 sm:pb-10 lg:pt-10 lg:pb-11">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
               {/* Left 7 Cols: Editorial Typography & Metrics */}
               <div className="lg:col-span-7 space-y-6 order-1">
                 <div className="inline-flex items-center gap-2.5 text-[11.5px] font-display-latin tracking-[0.2em] uppercase text-[var(--text-muted)]">
@@ -819,7 +819,7 @@ export function LandingPageClient() {
           id="pricing"
           className="scroll-mt-20 border-t border-[var(--border-subtle)]/80 bg-[var(--bg-card)]/40 py-7 sm:py-9"
         >
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-10">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-6">
             <div className="space-y-2 max-w-2xl">
               <div className="text-[11.5px] font-mono tracking-[0.2em] uppercase tone-brand font-bold">
                 04 · 方案介紹

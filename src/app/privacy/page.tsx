@@ -61,7 +61,7 @@ export default function PrivacyPolicyPage() {
               <div className="font-serif-editorial font-bold text-xs sm:text-sm tone-brand">
                 {item.title}
               </div>
-              <p className="text-xs text-[var(--text-secondary)] leading-relaxed">{item.desc}</p>
+              <p className="text-[13px] sm:text-[13.5px] text-[var(--text-secondary)] leading-[1.78]">{item.desc}</p>
             </div>
           ))}
         </div>

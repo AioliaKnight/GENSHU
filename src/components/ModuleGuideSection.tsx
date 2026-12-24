@@ -11,14 +11,14 @@ export function ModuleGuideSection({ guide }: { guide: ModuleGuide }) {
       aria-label={guide.heading}
       className="relative bg-[var(--bg-page)] text-[var(--text-main)]"
     >
-      <article className="mx-auto w-full max-w-2xl px-4 pb-[calc(6rem+env(safe-area-inset-bottom))] pt-2 sm:px-6 md:pb-16">
-        <details className="group border-t border-[var(--border-subtle)]">
-          <summary className="flex min-h-[52px] cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
-            <span>
-              <span className="block text-[12px] tracking-[0.18em] text-[var(--text-muted)]">延伸閱讀</span>
-              <span className="font-serif-editorial mt-1 block text-[17px] font-medium leading-snug tracking-wide">{guide.heading}</span>
+      <article className="mx-auto w-full max-w-3xl px-4 pb-[calc(5rem+env(safe-area-inset-bottom))] pt-2 sm:px-6 md:pb-10">
+        <details className="group surface-card rounded-2xl border border-[var(--border-subtle)] px-5 py-3.5 sm:px-6">
+          <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
+            <span className="space-y-1">
+              <span className="inline-flex items-center px-2 py-0.5 rounded-full pill-brand text-[11px] font-bold tracking-[0.12em]">延伸閱讀</span>
+              <span className="font-serif-editorial block text-[17px] font-bold leading-snug tracking-wide text-[var(--text-main)]">{guide.heading}</span>
             </span>
-            <span aria-hidden="true" className="shrink-0 text-[var(--accent-brand)] transition-transform group-open:rotate-45">＋</span>
+            <span aria-hidden="true" className="w-7 h-7 rounded-lg surface-elevated border border-[var(--border-subtle)] inline-flex items-center justify-center shrink-0 text-[var(--accent-brand)] transition-transform group-open:rotate-45">＋</span>
           </summary>
           <div className="pt-2">
           {guide.intro.map((paragraph) => (

@@ -343,7 +343,7 @@ export function BrandPageClient() {
             {BRAND_IDENTITY.brandEtymology.items.map((item, idx) => (
               <article
                 key={item.glyph}
-                className={`relative overflow-hidden py-8 sm:py-10 flex flex-col justify-between gap-5 ${
+                className={`relative overflow-hidden py-5 sm:py-6 flex flex-col justify-between gap-4 ${
                   idx === 0 ? "md:pr-9" : idx === 1 ? "md:px-9" : "md:pl-9"
                 }`}
               >
@@ -392,7 +392,7 @@ export function BrandPageClient() {
         <div aria-hidden className="ornament-divider mx-auto flex max-w-6xl items-center gap-4 px-4 sm:px-6 py-2 opacity-70"><span className="h-px flex-1 bg-[var(--accent-gold)]/40" /><span className="block h-2 w-2 rotate-45 border border-[var(--accent-gold)]" /><span className="block h-1.5 w-1.5 rounded-full bg-[var(--accent-cinnabar)]" /><span className="block h-2 w-2 rotate-45 border border-[var(--accent-gold)]" /><span className="h-px flex-1 bg-[var(--accent-gold)]/40" /></div>
         <section id="story" className="scroll-mt-20 border-y border-[var(--border-subtle)]/80 bg-[var(--bg-card)]/45 py-6 sm:py-8">
           <div className="max-w-6xl mx-auto px-4 sm:px-6">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
               <div className="lg:col-span-7 space-y-6">
                 <div className="space-y-2.5">
                   <div className="text-[11.5px] font-mono tracking-[0.2em] uppercase tone-brand font-bold">
@@ -658,7 +658,7 @@ export function BrandPageClient() {
 
         {/* 6. Section 04: Five Brand Principles & Privacy Standards */}
         <section id="vows" className="scroll-mt-20 border-y border-[var(--border-subtle)]/80 bg-[var(--bg-card)]/45 py-6 sm:py-8">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-10">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-6">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
               <div className="space-y-2 max-w-2xl">
                 <div className="text-[11.5px] font-mono tracking-[0.2em] uppercase tone-brand font-bold">
@@ -1086,7 +1086,7 @@ export function BrandPageClient() {
             </div>
 
             {/* 10. Section 08: TA-Segmented Scenarios & High-Intent FAQ Gallery (#faq) */}
-            <div id="faq" className="scroll-mt-24 pt-8 border-t border-[var(--border-subtle)]/80 space-y-8">
+            <div id="faq" className="scroll-mt-24 pt-6 border-t border-[var(--border-subtle)]/80 space-y-5">
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
                 <div className="space-y-2 max-w-2xl">
                   <div className="text-[11.5px] font-mono tracking-[0.2em] uppercase tone-brand font-bold">
