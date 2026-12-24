@@ -78,6 +78,9 @@ export const HERO_VARIANTS: HeroVariant[] = [
   { id: "yaoni-rain-alley", src: "/hero/genshu-hero-yaoni-rain-alley.svg", mood: "yin", layout: "top", tone: "dark", label: "窯小猊雨夜守巷" },
   { id: "shuhe-lighthouse", src: "/hero/genshu-hero-shuhe-lighthouse.svg", mood: "yang", layout: "top", tone: "light", label: "樞小鶴燈塔送信" },
   { id: "trio-crystal-cave", src: "/hero/genshu-hero-trio-crystal-cave.svg", mood: "yin", layout: "top", tone: "dark", label: "三獸青瓷礦洞" },
+  { id: "inkgold-xuanhu", src: "/hero/genshu-hero-inkgold-xuanhu.svg", mood: "both", layout: "top", tone: "light", label: "墨金玄小狐溪亭" },
+  { id: "inkgold-yaoni", src: "/hero/genshu-hero-inkgold-yaoni.svg", mood: "both", layout: "top", tone: "light", label: "墨金窯小猊窯院" },
+  { id: "inkgold-shuhe", src: "/hero/genshu-hero-inkgold-shuhe.svg", mood: "both", layout: "top", tone: "light", label: "墨金樞小鶴江面送信" },
 ];
 
 /** 節氣暖句：節氣資訊在首頁只出現這一處，具體生活感，不報幕不倒數訓話。 */
