@@ -2,7 +2,7 @@
 /**
  * Single verification gate (`npm run verify`, `--fast` for docs/copy-only).
  * Cheap audits run in parallel; engine tests + typecheck run in parallel.
- * Full: kb/tarot/sync/design audits + test:engines + typecheck.
+ * Full: kb/tarot/sync/design/brand audits + test:engines + typecheck.
  * Fast: audits + typecheck only (no engine/route/visual surface touched).
  */
 import { spawn } from "node:child_process";
@@ -18,6 +18,7 @@ const audits = [
   run("tarot:audit", ["scripts/audit-tarot-quiz.mjs"]),
   run("sync:audit", ["scripts/audit-architecture-sync.mjs"]),
   run("design:audit", ["scripts/audit-design-tokens.mjs"]),
+  run("brand:check", ["scripts/generate-brand-assets.mjs", "--check"]),
 ];
 const heavy = fast ? [run("typecheck", ["node_modules/typescript/bin/tsc", "--noEmit"])]
   : [run("test:engines", ["--experimental-strip-types", "scripts/test-engines.mjs"]),

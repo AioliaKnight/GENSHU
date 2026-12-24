@@ -129,6 +129,18 @@
   --btn-primary-bg: #3c6e67;
   --btn-primary-text: #f7f3eb;
 
+  /* CIS P1 Semantic Tokens: Seasonal Accent, Numeric Serif, Type Scale & Reading Measure */
+  --accent-season: var(--accent-brand);
+  --accent-season-bg: var(--accent-brand-bg);
+  --font-numeric: var(--font-serif, 'Noto Serif TC', serif);
+  --type-caption: 0.71875rem; /* 11.5px CJK floor */
+  --type-meta: 0.78125rem;    /* 12.5px */
+  --type-body: 0.90625rem;    /* 14.5px */
+  --type-lead: 1.0625rem;     /* 17px */
+  --type-title: clamp(1.3125rem, 2.4vw, 1.6875rem); /* 21-27px */
+  --type-display: clamp(1.875rem, 3.6vw, 2.5rem);   /* 30-40px */
+  --measure: 36em;
+
   /* Pure Flat Wabi-Sabi Architecture: Zero Drop Shadows (Depth via Paper Tone & Hairlines) */
   --shadow-card: none;
   --shadow-card-hover: none;
@@ -219,6 +231,8 @@
   /* Yin Primary Action: Soft Deep Kiln Celadon */
   --btn-primary-bg: #386961;
   --btn-primary-text: #f7f4ec;
+  --accent-season: var(--accent-brand);
+  --accent-season-bg: var(--accent-brand-bg);
 
   --shadow-card: none;
   --shadow-card-hover: none;
@@ -3622,4 +3636,108 @@ html.theme-ink .mascot-scene-yang { visibility: hidden; }
     -webkit-backface-visibility: hidden;
     backface-visibility: hidden;
   }
+}
+
+/* =========================================================================
+   CIS P1 Semantic Utility Classes (2026-12-24)
+   Typography ladder, verdict/evidence layers, reading rhythm, unified buttons
+   ========================================================================= */
+.font-numeric {
+  font-family: var(--font-numeric);
+  font-variant-numeric: tabular-nums;
+}
+
+.verdict-line {
+  font-family: var(--font-serif, 'Noto Serif TC', serif);
+  font-size: var(--type-lead);
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--text-main);
+  letter-spacing: 0.015em;
+}
+
+.evidence-note {
+  font-family: var(--font-sans-tc, 'Noto Sans TC', sans-serif);
+  font-size: var(--type-meta);
+  font-weight: 400;
+  line-height: 1.65;
+  color: var(--text-muted);
+}
+
+.prose-rhythm {
+  max-width: var(--measure);
+  font-size: var(--type-body);
+  line-height: 1.82;
+  letter-spacing: 0.014em;
+}
+.prose-rhythm > p + p {
+  margin-top: 1.15em;
+}
+.prose-rhythm > h2,
+.prose-rhythm > h3 {
+  margin-top: 1.65em;
+  margin-bottom: 0.55em;
+}
+
+.btn-uniform {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 40px;
+  padding-inline: 1.25rem;
+  border-radius: 9999px;
+  font-size: var(--type-body);
+  font-weight: 500;
+  line-height: 1.25;
+  transition: opacity var(--dur-press, 120ms) ease, background-color var(--dur-press, 120ms) ease, border-color var(--dur-press, 120ms) ease;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 40px;
+  padding-inline: 1.35rem;
+  border-radius: 9999px;
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  border: 1px solid var(--btn-primary-bg);
+  font-size: var(--type-body);
+  font-weight: 500;
+  line-height: 1.25;
+  transition: opacity var(--dur-press, 120ms) ease, transform var(--dur-press, 120ms) ease;
+}
+.btn-primary:hover:not(:disabled) {
+  opacity: 0.92;
+}
+.btn-primary:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.btn-text {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-height: 40px;
+  padding-inline: 0.5rem;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--accent-brand);
+  font-size: var(--type-body);
+  font-weight: 500;
+  line-height: 1.25;
+  transition: opacity var(--dur-press, 120ms) ease;
+}
+.btn-text:hover:not(:disabled) {
+  opacity: 0.78;
+}
+
+.chart-bar-score {
+  background-color: var(--accent-brand);
+}
+.chart-bar-weak {
+  background-color: var(--accent-cinnabar);
 }

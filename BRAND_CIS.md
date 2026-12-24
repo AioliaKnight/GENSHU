@@ -44,12 +44,12 @@ GENSHU 是命理、心理、AI、生活四柱的安靜明鏡：不同流派並�
   陰面羽化遮罩加金暈，白底邊界全消。
 - **金單一化**：同一 token `--accent-gold` 依場域切換——陽面淺底 `#82602d`（對宣紙卡 5.14:1）、陰面深底 `#dfc79a`（對墨硯卡 10.67:1）；
   舊金色票零容忍。金在淺底禁小字，只作細線、大字、印記、選中框。
-- 強調色只留天青 `--accent-brand`（陽 `#3c6e67`／陰 `#87bcb2`，主行動）與朱砂 `--accent-cinnabar`（陽 `#b04038`／陰 `#e8847a`）
+- 強調色只留天青 `--accent-brand`（網頁文字與介面陽面 `#3c6e67`／陰面 `#87bcb2`；VI 標誌與印刷實底官窯青固定 `#3A6D66`〔Pantone 5473 C／CMYK 76 30 50 18〕，配宣紙字 `#F8F5EE` 達 5.75:1，兩碼依媒介分工不混用）與朱砂 `--accent-cinnabar`（陽 `#b04038`／陰 `#e8847a`）
   （警示、印章、代價）。分類色降級中性＋編號，不以顏色編碼類別。**子品牌例外（Lee 2026-12-22 裁決）**：TAROT 花青靛 `#284664`、BAZI 海棠暗朱 `#8F3B35`、ZIWEI 紫檀星靛 `#463B57` 保留，僅限子品牌封面與 App 圖示；站內介面分類色仍中性＋編號，不得以子品牌色編碼介面類別。
 - **五行色**：木若竹綠、火鈞窯朱、土哥窯赭、金定窯銀、水官窯花青
   （`--wuxing-*` 宋瓷礦物色，陰陽各一組），只作數據編碼、季節色、喜用個人色；
-  季節／個人色只作細線、光暈、選中框（`--accent-season` 待落地，未落地前以 `--accent-brand`／`--accent-gold` 承擔），
-  不作大色塊。圖表深底金線、分數條單色天青、弱項淡朱（專用 class 待落地，現以 token 組合實作）。
+  季節／個人色只作細線、光暈、選中框（`--accent-season`／`--accent-season-bg` 已落地於 `globals.css`，預設承接 `--accent-brand` 並可隨節氣覆寫），
+  不作大色塊。圖表深底金線、分數條單色天青（`.chart-bar-score`）、弱項淡朱（`.chart-bar-weak`）。
 - 狀態色：成功天青／警告暖赭／錯誤淡朱／資訊中性墨；Toast 左側狀態線、紙面底。
 - 對比（WCAG，2026-12-22 依 token 實算）：陽面墨 `#211e1b`／宣紙卡 14.86:1、
   註記 `#595249`／宣紙卡 6.90:1、天青／宣紙卡 5.20:1、茶金／宣紙卡 5.14:1、
@@ -69,8 +69,7 @@ GENSHU 是命理、心理、AI、生活四柱的安靜明鏡：不同流派並�
 | 無襯線內文 | 內文、按鈕、表單、註記 | Inter＋Noto Sans TC | `--font-sans-tc` | 中文 400／500／700 |
 | 行楷大字 | 玄樞輔助字、節氣名、落款印 | 霞鶩文楷 TC 固定文案子集 | `.font-calligraphy` | 400（子集 woff2 約 11KB，禁整檔上站、禁內文） |
 
-- 數字與拉丁混排用襯線 tabular（`.font-mono` 現行實作 `font-variant-numeric: tabular-nums`；
-  專用 `--font-numeric` 待落地）。Erilaz 盧恩（`public/fonts/Erilaz-Regular.woff2`）
+- 數字與拉丁混排用襯線 tabular（`--font-numeric` 與 `.font-numeric` 已落地於 `globals.css`，採襯線 `tabular-nums`）。Erilaz 盧恩（`public/fonts/Erilaz-Regular.woff2`）
   限定 U+16A0–16FF，粗細固定 400，不得借用於中文或英文標題。
 
 ### 4.2 粗細搭配（粗細是層級，不是裝飾）
@@ -92,7 +91,7 @@ GENSHU 是命理、心理、AI、生活四柱的安靜明鏡：不同流派並�
 
 ### 4.3 字級、行高、字距、行寬
 
-- 字級階梯（目標值，`--type-*` token 待落地；現行以 Tailwind 階梯＋`.type-title` 承擔）：
+- 字級階梯（`--type-caption`／`--type-meta`／`--type-body`／`--type-lead`／`--type-title`／`--type-display` 已落地於 `globals.css`）：
   caption 11.5／meta 12.5／body 14.5／lead 17／title 21–27／display 30–40。
   中文底線 11.5px（紫微宮格豁免 11px）。相鄰層級至少差 1.18 倍，
   禁 14／15／16 三檔並存製造假層級。
@@ -100,12 +99,11 @@ GENSHU 是命理、心理、AI、生活四柱的安靜明鏡：不同流派並�
   長文閱讀區可至 1.88；同一卡片內行高只用一檔。
 - 字距：標題 .01–.035em、內文 .012–.018em、眉標 .2em、GENSHU 字標 .24em。
   中文內文禁負字距；全形標點不另加字距。
-- 行寬：長文 32–38em（`--measure` 待落地），手機以版心 padding 為準；
+- 行寬：長文 32–38em（`--measure: 36em` 已落地於 `globals.css`），手機以版心 padding 為準；
   段距大於行距，標題與下文距離小於與上文距離（親密性原則）。
 - **結論層只留人話一句**：括號、術語、分數、來源一律降到展開層
   （「為什麼這樣說」）。引擎輸出不得直貼首屏。
-  （`.verdict-line`／`.evidence-note`／`.prose-rhythm` 為待落地 class，
-  落地前以元件層級紀律執行，不得在文件宣稱已實作。）
+  （`.verdict-line`／`.evidence-note`／`.prose-rhythm` 已落地於 `globals.css`。）
 - 文案具體到這個人、這一天、這生活；依日主喜用流日節氣時段與靈獸性格組句。
   禁客服腔模板、禁恐嚇宿命詞、禁「點我互動」類多餘提示字（互動靠設計本身）。
 
@@ -115,8 +113,7 @@ GENSHU 是命理、心理、AI、生活四柱的安靜明鏡：不同流派並�
   等分網格必須破格。框層上限兩層，巢狀卡去邊框以底色階梯分層；
   雙線框與四角括號只留卷軸時刻。
 - 圓角分級：大卡 20px、主角卡 24px、按鈕與標籤 pill、干支小圓角 8px。
-- **按鈕統一三式**（主鈕天青實底 `--btn-primary-bg`／次鈕墨線框 `.btn-secondary`／
-  文字鈕；`.btn-primary`／`.btn-text`／`.btn-uniform` class 待落地，現以 token＋元件承擔）；一頁一個主按鈕，觸控 ≥40px。
+- **按鈕統一三式**（主鈕天青實底 `.btn-primary`／次鈕墨線框 `.btn-secondary`／文字鈕 `.btn-text`，共用觸控高度基準 `.btn-uniform` 皆已落地於 `globals.css`）；一頁一個主按鈕，觸控 ≥40px。
 - **選取態金框＋微光暈**（`.museum-selectable.is-selected` 現行實作），
   禁藍色選取、禁深綠大色塊選取、禁橢圓變形。
 - **標籤去框**：色點＋文字；王牌／修補等狀態只作色點標記，
@@ -290,7 +287,7 @@ GENSHU 是命理、心理、AI、生活四柱的安靜明鏡：不同流派並�
 | :--- | :--- |
 | 金單一化、霓虹色禁令、硬編碼／微字級／大圓角／粗體 ratchet、4:5 與 100:171 比例、max-w-6xl 導覽對齊、過度留白與宋版長文排版 | `npm run design:audit`（併入 `verify`） |
 | 零 Emoji、零宿命詞、零套版、層次 DAG | Test #23／#62／#66（`04-editorial-guards.mjs`） |
-| 品牌資產完整性 | `npm run brand:check` |
+| 品牌資產完整性 | `npm run brand:check`（已接入 `npm run verify`／`verify:fast` 守衛鏈） |
 | 格局判定等引擎事實 | `scripts/tests/01–02` 回歸測試 |
 | SEO／路由契約 | `npm run sync:audit` |
 | 瀏覽器與無障礙 | `npm run test:e2e`（Desktop／Mobile × 陽／陰） |

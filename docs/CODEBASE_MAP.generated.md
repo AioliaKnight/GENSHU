@@ -32,7 +32,7 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | File | Lines |
 | :--- | ---: |
 | `scripts/tests/01-classic-engines.mjs` | 3569 |
-| `src/app/globals.css` | 3625 |
+| `src/app/globals.css` | 3743 |
 | `src/components/home/AppHomeClient.tsx` | 2048 |
 | `src/components/home/CompanionDockCard.tsx` | 1956 |
 | `src/components/onboarding/RitualOnboardingClient.tsx` | 1538 |
@@ -415,7 +415,7 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `scripts/tests/03-api-and-routes.mjs` | 584 | — | 0 | — | — | — |
 | `scripts/tests/04-editorial-guards.mjs` | 1053 | — | 0 | — | — | — |
 | `scripts/tests/05-golden-and-fuzz.mjs` | 489 | — | 0 | — | — | — |
-| `scripts/verify.mjs` | 30 | — | 0 | — | — | `scripts/tests/04-editorial-guards.mjs` |
+| `scripts/verify.mjs` | 31 | — | 0 | — | — | `scripts/tests/04-editorial-guards.mjs` |
 
 ## 10. npm scripts reference matrix
 
