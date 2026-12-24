@@ -34,7 +34,7 @@
 
 ## 2. 五層文件分類架構（L0–L4）與全倉地圖
 
-> **AI 三段式載入協定**：開工先讀 **L0**（`docs/PROJECT_STATE.generated.md`、`docs/CODEBASE_MAP.generated.md`）拿 100% 即時事實 → 再讀 **L1**（`AGENTS.md`、`docs/AGENT_ROUTING.md`；Claude Code 由 `CLAUDE.md` 轉入，Cursor 由 `.cursor/rules/genshu-core.mdc` 轉入）確認紅線與變更路由 → 最後依 `.agent/CATALOG.md` 僅載入該任務對應的單一 **L2／L3／L4** 規格與 Skill。
+> **AI 三段式載入協定**：開工先讀 **L0**（`docs/PROJECT_STATE.generated.md`、`docs/CODEBASE_MAP.generated.md`）拿 100% 即時事實 → 再讀 **L1**（`AGENTS.md`、`docs/AGENT_ROUTING.md`；Muse／Codex／一般代理直接讀 `AGENTS.md`，Gemini 由 `GEMINI.md` 轉入，Cursor 由 `.cursor/rules/genshu-core.mdc` 轉入）確認紅線與變更路由 → 最後依 `.agent/CATALOG.md` 僅載入該任務對應的單一 **L2／L3／L4** 規格與 Skill。
 
 ### A. AI 代理與工程師必讀（L0–L2 Engineering & AI Onboarding）
 
@@ -42,8 +42,8 @@
 | :--- | :---: | :--- |
 | [`docs/PROJECT_STATE.generated.md`](./PROJECT_STATE.generated.md) | `[AUTO]` | **L0 全域即時快照**：版本、DB、引擎、API、路由、靈獸與塔羅模組樹唯一即時清單 |
 | [`docs/CODEBASE_MAP.generated.md`](./CODEBASE_MAP.generated.md) | `[AUTO]` | **L0 程式地圖**：分層模組、行數、匯入者、shim 與 `>1500L` 警示、npm scripts 矩陣 |
-| [`AGENTS.md`](../AGENTS.md) | `[LIVING]` | **L1 AI 代理最高契約**：不可違反的工程不變量、Always/Ask First/Never 邊界與閘門選擇 |
-| [`CLAUDE.md`](../CLAUDE.md) | `[LIVING]` | **L1 Claude Code 入口**：只指向 `AGENTS.md`、L0 快照、任務路由與程式地圖，不另寫一套規則 |
+| [`AGENTS.md`](../AGENTS.md) | `[LIVING]` | **L1 AI 代理最高契約（廠商中立）**：Muse／Codex／一般代理的統一入口；不可違反的工程不變量、Always/Ask First/Never 邊界與閘門選擇 |
+| [`GEMINI.md`](../GEMINI.md) | `[LIVING]` | **L1 Gemini 入口**：只指向 `AGENTS.md`、L0 快照、任務路由、程式地圖與子目錄契約，不另寫一套規則 |
 | [`.cursor/rules/genshu-core.mdc`](../.cursor/rules/genshu-core.mdc) | `[LIVING]` | **L1 Cursor／Grok Build 常駐規則**：`alwaysApply` 指標，載入根契約、任務路由與子目錄 `AGENTS.md` |
 | [`docs/AGENT_ROUTING.md`](./AGENT_ROUTING.md) | `[LIVING]` | **L1 任務對檔案路由**：12 類任務的必讀文件、修改路徑、Ask-First、Gate 與 Skill 套件 |
 | [`src/lib/data/AGENTS.md`](../src/lib/data/AGENTS.md) · [`src/lib/engines/AGENTS.md`](../src/lib/engines/AGENTS.md) · [`src/components/AGENTS.md`](../src/components/AGENTS.md) · [`src/app/api/AGENTS.md`](../src/app/api/AGENTS.md) · [`src/features/tarot/AGENTS.md`](../src/features/tarot/AGENTS.md) | `[LIVING]` | **L1 子目錄契約**：詞庫 108 上限、引擎確定性、UI 工效、API／MCP 事實層、塔羅離線子站 |

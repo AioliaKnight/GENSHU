@@ -2,10 +2,12 @@
 
 **GENSHU · 玄樞** (`https://www.genshu.app/`, GitHub `AioliaKnight/GENSHU`) is a **zero-LLM, deterministic** East-West metaphysics encyclopedia and standalone Tarot PWA built with **Next.js 16 (App Router + Turbopack)**, **React 19**, **TypeScript 5.8 (`strict: true`)**, and **Tailwind CSS v4.3**. Required runtime: **Node.js >= 22.0.0**.
 
+This file is the vendor-neutral canonical agent contract for Muse, Gemini, Cursor, Codex, and other coding agents. Gemini agents may also open [`GEMINI.md`](./GEMINI.md); Cursor loads [`.cursor/rules/genshu-core.mdc`](./.cursor/rules/genshu-core.mdc). Both pointers delegate here and do not restate rules.
+
 ## 3-Step Onboarding
 
 1. **L0 Live Snapshot**: Read [`docs/PROJECT_STATE.generated.md`](./docs/PROJECT_STATE.generated.md) and [`docs/CODEBASE_MAP.generated.md`](./docs/CODEBASE_MAP.generated.md). Never guess counts. Never edit the 15 compatibility shims or `>1500L` files listed in the map without a filter script (`skills/context-mode-hygiene/SKILL.md`: no raw dumps >16 KB).
-2. **L1 Hard Invariants**: Read this file, then route the task via [`docs/AGENT_ROUTING.md`](./docs/AGENT_ROUTING.md). Nested contracts: [`src/lib/data/AGENTS.md`](./src/lib/data/AGENTS.md), [`src/lib/engines/AGENTS.md`](./src/lib/engines/AGENTS.md), [`src/components/AGENTS.md`](./src/components/AGENTS.md), [`src/app/api/AGENTS.md`](./src/app/api/AGENTS.md), [`src/features/tarot/AGENTS.md`](./src/features/tarot/AGENTS.md). Cross-agent pointers: [`CLAUDE.md`](./CLAUDE.md), [`.cursor/rules/genshu-core.mdc`](./.cursor/rules/genshu-core.mdc).
+2. **L1 Hard Invariants**: Read this file, then route the task via [`docs/AGENT_ROUTING.md`](./docs/AGENT_ROUTING.md). Nested contracts: [`src/lib/data/AGENTS.md`](./src/lib/data/AGENTS.md), [`src/lib/engines/AGENTS.md`](./src/lib/engines/AGENTS.md), [`src/components/AGENTS.md`](./src/components/AGENTS.md), [`src/app/api/AGENTS.md`](./src/app/api/AGENTS.md), [`src/features/tarot/AGENTS.md`](./src/features/tarot/AGENTS.md). Vendor-neutral start: this file (Muse / Codex / general agents). Thin pointers: [`GEMINI.md`](./GEMINI.md) (Gemini), [`.cursor/rules/genshu-core.mdc`](./.cursor/rules/genshu-core.mdc) (Cursor).
 3. **L2 Scoped Spec + Skill**: Load only the matching Skill Bundle from [`.agent/CATALOG.md`](./.agent/CATALOG.md) and one domain spec from [`docs/README.md`](./docs/README.md). Retrieve first: `npm run rag -- "<keywords>"`. No hit = unrecorded; never fabricate from memory.
 
 ## Always / Ask First / Never

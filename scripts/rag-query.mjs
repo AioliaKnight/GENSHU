@@ -2,7 +2,7 @@
 /**
  * GENSHU RAG retrieval layer (`npm run rag -- "關鍵詞"`)
  * 先檢索再動手: BM25-ish ranking over project docs/evidence.
- * Corpus: AGENTS.md, BRAND_CIS.md, CONTRIBUTING.md, ARCHITECTURE.md,
+ * Corpus: AGENTS.md, GEMINI.md, BRAND_CIS.md, CONTRIBUTING.md, ARCHITECTURE.md,
  * CHANGELOG.md, docs/*.md, .agent/**, skills SKILL.md
  * Output: top snippets with file:line so claims trace to source.
  */
@@ -13,7 +13,7 @@ const query = process.argv.slice(2).join(" ").trim();
 if (!query) { console.error('Usage: npm run rag -- "關鍵詞或問題"'); process.exit(1); }
 const files = [];
 const add = (rel) => { if (fs.existsSync(path.join(ROOT, rel))) files.push(rel); };
-["AGENTS.md","BRAND_CIS.md","CONTRIBUTING.md","ARCHITECTURE.md","CHANGELOG.md","README.md"].forEach(add);
+["AGENTS.md","GEMINI.md","BRAND_CIS.md","CONTRIBUTING.md","ARCHITECTURE.md","CHANGELOG.md","README.md"].forEach(add);
 const walk = (dir, pred) => { const abs = path.join(ROOT, dir); if (!fs.existsSync(abs)) return;
   for (const e of fs.readdirSync(abs, { withFileTypes: true })) {
     const rel = `${dir}/${e.name}`;

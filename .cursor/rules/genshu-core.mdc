@@ -15,7 +15,7 @@ Follow root [`AGENTS.md`](../../AGENTS.md) as the single source of truth. This r
    - [`src/components/AGENTS.md`](../../src/components/AGENTS.md)
    - [`src/app/api/AGENTS.md`](../../src/app/api/AGENTS.md)
    - [`src/features/tarot/AGENTS.md`](../../src/features/tarot/AGENTS.md)
-4. Claude Code and other agents start from [`CLAUDE.md`](../../CLAUDE.md), which points at the same `AGENTS.md`.
+4. Muse, Codex, and other general agents start from [`AGENTS.md`](../../AGENTS.md). Gemini agents may start from [`GEMINI.md`](../../GEMINI.md), which points at the same contract.
 5. Architecture DAG: [`ARCHITECTURE.md`](../../ARCHITECTURE.md). Playbooks: [`docs/AI_DEVELOPER_GUIDE.md`](../../docs/AI_DEVELOPER_GUIDE.md).
 6. Retrieve first: `npm run rag -- "<keywords>"`. No hit = unrecorded.
 7. Keep the 108-lexicon cap, zero external LLM, and Ask-First paths listed in `AGENTS.md`.
