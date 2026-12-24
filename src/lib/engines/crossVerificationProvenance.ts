@@ -49,7 +49,7 @@ export function buildCrossVerificationProvenance(params: {
 
   if (params.vedicNakshatra) {
     provenance.push({
-      lexiconId: "liuyao-jingfang",
+      lexiconId: "vedic-nakshatra-27",
       ruleId: "VEDIC-LAHIRI-NAKSHATRA",
       sourceTitle: "Lahiri 恆星月宿",
       rationale: `吠陀月宿第${params.vedicNakshatra.index}宿${params.vedicNakshatra.nameZh}，歲差與西洋回歸盤同源但分屬不同黃道。`,

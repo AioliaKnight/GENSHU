@@ -47,7 +47,7 @@ export const ACADEMY_SYMBOL_BANK: AcademySymbolQuestion[] = [
     ],
     correctIndex: 1,
     explanation:
-      "《隱者》的燈火不是聚光燈，而是內在智慧的微光：在迷惘期不必急著看清整條人生長路，只要誠實踏穩當下看清的那一步。",
+      "《隱者》的燈火像內在智慧的微光：在迷惘期不必急著看清整條人生長路，只要誠實踏穩當下看清的那一步。",
   },
   {
     id: "sy-4",
@@ -79,7 +79,7 @@ export const ACADEMY_SYMBOL_BANK: AcademySymbolQuestion[] = [
     ],
     correctIndex: 1,
     explanation:
-      "偉特刻意在《死神》遠景繪上雙塔間的日出（與《月亮》呼應），強調結束不是虛無，而是蛻皮重生的必經門檻。",
+      "偉特刻意在《死神》遠景繪上雙塔間的日出（與《月亮》呼應），強調結束之後仍有蛻皮重生的必經門檻。",
   },
   {
     id: "sy-6",
@@ -791,7 +791,7 @@ export const ACADEMY_COURT_BANK: AcademyMasteryQuestion[] = [
     ],
     correctIndex: 1,
     explanation:
-      "《寶劍皇后》一手舉劍直指真相、一手向前攤開邀請誠實對話。她的俐落不是刻薄，而是歷經風雨後換來的清醒與自尊。",
+      "《寶劍皇后》一手舉劍直指真相、一手向前攤開邀請誠實對話。她的俐落來自歷經風雨後換來的清醒與自尊。",
   },
   {
     id: "ct-5",

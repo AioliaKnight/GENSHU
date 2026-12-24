@@ -1593,7 +1593,7 @@ export function drawTarotSpread(input: DrawTarotInput): TarotSpreadResult {
           : pickT("hv-good-allrev", [
               `雖全陣逆位壓力較重，但這正是迫使你停下檢視、重整節奏與看清真相的轉機。`,
               `全盤逆位把平常容易忽略的暗傷一次攤開，反而讓你有明確清單可以逐項止損修正。`,
-              `現在的停滯不是白費，而是幫你避開草率決策的保護機制——看清卡點後再出發會穩得多。`,
+              `現在的停滯仍有用處：它幫你避開草率決策。看清卡點後再出發會穩得多。`,
             ])
       }${pictorialInteraction.honestGood}`
     ),
@@ -1630,7 +1630,7 @@ export function drawTarotSpread(input: DrawTarotInput): TarotSpreadResult {
             `綜合【${yesNoSignal.verdict}】與終局正位牌【${finalCard.name}】：大方向站得住腳，把 48 小時內最該做的具體動作立刻落地，趁【${timingEstimate.windowLabel}】窗口拿結果。`,
             `【${yesNoSignal.verdict}】配合終局【${finalCard.name}正位】形成順風窗口，現在最忌拖延觀望——把握【${timingEstimate.windowLabel}】主動推進即可見效。`,
             `結論偏正面（${yesNoSignal.verdict}）：終局【${finalCard.name}】給你足夠底氣，直接圍繞「${finalCard.keywords[0]}」跨出實質一步，別讓好時機空轉。`,
-            `順風條件已齊備（${yesNoSignal.verdict}），接下來拼的不是運氣而是執行力——在【${timingEstimate.pace}】節奏內把關鍵承諾兌現就對了。`,
+            `順風條件已齊備（${yesNoSignal.verdict}），接下來要把執行力跟上——在【${timingEstimate.pace}】節奏內把關鍵承諾兌現就對了。`,
           ])
         : pickT("hv-adj", [
             `綜合【${yesNoSignal.verdict}】與終局牌【${finalCard.name}】：成敗取決於你是否願意主動換法——用「${finalCard.keywords[0]}」取代舊慣性，局勢就會明顯打開。`,

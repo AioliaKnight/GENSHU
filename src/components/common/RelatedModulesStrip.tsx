@@ -81,7 +81,7 @@ export const MODULE_RELATIONS: Record<TabKey, ModuleRelationSpec> = {
     eyebrow: "延伸閱讀・回到本命與年度節奏",
     comparisonTitle: "靜態先驗 × 動態活盤：校準完 6D 行為向量後，直接對照十脈原典與未來波段",
     comparisonNote:
-      "活盤實驗室透過現代心理量表與里程碑日誌找出與你共振度最高的體系，並標記天性與後天落差；可點擊下方進入對應原典或檢視長期趨勢。",
+      "活盤實驗室透過現代心理量表與里程碑日誌找出與你合參分數最高的體系，並標記天性與後天落差；可點擊下方進入對應原典或檢視長期趨勢。",
     links: [
       { target: "cross", title: "東西論證", badge: "6×10 矩陣", reason: "核對十脈先天共識分數與東西體系分歧點" },
       { target: "kline", title: "運勢 K 線", badge: "宏觀週期", reason: "對照雙軌時間場中的十年大運與流年節奏" },
@@ -147,10 +147,10 @@ export const MODULE_RELATIONS: Record<TabKey, ModuleRelationSpec> = {
     eyebrow: "三大占決互參・塔羅 × 盧恩 × 六爻比較",
     comparisonTitle: "該用塔羅、盧恩還是六爻？心理脈絡選塔羅、直覺核心選盧恩、是非應期選六爻",
     comparisonNote:
-      "偉特塔羅（78 張實圖＋3D 卡巴拉）擅長拆解關係心理、潛意識阻礙與多層次局勢；若想用更精煉的北歐直覺符文或東方易理吉凶交叉印證同一題，可直接切換下方獨立工具。",
+      "偉特塔羅（78 張實圖＋3D 卡巴拉）擅長拆解關係心理、潛意識阻礙與多層次局勢；若想用更精煉的北歐直覺符文或東方易理能量狀態交叉印證同一題，可直接切換下方獨立工具。",
     links: [
       { target: "runes", title: "盧恩符文", badge: "北歐直覺", reason: "獨立 24 古弗薩克符文占卜、合體盧恩與水晶手鍊" },
-      { target: "liuyao", title: "六爻占決", badge: "東方吉凶", reason: "用京房六爻納甲與大六壬三傳檢驗明確成敗與應期時間" },
+      { target: "liuyao", title: "六爻占決", badge: "東方占決", reason: "用京房六爻納甲與大六壬三傳檢驗明確成敗與應期時間" },
       { target: "kabbalah", title: "生命之樹", badge: "卡巴拉投影", reason: "把抽出的牌陣投影到獨立 3D 生命之樹並查 Liber 777 原典" },
     ],
   },

@@ -1,4 +1,5 @@
 import type { ElementName, FortuneKLinePoint } from "../types";
+import { fnv1a32 } from "../utils/mathCore";
 
 /**
  * GENSHU · 玄樞 — 跨頁深度敘事與階段推演知識庫（第 61 座典藏資料庫）
@@ -911,6 +912,35 @@ const OVERVIEW_PHASE_WUXING_DB: Record<OverviewPhaseTag, Record<ElementName, Pha
   },
 };
 
+const PHASE_ESSAY_CORE_OPENINGS: readonly string[] = [
+  "",
+  "先把今年的主調說清楚。",
+  "落到日常，這一年比較像這樣：",
+  "若只抓一個節奏，請先記住：",
+  "換個比較生活的說法：",
+  "今年不必一次做完全部功課。",
+];
+
+const PHASE_ESSAY_EXEC_OPENINGS: readonly string[] = [
+  "",
+  "執行面上，",
+  "真正要動手的地方在這裡：",
+  "把策略收成每週做得到的事：",
+  "接下來比較實際的安排是：",
+  "若要把盤勢落成日程，",
+];
+
+function pickStudioVariant(seed: string, pool: readonly string[]): string {
+  return pool[fnv1a32(seed) % pool.length] ?? pool[0] ?? "";
+}
+
+function withEssayOpening(opening: string, body: string): string {
+  if (!opening) return body;
+  const trimmed = body.replace(/^[，、]/, "");
+  if (opening.endsWith("：") || opening.endsWith("，")) return `${opening}${trimmed}`;
+  return `${opening}${trimmed}`;
+}
+
 export function composeOverviewPhaseDeepDossier(params: {
   phaseTag: OverviewPhaseTag;
   primaryXi: ElementName;
@@ -922,19 +952,23 @@ export function composeOverviewPhaseDeepDossier(params: {
   overallResonanceScore: number;
   peakMonthText: string;
   cautionMonthText: string;
+  chartSeed?: string;
 }): OverviewPhaseDeepDossier {
   const tpl =
     OVERVIEW_PHASE_WUXING_DB[params.phaseTag]?.[params.primaryXi] ||
     OVERVIEW_PHASE_WUXING_DB["穩健築底期"]["土"];
+  const seed = params.chartSeed || `${params.phaseTag}|${params.primaryXi}|${params.targetYear}|${params.annualGZ}`;
+  const coreOpening = pickStudioVariant(`${seed}|essay-core`, PHASE_ESSAY_CORE_OPENINGS);
+  const execOpening = pickStudioVariant(`${seed}|essay-exec`, PHASE_ESSAY_EXEC_OPENINGS);
 
   const derivationBasis =
     `${params.targetYear}（${params.annualGZ}・流年天干【${params.annualGanTenGod}】）綜合流年評分為 ${params.annualScore} 分、` +
-    `紫微流年壓力指數為 ${params.pressureScore}/100，搭配東西十脈共振度 ${params.overallResonanceScore}% 與原局喜用【${params.primaryXi}】交會判定，` +
+    `紫微流年壓力指數為 ${params.pressureScore}/100，搭配東西十脈合參分數 ${params.overallResonanceScore}% 與原局喜用【${params.primaryXi}】交會判定，` +
     `故將今年整體節奏定調為「${params.phaseTag}」——旺運主攻窗口落在【${params.peakMonthText}】，高波動守成節點落在【${params.cautionMonthText}】。`;
 
   return {
     phaseHeadline: tpl.headline,
-    phaseEssay: [tpl.essayCore, tpl.essayExecution],
+    phaseEssay: [withEssayOpening(coreOpening, tpl.essayCore), withEssayOpening(execOpening, tpl.essayExecution)],
     derivationBasis,
     stagedAnnualMilestones: [
       {

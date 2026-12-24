@@ -69,7 +69,7 @@ export function computeLiuYaoDaLiuRenCross(
   const dlrStartGeneral = daliuren.transmissions[0]?.general;
   const dlrPositive =
     dlrEndGeneral?.auspiciousness === "大吉將" || dlrEndGeneral?.auspiciousness === "中吉將";
-  const dlrNegative = dlrEndGeneral?.auspiciousness === "凶煞警戒";
+  const dlrNegative = dlrEndGeneral?.auspiciousness === "謹慎將";
 
   const directionAligned =
     (lyPositive && dlrPositive) ||
@@ -133,7 +133,7 @@ export function computeLiuYaoDaLiuRenCross(
     .filter((l) => l.isMoving && ["白虎", "玄武", "騰蛇", "勾陳"].includes(l.sixGod))
     .map((l) => l.sixGod);
   const dlrMalefics = daliuren.transmissions
-    .filter((t) => t.general.auspiciousness === "凶煞警戒")
+    .filter((t) => t.general.auspiciousness === "謹慎將")
     .map((t) => t.general.name);
   const sharedRisk = movingRiskGods.length > 0 && dlrMalefics.length > 0;
 

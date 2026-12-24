@@ -18,6 +18,7 @@ import {
 import type { ElementName } from "../types";
 import { BRANCHES, GAN_ELEMENT, STEMS, ZHI_ELEMENT } from "../utils/ganZhiCore";
 import { taipeiDateParts, taipeiDateTimeString } from "../utils/taipeiTime";
+import { composeDaLiuRenProse } from "./classicalProseComposer";
 
 const STEM_JI_GONG: Record<string, string> = {
   甲: "寅",
@@ -477,10 +478,8 @@ export function castDaLiuRenOracle(question: string, now = new Date()): DaLiuRen
   else if (total >= -1) overallTier = "穩守化解";
   else overallTier = "警戒避險";
 
-  const verdictSummary = `本課落【${zongmen.method.name}】，由初傳「${t1.branch}・${t1.general.name}」發動，經中傳「${t2.branch}・${t2.general.name}」轉化，最終收束於末傳「${t3.branch}・${t3.general.name}」。${zongmen.method.modernMeaning}`;
   const actionGuide = `發用重點：${t1.general.modernAdvice} 終局成敗關鍵：${t3.general.modernAdvice}`;
-
-  return {
+  const draft: DaLiuRenClassicalOracleResult = {
     question: question.trim() || "近期核心決策與事業走勢",
     castTime: taipeiDateTimeString(now),
     monthGeneral: mg.name,
@@ -488,7 +487,7 @@ export function castDaLiuRenOracle(question: string, now = new Date()): DaLiuRen
     method: zongmen.method,
     transmissions: [t1, t2, t3],
     overallTier,
-    verdictSummary,
+    verdictSummary: "",
     actionGuide,
     fourClasses,
     solarLongitudeDeg: Number(solarLon.toFixed(4)),
@@ -500,5 +499,13 @@ export function castDaLiuRenOracle(question: string, now = new Date()): DaLiuRen
     dayBranch,
     dayNight: isDay ? "晝占" : "夜占",
     heavenPlate: plate,
+  };
+  const prose = composeDaLiuRenProse(draft);
+  return {
+    ...draft,
+    verdictSummary: prose.verdictSummary,
+    fourClassesSummary: prose.fourClassesSummary,
+    zongmenExplanation: prose.zongmenExplanation,
+    classicalCitation: prose.classicalCitation,
   };
 }

@@ -33,6 +33,7 @@ export * from "./meihuaEngine";
 export * from "./qimenLiveEngine";
 export * from "./daliurenEngine";
 export * from "./baziPatternStateEngine";
+export * from "./classicalProseComposer";
 export * from "./fengShuiAndCyclesEngine";
 export * from "./xuankongAndBazhaiEngine";
 export * from "./yangzhaiGuaEngine";

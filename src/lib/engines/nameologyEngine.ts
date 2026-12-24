@@ -12,6 +12,8 @@ import type {
   NameScriptMode,
 } from "../types";
 import { ELEMENT_CONTROLS, ELEMENT_PRODUCES } from "./baziEngine";
+import { fnv1a32 } from "../utils/mathCore";
+import { taipeiDateParts, taipeiDateString } from "../utils/taipeiTime";
 import {
   AMBIGUOUS_SIMPLIFIED_MAP,
   get81Numerology,
@@ -521,12 +523,12 @@ export function analyzeNameology(
   const fiveGridsDetailed: NameGridDetail[] = [
     {
       label: "天格",
-      domain: "祖蔭家風・長輩緣與外在第一印象（姓氏定數不單論吉凶）",
+      domain: "祖蔭家風・長輩緣與外在第一印象（姓氏定數不單論能量狀態）",
       num: tian,
       element: tianEl,
       luck: get81LuckText(tian),
       baziFit: fitTag(tianEl),
-      commentary: `天格為姓氏定數（${tian}數【${t81.title}·${t81.luck}】，五行屬${tianEl}）：${t81.meaning} 古法天格不單論吉凶，重點看天格五行與人格【${trRel}】之互動。`,
+      commentary: `天格為姓氏定數（${tian}數【${t81.title}·${t81.luck}】，五行屬${tianEl}）：${t81.meaning} 古法天格不單論能量狀態，重點看天格五行與人格【${trRel}】之互動。`,
     },
     {
       label: "人格",
@@ -749,25 +751,43 @@ const XIAOLIUREN_PALACES: {
   { name: "空亡", luck: "平", score: 52, meaning: "外在變數多、資訊未明朗，貿然重注容易撲空。", tip: "最適合覆盤整理、學習研究與減倉觀望，靜待局勢落地。" },
 ];
 
-export function calculateDailyXiaoLiuRen(): DailyXiaoLiuRen {
-  const now = new Date();
-  const solar = Solar.fromYmdHms(now.getFullYear(), now.getMonth() + 1, now.getDate(), now.getHours(), now.getMinutes(), 0);
+export function calculateDailyXiaoLiuRen(opts?: {
+  now?: Date;
+  dayMaster?: string;
+  favorableElements?: string[];
+  chartSeed?: string;
+}): DailyXiaoLiuRen {
+  const now = opts?.now ?? new Date();
+  const parts = taipeiDateParts(now);
+  const solar = Solar.fromYmdHms(parts.year, parts.month, parts.day, parts.hour, parts.minute, 0);
   const lunar = solar.getLunar();
   const m = Math.abs(lunar.getMonth());
   const d = lunar.getDay();
-  const hIdx = Math.floor(((now.getHours() + 1) % 24) / 2) + 1; // 1..12 (子=1..亥=12)
+  const hIdx = Math.floor(((parts.hour + 1) % 24) / 2) + 1; // 1..12 (子=1..亥=12)
 
   // Canonical formula: (LunarMonth + LunarDay + ShichenIndex - 3) % 6
   const idx = ((m + d + hIdx - 3) % 6 + 6) % 6;
   const p = XIAOLIUREN_PALACES[idx];
+  const fingerprint = `${opts?.chartSeed || "site"}|${opts?.dayMaster || ""}|${(opts?.favorableElements || []).join("")}|${p.name}|${taipeiDateString(now)}`;
+  const personalizedTips = [
+    p.tip,
+    opts?.dayMaster
+      ? `${opts.dayMaster}日主今天落在「${p.name}」。${p.tip}`
+      : p.tip,
+    opts?.favorableElements?.[0]
+      ? `今日「${p.name}」節奏裡，可多借【${opts.favorableElements[0]}】行的人事與環境。${p.tip}`
+      : p.tip,
+    `把今天的「${p.name}」當成節拍器：${p.tip}`,
+  ];
+  const tip = personalizedTips[fnv1a32(`${fingerprint}|xlr-tip`) % personalizedTips.length] || p.tip;
 
   return {
-    dateText: `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`,
+    dateText: taipeiDateString(now),
     lunarDateText: toTraditionalDaoistText(`農曆${lunar.getMonthInChinese()}月${lunar.getDayInChinese()} ${lunar.getTimeZhi()}時`),
     palace: p.name,
     luckLevel: p.luck,
     score: p.score,
     meaning: p.meaning,
-    dailyActionTip: p.tip,
+    dailyActionTip: tip,
   };
 }

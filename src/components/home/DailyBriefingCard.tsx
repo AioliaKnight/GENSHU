@@ -543,7 +543,7 @@ export function DailyBriefingCard({
                 href="/timing"
                 className="text-[11.5px] font-semibold tone-brand hover:underline inline-flex items-center gap-0.5 shrink-0"
               >
-                <span>十二時辰吉凶</span>
+                <span>十二時辰能量狀態</span>
                 <ChevronRight className="w-3.5 h-3.5" />
               </Link>
             </div>

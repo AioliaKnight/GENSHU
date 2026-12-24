@@ -407,6 +407,13 @@ export interface BaziResult {
       rootScore: number;
       clashDecay: number;
       note: string;
+      lifeInterpretation?: string;
+      classicalCitation?: {
+        citationLabel: string;
+        bookTitle: string;
+        originalText: string;
+        plainReading: string;
+      };
     };
   };
   elements: Record<ElementName, { count: number; weight: number; pct: number }>;
@@ -676,6 +683,7 @@ export interface LiuYaoResult {
     canEmerge: boolean;
     condition: string;
   }>;
+  plainStructureNotes?: string[];
 }
 
 export interface YangzhaiGuaResult {

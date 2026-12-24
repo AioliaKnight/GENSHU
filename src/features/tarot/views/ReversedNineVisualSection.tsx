@@ -479,7 +479,7 @@ export function ReversedNineVisualSection() {
           </div>
 
           <p className="text-[13.5px] leading-[1.75] text-[var(--text-secondary)] border-l-2 border-[#b04038] pl-3">
-            逆位不是「壞牌」，而是正位能量在內化、延遲、過度或未完成前課時的立體變化。先看正位原貌，再翻轉對照以下九式，就能讀出層次分明的建議。
+            逆位讀作正位能量的內化、延遲、過度或未完成前課。先看正位原貌，再翻轉對照以下九式，就能讀出層次分明的建議。
           </p>
 
           {/* Filter Pills (Wrapped, Zero Horizontal Clipping) */}

@@ -4,6 +4,7 @@ import { NARRATIVE_VOICE_AND_METAPHOR_DB } from "../data/narrativeVoiceAndMetaph
 import type { SchoolConflictReport } from "./schoolConflictGraphEngine";
 import type { TemporalLayerNarrative } from "../data/temporalLayerNarrativeDB";
 import { fnv1a32 } from "../utils/mathCore";
+import { sanitizeJoinPunctuation, stripTrailingStop } from "../utils/dedupeNarrative";
 
 /**
  * GENSHU · 玄樞 — 確定性四幕敘事與個人長信整理引擎（v11.29 反套版多變體版）
@@ -230,15 +231,19 @@ export function composeFourActNarrative(params: {
   const dynamicCanonFragments: string[] = [];
   if (params.zipingShenfengSummary) {
     const z = params.zipingShenfengSummary;
+    const rescue = stripTrailingStop(z.rescueMechanism);
+    const guard = stripTrailingStop(z.actionGuardrail);
     const zVariants = [
-      `依《子平真詮》「${z.patternName}」理法，${z.rescueMechanism}；並輔以《神峰通考》「${z.syndromeName.split("（")[0]}」對症護欄：${z.actionGuardrail}`,
-      `若由《神峰通考》病藥觀切入，「${z.syndromeName.split("（")[0]}」提醒你：${z.actionGuardrail}；同時對照《子平真詮》「${z.patternName}」，${z.rescueMechanism}`,
+      `依《子平真詮》「${z.patternName}」理法，${rescue}。並輔以《神峰通考》「${z.syndromeName.split("（")[0]}」對症護欄：${guard}。`,
+      `若由《神峰通考》病藥觀切入，「${z.syndromeName.split("（")[0]}」提醒你：${guard}。同時對照《子平真詮》「${z.patternName}」，${rescue}。`,
     ];
     dynamicCanonFragments.push(pickBySeed(zVariants, seed, 6));
   }
   if (params.hellenisticSummary) {
     const h = params.hellenisticSummary;
-    const westBits = [h.royalStarNote, h.mutualReceptionSummary, h.lotPairLabel].filter(Boolean);
+    const westBits = [h.royalStarNote, h.mutualReceptionSummary, h.lotPairLabel]
+      .filter(Boolean)
+      .map((bit) => stripTrailingStop(String(bit)));
     if (westBits.length > 0) {
       dynamicCanonFragments.push(`西方希臘化原典印證：${westBits.slice(0, 2).join("；")}。`);
     }
@@ -246,13 +251,13 @@ export function composeFourActNarrative(params: {
   if (params.ziweiDualSummary) {
     const zd = params.ziweiDualSummary;
     dynamicCanonFragments.push(
-      `《紫微全書・諸星問答論》雙星對帳：${zd.palaceName}見「${zd.pairKey}（${zd.patternName}）」，${zd.modernGuidance}`
+      sanitizeJoinPunctuation(`《紫微全書・諸星問答論》雙星對帳：${zd.palaceName}見「${zd.pairKey}（${zd.patternName}）」，${zd.modernGuidance}`)
     );
   }
   if (params.vedicYogaSummary && params.vedicYogaSummary.topYogaNames.length > 0) {
     const vy = params.vedicYogaSummary;
     dynamicCanonFragments.push(
-      `印度吠陀《BPHS》恆星制格局印證：本命觸發「${vy.topYogaNames.slice(0, 2).join("、")}」${vy.highlightGuidance ? `，${vy.highlightGuidance}` : "。"}`
+      sanitizeJoinPunctuation(`印度吠陀《BPHS》恆星制格局印證：本命觸發「${vy.topYogaNames.slice(0, 2).join("、")}」${vy.highlightGuidance ? `。${stripTrailingStop(vy.highlightGuidance)}。` : "。"}`)
     );
   }
   if (params.zhongzhouSixtySummary) {
@@ -289,7 +294,7 @@ export function composeFourActNarrative(params: {
     if (act3Variant === 0) {
       act3Body = `${tensionBridge} 今年最核心的內外拉扯圍繞在【${topConflict.title}】：一邊是${topConflict.schoolAName}看見的順風推力，另一邊是${topConflict.schoolBName}亮出的節奏提醒。${topConflict.whyTheyDisagree} 落在真實生活裡，${topConflict.realLifeFeeling} 化解的方式其實很清楚——${topConflict.arbitrationRule}${secondaryTail}`;
     } else if (act3Variant === 1) {
-      act3Body = `${tensionBridge} 體現在日常感受上，${topConflict.realLifeFeeling} 這股微妙的張力來自【${topConflict.title}】（${topConflict.schoolAName}與${topConflict.schoolBName}給出了不同步的訊號）。${topConflict.whyTheyDisagree} 只要抓準一個平衡準則：${topConflict.arbitrationRule}，就能讓這兩股力量從互相消耗變成彼此護航。${secondaryTail}`;
+      act3Body = `${tensionBridge} 體現在日常感受上，${topConflict.realLifeFeeling} 這股微妙的張力來自【${topConflict.title}】（${topConflict.schoolAName}與${topConflict.schoolBName}給出了不同步的訊號）。${topConflict.whyTheyDisagree} 只要抓準一個平衡準則：${stripTrailingStop(topConflict.arbitrationRule)}，就能讓這兩股力量從互相消耗變成彼此護航。${secondaryTail}`;
     } else {
       act3Body = `${tensionBridge} 當${topConflict.schoolAName}想推你往前走、${topConflict.schoolBName}卻提醒你先看清腳下，便構成了今年最具代表性的課題【${topConflict.title}】。${topConflict.whyTheyDisagree} 也難怪你偶爾會感到${topConflict.realLifeFeeling} 記住這個實用的拿捏方式：${topConflict.arbitrationRule}${secondaryTail}`;
     }
@@ -372,20 +377,20 @@ export function composeFourActNarrative(params: {
     architectureVariant: archLabel,
     everydayStory: {
       headline,
-      paragraphs: letterParagraphs,
+      paragraphs: letterParagraphs.map((p) => sanitizeJoinPunctuation(p)),
     },
     acts: [
       {
         actNumber: "第一幕",
         actTitle: "現況破題・生命處境寫照",
         subtitle: `${params.phaseTag} × ${params.temporalNarrative.arcTag}`,
-        body: act1Body,
+        body: sanitizeJoinPunctuation(act1Body),
       },
       {
         actNumber: "第二幕",
         actTitle: "結構溯源・十脈底層邏輯",
         subtitle: `${archLabel} · ${params.dayMasterLabel}`,
-        body: act2Body,
+        body: sanitizeJoinPunctuation(act2Body),
       },
       {
         actNumber: "第三幕",
@@ -393,13 +398,13 @@ export function composeFourActNarrative(params: {
         subtitle: topConflict
           ? `${topConflict.category}・張力 ${topConflict.severity}/100`
           : "東西十脈高度同頻",
-        body: act3Body,
+        body: sanitizeJoinPunctuation(act3Body),
       },
       {
         actNumber: "第四幕",
         actTitle: "破局劇本・年度轉折節奏",
         subtitle: `喜用${params.primaryXi} × ${params.targetYear} ${params.annualGZ}`,
-        body: act4Body,
+        body: sanitizeJoinPunctuation(act4Body),
       },
     ],
     closingMotto,

@@ -13,12 +13,13 @@ const PRESET_QUESTIONS = [
 
 export function DaLiuRenOracleSection({ activeDate }: { activeDate: Date }) {
   const [question, setQuestion] = useState<string>(PRESET_QUESTIONS[0]);
-  const [castSeed, setCastSeed] = useState<number>(0);
+  const [hourShift, setHourShift] = useState<number>(0);
+  const [showWhy, setShowWhy] = useState(false);
 
   const oracle = useMemo(() => {
-    const seededDate = new Date(activeDate.getTime() + castSeed * 60_000);
-    return castDaLiuRenOracle(question, seededDate);
-  }, [activeDate, question, castSeed]);
+    const shifted = new Date(activeDate.getTime() + hourShift * 2 * 60 * 60_000);
+    return castDaLiuRenOracle(question, shifted);
+  }, [activeDate, question, hourShift]);
 
   const tierPillClass =
     oracle.overallTier === "大吉順成"
@@ -47,14 +48,25 @@ export function DaLiuRenOracleSection({ activeDate }: { activeDate: Date }) {
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={() => setCastSeed((n) => n + 1)}
-          className="w-full sm:w-auto min-h-[40px] px-3.5 py-1.5 rounded-xl text-xs font-bold surface-elevated border border-[var(--border-strong)]/60 hover:border-[var(--accent-gold)] inline-flex items-center justify-center gap-1.5 cursor-pointer touch-manipulation active:scale-[0.98] transition-all"
-        >
-          <RefreshCw className="w-3.5 h-3.5 tone-gold" />
-          重新起課
-        </button>
+        <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
+          <button
+            type="button"
+            onClick={() => setHourShift((n) => n + 1)}
+            className="w-full sm:w-auto min-h-[40px] px-3.5 py-1.5 rounded-xl text-xs font-bold surface-elevated border border-[var(--border-strong)]/60 hover:border-[var(--accent-gold)] inline-flex items-center justify-center gap-1.5 cursor-pointer touch-manipulation active:scale-[0.98] transition-all"
+          >
+            <RefreshCw className="w-3.5 h-3.5 tone-gold" />
+            切換下一時辰
+          </button>
+          {hourShift !== 0 && (
+            <button
+              type="button"
+              onClick={() => setHourShift(0)}
+              className="w-full sm:w-auto min-h-[40px] px-3.5 py-1.5 rounded-xl text-xs font-medium surface-elevated border border-[var(--border-subtle)] inline-flex items-center justify-center cursor-pointer touch-manipulation"
+            >
+              回到盤面時刻
+            </button>
+          )}
+        </div>
       </div>
 
       {/* Question Input + Quick Preset Pills */}
@@ -113,7 +125,7 @@ export function DaLiuRenOracleSection({ activeDate }: { activeDate: Date }) {
         {oracle.transmissions.map((tr) => {
           const isGood =
             tr.general.auspiciousness === "大吉將" || tr.general.auspiciousness === "中吉將";
-          const isWarn = tr.general.auspiciousness === "凶煞警戒";
+          const isWarn = tr.general.auspiciousness === "謹慎將";
           return (
             <div
               key={tr.stage}
@@ -157,6 +169,26 @@ export function DaLiuRenOracleSection({ activeDate }: { activeDate: Date }) {
             課體總斷（{oracle.castTime}）
           </div>
           <p className="leading-relaxed text-[var(--text-main)]/90">{oracle.verdictSummary}</p>
+          <button
+            type="button"
+            onClick={() => setShowWhy((v) => !v)}
+            className="mt-2 min-h-[40px] text-[11.5px] font-medium tone-gold cursor-pointer"
+          >
+            {showWhy ? "收合為什麼這樣說" : "為什麼這樣說"}
+          </button>
+          {showWhy && (
+            <div className="mt-2 space-y-2 text-[11.5px] leading-relaxed text-[var(--text-muted)]">
+              {oracle.fourClassesSummary && <p>{oracle.fourClassesSummary}</p>}
+              {oracle.zongmenExplanation && <p>{oracle.zongmenExplanation}</p>}
+              {oracle.classicalCitation && (
+                <div className="space-y-1">
+                  <div className="font-medium text-[var(--text-main)]">{oracle.classicalCitation.citationLabel}</div>
+                  <p>「{oracle.classicalCitation.originalText}」</p>
+                  <p>{oracle.classicalCitation.plainReading}</p>
+                </div>
+              )}
+            </div>
+          )}
         </div>
 
         <div className="editorial-callout callout-jade space-y-1">

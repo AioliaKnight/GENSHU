@@ -69,7 +69,7 @@ export const TAROT_78_PRACTICE_GUIDE: Record<string, TarotPracticeGuide> = {
     shadowQuestion: "我內在最不敢被看見的衝動或恐懼，其實正渴望我如何溫柔對待？",
   },
   "major-9": {
-    affirmation: "暫時退後一步並不是落後，而是為了點亮只屬於自己的內在明燈。",
+    affirmation: "暫時退後一步，是為了點亮只屬於自己的內在明燈。",
     uprightAction: "關掉社群通知一晚，安靜回顧近三個月的得失，寫下三個誠實結論。",
     reversedRepair: "檢查自己是否把獨處變成了封閉與逃避，主動回覆一則關心的訊息。",
     shadowQuestion: "我是真的需要靜下來思考，還是在用孤立來躲避親密與被評價的風險？",
@@ -339,7 +339,7 @@ export const TAROT_78_PRACTICE_GUIDE: Record<string, TarotPracticeGuide> = {
     shadowQuestion: "這道心傷除了帶來疼痛，同時揭開了哪一個我早該看清的真相？",
   },
   "swords-4": {
-    affirmation: "刻意停機休養不是浪費時間，而是讓心智重獲銳利的最佳投資。",
+    affirmation: "刻意停機休養，是讓心智重獲銳利的最佳投資。",
     uprightAction: "今晚提早一小時遠離螢幕，不規劃、不復盤，單純讓大腦徹底放空睡眠。",
     reversedRepair: "留意身心發出的過勞警報，別等到被迫倒下才肯按下暫停鍵。",
     shadowQuestion: "我一停下來就覺得焦慮愧疚，是不是把「忙碌程度」錯當成了自我價值？",
@@ -363,7 +363,7 @@ export const TAROT_78_PRACTICE_GUIDE: Record<string, TarotPracticeGuide> = {
     shadowQuestion: "我選擇繞路或保留資訊，是出於聰明的自我保護，還是在逃避正面負責？",
   },
   "swords-8": {
-    affirmation: "困住我的往往不是外在鐵籠，而是過時的恐懼信念；我隨時能鬆綁前行。",
+    affirmation: "困住我的往往是過時的恐懼信念；我隨時能鬆綁前行。",
     uprightAction: "寫下三個「我不能／沒辦法」的念頭，逐條找出一個可立刻驗證的反例。",
     reversedRepair: "你已開始看見出口，今天就主動跨出最小的一步，證明自己並非無力。",
     shadowQuestion: "留在「受害者與無奈」的位置上，是否暗中替我免除了做決定與承擔失敗的壓力？",

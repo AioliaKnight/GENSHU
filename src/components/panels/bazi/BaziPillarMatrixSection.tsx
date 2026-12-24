@@ -680,7 +680,7 @@ export function BaziPillarMatrixSection({
                     日柱旬空【{xkList.length > 0 ? xkList.join("、") : "無"}】：
                   </strong>
                   {hitPillars.length > 0
-                    ? `原局 ${hitPillars.join("、")} 落空亡——「空」不是沒有，而是該生活領域較不按傳統劇本走，容易經歷先放下執念、改用新方式重組後反而更順。`
+                    ? `原局 ${hitPillars.join("、")} 落空亡。「空」代表該生活領域較不按傳統劇本走，容易經歷先放下執念、改用新方式重組後反而更順。`
                     : "你的原局年月時支均未直接落空，代表生活主軸偏向務實落地、按部就班累積即可見效。"}
                 </p>
                 {shenCol && (

@@ -404,7 +404,7 @@ export function buildSchoolConflictReport(params: {
   const distinctCatCount = new Set(topConflicts.map((c) => c.category)).size;
   const executiveArbitration =
     detected.length > 0
-      ? `演算法跨 ${distinctCatCount} 大派系軸線偵測到 ${detected.length} 組具名張力，首要焦點落在【${topConflicts[0].title}】（強度 ${topConflicts[0].severity}/100）。面對不同派系給出相反訊號，關鍵在於「分層裁決」：短期防線交給「${topConflicts[0].shortTermOwner}」把關風險，長期方向交給「${topConflicts[0].longTermOwner}」放大複利。`
+      ? `十脈合參在 ${distinctCatCount} 條派系軸線上看到 ${detected.length} 組具名張力，首要焦點落在【${topConflicts[0].title}】（強度 ${topConflicts[0].severity}/100）。面對不同派系給出相反訊號，關鍵在於「分層裁決」：短期防線交給「${topConflicts[0].shortTermOwner}」把關風險，長期方向交給「${topConflicts[0].longTermOwner}」放大複利。`
       : `東西十脈與內部派系高度同頻（張力指數僅 ${overallTensionIndex}/100），無劇烈派系對撞；今年適合將 80% 精力直接押注核心主線，同時保留事前停損檢核避免順風盲點。`;
 
   return {
