@@ -447,7 +447,7 @@ export function LoginScreenClient() {
         <CelestialArchivalBackdrop motif="sumi" className="opacity-18" />
 
         <SiteMasthead
-          maxWidthClass="max-w-4xl"
+          maxWidthClass="max-w-6xl"
           zIndexClass="z-30"
           left={
             <Link href={homeHref} className="flex items-center min-w-0 group">
@@ -480,7 +480,7 @@ export function LoginScreenClient() {
             className="relative w-full max-w-[436px] rounded-[24px] surface-card border border-[var(--border-strong)]/80 overflow-hidden"
           >
             {/* Exhibition Plate III — Quiet Song Study Sanctuary Header */}
-            <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-card-elevated)]">
+            <div className="relative aspect-[16/7] w-full overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-card-elevated)]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/brand/study-sanctuary-desk.jpg"

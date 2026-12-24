@@ -65,7 +65,7 @@ export function LegalPageShell({
     <div className="min-h-[100dvh] flex flex-col relative">
       {/* Unified Song-Edition Brand Masthead */}
       <SiteMasthead
-        maxWidthClass="max-w-4xl"
+        maxWidthClass="max-w-6xl"
         zIndexClass="z-30"
         left={
           <Link href="/" className="flex items-center min-w-0 group" title="返回 GENSHU · 玄樞產品介紹">

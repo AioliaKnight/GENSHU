@@ -936,7 +936,7 @@ export function AppHomeClient() {
       <div className="min-h-[100svh] flex flex-col bg-[var(--bg-page)] text-[var(--text-main)] relative overflow-x-clip pb-[calc(8.25rem+env(safe-area-inset-bottom))] md:pb-10">
         {/* Unified Song-Edition Brand Masthead */}
         <SiteMasthead
-          maxWidthClass="max-w-5xl"
+          maxWidthClass="max-w-6xl"
           zIndexClass="z-30"
           left={
             <Link href="/home" className="flex items-center min-w-0 shrink-0">

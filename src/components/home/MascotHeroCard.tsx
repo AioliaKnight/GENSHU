@@ -60,11 +60,13 @@ export function MascotHeroCard({
     <section
       aria-label="靈獸問候"
       data-season={seasonal?.entry.element}
-      className="surface-card relative overflow-hidden rounded-[24px] border border-[var(--border-subtle)]"
+      className="surface-card relative overflow-hidden rounded-[24px] border border-[var(--border-subtle)] md:grid md:grid-cols-[minmax(320px,390px)_1fr] lg:grid-cols-[416px_1fr] md:items-stretch"
     >
-      <GenshuHero seasonal={seasonal} />
-      <div>
-        <div className="min-w-0 space-y-2 px-4 py-3.5 sm:px-7 sm:py-5">
+      <div className="w-full md:border-r md:border-[var(--border-subtle)]/70">
+        <GenshuHero seasonal={seasonal} />
+      </div>
+      <div className="flex flex-col justify-center">
+        <div className="min-w-0 space-y-2.5 px-4 py-4 sm:px-7 sm:py-6 lg:px-8">
           <h2 className="type-title text-[var(--text-main)]">
             {greeting?.headline ?? `${userName ? `${userName}，` : ""}早安。`}
           </h2>

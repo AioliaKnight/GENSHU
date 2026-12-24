@@ -21,7 +21,7 @@ import { STORAGE_KEYS, applySavedTheme } from "@/lib/storage";
 export function PublicSiteMasthead({
   currentPath,
 }: {
-  currentPath: "/pricing" | "/research";
+  currentPath: "/pricing" | "/research" | "/wiki" | "/tarot-app";
 }) {
   const [isYin, setIsYin] = useState(false);
 
@@ -44,7 +44,7 @@ export function PublicSiteMasthead({
 
   return (
     <SiteMasthead
-      maxWidthClass="max-w-5xl"
+      maxWidthClass="max-w-6xl"
       zIndexClass="z-30"
       left={
         <Link href="/" className="flex items-center min-w-0 group" title="返回 GENSHU · 玄樞產品介紹">

@@ -243,19 +243,33 @@ export function LivingImmersiveJourney({
         </span>
       </nav>
 
-      {/* 一・今日：全屏立繪，一句話 */}
-      <section id="living-today" ref={chapterRef("today")} aria-label="今日" className="relative scroll-mt-16">
-        <div className="relative mx-auto aspect-[4/5] w-full max-w-[min(100%,calc(72dvh*4/5))] overflow-hidden bg-[color-mix(in_srgb,var(--accent-brand)_14%,var(--bg-card))]">
-          <Image src={hero.src} alt={hero.label} fill priority sizes="(max-width: 768px) 100vw, 560px" className="object-contain object-center" />
-          <div className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-black/62 via-black/24 to-transparent" aria-hidden />
-          <div className="absolute inset-x-0 bottom-0 space-y-2 px-5 pb-6 text-white">
+      {/* 一・今日：桌機左畫右文雙欄、手機滿寬 4:5 立繪 */}
+      <section
+        id="living-today"
+        ref={chapterRef("today")}
+        aria-label="今日"
+        className="relative scroll-mt-16 overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-card)] md:grid md:grid-cols-[minmax(320px,380px)_1fr] md:items-stretch"
+      >
+        <div className="relative aspect-[4/5] w-full overflow-hidden bg-[color-mix(in_srgb,var(--accent-brand)_10%,var(--bg-card))] md:border-r md:border-[var(--border-subtle)]/70">
+          <Image src={hero.src} alt={hero.label} fill priority sizes="(max-width: 768px) 100vw, 380px" className="object-cover object-center" />
+          <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/62 via-black/22 to-transparent md:hidden" aria-hidden />
+          <div className="absolute inset-x-0 bottom-0 space-y-2 px-5 pb-6 text-white md:hidden">
             <p className="text-[11.5px] tracking-[0.22em] text-white/85">
               {today.dateLabel}（{today.weekdayLabel}）・{stateWord(today.mainRiverPct)}
               {termInterval ? `・${termInterval.label}` : ""}{calendar.today.map((f) => `・${f.name}`).join("")}
             </p>
-            <h2 className="font-serif-editorial text-[1.7rem] leading-snug sm:text-4xl">{todayLine}</h2>
+            <h2 className="font-serif-editorial text-[1.7rem] leading-snug">{todayLine}</h2>
             <p className="text-sm text-white/85">往下走，看這三十天的河。</p>
           </div>
+        </div>
+        <div className="hidden md:flex flex-col justify-center space-y-4 px-8 py-8">
+          <p className="text-[11.5px] tracking-[0.22em] text-[var(--accent-brand)]">
+            {today.dateLabel}（{today.weekdayLabel}）・{stateWord(today.mainRiverPct)}
+            {termInterval ? `・${termInterval.label}` : ""}{calendar.today.map((f) => `・${f.name}`).join("")}
+          </p>
+          <h2 className="font-serif-editorial text-3xl lg:text-4xl leading-snug text-[var(--text-main)]">{todayLine}</h2>
+          <div className="h-px w-12 bg-[var(--accent-gold)]/70" aria-hidden="true" />
+          <p className="text-sm leading-relaxed text-[var(--text-secondary)]">往下走，看這三十天的河。</p>
         </div>
       </section>
 

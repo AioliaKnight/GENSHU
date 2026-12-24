@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SITE_BRAND, WIKI_ARTICLE_CONTENT_LASTMOD, SITE_URL, langAlternates } from "@/lib/seoRoutes";
 import { WIKI_ARTICLES, getWikiArticleBySlug } from "@/lib/wikiArticles";
+import { PublicSiteMasthead } from "@/components/layout/PublicSiteMasthead";
 
 export const dynamic = "force-static";
 export const dynamicParams = false;
@@ -104,20 +105,14 @@ export default async function WikiArticlePage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <header className="mx-auto flex w-full max-w-3xl items-center justify-between px-5 pt-6 sm:px-8">
-        <Link
-          href="/"
-          className="text-[15px] font-semibold tracking-[0.28em] transition-colors hover:text-[var(--accent-brand)]"
-        >
-          GENSHU
-        </Link>
-        <Link
-          href="/wiki"
-          className="flex min-h-[44px] items-center text-[14px] text-[var(--text-secondary)] transition-colors hover:text-[var(--accent-brand)]"
-        >
-          玄樞百科
-        </Link>
-      </header>
+      <PublicSiteMasthead currentPath="/wiki" />
+      <nav aria-label="麵包屑導覽" className="mx-auto flex w-full max-w-3xl items-center gap-2 px-5 pt-6 text-[12.5px] text-[var(--text-muted)] sm:px-8">
+        <Link href="/home" className="hover:text-[var(--text-main)] transition-colors">GENSHU · 玄樞</Link>
+        <span>/</span>
+        <Link href="/wiki" className="hover:text-[var(--text-main)] transition-colors">玄樞百科</Link>
+        <span>/</span>
+        <span className="truncate text-[var(--text-main)]">{article.name}</span>
+      </nav>
 
       <article className="mx-auto w-full max-w-3xl px-5 pb-24 pt-10 sm:px-8">
         <p className="text-[13px] tracking-[0.18em] text-[var(--accent-brand)]">

@@ -1026,15 +1026,14 @@ export async function run(ctx) {
     const css = fs.readFileSync(path.join(process.cwd(), "src/app/globals.css"), "utf8");
     assert.ok(css.includes(".genshu-hero {") && css.includes("aspect-ratio: 4 / 5"), "Home hero must keep native 4:5 portrait framing");
     assert.ok(!css.includes("aspect-ratio: 5 / 4; max-height: min(38dvh, 292px)"), "Home hero must not reintroduce the PR6 landscape crop");
-    assert.ok(css.includes("width: min(100%, calc(min(46dvh, 392px) * 4 / 5))"), "Home hero frame must match native 4:5 so the full 立繪 stays visible");
-    assert.ok(css.includes("max-height: min(46dvh, 392px)"), "Mobile home hero must leave room for CTA above the bottom nav");
+    assert.ok(!css.includes("calc(min(46dvh, 392px) * 4 / 5)"), "Home hero must not pillarbox into a narrow centered column");
 
     const brand = fs.readFileSync(path.join(process.cwd(), "src/components/brand/BrandPageClient.tsx"), "utf8");
-    assert.ok(brand.includes("aspect-[4/5]"), "Brand standing 立繪 frames must match 4:5 artwork");
+    assert.ok(brand.includes("sm:aspect-[4/5]") || brand.includes("aspect-[4/5]"), "Brand standing 立繪 frames must match 4:5 artwork on desktop");
     assert.ok(!brand.includes("MascotStandingScene mascot={m} className=\"-mx-5 -mt-5 aspect-[4/3]"), "Brand standing 立繪 must not use 4:3 cover crop");
 
     const living = fs.readFileSync(path.join(process.cwd(), "src/components/panels/living-chart/LivingImmersiveJourney.tsx"), "utf8");
-    assert.ok(living.includes("aspect-[4/5]") && living.includes("object-contain"), "Living-chart today 立繪 must show the full portrait");
+    assert.ok(living.includes("aspect-[4/5]") && !living.includes("sm:aspect-[16/10]"), "Living-chart today 立繪 must preserve native 4:5 portrait framing");
 
     const tarotHits = [];
     const walk = (dir) => {

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, Layers } from "lucide-react";
+import { PublicSiteMasthead } from "@/components/layout/PublicSiteMasthead";
 import { notFound } from "next/navigation";
 import {
   TAROT_78_DECK,
@@ -147,9 +148,11 @@ export default async function TarotCardEncyclopediaPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      {/* Sticky Top Return Bar */}
-      <header className="sticky top-0 z-30 border-b border-[var(--border-subtle)] bg-[var(--bg-page)]">
-        <div className="max-w-4xl mx-auto h-14 px-4 sm:px-6 flex items-center justify-between gap-3">
+      <PublicSiteMasthead currentPath="/tarot-app" />
+
+      {/* Quick Return & Draw Subbar */}
+      <div className="border-b border-[var(--border-subtle)] bg-[var(--bg-card)]/60">
+        <div className="max-w-6xl mx-auto h-12 px-4 sm:px-6 flex items-center justify-between gap-3">
           <Link
             href="/tarot-app?tab=atlas"
             className="inline-flex items-center gap-1.5 px-3 h-9 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card)] text-[13px] font-medium text-[var(--text-main)] hover:border-[var(--accent-starlight)] transition-colors touch-manipulation shrink-0"
@@ -170,9 +173,9 @@ export default async function TarotCardEncyclopediaPage({
             前往抽牌
           </Link>
         </div>
-      </header>
+      </div>
 
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-6">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-6">
         {/* Compact Breadcrumb */}
         <nav
           aria-label="麵包屑導覽"
@@ -191,8 +194,8 @@ export default async function TarotCardEncyclopediaPage({
 
         {/* Hero Section */}
         <article className="surface-card rounded-2xl p-5 sm:p-8 space-y-7">
-          <div className="flex flex-col sm:flex-row gap-6 items-center sm:items-start">
-            <div className="w-[200px] sm:w-[220px] shrink-0 rounded-xl overflow-hidden bg-[#0e0d0b] border border-[var(--border-subtle)]">
+          <div className="flex flex-col sm:flex-row gap-6 lg:gap-8 items-center sm:items-start">
+            <div className="w-[200px] sm:w-[230px] lg:w-[250px] lg:sticky lg:top-20 shrink-0 rounded-xl overflow-hidden bg-[#0e0d0b] border border-[var(--border-subtle)]">
               <img
                 src={getTarotArtworkPath(card.id)}
                 alt={`${card.name} (${card.nameEn}) 1909 偉特塔羅牌面`}

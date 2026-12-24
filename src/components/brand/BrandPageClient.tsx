@@ -857,7 +857,7 @@ export function BrandPageClient() {
                       key={m.id}
                       className="surface-card rounded-2xl p-5 border border-[var(--border-subtle)] flex flex-col justify-between gap-4"
                     >
-                      <MascotStandingScene mascot={m} className="-mx-5 -mt-5 aspect-[4/5] w-[calc(100%+2.5rem)]" />
+                      <MascotStandingScene mascot={m} className="-mx-5 -mt-5 aspect-[5/6] sm:aspect-[4/5] w-[calc(100%+2.5rem)]" />
                       <div className="flex items-center gap-4">
                         <div className="min-w-0 space-y-0.5">
                           <div className="flex items-center gap-2">
