@@ -687,6 +687,26 @@ export function composeCareerVerdict(params: {
   );
 }
 
+/** 總覽第一章開場：依盤指紋輪替，避免每張盤都從同一句起。 */
+export const OVERVIEW_CHAPTER1_OPENINGS: readonly string[] = [
+  "先說真實的底色：",
+  "先把這張盤的底色攤開：",
+  "讀這張盤，先從你是誰開始：",
+  "不繞圈子，先講原局給你的底色：",
+  "把命盤收成一句生活語言，底色是這樣：",
+  "先看你站在什麼樣的底盤上：",
+];
+
+/** 總覽第二章開場：保留流年干支資訊，但不再固定同一句。 */
+export const OVERVIEW_CHAPTER2_OPENINGS: readonly string[] = [
+  "把今年（{gz}・納音{nayin}）攤開來看，好壞界線非常清楚：",
+  "今年（{gz}・納音{nayin}）的攻守界線可以先講明白：",
+  "把 {gz} 年（納音{nayin}）放回你的大運裡看，節奏是這樣：",
+  "今年這一年（{gz}・納音{nayin}）適合先分清該衝與該守：",
+  "讀 {gz} 年（納音{nayin}），先把順風與阻力拆開：",
+  "今年（{gz}・納音{nayin}）不必一次看完全部細節，先抓主軸：",
+];
+
 export function composeTopicConsensusBadge(
   topicKey: PersonalTopicReading["key"],
   crossAxisScore?: number,

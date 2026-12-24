@@ -37,3 +37,66 @@ pick: (item: T) => string | null | undefined,
 const used = new SentenceUsedSet();
 return items.filter((item) => used.claim(pick(item)));
 }
+
+/** 修正句號後再接逗號／分號／頓號的拼接錯誤。 */
+export function sanitizeJoinPunctuation(text: string): string {
+  return text
+    .replace(/。{2,}/g, "。")
+    .replace(/。，/g, "。")
+    .replace(/。；/g, "。")
+    .replace(/。、/g, "。")
+    .replace(/，。/g, "。")
+    .replace(/；。/g, "。")
+    .replace(/！。/g, "！")
+    .replace(/？。/g, "？");
+}
+
+export function stripTrailingStop(text: string): string {
+  return text.replace(/[。．.！？]+$/u, "").trim();
+}
+
+/** 左句若已收句，右句直接接上；否則用指定分隔。 */
+export function joinZhClause(left: string, right: string, sep = ""): string {
+  const a = left.trim();
+  const b = right.trim();
+  if (!a) return sanitizeJoinPunctuation(b);
+  if (!b) return sanitizeJoinPunctuation(a);
+  if (/[。！？]$/u.test(a)) {
+    return sanitizeJoinPunctuation(`${a}${b.replace(/^[，；、]/u, "")}`);
+  }
+  return sanitizeJoinPunctuation(`${a}${sep}${b}`);
+}
+
+export function openingStem(text: string, len = 8): string {
+  return normalizeSentence(text).slice(0, len);
+}
+
+export function countColonsAndDashes(text: string): { colons: number; dashes: number } {
+  return {
+    colons: (text.match(/：/g) || []).length,
+    dashes: (text.match(/——/g) || []).length,
+  };
+}
+
+/**
+ * 相鄰段落避免同一開頭詞幹，並抑制冒號／破折號過密。
+ * candidates 依序嘗試；都撞車時退回第一句並做輕量節奏修整。
+ */
+export function dedupeAdjacentRhythm(
+  previous: string | null | undefined,
+  candidates: readonly string[],
+): string {
+  const prevStem = previous ? openingStem(previous) : "";
+  const prevRhythm = previous ? countColonsAndDashes(previous) : { colons: 0, dashes: 0 };
+  for (const raw of candidates) {
+    const text = sanitizeJoinPunctuation(raw);
+    const stem = openingStem(text);
+    const rhythm = countColonsAndDashes(text);
+    const stemClash = Boolean(prevStem) && stem.length >= 4 && stem === prevStem;
+    const colonHeavy = prevRhythm.colons >= 3 && rhythm.colons >= 3;
+    const dashHeavy = prevRhythm.dashes >= 2 && rhythm.dashes >= 2;
+    if (!stemClash && !colonHeavy && !dashHeavy) return text;
+  }
+  const fallback = sanitizeJoinPunctuation(candidates[0] || "");
+  return fallback.replace(/——/g, "，").replace(/：/g, "，");
+}

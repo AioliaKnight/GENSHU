@@ -1,4 +1,8 @@
-import { fnv1a32 } from "../utils/mathCore";
+import { fnv1a32, pickByFingerprint } from "../utils/mathCore";
+import { joinZhClause, sanitizeJoinPunctuation, stripTrailingStop, dedupeAdjacentRhythm, openingStem } from "../utils/dedupeNarrative";
+import { taipeiSeasonWindowLabel } from "../utils/taipeiTime";
+import { composeProvenanceCitations } from "./classicalProseComposer";
+import { pickAntiEcho } from "../data/narrativeDiversificationDB";
 import { getTransitTensionProfile } from "../data/siteWideLexiconDB";
 import { SIXTY_JIAZI_DB } from "../data/baziSixtyJiazi";
 import {
@@ -44,6 +48,8 @@ import {
   composePlainLanguagePortrait,
   composePacingCalibrationCopy,
   composePlainJargonTranslations,
+  OVERVIEW_CHAPTER1_OPENINGS,
+  OVERVIEW_CHAPTER2_OPENINGS,
 } from "../data/overviewAndDossierNarrativeDB";
 import type {
   BaziResult,
@@ -640,13 +646,19 @@ export function buildMasterSynthesis(params: {
     phaseTag: currentPhaseTag,
   });
 
+  const chapter1Opening = pickByFingerprint(synthSeed, "ov-ch1", OVERVIEW_CHAPTER1_OPENINGS);
+  const chapter2Opening = pickByFingerprint(synthSeed, "ov-ch2", OVERVIEW_CHAPTER2_OPENINGS)
+    .replaceAll("{gz}", annualGZ)
+    .replaceAll("{nayin}", annualPanorama.naYin);
+  const seasonWindow = taipeiSeasonWindowLabel(targetYear);
+
   const chapters: MasterCommentaryChapter[] = [
     {
       numeral: "壹",
       title: "本命底盤與天賦結構",
       subtitle: "你是什麼樣的人・優勢明牌與性格硬傷直斷",
       headline: `${dm.gan}${dm.element}【${dmEd.archetype}】× ${dm.patternName}：${dmStrong ? "底氣厚實敢開疆，但要防剛猛過頭" : "細膩靈活善借力，最怕硬扛透支"}`,
-      body: `先說真實的底色：${userName}以【${bazi.pillars[2].ganZhi}】為日柱（${
+      body: `${chapter1Opening}${userName}以【${bazi.pillars[2].ganZhi}】為日柱（${
         dayPillarClassic
           ? `《三命通會》評「${dayPillarClassic.archetype}」：${dayPillarClassic.classicalNote}`
           : `${dm.gan}${dm.element}日主`
@@ -665,7 +677,7 @@ export function buildMasterSynthesis(params: {
       title: `${targetYear} 大運交會與攻防資源配比`,
       subtitle: `${annualGZ}年【${annualGanTenGod}×${annualZhiTenGod}】・今年該衝還是該守`,
       headline: `${currentPhaseTag}｜大運【${currentDaYun?.ganZhi || "本命"}】交會 ${targetYear}【${annualGZ}】（流年 ${annualScore}分・壓力 ${pressureScore}/100）`,
-      body: `你正行「${currentDaYunBrief}」。把今年（${annualGZ}・納音${annualPanorama.naYin}）攤開來看，好壞界線非常清楚：${
+      body: `你正行「${currentDaYunBrief}」。${chapter2Opening}${
         currentDaYun?.favorability === "喜用" && !isJiYear
           ? "今年屬於少見的『歲運雙喜』順風段，推力夠、貴人響應快；但順風年最大的陷阱往往是自信過頭、攤子鋪太散，建議 70% 重壓核心變現主線、30% 強制鎖進安全底倉。"
           : isJiYear
@@ -679,7 +691,7 @@ export function buildMasterSynthesis(params: {
         natalTriggers.length > 0 ? ` 特別點名原局今年觸發「${natalTriggers[0]}」，該領域的變動躲不掉，主動規劃遠比被動挨打划算。` : ""
       }${
         nextKPoint
-          ? ` 銜接明年 ${nextKPoint.year}（${nextKPoint.ganZhi}・K線 ${nextKPoint.close}），${nextKPoint.highlight}，今年 Q4 即可提早卡位。`
+          ? ` 銜接明年 ${nextKPoint.year}（${nextKPoint.ganZhi}・K線 ${nextKPoint.close}），${joinZhClause(stripTrailingStop(nextKPoint.highlight), `${seasonWindow}即可提早卡位。`, "。")}`
           : ""
       }`,
       brightSide: `流年天干【${annualGanTenGod}】推動「${ganTgProfile.careerFocus}」，且旺月（${peakMonths[0]?.monthName || "喜用月"}）轉化率明顯高於平日。`,
@@ -736,6 +748,29 @@ export function buildMasterSynthesis(params: {
     },
   ];
 
+  const usedChapterKeys = new Set<string>();
+  for (let i = 0; i < chapters.length; i++) {
+    const chapter = chapters[i];
+    chapter.body = sanitizeJoinPunctuation(chapter.body);
+    if (chapter.brightSide) chapter.brightSide = sanitizeJoinPunctuation(chapter.brightSide);
+    if (chapter.hardTruth) chapter.hardTruth = sanitizeJoinPunctuation(chapter.hardTruth);
+    chapter.keyTakeaway = sanitizeJoinPunctuation(chapter.keyTakeaway);
+    const stem = openingStem(chapter.body);
+    if (i > 0 && openingStem(chapters[i - 1].body) === stem) {
+      chapter.body = sanitizeJoinPunctuation(
+        pickAntiEcho(`${synthSeed}|ch-echo-${i}`, [
+          `換個角度來看，${chapter.body}`,
+          `落到日常節奏，${chapter.body}`,
+          `若只抓這一章的重點，${chapter.body}`,
+        ], usedChapterKeys),
+      );
+    }
+    usedChapterKeys.add(chapter.body.replace(/[\s，。、；：！？「」『』（）()·・—\-]/g, ""));
+    if (i > 0) {
+      chapter.body = dedupeAdjacentRhythm(chapters[i - 1].body, [chapter.body]);
+    }
+  }
+
   // --- 3. Core Strengths & Risk Guardrails ---
   const coreStrengths = [
     {
@@ -765,7 +800,11 @@ export function buildMasterSynthesis(params: {
     },
     {
       title: `紫微壓力（${pressureScore}/100）× 太歲【${taiSuiStatus}】`,
-      detail: `${ziwei.huaJiAlerts[0]?.description || "逢化忌落宮需減少無效內耗"}；${taiSuiTypes.length ? `今年逢「${taiSuiTypes.join("、")}」，凡重大變動宜提前留備案。` : "流年太歲平順，重點守住情緒與作息即可。"}`,
+      detail: joinZhClause(
+        ziwei.huaJiAlerts[0]?.description || "逢化忌落宮需減少無效內耗",
+        taiSuiTypes.length ? `今年逢「${taiSuiTypes.join("、")}」，凡重大變動宜提前留備案。` : "流年太歲平順，重點守住情緒與作息即可。",
+        "。",
+      ),
       source: "紫微 × 道教太歲",
     },
     {
@@ -1135,6 +1174,7 @@ export function buildMasterSynthesis(params: {
     overallResonanceScore,
     peakMonthText: peakMonths.slice(0, 2).map((m) => `${m.monthName}(${m.ganZhi})`).join("、") || "喜用旺月",
     cautionMonthText: cautionMonths.slice(0, 2).map((m) => `${m.monthName}(${m.ganZhi})`).join("、") || "守成調整月",
+    chartSeed: synthSeed,
   });
 
   // v11.0 Phase 1: Pairwise School Conflict Graph & Layered Arbitration
@@ -1455,20 +1495,26 @@ export function buildMasterSynthesis(params: {
     fourActNarrative,
     plainLanguageDigest,
     realLifeCalibration,
-    plainTextBrief: enrichedPlainTextBrief.replace(/。。+/g, "。"),
-    ...buildCrossVerificationProvenance({
-      bazi,
-      qimen,
-      western: {
-        sunSign: natalChart.sunSign,
-        sunElement: "",
-        ascendantApprox: natalChart.ascendantSign,
-        modality: "",
-        keyTrait: "",
-        transitNote: "",
-      },
-      vedicNakshatra,
-      overallResonanceScore,
-    }),
+    plainTextBrief: sanitizeJoinPunctuation(enrichedPlainTextBrief.replace(/。。+/g, "。")),
+    ...(() => {
+      const provenanceBundle = buildCrossVerificationProvenance({
+        bazi,
+        qimen,
+        western: {
+          sunSign: natalChart.sunSign,
+          sunElement: "",
+          ascendantApprox: natalChart.ascendantSign,
+          modality: "",
+          keyTrait: "",
+          transitNote: "",
+        },
+        vedicNakshatra,
+        overallResonanceScore,
+      });
+      return {
+        ...provenanceBundle,
+        provenanceCitations: composeProvenanceCitations(provenanceBundle.provenance),
+      };
+    })(),
   };
 }

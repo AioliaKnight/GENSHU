@@ -1142,6 +1142,7 @@ export function CrossVerificationPanel({
     cv.eastWestEpistemology?.[0]?.id || "time-coordinate"
   );
   const [lifeBookExpanded, setLifeBookExpanded] = useState<boolean>(false);
+  const [canonDrawerOpen, setCanonDrawerOpen] = useState<boolean>(false);
   const [signalFilter, setSignalFilter] = useState<"all" | "strong" | "divergent">("all");
   const [selectedCell, setSelectedCell] = useState<{
     dimension: string;
@@ -1261,6 +1262,33 @@ export function CrossVerificationPanel({
             <p className="editorial-prose text-sm sm:text-[15.5px] leading-[1.8] text-[var(--text-main)]">
               {cv.executiveSummary}
             </p>
+            {cv.provenanceCitations && cv.provenanceCitations.length > 0 && (
+              <div>
+                <button
+                  type="button"
+                  onClick={() => setCanonDrawerOpen((v) => !v)}
+                  className="min-h-[40px] text-xs font-medium tone-gold cursor-pointer"
+                >
+                  {canonDrawerOpen ? "收合典籍與推演依據" : "典籍與推演依據"}
+                </button>
+                {canonDrawerOpen && (
+                  <div className="mt-2 space-y-2">
+                    {cv.provenanceCitations.map((row) => (
+                      <div key={row.citationLabel} className="surface-elevated rounded-xl p-3 text-xs leading-relaxed space-y-1">
+                        <div className="font-medium text-[var(--text-main)]">{row.citationLabel}</div>
+                        <p className="text-[var(--text-muted)]">{row.rationale}</p>
+                        {row.passage && (
+                          <>
+                            <p>「{row.passage.originalText}」</p>
+                            <p className="text-[var(--text-muted)]">{row.passage.plainReading}</p>
+                          </>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
 
             {/* Plain-Language East vs West Mirror */}
             <div className="surface-elevated rounded-xl p-4 space-y-2.5 border border-[var(--border-subtle)]">

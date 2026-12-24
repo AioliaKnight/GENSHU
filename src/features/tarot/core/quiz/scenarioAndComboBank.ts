@@ -17,7 +17,7 @@ export const ACADEMY_SCENARIO_BANK: AcademyScenarioQuestion[] = [
     ],
     correctIndex: 1,
     explanation:
-      "《愚者》逆位常呈現兩個極端：過於衝動缺乏安全網，或因害怕跌倒而不敢起跑。解牌重點不是禁止行動，而是先補齊基本風險評估再出發。",
+      "《愚者》逆位常呈現兩個極端：過於衝動缺乏安全網，或因害怕跌倒而不敢起跑。解牌重點在先補齊基本風險評估再出發。",
   },
   {
     id: "sc-2",
@@ -179,7 +179,7 @@ export const ACADEMY_SCENARIO_BANK: AcademyScenarioQuestion[] = [
     ],
     correctIndex: 1,
     explanation:
-      "《聖杯五》不是否定悲傷，而是指出「過度凝視打翻的三杯」會讓我們忽略身後尚存的支持與資源。悲傷過後，轉身就能過橋走向新岸。",
+      "《聖杯五》指出「過度凝視打翻的三杯」會讓我們忽略身後尚存的支持與資源。悲傷過後，轉身就能過橋走向新岸。",
   },
   {
     id: "sc-11",
@@ -287,7 +287,7 @@ export const ACADEMY_SCENARIO_BANK: AcademyScenarioQuestion[] = [
     ],
     correctIndex: 1,
     explanation:
-      "《力量》頭頂的無限符號與溫柔合上獅口的手勢，代表真正的定力不是強硬壓制，也不是卑微退讓，而是溫柔而不可動搖的內在穩態。",
+      "《力量》頭頂的無限符號與溫柔合上獅口的手勢，代表真正的定力是溫柔而不可動搖的內在穩態，既非強硬壓制，也非卑微退讓。",
   },
   {
     id: "sc-17",
@@ -323,7 +323,7 @@ export const ACADEMY_SCENARIO_BANK: AcademyScenarioQuestion[] = [
     ],
     correctIndex: 1,
     explanation:
-      "《聖杯四》不是「沒機會」，而是「心門半關」。先誠實覺察是累了還是對舊模式感到麻木，抬起頭才能看見那只新遞來的聖杯。",
+      "《聖杯四》比較像「心門半關」。先誠實覺察是累了還是對舊模式感到麻木，抬起頭才能看見那只新遞來的聖杯。",
   },
   {
     id: "sc-19",
@@ -410,7 +410,7 @@ export const ACADEMY_SCENARIO_BANK: AcademyScenarioQuestion[] = [
       "立刻中斷諮詢不給任何建議",
     ],
     correctIndex: 1,
-    explanation: "高頻重抽同一題是典型的確認偏誤。真正有價值的解讀不是迎合答案，而是把焦點帶回個案當下的內在秩序與自我尊重。",
+    explanation: "高頻重抽同一題是典型的確認偏誤。真正有價值的解讀會把焦點帶回個案當下的內在秩序與自我尊重。",
   },
   {
     id: "sc-24",
@@ -584,9 +584,9 @@ export const ACADEMY_COMBO_BANK: AcademyComboQuestion[] = [
     ],
     correctIndex: 1,
     partialIndex: 0,
-    partialNote: "你抓到了《戰車》向前衝與《倒吊人》停住之間的拉扯感，不算錯！只是它不是單純抵銷，而是提醒「先煞車換角度再出發」。",
+    partialNote: "你抓到了《戰車》向前衝與《倒吊人》停住之間的拉扯感，不算錯！這組牌提醒「先煞車換角度再出發」。",
     explanation:
-      "雙牌解讀的精髓在於「看見張力」。《戰車》的意志力遇上《吊人》的暫停，提醒你不是方向錯了，而是推進方式需要從「蠻力駕馭」轉為「策略等待」。",
+      "雙牌解讀的精髓在於「看見張力」。《戰車》的意志力遇上《吊人》的暫停，提醒你把推進方式從「蠻力駕馭」轉為「策略等待」。",
   },
   {
     id: "cb-2",
@@ -751,7 +751,7 @@ export const ACADEMY_COMBO_BANK: AcademyComboQuestion[] = [
     ],
     correctIndex: 1,
     partialIndex: 0,
-    partialNote: "你感受到了《聖杯八》轉身離開的失落感，切入合理；不過後接《權杖三》代表這不是賭氣迷惘，而是走向更開闊的長遠版圖。",
+    partialNote: "你感受到了《聖杯八》轉身離開的失落感，切入合理；不過後接《權杖三》代表這一步正走向更開闊的長遠版圖。",
     explanation:
       "《聖杯八》是「主動割捨不再共鳴的舊成就」，緊接著《權杖三》面向大海等待商船，是一段極為成熟、由內而外升級的跨界旅程。",
   },
@@ -771,7 +771,7 @@ export const ACADEMY_COMBO_BANK: AcademyComboQuestion[] = [
     correctIndex: 1,
     partialIndex: 0,
     partialNote: "你確實讀出了《高塔》帶來的劇烈崩解與失落感，切入合理不算錯！只是接續《星星》後，破壞往往成為重新校準希望的起點。",
-    explanation: "《高塔》拆掉虛假安全感後緊接著《星星》的赤誠與希望，重點不是強撐舊牆，而是順勢清理後穩定復原。",
+    explanation: "《高塔》拆掉虛假安全感後緊接著《星星》的赤誠與希望，重點在順勢清理後穩定復原。",
   },
   {
     id: "cb-12",

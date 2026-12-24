@@ -222,7 +222,7 @@ export const NAV_GROUPS: NavGroupConfig[] = [
         key: "tools",
         label: "奇門風水",
         shortLabel: "奇門風水",
-        desc: "居家方位參考・流年九宮吉凶與日常出行方位",
+        desc: "居家方位參考・流年九宮能量狀態與日常出行方位",
         icon: Compass,
       },
     ],

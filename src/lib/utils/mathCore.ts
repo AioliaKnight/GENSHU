@@ -33,6 +33,14 @@ export function fnv1a32(input: string): number {
   return hash >>> 0;
 }
 
+/** 以圖指紋＋段落鹽值確定性挑選變體，SSR／CSR 與重跑結果一致。 */
+export function pickByFingerprint<T>(fingerprint: string, salt: string, pool: readonly T[]): T {
+  if (pool.length === 0) {
+    throw new Error("pickByFingerprint requires a non-empty pool");
+  }
+  return pool[fnv1a32(`${fingerprint}|${salt}`) % pool.length];
+}
+
 export function mulberry32(seed: number): () => number {
   let a = seed >>> 0;
   return () => {

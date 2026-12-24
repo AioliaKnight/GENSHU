@@ -934,4 +934,92 @@ export async function run(ctx) {
     }
   });
 
+  await test("04.7 Copy Diversity, Punctuation Joins & Engine/UI Template Scan", async () => {
+    const tplRe = /(?:不是|並非)[^。！？\n]{1,28}而是/;
+    const scanRoots = [
+      path.join(SRC, "lib", "engines"),
+      path.join(SRC, "components"),
+      path.join(SRC, "app"),
+    ];
+    const tplViolations = [];
+    const walk = (dir) => {
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) walk(full);
+        else if (/\.(ts|tsx)$/.test(entry.name)) {
+          const content = fs.readFileSync(full, "utf8");
+          if (tplRe.test(content)) tplViolations.push(path.relative(ROOT, full));
+        }
+      }
+    };
+    for (const root of scanRoots) walk(root);
+    assert.deepEqual(tplViolations, [], `Engines/components/app must not use 不是/並非...而是 templates: ${tplViolations.join(", ")}`);
+
+    const joinRe = /。[，；、]/;
+    const charts = [];
+    for (let i = 0; i < 40; i++) {
+      const year = 1970 + (i % 30);
+      const month = String((i % 12) + 1).padStart(2, "0");
+      const day = String((i % 27) + 1).padStart(2, "0");
+      const hour = String((i * 3) % 24).padStart(2, "0");
+      charts.push({
+        name: `樣本${i + 1}`,
+        calendarType: "solar",
+        isLeapMonth: false,
+        unknownTime: false,
+        date: `${year}-${month}-${day}`,
+        time: `${hour}:30`,
+        gender: i % 2 === 0 ? "male" : "female",
+        city: "台北",
+        longitude: 121.5654,
+        latitude: 25.033,
+        timezoneOffset: 8,
+        targetYear: 2026,
+      });
+    }
+
+    const { runUnifiedAnalysis } = await import("@/lib/engines/multiSystemEngine");
+    const openings = [];
+    let punctErrors = 0;
+    const firstPass = [];
+    for (const input of charts) {
+      const res = runUnifiedAnalysis(input);
+      const corpus = [
+        res.masterSynthesis.chapters.map((c) => c.body).join("\n"),
+        res.masterSynthesis.plainTextBrief,
+        res.masterSynthesis.riskGuardrails.map((r) => r.detail).join("\n"),
+        res.crossVerification.executiveSummary,
+        res.crossVerification.userLifeSynthesis?.coreEdge || "",
+        res.crossVerification.userLifeSynthesis?.wealthAndCareerPlaybook || "",
+        res.crossVerification.userLifeSynthesis?.loveAndSocialGuide || "",
+        res.crossVerification.userLifeSynthesis?.annualRhythmAndWellness || "",
+        res.masterSynthesis.fourActNarrative?.acts?.map((a) => a.body).join("\n") || "",
+      ].join("\n");
+      const hits = corpus.match(new RegExp(joinRe, "g")) || [];
+      punctErrors += hits.length;
+      openings.push((res.masterSynthesis.chapters[0]?.body || "").slice(0, 8));
+      firstPass.push(JSON.stringify({
+        ch: res.masterSynthesis.chapters.map((c) => c.body),
+        edge: res.crossVerification.userLifeSynthesis?.coreEdge,
+        brief: res.masterSynthesis.plainTextBrief,
+      }));
+    }
+    assert.equal(punctErrors, 0, `Generated prose must contain zero 。， / 。； / 。、 joins, found ${punctErrors}`);
+
+    const freq = new Map();
+    for (const open of openings) freq.set(open, (freq.get(open) || 0) + 1);
+    const maxShare = Math.max(...freq.values()) / openings.length;
+    assert.ok(maxShare <= 0.4, `No single overview opening stem may exceed 40% of 40 charts, got ${(maxShare * 100).toFixed(1)}%`);
+
+    for (let i = 0; i < charts.length; i++) {
+      const again = runUnifiedAnalysis(charts[i]);
+      const payload = JSON.stringify({
+        ch: again.masterSynthesis.chapters.map((c) => c.body),
+        edge: again.crossVerification.userLifeSynthesis?.coreEdge,
+        brief: again.masterSynthesis.plainTextBrief,
+      });
+      assert.equal(payload, firstPass[i], `Chart ${i + 1} must be identical on repeat run`);
+    }
+  });
+
 }

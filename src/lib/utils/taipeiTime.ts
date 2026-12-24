@@ -96,3 +96,24 @@ export function taipeiDateTimeString(date: Date = new Date()): string {
 export function taipeiYear(date: Date = new Date()): number {
   return taipeiDateParts(date).year;
 }
+
+/** 台北曆日所在季（1–4）。 */
+export function taipeiQuarter(date: Date = new Date()): 1 | 2 | 3 | 4 {
+  const month = taipeiDateParts(date).month;
+  return (Math.ceil(month / 3) as 1 | 2 | 3 | 4);
+}
+
+/**
+ * 依目標流年與台北當下，給出可讀的季度／窗口稱呼。
+ * 不用 Q1–Q4 工程縮寫，避免消費者介面出現代號。
+ */
+export function taipeiSeasonWindowLabel(targetYear: number, date: Date = new Date()): string {
+  const parts = taipeiDateParts(date);
+  const quarter = taipeiQuarter(date);
+  const seasonNames = ["第一季", "第二季", "第三季", "第四季"] as const;
+  if (targetYear > parts.year) return `${targetYear} 年第一季`;
+  if (targetYear < parts.year) return `${targetYear} 年第四季`;
+  if (quarter === 4) return "今年第四季";
+  const next = seasonNames[quarter] ?? "下一季";
+  return `今年${seasonNames[quarter - 1]}至${next}`;
+}

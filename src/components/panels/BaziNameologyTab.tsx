@@ -132,7 +132,7 @@ export function BaziNameologyTab({
             )}
           </h3>
           <p className="text-xs text-[var(--text-muted)] mt-0.5">
-            融合康熙 {Object.keys(KANGXI_CHAR_DB).length.toLocaleString()} 正字實查字庫、{CLASSICAL_NAME_PAIR_DB.length} 組詩詞名典、繁簡自動辨識、熊崎氏正宗 81 數理（超 81 減 80）、125 組三才吉凶原典與 12 生肖字根實查。
+            融合康熙 {Object.keys(KANGXI_CHAR_DB).length.toLocaleString()} 正字實查字庫、{CLASSICAL_NAME_PAIR_DB.length} 組詩詞名典、繁簡自動辨識、熊崎氏正宗 81 數理（超 81 減 80）、125 組三才原典與 12 生肖字根實查。
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">

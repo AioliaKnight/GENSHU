@@ -95,7 +95,7 @@ BirthInput (raw)
 - **Files**: `src/lib/engines/qimenLiveEngine.ts`, `src/lib/engines/fengShuiAndCyclesEngine.ts`, `src/lib/engines/xuankongAndBazhaiEngine.ts`, `src/lib/engines/yangzhaiGuaEngine.ts`, `src/lib/engines/almanacDeepEngine.ts`
 - **Core Rules**:
   - **Qimen ChaiBu Rotating Plate**: Solar-term JieQi boundary, Yang/Yin Dun Ju number, TianQin carried stem (`寄宮`), JiXing/MenPo/JiuDun/81 Stem Patterns (`qimen81PatternsDB.ts`), Host-Guest & YongShen inquiry navigation. Optional `method` (`chaibu`/`zhirun`/`maoshan`, default `chaibu`) and `jiGong` (`kun2`/`yinyang`, default `kun2`); additive `darkStems`. Late-Zi uses Sect 1; civil time is always `Asia/Taipei`.
-  - **DaLiuRen classical engine (`daliurenEngine.ts`)**: Exact solar-longitude 中氣 monthly general, 十干寄宮, four classes, full nine-zongmen three transmissions, day/night GuiRen. `daliurenCanonDB.ts` remains data/types only.
+  - **DaLiuRen classical engine (`daliurenEngine.ts`)**: Exact solar-longitude 中氣 monthly general, 十干寄宮, four classes, full nine-zongmen three transmissions, day/night GuiRen. `daliurenCanonDB.ts` remains data/types only. Verdict prose, four-class explanation, and classical citations are composed in `classicalProseComposer.ts` with chart-fingerprint rotation.
   - **Xuan Kong & BaZhai**: Period-9 (下元九運 2024–2043) 24-Mountain Natal House Chart (9 Palaces × 3 Stars: Mountain/Water/Base), 45 Dual-Star Canons, Monthly Flying Stars, BaZhai MingGua, and Yijing Yangzhai 64-Gua.
   - **Deep Almanac (`almanacDeepEngine.ts`)**: Full earthly-branch Punishment (相刑: 無恩/恃勢/無禮/自刑), Six Harmony (六合), Three Harmony (三合), Six Clash (六沖), 28 Mansions (二十八宿), and Joy/Wealth God directions — all wrapped in `toTraditionalDaoistText()` before scoring.
 - **Guard Tests**: Tests #12, #14, #22, #69, #73, #75.
@@ -104,7 +104,7 @@ BirthInput (raw)
 - **Files**: `src/lib/engines/ichingStructureEngine.ts`, `src/lib/engines/liuyaoEngine.ts`, `src/lib/engines/meihuaEngine.ts`, `src/lib/engines/meihuaTiYongEngine.ts`, `src/lib/engines/heluoLishuEngine.ts`
 - **Core Rules**:
   - Complete 64 Hexagrams (`iching64Hexagrams.ts`) + 384 YaoCi & 384 XiaoXiang (`iching384YaoCiDB.ts`) + Ten Wings (`ichingTenWingsDB.ts`), 4-View transforms (本/變/互/錯/綜), Zhu Xi 0–6 moving-line focus rules.
-  - Jingfang Eight Palaces NaJia LiuYao (Six Relatives, Six Gods, World/Response, 30-day YingQi timing predictor). Late-Zi Sect 1 + `Asia/Taipei`. Additive 《增刪卜易》 fields: `sanHeJu`, `fourSpirits`, `fuShenEmergence`.
+  - Jingfang Eight Palaces NaJia LiuYao (Six Relatives, Six Gods, World/Response, 30-day YingQi timing predictor). Late-Zi Sect 1 + `Asia/Taipei`. Additive 《增刪卜易》 fields: `sanHeJu`, `fourSpirits`, `fuShenEmergence`, plus plain `plainStructureNotes`.
   - Heluo Lishu Xiantian/Houtian Hexagram & 12-Step Dayun/LiuNian GuaQi synthesis.
 - **Guard Tests**: Tests #9, #13, #42, #63, #64, #68, #73.
 

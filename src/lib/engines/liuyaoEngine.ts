@@ -4,6 +4,7 @@ import type { ElementName, LiuYaoLine, LiuYaoResult } from "../types";
 import { ELEMENT_CONTROLLED_BY, ELEMENT_CONTROLS, ELEMENT_PRODUCED_BY, ELEMENT_PRODUCES, ZHI_ELEMENT } from "./baziEngine";
 import { BRANCHES } from "../utils/ganZhiCore";
 import { taipeiDateParts, taipeiDateTimeString, taipeiWallTimeToDate } from "../utils/taipeiTime";
+import { composeLiuYaoPlainNotes } from "./classicalProseComposer";
 
 // Trigram binary encoding (bottom-to-top, 1=Yang, 0=Yin) — Canonical 京房納甲歌
 interface TrigramDef {
@@ -524,6 +525,12 @@ export function calculateLiuYao(input: LiuYaoInput): LiuYaoResult {
     sanHeJu: sanHeJu.length ? sanHeJu : undefined,
     fourSpirits,
     fuShenEmergence: fuShenEmergence.length ? fuShenEmergence : undefined,
+    plainStructureNotes: composeLiuYaoPlainNotes({
+      sanHeJu,
+      fourSpirits,
+      fuShenEmergence,
+      fingerprint: `${baseMeta.name}|${chgMeta.name}|${dayGanZhi}|${monthBranch}|${input.question || ""}`,
+    }),
   };
 }
 

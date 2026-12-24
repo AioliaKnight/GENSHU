@@ -1068,6 +1068,29 @@ export function BaziPanel({
                           ▸ 破局／成格建議：{bazi.patternAudit.actionGuide}
                         </div>
                       </div>
+                      {bazi.dayMaster.patternState && (
+                        <details className="surface-elevated rounded-xl p-3 text-xs leading-relaxed">
+                          <summary className="cursor-pointer font-medium tone-gold min-h-[40px] flex items-center">
+                            格局依據與原典（{bazi.dayMaster.patternState.kind}
+                            {bazi.dayMaster.patternState.zhuanWangName ? `・${bazi.dayMaster.patternState.zhuanWangName}` : ""}）
+                          </summary>
+                          <div className="mt-2 space-y-2 text-[var(--text-main)]/92">
+                            <p>{bazi.dayMaster.patternState.note}</p>
+                            {bazi.dayMaster.patternState.lifeInterpretation && (
+                              <p>{bazi.dayMaster.patternState.lifeInterpretation}</p>
+                            )}
+                            {bazi.dayMaster.patternState.classicalCitation && (
+                              <div className="space-y-1 text-[var(--text-muted)]">
+                                <div className="font-medium text-[var(--text-main)]">
+                                  {bazi.dayMaster.patternState.classicalCitation.citationLabel}
+                                </div>
+                                <p>「{bazi.dayMaster.patternState.classicalCitation.originalText}」</p>
+                                <p>{bazi.dayMaster.patternState.classicalCitation.plainReading}</p>
+                              </div>
+                            )}
+                          </div>
+                        </details>
+                      )}
                       {(() => {
                         const qlzh = lookupQianliZaohuaCanon(bazi.dayMaster.gan, bazi.patternAudit?.patternName);
                         return (

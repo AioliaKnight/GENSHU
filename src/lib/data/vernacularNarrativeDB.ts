@@ -502,7 +502,7 @@ export function buildCrossVerificationSummaryVernacular(params: {
           `今年屬於外在機遇與內在感受需要重新對焦的轉折期（同頻 ${eastWestSyncScore}%，東方 ${eastAvgScore} / 西方 ${westAvgScore}），把節奏放慢半拍反而能看清真正值錢的牌。`,
         ]);
 
-  return `${syncTone} 整體共振度 ${overallResonanceScore}/100，建議把今年定調為「${overallActionPosture}」：順風紅利最強落在【${strongestDimLabel}】，最需要先補防線的則是【${weakestDimLabel}】。`;
+  return `${syncTone} 整體合參分數 ${overallResonanceScore}/100，建議把今年定調為「${overallActionPosture}」：順風紅利最強落在【${strongestDimLabel}】，最需要先補防線的則是【${weakestDimLabel}】。`;
 }
 
 export function buildUserLifeSynthesis(params: {
@@ -550,21 +550,37 @@ export function buildUserLifeSynthesis(params: {
   const wellness = getElementWellnessVernacular(params.watchElement);
   const seed = `${params.userName}:${params.dayMasterStem}:${params.ziweiMingStar}:${params.sunSign}:${params.targetYear}`;
 
+  const envBoost = params.hdEnvName ? `，身處【${params.hdEnvName}】類型的場域時狀態最容易被放大` : "";
   const coreEdge = pickVernacularVariant(seed + ":edge", [
-    `${params.userName}的十脈底色由「${params.dayMasterStem}${dm.element}（${dm.nickname}）」搭紫微「${params.ziweiMingStar}」與太陽「${params.sunSign}」共同定調：你${zw.style}，平時處事${sunDesc}。搭配人類圖「${params.hdType}」與生命靈數 ${params.lifePathNumber ?? "核心"} 號，你最值錢的競爭力在於「${zw.workEdge}」${params.hdEnvName ? `，身處【${params.hdEnvName}】類型的場域時狀態最容易開掛` : ""}。`,
+    `${params.userName}的十脈底色由「${params.dayMasterStem}${dm.element}（${dm.nickname}）」搭紫微「${params.ziweiMingStar}」與太陽「${params.sunSign}」共同定調：你${zw.style}，平時處事${sunDesc}。搭配人類圖「${params.hdType}」與生命靈數 ${params.lifePathNumber ?? "核心"} 號，你最值錢的競爭力在於「${zw.workEdge}」${envBoost}。`,
     `綜合東西十脈來看，${params.userName}天生結合了「${params.dayMasterStem}${dm.element}」的骨幹與紫微「${params.ziweiMingStar}」的格局——${dm.everydayPortrait} 加上太陽「${params.sunSign}」與上升「${params.ascSign}」的雙重推動，${zw.workEdge}；但日常務必記得：${zw.watchout}。`,
+    `若只記一件事：${params.userName}最穩的長板是「${zw.workEdge}」。這股力氣來自「${params.dayMasterStem}${dm.element}」日主、紫微「${params.ziweiMingStar}」與太陽「${params.sunSign}」的合看${envBoost}。`,
+    `${params.userName}做事的底色比較接近「${dm.nickname}」。紫微「${params.ziweiMingStar}」讓你${zw.style}，太陽「${params.sunSign}」則讓你平時處事${sunDesc}。人類圖「${params.hdType}」補上一句：把力氣放在「${zw.workEdge}」最省力。`,
+    `把東西十脈收成生活語言，${params.userName}的競爭力落在「${zw.workEdge}」。日主「${params.dayMasterStem}${dm.element}」給骨幹，命宮「${params.ziweiMingStar}」給場面，上升「${params.ascSign}」給別人第一眼的印象。`,
+    `先講你能依靠的那一面：${dm.everydayPortrait} 再加上紫微「${params.ziweiMingStar}」與人類圖「${params.hdType}」，${params.userName}最適合把「${zw.workEdge}」做成可被看見的成果。`,
   ]);
 
   const pinnacleNote = params.currentPinnacle
     ? `目前你正走生命靈數第 ${params.currentPinnacle.stage} 高峰（${params.currentPinnacle.ageRange}・高峰數 ${params.currentPinnacle.number}），核心主題為「${params.currentPinnacle.theme}」。`
     : "";
-  const wealthAndCareerPlaybook = `${params.targetYear} 年整體定調為「${params.actionPosture}」，十脈最強順風口落在【${params.strongestDim}】。${pinnacleNote}${
-    params.isStrong
-      ? `你的八字底盤偏身強，今年賺錢與升遷靠「主動出擊＋拿主導權」，適合把核心時間押在【${params.primaryXi}】行相關領域或高溢價代表作，並用 30% 利潤鎖定安全底倉。`
-      : `你的八字底盤偏細膩借力型，今年別硬拚純工時，最聰明的打法是「綁定強平台／強合夥人＋靠專業口碑溢價」，善用【${params.primaryXi}】行資源放大槓桿，大筆支出與合作務必先確認現金流。`
-  }`;
+  const wealthTail = params.isStrong
+    ? `你的八字底盤偏身強，今年賺錢與升遷靠「主動出擊＋拿主導權」，適合把核心時間押在【${params.primaryXi}】行相關領域或高溢價代表作，並用 30% 利潤鎖定安全底倉。`
+    : `你的八字底盤偏細膩借力型，今年別硬拚純工時，最聰明的打法是「綁定強平台／強合夥人＋靠專業口碑溢價」，善用【${params.primaryXi}】行資源放大槓桿，大筆支出與合作務必先確認現金流。`;
+  const wealthAndCareerPlaybook = pickVernacularVariant(seed + ":wealth", [
+    `${params.targetYear} 年整體定調為「${params.actionPosture}」，十脈最強順風口落在【${params.strongestDim}】。${pinnacleNote}${wealthTail}`,
+    `今年事業與財務先抓主軸：順風口在【${params.strongestDim}】，全年定調是「${params.actionPosture}」。${pinnacleNote}${wealthTail}`,
+    `把 ${params.targetYear} 年的工作與錢財收成一句：先走「${params.actionPosture}」，再把力氣押在【${params.strongestDim}】。${pinnacleNote}${wealthTail}`,
+    `談到升遷與進帳，今年最值得經營的窗口在【${params.strongestDim}】。整體步調偏向「${params.actionPosture}」。${pinnacleNote}${wealthTail}`,
+    `${params.userName}今年不必十面開花。先承認定調是「${params.actionPosture}」，再把代表作放進【${params.strongestDim}】。${pinnacleNote}${wealthTail}`,
+  ]);
 
-  const loveAndSocialGuide = `在感情與核心人脈上，${params.dayMasterStem}${dm.element}配人類圖「${params.hdAuthority}」提醒你：所有重要關係與合夥決策，都別在情緒高點或為了顧面子當場答應。今年十脈最需要補防線的維度在【${params.weakestDim}】，與其花力氣討好消耗型社交，不如把時間集中留給能與你同頻成長、做事有交代、且帶【${params.primaryXi}】氣場的少數真貴人。`;
+  const loveAndSocialGuide = pickVernacularVariant(seed + ":love", [
+    `在感情與核心人脈上，${params.dayMasterStem}${dm.element}配人類圖「${params.hdAuthority}」提醒你：所有重要關係與合夥決策，都別在情緒高點或為了顧面子當場答應。今年十脈最需要補防線的維度在【${params.weakestDim}】，與其花力氣討好消耗型社交，不如把時間集中留給能與你同頻成長、做事有交代、且帶【${params.primaryXi}】氣場的少數真貴人。`,
+    `關係這條線，先守「${params.hdAuthority}」。${params.dayMasterStem}${dm.element}日主今年最容易在【${params.weakestDim}】失守，重要答應宜隔夜再回。把時間留給做事有交代、帶【${params.primaryXi}】氣場的少數人。`,
+    `今年人際與感情的功課落在【${params.weakestDim}】。與其擴大無效社交，不如把${params.dayMasterStem}${dm.element}的真心留給能一起成長的人；拍板前先過人類圖「${params.hdAuthority}」。`,
+    `若問誰值得深交：找帶【${params.primaryXi}】氣場、說話算話的人。${params.userName}在情緒高點最容易為了面子答應，這點要用「${params.hdAuthority}」擋下來。`,
+    `感情與合夥都適用同一條紀律：不當場答應。今年【${params.weakestDim}】偏弱，${params.dayMasterStem}${dm.element}配「${params.hdAuthority}」就是你的煞車。`,
+  ]);
 
   const vedicNote =
     params.vedicMahadasha && params.vedicAntardasha
@@ -573,7 +589,8 @@ export function buildUserLifeSynthesis(params: {
   const profNote = params.profectionHouse
     ? `希臘歲運啟動第 ${params.profectionHouse} 宮（主星 ${params.profectionLord || "年度主星"}）`
     : "西洋行運穩步推進";
-  const annualRhythmAndWellness = `${params.targetYear} 年的時間軸上，${profNote}、${vedicNote}${params.sadeSatiLabel ? `（土星狀態：${params.sadeSatiLabel}）` : ""}${params.mercuryPhaseLabel ? `，近期水星處於「${params.mercuryPhaseLabel}」` : ""}。身心保養方面，今年最該留意【${params.watchElement}】行過勞訊號，日常建議直接落實：${wellness.practicalRoutine}，重要辦公或談判優先借勢利方【${params.auspiciousDirection}】。`;
+  const routine = wellness.practicalRoutine.replace(/[。．.]+$/u, "");
+  const annualRhythmAndWellness = `${params.targetYear} 年的時間軸上，${profNote}、${vedicNote}${params.sadeSatiLabel ? `（土星狀態：${params.sadeSatiLabel}）` : ""}${params.mercuryPhaseLabel ? `，近期水星處於「${params.mercuryPhaseLabel}」` : ""}。身心保養方面，今年最該留意【${params.watchElement}】行過勞訊號，日常建議直接落實：${routine}。重要辦公或談判優先借勢利方【${params.auspiciousDirection}】。`;
 
   const quickCheckpoints = [
     `放大主場：優先把主力投入「${params.strongestDim}」，善用【${params.primaryXi}】行資源與【${params.auspiciousDirection}】方位借勢。`,

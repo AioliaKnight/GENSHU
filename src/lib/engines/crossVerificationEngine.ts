@@ -7,6 +7,7 @@ import {
 import { analyzeWuXingTongGuan } from "../data/wuxingDeepDB";
 import { findZiWeiPalace } from "../data/ziweiSynthesisDB";
 import { buildCrossVerificationProvenance } from "./crossVerificationProvenance";
+import { composeProvenanceCitations } from "./classicalProseComposer";
 import type {
   BaziResult,
   BirthRuneProfile,
@@ -1417,7 +1418,7 @@ export function buildCrossVerification(
       id: "timing-triggers",
       numeral: "參",
       title: "看今年運勢：一個抓「事件起伏」，一個標「年度重心」",
-      subtitle: "為什麼八字看流年吉凶，占星卻在講今年的人生課題？",
+      subtitle: "為什麼八字看流年能量狀態，占星卻在講今年的人生課題？",
       eastViewpoint: {
         label: "東方視角・哪一年順風、哪幾個月要小心",
         systems: "八字大運流年・紫微流年四化・太歲",
@@ -1564,12 +1565,18 @@ export function buildCrossVerification(
     }),
     eastWestEpistemology,
     dimensions,
-    ...buildCrossVerificationProvenance({
-      bazi,
-      qimen,
-      western,
-      vedicNakshatra,
-      overallResonanceScore,
-    }),
+    ...(() => {
+      const provenanceBundle = buildCrossVerificationProvenance({
+        bazi,
+        qimen,
+        western,
+        vedicNakshatra,
+        overallResonanceScore,
+      });
+      return {
+        ...provenanceBundle,
+        provenanceCitations: composeProvenanceCitations(provenanceBundle.provenance),
+      };
+    })(),
   };
 }

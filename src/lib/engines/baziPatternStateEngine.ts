@@ -10,6 +10,7 @@ import {
   type ConflictSeverityLevel,
 } from "./baziInteractionsEngine";
 import { ELEMENT_PRODUCED_BY, GAN_ELEMENT } from "./baziClassicsAndRules";
+import { composeBaziPatternProse } from "./classicalProseComposer";
 
 export const BAZI_DAY_MASTER_STRONG_THRESHOLD = 50;
 
@@ -23,6 +24,13 @@ export interface BaziPatternState {
   rootScore: number;
   clashDecay: number;
   note: string;
+  lifeInterpretation?: string;
+  classicalCitation?: {
+    citationLabel: string;
+    bookTitle: string;
+    originalText: string;
+    plainReading: string;
+  };
 }
 
 const ZHUAN_WANG_BY_ELEMENT: Record<ElementName, BaziZhuanWangName> = {
@@ -104,26 +112,30 @@ export function classifyBaziPatternState(params: {
     selfShare >= 68 &&
     params.clashDecay < 0.45;
 
+  const fingerprint = `${params.dayGan}|${params.monthZhi}|${params.strengthScore}|${params.rootScore}|${params.clashDecay}`;
+
   if (isZhuanWang) {
-    return {
+    const base: BaziPatternState = {
       kind: "專旺",
       zhuanWangName,
       rootScore: params.rootScore,
       clashDecay: params.clashDecay,
       note: `日主${dmEl}當令通根且同類成勢，格局歸入專旺「${zhuanWangName}」。`,
     };
+    return { ...base, ...composeBaziPatternProse({ patternState: base, fingerprint, dayMasterLabel: `${params.dayGan}${dmEl}` }) };
   }
 
   const isTrueFollow =
     params.strengthScore < 16 && params.deDiCount === 0 && !params.deLing && params.deShiCount === 0 && params.rootScore < 0.2;
 
   if (isTrueFollow) {
-    return {
+    const base: BaziPatternState = {
       kind: "真從",
       rootScore: params.rootScore,
       clashDecay: params.clashDecay,
       note: "日主無根、失令、無比劫印綬透出，從其旺勢。",
     };
+    return { ...base, ...composeBaziPatternProse({ patternState: base, fingerprint, dayMasterLabel: `${params.dayGan}${dmEl}` }) };
   }
 
   const isJiaFollow =
@@ -134,20 +146,22 @@ export function classifyBaziPatternState(params: {
     params.deShiCount <= 1;
 
   if (isJiaFollow) {
-    return {
+    const base: BaziPatternState = {
       kind: "假從",
       rootScore: params.rootScore,
       clashDecay: params.clashDecay,
       note: "日主偏弱仍帶微根或輕透，從勢未純，先以假從觀察。",
     };
+    return { ...base, ...composeBaziPatternProse({ patternState: base, fingerprint, dayMasterLabel: `${params.dayGan}${dmEl}` }) };
   }
 
-  return {
+  const base: BaziPatternState = {
     kind: "正格",
     rootScore: params.rootScore,
     clashDecay: params.clashDecay,
     note: "日主仍有自立條件，以正格扶抑調候為主。",
   };
+  return { ...base, ...composeBaziPatternProse({ patternState: base, fingerprint, dayMasterLabel: `${params.dayGan}${dmEl}` }) };
 }
 
 export function isDayMasterStrong(score: number): boolean {

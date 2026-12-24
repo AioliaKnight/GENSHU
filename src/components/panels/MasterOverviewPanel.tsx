@@ -186,6 +186,7 @@ export function MasterOverviewPanel({
   const [modalMonthIdx, setModalMonthIdx] = useState<number | null>(null);
   const [classicDossierOpen, setClassicDossierOpen] = useState(false);
   const [strategySubTab, setStrategySubTab] = useState<"roadmap" | "quarters" | "wealth" | "protocol">("roadmap");
+  const [canonDrawerOpen, setCanonDrawerOpen] = useState(false);
 
   const activeAxis =
     syn.radarAxes.find((a) => a.key === selectedAxisKey) || syn.radarAxes[0];
@@ -1533,6 +1534,34 @@ export function MasterOverviewPanel({
                   </p>
                 </div>
               </div>
+
+              {syn.provenanceCitations && syn.provenanceCitations.length > 0 && (
+                <div className="mb-3">
+                  <button
+                    type="button"
+                    onClick={() => setCanonDrawerOpen((v) => !v)}
+                    className="min-h-[40px] text-xs font-medium tone-gold cursor-pointer"
+                  >
+                    {canonDrawerOpen ? "收合典籍與推演依據" : "典籍與推演依據"}
+                  </button>
+                  {canonDrawerOpen && (
+                    <div className="mt-2 space-y-2">
+                      {syn.provenanceCitations.map((row) => (
+                        <div key={row.citationLabel} className="surface-elevated rounded-xl p-3 text-xs leading-relaxed space-y-1">
+                          <div className="font-medium text-[var(--text-main)]">{row.citationLabel}</div>
+                          <p className="text-[var(--text-muted)]">{row.rationale}</p>
+                          {row.passage && (
+                            <>
+                              <p>「{row.passage.originalText}」</p>
+                              <p className="text-[var(--text-muted)]">{row.passage.plainReading}</p>
+                            </>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
                 {syn.chapters.map((ch, idx) => (

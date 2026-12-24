@@ -3208,6 +3208,51 @@ export async function run(ctx) {
     assert.ok((unified.crossVerification.provenance?.length ?? 0) >= 3, "Cross verification must attach 108-lexicon provenance");
     assert.ok((unified.crossVerification.confidenceCalibration?.calibratedConfidence ?? 1) < (unified.crossVerification.confidenceCalibration?.rawConfidence ?? 0), "Collinear confidence must discount shared bases");
     assert.ok((unified.masterSynthesis.provenance?.length ?? 0) >= 3, "Master synthesis must attach provenance");
+    const vedicProv = unified.crossVerification.provenance?.find((p) => p.ruleId === "VEDIC-LAHIRI-NAKSHATRA");
+    assert.equal(vedicProv?.lexiconId, "vedic-nakshatra-27", "Vedic provenance must not reuse liuyao-jingfang");
+    assert.ok((unified.masterSynthesis.provenanceCitations?.length ?? 0) >= 3, "Master synthesis must expose readable provenance citations");
+    assert.equal(JSON.stringify(unified.masterSynthesis.provenanceCitations).includes("ruleId"), false, "Consumer citations must omit ruleId");
+
+    const { calculateDailyXiaoLiuRen } = await import("@/lib/engines/nameologyEngine");
+    const utcMorning = calculateDailyXiaoLiuRen({ now: new Date("2026-06-15T00:30:00Z"), chartSeed: "a", dayMaster: "甲" });
+    const taipeiMorning = calculateDailyXiaoLiuRen({ now: new Date("2026-06-15T08:30:00+08:00"), chartSeed: "a", dayMaster: "甲" });
+    assert.equal(utcMorning.dateText, "2026-06-15", "XiaoLiuRen must use Asia/Taipei civil date");
+    assert.equal(utcMorning.palace, taipeiMorning.palace, "Same Taipei instant must keep the same palace");
+    const otherPerson = calculateDailyXiaoLiuRen({ now: new Date("2026-06-15T08:30:00+08:00"), chartSeed: "b", dayMaster: "丙", favorableElements: ["水"] });
+    assert.equal(otherPerson.palace, taipeiMorning.palace, "Palace stays time-based");
+    assert.ok(taipeiMorning.dailyActionTip.length > 8 && otherPerson.dailyActionTip.length > 8);
+
+    const dlrA = castDaLiuRenOracle("多樣", new Date("2026-03-01T05:10:00+08:00"));
+    const dlrB = castDaLiuRenOracle("多樣", new Date("2026-03-01T05:10:00+08:00"));
+    assert.equal(dlrA.verdictSummary, dlrB.verdictSummary, "DaLiuRen prose must be deterministic");
+    assert.ok(dlrA.fourClassesSummary && dlrA.zongmenExplanation && dlrA.classicalCitation?.citationLabel.startsWith("依據："));
+    assert.equal(JSON.stringify(dlrA.classicalCitation).includes("ruleId"), false, "DaLiuRen citation must omit ruleId");
+
+    const biyong = castDaLiuRenOracle("比用", new Date("2026-03-02T09:10:00+08:00"));
+    const biyongClass = (biyong.fourClasses || []).find((c) => c.upper === biyong.transmissions[0].branch);
+    assert.ok(biyongClass, "Biyong first transmission must come from a four-class upper spirit");
+    assert.ok(
+      biyong.fourClassesSummary?.includes(biyongClass.label) && biyong.fourClassesSummary.includes(biyong.transmissions[0].branch),
+      "Biyong four-class prose must name the class that actually produced 初傳",
+    );
+    assert.equal(
+      biyong.fourClassesSummary?.includes("先由一課日陽發動") && biyong.transmissions[0].branch !== biyong.fourClasses?.[0]?.upper,
+      false,
+      "Biyong must not claim the first ke initiated when 初傳 came from another class",
+    );
+
+    const shehai = castDaLiuRenOracle("涉害", new Date("2026-03-01T01:10:00+08:00"));
+    const shehaiClass = (shehai.fourClasses || []).find((c) => c.upper === shehai.transmissions[0].branch);
+    assert.ok(shehaiClass, "Shehai first transmission must come from a four-class upper spirit");
+    assert.ok(
+      shehai.fourClassesSummary?.includes(shehaiClass.label) && shehai.fourClassesSummary.includes(shehai.transmissions[0].branch),
+      "Shehai four-class prose must name the class that actually produced 初傳",
+    );
+    assert.equal(
+      /畢法賦/.test(shehai.classicalCitation?.citationLabel || "") && shehai.classicalCitation?.bookTitle === "前後引從",
+      false,
+      "Shehai must not cite an unmatched 前後引從 passage",
+    );
   });
 
 }

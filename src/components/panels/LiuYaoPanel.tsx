@@ -303,6 +303,22 @@ export function LiuYaoPanel({
                   <div className="text-[11.5px] text-[var(--text-muted)]">
                     《大六壬指南》九宗門取傳法則：{daliurenResult.method.classicalRule}
                   </div>
+                  {(daliurenResult.fourClassesSummary || daliurenResult.zongmenExplanation || daliurenResult.classicalCitation) && (
+                    <details className="rounded-lg surface-elevated p-3 text-[11.5px] leading-relaxed">
+                      <summary className="cursor-pointer font-medium tone-gold min-h-[40px] flex items-center">為什麼這樣說</summary>
+                      <div className="mt-2 space-y-2 text-[var(--text-muted)]">
+                        {daliurenResult.fourClassesSummary && <p>{daliurenResult.fourClassesSummary}</p>}
+                        {daliurenResult.zongmenExplanation && <p>{daliurenResult.zongmenExplanation}</p>}
+                        {daliurenResult.classicalCitation && (
+                          <div className="space-y-1">
+                            <div className="font-semibold text-[var(--text-main)]">{daliurenResult.classicalCitation.citationLabel}</div>
+                            <p>「{daliurenResult.classicalCitation.originalText}」</p>
+                            <p>{daliurenResult.classicalCitation.plainReading}</p>
+                          </div>
+                        )}
+                      </div>
+                    </details>
+                  )}
                 </div>
               </section>
 
@@ -593,6 +609,14 @@ export function LiuYaoPanel({
               <p className="text-sm leading-relaxed surface-elevated rounded-xl p-3.5">
                 {result.verdict.summary}
               </p>
+
+              {result.plainStructureNotes && result.plainStructureNotes.length > 0 && (
+                <div className="space-y-1.5 text-xs leading-relaxed text-[var(--text-main)]/92">
+                  {result.plainStructureNotes.map((note) => (
+                    <p key={note}>{note}</p>
+                  ))}
+                </div>
+              )}
 
               <div className="text-xs p-3.5 rounded-xl border border-[var(--accent-gold)]/40 bg-[var(--accent-gold)]/8 leading-relaxed">
                 <strong className="text-[var(--accent-gold)]">白話行動建議：</strong>

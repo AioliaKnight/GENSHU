@@ -130,7 +130,11 @@ export function runUnifiedAnalysis(input: BirthInput): UnifiedAnalysisResponse {
     bazi.zodiac
   );
   const natalTarot = calculateNatalTarot(normalizedInput, bazi.dayMaster.xiYong);
-  const dailyFortune = calculateDailyXiaoLiuRen();
+  const dailyFortune = calculateDailyXiaoLiuRen({
+    dayMaster: bazi.dayMaster.gan,
+    favorableElements: bazi.dayMaster.xiYong,
+    chartSeed: `${bazi.pillars.map((p) => p.ganZhi).join("")}|${normalizedInput.date}|${normalizedInput.time}`,
+  });
   const western = calculateWesternAstro(normalizedInput, natalChart);
   const qimen = calculateQimen(bazi);
   const [birthY, birthM, birthD] = normalizedInput.date.split("-").map(Number);

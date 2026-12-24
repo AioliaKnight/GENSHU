@@ -14,7 +14,7 @@ export interface DaLiuRenGeneral {
   name: string;
   shortName: string;
   element: ElementName;
-  auspiciousness: "大吉將" | "中吉將" | "平性將" | "凶煞警戒";
+  auspiciousness: "大吉將" | "中吉將" | "平性將" | "謹慎將";
   domain: string;
   classicalNote: string;
   modernAdvice: string;
@@ -22,15 +22,15 @@ export interface DaLiuRenGeneral {
 
 export const DALIUREN_12_GENERALS_DB: DaLiuRenGeneral[] = [
   { index: 0, name: "天乙貴人", shortName: "貴人", element: "土", auspiciousness: "大吉將", domain: "最高貴人・權威背書・逢凶化吉", classicalNote: "貴人為諸神之首，所臨之處百煞潛藏，最利謁貴、簽約與解厄。", modernAdvice: "主動聯絡關鍵決策者或長輩導師，容易獲得公開支持與破格資源。" },
-  { index: 1, name: "騰蛇", shortName: "騰蛇", element: "火", auspiciousness: "凶煞警戒", domain: "虛驚焦慮・反覆變卦・多夢奇想", classicalNote: "騰蛇主虛驚怪異、牽纏不安，看似險象環生實則多為心理恐慌。", modernAdvice: "先查證事實數據、別被情緒與傳言嚇住，冷靜拆解即破虛驚。" },
+  { index: 1, name: "騰蛇", shortName: "騰蛇", element: "火", auspiciousness: "謹慎將", domain: "虛驚焦慮・反覆變卦・多夢奇想", classicalNote: "騰蛇主虛驚怪異、牽纏不安，看似險象環生實則多為心理恐慌。", modernAdvice: "先查證事實數據、別被情緒與傳言嚇住，冷靜拆解即破虛驚。" },
   { index: 2, name: "朱雀", shortName: "朱雀", element: "火", auspiciousness: "平性將", domain: "文書合約・演說傳播・口舌是非", classicalNote: "朱雀為羽蟲文書之神，生旺主喜訊錄取與名聲，克害防口舌官非。", modernAdvice: "極利發表、提案、談判與考試；關鍵共識務必以書面留痕防誤解。" },
   { index: 3, name: "六合", shortName: "六合", element: "木", auspiciousness: "大吉將", domain: "合作結盟・媒合交易・姻緣和美", classicalNote: "六合為和合之神，主合夥交易、婚姻介紹、私下成事極順。", modernAdvice: "最佳談判成交與異業聯名窗口！善用中介橋樑與雙贏條件加速定案。" },
-  { index: 4, name: "勾陳", shortName: "勾陳", element: "土", auspiciousness: "凶煞警戒", domain: "遲滯拖延・不動產田土・僵持爭執", classicalNote: "勾陳主戰鬥勾連、田土遲滯，凡事易反覆拉鋸、進度偏慢。", modernAdvice: "預留充裕緩衝期、別期待速戰速決，優先處理房產與合約邊界。" },
+  { index: 4, name: "勾陳", shortName: "勾陳", element: "土", auspiciousness: "謹慎將", domain: "遲滯拖延・不動產田土・僵持爭執", classicalNote: "勾陳主戰鬥勾連、田土遲滯，凡事易反覆拉鋸、進度偏慢。", modernAdvice: "預留充裕緩衝期、別期待速戰速決，優先處理房產與合約邊界。" },
   { index: 5, name: "青龍", shortName: "青龍", element: "木", auspiciousness: "大吉將", domain: "正財進祿・喜慶啟動・貴人財源", classicalNote: "青龍為第一財喜吉將，主財帛豐隆、升遷喜事、啟動大計皆吉。", modernAdvice: "大膽啟動核心計畫、商務報價與長期投資，正財與喜訊雙至。" },
   { index: 6, name: "天空", shortName: "天空", element: "土", auspiciousness: "平性將", domain: "空談畫餅・創意玄思・落空警戒", classicalNote: "天空主奏書空亡、虛而不實，求實利防落空，唯利創意與宗教哲思。", modernAdvice: "所有口頭承諾必須核實籌碼與訂金；若從事創意策劃反而靈感極佳。" },
-  { index: 7, name: "白虎", shortName: "白虎", element: "金", auspiciousness: "凶煞警戒", domain: "雷厲風行・突發變故・血光破耗", classicalNote: "白虎主威權急驟、道路血光與剛猛衝突，見吉化反主大權與雷霆效率。", modernAdvice: "行車運動留意安全、避免正面衝突；把強大氣勢用於果斷斷捨離與攻堅。" },
+  { index: 7, name: "白虎", shortName: "白虎", element: "金", auspiciousness: "謹慎將", domain: "雷厲風行・突發變故・血光破耗", classicalNote: "白虎主威權急驟、道路血光與剛猛衝突，見吉化反主大權與雷霆效率。", modernAdvice: "行車運動留意安全、避免正面衝突；把強大氣勢用於果斷斷捨離與攻堅。" },
   { index: 8, name: "太常", shortName: "太常", element: "土", auspiciousness: "大吉將", domain: "衣食酒宴・品牌美譽・穩定正財", classicalNote: "太常為衣冠酒食禮儀之神，主宴請貴賓、榮譽認證與穩定進財。", modernAdvice: "適合客戶餐敘、品牌發布會、申請專業獎項與經營高質感人脈。" },
-  { index: 9, name: "玄武", shortName: "玄武", element: "水", auspiciousness: "凶煞警戒", domain: "暗中盤算・資訊不透明・防詐防漏", classicalNote: "玄武主盜賊暗昧、私下運作與欺瞞，務必防範暗坑與資訊差。", modernAdvice: "加強資安與帳目稽核、提高警覺；若做幕後研究與低調佈局則反而得利。" },
+  { index: 9, name: "玄武", shortName: "玄武", element: "水", auspiciousness: "謹慎將", domain: "暗中盤算・資訊不透明・防詐防漏", classicalNote: "玄武主盜賊暗昧、私下運作與欺瞞，務必防範暗坑與資訊差。", modernAdvice: "加強資安與帳目稽核、提高警覺；若做幕後研究與低調佈局則反而得利。" },
   { index: 10, name: "太陰", shortName: "太陰", element: "金", auspiciousness: "中吉將", domain: "女性貴人・暗中襄助・清雅謀劃", classicalNote: "太陰為蔭庇陰私吉將，主女性貴人暗助、靜密籌劃而功成。", modernAdvice: "低調推進核心計畫、多請益女性前輩或細膩型顧問，事半功倍。" },
   { index: 11, name: "天后", shortName: "天后", element: "水", auspiciousness: "中吉將", domain: "慈愛護佑・家庭後盾・柔和圓滿", classicalNote: "天后為水神蔭庇之將，主恩澤柔和、家庭安泰、以柔克剛成事。", modernAdvice: "用同理心與柔和溝通取代硬碰硬，家庭與長輩支持是最強後盾。" },
 ];
@@ -70,6 +70,14 @@ export interface DaLiuRenOracleResult {
   overallTier: "大吉順成" | "先曲後直" | "穩守化解" | "警戒避險";
   verdictSummary: string;
   actionGuide: string;
+  fourClassesSummary?: string;
+  zongmenExplanation?: string;
+  classicalCitation?: {
+    citationLabel: string;
+    bookTitle: string;
+    originalText: string;
+    plainReading: string;
+  };
 }
 
 /** 《六壬大全》《畢法賦》原典條目共用欄位 */

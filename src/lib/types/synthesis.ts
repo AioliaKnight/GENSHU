@@ -278,6 +278,11 @@ export interface MasterSynthesisReport {
   realLifeCalibration?: RealLifeCalibrationReport;
   plainTextBrief: string;
   provenance?: Array<{ lexiconId: string; ruleId: string; sourceTitle: string; rationale: string }>;
+  provenanceCitations?: Array<{
+    citationLabel: string;
+    rationale: string;
+    passage?: { citationLabel: string; bookTitle: string; originalText: string; plainReading: string };
+  }>;
   confidenceCalibration?: {
     rawConfidence: number;
     calibratedConfidence: number;
@@ -443,6 +448,11 @@ export interface UnifiedAnalysisResponse {
     eastWestEpistemology?: EastWestEpistemologyTopic[];
     dimensions: CrossVerificationItem[];
     provenance?: Array<{ lexiconId: string; ruleId: string; sourceTitle: string; rationale: string }>;
+    provenanceCitations?: Array<{
+      citationLabel: string;
+      rationale: string;
+      passage?: { citationLabel: string; bookTitle: string; originalText: string; plainReading: string };
+    }>;
     confidenceCalibration?: {
       rawConfidence: number;
       calibratedConfidence: number;
