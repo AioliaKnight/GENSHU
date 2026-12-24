@@ -253,16 +253,22 @@ export function TarotDivinationWorkspace({
 
   const openPhysicalDeckModal = () => {
     const count = activeSpreadMeta.cardCount;
-    const defaults = TAROT_78_DECK.slice(0, count).map((c) => ({
-      cardId: c.id,
+    const emptySlots = Array.from({ length: count }, () => ({
+      cardId: "",
       isReversed: false,
     }));
-    setManualSlots(defaults);
+    setManualSlots(emptySlots);
     setShowPhysicalModal(true);
   };
 
   const submitPhysicalDeck = async () => {
-    const ids = manualSlots.map((s) => s.cardId);
+    const count = activeSpreadMeta.cardCount;
+    const trimmed = manualSlots.slice(0, count);
+    if (trimmed.length < count || trimmed.some((s) => !s?.cardId)) {
+      toast.error("尚有未放入的牌位，請先完成全部牌位入陣");
+      return;
+    }
+    const ids = trimmed.map((s) => s.cardId);
     if (new Set(ids).size !== ids.length) {
       toast.error("同一副實體牌陣中不可重複選擇相同的牌，請調整重複牌位");
       return;
@@ -272,10 +278,10 @@ export function TarotDivinationWorkspace({
       const data = drawTarotSpread({
         spreadId,
         question: question.trim() || SAMPLE_TAROT_QUESTIONS[0],
-        deckMode: "full78",
+        deckMode: spreadId === "shadow_work" ? "major22" : "full78",
         allowReversed: true,
         userXiYong,
-        manualCards: manualSlots,
+        manualCards: trimmed,
         drawSource: "physical_deck",
       });
       commitReading(data, true);
@@ -1269,6 +1275,7 @@ export function TarotDivinationWorkspace({
       <TarotPhysicalDeckModal
         open={showPhysicalModal}
         onOpenChange={setShowPhysicalModal}
+        spreadId={spreadId}
         spreadName={activeSpreadMeta.name}
         positions={activeSpreadMeta.positions}
         questionDisplay={question.trim() || SAMPLE_TAROT_QUESTIONS[0]}

@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { getTarotArtworkPath, TAROT_SPREADS, type TarotCardDef } from "../core";
 import { useTarotApp } from "../app/TarotProvider";
 import { TarotCardCatalogPicker } from "@/components/panels/tarot/TarotCardCatalogPicker";
+import { SPREAD_FORMATION_LABEL, TarotSpreadFormationBoard } from "@/components/panels/tarot/TarotSpreadFormationBoard";
 import type { TarotSpreadId } from "@/lib/types";
 import {
   BookMarked,
@@ -309,6 +310,46 @@ export function PhysicalReadingLoggerPanel({
           />
         </div>
       </div>
+
+      {/* Visual Spread Formation Preview (for all 10 preset spreads) */}
+      {activeSpreadDef && (
+        <div className="space-y-1.5 pt-1 border-t border-[var(--border-subtle)]">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="text-[12px] font-medium text-[var(--text-secondary)]">
+              實景牌陣排列 ·{" "}
+              <strong className="tone-gold">{SPREAD_FORMATION_LABEL[activeSpreadDef.id]}</strong>
+            </span>
+            <span className="text-[11.5px] text-[var(--text-muted)]">
+              點已入位牌面可快速翻轉正逆位或移除
+            </span>
+          </div>
+          <TarotSpreadFormationBoard
+            spreadId={activeSpreadDef.id}
+            positions={activeSpreadDef.positions}
+            slots={activeSpreadDef.positions.map((_, i) =>
+              pickedCards[i]
+                ? { cardId: pickedCards[i].card.id, isReversed: pickedCards[i].reversed }
+                : { cardId: "", isReversed: false }
+            )}
+            activeSlotIdx={
+              pickedCards.length < activeSpreadDef.cardCount ? pickedCards.length : null
+            }
+            onSelectSlot={(idx) => {
+              const target = pickedCards[idx];
+              if (target) handleToggleReversed(target.uid);
+            }}
+            onToggleReverse={(idx) => {
+              const target = pickedCards[idx];
+              if (target) handleToggleReversed(target.uid);
+            }}
+            onClearSlot={(idx) => {
+              const target = pickedCards[idx];
+              if (target) handleRemoveCard(target.uid);
+            }}
+            compact
+          />
+        </div>
+      )}
 
       {/* Categorized 78-Card Visual Picker */}
       <div className="space-y-2 pt-1 border-t border-[var(--border-subtle)]">

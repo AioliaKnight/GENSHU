@@ -187,7 +187,7 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `src/lib/renderers/onboardingMonographRenderer.ts` | 528 | — | 2 | `src/components/onboarding/OnboardingArtCards.tsx`, `src/components/onboarding/RitualOnboardingClient.tsx` | — | `scripts/tests/03-api-and-routes.mjs` |
 | `src/lib/renderers/shareCardRenderer.ts` | 400 | — | 3 | `src/components/common/DestinyShareCardModal.tsx`, `src/lib/engines/index.ts`, `src/lib/engines/shareCardRenderer.ts` | — | `scripts/tests/04-editorial-guards.mjs` |
 
-## 6. Layer · `src/components/panels` (130)
+## 6. Layer · `src/components/panels` (131)
 
 | Module | Lines | Flags | Importers | Key callers | Related routes / panels | Tests |
 | :--- | ---: | :--- | ---: | :--- | :--- | :--- |
@@ -296,19 +296,20 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `src/components/panels/SolarTermPixelAndInertiaCard.tsx` | 153 | — | 2 | `src/components/panels/LivingChartExperimentalSections.tsx`, `src/components/panels/LivingChartLabPanel.tsx` | `src/components/panels/LivingChartExperimentalSections.tsx`, `src/components/panels/LivingChartLabPanel.tsx` | — |
 | `src/components/panels/tarot/DailyTarotCard.tsx` | 382 | — | 2 | `src/components/panels/TarotPanel.tsx`, `src/features/tarot/views/TodayView.tsx` | `src/components/panels/TarotPanel.tsx`, `src/features/tarot/views/TodayView.tsx` | `scripts/tests/01-classic-engines.mjs`, `scripts/tests/04-editorial-guards.mjs` |
 | `src/components/panels/tarot/TarotAstroResonanceTab.tsx` | 316 | — | 1 | `src/components/panels/TarotPanel.tsx` | `src/components/panels/TarotPanel.tsx` | `scripts/tests/01-classic-engines.mjs` |
-| `src/components/panels/tarot/TarotCardCatalogPicker.tsx` | 329 | — | 1 | `src/features/tarot/components/PhysicalReadingLoggerPanel.tsx` | `src/features/tarot/components/PhysicalReadingLoggerPanel.tsx` | — |
+| `src/components/panels/tarot/TarotCardCatalogPicker.tsx` | 329 | — | 2 | `src/components/panels/tarot/TarotPhysicalDeckModal.tsx`, `src/features/tarot/components/PhysicalReadingLoggerPanel.tsx` | `src/components/panels/tarot/TarotPhysicalDeckModal.tsx`, `src/features/tarot/components/PhysicalReadingLoggerPanel.tsx` | — |
 | `src/components/panels/tarot/TarotCardInspector.tsx` | 569 | — | 1 | `src/components/panels/TarotPanel.tsx` | `src/components/panels/TarotPanel.tsx` | — |
 | `src/components/panels/tarot/TarotDeckAtlasModal.tsx` | 439 | — | 1 | `src/components/panels/TarotPanel.tsx` | `src/components/panels/TarotPanel.tsx` | — |
 | `src/components/panels/tarot/TarotFullSpreadReadingCard.tsx` | 209 | — | 1 | `src/components/panels/TarotPanel.tsx` | `src/components/panels/TarotPanel.tsx` | — |
 | `src/components/panels/tarot/tarotHelpers.tsx` | 400 | — | 5 | `src/components/panels/tarot/TarotCardInspector.tsx`, `src/components/panels/tarot/TarotFullSpreadReadingCard.tsx`, `src/components/panels/tarot/TarotReadingTabs.tsx`, `src/components/panels/tarot/TarotRitualStage.tsx` | `src/components/panels/tarot/TarotCardInspector.tsx`, `src/components/panels/tarot/TarotFullSpreadReadingCard.tsx`, `src/components/panels/tarot/TarotReadingTabs.tsx`, `src/components/panels/tarot/TarotRitualStage.tsx` | — |
 | `src/components/panels/tarot/TarotLineageDialog.tsx` | 148 | — | 1 | `src/components/panels/TarotPanel.tsx` | `src/components/panels/TarotPanel.tsx` | `scripts/tests/04-editorial-guards.mjs` |
-| `src/components/panels/tarot/TarotPhysicalDeckModal.tsx` | 119 | — | 1 | `src/components/panels/TarotPanel.tsx` | `src/components/panels/TarotPanel.tsx` | — |
+| `src/components/panels/tarot/TarotPhysicalDeckModal.tsx` | 341 | — | 1 | `src/components/panels/TarotPanel.tsx` | `src/components/panels/TarotPanel.tsx` | — |
 | `src/components/panels/tarot/tarotPickerHelpers.ts` | 273 | — | 1 | `src/components/panels/tarot/TarotCardCatalogPicker.tsx` | `src/components/panels/tarot/TarotCardCatalogPicker.tsx` | — |
 | `src/components/panels/tarot/TarotReadingTabs.tsx` | 539 | — | 1 | `src/components/panels/TarotPanel.tsx` | `src/components/panels/TarotPanel.tsx` | — |
 | `src/components/panels/tarot/TarotRitualStage.tsx` | 736 | — | 1 | `src/components/panels/TarotPanel.tsx` | `src/components/panels/TarotPanel.tsx` | — |
+| `src/components/panels/tarot/TarotSpreadFormationBoard.tsx` | 536 | — | 2 | `src/components/panels/tarot/TarotPhysicalDeckModal.tsx`, `src/features/tarot/components/PhysicalReadingLoggerPanel.tsx` | `src/components/panels/tarot/TarotPhysicalDeckModal.tsx`, `src/features/tarot/components/PhysicalReadingLoggerPanel.tsx` | — |
 | `src/components/panels/tarot/TarotSpreadTable.tsx` | 1358 | — | 1 | `src/components/panels/TarotPanel.tsx` | `src/components/panels/TarotPanel.tsx` | `scripts/tests/04-editorial-guards.mjs` |
 | `src/components/panels/TarotDeckPicker.tsx` | 916 | — | 2 | `src/components/panels/tarot/tarotHelpers.tsx`, `src/components/panels/TarotPanel.tsx` | `src/components/panels/tarot/tarotHelpers.tsx`, `src/components/panels/TarotPanel.tsx` | — |
-| `src/components/panels/TarotPanel.tsx` | 1370 | — | 2 | `src/components/StudioAppClient.tsx`, `src/features/tarot/app/TarotAppShell.tsx` | `src/components/StudioAppClient.tsx`, `src/features/tarot/app/TarotAppShell.tsx` | `scripts/tests/01-classic-engines.mjs`, `scripts/tests/03-api-and-routes.mjs`, `scripts/tests/04-editorial-guards.mjs` |
+| `src/components/panels/TarotPanel.tsx` | 1377 | — | 2 | `src/components/StudioAppClient.tsx`, `src/features/tarot/app/TarotAppShell.tsx` | `src/components/StudioAppClient.tsx`, `src/features/tarot/app/TarotAppShell.tsx` | `scripts/tests/01-classic-engines.mjs`, `scripts/tests/03-api-and-routes.mjs`, `scripts/tests/04-editorial-guards.mjs` |
 | `src/components/panels/TarotPictorialInteractionDeck.tsx` | 580 | — | 1 | `src/components/panels/TarotPanel.tsx` | `src/components/panels/TarotPanel.tsx` | — |
 | `src/components/panels/timing/DailyAlmanacDeepCard.tsx` | 367 | — | 1 | `src/components/panels/AuspiciousTimingPage.tsx` | `src/components/panels/AuspiciousTimingPage.tsx` | — |
 | `src/components/panels/WuxingRing.tsx` | 118 | — | 0 | — | — | — |
@@ -335,7 +336,7 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `src/features/tarot/components/CardComparisonPanel.tsx` | 273 | — | 1 | `src/features/tarot/views/AtlasView.tsx` | `src/features/tarot/views/AtlasView.tsx` | — |
 | `src/features/tarot/components/GoldenDawnDecanLab.tsx` | 618 | — | 1 | `src/features/tarot/views/AcademyView.tsx` | `src/features/tarot/views/AcademyView.tsx` | — |
 | `src/features/tarot/components/InteractiveCardFan.tsx` | 202 | — | 1 | `src/features/tarot/components/QuickYesNoOracleCard.tsx` | `src/features/tarot/components/QuickYesNoOracleCard.tsx` | — |
-| `src/features/tarot/components/PhysicalReadingLoggerPanel.tsx` | 436 | — | 1 | `src/features/tarot/views/JournalView.tsx` | `src/features/tarot/views/JournalView.tsx` | — |
+| `src/features/tarot/components/PhysicalReadingLoggerPanel.tsx` | 477 | — | 1 | `src/features/tarot/views/JournalView.tsx` | `src/features/tarot/views/JournalView.tsx` | — |
 | `src/features/tarot/components/QuickYesNoOracleCard.tsx` | 197 | — | 1 | `src/features/tarot/views/TodayView.tsx` | `src/features/tarot/views/TodayView.tsx` | — |
 | `src/features/tarot/components/TarotMascotCompanion.tsx` | 356 | — | 1 | `src/features/tarot/app/TarotAppShell.tsx` | `src/features/tarot/app/TarotAppShell.tsx` | — |
 | `src/features/tarot/core/academyCurriculumDB.ts` | 1130 | — | 2 | `src/features/tarot/views/AcademyResourcesLab.tsx`, `src/features/tarot/views/ReversedNineVisualSection.tsx` | `src/features/tarot/views/AcademyResourcesLab.tsx`, `src/features/tarot/views/ReversedNineVisualSection.tsx` | — |
