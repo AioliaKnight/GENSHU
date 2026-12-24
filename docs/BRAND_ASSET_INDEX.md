@@ -14,7 +14,7 @@
 | 圖紋系統 | `brand/pattern/` | 31 件 SVG | 五種無縫 pattern × 三基底、重複 sheet、紋理底圖、分隔線／章節裝飾／角框 |
 | 子品牌 | `brand/subbrand/` | 42 件 SVG | TAROT／BAZI／ZIWEI lockup（橫五色／直三色）、圖標五色、App Icon |
 | 產品應用 | `brand/application/` | 18 件 SVG + HTML | Splash、PWA 安裝卡、郵件簽名、簡報、命書內頁、證書、包裝套件 |
-| 印刷套件 | `brand/print/` | 8 件 SVG | CMYK、燙金、印章、信頭、名片、命書封面、貼紙 |
+| 印刷套件 | `brand/print/` | 11 件 SVG | CMYK、燙金、說文小篆落款印家族 4 款（2A 雙字方章漢白文 `seal-cinnabar.svg`／2B 雙字方章朱文 `seal-cinnabar-zhuwen.svg`／2C 雙字長方直排 `seal-cinnabar-vertical.svg`／古典四字 `seal-cinnabar-four.svg`）、信頭、名片、命書封面、貼紙 |
 | 網站 VI 輸出 | `public/brand/vi/` | 187 件 | 由腳本自 `brand/` 同步（不含 `print/` 與 `README.md`），勿手改 |
 | 舊相容標誌 | `public/brand/genshu-*.svg` | 14 件 SVG | `src/` 執行期已全數改指 `public/brand/vi/logo/`；舊檔僅保留供外部快取與測試向後相容，不再新增 |
 | 編採版畫與情境圖 | `public/brand/*.jpg` | 19 件 JPG | 五大命理域日夜雙版（10 件）與首頁／落地頁／書房／典藏／支援情境圖（9 件） |
@@ -28,10 +28,10 @@
 ## 產生與自動化守衛
 
 ```bash
-node scripts/generate-brand-assets.mjs           # 產生 196 件 SVG 母檔並同步 public/brand/vi/ 與舊相容檔（合計 398 件）
+node scripts/generate-brand-assets.mjs           # 產生 199 件 SVG 母檔並同步 public/brand/vi/ 與舊相容檔（合計 401 件）
 node scripts/generate-brand-assets.mjs --png-icons # 重建 public/icon-*.png 與 apple-touch-icon.png
 node scripts/generate-brand-assets.mjs --png     # 額外產出 90 件 PNG（@2x/@3x、300dpi 印刷母檔，不入庫）
-npm run brand:check                              # 檢查 398 件資產零漂移、零舊金殘留（已接入 npm run verify）
+npm run brand:check                              # 檢查 401 件資產零漂移、零舊金殘留（已接入 npm run verify）
 ```
 
 ## Binary PNG 不入庫

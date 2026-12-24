@@ -11,7 +11,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
-import { GLYPHS } from "./brand-glyphs.mjs";
+import { GLYPHS, SEAL_GLYPHS } from "./brand-glyphs.mjs";
 
 const ROOT = process.cwd();
 const ENSO = "M36.37 15.92L36.73 17.55L36.95 19.20L37.01 20.88L36.91 22.53L36.71 23.97L36.38 25.40L35.94 26.81L35.37 28.17L34.69 29.50L33.90 30.76L32.99 31.96L31.98 33.07L30.87 34.11L29.68 35.04L28.40 35.88L27.04 36.60L25.63 37.20L24.16 37.67L22.65 38.02L21.12 38.23L19.56 38.31L18.00 38.25L16.45 38.05L14.92 37.72L13.42 37.24L11.97 36.64L10.58 35.91L9.26 35.06L8.02 34.09L6.86 33.02L5.81 31.85L4.86 30.60L4.03 29.27L3.32 27.87L2.73 26.41L2.27 24.92L1.95 23.39L1.76 21.84L1.71 20.28L1.80 18.73L2.01 17.19L2.36 15.68L2.84 14.22L3.44 12.80L4.16 11.45L5.00 10.16L5.93 8.96L6.97 7.85L8.09 6.83L9.29 5.92L10.56 5.11L11.89 4.43L13.27 3.85L14.69 3.40L16.13 3.08L17.59 2.87L19.06 2.80L20.52 2.84L21.97 3.01L23.40 3.29L25.00 3.76L26.59 4.39L28.10 5.17L29.53 6.08L28.08 5.70L26.93 5.14L25.73 4.68L24.51 4.33L23.24 4.07L21.87 3.91L20.49 3.87L19.12 3.95L17.77 4.15L16.45 4.46L15.16 4.88L13.92 5.41L12.73 6.04L11.61 6.76L10.55 7.57L9.57 8.47L8.68 9.44L7.87 10.48L7.15 11.58L6.54 12.73L6.02 13.92L5.60 15.15L5.29 16.40L5.09 17.67L4.99 18.95L4.99 20.23L5.10 21.50L5.32 22.75L5.64 23.98L6.05 25.18L6.56 26.34L7.17 27.45L7.86 28.50L8.63 29.49L9.49 30.42L10.41 31.28L11.40 32.05L12.46 32.74L13.56 33.35L14.71 33.87L15.90 34.29L17.12 34.62L18.37 34.85L19.64 34.98L20.92 35.00L22.20 34.92L23.47 34.74L24.73 34.45L25.97 34.06L27.17 33.56L28.34 32.96L29.46 32.27L30.52 31.48L31.51 30.60L32.43 29.63L33.28 28.58L34.03 27.46L34.69 26.27L35.24 25.03L35.69 23.73L36.02 22.39L36.23 21.11L36.33 19.83L36.33 18.54L36.20 17.25Z";
@@ -53,21 +53,108 @@ function tileMark(cx, cy, tileSize, c, opts = {}) {
     `<rect x="${r(cx - tileSize / 2 + tileSize * 0.02)}" y="${r(cy - tileSize / 2 + tileSize * 0.02)}" width="${r(tileSize * 0.96)}" height="${r(tileSize * 0.96)}" rx="${r(rad * 0.9)}" fill="none" stroke="${c.enso}" stroke-opacity="0.22"/>` +
     mark(cx, cy, tileSize * (opts.small ? 0.78 : 0.72), c, opts);
 }
+/**
+ * Authentic carved stone seal contour (微殘破石刻方章輪廓) in 0..100 normalized space.
+ * Restrained hand-chiseled bevels & asymmetric edge notches (擊邊) without artificial dashes.
+ */
+const SEAL_STONE_OUTER =
+  "M 6.5 2.8 L 28 2.4 L 29.3 3.7 L 30.8 2.5 L 74 2.6 L 93.4 3.0 " +
+  "Q 97.1 3.3 97.3 6.8 L 97.6 38 L 96.3 39.4 L 97.5 40.9 L 97.2 93.2 " +
+  "Q 96.9 96.9 93.2 97.3 L 64 97.5 L 62.5 96.2 L 61.1 97.4 L 6.8 97.1 " +
+  "Q 3.1 96.8 2.7 93.2 L 2.5 64 L 3.8 62.6 L 2.6 61.2 L 2.8 6.8 Q 3.1 3.1 6.5 2.8 Z";
+const SEAL_STONE_VERT =
+  "M26,2 L46,2 L47.4,3.3 L48.8,2 L74,2 Q78,2 78,6 " +
+  "L78,45 L76.6,46.8 L78,48.5 L78,94 Q78,98 74,98 " +
+  "L54,98 L52.5,96.6 L51,98 L26,98 Q22,98 22,94 " +
+  "L22,60 L23.4,58.3 L22,56.6 L22,6 Q22,2 26,2 Z";
+
+/**
+ * Renders one optically centered Shuowen Jiezi (說文解字) Small Seal glyph into target box [x, y, w, h].
+ * Uses subtle density-balanced stroke inflation (繁簡調粗細) so carved white strokes stay crisp at 32px+.
+ */
+function sealGlyphCell(key, x, y, boxW, boxH, fill, extraStroke = 0) {
+  const g = SEAL_GLYPHS[key];
+  const scale = Math.min(boxW / g.w, boxH / g.h);
+  const dx = x + (boxW - g.w * scale) / 2 - g.minX * scale;
+  const dy = y + (boxH - g.h * scale) / 2 - g.minY * scale;
+  const st = extraStroke > 0 ? ` stroke="${fill}" stroke-width="${extraStroke}" stroke-linejoin="round"` : "";
+  return `<g transform="translate(${r(dx)} ${r(dy)}) scale(${r(scale)}) translate(0 ${g.dy})"><path d="${g.d}" fill="${fill}"${st}/></g>`;
+}
+
+/** 硃砂落款印 2A（主印）：說文小篆雙字方章漢白文滿白印「玄樞」（右玄左樞） */
 function seal(cx, cy, size, c) {
-  const fill = c.pivot === "#111111" || c.pivot === "#FFFFFF" ? c.pivot : "#B83A26";
+  const fill = c.pivot === "#111111" || c.pivot === "#FFFFFF" ? c.pivot : "#B23A24";
   const glyph = fill === "#FFFFFF" ? "#111111" : "#F8F5EE";
-  const sc = size * 0.34 / 1000;
-  return `<rect x="${r(cx - size / 2)}" y="${r(cy - size / 2)}" width="${size}" height="${size}" rx="${r(size * 0.07)}" fill="${fill}"/>` +
-    `<rect x="${r(cx - size / 2 + size * 0.045)}" y="${r(cy - size / 2 + size * 0.045)}" width="${r(size * 0.91)}" height="${r(size * 0.91)}" fill="none" stroke="${glyph}" stroke-opacity="0.55" stroke-width="${r(size * 0.012)}"/>` +
-    text("XUAN", cx, cy - size * 0.02, sc, glyph, "center") +
-    text("SHU", cx, cy + size * 0.38, sc, glyph, "center");
+  const s = size / 100;
+  const x0 = cx - size / 2, y0 = cy - size / 2;
+  return `<g transform="translate(${r(x0)} ${r(y0)}) scale(${r(s)})">` +
+    `<path d="${SEAL_STONE_OUTER}" fill="${fill}"/>` +
+    sealGlyphCell("SHU",  9.5,  14.0, 36.5, 72.0, glyph, 2.0) +
+    sealGlyphCell("XUAN", 54.0, 14.0, 36.5, 72.0, glyph, 3.2) +
+    `</g>`;
+}
+
+/** 硃砂落款印 2B（文人朱文）：說文小篆雙字方章朱文細邊印「玄樞」（宣紙底紅字，右玄左樞） */
+function sealZhuwen(cx, cy, size, c) {
+  const ink = c.pivot === "#111111" || c.pivot === "#FFFFFF" ? c.pivot : "#B23A24";
+  const s = size / 100;
+  const x0 = cx - size / 2, y0 = cy - size / 2;
+  return `<g transform="translate(${r(x0)} ${r(y0)}) scale(${r(s)})">` +
+    `<path d="${SEAL_STONE_OUTER}" fill="none" stroke="${ink}" stroke-width="4.2" stroke-linejoin="round"/>` +
+    sealGlyphCell("SHU",  11.5, 15.5, 34.5, 69.0, ink, 0.7) +
+    sealGlyphCell("XUAN", 54.0, 15.5, 34.5, 69.0, ink, 1.8) +
+    `</g>`;
+}
+
+/** 硃砂落款印 2C（長方腰章）：說文小篆雙字長方直排漢白文「玄樞」（上玄下樞） */
+function sealVertical(cx, cy, size, c) {
+  const fill = c.pivot === "#111111" || c.pivot === "#FFFFFF" ? c.pivot : "#B23A24";
+  const glyph = fill === "#FFFFFF" ? "#111111" : "#F8F5EE";
+  const s = size / 100;
+  const x0 = cx - size / 2, y0 = cy - size / 2;
+  return `<g transform="translate(${r(x0)} ${r(y0)}) scale(${r(s)})">` +
+    `<path d="${SEAL_STONE_VERT}" fill="${fill}"/>` +
+    sealGlyphCell("XUAN", 30.0, 10.0, 40.0, 38.0, glyph, 3.2) +
+    sealGlyphCell("SHU",  30.0, 52.0, 40.0, 38.0, glyph, 1.7) +
+    `</g>`;
+}
+
+/** 硃砂落款印（古典四字藏書印）：說文小篆四字漢白文滿白印「玄樞之印」（右起直讀） */
+function sealFour(cx, cy, size, c) {
+  const fill = c.pivot === "#111111" || c.pivot === "#FFFFFF" ? c.pivot : "#B23A24";
+  const glyph = fill === "#FFFFFF" ? "#111111" : "#F8F5EE";
+  const s = size / 100;
+  const x0 = cx - size / 2, y0 = cy - size / 2;
+  return `<g transform="translate(${r(x0)} ${r(y0)}) scale(${r(s)})">` +
+    `<path d="${SEAL_STONE_OUTER}" fill="${fill}"/>` +
+    sealGlyphCell("ZHI",  11.0, 10.5, 35.5, 37.0, glyph, 3.6) +
+    sealGlyphCell("XUAN", 53.5, 10.5, 35.5, 37.0, glyph, 3.6) +
+    sealGlyphCell("YIN",  11.0, 52.5, 35.5, 37.0, glyph, 3.6) +
+    sealGlyphCell("SHU",  53.5, 52.5, 35.5, 37.0, glyph, 1.8) +
+    `</g>`;
+}
+
+/** 圓相印記（mark-seal）：石刻方章刀意輪廓 × 內框圓相太極（方圓相生印） */
+function markSeal(cx, cy, size, c) {
+  const isMono = c.pivot === "#111111" || c.pivot === "#FFFFFF";
+  const fill = isMono ? c.pivot : "#B23A24";
+  const ink = fill === "#FFFFFF" ? "#111111" : "#F8F5EE";
+  const s = size / 100;
+  const x0 = cx - size / 2, y0 = cy - size / 2;
+  const sealC = { ...c, enso: ink, pivot: ink, cutout: fill };
+  return `<g transform="translate(${r(x0)} ${r(y0)}) scale(${r(s)})">` +
+    `<path d="${SEAL_STONE_OUTER}" fill="${fill}"/>` +
+    `<rect x="8.8" y="8.8" width="82.4" height="82.4" rx="1.6" fill="none" stroke="${ink}" stroke-opacity="0.46" stroke-width="1.5"/>` +
+    `<circle cx="50" cy="50" r="36.5" fill="none" stroke="${ink}" stroke-opacity="0.20" stroke-width="0.9"/>` +
+    `</g>` +
+    mark(cx, cy, size * 0.64, sealC);
 }
 
 /* ---------------- Logo forms ---------------- */
 const FORMS = {
   "mark-standard": (c) => svg(240, 240, "GENSHU mark", tileMark(120, 120, 208, c), c.bg),
   "mark-small": (c) => svg(240, 240, "GENSHU mark (small size)", tileMark(120, 120, 216, c, { small: true }), c.bg),
-  "mark-seal": (c) => svg(240, 240, "GENSHU seal", seal(120, 120, 208, c), c.bg),
+  "mark-seal": (c) => svg(240, 240, "GENSHU seal", markSeal(120, 120, 208, c), c.bg),
   "mark-line": (c) => svg(240, 240, "GENSHU mark (line)", mark(120, 120, 150, c, { line: true }), c.bg),
   "wordmark-en-horizontal": (c) => svg(560, 160, "GENSHU wordmark", text("GENSHU", 280, 102, 0.062, c.fg, "center") + `<rect x="230" y="122" width="100" height="2" fill="${c.accent}"/>`, c.bg),
   "wordmark-en-stacked": (c) => svg(480, 260, "GENSHU wordmark (stacked)", text("GENSHU", 240, 108, 0.058, c.fg, "center") + `<rect x="190" y="132" width="100" height="2" fill="${c.accent}"/>` + text("GENSHU_APP", 240, 178, 0.02, c.sub, "center"), c.bg),
@@ -130,7 +217,10 @@ function printAssets() {
     "print/foil-gold-lockup.svg": svg(760, 200, "GENSHU foil gold lockup",
       mark(104, 100, 132, { ...obs, enso: "#C9A227", pivot: "#C9A227", cutout: "#FFFFFF" }) +
       text("GENSHU", 208, 104, 0.052, "#C9A227") + text("ZH_TIGHT", 248 + textW("GENSHU", 0.052), 104, 0.062, "#C9A227"), null),
-    "print/seal-cinnabar.svg": svg(480, 480, "GENSHU cinnabar seal", seal(240, 240, 420, cel), null),
+    "print/seal-cinnabar.svg": svg(480, 480, "GENSHU cinnabar seal (2A square baiwen)", seal(240, 240, 420, cel), null),
+    "print/seal-cinnabar-zhuwen.svg": svg(480, 480, "GENSHU cinnabar seal (2B square zhuwen)", sealZhuwen(240, 240, 420, cel), null),
+    "print/seal-cinnabar-vertical.svg": svg(320, 480, "GENSHU cinnabar seal (2C vertical baiwen)", sealVertical(160, 240, 420, cel), null),
+    "print/seal-cinnabar-four.svg": svg(480, 480, "GENSHU cinnabar seal (4-char classic)", sealFour(240, 240, 420, cel), null),
     "print/letterhead-a4.svg": svg(794, 1123, "GENSHU letterhead A4",
       tileMark(84, 84, 88, whi) + text("GENSHU", 152, 92, 0.04, "#211E1B") + text("ZH_TIGHT", 158 + textW("GENSHU", 0.04), 92, 0.046, "#3C362F") +
       `<rect x="64" y="150" width="666" height="2" fill="#3C6E67"/><rect x="64" y="156" width="666" height="1" fill="#82602D"/>` +
