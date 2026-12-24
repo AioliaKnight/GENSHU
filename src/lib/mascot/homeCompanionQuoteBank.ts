@@ -147,8 +147,79 @@ const CLOSING: Pool = {
   ],
 };
 
+
+/** 2026-12-24 擴充：節慶、關係與日常新句，與原庫逐句去重。 */
+const EXTRA_SLOT: Record<string, Pool> = {
+  dawn: {
+    yaoni: ["天亮前先坐一下，熱水在手邊。", "醒了就慢慢起，不用跟鬧鐘打架。"],
+    xuanhu: ["清晨的腦子適合想一件小事。", "先把窗簾拉開，讓光進來。"],
+    shuhe: ["晨星退場，今日的卷軸慢慢展開。", "露水未乾，心也清清亮亮。"],
+  },
+  morning: {
+    yaoni: ["出門前摸摸口袋，鑰匙錢包都在就安心。", "早餐加顆蛋，力氣比較穩。"],
+    xuanhu: ["上午先做最清楚的那件事。", "訊息慢慢回，重要的人先回。"],
+    shuhe: ["晨光照路，步伐不用趕。", "今日宜立小志，不宜立大誓。"],
+  },
+  noon: {
+    yaoni: ["午餐配碗湯，下午比較不睏。", "飯後走五分鐘，胃會謝謝你。"],
+    xuanhu: ["中午把手機放遠，專心吃飯。", "難題下午再拆，先補力氣。"],
+    shuhe: ["日正當中，茶香正好。", "午間留白，思緒才有地方落。"],
+  },
+  afternoon: {
+    yaoni: ["下午吃點水果，甜一下再繼續。", "站起來伸懶腰，骨頭都醒了。"],
+    xuanhu: ["累的時候，決定先放涼。", "待辦刪一件，呼吸就順一點。"],
+    shuhe: ["斜陽入窗，宜整理書桌。", "風吹書頁，心事也翻篇。"],
+  },
+  evening: {
+    yaoni: ["回家先洗手換衣，把疲勞放門外。", "晚餐吃熱的，心就安定。"],
+    xuanhu: ["夜裡不急著回覆，先吃飽。", "今天的功課交給明天批改。"],
+    shuhe: ["暮色來了，歸鳥也回家。", "燈亮起來，日子有了落點。"],
+  },
+  night: {
+    yaoni: ["睡前把明天衣服放好，早晨少慌張。", "泡腳十分鐘，夢會比較穩。"],
+    xuanhu: ["心事寫在紙上，腦子就下班。", "今晚早睡，是給明天的禮物。"],
+    shuhe: ["月上中天，宜合卷安眠。", "星子守夜，你安心睡。"],
+  },
+};
+
+const EXTRA_POOLS: Record<Exclude<HomeCompanionCategory, "slot">, Pool> = {
+  relationship: {
+    yaoni: ["家人說話慢一點，聽完再回。", "伴侶累了，先遞水再談事。", "朋友久沒聯絡，傳句近況就好。", "謝謝說出口，關係就暖一點。"],
+    xuanhu: ["家人之間，先聽懂再判斷。", "伴侶的沉默，有時只是累了。", "朋友的界線，尊重比熱情重要。", "道歉具體一點，關係修得快。"],
+    shuhe: ["家和如春，話暖心安。", "伴侶如茶，慢品有味。", "故友一訊，勝過千言。", "知恩說出口，福氣自來。"],
+  },
+  life: {
+    yaoni: ["冰箱清一清，晚餐就有著落。", "把鞋放整齊，玄關就順眼。", "買把青菜，日子就有煙火。", "洗個熱水澡，疲勞沖掉一半。"],
+    xuanhu: ["東西少一點，選擇就清楚。", "錢花在體驗，記憶比較久。", "桌面清爽，腦子跟著清爽。", "睡眠先補，判斷才準。"],
+    shuhe: ["一粥一飯，皆是日子。", "掃地焚香，心也清淨。", "市集熱鬧，人間有味。", "翻兩頁閒書，心也鬆一點。"],
+  },
+  season: {
+    yaoni: ["平安夜傳訊息給想念的人，說聲平安。", "聖誕節準備小禮物，心意比價格重要。", "跨年夜吃頓好的，謝謝今年的自己。", "元旦曬曬太陽，新年慢慢開始。", "農曆新年陪長輩坐一會兒，吉祥話慢慢說。", "元宵吃湯圓，晚飯後散步看燈。", "端午粽子配熱茶，慢慢吃不急。", "七夕買朵花給自己，也很好。", "中秋切柚分茶，飯後看月亮。", "萬聖節準備糖果，玩笑要有分寸。", "感恩節謝謝陪你走過的人。", "母親節陪媽媽吃飯，聽她慢慢說。"],
+    xuanhu: ["平安夜留一盞燈，照自己也照人。", "聖誕節的溫暖，可以傳下去。", "跨年回望，辛苦與收穫都算數。", "元旦選一件想做的事，慢慢完成。", "新春吉祥話說出口，心也亮起來。", "元宵燈火亮，心願一盞盞實現。", "端午留一餐給家人，粽香最暖。", "七夕被愛很好，愛自己也很好。", "中秋同一輪月，照著想念的人。", "萬聖節扮一晚別人，明天做自己。", "感恩節把謝謝說出口。", "母親節多陪一會兒，比禮物珍貴。"],
+    shuhe: ["平安夜燈火溫柔，歲末心安。", "聖誕鈴聲輕響，溫暖入門。", "跨年星河下，謝謝舊年。", "元旦第一道光，照亮新頁。", "新春開泰，吉祥滿門。", "元宵月圓，燈火可親。", "端午艾香，仲夏安康。", "七夕星橋，心有所愛。", "中秋桂魄，人月兩圓。", "萬聖奇夜，糖果結界。", "感恩佳節，謝謝同行。", "母親節花開，陪伴最珍貴。"],
+  },
+  body: {
+    yaoni: ["肩膀放下來，先呼吸三次。", "眼睛累了，看遠一點的綠。", "胃不舒服，吃清淡一點。", "腳累了，抬高休息一下。"],
+    xuanhu: ["身體訊號，先聽再撐。", "久坐站起來，是照顧自己。", "睡眠債，今晚先還一點。", "情緒低時，先吃飽再想。"],
+    shuhe: ["閉眼歇一會兒，精神慢慢回來。", "吃飯定時，睡眠也定時。", "呼吸放慢，身體就順了。", "足底溫暖，睡意自來。"],
+  },
+  closing: {
+    yaoni: ["看完就去吃飯，我守著書房。", "答案夠了，日子等你過。", "手機先放旁邊，陪家人說話。", "明早見，早餐要吃熱的。"],
+    xuanhu: ["命盤是地圖，路要自己走。", "想通了就做，別再回頭問。", "路對了，步伐慢也算前進。", "今晚收工，明天繼續。"],
+    shuhe: ["合上命盤，歲月靜好。", "今日星訊畢，歸去生活。", "手機收起來，月亮正好看。", "晚安，夢裡也有星光。"],
+  },
+};
+
+function mergePool(base: Pool, extra: Pool): Pool {
+  return {
+    yaoni: [...base.yaoni, ...extra.yaoni],
+    xuanhu: [...base.xuanhu, ...extra.xuanhu],
+    shuhe: [...base.shuhe, ...extra.shuhe],
+  };
+}
+
 const POOLS: Record<Exclude<HomeCompanionCategory, "slot">, Pool> = {
-  relationship: RELATIONSHIP, life: LIFE, season: SEASON, body: BODY, closing: CLOSING,
+  relationship: mergePool(RELATIONSHIP, EXTRA_POOLS.relationship), life: mergePool(LIFE, EXTRA_POOLS.life), season: mergePool(SEASON, EXTRA_POOLS.season), body: mergePool(BODY, EXTRA_POOLS.body), closing: mergePool(CLOSING, EXTRA_POOLS.closing),
 };
 
 export function pickHomeCompanionQuote(opts: {
@@ -156,14 +227,14 @@ export function pickHomeCompanionQuote(opts: {
 }): string {
   const cats: HomeCompanionCategory[] = ["slot", "relationship", "life", "season", "body", "closing"];
   const cat = cats[Math.abs(opts.seed) % cats.length];
-  const pool = cat === "slot" ? (SLOT[opts.slot] ?? SLOT.morning) : POOLS[cat];
+  const pool = cat === "slot" ? mergePool(SLOT[opts.slot] ?? SLOT.morning, EXTRA_SLOT[opts.slot] ?? EXTRA_SLOT.morning) : POOLS[cat];
   const lines = pool[opts.mascotId];
   return lines[Math.abs(opts.seed * 31 + 7) % lines.length];
 }
 
 export function allHomeCompanionLines(): string[] {
   const out: string[] = [];
-  for (const pool of Object.values(SLOT)) for (const lines of Object.values(pool)) out.push(...lines);
+  for (const [slot, pool] of Object.entries(SLOT)) for (const lines of Object.values(mergePool(pool, EXTRA_SLOT[slot]))) out.push(...lines);
   for (const pool of Object.values(POOLS)) for (const lines of Object.values(pool)) out.push(...lines);
   return out;
 }

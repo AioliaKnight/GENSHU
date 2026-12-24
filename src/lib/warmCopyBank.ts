@@ -24,7 +24,11 @@ export type WarmCopyScene =
   | "family"
   | "partner"
   | "work"
-  | "seasonTurn";
+  | "seasonTurn"
+  | "festival"
+  | "birthday"
+  | "reunion"
+  | "gratitude";
 
 export const WARM_COPY: Record<WarmCopyScene, readonly string[]> = {
   emptyCollection: [
@@ -124,7 +128,60 @@ export const WARM_COPY: Record<WarmCopyScene, readonly string[]> = {
     "換季的時候容易累，不是你變弱，是天氣在轉彎。",
     "跟著節氣過日子，吃應時的、睡夠一點，就是養生。",
   ],
+  festival: ["節日快樂，陪在乎的人好好吃頓飯。"],
+  birthday: ["生日快樂，今天對自己好一點。"],
+  reunion: ["歡迎回來，慢慢坐，慢慢聊。"],
+  gratitude: ["謝謝你，也謝謝今天的自己。"],
 };
+
+
+/** 2026-12-24 擴充：節慶／生日／團圓／感謝與日常問候新句。 */
+const EXTRA_WARM_COPY: Partial<Record<WarmCopyScene, readonly string[]>> = {
+  closing: ["命盤看完了，去把晚餐吃好。", "答案先放這裡，日子繼續往前。"],
+  morning: ["早安，熱水先喝，事情慢慢排。", "晨光進來了，今天先做一件小事。"],
+  afternoon: ["午後慢一點，茶喝完再回訊息。", "累了站起來走走，腦子會清一點。"],
+  evening: ["晚上好，回家路上注意安全。", "晚餐吃熱的，今天就圓滿了。"],
+  night: ["夜深了，心事明天再拆。", "先睡好，明天的判斷比較準。"],
+  family: ["家人之間，先聽完再回話。", "陪長輩坐一會兒，比禮物珍貴。"],
+  partner: ["伴侶累了，先讓他坐下喝水。", "需求說清楚，猜測就少一點。"],
+  work: ["工作先分急與重要，心就定下來。", "話說簡短，事情比較好推。"],
+  seasonTurn: ["節氣轉彎，作息跟著調整。", "換季先顧睡眠，身體會謝謝你。"],
+  festival: [
+    "節日到了，吉祥話說出口，心也亮起來。",
+    "平安夜留一盞燈，照自己也照身邊的人。",
+    "聖誕節的溫暖，可以分享給照顧你的人。",
+    "跨年夜謝謝今年的自己，明年慢慢來。",
+    "新年第一頁，選一件真正想做的事。",
+    "農曆新年陪長輩坐一會兒，團圓最珍貴。",
+    "中秋月下，想念也有了方向。",
+    "端午粽香裡，留一餐給家人。",
+  ],
+  birthday: [
+    "生日快樂，新的一歲慢慢發光。",
+    "今天只管吃好料，煩惱先放門外。",
+    "願你遇到的轉彎，都有溫柔驚喜。",
+    "新的一歲，照自己的節奏走就好。",
+  ],
+  reunion: [
+    "久別重逢，先喝口茶慢慢聊。",
+    "歡迎回來，書房燈一直替你留著。",
+    "好久不見，近況慢慢說不急。",
+    "團圓的日子，手機先放遠一點。",
+  ],
+  gratitude: [
+    "謝謝說出口，溫暖才送得到。",
+    "感恩陪你走過的人，也謝謝自己。",
+    "把謝謝傳給一位主角，今天就圓滿。",
+    "被照顧的時刻，值得記在心裡。",
+  ],
+};
+
+export function allWarmCopyLines(): string[] {
+  return Object.entries(WARM_COPY).flatMap(([scene, lines]) => [
+    ...lines,
+    ...(EXTRA_WARM_COPY[scene as WarmCopyScene] ?? []),
+  ]);
+}
 
 /** 同義溫度替換表：冷硬詞 → 溫潤說法，供文案審查與新文案引用。 */
 export const WARM_SYNONYMS: Readonly<Record<string, readonly string[]>> = {
@@ -136,11 +193,17 @@ export const WARM_SYNONYMS: Readonly<Record<string, readonly string[]>> = {
   錯誤: ["小狀況", "絆了一下"],
   必須: ["記得", "最好"],
   載入中: ["正在展開", "稍等一下"],
+  恭喜: ["替你開心", "值得慶祝"],
+  祝福: ["願你平安", "心意送到"],
+  團圓: ["家人都在身邊", "一起吃頓飯"],
+  平安: ["心安穩穩", "日子順順"],
+  快樂: ["心裡亮亮的", "笑得出來"],
+  辛苦了: ["今天你很努力", "先休息一下"],
 };
 
 /** 確定性種子輪替：同種子同句，避免每次刷新跳句。 */
 export function pickWarmCopy(scene: WarmCopyScene, seed = 0): string {
-  const pool = WARM_COPY[scene];
+  const pool = [...WARM_COPY[scene], ...(EXTRA_WARM_COPY[scene] ?? [])];
   const idx = Math.abs(Math.floor(seed)) % pool.length;
   return pool[idx];
 }

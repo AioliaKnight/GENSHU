@@ -90,6 +90,93 @@ const toEntry = (kind: SeasonalKind) => (row: Row): SeasonalGreetingEntry => ({
   name: row[0], kind, element: row[1], quote: row[2], lifeTip: row[3],
 });
 
+
+const SPECIAL_GREETING_LINES: Record<string, readonly [string, string]> = {
+  除夕: ["除夕團圓夜，一年到頭最重要的一頓飯。守歲守的不是夜，是家人都在身邊的安心。", "陪家人吃年夜飯，給長輩說聲辛苦了。"],
+  母親節: ["母親節快樂。媽媽的愛藏在三餐與叮嚀裡，今天換我們好好表達。", "陪媽媽吃頓飯，或打通電話說聲謝謝。"],
+  感恩節: ["感恩節。謝謝今年陪你走過的人，也謝謝沒有放棄的自己。", "寫下三件今年值得感謝的事，傳給其中一位主角。"],
+  復活節: ["復活節，春天裡重生的日子。有些事放下之後，會以新的樣子回來。", "到戶外走走，看看新芽，給自己一個新的開始。"],
+};
+
+/**
+ * 每個節點的第二種說法（2026-12-24 問候字詞庫擴充）。
+ * 同一節氣／節日隔年輪替，避免每年同一句；內容仍落在具體生活，
+ * 不用恐嚇、宿命或「好運加倍」式保證語。
+ */
+const GREETING_ALTERNATES: Record<string, readonly [quote: string, lifeTip: string]> = {
+  立春: ["立春的風還帶著涼意，新的開始也一樣，不必一口氣跑完，先走穩第一步。", "把窗邊的灰擦一擦，讓晨光有地方落下。"],
+  雨水: ["雨水落下來，土才知道春天到了。你慢慢準備的事，也正在被時間滋潤。", "出門帶傘，回家喝碗熱湯，別讓濕氣留在肩上。"],
+  驚蟄: ["驚蟄一聲雷，冬眠的都醒了。心裡擱著的那件事，今天可以先探出頭。", "清晨伸展五分鐘，讓身體先醒，腦子再跟上。"],
+  春分: ["春分把白天與夜晚分得剛剛好。忙與歇，也替自己各留一半。", "把行程看一遍，刪掉一件不急的事。"],
+  清明: ["清明的天色清亮，想念也變得清楚。記得來處的人，腳步會更穩。", "整理一張舊照片，寫下照片裡的人與年份。"],
+  穀雨: ["穀雨是春天最後一場及時雨。該播的播下，剩下的交給日子慢慢長。", "替植物換盆或鬆土，也替計畫留一點空隙。"],
+  立夏: ["立夏之後，日子熱鬧起來。想做的事排進日曆，熱情才有落點。", "把冬衣收好，留一件薄外套應付冷氣房。"],
+  小滿: ["小滿是將滿未滿。知道自己走到哪裡，就不必跟別人的進度較勁。", "記下這半年完成的三件小事，給自己一個交代。"],
+  芒種: ["芒種一到，收與種撞在一起。忙不是亂，先分清哪件最要緊。", "晚餐簡單吃，早點洗澡，讓腦子停機。"],
+  夏至: ["夏至的白天最長，適合把心裡話說完，也適合傍晚慢慢散步。", "午後小睡二十分鐘，醒來再處理難題。"],
+  小暑: ["小暑漸熱，脾氣也容易跟著升溫。回訊息前，先喝口水。", "準備一壺涼茶，放在看得見的地方。"],
+  大暑: ["大暑熱到極處，反而提醒人保存力氣。能明天做的，今天不必硬撐。", "把最耗神的事排到清晨或傍晚。"],
+  立秋: ["立秋不是立刻涼快，是暑氣開始退。收尾的事，現在整理剛好。", "盤點衣櫃與桌面，各清出一小格空間。"],
+  處暑: ["處暑之後，熱意慢慢鬆手。你也可以把緊繃的肩膀放下來。", "安排一晚不看工作訊息，安心吃飯。"],
+  白露: ["白露落在草葉上，清晨開始有涼意。季節轉彎，身體先知道。", "睡前把薄被放在床邊，半夜不用找。"],
+  秋分: ["秋分晝夜再平分，收穫與放下各佔一半。謝謝努力，也放過遺憾。", "把今年的成果寫下來，不只寫還沒做到的。"],
+  寒露: ["寒露一到，露水有了涼意。把話說暖一點，家人會聽見。", "煮薑茶或熱湯，晚餐吃得溫熱。"],
+  霜降: ["霜降落在葉上，秋天走到尾聲。該結束的關係與習慣，慢慢收尾。", "把夏天的涼鞋收起，換上包腳的鞋。"],
+  立冬: ["立冬是收藏的開始。少一點奔波，多一點睡眠，力氣才存得住。", "替自己準備一條圍巾，出門護住脖子。"],
+  小雪: ["小雪未必下雪，天地先安靜。安靜的時候，答案常自己浮出來。", "今晚少滑一點手機，留時間泡腳或閱讀。"],
+  大雪: ["大雪封路的時候，慢不是落後，是順著天氣走。你也可以慢。", "檢查家中保暖用品，缺的先補齊。"],
+  冬至: ["冬至夜最長，卻也從這天起慢慢變亮。低谷之後，總有回升的一天。", "吃湯圓時，替家人多盛一碗。"],
+  小寒: ["小寒冷得實在，熱食與睡眠就是最樸素的照顧。", "出門戴帽或圍巾，別讓頭頸受涼。"],
+  大寒: ["大寒是冬天最後一關。撐過最冷的日子，春天就不是想像。", "把新年的第一件小事寫下，不必寫滿整頁。"],
+  農曆新年: ["新春開歲，吉祥話說出口，心也跟著亮起來。今年慢慢來，日子會回應。", "拜年時多陪長輩坐一會兒，少滑一點手機。"],
+  元宵節: ["元宵燈火亮起來，年才算圓滿。願望不用大，一盞一盞慢慢實現。", "晚飯後散步看燈，順便活動筋骨。"],
+  龍抬頭: ["龍抬頭，春耕開始。人抬起頭，精神先回來，事情才好推。", "整理髮型或桌面，給自己一個清爽開場。"],
+  上巳節: ["上巳水邊春光好。把煩惱留在風裡，帶一點輕鬆回家。", "去公園坐十分鐘，曬曬太陽。"],
+  端午節: ["端午粽香裡有家的味道。忙歸忙，記得留一餐給家人。", "粽子配熱茶慢慢吃，糯米別吃太急。"],
+  七夕: ["七夕看的是星，也看人心。被愛很好，能好好愛自己也很好。", "替自己買一朵花，或寫一張小卡給在乎的人。"],
+  中元節: ["中元敬祖，也提醒人珍惜眼前。心存善意，日子自然安穩。", "祭拜後把供品分享出去，不浪費也添人情。"],
+  中秋節: ["中秋月圓，烤肉香裡都是團圓。遠方的人，也在同一輪月下。", "切柚子分給家人，飯後一起看月亮。"],
+  重陽節: ["重陽登高，步伐慢一點，陪長輩把話說完。", "替父母量血壓或約健檢，關心要落實。"],
+  下元節: ["下元歲末將近，心裡的結慢慢解開，不必帶進新年。", "整理抽屜與帳目，清掉一件拖著的事。"],
+  臘八節: ["臘八粥一煮，年味就進門。日子有盼頭，人就不怕冷。", "買份熱食分享給同事或鄰居。"],
+  小年: ["小年掃塵，掃掉的是灰，留下的是準備迎新的心。", "先清玄關與廚房，家裡立刻有精神。"],
+  除夕: ["除夕守歲，守的是團圓。舊年的辛苦說聲謝謝，明天重新開始。", "年夜飯後陪長輩聊天，紅包與祝福一起送。"],
+  元旦: ["元旦第一頁，不必寫滿。選一件真正想做的事，慢慢完成。", "出門曬曬新年的第一道光。"],
+  情人節: ["情人節的花會謝，日常的陪伴不會。專心相處，比排場更動人。", "把手機放下，陪對方吃完一頓飯。"],
+  和平紀念日: ["和平不是理所當然。記得過去，也珍惜今天能安穩生活。", "安靜讀一段歷史，或陪家人散步。"],
+  兒童節: ["兒童節提醒大人，心裡那個小孩還在。好奇與笑聲，都值得保留。", "吃一份小時候喜歡的點心。"],
+  勞動節: ["勞動節謝謝每一雙認真的手，也謝謝沒有放棄的你。", "今天把工作訊息放遠一點，好好休息。"],
+  父親節: ["父親的愛常藏在接送、修理與沉默裡。今天換我們說出口。", "陪爸爸吃他喜歡的菜，聽他說說從前。"],
+  教師節: ["教師節謝謝點亮過你的人。學到的東西，會在日子裡慢慢發光。", "傳一則訊息，謝謝一位老師或前輩。"],
+  國慶日: ["國慶假期，願日子安穩、家人平安。樸素的願望最珍貴。", "和家人朋友相聚，別把假期排太滿。"],
+  白色情人節: ["白色情人節是回應的日子。心意不必貴重，記得回應就好。", "回送一句謝謝，或一份小點心。"],
+  萬聖節: ["萬聖節扮一晚別人，明天繼續做自己。玩笑有分寸，快樂更長久。", "準備糖果分享，也提醒孩子注意安全。"],
+  平安夜: ["平安夜燈火溫柔。歲末再忙，也留一晚給想念的人。", "傳訊息說聲平安，順便約一頓飯。"],
+  聖誕節: ["聖誕節的禮物不在大小，在於有人記得你。溫暖可以傳下去。", "寫張卡片，送給平常照顧你的人。"],
+  跨年夜: ["跨年夜回望今年，辛苦與收穫都算數。帶著感謝，走向明年。", "寫下今年三件好事，明早再看一次。"],
+  母親節: ["母親節的花會謝，媽媽的叮嚀一直都在。今天多陪她一會兒。", "陪媽媽散步或吃飯，聽她慢慢說。"],
+  感恩節: ["感恩節把謝謝說出口。被陪伴走過的日子，值得記住。", "傳訊息感謝一位今年幫過你的人。"],
+  復活節: ["復活節在春天，提醒人放下之後仍能重新開始。", "整理一個角落，種一盆小植物。"],
+};
+
+function withAlternate(entry: SeasonalGreetingEntry, seed: number): SeasonalGreetingEntry {
+  const alt = GREETING_ALTERNATES[entry.name];
+  if (!alt || Math.abs(seed) % 2 === 0) return entry;
+  return { ...entry, quote: alt[0], lifeTip: alt[1] };
+}
+
+/** 全部節氣／節日問候句（含第二種說法），供去重與字詞庫稽核。 */
+export function allSeasonalGreetingLines(): string[] {
+  const base = [
+    ...SOLAR_TERM_ROWS.flatMap((r) => [r[2], r[3]]),
+    ...LUNAR_FESTIVAL_ROWS.flatMap((r) => [r[4], r[5]]),
+    ...HOLIDAY_ROWS.flatMap((r) => [r[4], r[5]]),
+  ];
+  return [...new Set([...base,
+    ...Object.values(SPECIAL_GREETING_LINES).flat(),
+    ...Object.values(GREETING_ALTERNATES).flat()])];
+}
+
 export const SOLAR_TERM_GREETINGS = SOLAR_TERM_ROWS.map(toEntry("solarTerm"));
 
 export interface SeasonalGreetingResult {
@@ -102,8 +189,9 @@ export interface SeasonalGreetingResult {
   nextDays?: number;
 }
 
+let greetingVariantSeed = 0;
 function entryFromRow(kind: SeasonalKind, name: string, el: FiveElement, q: string, tip: string): SeasonalGreetingEntry {
-  return { name, kind, element: el, quote: q, lifeTip: tip };
+  return withAlternate({ name, kind, element: el, quote: q, lifeTip: tip }, greetingVariantSeed);
 }
 
 function daysBetween(a: Date, b: Date): number {
@@ -126,6 +214,7 @@ export function taipeiToday(now: Date = new Date()): Date {
 
 export function resolveSeasonalGreeting(input: Date = new Date()): SeasonalGreetingResult | null {
   const now = taipeiToday(input);
+  greetingVariantSeed = now.getFullYear();
   const y = now.getFullYear(), m = now.getMonth() + 1, d = now.getDate();
   const lunar = Solar.fromYmd(y, m, d).getLunar();
   const lunarMonth = Math.abs(lunar.getMonth());
@@ -136,9 +225,7 @@ export function resolveSeasonalGreeting(input: Date = new Date()): SeasonalGreet
   const tomorrowLunar = Solar.fromDate(new Date(y, m - 1, d + 1)).getLunar();
   if (lunarMonth === 12 && Math.abs(tomorrowLunar.getMonth()) === 1 && tomorrowLunar.getDay() === 1) {
     return {
-      entry: entryFromRow("lunarFestival", "除夕", "土",
-        "除夕團圓夜，一年到頭最重要的一頓飯。守歲守的不是夜，是家人都在身邊的安心。",
-        "陪家人吃年夜飯，給長輩說聲辛苦了。"),
+      entry: entryFromRow("lunarFestival", "除夕", "土", ...SPECIAL_GREETING_LINES["除夕"]),
       daysUntil: 0, dateLabel: label,
     };
   }
@@ -156,29 +243,23 @@ export function resolveSeasonalGreeting(input: Date = new Date()): SeasonalGreet
   }
   if (m === 5 && now.getDay() === 0 && d >= 8 && d <= 14) {
     return {
-      entry: entryFromRow("holiday", "母親節", "土",
-        "母親節快樂。媽媽的愛藏在三餐與叮嚀裡，今天換我們好好表達。",
-        "陪媽媽吃頓飯，或打通電話說聲謝謝。"),
+      entry: entryFromRow("holiday", "母親節", "土", ...SPECIAL_GREETING_LINES["母親節"]),
       daysUntil: 0, dateLabel: label,
     };
   }
   // 感恩節：十一月第四個週四
   if (m === 11 && now.getDay() === 4 && d >= 22 && d <= 28) {
-    return { entry: entryFromRow("holiday", "感恩節", "土",
-      "感恩節。謝謝今年陪你走過的人，也謝謝沒有放棄的自己。",
-      "寫下三件今年值得感謝的事，傳給其中一位主角。"), daysUntil: 0, dateLabel: label };
+    return { entry: entryFromRow("holiday", "感恩節", "土", ...SPECIAL_GREETING_LINES["感恩節"]), daysUntil: 0, dateLabel: label };
   }
   // 復活節：西方教會 computus（匿名格里曆算法）
   {
     const a=y%19,b=Math.floor(y/100),c=y%100,dv=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-dv-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,mm=Math.floor((a+11*h+22*l)/451),em=Math.floor((h+l-7*mm+114)/31),ed=((h+l-7*mm+114)%31)+1;
-    if (m===em && d===ed) return { entry: entryFromRow("holiday","復活節","木",
-      "復活節，春天裡重生的日子。有些事放下之後，會以新的樣子回來。",
-      "到戶外走走，看看新芽，給自己一個新的開始。"), daysUntil:0, dateLabel:label };
+    if (m===em && d===ed) return { entry: entryFromRow("holiday","復活節","木", ...SPECIAL_GREETING_LINES["復活節"]), daysUntil:0, dateLabel:label };
   }
   // 當天節氣
   const todayTerm = toTraditionalDaoistText(lunar.getJieQi() || "");
   const termEntry = SOLAR_TERM_GREETINGS.find((e) => e.name === todayTerm);
-  if (termEntry) return { entry: termEntry, daysUntil: 0, dateLabel: label };
+  if (termEntry) return { entry: withAlternate(termEntry, now.getFullYear()), daysUntil: 0, dateLabel: label };
 
   // 即將到來（3 天內）：下一個節氣與農曆節日取最近
   const candidates: SeasonalGreetingResult[] = [];
@@ -188,7 +269,7 @@ export function resolveSeasonalGreeting(input: Date = new Date()): SeasonalGreet
   const jieDays = daysBetween(now, jieDate);
   const jieEntry = SOLAR_TERM_GREETINGS.find((e) => e.name === toTraditionalDaoistText(nextJie.getName()));
   if (jieEntry && jieDays >= 1 && jieDays <= 3) {
-    candidates.push({ entry: jieEntry, daysUntil: jieDays, dateLabel: `${jieDate.getMonth() + 1} 月 ${jieDate.getDate()} 日` });
+    candidates.push({ entry: withAlternate(jieEntry, jieDate.getFullYear()), daysUntil: jieDays, dateLabel: `${jieDate.getMonth() + 1} 月 ${jieDate.getDate()} 日` });
   }
   for (const yearOffset of [0, 1]) {
     for (const [lm, ld, name, el, q, tip] of LUNAR_FESTIVAL_ROWS) {
@@ -213,7 +294,7 @@ export function resolveSeasonalGreeting(input: Date = new Date()): SeasonalGreet
   const prevEntry = SOLAR_TERM_GREETINGS.find((e) => e.name === toTraditionalDaoistText(prevJie.getName()));
   if (prevEntry) {
     return {
-      entry: prevEntry,
+      entry: withAlternate(prevEntry, prevDate.getFullYear()),
       daysUntil: -daysBetween(prevDate, now),
       dateLabel: label,
       nextName: jieEntry?.name,

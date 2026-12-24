@@ -2931,7 +2931,20 @@ export async function run(ctx) {
         countUnclaimedAchievementRewards,
       } = await import("../../src/lib/mascot/companionAchievements.ts");
 
-      assert.equal(Object.keys(MASCOT_HOLIDAY_BANK).length, 12, "Must define all 12 holiday occasion sets");
+      assert.equal(Object.keys(MASCOT_HOLIDAY_BANK).length, 18, "Must define all 18 holiday occasion sets");
+      const { allSeasonalGreetingLines, resolveSeasonalGreeting } = await import("../../src/lib/seasonalGreetings.ts");
+      const { allHomeCompanionLines } = await import("../../src/lib/mascot/homeCompanionQuoteBank.ts");
+      const { allWarmCopyLines } = await import("../../src/lib/warmCopyBank.ts");
+      for (const [label, lines, floor] of [["seasonal", allSeasonalGreetingLines(), 212], ["home", allHomeCompanionLines(), 420], ["warm", allWarmCopyLines(), 103]]) {
+        assert.ok(lines.length >= floor, `${label} greeting bank expanded`);
+        assert.equal(new Set(lines).size, lines.length, `${label} greeting bank has no duplicate lines`);
+      }
+      assert.notEqual(
+        resolveSeasonalGreeting(new Date("2026-12-24T04:00:00Z")).entry.quote,
+        resolveSeasonalGreeting(new Date("2027-12-24T04:00:00Z")).entry.quote,
+        "Festival greeting alternates by year",
+      );
+      assert.equal(resolveActiveMascotOccasion({ now: new Date("2026-12-24T04:00:00Z") }).title, "平安夜");
       assert.equal(Object.keys(MASCOT_SCENARIO_BANK).length, 7, "Must define all 7 life scenario sets");
 
       // Solar Birthday priority over Christmas

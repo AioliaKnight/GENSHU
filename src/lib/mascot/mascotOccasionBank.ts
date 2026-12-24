@@ -10,6 +10,7 @@
  */
 
 import { Solar } from "lunar-typescript";
+import { taipeiToday } from "../seasonalGreetings";
 import type { MascotId, MascotPoseKey } from "./genshuTrioProfile";
 
 export type MascotOccasionKind = "birthday" | "holiday" | "solar_term" | "scenario";
@@ -312,6 +313,54 @@ export const MASCOT_HOLIDAY_BANK: Record<string, HolidayDef> = {
       ],
     },
   },
+  white_valentines: {
+    id: "holiday_white_valentines", title: "白色回禮", subtitle: "回應心意 · 真誠就好", tone: "gold", pose: "blush",
+    lines: {
+      xuanhu: ["嚶嗚～白色情人節到了，上個月收到的溫暖，今天記得回送一句謝謝。", "呼嚕嚕……回禮不用貴重，真誠最動人，本狐把桂花茶酥分你一塊。"],
+      shuhe: ["啾啾！白色情人節快樂，本鶴銜來一枝早春花，替你把心意送到。", "嘎咕～記得回應在乎你的人，一句謝謝就很珍貴。"],
+      yaoni: ["汪嗚！白色情人節快樂，小猊把抱抱回送給你，謝謝你一直陪著書房。", "嗷嗚～準備一份小點心回禮吧，心意比價格重要喔。"],
+    },
+  },
+  mothers_day: {
+    id: "holiday_mothers_day", title: "母親節", subtitle: "陪伴最珍貴 · 謝謝媽媽", tone: "cinnabar", pose: "celebrate",
+    lines: {
+      xuanhu: ["嚶嗚～母親節快樂，媽媽的叮嚀一直都在，今天多陪她一會兒。", "呼嚕嚕……花會謝，陪伴不會，陪媽媽吃頓飯慢慢聊。"],
+      shuhe: ["啾啾！母親節快樂，本鶴銜來康乃馨，謝謝媽媽把日子照顧得穩穩的。", "嘎咕～打通電話說聲謝謝，媽媽會開心很久。"],
+      yaoni: ["汪嗚！母親節快樂，小猊把最大顆麻糬送給媽媽，謝謝她一直照顧大家。", "嗷嗚～陪媽媽散步吃飯，今天換我們照顧她。"],
+    },
+  },
+  fathers_day: {
+    id: "holiday_fathers_day", title: "父親節", subtitle: "沉默的愛 · 今天說出口", tone: "gold", pose: "celebrate",
+    lines: {
+      xuanhu: ["嚶嗚～父親節快樂，爸爸的愛常藏在沉默裡，今天換我們說出口。", "呼嚕嚕……陪他吃喜歡的菜，聽他說說從前。"],
+      shuhe: ["嘎咕！父親節快樂，本鶴銜來好消息，謝謝爸爸一直穩穩守著家。", "啾啾～打通電話陪爸爸聊天，時間比禮物珍貴。"],
+      yaoni: ["汪嗚！父親節快樂，小猊蹲在爸爸腳邊守門，謝謝他一直保護大家。", "嗷嗚～陪爸爸散步吃飯，今天讓他好好休息。"],
+    },
+  },
+  thanksgiving: {
+    id: "holiday_thanksgiving", title: "感恩節", subtitle: "謝謝同行 · 心意送到", tone: "gold", pose: "inspire",
+    lines: {
+      xuanhu: ["嚶嗚～感恩節到了，謝謝今年陪你走過的人，也謝謝沒有放棄的自己。", "呼嚕嚕……把謝謝傳給一位主角，今天就圓滿了。"],
+      shuhe: ["啾啾！感恩節快樂，本鶴把感謝銜去遠方，願你心裡暖暖的。", "嘎咕～寫下三件值得感謝的事，日子會更亮。"],
+      yaoni: ["汪嗚！感恩節快樂，小猊謝謝你常常回來摸摸頭，書房因此很溫暖。", "嗷嗚～準備一份小點心分享，謝謝身邊的人。"],
+    },
+  },
+  easter: {
+    id: "holiday_easter", title: "復活節", subtitle: "春天重生 · 新的開始", tone: "brand", pose: "inspire",
+    lines: {
+      xuanhu: ["嚶嗚～復活節在春天，放下之後仍能重新開始，慢慢來就好。", "呼嚕嚕……整理一個角落，種一盆小植物，心也跟著新芽。"],
+      shuhe: ["啾啾！復活節快樂，本鶴飛過新芽枝頭，替你帶來春天的消息。", "嘎咕～到戶外走走曬太陽，給自己一個新的開始。"],
+      yaoni: ["汪嗚！復活節快樂，小猊在草地上滾一圈，春天真的來了。", "嗷嗚～彩蛋藏好啦，找到的是好心情，找不到也沒關係。"],
+    },
+  },
+  christmas_eve: {
+    id: "holiday_christmas_eve", title: "平安夜", subtitle: "燈火溫柔 · 平安喜樂", tone: "cinnabar", pose: "celebrate",
+    lines: {
+      xuanhu: ["嚶嗚～平安夜燈火溫柔，歲末再忙，也留一晚給想念的人。", "呼嚕嚕……心裡留一盞燈，照自己也照身邊的人。"],
+      shuhe: ["啾啾！平安夜快樂，本鶴提著小燈飛過窗台，替你送平安。", "嘎咕～傳訊息說聲平安，順便約一頓飯。"],
+      yaoni: ["汪嗚！平安夜快樂，小猊守在暖爐旁，今晚安心睡個好覺。", "嗷嗚～熱飲捧在手裡，平安就在身邊。"],
+    },
+  },
 };
 
 const SOLAR_TERM_SEASON_MAP: Record<string, "spring" | "summer" | "autumn" | "winter"> = {
@@ -572,9 +621,16 @@ function detectHolidayKey(date: Date, lunarMonth: number, lunarDay: number, isLu
   // Solar major festivals
   if (m === 1 && d === 1) return "new_year";
   if (m === 2 && d === 14) return "valentines";
+  if (m === 3 && d === 14) return "white_valentines";
+  if (m === 5 && date.getDay() === 0 && d >= 8 && d <= 14) return "mothers_day";
+  if (m === 8 && d === 8) return "fathers_day";
+  if (m === 11 && date.getDay() === 4 && d >= 22 && d <= 28) return "thanksgiving";
+  if (m === 12 && d === 24) return "christmas_eve";
   if (m === 10 && d === 31) return "halloween";
-  if (m === 12 && (d === 24 || d === 25)) return "christmas";
+  if (m === 12 && d === 25) return "christmas";
   if (m === 12 && d === 31) return "new_years_eve";
+  { const y=date.getFullYear(),a=y%19,b=Math.floor(y/100),c=y%100,dv=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-dv-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,mm=Math.floor((a+11*h+22*l)/451),em=Math.floor((h+l-7*mm+114)/31),ed=((h+l-7*mm+114)%31)+1;
+    if (m===em && d===ed) return "easter"; }
 
   return null;
 }
@@ -594,11 +650,12 @@ export interface ResolveMascotOccasionParams {
 export function resolveActiveMascotOccasion(
   params: ResolveMascotOccasionParams = {}
 ): MascotOccasionMatch | null {
-  const now = params.now ?? new Date();
+  const inputNow = params.now ?? new Date();
+  const now = taipeiToday(inputNow);
   const y = now.getFullYear();
   const m = now.getMonth() + 1;
   const d = now.getDate();
-  const h = now.getHours();
+  const h = Number(new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Taipei", hour: "2-digit", hour12: false }).format(inputNow)) % 24;
   const dow = now.getDay();
 
   let lunarMonth = 0;
