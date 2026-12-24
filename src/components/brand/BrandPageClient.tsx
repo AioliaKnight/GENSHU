@@ -191,7 +191,7 @@ export function BrandPageClient() {
 
       <main className="flex-1">
         {/* 2. Brand Manifesto Hero — Song-Edition Archival Monograph */}
-        <section className="relative overflow-hidden border-b border-[var(--border-subtle)]/80 py-10 sm:py-14 lg:py-16">
+        <section className="relative overflow-hidden border-b border-[var(--border-subtle)]/80 py-7 sm:py-9 lg:py-10">
           <CelestialArchivalBackdrop motif="sumi" className="opacity-35" />
 
           {/* Delicate Armillary Meridian Watermark (theme-adaptive, zero visual noise) */}
@@ -324,7 +324,7 @@ export function BrandPageClient() {
         </section>
 
         {/* 3. Section 01: Brand Etymology (GENSHU · 玄 · 樞) */}
-        <section id="etymology" className="scroll-mt-20 max-w-6xl mx-auto px-4 sm:px-6 py-9 sm:py-12 space-y-8">
+        <section id="etymology" className="scroll-mt-20 max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-2 max-w-2xl">
               <div className="text-[11.5px] font-mono tracking-[0.2em] uppercase tone-brand font-bold">
@@ -390,7 +390,7 @@ export function BrandPageClient() {
 
         {/* 4. Section 02: Brand Story & Dual Mirror Pillars */}
         <div aria-hidden className="ornament-divider mx-auto flex max-w-6xl items-center gap-4 px-4 sm:px-6 py-2 opacity-70"><span className="h-px flex-1 bg-[var(--accent-gold)]/40" /><span className="block h-2 w-2 rotate-45 border border-[var(--accent-gold)]" /><span className="block h-1.5 w-1.5 rounded-full bg-[var(--accent-cinnabar)]" /><span className="block h-2 w-2 rotate-45 border border-[var(--accent-gold)]" /><span className="h-px flex-1 bg-[var(--accent-gold)]/40" /></div>
-        <section id="story" className="scroll-mt-20 border-y border-[var(--border-subtle)]/80 bg-[var(--bg-card)]/45 py-9 sm:py-12">
+        <section id="story" className="scroll-mt-20 border-y border-[var(--border-subtle)]/80 bg-[var(--bg-card)]/45 py-6 sm:py-8">
           <div className="max-w-6xl mx-auto px-4 sm:px-6">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
               <div className="lg:col-span-7 space-y-6">
@@ -448,7 +448,7 @@ export function BrandPageClient() {
             </div>
 
             {/* Founder's Study Note */}
-            <div className="mt-12 relative surface-card rounded-2xl p-6 sm:p-8 border border-[var(--border-subtle)] overflow-hidden">
+            <div className="mt-8 relative surface-card rounded-2xl p-6 sm:p-8 border border-[var(--border-subtle)] overflow-hidden">
               <span aria-hidden="true" className="pointer-events-none absolute top-0 left-0 w-4 h-4 border-t border-l border-[var(--accent-gold)]/55" />
               <span aria-hidden="true" className="pointer-events-none absolute top-0 right-0 w-4 h-4 border-t border-r border-[var(--accent-gold)]/55" />
               <span aria-hidden="true" className="pointer-events-none absolute bottom-0 left-0 w-4 h-4 border-b border-l border-[var(--accent-gold)]/55" />
@@ -485,7 +485,7 @@ export function BrandPageClient() {
             </div>
 
             {/* Three-Act Brand Chronicle */}
-            <div className="mt-14 pt-12 border-t border-[var(--border-subtle)]/85 space-y-6">
+            <div className="mt-8 pt-7 border-t border-[var(--border-subtle)]/85 space-y-6">
               <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
                 <div className="space-y-1">
                   <div className="text-[11.5px] font-mono tracking-[0.2em] uppercase tone-gold font-bold">
@@ -539,7 +539,7 @@ export function BrandPageClient() {
         </section>
 
         {/* 5. Section 03: Metaphysics Perspectives & Seven Pillars of Destiny */}
-        <section id="philosophy" className="scroll-mt-20 max-w-6xl mx-auto px-4 sm:px-6 py-9 sm:py-12 space-y-10">
+        <section id="philosophy" className="scroll-mt-20 max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-7">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-2 max-w-2xl">
               <div className="text-[11.5px] font-mono tracking-[0.2em] uppercase tone-gold font-bold">
@@ -657,7 +657,7 @@ export function BrandPageClient() {
         </section>
 
         {/* 6. Section 04: Five Brand Principles & Privacy Standards */}
-        <section id="vows" className="scroll-mt-20 border-y border-[var(--border-subtle)]/80 bg-[var(--bg-card)]/45 py-9 sm:py-12">
+        <section id="vows" className="scroll-mt-20 border-y border-[var(--border-subtle)]/80 bg-[var(--bg-card)]/45 py-6 sm:py-8">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-10">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
               <div className="space-y-2 max-w-2xl">
@@ -731,7 +731,7 @@ export function BrandPageClient() {
         </section>
 
         {/* 7. Section 05: Real-Life Scenarios & How East × West Systems Help */}
-        <section id="how-it-helps" className="scroll-mt-20 max-w-6xl mx-auto px-4 sm:px-6 py-9 sm:py-12 space-y-10">
+        <section id="how-it-helps" className="scroll-mt-20 max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-7">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-2 max-w-2xl">
               <div className="text-[11.5px] font-mono tracking-[0.2em] uppercase tone-gold font-bold">
@@ -832,8 +832,8 @@ export function BrandPageClient() {
         </section>
 
         {/* 8. Section 06: Bookroom Mascot Trio & Target Audiences */}
-        <section id="companions" className="scroll-mt-20 border-t border-[var(--border-subtle)]/80 bg-[var(--bg-card)]/45 py-9 sm:py-12">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-14">
+        <section id="companions" className="scroll-mt-20 border-t border-[var(--border-subtle)]/80 bg-[var(--bg-card)]/45 py-6 sm:py-8">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-8">
             <div className="space-y-6">
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
                 <div className="space-y-2 max-w-2xl">
@@ -925,7 +925,7 @@ export function BrandPageClient() {
             </div>
 
             {/* 9. Section 07: Visual Identity, Song-Kiln Palette & Brand Sanctuaries (#cis) */}
-            <div id="cis" className="scroll-mt-24 pt-6 border-t border-[var(--border-subtle)]/80 space-y-10">
+            <div id="cis" className="scroll-mt-24 pt-6 border-t border-[var(--border-subtle)]/80 space-y-6">
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
                 <div className="space-y-2 max-w-2xl">
                   <div className="text-[11.5px] font-mono tracking-[0.2em] uppercase tone-gold font-bold">

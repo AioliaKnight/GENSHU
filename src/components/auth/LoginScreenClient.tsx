@@ -471,7 +471,7 @@ export function LoginScreenClient() {
         {/* Single Centered Calm Login Card */}
         <main
           id="main-content"
-          className="relative z-10 flex-1 flex items-center justify-center px-4 py-8 sm:py-12"
+          className="relative z-10 flex-1 flex items-center justify-center px-4 py-5 sm:py-8"
         >
           <m.div
             initial={prefersReduced ? false : { opacity: 0, y: 10 }}

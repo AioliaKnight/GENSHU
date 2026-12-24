@@ -114,7 +114,7 @@ export default async function WikiArticlePage({
         <span className="truncate text-[var(--text-main)]">{article.name}</span>
       </nav>
 
-      <article className="mx-auto w-full max-w-3xl px-5 pb-24 pt-10 sm:px-8">
+      <article className="mx-auto w-full max-w-3xl px-5 pb-14 pt-5 sm:px-8">
         <p className="text-[13px] tracking-[0.18em] text-[var(--accent-brand)]">
           {article.eyebrow}
         </p>
@@ -141,7 +141,7 @@ export default async function WikiArticlePage({
           </blockquote>
         ) : null}
 
-        <section aria-label="特徵" className="mt-12">
+        <section aria-label="特徵" className="mt-8">
           <h2 className="font-serif-editorial text-[21px] font-medium tracking-wide">
             特徵
           </h2>
@@ -159,7 +159,7 @@ export default async function WikiArticlePage({
           </div>
         </section>
 
-        <section aria-label="生活對照" className="mt-12">
+        <section aria-label="生活對照" className="mt-8">
           <h2 className="font-serif-editorial text-[21px] font-medium tracking-wide">
             放回生活裡看
           </h2>
@@ -173,7 +173,7 @@ export default async function WikiArticlePage({
           ))}
         </section>
 
-        <section aria-label="不同流派怎麼看" className="mt-12">
+        <section aria-label="不同流派怎麼看" className="mt-8">
           <h2 className="font-serif-editorial text-[21px] font-medium tracking-wide">
             不同流派怎麼看
           </h2>
@@ -197,7 +197,7 @@ export default async function WikiArticlePage({
           </dl>
         </section>
 
-        <section aria-label="常見問題" className="mt-12">
+        <section aria-label="常見問題" className="mt-8">
           <h2 className="font-serif-editorial text-[21px] font-medium tracking-wide">
             常見問題
           </h2>
@@ -215,7 +215,7 @@ export default async function WikiArticlePage({
           </div>
         </section>
 
-        <nav aria-label="延伸閱讀" className="mt-12">
+        <nav aria-label="延伸閱讀" className="mt-8">
           <h2 className="font-serif-editorial text-[21px] font-medium tracking-wide">
             延伸閱讀
           </h2>

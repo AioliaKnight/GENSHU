@@ -105,7 +105,7 @@ export function LegalPageShell({
         }
       />
 
-      <main id="main-content" className="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-8">
+      <main id="main-content" className="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
         {/* Print-only CIS v7.2 Official White-Ground Letterhead */}
         <div className="hidden print:flex items-center justify-between pb-4 border-b border-black/20">
           <BrandLockup size="md" variant="white" />

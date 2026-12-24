@@ -59,7 +59,7 @@ export default function ResearchPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <article className="mx-auto w-full max-w-3xl px-5 pb-24 pt-10 sm:px-8">
+      <article className="mx-auto w-full max-w-3xl px-5 pb-14 pt-6 sm:px-8">
         <p className="text-[13px] tracking-[0.18em] text-[var(--accent-brand)]">
           原創研究與方法 · 2026-12-23 發布
         </p>
@@ -71,7 +71,7 @@ export default function ResearchPage() {
         </p>
 
         {SECTIONS.map((section) => (
-          <section key={section.heading} aria-label={section.heading} className="mt-12">
+          <section key={section.heading} aria-label={section.heading} className="mt-8">
             <h2 className="font-serif-editorial text-[21px] font-medium tracking-wide">
               {section.heading}
             </h2>
@@ -86,7 +86,7 @@ export default function ResearchPage() {
           </section>
         ))}
 
-        <nav aria-label="延伸閱讀" className="mt-12">
+        <nav aria-label="延伸閱讀" className="mt-8">
           <h2 className="font-serif-editorial text-[21px] font-medium tracking-wide">
             親自試試
           </h2>

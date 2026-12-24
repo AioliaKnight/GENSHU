@@ -389,7 +389,7 @@ export function LandingPageClient() {
           {/* Subtle Sumi-e Ink Wash Backdrop matching Studio Pages */}
           <CelestialArchivalBackdrop motif="sumi" className="opacity-35" />
 
-          <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-12 sm:pt-12 sm:pb-16 lg:pt-14 lg:pb-18">
+          <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-8 sm:pt-8 sm:pb-10 lg:pt-10 lg:pb-11">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
               {/* Left 7 Cols: Editorial Typography & Metrics */}
               <div className="lg:col-span-7 space-y-6 order-1">
@@ -546,7 +546,7 @@ export function LandingPageClient() {
         {/* 4. Section 01: Guided Scenarios & 3-Step Reading Ritual */}
         <section
           id="guide"
-          className="scroll-mt-20 max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-10"
+          className="scroll-mt-20 max-w-6xl mx-auto px-4 sm:px-6 py-7 sm:py-9 space-y-7"
         >
           <div className="space-y-8">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
@@ -639,7 +639,7 @@ export function LandingPageClient() {
         {/* 5. Section 02: Compact Brand Philosophy Bridge (Full Brand Book lives at /brand) */}
         <section
           id="brand-story"
-          className="scroll-mt-20 border-y border-[var(--border-subtle)]/80 bg-[var(--bg-card)]/45 py-9 sm:py-12"
+          className="scroll-mt-20 border-y border-[var(--border-subtle)]/80 bg-[var(--bg-card)]/45 py-7 sm:py-8"
         >
           <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-6">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
@@ -704,7 +704,7 @@ export function LandingPageClient() {
         {/* 6. Section 03: Flagship Trio & 6-Layer × 20-Module Interactive Atlas */}
         <section
           id="modules"
-          className="scroll-mt-20 max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-8"
+          className="scroll-mt-20 max-w-6xl mx-auto px-4 sm:px-6 py-7 sm:py-9 space-y-6"
         >
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-2 max-w-2xl">
@@ -817,7 +817,7 @@ export function LandingPageClient() {
         {/* 7. Section 04: Transparent Pricing Plans */}
         <section
           id="pricing"
-          className="scroll-mt-20 border-t border-[var(--border-subtle)]/80 bg-[var(--bg-card)]/40 py-10 sm:py-14"
+          className="scroll-mt-20 border-t border-[var(--border-subtle)]/80 bg-[var(--bg-card)]/40 py-7 sm:py-9"
         >
           <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-10">
             <div className="space-y-2 max-w-2xl">
@@ -926,7 +926,7 @@ export function LandingPageClient() {
         </section>
 
         {/* 8. Section 05: Compact FAQ Accordion & Closing Gallery CTA */}
-        <section id="faq" className="scroll-mt-20 border-t border-[var(--border-subtle)]/80 py-10 sm:py-14">
+        <section id="faq" className="scroll-mt-20 border-t border-[var(--border-subtle)]/80 py-7 sm:py-9">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-8">
             <div className="space-y-2">
               <div className="text-[11.5px] font-mono tracking-[0.2em] uppercase tone-brand font-bold">
