@@ -79,6 +79,9 @@ const HOLIDAY_ROWS: Array<[number, number, string, FiveElement, string, string]>
   [8, 8, "父親節", "土", "父親節快樂。爸爸的愛常常不說出口，藏在每一次默默的付出裡。", "陪爸爸吃頓飯，或打通電話。"],
   [9, 28, "教師節", "金", "教師節快樂。謝謝那些曾經點亮你的人，也謝謝願意學習的自己。", "傳訊息感謝一位老師或前輩。"],
   [10, 10, "國慶日", "火", "國慶日快樂。安居樂業，是最樸素也最珍貴的願望。", "和家人朋友相聚，享受假期。"],
+  [3, 14, "白色情人節", "金", "白色情人節。回應一份心意，不必貴重，真誠就好。", "把上個月收到的溫暖，今天回送一句謝謝。"],
+  [10, 31, "萬聖節", "金", "萬聖節快樂。扮成別人的樣子玩一晚，明天繼續好好做自己。", "準備一點糖果，分享給鄰居與同事。"],
+  [12, 24, "平安夜", "火", "平安夜。歲末最冷的時候，心裡留一盞燈，照自己也照身邊的人。", "傳訊息給想念的人，說聲平安。"],
   [12, 25, "聖誕節", "火", "聖誕快樂。歲末的燈火提醒我們，溫暖是可以分享的。", "準備一份小禮物，送給在乎的人。"],
   [12, 31, "跨年夜", "水", "跨年夜，告別舊年。謝謝今年努力的自己，明年繼續好好生活。", "回顧今年三件好事，帶著感謝迎新年。"],
 ];
@@ -158,6 +161,19 @@ export function resolveSeasonalGreeting(input: Date = new Date()): SeasonalGreet
         "陪媽媽吃頓飯，或打通電話說聲謝謝。"),
       daysUntil: 0, dateLabel: label,
     };
+  }
+  // 感恩節：十一月第四個週四
+  if (m === 11 && now.getDay() === 4 && d >= 22 && d <= 28) {
+    return { entry: entryFromRow("holiday", "感恩節", "土",
+      "感恩節。謝謝今年陪你走過的人，也謝謝沒有放棄的自己。",
+      "寫下三件今年值得感謝的事，傳給其中一位主角。"), daysUntil: 0, dateLabel: label };
+  }
+  // 復活節：西方教會 computus（匿名格里曆算法）
+  {
+    const a=y%19,b=Math.floor(y/100),c=y%100,dv=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-dv-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,mm=Math.floor((a+11*h+22*l)/451),em=Math.floor((h+l-7*mm+114)/31),ed=((h+l-7*mm+114)%31)+1;
+    if (m===em && d===ed) return { entry: entryFromRow("holiday","復活節","木",
+      "復活節，春天裡重生的日子。有些事放下之後，會以新的樣子回來。",
+      "到戶外走走，看看新芽，給自己一個新的開始。"), daysUntil:0, dateLabel:label };
   }
   // 當天節氣
   const todayTerm = toTraditionalDaoistText(lunar.getJieQi() || "");

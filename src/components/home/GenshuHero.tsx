@@ -19,6 +19,7 @@ export interface HeroVariant {
   layout: "top" | "left" | "bottom";
   tone: "light" | "dark";
   term?: string;
+  festival?: string;
   season?: "春" | "夏" | "秋" | "冬";
   label: string;
   gallery?: boolean;
@@ -57,6 +58,10 @@ export const HERO_VARIANTS: HeroVariant[] = [
   { id: "y", src: "/hero/genshu-hero-y.svg", mood: "yin", layout: "top", tone: "dark", label: "藝廊・西方獨角獸", gallery: true },
   { id: "z", src: "/hero/genshu-hero-z.svg", mood: "yang", layout: "top", tone: "light", label: "玄小狐人形進化" },
   { id: "aa", src: "/hero/genshu-hero-aa.svg", mood: "yang", layout: "top", tone: "light", label: "藝廊・鳳凰與樞小鶴", gallery: true },
+  { id: "christmas", src: "/hero/genshu-hero-christmas.svg", mood: "both", layout: "top", tone: "light", season: "冬", festival: "聖誕節", label: "聖誕三獸" },
+  { id: "valentine", src: "/hero/genshu-hero-valentine.svg", mood: "yang", layout: "top", tone: "light", season: "春", festival: "情人節", label: "情人節人形進化" },
+  { id: "halloween", src: "/hero/genshu-hero-halloween.svg", mood: "yin", layout: "top", tone: "dark", season: "秋", festival: "萬聖節", label: "萬聖三獸" },
+  { id: "easter", src: "/hero/genshu-hero-easter.svg", mood: "yang", layout: "top", tone: "light", season: "春", festival: "復活節", label: "復活節人形進化" },
 ];
 
 /** 節氣暖句：節氣資訊在首頁只出現這一處，具體生活感，不報幕不倒數訓話。 */
@@ -85,12 +90,23 @@ const TERM_LINES: Record<string, string> = {
   冬至: "最長的夜過後，天會一天天亮起來。",
   小寒: "天還冷著，湯先燉上，慢慢等春天。",
   大寒: "冷到極致就是回暖，春天在門口了。",
+  平安夜: "心裡留一盞燈，照自己也照身邊的人。",
+  聖誕節: "歲末燈火，溫暖是可以分享的。",
+  情人節: "陪伴比禮物重要，專心相處一段時間。",
+  白色情人節: "把收到的溫暖，今天回送一句謝謝。",
+  萬聖節: "玩一晚別人的樣子，明天好好做自己。",
+  感恩節: "謝謝陪你走過的人，也謝謝自己。",
+  復活節: "春天重生，給自己一個新的開始。",
 };
 
 function pickVariant(): HeroVariant {
   const ink = document.documentElement.classList.contains("theme-ink");
   const term = currentSolarTerm();
   const last = sessionStorage.getItem("genshu-hero-last");
+  const greet = resolveSeasonalGreeting(new Date());
+  const festName = greet && greet.daysUntil === 0 ? (greet.entry.name === "平安夜" ? "聖誕節" : greet.entry.name) : null;
+  const fest = festName ? HERO_VARIANTS.filter((v) => v.festival === festName) : [];
+  if (fest.length) { const v = fest[0]; sessionStorage.setItem("genshu-hero-last", v.id); return v; }
   const seasonal = HERO_VARIANTS.filter((v) => v.term && v.term === term?.name);
   // 當令節氣優先：六成機會直接用當令變體
   if (seasonal.length && Math.random() < 0.6) {
