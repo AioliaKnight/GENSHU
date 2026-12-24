@@ -6,6 +6,18 @@
 > 本版修訂原則：先對照 `globals.css`／`layout.tsx` 實作再寫規範；文件不得宣稱
 > 不存在的 token、class 或未達到的對比值。未落地項目一律標「待落地」。
 
+## 品牌治理文件總覽
+
+| 文件 | 職責範圍 | 檔案位置 |
+| :--- | :--- | :--- |
+| 品牌識別手冊（本檔） | 色彩、字體、版面、元件、動效、對比與自動守衛 | [`BRAND_CIS.md`](./BRAND_CIS.md) |
+| 品牌故事與定位 | 品牌起源、核心哲學與東西方融合視角 | [`docs/BRAND_STORY.md`](./docs/BRAND_STORY.md) |
+| 品牌語調與文案規範 | 雙軌語調（主編／白話）、禁用句型與零 Emoji 紀律 | [`docs/BRAND_VOICE_AND_TONE.md`](./docs/BRAND_VOICE_AND_TONE.md) |
+| 品牌資產索引 | 全站 710+ 件 VI、靈獸、Hero、塔羅與編採資產盤點 | [`docs/BRAND_ASSET_INDEX.md`](./docs/BRAND_ASSET_INDEX.md) |
+| VI 母檔規範與授權 | 196 件向量母檔命名、安全淨空、最小尺寸與 OFL 授權 | [`brand/README.md`](./brand/README.md) |
+| 三靈獸陪伴與儀式系統 | 玄小狐、樞小鶴、窯小猊角色設定與每日互動節奏 | [`docs/MASCOT_COMPANION_AND_RITUAL_SYSTEM.md`](./docs/MASCOT_COMPANION_AND_RITUAL_SYSTEM.md) |
+| 首頁 Hero 語意清單 | 54 件 `public/hero/` 節氣、節慶、場景與藝廊資產對照 | [`docs/HERO_ASSET_MANIFEST.md`](./docs/HERO_ASSET_MANIFEST.md) |
+
 ## 0. 定位
 
 GENSHU 是命理、心理、AI、生活四柱的安靜明鏡：不同流派並列、標明依據、

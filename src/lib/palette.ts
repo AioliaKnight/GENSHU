@@ -456,7 +456,7 @@ export const LOGO_COLORWAY_SPECS: Record<LogoColorwayId, LogoColorwaySpec> = {
     yinEnso: "#dfc79a",
     yinPivot: "#dc6046",
     hairlineHex: "#3c6e67",
-    svgAsset: "/brand/genshu-mark-celadon.svg",
+    svgAsset: "/brand/vi/logo/mark/genshu-mark-standard-celadon.svg",
   },
   obsidian: {
     id: "obsidian",
@@ -470,7 +470,7 @@ export const LOGO_COLORWAY_SPECS: Record<LogoColorwayId, LogoColorwaySpec> = {
     yinEnso: "#dfc79a",
     yinPivot: "#dc6046",
     hairlineHex: "#dfc79a",
-    svgAsset: "/brand/genshu-mark-gold.svg",
+    svgAsset: "/brand/vi/logo/mark/genshu-mark-standard-obsidian.svg",
   },
 };
 
@@ -536,9 +536,9 @@ export const TRI_GROUND_VI_SPECS: Record<TriGroundId, TriGroundVISpec> = {
       { hex: "#DC6046", label: "硃砂樞點" },
     ],
     assets: {
-      mark: "/brand/genshu-mark-celadon.svg",
-      horizontal: "/brand/genshu-lockup-celadon.svg",
-      stacked: "/brand/genshu-lockup-stacked-celadon.svg",
+      mark: "/brand/vi/logo/mark/genshu-mark-standard-celadon.svg",
+      horizontal: "/brand/vi/logo/lockup/genshu-lockup-horizontal-celadon.svg",
+      stacked: "/brand/vi/logo/lockup/genshu-lockup-stacked-celadon.svg",
     },
   },
   white: {
@@ -568,9 +568,9 @@ export const TRI_GROUND_VI_SPECS: Record<TriGroundId, TriGroundVISpec> = {
       { hex: "#DC6046", label: "硃砂樞點" },
     ],
     assets: {
-      mark: "/brand/genshu-mark-white.svg",
-      horizontal: "/brand/genshu-lockup-white.svg",
-      stacked: "/brand/genshu-lockup-stacked-white.svg",
+      mark: "/brand/vi/logo/mark/genshu-mark-standard-white.svg",
+      horizontal: "/brand/vi/logo/lockup/genshu-lockup-horizontal-white.svg",
+      stacked: "/brand/vi/logo/lockup/genshu-lockup-stacked-white.svg",
     },
   },
   obsidian: {
@@ -600,9 +600,9 @@ export const TRI_GROUND_VI_SPECS: Record<TriGroundId, TriGroundVISpec> = {
       { hex: "#DC6046", label: "硃砂樞點" },
     ],
     assets: {
-      mark: "/brand/genshu-mark-gold.svg",
-      horizontal: "/brand/genshu-lockup-gold.svg",
-      stacked: "/brand/genshu-lockup-stacked-gold.svg",
+      mark: "/brand/vi/logo/mark/genshu-mark-standard-obsidian.svg",
+      horizontal: "/brand/vi/logo/lockup/genshu-lockup-horizontal-obsidian.svg",
+      stacked: "/brand/vi/logo/lockup/genshu-lockup-stacked-obsidian.svg",
     },
   },
 };
