@@ -251,7 +251,7 @@ export function PwaNotificationCenterModal({
     {
       key: "almanac",
       icon: Calendar,
-      title: "節氣印記到了",
+      title: "節氣與節慶印記到了",
       desc: "樞小鶴報時辰，節氣那天提醒你蓋印，缺席不取消資格",
       tone: "tone-brand",
       badge: "晨報",
@@ -316,7 +316,7 @@ export function PwaNotificationCenterModal({
             <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
               {isActive
                 ? `晨報 ${settings.morningTime || "08:00"}・晚間覺察 ${settings.reminderTime}`
-                : "三種就好：晨間今日一句、節氣印記、記分核對。時間你選，隨時全部關閉。"}
+                : "三種就好：晨間今日一句、節氣與東西節慶印記、記分核對。時間你選，隨時全部關閉。"}
             </p>
           </div>
         </div>

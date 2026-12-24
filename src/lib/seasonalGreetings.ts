@@ -324,6 +324,22 @@ export function resolveSeasonalGreeting(input: Date = new Date()): SeasonalGreet
       } catch { /* 閏月等邊界略過 */ }
     }
   }
+  // 西方節慶假期同列即將到來（不只東方節氣與農曆節日）
+  for (const wy of [y, y + 1]) {
+    const mothers = new Date(wy, 4, 1); mothers.setDate(1 + ((7 - mothers.getDay()) % 7) + 7);
+    const thanks = new Date(wy, 10, 1); thanks.setDate(1 + ((4 - thanks.getDay() + 7) % 7) + 21);
+    const westDates: Array<[string, Date, FiveElement, string, string]> = [
+      ...HOLIDAY_ROWS.filter((r) => ["元旦","情人節","白色情人節","萬聖節","平安夜","聖誕節","跨年夜"].includes(r[2]))
+        .map((r) => [r[2], new Date(wy, r[0] - 1, r[1]), r[3], r[4], r[5]] as [string, Date, FiveElement, string, string]),
+      ["母親節", mothers, "土", ...SPECIAL_GREETING_LINES["母親節"]],
+      ["感恩節", thanks, "土", ...SPECIAL_GREETING_LINES["感恩節"]],
+      ["復活節", easterDate(wy), "木", ...SPECIAL_GREETING_LINES["復活節"]],
+    ];
+    for (const [name, date, el, q, tip] of westDates) {
+      const diff = daysBetween(now, date);
+      if (diff >= 1 && diff <= 3) candidates.push({ entry: entryFromRow("holiday", name, el, q, tip), daysUntil: diff, dateLabel: `${date.getMonth() + 1} 月 ${date.getDate()} 日` });
+    }
+  }
   candidates.sort((a, b) => a.daysUntil - b.daysUntil);
   if (candidates[0]) return candidates[0];
 
@@ -409,5 +425,51 @@ export function solarTermInterval(input: Date = new Date()): SolarTermInterval |
     next,
     nextDays: next ? daysBetween(now, nextDate) : null,
     label: daysSince === 0 ? current.name : `${current.name}後第 ${daysSince} 天`,
+  };
+}
+
+/** 西方節慶／假期（與東方節氣、農曆節慶並列，不互相覆蓋）。 */
+const WESTERN_HOLIDAY_NAMES = ["元旦","情人節","白色情人節","母親節","復活節","萬聖節","感恩節","平安夜","聖誕節","跨年夜"] as const;
+
+export interface CalendarParallelItem { name: string; daysUntil: number; label: string }
+export interface EastWestCalendar {
+  term: SolarTermInterval | null;
+  east: CalendarParallelItem | null;
+  west: CalendarParallelItem | null;
+}
+
+function parallelLabel(name: string, daysUntil: number): string {
+  return daysUntil === 0 ? `今天是${name}` : daysUntil === 1 ? `明天是${name}` : `${name}還有 ${daysUntil} 天`;
+}
+function nearest(items: Array<{name:string;date:Date}>, now: Date): CalendarParallelItem | null {
+  const upcoming = items.map(i=>({name:i.name,daysUntil:daysBetween(now,i.date)})).filter(i=>i.daysUntil>=0).sort((a,b)=>a.daysUntil-b.daysUntil)[0];
+  return upcoming ? { ...upcoming, label: parallelLabel(upcoming.name, upcoming.daysUntil) } : null;
+}
+function westernDates(year:number): Array<{name:string;date:Date}> {
+  const fixed = HOLIDAY_ROWS.filter(r=>(WESTERN_HOLIDAY_NAMES as readonly string[]).includes(r[2])).map(r=>({name:r[2],date:new Date(year,r[0]-1,r[1])}));
+  const mothers = new Date(year,4,1); mothers.setDate(1+((7-mothers.getDay())%7)+7);
+  const thanks = new Date(year,10,1); thanks.setDate(1+((4-thanks.getDay()+7)%7)+21);
+  return [...fixed,{name:"母親節",date:mothers},{name:"感恩節",date:thanks},{name:"復活節",date:easterDate(year)}];
+}
+function easternDates(year:number): Array<{name:string;date:Date}> {
+  const out: Array<{name:string;date:Date}> = [];
+  for (const ly of [year-1,year,year+1]) {
+    for (const [lm,ld,name] of LUNAR_FESTIVAL_ROWS) {
+      try { const s=Lunar.fromYmd(ly,lm,ld).getSolar(); out.push({name,date:new Date(s.getYear(),s.getMonth()-1,s.getDay())}); } catch {}
+    }
+    try { const s=Lunar.fromYmd(ly,1,1).getSolar(); const eve=new Date(s.getYear(),s.getMonth()-1,s.getDay()-1); out.push({name:"除夕",date:eve}); } catch {}
+  }
+  return out;
+}
+/**
+ * 東西並列曆：東方節氣區間、最近東方節慶、最近西方節慶假期三線並行。
+ * 任一線到來都不覆蓋其他線（平安夜仍看得到冬至後第幾天與下個東方節慶）。
+ */
+export function eastWestCalendar(input: Date = new Date()): EastWestCalendar {
+  const now = taipeiToday(input); const y = now.getFullYear();
+  return {
+    term: solarTermInterval(input),
+    east: nearest(easternDates(y), now),
+    west: nearest([...westernDates(y),...westernDates(y+1)], now),
   };
 }

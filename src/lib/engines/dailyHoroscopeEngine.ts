@@ -411,7 +411,7 @@ export function buildDailyNotificationCopy(
     const yiTop = briefing.yiList.slice(0, 3).join("、");
     return {
       title: `GENSHU・樞小鶴報時辰`,
-      body: `${briefing.lunarDateLabel}，宜${yiTop}。節氣印記到了會提醒你，缺席也不取消資格。`,
+      body: `${briefing.lunarDateLabel}，宜${yiTop}。節氣與節慶印記到了會提醒你，缺席也不取消資格。`,
       url: "/timing",
       tag: `genshu-daily-almanac-${briefing.dateKey}`,
     };
