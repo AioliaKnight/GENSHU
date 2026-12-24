@@ -30,6 +30,7 @@ import { calculateLiveQimenBoard } from "./qimenLiveEngine";
 import { calculateBirthRune } from "./runesEngine";
 import { calculateNatalTarot } from "./tarotEngine";
 import { calculateZiWei } from "./ziweiEngine";
+import { computeTrueSolarTime } from "./trueSolarTime";
 
 export { resolveSolarBirthInput } from "./birthInputResolver";
 export { buildCrossVerification } from "./crossVerificationEngine";
@@ -109,8 +110,16 @@ export function runUnifiedAnalysis(input: BirthInput): UnifiedAnalysisResponse {
     time: resolved.unknownTime ? "12:00" : resolved.time,
     targetYear,
   };
-  const bazi = calculateBazi(normalizedInput);
-  const ziwei = calculateZiWei(normalizedInput);
+  const trueSolar = computeTrueSolarTime(
+    normalizedInput.date,
+    normalizedInput.time,
+    normalizedInput.longitude ?? 120.0,
+    normalizedInput.timezoneOffset ?? 8,
+    normalizedInput.latitude,
+    normalizedInput.timeConvention ?? "true_solar"
+  );
+  const bazi = calculateBazi(normalizedInput, trueSolar);
+  const ziwei = calculateZiWei(normalizedInput, trueSolar);
   const natalChart = calculateNatalChart(normalizedInput);
   const humanDesign = calculateHumanDesign(normalizedInput);
   const nameology = analyzeNameology(
@@ -129,7 +138,7 @@ export function runUnifiedAnalysis(input: BirthInput): UnifiedAnalysisResponse {
   const latinCandidate = /[A-Za-z]{2,}/.test(normalizedInput.formerName || "") ? normalizedInput.formerName : normalizedInput.name;
   const numerology = calculateNumerology(normalizedInput.date, targetYear, latinCandidate);
   const annualProfection = calculateAnnualProfection(birthY, targetYear, natalChart.ascendantSign, natalChart, birthM, birthD);
-  const vedicNakshatra = calculateVedicNakshatra(natalChart, birthY, targetYear);
+  const vedicNakshatra = calculateVedicNakshatra(natalChart, birthY, targetYear, birthM, birthD);
   const birthRune = calculateBirthRune(normalizedInput.date);
   const crossVerification = buildCrossVerification(
     bazi,

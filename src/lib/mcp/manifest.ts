@@ -77,6 +77,12 @@ export const MCP_TOOLS_MANIFEST: McpToolDefinition[] = [
           default: "true_solar",
           description: "Birth time convention (BaziQA v2.3.0): true_solar (default), stated (historical DST-adjusted standard time), or clock (raw civil time)",
         },
+        siHuaSchool: {
+          type: "string",
+          enum: ["zhongzhou", "quanshu"],
+          default: "zhongzhou",
+          description: "Optional ZiWei natal SiHua school. Default zhongzhou (壬梁紫左武); quanshu uses 壬梁紫府武.",
+        },
         detailLevel: {
           type: "string",
           enum: ["thin", "focused", "full"],
@@ -319,6 +325,7 @@ function normalizeBirthInput(raw: Record<string, unknown>): BirthInput {
       raw.timeConvention === "stated" || raw.timeConvention === "clock"
         ? (raw.timeConvention as BirthTimeConvention)
         : "true_solar",
+    siHuaSchool: raw.siHuaSchool === "quanshu" ? "quanshu" : raw.siHuaSchool === "zhongzhou" ? "zhongzhou" : undefined,
   };
 }
 
@@ -581,6 +588,8 @@ export function executeMcpTool(name: string, args: Record<string, unknown> = {})
                   eastWestStatus: d.eastWestStatus,
                   consensusVerdict: d.consensusVerdict,
                 })),
+                provenance: result.crossVerification.provenance,
+                confidenceCalibration: result.crossVerification.confidenceCalibration,
               },
             }),
         masterSynthesis: {

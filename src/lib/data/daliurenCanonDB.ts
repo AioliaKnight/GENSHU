@@ -1,12 +1,10 @@
 import type { ElementName } from "../types";
 
 /**
- * MingLi Studio Classical Canon DB & Live Mini-Oracle — 《大六壬指南》×《壬歸》
+ * MingLi Studio Classical Canon DB — 《大六壬指南》×《壬歸》
  * 1. Complete 12 Celestial Generals (十二天將：貴人～天后) Classical Canon
  * 2. Complete 9 Classical Methods (九宗門課體：賊克～返吟) Classical Canon
- * 3. Deterministic Live DaLiuRen Oracle (`castDaLiuRenOracle`) computing Month General (月將),
- *    Hour Branch (占時), Heaven-Earth Plate rotation, Three Transmissions (初傳／中傳／末傳),
- *    and Celestial General Verdict!
+ * 3. Shared result types for the classical engine in `src/lib/engines/daliurenEngine.ts`
  * 4. Plan B 就地加深：《六壬大全》入手法／神將釋原典條目，以及《畢法賦》斷課心法。
  * 原典底本：明・郭載騋校《六壬大全》四庫本；《畢法賦》宋・凌福之，見該書卷九、卷十。
  */
@@ -56,22 +54,6 @@ export const DALIUREN_9_METHODS_DB: DaLiuRenMethodCanon[] = [
   { id: "dlr-fanyin", name: "返吟課（無依／井欄）", classicalRule: "月將與占時對沖，天地盤對翻，主反覆變動、去而復返。", modernMeaning: "事情容易來回翻案、改期或重談，保持方案高度彈性即可反敗為勝。" },
 ];
 
-const BRANCHES_12 = ["子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"];
-const MONTH_GENERALS = [
-  { branch: "亥", name: "登明將（亥）", window: "雨水～春分" },
-  { branch: "戌", name: "河魁將（戌）", window: "春分～穀雨" },
-  { branch: "酉", name: "從魁將（酉）", window: "穀雨～小滿" },
-  { branch: "申", name: "傳送將（申）", window: "小滿～夏至" },
-  { branch: "未", name: "小吉將（未）", window: "夏至～大暑" },
-  { branch: "午", name: "勝光將（午）", window: "大暑～處暑" },
-  { branch: "巳", name: "太乙將（巳）", window: "處暑～秋分" },
-  { branch: "辰", name: "天罡將（辰）", window: "秋分～霜降" },
-  { branch: "卯", name: "太沖將（卯）", window: "霜降～小雪" },
-  { branch: "寅", name: "功曹將（寅）", window: "小雪～冬至" },
-  { branch: "丑", name: "大吉將（丑）", window: "冬至～大寒" },
-  { branch: "子", name: "神后將（子）", window: "大寒～雨水" },
-];
-
 export interface DaLiuRenTransmission {
   stage: "初傳（起因・發用）" | "中傳（過程・演進）" | "末傳（終局・歸宿）";
   branch: string;
@@ -88,95 +70,6 @@ export interface DaLiuRenOracleResult {
   overallTier: "大吉順成" | "先曲後直" | "穩守化解" | "警戒避險";
   verdictSummary: string;
   actionGuide: string;
-}
-
-/**
- * Deterministic Live DaLiuRen Mini-Oracle:
- * Uses real solar-month Month General (月將) + local Hour Branch (占時) + question entropy
- * to compute Heaven-Earth Plate rotation, Nine-Method archetype, and Three Transmissions (三傳十二將).
- */
-export function castDaLiuRenOracle(question: string, now = new Date()): DaLiuRenOracleResult {
-  const m = now.getMonth() + 1;
-  const d = now.getDate();
-  const h = now.getHours();
-
-  // Solar-term aligned Month General index (approximate mid-month ZhongQi boundary ~21st)
-  const zhongQiIdx = (m + (d >= 21 ? 0 : 11) - 2 + 12) % 12;
-  const mg = MONTH_GENERALS[zhongQiIdx] || MONTH_GENERALS[0];
-  const hourBranchIdx = Math.floor(((h + 1) % 24) / 2);
-  const hourBranch = BRANCHES_12[hourBranchIdx];
-  const mgBranchIdx = BRANCHES_12.indexOf(mg.branch);
-
-  // Question deterministic salt (so same moment + different question yields distinct reading via 活時起課法!)
-  let hash = 0;
-  for (let i = 0; i < question.length; i++) {
-    hash = (hash * 31 + question.charCodeAt(i)) >>> 0;
-  }
-  const activeHourIdx = (hourBranchIdx + (hash % 12)) % 12;
-  const offset = (mgBranchIdx - activeHourIdx + 12) % 12;
-
-  // Determine Nine-Method archetype cleanly from Heaven-Earth plate relation
-  let method: DaLiuRenMethodCanon;
-  if (offset === 0) method = DALIUREN_9_METHODS_DB[7]; // 伏吟
-  else if (offset === 6) method = DALIUREN_9_METHODS_DB[8]; // 返吟
-  else method = DALIUREN_9_METHODS_DB[(offset + (hash % 7)) % 7];
-
-  // Three Transmissions (初傳 -> 中傳 -> 末傳: Heaven plate chaining!)
-  const b1Idx = (activeHourIdx + offset) % 12;
-  const b2Idx = (b1Idx + offset + (offset === 0 ? 4 : 0)) % 12;
-  const b3Idx = (b2Idx + offset + (offset === 0 ? 4 : 0)) % 12;
-
-  const isDay = h >= 6 && h < 18;
-  const nobleBase = isDay ? 1 : 7; // 晝貴丑(1) / 夜貴未(7)
-  const dir = isDay ? 1 : -1;
-  const generalFor = (bIdx: number) => {
-    const step = (((bIdx - nobleBase) * dir) % 12 + 12) % 12;
-    return DALIUREN_12_GENERALS_DB[step];
-  };
-
-  const t1: DaLiuRenTransmission = {
-    stage: "初傳（起因・發用）",
-    branch: BRANCHES_12[b1Idx],
-    general: generalFor(b1Idx),
-  };
-  const t2: DaLiuRenTransmission = {
-    stage: "中傳（過程・演進）",
-    branch: BRANCHES_12[b2Idx],
-    general: generalFor(b2Idx),
-  };
-  const t3: DaLiuRenTransmission = {
-    stage: "末傳（終局・歸宿）",
-    branch: BRANCHES_12[b3Idx],
-    general: generalFor(b3Idx),
-  };
-
-  const scoreOf = (g: DaLiuRenGeneral) =>
-    g.auspiciousness === "大吉將" ? 2 : g.auspiciousness === "中吉將" ? 1 : g.auspiciousness === "平性將" ? 0 : -2;
-  const total = scoreOf(t1.general) + scoreOf(t2.general) + scoreOf(t3.general) * 1.4;
-
-  let overallTier: DaLiuRenOracleResult["overallTier"];
-  if (total >= 2.5) overallTier = "大吉順成";
-  else if (scoreOf(t3.general) > scoreOf(t1.general)) overallTier = "先曲後直";
-  else if (total >= -1) overallTier = "穩守化解";
-  else overallTier = "警戒避險";
-
-  const verdictSummary = `本課落【${method.name}】，由初傳「${t1.branch}・${t1.general.name}」發動，經中傳「${t2.branch}・${t2.general.name}」轉化，最終收束於末傳「${t3.branch}・${t3.general.name}」。${method.modernMeaning}`;
-  const actionGuide = `發用重點：${t1.general.modernAdvice} 終局成敗關鍵：${t3.general.modernAdvice}`;
-
-  const pad = (n: number) => String(n).padStart(2, "0");
-  const castTime = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(h)}:${pad(now.getMinutes())}`;
-
-  return {
-    question: question.trim() || "近期核心決策與事業走勢",
-    castTime,
-    monthGeneral: mg.name,
-    hourBranch: `${hourBranch}時（${isDay ? "晝占" : "夜占"}）`,
-    method,
-    transmissions: [t1, t2, t3],
-    overallTier,
-    verdictSummary,
-    actionGuide,
-  };
 }
 
 /** 《六壬大全》《畢法賦》原典條目共用欄位 */

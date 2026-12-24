@@ -2037,8 +2037,8 @@ export async function run(ctx) {
       const { calculateQimen } = await import("@/lib/engines/multiSystemEngine");
 
       // 2026-12-07 10:52:32 is exact 大雪 -> 00:30 must still be 小雪, 12:00 must be 大雪
-      const preDaXue = calculateLiveQimenBoard(new Date(2026, 11, 7, 0, 30, 0));
-      const postDaXue = calculateLiveQimenBoard(new Date(2026, 11, 7, 12, 0, 0));
+      const preDaXue = calculateLiveQimenBoard(new Date("2026-12-07T00:30:00+08:00"));
+      const postDaXue = calculateLiveQimenBoard(new Date("2026-12-07T12:00:00+08:00"));
       assert.equal(preDaXue.jieQi, "小雪", "Before 2026 大雪 moment must stay 小雪");
       assert.equal(postDaXue.jieQi, "大雪", "After 2026 大雪 moment must switch to 大雪");
       assert.equal(postDaXue.dunType, "陰遁", "大雪 must be 陰遁");
@@ -2064,9 +2064,9 @@ export async function run(ctx) {
     // --- 01.39 Qimen YongShen Inquiry Navigator & DaLiuRen Live Oracle Integration ---
     {
       const { calculateLiveQimenBoard, analyzeQimenInquiry } = await import("@/lib/engines/qimenLiveEngine");
-      const { castDaLiuRenOracle } = await import("@/lib/data/daliurenCanonDB");
+      const { castDaLiuRenOracle } = await import("@/lib/engines/daliurenEngine");
 
-      const testDate = new Date(2026, 5, 15, 10, 30, 0);
+      const testDate = new Date("2026-06-15T10:30:00+08:00");
       const board = calculateLiveQimenBoard(testDate);
       for (const topic of ["general", "wealth", "career", "love", "contract", "travel"]) {
         const focus = analyzeQimenInquiry(board, topic);
@@ -3101,6 +3101,113 @@ export async function run(ctx) {
       const unclaimed = countUnclaimedAchievementRewards(evaluated);
       assert.ok(unclaimed.count >= 3 && unclaimed.totalXp >= 35, `Expected >=3 unclaimed rewards (>=35 XP), got ${unclaimed.count} / ${unclaimed.totalXp}`);
     }
+  });
+
+  await test("01.40 Plans 1-3: Jie boundary, Sect 1 Taipei, DaLiuRen 九宗門, Jyotish, Ziwei dual-school", async () => {
+    const { calculateBazi } = await import("@/lib/engines/baziEngine");
+    const { calculateLiveQimenBoard } = await import("@/lib/engines/qimenLiveEngine");
+    const { calculateLiuYao } = await import("@/lib/engines/liuyaoEngine");
+    const { castDaLiuRenOracle, resolveMonthlyGeneral, computeSolarLongitudeDeg } = await import("@/lib/engines/daliurenEngine");
+    const { calculateVedicNakshatra, computeLahiriAyanamsa } = await import("@/lib/engines/fengShuiAndCyclesEngine");
+    const { calculateNatalChart } = await import("@/lib/engines/natalChartEngine");
+    const { calculateZiWei } = await import("@/lib/engines/ziweiEngine");
+    const { analyzeZiWeiFlyingStarMaster } = await import("@/lib/engines/ziweiFlyingStarMasterEngine");
+    const { runUnifiedAnalysis } = await import("@/lib/engines/multiSystemEngine");
+
+    const lichunPre = calculateBazi({ date: "2024-02-04", time: "16:17", gender: "male", longitude: 121.5654, latitude: 25.033, timezoneOffset: 8, timeConvention: "clock" });
+    const lichunPost = calculateBazi({ date: "2024-02-04", time: "16:37", gender: "male", longitude: 121.5654, latitude: 25.033, timezoneOffset: 8, timeConvention: "clock" });
+    assert.equal(lichunPre.pillars[0].ganZhi, "癸卯", "LiChun -10min must keep 癸卯");
+    assert.equal(lichunPost.pillars[0].ganZhi, "甲辰", "LiChun +10min must flip 甲辰");
+    assert.equal(lichunPre.monthCommander?.jieName, "小寒", "Before exact LiChun, prev Jie must stay 小寒");
+    assert.ok((lichunPre.monthCommander?.daysAfterJie ?? 0) > 1, "Pre-LiChun daysAfterJie must not clamp to 1");
+    assert.equal(lichunPost.monthCommander?.jieName, "立春", "After LiChun, commander Jie must be 立春");
+
+    const jingPre = calculateBazi({ date: "2024-03-05", time: "10:12", gender: "female", longitude: 121.5654, latitude: 25.033, timezoneOffset: 8, timeConvention: "clock" });
+    const jingPost = calculateBazi({ date: "2024-03-05", time: "10:32", gender: "female", longitude: 121.5654, latitude: 25.033, timezoneOffset: 8, timeConvention: "clock" });
+    assert.equal(jingPre.pillars[1].zhi, "寅", "Jingzhe -10min month branch must stay 寅");
+    assert.equal(jingPost.pillars[1].zhi, "卯", "Jingzhe +10min month branch must flip 卯");
+
+    const zhuanWang = calculateBazi({ date: "1972-09-18", time: "00:30", gender: "male", longitude: 121.56, latitude: 25.03, timezoneOffset: 8 });
+    assert.equal(zhuanWang.dayMaster.patternState?.kind, "專旺", "1972-09-18 00:30 must classify 專旺");
+    assert.equal(zhuanWang.dayMaster.patternState?.zhuanWangName, "潤下", "Water dominant chart must be 潤下");
+    const cong = calculateBazi({ date: "1971-12-18", time: "00:30", gender: "male", longitude: 121.56, latitude: 25.03, timezoneOffset: 8 });
+    assert.equal(cong.dayMaster.patternState?.kind, "真從", "Rootless weak chart must classify 真從");
+    const jia = calculateBazi({ date: "1970-07-16", time: "00:30", gender: "male", longitude: 121.56, latitude: 25.03, timezoneOffset: 8 });
+    assert.equal(jia.dayMaster.patternState?.kind, "假從", "Weak chart with residual root must classify 假從");
+    const sample = calculateBazi(sampleInput);
+    assert.ok((sample.dayMaster.patternState?.clashDecay ?? 0) > 0, "Sample chart must expose clash root decay");
+
+    const utcBoard = calculateLiveQimenBoard(new Date("2026-06-15T02:30:00Z"));
+    const taipeiBoard = calculateLiveQimenBoard(new Date("2026-06-15T10:30:00+08:00"));
+    assert.deepEqual(utcBoard.fourPillars, taipeiBoard.fourPillars, "Qimen must chart the same instant in Taipei time");
+    const lateZiQm = calculateLiveQimenBoard(new Date("1995-05-20T23:30:00+08:00"));
+    const earlyZiQm = calculateLiveQimenBoard(new Date("1995-05-21T00:15:00+08:00"));
+    assert.equal(lateZiQm.fourPillars.day, earlyZiQm.fourPillars.day, "Qimen late-Zi Sect 1 must roll day pillar");
+    const chaibu = calculateLiveQimenBoard(new Date("2026-06-15T10:30:00+08:00"), { method: "chaibu" });
+    const maoshan = calculateLiveQimenBoard(new Date("2026-06-15T10:30:00+08:00"), { method: "maoshan" });
+    const zhirun = calculateLiveQimenBoard(new Date("2026-06-15T10:30:00+08:00"), { method: "zhirun" });
+    assert.equal(chaibu.method, "chaibu");
+    assert.equal(maoshan.method, "maoshan");
+    assert.equal(zhirun.method, "zhirun");
+    assert.ok(chaibu.darkStems && Object.keys(chaibu.darkStems).length === 9, "Qimen must expose 9 dark stems");
+    assert.notEqual(maoshan.yuanName + maoshan.juNumber, "", "Maoshan must resolve a yuan");
+
+    const lyLate = calculateLiuYao({ method: "numbers", numbers: [7, 13, 5], question: "晚子", castDate: "1995-05-20T23:30" });
+    const lyEarly = calculateLiuYao({ method: "numbers", numbers: [7, 13, 5], question: "早子", castDate: "1995-05-21T00:15" });
+    assert.equal(lyLate.dayGanZhi, lyEarly.dayGanZhi, "LiuYao late-Zi Sect 1 must match next early-Zi day");
+    assert.ok(lyLate.fourSpirits?.chain?.length === 4, "LiuYao must expose 用原忌仇四神鏈");
+    assert.ok((lyLate.fuShenEmergence?.length ?? 0) >= 1, "LiuYao must expose 伏神出伏條件");
+
+    const lon = computeSolarLongitudeDeg(new Date("2026-06-15T10:30:00+08:00"));
+    assert.equal(resolveMonthlyGeneral(lon).branch, "申", "After 小滿 and before 夏至, 月將 must be 傳送申");
+    const dlrCases = [
+      ["dlr-zeike", "2026-03-01T05:10:00+08:00"],
+      ["dlr-biyong", "2026-03-02T09:10:00+08:00"],
+      ["dlr-shehai", "2026-03-01T01:10:00+08:00"],
+      ["dlr-yaoke", "2026-03-02T01:10:00+08:00"],
+      ["dlr-maoxing", "2026-03-05T13:10:00+08:00"],
+      ["dlr-bieze", "2026-03-28T13:10:00+08:00"],
+      ["dlr-bazhuan", "2026-02-02T17:20:00+08:00"],
+      ["dlr-fuyin", "2026-03-01T21:10:00+08:00"],
+      ["dlr-fanyin", "2026-03-04T09:10:00+08:00"],
+    ];
+    for (const [methodId, iso] of dlrCases) {
+      const chart = castDaLiuRenOracle("九宗門基準", new Date(iso));
+      assert.equal(chart.method.id, methodId, `${iso} must resolve ${methodId}, got ${chart.method.id}`);
+      assert.equal(chart.fourClasses?.length, 4, "DaLiuRen must expose four classes");
+      assert.ok(chart.guirenBranch && chart.zongmenRuleId, "DaLiuRen must expose GuiRen and zongmen rule");
+    }
+    const noonJia = castDaLiuRenOracle("貴人", new Date("2026-06-15T10:30:00+08:00"));
+    assert.equal(noonJia.dayStem, "庚", "2026-06-15 must be 庚日");
+    assert.equal(noonJia.guirenBranch, "丑", "庚日晝貴必須在丑");
+    const nightJia = castDaLiuRenOracle("貴人", new Date("2026-06-15T22:30:00+08:00"));
+    assert.equal(nightJia.guirenBranch, "未", "庚日夜貴必須在未");
+
+    const natal = calculateNatalChart(sampleInput);
+    const vedic = calculateVedicNakshatra(natal, 1992, 2026, 8, 18);
+    const birthAya = computeLahiriAyanamsa(new Date(Date.UTC(1992, 7, 18, 4, 0, 0)));
+    const targetAya = computeLahiriAyanamsa(new Date(Date.UTC(2026, 6, 1, 4, 0, 0)));
+    assert.ok(targetAya > birthAya, "Target-year Lahiri ayanamsa must exceed birth-year ayanamsa");
+    assert.ok(vedic.vimshottari?.mahadashaRuler, "Vimshottari dasha must resolve with birth month/day");
+    const vedicHalf = calculateVedicNakshatra(natal, 1992, 2026);
+    assert.ok(vedicHalf.vimshottari?.mahadashaPeriod, "Vimshottari remains backward compatible without month/day");
+
+    const zwZ = calculateZiWei({ ...sampleInput, siHuaSchool: "zhongzhou" });
+    const zwQ = calculateZiWei({ ...sampleInput, siHuaSchool: "quanshu" });
+    const zwZ2 = calculateZiWei({ ...sampleInput, siHuaSchool: "zhongzhou" });
+    assert.equal(zwZ.siHuaSchool, "zhongzhou");
+    assert.equal(zwQ.siHuaSchool, "quanshu");
+    assert.equal(zwZ.siHuaSummary.find((s) => s.mutagen === "科")?.star, "左輔", "壬年中州派化科須為左輔");
+    assert.equal(zwQ.siHuaSummary.find((s) => s.mutagen === "科")?.star, "天府", "壬年全書派化科須為天府");
+    assert.deepEqual(zwZ.siHuaSummary, zwZ2.siHuaSummary, "Dual-school remap must not leak global iztro state");
+    const flyZ = analyzeZiWeiFlyingStarMaster(zwZ);
+    const flyQ = analyzeZiWeiFlyingStarMaster(zwQ);
+    assert.ok(flyZ.summaryLine.length > 0 && flyQ.summaryLine.length > 0, "Flying-star engine must accept both schools");
+
+    const unified = runUnifiedAnalysis(sampleInput);
+    assert.ok((unified.crossVerification.provenance?.length ?? 0) >= 3, "Cross verification must attach 108-lexicon provenance");
+    assert.ok((unified.crossVerification.confidenceCalibration?.calibratedConfidence ?? 1) < (unified.crossVerification.confidenceCalibration?.rawConfidence ?? 0), "Collinear confidence must discount shared bases");
+    assert.ok((unified.masterSynthesis.provenance?.length ?? 0) >= 3, "Master synthesis must attach provenance");
   });
 
 }

@@ -4,6 +4,7 @@ import { computeZiWeiFlyingSiHua } from "../data/ziweiSiHuaFeiXingDB";
 import { formatZiWeiPalaceName } from "../data/ziweiSynthesisDB";
 import type {
   BirthInput,
+  TrueSolarTimeResult,
   ZiWeiPalaceView,
   ZiWeiPlateSnapshot,
   ZiWeiPlateType,
@@ -11,7 +12,10 @@ import type {
 } from "../types";
 import { computeTrueSolarTime } from "./trueSolarTime";
 
-import { ZIWEI_SIHUA_ZHONGZHOU as TEN_STEM_SIHUA } from "@/lib/engines/classicalConstants";
+import {
+  ZIWEI_SIHUA_QUANSHU,
+  ZIWEI_SIHUA_ZHONGZHOU as TEN_STEM_SIHUA,
+} from "@/lib/engines/classicalConstants";
 import { lookupDoushuGujiCanons } from "../data/ziweiDoushuGujiCanonDB";
 
 const PLATE_LABELS: Record<ZiWeiPlateType, string> = {
@@ -20,11 +24,40 @@ const PLATE_LABELS: Record<ZiWeiPlateType, string> = {
   human: "人盤（福德立命）",
 };
 
+function resolveSiHuaTable(school: "zhongzhou" | "quanshu") {
+  return school === "quanshu" ? ZIWEI_SIHUA_QUANSHU : TEN_STEM_SIHUA;
+}
+
+function remapNatalSiHua(
+  palaces: ZiWeiPalaceView[],
+  yearStem: string,
+  school: "zhongzhou" | "quanshu",
+): ZiWeiPalaceView[] {
+  const table = resolveSiHuaTable(school)[yearStem];
+  if (!table) return palaces;
+  const starToMutagen = new Map<string, "祿" | "權" | "科" | "忌">([
+    [table[0], "祿"],
+    [table[1], "權"],
+    [table[2], "科"],
+    [table[3], "忌"],
+  ]);
+  const remapStar = <T extends { name: string; mutagen?: string }>(star: T): T => ({
+    ...star,
+    mutagen: starToMutagen.get(star.name),
+  });
+  return palaces.map((p) => ({
+    ...p,
+    majorStars: p.majorStars.map(remapStar),
+    minorStars: p.minorStars.map(remapStar),
+  }));
+}
+
 function buildZiWeiPlateSnapshot(
   astrolabe: ReturnType<typeof astro.bySolar>,
   plateType: ZiWeiPlateType,
   targetYear: number,
-  shichenIndex: number
+  shichenIndex: number,
+  siHuaSchool: "zhongzhou" | "quanshu" = "zhongzhou",
 ): ZiWeiPlateSnapshot {
   const rawPalaces = astrolabe.palaces;
 
@@ -101,6 +134,22 @@ function buildZiWeiPlateSnapshot(
       sanFangIndices: [idx, oppIdx, triA, triB],
     };
   });
+
+  const yearStem = (astrolabe.chineseDate || "").trim().charAt(0);
+  const remappedPalaces = remapNatalSiHua(palaces, yearStem, siHuaSchool);
+  palaces.splice(0, palaces.length, ...remappedPalaces);
+  siHuaSummary.length = 0;
+  for (const p of palaces) {
+    for (const s of [...p.majorStars.filter((st) => !st.borrowed), ...p.minorStars]) {
+      if (s.mutagen && ["祿", "權", "科", "忌"].includes(s.mutagen)) {
+        siHuaSummary.push({
+          mutagen: s.mutagen as "祿" | "權" | "科" | "忌",
+          star: s.name,
+          palace: p.name,
+        });
+      }
+    }
+  }
 
   // Sort SiHua in canonical order 祿 -> 權 -> 科 -> 忌
   const siHuaOrder: Record<string, number> = { 祿: 0, 權: 1, 科: 2, 忌: 3 };
@@ -204,7 +253,7 @@ function buildZiWeiPlateSnapshot(
   const coreSelfCheckNames = new Set(["命", "財帛", "官祿", "夫妻"]);
   for (const p of palaces) {
     if (!coreSelfCheckNames.has(p.name.replace(/宮$/, ""))) continue;
-    const stemRule = TEN_STEM_SIHUA[p.heavenlyStem];
+    const stemRule = resolveSiHuaTable(siHuaSchool)[p.heavenlyStem];
     if (!stemRule) continue;
     const nativeNames = new Set(
       p.majorStars.filter((s) => !s.borrowed).concat(p.minorStars).map((s) => s.name)
@@ -315,17 +364,27 @@ function buildZiWeiPlateSnapshot(
   const shenPalace = palaces.find((p) => p.isBodyPalace);
 
   // Compute Northern-School Flying-Star SiHua (本命宮干飛四化 & 流年干飛四化)
+  const schoolTuple = resolveSiHuaTable(siHuaSchool)[mingPalace.heavenlyStem];
+  const schoolRow = schoolTuple
+    ? { stem: mingPalace.heavenlyStem, formula: schoolTuple.join(""), 化祿: schoolTuple[0], 化權: schoolTuple[1], 化科: schoolTuple[2], 化忌: schoolTuple[3] }
+    : undefined;
+  const yearlyTuple = resolveSiHuaTable(siHuaSchool)[scope.yearly.heavenlyStem];
+  const yearlyRow = yearlyTuple
+    ? { stem: scope.yearly.heavenlyStem, formula: yearlyTuple.join(""), 化祿: yearlyTuple[0], 化權: yearlyTuple[1], 化科: yearlyTuple[2], 化忌: yearlyTuple[3] }
+    : undefined;
   const flyingMing = computeZiWeiFlyingSiHua(
     palaces,
     `本命宮干（${mingPalace.heavenlyStem}${mingPalace.earthlyBranch}）`,
     mingPalace.name,
-    mingPalace.heavenlyStem
+    mingPalace.heavenlyStem,
+    schoolRow,
   );
   const flyingYearly = computeZiWeiFlyingSiHua(
     palaces,
     `${targetYear} 流年干（${scope.yearly.heavenlyStem}）`,
     yearlyPalace,
-    scope.yearly.heavenlyStem
+    scope.yearly.heavenlyStem,
+    yearlyRow,
   );
 
   return {
@@ -359,15 +418,18 @@ function buildZiWeiPlateSnapshot(
   };
 }
 
-export function calculateZiWei(input: BirthInput): ZiWeiResult {
-  const trueSolar = computeTrueSolarTime(
-    input.date,
-    input.time,
-    input.longitude ?? 120.0,
-    input.timezoneOffset ?? 8,
-    input.latitude,
-    input.timeConvention ?? "true_solar"
-  );
+export function calculateZiWei(input: BirthInput, precomputedTrueSolar?: TrueSolarTimeResult): ZiWeiResult {
+  const siHuaSchool = input.siHuaSchool === "quanshu" ? "quanshu" : "zhongzhou";
+  const trueSolar =
+    precomputedTrueSolar ??
+    computeTrueSolarTime(
+      input.date,
+      input.time,
+      input.longitude ?? 120.0,
+      input.timezoneOffset ?? 8,
+      input.latitude,
+      input.timeConvention ?? "true_solar"
+    );
   const { year, month, day, hour, minute } = trueSolar.solarDate;
   const solarStr = `${year}-${month}-${day}`;
   const genderLabel = input.gender === "male" ? "男" : "女";
@@ -380,7 +442,8 @@ export function calculateZiWei(input: BirthInput): ZiWeiResult {
     heavenAstrolabe,
     "heaven",
     targetYear,
-    trueSolar.shichenIndex
+    trueSolar.shichenIndex,
+    siHuaSchool,
   );
 
   // Authentic Zhongzhou School Earth Plate (地盤：身宮立命) & Human Plate (人盤：福德宮立命)
@@ -409,13 +472,15 @@ export function calculateZiWei(input: BirthInput): ZiWeiResult {
     earthAstrolabe,
     "earth",
     targetYear,
-    trueSolar.shichenIndex
+    trueSolar.shichenIndex,
+    siHuaSchool,
   );
   const humanSnap = buildZiWeiPlateSnapshot(
     humanAstrolabe,
     "human",
     targetYear,
-    trueSolar.shichenIndex
+    trueSolar.shichenIndex,
+    siHuaSchool,
   );
 
   // Zhongzhou School 刻分法 (first 15 min -> 地盤, last 15 min -> 人盤, middle -> 天盤)
@@ -461,5 +526,6 @@ export function calculateZiWei(input: BirthInput): ZiWeiResult {
       earth: earthSnap,
       human: humanSnap,
     },
+    siHuaSchool,
   };
 }

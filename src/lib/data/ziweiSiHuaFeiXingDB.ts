@@ -196,9 +196,10 @@ export function computeZiWeiFlyingSiHua(
   }[],
   sourceLabel: string,
   sourcePalaceName: string,
-  stem: string
+  stem: string,
+  siHuaRow?: StemSiHuaRow,
 ): ZiWeiFlyingSiHuaReport | null {
-  const row = TEN_STEM_SIHUA_TABLE[stem];
+  const row = siHuaRow ?? TEN_STEM_SIHUA_TABLE[stem];
   if (!row || palaces.length === 0) return null;
 
   const sourceShort = normalizePalaceShort(sourcePalaceName);

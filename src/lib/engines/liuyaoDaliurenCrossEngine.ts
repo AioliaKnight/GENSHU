@@ -13,7 +13,8 @@
  */
 
 import type { LiuYaoResult } from "@/lib/types";
-import { castDaLiuRenOracle, type DaLiuRenOracleResult } from "@/lib/data/daliurenCanonDB";
+import type { DaLiuRenOracleResult } from "@/lib/data/daliurenCanonDB";
+import { castDaLiuRenOracle } from "@/lib/engines/daliurenEngine";
 import {
   DUAL_ORACLE_VERDICT_OPENINGS,
   pickDiversifiedVariant,

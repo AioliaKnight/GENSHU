@@ -16,10 +16,10 @@ import {
 import { computeIChingFourTransforms } from "@/lib/data/ichingTransformDB";
 import { computeLiuYaoDaLiuRenCross } from "@/lib/engines/liuyaoDaliurenCrossEngine";
 import {
-  castDaLiuRenOracle,
   DALIUREN_12_GENERALS_DB,
   type DaLiuRenOracleResult,
 } from "@/lib/data/daliurenCanonDB";
+import { castDaLiuRenOracle } from "@/lib/engines/daliurenEngine";
 import { InfoExplainer } from "@/components/common/InfoExplainer";
 import { SongFolioHero } from "@/components/common/EditorialPrimitives";
 import { LIUYAO_GODS_GUIDE, LIUYAO_RELATIVES_GUIDE } from "@/lib/plainGuides";

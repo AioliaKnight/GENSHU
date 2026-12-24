@@ -3,6 +3,7 @@ import { ICHING_64_DB } from "../data/iching64Hexagrams";
 import type { ElementName, LiuYaoLine, LiuYaoResult } from "../types";
 import { ELEMENT_CONTROLLED_BY, ELEMENT_CONTROLS, ELEMENT_PRODUCED_BY, ELEMENT_PRODUCES, ZHI_ELEMENT } from "./baziEngine";
 import { BRANCHES } from "../utils/ganZhiCore";
+import { taipeiDateParts, taipeiDateTimeString, taipeiWallTimeToDate } from "../utils/taipeiTime";
 
 // Trigram binary encoding (bottom-to-top, 1=Yang, 0=Yin) — Canonical 京房納甲歌
 interface TrigramDef {
@@ -203,18 +204,36 @@ export interface LiuYaoInput {
   castDate?: string;
 }
 
+function resolveLiuYaoCastInstant(castDate?: string): Date {
+  if (!castDate) return new Date();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(castDate)) {
+    const [y, m, d] = castDate.split("-").map(Number);
+    return taipeiWallTimeToDate(y, m, d, 12, 0);
+  }
+  if (/^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}/.test(castDate) && !/[zZ]|[+-]\d{2}:\d{2}$/.test(castDate)) {
+    const [datePart, timePart] = castDate.replace("T", " ").split(" ");
+    const [y, m, d] = datePart.split("-").map(Number);
+    const [hh, mm] = timePart.split(":").map(Number);
+    return taipeiWallTimeToDate(y, m, d, hh, mm);
+  }
+  const parsed = new Date(castDate);
+  return Number.isNaN(parsed.getTime()) ? new Date() : parsed;
+}
+
 export function calculateLiuYao(input: LiuYaoInput): LiuYaoResult {
-  const now = input.castDate ? new Date(input.castDate) : new Date();
+  const now = resolveLiuYaoCastInstant(input.castDate);
+  const parts = taipeiDateParts(now);
   const solar = Solar.fromYmdHms(
-    now.getFullYear(),
-    now.getMonth() + 1,
-    now.getDate(),
-    now.getHours(),
-    now.getMinutes(),
+    parts.year,
+    parts.month,
+    parts.day,
+    parts.hour,
+    parts.minute,
     0
   );
   const lunar = solar.getLunar();
   const ec = lunar.getEightChar();
+  ec.setSect(1);
   const dayGanZhi = ec.getDay();
   const dayStem = ec.getDayGan();
   const dayBranch = ec.getDayZhi();
@@ -245,7 +264,7 @@ export function calculateLiuYao(input: LiuYaoInput): LiuYaoResult {
     const yNum = Math.max(1, BRANCH_ORDER.indexOf(yearZhi) + 1);
     const mNum = Math.abs(lunar.getMonth());
     const dNum = lunar.getDay();
-    const hNum = Math.floor(((now.getHours() + 1) % 24) / 2) + 1;
+    const hNum = Math.floor(((parts.hour + 1) % 24) / 2) + 1;
     const upperBin = NUMBER_TO_TRIGRAM[((yNum + mNum + dNum - 1) % 8) + 1];
     const lowerBin = NUMBER_TO_TRIGRAM[((yNum + mNum + dNum + hNum - 1) % 8) + 1];
     const moveIdx = (yNum + mNum + dNum + hNum - 1) % 6;
@@ -397,10 +416,88 @@ export function calculateLiuYao(input: LiuYaoInput): LiuYaoResult {
       : `重點盯緊【${movingLines.map((m) => `${m.positionName}${m.sixRelative}`).join("、")}】的變化方向，順勢而為。`) +
     (baseClassic ? ` 易經策論：${baseClassic.decisionAdvice}` : "");
 
+  const SANHE_GROUPS: Array<{ branches: [string, string, string]; element: ElementName; label: string }> = [
+    { branches: ["申", "子", "辰"], element: "水", label: "申子辰三合水局" },
+    { branches: ["亥", "卯", "未"], element: "木", label: "亥卯未三合木局" },
+    { branches: ["寅", "午", "戌"], element: "火", label: "寅午戌三合火局" },
+    { branches: ["巳", "酉", "丑"], element: "金", label: "巳酉丑三合金局" },
+  ];
+  const movingBranches = movingLines.map((l) => l.branch);
+  const sanHeJu: NonNullable<LiuYaoResult["sanHeJu"]> = [];
+  for (const group of SANHE_GROUPS) {
+    const movingHits = group.branches.filter((b) => movingBranches.includes(b));
+    const dayMonthHits = group.branches.filter((b) => b === dayBranch || b === monthBranch);
+    if (movingHits.length >= 2 && new Set([...movingHits, ...dayMonthHits]).size >= 3) {
+      sanHeJu.push({ kind: "動爻三合", branches: group.branches, element: group.element, label: group.label });
+    } else if (dayMonthHits.length >= 1 && movingHits.length >= 1 && new Set([...movingHits, dayBranch, monthBranch]).size >= 3 && group.branches.every((b) => movingHits.includes(b) || b === dayBranch || b === monthBranch)) {
+      sanHeJu.push({ kind: "日月三合", branches: group.branches, element: group.element, label: group.label });
+    }
+  }
+
+  const yongShen = shiLine.sixRelative;
+  const yuanShen = ["父母", "兄弟", "子孫", "妻財", "官鬼"].find((rel) => {
+    const sample = lines.find((l) => l.sixRelative === rel);
+    return sample ? ELEMENT_PRODUCED_BY[shiLine.element] === sample.element || ELEMENT_PRODUCES[sample.element] === shiLine.element : false;
+  }) || "父母";
+  const jiShen = lines.find((l) => ELEMENT_CONTROLS[l.element] === shiLine.element)?.sixRelative || "官鬼";
+  const chouShen = lines.find((l) => ELEMENT_PRODUCES[l.element] === (lines.find((x) => x.sixRelative === jiShen)?.element || "金"))?.sixRelative || "妻財";
+  const fourSpirits = {
+    yongShen,
+    yuanShen,
+    jiShen,
+    chouShen,
+    chain: [
+      `用神取世爻六親【${yongShen}】`,
+      `原神【${yuanShen}】生用`,
+      `忌神【${jiShen}】克用`,
+      `仇神【${chouShen}】生忌`,
+    ],
+  };
+
+  const fuShenEmergence: NonNullable<LiuYaoResult["fuShenEmergence"]> = [];
+  if (missingRelatives.length > 0 && palaceTri) {
+    const pureBranches = [...palaceTri.innerBranches, ...palaceTri.outerBranches];
+    for (const mr of missingRelatives) {
+      const fuIdx = pureBranches.findIndex((b) => getSixRelative(baseMeta.palaceElement, ZHI_ELEMENT[b]) === mr);
+      if (fuIdx < 0) continue;
+      const fuBranch = pureBranches[fuIdx];
+      const feiLine = lines[fuIdx];
+      const fuEl = ZHI_ELEMENT[fuBranch];
+      const feiEl = feiLine.element;
+      let flyingRelation: NonNullable<LiuYaoResult["fuShenEmergence"]>[number]["flyingRelation"] = "比和";
+      if (ELEMENT_PRODUCES[feiEl] === fuEl) flyingRelation = "飛生伏";
+      else if (ELEMENT_CONTROLS[feiEl] === fuEl) flyingRelation = "飛克伏";
+      else if (ELEMENT_PRODUCES[fuEl] === feiEl) flyingRelation = "伏生飛";
+      else if (ELEMENT_CONTROLS[fuEl] === feiEl) flyingRelation = "伏克飛";
+      const monthHelps = ELEMENT_PRODUCES[ZHI_ELEMENT[monthBranch]] === fuEl || ZHI_ELEMENT[monthBranch] === fuEl;
+      const dayHelps = ELEMENT_PRODUCES[ZHI_ELEMENT[dayBranch]] === fuEl || ZHI_ELEMENT[dayBranch] === fuEl;
+      const canEmerge =
+        flyingRelation === "飛生伏" ||
+        flyingRelation === "伏克飛" ||
+        feiLine.isMoving ||
+        monthHelps ||
+        dayHelps;
+      fuShenEmergence.push({
+        relative: mr,
+        hiddenBranch: fuBranch,
+        flyingBranch: feiLine.branch,
+        flyingRelation,
+        canEmerge,
+        condition: canEmerge
+          ? `伏神【${mr}${fuBranch}】得${flyingRelation}${feiLine.isMoving ? "、飛神發動" : ""}${monthHelps || dayHelps ? "、日月生扶" : ""}，具備出伏條件。`
+          : `伏神【${mr}${fuBranch}】受飛神【${feiLine.branch}】壓制，須待沖飛、飛空或日月生扶方能出伏。`,
+      });
+    }
+  }
+
+  for (const ju of sanHeJu) traceBasis.push(`《增刪卜易》${ju.kind}：${ju.label}`);
+  for (const line of fourSpirits.chain) traceBasis.push(`四神生克：${line}`);
+  for (const fu of fuShenEmergence) traceBasis.push(fu.condition);
+
   return {
     question: input.question || "問近期局勢與決策走向",
     method: input.method,
-    castTime: `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")} ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`,
+    castTime: taipeiDateTimeString(now),
     dayGanZhi,
     monthBranch,
     xunKong,
@@ -424,6 +521,9 @@ export function calculateLiuYao(input: LiuYaoInput): LiuYaoResult {
     lines,
     movingPositions: movingLines.map((l) => l.position),
     verdict: { tendency, summary, actionAdvice, traceBasis },
+    sanHeJu: sanHeJu.length ? sanHeJu : undefined,
+    fourSpirits,
+    fuShenEmergence: fuShenEmergence.length ? fuShenEmergence : undefined,
   };
 }
 
@@ -462,10 +562,13 @@ export function calculateLiuYaoYingQi(
   baseDate?: Date
 ): LiuYaoYingQiResult {
   const nowRef = new Date();
-  let anchor = baseDate ? new Date(baseDate.getTime()) : new Date(nowRef.getFullYear(), nowRef.getMonth(), nowRef.getDate(), 12, 0, 0);
+  const nowParts = taipeiDateParts(nowRef);
+  let anchor = baseDate
+    ? new Date(baseDate.getTime())
+    : taipeiWallTimeToDate(nowParts.year, nowParts.month, nowParts.day, 12, 0);
   if (!baseDate && result.castTime) {
     const m = result.castTime.match(/^(\d{4})-(\d{2})-(\d{2})/);
-    if (m) anchor = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 12, 0, 0);
+    if (m) anchor = taipeiWallTimeToDate(Number(m[1]), Number(m[2]), Number(m[3]), 12, 0);
   }
 
   const shiLine = result.lines.find((l) => l.isShi) || result.lines[0];
@@ -476,12 +579,14 @@ export function calculateLiuYaoYingQi(
   const seenDates = new Set<string>();
 
   for (let offset = 1; offset <= 30 && windows.length < 6; offset++) {
-    const d = new Date(anchor.getFullYear(), anchor.getMonth(), anchor.getDate() + offset, 12, 0, 0);
-    const solar = Solar.fromYmd(d.getFullYear(), d.getMonth() + 1, d.getDate());
+    const anchorParts = taipeiDateParts(anchor);
+    const d = taipeiWallTimeToDate(anchorParts.year, anchorParts.month, anchorParts.day + offset, 12, 0);
+    const dParts = taipeiDateParts(d);
+    const solar = Solar.fromYmd(dParts.year, dParts.month, dParts.day);
     const dayGZ = solar.getLunar().getDayInGanZhi();
     const dayBranch = dayGZ.slice(1);
-    const dateStr = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-    const weekday = WEEKDAY_ZH[d.getDay()];
+    const dateStr = `${dParts.year}-${String(dParts.month).padStart(2, "0")}-${String(dParts.day).padStart(2, "0")}`;
+    const weekday = WEEKDAY_ZH[dParts.weekday];
 
     if (seenDates.has(dateStr)) continue;
 

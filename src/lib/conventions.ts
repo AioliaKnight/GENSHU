@@ -54,8 +54,8 @@ export const CALCULATION_CONVENTIONS: CalculationConvention[] = [
   {
     system: "紫微斗數 (Zi Wei Dou Shu)",
     parameter: "壬干四化表",
-    adoptedStandard: "現行十干四化採「壬梁紫左武」：天梁化祿、紫微化權、左輔化科、武曲化忌（北派／《紫微斗數全集》口徑）",
-    scientificBasis: "並列派別：《紫微斗數全書》作「壬梁紫府武」，天府化科。本系統計算固定採用左輔化科，全書天府化科僅作流派對照揭露",
+    adoptedStandard: "預設十干四化採「壬梁紫左武」：天梁化祿、紫微化權、左輔化科、武曲化忌（北派／《紫微斗數全集》口徑）。可選 siHuaSchool=quanshu 改用全書「壬梁紫府武」",
+    scientificBasis: "並列派別：《紫微斗數全書》作「壬梁紫府武」，天府化科。預設計算仍採左輔化科；全書表以可選參數端到端重算，不改寫全域單例",
   },
   {
     system: "西洋占星與印度吠陀 (Astrology & Vedic)",

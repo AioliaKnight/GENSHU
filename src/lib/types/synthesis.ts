@@ -277,6 +277,13 @@ export interface MasterSynthesisReport {
   plainLanguageDigest?: PlainLanguageDigest;
   realLifeCalibration?: RealLifeCalibrationReport;
   plainTextBrief: string;
+  provenance?: Array<{ lexiconId: string; ruleId: string; sourceTitle: string; rationale: string }>;
+  confidenceCalibration?: {
+    rawConfidence: number;
+    calibratedConfidence: number;
+    collinearPairs: Array<{ pair: string; sharedBasis: string; discount: number }>;
+    note: string;
+  };
 }
 
 export interface PlainJargonTranslation {
@@ -435,6 +442,13 @@ export interface UnifiedAnalysisResponse {
     };
     eastWestEpistemology?: EastWestEpistemologyTopic[];
     dimensions: CrossVerificationItem[];
+    provenance?: Array<{ lexiconId: string; ruleId: string; sourceTitle: string; rationale: string }>;
+    confidenceCalibration?: {
+      rawConfidence: number;
+      calibratedConfidence: number;
+      collinearPairs: Array<{ pair: string; sharedBasis: string; discount: number }>;
+      note: string;
+    };
   };
 }
 

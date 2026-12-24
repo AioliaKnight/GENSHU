@@ -19,6 +19,39 @@ import { computeVedicPanchangAndD9 } from "../data/vedicPanchangDB";
 import { buildFengShuiPalaceAction } from "../data/actionAndNarrativePlaybookDB";
 import { ZODIAC_SIGNS } from "../utils/astroCore";
 import { computeProfectionBirthdayOffset, resolveHellenisticProfectionCore } from "./classicalConstants";
+import { taipeiDateParts, taipeiYear } from "../utils/taipeiTime";
+import * as Astronomy from "astronomy-engine";
+
+/** Lahiri Chitrapaksha ayanamsa from Julian centuries, with optional nutation in longitude. */
+export function computeLahiriAyanamsa(date: Date): number {
+  const time = Astronomy.MakeTime(date);
+  const T = time.tt / 36525;
+  const mean = 23.85306 + 1.396971278 * T + 0.0003086 * T * T;
+  let nutationLonDeg = 0;
+  try {
+    const tilt = Astronomy.e_tilt(time);
+    nutationLonDeg = typeof tilt.dpsi === "number" ? tilt.dpsi / 3600 : 0;
+  } catch {
+    nutationLonDeg = 0;
+  }
+  return mean + nutationLonDeg;
+}
+
+function fractionalAgeYears(
+  birthYear: number,
+  birthMonth: number | undefined,
+  birthDay: number | undefined,
+  targetYear: number,
+): number {
+  const now = taipeiDateParts();
+  const tMonth = targetYear === now.year ? now.month : 7;
+  const tDay = targetYear === now.year ? now.day : 1;
+  const bMonth = birthMonth && birthMonth >= 1 && birthMonth <= 12 ? birthMonth : 7;
+  const bDay = birthDay && birthDay >= 1 && birthDay <= 31 ? birthDay : 1;
+  const birthUtc = Date.UTC(birthYear, bMonth - 1, bDay);
+  const targetUtc = Date.UTC(targetYear, tMonth - 1, tDay);
+  return Math.max(0, (targetUtc - birthUtc) / (365.2425 * 86400000));
+}
 
 // =============================================================================
 // 1. 玄空流年九宮飛星 × 個人本命八宅命卦 (Xuan Kong Flying Stars + BaZhai MingGua)
@@ -283,7 +316,7 @@ export function calculateNumerology(
   const personalYearNumber = reduceToSingleDigit(rawPY) || 9;
   const pyMeta = PERSONAL_YEAR_9_DB[personalYearNumber] || PERSONAL_YEAR_9_DB[1];
 
-  const curMonth = new Date().getMonth() + 1;
+  const curMonth = taipeiDateParts().month;
   const personalMonthNumber = reduceToSingleDigit(personalYearNumber + curMonth) || 9;
 
   // Authentic Pythagorean Four Pinnacles & Four Challenges (ref: gr8monk3ys/numerology)
@@ -442,11 +475,13 @@ function computeVimshottariDasha(
   offsetInNak: number,
   nakSpan: number,
   birthYear: number,
-  targetYear: number
+  targetYear: number,
+  birthMonth?: number,
+  birthDay?: number,
 ): VedicNakshatraInfo["vimshottari"] {
   const startSeqIdx = nakIdx % 9;
   const remainingFrac = Math.max(0.01, Math.min(0.999, 1 - offsetInNak / nakSpan));
-  const targetAge = Math.max(0, targetYear - birthYear + 0.5);
+  const targetAge = fractionalAgeYears(birthYear, birthMonth, birthDay, targetYear);
 
   let cursorAge = 0;
   let mahaIdx = startSeqIdx;
@@ -501,14 +536,18 @@ function computeVimshottariDasha(
 export function calculateVedicNakshatra(
   natalChart: NatalChartResult,
   birthYear: number,
-  targetYear: number = new Date().getFullYear()
+  targetYear: number = taipeiYear(),
+  birthMonth?: number,
+  birthDay?: number,
 ): VedicNakshatraInfo {
   const sunPos = natalChart.planets.find((p) => p.key.toLowerCase() === "sun");
   const moonPos = natalChart.planets.find((p) => p.key.toLowerCase() === "moon");
   const tropicalSunLon = sunPos?.longitude ?? 0;
   const tropicalMoonLon = moonPos?.longitude ?? 0;
-  // Authentic Lahiri (Chitrapaksha) Ayanamsa approximation (~23.85° at J2000 + 50.29"/yr)
-  const ayanamsa = 23.853 + (birthYear - 2000) * 0.013969;
+  const birthEpoch = new Date(Date.UTC(birthYear, (birthMonth ?? 7) - 1, birthDay ?? 1, 4, 0, 0));
+  const ayanamsa = computeLahiriAyanamsa(birthEpoch);
+  const targetEpoch = new Date(Date.UTC(targetYear, 6, 1, 4, 0, 0));
+  const transitAyanamsa = computeLahiriAyanamsa(targetEpoch);
   const siderealLon = ((tropicalMoonLon - ayanamsa) % 360 + 360) % 360;
 
   const span = 360 / 27; // 13.333333°
@@ -528,6 +567,7 @@ export function calculateVedicNakshatra(
     tropicalMoonDeg: tropicalMoonLon,
     ayanamsa,
     transitTropicalSaturnDeg,
+    transitAyanamsa,
   });
 
   return {
@@ -559,6 +599,6 @@ export function calculateVedicNakshatra(
       relationshipStyle: deep.navamshaMoon.relationshipStyle,
     },
     sadeSati: deep.sadeSati,
-    vimshottari: computeVimshottariDasha(idx, offsetInNak, span, birthYear, targetYear),
+    vimshottari: computeVimshottariDasha(idx, offsetInNak, span, birthYear, targetYear, birthMonth, birthDay),
   };
 }

@@ -4,7 +4,7 @@ import { lookupSanmingRishi } from "../data/sanmingRishi120DB";
 import { lookupLanjiangYuzhaoCanons } from "../data/baziLanjiangYuzhaoCanonDB";
 import { Solar } from "lunar-typescript";
 import { computeSecondLevelDaYunOnset, detectHistoricalDst } from "./historicalDstAndDaYunEngine";
-import type { AnnualTransitProfile, BaziFacetItem, BaziResult, BirthInput, ClassicalCitation, DaYunItem, ElementName, FortuneKLinePoint, MonthlyTransitItem, PillarDetail, StartLuckInfo, TenGodClusterItem } from "../types";
+import type { AnnualTransitProfile, BaziFacetItem, BaziResult, BirthInput, ClassicalCitation, DaYunItem, ElementName, FortuneKLinePoint, MonthlyTransitItem, PillarDetail, StartLuckInfo, TenGodClusterItem, TrueSolarTimeResult } from "../types";
 import { SIXTY_JIAZI_DB } from "../data/baziSixtyJiazi";
 import { lookupLifeStageCanon } from "../data/baziTwelveStagesDB";
 import {
@@ -57,6 +57,10 @@ import {
   buildAdjacentHourAudit,
 } from "./baziClassicsAndRules";
 import { evaluateBaziShenSha } from "./baziShenShaEngine";
+import {
+  classifyBaziPatternState,
+  computeClashRootDecay,
+} from "./baziPatternStateEngine";
 
 export {
   GAN_ELEMENT,
@@ -88,15 +92,17 @@ const SOLAR_MONTH_APPROX = [
   "立秋・8月", "白露・9月", "寒露・10月", "立冬・11月", "大雪・12月", "小寒・次年1月",
 ];
 
-export function calculateBazi(input: BirthInput): BaziResult {
-  const trueSolar = computeTrueSolarTime(
-    input.date,
-    input.time,
-    input.longitude ?? 120.0,
-    input.timezoneOffset ?? 8,
-    input.latitude,
-    input.timeConvention ?? "true_solar"
-  );
+export function calculateBazi(input: BirthInput, precomputedTrueSolar?: TrueSolarTimeResult): BaziResult {
+  const trueSolar =
+    precomputedTrueSolar ??
+    computeTrueSolarTime(
+      input.date,
+      input.time,
+      input.longitude ?? 120.0,
+      input.timezoneOffset ?? 8,
+      input.latitude,
+      input.timeConvention ?? "true_solar"
+    );
   const { year, month, day, hour, minute } = trueSolar.solarDate;
 
   const solar = Solar.fromYmdHms(year, month, day, hour, minute, 0);
@@ -200,7 +206,7 @@ export function calculateBazi(input: BirthInput): BaziResult {
   }
 
   // Authentic《淵海子平》人元司令分野 (exact days after previous Jie determines active monthly commander!)
-  const prevJieExact = lunar.getPrevJie(true);
+  const prevJieExact = lunar.getPrevJie(false);
   const pjs = prevJieExact?.getSolar();
   const daysAfterJie = pjs
     ? Math.max(
@@ -243,12 +249,8 @@ export function calculateBazi(input: BirthInput): BaziResult {
   const monthMainEl = pillars[1].hiddenStems[0]?.element || ZHI_ELEMENT[monthZhi];
   const deLing = monthMainEl === dmEl || monthMainEl === resourceEl;
 
-  let deDiCount = 0;
-  for (const p of activePillars) {
-    if (p.zhiElement === dmEl || p.zhiElement === resourceEl || p.hiddenStems.some((h) => h.element === dmEl)) {
-      deDiCount += 1;
-    }
-  }
+  const rootDecay = computeClashRootDecay(activePillars, dmEl, resourceEl);
+  const deDiCount = rootDecay.deDiCount;
   let deShiCount = 0;
   const otherStemsForDeShi = isUnknownTime ? [pillars[0], pillars[1]] : [pillars[0], pillars[1], pillars[3]];
   for (const p of otherStemsForDeShi) {
@@ -260,8 +262,12 @@ export function calculateBazi(input: BirthInput): BaziResult {
   const envSupportWeight = Math.max(0, weights[dmEl] - dmSelfWeight) + weights[resourceEl];
   const strengthScore = Math.min(96, Math.max(4, Math.round((envSupportWeight / envTotalW) * 100)));
 
-  // True Follow-Weak requires zero roots, out of season, no stem helpers, and extreme weakness
-  const isTrueFollow = strengthScore < 16 && deDiCount === 0 && !deLing && deShiCount === 0;
+  const patternState = classifyBaziPatternState({
+    dayGan, monthZhi, strengthScore, deLing, deDiCount, deShiCount,
+    rootScore: rootDecay.rootScore, clashDecay: rootDecay.clashDecay,
+    elementPct: normalizedElementPcts,
+  });
+  const isTrueFollow = patternState.kind === "真從";
 
   let strengthLabel: BaziResult["dayMaster"]["strengthLabel"] = "中和";
   if (strengthScore >= 70) strengthLabel = "身極旺";
@@ -1198,6 +1204,7 @@ export function calculateBazi(input: BirthInput): BaziResult {
       xiYong,
       jiShen,
       tiaoHou: tiaoHou.text,
+      patternState,
     },
     elements,
     hourPillarExcluded: isUnknownTime || undefined,

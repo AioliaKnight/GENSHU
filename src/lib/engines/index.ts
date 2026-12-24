@@ -31,6 +31,8 @@ export * from "./ichingStructureEngine";
 export * from "./heluoLishuEngine";
 export * from "./meihuaEngine";
 export * from "./qimenLiveEngine";
+export * from "./daliurenEngine";
+export * from "./baziPatternStateEngine";
 export * from "./fengShuiAndCyclesEngine";
 export * from "./xuankongAndBazhaiEngine";
 export * from "./yangzhaiGuaEngine";

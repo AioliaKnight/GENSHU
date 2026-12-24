@@ -401,6 +401,13 @@ export interface BaziResult {
     xiYong: ElementName[];
     jiShen: ElementName[];
     tiaoHou: string;
+    patternState?: {
+      kind: "正格" | "假從" | "真從" | "專旺";
+      zhuanWangName?: "曲直" | "炎上" | "稼穡" | "從革" | "潤下";
+      rootScore: number;
+      clashDecay: number;
+      note: string;
+    };
   };
   elements: Record<ElementName, { count: number; weight: number; pct: number }>;
   hourPillarExcluded?: boolean;
@@ -592,6 +599,7 @@ export interface ZiWeiResult {
     earth: ZiWeiPlateSnapshot;
     human: ZiWeiPlateSnapshot;
   };
+  siHuaSchool?: "zhongzhou" | "quanshu";
 }
 
 export interface LiuYaoLine {
@@ -647,6 +655,27 @@ export interface LiuYaoResult {
     actionAdvice: string;
     traceBasis: string[];
   };
+  sanHeJu?: Array<{
+    kind: "動爻三合" | "日月三合";
+    branches: [string, string, string];
+    element: ElementName;
+    label: string;
+  }>;
+  fourSpirits?: {
+    yongShen: string;
+    yuanShen: string;
+    jiShen: string;
+    chouShen: string;
+    chain: string[];
+  };
+  fuShenEmergence?: Array<{
+    relative: string;
+    hiddenBranch: string;
+    flyingBranch: string;
+    flyingRelation: "飛生伏" | "飛克伏" | "伏生飛" | "伏克飛" | "比和";
+    canEmerge: boolean;
+    condition: string;
+  }>;
 }
 
 export interface YangzhaiGuaResult {

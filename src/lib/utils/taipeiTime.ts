@@ -21,6 +21,7 @@ const taipeiPartsFmt = new Intl.DateTimeFormat("en-US", {
   month: "numeric",
   day: "numeric",
   hour: "numeric",
+  minute: "numeric",
   hourCycle: "h23",
   weekday: "short",
 });
@@ -40,6 +41,7 @@ export interface TaipeiDateParts {
   month: number; // 1-12
   day: number;
   hour: number; // 0-23
+  minute: number; // 0-59
   weekday: number; // 0=日 … 6=六
 }
 
@@ -63,8 +65,31 @@ export function taipeiDateParts(date: Date = new Date()): TaipeiDateParts {
     month: Number(parts.month),
     day: Number(parts.day),
     hour: Number(parts.hour) % 24,
+    minute: Number(parts.minute) || 0,
     weekday: WEEKDAY_INDEX[parts.weekday] ?? 0,
   };
+}
+
+/**
+ * 將台北牆上時間轉成絕對時刻。Asia/Taipei 全年 UTC+8、無夏令時。
+ * 供奇門／六爻在 UTC 伺服器上以台北曆法排盤。
+ */
+export function taipeiWallTimeToDate(
+  year: number,
+  month: number,
+  day: number,
+  hour = 0,
+  minute = 0,
+  second = 0,
+): Date {
+  return new Date(Date.UTC(year, month - 1, day, hour - 8, minute, second));
+}
+
+/** 台北牆上時間的 YYYY-MM-DD HH:mm。 */
+export function taipeiDateTimeString(date: Date = new Date()): string {
+  const p = taipeiDateParts(date);
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${p.year}-${pad(p.month)}-${pad(p.day)} ${pad(p.hour)}:${pad(p.minute)}`;
 }
 
 /** 台北曆日的年份（流年切換以台北為準）。 */

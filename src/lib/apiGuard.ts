@@ -339,6 +339,7 @@ export function validateBirthInput(raw: unknown): BirthInputValidationResult {
       latitude: clampFiniteNumber(body.latitude, -90, 90, 25.03),
       timezoneOffset: clampFiniteNumber(body.timezoneOffset, -12, 14, 8),
       targetYear,
+      siHuaSchool: body.siHuaSchool === "quanshu" ? "quanshu" : body.siHuaSchool === "zhongzhou" ? "zhongzhou" : undefined,
     },
   };
 }
