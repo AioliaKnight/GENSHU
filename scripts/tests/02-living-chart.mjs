@@ -653,29 +653,19 @@ export async function run(ctx) {
       const baseline = updateMetaphysicalLivingState(analysis, {});
       assert.equal(baseline.observationCount, 0);
 
-      // High-stress EMA + fatigued/tense facial rPPG sensor should elevate guansha & shift YongShen/Qi
+      // High-stress EMA should elevate guansha & shift YongShen/Qi
       const stressed = updateMetaphysicalLivingState(analysis, {
         emaEntries: [
           { dateKey: "2026-12-10", questionId: "q1", axis: "S", score: 1, answeredAt: "2026-12-10T10:00:00Z" },
           { dateKey: "2026-12-11", questionId: "q2", axis: "R", score: 1, answeredAt: "2026-12-11T10:00:00Z" },
           { dateKey: "2026-12-12", questionId: "q3", axis: "S", score: 2, answeredAt: "2026-12-12T10:00:00Z" },
         ],
-        facialScan: {
-          capturedAt: "2026-12-14T09:00:00Z",
-          energyVerdict: "高張力硬撐",
-          eyeFatiguePct: 68,
-          browTensionPct: 64,
-          heartRateBpm: 92,
-          respRateRpm: 20,
-          maskingGapPct: 55,
-        },
         milestoneEvents: [
           { id: "m1", year: 2025, title: "高壓專案", domain: "health", valence: -1, intensity: 4 },
         ],
       });
 
-      assert.equal(stressed.observationCount, 5);
-      assert.equal(stressed.hasFacialSensor, true);
+      assert.equal(stressed.observationCount, 4);
       assert.equal(stressed.hasEmaSensor, true);
       const baseGuan = baseline.liveTenGods.find((g) => g.id === "guansha").liveScore;
       const stressGuan = stressed.liveTenGods.find((g) => g.id === "guansha").liveScore;
@@ -721,15 +711,6 @@ export async function run(ctx) {
           { dateKey: "2026-12-13", questionId: "q1", axis: "S", score: 1, answeredAt: "2026-12-13T10:00:00Z" },
           { dateKey: "2026-12-14", questionId: "q2", axis: "R", score: 2, answeredAt: "2026-12-14T10:00:00Z" },
         ],
-        facialScan: {
-          capturedAt: "2026-12-14T09:00:00Z",
-          energyVerdict: "高張力硬撐",
-          eyeFatiguePct: 65,
-          browTensionPct: 70,
-          heartRateBpm: 90,
-          respRateRpm: 19,
-          maskingGapPct: 50,
-        },
       });
 
       assert.equal(observed.v2Dynamics.calibrationAudit.hasObservation, true);
@@ -758,12 +739,34 @@ export async function run(ctx) {
       });
 
       assert.equal(payload.schemaVersion, LIVING_CHART_BACKUP_VERSION);
-      assert.equal(payload.keyCount, 3, "Must filter out non-genshu keys");
+      assert.equal(payload.keyCount, 2, "Must filter out retired facial keys and non-genshu keys");
       assert.equal("unrelated_evil_key" in payload.records, false);
+      assert.equal("genshu_facial_scan_latest_v1" in payload.records, false);
 
       const valid = parseAndValidateLivingChartBackup(JSON.stringify(payload));
       assert.equal(valid.valid, true, "Valid backup JSON must pass checksum");
-      assert.equal(valid.payload.keyCount, 3);
+      assert.equal(valid.payload.keyCount, 2);
+
+      const { fnv1a32 } = await import("../../src/lib/utils/mathCore.ts");
+      const legacyRecords = {
+        genshu_daily_ema_entries_v1: JSON.stringify([{ dateKey: "2026-12-14", axis: "S", score: 4 }]),
+        genshu_facial_scan_latest_v1: JSON.stringify({ heartRateBpm: 72, eyeFatiguePct: 30 }),
+        genshu_living_chart_demo: JSON.stringify({ ok: true }),
+      };
+      const legacyCanonical = JSON.stringify(
+        Object.keys(legacyRecords).sort().map((k) => [k, legacyRecords[k]]),
+      );
+      const legacyBackup = {
+        schemaVersion: LIVING_CHART_BACKUP_VERSION,
+        exportedAt: "2026-12-14T09:00:00.000Z",
+        keyCount: 3,
+        checksum: fnv1a32(legacyCanonical).toString(16).padStart(8, "0"),
+        records: legacyRecords,
+      };
+      const legacyRestored = parseAndValidateLivingChartBackup(JSON.stringify(legacyBackup));
+      assert.equal(legacyRestored.valid, true, "Older backups containing retired facial keys must still restore");
+      assert.equal(legacyRestored.payload.keyCount, 2, "Retired facial keys must be ignored on restore");
+      assert.equal("genshu_facial_scan_latest_v1" in legacyRestored.payload.records, false);
 
       const tampered = { ...payload, records: { ...payload.records, genshu_living_chart_demo: "tampered" } };
       const invalid = parseAndValidateLivingChartBackup(JSON.stringify(tampered));

@@ -111,10 +111,10 @@ export function computeKuramotoPhaseTrigger(params: {
   analysis: UnifiedAnalysisResponse;
   guanshaScore: number;
   yinxingScore: number;
-  hasFacialTension: boolean;
+  hasElevatedStrain: boolean;
   emaStressDelta: number;
 }): KuramotoPhaseTriggerResult {
-  const { analysis, guanshaScore, yinxingScore, hasFacialTension, emaStressDelta } = params;
+  const { analysis, guanshaScore, yinxingScore, hasElevatedStrain, emaStressDelta } = params;
 
   const clashCount = (analysis.bazi.classicalCombos ?? []).filter(
     (c) => c.polarity === "須救應提醒" || /沖|刑|害|破/.test(c.name),
@@ -139,7 +139,7 @@ export function computeKuramotoPhaseTrigger(params: {
       clashCount * 0.08 +
       huaJiCount * 0.06 +
       strainRatio * 0.22 +
-      (hasFacialTension ? 0.14 : 0) +
+      (hasElevatedStrain ? 0.14 : 0) +
       Math.max(0, emaStressDelta) * 0.02,
   );
 
@@ -393,7 +393,7 @@ export function computeSindySparseRules(params: {
  */
 export function computeCrpsAndKohCalibration(params: {
   priorStrainMu: number; // 0..100 predicted strain from classical chart
-  observedStressY: number | null; // 0..100 from EMA + facial rPPG
+  observedStressY: number | null; // 0..100 from EMA observations
   dayMasterShiftDelta: number;
 }): CrpsKohCalibrationAudit {
   const { priorStrainMu, observedStressY, dayMasterShiftDelta } = params;

@@ -22,7 +22,7 @@
 
 | 規範條文 | 核心要求 | GENSHU 實作對照 |
 | :--- | :--- | :--- |
-| **1.4.1 / Google Play Health** | 不得宣稱醫療診斷、醫療級心率／血壓監測或療效；凡涉鏡頭光影節律互動須明載「非醫療器材」聲明 | `FacialBioScanCard.tsx` 內建明確非醫療聲明、以「光影節律參考」取代心率／體檢用語；全站清除「處方／診斷／血壓」醫療化字詞（Test #30 守衛） |
+| **1.4.1 / Google Play Health** | 不得宣稱醫療診斷、醫療級心率／血壓監測或療效 | 全站清除「處方／診斷／血壓」醫療化字詞，並以自我覺察／能量狀態用語取代醫療宣稱（Test #30 守衛） |
 | **1.5 Developer Info** | 須提供有效且可開啟之支援網址與客服管道 | `/support` 頁面提供客服信箱（2 個工作日回覆）、訂閱管理教學與常見問題 |
 | **2.1 / 2.2 Completeness** | 正式上架版本不得出現 `Beta`、`搶先體驗`、`商業演示模式` 或失效外部付款按鈕 | 全面移除「Beta / 搶先體驗」標記與未開放付款選項；API 訊息不外洩環境變數或內部術語（Test #30 守衛） |
 | **2.3.7 / 4.1 Trademarks** | 中繼資料與介面文案不得暗示未授權之第三方機構或品牌背書（如 `NASA`、`ChatGPT`） | 全站中繼資料、Manifest、OG 卡與 UI 統一改用「VSOP87 高精度天文星曆」與中性說明（Test #30 守衛） |
@@ -52,7 +52,7 @@
 | **是否提供使用者要求刪除資料的方式？** | **是** | 刪除網址：`https://www.genshu.app/privacy#data-deletion`（本機一鍵清除＋7 工作日內信箱刪除） |
 | **是否與第三方分享資料（Data Shared）？** | **否** | 零廣告聯播網、零資料仲介、零數據出售 |
 | **目標受眾與內容分級** | **13 歲以上（歐盟 16 歲以上）／非兒童導向 App** | `/privacy` 明載兒童隱私保護條款（COPPA / GDPR-K），不主動蒐集未成年人個資 |
-| **權限揭露（Permissions）** | `CAMERA`（選用，僅活盤氣色光學體驗，即時記憶體運算零上傳）、`POST_NOTIFICATIONS`（選用，每日節氣提醒） | 詳見 `/privacy` 第三節與 `PERMISSION_DISCLOSURES` |
+| **權限揭露（Permissions）** | `POST_NOTIFICATIONS`（選用，每日節氣提醒） | 詳見 `/privacy` 第三節與 `PERMISSION_DISCLOSURES` |
 
 ---
 
@@ -70,7 +70,7 @@ npm run test:e2e # 確認 /privacy、/terms、/support 於 Desktop/Mobile × Yan
 
 為徹底防範 Apple 4.2（拒絕單純 WebView 套殼）審查風險，所有雙端封裝（旗艦與四窯單品）於送審前必須逐項驗證以下原生價值：
 
-1. **零網路全功能離線排盤**：99 座純 TypeScript 引擎與 108 座原典詞庫內嵌於 App 封包內；審核人員開啟飛航模式後，仍可完整執行真太陽時八字、紫微十二宮、西占星盤、78 張塔羅抽牌與活盤實驗室推演。
+1. **零網路全功能離線排盤**：純 TypeScript 引擎與原典詞庫座數以 L0 [`docs/PROJECT_STATE.generated.md`](./PROJECT_STATE.generated.md) 為準，並內嵌於 App 封包內；審核人員開啟飛航模式後，仍可完整執行真太陽時八字、紫微十二宮、西占星盤、78 張塔羅抽牌與活盤實驗室推演。
 2. **原生觸覺與儀式互動（Capacitor Haptics）**：塔羅抽牌、易經六爻擲幣、盧恩擲石、活盤 52 題心理量表作答皆綁定細微原生觸覺回饋。
 3. **原生本地排程推播與桌面 Widget**：支援 iOS Local Notifications（每日定心儀軌提醒）與 WidgetKit（鎖屏／桌面顯示今日五行氣場與節律提醒）。
 4. **原生帳號與內購閉環**：整合 Sign in with Apple（對齊 Google OAuth 並列顯示）與 StoreKit 2 / Google Play Billing 原生訂閱管理與 Restore Purchases 按鈕。

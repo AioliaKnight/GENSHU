@@ -5,9 +5,9 @@
  * - Metaphysical state variables (Five-Element Dynamic Qi, Ten-God Functional Tension,
  *   Day-Master Strength Posterior, Four-Layer YongShen Mode Weights, and Flying-Star
  *   Palace Resonance) form the PRIMARY latent state space.
- * - Modern psychometrics (Daily EMA Pulses), on-device biosignals (EAR/PERCLOS & dual-band
- *   POS rPPG), and milestone events act strictly as OBSERVATION SENSORS that confirm,
- *   challenge, and calibrate the metaphysical parameters in real time.
+ * - Modern psychometrics (Daily EMA Pulses) and milestone events act strictly as
+ *   OBSERVATION SENSORS that confirm, challenge, and calibrate the metaphysical
+ *   parameters in real time.
  *
  * Clean-room deterministic TypeScript implementation. Does NOT mutate any classic engine.
  */
@@ -41,20 +41,9 @@ export type {
 };
 
 export const METAPHYSICAL_CORE_VERSION = "Metaphysics-First-v2.0";
-export const FACIAL_SCAN_STORAGE_KEY = "genshu_facial_scan_latest_v1";
 
 export type TenGodGroupId = "bijie" | "shishang" | "caixing" | "guansha" | "yinxing";
 export type YongShenModeId = "tiaoHou" | "fuYi" | "tongGuan" | "geJu";
-
-export interface StoredFacialScanSnapshot {
-  capturedAt: string;
-  energyVerdict: string;
-  eyeFatiguePct: number;
-  browTensionPct: number;
-  heartRateBpm: number;
-  respRateRpm: number;
-  maskingGapPct: number;
-}
 
 export interface FiveElementQiState {
   element: ElementName;
@@ -69,7 +58,7 @@ export interface TenGodTensionNode {
   name: string;
   plainRole: string;
   classicalScore: number; // 0-100
-  liveScore: number; // 0-100 after EMA + facial sensors
+  liveScore: number; // 0-100 after EMA sensors
   delta: number;
   interpretation: string;
 }
@@ -99,7 +88,6 @@ export interface MetaphysicalPriorState {
 
 export interface MetaphysicalObservationInput {
   emaEntries?: DailyEmaEntry[];
-  facialScan?: StoredFacialScanSnapshot | null;
   milestoneEvents?: MilestoneResonanceEvent[];
 }
 
@@ -123,7 +111,6 @@ export interface MetaphysicalLivingCoreResult {
   dayMasterShiftNote: string;
   shichenConfidencePct: number;
   observationCount: number;
-  hasFacialSensor: boolean;
   hasEmaSensor: boolean;
   qiConditionBadge: string;
   qiConditionSummary: string;
@@ -363,7 +350,6 @@ export function updateMetaphysicalLivingState(
   const emaEntries = (observations.emaEntries ?? []).filter((e) =>
     /^\d{4}-\d{2}-\d{2}$/.test(e.dateKey),
   );
-  const facial = observations.facialScan ?? null;
   const milestones = observations.milestoneEvents ?? [];
 
   // Map EMA entries (S=官殺承壓反面, C=自律/官印, E=食傷外放, O=食傷創意, A=比印人和, R=抗壓回彈)
@@ -423,35 +409,6 @@ export function updateMetaphysicalLivingState(
     }
   }
 
-  // On-Device Facial & Dual-Band POS rPPG Sensor -> Metaphysical Qi Translation
-  if (facial) {
-    const fatigueHigh = facial.eyeFatiguePct >= 52;
-    const tensionHigh = facial.browTensionPct >= 50 || facial.heartRateBpm >= 84;
-    const maskingHigh = facial.maskingGapPct >= 40;
-
-    if (tensionHigh || maskingHigh) {
-      // Sympathetic overdrive -> 火氣偏燥、官殺緊繃、水氣與印星待補
-      elShift["火"] += 3.2;
-      elShift["水"] -= 2.8;
-      godShift.guansha += 7;
-      godShift.yinxing -= 6;
-    }
-    if (fatigueHigh) {
-      // Eye fatigue / PERCLOS high -> 食傷洩氣過多、比印元氣偏低
-      elShift[resEl] -= 2.2;
-      elShift[outEl] += 1.6;
-      godShift.bijie -= 5;
-      godShift.shishang += 4;
-    }
-    if (!tensionHigh && !fatigueHigh && facial.heartRateBpm <= 76) {
-      // Calm & steady -> 五行流通平和、印星護持充足
-      elShift["水"] += 1.6;
-      elShift[resEl] += 1.5;
-      godShift.yinxing += 5;
-      godShift.guansha -= 3;
-    }
-  }
-
   // Milestone Resonance -> Day-Master Strength Calibration
   let strengthDelta = 0;
   for (const ev of milestones) {
@@ -504,14 +461,14 @@ export function updateMetaphysicalLivingState(
     geJu: 0,
   };
 
-  if (facial && (facial.browTensionPct >= 50 || facial.heartRateBpm >= 84)) {
+  if (emaStressDelta >= 2) {
     modeAdjust.tiaoHou += 14; // Urgent climate / nervous cooling
   }
-  if (godShift.guansha >= 5 || (facial && facial.eyeFatiguePct >= 52)) {
+  if (godShift.guansha >= 5) {
     modeAdjust.fuYi += 12; // Day master needs rest & resource support
     modeAdjust.tongGuan += 8; // Bridge officer pressure via resource
   }
-  if (godShift.guansha <= 0 && (!facial || facial.eyeFatiguePct < 45)) {
+  if (godShift.guansha <= 0) {
     modeAdjust.geJu += 10; // Smooth conditions -> lean into native talent pattern
   }
 
@@ -550,7 +507,7 @@ export function updateMetaphysicalLivingState(
   const weakestEl = [...liveFiveElements].sort((a, b) => a.liveQiPct - b.liveQiPct)[0];
   const strongestEl = [...liveFiveElements].sort((a, b) => b.liveQiPct - a.liveQiPct)[0];
 
-  const observationCount = emaEntries.length + milestones.length + (facial ? 1 : 0);
+  const observationCount = emaEntries.length + milestones.length;
   const shichenConfidencePct = Math.round(
     clamp(
       prior.shichenInvariancePct + Math.min(8, milestones.length * 2.5),
@@ -569,7 +526,7 @@ export function updateMetaphysicalLivingState(
   if (guanshaLive - yinxingLive >= 16) {
     qiConditionBadge = "官殺偏重・宜補印調候";
     qiConditionSummary = `現實壓力（官殺 ${guanshaLive}）高於修復護持（印綬 ${yinxingLive}），盤面上「${strongestEl.element}」氣累積過多而缺乏「${weakestEl.element}」氣緩衝，當務之急是先降載護神，再談衝刺。`;
-  } else if (facial && facial.eyeFatiguePct >= 52) {
+  } else if (emaStressDelta >= 4) {
     qiConditionBadge = "氣虛神疲・先養元氣";
     qiConditionSummary = `近況打卡顯示精力正在透支，盤面優先啟動「${activeYongShen.label}」，建議把多餘輸出收回，優先補回「${weakestEl.element}」對應的日常修復節奏。`;
   }
@@ -583,7 +540,6 @@ export function updateMetaphysicalLivingState(
 
   const sensorParts: string[] = [];
   if (emaEntries.length > 0) sensorParts.push(`已納入 ${emaEntries.length} 筆每日體感打卡`);
-  if (facial) sensorParts.push(`已納入鏡頭氣色與心率（${facial.heartRateBpm} bpm）`);
   if (milestones.length > 0) sensorParts.push(`已納入 ${milestones.length} 筆人生大事驗證`);
   const sensorConfirmation =
     sensorParts.length > 0
@@ -624,7 +580,7 @@ export function updateMetaphysicalLivingState(
     analysis,
     guanshaScore: guanshaLive,
     yinxingScore: yinxingLive,
-    hasFacialTension: Boolean(facial && (facial.browTensionPct >= 50 || facial.heartRateBpm >= 84)),
+    hasElevatedStrain: emaStressDelta >= 2,
     emaStressDelta,
   });
 
@@ -648,22 +604,8 @@ export function updateMetaphysicalLivingState(
   const priorStrainMu = clamp(50 + (priorGuan - priorYin) * 0.65, 15, 88);
 
   let observedStressY: number | null = null;
-  if (emaEntries.length > 0 || facial) {
-    let sumY = 0;
-    let countY = 0;
-    if (emaEntries.length > 0) {
-      sumY += clamp(50 + emaStressDelta * 3.2, 10, 95);
-      countY += 1;
-    }
-    if (facial) {
-      const facialStrain =
-        facial.browTensionPct * 0.45 +
-        facial.eyeFatiguePct * 0.3 +
-        clamp((facial.heartRateBpm - 62) * 1.4, 0, 40) * 0.25;
-      sumY += clamp(facialStrain, 10, 95);
-      countY += 1;
-    }
-    observedStressY = sumY / countY;
+  if (emaEntries.length > 0) {
+    observedStressY = clamp(50 + emaStressDelta * 3.2, 10, 95);
   }
 
   const calibrationAudit = computeCrpsAndKohCalibration({
@@ -683,7 +625,6 @@ export function updateMetaphysicalLivingState(
     dayMasterShiftNote,
     shichenConfidencePct,
     observationCount,
-    hasFacialSensor: facial !== null,
     hasEmaSensor: emaEntries.length > 0,
     qiConditionBadge,
     qiConditionSummary,

@@ -6,7 +6,6 @@
  */
 
 export {
-  FACIAL_SCAN_STORAGE_KEY,
   METAPHYSICAL_CORE_VERSION,
   extractMetaphysicalPriorState,
   updateMetaphysicalLivingState,
@@ -15,7 +14,6 @@ export {
   type MetaphysicalLivingCoreResult,
   type MetaphysicalObservationInput,
   type MetaphysicalPriorState,
-  type StoredFacialScanSnapshot,
   type TenGodGroupId,
   type TenGodTensionNode,
   type YongShenModeId,

@@ -1355,7 +1355,7 @@ export function LivingChartTheoryWhitepaper({
     },
     {
       code: "第 3 層",
-      name: "15 秒每日打卡 × 氣色與倦怠快篩",
+      name: "15 秒每日打卡 × 倦怠快篩",
       plain: "每天只挑最能認識你的一小題，搭配 IPIP 五大與榮格八維情境問答，把「最近太累」跟「長期性格」分開。",
       tags: ["每日 15 秒", "心理測驗"],
     },
@@ -1688,7 +1688,7 @@ export function LivingChartTheoryWhitepaper({
             活盤運作流程
           </span>
           <h3 className="font-serif text-lg font-bold text-[var(--text-main)]">
-            以命理為主體、科學為觀測器：從五行十神出發，靠日常體感與氣色持續校準用神
+            以命理為主體、科學為觀測器：從五行十神出發，靠日常體感持續校準用神
           </h3>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
