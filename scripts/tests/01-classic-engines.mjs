@@ -3227,6 +3227,32 @@ export async function run(ctx) {
     assert.equal(dlrA.verdictSummary, dlrB.verdictSummary, "DaLiuRen prose must be deterministic");
     assert.ok(dlrA.fourClassesSummary && dlrA.zongmenExplanation && dlrA.classicalCitation?.citationLabel.startsWith("依據："));
     assert.equal(JSON.stringify(dlrA.classicalCitation).includes("ruleId"), false, "DaLiuRen citation must omit ruleId");
+
+    const biyong = castDaLiuRenOracle("比用", new Date("2026-03-02T09:10:00+08:00"));
+    const biyongClass = (biyong.fourClasses || []).find((c) => c.upper === biyong.transmissions[0].branch);
+    assert.ok(biyongClass, "Biyong first transmission must come from a four-class upper spirit");
+    assert.ok(
+      biyong.fourClassesSummary?.includes(biyongClass.label) && biyong.fourClassesSummary.includes(biyong.transmissions[0].branch),
+      "Biyong four-class prose must name the class that actually produced 初傳",
+    );
+    assert.equal(
+      biyong.fourClassesSummary?.includes("先由一課日陽發動") && biyong.transmissions[0].branch !== biyong.fourClasses?.[0]?.upper,
+      false,
+      "Biyong must not claim the first ke initiated when 初傳 came from another class",
+    );
+
+    const shehai = castDaLiuRenOracle("涉害", new Date("2026-03-01T01:10:00+08:00"));
+    const shehaiClass = (shehai.fourClasses || []).find((c) => c.upper === shehai.transmissions[0].branch);
+    assert.ok(shehaiClass, "Shehai first transmission must come from a four-class upper spirit");
+    assert.ok(
+      shehai.fourClassesSummary?.includes(shehaiClass.label) && shehai.fourClassesSummary.includes(shehai.transmissions[0].branch),
+      "Shehai four-class prose must name the class that actually produced 初傳",
+    );
+    assert.equal(
+      /畢法賦/.test(shehai.classicalCitation?.citationLabel || "") && shehai.classicalCitation?.bookTitle === "前後引從",
+      false,
+      "Shehai must not cite an unmatched 前後引從 passage",
+    );
   });
 
 }

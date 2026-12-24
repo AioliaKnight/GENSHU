@@ -9,7 +9,8 @@ import {
   type DaLiuRenClassicalPassage,
 } from "../data/daliurenCanonDB";
 import { SANMING_CORE_PASSAGES_DB, type SanmingCorePassage } from "../data/sanmingRishi120DB";
-import { fnv1a32, pickByFingerprint } from "../utils/mathCore";
+import { pickByFingerprint } from "../utils/mathCore";
+import { joinZhClause, sanitizeJoinPunctuation, stripTrailingStop } from "../utils/dedupeNarrative";
 
 export interface PatternStateLike {
   kind: "正格" | "假從" | "真從" | "專旺";
@@ -18,7 +19,6 @@ export interface PatternStateLike {
   clashDecay: number;
   note: string;
 }
-import { joinZhClause, sanitizeJoinPunctuation, stripTrailingStop } from "../utils/dedupeNarrative";
 
 export interface ReadableClassicalCitation {
   citationLabel: string;
@@ -44,6 +44,7 @@ export interface DaLiuRenProseInput {
   dayStem?: string;
   dayBranch?: string;
   dayNight?: string;
+  heavenPlate?: Record<string, string>;
 }
 
 export interface DaLiuRenProseBundle {
@@ -133,13 +134,48 @@ function chartFingerprint(oracle: DaLiuRenProseInput): string {
   ].join("|");
 }
 
-function initiatingClass(classes: DaLiuRenProseInput["fourClasses"]): NonNullable<DaLiuRenProseInput["fourClasses"]>[number] | undefined {
+function initiatingClass(
+  classes: DaLiuRenProseInput["fourClasses"],
+  firstBranch: string,
+): NonNullable<DaLiuRenProseInput["fourClasses"]>[number] | undefined {
   if (!classes?.length) return undefined;
+  const matched = classes.filter((c) => c.upper === firstBranch);
   return (
-    classes.find((c) => c.relation === "下賊上") ||
-    classes.find((c) => c.relation === "上克下") ||
-    classes[0]
+    matched.find((c) => c.relation === "下賊上") ||
+    matched.find((c) => c.relation === "上克下") ||
+    matched[0]
   );
+}
+
+const YANG_BRANCHES = new Set(["子", "寅", "辰", "午", "申", "戌"]);
+const SANHE_GROUPS = [
+  ["寅", "午", "戌"],
+  ["亥", "卯", "未"],
+  ["申", "子", "辰"],
+  ["巳", "酉", "丑"],
+] as const;
+
+function matchBifaFuPassage(oracle: DaLiuRenProseInput): DaLiuRenClassicalPassage | null {
+  const branches = oracle.transmissions.map((t) => t.branch);
+  const matched: DaLiuRenClassicalPassage[] = [];
+  const kuiDuTianMen =
+    branches[0] === "戌" &&
+    (oracle.heavenPlate?.["亥"] === "戌" ||
+      (oracle.fourClasses || []).some((c) => c.upper === "戌" && c.lower === "亥"));
+  if (kuiDuTianMen) {
+    const row = BIFA_FU_CORE_DB.find((p) => p.ruleId === "BIFF-11");
+    if (row) matched.push(row);
+  }
+  if (SANHE_GROUPS.some((group) => group.every((b) => branches.includes(b)))) {
+    const row = BIFA_FU_CORE_DB.find((p) => p.ruleId === "BIFF-12");
+    if (row) matched.push(row);
+  }
+  if (branches.length === 3 && (branches.every((b) => YANG_BRANCHES.has(b)) || branches.every((b) => !YANG_BRANCHES.has(b)))) {
+    const row = BIFA_FU_CORE_DB.find((p) => p.ruleId === "BIFF-04");
+    if (row) matched.push(row);
+  }
+  if (matched.length === 0) return null;
+  return pickByFingerprint(chartFingerprint(oracle), "dlr-bifa-matched", matched);
 }
 
 export function composeDaLiuRenProse(oracle: DaLiuRenProseInput): DaLiuRenProseBundle {
@@ -157,14 +193,16 @@ export function composeDaLiuRenProse(oracle: DaLiuRenProseInput): DaLiuRenProseB
     `從初傳到末傳，這課走的是「${t1.general.name}、${t2.general.name}、${t3.general.name}」這條線，課體屬【${methodName}】。${meaning}。`,
   ];
 
-  const start = initiatingClass(oracle.fourClasses);
+  const start = initiatingClass(oracle.fourClasses, t1.branch);
   const classLines = (oracle.fourClasses || [])
     .map((c) => `${c.label}下「${c.lower}」上「${c.upper}」見${c.relation}`)
     .join("；");
   const fourClassesSummary = sanitizeJoinPunctuation(
     start
-      ? `四課裡先由${start.label}發動（下「${start.lower}」上「${start.upper}」，關係為${start.relation}）。其餘課象：${classLines}。本課採${oracle.dayNight || "晝夜未標"}，貴人落「${oracle.guirenBranch || "未標"}」，天將${oracle.guirenDirection || "順逆未標"}。`
-      : `本課四課資料不足，先以課體【${methodName}】與三傳為準。`,
+      ? `初傳「${t1.branch}」取自${start.label}（下「${start.lower}」上「${start.upper}」，關係為${start.relation}）。四課全貌：${classLines}。本課採${oracle.dayNight || "晝夜未標"}，貴人落「${oracle.guirenBranch || "未標"}」，天將${oracle.guirenDirection || "順逆未標"}。`
+      : oracle.fourClasses?.length
+        ? `初傳「${t1.branch}」由【${methodName}】取出，並非直接對應某一課的上神。四課全貌：${classLines}。本課採${oracle.dayNight || "晝夜未標"}，貴人落「${oracle.guirenBranch || "未標"}」，天將${oracle.guirenDirection || "順逆未標"}。`
+        : `本課四課資料不足，先以課體【${methodName}】與三傳為準。`,
   );
 
   const zongmenExplanation = sanitizeJoinPunctuation(
@@ -177,9 +215,8 @@ export function composeDaLiuRenProse(oracle: DaLiuRenProseInput): DaLiuRenProseB
   );
 
   const canonId = ZONGMEN_RULE_TO_CANON[oracle.method.id] || "DLRQ-02";
-  const bifafu = pickByFingerprint(fingerprint, "dlr-bifa", BIFA_FU_CORE_DB);
-  const useBifa = fnv1a32(`${fingerprint}|cite-mix`) % 3 === 0;
-  const classicalCitation = fromDaLiuRenPassage(useBifa ? bifafu : findDaLiuRenPassage(canonId));
+  const matchedBifa = matchBifaFuPassage(oracle);
+  const classicalCitation = fromDaLiuRenPassage(matchedBifa || findDaLiuRenPassage(canonId));
 
   return {
     verdictSummary: sanitizeJoinPunctuation(pickByFingerprint(fingerprint, "dlr-verdict", skeletons)),
