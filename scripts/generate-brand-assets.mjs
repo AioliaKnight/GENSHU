@@ -18,9 +18,9 @@ const ENSO = "M36.37 15.92L36.73 17.55L36.95 19.20L37.01 20.88L36.91 22.53L36.71
 const TAIJI = "M 23.07 10.54 A 9.95 9.95 0 0 1 16.93 29.46 A 4.975 4.975 0 0 1 20.00 20.00 A 4.975 4.975 0 0 0 23.07 10.54 Z";
 
 export const COLORWAYS = {
-  celadon:     { bg: "#3A6D66", fg: "#F8F5EE", sub: "#D8E7E3", accent: "#D8C29D", pivot: "#DC6046", tile: "#3A6D66", enso: "#F8F5EE", cutout: "#3A6D66" },
+  celadon:     { bg: "#3A6D66", fg: "#F8F5EE", sub: "#D8E7E3", accent: "#DFC79A", pivot: "#DC6046", tile: "#3A6D66", enso: "#F8F5EE", cutout: "#3A6D66" },
   white:       { bg: "#FFFFFF", fg: "#211E1B", sub: "#595249", accent: "#3C6E67", pivot: "#DC6046", tile: "#3A6D66", enso: "#F8F5EE", cutout: "#3A6D66" },
-  obsidian:    { bg: "#141311", fg: "#DFC79A", sub: "#C8B08A", accent: "#C8B08A", pivot: "#DC6046", tile: "#141311", enso: "#DFC79A", cutout: "#141311" },
+  obsidian:    { bg: "#141311", fg: "#DFC79A", sub: "#ABA397", accent: "#DFC79A", pivot: "#DC6046", tile: "#141311", enso: "#DFC79A", cutout: "#141311" },
   transparent: { bg: null,      fg: "#211E1B", sub: "#595249", accent: "#3C6E67", pivot: "#DC6046", tile: "#3A6D66", enso: "#F8F5EE", cutout: "#3A6D66" },
   "mono-black":{ bg: null,      fg: "#111111", sub: "#111111", accent: "#111111", pivot: "#111111", tile: "#111111", enso: "#FFFFFF", cutout: "#111111" },
   "mono-white":{ bg: null,      fg: "#FFFFFF", sub: "#FFFFFF", accent: "#FFFFFF", pivot: "#FFFFFF", tile: "#FFFFFF", enso: "#111111", cutout: "#FFFFFF" },
@@ -133,9 +133,9 @@ function printAssets() {
     "print/seal-cinnabar.svg": svg(480, 480, "GENSHU cinnabar seal", seal(240, 240, 420, cel), null),
     "print/letterhead-a4.svg": svg(794, 1123, "GENSHU letterhead A4",
       tileMark(84, 84, 88, whi) + text("GENSHU", 152, 92, 0.04, "#211E1B") + text("ZH_TIGHT", 158 + textW("GENSHU", 0.04), 92, 0.046, "#3C362F") +
-      `<rect x="64" y="150" width="666" height="2" fill="#3C6E67"/><rect x="64" y="156" width="666" height="1" fill="#D8C29D"/>` +
+      `<rect x="64" y="150" width="666" height="2" fill="#3C6E67"/><rect x="64" y="156" width="666" height="1" fill="#82602D"/>` +
       `<text x="64" y="1052" font-family="sans-serif" font-size="15" fill="#595249">genshu.app</text>` +
-      `<rect x="64" y="1024" width="666" height="1" fill="#D8C29D"/>`, "#FFFFFF"),
+      `<rect x="64" y="1024" width="666" height="1" fill="#82602D"/>`, "#FFFFFF"),
     "print/business-card-front.svg": svg(1063, 638, "GENSHU business card front",
       tileMark(531, 252, 300, cel) + text("GENSHU", 531, 486, 0.06, cel.fg, "center") + text("ZH_TIGHT", 531, 552, 0.04, cel.sub, "center"), cel.bg),
     "print/business-card-back.svg": svg(1063, 638, "GENSHU business card back",
@@ -149,7 +149,7 @@ function printAssets() {
       text("REPORT_TITLE", 397, 730, 0.085, obs.fg, "center") + text("REPORT_SUB", 397, 806, 0.036, obs.sub, "center") +
       text("GENSHU_APP", 397, 1000, 0.022, obs.accent, "center"), obs.bg),
     "print/sticker-round-60mm.svg": svg(708, 708, "GENSHU round sticker 60mm",
-      `<circle cx="354" cy="354" r="350" fill="#3A6D66"/><circle cx="354" cy="354" r="322" fill="none" stroke="#D8C29D" stroke-opacity="0.6" stroke-width="2"/>` +
+      `<circle cx="354" cy="354" r="350" fill="#3A6D66"/><circle cx="354" cy="354" r="322" fill="none" stroke="#DFC79A" stroke-opacity="0.6" stroke-width="2"/>` +
       mark(354, 300, 330, cel) + text("GENSHU", 354, 560, 0.055, cel.fg, "center") + text("ZH_TIGHT", 354, 624, 0.04, cel.sub, "center"), null),
   };
 }
@@ -159,9 +159,9 @@ function printAssets() {
  * gradients are confined to texture backgrounds (never on the mark itself).
  * Zero drop shadows throughout. TAROT stays latin-only per CIS iron rule. */
 const GROUNDS = {
-  celadon:  { bg: "#3A6D66", ink: "#F8F5EE", sub: "#D8E7E3", accent: "#D8C29D", pivot: "#DC6046", cw: "celadon" },
+  celadon:  { bg: "#3A6D66", ink: "#F8F5EE", sub: "#D8E7E3", accent: "#DFC79A", pivot: "#DC6046", cw: "celadon" },
   white:    { bg: "#F8F5EE", ink: "#211E1B", sub: "#595249", accent: "#3C6E67", pivot: "#DC6046", cw: "white" },
-  obsidian: { bg: "#141311", ink: "#DFC79A", sub: "#C8B08A", accent: "#C8B08A", pivot: "#DC6046", cw: "obsidian" },
+  obsidian: { bg: "#141311", ink: "#DFC79A", sub: "#ABA397", accent: "#DFC79A", pivot: "#DC6046", cw: "obsidian" },
 };
 const star4 = (cx, cy, rad, fill, op = 1) =>
   `<path d="M${r(cx)} ${r(cy - rad)} Q${r(cx + rad * 0.16)} ${r(cy - rad * 0.16)} ${r(cx + rad)} ${r(cy)} Q${r(cx + rad * 0.16)} ${r(cy + rad * 0.16)} ${r(cx)} ${r(cy + rad)} Q${r(cx - rad * 0.16)} ${r(cy + rad * 0.16)} ${r(cx - rad)} ${r(cy)} Q${r(cx - rad * 0.16)} ${r(cy - rad * 0.16)} ${r(cx)} ${r(cy - rad)} Z" fill="${fill}" fill-opacity="${op}"/>`;
@@ -266,15 +266,15 @@ function patternAssets() {
 
 /* ---------------- Sub-brands: TAROT / BAZI / ZIWEI ---------------- */
 const SUBS = {
-  tarot: { en: "TAROT", zh: null, ground: "#284664", accent: "#C9A66B", label: "GENSHU · TAROT" },
-  bazi:  { en: "BAZI", zh: "ZH_BAZI", ground: "#8F3B35", accent: "#C9A66B", label: "GENSHU · BAZI" },
+  tarot: { en: "TAROT", zh: null, ground: "#284664", accent: "#DFC79A", label: "GENSHU · TAROT" },
+  bazi:  { en: "BAZI", zh: "ZH_BAZI", ground: "#8F3B35", accent: "#DFC79A", label: "GENSHU · BAZI" },
   ziwei: { en: "ZIWEI", zh: "ZH_ZIWEI", ground: "#463B57", accent: "#D2D7E0", label: "GENSHU · ZIWEI" },
 };
 function subCW(sub, kind) {
   const base = { pivot: "#DC6046" };
   if (kind === "ground") return { ...base, bg: sub.ground, fg: "#F8F5EE", sub: "#E4DDD2", accent: sub.accent, tile: sub.ground, enso: "#F8F5EE", cutout: sub.ground };
   if (kind === "white") return { ...base, bg: "#FFFFFF", fg: "#211E1B", sub: "#595249", accent: sub.ground, tile: sub.ground, enso: "#F8F5EE", cutout: sub.ground };
-  if (kind === "obsidian") return { ...base, bg: "#141311", fg: "#DFC79A", sub: "#C8B08A", accent: sub.accent, tile: "#141311", enso: "#DFC79A", cutout: "#141311" };
+  if (kind === "obsidian") return { ...base, bg: "#141311", fg: "#DFC79A", sub: "#ABA397", accent: sub.accent, tile: "#141311", enso: "#DFC79A", cutout: "#141311" };
   if (kind === "mono-black") return { ...base, pivot: "#111111", bg: null, fg: "#111111", sub: "#111111", accent: "#111111", tile: "#111111", enso: "#FFFFFF", cutout: "#111111" };
   return { ...base, pivot: "#FFFFFF", bg: null, fg: "#FFFFFF", sub: "#FFFFFF", accent: "#FFFFFF", tile: "#FFFFFF", enso: "#111111", cutout: "#FFFFFF" };
 }
@@ -363,7 +363,7 @@ function socialExtAssets() {
   const frame = (ringColor, accent, title) => svg(1080, 1080, title,
     ring(540, 540, 500, ringColor, 1, 26) + ring(540, 540, 462, accent, 0.85, 3, "2 10") +
     star4(540, 40, 26, accent, 1) + `<circle cx="540" cy="1040" r="14" fill="#DC6046"/>`, null);
-  out["social/avatar-frame-celadon.svg"] = frame("#3A6D66", "#D8C29D", "GENSHU avatar frame (celadon)");
+  out["social/avatar-frame-celadon.svg"] = frame("#3A6D66", "#DFC79A", "GENSHU avatar frame (celadon)");
   out["social/avatar-frame-gold.svg"] = frame("#141311", "#DFC79A", "GENSHU avatar frame (obsidian gold)");
   out["social/youtube-banner-2560x1440.svg"] = svg(2560, 1440, "GENSHU YouTube banner",
     `<defs><pattern id="p" width="240" height="240" patternUnits="userSpaceOnUse">${patternBody("enso-orbit", cel)}</pattern></defs><rect width="2560" height="1440" fill="url(#p)" opacity="0.4"/>` +
@@ -426,7 +426,7 @@ function applicationAssets() {
       `<rect x="120" y="220" width="1680" height="2" fill="${whi.accent}"/>` +
       text("CHAPTER", 120, 380, 0.09, whi.ink) +
       [0, 1, 2].map((i) => `<circle cx="140" cy="${520 + i * 130}" r="7" fill="#DC6046"/>` + text("BODY_LINE", 190, 538 + i * 130, 0.055, whi.sub)).join("") +
-      `<rect x="120" y="980" width="1680" height="1" fill="#D8C29D"/>` + text("GENSHU_APP", 120, 1030, 0.02, whi.accent), "#FFFFFF"),
+      `<rect x="120" y="980" width="1680" height="1" fill="#82602D"/>` + text("GENSHU_APP", 120, 1030, 0.02, whi.accent), "#FFFFFF"),
     "application/presentation-section-1920x1080.svg": svg(1920, 1080, "GENSHU presentation section divider",
       `<defs><pattern id="p" width="240" height="240" patternUnits="userSpaceOnUse">${patternBody("star-track", obs)}</pattern></defs><rect width="1920" height="1080" fill="url(#p)" opacity="0.45"/>` +
       songCorners(72, 72, 1776, 936, 96, obs.accent, 0.9, 3) +
@@ -435,21 +435,21 @@ function applicationAssets() {
     "application/report-inner-a4.svg": svg(794, 1123, "GENSHU report inner page A4",
       tileMark(84, 84, 80, COLORWAYS.white) + text("GENSHU", 146, 92, 0.036, whi.ink) +
       text("REPORT_SUB", 730, 92, 0.028, whi.sub, "center") +
-      `<rect x="64" y="140" width="666" height="2" fill="#3C6E67"/><rect x="64" y="146" width="666" height="1" fill="#D8C29D"/>` +
+      `<rect x="64" y="140" width="666" height="2" fill="#3C6E67"/><rect x="64" y="146" width="666" height="1" fill="#82602D"/>` +
       text("CHAPTER", 64, 260, 0.07, whi.ink) +
       Array.from({ length: 9 }, (_, i) => `<rect x="64" y="${330 + i * 62}" width="${666 - (i % 3) * 90}" height="9" rx="4" fill="#E7DFCF"/>`).join("") +
       divider(397, 940, 320, whi) +
-      `<rect x="64" y="1024" width="666" height="1" fill="#D8C29D"/>` +
+      `<rect x="64" y="1024" width="666" height="1" fill="#82602D"/>` +
       `<text x="64" y="1056" font-family="sans-serif" font-size="14" fill="#595249">genshu.app</text>` +
       `<text x="730" y="1056" font-family="sans-serif" font-size="14" fill="#595249" text-anchor="end">1</text>`, "#FFFFFF"),
     "application/certificate-a4-landscape.svg": svg(1123, 794, "GENSHU certificate A4 landscape",
-      songCorners(44, 44, 1035, 706, 92, "#C9A66B", 0.95, 3) +
+      songCorners(44, 44, 1035, 706, 92, "#82602D", 0.95, 3) +
       `<rect x="64" y="64" width="995" height="666" fill="none" stroke="#3C6E67" stroke-opacity="0.5"/>` +
       tileMark(561, 190, 150, COLORWAYS.white) + text("CERT_ZH", 561, 420, 0.11, whi.ink, "center") +
       text("CERT_SUB", 561, 492, 0.036, whi.sub, "center") + divider(561, 556, 420, whi) +
       text("NAME_PLACEHOLDER", 300, 672, 0.055, whi.ink, "center") + seal(840, 640, 130, COLORWAYS.white), "#F8F5EE"),
     "application/packaging-tote-bag.svg": svg(1000, 1200, "GENSHU tote bag front",
-      `<path d="M320 260 C320 90 680 90 680 260" fill="none" stroke="#D8C29D" stroke-width="26"/>` +
+      `<path d="M320 260 C320 90 680 90 680 260" fill="none" stroke="#82602D" stroke-width="26"/>` +
       `<rect x="90" y="250" width="820" height="860" fill="#3A6D66"/>` +
       `<defs><pattern id="p" width="240" height="240" patternUnits="userSpaceOnUse">${patternBody("enso-orbit", cel)}</pattern></defs><rect x="90" y="990" width="820" height="120" fill="url(#p)" opacity="0.5"/>` +
       tileMark(500, 560, 340, COLORWAYS.celadon) + text("GENSHU", 500, 840, 0.065, cel.ink, "center") +
@@ -461,7 +461,7 @@ function applicationAssets() {
       tileMark(600, 520, 380, COLORWAYS.obsidian) + text("GENSHU", 600, 860, 0.07, obs.ink, "center") +
       text("ZH_TIGHT", 600, 948, 0.048, obs.sub, "center"), obs.bg),
     "application/packaging-seal-sticker.svg": svg(900, 450, "GENSHU seal sticker (box closure)",
-      `<rect x="6" y="6" width="888" height="438" rx="28" fill="#F8F5EE" stroke="#D8C29D" stroke-width="2"/>` +
+      `<rect x="6" y="6" width="888" height="438" rx="28" fill="#F8F5EE" stroke="#82602D" stroke-width="2"/>` +
       seal(225, 225, 300, COLORWAYS.white) + text("GENSHU", 430, 215, 0.055, whi.ink) +
       text("MOTTO_B", 434, 292, 0.038, whi.sub) + text("GENSHU_APP", 434, 352, 0.02, whi.accent), null),
     "application/packaging-hang-tag.svg": svg(600, 1000, "GENSHU hang tag",
@@ -539,6 +539,7 @@ if (mode === "--check") {
     if (!fs.existsSync(p)) { console.error("missing", rel); bad++; continue; }
     const onDisk = fs.readFileSync(p, "utf8");
     if ((rel.includes("logo/") || rel.includes("subbrand/")) && /<text[\s>]/.test(onDisk)) { console.error("live text in logo", rel); bad++; }
+    if (/#(?:c9a66b|c8b08a|c4aa80|d8c29d|d1b582)\b/i.test(onDisk)) { console.error("banned legacy gold", rel); bad++; }
     if (onDisk !== content) { console.error("drift", rel); bad++; }
   }
   console.log(`brand:check ${Object.keys(files).length} assets, ${bad} problems`);
