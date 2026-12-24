@@ -32,7 +32,7 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | File | Lines |
 | :--- | ---: |
 | `scripts/tests/01-classic-engines.mjs` | 3569 |
-| `src/app/globals.css` | 3641 |
+| `src/app/globals.css` | 3644 |
 | `src/components/home/AppHomeClient.tsx` | 2048 |
 | `src/components/home/CompanionDockCard.tsx` | 1956 |
 | `src/components/onboarding/RitualOnboardingClient.tsx` | 1538 |
@@ -265,7 +265,7 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `src/components/panels/living-chart/LivingChartPsychSuiteCard.tsx` | 827 | — | 1 | `src/components/panels/LivingChartLabPanel.tsx` | `src/components/panels/LivingChartLabPanel.tsx` | — |
 | `src/components/panels/living-chart/LivingChartRitualBar.tsx` | 217 | — | 1 | `src/components/panels/LivingChartLabPanel.tsx` | `src/components/panels/LivingChartLabPanel.tsx` | — |
 | `src/components/panels/living-chart/LivingChartSpiritStrip.tsx` | 154 | — | 1 | `src/components/panels/LivingChartWorkspaceNav.tsx` | `src/components/panels/LivingChartWorkspaceNav.tsx` | — |
-| `src/components/panels/living-chart/LivingImmersiveJourney.tsx` | 460 | — | 1 | `src/components/panels/LivingChartLabPanel.tsx` | `src/components/panels/LivingChartLabPanel.tsx` | — |
+| `src/components/panels/living-chart/LivingImmersiveJourney.tsx` | 460 | — | 1 | `src/components/panels/LivingChartLabPanel.tsx` | `src/components/panels/LivingChartLabPanel.tsx` | `scripts/tests/04-editorial-guards.mjs` |
 | `src/components/panels/living-chart/LivingOneRiverPrototype.tsx` | 151 | — | 0 | — | — | — |
 | `src/components/panels/living-chart/PsychConstellationCanvas.tsx` | 290 | — | 1 | `src/components/panels/living-chart/LivingChartPsychSuiteCard.tsx` | `src/components/panels/living-chart/LivingChartPsychSuiteCard.tsx` | — |
 | `src/components/panels/living-chart/PureWhite3DForecastStage.tsx` | 1064 | — | 1 | `src/components/panels/LivingChartLabPanel.tsx` | `src/components/panels/LivingChartLabPanel.tsx` | — |
@@ -412,7 +412,7 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `scripts/tests/01-classic-engines.mjs` | 3569 | >1500L | 0 | — | — | — |
 | `scripts/tests/02-living-chart.mjs` | 957 | — | 0 | — | — | — |
 | `scripts/tests/03-api-and-routes.mjs` | 584 | — | 0 | — | — | — |
-| `scripts/tests/04-editorial-guards.mjs` | 1025 | — | 0 | — | — | — |
+| `scripts/tests/04-editorial-guards.mjs` | 1054 | — | 0 | — | — | — |
 | `scripts/tests/05-golden-and-fuzz.mjs` | 489 | — | 0 | — | — | — |
 | `scripts/verify.mjs` | 30 | — | 0 | — | — | `scripts/tests/04-editorial-guards.mjs` |
 

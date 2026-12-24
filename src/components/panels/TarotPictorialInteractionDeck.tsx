@@ -157,7 +157,7 @@ export function TarotPictorialInteractionDeck({
                       {card.positionLabel}
                     </span>
                   </div>
-                  <div className="relative w-full aspect-[2/3] rounded-lg overflow-hidden bg-[#0e0d0b]">
+                  <div className="relative w-full aspect-[100/171] rounded-lg overflow-hidden bg-[#0e0d0b]">
                     <img
                       src={getTarotArtworkPath(card.cardId)}
                       alt={card.name}

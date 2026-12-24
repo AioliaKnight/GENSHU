@@ -470,7 +470,7 @@ export function LandingPageClient() {
               <div className="lg:col-span-5 order-2">
                 <div className="antique-frame rounded-2xl overflow-hidden flex flex-col hover:border-[var(--accent-brand)]/45 transition-colors duration-200">
                   {/* Authentic Xuan-Paper / Pine-Soot Armillary Sphere Visual (Auto Yang/Yin Swap) */}
-                  <div className="relative aspect-[16/8] sm:aspect-[16/10] w-full overflow-hidden border-b border-[var(--border-subtle)]/80">
+                  <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-[var(--border-subtle)]/80">
                     <img
                       src="/brand/landing-hero-day.jpg"
                       alt="GENSHU 玄樞 — 汝窯素宣與青瓷渾天儀星軌（陽面）"

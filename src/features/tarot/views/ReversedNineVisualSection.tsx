@@ -222,7 +222,7 @@ function ReversedMethodVisualCard({
               className="group flex flex-col items-center gap-1.5 text-center touch-manipulation"
               title={`檢視前位牌：${item.precedingCardLabel}`}
             >
-              <div className="w-[74px] sm:w-[82px] aspect-[2/3] rounded-[4px] overflow-hidden bg-[#0e0d0b]">
+              <div className="w-[74px] sm:w-[82px] aspect-[100/171] rounded-[4px] overflow-hidden bg-[#0e0d0b]">
                 <img
                   src={getTarotArtworkPath(item.precedingCardId)}
                   alt={item.precedingCardLabel || "前位牌"}
@@ -245,7 +245,7 @@ function ReversedMethodVisualCard({
               <button
                 type="button"
                 onClick={() => setLocalOverride(!isReversed)}
-                className="w-[74px] sm:w-[82px] aspect-[2/3] rounded-[4px] overflow-hidden bg-[#0e0d0b] cursor-pointer touch-manipulation"
+                className="w-[74px] sm:w-[82px] aspect-[100/171] rounded-[4px] overflow-hidden bg-[#0e0d0b] cursor-pointer touch-manipulation"
                 title="點擊翻轉正逆位對照"
               >
                 <img
@@ -269,7 +269,7 @@ function ReversedMethodVisualCard({
                 type="button"
                 onClick={() => setLocalOverride(!isReversed)}
                 aria-label={`翻轉 ${displayCardLabel} 觀察${isReversed ? "正位" : "逆位"}`}
-                className="w-[82px] sm:w-[88px] aspect-[2/3] rounded-[4px] overflow-hidden bg-[#0e0d0b] cursor-pointer touch-manipulation"
+                className="w-[82px] sm:w-[88px] aspect-[100/171] rounded-[4px] overflow-hidden bg-[#0e0d0b] cursor-pointer touch-manipulation"
               >
                 <img
                   src={getTarotArtworkPath(displayCardId)}
@@ -695,7 +695,7 @@ export function ReversedNineVisualSection() {
                 className="group flex flex-col items-center gap-1.5 text-center touch-manipulation"
               >
                 <div
-                  className={`w-full max-w-[96px] aspect-[2/3] rounded-[4px] overflow-hidden bg-[#0e0d0b] ${
+                  className={`w-full max-w-[96px] aspect-[100/171] rounded-[4px] overflow-hidden bg-[#0e0d0b] ${
                     idx === 1 ? "ring-2 ring-[var(--gold-on-dark)]" : ""
                   }`}
                 >
@@ -793,7 +793,7 @@ export function ReversedNineVisualSection() {
                         type="button"
                         onClick={() => openAtlasCard(cid)}
                         title={`查閱 ${getCardName(cid)}`}
-                        className="w-10 aspect-[2/3] rounded-md overflow-hidden bg-[#0e0d0b] hover:opacity-90 transition-opacity touch-manipulation"
+                        className="w-10 aspect-[100/171] rounded-md overflow-hidden bg-[#0e0d0b] hover:opacity-90 transition-opacity touch-manipulation"
                       >
                         <img
                           src={getTarotArtworkPath(cid)}
@@ -912,7 +912,7 @@ export function ReversedNineVisualSection() {
               onClick={() => openAtlasCard(cell.cardId)}
               className="group text-left rounded-[3px] bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] hover:border-[var(--accent-starlight)] p-3 flex items-start gap-2.5 transition-colors touch-manipulation"
             >
-              <div className="w-12 aspect-[2/3] rounded-md overflow-hidden bg-[#0e0d0b] shrink-0">
+              <div className="w-12 aspect-[100/171] rounded-md overflow-hidden bg-[#0e0d0b] shrink-0">
                 <img
                   src={getTarotArtworkPath(cell.cardId)}
                   alt={cell.name}

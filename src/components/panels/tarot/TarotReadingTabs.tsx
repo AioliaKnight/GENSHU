@@ -467,7 +467,7 @@ export function TarotReadingTabs({
                   subtitle: `牌底隱藏暗牌（低權重輔助背景）· ${result.shadowCard!.element}象`,
                 })
               }
-              className="w-20 sm:w-22 aspect-[2/3] rounded-lg overflow-hidden bg-[#0e0d0b] shrink-0 cursor-pointer"
+              className="w-20 sm:w-22 aspect-[100/171] rounded-lg overflow-hidden bg-[#0e0d0b] shrink-0 cursor-pointer"
             >
               <img
                 src={getTarotArtworkPath(result.shadowCard.cardId)}
@@ -505,7 +505,7 @@ export function TarotReadingTabs({
                   subtitle: `靈數精髓心法牌（Mary K. Greer 1984 縮算法 · 總數 ${result.quintessenceCard!.sumTotal}）`,
                 })
               }
-              className="w-20 sm:w-22 aspect-[2/3] rounded-lg overflow-hidden bg-[#0e0d0b] shrink-0 cursor-pointer"
+              className="w-20 sm:w-22 aspect-[100/171] rounded-lg overflow-hidden bg-[#0e0d0b] shrink-0 cursor-pointer"
             >
               <img
                 src={getTarotArtworkPath(result.quintessenceCard.cardId)}

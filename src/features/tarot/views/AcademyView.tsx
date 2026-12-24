@@ -829,7 +829,7 @@ export function AcademyView() {
                   <img
                     src={getTarotArtworkPath(p.sampleId)}
                     alt={p.title}
-                    className="w-18 aspect-[2/3] rounded-[4px] object-cover bg-[#0e0d0b] shrink-0"
+                    className="w-18 aspect-[100/171] rounded-[4px] object-cover bg-[#0e0d0b] shrink-0"
                   />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-2">
@@ -881,7 +881,7 @@ export function AcademyView() {
                           onClick={() => openAtlasCard(cid)}
                           className="group flex flex-col items-center gap-1 touch-manipulation"
                         >
-                          <div className="w-full max-w-[60px] aspect-[2/3] rounded-md overflow-hidden bg-[#0e0d0b]">
+                          <div className="w-full max-w-[60px] aspect-[100/171] rounded-md overflow-hidden bg-[#0e0d0b]">
                             <img
                               src={getTarotArtworkPath(cid)}
                               alt={card.name}
@@ -1335,7 +1335,7 @@ export function AcademyView() {
                     type="button"
                     disabled={!selectedChoice}
                     onClick={() => selectedChoice && openAtlasCard(dynamicQuiz.target.id)}
-                    className={`w-44 aspect-[2/3] rounded-[3px] overflow-hidden bg-[#0e0d0b] shrink-0 ${
+                    className={`w-44 aspect-[100/171] rounded-[3px] overflow-hidden bg-[#0e0d0b] shrink-0 ${
                       selectedChoice ? "cursor-pointer group" : "cursor-default"
                     }`}
                     title={selectedChoice ? `檢視 ${dynamicQuiz.target.name} 牌典` : undefined}
@@ -1474,7 +1474,7 @@ export function AcademyView() {
                         title={`查閱 ${cardA.name} 牌典`}
                         className="group w-28 sm:w-32 text-center space-y-1.5 touch-manipulation"
                       >
-                        <div className="w-full aspect-[2/3] rounded-[3px] overflow-hidden bg-[#0e0d0b]">
+                        <div className="w-full aspect-[100/171] rounded-[3px] overflow-hidden bg-[#0e0d0b]">
                           <img
                             src={getTarotArtworkPath(cardA.id)}
                             alt={cardA.name}
@@ -1497,7 +1497,7 @@ export function AcademyView() {
                         title={`查閱 ${cardB.name} 牌典`}
                         className="group w-28 sm:w-32 text-center space-y-1.5 touch-manipulation"
                       >
-                        <div className="w-full aspect-[2/3] rounded-[3px] overflow-hidden bg-[#0e0d0b]">
+                        <div className="w-full aspect-[100/171] rounded-[3px] overflow-hidden bg-[#0e0d0b]">
                           <img
                             src={getTarotArtworkPath(cardB.id)}
                             alt={cardB.name}
@@ -1632,7 +1632,7 @@ export function AcademyView() {
                     title={`查閱 ${card.name} 牌典`}
                     className="group w-40 shrink-0 text-center space-y-1.5 touch-manipulation"
                   >
-                    <div className="w-full aspect-[2/3] rounded-[3px] overflow-hidden bg-[#0e0d0b]">
+                    <div className="w-full aspect-[100/171] rounded-[3px] overflow-hidden bg-[#0e0d0b]">
                       <img
                         src={getTarotArtworkPath(card.id)}
                         alt={card.name}
@@ -1759,7 +1759,7 @@ export function AcademyView() {
                     title={`查閱 ${card.name} 牌典`}
                     className="group w-40 shrink-0 text-center space-y-1.5 touch-manipulation"
                   >
-                    <div className="w-full aspect-[2/3] rounded-[3px] overflow-hidden bg-[#0e0d0b]">
+                    <div className="w-full aspect-[100/171] rounded-[3px] overflow-hidden bg-[#0e0d0b]">
                       <img
                         src={getTarotArtworkPath(card.id)}
                         alt={card.name}
@@ -1883,7 +1883,7 @@ export function AcademyView() {
                     title={`查閱 ${card.name} 牌典`}
                     className="group w-40 shrink-0 text-center space-y-1.5 touch-manipulation"
                   >
-                    <div className="w-full aspect-[2/3] rounded-[3px] overflow-hidden bg-[#0e0d0b]">
+                    <div className="w-full aspect-[100/171] rounded-[3px] overflow-hidden bg-[#0e0d0b]">
                       <img
                         src={getTarotArtworkPath(card.id)}
                         alt={card.name}
@@ -2110,7 +2110,7 @@ export function AcademyView() {
                           <img
                             src={getTarotArtworkPath(currentSprintQ.cardId)}
                             alt="考題牌面"
-                            className={`w-36 sm:w-40 aspect-[2/3] rounded-[3px] object-cover bg-[#0e0d0b] ${
+                            className={`w-36 sm:w-40 aspect-[100/171] rounded-[3px] object-cover bg-[#0e0d0b] ${
                               currentSprintQ.cardReversed ? "rotate-180" : ""
                             }`}
                           />
@@ -2118,7 +2118,7 @@ export function AcademyView() {
                             <img
                               src={getTarotArtworkPath(currentSprintQ.cardBId)}
                               alt="考題第二張牌面"
-                              className={`w-36 sm:w-40 aspect-[2/3] rounded-[3px] object-cover bg-[#0e0d0b] ${
+                              className={`w-36 sm:w-40 aspect-[100/171] rounded-[3px] object-cover bg-[#0e0d0b] ${
                                 currentSprintQ.cardBReversed ? "rotate-180" : ""
                               }`}
                             />
@@ -2285,7 +2285,7 @@ export function AcademyView() {
                                     <img
                                       src={getTarotArtworkPath(c.id)}
                                       alt={c.name}
-                                      className="w-12 aspect-[2/3] rounded-md object-cover bg-[#0e0d0b] shrink-0"
+                                      className="w-12 aspect-[100/171] rounded-md object-cover bg-[#0e0d0b] shrink-0"
                                     />
                                     <div className="min-w-0 flex-1 space-y-1">
                                       <div className="flex items-center justify-between gap-2">

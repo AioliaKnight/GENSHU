@@ -217,7 +217,7 @@ export function CardComparisonPanel({
                   <img
                     src={getTarotArtworkPath(col.card.id)}
                     alt={col.card.name}
-                    className={`w-20 sm:w-24 aspect-[2/3] rounded-[4px] object-cover bg-[#0e0d0b] transition-transform duration-300 ${
+                    className={`w-20 sm:w-24 aspect-[100/171] rounded-[4px] object-cover bg-[#0e0d0b] transition-transform duration-300 ${
                       col.reversed ? "rotate-180" : ""
                     }`}
                   />

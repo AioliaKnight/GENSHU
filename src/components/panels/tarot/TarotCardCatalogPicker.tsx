@@ -277,7 +277,7 @@ export function TarotCardCatalogPicker({
                       src={getTarotArtworkPath(card.id)}
                       alt={card.name}
                       loading="lazy"
-                      className={`w-8 aspect-[2/3] rounded-[2px] object-cover shrink-0 bg-[var(--bg-reading-well)] transition-transform duration-200 ${
+                      className={`w-8 aspect-[100/171] rounded-[2px] object-cover shrink-0 bg-[var(--bg-reading-well)] transition-transform duration-200 ${
                         pickReversed ? "rotate-180" : ""
                       }`}
                     />

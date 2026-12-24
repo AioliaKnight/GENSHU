@@ -589,7 +589,7 @@ export function JournalView() {
                       <img
                         src={getTarotArtworkPath(cid)}
                         alt={info.name}
-                        className="w-7 aspect-[2/3] rounded object-cover bg-[#0e0d0b]"
+                        className="w-7 aspect-[100/171] rounded object-cover bg-[#0e0d0b]"
                       />
                       <span className="text-[13px] font-medium text-[var(--text-main)]">
                         {info.name}
@@ -831,7 +831,7 @@ export function JournalView() {
                       <img
                         src={getTarotArtworkPath(c.cardId)}
                         alt={c.name}
-                        className={`w-[88px] aspect-[2/3] rounded-[4px] object-cover bg-[#0e0d0b] transition-transform group-hover:scale-[1.03] ${
+                        className={`w-[88px] aspect-[100/171] rounded-[4px] object-cover bg-[#0e0d0b] transition-transform group-hover:scale-[1.03] ${
                           c.reversed ? "rotate-180" : ""
                         }`}
                       />

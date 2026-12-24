@@ -245,8 +245,8 @@ export function LivingImmersiveJourney({
 
       {/* 一・今日：全屏立繪，一句話 */}
       <section id="living-today" ref={chapterRef("today")} aria-label="今日" className="relative scroll-mt-16">
-        <div className="relative aspect-[4/5] max-h-[560px] w-full sm:aspect-[16/10]">
-          <Image src={hero.src} alt={hero.label} fill priority sizes="(max-width: 768px) 100vw, 900px" className="object-cover" />
+        <div className="relative mx-auto aspect-[4/5] w-full max-w-[min(100%,calc(72dvh*4/5))] overflow-hidden bg-[color-mix(in_srgb,var(--accent-brand)_14%,var(--bg-card))]">
+          <Image src={hero.src} alt={hero.label} fill priority sizes="(max-width: 768px) 100vw, 560px" className="object-contain object-center" />
           <div className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-black/62 via-black/24 to-transparent" aria-hidden />
           <div className="absolute inset-x-0 bottom-0 space-y-2 px-5 pb-6 text-white">
             <p className="text-[11.5px] tracking-[0.22em] text-white/85">

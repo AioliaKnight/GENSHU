@@ -417,7 +417,7 @@ export function BrandPageClient() {
                   <img
                     src="/brand/landing-dual-mirror.jpg"
                     alt="東方羅經與西洋星盤雙鏡映照概念視覺"
-                    className="w-full aspect-[4/3] object-cover dark:brightness-[0.84] dark:contrast-[1.05]"
+                    className="w-full aspect-[16/9] object-cover dark:brightness-[0.84] dark:contrast-[1.05]"
                     loading="lazy"
                     decoding="async"
                   />
@@ -857,7 +857,7 @@ export function BrandPageClient() {
                       key={m.id}
                       className="surface-card rounded-2xl p-5 border border-[var(--border-subtle)] flex flex-col justify-between gap-4"
                     >
-                      <MascotStandingScene mascot={m} className="-mx-5 -mt-5 aspect-[4/3] w-[calc(100%+2.5rem)]" />
+                      <MascotStandingScene mascot={m} className="-mx-5 -mt-5 aspect-[4/5] w-[calc(100%+2.5rem)]" />
                       <div className="flex items-center gap-4">
                         <div className="min-w-0 space-y-0.5">
                           <div className="flex items-center gap-2">

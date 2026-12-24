@@ -6,6 +6,7 @@
 ### Changed
 - **跨代理入口改為廠商中立**：根目錄 `AGENTS.md` 作為 Muse、Gemini、Cursor、Codex 與其他編碼代理的統一契約。新增薄指標 `GEMINI.md`（只轉入 `AGENTS.md`、L0 快照、任務路由、程式地圖與子目錄契約）。Cursor 仍由 `.cursor/rules/genshu-core.mdc` 常駐載入。`sync:audit` 改核對上述入口，並確認活動文件與腳本不再指向已移除的舊 Claude 專用入口檔。
 ### Fixed
+- **立繪與牌面完整顯示**：首頁 HERO 改回 900×1125 原生 4:5 直式畫框，完整露出三獸立繪，並保留首屏 CTA、底欄淨空與雙主題遮罩。品牌頁立繪場景改回 4:5；活盤今日立繪不再以 16:10 裁切。塔羅牌框由 2:3 改回原生 100/171，避免牌邊被切。品牌雙鏡、登入書房、百科／支援圖版改回影像原生比例。
 - **Wave-2A／2B 算法與文案一致性**：共用日主三檔旺衰（`>=56` 身強、`44–55` 中和、`<=43` 身弱）、地支刑害破表與嚴重度排序 `primaryTrigger`。合盤不再把子未害、子卯刑等讀成平和並行；個人檔與八字財富文案不再把 44–51 中和寫成身弱借勢。專旺喜用改順勢比劫食傷、假從改順從旺勢。衝突圖譜改依財帛宮化忌與實際沖刑觸發取證。校準引擎分開雙祿共振與高壓疊忌，並修正驛馬標籤。奇門用神納入反吟／伏吟警示。詞庫仍維持 108 座。
 ### Added
 - **跨代理統一入口與架構文件去重**：新增 `.cursor/rules/genshu-core.mdc`，以及 `src/lib/data/`、`src/components/`、`src/app/api/` 三份子目錄契約。`ARCHITECTURE.md` 收斂為系統架構與 Layer DAG；`docs/AI_DEVELOPER_GUIDE.md` 收斂為開發劇本與 20 頁擁有權。索引同步寫入 `AGENTS.md`、`docs/README.md`、`docs/AGENT_ROUTING.md`。
