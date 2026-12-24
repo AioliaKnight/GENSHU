@@ -37,7 +37,7 @@ Users on phones and tablets routinely miss features hidden off-screen to the rig
 ## 3. Touch Targets, iOS Input Hygiene & WCAG 2.2 Accessibility
 
 - **iOS Safari Anti-Zoom Inputs**: Size all mobile `<input>`, `<select>`, and `<textarea>` elements at `text-base sm:text-[13px]` (16px on mobile) so focusing a search or birth-date field never triggers jarring Safari viewport zoom.
-- **Thumb-Friendly Hit Areas**: Interactive buttons, tabs, and filter pills must maintain `min-h-[40px]` (or `min-h-[38px]` for compact 8-item grids) with `touch-manipulation` and crisp `active:scale-[0.97]` tactile feedback.
+- **Thumb-Friendly Hit Areas**: Interactive buttons, tabs, and filter pills must maintain touch targets **`>= 40px`（緊湊網格例外 `>= 38px`）** (`min-h-[40px]`, compact grids `min-h-[38px]`) with `touch-manipulation` and crisp `active:scale-[0.97]` tactile feedback.
 - **Keyboard & Screen-Reader Parity**:
   - Use semantic `role="tablist"`, `role="tab"`, `aria-selected`, and `aria-current="page"`.
   - Every icon-only button requires a descriptive `aria-label` in Traditional Chinese.

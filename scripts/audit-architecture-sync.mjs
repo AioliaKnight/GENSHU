@@ -162,7 +162,7 @@ const coreDocsToAudit = [
 const staleDocPatterns = [
   { re: /107 座|107 classical/, label: "stale 107 DB count (should be 108)" },
   { re: /102 題|112 題|112q|112-question/, label: "stale Tarot quiz count (should be 132)" },
-  { re: /12 套專案工作流 Skill|12 套 Skill/, label: "stale 12 Skill count (should be 14)" },
+  { re: /12 套專案工作流 Skill|12 套 Skill/, label: "stale 12 Skill count (should be 15)" },
   { re: /4 套模組化測試/, label: "stale 4 test suites count (should be 5)" },
 ];
 for (const docPath of coreDocsToAudit) {
@@ -178,6 +178,42 @@ if (/├── CustomSpreadStudio\.tsx|├── FreeformTabletopStudio\.tsx/.te
 assertIncludes("AGENTS.md", readText("AGENTS.md"), "sync:audit", "sync:audit in AGENTS.md");
 assertIncludes("docs/README.md", readText("docs/README.md"), "sync:audit", "sync:audit in docs/README.md");
 assertIncludes("docs/README.md", readText("docs/README.md"), "STANDALONE_CHILD_APPS", "STANDALONE_CHILD_APPS in docs/README.md");
+assertIncludes("docs/AGENT_ROUTING.md", readText("docs/AGENT_ROUTING.md"), "hecanCounterEvidenceEngine", "hecan engine in AGENT_ROUTING");
+assertIncludes("docs/AGENT_ROUTING.md", readText("docs/AGENT_ROUTING.md"), "crossVerificationEngine", "cross-verification engine in AGENT_ROUTING");
+assertIncludes("docs/AGENT_ROUTING.md", readText("docs/AGENT_ROUTING.md"), "schoolConflictGraphEngine", "school-conflict engine in AGENT_ROUTING");
+assertIncludes("docs/CODEBASE_MAP.generated.md", readText("docs/CODEBASE_MAP.generated.md"), "DO NOT HAND-EDIT", "generated map header");
+assertIncludes("docs/CODEBASE_MAP.generated.md", readText("docs/CODEBASE_MAP.generated.md"), "npm run map:sync", "map regenerate instruction");
+
+const mapCheck = spawnSync(process.execPath, [path.join(ROOT, "scripts/gen-codebase-map.mjs"), "--check"], {
+  cwd: ROOT,
+  encoding: "utf8",
+});
+if (mapCheck.status !== 0) {
+  errors.push("[MAP-SYNC] docs/CODEBASE_MAP.generated.md is out of sync (run: npm run map:sync)");
+}
+
+function assertMarkdownLinks(relPath) {
+  const absMd = path.join(ROOT, relPath);
+  if (!fs.existsSync(absMd)) {
+    errors.push(`Missing required file: ${relPath}`);
+    return;
+  }
+  const txt = fs.readFileSync(absMd, "utf8");
+  const linkRe = /\[[^\]]+\]\(([^)]+)\)/g;
+  for (const m of txt.matchAll(linkRe)) {
+    const raw = m[1].trim();
+    if (/^(https?:|mailto:|#)/.test(raw)) continue;
+    const clean = raw.split("#")[0].split("?")[0];
+    if (!clean) continue;
+    const target = path.resolve(path.dirname(absMd), clean);
+    if (!fs.existsSync(target)) {
+      errors.push(`[BROKEN-LINK] ${relPath} -> ${raw}`);
+    }
+  }
+}
+for (const rel of ["AGENTS.md", "docs/README.md", "docs/AGENT_ROUTING.md"]) {
+  assertMarkdownLinks(rel);
+}
 
 
 // 6. Verify Auto-Generated Live Project State Snapshot & Zero Broken Markdown Links
@@ -248,5 +284,6 @@ console.log("✓ 78-card static SEO/GEO pages + 78/78 Practice DB + 36/36 Decans
 console.log("✓ Zero-Emoji & Zero Open-Source Attribution policy verified across Tarot UI");
 console.log("✓ Core internal documentation alignment (Zero Doc-Drift) verified");
 console.log("✓ Live PROJECT_STATE.generated.md + 4 AUTO-SYNC living docs & zero broken Markdown links verified");
+console.log("✓ CODEBASE_MAP.generated.md sync + AGENTS/README/AGENT_ROUTING internal links verified");
 console.log("✓ Skills frontmatter, .agent/CATALOG.md parity & nested AGENTS.md contracts verified");
 console.log("=== ARCHITECTURE SYNC AUDIT PASSED ===");

@@ -154,8 +154,8 @@ Run all engine/architecture/editorial assertions via `npm run verify` (Node >= 2
 ## 6. Step-by-Step Playbooks for Common AI Tasks
 
 ### A. Adding a New Knowledge Database Module
-1. Create `src/lib/data/<domain>DB.ts` as a pure leaf module (only `import type` from `../types` or sibling data modules; zero imports from `engines/` or `components/`).
-2. Export it in `src/lib/data/index.ts` under the appropriate domain section.
+1. Current policy is a **108-module cap**: deepen existing `src/lib/data/*DB.ts` files in place. Do not add a 109th lexicon unless a human explicitly lifts the cap. See playbook F and [`docs/DATABASE_ROADMAP.md`](./DATABASE_ROADMAP.md).
+2. If a human authorizes a new module, create `src/lib/data/<domain>DB.ts` as a pure leaf (only `import type` from `../types` or sibling data modules; zero imports from `engines/` or `components/`) and export it in `src/lib/data/index.ts`.
 3. Run `node scripts/sync-knowledge-db.mjs --manifest-only && npm run kb:audit` to refresh `kbManifest.generated.ts` offline while preserving the live GitHub repo catalog (zero rate-limit risk).
 
 ### B. Modifying or Adding a Deterministic Engine
@@ -167,9 +167,41 @@ Run all engine/architecture/editorial assertions via `npm run verify` (Node >= 2
 ### C. Adding or Updating a UI Panel / Card
 1. Use semantic CSS tokens from `src/app/globals.css` (`surface-card`, `surface-elevated`, `tone-gold`, `tone-jade`, `tone-cinnabar`, `tone-indigo`, `pill-gold`, `editorial-callout`). Never hardcode Tailwind default neon colors or `shadow-lg`.
 2. Keep each component file cohesive (ideally `< 800` lines); split new tabs or heavy cards into sibling sub-directories (`panels/<module>/`, `common/<feature>/`).
-3. Ensure mobile touch targets are `>= 38–40px` (`min-h-[40px] touch-manipulation`).
+3. Ensure mobile touch targets are **`>= 40px`（緊湊網格例外 `>= 38px`）** (`min-h-[40px] touch-manipulation`).
 4. Wrap async fetches with `AbortController` and keep heavy sub-views lazy-loaded.
 5. Run `npm run verify`, `npm run build`, and `npm run test:e2e` before committing.
+
+### D. UI／手機工效
+1. 先讀 [`skills/mobile-ux-and-a11y/SKILL.md`](../skills/mobile-ux-and-a11y/SKILL.md) 與 [`docs/AGENT_ROUTING.md`](./AGENT_ROUTING.md) 第 4 列。
+2. 觸控目標統一 **`>= 40px`（緊湊網格例外 `>= 38px`）**；CJK 字級地板 `>= 11.5px`；搜尋輸入在手機維持 `text-base`。
+3. 禁止把專館功能選單放進隱藏的 `overflow-x-auto`；手機避免巢狀直向捲動陷阱。
+4. 視覺批跑 `npm run gate`，並補陽／陰截圖。
+
+### E. 雙盤文案一致性
+1. 先區分三引擎：`hecanCounterEvidenceEngine`（八字×紫微反證）、`crossVerificationEngine`（六維×十脈加權）、`schoolConflictGraphEngine`（派系衝突圖譜）。呼叫方見 [`docs/AGENT_ROUTING.md`](./AGENT_ROUTING.md)。
+2. 對使用者展示的 0–100 生活指數優先走 [`src/lib/scoreBands.ts`](../src/lib/scoreBands.ts) 與 [`docs/SCORE_THRESHOLDS.md`](./SCORE_THRESHOLDS.md)。
+3. 交叉驗證極性 `>= 68` 利好／`<= 52` 警示必須與 `CrossVerificationPanel.tsx` 圖例一致。
+4. 先寫 `plainLanguageDigest`／`plainReason`，再補術語；跑 `npm run verify`。
+
+### F. 詞庫加深
+1. 維持 108 座上限，就地擴充既有 `src/lib/data/*DB.ts`，禁止新增第 109 座。見 [`docs/DATABASE_ROADMAP.md`](./DATABASE_ROADMAP.md)。
+2. `data/` 保持純資料層；完成後跑 `node scripts/sync-knowledge-db.mjs --manifest-only && npm run kb:audit`。
+3. 大檔先用腳本過濾，勿整檔載入。
+
+### G. Supabase／權益
+1. 先讀 [`docs/APP_STORE_COMPLIANCE.md`](./APP_STORE_COMPLIANCE.md)。`supabase/migrations/`、`src/lib/entitlements.ts`、`src/lib/legal.ts` 皆為 Ask-First。
+2. 維持本機金庫優先、Supabase SSR Session、兩段式帳號刪除。
+3. 跑 `npm run verify`（含 `03-api-and-routes.mjs`）。
+
+### H. SEO／wiki
+1. 路由、sitemap、robots、`llms.txt`、`llms-full.txt` 只消費 `src/lib/seoRoutes.ts`（含 `STANDALONE_CHILD_APPS`）。
+2. 爬蟲政策見 [`docs/SEO_CRAWLER_POLICY_AND_SUBMISSION.md`](./SEO_CRAWLER_POLICY_AND_SUBMISSION.md)：要引用、不要訓練。
+3. Wiki 文章頁維持 `generateStaticParams` 與 `dynamicParams = false`。跑 `npm run sync:audit`。
+
+### I. QA／發版
+1. 先 `npm run rag -- "關鍵詞"`。文件批 `npm run verify:fast`；引擎批 `npm run verify`；視覺批 `npm run gate`。
+2. 地圖或架構文件變更加跑 `npm run map:check` 與 `npm run docs:check`。
+3. 只有正式發版才跑 `npm run release`；推送必須帶齊 generated 檔。不要在 release 內重跑 audits。
 
 ---
 
