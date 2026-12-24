@@ -2978,6 +2978,12 @@ export async function run(ctx) {
       assert.deepEqual(festivalCalendar(new Date("2026-12-25T04:00:00Z")).today.map((f) => f.name), ["聖誕節"]);
       assert.ok(festivalCalendar(new Date("2026-10-09T04:00:00Z")).upcoming.some((f) => f.name === "國慶日"), "National holiday included");
       assert.equal(resolveSeasonalGreeting(new Date("2026-12-23T04:00:00Z")).entry.name, "平安夜", "Western holiday enters upcoming greeting");
+      // 首頁問候共用層：時辰庫單一來源、台北時間判定（UTC 15:00 = 台北 23:00 子時）
+      const { SHICHEN_GREETINGS, computeLiveShichenMeta } = await import("../../src/lib/homeGreeting.ts");
+      assert.equal(SHICHEN_GREETINGS.length, 12, "Twelve shichen slots");
+      assert.equal(SHICHEN_GREETINGS.reduce((n, g) => n + g.variants.length, 0), 60, "Sixty shichen greeting variants");
+      assert.equal(computeLiveShichenMeta(new Date("2026-12-24T15:00:00Z")).shichen, "子時", "Shichen uses Taipei hour");
+      assert.equal(computeLiveShichenMeta(new Date("2026-12-24T04:00:00Z")).shichen, "午時", "Taipei noon is wu shichen");
       assert.equal(Object.keys(MASCOT_SCENARIO_BANK).length, 7, "Must define all 7 life scenario sets");
 
       // Solar Birthday priority over Christmas

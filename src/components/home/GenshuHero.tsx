@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
-import { activeFestivalHeroName, currentSolarTerm, resolveSeasonalGreeting } from "@/lib/seasonalGreetings";
+import { activeFestivalHeroName, currentSolarTerm, resolveSeasonalGreeting, type SeasonalGreetingResult } from "@/lib/seasonalGreetings";
 
 /**
  * 首頁 HERO：三獸同框成熟進化立繪，不分靈獸切換。
@@ -173,15 +173,16 @@ function pickVariant(): HeroVariant {
   return v;
 }
 
-export function GenshuHero() {
+export function GenshuHero({ seasonal: seasonalProp }: { seasonal?: SeasonalGreetingResult | null } = {}) {
   const [variant, setVariant] = useState<HeroVariant | null>(null);
   const [termName, setTermName] = useState<string>("");
   const [termLine, setTermLine] = useState<string>("");
 
+  useEffect(() => { setVariant(pickVariant()); }, []);
+
   useEffect(() => {
-    setVariant(pickVariant());
     // 節氣資訊全首頁只出現這一處：潑墨大字放節氣名，暖句帶天數。
-    const seasonal = resolveSeasonalGreeting(new Date());
+    const seasonal = seasonalProp !== undefined ? seasonalProp : resolveSeasonalGreeting(new Date());
     if (seasonal && seasonal.daysUntil === 0) {
       setTermName(seasonal.entry.name);
       setTermLine(pickTermLine(seasonal.entry.name) ?? seasonal.entry.lifeTip);
@@ -194,7 +195,7 @@ export function GenshuHero() {
       const warm = pickTermLine(seasonal.nextName) ?? "";
       setTermLine(`還有 ${seasonal.nextDays} 天。${warm}`);
     }
-  }, []);
+  }, [seasonalProp]);
 
   const tone = variant?.tone ?? "light";
   const layout = variant?.layout ?? "top";

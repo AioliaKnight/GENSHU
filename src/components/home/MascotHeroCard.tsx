@@ -13,6 +13,7 @@ import { GenshuHero } from "@/components/home/GenshuHero";
  * 品牌英文 GENSHU 單行主導（.brand-wordmark nowrap），中文輔助。
  */
 export function MascotHeroCard({
+  seasonal: seasonalProp,
   activeMascot,
   userName,
   xiYong,
@@ -21,6 +22,7 @@ export function MascotHeroCard({
   onOpenDaily,
   onOpenCompanion,
 }: {
+  seasonal?: SeasonalGreetingResult | null;
   activeMascot: MascotId;
   onSelectMascot: (id: MascotId) => void;
   userName?: string;
@@ -30,13 +32,15 @@ export function MascotHeroCard({
   onOpenDaily?: () => void;
   onOpenCompanion?: () => void;
 }) {
-  const [seasonal, setSeasonal] = useState<SeasonalGreetingResult | null>(null);
+  const [ownSeasonal, setOwnSeasonal] = useState<SeasonalGreetingResult | null>(null);
   const [ready, setReady] = useState(false);
+  // 首頁由 useHomeGreeting 共用傳入；獨立使用時才自己算。
+  const seasonal = seasonalProp !== undefined ? seasonalProp : ownSeasonal;
 
   useEffect(() => {
-    setSeasonal(resolveSeasonalGreeting(new Date()));
+    if (seasonalProp === undefined) setOwnSeasonal(resolveSeasonalGreeting(new Date()));
     setReady(true);
-  }, []);
+  }, [seasonalProp]);
 
   const mascot = GENSHU_MASCOT_TRIO[activeMascot];
   const greeting: MascotGreeting | null = ready
@@ -58,7 +62,7 @@ export function MascotHeroCard({
       data-season={seasonal?.entry.element}
       className="surface-card relative overflow-hidden rounded-[24px] border border-[var(--border-subtle)]"
     >
-      <GenshuHero />
+      <GenshuHero seasonal={seasonal} />
       <div>
         <div className="min-w-0 space-y-2.5 px-5 py-5 sm:px-7 sm:py-6">
           <h2 className="type-title text-[var(--text-main)]">
