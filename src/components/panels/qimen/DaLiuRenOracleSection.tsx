@@ -31,7 +31,7 @@ export function DaLiuRenOracleSection({ activeDate }: { activeDate: Date }) {
       : "pill-cinnabar";
 
   return (
-    <section className="surface-card rounded-2xl p-4 sm:p-6 space-y-4">
+    <section className="surface-card rounded-2xl p-4 sm:p-6 space-y-4 pb-16 md:pb-6">
       <div className="flex items-start justify-between gap-3 flex-wrap">
         <div className="space-y-1">
           <div className="flex items-center gap-2 flex-wrap">
@@ -86,7 +86,7 @@ export function DaLiuRenOracleSection({ activeDate }: { activeDate: Date }) {
               key={q}
               type="button"
               onClick={() => setQuestion(q)}
-              className={`min-h-[36px] px-3 py-1.5 rounded-lg text-[11.5px] font-medium cursor-pointer touch-manipulation btn-tactile transition-all border ${
+              className={`min-h-[40px] px-3 py-1.5 rounded-lg text-[11.5px] font-medium cursor-pointer touch-manipulation btn-tactile transition-colors border whitespace-normal text-left ${
                 question === q
                   ? "pill-gold border-[var(--accent-gold)] font-bold"
                   : "surface-elevated border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"

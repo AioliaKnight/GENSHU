@@ -131,13 +131,13 @@ export function LiuYaoPanel({
   };
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-4 sm:space-y-5 pb-16 md:pb-4 pr-1 sm:pr-0">
       {/* Dual Eastern Oracle Switcher: LiuYao | DaLiuRen */}
-      <div className="segmented-track rounded-lg p-1 grid grid-cols-2 gap-1">
+      <div className="segmented-track rounded-lg p-0.5 sm:p-1 grid grid-cols-2 gap-1">
         <button
           type="button"
           onClick={() => setOracleMode("liuyao")}
-          className={`py-2 px-3 rounded-md text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer transition-colors ${
+          className={`min-h-[40px] py-1.5 sm:py-2 px-3 rounded-md text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer transition-colors ${
             oracleMode === "liuyao"
               ? "btn-imperial"
               : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -152,7 +152,7 @@ export function LiuYaoPanel({
             setOracleMode("daliuren");
             if (!daliurenResult) runDaLiuRen();
           }}
-          className={`py-2 px-3 rounded-md text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer transition-colors ${
+          className={`min-h-[40px] py-1.5 sm:py-2 px-3 rounded-md text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer transition-colors ${
             oracleMode === "daliuren"
               ? "btn-imperial"
               : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -180,7 +180,7 @@ export function LiuYaoPanel({
             sealLabel="卷十三・大六壬課"
             title="《大六壬指南》即時月將三傳起課"
             icon={<Shield className="w-4 h-4" />}
-            subtitle="節氣月將加臨占時，即刻排出九宗門課體與三傳十二天將。"
+            subtitle="節氣月將加臨占時，排出九宗門課體與三傳十二天將。"
             actions={
               <InfoExplainer
                 compact
@@ -203,9 +203,9 @@ export function LiuYaoPanel({
                     setQuestion(q);
                     runDaLiuRen(q);
                   }}
-                  className="text-[11.5px] px-2.5 py-1 rounded-md btn-secondary cursor-pointer"
+                  className="text-[11.5px] px-2.5 py-1.5 rounded-md btn-secondary cursor-pointer whitespace-normal text-left leading-snug max-w-full"
                 >
-                  {q.slice(0, 12)}…
+                  {q}
                 </button>
               ))}
             </div>

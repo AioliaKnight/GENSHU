@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PublicSiteMasthead } from "@/components/layout/PublicSiteMasthead";
 import { PRICING_PLANS } from "@/lib/entitlements";
 import { SUBSCRIPTION_COMPLIANCE_SUMMARY } from "@/lib/legal";
 import { buildPricingMetadata } from "@/lib/seoRoutes";
@@ -12,8 +13,10 @@ export const metadata: Metadata = buildPricingMetadata();
  */
 export default function PricingPage() {
   return (
+    <div className="min-h-[100dvh] bg-[var(--bg-page)] text-[var(--text-main)]">
+      <PublicSiteMasthead currentPath="/pricing" />
     <main id="main-content" className="min-h-[100dvh]">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-14 sm:py-20 space-y-10">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-16 space-y-10">
         <header className="space-y-3">
           <p className="text-[11.5px] tracking-[0.18em] text-[var(--text-muted)]">GENSHU · 玄樞 — 方案與定價</p>
           <h1 className="font-serif-editorial text-3xl sm:text-4xl font-semibold tracking-[0.04em]">
@@ -103,5 +106,6 @@ export default function PricingPage() {
         </footer>
       </div>
     </main>
+    </div>
   );
 }

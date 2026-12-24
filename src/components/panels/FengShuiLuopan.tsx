@@ -731,12 +731,23 @@ export function FengShuiLuopan({
     const obs = new IntersectionObserver(
       (entries) => {
         const entry = entries[0];
-        if (entry) setIsStageVisible(entry.isIntersecting);
+        if (!entry) return;
+        const scrolledPast = typeof window !== "undefined" && window.scrollY > 96;
+        setIsStageVisible(entry.isIntersecting || !scrolledPast);
       },
       { threshold: 0.1 }
     );
     obs.observe(el);
-    return () => obs.disconnect();
+    const onScroll = () => {
+      const rect = el.getBoundingClientRect();
+      const inView = rect.bottom > 80 && rect.top < window.innerHeight;
+      setIsStageVisible(inView || window.scrollY <= 96);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      obs.disconnect();
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
 
   useEffect(() => {
@@ -833,7 +844,7 @@ export function FengShuiLuopan({
       : "實景穩流中";
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-5 pb-[calc(4.75rem+env(safe-area-inset-bottom))] sm:pb-0">
       {/* 1. Streamlined Top Identity Header & Action Bar */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-[var(--border-subtle)]">
         <div className="space-y-1">

@@ -50,6 +50,7 @@ import {
   BookOpen,
   CalendarRange,
   CheckCircle2,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
   Compass,
@@ -1540,9 +1541,11 @@ export function MasterOverviewPanel({
                   <button
                     type="button"
                     onClick={() => setCanonDrawerOpen((v) => !v)}
-                    className="min-h-[40px] text-xs font-medium tone-gold cursor-pointer"
+                    aria-expanded={canonDrawerOpen}
+                    className="inline-flex items-center gap-1.5 min-h-[40px] px-3 py-1.5 rounded-full border border-[var(--accent-gold)]/45 bg-[var(--bg-card)] text-xs font-semibold tone-gold cursor-pointer touch-manipulation"
                   >
-                    {canonDrawerOpen ? "收合典籍與推演依據" : "典籍與推演依據"}
+                    <span>{canonDrawerOpen ? "收合典籍與推演依據" : "典籍與推演依據"}</span>
+                    <ChevronDown className={`w-3.5 h-3.5 transition-transform ${canonDrawerOpen ? "rotate-180" : ""}`} />
                   </button>
                   {canonDrawerOpen && (
                     <div className="mt-2 space-y-2">

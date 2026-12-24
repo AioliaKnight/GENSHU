@@ -137,7 +137,7 @@ export function DailyTarotCard({
   return (
     <section
       aria-label="今日一牌每日指引"
-      className="surface-card rounded-2xl p-4 sm:p-6 border border-[var(--border-subtle)] space-y-5"
+      className="surface-card rounded-2xl p-3.5 sm:p-6 border border-[var(--border-subtle)] space-y-3.5 sm:space-y-5"
     >
       <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border-subtle)]">
         <div className="flex items-center gap-2">
@@ -155,13 +155,13 @@ export function DailyTarotCard({
       </div>
 
       {!revealed ? (
-        <div className="flex flex-col sm:flex-row items-center gap-6 py-2">
+        <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-6 py-1 sm:py-2">
           {/* Borderless 2:3 Tactile 3D Card-Flip Container */}
           <button
             type="button"
             onClick={handleReveal}
             style={{ perspective: "1000px" }}
-            className="w-44 sm:w-44 aspect-[100/171] shrink-0 cursor-pointer touch-manipulation focus:outline-none"
+            className="w-32 sm:w-44 aspect-[100/171] shrink-0 cursor-pointer touch-manipulation focus:outline-none"
             aria-label="翻開今日一牌"
           >
             <div
@@ -212,7 +212,7 @@ export function DailyTarotCard({
               type="button"
               onClick={handleReveal}
               disabled={flipping}
-              className="inline-flex items-center justify-center gap-2 px-5 min-h-[44px] rounded-xl btn-imperial text-[14px] font-bold cursor-pointer touch-manipulation disabled:opacity-70"
+              className="inline-flex items-center justify-center gap-2 px-5 min-h-[44px] rounded-[3px] bg-[#284664] hover:bg-[#315477] text-[#f7f2e8] border border-[var(--gold-on-dark)]/45 text-[14px] font-medium cursor-pointer touch-manipulation disabled:opacity-70"
             >
               <Sparkles className="w-4 h-4" />
               {flipping ? "正在翻開牌面..." : "翻開今日指引牌"}

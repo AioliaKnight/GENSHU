@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PublicSiteMasthead } from "@/components/layout/PublicSiteMasthead";
 import { buildResearchJsonLd, buildResearchMetadata } from "@/lib/seoRoutes";
 
 export const metadata: Metadata = buildResearchMetadata();
@@ -51,26 +52,13 @@ const SECTIONS: ReadonlyArray<{ heading: string; body: string[] }> = [
 export default function ResearchPage() {
   const jsonLd = buildResearchJsonLd();
   return (
-    <main id="main-content" className="relative min-h-dvh bg-[var(--bg-page)] text-[var(--text-main)]">
+    <div className="relative min-h-dvh bg-[var(--bg-page)] text-[var(--text-main)]">
+      <PublicSiteMasthead currentPath="/research" />
+    <main id="main-content">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <header className="mx-auto flex w-full max-w-3xl items-center justify-between px-5 pt-6 sm:px-8">
-        <Link
-          href="/"
-          className="text-[15px] font-semibold tracking-[0.28em] transition-colors hover:text-[var(--accent-brand)]"
-        >
-          GENSHU
-        </Link>
-        <Link
-          href="/wiki"
-          className="flex min-h-[44px] items-center text-[14px] text-[var(--text-secondary)] transition-colors hover:text-[var(--accent-brand)]"
-        >
-          玄樞百科
-        </Link>
-      </header>
-
       <article className="mx-auto w-full max-w-3xl px-5 pb-24 pt-10 sm:px-8">
         <p className="text-[13px] tracking-[0.18em] text-[var(--accent-brand)]">
           原創研究與方法 · 2026-12-23 發布
@@ -134,5 +122,6 @@ export default function ResearchPage() {
         </nav>
       </article>
     </main>
+    </div>
   );
 }
