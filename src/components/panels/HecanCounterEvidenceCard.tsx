@@ -81,7 +81,21 @@ export function HecanCounterEvidenceCard({
         {audit.items.map((item) => {
           const isDiv = item.alignment === "顯著反證";
           const isRes = item.alignment === "雙盤共振";
-          const pill = isRes ? "pill-jade" : isDiv ? "pill-cinnabar" : "pill-gold";
+          const zwScoreMatch = item.ziweiSignal.match(/(\d+)\s*分/);
+          const zwScore = zwScoreMatch ? Number(zwScoreMatch[1]) : null;
+          const bothWeakResonance =
+            isRes &&
+            ((item.domain.includes("流年") &&
+              (bazi.annualTransit?.score ?? 68) < 68 &&
+              ziwei.targetYearInfo.pressureScore > 58) ||
+              (item.domain === "感情伴侶" && item.baziSignal.includes("六沖") && (zwScore ?? 68) < 68) ||
+              (item.domain === "福德身心" &&
+                (bazi.dayMaster.strengthScore < 38 || bazi.dayMaster.strengthScore > 68) &&
+                (zwScore ?? 68) < 68) ||
+              (zwScore != null &&
+                zwScore < 70 &&
+                (item.domain === "事業官祿" || item.domain === "財富現金流" || item.domain === "外拓貴人")));
+          const pill = bothWeakResonance ? "pill-gold" : isRes ? "pill-jade" : isDiv ? "pill-cinnabar" : "pill-gold";
           return (
             <div
               key={item.domain}
@@ -118,6 +132,8 @@ export function HecanCounterEvidenceCard({
               <div className="pt-1.5 border-t border-[var(--border-subtle)]/70 text-[var(--text-main)]/92 flex items-start gap-1.5">
                 {isDiv ? (
                   <AlertTriangle className="w-3.5 h-3.5 tone-cinnabar shrink-0 mt-0.5" />
+                ) : bothWeakResonance ? (
+                  <AlertTriangle className="w-3.5 h-3.5 tone-gold shrink-0 mt-0.5" />
                 ) : (
                   <CheckCircle2 className="w-3.5 h-3.5 tone-jade shrink-0 mt-0.5" />
                 )}

@@ -3255,4 +3255,126 @@ export async function run(ctx) {
     );
   });
 
+  await test("01.42 Wave-2A/2B Algorithm & Copy Consistency (刑害破, 3-tier strength, 專旺假從, primaryTrigger)", async () => {
+    const { lookupDayBranchInteraction } = await import("@/lib/data/compatibilityNarrativeDB");
+    const { calculateCompatibility } = await import("@/lib/engines/multiSystemEngine");
+    const { calculateBazi } = await import("@/lib/engines/baziEngine");
+    const { runUnifiedAnalysis } = await import("@/lib/engines/multiSystemEngine");
+    const { calculateLiveQimenBoard, analyzeQimenInquiry } = await import("@/lib/engines/qimenLiveEngine");
+    const { pickPrimaryTrigger, isBenignCombineTrigger } = await import("@/lib/utils/primaryTrigger");
+    const { dayMasterStrengthTier } = await import("@/lib/utils/dayMasterStrength");
+    const { classifyEarthBranchRelation } = await import("@/lib/utils/earthBranchInteractions");
+
+    assert.equal(lookupDayBranchInteraction("子", "未").type, "害", "子未 must resolve to 害, never 平和並行");
+    assert.equal(lookupDayBranchInteraction("子", "卯").type, "刑", "子卯 must resolve to 刑, never 平和並行");
+    assert.equal(lookupDayBranchInteraction("寅", "巳").type, "刑", "寅巳 must resolve to 刑");
+    assert.equal(lookupDayBranchInteraction("子", "酉").type, "破", "子酉 must resolve to 破");
+    assert.equal(lookupDayBranchInteraction("卯", "午").type, "破", "卯午 must resolve to 破");
+    assert.equal(lookupDayBranchInteraction("子", "丑").type, "六合", "子丑 must remain 六合");
+    assert.equal(lookupDayBranchInteraction("寅", "亥").type, "六合", "寅亥 must remain 六合 even though 破表亦列此對");
+    assert.equal(classifyEarthBranchRelation("辰", "辰").selfXing, true, "辰辰 must flag 自刑");
+
+    const ziPerson = { ...sampleInput, name: "子日", date: "1990-01-23", time: "12:00" };
+    const weiPerson = { ...sampleInput, name: "未日", date: "1990-01-18", time: "12:00", gender: "female" };
+    const maoPerson = { ...sampleInput, name: "卯日", date: "1990-03-03", time: "12:00", gender: "female" };
+    const haiCompat = calculateCompatibility(ziPerson, weiPerson);
+    const xingCompat = calculateCompatibility(ziPerson, maoPerson);
+    const haiBlob = JSON.stringify(haiCompat);
+    const xingBlob = JSON.stringify(xingCompat);
+    assert.equal(haiBlob.includes("平和並行"), false, "子未害 compatibility must never fall back to 平和並行");
+    assert.equal(xingBlob.includes("平和並行"), false, "子卯刑 compatibility must never fall back to 平和並行");
+    assert.ok(/害|刑/.test(haiBlob), "子未 compatibility narrative must mention 害");
+    assert.ok(/刑/.test(xingBlob), "子卯 compatibility narrative must mention 刑");
+    assert.equal(/日支【子未】逢日支【子未】/.test(haiBlob), false, "子未 career copy must not duplicate 日支 labels");
+
+    const mid51 = calculateBazi({ ...sampleInput, name: "中和偏旺51", date: "1993-06-18", time: "09:30" });
+    const mid48 = calculateBazi({ ...sampleInput, name: "中和48", date: "1996-06-18", time: "09:30" });
+    assert.equal(mid51.dayMaster.strengthScore, 51, "1993-06-18 fixture must stay strength 51");
+    assert.equal(dayMasterStrengthTier(51), "中和", "50–51 must classify as 中和");
+    assert.equal(dayMasterStrengthTier(48), "中和", "44–49 must classify as 中和");
+    assert.equal(mid48.dayMaster.strengthLabel, "中和", "44–49 chart label remains 中和");
+    const wealth51 = mid51.facetCommentaries?.find((f) => f.key === "wealth");
+    const wealth48 = mid48.facetCommentaries?.find((f) => f.key === "wealth");
+    assert.ok(wealth51 && !/身弱借勢/.test(wealth51.badge + wealth51.analysis), "50–51 must not be copied as 身弱借勢");
+    assert.ok(wealth48 && !/身弱借勢/.test(wealth48.badge + wealth48.analysis), "44–49 中和 must not be copied as 身弱借勢");
+    assert.match(wealth48.badge, /中和/, "44–49 wealth badge must say 中和");
+
+    const profile51 = runUnifiedAnalysis({ ...sampleInput, name: "中和偏旺51", date: "1993-06-18", time: "09:30" });
+    const wealthTopic51 = profile51.personalProfile.topics.find((t) => t.key === "wealth");
+    const wealthText51 = `${wealthTopic51?.pros || ""} ${wealthTopic51?.deepParagraphs?.join(" ") || ""}`;
+    assert.equal(/身偏弱須借力成勢/.test(wealthText51), false, "personalProfile 50–51 must not say 身偏弱須借力成勢");
+
+    const zhuanWang = calculateBazi({ ...sampleInput, name: "專旺", date: "1973-11-15", time: "12:00" });
+    assert.equal(zhuanWang.dayMaster.patternState?.kind, "專旺", "1973-11-15 must remain 專旺");
+    assert.equal(zhuanWang.dayMaster.xiYong.includes("金"), false, "專旺乙木 喜用不得放入官殺金");
+    assert.ok(zhuanWang.dayMaster.xiYong.includes("木") && zhuanWang.dayMaster.xiYong.includes("火"), "專旺須順勢取比劫食傷");
+
+    const jiaCong = calculateBazi({ ...sampleInput, name: "假從", date: "1970-01-15", time: "12:00" });
+    assert.equal(jiaCong.dayMaster.patternState?.kind, "假從", "1970-01-15 must remain 假從");
+    assert.equal(jiaCong.dayMaster.xiYong.includes("木") || jiaCong.dayMaster.xiYong.includes("水"), false, "假從不得再取扶抑印比");
+    assert.ok(jiaCong.dayMaster.xiYong.length >= 2, "假從須順從當令旺勢");
+
+    const ranked = pickPrimaryTrigger([
+      "流年地支【丑】與日柱【子】六合合土（利合作結盟與資源匯聚）",
+      "流年地支【午】與日柱【子】六沖（夫妻宮／居住或核心節奏變動）",
+    ]);
+    assert.ok(ranked?.includes("六沖"), "primaryTrigger must prefer 六沖 over 六合");
+    assert.equal(isBenignCombineTrigger("流年地支【丑】與日柱【子】六合合土"), true, "六合 must be classified as benign combine");
+
+    const conflictChart = runUnifiedAnalysis(sampleInput);
+    const wealthConflict = conflictChart.masterSynthesis.schoolConflictReport?.conflicts?.find(
+      (c) => c.id === "EAST_BAZI_WEALTH_VS_ZIWEI_HUAJI",
+    );
+    if (wealthConflict) {
+      assert.equal(/流年四化觸及化忌警示（\d{4} 流年四化/.test(wealthConflict.evidenceB) && !wealthConflict.evidenceB.includes("財帛"), false, "wealth 化忌 evidence must stay palace-specific when quoting alerts");
+    }
+    const clashConflict = conflictChart.masterSynthesis.schoolConflictReport?.conflicts?.find(
+      (c) => c.id === "EAST_DAYBRANCH_CLASH_VS_XIYONG_YEAR",
+    );
+    if (clashConflict) {
+      assert.ok(/沖|刑/.test(clashConflict.evidenceB), "clash conflict must quote an actual 沖/刑 trigger");
+    }
+    const annualVerdict = conflictChart.masterSynthesis.annualPanorama?.annualVerdict || "";
+    if (/六合|五合/.test(annualVerdict) && !/六沖|相刑|天剋地沖/.test(annualVerdict)) {
+      assert.equal(/變動躲不掉/.test(JSON.stringify(conflictChart.masterSynthesis)), false, "benign 合 must not be narrated as inevitable upheaval");
+    }
+
+    const calib = conflictChart.masterSynthesis.realLifeCalibration;
+    assert.ok(calib?.allDomains?.length, "realLifeCalibration.allDomains must be present");
+    const careerItem = calib.allDomains.find((d) => d.key === "careerMobility");
+    assert.ok(careerItem, "careerMobility domain must exist");
+    assert.equal(
+      /驛馬\([子丑寅卯辰巳午未申酉戌亥]\)沖動原局/.test(careerItem.trigger),
+      false,
+      "驛馬 trigger must not claim the annual branch itself is the natal 驛馬 when describing natal clash",
+    );
+    if (/原局驛馬/.test(careerItem.trigger)) {
+      assert.match(careerItem.trigger, /原局驛馬支受流年/, "natal 驛馬 activation must name the natal horse branch, not relabel the annual branch as 驛馬");
+    }
+    for (const domain of calib.allDomains) {
+      if (domain.score >= 50 && domain.score <= 59) {
+        assert.equal(domain.level, "中度牽動", `${domain.key} score ${domain.score} must be 中度牽動`);
+        assert.equal(
+          /風險偏低|溫和/.test(domain.phenomenon),
+          false,
+          `${domain.key} score 50–59 must not pair 中度牽動 with 風險偏低／溫和`,
+        );
+      }
+    }
+    const doubleLuCareer = calib.allDomains.find((d) => d.key === "careerMobility" && /雙祿共振/.test(d.trigger) && !/高壓疊忌/.test(d.trigger));
+    if (doubleLuCareer) {
+      assert.equal(
+        /高壓疊忌/.test(doubleLuCareer.phenomenon),
+        false,
+        "雙祿共振 must not be narrated as 高壓疊忌 pressure",
+      );
+    }
+
+    const fuYinBoard = calculateLiveQimenBoard(new Date("2026-03-02T09:10:00+08:00"));
+    assert.notEqual(fuYinBoard.boardFormation, "常規活局", "2026-03-02 09:10 fixture must be a 伏吟/反吟 formation");
+    const fuYinFocus = analyzeQimenInquiry(fuYinBoard, "career");
+    assert.ok(fuYinFocus.warnings.some((w) => /伏吟|反吟/.test(w)), "YongShen warnings must include 星門反吟/伏吟");
+    assert.notEqual(fuYinFocus.tone, "jade", "active structural warnings must not keep a jade positive badge");
+  });
+
 }

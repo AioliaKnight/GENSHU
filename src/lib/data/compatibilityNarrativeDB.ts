@@ -1,5 +1,6 @@
 import type { ElementName } from "../types";
 import { fnv1a32 } from "../utils/mathCore";
+import { classifyEarthBranchRelation } from "../utils/earthBranchInteractions";
 
 export interface ElementPairArchetype {
   title: string;
@@ -30,7 +31,7 @@ export interface DayMasterRelationTrait {
 }
 
 export interface DayBranchInteractionDetail {
-  type: "六合" | "三合" | "六沖" | "同支" | "平穩";
+  type: "六合" | "三合" | "六沖" | "刑" | "害" | "破" | "同支" | "平穩";
   tag: string;
   romance: string;
   business: string;
@@ -622,6 +623,24 @@ const THREE_HARMONY_GROUPS: { branches: string[]; tag: string; romance: string; 
   },
 ];
 
+const XING_HAI_PO_COPY: Record<
+  "刑" | "害" | "破",
+  { romance: string; business: string }
+> = {
+  刑: {
+    romance: "私下容易在原則、語氣或舊帳上互相卡住，適合把期待講白，並約定先降溫再談對錯。",
+    business: "合作時條款、面子與主導權容易暗中較勁，事前寫清拍板權與退場條件最能減少內耗。",
+  },
+  害: {
+    romance: "表面不一定大吵，卻容易因忽略、比較或第三人介入而累積委屈，定期把感受說清楚最有效。",
+    business: "合夥時資訊不對稱或人情請託容易暗耗信任，帳目、分工與對外窗口都要事先對齊。",
+  },
+  破: {
+    romance: "日常細節與計畫節奏容易出現小裂縫，未必立刻翻臉，但反覆改約最傷安全感。",
+    business: "執行中途容易冒出規格落差或時程錯位，里程碑與驗收標準寫清楚就能把破耗轉成修正。",
+  },
+};
+
 export function lookupDayBranchInteraction(zA: string, zB: string): DayBranchInteractionDetail {
   if (!zA || !zB) {
     return {
@@ -631,27 +650,45 @@ export function lookupDayBranchInteraction(zA: string, zB: string): DayBranchInt
       business: "底層合作節奏平穩無劇烈耗損，照明確分工推進即可。",
     };
   }
-  if (zA === zB) {
+  const classified = classifyEarthBranchRelation(zA, zB);
+  if (classified.kind === "同支") {
     return {
       type: "同支",
-      tag: `夫妻宮同支【${zA}${zB}】`,
-      romance: "生活作息與私下習慣高度相似，很容易懂對方累點，只需留意別同時固執冷處理。",
+      tag: classified.selfXing ? `夫妻宮同支【${zA}${zB}】並見自刑` : `夫妻宮同支【${zA}${zB}】`,
+      romance: classified.selfXing
+        ? "生活作息與私下習慣高度相似，很容易懂對方累點；同支又見自刑時，更要避免兩人同時鑽牛角尖、冷處理。"
+        : "生活作息與私下習慣高度相似，很容易懂對方累點，只需留意別同時固執冷處理。",
       business: "做事慣性與直覺判斷相近、溝通成本低，合作時建議刻意找外部視角補足盲區。",
     };
   }
-  for (const [k, v] of Object.entries(SIX_COMBO_DB)) {
-    if (k.includes(zA) && k.includes(zB)) {
-      return { type: "六合", ...v };
+  if (classified.kind === "六合") {
+    for (const [k, v] of Object.entries(SIX_COMBO_DB)) {
+      if (k.includes(zA) && k.includes(zB)) {
+        return { type: "六合", ...v };
+      }
     }
   }
-  for (const [k, v] of Object.entries(SIX_CLASH_DB)) {
-    if (k.includes(zA) && k.includes(zB)) {
-      return { type: "六沖", ...v };
+  if (classified.kind === "六沖") {
+    for (const [k, v] of Object.entries(SIX_CLASH_DB)) {
+      if (k.includes(zA) && k.includes(zB)) {
+        return { type: "六沖", ...v };
+      }
     }
   }
-  const tri = THREE_HARMONY_GROUPS.find((g) => g.branches.includes(zA) && g.branches.includes(zB));
-  if (tri) {
-    return { type: "三合", tag: tri.tag, romance: tri.romance, business: tri.business };
+  if (classified.kind === "刑" || classified.kind === "害" || classified.kind === "破") {
+    const copy = XING_HAI_PO_COPY[classified.kind];
+    return {
+      type: classified.kind,
+      tag: classified.label,
+      romance: copy.romance,
+      business: copy.business,
+    };
+  }
+  if (classified.kind === "三合") {
+    const tri = THREE_HARMONY_GROUPS.find((g) => g.branches.includes(zA) && g.branches.includes(zB));
+    if (tri) {
+      return { type: "三合", tag: tri.tag, romance: tri.romance, business: tri.business };
+    }
   }
   return {
     type: "平穩",
@@ -1061,6 +1098,21 @@ export const COMPAT_BRANCH_CLASSICS_DB: Record<
     sourceBook: "《滴天髓・合沖》",
     principle: "「日支逢沖，動靜異趣，宜疏導而不宜硬頂。」",
     plainMeaning: "兩人的作息或情緒反應速度差異較明顯，提前約定冷靜機制與各自獨處空間就能化解八成摩擦。",
+  },
+  刑: {
+    sourceBook: "《三命通會・論三刑》",
+    principle: "「刑者，義理之爭與節奏相持，宜先明分際再論親疏。」",
+    plainMeaning: "摩擦多半出在原則、語氣或舊帳，先把界線講清楚，再談誰對誰錯，關係比較不容易越扯越緊。",
+  },
+  害: {
+    sourceBook: "《淵海子平・論六害》",
+    principle: "「害主暗耗與期待落差，宜把未說出口的需求攤開。」",
+    plainMeaning: "不一定當場翻臉，卻容易因忽略或比較而心裡有刺；固定把感受說清楚，就能減少暗耗。",
+  },
+  破: {
+    sourceBook: "《三命通會・論六破》",
+    principle: "「破主細節裂縫與計畫反覆，宜以書面節奏收口。」",
+    plainMeaning: "大方向未必衝突，但改約、漏講與規格落差會慢慢磨損信任；把時程與標準寫下來最穩。",
   },
   同支: {
     sourceBook: "《淵海子平・論伏吟同支》",

@@ -24,3 +24,26 @@ export function scoreBandLabel(score: number): ScoreBand {
 export function formatScoreWithBand(score: number): string {
   return `${Math.round(score)} 分 · ${scoreBandLabel(score)}`;
 }
+
+export type ScoreBandTone = "jade" | "gold" | "cinnabar";
+
+/** UI 色帶與五分帶對齊：>=80 玉、>=68 金、其餘朱。 */
+export function scoreBandTone(score: number): ScoreBandTone {
+  if (score >= 80) return "jade";
+  if (score >= 68) return "gold";
+  return "cinnabar";
+}
+
+export function scoreBandBarColor(score: number): string {
+  const tone = scoreBandTone(score);
+  if (tone === "jade") return "var(--accent-jade)";
+  if (tone === "gold") return "var(--accent-gold)";
+  return "var(--accent-cinnabar)";
+}
+
+export function scoreBandPillClass(score: number): string {
+  const tone = scoreBandTone(score);
+  if (tone === "jade") return "pill-jade";
+  if (tone === "gold") return "pill-gold";
+  return "pill-cinnabar";
+}

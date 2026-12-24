@@ -1,4 +1,6 @@
 import { fnv1a32, pickByFingerprint } from "../utils/mathCore";
+import { dayMasterDriveCopy, dayMasterStrengthTier } from "../utils/dayMasterStrength";
+import { isBenignCombineTrigger, pickPrimaryTrigger } from "../utils/primaryTrigger";
 import { joinZhClause, sanitizeJoinPunctuation, stripTrailingStop, dedupeAdjacentRhythm, openingStem } from "../utils/dedupeNarrative";
 import { taipeiSeasonWindowLabel } from "../utils/taipeiTime";
 import { composeProvenanceCitations } from "./classicalProseComposer";
@@ -321,9 +323,9 @@ export function buildMasterSynthesis(params: {
       tag: getScoreTag(foundationScore),
       reason: `八字【${dm.patternName}】配紫微【${ziwei.patternBadges[0]}】${vedicNakshatra ? `與印度月宿【${vedicNakshatra.nameZh}】` : ""}，先天骨架清晰、辨識度高。`,
       plainReason: pickPhrase(`${synthSeed}-ax-fnd`, [
-        `以 ${dm.gan}${dm.element}（${dm.patternName}）為核心，你的底牌屬於「${dm.strengthScore >= 50 ? "自帶推動力、敢自己扛事" : "細膩觀察、善於借力整合"}」型，只要站上能發揮「${xiCharge.metaphor}」的位置，專業辨識度就會自然浮現。`,
+        `以 ${dm.gan}${dm.element}（${dm.patternName}）為核心，你的底牌屬於「${dayMasterDriveCopy(dm.strengthScore).strongDrive}」型，只要站上能發揮「${xiCharge.metaphor}」的位置，專業辨識度就會自然浮現。`,
         `命宮【${mingStarsText}】配 ${dm.gan}${dm.element}日主，決定了你最適合靠「${xiCharge.metaphor}」建立長期護城河；順著天賦位置走，表現遠比硬補短板省力。`,
-        `你的先天結構結合【${dm.patternName}】與人類圖【${humanDesign.type}】，核心優勢在於${dm.strengthScore >= 50 ? "主見清晰且能扛住關鍵場面" : "直覺靈敏且擅長整合資源"}，辨識度極高。`,
+        `你的先天結構結合【${dm.patternName}】與人類圖【${humanDesign.type}】，核心優勢在於${dayMasterDriveCopy(dm.strengthScore).coreAdvantage}，辨識度極高。`,
       ]),
     },
     {
@@ -398,7 +400,13 @@ export function buildMasterSynthesis(params: {
       tag: getScoreTag(resilienceScore),
       reason: `原局沖刑【${branchReport.severitySummary.headline}】，${targetYear} 紫微流年壓力 ${pressureScore}/100、太歲【${bazi.daoistProfile?.taiSui.status || "平順安泰"}】，搭配【${humanDesign.authority.split("（")[0]}】可穩住節拍。`,
       plainReason:
-        pressureScore >= 65
+        resilienceScore >= 76
+          ? pickPhrase(`${synthSeed}-ax-res-s`, [
+              `今年抗壓軸線落在強勢主場（${resilienceScore} 分），續航底盤夠厚；把「${xiCharge.recharge}」維持成日常節奏，就能把優勢用在真正關鍵的戰場。`,
+              `抗壓分數 ${resilienceScore} 分代表今年身心恢復力偏強，適合把高負荷任務排進可預期的節奏，同時守住睡眠底線。`,
+              `今年韌性主場清晰（${resilienceScore} 分），順著【${humanDesign.authority.split("（")[0]}】步調推進，不必把高分盤誤讀成負荷偏高。`,
+            ])
+          : pressureScore >= 65
           ? pickPhrase(`${synthSeed}-ax-res-h`, [
               `今年紫微流年壓力達 ${pressureScore}/100，待辦與情緒負荷偏高，別要求事事完美，把睡眠、運動與「${xiCharge.recharge}」設成每日不可妥協的底線。`,
               `面對壓力值 ${pressureScore}/100 與【${humanDesign.authority.split("（")[0]}】節奏，主動刪減三成無效社交、提早休息，就能穩穩扛過高壓期。`,
@@ -497,6 +505,8 @@ export function buildMasterSynthesis(params: {
   const taiSuiGeneral = taiSui?.zhiNianGeneral || "值年太歲星君";
   const taiSuiTypes = taiSui?.fanTaiSuiTypes || [];
   const natalTriggers = annualTransit?.natalInteractions || [];
+  const primaryTrigger = pickPrimaryTrigger(natalTriggers);
+  const primaryTriggerIsBenign = isBenignCombineTrigger(primaryTrigger);
   const annualCenterStar = getAnnualCenterStarTheme(targetYear);
 
   const annualThemeTitle = `${targetYear} ${annualGZ}年 · 【${annualGanTenGod}×${annualZhiTenGod}】${ganTgProfile.yearTag}`;
@@ -535,7 +545,7 @@ export function buildMasterSynthesis(params: {
       : ganTgProfile.neutralPlay;
 
   const annualVerdict = `${tenSystemAnnualClauses.join("；")}。${
-    natalTriggers.length > 0 ? `原局觸發關鍵互動：${natalTriggers[0]}。` : ""
+    primaryTrigger ? `原局觸發關鍵互動：${primaryTrigger}。` : ""
   }年度實戰定調：${annualActionDirective}`;
 
   const annualPanorama: MasterAnnualPanorama = {
@@ -610,7 +620,7 @@ export function buildMasterSynthesis(params: {
   const dmVern = getDayMasterVernacular(dm.gan);
   const patEd = getPatternEditorial(dm.patternName);
   const moonEd = getZodiacEditorial(natalChart.moonSign);
-  const dmStrong = dm.strengthScore >= 50;
+  const dmStrong = dayMasterStrengthTier(dm.strengthScore) !== "身弱";
   const divergentCount = crossDimensions.filter((d) => d.signalType === "矛盾信號").length;
   const zwSixOverview = buildZiWeiSixDomainsV2(ziwei);
   const zwWealthOv = zwSixOverview.find((d) => d.id === "wealth");
@@ -657,7 +667,13 @@ export function buildMasterSynthesis(params: {
       numeral: "壹",
       title: "本命底盤與天賦結構",
       subtitle: "你是什麼樣的人・優勢明牌與性格硬傷直斷",
-      headline: `${dm.gan}${dm.element}【${dmEd.archetype}】× ${dm.patternName}：${dmStrong ? "底氣厚實敢開疆，但要防剛猛過頭" : "細膩靈活善借力，最怕硬扛透支"}`,
+      headline: `${dm.gan}${dm.element}【${dmEd.archetype}】× ${dm.patternName}：${
+        dayMasterStrengthTier(dm.strengthScore) === "身強"
+          ? "底氣厚實敢開疆，但要防剛猛過頭"
+          : dayMasterStrengthTier(dm.strengthScore) === "中和"
+          ? "能扛也能借力，節奏宜可進可守"
+          : "細膩靈活善借力，最怕硬扛透支"
+      }`,
       body: `${chapter1Opening}${userName}以【${bazi.pillars[2].ganZhi}】為日柱（${
         dayPillarClassic
           ? `《三命通會》評「${dayPillarClassic.archetype}」：${dayPillarClassic.classicalNote}`
@@ -688,7 +704,11 @@ export function buildMasterSynthesis(params: {
       }】；反之在【${
         cautionMonths.map((m) => `${m.monthName}${m.ganZhi}(${m.score}分)`).join("、") || "忌神守月"
       }】必須提前降槓桿、凍結非必要開支。${
-        natalTriggers.length > 0 ? ` 特別點名原局今年觸發「${natalTriggers[0]}」，該領域的變動躲不掉，主動規劃遠比被動挨打划算。` : ""
+        primaryTrigger
+          ? primaryTriggerIsBenign
+            ? ` 原局今年觸發「${primaryTrigger}」，屬於合作與資源匯聚的助力，宜主動結盟，不必把合象讀成躲不掉的變動。`
+            : ` 特別點名原局今年觸發「${primaryTrigger}」，該領域的變動躲不掉，主動規劃遠比被動挨打划算。`
+          : ""
       }${
         nextKPoint
           ? ` 銜接明年 ${nextKPoint.year}（${nextKPoint.ganZhi}・K線 ${nextKPoint.close}），${joinZhClause(stripTrailingStop(nextKPoint.highlight), `${seasonWindow}即可提早卡位。`, "。")}`

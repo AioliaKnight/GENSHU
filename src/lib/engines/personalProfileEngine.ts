@@ -52,6 +52,7 @@ import {
   getPatternEditorial,
   getZodiacEditorial,
 } from "../data/editorialCommentaryDB";
+import { dayMasterWealthCopy } from "../utils/dayMasterStrength";
 
 const PATTERN_CAREER_TRACK: Record<string, string> = {
   正官格: "體系領導、高階管理、合規審計、品牌公信力建立與制度型顧問",
@@ -126,7 +127,7 @@ function buildMonthlyForecast(
     else if (isCombo && score >= 72) tag = "六合貴人・利結盟";
     else if (score >= 80) tag = `喜${zEl}爆發・利推進`;
     else if (["正財", "偏財"].includes(tenGod) && score >= 68) tag = "財星發力・利談單";
-    else if (evaluated.shenShaTags.includes("文昌靈感月")) tag = "文昌開智・利提案";
+    else if (evaluated.shenShaTags.includes("文昌靈感月") && score >= 58) tag = "文昌開智・利提案";
     else if (score < 56) tag = `忌${zEl}承壓・控節奏`;
 
     items.push({
@@ -191,6 +192,12 @@ export function buildPersonalDeepProfile(params: {
   };
 
   const dm = bazi.dayMaster;
+  const wealthCopy = dayMasterWealthCopy(dm.strengthScore);
+  const wealthHuaJiAlert = ziwei.huaJiAlerts.find((alert) =>
+    ["財帛", "田宅", "官祿"].some(
+      (palace) => alert.basis.includes(palace) || alert.description.includes(palace)
+    )
+  );
   const dayPillar = bazi.pillars[2];
   const jiazi = SIXTY_JIAZI_DB[dayPillar.ganZhi];
 
@@ -526,19 +533,19 @@ export function buildPersonalDeepProfile(params: {
         propertyStars,
         moneyTruth: dmEd.moneyTruth,
       }),
-      pros: `${dm.strengthScore >= 52 ? "八字身強能承財，具備吃下較大商業波段與高單價專案的底氣；" : "八字擅長借勢平台與系統分潤，走長期複利最穩；"}${zwWealth?.strength || `田宅宮【${propertyStars}】提供長期資產沉澱潛力。`}`,
-      cons: `${zwWealth?.watchout || (ziwei.huaJiAlerts.length > 0 ? `紫微四化已亮警示：${ziwei.huaJiAlerts[0].description}` : `最易漏財的破口在於「${dmEd.moneyTruth}」`)} 若在忌神月（${lowMonths.map((m) => m.monthLabel).join("／")}）情緒加倉或替人扛風險，一年獲利很容易回吐。`,
+      pros: `${wealthCopy.profilePros}${zwWealth?.strength || `田宅宮【${propertyStars}】提供長期資產沉澱潛力。`}`,
+      cons: `${zwWealth?.watchout || (wealthHuaJiAlert ? `紫微四化已亮警示：${wealthHuaJiAlert.description}` : `最易漏財的破口在於「${dmEd.moneyTruth}」`)} 若在忌神月（${lowMonths.map((m) => m.monthLabel).join("／")}）情緒加倉或替人扛風險，一年獲利很容易回吐。`,
       verdict: formatPersonalTopicVerdict({
         seedKey: `${profileSeedKey}|wealth`,
         topicKey: "wealth",
         body: `${stemPb.wealth.verdictLead}；${zwWealth?.action || "穩住主業現金流加上自動分帳存底倉，不聽明牌單押高風險項目。"}`,
       }),
       deepParagraphs: [
-        `八字層面，你屬【${dm.strengthLabel}】結構：${dm.strengthScore >= 52 ? "身強能任財，具備主動開拓與把握波段紅利的承載力，最適合『高毛利主業現金流＋順勢波段配置』雙引擎；但順風年極易因過度自信放大倉位" : "身偏弱須借力成勢，最忌單打獨鬥高槓桿硬扛；一旦負債或週轉太緊，壓力會立刻拖垮判斷力，改採『團隊分潤＋自動化定投＋硬資產底倉』勝率高出許多"}。`,
+        `八字層面，你屬【${dm.strengthLabel}】結構：${wealthCopy.profileDeep}。`,
         `紫微三財宮實算：財帛宮【${wealthStars}】—${zwWealth?.summary || "重專業穩定進帳。"} 田宅宮【${propertyStars}】—${zwAssets?.strength || "重視長期資產守庫。"}（兄弟宮【${brotherPalace.majorStars.map((s) => s.name).join("・") || "借星"}】同步把關流動週轉資金。）`,
         `星盤金星落【${venus?.sign || "處女座"}第${venus?.house || 12}宮】：${venusEd.venusTruth} 套用在投資與消費上，你在深研過的標的眼光精準，卻要防為維持體面或一時 FOMO 買單。`,
       ],
-      practicalScenario: dmVern.buildWealthScenario(dm.strengthScore >= 52, topMonths.slice(0, 2).map((m) => m.monthLabel).join("、"), lowMonths.slice(0, 2).map((m) => m.monthLabel).join("、")),
+      practicalScenario: dmVern.buildWealthScenario(wealthCopy.canCarryWealth, topMonths.slice(0, 2).map((m) => m.monthLabel).join("、"), lowMonths.slice(0, 2).map((m) => m.monthLabel).join("、")),
       redFlags: [
         `在忌神偏重的【${lowMonths.map((m) => m.monthLabel).join("、")}】融資加槓桿、替親友作保或口頭合夥出資`,
         `缺乏分帳機制，把營運週轉金與個人生活費混在同一帳戶導致隱性漏財`,
@@ -548,7 +555,7 @@ export function buildPersonalDeepProfile(params: {
         `大額消費或合夥出資超過月薪 2 倍時，強制執行 72 小時冷靜期並核對書面合約。`,
         `把高風險波段操作集中在喜用大運與旺運月，忌神月專心累積專業主動收入。`,
       ],
-      idealMatchOrTrack: `財富加速器：${dm.strengthScore >= 52 ? "主動開拓＋波段收割" : "專業現金流＋長期資產定投"}（喜用：${dm.xiYong.join("、")}）`,
+      idealMatchOrTrack: `財富加速器：${wealthCopy.profileTrack}（喜用：${dm.xiYong.join("、")}）`,
       citations: [`八字 ${dm.strengthLabel}`, `紫微財帛 ${wealthStars}`, `田宅宮 ${propertyStars}`, `金星第${venus?.house || 12}宮`, ...(zwWealth ? [zwWealth.classicalCanon.source] : [])],
     },
     {

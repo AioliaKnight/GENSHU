@@ -14,6 +14,8 @@ import {
 import { auditQiongtongAndDitiansui } from "../data/baziQiongtongDitiansuiDB";
 import { findZiWeiPalace } from "../data/ziweiSynthesisDB";
 import { clamp } from "../utils/mathCore";
+import { isDayMasterStrongTier } from "../utils/dayMasterStrength";
+import { pickClashOrXingTrigger } from "../utils/primaryTrigger";
 
 /**
  * GENSHU · 玄樞 — 跨派系衝突圖譜偵測與仲裁演算法引擎（v11.1 優化版）
@@ -159,11 +161,11 @@ export function buildSchoolConflictReport(params: {
 
   // 1. EAST_BAZI_WEALTH_VS_ZIWEI_HUAJI
   const wealthPalace = findZiWeiPalace(ziwei.palaces, "財帛");
+  const wealthJiAlert = ziwei.huaJiAlerts.find(
+    (a) => a.basis.includes("財帛") || a.description.includes("財帛")
+  );
   const wealthHasJi = Boolean(
-    wealthPalace?.majorStars.some((s) => s.mutagen === "忌") ||
-      ziwei.huaJiAlerts.some(
-        (a) => a.basis.includes("財帛") || a.basis.includes("流年") || a.description.includes("財")
-      )
+    wealthPalace?.majorStars.some((s) => s.mutagen === "忌") || wealthJiAlert
   );
   if (!isJiYear && annualScore >= 64 && wealthHasJi) {
     detected.push(
@@ -171,7 +173,7 @@ export function buildSchoolConflictReport(params: {
         "EAST_BAZI_WEALTH_VS_ZIWEI_HUAJI",
         68 + Math.min(20, Math.max(0, annualScore - 64)),
         `八字 ${targetYear} 流年評分 ${annualScore} 分（喜用【${dm.xiYong.join("、")}】順勢進氣）`,
-        `紫微財帛宮／流年四化觸及化忌警示（${ziwei.huaJiAlerts[0]?.basis || "財帛宮"}）`
+        `紫微財帛宮／流年四化觸及化忌警示（${wealthJiAlert?.basis || "財帛宮"}）`
       )
     );
   }
@@ -200,7 +202,7 @@ export function buildSchoolConflictReport(params: {
   }
 
   // 3. EAST_BAZI_STRONG_VS_ZIWEI_PRESSURE
-  if (dm.strengthScore >= 54 && pressureScore >= 62) {
+  if (isDayMasterStrongTier(dm.strengthScore) && pressureScore >= 62) {
     detected.push(
       buildEntry(
         "EAST_BAZI_STRONG_VS_ZIWEI_PRESSURE",
@@ -212,14 +214,15 @@ export function buildSchoolConflictReport(params: {
   }
 
   // 4. EAST_DAYBRANCH_CLASH_VS_XIYONG_YEAR
-  const hasClash = natalTriggers.some((t) => t.includes("沖") || t.includes("刑"));
+  const clashOrXingTrigger = pickClashOrXingTrigger(natalTriggers);
+  const hasClash = Boolean(clashOrXingTrigger);
   if (!isJiYear && annualScore >= 62 && hasClash) {
     detected.push(
       buildEntry(
         "EAST_DAYBRANCH_CLASH_VS_XIYONG_YEAR",
         72,
         `${targetYear} 流年整體偏向喜用推進（${annualScore} 分）`,
-        `流年地支觸發原局【${natalTriggers[0]}】`
+        `流年地支觸發原局【${clashOrXingTrigger}】`
       )
     );
   }
@@ -350,7 +353,7 @@ export function buildSchoolConflictReport(params: {
   if (careerDim && loveDim) {
     const cScore = careerDim.weightedScore ?? careerDim.confidence;
     const lScore = loveDim.weightedScore ?? loveDim.confidence;
-    if (cScore - lScore >= 11) {
+    if (cScore - lScore >= 11 && lScore < 68) {
       detected.push(
         buildEntry(
           "CROSS_EAST_CAREER_PEAK_VS_WEST_LOVE_TENSION",
