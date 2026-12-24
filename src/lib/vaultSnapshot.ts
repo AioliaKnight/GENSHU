@@ -33,7 +33,6 @@ export const VAULT_EXTENDED_STATIC_KEYS = [
   "genshu_lifeline_overlay_v1",
   "genshu_living_chart_pwa_reminder_v1",
   "genshu_nscm_v8_bandit_v1",
-  "genshu_facial_scan_latest_v1",
   "genshu_active_mascot_v1",
 ] as const;
 

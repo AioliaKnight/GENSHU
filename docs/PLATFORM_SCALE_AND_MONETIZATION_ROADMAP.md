@@ -15,7 +15,7 @@
 - **Supabase Single GENSHU ID 與 RLS 雲端底座（已完成部署）**：已於正式專案 `GENSHU`（`cuowhzsogsfvrdflxdze`）上線 `user_profiles`（含註冊自動建檔觸發器）、`user_vault_snapshots`、`user_entitlements` 三張嚴格 `auth.uid()` RLS 資料表；前端與 Next.js 16 端已完成 `src/proxy.ts`、`src/lib/supabase/*`、`/auth/callback`、`DELETE /api/account/delete`（Apple 5.1.1(v)）與 `GET /api/supabase/health`。
 - **API 層統一安全防護（`src/lib/apiGuard.ts`）**：18 支 API 路由全面接上 IP 滑動視窗限流（`429` + `Retry-After`）、Payload 容量上限（`413`）、安全 JSON 解析（`400`）、統一 `validateBirthInput` 與錯誤遮蔽；`/api/mcp` 支援選用 `MCP_API_KEY` Bearer 認證，另提供 `/api/mcp-export` 結構化匯出。
 - **高純度核心資產與已完成之模組化瘦身**：
-  - `src/lib/engines/`（99 座確定性引擎）與 `src/lib/data/`（108 座已稽核古典原典與實戰敘事庫，即時統計見 `kbManifest.generated.ts`）皆為純 TypeScript、零瀏覽器 DOM 依賴（Test #66 強制零跨層違規），可直接抽離為跨平台共用核心。
+  - `src/lib/engines/`（確定性引擎座數以 L0 [`docs/PROJECT_STATE.generated.md`](./PROJECT_STATE.generated.md) 為準）與 `src/lib/data/`（已稽核古典原典與實戰敘事庫，即時統計見 `kbManifest.generated.ts` 與 L0）皆為純 TypeScript、零瀏覽器 DOM 依賴（Test #66 強制零跨層違規），可直接抽離為跨平台共用核心。
   - `src/lib/types.ts` 已拆分為 5 個領域模組（`src/lib/types/{core,eastern,western,tarotRunes,synthesis}.ts` + Barrel）；五大 2,000+ 行前端巨型面板（`TarotPanel`、`FengShuiLuopan`、`BaziPanel`、`GlossaryModal`、`BirthProfileForm`）已拆解為 20 個高內聚子元件。
   - 已建立 `npm run verify`（5 套模組化回歸／邊界／文件守衛／黃金基準與百盤壓測 + `tsc --noEmit`）與 `npm run test:e2e`（Playwright 20 路由 × Desktop/Mobile × Yang/Yin 實機瀏覽器煙霧測試）。
 
@@ -30,7 +30,7 @@
 
 ### Phase 1｜收費閉環（唯一 P0）＋免費排盤 SEO/GEO 累積＋單一雲端帳號
 
-> **優先序（2026-12-22 決策）**：Phase 1 唯一 P0 是**收費閉環**——後端權益帳本（`user_entitlements` 為唯一真相來源）＋金流 webhook 驗簽（藍新／Paddle）＋冪等入帳。免費排盤核心功能**不收窄**，定位為 SEO/GEO 流量累積引擎：107 路由與 20 專館持續收割自然搜尋，`/llms.txt` 與結構化資料搶佔 AI 回答引用。付費賣解讀深度與事件報告，不賣排盤解鎖。
+> **優先序（2026-12-22 決策）**：Phase 1 唯一 P0 是**收費閉環**——後端權益帳本（`user_entitlements` 為唯一真相來源）＋金流 webhook 驗簽（藍新／Paddle）＋冪等入帳。免費排盤核心功能**不收窄**，定位為 SEO/GEO 流量累積引擎：公開路由數以 L0 [`docs/PROJECT_STATE.generated.md`](./PROJECT_STATE.generated.md) 為準，20 專館持續收割自然搜尋，`/llms.txt` 與結構化資料搶佔 AI 回答引用。付費賣解讀深度與事件報告，不賣排盤解鎖。
 
 **免費排盤 SEO/GEO 累積計畫（Phase 1 並行）**：
 - wiki 條目獨立網址（83 格局、14 主星、12 宮位等卡片由分頁改為可索引、可分享的條目頁，附出處版本與更新日期）。

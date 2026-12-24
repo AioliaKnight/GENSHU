@@ -2,9 +2,9 @@
  * Living-Chart Longitudinal Backup & Restore Utility
  *
  * Enables 1-click JSON export & verified restore of all local N=1 longitudinal
- * records (Daily EMA pulses, Facial/rPPG snapshots, Frozen Forecast Ledger,
- * and per-chart calibration states) with FNV-1a integrity verification and
- * strict `genshu_` key-prefix allowlisting.
+ * records (Daily EMA pulses, Frozen Forecast Ledger, and per-chart calibration
+ * states) with FNV-1a integrity verification and strict `genshu_` key-prefix
+ * allowlisting. Legacy facial-scan keys are ignored on restore.
  */
 
 import { fnv1a32 } from "../../utils/mathCore";
@@ -13,9 +13,13 @@ export const LIVING_CHART_BACKUP_VERSION = "genshu-living-backup-v1";
 
 export const CORE_LIVING_STORAGE_KEYS = [
   "genshu_daily_ema_entries_v1",
-  "genshu_facial_scan_latest_v1",
   "genshu_frozen_forecast_ledger_v1",
 ] as const;
+
+/** Retired keys kept only so older backups still pass checksum, then get dropped. */
+const LEGACY_IGNORED_LIVING_CHART_KEYS = new Set<string>([
+  "genshu_facial_scan_latest_v1",
+]);
 
 export interface LivingChartBackupPayload {
   schemaVersion: typeof LIVING_CHART_BACKUP_VERSION;
@@ -83,16 +87,27 @@ export function parseAndValidateLivingChartBackup(rawJson: string): {
       return { valid: false, error: "備份檔缺少紀錄內容。" };
     }
 
+    const originalStringRecords: Record<string, string> = {};
     const sanitized: Record<string, string> = {};
     for (const [k, v] of Object.entries(parsed.records)) {
-      if (isAllowedLivingChartKey(k) && typeof v === "string") {
+      if (typeof v !== "string") continue;
+      originalStringRecords[k] = v;
+      if (isAllowedLivingChartKey(k)) {
         sanitized[k] = v;
       }
     }
 
-    const expectedChecksum = fnv1aHex(canonicalizeRecords(sanitized));
-    if (parsed.checksum !== expectedChecksum) {
+    const originalChecksum = fnv1aHex(canonicalizeRecords(originalStringRecords));
+    const sanitizedChecksum = fnv1aHex(canonicalizeRecords(sanitized));
+    const checksumMatches =
+      parsed.checksum === originalChecksum || parsed.checksum === sanitizedChecksum;
+    if (!checksumMatches) {
       return { valid: false, error: "備份檔校驗碼不符，檔案可能已損毀或遭到修改。" };
+    }
+
+    // Drop retired keys after checksum verification so older backups still restore.
+    for (const legacyKey of LEGACY_IGNORED_LIVING_CHART_KEYS) {
+      delete sanitized[legacyKey];
     }
 
     return {
@@ -101,7 +116,7 @@ export function parseAndValidateLivingChartBackup(rawJson: string): {
         schemaVersion: LIVING_CHART_BACKUP_VERSION,
         exportedAt: typeof parsed.exportedAt === "string" ? parsed.exportedAt : "",
         keyCount: Object.keys(sanitized).length,
-        checksum: expectedChecksum,
+        checksum: sanitizedChecksum,
         records: sanitized,
       },
     };

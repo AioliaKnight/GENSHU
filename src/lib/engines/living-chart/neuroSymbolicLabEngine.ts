@@ -27,7 +27,7 @@ import {
 } from "@/lib/data/anthropologyPsychMetaphysicsDb";
 import { clamp, round1, round3 } from "../../utils/mathCore";
 
-export const LAB_ENGINE_VERSION = "NS-CM-v10.0-facial-rppg-causal-pareto";
+export const LAB_ENGINE_VERSION = "NS-CM-v10.0-causal-pareto";
 
 export interface ProvenanceNode {
   id: string;

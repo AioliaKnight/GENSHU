@@ -75,6 +75,8 @@ export async function run(ctx) {
       assert.equal(checkoutSrc.includes("live_gateway_ready"), false, "Checkout API must not report live_gateway_ready without a real checkout session");
 
       assert.equal(fs.existsSync("src/components/panels/FacialBioScanCard.tsx"), false, "Camera/photo FacialBioScanCard must remain removed");
+      assert.equal(fs.existsSync("src/lib/engines/facialBioSignalEngine.ts"), false, "facialBioSignalEngine root shim must remain removed");
+      assert.equal(fs.existsSync("src/lib/engines/living-chart/facialBioSignalEngine.ts"), false, "facialBioSignalEngine living-chart module must remain removed");
 
       const livingExpSrc = fs.readFileSync("src/components/panels/LivingChartExperimentalSections.tsx", "utf-8");
       assert.equal(/搶先體驗|・Beta/.test(livingExpSrc), false, "Production UI must not display Beta / early-access badges (Apple 2.2)");
@@ -512,6 +514,28 @@ export async function run(ctx) {
         entries,
       });
       assert.equal(tamperedRes.ok, false, "Mismatched checksum must be rejected");
+
+      const legacyExtended = {
+        genshu_daily_ema_entries_v1: [{ dateKey: "2026-12-17", score: 4 }],
+        genshu_facial_scan_latest_v1: { heartRateBpm: 72, eyeFatiguePct: 30 },
+      };
+      const legacyChecksum = computeSnapshotChecksum(entries, legacyExtended);
+      const legacyRes = validateVaultSnapshotPayload({
+        schema: "mingli-studio-vault-v3",
+        exportedAt: "2026-12-17T03:00:00.000Z",
+        checksum: legacyChecksum,
+        entries,
+        extendedEntries: legacyExtended,
+      });
+      assert.equal(legacyRes.ok, true, "Older vault snapshots containing retired facial keys must still restore");
+      if (legacyRes.ok) {
+        assert.equal(
+          "genshu_facial_scan_latest_v1" in (legacyRes.snapshot.extendedEntries || {}),
+          false,
+          "Retired facial vault keys must be ignored rather than throwing",
+        );
+        assert.equal("genshu_daily_ema_entries_v1" in (legacyRes.snapshot.extendedEntries || {}), true);
+      }
 
       // 5) All 5 Google Auth & Cloud Backup API routes enforce apiGuard + rate limiting + zero secret leaks
       for (const rel of [

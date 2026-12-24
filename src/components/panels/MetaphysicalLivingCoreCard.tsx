@@ -50,7 +50,7 @@ export function MetaphysicalLivingCoreCard({
         {/* Row 3: Colophon */}
         <div className="tier-meta-row">
           <span className="tier-meta-item">
-            以五行、十神與用神為主軸，並用你的日常體感與氣色即時校正
+            以五行、十神與用神為主軸，並用你的日常體感即時校正
           </span>
           <span className="tier-meta-sep" aria-hidden="true">·</span>
           <span className="tier-meta-item">{core.prescription.sensorConfirmation}</span>

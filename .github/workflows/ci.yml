@@ -13,7 +13,7 @@ concurrency:
 jobs:
   verify-and-build:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -34,10 +34,12 @@ jobs:
       - name: Verify · Typecheck
         run: npm run typecheck
       - run: npm run build
+      - name: Cache Playwright Chromium
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      - name: Install Playwright Chromium
+        run: npx playwright-core install --with-deps chromium
       - name: Playwright 20-Route Browser Smoke Test
-        run: |
-          if [ -x /usr/bin/google-chrome ] || [ -x /usr/bin/chromium ]; then
-            npm run test:e2e
-          else
-            echo "Skipping browser smoke test: system Chromium not installed on runner"
-          fi
+        run: npm run test:e2e
