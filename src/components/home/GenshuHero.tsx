@@ -74,6 +74,10 @@ export const HERO_VARIANTS: HeroVariant[] = [
   { id: "yaoni-kiln", src: "/hero/genshu-hero-yaoni-kiln.svg", mood: "both", layout: "top", tone: "light", label: "窯小猊守窯" },
   { id: "shuhe-dive", src: "/hero/genshu-hero-shuhe-dive.svg", mood: "yang", layout: "top", tone: "light", label: "樞小鶴穿雲" },
   { id: "trio-study", src: "/hero/genshu-hero-trio-study.svg", mood: "yin", layout: "top", tone: "dark", label: "三獸書房夜讀" },
+  { id: "xuanhu-observatory", src: "/hero/genshu-hero-xuanhu-observatory.svg", mood: "yin", layout: "top", tone: "dark", label: "玄小狐天文台" },
+  { id: "yaoni-rain-alley", src: "/hero/genshu-hero-yaoni-rain-alley.svg", mood: "yin", layout: "top", tone: "dark", label: "窯小猊雨夜守巷" },
+  { id: "shuhe-lighthouse", src: "/hero/genshu-hero-shuhe-lighthouse.svg", mood: "yang", layout: "top", tone: "light", label: "樞小鶴燈塔送信" },
+  { id: "trio-crystal-cave", src: "/hero/genshu-hero-trio-crystal-cave.svg", mood: "yin", layout: "top", tone: "dark", label: "三獸青瓷礦洞" },
 ];
 
 /** 節氣暖句：節氣資訊在首頁只出現這一處，具體生活感，不報幕不倒數訓話。 */
