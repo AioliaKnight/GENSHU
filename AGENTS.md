@@ -5,7 +5,7 @@
 ## 3-Step Onboarding
 
 1. **L0 Live Snapshot**: Read [`docs/PROJECT_STATE.generated.md`](./docs/PROJECT_STATE.generated.md) and [`docs/CODEBASE_MAP.generated.md`](./docs/CODEBASE_MAP.generated.md). Never guess counts. Never edit the 15 compatibility shims or `>1500L` files listed in the map without a filter script (`skills/context-mode-hygiene/SKILL.md`: no raw dumps >16 KB).
-2. **L1 Hard Invariants**: Read this file, then route the task via [`docs/AGENT_ROUTING.md`](./docs/AGENT_ROUTING.md). Nested contracts: [`src/features/tarot/AGENTS.md`](./src/features/tarot/AGENTS.md), [`src/lib/engines/AGENTS.md`](./src/lib/engines/AGENTS.md).
+2. **L1 Hard Invariants**: Read this file, then route the task via [`docs/AGENT_ROUTING.md`](./docs/AGENT_ROUTING.md). Nested contracts: [`src/lib/data/AGENTS.md`](./src/lib/data/AGENTS.md), [`src/lib/engines/AGENTS.md`](./src/lib/engines/AGENTS.md), [`src/components/AGENTS.md`](./src/components/AGENTS.md), [`src/app/api/AGENTS.md`](./src/app/api/AGENTS.md), [`src/features/tarot/AGENTS.md`](./src/features/tarot/AGENTS.md). Cross-agent pointers: [`CLAUDE.md`](./CLAUDE.md), [`.cursor/rules/genshu-core.mdc`](./.cursor/rules/genshu-core.mdc).
 3. **L2 Scoped Spec + Skill**: Load only the matching Skill Bundle from [`.agent/CATALOG.md`](./.agent/CATALOG.md) and one domain spec from [`docs/README.md`](./docs/README.md). Retrieve first: `npm run rag -- "<keywords>"`. No hit = unrecorded; never fabricate from memory.
 
 ## Always / Ask First / Never
@@ -47,9 +47,9 @@ Offline KB manifest: never hand-edit `src/lib/data/kbManifest.generated.ts`. Run
 
 Score-band SSOT: [`docs/SCORE_THRESHOLDS.md`](./docs/SCORE_THRESHOLDS.md) and `src/lib/scoreBands.ts` (`80 / 68 / 55 / 45`).
 
-Task-to-file matrix, Ask-First paths, and Skill bundles: [`docs/AGENT_ROUTING.md`](./docs/AGENT_ROUTING.md). Subdirectory contracts live beside Tarot and engines as linked above.
+Task-to-file matrix, Ask-First paths, and Skill bundles: [`docs/AGENT_ROUTING.md`](./docs/AGENT_ROUTING.md). Subdirectory contracts live beside data, engines, components, API, and Tarot as linked above.
 
-Playbooks for UI ergonomics, dual-chart copy, KB deepening, Supabase, SEO/wiki, and release QA: [`docs/AI_DEVELOPER_GUIDE.md`](./docs/AI_DEVELOPER_GUIDE.md) section 6.
+System architecture and Layer DAG: [`ARCHITECTURE.md`](./ARCHITECTURE.md). Playbooks for UI ergonomics, dual-chart copy, KB deepening, Supabase, SEO/wiki, and release QA: [`docs/AI_DEVELOPER_GUIDE.md`](./docs/AI_DEVELOPER_GUIDE.md) section 6.
 
 ## Domain invariants (quick)
 

@@ -1,0 +1,23 @@
+---
+description: GENSHU · 玄樞 always-on Cursor / Grok Build pointer to the single agent contract.
+alwaysApply: true
+---
+
+# GENSHU · 玄樞 — Always-On Cursor Rules
+
+Follow root [`AGENTS.md`](../../AGENTS.md) as the single source of truth. This rule does not duplicate CIS, Layer DAG, or gate text.
+
+1. Onboarding: [`docs/PROJECT_STATE.generated.md`](../../docs/PROJECT_STATE.generated.md) → [`AGENTS.md`](../../AGENTS.md) → [`docs/AGENT_ROUTING.md`](../../docs/AGENT_ROUTING.md) → [`.agent/CATALOG.md`](../../.agent/CATALOG.md).
+2. Also read [`docs/CODEBASE_MAP.generated.md`](../../docs/CODEBASE_MAP.generated.md) before editing engines, shims, or `>1500L` files.
+3. Load the nested contract for the tree you edit:
+   - [`src/lib/data/AGENTS.md`](../../src/lib/data/AGENTS.md)
+   - [`src/lib/engines/AGENTS.md`](../../src/lib/engines/AGENTS.md)
+   - [`src/components/AGENTS.md`](../../src/components/AGENTS.md)
+   - [`src/app/api/AGENTS.md`](../../src/app/api/AGENTS.md)
+   - [`src/features/tarot/AGENTS.md`](../../src/features/tarot/AGENTS.md)
+4. Claude Code and other agents start from [`CLAUDE.md`](../../CLAUDE.md), which points at the same `AGENTS.md`.
+5. Architecture DAG: [`ARCHITECTURE.md`](../../ARCHITECTURE.md). Playbooks: [`docs/AI_DEVELOPER_GUIDE.md`](../../docs/AI_DEVELOPER_GUIDE.md).
+6. Retrieve first: `npm run rag -- "<keywords>"`. No hit = unrecorded.
+7. Keep the 108-lexicon cap, zero external LLM, and Ask-First paths listed in `AGENTS.md`.
+8. Never hand-edit `*.generated.*` or `<!-- AUTO-SYNC:* -->` blocks.
+9. Pick one gate by change type, as tabulated in `AGENTS.md`.
