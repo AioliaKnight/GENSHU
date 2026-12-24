@@ -785,7 +785,7 @@ export function executeMcpTool(name: string, args: Record<string, unknown> = {})
       const result = calculateZiWeiStressHeatmap(birthInput, { startYear, spanYears });
       return {
         calculationReceipt: {
-          brand: BRAND_IDENTITY.nameEn,
+          brand: BRAND_IDENTITY.enName,
           protocolVersion: MCP_PROTOCOL_VERSION,
           siHuaSchool: birthInput.siHuaSchool,
           longitude: birthInput.longitude,
