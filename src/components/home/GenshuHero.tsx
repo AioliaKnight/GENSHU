@@ -62,6 +62,10 @@ export const HERO_VARIANTS: HeroVariant[] = [
   { id: "valentine", src: "/hero/genshu-hero-valentine.svg", mood: "yang", layout: "top", tone: "light", season: "春", festival: "情人節", label: "情人節人形進化" },
   { id: "halloween", src: "/hero/genshu-hero-halloween.svg", mood: "yin", layout: "top", tone: "dark", season: "秋", festival: "萬聖節", label: "萬聖三獸" },
   { id: "easter", src: "/hero/genshu-hero-easter.svg", mood: "yang", layout: "top", tone: "light", season: "春", festival: "復活節", label: "復活節人形進化" },
+  { id: "christmas-xuanhu", src: "/hero/genshu-hero-christmas-xuanhu.svg", mood: "yin", layout: "top", tone: "light", season: "冬", festival: "聖誕節", label: "聖誕玄小狐" },
+  { id: "christmas-yaoni", src: "/hero/genshu-hero-christmas-yaoni.svg", mood: "yang", layout: "top", tone: "light", season: "冬", festival: "聖誕節", label: "聖誕窯小猊" },
+  { id: "newyear-shuhe", src: "/hero/genshu-hero-newyear-shuhe.svg", mood: "yang", layout: "top", tone: "light", season: "冬", festival: "元旦", label: "元旦樞小鶴" },
+  { id: "lunar-newyear-yaoni", src: "/hero/genshu-hero-lunar-newyear-yaoni.svg", mood: "yang", layout: "top", tone: "light", season: "春", festival: "農曆新年", label: "新年窯小猊守門" },
 ];
 
 /** 節氣暖句：節氣資訊在首頁只出現這一處，具體生活感，不報幕不倒數訓話。 */
@@ -97,6 +101,10 @@ const TERM_LINES: Record<string, string> = {
   萬聖節: "玩一晚別人的樣子，明天好好做自己。",
   感恩節: "謝謝陪你走過的人，也謝謝自己。",
   復活節: "春天重生，給自己一個新的開始。",
+  跨年夜: "謝謝今年努力的自己，明年繼續好好生活。",
+  元旦: "新年第一道光，願望一個真正想完成的就夠了。",
+  除夕: "守歲守的不是夜，是家人都在身邊的安心。",
+  農曆新年: "舊年的辛苦留在舊年，今天只管團圓說吉祥話。",
 };
 
 function pickVariant(): HeroVariant {
@@ -104,9 +112,16 @@ function pickVariant(): HeroVariant {
   const term = currentSolarTerm();
   const last = sessionStorage.getItem("genshu-hero-last");
   const greet = resolveSeasonalGreeting(new Date());
-  const festName = greet && greet.daysUntil === 0 ? (greet.entry.name === "平安夜" ? "聖誕節" : greet.entry.name) : null;
+  const FEST_ALIAS: Record<string, string> = { 平安夜: "聖誕節", 跨年夜: "元旦", 除夕: "農曆新年" };
+  const festName = greet && greet.daysUntil === 0 ? (FEST_ALIAS[greet.entry.name] ?? greet.entry.name) : null;
   const fest = festName ? HERO_VARIANTS.filter((v) => v.festival === festName) : [];
-  if (fest.length) { const v = fest[0]; sessionStorage.setItem("genshu-hero-last", v.id); return v; }
+  if (fest.length) {
+    const fresh = fest.filter((v) => v.id !== last);
+    const pool = fresh.length ? fresh : fest;
+    const v = pool[Math.floor(Math.random() * pool.length)];
+    sessionStorage.setItem("genshu-hero-last", v.id);
+    return v;
+  }
   const seasonal = HERO_VARIANTS.filter((v) => v.term && v.term === term?.name);
   // 當令節氣優先：六成機會直接用當令變體
   if (seasonal.length && Math.random() < 0.6) {
