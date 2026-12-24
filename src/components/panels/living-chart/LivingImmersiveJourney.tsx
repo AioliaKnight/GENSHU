@@ -14,11 +14,11 @@ import {
 import { calculateZiWeiMonthlyHoroscope } from "@/lib/engines/ziweiHoroscopeEngine";
 import { HERO_VARIANTS } from "@/components/home/GenshuHero";
 import { GenshuSeal } from "@/components/common/GenshuSeal";
-import { activeFestivalHeroName, eastWestCalendar, taipeiToday } from "@/lib/seasonalGreetings";
+import { activeFestivalHeroName, festivalCalendar, taipeiToday } from "@/lib/seasonalGreetings";
 
 /**
  * 活盤沉浸串接（2026-12-24 Lee）：六屏一條捲動旅程。
- * 今日全屏立繪 → 星河光流 → 命盤地圖十二房 → 點星 → 靈獸日記與東西節慶印記 → 記分本。
+ * 今日全屏立繪 → 星河光流 → 命盤地圖十二房 → 點星 → 靈獸日記與節慶印記 → 記分本。
  * 翻譯層只組裝真引擎輸出（五軌 bundle、流月流日宮位、節氣、本機打卡心情），
  * 白話、誠實顯示：零驗證不假準、錢的節奏明標準備、斷簽不懲罰。
  * 立繪成熟展示軌與 Q 互動軌分開；藝廊圖不進活盤。
@@ -170,8 +170,8 @@ export function LivingImmersiveJourney({
     return { monthlyIndex: slot?.palaceIndex ?? -1, dailyIndex: daily?.dailyPalaceIndex ?? -1 };
   }, [analysis, today.transitDayGanZhi]);
 
-  // 東西並列：節氣區間、東方節慶、西方節慶假期三線並行，互不覆蓋
-  const calendar = useMemo(() => eastWestCalendar(), []);
+  // 整合曆：節氣區間＋節慶假期特殊節日合併，不分東西
+  const calendar = useMemo(() => festivalCalendar(), []);
   const termInterval = calendar.term;
   const term = termInterval?.current ?? null;
   const sel = days[selected] ?? today;
@@ -251,7 +251,7 @@ export function LivingImmersiveJourney({
           <div className="absolute inset-x-0 bottom-0 space-y-2 px-5 pb-6 text-white">
             <p className="text-[11.5px] tracking-[0.22em] text-white/85">
               {today.dateLabel}（{today.weekdayLabel}）・{stateWord(today.mainRiverPct)}
-              {termInterval ? `・${termInterval.label}` : ""}{calendar.west?.daysUntil === 0 ? `・${calendar.west.name}` : ""}{calendar.east?.daysUntil === 0 ? `・${calendar.east.name}` : ""}
+              {termInterval ? `・${termInterval.label}` : ""}{calendar.today.map((f) => `・${f.name}`).join("")}
             </p>
             <h2 className="font-serif-editorial text-[1.7rem] leading-snug sm:text-4xl">{todayLine}</h2>
             <p className="text-sm text-white/85">往下走，看這三十天的河。</p>
@@ -409,7 +409,7 @@ export function LivingImmersiveJourney({
         </div>
       </section>
 
-      {/* 五・日記與東西節慶印記 */}
+      {/* 五・日記與節慶印記 */}
       <section id="living-diary" ref={chapterRef("diary")} aria-label="靈獸日記" className="scroll-mt-16 space-y-3 border-t border-[var(--border-subtle)] px-5 py-7">
         <p className="text-[11.5px] tracking-[0.22em] text-[var(--accent-brand)]">靈獸日記</p>
         <p className="font-serif-editorial text-xl leading-relaxed text-[var(--text-main)]">{diaryLine}</p>
@@ -420,9 +420,10 @@ export function LivingImmersiveJourney({
               {term ? `${term.name}的印記` : "節氣印記"}
               {termInterval?.next && termInterval.nextDays ? `・${termInterval.next.name}還有 ${termInterval.nextDays} 天` : ""}
             </p>
-            {calendar.east ? <p className="text-sm text-[var(--text-main)]">東方・{calendar.east.label}</p> : null}
-            {calendar.west ? <p className="text-sm text-[var(--text-main)]">西方・{calendar.west.label}</p> : null}
-            <p className="text-[11.5px] text-[var(--text-muted)]">節氣與東西節慶到了自然蓋章，缺席也不取消資格。三十天，成一本小冊子。</p>
+            <p className="text-sm text-[var(--text-main)]">
+              {[...calendar.today, ...calendar.upcoming].map((f) => f.label).join("・")}
+            </p>
+            <p className="text-[11.5px] text-[var(--text-muted)]">節氣、節慶與假期到了自然蓋章，缺席也不取消資格。三十天，成一本小冊子。</p>
           </div>
         </div>
       </section>

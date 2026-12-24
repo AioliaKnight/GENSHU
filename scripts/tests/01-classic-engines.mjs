@@ -2941,7 +2941,7 @@ export async function run(ctx) {
       } = await import("../../src/lib/mascot/companionAchievements.ts");
 
       assert.equal(Object.keys(MASCOT_HOLIDAY_BANK).length, 18, "Must define all 18 holiday occasion sets");
-      const { allSeasonalGreetingLines, resolveSeasonalGreeting, activeFestivalHeroName, solarTermInterval, eastWestCalendar } = await import("../../src/lib/seasonalGreetings.ts");
+      const { allSeasonalGreetingLines, resolveSeasonalGreeting, activeFestivalHeroName, solarTermInterval, festivalCalendar } = await import("../../src/lib/seasonalGreetings.ts");
       // 節慶限定立繪窗口：前後 3 天含當天才出現（台北日期，UTC+8 換算以 T04:00Z=正午台北）
       assert.equal(activeFestivalHeroName(new Date("2026-12-22T04:00:00Z")), "聖誕節", "Christmas hero window opens 3 days before");
       assert.equal(activeFestivalHeroName(new Date("2026-12-24T04:00:00Z")), "聖誕節", "Christmas Eve inside hero window");
@@ -2969,12 +2969,14 @@ export async function run(ctx) {
       assert.equal(eve.next.name, "小寒"); assert.equal(eve.nextDays, 12);
       assert.equal(solarTermInterval(new Date("2026-12-22T04:00:00Z")).label, "冬至", "Term day label is bare name");
       assert.equal(solarTermInterval(new Date("2027-01-05T04:00:00Z")).label, "小寒", "Interval rolls to next term automatically");
-      // 東西並列：平安夜西線今天、東線仍看得到節氣區間與下個東方節慶
-      const cal = eastWestCalendar(new Date("2026-12-24T04:00:00Z"));
-      assert.equal(cal.west.label, "今天是平安夜", "West line shows Christmas Eve");
-      assert.equal(cal.term.label, "冬至後第 2 天", "East term line not covered by western holiday");
-      assert.ok(cal.east && cal.east.daysUntil > 0, "Next eastern festival still counted down");
-      assert.equal(eastWestCalendar(new Date("2026-12-25T04:00:00Z")).west.label, "今天是聖誕節");
+      // 整合曆不分東西：平安夜今天、節氣區間不被覆蓋、接下來合併排序（聖誕節明天、跨年夜）
+      const cal = festivalCalendar(new Date("2026-12-24T04:00:00Z"));
+      assert.deepEqual(cal.today.map((f) => f.label), ["今天是平安夜"], "Integrated calendar shows Christmas Eve today");
+      assert.equal(cal.term.label, "冬至後第 2 天", "Term interval not covered by festival");
+      assert.equal(cal.upcoming[0].label, "明天是聖誕節", "Upcoming merged by date");
+      assert.ok(cal.upcoming.every((f) => !/東方|西方/.test(f.label)), "No east/west labels");
+      assert.deepEqual(festivalCalendar(new Date("2026-12-25T04:00:00Z")).today.map((f) => f.name), ["聖誕節"]);
+      assert.ok(festivalCalendar(new Date("2026-10-09T04:00:00Z")).upcoming.some((f) => f.name === "國慶日"), "National holiday included");
       assert.equal(resolveSeasonalGreeting(new Date("2026-12-23T04:00:00Z")).entry.name, "平安夜", "Western holiday enters upcoming greeting");
       assert.equal(Object.keys(MASCOT_SCENARIO_BANK).length, 7, "Must define all 7 life scenario sets");
 
