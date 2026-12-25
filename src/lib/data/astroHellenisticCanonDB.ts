@@ -5,7 +5,7 @@
  * - Claudius Ptolemy《Tetrabiblos》（占星四書，2nd c. CE；OpenGreekAndLatin/First1KGreek）
  * - Vettius Valens《Anthologiarum libri IX》（占星選集，2nd c. CE）：七大赫密斯之點（Seven Hermetic Lots）日夜分宗法則
  * - William Lilly《Christian Astrology》（1647）：定位星鏈（Dispositor Chain）、互容接納（Mutual Reception）與恆星考辨
- * - 參考架構：katelouie/stellium（25+ Sect-aware Arabic Parts、Four Royal Stars、Dispositor Graphs）
+ * - Agrippa《Three Books of Occult Philosophy》1651 英譯：七曜與四元素對應
  *
  * Pure data layer (Test #66 Clean DAG compliant — zero imports from engines/ or components/).
  */
@@ -72,7 +72,7 @@ export const HELLENISTIC_7_HERMETIC_LOTS: readonly HermeticLotCanon[] = [
     nightFormula: "Asc + Sun − Moon",
     sourceBook: "Vettius Valens《Anthologies》Book II",
     classicalTheme: "外在機遇、物質承載力、身體節律與環境順勢而來的資源。",
-    modernGuidance: "福點所在宮位代表你最容易事半功倍、獲得外部環境助攻的領域。",
+    modernGuidance: "福點所在宮位代表你最容易事半功倍、獲得外部環境助攻的領域。阿格里帕論月下世界分屬行星，福點所落之處宜先安頓身體與資源。",
   },
   {
     code: "LOT-02",
@@ -508,3 +508,20 @@ export function auditHellenisticCanon(chart: {
     synthesisNote: parts.join("；") + "。",
   };
 }
+
+export interface AgrippaElementalCanon {
+  ruleId: string;
+  element: string;
+  qualities: string;
+  classicalNote: string;
+  plainMeaning: string;
+  citation: string;
+}
+
+/** 阿格里帕四元素。既有 LOT-01..12 與 STAR-01..12 計數不變。 */
+export const AGRIPPA_ELEMENTAL_4_DB: readonly AgrippaElementalCanon[] = [
+  { ruleId: "AGEL-01", element: "火", qualities: "熱燥", classicalNote: "Fire is the most active element, giving light, heat, and motion.", plainMeaning: "火象過旺時先降速，火象不足時先點燃一件小事。", citation: "依據：Agrippa《Three Books of Occult Philosophy》Book I, ch. 3–5（1651）" },
+  { ruleId: "AGEL-02", element: "水", qualities: "冷濕", classicalNote: "Water is moist and cold, binding and nourishing mixed bodies.", plainMeaning: "水象提醒情緒需要河道。先讓感受被聽見，再做決定。", citation: "依據：Agrippa《Three Books of Occult Philosophy》Book I, ch. 3–6（1651）" },
+  { ruleId: "AGEL-03", element: "風", qualities: "熱濕", classicalNote: "Air is the medium of breath, speech, and subtle motion.", plainMeaning: "風象適合溝通與學習。話說清楚之前，先確認對方聽懂了沒有。", citation: "依據：Agrippa《Three Books of Occult Philosophy》Book I, ch. 6（1651）" },
+  { ruleId: "AGEL-04", element: "土", qualities: "冷燥", classicalNote: "Earth is the foundation, giving weight, rest, and a place to stand.", plainMeaning: "土象要求交付。想法再好，也要變成一件摸得到的成果。", citation: "依據：Agrippa《Three Books of Occult Philosophy》Book I, ch. 5（1651）" },
+];

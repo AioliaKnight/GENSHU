@@ -34,3 +34,4 @@
 - 2026-12-25：站內產品路由維持零外部 LLM。`src/lib/brand.ts` 品牌頁 FAQ 仍有「AI 只輔助整理與解說」舊句，屬消費者文案，本文件批不改執行期字串；工程契約以 `AGENTS.md` 零 LLM 為準。
 - 2026-12-25：方案 C 文案多樣性升級不新增第 109 座詞庫。變體寫入既有敘事庫與 `classicalProseComposer.ts`；挑選一律 `pickByFingerprint`／`fnv1a32`。
 - 2026-12-25：Package B 西方與占卜詞庫加深維持 108 座、就地擴充既有檔。塔羅採 Waite 1911 公版圖鑰自行轉寫；古典占星採 Lilly 1647 與 Ashmand 1822；吠陀採《BPHS》《Jaimini Sutras》自行繁體轉寫；盧恩採中世紀盧恩詩；卡巴拉採公版《Sefer Yetzirah》字母分類。互／錯／綜專屬讀法寫入既有 `ichingTransformDB.ts`，不另立第 109 座。
+- 2026-12-25：Package F 跨系統薄庫加深維持 108 座。`BIFA_FU_CORE_DB` 仍鎖 12 條，百法另表 `BIFA_FU_HUNDRED_DB`。瓦倫斯／希臘化既有 VB-01..18、LOT-01..12、STAR-01..12 計數不變，阿格里帕對應另表匯出。畢達哥拉斯敘事寫入既有 `vernacularNarrativeDB.ts`，不另立第 109 座。

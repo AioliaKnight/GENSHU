@@ -87,6 +87,18 @@ export const KABBALAH_BEGINNER_CHAPTERS: KabbalahBeginnerChapter[] = [
     ],
     takeaway: "下次抽到「高塔」或「寶劍五」別緊張——在卡巴拉裡，那代表舊器皿裝不下你升級後的新能量，正在啟動器皿修復（Tikkun）。",
   },
+  {
+    id: "yetzirah_agrippa",
+    order: "06",
+    title: "《創造之書》與阿格里帕：十質點如何對上生活節奏",
+    subtitle: "先記住「十而非九、十而非十一」，再把行星氣質讀成可調整的日常習慣",
+    metaphor: "《創造之書》把宇宙寫成數字、字母與聲音三本書；阿格里帕則把七曜氣質對到元素、金屬與性情，方便你檢查自己此刻偏哪一邊。",
+    body: [
+      "公版《Sefer Yetzirah》開篇寫道：不可言說的質點有十，十而非九，十而非十一。它們如閃電往返，又像炭火上的火焰，終點仍回到起點。讀生命之樹時，先確認自己卡在哪一個質點，再談路徑。",
+      "阿格里帕《神秘哲學三書》（1651 英譯）把土星配遲緩與界線、木星配增長、火星配決斷、太陽配核心、金星配和合、水星配言語、月亮配節律。這些對應是古典分類，用來提醒你調節作息與溝通，不作宿命判決。",
+    ],
+    takeaway: "每次只選一個質點做七天練習：王冠問方向、理解立規則、美麗對齊真心、王國交出一件看得見的成果。",
+  },
 ];
 
 export const SEPHIROTH_PLAIN_DECODER: Record<SephirahId, SephirahPlainDecoder> = {
@@ -182,4 +194,31 @@ export const KABBALAH_METHODOLOGY_NOTES = [
     title: "天文星曆本命質點演算法",
     detail: "依本命盤十大行星（含上升點對應王國）的黃道廟旺尊貴度、宮位軸線（出生時辰未明時自動降級不虛增宮位分）、本命相位活躍度與靈魂／流年路徑加成， deterministically 計算每個質點的 0–100 顯化分數。",
   },
+  {
+    title: "《創造之書》三十二路徑與阿格里帕七曜氣質",
+    detail: "公版《Sefer Yetzirah》以十質點、二十二字母（三母、七雙、十二單）構成三十二路徑；阿格里帕 1651 英譯本卷一第二十三至二十九章分述七曜所主之物。本庫只取可核對的古典分類，轉寫為生活節奏提醒。",
+  },
+];
+
+export interface SephirahClassicalCorrespondence {
+  sephirahId: SephirahId;
+  yetzirahNote: string;
+  agrippaPlanet: string;
+  agrippaNote: string;
+  citation: string;
+}
+
+/** 十質點對《創造之書》與阿格里帕七曜氣質。既有 SEPHIROTH_PLAIN_DECODER 鍵值不變。 */
+export const SEPHIROTH_YETZIRAH_AGRIPPA_DB: readonly SephirahClassicalCorrespondence[] = [
+  { sephirahId: "kether", yetzirahNote: "《創造之書》以第一質點為活神之靈，聲音、氣息與言語由此而出。", agrippaPlanet: "原動天／意志", agrippaNote: "尚未落入七曜之前的方向感，提醒先問為何出發。", citation: "依據：《Sefer Yetzirah・第一章》" },
+  { sephirahId: "chokhmah", yetzirahNote: "第二質點由靈生氣，二十二字母在此尚未成形。", agrippaPlanet: "黃道／創發", agrippaNote: "靈感如閃電，宜先選一件可驗證的點子落地。", citation: "依據：《Sefer Yetzirah・第一章》" },
+  { sephirahId: "binah", yetzirahNote: "第三質點由氣成水，無形中開始有形。", agrippaPlanet: "土星", agrippaNote: "阿格里帕以土星配遲緩、界線與持久，適合立規則與截止日期。", citation: "依據：《Sefer Yetzirah・第一章》 × Agrippa《Three Books of Occult Philosophy》Book I, ch. 25（1651）" },
+  { sephirahId: "daath", yetzirahNote: "知識之門不列入十數，卻是經驗內化的關口。", agrippaPlanet: "過渡", agrippaNote: "承認未知，比急著用術語填滿空白更穩。", citation: "依據：《Sefer Yetzirah・十質點》" },
+  { sephirahId: "chesed", yetzirahNote: "第四質點由水成火，榮耀寶座由此安立。", agrippaPlanet: "木星", agrippaNote: "阿格里帕以木星配增長、溫和與擴張，提醒分享時仍要留容器。", citation: "依據：Agrippa《Three Books of Occult Philosophy》Book I, ch. 26（1651）" },
+  { sephirahId: "geburah", yetzirahNote: "嚴厲之質點負責刪減與定向，使擴張不致潰散。", agrippaPlanet: "火星", agrippaNote: "阿格里帕以火星配熱與決斷，適合止損，不宜無故開火。", citation: "依據：Agrippa《Three Books of Occult Philosophy》Book I, ch. 27（1651）" },
+  { sephirahId: "tiphareth", yetzirahNote: "美麗居中，調和上下與左右。", agrippaPlanet: "太陽", agrippaNote: "阿格里帕以太陽配核心、光與可見的主線，適合把真心放到可被看見的位置。", citation: "依據：Agrippa《Three Books of Occult Philosophy》Book I, ch. 23（1651）" },
+  { sephirahId: "netzach", yetzirahNote: "勝利之質點偏向情感、節奏與持續的熱情。", agrippaPlanet: "金星", agrippaNote: "阿格里帕以金星配和合、美感與吸引，提醒享受時仍守承諾。", citation: "依據：Agrippa《Three Books of Occult Philosophy》Book I, ch. 28（1651）" },
+  { sephirahId: "hod", yetzirahNote: "榮耀之質點偏向言語、計算與可傳授的技藝。", agrippaPlanet: "水星", agrippaNote: "阿格里帕以水星配言語、書寫與交換，適合把複雜事講清楚。", citation: "依據：Agrippa《Three Books of Occult Philosophy》Book I, ch. 29（1651）" },
+  { sephirahId: "yesod", yetzirahNote: "基礎之質點承接上方，轉入日常習慣與夢境。", agrippaPlanet: "月亮", agrippaNote: "阿格里帕以月亮配潮汐、節律與身體節奏，先穩睡眠再談遠圖。", citation: "依據：Agrippa《Three Books of Occult Philosophy》Book I, ch. 24（1651）" },
+  { sephirahId: "malkuth", yetzirahNote: "王國是十質點的落地處，火焰的終點仍回到起點。", agrippaPlanet: "元素界", agrippaNote: "阿格里帕論月下世界皆分屬行星，最終仍要交出可觸摸的成果。", citation: "依據：Agrippa《Three Books of Occult Philosophy》Book I, ch. 30（1651）" },
 ];

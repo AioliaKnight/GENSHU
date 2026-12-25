@@ -39,10 +39,12 @@ import {
   SEPHIROTH_NODES,
   THREE_NEGATIVE_VEILS,
 } from "./kabbalahTreeDB";
-import { SACRED_GEMATRIA_LEXICON, SEFER_YETZIRAH_22_PATHS } from "./kabbalahGematriaLexiconDB";
+import { SACRED_GEMATRIA_LEXICON, SEFER_YETZIRAH_22_PATHS, SEFER_YETZIRAH_SEPHIROTH_10_DB } from "./kabbalahGematriaLexiconDB";
+import { SEPHIROTH_YETZIRAH_AGRIPPA_DB } from "./kabbalahPlainGuideDB";
 import { KANGXI_CHAR_DB, NUMEROLOGY_81_DB, SHUOWEN_KANGXI_RADICAL_ETYMOLOGY_DB } from "./kangxiAnd81DB";
 import { SANCAI_125_DB, ZODIAC_RADICAL_RULES } from "./nameologyDeepDB";
-import { TAROT_78_DECK } from "./tarot78DB";
+import { TAROT_78_DECK, TAROT_COURT_PIP_RELATION_DB } from "./tarot78DB";
+import { PYTHAGOREAN_CLASSICAL_NARRATIVE_DB } from "./vernacularNarrativeDB";
 import { TAROT_78_VISUAL_JUNG_DB } from "./tarotVisualJungDB";
 import { RWS_PICTORIAL_78_DB } from "./tarotPictorialInteractionDB";
 import { KB_MANIFEST } from "./kbManifest.generated";
@@ -69,12 +71,14 @@ import {
 import {
   HELLENISTIC_12_HERMETIC_LOTS,
   ROYAL_AND_CLASSICAL_FIXED_STARS,
+  AGRIPPA_ELEMENTAL_4_DB,
 } from "./astroHellenisticCanonDB";
 import {
   DALIUREN_12_GENERALS_DB,
   DALIUREN_9_METHODS_DB,
   DALIUREN_CANON_RULES_DB,
   BIFA_FU_CORE_DB,
+  BIFA_FU_HUNDRED_DB,
   DALIUREN_ZHINAN_CORE_DB,
 } from "./daliurenCanonDB";
 import { VIMSHOTTARI_9_DASHAS_DB, VIMSHOTTARI_ANTARDASHA_GUIDE_DB } from "./vedicDasha9DB";
@@ -92,7 +96,7 @@ import { HUANGJINCE_6_DOMAINS_DB, JIAOSHI_YILIN_16_IMAGES_DB, JIAOSHI_YILIN_CROS
 import { XIEJI_12_JIANCHU_DB, XIEJI_CORE_PASSAGES_DB, YANGZHAI_SANYAO_8_DB } from "./fengShuiXiejiSanyaoDB";
 import { QIANLI_10_TENGOD_CANONS, ZAOHUA_10_DAYMASTER_CANONS } from "./baziQianliZaohuaCanonDB";
 import { TAIWEI_GUSUI_20_CANONS, TAIWEI_GUSUI_DEEP_CANONS } from "./ziweiTaiweiGusuiCanonDB";
-import { VALENS_BONATTI_18_CANONS } from "./astroValensBonattiCanonDB";
+import { VALENS_BONATTI_18_CANONS, AGRIPPA_PLANETARY_7_DB } from "./astroValensBonattiCanonDB";
 import { THOTH_POLLACK_22_MAJORS } from "./tarotThothPollackCanonDB";
 import { MEIHUA_QIANZAODU_16_CANONS, MEIHUA_TIYONG_DEEP_CANONS } from "./ichingMeihuaQianzaoduCanonDB";
 import { BAZI_LIANG_MANGPAI_MODERN_20_DB } from "./baziLiangMangpaiModernDB";
@@ -211,7 +215,7 @@ export function getKnowledgeBaseStats(): KnowledgeBaseStats {
       count: GLOSSARY_LIST.length + Object.keys(PLAIN_TERM_DICTIONARY).length,
       domain: "跨體系百科",
     },
-    { key: "tarot78", label: "1910 偉特塔羅全牌組（含正逆位）", count: TAROT_78_DECK.length, domain: "塔羅" },
+    { key: "tarot78", label: "1910 偉特塔羅全牌組（含正逆位）", count: TAROT_78_DECK.length + TAROT_COURT_PIP_RELATION_DB.length, domain: "塔羅" },
     {
       key: "tarot_visual_jung",
       label: "78 張偉特圖像密碼・實圖三軸互動與榮格雙面原型庫",
@@ -228,7 +232,9 @@ export function getKnowledgeBaseStats(): KnowledgeBaseStats {
         FOUR_WORLDS.length +
         LURIANIC_CORE_CONCEPTS.length +
         SACRED_GEMATRIA_LEXICON.length +
-        SEFER_YETZIRAH_22_PATHS.length,
+        SEFER_YETZIRAH_22_PATHS.length +
+        SEFER_YETZIRAH_SEPHIROTH_10_DB.length +
+        SEPHIROTH_YETZIRAH_AGRIPPA_DB.length,
       domain: "卡巴拉",
     },
     { key: "runes24", label: "古弗薩克 24 盧恩符文石", count: ELDER_FUTHARK_24.length, domain: "盧恩" },
@@ -249,6 +255,7 @@ export function getKnowledgeBaseStats(): KnowledgeBaseStats {
         DALIUREN_9_METHODS_DB.length +
         DALIUREN_CANON_RULES_DB.length +
         BIFA_FU_CORE_DB.length +
+        BIFA_FU_HUNDRED_DB.length +
         DALIUREN_ZHINAN_CORE_DB.length +
         MEIHUA_QIANZAODU_16_CANONS.length + MEIHUA_TIYONG_DEEP_CANONS.length + HUANGJI_JINGSHI_CORE_DB.length + LINGQI_JING_CORE_DB.length + FENGSHUI_TAKASHIMA_VEDIC_MODERN_18_DB.length,
       domain: "易經六壬",
@@ -341,6 +348,7 @@ export function getKnowledgeBaseStats(): KnowledgeBaseStats {
       label: "生命靈數（含大師數）・流年數・希臘 12 宮歲運",
       count:
         Object.keys(LIFE_PATH_12_DB).length +
+        PYTHAGOREAN_CLASSICAL_NARRATIVE_DB.length +
         Object.keys(PERSONAL_YEAR_9_DB).length +
         Object.keys(HELLENISTIC_PROFECTIONS_12_DB).length,
       domain: "靈數與歲運",
@@ -371,7 +379,7 @@ export function getKnowledgeBaseStats(): KnowledgeBaseStats {
         DOROTHEUS_TRIPLICITY_4_DB.length +
         LILLY_HOUSE_RULER_12_DB.length +
         BONATTI_6_CONSIDERATIONS_DB.length +
-        VALENS_BONATTI_18_CANONS.length + ASTRO_MODERN_PSYCH_TRANSIT_20_DB.length + HD_GENEKEYS_MODERN_18_DB.length + ASTRO_FIRMICUS_MANILIUS_18_DB.length + ZHANGGUO_XINGZONG_CORE_DB.length + XINGXUE_DACHENG_CORE_DB.length + XINGMING_SUYUAN_CORE_DB.length + XINGMING_ZONGKUO_CORE_DB.length,
+        VALENS_BONATTI_18_CANONS.length + AGRIPPA_PLANETARY_7_DB.length + AGRIPPA_ELEMENTAL_4_DB.length + ASTRO_MODERN_PSYCH_TRANSIT_20_DB.length + HD_GENEKEYS_MODERN_18_DB.length + ASTRO_FIRMICUS_MANILIUS_18_DB.length + ZHANGGUO_XINGZONG_CORE_DB.length + XINGXUE_DACHENG_CORE_DB.length + XINGMING_SUYUAN_CORE_DB.length + XINGMING_ZONGKUO_CORE_DB.length,
       domain: "星盤與人類圖",
     },
     {
@@ -495,6 +503,23 @@ export function searchUnifiedKnowledge(rawQuery: string, limit = 18): UnifiedSea
     }
   }
 
+  for (const rel of TAROT_COURT_PIP_RELATION_DB) {
+    if (
+      rel.cardId.toLowerCase().includes(q) ||
+      rel.relationGuidance.includes(q) ||
+      rel.citation.toLowerCase().includes(q)
+    ) {
+      hits.push({
+        id: `tarot-rel-${rel.cardId}`,
+        source: rel.citation,
+        title: `${rel.cardId} 關係指引`,
+        subtitle: rel.relationGuidance,
+        snippet: rel.relationGuidance,
+        targetTab: "tarot78",
+      });
+    }
+  }
+
   for (const fsStar of Object.values(FLYING_STARS_9_DB)) {
     if (
       fsStar.name.toLowerCase().includes(q) ||
@@ -560,6 +585,25 @@ export function searchUnifiedKnowledge(rawQuery: string, limit = 18): UnifiedSea
         title: `${lp.num} 號 · ${lp.title}`,
         subtitle: lp.isMaster ? "高頻大師數" : "核心主命數",
         snippet: `${lp.trait}。${lp.advice}`,
+        targetTab: "cycles",
+      });
+    }
+  }
+
+  for (const py of PYTHAGOREAN_CLASSICAL_NARRATIVE_DB) {
+    if (
+      py.title.includes(q) ||
+      py.classicalPrinciple.includes(q) ||
+      py.plainNarrative.includes(q) ||
+      py.citation.toLowerCase().includes(q) ||
+      `靈數${py.num}`.includes(q)
+    ) {
+      hits.push({
+        id: `pyth-${py.num}`,
+        source: py.citation,
+        title: `${py.num} · ${py.title}`,
+        subtitle: py.classicalPrinciple,
+        snippet: `${py.plainNarrative} ${py.practice}`,
         targetTab: "cycles",
       });
     }
@@ -1039,6 +1083,25 @@ export function searchUnifiedKnowledge(rawQuery: string, limit = 18): UnifiedSea
     ) {
       hits.push({
         id: `biff-${rule.ruleId}`,
+        source: rule.citation,
+        title: rule.title,
+        subtitle: rule.classicalQuote,
+        snippet: rule.plainInterpretation,
+        targetTab: "iching",
+      });
+    }
+  }
+
+  for (const rule of BIFA_FU_HUNDRED_DB) {
+    if (
+      rule.ruleId.toLowerCase().includes(q) ||
+      rule.title.includes(q) ||
+      rule.citation.includes(q) ||
+      rule.classicalQuote.includes(q) ||
+      rule.plainInterpretation.includes(q)
+    ) {
+      hits.push({
+        id: `biff100-${rule.ruleId}`,
         source: rule.citation,
         title: rule.title,
         subtitle: rule.classicalQuote,
@@ -1822,6 +1885,44 @@ export function searchUnifiedKnowledge(rawQuery: string, limit = 18): UnifiedSea
     }
   }
 
+  for (const ag of AGRIPPA_PLANETARY_7_DB) {
+    if (
+      ag.ruleId.toLowerCase().includes(q) ||
+      ag.planet.includes(q) ||
+      ag.classicalNote.toLowerCase().includes(q) ||
+      ag.plainMeaning.includes(q) ||
+      ag.citation.toLowerCase().includes(q)
+    ) {
+      hits.push({
+        id: `agr-${ag.ruleId}`,
+        source: ag.citation,
+        title: `${ag.planet} · ${ag.elementHumour}`,
+        subtitle: ag.classicalNote,
+        snippet: ag.plainMeaning,
+        targetTab: "numhd",
+      });
+    }
+  }
+
+  for (const el of AGRIPPA_ELEMENTAL_4_DB) {
+    if (
+      el.ruleId.toLowerCase().includes(q) ||
+      el.element.includes(q) ||
+      el.plainMeaning.includes(q) ||
+      el.citation.toLowerCase().includes(q) ||
+      q.includes("四元素")
+    ) {
+      hits.push({
+        id: `agel-${el.ruleId}`,
+        source: el.citation,
+        title: `${el.element} · ${el.qualities}`,
+        subtitle: el.classicalNote,
+        snippet: el.plainMeaning,
+        targetTab: "numhd",
+      });
+    }
+  }
+
   for (const vb of VALENS_BONATTI_18_CANONS) {
     if (vb.ruleId.toLowerCase().includes(q) || vb.title.toLowerCase().includes(q) || vb.author.toLowerCase().includes(q) || vb.category.includes(q) || vb.classicalPrinciple.includes(q) || q.includes("瓦倫斯") || q.includes("波納蒂") || q.includes("四書")) {
       hits.push({
@@ -2262,6 +2363,43 @@ export function searchUnifiedKnowledge(rawQuery: string, limit = 18): UnifiedSea
         subtitle: poem.runePoemSource,
         snippet: `${poem.runePoem} ${poem.bindruneCounsel}`,
         targetTab: "runes24",
+      });
+    }
+  }
+
+  for (const row of SEPHIROTH_YETZIRAH_AGRIPPA_DB) {
+    if (
+      row.sephirahId.toLowerCase().includes(q) ||
+      row.yetzirahNote.includes(q) ||
+      row.agrippaPlanet.includes(q) ||
+      row.agrippaNote.includes(q) ||
+      row.citation.toLowerCase().includes(q)
+    ) {
+      hits.push({
+        id: `kab-sef-${row.sephirahId}`,
+        source: row.citation,
+        title: `${row.sephirahId} · ${row.agrippaPlanet}`,
+        subtitle: row.yetzirahNote,
+        snippet: row.agrippaNote,
+        targetTab: "numhd",
+      });
+    }
+  }
+
+  for (const row of SEFER_YETZIRAH_SEPHIROTH_10_DB) {
+    if (
+      row.name.includes(q) ||
+      row.classicalLine.toLowerCase().includes(q) ||
+      row.plainMeaning.includes(q) ||
+      row.citation.toLowerCase().includes(q)
+    ) {
+      hits.push({
+        id: `sy-sef-${row.number}`,
+        source: row.citation,
+        title: row.name,
+        subtitle: row.classicalLine,
+        snippet: row.plainMeaning,
+        targetTab: "numhd",
       });
     }
   }
