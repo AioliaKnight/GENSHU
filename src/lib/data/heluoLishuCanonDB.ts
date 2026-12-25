@@ -254,6 +254,133 @@ export const HELUO_GUAQI_GUIDES: Record<HeluoGuaQiState, HeluoGuaQiGuide> = {
   },
 };
 
+/** 《皇極經世書》《靈棋經》公版原典（就地增收，不另立詞庫檔） */
+export interface HeluoRelatedCanonPassage {
+  ruleId: string;
+  citation: string;
+  title: string;
+  classicalQuote: string;
+  plainInterpretation: string;
+}
+
+export const HUANGJI_JINGSHI_CORE_DB: readonly HeluoRelatedCanonPassage[] = [
+  {
+    ruleId: "HJJS-01",
+    citation: "《皇極經世書・卷十二・觀物篇六十》",
+    title: "日經天之元",
+    classicalQuote: "日經天之元，月經天之會，星經天之運，辰經天之世。",
+    plainInterpretation: "元會運世是把時間層層放大的尺。讀長周期先分清此刻落在哪一層，再談進退。",
+  },
+  {
+    ruleId: "HJJS-02",
+    citation: "《皇極經世書・卷十二・觀物篇六十》",
+    title: "元之元一元之會十二",
+    classicalQuote: "元之元一，元之會十二，元之運三百六十，元之世四千三百二十。",
+    plainInterpretation: "一會十二，一運三百六十，一世四千三百二十。數字用來對齊尺度，不是用來恐嚇。",
+  },
+  {
+    ruleId: "HJJS-03",
+    citation: "《皇極經世書・卷十二・觀物篇六十》",
+    title: "三十年為一世",
+    classicalQuote: "古者謂三十年為一世，豈徒然哉。俟化之必洽，教之必浹，民之情始可一變矣。",
+    plainInterpretation: "一世約三十年，風俗要經過涵養才會改變。個人規劃也可把三十年看成一個完整世代。",
+  },
+  {
+    ruleId: "HJJS-04",
+    citation: "《皇極經世書・卷十一・觀物篇五十一》",
+    title: "天生于動，地生于靜",
+    classicalQuote: "天生于動者也，地生于靜者也。一動一靜交而天地之道盡之矣。",
+    plainInterpretation: "動靜交會才成節奏。該推進時行動，該沉潛時守靜，兩者輪替才完整。",
+  },
+  {
+    ruleId: "HJJS-05",
+    citation: "《皇極經世書・卷十一・觀物篇五十一》",
+    title: "太陽為日，太陰為月",
+    classicalQuote: "太陽為日，太陰為月，少陽為星，少陰為辰。日月星辰交而天之體盡之矣。",
+    plainInterpretation: "天體以日月星辰展開。看周期時先辨哪一層在主導，再對應人事節奏。",
+  },
+  {
+    ruleId: "HJJS-06",
+    citation: "《皇極經世書・卷十一・觀物篇五十二》",
+    title: "以一心觀萬心",
+    classicalQuote: "以一心觀萬心，一身觀萬身，一物觀萬物，一世觀萬世。",
+    plainInterpretation: "把眼前一事放回更大的人事與時間裡看，判斷會比較穩，不易被片刻情緒帶走。",
+  },
+  {
+    ruleId: "HJJS-07",
+    citation: "《皇極經世書・卷十二・觀物篇六十二》",
+    title: "觀物以理",
+    classicalQuote: "天所以謂之觀物者，非以目觀之也。非觀之以目而觀之以心也，非觀之以心而觀之以理也。",
+    plainInterpretation: "觀察事情要回到條理。先問因果與條件，再下判斷，避免只憑印象。",
+  },
+  {
+    ruleId: "HJJS-08",
+    citation: "《皇極經世書・卷十二・觀物篇五十八》",
+    title: "天下將治則人必尚義",
+    classicalQuote: "天下將治則人必尚義也，天下將亂則人必尚利也。尚義則謙讓之風行焉，尚利則攘奪之風行焉。",
+    plainInterpretation: "看環境風氣：重義則合作可長，重利則爭奪升高。個人選擇也可先問這件事站在哪一邊。",
+  },
+];
+
+export const LINGQI_JING_CORE_DB: readonly HeluoRelatedCanonPassage[] = [
+  {
+    ruleId: "LQJ-01",
+    citation: "《靈棋經・卷首・造靈棋法》",
+    title: "十二棋分上中下",
+    classicalQuote: "用霹靂木或梓木棗木檀香木為棋子十二枚，四書上字，四書中字，四書下字。",
+    plainInterpretation: "靈棋以十二子分上中下，象天地人三才。問事前先把層級分開，避免混成一句空話。",
+  },
+  {
+    ruleId: "LQJ-02",
+    citation: "《靈棋經・卷首・占儀》",
+    title: "一擲成卦不可再擲",
+    classicalQuote: "以十二棋子一時擲之，依所得上中下成卦，不可再擲，再則無驗。",
+    plainInterpretation: "同一件事問一次即可。反覆重擲只會讓判斷失焦，拿到方向後專心落實。",
+  },
+  {
+    ruleId: "LQJ-03",
+    citation: "《靈棋經・卷首・靈棋一百二十五卦象》",
+    title: "大通卦升騰之象",
+    classicalQuote: "第一大通卦，一上一中一下，升騰之象。",
+    plainInterpretation: "上中下皆得一陽，象氣機開始上升。適合啟動計畫，但仍要把第一步做實。",
+  },
+  {
+    ruleId: "LQJ-04",
+    citation: "《靈棋經・卷首・靈棋一百二十五卦象》",
+    title: "漸泰卦待時之象",
+    classicalQuote: "第二漸泰卦，一上一中二下，待時之象。",
+    plainInterpretation: "條件尚未全熟，宜等待窗口。等待期間把準備做完，時機到了才接得住。",
+  },
+  {
+    ruleId: "LQJ-05",
+    citation: "《靈棋經・卷首・靈棋一百二十五卦象》",
+    title: "小戒卦慎防之象",
+    classicalQuote: "第八小戒卦，一上二中四下，慎防之象。",
+    plainInterpretation: "局面尚可，但細節有漏洞。先檢查合約、行程與資訊是否齊全。",
+  },
+  {
+    ruleId: "LQJ-06",
+    citation: "《靈棋經・卷首・靈棋一百二十五卦象》",
+    title: "安泰卦賁園之象",
+    classicalQuote: "第二十二安泰卦，二上二中二下，賁園之象。",
+    plainInterpretation: "上下安定，利整理家園、團隊與日常秩序。把眼前可掌握的範圍先顧好。",
+  },
+  {
+    ruleId: "LQJ-07",
+    citation: "《靈棋經・後序》",
+    title: "靈棋象易而作",
+    classicalQuote: "靈棋象易而作也。易道奧而難知，故作靈棋以象之。",
+    plainInterpretation: "靈棋是把易理化成可操作的象。讀卦仍回到陰陽消長與人事條件，不離生活。",
+  },
+  {
+    ruleId: "LQJ-08",
+    citation: "《靈棋經・後序》",
+    title: "以三為經，四為緯",
+    classicalQuote: "以三為經，四為緯。以上為天，中為人，下為地。一為少陽，二為少陰，三為太陽，四為老陰。",
+    plainInterpretation: "先分天地人，再辨陰陽老少。層級清楚，進退才有依據。",
+  },
+];
+
 export const HELUO_ZHI_ELEMENT: Record<string, "木" | "火" | "土" | "金" | "水"> = {
   子: "水",
   丑: "土",

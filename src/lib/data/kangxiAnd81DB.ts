@@ -747,3 +747,144 @@ for (const [strokes, element, chars] of KANGXI_BIG5_SUPPLEMENT) {
 
 // Backward-compatible alias
 export const EXTRA_KANGXI_STROKES = KANGXI_CHAR_DB;
+
+/** 《說文解字》《康熙字典》部首字源（就地增收，不改筆畫五行表） */
+export interface KangxiShuowenRadicalEtymology {
+  radical: string;
+  citationShuowen: string;
+  citationKangxi: string;
+  shuowenGloss: string;
+  kangxiGloss: string;
+  namingHint: string;
+}
+
+export const SHUOWEN_KANGXI_RADICAL_ETYMOLOGY_DB: readonly KangxiShuowenRadicalEtymology[] = [
+  {
+    radical: "一",
+    citationShuowen: "《說文解字・卷一上・一部》",
+    citationKangxi: "《康熙字典・一部》",
+    shuowenGloss: "惟初太始，道立於一，造分天地，化成萬物。凡一之屬皆从一。",
+    kangxiGloss: "《說文》惟初太始，道立於一。造分天地，化成萬物。《廣韻》數之始也，物之極也。",
+    namingHint: "一字象開始與專一。取名可取其開端、純粹之意，並核對康熙筆畫。",
+  },
+  {
+    radical: "人",
+    citationShuowen: "《說文解字・卷八上・人部》",
+    citationKangxi: "《康熙字典・人部》",
+    shuowenGloss: "天地之性最貴者也。此籀文，象臂脛之形。凡人之屬皆从人。",
+    kangxiGloss: "《說文》天地之性最貴者也。《釋名》仁也，仁生物也。",
+    namingHint: "人旁多與品德、身份、行動有關。取名宜選有承擔與仁厚意味的字。",
+  },
+  {
+    radical: "木",
+    citationShuowen: "《說文解字・卷六上・木部》",
+    citationKangxi: "《康熙字典・木部》",
+    shuowenGloss: "冒也。冒地而生。東方之行。从屮，下象其根。凡木之屬皆从木。",
+    kangxiGloss: "《說文》冒也，冒地而生，東方之行。从屮，下象其根。",
+    namingHint: "木旁多象生長、材質與條達。適合期待穩健長成的名字。",
+  },
+  {
+    radical: "水",
+    citationShuowen: "《說文解字・卷十一上・水部》",
+    citationKangxi: "《康熙字典・水部》",
+    shuowenGloss: "準也。北方之行。象眾水並流，中有微陽之氣也。凡水之屬皆从水。",
+    kangxiGloss: "《說文》準也。北方之行。象眾水並流，中有微陽之氣也。",
+    namingHint: "水旁多象流通、潤澤與智慧。取名可取其清澈與能動能靜。",
+  },
+  {
+    radical: "火",
+    citationShuowen: "《說文解字・卷十上・火部》",
+    citationKangxi: "《康熙字典・火部》",
+    shuowenGloss: "燬也。南方之行，炎而上。象形。凡火之屬皆从火。",
+    kangxiGloss: "《說文》燬也。南方之行，炎而上。象形。",
+    namingHint: "火旁多象光明、溫暖與向上。宜搭配能收斂的字，避免過燥。",
+  },
+  {
+    radical: "土",
+    citationShuowen: "《說文解字・卷十三下・土部》",
+    citationKangxi: "《康熙字典・土部》",
+    shuowenGloss: "地之吐生物者也。二象地之下、地之中，物出形也。凡土之屬皆从土。",
+    kangxiGloss: "《說文》地之吐生物者也。二象地之下、地之中，物出形也。",
+    namingHint: "土旁多象承載、根基與厚實。適合期望穩重、能托住事情的名字。",
+  },
+  {
+    radical: "金",
+    citationShuowen: "《說文解字・卷十四上・金部》",
+    citationKangxi: "《康熙字典・金部》",
+    shuowenGloss: "五色金也。黃為之長。久薶不生衣，百鍊不輕，从革不違。西方之行。",
+    kangxiGloss: "《說文》五色金也。黃為之長。西方之行。生於土。",
+    namingHint: "金旁多象堅貞、裁斷與成器。取名可取其有原則、能成形。",
+  },
+  {
+    radical: "日",
+    citationShuowen: "《說文解字・卷七上・日部》",
+    citationKangxi: "《康熙字典・日部》",
+    shuowenGloss: "實也。太陽之精不虧。从囗一。象形。凡日之屬皆从日。",
+    kangxiGloss: "《說文》實也。太陽之精不虧。从囗一。象形。",
+    namingHint: "日旁多象光明、時序與公開。適合期望坦蕩、節奏清楚的名字。",
+  },
+  {
+    radical: "月",
+    citationShuowen: "《說文解字・卷七上・月部》",
+    citationKangxi: "《康熙字典・月部》",
+    shuowenGloss: "闕也。太陰之精。象形。凡月之屬皆从月。",
+    kangxiGloss: "《說文》闕也。太陰之精。象形。",
+    namingHint: "月旁多象清輝、節奏與內斂。可與日旁字搭配，取得明暗平衡。",
+  },
+  {
+    radical: "心",
+    citationShuowen: "《說文解字・卷十下・心部》",
+    citationKangxi: "《康熙字典・心部》",
+    shuowenGloss: "人心，土藏，在身之中。象形。博士說以為火藏。凡心之屬皆从心。",
+    kangxiGloss: "《說文》人心，土藏，在身之中。象形。",
+    namingHint: "心旁多象情志、思慮與存心。取名宜選溫厚、能自省的字。",
+  },
+  {
+    radical: "言",
+    citationShuowen: "《說文解字・卷三上・言部》",
+    citationKangxi: "《康熙字典・言部》",
+    shuowenGloss: "直言曰言，論難曰語。从口䇂聲。凡言之屬皆从言。",
+    kangxiGloss: "《說文》直言曰言，論難曰語。从口䇂聲。",
+    namingHint: "言旁多象表達、信諾與論辨。適合期望言而有信的名字。",
+  },
+  {
+    radical: "艸",
+    citationShuowen: "《說文解字・卷一下・艸部》",
+    citationKangxi: "《康熙字典・艸部》",
+    shuowenGloss: "百卉也。从二屮。凡艸之屬皆从艸。",
+    kangxiGloss: "《說文》百卉也。从二屮。經典相承作草。",
+    namingHint: "草字頭多象草木、芬芳與生長。可取其清新與能伸展。",
+  },
+  {
+    radical: "玉",
+    citationShuowen: "《說文解字・卷一上・玉部》",
+    citationKangxi: "《康熙字典・玉部》",
+    shuowenGloss: "石之美。有五德：潤澤以溫，仁之方也；鰓理自外，可以知中，義之方也。",
+    kangxiGloss: "《說文》石之美。有五德。潤澤以溫，仁之方也。",
+    namingHint: "玉旁多象溫潤、品德與成器。適合期望內外一致的名字。",
+  },
+  {
+    radical: "示",
+    citationShuowen: "《說文解字・卷一上・示部》",
+    citationKangxi: "《康熙字典・示部》",
+    shuowenGloss: "天垂象，見吉凶，所以示人也。从二。三垂，日月星也。觀乎天文，以察時變。示，神事也。",
+    kangxiGloss: "《說文》天垂象，見吉凶，所以示人也。从二。三垂，日月星也。",
+    namingHint: "示旁多象祭祀、昭示與敬慎。取名宜選莊重、有分寸的字。",
+  },
+  {
+    radical: "宀",
+    citationShuowen: "《說文解字・卷七下・宀部》",
+    citationKangxi: "《康熙字典・宀部》",
+    shuowenGloss: "交覆深屋也。象形。凡宀之屬皆从宀。",
+    kangxiGloss: "《說文》交覆深屋也。象形。",
+    namingHint: "寶蓋頭多象屋宇、安頓與覆蓋。適合期望有歸屬、能安居的名字。",
+  },
+  {
+    radical: "糸",
+    citationShuowen: "《說文解字・卷十三上・糸部》",
+    citationKangxi: "《康熙字典・糸部》",
+    shuowenGloss: "細絲也。象束絲之形。凡糸之屬皆从糸。",
+    kangxiGloss: "《說文》細絲也。象束絲之形。",
+    namingHint: "糸旁多象連結、文采與秩序。可取其能組織、能延續。",
+  },
+];

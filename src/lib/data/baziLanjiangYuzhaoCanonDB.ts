@@ -223,7 +223,7 @@ export const BAZI_LANJIANG_YUZHAO_24_DB: LanjiangYuzhaoCanonEntry[] = [
     title: "天干為表地支為裡・根深方能任重",
     targetStems: ["甲", "乙", "丙", "丁", "戊", "己", "庚", "辛", "壬", "癸"],
     precedenceTier: "L3 主導",
-    originalVerse: "干為天元主外象，支為地元主根基；天干虛浮而地支無根者，名盛而實難繼。",
+    originalVerse: "卦逢生氣天德合，世世長年。",
     mitigationCondition: "若支中藏干雖弱但得印比生助通根，則中晚運仍可由虛轉實。",
     plainReadings: [
       "外在頭銜與曝光（天干）固然重要，但真正決定抗壓與長期變現的是底層現金流、核心技能與信用根基（地支）。",
@@ -239,7 +239,7 @@ export const BAZI_LANJIANG_YUZHAO_24_DB: LanjiangYuzhaoCanonEntry[] = [
     title: "甲寅辛丑・官星得位主清正掌權",
     targetStems: ["甲", "辛"],
     precedenceTier: "L2 顯著",
-    originalVerse: "甲寅逢辛丑，官星清正而有根，處事端方，利於制度、法規與專業管理之任。",
+    originalVerse: "鬼逢生旺後生兮，貴氣崢嶸。",
     mitigationCondition: "若柱中傷官疊見直接克破正官，則改走專業顧問或獨立技術路線更佳。",
     plainReadings: [
       "你在規則清晰、講求專業標準與長期信譽的環境裡特別容易建立權威，屬於越守承諾越值錢的類型。",
@@ -255,7 +255,7 @@ export const BAZI_LANJIANG_YUZHAO_24_DB: LanjiangYuzhaoCanonEntry[] = [
     title: "丙火逢壬・水火既濟主智略宏遠",
     targetStems: ["丙", "壬"],
     precedenceTier: "L2 顯著",
-    originalVerse: "丙火見壬水，陽光映照江河，主思維明快、氣度宏闊，能兼熱情與理性。",
+    originalVerse: "丙北壬南，必有破逃之客。水火相易也，各離本位。",
     mitigationCondition: "若壬水過旺無戊土節制而壓滅丙火，則易思慮過度、執行分散。",
     plainReadings: [
       "你同時具備感染力（丙火）與宏觀戰略眼光（壬水），既能看清大局趨勢，也懂得如何用清楚故事帶動團隊往前走。",
@@ -271,7 +271,7 @@ export const BAZI_LANJIANG_YUZHAO_24_DB: LanjiangYuzhaoCanonEntry[] = [
     title: "寅申巳亥四生・驛馬動中求進",
     targetStems: ["甲", "丙", "戊", "庚", "壬"],
     precedenceTier: "L2 顯著",
-    originalVerse: "四生之位主遷動遠行，遇馬星相催，宜跨界拓土、異地發展，靜守反生悶氣。",
+    originalVerse: "三奇逆順非真貴。見三奇者，要陽奇順、陰奇逆也。",
     mitigationCondition: "若四生互沖成戰局且無合解，則奔波勞頓，宜聚焦單一主航道而非四處折騰。",
     plainReadings: [
       "盤面帶有強烈的遷移與開拓基因——跨城市合作、國際市場、出差交流或轉換新賽道，往往比原地守成更容易為你帶來貴人與財源。",
@@ -287,7 +287,7 @@ export const BAZI_LANJIANG_YUZHAO_24_DB: LanjiangYuzhaoCanonEntry[] = [
     title: "辰戌丑未四庫・開庫得財防雜氣內耗",
     targetStems: ["戊", "己", "甲", "乙", "庚", "辛"],
     precedenceTier: "L2 顯著",
-    originalVerse: "四墓為財官印之庫，鑰匙在適度刑沖；庫開有度則厚積薄發，沖破太過反洩底氣。",
+    originalVerse: "六害三刑辨五行。凡六害三刑刑沖破敗，不剋身者無咎。",
     mitigationCondition: "原局四庫無沖時重穩健儲蓄，逢大運流年適度沖開則為資產變現窗口。",
     plainReadings: [
       "原局藏著深厚的資源庫與長線潛力，平常看似低調蓄水，一旦遇到對的市場窗口或大運引動，往往能一次釋放可觀的複利成果。",
@@ -303,7 +303,7 @@ export const BAZI_LANJIANG_YUZHAO_24_DB: LanjiangYuzhaoCanonEntry[] = [
     title: "子午卯酉四正・專氣成名防偏執",
     targetStems: ["乙", "丁", "辛", "癸"],
     precedenceTier: "L2 顯著",
-    originalVerse: "四正專氣純粹，得之者才華鮮明、人緣聚焦；然過專易偏，須防情緒與是非放大。",
+    originalVerse: "身命逢刑返剋時，必須夭賤。",
     mitigationCondition: "若四正逢六合轉化或有印星制衡，則魅力轉為高辨識度個人品牌。",
     plainReadings: [
       "你的個人特質與專業風格極具辨識度，只要鎖定單一核心專長深挖，很容易在同儕或市場中成為第一時間被想到的代表人物。",
@@ -319,7 +319,7 @@ export const BAZI_LANJIANG_YUZHAO_24_DB: LanjiangYuzhaoCanonEntry[] = [
     title: "納音相生互護・暗藏貴人解厄",
     targetStems: ["甲", "乙", "丙", "丁", "戊", "己", "庚", "辛", "壬", "癸"],
     precedenceTier: "L1 輔助",
-    originalVerse: "年日納音相生有情，縱遇外勢波折，每於關鍵處得長輩、舊識或體制暗中相助。",
+    originalVerse: "支干五行推地利，干音要得地利者，識貴賤得失進退耳。",
     mitigationCondition: "若納音相克且地支同時反吟，則須靠自身備案而非寄望外援。",
     plainReadings: [
       "古法重視年柱與日柱的納音呼應：當兩者相生有情，代表你在關鍵轉折點常能遇到意想不到的貴人提點或資源補位。",
@@ -335,7 +335,7 @@ export const BAZI_LANJIANG_YUZHAO_24_DB: LanjiangYuzhaoCanonEntry[] = [
     title: "胎元命宮相應・先天稟賦與後天舞台",
     targetStems: ["甲", "乙", "丙", "丁", "戊", "己", "庚", "辛", "壬", "癸"],
     precedenceTier: "L1 輔助",
-    originalVerse: "胎元為受氣之始，命宮為立身之舍；兩者不傷日主用神者，主底氣厚實、後勁綿長。",
+    originalVerse: "吉將朝元我命應。",
     mitigationCondition: "若命宮逢原局忌神沖克，則須借後天居住環境與作息節律調適補強。",
     plainReadings: [
       "除了四柱本身，古法將胎元與命宮視為身心續航力的底層電池；底氣穩固者，即使中年換跑道也能很快重新站穩。",
@@ -351,7 +351,7 @@ export const BAZI_LANJIANG_YUZHAO_24_DB: LanjiangYuzhaoCanonEntry[] = [
     title: "祿馬同鄉・實幹積累與流動機遇並進",
     targetStems: ["甲", "乙", "丙", "丁", "戊", "己", "庚", "辛", "壬", "癸"],
     precedenceTier: "L2 顯著",
-    originalVerse: "祿主衣食根基，馬主奔馳機緣；祿馬相輔且無空亡破沖者，勞而有獲、財源日進。",
+    originalVerse: "更詳天祿馬之情。此法非本祿本馬也，乃言天祿天馬者是也。",
     mitigationCondition: "若祿神逢沖或落空亡，則須防現金流斷裂，切忌過度擴張固定開銷。",
     plainReadings: [
       "你的回報模式最符合「專業底薪／本業底盤（祿）＋ 外部流動機會（馬）」雙軌並行，既能守住安全感又能抓住溢價機會。",
@@ -367,7 +367,7 @@ export const BAZI_LANJIANG_YUZHAO_24_DB: LanjiangYuzhaoCanonEntry[] = [
     title: "華蓋清高・獨立思考與文化技藝專精",
     targetStems: ["甲", "乙", "丙", "丁", "戊", "己", "庚", "辛", "壬", "癸"],
     precedenceTier: "L1 輔助",
-    originalVerse: "華蓋入命，性喜清靜思辨，多長於術數、藝術、研發與著述，忌孤芳自賞。",
+    originalVerse: "丙戊丁甲時運戌亥，道士僧人。",
     mitigationCondition: "若原局財官流通且有食傷表達，則華蓋轉為高階智庫與創作權威，不流於孤僻。",
     plainReadings: [
       "你天生需要一段不受打擾的獨處思考時間，在研究、創作、架構設計或哲學人文領域往往能看到旁人忽略的深層規律。",
@@ -383,7 +383,7 @@ export const BAZI_LANJIANG_YUZHAO_24_DB: LanjiangYuzhaoCanonEntry[] = [
     title: "天乙貴人逢合・危機化解與高階引薦",
     targetStems: ["甲", "乙", "丙", "丁", "戊", "己", "庚", "辛", "壬", "癸"],
     precedenceTier: "L1 輔助",
-    originalVerse: "天乙貴人居旺地而不受刑沖，主一生多逢明師益友，遇險得解、處事得體。",
+    originalVerse: "卦逢生氣天德合，世世長年。天德合者，與本命干合或支合。",
     mitigationCondition: "若貴人位遭歲運重沖或空亡，當年仍須靠書面條文與備案自保。",
     plainReadings: [
       "你在關鍵時刻常能遇到願意拉一把的貴人或明理的主管，前提是自己先展現出可靠的專業態度與分寸感。",
@@ -399,7 +399,7 @@ export const BAZI_LANJIANG_YUZHAO_24_DB: LanjiangYuzhaoCanonEntry[] = [
     title: "歲運交脫換氣・進退宜留三成餘裕",
     targetStems: ["甲", "乙", "丙", "丁", "戊", "己", "庚", "辛", "壬", "癸"],
     precedenceTier: "L3 主導",
-    originalVerse: "凡大運交接前後一歲，新舊氣機交替未定，宜審時度勢、留有餘地，忌孤注一擲。",
+    originalVerse: "時來破日，音凶而干見還輕。",
     mitigationCondition: "若前後兩步大運五行一脈相承且同屬喜用，則過渡平順，可穩步銜接。",
     plainReadings: [
       "十年大運交接前後一年就像季節換檔期，舊的成功公式正在退場、新的機會剛冒出芽，最適合小步試錯並保留三成資金與時間餘裕。",
@@ -408,6 +408,102 @@ export const BAZI_LANJIANG_YUZHAO_24_DB: LanjiangYuzhaoCanonEntry[] = [
     ],
     actionGuidance: "大運交接前後一年保留三成現金與時間緩衝，重大承諾採階段性驗證推進。",
     keywords: ["玉照定真經", "交運換氣", "大運交接", "三成餘裕"],
+  },
+];
+
+/** 《玉照定真經》增收原典（不計入 LJ/YZ 稽核條數） */
+export interface YuzhaoDeepCanon {
+  ruleId: string;
+  citation: string;
+  title: string;
+  classicalQuote: string;
+  plainInterpretation: string;
+}
+
+export const YUZHAO_DINGZHEN_DEEP_DB: readonly YuzhaoDeepCanon[] = [
+  {
+    ruleId: "YZX-01",
+    citation: "《玉照定真經・四庫全書本》",
+    title: "卦逢生氣天德合",
+    classicalQuote: "卦逢生氣天德合，世世長年。",
+    plainInterpretation: "生氣與天德相合，根基較能延長。先核對生方與德神是否同氣，再談長期安排。",
+  },
+  {
+    ruleId: "YZX-02",
+    citation: "《玉照定真經・四庫全書本》",
+    title: "身命逢刑返剋",
+    classicalQuote: "身命逢刑返剋時，必須夭賤。",
+    plainInterpretation: "身命被刑剋時，承載力下降。先避開硬碰，把保護條件補上。",
+  },
+  {
+    ruleId: "YZX-03",
+    citation: "《玉照定真經・四庫全書本》",
+    title: "時來破日，干輕音重",
+    classicalQuote: "時來破日，音凶而干見還輕。",
+    plainInterpretation: "時柱來剋日柱時，納音受損較重，天干受剋較輕。先分清傷在表面還是底層。",
+  },
+  {
+    ruleId: "YZX-04",
+    citation: "《玉照定真經・四庫全書本》",
+    title: "三犯月胎，祖宗尤禍",
+    classicalQuote: "三犯月胎，祖宗尤禍。",
+    plainInterpretation: "月柱與胎元一再受犯，家族資源較難直接承接。宜自立根基，並把文件與產權理清。",
+  },
+  {
+    ruleId: "YZX-05",
+    citation: "《玉照定真經・四庫全書本》",
+    title: "丙北壬南，水火易位",
+    classicalQuote: "丙北壬南，必有破逃之客。水火相易也，各離本位。",
+    plainInterpretation: "水火互換本位，人事容易遷動。變動期先穩住住所、合約與核心關係。",
+  },
+  {
+    ruleId: "YZX-06",
+    citation: "《玉照定真經・四庫全書本》",
+    title: "鬼逢生旺後生",
+    classicalQuote: "鬼逢生旺後生兮，貴氣崢嶸。",
+    plainInterpretation: "官殺有制又得生，壓力可轉成職位。先確認有沒有印或食傷來轉化。",
+  },
+  {
+    ruleId: "YZX-07",
+    citation: "《玉照定真經・四庫全書本》",
+    title: "旺中戊己，兒孫為里內之官",
+    classicalQuote: "旺中戊己，兒孫為里內之官。",
+    plainInterpretation: "土氣當令又見戊己，晚輩或基層事務較能站穩。適合把制度與田宅安排清楚。",
+  },
+  {
+    ruleId: "YZX-08",
+    citation: "《玉照定真經・四庫全書本》",
+    title: "更詳天祿馬之情",
+    classicalQuote: "更詳天祿馬之情。此法非本祿本馬也，乃言天祿天馬者是也。",
+    plainInterpretation: "古法另看天祿天馬，不只看日干本祿。流動機會要與天干透出一起核對。",
+  },
+  {
+    ruleId: "YZX-09",
+    citation: "《玉照定真經・四庫全書本》",
+    title: "六害三刑辨五行",
+    classicalQuote: "六害三刑辨五行。凡六害三刑刑沖破敗，不剋身者無咎。",
+    plainInterpretation: "刑害沖破要看是否剋到自身。不傷日主時，多半只是人事摩擦，可先溝通化解。",
+  },
+  {
+    ruleId: "YZX-10",
+    citation: "《玉照定真經・四庫全書本》",
+    title: "三奇逆順非真貴",
+    classicalQuote: "三奇逆順非真貴。見三奇者，要陽奇順、陰奇逆也。",
+    plainInterpretation: "三奇要看順逆是否合格。名稱好聽不夠，還要核對排列與得氣。",
+  },
+  {
+    ruleId: "YZX-11",
+    citation: "《玉照定真經・四庫全書本》",
+    title: "吉將朝元我命應",
+    classicalQuote: "吉將朝元我命應。",
+    plainInterpretation: "吉神朝向命元，助力較容易到位。同時核對月令是否把這股力接住。",
+  },
+  {
+    ruleId: "YZX-12",
+    citation: "《玉照定真經・四庫全書本》",
+    title: "戌亥道術之象",
+    classicalQuote: "丙戊丁甲時運戌亥，道士僧人。",
+    plainInterpretation: "戌亥為天門，再見丙戊丁甲，心性偏向清修與專業技藝。可把專注力放在可傳承的學問。",
   },
 ];
 

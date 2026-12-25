@@ -225,3 +225,136 @@ export function analyzeAstroClassics(params: {
     fixedStarHits,
   };
 }
+
+/** 七政四餘東方古典星命原典（就地增收，不改 36 旬度與 15 恆星條數） */
+export interface EasternStarCanonPassage {
+  ruleId: string;
+  citation: string;
+  title: string;
+  classicalQuote: string;
+  plainInterpretation: string;
+}
+
+export const ZHANGGUO_XINGZONG_CORE_DB: readonly EasternStarCanonPassage[] = [
+  {
+    ruleId: "ZGXZ-01",
+    citation: "《張果星宗・卷四・先天心法》",
+    title: "先觀主曜，次察身星",
+    classicalQuote: "先觀主曜，即命度主也；次察身星，即月躔處也。當以二十八宿為本，以三百六十五度為本源，十一曜為用。",
+    plainInterpretation: "東方七政先看命度主星，再看月亮所躔。宿度是骨架，十一曜是作用。",
+  },
+  {
+    ruleId: "ZGXZ-02",
+    citation: "《張果星宗・卷四・先天心法》",
+    title: "尊莫尊乎日月",
+    classicalQuote: "尊莫尊乎日月，日為眾曜之尊，月乃一身之主。美莫美於官福，官星顯而必貴，福星強而必榮。",
+    plainInterpretation: "太陽主公開角色，月亮主一身節奏。官星與福星有力，事業與生活支撐較穩。",
+  },
+  {
+    ruleId: "ZGXZ-03",
+    citation: "《張果星宗・卷四・先天心法》",
+    title: "貧富論財",
+    classicalQuote: "貧富論財，如財居財位、田入田垣等局，或財星失陷、田逢空耗數例。",
+    plainInterpretation: "看資源先核對財星、田宅是否歸位。失陷或空耗時，先守現金流再談擴張。",
+  },
+  {
+    ruleId: "ZGXZ-04",
+    citation: "《張果星宗・卷九・談星奧論》",
+    title: "排命先求星曆",
+    classicalQuote: "一排命先求星曆，端正太陰晨昏起度不差，若差之毫釐，謬以千里。",
+    plainInterpretation: "星命以曆度為先。時間與月亮起度若偏差，後面格局都會跟著偏。",
+  },
+];
+
+export const XINGXUE_DACHENG_CORE_DB: readonly EasternStarCanonPassage[] = [
+  {
+    ruleId: "XXDC-01",
+    citation: "《星學大成・卷首・原序》",
+    title: "以理御氣，居易俟命",
+    classicalQuote: "命也者，合理與氣言之也。皆欲人以理御氣，居易以俟命而已。",
+    plainInterpretation: "星命同時看氣與理。知道傾向之後，仍以日常選擇把生活過穩。",
+  },
+  {
+    ruleId: "XXDC-02",
+    citation: "《星學大成・卷十・耶律秘訣》",
+    title: "宮度兼論不可偏廢",
+    classicalQuote: "言宮不知度，言度不知宮，二者胥失矣。",
+    plainInterpretation: "只看宮位或只看度數都不完整。東方星盤要把宮與度一起核對。",
+  },
+  {
+    ruleId: "XXDC-03",
+    citation: "《星學大成・卷十・高麗國師賦》",
+    title: "元星入局，母曜歸窠",
+    classicalQuote: "元星入局富貴無虧，母曜歸窠榮華有準。若見財星得所，發積成家。",
+    plainInterpretation: "主星歸位、生我之星得所，根基較穩。財星得所，才談得上累積。",
+  },
+  {
+    ruleId: "XXDC-04",
+    citation: "《星學大成・卷首・星曜凡例》",
+    title: "先明諸星所以然",
+    classicalQuote: "看星者不先明諸星曜神煞所以然之理，而欲通貫諸經，是猶瞽者舍其杖而問途。",
+    plainInterpretation: "先弄清每顆星為什麼這樣用，再讀格局。只背名稱無法判斷輕重。",
+  },
+];
+
+export const XINGMING_SUYUAN_CORE_DB: readonly EasternStarCanonPassage[] = [
+  {
+    ruleId: "XMSY-01",
+    citation: "《星命溯源・卷一・通玄遺書》",
+    title: "先觀主曜，次察身宮",
+    classicalQuote: "先觀主曜，次察身宮。以二十八宿為經，用十一曜為用。尊莫尊於日月，美莫美於官福。",
+    plainInterpretation: "與果老法同一骨架：主曜、身宮、二十八宿、十一曜。日月與官福是優先核對項。",
+  },
+  {
+    ruleId: "XMSY-02",
+    citation: "《星命溯源・卷一》",
+    title: "身傍母必尊榮",
+    classicalQuote: "身傍母必尊榮。主星居於母地，必傍貴而成家；母星飛入命垣，多因妻而致富。",
+    plainInterpretation: "生我之星靠近身命，較易得長輩或制度支撐。仍須核對是否得地。",
+  },
+  {
+    ruleId: "XMSY-03",
+    citation: "《星命溯源・卷一》",
+    title: "水喜順，土愛暖",
+    classicalQuote: "水喜順而不喜逆，土愛煖而不愛寒。",
+    plainInterpretation: "水星順行較能發揮溝通；土星得暖較能承載。寒濕或逆行時，節奏宜放緩。",
+  },
+  {
+    ruleId: "XMSY-04",
+    citation: "《星命溯源・卷一》",
+    title: "最喜四角有星",
+    classicalQuote: "最喜者四角之有星，所忌者三方之無曜。馬臨官祿，出祖成家；祿在妻宮，因妻致富。",
+    plainInterpretation: "四正有星較能撐起局面。驛馬到官祿利外出成家，祿到妻宮利合作資源。",
+  },
+];
+
+export const XINGMING_ZONGKUO_CORE_DB: readonly EasternStarCanonPassage[] = [
+  {
+    ruleId: "XMZK-01",
+    citation: "《星命總括・卷中・一太陽》",
+    title: "午為正宮，星為正垣",
+    classicalQuote: "一太陽者，午為正宮，星為正垣，乃太陽為主也。",
+    plainInterpretation: "太陽以午宮、星宿為正垣。先確認太陽是否歸位，再談公開角色是否站得住。",
+  },
+  {
+    ruleId: "XMZK-02",
+    citation: "《星命總括・卷中・一太陽》",
+    title: "太陽不宜獨行無輔",
+    classicalQuote: "日為君，出則有金水之佐。金乃官星，水為福元，前引後從。太陽不宜獨行無輔。",
+    plainInterpretation: "太陽需要金水前後輔佐。公開角色若無人承接，容易勞而少功。",
+  },
+  {
+    ruleId: "XMZK-03",
+    citation: "《星命總括・卷中》",
+    title: "日居日分升殿",
+    classicalQuote: "立命在午，在正垣，亦謂日居日分升殿也。卻不喜居於心危畢張，則為日入月宮。",
+    plainInterpretation: "太陽入本垣較能發揮；誤入月垣則光輝受擾。先辨升殿還是失位。",
+  },
+  {
+    ruleId: "XMZK-04",
+    citation: "《星命總括・卷中》",
+    title: "他宮見太陽亦宜有輔",
+    classicalQuote: "未申酉戌亥時生於他宮見太陽，亦宜有輔，皆可取也。無輔皆貧薄之人也。",
+    plainInterpretation: "太陽不在午宮時，更要看有沒有輔星。有輔仍可成事，無輔則宜先補支援系統。",
+  },
+];
