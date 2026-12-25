@@ -51,7 +51,9 @@ import {
   deriveProtagonistClass,
   type PrologueReplyOption,
 } from "./rpgGameplayEngine";
-import { DualGateCampaignMap, P5BattleArena } from "./P5BattleArena";
+import { DualGateCampaignMap } from "./P5BattleArena";
+import { CardBattleArena, ThemeAndDeckPanel } from "./CardBattleArena";
+import { buildStarterDeckIds, elementToThemeId, type NatalThemeId } from "./deckBattleEngine";
 import type { ResolvedChapterEncounter } from "./fiveElementBattleEngine";
 import { CampaignProgressionPanel, ChapterStoryPlayer } from "./ChapterStoryPlayer";
 import { buildChapterStoryEpisode, computePlayerProgression, type ChronicleEntry, type StoryBranchChoice } from "./chronicleStoryEngine";
@@ -64,6 +66,8 @@ const PROLOGUE_DONE_KEY = "genshu_chronicles_prologue_done_v1";
 const SEALS_STORAGE_KEY = "genshu_chronicles_seals_v1";
 const EQUIPPED_SEALS_KEY = "genshu_chronicles_equipped_seals_v1";
 const CHRONICLE_STORAGE_KEY = "genshu_chronicles_log_v1";
+const DECK_STORAGE_KEY = "genshu_chronicles_deck_v1";
+const THEME_STORAGE_KEY = "genshu_chronicles_theme_v1";
 
 const DEFAULT_BIRTH: BirthInput = {
   date: "1991-07-15",
@@ -156,6 +160,8 @@ export function LivingAppShell() {
   const [clearedSeals, setClearedSeals] = useState<string[]>([]);
   const [equippedSeals, setEquippedSeals] = useState<string[]>([]);
   const [chronicle, setChronicle] = useState<ChronicleEntry[]>([]);
+  const [deckCardIds, setDeckCardIds] = useState<string[] | null>(null);
+  const [customTheme, setCustomTheme] = useState<NatalThemeId | null>(null);
   const [activeChapterRun, setActiveChapterRun] = useState<{
     stage: "opening" | "battle" | "epilogue";
     encounter: ResolvedChapterEncounter;
@@ -213,6 +219,15 @@ export function LivingAppShell() {
       if (rawChr) {
         const parsedChr = JSON.parse(rawChr);
         if (Array.isArray(parsedChr)) setChronicle(parsedChr);
+      }
+      const rawDeck = window.localStorage.getItem(DECK_STORAGE_KEY);
+      if (rawDeck) {
+        const parsedDeck = JSON.parse(rawDeck);
+        if (Array.isArray(parsedDeck) && parsedDeck.length >= 6) setDeckCardIds(parsedDeck);
+      }
+      const rawTheme = window.localStorage.getItem(THEME_STORAGE_KEY);
+      if (rawTheme === "fire" || rawTheme === "wood" || rawTheme === "earth" || rawTheme === "metal" || rawTheme === "water") {
+        setCustomTheme(rawTheme);
       }
       const done = window.localStorage.getItem(PROLOGUE_DONE_KEY) === "1";
       setInPrologue(!done);
@@ -525,6 +540,52 @@ export function LivingAppShell() {
       }
       return next;
     });
+  };
+
+  const natalThemeId: NatalThemeId = elementToThemeId(analysis.bazi.dayMaster?.element);
+  const activeTheme: NatalThemeId = customTheme ?? natalThemeId;
+  const effectiveDeckIds = deckCardIds ?? buildStarterDeckIds(analysis);
+  const soulCardLabel = analysis.natalTarot?.soulCard
+    ? `本命塔羅・${analysis.natalTarot.soulCard.roman} ${analysis.natalTarot.soulCard.name}`
+    : "本命塔羅・VII 戰車";
+
+  const handleSelectTheme = (t: NatalThemeId) => {
+    setCustomTheme(t);
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, t);
+    } catch {
+      /* ignore */
+    }
+    triggerToast("已切換個性化命盤主題！");
+  };
+
+  const handleRemoveCard = (idx: number) => {
+    const next = effectiveDeckIds.filter((_, i) => i !== idx);
+    if (next.length < 8) return;
+    setDeckCardIds(next);
+    try {
+      window.localStorage.setItem(DECK_STORAGE_KEY, JSON.stringify(next));
+    } catch {
+      /* ignore */
+    }
+    triggerToast("已從本命牌庫精簡 1 張牌");
+  };
+
+  const handleCompleteCardBattle = (
+    enc: ResolvedChapterEncounter,
+    route: "combat" | "negotiation",
+    draftedCardId: string | null,
+  ) => {
+    if (draftedCardId) {
+      const nextDeck = [...effectiveDeckIds, draftedCardId];
+      setDeckCardIds(nextDeck);
+      try {
+        window.localStorage.setItem(DECK_STORAGE_KEY, JSON.stringify(nextDeck));
+      } catch {
+        /* ignore */
+      }
+    }
+    handleBattleVictory(enc, route);
   };
 
   const handleBattleVictory = (enc: ResolvedChapterEncounter, route: "combat" | "negotiation") => {
@@ -1047,7 +1108,10 @@ export function LivingAppShell() {
     .join(" ");
 
   return (
-    <div className="p5-root fixed inset-0 overflow-hidden flex flex-col md:static md:min-h-dvh md:overflow-visible">
+    <div
+      data-theme={activeTheme}
+      className="p5-root fixed inset-0 overflow-hidden flex flex-col md:static md:min-h-dvh md:overflow-visible"
+    >
       {/* Live Stat-Up / Rank-Up Toast */}
       {toastMsg && (
         <div
@@ -1262,18 +1326,17 @@ export function LivingAppShell() {
           )}
 
           {activeTab === "palaces" && activeChapterRun && activeChapterRun.stage === "battle" && (
-            <P5BattleArena
+            <CardBattleArena
               encounter={activeChapterRun.encounter}
               analysis={analysis}
               classProfile={classProfile}
+              deckCardIds={effectiveDeckIds}
               socialStats={socialStats}
-              confidants={confidants}
-              answeredRatio={activeChapterRun.answeredRatio}
               equippedSeals={equippedSeals}
               progression={progression}
               storyBuff={activeChapterRun.pickedChoice?.buffId ?? null}
               onExit={() => setActiveChapterRun(null)}
-              onVictory={handleBattleVictory}
+              onCompleteWithDraft={handleCompleteCardBattle}
             />
           )}
 
@@ -1290,6 +1353,14 @@ export function LivingAppShell() {
 
           {activeTab === "palaces" && !activeChapterRun && (
             <div className="space-y-5">
+              <ThemeAndDeckPanel
+                activeTheme={activeTheme}
+                natalThemeId={natalThemeId}
+                deckCardIds={effectiveDeckIds}
+                soulCardLabel={soulCardLabel}
+                onSelectTheme={handleSelectTheme}
+                onRemoveCard={handleRemoveCard}
+              />
               <CampaignProgressionPanel
                 progression={progression}
                 clearedSeals={clearedSeals}

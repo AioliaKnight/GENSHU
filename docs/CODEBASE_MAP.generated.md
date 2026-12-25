@@ -47,7 +47,7 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `src/components/panels/NatalChartPanel.tsx` | 1710 |
 | `src/components/panels/RunesPanel.tsx` | 2107 |
 | `src/components/StudioAppClient.tsx` | 1788 |
-| `src/features/living/LivingAppShell.tsx` | 1635 |
+| `src/features/living/LivingAppShell.tsx` | 1706 |
 | `src/features/tarot/views/AcademyView.tsx` | 2477 |
 | `src/features/tarot/views/AtlasView.tsx` | 1633 |
 | `src/lib/engines/crossVerificationEngine.ts` | 1607 |
@@ -138,7 +138,7 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `src/lib/engines/living-chart/livingChartBackup.ts` | 160 | — | 4 | `src/lib/engines/index.ts`, `src/lib/engines/living-chart/index.ts`, `src/lib/engines/living-chart/livingChartFacade.ts`, `src/lib/engines/livingChartBackup.ts` | — | — |
 | `src/lib/engines/living-chart/livingChartFacade.ts` | 75 | — | 3 | `src/lib/engines/index.ts`, `src/lib/engines/living-chart/index.ts`, `src/lib/engines/livingChartFacade.ts` | — | `scripts/tests/02-living-chart.mjs`, `scripts/tests/04-editorial-guards.mjs` |
 | `src/lib/engines/living-chart/livingChartVernacularEngine.ts` | 173 | — | 4 | `scripts/benchmark-copy-diversity.mjs`, `src/components/panels/living-chart/LivingChartRitualBar.tsx`, `src/components/panels/LivingChartLabPanel.tsx`, `src/lib/engines/living-chart/livingChartFacade.ts` | `src/components/panels/living-chart/LivingChartRitualBar.tsx`, `src/components/panels/LivingChartLabPanel.tsx` | — |
-| `src/lib/engines/living-chart/livingPalaceStoryEngine.ts` | 432 | — | 8 | `src/app/api/living-story-context/route.ts`, `src/components/panels/living-chart/LivingImmersiveJourney.tsx`, `src/features/living/chronicleStoryEngine.ts`, `src/features/living/fiveElementBattleEngine.ts` | `src/app/api/living-story-context/route.ts`, `src/components/panels/living-chart/LivingImmersiveJourney.tsx` | — |
+| `src/lib/engines/living-chart/livingPalaceStoryEngine.ts` | 432 | — | 10 | `src/app/api/living-story-context/route.ts`, `src/components/panels/living-chart/LivingImmersiveJourney.tsx`, `src/features/living/CardBattleArena.tsx`, `src/features/living/chronicleStoryEngine.ts` | `src/app/api/living-story-context/route.ts`, `src/components/panels/living-chart/LivingImmersiveJourney.tsx` | — |
 | `src/lib/engines/living-chart/metaphysicalLivingCoreEngine.ts` | 646 | — | 3 | `src/lib/engines/living-chart/index.ts`, `src/lib/engines/living-chart/livingChartFacade.ts`, `src/lib/engines/metaphysicalLivingCoreEngine.ts` | — | `scripts/tests/02-living-chart.mjs` |
 | `src/lib/engines/living-chart/metaphysicalV2Modules.ts` | 445 | — | 5 | `scripts/tests/02-living-chart.mjs`, `src/lib/engines/living-chart/index.ts`, `src/lib/engines/living-chart/livingChartFacade.ts`, `src/lib/engines/living-chart/metaphysicalLivingCoreEngine.ts` | — | `scripts/tests/02-living-chart.mjs` |
 | `src/lib/engines/living-chart/neuroSymbolicLabEngine.ts` | 1307 | — | 7 | `src/lib/engines/living-chart/activeInferenceCausalEngine.ts`, `src/lib/engines/living-chart/forecastAuditLedger.ts`, `src/lib/engines/living-chart/index.ts`, `src/lib/engines/living-chart/metaphysicalLivingCoreEngine.ts` | — | `scripts/tests/02-living-chart.mjs` |

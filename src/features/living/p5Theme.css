@@ -399,3 +399,91 @@
   box-shadow: 3px 3px 0 var(--p5-ink);
   font-weight: 900;
 }
+
+/* ==================== FIVE-ELEMENT PERSONALIZED NATAL THEMES ==================== */
+
+.p5-root[data-theme="wood"] {
+  --p5-crimson: rgb(32 152 98);
+  --p5-crimson-dark: rgb(18 96 62);
+  --p5-ink: rgb(10 17 14);
+  --p5-surface: rgb(17 27 22);
+  --p5-surface-2: rgb(24 38 31);
+  --p5-gold: rgb(242 204 86);
+  background-image: radial-gradient(rgb(32 152 98 / 0.16) 1.5px, transparent 1.5px);
+}
+
+.p5-root[data-theme="earth"] {
+  --p5-crimson: rgb(196 138 34);
+  --p5-crimson-dark: rgb(126 86 18);
+  --p5-ink: rgb(17 14 11);
+  --p5-surface: rgb(28 23 18);
+  --p5-surface-2: rgb(40 32 24);
+  --p5-gold: rgb(246 196 82);
+  background-image: radial-gradient(rgb(196 138 34 / 0.16) 1.5px, transparent 1.5px);
+}
+
+.p5-root[data-theme="metal"] {
+  --p5-crimson: rgb(196 54 72);
+  --p5-crimson-dark: rgb(128 30 44);
+  --p5-ink: rgb(12 14 20);
+  --p5-surface: rgb(22 25 35);
+  --p5-surface-2: rgb(34 39 54);
+  --p5-gold: rgb(214 224 238);
+  background-image: radial-gradient(rgb(186 202 222 / 0.14) 1.5px, transparent 1.5px);
+}
+
+.p5-root[data-theme="water"] {
+  --p5-crimson: rgb(46 122 214);
+  --p5-crimson-dark: rgb(26 78 148);
+  --p5-ink: rgb(9 14 24);
+  --p5-surface: rgb(15 24 40);
+  --p5-surface-2: rgb(22 35 58);
+  --p5-gold: rgb(92 222 204);
+  background-image: radial-gradient(rgb(46 122 214 / 0.16) 1.5px, transparent 1.5px);
+}
+
+/* ==================== 2D COLLECTIBLE CARD TABLETOP VISUALS ==================== */
+
+.p5-energy-orb {
+  background: radial-gradient(circle at 35% 30%, rgb(255 236 148), rgb(242 184 44) 60%, rgb(176 92 14));
+  color: rgb(11 12 16);
+  border: 2.5px solid var(--p5-bone);
+  box-shadow: 0 0 18px rgb(242 201 76 / 0.55);
+  font-weight: 900;
+}
+
+.p5-card-2d {
+  background: linear-gradient(165deg, var(--p5-surface-2) 0%, var(--p5-ink) 100%);
+  border: 2px solid rgb(246 243 235 / 0.72);
+  box-shadow: 4px 4px 0 rgb(11 12 16);
+  transition: transform 140ms ease, box-shadow 140ms ease, border-color 140ms ease;
+}
+
+.p5-card-2d:hover:not(:disabled) {
+  transform: translateY(-10px) scale(1.03);
+  border-color: var(--p5-gold);
+  box-shadow: 0 10px 22px rgb(0 0 0 / 0.65), 4px 4px 0 var(--p5-crimson);
+  z-index: 20;
+}
+
+.p5-card-2d-chain {
+  border: 2.5px solid var(--p5-gold);
+  box-shadow: 0 0 16px rgb(242 201 76 / 0.45), 4px 4px 0 var(--p5-crimson);
+}
+
+.p5-card-2d-weak {
+  border: 2.5px solid var(--p5-crimson);
+  box-shadow: 0 0 16px rgb(217 43 43 / 0.45), 4px 4px 0 var(--p5-gold);
+}
+
+.p5-card-2d-rare {
+  background: linear-gradient(160deg, rgb(54 42 18) 0%, rgb(18 15 12) 100%);
+  border: 2.5px solid var(--p5-gold);
+}
+
+.p5-cost-gem {
+  background-color: var(--p5-gold);
+  color: rgb(11 12 16);
+  border: 1.5px solid var(--p5-bone);
+  font-weight: 900;
+}

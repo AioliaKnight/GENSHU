@@ -1210,7 +1210,7 @@ export function DualGateCampaignMap({
               className="p5-opt-hot py-3 text-sm cursor-pointer inline-flex items-center justify-center gap-1.5"
             >
               <Swords className="w-4 h-4" />
-              <span>開啟五層互動對質戰 ▶</span>
+              <span>開啟 2D 卡牌對質戰 ▶</span>
             </button>
             <button
               type="button"
