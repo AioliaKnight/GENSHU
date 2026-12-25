@@ -26,8 +26,8 @@ const SRC = path.join(ROOT, "src");
 const CEILINGS = {
   hardcodedHex: 2240,
   subFloorType: 7,
-  largeRadius: 1960,
-  boldWeight: 4619,
+  largeRadius: 1953,
+  boldWeight: 4596,
 };
 
 const BANNED_GOLDS = ["#c9a66b", "#c8b08a", "#c4aa80", "#d8c29d", "#d1b582"];

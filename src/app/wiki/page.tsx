@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getPublicKnowledgeCatalog } from "@/lib/data/knowledgeGraphIndex";
 import { WikiEncyclopediaClient } from "@/components/wiki/WikiEncyclopediaClient";
 import { SITE_BRAND, SITE_URL, langAlternates } from "@/lib/seoRoutes";
-import { WIKI_ARTICLE_GROUPS } from "@/lib/wikiArticles";
+import { WIKI_ARTICLE_GROUPS, WIKI_ARTICLES } from "@/lib/wikiArticles";
+import { buildWikiEncyclopediaCatalog } from "@/lib/wikiCatalog";
 
 export const dynamic = "force-static";
 
 const WIKI_CANONICAL = `${SITE_URL}/wiki`;
-const WIKI_TITLE = "命理百科・紫微格局與十四主星";
-const WIKI_DESC = "八十三條紫微格局、十四主星、十二宮位與二十八星宿，一條一頁慢慢讀。成格條件、能量狀態與生活對照都寫清楚，查典籍不用再翻厚書。每一頁都能分享給朋友一起討論。";
+const WIKI_TITLE = "命理百科・紫微格局、術語與全典籍檢索";
+const WIKI_DESC =
+  "八十三條紫微格局、十四主星、十二宮位、二十八星宿、六大專論、跨系統術語與全典籍即時檢索。成格條件、能量狀態與生活對照都寫清楚，每一頁都能分享給朋友一起討論。";
 
 export const metadata: Metadata = {
   title: WIKI_TITLE,
@@ -20,6 +21,7 @@ export const metadata: Metadata = {
     "十四主星原典",
     "十二宮心法",
     "二十八星宿擇吉",
+    "命理術語白話",
     "公開命理知識圖譜",
     "GENSHU Wiki",
   ],
@@ -38,20 +40,38 @@ export const metadata: Metadata = {
 };
 
 export default function WikiPage() {
-  const catalog = getPublicKnowledgeCatalog();
+  const catalog = buildWikiEncyclopediaCatalog();
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    "@id": `${WIKI_CANONICAL}#collection`,
-    url: WIKI_CANONICAL,
-    name: WIKI_TITLE,
-    description: WIKI_DESC,
-    inLanguage: "zh-Hant-TW",
-    isPartOf: {
-      "@type": "WebSite",
-      name: SITE_BRAND,
-      url: SITE_URL,
-    },
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": `${WIKI_CANONICAL}#collection`,
+        url: WIKI_CANONICAL,
+        name: WIKI_TITLE,
+        description: WIKI_DESC,
+        inLanguage: "zh-Hant-TW",
+        isPartOf: {
+          "@type": "WebSite",
+          name: SITE_BRAND,
+          url: SITE_URL,
+        },
+      },
+      {
+        "@type": "DefinedTermSet",
+        "@id": `${WIKI_CANONICAL}#termset`,
+        name: "玄樞百科詞條",
+        url: WIKI_CANONICAL,
+        inLanguage: "zh-Hant-TW",
+        hasDefinedTerm: WIKI_ARTICLES.map((article) => ({
+          "@type": "DefinedTerm",
+          name: article.name,
+          description: article.description,
+          url: `${SITE_URL}/wiki/${article.slug}`,
+          inDefinedTermSet: `${WIKI_CANONICAL}#termset`,
+        })),
+      },
+    ],
   };
 
   return (
@@ -65,7 +85,7 @@ export default function WikiPage() {
         aria-label="百科文章目錄"
         className="relative bg-[var(--bg-page)] text-[var(--text-main)] px-4 pb-10 pt-2 sm:px-6 lg:px-10"
       >
-        <div className="mx-auto w-full max-w-6xl surface-card rounded-2xl border border-[var(--border-subtle)] p-5 sm:p-6 space-y-5">
+        <div className="mx-auto w-full max-w-6xl surface-card rounded-xl border border-[var(--border-subtle)] p-5 sm:p-6 space-y-5">
           <div className="space-y-1.5 border-b border-[var(--border-subtle)] pb-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="font-serif-editorial flex items-center gap-2.5 text-xl sm:text-2xl font-medium tracking-wide text-[var(--text-main)] before:h-5 before:w-[3px] before:rounded-full before:bg-[var(--accent-brand)] before:content-['']">
@@ -98,7 +118,7 @@ export default function WikiPage() {
                     <li key={article.slug}>
                       <Link
                         href={`/wiki/${article.slug}`}
-                        className="inline-flex min-h-[36px] items-center rounded-lg surface-card border border-[var(--border-subtle)] px-3 py-1 text-[13.5px] text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-brand)] hover:text-[var(--accent-brand)]"
+                        className="inline-flex min-h-[40px] items-center rounded-lg surface-card border border-[var(--border-subtle)] px-3 py-1 text-[13.5px] text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-brand)] hover:text-[var(--accent-brand)] touch-manipulation"
                       >
                         {article.name}
                       </Link>

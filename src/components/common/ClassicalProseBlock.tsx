@@ -40,7 +40,7 @@ function QuoteBlock({
         </blockquote>
       )}
       {chip && (
-        <figcaption className="inline-flex items-center min-h-[28px] px-2 py-0.5 rounded-md surface-card border border-[var(--border-subtle)] text-[11.5px] font-medium text-[var(--text-secondary)] tracking-[0.02em]">
+        <figcaption className="inline-flex max-w-full items-center min-h-[28px] px-2 py-0.5 rounded-md surface-card border border-[var(--border-subtle)] text-[11.5px] font-medium text-[var(--text-secondary)] tracking-[0.02em] whitespace-normal break-words">
           {chip}
         </figcaption>
       )}

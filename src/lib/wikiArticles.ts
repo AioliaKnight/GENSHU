@@ -46,30 +46,24 @@ export interface WikiArticle {
 }
 
 /**
- * Editorial reframing for DB copy: classical 吉/凶 wording becomes energy-state
- * language, per brand voice rules. Applied to every rendered string.
+ * Editorial reframing for DB copy: only whole fear-mongering phrases are rewritten.
+ * Single-character 吉 / 凶 / 忌 replacement is forbidden — it corrupts technical
+ * compounds such as 刑忌夾印、無吉見煞、得吉化、見忌則、招忌、化忌、吉星、祿存.
  */
-function soften(text: string): string {
+export function softenWikiText(text: string): string {
   return text
-    .replaceAll("化忌", "化\u0001")
-    .replaceAll("切忌", "切勿")
-    .replaceAll("忌星", "化\u0001星")
     .replaceAll("吉凶禍福", "能量起伏")
-    .replaceAll("吉凶", "能量狀態")
     .replaceAll("逢凶化吉", "遇阻轉順")
-    .replaceAll("化吉", "轉順")
+    .replaceAll("凶煞警戒", "能量提醒")
     .replaceAll("大凶", "能量低谷")
-    .replaceAll("吉星", "助力星")
-    .replaceAll("凶星", "阻力星")
-    .replaceAll("吉輔", "助力星")
-    .replaceAll("吉助", "助力")
-    .replaceAll("見吉", "見助力")
-    .replaceAll("皆吉", "皆順")
-    .replaceAll("大吉", "能量充盈")
-    .replaceAll("吉", "順")
-    .replaceAll("凶", "阻")
-    .replaceAll("忌", "宜避開")
-    .replaceAll("化\u0001", "化忌");
+    .replaceAll("極凶", "能量低谷")
+    .replaceAll("吉凶", "能量狀態")
+    .replaceAll("凶煞", "阻力配置")
+    .replaceAll("逢凶", "遇阻");
+}
+
+function soften(text: string): string {
+  return softenWikiText(text);
 }
 
 const STAR_PINYIN: Record<string, string> = {
@@ -135,16 +129,16 @@ const MANSION_PINYIN: Record<string, string> = {
   軫: "zhen",
 };
 
-function patternSlug(id: string): string {
+export function patternSlug(id: string): string {
   return `pattern-${id.toLowerCase()}`;
 }
-function starSlug(name: string): string {
+export function starSlug(name: string): string {
   return `star-${STAR_PINYIN[name]}`;
 }
-function palaceSlug(name: string): string {
+export function palaceSlug(name: string): string {
   return `palace-${PALACE_PINYIN[name]}`;
 }
-function mansionSlug(index: number, name: string): string {
+export function mansionSlug(index: number, name: string): string {
   return `mansion-${String(index + 1).padStart(2, "0")}-${MANSION_PINYIN[name]}`;
 }
 
@@ -467,6 +461,7 @@ function buildMansionArticles(): WikiArticle[] {
         `${mansion.fullName}是二十八星宿之一，屬${mansion.group}七宿，象徵動物為${mansion.animal}。古人把月亮繞行天球的路徑分成二十八段，每段一宿，日子輪到哪一宿值日，就用那一宿的性情來安排當天的節奏。`,
         soften(`這一宿的傳統讀法：${mansion.meaning}。值日的能量狀態屬「${energy}」。`),
       ],
+      verse: { text: mansion.classicalQuote, source: mansion.citation },
       features: [
         { heading: "所屬與象徵", body: `${mansion.group}七宿之一，象徵動物為${mansion.animal}，全名${mansion.fullName}。` },
         { heading: "值日能量狀態", body: soften(`${energy}。${mansion.meaning}。`) },
@@ -548,4 +543,16 @@ export const WIKI_ARTICLE_GROUPS: Array<{
 
 export function getWikiArticleBySlug(slug: string): WikiArticle | null {
   return WIKI_ARTICLES.find((a) => a.slug === slug) ?? null;
+}
+
+export function getWikiArticleNeighbors(slug: string): {
+  prev: WikiArticle | null;
+  next: WikiArticle | null;
+} {
+  const index = WIKI_ARTICLES.findIndex((article) => article.slug === slug);
+  if (index < 0) return { prev: null, next: null };
+  return {
+    prev: index > 0 ? WIKI_ARTICLES[index - 1] : WIKI_ARTICLES[WIKI_ARTICLES.length - 1],
+    next: index < WIKI_ARTICLES.length - 1 ? WIKI_ARTICLES[index + 1] : WIKI_ARTICLES[0],
+  };
 }

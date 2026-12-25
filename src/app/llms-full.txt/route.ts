@@ -81,7 +81,7 @@ export function GET() {
 - Canonical Studio Modules: ${STUDIO_ROUTES.length}
 - Standalone Child Apps: ${STANDALONE_CHILD_APPS.length}
 - Static Tarot Card Encyclopedia Pages: ${TAROT_78_DECK.length}
-- Public Knowledge Graph Wiki: ${SITE_URL}/wiki
+- Public Knowledge Graph Wiki: ${SITE_URL}/wiki (patterns, stars, palaces, mansions, six essays, 167 glossary terms, live /api/kb canon search)
 - Static Wiki Article Pages: ${WIKI_ARTICLES.length} (83 patterns + 14 major stars + 12 palaces + 28 lunar mansions, under /wiki/[slug])
 
 ## Seven Pillars of Destiny (玄樞七階哲學)

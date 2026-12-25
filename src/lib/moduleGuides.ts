@@ -62,7 +62,7 @@ export const MODULE_GUIDES: Record<string, ModuleGuide> = {
       { href: "/cross", label: "十脈交叉論證", note: "把各體系的共識與分歧攤開對照" },
       { href: "/bazi", label: "子平八字排盤", note: "看格局、喜用神與大運節奏" },
       { href: "/ziwei", label: "紫微斗數命盤", note: "十二宮對照感情、事業與財帛" },
-      { href: "/wiki", label: "命理詞庫", note: "看不懂的術語先來這裡查白話" },
+      { href: "/wiki", label: "玄樞百科", note: "格局、主星、宮位、星宿、術語與全典籍檢索" },
     ],
   },
   cross: {
@@ -93,7 +93,7 @@ export const MODULE_GUIDES: Record<string, ModuleGuide> = {
       { href: "/overview", label: "原廠總論", note: "先建立全貌，再看對照細節" },
       { href: "/personal", label: "個人原廠剖析", note: "六大主題與未來十二個月指南" },
       { href: "/living-chart", label: "活盤實驗室", note: "用日常回饋校準你的節律模型" },
-      { href: "/wiki", label: "命理詞庫", note: "查各體系術語的白話說明" },
+      { href: "/wiki", label: "玄樞百科", note: "跨系統術語白話與全典籍即時檢索" },
     ],
   },
   personal: {
@@ -186,7 +186,7 @@ export const MODULE_GUIDES: Record<string, ModuleGuide> = {
       { href: "/ziwei", label: "紫微斗數命盤", note: "換一個角度看人生舞台" },
       { href: "/kline", label: "人生運勢 K 線", note: "大運流年化成四十五年曲線" },
       { href: "/timing", label: "專屬擇吉日曆", note: "依喜用神挑簽約與開業日子" },
-      { href: "/wiki", label: "命理詞庫", note: "十神、格局、神煞的白話說明" },
+      { href: "/wiki", label: "玄樞百科", note: "十神、格局、神煞白話與八字專館對照" },
     ],
   },
 
@@ -217,7 +217,7 @@ export const MODULE_GUIDES: Record<string, ModuleGuide> = {
     related: [
       { href: "/bazi", label: "子平八字排盤", note: "看格局、喜用神與大運" },
       { href: "/compat", label: "雙人合盤工坊", note: "夫妻宮與命宮的雙人對照" },
-      { href: "/wiki", label: "命理詞庫", note: "十四主星與格局的白話說明" },
+      { href: "/wiki", label: "玄樞百科", note: "十四主星、十二宮與八十三格局獨立條目" },
       { href: "/overview", label: "原廠總論", note: "回到全貌看各體系如何互補" },
     ],
   },
@@ -249,7 +249,7 @@ export const MODULE_GUIDES: Record<string, ModuleGuide> = {
       { href: "/liuyao", label: "京房六爻納甲", note: "追問具體事件的成敗與時機" },
       { href: "/tarot", label: "偉特塔羅占卜", note: "用牌面意象看問題的另一面" },
       { href: "/tools", label: "奇門・六壬・玄空羅盤", note: "方位與時機的進階工具" },
-      { href: "/wiki", label: "命理詞庫", note: "八卦與卦象術語白話查" },
+      { href: "/wiki", label: "玄樞百科", note: "卦象術語白話與易林、火珠林等原典檢索" },
     ],
   },
   natal: {
@@ -404,7 +404,7 @@ export const MODULE_GUIDES: Record<string, ModuleGuide> = {
       { href: "/bindrune", label: "合成符文工坊", note: "把意圖疊成專屬印記" },
       { href: "/tarot", label: "偉特塔羅占卜", note: "圖像敘事的占卜方式" },
       { href: "/iching", label: "易經八卦・梅花易數", note: "東方的象徵系統對照" },
-      { href: "/wiki", label: "命理詞庫", note: "符文與占卜術語白話查" },
+      { href: "/wiki", label: "玄樞百科", note: "盧恩與占卜術語白話，並可跳回符文專館" },
     ],
   },
   liuyao: {
@@ -435,7 +435,7 @@ export const MODULE_GUIDES: Record<string, ModuleGuide> = {
       { href: "/iching", label: "易經八卦・梅花易數", note: "快速起卦看體用生剋" },
       { href: "/tools", label: "奇門・六壬・玄空羅盤", note: "時機與方位的進階推演" },
       { href: "/tarot", label: "偉特塔羅占卜", note: "用牌面補讀心境層面" },
-      { href: "/wiki", label: "命理詞庫", note: "六親六神的白話說明" },
+      { href: "/wiki", label: "玄樞百科", note: "六親六神白話與六爻專館對照" },
     ],
   },
   kline: {
@@ -559,7 +559,7 @@ export const MODULE_GUIDES: Record<string, ModuleGuide> = {
       { href: "/liuyao", label: "京房六爻納甲", note: "追問事件成敗的裝卦推演" },
       { href: "/timing", label: "專屬擇吉日曆", note: "先挑日子，再挑方位時辰" },
       { href: "/iching", label: "易經八卦・梅花易數", note: "八卦是三套工具的共同根基" },
-      { href: "/wiki", label: "命理詞庫", note: "奇門與風水術語白話查" },
+      { href: "/wiki", label: "玄樞百科", note: "奇門、六壬、風水術語與原典即時檢索" },
     ],
   },
   crystal: {
@@ -652,7 +652,7 @@ export const MODULE_GUIDES: Record<string, ModuleGuide> = {
       { href: "/bazi", label: "子平八字排盤", note: "先看命盤需要補哪個五行" },
       { href: "/crystal", label: "開運水晶工坊", note: "五行補益的另一種做法" },
       { href: "/compat", label: "雙人合盤工坊", note: "父母命盤與孩子名字的對照" },
-      { href: "/wiki", label: "命理詞庫", note: "五格三才的白話說明" },
+      { href: "/wiki", label: "玄樞百科", note: "五格三才、說文與康熙字源白話檢索" },
     ],
   },
 };

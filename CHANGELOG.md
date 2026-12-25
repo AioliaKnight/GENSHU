@@ -3,7 +3,10 @@
 > Active recent releases (`v12.230`–latest). Older historical releases are preserved in [`docs/archive/CHANGELOG_ARCHIVE.md`](./docs/archive/CHANGELOG_ARCHIVE.md).
 
 ## [12.376.0] - 2026-12-24
+### Fixed
+- **百科 soften() 不再單字改寫古典術語**：`wikiArticles.ts` 只替換 `大凶`／`吉凶`／`凶煞`／`極凶`／`逢凶` 等整詞恐嚇用語，保留 `刑忌夾印`、`無吉見煞`、`得吉化`、`見忌則`、`招忌`、`化忌`、`吉星`、`祿存`。`04-editorial-guards` 新增 137 篇回歸守衛。
 ### Changed
+- **Wiki-1＋Wiki-2 百科優化**：`/wiki` 索引卡直連 `/wiki/[slug]`，六大專論標為本頁綜論；跨分頁搜尋、命中數與 `?tab=&q=` 同步且維持 `force-static`。觸控目標 `>= 40px`、手機搜尋 `text-base`、書案圖恢復原生 `16/9`。新增全典籍與 167 術語探索（伺服器精簡 props + `/api/kb?q=`）、二十八宿原典引文、`DefinedTermSet`／`DefinedTerm` JSON-LD、`/wiki` OG 圖，以及紫微格局雙向深鏈。詞庫仍維持 108 座，未 bump 版號。
 - **UI-1＋UI-2 前台古典文案升級**：新增共用 `ClassicalProseBlock`（原典句、書名卷次籤、白話橋接、行動提醒，可摺疊深讀）。引擎在既有字串欄位之外附加精簡 `{ canon, bridge, action, citation }` 視圖，不把大型詞庫打進新的客戶端匯入。總覽、交叉驗證、合盤、奇門、大六壬、紫微、塔羅、易經／易林、吠陀大運套小運與角色星、盧恩合符、卡巴拉、命名部首、八字十二長生、黃曆二十八宿均露出先前未上屏的詞庫內容。詞庫仍維持 108 座，未 bump 版號。
 - **跨系統與剩餘薄庫就地加深（Package F）**：維持 108 座稽核詞庫，不新增檔案、不 bump 版號。`daliurenCanonDB.ts` 另立 `BIFA_FU_HUNDRED_DB` 收錄《六壬大全》卷九、卷十《畢法賦》百法，既有 `BIFF-01..12` 長度不變。`qimen81PatternsDB.ts` 加深 81 組天盤干×地盤干克應，並對上《奇門遁甲統宗》具名格局。`tarot78DB.ts` 為十六宮廷牌與四十數字牌補偉特《塔羅圖鑰》（1911）關係指引。`kabbalahPlainGuideDB.ts` 與 `kabbalahGematriaLexiconDB.ts` 補《Sefer Yetzirah》十質點與阿格里帕七曜對應。`vernacularNarrativeDB.ts` 增收畢達哥拉斯 1–9 與 11／22／33 敘事。`astroValensBonattiCanonDB.ts` 與 `astroHellenisticCanonDB.ts` 另表增收阿格里帕 1651 七曜與四元素，既有 VB／LOT／STAR 計數不變。新條目接入 `unifiedKnowledgeRegistry`。
 - **確定性槽語法文案多樣性升級（Package D）**：`classicalProseComposer.ts` 新增零依賴 `expandDeterministicGrammar`，以 `fnv1a32` 展開 `{fact}` 盤面事實槽與 `#slot#` 句式槽。大六壬開場與課意、奇門活盤／策略、合盤行動句、紫微宮位收束改走事實感知句式；同一日主套話依章節槽改寫。多樣性基準修正奇門 40 盤共用同一時戳的問題，並把門檻提高到獨特句比 `>= 0.70`、開場集中度 `< 0.08`、單句最大重複 `< 20`。詞庫仍維持 108 座，未 bump 版號。
