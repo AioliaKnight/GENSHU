@@ -17,6 +17,7 @@
 | `composeQimenStrategyProse` / `composeQimenBoardProse` | 奇門策略與活盤摘要 | `multiSystemEngine.ts`、`qimenLiveEngine.ts` |
 | `composeTarotNatalAdvice` | 本命塔羅喜用建議 | `tarotEngine.ts` |
 | `composeCompatLensNarrative` | 合盤三透鏡敘事 | `compatibilityEngine.ts` |
+| `splitQimen81PatternView` / `matchBifaFuHundredPassages` / `buildTaiweiDeepCanonViews` | 把既有詞庫拆成前台三段式精簡視圖 | 奇門／大六壬／紫微面板 |
 
 大六壬指紋 `chartFingerprint` 串接日干支、時辰、課式、月將、貴人、三傳與問題。變體以 `pickByFingerprint(fingerprint, salt, pool)` 挑選：`fnv1a32(\`${fingerprint}|${salt}\`) % pool.length`（`src/lib/utils/mathCore.ts`）。
 

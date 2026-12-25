@@ -21,6 +21,7 @@ import type {
 import type { HexagramTransformView } from "@/lib/data/ichingTransformDB";
 import type { HexagramStructuralReport } from "@/lib/engines/ichingStructureEngine";
 import { ZhuXiMovingFocusCard } from "@/components/panels/iching/ZhuXiMovingFocusCard";
+import { ClassicalProseBlock } from "@/components/common/ClassicalProseBlock";
 import {
   EL_PILL,
   HexagramLinesVisual,
@@ -590,6 +591,9 @@ export function IchingHexagramDossier({
                       <div className="text-xs text-[var(--text-muted)] truncate mt-0.5">
                         {tv.roleTag}
                       </div>
+                      <p className="text-[11.5px] text-[var(--text-secondary)] leading-relaxed mt-1.5">
+                        {tv.decisionAdvice}
+                      </p>
                     </button>
                   );
                 })}

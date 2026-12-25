@@ -11,6 +11,7 @@ import {
 
 import React, { useMemo, useState } from "react";
 import { AppDialog } from "@/components/common/AppDialog";
+import { ClassicalProseBlock } from "@/components/common/ClassicalProseBlock";
 import {
   computeMovingLineTransformation,
   getHexagramByKingWen,
@@ -614,9 +615,10 @@ export function HexagramDeepReadModal({
                 <p className="text-[12.5px] text-[var(--text-secondary)] leading-[1.78]">
                   {t.plainMeaning}
                 </p>
-                <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed pt-1 border-t border-[var(--border-subtle)]/70">
-                  {t.perspectiveTip}
-                </p>
+                <ClassicalProseBlock
+                  bridge={t.perspectiveTip}
+                  action={t.decisionAdvice}
+                />
               </button>
             ))}
           </div>

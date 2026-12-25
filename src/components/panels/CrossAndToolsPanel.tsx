@@ -14,6 +14,7 @@ import { FengShuiLuopan } from "@/components/panels/FengShuiLuopan";
 import { QimenStudioPanel } from "@/components/panels/QimenStudioPanel";
 import { YangzhaiGuaCard } from "@/components/panels/fengshui/YangzhaiGuaCard";
 import { Compass, Grid3X3 } from "lucide-react";
+import { ClassicalProseBlock } from "@/components/common/ClassicalProseBlock";
 
 export { CrossVerificationPanel } from "./CrossVerificationPanel";
 
@@ -121,9 +122,11 @@ export function CompatAndTimingPanel({
               <span className="text-xs tone-gold shrink-0 hidden group-open:inline">收合</span>
             </summary>
             <div className="mt-2.5 pt-2.5 border-t border-[var(--border-subtle)] space-y-2">
-              <p className="text-xs leading-relaxed text-[var(--text-main)]/90">
-                {data.qimen.strategyNote}
-              </p>
+              <ClassicalProseBlock
+                fallbackText={data.qimen.strategyNote}
+                bridge={data.qimen.strategyNote}
+                citation="《奇門遁甲統宗》"
+              />
               <button
                 type="button"
                 onClick={() => setToolsSubTab("qimen_studio")}

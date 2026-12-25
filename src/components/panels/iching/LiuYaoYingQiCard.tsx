@@ -7,6 +7,7 @@ import { calculateLiuYaoYingQi } from "@/lib/engines/liuyaoEngine";
 import { HUANGJINCE_6_DOMAINS_DB, lookupYilinTransitionImage } from "@/lib/data/ichingHuangjinceYilinDB";
 import { lookupMeihuaQianzaoduCanon } from "@/lib/data/ichingMeihuaQianzaoduCanonDB";
 import { findModernFengShuiTakashimaVedicInsights } from "@/lib/data/fengShuiShenTakashimaVedicModernDB";
+import { ClassicalProseBlock } from "@/components/common/ClassicalProseBlock";
 
 export function LiuYaoYingQiCard({ result }: { result: LiuYaoResult }) {
   const yingQi = useMemo(() => calculateLiuYaoYingQi(result), [result]);
@@ -102,10 +103,13 @@ export function LiuYaoYingQiCard({ result }: { result: LiuYaoResult }) {
             <span className="font-serif-editorial font-bold text-[var(--text-main)]">{yilinImage.title}</span>
             <span className="text-[11.5px] pill-indigo px-2 py-0.5 rounded-full font-bold">焦氏易林象意</span>
           </div>
-          <div className="tone-gold font-medium">「{yilinImage.yilinVerse}」</div>
-          <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
-            {yilinImage.symbolicImage} {yilinImage.strategicTakeaway}
-          </p>
+          <ClassicalProseBlock
+            canon={yilinImage.yilinVerse}
+            citation={yilinImage.citation}
+            bridge={yilinImage.symbolicImage}
+            action={yilinImage.strategicTakeaway}
+            collapsibleCanon
+          />
         </div>
 
         {(() => {

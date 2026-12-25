@@ -79,6 +79,13 @@ export interface DaLiuRenOracleResult {
     originalText: string;
     plainReading: string;
   };
+  bifaFuPassages?: Array<{
+    canon?: string;
+    citation?: string;
+    bridge?: string;
+    action?: string;
+    fallbackText?: string;
+  }>;
 }
 
 /** 《六壬大全》《畢法賦》原典條目共用欄位 */

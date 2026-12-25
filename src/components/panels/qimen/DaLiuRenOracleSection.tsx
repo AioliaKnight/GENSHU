@@ -3,6 +3,8 @@
 import React, { useMemo, useState } from "react";
 import { Compass, RefreshCw, ScrollText, ShieldAlert, Sparkles } from "lucide-react";
 import { castDaLiuRenOracle } from "@/lib/engines/daliurenEngine";
+import { ClassicalProseBlock } from "@/components/common/ClassicalProseBlock";
+import { MobileDisclosureSection } from "@/components/common/EditorialPrimitives";
 
 const PRESET_QUESTIONS = [
   "近期事業推進與轉折決策",
@@ -168,7 +170,14 @@ export function DaLiuRenOracleSection({ activeDate }: { activeDate: Date }) {
             <Compass className="w-3.5 h-3.5" />
             課體總斷（{oracle.castTime}）
           </div>
-          <p className="leading-relaxed text-[var(--text-main)]/90">{oracle.verdictSummary}</p>
+          <ClassicalProseBlock
+            canon={oracle.classicalCitation?.originalText}
+            citation={oracle.classicalCitation?.citationLabel}
+            bridge={oracle.verdictSummary}
+            action={oracle.actionGuide}
+            fallbackText={oracle.verdictSummary}
+            collapsibleCanon
+          />
           <button
             type="button"
             onClick={() => setShowWhy((v) => !v)}
@@ -203,6 +212,23 @@ export function DaLiuRenOracleSection({ activeDate }: { activeDate: Date }) {
           <p className="leading-relaxed text-[var(--text-main)]/90">{oracle.actionGuide}</p>
         </div>
       </div>
+
+      {oracle.bifaFuPassages && oracle.bifaFuPassages.length > 0 && (
+        <MobileDisclosureSection title="《畢法賦》對應原典" badge={`${oracle.bifaFuPassages.length} 條`}>
+          <div className="space-y-2.5">
+            {oracle.bifaFuPassages.map((row, idx) => (
+              <ClassicalProseBlock
+                key={`${row.citation || "bifa"}-${idx}`}
+                canon={row.canon}
+                citation={row.citation}
+                bridge={row.bridge}
+                action={row.action}
+                fallbackText={row.fallbackText}
+              />
+            ))}
+          </div>
+        </MobileDisclosureSection>
+      )}
     </section>
   );
 }

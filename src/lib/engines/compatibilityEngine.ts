@@ -666,6 +666,17 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
     leadContext: `你們屬於「${archetypeEntry.title}（${a.dayMaster.gan}${a.dayMaster.element}・${stemTraitA.title} × ${b.dayMaster.gan}${b.dayMaster.element}・${stemTraitB.title}）」組合。${ziweiAnchor}${topSynNote}`,
   });
 
+  const attachLensProse = (narrative: string) => {
+    const parts = narrative.split("。").map((s) => s.trim()).filter(Boolean);
+    return {
+      canon: parts[0],
+      citation: "《三命通會》合盤參照",
+      bridge: parts[1] || narrative,
+      action: parts.slice(2).join("。") || parts[parts.length - 1],
+      fallbackText: narrative,
+    };
+  };
+
   const lensProfiles: Record<CompatibilityLensId, CompatibilityLensProfile> = {
     all: {
       id: "all",
@@ -838,6 +849,10 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
       spotlightPlanets: ["太陽", "水星", "木星", "土星", "火星"],
     },
   };
+
+  (Object.keys(lensProfiles) as CompatibilityLensId[]).forEach((id) => {
+    lensProfiles[id].classicalProse = attachLensProse(lensProfiles[id].narrative);
+  });
 
   const westernSummary =
     synAspects.length > 0

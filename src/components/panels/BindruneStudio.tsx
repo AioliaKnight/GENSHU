@@ -19,6 +19,8 @@ import {
   BookOpen,
 } from "lucide-react";
 import type { BirthRuneProfile, ElementName } from "@/lib/types";
+import { ClassicalProseBlock } from "@/components/common/ClassicalProseBlock";
+import { MobileDisclosureSection } from "@/components/common/EditorialPrimitives";
 import { ELDER_FUTHARK_24 } from "@/lib/engines/runesEngine";
 import {
   BINDRUNE_PRESETS,
@@ -1299,6 +1301,22 @@ export function BindruneStudio({
                     </div>
                   ))}
                 </div>
+
+                {customEval.poemViews && customEval.poemViews.length > 0 && (
+                  <MobileDisclosureSection title="中世紀盧恩詩與合符心法" badge={`${customEval.poemViews.length} 則`}>
+                    <div className="space-y-2.5">
+                      {customEval.poemViews.map((poem) => (
+                        <ClassicalProseBlock
+                          key={poem.id}
+                          canon={poem.runePoem}
+                          citation={poem.runePoemSource}
+                          bridge={poem.bindruneCounsel}
+                          action={poem.bindruneCounsel}
+                        />
+                      ))}
+                    </div>
+                  </MobileDisclosureSection>
+                )}
 
                 {customEval.cautions.length > 0 && (
                   <div className="editorial-callout callout-cinnabar space-y-1 text-xs tone-cinnabar">

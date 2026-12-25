@@ -155,6 +155,19 @@ export function calculateBazi(input: BirthInput, precomputedTrueSolar?: TrueSola
       })),
       naYin: SIXTY_JIAZI_DB[gan + zhi]?.naYin || toTraditionalDaoistText(naYin),
       lifeStage: toTraditionalDaoistText(lifeStage) || computeLifeStage(dayGan, zhi),
+      lifeStageCanon: (() => {
+        const stage = toTraditionalDaoistText(lifeStage) || computeLifeStage(dayGan, zhi);
+        const canon = lookupLifeStageCanon(stage);
+        return canon
+          ? {
+              classicalVerse: canon.classicalVerse,
+              citation: canon.citation,
+              dayBranchInsight: canon.dayBranchInsight,
+              luckCycleInsight: canon.luckCycleInsight,
+              actionTip: canon.actionTip,
+            }
+          : undefined;
+      })(),
       selfLifeStage: computeLifeStage(gan, zhi),
       kongWang,
       pillarShenSha: [],

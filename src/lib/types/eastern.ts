@@ -70,6 +70,14 @@ export interface NameologyResult {
     strokeElement?: ElementName;
     elementBasis?: string;
     note: string;
+    radicalEtymology?: {
+      radical: string;
+      citationShuowen: string;
+      citationKangxi: string;
+      shuowenGloss: string;
+      kangxiGloss: string;
+      namingHint: string;
+    };
   }[];
   fiveGrids: {
     tianGe: { num: number; element: ElementName; luck: string };
@@ -118,6 +126,13 @@ export interface PillarDetail {
   naYin: string;
   lifeStage: string;
   selfLifeStage?: string;
+  lifeStageCanon?: {
+    classicalVerse: string;
+    citation: string;
+    dayBranchInsight: string;
+    luckCycleInsight: string;
+    actionTip: string;
+  };
   kongWang: string;
   pillarShenSha?: string[];
 }

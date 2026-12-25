@@ -11,6 +11,7 @@ import {
   getTarotEsotericMeta,
   getTarotPracticeGuide,
   getTarotYesNoTiming,
+  lookupTarotCourtPipRelation,
   TAROT_YES_NO_LABEL,
   type TarotYesNoPolarity,
   getTarotVisualSymbolism,
@@ -20,6 +21,7 @@ import {
 } from "../core";
 import { useTarotApp } from "../app/TarotProvider";
 import { CardComparisonPanel } from "../components/CardComparisonPanel";
+import { ClassicalProseBlock } from "@/components/common/ClassicalProseBlock";
 import {
   ArrowLeft,
   ArrowLeftRight,
@@ -166,6 +168,7 @@ function CardDetailContent({
     [card.id, card.suit, card.number, card.element]
   );
   const yesNoMeta = useMemo(() => getTarotYesNoTiming(card.id), [card.id]);
+  const courtPipMeta = useMemo(() => lookupTarotCourtPipRelation(card.id), [card.id]);
   const practiceGuide = useMemo(() => getTarotPracticeGuide(card.id), [card.id]);
   const decanMeta = useMemo(() => getDecanByCardId(card.id), [card.id]);
   const decanSignCard = useMemo(
@@ -390,6 +393,20 @@ function CardDetailContent({
                   <span className="font-semibold text-[var(--accent-cinnabar)]">盲點提醒：</span>
                   {yesNoMeta.shadowPitfall}
                 </div>
+                <ClassicalProseBlock
+                  canon={yesNoMeta.waiteMotif}
+                  citation="《塔羅圖鑰》（1911）"
+                  bridge={yesNoMeta.timingNuance}
+                  action={previewReversed ? yesNoMeta.reversedCounsel : yesNoMeta.uprightCounsel}
+                  collapsibleCanon
+                />
+                {courtPipMeta && (
+                  <ClassicalProseBlock
+                    canon={courtPipMeta.relationGuidance}
+                    citation={courtPipMeta.citation}
+                    bridge={courtPipMeta.relationGuidance}
+                  />
+                )}
               </div>
             );
           })()}

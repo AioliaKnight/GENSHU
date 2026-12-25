@@ -6,6 +6,7 @@ import { ChevronDown, ChevronUp, Clock, LayoutGrid, Layers, Sparkles, Table2 } f
 import type { BaziResult } from "@/lib/types";
 import { PILLAR_LIFE_STAGE, TEN_GOD_PLAIN } from "@/lib/plainGuides";
 import { TermExplain } from "@/components/common/TermExplain";
+import { ClassicalProseBlock } from "@/components/common/ClassicalProseBlock";
 import {
   EL_COLOR,
   getPillarShenShaList,
@@ -643,22 +644,10 @@ export function BaziPillarMatrixSection({
             </div>
             {/* Plain-Language 12 Life Stages x Day XunKong x ShenGong Guide */}
           {(() => {
-            const stagePlainMap: Record<string, string> = {
-              長生: "剛起跑的生長能量，學習快、適應力強，適合持續開拓新領域",
-              沐浴: "敏感直覺與表現欲並存，重視生活美感，記得替情緒留緩衝空間",
-              冠帶: "重視體面與專業規格，一步步建立社會認同與個人招牌",
-              臨官: "實幹與獨立擔當並重，適合靠真本事在專業位置上站穩腳跟",
-              帝旺: "自主意識與推進力處於高點，敢扛責任，但也最需練習適度放權",
-              衰: "外放銳氣轉為沉穩內斂，重穩定、懂留餘地，擅長長線經營",
-              病: "心思細膩、對細節與趨勢敏感，很適合策劃、研究或照顧型角色",
-              死: "專注力深、不喜表面應酬，容易在單一深度專業裡鑽研出門道",
-              墓: "能量傾向收藏、盤點與累積資源，默默把底倉做厚最有安全感",
-              絕: "不愛墨守成規，遇到瓶頸常能乾脆歸零重開，換賽道反而更亮眼",
-              胎: "點子與想像力豐富，構想力強，搭配落地節點就能把靈感變現",
-              養: "重視安全感與循序漸進，先把基礎養厚再出手，後勁最穩",
-            };
-            const dayStage = bazi.pillars[2]?.lifeStage || "";
-            const dayStagePlain = stagePlainMap[dayStage] || "能量自成節奏，順應自身步調最省力";
+            const dayPillar = bazi.pillars[2];
+            const dayStage = dayPillar?.lifeStage || "";
+            const dayCanon = dayPillar?.lifeStageCanon;
+            const dayStagePlain = dayCanon?.dayBranchInsight || dayCanon?.luckCycleInsight || "能量自成節奏，順應自身步調最省力";
             const xkList: string[] = bazi.dayXunKong ? [...bazi.dayXunKong] : [];
             const hitPillars = bazi.pillars
               .filter((pl, idx) => idx !== 2 && xkList.includes(pl.zhi))
@@ -675,6 +664,15 @@ export function BaziPillarMatrixSection({
                   </strong>
                   {dayStagePlain}。
                 </p>
+                {dayCanon && (
+                  <ClassicalProseBlock
+                    canon={dayCanon.classicalVerse}
+                    citation={dayCanon.citation}
+                    bridge={dayCanon.luckCycleInsight}
+                    action={dayCanon.actionTip}
+                    collapsibleCanon
+                  />
+                )}
                 <p>
                   <strong className="font-semibold text-[var(--text-main)]">
                     日柱旬空【{xkList.length > 0 ? xkList.join("、") : "無"}】：

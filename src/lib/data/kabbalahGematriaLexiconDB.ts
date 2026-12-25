@@ -126,3 +126,11 @@ export const SEFER_YETZIRAH_SEPHIROTH_10_DB: readonly SeferYetzirahSephirahCanon
   { number: 9, name: "水成泥形", classicalLine: "from the Air He formed the Waters, and from the formless and void made mire and clay.", plainMeaning: "構想要經過情緒與材料，才會變成可站立的形。", citation: "依據：《Sefer Yetzirah・第一章》" },
   { number: 10, name: "火成居所", classicalLine: "from the Water He formed Fire and made for Himself a Throne of Glory.", plainMeaning: "最後要以可見的成果安頓下來。王國的工作是交付。", citation: "依據：《Sefer Yetzirah・第一章》" },
 ];
+
+export function lookupSeferYetzirahPath(pathNumber: number): SeferYetzirahLetterPath | undefined {
+  return SEFER_YETZIRAH_22_PATHS.find((row) => row.pathNumber === pathNumber);
+}
+
+export function lookupSeferYetzirahSephirah(number: number): SeferYetzirahSephirahCanon | undefined {
+  return SEFER_YETZIRAH_SEPHIROTH_10_DB.find((row) => row.number === number);
+}

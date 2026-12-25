@@ -5,10 +5,12 @@
 
 import {
   BIFA_FU_CORE_DB,
+  BIFA_FU_HUNDRED_DB,
   DALIUREN_CANON_RULES_DB,
   type DaLiuRenClassicalPassage,
 } from "../data/daliurenCanonDB";
 import { SANMING_CORE_PASSAGES_DB, type SanmingCorePassage } from "../data/sanmingRishi120DB";
+import { matchTaiweiGusuiDeepCanons } from "../data/ziweiTaiweiGusuiCanonDB";
 import { fnv1a32, pickByFingerprint } from "../utils/mathCore";
 import { joinZhClause, sanitizeJoinPunctuation, stripTrailingStop } from "../utils/dedupeNarrative";
 
@@ -918,4 +920,156 @@ export function composeZiweiPalaceThreePart(params: {
     ],
   }, `${params.fingerprint}|ziwei-${params.palaceName}`);
   return { canon: principle, bridge, action, text };
+}
+
+/** Lean consumer view: only the current chart's quote, bridge, action, and citation. */
+export interface ClassicalProseView {
+  canon?: string;
+  citation?: string;
+  bridge?: string;
+  action?: string;
+  fallbackText?: string;
+}
+
+export function threePartToProseView(
+  parts: ThreePartProse,
+  citation?: string,
+): ClassicalProseView {
+  return {
+    canon: parts.canon,
+    bridge: parts.bridge,
+    action: parts.action,
+    citation,
+    fallbackText: parts.text,
+  };
+}
+
+export function citationPassageToProseView(passage: {
+  classicalQuote?: string;
+  originalText?: string;
+  citation?: string;
+  citationLabel?: string;
+  plainInterpretation?: string;
+  plainReading?: string;
+  action?: string;
+}): ClassicalProseView {
+  return {
+    canon: passage.classicalQuote || passage.originalText,
+    citation: passage.citation || passage.citationLabel,
+    bridge: passage.plainInterpretation || passage.plainReading,
+    action: passage.action,
+  };
+}
+
+/** Split Qimen 81-pattern strings into citation chip + action callout without changing DB fields. */
+export function splitQimen81PatternView(entry: {
+  classicalVerse: string;
+  modernDecision: string;
+  patternName?: string;
+}): ClassicalProseView {
+  const verse = entry.classicalVerse || "";
+  const decision = entry.modernDecision || "";
+  const citationMatch = verse.match(/依據：《[^》]+》/);
+  const citation = citationMatch ? citationMatch[0].replace(/^依據：/, "") : "《奇門遁甲統宗》";
+  const canon = verse
+    .replace(/\s*依據：《[^》]+》[^\s]*/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  const actionSplit = decision.split(/行動提醒：/);
+  const bridge = (actionSplit[0] || decision).trim();
+  const action = (actionSplit[1] || "").trim() || undefined;
+  return {
+    canon: canon || verse,
+    citation,
+    bridge,
+    action,
+    fallbackText: `${entry.patternName ? `${entry.patternName}。` : ""}${verse} ${decision}`.trim(),
+  };
+}
+
+const BIFA_KEYWORD_HINTS: Array<{ needle: string; titles: readonly string[] }> = [
+  { needle: "貴人", titles: ["簾幕貴人高甲第", "晝夜貴加求兩貴", "貴人蹉跌事參差", "兩貴受剋難干貴"] },
+  { needle: "空亡", titles: ["空上逢空事莫追", "進茹空亡宜退步", "腳踏空亡進用宜", "喜懼空亡乃妙機"] },
+  { needle: "伏吟", titles: ["任信丁馬須言動", "有始無終難變易"] },
+  { needle: "返吟", titles: ["來去俱空豈動移", "所謀多拙逢羅網"] },
+  { needle: "反吟", titles: ["來去俱空豈動移", "所謀多拙逢羅網"] },
+  { needle: "遙克", titles: ["彼求我事支傳干", "我求彼事干傳支"] },
+  { needle: "賊克", titles: ["互生俱生凡事益", "三傳互剋眾人欺"] },
+  { needle: "比用", titles: ["上下相合兩心齊", "交車相合交關利"] },
+  { needle: "涉害", titles: ["前後逼迫難進退", "賓主不投形在上"] },
+  { needle: "昴星", titles: ["虎視逢虎力難施", "兩蛇夾墓凶難免"] },
+  { needle: "別責", titles: ["朽木難雕別作為", "避難逃生須棄舊"] },
+  { needle: "八專", titles: ["干支皆敗勢傾頹", "人宅皆死各衰羸"] },
+  { needle: "青龍", titles: ["龍加生氣吉遲遲", "萬事喜忻三六合"] },
+  { needle: "白虎", titles: ["虎乘遁鬼殃非淺", "虎臨干鬼凶速速"] },
+  { needle: "朱雀", titles: ["鬼臨三四訟災隨", "害貴訟直作曲斷"] },
+  { needle: "六合", titles: ["后合占婚豈用媒", "萬事喜忻三六合"] },
+  { needle: "天后", titles: ["后合占婚豈用媒", "胎財生氣妻懷孕"] },
+  { needle: "婚姻", titles: ["后合占婚豈用媒", "夫妻蕪淫各有私"] },
+  { needle: "感情", titles: ["后合占婚豈用媒", "交車相合交關利"] },
+  { needle: "事業", titles: ["前後引從陞遷吉", "催官使者赴官期"] },
+  { needle: "財", titles: ["傳財太旺返財虧", "傳財化鬼財休覓"] },
+  { needle: "病", titles: ["干乘墓虎無占病", "受虎剋神為病症"] },
+];
+
+/**
+ * Match 《畢法賦》百法 against the current课式. Always returns 1–3 lean passages.
+ * Existing classicalCitation string fields stay untouched.
+ */
+export function matchBifaFuHundredPassages(params: {
+  fingerprint: string;
+  methodName: string;
+  generalNames: readonly string[];
+  question: string;
+  dayStem?: string;
+  dayBranch?: string;
+}): ClassicalProseView[] {
+  const haystack = [
+    params.methodName,
+    params.question,
+    params.dayStem || "",
+    params.dayBranch || "",
+    ...params.generalNames,
+  ].join("｜");
+
+  const scored = BIFA_FU_HUNDRED_DB.map((row) => {
+    let score = 0;
+    if (haystack.includes(row.title.slice(0, 2))) score += 2;
+    for (const hint of BIFA_KEYWORD_HINTS) {
+      if (haystack.includes(hint.needle) && hint.titles.includes(row.title)) score += 5;
+    }
+    if (params.generalNames.some((g) => row.classicalQuote.includes(g) || row.title.includes(g))) {
+      score += 3;
+    }
+    return { row, score };
+  }).sort((a, b) => b.score - a.score || a.row.ruleId.localeCompare(b.row.ruleId));
+
+  const hits = scored.filter((x) => x.score > 0).slice(0, 3);
+  const picked =
+    hits.length > 0
+      ? hits
+      : [
+          scored[fnv1a32(`${params.fingerprint}|bifa-a`) % scored.length],
+          scored[fnv1a32(`${params.fingerprint}|bifa-b`) % scored.length],
+        ].filter((item, idx, arr) => arr.findIndex((x) => x.row.ruleId === item.row.ruleId) === idx);
+
+  return picked.slice(0, 3).map(({ row }) => ({
+    canon: row.classicalQuote,
+    citation: row.citation,
+    bridge: `${row.title}。${row.plainInterpretation}`,
+    fallbackText: row.plainInterpretation,
+  }));
+}
+
+export function buildTaiweiDeepCanonViews(
+  mingStars: readonly string[],
+  careerStars: readonly string[] = [],
+  wealthStars: readonly string[] = [],
+): ClassicalProseView[] {
+  return matchTaiweiGusuiDeepCanons(mingStars, careerStars, wealthStars).map((row) => ({
+    canon: row.classicalQuote,
+    citation: row.citation,
+    bridge: row.plainInterpretation,
+    fallbackText: row.title,
+  }));
 }

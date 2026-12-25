@@ -11,7 +11,8 @@ import {
   type SephirahId,
   type SephirahNode,
 } from "@/lib/data/kabbalahTreeDB";
-import { SEPHIROTH_PLAIN_DECODER } from "@/lib/data/kabbalahPlainGuideDB";
+import { SEPHIROTH_PLAIN_DECODER, lookupSephirothYetzirahAgrippa } from "@/lib/data/kabbalahPlainGuideDB";
+import { lookupSeferYetzirahPath, lookupSeferYetzirahSephirah } from "@/lib/data/kabbalahGematriaLexiconDB";
 import { TAROT_78_DECK } from "@/lib/data/tarot78DB";
 import { clamp } from "../utils/mathCore";
 
@@ -468,4 +469,37 @@ export function buildNatalProjectionCards(analysis: UnifiedAnalysisResponse): Dr
       "出生星盤能量最顯著點亮的生命之樹質點"
     ),
   ];
+}
+
+export interface KabbalahClassicalView {
+  canon?: string;
+  citation?: string;
+  bridge?: string;
+  action?: string;
+}
+
+export function buildKabbalahPathClassicalView(pathNumber: number): KabbalahClassicalView | undefined {
+  const row = lookupSeferYetzirahPath(pathNumber);
+  if (!row) return undefined;
+  return {
+    canon: row.plainMeaning,
+    citation: row.citation,
+    bridge: `${row.letterName}（${row.letterClass}）對應${row.correspondence}。`,
+    action: "先把這條路徑的對應關係讀完，再決定本週要練習的一小步。",
+  };
+}
+
+export function buildKabbalahSephirahClassicalView(
+  sephirahId: string,
+  sephirahNumber: number,
+): KabbalahClassicalView | undefined {
+  const yetzirah = lookupSeferYetzirahSephirah(sephirahNumber);
+  const agrippa = lookupSephirothYetzirahAgrippa(sephirahId);
+  if (!yetzirah && !agrippa) return undefined;
+  return {
+    canon: yetzirah?.classicalLine || agrippa?.yetzirahNote,
+    citation: agrippa?.citation || yetzirah?.citation,
+    bridge: [yetzirah?.plainMeaning, agrippa?.yetzirahNote, agrippa?.agrippaNote].filter(Boolean).join(" "),
+    action: agrippa ? `對應${agrippa.agrippaPlanet}：先完成一件可交付的小事。` : "先把質點課題收成一個可完成的動作。",
+  };
 }

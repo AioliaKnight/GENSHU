@@ -888,3 +888,34 @@ export const SHUOWEN_KANGXI_RADICAL_ETYMOLOGY_DB: readonly KangxiShuowenRadicalE
     namingHint: "糸旁多象連結、文采與秩序。可取其能組織、能延續。",
   },
 ];
+
+const RADICAL_VARIANT: Record<string, string> = {
+  艹: "艸",
+  氵: "水",
+  扌: "手",
+  忄: "心",
+  犭: "犬",
+  礻: "示",
+  衤: "衣",
+  王: "玉",
+};
+
+const RADICAL_ETYMOLOGY_MAP = new Map(
+  SHUOWEN_KANGXI_RADICAL_ETYMOLOGY_DB.map((row) => [row.radical, row]),
+);
+
+export function lookupShuowenKangxiRadicalEtymology(
+  charOrRadical: string,
+): KangxiShuowenRadicalEtymology | undefined {
+  const raw = (charOrRadical || "").trim();
+  if (!raw) return undefined;
+  const direct = RADICAL_ETYMOLOGY_MAP.get(raw) || RADICAL_ETYMOLOGY_MAP.get(RADICAL_VARIANT[raw] || "");
+  if (direct) return direct;
+  for (const row of SHUOWEN_KANGXI_RADICAL_ETYMOLOGY_DB) {
+    if (raw.includes(row.radical)) return row;
+  }
+  for (const [variant, canonical] of Object.entries(RADICAL_VARIANT)) {
+    if (raw.includes(variant)) return RADICAL_ETYMOLOGY_MAP.get(canonical);
+  }
+  return undefined;
+}

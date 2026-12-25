@@ -35,6 +35,7 @@ import { EvidenceDrawerBadge } from "@/components/common/EvidenceDrawerBadge";
 import { BrandEmblem, CelestialArchivalBackdrop } from "@/components/common/BrandEmblem";
 import { ArchivalSpecStamp, EditorialTierRail } from "@/components/common/EditorialPrimitives";
 import { SongFolioRunningLine } from "@/components/common/EditorialPrimitives";
+import { ClassicalProseBlock } from "@/components/common/ClassicalProseBlock";
 import { HumanManualCard } from "@/components/panels/overview/HumanManualCard";
 import { PlainNarrativeCompanionCard } from "@/components/panels/overview/PlainNarrativeCompanionCard";
 import { RealLifeCalibrationCard } from "@/components/panels/overview/RealLifeCalibrationCard";
@@ -1551,14 +1552,14 @@ export function MasterOverviewPanel({
                     <div className="mt-2 space-y-2">
                       {syn.provenanceCitations.map((row) => (
                         <div key={row.citationLabel} className="surface-elevated rounded-xl p-3 text-xs leading-relaxed space-y-1">
-                          <div className="font-medium text-[var(--text-main)]">{row.citationLabel}</div>
-                          <p className="text-[var(--text-muted)]">{row.rationale}</p>
-                          {row.passage && (
-                            <>
-                              <p>「{row.passage.originalText}」</p>
-                              <p className="text-[var(--text-muted)]">{row.passage.plainReading}</p>
-                            </>
-                          )}
+                          <ClassicalProseBlock
+                            canon={row.passage?.originalText}
+                            citation={row.citationLabel}
+                            bridge={row.passage?.plainReading || row.rationale}
+                            action={row.passage ? row.rationale : undefined}
+                            fallbackText={row.rationale}
+                            collapsibleCanon
+                          />
                         </div>
                       ))}
                     </div>

@@ -45,6 +45,12 @@ import {
   type SephirahNode,
 } from "@/lib/data/kabbalahTreeDB";
 import {
+  buildKabbalahPathClassicalView,
+  buildKabbalahSephirahClassicalView,
+} from "@/lib/engines/natalKabbalahEngine";
+import { ClassicalProseBlock } from "@/components/common/ClassicalProseBlock";
+import { MobileDisclosureSection } from "@/components/common/EditorialPrimitives";
+import {
   calculateHebrewGematria,
   SACRED_GEMATRIA_LEXICON,
 } from "@/lib/engines/kabbalahGematriaEngine";
@@ -1473,6 +1479,15 @@ export function KabbalahTreeVisualizer({ cards }: KabbalahTreeVisualizerProps) {
               </div>
             </div>
 
+            {(() => {
+              const view = buildKabbalahPathClassicalView(inspectedPath.pathNumber);
+              return view ? (
+                <MobileDisclosureSection title="《創造之書》字母路徑" badge={view.citation}>
+                  <ClassicalProseBlock {...view} />
+                </MobileDisclosureSection>
+              ) : null;
+            })()}
+
             <div className="surface-elevated rounded-xl p-3.5 border-l-3 border-[var(--accent-jade)] space-y-1">
               <div className="text-xs font-bold tone-jade">盧里亞 Tikkun 靈光修復實踐</div>
               <p className="text-xs sm:text-[13px] text-[var(--text-main)]/95 leading-relaxed">
@@ -1504,6 +1519,15 @@ export function KabbalahTreeVisualizer({ cards }: KabbalahTreeVisualizerProps) {
                 {inspectedSphere.spiritualExperience}
               </div>
             </div>
+
+            {(() => {
+              const view = buildKabbalahSephirahClassicalView(inspectedSphere.id, inspectedSphere.number);
+              return view ? (
+                <MobileDisclosureSection title="《創造之書》× 阿格里帕質點對應" badge={view.citation}>
+                  <ClassicalProseBlock {...view} />
+                </MobileDisclosureSection>
+              ) : null;
+            })()}
 
             {(report.sphereCardMap[inspectedSphere.id]?.length || 0) > 0 && (
               <div className="flex flex-wrap gap-1.5">

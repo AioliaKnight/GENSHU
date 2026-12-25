@@ -10,6 +10,7 @@ export {
   TAROT_78_DECK,
   TAROT_CARD_BACK_IMG,
   getTarotArtworkPath,
+  lookupTarotCourtPipRelation,
   type TarotCardDef,
   type TarotElement,
   type TarotSuit,

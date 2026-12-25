@@ -100,6 +100,7 @@ export interface VimshottariTimelineResult {
   currentMahadasha: VimshottariPeriod;
   currentAntardashaPlanet: VedicDashaPlanetCanon;
   periods: VimshottariPeriod[];
+  antarGuidance?: DashaAntardashaGuidance;
 }
 
 /**
@@ -170,5 +171,9 @@ export function calculateVimshottariTimeline(params: {
     currentMahadasha,
     currentAntardashaPlanet,
     periods,
+    antarGuidance: getMahadashaAntardashaGuidance(
+      currentMahadasha.planet.id,
+      currentAntardashaPlanet.id,
+    ),
   };
 }

@@ -20,6 +20,7 @@ import {
   get81Numerology,
   KANGXI_CHAR_DB,
   SIMPLIFIED_TO_TRADITIONAL_NAME_MAP,
+  lookupShuowenKangxiRadicalEtymology,
 } from "../data/kangxiAnd81DB";
 import {
   COMPOUND_SURNAMES_SET,
@@ -234,16 +235,29 @@ export function analyzeNameology(
   });
 
   const breakdown = profiles.map(
-    ({ char, tradChar, convertedFromSimplified, strokes, element, strokeElement, elementBasis, note }) => ({
-      char,
-      tradChar,
-      convertedFromSimplified,
-      strokes,
-      element,
-      strokeElement,
-      elementBasis,
-      note,
-    })
+    ({ char, tradChar, convertedFromSimplified, strokes, element, strokeElement, elementBasis, note }) => {
+      const etymology = lookupShuowenKangxiRadicalEtymology(tradChar || char);
+      return {
+        char,
+        tradChar,
+        convertedFromSimplified,
+        strokes,
+        element,
+        strokeElement,
+        elementBasis,
+        note,
+        radicalEtymology: etymology
+          ? {
+              radical: etymology.radical,
+              citationShuowen: etymology.citationShuowen,
+              citationKangxi: etymology.citationKangxi,
+              shuowenGloss: etymology.shuowenGloss,
+              kangxiGloss: etymology.kangxiGloss,
+              namingHint: etymology.namingHint,
+            }
+          : undefined,
+      };
+    }
   );
 
   // Authentic Bear-Saki Wuge Calculation supporting 1..4 chars, Single & Compound Surnames (單姓 / 複姓)

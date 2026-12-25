@@ -6,7 +6,7 @@ import {
   evaluateQimenHostGuestRelation,
 } from "../data/qimenCanonDeepDB";
 import { lookupQimen81Pattern } from "../data/qimen81PatternsDB";
-import { composeQimenBoardProse } from "./classicalProseComposer";
+import { composeQimenBoardProse, splitQimen81PatternView, type ClassicalProseView } from "./classicalProseComposer";
 import { BRANCHES, STEMS } from "../utils/ganZhiCore";
 import { taipeiDateParts, taipeiWallTimeToDate } from "../utils/taipeiTime";
 
@@ -53,6 +53,7 @@ export interface QimenPalaceLive {
   ruMu?: string | null; // 天盤入墓
   jiuDun?: string[]; // 命中之九遁吉格
   patternName?: string; // 81 剋應格局簡名
+  patternView?: ClassicalProseView;
   rating: QimenDoorRating;
   score: number;
   plainAction: string;
@@ -85,6 +86,7 @@ export interface LiveQimenBoard {
   palaces: QimenPalaceLive[]; // Ordered in Traditional South-Top Lo Shu 3x3 (4,9,2 / 3,5,7 / 8,1,6)
   byDirection: Record<string, QimenPalaceLive>;
   summaryNote: string;
+  summaryProse?: ClassicalProseView;
   method?: QimenJuMethod;
   jiGong?: QimenJiGong;
   darkStems?: Record<number, string>;
@@ -569,6 +571,7 @@ export function calculateLiveQimenBoard(
       ruMu: condAudit.ruMu,
       jiuDun: condAudit.jiuDun,
       patternName: pat81?.patternName.split("・")[0],
+      patternView: pat81 ? splitQimen81PatternView(pat81) : undefined,
       rating,
       score: rawScore,
       plainAction: `${doorInfo.desc}${extraTags.length ? `（${extraTags.join("・")}）` : ""}`,
@@ -608,6 +611,17 @@ export function calculateLiveQimenBoard(
     palaces,
     byDirection,
     summaryNote: composeQimenBoardProse({ seed: `${year}-${month}-${day}-${timeGZ}-${juNumber}`, jieQi, yuanName, dunType: cfg.dun, juNumber, timeGZ, boardFormation, zhiFuStar, zhiShiDoor, zhiShiDir: PALACE_META[zhiShiDestPalace].direction, relationLabel: hostGuestRelation.relationLabel, bestDir: bestPalace.direction, bestDoor: bestPalace.door, bestDeity: bestPalace.deity }),
+    summaryProse: (() => {
+      const text = composeQimenBoardProse({ seed: `${year}-${month}-${day}-${timeGZ}-${juNumber}`, jieQi, yuanName, dunType: cfg.dun, juNumber, timeGZ, boardFormation, zhiFuStar, zhiShiDoor, zhiShiDir: PALACE_META[zhiShiDestPalace].direction, relationLabel: hostGuestRelation.relationLabel, bestDir: bestPalace.direction, bestDoor: bestPalace.door, bestDeity: bestPalace.deity });
+      const parts = text.split("。").map((s) => s.trim()).filter(Boolean);
+      return {
+        canon: parts[0],
+        citation: "《奇門遁甲統宗》",
+        bridge: parts[1],
+        action: parts.slice(2).join("。") || parts[parts.length - 1],
+        fallbackText: text,
+      };
+    })(),
     method,
     jiGong,
     darkStems: Object.fromEntries(palaces.map((p) => [p.palaceNum, p.darkStem || p.earthStem])),

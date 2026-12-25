@@ -4,6 +4,15 @@ export type Gender = "male" | "female";
 
 export type ElementName = "木" | "火" | "土" | "金" | "水";
 
+/** Lean three-part classical reading attached by engines; never a full lexicon dump. */
+export interface ClassicalProseView {
+  canon?: string;
+  citation?: string;
+  bridge?: string;
+  action?: string;
+  fallbackText?: string;
+}
+
 export type BirthTimeConvention = "true_solar" | "stated" | "clock";
 
 export interface BirthInput {

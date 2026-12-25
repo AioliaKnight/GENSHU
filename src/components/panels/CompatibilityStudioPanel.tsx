@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import { VedicAndHdCompatSection } from "@/components/panels/compat/VedicAndHdCompatSection";
+import { ClassicalProseBlock } from "@/components/common/ClassicalProseBlock";
 import type {
   BirthInput,
   CompatibilityLensId,
@@ -460,9 +461,14 @@ export function CompatibilityStudioPanel({
                 <h5 className="text-lg sm:text-xl font-bold text-[var(--text-main)] tracking-tight">
                   {activeLens.headline}
                 </h5>
-                <p className="text-[13.5px] sm:text-[14.5px] text-[var(--text-secondary)] leading-[1.88] editorial-measure">
-                  {activeLens.narrative}
-                </p>
+                <ClassicalProseBlock
+                  canon={activeLens.classicalProse?.canon}
+                  citation={activeLens.classicalProse?.citation}
+                  bridge={activeLens.classicalProse?.bridge}
+                  action={activeLens.classicalProse?.action}
+                  fallbackText={activeLens.narrative}
+                  collapsibleCanon
+                />
               </div>
 
               {/* Active Lens Score & 4 Sub-System Pills */}

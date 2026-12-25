@@ -1133,3 +1133,13 @@ export const TAROT_COURT_PIP_RELATION_DB: readonly TarotCourtPipRelationEntry[] 
     citation: "依據：《塔羅圖鑰・小阿爾克那》",
   },
 ];
+
+const COURT_PIP_RELATION_MAP = new Map(
+  TAROT_COURT_PIP_RELATION_DB.map((row) => [row.cardId, row]),
+);
+
+export function lookupTarotCourtPipRelation(
+  cardId: string,
+): TarotCourtPipRelationEntry | undefined {
+  return COURT_PIP_RELATION_MAP.get(cardId);
+}

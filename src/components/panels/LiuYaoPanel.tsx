@@ -22,6 +22,7 @@ import {
 import { castDaLiuRenOracle } from "@/lib/engines/daliurenEngine";
 import { InfoExplainer } from "@/components/common/InfoExplainer";
 import { SongFolioHero } from "@/components/common/EditorialPrimitives";
+import { ClassicalProseBlock } from "@/components/common/ClassicalProseBlock";
 import { LIUYAO_GODS_GUIDE, LIUYAO_RELATIVES_GUIDE } from "@/lib/plainGuides";
 import { readStorage, STORAGE_KEYS, writeStorage } from "@/lib/storage";
 import { Coins, Compass, Dices, History, RefreshCw, Shield, Sparkles } from "lucide-react";
@@ -760,9 +761,10 @@ export function LiuYaoPanel({
                     <p className="text-[11.5px] text-[var(--text-main)]/90 leading-relaxed">
                       {hx.plainMeaning}
                     </p>
-                    <p className="text-xs text-[var(--text-muted)] leading-relaxed pt-1 border-t border-[var(--border-subtle)]/60">
-                      {hx.perspectiveTip}
-                    </p>
+                    <ClassicalProseBlock
+                      bridge={hx.perspectiveTip}
+                      action={hx.decisionAdvice}
+                    />
                   </div>
                 );
               })}

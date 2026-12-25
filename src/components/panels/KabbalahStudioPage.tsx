@@ -10,7 +10,11 @@ import type { DrawnTarotCard, TarotSpreadResult, UnifiedAnalysisResponse } from 
 import {
   buildNatalKabbalahProfile,
   buildNatalProjectionCards,
+  buildKabbalahPathClassicalView,
+  buildKabbalahSephirahClassicalView,
 } from "@/lib/engines/natalKabbalahEngine";
+import { ClassicalProseBlock } from "@/components/common/ClassicalProseBlock";
+import { MobileDisclosureSection } from "@/components/common/EditorialPrimitives";
 import {
   analyzeKabbalahSpread,
   COLOR_SCALES_META,
@@ -574,6 +578,14 @@ export function KabbalahStudioPage({
                     <p className="text-xs tone-brand font-medium pt-1 border-t border-[var(--border-subtle)]/65">
                       日常心法：「{selectedPath.affirmation}」
                     </p>
+                    {(() => {
+                      const view = buildKabbalahPathClassicalView(selectedPath.pathNumber);
+                      return view ? (
+                        <MobileDisclosureSection title="《創造之書》字母路徑" badge={view.citation}>
+                          <ClassicalProseBlock {...view} />
+                        </MobileDisclosureSection>
+                      ) : null;
+                    })()}
                   </div>
 
                   <div className="flex flex-wrap items-center gap-2 text-[11.5px] text-[var(--text-muted)]">
@@ -646,6 +658,18 @@ export function KabbalahStudioPage({
                       </button>
                     </div>
                   </div>
+
+                  {(() => {
+                    const view = buildKabbalahSephirahClassicalView(
+                      selectedSephirahNode.id,
+                      selectedSephirahNode.number,
+                    );
+                    return view ? (
+                      <MobileDisclosureSection title="《創造之書》× 阿格里帕質點對應" badge={view.citation}>
+                        <ClassicalProseBlock {...view} />
+                      </MobileDisclosureSection>
+                    ) : null;
+                  })()}
 
                   {/* Plain-Language Life Role Callout */}
                   {selectedPlain && (

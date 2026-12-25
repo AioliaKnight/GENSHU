@@ -150,6 +150,14 @@ export interface DrawnTarotCard {
   reversalDecode?: string;
   remediationKey?: string;
   courtProfile?: TarotCourtProfile;
+  detailView?: {
+    waiteMotif?: string;
+    timingNuance?: string;
+    uprightCounsel?: string;
+    reversedCounsel?: string;
+    relationGuidance?: string;
+    citation?: string;
+  };
   metaThinking?: { biasBroken: string; sharpPrompt: string };
   visualSymbolism?: TarotVisualSymbolism;
   numerologyStage?: { stageNumber: number; stageTitle: string; lifecycleNote: string };

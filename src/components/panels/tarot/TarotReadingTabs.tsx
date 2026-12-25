@@ -5,6 +5,7 @@ import { BookOpen, Compass, Scale } from "lucide-react";
 import { getTarotArtworkPath } from "@/lib/data/tarot78DB";
 import type { TarotSpreadResult } from "@/lib/types";
 import { EL_BAR, EL_PILL, EL_ROLE, type TarotLightboxCard } from "./tarotHelpers";
+import { ClassicalProseBlock } from "@/components/common/ClassicalProseBlock";
 
 export interface TarotReadingTabsProps {
   readingTab: "elements" | "narrative" | "hidden";
@@ -79,6 +80,15 @@ export function TarotReadingTabs({
                   <div className="text-[11.5px] text-[var(--text-muted)] truncate">
                     {c.kabbalahOrDecan}
                   </div>
+                )}
+                {c.detailView && (
+                  <ClassicalProseBlock
+                    canon={c.detailView.waiteMotif}
+                    citation={c.detailView.citation}
+                    bridge={c.isReversed ? c.detailView.reversedCounsel : c.detailView.uprightCounsel}
+                    action={c.detailView.timingNuance || c.detailView.relationGuidance}
+                    collapsibleCanon
+                  />
                 )}
               </div>
             ))}

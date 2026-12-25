@@ -1,6 +1,7 @@
 import { Solar } from "lunar-typescript";
 import { toTraditionalDaoistText } from "../data/daoistMetaphysicsDB";
 import { buildAlmanacPersonalNote } from "../data/palaceAndTransitNarrativeDB";
+import { TWENTY_EIGHT_MANSIONS_DB } from "../data/almanacDailyGodsDB";
 
 /**
  * Deep Classical Almanac Telemetry Engine (彭祖百忌、二十八宿、胎神占方、財喜福神方位與個人生肖沖煞)
@@ -13,6 +14,12 @@ export interface DailyAlmanacDeepInfo {
   pengZuZhi: string;
   xiu28: string;
   xiuLuck: string;
+  mansionCanon?: {
+    classicalQuote: string;
+    citation: string;
+    meaning: string;
+    modernTip: string;
+  };
   taiShen: string;
   caiShenDir: string;
   xiShenDir: string;
@@ -78,6 +85,7 @@ export function computeDailyAlmanacDeep(
 
   const xiu28 = toTraditionalDaoistText(`${lunar.getXiu()}${lunar.getZheng()}${lunar.getAnimal()}`);
   const xiuLuck = toTraditionalDaoistText(lunar.getXiuLuck());
+  const mansionRow = TWENTY_EIGHT_MANSIONS_DB[lunar.getXiu()] || TWENTY_EIGHT_MANSIONS_DB["角"];
   const caiShenDir = toTraditionalDaoistText(lunar.getDayPositionCaiDesc());
   const xiShenDir = toTraditionalDaoistText(lunar.getDayPositionXiDesc());
 
@@ -112,6 +120,14 @@ export function computeDailyAlmanacDeep(
     pengZuZhi: toTraditionalDaoistText(lunar.getPengZuZhi()),
     xiu28,
     xiuLuck,
+    mansionCanon: mansionRow
+      ? {
+          classicalQuote: mansionRow.classicalQuote,
+          citation: mansionRow.citation,
+          meaning: mansionRow.meaning,
+          modernTip: mansionRow.modernTip,
+        }
+      : undefined,
     taiShen: toTraditionalDaoistText(lunar.getDayPositionTai()),
     caiShenDir,
     xiShenDir,

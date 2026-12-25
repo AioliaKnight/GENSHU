@@ -30,6 +30,8 @@ import {
 } from "@/lib/data/qimenCanonDeepDB";
 import { InfoExplainer } from "@/components/common/InfoExplainer";
 import { SongFolioHero } from "@/components/common/EditorialPrimitives";
+import { ClassicalProseBlock } from "@/components/common/ClassicalProseBlock";
+import { splitQimen81PatternView } from "@/lib/engines/classicalProseComposer";
 
 type QimenTimeMode = "live" | "birth" | "custom";
 type QimenTopicKey = "career" | "wealth" | "love" | "negotiation";
@@ -199,6 +201,15 @@ export function QimenStudioPanel({ bazi }: { bazi: BaziResult }) {
           </div>
         }
       >
+
+        <ClassicalProseBlock
+          canon={board.summaryProse?.canon}
+          citation={board.summaryProse?.citation}
+          bridge={board.summaryProse?.bridge || board.summaryNote}
+          action={board.summaryProse?.action}
+          fallbackText={board.summaryNote}
+          collapsibleCanon
+        />
 
         {/* Custom Date & Shichen Controls */}
         {timeMode === "custom" && (
@@ -592,13 +603,10 @@ export function QimenStudioPanel({ bazi }: { bazi: BaziResult }) {
                   {activePattern.patternName}
                 </span>
               </div>
-              <blockquote className="font-serif-editorial italic text-[11.5px] px-2.5 py-1.5 rounded-lg surface-card border-l-2 border-[var(--accent-gold)] text-[var(--text-main)]">
-                「{activePattern.classicalVerse}」
-              </blockquote>
-              <p className="text-[11.5px] leading-relaxed text-[var(--text-main)]/92">
-                <strong className="tone-jade">▸ 現代決策指引：</strong>
-                {activePattern.modernDecision}
-              </p>
+              <ClassicalProseBlock
+                {...(activePalace.patternView || splitQimen81PatternView(activePattern))}
+                collapsibleCanon
+              />
             </div>
           )}
 

@@ -40,6 +40,7 @@ export interface ComputedJaiminiKarakaItem {
   planetZh: string;
   siderealDegreeInSign: number;
   siderealSignZh: string;
+  planetReading?: JaiminiKarakaPlanetReading;
 }
 
 export interface JaiminiKarakaAuditResult {
@@ -267,10 +268,14 @@ export function computeJaiminiCharaKarakas(
     })
     .sort((a, b) => b.siderealDegreeInSign - a.siderealDegreeInSign);
 
-  const karakas: ComputedJaiminiKarakaItem[] = ranked.map((item, idx) => ({
-    role: JAIMINI_7_KARAKA_ROLES_DB[idx],
-    ...item,
-  }));
+  const karakas: ComputedJaiminiKarakaItem[] = ranked.map((item, idx) => {
+    const role = JAIMINI_7_KARAKA_ROLES_DB[idx];
+    return {
+      role,
+      ...item,
+      planetReading: getJaiminiKarakaPlanetReading(role.code, item.planetKey),
+    };
+  });
 
   const atmakaraka = karakas[0];
   const amatyakaraka = karakas[1];
