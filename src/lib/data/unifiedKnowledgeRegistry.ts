@@ -505,9 +505,9 @@ export function searchUnifiedKnowledge(rawQuery: string, limit = 18): UnifiedSea
 
   for (const rel of TAROT_COURT_PIP_RELATION_DB) {
     if (
-      rel.cardId.includes(q) ||
+      rel.cardId.toLowerCase().includes(q) ||
       rel.relationGuidance.includes(q) ||
-      rel.citation.includes(q)
+      rel.citation.toLowerCase().includes(q)
     ) {
       hits.push({
         id: `tarot-rel-${rel.cardId}`,
@@ -595,7 +595,7 @@ export function searchUnifiedKnowledge(rawQuery: string, limit = 18): UnifiedSea
       py.title.includes(q) ||
       py.classicalPrinciple.includes(q) ||
       py.plainNarrative.includes(q) ||
-      py.citation.includes(q) ||
+      py.citation.toLowerCase().includes(q) ||
       `靈數${py.num}`.includes(q)
     ) {
       hits.push({
@@ -1891,7 +1891,7 @@ export function searchUnifiedKnowledge(rawQuery: string, limit = 18): UnifiedSea
       ag.planet.includes(q) ||
       ag.classicalNote.toLowerCase().includes(q) ||
       ag.plainMeaning.includes(q) ||
-      ag.citation.includes(q)
+      ag.citation.toLowerCase().includes(q)
     ) {
       hits.push({
         id: `agr-${ag.ruleId}`,
@@ -1909,7 +1909,7 @@ export function searchUnifiedKnowledge(rawQuery: string, limit = 18): UnifiedSea
       el.ruleId.toLowerCase().includes(q) ||
       el.element.includes(q) ||
       el.plainMeaning.includes(q) ||
-      el.citation.includes(q) ||
+      el.citation.toLowerCase().includes(q) ||
       q.includes("四元素")
     ) {
       hits.push({
@@ -2369,11 +2369,11 @@ export function searchUnifiedKnowledge(rawQuery: string, limit = 18): UnifiedSea
 
   for (const row of SEPHIROTH_YETZIRAH_AGRIPPA_DB) {
     if (
-      row.sephirahId.includes(q) ||
+      row.sephirahId.toLowerCase().includes(q) ||
       row.yetzirahNote.includes(q) ||
       row.agrippaPlanet.includes(q) ||
       row.agrippaNote.includes(q) ||
-      row.citation.includes(q)
+      row.citation.toLowerCase().includes(q)
     ) {
       hits.push({
         id: `kab-sef-${row.sephirahId}`,
@@ -2391,7 +2391,7 @@ export function searchUnifiedKnowledge(rawQuery: string, limit = 18): UnifiedSea
       row.name.includes(q) ||
       row.classicalLine.toLowerCase().includes(q) ||
       row.plainMeaning.includes(q) ||
-      row.citation.includes(q)
+      row.citation.toLowerCase().includes(q)
     ) {
       hits.push({
         id: `sy-sef-${row.number}`,
