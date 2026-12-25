@@ -200,7 +200,7 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `src/components/panels/astro/RetrogradeRadarCard.tsx` | 258 | — | 1 | `src/components/panels/NatalChartPanel.tsx` | `src/components/panels/NatalChartPanel.tsx` | — |
 | `src/components/panels/AuspiciousTimingPage.tsx` | 603 | — | 1 | `src/components/StudioAppClient.tsx` | `src/components/StudioAppClient.tsx` | — |
 | `src/components/panels/bazi/BaziBenchmarkDomainLedgerCard.tsx` | 168 | — | 1 | `src/components/panels/BaziPanel.tsx` | `src/components/panels/BaziPanel.tsx` | `scripts/tests/04-editorial-guards.mjs` |
-| `src/components/panels/bazi/BaziClassicalBooksCard.tsx` | 200 | — | 1 | `src/components/panels/BaziPanel.tsx` | `src/components/panels/BaziPanel.tsx` | — |
+| `src/components/panels/bazi/BaziClassicalBooksCard.tsx` | 206 | — | 1 | `src/components/panels/BaziPanel.tsx` | `src/components/panels/BaziPanel.tsx` | — |
 | `src/components/panels/bazi/BaziFiveSchoolAuditCard.tsx` | 309 | — | 1 | `src/components/panels/BaziPanel.tsx` | `src/components/panels/BaziPanel.tsx` | `scripts/tests/04-editorial-guards.mjs` |
 | `src/components/panels/bazi/baziHelpers.ts` | 156 | — | 4 | `src/components/panels/bazi/BaziLuckDrilldownCard.tsx`, `src/components/panels/bazi/BaziPillarMatrixSection.tsx`, `src/components/panels/bazi/BaziYongShenTreeCard.tsx`, `src/components/panels/BaziPanel.tsx` | `src/components/panels/bazi/BaziLuckDrilldownCard.tsx`, `src/components/panels/bazi/BaziPillarMatrixSection.tsx`, `src/components/panels/bazi/BaziYongShenTreeCard.tsx`, `src/components/panels/BaziPanel.tsx` | — |
 | `src/components/panels/bazi/BaziInteractionsCard.tsx` | 469 | — | 1 | `src/components/panels/BaziPanel.tsx` | `src/components/panels/BaziPanel.tsx` | — |

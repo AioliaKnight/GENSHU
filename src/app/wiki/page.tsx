@@ -41,6 +41,11 @@ export const metadata: Metadata = {
 
 export default function WikiPage() {
   const catalog = buildWikiEncyclopediaCatalog();
+  const totalArticleCount = WIKI_ARTICLE_GROUPS.reduce(
+    (sum, g) => sum + g.articles.length,
+    0
+  );
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -74,62 +79,63 @@ export default function WikiPage() {
     ],
   };
 
+  const articleDirectory = (
+    <section aria-label="百科文章目錄" className="pt-2">
+      <details className="surface-card rounded-lg border border-[var(--border-subtle)] p-4 sm:p-5 group">
+        <summary className="cursor-pointer list-none flex flex-wrap items-center justify-between gap-2 min-h-[40px]">
+          <div className="space-y-0.5">
+            <h2 className="font-serif-editorial flex items-center gap-2.5 text-lg sm:text-xl font-medium tracking-wide text-[var(--text-main)] before:h-4 before:w-[3px] before:rounded-full before:bg-[var(--accent-brand)] before:content-['']">
+              百科專頁完整索引目錄
+            </h2>
+            <p className="text-xs text-[var(--text-muted)]">
+              點此展開全站 {totalArticleCount} 篇獨立條目快速連結
+            </p>
+          </div>
+          <span className="text-[11.5px] font-mono px-2.5 py-0.5 rounded-full pill-gold font-medium">
+            {totalArticleCount} 篇獨立條目
+          </span>
+        </summary>
+
+        <div className="mt-4 pt-4 border-t border-[var(--border-subtle)] space-y-4">
+          {WIKI_ARTICLE_GROUPS.map((group) => (
+            <div
+              key={group.kind}
+              className="reading-well rounded-lg border border-[var(--border-subtle)] p-4 space-y-3"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="font-serif-editorial text-base font-medium tracking-wide text-[var(--text-main)]">
+                  {group.label}
+                </h3>
+                <span className="text-[11.5px] font-mono px-2 py-0.5 rounded-md surface-card border border-[var(--border-subtle)] text-[var(--text-muted)]">
+                  {group.articles.length} 篇
+                </span>
+              </div>
+              <ul className="flex flex-wrap gap-1.5 sm:gap-2">
+                {group.articles.map((article) => (
+                  <li key={article.slug}>
+                    <Link
+                      href={`/wiki/${article.slug}`}
+                      className="inline-flex min-h-[40px] items-center rounded-lg surface-card border border-[var(--border-subtle)] px-3 py-1 text-[13.5px] text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-brand)] hover:text-[var(--accent-brand)] touch-manipulation"
+                    >
+                      {article.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </details>
+    </section>
+  );
+
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <WikiEncyclopediaClient catalog={catalog} />
-      <section
-        aria-label="百科文章目錄"
-        className="relative bg-[var(--bg-page)] text-[var(--text-main)] px-4 pb-10 pt-2 sm:px-6 lg:px-10"
-      >
-        <div className="mx-auto w-full max-w-6xl surface-card rounded-xl border border-[var(--border-subtle)] p-5 sm:p-6 space-y-5">
-          <div className="space-y-1.5 border-b border-[var(--border-subtle)] pb-4">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="font-serif-editorial flex items-center gap-2.5 text-xl sm:text-2xl font-medium tracking-wide text-[var(--text-main)] before:h-5 before:w-[3px] before:rounded-full before:bg-[var(--accent-brand)] before:content-['']">
-                百科專頁索引目錄
-              </h2>
-              <span className="text-[11.5px] font-mono px-2.5 py-0.5 rounded-full pill-gold font-medium">
-                {WIKI_ARTICLE_GROUPS.reduce((sum, g) => sum + g.articles.length, 0)} 篇獨立條目
-              </span>
-            </div>
-            <p className="text-[14px] leading-[1.8] text-[var(--text-secondary)] max-w-3xl">
-              每一個格局、主星、宮位與星宿都有自己的一頁：定義、特徵、生活對照，以及不同流派並列的看法。挑一個你好奇的名字，慢慢讀。
-            </p>
-          </div>
-          <div className="space-y-4">
-            {WIKI_ARTICLE_GROUPS.map((group) => (
-              <div
-                key={group.kind}
-                className="reading-well rounded-xl border border-[var(--border-subtle)] p-4 space-y-3"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <h3 className="font-serif-editorial text-base font-medium tracking-wide text-[var(--text-main)]">
-                    {group.label}
-                  </h3>
-                  <span className="text-[11.5px] font-mono px-2 py-0.5 rounded-md surface-card border border-[var(--border-subtle)] text-[var(--text-muted)]">
-                    {group.articles.length} 篇
-                  </span>
-                </div>
-                <ul className="flex flex-wrap gap-1.5 sm:gap-2">
-                  {group.articles.map((article) => (
-                    <li key={article.slug}>
-                      <Link
-                        href={`/wiki/${article.slug}`}
-                        className="inline-flex min-h-[40px] items-center rounded-lg surface-card border border-[var(--border-subtle)] px-3 py-1 text-[13.5px] text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-brand)] hover:text-[var(--accent-brand)] touch-manipulation"
-                      >
-                        {article.name}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <WikiEncyclopediaClient catalog={catalog} indexSlot={articleDirectory} />
     </>
   );
 }
