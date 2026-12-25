@@ -425,3 +425,99 @@ export const HELLENISTIC_PROFECTIONS_12_DB: Record<number, HellenisticProfection
   11: { house: 11, agesExample: "22 / 34 / 46 / 58 歲", theme: "人脈圈層、社群變現與願景實現年", plain: "貴人來自同溫層社群、團隊與產業人脈，把個人能力放大成群體複利。" },
   12: { house: 12, agesExample: "23 / 35 / 47 / 59 歲", theme: "沉潛充電、斷捨離與幕後籌備年", plain: "十二年週期收尾沉澱期：減少無效社交、保護睡眠與心理能量，為明年第一宮大年蓄力。" },
 };
+
+/** 《黃帝宅經》《葬書》《青囊奧語》《撼龍經》空間與環境原典 */
+export interface FengShuiClassicalPassage {
+  ruleId: string;
+  title: string;
+  citation: string;
+  classicalQuote: string;
+  plainInterpretation: string;
+}
+
+export const FENGSHUI_CLASSICAL_CANON_DB: readonly FengShuiClassicalPassage[] = [
+  {
+    ruleId: "FSCL-01",
+    title: "宅為陰陽樞紐",
+    citation: "《黃帝宅經・卷上》",
+    classicalQuote: "夫宅者，乃是陰陽之樞紐，人倫之軌模。凡人所居，無不在宅。雖只大小不等，陰陽有殊，縱然客居一室之中，亦有善惡。",
+    plainInterpretation: "住所是日常陰陽與生活秩序的交會點。即使只是一室，採光、動線與乾濕都會影響居住品質。",
+  },
+  {
+    ruleId: "FSCL-02",
+    title: "二十四路分陰陽",
+    citation: "《黃帝宅經・卷上》",
+    classicalQuote: "二十四路者，隨宅大小，中院分四面作二十四路。十干、十二支、乾艮坤巽，共為二十四路是也。",
+    plainInterpretation: "把住宅四周分成二十四向，用來記錄門、灶、床與水路的位置。先有方位座標，再談調整。",
+  },
+  {
+    ruleId: "FSCL-03",
+    title: "福德方宜連接壯實",
+    citation: "《黃帝宅經・卷上》",
+    classicalQuote: "刑禍之方，縮復縮，猶恐災殃枉相逐；福德之方，拓復拓，子子孫孫受榮樂。",
+    plainInterpretation: "傳統把較需收斂的方位與較宜開展的方位分開處理。現代對應是：雜物與壓迫感重的角落宜清，常用活動區宜保持寬敞明亮。",
+  },
+  {
+    ruleId: "FSCL-04",
+    title: "宅有五虛五實",
+    citation: "《黃帝宅經・卷上》",
+    classicalQuote: "宅有五虛，令人貧耗；五實，令人富貴。宅大人少一虛，宅門大內小二虛，牆院不完三虛，井灶不處四虛，宅地多屋少庭院廣五虛。宅小人多一實，宅大門小二實，牆院完全三實。",
+    plainInterpretation: "空間與人口要相稱。屋大人少、門大內窄、牆院殘缺、廚衛失位、空地過多，都會讓居住效率下降。",
+  },
+  {
+    ruleId: "FSCL-05",
+    title: "葬者乘生氣",
+    citation: "《葬書・內篇》",
+    classicalQuote: "葬者，乘生氣也。五氣行乎地中，發而生乎萬物。",
+    plainInterpretation: "《葬書》把地中之氣看成萬物生長的條件。放到現代環境，就是選址要看土、水、風與日照是否能讓人安頓。",
+  },
+  {
+    ruleId: "FSCL-06",
+    title: "氣乘風則散，界水則止",
+    citation: "《葬書・內篇》",
+    classicalQuote: "氣乘風則散，界水則止。古人聚之使不散，行之使有止，故謂之風水。風水之法，得水為上，藏風次之。",
+    plainInterpretation: "風會把氣吹散，水能讓氣停住。選址與室內布局都先看風口與水路：該擋風的地方要有屏障，該流動的地方不要堵死。",
+  },
+  {
+    ruleId: "FSCL-07",
+    title: "勢來形止為全氣",
+    citation: "《葬書・內篇》",
+    classicalQuote: "千尺為勢，百尺為形。勢來形止，是謂全氣。全氣之地，當葬其止。",
+    plainInterpretation: "遠看地勢走向，近看局部形狀。環境要在「來」與「止」之間找到可安頓的點，住宅也一樣：外局要順，內部要能停得住。",
+  },
+  {
+    ruleId: "FSCL-08",
+    title: "山與水禍福相關",
+    citation: "《青囊奧語》",
+    classicalQuote: "山與水，須要明此理；水與山，禍福盡相關。明玄空，只在五行中。",
+    plainInterpretation: "山管靠山與建築，水管來去與排水。兩者要分開看，再合起來判斷這個空間能不能住人、能不能聚氣。",
+  },
+  {
+    ruleId: "FSCL-09",
+    title: "認龍先識行止",
+    citation: "《青囊奧語》",
+    classicalQuote: "第一義，要識龍身行與止。第二言，來脈明堂不可偏。第三法，傳送功曹不高壓。",
+    plainInterpretation: "先看地脈走到哪裡停，再看前方明堂是否端正，左右砂手是否壓迫。室內則對應主牆、前方開闊與兩側是否過逼。",
+  },
+  {
+    ruleId: "FSCL-10",
+    title: "山上龍神不下水",
+    citation: "《欽定古今圖書集成・博物彙編・藝術典・卷六百六十五・青囊奧旨》",
+    classicalQuote: "山上龍神不下水，水裡龍神不上山。",
+    plainInterpretation: "山的生旺與水的生旺分開計算。看建築朝向時，不要把排水方向與靠山方向混成同一套。",
+  },
+  {
+    ruleId: "FSCL-11",
+    title: "平地龍從高脈發",
+    citation: "《撼龍經》",
+    classicalQuote: "莫道高山方有龍，卻來平地失真蹤。平地龍從高脈發，高起星峰低落穴。高山既認星峰起，平地兩傍尋水勢。兩水夾處是真龍。",
+    plainInterpretation: "平地也有來脈，只是起伏較緩。看都市或平原基地時，改從水路夾護、微地形高低來判斷聚氣處。",
+  },
+  {
+    ruleId: "FSCL-12",
+    title: "水抱山來為可止",
+    citation: "《撼龍經》",
+    classicalQuote: "水抱應知山來抱，水不抱兮山不到。只愛山來抱身體，不愛水返去從他。",
+    plainInterpretation: "水能環抱，代表外側有情、內側可止。若水流反背、空間開敞無收，居住感與安全感都會下降。",
+  },
+];

@@ -14,9 +14,9 @@ export function LiuYaoYingQiCard({ result }: { result: LiuYaoResult }) {
   const [activeLayer, setActiveLayer] = useState<"yingqi" | "yilin" | "huangjince">("yingqi");
   const activeHjc = HUANGJINCE_6_DOMAINS_DB[hjcDomainIdx] || HUANGJINCE_6_DOMAINS_DB[0];
   const yilinImage = useMemo(() => {
-    const mainCode = parseInt(result.baseHexagram.binary || "1", 2) || 1;
-    const chgCode = result.changedHexagram?.binary ? parseInt(result.changedHexagram.binary, 2) : mainCode;
-    return lookupYilinTransitionImage(mainCode, chgCode);
+    const mainName = result.baseHexagram.name;
+    const chgName = result.changedHexagram?.name || mainName;
+    return lookupYilinTransitionImage(mainName, chgName);
   }, [result.baseHexagram.binary, result.changedHexagram?.binary]);
 
   return (

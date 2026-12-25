@@ -265,3 +265,63 @@ export const BIFA_FU_CORE_DB: readonly DaLiuRenClassicalPassage[] = [
   },
 ];
 
+/** 《大六壬指南・卷一・心印賦》與《六壬大全》補充條目。既有十二入手法與十二畢法長度不變。 */
+export const DALIUREN_ZHINAN_CORE_DB: readonly DaLiuRenClassicalPassage[] = [
+  {
+    ruleId: "DLZN-01",
+    title: "入式先明日辰",
+    citation: "《大六壬指南・卷一・心印賦》",
+    classicalQuote: "六壬如入，先明日辰。以月將加占時之上，視陰陽為四課之分。賊克為初用之始，相因作中末之身。",
+    plainInterpretation: "起課先定日干支，再以月將加占時布四課。有克則取初傳，中末依地盤遞進。",
+  },
+  {
+    ruleId: "DLZN-02",
+    title: "克多則比用涉害",
+    citation: "《大六壬指南・卷一・心印賦》",
+    classicalQuote: "克多比用、涉害。無克是以遙嗔。夫昴星當俯仰於酉上，若別責取干支之合神。伏反以刑沖為定，八專以逆順為真。",
+    plainInterpretation: "克多時先比用，再涉害。無克才走遙克、昴星、別責。伏吟返吟看刑沖，八專看干支是否同位。",
+  },
+  {
+    ruleId: "DLZN-03",
+    title: "天乙居中後六前五",
+    citation: "《大六壬指南・卷一・心印賦》",
+    classicalQuote: "天乙居中，後六前五。",
+    plainInterpretation: "貴人定位之後，前五後六排出十二天將。先找到貴人順逆，後面的將才有位置。",
+  },
+  {
+    ruleId: "DLZN-04",
+    title: "月將為日躔過宮",
+    citation: "《大六壬指南・卷一・心印賦注》",
+    classicalQuote: "月將即日宿太陽也。正月雨水後日躔娵訾之次入亥宮，乃登明將也。每以此值月之將而加來人所占之正時上，順布十二宮辰，即天盤也。",
+    plainInterpretation: "月將隨太陽過宮移動，名稱隨節氣更換。起課時把當月月將加在占時上，天盤才轉得起來。",
+  },
+  {
+    ruleId: "DLZN-05",
+    title: "四課分陰陽",
+    citation: "《大六壬指南・卷一・心印賦注》",
+    classicalQuote: "天干陽也，干上得者曰日。地支陰也，支上得者曰辰。干上陽神為第一課，干上陰神為第二課，支上陽神為第三課，支上陰神為第四課。",
+    plainInterpretation: "四課是日上兩層、辰上兩層。讀課先分清哪一層代表自己、哪一層代表所問之事。",
+  },
+  {
+    ruleId: "DLZN-06",
+    title: "重審元首以克為用",
+    citation: "《大六壬指南・卷一・心印賦注》",
+    classicalQuote: "若有一下克其上神者，雖有二三之上克下不論矣，名曰重審課；若四課中並無下克，唯一上神克下，取而用之名曰元首課。",
+    plainInterpretation: "下賊上為重審，只有上克下為元首。先找唯一或最先成立的克，初傳才站得住。",
+  },
+  {
+    ruleId: "DLZN-07",
+    title: "晝夜貴人起例",
+    citation: "《六壬大全・卷一・貴人》",
+    classicalQuote: "甲戊庚牛羊，乙己鼠猴鄉，丙丁豬雞位，壬癸兔蛇藏，六辛逢馬虎，此是貴人方。",
+    plainInterpretation: "天乙貴人依日干取兩位，再分晝夜。先定貴人，十二天將才排得下去。",
+  },
+  {
+    ruleId: "DLZN-08",
+    title: "三傳為事之始終",
+    citation: "《六壬大全・卷一・入手法》",
+    classicalQuote: "初傳之上名中次，中上加臨是末居。三傳既定天盤將，此是入式法第一。",
+    plainInterpretation: "初傳看起因，中傳看過程，末傳看收束。三傳定了，再配天將看人事色彩。",
+  },
+];
+
