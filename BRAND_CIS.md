@@ -12,7 +12,7 @@
 | :--- | :--- | :--- |
 | 品牌識別手冊（本檔） | 色彩、字體、版面、元件、動效、對比與自動守衛 | [`BRAND_CIS.md`](./BRAND_CIS.md) |
 | 品牌故事與定位 | 品牌起源、核心哲學與東西方融合視角 | [`docs/BRAND_STORY.md`](./docs/BRAND_STORY.md) |
-| 品牌語調與文案規範 | 雙軌語調（主編／白話）、禁用句型與零 Emoji 紀律 | [`docs/BRAND_VOICE_AND_TONE.md`](./docs/BRAND_VOICE_AND_TONE.md) |
+| 品牌語調與文案規範 | 三境語氣光譜、三層口號、禁用句型與零 Emoji 紀律 | [`docs/BRAND_VOICE_AND_TONE.md`](./docs/BRAND_VOICE_AND_TONE.md) |
 | 品牌資產索引 | 全站 710+ 件 VI、靈獸、Hero、塔羅與編採資產盤點 | [`docs/BRAND_ASSET_INDEX.md`](./docs/BRAND_ASSET_INDEX.md) |
 | VI 母檔規範與授權 | 196 件向量母檔命名、安全淨空、最小尺寸與 OFL 授權 | [`brand/README.md`](./brand/README.md) |
 | 三靈獸陪伴與儀式系統 | 玄小狐、樞小鶴、窯小猊角色設定與每日互動節奏 | [`docs/MASCOT_COMPANION_AND_RITUAL_SYSTEM.md`](./docs/MASCOT_COMPANION_AND_RITUAL_SYSTEM.md) |
@@ -133,7 +133,7 @@ GENSHU 守住四大支柱——**多派並列、實算透明、溫柔有界、�
   牌角不加乾／坤小印；無障礙以 aria-label 保留。顏色能說的事，不再用字重說。
 - 選單深淺節奏：深墨／深青瓷主角格＋宣紙格交錯，
   禁全米白等分卡。專論格破等分（主角跨欄）。
-- 圖示 lucide 線性 1.5px、currentColor；零 Emoji；禁彩色填充圖示。
+- 工具列與面板操作圖示維持 lucide 線性 1.5px、currentColor；零 Emoji；禁彩色填充圖示。二十館導覽與首頁專館入口改走 V3 青瓷幾何圖標 `src/components/brand/GenshuHallIcons.tsx`（見 §9.8），不得另刻一套路由圖標。
 - **版心與留白紀律（2026-12-24 定版）**：全站頂部導覽列統一 `max-w-6xl`（`PublicSiteMasthead`／`/home`／法律頁／登入頁切齊）；公開閱讀頁（`/wiki`、`/wiki/[slug]`、`/research`、`/pricing`、`/terms`、`ModuleGuideSection`）須以宋版 `antique-frame`／`surface-card`／`reading-well` 結構排版，禁止無樣式裸文牆與 `pb-24`／`py-16+`／`space-y-12+` 過度留白斷層。
 - **立繪與塔羅原生比例紀律（2026-12-24 定版）**：首頁與活盤立繪採桌機左圖右文分欄＋原生 `4:5` 全幅顯示（禁橫裁與居中窄柱縮圖）；塔羅牌面與實體牌實景陣型桌（`TarotSpreadFormationBoard`）全站統一 `aspect-[100/171]`（禁 `aspect-[2/3]` 裁切）。
 
@@ -143,13 +143,7 @@ GENSHU 守住四大支柱——**多派並列、實算透明、溫柔有界、�
 - **印章英文為主**：朱砂實底白字白文印，印面主體單行 `GENSHU` 字母入印，
   中文小字輔助或不出現；一頁一枚，置頁首或落款；禁紅框紅字描邊印、
   禁中文大字配英文小字的主從倒置。
-- **中文落款印**（Lee 2026-12-22 參考圖定案）：朱砂白文方印「玄樞之印」
-  四字傳統右起直讀（右上樞、右下印、左上玄、左下之），朱砂實底
-  （`#b23a24`）白文、印泥斑駁毛邊、印外朱砂點濺、微傾鈐印感
-  （`GenshuSeal` 元件，字形輪廓萃取自霞鶩文楷 TC 真排版字內嵌 SVG 路徑，
-  實際落款 56–72px 成立）。只作落款、每頁至多一枚、HERO 不用；
-  英文主標 GENSHU 不變，中文印不與主標競爭。單字小印同語彙：
-  朱砂實底白字，禁紅框紅字描邊、禁無框字加紅點冒充印章。
+- **中文落款印家族**（2026-12-25 說文小篆重製）：字形改採公有領域《說文解字》小篆向量、像素級光學置中。現行四款：2A 雙字方章漢白文 `seal-cinnabar.svg`（主印）、2B 雙字方章朱文細邊 `seal-cinnabar-zhuwen.svg`、2C 雙字長方直排腰章 `seal-cinnabar-vertical.svg`、古典四字「玄樞之印」`seal-cinnabar-four.svg`（右起直讀：右上樞、右下印、左上玄、左下之）。朱砂實底、印泥斑駁毛邊、微傾鈐印感；`GenshuSeal` 實際落款 56–72px。只作落款、每頁至多一枚、HERO 不用；英文主標 GENSHU 不變，中文印不與主標競爭。圓相印記 `mark-seal` 為雕石方廓＋內細方框＋微光圓環＋F6 圓相太極。單字小印同語彙：朱砂實底白字，禁紅框紅字描邊、禁無框字加紅點冒充印章。資產清單見 [`docs/BRAND_ASSET_INDEX.md`](./docs/BRAND_ASSET_INDEX.md)。
   字體甲乙並用：標題思源宋 600（宋體骨）、玄樞與節氣大字行楷加輕潑墨效，
   主張句與內文不加效保可讀。
 - **印卡整合單一入口**：頁面只留一顆「印卡」，點開選青瓷／宣紙／黑金
@@ -178,6 +172,7 @@ GENSHU 守住四大支柱——**多派並列、實算透明、溫柔有界、�
 ## 8. EI 編輯與語調識別
 
 - 短句定調、留白呼吸；結論先行，證據隨後，原典殿後。
+- 語氣依三境光譜切換（全文 [`docs/BRAND_VOICE_AND_TONE.md`](./docs/BRAND_VOICE_AND_TONE.md)）：境一解盤清透主編、境二品牌溫潤書房、境三靈獸機智書伴。四大支柱為多派並列、實算透明、溫柔有界、回到生活。三層口號：對外定位「不同流派並列，看懂自己的命盤」、記憶句「看完命盤，關掉頁面，好好生活」、精神題款「一陽一陰謂之道，去繁存真謂之樞」。
 - 零宿命恐嚇詞（`吉凶`→`能量狀態`）、零「不是……而是……」套版迴圈、
   零內部代碼／色票／版號外洩至消費者介面（守衛 Test #23／#25）。
 - 每個結論標明**視角來源**（見 §10 多元視角並列原則）。
@@ -234,6 +229,32 @@ GENSHU 守住四大支柱——**多派並列、實算透明、溫柔有界、�
 
 每個新動效交付時寫明：觸發、屬性、起訖值、時長或 spring 值、
 緩動、減動版。缺欄不進站。
+
+### 9.7 動態品牌識別（Motion VI）與儀式載入器
+
+玄樞全站動效遵守「快啟慢收、零彈跳過衝」原則，落地於 `src/app/globals.css` 與共用元件 `src/components/brand/GenshuMotion.tsx`：
+
+| 層級 | CSS Token / 元件 | 規格與用途 |
+| :--- | :--- | :--- |
+| 宋版收斂緩動 | `--ease-genshu-settle` | `cubic-bezier(0.22, 1, 0.36, 1)`；卡片、分頁、抽屜標準收斂曲線，禁止彈跳過衝 |
+| 儀式定樞緩動 | `--ease-genshu-ritual` | `cubic-bezier(0.16, 1, 0.30, 1)`；品牌開屏與硃砂落款印定案專用 |
+| 呼吸定念緩動 | `--ease-genshu-breath` | `cubic-bezier(0.45, 0.05, 0.55, 0.95)`；塔羅洗牌與易經起卦 3.8s 呼吸節奏 |
+| 品牌開屏動畫 | `GenshuLogoReveal` | 支援 `quick`（1.6s）與 `ritual`（2.2s）雙節奏：一筆成圓 → 太極定樞 → 字標現世 → 飾金收線 |
+| 主排盤載入器 | `GenshuChartLoader` | 外環飾金刻度 11s 順旋、內核太極 16s 逆轉，支援 `done` 定樞靜止態 |
+| 輕量與起卦載入 | `GenshuInlineSpinner` / `GenshuBreathLoader` | 16–48px 按鈕星軌微旋與 3.8s 宋版菱圓呼吸過場；全數內建 `prefers-reduced-motion` 無障礙靜止降級 |
+
+### 9.8 二十大專館青瓷高對比現代藝術幾何圖標系統（Iconography V3）
+
+全站 20 大模組與命理專館（含總覽、東西論證、人生專論、活盤實驗室）採統一 `24×24` 青瓷高對比現代藝術幾何圖標系統，主骨架 `1.85px–2.0px` 濃墨線搭配 22% 官窯青幾何色面與單點硃砂，封裝於共用元件 `src/components/brand/GenshuHallIcons.tsx`（支援 `surface="auto" | "yang" | "celadon" | "obsidian"` 與路由反查 `getHallIconByRoute()`）：
+
+| 語意圖層 | 造型與線寬規格 | 材質基底對映 | 設計作用 |
+| :--- | :--- | :--- | :--- |
+| Layer 1 · 幾何色面 | 無描邊偏移幾何塊面（圓、菱、切面碑、扇形、雙牌影） | `auto` 採 `color-mix(in srgb, var(--accent-brand) 22%, transparent)`；青瓷／玄墨改走對應基底洗色 | 建立當代版畫套印景深，不干擾 18px 縮圖辨識 |
+| Layer 2 · 青瓷／古金輔線 | `1.40px–1.55px` 圓頭收鋒（軌跡、刻度、虛線、折射脈） | `var(--accent-brand)` 與 `var(--accent-gold)` | 構成星象儀與建築製圖秩序，與粗墨線拉開視覺權重 |
+| Layer 3 · 主骨架墨線 | `1.85px–2.00px` 開角與不對稱主輪廓 | `var(--text-main)`（陽面宣紙／青瓷亮墨／陰面月白） | 維持 18px–22px 導覽列與行動裝置高對比、零糊邊 |
+| Layer 4 · 硃砂樞心點 | 康丁斯基單點配重 `r=1.6–1.8`（姓名五格採微型方印） | `var(--accent-cinnabar)` | 延續玄樞 F6 標誌單點硃砂基因，全套 20 館統一視覺收斂點 |
+
+完整收錄 20 館：`overview`（`/overview`）、`cross`（`/cross`）、`personal`（`/personal`）、`living-chart`（`/living-chart`）、`bazi`（`/bazi`）、`ziwei`（`/ziwei`）、`iching`（`/iching`）、`natal`（`/natal`）、`humandesign`（`/humandesign`）、`kabbalah`（`/kabbalah`）、`tarot`（`/tarot`）、`runes`（`/runes`）、`liuyao`（`/liuyao`）、`kline`（`/kline`）、`timing`（`/timing`）、`compat`（`/compat`）、`tools`（`/tools`）、`crystal`（`/crystal`）、`bindrune`（`/bindrune`）、`naming`（`/naming`）。
 
 ## 10. 多元視角並列原則（一致性紀律）
 
@@ -302,33 +323,6 @@ GENSHU 守住四大支柱——**多派並列、實算透明、溫柔有界、�
 | 瀏覽器與無障礙 | `npm run test:e2e`（Desktop／Mobile × 陽／陰） |
 
 `brand:check` 說明：401 件 VI 母檔與網站輸出全數 0 漂移並內建禁用舊金硬守衛（2026-12-24 已將產生器殘留之 `#D8C29D`／`#C8B08A`／`#C9A66B` 統一對齊為陽面 `#82602D`、陰面 `#DFC79A` 與銀灰 `#ABA397`）；子品牌底色依 §3 例外條款保留（限封面與 App 圖示）。
-
-
-### 9.2 動態品牌識別（Motion VI）與儀式載入器
-
-玄樞全站動效遵守「快啟慢收、零彈跳過衝」原則，落地於 `src/app/globals.css` 與共用元件 `src/components/brand/GenshuMotion.tsx`：
-
-| 層級 | CSS Token / 元件 | 規格與用途 |
-| :--- | :--- | :--- |
-| 宋版收斂緩動 | `--ease-genshu-settle` | `cubic-bezier(0.22, 1, 0.36, 1)`；卡片、分頁、抽屜標準收斂曲線，禁止彈跳過衝 |
-| 儀式定樞緩動 | `--ease-genshu-ritual` | `cubic-bezier(0.16, 1, 0.30, 1)`；品牌開屏與硃砂落款印定案專用 |
-| 呼吸定念緩動 | `--ease-genshu-breath` | `cubic-bezier(0.45, 0.05, 0.55, 0.95)`；塔羅洗牌與易經起卦 3.8s 呼吸節奏 |
-| 品牌開屏動畫 | `GenshuLogoReveal` | 支援 `quick`（1.6s）與 `ritual`（2.2s）雙節奏：一筆成圓 → 太極定樞 → 字標現世 → 飾金收線 |
-| 主排盤載入器 | `GenshuChartLoader` | 外環飾金刻度 11s 順旋、內核太極 16s 逆轉，支援 `done` 定樞靜止態 |
-| 輕量與起卦載入 | `GenshuInlineSpinner` / `GenshuBreathLoader` | 16–48px 按鈕星軌微旋與 3.8s 宋版菱圓呼吸過場；全數內建 `prefers-reduced-motion` 無障礙靜止降級 |
-
-### 9.3 二十大專館青瓷高對比現代藝術幾何圖標系統（Iconography V3）
-
-全站 20 大模組與命理專館（含總覽、東西論證、人生專論、活盤實驗室）採統一 `24×24` 青瓷高對比現代藝術幾何圖標系統，主骨架 `1.85px–2.0px` 濃墨線搭配 22% 官窯青幾何色面與單點硃砂，封裝於共用元件 `src/components/brand/GenshuHallIcons.tsx`（支援 `surface="auto" | "yang" | "celadon" | "obsidian"` 與路由反查 `getHallIconByRoute()`）：
-
-| 語意圖層 | 造型與線寬規格 | 材質基底對映 | 設計作用 |
-| :--- | :--- | :--- | :--- |
-| Layer 1 · 幾何色面 | 無描邊偏移幾何塊面（圓、菱、切面碑、扇形、雙牌影） | `auto` 採 `color-mix(in srgb, var(--accent-brand) 22%, transparent)`；青瓷／玄墨改走對應基底洗色 | 建立當代版畫套印景深，不干擾 18px 縮圖辨識 |
-| Layer 2 · 青瓷／古金輔線 | `1.40px–1.55px` 圓頭收鋒（軌跡、刻度、虛線、折射脈） | `var(--accent-brand)` 與 `var(--accent-gold)` | 構成星象儀與建築製圖秩序，與粗墨線拉開視覺權重 |
-| Layer 3 · 主骨架墨線 | `1.85px–2.00px` 開角與不對稱主輪廓 | `var(--text-main)`（陽面宣紙／青瓷亮墨／陰面月白） | 維持 18px–22px 導覽列與行動裝置高對比、零糊邊 |
-| Layer 4 · 硃砂樞心點 | 康丁斯基單點配重 `r=1.6–1.8`（姓名五格採微型方印） | `var(--accent-cinnabar)` | 延續玄樞 F6 標誌單點硃砂基因，全套 20 館統一視覺收斂點 |
-
-完整收錄 20 館：`overview`（`/overview`）、`cross`（`/cross`）、`personal`（`/personal`）、`living-chart`（`/living-chart`）、`bazi`（`/bazi`）、`ziwei`（`/ziwei`）、`iching`（`/iching`）、`natal`（`/natal`）、`humandesign`（`/humandesign`）、`kabbalah`（`/kabbalah`）、`tarot`（`/tarot`）、`runes`（`/runes`）、`liuyao`（`/liuyao`）、`kline`（`/kline`）、`timing`（`/timing`）、`compat`（`/compat`）、`tools`（`/tools`）、`crystal`（`/crystal`）、`bindrune`（`/bindrune`）、`naming`（`/naming`）。
 
 ## 變更紀錄
 

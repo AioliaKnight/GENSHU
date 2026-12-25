@@ -67,14 +67,15 @@ BirthInput (raw)
 - **Guard Tests**: Tests #2, #10, #11, #17, #26, #43, #44, #72, #81, #82.
 
 ### 2.3 紫微斗數（Zi Wei Dou Shu）
-- **Files**: `src/lib/engines/ziweiEngine.ts`, `src/lib/engines/ziweiHoroscopeEngine.ts`
+- **Files**: `src/lib/engines/ziweiEngine.ts`, `src/lib/engines/ziweiHoroscopeEngine.ts`, `src/lib/engines/ziweiStressHeatmapEngine.ts`
 - **Core Rules**:
   - Powered by `iztro` astrolabe core + 36 classical verses (`ziweiClassicsCanonDB.ts`) + 48 Northern-School Flying-Star SiHua canons (`ziweiSiHuaFeiXingDB.ts`) + 70 contextual domain-star readings + 24 dual-star combos (`ziweiSynthesisDB.ts`, `ziweiSixDomainsDB.ts`).
   - **Classical Small Limit (小限)**: Strictly follows 《紫微斗數全書》 SanHe opposite start (`寅午戌起辰、申子辰起戌、巳酉丑起未、亥卯未起丑`), stepping by nominal age (`虛歲`, male clockwise / female counter-clockwise). Never approximate with `(mingIdx + year) % 12`.
   - **Active conventions (disclosure only; do not silently change)**: Leap month uses `fixLeap: true`（十五日含以前作本月、十六日起作次月；《全書》並列為閏月整月作次月）。晚子時 23:00–23:59 進日作次日早子安星，與八字 Sect 1 子初換日對齊。壬干四化預設「壬梁紫左武」（左輔化科）；可選 `siHuaSchool=quanshu` 改用《全書》「壬梁紫府武」（天府化科），以盤後映射完成、不改 iztro 全域設定。詳見 `src/lib/conventions.ts`。
   - **Triple-Level SiHua Pressure & Alerts (v11.5)**: Detects all three cross-level double-Ji collisions (`本命忌 × 大限忌`, `大限忌 × 流年忌`, and `本命忌 × 流年忌` same-star resonance) alongside normalized 4-palace Flying-Star Self-Mutagen (`自化忌/自化祿`).
   - **12-Month Horoscope**: Combines palace domain context (`palaceAndTransitNarrativeDB.ts`), resident major stars, monthly SiHua activation (化祿/化忌), and flow stars (流祿/流羊/流陀/流馬).
-- **Guard Tests**: Tests #3, #11, #15, #71.
+  - **Multi-year Triple-Ji stress heatmap (`ziweiStressHeatmapEngine.ts`)**: Reuses `calculateZiWei` per target year (default span 5, clamp 1–10). Empty-palace borrowed-star energy is `0.70`, or `0.50` when the opposite palace holds any of 擎羊／陀羅／火星／鈴星／地空／地劫. Yearly overlap index starts at `0.5`; more specific 本命忌 × 大限忌 adds `0.7` before generic 雙忌／大限化忌 (`+1.0`) or 流年四化 (`+0.6`). If `pressureScore >= 75` and index `< 2.5`, add `0.5`. Tiers: `>= 2.5` high, `>= 1.5` watch, else calm. MCP `mingli_ziwei_stress_heatmap` defaults `startYear` to the Taipei civil year and returns `calculationReceipt`.
+- **Guard Tests**: Tests #3, #11, #15, #71; MCP heatmap/catalog assertions in `01.12`.
 
 ### 2.4 西洋占星・七政四餘・地理占星 ACG・吠陀占星
 - **Files**: `src/lib/engines/natalChartEngine.ts`, `src/lib/engines/astroDeepAnalysisEngine.ts`, `src/lib/engines/astroPatternsEngine.ts`, `src/lib/engines/qizhengAndAcgEngine.ts`, `src/lib/engines/monthlyTransitEngine.ts`, `src/lib/engines/vedicYogaAndCompatEngine.ts`
@@ -133,7 +134,7 @@ BirthInput (raw)
 ### 2.10 計算玄學與貝氏活盤 v2.0（Computational Metaphysics / NS-CM v5–v10）
 - **Files**: Categorized under `src/lib/engines/living-chart/` (`index.ts` barrel + 16 modules incl. `livingChartFacade.ts`, `computationalMetaphysicsEngine.ts`, `neuroSymbolicLabEngine.ts`, `metaphysicalLivingCoreEngine.ts`, `nsCmV8DecisionEngine.ts`, `nsCmV9FrontierEngine.ts`, `livingChartBackup.ts`; root paths preserved as 1-line compatibility shims).
 - **Core Math**: See [`COMPUTATIONAL_METAPHYSICS_ARCHITECTURE.md`](./COMPUTATIONAL_METAPHYSICS_ARCHITECTURE.md) & [`MODERN_METAPHYSICS_MATHEMATICAL_THEORY.md`](./MODERN_METAPHYSICS_MATHEMATICAL_THEORY.md) for full derivations (6D Prior → Conjugate Normal Posterior, Prior-Initialized IRT/CAT, Cosinor OLS, SCM DoWhy Refutation, Conformal ACI, Page-Hinkley CPD, UCB1 Bandit, PCMCI+, BSTS, DML CATE, Pareto MVaR, Kuramoto Phase Trigger, CRPS+KOH).
-- **Guard Tests**: All 13 suites in `scripts/tests/02-living-chart.mjs` (Tests #49–#61).
+- **Guard Tests**: Suite `02-living-chart.mjs` cases `02.1`–`02.5` (see [`docs/TESTING_AND_BENCHMARKS.md`](./TESTING_AND_BENCHMARKS.md)).
 
 ### 2.11 跨世紀黃金基準與百盤不變量自動進化網（Suite 05）
 - **File**: `scripts/tests/05-golden-and-fuzz.mjs` (`npm run test:engines -- golden`)

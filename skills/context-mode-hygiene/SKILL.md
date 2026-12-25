@@ -10,7 +10,7 @@ description: Context-window optimization and Think-in-Code engineering practices
 ## 1. Core Principles (Works With or Without MCP Plugin)
 1. **Think in Code, Not in Context**:
    - Never read 20+ files or multi-thousand-line DBs into chat context just to count, filter, or compare fields.
-   - Write a short Node (`>= 22`) or Python script to scan `src/lib/data/` (108 DBs), `src/lib/engines/` (99 files), or `src/features/tarot/` and print only the concise structured summary to stdout.
+   - Write a short Node (`>= 22`) or Python script to scan `src/lib/data/` (108 DBs), `src/lib/engines/` (live file count in L0 `docs/PROJECT_STATE.generated.md`), or `src/features/tarot/` and print only the concise structured summary to stdout.
 2. **16 KB Full-Read Cap**:
    - Never read entire files larger than ~16 KB (`CHANGELOG.md`, `src/lib/data/kangxiAnd81DB.ts`, `baziClassicalDeepDB.ts`, `kbManifest.generated.ts`, `academyQuizDB.ts`) into context.
    - Always use targeted line ranges (`StartLine`/`EndLine`), `grep`/`rg`, or a filter script.

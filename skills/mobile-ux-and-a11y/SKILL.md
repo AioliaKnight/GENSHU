@@ -38,6 +38,7 @@ Users on phones and tablets routinely miss features hidden off-screen to the rig
 
 - **iOS Safari Anti-Zoom Inputs**: Size all mobile `<input>`, `<select>`, and `<textarea>` elements at `text-base sm:text-[13px]` (16px on mobile) so focusing a search or birth-date field never triggers jarring Safari viewport zoom.
 - **Thumb-Friendly Hit Areas**: Interactive buttons, tabs, and filter pills must maintain touch targets **`>= 40px`（緊湊網格例外 `>= 38px`）** (`min-h-[40px]`, compact grids `min-h-[38px]`) with `touch-manipulation` and crisp `active:scale-[0.97]` tactile feedback.
+- **Hall icons on mobile**: bottom dock and drawer use `GenshuHallIcons` at 22px inside the 40px hit target; do not shrink the tap area to the glyph.
 - **Keyboard & Screen-Reader Parity**:
   - Use semantic `role="tablist"`, `role="tab"`, `aria-selected`, and `aria-current="page"`.
   - Every icon-only button requires a descriptive `aria-label` in Traditional Chinese.

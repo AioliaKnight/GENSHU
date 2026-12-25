@@ -54,12 +54,12 @@
 | [`docs/SCORE_THRESHOLDS.md`](./SCORE_THRESHOLDS.md) | `[LIVING]` | **L2 分數門檻登錄簿**：`scoreBands.ts` 與各引擎／元件硬編碼門檻（含檔名行號） |
 | [`docs/TAROT_APP_ARCHITECTURE.md`](./TAROT_APP_ARCHITECTURE.md) | `[LIVING]` | **L2 獨立塔羅 APP 架構**：`src/features/tarot/` 五層解耦、78 張無框牌面、配樂、學院與雙商店合規 |
 | [`docs/TAROT_PRINT_SPEC.md`](./TAROT_PRINT_SPEC.md) | `[STABLE]` | **L2 塔羅印刷規格**：成品尺寸、出血、安全邊界與印前母版管線 |
-| [`docs/ALGORITHM_SPEC_ATLAS.md`](./ALGORITHM_SPEC_ATLAS.md) | `[LIVING]` | **L2 確定性演算法圖譜**：端對端運算管線、東西十脈＋活盤公式與硬性數學／古法不變量 |
+| [`docs/ALGORITHM_SPEC_ATLAS.md`](./ALGORITHM_SPEC_ATLAS.md) | `[LIVING]` | **L2 確定性演算法圖譜**：端對端運算管線、東西十脈＋活盤公式、紫微多年熱力圖與硬性數學／古法不變量 |
 | [`docs/NARRATIVE_AND_CONFLICT_ARCHITECTURE.md`](./NARRATIVE_AND_CONFLICT_ARCHITECTURE.md) | `[LIVING]` | **L2 敘事整理與衝突仲裁規格**：確定性四幕敘事、派系衝突裁決與三層時間縱深模型 |
 | [`docs/MASCOT_COMPANION_AND_RITUAL_SYSTEM.md`](./MASCOT_COMPANION_AND_RITUAL_SYSTEM.md) | `[LIVING]` | **L2 書房三靈獸陪伴與打卡規格**：三靈獸角色聖經、零跨物種錯亂表與成就 Schema |
 | [`docs/CONTENT_AND_COPY_ARCHITECTURE.md`](./CONTENT_AND_COPY_ARCHITECTURE.md) | `[LIVING]` | **L2 內容與文案架構**：古典散文組裝、盤指紋多樣性、去重、語氣禁忌與編輯守衛 |
 | [`docs/SCORING_AND_CROSS_VERIFICATION.md`](./SCORING_AND_CROSS_VERIFICATION.md) | `[LIVING]` | **L2 評分與交叉驗證**：三引擎職責、十脈權重、極性與分數帶對齊 |
-| [`docs/API_AND_MCP_CONTRACT.md`](./API_AND_MCP_CONTRACT.md) | `[LIVING]` | **L2 API／MCP 契約**：18 路由、九工具、發現文件與錯誤／限流約定 |
+| [`docs/API_AND_MCP_CONTRACT.md`](./API_AND_MCP_CONTRACT.md) | `[LIVING]` | **L2 API／MCP 契約**：18 路由、十一工具、發現文件與錯誤／限流約定 |
 | [`docs/LEXICON_TAXONOMY_108.md`](./LEXICON_TAXONOMY_108.md) | `[LIVING]` | **L2 詞庫分類**：108 座依傳統分域、稽核指令與四庫加深規則 |
 | [`docs/FRONTEND_ROUTES_AND_PERSISTENCE.md`](./FRONTEND_ROUTES_AND_PERSISTENCE.md) | `[LIVING]` | **L2 前台路由與持久化**：三層 IA、20 專館、IndexedDB／localStorage／雲端邊界 |
 | [`docs/TESTING_AND_BENCHMARKS.md`](./TESTING_AND_BENCHMARKS.md) | `[LIVING]` | **L2 測試與基準**：五套 36 項、黃金案例、E2E 矩陣與閘門選擇 |

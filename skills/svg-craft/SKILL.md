@@ -29,4 +29,6 @@ metadata:
 
 - Preserve `preserveAspectRatio="xMidYMid meet"` and explicit `viewBox` dimensions.
 - Keep vector geometry utilities in `src/lib/utils/` (pure functions, zero React/DOM dependencies) and static symbol data in `src/lib/data/`.
-- Enforce Zero-Emoji Editorial Policy and dual-theme mineral pigment contrast (`var(--accent-gold)`, `var(--accent-cinnabar)`, `var(--text-main)`).
+- Enforce Zero-Emoji Editorial Policy and dual-theme mineral pigment contrast (`var(--accent-gold)`, `var(--accent-cinnabar)`, `var(--text-main)`). Ornament strokes use `var(--accent-gold-ornament)`, never as text fill.
+- Studio hall marks are the V3 set in `src/components/brand/GenshuHallIcons.tsx` (20 halls, `24×24`). Do not fork per-route icon copies.
+- Brand seal vectors: `mark-seal` plus Shuowen Xiaozhuan cinnabar family `seal-cinnabar.svg` (2A), `seal-cinnabar-zhuwen.svg` (2B), `seal-cinnabar-vertical.svg` (2C), `seal-cinnabar-four.svg`. Spec: `BRAND_CIS.md` §6; inventory: `docs/BRAND_ASSET_INDEX.md`.

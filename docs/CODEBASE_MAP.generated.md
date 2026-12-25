@@ -395,7 +395,7 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 
 | Module | Lines | Flags | Importers | Key callers | Related routes / panels | Tests |
 | :--- | ---: | :--- | ---: | :--- | :--- | :--- |
-| `scripts/audit-architecture-sync.mjs` | 407 | — | 0 | — | — | — |
+| `scripts/audit-architecture-sync.mjs` | 443 | — | 0 | — | — | — |
 | `scripts/audit-design-tokens.mjs` | 232 | — | 0 | — | — | — |
 | `scripts/audit-tarot-quiz.mjs` | 146 | — | 0 | — | — | — |
 | `scripts/benchmark-baziqa.mjs` | 202 | — | 0 | — | — | — |
@@ -405,10 +405,10 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `scripts/gen-codebase-map.mjs` | 309 | — | 0 | — | — | — |
 | `scripts/generate-brand-assets.mjs` | 856 | — | 0 | — | — | — |
 | `scripts/prepare-tarot-print.py` | 183 | — | 0 | — | — | — |
-| `scripts/rag-query.mjs` | 48 | — | 0 | — | — | — |
+| `scripts/rag-query.mjs` | 56 | — | 0 | — | — | — |
 | `scripts/release-bump.mjs` | 116 | — | 0 | — | — | — |
 | `scripts/smoke-e2e.mjs` | 491 | — | 0 | — | — | `scripts/tests/04-editorial-guards.mjs` |
-| `scripts/sync-docs.mjs` | 284 | — | 0 | — | — | — |
+| `scripts/sync-docs.mjs` | 291 | — | 0 | — | — | — |
 | `scripts/sync-knowledge-db.mjs` | 866 | — | 0 | — | — | — |
 | `scripts/test-engines.mjs` | 128 | — | 0 | — | — | — |
 | `scripts/tests/01-classic-engines.mjs` | 3609 | >1500L | 0 | — | — | — |

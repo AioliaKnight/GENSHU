@@ -41,7 +41,7 @@ All 20 canonical studio modules render through `src/app/[module]/page.tsx` and `
 | **02 · 論證層** | `compat` | `CompatibilityStudioPanel.tsx` | `compatibilityEngine.ts`, `vedicYogaAndCompatEngine.ts`, `humanDesignEngine.ts` | `compatibilityNarrativeDB.ts` |
 | **02 · 論證層** | `timing` | `AuspiciousTimingPage.tsx`, `timing/DailyAlmanacDeepCard.tsx` | `multiSystemEngine.ts`, `almanacDeepEngine.ts` | `daoistMetaphysicsDB.ts`, `palaceAndTransitNarrativeDB.ts` |
 | **03 · 東方五脈** | `bazi` | `BaziPanel.tsx` | `baziEngine.ts`, `baziClassicsAndRules.ts`, `baziShenShaEngine.ts`, `baziInteractionsEngine.ts`, `baziSiheEngine.ts`, `trueSolarTime.ts` | `baziClassicalDeepDB.ts`, `baziQiongtongDitiansuiDB.ts`, `sanmingRishi120DB.ts`, `baziShenShaCanonDB.ts`, `baziTwelveStagesDB.ts`, `wuxingDeepDB.ts` |
-| **03 · 東方五脈** | `ziwei` | `ZiWeiGrid.tsx`, `ziwei/*` | `ziweiEngine.ts`, `ziweiHoroscopeEngine.ts` | `ziweiStarsDB.ts`, `ziweiAdjectiveStarsDB.ts`, `ziweiTwelvePalacesDB.ts`, `ziweiSixDomainsDB.ts`, `ziweiClassicsCanonDB.ts`, `ziweiSiHuaFeiXingDB.ts`, `palaceAndTransitNarrativeDB.ts` |
+| **03 · 東方五脈** | `ziwei` | `ZiWeiGrid.tsx`, `ziwei/*` | `ziweiEngine.ts`, `ziweiHoroscopeEngine.ts`, `ziweiStressHeatmapEngine.ts` | `ziweiStarsDB.ts`, `ziweiAdjectiveStarsDB.ts`, `ziweiTwelvePalacesDB.ts`, `ziweiSixDomainsDB.ts`, `ziweiClassicsCanonDB.ts`, `ziweiSiHuaFeiXingDB.ts`, `palaceAndTransitNarrativeDB.ts` |
 | **03 · 東方五脈** | `iching` | `IchingBaguaStudioPage.tsx`, `iching/*` (`BaguaCompassSvg`, `IchingBaguaCompassTab`, `IchingHexagramQueryBar`, `IchingHexagramMatrix`, `IchingHexagramDossier`) | `ichingStructureEngine.ts`, `meihuaEngine.ts`, `meihuaTiYongEngine.ts`, `heluoLishuEngine.ts` | `iching64Hexagrams.ts`, `iching384YaoCiDB.ts`, `ichingTenWingsDB.ts`, `ichingClassicsCanonDB.ts`, `heluoLishuCanonDB.ts` |
 | **03 · 東方五脈** | `liuyao` | `LiuYaoPanel.tsx` | `liuyaoEngine.ts` | `iching64Hexagrams.ts`, `iching384YaoCiDB.ts`, `ichingTransformDB.ts` |
 | **03 · 東方五脈** | `tools` | `CrossAndToolsPanel.tsx`, `QimenStudioPanel.tsx`, `FengShuiLuopan.tsx` | `qimenLiveEngine.ts`, `fengShuiAndCyclesEngine.ts`, `xuankongAndBazhaiEngine.ts`, `yangzhaiGuaEngine.ts` | `qimen81PatternsDB.ts`, `qimenCanonDeepDB.ts`, `daliurenCanonDB.ts`, `fengShuiXuanKongDB.ts`, `fengShuiAndCyclesDB.ts` |
@@ -63,7 +63,7 @@ The architecture contract and route table live in [`ARCHITECTURE.md`](../ARCHITE
 Playbook notes:
 - All endpoints stay stateless, zero-LLM, and validated via `src/lib/apiGuard.ts`.
 - `/api/analyze` runs `runUnifiedAnalysis(input)`.
-- `/api/mcp` is the MCP JSON-RPC 2.0 fact layer; schema breaks are Ask-First.
+- `/api/mcp` is the MCP JSON-RPC 2.0 fact layer with **11 tools** (`src/lib/mcp/manifest.ts`); schema breaks are Ask-First. Contract table: [`docs/API_AND_MCP_CONTRACT.md`](./API_AND_MCP_CONTRACT.md).
 - Calendar "today" uses `src/lib/utils/taipeiTime.ts`.
 
 ---

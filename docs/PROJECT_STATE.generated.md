@@ -12,7 +12,8 @@
 | **Audited Classical & Narrative DBs** | **108 modules** (`3512.9 KB` / `54,369 lines`) | `src/lib/data/kbManifest.generated.ts` |
 | **Deterministic Engine Modules** | **102 files** | `src/lib/engines/**/*.ts` |
 | **Serverless API Endpoints** | **18 routes** (+ `/auth/callback`) | `src/app/api/**/route.ts` |
-| **Canonical Studio Modules** | **20 modules** | `src/lib/seoRoutes.ts` (`STUDIO_ROUTES`) |
+| **MCP JSON-RPC Tools** | **11 tools** | `src/lib/mcp/manifest.ts` (`MCP_TOOLS_MANIFEST`) |
+| **Canonical Studio Modules** | **20 modules** · **20 hall icons** | `src/lib/seoRoutes.ts` (`STUDIO_ROUTES`) · `src/components/brand/GenshuHallIcons.tsx` |
 | **Standalone Child Apps** | **1 PWA** (`/tarot-app`) | `src/lib/seoRoutes.ts` (`STANDALONE_CHILD_APPS`) |
 | **Static Tarot Card SEO Pages** | **78 pages** (`/tarot-app/cards/[cardId]`) | `src/app/tarot-app/cards/[cardId]/page.tsx` |
 | **Static Wiki Article Pages** | **137 pages** (`/wiki/[slug]`: patterns 83 + stars 14 + palaces 12 + mansions 28) | `src/lib/wikiArticles.ts` |
@@ -75,6 +76,6 @@
 
 - **L0 · Auto-Generated Live Snapshots (Never Hand-Edit)**: `docs/PROJECT_STATE.generated.md`, `src/lib/data/kbManifest.generated.ts`
 - **L1 · AI Entry Contracts & Guardrails**: `AGENTS.md`, `GEMINI.md`, `.cursor/rules/genshu-core.mdc`, `.agent/rules/genshu-core.md`, `.agent/CATALOG.md`, `docs/AGENT_ROUTING.md`, `CONTRIBUTING.md`, `docs/README.md`
-- **L2 · System & Module Architecture**: `ARCHITECTURE.md`, `docs/AI_DEVELOPER_GUIDE.md`, `docs/TAROT_APP_ARCHITECTURE.md`, `docs/ALGORITHM_SPEC_ATLAS.md`, `docs/NARRATIVE_AND_CONFLICT_ARCHITECTURE.md`, `docs/MASCOT_COMPANION_AND_RITUAL_SYSTEM.md`, `docs/CONTENT_AND_COPY_ARCHITECTURE.md`, `docs/SCORING_AND_CROSS_VERIFICATION.md`, `docs/API_AND_MCP_CONTRACT.md`, `docs/LEXICON_TAXONOMY_108.md`, `docs/FRONTEND_ROUTES_AND_PERSISTENCE.md`, `docs/TESTING_AND_BENCHMARKS.md`
+- **L2 · System & Module Architecture**: `ARCHITECTURE.md`, `docs/AI_DEVELOPER_GUIDE.md`, `docs/TAROT_APP_ARCHITECTURE.md`, `docs/ALGORITHM_SPEC_ATLAS.md`, `docs/NARRATIVE_AND_CONFLICT_ARCHITECTURE.md`, `docs/MASCOT_COMPANION_AND_RITUAL_SYSTEM.md`, `docs/CONTENT_AND_COPY_ARCHITECTURE.md`, `docs/SCORING_AND_CROSS_VERIFICATION.md`, `docs/API_AND_MCP_CONTRACT.md`, `docs/LEXICON_TAXONOMY_108.md`, `docs/FRONTEND_ROUTES_AND_PERSISTENCE.md`, `docs/TESTING_AND_BENCHMARKS.md`, `docs/SCORE_THRESHOLDS.md`
 - **L3 · Computational & Mathematical Research (Stable)**: `docs/LIVING_CHART_THEORY_AND_ARCHITECTURE.md`, `docs/COMPUTATIONAL_METAPHYSICS_ARCHITECTURE.md`, `docs/MODERN_METAPHYSICS_MATHEMATICAL_THEORY.md`
 - **L4 · Brand, Compliance & Commercialization**: `BRAND_CIS.md`, `docs/BRAND_VOICE_AND_TONE.md`, `docs/APP_STORE_COMPLIANCE.md`, `docs/BUSINESS_BLUEPRINT.md`, `docs/PITCH_DECK_SCRIPT.md`, `docs/PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md`, `README.md`

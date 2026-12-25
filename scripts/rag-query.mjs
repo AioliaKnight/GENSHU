@@ -22,9 +22,17 @@ walk("docs", (f) => f.endsWith(".md") && !f.includes("/archive/"));
 walk(".agent", (f) => f.endsWith(".md"));
 walk("skills", (f) => f.endsWith("SKILL.md"));
 walk("src", (f) => f.endsWith("/AGENTS.md") || f.endsWith("AGENTS.md"));
+walk(".cursor/rules", (f) => f.endsWith(".mdc") || f.endsWith(".md"));
 // tokenize: latin words + CJK bigrams
 const tokens = (s) => { const t = [];
-  for (const m of s.toLowerCase().matchAll(/[a-z0-9_.-]{2,}/g)) t.push(m[0]);
+  for (const m of s.toLowerCase().matchAll(/[a-z0-9_.-]{2,}/g)) {
+    const raw = m[0].replace(/^[._-]+|[._-]+$/g, "");
+    if (raw.length < 2) continue;
+    t.push(raw);
+    const stem = raw.replace(/\.(?:tsx?|mjs|mdc?|json|css)$/i, "");
+    if (stem !== raw && stem.length >= 2) t.push(stem);
+    if (raw.includes("-")) for (const part of raw.split("-")) if (part.length >= 2) t.push(part);
+  }
   const cjk = s.replace(/[^一-鿿]/g, "");
   for (let i = 0; i + 1 < cjk.length; i++) t.push(cjk.slice(i, i + 2));
   return t; };

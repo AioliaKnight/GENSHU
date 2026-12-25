@@ -59,7 +59,7 @@ src/lib/data/  ──(純資料，零反向依賴)──▶  src/lib/utils/  ─
 - `src/app/api/*` 只呼叫 engines / utils / mcp / data，不得匯入 UI 元件。
 - 活盤實作位於 `src/lib/engines/living-chart/`；根目錄相容 re-export shim 清單見程式地圖，禁止改 shim。
 
-巢狀契約：[`src/lib/data/AGENTS.md`](./src/lib/data/AGENTS.md)、[`src/lib/engines/AGENTS.md`](./src/lib/engines/AGENTS.md)、[`src/components/AGENTS.md`](./src/components/AGENTS.md)、[`src/app/api/AGENTS.md`](./src/app/api/AGENTS.md)、[`src/features/tarot/AGENTS.md`](./src/features/tarot/AGENTS.md)。
+巢狀契約：[`src/lib/data/AGENTS.md`](./src/lib/data/AGENTS.md)、[`src/lib/utils/AGENTS.md`](./src/lib/utils/AGENTS.md)、[`src/lib/engines/AGENTS.md`](./src/lib/engines/AGENTS.md)、[`src/lib/renderers/AGENTS.md`](./src/lib/renderers/AGENTS.md)、[`src/components/AGENTS.md`](./src/components/AGENTS.md)、[`src/app/api/AGENTS.md`](./src/app/api/AGENTS.md)、[`src/features/tarot/AGENTS.md`](./src/features/tarot/AGENTS.md)。
 
 ---
 
@@ -125,7 +125,7 @@ src/lib/data/  ──(純資料，零反向依賴)──▶  src/lib/utils/  ─
 | `/api/auth/*` · `/auth/callback` | `GET/POST` | 選用登入與 Supabase PKCE 回呼 |
 | `/api/account/delete` · `/api/supabase/health` · `/api/cloud/backup` · `/api/push/subscribe` | 多方法 | 帳號刪除、雲端健康、備份與推播訂閱 |
 
-`/api/mcp` 工具名稱與既有輸出欄位維持向後相容；破壞性 schema 變更屬 Ask-First。
+`/api/mcp` 現行 **11** 個工具（清單以 `src/lib/mcp/manifest.ts` 與 [`docs/API_AND_MCP_CONTRACT.md`](./docs/API_AND_MCP_CONTRACT.md) 為準）。工具名稱與既有輸出欄位維持向後相容；破壞性 schema 變更屬 Ask-First。
 
 ---
 

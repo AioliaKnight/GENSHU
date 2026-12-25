@@ -53,14 +53,14 @@ When upgrading or fixing ANY metaphysics algorithm:
    - Update domain types in `src/lib/types/<domain>.ts` (automatically exposed via `src/lib/types.ts`).
 4. **Cross-Check Classical & Localization Invariants**:
    - BaZi: `WuXing` sums to exact `100` (`normalizePctTo100`), `xiYong ∩ jiShen === ∅`, `zodiac` from LiChun `yearZhi`.
-   - ZiWei: Small Limit uses 《紫微斗數全書》 SanHe opposite start by nominal age.
+   - ZiWei: Small Limit uses 《紫微斗數全書》 SanHe opposite start by nominal age. Multi-year Triple-Ji heatmap (`ziweiStressHeatmapEngine.ts`) keeps borrowed-star decay `0.70` / `0.50` and overlap tiers `2.5` / `1.5`.
    - Tarot: 78 cards, 4-tier lineage, `>= 85%` main / `<= 15%` hidden / `<= 1` clarifier.
    - Runes: Strictly 24 Elder Futhark (15 reversible / 9 symmetrical), no blank rune.
    - Nameology: Separate 5-Grid stroke WuXing from semantic character WuXing.
    - Zero hardcoded dates (`new Date()` dynamically where live date is needed).
 5. **Run Mandatory Verification Before Claiming Done**:
    ```bash
-   npm run verify   # kb:audit + all 4 engine/guard suites + tsc --noEmit
+   npm run verify   # kb:audit + tarot:audit + sync:audit + design:audit + 5 engine/guard suites + tsc --noEmit
    npm run build    # Full Next.js 16 Turbopack production build
    ```
    *(If API response fields or UI consumption changed, also run `npm run test:e2e`.)*
