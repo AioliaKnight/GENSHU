@@ -85,7 +85,8 @@ export function computeDailyAlmanacDeep(
 
   const xiu28 = toTraditionalDaoistText(`${lunar.getXiu()}${lunar.getZheng()}${lunar.getAnimal()}`);
   const xiuLuck = toTraditionalDaoistText(lunar.getXiuLuck());
-  const mansionRow = TWENTY_EIGHT_MANSIONS_DB[lunar.getXiu()] || TWENTY_EIGHT_MANSIONS_DB["角"];
+  const mansionRow =
+    TWENTY_EIGHT_MANSIONS_DB[toTraditionalDaoistText(lunar.getXiu())] || TWENTY_EIGHT_MANSIONS_DB["角"];
   const caiShenDir = toTraditionalDaoistText(lunar.getDayPositionCaiDesc());
   const xiShenDir = toTraditionalDaoistText(lunar.getDayPositionXiDesc());
 
