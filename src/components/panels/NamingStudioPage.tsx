@@ -17,6 +17,7 @@ import {
   ZODIAC_RADICAL_RULES,
 } from "@/lib/data/nameologyDeepDB";
 import { SongFolioHero } from "@/components/common/EditorialPrimitives";
+import { ClassicalProseBlock } from "@/components/common/ClassicalProseBlock";
 import { NamePhoneticsAndRecCard } from "@/components/panels/naming/NamePhoneticsAndRecCard";
 import { NameDiceRollerCard } from "@/components/panels/naming/NameDiceRollerCard";
 import { CompanyNamingWorkspace } from "@/components/panels/naming/CompanyNamingWorkspace";
@@ -805,6 +806,16 @@ export function NamingStudioPage({
                   ? `（畫數尾數屬${c.strokeElement}）`
                   : ""}
               </div>
+              {c.radicalEtymology && (
+                <ClassicalProseBlock
+                  canon={c.radicalEtymology.shuowenGloss}
+                  citation={c.radicalEtymology.citationShuowen}
+                  bridge={`${c.radicalEtymology.kangxiGloss} ${c.radicalEtymology.namingHint}`}
+                  action={c.radicalEtymology.namingHint}
+                  collapsibleCanon
+                  canonDrawerTitle={`${c.radicalEtymology.radical}部字源`}
+                />
+              )}
             </div>
           ))}
         </div>

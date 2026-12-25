@@ -222,3 +222,9 @@ export const SEPHIROTH_YETZIRAH_AGRIPPA_DB: readonly SephirahClassicalCorrespond
   { sephirahId: "yesod", yetzirahNote: "基礎之質點承接上方，轉入日常習慣與夢境。", agrippaPlanet: "月亮", agrippaNote: "阿格里帕以月亮配潮汐、節律與身體節奏，先穩睡眠再談遠圖。", citation: "依據：Agrippa《Three Books of Occult Philosophy》Book I, ch. 24（1651）" },
   { sephirahId: "malkuth", yetzirahNote: "王國是十質點的落地處，火焰的終點仍回到起點。", agrippaPlanet: "元素界", agrippaNote: "阿格里帕論月下世界皆分屬行星，最終仍要交出可觸摸的成果。", citation: "依據：Agrippa《Three Books of Occult Philosophy》Book I, ch. 30（1651）" },
 ];
+
+export function lookupSephirothYetzirahAgrippa(
+  sephirahId: string,
+): SephirahClassicalCorrespondence | undefined {
+  return SEPHIROTH_YETZIRAH_AGRIPPA_DB.find((row) => row.sephirahId === sephirahId);
+}

@@ -13,6 +13,7 @@ import { matchValensBonattiCanons } from "@/lib/data/astroValensBonattiCanonDB";
 import { findAstroModernPsychInsights } from "@/lib/data/astroModernPsychTransitDB";
 import { findModernFengShuiTakashimaVedicInsights } from "@/lib/data/fengShuiShenTakashimaVedicModernDB";
 import { computeJaiminiCharaKarakas } from "@/lib/data/vedicJaiminiKarakasDB";
+import { ClassicalProseBlock } from "@/components/common/ClassicalProseBlock";
 
 type AstroClassicLens = "western_profection" | "dorotheus_lilly" | "vedic_jaimini";
 
@@ -401,6 +402,19 @@ export function AstroPatternsAndProfectionCard({
                   <div className="text-[11.5px] text-[var(--text-muted)] truncate">{k.role.nameZh.split("（")[0]}</div>
                 </div>
               ))}
+            </div>
+            <div className="space-y-2">
+              {jaiminiAudit.karakas.map((k) =>
+                k.planetReading ? (
+                  <ClassicalProseBlock
+                    key={`jkr-${k.role.code}`}
+                    canon={`${k.role.code} × ${k.planetZh}`}
+                    citation={k.planetReading.citation}
+                    bridge={k.planetReading.reading}
+                    collapsibleCanon
+                  />
+                ) : null,
+              )}
             </div>
           </div>
         </div>

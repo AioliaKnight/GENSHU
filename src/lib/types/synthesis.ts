@@ -479,6 +479,13 @@ export interface CompatibilityLensProfile {
   roleTag: string;
   headline: string;
   narrative: string;
+  classicalProse?: {
+    canon?: string;
+    citation?: string;
+    bridge?: string;
+    action?: string;
+    fallbackText?: string;
+  };
   roleSplit: {
     aRole: string;
     bRole: string;

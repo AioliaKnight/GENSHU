@@ -410,6 +410,12 @@ export const BINDRUNE_RUNE_POEM_24: BindruneRunePoemCanon[] = ELDER_FUTHARK_24.m
   bindruneCounsel: `合符時先讀${r.nameZh}的古詩意象，再決定它在主幹上承擔啟動、守護或收成。依據：${r.runePoemSource ?? "中世紀盧恩詩"}`,
 }));
 
+const BINDRUNE_POEM_MAP = new Map(BINDRUNE_RUNE_POEM_24.map((row) => [row.id, row]));
+
+export function lookupBindruneRunePoem(runeId: string): BindruneRunePoemCanon | undefined {
+  return BINDRUNE_POEM_MAP.get(runeId);
+}
+
 /** Ranked auspicious blessing runes for each Chinese Five Element */
 export const WUXING_BLESSING_RUNES: Record<ElementName, string[]> = {
   木: ["berkano", "algiz", "eihwaz", "ingwaz"],

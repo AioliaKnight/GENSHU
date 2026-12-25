@@ -14,8 +14,10 @@ import {
   getTarotPracticeGuide,
   getTarotVisualSymbolism,
   getTarotYesNoTiming,
+  lookupTarotCourtPipRelation,
   type TarotCardDef,
 } from "@/features/tarot/core";
+import { ClassicalProseBlock } from "@/components/common/ClassicalProseBlock";
 import { SITE_BRAND, SITE_URL, buildTarotCardJsonLd, langAlternates } from "@/lib/seoRoutes";
 
 export const dynamic = "force-static";
@@ -116,6 +118,7 @@ export default async function TarotCardEncyclopediaPage({
   if (!card) notFound();
 
   const yesNo = getTarotYesNoTiming(card.id);
+  const courtPip = lookupTarotCourtPipRelation(card.id);
   const practice = getTarotPracticeGuide(card.id);
   const decan = getDecanByCardId(card.id);
   const esoteric = getTarotEsotericMeta(card.id, card.suit, card.number, card.element);
@@ -266,7 +269,22 @@ export default async function TarotCardEncyclopediaPage({
                     <strong className="text-[var(--accent-cinnabar)]">盲點提醒：</strong>
                     {yesNo.shadowPitfall}
                   </p>
+                  <ClassicalProseBlock
+                    canon={yesNo.waiteMotif}
+                    citation="《塔羅圖鑰》（1911）"
+                    bridge={yesNo.timingNuance}
+                    action={yesNo.uprightCounsel}
+                    collapsibleCanon
+                  />
                 </div>
+              )}
+              {courtPip && (
+                <ClassicalProseBlock
+                  canon={courtPip.relationGuidance}
+                  citation={courtPip.citation}
+                  bridge={yesNo?.reversedCounsel}
+                  action={courtPip.relationGuidance}
+                />
               )}
             </div>
           </div>
@@ -309,6 +327,11 @@ export default async function TarotCardEncyclopediaPage({
               <p className="text-[14.5px] leading-[1.85] text-[var(--text-secondary)]">
                 {card.reversedMeaning}
               </p>
+              {yesNo?.reversedCounsel && (
+                <p className="text-[13px] leading-[1.8] text-[var(--text-secondary)]">
+                  {yesNo.reversedCounsel}
+                </p>
+              )}
             </div>
           </section>
 

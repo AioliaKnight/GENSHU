@@ -1,4 +1,5 @@
-import { MAJOR_ARCANA, TAROT_78_DECK, type TarotCardDef, type TarotElement } from "../data/tarot78DB";
+import { MAJOR_ARCANA, TAROT_78_DECK, lookupTarotCourtPipRelation, type TarotCardDef, type TarotElement } from "../data/tarot78DB";
+import { getTarotYesNoTiming } from "../data/tarotYesNoTimingDB";
 import { getTarotEsotericMeta } from "../data/tarotDeepSystemsDB";
 import {
   analyzePictorialInteractions,
@@ -1389,6 +1390,18 @@ export function drawTarotSpread(input: DrawTarotInput): TarotSpreadResult {
   }
 
   const cards = drawnPairs.map((x) => x.card);
+  cards.forEach((c) => {
+    const yn = getTarotYesNoTiming(c.cardId);
+    const rel = lookupTarotCourtPipRelation(c.cardId);
+    c.detailView = {
+      waiteMotif: yn?.waiteMotif,
+      timingNuance: yn?.timingNuance,
+      uprightCounsel: yn?.uprightCounsel,
+      reversedCounsel: yn?.reversedCounsel,
+      relationGuidance: rel?.relationGuidance,
+      citation: rel?.citation || (yn?.waiteMotif.includes("依據：") ? yn.waiteMotif.slice(yn.waiteMotif.indexOf("依據：")) : "依據：《塔羅圖鑰》（1911）"),
+    };
+  });
   const positionReadings = buildSpreadPositionReadings(spread.id, cards, seed);
   cards.forEach((c, idx) => {
     c.positionReading = positionReadings[idx];

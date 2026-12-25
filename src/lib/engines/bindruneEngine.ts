@@ -26,6 +26,7 @@ import {
   RUNE_BY_ID,
   WUXING_BLESSING_RUNES,
   WUXING_THEME_COLORS,
+  lookupBindruneRunePoem,
   type BindruneLayout,
   type BindrunePreset,
   type BindruneRuneMeta,
@@ -182,10 +183,24 @@ export function evaluateCustomBindrune(runeIds: string[]): {
   elements: ElementName[];
   cautions: string[];
   blessingLines: Array<{ rune: RuneDefinition; meta: BindruneRuneMeta }>;
+  poemViews: Array<{
+    id: string;
+    nameZh: string;
+    runePoem: string;
+    runePoemSource: string;
+    bindruneCounsel: string;
+  }>;
 } {
   const elementsSet = new Set<ElementName>();
   const cautions: string[] = [];
   const blessingLines: Array<{ rune: RuneDefinition; meta: BindruneRuneMeta }> = [];
+  const poemViews: Array<{
+    id: string;
+    nameZh: string;
+    runePoem: string;
+    runePoemSource: string;
+    bindruneCounsel: string;
+  }> = [];
 
   for (const id of runeIds) {
     const rune = RUNE_BY_ID[id];
@@ -194,12 +209,23 @@ export function evaluateCustomBindrune(runeIds: string[]): {
     elementsSet.add(meta.wuxing);
     if (meta.cautionNote) cautions.push(meta.cautionNote);
     blessingLines.push({ rune, meta });
+    const poem = lookupBindruneRunePoem(id);
+    if (poem) {
+      poemViews.push({
+        id: poem.id,
+        nameZh: poem.nameZh,
+        runePoem: poem.runePoem,
+        runePoemSource: poem.runePoemSource,
+        bindruneCounsel: poem.bindruneCounsel,
+      });
+    }
   }
 
   return {
     elements: Array.from(elementsSet),
     cautions,
     blessingLines,
+    poemViews,
   };
 }
 

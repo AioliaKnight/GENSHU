@@ -16,6 +16,7 @@ import {
   VEDIC_NAKSHATRAS_27_DB,
 } from "../data/fengShuiAndCyclesDB";
 import { computeVedicPanchangAndD9 } from "../data/vedicPanchangDB";
+import { getMahadashaAntardashaGuidance, VIMSHOTTARI_9_DASHAS_DB } from "../data/vedicDasha9DB";
 import { buildFengShuiPalaceAction } from "../data/actionAndNarrativePlaybookDB";
 import { ZODIAC_SIGNS } from "../utils/astroCore";
 import { computeProfectionBirthdayOffset, resolveHellenisticProfectionCore } from "./classicalConstants";
@@ -535,6 +536,13 @@ function computeVimshottariDasha(
     antardashaPeriod: `${fmtYr(Math.max(0, antarStart))}–${fmtYr(antarEnd)}`,
     antardashaTheme: antar.theme,
     combinedAdvice: `${targetYear} 年正處「${maha.ruler}大運 × ${antar.ruler}次運」：大背景聚焦「${maha.theme}」，今年具體引爆點則落在「${antar.theme}」，順著這兩股星曜節奏排兵布陣最省力。`,
+    antarGuidance: (() => {
+      const mahaCanon = VIMSHOTTARI_9_DASHAS_DB.find((d) => maha.ruler.includes(d.sanskrit) || maha.ruler.includes(d.nameZh.slice(0, 2)) || d.nameZh.includes(maha.ruler) || d.sanskrit === maha.ruler);
+      const antarCanon = VIMSHOTTARI_9_DASHAS_DB.find((d) => antar.ruler.includes(d.sanskrit) || antar.ruler.includes(d.nameZh.slice(0, 2)) || d.nameZh.includes(antar.ruler) || d.sanskrit === antar.ruler);
+      if (!mahaCanon || !antarCanon) return undefined;
+      const hit = getMahadashaAntardashaGuidance(mahaCanon.id, antarCanon.id);
+      return hit ? { title: hit.title, guidance: hit.guidance, citation: hit.citation } : undefined;
+    })(),
   };
 }
 

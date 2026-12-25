@@ -155,6 +155,7 @@ export function calculateBazi(input: BirthInput, precomputedTrueSolar?: TrueSola
       })),
       naYin: SIXTY_JIAZI_DB[gan + zhi]?.naYin || toTraditionalDaoistText(naYin),
       lifeStage: toTraditionalDaoistText(lifeStage) || computeLifeStage(dayGan, zhi),
+      lifeStageCanon: lookupLifeStageCanon(toTraditionalDaoistText(lifeStage) || computeLifeStage(dayGan, zhi)),
       selfLifeStage: computeLifeStage(gan, zhi),
       kongWang,
       pillarShenSha: [],

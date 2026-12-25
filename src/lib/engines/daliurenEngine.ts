@@ -18,7 +18,7 @@ import {
 import type { ElementName } from "../types";
 import { BRANCHES, GAN_ELEMENT, STEMS, ZHI_ELEMENT } from "../utils/ganZhiCore";
 import { taipeiDateParts, taipeiDateTimeString } from "../utils/taipeiTime";
-import { composeDaLiuRenProse } from "./classicalProseComposer";
+import { composeDaLiuRenProse, matchBifaFuHundredPassages } from "./classicalProseComposer";
 
 const STEM_JI_GONG: Record<string, string> = {
   甲: "寅",
@@ -507,5 +507,13 @@ export function castDaLiuRenOracle(question: string, now = new Date()): DaLiuRen
     fourClassesSummary: prose.fourClassesSummary,
     zongmenExplanation: prose.zongmenExplanation,
     classicalCitation: prose.classicalCitation,
+    bifaFuPassages: matchBifaFuHundredPassages({
+      fingerprint: `${dayStem}${dayBranch}|${draft.method.id}|${draft.hourBranch}|${question}`,
+      methodName: draft.method.name,
+      generalNames: draft.transmissions.map((tr) => tr.general.name),
+      question,
+      dayStem,
+      dayBranch,
+    }),
   };
 }

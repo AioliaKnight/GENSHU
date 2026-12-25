@@ -20,6 +20,7 @@ import {
 import { composePalaceStarGroundedReading } from "@/lib/data/ziweiPalaceCanonDB";
 import { buildZiWeiDirectRiskBrief } from "@/lib/data/baziZiweiDirectRiskDB";
 import { AlertTriangle, ChevronLeft, ChevronRight, MessageCircle, Scale, X } from "lucide-react";
+import { ClassicalProseBlock } from "@/components/common/ClassicalProseBlock";
 import {
   CLOCKWISE_SINGLE,
   PALACE_MEANING,
@@ -277,24 +278,18 @@ export function ZiWeiPalaceInspector({
           </strong>
           <TermExplain term="廟旺落陷" className="text-xs tone-indigo font-semibold" />
         </div>
-        <p className="text-[13px] leading-[1.75] text-[var(--text-main)]/95">
-          {activeSynthesis.plainSummary}
-        </p>
+        <ClassicalProseBlock
+          canon={activeSynthesis.classicalBasis?.verse}
+          citation={activeSynthesis.classicalBasis?.source}
+          bridge={activeSynthesis.plainSummary}
+          action={activeSynthesis.actionCue}
+          fallbackText={activeSynthesis.plainSummary}
+          collapsibleCanon
+        />
         {activeSynthesis.classicalBasis && (
-          <div className="pt-2 border-t border-[var(--border-subtle)]/65 space-y-1 text-xs leading-[1.65]">
-            <div className="flex items-center gap-1.5 flex-wrap">
-              <span className="tag-slip pill-gold font-bold">典籍依據</span>
-              <span className="font-semibold text-[var(--text-muted)]">
-                {activeSynthesis.classicalBasis.source}
-              </span>
-            </div>
-            <p className="font-serif-editorial text-[var(--text-main)]/90">
-              「{activeSynthesis.classicalBasis.verse}」
-            </p>
-            <p className="text-[var(--text-muted)]">
-              宮位心法：{activeSynthesis.classicalBasis.palacePrinciple}
-            </p>
-          </div>
+          <p className="text-[12px] leading-[1.7] text-[var(--text-muted)]">
+            宮位心法：{activeSynthesis.classicalBasis.palacePrinciple}
+          </p>
         )}
       </div>
 

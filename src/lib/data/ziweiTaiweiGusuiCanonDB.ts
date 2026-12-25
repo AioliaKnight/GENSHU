@@ -336,3 +336,29 @@ export function matchTaiweiGusuiCanons(
   const soft = TAIWEI_GUSUI_20_CANONS.filter((c) => c.triggerStars.some((s) => allStars.has(s)));
   return (soft.length > 0 ? soft : TAIWEI_GUSUI_20_CANONS).slice(0, 2);
 }
+
+const DEEP_CANON_STAR_HINTS: Record<string, readonly string[]> = {
+  "TWX-03": ["太陽", "太陰", "祿存", "天馬"],
+  "TWX-04": ["紫微", "天府", "七殺", "破軍"],
+  "TWX-05": ["天魁", "天鉞", "祿存", "文昌"],
+  "TWX-06": ["太陽"],
+  "TWX-07": ["太陰"],
+  "TWX-12": ["太陽", "太陰"],
+};
+
+export function matchTaiweiGusuiDeepCanons(
+  mingStars: readonly string[],
+  careerStars: readonly string[] = [],
+  wealthStars: readonly string[] = [],
+): readonly TaiweiGusuiDeepCanon[] {
+  const allStars = new Set([...mingStars, ...careerStars, ...wealthStars]);
+  const scored = TAIWEI_GUSUI_DEEP_CANONS.map((canon) => {
+    const hints = DEEP_CANON_STAR_HINTS[canon.ruleId] || [];
+    const overlap = hints.filter((s) => allStars.has(s)).length;
+    return { canon, overlap };
+  })
+    .filter((item) => item.overlap > 0)
+    .sort((a, b) => b.overlap - a.overlap);
+  if (scored.length > 0) return scored.slice(0, 3).map((x) => x.canon);
+  return TAIWEI_GUSUI_DEEP_CANONS.slice(0, 2);
+}

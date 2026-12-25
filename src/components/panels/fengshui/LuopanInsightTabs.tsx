@@ -21,6 +21,8 @@ import {
   type StarComboVerdict,
 } from "@/lib/data/fengShuiXuanKongDB";
 import type { GridMode, InsightTab } from "@/components/panels/fengshui/luopanGeometry";
+import { ClassicalProseBlock } from "@/components/common/ClassicalProseBlock";
+import { splitQimen81PatternView } from "@/lib/engines/classicalProseComposer";
 import {
   CalendarClock,
   CheckCircle2,
@@ -628,13 +630,10 @@ export function LuopanInsightTabs({
                         {activePat.patternName} · {activePat.tier}
                       </span>
                     </div>
-                    <blockquote className="font-serif-editorial italic text-[11.5px] px-2.5 py-1.5 rounded-lg surface-elevated border-l-2 border-[var(--accent-gold)] text-[var(--text-main)]">
-                      「{activePat.classicalVerse}」
-                    </blockquote>
-                    <p className="text-[11.5px] leading-relaxed text-[var(--text-main)]/92">
-                      <strong className="tone-jade">▸ 現代運籌決策：</strong>
-                      {activePat.modernDecision}
-                    </p>
+                    <ClassicalProseBlock
+                      {...splitQimen81PatternView(activePat)}
+                      collapsibleCanon
+                    />
                   </div>
                 );
               })()}

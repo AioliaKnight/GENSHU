@@ -426,5 +426,10 @@ export interface VedicNakshatraInfo {
     antardashaPeriod: string;
     antardashaTheme: string;
     combinedAdvice: string;
+    antarGuidance?: {
+      title: string;
+      guidance: string;
+      citation: string;
+    };
   };
 }

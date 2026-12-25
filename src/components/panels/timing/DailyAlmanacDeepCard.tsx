@@ -5,6 +5,8 @@ import { Compass, Download, ShieldAlert, Sparkles } from "lucide-react";
 import { computeDailyAlmanacDeep } from "@/lib/engines/almanacDeepEngine";
 import { computeDailyAlmanacGods } from "@/lib/data/almanacDailyGodsDB";
 import { GENSHU_ENSO_PATH, GENSHU_TAIJI_PATH } from "@/components/common/BrandEmblem";
+import { ClassicalProseBlock } from "@/components/common/ClassicalProseBlock";
+import { MobileDisclosureSection } from "@/components/common/EditorialPrimitives";
 
 type AlmanacCardEdition = "celadon" | "xuan" | "obsidian";
 
@@ -362,6 +364,20 @@ export function DailyAlmanacDeepCard({
           </div>
         </div>
       </div>
+
+      {(info.mansionCanon || gods.mansion.classicalQuote) && (
+        <MobileDisclosureSection
+          title="《欽定協紀辨方書》二十八宿原典"
+          badge={info.mansionCanon?.citation || gods.mansion.citation}
+        >
+          <ClassicalProseBlock
+            canon={info.mansionCanon?.classicalQuote || gods.mansion.classicalQuote}
+            citation={info.mansionCanon?.citation || gods.mansion.citation}
+            bridge={info.mansionCanon?.meaning || gods.mansion.meaning}
+            action={info.mansionCanon?.modernTip || gods.mansion.modernTip}
+          />
+        </MobileDisclosureSection>
+      )}
     </section>
   );
 }

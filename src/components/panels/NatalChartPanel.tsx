@@ -23,6 +23,7 @@ import {
   PLANET_ZH_NAME,
 } from "@/lib/engines/astroDeepAnalysisEngine";
 import { InfoExplainer } from "@/components/common/InfoExplainer";
+import { ClassicalProseBlock } from "@/components/common/ClassicalProseBlock";
 import { SongFolioHero } from "@/components/common/EditorialPrimitives";
 import { RetrogradeRadarCard } from "@/components/panels/astro/RetrogradeRadarCard";
 import { QizhengAcgSection } from "@/components/panels/astro/QizhengAcgSection";
@@ -1477,6 +1478,14 @@ export function NatalChartPanel({
                             <p className="text-xs leading-relaxed text-[var(--text-main)]">
                               {vedicNakshatra.vimshottari.combinedAdvice}
                             </p>
+                            {vedicNakshatra.vimshottari.antarGuidance && (
+                              <ClassicalProseBlock
+                                canon={vedicNakshatra.vimshottari.antarGuidance.title}
+                                citation={vedicNakshatra.vimshottari.antarGuidance.citation}
+                                bridge={vedicNakshatra.vimshottari.antarGuidance.guidance}
+                                collapsibleCanon
+                              />
+                            )}
                           </div>
                         )}
                       </div>
@@ -1651,6 +1660,15 @@ export function NatalChartPanel({
                         {cur.planet.cautionNote}
                       </div>
                     </div>
+                    {dasha.antarGuidance && (
+                      <ClassicalProseBlock
+                        canon={dasha.antarGuidance.title}
+                        citation={dasha.antarGuidance.citation}
+                        bridge={dasha.antarGuidance.guidance}
+                        action={dasha.currentAntardashaPlanet.antarGuidance}
+                        collapsibleCanon
+                      />
+                    )}
                   </div>
 
                   {/* Visual 9-Planet 120-Year Dasha Strip */}

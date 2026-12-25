@@ -10,6 +10,9 @@ import { matchZiWeiClassicalVerses } from "@/lib/data/ziweiClassicsCanonDB";
 import { auditZiweiDualStars } from "@/lib/data/ziweiDualStar24DB";
 import { auditZhongzhouSixtySystem } from "@/lib/data/ziweiSixtyStarSystemsDB";
 import { matchTaiweiGusuiCanons } from "@/lib/data/ziweiTaiweiGusuiCanonDB";
+import { ClassicalProseBlock } from "@/components/common/ClassicalProseBlock";
+import { MobileDisclosureSection } from "@/components/common/EditorialPrimitives";
+import { buildTaiweiDeepCanonViews } from "@/lib/engines/classicalProseComposer";
 import { findZiweiQintianInsights } from "@/lib/data/ziweiQintianZihuaModernDB";
 import { computeZiWeiFlyingSiHua } from "@/lib/data/ziweiSiHuaFeiXingDB";
 import { buildZiWeiSixDomainsV2 } from "@/lib/data/ziweiSixDomainsDB";
@@ -872,6 +875,29 @@ export function ZiWeiClassicsAndSiHuaSection({
                       ))}
                     </div>
                   </div>
+                ) : null;
+              })()}
+              {(() => {
+                const mingP = ziwei.palaces.find((p) => p.name.includes("命宮"));
+                const careerP = ziwei.palaces.find((p) => p.name.includes("官祿"));
+                const wealthP = ziwei.palaces.find((p) => p.name.includes("財帛"));
+                const getNames = (p?: typeof mingP) =>
+                  p ? [...p.majorStars.map((s) => s.name), ...p.minorStars.map((s) => s.name)] : [];
+                const deepHits = buildTaiweiDeepCanonViews(getNames(mingP), getNames(careerP), getNames(wealthP));
+                return deepHits.length > 0 ? (
+                  <MobileDisclosureSection title="《太微賦》《骨髓賦》深讀原典" badge={`${deepHits.length} 條`}>
+                    <div className="space-y-2.5">
+                      {deepHits.map((row, idx) => (
+                        <ClassicalProseBlock
+                          key={`${row.citation || "twx"}-${idx}`}
+                          canon={row.canon}
+                          citation={row.citation}
+                          bridge={row.bridge}
+                          fallbackText={row.fallbackText}
+                        />
+                      ))}
+                    </div>
+                  </MobileDisclosureSection>
                 ) : null;
               })()}
               {(() => {
