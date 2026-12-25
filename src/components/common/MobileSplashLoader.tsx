@@ -1,53 +1,72 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { GENSHU_ENSO_PATH, GENSHU_TAIJI_PATH } from "@/components/common/BrandEmblem";
+import { GenshuLogoReveal } from "@/components/brand/GenshuMotion";
 
-const SPLASH_SESSION_KEY = "genshu_mobile_splash_v2";
+const PWA_SPLASH_SESSION_KEY = "genshu_pwa_splash_v3";
+
+function isStandalonePwa(): boolean {
+  if (typeof window === "undefined") return false;
+  const nav = window.navigator as Navigator & { standalone?: boolean };
+  const byDisplayMode =
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(display-mode: standalone)").matches;
+  return byDisplayMode || nav.standalone === true;
+}
 
 /**
- * GENSHU · 玄樞 — Two-Layer Opening Ritual & Route Loading Experience (CIS v6.3)
- * - Layer A: Mobile first-session Song-edition F6 Celadon Enso-Taiji seal-unfolding ritual (~460ms exit / 760ms total, zero SSR blocking).
+ * GENSHU · 玄樞 — Two-Layer Opening Ritual & Route Loading Experience (Motion VI)
+ * - Layer A: Standalone PWA cold-launch Motion VI ritual (`GenshuLogoReveal`, quick 1.6s mode,
+ *   skipped on `/tarot-app` which runs its own `TarotSplashLoader`, zero SSR/LCP impact on web).
  * - Layer B: Ultra-thin 2.5px tea-gold-to-celadon top route progress line on internal navigation.
  */
 export function MobileSplashLoader() {
   const pathname = usePathname();
   const [splashState, setSplashState] = useState<"idle" | "visible" | "exiting">("idle");
-  const [isObsidianSplash, setIsObsidianSplash] = useState(false);
   const [routeLoading, setRouteLoading] = useState(false);
   const prevPathRef = useRef(pathname);
   const routeTimerRef = useRef<number | null>(null);
+  const exitTimerRef = useRef<number | null>(null);
+  const doneTimerRef = useRef<number | null>(null);
 
-  // Layer A: Mobile-only first-session Song-edition opening ritual
+  const handleSkip = useCallback(() => {
+    setSplashState((prev) => {
+      if (prev !== "visible") return prev;
+      if (exitTimerRef.current) window.clearTimeout(exitTimerRef.current);
+      if (doneTimerRef.current) window.clearTimeout(doneTimerRef.current);
+      doneTimerRef.current = window.setTimeout(() => setSplashState("idle"), 260);
+      return "exiting";
+    });
+  }, []);
+
+  // Layer A: Standalone PWA cold-launch Motion VI opening ritual
   useEffect(() => {
     if (typeof window === "undefined") return;
-    const isMobileViewport = window.innerWidth < 768;
+    if (pathname?.startsWith("/tarot-app")) return;
+    if (!isStandalonePwa()) return;
+
     const prefersReduced =
       typeof window.matchMedia === "function" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    if (!isMobileViewport || prefersReduced) return;
+    if (prefersReduced) return;
 
     try {
-      if (window.sessionStorage.getItem(SPLASH_SESSION_KEY) === "1") return;
-      window.sessionStorage.setItem(SPLASH_SESSION_KEY, "1");
+      if (window.sessionStorage.getItem(PWA_SPLASH_SESSION_KEY) === "1") return;
+      window.sessionStorage.setItem(PWA_SPLASH_SESSION_KEY, "1");
     } catch {
       return;
     }
 
-    setIsObsidianSplash(
-      typeof document !== "undefined" && document.documentElement.classList.contains("theme-ink")
-    );
     setSplashState("visible");
-    const exitTimer = window.setTimeout(() => setSplashState("exiting"), 460);
-    const doneTimer = window.setTimeout(() => setSplashState("idle"), 760);
+    exitTimerRef.current = window.setTimeout(() => setSplashState("exiting"), 1650);
+    doneTimerRef.current = window.setTimeout(() => setSplashState("idle"), 2050);
 
     return () => {
-      window.clearTimeout(exitTimer);
-      window.clearTimeout(doneTimer);
+      if (exitTimerRef.current) window.clearTimeout(exitTimerRef.current);
+      if (doneTimerRef.current) window.clearTimeout(doneTimerRef.current);
     };
-  }, []);
+  }, [pathname]);
 
   // Layer B: Instant tea-gold top progress line on internal link navigation
   useEffect(() => {
@@ -99,130 +118,28 @@ export function MobileSplashLoader() {
         </div>
       )}
 
-      {/* Layer A: Mobile First-Session Song-Edition F6 Celadon Enso-Taiji Opening Ritual */}
+      {/* Layer A: Standalone PWA Cold-Launch Motion VI Opening Ritual */}
       {splashState !== "idle" && (
         <div
           role="status"
-          aria-label="正在開卷載入 GENSHU · 玄樞"
-          className={`fixed inset-0 z-[115] md:hidden pointer-events-none flex flex-col items-center justify-center px-6 bg-[var(--bg-page)] transition-opacity duration-350 no-print ${
-            splashState === "exiting" ? "opacity-0 pointer-events-none" : "opacity-100"
+          aria-label="正在啟動 GENSHU · 玄樞"
+          onClick={handleSkip}
+          className={`fixed inset-0 z-[115] h-dvh w-full cursor-pointer select-none flex flex-col items-center justify-center px-6 bg-[var(--bg-page)] transition-all duration-[400ms] no-print ${
+            splashState === "exiting"
+              ? "opacity-0 scale-[1.015] pointer-events-none"
+              : "opacity-100 scale-100"
           }`}
+          style={{
+            transitionTimingFunction: "var(--ease-genshu-settle)",
+            paddingTop: "env(safe-area-inset-top)",
+            paddingBottom: "env(safe-area-inset-bottom)",
+          }}
         >
-          {/* Subtle Archival Corner Hairlines */}
           <div
             aria-hidden="true"
             className="ritual-corner-frame fixed inset-4 pointer-events-none opacity-65"
           />
-
-          <div className="relative flex flex-col items-center gap-5">
-            {/* Celestial Armillary Halo + Authentic F6 Celadon Seal */}
-            <div className="relative w-32 h-32 flex items-center justify-center">
-              <svg
-                viewBox="0 0 140 140"
-                className="absolute inset-0 w-full h-full overflow-visible"
-                aria-hidden="true"
-              >
-                {/* Faint Antique Tea-Gold Meridian Ring */}
-                <circle
-                  cx="70"
-                  cy="70"
-                  r="62"
-                  fill="none"
-                  stroke="var(--accent-gold)"
-                  strokeOpacity="0.34"
-                  strokeWidth="0.9"
-                  strokeDasharray="2.5 5"
-                  className="genshu-loader-orbit"
-                />
-                {/* Four Cardinal Registration Hairlines */}
-                <line x1="70" y1="2" x2="70" y2="10" stroke="var(--accent-gold)" strokeOpacity="0.55" strokeWidth="1" />
-                <line x1="70" y1="130" x2="70" y2="138" stroke="var(--accent-gold)" strokeOpacity="0.55" strokeWidth="1" />
-                <line x1="2" y1="70" x2="10" y2="70" stroke="var(--accent-gold)" strokeOpacity="0.55" strokeWidth="1" />
-                <line x1="130" y1="70" x2="138" y2="70" stroke="var(--accent-gold)" strokeOpacity="0.55" strokeWidth="1" />
-                {/* Sweeping Celadon Ink Arc */}
-                <circle
-                  cx="70"
-                  cy="70"
-                  r="48"
-                  fill="none"
-                  stroke="var(--accent-brand)"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                  strokeDasharray="252"
-                  strokeDashoffset="252"
-                  transform="rotate(-115 70 70)"
-                  className="genshu-splash-arc"
-                />
-              </svg>
-
-              {/* Authentic Original Enso-Taiji Medallion — Song Ru-Celadon (Yang) or Obsidian Gold (Yin) */}
-              <div
-                className={`relative z-10 w-16 h-16 rounded-2xl flex items-center justify-center genshu-enso-reveal ${
-                  isObsidianSplash
-                    ? "bg-[#161513] text-[#dfc79a] border border-[#dfc79a]/35"
-                    : "bg-[#3a6d66] text-[#f8f5ee]"
-                }`}
-              >
-                <svg
-                  viewBox="0 0 40 40"
-                  width={52}
-                  height={52}
-                  fill="none"
-                  aria-hidden="true"
-                  className="select-none"
-                >
-                  <path d={GENSHU_ENSO_PATH} fill="currentColor" />
-                  <path d={GENSHU_TAIJI_PATH} fill="currentColor" />
-                  <circle
-                    cx="21.55"
-                    cy="15.24"
-                    r="2.22"
-                    fill="#dc6046"
-                    className="genshu-seal-stamp"
-                    style={{ transformOrigin: "21.55px 15.24px", animationDelay: "180ms" }}
-                  />
-                  <circle
-                    cx="18.45"
-                    cy="24.76"
-                    r="1.70"
-                    fill={isObsidianSplash ? "#161513" : "#3a6d66"}
-                  />
-                </svg>
-              </div>
-            </div>
-
-            {/* CIS v7.0 Proposal 02 Stacked Monograph Lockup + Cinnabar Opening Seal */}
-            <div className="text-center space-y-2.5 genshu-splash-text">
-              <div
-                className={`font-display-latin text-[22px] font-semibold tracking-[0.28em] leading-none ${
-                  isObsidianSplash ? "text-[#dfc79a]" : "text-[var(--text-main)]"
-                }`}
-              >
-                GENSHU
-              </div>
-              <div className="cis-divider-gold genshu-meridian-sweep" aria-hidden="true">
-                <span
-                  className={`w-1.5 h-1.5 rotate-45 shrink-0 ${
-                    isObsidianSplash ? "bg-[#dfc79a]" : "bg-[var(--accent-gold)]/75"
-                  }`}
-                />
-              </div>
-              <div className="flex items-center justify-center gap-2">
-                <span className="font-serif-editorial text-lg font-semibold tracking-[0.24em] text-[var(--text-main)]">
-                  玄樞
-                </span>
-                <span
-                  className="seal-stamp seal-stamp-hanko text-[11.5px] genshu-seal-stamp"
-                  style={{ animationDelay: "260ms" }}
-                >
-                  開卷
-                </span>
-              </div>
-              <p className="text-[11.5px] font-serif-editorial tracking-[0.18em] text-[var(--text-muted)]">
-                天文實算 × 東西十脈自我覺察書房
-              </p>
-            </div>
-          </div>
+          <GenshuLogoReveal mode="quick" showMotto />
         </div>
       )}
     </>
