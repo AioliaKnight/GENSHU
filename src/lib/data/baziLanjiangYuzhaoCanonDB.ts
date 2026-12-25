@@ -411,6 +411,102 @@ export const BAZI_LANJIANG_YUZHAO_24_DB: LanjiangYuzhaoCanonEntry[] = [
   },
 ];
 
+/** 《玉照定真經》增收原典（不計入 LJ/YZ 稽核條數） */
+export interface YuzhaoDeepCanon {
+  ruleId: string;
+  citation: string;
+  title: string;
+  classicalQuote: string;
+  plainInterpretation: string;
+}
+
+export const YUZHAO_DINGZHEN_DEEP_DB: readonly YuzhaoDeepCanon[] = [
+  {
+    ruleId: "YZX-01",
+    citation: "《玉照定真經・四庫全書本》",
+    title: "卦逢生氣天德合",
+    classicalQuote: "卦逢生氣天德合，世世長年。",
+    plainInterpretation: "生氣與天德相合，根基較能延長。先核對生方與德神是否同氣，再談長期安排。",
+  },
+  {
+    ruleId: "YZX-02",
+    citation: "《玉照定真經・四庫全書本》",
+    title: "身命逢刑返剋",
+    classicalQuote: "身命逢刑返剋時，必須夭賤。",
+    plainInterpretation: "身命被刑剋時，承載力下降。先避開硬碰，把保護條件補上。",
+  },
+  {
+    ruleId: "YZX-03",
+    citation: "《玉照定真經・四庫全書本》",
+    title: "時來破日，干輕音重",
+    classicalQuote: "時來破日，音凶而干見還輕。",
+    plainInterpretation: "時柱來剋日柱時，納音受損較重，天干受剋較輕。先分清傷在表面還是底層。",
+  },
+  {
+    ruleId: "YZX-04",
+    citation: "《玉照定真經・四庫全書本》",
+    title: "三犯月胎，祖宗尤禍",
+    classicalQuote: "三犯月胎，祖宗尤禍。",
+    plainInterpretation: "月柱與胎元一再受犯，家族資源較難直接承接。宜自立根基，並把文件與產權理清。",
+  },
+  {
+    ruleId: "YZX-05",
+    citation: "《玉照定真經・四庫全書本》",
+    title: "丙北壬南，水火易位",
+    classicalQuote: "丙北壬南，必有破逃之客。水火相易也，各離本位。",
+    plainInterpretation: "水火互換本位，人事容易遷動。變動期先穩住住所、合約與核心關係。",
+  },
+  {
+    ruleId: "YZX-06",
+    citation: "《玉照定真經・四庫全書本》",
+    title: "鬼逢生旺後生",
+    classicalQuote: "鬼逢生旺後生兮，貴氣崢嶸。",
+    plainInterpretation: "官殺有制又得生，壓力可轉成職位。先確認有沒有印或食傷來轉化。",
+  },
+  {
+    ruleId: "YZX-07",
+    citation: "《玉照定真經・四庫全書本》",
+    title: "旺中戊己，兒孫為里內之官",
+    classicalQuote: "旺中戊己，兒孫為里內之官。",
+    plainInterpretation: "土氣當令又見戊己，晚輩或基層事務較能站穩。適合把制度與田宅安排清楚。",
+  },
+  {
+    ruleId: "YZX-08",
+    citation: "《玉照定真經・四庫全書本》",
+    title: "更詳天祿馬之情",
+    classicalQuote: "更詳天祿馬之情。此法非本祿本馬也，乃言天祿天馬者是也。",
+    plainInterpretation: "古法另看天祿天馬，不只看日干本祿。流動機會要與天干透出一起核對。",
+  },
+  {
+    ruleId: "YZX-09",
+    citation: "《玉照定真經・四庫全書本》",
+    title: "六害三刑辨五行",
+    classicalQuote: "六害三刑辨五行。凡六害三刑刑沖破敗，不剋身者無咎。",
+    plainInterpretation: "刑害沖破要看是否剋到自身。不傷日主時，多半只是人事摩擦，可先溝通化解。",
+  },
+  {
+    ruleId: "YZX-10",
+    citation: "《玉照定真經・四庫全書本》",
+    title: "三奇逆順非真貴",
+    classicalQuote: "三奇逆順非真貴。見三奇者，要陽奇順、陰奇逆也。",
+    plainInterpretation: "三奇要看順逆是否合格。名稱好聽不夠，還要核對排列與得氣。",
+  },
+  {
+    ruleId: "YZX-11",
+    citation: "《玉照定真經・四庫全書本》",
+    title: "吉將朝元我命應",
+    classicalQuote: "吉將朝元我命應。",
+    plainInterpretation: "吉神朝向命元，助力較容易到位。同時核對月令是否把這股力接住。",
+  },
+  {
+    ruleId: "YZX-12",
+    citation: "《玉照定真經・四庫全書本》",
+    title: "戌亥道術之象",
+    classicalQuote: "丙戊丁甲時運戌亥，道士僧人。",
+    plainInterpretation: "戌亥為天門，再見丙戊丁甲，心性偏向清修與專業技藝。可把專注力放在可傳承的學問。",
+  },
+];
+
 export function lookupLanjiangYuzhaoCanons(
   dayStem: string,
   seed: string,

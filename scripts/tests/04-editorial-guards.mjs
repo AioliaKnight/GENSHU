@@ -1071,6 +1071,14 @@ export async function run(ctx) {
     assert.ok(OVERVIEW_CHAPTER1_OPENINGS.length >= 16, "Chapter 1 openings must expand to at least 16 variants");
     assert.ok(OVERVIEW_CHAPTER2_OPENINGS.length >= 16, "Chapter 2 openings must expand to at least 16 variants");
 
+    const { expandDeterministicGrammar } = await import("@/lib/engines/classicalProseComposer");
+    const injected = expandDeterministicGrammar("{fact}", {
+      fact: "#frame#",
+      frame: ["#frame##frame#SLOT_EXPANDED"],
+    }, "slot-injection");
+    assert.equal(injected.includes("SLOT_EXPANDED"), false, "Fact values must not be re-parsed as #slot# expansions");
+    assert.equal(injected.includes("#frame#"), true, "Literal #frame# in a fact value must survive expansion");
+
     const { spawnSync } = await import("node:child_process");
     const diversity = spawnSync(process.execPath, ["scripts/benchmark-copy-diversity.mjs"], {
       cwd: process.cwd(),

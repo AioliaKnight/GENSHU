@@ -24,8 +24,8 @@ function grammarPool(value: string | readonly string[] | undefined): readonly st
 
 /**
  * 零依賴確定性槽語法展開器（Tracery／Rant 風格）。
- * - `{fact}`：盤面事實槽，直接代入，不挑選。
  * - `#slot#`：句式槽，以 `fnv1a32(seedKey|slot|n|depth)` 挑選後遞迴展開。
+ * - `{fact}`：盤面事實槽，只在句式展開完成後代入一次；事實值視為字面，不再掃描 `#slot#`。
  */
 export function expandDeterministicGrammar(
   template: string,
@@ -34,23 +34,23 @@ export function expandDeterministicGrammar(
 ): string {
   const counters = new Map<string, number>();
 
-  const expand = (text: string, depth: number): string => {
+  const expandSlots = (text: string, depth: number): string => {
     if (depth > GRAMMAR_MAX_DEPTH) return text;
-    const withFacts = text.replace(/\{([A-Za-z][A-Za-z0-9_]*)\}/g, (raw, key: string) => {
-      const pool = grammarPool(grammar[key]);
-      return pool.length ? String(pool[0]) : raw;
-    });
-    return withFacts.replace(/#([A-Za-z][A-Za-z0-9_]*)#/g, (raw, key: string) => {
+    return text.replace(/#([A-Za-z][A-Za-z0-9_]*)#/g, (raw, key: string) => {
       const pool = grammarPool(grammar[key]);
       if (!pool.length) return raw;
       const occurrence = counters.get(key) ?? 0;
       counters.set(key, occurrence + 1);
       const idx = fnv1a32(`${seedKey}|${key}|${occurrence}|${depth}`) % pool.length;
-      return expand(String(pool[idx]), depth + 1);
+      return expandSlots(String(pool[idx]), depth + 1);
     });
   };
 
-  return sanitizeJoinPunctuation(expand(template, 0));
+  const withFacts = expandSlots(template, 0).replace(/\{([A-Za-z][A-Za-z0-9_]*)\}/g, (raw, key: string) => {
+    const pool = grammarPool(grammar[key]);
+    return pool.length ? String(pool[0]) : raw;
+  });
+  return sanitizeJoinPunctuation(withFacts);
 }
 
 /** 把同一段日主套話依章節／領域槽改寫，避免同一張盤跨段重複原句。 */

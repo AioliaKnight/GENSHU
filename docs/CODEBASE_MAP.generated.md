@@ -101,7 +101,7 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `src/lib/engines/bindruneTransliterator.ts` | 123 | — | 1 | `src/lib/engines/bindruneEngine.ts` | — | — |
 | `src/lib/engines/birthInputResolver.ts` | 30 | — | 3 | `src/lib/engines/compatibilityEngine.ts`, `src/lib/engines/index.ts`, `src/lib/engines/multiSystemEngine.ts` | — | `scripts/tests/04-editorial-guards.mjs` |
 | `src/lib/engines/classicalConstants.ts` | 155 | — | 11 | `src/lib/engines/astroDeepAnalysisEngine.ts`, `src/lib/engines/astroPatternsEngine.ts`, `src/lib/engines/baziClassicalMechanismEngine.ts`, `src/lib/engines/compatibilityEngine.ts` | — | — |
-| `src/lib/engines/classicalProseComposer.ts` | 921 | — | 10 | `src/lib/engines/baziPatternStateEngine.ts`, `src/lib/engines/compatibilityEngine.ts`, `src/lib/engines/crossVerificationEngine.ts`, `src/lib/engines/daliurenEngine.ts` | — | — |
+| `src/lib/engines/classicalProseComposer.ts` | 921 | — | 11 | `scripts/tests/04-editorial-guards.mjs`, `src/lib/engines/baziPatternStateEngine.ts`, `src/lib/engines/compatibilityEngine.ts`, `src/lib/engines/crossVerificationEngine.ts` | — | `scripts/tests/04-editorial-guards.mjs` |
 | `src/lib/engines/companyNamingEngine.ts` | 576 | — | 2 | `src/components/panels/naming/CompanyNamingWorkspace.tsx`, `src/lib/engines/index.ts` | `src/components/panels/naming/CompanyNamingWorkspace.tsx` | — |
 | `src/lib/engines/compatibilityEngine.ts` | 919 | — | 3 | `scripts/benchmark-copy-diversity.mjs`, `src/lib/engines/index.ts`, `src/lib/engines/multiSystemEngine.ts` | — | `scripts/tests/04-editorial-guards.mjs` |
 | `src/lib/engines/computationalMetaphysicsEngine.ts` | 2 | shim | 17 | `scripts/tests/02-living-chart.mjs`, `src/components/panels/ActiveInferenceCompassCard.tsx`, `src/components/panels/ForecastAuditLedgerCard.tsx`, `src/components/panels/living-chart/LivingChart3DObservatoryHero.tsx` | `src/components/panels/ActiveInferenceCompassCard.tsx`, `src/components/panels/ForecastAuditLedgerCard.tsx`, `src/components/panels/living-chart/LivingChart3DObservatoryHero.tsx`, `src/components/panels/living-chart/LivingChart3DPrimitives.tsx` | `scripts/tests/02-living-chart.mjs` |
@@ -414,7 +414,7 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `scripts/tests/01-classic-engines.mjs` | 3609 | >1500L | 0 | — | — | — |
 | `scripts/tests/02-living-chart.mjs` | 957 | — | 0 | — | — | — |
 | `scripts/tests/03-api-and-routes.mjs` | 584 | — | 0 | — | — | — |
-| `scripts/tests/04-editorial-guards.mjs` | 1118 | — | 0 | — | — | — |
+| `scripts/tests/04-editorial-guards.mjs` | 1126 | — | 0 | — | — | — |
 | `scripts/tests/05-golden-and-fuzz.mjs` | 489 | — | 0 | — | — | — |
 | `scripts/verify.mjs` | 31 | — | 0 | — | — | `scripts/tests/04-editorial-guards.mjs` |
 
