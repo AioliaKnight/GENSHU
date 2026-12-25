@@ -158,7 +158,7 @@ export const TWELVE_STAGE_SEASONAL_PASSAGES_DB: readonly TwelveStageSeasonalPass
   },
   {
     ruleId: "TWST-02",
-    title: "生旺未必即吉，休囚未必即凶",
+    title: "生旺太過宜制，死絕不及宜扶",
     citation: "《三命通會・卷二・寄生十二宮》",
     classicalQuote: "凡推造化，見生旺者未必便作吉論，見休囚死絕未必便作凶言。如生旺太過，宜乎制伏，死絕不及，宜乎生扶，妙在識其通變。",
     plainInterpretation: "長生帝旺太過要有節制，死絕不及則宜生扶。同一宮位要合看月令與全局，避免只憑一個階段名稱下結論。",

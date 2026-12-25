@@ -903,9 +903,7 @@ export function searchUnifiedKnowledge(rawQuery: string, limit = 18): UnifiedSea
       row.title.includes(q) ||
       row.citation.includes(q) ||
       row.classicalQuote.includes(q) ||
-      row.plainInterpretation.includes(q) ||
-      q.includes("李虛中") ||
-      q.includes("珞琭子")
+      row.plainInterpretation.includes(q)
     ) {
       hits.push({
         id: `twst-${row.ruleId}`,
@@ -924,9 +922,7 @@ export function searchUnifiedKnowledge(rawQuery: string, limit = 18): UnifiedSea
       row.title.includes(q) ||
       row.citation.includes(q) ||
       row.classicalQuote.includes(q) ||
-      row.plainInterpretation.includes(q) ||
-      q.includes("五行精紀") ||
-      q.includes("蘭臺妙選")
+      row.plainInterpretation.includes(q)
     ) {
       hits.push({
         id: `bzcl-${row.ruleId}`,
@@ -1015,9 +1011,7 @@ export function searchUnifiedKnowledge(rawQuery: string, limit = 18): UnifiedSea
       rule.title.includes(q) ||
       rule.citation.includes(q) ||
       rule.classicalQuote.includes(q) ||
-      rule.plainInterpretation.includes(q) ||
-      q.includes("六壬指南") ||
-      q.includes("心印賦")
+      rule.plainInterpretation.includes(q)
     ) {
       hits.push({
         id: `dlzn-${rule.ruleId}`,
@@ -1618,10 +1612,7 @@ export function searchUnifiedKnowledge(rawQuery: string, limit = 18): UnifiedSea
       row.title.includes(q) ||
       row.citation.includes(q) ||
       row.classicalQuote.includes(q) ||
-      row.plainInterpretation.includes(q) ||
-      q.includes("火珠林") ||
-      q.includes("卜法詳考") ||
-      q.includes("易隱")
+      row.plainInterpretation.includes(q)
     ) {
       hits.push({
         id: `icdv-${row.ruleId}`,
@@ -1888,11 +1879,7 @@ export function searchUnifiedKnowledge(rawQuery: string, limit = 18): UnifiedSea
       row.title.includes(q) ||
       row.citation.includes(q) ||
       row.classicalQuote.includes(q) ||
-      row.plainInterpretation.includes(q) ||
-      q.includes("宅經") ||
-      q.includes("葬書") ||
-      q.includes("青囊") ||
-      q.includes("撼龍")
+      row.plainInterpretation.includes(q)
     ) {
       hits.push({
         id: `fscl-${row.ruleId}`,

@@ -293,7 +293,7 @@ export const DALIUREN_ZHINAN_CORE_DB: readonly DaLiuRenClassicalPassage[] = [
     title: "月將為日躔過宮",
     citation: "《大六壬指南・卷一・心印賦注》",
     classicalQuote: "月將即日宿太陽也。正月雨水後日躔娵訾之次入亥宮，乃登明將也。每以此值月之將而加來人所占之正時上，順布十二宮辰，即天盤也。",
-    plainInterpretation: "月將跟著太陽過宮走，不是固定神名。起課時把當月月將加在占時上，天盤才轉得起來。",
+    plainInterpretation: "月將隨太陽過宮移動，名稱隨節氣更換。起課時把當月月將加在占時上，天盤才轉得起來。",
   },
   {
     ruleId: "DLZN-05",
