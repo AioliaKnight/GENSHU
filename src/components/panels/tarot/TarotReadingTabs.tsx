@@ -86,8 +86,15 @@ export function TarotReadingTabs({
                     canon={c.detailView.waiteMotif}
                     citation={c.detailView.citation}
                     bridge={c.isReversed ? c.detailView.reversedCounsel : c.detailView.uprightCounsel}
-                    action={c.detailView.timingNuance || c.detailView.relationGuidance}
+                    action={c.detailView.timingNuance}
                     collapsibleCanon
+                  />
+                )}
+                {c.detailView?.relationGuidance && (
+                  <ClassicalProseBlock
+                    canon={c.detailView.relationGuidance}
+                    citation={c.detailView.citation}
+                    bridge={c.detailView.relationGuidance}
                   />
                 )}
               </div>
