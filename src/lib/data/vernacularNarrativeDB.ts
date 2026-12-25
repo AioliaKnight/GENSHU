@@ -563,9 +563,19 @@ export function buildUserLifeSynthesis(params: {
   const pinnacleNote = params.currentPinnacle
     ? `目前你正走生命靈數第 ${params.currentPinnacle.stage} 高峰（${params.currentPinnacle.ageRange}・高峰數 ${params.currentPinnacle.number}），核心主題為「${params.currentPinnacle.theme}」。`
     : "";
-  const wealthTail = params.isStrong
-    ? `你的八字底盤偏身強，今年賺錢與升遷靠「主動出擊＋拿主導權」，適合把核心時間押在【${params.primaryXi}】行相關領域或高溢價代表作，並用 30% 利潤鎖定安全底倉。`
-    : `你的八字底盤偏細膩借力型，今年別硬拚純工時，最聰明的打法是「綁定強平台／強合夥人＋靠專業口碑溢價」，善用【${params.primaryXi}】行資源放大槓桿，大筆支出與合作務必先確認現金流。`;
+  const wealthTail = pickVernacularVariant(seed + ":wealth-tail", params.isStrong
+    ? [
+        `${params.userName}的八字底盤偏身強，今年賺錢與升遷靠「主動出擊＋拿主導權」，適合把核心時間押在【${params.primaryXi}】行相關領域或高溢價代表作，並用 30% 利潤鎖定安全底倉。`,
+        `身強盤的${params.userName}今年適合把主導權拿在手上，核心時間押在【${params.primaryXi}】行，並用三成利潤鎖定安全底倉。`,
+        `${params.targetYear} 年對身強的${params.userName}來說，升遷與進帳比較吃主動出擊，喜用仍先看【${params.primaryXi}】。`,
+        `先承認${params.userName}扛得住主導位。今年把代表作放進【${params.primaryXi}】行，利潤先留三成作底倉。`,
+      ]
+    : [
+        `${params.userName}的八字底盤偏細膩借力型，今年別硬拚純工時，最聰明的打法是「綁定強平台／強合夥人＋靠專業口碑溢價」，善用【${params.primaryXi}】行資源放大槓桿，大筆支出與合作務必先確認現金流。`,
+        `借力型的${params.userName}今年不必硬拚工時。綁定能托住節奏的平台，並用【${params.primaryXi}】行資源放大專業溢價。`,
+        `${params.targetYear} 年對${params.userName}較省力的打法是靠口碑與合作槓桿，大筆支出先確認現金流。`,
+        `${params.userName}今年把力氣放在可被看見的專業交付，喜用先對準【${params.primaryXi}】，合作前先核對現金流。`,
+      ]);
   const wealthAndCareerPlaybook = pickVernacularVariant(seed + ":wealth", [
     `${params.targetYear} 年整體定調為「${params.actionPosture}」，十脈最強順風口落在【${params.strongestDim}】。${pinnacleNote}${wealthTail}`,
     `今年事業與財務先抓主軸：順風口在【${params.strongestDim}】，全年定調是「${params.actionPosture}」。${pinnacleNote}${wealthTail}`,

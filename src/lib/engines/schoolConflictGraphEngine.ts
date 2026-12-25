@@ -13,7 +13,7 @@ import {
 } from "../data/schoolConflictArbitrationDB";
 import { auditQiongtongAndDitiansui } from "../data/baziQiongtongDitiansuiDB";
 import { findZiWeiPalace } from "../data/ziweiSynthesisDB";
-import { clamp } from "../utils/mathCore";
+import { clamp, pickByFingerprint } from "../utils/mathCore";
 import { isDayMasterStrongTier } from "../utils/dayMasterStrength";
 import { pickClashOrXingTrigger } from "../utils/primaryTrigger";
 
@@ -405,10 +405,22 @@ export function buildSchoolConflictReport(params: {
 
   const dominantConflictType = topConflicts[0].category;
   const distinctCatCount = new Set(topConflicts.map((c) => c.category)).size;
+  const conflictSeed = `${bazi.dayMaster.gan}|${targetYear}|${topConflicts[0].id}|${topConflicts[0].severity}|${detected.length}`;
   const executiveArbitration =
     detected.length > 0
-      ? `十脈合參在 ${distinctCatCount} 條派系軸線上看到 ${detected.length} 組具名張力，首要焦點落在【${topConflicts[0].title}】（強度 ${topConflicts[0].severity}/100）。面對不同派系給出相反訊號，關鍵在於「分層裁決」：短期防線交給「${topConflicts[0].shortTermOwner}」把關風險，長期方向交給「${topConflicts[0].longTermOwner}」放大複利。`
-      : `東西十脈與內部派系高度同頻（張力指數僅 ${overallTensionIndex}/100），無劇烈派系對撞；今年適合將 80% 精力直接押注核心主線，同時保留事前停損檢核避免順風盲點。`;
+      ? pickByFingerprint(conflictSeed, "conflict-exec", [
+          `十脈合參在 ${distinctCatCount} 條派系軸線上看到 ${detected.length} 組具名張力，首要焦點落在【${topConflicts[0].title}】（強度 ${topConflicts[0].severity}/100）。面對不同派系給出相反訊號，關鍵在於「分層裁決」：短期防線交給「${topConflicts[0].shortTermOwner}」把關風險，長期方向交給「${topConflicts[0].longTermOwner}」放大複利。`,
+          `${bazi.dayMaster.gan}${bazi.dayMaster.element}這張盤在 ${targetYear} 年看到 ${detected.length} 組具名張力，先處理【${topConflicts[0].title}】（強度 ${topConflicts[0].severity}/100）。短期由「${topConflicts[0].shortTermOwner}」守風險，長期由「${topConflicts[0].longTermOwner}」放大可累積的成果。`,
+          `派系軸線共 ${distinctCatCount} 條、具名張力 ${detected.length} 組。先把【${topConflicts[0].title}】讀成分工題：近程交給「${topConflicts[0].shortTermOwner}」，遠程交給「${topConflicts[0].longTermOwner}」。`,
+          `今年合參的第一個焦點是【${topConflicts[0].title}】，強度 ${topConflicts[0].severity}/100。先承認各派訊號不同步，再把防線與方向拆開處理。`,
+          `具名張力裡，【${topConflicts[0].title}】排在最前。${bazi.dayMaster.gan}日主可先讓「${topConflicts[0].shortTermOwner}」管住眼前風險，再讓「${topConflicts[0].longTermOwner}」決定長期押注。`,
+          `這 ${detected.length} 組張力不必一次裁完。先對準【${topConflicts[0].title}】，用「${topConflicts[0].shortTermOwner}」守短期，用「${topConflicts[0].longTermOwner}」看長期。`,
+        ])
+      : pickByFingerprint(conflictSeed, "conflict-calm", [
+          `東西十脈與內部派系高度同頻（張力指數僅 ${overallTensionIndex}/100），無劇烈派系對撞；今年適合將 80% 精力直接押注核心主線，同時保留事前停損檢核避免順風盲點。`,
+          `${targetYear} 年派系訊號大致同向（張力指數 ${overallTensionIndex}/100）。${bazi.dayMaster.gan}日主可把力氣收在主線，並保留停損檢核。`,
+          `內部派系沒有劇烈對撞，張力指數 ${overallTensionIndex}/100。適合推進核心主線，同時寫下可撤回的條件。`,
+        ]);
 
   return {
     overallTensionIndex,

@@ -3,7 +3,7 @@ import { dayMasterDriveCopy, dayMasterStrengthTier } from "../utils/dayMasterStr
 import { isBenignCombineTrigger, pickPrimaryTrigger } from "../utils/primaryTrigger";
 import { joinZhClause, sanitizeJoinPunctuation, stripTrailingStop, dedupeAdjacentRhythm, openingStem } from "../utils/dedupeNarrative";
 import { taipeiSeasonWindowLabel } from "../utils/taipeiTime";
-import { composeProvenanceCitations, joinHighlightWithWindow } from "./classicalProseComposer";
+import { composeChartFactSentence, composeDayMasterSectionLead, composeFramedClauses, composeProvenanceCitations, joinHighlightWithWindow } from "./classicalProseComposer";
 import { pickAntiEcho } from "../data/narrativeDiversificationDB";
 import { getTransitTensionProfile } from "../data/siteWideLexiconDB";
 import { SIXTY_JIAZI_DB } from "../data/baziSixtyJiazi";
@@ -678,14 +678,14 @@ export function buildMasterSynthesis(params: {
         dayPillarClassic
           ? `《三命通會》評「${dayPillarClassic.archetype}」：${dayPillarClassic.classicalNote}`
           : `${dm.gan}${dm.element}日主`
-      }），生於${bazi.pillars[1].zhi}月（${dm.deLing ? "得令當旺" : "月令未直接生扶"}，根氣 ${dm.strengthScore}/100，屬「${dm.strengthLabel}・${dm.patternName}」）。${dmEd.gift} 紫微命宮坐【${mingStarsText}】${
+      }），生於${bazi.pillars[1].zhi}月（${dm.deLing ? "得令當旺" : "月令未直接生扶"}，根氣 ${dm.strengthScore}/100，屬「${dm.strengthLabel}・${dm.patternName}」）。${composeChartFactSentence({ fingerprint: synthSeed, salt: "ch1-gift", fact: `${userName}・${dm.gan}${dm.element}・${dm.patternName}`, core: dmEd.gift })} 紫微命宮坐【${mingStarsText}】${
         topMainStarClassic ? `（${topMainStar}：${topMainStarClassic.huaQi}）` : ""
       }配西洋「太陽${natalChart.sunSign} × 月亮${natalChart.moonSign} × 上升${natalChart.ascendantSign}」${
         vedicNakshatra ? `與印度月宿【${vedicNakshatra.nameZh}】` : ""
-      }，外顯辨識度極高。但誠實點出反面代價：${dmEd.shadow} 且月亮落【${natalChart.moonSign}】，${moonEd.moonTruth} 人類圖【${humanDesign.type} ${humanDesign.profile}（${humanDesign.channels.length} 條通道）】也佐證了這點——你的實力底盤相當紮實，真正會拉低產出的往往是把高配能量耗在違背原廠節奏的人事拉扯上。`,
+      }，外顯辨識度極高。但誠實點出反面代價：${composeChartFactSentence({ fingerprint: synthSeed, salt: "ch1-shadow", fact: `${dm.gan}${dm.element}・月亮${natalChart.moonSign}`, core: dmEd.shadow })} 且月亮落【${natalChart.moonSign}】，${composeChartFactSentence({ fingerprint: synthSeed, salt: "ch1-moon", fact: `${userName}・月亮${natalChart.moonSign}`, core: moonEd.moonTruth })} 人類圖【${humanDesign.type} ${humanDesign.profile}（${humanDesign.channels.length} 條通道）】也佐證了這點——你的實力底盤相當紮實，真正會拉低產出的往往是把高配能量耗在違背原廠節奏的人事拉扯上。`,
       brightSide: `${patEd.upside} 搭配紫微【${ziwei.patternBadges[0]}】與天頂【${natalChart.midheavenSign}】，中長期極具不可替代性。`,
-      hardTruth: `${dmEd.shadow} 若沒有意識到這點，實力再強也容易卡在「人際摩擦或情緒內耗」。`,
-      keyTakeaway: `總斷結論：${dmEd.bottomLine} 用【${dm.patternName}】立專業壁壘，用人類圖「${humanDesign.strategy}」過濾雜音。`,
+      hardTruth: `${composeChartFactSentence({ fingerprint: synthSeed, salt: "ch1-hard", fact: `${userName}・${dm.gan}${dm.element}`, core: dmEd.shadow })} 若沒有意識到這點，實力再強也容易卡在「人際摩擦或情緒內耗」。`,
+      keyTakeaway: `總斷結論：${composeChartFactSentence({ fingerprint: synthSeed, salt: "ch1-bottom", fact: `${userName}・${dm.patternName}`, core: dmEd.bottomLine })} 用【${dm.patternName}】立專業壁壘，用人類圖「${humanDesign.strategy}」過濾雜音。`,
       sources: ["八字九典", "紫微十二宮", "西洋星盤", "人類圖64閘門", "月宿與盧恩"],
     },
     {
@@ -706,8 +706,8 @@ export function buildMasterSynthesis(params: {
       }】必須提前降槓桿、凍結非必要開支。${
         primaryTrigger
           ? primaryTriggerIsBenign
-            ? ` 原局今年觸發「${primaryTrigger}」，屬於合作與資源匯聚的助力，宜主動結盟，不必把合象讀成躲不掉的變動。`
-            : ` 特別點名原局今年觸發「${primaryTrigger}」，該領域的變動躲不掉，主動規劃遠比被動挨打划算。`
+            ? ` ${composeChartFactSentence({ fingerprint: synthSeed, salt: "ch2-trigger-ok", fact: `${userName}・${annualGZ}`, core: `原局今年觸發「${primaryTrigger}」，屬於合作與資源匯聚的助力，宜主動結盟，合象比較接近可運用的窗口` })}`
+            : ` ${composeChartFactSentence({ fingerprint: synthSeed, salt: "ch2-trigger-care", fact: `${userName}・${annualGZ}`, core: `特別點名原局今年觸發「${primaryTrigger}」，該領域的變動需要提前規劃，主動安排會比被動接招更省力` })}`
           : ""
       }${
         nextKPoint
@@ -731,22 +731,29 @@ export function buildMasterSynthesis(params: {
       title: "核心盲點與風險防線",
       subtitle: "不說客套話・最容易讓你翻船的三個真實破口",
       headline: `直指暗傷：忌神【${dm.jiShen.join("、")}】＋【${dm.patternName}】代價 ＋「${humanDesign.notSelf}」失控陷阱`,
-      body: `${dmVern.blindSpotLead} 第一層硬傷在八字與流年：${patEd.downside} 加上今年【${annualGZ}】走【${annualGanTenGod}】，${ganTgProfile.cautionPlay} 第二層在紫微與太歲：${
+      body: `${composeDayMasterSectionLead({ fingerprint: synthSeed, section: "盲點章", stemLabel: `${dm.gan}${dm.element}`, lead: dmVern.blindSpotLead })} 第一層硬傷在八字與流年：${composeChartFactSentence({ fingerprint: synthSeed, salt: "ch3-downside", fact: `${dm.patternName}・${annualGZ}`, core: patEd.downside })} 加上今年【${annualGZ}】走【${annualGanTenGod}】，${composeChartFactSentence({ fingerprint: synthSeed, salt: "ch3-caution", fact: `${dm.gan}${dm.element}・${annualGanTenGod}`, core: ganTgProfile.cautionPlay })} 第二層在紫微與太歲：${
         ziwei.huaJiAlerts[0]?.description || "流年四化交會處最怕執念過重，在已經沒有邊際回報的人事上繼續投入沉沒成本"
       }${pickByFingerprint(synthSeed, "taisui-status", [
-        `（太歲狀態：${taiSuiStatus}）。`,
-        `今年太歲讀作「${taiSuiStatus}」。`,
-        `太歲這一層目前標為「${taiSuiStatus}」。`,
-        `把太歲狀態記成「${taiSuiStatus}」即可。`,
+        `（${dm.gan}${dm.element}・太歲狀態：${taiSuiStatus}）。`,
+        `今年太歲讀作「${taiSuiStatus}」，對照${dm.gan}${dm.element}日主即可。`,
+        `太歲這一層目前標為「${taiSuiStatus}」，${userName}先記這個標籤。`,
+        `把太歲狀態記成「${taiSuiStatus}」，並對上${annualGZ}流年。`,
+        `${userName}今年太歲落在「${taiSuiStatus}」。`,
+        `${annualGZ}年的太歲讀法是「${taiSuiStatus}」。`,
       ])}第三層在心理與決策盲區：${
         primaryTension
           ? `星盤存在【${primaryTension.planetA} ${primaryTension.type} ${primaryTension.planetB}】（容許度 ${primaryTension.orb}°），`
           : ""
       }當你焦急想證明自己、跳過人類圖「${humanDesign.authority.split("（")[0]}」草率拍板時，幾乎必定掉進「${humanDesign.notSelf}」惡性循環。此外，康熙五格姓名四維核帳為 ${nameology.baziMatchScore}/100（三才【${nameology.sanCai}・${nameology.sanCaiFlow?.classicalLuck || "平"}】），${
-        nameology.baziMatchScore >= 75
-          ? "本名結構紮實，反倒要防「名大於實」的虛榮包袱"
-          : "名局補益力道偏弱，對外事業名、英文名或品牌字號值得系統性補入喜用五行"
-      }。`,
+        composeChartFactSentence({
+          fingerprint: synthSeed,
+          salt: "ch3-name",
+          fact: `${userName}・${nameology.baziMatchScore}`,
+          core: nameology.baziMatchScore >= 75
+            ? "本名結構紮實，反倒要防「名大於實」的虛榮包袱"
+            : "名局補益力道偏弱，對外事業名、英文名或品牌字號值得系統性補入喜用五行",
+        })
+      }`,
       brightSide: `十脈交叉最高分落在【${strongestCrossDim?.dimension || "天賦決策"}（${strongestCrossDim?.weightedScore ?? overallScore} 分）】，且你的主要風險屬可透過事前規則管控的結構變數，只要對照【${dm.xiYong.join("／")}】節奏布防就能守住主局。`,
       hardTruth: `目前跨系統分數最吃緊的維度在【${weakestCrossDim?.dimension || "流年轉折"}（${weakestCrossDim?.weightedScore ?? 58} 分）】：${primaryTension ? `星盤【${primaryTension.planetA}${primaryTension.type}${primaryTension.planetB}】` : `忌神【${dm.jiShen[0]}】`}一旦疊加「${humanDesign.notSelf}」，最容易在急躁或礙於情面時簽下吃虧條件。`,
       keyTakeaway: `總斷結論：凡出現「${humanDesign.notSelf}」且逢【${cautionMonths.map((m) => m.monthName).join("／") || "忌神月"}】，所有簽約、加倉與大額承諾強制冷靜 48 小時。`,
@@ -757,7 +764,7 @@ export function buildMasterSynthesis(params: {
       title: "十脈合參破局心法",
       subtitle: "拿掉玄學空話・真正能把運勢變現的四條鐵律",
       headline: `以【${dm.xiYong.join("・")}】為實戰槓桿，結合「${humanDesign.strategy}」× 旺方【${fengShui?.annualHighlights.topProsperityDir.split("（")[0] || qimen.auspiciousDirection}】`,
-      body: `${dmVern.strategyLead} 對外佈局上，把 80% 資源押在【${dm.xiYong.join("、")}】五行產業與互補夥伴，用「${ELEMENT_COLORS[dm.xiYong[0]]}」建立穩定日常視覺錨點；空間環境上，${
+      body: `${composeDayMasterSectionLead({ fingerprint: synthSeed, section: "破局章", stemLabel: `${dm.gan}${dm.element}`, lead: dmVern.strategyLead })} 對外佈局上，把 80% 資源押在【${dm.xiYong.join("、")}】五行產業與互補夥伴，用「${ELEMENT_COLORS[dm.xiYong[0]]}」建立穩定日常視覺錨點；空間環境上，${
         fengShui
           ? `今年九宮飛星（${annualCenterStar.theme}）最強當旺方在【${fengShui.annualHighlights.topProsperityDir}】、偏財方在【${fengShui.annualHighlights.topWealthDir}】，核心工位盡量避開五黃煞方【${fengShui.annualHighlights.avoidFiveYellowDir}】，`
           : ""
@@ -1201,6 +1208,14 @@ export function buildMasterSynthesis(params: {
     cautionMonthText: cautionMonths.slice(0, 2).map((m) => `${m.monthName}(${m.ganZhi})`).join("、") || "守成調整月",
     chartSeed: synthSeed,
   });
+  phaseDeepDossier.phaseEssay = (phaseDeepDossier.phaseEssay || []).map((paragraph, idx) =>
+    composeFramedClauses({
+      fingerprint: synthSeed,
+      salt: `phase-essay-${idx}`,
+      fact: `${userName}・${annualGZ}・${currentPhaseTag}`,
+      text: paragraph,
+    }),
+  );
 
   // v11.0 Phase 1: Pairwise School Conflict Graph & Layered Arbitration
   const eastAvgCalc =
@@ -1362,8 +1377,18 @@ export function buildMasterSynthesis(params: {
     schoolConflictReport.executiveArbitration,
     ...(schoolConflictReport.conflicts[0]
       ? [
-          `• 首要張力：${schoolConflictReport.conflicts[0].title}`,
-          `• 雙軌解方：${schoolConflictReport.conflicts[0].dualTrackAction}`,
+          composeChartFactSentence({
+            fingerprint: synthSeed,
+            salt: "brief-tension",
+            fact: `${dm.gan}${dm.element}・張力${schoolConflictReport.conflicts[0].severity}`,
+            core: `首要張力落在${schoolConflictReport.conflicts[0].title}`,
+          }),
+          composeChartFactSentence({
+            fingerprint: synthSeed,
+            salt: "brief-dual",
+            fact: `${userName}・${annualGZ}`,
+            core: schoolConflictReport.conflicts[0].dualTrackAction,
+          }),
         ]
       : []),
     `────────────────────────`,
