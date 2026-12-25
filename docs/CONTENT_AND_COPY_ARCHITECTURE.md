@@ -12,7 +12,11 @@
 | `composeBaziPatternProse` | 正格／假從／真從／專旺白話 | `baziPatternStateEngine.ts` |
 | `composeLiuYaoPlainNotes` | 六爻結構白話 | `liuyaoEngine.ts` |
 | `composeProvenanceCitations` | 交叉驗證／總論溯源卡 | `crossVerificationEngine.ts`、`overallSynthesisEngine.ts` |
-| `joinHighlightWithWindow` | 流年窗口拼接 | 組裝層內部 |
+| `joinHighlightWithWindow` | 流年窗口拼接（後綴依盤指紋輪替） | `overallSynthesisEngine.ts` |
+| `composeThreePartProse` | 原典一句 → 白話橋接 → 行動建議，三段各自指紋挑選 | 奇門／塔羅／合盤／紫微敘事 |
+| `composeQimenStrategyProse` / `composeQimenBoardProse` | 奇門策略與活盤摘要 | `multiSystemEngine.ts`、`qimenLiveEngine.ts` |
+| `composeTarotNatalAdvice` | 本命塔羅喜用建議 | `tarotEngine.ts` |
+| `composeCompatLensNarrative` | 合盤三透鏡敘事 | `compatibilityEngine.ts` |
 
 大六壬指紋 `chartFingerprint` 串接日干支、時辰、課式、月將、貴人、三傳與問題。變體以 `pickByFingerprint(fingerprint, salt, pool)` 挑選：`fnv1a32(\`${fingerprint}|${salt}\`) % pool.length`（`src/lib/utils/mathCore.ts`）。
 
@@ -66,4 +70,4 @@
 | 04.7 | 文案多樣性、標點拼接、`不是／並非…而是` 掃描、40 盤開場集中度 ≤40%、重跑一致 |
 | 04.8 | 立繪、場景與塔羅牌框不得裁切 |
 
-離線基準：`node scripts/benchmark-copy-diversity.mjs`。樣本為 40 盤 × 30 日加大六壬起課；檢查句數、獨特句比、開場詞集中度（>40% 失敗）、`。[，；、]` 錯接（必須為 0）、套話針與每日行動提示獨特數。
+離線基準：`node scripts/benchmark-copy-diversity.mjs`。樣本為 40 盤 × 30 日加大六壬起課，並加測塔羅、奇門、紫微、合盤與活盤；檢查句數、獨特句比（須高於舊基準 0.4516，門檻 `>= 0.50`）、開場詞集中度（>40% 失敗）、`。[，；、]` 錯接（必須為 0）、套話針、每日行動提示獨特數（40 盤須 `>= 30`）、單句最大重複（須 `< 80`）、財帛／感情開場最大次數（須 `<= 8/40`），以及重跑是否位元一致。
