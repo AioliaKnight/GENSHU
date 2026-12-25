@@ -2,7 +2,7 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
-import type { ZiWeiPalaceView, ZiWeiPlateType, ZiWeiResult } from "@/lib/types";
+import type { BirthInput, ZiWeiPalaceView, ZiWeiPlateType, ZiWeiResult } from "@/lib/types";
 import type { PlanTier } from "@/lib/entitlements";
 import { InfoExplainer } from "@/components/common/InfoExplainer";
 import { SongFolioHero } from "@/components/common/EditorialPrimitives";
@@ -11,6 +11,7 @@ import { ZiWeiGridCell, ZiWeiMobilePalaceCard } from "@/components/panels/ziwei/
 import { ZiWeiPalaceInspector } from "@/components/panels/ziwei/ZiWeiPalaceInspector";
 import { ZiWeiClassicsAndSiHuaSection } from "@/components/panels/ziwei/ZiWeiClassicsAndSiHuaSection";
 import { ZiWeiChartPostureCard } from "@/components/panels/ziwei/ZiWeiChartPostureCard";
+import { ZiWeiStressHeatmapSection } from "@/components/panels/ziwei/ZiWeiStressHeatmapSection";
 import {
   BRANCH_ANCHOR,
   HIGHLIGHT_FILTER_OPTIONS,
@@ -38,10 +39,14 @@ export function ZiWeiGrid({
   ziwei: heavenZiWei,
   tier,
   onUpgradeClick,
+  birthInput,
+  targetYear,
 }: {
   ziwei: ZiWeiResult;
   tier: PlanTier;
   onUpgradeClick: () => void;
+  birthInput?: BirthInput;
+  targetYear?: number;
 }) {
   const zhongzhouPlates = heavenZiWei.zhongzhouPlates;
   const recommendedPlate: ZiWeiPlateType = zhongzhouPlates?.recommendedPlate ?? "heaven";
@@ -1076,6 +1081,9 @@ export function ZiWeiGrid({
         onUpgradeClick={onUpgradeClick}
         onJumpToPalaceAndFocus={jumpToPalaceAndFocus}
       />
+
+      {/* Multi-Year Triple-Ji Overlap Stress Heatmap & Borrowed-Star Decay Diagnostic */}
+      <ZiWeiStressHeatmapSection birthInput={birthInput} targetYear={targetYear} />
 
       {/* 12-Month Horoscope Timeline, Small Limit, Dynamic Flow Stars & School Comparison */}
       <ZiWeiMonthlyHoroscopeCard ziwei={ziwei} onSelectPalace={(idx) => setActiveIdx(idx)} />

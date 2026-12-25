@@ -1466,6 +1466,8 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                       ziwei={analysis.ziwei}
                       tier={tier}
                       onUpgradeClick={() => setShowPricing(true)}
+                      birthInput={currentInput}
+                      targetYear={analysis.meta.targetYear}
                     />
                   )}
                   {activeTab === "natal" && (

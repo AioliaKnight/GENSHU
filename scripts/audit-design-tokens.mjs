@@ -24,10 +24,10 @@ const SRC = path.join(ROOT, "src");
 
 // 2026-12-24 閱讀體驗與設計紀律收斂後實測上限（ratchet 只進不退）
 const CEILINGS = {
-  hardcodedHex: 2240,
+  hardcodedHex: 2228,
   subFloorType: 7,
-  largeRadius: 1953,
-  boldWeight: 4596,
+  largeRadius: 1929,
+  boldWeight: 4507,
 };
 
 const BANNED_GOLDS = ["#c9a66b", "#c8b08a", "#c4aa80", "#d8c29d", "#d1b582"];
@@ -57,6 +57,7 @@ const MASTHEAD_PARITY_FILES = [
   "src/components/legal/LegalPageShell.tsx",
   "src/components/auth/LoginScreenClient.tsx",
   "src/components/home/AppHomeClient.tsx",
+  "src/components/brand/BrandPageClient.tsx",
 ];
 
 function walk(dir) {

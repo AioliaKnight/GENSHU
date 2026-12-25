@@ -46,7 +46,7 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `src/components/panels/MasterOverviewPanel.tsx` | 2222 |
 | `src/components/panels/NatalChartPanel.tsx` | 1710 |
 | `src/components/panels/RunesPanel.tsx` | 2107 |
-| `src/components/StudioAppClient.tsx` | 1786 |
+| `src/components/StudioAppClient.tsx` | 1788 |
 | `src/features/tarot/views/AcademyView.tsx` | 2477 |
 | `src/features/tarot/views/AtlasView.tsx` | 1633 |
 | `src/lib/engines/crossVerificationEngine.ts` | 1607 |
@@ -178,7 +178,7 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `src/lib/engines/ziweiEngine.ts` | 531 | — | 8 | `scripts/tests/01-classic-engines.mjs`, `scripts/tests/05-golden-and-fuzz.mjs`, `src/lib/engines/baziMultiYearEventEngine.ts`, `src/lib/engines/baziReverseAndRectifyEngine.ts` | — | `scripts/tests/01-classic-engines.mjs`, `scripts/tests/05-golden-and-fuzz.mjs` |
 | `src/lib/engines/ziweiFlyingStarMasterEngine.ts` | 542 | — | 10 | `scripts/tests/01-classic-engines.mjs`, `src/components/panels/ziwei/ZiWeiClassicsAndSiHuaSection.tsx`, `src/components/panels/ziwei/ZiWeiPalaceInspector.tsx`, `src/lib/engines/aiChartExportEngine.ts` | `src/components/panels/ziwei/ZiWeiClassicsAndSiHuaSection.tsx`, `src/components/panels/ziwei/ZiWeiPalaceInspector.tsx` | `scripts/tests/01-classic-engines.mjs` |
 | `src/lib/engines/ziweiHoroscopeEngine.ts` | 390 | — | 6 | `scripts/tests/01-classic-engines.mjs`, `scripts/tests/05-golden-and-fuzz.mjs`, `src/components/panels/living-chart/LivingImmersiveJourney.tsx`, `src/components/panels/ziwei/ZiWeiMonthlyHoroscopeCard.tsx` | `src/components/panels/living-chart/LivingImmersiveJourney.tsx`, `src/components/panels/ziwei/ZiWeiMonthlyHoroscopeCard.tsx` | `scripts/tests/01-classic-engines.mjs`, `scripts/tests/05-golden-and-fuzz.mjs` |
-| `src/lib/engines/ziweiStressHeatmapEngine.ts` | 187 | — | 2 | `src/lib/engines/index.ts`, `src/lib/mcp/manifest.ts` | — | — |
+| `src/lib/engines/ziweiStressHeatmapEngine.ts` | 187 | — | 3 | `src/components/panels/ziwei/ZiWeiStressHeatmapSection.tsx`, `src/lib/engines/index.ts`, `src/lib/mcp/manifest.ts` | `src/components/panels/ziwei/ZiWeiStressHeatmapSection.tsx` | — |
 
 ## 5. Layer · `src/lib/renderers` (3)
 
@@ -188,7 +188,7 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `src/lib/renderers/onboardingMonographRenderer.ts` | 528 | — | 2 | `src/components/onboarding/OnboardingArtCards.tsx`, `src/components/onboarding/RitualOnboardingClient.tsx` | — | `scripts/tests/03-api-and-routes.mjs` |
 | `src/lib/renderers/shareCardRenderer.ts` | 400 | — | 3 | `src/components/common/DestinyShareCardModal.tsx`, `src/lib/engines/index.ts`, `src/lib/engines/shareCardRenderer.ts` | — | `scripts/tests/04-editorial-guards.mjs` |
 
-## 6. Layer · `src/components/panels` (131)
+## 6. Layer · `src/components/panels` (132)
 
 | Module | Lines | Flags | Importers | Key callers | Related routes / panels | Tests |
 | :--- | ---: | :--- | ---: | :--- | :--- | :--- |
@@ -322,7 +322,8 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `src/components/panels/ziwei/ZiWeiPalaceCells.tsx` | 499 | — | 1 | `src/components/panels/ZiWeiGrid.tsx` | `src/components/panels/ZiWeiGrid.tsx` | — |
 | `src/components/panels/ziwei/ZiWeiPalaceInspector.tsx` | 741 | — | 1 | `src/components/panels/ZiWeiGrid.tsx` | `src/components/panels/ZiWeiGrid.tsx` | — |
 | `src/components/panels/ziwei/ZiWeiSixDomainsWorkbench.tsx` | 509 | — | 1 | `src/components/panels/ziwei/ZiWeiClassicsAndSiHuaSection.tsx` | `src/components/panels/ziwei/ZiWeiClassicsAndSiHuaSection.tsx` | — |
-| `src/components/panels/ZiWeiGrid.tsx` | 1124 | — | 1 | `src/components/StudioAppClient.tsx` | `src/components/StudioAppClient.tsx` | `scripts/tests/04-editorial-guards.mjs` |
+| `src/components/panels/ziwei/ZiWeiStressHeatmapSection.tsx` | 302 | — | 1 | `src/components/panels/ZiWeiGrid.tsx` | `src/components/panels/ZiWeiGrid.tsx` | — |
+| `src/components/panels/ZiWeiGrid.tsx` | 1132 | — | 1 | `src/components/StudioAppClient.tsx` | `src/components/StudioAppClient.tsx` | `scripts/tests/04-editorial-guards.mjs` |
 
 ## 7. Layer · `src/features/tarot` (39)
 
@@ -396,7 +397,7 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | Module | Lines | Flags | Importers | Key callers | Related routes / panels | Tests |
 | :--- | ---: | :--- | ---: | :--- | :--- | :--- |
 | `scripts/audit-architecture-sync.mjs` | 443 | — | 0 | — | — | — |
-| `scripts/audit-design-tokens.mjs` | 232 | — | 0 | — | — | — |
+| `scripts/audit-design-tokens.mjs` | 233 | — | 0 | — | — | — |
 | `scripts/audit-tarot-quiz.mjs` | 146 | — | 0 | — | — | — |
 | `scripts/benchmark-baziqa.mjs` | 202 | — | 0 | — | — | — |
 | `scripts/benchmark-copy-diversity.mjs` | 323 | — | 0 | — | — | `scripts/tests/04-editorial-guards.mjs` |

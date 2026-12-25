@@ -15,55 +15,31 @@ import { SiteMasthead } from "@/components/layout/SiteMasthead";
 import { BRAND_IDENTITY } from "@/lib/brand";
 import { GENSHU_MASCOT_TRIO, type MascotId } from "@/lib/mascot/genshuTrioProfile";
 import { STORAGE_KEYS, applySavedTheme } from "@/lib/storage";
-import {
-  ArrowRight,
-  ChevronDown,
-  Compass,
-  Home,
-  Layers,
-  ShieldCheck,
-  Sparkles,
-} from "lucide-react";
+import { ArrowRight, ChevronDown, Compass, ShieldCheck } from "lucide-react";
 
-const BRAND_SECTIONS = [
-  { id: "etymology", label: "起源", fullLabel: "命名起源" },
-  { id: "story", label: "故事", fullLabel: "品牌故事" },
-  { id: "philosophy", label: "觀點", fullLabel: "命理觀點" },
-  { id: "vows", label: "原則", fullLabel: "五大原則" },
-  { id: "how-it-helps", label: "用途", fullLabel: "實際用途" },
-  { id: "companions", label: "靈獸", fullLabel: "書房靈獸" },
-  { id: "cis", label: "識別", fullLabel: "視覺識別" },
-  { id: "faq", label: "問答", fullLabel: "常見問答" },
+const STORY_SECTIONS = [
+  { id: "etymology", label: "命名起源" },
+  { id: "story", label: "品牌故事" },
+  { id: "pillars", label: "四個支柱" },
+  { id: "companions", label: "書房靈獸" },
+  { id: "vows", label: "承諾與問答" },
 ] as const;
 
-type BrandSectionId = (typeof BRAND_SECTIONS)[number]["id"];
+type StorySectionId = (typeof STORY_SECTIONS)[number]["id"];
 
 const MASCOT_IDS: MascotId[] = ["xuanhu", "shuhe", "yaoni"];
 
-
 export function BrandPageClient() {
   const [isYin, setIsYin] = useState(false);
-  const [activeSection, setActiveSection] = useState<BrandSectionId>("etymology");
+  const [activeSection, setActiveSection] = useState<StorySectionId>("etymology");
   const [scrollProgress, setScrollProgress] = useState(0);
-  const [activeTaId, setActiveTaId] = useState<(typeof BRAND_IDENTITY.taFaqGroups)[number]["id"]>("career");
-  const [showAllFaqs, setShowAllFaqs] = useState(false);
+  const [activeTaId, setActiveTaId] =
+    useState<(typeof BRAND_IDENTITY.taFaqGroups)[number]["id"]>("career");
   const [openFaqKey, setOpenFaqKey] = useState<string | null>("career-0");
 
   const activeTaGroup =
-    BRAND_IDENTITY.taFaqGroups.find((g) => g.id === activeTaId) ?? BRAND_IDENTITY.taFaqGroups[0];
-  const visibleFaqEntries = showAllFaqs
-    ? BRAND_IDENTITY.taFaqGroups.flatMap((group) =>
-        group.faqs.map((faq, idx) => ({
-          key: `${group.id}-${idx}`,
-          groupLabel: group.shortLabel,
-          ...faq,
-        }))
-      )
-    : activeTaGroup.faqs.map((faq, idx) => ({
-        key: `${activeTaGroup.id}-${idx}`,
-        groupLabel: activeTaGroup.shortLabel,
-        ...faq,
-      }));
+    BRAND_IDENTITY.taFaqGroups.find((g) => g.id === activeTaId) ??
+    BRAND_IDENTITY.taFaqGroups[0];
 
   useEffect(() => {
     try {
@@ -76,1180 +52,502 @@ export function BrandPageClient() {
   useEffect(() => {
     const handleScroll = () => {
       const y = window.scrollY + 140;
-      let current: BrandSectionId = "etymology";
-      for (const sec of BRAND_SECTIONS) {
+      let current: StorySectionId = "etymology";
+      for (const sec of STORY_SECTIONS) {
         const el = document.getElementById(sec.id);
         if (el && el.offsetTop <= y) current = sec.id;
       }
       setActiveSection(current);
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      if (docHeight > 0) {
-        setScrollProgress(Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)));
-      }
+
+      const docH =
+        document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(
+        docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0
+      );
     };
-    window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const handleToggleTheme = () => {
+  const toggleTheme = () => {
     const next = !isYin;
     setIsYin(next);
-    try {
-      localStorage.setItem(STORAGE_KEYS.THEME, next ? "ink" : "paper");
+    if (typeof document !== "undefined") {
       document.documentElement.classList.toggle("theme-ink", next);
+    }
+    try {
+      window.localStorage.setItem(STORAGE_KEYS.THEME, next ? "ink" : "paper");
     } catch {
-      // ignore storage errors
+      // ignore
     }
   };
 
   return (
-    <div id="top" className="min-h-[100svh] flex flex-col relative bg-[var(--bg-page)] text-[var(--text-main)]">
-      {/* 1. Unified Song-Edition Brand Masthead */}
+    <div
+      id="top"
+      className="min-h-[100dvh] flex flex-col relative bg-[var(--bg-page)] text-[var(--text-main)]"
+    >
+      <CelestialArchivalBackdrop />
+
+      {/* Top Masthead */}
       <SiteMasthead
         maxWidthClass="max-w-6xl"
         zIndexClass="z-40"
         left={
-          <>
-            <Link href="/" className="flex items-center shrink-0 group">
-              <BrandLockup size="md" variant="seal" interactive />
-            </Link>
-            <span
-              aria-hidden="true"
-              className="hidden xl:inline-block h-3.5 w-px bg-[var(--border-strong)]/70"
-            />
-            <span className="hidden xl:inline-flex items-center text-[11.5px] font-serif-editorial tracking-[0.22em] text-[var(--text-muted)] whitespace-nowrap">
-              品牌誌
-            </span>
-          </>
+          <Link
+            href="/"
+            className="flex items-center min-w-0 min-h-[40px] group"
+            title="返回 GENSHU · 玄樞首頁"
+          >
+            <BrandLockup size="md" variant="seal" interactive />
+          </Link>
         }
         center={
           <nav
-            aria-label="品牌介紹章節導覽"
-            className="hidden lg:flex items-center gap-1 xl:gap-2 min-w-0"
+            aria-label="品牌故事章節導覽"
+            className="hidden md:flex items-center gap-1 rounded-full px-1.5 py-1 border border-[var(--border-subtle)] bg-[var(--bg-card)]/70"
           >
-            {BRAND_SECTIONS.map((sec) => {
+            {STORY_SECTIONS.map((sec) => {
               const isActive = activeSection === sec.id;
               return (
                 <a
                   key={sec.id}
                   href={`#${sec.id}`}
-                  title={sec.fullLabel}
-                  aria-label={sec.fullLabel}
-                  aria-current={isActive ? "location" : undefined}
-                  className={`relative px-2.5 py-2 text-[12.5px] font-serif-editorial tracking-[0.14em] transition-colors whitespace-nowrap ${
+                  className={`px-3 py-1 rounded-full text-xs transition-colors ${
                     isActive
-                      ? "tone-brand font-bold"
-                      : "text-[var(--text-secondary)] hover:text-[var(--text-main)] font-medium"
+                      ? "bg-[var(--accent-brand)] text-[var(--bg-page)] font-medium"
+                      : "text-[var(--text-secondary)] hover:text-[var(--text-main)]"
                   }`}
                 >
-                  <span>{sec.label}</span>
-                  <span
-                    aria-hidden="true"
-                    className={`pointer-events-none absolute left-2.5 right-2.5 bottom-0.5 h-[1.5px] transition-opacity ${
-                      isActive
-                        ? "opacity-100 bg-gradient-to-r from-transparent via-[var(--accent-gold)] to-transparent"
-                        : "opacity-0"
-                    }`}
-                  />
+                  {sec.label}
                 </a>
               );
             })}
           </nav>
         }
         right={
-          <>
-            <Link
-              href="/"
-              className="hidden sm:inline-flex min-h-[36px] items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)]/80 transition-colors btn-tactile whitespace-nowrap"
-            >
-              <Layers className="w-3.5 h-3.5 tone-gold shrink-0" />
-              <span>產品介紹</span>
-            </Link>
+          <div className="flex items-center gap-2">
+            <TaijiThemeToggle isYin={isYin} onToggle={toggleTheme} />
             <Link
               href="/home"
-              aria-label="前往 APP 首頁"
-              title="前往 APP 首頁"
-              className="inline-flex min-h-[40px] sm:min-h-[36px] items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-xl text-xs font-semibold btn-imperial btn-tactile whitespace-nowrap touch-manipulation"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium bg-[var(--accent-brand)] text-[var(--bg-page)] hover:opacity-90 transition-opacity"
             >
-              <Home className="w-3.5 h-3.5 shrink-0" />
-              <span className="sm:hidden">APP</span>
-              <span className="hidden sm:inline">APP 首頁</span>
+              <span>開始排盤</span>
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
             </Link>
-            <TaijiThemeToggle isYin={isYin} onToggle={handleToggleTheme} />
-          </>
-        }
-        bottom={
-          <div className="h-[1.5px] w-full bg-transparent overflow-hidden" aria-hidden="true">
-            <div
-              style={{ width: `${scrollProgress}%` }}
-              className="h-full bg-gradient-to-r from-[var(--accent-brand)] via-[var(--accent-gold)] to-[var(--accent-cinnabar)] transition-[width] duration-150 ease-out"
-            />
           </div>
         }
       />
 
-      <main className="flex-1">
-        {/* 2. Brand Manifesto Hero — Song-Edition Archival Monograph */}
-        <section className="relative overflow-hidden border-b border-[var(--border-subtle)]/80 py-7 sm:py-9 lg:py-10">
-          <CelestialArchivalBackdrop motif="sumi" className="opacity-35" />
+      {/* Reading progress hairline */}
+      <div
+        aria-hidden="true"
+        className="sticky top-14 z-30 h-[2px] w-full bg-transparent pointer-events-none"
+      >
+        <div
+          className="h-full bg-[var(--accent-gold)] transition-[width] duration-150 ease-out"
+          style={{ width: `${scrollProgress}%` }}
+        />
+      </div>
 
-          {/* Delicate Armillary Meridian Watermark (theme-adaptive, zero visual noise) */}
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 640 640"
-            fill="none"
-            className="pointer-events-none select-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[480px] sm:w-[620px] h-[480px] sm:h-[620px] text-[var(--accent-gold)] opacity-[0.16]"
-          >
-            <circle cx="320" cy="320" r="290" stroke="currentColor" strokeWidth="0.75" strokeDasharray="3 7" />
-            <circle cx="320" cy="320" r="228" stroke="currentColor" strokeWidth="0.65" />
-            <circle cx="320" cy="320" r="164" stroke="currentColor" strokeWidth="0.55" strokeDasharray="2 6" />
-            <line x1="320" y1="16" x2="320" y2="624" stroke="currentColor" strokeWidth="0.5" />
-            <line x1="16" y1="320" x2="624" y2="320" stroke="currentColor" strokeWidth="0.5" />
-            <circle cx="320" cy="92" r="2.5" fill="currentColor" />
-            <circle cx="320" cy="548" r="2.5" fill="currentColor" />
-            <circle cx="92" cy="320" r="2.5" fill="currentColor" />
-            <circle cx="548" cy="320" r="2.5" fill="currentColor" />
-          </svg>
+      <main className="relative z-10 flex-1">
+        {/* Opening Hero — Quiet Museum Editorial Cover */}
+        <section className="max-w-4xl mx-auto px-4 sm:px-6 pt-10 pb-8 sm:pt-14 sm:pb-10 text-center space-y-5">
+          <div className="flex justify-center">
+            <BrandEmblem size={44} />
+          </div>
 
-          <div className="relative max-w-5xl mx-auto px-4 sm:px-8">
-            {/* Architectural Song-Folio Corner Registration Marks */}
-            <div className="relative px-2 py-4 sm:px-10 sm:py-8">
-              <span aria-hidden="true" className="hidden sm:block pointer-events-none absolute top-0 left-0 w-5 h-5 border-t border-l border-[var(--accent-gold)]/55" />
-              <span aria-hidden="true" className="hidden sm:block pointer-events-none absolute top-0 right-0 w-5 h-5 border-t border-r border-[var(--accent-gold)]/55" />
-              <span aria-hidden="true" className="hidden sm:block pointer-events-none absolute bottom-0 left-0 w-5 h-5 border-b border-l border-[var(--accent-gold)]/55" />
-              <span aria-hidden="true" className="hidden sm:block pointer-events-none absolute bottom-0 right-0 w-5 h-5 border-b border-r border-[var(--accent-gold)]/55" />
+          <p className="text-xs tracking-[0.22em] uppercase text-[var(--accent-brand)]">
+            {BRAND_IDENTITY.brandStory.eyebrow}
+          </p>
 
-              {/* Quiet Vertical Monograph Marginalia (Desktop Only) */}
-              <div
-                aria-hidden="true"
-                style={{ writingMode: "vertical-rl" }}
-                className="hidden lg:flex items-center gap-3 pointer-events-none select-none absolute left-2 top-1/2 -translate-y-1/2 text-[11.5px] font-serif-editorial tracking-[0.38em] text-[var(--text-muted)]/65"
-              >
-                <span>卷首</span>
-                <span className="w-px h-6 bg-[var(--accent-gold)]/45" />
-                <span>品牌誌</span>
-              </div>
-              <div
-                aria-hidden="true"
-                style={{ writingMode: "vertical-rl" }}
-                className="hidden lg:flex items-center gap-3 pointer-events-none select-none absolute right-2 top-1/2 -translate-y-1/2 text-[11.5px] font-mono tracking-[0.26em] uppercase text-[var(--text-muted)]/55"
-              >
-                <span>FOLIO I</span>
-                <span className="w-px h-6 bg-[var(--accent-gold)]/45" />
-                <span>GENSHU</span>
-              </div>
+          <h1 className="font-serif-editorial text-3xl sm:text-5xl leading-[1.24] tracking-tight text-[var(--text-main)]">
+            {BRAND_IDENTITY.brandStory.headline}
+          </h1>
 
-              <div className="text-center space-y-7 sm:space-y-9">
-                {/* Ceremonial Brand Seal Crest + Archival Hairline Colophon (Replaces SaaS Pill) */}
-                <div className="flex flex-col items-center gap-4">
-                  <div className="relative inline-flex items-center justify-center p-2 rounded-full border border-[var(--accent-gold)]/35 bg-[var(--bg-page)]/65">
-                    <span
-                      aria-hidden="true"
-                      className="pointer-events-none absolute -inset-1.5 rounded-full border border-[var(--border-subtle)]/70"
-                    />
-                    <BrandEmblem size={40} variant="seal" className="rounded-full" />
-                  </div>
+          <p className="max-w-2xl mx-auto text-[15px] sm:text-base leading-[1.9] text-[var(--text-secondary)]">
+            {BRAND_IDENTITY.brandStory.subheadline}
+          </p>
 
-                  <div className="inline-flex items-center justify-center gap-3 sm:gap-4 max-w-full">
-                    <span
-                      aria-hidden="true"
-                      className="h-px w-8 sm:w-16 bg-gradient-to-r from-transparent to-[var(--accent-gold)]/65"
-                    />
-                    <span
-                      aria-hidden="true"
-                      className="w-1.5 h-1.5 rotate-45 bg-[var(--accent-gold)]/80 shrink-0"
-                    />
-                    <span className="text-[11.5px] sm:text-xs font-mono tracking-[0.26em] uppercase tone-gold font-semibold">
-                      ABOUT · {BRAND_IDENTITY.fullName}
-                    </span>
-                    <span
-                      aria-hidden="true"
-                      className="w-1.5 h-1.5 rotate-45 bg-[var(--accent-gold)]/80 shrink-0"
-                    />
-                    <span
-                      aria-hidden="true"
-                      className="h-px w-8 sm:w-16 bg-gradient-to-l from-transparent to-[var(--accent-gold)]/65"
-                    />
-                  </div>
-                </div>
+          <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
+            <Link
+              href="/home"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium bg-[var(--accent-brand)] text-[var(--bg-page)] hover:opacity-90 transition-opacity"
+            >
+              <Compass className="w-4 h-4" aria-hidden="true" />
+              <span>免費排盤・看懂自己的命盤</span>
+            </Link>
+            <Link
+              href="/research"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm border border-[var(--border-strong)] text-[var(--text-main)] hover:border-[var(--accent-brand)] transition-colors"
+            >
+              <span>查閱典籍與天文實算方法</span>
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </Link>
+          </div>
 
-                {/* Editorial Display Headline & Poetic Lead */}
-                <div className="space-y-5">
-                  <h1 className="font-serif-editorial text-3xl sm:text-[46px] lg:text-[52px] font-bold tracking-[0.06em] leading-[1.28] text-[var(--text-main)] text-balance max-w-3xl mx-auto">
-                    {BRAND_IDENTITY.brandStory.headline}
-                  </h1>
-                  <p className="editorial-prose text-sm sm:text-[15.5px] leading-[1.95] text-[var(--text-secondary)] max-w-xl mx-auto">
-                    {BRAND_IDENTITY.brandStory.subheadline}
-                  </p>
-                </div>
-
-                {/* Calligraphic Inscription Motto with Vermilion Seal Chop */}
-                <figure className="flex flex-col items-center gap-3.5 pt-1">
-                  <span
-                    aria-hidden="true"
-                    className="w-20 h-px bg-gradient-to-r from-transparent via-[var(--accent-gold)]/55 to-transparent"
-                  />
-                  <blockquote className="inline-flex items-center justify-center gap-2.5 flex-wrap px-2 text-sm sm:text-[17px] font-serif-editorial tracking-[0.18em] text-[var(--text-main)]">
-                    <span>「{BRAND_IDENTITY.cisMotto}」</span>
-                    <GenshuSeal size={52} />
-                  </blockquote>
-                  <span
-                    aria-hidden="true"
-                    className="w-20 h-px bg-gradient-to-r from-transparent via-[var(--accent-gold)]/55 to-transparent"
-                  />
-                </figure>
-
-                {/* Gallery-Proportioned Actions */}
-                <div className="flex flex-wrap items-center justify-center gap-3.5 pt-2">
-                  <Link
-                    href="/home"
-                    className="btn-imperial btn-tactile px-7 py-3 rounded-full text-xs sm:text-sm font-semibold tracking-[0.06em] inline-flex items-center gap-2 touch-manipulation"
-                  >
-                    <Home className="w-4 h-4" />
-                    <span>前往 APP 首頁</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
-                  <Link
-                    href="/"
-                    className="btn-secondary btn-tactile px-6 py-3 rounded-full text-xs sm:text-sm font-semibold tracking-[0.06em] inline-flex items-center gap-2 touch-manipulation"
-                  >
-                    <Layers className="w-4 h-4 tone-gold" />
-                    <span>瀏覽產品介紹</span>
-                  </Link>
-                </div>
-              </div>
-            </div>
+          <div className="pt-4">
+            <SongColophonRule caption={BRAND_IDENTITY.cisMotto} />
           </div>
         </section>
 
-        {/* 3. Section 01: Brand Etymology (GENSHU · 玄 · 樞) */}
-        <section id="etymology" className="scroll-mt-20 max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div className="space-y-2 max-w-2xl">
-              <div className="text-[11.5px] font-mono tracking-[0.2em] uppercase tone-brand font-bold">
-                01 · {BRAND_IDENTITY.brandEtymology.eyebrow}
-              </div>
-              <h2 className="font-serif-editorial text-2xl sm:text-[32px] font-bold tracking-[0.03em] leading-snug">
-                {BRAND_IDENTITY.brandEtymology.title}
-              </h2>
-            </div>
-            <p className="text-xs sm:text-sm text-[var(--text-muted)] max-w-md leading-[1.85]">
+        {/* Chapter 01 — Etymology: Why GENSHU · 玄樞 */}
+        <section
+          id="etymology"
+          className="scroll-mt-20 max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-6"
+        >
+          <header className="space-y-2 max-w-2xl">
+            <p className="text-xs tracking-[0.18em] text-[var(--accent-brand)]">
+              CHAPTER I · {BRAND_IDENTITY.brandEtymology.eyebrow}
+            </p>
+            <h2 className="font-serif-editorial text-2xl sm:text-3xl text-[var(--text-main)]">
+              {BRAND_IDENTITY.brandEtymology.title}
+            </h2>
+            <p className="text-sm sm:text-[15px] leading-[1.85] text-[var(--text-secondary)]">
               {BRAND_IDENTITY.brandEtymology.lead}
             </p>
-          </div>
+          </header>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 border-y border-[var(--border-subtle)] divide-y md:divide-y-0 md:divide-x divide-[var(--border-subtle)]">
-            {BRAND_IDENTITY.brandEtymology.items.map((item, idx) => (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {BRAND_IDENTITY.brandEtymology.items.map((item) => (
               <article
                 key={item.glyph}
-                className={`relative overflow-hidden py-5 sm:py-6 flex flex-col justify-between gap-4 ${
-                  idx === 0 ? "md:pr-9" : idx === 1 ? "md:px-9" : "md:pl-9"
-                }`}
+                className="surface-card rounded-lg p-5 border border-[var(--border-subtle)] flex flex-col justify-between gap-4"
               >
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none select-none absolute -right-1 top-3 font-serif-editorial text-7xl sm:text-8xl font-bold text-[var(--accent-gold)] opacity-[0.07] leading-none"
-                >
-                  {item.glyph === "GENSHU" ? "書" : item.glyph}
-                </span>
-                <div className="relative space-y-3.5">
-                  <div className="flex items-baseline justify-between gap-2 pb-1">
-                    <span
-                      className={
-                        item.glyph === "GENSHU"
-                          ? "font-display-latin text-2xl sm:text-[28px] font-bold tracking-[0.18em]"
-                          : "font-serif-editorial text-4xl sm:text-5xl font-bold leading-none"
-                      }
-                    >
+                <div className="space-y-2">
+                  <div className="flex items-baseline justify-between gap-2">
+                    <span className="font-serif-editorial text-2xl sm:text-3xl text-[var(--accent-brand)]">
                       {item.glyph}
                     </span>
-                    <span className="text-[11.5px] font-mono tracking-[0.14em] tone-gold font-bold">
+                    <span className="text-xs text-[var(--text-muted)]">
                       {item.roman}
                     </span>
                   </div>
-                  <div className="pl-3 border-l-2 border-[var(--accent-gold)]/55 text-xs font-semibold tone-brand leading-relaxed">
+                  <p className="text-xs text-[var(--accent-gold)]">
                     {item.source}
-                  </div>
-                  <p className="text-xs sm:text-[14px] leading-[1.92] text-[var(--text-secondary)]">
-                    {item.meaning}
                   </p>
                 </div>
+                <p className="text-sm leading-[1.8] text-[var(--text-secondary)]">
+                  {item.meaning}
+                </p>
               </article>
             ))}
           </div>
-
-          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 pt-1 text-xs font-serif-editorial tracking-[0.2em] text-[var(--text-muted)]">
-            <span>以玄觀心</span>
-            <span aria-hidden="true" className="w-1 h-1 rotate-45 bg-[var(--accent-gold)]/70" />
-            <span>以樞定軸</span>
-            <span aria-hidden="true" className="w-1 h-1 rotate-45 bg-[var(--accent-gold)]/70" />
-            <span>以書載道</span>
-          </div>
         </section>
 
-        {/* 4. Section 02: Brand Story & Dual Mirror Pillars */}
-        <div aria-hidden className="ornament-divider mx-auto flex max-w-6xl items-center gap-4 px-4 sm:px-6 py-2 opacity-70"><span className="h-px flex-1 bg-[var(--accent-gold)]/40" /><span className="block h-2 w-2 rotate-45 border border-[var(--accent-gold)]" /><span className="block h-1.5 w-1.5 rounded-full bg-[var(--accent-cinnabar)]" /><span className="block h-2 w-2 rotate-45 border border-[var(--accent-gold)]" /><span className="h-px flex-1 bg-[var(--accent-gold)]/40" /></div>
-        <section id="story" className="scroll-mt-20 border-y border-[var(--border-subtle)]/80 bg-[var(--bg-card)]/45 py-6 sm:py-8">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-              <div className="lg:col-span-7 space-y-6">
-                <div className="space-y-2.5">
-                  <div className="text-[11.5px] font-mono tracking-[0.2em] uppercase tone-brand font-bold">
-                    02 · 品牌故事
-                  </div>
-                  <h2 className="font-serif-editorial text-2xl sm:text-[32px] font-bold tracking-[0.03em] leading-[1.3]">
-                    {BRAND_IDENTITY.manifestoLead}
-                  </h2>
-                </div>
-                <div className="space-y-4 text-[14.5px] sm:text-[15.5px] leading-[1.98] tracking-[0.015em] text-[var(--text-secondary)] max-w-[60ch]">
-                  {BRAND_IDENTITY.brandStory.paragraphs.map((para, i) => (
-                    <p key={i}>{para}</p>
+        {/* Chapter 02 — Brand Story, Founder's Letter & Three-Act Chronicle */}
+        <section
+          id="story"
+          className="scroll-mt-20 border-y border-[var(--border-subtle)] bg-[var(--bg-card)]/40 py-8 sm:py-10"
+        >
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+              {/* Main Story Narrative */}
+              <div className="lg:col-span-7 space-y-4">
+                <p className="text-xs tracking-[0.18em] text-[var(--accent-brand)]">
+                  CHAPTER II · 品牌故事
+                </p>
+                <h2 className="font-serif-editorial text-2xl sm:text-3xl text-[var(--text-main)]">
+                  在喧囂的命理網頁之外，留一張安靜的書桌
+                </h2>
+                <div className="space-y-4 text-[15px] leading-[1.95] text-[var(--text-secondary)]">
+                  {BRAND_IDENTITY.brandStory.paragraphs.map((para, idx) => (
+                    <p key={idx}>{para}</p>
                   ))}
-                  <p className="pt-2 pl-4 border-l-2 border-[var(--accent-brand)]/60 font-serif-editorial text-[var(--text-main)] leading-[1.95]">
-                    {BRAND_IDENTITY.manifestoBody}
+                </div>
+                <p className="pt-2 font-serif-editorial text-base text-[var(--text-main)] border-l-2 border-[var(--accent-gold)] pl-4">
+                  {BRAND_IDENTITY.brandStory.closingMotto}
+                </p>
+              </div>
+
+              {/* Founder's Letter Folio */}
+              <aside className="lg:col-span-5 surface-card rounded-lg p-5 sm:p-6 border border-[var(--border-strong)] space-y-4">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="space-y-1">
+                    <p className="text-xs tracking-[0.16em] text-[var(--accent-brand)]">
+                      {BRAND_IDENTITY.founderLetter.eyebrow}
+                    </p>
+                    <h3 className="font-serif-editorial text-xl text-[var(--text-main)]">
+                      {BRAND_IDENTITY.founderLetter.title}
+                    </h3>
+                  </div>
+                  <span
+                    aria-hidden="true"
+                    className="w-8 h-8 rounded border border-[var(--accent-cinnabar)] text-[var(--accent-cinnabar)] font-serif-editorial text-sm flex items-center justify-center shrink-0"
+                  >
+                    {BRAND_IDENTITY.founderLetter.sealChar}
+                  </span>
+                </div>
+
+                <div className="space-y-3 text-sm leading-[1.88] text-[var(--text-secondary)]">
+                  {BRAND_IDENTITY.founderLetter.paragraphs.map((p, idx) => (
+                    <p key={idx}>{p}</p>
+                  ))}
+                </div>
+
+                <div className="pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between gap-3">
+                  <GenshuSeal size={56} />
+                  <p className="text-right text-xs text-[var(--text-muted)]">
+                    — {BRAND_IDENTITY.founderLetter.signature}
                   </p>
                 </div>
-              </div>
-
-              <div className="lg:col-span-5 space-y-4">
-                <figure className="rounded-2xl overflow-hidden border border-[var(--border-subtle)] surface-card">
-                  <img
-                    src="/brand/landing-dual-mirror.jpg"
-                    alt="東方羅經與西洋星盤雙鏡映照概念視覺"
-                    className="w-full aspect-[16/9] object-cover dark:brightness-[0.84] dark:contrast-[1.05]"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <figcaption className="px-4 py-2.5 border-t border-[var(--border-subtle)]/80 flex items-center justify-between gap-2 text-[11.5px] text-[var(--text-muted)]">
-                    <span className="font-mono tracking-[0.14em] tone-gold font-semibold">PLATE I</span>
-                    <span className="font-serif-editorial tracking-[0.06em]">東方羅經 × 西洋星盤雙鏡映照</span>
-                  </figcaption>
-                </figure>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {BRAND_IDENTITY.pillars.map((pillar) => (
-                    <div
-                      key={pillar.id}
-                      className="rounded-xl p-4 surface-card border border-[var(--border-subtle)] space-y-1.5"
-                    >
-                      <div className="text-xs font-mono font-bold tone-gold">
-                        {pillar.code}
-                      </div>
-                      <div className="text-xs font-bold text-[var(--text-main)] leading-snug">
-                        {pillar.title}
-                      </div>
-                      <p className="text-[11.5px] leading-relaxed text-[var(--text-muted)]">
-                        {pillar.evidence}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </div>
+              </aside>
             </div>
 
-            {/* Founder's Study Note */}
-            <div className="mt-8 relative surface-card rounded-2xl p-6 sm:p-8 border border-[var(--border-subtle)] overflow-hidden">
-              <span aria-hidden="true" className="pointer-events-none absolute top-0 left-0 w-4 h-4 border-t border-l border-[var(--accent-gold)]/55" />
-              <span aria-hidden="true" className="pointer-events-none absolute top-0 right-0 w-4 h-4 border-t border-r border-[var(--accent-gold)]/55" />
-              <span aria-hidden="true" className="pointer-events-none absolute bottom-0 left-0 w-4 h-4 border-b border-l border-[var(--accent-gold)]/55" />
-              <span aria-hidden="true" className="pointer-events-none absolute bottom-0 right-0 w-4 h-4 border-b border-r border-[var(--accent-gold)]/55" />
-
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                <div className="lg:col-span-4 space-y-2.5">
-                  <div className="text-[11.5px] font-mono tracking-[0.18em] uppercase tone-gold font-bold">
-                    {BRAND_IDENTITY.founderLetter.eyebrow}
-                  </div>
-                  <h3 className="font-serif-editorial text-lg sm:text-xl font-bold text-[var(--text-main)] leading-snug">
-                    {BRAND_IDENTITY.founderLetter.title}
-                  </h3>
-                </div>
-                <div className="lg:col-span-8 space-y-4 lg:border-l lg:border-[var(--border-subtle)]/80 lg:pl-7">
-                  {BRAND_IDENTITY.founderLetter.paragraphs.map((p, idx) => (
-                    <p key={idx} className="text-xs sm:text-[14.5px] leading-[1.95] text-[var(--text-secondary)]">
-                      {p}
-                    </p>
-                  ))}
-                  <div className="pt-2 flex items-center justify-end gap-2.5">
-                    <span className="text-xs font-serif-editorial tracking-[0.16em] text-[var(--text-muted)]">
-                      {BRAND_IDENTITY.founderLetter.signature}
-                    </span>
-                    <span
-                      aria-hidden="true"
-                      className="inline-flex items-center justify-center w-6 h-6 rounded-[3px] bg-[var(--seal-cinnabar)] text-[12px] leading-none font-serif-editorial font-bold text-[var(--seal-paper)] select-none -rotate-2"
-                    >
-                      {BRAND_IDENTITY.founderLetter.sealChar}
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Three-Act Brand Chronicle */}
-            <div className="mt-8 pt-7 border-t border-[var(--border-subtle)]/85 space-y-6">
-              <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
-                <div className="space-y-1">
-                  <div className="text-[11.5px] font-mono tracking-[0.2em] uppercase tone-gold font-bold">
-                    CHRONICLE · 品牌演進三章
-                  </div>
-                  <h3 className="font-serif-editorial text-lg sm:text-xl font-bold text-[var(--text-main)]">
-                    從一張安靜的書桌，走到隨你呼吸的當代命理書房
-                  </h3>
-                </div>
-                <span className="text-xs text-[var(--text-muted)]">
-                  每一步更新，都回到「準確、溫潤、無壓力」三個起點
-                </span>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+            {/* Three-Act Chronicle */}
+            <div className="space-y-3 pt-2">
+              <p className="text-xs tracking-[0.16em] text-[var(--text-muted)]">
+                玄樞三幕・從起心動念到日常活盤
+              </p>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 {BRAND_IDENTITY.brandChronicle.map((act) => (
-                  <article
+                  <div
                     key={act.numeral}
-                    className="surface-card rounded-2xl p-5 sm:p-6 border border-[var(--border-subtle)] flex flex-col justify-between gap-4"
+                    className="surface-card rounded-lg p-4 border border-[var(--border-subtle)] space-y-2"
                   >
-                    <div className="space-y-3">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-[var(--accent-gold)]/45 font-serif-editorial text-sm font-bold tone-gold">
-                          {act.numeral}
-                        </span>
-                        <span className="text-[11.5px] font-mono tracking-[0.12em] text-[var(--text-muted)]">
-                          {act.en}
-                        </span>
-                      </div>
-                      <div className="space-y-1">
-                        <div className="text-[11.5px] font-semibold tone-brand tracking-[0.06em]">
-                          {act.phase}
-                        </div>
-                        <h4 className="font-serif-editorial text-base font-bold text-[var(--text-main)] leading-snug">
-                          {act.title}
-                        </h4>
-                      </div>
-                      <p className="text-xs sm:text-[13.5px] leading-[1.9] text-[var(--text-secondary)]">
-                        {act.narrative}
-                      </p>
+                    <div className="flex items-center gap-2 text-xs text-[var(--accent-brand)]">
+                      <span className="font-serif-editorial text-base text-[var(--accent-gold)]">
+                        {act.numeral}
+                      </span>
+                      <span>{act.phase}</span>
                     </div>
-                    <div className="pt-3 border-t border-[var(--border-subtle)]/70 text-[11.5px] text-[var(--text-muted)] flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-gold)] shrink-0" aria-hidden="true" />
-                      <span>{act.milestone}</span>
-                    </div>
-                  </article>
+                    <h3 className="font-serif-editorial text-base text-[var(--text-main)]">
+                      {act.title}
+                    </h3>
+                    <p className="text-[13.5px] leading-[1.78] text-[var(--text-secondary)]">
+                      {act.narrative}
+                    </p>
+                    <p className="pt-1 text-xs text-[var(--text-muted)]">
+                      {act.milestone}
+                    </p>
+                  </div>
                 ))}
               </div>
             </div>
           </div>
         </section>
 
-        {/* 5. Section 03: Metaphysics Perspectives & Seven Pillars of Destiny */}
-        <section id="philosophy" className="scroll-mt-20 max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-7">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div className="space-y-2 max-w-2xl">
-              <div className="text-[11.5px] font-mono tracking-[0.2em] uppercase tone-gold font-bold">
-                03 · {BRAND_IDENTITY.coreMetaphor.label}
-              </div>
-              <h2 className="font-serif-editorial text-2xl sm:text-[32px] font-bold tracking-[0.03em] leading-snug">
-                {BRAND_IDENTITY.coreMetaphor.title}
-              </h2>
-            </div>
-            <p className="text-xs sm:text-sm text-[var(--text-muted)] max-w-md leading-[1.85]">
-              {BRAND_IDENTITY.coreMetaphor.description}
+        {/* Chapter 03 — Four Pillars (Option A) */}
+        <section
+          id="pillars"
+          className="scroll-mt-20 max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-6"
+        >
+          <header className="space-y-2 max-w-2xl">
+            <p className="text-xs tracking-[0.18em] text-[var(--accent-brand)]">
+              CHAPTER III · 玄樞談的四件事
             </p>
-          </div>
+            <h2 className="font-serif-editorial text-2xl sm:text-3xl text-[var(--text-main)]">
+              命理、心理、AI、生活
+            </h2>
+            <p className="text-sm sm:text-[15px] leading-[1.85] text-[var(--text-secondary)]">
+              我們不把命理做成神秘黑箱，也不把 AI 包裝成神諭。每一項功能都圍繞這四個邊界展開。
+            </p>
+          </header>
 
-          {/* 3 Core Editorial Perspectives — Clean Hairline Dividers */}
-          <div className="grid grid-cols-1 md:grid-cols-3 border-y border-[var(--border-subtle)] divide-y md:divide-y-0 md:divide-x divide-[var(--border-subtle)]">
-            {BRAND_IDENTITY.philosophyPerspectives.map((item, idx) => (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {BRAND_IDENTITY.pillars.map((pillar) => (
               <article
-                key={item.code}
-                className={`py-7 sm:py-8 space-y-3 ${
-                  idx === 0 ? "md:pr-8" : idx === 1 ? "md:px-8" : "md:pl-8"
-                }`}
+                key={pillar.id}
+                className="surface-card rounded-lg p-5 border border-[var(--border-subtle)] flex flex-col justify-between gap-3"
               >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-[11.5px] font-mono tracking-[0.14em] tone-gold font-bold">
-                    {item.code}
-                  </span>
-                  <span className="text-[11.5px] font-mono text-[var(--text-muted)]">
-                    {item.en}
-                  </span>
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between gap-2 text-xs">
+                    <span className="text-[var(--accent-brand)] font-medium">
+                      {pillar.code}
+                    </span>
+                    <span className="text-[var(--text-muted)]">
+                      {pillar.english}
+                    </span>
+                  </div>
+                  <h3 className="font-serif-editorial text-lg text-[var(--text-main)]">
+                    {pillar.title}
+                  </h3>
+                  <p className="text-sm leading-[1.82] text-[var(--text-secondary)]">
+                    {pillar.summary}
+                  </p>
                 </div>
-                <h3 className="font-serif-editorial text-base sm:text-[17px] font-bold text-[var(--text-main)] leading-snug">
-                  {item.title}
-                </h3>
-                <p className="text-xs sm:text-[13.5px] leading-[1.9] text-[var(--text-secondary)]">
-                  {item.body}
+                <p className="pt-2 border-t border-[var(--border-subtle)] text-xs text-[var(--accent-gold)]">
+                  {pillar.evidence}
                 </p>
               </article>
             ))}
           </div>
+        </section>
 
-          {/* Classical Seven Pillars of Destiny */}
-          <div className="space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
-              <div className="font-serif-editorial text-base sm:text-lg font-bold text-[var(--text-main)]">
-                「一命二運三風水，四積陰德五讀書，六名七相」
-              </div>
-              <p className="text-xs text-[var(--text-muted)]">
-                看清先天格局與後天自主的分層，把力氣放在真正能掌握的地方
+        {/* Chapter 04 — Three Study Companions (4:5 Standing Artwork, No Internal VI Dump) */}
+        <section
+          id="companions"
+          className="scroll-mt-20 border-y border-[var(--border-subtle)] bg-[var(--bg-card)]/40 py-8 sm:py-10"
+        >
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-6">
+            <header className="space-y-2 max-w-2xl">
+              <p className="text-xs tracking-[0.18em] text-[var(--accent-brand)]">
+                CHAPTER IV · 書房裡的同行者
               </p>
-            </div>
+              <h2 className="font-serif-editorial text-2xl sm:text-3xl text-[var(--text-main)]">
+                玄小狐、樞小鶴、窯小猊——陪你讀盤的三位書房靈獸
+              </h2>
+              <p className="text-sm sm:text-[15px] leading-[1.85] text-[var(--text-secondary)]">
+                白晝素宣與夜間墨硯之間，三位書房靈獸依著不同情境輪流陪你：有的直率點題，有的溫潤緩解，有的替你把散落線索收束成一句記得住的提醒。
+              </p>
+            </header>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-              {BRAND_IDENTITY.sevenPillarsOfDestiny.map((stage) => (
-                <div
-                  key={stage.label}
-                  className="relative overflow-hidden surface-elevated rounded-2xl p-5 border border-[var(--border-subtle)] flex flex-col justify-between gap-3.5"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none select-none absolute right-3 top-2 font-serif-editorial text-5xl font-bold text-[var(--accent-gold)] opacity-[0.08] leading-none"
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              {MASCOT_IDS.map((id) => {
+                const m = GENSHU_MASCOT_TRIO[id];
+                return (
+                  <article
+                    key={m.id}
+                    className="surface-card rounded-lg p-5 border border-[var(--border-subtle)] flex flex-col justify-between gap-4 overflow-hidden"
                   >
-                    {stage.order}
-                  </span>
-                  <div className="relative space-y-2">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-serif-editorial text-lg font-bold tone-cinnabar">
-                        {stage.label}
-                      </span>
-                      <span
-                        className={`text-[11.5px] px-2 py-0.5 rounded-md font-bold ${
-                          stage.tier === "先天主軸"
-                            ? "pill-cinnabar"
-                            : stage.tier === "後天調適"
-                            ? "pill-gold"
-                            : "pill-jade"
-                        }`}
-                      >
-                        {stage.tier}
-                      </span>
+                    <MascotStandingScene
+                      mascot={m}
+                      className="-mx-5 -mt-5 aspect-[5/6] sm:aspect-[4/5] w-[calc(100%+2.5rem)]"
+                    />
+                    <div className="space-y-2">
+                      <div className="flex items-baseline justify-between gap-2">
+                        <h3 className="font-serif-editorial text-lg text-[var(--text-main)]">
+                          {m.nameZh}
+                        </h3>
+                        <span className="text-xs text-[var(--accent-brand)]">
+                          {m.epithet}
+                        </span>
+                      </div>
+                      <p className="text-[13.5px] leading-[1.78] text-[var(--text-secondary)]">
+                        {m.personality}
+                      </p>
+                      <p className="pt-2 border-t border-[var(--border-subtle)] text-xs text-[var(--text-muted)]">
+                        「{m.signatureMotto}」
+                      </p>
                     </div>
-                    <div className="text-xs font-bold text-[var(--text-main)]">{stage.role}</div>
-                    <p className="text-xs leading-[1.82] text-[var(--text-secondary)]">
-                      {stage.meaning}
-                    </p>
-                  </div>
-                  <div className="pt-2.5 border-t border-[var(--border-subtle)]/70 text-[11.5px] text-[var(--text-muted)]">
-                    {stage.genshuMapping}
-                  </div>
-                </div>
-              ))}
-
-              {/* 8th Slot: Editorial Synthesis Plaque */}
-              <div className="relative surface-card rounded-2xl p-5 border border-[var(--accent-gold)]/45 flex flex-col justify-between gap-3">
-                <div className="space-y-2">
-                  <div className="text-[11.5px] font-mono tracking-[0.16em] uppercase tone-gold font-bold">
-                    SYNTHESIS · 總綱
-                  </div>
-                  <h4 className="font-serif-editorial text-base font-bold text-[var(--text-main)] leading-snug">
-                    先天給出座標，後天由你掌舵
-                  </h4>
-                  <p className="text-xs leading-[1.82] text-[var(--text-secondary)]">
-                    七階之中，真正握在自己手上的修身與環境調適占了絕大多數。看懂命與運，是為了讓每一步走得更從容篤定。
-                  </p>
-                </div>
-                <div className="pt-2.5 border-t border-[var(--border-subtle)]/70 flex items-center justify-between text-[11.5px] font-serif-editorial tone-brand font-semibold">
-                  <span>一陽一陰・去繁存真</span>
-                  <span className="inline-flex items-center justify-center w-5 h-5 rounded-[3px] border border-[var(--accent-cinnabar)]/55 tone-cinnabar">
-                    樞
-                  </span>
-                </div>
-              </div>
+                  </article>
+                );
+              })}
             </div>
           </div>
         </section>
 
-        {/* 6. Section 04: Five Brand Principles & Privacy Standards */}
-        <section id="vows" className="scroll-mt-20 border-y border-[var(--border-subtle)]/80 bg-[var(--bg-card)]/45 py-6 sm:py-8">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-6">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-              <div className="space-y-2 max-w-2xl">
-                <div className="text-[11.5px] font-mono tracking-[0.2em] uppercase tone-brand font-bold">
-                  04 · 五大原則
-                </div>
-                <h2 className="font-serif-editorial text-2xl sm:text-[32px] font-bold tracking-[0.03em] leading-snug">
-                  我們如何對待你的命盤與信任
-                </h2>
-              </div>
-              <p className="text-xs sm:text-sm text-[var(--text-muted)] max-w-md leading-[1.85]">
-                從天文計算、典籍詮釋到隱私保存，這五項原則貫穿玄樞的每一個頁面。
+        {/* Chapter 05 — Five Commitments + Audience FAQ */}
+        <section
+          id="vows"
+          className="scroll-mt-20 max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-8"
+        >
+          <div className="space-y-5">
+            <header className="space-y-2 max-w-2xl">
+              <p className="text-xs tracking-[0.18em] text-[var(--accent-brand)]">
+                CHAPTER V · 承諾與邊界
               </p>
-            </div>
+              <h2 className="font-serif-editorial text-2xl sm:text-3xl text-[var(--text-main)]">
+                我們對每一位讀者的五個約定
+              </h2>
+            </header>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-              {/* Left 7 cols: Spacious Hairline Editorial Vow Ledger */}
-              <div className="lg:col-span-7 border-y border-[var(--border-subtle)] divide-y divide-[var(--border-subtle)]">
-                {BRAND_IDENTITY.brandVows.map((vow) => (
-                  <article key={vow.code} className="py-5 sm:py-6 flex items-start gap-4 sm:gap-5">
-                    <span className="text-xs font-mono font-bold tone-gold pt-1 shrink-0 w-7">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+              {BRAND_IDENTITY.brandVows.map((vow) => (
+                <div
+                  key={vow.code}
+                  className="surface-card rounded-lg p-4 border border-[var(--border-subtle)] space-y-2"
+                >
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="font-serif-editorial text-[var(--accent-gold)]">
                       {vow.code}
                     </span>
-                    <div className="space-y-1.5 min-w-0">
-                      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
-                        <h3 className="font-serif-editorial text-base font-bold text-[var(--text-main)]">
-                          {vow.title}
-                        </h3>
-                        <span className="text-[11.5px] font-mono text-[var(--text-muted)]">
-                          {vow.en}
-                        </span>
-                      </div>
-                      <p className="text-xs sm:text-[13.5px] leading-[1.9] text-[var(--text-secondary)]">
-                        {vow.promise}
-                      </p>
-                    </div>
-                  </article>
-                ))}
-              </div>
-
-              {/* Right 5 cols: Privacy & Ethics Charter Plaque */}
-              <div className="lg:col-span-5 surface-card rounded-2xl p-6 sm:p-7 border border-[var(--border-subtle)] space-y-5">
-                <div className="flex items-center justify-between gap-2 pb-3 border-b border-[var(--border-subtle)]/80">
-                  <div className="flex items-center gap-2 font-serif-editorial font-bold text-base">
-                    <ShieldCheck className="w-4 h-4 tone-jade" />
-                    <span>書房三項基本準則</span>
+                    <ShieldCheck
+                      className="w-3.5 h-3.5 text-[var(--accent-brand)]"
+                      aria-hidden="true"
+                    />
                   </div>
-                  <span
-                    aria-hidden="true"
-                    className="inline-flex items-center justify-center w-6 h-6 rounded-[3px] bg-[var(--seal-cinnabar)] text-[12px] leading-none font-serif-editorial font-bold text-[var(--seal-paper)] select-none -rotate-2"
-                  >
-                    約
-                  </span>
-                </div>
-                <div className="space-y-3.5">
-                  {BRAND_IDENTITY.commercialStandards.map((std, i) => (
-                    <div
-                      key={i}
-                      className="surface-elevated rounded-xl p-4 text-xs sm:text-[13px] leading-[1.88] text-[var(--text-secondary)] border border-[var(--border-subtle)]/70 flex items-start gap-3"
-                    >
-                      <span className="text-[11.5px] font-mono font-bold tone-jade pt-0.5 shrink-0">
-                        0{i + 1}
-                      </span>
-                      <span>{std}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* 7. Section 05: Real-Life Scenarios & How East × West Systems Help */}
-        <section id="how-it-helps" className="scroll-mt-20 max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-7">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div className="space-y-2 max-w-2xl">
-              <div className="text-[11.5px] font-mono tracking-[0.2em] uppercase tone-gold font-bold">
-                05 · 實際用途
-              </div>
-              <h2 className="font-serif-editorial text-2xl sm:text-[32px] font-bold tracking-[0.03em] leading-snug">
-                什麼時候打開玄樞，最能幫上你的忙？
-              </h2>
-            </div>
-            <p className="text-xs sm:text-sm text-[var(--text-secondary)] max-w-md leading-[1.85]">
-              不用等大事發生，也不必懂命理名詞——從生涯轉折、感情相處到日常決策，都有對應的工具能直接查出方向。
-            </p>
-          </div>
-
-          {/* 5 Everyday Moments — Rhythmic 2+3 Editorial Bento */}
-          <div className="grid grid-cols-1 md:grid-cols-6 gap-4">
-            {BRAND_IDENTITY.lifestyleMoments.map((moment, idx) => (
-              <div
-                key={moment.id}
-                className={`surface-card rounded-2xl p-6 border border-[var(--border-subtle)] space-y-3 ${
-                  idx < 2 ? "md:col-span-3" : "md:col-span-2"
-                }`}
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-mono font-bold tone-brand">0{idx + 1}</span>
-                  <span className="text-[11.5px] font-mono text-[var(--text-muted)]">
-                    {moment.english}
-                  </span>
-                </div>
-                <h3 className="font-serif-editorial text-base font-bold text-[var(--text-main)] leading-snug">
-                  {moment.title}
-                </h3>
-                <p className="text-xs sm:text-[13.5px] leading-[1.9] text-[var(--text-secondary)]">
-                  {moment.description}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          {/* Concrete East vs West Division of Insight with Direct Studio Links */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="surface-card rounded-2xl p-6 sm:p-7 border border-[var(--border-subtle)] flex flex-col justify-between gap-4">
-              <div className="space-y-3">
-                <div className="text-xs font-mono font-bold tone-cinnabar tracking-[0.14em]">
-                  東方五脈・看外在時機與格局
-                </div>
-                <p className="text-xs sm:text-[13.5px] leading-[1.92] text-[var(--text-secondary)]">
-                  擅長描繪大環境的順逆起伏與時間節點：今年適合主動爭取還是保守蓄力、哪個階段容易遇到貴人或變動、居家與工作空間怎麼調整比較順手，以及眼前這件事該進還是該退。
-                </p>
-              </div>
-              <div className="flex flex-wrap gap-1.5 pt-3 border-t border-[var(--border-subtle)]/75">
-                {[
-                  { label: "子平八字", href: "/bazi" },
-                  { label: "紫微斗數", href: "/ziwei" },
-                  { label: "易經梅花", href: "/iching" },
-                  { label: "奇門六壬", href: "/qimen" },
-                  { label: "京房六爻", href: "/liuyao" },
-                ].map((m) => (
-                  <Link
-                    key={m.href}
-                    href={m.href}
-                    className="text-[11.5px] px-2.5 py-1 rounded-lg surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-cinnabar)]/60 text-[var(--text-secondary)] hover:text-[var(--text-main)] transition-colors"
-                  >
-                    {m.label}
-                  </Link>
-                ))}
-              </div>
-            </div>
-
-            <div className="surface-card rounded-2xl p-6 sm:p-7 border border-[var(--border-subtle)] flex flex-col justify-between gap-4">
-              <div className="space-y-3">
-                <div className="text-xs font-mono font-bold tone-brand tracking-[0.14em]">
-                  西方五脈・看內在動機與節奏
-                </div>
-                <p className="text-xs sm:text-[13.5px] leading-[1.92] text-[var(--text-secondary)]">
-                  擅長照見你的內在需求、情緒盲點與能量運作方式：為什麼某種工作特別耗神、在感情裡真正需要什麼安全感、做決定時該聽直覺還是等情緒沉澱，並透過抽牌替當下困惑理出線索。
-                </p>
-              </div>
-              <div className="flex flex-wrap gap-1.5 pt-3 border-t border-[var(--border-subtle)]/75">
-                {[
-                  { label: "西洋星盤", href: "/natal" },
-                  { label: "人類圖", href: "/humandesign" },
-                  { label: "卡巴拉", href: "/kabbalah" },
-                  { label: "獨立塔羅", href: "/tarot-app" },
-                  { label: "盧恩靈數", href: "/runes" },
-                ].map((m) => (
-                  <Link
-                    key={m.href}
-                    href={m.href}
-                    className="text-[11.5px] px-2.5 py-1 rounded-lg surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)]/60 text-[var(--text-secondary)] hover:text-[var(--text-main)] transition-colors"
-                  >
-                    {m.label}
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* 8. Section 06: Bookroom Mascot Trio & Target Audiences */}
-        <section id="companions" className="scroll-mt-20 border-t border-[var(--border-subtle)]/80 bg-[var(--bg-card)]/45 py-6 sm:py-8">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-8">
-            <div className="space-y-6">
-              <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-                <div className="space-y-2 max-w-2xl">
-                  <div className="text-[11.5px] font-mono tracking-[0.2em] uppercase tone-brand font-bold">
-                    06 · 書房三靈獸
-                  </div>
-                  <h2 className="font-serif-editorial text-2xl sm:text-[32px] font-bold tracking-[0.03em] leading-snug">
-                    看盤之外，三位陪你過日子的書房夥伴
-                  </h2>
-                </div>
-                <p className="text-xs sm:text-sm text-[var(--text-muted)] max-w-md leading-[1.85]">
-                  玄小狐、樞小鶴與窯小猊守在你的書房裡——偶爾說句大實話、偶爾陪你喘口氣，讓每天打開命盤多一點輕鬆與溫度。
-                </p>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                {MASCOT_IDS.map((id) => {
-                  const m = GENSHU_MASCOT_TRIO[id];
-                  return (
-                    <div
-                      key={m.id}
-                      className="surface-card rounded-2xl p-5 border border-[var(--border-subtle)] flex flex-col justify-between gap-4"
-                    >
-                      <MascotStandingScene mascot={m} className="-mx-5 -mt-5 aspect-[5/6] sm:aspect-[4/5] w-[calc(100%+2.5rem)]" />
-                      <div className="flex items-center gap-4">
-                        <div className="min-w-0 space-y-0.5">
-                          <div className="flex items-center gap-2">
-                            <h3 className="font-serif-editorial text-base font-bold text-[var(--text-main)]">
-                              {m.nameZh}
-                            </h3>
-                            <span className="text-[11.5px] font-mono uppercase tone-gold font-bold">
-                              {m.nameEn}
-                            </span>
-                          </div>
-                          <div className="text-[11.5px] font-semibold tone-brand">{m.epithet}</div>
-                          <div className="text-[11.5px] text-[var(--text-muted)]">{m.species}</div>
-                        </div>
-                      </div>
-                      <div className="space-y-2.5 pt-3 border-t border-[var(--border-subtle)]/70">
-                        <div className="text-[11.5px] font-medium tone-gold">
-                          氣質底色：{m.archetypeTag}
-                        </div>
-                        <p className="text-xs leading-[1.85] text-[var(--text-secondary)]">
-                          守護領域：{m.domain}
-                        </p>
-                        <blockquote className="pl-3 border-l-2 border-[var(--accent-gold)]/50 text-xs font-serif-editorial leading-[1.8] text-[var(--text-main)]">
-                          「{m.signatureMotto}」
-                        </blockquote>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Target Audiences */}
-            <div className="space-y-5">
-              <div className="text-[11.5px] font-mono tracking-[0.2em] uppercase text-[var(--text-muted)]">
-                誰適合使用玄樞
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                {BRAND_IDENTITY.targetAudiences.map((aud) => (
-                  <div
-                    key={aud.id}
-                    className="surface-card rounded-2xl p-5 border border-[var(--border-subtle)] flex flex-col justify-between gap-4"
-                  >
-                    <div className="space-y-2">
-                      <div className="text-[11.5px] font-mono tracking-[0.14em] uppercase tone-gold">
-                        {aud.english}
-                      </div>
-                      <h3 className="text-base font-bold text-[var(--text-main)]">{aud.label}</h3>
-                      <p className="text-xs sm:text-[13px] leading-[1.85] text-[var(--text-secondary)]">
-                        {aud.promise}
-                      </p>
-                    </div>
-                    <div className="flex flex-wrap gap-1.5 pt-2.5 border-t border-[var(--border-subtle)]/80">
-                      {aud.primaryModules.map((mod) => (
-                        <span
-                          key={mod}
-                          className="text-xs px-2.5 py-0.5 rounded-full tag-neutral"
-                        >
-                          {mod}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* 9. Section 07: Visual Identity, Song-Kiln Palette & Brand Sanctuaries (#cis) */}
-            <div id="cis" className="scroll-mt-24 pt-6 border-t border-[var(--border-subtle)]/80 space-y-6">
-              <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-                <div className="space-y-2 max-w-2xl">
-                  <div className="text-[11.5px] font-mono tracking-[0.2em] uppercase tone-gold font-bold">
-                    07 · 視覺識別與宋瓷美學
-                  </div>
-                  <h2 className="font-serif-editorial text-2xl sm:text-[32px] font-bold tracking-[0.03em] leading-snug">
-                    {BRAND_IDENTITY.aestheticCharter.title}
-                  </h2>
-                </div>
-                <p className="text-xs sm:text-sm text-[var(--text-muted)] max-w-md leading-[1.85]">
-                  {BRAND_IDENTITY.aestheticCharter.subtitle}
-                </p>
-              </div>
-
-              {/* Emblem Anatomy + Interactive Yang/Yin Preview */}
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-                <div className="lg:col-span-5 surface-card rounded-2xl p-6 sm:p-7 border border-[var(--border-subtle)] flex flex-col justify-between gap-6">
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="text-[11.5px] font-mono tracking-[0.16em] uppercase tone-gold font-bold">
-                      EMBLEM · 品牌徽印解構
-                    </span>
-                    <button
-                      type="button"
-                      onClick={handleToggleTheme}
-                      className="px-3 py-1 rounded-full text-[11.5px] font-semibold surface-elevated border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-[var(--text-secondary)] hover:text-[var(--text-main)] transition-colors cursor-pointer touch-manipulation"
-                    >
-                      體驗{isYin ? "陽・素宣" : "陰・墨硯"}
-                    </button>
-                  </div>
-
-                  <div className="py-4 flex flex-col items-center justify-center gap-4 text-center">
-                    <div className="relative p-3 rounded-full border border-[var(--accent-gold)]/40 bg-[var(--bg-page)]/80">
-                      <span
-                        aria-hidden="true"
-                        className="pointer-events-none absolute -inset-2 rounded-full border border-dashed border-[var(--border-strong)]/60"
-                      />
-                      <BrandEmblem size={68} variant="seal" className="rounded-full" />
-                    </div>
-                    <div className="space-y-1">
-                      <div className="font-display-latin text-base font-bold tracking-[0.22em] text-[var(--text-main)]">
-                        GENSHU · 玄樞
-                      </div>
-                      <div className="text-xs text-[var(--text-muted)]">
-                        刀筆圓相 × 太極陰陽 × 宋窯天青印
-                      </div>
-                    </div>
-                  </div>
-
-                  <p className="text-xs leading-[1.85] text-[var(--text-secondary)] pt-3 border-t border-[var(--border-subtle)]/70">
-                    外環取宋代書畫「一筆圓相」，象徵在變動裡仍能圓融自守；內核融合陰陽太極的呼吸弧線，提醒順境與逆境本是一體兩面，懂得以靜制動，心就能穩在樞軸之上。
+                  <h3 className="font-serif-editorial text-[15px] text-[var(--text-main)]">
+                    {vow.title}
+                  </h3>
+                  <p className="text-[13px] leading-[1.75] text-[var(--text-secondary)]">
+                    {vow.promise}
                   </p>
                 </div>
+              ))}
+            </div>
+          </div>
 
-                {/* Song-Kiln 6 Pigment Specimens */}
-                <div className="lg:col-span-7 surface-card rounded-2xl p-6 sm:p-7 border border-[var(--border-subtle)] flex flex-col justify-between gap-5">
-                  <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
-                    <span className="text-[11.5px] font-mono tracking-[0.16em] uppercase tone-brand font-bold">
-                      PALETTE · 宋瓷六韻色票
-                    </span>
-                    <span className="text-xs text-[var(--text-muted)]">
-                      零高飽和螢光色・全站純平面零陰影
-                    </span>
-                  </div>
+          {/* Audience-Centered FAQ */}
+          <div id="faq" className="scroll-mt-24 pt-6 border-t border-[var(--border-subtle)] space-y-5">
+            <div className="space-y-2">
+              <p className="text-xs tracking-[0.16em] text-[var(--accent-brand)]">
+                READER GUIDE · 常見問答
+              </p>
+              <h3 className="font-serif-editorial text-xl sm:text-2xl text-[var(--text-main)]">
+                依照你此刻的處境，看看玄樞怎麼陪你
+              </h3>
+            </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                    {BRAND_IDENTITY.kilnColorSpecimens.map((swatch) => (
-                      <div
-                        key={swatch.nameEn}
-                        className="rounded-xl overflow-hidden border border-[var(--border-subtle)] surface-elevated flex flex-col"
-                      >
-                        <div
-                          style={{ backgroundColor: swatch.hex }}
-                          className={`h-14 px-3 py-2 flex items-end justify-between border-b border-[var(--border-subtle)]/60 ${
-                            swatch.isDarkSwatch ? "text-[#F7F2E8]" : "text-[#22201D]"
-                          }`}
-                        >
-                          <span className="font-serif-editorial text-xs font-bold tracking-[0.08em]">
-                            {swatch.nameZh}
-                          </span>
-                          <span className="text-[11.5px] font-mono opacity-85">
-                            {swatch.hex}
-                          </span>
-                        </div>
-                        <div className="p-3 space-y-1 flex-1">
-                          <div className="text-[11.5px] font-semibold text-[var(--text-main)]">
-                            {swatch.kilnOrigin}
-                          </div>
-                          <p className="text-[11.5px] leading-[1.65] text-[var(--text-muted)]">
-                            {swatch.usage}
-                          </p>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              {/* Three Aesthetic Charter Principles */}
-              <div className="grid grid-cols-1 md:grid-cols-3 border-y border-[var(--border-subtle)] divide-y md:divide-y-0 md:divide-x divide-[var(--border-subtle)]">
-                {BRAND_IDENTITY.aestheticCharter.principles.map((pr, idx) => (
-                  <article
-                    key={pr.code}
-                    className={`py-6 sm:py-7 space-y-2.5 ${
-                      idx === 0 ? "md:pr-7" : idx === 1 ? "md:px-7" : "md:pl-7"
+            <div className="flex flex-wrap gap-2" role="tablist" aria-label="依讀者情境篩選常見問答">
+              {BRAND_IDENTITY.taFaqGroups.map((group) => {
+                const selected = group.id === activeTaId;
+                return (
+                  <button
+                    key={group.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={selected}
+                    onClick={() => {
+                      setActiveTaId(group.id);
+                      setOpenFaqKey(`${group.id}-0`);
+                    }}
+                    className={`px-3.5 py-1.5 rounded-full text-xs transition-colors border ${
+                      selected
+                        ? "bg-[var(--accent-brand)] text-[var(--bg-page)] border-[var(--accent-brand)] font-medium"
+                        : "bg-[var(--bg-card)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:border-[var(--accent-brand)]"
                     }`}
                   >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-[11.5px] font-mono tracking-[0.14em] tone-gold font-bold">
-                        {pr.code}
-                      </span>
-                      <span className="text-[11.5px] font-mono text-[var(--text-muted)]">
-                        {pr.en}
-                      </span>
-                    </div>
-                    <h3 className="font-serif-editorial text-base font-bold text-[var(--text-main)]">
-                      {pr.title}
-                    </h3>
-                    <p className="text-xs sm:text-[13.5px] leading-[1.9] text-[var(--text-secondary)]">
-                      {pr.detail}
-                    </p>
-                  </article>
-                ))}
-              </div>
+                    {group.shortLabel}
+                  </button>
+                );
+              })}
+            </div>
 
-              {/* Brand Ecosystem Sanctuaries */}
-              <div className="space-y-4">
-                <div className="text-[11.5px] font-mono tracking-[0.2em] uppercase text-[var(--text-muted)]">
-                  玄樞書房雙館版圖
-                </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  {BRAND_IDENTITY.brandSanctuaries.map((sanc) => (
+            <div className="surface-card rounded-lg p-4 sm:p-5 border border-[var(--border-subtle)] space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 border-b border-[var(--border-subtle)]">
+                <p className="text-sm text-[var(--text-secondary)]">
+                  {activeTaGroup.howGenshuHelps}
+                </p>
+                <div className="flex flex-wrap gap-1.5">
+                  {activeTaGroup.recommendedPath.map((step) => (
                     <Link
-                      key={sanc.id}
-                      href={sanc.href}
-                      className="group surface-card rounded-2xl p-6 border border-[var(--border-subtle)] hover:border-[var(--accent-gold)]/70 transition-colors flex flex-col justify-between gap-4"
+                      key={step.href}
+                      href={step.href}
+                      className="text-xs px-2.5 py-1 rounded-full border border-[var(--border-subtle)] text-[var(--accent-brand)] hover:border-[var(--accent-brand)] transition-colors"
                     >
-                      <div className="space-y-2.5">
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="text-[11.5px] font-mono tracking-[0.14em] uppercase tone-gold font-bold">
-                            {sanc.badge}
-                          </span>
-                          <ArrowRight className="w-4 h-4 text-[var(--text-muted)] group-hover:translate-x-0.5 group-hover:text-[var(--text-main)] transition-transform" />
-                        </div>
-                        <h3 className="font-serif-editorial text-lg font-bold text-[var(--text-main)]">
-                          {sanc.name}
-                        </h3>
-                        <div className="text-xs font-semibold tone-brand">
-                          {sanc.tagline}
-                        </div>
-                        <p className="text-xs sm:text-[13.5px] leading-[1.85] text-[var(--text-secondary)]">
-                          {sanc.description}
-                        </p>
-                      </div>
+                      {step.label}
                     </Link>
                   ))}
                 </div>
               </div>
-            </div>
 
-            {/* 10. Section 08: TA-Segmented Scenarios & High-Intent FAQ Gallery (#faq) */}
-            <div id="faq" className="scroll-mt-24 pt-6 border-t border-[var(--border-subtle)]/80 space-y-5">
-              <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-                <div className="space-y-2 max-w-2xl">
-                  <div className="text-[11.5px] font-mono tracking-[0.2em] uppercase tone-brand font-bold">
-                    08 · 受眾情境與常見問答
-                  </div>
-                  <h2 className="font-serif-editorial text-2xl sm:text-[32px] font-bold tracking-[0.03em] leading-snug text-[var(--text-main)]">
-                    依你此刻的生活情境，找到最直接的解答
-                  </h2>
-                </div>
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setShowAllFaqs((prev) => !prev);
-                    }}
-                    className={`px-3.5 py-2 rounded-full text-xs font-semibold border transition-colors cursor-pointer touch-manipulation ${
-                      showAllFaqs
-                        ? "btn-imperial border-transparent"
-                        : "surface-card border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-[var(--text-secondary)] hover:text-[var(--text-main)]"
-                    }`}
-                  >
-                    {showAllFaqs ? "返回分眾檢視" : "展開全部 16 題"}
-                  </button>
-                </div>
-              </div>
-
-              {/* 4-TA Selector Grid (Zero horizontal scroll, CIS v7.5 Song hairline cards) */}
-              <div
-                role="tablist"
-                aria-label="依使用情境選擇常見問答"
-                className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"
-              >
-                {BRAND_IDENTITY.taFaqGroups.map((group) => {
-                  const selected = !showAllFaqs && activeTaId === group.id;
+              <div className="divide-y divide-[var(--border-subtle)]">
+                {activeTaGroup.faqs.map((faq, idx) => {
+                  const key = `${activeTaGroup.id}-${idx}`;
+                  const isOpen = openFaqKey === key;
                   return (
-                    <button
-                      key={group.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={selected}
-                      onClick={() => {
-                        setShowAllFaqs(false);
-                        setActiveTaId(group.id);
-                        setOpenFaqKey(`${group.id}-0`);
-                      }}
-                      className={`relative text-left rounded-2xl p-4 sm:p-5 border transition-colors cursor-pointer touch-manipulation flex flex-col justify-between gap-2.5 ${
-                        selected
-                          ? "surface-elevated border-[var(--accent-gold)]/75"
-                          : "surface-card border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
-                      }`}
-                    >
-                      <div className="flex items-center justify-between gap-2">
-                        <span
-                          className={`inline-flex items-center justify-center w-6 h-6 rounded-md border text-[11.5px] font-serif-editorial font-bold ${
-                            selected
-                              ? "border-[var(--accent-gold)]/70 tone-gold"
-                              : "border-[var(--border-subtle)] text-[var(--text-muted)]"
-                          }`}
-                        >
-                          {group.roman}
-                        </span>
-                        <span className="text-[11.5px] font-mono text-[var(--text-muted)]">
-                          {group.faqs.length} 題
-                        </span>
-                      </div>
-                      <div className="space-y-0.5">
-                        <div className={`font-serif-editorial text-sm font-bold leading-snug ${selected ? "tone-brand" : "text-[var(--text-main)]"}`}>
-                          {group.shortLabel}
-                        </div>
-                        <div className="text-[11.5px] font-mono text-[var(--text-muted)] truncate">
-                          {group.en}
-                        </div>
-                      </div>
-                      <span
-                        aria-hidden="true"
-                        className={`pointer-events-none absolute left-4 right-4 bottom-0 h-[2px] transition-opacity ${
-                          selected
-                            ? "opacity-100 bg-gradient-to-r from-transparent via-[var(--accent-gold)] to-transparent"
-                            : "opacity-0"
-                        }`}
-                      />
-                    </button>
-                  );
-                })}
-              </div>
-
-              {/* Active TA Scenario Spotlight Folio Card */}
-              {!showAllFaqs && (
-                <div className="relative surface-card rounded-2xl p-6 sm:p-7 border border-[var(--border-subtle)] overflow-hidden">
-                  <span aria-hidden="true" className="pointer-events-none absolute top-0 left-0 w-4 h-4 border-t border-l border-[var(--accent-gold)]/60" />
-                  <span aria-hidden="true" className="pointer-events-none absolute top-0 right-0 w-4 h-4 border-t border-r border-[var(--accent-gold)]/60" />
-                  <span aria-hidden="true" className="pointer-events-none absolute bottom-0 left-0 w-4 h-4 border-b border-l border-[var(--accent-gold)]/60" />
-                  <span aria-hidden="true" className="pointer-events-none absolute bottom-0 right-0 w-4 h-4 border-b border-r border-[var(--accent-gold)]/60" />
-
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-                    <div className="lg:col-span-7 space-y-3">
-                      <div className="inline-flex items-center gap-2 text-[11.5px] font-mono tracking-[0.16em] uppercase tone-gold font-bold">
-                        <span>SCENARIO {activeTaGroup.roman}</span>
-                        <span aria-hidden="true">·</span>
-                        <span>{activeTaGroup.label}</span>
-                      </div>
-                      <p className="font-serif-editorial text-base sm:text-lg font-bold text-[var(--text-main)] leading-relaxed">
-                        「{activeTaGroup.painPoint}」
-                      </p>
-                      <p className="text-xs sm:text-[13.5px] leading-[1.9] text-[var(--text-secondary)]">
-                        {activeTaGroup.howGenshuHelps}
-                      </p>
-                    </div>
-
-                    <div className="lg:col-span-5 lg:border-l lg:border-[var(--border-subtle)]/80 lg:pl-6 space-y-3">
-                      <div className="text-[11.5px] font-mono tracking-[0.16em] uppercase text-[var(--text-muted)] font-semibold">
-                        推薦閱讀動線
-                      </div>
-                      <div className="flex flex-wrap items-center gap-2">
-                        {activeTaGroup.recommendedPath.map((step, sIdx) => (
-                          <React.Fragment key={step.href}>
-                            <Link
-                              href={step.href}
-                              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)]/70 text-xs font-semibold text-[var(--text-main)] transition-colors touch-manipulation"
-                            >
-                              <span className="text-[11.5px] font-mono tone-gold">0{sIdx + 1}</span>
-                              <span>{step.label}</span>
-                            </Link>
-                            {sIdx < activeTaGroup.recommendedPath.length - 1 && (
-                              <ArrowRight className="w-3.5 h-3.5 text-[var(--text-muted)] shrink-0" aria-hidden="true" />
-                            )}
-                          </React.Fragment>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              {/* Tailored TA FAQ Accordion */}
-              <div className="divide-y divide-[var(--border-subtle)] border-y border-[var(--border-subtle)]">
-                {visibleFaqEntries.map((item) => {
-                  const isOpen = openFaqKey === item.key;
-                  return (
-                    <div key={item.key} className="py-4 sm:py-5">
+                    <div key={key} className="py-3 first:pt-0 last:pb-0">
                       <button
                         type="button"
-                        onClick={() => setOpenFaqKey(isOpen ? null : item.key)}
+                        onClick={() => setOpenFaqKey(isOpen ? null : key)}
                         aria-expanded={isOpen}
-                        className="w-full min-h-[44px] flex items-center justify-between gap-4 text-left cursor-pointer touch-manipulation"
+                        className="w-full flex items-center justify-between gap-3 text-left"
                       >
-                        <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3 min-w-0">
-                          <span className="inline-flex items-center self-start px-2.5 py-0.5 rounded-md surface-elevated border border-[var(--border-subtle)] text-[11.5px] font-medium tone-gold shrink-0">
-                            {showAllFaqs ? `${item.groupLabel} · ${item.intentTag}` : item.intentTag}
-                          </span>
-                          <span className="text-sm sm:text-[15.5px] font-serif-editorial font-semibold text-[var(--text-main)] leading-snug">
-                            {item.q}
-                          </span>
-                        </div>
+                        <span className="text-sm font-medium text-[var(--text-main)]">
+                          {faq.q}
+                        </span>
                         <ChevronDown
-                          className={`w-4 h-4 shrink-0 text-[var(--text-muted)] transition-transform duration-200 ${
+                          className={`w-4 h-4 text-[var(--text-muted)] shrink-0 transition-transform ${
                             isOpen ? "rotate-180" : ""
                           }`}
+                          aria-hidden="true"
                         />
                       </button>
                       {isOpen && (
-                        <p className="mt-3 text-xs sm:text-sm leading-[1.95] text-[var(--text-secondary)] sm:pl-1 pr-6 max-w-4xl">
-                          {item.a}
+                        <p className="mt-2.5 text-[13.5px] leading-[1.82] text-[var(--text-secondary)]">
+                          {faq.a}
                         </p>
                       )}
                     </div>
@@ -1257,83 +555,57 @@ export function BrandPageClient() {
                 })}
               </div>
             </div>
+          </div>
 
-            <SongColophonRule caption="GENSHU · 玄樞書房" />
-
-            {/* Closing Navigation Bridge — Song-Edition Gallery Colophon */}
-            <div className="relative overflow-hidden antique-frame archival-corner-frame rounded-2xl p-8 sm:p-12 text-center space-y-5">
-              <div className="song-hero-glaze" aria-hidden="true" />
-              <div className="inline-flex items-center justify-center gap-3 text-[11.5px] font-mono uppercase tracking-[0.22em] tone-gold font-bold">
-                <span aria-hidden="true" className="h-px w-8 bg-gradient-to-r from-transparent to-[var(--accent-gold)]/65" />
-                <Compass className="w-3.5 h-3.5" />
-                <span>STEP INTO THE STUDY</span>
-                <span aria-hidden="true" className="h-px w-8 bg-gradient-to-l from-transparent to-[var(--accent-gold)]/65" />
-              </div>
-              <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold tracking-[0.05em] text-[var(--text-main)]">
-                走進你的隨身自我覺察書房
-              </h2>
-              <p className="text-xs sm:text-sm text-[var(--text-secondary)] max-w-xl mx-auto leading-[1.9]">
-                免註冊、無干擾彈窗，輸入生辰即可展開東西十脈交互驗證，或直接步入獨立塔羅聖殿靜心抽牌。
-              </p>
-              <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-                <Link
-                  href="/home"
-                  className="btn-imperial btn-tactile px-7 py-3 rounded-full text-xs sm:text-sm font-semibold tracking-[0.06em] inline-flex items-center gap-2 touch-manipulation"
-                >
-                  <Home className="w-4 h-4" />
-                  <span>前往 APP 首頁</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-                <Link
-                  href="/tarot-app"
-                  className="btn-secondary btn-tactile px-6 py-3 rounded-full text-xs sm:text-sm font-semibold tracking-[0.06em] inline-flex items-center gap-2 touch-manipulation"
-                >
-                  <Sparkles className="w-4 h-4 tone-gold" />
-                  <span>探索獨立塔羅館</span>
-                </Link>
-                <Link
-                  href="/"
-                  className="btn-secondary btn-tactile px-5 py-3 rounded-full text-xs sm:text-sm font-semibold tracking-[0.06em] inline-flex items-center gap-2 touch-manipulation"
-                >
-                  <Layers className="w-4 h-4 tone-brand" />
-                  <span>瀏覽產品介紹</span>
-                </Link>
-              </div>
+          {/* Closing Invitation */}
+          <div className="surface-card rounded-lg p-6 sm:p-8 border border-[var(--border-strong)] text-center space-y-4">
+            <p className="text-xs tracking-[0.2em] text-[var(--accent-brand)]">
+              GENSHU · 玄樞
+            </p>
+            <h2 className="font-serif-editorial text-2xl sm:text-3xl text-[var(--text-main)]">
+              命盤看的是季節，日子要自己過。
+            </h2>
+            <p className="max-w-xl mx-auto text-sm leading-[1.85] text-[var(--text-secondary)]">
+              免註冊、免費排盤，你的出生資料預設只留在自己的裝置。準備好的時候，打開這面安靜的明鏡，看完就關掉頁面，好好過今天。
+            </p>
+            <div className="pt-1 flex flex-wrap items-center justify-center gap-3">
+              <Link
+                href="/home"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium bg-[var(--accent-brand)] text-[var(--bg-page)] hover:opacity-90 transition-opacity"
+              >
+                <span>進入玄樞書房</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </Link>
+              <Link
+                href="/pricing"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm border border-[var(--border-strong)] text-[var(--text-main)] hover:border-[var(--accent-brand)] transition-colors"
+              >
+                <span>查看免費與會員方案</span>
+              </Link>
             </div>
           </div>
         </section>
       </main>
 
-      {/* Unified Footer */}
-      <footer className="py-8">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 mb-6">
-          <SongColophonRule compact />
-        </div>
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[var(--text-muted)]">
-          <div className="flex items-center gap-2.5 flex-wrap justify-center sm:justify-start">
-            <BrandLockup size="sm" variant="seal" />
-            <span className="opacity-40">·</span>
-            <span>東西方命理與自我覺察書房 · 僅供文化與生活參考</span>
-          </div>
-          <div className="flex flex-wrap items-center justify-center gap-4">
-            <Link href="/home" className="hover:text-[var(--text-main)] font-medium">
-              APP 首頁
+      {/* Quiet Editorial Footer */}
+      <footer className="relative z-10 border-t border-[var(--border-subtle)] bg-[var(--bg-card)]/50">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[var(--text-muted)]">
+          <p>{BRAND_IDENTITY.fullName} — {BRAND_IDENTITY.cisMotto}</p>
+          <div className="flex flex-wrap items-center gap-4">
+            <Link href="/research" className="hover:text-[var(--text-main)] transition-colors">
+              演算與典籍
             </Link>
-            <Link href="/" className="hover:text-[var(--text-main)] font-medium">
-              產品介紹
+            <Link href="/wiki" className="hover:text-[var(--text-main)] transition-colors">
+              命理百科
             </Link>
-            <Link href="/brand" className="tone-brand font-semibold">
-              品牌介紹
-            </Link>
-            <span className="opacity-30 hidden sm:inline" aria-hidden="true">|</span>
-            <Link href="/privacy" className="hover:text-[var(--text-main)]">
+            <Link href="/privacy" className="hover:text-[var(--text-main)] transition-colors">
               隱私權政策
             </Link>
-            <Link href="/terms" className="hover:text-[var(--text-main)]">
+            <Link href="/terms" className="hover:text-[var(--text-main)] transition-colors">
               服務條款
             </Link>
-            <Link href="/support" className="hover:text-[var(--text-main)]">
-              支援與資料刪除
+            <Link href="/support" className="hover:text-[var(--text-main)] transition-colors">
+              支援中心
             </Link>
           </div>
         </div>

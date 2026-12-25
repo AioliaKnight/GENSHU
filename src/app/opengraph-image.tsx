@@ -39,7 +39,7 @@ export default function OpenGraphImage() {
         }}
       >
 
-        {hero ? (<img src={hero} width={492} height={630} style={{ position: "absolute", right: 0, top: 0, width: "492px", height: "630px", objectFit: "cover" }} />) : null}
+        {hero ? (<img src={hero} alt="GENSHU 玄樞" width={492} height={630} style={{ position: "absolute", right: 0, top: 0, width: "492px", height: "630px", objectFit: "cover" }} />) : null}
         {/* Top Brand Row */}
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "18px" }}>
