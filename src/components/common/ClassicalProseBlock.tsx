@@ -33,7 +33,7 @@ function QuoteBlock({
   if (!canon && !citation) return null;
   const chip = citation ? formatCitationChip(citation) : "";
   return (
-    <figure className="reading-well rounded-xl px-3.5 py-3 border border-[var(--border-subtle)] border-l-[3px] border-l-[var(--accent-brand)] space-y-2">
+    <figure className="reading-well rounded-lg px-3.5 py-3 border border-[var(--border-subtle)] border-l-[3px] border-l-[var(--accent-brand)] space-y-2">
       {canon && (
         <blockquote className="font-serif-editorial text-[13px] sm:text-[14.5px] leading-[1.82] text-[var(--text-main)]">
           「{canon.replace(/^「|」$/g, "")}」

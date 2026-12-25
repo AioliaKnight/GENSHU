@@ -127,6 +127,9 @@ export interface PillarDetail {
   lifeStage: string;
   selfLifeStage?: string;
   lifeStageCanon?: {
+    stage: string;
+    order: number;
+    energyTier: "旺相" | "生發" | "平穩" | "內斂";
     classicalVerse: string;
     citation: string;
     dayBranchInsight: string;
