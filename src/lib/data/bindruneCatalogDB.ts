@@ -55,7 +55,7 @@ export const BINDRUNE_RUNE_META: Record<string, BindruneRuneMeta> = {
     wuxing: "火",
     secondaryWuxing: "金",
     blessingDomain: "正財流動・資源啟動",
-    blessingPhrase: "點燃豐盛火種，讓才華與資源持續流動變現",
+    blessingPhrase: "點燃豐盛火種，讓才華與資源持續流動變現。古詩云財貨當慷慨流通。依據：《古盎格魯-撒克遜盧恩詩》Feoh",
     isAuspiciousForTattoo: true,
     hasCenterStave: true,
     segments: [
@@ -69,7 +69,7 @@ export const BINDRUNE_RUNE_META: Record<string, BindruneRuneMeta> = {
     wuxing: "土",
     secondaryWuxing: "木",
     blessingDomain: "體魄元氣・堅韌突破",
-    blessingPhrase: "注入原牛般的強大生命力與抗壓底氣",
+    blessingPhrase: "注入原牛般的強大生命力與抗壓底氣。古詩以雙角原牛喻無畏踏荒。依據：《古盎格魯-撒克遜盧恩詩》Ūr",
     isAuspiciousForTattoo: true,
     hasCenterStave: true,
     segments: [
@@ -390,6 +390,25 @@ export const BINDRUNE_RUNE_META: Record<string, BindruneRuneMeta> = {
 export const RUNE_BY_ID: Record<string, RuneDefinition> = Object.fromEntries(
   ELDER_FUTHARK_24.map((r) => [r.id, r]),
 );
+
+export interface BindruneRunePoemCanon {
+  id: string;
+  glyph: string;
+  nameZh: string;
+  runePoem: string;
+  runePoemSource: string;
+  bindruneCounsel: string;
+}
+
+/** Public-domain medieval rune-poem imagery for Bindrune composition. */
+export const BINDRUNE_RUNE_POEM_24: BindruneRunePoemCanon[] = ELDER_FUTHARK_24.map((r) => ({
+  id: r.id,
+  glyph: r.glyph,
+  nameZh: r.nameZh,
+  runePoem: r.runePoem ?? "",
+  runePoemSource: r.runePoemSource ?? "",
+  bindruneCounsel: `合符時先讀${r.nameZh}的古詩意象，再決定它在主幹上承擔啟動、守護或收成。依據：${r.runePoemSource ?? "中世紀盧恩詩"}`,
+}));
 
 /** Ranked auspicious blessing runes for each Chinese Five Element */
 export const WUXING_BLESSING_RUNES: Record<ElementName, string[]> = {

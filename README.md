@@ -4,7 +4,7 @@
 *The Human Operating Manual — East-West Scientific & Classical Synthesis*  
 **正式官網**：[https://www.genshu.app/](https://www.genshu.app/)  
 <!-- AUTO-SYNC:README-BASELINE:START -->
-**目前版本**：`v12.376`（`package.json 12.376.0` · SW `v82` · **102** 座確定性引擎 · **108** 座已稽核原典與敘事詞庫 `3585.3 KB / 55,355 行` · **245** 個公開 SEO/GEO 路由 · **18** 支 API · **132** 題塔羅測驗）
+**目前版本**：`v12.376`（`package.json 12.376.0` · SW `v82` · **102** 座確定性引擎 · **108** 座已稽核原典與敘事詞庫 `3744.2 KB / 57,199 行` · **245** 個公開 SEO/GEO 路由 · **18** 支 API · **132** 題塔羅測驗）
 <!-- AUTO-SYNC:README-BASELINE:END -->
 
 > **品牌核心宗旨**：**「一陽一陰謂之道，去繁存真謂之樞。」** **`GEN`** 代表出生原點與命理新世代（Generation），**`SHU`** 音同「書」（東西方活體百科）而字落「樞」（統籌串聯的核心中樞）。**GENSHU · 玄樞**以零誤差真太陽時與天文星曆實算立骨，整合 **108 座東西方古典原典**（即時規模見 `kbManifest.generated.ts`），讓東方五脈與西方五脈展開**跨文明交互驗證**；並透過**活盤實驗室長期回饋**與 **MCP AI 就緒事實層**，串連命理新世代，持續研發屬於 **AI 世代的新一代現代命理學**。
