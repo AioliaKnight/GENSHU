@@ -5,6 +5,7 @@
 ## [12.376.0] - 2026-12-24
 ### Changed
 - **東方公版古典詞庫就地加深（Package A）**：維持 108 座稽核詞庫，不新增檔案、不 bump 版號。`baziTwelveStagesDB.ts` 改錄《三命通會・卷二》十二長生原文，並增收《李虛中命書》《珞琭子三命消息賦注》旺相條目；`baziQiongtongDitiansuiDB.ts` 增收《五行精紀》《蘭臺妙選》；`ichingHuangjinceYilinDB.ts` 將《焦氏易林》改為六十四本卦之同卦林辭，並保留乾坤泰否關鍵變卦查詢；`ichingClassicsCanonDB.ts` 增收《火珠林》《卜法詳考》《易隱》；`fengShuiAndCyclesDB.ts` 增收《黃帝宅經》《葬書》《青囊奧語》《撼龍經》；`almanacDailyGodsDB.ts` 為二十八宿與建除十二神補《協紀辨方書》卷次原文；`daliurenCanonDB.ts` 增收《大六壬指南・心印賦》；`qimenCanonDeepDB.ts` 增收《遁甲演義》超神接氣與格局條目。新條目均附《書名・卷次》、原文與白話，並接入 `unifiedKnowledgeRegistry`。
+- **確定性文案多樣性升級（方案 C）**：流年窗口後綴改依盤指紋輪替，去掉 40 盤重複 80 次的固定收尾。小六壬日提示改為宮位 × 日主五行 × 日期指紋矩陣。總覽、財帛事業、感情人際開場與三層時間縱深收束句擴池。古典散文組裝層新增三段式（原典→白話→行動）並接入奇門、塔羅、合盤與紫微敘事。多樣性基準與 04.7 守衛同步加嚴。詞庫仍維持 108 座，未 bump 版號。
 ### Fixed
 - **內部文件全面對齊近期主線**：修正文件索引仍寫 MCP 九工具、技能與子契約未收錄 11 工具／紫微熱力圖／雙層金／Motion VI／20 館 V3 圖標、商業與品牌故事殘留 101 座引擎、CIS 手冊 Motion VI 與圖標章節錯置、sitemap 語系與測試套件舊數。L0 快照增列 MCP 工具數與 20 館圖標數；RAG 納入 Cursor 規則；`sync:audit` 擴大漂移掃描。未改執行期程式、未 bump 版號。
 - **CI 與近期主線對齊**：MCP 清單已增至 11 個工具，引擎測試改鎖定 `mingli_ziwei_stress_heatmap` 與 `mingli_pattern_catalog`；熱力圖改走共用出生資料正規化與台北曆年，化忌疊加權重先匹配十年同軸再計雙忌；契約文件與 20 館 V3 圖標規格同步現行實作。

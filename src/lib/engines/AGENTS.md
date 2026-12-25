@@ -7,7 +7,7 @@
 - Respect the strict Layer DAG (enforced by `scripts/tests/04-editorial-guards.mjs`): `src/lib/data/` -> `src/lib/utils/` -> `src/lib/engines/` -> `src/app/api/` & `src/components/`.
 - Reuse shared primitives from `src/lib/utils/mathCore.ts` (`clamp`, `round1–3`, `fnv1a32`, `mulberry32`), `astroCore.ts`, and `ganZhiCore.ts` (never re-declare local PRNG or hash helpers).
 - Route empathetic, multi-variant overview & dossier prose through `src/lib/data/overviewAndDossierNarrativeDB.ts` and `overallSynthesisEngine.ts`, maintaining plain-language accessibility alongside classical depth.
-- Compose consumer-facing classical citations and varied DaLiuRen / BaZi / LiuYao prose in `classicalProseComposer.ts`; never add a 109th lexicon file under `src/lib/data/`.
+- Compose consumer-facing classical citations and varied DaLiuRen / BaZi / LiuYao / Qimen / Tarot / Compatibility prose in `classicalProseComposer.ts`; three-part slots (原典一句 → 白話橋接 → 行動建議) must each pick independently via `pickByFingerprint`. Never add a 109th lexicon file under `src/lib/data/`.
 - Wrap all `lunar-typescript` text outputs with `toTraditionalDaoistText()` (`src/lib/data/daoistMetaphysicsDB.ts`) **before** scoring, regex matching, or returning.
 - Anchor `bazi.zodiac` strictly to LiChun (`yearZhi`), compute ZiWei Small Limit via 《紫微斗數全書》 SanHe opposite-start formula, and keep Nameology semantic WuXing separate from 5-grid stroke WuXing.
 - ZiWei multi-year Triple-Ji stress lives in `ziweiStressHeatmapEngine.ts`: borrowed-star decay `0.70` (no opposite Sha) / `0.50` (opposite Sha), overlap tiers `>= 2.5` high / `>= 1.5` watch. Reuse `calculateZiWei`; do not re-chart. Hua-Ji weight matching must prefer the more specific decadal-axis alert before generic double-Ji text.

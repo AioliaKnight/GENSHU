@@ -6,7 +6,7 @@ import {
   evaluateQimenHostGuestRelation,
 } from "../data/qimenCanonDeepDB";
 import { lookupQimen81Pattern } from "../data/qimen81PatternsDB";
-import { composeQimenBoardSummary } from "../data/multiPageNarrativeDB";
+import { composeQimenBoardProse } from "./classicalProseComposer";
 import { BRANCHES, STEMS } from "../utils/ganZhiCore";
 import { taipeiDateParts, taipeiWallTimeToDate } from "../utils/taipeiTime";
 
@@ -607,7 +607,7 @@ export function calculateLiveQimenBoard(
     bestDoorSummary: `${bestPalace.door}・${bestPalace.deity}落${bestPalace.direction}（${bestPalace.palaceName}）`,
     palaces,
     byDirection,
-    summaryNote: composeQimenBoardSummary({ seed: `${year}-${month}-${day}-${timeGZ}-${juNumber}`, jieQi, yuanName, dunType: cfg.dun, juNumber, timeGZ, boardFormation, zhiFuStar, zhiShiDoor, zhiShiDir: PALACE_META[zhiShiDestPalace].direction, relationLabel: hostGuestRelation.relationLabel, bestDir: bestPalace.direction, bestDoor: bestPalace.door, bestDeity: bestPalace.deity }),
+    summaryNote: composeQimenBoardProse({ seed: `${year}-${month}-${day}-${timeGZ}-${juNumber}`, jieQi, yuanName, dunType: cfg.dun, juNumber, timeGZ, boardFormation, zhiFuStar, zhiShiDoor, zhiShiDir: PALACE_META[zhiShiDestPalace].direction, relationLabel: hostGuestRelation.relationLabel, bestDir: bestPalace.direction, bestDoor: bestPalace.door, bestDeity: bestPalace.deity }),
     method,
     jiGong,
     darkStems: Object.fromEntries(palaces.map((p) => [p.palaceNum, p.darkStem || p.earthStem])),

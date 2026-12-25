@@ -3,7 +3,7 @@ import { dayMasterDriveCopy, dayMasterStrengthTier } from "../utils/dayMasterStr
 import { isBenignCombineTrigger, pickPrimaryTrigger } from "../utils/primaryTrigger";
 import { joinZhClause, sanitizeJoinPunctuation, stripTrailingStop, dedupeAdjacentRhythm, openingStem } from "../utils/dedupeNarrative";
 import { taipeiSeasonWindowLabel } from "../utils/taipeiTime";
-import { composeProvenanceCitations } from "./classicalProseComposer";
+import { composeProvenanceCitations, joinHighlightWithWindow } from "./classicalProseComposer";
 import { pickAntiEcho } from "../data/narrativeDiversificationDB";
 import { getTransitTensionProfile } from "../data/siteWideLexiconDB";
 import { SIXTY_JIAZI_DB } from "../data/baziSixtyJiazi";
@@ -711,7 +711,7 @@ export function buildMasterSynthesis(params: {
           : ""
       }${
         nextKPoint
-          ? ` 銜接明年 ${nextKPoint.year}（${nextKPoint.ganZhi}・K線 ${nextKPoint.close}），${joinZhClause(stripTrailingStop(nextKPoint.highlight), `${seasonWindow}即可提早卡位。`, "。")}`
+          ? ` 銜接明年 ${nextKPoint.year}（${nextKPoint.ganZhi}・K線 ${nextKPoint.close}），${joinHighlightWithWindow(nextKPoint.highlight, seasonWindow, synthSeed)}`
           : ""
       }`,
       brightSide: `流年天干【${annualGanTenGod}】推動「${ganTgProfile.careerFocus}」，且旺月（${peakMonths[0]?.monthName || "喜用月"}）轉化率明顯高於平日。`,
@@ -733,7 +733,12 @@ export function buildMasterSynthesis(params: {
       headline: `直指暗傷：忌神【${dm.jiShen.join("、")}】＋【${dm.patternName}】代價 ＋「${humanDesign.notSelf}」失控陷阱`,
       body: `${dmVern.blindSpotLead} 第一層硬傷在八字與流年：${patEd.downside} 加上今年【${annualGZ}】走【${annualGanTenGod}】，${ganTgProfile.cautionPlay} 第二層在紫微與太歲：${
         ziwei.huaJiAlerts[0]?.description || "流年四化交會處最怕執念過重，在已經沒有邊際回報的人事上繼續投入沉沒成本"
-      }（太歲狀態：${taiSuiStatus}）。第三層在心理與決策盲區：${
+      }${pickByFingerprint(synthSeed, "taisui-status", [
+        `（太歲狀態：${taiSuiStatus}）。`,
+        `今年太歲讀作「${taiSuiStatus}」。`,
+        `太歲這一層目前標為「${taiSuiStatus}」。`,
+        `把太歲狀態記成「${taiSuiStatus}」即可。`,
+      ])}第三層在心理與決策盲區：${
         primaryTension
           ? `星盤存在【${primaryTension.planetA} ${primaryTension.type} ${primaryTension.planetB}】（容許度 ${primaryTension.orb}°），`
           : ""

@@ -1020,6 +1020,56 @@ export async function run(ctx) {
       });
       assert.equal(payload, firstPass[i], `Chart ${i + 1} must be identical on repeat run`);
     }
+
+    const { calculateDailyXiaoLiuRen } = await import("@/lib/engines/nameologyEngine");
+    const { calculateBazi } = await import("@/lib/engines/baziEngine");
+    const { taipeiWallTimeToDate } = await import("@/lib/utils/taipeiTime");
+    const pinnedNow = taipeiWallTimeToDate(2026, 6, 15, 10, 30);
+    const dailyTips = [];
+    const wealthOpenings = [];
+    const loveOpenings = [];
+    const bannedNeedles = ["大凶", "凶煞警戒", "即可提早卡位", "GitHub", "github.com"];
+    for (const input of charts) {
+      const res = runUnifiedAnalysis(input);
+      const bazi = calculateBazi(input);
+      const tipA = calculateDailyXiaoLiuRen({
+        now: pinnedNow,
+        dayMaster: bazi.dayMaster.gan,
+        favorableElements: bazi.dayMaster.xiYong,
+        chartSeed: `${bazi.pillars.map((p) => p.ganZhi).join("")}|${input.date}|${input.time}`,
+      }).dailyActionTip;
+      const tipB = calculateDailyXiaoLiuRen({
+        now: pinnedNow,
+        dayMaster: bazi.dayMaster.gan,
+        favorableElements: bazi.dayMaster.xiYong,
+        chartSeed: `${bazi.pillars.map((p) => p.ganZhi).join("")}|${input.date}|${input.time}`,
+      }).dailyActionTip;
+      assert.equal(tipA, tipB, "Daily action tip must be byte-identical on repeat run");
+      dailyTips.push(tipA);
+      wealthOpenings.push((res.crossVerification.userLifeSynthesis?.wealthAndCareerPlaybook || "").replace(/[\s，。、；：！？「」『』（）()·・—\-]/g, "").slice(0, 8));
+      loveOpenings.push((res.crossVerification.userLifeSynthesis?.loveAndSocialGuide || "").replace(/[\s，。、；：！？「」『』（）()·・—\-]/g, "").slice(0, 8));
+      const corpus = [
+        res.masterSynthesis.chapters.map((c) => c.body).join("\n"),
+        res.crossVerification.userLifeSynthesis?.wealthAndCareerPlaybook || "",
+        res.crossVerification.userLifeSynthesis?.loveAndSocialGuide || "",
+        tipA,
+        res.qimen?.strategyNote || "",
+        res.natalTarot?.tarotElementAdvice || "",
+      ].join("\n");
+      for (const bad of bannedNeedles) {
+        assert.equal(corpus.includes(bad), false, `Consumer copy must omit banned phrase: ${bad}`);
+      }
+      assert.equal(corpus.includes("不是") && /不是[^。！？\n]{1,28}而是/.test(corpus), false, "Consumer copy must omit 不是...而是 loops");
+    }
+    assert.ok(new Set(dailyTips).size >= 30, `Daily tips must yield >= 30 distinct lines across 40 charts, got ${new Set(dailyTips).size}`);
+    const wealthMax = Math.max(...[...wealthOpenings.reduce((m, s) => m.set(s, (m.get(s) || 0) + 1), new Map()).values()]);
+    const loveMax = Math.max(...[...loveOpenings.reduce((m, s) => m.set(s, (m.get(s) || 0) + 1), new Map()).values()]);
+    assert.ok(wealthMax <= 8, `No single wealth/career opening may dominate more than 8/40 charts, got ${wealthMax}`);
+    assert.ok(loveMax <= 8, `No single relationship opening may dominate more than 8/40 charts, got ${loveMax}`);
+
+    const { OVERVIEW_CHAPTER1_OPENINGS, OVERVIEW_CHAPTER2_OPENINGS } = await import("@/lib/data/overviewAndDossierNarrativeDB");
+    assert.ok(OVERVIEW_CHAPTER1_OPENINGS.length >= 16, "Chapter 1 openings must expand to at least 16 variants");
+    assert.ok(OVERVIEW_CHAPTER2_OPENINGS.length >= 16, "Chapter 2 openings must expand to at least 16 variants");
   });
 
   await test("04.8 Portrait, Standing Scene & Tarot Card Frames Must Not Crop Artwork", async () => {

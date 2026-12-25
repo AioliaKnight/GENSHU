@@ -35,6 +35,7 @@ import type {
   TarotSpreadResult,
 } from "../types";
 import { fnv1a32, mulberry32 } from "../utils/mathCore";
+import { composeTarotNatalAdvice, composeThreePartProse } from "./classicalProseComposer";
 
 /**
  * 嚴格遵守黃金黎明古典規範：
@@ -311,7 +312,13 @@ export function calculateNatalTarot(
       astro: year.astro,
       meaning: year.uprightMeaning,
     },
-    tarotElementAdvice: `你的八字喜用【${xiYong.join("、")}】，在塔羅占卜中每逢抽到「${baziToTarotEl[xiYong[0] || "木"]}」正位牌時，通常代表該選項與你的先天好運高度同頻。`,
+    tarotElementAdvice: composeTarotNatalAdvice({
+      fingerprint: `${input.date}|${targetYear}|${soul.name}|${year.name}|${xiYong.join("")}`,
+      xiYong,
+      suitHint: baziToTarotEl[xiYong[0] || "木"],
+      soulName: soul.name,
+      yearName: year.name,
+    }),
   };
 }
 
@@ -1475,11 +1482,28 @@ export function drawTarotSpread(input: DrawTarotInput): TarotSpreadResult {
   const revNames = cards.filter((c) => c.isReversed).map((c) => c.name).join("、");
   const narrativeArc: TarotNarrativeArc = {
     origin: cleanT(
-      pickT("arc-o", [
-        `從【${firstCard.positionLabel}：${firstCard.name}${firstCard.isReversed ? "逆位" : "正位"}】起步，現階段的核心底色落在「${firstCard.keywords.slice(0, 2).join("、")}」。`,
-        `開局由【${firstCard.positionLabel}・${firstCard.name}（${firstCard.isReversed ? "逆" : "正"}）】定錨，先把「${firstCard.keywords.slice(0, 2).join("、")}」擺上檯面成為後續推演的起點。`,
-        `整組局勢從【${firstCard.name}（${firstCard.positionLabel}）】展開，代表眼前一切變數都圍繞著「${firstCard.keywords.slice(0, 2).join("、")}」發酵。`,
-      ])
+      composeThreePartProse({
+        fingerprint: `${seed}|${spread.id}|arc-o`,
+        salt: "tarot-arc-origin",
+        canonPool: [
+          `從【${firstCard.positionLabel}：${firstCard.name}${firstCard.isReversed ? "逆位" : "正位"}】起步，現階段的核心底色落在「${firstCard.keywords.slice(0, 2).join("、")}」。`,
+          `開局由【${firstCard.positionLabel}・${firstCard.name}（${firstCard.isReversed ? "逆" : "正"}）】定錨，先把「${firstCard.keywords.slice(0, 2).join("、")}」擺上檯面。`,
+          `整組局勢從【${firstCard.name}（${firstCard.positionLabel}）】展開，變數圍繞「${firstCard.keywords.slice(0, 2).join("、")}」。`,
+          `偉特牌陣以首牌【${firstCard.name}】定調，位置在【${firstCard.positionLabel}】。`,
+        ],
+        bridgePool: [
+          `白話來說，你現在最需要先承認的現場，就是「${firstCard.keywords[0] || "當下課題"}」。`,
+          `換成生活語言：先把眼前這張牌的氣氛看清楚，再談後面怎麼走。`,
+          `先抓住起點的情緒與條件，其餘牌義可以稍後再展開。`,
+          `先問自己：此刻最真實的狀態，比較接近「${firstCard.keywords.slice(0, 2).join("、")}」的哪一面。`,
+        ],
+        actionPool: [
+          "今天先寫下一個與首牌課題相關的具體觀察，不必急著下結論。",
+          "把起點收成一個可完成的小動作，讓後續牌位有地方落地。",
+          "先處理與首牌最相關的那一件生活小事，再展開其餘牌義。",
+          "用一句話向自己重述現況，確認你讀到的是現場而不是想像。",
+        ],
+      }).text
     ),
     tension: cleanT(
       tensionRelation
@@ -1501,10 +1525,28 @@ export function drawTarotSpread(input: DrawTarotInput): TarotSpreadResult {
       ])
     ),
     exit: cleanT(
-      pickT("arc-exit", [
-        `本週具體出口：圍繞終局主牌「${finalCard.name}」的核心關鍵（${finalCard.keywords.slice(0, 2).join("、")}），在 48 小時內完成一個可驗證的小步實測動作，不要停留在空想。`,
-        `行動落地點直指終局牌【${finalCard.name}】：先鎖定「${finalCard.keywords.slice(0, 2).join("、")}」做一次具體交付或表態，讓結果給你真實回饋。`,
-      ])
+      composeThreePartProse({
+        fingerprint: `${seed}|${spread.id}|arc-exit`,
+        salt: "tarot-arc-exit",
+        canonPool: [
+          `終局主牌「${finalCard.name}」把出口收在「${finalCard.keywords.slice(0, 2).join("、")}」。`,
+          `牌陣把落地點指向【${finalCard.name}】，關鍵詞是「${finalCard.keywords.slice(0, 2).join("、")}」。`,
+          `收束看【${finalCard.positionLabel}：${finalCard.name}】，提醒你把趨勢做成可驗證的一步。`,
+          `偉特讀法以末牌【${finalCard.name}】作為行動出口，而不是宿命定案。`,
+        ],
+        bridgePool: [
+          "白話來說，現在需要的是一次小規模實測，而不是再寫一版完整計畫。",
+          "換成生活語言：先交出一個看得到結果的動作，讓回饋替你校正方向。",
+          "出口要落在四十八小時內做得到的那一件事。",
+          "把牌面提醒收成生活動作，完成後再決定要不要加碼。",
+        ],
+        actionPool: [
+          `本週圍繞「${finalCard.keywords.slice(0, 2).join("、")}」，在四十八小時內完成一個可驗證的小步。`,
+          `先鎖定「${finalCard.keywords[0] || finalCard.name}」做一次具體交付或表態。`,
+          "選一個可撤回的嘗試，記下結果後再調整下一步。",
+          "今晚只推進與終局牌相符的那一步，其餘先放下。",
+        ],
+      }).text
     ),
     echo: cleanT(
       pickT("arc-echo", [

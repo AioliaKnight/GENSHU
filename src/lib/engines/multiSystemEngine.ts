@@ -27,6 +27,7 @@ import { calculateNatalChart } from "./natalChartEngine";
 import { buildMasterSynthesis } from "./overallSynthesisEngine";
 import { buildPersonalDeepProfile } from "./personalProfileEngine";
 import { calculateLiveQimenBoard } from "./qimenLiveEngine";
+import { composeQimenStrategyProse } from "./classicalProseComposer";
 import { calculateBirthRune } from "./runesEngine";
 import { calculateNatalTarot } from "./tarotEngine";
 import { calculateZiWei } from "./ziweiEngine";
@@ -94,11 +95,13 @@ export function calculateQimen(bazi: BaziResult): QimenSnapshot {
     zhiFuStar: zhiFuLabel,
     zhiShiDoor: zhiShiLabel,
     auspiciousDirection,
-    strategyNote: `【${board.jieQi}${board.yuanName}・${board.dunType}${board.juNumber}局${board.boardFormation !== "常規活局" ? `・${board.boardFormation}` : ""}】（拆補轉盤正宗定局）值符【${board.zhiFuStar}】、值使【${board.zhiShiDoor}】落${auspiciousDirection}；主客呈「${board.hostGuestRelation.relationLabel}」。${
-      isAuspiciousDoor
-        ? "三吉門或景門當令，格局偏吉，利於主動出擊、合作談判與品牌曝光。"
-        : "值使偏守成或競逐，宜深耕系統壁壘、嚴守風險底線並避開無謂消耗。"
-    }`,
+    strategyNote: composeQimenStrategyProse({
+      fingerprint: `${board.dateLabel}|${board.timeLabel}|${board.juNumber}|${board.zhiFuStar}|${board.zhiShiDoor}|${bazi.dayMaster.gan}`,
+      header: `【${board.jieQi}${board.yuanName}・${board.dunType}${board.juNumber}局${board.boardFormation !== "常規活局" ? `・${board.boardFormation}` : ""}】（拆補轉盤正宗定局）值符【${board.zhiFuStar}】、值使【${board.zhiShiDoor}】落${auspiciousDirection}；主客呈「${board.hostGuestRelation.relationLabel}」`,
+      isAuspiciousDoor,
+      zhiShiDoor: board.zhiShiDoor,
+      relationLabel: board.hostGuestRelation.relationLabel,
+    }),
   };
 }
 
