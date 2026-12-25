@@ -212,6 +212,16 @@ export function composeTemporalLayerSynthesis(params: {
     `以【${params.dayMasterLabel}・${params.patternName}】為底色，正行【${params.currentDaYunGanZhi}】大運（${params.currentDaYunAgeRange}），交會 ${params.targetYear}【${params.annualGZ}・${params.annualGanTenGod}】流年，主軸順著喜用【${params.primaryXi}】節奏走最省力。`,
     `在【${params.currentDaYunGanZhi}】十年大運（${params.currentDaYunAgeRange}）與 ${params.targetYear}【${params.annualGZ}】流年的交點上，【${params.dayMasterLabel}・${params.patternName}】的本命特質遇上【${params.annualGanTenGod}】課題，緊扣喜用【${params.primaryXi}】最能發揮優勢。`,
     `拉長到【${params.currentDaYunGanZhi}】大運（${params.currentDaYunAgeRange}）來看，今年 ${params.targetYear}（${params.annualGZ}・${params.annualGanTenGod}）正好替【${params.dayMasterLabel}・${params.patternName}】打開新的節奏調整窗，順應喜用【${params.primaryXi}】即可從容應對。`,
+    `把【${params.dayMasterLabel}】放回【${params.currentDaYunGanZhi}】這十年（${params.currentDaYunAgeRange}），${params.targetYear} 年的【${params.annualGanTenGod}】課題比較像季節轉換，跟著喜用【${params.primaryXi}】安排進退即可。`,
+    `【${params.patternName}】遇上 ${params.targetYear}【${params.annualGZ}】，不必一次改寫人生；先在【${params.currentDaYunGanZhi}】大運的舞台上，把喜用【${params.primaryXi}】做成一件可交付的事。`,
+    `十年主軸仍是【${params.currentDaYunGanZhi}】（${params.currentDaYunAgeRange}），今年 ${params.annualGZ} 只是其中一格。${params.dayMasterLabel}日主把力氣留給喜用【${params.primaryXi}】，年底會比較踏實。`,
+    `讀這段時間縱深，先記大運【${params.currentDaYunGanZhi}】，再記流年【${params.annualGZ}・${params.annualGanTenGod}】。${params.patternName}的優勢要靠喜用【${params.primaryXi}】才能落地。`,
+    `${params.targetYear} 年並沒有脫離【${params.currentDaYunGanZhi}】大運（${params.currentDaYunAgeRange}）。對【${params.dayMasterLabel}・${params.patternName}】而言，順喜用【${params.primaryXi}】比追逐短期熱鬧更穩。`,
+    `若把人生看成三層：本命【${params.patternName}】、大運【${params.currentDaYunGanZhi}】、流年【${params.annualGZ}】。今年先處理【${params.annualGanTenGod}】帶來的具體功課，並以喜用【${params.primaryXi}】當指南。`,
+    `【${params.currentDaYunGanZhi}】大運走到 ${params.currentDaYunAgeRange}，交會 ${params.targetYear} 的【${params.annualGZ}】。${params.dayMasterLabel}不必與整年對撞，抓住喜用【${params.primaryXi}】的窗口就夠。`,
+    `這一年的收尾很單純：大運仍由【${params.currentDaYunGanZhi}】定調，流年【${params.annualGZ}】提出【${params.annualGanTenGod}】考題，${params.patternName}用喜用【${params.primaryXi}】作答。`,
+    `把視野從單月拉回【${params.currentDaYunGanZhi}】十年與 ${params.targetYear}【${params.annualGZ}】的交會。${params.dayMasterLabel}・${params.patternName}只要守住喜用【${params.primaryXi}】，節奏就不容易散。`,
+    `時間縱深的最後一句：你仍走在【${params.currentDaYunGanZhi}】（${params.currentDaYunAgeRange}），今年 ${params.annualGZ} 帶來【${params.annualGanTenGod}】。${params.dayMasterLabel}把日常對準喜用【${params.primaryXi}】，就是最省力的走法。`,
   ];
 
   const natalNarratives = strongNatal

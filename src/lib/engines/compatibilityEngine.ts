@@ -25,6 +25,7 @@ import { calculateNatalChart } from "./natalChartEngine";
 import { calculateZiWei } from "./ziweiEngine";
 import { calculateHumanDesign } from "./humanDesignEngine";
 import { analyzeHumanDesignComposite } from "../data/humanDesignCompositeDB";
+import { composeCompatLensNarrative } from "./classicalProseComposer";
 
 // Compatibility Synastry (Three-System Deep Engine: BaZi + ZiWei 48-Palace Flying SiHua + Western 7-Planet 28-Pair Synastry + 3 Distinct Lenses)
 export function calculateCompatibility(personA: BirthInput, personB: BirthInput): CompatibilityResult {
@@ -673,7 +674,12 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
       grade,
       roleTag: archetypeEntry.relationTag,
       headline: archetypeEntry.title,
-      narrative: `${archetypeEntry.chemistryStory}（甲方為【${a.dayMaster.gan}${a.dayMaster.element}・${stemTraitA.title}】，乙方為【${b.dayMaster.gan}${b.dayMaster.element}・${stemTraitB.title}】。）`,
+      narrative: composeCompatLensNarrative({
+        fingerprint: `${compatSeedKey}|all`,
+        lens: "all",
+        factLine: `${archetypeEntry.chemistryStory}甲方為【${a.dayMaster.gan}${a.dayMaster.element}・${stemTraitA.title}】，乙方為【${b.dayMaster.gan}${b.dayMaster.element}・${stemTraitB.title}】。`,
+        detail: "",
+      }),
       roleSplit: {
         aRole: `${a.dayMaster.gan}${a.dayMaster.element}・${stemTraitA.title}`,
         bRole: `${b.dayMaster.gan}${b.dayMaster.element}・${stemTraitB.title}`,
@@ -702,7 +708,12 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
       grade: gradeFromScore(romanceScore),
       roleTag: `伴侶默契・${branchDetail.type === "六合" ? "夫妻宮六合" : hasZhiFriction ? "節奏磨合型" : archetypeEntry.relationTag}`,
       headline: archetypeEntry.romanceHeadline,
-      narrative: `從親密關係拆解：甲方【${a.dayMaster.gan}${a.dayMaster.element}】屬於${stemTraitA.romanceRole}，乙方【${b.dayMaster.gan}${b.dayMaster.element}】屬於${stemTraitB.romanceRole}。雙方月亮落在${ncA.moonSign}與${ncB.moonSign}，${branchDetail.romance}`,
+      narrative: composeCompatLensNarrative({
+        fingerprint: `${compatSeedKey}|romance`,
+        lens: "romance",
+        factLine: `甲方【${a.dayMaster.gan}${a.dayMaster.element}】屬於${stemTraitA.romanceRole}，乙方【${b.dayMaster.gan}${b.dayMaster.element}】屬於${stemTraitB.romanceRole}。`,
+        detail: `雙方月亮落在${ncA.moonSign}與${ncB.moonSign}，${branchDetail.romance}`,
+      }),
       roleSplit: {
         aRole: stemTraitA.romanceRole,
         bRole: stemTraitB.romanceRole,
@@ -767,7 +778,12 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
       grade: gradeFromScore(businessScore),
       roleTag: `合夥分工・${aFeedsB === "補喜用" && bFeedsA === "補喜用" ? "雙向帶財" : businessScore >= 78 ? "高戰力拍檔" : "需明確權責"}`,
       headline: archetypeEntry.businessHeadline,
-      narrative: `從商業實戰拆解：甲方【${a.dayMaster.gan}${a.dayMaster.element}】天然適合擔任「${stemTraitA.businessRole}」（優勢：${stemTraitA.businessEdge}），乙方【${b.dayMaster.gan}${b.dayMaster.element}】天然適合擔任「${stemTraitB.businessRole}」（優勢：${stemTraitB.businessEdge}）。${branchDetail.business}`,
+      narrative: composeCompatLensNarrative({
+        fingerprint: `${compatSeedKey}|business`,
+        lens: "business",
+        factLine: `甲方【${a.dayMaster.gan}${a.dayMaster.element}】天然適合擔任「${stemTraitA.businessRole}」（優勢：${stemTraitA.businessEdge}），乙方【${b.dayMaster.gan}${b.dayMaster.element}】天然適合擔任「${stemTraitB.businessRole}」（優勢：${stemTraitB.businessEdge}）。`,
+        detail: branchDetail.business,
+      }),
       roleSplit: {
         aRole: `${stemTraitA.businessRole}（${stemTraitA.businessEdge}）`,
         bRole: `${stemTraitB.businessRole}（${stemTraitB.businessEdge}）`,

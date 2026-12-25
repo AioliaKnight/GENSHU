@@ -3,6 +3,8 @@
 > Active recent releases (`v12.230`–latest). Older historical releases are preserved in [`docs/archive/CHANGELOG_ARCHIVE.md`](./docs/archive/CHANGELOG_ARCHIVE.md).
 
 ## [12.376.0] - 2026-12-24
+### Changed
+- **確定性文案多樣性升級（方案 C）**：流年窗口後綴改依盤指紋輪替，去掉 40 盤重複 80 次的固定收尾。小六壬日提示改為宮位 × 日主五行 × 日期指紋矩陣。總覽、財帛事業、感情人際開場與三層時間縱深收束句擴池。古典散文組裝層新增三段式（原典→白話→行動）並接入奇門、塔羅、合盤與紫微敘事。多樣性基準與 04.7 守衛同步加嚴。詞庫仍維持 108 座，未 bump 版號。
 ### Fixed
 - **內部文件全面對齊近期主線**：修正文件索引仍寫 MCP 九工具、技能與子契約未收錄 11 工具／紫微熱力圖／雙層金／Motion VI／20 館 V3 圖標、商業與品牌故事殘留 101 座引擎、CIS 手冊 Motion VI 與圖標章節錯置、sitemap 語系與測試套件舊數。L0 快照增列 MCP 工具數與 20 館圖標數；RAG 納入 Cursor 規則；`sync:audit` 擴大漂移掃描。未改執行期程式、未 bump 版號。
 - **CI 與近期主線對齊**：MCP 清單已增至 11 個工具，引擎測試改鎖定 `mingli_ziwei_stress_heatmap` 與 `mingli_pattern_catalog`；熱力圖改走共用出生資料正規化與台北曆年，化忌疊加權重先匹配十年同軸再計雙忌；契約文件與 20 館 V3 圖標規格同步現行實作。

@@ -14,6 +14,7 @@
  */
 
 import type { ZiWeiPalaceView, ZiWeiResult } from "../types";
+import { pickByFingerprint } from "../utils/mathCore";
 import { computeZiWeiFlyingSiHua } from "./ziweiSiHuaFeiXingDB";
 import {
   ZIWEI_TWELVE_PALACE_CANONS,
@@ -534,7 +535,20 @@ export function synthesizePalaceReading(
     auxClauses.push(buildDiversifiedAuxClause(diversitySeed, "nativeJi", nativeJi.name));
   }
 
-  const plainSummary = `${lead}${starPlainClause}${auxClauses.length > 0 ? auxClauses.join("；") + "。" : ""}`;
+  const palaceBridge = `${lead}${starPlainClause}${auxClauses.length > 0 ? auxClauses.join("；") + "。" : ""}`;
+  const palacePrinciple = palCanon?.palacePrinciple || `${palFull}宜合三方四正一起參看。`;
+  const canonLine = pickByFingerprint(diversitySeed, "zw-canon", [
+    palacePrinciple,
+    `${palFull}所主之事，先回到宮職本身，再看星曜如何落地。`,
+    `讀${palFull}，須對照對宮與三合，不宜只看單星。`,
+    `${palacePrinciple.replace(/。$/, "")}，仍須合鄰宮一起看。`,
+  ]);
+  const bridgeLine = pickByFingerprint(diversitySeed, "zw-bridge", [
+    palaceBridge,
+    `換成白話：${palaceBridge}`,
+    `生活裡比較接近這樣的畫面：${palaceBridge}`,
+    `先抓住這一宮的現場：${palaceBridge}`,
+  ]);
 
   // Build balanced Strengths & Watchouts (never generic boilerplate!)
   const strengths: string[] = [];
@@ -642,6 +656,14 @@ export function synthesizePalaceReading(
     ? palActions.caution
     : palActions.steady;
   const classicalBasis = getPalaceClassicalBasis(palFull, majorNames[0]);
+  const actionLine = pickByFingerprint(diversitySeed, "zw-action", [
+    actionCue,
+    `可執行的一步：${actionCue.replace(/。$/, "")}。`,
+    `本週先做這件事：${actionCue.replace(/。$/, "")}。`,
+    `把提醒收成動作：${actionCue.replace(/。$/, "")}。`,
+  ]);
+  const endStop = (s: string) => (/[。！？]$/u.test(s) ? s : `${s}。`);
+  const plainSummary = `${endStop(canonLine)}${endStop(bridgeLine)}${endStop(actionLine)}`;
 
   return {
     headline,
@@ -716,7 +738,12 @@ export function buildZiWeiSixDomains(ziwei: ZiWeiResult): ZiWeiLifeArenaDossier[
         "空宮借星",
       headline: syn.headline,
       tone: syn.tone,
-      summary: `${contextual || "本宮能量以三方會照為主。"}${flySuffix ? ` ${flySuffix}` : ""}`,
+      summary: `${contextual || pickByFingerprint(`${sp.id}|${p.index}|${p.heavenlyStem}`, "zw-domain-fallback", [
+        "本宮能量以三方會照為主，先看鄰宮如何互相調度。",
+        "此宮重點在會照與對宮，單看坐星容易漏掉現場。",
+        "這一領域先讀三方四正，再回到日常生活的具體選擇。",
+        "宮位本身提供舞台，真正的節奏要合對宮一起看。",
+      ])}${flySuffix ? ` ${flySuffix}` : ""}`,
       strength: syn.strengths[0],
       watchout: syn.watchouts[0],
       action: syn.actionCue,

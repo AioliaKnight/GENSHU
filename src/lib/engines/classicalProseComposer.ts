@@ -370,6 +370,271 @@ export function composeProvenanceCitations(
   });
 }
 
-export function joinHighlightWithWindow(highlight: string, windowLabel: string): string {
-  return joinZhClause(stripTrailingStop(highlight), `${windowLabel}即可提早卡位。`, "。");
+/** 流年窗口後綴池：同一季標籤依盤指紋輪替，避免 40 盤重複同一句收尾。 */
+export const KLINE_WINDOW_SUFFIXES: readonly string[] = [
+  "即可提早把節奏排進行事曆。",
+  "適合先整理作品與條件再出手。",
+  "宜先核對現金流與交付節奏。",
+  "可以先圈出一個可驗證的小步驟。",
+  "不妨先把關鍵對話排進日程。",
+  "利於提前備妥作品集與報價依據。",
+  "正好用來盤點手上的合作名單。",
+  "適合把下一季的主線先寫清楚。",
+  "可以先完成一輪小規模試做。",
+  "宜把休息與推進的比例先訂好。",
+  "不妨先對齊家人或夥伴的時間表。",
+  "適合把風險邊界寫成三條備忘。",
+  "可以先清掉積壓的行政與帳務。",
+  "宜提前確認場地、檔期與對口窗口。",
+  "正好把學習清單收成可執行的週計畫。",
+  "適合先把代表作打磨到可公開的程度。",
+];
+
+export interface ThreePartProse {
+  canon: string;
+  bridge: string;
+  action: string;
+  text: string;
+}
+
+/** 原典一句 → 白話橋接 → 行動建議；三段各自依指紋挑選，重跑一致。 */
+export function composeThreePartProse(params: {
+  fingerprint: string;
+  salt: string;
+  canonPool: readonly string[];
+  bridgePool: readonly string[];
+  actionPool: readonly string[];
+}): ThreePartProse {
+  const canon = pickByFingerprint(params.fingerprint, `${params.salt}|canon`, params.canonPool);
+  const bridge = pickByFingerprint(params.fingerprint, `${params.salt}|bridge`, params.bridgePool);
+  const action = pickByFingerprint(params.fingerprint, `${params.salt}|action`, params.actionPool);
+  const text = sanitizeJoinPunctuation(
+    `${stripTrailingStop(canon)}。${stripTrailingStop(bridge)}。${stripTrailingStop(action)}。`,
+  );
+  return { canon, bridge, action, text };
+}
+
+export function joinHighlightWithWindow(highlight: string, windowLabel: string, fingerprint = ""): string {
+  const suffix = pickByFingerprint(
+    fingerprint || `${highlight}|${windowLabel}`,
+    "kline-window-suffix",
+    KLINE_WINDOW_SUFFIXES,
+  );
+  return joinZhClause(stripTrailingStop(highlight), `${windowLabel}${suffix}`, "。");
+}
+
+export function composeQimenStrategyProse(params: {
+  fingerprint: string;
+  header: string;
+  isAuspiciousDoor: boolean;
+  zhiShiDoor: string;
+  relationLabel: string;
+}): string {
+  const tone = params.isAuspiciousDoor ? "open" : "steady";
+  const composed = composeThreePartProse({
+    fingerprint: params.fingerprint,
+    salt: `qimen-strategy-${tone}`,
+    canonPool: params.isAuspiciousDoor
+      ? [
+          `《遁甲演義》論三吉門當令，利於把已成形的計畫推上檯面。`,
+          `時家奇門以值使【${params.zhiShiDoor}】定行動門戶，門開則宜主動對齊人事。`,
+          `古法看門戶先於看熱鬧，【${params.zhiShiDoor}】當值時重在把條件一次談攏。`,
+          `奇門以門、星、神合參，此刻門戶偏開，適合把準備好的方案送出去。`,
+        ]
+      : [
+          `《遁甲演義》提醒門戶偏守時，先固基本盤再談擴張。`,
+          `值使【${params.zhiShiDoor}】偏向競逐或收斂，宜把力氣用在可掌控的交付。`,
+          `古法遇守門多主先察後動，把風險邊界寫清楚再出門。`,
+          `奇門合參主客「${params.relationLabel}」，此刻宜深耕系統而非四面開花。`,
+        ],
+    bridgePool: [
+      `白話來說，這張盤的主客關係落在「${params.relationLabel}」，先看誰能調度資源。`,
+      `換成生活語言：先確認自己站在哪一側，再決定今天要推進還是先觀察。`,
+      `盤面把舞台與阻力拆開了，你只要對準最省力的那一門即可。`,
+      `先承認節奏有快慢，再把力氣放在值使所指向的那一件事。`,
+      `這局不必一次做完所有布局，先選對切入的門戶即可。`,
+      `把術語收成一句：門戶決定出手方式，主客決定誰先讓步。`,
+    ],
+    actionPool: params.isAuspiciousDoor
+      ? [
+          "今天可主動發出一則具體邀約或提案，並把回覆期限寫清楚。",
+          "把合作條件整理成三點清單，趁門戶仍開時完成第一次對齊。",
+          "優先曝光一件已完成的代表作，其餘支線維持穩定輸出即可。",
+          "選一個可逆的小步驟先落地，用真實回饋校正下一步。",
+          "把會議或談判排在精神較穩的時段，並預留十分鐘收斂結論。",
+          "先完成對外的一次清楚表態，再回頭整理內部流程。",
+        ]
+      : [
+          "今天先守住既有交付與現金流，非必要的擴張往後挪一格。",
+          "把高波動決策延到資料更齊的時段，先做覆盤與條款核對。",
+          "減少同時進行的戰線，只留一條主線並寫下停損條件。",
+          "遇到催促時先回覆收到，給自己一段冷靜期再拍板。",
+          "把力氣用在補齊缺口與修復流程，比另開新局更省力。",
+          "今晚只完成一件可勾選的小事，讓節奏重新回到手上。",
+        ],
+  });
+  return sanitizeJoinPunctuation(`${stripTrailingStop(params.header)}。${composed.text}`);
+}
+
+export function composeQimenBoardProse(params: {
+  seed: string;
+  jieQi: string;
+  yuanName: string;
+  dunType: string;
+  juNumber: number;
+  timeGZ: string;
+  boardFormation: string;
+  zhiFuStar: string;
+  zhiShiDoor: string;
+  zhiShiDir: string;
+  relationLabel: string;
+  bestDir: string;
+  bestDoor: string;
+  bestDeity: string;
+}): string {
+  const formTag = params.boardFormation !== "常規活局" ? `・${params.boardFormation}` : "";
+  return composeThreePartProse({
+    fingerprint: params.seed,
+    salt: "qimen-board",
+    canonPool: [
+      `【${params.jieQi}${params.yuanName}・${params.dunType}${params.juNumber}局・${params.timeGZ}時${formTag}】值符${params.zhiFuStar}、值使${params.zhiShiDoor}落${params.zhiShiDir}。`,
+      `時家轉盤定局為${params.dunType}${params.juNumber}局，節氣在${params.jieQi}${params.yuanName}，值符由${params.zhiFuStar}領盤。`,
+      `《遁甲演義》時家拆補：本局${params.dunType}${params.juNumber}，值使${params.zhiShiDoor}坐鎮${params.zhiShiDir}。`,
+      `${params.timeGZ}時起局，局數${params.dunType}${params.juNumber}${formTag}，先看值符${params.zhiFuStar}與值使${params.zhiShiDoor}。`,
+    ],
+    bridgePool: [
+      `主客呈「${params.relationLabel}」，最省力的切入在【${params.bestDir}・${params.bestDoor}＋${params.bestDeity}】。`,
+      `換成白話：先看主客「${params.relationLabel}」，再借【${params.bestDir}（${params.bestDoor}・${params.bestDeity}）】出手。`,
+      `盤面把方位收斂到【${params.bestDir}】，門神組合是${params.bestDoor}配${params.bestDeity}。`,
+      `先承認主客「${params.relationLabel}」，再把行動對準【${params.bestDir}】這一側。`,
+      `這局不必八方同時推進，優先經營【${params.bestDir}・${params.bestDoor}】即可。`,
+      `讀盤時先記主客，再記最優方位【${params.bestDir}】與當值之神${params.bestDeity}。`,
+    ],
+    actionPool: [
+      `今天若要推進，先朝【${params.bestDir}】完成一件可驗證的小事。`,
+      `把會議或拜訪盡量排向【${params.bestDir}】，並帶著${params.bestDoor}的節奏說話。`,
+      `先在【${params.bestDir}】完成一次對齊，其餘方位只做觀察。`,
+      `行動前核對主客期待，再借${params.bestDeity}所主的人和條件切入。`,
+      `用${params.bestDoor}的方式處理眼前這件事，避免同時改三個方向。`,
+      `把今日最重要的一步放在【${params.bestDir}】，做完再決定要不要加碼。`,
+    ],
+  }).text;
+}
+
+export function composeTarotNatalAdvice(params: {
+  fingerprint: string;
+  xiYong: readonly string[];
+  suitHint: string;
+  soulName: string;
+  yearName: string;
+}): string {
+  const xi = params.xiYong.join("、") || "中和";
+  return composeThreePartProse({
+    fingerprint: params.fingerprint,
+    salt: "tarot-natal",
+    canonPool: [
+      `本命靈魂牌落在【${params.soulName}】，流年牌則是【${params.yearName}】。`,
+      `瑪麗・格里爾本命法：靈魂牌【${params.soulName}】對上流年牌【${params.yearName}】。`,
+      `塔羅本命先看靈魂牌【${params.soulName}】，再看今年主題牌【${params.yearName}】。`,
+      `牌面上，你的長線底色由【${params.soulName}】定調，今年功課落在【${params.yearName}】。`,
+    ],
+    bridgePool: [
+      `八字喜用偏【${xi}】，對上「${params.suitHint}」正位時，通常代表選項與你的節奏較同頻。`,
+      `白話來說，喜用【${xi}】的人抽到「${params.suitHint}」正位，比較容易感到使力方向一致。`,
+      `把五行與牌組對上：喜用【${xi}】遇上「${params.suitHint}」，可當作順手的參考，不是唯一答案。`,
+      `喜用【${xi}】提醒你留意「${params.suitHint}」正位帶來的生活切面，仍要以當下問題為準。`,
+      `先看喜用【${xi}】，再看「${params.suitHint}」是否出現，用來核對而不是用來恐嚇。`,
+      `當「${params.suitHint}」以正位出現，且與喜用【${xi}】同向，決策成本通常比較低。`,
+    ],
+    actionPool: [
+      "若牌面與喜用同向，先做一個可撤回的小決定，再觀察三天回饋。",
+      "把今日一個具體選擇寫下來，對照靈魂牌的課題後再行動。",
+      "遇到猶豫時，先完成一件與流年牌主題相關的小事。",
+      "用四十八小時驗證一個假設，不必一次改寫整年計畫。",
+      "把牌面提醒收成一句生活動作：先回覆、先整理、或先休息，擇一執行。",
+      "今晚只推進與今年主題牌相符的那一步，其餘先放下。",
+    ],
+  }).text;
+}
+
+export function composeCompatLensNarrative(params: {
+  fingerprint: string;
+  lens: "all" | "romance" | "business";
+  factLine: string;
+  detail: string;
+}): string {
+  const lensSalt = `compat-${params.lens}`;
+  const canonPool =
+    params.lens === "romance"
+      ? [
+          "合盤先看日主互動與夫妻宮節奏，再看雙方月亮如何安放情緒。",
+          "親密關係的古典讀法，是把日主角色與地支合沖分開陳述。",
+          "感情合盤重在節奏是否接得住，而不是追求完全相同。",
+          "先核對雙方表達在乎的方式，再談長期相處的公約。",
+        ]
+      : params.lens === "business"
+        ? [
+            "事業合盤先看雙方擅長的位置，再看財帛與官祿能否互補。",
+            "合夥讀法重在分工與拍板權，而不是只看分數高低。",
+            "古典合參把開拓與守成分開，避免兩人搶同一支麥克風。",
+            "商業合作先寫清權責，再談情誼能走多遠。",
+          ]
+        : [
+            "全維度合盤先看日主組合的化學反應，再補紫微與比較盤。",
+            "合盤總評把感情、事業與財務拆開，避免一句話蓋過差異。",
+            "兩人盤面要合看長處與盲點，分數只是節奏的摘要。",
+            "先承認彼此步調，再決定這段關係適合深耕的領域。",
+          ];
+  return composeThreePartProse({
+    fingerprint: params.fingerprint,
+    salt: lensSalt,
+    canonPool,
+    bridgePool: [
+      `${params.factLine}${params.detail}`,
+      `換成生活語言：${params.factLine}${params.detail}`,
+      `把盤面事實攤開：${params.factLine}${params.detail}`,
+      `先記住這組配置的現場：${params.factLine}${params.detail}`,
+      `若只看互動現場：${params.factLine}${params.detail}`,
+      `兩人實際相處時，比較接近這樣的畫面：${params.factLine}${params.detail}`,
+    ],
+    actionPool: [
+      "本週安排一次只談分工與界線的短對話，把期待寫成三條。",
+      "先選一件共同小事合作完成，用結果校正彼此的節奏。",
+      "遇到摩擦時先暫停五分鐘，再各自說出需要被聽見的那一句。",
+      "把金錢、時間與情緒降溫的規則提前講好，減少猜心。",
+      "各自保留一段不被打擾的時間，再回來對齊共同目標。",
+      "下一次做決定前，先交換彼此的底線與可退讓的範圍。",
+    ],
+  }).text;
+}
+
+export function composeZiweiPalaceThreePart(params: {
+  fingerprint: string;
+  palaceName: string;
+  palacePrinciple: string;
+  plainBridge: string;
+  actionCue: string;
+}): ThreePartProse {
+  return composeThreePartProse({
+    fingerprint: params.fingerprint,
+    salt: `ziwei-${params.palaceName}`,
+    canonPool: [
+      params.palacePrinciple,
+      `${params.palaceName}所主之事，宜合三方四正一起看。`,
+      `讀${params.palaceName}，先回到宮職本身，再看星曜如何落地。`,
+      `${params.palacePrinciple.replace(/。$/, "")}，仍須對照對宮與三合。`,
+    ],
+    bridgePool: [
+      params.plainBridge,
+      `換成白話：${stripTrailingStop(params.plainBridge)}。`,
+      `生活裡比較接近這樣的畫面：${stripTrailingStop(params.plainBridge)}。`,
+      `先抓住這一宮的現場：${stripTrailingStop(params.plainBridge)}。`,
+    ],
+    actionPool: [
+      params.actionCue,
+      `可執行的一步：${stripTrailingStop(params.actionCue)}。`,
+      `本週先做這件事：${stripTrailingStop(params.actionCue)}。`,
+      `把提醒收成動作：${stripTrailingStop(params.actionCue)}。`,
+    ],
+  });
 }

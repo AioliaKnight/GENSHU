@@ -572,6 +572,17 @@ export function buildUserLifeSynthesis(params: {
     `把 ${params.targetYear} 年的工作與錢財收成一句：先走「${params.actionPosture}」，再把力氣押在【${params.strongestDim}】。${pinnacleNote}${wealthTail}`,
     `談到升遷與進帳，今年最值得經營的窗口在【${params.strongestDim}】。整體步調偏向「${params.actionPosture}」。${pinnacleNote}${wealthTail}`,
     `${params.userName}今年不必十面開花。先承認定調是「${params.actionPosture}」，再把代表作放進【${params.strongestDim}】。${pinnacleNote}${wealthTail}`,
+    `工作與錢財這條線，今年先對準【${params.strongestDim}】。全年步調寫著「${params.actionPosture}」。${pinnacleNote}${wealthTail}`,
+    `若只經營一個窗口，今年選【${params.strongestDim}】。其餘時間用來維持「${params.actionPosture}」的節奏。${pinnacleNote}${wealthTail}`,
+    `${params.userName}可以把年度目標收斂成兩件事：走「${params.actionPosture}」，並把成果放進【${params.strongestDim}】。${pinnacleNote}${wealthTail}`,
+    `財務與職涯不必分開焦慮。今年定調「${params.actionPosture}」，舞台在【${params.strongestDim}】。${pinnacleNote}${wealthTail}`,
+    `先承認今年不是全面衝刺年。定調是「${params.actionPosture}」，值得加碼的是【${params.strongestDim}】。${pinnacleNote}${wealthTail}`,
+    `把升遷、接案與現金流放在同一張清單：主攻【${params.strongestDim}】，節奏跟著「${params.actionPosture}」。${pinnacleNote}${wealthTail}`,
+    `今年事業書的第一頁寫著「${params.actionPosture}」。翻到執行頁，標題是【${params.strongestDim}】。${pinnacleNote}${wealthTail}`,
+    `${params.targetYear} 年的代表作適合長在【${params.strongestDim}】。過程中記得維持「${params.actionPosture}」。${pinnacleNote}${wealthTail}`,
+    `錢從哪裡來、位置怎麼站，今年都可以回到【${params.strongestDim}】與「${params.actionPosture}」這兩個座標。${pinnacleNote}${wealthTail}`,
+    `先把力氣從分散的邀約收回來。今年主場在【${params.strongestDim}】，走法是「${params.actionPosture}」。${pinnacleNote}${wealthTail}`,
+    `職涯與進帳的共同答案很短：${params.userName}今年走「${params.actionPosture}」，並深耕【${params.strongestDim}】。${pinnacleNote}${wealthTail}`,
   ]);
 
   const loveAndSocialGuide = pickVernacularVariant(seed + ":love", [
@@ -580,6 +591,17 @@ export function buildUserLifeSynthesis(params: {
     `今年人際與感情的功課落在【${params.weakestDim}】。與其擴大無效社交，不如把${params.dayMasterStem}${dm.element}的真心留給能一起成長的人；拍板前先過人類圖「${params.hdAuthority}」。`,
     `若問誰值得深交：找帶【${params.primaryXi}】氣場、說話算話的人。${params.userName}在情緒高點最容易為了面子答應，這點要用「${params.hdAuthority}」擋下來。`,
     `感情與合夥都適用同一條紀律：不當場答應。今年【${params.weakestDim}】偏弱，${params.dayMasterStem}${dm.element}配「${params.hdAuthority}」就是你的煞車。`,
+    `先把關係裡的界線講清楚。${params.dayMasterStem}${dm.element}今年在【${params.weakestDim}】較容易心軟，拍板前仍要回到「${params.hdAuthority}」。`,
+    `人際的品質比人數重要。把時間留給帶【${params.primaryXi}】氣場的人，並用「${params.hdAuthority}」過濾臨時起意的答應。`,
+    `${params.userName}今年不必經營所有局。感情與合作都先看【${params.weakestDim}】這道防線，再決定要不要往前一步。`,
+    `親密與合夥共用同一個提醒：情緒上來時先不要回覆關鍵訊息。${params.dayMasterStem}${dm.element}配「${params.hdAuthority}」會比較穩。`,
+    `今年最容易耗損的是【${params.weakestDim}】。少赴消耗型飯局，把晚上留給能一起把事情做完的人。`,
+    `若有人要你立刻表態，先問自己是否過了「${params.hdAuthority}」。${params.dayMasterStem}${dm.element}的真心值得留給對的節奏。`,
+    `關係經營可以很具體：每週只深談一位帶【${params.primaryXi}】氣場的人，其餘維持禮貌即可。`,
+    `把「誰值得深交」寫成條件：做事有交代、願意對齊期待、並且不逼你在【${params.weakestDim}】失守。`,
+    `${params.userName}在感情裡最需要的是可預期的回覆節奏。今年用「${params.hdAuthority}」保護【${params.weakestDim}】。`,
+    `社交可以少一點表演，多一點核對。重要關係先過「${params.hdAuthority}」，再談要不要把時間交出去。`,
+    `今年感情與人際先把【${params.weakestDim}】守穩，並靠近帶【${params.primaryXi}】氣場的少數人。`,
   ]);
 
   const vedicNote =
