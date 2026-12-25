@@ -53,6 +53,8 @@ import {
 } from "./rpgGameplayEngine";
 import { DualGateCampaignMap, P5BattleArena } from "./P5BattleArena";
 import type { ResolvedChapterEncounter } from "./fiveElementBattleEngine";
+import { CampaignProgressionPanel, ChapterStoryPlayer } from "./ChapterStoryPlayer";
+import { buildChapterStoryEpisode, computePlayerProgression, type ChronicleEntry, type StoryBranchChoice } from "./chronicleStoryEngine";
 
 type RpgTab = "river" | "palaces" | "lamp" | "tactics" | "bonds";
 type PrologueAct = 1 | 2 | 3 | 4;
@@ -60,6 +62,8 @@ type PrologueAct = 1 | 2 | 3 | 4;
 const EMA_STORAGE_KEY = "genshu_daily_ema_entries_v1";
 const PROLOGUE_DONE_KEY = "genshu_chronicles_prologue_done_v1";
 const SEALS_STORAGE_KEY = "genshu_chronicles_seals_v1";
+const EQUIPPED_SEALS_KEY = "genshu_chronicles_equipped_seals_v1";
+const CHRONICLE_STORAGE_KEY = "genshu_chronicles_log_v1";
 
 const DEFAULT_BIRTH: BirthInput = {
   date: "1991-07-15",
@@ -150,9 +154,14 @@ export function LivingAppShell() {
   const [toastMsg, setToastMsg] = useState<string | null>(null);
   const [copiedJson, setCopiedJson] = useState(false);
   const [clearedSeals, setClearedSeals] = useState<string[]>([]);
-  const [activeBattle, setActiveBattle] = useState<{
+  const [equippedSeals, setEquippedSeals] = useState<string[]>([]);
+  const [chronicle, setChronicle] = useState<ChronicleEntry[]>([]);
+  const [activeChapterRun, setActiveChapterRun] = useState<{
+    stage: "opening" | "battle" | "epilogue";
     encounter: ResolvedChapterEncounter;
     answeredRatio: number;
+    pickedChoice: StoryBranchChoice | null;
+    victoryRoute: "combat" | "negotiation";
   } | null>(null);
 
   const triggerToast = (msg: string) => {
@@ -194,6 +203,16 @@ export function LivingAppShell() {
       if (rawSeals) {
         const parsedSeals = JSON.parse(rawSeals);
         if (Array.isArray(parsedSeals)) setClearedSeals(parsedSeals);
+      }
+      const rawEq = window.localStorage.getItem(EQUIPPED_SEALS_KEY);
+      if (rawEq) {
+        const parsedEq = JSON.parse(rawEq);
+        if (Array.isArray(parsedEq)) setEquippedSeals(parsedEq.slice(0, 3));
+      }
+      const rawChr = window.localStorage.getItem(CHRONICLE_STORAGE_KEY);
+      if (rawChr) {
+        const parsedChr = JSON.parse(rawChr);
+        if (Array.isArray(parsedChr)) setChronicle(parsedChr);
       }
       const done = window.localStorage.getItem(PROLOGUE_DONE_KEY) === "1";
       setInPrologue(!done);
@@ -488,7 +507,27 @@ export function LivingAppShell() {
     triggerToast("今日星燈點亮！定力 ▲▲ +2 · 記分本已同步");
   };
 
-  const handleBattleVictory = (enc: ResolvedChapterEncounter) => {
+  const progression = computePlayerProgression({
+    clearedCount: clearedSeals.length,
+    answeredPsychCount: psychEval.irt.answeredTotal,
+    checkinCount: emaEntries.length,
+    negotiationClears: chronicle.filter((c) => c.victoryRoute === "negotiation").length,
+  });
+
+  const handleToggleEquipSeal = (roomId: string) => {
+    setEquippedSeals((prev) => {
+      const exists = prev.includes(roomId);
+      const next = exists ? prev.filter((id) => id !== roomId) : [...prev, roomId].slice(-3);
+      try {
+        window.localStorage.setItem(EQUIPPED_SEALS_KEY, JSON.stringify(next));
+      } catch {
+        /* ignore */
+      }
+      return next;
+    });
+  };
+
+  const handleBattleVictory = (enc: ResolvedChapterEncounter, route: "combat" | "negotiation") => {
     setClearedSeals((prev) => {
       if (prev.includes(enc.roomId)) return prev;
       const next = [...prev, enc.roomId];
@@ -499,7 +538,28 @@ export function LivingAppShell() {
       }
       return next;
     });
-    triggerToast(`${enc.sealName}點亮！${enc.rewardStatA} +4 / ${enc.rewardStatB} +3`);
+    const choiceTag = activeChapterRun?.pickedChoice?.tag ?? "直入星門";
+    setChronicle((prev) => {
+      const entry: ChronicleEntry = {
+        roomId: enc.roomId,
+        chapterNo: enc.chapterNo,
+        sealName: enc.sealName,
+        choiceTag,
+        victoryRoute: route,
+        clearedAt: new Date().toISOString(),
+      };
+      const next = [entry, ...prev.filter((c) => c.roomId !== enc.roomId)];
+      try {
+        window.localStorage.setItem(CHRONICLE_STORAGE_KEY, JSON.stringify(next));
+      } catch {
+        /* ignore */
+      }
+      return next;
+    });
+    setActiveChapterRun((prev) =>
+      prev ? { ...prev, stage: "epilogue", victoryRoute: route } : null,
+    );
+    triggerToast(`${enc.sealName}點亮！獲得 +120 EXP · 進入終幕劇情`);
   };
 
   const handleCopyRpgJson = async () => {
@@ -1002,6 +1062,15 @@ export function LivingAppShell() {
       <header className="p5-topbar shrink-0 px-4 py-2.5 sm:px-6">
         <div className="max-w-5xl mx-auto flex items-center justify-between gap-2">
           <div className="flex items-center gap-2.5 min-w-0">
+            <div className="relative w-8 h-8 shrink-0 border-2 border-white overflow-hidden bg-black">
+              <Image
+                src="/living-app/protagonist-awakened.webp"
+                alt={classProfile.classTitle}
+                fill
+                sizes="32px"
+                className="object-cover object-top"
+              />
+            </div>
             <span className="p5-title-heavy text-2xl leading-none whitespace-nowrap">
               {today.dateLabel}
             </span>
@@ -1012,7 +1081,10 @@ export function LivingAppShell() {
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="text-xs p5-text-gold whitespace-nowrap">
+            <span className="hidden sm:inline text-xs p5-text-gold whitespace-nowrap">
+              星印 {clearedSeals.length}/12
+            </span>
+            <span className="text-xs p5-text-muted whitespace-nowrap">
               心測 {psychEval.irt.answeredTotal}/52
             </span>
             <Link
@@ -1174,22 +1246,59 @@ export function LivingAppShell() {
             </div>
           )}
 
-          {/* TAB 2: 十二聖殿・東西雙星門主線與五行心魔對質戰 */}
-          {activeTab === "palaces" && activeBattle && (
+          {/* TAB 2: 十二聖殿・完整章節劇情 -> 五層互動戰鬥 -> 破執終幕 */}
+          {activeTab === "palaces" && activeChapterRun && activeChapterRun.stage === "opening" && (
+            <ChapterStoryPlayer
+              mode="opening"
+              episode={buildChapterStoryEpisode(activeChapterRun.encounter, analysis)}
+              encounter={activeChapterRun.encounter}
+              onBack={() => setActiveChapterRun(null)}
+              onEnterBattle={(choice) =>
+                setActiveChapterRun((prev) =>
+                  prev ? { ...prev, stage: "battle", pickedChoice: choice } : null,
+                )
+              }
+            />
+          )}
+
+          {activeTab === "palaces" && activeChapterRun && activeChapterRun.stage === "battle" && (
             <P5BattleArena
-              encounter={activeBattle.encounter}
+              encounter={activeChapterRun.encounter}
               analysis={analysis}
               classProfile={classProfile}
               socialStats={socialStats}
               confidants={confidants}
-              answeredRatio={activeBattle.answeredRatio}
-              onExit={() => setActiveBattle(null)}
+              answeredRatio={activeChapterRun.answeredRatio}
+              equippedSeals={equippedSeals}
+              progression={progression}
+              storyBuff={activeChapterRun.pickedChoice?.buffId ?? null}
+              onExit={() => setActiveChapterRun(null)}
               onVictory={handleBattleVictory}
             />
           )}
 
-          {activeTab === "palaces" && !activeBattle && (
+          {activeTab === "palaces" && activeChapterRun && activeChapterRun.stage === "epilogue" && (
+            <ChapterStoryPlayer
+              mode="epilogue"
+              episode={buildChapterStoryEpisode(activeChapterRun.encounter, analysis)}
+              encounter={activeChapterRun.encounter}
+              victoryRoute={activeChapterRun.victoryRoute}
+              onBack={() => setActiveChapterRun(null)}
+              onFinishEpilogue={() => setActiveChapterRun(null)}
+            />
+          )}
+
+          {activeTab === "palaces" && !activeChapterRun && (
             <div className="space-y-5">
+              <CampaignProgressionPanel
+                progression={progression}
+                clearedSeals={clearedSeals}
+                equippedSeals={equippedSeals}
+                chronicle={chronicle}
+                socialStats={socialStats}
+                classProfile={classProfile}
+                onToggleEquipSeal={handleToggleEquipSeal}
+              />
               <DualGateCampaignMap
                 analysis={analysis}
                 psychAnswers={psychAnswers}
@@ -1201,7 +1310,13 @@ export function LivingAppShell() {
                   setLastReaction(null);
                 }}
                 onStartBattle={(encounter, answeredRatio) => {
-                  setActiveBattle({ encounter, answeredRatio });
+                  setActiveChapterRun({
+                    stage: "opening",
+                    encounter,
+                    answeredRatio,
+                    pickedChoice: null,
+                    victoryRoute: "combat",
+                  });
                 }}
               />
               <div className="flex flex-wrap items-end justify-between gap-2">

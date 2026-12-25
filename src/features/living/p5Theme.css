@@ -318,3 +318,84 @@
 .p5-el-earth { background-color: rgb(168 122 38); color: rgb(11 12 16); }
 .p5-el-metal { background-color: rgb(198 205 218); color: rgb(11 12 16); }
 .p5-el-water { background-color: rgb(38 104 176); color: rgb(246 243 235); }
+
+/* ==================== V2.0 INTERACTIVE QTE, PARRY & QIMEN VISUALS ==================== */
+
+.p5-qte-track {
+  position: relative;
+  height: 28px;
+  background-color: rgb(16 18 26);
+  border: 2.5px solid var(--p5-bone);
+  box-shadow: 4px 4px 0 var(--p5-crimson);
+  overflow: hidden;
+}
+
+.p5-qte-gold-zone {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, rgb(242 201 76 / 0.65), rgb(242 201 76), rgb(242 201 76 / 0.65));
+  border-left: 2px solid var(--p5-bone);
+  border-right: 2px solid var(--p5-bone);
+}
+
+.p5-qte-silver-zone {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background-color: rgb(246 243 235 / 0.22);
+}
+
+.p5-qte-needle {
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  width: 6px;
+  background-color: var(--p5-crimson);
+  border: 1.5px solid var(--p5-bone);
+  box-shadow: 0 0 12px var(--p5-gold);
+  transform: translateX(-50%);
+}
+
+@keyframes p5-parry-pulse {
+  0%, 100% { box-shadow: 0 0 0 2px var(--p5-gold), 0 0 18px rgb(217 43 43 / 0.85); }
+  50% { box-shadow: 0 0 0 4px var(--p5-bone), 0 0 32px rgb(242 201 76 / 0.9); }
+}
+
+.p5-parry-btn {
+  background: linear-gradient(95deg, rgb(186 22 22), var(--p5-crimson), rgb(214 148 28));
+  color: var(--p5-bone);
+  border: 3px solid var(--p5-bone);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  animation: p5-parry-pulse 420ms infinite;
+}
+
+.p5-tarot-btn {
+  background: linear-gradient(135deg, rgb(44 34 16), rgb(18 16 14));
+  color: var(--p5-gold);
+  border: 2px solid var(--p5-gold);
+  box-shadow: 4px 4px 0 var(--p5-crimson);
+  font-weight: 900;
+  transition: transform 110ms ease;
+}
+
+.p5-tarot-btn:hover {
+  transform: translate(-1px, -1px);
+  background: linear-gradient(135deg, rgb(76 54 20), rgb(28 22 14));
+}
+
+.p5-stance-btn {
+  background-color: rgb(18 20 28 / 0.92);
+  color: var(--p5-muted);
+  border: 1.5px solid rgb(246 243 235 / 0.3);
+  font-weight: 800;
+}
+
+.p5-stance-btn-on {
+  background-color: var(--p5-crimson);
+  color: var(--p5-bone);
+  border: 2px solid var(--p5-gold);
+  box-shadow: 3px 3px 0 var(--p5-ink);
+  font-weight: 900;
+}
