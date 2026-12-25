@@ -577,7 +577,8 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
         totalPsychCount={psychSuiteEval.irt.totalQuestions}
         checkinCount={emaEntries.length}
         todayPulseDone={todayPulseDone}
-        archetypeHeadline={hasAnyCalibration ? psychSuiteEval.synthesisHeadline : "你的節律，從今天開始記"}
+        archetypeHeadline={hasAnyCalibration ? psychSuiteEval.synthesisHeadline : "你的活盤，從今天開始跟你一起成長"}
+        protagonistBadge={`${analysis.bazi.dayMaster?.gan || ""}${analysis.bazi.dayMaster?.element || ""}日主 · ${analysis.natalChart?.sunSign || analysis.western?.sunSign || ""} · ${analysis.humanDesign?.type || ""}`}
         statusLabel={statusLabel}
         pulseSignal={heroPulseSignal}
         onSelectTab={handleSelectTab}
@@ -842,6 +843,12 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
               checkinCount={emaEntries.length}
               psychAnsweredCount={psychSuiteEval.irt.answeredTotal}
               psychTotalCount={psychSuiteEval.irt.totalQuestions}
+              psychAnswers={psychSuiteAnswers}
+              psychEval={psychSuiteEval}
+              onChangePsychAnswers={(next) => {
+                handleChangePsychSuite(next);
+                setHeroPulseSignal((n) => n + 1);
+              }}
               onLightStar={() => handleSelectTab("pulse")}
               onChat={() => handleJumpToModule("checkup", "lab-mod-psych-suite")}
             />

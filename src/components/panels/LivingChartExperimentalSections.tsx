@@ -274,7 +274,7 @@ export function LivingChartMarketingLanding({
             </h2>
 
             <p className="text-sm sm:text-base leading-relaxed text-[var(--text-muted)]">
-              《活盤實驗室》以<strong>五行氣機、十神體用與四層用神流轉</strong>作為核心骨架，並把<strong>每日 15 秒打卡</strong>、<strong>三合一自我探索測驗</strong>與<strong>過往大事驗證</strong>當成現實觀測器——讓傳統命盤能隨真實體感動態校正用神與調候方向，越來越貼近你的現實人生。
+              《活盤實驗室》以你的<strong>八字日主、星盤星座、紫微十二宮與人類圖</strong>為主角底盤，透過<strong>每日 15 秒星河對帳</strong>與<strong>十二間房 52 句無縫心測</strong>持續校準——所有紀錄與誤差攤開核對，同時為未來依你命盤量身打造的專屬物語打下地基。
             </p>
 
             {/* Row 1: Primary Interactive Actions */}

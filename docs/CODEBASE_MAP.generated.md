@@ -42,7 +42,7 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `src/components/panels/HumanDesignPanel.tsx` | 1807 |
 | `src/components/panels/KabbalahTreeVisualizer.tsx` | 1819 |
 | `src/components/panels/LivingChartExperimentalSections.tsx` | 1784 |
-| `src/components/panels/LivingChartLabPanel.tsx` | 1526 |
+| `src/components/panels/LivingChartLabPanel.tsx` | 1533 |
 | `src/components/panels/MasterOverviewPanel.tsx` | 2222 |
 | `src/components/panels/NatalChartPanel.tsx` | 1710 |
 | `src/components/panels/RunesPanel.tsx` | 2107 |
@@ -71,7 +71,7 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `src/lib/utils/primaryTrigger.ts` | 64 | — | 3 | `scripts/tests/01-classic-engines.mjs`, `src/lib/engines/overallSynthesisEngine.ts`, `src/lib/engines/schoolConflictGraphEngine.ts` | — | `scripts/tests/01-classic-engines.mjs` |
 | `src/lib/utils/taipeiTime.ts` | 119 | — | 13 | `scripts/benchmark-copy-diversity.mjs`, `scripts/tests/04-editorial-guards.mjs`, `src/lib/engines/dailyHoroscopeEngine.ts`, `src/lib/engines/dailyTarotEngine.ts` | — | `scripts/tests/04-editorial-guards.mjs` |
 
-## 4. Layer · `src/lib/engines` (104)
+## 4. Layer · `src/lib/engines` (105)
 
 | Module | Lines | Flags | Importers | Key callers | Related routes / panels | Tests |
 | :--- | ---: | :--- | ---: | :--- | :--- | :--- |
@@ -133,17 +133,18 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `src/lib/engines/living-chart/dailyEmaPulseEngine.ts` | 497 | — | 7 | `scripts/tests/02-living-chart.mjs`, `src/lib/engines/dailyEmaPulseEngine.ts`, `src/lib/engines/living-chart/idiographicDynamicsEngine.ts`, `src/lib/engines/living-chart/index.ts` | — | `scripts/tests/02-living-chart.mjs` |
 | `src/lib/engines/living-chart/forecastAuditLedger.ts` | 183 | — | 3 | `src/lib/engines/forecastAuditLedger.ts`, `src/lib/engines/living-chart/index.ts`, `src/lib/engines/living-chart/nsCmV8DecisionEngine.ts` | — | `scripts/tests/02-living-chart.mjs` |
 | `src/lib/engines/living-chart/idiographicDynamicsEngine.ts` | 336 | — | 4 | `src/lib/engines/idiographicDynamicsEngine.ts`, `src/lib/engines/living-chart/index.ts`, `src/lib/engines/living-chart/nsCmV8DecisionEngine.ts`, `src/lib/engines/living-chart/nsCmV9FrontierEngine.ts` | — | `scripts/tests/02-living-chart.mjs` |
-| `src/lib/engines/living-chart/index.ts` | 17 | — | 0 | — | — | — |
+| `src/lib/engines/living-chart/index.ts` | 18 | — | 0 | — | — | — |
 | `src/lib/engines/living-chart/livingChartBackup.ts` | 160 | — | 4 | `src/lib/engines/index.ts`, `src/lib/engines/living-chart/index.ts`, `src/lib/engines/living-chart/livingChartFacade.ts`, `src/lib/engines/livingChartBackup.ts` | — | — |
 | `src/lib/engines/living-chart/livingChartFacade.ts` | 75 | — | 3 | `src/lib/engines/index.ts`, `src/lib/engines/living-chart/index.ts`, `src/lib/engines/livingChartFacade.ts` | — | `scripts/tests/02-living-chart.mjs`, `scripts/tests/04-editorial-guards.mjs` |
 | `src/lib/engines/living-chart/livingChartVernacularEngine.ts` | 173 | — | 4 | `scripts/benchmark-copy-diversity.mjs`, `src/components/panels/living-chart/LivingChartRitualBar.tsx`, `src/components/panels/LivingChartLabPanel.tsx`, `src/lib/engines/living-chart/livingChartFacade.ts` | `src/components/panels/living-chart/LivingChartRitualBar.tsx`, `src/components/panels/LivingChartLabPanel.tsx` | — |
+| `src/lib/engines/living-chart/livingPalaceStoryEngine.ts` | 432 | — | 2 | `src/components/panels/living-chart/LivingImmersiveJourney.tsx`, `src/lib/engines/living-chart/index.ts` | `src/components/panels/living-chart/LivingImmersiveJourney.tsx` | — |
 | `src/lib/engines/living-chart/metaphysicalLivingCoreEngine.ts` | 646 | — | 3 | `src/lib/engines/living-chart/index.ts`, `src/lib/engines/living-chart/livingChartFacade.ts`, `src/lib/engines/metaphysicalLivingCoreEngine.ts` | — | `scripts/tests/02-living-chart.mjs` |
 | `src/lib/engines/living-chart/metaphysicalV2Modules.ts` | 445 | — | 5 | `scripts/tests/02-living-chart.mjs`, `src/lib/engines/living-chart/index.ts`, `src/lib/engines/living-chart/livingChartFacade.ts`, `src/lib/engines/living-chart/metaphysicalLivingCoreEngine.ts` | — | `scripts/tests/02-living-chart.mjs` |
 | `src/lib/engines/living-chart/neuroSymbolicLabEngine.ts` | 1307 | — | 7 | `src/lib/engines/living-chart/activeInferenceCausalEngine.ts`, `src/lib/engines/living-chart/forecastAuditLedger.ts`, `src/lib/engines/living-chart/index.ts`, `src/lib/engines/living-chart/metaphysicalLivingCoreEngine.ts` | — | `scripts/tests/02-living-chart.mjs` |
 | `src/lib/engines/living-chart/nsCmV8DecisionEngine.ts` | 677 | — | 2 | `src/lib/engines/living-chart/index.ts`, `src/lib/engines/nsCmV8DecisionEngine.ts` | — | `scripts/tests/02-living-chart.mjs` |
 | `src/lib/engines/living-chart/nsCmV9FrontierEngine.ts` | 663 | — | 2 | `src/lib/engines/living-chart/index.ts`, `src/lib/engines/nsCmV9FrontierEngine.ts` | — | `scripts/tests/02-living-chart.mjs` |
 | `src/lib/engines/living-chart/predictiveForecastEngine.ts` | 759 | — | 5 | `scripts/tests/02-living-chart.mjs`, `src/components/panels/living-chart/LivingImmersiveJourney.tsx`, `src/components/panels/living-chart/LivingOneRiverPrototype.tsx`, `src/components/panels/living-chart/PureWhite3DForecastStage.tsx` | `src/components/panels/living-chart/LivingImmersiveJourney.tsx`, `src/components/panels/living-chart/LivingOneRiverPrototype.tsx`, `src/components/panels/living-chart/PureWhite3DForecastStage.tsx` | `scripts/tests/02-living-chart.mjs` |
-| `src/lib/engines/living-chart/psychometricLabSuiteEngine.ts` | 1197 | — | 6 | `scripts/tests/02-living-chart.mjs`, `src/components/panels/living-chart/LivingChartPsychCompletionCeremony.tsx`, `src/components/panels/living-chart/LivingChartPsychModal.tsx`, `src/components/panels/living-chart/LivingChartPsychSuiteCard.tsx` | `src/components/panels/living-chart/LivingChartPsychCompletionCeremony.tsx`, `src/components/panels/living-chart/LivingChartPsychModal.tsx`, `src/components/panels/living-chart/LivingChartPsychSuiteCard.tsx`, `src/components/panels/LivingChartLabPanel.tsx` | `scripts/tests/02-living-chart.mjs` |
+| `src/lib/engines/living-chart/psychometricLabSuiteEngine.ts` | 1197 | — | 8 | `scripts/tests/02-living-chart.mjs`, `src/components/panels/living-chart/LivingChartPsychCompletionCeremony.tsx`, `src/components/panels/living-chart/LivingChartPsychModal.tsx`, `src/components/panels/living-chart/LivingChartPsychSuiteCard.tsx` | `src/components/panels/living-chart/LivingChartPsychCompletionCeremony.tsx`, `src/components/panels/living-chart/LivingChartPsychModal.tsx`, `src/components/panels/living-chart/LivingChartPsychSuiteCard.tsx`, `src/components/panels/living-chart/LivingImmersiveJourney.tsx` | `scripts/tests/02-living-chart.mjs` |
 | `src/lib/engines/livingChartBackup.ts` | 2 | shim | 0 | — | — | — |
 | `src/lib/engines/livingChartFacade.ts` | 2 | shim | 2 | `scripts/tests/02-living-chart.mjs`, `src/components/panels/LivingChartLabPanel.tsx` | `src/components/panels/LivingChartLabPanel.tsx` | `scripts/tests/02-living-chart.mjs`, `scripts/tests/04-editorial-guards.mjs` |
 | `src/lib/engines/meihuaEngine.ts` | 93 | — | 1 | `src/lib/engines/index.ts` | — | — |
@@ -258,7 +259,7 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `src/components/panels/KabbalahTree3DCanvas.tsx` | 1376 | — | 2 | `src/components/panels/KabbalahStudioPage.tsx`, `src/components/panels/KabbalahTreeVisualizer.tsx` | `src/components/panels/KabbalahStudioPage.tsx`, `src/components/panels/KabbalahTreeVisualizer.tsx` | `scripts/tests/04-editorial-guards.mjs` |
 | `src/components/panels/KabbalahTreeVisualizer.tsx` | 1819 | >1500L | 1 | `src/components/panels/TarotPanel.tsx` | `src/components/panels/TarotPanel.tsx` | `scripts/tests/03-api-and-routes.mjs`, `scripts/tests/04-editorial-guards.mjs` |
 | `src/components/panels/LiuYaoPanel.tsx` | 842 | — | 1 | `src/components/panels/IchingBaguaStudioPage.tsx` | `src/components/panels/IchingBaguaStudioPage.tsx` | `scripts/tests/03-api-and-routes.mjs`, `scripts/tests/04-editorial-guards.mjs` |
-| `src/components/panels/living-chart/LivingChart3DObservatoryHero.tsx` | 496 | — | 1 | `src/components/panels/LivingChartLabPanel.tsx` | `src/components/panels/LivingChartLabPanel.tsx` | — |
+| `src/components/panels/living-chart/LivingChart3DObservatoryHero.tsx` | 503 | — | 1 | `src/components/panels/LivingChartLabPanel.tsx` | `src/components/panels/LivingChartLabPanel.tsx` | — |
 | `src/components/panels/living-chart/LivingChart3DPrimitives.tsx` | 463 | — | 2 | `src/components/panels/living-chart/LivingChartPsychSuiteCard.tsx`, `src/components/panels/LivingChartLabPanel.tsx` | `src/components/panels/living-chart/LivingChartPsychSuiteCard.tsx`, `src/components/panels/LivingChartLabPanel.tsx` | — |
 | `src/components/panels/living-chart/LivingChartOnboardingGuide.tsx` | 388 | — | 1 | `src/components/panels/LivingChartLabPanel.tsx` | `src/components/panels/LivingChartLabPanel.tsx` | — |
 | `src/components/panels/living-chart/LivingChartPsychCompletionCeremony.tsx` | 360 | — | 2 | `src/components/panels/living-chart/LivingChartPsychModal.tsx`, `src/components/panels/living-chart/LivingChartPsychSuiteCard.tsx` | `src/components/panels/living-chart/LivingChartPsychModal.tsx`, `src/components/panels/living-chart/LivingChartPsychSuiteCard.tsx` | — |
@@ -266,12 +267,12 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `src/components/panels/living-chart/LivingChartPsychSuiteCard.tsx` | 827 | — | 1 | `src/components/panels/LivingChartLabPanel.tsx` | `src/components/panels/LivingChartLabPanel.tsx` | — |
 | `src/components/panels/living-chart/LivingChartRitualBar.tsx` | 217 | — | 1 | `src/components/panels/LivingChartLabPanel.tsx` | `src/components/panels/LivingChartLabPanel.tsx` | — |
 | `src/components/panels/living-chart/LivingChartSpiritStrip.tsx` | 154 | — | 1 | `src/components/panels/LivingChartWorkspaceNav.tsx` | `src/components/panels/LivingChartWorkspaceNav.tsx` | — |
-| `src/components/panels/living-chart/LivingImmersiveJourney.tsx` | 474 | — | 1 | `src/components/panels/LivingChartLabPanel.tsx` | `src/components/panels/LivingChartLabPanel.tsx` | `scripts/tests/04-editorial-guards.mjs` |
+| `src/components/panels/living-chart/LivingImmersiveJourney.tsx` | 1092 | — | 1 | `src/components/panels/LivingChartLabPanel.tsx` | `src/components/panels/LivingChartLabPanel.tsx` | `scripts/tests/04-editorial-guards.mjs` |
 | `src/components/panels/living-chart/LivingOneRiverPrototype.tsx` | 151 | — | 0 | — | — | — |
 | `src/components/panels/living-chart/PsychConstellationCanvas.tsx` | 290 | — | 1 | `src/components/panels/living-chart/LivingChartPsychSuiteCard.tsx` | `src/components/panels/living-chart/LivingChartPsychSuiteCard.tsx` | — |
 | `src/components/panels/living-chart/PureWhite3DForecastStage.tsx` | 1064 | — | 1 | `src/components/panels/LivingChartLabPanel.tsx` | `src/components/panels/LivingChartLabPanel.tsx` | — |
 | `src/components/panels/LivingChartExperimentalSections.tsx` | 1784 | >1500L | 1 | `src/components/panels/LivingChartLabPanel.tsx` | `src/components/panels/LivingChartLabPanel.tsx` | `scripts/tests/03-api-and-routes.mjs` |
-| `src/components/panels/LivingChartLabPanel.tsx` | 1526 | >1500L | 1 | `src/components/StudioAppClient.tsx` | `src/components/StudioAppClient.tsx` | `scripts/tests/02-living-chart.mjs` |
+| `src/components/panels/LivingChartLabPanel.tsx` | 1533 | >1500L | 1 | `src/components/StudioAppClient.tsx` | `src/components/StudioAppClient.tsx` | `scripts/tests/02-living-chart.mjs` |
 | `src/components/panels/LivingChartStartupFeaturesStage.tsx` | 539 | — | 1 | `src/components/panels/LivingChartLabPanel.tsx` | `src/components/panels/LivingChartLabPanel.tsx` | — |
 | `src/components/panels/LivingChartWorkspaceNav.tsx` | 694 | — | 3 | `src/components/panels/living-chart/LivingChart3DObservatoryHero.tsx`, `src/components/panels/living-chart/LivingChartOnboardingGuide.tsx`, `src/components/panels/LivingChartLabPanel.tsx` | `src/components/panels/living-chart/LivingChart3DObservatoryHero.tsx`, `src/components/panels/living-chart/LivingChartOnboardingGuide.tsx`, `src/components/panels/LivingChartLabPanel.tsx` | `scripts/tests/04-editorial-guards.mjs` |
 | `src/components/panels/MasterOverviewPanel.tsx` | 2222 | >1500L | 1 | `src/components/StudioAppClient.tsx` | `src/components/StudioAppClient.tsx` | `scripts/tests/04-editorial-guards.mjs` |

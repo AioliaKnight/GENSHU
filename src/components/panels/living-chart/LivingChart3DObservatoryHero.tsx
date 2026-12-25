@@ -17,6 +17,7 @@ interface LivingChart3DObservatoryHeroProps {
   checkinCount?: number;
   todayPulseDone: boolean;
   archetypeHeadline: string;
+  protagonistBadge?: string;
   statusLabel: string;
   pulseSignal?: number;
   onSelectTab: (tab: UnifiedLabTab) => void;
@@ -350,6 +351,7 @@ export function LivingChart3DObservatoryHero({
   checkinCount = 0,
   todayPulseDone,
   archetypeHeadline,
+  protagonistBadge,
   statusLabel,
   pulseSignal = 0,
   onSelectTab,
@@ -425,8 +427,13 @@ export function LivingChart3DObservatoryHero({
             <h1 className="font-serif-editorial text-xl sm:text-2xl font-bold tracking-tight text-[var(--text-main)] leading-snug">
               {archetypeHeadline}
             </h1>
-            <p className="text-xs sm:text-[13px] text-[var(--text-secondary)] leading-relaxed max-w-2xl">
-              今天先花 15 秒打個卡，記分本攤開給你核對——預測準不準，不用相信我，看紀錄就好。
+            {protagonistBadge && (
+              <div className="text-xs font-medium tracking-wide text-[var(--accent-brand)]">
+                主角底盤：{protagonistBadge}
+              </div>
+            )}
+            <p className="text-[14.5px] sm:text-[15.5px] text-[var(--text-secondary)] leading-relaxed max-w-2xl">
+              以你的八字、星盤與紫微十二宮作起點，每天 15 秒點星對帳，再把 52 句心測藏進十二間房對話——讓命盤隨真實生活校準，也一步步拼出專屬你的命盤物語。
             </p>
           </div>
 
@@ -448,7 +455,7 @@ export function LivingChart3DObservatoryHero({
               </div>
             </div>
             <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] px-3 py-2">
-              <div className="text-[11.5px] text-[var(--text-muted)]">心理校準進度</div>
+              <div className="text-[11.5px] text-[var(--text-muted)]">十二房已記住</div>
               <div className="font-mono text-sm sm:text-base font-bold text-[var(--text-main)] mt-0.5 tabular-nums">
                 {answeredPsychCount}
                 <span className="text-[11.5px] font-normal text-[var(--text-muted)]">/{totalPsychCount} 題</span>
@@ -476,7 +483,7 @@ export function LivingChart3DObservatoryHero({
                 onClick={onOpenOnboarding}
                 className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] hover:border-[var(--accent-brand)] px-3.5 py-2 text-xs font-medium text-[var(--text-main)] transition-colors cursor-pointer"
               >
-                <span>2 分鐘新手導引</span>
+                <span>認識活盤介紹</span>
               </button>
             )}
           </div>
