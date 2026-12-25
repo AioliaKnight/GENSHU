@@ -31,7 +31,7 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 
 | File | Lines |
 | :--- | ---: |
-| `scripts/tests/01-classic-engines.mjs` | 3569 |
+| `scripts/tests/01-classic-engines.mjs` | 3609 |
 | `src/app/globals.css` | 3883 |
 | `src/components/home/AppHomeClient.tsx` | 2053 |
 | `src/components/home/CompanionDockCard.tsx` | 1956 |
@@ -66,10 +66,10 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `src/lib/utils/dedupeNarrative.ts` | 102 | — | 4 | `src/lib/engines/classicalProseComposer.ts`, `src/lib/engines/narrativeComposerEngine.ts`, `src/lib/engines/overallSynthesisEngine.ts`, `src/lib/verdictUnit.ts` | — | — |
 | `src/lib/utils/earthBranchInteractions.ts` | 174 | — | 2 | `scripts/tests/01-classic-engines.mjs`, `src/lib/data/compatibilityNarrativeDB.ts` | — | `scripts/tests/01-classic-engines.mjs` |
 | `src/lib/utils/ganZhiCore.ts` | 136 | — | 18 | `src/lib/engines/aiChartExportEngine.ts`, `src/lib/engines/baziBenchmarkDomainEngine.ts`, `src/lib/engines/baziClassicsAndRules.ts`, `src/lib/engines/baziInteractionsEngine.ts` | — | — |
-| `src/lib/utils/mathCore.ts` | 53 | — | 35 | `scripts/tests/02-living-chart.mjs`, `src/lib/data/compatibilityNarrativeDB.ts`, `src/lib/data/personalPlaybookDB.ts`, `src/lib/data/studioDeepNarrativeDB.ts` | — | `scripts/tests/02-living-chart.mjs`, `scripts/tests/04-editorial-guards.mjs` |
+| `src/lib/utils/mathCore.ts` | 53 | — | 36 | `scripts/tests/02-living-chart.mjs`, `src/lib/data/compatibilityNarrativeDB.ts`, `src/lib/data/personalPlaybookDB.ts`, `src/lib/data/studioDeepNarrativeDB.ts` | — | `scripts/tests/02-living-chart.mjs`, `scripts/tests/04-editorial-guards.mjs` |
 | `src/lib/utils/organicSvgStroke.ts` | 116 | — | 1 | `src/lib/engines/bindruneEngine.ts` | — | — |
 | `src/lib/utils/primaryTrigger.ts` | 64 | — | 3 | `scripts/tests/01-classic-engines.mjs`, `src/lib/engines/overallSynthesisEngine.ts`, `src/lib/engines/schoolConflictGraphEngine.ts` | — | `scripts/tests/01-classic-engines.mjs` |
-| `src/lib/utils/taipeiTime.ts` | 119 | — | 10 | `scripts/benchmark-copy-diversity.mjs`, `src/lib/engines/dailyHoroscopeEngine.ts`, `src/lib/engines/dailyTarotEngine.ts`, `src/lib/engines/daliurenEngine.ts` | — | — |
+| `src/lib/utils/taipeiTime.ts` | 119 | — | 12 | `scripts/benchmark-copy-diversity.mjs`, `src/lib/engines/dailyHoroscopeEngine.ts`, `src/lib/engines/dailyTarotEngine.ts`, `src/lib/engines/daliurenEngine.ts` | — | — |
 
 ## 4. Layer · `src/lib/engines` (104)
 
@@ -178,7 +178,7 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `src/lib/engines/ziweiEngine.ts` | 531 | — | 8 | `scripts/tests/01-classic-engines.mjs`, `scripts/tests/05-golden-and-fuzz.mjs`, `src/lib/engines/baziMultiYearEventEngine.ts`, `src/lib/engines/baziReverseAndRectifyEngine.ts` | — | `scripts/tests/01-classic-engines.mjs`, `scripts/tests/05-golden-and-fuzz.mjs` |
 | `src/lib/engines/ziweiFlyingStarMasterEngine.ts` | 542 | — | 10 | `scripts/tests/01-classic-engines.mjs`, `src/components/panels/ziwei/ZiWeiClassicsAndSiHuaSection.tsx`, `src/components/panels/ziwei/ZiWeiPalaceInspector.tsx`, `src/lib/engines/aiChartExportEngine.ts` | `src/components/panels/ziwei/ZiWeiClassicsAndSiHuaSection.tsx`, `src/components/panels/ziwei/ZiWeiPalaceInspector.tsx` | `scripts/tests/01-classic-engines.mjs` |
 | `src/lib/engines/ziweiHoroscopeEngine.ts` | 390 | — | 6 | `scripts/tests/01-classic-engines.mjs`, `scripts/tests/05-golden-and-fuzz.mjs`, `src/components/panels/living-chart/LivingImmersiveJourney.tsx`, `src/components/panels/ziwei/ZiWeiMonthlyHoroscopeCard.tsx` | `src/components/panels/living-chart/LivingImmersiveJourney.tsx`, `src/components/panels/ziwei/ZiWeiMonthlyHoroscopeCard.tsx` | `scripts/tests/01-classic-engines.mjs`, `scripts/tests/05-golden-and-fuzz.mjs` |
-| `src/lib/engines/ziweiStressHeatmapEngine.ts` | 185 | — | 2 | `src/lib/engines/index.ts`, `src/lib/mcp/manifest.ts` | — | — |
+| `src/lib/engines/ziweiStressHeatmapEngine.ts` | 187 | — | 2 | `src/lib/engines/index.ts`, `src/lib/mcp/manifest.ts` | — | — |
 
 ## 5. Layer · `src/lib/renderers` (3)
 
@@ -411,7 +411,7 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `scripts/sync-docs.mjs` | 284 | — | 0 | — | — | — |
 | `scripts/sync-knowledge-db.mjs` | 866 | — | 0 | — | — | — |
 | `scripts/test-engines.mjs` | 128 | — | 0 | — | — | — |
-| `scripts/tests/01-classic-engines.mjs` | 3569 | >1500L | 0 | — | — | — |
+| `scripts/tests/01-classic-engines.mjs` | 3609 | >1500L | 0 | — | — | — |
 | `scripts/tests/02-living-chart.mjs` | 957 | — | 0 | — | — | — |
 | `scripts/tests/03-api-and-routes.mjs` | 584 | — | 0 | — | — | — |
 | `scripts/tests/04-editorial-guards.mjs` | 1053 | — | 0 | — | — | — |

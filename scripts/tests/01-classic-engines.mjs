@@ -163,8 +163,13 @@ export async function run(ctx) {
         "BAZI_SIHE must provide constructive reframing guidance"
       );
 
-      // Verify MCP 2026 unified manifest & live deterministic tool execution (v12.134: 9 canonical tools)
-      assert.equal(MCP_TOOLS_MANIFEST.length, 9, "MCP manifest must expose all 9 canonical tools");
+      // Verify MCP 2026 unified manifest & live deterministic tool execution (11 canonical tools)
+      assert.equal(MCP_TOOLS_MANIFEST.length, 11, "MCP manifest must expose all 11 canonical tools");
+      const mcpToolNames = MCP_TOOLS_MANIFEST.map((tool) => tool.name);
+      assert.equal(new Set(mcpToolNames).size, mcpToolNames.length, "MCP tool names must be unique");
+      for (const requiredTool of ["mingli_ziwei_stress_heatmap", "mingli_pattern_catalog"]) {
+        assert.ok(mcpToolNames.includes(requiredTool), `MCP manifest must expose ${requiredTool}`);
+      }
       const convRes = executeMcpTool("mingli_conventions", {});
       assert.equal(convRes.conventions.length, CALCULATION_CONVENTIONS.length);
       const convParams = convRes.conventions.map((c) => `${c.parameter} ${c.adoptedStandard} ${c.scientificBasis}`).join("\n");
@@ -300,6 +305,41 @@ export async function run(ctx) {
       assert.equal(routeCompat.recommendedTool, "mingli_compatibility", "Intent router must route relationship queries to mingli_compatibility");
       const routeHuangli = executeMcpTool("mingli_intent_router", { question: "明天黃曆宜忌與財神方位" });
       assert.equal(routeHuangli.recommendedTool, "mingli_huangli_daily", "Intent router must route almanac queries to mingli_huangli_daily");
+
+      const heatmapArgs = {
+        date: "1992-08-18",
+        time: "09:30",
+        gender: "male",
+        startYear: 2026,
+        spanYears: 5,
+      };
+      const heatmapRes = executeMcpTool("mingli_ziwei_stress_heatmap", heatmapArgs);
+      const heatmapResAgain = executeMcpTool("mingli_ziwei_stress_heatmap", heatmapArgs);
+      assert.equal(heatmapRes.yearlyHeatmap.length, 5, "MCP mingli_ziwei_stress_heatmap must scan the requested year span");
+      assert.equal(heatmapRes.startYear, 2026, "MCP mingli_ziwei_stress_heatmap must honor startYear");
+      assert.ok(["high", "watch", "calm"].includes(heatmapRes.peakYear?.tier), "MCP heatmap peakYear must expose a stress tier");
+      assert.equal(heatmapRes.thresholds.high, 2.5, "MCP heatmap must disclose the 2.5 high-risk overlap threshold");
+      assert.equal(heatmapRes.thresholds.borrowedWithSha, 0.5, "MCP heatmap must disclose the 0.50 borrowed-star Sha decay");
+      assert.equal(heatmapRes.calculationReceipt?.brand, "GENSHU", "MCP heatmap calculationReceipt must use the Latin brand name");
+      assert.equal(
+        JSON.stringify(heatmapRes.yearlyHeatmap),
+        JSON.stringify(heatmapResAgain.yearlyHeatmap),
+        "MCP mingli_ziwei_stress_heatmap must stay deterministic for identical inputs"
+      );
+      assert.ok(
+        heatmapRes.borrowedPalaces.every((entry) => entry.energyMultiplier === 0.7 || entry.energyMultiplier === 0.5),
+        "Borrowed-star decay must stay on the 0.70 / 0.50 contract"
+      );
+
+      const catalogAll = executeMcpTool("mingli_pattern_catalog", { domain: "all" });
+      assert.equal(catalogAll.mode, "catalog", "MCP mingli_pattern_catalog must return catalog mode");
+      assert.ok(catalogAll.supportedSystems.length >= 7, "MCP pattern catalog must list the East-West chart systems");
+      assert.equal(catalogAll.ziweiThresholds.highRiskOverlap, 2.5, "MCP pattern catalog must disclose ZiWei overlap thresholds");
+      const catalogZiwei = executeMcpTool("mingli_pattern_catalog", { domain: "ziwei" });
+      assert.equal(catalogZiwei.supportedSystems.length, 1, "MCP pattern catalog domain=ziwei must prune to the ZiWei system");
+      assert.ok(String(catalogZiwei.supportedSystems[0]).includes("ZiWei"), "MCP pattern catalog domain=ziwei must keep the ZiWei system label");
+      const catalogBazi = executeMcpTool("mingli_pattern_catalog", { domain: "bazi" });
+      assert.equal(catalogBazi.ziweiThresholds, null, "MCP pattern catalog domain=bazi must omit ZiWei-only thresholds");
 
       // Western Astrology astronomical upgrades: True Solar Altitude Sect, Polar-Circle Porphyry Guard & Classical Antiscia
       const { calculateNatalChart } = await import("@/lib/engines/natalChartEngine");
