@@ -225,3 +225,23 @@ export function matchValensBonattiCanons(
   const zrCanon = VALENS_BONATTI_18_CANONS.find((c) => c.ruleId === "VB-18") ?? VALENS_BONATTI_18_CANONS[17];
   return [sectCanon, tempCanon, condCanon, zrCanon];
 }
+
+export interface AgrippaPlanetaryCanon {
+  ruleId: string;
+  planet: string;
+  elementHumour: string;
+  classicalNote: string;
+  plainMeaning: string;
+  citation: string;
+}
+
+/** 阿格里帕七曜氣質。既有 VALENS_BONATTI_18_CANONS 維持 18 條。 */
+export const AGRIPPA_PLANETARY_7_DB: readonly AgrippaPlanetaryCanon[] = [
+  { ruleId: "AGR-01", planet: "太陽", elementHumour: "火・生命之光", classicalNote: "Agrippa lists solar things as those which respect light, gold, and the heart of living creatures.", plainMeaning: "太陽氣質提醒你把主線放到可被看見的位置，並保護作息裡的核心時段。", citation: "依據：Agrippa《Three Books of Occult Philosophy》Book I, ch. 23（1651）" },
+  { ruleId: "AGR-02", planet: "月亮", elementHumour: "水・潮汐節律", classicalNote: "Lunary things follow moisture, tides, and the changing face of the Moon.", plainMeaning: "月亮氣質提醒你先穩睡眠與情緒潮汐，再談遠程計畫。", citation: "依據：Agrippa《Three Books of Occult Philosophy》Book I, ch. 24（1651）" },
+  { ruleId: "AGR-03", planet: "土星", elementHumour: "土・遲緩界線", classicalNote: "Saturnine things are earthy, weighty, slow, and contemplative.", plainMeaning: "土星氣質適合立界線與長期結構，也要避免把自己困在過重的責任裡。", citation: "依據：Agrippa《Three Books of Occult Philosophy》Book I, ch. 25（1651）" },
+  { ruleId: "AGR-04", planet: "木星", elementHumour: "風・增長滋養", classicalNote: "Jovial things respect increase, nourishment, and temperate sweetness.", plainMeaning: "木星氣質適合擴張與教學，分享時仍要留下可回收的餘裕。", citation: "依據：Agrippa《Three Books of Occult Philosophy》Book I, ch. 26（1651）" },
+  { ruleId: "AGR-05", planet: "火星", elementHumour: "火・熱與決斷", classicalNote: "Martial things are hot, sharp, and contentious, belonging to iron and courage.", plainMeaning: "火星氣質適合止損與開工，決斷前先確認對象，避免把力氣用在無謂衝突。", citation: "依據：Agrippa《Three Books of Occult Philosophy》Book I, ch. 27（1651）" },
+  { ruleId: "AGR-06", planet: "金星", elementHumour: "水・和合美感", classicalNote: "Venereal things are pleasant, sociable, and belong to flowers, copper, and concord.", plainMeaning: "金星氣質適合修復關係與提升生活美感，和合仍要配清楚的承諾。", citation: "依據：Agrippa《Three Books of Occult Philosophy》Book I, ch. 28（1651）" },
+  { ruleId: "AGR-07", planet: "水星", elementHumour: "風・言語交換", classicalNote: "Mercurial things belong to speech, writing, seeds, and nimble exchange.", plainMeaning: "水星氣質適合把複雜事講清楚、寫清楚，交換資訊時核對來源。", citation: "依據：Agrippa《Three Books of Occult Philosophy》Book I, ch. 29（1651）" },
+];

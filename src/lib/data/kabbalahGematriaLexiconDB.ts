@@ -55,28 +55,28 @@ export interface SeferYetzirahLetterPath {
 
 /** Original Traditional Chinese summaries of public-domain Sefer Yetzirah letter classes. */
 export const SEFER_YETZIRAH_22_PATHS: SeferYetzirahLetterPath[] = [
-  { pathNumber: 11, hebrewLetter: "א", letterName: "Aleph", letterClass: "母字母", correspondence: "風／氣息", plainMeaning: "Aleph 為三母之一，象徵尚未分化的氣息與信任之躍。", citation: "依據：《Sefer Yetzirah・三母字母》" },
-  { pathNumber: 12, hebrewLetter: "ב", letterName: "Beth", letterClass: "雙字母", correspondence: "水星／家宅", plainMeaning: "Beth 為雙字母，兼具開與合，對應言語與居所的容器。", citation: "依據：《Sefer Yetzirah・七雙字母》" },
-  { pathNumber: 13, hebrewLetter: "ג", letterName: "Gimel", letterClass: "雙字母", correspondence: "月亮／行旅", plainMeaning: "Gimel 如駱駝負載前行，象徵在明暗之間傳遞。", citation: "依據：《Sefer Yetzirah・七雙字母》" },
-  { pathNumber: 14, hebrewLetter: "ד", letterName: "Daleth", letterClass: "雙字母", correspondence: "金星／門扉", plainMeaning: "Daleth 為門，提醒豐盛需有可進出的界線。", citation: "依據：《Sefer Yetzirah・七雙字母》" },
-  { pathNumber: 15, hebrewLetter: "ה", letterName: "Heh", letterClass: "單字母", correspondence: "牡羊／窗", plainMeaning: "Heh 為窗與呼吸，對應開創時看見外面的第一道光。", citation: "依據：《Sefer Yetzirah・十二單字母》" },
-  { pathNumber: 16, hebrewLetter: "ו", letterName: "Vav", letterClass: "單字母", correspondence: "金牛／釘鉤", plainMeaning: "Vav 為鉤與連接，把價值固定在可延續的形式上。", citation: "依據：《Sefer Yetzirah・十二單字母》" },
-  { pathNumber: 17, hebrewLetter: "ז", letterName: "Zayin", letterClass: "單字母", correspondence: "雙子／劍", plainMeaning: "Zayin 為劍，對應分辨與選擇，也提醒言語的鋒刃。", citation: "依據：《Sefer Yetzirah・十二單字母》" },
-  { pathNumber: 18, hebrewLetter: "ח", letterName: "Cheth", letterClass: "單字母", correspondence: "巨蟹／籬笆", plainMeaning: "Cheth 為圍籬，保護內在生命，也劃出可安住的範圍。", citation: "依據：《Sefer Yetzirah・十二單字母》" },
-  { pathNumber: 19, hebrewLetter: "ט", letterName: "Teth", letterClass: "單字母", correspondence: "獅子／蛇盤", plainMeaning: "Teth 如盤繞之力量，象徵以柔馴剛的內在勇氣。", citation: "依據：《Sefer Yetzirah・十二單字母》" },
-  { pathNumber: 20, hebrewLetter: "י", letterName: "Yod", letterClass: "單字母", correspondence: "處女／手", plainMeaning: "Yod 為手與種子，提醒精準的小動作能啟動大事。", citation: "依據：《Sefer Yetzirah・十二單字母》" },
-  { pathNumber: 21, hebrewLetter: "כ", letterName: "Kaph", letterClass: "雙字母", correspondence: "木星／掌心", plainMeaning: "Kaph 為掌，象徵施與受、擴張與掌握的分寸。", citation: "依據：《Sefer Yetzirah・七雙字母》" },
-  { pathNumber: 22, hebrewLetter: "ל", letterName: "Lamed", letterClass: "單字母", correspondence: "天秤／刺棒", plainMeaning: "Lamed 為教鞭與平衡，對應學習、衡量與公正。", citation: "依據：《Sefer Yetzirah・十二單字母》" },
-  { pathNumber: 23, hebrewLetter: "מ", letterName: "Mem", letterClass: "母字母", correspondence: "水", plainMeaning: "Mem 為三母之水，象徵潛意識、流動與孕育。", citation: "依據：《Sefer Yetzirah・三母字母》" },
-  { pathNumber: 24, hebrewLetter: "נ", letterName: "Nun", letterClass: "單字母", correspondence: "天蠍／魚", plainMeaning: "Nun 為魚，在深處游動，對應轉化與隱秘生命。", citation: "依據：《Sefer Yetzirah・十二單字母》" },
-  { pathNumber: 25, hebrewLetter: "ס", letterName: "Samekh", letterClass: "單字母", correspondence: "射手／支柱", plainMeaning: "Samekh 為支撐，對應信念、遠路與可靠的骨架。", citation: "依據：《Sefer Yetzirah・十二單字母》" },
-  { pathNumber: 26, hebrewLetter: "ע", letterName: "Ayin", letterClass: "單字母", correspondence: "摩羯／眼", plainMeaning: "Ayin 為眼，提醒看見結構、限制與可攀登的階。", citation: "依據：《Sefer Yetzirah・十二單字母》" },
-  { pathNumber: 27, hebrewLetter: "פ", letterName: "Peh", letterClass: "雙字母", correspondence: "火星／口", plainMeaning: "Peh 為口，兼具言語創造與衝突的開關。", citation: "依據：《Sefer Yetzirah・七雙字母》" },
-  { pathNumber: 28, hebrewLetter: "צ", letterName: "Tzaddi", letterClass: "單字母", correspondence: "水瓶／魚鉤", plainMeaning: "Tzaddi 為鉤，對應願景、社群與把理想拉回現實。", citation: "依據：《Sefer Yetzirah・十二單字母》" },
-  { pathNumber: 29, hebrewLetter: "ק", letterName: "Qoph", letterClass: "單字母", correspondence: "雙魚／後腦", plainMeaning: "Qoph 為後腦與循環，對應夢境、週期與尚未明說的感受。", citation: "依據：《Sefer Yetzirah・十二單字母》" },
-  { pathNumber: 30, hebrewLetter: "ר", letterName: "Resh", letterClass: "雙字母", correspondence: "太陽／頭", plainMeaning: "Resh 為頭，對應清明、方向與被看見的核心。", citation: "依據：《Sefer Yetzirah・七雙字母》" },
-  { pathNumber: 31, hebrewLetter: "ש", letterName: "Shin", letterClass: "母字母", correspondence: "火", plainMeaning: "Shin 為三母之火，象徵轉化、審判與重新點燃。", citation: "依據：《Sefer Yetzirah・三母字母》" },
-  { pathNumber: 32, hebrewLetter: "ת", letterName: "Tav", letterClass: "雙字母", correspondence: "土星／記號", plainMeaning: "Tav 為印記與完成，對應界線、責任與週期的封印。", citation: "依據：《Sefer Yetzirah・七雙字母》" },
+  { pathNumber: 11, hebrewLetter: "א", letterName: "Aleph", letterClass: "母字母", correspondence: "風／氣息", plainMeaning: "Aleph 為三母之一，象徵尚未分化的氣息與信任之躍。《創造之書》以氣為字母之先；阿格里帕亦以風與氣息為傳遞之媒。", citation: "依據：《Sefer Yetzirah・三母字母》" },
+  { pathNumber: 12, hebrewLetter: "ב", letterName: "Beth", letterClass: "雙字母", correspondence: "水星／家宅", plainMeaning: "Beth 為雙字母，兼具開與合，對應言語與居所的容器。《創造之書》以雙字母配對立之力，開合之間要留門。", citation: "依據：《Sefer Yetzirah・七雙字母》" },
+  { pathNumber: 13, hebrewLetter: "ג", letterName: "Gimel", letterClass: "雙字母", correspondence: "月亮／行旅", plainMeaning: "Gimel 如駱駝負載前行，象徵在明暗之間傳遞。月亮節律提醒：傳遞可以慢，但不要中斷。", citation: "依據：《Sefer Yetzirah・七雙字母》" },
+  { pathNumber: 14, hebrewLetter: "ד", letterName: "Daleth", letterClass: "雙字母", correspondence: "金星／門扉", plainMeaning: "Daleth 為門，提醒豐盛需有可進出的界線。金星之和合仍要有可關閉的門。", citation: "依據：《Sefer Yetzirah・七雙字母》" },
+  { pathNumber: 15, hebrewLetter: "ה", letterName: "Heh", letterClass: "單字母", correspondence: "牡羊／窗", plainMeaning: "Heh 為窗與呼吸，對應開創時看見外面的第一道光。單字母配方位與星座，先看見再跨步。", citation: "依據：《Sefer Yetzirah・十二單字母》" },
+  { pathNumber: 16, hebrewLetter: "ו", letterName: "Vav", letterClass: "單字母", correspondence: "金牛／釘鉤", plainMeaning: "Vav 為鉤與連接，把價值固定在可延續的形式上。連接之後仍要檢查是否過緊。", citation: "依據：《Sefer Yetzirah・十二單字母》" },
+  { pathNumber: 17, hebrewLetter: "ז", letterName: "Zayin", letterClass: "單字母", correspondence: "雙子／劍", plainMeaning: "Zayin 為劍，對應分辨與選擇，也提醒言語的鋒刃。選擇之後要把理由說清楚。", citation: "依據：《Sefer Yetzirah・十二單字母》" },
+  { pathNumber: 18, hebrewLetter: "ח", letterName: "Cheth", letterClass: "單字母", correspondence: "巨蟹／籬笆", plainMeaning: "Cheth 為圍籬，保護內在生命，也劃出可安住的範圍。籬笆是為了安住，不是為了隔絕一切。", citation: "依據：《Sefer Yetzirah・十二單字母》" },
+  { pathNumber: 19, hebrewLetter: "ט", letterName: "Teth", letterClass: "單字母", correspondence: "獅子／蛇盤", plainMeaning: "Teth 如盤繞之力量，象徵以柔馴剛的內在勇氣。勇氣用在保護，不用在壓過別人。", citation: "依據：《Sefer Yetzirah・十二單字母》" },
+  { pathNumber: 20, hebrewLetter: "י", letterName: "Yod", letterClass: "單字母", correspondence: "處女／手", plainMeaning: "Yod 為手與種子，提醒精準的小動作能啟動大事。先做最小的那一步。", citation: "依據：《Sefer Yetzirah・十二單字母》" },
+  { pathNumber: 21, hebrewLetter: "כ", letterName: "Kaph", letterClass: "雙字母", correspondence: "木星／掌心", plainMeaning: "Kaph 為掌，象徵施與受、擴張與掌握的分寸。掌心打開才能接住，握緊才能守住。", citation: "依據：《Sefer Yetzirah・七雙字母》" },
+  { pathNumber: 22, hebrewLetter: "ל", letterName: "Lamed", letterClass: "單字母", correspondence: "天秤／刺棒", plainMeaning: "Lamed 為教鞭與平衡，對應學習、衡量與公正。衡量之後要能說出取捨。", citation: "依據：《Sefer Yetzirah・十二單字母》" },
+  { pathNumber: 23, hebrewLetter: "מ", letterName: "Mem", letterClass: "母字母", correspondence: "水", plainMeaning: "Mem 為三母之水，象徵潛意識、流動與孕育。《創造之書》以水承氣，情緒需要河道。", citation: "依據：《Sefer Yetzirah・三母字母》" },
+  { pathNumber: 24, hebrewLetter: "נ", letterName: "Nun", letterClass: "單字母", correspondence: "天蠍／魚", plainMeaning: "Nun 為魚，在深處游動，對應轉化與隱秘生命。深處的變化需要時間浮出。", citation: "依據：《Sefer Yetzirah・十二單字母》" },
+  { pathNumber: 25, hebrewLetter: "ס", letterName: "Samekh", letterClass: "單字母", correspondence: "射手／支柱", plainMeaning: "Samekh 為支撐，對應信念、遠路與可靠的骨架。遠路要有可依靠的支柱。", citation: "依據：《Sefer Yetzirah・十二單字母》" },
+  { pathNumber: 26, hebrewLetter: "ע", letterName: "Ayin", letterClass: "單字母", correspondence: "摩羯／眼", plainMeaning: "Ayin 為眼，提醒看見結構、限制與可攀登的階。看見限制之後才知道怎麼爬。", citation: "依據：《Sefer Yetzirah・十二單字母》" },
+  { pathNumber: 27, hebrewLetter: "פ", letterName: "Peh", letterClass: "雙字母", correspondence: "火星／口", plainMeaning: "Peh 為口，兼具言語創造與衝突的開關。開口前先決定要建造還是要刺傷。", citation: "依據：《Sefer Yetzirah・七雙字母》" },
+  { pathNumber: 28, hebrewLetter: "צ", letterName: "Tzaddi", letterClass: "單字母", correspondence: "水瓶／魚鉤", plainMeaning: "Tzaddi 為鉤，對應願景、社群與把理想拉回現實。理想要鉤回一件做得到的事。", citation: "依據：《Sefer Yetzirah・十二單字母》" },
+  { pathNumber: 29, hebrewLetter: "ק", letterName: "Qoph", letterClass: "單字母", correspondence: "雙魚／後腦", plainMeaning: "Qoph 為後腦與循環，對應夢境、週期與尚未明說的感受。週期回來時，記得記下上次的教訓。", citation: "依據：《Sefer Yetzirah・十二單字母》" },
+  { pathNumber: 30, hebrewLetter: "ר", letterName: "Resh", letterClass: "雙字母", correspondence: "太陽／頭", plainMeaning: "Resh 為頭，對應清明、方向與被看見的核心。太陽之明要用來照路，不用來炫耀。", citation: "依據：《Sefer Yetzirah・七雙字母》" },
+  { pathNumber: 31, hebrewLetter: "ש", letterName: "Shin", letterClass: "母字母", correspondence: "火", plainMeaning: "Shin 為三母之火，象徵轉化、審判與重新點燃。《創造之書》以火完成居所，火要有爐。", citation: "依據：《Sefer Yetzirah・三母字母》" },
+  { pathNumber: 32, hebrewLetter: "ת", letterName: "Tav", letterClass: "雙字母", correspondence: "土星／記號", plainMeaning: "Tav 為印記與完成，對應界線、責任與週期的封印。完成之後蓋印，才算真正結束。", citation: "依據：《Sefer Yetzirah・七雙字母》" },
 ];
 
 export function computeDigitalRoot(n: number): number {
@@ -104,3 +104,25 @@ export function findGematriaResonances(targetValue: number): SacredGematriaEntry
   const root = computeDigitalRoot(targetValue);
   return SACRED_GEMATRIA_LEXICON.filter((e) => computeDigitalRoot(e.standard) === root).slice(0, 3);
 }
+
+export interface SeferYetzirahSephirahCanon {
+  number: number;
+  name: string;
+  classicalLine: string;
+  plainMeaning: string;
+  citation: string;
+}
+
+/** 《創造之書》十質點古典句。二十二路徑表長度維持 22。 */
+export const SEFER_YETZIRAH_SEPHIROTH_10_DB: readonly SeferYetzirahSephirahCanon[] = [
+  { number: 1, name: "活神之靈", classicalLine: "Ten are the ineffable Sephiroth. Twenty-two are the Letters, the Foundation of all things.", plainMeaning: "十質點與二十二字母是根基。先數清楚，再談應用。", citation: "依據：《Sefer Yetzirah・第一章》" },
+  { number: 2, name: "十而非九", classicalLine: "Ten is the number of the ineffable Sephiroth, ten and not nine, ten and not eleven.", plainMeaning: "結構要剛好：少一個會缺，多一個會亂。", citation: "依據：《Sefer Yetzirah・第一章》" },
+  { number: 3, name: "十方無極", classicalLine: "The Ten ineffable Sephiroth have ten vast regions bound unto them; boundless in origin and having no ending.", plainMeaning: "每個質點都有方向與深度，讀盤時先定位自己站在哪一方。", citation: "依據：《Sefer Yetzirah・第一章》" },
+  { number: 4, name: "閃電往返", classicalLine: "The Ten ineffable Sephiroth have the appearance of the Lightning flash.", plainMeaning: "能量下行如閃電，讀完要能回到日常行動。", citation: "依據：《Sefer Yetzirah・第一章》" },
+  { number: 5, name: "炭火之焰", classicalLine: "like as a flame arising from a burning coal.", plainMeaning: "火焰不離炭火。理想若不連著身體與生活，就會飄走。", citation: "依據：《Sefer Yetzirah・第一章》" },
+  { number: 6, name: "閉口守心", classicalLine: "seal up thy lips lest thou speak of them, and guard thy heart as thou considerest them.", plainMeaning: "深題不必一次說盡。先守心，再把能做的一小步說清楚。", citation: "依據：《Sefer Yetzirah・第一章》" },
+  { number: 7, name: "三母字母", classicalLine: "there are Three Mothers, Seven Double and Twelve Simple letters.", plainMeaning: "三母為元素，七雙為對立之力，十二單為方向。分類清楚，路徑才不會混讀。", citation: "依據：《Sefer Yetzirah・第一章》" },
+  { number: 8, name: "氣生字母", classicalLine: "from the Spirit He produced Air, and formed in it twenty-two sounds — the letters.", plainMeaning: "言語從氣息來。溝通前先讓呼吸穩下來。", citation: "依據：《Sefer Yetzirah・第一章》" },
+  { number: 9, name: "水成泥形", classicalLine: "from the Air He formed the Waters, and from the formless and void made mire and clay.", plainMeaning: "構想要經過情緒與材料，才會變成可站立的形。", citation: "依據：《Sefer Yetzirah・第一章》" },
+  { number: 10, name: "火成居所", classicalLine: "from the Water He formed Fire and made for Himself a Throne of Glory.", plainMeaning: "最後要以可見的成果安頓下來。王國的工作是交付。", citation: "依據：《Sefer Yetzirah・第一章》" },
+];

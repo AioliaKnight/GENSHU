@@ -637,3 +637,31 @@ export function getDayMasterVernacular(stem: string): DayMasterVernacularProfile
 export function getElementWellnessVernacular(el: ElementName): ElementWellnessVernacular {
   return ELEMENT_WELLNESS_VERNACULAR_DB[el] || ELEMENT_WELLNESS_VERNACULAR_DB["土"];
 }
+
+export interface PythagoreanClassicalNarrative {
+  num: number;
+  title: string;
+  classicalPrinciple: string;
+  plainNarrative: string;
+  practice: string;
+  citation: string;
+}
+
+/**
+ * 古典畢達哥拉斯數秘敘事（1–9 與大師數 11／22／33）。
+ * 既有 LIFE_PATH_12_DB 仍留在 fengShuiAndCyclesDB.ts，本表只補敘事層。
+ */
+export const PYTHAGOREAN_CLASSICAL_NARRATIVE_DB: readonly PythagoreanClassicalNarrative[] = [
+  { num: 1, title: "一為始源", classicalPrinciple: "畢達哥拉斯學派以一為點與始源，萬物由此展開，尚未分裂為對立。", plainNarrative: "生命靈數一提醒你先站穩自己的位置。開創可以很小，但必須由你本人按下第一下。", practice: "今天只啟動一件由你署名的小事，並寫下完成標準。", citation: "依據：古典畢達哥拉斯數秘・一為單子之始" },
+  { num: 2, title: "二為對偶", classicalPrinciple: "二為第一個偶數，象徵對偶、反射與需要另一端才能成立的關係。", plainNarrative: "二號人擅長聽見另一端。合作前先確認自己的底線，調和才不會變成委屈。", practice: "找一位可信的人核對你正在猶豫的決定，並保留最後決定權。", citation: "依據：古典畢達哥拉斯數秘・二為對偶" },
+  { num: 3, title: "三為和諧初成", classicalPrinciple: "三結合一與二，古典幾何以三角為最穩的平面形。", plainNarrative: "三號能量適合表達、示範與把想法說成別人聽得懂的故事。", practice: "把一個點子講給外行人聽，看對方能否覆述重點。", citation: "依據：古典畢達哥拉斯數秘・三角為穩" },
+  { num: 4, title: "四為四方之基", classicalPrinciple: "四對應四方與四元素，象徵可測量、可站立的基礎。", plainNarrative: "四號人靠秩序累積信用。制度是為了讓生活站得住，不是為了把自己鎖死。", practice: "替本週排出四個固定時段：工作、休息、關係、身體。", citation: "依據：古典畢達哥拉斯數秘・四方與四元" },
+  { num: 5, title: "五為人與變動", classicalPrinciple: "五居一至九之中，古典傳統常以五配人與感官，象徵變動中的選擇。", plainNarrative: "五號人在變動裡最清醒。自由要配一條主線，否則力氣會散掉。", practice: "本週只保留兩條主線，其餘邀約先記下來、不立刻答應。", citation: "依據：古典畢達哥拉斯數秘・五居中" },
+  { num: 6, title: "六為完全數之和", classicalPrinciple: "六是第一個完全數，等於其真因數之和（1+2+3），古典視為和諧與責任。", plainNarrative: "六號人容易成為照顧者。先把自己的容器裝滿，才有餘力照顧別人。", practice: "今天先完成一件照顧自己的事，再回應他人的請求。", citation: "依據：古典畢達哥拉斯數秘・六為完全數" },
+  { num: 7, title: "七為探究之數", classicalPrinciple: "七在古典傳統中常配七日周期與內省，象徵向內求證。", plainNarrative: "七號人需要安靜才能想清楚。洞見要寫下來或說出來，才不會停在腦中。", practice: "安排一段不被打擾的閱讀或散步，結束後寫下三句結論。", citation: "依據：古典畢達哥拉斯數秘・七與周期" },
+  { num: 8, title: "八為立方與權衡", classicalPrinciple: "八為二的立方，古典幾何視為立體穩固，也象徵交換與權衡。", plainNarrative: "八號人看得見資源流動。成果要配信用，數字漂亮但承諾落空，庫就守不住。", practice: "核對一筆帳或一份承諾，確認數字與實際交付一致。", citation: "依據：古典畢達哥拉斯數秘・立方之八" },
+  { num: 9, title: "九為完成與回返", classicalPrinciple: "九為個位數之終，古典視為一周完成後準備回到一。", plainNarrative: "九號人看得遠。願景要收成一件可驗證的小事，否則容易停在理想。", practice: "結束一件拖延已久的小事，為下一輪騰出空間。", citation: "依據：古典畢達哥拉斯數秘・九為一周之終" },
+  { num: 11, title: "十一為未化簡的橋", classicalPrinciple: "大師數保留雙位數，象徵尚未化簡的張力：既是二的合作，也是更高的直覺要求。", plainNarrative: "十一號人感受力強。直覺要配日常紀律，否則敏感會變成內耗。", practice: "把一個直覺寫成可檢查的假設，並用一天去驗證。", citation: "依據：古典畢達哥拉斯數秘・大師數保留張力" },
+  { num: 22, title: "二十二為構築", classicalPrinciple: "二十二呼應字母與工藝之數，象徵把宏圖建成可居住的結構。", plainNarrative: "二十二號人能把理想做成工程。大目標要拆成階段，並找得到能一起扛的人。", practice: "把一個大目標拆成三個本月可完成的里程碑。", citation: "依據：古典畢達哥拉斯數秘・構築之二十二" },
+  { num: 33, title: "三十三為教導", classicalPrinciple: "三十三在後世數秘中被視為教導與療癒之數，根數仍回到六的責任。", plainNarrative: "三十三號人容易承接他人課題。教導要以作品與示範為主，避免把自己耗盡。", practice: "只答應一件你真正能持續陪伴的事，其餘溫柔拒絕。", citation: "依據：古典畢達哥拉斯數秘・教導之三十三" },
+];
