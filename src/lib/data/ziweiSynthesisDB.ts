@@ -537,17 +537,38 @@ export function synthesizePalaceReading(
 
   const palaceBridge = `${lead}${starPlainClause}${auxClauses.length > 0 ? auxClauses.join("；") + "。" : ""}`;
   const palacePrinciple = palCanon?.palacePrinciple || `${palFull}宜合三方四正一起參看。`;
+  const starLabel = majorNames.join("、") || (p.isEmptyPalace ? `借${formatZiWeiPalaceName(p.borrowedFrom || "對宮")}` : "輔星");
+  const ganZhi = `${p.heavenlyStem}${p.earthlyBranch}`;
+  const brightLabel = brightStars.map((s) => `${s.name}${s.brightness || ""}`).join("、");
   const canonLine = pickByFingerprint(diversitySeed, "zw-canon", [
     palacePrinciple,
-    `${palFull}所主之事，先回到宮職本身，再看星曜如何落地。`,
-    `讀${palFull}，須對照對宮與三合，不宜只看單星。`,
-    `${palacePrinciple.replace(/。$/, "")}，仍須合鄰宮一起看。`,
+    `${palFull}坐${ganZhi}，主星見【${starLabel}】，先回到宮職本身再核對星曜如何落到日常。`,
+    `讀${palFull}（${ganZhi}），須把【${starLabel}】對上對宮與三合，單看一顆星容易漏掉現場。`,
+    `${palacePrinciple.replace(/。$/, "")}；本宮【${starLabel}】仍須合鄰宮一起看。`,
+    `${ganZhi}落在${palFull}，【${starLabel}】給出這一宮的手感，宮職則決定事情往哪裡用。`,
+    `先記${palFull}的舞台，再看【${starLabel}】怎麼把宮職演成日常選擇。`,
+    `${palFull}這一格由【${starLabel}】坐鎮，讀法是宮職、星性、鄰宮三層一起核對。`,
+    `把${palFull}讀成生活題：【${starLabel}】負責氣質，對宮與三合負責外緣條件。`,
+    brightLabel
+      ? `${palFull}見【${brightLabel}】亮度較足，仍要把對宮節奏算進去。`
+      : `${palFull}的【${starLabel}】亮度偏中或偏柔，更需要鄰宮與方法論補位。`,
+    p.isEmptyPalace
+      ? `${palFull}無正曜，借星【${starLabel}】只能提供部分線索，環境與同行者同樣關鍵。`
+      : `${palFull}有正曜【${starLabel}】坐守，仍不宜把整宮讀法押在單星口訣上。`,
+    nativeLu
+      ? `${palFull}見${nativeLu.name}化祿，資源來得比較順，仍要對照【${starLabel}】能否把祿氣用在宮職上。`
+      : `${palFull}未見本宮化祿，進展比較靠【${starLabel}】與三方調度慢慢累積。`,
+    nativeJi
+      ? `${palFull}見${nativeJi.name}化忌，這一宮容易反覆在意，宜把【${starLabel}】的在意寫成可檢查的界線。`
+      : `${palFull}未見本宮化忌，讀【${starLabel}】時把力氣放在可完成的下一步即可。`,
   ]);
   const bridgeLine = pickByFingerprint(diversitySeed, "zw-bridge", [
     palaceBridge,
     `換成白話：${palaceBridge}`,
     `生活裡比較接近這樣的畫面：${palaceBridge}`,
     `先抓住這一宮的現場：${palaceBridge}`,
+    `${palFull}坐${ganZhi}的現場：${palaceBridge}`,
+    `把【${starLabel}】放回${palFull}來看：${palaceBridge}`,
   ]);
 
   // Build balanced Strengths & Watchouts (never generic boilerplate!)
@@ -661,6 +682,9 @@ export function synthesizePalaceReading(
     `可執行的一步：${actionCue.replace(/。$/, "")}。`,
     `本週先做這件事：${actionCue.replace(/。$/, "")}。`,
     `把提醒收成動作：${actionCue.replace(/。$/, "")}。`,
+    `${palFull}先落地這一步：${actionCue.replace(/。$/, "")}。`,
+    `對準【${starLabel}】所在的${palFull}，${actionCue.replace(/。$/, "")}。`,
+    `${ganZhi}這一宮只推進一件事：${actionCue.replace(/。$/, "")}。`,
   ]);
   const endStop = (s: string) => (/[。！？]$/u.test(s) ? s : `${s}。`);
   const plainSummary = `${endStop(canonLine)}${endStop(bridgeLine)}${endStop(actionLine)}`;

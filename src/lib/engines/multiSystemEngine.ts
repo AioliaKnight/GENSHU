@@ -96,11 +96,15 @@ export function calculateQimen(bazi: BaziResult): QimenSnapshot {
     zhiShiDoor: zhiShiLabel,
     auspiciousDirection,
     strategyNote: composeQimenStrategyProse({
-      fingerprint: `${board.dateLabel}|${board.timeLabel}|${board.juNumber}|${board.zhiFuStar}|${board.zhiShiDoor}|${bazi.dayMaster.gan}`,
+      fingerprint: `${board.dateLabel}|${board.timeLabel}|${board.juNumber}|${board.zhiFuStar}|${board.zhiShiDoor}|${bazi.dayMaster.gan}|${board.bestDoorDirection}|${board.bestDoorSummary}`,
       header: `【${board.jieQi}${board.yuanName}・${board.dunType}${board.juNumber}局${board.boardFormation !== "常規活局" ? `・${board.boardFormation}` : ""}】（拆補轉盤正宗定局）值符【${board.zhiFuStar}】、值使【${board.zhiShiDoor}】落${auspiciousDirection}；主客呈「${board.hostGuestRelation.relationLabel}」`,
       isAuspiciousDoor,
       zhiShiDoor: board.zhiShiDoor,
       relationLabel: board.hostGuestRelation.relationLabel,
+      zhiFuStar: board.zhiFuStar,
+      bestDir: board.bestDoorDirection,
+      bestDoor: board.palaces.find((p) => p.direction === board.bestDoorDirection)?.door || board.zhiShiDoor,
+      bestDeity: board.palaces.find((p) => p.direction === board.bestDoorDirection)?.deity,
     }),
   };
 }

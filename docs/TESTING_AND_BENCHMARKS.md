@@ -33,7 +33,7 @@
 
 ## 3. 編輯／立繪／多樣性 `04.*`
 
-見 [`docs/CONTENT_AND_COPY_ARCHITECTURE.md`](./CONTENT_AND_COPY_ARCHITECTURE.md) §5。`04.7` 對齊 `scripts/benchmark-copy-diversity.mjs`：40 盤重跑一致、日提示獨特數 `>= 30`、財帛／感情開場不得單句霸佔超過 8 盤、禁用宿命與舊後綴「即可提早卡位」。`04.8` 鎖定立繪與塔羅牌框完整顯示。
+見 [`docs/CONTENT_AND_COPY_ARCHITECTURE.md`](./CONTENT_AND_COPY_ARCHITECTURE.md) §5。`04.7` 對齊 `scripts/benchmark-copy-diversity.mjs`：40 盤重跑一致、獨特句比 `>= 0.70`、開場集中度 `< 0.08`、單句最大重複 `< 20`、日提示獨特數 `>= 30`、財帛／感情開場不得單句霸佔超過 8 盤、禁用宿命與舊後綴「即可提早卡位」。`04.8` 鎖定立繪與塔羅牌框完整顯示。
 
 另有離線：`npm run kb:audit`、`npm run tarot:audit`、`npm run sync:audit`、`npm run design:audit`、`node scripts/benchmark-baziqa.mjs`。
 

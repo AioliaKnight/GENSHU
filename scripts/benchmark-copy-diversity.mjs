@@ -112,6 +112,11 @@ function collectOnce() {
   const ziweiTexts = [];
   const compatTexts = [];
   const livingTexts = [];
+  const daliurenSentences = [];
+  const qimenSentences = [];
+  const ziweiSentences = [];
+  const compatSentences = [];
+  const overviewSentences = [];
   const bannedHits = [];
   const suffixHits = { old: 0, anyWindow: 0 };
   const chartRows = charts();
@@ -137,7 +142,9 @@ function collectOnce() {
       if (corpus.includes(needle)) bannedHits.push(`chart${i + 1}:${needle}`);
     }
     if (corpus.includes("即可提早卡位")) suffixHits.old += 1;
-    allSentences.push(...sentencesOf(corpus));
+    const overviewChunk = sentencesOf(corpus);
+    overviewSentences.push(...overviewChunk);
+    allSentences.push(...overviewChunk);
     openings.push(openingStem(res.masterSynthesis.chapters[0]?.body || ""));
     wealthOpenings.push(openingStem(res.crossVerification.userLifeSynthesis?.wealthAndCareerPlaybook || ""));
     loveOpenings.push(openingStem(res.crossVerification.userLifeSynthesis?.loveAndSocialGuide || ""));
@@ -170,15 +177,20 @@ function collectOnce() {
     allSentences.push(...sentencesOf(tarotCorpus));
     punctErrors += (tarotCorpus.match(joinRe) || []).length;
 
-    const qimenCorpus = [res.qimen?.strategyNote || "", calculateLiveQimenBoard(PINNED_NOW).summaryNote].join("\n");
+    const qimenNow = taipeiWallTimeToDate(2026, (i % 12) + 1, (i % 27) + 1, (i * 2) % 24, (i * 11) % 60);
+    const qimenCorpus = [res.qimen?.strategyNote || "", calculateLiveQimenBoard(qimenNow).summaryNote].join("\n");
     qimenTexts.push(qimenCorpus);
-    allSentences.push(...sentencesOf(qimenCorpus));
+    const qimenChunk = sentencesOf(qimenCorpus);
+    qimenSentences.push(...qimenChunk);
+    allSentences.push(...qimenChunk);
 
     const ziweiCorpus = (res.ziwei?.palaces || [])
       .map((_, idx) => synthesizePalaceReading(res.ziwei.palaces, idx).plainSummary)
       .join("\n");
     ziweiTexts.push(ziweiCorpus);
-    allSentences.push(...sentencesOf(ziweiCorpus));
+    const ziweiChunk = sentencesOf(ziweiCorpus);
+    ziweiSentences.push(...ziweiChunk);
+    allSentences.push(...ziweiChunk);
 
     const partner = chartRows[(i + 1) % chartRows.length];
     const compat = calculateCompatibility(input, partner);
@@ -189,7 +201,9 @@ function collectOnce() {
       compat.lensProfiles?.business?.narrative,
     ].join("\n");
     compatTexts.push(compatCorpus);
-    allSentences.push(...sentencesOf(compatCorpus));
+    const compatChunk = sentencesOf(compatCorpus);
+    compatSentences.push(...compatChunk);
+    allSentences.push(...compatChunk);
 
     const living = buildLivingChartVernacularBrief({
       checkinCount: 2 + (i % 6),
@@ -222,7 +236,9 @@ function collectOnce() {
     const date = taipeiWallTimeToDate(2026, 6, day, 10, 30);
     for (let i = 0; i < 3; i++) {
       const oracle = castDaLiuRenOracle(`基準問事${i}`, date);
-      allSentences.push(...sentencesOf(oracle.verdictSummary));
+      const dlrChunk = sentencesOf(oracle.verdictSummary);
+      daliurenSentences.push(...dlrChunk);
+      allSentences.push(...dlrChunk);
       punctErrors += (oracle.verdictSummary.match(joinRe) || []).length;
       openings.push(openingStem(oracle.verdictSummary));
     }
@@ -230,6 +246,10 @@ function collectOnce() {
 
   const uniqueSentences = new Set(allSentences);
   const uniqueRatio = allSentences.length ? uniqueSentences.size / allSentences.length : 0;
+  const ratioOf = (items) => {
+    const unique = new Set(items);
+    return items.length ? Number((unique.size / items.length).toFixed(4)) : 0;
+  };
   const sentenceFreq = new Map();
   for (const s of allSentences) sentenceFreq.set(s, (sentenceFreq.get(s) || 0) + 1);
   const topSentence = [...sentenceFreq.entries()].sort((a, b) => b[1] - a[1])[0] || ["", 0];
@@ -260,6 +280,11 @@ function collectOnce() {
       uniqueZiweiNarratives: new Set(ziweiTexts).size,
       uniqueCompatNarratives: new Set(compatTexts).size,
       uniqueLivingNarratives: new Set(livingTexts).size,
+      uniqueRatioOverview: ratioOf(overviewSentences),
+      uniqueRatioDaLiuRen: ratioOf(daliurenSentences),
+      uniqueRatioQimen: ratioOf(qimenSentences),
+      uniqueRatioZiwei: ratioOf(ziweiSentences),
+      uniqueRatioCompat: ratioOf(compatSentences),
       bannedHits: bannedHits.length,
     },
     snapshots,
@@ -277,11 +302,10 @@ console.log(JSON.stringify(report, null, 2));
 
 const failures = [];
 if (report.punctuationErrorCount !== 0) failures.push("Punctuation join errors must be 0");
-if (report.openingConcentration > 0.4) failures.push("Opening concentration exceeds 40%");
-if (report.uniqueSentenceRatio < 0.5) failures.push(`uniqueSentenceRatio ${report.uniqueSentenceRatio} must be >= 0.50 (above old 0.4516 baseline)`);
+if (report.openingConcentration >= 0.08) failures.push(`Opening concentration ${report.openingConcentration} must stay below 0.08`);
+if (report.uniqueSentenceRatio < 0.7) failures.push(`uniqueSentenceRatio ${report.uniqueSentenceRatio} must be >= 0.70`);
 if (report.uniqueDailyTips < 30) failures.push(`uniqueDailyTips ${report.uniqueDailyTips} must be >= 30 across 40 charts`);
-  if (report.maxSentenceRepeat >= 80) failures.push(`maxSentenceRepeat ${report.maxSentenceRepeat} must stay below 80`);
-  if (report.maxSentenceRepeat > 48) failures.push(`maxSentenceRepeat ${report.maxSentenceRepeat} exceeds content-sentence cap 48`);
+if (report.maxSentenceRepeat >= 20) failures.push(`maxSentenceRepeat ${report.maxSentenceRepeat} must stay below 20`);
 if (report.oldSuffixRepeat > 0) failures.push("Hardcoded suffix 即可提早卡位 must be eliminated");
 if (report.wealthOpeningMax > 8) failures.push(`Wealth opening max ${report.wealthOpeningMax} exceeds 8/40`);
 if (report.loveOpeningMax > 8) failures.push(`Love opening max ${report.loveOpeningMax} exceeds 8/40`);
