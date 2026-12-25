@@ -7,6 +7,7 @@
 
 import { Solar } from "lunar-typescript";
 import type { ElementName } from "../types";
+import { toTraditionalDaoistText } from "./daoistMetaphysicsDB";
 
 export interface LunarMansionEntry {
   name: string;
@@ -142,7 +143,7 @@ export function computeDailyAlmanacGods(
   const dayGan = lunar.getDayGan();
   const dayZhi = lunar.getDayZhi();
   const dayGanZhi = `${dayGan}${dayZhi}`;
-  const xiuKey = lunar.getXiu();
+  const xiuKey = toTraditionalDaoistText(lunar.getXiu());
   const mansion = TWENTY_EIGHT_MANSIONS_DB[xiuKey] || TWENTY_EIGHT_MANSIONS_DB["角"];
 
   const dayEl = GAN_EL_MAP[dayGan];
