@@ -315,7 +315,7 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `src/components/panels/timing/DailyAlmanacDeepCard.tsx` | 383 | — | 1 | `src/components/panels/AuspiciousTimingPage.tsx` | `src/components/panels/AuspiciousTimingPage.tsx` | — |
 | `src/components/panels/WuxingRing.tsx` | 118 | — | 0 | — | — | — |
 | `src/components/panels/WuXingSynergyWheel.tsx` | 1099 | — | 1 | `src/components/panels/BaziPanel.tsx` | `src/components/panels/BaziPanel.tsx` | — |
-| `src/components/panels/ziwei/ZiWeiChartPostureCard.tsx` | 249 | — | 1 | `src/components/panels/ZiWeiGrid.tsx` | `src/components/panels/ZiWeiGrid.tsx` | — |
+| `src/components/panels/ziwei/ZiWeiChartPostureCard.tsx` | 253 | — | 1 | `src/components/panels/ZiWeiGrid.tsx` | `src/components/panels/ZiWeiGrid.tsx` | — |
 | `src/components/panels/ziwei/ZiWeiClassicsAndSiHuaSection.tsx` | 936 | — | 1 | `src/components/panels/ZiWeiGrid.tsx` | `src/components/panels/ZiWeiGrid.tsx` | `scripts/tests/04-editorial-guards.mjs` |
 | `src/components/panels/ziwei/ziweiHelpers.ts` | 201 | — | 4 | `src/components/panels/ziwei/ZiWeiClassicsAndSiHuaSection.tsx`, `src/components/panels/ziwei/ZiWeiPalaceCells.tsx`, `src/components/panels/ziwei/ZiWeiPalaceInspector.tsx`, `src/components/panels/ZiWeiGrid.tsx` | `src/components/panels/ziwei/ZiWeiClassicsAndSiHuaSection.tsx`, `src/components/panels/ziwei/ZiWeiPalaceCells.tsx`, `src/components/panels/ziwei/ZiWeiPalaceInspector.tsx`, `src/components/panels/ZiWeiGrid.tsx` | — |
 | `src/components/panels/ziwei/ZiWeiMonthlyHoroscopeCard.tsx` | 321 | — | 1 | `src/components/panels/ZiWeiGrid.tsx` | `src/components/panels/ZiWeiGrid.tsx` | — |
@@ -414,7 +414,7 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `scripts/tests/01-classic-engines.mjs` | 3609 | >1500L | 0 | — | — | — |
 | `scripts/tests/02-living-chart.mjs` | 957 | — | 0 | — | — | — |
 | `scripts/tests/03-api-and-routes.mjs` | 584 | — | 0 | — | — | — |
-| `scripts/tests/04-editorial-guards.mjs` | 1126 | — | 0 | — | — | — |
+| `scripts/tests/04-editorial-guards.mjs` | 1157 | — | 0 | — | — | — |
 | `scripts/tests/05-golden-and-fuzz.mjs` | 489 | — | 0 | — | — | — |
 | `scripts/verify.mjs` | 31 | — | 0 | — | — | `scripts/tests/04-editorial-guards.mjs` |
 

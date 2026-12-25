@@ -36,3 +36,4 @@
 - 2026-12-25：Package B 西方與占卜詞庫加深維持 108 座、就地擴充既有檔。塔羅採 Waite 1911 公版圖鑰自行轉寫；古典占星採 Lilly 1647 與 Ashmand 1822；吠陀採《BPHS》《Jaimini Sutras》自行繁體轉寫；盧恩採中世紀盧恩詩；卡巴拉採公版《Sefer Yetzirah》字母分類。互／錯／綜專屬讀法寫入既有 `ichingTransformDB.ts`，不另立第 109 座。
 - 2026-12-25：Package F 跨系統薄庫加深維持 108 座。`BIFA_FU_CORE_DB` 仍鎖 12 條，百法另表 `BIFA_FU_HUNDRED_DB`。瓦倫斯／希臘化既有 VB-01..18、LOT-01..12、STAR-01..12 計數不變，阿格里帕對應另表匯出。畢達哥拉斯敘事寫入既有 `vernacularNarrativeDB.ts`，不另立第 109 座。
 - 2026-12-25：UI-1／UI-2 前台露出既有 108 詞庫，不新增詞庫檔。客戶端只吃引擎附上的精簡視圖或既有已匯入查詢結果；`ClassicalProseBlock` 零詞庫匯入。既有字串欄位維持不變，避免打斷引擎與多樣性測試。
+- 2026-12-25：`/wiki` 書案圖恢復原生 `aspect-[16/9]`，完整露出 `wiki-archive-scroll.jpg`，不再沿用先前為首屏搜尋而裁成的 `16/7`／`24/8`。六大專論維持本頁綜論、不另開 slug，以免百科靜態頁數與 sitemap 計數漂移。`soften()` 只改寫整詞恐嚇用語，古典術語複合詞保持原字。

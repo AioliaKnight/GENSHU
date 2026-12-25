@@ -47,7 +47,7 @@ export function PublicSiteMasthead({
       maxWidthClass="max-w-6xl"
       zIndexClass="z-30"
       left={
-        <Link href="/" className="flex items-center min-w-0 group" title="返回 GENSHU · 玄樞產品介紹">
+        <Link href="/" className="flex items-center min-w-0 min-h-[40px] group" title="返回 GENSHU · 玄樞產品介紹">
           <BrandLockup size="md" variant="seal" interactive />
         </Link>
       }

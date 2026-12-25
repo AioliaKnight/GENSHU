@@ -186,8 +186,8 @@ export function ZiWeiChartPostureCard({
               古典 83 格局實盤核驗（成格 × 破格 × 救應）
             </span>
             <Link
-              href="/wiki"
-              className="text-xs font-semibold tone-brand hover:underline"
+              href="/wiki?tab=patterns"
+              className="inline-flex min-h-[40px] items-center text-xs font-semibold tone-brand hover:underline touch-manipulation"
             >
               瀏覽完整 83 格百科圖譜 ▸
             </Link>
@@ -202,6 +202,7 @@ export function ZiWeiChartPostureCard({
                   : pat.status === "帶煞有破" || pat.status === "空劫折損"
                   ? "pill-gold"
                   : "pill-indigo";
+              const patternHref = pat.id ? `/wiki/pattern-${pat.id.toLowerCase()}` : "/wiki";
               return (
                 <div
                   key={pat.id}
@@ -209,9 +210,12 @@ export function ZiWeiChartPostureCard({
                 >
                   <div className="flex items-center justify-between gap-2 flex-wrap">
                     <div className="flex items-center gap-1.5 flex-wrap">
-                      <span className="font-serif-editorial font-bold text-[13px] text-[var(--text-main)]">
+                      <Link
+                        href={patternHref}
+                        className="inline-flex min-h-[40px] items-center font-serif-editorial font-bold text-[13px] text-[var(--text-main)] hover:text-[var(--accent-brand)] touch-manipulation"
+                      >
                         {pat.name}
-                      </span>
+                      </Link>
                       <span className={`tag-slip text-[11.5px] font-bold ${stPill}`}>
                         {pat.status}
                       </span>

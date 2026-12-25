@@ -932,6 +932,37 @@ export async function run(ctx) {
       const p9Hits = searchUnifiedKnowledge("九運", 15);
       assert.ok(p9Hits.some((h) => h.id.startsWith("xk-p9-")), "Unified search must index Period-9 Xuan Kong 24 Mountains DB");
     }
+    // --- Wiki soften() must preserve technical compounds and strip fear-mongering ---
+    {
+      const { WIKI_ARTICLES, softenWikiText } = await import("@/lib/wikiArticles");
+      assert.ok(WIKI_ARTICLES.length >= 137, `Wiki must keep at least 137 articles, found ${WIKI_ARTICLES.length}`);
+      const corruptedNeedles = ["宜避開夾印", "無順見煞", "得順化", "見宜避開則", "招宜避開"];
+      const bannedNeedles = ["大凶", "凶煞警戒", "吉凶", "極凶"];
+      const preservedNeedles = ["刑忌夾印", "無吉見煞", "得吉化", "見忌則", "招忌", "化忌", "吉星", "祿存"];
+      const corpus = WIKI_ARTICLES.map((article) => JSON.stringify(article)).join("\n");
+      for (const bad of corruptedNeedles) {
+        assert.equal(corpus.includes(bad), false, `Wiki articles must not contain soften() corruption: ${bad}`);
+      }
+      for (const bad of bannedNeedles) {
+        assert.equal(corpus.includes(bad), false, `Wiki articles must omit banned fear-mongering phrase: ${bad}`);
+      }
+      for (const term of preservedNeedles) {
+        assert.equal(corpus.includes(term), true, `Wiki articles must preserve technical compound: ${term}`);
+      }
+      assert.equal(softenWikiText("天相逢刑忌夾印，無吉見煞，得吉化則解，見忌則守，傲氣招忌。").includes("刑忌夾印"), true);
+      assert.equal(softenWikiText("此局大凶，亦見吉凶與凶煞警戒。").includes("大凶"), false);
+      assert.equal(softenWikiText("此局大凶，亦見吉凶與凶煞警戒。").includes("吉凶"), false);
+
+      const wikiClient = fs.readFileSync(path.join(process.cwd(), "src/components/wiki/WikiEncyclopediaClient.tsx"), "utf8");
+      const wikiExplorer = fs.readFileSync(path.join(process.cwd(), "src/components/wiki/WikiCanonExplorer.tsx"), "utf8");
+      for (const src of [wikiClient, wikiExplorer]) {
+        assert.equal(/from\s+["']@\/lib\/data\//.test(src), false, "Wiki client modules must not statically import src/lib/data/*");
+        assert.equal(src.includes("mutagenNotes"), false, "Wiki client props must not serialize unused mutagenNotes");
+      }
+      assert.ok(wikiClient.includes('aspectClass="aspect-[16/9]"'), "Wiki archive plate must use native 16/9 framing");
+      assert.ok(wikiClient.includes('role="tablist"'), "Wiki tabs must expose role=tablist");
+      assert.ok(wikiClient.includes("/api/kb?q=") || wikiExplorer.includes("/api/kb?q="), "Wiki canon explorer must search via /api/kb?q=");
+    }
   });
 
   await test("04.7 Copy Diversity, Punctuation Joins & Engine/UI Template Scan", async () => {
