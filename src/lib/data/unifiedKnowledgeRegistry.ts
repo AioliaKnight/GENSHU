@@ -28,7 +28,7 @@ import {
   FENGSHUI_CLASSICAL_CANON_DB,
 } from "./fengShuiAndCyclesDB";
 import { ICHING_64_DB } from "./iching64Hexagrams";
-import { HELUO_CANON_RULES } from "./heluoLishuCanonDB";
+import { HELUO_CANON_RULES, HUANGJI_JINGSHI_CORE_DB, LINGQI_JING_CORE_DB } from "./heluoLishuCanonDB";
 import { ICHING_384_YAOCI_DB, YONG_JIU_YONG_LIU_DB } from "./iching384YaoCiDB";
 import { ICHING_TEN_WINGS_DB, WENYAN_QIAN_KUN_DB } from "./ichingTenWingsDB";
 import { ICHING_64_EXTENDED_DB } from "./iching64ExtendedCanonDB";
@@ -40,7 +40,7 @@ import {
   THREE_NEGATIVE_VEILS,
 } from "./kabbalahTreeDB";
 import { SACRED_GEMATRIA_LEXICON, SEFER_YETZIRAH_22_PATHS } from "./kabbalahGematriaLexiconDB";
-import { KANGXI_CHAR_DB, NUMEROLOGY_81_DB } from "./kangxiAnd81DB";
+import { KANGXI_CHAR_DB, NUMEROLOGY_81_DB, SHUOWEN_KANGXI_RADICAL_ETYMOLOGY_DB } from "./kangxiAnd81DB";
 import { SANCAI_125_DB, ZODIAC_RADICAL_RULES } from "./nameologyDeepDB";
 import { TAROT_78_DECK } from "./tarot78DB";
 import { TAROT_78_VISUAL_JUNG_DB } from "./tarotVisualJungDB";
@@ -64,6 +64,7 @@ import { SANMING_CORE_PASSAGES_DB, SANMING_RISHI_120_DB } from "./sanmingRishi12
 import {
   ZIPING_ZHENQUAN_18_PATTERNS,
   SHENFENG_BINGYAO_10_SYNDROMES,
+  SHENFENG_BINGYAO_DEEP_DB,
 } from "./baziZipingShenfengCanonDB";
 import {
   HELLENISTIC_12_HERMETIC_LOTS,
@@ -90,17 +91,17 @@ import { ICHING_TRANSFORM_READINGS_DB } from "./ichingTransformDB";
 import { HUANGJINCE_6_DOMAINS_DB, JIAOSHI_YILIN_16_IMAGES_DB, JIAOSHI_YILIN_CROSS_DB } from "./ichingHuangjinceYilinDB";
 import { XIEJI_12_JIANCHU_DB, XIEJI_CORE_PASSAGES_DB, YANGZHAI_SANYAO_8_DB } from "./fengShuiXiejiSanyaoDB";
 import { QIANLI_10_TENGOD_CANONS, ZAOHUA_10_DAYMASTER_CANONS } from "./baziQianliZaohuaCanonDB";
-import { TAIWEI_GUSUI_20_CANONS } from "./ziweiTaiweiGusuiCanonDB";
+import { TAIWEI_GUSUI_20_CANONS, TAIWEI_GUSUI_DEEP_CANONS } from "./ziweiTaiweiGusuiCanonDB";
 import { VALENS_BONATTI_18_CANONS } from "./astroValensBonattiCanonDB";
 import { THOTH_POLLACK_22_MAJORS } from "./tarotThothPollackCanonDB";
-import { MEIHUA_QIANZAODU_16_CANONS } from "./ichingMeihuaQianzaoduCanonDB";
+import { MEIHUA_QIANZAODU_16_CANONS, MEIHUA_TIYONG_DEEP_CANONS } from "./ichingMeihuaQianzaoduCanonDB";
 import { BAZI_LIANG_MANGPAI_MODERN_20_DB } from "./baziLiangMangpaiModernDB";
 import { ZIWEI_QINTIAN_ZIHUA_MODERN_20_DB } from "./ziweiQintianZihuaModernDB";
 import { ASTRO_MODERN_PSYCH_TRANSIT_20_DB } from "./astroModernPsychTransitDB";
 import { TAROT_MODERN_GREER_WEN_20_DB } from "./tarotModernGreerWenDB";
 import { HD_GENEKEYS_MODERN_18_DB } from "./humanDesignGeneKeysModernDB";
 import { FENGSHUI_TAKASHIMA_VEDIC_MODERN_18_DB } from "./fengShuiShenTakashimaVedicModernDB";
-import { BAZI_LANJIANG_YUZHAO_24_DB } from "./baziLanjiangYuzhaoCanonDB";
+import { BAZI_LANJIANG_YUZHAO_24_DB, YUZHAO_DINGZHEN_DEEP_DB } from "./baziLanjiangYuzhaoCanonDB";
 import { ZIWEI_DOUSHU_GUJI_20_DB } from "./ziweiDoushuGujiCanonDB";
 import { ZIWEI_TWELVE_PALACE_CANONS, ZIWEI_STAR_CLASSICAL_BASIS_DB } from "./ziweiPalaceCanonDB";
 import { SIX_DOMAIN_CANON_DB, ZIWEI_STAR_DOMAIN_DEEP_DB } from "./ziweiSixDomainsCanonDB";
@@ -117,6 +118,10 @@ import { SEPHIROTH_10_NODES } from "./kabbalahTreeDB";
 import {
   BEHENIAN_FIXED_STARS_15_DB,
   ZODIAC_DECANS_36_DB,
+  ZHANGGUO_XINGZONG_CORE_DB,
+  XINGXUE_DACHENG_CORE_DB,
+  XINGMING_SUYUAN_CORE_DB,
+  XINGMING_ZONGKUO_CORE_DB,
 } from "./astroClassicsCanonDB";
 import { QIMEN_81_PATTERNS_DB } from "./qimen81PatternsDB";
 import { QIMEN_YANYI_CORE_DB, YANBO_DIAOSOU_CORE_DB, QIMEN_YANYI_DEEP_DB } from "./qimenCanonDeepDB";
@@ -245,7 +250,7 @@ export function getKnowledgeBaseStats(): KnowledgeBaseStats {
         DALIUREN_CANON_RULES_DB.length +
         BIFA_FU_CORE_DB.length +
         DALIUREN_ZHINAN_CORE_DB.length +
-        MEIHUA_QIANZAODU_16_CANONS.length + FENGSHUI_TAKASHIMA_VEDIC_MODERN_18_DB.length,
+        MEIHUA_QIANZAODU_16_CANONS.length + MEIHUA_TIYONG_DEEP_CANONS.length + HUANGJI_JINGSHI_CORE_DB.length + LINGQI_JING_CORE_DB.length + FENGSHUI_TAKASHIMA_VEDIC_MODERN_18_DB.length,
       domain: "易經六壬",
     },
     {
@@ -270,6 +275,8 @@ export function getKnowledgeBaseStats(): KnowledgeBaseStats {
         Object.keys(DITIANSUI_10_STEMS_DB).length +
         ZIPING_ZHENQUAN_18_PATTERNS.length +
         SHENFENG_BINGYAO_10_SYNDROMES.length +
+        SHENFENG_BINGYAO_DEEP_DB.length +
+        YUZHAO_DINGZHEN_DEEP_DB.length +
         MANGPAI_FIVE_ZUOGONG_DB.length +
         YUANHAI_QIANLI_12_VERSES.length +
         QIANLI_10_TENGOD_CANONS.length +
@@ -301,7 +308,7 @@ export function getKnowledgeBaseStats(): KnowledgeBaseStats {
         Object.keys(ZIWEI_SIHUA_48_DB).length +
         ZIWEI_DUAL_STAR_24_DB.length +
         ZIWEI_SIXTY_STAR_SYSTEMS_DB.length +
-        TAIWEI_GUSUI_20_CANONS.length + ZIWEI_QINTIAN_ZIHUA_MODERN_20_DB.length + ZIWEI_DOUSHU_GUJI_20_DB.length + Object.keys(ZIWEI_TWELVE_PALACE_CANONS).length + Object.keys(ZIWEI_STAR_CLASSICAL_BASIS_DB).length + Object.keys(SIX_DOMAIN_CANON_DB).length + Object.keys(ZIWEI_STAR_DOMAIN_DEEP_DB).length * 6 + ZIWEI_83_PATTERNS_DB.length + Object.keys(TWENTY_EIGHT_MANSIONS_DB).length,
+        TAIWEI_GUSUI_20_CANONS.length + TAIWEI_GUSUI_DEEP_CANONS.length + ZIWEI_QINTIAN_ZIHUA_MODERN_20_DB.length + ZIWEI_DOUSHU_GUJI_20_DB.length + Object.keys(ZIWEI_TWELVE_PALACE_CANONS).length + Object.keys(ZIWEI_STAR_CLASSICAL_BASIS_DB).length + Object.keys(SIX_DOMAIN_CANON_DB).length + Object.keys(ZIWEI_STAR_DOMAIN_DEEP_DB).length * 6 + ZIWEI_83_PATTERNS_DB.length + Object.keys(TWENTY_EIGHT_MANSIONS_DB).length,
       domain: "紫微古賦",
     },
     {
@@ -344,7 +351,8 @@ export function getKnowledgeBaseStats(): KnowledgeBaseStats {
       count:
         Object.keys(NUMEROLOGY_81_DB).length +
         Object.keys(SANCAI_125_DB).length +
-        Object.keys(ZODIAC_RADICAL_RULES).length,
+        Object.keys(ZODIAC_RADICAL_RULES).length +
+        SHUOWEN_KANGXI_RADICAL_ETYMOLOGY_DB.length,
       domain: "姓名學",
     },
     {
@@ -363,7 +371,7 @@ export function getKnowledgeBaseStats(): KnowledgeBaseStats {
         DOROTHEUS_TRIPLICITY_4_DB.length +
         LILLY_HOUSE_RULER_12_DB.length +
         BONATTI_6_CONSIDERATIONS_DB.length +
-        VALENS_BONATTI_18_CANONS.length + ASTRO_MODERN_PSYCH_TRANSIT_20_DB.length + HD_GENEKEYS_MODERN_18_DB.length + ASTRO_FIRMICUS_MANILIUS_18_DB.length,
+        VALENS_BONATTI_18_CANONS.length + ASTRO_MODERN_PSYCH_TRANSIT_20_DB.length + HD_GENEKEYS_MODERN_18_DB.length + ASTRO_FIRMICUS_MANILIUS_18_DB.length + ZHANGGUO_XINGZONG_CORE_DB.length + XINGXUE_DACHENG_CORE_DB.length + XINGMING_SUYUAN_CORE_DB.length + XINGMING_ZONGKUO_CORE_DB.length,
       domain: "星盤與人類圖",
     },
     {
@@ -754,6 +762,36 @@ export function searchUnifiedKnowledge(rawQuery: string, limit = 18): UnifiedSea
         title: `${fs.nameZh} (${fs.nameEn})`,
         subtitle: `${fs.longitudeDeg}° · 對應寶石 ${fs.picatrixStone}`,
         snippet: `${fs.classicalBlessing}。${fs.modernGuidance}`,
+        targetTab: "numhd",
+      });
+    }
+  }
+
+  for (const row of [
+    ...ZHANGGUO_XINGZONG_CORE_DB,
+    ...XINGXUE_DACHENG_CORE_DB,
+    ...XINGMING_SUYUAN_CORE_DB,
+    ...XINGMING_ZONGKUO_CORE_DB,
+  ]) {
+    if (
+      row.ruleId.toLowerCase().includes(q) ||
+      row.title.includes(q) ||
+      row.citation.includes(q) ||
+      row.classicalQuote.includes(q) ||
+      row.plainInterpretation.includes(q) ||
+      q.includes("張果星宗") ||
+      q.includes("果老星宗") ||
+      q.includes("星學大成") ||
+      q.includes("星命溯源") ||
+      q.includes("星命總括") ||
+      q.includes("七政")
+    ) {
+      hits.push({
+        id: `eaststar-${row.ruleId}`,
+        source: row.citation,
+        title: row.title,
+        subtitle: row.classicalQuote,
+        snippet: row.plainInterpretation,
         targetTab: "numhd",
       });
     }
@@ -1270,6 +1308,27 @@ export function searchUnifiedKnowledge(rawQuery: string, limit = 18): UnifiedSea
     }
   }
 
+  for (const row of [...HUANGJI_JINGSHI_CORE_DB, ...LINGQI_JING_CORE_DB]) {
+    if (
+      row.ruleId.toLowerCase().includes(q) ||
+      row.title.includes(q) ||
+      row.citation.includes(q) ||
+      row.classicalQuote.includes(q) ||
+      row.plainInterpretation.includes(q) ||
+      q.includes("皇極經世") ||
+      q.includes("靈棋")
+    ) {
+      hits.push({
+        id: `hlx-${row.ruleId}`,
+        source: row.citation,
+        title: row.title,
+        subtitle: row.classicalQuote,
+        snippet: row.plainInterpretation,
+        targetTab: "iching",
+      });
+    }
+  }
+
   for (const m of Object.values(PERIOD9_24_MOUNTAIN_DB)) {
     if (
       m.mountain.includes(q) ||
@@ -1409,6 +1468,29 @@ export function searchUnifiedKnowledge(rawQuery: string, limit = 18): UnifiedSea
         title: sf.syndromeName,
         subtitle: sf.classicalQuote,
         snippet: `${sf.remedyPrescription} ${sf.actionGuardrail}`,
+        targetTab: "jiazi",
+      });
+    }
+  }
+
+  for (const row of SHENFENG_BINGYAO_DEEP_DB) {
+    if (
+      row.ruleId.toLowerCase().includes(q) ||
+      row.title.includes(q) ||
+      row.citation.includes(q) ||
+      row.classicalQuote.includes(q) ||
+      row.plainInterpretation.includes(q) ||
+      q.includes("神峰通考") ||
+      q.includes("病藥") ||
+      q.includes("蓋頭") ||
+      q.includes("動靜說")
+    ) {
+      hits.push({
+        id: `sfxd-${row.ruleId}`,
+        source: row.citation,
+        title: row.title,
+        subtitle: row.classicalQuote,
+        snippet: row.plainInterpretation,
         targetTab: "jiazi",
       });
     }
@@ -1719,6 +1801,27 @@ export function searchUnifiedKnowledge(rawQuery: string, limit = 18): UnifiedSea
     }
   }
 
+  for (const row of TAIWEI_GUSUI_DEEP_CANONS) {
+    if (
+      row.ruleId.toLowerCase().includes(q) ||
+      row.title.includes(q) ||
+      row.citation.includes(q) ||
+      row.classicalQuote.includes(q) ||
+      row.plainInterpretation.includes(q) ||
+      q.includes("太微賦") ||
+      q.includes("骨髓賦")
+    ) {
+      hits.push({
+        id: `twx-${row.ruleId}`,
+        source: row.citation,
+        title: row.title,
+        subtitle: row.classicalQuote,
+        snippet: row.plainInterpretation,
+        targetTab: "ziwei",
+      });
+    }
+  }
+
   for (const vb of VALENS_BONATTI_18_CANONS) {
     if (vb.ruleId.toLowerCase().includes(q) || vb.title.toLowerCase().includes(q) || vb.author.toLowerCase().includes(q) || vb.category.includes(q) || vb.classicalPrinciple.includes(q) || q.includes("瓦倫斯") || q.includes("波納蒂") || q.includes("四書")) {
       hits.push({
@@ -1753,6 +1856,28 @@ export function searchUnifiedKnowledge(rawQuery: string, limit = 18): UnifiedSea
         title: `${mh.category}：${mh.title}`,
         subtitle: mh.vernacularMeaning,
         snippet: `${mh.classicalVerse} ${mh.modernGuidance}`,
+        targetTab: "iching",
+      });
+    }
+  }
+
+  for (const row of MEIHUA_TIYONG_DEEP_CANONS) {
+    if (
+      row.ruleId.toLowerCase().includes(q) ||
+      row.title.includes(q) ||
+      row.citation.includes(q) ||
+      row.classicalQuote.includes(q) ||
+      row.plainInterpretation.includes(q) ||
+      q.includes("梅花易數") ||
+      q.includes("體用") ||
+      q.includes("外應")
+    ) {
+      hits.push({
+        id: `mhx-${row.ruleId}`,
+        source: row.citation,
+        title: row.title,
+        subtitle: row.classicalQuote,
+        snippet: row.plainInterpretation,
         targetTab: "iching",
       });
     }
@@ -1852,6 +1977,26 @@ export function searchUnifiedKnowledge(rawQuery: string, limit = 18): UnifiedSea
         title: `${lj.title}（${lj.precedenceTier}）`,
         subtitle: lj.originalVerse,
         snippet: `${lj.plainReadings[0]} 轉圜：${lj.mitigationCondition}`,
+        targetTab: "jiazi",
+      });
+    }
+  }
+
+  for (const row of YUZHAO_DINGZHEN_DEEP_DB) {
+    if (
+      row.ruleId.toLowerCase().includes(q) ||
+      row.title.includes(q) ||
+      row.citation.includes(q) ||
+      row.classicalQuote.includes(q) ||
+      row.plainInterpretation.includes(q) ||
+      q.includes("玉照定真經")
+    ) {
+      hits.push({
+        id: `yzx-${row.ruleId}`,
+        source: row.citation,
+        title: row.title,
+        subtitle: row.classicalQuote,
+        snippet: row.plainInterpretation,
         targetTab: "jiazi",
       });
     }
@@ -2156,6 +2301,29 @@ export function searchUnifiedKnowledge(rawQuery: string, limit = 18): UnifiedSea
         subtitle: yn.waiteMotif,
         snippet: `${yn.timingNuance} ${yn.uprightCounsel}`,
         targetTab: "tarot78",
+      });
+    }
+  }
+
+  for (const row of SHUOWEN_KANGXI_RADICAL_ETYMOLOGY_DB) {
+    if (
+      row.radical.includes(q) ||
+      row.citationShuowen.includes(q) ||
+      row.citationKangxi.includes(q) ||
+      row.shuowenGloss.includes(q) ||
+      row.kangxiGloss.includes(q) ||
+      row.namingHint.includes(q) ||
+      q.includes("說文") ||
+      q.includes("康熙字典") ||
+      q.includes("字源")
+    ) {
+      hits.push({
+        id: `kxsw-${row.radical}`,
+        source: `${row.citationShuowen} × ${row.citationKangxi}`,
+        title: `部首「${row.radical}」字源`,
+        subtitle: row.shuowenGloss,
+        snippet: `${row.kangxiGloss} ${row.namingHint}`,
+        targetTab: "glossary",
       });
     }
   }
