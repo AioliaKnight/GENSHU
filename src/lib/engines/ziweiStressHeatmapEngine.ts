@@ -1,12 +1,13 @@
 /**
  * GENSHU · 玄樞 — 紫微斗數「時空壓力熱力表 × 空宮借星能量折減」引擎
  *
- * 靈感對標 GitHub 熱門專案 learnwithu/mingli-master（空宮借星折減 0.7/0.5 與三忌疊沖量化熱力表）
- * 與 openfate-ai/openfate-mcp（實算收據與可追溯證據），完全復用玄樞核心 calculateZiWei 引擎零重複排盤。
+ * 空宮借星折減 0.70／0.50，並量化本命／大限／流年化忌疊沖；完全復用 calculateZiWei，零重複排盤。
  */
 
 import { calculateZiWei } from "@/lib/engines/ziweiEngine";
 import type { BirthInput, ZiWeiPalaceView, ZiWeiResult } from "@/lib/types";
+import { round1 } from "@/lib/utils/mathCore";
+import { taipeiDateParts } from "@/lib/utils/taipeiTime";
 
 const SIX_SHA_STARS = new Set(["擎羊", "陀羅", "火星", "鈴星", "地空", "地劫"]);
 
@@ -93,7 +94,7 @@ export function calculateZiWeiStressHeatmap(
   input: BirthInput,
   options?: { startYear?: number; spanYears?: number }
 ): ZiWeiStressHeatmapResult {
-  const baseYear = options?.startYear ?? input.targetYear ?? new Date().getFullYear();
+  const baseYear = options?.startYear ?? input.targetYear ?? taipeiDateParts().year;
   const spanYears = Math.min(10, Math.max(1, options?.spanYears ?? 5));
 
   const yearlyHeatmap: YearlyStressCell[] = [];
@@ -110,19 +111,20 @@ export function calculateZiWeiStressHeatmap(
     const triggers: string[] = [];
     let overlapIndex = 0.5;
 
-    // 檢視當年度已實算的化忌警示層級
+    // 檢視當年度已實算的化忌警示層級（先匹配較具體的十年同軸，避免被「疊加」通配提前吃掉）
     for (const alert of chart.huaJiAlerts) {
-      if (alert.basis.includes("雙忌") || alert.basis.includes("大限化忌") || alert.basis.includes("疊加")) {
-        overlapIndex += 1.0;
+      if (alert.basis.includes("本命忌 × 大限忌")) {
+        overlapIndex += 0.7;
         triggers.push(alert.basis);
-      } else if (alert.basis.includes("流年引動本命化忌軸")) {
+      } else if (
+        alert.basis.includes("雙忌") ||
+        alert.basis.includes("大限化忌") ||
+        alert.basis.includes("流年引動本命化忌軸")
+      ) {
         overlapIndex += 1.0;
         triggers.push(alert.basis);
       } else if (alert.basis.includes("流年四化")) {
         overlapIndex += 0.6;
-        triggers.push(alert.basis);
-      } else if (alert.basis.includes("本命忌 × 大限忌")) {
-        overlapIndex += 0.7;
         triggers.push(alert.basis);
       }
     }
@@ -132,7 +134,7 @@ export function calculateZiWeiStressHeatmap(
       overlapIndex += 0.5;
     }
 
-    overlapIndex = Math.round(overlapIndex * 10) / 10;
+    overlapIndex = round1(overlapIndex);
     const tier: StressTier =
       overlapIndex >= 2.5 ? "high" : overlapIndex >= 1.5 ? "watch" : "calm";
     const tierLabel =

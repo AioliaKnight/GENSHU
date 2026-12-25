@@ -25,6 +25,7 @@ import {
   runUnifiedAnalysis,
 } from "@/lib/engines/multiSystemEngine";
 import type { BirthInput, BirthTimeConvention, ElementName } from "@/lib/types";
+import { taipeiDateParts } from "@/lib/utils/taipeiTime";
 
 export const MCP_PROTOCOL_VERSION = "2026-07-28";
 
@@ -770,53 +771,55 @@ export function executeMcpTool(name: string, args: Record<string, unknown> = {})
       };
     }
     case "mingli_ziwei_stress_heatmap": {
-      const birthInput: BirthInput = {
-        name: typeof args.name === "string" ? args.name : "受測者",
-        date: String(args.date || "1990-01-01"),
-        time: String(args.time || "12:00"),
-        gender: args.gender === "female" ? "female" : "male",
-        longitude: typeof args.longitude === "number" ? args.longitude : 121.56,
-        latitude: typeof args.latitude === "number" ? args.latitude : 25.03,
-        timezoneOffset: typeof args.timezoneOffset === "number" ? args.timezoneOffset : 8,
-        siHuaSchool: args.siHuaSchool === "quanshu" ? "quanshu" : "zhongzhou",
-      };
-      const startYear = typeof args.startYear === "number" ? args.startYear : new Date().getFullYear();
+      const birthInput = normalizeBirthInput(args);
+      const startYear = typeof args.startYear === "number" ? args.startYear : taipeiDateParts().year;
       const spanYears = typeof args.spanYears === "number" ? args.spanYears : 5;
       const result = calculateZiWeiStressHeatmap(birthInput, { startYear, spanYears });
       return {
         calculationReceipt: {
           brand: BRAND_IDENTITY.enName,
           protocolVersion: MCP_PROTOCOL_VERSION,
-          siHuaSchool: birthInput.siHuaSchool,
+          siHuaSchool: birthInput.siHuaSchool ?? "zhongzhou",
           longitude: birthInput.longitude,
           timezoneOffset: birthInput.timezoneOffset,
-          method: "iztro + GENSHU Triple-Ji Overlap & Borrowed-Star Decay",
+          method: "GENSHU Triple-Ji Overlap & Borrowed-Star Decay",
         },
         ...result,
       };
     }
     case "mingli_pattern_catalog": {
       const domain = typeof args.domain === "string" ? args.domain : "all";
+      const catalogSystems = [
+        { key: "bazi", label: "BaZi (Four Pillars + 5-School Topology + 68 ShenSha)" },
+        { key: "ziwei", label: "ZiWei Dou Shu (Zhongzhou/Quanshu + 83 Patterns + Triple-Ji Stress Heatmap + Borrowed-Star Decay 0.70/0.50)" },
+        { key: "western", label: "Western Astrology (Natal + Transit + Synastry + Solar Return + Aspect Geometries)" },
+        { key: "western", label: "Vedic Jyotish (Lahiri Ayanamsa + D9/D10 + 22 BPHS Yogas)" },
+        { key: "western", label: "Human Design & Gene Keys" },
+        { key: "eastern", label: "I-Ching 64 Hexagrams (384 YaoCi) & Meihua Yishu" },
+        { key: "eastern", label: "Kabbalah Tree of Life, Elder Futhark Runes & 78-Card Tarot" },
+      ] as const;
+      const supportedSystems = catalogSystems
+        .filter((item) => {
+          if (domain === "all") return true;
+          if (domain === "eastern") return item.key === "bazi" || item.key === "ziwei" || item.key === "eastern";
+          return item.key === domain;
+        })
+        .map((item) => item.label);
       return {
         mode: "catalog",
         domain,
         protocolVersion: MCP_PROTOCOL_VERSION,
         dbFileCount: KB_MANIFEST.dbFileCount,
-        supportedSystems: [
-          "BaZi (Four Pillars + 5-School Topology + 68 ShenSha)",
-          "ZiWei Dou Shu (Zhongzhou/Quanshu + 83 Patterns + Triple-Ji Stress Heatmap + Borrowed-Star Decay 0.70/0.50)",
-          "Western Astrology (Natal + Transit + Synastry + Solar Return + Aspect Geometries)",
-          "Vedic Jyotish (Lahiri Ayanamsa + D9/D10 + 22 BPHS Yogas)",
-          "Human Design & Gene Keys",
-          "I-Ching 64 Hexagrams (384 YaoCi) & Meihua Yishu",
-          "Kabbalah Tree of Life, Elder Futhark Runes & 78-Card Tarot",
-        ],
-        ziweiThresholds: {
-          highRiskOverlap: 2.5,
-          watchOverlap: 1.5,
-          borrowedStarNormalMultiplier: 0.7,
-          borrowedStarWithShaMultiplier: 0.5,
-        },
+        supportedSystems,
+        ziweiThresholds:
+          domain === "all" || domain === "ziwei" || domain === "eastern"
+            ? {
+                highRiskOverlap: 2.5,
+                watchOverlap: 1.5,
+                borrowedStarNormalMultiplier: 0.7,
+                borrowedStarWithShaMultiplier: 0.5,
+              }
+            : null,
         conventions: CALCULATION_CONVENTIONS,
       };
     }

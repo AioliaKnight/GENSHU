@@ -3,6 +3,8 @@
 > Active recent releases (`v12.230`–latest). Older historical releases are preserved in [`docs/archive/CHANGELOG_ARCHIVE.md`](./docs/archive/CHANGELOG_ARCHIVE.md).
 
 ## [12.376.0] - 2026-12-24
+### Fixed
+- **CI 與近期主線對齊**：MCP 清單已增至 11 個工具，引擎測試改鎖定 `mingli_ziwei_stress_heatmap` 與 `mingli_pattern_catalog`；熱力圖改走共用出生資料正規化與台北曆年，化忌疊加權重先匹配十年同軸再計雙忌；契約文件與 20 館 V3 圖標規格同步現行實作。
 ### Changed
 - **文件與稽核腳本對齊現行 main**：同步 Wave-1／Wave-2 門檻與行號、測試項數改為 36、修正面板檔名與引擎／詞庫舊數、觸控標準統一為 `>= 40px`（緊湊網格 `>= 38px`）。新增六份 L2 規格（文案、評分、API／MCP、詞庫分類、路由持久化、測試基準），RAG 納入巢狀 `AGENTS.md`，並補 `utils`／`renderers` 子契約與漂移守衛。未改執行期程式、未 bump 版號。
 - **跨代理入口改為廠商中立**：根目錄 `AGENTS.md` 作為 Muse、Gemini、Cursor、Codex 與其他編碼代理的統一契約。新增薄指標 `GEMINI.md`（只轉入 `AGENTS.md`、L0 快照、任務路由、程式地圖與子目錄契約）。Cursor 仍由 `.cursor/rules/genshu-core.mdc` 常駐載入。`sync:audit` 改核對上述入口，並確認活動文件與腳本不再指向已移除的舊 Claude 專用入口檔。

@@ -323,12 +323,12 @@ GENSHU 守住四大支柱——**多派並列、實算透明、溫柔有界、�
 
 | 語意圖層 | 造型與線寬規格 | 材質基底對映 | 設計作用 |
 | :--- | :--- | :--- | :--- |
-| Layer 1 · 幾何色面 | 無描邊偏移幾何塊面（圓、菱、切面碑、扇形、雙牌影） | `auto` 採 `color-mix(in srgb, var(--accent-gold-ornament) 17%, transparent)`；青瓷 18%／玄墨 15% 流金 | 建立當代版畫套印景深，不干擾 18px 縮圖辨識 |
-| Layer 2 · 器物金輔線 | `1.05px–1.25px` 圓頭收鋒（軌跡、刻度、虛線、折射脈） | `var(--accent-gold-ornament)`（陽面 `#A67E3E`／青瓷與陰面 `#DFC79A`） | 構成星象儀與建築製圖秩序，與粗墨線拉開視覺權重 |
-| Layer 3 · 主骨架墨線 | `1.55px–1.75px` 開角與不對稱主輪廓 | `var(--text-main)`（陽面 `#18191B`／青瓷 `#F8F5EE`／陰面 `#F3EDE2`） | 維持 18px–20px 導覽列與行動裝置高對比、零糊邊 |
-| Layer 4 · 硃砂樞心點 | 康丁斯基單點配重 `r=1.4–1.6`（姓名五格採微型方印） | `var(--accent-cinnabar)`（陽面 `#B23A24`／青瓷亮硃砂 `#E87058`／陰面 `#DC6046`） | 延續玄樞 F6 標誌單點硃砂基因，全套 16 館統一視覺收斂點 |
+| Layer 1 · 幾何色面 | 無描邊偏移幾何塊面（圓、菱、切面碑、扇形、雙牌影） | `auto` 採 `color-mix(in srgb, var(--accent-brand) 22%, transparent)`；青瓷／玄墨改走對應基底洗色 | 建立當代版畫套印景深，不干擾 18px 縮圖辨識 |
+| Layer 2 · 青瓷／古金輔線 | `1.40px–1.55px` 圓頭收鋒（軌跡、刻度、虛線、折射脈） | `var(--accent-brand)` 與 `var(--accent-gold)` | 構成星象儀與建築製圖秩序，與粗墨線拉開視覺權重 |
+| Layer 3 · 主骨架墨線 | `1.85px–2.00px` 開角與不對稱主輪廓 | `var(--text-main)`（陽面宣紙／青瓷亮墨／陰面月白） | 維持 18px–22px 導覽列與行動裝置高對比、零糊邊 |
+| Layer 4 · 硃砂樞心點 | 康丁斯基單點配重 `r=1.6–1.8`（姓名五格採微型方印） | `var(--accent-cinnabar)` | 延續玄樞 F6 標誌單點硃砂基因，全套 20 館統一視覺收斂點 |
 
-完整收錄 16 館：`bazi`（`/bazi`）、`ziwei`（`/ziwei`）、`iching`（`/iching`）、`natal`（`/natal`）、`humandesign`（`/humandesign`）、`kabbalah`（`/kabbalah`）、`tarot`（`/tarot`）、`runes`（`/runes`）、`liuyao`（`/liuyao`）、`kline`（`/kline`）、`tools`（`/tools`）、`naming`（`/naming`）、`timing`（`/timing`）、`compat`（`/compat`）、`crystal`（`/crystal`）、`bindrune`（`/bindrune`）。
+完整收錄 20 館：`overview`（`/overview`）、`cross`（`/cross`）、`personal`（`/personal`）、`living-chart`（`/living-chart`）、`bazi`（`/bazi`）、`ziwei`（`/ziwei`）、`iching`（`/iching`）、`natal`（`/natal`）、`humandesign`（`/humandesign`）、`kabbalah`（`/kabbalah`）、`tarot`（`/tarot`）、`runes`（`/runes`）、`liuyao`（`/liuyao`）、`kline`（`/kline`）、`timing`（`/timing`）、`compat`（`/compat`）、`tools`（`/tools`）、`crystal`（`/crystal`）、`bindrune`（`/bindrune`）、`naming`（`/naming`）。
 
 ## 變更紀錄
 

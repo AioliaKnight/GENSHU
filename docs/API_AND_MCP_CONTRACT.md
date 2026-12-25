@@ -48,7 +48,7 @@
 - 其他錯誤：`-32700` 解析失敗、`-32600` 過大、`-32602` 參數／未知工具、`-32601` 未知方法、`-32603` 內部錯誤。
 - `tools/call` 回 `content[]` 文字 JSON 與 `structuredContent`。
 
-## 4. 九個 MCP 工具
+## 4. 十一個 MCP 工具
 
 全部 `readOnlyHint: true`、確定性、無開放世界副作用。
 
@@ -63,6 +63,8 @@
 | `mingli_huangli_daily` | 可選 `date`、`zodiac` | 農曆宜忌＋深度黃曆 |
 | `mingli_bazi_reverse_date` | `yearPillar`, `monthPillar`, `dayPillar`；可選時柱、年範圍、`limit` | 1900–2100 對應西元日期 |
 | `mingli_intent_router` | `question` | `{ question, intent, primarySystem, recommendedTool, recommendedRoute, rationale }` |
+| `mingli_ziwei_stress_heatmap` | `date`, `time`, `gender`；可選 `startYear`、`spanYears`（1–10）、`siHuaSchool` | 多年 Triple-Ji 疊沖熱力表、空宮借星 0.70／0.50 折減、`calculationReceipt` |
+| `mingli_pattern_catalog` | 可選 `domain`：`all`／`ziwei`／`bazi`／`western`／`eastern` | 計算口徑、系統目錄；紫微相關 domain 另附熱力門檻 |
 
 工具名與輸出欄位變更屬 Ask-First。
 
