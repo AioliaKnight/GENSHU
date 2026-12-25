@@ -1,0 +1,216 @@
+/* GENSHU CHRONICLES — Original Astrolabe Neo-Celestial Visual System */
+/* Strictly rgb()/rgba() tokens, zero hex literals, zero P5 artifacts. */
+
+.ast-root {
+  --ast-bg: rgb(11 15 29);
+  --ast-bg-deep: rgb(7 10 20);
+  --ast-surface: rgba(19 26 47 / 0.92);
+  --ast-surface-elevated: rgba(27 37 64 / 0.96);
+  --ast-brass: rgb(208 173 105);
+  --ast-brass-soft: rgba(208 173 105 / 0.34);
+  --ast-brass-glow: rgba(232 200 132 / 0.55);
+  --ast-accent: rgb(82 176 218);
+  --ast-accent-soft: rgba(82 176 218 / 0.22);
+  --ast-jade: rgb(87 190 150);
+  --ast-crimson: rgb(214 96 82);
+  --ast-ink: rgb(238 240 245);
+  --ast-muted: rgb(158 172 198);
+
+  background-color: var(--ast-bg);
+  color: var(--ast-ink);
+  min-height: 100dvh;
+  font-family: "Noto Serif TC", "Songti TC", Georgia, serif;
+}
+
+.ast-root[data-astrolabe-theme="fire"] {
+  --ast-bg: rgb(24 11 14);
+  --ast-bg-deep: rgb(15 7 9);
+  --ast-surface: rgba(40 19 23 / 0.92);
+  --ast-surface-elevated: rgba(56 26 30 / 0.96);
+  --ast-brass: rgb(222 180 102);
+  --ast-brass-soft: rgba(222 180 102 / 0.36);
+  --ast-accent: rgb(224 93 71);
+  --ast-accent-soft: rgba(224 93 71 / 0.22);
+}
+
+.ast-root[data-astrolabe-theme="wood"] {
+  --ast-bg: rgb(10 22 20);
+  --ast-bg-deep: rgb(6 14 13);
+  --ast-surface: rgba(18 36 32 / 0.92);
+  --ast-surface-elevated: rgba(25 49 43 / 0.96);
+  --ast-brass: rgb(210 181 114);
+  --ast-brass-soft: rgba(210 181 114 / 0.36);
+  --ast-accent: rgb(87 190 150);
+  --ast-accent-soft: rgba(87 190 150 / 0.22);
+}
+
+.ast-root[data-astrolabe-theme="earth"] {
+  --ast-bg: rgb(23 19 13);
+  --ast-bg-deep: rgb(15 12 8);
+  --ast-surface: rgba(38 31 21 / 0.92);
+  --ast-surface-elevated: rgba(52 43 29 / 0.96);
+  --ast-brass: rgb(227 195 120);
+  --ast-brass-soft: rgba(227 195 120 / 0.38);
+  --ast-accent: rgb(218 173 83);
+  --ast-accent-soft: rgba(218 173 83 / 0.22);
+}
+
+.ast-root[data-astrolabe-theme="metal"] {
+  --ast-bg: rgb(16 19 25);
+  --ast-bg-deep: rgb(10 12 17);
+  --ast-surface: rgba(27 32 42 / 0.92);
+  --ast-surface-elevated: rgba(38 45 58 / 0.96);
+  --ast-brass: rgb(206 189 145);
+  --ast-brass-soft: rgba(206 189 145 / 0.36);
+  --ast-accent: rgb(192 211 232);
+  --ast-accent-soft: rgba(192 211 232 / 0.22);
+}
+
+.ast-heading {
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.ast-strong {
+  font-weight: 600;
+}
+
+.ast-panel {
+  background: var(--ast-surface);
+  border: 1px solid var(--ast-brass-soft);
+  box-shadow: 0 12px 36px rgba(0 0 0 / 0.45), inset 0 1px 0 rgba(255 245 215 / 0.08);
+  border-radius: 10px;
+}
+
+.ast-plaque {
+  background: linear-gradient(180deg, rgba(28 38 66 / 0.94) 0%, rgba(14 19 36 / 0.96) 100%);
+  border: 1px solid var(--ast-brass);
+  box-shadow: 0 6px 22px rgba(0 0 0 / 0.45), inset 0 0 16px rgba(208 173 105 / 0.12);
+  border-radius: 8px;
+}
+
+.ast-btn-brass {
+  background: linear-gradient(180deg, rgba(216 182 114 / 0.95) 0%, rgba(162 128 66 / 0.95) 100%);
+  color: rgb(18 15 10);
+  border: 1px solid rgb(242 220 165);
+  border-radius: 6px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  transition: transform 140ms ease, box-shadow 140ms ease, filter 140ms ease;
+}
+
+.ast-btn-brass:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 0 18px var(--ast-brass-glow);
+  filter: brightness(1.06);
+}
+
+.ast-btn-brass:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ast-btn-ghost {
+  background: rgba(17 24 44 / 0.78);
+  color: var(--ast-ink);
+  border: 1px solid var(--ast-brass-soft);
+  border-radius: 6px;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.ast-btn-ghost:hover:not(:disabled) {
+  border-color: var(--ast-brass);
+  background: rgba(34 46 78 / 0.88);
+}
+
+.ast-orb {
+  border-radius: 9999px;
+  border: 2px solid var(--ast-brass);
+  background: radial-gradient(circle at 35% 30%, var(--ast-accent), var(--ast-bg-deep) 78%);
+  box-shadow: 0 0 22px var(--ast-accent-soft), inset 0 0 14px rgba(255 255 255 / 0.25);
+}
+
+.ast-card {
+  position: relative;
+  border-radius: 10px 10px 6px 6px;
+  border: 1px solid var(--ast-brass);
+  background: linear-gradient(180deg, rgba(28 36 60 / 0.96) 0%, rgba(14 19 34 / 0.98) 100%);
+  box-shadow: 0 10px 24px rgba(0 0 0 / 0.55);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.ast-card:hover:not(:disabled) {
+  transform: translateY(-18px) scale(1.05);
+  border-color: rgb(248 228 175);
+  box-shadow: 0 18px 34px rgba(0 0 0 / 0.7), 0 0 22px var(--ast-brass-glow);
+  z-index: 20;
+}
+
+.ast-card-gold {
+  border: 1.5px solid rgb(245 212 126);
+  background: linear-gradient(160deg, rgba(66 52 24 / 0.96) 0%, rgba(28 22 14 / 0.98) 55%, rgba(56 42 20 / 0.96) 100%);
+  box-shadow: 0 10px 28px rgba(0 0 0 / 0.6), 0 0 18px rgba(245 212 126 / 0.32);
+}
+
+@keyframes astSlowSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes astSlowSpinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes astFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes astHitShake {
+  0%,
+  100% {
+    transform: translateX(0px);
+  }
+  20% {
+    transform: translateX(-8px);
+  }
+  40% {
+    transform: translateX(8px);
+  }
+  60% {
+    transform: translateX(-5px);
+  }
+  80% {
+    transform: translateX(4px);
+  }
+}
+
+.ast-spin-slow {
+  animation: astSlowSpin 60s linear infinite;
+}
+
+.ast-spin-reverse {
+  animation: astSlowSpinReverse 42s linear infinite;
+}
+
+.ast-float {
+  animation: astFloat 4.2s ease-in-out infinite;
+}
+
+.ast-hit-shake {
+  animation: astHitShake 320ms ease-in-out;
+}

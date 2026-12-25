@@ -1,0 +1,32 @@
+; Engine configuration file.
+; GENSHU CHRONICLES - Astrolabe Neo-Celestial 2D Metaphysical Deckbuilding RPG
+; Godot 4.3+ (Compatibility WebGL 2.0, Single-Threaded Web Export)
+
+config_version=5
+
+[application]
+
+config/name="GENSHU CHRONICLES"
+config/description="Astrolabe Neo-Celestial 2D Metaphysical Deckbuilding RPG powered by GENSHU."
+run/main_scene="res://scenes/Main.tscn"
+config/features=PackedStringArray("4.3", "GL Compatibility")
+
+[autoload]
+
+ThemeManager="*res://autoload/ThemeManager.gd"
+NatalBridge="*res://autoload/NatalBridge.gd"
+GameState="*res://autoload/GameState.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true
+environment/defaults/default_clear_color=Color(0.043, 0.055, 0.102, 1.0)

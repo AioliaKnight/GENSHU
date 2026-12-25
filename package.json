@@ -27,7 +27,8 @@
     "design:audit": "node scripts/audit-design-tokens.mjs",
     "verify:fast": "node scripts/verify.mjs --fast",
     "gate": "node scripts/verify.mjs && npm run build && npm run test:e2e",
-    "rag": "node scripts/rag-query.mjs"
+    "rag": "node scripts/rag-query.mjs",
+    "godot:export:web": "mkdir -p public/living-app/godot && godot --headless --path godot-genshu --export-release \"Web\" ../public/living-app/godot/index.html"
   },
   "dependencies": {
     "@opentelemetry/api": "^1.9.1",
