@@ -154,17 +154,43 @@ const coreDocsToAudit = [
   "skills/mingli-unified/SKILL.md",
   "docs/README.md",
   "docs/AI_DEVELOPER_GUIDE.md",
+  "docs/AGENT_ROUTING.md",
   "docs/APP_STORE_COMPLIANCE.md",
   "docs/BUSINESS_BLUEPRINT.md",
   "docs/PITCH_DECK_SCRIPT.md",
   "docs/PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md",
   "docs/LIVING_CHART_THEORY_AND_ARCHITECTURE.md",
+  "docs/API_AND_MCP_CONTRACT.md",
+  "docs/ALGORITHM_SPEC_ATLAS.md",
+  "docs/TESTING_AND_BENCHMARKS.md",
+  "docs/FRONTEND_ROUTES_AND_PERSISTENCE.md",
+  "docs/CONTENT_AND_COPY_ARCHITECTURE.md",
+  "docs/SCORE_THRESHOLDS.md",
+  "docs/BRAND_VOICE_AND_TONE.md",
+  "docs/BRAND_STORY.md",
+  ".agent/CATALOG.md",
+  "skills/cis-editorial-design/SKILL.md",
+  "skills/svg-craft/SKILL.md",
+  "skills/metaphysics-algorithms/SKILL.md",
+  "skills/mingli-unified/SKILL.md",
+  "skills/geo-mcp-and-pwa/SKILL.md",
+  "skills/playwright-e2e-and-tdd/SKILL.md",
+  "skills/design-engineering-motion/SKILL.md",
+  "skills/mobile-ux-and-a11y/SKILL.md",
+  "src/components/AGENTS.md",
+  "src/app/api/AGENTS.md",
+  "src/lib/engines/AGENTS.md",
 ];
 const staleDocPatterns = [
   { re: /107 座|107 classical/, label: "stale 107 DB count (should be 108)" },
   { re: /102 題|112 題|112q|112-question/, label: "stale Tarot quiz count (should be 132)" },
   { re: /12 套專案工作流 Skill|12 套 Skill/, label: "stale 12 Skill count (should be 15)" },
   { re: /4 套模組化測試/, label: "stale 4 test suites count (should be 5)" },
+  { re: /九工具|9 tools|nine MCP/, label: "stale MCP tool count (should be 11)" },
+  { re: /101 座/, label: "stale 101 engine count (use L0 snapshot)" },
+  { re: /66 classical DB/, label: "stale 66 classical DB count (should be 108)" },
+  { re: /all 4 engine\/guard suites/, label: "stale 4 engine/guard suites (should be 5)" },
+  { re: /sitemap\.ts` emitting `zh-Hant`, `zh-TW`/, label: "stale sitemap hreflang (zh-Hant + x-default only)" },
 ];
 for (const docPath of coreDocsToAudit) {
   const txt = readText(docPath);
@@ -182,6 +208,16 @@ assertIncludes("docs/README.md", readText("docs/README.md"), "STANDALONE_CHILD_A
 assertIncludes("docs/AGENT_ROUTING.md", readText("docs/AGENT_ROUTING.md"), "hecanCounterEvidenceEngine", "hecan engine in AGENT_ROUTING");
 assertIncludes("docs/AGENT_ROUTING.md", readText("docs/AGENT_ROUTING.md"), "crossVerificationEngine", "cross-verification engine in AGENT_ROUTING");
 assertIncludes("docs/AGENT_ROUTING.md", readText("docs/AGENT_ROUTING.md"), "schoolConflictGraphEngine", "school-conflict engine in AGENT_ROUTING");
+assertIncludes("docs/README.md", readText("docs/README.md"), "十一工具", "11 MCP tools in docs/README.md");
+assertIncludes("docs/API_AND_MCP_CONTRACT.md", readText("docs/API_AND_MCP_CONTRACT.md"), "十一個 MCP 工具", "11 MCP tools in API contract");
+assertIncludes("docs/API_AND_MCP_CONTRACT.md", readText("docs/API_AND_MCP_CONTRACT.md"), "mingli_ziwei_stress_heatmap", "heatmap MCP tool in API contract");
+assertIncludes("docs/API_AND_MCP_CONTRACT.md", readText("docs/API_AND_MCP_CONTRACT.md"), "mingli_pattern_catalog", "pattern catalog MCP tool in API contract");
+assertIncludes("docs/ALGORITHM_SPEC_ATLAS.md", readText("docs/ALGORITHM_SPEC_ATLAS.md"), "ziweiStressHeatmapEngine.ts", "heatmap engine in algorithm atlas");
+assertIncludes("BRAND_CIS.md", readText("BRAND_CIS.md"), "--accent-gold-ornament", "ornament gold token in BRAND_CIS");
+assertIncludes("BRAND_CIS.md", readText("BRAND_CIS.md"), "GenshuHallIcons.tsx", "20-hall V3 icons in BRAND_CIS");
+assertIncludes("BRAND_CIS.md", readText("BRAND_CIS.md"), "GenshuMotion.tsx", "Motion VI component in BRAND_CIS");
+assertIncludes("src/lib/mcp/manifest.ts", readText("src/lib/mcp/manifest.ts"), "mingli_ziwei_stress_heatmap", "heatmap tool in MCP manifest");
+assertIncludes("docs/PROJECT_STATE.generated.md", readText("docs/PROJECT_STATE.generated.md"), "MCP JSON-RPC Tools", "MCP tool count in L0 snapshot");
 assertIncludes("docs/CODEBASE_MAP.generated.md", readText("docs/CODEBASE_MAP.generated.md"), "DO NOT HAND-EDIT", "generated map header");
 assertIncludes("docs/CODEBASE_MAP.generated.md", readText("docs/CODEBASE_MAP.generated.md"), "npm run map:sync", "map regenerate instruction");
 

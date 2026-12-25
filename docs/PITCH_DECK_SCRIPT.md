@@ -85,7 +85,7 @@
 ## Slide 05｜Unfair Starting Point（已建成的非對稱產品資產）
 - **眉標**：`05 · PRODUCT & UNFAIR ASSET`
 - **主標題**：零融資即完成高壁壘核心底座，資金直接用於商業放大
-- **四大硬核量化里程碑（截至現行版本，數字以 [`docs/PROJECT_STATE.generated.md`](./PROJECT_STATE.generated.md) 為準：101 座引擎、108 座詞庫、245 路由）**：
+- **四大硬核量化里程碑（截至現行版本，數字以 [`docs/PROJECT_STATE.generated.md`](./PROJECT_STATE.generated.md) 為準：引擎座數、108 座詞庫、245 路由）**：
   - **純確定性運算核心**：純 TypeScript、零 DOM 依賴、毫秒級推演（含八字三層歲運穿透與 `R-01`–`R-05` 五階用神仲裁、紫微 48 飛星、NASA VSOP87），一套核心直出 Web / iOS / Android / MCP API。
   - **108 座古典與實戰原典資料庫**：容量以 L0 快照為準，另含 **13,073 康熙正字庫**（《窮通寶鑑》《滴天髓》《周易》384 爻、Liber 777、河洛理數等）。
   - **三頁分層 × 20 座靜態專館 × 靈獸陪伴系統**：清楚區分 `APP 首頁 /home`、`產品介紹 /`、`品牌介紹 /brand`，內建 48 張透明靈獸動作圖、12 組宋窯器物 SVG、三模式定心儀式與 20 項打卡成就。

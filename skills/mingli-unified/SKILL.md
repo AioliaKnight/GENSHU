@@ -66,7 +66,7 @@ metadata:
   - `POST /api/liuyao` — Jingfang Eight Palaces NaJia LiuYao (`coins` / `numbers` / `time`).
   - `POST /api/compat-timing` — Calibrated 3-lens dual compatibility (BaZi + ZiWei 48 SiHua + Western 7-planet 28-pair Synastry) & personalized auspicious timing.
   - `GET /api/kb` — Server-side unified knowledge base search (`?q=...&limit=...`), encyclopedia section loading (`?section=...`), canon book loading (`?section=canons&book=...`), and manifest/stats.
-  - `GET / POST /api/mcp` — MCP `2026-07-28` discovery manifest & JSON-RPC 2.0 deterministic tool executor.
+  - `GET / POST /api/mcp` — MCP `2026-07-28` discovery manifest & JSON-RPC 2.0 deterministic tool executor (**11 tools**, including `mingli_ziwei_stress_heatmap` and `mingli_pattern_catalog`; contract in `docs/API_AND_MCP_CONTRACT.md`).
   - `POST /api/mcp-export` — Structured Markdown / JSON chart dossier formatted for external AI assistants (`aiChartExportEngine.ts`).
   - `POST /api/push/subscribe` — Daily 15-second EMA micro-calibration push notification subscription.
   - `GET /api/health` — Production health check (brand, DB module count, conventions count, MCP readiness).

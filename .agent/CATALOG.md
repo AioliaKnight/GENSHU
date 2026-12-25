@@ -7,7 +7,7 @@
 
 | Skill ID | Canonical Path | Domain | Load When... |
 | :--- | :--- | :--- | :--- |
-| `mingli-unified` | [`skills/mingli-unified/SKILL.md`](../skills/mingli-unified/SKILL.md) | 10-System Core & MCP | Working on cross-system readings, Tarot 4-layer rules, `/api/analyze`, or `/api/mcp` |
+| `mingli-unified` | [`skills/mingli-unified/SKILL.md`](../skills/mingli-unified/SKILL.md) | 10-System Core & 11-tool MCP | Working on cross-system readings, Tarot 4-layer rules, `/api/analyze`, or `/api/mcp` |
 | `metaphysics-algorithms` | [`skills/metaphysics-algorithms/SKILL.md`](../skills/metaphysics-algorithms/SKILL.md) | Algorithm Engineering | Modifying or adding deterministic engines in `src/lib/engines/` or DBs in `src/lib/data/` |
 | `cis-editorial-design` | [`skills/cis-editorial-design/SKILL.md`](../skills/cis-editorial-design/SKILL.md) | CIS v7.5 & Editorial | Designing UI, Tri-Ground LOGO/VI, typography, Yang/Yin themes, copywriting, or modals |
 | `mobile-ux-and-a11y` | [`skills/mobile-ux-and-a11y/SKILL.md`](../skills/mobile-ux-and-a11y/SKILL.md) | Mobile UX & WCAG 2.2 | Refactoring mobile layouts, tablists, drawers, touch targets (`>= 40px`, compact grid `>= 38px`), or keyboard nav |

@@ -27,7 +27,7 @@ Lee 指示：自動檢查思考進化，刪除重複但沒有意義的工作流�
 
 ## RAG 檢索層
 
-`npm run rag -- "問題或關鍵詞"`：BM25 排序檢索 AGENTS/CIS/CONTRIBUTING/ARCHITECTURE/CHANGELOG/docs/.agent/skills，回傳 file:line 片段。規則：先查再答、先對齊再生成；無命中就明說未記錄，不憑記憶編造；引用結論附 file:line。
+`npm run rag -- "問題或關鍵詞"`：BM25 排序檢索 `AGENTS.md`、`GEMINI.md`、`BRAND_CIS.md`、`CONTRIBUTING.md`、`ARCHITECTURE.md`、`CHANGELOG.md`、`README.md`、`docs/*.md`（不含 archive）、`.agent/**`、`skills/*/SKILL.md`、巢狀 `src/**/AGENTS.md`、`.cursor/rules/*.mdc`，回傳 file:line 片段。規則：先查再答、先對齊再生成；無命中就明說未記錄，不憑記憶編造；引用結論附 file:line。
 
 ## 保留的品質關卡（不刪）
 

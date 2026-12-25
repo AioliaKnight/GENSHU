@@ -14,8 +14,9 @@
 npm run verify   # 1) kb:audit（離線典籍與敘事庫完整性稽核；即時數值見 kbManifest.generated.ts）
                  # 2) tarot:audit（塔羅 78 張是非時機庫與 132 題題庫稽核）
                  # 3) sync:audit（母子站 SSOT、78 張靜態牌典與核心文件防漂移稽核）
-                 # 4) test:engines（跨五套模組化回歸、分層邊界與黃金壓測守衛）
-                 # 5) tsc --noEmit（嚴格型別檢查）
+                 # 4) design:audit（CIS token 與版面 ratchet）
+                 # 5) test:engines（跨五套模組化回歸、分層邊界與黃金壓測守衛）
+                 # 6) tsc --noEmit（嚴格型別檢查）
 npm run build    # Next.js 正式環境編譯與路由打包驗證
 npm run test:e2e # Playwright 全站路由（含 /、/home、/brand 與 20 專館）跨裝置與雙主題煙霧實測
 ```

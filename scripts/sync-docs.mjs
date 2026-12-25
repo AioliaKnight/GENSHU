@@ -116,6 +116,12 @@ const tarotCards = listFiles("public/tarot", (f) => !f.includes("/") && f.endsWi
 const tarotAudio = listFiles("public/tarot/audio", (f) => f.endsWith(".mp3"));
 const skills = listFiles("skills", (_, name) => name === "SKILL.md").map((f) => f.replace(/\/SKILL\.md$/, ""));
 const testSuites = listFiles("scripts/tests", (f) => f.endsWith(".mjs"));
+const mcpManifestSrc = readUtf8("src/lib/mcp/manifest.ts");
+const mcpManifestBlock = (mcpManifestSrc.match(/export const MCP_TOOLS_MANIFEST[\s\S]*?\n\];/) || [""])[0];
+const mcpToolCount = [...mcpManifestBlock.matchAll(/name:\s*"mingli_[^"]+"/g)].length;
+const hallIconSrc = readUtf8("src/components/brand/GenshuHallIcons.tsx");
+const hallMetaBlock = (hallIconSrc.match(/export const HALL_ICON_META[\s\S]*?\n\] as const;/) || [""])[0];
+const hallIconCount = [...hallMetaBlock.matchAll(/id:\s*"/g)].length;
 
 const corePublicBlock = (seoSrc.match(/export const CORE_PUBLIC_ROUTES[\s\S]*?\] as const;/) || [""])[0];
 const corePublicRoutes = [...corePublicBlock.matchAll(/path:\s*"([^"]+)"/g)].length;
@@ -152,7 +158,8 @@ const markdown = `# GENSHU · 玄樞 — Live Project State Snapshot (Auto-Gener
 | **Audited Classical & Narrative DBs** | **${kbCount} modules** (\`${kbSize} KB\` / \`${kbLines.toLocaleString()} lines\`) | \`src/lib/data/kbManifest.generated.ts\` |
 | **Deterministic Engine Modules** | **${engineFiles.length} files** | \`src/lib/engines/**/*.ts\` |
 | **Serverless API Endpoints** | **${apiRoutes.length} routes** (+ \`/auth/callback\`) | \`src/app/api/**/route.ts\` |
-| **Canonical Studio Modules** | **${studioRoutes.length} modules** | \`src/lib/seoRoutes.ts\` (\`STUDIO_ROUTES\`) |
+| **MCP JSON-RPC Tools** | **${mcpToolCount} tools** | \`src/lib/mcp/manifest.ts\` (\`MCP_TOOLS_MANIFEST\`) |
+| **Canonical Studio Modules** | **${studioRoutes.length} modules** · **${hallIconCount} hall icons** | \`src/lib/seoRoutes.ts\` (\`STUDIO_ROUTES\`) · \`src/components/brand/GenshuHallIcons.tsx\` |
 | **Standalone Child Apps** | **${childApps.length} PWA** (${childApps.map((a) => `\`${a.path}\``).join(", ")}) | \`src/lib/seoRoutes.ts\` (\`STANDALONE_CHILD_APPS\`) |
 | **Static Tarot Card SEO Pages** | **${tarotCards.length} pages** (\`/tarot-app/cards/[cardId]\`) | \`src/app/tarot-app/cards/[cardId]/page.tsx\` |
 | **Static Wiki Article Pages** | **${wikiArticleCount} pages** (\`/wiki/[slug]\`: patterns ${wikiPatternCount} + stars ${wikiStarCount} + palaces ${wikiPalaceCount} + mansions ${wikiMansionCount}) | \`src/lib/wikiArticles.ts\` |
@@ -193,7 +200,7 @@ ${apiRoutes.map((r) => `- \`${r}\``).join("\n")}
 
 - **L0 · Auto-Generated Live Snapshots (Never Hand-Edit)**: \`docs/PROJECT_STATE.generated.md\`, \`src/lib/data/kbManifest.generated.ts\`
 - **L1 · AI Entry Contracts & Guardrails**: \`AGENTS.md\`, \`GEMINI.md\`, \`.cursor/rules/genshu-core.mdc\`, \`.agent/rules/genshu-core.md\`, \`.agent/CATALOG.md\`, \`docs/AGENT_ROUTING.md\`, \`CONTRIBUTING.md\`, \`docs/README.md\`
-- **L2 · System & Module Architecture**: \`ARCHITECTURE.md\`, \`docs/AI_DEVELOPER_GUIDE.md\`, \`docs/TAROT_APP_ARCHITECTURE.md\`, \`docs/ALGORITHM_SPEC_ATLAS.md\`, \`docs/NARRATIVE_AND_CONFLICT_ARCHITECTURE.md\`, \`docs/MASCOT_COMPANION_AND_RITUAL_SYSTEM.md\`, \`docs/CONTENT_AND_COPY_ARCHITECTURE.md\`, \`docs/SCORING_AND_CROSS_VERIFICATION.md\`, \`docs/API_AND_MCP_CONTRACT.md\`, \`docs/LEXICON_TAXONOMY_108.md\`, \`docs/FRONTEND_ROUTES_AND_PERSISTENCE.md\`, \`docs/TESTING_AND_BENCHMARKS.md\`
+- **L2 · System & Module Architecture**: \`ARCHITECTURE.md\`, \`docs/AI_DEVELOPER_GUIDE.md\`, \`docs/TAROT_APP_ARCHITECTURE.md\`, \`docs/ALGORITHM_SPEC_ATLAS.md\`, \`docs/NARRATIVE_AND_CONFLICT_ARCHITECTURE.md\`, \`docs/MASCOT_COMPANION_AND_RITUAL_SYSTEM.md\`, \`docs/CONTENT_AND_COPY_ARCHITECTURE.md\`, \`docs/SCORING_AND_CROSS_VERIFICATION.md\`, \`docs/API_AND_MCP_CONTRACT.md\`, \`docs/LEXICON_TAXONOMY_108.md\`, \`docs/FRONTEND_ROUTES_AND_PERSISTENCE.md\`, \`docs/TESTING_AND_BENCHMARKS.md\`, \`docs/SCORE_THRESHOLDS.md\`
 - **L3 · Computational & Mathematical Research (Stable)**: \`docs/LIVING_CHART_THEORY_AND_ARCHITECTURE.md\`, \`docs/COMPUTATIONAL_METAPHYSICS_ARCHITECTURE.md\`, \`docs/MODERN_METAPHYSICS_MATHEMATICAL_THEORY.md\`
 - **L4 · Brand, Compliance & Commercialization**: \`BRAND_CIS.md\`, \`docs/BRAND_VOICE_AND_TONE.md\`, \`docs/APP_STORE_COMPLIANCE.md\`, \`docs/BUSINESS_BLUEPRINT.md\`, \`docs/PITCH_DECK_SCRIPT.md\`, \`docs/PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md\`, \`README.md\`
 `;
@@ -280,5 +287,5 @@ if (CHECK_ONLY) {
 }
 
 console.log(
-  `✓ Synced ${OUT_REL} + ${managedBlocks.length} AUTO-SYNC docs (${shortVer} / pkg ${pkg.version} / ${swVersion} / ${kbCount} DBs / ${apiRoutes.length} APIs / ${tarotQuizCount} Tarot Qs / ${totalStaticSitemapRoutes} Sitemap URLs; ${syncedCount} files updated)`
+  `✓ Synced ${OUT_REL} + ${managedBlocks.length} AUTO-SYNC docs (${shortVer} / pkg ${pkg.version} / ${swVersion} / ${kbCount} DBs / ${apiRoutes.length} APIs / ${mcpToolCount} MCP tools / ${tarotQuizCount} Tarot Qs / ${totalStaticSitemapRoutes} Sitemap URLs; ${syncedCount} files updated)`
 );

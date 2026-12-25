@@ -303,7 +303,9 @@
 | `src/lib/engines/vedicYogaAndCompatEngine.ts:668` | `totalScore >= 26` | pending-or-domain | 引擎內部門檻，改前先讀規格 |
 | `src/lib/engines/vedicYogaAndCompatEngine.ts:670` | `: totalScore >= 20` | pending-or-domain | 引擎內部門檻，改前先讀規格 |
 | `src/lib/engines/vedicYogaAndCompatEngine.ts:672` | `: totalScore >= 14` | pending-or-domain | 引擎內部門檻，改前先讀規格 |
-| `src/lib/mcp/manifest.ts:249` | `(biJieCluster ? biJieCluster.pct >= 32 : bazi.dayMaster.strengthScore >= 75);` | intentional | 日主旺衰相關切點，改動前對照 baziEngine 與 DEVIATIONS |
+| `src/lib/mcp/manifest.ts:290` | `(biJieCluster ? biJieCluster.pct >= 32 : bazi.dayMaster.strengthScore >= 75);` | intentional | 日主旺衰相關切點，改動前對照 baziEngine 與 DEVIATIONS |
+| `src/lib/engines/ziweiStressHeatmapEngine.ts:139` | `overlapIndex >= 2.5 ? "high" : overlapIndex >= 1.5 ? "watch" : "calm"` | intentional | 紫微多年 Triple-Ji 疊沖分帶，不是生活指數五分帶 |
+| `src/lib/engines/ziweiStressHeatmapEngine.ts:73` | `const energyMultiplier: 0.7 \| 0.5 = hasSha ? 0.5 : 0.7;` | intentional | 空宮借星能量折減：無煞 0.70／對宮六煞 0.50 |
 | `src/lib/scoreBands.ts:16` | `if (score >= 80) return "強勢順風";` | canonical | 全站五分帶 SSOT |
 | `src/lib/scoreBands.ts:17` | `if (score >= 68) return "偏順";` | canonical | 全站五分帶 SSOT |
 | `src/lib/scoreBands.ts:18` | `if (score >= 55) return "中性平穩";` | canonical | 全站五分帶 SSOT |

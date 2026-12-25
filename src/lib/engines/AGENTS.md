@@ -10,6 +10,7 @@
 - Compose consumer-facing classical citations and varied DaLiuRen / BaZi / LiuYao prose in `classicalProseComposer.ts`; never add a 109th lexicon file under `src/lib/data/`.
 - Wrap all `lunar-typescript` text outputs with `toTraditionalDaoistText()` (`src/lib/data/daoistMetaphysicsDB.ts`) **before** scoring, regex matching, or returning.
 - Anchor `bazi.zodiac` strictly to LiChun (`yearZhi`), compute ZiWei Small Limit via 《紫微斗數全書》 SanHe opposite-start formula, and keep Nameology semantic WuXing separate from 5-grid stroke WuXing.
+- ZiWei multi-year Triple-Ji stress lives in `ziweiStressHeatmapEngine.ts`: borrowed-star decay `0.70` (no opposite Sha) / `0.50` (opposite Sha), overlap tiers `>= 2.5` high / `>= 1.5` watch. Reuse `calculateZiWei`; do not re-chart. Hua-Ji weight matching must prefer the more specific decadal-axis alert before generic double-Ji text.
 - Strip leading planet glyphs (`☉☽☿♀♂♃♄♅♆♇`) and retrograde markers (`℞`) before comparing planet names across astrology and Kabbalah engines.
 - Add or update regression assertions in `scripts/tests/01–05` and run `npm run verify`.
 

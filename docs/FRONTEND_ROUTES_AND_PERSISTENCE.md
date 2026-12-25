@@ -14,7 +14,7 @@
 
 ## 2. 二十座 SSG 專館
 
-`STUDIO_ROUTES` 經 `src/app/[module]/page.tsx` 靜態產生，`dynamicParams = false`，由 `StudioAppClient` 渲染。
+`STUDIO_ROUTES` 經 `src/app/[module]/page.tsx` 靜態產生，`dynamicParams = false`，由 `StudioAppClient` 渲染。二十館導覽圖標 SSOT 為 `src/components/brand/GenshuHallIcons.tsx`（`getHallIconByRoute`）。
 
 `/overview` 原廠總論 · `/cross` 十脈交叉論證 · `/personal` 個人原廠剖析 · `/living-chart` 活盤實驗室 · `/bazi` 子平八字 · `/ziwei` 紫微斗數 · `/iching` 易經八卦 · `/natal` 西洋本命 · `/humandesign` 人類圖 · `/kabbalah` 卡巴拉 · `/tarot` 偉特塔羅 · `/runes` 盧恩 · `/liuyao` 六爻 · `/kline` 人生 K 線 · `/timing` 擇吉 · `/compat` 合盤 · `/tools` 奇門六壬玄空 · `/crystal` 水晶 · `/bindrune` 合成符文 · `/naming` 康熙命名。
 
