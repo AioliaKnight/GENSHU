@@ -1,0 +1,177 @@
+/* GENSHU CHRONICLES (/living-app) — Independent Persona 5-Inspired Game CI */
+
+.p5-root {
+  --p5-crimson: rgb(217 43 43);
+  --p5-crimson-dark: rgb(142 21 21);
+  --p5-ink: rgb(11 12 16);
+  --p5-surface: rgb(20 22 29);
+  --p5-surface-2: rgb(28 31 41);
+  --p5-bone: rgb(246 243 235);
+  --p5-muted: rgb(166 171 184);
+  --p5-gold: rgb(242 201 76);
+  --p5-jade: rgb(76 201 176);
+
+  background-color: var(--p5-ink);
+  background-image: radial-gradient(rgb(217 43 43 / 0.14) 1.5px, transparent 1.5px);
+  background-size: 18px 18px;
+  color: var(--p5-bone);
+}
+
+.p5-topbar {
+  background-color: var(--p5-ink);
+  border-bottom: 3px solid var(--p5-crimson);
+}
+
+.p5-dock {
+  background-color: var(--p5-ink);
+  border-top: 3px solid var(--p5-crimson);
+}
+
+.p5-card {
+  background-color: var(--p5-surface);
+  border: 2px solid var(--p5-bone);
+  box-shadow: 5px 5px 0 var(--p5-crimson);
+}
+
+.p5-card-gold {
+  background-color: var(--p5-surface);
+  border: 2px solid var(--p5-gold);
+  box-shadow: 5px 5px 0 var(--p5-crimson);
+}
+
+.p5-card-soft {
+  background-color: var(--p5-surface);
+  border: 1.5px solid rgb(246 243 235 / 0.28);
+}
+
+.p5-speech {
+  background-color: var(--p5-ink);
+  border: 2.5px solid var(--p5-bone);
+  box-shadow: 6px 6px 0 var(--p5-crimson);
+}
+
+.p5-nameplate {
+  display: inline-block;
+  background-color: var(--p5-bone);
+  color: var(--p5-ink);
+  font-weight: 900;
+  padding: 3px 12px;
+  box-shadow: 3px 3px 0 var(--p5-crimson);
+}
+
+.p5-ribbon {
+  display: inline-block;
+  background-color: var(--p5-crimson);
+  color: var(--p5-bone);
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  padding: 3px 12px;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+}
+
+.p5-badge-gold {
+  display: inline-block;
+  background-color: var(--p5-gold);
+  color: var(--p5-ink);
+  font-weight: 900;
+  padding: 2px 8px;
+}
+
+.p5-badge-bone {
+  display: inline-block;
+  background-color: var(--p5-bone);
+  color: var(--p5-ink);
+  font-weight: 900;
+  padding: 2px 8px;
+}
+
+.p5-opt {
+  background-color: var(--p5-bone);
+  color: var(--p5-ink);
+  border: 2px solid var(--p5-ink);
+  box-shadow: 4px 4px 0 rgb(60 64 78);
+  font-weight: 800;
+  transition: transform 120ms ease, background-color 120ms ease, color 120ms ease;
+}
+
+.p5-opt:hover,
+.p5-opt-hot {
+  background-color: var(--p5-crimson);
+  color: var(--p5-bone);
+  border: 2px solid var(--p5-bone);
+  box-shadow: 5px 5px 0 var(--p5-gold);
+  font-weight: 800;
+}
+
+.p5-opt:active,
+.p5-opt-hot:active {
+  transform: translate(2px, 2px);
+}
+
+.p5-cmd {
+  background-color: var(--p5-surface);
+  border: 2px solid rgb(92 98 118);
+  color: var(--p5-bone);
+  transition: transform 120ms ease, border-color 120ms ease;
+}
+
+.p5-cmd:hover {
+  border-color: var(--p5-bone);
+}
+
+.p5-cmd-hot {
+  background-color: var(--p5-crimson);
+  border: 2.5px solid var(--p5-bone);
+  box-shadow: 5px 5px 0 var(--p5-gold);
+  color: var(--p5-bone);
+}
+
+.p5-dock-btn {
+  color: var(--p5-muted);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.p5-dock-btn-on {
+  background-color: var(--p5-crimson);
+  color: var(--p5-bone);
+  font-weight: 900;
+  box-shadow: 3px 3px 0 var(--p5-bone);
+}
+
+.p5-title-heavy {
+  font-weight: 900;
+  letter-spacing: 0.03em;
+}
+
+.p5-text-gold {
+  color: var(--p5-gold);
+}
+
+.p5-text-crimson {
+  color: rgb(255 104 104);
+}
+
+.p5-text-jade {
+  color: var(--p5-jade);
+}
+
+.p5-text-muted {
+  color: var(--p5-muted);
+}
+
+@keyframes p5-pop-in {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.p5-toast-pop {
+  animation: p5-pop-in 200ms ease-out;
+}

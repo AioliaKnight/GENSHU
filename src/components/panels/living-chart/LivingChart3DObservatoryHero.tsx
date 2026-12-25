@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { ArrowRight, Compass, Orbit, Sparkles } from "lucide-react";
 import { BEHAVIOR_AXES, type AxisVector } from "@/lib/engines/computationalMetaphysicsEngine";
 import type { UnifiedLabTab } from "@/components/panels/LivingChartWorkspaceNav";
@@ -486,6 +487,13 @@ export function LivingChart3DObservatoryHero({
                 <span>認識活盤介紹</span>
               </button>
             )}
+            <Link
+              href="/living-app"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--accent-brand)]/45 bg-[var(--accent-brand-bg)] hover:border-[var(--accent-brand)] px-3.5 py-2 text-xs font-medium text-[var(--accent-brand)] transition-colors"
+            >
+              <span>開啟獨立 RPG App（玄樞物語）</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
           </div>
         </div>
 
