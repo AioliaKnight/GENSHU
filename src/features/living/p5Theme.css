@@ -175,3 +175,146 @@
 .p5-toast-pop {
   animation: p5-pop-in 200ms ease-out;
 }
+
+/* ==================== P5 BATTLE STAGE & COMBAT VISUAL FX ==================== */
+
+.p5-battle-stage {
+  background-color: rgb(14 15 22);
+  background-image:
+    linear-gradient(135deg, rgb(217 43 43 / 0.16) 0%, transparent 45%, rgb(242 201 76 / 0.08) 100%),
+    radial-gradient(rgb(246 243 235 / 0.1) 1.2px, transparent 1.2px);
+  background-size: 100% 100%, 16px 16px;
+  border: 2.5px solid var(--p5-bone);
+  box-shadow: 6px 6px 0 var(--p5-crimson);
+}
+
+.p5-boss-aura-ji {
+  box-shadow: 0 0 0 2px var(--p5-crimson), 0 0 28px rgb(217 43 43 / 0.45);
+}
+
+.p5-boss-aura-std {
+  box-shadow: 0 0 0 2px var(--p5-gold), 0 0 22px rgb(242 201 76 / 0.28);
+}
+
+@keyframes p5-hit-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px) rotate(-1.5deg); }
+  40% { transform: translateX(8px) rotate(1.5deg); }
+  65% { transform: translateX(-5px); }
+  85% { transform: translateX(4px); }
+}
+
+.p5-shake-hit {
+  animation: p5-hit-shake 340ms ease-out;
+}
+
+@keyframes p5-slash-sweep {
+  0% { opacity: 0; transform: translate(-25%, 25%) rotate(-24deg) scaleX(0.2); }
+  35% { opacity: 1; transform: translate(0, 0) rotate(-24deg) scaleX(1.08); }
+  100% { opacity: 0; transform: translate(18%, -18%) rotate(-24deg) scaleX(1.2); }
+}
+
+.p5-slash-fx {
+  position: absolute;
+  inset: 42% -10% auto -10%;
+  height: 12px;
+  background: linear-gradient(90deg, transparent, var(--p5-gold), var(--p5-crimson), var(--p5-bone), transparent);
+  pointer-events: none;
+  animation: p5-slash-sweep 420ms ease-out forwards;
+}
+
+@keyframes p5-cutin-slide {
+  0% { opacity: 0; transform: translateX(-28px) skewX(-6deg); }
+  100% { opacity: 1; transform: translateX(0) skewX(-6deg); }
+}
+
+.p5-cutin-banner {
+  background-color: var(--p5-ink);
+  border-top: 3px solid var(--p5-crimson);
+  border-bottom: 3px solid var(--p5-gold);
+  box-shadow: 5px 5px 0 var(--p5-crimson);
+  transform: skewX(-6deg);
+  animation: p5-cutin-slide 220ms ease-out;
+}
+
+.p5-cutin-inner {
+  transform: skewX(6deg);
+}
+
+.p5-weak-stamp {
+  display: inline-block;
+  background-color: var(--p5-crimson);
+  color: var(--p5-bone);
+  border: 2.5px solid var(--p5-gold);
+  box-shadow: 5px 5px 0 var(--p5-ink);
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  transform: rotate(-3deg);
+  animation: p5-pop-in 180ms ease-out;
+}
+
+.p5-heal-stamp {
+  display: inline-block;
+  background-color: rgb(20 68 58);
+  color: var(--p5-bone);
+  border: 2px solid var(--p5-jade);
+  box-shadow: 4px 4px 0 var(--p5-ink);
+  font-weight: 900;
+  animation: p5-pop-in 180ms ease-out;
+}
+
+.p5-warn-stamp {
+  display: inline-block;
+  background-color: rgb(118 20 20);
+  color: var(--p5-gold);
+  border: 2px solid var(--p5-crimson);
+  box-shadow: 4px 4px 0 var(--p5-ink);
+  font-weight: 900;
+  animation: p5-pop-in 180ms ease-out;
+}
+
+.p5-allout-btn {
+  background: linear-gradient(100deg, var(--p5-crimson) 0%, rgb(172 22 22) 65%, var(--p5-gold) 100%);
+  color: var(--p5-bone);
+  border: 3px solid var(--p5-bone);
+  box-shadow: 6px 6px 0 var(--p5-gold);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  transition: transform 120ms ease;
+}
+
+.p5-allout-btn:hover {
+  transform: translate(-2px, -2px);
+}
+
+.p5-cmd-skew {
+  background-color: var(--p5-surface-2);
+  color: var(--p5-bone);
+  border: 2px solid var(--p5-bone);
+  box-shadow: 4px 4px 0 rgb(48 52 66);
+  font-weight: 900;
+  clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+  transition: transform 110ms ease, background-color 110ms ease;
+}
+
+.p5-cmd-skew:hover,
+.p5-cmd-skew-on {
+  background-color: var(--p5-crimson);
+  color: var(--p5-bone);
+  border: 2px solid var(--p5-gold);
+  box-shadow: 5px 5px 0 var(--p5-gold);
+  font-weight: 900;
+  clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+}
+
+.p5-seal-glow {
+  background: linear-gradient(145deg, rgb(32 28 20), rgb(18 16 14));
+  border: 2.5px solid var(--p5-gold);
+  box-shadow: 0 0 28px rgb(242 201 76 / 0.25), 6px 6px 0 var(--p5-crimson);
+}
+
+.p5-el-wood { background-color: rgb(28 118 76); color: rgb(246 243 235); }
+.p5-el-fire { background-color: rgb(206 54 42); color: rgb(246 243 235); }
+.p5-el-earth { background-color: rgb(168 122 38); color: rgb(11 12 16); }
+.p5-el-metal { background-color: rgb(198 205 218); color: rgb(11 12 16); }
+.p5-el-water { background-color: rgb(38 104 176); color: rgb(246 243 235); }

@@ -51,12 +51,15 @@ import {
   deriveProtagonistClass,
   type PrologueReplyOption,
 } from "./rpgGameplayEngine";
+import { DualGateCampaignMap, P5BattleArena } from "./P5BattleArena";
+import type { ResolvedChapterEncounter } from "./fiveElementBattleEngine";
 
 type RpgTab = "river" | "palaces" | "lamp" | "tactics" | "bonds";
 type PrologueAct = 1 | 2 | 3 | 4;
 
 const EMA_STORAGE_KEY = "genshu_daily_ema_entries_v1";
 const PROLOGUE_DONE_KEY = "genshu_chronicles_prologue_done_v1";
+const SEALS_STORAGE_KEY = "genshu_chronicles_seals_v1";
 
 const DEFAULT_BIRTH: BirthInput = {
   date: "1991-07-15",
@@ -146,6 +149,11 @@ export function LivingAppShell() {
   const [selectedCmd, setSelectedCmd] = useState<"steady" | "push" | "scout">("steady");
   const [toastMsg, setToastMsg] = useState<string | null>(null);
   const [copiedJson, setCopiedJson] = useState(false);
+  const [clearedSeals, setClearedSeals] = useState<string[]>([]);
+  const [activeBattle, setActiveBattle] = useState<{
+    encounter: ResolvedChapterEncounter;
+    answeredRatio: number;
+  } | null>(null);
 
   const triggerToast = (msg: string) => {
     setToastMsg(msg);
@@ -181,6 +189,11 @@ export function LivingAppShell() {
       if (rawEma) {
         const parsedEma = JSON.parse(rawEma);
         if (Array.isArray(parsedEma)) setEmaEntries(parsedEma);
+      }
+      const rawSeals = window.localStorage.getItem(SEALS_STORAGE_KEY);
+      if (rawSeals) {
+        const parsedSeals = JSON.parse(rawSeals);
+        if (Array.isArray(parsedSeals)) setClearedSeals(parsedSeals);
       }
       const done = window.localStorage.getItem(PROLOGUE_DONE_KEY) === "1";
       setInPrologue(!done);
@@ -475,6 +488,20 @@ export function LivingAppShell() {
     triggerToast("今日星燈點亮！定力 ▲▲ +2 · 記分本已同步");
   };
 
+  const handleBattleVictory = (enc: ResolvedChapterEncounter) => {
+    setClearedSeals((prev) => {
+      if (prev.includes(enc.roomId)) return prev;
+      const next = [...prev, enc.roomId];
+      try {
+        window.localStorage.setItem(SEALS_STORAGE_KEY, JSON.stringify(next));
+      } catch {
+        /* ignore */
+      }
+      return next;
+    });
+    triggerToast(`${enc.sealName}點亮！${enc.rewardStatA} +4 / ${enc.rewardStatB} +3`);
+  };
+
   const handleCopyRpgJson = async () => {
     const payload = {
       schemaVersion: "1.0.0",
@@ -483,6 +510,7 @@ export function LivingAppShell() {
       classProfile,
       socialStats,
       confidants,
+      clearedChapterSeals: clearedSeals,
       psychAnsweredTotal: psychEval.irt.answeredTotal,
       todayTransit: {
         dateKey: today.dateKey,
@@ -1146,9 +1174,36 @@ export function LivingAppShell() {
             </div>
           )}
 
-          {/* TAB 2: 十二聖殿 */}
-          {activeTab === "palaces" && (
-            <div className="space-y-4">
+          {/* TAB 2: 十二聖殿・東西雙星門主線與五行心魔對質戰 */}
+          {activeTab === "palaces" && activeBattle && (
+            <P5BattleArena
+              encounter={activeBattle.encounter}
+              analysis={analysis}
+              classProfile={classProfile}
+              socialStats={socialStats}
+              confidants={confidants}
+              answeredRatio={activeBattle.answeredRatio}
+              onExit={() => setActiveBattle(null)}
+              onVictory={handleBattleVictory}
+            />
+          )}
+
+          {activeTab === "palaces" && !activeBattle && (
+            <div className="space-y-5">
+              <DualGateCampaignMap
+                analysis={analysis}
+                psychAnswers={psychAnswers}
+                monthlyRoomId={mapInfo.monthlyRoomId}
+                dailyRoomId={mapInfo.dailyRoomId}
+                clearedSeals={clearedSeals}
+                onOpenDialogue={(roomId) => {
+                  setActiveRoomId(roomId);
+                  setLastReaction(null);
+                }}
+                onStartBattle={(encounter, answeredRatio) => {
+                  setActiveBattle({ encounter, answeredRatio });
+                }}
+              />
               <div className="flex flex-wrap items-end justify-between gap-2">
                 <div>
                   <span className="p5-ribbon text-xs">TWELVE PALACES · 聖殿潛入</span>
