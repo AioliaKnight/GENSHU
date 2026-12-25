@@ -380,3 +380,118 @@ export function auditQiongtongAndDitiansui(params: {
     verdict,
   };
 }
+
+/** 《五行精紀》《蘭臺妙選》原典條目 */
+export interface BaziClassicalCanonPassage {
+  ruleId: string;
+  title: string;
+  citation: string;
+  classicalQuote: string;
+  plainInterpretation: string;
+}
+
+/** 宋・廖中《五行精紀》論五行性情與自生自旺 */
+export const WUXING_JINGJI_CORE_DB: readonly BaziClassicalCanonPassage[] = [
+  {
+    ruleId: "WXJJ-01",
+    title: "五行往來不窮",
+    citation: "《五行精紀・卷七・論五行一》",
+    classicalQuote: "五行者往來乎天地之間，而不窮者也，是故謂之行。北方陰極而生寒，寒生水。南方陽極而生熱，熱生火。東方陽散而生風，風生木。西方陰止以收而生燥，燥生金。中央陰陽交而生溫，溫生土。其相生也，所以相繼；其相剋也，所以相治。",
+    plainInterpretation: "五行是循環流動的氣。相生讓事情接得上，相剋讓過旺的一方受到節制。讀八字先看這股氣往哪裡走。",
+  },
+  {
+    ruleId: "WXJJ-02",
+    title: "金成器欲火，金未成亦欲火",
+    citation: "《五行精紀・卷七・論金》",
+    classicalQuote: "金不煉不成器，聚金無火，難成脫樸之名。金重火輕，執事繁難。金成則火來，故金未成欲得見火，金已成器，不欲見火也。",
+    plainInterpretation: "金要成器需要火來煉；已經成器之後，火再過旺反而傷器。判斷金日主或金用神時，先問此刻是未成還是已成。",
+  },
+  {
+    ruleId: "WXJJ-03",
+    title: "木要有根，水多則漂",
+    citation: "《五行精紀・卷七・論木》",
+    classicalQuote: "水小潤苗，大則漂流。木有金，則有惟高惟斂之德，仍愛土重，能蟠根萬仞。土少則有根危枝茂之患。",
+    plainInterpretation: "木需要適量的水滋潤，水太多反而漂。土能讓根扎穩，金能讓木收斂成材。枝葉很盛而根淺時，先補根基。",
+  },
+  {
+    ruleId: "WXJJ-04",
+    title: "水潤下，過則溢",
+    citation: "《五行精紀・卷七・論水》",
+    classicalQuote: "四時皆忌火多，火多則受竭；忌見衝刑，衝刑則橫流；忌見土重，土重則不流。水不絕源，亦伏金而流遠；水不可太過，過則反傷。",
+    plainInterpretation: "水要有源、能流動。火太旺會把水耗乾，土太重會堵住，沖刑則容易橫流。水日主或水用神，重點在流通與節制。",
+  },
+  {
+    ruleId: "WXJJ-05",
+    title: "火欲明不欲炎",
+    citation: "《五行精紀・卷七・論火》",
+    classicalQuote: "春火欲明，不欲炎，炎則不實。秋火欲藏，不欲明，明則燥也。冬火欲生，不欲殺，殺則暗也。火無不明之理，明無不滅之象。火不長炎，惟託木以焰。",
+    plainInterpretation: "火要亮，但不宜燒過頭。春夏求明亮有度，秋冬求有木相續。火多而無木，熱度來得快也退得快。",
+  },
+  {
+    ruleId: "WXJJ-06",
+    title: "土為四行之主",
+    citation: "《五行精紀・卷七・論土》",
+    classicalQuote: "五行之主，散在四維，故金木水火，依而成像，是四時皆有用。土聚則滯。土太過無水則不和柔，無木則不疏通。",
+    plainInterpretation: "土能承載其他四行，但堆太厚會滯。土要有水潤、有木疏，事情才推得動。",
+  },
+  {
+    ruleId: "WXJJ-07",
+    title: "五行之性各有所止",
+    citation: "《五行精紀・卷七・五行之性》",
+    classicalQuote: "火為太陽，性炎上；木為少陽，性騰上，而有所止；水為太陰，性潤下；金為少陰，性沉下，而有所止；土無常性，視四時所乘，欲使相濟得所，勿令太過不及。",
+    plainInterpretation: "火向上、水向下、木要有節、金要能沉、土隨季節變化。調候與扶抑，都是在讓這些性情互相補足。",
+  },
+  {
+    ruleId: "WXJJ-08",
+    title: "自生自旺不可一例論",
+    citation: "《五行精紀・卷七・論五行》",
+    classicalQuote: "甲申水、丙寅火、己亥木、辛巳金、戊申土，皆五行自長生，故四時不能與之興衰。丙子水、戊午火、辛卯木、癸酉金、庚子土，此五行自旺者也，不待四時而能自致其旺。",
+    plainInterpretation: "有些干支本身已帶長生或帝旺，不完全受月令擺布。讀盤時要把自坐的氣與季節的氣分開看。",
+  },
+];
+
+/** 舊題西窗老人《蘭臺妙選》論格局與納音取象 */
+export const LANTAI_MIAOXUAN_CORE_DB: readonly BaziClassicalCanonPassage[] = [
+  {
+    ruleId: "LTMX-01",
+    title: "根基與格局並看",
+    citation: "《蘭臺妙選・上篇》",
+    classicalQuote: "人稟三命。數週六旬。雖仗根基之穩，未饒格局之真。有祿馬之往來，反居貧賤；坐凶煞之交互，卻主光榮。蓋緣格局高而凶煞伏藏，根基弱而貴神向用。",
+    plainInterpretation: "先看月令根基是否得時，再看格局是否清。有祿馬卻失地，未必能用；有壓力但被制伏、又有貴神向用，反而能成事。",
+  },
+  {
+    ruleId: "LTMX-02",
+    title: "三命即天元地元人元",
+    citation: "《蘭臺妙選・上篇》",
+    classicalQuote: "天元、地元、人元謂之三命。自甲子起至癸亥，每甲管十支辰，共六十日也。",
+    plainInterpretation: "三命指天干、地支與支中所藏。六十甲子循環一週，讀盤要把干、支、藏干三層一起看。",
+  },
+  {
+    ruleId: "LTMX-03",
+    title: "根基穩固取四時得氣",
+    citation: "《蘭臺妙選・上篇》",
+    classicalQuote: "如春木、夏火、秋金、冬水、土於四季，各得其時生旺，此謂根基穩固也。",
+    plainInterpretation: "日主或用神生在當令季節，根基比較穩。失令時就要另找生扶或調候。",
+  },
+  {
+    ruleId: "LTMX-04",
+    title: "格局取生月用神",
+    citation: "《蘭臺妙選・上篇》",
+    classicalQuote: "格者，取用於生月何神為用，以定其格局者；支辰見申子辰、亥卯未、巳酉丑者，謂之局者是也。",
+    plainInterpretation: "格局從月令取用，三合局則看地支是否會齊。先定用神，再看局是否成形。",
+  },
+  {
+    ruleId: "LTMX-05",
+    title: "子歸母腹為有根",
+    citation: "《蘭臺妙選・上篇》",
+    classicalQuote: "榮慶雙親，必要子歸母腹。五行生我者為父母是也。所謂母腹者，胎宮、長生宮皆是。",
+    plainInterpretation: "印星與長生、胎養之位，象徵有所從來。命局能回到生我之氣，比較容易得到長輩或制度的承接。",
+  },
+  {
+    ruleId: "LTMX-06",
+    title: "中篇先究淵源再論進退",
+    citation: "《蘭臺妙選・中篇》",
+    classicalQuote: "命中貴賤，格分細微，詳究淵源之旨，洞知造化之規。窮四柱之興衰，深明得失；括五行之進退，便曉盈虧。純粹全而高明，駁雜深而微賤。",
+    plainInterpretation: "四柱要看興衰進退，五行要看是否純粹。氣清而有情，發揮比較完整；駁雜相戰，則要先處理互相牽制的地方。",
+  },
+];

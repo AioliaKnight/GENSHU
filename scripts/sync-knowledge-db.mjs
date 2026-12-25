@@ -533,8 +533,8 @@ async function auditLocalDatabases() {
   const hjcTxt = fs.readFileSync(path.join(DATA_DIR, "ichingHuangjinceYilinDB.ts"), "utf8");
   const hjcCount = (hjcTxt.match(/ruleId:\s*"HJC-\d+"/g) || []).length;
   const yilinCount = (hjcTxt.match(/ruleId:\s*"YILIN-\d+"/g) || []).length;
-  if (hjcCount !== 6 || yilinCount !== 16) {
-    throw new Error(`Expected 6 Huangjince domains + 16 Yilin images, found ${hjcCount}/${yilinCount}`);
+  if (hjcCount !== 6 || yilinCount !== 64) {
+    throw new Error(`Expected 6 Huangjince domains + 64 Yilin transitions, found ${hjcCount}/${yilinCount}`);
   }
 
   const xjTxt = fs.readFileSync(path.join(DATA_DIR, "fengShuiXiejiSanyaoDB.ts"), "utf8");

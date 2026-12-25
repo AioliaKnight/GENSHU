@@ -490,3 +490,63 @@ export const YANBO_DIAOSOU_CORE_DB: readonly QimenClassicalPassage[] = [
   },
 ];
 
+/** 《遁甲演義》補充條目。既有 QMDY 十條與煙波八條長度不變。 */
+export const QIMEN_YANYI_DEEP_DB: readonly QimenClassicalPassage[] = [
+  {
+    ruleId: "QMDD-01",
+    title: "超神接氣為遁甲關鍵",
+    citation: "《遁甲演義・卷一・超神接氣置閏訣》",
+    classicalQuote: "接氣超神為準的。超者，超過也。神者，日辰也。接者，承接也。氣者，諸節也。節未至而日辰符頭先到，則以符頭為主，而超用未來節氣，此之謂超。",
+    plainInterpretation: "節氣與符頭不一定同時到。符頭先到叫超神，節氣先到叫接氣。排局前先確認用的是哪一種交接。",
+  },
+  {
+    ruleId: "QMDD-02",
+    title: "置閏定在芒種大雪",
+    citation: "《遁甲演義・卷一・超神接氣置閏訣》",
+    classicalQuote: "要知置閏在何時？端在芒種與大雪。超神接氣若能明，便是天邊雲外客。",
+    plainInterpretation: "超神累積過久就要置閏，傳統把關口放在芒種與大雪之後。這是為了讓局數重新對回節氣。",
+  },
+  {
+    ruleId: "QMDD-03",
+    title: "五不遇時",
+    citation: "《遁甲演義・卷一・煙波釣叟賦》",
+    classicalQuote: "五不遇時龍不精，號為日月損光明。時干來克日干上，甲日須知時忌庚。",
+    plainInterpretation: "時干克日干，稱為五不遇時。這一時辰的主導力下降，重大決策宜改時或降低預期。",
+  },
+  {
+    ruleId: "QMDD-04",
+    title: "三奇入墓",
+    citation: "《遁甲演義・卷一・煙波釣叟賦》",
+    classicalQuote: "三奇入墓好細推。甲日那堪相見未，丙奇屬火火墓戌，此時諸事不宜為。更兼六乙來臨二，月奇臨六亦同論。",
+    plainInterpretation: "乙丙丁落入墓庫之宮，才華與機會暫時不易展開。先換宮或等出墓，再推動公開事務。",
+  },
+  {
+    ruleId: "QMDD-05",
+    title: "庚丙相加為格勃",
+    citation: "《遁甲演義・卷一・煙波釣叟賦》",
+    classicalQuote: "庚為太白，丙為熒惑。庚丙相加誰會得。六庚加丙白入熒，六丙加庚熒入白。",
+    plainInterpretation: "庚與丙相遇，事情容易出現對峙或突然轉向。先分清是對方逼近，還是自己躁進。",
+  },
+  {
+    ruleId: "QMDD-06",
+    title: "龍逃走與虎猖狂",
+    citation: "《遁甲演義・卷一・煙波釣叟賦》",
+    classicalQuote: "六乙加辛龍逃走，六辛加乙虎猖狂。請觀四者是凶神，百事逢之莫措手。",
+    plainInterpretation: "乙辛交加時，合作與執行都容易脫節。此時宜停看人員與合約，避免同時推進多線。",
+  },
+  {
+    ruleId: "QMDD-07",
+    title: "急則從神緩從門",
+    citation: "《遁甲演義・卷一・煙波釣叟賦》",
+    classicalQuote: "急則從神緩從門，三五反復天道亨。",
+    plainInterpretation: "事情急迫先看值符值使與八神所在；事情可緩，則優先選吉門方位。先問時間夠不夠。",
+  },
+  {
+    ruleId: "QMDD-08",
+    title: "年家奇門三元起例",
+    citation: "《遁甲演義・卷一・年家奇門》",
+    classicalQuote: "上元一宮起甲子，中元四宮起甲子，下元七宮起甲子。俱逆飛六儀，順布三奇。",
+    plainInterpretation: "年家奇門先分上中下元，再定甲子所在宮。年盤用來觀察較長週期，仍要回到當下時盤核對。",
+  },
+];
+

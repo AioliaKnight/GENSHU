@@ -188,3 +188,136 @@ export function analyzeHexagramStructure(binary: string): HexagramDeepStructure 
       : null,
   };
 }
+
+/** 《火珠林》《卜法詳考》《易隱》原典條目 */
+export interface IchingDivinationPassage {
+  ruleId: string;
+  title: string;
+  citation: string;
+  classicalQuote: string;
+  plainInterpretation: string;
+}
+
+/** 舊題麻衣道者《火珠林》六親、世應與伏藏 */
+export const HUOZHULIN_CORE_DB: readonly IchingDivinationPassage[] = [
+  {
+    ruleId: "HZL-01",
+    title: "四營成易，六爻為義",
+    citation: "《火珠林・易中明義》",
+    classicalQuote: "四營成易，八卦為體；三才變化，六爻為義。",
+    plainInterpretation: "先定八卦為骨架，再看六爻如何變。讀卦先有體，再看動爻帶來的變化。",
+  },
+  {
+    ruleId: "HZL-02",
+    title: "六親以本宮為主",
+    citation: "《火珠林・六親根源》",
+    classicalQuote: "卦定根源，六親為主；又究旁通，五行而取。",
+    plainInterpretation: "先認本宮，再安父母、兄弟、妻財、子孫、官鬼。用神從所問之事對應的那一親取出。",
+  },
+  {
+    ruleId: "HZL-03",
+    title: "財官要有輔助",
+    citation: "《火珠林・財官輔助》",
+    classicalQuote: "財官異路，可辨五鄉；用有輔助，類可忖量。用官鬼以父母輔之，用妻財以子孫輔之；值旺相為有氣，休囚為無氣。",
+    plainInterpretation: "問官要看父母文書能否相輔，問財要看子孫能否生財。旺相才有力，休囚則力薄。",
+  },
+  {
+    ruleId: "HZL-04",
+    title: "獨發易取，亂動先看世應",
+    citation: "《火珠林・獨發亂動》",
+    classicalQuote: "獨發易取，亂動難尋；先看世應，後審淺深。",
+    plainInterpretation: "只有一爻動，線索清楚；多爻齊動時，先看世爻與應爻，再判斷事情深淺。",
+  },
+  {
+    ruleId: "HZL-05",
+    title: "世為己，應為彼",
+    citation: "《火珠林・世應相克》",
+    classicalQuote: "世爻乃我家情由，應爻為彼之事理。",
+    plainInterpretation: "世爻代表自己這一側，應爻代表對方或事情的另一端。先分清主客，再看生剋。",
+  },
+  {
+    ruleId: "HZL-06",
+    title: "出現為久，伏藏只利暫時",
+    citation: "《火珠林・出現伏藏》",
+    classicalQuote: "出現旺相，為久為遠；伏藏有氣，只利暫時。",
+    plainInterpretation: "用神出現又旺，事情比較能持久；用神伏藏即使有氣，也多半只利眼前一段。",
+  },
+];
+
+/** 清・胡煦《卜法詳考》論兆象動靜與六爻安靜 */
+export const BUFA_XIANGKAO_CORE_DB: readonly IchingDivinationPassage[] = [
+  {
+    ruleId: "BFXK-01",
+    title: "聖人用蓍龜以決疑",
+    citation: "《卜法詳考・原序》",
+    classicalQuote: "聖人之用蓍龜，用其靈也。靈非蓍龜所能有也，是五行之端倪、陰陽之呈露、太極之大用也。",
+    plainInterpretation: "占卜被看成借物見幾的方法。重點在把當下的陰陽消長看清楚，用來協助決疑。",
+  },
+  {
+    ruleId: "BFXK-02",
+    title: "靜者六爻不動",
+    citation: "《卜法詳考・卷二・龜經釋義》",
+    classicalQuote: "靜者，六爻不動也。靜不宜求動，宜求靜，只守舊。",
+    plainInterpretation: "六爻都不動時，事情偏向維持現狀。此時適合守成、整理，不宜強求立刻翻盤。",
+  },
+  {
+    ruleId: "BFXK-03",
+    title: "旺相洪潤，休囚蒙昧",
+    citation: "《卜法詳考・卷二・龜經釋義》",
+    classicalQuote: "旺相者，洪潤明靜也。洪，謀事有氣；明，作事皆利。休囚者，蒙昧也。休囚凡事不利。",
+    plainInterpretation: "氣足而清楚，事情比較推得動；氣衰而模糊，就先停看、補資訊。",
+  },
+  {
+    ruleId: "BFXK-04",
+    title: "首為事始，身為事幹，足為事終",
+    citation: "《卜法詳考・卷二・總論》",
+    classicalQuote: "大約身者事之幹也，貴平直而剛健。首者事之始也，首平直高昂回就有情者吉也。足者事之終也。",
+    plainInterpretation: "一件事可分成開始、主體與收尾。開始要清楚，中段要站得住，結尾要看能不能收乾淨。",
+  },
+];
+
+/** 清・曹九錫輯、曹璿演《易隱》論讀易、取辭與家宅身命 */
+export const YIYIN_CORE_DB: readonly IchingDivinationPassage[] = [
+  {
+    ruleId: "YIYIN-01",
+    title: "習卜先讀易",
+    citation: "《易隱・卷首・習卜先讀易說》",
+    classicalQuote: "遊南子曰：後之占者，但得易辭，既合所占之事，即不可拘泥京管，而弁視四大聖人之至訓也。故習卜之功先須讀易。",
+    plainInterpretation: "卦辭爻辭若已切合所問，就先依經文理解。納甲技法是輔助，不宜蓋過《周易》本文。",
+  },
+  {
+    ruleId: "YIYIN-02",
+    title: "動靜取辭法",
+    citation: "《易隱・卷首・取易辭斷法》",
+    classicalQuote: "六爻安靜者，以本卦彖辭斷之。一爻動，以動爻之辭斷。兩爻動，取陰爻為斷。三爻動，以中爻之辭斷。六爻動，乾坤二卦以用九用六之辭斷，餘卦則以變卦彖辭斷也。",
+    plainInterpretation: "先看有幾爻發動，再決定讀本卦、動爻還是變卦。這是取辭的次序，避免一次引用過多。",
+  },
+  {
+    ruleId: "YIYIN-03",
+    title: "以錢代蓍仍須致敬",
+    citation: "《易隱・卷首・以錢代蓍說》",
+    classicalQuote: "以錢三文，熏於爐上，致敬而祝。一背為單，二背為拆，三背為重，純字為交。自下而上，三擲成內卦，再擲合成一卦。",
+    plainInterpretation: "金錢卦是後世簡便法。重點在問題清楚、步驟由下而上，一次只問一件事。",
+  },
+  {
+    ruleId: "YIYIN-04",
+    title: "身命先看世身命爻",
+    citation: "《易隱・卷一・身命占》",
+    classicalQuote: "凡占身命，有三重焉：世爻、身爻與本命爻是也。先看命爻。命爻與世身二爻相生相合，主衣祿安享。",
+    plainInterpretation: "問自身狀況時，世爻、身爻與本命爻要一起看。三者相生相合，生活節奏通常比較穩。",
+  },
+  {
+    ruleId: "YIYIN-05",
+    title: "家宅先分內外",
+    citation: "《易隱・卷三・家宅占》",
+    classicalQuote: "凡占家宅分二種焉。有安居來卜者，先看內外卦象，內為宅，外為人。旺相者，人宅興隆。內外生合比和者吉，相刑沖剋害者凶。",
+    plainInterpretation: "問住家時，內卦看宅、外卦看人。人宅相生相合，居住比較安；刑沖太重，先處理空間與人事摩擦。",
+  },
+  {
+    ruleId: "YIYIN-06",
+    title: "六親生剋定元忌",
+    citation: "《易隱・卷首・六親生克》",
+    classicalQuote: "子孫生妻財，妻財生官鬼，官鬼生父母，父母生兄弟，兄弟生子孫。生我者為元辰，克我者為忌神。",
+    plainInterpretation: "先找出用神，再生它的叫元神，剋它的叫忌神。斷卦時沿著這條生剋鏈看誰在幫忙、誰在消耗。",
+  },
+];
