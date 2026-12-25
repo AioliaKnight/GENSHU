@@ -1070,6 +1070,21 @@ export async function run(ctx) {
     const { OVERVIEW_CHAPTER1_OPENINGS, OVERVIEW_CHAPTER2_OPENINGS } = await import("@/lib/data/overviewAndDossierNarrativeDB");
     assert.ok(OVERVIEW_CHAPTER1_OPENINGS.length >= 16, "Chapter 1 openings must expand to at least 16 variants");
     assert.ok(OVERVIEW_CHAPTER2_OPENINGS.length >= 16, "Chapter 2 openings must expand to at least 16 variants");
+
+    const { spawnSync } = await import("node:child_process");
+    const diversity = spawnSync(process.execPath, ["scripts/benchmark-copy-diversity.mjs"], {
+      cwd: process.cwd(),
+      encoding: "utf8",
+    });
+    assert.equal(diversity.status, 0, `Copy-diversity benchmark must pass raised thresholds:\n${diversity.stdout}\n${diversity.stderr}`);
+    const jsonMatch = String(diversity.stdout || "").match(/\{[\s\S]*"deterministicRerun"[\s\S]*\}/);
+    assert.ok(jsonMatch, "Copy-diversity benchmark must print a JSON report");
+    const diversityReport = JSON.parse(jsonMatch[0]);
+    assert.ok(diversityReport.uniqueSentenceRatio >= 0.7, `uniqueSentenceRatio ${diversityReport.uniqueSentenceRatio} must be >= 0.70`);
+    assert.ok(diversityReport.openingConcentration < 0.08, `openingConcentration ${diversityReport.openingConcentration} must be < 0.08`);
+    assert.ok(diversityReport.maxSentenceRepeat < 20, `maxSentenceRepeat ${diversityReport.maxSentenceRepeat} must be < 20`);
+    assert.equal(diversityReport.bannedHits, 0, "bannedHits must stay 0");
+    assert.equal(diversityReport.deterministicRerun, true, "deterministicRerun must stay true");
   });
 
   await test("04.8 Portrait, Standing Scene & Tarot Card Frames Must Not Crop Artwork", async () => {

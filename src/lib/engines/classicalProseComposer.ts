@@ -9,8 +9,125 @@ import {
   type DaLiuRenClassicalPassage,
 } from "../data/daliurenCanonDB";
 import { SANMING_CORE_PASSAGES_DB, type SanmingCorePassage } from "../data/sanmingRishi120DB";
-import { pickByFingerprint } from "../utils/mathCore";
+import { fnv1a32, pickByFingerprint } from "../utils/mathCore";
 import { joinZhClause, sanitizeJoinPunctuation, stripTrailingStop } from "../utils/dedupeNarrative";
+
+/** 事實槽可為單一字串；句式槽為候選池。挑選一律走 fnv1a32，禁止 Math.random。 */
+export type DeterministicGrammar = Record<string, string | readonly string[]>;
+
+const GRAMMAR_MAX_DEPTH = 12;
+
+function grammarPool(value: string | readonly string[] | undefined): readonly string[] {
+  if (value == null) return [];
+  return typeof value === "string" ? [value] : value;
+}
+
+/**
+ * 零依賴確定性槽語法展開器（Tracery／Rant 風格）。
+ * - `{fact}`：盤面事實槽，直接代入，不挑選。
+ * - `#slot#`：句式槽，以 `fnv1a32(seedKey|slot|n|depth)` 挑選後遞迴展開。
+ */
+export function expandDeterministicGrammar(
+  template: string,
+  grammar: DeterministicGrammar,
+  seedKey: string,
+): string {
+  const counters = new Map<string, number>();
+
+  const expand = (text: string, depth: number): string => {
+    if (depth > GRAMMAR_MAX_DEPTH) return text;
+    const withFacts = text.replace(/\{([A-Za-z][A-Za-z0-9_]*)\}/g, (raw, key: string) => {
+      const pool = grammarPool(grammar[key]);
+      return pool.length ? String(pool[0]) : raw;
+    });
+    return withFacts.replace(/#([A-Za-z][A-Za-z0-9_]*)#/g, (raw, key: string) => {
+      const pool = grammarPool(grammar[key]);
+      if (!pool.length) return raw;
+      const occurrence = counters.get(key) ?? 0;
+      counters.set(key, occurrence + 1);
+      const idx = fnv1a32(`${seedKey}|${key}|${occurrence}|${depth}`) % pool.length;
+      return expand(String(pool[idx]), depth + 1);
+    });
+  };
+
+  return sanitizeJoinPunctuation(expand(template, 0));
+}
+
+/** 把同一段日主套話依章節／領域槽改寫，避免同一張盤跨段重複原句。 */
+export function composeDayMasterSectionLead(params: {
+  fingerprint: string;
+  section: string;
+  stemLabel: string;
+  lead: string;
+}): string {
+  const lead = stripTrailingStop(params.lead);
+  return expandDeterministicGrammar("#frame#", {
+    lead,
+    stem: params.stemLabel,
+    section: params.section,
+    frame: [
+      `{lead}。`,
+      `{section}這一層先看{stem}：{lead}。`,
+      `落到{section}，{stem}比較容易出現的現場是：{lead}。`,
+      `{stem}在{section}的提醒可以收成一句：{lead}。`,
+      `若只核對{section}，{lead}。`,
+      `{section}不必重講性格全貌，先記住{stem}這條：{lead}。`,
+      `把{stem}放回{section}來看，{lead}。`,
+      `{section}的執行重點跟著{stem}走：{lead}。`,
+    ],
+  }, `${params.fingerprint}|dm-${params.section}`);
+}
+
+/** 把跨盤重複的編輯句嵌進盤面事實，讓同一日主／格局不再共用同一句。 */
+export function composeChartFactSentence(params: {
+  fingerprint: string;
+  salt: string;
+  fact: string;
+  core: string;
+}): string {
+  return composeFramedClauses({
+    fingerprint: params.fingerprint,
+    salt: params.salt,
+    fact: params.fact,
+    text: params.core,
+  });
+}
+
+/** 逐句嵌入事實槽，避免一段套話在句號切開後仍留下完全相同的後半句。 */
+export function composeFramedClauses(params: {
+  fingerprint: string;
+  salt: string;
+  fact: string;
+  text: string;
+}): string {
+  const clauses = String(params.text || "")
+    .split(/[。！？]/)
+    .map((part) => stripTrailingStop(part.trim()))
+    .filter((part) => part.length > 0);
+  if (!clauses.length) return "";
+  return clauses
+    .map((clause, index) =>
+      expandDeterministicGrammar(
+        "#frame#",
+        {
+          fact: params.fact,
+          clause,
+          frame: [
+            "{clause}。",
+            "{fact}：{clause}。",
+            "對照{fact}，{clause}。",
+            "就{fact}來看，{clause}。",
+            "{clause}，對照{fact}會更具體。",
+            "把{fact}放回現場：{clause}。",
+            "{fact}的可核對重點是：{clause}。",
+            "先記住{fact}，再看這句：{clause}。",
+          ],
+        },
+        `${params.fingerprint}|${params.salt}|${index}`,
+      ),
+    )
+    .join("");
+}
 
 export interface PatternStateLike {
   kind: "正格" | "假從" | "真從" | "專旺";
@@ -182,16 +299,87 @@ export function composeDaLiuRenProse(oracle: DaLiuRenProseInput): DaLiuRenProseB
   const fingerprint = chartFingerprint(oracle);
   const [t1, t2, t3] = oracle.transmissions;
   const methodName = oracle.method.name;
-  const meaning = stripTrailingStop(oracle.method.modernMeaning);
+  const dayLabel = `${oracle.dayStem || ""}${oracle.dayBranch || ""}` || "本日";
+  const hourLabel = oracle.hourBranch || "占時";
+  const monthGeneral = oracle.monthlyGeneralBranch || "月將";
+  const question = oracle.question?.trim() || "所問之事";
+  const meaning = stripTrailingStop(
+    composeFramedClauses({
+      fingerprint,
+      salt: "dlr-meaning",
+      fact: `${dayLabel}・${hourLabel}・${methodName}・${question}`,
+      text: oracle.method.modernMeaning,
+    }),
+  );
 
-  const skeletons = [
-    `本課落【${methodName}】，由初傳「${t1.branch}・${t1.general.name}」發動，經中傳「${t2.branch}・${t2.general.name}」轉化，最終收束於末傳「${t3.branch}・${t3.general.name}」。${meaning}。`,
-    `這一課取【${methodName}】。事情從「${t1.branch}・${t1.general.name}」起念，中段走到「${t2.branch}・${t2.general.name}」，結局落在「${t3.branch}・${t3.general.name}」。${meaning}。`,
-    `先看課體【${methodName}】。發用之神是「${t1.general.name}」乘「${t1.branch}」，過程由「${t2.general.name}」接手，收官看「${t3.general.name}」。${meaning}。`,
-    `【${methodName}】把三傳排成「${t1.branch}→${t2.branch}→${t3.branch}」。起步的氣氛在「${t1.general.name}」，轉折在「${t2.general.name}」，結果看「${t3.general.name}」。${meaning}。`,
-    `月將加時之後，九宗門落到【${methodName}】。初傳「${t1.branch}」帶出「${t1.general.domain}」，末傳「${t3.branch}」則指向「${t3.general.domain}」。${meaning}。`,
-    `從初傳到末傳，這課走的是「${t1.general.name}、${t2.general.name}、${t3.general.name}」這條線，課體屬【${methodName}】。${meaning}。`,
-  ];
+  const verdictSummary = expandDeterministicGrammar("#origin#", {
+    method: methodName,
+    t1: `${t1.branch}・${t1.general.name}`,
+    t2: `${t2.branch}・${t2.general.name}`,
+    t3: `${t3.branch}・${t3.general.name}`,
+    t1b: t1.branch,
+    t2b: t2.branch,
+    t3b: t3.branch,
+    g1: t1.general.name,
+    g2: t2.general.name,
+    g3: t3.general.name,
+    d1: t1.general.domain,
+    d3: t3.general.domain,
+    day: dayLabel,
+    hour: hourLabel,
+    yuejiang: monthGeneral,
+    question,
+    meaning,
+    origin: [
+      "#lead##path##meaningFrame#",
+    ],
+    lead: [
+      "本課落【{method}】。",
+      "這一課取【{method}】。",
+      "先看課體【{method}】。",
+      "【{method}】把三傳排出先後。",
+      "月將加時之後，九宗門落到【{method}】。",
+      "讀{day}日、{hour}的這一占，課體屬【{method}】。",
+      "就「{question}」起課，先核【{method}】。",
+      "月將{yuejiang}加{hour}，本課停在【{method}】。",
+      "四課既定，發用走【{method}】。",
+      "所問「{question}」先對上【{method}】。",
+      "{hour}占得【{method}】，三傳依序展開。",
+      "把{day}日的現場收進【{method}】。",
+      "九宗門檢查後，留下【{method}】。",
+      "這次起課的門戶是【{method}】。",
+      "先承認課體是【{method}】，再讀三傳。",
+      "{day}日{hour}，月將{yuejiang}，課名寫作【{method}】。",
+    ],
+    path: [
+      "由初傳「{t1}」發動，經中傳「{t2}」轉化，最終收束於末傳「{t3}」。",
+      "事情從「{t1}」起念，中段走到「{t2}」，結局落在「{t3}」。",
+      "發用之神是「{g1}」乘「{t1b}」，過程由「{g2}」接手，收官看「{g3}」。",
+      "三傳排成「{t1b}→{t2b}→{t3b}」。起步氣氛在「{g1}」，轉折在「{g2}」，結果看「{g3}」。",
+      "初傳「{t1b}」帶出「{d1}」，末傳「{t3b}」則指向「{d3}」。",
+      "這課走的是「{g1}、{g2}、{g3}」這條線。",
+      "初傳「{t1}」先露面，中傳「{t2}」改寫節奏，末傳「{t3}」負責收束。",
+      "先記發用「{g1}」，再記中段「{g2}」，最後看「{g3}」如何落地。",
+      "「{t1b}」開場，「{t2b}」轉手，「{t3b}」交代結局。",
+      "人事線從「{d1}」走到「{d3}」，中間經過「{g2}」。",
+      "發用乘「{t1}」，過程見「{t2}」，歸結看「{t3}」。",
+      "把三傳讀成時間序：先「{g1}」，再「{g2}」，後「{g3}」。",
+    ],
+    meaningFrame: [
+      "{meaning}。",
+      "換成生活語言：{meaning}。",
+      "這一課的現場比較接近：{meaning}。",
+      "若只記一個提醒：{meaning}。",
+      "把課意收成日常判斷：{meaning}。",
+      "【{method}】落到人事上，重點是{meaning}。",
+      "先把術語放下：{meaning}。",
+      "讀完三傳再回頭看：{meaning}。",
+      "對「{question}」來說，{meaning}。",
+      "{day}日這張課提醒：{meaning}。",
+      "行動前先核對：{meaning}。",
+      "收束句可以寫成：{meaning}。",
+    ],
+  }, `${fingerprint}|dlr-verdict`);
 
   const start = initiatingClass(oracle.fourClasses, t1.branch);
   const classLines = (oracle.fourClasses || [])
@@ -219,7 +407,7 @@ export function composeDaLiuRenProse(oracle: DaLiuRenProseInput): DaLiuRenProseB
   const classicalCitation = fromDaLiuRenPassage(matchedBifa || findDaLiuRenPassage(canonId));
 
   return {
-    verdictSummary: sanitizeJoinPunctuation(pickByFingerprint(fingerprint, "dlr-verdict", skeletons)),
+    verdictSummary: sanitizeJoinPunctuation(verdictSummary),
     fourClassesSummary,
     zongmenExplanation,
     classicalCitation,
@@ -415,12 +603,21 @@ export function composeThreePartProse(params: {
 }
 
 export function joinHighlightWithWindow(highlight: string, windowLabel: string, fingerprint = ""): string {
-  const suffix = pickByFingerprint(
-    fingerprint || `${highlight}|${windowLabel}`,
-    "kline-window-suffix",
-    KLINE_WINDOW_SUFFIXES,
-  );
-  return joinZhClause(stripTrailingStop(highlight), `${windowLabel}${suffix}`, "。");
+  const seed = fingerprint || `${highlight}|${windowLabel}`;
+  const suffix = pickByFingerprint(seed, "kline-window-suffix", KLINE_WINDOW_SUFFIXES);
+  const windowLine = expandDeterministicGrammar("#window#", {
+    label: windowLabel,
+    suffix: stripTrailingStop(suffix),
+    window: [
+      "{label}{suffix}。",
+      "把窗口記在{label}：{suffix}。",
+      "{label}可以這樣用：{suffix}。",
+      "若只抓一個時間點，{label}{suffix}。",
+      "{label}先做這件事：{suffix}。",
+      "節奏上，{label}{suffix}。",
+    ],
+  }, `${seed}|kline-window-frame`);
+  return joinZhClause(stripTrailingStop(highlight), windowLine, "。");
 }
 
 export function composeQimenStrategyProse(params: {
@@ -429,51 +626,73 @@ export function composeQimenStrategyProse(params: {
   isAuspiciousDoor: boolean;
   zhiShiDoor: string;
   relationLabel: string;
+  zhiFuStar?: string;
+  bestDir?: string;
+  bestDoor?: string;
+  bestDeity?: string;
 }): string {
   const tone = params.isAuspiciousDoor ? "open" : "steady";
-  const composed = composeThreePartProse({
-    fingerprint: params.fingerprint,
-    salt: `qimen-strategy-${tone}`,
-    canonPool: params.isAuspiciousDoor
+  const star = params.zhiFuStar || "值符";
+  const dir = params.bestDir || "值使方位";
+  const door = params.bestDoor || params.zhiShiDoor;
+  const deity = params.bestDeity || "當值之神";
+  const composed = expandDeterministicGrammar("#canon#。#bridge#。#action#。", {
+    door: params.zhiShiDoor,
+    star,
+    dir,
+    bestDoor: door,
+    deity,
+    relation: params.relationLabel,
+    canon: params.isAuspiciousDoor
       ? [
-          `《遁甲演義》論三吉門當令，利於把已成形的計畫推上檯面。`,
-          `時家奇門以值使【${params.zhiShiDoor}】定行動門戶，門開則宜主動對齊人事。`,
-          `古法看門戶先於看熱鬧，【${params.zhiShiDoor}】當值時重在把條件一次談攏。`,
-          `奇門以門、星、神合參，此刻門戶偏開，適合把準備好的方案送出去。`,
+          "《遁甲演義》論三吉門當令，利於把已成形的計畫推上檯面。值使【{door}】、值符【{star}】此刻偏開。",
+          "時家奇門以值使【{door}】定行動門戶，門開則宜主動對齊人事。值符【{star}】落在可調度的一側。",
+          "古法看門戶先於看熱鬧，【{door}】當值時重在把條件一次談攏。方位先記【{dir}】。",
+          "奇門以門、星、神合參，此刻【{bestDoor}】配【{deity}】偏開，適合把準備好的方案送出去。",
+          "值符【{star}】領盤、值使【{door}】開路，【{dir}】適合先完成一次對齊。",
+          "門戶【{door}】與星【{star}】同向時，先把方案送到【{dir}】再聽回饋。",
         ]
       : [
-          `《遁甲演義》提醒門戶偏守時，先固基本盤再談擴張。`,
-          `值使【${params.zhiShiDoor}】偏向競逐或收斂，宜把力氣用在可掌控的交付。`,
-          `古法遇守門多主先察後動，把風險邊界寫清楚再出門。`,
-          `奇門合參主客「${params.relationLabel}」，此刻宜深耕系統而非四面開花。`,
+          "《遁甲演義》提醒門戶偏守時，先固基本盤再談擴張。值使【{door}】此刻宜收斂。",
+          "值使【{door}】偏向競逐或收斂，宜把力氣用在可掌控的交付。值符仍是【{star}】。",
+          "古法遇守門多主先察後動，把風險邊界寫清楚再出門。【{dir}】只作觀察座標。",
+          "奇門合參主客「{relation}」，此刻宜深耕系統而非四面開花。【{star}】提醒先穩盤。",
+          "【{door}】未大開時，先核對【{deity}】所主的人和條件，再決定要不要加碼。",
+          "值符【{star}】與值使【{door}】要求先守後攻，【{dir}】不宜一次押上全部力氣。",
         ],
-    bridgePool: [
-      `白話來說，這張盤的主客關係落在「${params.relationLabel}」，先看誰能調度資源。`,
-      `換成生活語言：先確認自己站在哪一側，再決定今天要推進還是先觀察。`,
-      `盤面把舞台與阻力拆開了，你只要對準最省力的那一門即可。`,
-      `先承認節奏有快慢，再把力氣放在值使所指向的那一件事。`,
-      `這局不必一次做完所有布局，先選對切入的門戶即可。`,
-      `把術語收成一句：門戶決定出手方式，主客決定誰先讓步。`,
+    bridge: [
+      "白話來說，這張盤的主客關係落在「{relation}」，先看誰能調度資源。最省力的切入在【{dir}・{bestDoor}＋{deity}】。",
+      "換成生活語言：先確認自己站在哪一側，再決定今天要推進還是先觀察。星是【{star}】，門是【{door}】。",
+      "盤面把舞台與阻力拆開了，你只要對準【{dir}】那一門即可。",
+      "先承認節奏有快慢，再把力氣放在值使【{door}】所指向的那一件事。",
+      "這局不必一次做完所有布局，先選對【{bestDoor}】與【{deity}】的組合。",
+      "把術語收成一句：門戶【{door}】決定出手方式，主客「{relation}」決定誰先讓步。",
+      "讀盤時先記主客「{relation}」，再記【{dir}】與當值之神【{deity}】。",
+      "【{star}】給節奏，【{door}】給門戶，【{dir}】給今天可以落地的方位。",
     ],
-    actionPool: params.isAuspiciousDoor
+    action: params.isAuspiciousDoor
       ? [
-          "今天可主動發出一則具體邀約或提案，並把回覆期限寫清楚。",
-          "把合作條件整理成三點清單，趁門戶仍開時完成第一次對齊。",
-          "優先曝光一件已完成的代表作，其餘支線維持穩定輸出即可。",
-          "選一個可逆的小步驟先落地，用真實回饋校正下一步。",
-          "把會議或談判排在精神較穩的時段，並預留十分鐘收斂結論。",
-          "先完成對外的一次清楚表態，再回頭整理內部流程。",
+          "今天可主動發出一則具體邀約或提案，並把回覆期限寫清楚。方位優先【{dir}】。",
+          "把合作條件整理成三點清單，趁【{door}】仍開時完成第一次對齊。",
+          "優先曝光一件已完成的代表作，其餘支線維持穩定輸出即可。可借【{deity}】的人和條件。",
+          "選一個可逆的小步驟先在【{dir}】落地，用真實回饋校正下一步。",
+          "把會議或談判排在精神較穩的時段，並預留十分鐘收斂結論。說話節奏跟著【{bestDoor}】。",
+          "先完成對外的一次清楚表態，再回頭整理內部流程。值符【{star}】只作節奏參考。",
+          "用【{bestDoor}】的方式處理眼前這件事，避免同時改三個方向。",
+          "把今日最重要的一步放在【{dir}】，做完再決定要不要加碼。",
         ]
       : [
-          "今天先守住既有交付與現金流，非必要的擴張往後挪一格。",
-          "把高波動決策延到資料更齊的時段，先做覆盤與條款核對。",
+          "今天先守住既有交付與現金流，非必要的擴張往後挪一格。【{dir}】只做觀察。",
+          "把高波動決策延到資料更齊的時段，先做覆盤與條款核對。值使仍是【{door}】。",
           "減少同時進行的戰線，只留一條主線並寫下停損條件。",
-          "遇到催促時先回覆收到，給自己一段冷靜期再拍板。",
-          "把力氣用在補齊缺口與修復流程，比另開新局更省力。",
+          "遇到催促時先回覆收到，給自己一段冷靜期再拍板。主客「{relation}」先核對期待。",
+          "把力氣用在補齊缺口與修復流程，比另開新局更省力。【{star}】提醒先穩盤。",
           "今晚只完成一件可勾選的小事，讓節奏重新回到手上。",
+          "先在可掌控的交付上用【{bestDoor}】的方式收口，其餘方位維持觀察。",
+          "重大表態延後一格，先把【{deity}】所主的人和條件問清楚。",
         ],
-  });
-  return sanitizeJoinPunctuation(`${stripTrailingStop(params.header)}。${composed.text}`);
+  }, `${params.fingerprint}|qimen-strategy-${tone}|${dir}|${door}|${star}|${deity}`);
+  return sanitizeJoinPunctuation(`${stripTrailingStop(params.header)}。${composed}`);
 }
 
 export function composeQimenBoardProse(params: {
@@ -493,32 +712,51 @@ export function composeQimenBoardProse(params: {
   bestDeity: string;
 }): string {
   const formTag = params.boardFormation !== "常規活局" ? `・${params.boardFormation}` : "";
-  return composeThreePartProse({
-    fingerprint: params.seed,
-    salt: "qimen-board",
-    canonPool: [
-      `【${params.jieQi}${params.yuanName}・${params.dunType}${params.juNumber}局・${params.timeGZ}時${formTag}】值符${params.zhiFuStar}、值使${params.zhiShiDoor}落${params.zhiShiDir}。`,
-      `時家轉盤定局為${params.dunType}${params.juNumber}局，節氣在${params.jieQi}${params.yuanName}，值符由${params.zhiFuStar}領盤。`,
-      `《遁甲演義》時家拆補：本局${params.dunType}${params.juNumber}，值使${params.zhiShiDoor}坐鎮${params.zhiShiDir}。`,
-      `${params.timeGZ}時起局，局數${params.dunType}${params.juNumber}${formTag}，先看值符${params.zhiFuStar}與值使${params.zhiShiDoor}。`,
+  return expandDeterministicGrammar("#canon#。#bridge#。#action#。", {
+    jieQi: params.jieQi,
+    yuan: params.yuanName,
+    dun: params.dunType,
+    ju: String(params.juNumber),
+    timeGZ: params.timeGZ,
+    formTag,
+    star: params.zhiFuStar,
+    door: params.zhiShiDoor,
+    zhiShiDir: params.zhiShiDir,
+    relation: params.relationLabel,
+    bestDir: params.bestDir,
+    bestDoor: params.bestDoor,
+    bestDeity: params.bestDeity,
+    canon: [
+      "【{jieQi}{yuan}・{dun}{ju}局・{timeGZ}時{formTag}】值符{star}、值使{door}落{zhiShiDir}。",
+      "時家轉盤定局為{dun}{ju}局，節氣在{jieQi}{yuan}，值符由{star}領盤。",
+      "《遁甲演義》時家拆補：本局{dun}{ju}，值使{door}坐鎮{zhiShiDir}。",
+      "{timeGZ}時起局，局數{dun}{ju}{formTag}，先看值符{star}與值使{door}。",
+      "{jieQi}{yuan}起{dun}{ju}局，值符{star}與值使{door}先後定位。",
+      "本盤以{timeGZ}時為用，{dun}{ju}局把值使{door}送到{zhiShiDir}。",
+      "先記節氣{jieQi}，再記值符{star}如何領{dun}{ju}局。",
+      "值使{door}落{zhiShiDir}，值符{star}同時標出本局節奏。",
     ],
-    bridgePool: [
-      `主客呈「${params.relationLabel}」，最省力的切入在【${params.bestDir}・${params.bestDoor}＋${params.bestDeity}】。`,
-      `換成白話：先看主客「${params.relationLabel}」，再借【${params.bestDir}（${params.bestDoor}・${params.bestDeity}）】出手。`,
-      `盤面把方位收斂到【${params.bestDir}】，門神組合是${params.bestDoor}配${params.bestDeity}。`,
-      `先承認主客「${params.relationLabel}」，再把行動對準【${params.bestDir}】這一側。`,
-      `這局不必八方同時推進，優先經營【${params.bestDir}・${params.bestDoor}】即可。`,
-      `讀盤時先記主客，再記最優方位【${params.bestDir}】與當值之神${params.bestDeity}。`,
+    bridge: [
+      "主客呈「{relation}」，最省力的切入在【{bestDir}・{bestDoor}＋{bestDeity}】。",
+      "換成白話：先看主客「{relation}」，再借【{bestDir}（{bestDoor}・{bestDeity}）】出手。",
+      "盤面把方位收斂到【{bestDir}】，門神組合是{bestDoor}配{bestDeity}，值符仍看{star}。",
+      "先承認主客「{relation}」，再把行動對準【{bestDir}】這一側。",
+      "這局不必八方同時推進，優先經營【{bestDir}・{bestDoor}】即可。",
+      "讀盤時先記主客「{relation}」，再記最優方位【{bestDir}】與當值之神{bestDeity}。",
+      "【{bestDir}】的{bestDoor}配{bestDeity}，比同時改其他方位更省力。",
+      "值使{door}給門戶，最優組合則是【{bestDir}・{bestDoor}・{bestDeity}】。",
     ],
-    actionPool: [
-      `今天若要推進，先朝【${params.bestDir}】完成一件可驗證的小事。`,
-      `把會議或拜訪盡量排向【${params.bestDir}】，並帶著${params.bestDoor}的節奏說話。`,
-      `先在【${params.bestDir}】完成一次對齊，其餘方位只做觀察。`,
-      `行動前核對主客期待，再借${params.bestDeity}所主的人和條件切入。`,
-      `用${params.bestDoor}的方式處理眼前這件事，避免同時改三個方向。`,
-      `把今日最重要的一步放在【${params.bestDir}】，做完再決定要不要加碼。`,
+    action: [
+      "今天若要推進，先朝【{bestDir}】完成一件可驗證的小事。",
+      "把會議或拜訪盡量排向【{bestDir}】，並帶著{bestDoor}的節奏說話。",
+      "先在【{bestDir}】完成一次對齊，其餘方位只做觀察。",
+      "行動前核對主客「{relation}」，再借{bestDeity}所主的人和條件切入。",
+      "用{bestDoor}的方式處理眼前這件事，避免同時改三個方向。",
+      "把今日最重要的一步放在【{bestDir}】，做完再決定要不要加碼。",
+      "先借【{bestDir}・{bestDeity}】完成一次可撤回的小步驟。",
+      "今日只經營【{bestDoor}】這一門，方位對準【{bestDir}】。",
     ],
-  }).text;
+  }, `${params.seed}|qimen-board|${params.bestDir}|${params.bestDoor}|${params.bestDeity}|${params.zhiFuStar}`);
 }
 
 export function composeTarotNatalAdvice(params: {
@@ -564,48 +802,81 @@ export function composeCompatLensNarrative(params: {
   detail: string;
 }): string {
   const lensSalt = `compat-${params.lens}`;
+  const pairHint = stripTrailingStop(params.factLine).slice(0, 28) || "這對盤";
   const canonPool =
     params.lens === "romance"
       ? [
           "合盤先看日主互動與夫妻宮節奏，再看雙方月亮如何安放情緒。",
           "親密關係的古典讀法，是把日主角色與地支合沖分開陳述。",
-          "感情合盤重在節奏是否接得住，而不是追求完全相同。",
+          "感情合盤重在節奏是否接得住，完全相同並非相處的前提。",
           "先核對雙方表達在乎的方式，再談長期相處的公約。",
+          "感情透鏡先讀節奏，再讀{pair}這組現場。",
+          "把月亮與夫妻宮分開陳述，對照{pair}會比較具體。",
+          "親密關係先問彼此能不能接住對方的步調。",
+          "這段感情先核對{pair}，再談長期公約。",
         ]
       : params.lens === "business"
         ? [
             "事業合盤先看雙方擅長的位置，再看財帛與官祿能否互補。",
-            "合夥讀法重在分工與拍板權，而不是只看分數高低。",
+            "合夥讀法重在分工與拍板權，分數高低只作摘要。",
             "古典合參把開拓與守成分開，避免兩人搶同一支麥克風。",
             "商業合作先寫清權責，再談情誼能走多遠。",
+            "事業透鏡先對準{pair}，再拆分工。",
+            "合夥先寫誰拍板、誰收口，對照{pair}。",
+            "財帛與官祿能否互補，要放回{pair}來看。",
+            "先承認雙方擅長的位置不同，再談合作能走多遠。",
           ]
         : [
             "全維度合盤先看日主組合的化學反應，再補紫微與比較盤。",
             "合盤總評把感情、事業與財務拆開，避免一句話蓋過差異。",
             "兩人盤面要合看長處與盲點，分數只是節奏的摘要。",
             "先承認彼此步調，再決定這段關係適合深耕的領域。",
+            "全維度透鏡先讀{pair}，再拆三條生活線。",
+            "這對盤的化學反應要對照{pair}。",
+            "總評先承認差異，再決定深耕哪一個領域。",
+            "把長處與盲點分開寫，對照{pair}比較不容易蓋過細節。",
           ];
-  return composeThreePartProse({
+  const lensLabel = params.lens === "romance" ? "感情透鏡" : params.lens === "business" ? "事業透鏡" : "全維度透鏡";
+  const framedFact = composeFramedClauses({
     fingerprint: params.fingerprint,
-    salt: lensSalt,
-    canonPool,
-    bridgePool: [
-      `${params.factLine}${params.detail}`,
-      `換成生活語言：${params.factLine}${params.detail}`,
-      `把盤面事實攤開：${params.factLine}${params.detail}`,
-      `先記住這組配置的現場：${params.factLine}${params.detail}`,
-      `若只看互動現場：${params.factLine}${params.detail}`,
-      `兩人實際相處時，比較接近這樣的畫面：${params.factLine}${params.detail}`,
+    salt: `${lensSalt}|fact`,
+    fact: `${lensLabel}・${pairHint}`,
+    text: `${params.factLine}${params.detail}`,
+  });
+  return expandDeterministicGrammar("#canon#。#bridge#。#action#。", {
+    fact: stripTrailingStop(framedFact),
+    lens: lensLabel,
+    pair: pairHint,
+    canon: canonPool,
+    bridge: [
+      "{fact}",
+      "換成生活語言：{fact}",
+      "把盤面事實攤開：{fact}",
+      "先記住這組配置的現場：{fact}",
+      "若只看互動現場：{fact}",
+      "兩人實際相處時，比較接近這樣的畫面：{fact}",
+      "{lens}先把事實講完：{fact}",
+      "讀{lens}時，現場比較接近：{fact}",
     ],
-    actionPool: [
-      "本週安排一次只談分工與界線的短對話，把期待寫成三條。",
-      "先選一件共同小事合作完成，用結果校正彼此的節奏。",
+    action: [
+      "本週安排一次只談分工與界線的短對話，把期待寫成三條。這次對準{lens}。",
+      "先選一件共同小事合作完成，用結果校正彼此的節奏。{lens}只核對這一件。",
       "遇到摩擦時先暫停五分鐘，再各自說出需要被聽見的那一句。",
-      "把金錢、時間與情緒降溫的規則提前講好，減少猜心。",
+      "把金錢、時間與情緒降溫的規則提前講好，減少猜心。{lens}先寫規則再談感覺。",
       "各自保留一段不被打擾的時間，再回來對齊共同目標。",
       "下一次做決定前，先交換彼此的底線與可退讓的範圍。",
+      "{lens}本週只推進一個可勾選的共同動作，其餘先記下來。",
+      "先把{lens}的期待寫成兩欄：必須守住的，以及可以商量的。",
+      "下一次碰面先覆盤一件已完成的小事，再決定{lens}要不要加碼。",
+      "若行程對不上，先改時間而不改承諾，讓{lens}的節奏重新可預期。",
+      "把{lens}最容易卡住的那一句提前講明，避免事後用猜測補空白。",
+      "各自帶一個可驗證的小成果回來，再談{lens}下一週怎麼分工。",
+      "情緒上來時先約定重談時刻，{lens}不在當下逼對方立刻表態。",
+      "把共同目標收成一句話，{lens}只檢查這句有沒有被做到。",
+      "先完成一次短而清楚的對齊，{lens}其餘議題排進下一次。",
+      "今晚只確認彼此明天的第一步，{lens}不一次談完整季計畫。",
     ],
-  }).text;
+  }, `${params.fingerprint}|${lensSalt}|${params.lens}|${pairHint}`);
 }
 
 export function composeZiweiPalaceThreePart(params: {
@@ -615,26 +886,36 @@ export function composeZiweiPalaceThreePart(params: {
   plainBridge: string;
   actionCue: string;
 }): ThreePartProse {
-  return composeThreePartProse({
-    fingerprint: params.fingerprint,
-    salt: `ziwei-${params.palaceName}`,
-    canonPool: [
-      params.palacePrinciple,
-      `${params.palaceName}所主之事，宜合三方四正一起看。`,
-      `讀${params.palaceName}，先回到宮職本身，再看星曜如何落地。`,
-      `${params.palacePrinciple.replace(/。$/, "")}，仍須對照對宮與三合。`,
+  const principle = stripTrailingStop(params.palacePrinciple);
+  const bridge = stripTrailingStop(params.plainBridge);
+  const action = stripTrailingStop(params.actionCue);
+  const text = expandDeterministicGrammar("#canon#。#bridge#。#action#。", {
+    palace: params.palaceName,
+    principle,
+    plain: bridge,
+    cue: action,
+    canon: [
+      "{principle}。",
+      "{palace}所主之事，宜合三方四正一起看。",
+      "讀{palace}，先回到宮職本身，再核對星曜如何落到日常。",
+      "{principle}，仍須對照對宮與三合。",
+      "先記{palace}的舞台，再看星曜怎麼把宮職演成選擇。",
+      "{palace}這一格要把宮職、星性、鄰宮三層一起核對。",
     ],
-    bridgePool: [
-      params.plainBridge,
-      `換成白話：${stripTrailingStop(params.plainBridge)}。`,
-      `生活裡比較接近這樣的畫面：${stripTrailingStop(params.plainBridge)}。`,
-      `先抓住這一宮的現場：${stripTrailingStop(params.plainBridge)}。`,
+    bridge: [
+      "{plain}。",
+      "換成白話：{plain}。",
+      "生活裡比較接近這樣的畫面：{plain}。",
+      "先抓住這一宮的現場：{plain}。",
+      "{palace}的現場可以這樣讀：{plain}。",
     ],
-    actionPool: [
-      params.actionCue,
-      `可執行的一步：${stripTrailingStop(params.actionCue)}。`,
-      `本週先做這件事：${stripTrailingStop(params.actionCue)}。`,
-      `把提醒收成動作：${stripTrailingStop(params.actionCue)}。`,
+    action: [
+      "{cue}。",
+      "可執行的一步：{cue}。",
+      "本週先做這件事：{cue}。",
+      "把提醒收成動作：{cue}。",
+      "{palace}先落地這一步：{cue}。",
     ],
-  });
+  }, `${params.fingerprint}|ziwei-${params.palaceName}`);
+  return { canon: principle, bridge, action, text };
 }
