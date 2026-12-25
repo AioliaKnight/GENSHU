@@ -39,7 +39,7 @@ import {
   SEPHIROTH_NODES,
   THREE_NEGATIVE_VEILS,
 } from "./kabbalahTreeDB";
-import { SACRED_GEMATRIA_LEXICON } from "./kabbalahGematriaLexiconDB";
+import { SACRED_GEMATRIA_LEXICON, SEFER_YETZIRAH_22_PATHS } from "./kabbalahGematriaLexiconDB";
 import { KANGXI_CHAR_DB, NUMEROLOGY_81_DB } from "./kangxiAnd81DB";
 import { SANCAI_125_DB, ZODIAC_RADICAL_RULES } from "./nameologyDeepDB";
 import { TAROT_78_DECK } from "./tarot78DB";
@@ -76,13 +76,17 @@ import {
   BIFA_FU_CORE_DB,
   DALIUREN_ZHINAN_CORE_DB,
 } from "./daliurenCanonDB";
-import { VIMSHOTTARI_9_DASHAS_DB } from "./vedicDasha9DB";
+import { VIMSHOTTARI_9_DASHAS_DB, VIMSHOTTARI_ANTARDASHA_GUIDE_DB } from "./vedicDasha9DB";
 import { VEDIC_CLASSICAL_YOGAS_22_DB } from "./vedicClassicalYogasDB";
 import { ZIWEI_DUAL_STAR_24_DB } from "./ziweiDualStar24DB";
 import { ZIWEI_SIXTY_STAR_SYSTEMS_DB } from "./ziweiSixtyStarSystemsDB";
 import { MANGPAI_FIVE_ZUOGONG_DB, YUANHAI_QIANLI_12_VERSES } from "./baziMangpaiZuogongCanonDB";
-import { BONATTI_6_CONSIDERATIONS_DB, DOROTHEUS_TRIPLICITY_4_DB, LILLY_HOUSE_RULER_12_DB } from "./astroDorotheusLillyCanonDB";
-import { ATMAKARAKA_7_SOUL_LESSONS_DB, JAIMINI_7_KARAKA_ROLES_DB } from "./vedicJaiminiKarakasDB";
+import { BONATTI_6_CONSIDERATIONS_DB, DOROTHEUS_TRIPLICITY_4_DB, LILLY_HOUSE_RULER_12_DB, LILLY_CONDITION_DB, PTOLEMY_ASHMAND_CONDITION_DB } from "./astroDorotheusLillyCanonDB";
+import { ATMAKARAKA_7_SOUL_LESSONS_DB, JAIMINI_7_KARAKA_ROLES_DB, JAIMINI_KARAKA_PLANET_READINGS_DB } from "./vedicJaiminiKarakasDB";
+import { CLASSICAL_DIGNITY_CANON_DB, SECT_CANON_DB } from "./astroDignitySectDB";
+import { TAROT_78_YES_NO_TIMING } from "./tarotYesNoTimingDB";
+import { BINDRUNE_RUNE_POEM_24 } from "./bindruneCatalogDB";
+import { ICHING_TRANSFORM_READINGS_DB } from "./ichingTransformDB";
 import { HUANGJINCE_6_DOMAINS_DB, JIAOSHI_YILIN_16_IMAGES_DB, JIAOSHI_YILIN_CROSS_DB } from "./ichingHuangjinceYilinDB";
 import { XIEJI_12_JIANCHU_DB, XIEJI_CORE_PASSAGES_DB, YANGZHAI_SANYAO_8_DB } from "./fengShuiXiejiSanyaoDB";
 import { QIANLI_10_TENGOD_CANONS, ZAOHUA_10_DAYMASTER_CANONS } from "./baziQianliZaohuaCanonDB";
@@ -218,7 +222,8 @@ export function getKnowledgeBaseStats(): KnowledgeBaseStats {
         KABBALAH_22_PATHS.length +
         FOUR_WORLDS.length +
         LURIANIC_CORE_CONCEPTS.length +
-        SACRED_GEMATRIA_LEXICON.length,
+        SACRED_GEMATRIA_LEXICON.length +
+        SEFER_YETZIRAH_22_PATHS.length,
       domain: "卡巴拉",
     },
     { key: "runes24", label: "古弗薩克 24 盧恩符文石", count: ELDER_FUTHARK_24.length, domain: "盧恩" },
@@ -321,7 +326,7 @@ export function getKnowledgeBaseStats(): KnowledgeBaseStats {
     {
       key: "nakshatra27",
       label: "印度吠陀占星 27 月宿 Nakshatra × 9 星大運 × 《BPHS》22 古典瑜伽格局",
-      count: VEDIC_NAKSHATRAS_27_DB.length + VIMSHOTTARI_9_DASHAS_DB.length + VEDIC_CLASSICAL_YOGAS_22_DB.length + JAIMINI_7_KARAKA_ROLES_DB.length + ATMAKARAKA_7_SOUL_LESSONS_DB.length,
+      count: VEDIC_NAKSHATRAS_27_DB.length + VIMSHOTTARI_9_DASHAS_DB.length + VIMSHOTTARI_ANTARDASHA_GUIDE_DB.length + VEDIC_CLASSICAL_YOGAS_22_DB.length + JAIMINI_7_KARAKA_ROLES_DB.length + ATMAKARAKA_7_SOUL_LESSONS_DB.length + JAIMINI_KARAKA_PLANET_READINGS_DB.length,
       domain: "印度占星",
     },
     {
@@ -1029,14 +1034,38 @@ export function searchUnifiedKnowledge(rawQuery: string, limit = 18): UnifiedSea
       vd.nameZh.includes(q) ||
       vd.sanskrit.toLowerCase().includes(q) ||
       vd.coreTheme.includes(q) ||
-      vd.careerWealth.includes(q)
+      vd.careerWealth.includes(q) ||
+      vd.classicalCitation.includes(q) ||
+      vd.plainGuidance.includes(q) ||
+      q.includes("大運套小運") ||
+      q.includes("antardasha")
     ) {
       hits.push({
         id: `vd-${vd.id}`,
         source: `印度吠陀《BPHS》120年大運 · ${vd.years}年`,
         title: `${vd.nameZh} (${vd.sanskrit}) 大運`,
         subtitle: vd.coreTheme,
-        snippet: vd.careerWealth,
+        snippet: `${vd.careerWealth} ${vd.plainGuidance} ${vd.classicalCitation}`,
+        targetTab: "cycles",
+      });
+    }
+  }
+
+  for (const combo of VIMSHOTTARI_ANTARDASHA_GUIDE_DB) {
+    if (
+      combo.title.includes(q) ||
+      combo.guidance.includes(q) ||
+      combo.mahaId.includes(q) ||
+      combo.antarId.includes(q) ||
+      q.includes("大運套小運") ||
+      q.includes("小運")
+    ) {
+      hits.push({
+        id: `vd-combo-${combo.mahaId}-${combo.antarId}`,
+        source: combo.citation,
+        title: combo.title,
+        subtitle: combo.citation,
+        snippet: combo.guidance,
         targetTab: "cycles",
       });
     }
@@ -2010,6 +2039,123 @@ export function searchUnifiedKnowledge(rawQuery: string, limit = 18): UnifiedSea
         subtitle: bq.classicBasis,
         snippet: `${bq.arbitrationRule} 反事實檢核：${bq.counterfactualCheck}`,
         targetTab: "jiazi",
+      });
+    }
+  }
+
+  for (const dig of CLASSICAL_DIGNITY_CANON_DB) {
+    if (dig.ruleId.toLowerCase().includes(q) || dig.status.includes(q) || dig.plainMeaning.includes(q) || q.includes("入廟") || q.includes("尊貴")) {
+      hits.push({
+        id: `dig-${dig.ruleId}`,
+        source: dig.sourceBook,
+        title: dig.status,
+        subtitle: dig.originalPrinciple,
+        snippet: dig.plainMeaning,
+        targetTab: "numhd",
+      });
+    }
+  }
+
+  for (const sect of SECT_CANON_DB) {
+    if (sect.ruleId.toLowerCase().includes(q) || sect.plainMeaning.includes(q) || q.includes("晝夜") || q.includes("互容") || q.includes("接納")) {
+      hits.push({
+        id: `sect-${sect.ruleId}`,
+        source: sect.sourceBook,
+        title: sect.ruleId,
+        subtitle: sect.originalPrinciple,
+        snippet: sect.plainMeaning,
+        targetTab: "numhd",
+      });
+    }
+  }
+
+  for (const pt of PTOLEMY_ASHMAND_CONDITION_DB) {
+    if (pt.ruleId.toLowerCase().includes(q) || pt.title.includes(q) || pt.plainMeaning.includes(q) || q.includes("四書") || q.includes("tetrabiblos") || q.includes("托勒密")) {
+      hits.push({
+        id: `ptol-${pt.ruleId}`,
+        source: pt.sourceBook,
+        title: pt.title,
+        subtitle: pt.originalPrinciple,
+        snippet: pt.plainMeaning,
+        targetTab: "numhd",
+      });
+    }
+  }
+
+  for (const lc of LILLY_CONDITION_DB) {
+    if (lc.ruleId.toLowerCase().includes(q) || lc.title.includes(q) || lc.plainMeaning.includes(q) || q.includes("燃燒") || q.includes("cazimi")) {
+      hits.push({
+        id: `lilly-ca-${lc.ruleId}`,
+        source: lc.sourceBook,
+        title: lc.title,
+        subtitle: lc.originalPrinciple,
+        snippet: lc.plainMeaning,
+        targetTab: "numhd",
+      });
+    }
+  }
+
+  for (const jk of JAIMINI_KARAKA_PLANET_READINGS_DB) {
+    if (jk.readingId.toLowerCase().includes(q) || jk.reading.includes(q) || q.includes("角色星") || q.includes("傑米尼")) {
+      hits.push({
+        id: `jkr-${jk.readingId}`,
+        source: jk.citation,
+        title: `${jk.roleCode} × ${jk.planetKey}`,
+        subtitle: jk.citation,
+        snippet: jk.reading,
+        targetTab: "cycles",
+      });
+    }
+  }
+
+  for (const poem of BINDRUNE_RUNE_POEM_24) {
+    if (poem.id.includes(q) || poem.nameZh.includes(q) || poem.runePoem.includes(q) || q.includes("盧恩詩") || q.includes("bindrune")) {
+      hits.push({
+        id: `brpoem-${poem.id}`,
+        source: poem.runePoemSource,
+        title: `${poem.glyph} ${poem.nameZh}`,
+        subtitle: poem.runePoemSource,
+        snippet: `${poem.runePoem} ${poem.bindruneCounsel}`,
+        targetTab: "runes24",
+      });
+    }
+  }
+
+  for (const letter of SEFER_YETZIRAH_22_PATHS) {
+    if (letter.letterName.toLowerCase().includes(q) || letter.plainMeaning.includes(q) || q.includes("yetzirah") || q.includes("字母") || q.includes("創造之書")) {
+      hits.push({
+        id: `yz-${letter.pathNumber}`,
+        source: letter.citation,
+        title: `第 ${letter.pathNumber} 徑 · ${letter.hebrewLetter} ${letter.letterName}`,
+        subtitle: `${letter.letterClass} · ${letter.correspondence}`,
+        snippet: letter.plainMeaning,
+        targetTab: "tarot78",
+      });
+    }
+  }
+
+  for (const tr of ICHING_TRANSFORM_READINGS_DB) {
+    if (tr.name.includes(q) || tr.nuclearMeaning.includes(q) || tr.oppositeMeaning.includes(q) || tr.invertedMeaning.includes(q) || q.includes("互卦") || q.includes("錯卦") || q.includes("綜卦")) {
+      hits.push({
+        id: `ict-${tr.kingWen}`,
+        source: `《周易》錯綜互卦 · 第 ${tr.kingWen} 卦`,
+        title: `${tr.name} · 互${tr.nuclearName}／錯${tr.oppositeName}／綜${tr.invertedName}`,
+        subtitle: tr.nuclearMeaning,
+        snippet: `${tr.oppositeAdvice} ${tr.invertedAdvice}`,
+        targetTab: "iching",
+      });
+    }
+  }
+
+  for (const [cardId, yn] of Object.entries(TAROT_78_YES_NO_TIMING)) {
+    if (cardId.includes(q) || yn.timing.includes(q) || yn.waiteMotif.includes(q) || yn.timingNuance.includes(q) || q.includes("塔羅時機") || q.includes("是非題")) {
+      hits.push({
+        id: `yn-${cardId}`,
+        source: "偉特塔羅時機與是非",
+        title: `${cardId} · ${yn.timing}`,
+        subtitle: yn.waiteMotif,
+        snippet: `${yn.timingNuance} ${yn.uprightCounsel}`,
+        targetTab: "tarot78",
       });
     }
   }

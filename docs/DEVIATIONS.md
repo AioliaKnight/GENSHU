@@ -33,3 +33,4 @@
 - 2026-12-24：跨代理統一入口以根目錄 `AGENTS.md` 為廠商中立單一契約，供 Muse、Gemini、Cursor、Codex 與其他編碼代理接管。`GEMINI.md` 只做 Gemini 薄指標；Cursor 維持 `.cursor/rules/genshu-core.mdc`。不另立單一廠商專用入口檔，避免其他代理無法乾淨接手。
 - 2026-12-25：站內產品路由維持零外部 LLM。`src/lib/brand.ts` 品牌頁 FAQ 仍有「AI 只輔助整理與解說」舊句，屬消費者文案，本文件批不改執行期字串；工程契約以 `AGENTS.md` 零 LLM 為準。
 - 2026-12-25：方案 C 文案多樣性升級不新增第 109 座詞庫。變體寫入既有敘事庫與 `classicalProseComposer.ts`；挑選一律 `pickByFingerprint`／`fnv1a32`。
+- 2026-12-25：Package B 西方與占卜詞庫加深維持 108 座、就地擴充既有檔。塔羅採 Waite 1911 公版圖鑰自行轉寫；古典占星採 Lilly 1647 與 Ashmand 1822；吠陀採《BPHS》《Jaimini Sutras》自行繁體轉寫；盧恩採中世紀盧恩詩；卡巴拉採公版《Sefer Yetzirah》字母分類。互／錯／綜專屬讀法寫入既有 `ichingTransformDB.ts`，不另立第 109 座。

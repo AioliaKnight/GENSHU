@@ -9,7 +9,7 @@
 | :--- | :--- | :--- |
 | **Package Version / SW Cache** | `12.376.0` (`v12.376`) / `v82` | `package.json` · `public/sw.js` |
 | **SEO Release Timestamp** | `2026-12-24T00:00:00.000Z` | `src/lib/seoRoutes.ts` (`SITE_RELEASE_LASTMOD`) |
-| **Audited Classical & Narrative DBs** | **108 modules** (`3585.3 KB` / `55,355 lines`) | `src/lib/data/kbManifest.generated.ts` |
+| **Audited Classical & Narrative DBs** | **108 modules** (`3743.3 KB` / `57,198 lines`) | `src/lib/data/kbManifest.generated.ts` |
 | **Deterministic Engine Modules** | **102 files** | `src/lib/engines/**/*.ts` |
 | **Serverless API Endpoints** | **18 routes** (+ `/auth/callback`) | `src/app/api/**/route.ts` |
 | **MCP JSON-RPC Tools** | **11 tools** | `src/lib/mcp/manifest.ts` (`MCP_TOOLS_MANIFEST`) |

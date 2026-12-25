@@ -2,11 +2,9 @@
  * Classical Ptolemaic Essential Dignities (先天尊貴度：廟旺陷落),
  * Hellenistic Day/Night Sect (晝夜星盤) & Arabic Lots (希臘福點 / 精神點)
  *
- * Inspired by live verified open-source astrology repos:
- * - g-battaglia/kerykeion (★743)
- * - AstroDraw/AstroChart (★427)
- * - 0xStarcat/CircularNatalHoroscopeJS (★378)
- * - vedika-io/xalen-ephemeris
+ * Dignity, sect and reception readings are original Traditional Chinese summaries of:
+ * - J. M. Ashmand translation of Ptolemy, Tetrabiblos (1822)
+ * - William Lilly, Christian Astrology (1647)
  */
 
 import type { NatalChartResult } from "@/lib/types";
@@ -121,6 +119,37 @@ const DIGNITY_TABLE: Record<
   },
 };
 
+export interface ClassicalDignityCanon {
+  ruleId: string;
+  planetKey: string;
+  status: DignityStatus;
+  sourceBook: string;
+  originalPrinciple: string;
+  plainMeaning: string;
+}
+
+export const CLASSICAL_DIGNITY_CANON_DB: ClassicalDignityCanon[] = [
+  { ruleId: "DIG-DOM", planetKey: "all", status: "入廟 (Domicile)", sourceBook: "《Christian Astrology・行星尊貴》", originalPrinciple: "A planet in its own house is as a man in his own home, able to act freely.", plainMeaning: "入廟如回到自家主場，該星所掌事務較能自主發揮。依據：《Christian Astrology・論行星入廟》" },
+  { ruleId: "DIG-EXA", planetKey: "all", status: "入旺 (Exaltation)", sourceBook: "《Tetrabiblos・卷一》", originalPrinciple: "Exaltation raises a planet to conspicuous honour, as a guest received with ceremony.", plainMeaning: "入旺如貴賓登堂，特質容易被看見，也較容易被期待過度。依據：《四書・卷一・行星尊貴》" },
+  { ruleId: "DIG-DET", planetKey: "all", status: "失勢 (Detriment)", sourceBook: "《Christian Astrology・行星無力》", originalPrinciple: "A planet opposite its house is peregrinating in a contrary place and must borrow another method.", plainMeaning: "失勢如客場作戰，宜改用非典型方法，不必硬套主場打法。依據：《Christian Astrology・論失勢》" },
+  { ruleId: "DIG-FALL", planetKey: "all", status: "落陷 (Fall)", sourceBook: "《Tetrabiblos・卷一》", originalPrinciple: "Fall is the depression opposite exaltation; the planet labours, yet practice can temper the difficulty.", plainMeaning: "落陷課題較費力，後天練習往往練出更深的同理與韌性。依據：《四書・卷一・行星落陷》" },
+  { ruleId: "DIG-PER", planetKey: "all", status: "游走 (Peregrine)", sourceBook: "《Christian Astrology・Peregrine》", originalPrinciple: "A planet with no essential dignity is peregrine, like a wanderer whose strength depends on accidental place.", plainMeaning: "游走之星可塑性高，成敗多看宮位、相位與接納。依據：《Christian Astrology・論游走》" },
+];
+
+export interface SectCanonPassage {
+  ruleId: string;
+  sect: "day" | "night";
+  sourceBook: string;
+  originalPrinciple: string;
+  plainMeaning: string;
+}
+
+export const SECT_CANON_DB: SectCanonPassage[] = [
+  { ruleId: "SECT-DAY", sect: "day", sourceBook: "《Tetrabiblos・卷一・晝夜》", originalPrinciple: "The Sun governs the day; Jupiter and Saturn of the diurnal sect rejoice above the earth.", plainMeaning: "晝生盤以太陽為主燈，木星較能提供貴人助力，火星急躁宜先留冷靜期。依據：《四書・卷一・晝夜分派》" },
+  { ruleId: "SECT-NIGHT", sect: "night", sourceBook: "《Tetrabiblos・卷一・晝夜》", originalPrinciple: "The Moon governs the night; Venus and Mars of the nocturnal sect are strengthened below the earth.", plainMeaning: "夜生盤以月亮為主燈，金星較能帶來人緣與調和，土星壓力宜用紀律轉成長期功夫。依據：《四書・卷一・晝夜分派》" },
+  { ruleId: "SECT-RECEP", sect: "day", sourceBook: "《Christian Astrology・Reception》", originalPrinciple: "Reception is when one planet is in the dignities of another; mutual reception is a strong testimony of assistance.", plainMeaning: "互容如互為房東：即使相位緊張，雙方仍可能彼此解圍。依據：《Christian Astrology・論接納》" },
+];
+
 const HOUSE_LOT_FOCUS: Record<number, string> = {
   1: "個人形象、身體能量與開創主體性",
   2: "個人現金流、資產積累與定價能力",
@@ -171,39 +200,39 @@ export function evaluateClassicalAstroDignities(chart: NatalChartResult): Classi
   // Hellenistic Sect: Sun in Houses 7..12 = above horizon (Day Chart); Houses 1..6 = below horizon (Night Chart)
   const isDayChart = sun ? sun.house >= 7 : true;
   const sect = isDayChart ? "晝生盤 (Day Chart)" : "夜生盤 (Night Chart)";
-  const greatestBenefic = isDayChart ? "♃ 木星（晝生第一吉星）" : "♀︎ 金星（夜生第一吉星）";
-  const challengingMalefic = isDayChart ? "♂︎ 火星（失時凶星・宜疏導急躁）" : "♄ 土星（失時凶星・宜防過度緊繃）";
+  const greatestBenefic = isDayChart ? "♃ 木星（晝生第一助力星）" : "♀︎ 金星（夜生第一助力星）";
+  const challengingMalefic = isDayChart ? "♂︎ 火星（失時張力星・宜疏導急躁）" : "♄ 土星（失時張力星・宜防過度緊繃）";
   const sectSummary = isDayChart
-    ? "太陽落於地平線上方（第 7–12 宮），屬晝生盤：太陽、木星、土星得時順遂，木星為最大貴人助力；火星較易顯露急躁衝動，行動前多留冷靜期即能化險為夷。"
-    : "太陽落於地平線下方（第 1–6 宮），屬夜生盤：月亮、金星、火星得時有力，金星為最大福祿與人緣磁場；土星壓力感較明顯，適合用紀律與長期主義轉化考驗。";
+    ? "太陽落於地平線上方（第 7–12 宮），屬晝生盤：太陽、木星、土星得時較順，木星為最大貴人助力；火星較易顯露急躁，行動前多留冷靜期。依據：《四書・卷一・晝夜分派》"
+    : "太陽落於地平線下方（第 1–6 宮），屬夜生盤：月亮、金星、火星得時有力，金星為最大人緣與調和磁場；土星壓力感較明顯，適合用紀律與長期主義轉化考驗。依據：《四書・卷一・晝夜分派》";
 
   const dignities: PlanetDignityAudit[] = classical7.map((p) => {
     const rule = DIGNITY_TABLE[p.key];
     let status: DignityStatus = "游走 (Peregrine)";
     let score = 0;
     let tone: PlanetDignityAudit["tone"] = "indigo";
-    let plainMeaning = "能量中性具高度可塑性，視相位與宮位引導而發揮。";
+    let plainMeaning = "游走之星可塑性高，成敗多看宮位、相位與接納。依據：《Christian Astrology・論游走》";
 
     if (rule.domicile.includes(p.sign)) {
       status = "入廟 (Domicile)";
       score = 5;
       tone = "jade";
-      plainMeaning = "如回自家主場！能量最純粹自主，此星所掌領域天生具備高掌控力與穩定產出。";
+      plainMeaning = "入廟如回自家主場，此星所掌領域較能自主發揮與穩定產出。依據：《Christian Astrology・論行星入廟》";
     } else if (rule.exaltation === p.sign) {
       status = "入旺 (Exaltation)";
       score = 4;
       tone = "gold";
-      plainMeaning = "如貴賓登高台！此星特質容易被看見與放大，極利建立亮眼聲譽與階段突破。";
+      plainMeaning = "入旺如貴賓登堂，特質容易被看見與放大，也宜避免被期待過度。依據：《四書・卷一・行星尊貴》";
     } else if (rule.detriment.includes(p.sign)) {
       status = "失勢 (Detriment)";
       score = -5;
       tone = "cinnabar";
-      plainMeaning = "如客場作戰，傳統打法較吃力，須改用非典型創意或跨界思維反客為主。";
+      plainMeaning = "失勢如客場作戰，傳統打法較吃力，宜改用非典型創意或跨界方法。依據：《Christian Astrology・論失勢》";
     } else if (rule.fall === p.sign) {
       status = "落陷 (Fall)";
       score = -4;
       tone = "cinnabar";
-      plainMeaning = "早期較易在此課題感到受限或委屈，但經後天刻意修煉後往往形成最深厚的同理與韌性。";
+      plainMeaning = "落陷課題早期較費力，後天刻意修煉後往往形成更深的同理與韌性。依據：《四書・卷一・行星落陷》";
     }
 
     return {
@@ -227,7 +256,7 @@ export function evaluateClassicalAstroDignities(chart: NatalChartResult): Classi
       const b = classical7[j];
       if (SIGN_RULER[a.sign] === b.key && SIGN_RULER[b.sign] === a.key && a.key !== b.key) {
         mutualReceptions.push(
-          `${a.symbol}${a.name.replace("℞", "")}（${a.sign}）⇄ ${b.symbol}${b.name.replace("℞", "")}（${b.sign}）入廟互容：兩星互為後盾，逢張力能彼此解圍加分`
+          `${a.symbol}${a.name.replace("℞", "")}（${a.sign}）⇄ ${b.symbol}${b.name.replace("℞", "")}（${b.sign}）入廟互容：兩星互為後盾，逢張力能彼此解圍。依據：《Christian Astrology・論接納》`
         );
       }
     }

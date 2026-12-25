@@ -15,7 +15,7 @@ export interface SacredGematriaEntry {
 }
 
 export const SACRED_GEMATRIA_LEXICON: SacredGematriaEntry[] = [
-  { hebrew: "אהבה", transliteration: "Ahavah", zhName: "愛", standard: 13, gadol: 13, category: "神聖名與心法", meaning: "愛與合一共振（與「一 Echad = 13」同值）" },
+  { hebrew: "אהבה", transliteration: "Ahavah", zhName: "愛", standard: 13, gadol: 13, category: "神聖名與心法", meaning: "愛與合一共振（與「一 Echad = 13」同值）。依據：《Sefer Yetzirah》以降古典字母數秘傳統" },
   { hebrew: "אחד", transliteration: "Echad", zhName: "一・合一", standard: 13, gadol: 13, category: "神聖名與心法", meaning: "宇宙本源的合一，與「愛 Ahavah」數秘完全相同（13）" },
   { hebrew: "הוד", transliteration: "Hod", zhName: "榮耀", standard: 15, gadol: 15, category: "十質點", meaning: "第 8 質點榮耀，水星邏輯、語言與結構思辨", linkedSephirahId: "hod" },
   { hebrew: "חי", transliteration: "Chai", zhName: "生命", standard: 18, gadol: 18, category: "神聖名與心法", meaning: "猶太傳統最吉祥的「生命之數 18」，象徵活潑生機" },
@@ -40,7 +40,43 @@ export const SACRED_GEMATRIA_LEXICON: SacredGematriaEntry[] = [
   { hebrew: "מלכות", transliteration: "Malkuth", zhName: "王國", standard: 496, gadol: 496, category: "十質點", meaning: "第 10 質點王國，第三個完全數（496），代表現實落地成果", linkedSephirahId: "malkuth" },
   { hebrew: "תיקון", transliteration: "Tikkun", zhName: "器皿修復", standard: 566, gadol: 1216, category: "盧里亞與路徑", meaning: "盧里亞核心心法：收拾散落光點、把失衡轉化為成長槓桿" },
   { hebrew: "כתר", transliteration: "Kether", zhName: "王冠", standard: 620, gadol: 620, category: "十質點", meaning: "第 1 質點王冠，原初意志與 620 條光柱源頭", linkedSephirahId: "kether" },
-  { hebrew: "תפארת", transliteration: "Tiphareth", zhName: "美麗", standard: 1081, gadol: 1081, category: "十質點", meaning: "第 6 質點美麗，太陽心輪樞紐，整棵生命之樹的和諧中心", linkedSephirahId: "tiphareth" },
+  { hebrew: "תפארת", transliteration: "Tiphareth", zhName: "美麗", standard: 1081, gadol: 1081, category: "十質點", meaning: "第 6 質點美麗，太陽心輪樞紐，整棵生命之樹的和諧中心。依據：《Sefer Yetzirah・十質點》", linkedSephirahId: "tiphareth" },
+];
+
+export interface SeferYetzirahLetterPath {
+  pathNumber: number;
+  hebrewLetter: string;
+  letterName: string;
+  letterClass: "母字母" | "雙字母" | "單字母";
+  correspondence: string;
+  plainMeaning: string;
+  citation: string;
+}
+
+/** Original Traditional Chinese summaries of public-domain Sefer Yetzirah letter classes. */
+export const SEFER_YETZIRAH_22_PATHS: SeferYetzirahLetterPath[] = [
+  { pathNumber: 11, hebrewLetter: "א", letterName: "Aleph", letterClass: "母字母", correspondence: "風／氣息", plainMeaning: "Aleph 為三母之一，象徵尚未分化的氣息與信任之躍。", citation: "依據：《Sefer Yetzirah・三母字母》" },
+  { pathNumber: 12, hebrewLetter: "ב", letterName: "Beth", letterClass: "雙字母", correspondence: "水星／家宅", plainMeaning: "Beth 為雙字母，兼具開與合，對應言語與居所的容器。", citation: "依據：《Sefer Yetzirah・七雙字母》" },
+  { pathNumber: 13, hebrewLetter: "ג", letterName: "Gimel", letterClass: "雙字母", correspondence: "月亮／行旅", plainMeaning: "Gimel 如駱駝負載前行，象徵在明暗之間傳遞。", citation: "依據：《Sefer Yetzirah・七雙字母》" },
+  { pathNumber: 14, hebrewLetter: "ד", letterName: "Daleth", letterClass: "雙字母", correspondence: "金星／門扉", plainMeaning: "Daleth 為門，提醒豐盛需有可進出的界線。", citation: "依據：《Sefer Yetzirah・七雙字母》" },
+  { pathNumber: 15, hebrewLetter: "ה", letterName: "Heh", letterClass: "單字母", correspondence: "牡羊／窗", plainMeaning: "Heh 為窗與呼吸，對應開創時看見外面的第一道光。", citation: "依據：《Sefer Yetzirah・十二單字母》" },
+  { pathNumber: 16, hebrewLetter: "ו", letterName: "Vav", letterClass: "單字母", correspondence: "金牛／釘鉤", plainMeaning: "Vav 為鉤與連接，把價值固定在可延續的形式上。", citation: "依據：《Sefer Yetzirah・十二單字母》" },
+  { pathNumber: 17, hebrewLetter: "ז", letterName: "Zayin", letterClass: "單字母", correspondence: "雙子／劍", plainMeaning: "Zayin 為劍，對應分辨與選擇，也提醒言語的鋒刃。", citation: "依據：《Sefer Yetzirah・十二單字母》" },
+  { pathNumber: 18, hebrewLetter: "ח", letterName: "Cheth", letterClass: "單字母", correspondence: "巨蟹／籬笆", plainMeaning: "Cheth 為圍籬，保護內在生命，也劃出可安住的範圍。", citation: "依據：《Sefer Yetzirah・十二單字母》" },
+  { pathNumber: 19, hebrewLetter: "ט", letterName: "Teth", letterClass: "單字母", correspondence: "獅子／蛇盤", plainMeaning: "Teth 如盤繞之力量，象徵以柔馴剛的內在勇氣。", citation: "依據：《Sefer Yetzirah・十二單字母》" },
+  { pathNumber: 20, hebrewLetter: "י", letterName: "Yod", letterClass: "單字母", correspondence: "處女／手", plainMeaning: "Yod 為手與種子，提醒精準的小動作能啟動大事。", citation: "依據：《Sefer Yetzirah・十二單字母》" },
+  { pathNumber: 21, hebrewLetter: "כ", letterName: "Kaph", letterClass: "雙字母", correspondence: "木星／掌心", plainMeaning: "Kaph 為掌，象徵施與受、擴張與掌握的分寸。", citation: "依據：《Sefer Yetzirah・七雙字母》" },
+  { pathNumber: 22, hebrewLetter: "ל", letterName: "Lamed", letterClass: "單字母", correspondence: "天秤／刺棒", plainMeaning: "Lamed 為教鞭與平衡，對應學習、衡量與公正。", citation: "依據：《Sefer Yetzirah・十二單字母》" },
+  { pathNumber: 23, hebrewLetter: "מ", letterName: "Mem", letterClass: "母字母", correspondence: "水", plainMeaning: "Mem 為三母之水，象徵潛意識、流動與孕育。", citation: "依據：《Sefer Yetzirah・三母字母》" },
+  { pathNumber: 24, hebrewLetter: "נ", letterName: "Nun", letterClass: "單字母", correspondence: "天蠍／魚", plainMeaning: "Nun 為魚，在深處游動，對應轉化與隱秘生命。", citation: "依據：《Sefer Yetzirah・十二單字母》" },
+  { pathNumber: 25, hebrewLetter: "ס", letterName: "Samekh", letterClass: "單字母", correspondence: "射手／支柱", plainMeaning: "Samekh 為支撐，對應信念、遠路與可靠的骨架。", citation: "依據：《Sefer Yetzirah・十二單字母》" },
+  { pathNumber: 26, hebrewLetter: "ע", letterName: "Ayin", letterClass: "單字母", correspondence: "摩羯／眼", plainMeaning: "Ayin 為眼，提醒看見結構、限制與可攀登的階。", citation: "依據：《Sefer Yetzirah・十二單字母》" },
+  { pathNumber: 27, hebrewLetter: "פ", letterName: "Peh", letterClass: "雙字母", correspondence: "火星／口", plainMeaning: "Peh 為口，兼具言語創造與衝突的開關。", citation: "依據：《Sefer Yetzirah・七雙字母》" },
+  { pathNumber: 28, hebrewLetter: "צ", letterName: "Tzaddi", letterClass: "單字母", correspondence: "水瓶／魚鉤", plainMeaning: "Tzaddi 為鉤，對應願景、社群與把理想拉回現實。", citation: "依據：《Sefer Yetzirah・十二單字母》" },
+  { pathNumber: 29, hebrewLetter: "ק", letterName: "Qoph", letterClass: "單字母", correspondence: "雙魚／後腦", plainMeaning: "Qoph 為後腦與循環，對應夢境、週期與尚未明說的感受。", citation: "依據：《Sefer Yetzirah・十二單字母》" },
+  { pathNumber: 30, hebrewLetter: "ר", letterName: "Resh", letterClass: "雙字母", correspondence: "太陽／頭", plainMeaning: "Resh 為頭，對應清明、方向與被看見的核心。", citation: "依據：《Sefer Yetzirah・七雙字母》" },
+  { pathNumber: 31, hebrewLetter: "ש", letterName: "Shin", letterClass: "母字母", correspondence: "火", plainMeaning: "Shin 為三母之火，象徵轉化、審判與重新點燃。", citation: "依據：《Sefer Yetzirah・三母字母》" },
+  { pathNumber: 32, hebrewLetter: "ת", letterName: "Tav", letterClass: "雙字母", correspondence: "土星／記號", plainMeaning: "Tav 為印記與完成，對應界線、責任與週期的封印。", citation: "依據：《Sefer Yetzirah・七雙字母》" },
 ];
 
 export function computeDigitalRoot(n: number): number {

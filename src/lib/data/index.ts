@@ -55,6 +55,7 @@ export * as GeneKeys64DB from "./geneKeys64DB";
 
 // ==================== 塔羅、盧恩符文與如尼複合符 (Tarot & Elder Futhark Runes) ====================
 export * as Tarot78DB from "./tarot78DB";
+export * as TarotYesNoTimingDB from "./tarotYesNoTimingDB";
 export * as TarotDeepSystemsDB from "./tarotDeepSystemsDB";
 export * as TarotPictorialInteractionDB from "./tarotPictorialInteractionDB";
 export * as TarotVisualJungDB from "./tarotVisualJungDB";
