@@ -3,6 +3,8 @@
 > Active recent releases (`v12.230`–latest). Older historical releases are preserved in [`docs/archive/CHANGELOG_ARCHIVE.md`](./docs/archive/CHANGELOG_ARCHIVE.md).
 
 ## [12.382.0] - 2026-12-26
+### Added
+- **故事書齋 Phase 1（story.genshu.app）**：新增 `/story` 多書書架、作品頁與章節閱讀器，首發《玄樞 起源 · GENSHU ORIGIN》前傳／序章／第一章靜態稿；純小說模式預設隱藏遊戲設計備註，閱讀器可切換幕後設定手札。`story.genshu.app` 以 Host 改寫對應內部 `/story` 路由；正式網域 `*.genshu.app` 共用 Supabase 登入 cookie（localhost 與 Vercel preview 維持 host-only）。`/api/story/admin/chapters` 以 `STORY_ADMIN_TOKEN` 做 Markdown 驗證 dry-run。
 ### Changed
 - **羅盤減法整合（重複資訊一處為家、專業深度不刪、引擎不動）**：刪表頭速覽三行（與結論句、術語行、盤面讀數重複）；盤面區刪實景／手動／桌機三條感測橫幅（狀態已在表頭 pill 與讀數列，iPhone 授權橫幅保留）、HUD 卡刪與盤心重複的雙分數、盤下刪分金／九運／年月標籤列（「為什麼」層為家）；洞察「為什麼」刪與盤面重複的方位坐向度數行、雙分數盒改一行讀數、適合／留意／佈置三盒與流年流月／九運／即時奇門卡去框改髮絲線分隔、即時奇門刪重複分數與 81 格局全文（九宮全盤為家）；12 時辰刪與格子重複的今日前三大吉時條、改在格內標「吉時」；我家六域刪重複的本命流年流月行；九宮全盤刪與表頭及盤面細節重複的定局行、81 剋應去古框；盤面細節值符值使併入定局行、當前宮只留山度坐向與格局名。手機羅盤頁高約 4,271→3,891px。
 

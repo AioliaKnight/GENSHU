@@ -1,5 +1,8 @@
 import type { MetadataRoute } from "next";
+import { headers } from "next/headers";
 import { TAROT_78_DECK } from "@/features/tarot/core";
+import { listPublishedChapters, listStoryBooks } from "@/features/story/lib/storyRepository";
+import { isStoryHostHeader, STORY_SITE_URL } from "@/features/story/lib/storyHost";
 import {
   CORE_PUBLIC_ROUTES,
   LEGAL_CONTENT_LASTMOD,
@@ -21,8 +24,41 @@ function withLangAlternates(path: string) {
   };
 }
 
+function storyHostSitemap(): MetadataRoute.Sitemap {
+  const books = listStoryBooks();
+  const entries: MetadataRoute.Sitemap = [
+    {
+      url: `${STORY_SITE_URL}/`,
+      lastModified: SITE_RELEASE_LASTMOD,
+      changeFrequency: "weekly",
+      priority: 1,
+    },
+  ];
+  for (const book of books) {
+    entries.push({
+      url: `${STORY_SITE_URL}/${book.slug}`,
+      lastModified: SITE_RELEASE_LASTMOD,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    });
+    for (const chapter of listPublishedChapters(book.slug)) {
+      entries.push({
+        url: `${STORY_SITE_URL}/${book.slug}/${chapter.chapterSlug}`,
+        lastModified: chapter.publishedAt || SITE_RELEASE_LASTMOD,
+        changeFrequency: "monthly",
+        priority: 0.8,
+      });
+    }
+  }
+  return entries;
+}
+
 // /home is intentionally absent: PWA app launcher, noindex,follow (batch D).
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const host = (await headers()).get("host");
+  if (isStoryHostHeader(host)) {
+    return storyHostSitemap();
+  }
   return [
     {
       ...withLangAlternates("/"),

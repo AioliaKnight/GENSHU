@@ -1,6 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { getSupabasePublicConfig } from "@/lib/supabase/config";
+import { getGenshuAuthCookieOptions, hostnameFromHostHeader, mergeGenshuAuthCookieOptions } from "@/lib/supabase/cookieOptions";
 import { sanitizeReturnTo } from "@/lib/auth/sessionCrypto";
 
 type SupportedOtpType = "magiclink" | "email" | "signup" | "recovery" | "invite" | "email_change";
@@ -76,14 +77,16 @@ export async function GET(request: NextRequest) {
     const response = clearReturnCookie(NextResponse.redirect(destUrl, { status: 302 }));
     response.headers.set("Cache-Control", "no-store");
 
+    const hostname = hostnameFromHostHeader(request.headers.get("host"));
     const supabase = createServerClient(cfg.url, cfg.publishableKey, {
+      cookieOptions: getGenshuAuthCookieOptions(hostname),
       cookies: {
         getAll() {
           return request.cookies.getAll();
         },
         setAll(cookiesToSet) {
           cookiesToSet.forEach(({ name, value, options }) => {
-            response.cookies.set(name, value, options);
+            response.cookies.set(name, value, mergeGenshuAuthCookieOptions(hostname, options));
           });
         },
       },

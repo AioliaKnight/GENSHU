@@ -7,7 +7,7 @@
 <!-- AUTO-SYNC:ROADMAP-BASELINE:START -->
 ## 1. 現行系統基準（v12.382）與待解瓶頸
 
-截至 `v12.382`（`package.json 12.382.0` · SW `v82` · 103 座引擎 · 108 座詞庫 `3898.6 KB / 59,430 行` · 246 個公開路由 · 19 支 API），專案已完成以下關鍵地基：
+截至 `v12.382`（`package.json 12.382.0` · SW `v82` · 103 座引擎 · 108 座詞庫 `3898.6 KB / 59,430 行` · 246 個公開路由 · 20 支 API），專案已完成以下關鍵地基：
 <!-- AUTO-SYNC:ROADMAP-BASELINE:END -->
 
 - **零外部 AI 依賴的確定性架構**：全站已完全移除天機顧問（`/api/consult`、`MasterConsultantModal`）與外部 LLM（`OPENAI_*`）串接；核心排盤與塔羅占卜 100% 離線確定性運算，達成毫秒級推演與零 Token 成本。

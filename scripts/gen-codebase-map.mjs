@@ -19,6 +19,7 @@ const LAYERS = [
   { id: "renderers", title: "Layer · `src/lib/renderers`", dir: "src/lib/renderers", exts: [".ts"] },
   { id: "panels", title: "Layer · `src/components/panels`", dir: "src/components/panels", exts: [".tsx", ".ts"] },
   { id: "tarot", title: "Layer · `src/features/tarot`", dir: "src/features/tarot", exts: [".ts", ".tsx"] },
+  { id: "story", title: "Layer · `src/features/story`", dir: "src/features/story", exts: [".ts", ".tsx"] },
   { id: "api", title: "Layer · `src/app/api`", dir: "src/app/api", exts: [".ts"] },
   { id: "scripts", title: "Layer · `scripts`", dir: "scripts", exts: [".mjs", ".js", ".py"] },
 ];

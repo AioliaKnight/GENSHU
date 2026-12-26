@@ -1,7 +1,8 @@
 import { createServerClient } from "@supabase/ssr";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { getSupabasePublicConfig, getSupabaseSecretKey } from "./config";
+import { getGenshuAuthCookieOptions, hostnameFromHostHeader, mergeGenshuAuthCookieOptions } from "./cookieOptions";
 
 /**
  * Creates a request-scoped Supabase Server Client wired to Next.js cookies.
@@ -12,7 +13,10 @@ export async function createSupabaseServerClient(): Promise<SupabaseClient | nul
   if (!cfg) return null;
 
   const cookieStore = await cookies();
+  const headerStore = await headers();
+  const hostname = hostnameFromHostHeader(headerStore.get("host"));
   return createServerClient(cfg.url, cfg.publishableKey, {
+    cookieOptions: getGenshuAuthCookieOptions(hostname),
     cookies: {
       getAll() {
         return cookieStore.getAll();
@@ -20,7 +24,7 @@ export async function createSupabaseServerClient(): Promise<SupabaseClient | nul
       setAll(cookiesToSet) {
         try {
           cookiesToSet.forEach(({ name, value, options }) => {
-            cookieStore.set(name, value, options);
+            cookieStore.set(name, value, mergeGenshuAuthCookieOptions(hostname, options));
           });
         } catch {
           // Called from a Server Component where setting cookies is not permitted;

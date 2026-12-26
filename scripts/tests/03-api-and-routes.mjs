@@ -581,4 +581,6 @@ export async function run(ctx) {
     }
   });
 
+  const { runStoryChecks } = await import("./06-story-parser.mjs");
+  await runStoryChecks(ctx);
 }
