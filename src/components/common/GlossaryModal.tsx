@@ -9,7 +9,6 @@ import type { GlossaryEntry } from "@/lib/glossary";
 import type { ZiWeiStarClassic } from "@/lib/data/ziweiStarsDB";
 import type { TarotSuit } from "@/lib/data/tarot78DB";
 import type { UnifiedSearchHit, UnifiedTargetTab } from "@/lib/data/unifiedKnowledgeRegistry";
-import { KB_MANIFEST } from "@/lib/data/kbManifest.generated";
 import type {
   KbCanonBookKey,
   KbCanonBookPayloads,
@@ -109,7 +108,18 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
   const [cyclesSub, setCyclesSub] = useState<"fengshui" | "mountains24" | "nakshatra27" | "numprof">("fengshui");
   const [numHdSub, setNumHdSub] = useState<"81num" | "hd36" | "astro12" | "houses12">("81num");
   const [query, setQuery] = useState("");
+  const [visibleCount, setVisibleCount] = useState(12);
+  const [lastSystemTab, setLastSystemTab] = useState<EncyclopediaTab>("ziwei");
   const searchInputRef = useRef<HTMLInputElement | null>(null);
+  const scrollRef = useRef<HTMLDivElement | null>(null);
+
+  const SYSTEM_TABS: EncyclopediaTab[] = ["cycles", "tarot78", "runes24", "ziwei", "iching", "jiazi", "numhd"];
+  const selectTab = (tab: EncyclopediaTab) => {
+    if (SYSTEM_TABS.includes(tab)) setLastSystemTab(tab);
+    setLibTab(tab);
+    setVisibleCount(12);
+    requestAnimationFrame(() => scrollRef.current?.scrollTo({ top: 0 }));
+  };
 
   // Server-backed on-demand Knowledge Base state (eliminates ~500KB+ static client bundle)
   const [metaData, setMetaData] = useState<KbMetaPayload | null>(
@@ -330,8 +340,8 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
       onOpenChange={(next) => {
         if (!next) onClose();
       }}
-      title={`十脈典籍百科與資料庫管理（${totalRecordCount.toLocaleString()}+ 條目）`}
-      description={`跨 ${tableCount} 座典籍庫伺服器按需檢索（${KB_MANIFEST.dbFileCount} 模組 · ${kangxiCharCount.toLocaleString()}+ 康熙字 · ${skillCount} 套推演脈絡）`}
+      title="十脈典籍百科"
+      description={`${totalRecordCount.toLocaleString()}+ 條目 · 跨 ${tableCount} 座典籍庫 `}
       icon={<BookMarked className="w-4 h-4" />}
       maxWidthClass="sm:max-w-4xl"
       contentClassName="max-h-[90dvh]"
@@ -339,38 +349,68 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
     >
       {/* Top 10 Unified Library & Vault Tabs — Full Visibility Grid on Mobile, Wrap on Desktop */}
       <div className="px-4 sm:px-5 pt-2.5 pb-2 border-b border-[var(--border-subtle)] space-y-2.5 bg-[var(--bg-card)] shrink-0">
-        <div role="tablist" aria-label="十脈典籍庫分類" className="grid grid-cols-2 sm:flex sm:flex-wrap gap-1.5">
+        {/* Layer 1: read by intent; Layer 2: systems only when chosen */}
+        <div role="tablist" aria-label="典籍百科分類" className="grid grid-cols-4 gap-1.5">
           {(
             [
-              ["glossary", glossaryCount > 0 ? `術語百科 (${glossaryCount})` : "術語百科", ScrollText],
-              ["canons", "古籍書庫 (590+)", BookOpen],
-              ["cycles", "風水・星宿・靈數", Orbit],
-              ["tarot78", "偉特塔羅 (78)", Wand2],
-              ["runes24", "古弗薩克盧恩 (24)", Compass],
-              ["ziwei", "紫微星格 (44)", Layers],
-              ["iching", "64卦與閘門", Sparkles],
-              ["jiazi", "六十甲子 (60)", Compass],
-              ["numhd", "81數理・通道・星盤", BookMarked],
-              ["vault", `資料庫管理・${skillCount} 脈絡`, Database],
+              ["glossary", glossaryCount > 0 ? `術語 ${glossaryCount}` : "術語", ScrollText],
+              ["canons", "古籍書庫", BookOpen],
+              ["systems", "系統圖鑑", Layers],
+              ["vault", "資料庫", Database],
             ] as const
-          ).map(([k, lbl, Icon]) => (
-            <button
-              key={k}
-              type="button"
-              onClick={() => setLibTab(k)}
-              role="tab"
-              aria-selected={libTab === k}
-              className={`px-2.5 sm:px-3 py-1.5 rounded-xl text-[11.5px] sm:text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-all touch-manipulation min-w-0 ${
-                libTab === k
-                  ? "btn-imperial "
-                  : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)] btn-tactile"
-              }`}
-            >
-              <Icon className="w-3.5 h-3.5 shrink-0" />
-              <span className="truncate">{lbl}</span>
-            </button>
-          ))}
+          ).map(([k, lbl, Icon]) => {
+            const active =
+              k === "systems" ? SYSTEM_TABS.includes(libTab) : libTab === k;
+            return (
+              <button
+                key={k}
+                type="button"
+                onClick={() => selectTab(k === "systems" ? lastSystemTab : k)}
+                role="tab"
+                aria-selected={active}
+                className={`min-h-[44px] px-1.5 rounded-xl text-xs sm:text-[13px] font-bold flex items-center justify-center gap-1 cursor-pointer transition-all touch-manipulation min-w-0 ${
+                  active
+                    ? "btn-imperial"
+                    : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)] btn-tactile"
+                }`}
+              >
+                <Icon className="w-3.5 h-3.5 shrink-0 hidden min-[380px]:block" />
+                <span className="truncate">{lbl}</span>
+              </button>
+            );
+          })}
         </div>
+        {SYSTEM_TABS.includes(libTab) && (
+          <div role="tablist" aria-label="系統圖鑑分類" className="flex flex-wrap gap-1.5">
+            {(
+              [
+                ["ziwei", "紫微星格 (44)", Layers],
+                ["iching", "64卦與閘門", Sparkles],
+                ["tarot78", "偉特塔羅 (78)", Wand2],
+                ["cycles", "風水・星宿・靈數", Orbit],
+                ["jiazi", "六十甲子 (60)", Compass],
+                ["runes24", "古弗薩克盧恩 (24)", Compass],
+                ["numhd", "81數理・通道・星盤", BookMarked],
+              ] as const
+            ).map(([k, lbl, Icon]) => (
+              <button
+                key={k}
+                type="button"
+                onClick={() => selectTab(k)}
+                role="tab"
+                aria-selected={libTab === k}
+                className={`min-h-[40px] px-3 rounded-full text-xs font-bold flex items-center gap-1.5 cursor-pointer touch-manipulation ${
+                  libTab === k
+                    ? "pill-cinnabar"
+                    : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                }`}
+              >
+                <Icon className="w-3.5 h-3.5 shrink-0" />
+                {lbl}
+              </button>
+            ))}
+          </div>
+        )}
 
         {/* Unified Cross-Database Instant Search */}
         <div className="relative">
@@ -378,10 +418,10 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
           <input
             ref={searchInputRef}
             type="text"
-            placeholder={`跨 ${tableCount} 座典籍庫全域搜尋：窮通、滴天髓、三命通會、大六壬、青龍返首、軒轅十四、骨髓賦、喜用神...`}
+            placeholder="搜尋術語、古籍、星曜… 例：貪狼、窮通、喜用神"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            className="w-full pl-9 pr-14 py-2 text-xs sm:text-sm rounded-xl surface-elevated focus:outline-none focus:ring-1 focus:ring-[var(--accent-gold)]"
+            onChange={(e) => { setQuery(e.target.value); setVisibleCount(12); }}
+            className="w-full min-h-[48px] pl-10 pr-12 py-2.5 text-base sm:text-sm rounded-xl surface-elevated focus:outline-none focus:ring-1 focus:ring-[var(--accent-gold)]"
           />
           {query ? (
             <button
@@ -402,17 +442,17 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
       </div>
 
       {/* Scrollable Content Area (Popular Chips, Cross-DB Quick Hits, Sub-Filters & All Entries) */}
-      <div className="flex-1 min-h-0 p-4 sm:p-5 overflow-y-auto overscroll-contain space-y-3 pb-[max(1.75rem,env(safe-area-inset-bottom))]">
+      <div ref={scrollRef} className="flex-1 min-h-0 px-4 py-3 sm:p-5 overflow-y-auto overscroll-contain space-y-3 pb-[max(1.75rem,env(safe-area-inset-bottom))]">
         {/* 1-Tap Popular Encyclopedia Search Chips (Full Wrap, Zero Horizontal Scroll) */}
         {!query && libTab !== "vault" && (
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="text-xs text-[var(--text-muted)] shrink-0">熱門檢索：</span>
-            {["天乙貴人", "調候用神", "欽天四化", "元堂爻", "三奇貴人", "生命之樹", "十二分度", "九運", "門迫"].map((kw) => (
+            {["天乙貴人", "調候用神", "欽天四化"].map((kw) => (
               <button
                 key={kw}
                 type="button"
                 onClick={() => setQuery(kw)}
-                className="text-xs px-2 py-0.5 rounded-full surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-[var(--text-muted)] hover:text-[var(--text-main)] shrink-0 cursor-pointer transition-colors"
+                className="min-h-[38px] text-xs px-3 rounded-full surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-[var(--text-muted)] hover:text-[var(--text-main)] shrink-0 cursor-pointer transition-colors"
               >
                 {kw}
               </button>
@@ -437,7 +477,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                   <button
                     key={g.tab}
                     type="button"
-                    onClick={() => setLibTab(g.tab)}
+                    onClick={() => selectTab(g.tab)}
                     className="text-xs px-2 py-0.5 rounded-full pill-gold font-bold cursor-pointer hover:opacity-90 transition-opacity"
                   >
                     {g.label} ({g.count})
@@ -451,7 +491,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                   <button
                     key={hit.id}
                     type="button"
-                    onClick={() => setLibTab(hit.targetTab)}
+                    onClick={() => selectTab(hit.targetTab)}
                     className="w-full text-left surface-card rounded-lg p-2 text-[11.5px] space-y-0.5 border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] transition-colors cursor-pointer"
                   >
                     <div className="text-xs font-bold tone-indigo truncate">{hit.source}</div>
@@ -468,28 +508,44 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
 
         {/* Contextual Sub-Filters — Full Wrap, Zero Horizontal Scroll */}
         {libTab === "glossary" && (
-          <div className="flex flex-wrap gap-1.5">
-            {CATEGORIES.map((c) => {
-              const cnt =
-                c === "全部"
-                  ? glossaryList.length
-                  : glossaryList.filter((x) => x.category === c).length;
-              return (
-                <button
-                  key={c}
-                  type="button"
-                  onClick={() => setCat(c)}
-                  className={`px-2.5 py-1 rounded-full text-[11.5px] font-semibold shrink-0 cursor-pointer ${
-                    cat === c
-                      ? "pill-cinnabar font-bold"
-                      : "surface-elevated text-[var(--text-muted)]"
-                  }`}
-                >
-                  {c} ({cnt})
-                </button>
-              );
-            })}
-          </div>
+          <>
+            <label className="flex sm:hidden items-center gap-2 text-xs font-bold text-[var(--text-muted)]">
+              分類
+              <select
+                aria-label="術語分類"
+                value={cat}
+                onChange={(e) => { setCat(e.target.value as typeof cat); setVisibleCount(12); }}
+                className="flex-1 min-h-[44px] rounded-xl surface-elevated px-3 text-base text-[var(--text-main)]"
+              >
+                {CATEGORIES.map((c) => {
+                  const cnt = c === "全部" ? glossaryList.length : glossaryList.filter((x) => x.category === c).length;
+                  return <option key={c} value={c}>{c}（{cnt}）</option>;
+                })}
+              </select>
+            </label>
+            <div className="hidden sm:flex flex-wrap gap-1.5">
+              {CATEGORIES.map((c) => {
+                const cnt =
+                  c === "全部"
+                    ? glossaryList.length
+                    : glossaryList.filter((x) => x.category === c).length;
+                return (
+                  <button
+                    key={c}
+                    type="button"
+                    onClick={() => { setCat(c); setVisibleCount(12); }}
+                    className={`min-h-[40px] px-3 rounded-full text-xs font-semibold shrink-0 cursor-pointer ${
+                      cat === c
+                        ? "pill-cinnabar font-bold"
+                        : "surface-elevated text-[var(--text-muted)]"
+                    }`}
+                  >
+                    {c} ({cnt})
+                  </button>
+                );
+              })}
+            </div>
+          </>
         )}
 
         {libTab === "cycles" && (
@@ -506,7 +562,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                 key={k}
                 type="button"
                 onClick={() => setCyclesSub(k)}
-                className={`px-2.5 py-1 rounded-full text-[11.5px] font-semibold shrink-0 cursor-pointer ${
+                className={`min-h-[40px] px-3 rounded-full text-xs font-semibold shrink-0 cursor-pointer ${
                   cyclesSub === k
                     ? "pill-cinnabar font-bold"
                     : "surface-elevated text-[var(--text-muted)]"
@@ -525,7 +581,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                 key={s.id}
                 type="button"
                 onClick={() => setTarotSuit(s.id)}
-                className={`px-2.5 py-1 rounded-full text-[11.5px] font-semibold shrink-0 cursor-pointer ${
+                className={`min-h-[40px] px-3 rounded-full text-xs font-semibold shrink-0 cursor-pointer ${
                   tarotSuit === s.id
                     ? "pill-cinnabar font-bold"
                     : "surface-elevated text-[var(--text-muted)]"
@@ -544,7 +600,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                 key={a}
                 type="button"
                 onClick={() => setRuneAett(a)}
-                className={`px-2.5 py-1 rounded-full text-[11.5px] font-semibold shrink-0 cursor-pointer ${
+                className={`min-h-[40px] px-3 rounded-full text-xs font-semibold shrink-0 cursor-pointer ${
                   runeAett === a
                     ? "pill-cinnabar font-bold"
                     : "surface-elevated text-[var(--text-muted)]"
@@ -563,7 +619,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                 key={t}
                 type="button"
                 onClick={() => setZiweiTier(t)}
-                className={`px-2.5 py-1 rounded-full text-[11.5px] font-semibold shrink-0 cursor-pointer ${
+                className={`min-h-[40px] px-3 rounded-full text-xs font-semibold shrink-0 cursor-pointer ${
                   ziweiTier === t
                     ? "pill-cinnabar font-bold"
                     : "surface-elevated text-[var(--text-muted)]"
@@ -589,7 +645,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                 key={k}
                 type="button"
                 onClick={() => setNumHdSub(k)}
-                className={`px-2.5 py-1 rounded-full text-[11.5px] font-semibold shrink-0 cursor-pointer ${
+                className={`min-h-[40px] px-3 rounded-full text-xs font-semibold shrink-0 cursor-pointer ${
                   numHdSub === k
                     ? "pill-cinnabar font-bold"
                     : "surface-elevated text-[var(--text-muted)]"
@@ -626,7 +682,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
         {!sectionLoading && !sectionError && libTab === "glossary" && (
           <div className="flex items-center justify-between gap-2 text-[11.5px] text-[var(--text-muted)] pb-0.5">
             <span>
-              顯示 <strong className="text-[var(--text-main)] font-mono tabular-nums">{filteredGlossary.length}</strong> / {glossaryList.length} 筆術語（支援空白分隔多關鍵字交集搜尋）
+              顯示 <strong className="text-[var(--text-main)] font-mono tabular-nums">{filteredGlossary.length}</strong> / {glossaryList.length} 筆術語 · 點「詳解」慢慢讀
             </span>
             {(cat !== "全部" || query.trim() !== "") && (
               <button
@@ -644,32 +700,54 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
         )}
         {!sectionLoading && !sectionError && libTab === "glossary" &&
           (filteredGlossary.length > 0 ? (
-            filteredGlossary.map((item) => (
-              <div key={item.term} className="surface-elevated rounded-xl p-3.5 sm:p-4 space-y-2">
-                <div className="flex items-center justify-between gap-2 flex-wrap">
-                  <h4 className="font-serif-editorial font-bold text-sm tone-cinnabar">
-                    {item.term}
-                  </h4>
-                  <div className="flex items-center gap-1.5">
-                    {item.sourceBook && (
-                      <span className="text-[11.5px] px-2 py-0.5 rounded-full pill-gold font-medium">
-                        {item.sourceBook}
+            <>
+              {filteredGlossary.slice(0, visibleCount).map((item) => (
+                <article
+                  key={item.term}
+                  className="surface-elevated rounded-2xl px-4 py-4 sm:p-5 space-y-2.5 [content-visibility:auto] [contain-intrinsic-size:auto_180px]"
+                >
+                  <div className="flex items-start justify-between gap-2 flex-wrap">
+                    <h4 className="font-serif-editorial font-bold text-base sm:text-lg leading-snug tone-cinnabar">
+                      {item.term}
+                    </h4>
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      {item.sourceBook && (
+                        <span className="text-[11.5px] px-2 py-1 rounded-full pill-gold font-medium">
+                          {item.sourceBook}
+                        </span>
+                      )}
+                      <span className="text-[11.5px] px-2 py-1 rounded-full surface-card text-[var(--text-muted)]">
+                        {item.category}
                       </span>
-                    )}
-                    <span className="text-[11.5px] px-2 py-0.5 rounded-full surface-card text-[var(--text-muted)]">
-                      {item.category}
-                    </span>
+                    </div>
                   </div>
-                </div>
-                <p className="text-xs font-semibold text-[var(--text-main)]">{item.short}</p>
-                <p className="text-xs text-[var(--text-muted)] leading-relaxed">{item.detail}</p>
-                <div className="text-[11.5px] px-3 py-2 rounded-lg pill-gold font-medium">
-                  <span className="font-bold mr-1">實戰判讀：</span>{item.practicalTip}
-                </div>
-              </div>
-            ))
+                  <p className="text-sm sm:text-[15px] font-semibold leading-[1.75] text-[var(--text-main)]">{item.short}</p>
+                  <details open={query.trim().length > 0} className="group">
+                    <summary className="min-h-[40px] flex items-center text-xs font-bold tone-gold cursor-pointer touch-manipulation list-none [&::-webkit-details-marker]:hidden">
+                      詳解與實戰判讀
+                      <span aria-hidden="true" className="ml-1.5 transition-transform group-open:rotate-90">›</span>
+                    </summary>
+                    <div className="space-y-2.5 pt-1">
+                      <p className="text-[13.5px] sm:text-sm text-[var(--text-muted)] leading-[1.85]">{item.detail}</p>
+                      <div className="text-[13px] leading-[1.75] px-3.5 py-2.5 rounded-xl pill-gold font-medium">
+                        <span className="font-bold mr-1">實戰判讀：</span>{item.practicalTip}
+                      </div>
+                    </div>
+                  </details>
+                </article>
+              ))}
+              {visibleCount < filteredGlossary.length && (
+                <button
+                  type="button"
+                  onClick={() => setVisibleCount((n) => n + 12)}
+                  className="w-full min-h-[48px] rounded-xl surface-elevated border border-[var(--border-subtle)] text-sm font-bold cursor-pointer touch-manipulation"
+                >
+                  展開更多術語（已顯示 {Math.min(visibleCount, filteredGlossary.length)} / {filteredGlossary.length}）
+                </button>
+              )}
+            </>
           ) : (
-            <p className="text-center text-xs text-[var(--text-muted)] py-8">
+            <p className="text-center text-sm text-[var(--text-muted)] py-8 leading-relaxed">
               查無符合「{query}」的術語條目，請嘗試切換其他典籍分頁。
             </p>
           ))}

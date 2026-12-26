@@ -337,7 +337,7 @@ async function runInteractiveFlows(browser, baseUrl) {
     await page.locator('button[aria-label="開啟十脈典籍百科"]').first().click();
     const dialog = page.getByRole("dialog");
     await dialog.waitFor({ state: "visible", timeout: 8000 });
-    const searchInput = dialog.locator('input[placeholder*="全域搜尋"]').first();
+    const searchInput = dialog.locator('input[placeholder*="搜尋術語"]').first();
     const [kbResp] = await Promise.all([
       page.waitForResponse((r) => r.url().includes("/api/kb?q="), { timeout: 12000 }),
       searchInput.fill("紫微"),
