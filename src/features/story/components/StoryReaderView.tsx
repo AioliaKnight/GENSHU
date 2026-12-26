@@ -102,11 +102,11 @@ export function StoryReaderView({
       <StoryMasthead bookSlug={book.slug} chapterTitle={chapter.title} />
 
       <div className="sticky top-14 z-20 border-b border-[var(--border-subtle)] bg-[color-mix(in_srgb,var(--bg-page)_94%,transparent)]">
-        <div className="mx-auto flex max-w-3xl flex-wrap items-center gap-2 px-4 py-2">
+        <div className="mx-auto flex max-w-3xl flex-nowrap items-center gap-2 overflow-x-auto px-4 py-2">
           <button
             type="button"
             onClick={() => setTocOpen((open) => !open)}
-            className="inline-flex min-h-10 items-center rounded-md border border-[var(--border-subtle)] px-3 text-[0.85rem]"
+            className="inline-flex min-h-10 shrink-0 items-center rounded-md border border-[var(--border-subtle)] px-3 text-[0.85rem]"
           >
             目錄
           </button>
@@ -134,14 +134,6 @@ export function StoryReaderView({
               {line === "tight" ? "緊" : line === "normal" ? "適中" : "寬"}
             </button>
           ))}
-          <button
-            type="button"
-            onClick={() => updatePrefs({ showDesignerNotes: !prefs.showDesignerNotes })}
-            className="inline-flex min-h-10 items-center rounded-md border border-[var(--border-subtle)] px-3 text-[0.85rem]"
-          >
-            {prefs.showDesignerNotes ? "純小說" : "幕後設定手札"}
-            <span className="ml-2 text-[0.75rem] text-[var(--text-muted)]">預留會員</span>
-          </button>
         </div>
         {tocOpen ? (
           <nav className="mx-auto max-w-3xl space-y-2 px-4 pb-3">
@@ -177,40 +169,17 @@ export function StoryReaderView({
           </section>
         ) : (
           <>
-            {prefs.showDesignerNotes && document.specNote ? (
-              <aside className="mt-6 rounded-lg border border-[var(--border-subtle)] px-4 py-3">
-                <p className="mb-2 text-[0.8rem] tracking-[0.16em] text-[var(--accent-brand)]">專案規格與章節規劃</p>
-                <ul className="space-y-2 text-[0.95rem] text-[var(--text-muted)]">
-                  {document.specNote.items.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </aside>
-            ) : null}
 
             <article className="mt-8">
               {document.sections.map((section) => (
                 <section key={section.id} className="mb-10">
                   <StoryMarkdownBlocks
-                    blocks={visibleBlocks(section, prefs.showDesignerNotes).filter(
+                    blocks={visibleBlocks(section, false).filter(
                       (block) => block.type !== "spec" && !isManuscriptTitleBlock(block, chapter.title)
                     )}
                     fontSizeClass={FONT_CLASS[prefs.fontSize]}
                     lineHeightClass={LINE_CLASS[prefs.lineHeight]}
                   />
-                  {prefs.showDesignerNotes
-                    ? section.dynamicSlots.map((slot) => (
-                        <aside
-                          key={slot.id}
-                          className="mt-4 rounded-lg border border-[var(--border-subtle)] px-4 py-3"
-                        >
-                          <p className="mb-2 text-[0.8rem] tracking-[0.16em] text-[var(--accent-brand)]">
-                            動態台詞插槽｜{slot.title}
-                          </p>
-                          <p className="text-[0.95rem] leading-7 text-[var(--text-muted)]">{slot.instruction}</p>
-                        </aside>
-                      ))
-                    : null}
                 </section>
               ))}
             </article>

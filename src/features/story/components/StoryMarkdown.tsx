@@ -110,24 +110,6 @@ export function StoryMarkdownBlocks({
             </div>
           );
         }
-        if (block.type === "designer_note" || block.type === "spec") {
-          const note = block.note;
-          return (
-            <aside
-              key={note.id}
-              className="rounded-lg border border-[var(--border-subtle)] bg-[color-mix(in_srgb,var(--accent-brand)_8%,transparent)] px-4 py-3"
-            >
-              <p className="mb-2 text-[0.8rem] tracking-[0.16em] text-[var(--accent-brand)]">
-                {note.kind === "spec" ? "專案規格與章節規劃" : `幕後設定手札｜${note.title}`}
-              </p>
-              <ul className="space-y-2 text-[0.95rem] text-[var(--text-muted)]">
-                {note.items.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </aside>
-          );
-        }
         return null;
       })}
     </div>

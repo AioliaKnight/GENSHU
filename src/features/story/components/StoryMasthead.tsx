@@ -48,7 +48,7 @@ export function StoryMasthead({
               href={bookHref}
               className="inline-flex min-h-10 items-center rounded-md border border-[var(--border-subtle)] px-3 text-[0.85rem] text-[var(--text-main)]"
             >
-              目錄
+              作品頁
             </Link>
           ) : null}
           <button
