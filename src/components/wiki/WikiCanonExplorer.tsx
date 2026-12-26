@@ -43,6 +43,7 @@ export function WikiCanonExplorer({
   externalSearching?: boolean;
   externalError?: string;
 }) {
+  const [showAllGlossary, setShowAllGlossary] = useState(false);
   const [category, setCategory] = useState<(typeof GLOSSARY_CATEGORIES)[number]>("全部");
   const [localHits, setLocalHits] = useState<KbSearchResponse["hits"]>([]);
   const [localSearching, setLocalSearching] = useState(false);
@@ -178,7 +179,7 @@ export function WikiCanonExplorer({
                 return (
                   <article
                     key={hit.id}
-                    className="surface-card rounded-lg p-4 border border-[var(--border-subtle)] space-y-2.5"
+                    className="surface-card rounded-lg p-4 border border-[var(--border-subtle)] space-y-2.5 [content-visibility:auto] [contain-intrinsic-size:auto_220px]"
                   >
                     <h4 className="font-serif-editorial font-medium text-base text-[var(--text-main)]">
                       {hit.title}
@@ -233,10 +234,10 @@ export function WikiCanonExplorer({
           </p>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-            {filteredGlossary.map((entry) => (
+            {(showAllGlossary || q || category !== "全部" ? filteredGlossary : filteredGlossary.slice(0, 24)).map((entry) => (
               <article
                 key={entry.term}
-                className="surface-card rounded-lg p-4 border border-[var(--border-subtle)] space-y-2.5"
+                className="surface-card rounded-lg p-4 border border-[var(--border-subtle)] space-y-2.5 [content-visibility:auto] [contain-intrinsic-size:auto_220px]"
               >
                 <div className="flex items-start justify-between gap-2 flex-wrap">
                   <h3 className="font-serif-editorial font-medium text-base text-[var(--text-main)]">
@@ -255,6 +256,17 @@ export function WikiCanonExplorer({
                 </Link>
               </article>
             ))}
+          </div>
+        )}
+        {!showAllGlossary && !q && category === "全部" && filteredGlossary.length > 24 && (
+          <div className="flex justify-center pt-1">
+            <button
+              type="button"
+              onClick={() => setShowAllGlossary(true)}
+              className="min-h-[44px] px-5 rounded-full text-sm font-medium surface-card border border-[var(--border-strong)] text-[var(--text-main)] hover:border-[var(--accent-brand)] transition-colors cursor-pointer touch-manipulation"
+            >
+              展開全部 {filteredGlossary.length} 則術語
+            </button>
           </div>
         )}
       </div>

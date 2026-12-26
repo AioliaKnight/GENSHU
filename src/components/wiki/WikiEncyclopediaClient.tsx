@@ -6,7 +6,6 @@ import { Search, X } from "lucide-react";
 import { BrandEmblem, BrandLockup, SongColophonRule } from "@/components/common/BrandEmblem";
 import { ClassicalProseBlock } from "@/components/common/ClassicalProseBlock";
 import { SongCornerMarks, SongExhibitionPlate, SongFolioRunningLine } from "@/components/common/EditorialPrimitives";
-import { GenshuHallIcon, type HallIconId } from "@/components/brand/GenshuHallIcons";
 import { PublicSiteMasthead } from "@/components/layout/PublicSiteMasthead";
 import { WikiCanonExplorer } from "@/components/wiki/WikiCanonExplorer";
 import type { KbSearchResponse } from "@/lib/kbApiTypes";
@@ -17,14 +16,13 @@ type WikiTab = "patterns" | "stars" | "palaces" | "domains" | "mansions" | "cano
 const WIKI_TABS: ReadonlyArray<{
   id: WikiTab;
   label: string;
-  icon: HallIconId;
 }> = [
-  { id: "patterns", label: "83 古典格局", icon: "ziwei" },
-  { id: "stars", label: "14 主星", icon: "ziwei" },
-  { id: "palaces", label: "12 宮位", icon: "ziwei" },
-  { id: "domains", label: "6 大專論", icon: "personal" },
-  { id: "mansions", label: "28 星宿", icon: "timing" },
-  { id: "canon", label: "全典籍與術語", icon: "overview" },
+  { id: "patterns", label: "83 古典格局" },
+  { id: "stars", label: "14 主星" },
+  { id: "palaces", label: "12 宮位" },
+  { id: "domains", label: "6 大專論" },
+  { id: "mansions", label: "28 星宿" },
+  { id: "canon", label: "全典籍與術語" },
 ];
 
 const PATTERN_CATEGORIES = [
@@ -37,7 +35,8 @@ const PATTERN_CATEGORIES = [
   "險峻破局格",
 ];
 
-const INITIAL_PATTERN_LIMIT = 16;
+const INITIAL_PATTERN_LIMIT = 8;
+const INITIAL_MANSION_LIMIT = 8;
 
 function isWikiTab(value: string | null): value is WikiTab {
   return WIKI_TABS.some((tab) => tab.id === value);
@@ -58,6 +57,7 @@ export function WikiEncyclopediaClient({
   const [query, setQuery] = useState("");
   const [patternCat, setPatternCat] = useState<string>("全部");
   const [showAllPatterns, setShowAllPatterns] = useState(false);
+  const [showAllMansions, setShowAllMansions] = useState(false);
   const [urlReady, setUrlReady] = useState(false);
 
   // Lifted /api/kb search state so cross-tab hit counts stay accurate regardless of active tab
@@ -226,8 +226,22 @@ export function WikiEncyclopediaClient({
   const jumpToTab = (next: WikiTab) => {
     setTab(next);
     window.requestAnimationFrame(() => {
-      document.getElementById(`wiki-panel-${next}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+      const panel = document.getElementById(`wiki-panel-${next}`);
+      if (!panel) return;
+      const top = panel.getBoundingClientRect().top;
+      // Only reposition when the panel start is off-screen; never yank mid-read.
+      if (top < 0 || top > window.innerHeight) {
+        panel.scrollIntoView({ behavior: "auto", block: "start" });
+      }
     });
+  };
+
+  const group: "ziwei" | "mansions" | "canon" =
+    tab === "mansions" ? "mansions" : tab === "canon" ? "canon" : "ziwei";
+  const groupHits = {
+    ziwei: hitCounts.patterns + hitCounts.stars + hitCounts.palaces + hitCounts.domains,
+    mansions: hitCounts.mansions,
+    canon: hitCounts.canon,
   };
 
   return (
@@ -236,7 +250,7 @@ export function WikiEncyclopediaClient({
       <main id="main-content" className="flex-1 px-4 py-5 sm:px-6 lg:px-10">
         <div className="max-w-6xl mx-auto space-y-5">
           {/* Compact 2-Column Editorial Hero on Desktop, Search-First on Mobile */}
-          <header className="relative antique-frame archival-corner-frame rounded-lg p-4 sm:p-6 space-y-4 overflow-hidden">
+          <header className="relative antique-frame archival-corner-frame rounded-lg p-4 sm:p-6 space-y-3 overflow-hidden">
             <div className="song-hero-glaze" aria-hidden="true" />
             <SongCornerMarks size="md" />
             <div
@@ -257,7 +271,7 @@ export function WikiEncyclopediaClient({
                   >
                     返回玄樞書房
                   </Link>
-                  <div className="flex flex-wrap items-center gap-1.5 text-xs font-mono">
+                  <div className="hidden sm:flex flex-wrap items-center gap-1.5 text-xs font-mono">
                     <span className="tag-slip pill-cinnabar font-medium">
                       {catalog.counts.ziweiPatterns83} 格局
                     </span>
@@ -274,12 +288,12 @@ export function WikiEncyclopediaClient({
                 </div>
 
                 <div className="space-y-1.5">
-                  <SongFolioRunningLine label="典藏百科 · ARCHIVAL KNOWLEDGE GRAPH" />
-                  <h1 className="font-serif-editorial text-2xl sm:text-3xl font-medium tracking-[0.04em]">
-                    GENSHU | 玄樞公開典籍知識圖譜百科
+                  <div className="hidden sm:block"><SongFolioRunningLine label="典藏百科 · ARCHIVAL KNOWLEDGE GRAPH" /></div>
+                  <h1 className="font-serif-editorial text-[22px] sm:text-3xl font-medium tracking-[0.04em]">
+                    玄樞百科<span className="hidden sm:inline">・公開典籍知識圖譜</span>
                   </h1>
-                  <p className="text-sm text-[var(--text-secondary)] leading-[1.8]">
-                    收錄紫微古典格局、十四主星、十二宮、六大專論、二十八宿與跨系統全典籍即時檢索。
+                  <p className="text-[13.5px] sm:text-sm text-[var(--text-secondary)] leading-[1.7]">
+                    查格局、主星、宮位、星宿與術語，白話對照原典。
                   </p>
                 </div>
               </div>
@@ -295,91 +309,101 @@ export function WikiEncyclopediaClient({
               </div>
             </div>
 
-            {/* Search Input + Single Unified Tab Bar (Zero Duplicate Hit Row) */}
-            <div className="relative z-10 flex flex-col gap-3 pt-1">
-              <div className="relative flex-1">
-                <Search className="w-4 h-4 text-[var(--text-muted)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                <input
-                  type="search"
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder="搜尋格局、主星、宮位、星宿、術語或原典（如：殺破狼、窮通寶鑑、角木蛟）…"
-                  aria-label="搜尋百科條目與術語"
-                  className="w-full min-h-[40px] pl-9 pr-10 py-2 text-base sm:text-sm rounded-lg surface-card border border-[var(--border-strong)]/60 focus:outline-none focus:border-[var(--accent-brand)]"
-                />
-                {query ? (
-                  <button
-                    type="button"
-                    onClick={() => setQuery("")}
-                    aria-label="清除搜尋關鍵字"
-                    className="absolute right-1.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-md inline-flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--text-main)]"
-                  >
-                    <X className="w-4 h-4" aria-hidden="true" />
-                  </button>
-                ) : null}
-              </div>
+          </header>
 
-              <div
-                role="tablist"
-                aria-label="百科分類"
-                className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-1.5"
-              >
-                {WIKI_TABS.map((item) => {
-                  const active = tab === item.id;
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={active}
-                      id={`wiki-tab-${item.id}`}
-                      aria-controls={`wiki-panel-${item.id}`}
-                      onClick={() => jumpToTab(item.id)}
-                      className={`min-h-[40px] px-3 py-1.5 rounded-lg font-medium inline-flex items-center justify-center gap-1.5 cursor-pointer touch-manipulation transition-all ${
-                        active
-                          ? "btn-imperial"
-                          : "surface-card border border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
-                      }`}
-                    >
-                      <GenshuHallIcon id={item.icon} size={18} decorative />
-                      <span className="truncate">{item.label}</span>
-                      {q ? (
-                        <span className="ml-0.5 font-mono text-[11.5px] tabular-nums">
-                          {item.id === "canon" && canonSearching ? "…" : hitCounts[item.id]}
-                        </span>
-                      ) : null}
-                    </button>
-                  );
-                })}
-              </div>
-
-              {q ? (
-                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-muted)]">
-                  <span>
-                    關鍵字「{query.trim()}」跨分類合計{" "}
-                    <span className="font-mono text-[var(--text-main)] tabular-nums">
-                      {totalHits}
-                    </span>{" "}
-                    筆命中{canonSearching ? "（全典籍檢索中…）" : ""}
-                  </span>
-                  {showEmpty ? (
-                    <span className="text-[var(--text-secondary)]">
-                      {totalHits > 0
-                        ? "目前分頁無命中，請點上方帶有數字的分頁切換。"
-                        : "所有分類皆無命中，可縮短關鍵字再試。"}
-                    </span>
-                  ) : null}
-                </div>
+          {/* Sticky query bar: search + layered taxonomy stays reachable while scrolling long lists */}
+          <div className="sticky top-2 z-30 space-y-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)]/95 p-2.5 shadow-sm backdrop-blur">
+            <div className="relative">
+              <Search className="w-4 h-4 text-[var(--text-muted)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="搜尋格局、主星、宮位、星宿、術語（如：殺破狼）"
+                aria-label="搜尋百科條目與術語"
+                className="w-full min-h-[44px] pl-9 pr-10 py-2 text-base sm:text-sm rounded-lg surface-card border border-[var(--border-strong)]/60 focus:outline-none focus:border-[var(--accent-brand)]"
+              />
+              {query ? (
+                <button
+                  type="button"
+                  onClick={() => setQuery("")}
+                  aria-label="清除搜尋關鍵字"
+                  className="absolute right-1 top-1/2 -translate-y-1/2 w-10 h-10 rounded-md inline-flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                >
+                  <X className="w-4 h-4" aria-hidden="true" />
+                </button>
               ) : null}
             </div>
-          </header>
+
+            {/* Layer 1: by question */}
+            <div role="tablist" aria-label="百科分類" className="grid grid-cols-3 gap-1.5">
+              {([
+                { id: "ziwei", label: "紫微條目", target: (tab === "mansions" || tab === "canon" ? "patterns" : tab) as WikiTab, hits: groupHits.ziwei },
+                { id: "mansions", label: "二十八宿", target: "mansions" as WikiTab, hits: groupHits.mansions },
+                { id: "canon", label: "典籍與術語", target: "canon" as WikiTab, hits: groupHits.canon },
+              ] as const).map((g) => (
+                <button
+                  key={g.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={group === g.id}
+                  onClick={() => jumpToTab(g.target)}
+                  className={`min-h-[44px] px-2 rounded-lg text-[14px] font-medium cursor-pointer touch-manipulation transition-colors ${
+                    group === g.id
+                      ? "btn-imperial"
+                      : "surface-card border border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                  }`}
+                >
+                  {g.label}
+                  {q ? <span className="ml-1 font-mono text-[11.5px] tabular-nums">{g.id === "canon" && canonSearching ? "…" : g.hits}</span> : null}
+                </button>
+              ))}
+            </div>
+
+            {/* Layer 2: ziwei sub-categories */}
+            {group === "ziwei" && (
+              <div className="grid grid-cols-4 gap-1.5" role="group" aria-label="紫微條目分類">
+                {WIKI_TABS.filter((t) => t.id !== "mansions" && t.id !== "canon").map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    aria-pressed={tab === item.id}
+                    onClick={() => jumpToTab(item.id)}
+                    className={`min-h-[40px] px-1 rounded-lg text-[13px] font-medium cursor-pointer touch-manipulation transition-colors ${
+                      tab === item.id
+                        ? "btn-imperial"
+                        : "surface-card border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-main)]"
+                    }`}
+                  >
+                    {item.label.replace(/^\d+\s*/, "")}
+                    {q ? <span className="ml-0.5 font-mono text-[11.5px] tabular-nums">{hitCounts[item.id]}</span> : null}
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {q ? (
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-1 px-0.5 text-xs text-[var(--text-muted)]">
+                <span>
+                  「{query.trim()}」共 <span className="font-mono text-[var(--text-main)] tabular-nums">{totalHits}</span> 筆
+                  {canonSearching ? "（典籍檢索中…）" : ""}
+                </span>
+                {showEmpty && totalHits > 0 ? (
+                  <span className="text-[var(--text-secondary)]">本分類無命中，點上方有數字的分類查看。</span>
+                ) : totalHits === 0 && !canonSearching ? (
+                  <span className="text-[var(--text-secondary)]">皆無命中，縮短關鍵字再試。</span>
+                ) : null}
+              </div>
+            ) : null}
+          </div>
+
 
           {tab === "patterns" && !showEmpty && (
             <section
               id="wiki-panel-patterns"
               role="tabpanel"
               aria-labelledby="wiki-tab-patterns"
-              className="space-y-4"
+              className="space-y-4 scroll-mt-40"
             >
               <div className="flex flex-wrap items-center gap-1.5 text-xs" role="group" aria-label="格局分類">
                 {PATTERN_CATEGORIES.map((cat) => (
@@ -415,7 +439,7 @@ export function WikiEncyclopediaClient({
                   return (
                     <article
                       key={p.id}
-                      className="surface-card rounded-lg p-4 border border-[var(--border-subtle)] space-y-3 text-[13.5px] sm:text-sm hover:border-[var(--accent-brand)]/50 transition-colors"
+                      className="surface-card rounded-lg p-4 border border-[var(--border-subtle)] space-y-3 text-[13.5px] sm:text-sm hover:border-[var(--accent-brand)]/50 transition-colors [content-visibility:auto] [contain-intrinsic-size:auto_300px]"
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div className="flex items-center gap-2 flex-wrap">
@@ -471,12 +495,12 @@ export function WikiEncyclopediaClient({
               id="wiki-panel-stars"
               role="tabpanel"
               aria-labelledby="wiki-tab-stars"
-              className="grid grid-cols-1 md:grid-cols-2 gap-3.5"
+              className="grid grid-cols-1 md:grid-cols-2 gap-3.5 scroll-mt-40"
             >
               {filteredStars.map((st) => (
                 <article
                   key={st.starName}
-                  className="surface-card rounded-lg p-4 border border-[var(--border-subtle)] space-y-3 text-[13.5px] sm:text-sm hover:border-[var(--accent-brand)]/50 transition-colors"
+                  className="surface-card rounded-lg p-4 border border-[var(--border-subtle)] space-y-3 text-[13.5px] sm:text-sm hover:border-[var(--accent-brand)]/50 transition-colors [content-visibility:auto] [contain-intrinsic-size:auto_300px]"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <h2 className="font-serif-editorial font-medium text-base tone-cinnabar">
@@ -519,12 +543,12 @@ export function WikiEncyclopediaClient({
               id="wiki-panel-palaces"
               role="tabpanel"
               aria-labelledby="wiki-tab-palaces"
-              className="grid grid-cols-1 md:grid-cols-2 gap-3.5"
+              className="grid grid-cols-1 md:grid-cols-2 gap-3.5 scroll-mt-40"
             >
               {filteredPalaces.map((pal) => (
                 <article
                   key={pal.palaceName}
-                  className="surface-card rounded-lg p-4 border border-[var(--border-subtle)] space-y-3 text-[13.5px] sm:text-sm hover:border-[var(--accent-brand)]/50 transition-colors"
+                  className="surface-card rounded-lg p-4 border border-[var(--border-subtle)] space-y-3 text-[13.5px] sm:text-sm hover:border-[var(--accent-brand)]/50 transition-colors [content-visibility:auto] [contain-intrinsic-size:auto_300px]"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <h2 className="font-serif-editorial font-medium text-base tone-brand">
@@ -554,7 +578,7 @@ export function WikiEncyclopediaClient({
               id="wiki-panel-domains"
               role="tabpanel"
               aria-labelledby="wiki-tab-domains"
-              className="space-y-3"
+              className="space-y-3 scroll-mt-40"
             >
               <p className="text-[14px] leading-[1.8] text-[var(--text-secondary)]">
                 六大專論為本頁綜論，直接展開便於對照人生軸線；若要讀單一格局、主星、宮位或星宿，請點選對應獨立條目。
@@ -595,12 +619,12 @@ export function WikiEncyclopediaClient({
               id="wiki-panel-mansions"
               role="tabpanel"
               aria-labelledby="wiki-tab-mansions"
-              className="grid grid-cols-1 sm:grid-cols-2 gap-3"
+              className="grid grid-cols-1 sm:grid-cols-2 gap-3 scroll-mt-40"
             >
-              {filteredMansions.map((m) => (
+              {(showAllMansions || q ? filteredMansions : filteredMansions.slice(0, INITIAL_MANSION_LIMIT)).map((m) => (
                 <article
                   key={m.name}
-                  className="surface-card rounded-lg p-3.5 border border-[var(--border-subtle)] space-y-2 text-[13px] leading-[1.7]"
+                  className="surface-card rounded-lg p-3.5 border border-[var(--border-subtle)] space-y-2 text-[13px] leading-[1.7] [content-visibility:auto] [contain-intrinsic-size:auto_260px]"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <h2 className="font-serif-editorial font-medium text-sm text-[var(--text-main)]">
@@ -632,8 +656,20 @@ export function WikiEncyclopediaClient({
             </section>
           )}
 
+          {tab === "mansions" && !showAllMansions && !q && filteredMansions.length > INITIAL_MANSION_LIMIT && (
+            <div className="flex justify-center pt-1">
+              <button
+                type="button"
+                onClick={() => setShowAllMansions(true)}
+                className="min-h-[44px] px-5 rounded-full text-sm font-medium surface-card border border-[var(--border-strong)] text-[var(--text-main)] hover:border-[var(--accent-brand)] transition-colors cursor-pointer touch-manipulation"
+              >
+                展開全部 {filteredMansions.length} 星宿
+              </button>
+            </div>
+          )}
+
           {tab === "canon" && (
-            <div id="wiki-panel-canon" role="tabpanel" aria-labelledby="wiki-tab-canon">
+            <div id="wiki-panel-canon" role="tabpanel" aria-labelledby="wiki-tab-canon" className="scroll-mt-40">
               <WikiCanonExplorer
                 glossary={catalog.glossary}
                 query={query}

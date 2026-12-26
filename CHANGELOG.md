@@ -2,6 +2,10 @@
 
 > Active recent releases (`v12.230`–latest). Older historical releases are preserved in [`docs/archive/CHANGELOG_ARCHIVE.md`](./docs/archive/CHANGELOG_ARCHIVE.md).
 
+## [12.387.0] - 2026-12-27
+### Changed
+- **百科手機閱讀與查詢分層重構**：六分頁平鋪改兩層分類（第一層按問題分「紫微條目／二十八宿／典籍與術語」，紫微內第二層「古典格局／主星／宮位／大專論」）；搜尋與分類改吸頂查詢列，捲長列表隨時可查，搜尋命中數在兩層分類上直接顯示；手機表頭瘦身（標題單行、刪計數 pills 與英文眉題，表頭 544→188px、首張卡 759→585px 進首屏）；格局首批 16→8、星宿 28→8、術語 167→24 分批展開（全典籍分頁頁高 49,940→7,753px），卡片加 content-visibility 捲動效能；分頁切換不再 smooth 捲動拉扯，只在面板離屏時定位。引擎與條目內容不動。
+
 ## [12.385.0] - 2026-12-26
 ### Fixed
 - **CI sync:audit 修復**：story 批次合併後 CODEBASE_MAP 與 PROJECT_STATE 生成檔未同步，導致 main CI verify 早期失敗；重新 map:sync＋docs:sync 對齊計數。引擎與功能不動。
