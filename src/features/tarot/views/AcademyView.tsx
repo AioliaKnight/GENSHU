@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { getActiveDecanForDate, getTarotArtworkPath, TAROT_78_DECK, type TarotSuit } from "../core";
 import {
   ACADEMY_COMBO_BANK,
@@ -260,6 +260,22 @@ export function AcademyView() {
   } = useTarotApp();
 
   const [section, setSection] = useState<AcademySection>("quiz");
+  const sectionMountedRef = useRef(false);
+  // Switching academy sections replaces content of very different heights
+  // (practice alone is ~14k px). Without a reset the nested app scroller
+  // keeps the old offset and the new section opens sunk below blank space.
+  useEffect(() => {
+    if (!sectionMountedRef.current) {
+      sectionMountedRef.current = true;
+      return;
+    }
+    const scroller = document.getElementById("tarot-app-scroll-container");
+    if (scroller) {
+      requestAnimationFrame(() => {
+        scroller.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+      });
+    }
+  }, [section]);
   const [quizMode, setQuizMode] = useState<AcademyQuizMode>("scenario");
   const [difficulty, setDifficulty] = useState<AcademyDifficulty>("advanced");
   const [quizPool, setQuizPool] = useState<QuizPool>("all");
@@ -725,7 +741,7 @@ export function AcademyView() {
   return (
     <div className="space-y-4 sm:space-y-5">
       {/* Header + Mastery Rank Badge */}
-      <div className="surface-card rounded-[3px] p-4 sm:p-5 space-y-3.5">
+      <div className="surface-card rounded-[3px] p-3.5 sm:p-5 space-y-3 sm:space-y-3.5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <p className="text-[11.5px] uppercase tracking-[0.2em] font-display-latin text-[var(--accent-starlight)]">
@@ -734,7 +750,7 @@ export function AcademyView() {
             <h2 className="text-[18px] sm:text-[19px] font-serif-editorial font-semibold text-[var(--text-main)] mt-0.5 leading-snug">
               塔羅學院・系統知識與高階實戰測驗
             </h2>
-            <p className="text-[13.5px] text-[var(--text-secondary)] mt-1 leading-[1.7]">
+            <p className="hidden sm:block text-[13.5px] text-[var(--text-secondary)] mt-1 leading-[1.7]">
               結合 1909 偉特圖像化「逆位解讀九式」、四層解牌權重與元素交互、提問改寫教練、Leitner 5 箱隨機翻卡與 112 題 11 模式零套話實戰測驗（含找碴避坑）。
             </p>
           </div>
@@ -758,7 +774,7 @@ export function AcademyView() {
           return (
             <div className="flex flex-wrap items-center justify-between gap-2 rounded-[3px] border border-[var(--gold-on-dark)]/35 bg-[var(--bg-reading-well)] px-3.5 py-2.5">
               <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[12.5px]">
-                <span className="font-semibold text-[var(--gold-on-dark)]">今日太陽旬度</span>
+                <span className="font-semibold text-[var(--accent-gold)]">今日太陽旬度</span>
                 <span className="text-[var(--text-main)] font-medium">
                   {todayDecan.sign} {todayDecan.degreeRange}（{todayDecan.dateRange}）
                 </span>
@@ -788,7 +804,7 @@ export function AcademyView() {
         })()}
 
         {/* 7 Mobile-Friendly Section Tabs */}
-        <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-7 gap-1 rounded-[3px] bg-[var(--bg-card-elevated)] p-1 border border-[var(--border-subtle)]">
+        <div className="grid grid-cols-4 lg:grid-cols-7 gap-1 rounded-[3px] bg-[var(--bg-card-elevated)] p-1 border border-[var(--border-subtle)]">
           {SECTION_TABS.map((t) => {
             const Icon = t.icon;
             const active = section === t.id;

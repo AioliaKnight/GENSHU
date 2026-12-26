@@ -268,6 +268,12 @@ export function TarotProvider({
         const scroller = document.getElementById("tarot-app-scroll-container");
         if (scroller) {
           scroller.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+          // Re-assert after the new tab commits: on iOS Safari a retained
+          // scroll offset on the nested scroller can leave the new tab
+          // sunk below a blank half-screen.
+          requestAnimationFrame(() => {
+            scroller.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+          });
         }
         window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
       }

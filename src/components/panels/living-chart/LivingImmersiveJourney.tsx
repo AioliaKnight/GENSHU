@@ -346,7 +346,7 @@ export function LivingImmersiveJourney({
 
         {/* Unobstructed Spirit Stage + Upright Dialogue */}
         <div className="grid grid-cols-1 md:grid-cols-12">
-          <div className="relative aspect-[4/4] sm:aspect-[16/10] md:col-span-5 md:aspect-auto md:min-h-[420px] overflow-hidden bg-[color-mix(in_srgb,var(--accent-brand)_10%,var(--bg-card))] border-b md:border-b-0 md:border-r border-[var(--border-subtle)]">
+          <div className="relative aspect-[4/5] md:col-span-5 md:aspect-auto md:min-h-[420px] overflow-hidden bg-[color-mix(in_srgb,var(--accent-brand)_10%,var(--bg-card))] border-b md:border-b-0 md:border-r border-[var(--border-subtle)]">
             <Image
               src={spirit.artworkSrc}
               alt={spirit.name}
@@ -563,7 +563,7 @@ export function LivingImmersiveJourney({
         <div className="space-y-5 p-4 sm:p-6">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-stretch">
             {/* Unobstructed Portrait Stage */}
-            <div className="relative aspect-[4/4] sm:aspect-[16/10] md:col-span-5 md:aspect-auto md:min-h-[340px] overflow-hidden rounded-lg border border-[var(--border-subtle)] bg-[color-mix(in_srgb,var(--accent-brand)_10%,var(--bg-card))]">
+            <div className="relative aspect-[4/5] md:col-span-5 md:aspect-auto md:min-h-[340px] overflow-hidden rounded-lg border border-[var(--border-subtle)] bg-[color-mix(in_srgb,var(--accent-brand)_10%,var(--bg-card))]">
               <Image
                 src={hero.src}
                 alt={hero.label}

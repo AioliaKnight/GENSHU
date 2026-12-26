@@ -47,7 +47,7 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `src/components/panels/NatalChartPanel.tsx` | 1710 |
 | `src/components/panels/RunesPanel.tsx` | 2107 |
 | `src/components/StudioAppClient.tsx` | 1788 |
-| `src/features/tarot/views/AcademyView.tsx` | 2477 |
+| `src/features/tarot/views/AcademyView.tsx` | 2493 |
 | `src/features/tarot/views/AtlasView.tsx` | 1633 |
 | `src/lib/engines/crossVerificationEngine.ts` | 1607 |
 | `src/lib/engines/overallSynthesisEngine.ts` | 1570 |
@@ -333,7 +333,7 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `src/features/tarot/app/AppSwitcherMenu.tsx` | 251 | — | 1 | `src/features/tarot/app/TarotAppShell.tsx` | `src/features/tarot/app/TarotAppShell.tsx` | — |
 | `src/features/tarot/app/standaloneConfig.ts` | 33 | — | 7 | `src/app/tarot-app/manifest.webmanifest/route.ts`, `src/app/tarot-app/page.tsx`, `src/features/tarot/app/AppSwitcherMenu.tsx`, `src/features/tarot/app/TarotAppShell.tsx` | `src/app/tarot-app/manifest.webmanifest/route.ts`, `src/app/tarot-app/page.tsx`, `src/features/tarot/app/AppSwitcherMenu.tsx`, `src/features/tarot/app/TarotAppShell.tsx` | — |
 | `src/features/tarot/app/TarotAppShell.tsx` | 562 | — | 2 | `src/app/tarot-app/page.tsx`, `src/components/panels/TarotPanel.tsx` | `src/app/tarot-app/page.tsx`, `src/components/panels/TarotPanel.tsx` | — |
-| `src/features/tarot/app/TarotProvider.tsx` | 631 | — | 13 | `src/features/tarot/app/TarotAppShell.tsx`, `src/features/tarot/components/GoldenDawnDecanLab.tsx`, `src/features/tarot/components/PhysicalReadingLoggerPanel.tsx`, `src/features/tarot/components/QuickYesNoOracleCard.tsx` | `src/features/tarot/app/TarotAppShell.tsx`, `src/features/tarot/components/GoldenDawnDecanLab.tsx`, `src/features/tarot/components/PhysicalReadingLoggerPanel.tsx`, `src/features/tarot/components/QuickYesNoOracleCard.tsx` | — |
+| `src/features/tarot/app/TarotProvider.tsx` | 637 | — | 13 | `src/features/tarot/app/TarotAppShell.tsx`, `src/features/tarot/components/GoldenDawnDecanLab.tsx`, `src/features/tarot/components/PhysicalReadingLoggerPanel.tsx`, `src/features/tarot/components/QuickYesNoOracleCard.tsx` | `src/features/tarot/app/TarotAppShell.tsx`, `src/features/tarot/components/GoldenDawnDecanLab.tsx`, `src/features/tarot/components/PhysicalReadingLoggerPanel.tsx`, `src/features/tarot/components/QuickYesNoOracleCard.tsx` | — |
 | `src/features/tarot/brand/TarotLogo.tsx` | 197 | — | 3 | `src/features/tarot/app/AppSwitcherMenu.tsx`, `src/features/tarot/app/TarotAppShell.tsx`, `src/features/tarot/views/SettingsDrawer.tsx` | `src/features/tarot/app/AppSwitcherMenu.tsx`, `src/features/tarot/app/TarotAppShell.tsx`, `src/features/tarot/views/SettingsDrawer.tsx` | — |
 | `src/features/tarot/brand/TarotSplashLoader.tsx` | 425 | — | 1 | `src/features/tarot/app/TarotAppShell.tsx` | `src/features/tarot/app/TarotAppShell.tsx` | — |
 | `src/features/tarot/components/CardComparisonPanel.tsx` | 273 | — | 1 | `src/features/tarot/views/AtlasView.tsx` | `src/features/tarot/views/AtlasView.tsx` | — |
@@ -359,7 +359,7 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `src/features/tarot/platform/types.ts` | 99 | — | 5 | `src/features/tarot/app/AppSwitcherMenu.tsx`, `src/features/tarot/app/TarotAppShell.tsx`, `src/features/tarot/app/TarotProvider.tsx`, `src/features/tarot/platform/webAdapter.ts` | `src/features/tarot/app/AppSwitcherMenu.tsx`, `src/features/tarot/app/TarotAppShell.tsx`, `src/features/tarot/app/TarotProvider.tsx`, `src/features/tarot/platform/webAdapter.ts` | `scripts/tests/01-classic-engines.mjs`, `scripts/tests/02-living-chart.mjs`, `scripts/tests/04-editorial-guards.mjs` |
 | `src/features/tarot/platform/webAdapter.ts` | 174 | — | 1 | `src/features/tarot/app/TarotProvider.tsx` | `src/features/tarot/app/TarotProvider.tsx` | — |
 | `src/features/tarot/views/AcademyResourcesLab.tsx` | 517 | — | 1 | `src/features/tarot/views/AcademyView.tsx` | `src/features/tarot/views/AcademyView.tsx` | — |
-| `src/features/tarot/views/AcademyView.tsx` | 2477 | >1500L | 1 | `src/features/tarot/app/TarotAppShell.tsx` | `src/features/tarot/app/TarotAppShell.tsx` | — |
+| `src/features/tarot/views/AcademyView.tsx` | 2493 | >1500L | 1 | `src/features/tarot/app/TarotAppShell.tsx` | `src/features/tarot/app/TarotAppShell.tsx` | — |
 | `src/features/tarot/views/AchievementsSection.tsx` | 479 | — | 1 | `src/features/tarot/views/AcademyView.tsx` | `src/features/tarot/views/AcademyView.tsx` | — |
 | `src/features/tarot/views/AtlasView.tsx` | 1633 | >1500L | 1 | `src/features/tarot/app/TarotAppShell.tsx` | `src/features/tarot/app/TarotAppShell.tsx` | — |
 | `src/features/tarot/views/FlashcardLabSection.tsx` | 502 | — | 1 | `src/features/tarot/views/AcademyView.tsx` | `src/features/tarot/views/AcademyView.tsx` | — |

@@ -2,6 +2,11 @@
 
 > Active recent releases (`v12.230`–latest). Older historical releases are preserved in [`docs/archive/CHANGELOG_ARCHIVE.md`](./docs/archive/CHANGELOG_ARCHIVE.md).
 
+## [12.377.0] - 2026-12-26
+### Fixed
+- **塔羅學院手機 UIUX 與捲動**：學院表頭收斂（手機隱藏長說明、分段改 4 欄不孤兒、旬度標籤改文字金），正逆九式去框中框改髮絲線分隔、翻轉／牌典按鈕放大至 40px；分段與底部分頁切換後捲動重置到頂，捲動容器防錨定跳動、手機頂欄取消 backdrop-blur 降低 iOS 長頁繪製負擔。
+- **活盤今日立繪框回到原生 4:5**：修正方形＋橫式裁切踩到立繪不可裁切守衛、main CI 連續失敗的問題；桌面版面不變。
+
 ## [12.376.0] - 2026-12-24
 ### Fixed
 - **百科 soften() 不再單字改寫古典術語**：`wikiArticles.ts` 只替換 `大凶`／`吉凶`／`凶煞`／`極凶`／`逢凶` 等整詞恐嚇用語，保留 `刑忌夾印`、`無吉見煞`、`得吉化`、`見忌則`、`招忌`、`化忌`、`吉星`、`祿存`。`04-editorial-guards` 新增 137 篇回歸守衛。

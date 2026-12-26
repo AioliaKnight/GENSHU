@@ -183,7 +183,7 @@ function ReversedMethodVisualCard({
   const isPrecedingMethod = Boolean(item.precedingCardId);
 
   return (
-    <article className="rounded-[3px] bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-4 flex flex-col justify-between gap-3.5">
+    <article className="border-t border-[var(--border-subtle)] pt-4 flex flex-col justify-between gap-3.5 [content-visibility:auto] [contain-intrinsic-size:auto_560px]">
       {/* Header Row */}
       <div className="space-y-2">
         <div className="flex items-start justify-between gap-2.5">
@@ -212,7 +212,7 @@ function ReversedMethodVisualCard({
       </div>
 
       {/* Visual Card Stage: Real 1909 RWS Full-Bleed Artwork with Interactive 180° Flip */}
-      <div className="rounded-[3px] bg-[var(--bg-card)] border border-[var(--border-subtle)] p-3 space-y-2.5">
+      <div className="space-y-2.5">
         {isPrecedingMethod && item.precedingCardId ? (
           <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
             {/* Preceding Card (Upright Lesson) */}
@@ -300,7 +300,7 @@ function ReversedMethodVisualCard({
                   <button
                     type="button"
                     onClick={() => setLocalOverride(!isReversed)}
-                    className="inline-flex items-center gap-1 px-2 py-1 rounded-[4px] border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] text-[11.5px] font-medium text-[var(--text-main)] hover:border-[var(--accent-starlight)] transition-colors touch-manipulation"
+                    className="inline-flex items-center gap-1 px-2.5 min-h-[40px] rounded-[4px] border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] text-[12px] font-medium text-[var(--text-main)] hover:border-[var(--accent-starlight)] transition-colors touch-manipulation"
                   >
                     <RotateCw className="w-3 h-3 text-[var(--accent-starlight)]" />
                     翻轉
@@ -308,7 +308,7 @@ function ReversedMethodVisualCard({
                   <button
                     type="button"
                     onClick={() => onOpenCard(displayCardId)}
-                    className="inline-flex items-center gap-1 px-2 py-1 rounded-[4px] border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[11.5px] text-[var(--text-secondary)] hover:text-[var(--accent-starlight)] transition-colors touch-manipulation"
+                    className="inline-flex items-center gap-1 px-2.5 min-h-[40px] rounded-[4px] border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[12px] text-[var(--text-secondary)] hover:text-[var(--accent-starlight)] transition-colors touch-manipulation"
                   >
                     <BookOpen className="w-3 h-3" />
                     牌典
@@ -504,7 +504,7 @@ export function ReversedNineVisualSection() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-x-3.5 gap-y-5">
           {filteredMethods.map((item) => (
             <ReversedMethodVisualCard
               key={item.num}

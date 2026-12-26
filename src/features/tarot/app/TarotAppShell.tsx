@@ -138,7 +138,7 @@ function TarotAppShellInner() {
       <header
         className={
           mode === "standalone"
-            ? "shrink-0 md:sticky md:top-0 z-40 w-full border-b border-[var(--border-subtle)] border-t-2 border-t-[var(--accent-starlight)] bg-[var(--bg-card)]/95 backdrop-blur-md"
+            ? "shrink-0 md:sticky md:top-0 z-40 w-full border-b border-[var(--border-subtle)] border-t-2 border-t-[var(--accent-starlight)] bg-[var(--bg-card)] md:bg-[var(--bg-card)]/95 md:backdrop-blur-md"
             : "antique-frame border-t-2 border-t-[var(--accent-starlight)] bg-[var(--bg-card)] px-3.5 py-2.5 sm:px-5 sm:py-3 mb-4 rounded-[3px] flex flex-col gap-2"
         }
         style={
@@ -377,7 +377,7 @@ function TarotAppShellInner() {
         id={mode === "standalone" ? "tarot-app-scroll-container" : undefined}
         className={`${
           mode === "standalone"
-            ? "flex-1 min-h-0 overflow-y-auto overscroll-y-contain md:overflow-visible w-full max-w-6xl mx-auto px-3 sm:px-6 pt-3.5 sm:pt-5"
+            ? "flex-1 min-h-0 overflow-y-auto overscroll-y-contain [overflow-anchor:none] md:overflow-visible w-full max-w-6xl mx-auto px-3 sm:px-6 pt-3.5 sm:pt-5"
             : ""
         } ${
           ambientPlaying ? "pb-16 md:pb-20" : "pb-4 md:pb-10"

@@ -801,7 +801,7 @@ export function buildHomeJsonLd(): Record<string, unknown> {
 }
 
 /** Deterministic release timestamp shared by sitemap & structured data (SSOT) */
-export const SITE_RELEASE_LASTMOD = new Date("2026-12-24T00:00:00.000Z");
+export const SITE_RELEASE_LASTMOD = new Date("2026-12-26T00:00:00.000Z");
 /**
  * Content lastmod tiers (SEO batch C): static content keeps the date its
  * content actually last changed, instead of moving with every release.
