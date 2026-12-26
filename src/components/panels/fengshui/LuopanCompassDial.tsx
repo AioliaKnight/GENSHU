@@ -262,25 +262,18 @@ export function LuopanCompassDial({
         </div>
       </div>
 
-      {/* Default-On Sensor Status & 1-Tap iOS Permission Banner */}
+      {/* Sensor permission: single-line entry (header pill mirrors this state) */}
       {mounted && sensorMode === "needs_permission" && (
         <button
           type="button"
           onClick={onRequestMobileCompass}
-          className="w-full rounded-xl px-3 py-2.5 bg-[var(--accent-cinnabar)]/9 border border-[var(--accent-cinnabar)]/35 hover:border-[var(--accent-cinnabar)] text-left flex items-center justify-between gap-2 cursor-pointer transition-all active:scale-[0.99] z-10"
+          className="w-full min-h-[44px] rounded-xl px-3 py-2 bg-[var(--accent-cinnabar)]/9 border border-[var(--accent-cinnabar)]/35 text-left flex items-center justify-between gap-2 cursor-pointer active:scale-[0.99] z-10"
         >
-          <div className="space-y-0.5 min-w-0">
-            <div className="text-[11.5px] font-bold tone-cinnabar flex items-center gap-1.5">
-              <Smartphone className="w-3.5 h-3.5 shrink-0" />
-              iPhone 實景感測已就緒（需點此授權）
-            </div>
-            <p className="text-[11.5px] text-[var(--text-muted)]">
-              受限於 iOS 系統安全規範，輕觸一次允許方向感測器即自動隨身測向
-            </p>
-          </div>
-          <span className="px-2.5 py-1 rounded-lg btn-imperial text-[11.5px] font-bold shrink-0">
-            立即開啟
+          <span className="text-[11.5px] font-bold tone-cinnabar flex items-center gap-1.5 min-w-0">
+            <Smartphone className="w-3.5 h-3.5 shrink-0" />
+            <span className="truncate">iPhone 實景感測已就緒，點此授權隨身測向</span>
           </span>
+          <span className="px-2.5 py-1 rounded-lg btn-imperial text-[11.5px] font-bold shrink-0">立即開啟</span>
         </button>
       )}
       {mounted && sensorMode === "live" && hasLiveSignal && (

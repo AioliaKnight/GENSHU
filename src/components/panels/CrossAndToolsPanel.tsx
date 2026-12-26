@@ -1,6 +1,5 @@
 "use client";
 
-import { SongFolioRunningLine } from "@/components/common/EditorialPrimitives";
 import { BrandEmblem, CelestialArchivalBackdrop } from "@/components/common/BrandEmblem";
 import React, { useState } from "react";
 import { readUrlSubTab, scrollPageToTop, syncUrlSubTab } from "@/lib/urlSync";
@@ -80,7 +79,7 @@ export function CompatAndTimingPanel({
       {toolsSubTab === "luopan" ? (
         <div className="space-y-4 animate-tab-enter">
           {fengShui && (
-            <section className="relative antique-frame archival-corner-frame rounded-xl p-4 sm:p-6 space-y-4 overflow-hidden">
+            <section className="relative antique-frame archival-corner-frame rounded-xl p-3.5 sm:p-6 space-y-3 overflow-hidden">
               <div className="song-hero-glaze" aria-hidden="true" />
               <CelestialArchivalBackdrop align="right" motif="sumi" />
               <div
@@ -89,17 +88,7 @@ export function CompatAndTimingPanel({
               >
                 <BrandEmblem size={42} variant="outline" className="!bg-transparent border-[var(--accent-gold)]/35" />
               </div>
-              <div className="relative z-10 flex flex-wrap items-end justify-between gap-2 pb-3 border-b border-[var(--border-subtle)]/75 sm:pr-12">
-                <div className="space-y-1.5 min-w-0">
-                  <SongFolioRunningLine label="卷十七・奇門風水" />
-                  <h2 className="folio-title">
-                    二十四山玄空飛星羅盤 × 九運方位
-                  </h2>
-                </div>
-                <span className="text-[11.5px] font-mono text-[var(--text-muted)]">
-                  {fengShui.kuaName} · 旺 {fengShui.annualHighlights.topProsperityDir.split("（")[0]}
-                </span>
-              </div>
+              <h2 className="sr-only">二十四山玄空飛星羅盤 × 九運方位</h2>
               <FengShuiLuopan
                 fengShui={fengShui}
                 selectedDirection={selectedPalaceDir}
@@ -142,7 +131,14 @@ export function CompatAndTimingPanel({
               </button>
             </div>
           </details>
-          <YangzhaiGuaCard />
+          <details className="surface-card rounded-xl px-4 py-3 group">
+            <summary className="cursor-pointer list-none flex min-h-[40px] items-center justify-between gap-2 text-sm font-medium">
+              <span>我與我家・陽宅卦</span>
+              <span className="text-xs text-[var(--text-muted)] font-semibold group-open:hidden">展開</span>
+              <span className="text-xs text-[var(--text-muted)] font-semibold hidden group-open:inline">收合</span>
+            </summary>
+            <div className="pt-3"><YangzhaiGuaCard /></div>
+          </details>
         </div>
       ) : (
         <div className="animate-tab-enter">

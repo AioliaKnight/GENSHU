@@ -108,7 +108,7 @@ export function LuopanInsightTabs({
           }`}
         >
           <Compass className="w-3.5 h-3.5 shrink-0" />
-          <span className="truncate">白話判讀</span>
+          <span className="truncate">為什麼</span>
         </button>
         <button
           type="button"
@@ -118,7 +118,7 @@ export function LuopanInsightTabs({
           }`}
         >
           <Home className="w-3.5 h-3.5 shrink-0" />
-          <span className="truncate">陽宅六域</span>
+          <span className="truncate">我家六域</span>
         </button>
         <button
           type="button"
@@ -536,6 +536,10 @@ export function LuopanInsightTabs({
 
           {gridMode === "qimen" ? (
             <div className="space-y-3">
+              <p className="text-xs leading-relaxed text-[var(--text-muted)]">
+                拆補定局 · {liveQimen.jieQi}{liveQimen.yuanName} · {liveQimen.dunType}{liveQimen.juNumber}局 · 旬首{liveQimen.xunHead} · 值符{liveQimen.zhiFuStar} · 值使{liveQimen.zhiShiDoor}落{liveQimen.zhiShiDirection}
+                <br />主客：{liveQimen.hostGuestRelation.relationLabel}，{liveQimen.hostGuestRelation.verdict}（○空亡先緩 · 馬驛馬利動）
+              </p>
               <div className="grid grid-cols-3 gap-2">
                 {liveQimen.palaces.map((qp) => {
                   const isSelected = facingMountain.dir === qp.direction;
@@ -562,7 +566,7 @@ export function LuopanInsightTabs({
                       <div className="flex items-center justify-between text-[11.5px]">
                         <span className="font-bold tone-indigo">{qp.deity}</span>
                         <span className="text-[var(--text-muted)]">
-                          {qp.direction}
+                          {qp.palaceName} {qp.direction}
                           {qp.isHorse ? " 馬" : ""}
                           {qp.isVoid ? "○" : ""}
                         </span>

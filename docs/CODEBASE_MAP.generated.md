@@ -221,18 +221,18 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `src/components/panels/compat/VedicAndHdCompatSection.tsx` | 195 | — | 1 | `src/components/panels/CompatibilityStudioPanel.tsx` | `src/components/panels/CompatibilityStudioPanel.tsx` | — |
 | `src/components/panels/CompatibilityStudioPanel.tsx` | 962 | — | 1 | `src/components/panels/CompatTimingPage.tsx` | `src/components/panels/CompatTimingPage.tsx` | `scripts/tests/04-editorial-guards.mjs` |
 | `src/components/panels/CompatTimingPage.tsx` | 164 | — | 1 | `src/components/StudioAppClient.tsx` | `src/components/StudioAppClient.tsx` | `scripts/tests/03-api-and-routes.mjs` |
-| `src/components/panels/CrossAndToolsPanel.tsx` | 154 | — | 1 | `src/components/StudioAppClient.tsx` | `src/components/StudioAppClient.tsx` | — |
+| `src/components/panels/CrossAndToolsPanel.tsx` | 150 | — | 1 | `src/components/StudioAppClient.tsx` | `src/components/StudioAppClient.tsx` | — |
 | `src/components/panels/CrossVerificationPanel.tsx` | 2079 | >1500L | 1 | `src/components/panels/CrossAndToolsPanel.tsx` | `src/components/panels/CrossAndToolsPanel.tsx` | `scripts/tests/04-editorial-guards.mjs` |
 | `src/components/panels/CrystalAmuletPage.tsx` | 84 | — | 1 | `src/components/StudioAppClient.tsx` | `src/components/StudioAppClient.tsx` | — |
 | `src/components/panels/CrystalBraceletStudio.tsx` | 620 | — | 1 | `src/components/panels/CrystalAmuletPage.tsx` | `src/components/panels/CrystalAmuletPage.tsx` | — |
 | `src/components/panels/DailyPulsePwaWidget.tsx` | 512 | — | 2 | `src/components/panels/LivingChartExperimentalSections.tsx`, `src/components/panels/LivingChartLabPanel.tsx` | `src/components/panels/LivingChartExperimentalSections.tsx`, `src/components/panels/LivingChartLabPanel.tsx` | — |
-| `src/components/panels/fengshui/LuopanCompassDial.tsx` | 937 | — | 1 | `src/components/panels/FengShuiLuopan.tsx` | `src/components/panels/FengShuiLuopan.tsx` | — |
+| `src/components/panels/fengshui/LuopanCompassDial.tsx` | 930 | — | 1 | `src/components/panels/FengShuiLuopan.tsx` | `src/components/panels/FengShuiLuopan.tsx` | — |
 | `src/components/panels/fengshui/luopanGeometry.ts` | 112 | — | 4 | `src/components/panels/fengshui/LuopanCompassDial.tsx`, `src/components/panels/fengshui/LuopanInsightTabs.tsx`, `src/components/panels/fengshui/LuopanSensorModal.tsx`, `src/components/panels/FengShuiLuopan.tsx` | `src/components/panels/fengshui/LuopanCompassDial.tsx`, `src/components/panels/fengshui/LuopanInsightTabs.tsx`, `src/components/panels/fengshui/LuopanSensorModal.tsx`, `src/components/panels/FengShuiLuopan.tsx` | — |
-| `src/components/panels/fengshui/LuopanInsightTabs.tsx` | 724 | — | 1 | `src/components/panels/FengShuiLuopan.tsx` | `src/components/panels/FengShuiLuopan.tsx` | — |
+| `src/components/panels/fengshui/LuopanInsightTabs.tsx` | 728 | — | 1 | `src/components/panels/FengShuiLuopan.tsx` | `src/components/panels/FengShuiLuopan.tsx` | — |
 | `src/components/panels/fengshui/LuopanSensorModal.tsx` | 433 | — | 1 | `src/components/panels/FengShuiLuopan.tsx` | `src/components/panels/FengShuiLuopan.tsx` | — |
 | `src/components/panels/fengshui/XuanKongBaZhaiCard.tsx` | 273 | — | 1 | `src/components/panels/FengShuiLuopan.tsx` | `src/components/panels/FengShuiLuopan.tsx` | — |
 | `src/components/panels/fengshui/YangzhaiGuaCard.tsx` | 99 | — | 1 | `src/components/panels/CrossAndToolsPanel.tsx` | `src/components/panels/CrossAndToolsPanel.tsx` | — |
-| `src/components/panels/FengShuiLuopan.tsx` | 1167 | — | 1 | `src/components/panels/CrossAndToolsPanel.tsx` | `src/components/panels/CrossAndToolsPanel.tsx` | `scripts/tests/04-editorial-guards.mjs` |
+| `src/components/panels/FengShuiLuopan.tsx` | 1106 | — | 1 | `src/components/panels/CrossAndToolsPanel.tsx` | `src/components/panels/CrossAndToolsPanel.tsx` | `scripts/tests/04-editorial-guards.mjs` |
 | `src/components/panels/ForecastAuditLedgerCard.tsx` | 218 | — | 2 | `src/components/panels/LivingChartExperimentalSections.tsx`, `src/components/panels/LivingChartLabPanel.tsx` | `src/components/panels/LivingChartExperimentalSections.tsx`, `src/components/panels/LivingChartLabPanel.tsx` | — |
 | `src/components/panels/FortuneKLineChart.tsx` | 682 | — | 1 | `src/components/StudioAppClient.tsx` | `src/components/StudioAppClient.tsx` | `scripts/tests/04-editorial-guards.mjs` |
 | `src/components/panels/hd/HumanDesignCenterInspector.tsx` | 660 | — | 1 | `src/components/panels/HumanDesignPanel.tsx` | `src/components/panels/HumanDesignPanel.tsx` | — |

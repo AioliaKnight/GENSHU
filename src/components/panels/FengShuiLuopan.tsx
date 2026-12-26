@@ -46,7 +46,6 @@ import {
   Lock,
   Navigation,
   RotateCcw,
-  Smartphone,
   Unlock,
 } from "lucide-react";
 
@@ -843,190 +842,102 @@ export function FengShuiLuopan({
       ? `實景 ±${compassAccuracy}°`
       : "實景穩流中";
 
+  const bestQimenPalace = liveQimen.byDirection[liveQimen.bestDoorDirection];
+  const bestPattern81 = bestQimenPalace
+    ? lookupQimen81Pattern(bestQimenPalace.heavenStem, bestQimenPalace.earthStem)
+    : null;
+  const avoidPalace = liveQimen.palaces.find((qp) => qp.door === "死門");
+  const voidDirs = liveQimen.palaces.filter((qp) => qp.isVoid).map((qp) => qp.direction).join("、");
+  const horseDir = liveQimen.palaces.find((qp) => qp.isHorse)?.direction;
+
   return (
-    <div className="space-y-5 pb-[calc(4.75rem+env(safe-area-inset-bottom))] sm:pb-0">
-      {/* 1. Streamlined Top Identity Header & Action Bar */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-[var(--border-subtle)]">
-        <div className="space-y-1">
-          <div className="flex items-center gap-2 flex-wrap">
-            <h3 className="font-serif-editorial font-bold text-base sm:text-lg tracking-tight">
-              {fengShui.targetYear} 實景八卦奇門羅盤
-            </h3>
-            <span className="text-[11.5px] px-2.5 py-0.5 rounded-full pill-indigo font-bold">
-              {liveQimen.dunType}{liveQimen.juNumber}局 · {activeSlot.label}
-            </span>
-            {mounted && isLiveNow && (
-              <span className="inline-flex items-center gap-1.5 text-xs px-2 py-0.5 rounded-full pill-jade font-bold">
-                <span className="relative flex h-2 w-2">
-                  <span className="live-beacon-ring absolute inline-flex h-full w-full rounded-full bg-[var(--accent-jade)] opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[var(--accent-jade)]" />
-                </span>
-                即時連動
-              </span>
-            )}
+    <div className="space-y-4 pb-[calc(4.75rem+env(safe-area-inset-bottom))] sm:pb-0">
+      {/* 1. Professional conclusion-first header: verdict, basis, two term lines, sensor state */}
+      <div className="space-y-2.5 pb-3 border-b border-[var(--border-subtle)]">
+        <div className="flex items-start justify-between gap-3">
+          <h3 className="min-w-0 font-serif-editorial font-bold text-[26px] leading-tight tracking-tight">
+            現在，往<span className="tone-jade">{liveQimen.bestDoorDirection}</span>
+          </h3>
+<div className="flex shrink-0 flex-col items-stretch gap-2">
+
+            <button
+              type="button"
+              onClick={() => {
+                if (sensorMode === "unsupported") {
+                  setModalTab("sensor");
+                  setShowCompassModal(true);
+                } else {
+                  requestMobileCompass();
+                }
+              }}
+              className={`min-h-[40px] px-2 py-1.5 rounded-full text-[11.5px] font-bold whitespace-nowrap flex items-center justify-center gap-1.5 cursor-pointer transition-all active:scale-[0.97] ${
+                sensorMode === "live"
+                  ? "pill-jade ring-1 ring-[var(--accent-jade)]/45"
+                  : sensorMode === "needs_permission" || sensorMode === "sim" || sensorMode === "denied"
+                  ? "btn-imperial"
+                  : "surface-elevated hover:border-[var(--border-strong)]"
+              }`}
+            >
+              <LocateFixed className="w-3.5 h-3.5 shrink-0" />
+              {sensorMode === "live" ? signalHealthLabel : sensorMode === "needs_permission" ? "一鍵授權測向" : sensorMode === "sim" ? "恢復實景感測" : sensorMode === "denied" ? "重新授權測向" : "手機實景說明"}
+            </button>
+            <div className="flex gap-1.5">
+              <button type="button" onClick={toggleLock} aria-label={isLocked ? "解除鎖定" : "鎖定方位"} className={`min-h-[40px] min-w-[40px] px-2 rounded-xl text-xs font-semibold flex items-center justify-center gap-1 cursor-pointer active:scale-[0.97] ${isLocked ? "pill-cinnabar font-bold" : "surface-elevated hover:border-[var(--border-strong)]"}`}>
+                {isLocked ? <Lock className="w-3.5 h-3.5" /> : <Unlock className="w-3.5 h-3.5" />}
+                <span className="hidden sm:inline">{isLocked ? "已鎖定" : "鎖定"}</span>
+              </button>
+              <button type="button" aria-label="歸北" onClick={() => { setIsLocked(false); if (sensorMode === "live") setSensorMode("sim"); moveToTargetDeg(0, false); toast.info("羅盤已歸北 0°（正北・子山）"); }} className="min-h-[40px] min-w-[40px] px-2 rounded-xl surface-elevated text-xs font-semibold flex items-center justify-center gap-1 cursor-pointer hover:border-[var(--border-strong)] active:scale-[0.97]">
+                <RotateCcw className="w-3.5 h-3.5" /><span className="hidden sm:inline">歸北</span>
+              </button>
+              <button type="button" aria-label="圖鑑" onClick={() => { setModalTab("guide"); setShowCompassModal(true); }} className="min-h-[40px] min-w-[40px] px-2 rounded-xl surface-elevated text-xs font-semibold flex items-center justify-center gap-1 cursor-pointer hover:border-[var(--border-strong)] active:scale-[0.97]">
+                <HelpCircle className="w-3.5 h-3.5 tone-indigo" /><span className="hidden sm:inline">圖鑑</span>
+              </button>
+            </div>
           </div>
-          <p className="text-xs text-[var(--text-muted)] flex items-center gap-1.5 flex-wrap">
-            <span>
-              本命 <strong className="tone-cinnabar">{fengShui.kuaName}</strong>（{fengShui.lifeGroup}）
-            </span>
-            <span>·</span>
-            <span>
-              流年中宮 <strong className="tone-gold">{fengShui.centerStarName.slice(0, 4)}</strong>
-            </span>
-            <span>·</span>
-            <span>
-              流月 <strong className="tone-indigo">{monthlyChart.solarMonthLabel}</strong>（中宮 {monthlyChart.centerStar} 星）
-            </span>
-          </p>
         </div>
-
-        <div className="grid grid-cols-2 sm:flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => {
-              if (sensorMode === "unsupported") {
-                setModalTab("sensor");
-                setShowCompassModal(true);
-              } else {
-                requestMobileCompass();
-              }
-            }}
-            className={`col-span-2 sm:col-span-1 min-h-[40px] sm:min-h-[36px] px-3.5 py-1.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-all active:scale-[0.97] ${
-              sensorMode === "live"
-                ? "pill-jade ring-1 ring-[var(--accent-jade)]/45"
-                : sensorMode === "needs_permission" || sensorMode === "sim" || sensorMode === "denied"
-                ? "btn-imperial"
-                : "surface-elevated hover:border-[var(--border-strong)]"
-            }`}
-          >
-            {sensorMode === "live" ? (
-              <>
-                <LocateFixed className="w-3.5 h-3.5 animate-pulse" />
-                {hasLiveSignal ? "實景感測中（點此暫停）" : "磁力計自動連線中…"}
-              </>
-            ) : sensorMode === "needs_permission" ? (
-              <>
-                <Smartphone className="w-3.5 h-3.5" />
-                一鍵授權手機測向
-              </>
-            ) : sensorMode === "sim" ? (
-              <>
-                <LocateFixed className="w-3.5 h-3.5" />
-                恢復實景感測
-              </>
-            ) : sensorMode === "denied" ? (
-              <>
-                <Smartphone className="w-3.5 h-3.5" />
-                重新授權實景測向
-              </>
-            ) : (
-              <>
-                <Smartphone className="w-3.5 h-3.5 tone-gold" />
-                手機實景說明
-              </>
-            )}
-          </button>
-
-          <button
-            type="button"
-            onClick={toggleLock}
-            className={`min-h-[40px] sm:min-h-[36px] px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer transition-all active:scale-[0.97] ${
-              isLocked ? "pill-cinnabar font-bold" : "surface-elevated hover:border-[var(--border-strong)]"
-            }`}
-          >
-            {isLocked ? <Lock className="w-3.5 h-3.5" /> : <Unlock className="w-3.5 h-3.5" />}
-            {isLocked ? "已鎖定" : "鎖定"}
-          </button>
-
-          <div className="grid grid-cols-2 sm:flex gap-2">
-            <button
-              type="button"
-              onClick={() => {
-                setIsLocked(false);
-                if (sensorMode === "live") setSensorMode("sim");
-                moveToTargetDeg(0, false);
-                toast.info("羅盤已歸北 0°（正北・子山）");
-              }}
-              className="min-h-[40px] sm:min-h-[36px] px-2.5 py-1.5 rounded-xl surface-elevated text-xs font-semibold flex items-center justify-center gap-1 cursor-pointer hover:border-[var(--border-strong)] active:scale-[0.97]"
-            >
-              <RotateCcw className="w-3.5 h-3.5" />
-              歸北
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                setModalTab("guide");
-                setShowCompassModal(true);
-              }}
-              className="min-h-[40px] sm:min-h-[36px] px-2.5 py-1.5 rounded-xl surface-elevated text-xs font-semibold flex items-center justify-center gap-1 cursor-pointer hover:border-[var(--border-strong)] active:scale-[0.97]"
-            >
-              <HelpCircle className="w-3.5 h-3.5 tone-indigo" />
-              圖鑑
-            </button>
-          </div>
+        <p className="text-[13px] leading-relaxed text-[var(--text-main)]">
+              {liveQimen.bestDoorSummary}
+              {bestPattern81 ? `，格局「${bestPattern81.patternName.split("・")[0]}」` : ""}
+              {avoidPalace ? `；${avoidPalace.direction}死門先避開` : ""}。
+            </p>
+            <p className="text-[11.5px] leading-[1.65] text-[var(--text-muted)]">
+              奇門 <strong className="tone-jade">{liveQimen.dunType}{liveQimen.juNumber}局</strong> · {activeSlot.label}（{activeSlot.range}）· 值符{liveQimen.zhiFuStar} · 值使{liveQimen.zhiShiDoor} · 拆補定局
+              <br />
+          風水 九運離火 · 流年中宮{fengShui.centerStarName.slice(0, 4)} · 流月{monthlyChart.solarMonthLabel} · 本命{fengShui.kuaName}（{fengShui.lifeGroup}）
+        </p>
+        <div className="text-xs text-[var(--text-muted)] flex flex-wrap gap-x-3 gap-y-1">
+          <span>此刻奇門 <strong className="text-[var(--text-main)]">{liveQimen.bestDoorDirection}{bestQimenPalace?.door}</strong>{bestPattern81 ? ` · ${bestPattern81.patternName.split("・")[0]}` : ""}</span>
+          <span>我與我家 <strong className="text-[var(--text-main)]">坐{sittingMountain.name}向{facingMountain.name} · {Math.round(heading)}°</strong></span>
+          <span>今年流年 <strong className="text-[var(--text-main)]">{fengShui.centerStarName.slice(0, 4)}入中</strong></span>
         </div>
       </div>
 
-      {/* 2. Practical One-Click Scenario Bar (Answers "What do I want to find right now?") */}
-      <div className="space-y-2">
-        <div className="flex items-center justify-between gap-2 text-[11.5px] text-[var(--text-muted)]">
-          <span className="font-semibold">一鍵實用場景</span>
-          <span className="hidden sm:inline">支援滑鼠／手指直接轉動盤面，或拖曳下方度數尺</span>
-        </div>
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
-          {scenarioCards.map((sc) => {
-            const Icon = sc.icon;
-            const isActive = facingMountain.dir === sc.dir;
-            const pillCls =
-              sc.tone === "jade"
-                ? "pill-jade"
-                : sc.tone === "cinnabar"
-                ? "pill-cinnabar"
-                : sc.tone === "indigo"
-                ? "pill-indigo"
-                : "pill-gold";
-            const activeBorder =
-              sc.tone === "jade"
-                ? "border-[var(--accent-jade)] ring-2 ring-[var(--accent-jade)]/18 bg-[var(--accent-jade)]/6"
-                : sc.tone === "cinnabar"
-                ? "border-[var(--accent-cinnabar)] ring-2 ring-[var(--accent-cinnabar)]/18 bg-[var(--accent-cinnabar)]/6"
-                : sc.tone === "indigo"
-                ? "border-[var(--accent-cyan)] ring-2 ring-[var(--accent-cyan)]/18 bg-[var(--accent-cyan)]/6"
-                : "border-[var(--accent-gold)] ring-2 ring-[var(--accent-gold)]/18 bg-[var(--accent-gold)]/6";
-
-            return (
-              <button
-                key={sc.id}
-                type="button"
-                onClick={() => {
-                  setLayerMode(sc.layer);
-                  setInsightTab("detail");
-                  aimAtDirection(sc.dir, `已轉向【${sc.title}】：${sc.dir}（${sc.badge}）`);
-                }}
-                className={`text-left rounded-xl p-3 border transition-all cursor-pointer active:scale-[0.98] space-y-1.5 ${
-                  isActive
-                    ? activeBorder
-                    : "surface-elevated border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
-                }`}
-              >
-                <div className="flex items-center justify-between gap-1.5">
-                  <span className="inline-flex items-center gap-1.5 font-serif-editorial font-bold text-xs sm:text-[13px] text-[var(--text-main)]">
-                    <Icon className="w-3.5 h-3.5 shrink-0 opacity-80" />
-                    {sc.title}
-                  </span>
-                  <span className={`text-[11.5px] px-1.5 py-0.5 rounded-md font-bold shrink-0 ${pillCls}`}>
-                    {sc.dir}
-                  </span>
-                </div>
-                <div className="flex items-center justify-between gap-1 text-xs text-[var(--text-muted)]">
-                  <span className="truncate">{sc.subtitle}</span>
-                  <span className="font-semibold shrink-0 opacity-90">{sc.badge}</span>
-                </div>
-              </button>
-            );
-          })}
-        </div>
+      {/* 2. Scenario chips: one row, switch verdict direction + layer */}
+      <div className="grid grid-cols-4 gap-2" role="group" aria-label="實用場景">
+        {scenarioCards.map((sc) => {
+          const isActive = facingMountain.dir === sc.dir;
+          const short = sc.id === "wealth" ? "辦公" : sc.id === "sleep" ? "睡覺" : sc.id === "qimen" ? "出門談事" : "避開";
+          return (
+            <button
+              key={sc.id}
+              type="button"
+              style={{ borderRadius: 14 }}
+              onClick={() => {
+                setLayerMode(sc.layer);
+                setInsightTab(sc.id === "qimen" ? "grid" : "detail");
+                if (sc.id === "qimen") setGridMode("qimen");
+                aimAtDirection(sc.dir, `已轉向【${sc.title}】：${sc.dir}（${sc.badge}）`);
+              }}
+              className={`h-[50px] px-1 py-1 text-[12.5px] leading-tight font-medium whitespace-nowrap border transition-all cursor-pointer active:scale-[0.97] ${
+                isActive
+                  ? sc.tone === "cinnabar" ? "pill-cinnabar border-[var(--accent-cinnabar)]" : "btn-imperial border-transparent"
+                  : "surface-elevated border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-[var(--text-main)]"
+              }`}
+            >
+              {short}<span className="block text-[11.5px] font-medium opacity-80">{sc.dir}</span>
+            </button>
+          );
+        })}
       </div>
 
       {/* 3. Main 12-Col Split-Screen Command Deck (5 cols Sticky Compass + 7 cols Practical Insight Deck) */}
@@ -1161,7 +1072,35 @@ export function FengShuiLuopan({
         fengShui={fengShui}
       />
 
-      <XuanKongBaZhaiCard />
+      {/* Layer: home (玄空八宅 sole home here; /home-direction stays the SEO entry) */}
+      <details className="surface-card rounded-xl px-4 py-3 group">
+        <summary className="cursor-pointer list-none flex min-h-[40px] items-center justify-between gap-2 text-sm font-medium">
+          <span>我與我家・玄空八宅</span>
+          <span className="text-xs text-[var(--text-muted)] font-medium group-open:hidden">展開</span>
+          <span className="text-xs text-[var(--text-muted)] font-medium hidden group-open:inline">收合</span>
+        </summary>
+        <div className="pt-3"><XuanKongBaZhaiCard /></div>
+      </details>
+
+      {/* Layer: professional plate details, terms live here */}
+      <details className="surface-card rounded-xl px-4 py-3 group">
+        <summary className="cursor-pointer list-none flex min-h-[40px] items-center justify-between gap-2 text-sm font-medium">
+          <span>盤面細節・定局口徑</span>
+          <span className="text-xs text-[var(--text-muted)] font-medium group-open:hidden">展開</span>
+          <span className="text-xs text-[var(--text-muted)] font-medium hidden group-open:inline">收合</span>
+        </summary>
+        <dl className="pt-3 space-y-2 text-[13px] leading-relaxed">
+          <div className="flex gap-3"><dt className="w-20 shrink-0 font-medium text-[var(--text-muted)]">定局</dt><dd>拆補定局 · {liveQimen.jieQi}{liveQimen.yuanName} · {liveQimen.dunType}{liveQimen.juNumber}局 · 旬首{liveQimen.xunHead} · {liveQimen.boardFormation}</dd></div>
+          <div className="flex gap-3"><dt className="w-20 shrink-0 font-medium text-[var(--text-muted)]">值符值使</dt><dd>值符{liveQimen.zhiFuStar} · 值使{liveQimen.zhiShiDoor}落{liveQimen.zhiShiDirection}</dd></div>
+          <div className="flex gap-3"><dt className="w-20 shrink-0 font-medium text-[var(--text-muted)]">主客</dt><dd>{liveQimen.hostGuestRelation.relationLabel}：{liveQimen.hostGuestRelation.verdict}</dd></div>
+          <div className="flex gap-3"><dt className="w-20 shrink-0 font-medium text-[var(--text-muted)]">空亡驛馬</dt><dd>{voidDirs ? `空亡在${voidDirs}，該方先緩一緩` : "本時無空亡宮"}{horseDir ? `；驛馬在${horseDir}，利移動出行` : ""}</dd></div>
+          <div className="flex gap-3"><dt className="w-20 shrink-0 font-medium text-[var(--text-muted)]">當前宮</dt><dd>{facingMountain.dir}（{facingMountain.name}山 {Math.round(heading)}°，坐{sittingMountain.name}向{facingMountain.name}）· {activeQimenPalace?.door} · {activeQimenPalace?.star} · {activeQimenPalace?.deity} · 天盤{activeQimenPalace?.heavenStem}／地盤{activeQimenPalace?.earthStem}{activeQimenPattern81 ? ` · 格局「${activeQimenPattern81.patternName}」${activeQimenPattern81.tier}` : ""}</dd></div>
+          {(activeQimenPalace?.jiXing || activeQimenPalace?.menPo || activeQimenPalace?.ruMu || (activeQimenPalace?.jiuDun?.length ?? 0) > 0) && (
+            <div className="flex gap-3"><dt className="w-20 shrink-0 font-medium text-[var(--text-muted)]">刑迫墓遁</dt><dd>{[activeQimenPalace?.jiXing, activeQimenPalace?.menPo, activeQimenPalace?.ruMu, ...(activeQimenPalace?.jiuDun ?? [])].filter(Boolean).join(" · ")}</dd></div>
+          )}
+          <div className="flex gap-3"><dt className="w-20 shrink-0 font-medium text-[var(--text-muted)]">四柱</dt><dd>{liveQimen.fourPillars.year}年 · {liveQimen.fourPillars.month}月 · {liveQimen.fourPillars.day}日 · {liveQimen.fourPillars.time}時</dd></div>
+        </dl>
+      </details>
     </div>
   );
 }
