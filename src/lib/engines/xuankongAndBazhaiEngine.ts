@@ -264,3 +264,77 @@ export function calculateBaZhaiMansions(sittingTrigram: TrigramHouse): BaZhaiRes
     summary,
   };
 }
+
+/**
+ * Personal Ming Gua (命卦) for the 家居方位 tool.
+ * Digit-root method (cross-checked 2026-12-26 against two independent
+ * references and worked examples: 1984 male=兌, 1990 male=坎,
+ * 2000 male=離 / female=乾): d = digit root of birth year;
+ * male k = 11 - d, female k = d + 4 (wrap >9 by -9); k=5 lodges
+ * male→坤(2), female→艮(8). Year boundary is 立春: callers pass the
+ * 立春-adjusted year. Personal favorable directions reuse the same
+ * wandering-star table as the house chart (BAZHAI_TABLE).
+ */
+export type MingGuaGender = "male" | "female";
+
+export interface PersonalDirection {
+  direction: string;
+  starName: BaZhaiSectorItem["starName"];
+  plainLabel: string;
+  plainAdvice: string;
+}
+
+export interface MingGuaResult {
+  gua: TrigramHouse;
+  group: "東四命" | "西四命";
+  favorable: PersonalDirection[];
+  quiet: PersonalDirection[];
+}
+
+const LUOSHU_GUA: Record<number, TrigramHouse> = {
+  1: "坎", 2: "坤", 3: "震", 4: "巽", 6: "乾", 7: "兌", 8: "艮", 9: "離",
+};
+
+const PLAIN_STAR: Record<BaZhaiSectorItem["starName"], { label: string; advice: string }> = {
+  生氣: { label: "最有精神的方向", advice: "書桌、常坐的位置朝這邊，工作讀書都順手。" },
+  天醫: { label: "休息回血的方向", advice: "床頭靠這面牆，或把常躺的沙發放這側。" },
+  延年: { label: "好好相處的方向", advice: "餐桌、客廳座位朝這邊，聊天吃飯氣氛穩。" },
+  伏位: { label: "安靜專注的方向", advice: "閱讀角、冥想或放空的位置放這裡。" },
+  絕命: { label: "先避開久待", advice: "不用緊張，把儲物、鞋櫃放這側就好，少在這裡久坐久睡。" },
+  五鬼: { label: "先避開久待", advice: "適合放雜物、洗衣籃，保持通風，少當主要座位。" },
+  六煞: { label: "先避開久待", advice: "適合浴廁、收納；床和書桌盡量不要正對這邊。" },
+  禍害: { label: "先避開久待", advice: "走道、玄關放這側很自然，不必特別處理。" },
+};
+
+export function calculateMingGua(birthYear: number, gender: MingGuaGender): MingGuaResult {
+  let d = String(Math.abs(birthYear)).split("").reduce((a, c) => a + Number(c), 0);
+  while (d > 9) d = String(d).split("").reduce((a, c) => a + Number(c), 0);
+  let k = gender === "male" ? 11 - d : d + 4;
+  if (k > 9) k -= 9;
+  if (k === 5) k = gender === "male" ? 2 : 8;
+  const gua = LUOSHU_GUA[k];
+  const east = new Set<TrigramHouse>(["坎", "離", "震", "巽"]);
+  const chart = calculateBaZhaiMansions(gua);
+  const toPlain = (s: BaZhaiSectorItem): PersonalDirection => ({
+    direction: s.direction,
+    starName: s.starName,
+    plainLabel: PLAIN_STAR[s.starName].label,
+    plainAdvice: PLAIN_STAR[s.starName].advice,
+  });
+  const favOrder: BaZhaiSectorItem["starName"][] = ["生氣", "天醫", "延年", "伏位"];
+  return {
+    gua,
+    group: east.has(gua) ? "東四命" : "西四命",
+    favorable: favOrder.map((n) => toPlain(chart.sectors.find((s) => s.starName === n)!)),
+    quiet: chart.sectors.filter((s) => !s.isAuspicious).map(toPlain),
+  };
+}
+
+/** House sitting direction → does it match the person's group? */
+export function houseMatchesPerson(
+  sittingTrigram: TrigramHouse,
+  personGroup: "東四命" | "西四命"
+): boolean {
+  const east = new Set<TrigramHouse>(["坎", "離", "震", "巽"]);
+  return east.has(sittingTrigram) === (personGroup === "東四命");
+}

@@ -309,6 +309,15 @@ export const CORE_PUBLIC_ROUTES = [
     priority: 0.88,
     changeFrequency: "weekly" as const,
   },
+  {
+    path: "/home-direction",
+    name: "家居方位・入宅看房",
+    title: "家居方位・床位書桌朝哪邊",
+    description:
+      "租屋、搬家、換床位之前，先輸入出生年看自己適合朝哪四個方向待著，再對一下房子的坐向合不合。免費速覽，不用註冊、不賣化解商品，只給做得到的擺設調整。",
+    priority: 0.9,
+    changeFrequency: "weekly" as const,
+  },
 ] as const;
 
 export function buildPricingMetadata(): Metadata {
@@ -333,6 +342,26 @@ export function buildPricingMetadata(): Metadata {
   };
 }
 
+
+
+export function buildHomeDirectionMetadata(): Metadata {
+  const route = CORE_PUBLIC_ROUTES[2];
+  return {
+    title: route.title,
+    description: route.description,
+    keywords: ["家居方位", "搬家風水", "床位方位", "書桌方位", "入宅看房", "東四命西四命", "財位"],
+    alternates: { canonical: route.path, languages: langAlternates(route.path) },
+    openGraph: {
+      type: "website",
+      locale: "zh_TW",
+      url: `${SITE_URL}${route.path}`,
+      siteName: SITE_BRAND,
+      title: `${route.name}｜${SITE_BRAND}`,
+      description: route.description,
+    },
+    twitter: { card: "summary_large_image", title: `${route.name}｜${SITE_BRAND}`, description: route.description },
+  };
+}
 
 export const RESEARCH_PUBLISHED = new Date("2026-12-23T00:00:00.000Z");
 

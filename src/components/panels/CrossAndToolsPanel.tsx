@@ -110,6 +110,11 @@ export function CompatAndTimingPanel({
             </section>
           )}
 
+          <a href="/home-direction" className="surface-card rounded-lg px-4 py-3 flex items-center justify-between gap-3 min-h-[48px]">
+            <span className="text-sm font-medium text-[var(--text-main)]">家居方位・入宅看房</span>
+            <span className="text-xs text-[var(--text-muted)]">出生年看床位書桌朝哪邊，免費速覽 →</span>
+          </a>
+
           {/* Quiet Collapsible Birth-Hour Qimen Reference Strip with Quick Link to Full 9-Palace Workbench */}
           <details className="surface-card rounded-xl px-4 py-3 text-xs group">
             <summary className="cursor-pointer list-none flex items-center justify-between gap-2 font-semibold text-[var(--text-muted)] hover:text-[var(--text-main)]">

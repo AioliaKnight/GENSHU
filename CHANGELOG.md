@@ -2,6 +2,10 @@
 
 > Active recent releases (`v12.230`–latest). Older historical releases are preserved in [`docs/archive/CHANGELOG_ARCHIVE.md`](./docs/archive/CHANGELOG_ARCHIVE.md).
 
+## [12.380.0] - 2026-12-26
+### Added
+- **家居方位・入宅看房（新工具 MVP）**：獨立頁 `/home-direction`，輸入出生年（立春界線可勾選）免費看個人四個好方位與房子坐向合不合，畫面全白話、術語不上；不恐嚇、不賣化解商品，完整宅盤報告明標規劃中、付費未接金流。命卦公式以數字根法實作並交叉驗證 worked examples，游年方位重用既有八宅引擎表；玄空整宅盤列第二期。工具工坊羅盤區加新工具入口，sitemap／llms 隨 CORE_PUBLIC_ROUTES 自動收錄。
+
 ## [12.378.0] - 2026-12-26
 ### Fixed
 - **全路由同類檢查小修**：35 路由手機 390 陰陽雙面截圖量測後，工具工坊／易經／六爻子分頁切換補捲動重置到頂（與卡巴拉一致）；塔羅 App 頂欄圖示鈕與登入鈕手機放大至 40px；落地頁情境連結、品牌頁開始排盤鈕、八字 56 神煞錨點、引導頁略過連結觸控高度補至 40px。
