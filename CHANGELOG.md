@@ -2,6 +2,10 @@
 
 > Active recent releases (`v12.230`–latest). Older historical releases are preserved in [`docs/archive/CHANGELOG_ARCHIVE.md`](./docs/archive/CHANGELOG_ARCHIVE.md).
 
+## [12.385.0] - 2026-12-26
+### Fixed
+- **CI sync:audit 修復**：story 批次合併後 CODEBASE_MAP 與 PROJECT_STATE 生成檔未同步，導致 main CI verify 早期失敗；重新 map:sync＋docs:sync 對齊計數。引擎與功能不動。
+
 ## [12.384.0] - 2026-12-26
 ### Changed
 - **羅盤分層分類整合**：頂層分頁改「羅盤・測向／奇門・占決」；羅盤內資訊按時間尺度分四分類「此刻／今天／我家／全盤」（原為什麼／12時辰／我家六域／九宮全盤重排改名，分頁觸控 44px）；玄空八宅、陽宅卦、家居方位入口併入「我家」分類唯一住處，刪頁尾平鋪摺疊與連結；出生時奇門本命參考併入「專業細節」摺疊層。引擎不動。
