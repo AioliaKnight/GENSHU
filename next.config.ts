@@ -30,6 +30,13 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
+  outputFileTracingIncludes: {
+    "/story": ["./src/features/story/content/**/*"],
+    "/story/[bookSlug]": ["./src/features/story/content/**/*"],
+    "/story/[bookSlug]/[chapterSlug]": ["./src/features/story/content/**/*"],
+    "/api/story/admin/chapters": ["./src/features/story/content/**/*"],
+    "/sitemap.xml": ["./src/features/story/content/**/*"],
+  },
   experimental: {
     optimizePackageImports: ["lucide-react", "recharts", "framer-motion", "@radix-ui/react-dialog", "@radix-ui/react-popover", "sonner"],
   },

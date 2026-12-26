@@ -1,12 +1,30 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { isStoryHostHeader, resolveStoryRewritePath } from "@/features/story/lib/storyHost";
+import { getGenshuAuthCookieOptions, hostnameFromHostHeader, mergeGenshuAuthCookieOptions } from "@/lib/supabase/cookieOptions";
 import { getSupabasePublicConfig } from "@/lib/supabase/config";
+
+function storyRewriteResponse(request: NextRequest): NextResponse | null {
+  const host = request.headers.get("host");
+  if (!isStoryHostHeader(host)) return null;
+  const rewritten = resolveStoryRewritePath(request.nextUrl.pathname);
+  if (!rewritten) return null;
+  const url = request.nextUrl.clone();
+  url.pathname = rewritten;
+  return NextResponse.rewrite(url, { request });
+}
+
+function nextOrRewrite(request: NextRequest): NextResponse {
+  return storyRewriteResponse(request) ?? NextResponse.next({ request });
+}
 
 /**
  * Next.js 16 Proxy — Keeps Supabase Auth SSR cookies fresh across navigations.
  * Runs as a zero-overhead pass-through when Supabase env vars are not set,
  * and strictly bypasses `/auth/callback` so PKCE `code_verifier` cookies are
  * never raced or mutated before `exchangeCodeForSession` executes.
+ *
+ * story.genshu.app / story.localhost rewrite `/` and `/:book/:chapter` onto `/story/*`.
  */
 export async function proxy(request: NextRequest) {
   if (request.nextUrl.pathname.startsWith("/auth/callback")) {
@@ -26,12 +44,15 @@ export async function proxy(request: NextRequest) {
 
   const cfg = getSupabasePublicConfig();
   if (!cfg) {
-    return NextResponse.next({ request });
+    return nextOrRewrite(request);
   }
 
-  let supabaseResponse = NextResponse.next({ request });
+  const hostname = hostnameFromHostHeader(request.headers.get("host"));
+  const cookieOptions = getGenshuAuthCookieOptions(hostname);
+  let supabaseResponse = nextOrRewrite(request);
 
   const supabase = createServerClient(cfg.url, cfg.publishableKey, {
+    cookieOptions,
     cookies: {
       getAll() {
         return request.cookies.getAll();
@@ -40,9 +61,9 @@ export async function proxy(request: NextRequest) {
         cookiesToSet.forEach(({ name, value }) =>
           request.cookies.set(name, value)
         );
-        supabaseResponse = NextResponse.next({ request });
+        supabaseResponse = nextOrRewrite(request);
         cookiesToSet.forEach(({ name, value, options }) =>
-          supabaseResponse.cookies.set(name, value, options)
+          supabaseResponse.cookies.set(name, value, mergeGenshuAuthCookieOptions(hostname, options))
         );
       },
     },

@@ -69,6 +69,9 @@ function syncRuntimeThemeColorMeta(): void {
 export function PwaServiceWorkerRegistrar() {
   useEffect(() => {
     if (typeof window === "undefined") return;
+    if (window.location.hostname === "story.genshu.app" || window.location.hostname === "story.localhost") {
+      return;
+    }
 
     // 1. Clean up cache-busting `_r` query param after PWA self-heal reload
     try {

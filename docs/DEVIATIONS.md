@@ -16,6 +16,8 @@
 | 2026-12-22 | `src/lib/engines/{ichingStructure,nameDice,runes,tarot}Engine.ts` | Why Math.random in engines despite deterministic rule? | Ritual divination only (coin toss, shuffle, dice, id); chart calculation remains deterministic. | 占卜儀式本質隨機，排盤計算仍確定性；禁止擴散至排盤引擎。 |
 
 
+| 2026-12-26 | `src/app/story/` · `src/proxy.ts` · `src/lib/supabase/cookieOptions.ts` | Why do story routes live under `/story` on www, while `story.genshu.app` rewrites `/` to `/story`? Why is `.genshu.app` cookie domain production-only? | Keep `src/app/[module]` as the only root dynamic segment; story pages stay under `/story`. Share Supabase auth cookies with `domain=.genshu.app` only when hostname is `genshu.app` or `*.genshu.app`. | Root `/[bookSlug]` would collide with studio halls. Host-only cookies keep localhost, Playwright, and `*.vercel.app` previews working. Phase 1 chapters stay bundled Markdown; no `supabase/migrations/` for story tables. |
+
 ## 2026-12-24 補登
 - 同意畫面僅放活盤實驗室（v12.342），不全站。
 - 節慶限定立繪僅節慶前後 3 天窗口出現（v12.365），平日池排除。

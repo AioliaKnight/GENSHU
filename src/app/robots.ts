@@ -1,4 +1,6 @@
 import type { MetadataRoute } from "next";
+import { headers } from "next/headers";
+import { isStoryHostHeader, STORY_SITE_URL } from "@/features/story/lib/storyHost";
 import { SITE_URL } from "@/lib/seoRoutes";
 
 /**
@@ -62,18 +64,36 @@ const AI_TRAINING_CRAWLERS = [
 // /api/mcp exception carved out of the /api/ disallow.
 const PRIVATE_DISALLOW = ["/api/", "/login", "/auth/"];
 
-export default function robots(): MetadataRoute.Robots {
+export default async function robots(): Promise<MetadataRoute.Robots> {
+  const host = (await headers()).get("host");
+  if (isStoryHostHeader(host)) {
+    return {
+      rules: [
+        {
+          userAgent: "*",
+          allow: "/",
+          disallow: ["/api/", "/story/"],
+        },
+        {
+          userAgent: AI_TRAINING_CRAWLERS,
+          disallow: "/",
+        },
+      ],
+      sitemap: `${STORY_SITE_URL}/sitemap.xml`,
+      host: STORY_SITE_URL,
+    };
+  }
   return {
     rules: [
       {
         userAgent: "*",
         allow: "/api/mcp",
-        disallow: PRIVATE_DISALLOW,
+        disallow: [...PRIVATE_DISALLOW, "/story", "/story/"],
       },
       {
         userAgent: AI_CITATION_CRAWLERS,
         allow: "/api/mcp",
-        disallow: PRIVATE_DISALLOW,
+        disallow: [...PRIVATE_DISALLOW, "/story", "/story/"],
       },
       {
         userAgent: AI_TRAINING_CRAWLERS,
