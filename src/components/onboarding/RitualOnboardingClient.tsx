@@ -1379,7 +1379,7 @@ export function RitualOnboardingClient() {
                     <div className="text-center">
                       <Link
                         href={homeHref}
-                        className="text-[11.5px] text-[var(--text-muted)] hover:text-[var(--text-main)] transition-colors"
+                        className="inline-flex min-h-[40px] items-center text-[11.5px] text-[var(--text-muted)] hover:text-[var(--text-main)] transition-colors touch-manipulation"
                       >
                         {isAppContext ? "稍後再設定，先瀏覽書房" : "稍後再設定，先瀏覽首頁"}
                       </Link>

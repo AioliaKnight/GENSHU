@@ -2,6 +2,10 @@
 
 > Active recent releases (`v12.230`–latest). Older historical releases are preserved in [`docs/archive/CHANGELOG_ARCHIVE.md`](./docs/archive/CHANGELOG_ARCHIVE.md).
 
+## [12.378.0] - 2026-12-26
+### Fixed
+- **全路由同類檢查小修**：35 路由手機 390 陰陽雙面截圖量測後，工具工坊／易經／六爻子分頁切換補捲動重置到頂（與卡巴拉一致）；塔羅 App 頂欄圖示鈕與登入鈕手機放大至 40px；落地頁情境連結、品牌頁開始排盤鈕、八字 56 神煞錨點、引導頁略過連結觸控高度補至 40px。
+
 ## [12.377.0] - 2026-12-26
 ### Fixed
 - **塔羅學院手機 UIUX 與捲動**：學院表頭收斂（手機隱藏長說明、分段改 4 欄不孤兒、旬度標籤改文字金），正逆九式去框中框改髮絲線分隔、翻轉／牌典按鈕放大至 40px；分段與底部分頁切換後捲動重置到頂，捲動容器防錨定跳動、手機頂欄取消 backdrop-blur 降低 iOS 長頁繪製負擔。

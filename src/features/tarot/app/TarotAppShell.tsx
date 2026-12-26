@@ -239,7 +239,7 @@ function TarotAppShellInner() {
                     ? `正在播放：${activeTrackLabel}（點擊靜音）`
                     : `開啟療癒背景音樂（${activeTrackLabel}）`
                 }
-                className={`relative inline-flex items-center justify-center w-9 h-9 sm:w-8 sm:h-8 rounded-[4px] transition-colors touch-manipulation ${
+                className={`relative inline-flex items-center justify-center w-10 h-10 sm:w-9 sm:h-9 rounded-[4px] transition-colors touch-manipulation ${
                   ambientPlaying
                     ? "bg-[var(--accent-starlight-bg)] text-[var(--accent-starlight)]"
                     : "text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card)]"
@@ -265,7 +265,7 @@ function TarotAppShellInner() {
                     onClick={toggleTheme}
                     aria-label={isInkTheme ? "切換至汝窯素宣（淺色）" : "切換至松煙墨硯（深色）"}
                     title={isInkTheme ? "切換至汝窯素宣（淺色）" : "切換至松煙墨硯（深色）"}
-                    className="inline-flex items-center justify-center w-9 h-9 sm:w-8 sm:h-8 rounded-[4px] text-[var(--text-secondary)] hover:text-[var(--accent-starlight)] hover:bg-[var(--bg-card)] transition-colors touch-manipulation"
+                    className="inline-flex items-center justify-center w-10 h-10 sm:w-9 sm:h-9 rounded-[4px] text-[var(--text-secondary)] hover:text-[var(--accent-starlight)] hover:bg-[var(--bg-card)] transition-colors touch-manipulation"
                   >
                     {isInkTheme ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
                   </button>
@@ -275,7 +275,7 @@ function TarotAppShellInner() {
                     onClick={toggleFocusMode}
                     aria-label="進入沉浸專注模式"
                     title="沉浸專注模式（隱藏導覽列專心抽牌與閱讀）"
-                    className="inline-flex items-center justify-center w-9 h-9 sm:w-8 sm:h-8 rounded-[4px] text-[var(--text-secondary)] hover:text-[var(--accent-starlight)] hover:bg-[var(--bg-card)] transition-colors touch-manipulation"
+                    className="inline-flex items-center justify-center w-10 h-10 sm:w-9 sm:h-9 rounded-[4px] text-[var(--text-secondary)] hover:text-[var(--accent-starlight)] hover:bg-[var(--bg-card)] transition-colors touch-manipulation"
                   >
                     <Eye className="w-4 h-4" />
                   </button>
@@ -287,7 +287,7 @@ function TarotAppShellInner() {
                 onClick={() => setSettingsOpen(true)}
                 aria-label="開啟 GENSHU | TAROT 設定"
                 title="偏好設定與牌面顯示"
-                className="inline-flex items-center justify-center w-9 h-9 sm:w-8 sm:h-8 rounded-[4px] text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card)] transition-colors touch-manipulation"
+                className="inline-flex items-center justify-center w-10 h-10 sm:w-9 sm:h-9 rounded-[4px] text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card)] transition-colors touch-manipulation"
               >
                 <Settings className="w-4 h-4" />
               </button>
@@ -326,7 +326,7 @@ function TarotAppShellInner() {
                   onClick={() => setAccountDialogOpen(true)}
                   aria-label="登入 Google 帳號"
                   title="登入 Google 帳號與雲端同步"
-                  className="inline-flex items-center justify-center gap-1.5 h-9 px-2.5 sm:px-3 rounded-[3px] border border-[var(--gold-on-dark)]/50 bg-[#284664] hover:bg-[#315477] text-[12.5px] font-medium text-[#f7f2e8] transition-colors whitespace-nowrap shrink-0 touch-manipulation"
+                  className="inline-flex items-center justify-center gap-1.5 h-10 sm:h-9 px-2.5 sm:px-3 rounded-[3px] border border-[var(--gold-on-dark)]/50 bg-[#284664] hover:bg-[#315477] text-[12.5px] font-medium text-[#f7f2e8] transition-colors whitespace-nowrap shrink-0 touch-manipulation"
                 >
                   <LogIn className="w-3.5 h-3.5 text-[var(--gold-on-dark)] shrink-0" />
                   <span className="hidden sm:inline">登入</span>
@@ -334,7 +334,7 @@ function TarotAppShellInner() {
               ) : (
                 <span
                   aria-busy="true"
-                  className="w-9 sm:w-16 h-9 rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)]/65 animate-pulse shrink-0"
+                  className="w-10 sm:w-16 h-10 sm:h-9 rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)]/65 animate-pulse shrink-0"
                 />
               )
             )}

@@ -221,7 +221,7 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `src/components/panels/compat/VedicAndHdCompatSection.tsx` | 195 | — | 1 | `src/components/panels/CompatibilityStudioPanel.tsx` | `src/components/panels/CompatibilityStudioPanel.tsx` | — |
 | `src/components/panels/CompatibilityStudioPanel.tsx` | 962 | — | 1 | `src/components/panels/CompatTimingPage.tsx` | `src/components/panels/CompatTimingPage.tsx` | `scripts/tests/04-editorial-guards.mjs` |
 | `src/components/panels/CompatTimingPage.tsx` | 164 | — | 1 | `src/components/StudioAppClient.tsx` | `src/components/StudioAppClient.tsx` | `scripts/tests/03-api-and-routes.mjs` |
-| `src/components/panels/CrossAndToolsPanel.tsx` | 148 | — | 1 | `src/components/StudioAppClient.tsx` | `src/components/StudioAppClient.tsx` | — |
+| `src/components/panels/CrossAndToolsPanel.tsx` | 149 | — | 1 | `src/components/StudioAppClient.tsx` | `src/components/StudioAppClient.tsx` | — |
 | `src/components/panels/CrossVerificationPanel.tsx` | 2079 | >1500L | 1 | `src/components/panels/CrossAndToolsPanel.tsx` | `src/components/panels/CrossAndToolsPanel.tsx` | `scripts/tests/04-editorial-guards.mjs` |
 | `src/components/panels/CrystalAmuletPage.tsx` | 84 | — | 1 | `src/components/StudioAppClient.tsx` | `src/components/StudioAppClient.tsx` | — |
 | `src/components/panels/CrystalBraceletStudio.tsx` | 620 | — | 1 | `src/components/panels/CrystalAmuletPage.tsx` | `src/components/panels/CrystalAmuletPage.tsx` | — |
@@ -253,12 +253,12 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `src/components/panels/iching/LiuYaoYingQiCard.tsx` | 198 | — | 1 | `src/components/panels/LiuYaoPanel.tsx` | `src/components/panels/LiuYaoPanel.tsx` | `scripts/tests/04-editorial-guards.mjs` |
 | `src/components/panels/iching/MeihuaYishuStudio.tsx` | 1220 | — | 1 | `src/components/panels/IchingBaguaStudioPage.tsx` | `src/components/panels/IchingBaguaStudioPage.tsx` | — |
 | `src/components/panels/iching/ZhuXiMovingFocusCard.tsx` | 469 | — | 2 | `src/components/panels/iching/IchingHexagramDossier.tsx`, `src/components/panels/LiuYaoPanel.tsx` | `src/components/panels/iching/IchingHexagramDossier.tsx`, `src/components/panels/LiuYaoPanel.tsx` | — |
-| `src/components/panels/IchingBaguaStudioPage.tsx` | 887 | — | 1 | `src/components/StudioAppClient.tsx` | `src/components/StudioAppClient.tsx` | `scripts/tests/01-classic-engines.mjs` |
+| `src/components/panels/IchingBaguaStudioPage.tsx` | 888 | — | 1 | `src/components/StudioAppClient.tsx` | `src/components/StudioAppClient.tsx` | `scripts/tests/01-classic-engines.mjs` |
 | `src/components/panels/kabbalah/KabbalahShem72Card.tsx` | 113 | — | 1 | `src/components/panels/KabbalahStudioPage.tsx` | `src/components/panels/KabbalahStudioPage.tsx` | — |
 | `src/components/panels/KabbalahStudioPage.tsx` | 1335 | — | 1 | `src/components/StudioAppClient.tsx` | `src/components/StudioAppClient.tsx` | `scripts/tests/01-classic-engines.mjs` |
 | `src/components/panels/KabbalahTree3DCanvas.tsx` | 1376 | — | 2 | `src/components/panels/KabbalahStudioPage.tsx`, `src/components/panels/KabbalahTreeVisualizer.tsx` | `src/components/panels/KabbalahStudioPage.tsx`, `src/components/panels/KabbalahTreeVisualizer.tsx` | `scripts/tests/04-editorial-guards.mjs` |
 | `src/components/panels/KabbalahTreeVisualizer.tsx` | 1819 | >1500L | 1 | `src/components/panels/TarotPanel.tsx` | `src/components/panels/TarotPanel.tsx` | `scripts/tests/03-api-and-routes.mjs`, `scripts/tests/04-editorial-guards.mjs` |
-| `src/components/panels/LiuYaoPanel.tsx` | 842 | — | 1 | `src/components/panels/IchingBaguaStudioPage.tsx` | `src/components/panels/IchingBaguaStudioPage.tsx` | `scripts/tests/03-api-and-routes.mjs`, `scripts/tests/04-editorial-guards.mjs` |
+| `src/components/panels/LiuYaoPanel.tsx` | 843 | — | 1 | `src/components/panels/IchingBaguaStudioPage.tsx` | `src/components/panels/IchingBaguaStudioPage.tsx` | `scripts/tests/03-api-and-routes.mjs`, `scripts/tests/04-editorial-guards.mjs` |
 | `src/components/panels/living-chart/LivingChart3DObservatoryHero.tsx` | 511 | — | 1 | `src/components/panels/LivingChartLabPanel.tsx` | `src/components/panels/LivingChartLabPanel.tsx` | — |
 | `src/components/panels/living-chart/LivingChart3DPrimitives.tsx` | 463 | — | 2 | `src/components/panels/living-chart/LivingChartPsychSuiteCard.tsx`, `src/components/panels/LivingChartLabPanel.tsx` | `src/components/panels/living-chart/LivingChartPsychSuiteCard.tsx`, `src/components/panels/LivingChartLabPanel.tsx` | — |
 | `src/components/panels/living-chart/LivingChartOnboardingGuide.tsx` | 388 | — | 1 | `src/components/panels/LivingChartLabPanel.tsx` | `src/components/panels/LivingChartLabPanel.tsx` | — |

@@ -118,7 +118,7 @@ export function BaziPillarMatrixSection({
                 )}
                 <a
                   href="#bazi-shensha-encyclopedia"
-                  className="px-2.5 py-1 rounded-lg surface-elevated border border-[var(--border-subtle)] text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--text-main)] transition-colors"
+                  className="inline-flex min-h-[40px] items-center px-2.5 py-1 rounded-lg surface-elevated border border-[var(--border-subtle)] text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--text-main)] transition-colors touch-manipulation"
                 >
                   56 神煞辨證 ↓
                 </a>

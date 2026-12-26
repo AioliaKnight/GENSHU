@@ -3,7 +3,7 @@
 import { SongFolioRunningLine } from "@/components/common/EditorialPrimitives";
 import { BrandEmblem, CelestialArchivalBackdrop } from "@/components/common/BrandEmblem";
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { readUrlSubTab, syncUrlSubTab } from "@/lib/urlSync";
+import { readUrlSubTab, scrollPageToTop, syncUrlSubTab } from "@/lib/urlSync";
 import {
   computeMovingLineTransformation,
   getHexagramByBinary,
@@ -125,6 +125,7 @@ export function IchingBaguaStudioPage({
   }, [pendingLiuyaoCast]);
 
   const setActiveTab = (next: IchingStudioTab) => {
+    if (next !== activeTab) scrollPageToTop();
     setActiveTabState(next);
     syncUrlSubTab(next === "liuyao" ? null : next);
   };

@@ -5,7 +5,7 @@ import { ZhuXiMovingFocusCard } from "@/components/panels/iching/ZhuXiMovingFocu
 import { LiuYaoYingQiCard } from "@/components/panels/iching/LiuYaoYingQiCard";
 import { BronzeCoinCastRitual } from "@/components/panels/iching/BronzeCoinCastRitual";
 
-import { readUrlSubTab, syncUrlSubTab } from "@/lib/urlSync";
+import { readUrlSubTab, scrollPageToTop, syncUrlSubTab } from "@/lib/urlSync";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import type { LiuYaoResult } from "@/lib/types";
@@ -51,6 +51,7 @@ export function LiuYaoPanel({
     readUrlSubTab(["liuyao", "daliuren"] as const, "liuyao")
   );
   const setOracleMode = (next: "liuyao" | "daliuren") => {
+    if (next !== oracleMode) scrollPageToTop();
     setOracleModeState(next);
     syncUrlSubTab(next === "liuyao" ? null : next);
   };

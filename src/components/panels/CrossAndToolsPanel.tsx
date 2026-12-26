@@ -3,7 +3,7 @@
 import { SongFolioRunningLine } from "@/components/common/EditorialPrimitives";
 import { BrandEmblem, CelestialArchivalBackdrop } from "@/components/common/BrandEmblem";
 import React, { useState } from "react";
-import { readUrlSubTab, syncUrlSubTab } from "@/lib/urlSync";
+import { readUrlSubTab, scrollPageToTop, syncUrlSubTab } from "@/lib/urlSync";
 import type {
   BirthInput,
   FengShuiAnnualPalace,
@@ -35,6 +35,7 @@ export function CompatAndTimingPanel({
     readUrlSubTab(["luopan", "qimen_studio"] as const, "luopan")
   );
   const setToolsSubTab = (next: "luopan" | "qimen_studio") => {
+    if (next !== toolsSubTab) scrollPageToTop();
     setToolsSubTabState(next);
     syncUrlSubTab(next === "luopan" ? null : next);
   };

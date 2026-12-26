@@ -588,14 +588,14 @@ export function LandingPageClient() {
                   <div className="flex items-center gap-5 flex-wrap pt-1">
                     <Link
                       href={sc.primaryHref}
-                      className="text-xs sm:text-[13px] font-bold tone-brand hover:underline underline-offset-4 inline-flex items-center gap-1"
+                      className="text-xs sm:text-[13px] font-bold tone-brand hover:underline underline-offset-4 inline-flex min-h-[40px] items-center gap-1 touch-manipulation"
                     >
                       <span>{sc.primaryLabel}</span>
                       <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </Link>
                     <Link
                       href={sc.secondaryHref}
-                      className="text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text-main)] underline-offset-4 hover:underline"
+                      className="text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text-main)] underline-offset-4 hover:underline inline-flex min-h-[40px] items-center touch-manipulation"
                     >
                       {sc.secondaryLabel}
                     </Link>

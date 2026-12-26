@@ -131,7 +131,7 @@ export function BrandPageClient() {
             <TaijiThemeToggle isYin={isYin} onToggle={toggleTheme} />
             <Link
               href="/home"
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium bg-[var(--accent-brand)] text-[var(--bg-page)] hover:opacity-90 transition-opacity"
+              className="inline-flex min-h-[40px] items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium touch-manipulation bg-[var(--accent-brand)] text-[var(--bg-page)] hover:opacity-90 transition-opacity"
             >
               <span>開始排盤</span>
               <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
