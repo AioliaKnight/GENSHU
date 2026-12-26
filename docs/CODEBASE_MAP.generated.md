@@ -370,7 +370,7 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `src/features/tarot/views/TodayView.tsx` | 558 | — | 1 | `src/features/tarot/app/TarotAppShell.tsx` | `src/features/tarot/app/TarotAppShell.tsx` | — |
 | `src/features/tarot/views/TripleSpreadQuizPanel.tsx` | 282 | — | 1 | `src/features/tarot/views/AcademyView.tsx` | `src/features/tarot/views/AcademyView.tsx` | — |
 
-## 8. Layer · `src/features/story` (13)
+## 8. Layer · `src/features/story` (14)
 
 | Module | Lines | Flags | Importers | Key callers | Related routes / panels | Tests |
 | :--- | ---: | :--- | ---: | :--- | :--- | :--- |
@@ -378,11 +378,12 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `src/features/story/components/StoryBookshelfView.tsx` | 91 | — | 1 | `src/app/story/page.tsx` | `src/app/story/page.tsx` | — |
 | `src/features/story/components/StoryMarkdown.tsx` | 135 | — | 1 | `src/features/story/components/StoryReaderView.tsx` | — | `scripts/tests/06-story-parser.mjs` |
 | `src/features/story/components/StoryMasthead.tsx` | 65 | — | 3 | `src/features/story/components/StoryBookDetailView.tsx`, `src/features/story/components/StoryBookshelfView.tsx`, `src/features/story/components/StoryReaderView.tsx` | — | — |
-| `src/features/story/components/StoryReaderView.tsx` | 234 | — | 1 | `src/app/story/[bookSlug]/[chapterSlug]/page.tsx` | `src/app/story/[bookSlug]/[chapterSlug]/page.tsx` | — |
+| `src/features/story/components/StoryReaderView.tsx` | 255 | — | 1 | `src/app/story/[bookSlug]/[chapterSlug]/page.tsx` | `src/app/story/[bookSlug]/[chapterSlug]/page.tsx` | — |
 | `src/features/story/components/StoryThemeBoot.tsx` | 21 | — | 3 | `src/features/story/components/StoryBookDetailView.tsx`, `src/features/story/components/StoryBookshelfView.tsx`, `src/features/story/components/StoryReaderView.tsx` | — | — |
 | `src/features/story/lib/storyAdminAuth.ts` | 24 | — | 2 | `scripts/tests/06-story-parser.mjs`, `src/app/api/story/admin/chapters/route.ts` | `src/app/api/story/admin/chapters/route.ts` | `scripts/tests/06-story-parser.mjs` |
-| `src/features/story/lib/storyHost.ts` | 48 | — | 5 | `scripts/tests/06-story-parser.mjs`, `src/app/robots.ts`, `src/app/sitemap.ts`, `src/features/story/lib/storyLinks.ts` | `src/app/robots.ts`, `src/app/sitemap.ts` | `scripts/tests/06-story-parser.mjs` |
+| `src/features/story/lib/storyHost.ts` | 48 | — | 6 | `scripts/tests/06-story-parser.mjs`, `src/app/robots.ts`, `src/app/sitemap.ts`, `src/features/story/lib/storyLinks.ts` | `src/app/robots.ts`, `src/app/sitemap.ts` | `scripts/tests/06-story-parser.mjs` |
 | `src/features/story/lib/storyLinks.ts` | 13 | — | 4 | `src/features/story/components/StoryBookDetailView.tsx`, `src/features/story/components/StoryBookshelfView.tsx`, `src/features/story/components/StoryMasthead.tsx`, `src/features/story/components/StoryReaderView.tsx` | — | — |
+| `src/features/story/lib/storyMetadata.ts` | 35 | — | 5 | `scripts/tests/06-story-parser.mjs`, `src/app/story/[bookSlug]/[chapterSlug]/page.tsx`, `src/app/story/[bookSlug]/page.tsx`, `src/app/story/layout.tsx` | `src/app/story/[bookSlug]/[chapterSlug]/page.tsx`, `src/app/story/[bookSlug]/page.tsx`, `src/app/story/layout.tsx`, `src/app/story/page.tsx` | `scripts/tests/06-story-parser.mjs` |
 | `src/features/story/lib/storyParser.ts` | 302 | — | 4 | `scripts/tests/06-story-parser.mjs`, `src/app/api/story/admin/chapters/route.ts`, `src/features/story/components/StoryReaderView.tsx`, `src/features/story/lib/storyRepository.ts` | `src/app/api/story/admin/chapters/route.ts` | `scripts/tests/06-story-parser.mjs` |
 | `src/features/story/lib/storyProgress.ts` | 79 | — | 3 | `src/features/story/components/StoryBookDetailView.tsx`, `src/features/story/components/StoryBookshelfView.tsx`, `src/features/story/components/StoryReaderView.tsx` | — | — |
 | `src/features/story/lib/storyRepository.ts` | 223 | — | 5 | `src/app/api/story/admin/chapters/route.ts`, `src/app/sitemap.ts`, `src/app/story/[bookSlug]/[chapterSlug]/page.tsx`, `src/app/story/[bookSlug]/page.tsx` | `src/app/api/story/admin/chapters/route.ts`, `src/app/sitemap.ts`, `src/app/story/[bookSlug]/[chapterSlug]/page.tsx`, `src/app/story/[bookSlug]/page.tsx` | — |
@@ -438,7 +439,7 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `scripts/tests/03-api-and-routes.mjs` | 586 | — | 0 | — | — | — |
 | `scripts/tests/04-editorial-guards.mjs` | 1157 | — | 0 | — | — | — |
 | `scripts/tests/05-golden-and-fuzz.mjs` | 489 | — | 0 | — | — | — |
-| `scripts/tests/06-story-parser.mjs` | 100 | — | 1 | `scripts/tests/03-api-and-routes.mjs` | — | `scripts/tests/03-api-and-routes.mjs` |
+| `scripts/tests/06-story-parser.mjs` | 107 | — | 1 | `scripts/tests/03-api-and-routes.mjs` | — | `scripts/tests/03-api-and-routes.mjs` |
 | `scripts/verify.mjs` | 31 | — | 0 | — | — | `scripts/tests/04-editorial-guards.mjs` |
 
 ## 11. npm scripts reference matrix

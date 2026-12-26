@@ -9,6 +9,7 @@ export async function runStoryChecks(ctx) {
     const { parseStoryMarkdown } = await import("@/features/story/lib/storyParser");
     const { shouldShareGenshuAuthCookie, getGenshuAuthCookieOptions } = await import("@/lib/supabase/cookieOptions");
     const { resolveStoryRewritePath, isStoryHostHeader, shouldSkipStoryRewrite } = await import("@/features/story/lib/storyHost");
+    const { storyCanonicalUrl } = await import("@/features/story/lib/storyMetadata");
     const { authorizeStoryAdmin } = await import("@/features/story/lib/storyAdminAuth");
     const routeSrc = fs.readFileSync(path.join(ROOT, "src/app/api/story/admin/chapters/route.ts"), "utf8");
     assert.ok(routeSrc.includes("STORY_ADMIN_TOKEN") === false, "route must authorize through storyAdminAuth, not inline env reads");
@@ -58,6 +59,12 @@ export async function runStoryChecks(ctx) {
     assert.equal(shouldSkipStoryRewrite("/api/health"), true);
     assert.equal(shouldSkipStoryRewrite("/story/genshu-origin"), true);
     assert.equal(shouldSkipStoryRewrite("/sitemap.xml"), true);
+    assert.equal(storyCanonicalUrl(), "https://story.genshu.app/");
+    assert.equal(storyCanonicalUrl("genshu-origin"), "https://story.genshu.app/genshu-origin");
+    assert.equal(
+      storyCanonicalUrl("genshu-origin", "chapter-1"),
+      "https://story.genshu.app/genshu-origin/chapter-1"
+    );
 
     assert.equal(shouldShareGenshuAuthCookie("genshu.app"), true);
     assert.equal(shouldShareGenshuAuthCookie("www.genshu.app"), true);

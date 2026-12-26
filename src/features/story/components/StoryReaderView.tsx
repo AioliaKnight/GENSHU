@@ -7,6 +7,7 @@ import {
   DEFAULT_READER_PREFS,
   markChapterProgress,
   readReaderPrefs,
+  readStoryProgress,
   writeReaderPrefs,
 } from "../lib/storyProgress";
 import { visibleBlocks } from "../lib/storyParser";
@@ -54,14 +55,34 @@ export function StoryReaderView({
 
   useEffect(() => {
     if (locked) return;
+    const saved = readStoryProgress();
+    const shouldRestore =
+      saved?.bookSlug === book.slug &&
+      saved.chapterSlug === chapter.chapterSlug &&
+      saved.scrollPercent > 1;
+
+    const restore = () => {
+      if (!shouldRestore || !saved) return;
+      const max = window.document.documentElement.scrollHeight - window.innerHeight;
+      if (max <= 0) return;
+      window.scrollTo(0, (saved.scrollPercent / 100) * max);
+    };
+
     const onScroll = () => {
       const max = window.document.documentElement.scrollHeight - window.innerHeight;
       const percent = max <= 0 ? 100 : (window.scrollY / max) * 100;
       markChapterProgress(book.slug, chapter.chapterSlug, percent);
     };
-    onScroll();
+
+    const frame = window.requestAnimationFrame(() => {
+      restore();
+      window.requestAnimationFrame(restore);
+    });
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+    };
   }, [book.slug, chapter.chapterSlug, locked]);
 
   const updatePrefs = (patch: Partial<StoryReaderPrefs>) => {

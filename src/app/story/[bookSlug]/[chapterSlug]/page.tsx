@@ -1,5 +1,7 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { StoryReaderView } from "@/features/story/components/StoryReaderView";
+import { buildStoryMetadata } from "@/features/story/lib/storyMetadata";
 import {
   getAdjacentChapters,
   getStoryBook,
@@ -15,6 +17,23 @@ export function generateStaticParams() {
       chapterSlug: chapter.chapterSlug,
     }))
   );
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ bookSlug: string; chapterSlug: string }>;
+}): Promise<Metadata> {
+  const { bookSlug, chapterSlug } = await params;
+  const book = getStoryBook(bookSlug);
+  const chapter = getStoryChapter(bookSlug, chapterSlug);
+  if (!book || !chapter) return {};
+  return buildStoryMetadata({
+    title: `${chapter.title}｜${book.title}`,
+    description: `${book.title} ${chapter.title}`,
+    bookSlug: book.slug,
+    chapterSlug: chapter.chapterSlug,
+  });
 }
 
 export default async function StoryChapterPage({

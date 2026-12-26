@@ -4,7 +4,7 @@
 
 ## [12.383.0] - 2026-12-26
 ### Added
-- **故事書齋 Phase 1（story.genshu.app）**：新增 `/story` 多書書架、作品頁與章節閱讀器，首發《玄樞 起源 · GENSHU ORIGIN》前傳／序章／第一章靜態稿；純小說模式預設隱藏遊戲設計備註，閱讀器可切換幕後設定手札。`story.genshu.app` 以 Host 改寫對應內部 `/story` 路由；正式網域 `*.genshu.app` 共用 Supabase 登入 cookie（localhost 與 Vercel preview 維持 host-only）。`/api/story/admin/chapters` 以 `STORY_ADMIN_TOKEN` 做 Markdown 驗證 dry-run。
+- **故事書齋 Phase 1（story.genshu.app）**：新增 `/story` 多書書架、作品頁與章節閱讀器，首發《玄樞 起源 · GENSHU ORIGIN》前傳／序章／第一章靜態稿；純小說模式預設隱藏遊戲設計備註，閱讀器可切換幕後設定手札。`story.genshu.app` 以 Host 改寫對應內部 `/story` 路由；正式網域 `*.genshu.app` 共用 Supabase 登入 cookie（localhost 與 Vercel preview 維持 host-only）。`/api/story/admin/chapters` 以 `STORY_ADMIN_TOKEN` 做 Markdown 驗證 dry-run。故事頁 canonical 指向 `story.genshu.app`；繼續閱讀會還原上次捲動位置。
 ### Fixed
 - **羅盤結論先行 A 版落地（真機截圖四修＋專業資訊格）**：結論句不再被頂欄截斷（scroll-padding 加大至 masthead＋safe-area 之下）；場景 chip 標時間尺度（出門談事正南・此刻／避動土正南・今年五黃）解同方位矛盾；浮動膠囊不截斷；盤心未驗證數字分改定性「空間順・此刻順」。B 專業儀表八格（定局／值符值使／最佳宮／格局／避方／五黃／流年流月／本命）借進「盤面細節」摺疊層，首屏維持一盤到底。引擎不動。
 
