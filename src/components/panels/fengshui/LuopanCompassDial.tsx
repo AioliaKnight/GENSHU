@@ -8,13 +8,7 @@ import {
   type TwentyFourMountainEntry,
 } from "@/lib/data/fengShuiAndCyclesDB";
 import type { LiveQimenBoard, QimenPalaceLive } from "@/lib/engines/qimenLiveEngine";
-import type {
-  DegreePrecisionReadout,
-  LuopanMasterVerdict,
-  MonthlyFlyingStarPalace,
-  Period9MountainEntry,
-  StarComboVerdict,
-} from "@/lib/data/fengShuiXuanKongDB";
+import type { LuopanMasterVerdict } from "@/lib/data/fengShuiXuanKongDB";
 import {
   BAGUA_SECTORS,
   CARDINAL_BEZEL_MARKS,
@@ -50,7 +44,6 @@ export interface LuopanCompassDialProps {
   signalHealthLabel: string;
   tiltState: { x: number; y: number; isLevel: boolean };
   onRequestMobileCompass: () => void;
-  onOpenSensorHelp: () => void;
   heading: number;
   visualDeg: number;
   isLocked: boolean;
@@ -73,10 +66,6 @@ export interface LuopanCompassDialProps {
   liveQimen: LiveQimenBoard;
   activePalace: FengShuiAnnualPalace;
   activeQimenPalace: QimenPalaceLive;
-  activeMonthlyPalace: MonthlyFlyingStarPalace;
-  activeStarCombo: StarComboVerdict;
-  period9Mountain: Period9MountainEntry;
-  degreePrecision: DegreePrecisionReadout;
   plainVerdict: LuopanMasterVerdict;
 }
 
@@ -97,7 +86,6 @@ export function LuopanCompassDial({
   signalHealthLabel,
   tiltState,
   onRequestMobileCompass,
-  onOpenSensorHelp,
   heading,
   visualDeg,
   isLocked,
@@ -120,10 +108,6 @@ export function LuopanCompassDial({
   liveQimen,
   activePalace,
   activeQimenPalace,
-  activeMonthlyPalace,
-  activeStarCombo,
-  period9Mountain,
-  degreePrecision,
   plainVerdict,
 }: LuopanCompassDialProps) {
   const spatialScore = plainVerdict.spatialScore;
@@ -214,7 +198,7 @@ export function LuopanCompassDial({
       </div>
 
       {/* Crisp Telemetry Readout Crest (No misleading North-pointing arrow in 動針 mode!) */}
-      <div className="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl surface-card border border-[var(--border-subtle)] text-xs z-10">
+      <div className="w-full flex items-center justify-between gap-2 px-1 text-xs z-10">
         <div className="flex items-center gap-2 min-w-0">
           <span
             className={`w-2 h-2 rounded-full shrink-0 ${
@@ -276,47 +260,6 @@ export function LuopanCompassDial({
           <span className="px-2.5 py-1 rounded-lg btn-imperial text-[11.5px] font-bold shrink-0">立即開啟</span>
         </button>
       )}
-      {mounted && sensorMode === "live" && hasLiveSignal && (
-        <div className="w-full rounded-xl px-3 py-2 bg-[var(--accent-jade)]/8 border border-[var(--accent-jade)]/30 text-[11.5px] flex items-center justify-between gap-2 z-10">
-          <span className="tone-jade font-semibold">
-            已自動開啟手機實景磁力計 · 平握轉身即同步測向
-          </span>
-          <button
-            type="button"
-            onClick={onRequestMobileCompass}
-            className="text-[11.5px] font-bold text-[var(--text-muted)] hover:text-[var(--text-main)] underline underline-offset-2 shrink-0 cursor-pointer"
-          >
-            暫停改手動
-          </button>
-        </div>
-      )}
-      {mounted && sensorMode === "sim" && (
-        <div className="w-full rounded-xl px-3 py-2 surface-card border border-[var(--border-subtle)] text-[11.5px] flex items-center justify-between gap-2 z-10">
-          <span className="text-[var(--text-muted)]">
-            目前為手動模擬預覽（滑動盤面或點場景卡即可切換）
-          </span>
-          <button
-            type="button"
-            onClick={onRequestMobileCompass}
-            className="text-[11.5px] font-bold tone-jade hover:underline underline-offset-2 shrink-0 cursor-pointer"
-          >
-            恢復實景感測
-          </button>
-        </div>
-      )}
-      {mounted && sensorMode === "unsupported" && (
-        <div className="w-full rounded-xl px-3 py-1.5 surface-card/75 border border-[var(--border-subtle)] text-[11.5px] text-[var(--text-muted)] flex items-center justify-between gap-2 z-10">
-          <span>預設開啟手機感測｜偵測為桌機環境，已自動切為互動模擬轉盤</span>
-          <button
-            type="button"
-            onClick={onOpenSensorHelp}
-            className="tone-indigo font-semibold hover:underline shrink-0 cursor-pointer"
-          >
-            說明
-          </button>
-        </div>
-      )}
-
       {/* Interactive Horological Brass Luopan Dial */}
       <div
         ref={dialRef}
@@ -875,9 +818,6 @@ export function LuopanCompassDial({
               >
                 {plainVerdict.badgeLabel}
               </span>
-              <span className="text-[11.5px] font-mono font-bold text-[var(--text-main)]">
-                空間 {spatialScore} · 奇門 {qimenScore}
-              </span>
             </div>
             <button
               type="button"
@@ -897,33 +837,6 @@ export function LuopanCompassDial({
           </div>
         </div>
 
-        <div className="flex items-center justify-between gap-1.5 flex-wrap text-[11.5px]">
-          <span
-            className={`tag-slip ${
-              degreePrecision.tone === "jade"
-                ? "pill-jade"
-                : degreePrecision.tone === "cinnabar"
-                ? "pill-cinnabar"
-                : "pill-gold"
-            }`}
-          >
-            分金：{degreePrecision.status}
-          </span>
-          <span className="tag-metric">
-            九運·{period9Mountain.period9Pattern.split("（")[0]}
-          </span>
-          <span
-            className={`tag-slip ${
-              activeStarCombo.tier === "大吉疊旺"
-                ? "pill-jade"
-                : activeStarCombo.tier === "煞疊須化"
-                ? "pill-cinnabar"
-                : "pill-gold"
-            }`}
-          >
-            年{activePalace.starNumber}×月{activeMonthlyPalace.starNum}·{activeStarCombo.tier.slice(0, 2)}
-          </span>
-        </div>
       </div>
     </div>
   );

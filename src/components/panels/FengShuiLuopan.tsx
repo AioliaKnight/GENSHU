@@ -905,11 +905,6 @@ export function FengShuiLuopan({
               <br />
           風水 九運離火 · 流年中宮{fengShui.centerStarName.slice(0, 4)} · 流月{monthlyChart.solarMonthLabel} · 本命{fengShui.kuaName}（{fengShui.lifeGroup}）
         </p>
-        <div className="text-xs text-[var(--text-muted)] flex flex-wrap gap-x-3 gap-y-1">
-          <span>此刻奇門 <strong className="text-[var(--text-main)]">{liveQimen.bestDoorDirection}{bestQimenPalace?.door}</strong>{bestPattern81 ? ` · ${bestPattern81.patternName.split("・")[0]}` : ""}</span>
-          <span>我與我家 <strong className="text-[var(--text-main)]">坐{sittingMountain.name}向{facingMountain.name} · {Math.round(heading)}°</strong></span>
-          <span>今年流年 <strong className="text-[var(--text-main)]">{fengShui.centerStarName.slice(0, 4)}入中</strong></span>
-        </div>
       </div>
 
       {/* 2. Scenario chips: one row, switch verdict direction + layer */}
@@ -959,10 +954,6 @@ export function FengShuiLuopan({
           signalHealthLabel={signalHealthLabel}
           tiltState={tiltState}
           onRequestMobileCompass={requestMobileCompass}
-          onOpenSensorHelp={() => {
-            setModalTab("sensor");
-            setShowCompassModal(true);
-          }}
           heading={heading}
           visualDeg={visualDeg}
           isLocked={isLocked}
@@ -993,10 +984,6 @@ export function FengShuiLuopan({
           liveQimen={liveQimen}
           activePalace={activePalace}
           activeQimenPalace={activeQimenPalace}
-          activeMonthlyPalace={activeMonthlyPalace}
-          activeStarCombo={activeStarCombo}
-          period9Mountain={period9Mountain}
-          degreePrecision={degreePrecision}
           plainVerdict={plainVerdict}
         />
 
@@ -1006,9 +993,7 @@ export function FengShuiLuopan({
           gridMode={gridMode}
           onGridModeChange={setGridMode}
           fengShui={fengShui}
-          heading={heading}
           facingMountain={facingMountain}
-          sittingMountain={sittingMountain}
           plainVerdict={plainVerdict}
           activePalace={activePalace}
           activeMonthlyPalace={activeMonthlyPalace}
@@ -1090,11 +1075,10 @@ export function FengShuiLuopan({
           <span className="text-xs text-[var(--text-muted)] font-medium hidden group-open:inline">收合</span>
         </summary>
         <dl className="pt-3 space-y-2 text-[13px] leading-relaxed">
-          <div className="flex gap-3"><dt className="w-20 shrink-0 font-medium text-[var(--text-muted)]">定局</dt><dd>拆補定局 · {liveQimen.jieQi}{liveQimen.yuanName} · {liveQimen.dunType}{liveQimen.juNumber}局 · 旬首{liveQimen.xunHead} · {liveQimen.boardFormation}</dd></div>
-          <div className="flex gap-3"><dt className="w-20 shrink-0 font-medium text-[var(--text-muted)]">值符值使</dt><dd>值符{liveQimen.zhiFuStar} · 值使{liveQimen.zhiShiDoor}落{liveQimen.zhiShiDirection}</dd></div>
+          <div className="flex gap-3"><dt className="w-20 shrink-0 font-medium text-[var(--text-muted)]">定局</dt><dd>拆補定局 · {liveQimen.jieQi}{liveQimen.yuanName} · {liveQimen.dunType}{liveQimen.juNumber}局 · 旬首{liveQimen.xunHead} · {liveQimen.boardFormation} · 值使{liveQimen.zhiShiDoor}落{liveQimen.zhiShiDirection}</dd></div>
           <div className="flex gap-3"><dt className="w-20 shrink-0 font-medium text-[var(--text-muted)]">主客</dt><dd>{liveQimen.hostGuestRelation.relationLabel}：{liveQimen.hostGuestRelation.verdict}</dd></div>
           <div className="flex gap-3"><dt className="w-20 shrink-0 font-medium text-[var(--text-muted)]">空亡驛馬</dt><dd>{voidDirs ? `空亡在${voidDirs}，該方先緩一緩` : "本時無空亡宮"}{horseDir ? `；驛馬在${horseDir}，利移動出行` : ""}</dd></div>
-          <div className="flex gap-3"><dt className="w-20 shrink-0 font-medium text-[var(--text-muted)]">當前宮</dt><dd>{facingMountain.dir}（{facingMountain.name}山 {Math.round(heading)}°，坐{sittingMountain.name}向{facingMountain.name}）· {activeQimenPalace?.door} · {activeQimenPalace?.star} · {activeQimenPalace?.deity} · 天盤{activeQimenPalace?.heavenStem}／地盤{activeQimenPalace?.earthStem}{activeQimenPattern81 ? ` · 格局「${activeQimenPattern81.patternName}」${activeQimenPattern81.tier}` : ""}</dd></div>
+          <div className="flex gap-3"><dt className="w-20 shrink-0 font-medium text-[var(--text-muted)]">當前宮</dt><dd>{facingMountain.dir}（{facingMountain.name}山 {Math.round(heading)}°，坐{sittingMountain.name}向{facingMountain.name}）{activeQimenPattern81 ? ` · 格局「${activeQimenPattern81.patternName}」${activeQimenPattern81.tier}` : ""}</dd></div>
           {(activeQimenPalace?.jiXing || activeQimenPalace?.menPo || activeQimenPalace?.ruMu || (activeQimenPalace?.jiuDun?.length ?? 0) > 0) && (
             <div className="flex gap-3"><dt className="w-20 shrink-0 font-medium text-[var(--text-muted)]">刑迫墓遁</dt><dd>{[activeQimenPalace?.jiXing, activeQimenPalace?.menPo, activeQimenPalace?.ruMu, ...(activeQimenPalace?.jiuDun ?? [])].filter(Boolean).join(" · ")}</dd></div>
           )}

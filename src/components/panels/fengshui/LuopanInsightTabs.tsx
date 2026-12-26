@@ -40,9 +40,7 @@ export interface LuopanInsightTabsProps {
   gridMode: GridMode;
   onGridModeChange: (mode: GridMode) => void;
   fengShui: FengShuiProfile;
-  heading: number;
   facingMountain: TwentyFourMountainEntry;
-  sittingMountain: TwentyFourMountainEntry;
   plainVerdict: LuopanMasterVerdict;
   activePalace: FengShuiAnnualPalace;
   activeMonthlyPalace: MonthlyFlyingStarPalace;
@@ -70,9 +68,7 @@ export function LuopanInsightTabs({
   gridMode,
   onGridModeChange,
   fengShui,
-  heading,
   facingMountain,
-  sittingMountain,
   plainVerdict,
   activePalace,
   activeMonthlyPalace,
@@ -157,14 +153,6 @@ export function LuopanInsightTabs({
           >
             <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
               <div className="space-y-1">
-                <div className="text-[11.5px] text-[var(--text-muted)] flex items-center gap-1.5 flex-wrap">
-                  <span className="font-semibold text-[var(--text-main)]">
-                    {facingMountain.dir}・{facingMountain.name}山（{Math.round(heading)}°）
-                  </span>
-                  <span>·</span>
-                  <span>坐{sittingMountain.name}向{facingMountain.name}</span>
-                  <span className="tag-metric">{facingMountain.yuanLong}</span>
-                </div>
                 <h4
                   className={`font-serif-editorial font-bold text-base sm:text-lg ${
                     plainVerdict.tone === "cinnabar"
@@ -178,28 +166,10 @@ export function LuopanInsightTabs({
                 </h4>
               </div>
 
-              {/* Dual Meter: Long-Term Space vs Immediate Qimen Hour */}
-              <div className="flex items-center gap-2 shrink-0">
-                <div className="surface-card rounded-xl px-2.5 py-1.5 border border-[var(--border-subtle)] text-center min-w-[70px]">
-                  <div className="text-xs text-[var(--text-muted)] font-semibold">長期空間</div>
-                  <div
-                    className={`font-mono font-bold text-sm ${
-                      spatialScore >= 72 ? "tone-jade" : spatialScore <= 52 ? "tone-cinnabar" : "tone-gold"
-                    }`}
-                  >
-                    {spatialScore}分
-                  </div>
-                </div>
-                <div className="surface-card rounded-xl px-2.5 py-1.5 border border-[var(--border-subtle)] text-center min-w-[70px]">
-                  <div className="text-xs text-[var(--text-muted)] font-semibold">此刻奇門</div>
-                  <div
-                    className={`font-mono font-bold text-sm ${
-                      qimenScore >= 72 ? "tone-jade" : qimenScore <= 52 ? "tone-cinnabar" : "tone-gold"
-                    }`}
-                  >
-                    {qimenScore}分
-                  </div>
-                </div>
+              {/* Dual readout inline: long-term space vs immediate qimen hour */}
+              <div className="flex items-baseline gap-3 shrink-0 text-xs text-[var(--text-muted)]">
+                <span>長期空間 <strong className={`font-mono text-sm ${spatialScore >= 72 ? "tone-jade" : spatialScore <= 52 ? "tone-cinnabar" : "tone-gold"}`}>{spatialScore}分</strong></span>
+                <span>此刻奇門 <strong className={`font-mono text-sm ${qimenScore >= 72 ? "tone-jade" : qimenScore <= 52 ? "tone-cinnabar" : "tone-gold"}`}>{qimenScore}分</strong></span>
               </div>
             </div>
 
@@ -208,8 +178,8 @@ export function LuopanInsightTabs({
             </p>
 
             {/* 3-Column Practical Action Strip: 宜做 / 先避開 / 簡易佈置 */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
-              <div className="surface-card rounded-xl p-3 border border-[var(--border-subtle)] space-y-1">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs border-t border-[var(--border-subtle)] pt-3">
+              <div className="space-y-1">
                 <div className="text-xs font-bold tone-jade flex items-center gap-1">
                   <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
                   這方位適合做什麼
@@ -218,7 +188,7 @@ export function LuopanInsightTabs({
                   {plainVerdict.bestFor}
                 </p>
               </div>
-              <div className="surface-card rounded-xl p-3 border border-[var(--border-subtle)] space-y-1">
+              <div className="space-y-1">
                 <div className="text-xs font-bold tone-cinnabar flex items-center gap-1">
                   <ShieldAlert className="w-3.5 h-3.5 shrink-0" />
                   留意與避坑提醒
@@ -227,7 +197,7 @@ export function LuopanInsightTabs({
                   {plainVerdict.avoidAction}
                 </p>
               </div>
-              <div className="surface-card rounded-xl p-3 border border-[var(--border-subtle)] space-y-1">
+              <div className="space-y-1">
                 <div className="text-xs font-bold tone-gold flex items-center gap-1">
                   <Sparkles className="w-3.5 h-3.5 shrink-0" />
                   簡單開運／化煞佈置
@@ -240,8 +210,8 @@ export function LuopanInsightTabs({
           </div>
 
           {/* Layer 2: Clean 2-Column Spatial Breakdown (流年流月雙星 × 九運24山分金) */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            <div className="rounded-xl p-3.5 surface-elevated border border-[var(--border-subtle)] space-y-2 text-xs">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="space-y-2 text-xs border-t border-[var(--border-subtle)] pt-3">
               <div className="flex items-center justify-between gap-2">
                 <strong className="tone-gold text-[12px]">
                   流年 {activePalace.starNumber} 星 × {monthlyChart.solarMonthLabel.slice(0, 2)} {activeMonthlyPalace.starNum} 星
@@ -267,7 +237,7 @@ export function LuopanInsightTabs({
               </p>
             </div>
 
-            <div className="rounded-xl p-3.5 surface-elevated border border-[var(--border-subtle)] space-y-2 text-xs">
+            <div className="space-y-2 text-xs border-t border-[var(--border-subtle)] pt-3">
               <div className="flex items-center justify-between gap-2">
                 <strong className="tone-cinnabar text-[12px]">
                   下元九運・{facingMountain.name}山
@@ -292,21 +262,14 @@ export function LuopanInsightTabs({
           </div>
 
           {/* Layer 3: Compact Qimen Now + Personal Kua Match */}
-          <div className="rounded-xl p-3.5 surface-elevated border border-[var(--border-subtle)] space-y-2.5 text-xs">
-            <div className="flex items-center justify-between gap-2 flex-wrap">
-              <strong className="tone-indigo text-[12px]">
-                即時奇門（{activeSlot.label}・{activeQimenPalace.door}／{activeQimenPalace.deity}／{activeQimenPalace.star}）
-              </strong>
-              <span className="tag-metric">
-                天盤{activeQimenPalace.heavenStem} / 地盤{activeQimenPalace.earthStem} · {activeQimenPalace.score}分
-              </span>
-            </div>
+          <div className="space-y-2.5 text-xs border-t border-[var(--border-subtle)] pt-3">
+            <strong className="tone-indigo text-[12px]">
+              即時奇門（{activeSlot.label}・{activeQimenPalace.door}／{activeQimenPalace.deity}／{activeQimenPalace.star}・天盤{activeQimenPalace.heavenStem}／地盤{activeQimenPalace.earthStem}）
+            </strong>
             <p className="text-[11.5px] leading-relaxed text-[var(--text-main)]/90">
               {activeQimenPalace.plainAction}
               {activeQimenPattern81 && (
-                <span className="text-[var(--text-muted)]">
-                  {" "}（剋應【{activeQimenPattern81.patternName}】：{activeQimenPattern81.modernDecision}）
-                </span>
+                <span className="text-[var(--text-muted)]"> 剋應【{activeQimenPattern81.patternName}】，詳見九宮全盤。</span>
               )}
             </p>
 
@@ -338,12 +301,6 @@ export function LuopanInsightTabs({
       {/* INSIGHT TAB 2: 陽宅六域即時佈局指南 */}
       {insightTab === "rooms" && (
         <div className="space-y-3 animate-tab-enter">
-          <div className="flex items-center justify-between gap-2 flex-wrap text-xs">
-            <div className="text-[var(--text-muted)]">
-              整合本命 <strong className="tone-cinnabar">{fengShui.kuaName}</strong> × {fengShui.targetYear} 流年飛星 × {monthlyChart.solarMonthLabel}
-            </div>
-          </div>
-
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {sixRoomGuide.map((room) => {
               const isAimed = facingMountain.dir === room.recommendedDir;
@@ -414,36 +371,8 @@ export function LuopanInsightTabs({
             )}
           </div>
 
-          {/* Top-3 Golden Hours Quick Strip */}
-          <div className="rounded-xl p-3 bg-[var(--accent-jade)]/6 border border-[var(--accent-jade)]/30 space-y-2">
-            <div className="text-[11.5px] font-bold tone-jade">今日前三大黃金吉時</div>
-            <div className="grid grid-cols-3 gap-2">
-              {top3Shichen.map((slot) => (
-                <button
-                  key={`top-${slot.index}`}
-                  type="button"
-                  onClick={() => onSelectShichen(slot.index)}
-                  className={`rounded-lg px-2.5 py-2 text-left border cursor-pointer transition-all active:scale-[0.98] ${
-                    activeShichenIdx === slot.index
-                      ? "surface-card border-[var(--accent-cinnabar)]"
-                      : "surface-card/85 border-[var(--border-subtle)] hover:border-[var(--accent-jade)]"
-                  }`}
-                >
-                  <div className="flex items-center justify-between text-xs font-bold">
-                    <span>{slot.label}</span>
-                    <span className="font-mono tone-jade">{slot.score}分</span>
-                  </div>
-                  <div className="text-[11.5px] text-[var(--text-muted)] font-mono">{slot.range}</div>
-                  <div className="text-xs font-bold tone-gold mt-0.5">
-                    {slot.bestDoor}·{slot.bestDirection}
-                  </div>
-                </button>
-              ))}
-            </div>
-          </div>
-
           {/* Active Shichen Advice */}
-          <div className="rounded-xl p-3 surface-elevated border border-[var(--border-subtle)] text-xs space-y-1">
+          <div className="text-xs space-y-1 border-t border-[var(--border-subtle)] pt-3">
             <div className="flex items-center justify-between gap-2">
               <strong className="tone-cinnabar">
                 {activeSlot.label} {activeSlot.range} · {activeSlot.hourGanZhi}時
@@ -476,6 +405,9 @@ export function LuopanInsightTabs({
                     <span className="font-serif-editorial font-bold text-xs flex items-center gap-1">
                       {slot.isCurrent && <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-jade)]" />}
                       {slot.label}
+                      {top3Shichen.some((t) => t.index === slot.index) && (
+                        <span className="text-[11.5px] font-bold tone-jade">吉時</span>
+                      )}
                     </span>
                     <span
                       className={`text-xs font-mono font-bold px-1.5 rounded ${
@@ -537,8 +469,7 @@ export function LuopanInsightTabs({
           {gridMode === "qimen" ? (
             <div className="space-y-3">
               <p className="text-xs leading-relaxed text-[var(--text-muted)]">
-                拆補定局 · {liveQimen.jieQi}{liveQimen.yuanName} · {liveQimen.dunType}{liveQimen.juNumber}局 · 旬首{liveQimen.xunHead} · 值符{liveQimen.zhiFuStar} · 值使{liveQimen.zhiShiDoor}落{liveQimen.zhiShiDirection}
-                <br />主客：{liveQimen.hostGuestRelation.relationLabel}，{liveQimen.hostGuestRelation.verdict}（○空亡先緩 · 馬驛馬利動）
+                主客：{liveQimen.hostGuestRelation.relationLabel}，{liveQimen.hostGuestRelation.verdict}（○空亡先緩 · 馬驛馬利動）
               </p>
               <div className="grid grid-cols-3 gap-2">
                 {liveQimen.palaces.map((qp) => {
@@ -615,7 +546,7 @@ export function LuopanInsightTabs({
                   : null;
                 if (!activeQp || !activePat) return null;
                 return (
-                  <div className="antique-frame rounded-xl p-3.5 space-y-2 text-xs">
+                  <div className="space-y-2 text-xs border-t border-[var(--border-subtle)] pt-3">
                     <div className="flex items-center justify-between gap-2 flex-wrap">
                       <span className="font-serif-editorial font-bold tone-gold">
                         《奇門遁甲統宗》81 剋應格 · {activeQp.direction}宮（天盤{activeQp.heavenStem}＋地盤{activeQp.earthStem}）
