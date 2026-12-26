@@ -247,7 +247,7 @@ html {
   -webkit-tap-highlight-color: transparent;
   overflow-anchor: auto;
   scroll-behavior: smooth;
-  scroll-padding-top: 5.5rem;
+  scroll-padding-top: calc(7.25rem + env(safe-area-inset-top));
   font-variant-emoji: text;
 }
 

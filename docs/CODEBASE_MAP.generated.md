@@ -232,7 +232,7 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `src/components/panels/fengshui/LuopanSensorModal.tsx` | 433 | — | 1 | `src/components/panels/FengShuiLuopan.tsx` | `src/components/panels/FengShuiLuopan.tsx` | — |
 | `src/components/panels/fengshui/XuanKongBaZhaiCard.tsx` | 273 | — | 1 | `src/components/panels/FengShuiLuopan.tsx` | `src/components/panels/FengShuiLuopan.tsx` | — |
 | `src/components/panels/fengshui/YangzhaiGuaCard.tsx` | 99 | — | 1 | `src/components/panels/CrossAndToolsPanel.tsx` | `src/components/panels/CrossAndToolsPanel.tsx` | — |
-| `src/components/panels/FengShuiLuopan.tsx` | 1090 | — | 1 | `src/components/panels/CrossAndToolsPanel.tsx` | `src/components/panels/CrossAndToolsPanel.tsx` | `scripts/tests/04-editorial-guards.mjs` |
+| `src/components/panels/FengShuiLuopan.tsx` | 1109 | — | 1 | `src/components/panels/CrossAndToolsPanel.tsx` | `src/components/panels/CrossAndToolsPanel.tsx` | `scripts/tests/04-editorial-guards.mjs` |
 | `src/components/panels/ForecastAuditLedgerCard.tsx` | 218 | — | 2 | `src/components/panels/LivingChartExperimentalSections.tsx`, `src/components/panels/LivingChartLabPanel.tsx` | `src/components/panels/LivingChartExperimentalSections.tsx`, `src/components/panels/LivingChartLabPanel.tsx` | — |
 | `src/components/panels/FortuneKLineChart.tsx` | 682 | — | 1 | `src/components/StudioAppClient.tsx` | `src/components/StudioAppClient.tsx` | `scripts/tests/04-editorial-guards.mjs` |
 | `src/components/panels/hd/HumanDesignCenterInspector.tsx` | 660 | — | 1 | `src/components/panels/HumanDesignPanel.tsx` | `src/components/panels/HumanDesignPanel.tsx` | — |

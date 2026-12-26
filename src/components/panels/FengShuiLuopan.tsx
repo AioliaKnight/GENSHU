@@ -911,7 +911,8 @@ export function FengShuiLuopan({
       <div className="grid grid-cols-4 gap-2" role="group" aria-label="實用場景">
         {scenarioCards.map((sc) => {
           const isActive = facingMountain.dir === sc.dir;
-          const short = sc.id === "wealth" ? "辦公" : sc.id === "sleep" ? "睡覺" : sc.id === "qimen" ? "出門談事" : "避開";
+          const short = sc.id === "wealth" ? "辦公" : sc.id === "sleep" ? "睡覺" : sc.id === "qimen" ? "出門談事" : "避動土";
+          const scale = sc.id === "qimen" ? "此刻" : sc.id === "avoid" ? "今年五黃" : "長期";
           return (
             <button
               key={sc.id}
@@ -929,7 +930,7 @@ export function FengShuiLuopan({
                   : "surface-elevated border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-[var(--text-main)]"
               }`}
             >
-              {short}<span className="block text-[11.5px] font-medium opacity-80">{sc.dir}</span>
+              {short}<span className="block text-[11.5px] font-medium opacity-80">{sc.dir}・{scale}</span>
             </button>
           );
         })}
@@ -1074,6 +1075,24 @@ export function FengShuiLuopan({
           <span className="text-xs text-[var(--text-muted)] font-medium group-open:hidden">展開</span>
           <span className="text-xs text-[var(--text-muted)] font-medium hidden group-open:inline">收合</span>
         </summary>
+        {/* B professional info grid, borrowed into this fold */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-px mt-3 overflow-hidden rounded-lg border border-[var(--border-subtle)] bg-[var(--border-subtle)] text-[12.5px]">
+          {[
+            ["定局", `${liveQimen.dunType}${liveQimen.juNumber}局・拆補`],
+            ["值符值使", `${liveQimen.zhiFuStar}・${liveQimen.zhiShiDoor}`],
+            ["最佳宮", liveQimen.bestDoorDirection],
+            ["格局", bestPattern81 ? bestPattern81.patternName.split("・")[0] : "—"],
+            ["避方", avoidPalace ? `${avoidPalace.direction}死門・此刻` : "—"],
+            ["五黃", `${scenarioCards.find((sc) => sc.id === "avoid")?.dir ?? "—"}・今年忌動土`],
+            ["流年流月", `中宮${fengShui.centerStarName.slice(0, 4)}・${monthlyChart.solarMonthLabel}`],
+            ["本命", `${fengShui.kuaName}（${fengShui.lifeGroup}）`],
+          ].map(([label, value]) => (
+            <div key={label} className="bg-[var(--bg-card)] px-2.5 py-2">
+              <span className="block text-[11.5px] text-[var(--text-muted)]">{label}</span>
+              <span className="font-medium">{value}</span>
+            </div>
+          ))}
+        </div>
         <dl className="pt-3 space-y-2 text-[13px] leading-relaxed">
           <div className="flex gap-3"><dt className="w-20 shrink-0 font-medium text-[var(--text-muted)]">定局</dt><dd>拆補定局 · {liveQimen.jieQi}{liveQimen.yuanName} · {liveQimen.dunType}{liveQimen.juNumber}局 · 旬首{liveQimen.xunHead} · {liveQimen.boardFormation} · 值使{liveQimen.zhiShiDoor}落{liveQimen.zhiShiDirection}</dd></div>
           <div className="flex gap-3"><dt className="w-20 shrink-0 font-medium text-[var(--text-muted)]">主客</dt><dd>{liveQimen.hostGuestRelation.relationLabel}：{liveQimen.hostGuestRelation.verdict}</dd></div>

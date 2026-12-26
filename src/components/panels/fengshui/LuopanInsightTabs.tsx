@@ -168,8 +168,8 @@ export function LuopanInsightTabs({
 
               {/* Dual readout inline: long-term space vs immediate qimen hour */}
               <div className="flex items-baseline gap-3 shrink-0 text-xs text-[var(--text-muted)]">
-                <span>長期空間 <strong className={`font-mono text-sm ${spatialScore >= 72 ? "tone-jade" : spatialScore <= 52 ? "tone-cinnabar" : "tone-gold"}`}>{spatialScore}分</strong></span>
-                <span>此刻奇門 <strong className={`font-mono text-sm ${qimenScore >= 72 ? "tone-jade" : qimenScore <= 52 ? "tone-cinnabar" : "tone-gold"}`}>{qimenScore}分</strong></span>
+                <span>長期空間 <strong className={`font-mono text-sm ${spatialScore >= 72 ? "tone-jade" : spatialScore <= 52 ? "tone-cinnabar" : "tone-gold"}`}>{spatialScore >= 72 ? "順" : spatialScore <= 52 ? "留意" : "平"}</strong></span>
+                <span>此刻奇門 <strong className={`font-mono text-sm ${qimenScore >= 72 ? "tone-jade" : qimenScore <= 52 ? "tone-cinnabar" : "tone-gold"}`}>{qimenScore >= 72 ? "順" : qimenScore <= 52 ? "先收" : "平"}</strong></span>
               </div>
             </div>
 
@@ -378,7 +378,7 @@ export function LuopanInsightTabs({
                 {activeSlot.label} {activeSlot.range} · {activeSlot.hourGanZhi}時
               </strong>
               <span className="pill-jade px-2 py-0.5 rounded-full text-xs font-bold">
-                {activeSlot.score}分 · {activeSlot.yellowBlackGod}
+                {activeSlot.score >= 68 ? "吉時" : activeSlot.score <= 52 ? "宜守" : "平"} · {activeSlot.yellowBlackGod}
               </span>
             </div>
             <p className="text-[11.5px] leading-relaxed text-[var(--text-main)]/90">{activeSlot.plainTip}</p>
@@ -414,7 +414,7 @@ export function LuopanInsightTabs({
                         slot.score >= 82 ? "pill-jade" : slot.score >= 68 ? "pill-gold" : "text-[var(--text-muted)]"
                       }`}
                     >
-                      {slot.score}分
+                      {slot.score >= 68 ? "吉" : slot.score <= 52 ? "守" : "平"}
                     </span>
                   </div>
                   <div className="text-[11.5px] font-mono text-[var(--text-muted)]">{slot.range}</div>
