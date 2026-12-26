@@ -232,7 +232,7 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `src/components/panels/fengshui/LuopanSensorModal.tsx` | 433 | — | 1 | `src/components/panels/FengShuiLuopan.tsx` | `src/components/panels/FengShuiLuopan.tsx` | — |
 | `src/components/panels/fengshui/XuanKongBaZhaiCard.tsx` | 273 | — | 1 | `src/components/panels/FengShuiLuopan.tsx` | `src/components/panels/FengShuiLuopan.tsx` | — |
 | `src/components/panels/fengshui/YangzhaiGuaCard.tsx` | 99 | — | 1 | `src/components/panels/CrossAndToolsPanel.tsx` | `src/components/panels/CrossAndToolsPanel.tsx` | — |
-| `src/components/panels/FengShuiLuopan.tsx` | 1090 | — | 1 | `src/components/panels/CrossAndToolsPanel.tsx` | `src/components/panels/CrossAndToolsPanel.tsx` | `scripts/tests/04-editorial-guards.mjs` |
+| `src/components/panels/FengShuiLuopan.tsx` | 1109 | — | 1 | `src/components/panels/CrossAndToolsPanel.tsx` | `src/components/panels/CrossAndToolsPanel.tsx` | `scripts/tests/04-editorial-guards.mjs` |
 | `src/components/panels/ForecastAuditLedgerCard.tsx` | 218 | — | 2 | `src/components/panels/LivingChartExperimentalSections.tsx`, `src/components/panels/LivingChartLabPanel.tsx` | `src/components/panels/LivingChartExperimentalSections.tsx`, `src/components/panels/LivingChartLabPanel.tsx` | — |
 | `src/components/panels/FortuneKLineChart.tsx` | 682 | — | 1 | `src/components/StudioAppClient.tsx` | `src/components/StudioAppClient.tsx` | `scripts/tests/04-editorial-guards.mjs` |
 | `src/components/panels/hd/HumanDesignCenterInspector.tsx` | 660 | — | 1 | `src/components/panels/HumanDesignPanel.tsx` | `src/components/panels/HumanDesignPanel.tsx` | — |
@@ -374,11 +374,11 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 
 | Module | Lines | Flags | Importers | Key callers | Related routes / panels | Tests |
 | :--- | ---: | :--- | ---: | :--- | :--- | :--- |
-| `src/features/story/components/StoryBookDetailView.tsx` | 137 | — | 1 | `src/app/story/[bookSlug]/page.tsx` | `src/app/story/[bookSlug]/page.tsx` | — |
+| `src/features/story/components/StoryBookDetailView.tsx` | 141 | — | 1 | `src/app/story/[bookSlug]/page.tsx` | `src/app/story/[bookSlug]/page.tsx` | — |
 | `src/features/story/components/StoryBookshelfView.tsx` | 91 | — | 1 | `src/app/story/page.tsx` | `src/app/story/page.tsx` | — |
 | `src/features/story/components/StoryMarkdown.tsx` | 135 | — | 1 | `src/features/story/components/StoryReaderView.tsx` | — | `scripts/tests/06-story-parser.mjs` |
 | `src/features/story/components/StoryMasthead.tsx` | 65 | — | 3 | `src/features/story/components/StoryBookDetailView.tsx`, `src/features/story/components/StoryBookshelfView.tsx`, `src/features/story/components/StoryReaderView.tsx` | — | — |
-| `src/features/story/components/StoryReaderView.tsx` | 221 | — | 1 | `src/app/story/[bookSlug]/[chapterSlug]/page.tsx` | `src/app/story/[bookSlug]/[chapterSlug]/page.tsx` | — |
+| `src/features/story/components/StoryReaderView.tsx` | 234 | — | 1 | `src/app/story/[bookSlug]/[chapterSlug]/page.tsx` | `src/app/story/[bookSlug]/[chapterSlug]/page.tsx` | — |
 | `src/features/story/components/StoryThemeBoot.tsx` | 21 | — | 3 | `src/features/story/components/StoryBookDetailView.tsx`, `src/features/story/components/StoryBookshelfView.tsx`, `src/features/story/components/StoryReaderView.tsx` | — | — |
 | `src/features/story/lib/storyAdminAuth.ts` | 24 | — | 2 | `scripts/tests/06-story-parser.mjs`, `src/app/api/story/admin/chapters/route.ts` | `src/app/api/story/admin/chapters/route.ts` | `scripts/tests/06-story-parser.mjs` |
 | `src/features/story/lib/storyHost.ts` | 48 | — | 5 | `scripts/tests/06-story-parser.mjs`, `src/app/robots.ts`, `src/app/sitemap.ts`, `src/features/story/lib/storyLinks.ts` | `src/app/robots.ts`, `src/app/sitemap.ts` | `scripts/tests/06-story-parser.mjs` |

@@ -295,7 +295,7 @@ export function LuopanCompassDial({
               onOpenLockedDetailModal();
             }}
             onPointerDown={(ev) => ev.stopPropagation()}
-            className="absolute top-2.5 left-1/2 -translate-x-1/2 z-40 max-w-[92%] px-3 py-1.5 rounded-full border border-[var(--border-strong)] backdrop-blur-md flex items-center gap-1.5 text-[11.5px] font-bold cursor-pointer animate-sheet-up hover:scale-[1.02] active:scale-[0.98]"
+            className="absolute top-2.5 left-1/2 -translate-x-1/2 z-40 w-max max-w-[96%] px-3 py-1.5 rounded-2xl text-center border border-[var(--border-strong)] backdrop-blur-md flex items-center gap-1.5 text-[11.5px] font-bold cursor-pointer animate-sheet-up hover:scale-[1.02] active:scale-[0.98]"
             style={{ backgroundColor: "color-mix(in srgb, var(--bg-card) 94%, transparent)" }}
           >
             <span
@@ -307,8 +307,8 @@ export function LuopanCompassDial({
                   : "bg-[#8c5a14]"
               }`}
             />
-            <span className="truncate text-[var(--text-main)]">
-              {facingMountain.dir}·{facingMountain.name}山｜{plainVerdict.badgeLabel}（{spatialScore}/{qimenScore}）
+            <span className="text-[var(--text-main)]">
+              {facingMountain.dir}·{facingMountain.name}山｜{plainVerdict.badgeLabel}
             </span>
             <span className="tone-cinnabar shrink-0 underline underline-offset-2">看詳解</span>
           </button>
@@ -741,8 +741,8 @@ export function LuopanCompassDial({
             fontWeight="700"
           >
             {layerMode === "qimen"
-              ? `${activeQimenPalace.deity} · ${activeQimenPalace.score}分`
-              : `空間 ${spatialScore} · 奇門 ${qimenScore}`}
+              ? `${activeQimenPalace.deity} · ${activeQimenPalace.rating}`
+              : `空間${spatialScore >= 72 ? "順" : spatialScore <= 52 ? "留意" : "平"} · 此刻${qimenScore >= 72 ? "順" : qimenScore <= 52 ? "先收" : "平"}`}
           </text>
           <text x={cx} y={cy + 29} textAnchor="middle" fill="#c9b48d" fontSize="7.4" fontWeight="600">
             坐{sittingMountain.name}向{facingMountain.name}
