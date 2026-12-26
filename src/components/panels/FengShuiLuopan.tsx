@@ -59,12 +59,16 @@ export function FengShuiLuopan({
   onSelectDirection,
   xiYong = [],
   jiShen = [],
+  homeExtra,
+  proExtra,
 }: {
   fengShui: FengShuiProfile;
   selectedDirection: FengShuiAnnualPalace["direction"];
   onSelectDirection: (dir: FengShuiAnnualPalace["direction"]) => void;
   xiYong?: ElementName[];
   jiShen?: ElementName[];
+  homeExtra?: React.ReactNode;
+  proExtra?: React.ReactNode;
 }) {
   const initialDeg = DIRECTION_TO_DEG[selectedDirection] ?? 135;
   const [heading, setHeading] = useState<number>(initialDeg);
@@ -1018,6 +1022,7 @@ export function FengShuiLuopan({
             if (cur) aimAtDirection(cur.bestDirection, `已回到當下即時（${cur.label}）`);
           }}
           onAimAtDirection={aimAtDirection}
+          homeExtra={<div className="space-y-3"><XuanKongBaZhaiCard />{homeExtra}</div>}
         />
       </div>
 
@@ -1058,20 +1063,11 @@ export function FengShuiLuopan({
         fengShui={fengShui}
       />
 
-      {/* Layer: home (玄空八宅 sole home here; /home-direction stays the SEO entry) */}
-      <details className="surface-card rounded-xl px-4 py-3 group">
-        <summary className="cursor-pointer list-none flex min-h-[40px] items-center justify-between gap-2 text-sm font-medium">
-          <span>我與我家・玄空八宅</span>
-          <span className="text-xs text-[var(--text-muted)] font-medium group-open:hidden">展開</span>
-          <span className="text-xs text-[var(--text-muted)] font-medium hidden group-open:inline">收合</span>
-        </summary>
-        <div className="pt-3"><XuanKongBaZhaiCard /></div>
-      </details>
 
       {/* Layer: professional plate details, terms live here */}
       <details className="surface-card rounded-xl px-4 py-3 group">
         <summary className="cursor-pointer list-none flex min-h-[40px] items-center justify-between gap-2 text-sm font-medium">
-          <span>盤面細節・定局口徑</span>
+          <span>專業細節・定局口徑與本命參考</span>
           <span className="text-xs text-[var(--text-muted)] font-medium group-open:hidden">展開</span>
           <span className="text-xs text-[var(--text-muted)] font-medium hidden group-open:inline">收合</span>
         </summary>
@@ -1103,6 +1099,7 @@ export function FengShuiLuopan({
           )}
           <div className="flex gap-3"><dt className="w-20 shrink-0 font-medium text-[var(--text-muted)]">四柱</dt><dd>{liveQimen.fourPillars.year}年 · {liveQimen.fourPillars.month}月 · {liveQimen.fourPillars.day}日 · {liveQimen.fourPillars.time}時</dd></div>
         </dl>
+        {proExtra}
       </details>
     </div>
   );

@@ -60,6 +60,7 @@ export interface LuopanInsightTabsProps {
   onSelectShichen: (idx: number) => void;
   onResetToLiveNow: () => void;
   onAimAtDirection: (dir: FengShuiAnnualPalace["direction"], toastMsg?: string) => void;
+  homeExtra?: React.ReactNode;
 }
 
 export function LuopanInsightTabs({
@@ -88,6 +89,7 @@ export function LuopanInsightTabs({
   onSelectShichen,
   onResetToLiveNow,
   onAimAtDirection,
+  homeExtra,
 }: LuopanInsightTabsProps) {
   const spatialScore = plainVerdict.spatialScore;
   const qimenScore = plainVerdict.qimenScore;
@@ -99,47 +101,48 @@ export function LuopanInsightTabs({
         <button
           type="button"
           onClick={() => onInsightTabChange("detail")}
-          className={`min-h-[38px] rounded-lg font-bold flex items-center justify-center gap-1 cursor-pointer transition-all ${
+          className={`min-h-[44px] rounded-lg font-bold flex items-center justify-center gap-1 cursor-pointer transition-all ${
             insightTab === "detail" ? "btn-imperial " : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
           }`}
         >
           <Compass className="w-3.5 h-3.5 shrink-0" />
-          <span className="truncate">為什麼</span>
-        </button>
-        <button
-          type="button"
-          onClick={() => onInsightTabChange("rooms")}
-          className={`min-h-[38px] rounded-lg font-bold flex items-center justify-center gap-1 cursor-pointer transition-all ${
-            insightTab === "rooms" ? "btn-imperial " : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
-          }`}
-        >
-          <Home className="w-3.5 h-3.5 shrink-0" />
-          <span className="truncate">我家六域</span>
+          <span className="truncate">此刻</span>
         </button>
         <button
           type="button"
           onClick={() => onInsightTabChange("schedule")}
-          className={`min-h-[38px] rounded-lg font-bold flex items-center justify-center gap-1 cursor-pointer transition-all ${
+          className={`min-h-[44px] rounded-lg font-bold flex items-center justify-center gap-1 cursor-pointer transition-all ${
             insightTab === "schedule" ? "btn-imperial " : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
           }`}
         >
           <CalendarClock className="w-3.5 h-3.5 shrink-0" />
-          <span className="truncate">12時辰</span>
+          <span className="truncate">今天</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => onInsightTabChange("rooms")}
+          className={`min-h-[44px] rounded-lg font-bold flex items-center justify-center gap-1 cursor-pointer transition-all ${
+            insightTab === "rooms" ? "btn-imperial " : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+          }`}
+        >
+          <Home className="w-3.5 h-3.5 shrink-0" />
+          <span className="truncate">我家</span>
         </button>
         <button
           type="button"
           onClick={() => onInsightTabChange("grid")}
-          className={`min-h-[38px] rounded-lg font-bold flex items-center justify-center gap-1 cursor-pointer transition-all ${
+          className={`min-h-[44px] rounded-lg font-bold flex items-center justify-center gap-1 cursor-pointer transition-all ${
             insightTab === "grid" ? "btn-imperial " : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
           }`}
         >
           <Grid3X3 className="w-3.5 h-3.5 shrink-0" />
-          <span className="truncate">九宮全盤</span>
+          <span className="truncate">全盤</span>
         </button>
       </div>
 
       {/* INSIGHT TAB 1: Plain-Language Practical Verdict + Structured Dual-Layer Breakdown */}
-      {insightTab === "detail" && (
+      {insightTab === "detail" && (<>
+          <p className="text-xs text-[var(--text-muted)]">此刻這一層：這個方位為什麼順或留意，依據流年、流月與即時奇門。</p>
         <div className="space-y-4 animate-tab-enter">
           {/* Hero Card: Executive Plain-Language Verdict (Reconciles Space vs Time cleanly!) */}
           <div
@@ -296,11 +299,12 @@ export function LuopanInsightTabs({
             </div>
           </div>
         </div>
-      )}
+        </>)}
 
       {/* INSIGHT TAB 2: 陽宅六域即時佈局指南 */}
       {insightTab === "rooms" && (
         <div className="space-y-3 animate-tab-enter">
+          <p className="text-xs text-[var(--text-muted)]">我家這一層：六域佈局、玄空八宅、陽宅卦與家居方位，住處相關都在這裡。</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {sixRoomGuide.map((room) => {
               const isAimed = facingMountain.dir === room.recommendedDir;
@@ -352,6 +356,7 @@ export function LuopanInsightTabs({
         </div>
       )}
 
+      {insightTab === "rooms" && homeExtra}
       {/* INSIGHT TAB 3: Daily 12-Shichen Schedule with Top-3 Golden Hours Strip */}
       {insightTab === "schedule" && (
         <div className="space-y-3 animate-tab-enter">

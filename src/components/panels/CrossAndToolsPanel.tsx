@@ -60,7 +60,7 @@ export function CompatAndTimingPanel({
           }`}
         >
           <Compass className="w-3.5 h-3.5 shrink-0" />
-          實景八卦奇門羅盤
+          羅盤・測向
         </button>
         <button
           type="button"
@@ -72,7 +72,7 @@ export function CompatAndTimingPanel({
           }`}
         >
           <Grid3X3 className="w-3.5 h-3.5 shrink-0" />
-          奇門遁甲九宮占決
+          奇門・占決
         </button>
       </div>
 
@@ -95,50 +95,26 @@ export function CompatAndTimingPanel({
                 onSelectDirection={setSelectedPalaceDir}
                 xiYong={data.bazi.dayMaster.xiYong}
                 jiShen={data.bazi.dayMaster.jiShen}
+                homeExtra={(
+                  <div className="space-y-3">
+                    <a href="/home-direction" className="surface-card rounded-lg px-4 py-3 flex items-center justify-between gap-3 min-h-[48px]">
+                      <span className="text-sm font-medium text-[var(--text-main)]">家居方位・入宅看房</span>
+                      <span className="text-xs text-[var(--text-muted)]">出生年看床位書桌朝哪邊，免費速覽 →</span>
+                    </a>
+                    <YangzhaiGuaCard />
+                  </div>
+                )}
+                proExtra={(
+                  <div className="mt-3 pt-3 border-t border-[var(--border-subtle)] space-y-2 text-xs">
+                    <p className="font-semibold text-[var(--text-muted)]">本命參考・出生時奇門：{data.qimen.dunType}{data.qimen.juNumber}局 · 值使{data.qimen.zhiShiDoor.split("（")[0]} · 本命利方 {data.qimen.auspiciousDirection}</p>
+                    <ClassicalProseBlock fallbackText={data.qimen.strategyNote} bridge={data.qimen.strategyNote} citation="《奇門遁甲統宗》" />
+                    <button type="button" onClick={() => setToolsSubTab("qimen_studio")} className="px-3 min-h-[40px] rounded-md btn-secondary text-[11.5px] font-semibold cursor-pointer">開啟完整奇門占決盤 →</button>
+                  </div>
+                )}
               />
             </section>
           )}
 
-          <a href="/home-direction" className="surface-card rounded-lg px-4 py-3 flex items-center justify-between gap-3 min-h-[48px]">
-            <span className="text-sm font-medium text-[var(--text-main)]">家居方位・入宅看房</span>
-            <span className="text-xs text-[var(--text-muted)]">出生年看床位書桌朝哪邊，免費速覽 →</span>
-          </a>
-
-          {/* Quiet Collapsible Birth-Hour Qimen Reference Strip with Quick Link to Full 9-Palace Workbench */}
-          <details className="surface-card rounded-xl px-4 py-3 text-xs group">
-            <summary className="cursor-pointer list-none flex items-center justify-between gap-2 font-semibold text-[var(--text-muted)] hover:text-[var(--text-main)]">
-              <span className="flex items-center gap-2 min-w-0">
-                <Compass className="w-3.5 h-3.5 tone-gold shrink-0" />
-                <span className="truncate">
-                  原局出生時家奇門：{data.qimen.dunType}{data.qimen.juNumber}局 · 值使{data.qimen.zhiShiDoor.split("（")[0]} · 本命利方 {data.qimen.auspiciousDirection}
-                </span>
-              </span>
-              <span className="text-xs tone-gold shrink-0 group-open:hidden">詳解</span>
-              <span className="text-xs tone-gold shrink-0 hidden group-open:inline">收合</span>
-            </summary>
-            <div className="mt-2.5 pt-2.5 border-t border-[var(--border-subtle)] space-y-2">
-              <ClassicalProseBlock
-                fallbackText={data.qimen.strategyNote}
-                bridge={data.qimen.strategyNote}
-                citation="《奇門遁甲統宗》"
-              />
-              <button
-                type="button"
-                onClick={() => setToolsSubTab("qimen_studio")}
-                className="px-3 py-1.5 rounded-md btn-secondary text-[11.5px] font-semibold cursor-pointer"
-              >
-                開啟完整奇門遁甲九宮占決盤（主客生剋・擊刑門迫・81剋應）→
-              </button>
-            </div>
-          </details>
-          <details className="surface-card rounded-xl px-4 py-3 group">
-            <summary className="cursor-pointer list-none flex min-h-[40px] items-center justify-between gap-2 text-sm font-medium">
-              <span>我與我家・陽宅卦</span>
-              <span className="text-xs text-[var(--text-muted)] font-semibold group-open:hidden">展開</span>
-              <span className="text-xs text-[var(--text-muted)] font-semibold hidden group-open:inline">收合</span>
-            </summary>
-            <div className="pt-3"><YangzhaiGuaCard /></div>
-          </details>
         </div>
       ) : (
         <div className="animate-tab-enter">

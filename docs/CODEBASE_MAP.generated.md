@@ -221,18 +221,18 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `src/components/panels/compat/VedicAndHdCompatSection.tsx` | 195 | — | 1 | `src/components/panels/CompatibilityStudioPanel.tsx` | `src/components/panels/CompatibilityStudioPanel.tsx` | — |
 | `src/components/panels/CompatibilityStudioPanel.tsx` | 962 | — | 1 | `src/components/panels/CompatTimingPage.tsx` | `src/components/panels/CompatTimingPage.tsx` | `scripts/tests/04-editorial-guards.mjs` |
 | `src/components/panels/CompatTimingPage.tsx` | 164 | — | 1 | `src/components/StudioAppClient.tsx` | `src/components/StudioAppClient.tsx` | `scripts/tests/03-api-and-routes.mjs` |
-| `src/components/panels/CrossAndToolsPanel.tsx` | 150 | — | 1 | `src/components/StudioAppClient.tsx` | `src/components/StudioAppClient.tsx` | — |
+| `src/components/panels/CrossAndToolsPanel.tsx` | 126 | — | 1 | `src/components/StudioAppClient.tsx` | `src/components/StudioAppClient.tsx` | — |
 | `src/components/panels/CrossVerificationPanel.tsx` | 2079 | >1500L | 1 | `src/components/panels/CrossAndToolsPanel.tsx` | `src/components/panels/CrossAndToolsPanel.tsx` | `scripts/tests/04-editorial-guards.mjs` |
 | `src/components/panels/CrystalAmuletPage.tsx` | 84 | — | 1 | `src/components/StudioAppClient.tsx` | `src/components/StudioAppClient.tsx` | — |
 | `src/components/panels/CrystalBraceletStudio.tsx` | 620 | — | 1 | `src/components/panels/CrystalAmuletPage.tsx` | `src/components/panels/CrystalAmuletPage.tsx` | — |
 | `src/components/panels/DailyPulsePwaWidget.tsx` | 512 | — | 2 | `src/components/panels/LivingChartExperimentalSections.tsx`, `src/components/panels/LivingChartLabPanel.tsx` | `src/components/panels/LivingChartExperimentalSections.tsx`, `src/components/panels/LivingChartLabPanel.tsx` | — |
 | `src/components/panels/fengshui/LuopanCompassDial.tsx` | 843 | — | 1 | `src/components/panels/FengShuiLuopan.tsx` | `src/components/panels/FengShuiLuopan.tsx` | — |
 | `src/components/panels/fengshui/luopanGeometry.ts` | 112 | — | 4 | `src/components/panels/fengshui/LuopanCompassDial.tsx`, `src/components/panels/fengshui/LuopanInsightTabs.tsx`, `src/components/panels/fengshui/LuopanSensorModal.tsx`, `src/components/panels/FengShuiLuopan.tsx` | `src/components/panels/fengshui/LuopanCompassDial.tsx`, `src/components/panels/fengshui/LuopanInsightTabs.tsx`, `src/components/panels/fengshui/LuopanSensorModal.tsx`, `src/components/panels/FengShuiLuopan.tsx` | — |
-| `src/components/panels/fengshui/LuopanInsightTabs.tsx` | 659 | — | 1 | `src/components/panels/FengShuiLuopan.tsx` | `src/components/panels/FengShuiLuopan.tsx` | — |
+| `src/components/panels/fengshui/LuopanInsightTabs.tsx` | 664 | — | 1 | `src/components/panels/FengShuiLuopan.tsx` | `src/components/panels/FengShuiLuopan.tsx` | — |
 | `src/components/panels/fengshui/LuopanSensorModal.tsx` | 433 | — | 1 | `src/components/panels/FengShuiLuopan.tsx` | `src/components/panels/FengShuiLuopan.tsx` | — |
 | `src/components/panels/fengshui/XuanKongBaZhaiCard.tsx` | 273 | — | 1 | `src/components/panels/FengShuiLuopan.tsx` | `src/components/panels/FengShuiLuopan.tsx` | — |
 | `src/components/panels/fengshui/YangzhaiGuaCard.tsx` | 99 | — | 1 | `src/components/panels/CrossAndToolsPanel.tsx` | `src/components/panels/CrossAndToolsPanel.tsx` | — |
-| `src/components/panels/FengShuiLuopan.tsx` | 1109 | — | 1 | `src/components/panels/CrossAndToolsPanel.tsx` | `src/components/panels/CrossAndToolsPanel.tsx` | `scripts/tests/04-editorial-guards.mjs` |
+| `src/components/panels/FengShuiLuopan.tsx` | 1106 | — | 1 | `src/components/panels/CrossAndToolsPanel.tsx` | `src/components/panels/CrossAndToolsPanel.tsx` | `scripts/tests/04-editorial-guards.mjs` |
 | `src/components/panels/ForecastAuditLedgerCard.tsx` | 218 | — | 2 | `src/components/panels/LivingChartExperimentalSections.tsx`, `src/components/panels/LivingChartLabPanel.tsx` | `src/components/panels/LivingChartExperimentalSections.tsx`, `src/components/panels/LivingChartLabPanel.tsx` | — |
 | `src/components/panels/FortuneKLineChart.tsx` | 682 | — | 1 | `src/components/StudioAppClient.tsx` | `src/components/StudioAppClient.tsx` | `scripts/tests/04-editorial-guards.mjs` |
 | `src/components/panels/hd/HumanDesignCenterInspector.tsx` | 660 | — | 1 | `src/components/panels/HumanDesignPanel.tsx` | `src/components/panels/HumanDesignPanel.tsx` | — |
@@ -370,26 +370,7 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `src/features/tarot/views/TodayView.tsx` | 558 | — | 1 | `src/features/tarot/app/TarotAppShell.tsx` | `src/features/tarot/app/TarotAppShell.tsx` | — |
 | `src/features/tarot/views/TripleSpreadQuizPanel.tsx` | 282 | — | 1 | `src/features/tarot/views/AcademyView.tsx` | `src/features/tarot/views/AcademyView.tsx` | — |
 
-## 8. Layer · `src/features/story` (14)
-
-| Module | Lines | Flags | Importers | Key callers | Related routes / panels | Tests |
-| :--- | ---: | :--- | ---: | :--- | :--- | :--- |
-| `src/features/story/components/StoryBookDetailView.tsx` | 141 | — | 1 | `src/app/story/[bookSlug]/page.tsx` | `src/app/story/[bookSlug]/page.tsx` | — |
-| `src/features/story/components/StoryBookshelfView.tsx` | 91 | — | 1 | `src/app/story/page.tsx` | `src/app/story/page.tsx` | — |
-| `src/features/story/components/StoryMarkdown.tsx` | 135 | — | 1 | `src/features/story/components/StoryReaderView.tsx` | — | `scripts/tests/06-story-parser.mjs` |
-| `src/features/story/components/StoryMasthead.tsx` | 65 | — | 3 | `src/features/story/components/StoryBookDetailView.tsx`, `src/features/story/components/StoryBookshelfView.tsx`, `src/features/story/components/StoryReaderView.tsx` | — | — |
-| `src/features/story/components/StoryReaderView.tsx` | 255 | — | 1 | `src/app/story/[bookSlug]/[chapterSlug]/page.tsx` | `src/app/story/[bookSlug]/[chapterSlug]/page.tsx` | — |
-| `src/features/story/components/StoryThemeBoot.tsx` | 21 | — | 3 | `src/features/story/components/StoryBookDetailView.tsx`, `src/features/story/components/StoryBookshelfView.tsx`, `src/features/story/components/StoryReaderView.tsx` | — | — |
-| `src/features/story/lib/storyAdminAuth.ts` | 24 | — | 2 | `scripts/tests/06-story-parser.mjs`, `src/app/api/story/admin/chapters/route.ts` | `src/app/api/story/admin/chapters/route.ts` | `scripts/tests/06-story-parser.mjs` |
-| `src/features/story/lib/storyHost.ts` | 48 | — | 6 | `scripts/tests/06-story-parser.mjs`, `src/app/robots.ts`, `src/app/sitemap.ts`, `src/features/story/lib/storyLinks.ts` | `src/app/robots.ts`, `src/app/sitemap.ts` | `scripts/tests/06-story-parser.mjs` |
-| `src/features/story/lib/storyLinks.ts` | 13 | — | 4 | `src/features/story/components/StoryBookDetailView.tsx`, `src/features/story/components/StoryBookshelfView.tsx`, `src/features/story/components/StoryMasthead.tsx`, `src/features/story/components/StoryReaderView.tsx` | — | — |
-| `src/features/story/lib/storyMetadata.ts` | 35 | — | 5 | `scripts/tests/06-story-parser.mjs`, `src/app/story/[bookSlug]/[chapterSlug]/page.tsx`, `src/app/story/[bookSlug]/page.tsx`, `src/app/story/layout.tsx` | `src/app/story/[bookSlug]/[chapterSlug]/page.tsx`, `src/app/story/[bookSlug]/page.tsx`, `src/app/story/layout.tsx`, `src/app/story/page.tsx` | `scripts/tests/06-story-parser.mjs` |
-| `src/features/story/lib/storyParser.ts` | 302 | — | 4 | `scripts/tests/06-story-parser.mjs`, `src/app/api/story/admin/chapters/route.ts`, `src/features/story/components/StoryReaderView.tsx`, `src/features/story/lib/storyRepository.ts` | `src/app/api/story/admin/chapters/route.ts` | `scripts/tests/06-story-parser.mjs` |
-| `src/features/story/lib/storyProgress.ts` | 79 | — | 3 | `src/features/story/components/StoryBookDetailView.tsx`, `src/features/story/components/StoryBookshelfView.tsx`, `src/features/story/components/StoryReaderView.tsx` | — | — |
-| `src/features/story/lib/storyRepository.ts` | 223 | — | 5 | `src/app/api/story/admin/chapters/route.ts`, `src/app/sitemap.ts`, `src/app/story/[bookSlug]/[chapterSlug]/page.tsx`, `src/app/story/[bookSlug]/page.tsx` | `src/app/api/story/admin/chapters/route.ts`, `src/app/sitemap.ts`, `src/app/story/[bookSlug]/[chapterSlug]/page.tsx`, `src/app/story/[bookSlug]/page.tsx` | — |
-| `src/features/story/types.ts` | 110 | — | 8 | `src/app/api/story/admin/chapters/route.ts`, `src/features/story/components/StoryBookDetailView.tsx`, `src/features/story/components/StoryBookshelfView.tsx`, `src/features/story/components/StoryMarkdown.tsx` | `src/app/api/story/admin/chapters/route.ts` | `scripts/tests/01-classic-engines.mjs`, `scripts/tests/02-living-chart.mjs`, `scripts/tests/04-editorial-guards.mjs` |
-
-## 9. Layer · `src/app/api` (20)
+## 8. Layer · `src/app/api` (19)
 
 | Module | Lines | Flags | Importers | Key callers | Related routes / panels | Tests |
 | :--- | ---: | :--- | ---: | :--- | :--- | :--- |
@@ -409,12 +390,11 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `src/app/api/mcp/route.ts` | 348 | — | 0 | — | `/api/mcp` | — |
 | `src/app/api/mcp-export/route.ts` | 94 | — | 0 | — | `/api/mcp-export` | — |
 | `src/app/api/push/subscribe/route.ts` | 83 | — | 0 | — | `/api/push/subscribe` | — |
-| `src/app/api/story/admin/chapters/route.ts` | 120 | — | 0 | — | `/api/story/admin/chapters` | — |
 | `src/app/api/supabase/health/route.ts` | 56 | — | 0 | — | `/api/supabase/health` | — |
 | `src/app/api/tarot/route.ts` | 86 | — | 0 | — | `/api/tarot` | — |
 | `src/app/api/webhooks/stripe/route.ts` | 128 | — | 0 | — | `/api/webhooks/stripe` | — |
 
-## 10. Layer · `scripts` (23)
+## 9. Layer · `scripts` (22)
 
 | Module | Lines | Flags | Importers | Key callers | Related routes / panels | Tests |
 | :--- | ---: | :--- | ---: | :--- | :--- | :--- |
@@ -425,7 +405,7 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `scripts/benchmark-copy-diversity.mjs` | 323 | — | 0 | — | — | `scripts/tests/04-editorial-guards.mjs` |
 | `scripts/brand-glyphs.mjs` | 48 | — | 1 | `scripts/generate-brand-assets.mjs` | — | — |
 | `scripts/compose-tarot-deck.py` | 263 | — | 0 | — | — | — |
-| `scripts/gen-codebase-map.mjs` | 310 | — | 0 | — | — | — |
+| `scripts/gen-codebase-map.mjs` | 309 | — | 0 | — | — | — |
 | `scripts/generate-brand-assets.mjs` | 856 | — | 0 | — | — | — |
 | `scripts/prepare-tarot-print.py` | 183 | — | 0 | — | — | — |
 | `scripts/rag-query.mjs` | 56 | — | 0 | — | — | — |
@@ -436,13 +416,12 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `scripts/test-engines.mjs` | 128 | — | 0 | — | — | — |
 | `scripts/tests/01-classic-engines.mjs` | 3609 | >1500L | 0 | — | — | — |
 | `scripts/tests/02-living-chart.mjs` | 957 | — | 0 | — | — | — |
-| `scripts/tests/03-api-and-routes.mjs` | 586 | — | 0 | — | — | — |
+| `scripts/tests/03-api-and-routes.mjs` | 584 | — | 0 | — | — | — |
 | `scripts/tests/04-editorial-guards.mjs` | 1157 | — | 0 | — | — | — |
 | `scripts/tests/05-golden-and-fuzz.mjs` | 489 | — | 0 | — | — | — |
-| `scripts/tests/06-story-parser.mjs` | 107 | — | 1 | `scripts/tests/03-api-and-routes.mjs` | — | `scripts/tests/03-api-and-routes.mjs` |
 | `scripts/verify.mjs` | 31 | — | 0 | — | — | `scripts/tests/04-editorial-guards.mjs` |
 
-## 11. npm scripts reference matrix
+## 10. npm scripts reference matrix
 
 | Command | Purpose | Token / env? | Gate |
 | :--- | :--- | :--- | :--- |

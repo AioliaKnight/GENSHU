@@ -7,11 +7,11 @@
 
 | Metric | Live Value | Source of Truth |
 | :--- | :--- | :--- |
-| **Package Version / SW Cache** | `12.383.0` (`v12.383`) / `v82` | `package.json` · `public/sw.js` |
+| **Package Version / SW Cache** | `12.384.0` (`v12.384`) / `v82` | `package.json` · `public/sw.js` |
 | **SEO Release Timestamp** | `2026-12-26T00:00:00.000Z` | `src/lib/seoRoutes.ts` (`SITE_RELEASE_LASTMOD`) |
 | **Audited Classical & Narrative DBs** | **108 modules** (`3898.6 KB` / `59,430 lines`) | `src/lib/data/kbManifest.generated.ts` |
 | **Deterministic Engine Modules** | **103 files** | `src/lib/engines/**/*.ts` |
-| **Serverless API Endpoints** | **20 routes** (+ `/auth/callback`) | `src/app/api/**/route.ts` |
+| **Serverless API Endpoints** | **19 routes** (+ `/auth/callback`) | `src/app/api/**/route.ts` |
 | **MCP JSON-RPC Tools** | **11 tools** | `src/lib/mcp/manifest.ts` (`MCP_TOOLS_MANIFEST`) |
 | **Canonical Studio Modules** | **20 modules** · **20 hall icons** | `src/lib/seoRoutes.ts` (`STUDIO_ROUTES`) · `src/components/brand/GenshuHallIcons.tsx` |
 | **Standalone Child Apps** | **1 PWA** (`/tarot-app`) | `src/lib/seoRoutes.ts` (`STANDALONE_CHILD_APPS`) |
@@ -20,7 +20,7 @@
 | **Total Sitemap Public Routes** | **246 URLs** (core 10 + studio 20 + child 1 + cards 78 + wiki 137) | `src/app/sitemap.ts` |
 | **Tarot Academy Handcrafted Quiz** | **132 questions** · **36 Golden Dawn Decans** | `academyQuizDB.ts` · `goldenDawnDecansDB.ts` |
 | **Curated Static Assets** | **78** Tarot JPGs · **4** AI Audio MP3s · **81** Mascot SVGs · **18** Emblem SVGs | `public/tarot/` · `public/mascot/` |
-| **Agent Skills & Test Suites** | **15 skills** · **6 modular test suites** | `skills/*/SKILL.md` · `scripts/tests/*.mjs` |
+| **Agent Skills & Test Suites** | **15 skills** · **5 modular test suites** | `skills/*/SKILL.md` · `scripts/tests/*.mjs` |
 
 ## 2. Mandatory Verification & Release Commands (`package.json`)
 
@@ -64,7 +64,6 @@
 - `/api/mcp`
 - `/api/mcp-export`
 - `/api/push/subscribe`
-- `/api/story/admin/chapters`
 - `/api/supabase/health`
 - `/api/tarot`
 - `/api/webhooks/stripe`
@@ -72,7 +71,7 @@
 ## 6. Active Agent Skills & Test Suites
 
 - **Skills (15)**: `cis-editorial-design`, `context-mode-hygiene`, `cross-tradition-dialectics`, `design-engineering-motion`, `geo-mcp-and-pwa`, `i18n-and-offline-storage`, `metaphysics-algorithms`, `mingli-unified`, `mobile-ux-and-a11y`, `monorepo-and-monetization`, `playwright-e2e-and-tdd`, `react-nextjs-perf`, `security-csp-and-a11y`, `surgical-tdd-workflow`, `svg-craft`
-- **Test Suites (6)**: `scripts/tests/01-classic-engines.mjs`, `scripts/tests/02-living-chart.mjs`, `scripts/tests/03-api-and-routes.mjs`, `scripts/tests/04-editorial-guards.mjs`, `scripts/tests/05-golden-and-fuzz.mjs`, `scripts/tests/06-story-parser.mjs`
+- **Test Suites (5)**: `scripts/tests/01-classic-engines.mjs`, `scripts/tests/02-living-chart.mjs`, `scripts/tests/03-api-and-routes.mjs`, `scripts/tests/04-editorial-guards.mjs`, `scripts/tests/05-golden-and-fuzz.mjs`
 
 ## 7. Five-Layer Documentation Map (L0–L4)
 
