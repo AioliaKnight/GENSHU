@@ -24,7 +24,7 @@ import { SUB_BRAND_KILN_PALETTE } from "@/lib/palette";
 import { PRICING_PLANS } from "@/lib/entitlements";
 import { SUBSCRIPTION_COMPLIANCE_SUMMARY } from "@/lib/legal";
 import { KB_MANIFEST } from "@/lib/data/kbManifest.generated";
-import { getPathForTab, resolveTabFromLocation } from "@/lib/seoRoutes";
+import { getPathForTab, resolveTabFromLocation, STUDIO_ROUTES } from "@/lib/seoRoutes";
 import { STORAGE_KEYS, applySavedTheme } from "@/lib/storage";
 import { markAppHomeSession } from "@/lib/useIsStandalonePwa";
 import { useAuthSession } from "@/lib/useAuthSession";
@@ -1042,6 +1042,23 @@ export function LandingPageClient() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 mb-6">
           <SongColophonRule compact />
         </div>
+        <nav
+          aria-label="二十大命理專館索引"
+          className="max-w-6xl mx-auto px-4 sm:px-6 mb-5 pb-5 border-b border-[var(--border-subtle)]/70"
+        >
+          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-3.5 gap-y-2 text-xs text-[var(--text-muted)]">
+            <span className="font-medium text-[var(--text-secondary)]">二十大專館：</span>
+            {STUDIO_ROUTES.map((route) => (
+              <Link
+                key={route.slug}
+                href={route.path}
+                className="hover:text-[var(--text-main)] transition-colors"
+              >
+                {route.name}
+              </Link>
+            ))}
+          </div>
+        </nav>
         <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[var(--text-muted)]">
           <div className="flex items-center gap-2.5 flex-wrap justify-center sm:justify-start">
             <BrandLockup size="sm" variant="seal" />

@@ -7,6 +7,7 @@ import { BrandLockup } from "@/components/common/BrandEmblem";
 import { TaijiThemeToggle } from "@/components/common/TaijiThemeToggle";
 import {
   CORE_STUDIO_QUICK_LINKS,
+  MASTHEAD_NAV_ITEM_ACTIVE,
   MASTHEAD_NAV_ITEM_BASE,
   MASTHEAD_NAV_ITEM_IDLE,
   MASTHEAD_NAV_TRACK_CLASS,
@@ -63,16 +64,29 @@ export function PublicSiteMasthead({
             </Link>
           ))}
           <Link
+            href="/wiki"
+            aria-current={currentPath === "/wiki" ? "page" : undefined}
+            className={`${MASTHEAD_NAV_ITEM_BASE} ${
+              currentPath === "/wiki" ? MASTHEAD_NAV_ITEM_ACTIVE : MASTHEAD_NAV_ITEM_IDLE
+            }`}
+          >
+            百科
+          </Link>
+          <Link
             href="/pricing"
             aria-current={currentPath === "/pricing" ? "page" : undefined}
-            className={`${MASTHEAD_NAV_ITEM_BASE} ${MASTHEAD_NAV_ITEM_IDLE}`}
+            className={`${MASTHEAD_NAV_ITEM_BASE} ${
+              currentPath === "/pricing" ? MASTHEAD_NAV_ITEM_ACTIVE : MASTHEAD_NAV_ITEM_IDLE
+            }`}
           >
             方案
           </Link>
           <Link
             href="/research"
             aria-current={currentPath === "/research" ? "page" : undefined}
-            className={`${MASTHEAD_NAV_ITEM_BASE} ${MASTHEAD_NAV_ITEM_IDLE}`}
+            className={`${MASTHEAD_NAV_ITEM_BASE} ${
+              currentPath === "/research" ? MASTHEAD_NAV_ITEM_ACTIVE : MASTHEAD_NAV_ITEM_IDLE
+            }`}
           >
             研究
           </Link>

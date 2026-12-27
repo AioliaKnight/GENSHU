@@ -242,6 +242,18 @@ export async function run(ctx) {
       }
       const y2027Src = fs.readFileSync("src/components/year2027/Year2027Tool.tsx", "utf-8");
       assert.ok(y2027Src.includes("SOLAR_TERM_STARTS_2027") && y2027Src.includes("DTEND;VALUE=DATE:"), "Year2027Tool ICS export must map BaZi solar-term months accurately with DTEND");
+
+      // Routing P1 + P2 hygiene guards
+      const proxySrc = fs.readFileSync("src/proxy.ts", "utf-8");
+      assert.ok(proxySrc.includes("living-app/manifest\\\\.webmanifest"), "proxy.ts matcher must bypass living-app/manifest.webmanifest");
+      const pubMastheadSrc = fs.readFileSync("src/components/layout/PublicSiteMasthead.tsx", "utf-8");
+      assert.ok(pubMastheadSrc.includes("MASTHEAD_NAV_ITEM_ACTIVE"), "PublicSiteMasthead must apply active-route styling");
+      const nextCfgSrc = fs.readFileSync("next.config.ts", "utf-8");
+      for (const alias of ['"/hd"', '"/living"', '"/astro"', '"/name"', '"/synastry"', '"/fengshui"']) {
+        assert.ok(nextCfgSrc.includes(alias), `next.config.ts must preserve permanent alias redirect for ${alias}`);
+      }
+      const landingSrc = fs.readFileSync("src/components/landing/LandingPageClient.tsx", "utf-8");
+      assert.ok(landingSrc.includes("STUDIO_ROUTES.map"), "LandingPageClient footer must link all 20 STUDIO_ROUTES for internal link equity");
     }
   });
 

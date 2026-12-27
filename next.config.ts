@@ -42,11 +42,12 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      {
-        source: "/hd",
-        destination: "/humandesign",
-        permanent: true,
-      },
+      { source: "/hd", destination: "/humandesign", permanent: true },
+      { source: "/living", destination: "/living-chart", permanent: true },
+      { source: "/astro", destination: "/natal", permanent: true },
+      { source: "/name", destination: "/naming", permanent: true },
+      { source: "/synastry", destination: "/compat", permanent: true },
+      { source: "/fengshui", destination: "/tools", permanent: true },
     ];
   },
   async headers() {
