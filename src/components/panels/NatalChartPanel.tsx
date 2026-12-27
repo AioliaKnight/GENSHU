@@ -30,6 +30,7 @@ import { QizhengAcgSection } from "@/components/panels/astro/QizhengAcgSection";
 import { NatalAstrolabeWheelSvg } from "@/components/panels/astro/NatalAstrolabeWheelSvg";
 import { AstroTarotBridgeSection } from "@/components/panels/astro/AstroTarotBridgeSection";
 import { AstroPatternsAndProfectionCard } from "@/components/panels/astro/AstroPatternsAndProfectionCard";
+import { MultiSchoolCompareCard } from "@/components/common/MultiSchoolCompareCard";
 import {
   analyzeTarotSpreadOnNatalChart,
   buildNatalToTarotBridge,
@@ -1705,6 +1706,12 @@ export function NatalChartPanel({
       {deskTab === "classics_patterns" && (
         <AstroPatternsAndProfectionCard chart={chart} annualProfection={annualProfection} />
       )}
+
+      {/* Three-Lens Astrology Reference: Hellenistic x Psychological x Evolutionary (Lazy via /api/kb?section=schools&system=astro) */}
+      <MultiSchoolCompareCard
+        system="astro"
+        highlightKeywords={[chart.sunSign, chart.moonSign, chart.ascendantSign]}
+      />
     </div>
   );
 }

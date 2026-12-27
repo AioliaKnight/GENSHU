@@ -77,6 +77,7 @@ import type {
   TarotSpreadResult,
 } from "@/lib/types";
 import { InfoExplainer } from "@/components/common/InfoExplainer";
+import { MultiSchoolCompareCard } from "@/components/common/MultiSchoolCompareCard";
 import {
   AlertTriangle,
   CheckCircle2,
@@ -1361,17 +1362,22 @@ export function TarotPanel({
   onOpenNatal?: () => void;
 }) {
   return (
-    <TarotAppShell
-      mode="embedded"
-      initialTab="divination"
-      hostBridge={{
-        natalTarot,
-        natalChart,
-        targetYear,
-        userXiYong,
-        onOpenKabbalah,
-        onOpenNatal,
-      }}
-    />
+    <div className="space-y-4">
+      <TarotAppShell
+        mode="embedded"
+        initialTab="divination"
+        hostBridge={{
+          natalTarot,
+          natalChart,
+          targetYear,
+          userXiYong,
+          onOpenKabbalah,
+          onOpenNatal,
+        }}
+      />
+      <div className="max-w-6xl mx-auto px-4 pb-6">
+        <MultiSchoolCompareCard system="tarot" />
+      </div>
+    </div>
   );
 }

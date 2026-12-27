@@ -127,18 +127,30 @@ export function Radar3DHologramCanvas({
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     let rafId = 0;
+    let w = 280;
+    let h = 280;
 
-    const render = () => {
+    const syncSize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const rect = canvas.getBoundingClientRect();
-      const w = Math.max(260, rect.width);
-      const h = Math.max(260, rect.height);
+      w = Math.max(260, rect.width);
+      h = Math.max(260, rect.height);
       if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
         canvas.width = Math.round(w * dpr);
         canvas.height = Math.round(h * dpr);
       }
-
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    syncSize();
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(syncSize) : null;
+    ro?.observe(canvas);
+    window.addEventListener("resize", syncSize, { passive: true });
+
+    const render = () => {
+      if (document.hidden) {
+        if (!prefersReduced) rafId = window.requestAnimationFrame(render);
+        return;
+      }
       ctx.clearRect(0, 0, w, h);
 
       if (!prefersReduced) {
@@ -298,7 +310,11 @@ export function Radar3DHologramCanvas({
     };
 
     render();
-    return () => window.cancelAnimationFrame(rafId);
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      ro?.disconnect();
+      window.removeEventListener("resize", syncSize);
+    };
   }, [prior, posterior, selectedAxis]);
 
   return (
@@ -362,18 +378,30 @@ export function QuantumWave3DCanvas({
 
     let rafId = 0;
     let phaseShift = 0;
+    let w = 260;
+    let h = 132;
 
-    const render = () => {
+    const syncSize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const rect = canvas.getBoundingClientRect();
-      const w = Math.max(240, rect.width);
-      const h = Math.max(124, rect.height);
+      w = Math.max(240, rect.width);
+      h = Math.max(124, rect.height);
       if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
         canvas.width = Math.round(w * dpr);
         canvas.height = Math.round(h * dpr);
       }
-
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    syncSize();
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(syncSize) : null;
+    ro?.observe(canvas);
+    window.addEventListener("resize", syncSize, { passive: true });
+
+    const render = () => {
+      if (document.hidden) {
+        if (!prefersReduced) rafId = window.requestAnimationFrame(render);
+        return;
+      }
       ctx.clearRect(0, 0, w, h);
 
       if (!prefersReduced) {
@@ -448,7 +476,11 @@ export function QuantumWave3DCanvas({
     };
 
     render();
-    return () => window.cancelAnimationFrame(rafId);
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      ro?.disconnect();
+      window.removeEventListener("resize", syncSize);
+    };
   }, [cosinor, checkins]);
 
   return (

@@ -183,7 +183,39 @@ export async function run(ctx) {
 
       const kbRouteSrc = fs.readFileSync("src/app/api/kb/route.ts", "utf-8");
       assert.ok(kbRouteSrc.includes("VALID_SECTIONS") && kbRouteSrc.includes("VALID_CANON_BOOKS"), "/api/kb must validate section & book query params");
+      assert.ok(kbRouteSrc.includes("VALID_SCHOOL_SYSTEMS") && kbRouteSrc.includes('"schools"'), "/api/kb must expose & validate section=schools&system=bazi|ziwei|tarot|astro");
       assert.ok(kbRouteSrc.includes("status: 400"), "/api/kb must reject invalid parameters with HTTP 400");
+
+      const multiSchoolCardSrc = fs.readFileSync("src/components/common/MultiSchoolCompareCard.tsx", "utf-8");
+      assert.ok(multiSchoolCardSrc.includes("/api/kb?section=schools&system="), "MultiSchoolCompareCard must lazy-load via /api/kb?section=schools");
+      assert.ok(multiSchoolCardSrc.includes("AbortController") && multiSchoolCardSrc.includes("signal"), "MultiSchoolCompareCard must guard fetch() with AbortController");
+      const multiSchoolRuntimeDataImports = multiSchoolCardSrc
+        .split("\n")
+        .filter((line) => /^\s*import\s+(?!type\b)/.test(line) && /@\/lib\/data\//.test(line));
+      assert.equal(multiSchoolRuntimeDataImports.length, 0, "MultiSchoolCompareCard must not statically import heavy DBs");
+      for (const hostPanel of [
+        "src/components/panels/BaziPanel.tsx",
+        "src/components/panels/ZiWeiGrid.tsx",
+        "src/components/panels/NatalChartPanel.tsx",
+        "src/components/panels/TarotPanel.tsx",
+      ]) {
+        const panelSrc = fs.readFileSync(hostPanel, "utf-8");
+        assert.ok(panelSrc.includes("MultiSchoolCompareCard"), `${hostPanel} must wire MultiSchoolCompareCard`);
+      }
+
+      // WuXing element selection stability & Living-Chart scroll hygiene guards
+      const wuxingSrc = fs.readFileSync("src/components/panels/WuXingSynergyWheel.tsx", "utf-8");
+      assert.equal(wuxingSrc.includes("onMouseEnter={() => setActiveEl"), false, "WuXingSynergyWheel must not jump selection on mouse enter");
+      assert.equal(wuxingSrc.includes("key={`${subTab}-${activeEl}`}"), false, "WuXingSynergyWheel must not remount right column on activeEl change");
+      for (const canvasFile of [
+        "src/components/panels/living-chart/PureWhite3DForecastStage.tsx",
+        "src/components/panels/living-chart/LivingChart3DObservatoryHero.tsx",
+        "src/components/panels/living-chart/PsychConstellationCanvas.tsx",
+      ]) {
+        const canvasSrc = fs.readFileSync(canvasFile, "utf-8");
+        assert.equal(canvasSrc.includes("touch-none"), false, `${canvasFile} must use touch-pan-y instead of touch-none to preserve vertical scroll`);
+        assert.ok(canvasSrc.includes("ResizeObserver"), `${canvasFile} must size canvas via ResizeObserver instead of per-frame getBoundingClientRect`);
+      }
     }
   });
 
@@ -224,6 +256,8 @@ export async function run(ctx) {
       const clientFetchFiles = [
         "src/components/StudioAppClient.tsx",
         "src/components/common/GlossaryModal.tsx",
+        "src/components/common/MultiSchoolCompareCard.tsx",
+        "src/components/legal/LocalDataEraserCard.tsx",
         "src/components/panels/CompatTimingPage.tsx",
         "src/components/panels/LiuYaoPanel.tsx",
         "src/components/common/PricingModal.tsx",

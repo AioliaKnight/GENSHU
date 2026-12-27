@@ -116,17 +116,29 @@ function BrandForecastAstrolabe3D({
       };
     });
 
-    const render = () => {
+    let w = 220;
+    let h = 165;
+    const syncSize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const rect = canvas.getBoundingClientRect();
-      const w = Math.max(160, rect.width);
-      const h = Math.max(150, rect.height);
+      w = Math.max(160, rect.width);
+      h = Math.max(150, rect.height);
       if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
         canvas.width = Math.round(w * dpr);
         canvas.height = Math.round(h * dpr);
       }
-
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    syncSize();
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(syncSize) : null;
+    ro?.observe(canvas);
+    window.addEventListener("resize", syncSize, { passive: true });
+
+    const render = () => {
+      if (document.hidden) {
+        if (!prefersReduced) rafId = window.requestAnimationFrame(render);
+        return;
+      }
       ctx.clearRect(0, 0, w, h);
 
       const isYin =
@@ -293,11 +305,15 @@ function BrandForecastAstrolabe3D({
     };
 
     render();
-    return () => window.cancelAnimationFrame(rafId);
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      ro?.disconnect();
+      window.removeEventListener("resize", syncSize);
+    };
   }, [priorVector, posteriorVector]);
 
   return (
-    <div className="relative w-full h-[155px] sm:h-[175px] select-none touch-none">
+    <div className="relative w-full h-[155px] sm:h-[175px] select-none touch-pan-y">
       <canvas
         ref={canvasRef}
         className="w-full h-full cursor-grab active:cursor-grabbing"

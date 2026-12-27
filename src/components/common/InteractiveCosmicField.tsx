@@ -70,8 +70,9 @@ export function InteractiveCosmicField({
     const syncSize = () => {
       const rect = canvas.getBoundingClientRect();
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = Math.max(200, rect.width);
-      height = Math.max(120, rect.height);
+      const maxH = typeof window !== "undefined" ? Math.max(window.innerHeight, 960) : 1080;
+      width = Math.max(200, Math.min(rect.width, 2560));
+      height = Math.max(120, Math.min(rect.height, maxH));
       if (canvas.width !== Math.round(width * dpr) || canvas.height !== Math.round(height * dpr)) {
         canvas.width = Math.round(width * dpr);
         canvas.height = Math.round(height * dpr);
@@ -81,7 +82,10 @@ export function InteractiveCosmicField({
     };
 
     syncSize();
-    window.addEventListener("resize", syncSize);
+    const resizeObserver =
+      typeof ResizeObserver !== "undefined" ? new ResizeObserver(() => syncSize()) : null;
+    resizeObserver?.observe(canvas);
+    window.addEventListener("resize", syncSize, { passive: true });
 
     const onPointerMove = (e: MouseEvent) => {
       const rect = canvas.getBoundingClientRect();
@@ -100,7 +104,10 @@ export function InteractiveCosmicField({
 
     let t = 0;
     const render = () => {
-      syncSize();
+      if (document.hidden) {
+        if (!prefersReduced) rafId = window.requestAnimationFrame(render);
+        return;
+      }
       ctx.clearRect(0, 0, width, height);
       t += 0.015;
 
@@ -186,6 +193,7 @@ export function InteractiveCosmicField({
     render();
     return () => {
       window.cancelAnimationFrame(rafId);
+      resizeObserver?.disconnect();
       window.removeEventListener("resize", syncSize);
       window.removeEventListener("mousemove", onPointerMove);
     };

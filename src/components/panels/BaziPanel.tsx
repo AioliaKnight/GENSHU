@@ -42,6 +42,7 @@ import { BaziYongShenTreeCard } from "@/components/panels/bazi/BaziYongShenTreeC
 import { BaziFiveSchoolAuditCard } from "@/components/panels/bazi/BaziFiveSchoolAuditCard";
 import { BaziBenchmarkDomainLedgerCard } from "@/components/panels/bazi/BaziBenchmarkDomainLedgerCard";
 import { BaziLuckDrilldownCard } from "@/components/panels/bazi/BaziLuckDrilldownCard";
+import { MultiSchoolCompareCard } from "@/components/common/MultiSchoolCompareCard";
 import { buildBaziAiMarkdownExport } from "@/lib/engines/baziLuckDrilldownEngine";
 import { toast } from "sonner";
 import {
@@ -1629,6 +1630,16 @@ export function BaziPanel({
           </m.div>
         )}
       </AnimatePresence>
+
+      {/* Five-School Classical Verdicts & Era-Context Reference (Lazy via /api/kb?section=schools&system=bazi) */}
+      <MultiSchoolCompareCard
+        system="bazi"
+        highlightKeywords={[
+          dayMaster.patternName,
+          ...dayMaster.xiYong,
+          ...bazi.pillars.map((p) => p.tenGod).filter(Boolean).slice(0, 3),
+        ]}
+      />
     </div>
   );
 }

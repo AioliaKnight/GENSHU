@@ -57,17 +57,30 @@ export function PsychConstellationCanvas({
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     let rafId = 0;
+    let w = 280;
+    let h = 230;
 
-    const render = () => {
+    const syncSize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const rect = canvas.getBoundingClientRect();
-      const w = Math.max(240, rect.width);
-      const h = Math.max(220, rect.height);
+      w = Math.max(240, rect.width);
+      h = Math.max(220, rect.height);
       if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
         canvas.width = Math.round(w * dpr);
         canvas.height = Math.round(h * dpr);
       }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    syncSize();
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(syncSize) : null;
+    ro?.observe(canvas);
+    window.addEventListener("resize", syncSize, { passive: true });
+
+    const render = () => {
+      if (document.hidden) {
+        if (!prefersReduced) rafId = window.requestAnimationFrame(render);
+        return;
+      }
       ctx.clearRect(0, 0, w, h);
 
       if (!rotRef.current.dragging && !prefersReduced) {
@@ -209,7 +222,11 @@ export function PsychConstellationCanvas({
     };
 
     render();
-    return () => window.cancelAnimationFrame(rafId);
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      ro?.disconnect();
+      window.removeEventListener("resize", syncSize);
+    };
   }, [nodes, activeNode?.id]);
 
   return (
@@ -236,13 +253,15 @@ export function PsychConstellationCanvas({
       <div className="relative h-[220px] sm:h-[240px] w-full">
         <canvas
           ref={canvasRef}
-          className="w-full h-full cursor-grab active:cursor-grabbing touch-none"
+          className="w-full h-full cursor-grab active:cursor-grabbing touch-pan-y"
           aria-label="純白互動 3D 心理測驗星象球（可拖曳旋轉或點擊星點檢視特質分數）"
           onPointerDown={(e) => {
             rotRef.current.dragging = true;
             rotRef.current.lastX = e.clientX;
             rotRef.current.lastY = e.clientY;
-            e.currentTarget.setPointerCapture(e.pointerId);
+            if (e.pointerType !== "touch") {
+              e.currentTarget.setPointerCapture(e.pointerId);
+            }
           }}
           onPointerMove={(e) => {
             if (!rotRef.current.dragging) return;

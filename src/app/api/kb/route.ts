@@ -59,6 +59,10 @@ import { BAZI_SHENSHA_56_DB } from "@/lib/data/baziShenShaCanonDB";
 import { TEN_STEM_SIHUA_TABLE, ZIWEI_SIHUA_48_DB } from "@/lib/data/ziweiSiHuaFeiXingDB";
 import { KABBALAH_22_PATHS, SEPHIROTH_10_NODES } from "@/lib/data/kabbalahTreeDB";
 import { PERIOD9_24_MOUNTAIN_DB, SPECIAL_STAR_COMBOS } from "@/lib/data/fengShuiXuanKongDB";
+import { BAZI_FIVE_SCHOOL_VERDICTS_15_DB } from "@/lib/data/baziLiangMangpaiModernDB";
+import { ZIWEI_FOUR_SCHOOL_COMPARE_12_DB } from "@/lib/data/ziweiQintianZihuaModernDB";
+import { MARSEILLE_TAROT_22_MAJOR_DB } from "@/lib/data/tarotDeepSystemsDB";
+import { ASTRO_THREE_LENSES_12_DB } from "@/lib/data/astroModernPsychTransitDB";
 import type {
   KbCanonBookKey,
   KbCanonBookPayloads,
@@ -69,6 +73,9 @@ import type {
   KbMetaPayload,
   KbNumHdPayload,
   KbRunes24Payload,
+  KbSchoolsPayloads,
+  KbSchoolsSummaryPayload,
+  KbSchoolsSystemKey,
   KbSectionKey,
   KbTarot78Payload,
   KbZiweiPayload,
@@ -89,7 +96,52 @@ const VALID_SECTIONS = new Set<KbSectionKey>([
   "cycles",
   "numhd",
   "canons",
+  "schools",
 ]);
+
+const VALID_SCHOOL_SYSTEMS = new Set<KbSchoolsSystemKey>([
+  "bazi",
+  "ziwei",
+  "tarot",
+  "astro",
+]);
+
+function buildSchoolsPayload(system: KbSchoolsSystemKey): KbSchoolsPayloads[KbSchoolsSystemKey] {
+  switch (system) {
+    case "bazi":
+      return {
+        system: "bazi",
+        title: "八字五派獨立判詞與時代語境對照",
+        subtitle: "格局派 × 調候派 × 盲派 × 旺衰派 × 神煞派並列標明來源，保留各派取用差異與古今轉譯",
+        count: BAZI_FIVE_SCHOOL_VERDICTS_15_DB.length,
+        items: BAZI_FIVE_SCHOOL_VERDICTS_15_DB,
+      };
+    case "ziwei":
+      return {
+        system: "ziwei",
+        title: "紫微四派同盤並列對照典籍",
+        subtitle: "三合派 × 飛星派 × 中州派 × 欽天四化同題並列，明示結構差異與現代職場語境",
+        count: ZIWEI_FOUR_SCHOOL_COMPARE_12_DB.length,
+        items: ZIWEI_FOUR_SCHOOL_COMPARE_12_DB,
+      };
+    case "tarot":
+      return {
+        system: "tarot",
+        title: "馬賽派（1760）× 偉特派（1909）22 大牌並列視角",
+        subtitle: "明確標註馬賽古牌編號差異（正義 VIII / 力量 XI、愚者無編號）、視線幾何與實踐提醒",
+        count: MARSEILLE_TAROT_22_MAJOR_DB.length,
+        items: MARSEILLE_TAROT_22_MAJOR_DB,
+      };
+    case "astro":
+      return {
+        system: "astro",
+        title: "西洋占星三視角並列對照典籍",
+        subtitle: "古典希臘占星 × 現代心理占星 × 演化占星同題並列，呈現古今時代語境與落實建議",
+        count: ASTRO_THREE_LENSES_12_DB.length,
+        items: ASTRO_THREE_LENSES_12_DB,
+      };
+  }
+}
 
 const VALID_CANON_BOOKS = new Set<KbCanonBookKey>([
   "qiongtong",
@@ -188,6 +240,7 @@ export async function GET(request: Request) {
     const query = (searchParams.get("q") || "").trim();
     const rawSection = (searchParams.get("section") || "").trim();
     const rawBook = (searchParams.get("book") || "").trim();
+    const rawSystem = (searchParams.get("system") || "").trim();
     const rawLimit = Number(searchParams.get("limit") || "20");
     const limit = Number.isFinite(rawLimit) ? Math.min(50, Math.max(1, Math.floor(rawLimit))) : 20;
 
@@ -278,6 +331,28 @@ export async function GET(request: Request) {
             return apiErrorResponse(400, "無效的古籍書目參數", rl.headers);
           }
           return NextResponse.json(buildCanonBookPayload(book), { headers });
+        }
+        case "schools": {
+          if (!rawSystem) {
+            const summary: KbSchoolsSummaryPayload = {
+              systems: [
+                { system: "bazi", title: "八字五派獨立判詞對照", count: BAZI_FIVE_SCHOOL_VERDICTS_15_DB.length },
+                { system: "ziwei", title: "紫微四派同盤並列對照", count: ZIWEI_FOUR_SCHOOL_COMPARE_12_DB.length },
+                { system: "tarot", title: "馬賽派 × 偉特 22 大牌對照", count: MARSEILLE_TAROT_22_MAJOR_DB.length },
+                { system: "astro", title: "西洋占星三視角並列對照", count: ASTRO_THREE_LENSES_12_DB.length },
+              ],
+              totalEntries:
+                BAZI_FIVE_SCHOOL_VERDICTS_15_DB.length +
+                ZIWEI_FOUR_SCHOOL_COMPARE_12_DB.length +
+                MARSEILLE_TAROT_22_MAJOR_DB.length +
+                ASTRO_THREE_LENSES_12_DB.length,
+            };
+            return NextResponse.json(summary, { headers });
+          }
+          if (!VALID_SCHOOL_SYSTEMS.has(rawSystem as KbSchoolsSystemKey)) {
+            return apiErrorResponse(400, "無效的流派對照體系參數", rl.headers);
+          }
+          return NextResponse.json(buildSchoolsPayload(rawSystem as KbSchoolsSystemKey), { headers });
         }
       }
     }

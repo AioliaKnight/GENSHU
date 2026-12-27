@@ -227,7 +227,9 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
     window.setTimeout(() => {
       const el = document.getElementById(anchorId);
       if (el) {
-        el.scrollIntoView({ behavior: "smooth", block: "start" });
+        const headerOffset = window.innerWidth >= 768 ? 148 : 92;
+        const targetTop = Math.max(0, window.scrollY + el.getBoundingClientRect().top - headerOffset);
+        window.scrollTo({ top: targetTop, behavior: "smooth" });
       }
     }, 80);
   };
@@ -557,7 +559,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
 
   return (
     <div className="living-lab-stage relative space-y-4 pb-[calc(9.5rem+env(safe-area-inset-bottom))] md:pb-8 overflow-x-clip">
-      <InteractiveCosmicField palette="auto" density={28} className="pointer-events-none absolute inset-0 w-full h-full opacity-45 z-0" />
+      <InteractiveCosmicField palette="auto" density={28} className="pointer-events-none fixed inset-0 w-full h-full opacity-40 z-0" />
       <input
         ref={backupInputRef}
         type="file"
@@ -587,7 +589,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
         onOpenOnboarding={() => setShowOnboarding((v) => !v)}
       />
 
-      <div ref={workspaceTopRef} className="scroll-mt-4" />
+      <div ref={workspaceTopRef} className="scroll-mt-24" />
 
       <LivingChartWorkspaceNav
         activeTab={activeTab}

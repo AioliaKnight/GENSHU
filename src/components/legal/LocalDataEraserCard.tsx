@@ -19,17 +19,17 @@ export function LocalDataEraserCard() {
   const [cloudClearedMsg, setCloudClearedMsg] = useState<string | null>(null);
 
   useEffect(() => {
-    let active = true;
-    fetch("/api/auth/session", { cache: "no-store" })
+    const controller = new AbortController();
+    fetch("/api/auth/session", { cache: "no-store", signal: controller.signal })
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
-        if (active && data?.authenticated && data?.user?.email) {
+        if (!controller.signal.aborted && data?.authenticated && data?.user?.email) {
           setCloudUserEmail(String(data.user.email));
         }
       })
       .catch(() => {});
     return () => {
-      active = false;
+      controller.abort();
     };
   }, []);
 

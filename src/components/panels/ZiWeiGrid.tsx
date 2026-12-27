@@ -12,6 +12,7 @@ import { ZiWeiPalaceInspector } from "@/components/panels/ziwei/ZiWeiPalaceInspe
 import { ZiWeiClassicsAndSiHuaSection } from "@/components/panels/ziwei/ZiWeiClassicsAndSiHuaSection";
 import { ZiWeiChartPostureCard } from "@/components/panels/ziwei/ZiWeiChartPostureCard";
 import { ZiWeiStressHeatmapSection } from "@/components/panels/ziwei/ZiWeiStressHeatmapSection";
+import { MultiSchoolCompareCard } from "@/components/common/MultiSchoolCompareCard";
 import {
   BRANCH_ANCHOR,
   HIGHLIGHT_FILTER_OPTIONS,
@@ -1087,6 +1088,15 @@ export function ZiWeiGrid({
 
       {/* 12-Month Horoscope Timeline, Small Limit, Dynamic Flow Stars & School Comparison */}
       <ZiWeiMonthlyHoroscopeCard ziwei={ziwei} onSelectPalace={(idx) => setActiveIdx(idx)} />
+
+      {/* Four-School Side-by-Side Comparison Library (Lazy via /api/kb?section=schools&system=ziwei) */}
+      <MultiSchoolCompareCard
+        system="ziwei"
+        highlightKeywords={[
+          activePalace.name,
+          ...activePalace.majorStars.slice(0, 2).map((s) => s.name),
+        ]}
+      />
 
       {/* Mobile Native-Style Bottom Sheet Drawer (Portaled directly to document.body) */}
       {mounted &&

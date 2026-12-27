@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { AnimatePresence, m } from "framer-motion";
+import { m } from "framer-motion";
 import type { BaziResult, ElementName, NameologyResult } from "@/lib/types";
 import {
   analyzeWuXingTongGuan,
@@ -341,9 +341,9 @@ export function WuXingSynergyWheel({
         </div>
       </div>
 
-      <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-center">
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
         {/* Left: Song-Kiln Kinetic Five-Element Observatory SVG */}
-        <div className="xl:col-span-5 surface-elevated rounded-xl p-4 flex flex-col items-center justify-center space-y-3 border border-[var(--border-subtle)]">
+        <div className="xl:col-span-5 xl:sticky xl:top-24 surface-elevated rounded-xl p-4 flex flex-col items-center justify-center space-y-3 border border-[var(--border-subtle)]">
           {/* Interactive Flow Mode Filter Pills */}
           <div className="inline-flex items-center gap-1 p-1 rounded-full bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] text-[11.5px]">
             {(
@@ -574,9 +574,18 @@ export function WuXingSynergyWheel({
               return (
                 <m.g
                   key={el}
-                  className="cursor-pointer"
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`檢視【${el}】行解析`}
+                  aria-pressed={isSelected}
+                  className="cursor-pointer focus:outline-none"
                   onClick={() => setActiveEl(el)}
-                  onMouseEnter={() => setActiveEl(el)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setActiveEl(el);
+                    }
+                  }}
                   whileHover={{ scale: 1.07 }}
                   whileTap={{ scale: 0.96 }}
                   style={{ transformOrigin: `${x}px ${y}px` }}
@@ -774,19 +783,11 @@ export function WuXingSynergyWheel({
             ))}
           </div>
 
-          <AnimatePresence initial={false}>
-            <m.div
-              key={`${subTab}-${activeEl}`}
-              initial={{ opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -4 }}
-              transition={{ duration: 0.18 }}
-              className="space-y-3.5"
-            >
+          <div className="space-y-3.5">
               {/* SUB-TAB 1: BaZi × Nameology Synergy & Before/After Bars */}
               {subTab === "synergy" && (
                 <>
-                  <div className="surface-card rounded-xl p-4 space-y-2.5 border border-[var(--border-strong)]/70">
+                  <div className="surface-card rounded-xl p-4 space-y-2.5 border border-[var(--border-strong)]/70 min-h-[196px] flex flex-col justify-between">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
                         <span className={`px-2.5 py-0.5 rounded-lg font-serif-editorial font-bold text-base ${activeMeta.bgPill}`}>
@@ -1090,8 +1091,7 @@ export function WuXingSynergyWheel({
                   </div>
                 </div>
               )}
-            </m.div>
-          </AnimatePresence>
+          </div>
         </div>
       </div>
     </section>

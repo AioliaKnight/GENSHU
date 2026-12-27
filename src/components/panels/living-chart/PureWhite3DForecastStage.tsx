@@ -212,17 +212,30 @@ function Forecast30DayRibbon3DCanvas({
 
     let rafId = 0;
     let phase = 0;
+    let w = 320;
+    let h = 240;
 
-    const render = () => {
+    const syncSize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const rect = canvas.getBoundingClientRect();
-      const w = Math.max(280, rect.width);
-      const h = Math.max(230, rect.height);
+      w = Math.max(280, rect.width);
+      h = Math.max(230, rect.height);
       if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
         canvas.width = Math.round(w * dpr);
         canvas.height = Math.round(h * dpr);
       }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    syncSize();
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(syncSize) : null;
+    ro?.observe(canvas);
+    window.addEventListener("resize", syncSize, { passive: true });
+
+    const render = () => {
+      if (document.hidden) {
+        if (!prefersReduced) rafId = window.requestAnimationFrame(render);
+        return;
+      }
       ctx.clearRect(0, 0, w, h);
 
       const isYin =
@@ -480,7 +493,11 @@ function Forecast30DayRibbon3DCanvas({
     };
 
     render();
-    return () => window.cancelAnimationFrame(rafId);
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      ro?.disconnect();
+      window.removeEventListener("resize", syncSize);
+    };
   }, [timeline, category, qa, selectedIdx]);
 
   const findNearestIndex = (clientX: number, rect: DOMRect): number => {
@@ -501,7 +518,7 @@ function Forecast30DayRibbon3DCanvas({
     <div className="relative w-full h-[235px] sm:h-[260px] rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] overflow-hidden select-none">
       <canvas
         ref={canvasRef}
-        className="w-full h-full cursor-crosshair touch-none"
+        className="w-full h-full cursor-crosshair touch-pan-y"
         aria-label="互動 3D 未來 30 天趨勢預測波浪圖（滑動預覽、點擊鎖定或拖曳旋轉視角）"
         onPointerDown={(e) => {
           tiltRef.current.dragging = true;

@@ -58,6 +58,12 @@ import type { BAZI_SHENSHA_56_DB } from "@/lib/data/baziShenShaCanonDB";
 import type { TEN_STEM_SIHUA_TABLE, ZIWEI_SIHUA_48_DB } from "@/lib/data/ziweiSiHuaFeiXingDB";
 import type { KABBALAH_22_PATHS, SEPHIROTH_10_NODES } from "@/lib/data/kabbalahTreeDB";
 import type { PERIOD9_24_MOUNTAIN_DB, StarComboVerdict } from "@/lib/data/fengShuiXuanKongDB";
+import type { BaziFiveSchoolVerdict } from "@/lib/data/baziLiangMangpaiModernDB";
+import type { ZiweiFourSchoolComparison } from "@/lib/data/ziweiQintianZihuaModernDB";
+import type { MarseilleMajorPerspective } from "@/lib/data/tarotDeepSystemsDB";
+import type { AstroThreeLensesComparison } from "@/lib/data/astroModernPsychTransitDB";
+
+export type KbSchoolsSystemKey = "bazi" | "ziwei" | "tarot" | "astro";
 
 export type KbCanonBookKey =
   | "qiongtong"
@@ -85,7 +91,48 @@ export type KbSectionKey =
   | "runes24"
   | "cycles"
   | "numhd"
-  | "canons";
+  | "canons"
+  | "schools";
+
+export type KbSchoolsPayloads = {
+  bazi: {
+    system: "bazi";
+    title: string;
+    subtitle: string;
+    count: number;
+    items: BaziFiveSchoolVerdict[];
+  };
+  ziwei: {
+    system: "ziwei";
+    title: string;
+    subtitle: string;
+    count: number;
+    items: ZiweiFourSchoolComparison[];
+  };
+  tarot: {
+    system: "tarot";
+    title: string;
+    subtitle: string;
+    count: number;
+    items: MarseilleMajorPerspective[];
+  };
+  astro: {
+    system: "astro";
+    title: string;
+    subtitle: string;
+    count: number;
+    items: AstroThreeLensesComparison[];
+  };
+};
+
+export interface KbSchoolsSummaryPayload {
+  systems: {
+    system: KbSchoolsSystemKey;
+    title: string;
+    count: number;
+  }[];
+  totalEntries: number;
+}
 
 export interface KbSearchResponse {
   query: string;
