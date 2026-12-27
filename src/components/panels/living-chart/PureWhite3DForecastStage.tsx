@@ -16,6 +16,11 @@ import {
   type StoredVerificationMap,
   type VerificationOutcome,
 } from "@/lib/engines/living-chart/predictiveForecastEngine";
+import {
+  MOOD_WEATHER_STORAGE_KEY,
+  MOOD_WEATHER_UPDATED_EVENT,
+  type MoodWeatherEntry,
+} from "@/lib/engines/living-chart/dailyEmaPulseEngine";
 
 // 紫微流日＋心情天氣版：舊版紀錄歸零重記，不沿用
 const VERIFICATION_STORAGE_KEY = "genshu_forecast_verifications_v2";
@@ -553,6 +558,7 @@ export function PureWhite3DForecastStage({
   const [showPlainGuide, setShowPlainGuide] = useState(false);
   const [selectedIdx, setSelectedIdx] = useState<number>(3);
   const [verifications, setVerifications] = useState<StoredVerificationMap>({});
+  const [moodEntries, setMoodEntries] = useState<MoodWeatherEntry[]>([]);
   const [qa, setQa] = useState<QuickForecastQaState>({});
   const [pulseKey, setPulseKey] = useState(0);
   const [feedbackNotice, setFeedbackNotice] = useState<string | null>(null);
@@ -561,6 +567,17 @@ export function PureWhite3DForecastStage({
   const noticeTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
+    const loadMood = () => {
+      try {
+        const rawMood = window.localStorage.getItem(MOOD_WEATHER_STORAGE_KEY);
+        if (rawMood) {
+          const parsedMood = JSON.parse(rawMood) as MoodWeatherEntry[];
+          if (Array.isArray(parsedMood)) setMoodEntries(parsedMood);
+        }
+      } catch {
+        // ignore storage errors
+      }
+    };
     try {
       const raw = window.localStorage.getItem(VERIFICATION_STORAGE_KEY);
       if (raw) {
@@ -575,7 +592,10 @@ export function PureWhite3DForecastStage({
     } catch {
       // ignore storage errors
     }
+    loadMood();
+    window.addEventListener(MOOD_WEATHER_UPDATED_EVENT, loadMood);
     return () => {
+      window.removeEventListener(MOOD_WEATHER_UPDATED_EVENT, loadMood);
       if (noticeTimerRef.current) window.clearTimeout(noticeTimerRef.current);
     };
   }, []);
@@ -587,8 +607,9 @@ export function PureWhite3DForecastStage({
         living,
         cosinor,
         verifications,
+        moodEntries,
       }),
-    [analysis, living, cosinor, verifications]
+    [analysis, living, cosinor, verifications, moodEntries]
   );
 
   useEffect(() => {

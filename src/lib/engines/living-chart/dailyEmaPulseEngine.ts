@@ -445,6 +445,9 @@ export function selectAdaptiveEmaQuestion(
  * 真資料：使用者每日打卡；EMA 平滑個人節律；無打卡明說資料不足，不合成。
  * 非診斷、非諮商；持續低落顯示 1925。
  */
+export const MOOD_WEATHER_STORAGE_KEY = "genshu_mood_weather_entries_v1";
+export const MOOD_WEATHER_UPDATED_EVENT = "genshu:mood-weather-updated";
+
 export interface MoodWeatherEntry {
   dateKey: string;
   valence: number; // 0 陰天 .. 1 晴天

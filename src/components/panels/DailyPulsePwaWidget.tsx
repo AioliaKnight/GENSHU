@@ -15,6 +15,8 @@ import {
   computeDailyEmaPrecision,
   computeMoodWeather,
   getLocalDateKey,
+  MOOD_WEATHER_STORAGE_KEY,
+  MOOD_WEATHER_UPDATED_EVENT,
   selectAdaptiveEmaQuestion,
   type DailyEmaEntry,
   type MoodWeatherEntry,
@@ -31,7 +33,7 @@ import {
 } from "@/lib/pwaDailyReminder";
 
 const EMA_STORAGE_KEY = "genshu_daily_ema_entries_v1";
-const MOOD_STORAGE_KEY = "genshu_mood_weather_entries_v1";
+const MOOD_STORAGE_KEY = MOOD_WEATHER_STORAGE_KEY;
 
 export function DailyPulsePwaWidget({ compact = false }: { compact?: boolean }) {
   const todayKey = useMemo(() => getLocalDateKey(), []);
@@ -110,6 +112,7 @@ export function DailyPulsePwaWidget({ compact = false }: { compact?: boolean }) 
     setMoodSaved(true);
     try {
       window.localStorage.setItem(MOOD_STORAGE_KEY, JSON.stringify(next));
+      window.dispatchEvent(new Event(MOOD_WEATHER_UPDATED_EVENT));
     } catch {
       // Ignore storage quota errors
     }

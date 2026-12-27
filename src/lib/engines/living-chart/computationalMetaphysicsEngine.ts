@@ -891,6 +891,16 @@ export interface EnergyCheckinPoint {
   label?: string;
 }
 
+export const LUNAR_SYNODIC_PERIOD_DAYS = 29.530588;
+
+export interface CosinorHarmonicComponent {
+  periodDays: number;
+  amplitude: number;
+  acrophaseRad: number;
+  peakDayOfPeriod: number;
+  rSquaredGain: number;
+}
+
 export interface CosinorRhythmResult {
   status: "fitted" | "insufficient_samples";
   periodDays: number;
@@ -909,7 +919,71 @@ export interface CosinorRhythmResult {
   projectedNow: number;
   /** 15-point smooth curve for SVG rendering */
   fittedCurve: Array<{ t: number; value: number }>;
+  /** Single 7-day OLS or Dual-Harmonic Ridge (7d + 29.53d synodic cycle when n >= 14) */
+  modelKind?: "single_harmonic" | "dual_harmonic_ridge";
+  /** Optional secondary lunar/monthly harmonic component when statistically justified */
+  lunarHarmonic?: CosinorHarmonicComponent | null;
   summary: string;
+}
+
+/**
+ * Evaluates a fitted Cosinor model (single or dual-harmonic) at a continuous day offset.
+ * Uses canonical Halberg form: M + A1 * cos(w1 * t - phi1) [+ A2 * cos(w2 * t - phi2)].
+ */
+export function evaluateCosinorAtDay(
+  cosinor: CosinorRhythmResult,
+  dayOffset: number
+): number {
+  if (cosinor.status !== "fitted") return clamp(cosinor.mesor, 5, 95);
+  const p1 = Math.max(1, cosinor.periodDays || 7);
+  const w1 = (2 * Math.PI) / p1;
+  let val =
+    cosinor.mesor +
+    cosinor.amplitude * Math.cos(w1 * dayOffset - cosinor.acrophaseRad);
+  if (cosinor.lunarHarmonic && cosinor.lunarHarmonic.amplitude > 0) {
+    const p2 = Math.max(7, cosinor.lunarHarmonic.periodDays);
+    const w2 = (2 * Math.PI) / p2;
+    val +=
+      cosinor.lunarHarmonic.amplitude *
+      Math.cos(w2 * dayOffset - cosinor.lunarHarmonic.acrophaseRad);
+  }
+  return clamp(val, 5, 95);
+}
+
+/**
+ * Gaussian elimination with partial pivoting for small dense linear systems (3x3 / 5x5).
+ */
+function solveLinearSystem(A: number[][], b: number[]): number[] | null {
+  const n = A.length;
+  const M = A.map((row, i) => [...row, b[i]]);
+  for (let col = 0; col < n; col++) {
+    let pivot = col;
+    let maxAbs = Math.abs(M[col][col]);
+    for (let r = col + 1; r < n; r++) {
+      const v = Math.abs(M[r][col]);
+      if (v > maxAbs) {
+        maxAbs = v;
+        pivot = r;
+      }
+    }
+    if (maxAbs < 1e-10) return null;
+    if (pivot !== col) {
+      const tmp = M[col];
+      M[col] = M[pivot];
+      M[pivot] = tmp;
+    }
+    const diag = M[col][col];
+    for (let j = col; j <= n; j++) M[col][j] /= diag;
+    for (let r = 0; r < n; r++) {
+      if (r === col) continue;
+      const factor = M[r][col];
+      if (Math.abs(factor) < 1e-12) continue;
+      for (let j = col; j <= n; j++) {
+        M[r][j] -= factor * M[col][j];
+      }
+    }
+  }
+  return M.map((row) => row[n]);
 }
 
 function solve3x3(A: number[][], b: number[]): [number, number, number] | null {
@@ -995,30 +1069,112 @@ export function fitCosinorRhythm(
   );
 
   const meanY = sy / s1;
-  const [M, beta, gamma] = sol ?? [meanY, 0, 0];
-  const amp = Math.sqrt(beta * beta + gamma * gamma);
+  let [M, beta, gamma] = sol ?? [meanY, 0, 0];
+  let amp = Math.sqrt(beta * beta + gamma * gamma);
   let phi = Math.atan2(gamma, beta);
   if (phi < 0) phi += 2 * Math.PI;
-  const peakDay = (phi / (2 * Math.PI)) * periodDays;
+  let peakDay = (phi / (2 * Math.PI)) * periodDays;
 
   let ssTot = 0;
-  let ssRes = 0;
+  let ssResSingle = 0;
   for (const pt of clean) {
     const y = clamp(pt.energy, 5, 100);
     const yHat = M + beta * Math.cos(w * pt.dayIndex) + gamma * Math.sin(w * pt.dayIndex);
     ssTot += Math.pow(y - meanY, 2);
-    ssRes += Math.pow(y - yHat, 2);
+    ssResSingle += Math.pow(y - yHat, 2);
   }
-  const r2 = ssTot > 1e-6 ? clamp(1 - ssRes / ssTot, 0, 1) : 1;
+  let r2 = ssTot > 1e-6 ? clamp(1 - ssResSingle / ssTot, 0, 1) : 1;
+
+  // Dual-Harmonic Ridge Cosinor (7d social cycle + 29.53d synodic monthly cycle)
+  // Activates only when >= 14 samples span >= 12 days AND improves explained variance materially.
+  let modelKind: "single_harmonic" | "dual_harmonic_ridge" = "single_harmonic";
+  let lunarHarmonic: CosinorHarmonicComponent | null = null;
+  const minDay = Math.min(...clean.map((p) => p.dayIndex));
+  const maxDay = Math.max(...clean.map((p) => p.dayIndex));
+  const daySpan = maxDay - minDay;
+
+  if (clean.length >= 14 && daySpan >= 12 && Math.abs(periodDays - LUNAR_SYNODIC_PERIOD_DAYS) > 5) {
+    const w2 = (2 * Math.PI) / LUNAR_SYNODIC_PERIOD_DAYS;
+    const ridgeLambda = 0.35;
+    const XtX = Array.from({ length: 5 }, () => Array(5).fill(0));
+    const Xty = Array(5).fill(0);
+    for (const pt of clean) {
+      const x = [
+        1,
+        Math.cos(w * pt.dayIndex),
+        Math.sin(w * pt.dayIndex),
+        Math.cos(w2 * pt.dayIndex),
+        Math.sin(w2 * pt.dayIndex),
+      ];
+      const y = clamp(pt.energy, 5, 100);
+      for (let r = 0; r < 5; r++) {
+        Xty[r] += x[r] * y;
+        for (let c = 0; c < 5; c++) XtX[r][c] += x[r] * x[c];
+      }
+    }
+    // Regularize harmonic weights only (keep intercept M unpenalized)
+    for (let k = 1; k < 5; k++) XtX[k][k] += ridgeLambda;
+    const sol5 = solveLinearSystem(XtX, Xty);
+    if (sol5) {
+      const [M2, b1, g1, b2, g2] = sol5;
+      const amp2 = Math.sqrt(b2 * b2 + g2 * g2);
+      let ssResDual = 0;
+      for (const pt of clean) {
+        const y = clamp(pt.energy, 5, 100);
+        const yHat =
+          M2 +
+          b1 * Math.cos(w * pt.dayIndex) +
+          g1 * Math.sin(w * pt.dayIndex) +
+          b2 * Math.cos(w2 * pt.dayIndex) +
+          g2 * Math.sin(w2 * pt.dayIndex);
+        ssResDual += Math.pow(y - yHat, 2);
+      }
+      const r2Dual = ssTot > 1e-6 ? clamp(1 - ssResDual / ssTot, 0, 1) : r2;
+      const r2Gain = r2Dual - r2;
+      if (r2Gain >= 0.04 && amp2 >= 1.5) {
+        M = M2;
+        beta = b1;
+        gamma = g1;
+        amp = Math.sqrt(b1 * b1 + g1 * g1);
+        phi = Math.atan2(g1, b1);
+        if (phi < 0) phi += 2 * Math.PI;
+        peakDay = (phi / (2 * Math.PI)) * periodDays;
+        let phi2 = Math.atan2(g2, b2);
+        if (phi2 < 0) phi2 += 2 * Math.PI;
+        const peakDay2 = (phi2 / (2 * Math.PI)) * LUNAR_SYNODIC_PERIOD_DAYS;
+        r2 = r2Dual;
+        modelKind = "dual_harmonic_ridge";
+        lunarHarmonic = {
+          periodDays: round1(LUNAR_SYNODIC_PERIOD_DAYS),
+          amplitude: round1(amp2),
+          acrophaseRad: Math.round(phi2 * 1000) / 1000,
+          peakDayOfPeriod: round1(peakDay2),
+          rSquaredGain: Math.round(r2Gain * 1000) / 1000,
+        };
+      }
+    }
+  }
 
   const latestT = clean[clean.length - 1].dayIndex;
-  const projectedNow = round1(clamp(M + beta * Math.cos(w * latestT) + gamma * Math.sin(w * latestT), 10, 100));
+  const evalAt = (t: number) => {
+    let val = M + beta * Math.cos(w * t) + gamma * Math.sin(w * t);
+    if (lunarHarmonic) {
+      const w2 = (2 * Math.PI) / LUNAR_SYNODIC_PERIOD_DAYS;
+      val += lunarHarmonic.amplitude * Math.cos(w2 * t - lunarHarmonic.acrophaseRad);
+    }
+    return val;
+  };
+  const projectedNow = round1(clamp(evalAt(latestT), 10, 100));
 
   const fittedCurve = Array.from({ length: 15 }, (_, idx) => {
     const t = (idx / 14) * periodDays;
-    const val = clamp(M + beta * Math.cos(w * t) + gamma * Math.sin(w * t), 8, 100);
-    return { t: round1(t), value: round1(val) };
+    return { t: round1(t), value: round1(clamp(evalAt(t), 8, 100)) };
   });
+
+  const summary =
+    modelKind === "dual_harmonic_ridge" && lunarHarmonic
+      ? `已依 ${clean.length} 筆紀錄擬合雙頻諧波（${periodDays} 日＋${lunarHarmonic.periodDays} 日月節律）Ridge Cosinor：基線 M=${round1(M)}、週振幅 ±${round1(amp)}、月振幅 ±${lunarHarmonic.amplitude}（擬合度 R²=${Math.round(r2 * 100)}%，月週期增益 +${Math.round(lunarHarmonic.rSquaredGain * 100)}%）。`
+      : `已依 ${clean.length} 筆紀錄擬合 ${periodDays} 日 Cosinor 節律：精力中值基線 M=${round1(M)}、振幅 ±${round1(amp)}，高峰落在週期第 ${round1(peakDay)} 天（擬合度 R²=${Math.round(r2 * 100)}%）。`;
 
   return {
     status: "fitted",
@@ -1031,7 +1187,9 @@ export function fitCosinorRhythm(
     rSquared: Math.round(r2 * 1000) / 1000,
     projectedNow,
     fittedCurve,
-    summary: `已依 ${clean.length} 筆紀錄擬合 ${periodDays} 日 Cosinor 節律：精力中值基線 M=${round1(M)}、振幅 ±${round1(amp)}，高峰落在週期第 ${round1(peakDay)} 天（擬合度 R²=${Math.round(r2 * 100)}%）。`,
+    modelKind,
+    lunarHarmonic,
+    summary,
   };
 }
 

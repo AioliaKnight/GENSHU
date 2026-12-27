@@ -15,6 +15,11 @@ import {
   FORECAST_TRACK_META,
   type ForecastCategoryId,
 } from "@/lib/engines/living-chart/predictiveForecastEngine";
+import {
+  MOOD_WEATHER_STORAGE_KEY,
+  MOOD_WEATHER_UPDATED_EVENT,
+  type MoodWeatherEntry,
+} from "@/lib/engines/living-chart/dailyEmaPulseEngine";
 import { calculateZiWeiMonthlyHoroscope } from "@/lib/engines/ziweiHoroscopeEngine";
 import { HERO_VARIANTS } from "@/components/home/GenshuHero";
 import { GenshuSeal } from "@/components/common/GenshuSeal";
@@ -117,9 +122,10 @@ export function LivingImmersiveJourney({
   onLightStar: () => void;
   onChat: () => void;
 }) {
+  const [moodEntries, setMoodEntries] = useState<MoodWeatherEntry[]>([]);
   const bundle = useMemo(
-    () => buildPredictiveForecastBundle({ analysis, living, cosinor, verifications: {} }),
-    [analysis, living, cosinor],
+    () => buildPredictiveForecastBundle({ analysis, living, cosinor, verifications: {}, moodEntries }),
+    [analysis, living, cosinor, moodEntries],
   );
   const days = bundle.timeline.slice(0, 30);
   const today = days[0];
@@ -181,22 +187,26 @@ export function LivingImmersiveJourney({
 
   useEffect(() => {
     setInk(document.documentElement.classList.contains("theme-ink"));
-    try {
-      const raw = window.localStorage.getItem("genshu_mood_weather_entries_v1");
-      if (raw) {
-        const entries = JSON.parse(raw) as Array<{
-          dateKey: string;
-          valence: number;
-          arousal: number;
-        }>;
-        const t = taipeiToday();
-        const key = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`;
-        const hit = entries.find((e) => e.dateKey === key);
-        if (hit) setMoodToday({ valence: hit.valence, arousal: hit.arousal });
+    const loadMood = () => {
+      try {
+        const raw = window.localStorage.getItem(MOOD_WEATHER_STORAGE_KEY);
+        if (raw) {
+          const entries = JSON.parse(raw) as MoodWeatherEntry[];
+          if (Array.isArray(entries)) {
+            setMoodEntries(entries);
+            const t = taipeiToday();
+            const key = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`;
+            const hit = entries.find((e) => e.dateKey === key);
+            if (hit) setMoodToday({ valence: hit.valence, arousal: hit.arousal });
+          }
+        }
+      } catch {
+        /* 本機心情讀不到時保持空白 */
       }
-    } catch {
-      /* 本機心情讀不到時保持空白 */
-    }
+    };
+    loadMood();
+    window.addEventListener(MOOD_WEATHER_UPDATED_EVENT, loadMood);
+    return () => window.removeEventListener(MOOD_WEATHER_UPDATED_EVENT, loadMood);
   }, []);
 
   const protagonist = useMemo(

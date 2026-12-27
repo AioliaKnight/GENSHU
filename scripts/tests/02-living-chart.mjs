@@ -1076,6 +1076,96 @@ export async function run(ctx) {
             brierCal.expectedCalibrationError <= 1,
           "Brier calibration must report valid ECE in [0, 1]"
         );
+
+        // 7) Dual-Harmonic Ridge Cosinor (7d social + 29.53d synodic cycle when n >= 14)
+        const {
+          evaluateCosinorAtDay,
+          LUNAR_SYNODIC_PERIOD_DAYS,
+        } = await import("../../src/lib/engines/living-chart/computationalMetaphysicsEngine.ts");
+        const wLunar = (2 * Math.PI) / LUNAR_SYNODIC_PERIOD_DAYS;
+        const dualSamples = Array.from({ length: 28 }, (_, d) => ({
+          id: `dh_${d}`,
+          dayIndex: d,
+          energy: 64 + 10 * Math.cos(w7 * d - 0.5) + 14 * Math.cos(wLunar * d - 1.2),
+        }));
+        const dualFit = fitCosinorRhythm(dualSamples, 7, 64);
+        assert.equal(dualFit.modelKind, "dual_harmonic_ridge", "28-day dual-frequency signal must activate dual_harmonic_ridge");
+        assert.ok(dualFit.lunarHarmonic !== null && dualFit.lunarHarmonic.rSquaredGain >= 0.25, "Lunar harmonic must explain substantial variance gain");
+        assert.ok(dualFit.rSquared > 0.95, `Dual-harmonic Ridge R^2 must be > 0.95 (got ${dualFit.rSquared})`);
+        const evalD5 = evaluateCosinorAtDay(dualFit, 5);
+        assert.ok(Math.abs(evalD5 - dualSamples[5].energy) < 4, `evaluateCosinorAtDay must recover dual-harmonic signal (${evalD5} vs ${dualSamples[5].energy})`);
+
+        // 8) Discounted Online Hedge adapts faster across regime shift than non-discounted (gamma=1.0)
+        const regimeVerifs = {};
+        for (let i = 0; i < 12; i++) {
+          regimeVerifs[`r_early_${i}`] = {
+            outcome: "hit",
+            recordedAt: `2026-08-${String(i + 1).padStart(2, "0")}T12:00:00Z`,
+            engineVersion: V,
+            trackProbs: { bazi: 0.92, astro: 0.15, ziwei: 0.5, hd: 0.5, rhythm: 0.5 },
+          };
+        }
+        for (let i = 0; i < 12; i++) {
+          regimeVerifs[`r_late_${i}`] = {
+            outcome: "hit",
+            recordedAt: `2026-10-${String(i + 1).padStart(2, "0")}T12:00:00Z`,
+            engineVersion: V,
+            trackProbs: { bazi: 0.15, astro: 0.92, ziwei: 0.5, hd: 0.5, rhythm: 0.5 },
+          };
+        }
+        const discountedHedge = computeOnlineHedgeWeights(regimeVerifs, 1.65, 0.92);
+        const flatMemoryHedge = computeOnlineHedgeWeights(regimeVerifs, 1.65, 1.0);
+        const discAstro = discountedHedge.tracks.find((t) => t.id === "astro").weightPct;
+        const flatAstro = flatMemoryHedge.tracks.find((t) => t.id === "astro").weightPct;
+        assert.ok(
+          discAstro > flatAstro,
+          `Discounted Hedge (${discAstro}%) must shift faster to newly accurate track than undiscounted (${flatAstro}%)`
+        );
+
+        // 9) Two-Axis Mood Weather closed loop adjusts near-term moodPct & rechargePct with horizon decay
+        const lowMoodEntries = Array.from({ length: 5 }, (_, i) => ({
+          dateKey: `2026-12-${String(23 + i).padStart(2, "0")}`,
+          valence: 0.12,
+          arousal: 0.14,
+          answeredAt: `2026-12-${String(23 + i).padStart(2, "0")}T12:00:00Z`,
+        }));
+        const baseMoodBundle = buildPredictiveForecastBundle({
+          analysis,
+          living,
+          cosinor,
+          verifications: {},
+          moodEntries: [],
+          baseDate: new Date("2026-12-27T04:00:00Z"),
+        });
+        const lowMoodBundle = buildPredictiveForecastBundle({
+          analysis,
+          living,
+          cosinor,
+          verifications: {},
+          moodEntries: lowMoodEntries,
+          baseDate: new Date("2026-12-27T04:00:00Z"),
+        });
+        assert.ok(
+          lowMoodBundle.timeline[0].moodPct < baseMoodBundle.timeline[0].moodPct - 5,
+          `Low-valence mood loop must lower Day-0 moodPct (${lowMoodBundle.timeline[0].moodPct} < ${baseMoodBundle.timeline[0].moodPct})`
+        );
+        assert.ok(
+          lowMoodBundle.timeline[0].rechargePct > baseMoodBundle.timeline[0].rechargePct + 5,
+          `Low-arousal mood loop must raise Day-0 rechargePct (${lowMoodBundle.timeline[0].rechargePct} > ${baseMoodBundle.timeline[0].rechargePct})`
+        );
+        assert.ok(
+          Math.abs(lowMoodBundle.timeline[0].moodPct - baseMoodBundle.timeline[0].moodPct) >
+            Math.abs(lowMoodBundle.timeline[15].moodPct - baseMoodBundle.timeline[15].moodPct),
+          "Mood loop effect must exponentially decay across forecast horizon"
+        );
+
+        // 10) BaZi XunKong (60-Jiazi void branches) classical exactness
+        const { computeXunKongBranches } = await import(
+          "../../src/lib/engines/living-chart/predictiveForecastEngine.ts"
+        );
+        assert.deepEqual(computeXunKongBranches("甲子"), ["戌", "亥"]);
+        assert.deepEqual(computeXunKongBranches("甲戌"), ["申", "酉"]);
+        assert.deepEqual(computeXunKongBranches("庚午"), ["戌", "亥"]);
       }
     }
   });
