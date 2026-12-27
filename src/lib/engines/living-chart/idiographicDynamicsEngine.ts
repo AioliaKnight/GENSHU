@@ -9,9 +9,11 @@
  * - life-graph (Hand-drawn subjective life trajectory × classical timing overlay)
  */
 
+import { Solar } from "lunar-typescript";
 import type { UnifiedAnalysisResponse } from "@/lib/types";
 import type { DailyEmaEntry } from "./dailyEmaPulseEngine";
 import { clamp, round2 } from "../../utils/mathCore";
+import { toTraditionalDaoistText } from "../../data/daoistMetaphysicsDB";
 
 // ---------------------------------------------------------------------------
 // 1. EMA Data Quality Control (Stanford els_ema_data Protocol)
@@ -79,12 +81,12 @@ export function computeIdiographicDynamics(
         : `目前累積 ${n} 筆正式每日校準樣本（達 5 筆解鎖均值、10 筆解鎖波動度、14 筆解鎖動態慣性）。`,
   };
 
-  // Continuous-Time Irregular-Interval Carryover Estimation:
-  // For consecutive pairs separated by dt days, estimate effective lag-1 phi = exp(-lambda * 1)
+  // Continuous-Time Irregular-Interval OU / AR(1) Conditional Least Squares:
+  // Minimizes sum_i w_i * (z_i - phi^{dt_i} * z_{i-1})^2 over phi in [0.06, 0.90]
+  // to avoid Jensen's inequality upward bias & negative-product clipping bias.
   let dailyCarryoverPhi = 0.42; // Moderate prior before enough longitudinal samples
   if (n >= 4 && sd > 1) {
-    let weightedSum = 0;
-    let weightTotal = 0;
+    const pairs: Array<{ zPrev: number; zCurr: number; dt: number; w: number }> = [];
     for (let i = 1; i < n; i++) {
       const tPrev = new Date(`${validDaily[i - 1].dateKey}T00:00:00Z`).getTime();
       const tCurr = new Date(`${validDaily[i].dateKey}T00:00:00Z`).getTime();
@@ -92,18 +94,27 @@ export function computeIdiographicDynamics(
       if (dt > 7) continue; // Ignore very long gaps
       const zPrev = (scores[i - 1] - mean) / sd;
       const zCurr = (scores[i] - mean) / sd;
-      // Continuous-time attenuation weight: closer pairs carry higher precision
-      const w = 1 / dt;
-      const rawCorr = clamp(zPrev * zCurr, -0.5, 0.95);
-      // Normalize dt-day correlation back to 1-day equivalent
-      const lag1Eq = rawCorr > 0 ? Math.pow(rawCorr, 1 / dt) : 0.15;
-      weightedSum += lag1Eq * w;
-      weightTotal += w;
+      pairs.push({ zPrev, zCurr, dt, w: 1 / dt });
     }
-    if (weightTotal > 0) {
-      // Shrink gently toward prior 0.42 when n < 14
-      const shrinkage = clamp(n / 14, 0.25, 1);
-      const empPhi = clamp(weightedSum / weightTotal, 0.12, 0.88);
+    if (pairs.length > 0) {
+      let bestPhi = 0.08;
+      let bestLoss = Infinity;
+      for (let step = 6; step <= 90; step += 2) {
+        const cand = step / 100;
+        let loss = 0;
+        for (const p of pairs) {
+          const pred = Math.pow(cand, p.dt) * p.zPrev;
+          const err = p.zCurr - pred;
+          loss += p.w * err * err;
+        }
+        if (loss < bestLoss) {
+          bestLoss = loss;
+          bestPhi = cand;
+        }
+      }
+      // Empirical-Bayes shrinkage toward prior 0.42 when n < 14
+      const shrinkage = clamp(pairs.length / 13, 0.25, 1);
+      const empPhi = clamp(bestPhi, 0.08, 0.88);
       dailyCarryoverPhi = round2(shrinkage * empPhi + (1 - shrinkage) * 0.42);
     }
   }
@@ -148,34 +159,6 @@ export interface SolarTermPixelCell {
   score: number | null; // 1..5 or null if unrecorded
 }
 
-// Approximate Gregorian MM-DD dates of the 24 Solar Terms
-const SOLAR_TERM_DATES: Record<string, string> = {
-  "01-05": "小寒",
-  "01-20": "大寒",
-  "02-04": "立春",
-  "02-19": "雨水",
-  "03-05": "驚蟄",
-  "03-20": "春分",
-  "04-04": "清明",
-  "04-20": "穀雨",
-  "05-05": "立夏",
-  "05-21": "小滿",
-  "06-05": "芒種",
-  "06-21": "夏至",
-  "07-07": "小暑",
-  "07-22": "大暑",
-  "08-07": "立秋",
-  "08-23": "處暑",
-  "09-07": "白露",
-  "09-23": "秋分",
-  "10-08": "寒露",
-  "10-23": "霜降",
-  "11-07": "立冬",
-  "11-22": "小雪",
-  "12-07": "大雪",
-  "12-21": "冬至",
-};
-
 export function buildSolarTermPixelGrid(
   entries: DailyEmaEntry[],
   referenceDate = new Date(),
@@ -188,18 +171,29 @@ export function buildSolarTermPixelGrid(
     }
   }
 
+  // Anchor calendar cuts in Asia/Taipei (UTC+8) and read exact astronomical 24 solar terms
+  const taipeiRef = new Date(referenceDate.getTime() + 8 * 3600000);
+  const refUtcDayMs = Date.UTC(
+    taipeiRef.getUTCFullYear(),
+    taipeiRef.getUTCMonth(),
+    taipeiRef.getUTCDate()
+  );
+
   const cells: SolarTermPixelCell[] = [];
   for (let offset = days - 1; offset >= 0; offset--) {
-    const d = new Date(referenceDate.getTime() - offset * 86400000);
-    const y = d.getFullYear();
-    const m = String(d.getMonth() + 1).padStart(2, "0");
-    const day = String(d.getDate()).padStart(2, "0");
+    const d = new Date(refUtcDayMs - offset * 86400000);
+    const y = d.getUTCFullYear();
+    const mNum = d.getUTCMonth() + 1;
+    const dNum = d.getUTCDate();
+    const m = String(mNum).padStart(2, "0");
+    const day = String(dNum).padStart(2, "0");
     const dateKey = `${y}-${m}-${day}`;
-    const mmdd = `${m}-${day}`;
+    const rawJieQi = Solar.fromYmd(y, mNum, dNum).getLunar().getJieQi();
+    const solarTermTag = rawJieQi ? toTraditionalDaoistText(rawJieQi) : undefined;
     cells.push({
       dateKey,
-      dayLabel: `${parseInt(m, 10)}/${parseInt(day, 10)}`,
-      solarTermTag: SOLAR_TERM_DATES[mmdd],
+      dayLabel: `${mNum}/${dNum}`,
+      solarTermTag,
       score: byDate.get(dateKey) ?? null,
     });
   }

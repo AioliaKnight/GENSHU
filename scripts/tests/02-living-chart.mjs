@@ -951,6 +951,132 @@ export async function run(ctx) {
         assert.equal(ready.status, "ready");
         assert.ok(ready.valenceEma > 0.3 && ready.valenceEma < 0.9, "EMA smooths, not last value");
       }
+      // --- Living-Chart Mathematical Calibration Regressions (Cosinor phase, OU CLS, Prequential Hedge, ECE) ---
+      {
+        const { computeIdiographicDynamics, buildSolarTermPixelGrid } = await import(
+          "../../src/lib/engines/living-chart/idiographicDynamicsEngine.ts"
+        );
+        const { createFrozenForecastBatch, computeBrierCalibration } = await import(
+          "../../src/lib/engines/living-chart/forecastAuditLedger.ts"
+        );
+
+        // 1) Cosinor phase sign: peak at dayOffset=2 must score higher than opposite trough at dayOffset=5
+        const w7 = (2 * Math.PI) / 7;
+        const peakAt2Samples = [0, 1, 2, 3, 4, 5, 6].map((d) => ({
+          id: `c${d}`,
+          dayIndex: d,
+          energy: 65 + 20 * Math.cos(w7 * (d - 2)),
+        }));
+        const fittedPeak2 = fitCosinorRhythm(peakAt2Samples, 7, 65);
+        assert.equal(fittedPeak2.status, "fitted");
+        const fittedBundle = buildPredictiveForecastBundle({
+          analysis,
+          living,
+          cosinor: fittedPeak2,
+          verifications: {},
+          baseDate: new Date("2026-12-27T04:00:00Z"),
+        });
+        assert.ok(
+          fittedBundle.timeline[2].trackScores.rhythm > fittedBundle.timeline[5].trackScores.rhythm + 15,
+          `Cosinor phase peak at d=2 (${fittedBundle.timeline[2].trackScores.rhythm}) must clearly exceed trough at d=5 (${fittedBundle.timeline[5].trackScores.rhythm})`
+        );
+
+        // Cache key must invalidate when fitted Cosinor parameters change on the same day
+        const peakAt5Samples = [0, 1, 2, 3, 4, 5, 6].map((d) => ({
+          id: `p${d}`,
+          dayIndex: d,
+          energy: 65 + 20 * Math.cos(w7 * (d - 5)),
+        }));
+        const fittedPeak5 = fitCosinorRhythm(peakAt5Samples, 7, 65);
+        const fittedBundle5 = buildPredictiveForecastBundle({
+          analysis,
+          living,
+          cosinor: fittedPeak5,
+          verifications: {},
+          baseDate: new Date("2026-12-27T04:00:00Z"),
+        });
+        assert.ok(
+          fittedBundle5.timeline[5].trackScores.rhythm > fittedBundle5.timeline[2].trackScores.rhythm + 15,
+          "Cache key must differentiate distinct fitted Cosinor parameters on same calendar day"
+        );
+
+        // 2) Unfitted rhythm must not dilute 4 real tracks toward 50
+        const unfittedDay0 = bundle.timeline[0];
+        const mean4 =
+          (unfittedDay0.trackScores.bazi +
+            unfittedDay0.trackScores.astro +
+            unfittedDay0.trackScores.hd +
+            unfittedDay0.trackScores.ziwei) /
+          4;
+        assert.ok(
+          Math.abs(unfittedDay0.breakthroughPct - Math.round(mean4)) <= 1,
+          `Unfitted breakthroughPct (${unfittedDay0.breakthroughPct}) must equal 4-track renormalized mean (${Math.round(mean4)})`
+        );
+
+        // 3) Prequential Online Hedge must outperform uniform 5-track average when one track is consistently accurate
+        const seqVerif = Object.fromEntries(
+          Array.from({ length: 8 }, (_, idx) => [
+            `fc-breakthrough-2026-11-${String(idx + 1).padStart(2, "0")}`,
+            {
+              outcome: "hit",
+              recordedAt: `2026-11-${String(idx + 1).padStart(2, "0")}T12:00:00Z`,
+              engineVersion: V,
+              trackProbs: { bazi: 0.92, ziwei: 0.2, astro: 0.2, hd: 0.2, rhythm: 0.2 },
+            },
+          ])
+        );
+        const seqHedge = computeOnlineHedgeWeights(seqVerif);
+        const uniformBrier = Math.pow((0.92 + 0.2 * 4) / 5 - 1, 2); // ~0.430
+        assert.ok(
+          seqHedge.brierScore !== null && seqHedge.brierScore < uniformBrier - 0.1,
+          `Prequential Online Hedge Brier (${seqHedge.brierScore}) must improve sharply over static uniform average (${uniformBrier.toFixed(3)})`
+        );
+
+        // 4) OU Conditional Least Squares must separate alternating noise from persistent regime
+        const persistent = Array.from({ length: 14 }, (_, i) => ({
+          dateKey: `2026-12-${String(i + 1).padStart(2, "0")}`,
+          questionId: `ema_${String(i + 1).padStart(2, "0")}`,
+          axis: "E",
+          score: i < 7 ? 1 : 5,
+          answeredAt: `2026-12-${String(i + 1).padStart(2, "0")}T12:00:00Z`,
+        }));
+        const alternating = Array.from({ length: 14 }, (_, i) => ({
+          dateKey: `2026-12-${String(i + 1).padStart(2, "0")}`,
+          questionId: `ema_${String(i + 1).padStart(2, "0")}`,
+          axis: "E",
+          score: i % 2 === 0 ? 1 : 5,
+          answeredAt: `2026-12-${String(i + 1).padStart(2, "0")}T12:00:00Z`,
+        }));
+        const dynPersist = computeIdiographicDynamics(persistent);
+        const dynAlt = computeIdiographicDynamics(alternating);
+        assert.ok(
+          dynPersist.dailyCarryoverPhi >= 0.7 && dynAlt.dailyCarryoverPhi <= 0.2,
+          `OU CLS must cleanly separate persistent (${dynPersist.dailyCarryoverPhi}) vs alternating (${dynAlt.dailyCarryoverPhi})`
+        );
+
+        // 5) Exact astronomical solar terms via lunar-typescript (2024 leap year 冬至 = 12/21)
+        const leapGrid = buildSolarTermPixelGrid([], new Date("2024-12-25T04:00:00Z"), 10);
+        assert.equal(
+          leapGrid.find((c) => c.dateKey === "2024-12-21")?.solarTermTag,
+          "冬至",
+          "Astronomical solar term grid must place 2024 冬至 on 2024-12-21"
+        );
+
+        // 6) Deterministic Frozen Forecast batchId & ECE calculation
+        const b1 = createFrozenForecastBatch(analysis, living.posteriorVector, "2026-12", "2026-12-01T00:00:00Z");
+        const b2 = createFrozenForecastBatch(analysis, living.posteriorVector, "2026-12", "2026-12-01T00:00:00Z");
+        assert.equal(b1.batchId, b2.batchId, "Frozen forecast batchId must be deterministic for same frozenAt");
+        b1.items[0].outcome = 1;
+        b1.items[1].outcome = 0;
+        b1.items[2].outcome = 1;
+        const brierCal = computeBrierCalibration([b1]);
+        assert.ok(
+          brierCal.expectedCalibrationError !== null &&
+            brierCal.expectedCalibrationError >= 0 &&
+            brierCal.expectedCalibrationError <= 1,
+          "Brier calibration must report valid ECE in [0, 1]"
+        );
+      }
     }
   });
 

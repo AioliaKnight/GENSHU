@@ -131,26 +131,31 @@ export function computeConformalForecastBand(
   }
 
   // Adaptive Conformal Inference (Gibbs & Candès 2021 / MAPIE ACI)
+  // Evaluate strictly out-of-sample starting at t = 1 (residuals.slice(0, t))
+  // to eliminate t = 0 in-sample leakage that artificially inflated empirical coverage.
   const gamma = 0.05;
   let alphaT = safeAlpha;
   let coveredCount = 0;
+  let evaluatedCount = 0;
 
-  for (let t = 0; t < residuals.length; t++) {
-    const history = t === 0 ? [residuals[0]] : residuals.slice(0, t);
+  for (let t = 1; t < residuals.length; t++) {
+    const history = residuals.slice(0, t);
     const qT = splitConformalQuantile(history, alphaT);
     const errT = residuals[t] > qT ? 1 : 0;
     if (errT === 0) coveredCount += 1;
+    evaluatedCount += 1;
     alphaT = clamp(alphaT + gamma * (safeAlpha - errT), 0.02, 0.35);
   }
 
   const halfWidth = round1(clamp(splitConformalQuantile(residuals, alphaT), 4, 38));
   const lowerBound = round1(clamp(pointEstimate - halfWidth, 0, 100));
   const upperBound = round1(clamp(pointEstimate + halfWidth, 0, 100));
-  const empiricalCoveragePct = Math.round((coveredCount / residuals.length) * 100);
+  const empiricalCoveragePct =
+    evaluatedCount > 0 ? Math.round((coveredCount / evaluatedCount) * 100) : null;
 
   const alphaDrift = Math.abs(alphaT - safeAlpha);
   const exchangeabilityStatus: ExchangeabilityStatus =
-    alphaDrift >= 0.045 || empiricalCoveragePct < targetCoveragePct - 18
+    alphaDrift >= 0.045 || (empiricalCoveragePct !== null && empiricalCoveragePct < targetCoveragePct - 18)
       ? "drifting"
       : "stable";
 

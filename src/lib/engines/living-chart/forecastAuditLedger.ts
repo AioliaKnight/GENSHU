@@ -40,6 +40,8 @@ export interface BrierCalibrationSummary {
   totalScored: number;
   brierScore: number | null; // 0.000 (perfect) .. 1.000; coin-flip baseline = 0.250
   brierSkillScorePct: number | null; // > 0% beats random baseline
+  /** Expected Calibration Error (ECE, 0.000..1.000) across probability bins */
+  expectedCalibrationError: number | null;
   calibrationLabel: string;
   plainExplanation: string;
 }
@@ -117,11 +119,12 @@ export function createFrozenForecastBatch(
     frozenAt,
     items: items.map((i) => ({ id: i.id, ruleCode: i.ruleCode, p: i.predictedProb })),
   });
+  const fingerprint = computeFreezeFingerprint(canonical);
   return {
-    batchId: `batch_${monthKey}_${Date.now()}`,
+    batchId: `batch_${monthKey}_${fingerprint.slice(3)}`,
     monthKey,
     frozenAt,
-    fingerprint: computeFreezeFingerprint(canonical),
+    fingerprint,
     items,
   };
 }
@@ -147,6 +150,7 @@ export function computeBrierCalibration(
       totalScored: 0,
       brierScore: null,
       brierSkillScorePct: null,
+      expectedCalibrationError: null,
       calibrationLabel: "尚未完成盲測回填",
       plainExplanation:
         "先一鍵「凍結本月預言」留下時間戳指紋，月底再回來打分，系統就能算出對你個人的真實科學準確度（Brier Score）。",
@@ -159,6 +163,21 @@ export function computeBrierCalibration(
   const baseline = 0.25;
   const brierSkillScorePct = Math.round(((baseline - brierScore) / baseline) * 100);
 
+  // 5-bin Expected Calibration Error (ECE) separating overconfidence from base-rate noise
+  const bins = Array.from({ length: 5 }, () => ({ sumP: 0, sumY: 0, n: 0 }));
+  for (const s of scored) {
+    const idx = Math.min(4, Math.max(0, Math.floor(s.p * 5)));
+    bins[idx].sumP += s.p;
+    bins[idx].sumY += s.y;
+    bins[idx].n += 1;
+  }
+  const eceRaw =
+    bins.reduce(
+      (acc, b) => (b.n > 0 ? acc + (b.n / scored.length) * Math.abs(b.sumP / b.n - b.sumY / b.n) : acc),
+      0
+    );
+  const expectedCalibrationError = Number(eceRaw.toFixed(3));
+
   let calibrationLabel = "持續累積樣本中";
   if (brierScore <= 0.14) {
     calibrationLabel = "高度校準（顯著優於隨機基準）";
@@ -170,13 +189,14 @@ export function computeBrierCalibration(
 
   const plainExplanation =
     brierSkillScorePct >= 0
-      ? `已累計 ${scored.length} 筆凍結預言盲測，Brier 誤差為 ${brierScore}（越低越準），相較 50/50 隨機基準提升 +${brierSkillScorePct}% 預測增益。`
-      : `已累計 ${scored.length} 筆盲測，目前 Brier 誤差為 ${brierScore}（基準線 0.250），代表近期環境雜訊較高，建議搭配每日打卡讓模型重校權重。`;
+      ? `已累計 ${scored.length} 筆凍結預言盲測，Brier 誤差為 ${brierScore}（校準偏差 ECE ${expectedCalibrationError}），相較 50/50 隨機基準提升 +${brierSkillScorePct}% 預測增益。`
+      : `已累計 ${scored.length} 筆盲測，目前 Brier 誤差為 ${brierScore}（基準線 0.250，ECE ${expectedCalibrationError}），代表近期環境雜訊較高，建議搭配每日打卡讓模型重校權重。`;
 
   return {
     totalScored: scored.length,
     brierScore,
     brierSkillScorePct,
+    expectedCalibrationError,
     calibrationLabel,
     plainExplanation,
   };

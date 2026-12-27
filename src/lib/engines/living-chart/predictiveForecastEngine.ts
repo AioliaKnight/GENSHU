@@ -240,17 +240,25 @@ function hedgeFromEntries(
   entries: Array<StoredVerificationMap[string]>,
   learningRate: number
 ): { tracks: TrackWeightItem[]; brierScore: number | null; trimmedBrier: number | null } {
+  // Prequential Online Hedge: sort chronologically so each step predicts with
+  // weights learned strictly from past observations (zero look-ahead bias).
+  const ordered = [...entries].sort((a, b) =>
+    (a.recordedAt || "").localeCompare(b.recordedAt || "")
+  );
   const lossSum = Object.fromEntries(TRACK_META.map((t) => [t.id, 0])) as Record<ForecastTrackId, number>;
   const ensembleLosses: number[] = [];
-  for (const item of entries) {
+  for (const item of ordered) {
     const y = item.outcome === "hit" ? 1 : item.outcome === "partial" ? 0.55 : 0;
-    let avgP = 0;
-    for (const { id } of TRACK_META) {
+    const rawPre = TRACK_META.map((t) => Math.exp(-learningRate * lossSum[t.id]));
+    const totalPre = rawPre.reduce((a, b) => a + b, 0) || 1;
+    let weightedP = 0;
+    for (let i = 0; i < TRACK_META.length; i++) {
+      const { id } = TRACK_META[i];
       const p = clamp(item.trackProbs[id] ?? 0.5, 0.05, 0.95);
+      weightedP += (rawPre[i] / totalPre) * p;
       lossSum[id] += (p - y) ** 2;
-      avgP += p / TRACK_META.length;
     }
-    ensembleLosses.push((avgP - y) ** 2);
+    ensembleLosses.push((weightedP - y) ** 2);
   }
   const raw = TRACK_META.map((t) => Math.exp(-learningRate * lossSum[t.id]));
   const total = raw.reduce((a, b) => a + b, 0) || 1;
@@ -262,8 +270,8 @@ function hedgeFromEntries(
       label,
       weightPct,
       accuracyPct:
-        entries.length > 0
-          ? Math.round(clamp((1 - lossSum[id] / entries.length) * 100, 0, 100))
+        ordered.length > 0
+          ? Math.round(clamp((1 - lossSum[id] / ordered.length) * 100, 0, 100))
           : null,
       deltaPct: weightPct - uniform,
     };
@@ -273,7 +281,7 @@ function hedgeFromEntries(
     tracks[0].weightPct += 100 - sumPct;
     tracks[0].deltaPct = tracks[0].weightPct - uniform;
   }
-  if (entries.length === 0) return { tracks, brierScore: null, trimmedBrier: null };
+  if (ordered.length === 0) return { tracks, brierScore: null, trimmedBrier: null };
   const brier = ensembleLosses.reduce((a, b) => a + b, 0) / ensembleLosses.length;
   let trimmed = brier;
   if (ensembleLosses.length >= 5) {
@@ -359,6 +367,15 @@ const ASPECTS: Array<[number, number]> = [
   [90, -1],
   [180, -1],
 ];
+const STEM_ELEMENT: Record<string, string> = {
+  甲: "木", 乙: "木", 丙: "火", 丁: "火", 戊: "土",
+  己: "土", 庚: "金", 辛: "金", 壬: "水", 癸: "水",
+};
+const BRANCH_ELEMENT: Record<string, string> = {
+  寅: "木", 卯: "木", 巳: "火", 午: "火", 辰: "土", 戌: "土",
+  丑: "土", 未: "土", 申: "金", 酉: "金", 亥: "水", 子: "水",
+};
+const TENSE_CONJUNCTION_PLANETS = new Set(["Mars", "Saturn"]);
 
 /**
  * 紫微流日（自寫，口徑公開）：流月命宮起初一、逐日順行一宮；
@@ -416,7 +433,7 @@ function buildRawScoreFn(params: {
     const d = dt.getUTCDate();
     const noonTaipei = new Date(Date.UTC(y, m - 1, d, 4, 0, 0));
 
-    // 1. 八字流日真沖合（刪正弦底線）
+    // 1. 八字流日真沖合 + 喜用／忌神天干地支五行共振（提高跨盤個人化鑑別力）
     const gz = computeSexagenaryDayPillar(y, m, d);
     const col = computeTransitNatalCollisions({
       natalPillars,
@@ -424,18 +441,37 @@ function buildRawScoreFn(params: {
       transitGanZhi: gz,
       transitLabel: "流日",
     });
-    const bazi = clamp(50 + 10 * col.harmonyCount - 12 * col.severityLevel - 4 * col.tensionCount, 5, 95);
+    const xiYongSet = new Set<string>(analysis.bazi.dayMaster.xiYong ?? []);
+    const jiShenSet = new Set<string>(analysis.bazi.dayMaster.jiShen ?? []);
+    const stemEl = STEM_ELEMENT[gz.slice(0, 1)] || "";
+    const branchEl = BRANCH_ELEMENT[gz.slice(1, 2)] || "";
+    const xiYongBias =
+      (xiYongSet.has(stemEl) ? 2.4 : jiShenSet.has(stemEl) ? -2.4 : 0) +
+      (xiYongSet.has(branchEl) ? 3.6 : jiShenSet.has(branchEl) ? -3.6 : 0);
+    const bazi = clamp(
+      50 + 10 * col.harmonyCount - 12 * col.severityLevel - 4 * col.tensionCount + xiYongBias,
+      5,
+      95
+    );
 
-    // 2. 星盤真黃經相位
+    // 2. 星盤真黃經相位（區分凶星合相張力與月亮 5° 緊容許度）
     let astroSum = 0;
     for (const body of ["Sun", "Moon", "Mercury", "Venus", "Mars"]) {
       const lon = getGeocentricLongitude(body, noonTaipei);
+      const maxOrb = body === "Moon" ? 5 : 6;
+      const bodyWeight = body === "Sun" || body === "Mars" ? 1.15 : body === "Moon" ? 0.85 : 1.0;
       for (const np of natalPlanets) {
         let diff = Math.abs((((lon - np.longitude) % 360) + 360) % 360);
         if (diff > 180) diff = 360 - diff;
-        for (const [ang, sign] of ASPECTS) {
+        for (const [ang, baseSign] of ASPECTS) {
           const orb = Math.abs(diff - ang);
-          if (orb <= 6) astroSum += sign * (1 - orb / 6);
+          if (orb <= maxOrb) {
+            const sign =
+              ang === 0 && (TENSE_CONJUNCTION_PLANETS.has(body) || TENSE_CONJUNCTION_PLANETS.has(np.key))
+                ? -0.5
+                : baseSign;
+            astroSum += bodyWeight * sign * (1 - orb / maxOrb);
+          }
         }
       }
     }
@@ -482,12 +518,13 @@ function buildRawScoreFn(params: {
     const ziwei = clamp(0.55 * monthScore + 0.45 * dailyScore, 5, 95);
 
     // 5. 個人節奏：無打卡平線 50 明標未校準；有擬合才畫曲線
+    // Halberg Cosinor 標準式 E(t) = M + A cos(ωt - φ)，波峰位於 ωt = φ（修正原 +φ 相位反轉）
     let rhythm = 50;
     if (cosinor.status === "fitted" && cosinor.amplitude > 0) {
       const dayOffset = Math.round((utcMs - params.baseUtcMs) / 86400000);
       const period = Math.max(4, cosinor.periodDays || 7);
       rhythm = clamp(
-        cosinor.mesor + cosinor.amplitude * Math.cos(((2 * Math.PI) / period) * dayOffset + cosinor.acrophaseRad),
+        cosinor.mesor + cosinor.amplitude * Math.cos(((2 * Math.PI) / period) * dayOffset - cosinor.acrophaseRad),
         5,
         95
       );
@@ -544,9 +581,23 @@ export function compute30DayHazardTimeline(params: {
     TrackCalibration
   >;
 
+  const hasFittedRhythm = cosinor.status === "fitted" && cosinor.amplitude > 0;
+  const activeTrackIds: ForecastTrackId[] = hasFittedRhythm
+    ? TRACK_META.map((t) => t.id)
+    : TRACK_META.filter((t) => t.id !== "rhythm").map((t) => t.id);
+
   const weightOf = (category: ForecastCategoryId) => {
     const map = {} as Record<ForecastTrackId, number>;
-    for (const t of hedge.byCategory[category].tracks) map[t.id] = t.weightPct / 100;
+    let activeSum = 0;
+    for (const t of hedge.byCategory[category].tracks) {
+      const w = !hasFittedRhythm && t.id === "rhythm" ? 0 : t.weightPct;
+      map[t.id] = w;
+      activeSum += w;
+    }
+    const denom = activeSum > 0 ? activeSum : activeTrackIds.length;
+    for (const { id } of TRACK_META) {
+      map[id] = activeSum > 0 ? map[id] / denom : activeTrackIds.includes(id) ? 1 / denom : 0;
+    }
     return map;
   };
   const wBreak = weightOf("breakthrough");
@@ -576,15 +627,28 @@ export function compute30DayHazardTimeline(params: {
       TRACK_META.reduce((acc, { id }) => acc + vals[id] * w[id], 0);
     const breakthroughPct = Math.round(clamp(weighted(trackScores, wBreak), 5, 95));
     const frictionPct = Math.round(clamp(weighted(inverse, wFriction), 5, 95));
-    // 回血以自己的節奏為主，其餘看法為輔
+    // 回血：有打卡擬合時以個人節奏為主（50%），未打卡時避免恆 50 平線稀釋四條真實軌
     const rechargePct = Math.round(
-      clamp(0.5 * inverse.rhythm + 0.5 * weighted(inverse, wRecharge), 5, 95)
+      clamp(
+        hasFittedRhythm
+          ? 0.5 * inverse.rhythm + 0.5 * weighted(inverse, wRecharge)
+          : weighted(inverse, wRecharge),
+        5,
+        95
+      )
     );
     // 心情天氣：摩擦越低、個人節奏越穩，心情越晴；非診斷、非諮商
     const moodPct = Math.round(
-      clamp(0.5 * (100 - frictionPct) + 0.5 * weighted(trackScores, wMood) * 0.5 + 0.25 * trackScores.rhythm, 5, 95)
+      clamp(
+        hasFittedRhythm
+          ? 0.5 * (100 - frictionPct) + 0.25 * weighted(trackScores, wMood) + 0.25 * trackScores.rhythm
+          : 0.55 * (100 - frictionPct) + 0.45 * weighted(trackScores, wMood),
+        5,
+        95
+      )
     );
-    const vals = TRACK_META.map(({ id }) => trackScores[id]);
+    // 共振一致性只計活躍真軌，避免未打卡平線 50 人工拉低離散度
+    const vals = activeTrackIds.map((id) => trackScores[id]);
     const mean = vals.reduce((a, b) => a + b, 0) / vals.length;
     const sd = Math.sqrt(vals.reduce((a, b) => a + (b - mean) ** 2, 0) / vals.length);
     const resonanceIndex = Math.round(clamp(100 - 2.5 * sd, 0, 100));
@@ -650,9 +714,16 @@ export function buildPredictiveForecastBundle(params: {
   verifications: StoredVerificationMap;
   baseDate?: Date;
 }): PredictiveForecastBundle {
-  // 同日同輸入快取：一屏原型與預測舞台共用，避免 365 天校準重算兩次
-  const dayKey = (params.baseDate ?? new Date()).toDateString();
-  const key = `${dayKey}|${JSON.stringify(params.verifications)}|${JSON.stringify(params.living.posteriorVector)}|${params.cosinor.status}`;
+  // 同日同輸入快取（以台北曆日與完整 Cosinor 參數為鍵，避免打卡更新後命中舊快取）
+  const base = params.baseDate ?? new Date();
+  const taipeiNow = new Date(base.getTime() + 8 * 3600000);
+  const dayKey = formatDateKey(
+    taipeiNow.getUTCFullYear(),
+    taipeiNow.getUTCMonth() + 1,
+    taipeiNow.getUTCDate()
+  );
+  const cosKey = `${params.cosinor.status}:${params.cosinor.mesor}:${params.cosinor.amplitude}:${params.cosinor.acrophaseRad}:${params.cosinor.periodDays}`;
+  const key = `${dayKey}|${JSON.stringify(params.verifications)}|${JSON.stringify(params.living.posteriorVector)}|${cosKey}`;
   const hit = bundleCache.get(params.analysis);
   if (hit && hit.key === key) return hit.bundle;
   const bundle = buildPredictiveForecastBundleUncached(params);
