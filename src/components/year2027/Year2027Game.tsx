@@ -519,7 +519,7 @@ export function Year2027Game({ result, casting, error, onQuery, onReset, onDownl
     color: PAPER,
   });
   const panelStyle: React.CSSProperties = {
-    background: "linear-gradient(180deg, rgba(17,16,14,0.72), rgba(17,16,14,0.92))",
+    background: "linear-gradient(180deg, rgba(17,16,14,0.94), rgb(17,16,14))",
     borderTop: "1px solid rgba(223,199,154,0.35)",
     color: PAPER,
     backdropFilter: "blur(10px)",
@@ -528,10 +528,11 @@ export function Year2027Game({ result, casting, error, onQuery, onReset, onDownl
   return (
     <div
       ref={rootRef}
-      className="relative h-[min(86dvh,780px)] min-h-[620px] scroll-mt-16 overflow-hidden border"
+      className="relative scroll-mt-20 overflow-hidden border"
       style={{ borderColor: "rgba(166,126,62,0.5)", background: "rgb(17,16,14)", color: PAPER }}
       aria-label="2027 廟口看星互動遊戲"
     >
+      <div className="relative h-[300px] shrink-0 overflow-hidden min-[480px]:h-[340px] sm:h-[380px]">
       <TempleScene
         stage={stage}
         months={result?.months ?? null}
@@ -540,7 +541,7 @@ export function Year2027Game({ result, casting, error, onQuery, onReset, onDownl
         zodiacPick={zodiacPick}
       />
       <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{
-        background: "linear-gradient(180deg, rgba(17,16,14,0.42), transparent 26%, transparent 52%, rgba(17,16,14,0.55))",
+        background: "linear-gradient(180deg, rgba(17,16,14,0.42), transparent 30%, transparent 58%, rgba(17,16,14,0.5))",
       }} />
 
       {/* HUD */}
@@ -558,7 +559,7 @@ export function Year2027Game({ result, casting, error, onQuery, onReset, onDownl
               <span key={s} className="h-1.5 w-4 rounded-full" style={{ background: i <= stage ? CINNABAR : "rgba(247,242,232,0.28)" }} />
             ))}
           </p>
-          <p className="mt-1 text-[12.5px]" style={{ color: "rgba(247,242,232,0.75)" }}>{STAGE_NAMES[stage]}・拖畫面可轉頭</p>
+          <p className="mt-1 text-[12.5px]" style={{ color: "rgba(247,242,232,0.75)" }}>{STAGE_NAMES[stage]}</p>
         </div>
       </div>
 
@@ -587,9 +588,11 @@ export function Year2027Game({ result, casting, error, onQuery, onReset, onDownl
         </div>
       ) : null}
 
+      </div>
+
       {/* 第一關：廟門外，先玩再填 */}
       {stage === 0 ? (
-        <section className="absolute inset-x-0 bottom-0 max-h-[66%] overflow-y-auto px-4 pb-5 pt-4 sm:px-6" style={panelStyle} aria-label="選角">
+        <section className="relative px-4 pb-6 pt-5 sm:px-6" style={panelStyle} aria-label="選角">
           <h2 className="font-serif-editorial text-[30px] font-medium leading-tight">安太歲，也看水逆</h2>
           <p className="mt-1.5 text-[15px] leading-relaxed" style={{ color: "rgba(247,242,232,0.86)" }}>
             羊、牛、狗、鼠先別滑走——其他人也別急，你的 2027 也有戲。90 秒玩完，免費不用註冊。
@@ -640,26 +643,26 @@ export function Year2027Game({ result, casting, error, onQuery, onReset, onDownl
             </div>
           ) : null}
           <p className="mt-4 text-[13px] font-medium tracking-[0.24em]" style={{ color: GOLD }}>肆・名字刻上燈籠，生日定節奏</p>
-          <div className="mt-2 grid grid-cols-2 gap-2">
-            <label className="block">
+          <div className="mt-2 grid grid-cols-1 gap-3 min-[520px]:grid-cols-2">
+            <label className="block min-w-0">
               <span className="text-[13px]" style={{ color: "rgba(247,242,232,0.75)" }}>名字或暱稱</span>
               <input value={name} onChange={(e) => setName(e.target.value)} maxLength={24} autoComplete="off"
-                placeholder="例如：小安" className="mt-1 min-h-[48px] w-full border bg-transparent px-3 text-base outline-none"
+                placeholder="例如：小安" className="mt-1 box-border min-h-[48px] w-full min-w-0 max-w-full border bg-transparent px-3 text-base outline-none"
                 style={{ borderColor: "rgba(223,199,154,0.45)", color: PAPER }} />
             </label>
-            <label className="block">
+            <label className="block min-w-0">
               <span className="text-[13px]" style={{ color: "rgba(247,242,232,0.75)" }}>出生日期</span>
               <input type="date" value={date} onChange={(e) => setDate(e.target.value)}
-                className="mt-1 min-h-[48px] w-full border bg-transparent px-3 text-base outline-none [color-scheme:dark]"
+                className="mt-1 box-border min-h-[48px] w-full min-w-0 max-w-full appearance-none border bg-transparent px-3 text-base outline-none [color-scheme:dark]"
                 style={{ borderColor: "rgba(223,199,154,0.45)", color: PAPER }} />
             </label>
-            <label className="block">
+            <label className="block min-w-0">
               <span className="text-[13px]" style={{ color: "rgba(247,242,232,0.75)" }}>出生時間（可不填）</span>
               <input type="time" value={time} onChange={(e) => setTime(e.target.value)}
-                className="mt-1 min-h-[48px] w-full border bg-transparent px-3 text-base outline-none [color-scheme:dark]"
+                className="mt-1 box-border min-h-[48px] w-full min-w-0 max-w-full appearance-none border bg-transparent px-3 text-base outline-none [color-scheme:dark]"
                 style={{ borderColor: "rgba(223,199,154,0.45)", color: PAPER }} />
             </label>
-            <div>
+            <div className="min-w-0">
               <span className="text-[13px]" style={{ color: "rgba(247,242,232,0.75)" }}>排盤用性別</span>
               <div className="mt-1 grid grid-cols-2 gap-1.5" role="group" aria-label="排盤用性別">
                 {([["female", "女"], ["male", "男"]] as const).map(([g, label]) => (
@@ -685,7 +688,7 @@ export function Year2027Game({ result, casting, error, onQuery, onReset, onDownl
 
       {/* 第二關：抬頭 */}
       {result && stage === 1 ? (
-        <section className="absolute inset-x-0 bottom-0 px-4 pb-5 pt-4 sm:px-6" style={panelStyle} aria-label="抬頭看星">
+        <section className="relative px-4 pb-6 pt-5 sm:px-6" style={panelStyle} aria-label="抬頭看星">
           <p className="text-[13px]" style={{ color: "rgba(247,242,232,0.75)" }}>
             {hideName ? `屬${result.zodiac}` : `${result.name}・屬${result.zodiac}`}，你的 2027 是
           </p>
@@ -704,10 +707,10 @@ export function Year2027Game({ result, casting, error, onQuery, onReset, onDownl
 
       {/* 第三關：點三盞燈 */}
       {result && stage === 2 ? (
-        <section className="absolute inset-x-0 bottom-0 max-h-[78%] overflow-y-auto px-4 pb-5 pt-4 sm:px-6" style={panelStyle} aria-label="點三盞燈">
+        <section className="relative px-4 pb-6 pt-5 sm:px-6" style={panelStyle} aria-label="點三盞燈">
           <h2 className="font-serif-editorial text-[26px] font-medium">今年，先接哪一件？</h2>
           <p className="mt-1 text-[14px]" style={{ color: CELADON }}>{MASCOT_LINES[2]}</p>
-          <div className="mt-4 grid grid-cols-3 gap-2">
+          <div className="mt-4 grid grid-cols-3 gap-1.5 min-[520px]:gap-2">
             {mainTopics.map((t, i) => {
               const isMain = t.key === worryDef.topicKey;
               const lit = litTopics.includes(t.key);
@@ -717,7 +720,7 @@ export function Year2027Game({ result, casting, error, onQuery, onReset, onDownl
                     setOpenTopic(openTopic === t.key ? null : t.key);
                     if (!lit) setLitTopics([...litTopics, t.key]);
                   }}
-                  className="touch-manipulation border px-2.5 pb-3 pt-2 text-left transition-transform active:scale-[0.97]"
+                  className="min-w-0 touch-manipulation border px-2 pb-3 pt-2 text-left transition-transform active:scale-[0.97] min-[520px]:px-2.5"
                   style={{
                     borderColor: isMain ? CINNABAR : "rgba(223,199,154,0.4)",
                     background: lit ? "rgba(220,96,70,0.16)" : "rgba(17,16,14,0.5)",
@@ -735,7 +738,7 @@ export function Year2027Game({ result, casting, error, onQuery, onReset, onDownl
                   <span className="mt-2 block text-[13px]" style={{ color: isMain ? CINNABAR : GOLD }}>
                     {isMain ? "你的主線" : `支線・${t.title}`}
                   </span>
-                  <span className="font-serif-editorial mt-0.5 block text-[16.5px] font-medium leading-snug">
+                  <span className="font-serif-editorial mt-0.5 block text-[15.5px] font-medium leading-snug">
                     {isMain ? worryDef.quest : t.title}
                   </span>
                   <span className="mt-1.5 block text-[13.5px] leading-relaxed" style={{ color: "rgba(247,242,232,0.86)" }}>{t.conclusion}</span>
@@ -776,7 +779,7 @@ export function Year2027Game({ result, casting, error, onQuery, onReset, onDownl
 
       {/* 第四關：走地磚 */}
       {result && stage === 3 ? (
-        <section className="absolute inset-x-0 bottom-0 max-h-[72%] overflow-y-auto px-4 pb-5 pt-4 sm:px-6" style={panelStyle} aria-label="走地磚">
+        <section className="relative px-4 pb-6 pt-5 sm:px-6" style={panelStyle} aria-label="走地磚">
           <h2 className="font-serif-editorial text-[26px] font-medium">一關一關，走完 2027</h2>
           <p className="mt-1 text-[14px]" style={{ color: CELADON }}>{MASCOT_LINES[3]}</p>
           <div className="mt-3 grid grid-cols-4 gap-1.5" role="group" aria-label="十二個月地磚">
@@ -834,19 +837,19 @@ export function Year2027Game({ result, casting, error, onQuery, onReset, onDownl
 
       {/* 第五關：帶走卡 */}
       {result && stage === 4 ? (
-        <section className="absolute inset-x-0 bottom-0 max-h-[80%] overflow-y-auto px-4 pb-5 pt-4 sm:px-6" style={panelStyle} aria-label="帶走卡">
+        <section className="relative px-4 pb-6 pt-5 sm:px-6" style={panelStyle} aria-label="帶走卡">
           <h2 className="font-serif-editorial text-[26px] font-medium">2027 地圖，拿到手了</h2>
           <p className="mt-1 text-[14px]" style={{ color: CELADON }}>{MASCOT_LINES[4]}</p>
           <div className="relative mt-4 border px-4 py-4" style={{ borderColor: "rgba(223,199,154,0.65)", background: "rgba(247,242,232,0.06)" }}>
             <p className="text-[13px] tracking-[0.3em]" style={{ color: GOLD }}>GENSHU・2027 通關卡</p>
             <p className="font-serif-editorial mt-2 text-[30px] font-medium leading-tight">{identity}</p>
-            <p className="mt-1.5 text-[15px]">
+            <p className="mt-1.5 pr-14 text-[15px]">
               {hideName ? `屬${result.zodiac}` : `${result.name}・屬${result.zodiac}`}・主線《{worryDef.quest}》
             </p>
-            <p className="mt-2 text-[14.5px] leading-relaxed" style={{ color: "rgba(247,242,232,0.88)" }}>
+            <p className="mt-2 pr-14 text-[14.5px] leading-relaxed" style={{ color: "rgba(247,242,232,0.88)" }}>
               推進月：{pushList || "日常居多"}／先慢一點：{slowList || "無明顯慢行月"}
             </p>
-            <p className="mt-1 text-[13.5px]" style={{ color: "rgba(247,242,232,0.7)" }}>
+            <p className="mt-1 pr-14 text-[13.5px]" style={{ color: "rgba(247,242,232,0.7)" }}>
               姓名印記：{result.nameRenGe}・人類圖{result.hdType}，行動說法在依據裡。
               {visitedMonths.length ? `你剛剛最在意 ${visitedMonths.map((i) => `${i + 1}月`).join("、")}，記得先守住慢行月。` : ""}
             </p>
@@ -871,7 +874,7 @@ export function Year2027Game({ result, casting, error, onQuery, onReset, onDownl
             style={{ borderColor: "rgba(223,199,154,0.35)", background: "rgba(17,16,14,0.55)" }}>
             {shareText()}
           </p>
-          <div className="mt-3 grid grid-cols-3 gap-1.5">
+          <div className="mt-3 grid grid-cols-3 gap-1.5 [&>button]:min-w-0 [&>button]:px-1 [&>button]:leading-tight">
             <button type="button" onClick={copyShare} className="min-h-[50px] touch-manipulation text-[15px] font-medium transition-transform active:scale-[0.97]"
               style={{ background: CINNABAR, color: PAPER }}>
               {copied ? "複製好了" : "複製貼文"}
