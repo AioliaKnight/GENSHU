@@ -318,15 +318,6 @@ export const CORE_PUBLIC_ROUTES = [
     priority: 0.9,
     changeFrequency: "weekly" as const,
   },
-  {
-    path: "/2027",
-    name: "2027 流年運勢免費查詢",
-    title: "2027 流年運勢免費查詢｜犯太歲、天赦日、戀愛金錢事業",
-    description:
-      "安太歲，也看水逆：免費查詢 2027 丁未年東西方流年分析。東方八字、紫微、太歲與天赦日六個重來日，西方星座行運、水逆期間與人類圖，戀愛金錢事業六件大事雙曆對照，可下載行事曆。不用註冊、不嚇你。",
-    priority: 0.95,
-    changeFrequency: "weekly" as const,
-  },
 ] as const;
 
 export function buildPricingMetadata(): Metadata {
@@ -372,24 +363,6 @@ export function buildHomeDirectionMetadata(): Metadata {
   };
 }
 
-export function buildYear2027Metadata(): Metadata {
-  const route = CORE_PUBLIC_ROUTES[3];
-  return {
-    title: route.title,
-    description: route.description,
-    keywords: ["2027運勢", "2027流年", "犯太歲2027", "天赦日2027", "水逆2027", "流年運勢免費查詢", "八字流年", "紫微流年", "生肖運勢2027"],
-    alternates: { canonical: route.path, languages: langAlternates(route.path) },
-    openGraph: {
-      type: "website",
-      locale: "zh_TW",
-      url: `${SITE_URL}${route.path}`,
-      siteName: SITE_BRAND,
-      title: `${route.name}｜${SITE_BRAND}`,
-      description: route.description,
-    },
-    twitter: { card: "summary_large_image", title: `${route.name}｜${SITE_BRAND}`, description: route.description },
-  };
-}
 
 export const RESEARCH_PUBLISHED = new Date("2026-12-23T00:00:00.000Z");
 

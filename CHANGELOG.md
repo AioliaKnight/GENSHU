@@ -2,6 +2,10 @@
 
 > Active recent releases (`v12.230`–latest). Older historical releases are preserved in [`docs/archive/CHANGELOG_ARCHIVE.md`](./docs/archive/CHANGELOG_ARCHIVE.md).
 
+## [12.406.0] - 2026-12-28
+### Removed
+- **刪除 `/2027` 頁面與組件**：Lee 指示刪除。移除 `src/app/2027/` 與 `src/components/year2027/` 全組件、`seoRoutes` 的 /2027 路由註冊與 metadata builder、masthead currentPath 型別；sitemap 不再收錄該路由（247→246）。引擎與典籍零改動。
+
 ## [12.405.0] - 2026-12-28
 ### Fixed
 - **`/2027` 遊戲真機 UI 修復**：Lee 真機截圖指出表單溢出、生肖被切、面板遮擋。根因是固定高度容器＋絕對定位面板內捲（生肖與底部文字被切、使用者不知道要捲）與 iOS 日期／時間原生輸入最小寬度撐爆兩欄格線（日期溢出、性別與時間重疊）。改為 3D 場景與面板上下排版、頁面自然捲動，五關面板不再內捲不再遮擋；表單手機直排全寬、輸入加 min-w-0／max-w-full／appearance-none；燈卡與分享按鈕防溢出、通關卡印章不壓字、HUD 提示縮短。390／360 寬實測五關無橫向溢出、完整玩一遍。引擎零改動。
