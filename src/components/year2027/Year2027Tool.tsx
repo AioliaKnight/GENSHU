@@ -7,6 +7,7 @@ import type { TaiSuiRelation } from "./Year2027Stage";
 import { buildTopics, Year2027Topics, type TopicCard } from "./Year2027Topics";
 import { MascotBubble, MascotTrioChat, YEAR_MASCOTS, type YearMascotId } from "./Year2027Mascots";
 import { Reveal } from "./Year2027Motion";
+import { CASTING_LINES, INVITE_COPY, MONTH_RHYTHM, MONTH_THEME_JOIN, PLAIN_TITLES, pickCopy, shareCopy } from "./Year2027Copy";
 
 const Year2027TaiSuiRing = dynamic(
   () => import("./Year2027Stage").then((mod) => mod.Year2027TaiSuiRing),
@@ -110,7 +111,6 @@ const ASPECTS: { angle: number; name: string }[] = [
   { angle: 120, name: "拱相" },
   { angle: 180, name: "沖相" },
 ];
-const CASTING_LINES = ["八字・排十二流月的節奏", "紫微・看每月主題在哪", "人類圖・行運接通哪些開關", "姓名學・把你的名字寫在年曆封面"];
 const ELEMENTS = ["木", "火", "土", "金", "水"] as const;
 const ELEMENT_COLOR: Record<string, string> = {
   木: "var(--accent-brand)",
@@ -150,18 +150,18 @@ const TAI_SUI_PLAIN: Record<string, { title: string; body: string }> = {
 
 /** 白話層：結論先行、生活情境，術語收摺疊。判讀全來自真引擎欄位，不另造結論。 */
 const PALACE_PLAIN: Record<string, { theme: string; life: string }> = {
-  命宮: { theme: "自己", life: "今年的題目回到你自己身上：想清楚要成為什麼樣的人，比急著證明給誰看更重要。適合調整形象、習慣與人生方向。" },
-  兄弟宮: { theme: "手足與同儕", life: "今年容易在朋友、同事、合夥人之間有事發生。誰值得深交、誰只適合點頭之交，今年會看得很清楚。" },
-  夫妻宮: { theme: "伴侶與一對一關係", life: "今年的重點在親密關係與重要合作：談清楚期待、把話說在前面，關係反而能往前走一步。" },
-  子女宮: { theme: "孩子、作品與玩樂", life: "今年適合把心力放在孩子、創作或一件讓你開心的事上。產出與玩樂不是浪費，是今年的充電方式。" },
-  財帛宮: { theme: "收入與花錢方式", life: "今年錢的進出會比較有感。重點不在賺快錢，在把收入來源與花錢習慣排整齊，帳目清楚心就安。" },
-  疾厄宮: { theme: "身體與作息", life: "今年身體會用小訊號提醒你：睡眠、飲食、舊毛病都值得排進日曆照顧。先把作息顧好，其他事才推得動。" },
-  遷移宮: { theme: "外出、搬遷與新環境", life: "今年適合走出去：旅行、搬家、換城市、接觸新圈子。離開熟悉的地方，反而看見新的機會。" },
-  僕役宮: { theme: "團隊與人脈", life: "今年靠人成事：團隊、下屬、社群裡的人會是關鍵。先對人好、把分工講清楚，助力自己會來。" },
-  官祿宮: { theme: "工作與事業", life: "今年工作是主舞台：職位、專案、名聲都容易有進展。把代表作做出來，比到處應酬更有效。" },
-  田宅宮: { theme: "家與不動產", life: "今年的安頓感來自家：整理住處、處理房子或家人事務。家裡穩了，外面的事就穩一半。" },
-  福德宮: { theme: "心情與享受", life: "今年適合把日子過舒服一點：興趣、休息、精神生活都是正事。心情穩，判斷就穩。" },
-  父母宮: { theme: "長輩、文書與靠山", life: "今年與長輩、主管、文件合約有關的事會浮上來。禮數做足、文件看仔細，貴人常藏在長輩那一輩。" },
+  命宮: { theme: "自己", life: "題目回到你自己身上：想清楚要成為什麼樣的人，比急著證明給誰看重要。形象、習慣、方向，都值得重新排一次。" },
+  兄弟宮: { theme: "手足與同儕", life: "朋友、同事、合夥人之間容易有事發生。誰值得深交、誰點頭之交就好，這一年會看得很清楚。" },
+  夫妻宮: { theme: "伴侶與一對一關係", life: "重點在親密關係與重要合作。期待先談清楚、話說在前面，關係反而能往前走一步。" },
+  子女宮: { theme: "孩子、作品與玩樂", life: "把心力留給孩子、創作，或一件讓你開心的事。產出與玩樂不是浪費，是充電。" },
+  財帛宮: { theme: "收入與花錢方式", life: "錢的進出會比較有感。與其追快錢，不如把收入來源與花錢習慣排整齊——帳目清楚，心就安。" },
+  疾厄宮: { theme: "身體與作息", life: "身體會用小訊號提醒你：睡眠、飲食、舊毛病，都排進日曆照顧。作息顧好，其他事才推得動。" },
+  遷移宮: { theme: "外出、搬遷與新環境", life: "適合走出去：旅行、搬家、換城市、認識新圈子。離開熟悉的地方，反而看見新機會。" },
+  僕役宮: { theme: "團隊與人脈", life: "靠人成事的一年：團隊與社群裡的人是關鍵。先對人好、分工講清楚，助力自己會來。" },
+  官祿宮: { theme: "工作與事業", life: "工作是主舞台：職位、專案、名聲都容易有進展。交一件代表作，比到處應酬有效。" },
+  田宅宮: { theme: "家與不動產", life: "安頓感來自家：整理住處、處理房子或家人事務。家裡穩了，外面的事就穩一半。" },
+  福德宮: { theme: "心情與享受", life: "把日子過舒服一點：興趣、休息、精神生活都是正事。心情穩，判斷就穩。" },
+  父母宮: { theme: "長輩、文書與靠山", life: "長輩、主管、文件合約的事會浮上來。禮數做足、文件看仔細，貴人常藏在長輩那一輩。" },
 };
 const DECISION_PLAIN: Record<string, { push: string; wait: string }> = {
   換工作: { push: "推進月適合投履歷、談條件、正式到職，面試官比較容易看見你的好。", wait: "慢行月先把作品與人脈備好，不要在情緒最低點裸辭。" },
@@ -194,22 +194,20 @@ const HOUSE_PLAIN: Record<number, string> = {
   9: "遠行、進修與信念", 10: "事業與名聲", 11: "朋友、社群與願望", 12: "休息、幕後與內在整理",
 };
 const ELEMENT_PLAIN: Record<string, string> = {
-  木: "你的日主屬木，像樹。2027 丁火未土，火會洩木、土會耗木：今年適合把力氣花在少數重要的事，別四處開枝散葉。",
-  火: "你的日主屬火，與丁未年同氣。今年火勢旺、表現欲強，適合被看見；留意燥熱與衝動，先睡飽再拍板。",
-  土: "你的日主屬土，未土是你的同伴、丁火來生你。今年根基感強，適合置產、定居、把長期計畫落實。",
-  金: "你的日主屬金，土來生金、火來鍛金。今年像被打磨：壓力裡出形狀，專業與名聲容易被鍛出來。",
-  水: "你的日主屬水，火土之年節奏受制。今年適合低調蓄力、學習與布局，大動作等推進月再出手。",
+  木: "日主屬木，像樹。丁火洩木、未土耗木，這一年把力氣收在少數重要的事上，別四處開枝散葉。",
+  火: "日主屬火，與丁未年同氣。火勢旺、表現欲強，適合被看見；留意燥熱與衝動，先睡飽再拍板。",
+  土: "日主屬土，未土是同伴、丁火來生你。根基感強的一年，置產、定居、長期計畫都適合落實。",
+  金: "日主屬金，土生金、火鍛金。像被打磨的一年：壓力裡出形狀，專業與名聲容易被鍛出來。",
+  水: "日主屬水，火土之年節奏受制。低調蓄力、學習布局，大動作等推進月再出手。",
 };
 function palacePlain(name: string) {
   return PALACE_PLAIN[name] ?? PALACE_PLAIN[`${name}宮`] ?? { theme: name, life: "今年這個領域會比較有感，留意生活裡對應的人與事，順勢調整就好。" };
 }
-function monthPlain(m: MonthItem): string {
-  const base = m.favorability === "旺運"
-    ? "推進月：適合推進大事，談判、告白、上線都順勢。"
-    : m.favorability === "宜守"
-      ? "慢行月：先慢下來整理，重要決定緩一緩。"
-      : "日常月：照日常節奏走，小步推進即可。";
-  return `${base}這個月紫微主題在${palacePlain(m.ziweiPalace).theme}。`;
+function monthPlain(m: MonthItem, index = 0): string {
+  const key = m.favorability === "旺運" ? "旺運" : m.favorability === "宜守" ? "宜守" : "日常";
+  const base = pickCopy(MONTH_RHYTHM[key], index);
+  const join = pickCopy(MONTH_THEME_JOIN, index + 1);
+  return `${base}${join(palacePlain(m.ziweiPalace).theme)}`;
 }
 function PlainBlock({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -410,7 +408,7 @@ function MonthCalendar({ months }: { months: MonthItem[] }) {
               <img src={duty.src} alt="" width={40} height={40} loading="lazy" className="h-10 w-10 shrink-0 object-contain" />
               <p className="max-w-[34em] text-[14.5px] leading-[1.85] text-[var(--text-secondary)]">
                 <span className="font-medium text-[var(--accent-brand)]">{duty.name}值日：</span>
-                {monthPlain(m)}
+                {monthPlain(m, i)}
               </p>
             </div>
           </div>
@@ -758,10 +756,11 @@ export function Year2027Tool() {
           timers.current = [];
           reveal();
         };
-        timers.current.push(window.setTimeout(() => setCasting(1), 600));
-        timers.current.push(window.setTimeout(() => setCasting(2), 1200));
-        timers.current.push(window.setTimeout(() => setCasting(3), 1800));
-        timers.current.push(window.setTimeout(reveal, 2400));
+        timers.current.push(window.setTimeout(() => setCasting(1), 450));
+        timers.current.push(window.setTimeout(() => setCasting(2), 900));
+        timers.current.push(window.setTimeout(() => setCasting(3), 1350));
+        timers.current.push(window.setTimeout(() => setCasting(4), 1800));
+        timers.current.push(window.setTimeout(reveal, 2250));
       }
     } catch {
       setCasting(-1);
@@ -783,8 +782,8 @@ export function Year2027Tool() {
     pushEvent(2, 4, "立春・丁未年交棒", "2027 流年正式交棒，生肖以立春換年。GENSHU 流年年曆 https://www.genshu.app/2027");
     result.months.forEach((m, i) => {
       const month = i + 1;
-      if (m.favorability === "旺運") pushEvent(month, 1, `推進月・${m.solarApprox}`, `${monthPlain(m)} 節奏參考，不保證結果。`);
-      if (m.favorability === "宜守") pushEvent(month, 1, `慢行月・${m.solarApprox}`, `${monthPlain(m)} 節奏參考，不保證結果。`);
+      if (m.favorability === "旺運") pushEvent(month, 1, `推進月・${m.solarApprox}`, `${monthPlain(m, month - 1)} 節奏參考，不保證結果。`);
+      if (m.favorability === "宜守") pushEvent(month, 1, `慢行月・${m.solarApprox}`, `${monthPlain(m, month - 1)} 節奏參考，不保證結果。`);
     });
     result.retroWindows.forEach((w) => {
       const [mm, dd] = w.start.split("/").map(Number);
@@ -882,12 +881,8 @@ export function Year2027Tool() {
     const tai = result.taiSuiTypes.length
       ? result.taiSuiTypes.map((t) => t.replace(/（.*）/g, "")).join("、")
       : "不沖太歲";
-    const text =
-      shareTone === "playful"
-        ? `查完了，我屬${result.zodiac}，2027 是${yearLabel}，${tai}。三靈獸陪我翻年曆：推進月${push}別耍廢，慢行月${slow}別硬衝。你今年哪幾個月推進？https://www.genshu.app/2027`
-        : shareTone === "serious"
-          ? `我的 2027：${yearLabel}，推進月${push}，慢行月${slow}。八字、紫微、占星、人類圖並列看，不給假分數。命盤看的是季節，日子要自己過。https://www.genshu.app/2027`
-          : `2027 你哪幾個月推進、哪幾個月慢行？我屬${result.zodiac}，推進在${push}，慢行在${slow}。查完把你的月份貼出來，我們對一下。https://www.genshu.app/2027`;
+    const seed = result.zodiac.charCodeAt(0) + push.length;
+    const text = shareCopy(shareTone, seed, { zodiac: result.zodiac, yearLabel, tai, push, slow });
     try {
       await navigator.clipboard.writeText(text);
       setCopied(true);
@@ -898,7 +893,7 @@ export function Year2027Tool() {
   }
 
   async function copyInviteText() {
-    const text = "來查你的 2027 流年年曆：三靈獸陪你看戀愛、金錢、事業六件大事，哪月推進、哪月慢行一格一格標好，免費不用註冊。查完我們對月份。https://www.genshu.app/2027";
+    const text = pickCopy(INVITE_COPY, new Date().getDate());
     try {
       await navigator.clipboard.writeText(text);
       setInviteCopied(true);
@@ -968,7 +963,7 @@ export function Year2027Tool() {
           三步，翻開你的 2027 年曆
         </h2>
         <p className="mt-3 max-w-xl text-[15px] leading-[1.85] text-[var(--text-secondary)]">
-          先寫名字，再定生辰，最後翻開年曆。名字會用姓名學真算，只留在這台裝置；出生時間不確定也可以，差別我們會老實標明。查完先給白話結論，術語都收在摺疊裡，想看再打開。
+          寫名字、定生辰、翻開年曆。名字用姓名學真算，只留在這台裝置；出生時間不確定也可以，差別會老實標明。先給白話結論，術語收在摺疊裡。
         </p>
         <MascotTrioChat />
         <div className="mt-6 border border-[var(--border-subtle)] bg-[var(--bg-card)] px-4 py-4 sm:px-5">
@@ -1312,7 +1307,7 @@ export function Year2027Tool() {
               <p className="font-serif-editorial mt-4 text-[17px] font-medium leading-relaxed">
                 今年氣場：{result.baziFavorability ? `今年對日主${result.dayMaster}是${result.baziFavorability}的年份` : `丁火未土，與日主${result.dayMaster}相遇`}
               </p>
-              <PlainBlock title="白話翻譯">
+              <PlainBlock title={PLAIN_TITLES.bazi}>
                 <p>{ELEMENT_PLAIN[result.dayElement] ?? ""}</p>
                 <p className="mt-2">
                   {result.baziFavorability.includes("喜用")
@@ -1359,7 +1354,7 @@ export function Year2027Tool() {
               <p className="font-serif-editorial mt-4 text-[17px] font-medium leading-relaxed">
                 流年命宮行入{result.ziweiPalace}這個宮位，大限同時行{result.ziweiDecadal}；四化是四把鑰匙，流月逐月換門
               </p>
-              <PlainBlock title="白話翻譯">
+              <PlainBlock title={PLAIN_TITLES.ziwei}>
                 <p>紫微把人生分成十二個房間，今年你走進的是「{mainPalace?.theme}」這一間。{mainPalace?.life}</p>
                 <p className="mt-2">四化是四把鑰匙：化祿是資源與機會，化權是主導權，化科是名聲與貴人，化忌是要小心處理的功課。鑰匙插在哪間房，細節收在下方摺疊裡，不用背。</p>
               </PlainBlock>
@@ -1457,7 +1452,7 @@ export function Year2027Tool() {
               {result.unknownTime ? (
                 <p className="mt-3 text-[13px] leading-relaxed text-[var(--text-muted)]">出生時間未填，上升與宮位以正午估算、僅供參考；太陽月亮星座不受影響。</p>
               ) : null}
-              <PlainBlock title="白話翻譯・個人行星對應你的大事">
+              <PlainBlock title={PLAIN_TITLES.astro}>
                 <p>水星管你怎麼想怎麼說，金星管愛與錢的品味，火星管行動與脾氣——六件大事裡的戀愛、金錢、事業，占星這一章就是這樣對應的。</p>
               </PlainBlock>
               <ul aria-label="個人行星落點" className="mt-5 space-y-0">
@@ -1555,7 +1550,7 @@ export function Year2027Tool() {
               <p className="font-serif-editorial mt-4 text-[17px] font-medium leading-relaxed">
                 {result.hdProfile} {result.hdProfileName}・{result.hdAuthority}・{result.hdDefinition}
               </p>
-              <PlainBlock title="白話翻譯・類型與策略">
+              <PlainBlock title={PLAIN_TITLES.hd}>
                 <p>你是{result.hdType}。{HD_PLAIN[result.hdType] ?? ""}</p>
                 <p className="mt-2">{result.hdTypeGuide}</p>
                 <p className="mt-2">策略：{result.hdStrategy}。今年接案、談合作、做決定前，先照這個節奏走，阻力會小很多。</p>
@@ -1644,7 +1639,7 @@ export function Year2027Tool() {
               <p className="mt-4 text-[15px] leading-[1.85] text-[var(--text-secondary)]">
                 名字不是裝飾：康熙筆畫五格三才真算，人格{result.nameRenGe}、總格{result.nameZongGe}，三才{result.nameSanCai}。
               </p>
-              <PlainBlock title="白話翻譯">
+              <PlainBlock title={PLAIN_TITLES.name}>
                 <p>人格看你給人的第一印象與做事風格，總格看後半生的整體走向，三才看名字裡天、人、地三股力量合不合。名字不是命運的判決，是一張你每天帶著走的名片——知道它的氣質，就知道怎麼用它。</p>
               </PlainBlock>
               <ul aria-label="姓名筆畫五行" className="mt-5 flex flex-wrap gap-2.5">

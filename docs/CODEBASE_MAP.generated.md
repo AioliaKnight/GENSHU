@@ -47,7 +47,7 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `src/components/panels/NatalChartPanel.tsx` | 1717 |
 | `src/components/panels/RunesPanel.tsx` | 2107 |
 | `src/components/StudioAppClient.tsx` | 1788 |
-| `src/components/year2027/Year2027Tool.tsx` | 1807 |
+| `src/components/year2027/Year2027Tool.tsx` | 1802 |
 | `src/features/tarot/views/AcademyView.tsx` | 2493 |
 | `src/features/tarot/views/AtlasView.tsx` | 1633 |
 | `src/lib/engines/crossVerificationEngine.ts` | 1607 |
