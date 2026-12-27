@@ -1,4 +1,4 @@
-const CACHE_VERSION = "v82";
+const CACHE_VERSION = "v83";
 const SHELL_CACHE = `mingli-shell-${CACHE_VERSION}`;
 const STATIC_CACHE = `mingli-static-${CACHE_VERSION}`;
 const TAROT_CACHE = `mingli-tarot-${CACHE_VERSION}`;
@@ -148,14 +148,6 @@ self.addEventListener("message", (event) => {
               }
             }
           }
-          const tarotCache = await caches.open(TAROT_CACHE);
-          const backUrl = new URL("/tarot/card-back.png?v=12185", self.location.origin).toString();
-          if (!(await tarotCache.match(backUrl))) {
-            const backResp = await fetch(backUrl).catch(() => null);
-            if (backResp && backResp.ok) {
-              await tarotCache.put(backUrl, backResp.clone()).catch(() => {});
-            }
-          }
         } catch {
           // best-effort offline warming
         }
@@ -224,10 +216,10 @@ self.addEventListener("fetch", (event) => {
 
   if (url.origin !== self.location.origin) return;
 
-  // Never intercept SW script, manifest, or Next.js App Router RSC Flight requests
+  // Never intercept SW script, any root/child PWA manifest, or Next.js App Router RSC Flight requests
   if (
     url.pathname === "/sw.js" ||
-    url.pathname === "/manifest.webmanifest" ||
+    url.pathname.endsWith("/manifest.webmanifest") ||
     url.searchParams.has("_rsc") ||
     request.headers.get("RSC") === "1"
   ) {

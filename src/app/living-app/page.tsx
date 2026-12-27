@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { GenshuGameHost } from "@/features/genshu-game/GenshuGameHost";
+import { GENSHU_PALETTE } from "@/lib/palette";
 
 export const dynamic = "force-dynamic";
 
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "rgb(11 15 29)",
+  themeColor: GENSHU_PALETTE.yin.canvas,
   viewportFit: "cover",
 };
 

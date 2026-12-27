@@ -268,7 +268,7 @@ export function PwaInstallBanner() {
               type="button"
               disabled={applyingUpdate}
               onClick={() => void handleApplyUpdate()}
-              className="min-h-[38px] text-[11.5px] px-3.5 py-1.5 rounded-lg btn-imperial font-bold inline-flex items-center gap-1.5 cursor-pointer touch-manipulation disabled:opacity-75 whitespace-nowrap"
+              className="min-h-[40px] text-[11.5px] px-3.5 py-1.5 rounded-lg btn-imperial font-bold inline-flex items-center gap-1.5 cursor-pointer touch-manipulation disabled:opacity-75 whitespace-nowrap"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${applyingUpdate ? "animate-spin" : ""}`} />
               {applyingUpdate ? "升級中…" : "立即升級"}
@@ -279,7 +279,7 @@ export function PwaInstallBanner() {
                 onClick={() => setUpdateWaiting(false)}
                 aria-label="稍後再更新"
                 title="稍後再更新"
-                className="p-1.5 rounded-lg surface-elevated hover:border-[var(--border-strong)] cursor-pointer"
+                className="min-h-[40px] min-w-[40px] inline-flex items-center justify-center rounded-lg surface-elevated hover:border-[var(--border-strong)] cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -314,7 +314,7 @@ export function PwaInstallBanner() {
             <button
               type="button"
               onClick={handleInstall}
-              className="min-h-[34px] text-[11.5px] px-2.5 sm:px-3 py-1 rounded-lg btn-imperial font-bold flex items-center gap-1 cursor-pointer whitespace-nowrap btn-tactile"
+              className="min-h-[40px] text-[11.5px] px-3 py-1.5 rounded-lg btn-imperial font-bold flex items-center gap-1 cursor-pointer whitespace-nowrap btn-tactile"
             >
               {isInAppBrowser ? (
                 <ExternalLink className="w-3 h-3" />
@@ -328,7 +328,7 @@ export function PwaInstallBanner() {
             <button
               type="button"
               onClick={handleDismiss}
-              className="p-1.5 rounded-lg surface-elevated hover:border-[var(--border-strong)] cursor-pointer"
+              className="min-h-[40px] min-w-[40px] inline-flex items-center justify-center rounded-lg surface-elevated hover:border-[var(--border-strong)] cursor-pointer"
               aria-label="暫時隱藏安裝提示（7天）"
               title="7 天內不再提示"
             >

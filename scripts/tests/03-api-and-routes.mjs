@@ -254,6 +254,19 @@ export async function run(ctx) {
       }
       const landingSrc = fs.readFileSync("src/components/landing/LandingPageClient.tsx", "utf-8");
       assert.ok(landingSrc.includes("STUDIO_ROUTES.map"), "LandingPageClient footer must link all 20 STUDIO_ROUTES for internal link equity");
+
+      // PWA hygiene guards (SW manifest bypass, child themeColor preservation, maskable icon, push rate limit)
+      const swSrc = fs.readFileSync("public/sw.js", "utf-8");
+      assert.ok(swSrc.includes('url.pathname.endsWith("/manifest.webmanifest")'), "sw.js must bypass all root & child manifest.webmanifest routes");
+      assert.equal(swSrc.includes("/tarot/card-back.png?v=12185"), false, "sw.js must not prefetch stale 1.8MB card-back.png?v=12185");
+      const registrarSrc = fs.readFileSync("src/components/layout/PwaServiceWorkerRegistrar.tsx", "utf-8");
+      assert.ok(registrarSrc.includes('pathname.startsWith("/tarot-app")') && registrarSrc.includes('pathname.startsWith("/living-app")'), "PwaServiceWorkerRegistrar must preserve standalone child app themeColor");
+      const splashSrc = fs.readFileSync("src/components/common/MobileSplashLoader.tsx", "utf-8");
+      assert.ok(splashSrc.includes('pathname?.startsWith("/living-app")'), "MobileSplashLoader must skip /living-app");
+      const livingManifestSrc = fs.readFileSync("src/app/living-app/manifest.webmanifest/route.ts", "utf-8");
+      assert.ok(livingManifestSrc.includes('purpose: "maskable"') && livingManifestSrc.includes("no-store"), "living-app manifest must declare maskable icon & no-store cache headers");
+      const pushRouteSrc = fs.readFileSync("src/app/api/push/subscribe/route.ts", "utf-8");
+      assert.ok(pushRouteSrc.includes("checkRateLimit") && pushRouteSrc.includes("parseJsonBody"), "/api/push/subscribe must enforce apiGuard rate limiting & body cap");
     }
   });
 

@@ -8,6 +8,7 @@ import { MascotBubble, MascotTrioChat, YEAR_MASCOTS, type YearMascotId } from ".
 import { Reveal } from "./Year2027Motion";
 import { INVITE_COPY, MONTH_RHYTHM, MONTH_THEME_JOIN, pickCopy, shareCopy } from "./Year2027Copy";
 import { Year2027Game, type GameQuery } from "./Year2027Game";
+import { copyTextSafe } from "@/lib/clipboard";
 
 
 /**
@@ -767,28 +768,50 @@ export function Year2027Tool() {
   function downloadIcs() {
     if (!result) return;
     const pad = (n: number) => String(n).padStart(2, "0");
+    const escapeIcs = (str: string) =>
+      str
+        .replace(/\\/g, "\\\\")
+        .replace(/\r?\n/g, "\\n")
+        .replace(/,/g, "\\,")
+        .replace(/;/g, "\\;");
+    const dtStamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
+    const nextDayStr = (year: number, month: number, day: number) => {
+      const d = new Date(Date.UTC(year, month - 1, day + 1));
+      return `${d.getUTCFullYear()}${pad(d.getUTCMonth() + 1)}${pad(d.getUTCDate())}`;
+    };
     const events: string[] = [];
-    const pushEvent = (month: number, day: number, title: string, desc: string) => {
+    const pushEvent = (year: number, month: number, day: number, title: string, desc: string) => {
       events.push(
-        ["BEGIN:VEVENT", `UID:genshu-2027-${month}-${day}-${events.length}@genshu.app`,
-         `DTSTART;VALUE=DATE:2027${pad(month)}${pad(day)}`, `SUMMARY:${title}`,
-         `DESCRIPTION:${desc}`, "END:VEVENT"].join("\r\n")
+        [
+          "BEGIN:VEVENT",
+          `UID:genshu-${year}-${month}-${day}-${events.length}@genshu.app`,
+          `DTSTAMP:${dtStamp}`,
+          `DTSTART;VALUE=DATE:${year}${pad(month)}${pad(day)}`,
+          `DTEND;VALUE=DATE:${nextDayStr(year, month, day)}`,
+          `SUMMARY:${escapeIcs(title)}`,
+          `DESCRIPTION:${escapeIcs(desc)}`,
+          "END:VEVENT",
+        ].join("\r\n")
       );
     };
-    pushEvent(2, 4, "立春・丁未年交棒", "2027 流年正式交棒，生肖以立春換年。安太歲也看水逆 https://www.genshu.app/2027");
+    pushEvent(2027, 2, 4, "立春・丁未年交棒", "2027 流年正式交棒，生肖以立春換年。安太歲也看水逆 https://www.genshu.app/2027");
     // 天赦日 2027 六天：老一輩說適合重新開始（傳統曆書口徑，不賣不代辦）
     ([[2,28],[4,29],[5,15],[7,14],[9,26],[12,11]] as const).forEach(([m,d]) =>
-      pushEvent(m, d, "天赦日・適合重新開始", "一年六次准你重來的日子：重開一件事、先跟自己和解。GENSHU 不賣化解商品。"));
+      pushEvent(2027, m, d, "天赦日・適合重新開始", "一年六次准你重來的日子：重開一件事、先跟自己和解。GENSHU 不賣化解商品。"));
+    const SOLAR_TERM_STARTS_2027: readonly (readonly [number, number, number])[] = [
+      [2027, 2, 4], [2027, 3, 6], [2027, 4, 5], [2027, 5, 6], [2027, 6, 6], [2027, 7, 7],
+      [2027, 8, 7], [2027, 9, 8], [2027, 10, 8], [2027, 11, 7], [2027, 12, 7], [2028, 1, 6],
+    ];
     result.months.forEach((m, i) => {
-      const month = i + 1;
-      if (m.favorability === "旺運") pushEvent(month, 1, `推進月・${m.solarApprox}`, `${monthPlain(m, month - 1)} 節奏參考，不保證結果。`);
-      if (m.favorability === "宜守") pushEvent(month, 1, `慢行月・${m.solarApprox}`, `${monthPlain(m, month - 1)} 節奏參考，不保證結果。`);
+      const [yr, mo, dy] = SOLAR_TERM_STARTS_2027[i] ?? [2027, Math.min(12, i + 1), 1];
+      if (m.favorability === "旺運") pushEvent(yr, mo, dy, `推進月・${m.solarApprox}`, `${monthPlain(m, i)} 節奏參考，不保證結果。`);
+      if (m.favorability === "宜守") pushEvent(yr, mo, dy, `慢行月・${m.solarApprox}`, `${monthPlain(m, i)} 節奏參考，不保證結果。`);
     });
     result.retroWindows.forEach((w) => {
       const [mm, dd] = w.start.split("/").map(Number);
-      if (mm && dd) pushEvent(mm, dd, `${w.planet}逆行・回頭整理期（至 ${w.end}）`, w.plain);
+      if (mm && dd) pushEvent(2027, mm, dd, `${w.planet}逆行・回頭整理期（至 ${w.end}）`, w.plain);
     });
-    const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//GENSHU//2027 Year Calendar//ZH-TW", ...events, "END:VCALENDAR"].join("\r\n");
+    const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//GENSHU//2027 Year Calendar//ZH-TW", "CALSCALE:GREGORIAN", ...events, "END:VCALENDAR"].join("\r\n");
     const url = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
     const link = document.createElement("a");
     link.download = "genshu-2027-calendar.ics";
@@ -843,11 +866,12 @@ export function Year2027Tool() {
     ctx.font = "600 66px 'Noto Serif TC', serif";
     ctx.fillText(`${result.name}・安太歲，也看水逆`, 96, 560);
     ctx.font = "600 54px 'Noto Serif TC', serif";
-    ctx.fillStyle = "rgb(223,199,154)";
+    ctx.fillStyle = "rgb(130,96,45)";
     ctx.fillText(yearLabel, 96, 660);
     ctx.font = "42px 'Noto Serif TC', serif";
-    ctx.fillStyle = "rgb(247,242,232)";
+    ctx.fillStyle = "rgb(33,30,27)";
     ctx.fillText(`紫微流年命宮行入${result.ziweiPalace}・${result.astroLines[0] ?? ""}`, 96, 760);
+    ctx.fillStyle = "rgb(44,107,99)";
     ctx.fillText(`屬${result.zodiac}・${result.taiSuiTypes.length ? result.taiSuiTypes.map((t) => t.replace(/（.*）/g, "")).join("、") : "今年不沖太歲"}`, 96, 840);
     ctx.fillStyle = "rgb(130,96,45)";
     ctx.font = "600 44px Georgia, serif";
@@ -882,24 +906,16 @@ export function Year2027Tool() {
       : "不沖太歲";
     const seed = result.zodiac.charCodeAt(0) + push.length;
     const text = shareCopy(shareTone, seed, { zodiac: result.zodiac, yearLabel, tai, push, slow });
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2400);
-    } catch {
-      setCopied(false);
-    }
+    const ok = await copyTextSafe(text);
+    setCopied(ok);
+    if (ok) window.setTimeout(() => setCopied(false), 2400);
   }
 
   async function copyInviteText() {
     const text = pickCopy(INVITE_COPY, new Date().getDate());
-    try {
-      await navigator.clipboard.writeText(text);
-      setInviteCopied(true);
-      window.setTimeout(() => setInviteCopied(false), 2400);
-    } catch {
-      setInviteCopied(false);
-    }
+    const ok = await copyTextSafe(text);
+    setInviteCopied(ok);
+    if (ok) window.setTimeout(() => setInviteCopied(false), 2400);
   }
 
   const wangMonths = result?.months.filter((m) => m.favorability === "旺運").length ?? 0;

@@ -40,7 +40,16 @@ export function subscribeDeferredInstallPrompt(
 }
 
 function syncRuntimeThemeColorMeta(): void {
-  if (typeof document === "undefined") return;
+  if (typeof document === "undefined" || typeof window === "undefined") return;
+  const pathname = window.location.pathname || "";
+  // Standalone child apps (/tarot-app, /living-app) own their dedicated viewport themeColor
+  if (pathname.startsWith("/tarot-app") || pathname.startsWith("/living-app")) {
+    const existing = document.querySelector<HTMLMetaElement>(
+      'meta[name="theme-color"][data-genshu-runtime="true"]'
+    );
+    existing?.remove();
+    return;
+  }
   const isYin = document.documentElement.classList.contains("theme-ink");
   const color = isYin ? YIN_THEME_COLOR : YANG_THEME_COLOR;
   let meta = document.querySelector<HTMLMetaElement>(

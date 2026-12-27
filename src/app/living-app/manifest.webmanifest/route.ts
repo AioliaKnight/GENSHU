@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { GENSHU_PALETTE } from "@/lib/palette";
 
 export async function GET() {
   return NextResponse.json(
@@ -12,18 +13,19 @@ export async function GET() {
       scope: "/living-app",
       display: "standalone",
       orientation: "portrait",
-      background_color: "rgb(11 12 16)",
-      theme_color: "rgb(217 43 43)",
+      background_color: GENSHU_PALETTE.yin.canvas,
+      theme_color: GENSHU_PALETTE.yin.canvas,
       lang: "zh-Hant",
       icons: [
-        { src: "/icon-192.png", sizes: "192x192", type: "image/png" },
-        { src: "/icon-512.png", sizes: "512x512", type: "image/png" },
+        { src: "/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
+        { src: "/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
+        { src: "/icon-512-maskable.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
       ],
     },
     {
       headers: {
         "Content-Type": "application/manifest+json; charset=utf-8",
-        "Cache-Control": "public, max-age=3600",
+        "Cache-Control": "no-cache, no-store, must-revalidate",
       },
     },
   );
