@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { MascotBubble, type YearMascotId } from "./Year2027Mascots";
 
 /**
  * 2027 六件大事：戀愛／金錢／事業／健康／家庭人際／學習成長。
@@ -269,7 +270,16 @@ export function buildTopics(input: TopicInput): TopicCard[] {
   return cards;
 }
 
-export function Year2027Topics({ topics }: { topics: TopicCard[] }) {
+const TOPIC_NARRATOR: Record<string, { id: YearMascotId; line: string }> = {
+  love: { id: "xuanhu", line: "嚶嗚，戀愛這張我講。先看結論，桃花與夫妻宮的依據在下面，自己驗證。" },
+  money: { id: "yaoni", line: "汪嗚，錢的事我守著。順勢月談錢、慢行月對帳，現金流留緩衝就不慌。" },
+  career: { id: "xuanhu", line: "嚶嗚，事業看官祿與十神。今年把代表作做出來，比到處應酬有效。" },
+  health: { id: "yaoni", line: "汪嗚，身體先顧好。慢行月是休整期，睡眠與檢查排進日曆，我陪你。" },
+  family: { id: "shuhe", line: "啾啾，家人朋友的事，重要話挑推進月說。準時出現，比什麼都重要。" },
+  study: { id: "shuhe", line: "啾啾，學習看文昌與印星。今年學什麼最划算，我幫你把月份排好。" },
+};
+
+export function Year2027Topics({ topics, focusTopic }: { topics: TopicCard[]; focusTopic?: string | null }) {
   return (
     <section aria-label="2027 六件大事" className="space-y-5">
       <div className="text-center">
@@ -278,18 +288,38 @@ export function Year2027Topics({ topics }: { topics: TopicCard[] }) {
           戀愛、金錢、事業，今年各自走到哪？
         </h3>
         <p className="mx-auto mt-3 max-w-xl text-left text-[14px] leading-[1.9] text-[var(--text-secondary)]">
-          每張卡三套系統並列標來源，不合成一個分數；強度標籤依證據同向程度計算，點開依據看得到為什麼。
-          月份是推進與慢行的節奏參考，不保證結果。
+          每張卡由一位靈獸陪你看，三套系統並列標來源，不合成一個分數；強度標籤依證據同向程度計算，點開依據看得到為什麼。
+          月份是推進與慢行的節奏參考，不保證結果。看完把你最有感的那件貼出去，朋友會接話。
         </p>
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         {topics.map((t) => (
-          <article key={t.key} className="border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 text-left">
+          <article
+            key={t.key}
+            id={`topic-${t.key}`}
+            className={`scroll-mt-28 border bg-[var(--bg-card)] p-5 text-left ${
+              focusTopic === t.key
+                ? "border-[var(--accent-cinnabar)] shadow-[0_18px_44px_-24px_var(--accent-cinnabar)]"
+                : "border-[var(--border-subtle)]"
+            }`}
+          >
+            {focusTopic === t.key ? (
+              <p className="mb-3 inline-block rounded-full bg-[var(--accent-cinnabar)] px-3 py-1 text-[12.5px] font-medium text-[var(--bg-page)]">
+                你投票先看的這件
+              </p>
+            ) : null}
             <div className="flex items-baseline justify-between gap-3">
               <h4 className="font-serif-editorial text-[19px] font-medium">{t.title}</h4>
               <span className="shrink-0 text-[12px] font-medium tracking-[0.14em] text-[var(--accent-brand)]">{t.strength}</span>
             </div>
             <p className="mt-1 text-[13px] text-[var(--text-muted)]">{t.question}</p>
+            {TOPIC_NARRATOR[t.key] ? (
+              <div className="mt-3">
+                <MascotBubble id={TOPIC_NARRATOR[t.key].id} compact>
+                  {TOPIC_NARRATOR[t.key].line}
+                </MascotBubble>
+              </div>
+            ) : null}
             <p className="mt-3 text-[15px] leading-[1.95] text-[var(--text-secondary)]">{t.conclusion}</p>
             <p className="mt-3 text-[14px] leading-[1.9] text-[var(--text-secondary)]">
               {t.pushMonths ? <>順勢月份：<span className="font-medium text-[var(--accent-cinnabar)]">{t.pushMonths}</span>。</> : null}

@@ -44,7 +44,7 @@ export default function Year2027Page() {
               十二個月，哪月推進、哪月慢行？
             </p>
             <p className="mt-5 max-w-xl text-[16px] leading-[1.95] text-[var(--text-secondary)]">
-              把一年排進日子。輸入名字與生日，八字、紫微、星座占星、人類圖、姓名學與活盤並列成一本屬於你的 2027 年曆——戀愛、金錢、事業、健康、家庭、學習六件大事逐件看，推進月與慢行月一格一格標好，還能寫進你的行事曆。沖不沖太歲，只是其中一項。免費查詢，不用註冊。
+              把一年排進日子。輸入名字與生日，八字、紫微、星座占星、人類圖、姓名學與活盤並列成一本屬於你的 2027 年曆——戀愛、金錢、事業、健康、家庭、學習六件大事逐件看，推進月與慢行月一格一格標好，還能寫進你的行事曆。三靈獸陪你一章一章講白話，沖不沖太歲只是其中一項。免費查詢，不用註冊，查完把推進月貼出去讓朋友接話。
             </p>
             {/* 十二格月曆預覽 */}
             <ol aria-label="2027 十二個月" className="mt-8 grid max-w-xl grid-cols-4 gap-1.5 sm:grid-cols-6">
@@ -73,6 +73,25 @@ export default function Year2027Page() {
               </a>
               <p className="text-[13px] leading-relaxed text-[var(--text-muted)]">
                 九十秒看完・資料不離開裝置・可下載行事曆
+              </p>
+            </div>
+            <div className="mt-8 flex max-w-xl flex-wrap items-end gap-4 sm:gap-8" aria-label="三靈獸陪你翻年曆">
+              {[
+                ["/mascot/xuanhu-sticker-orb.svg", "玄小狐", "毒舌軍師・看盤"],
+                ["/mascot/yaoni-sticker-seal.svg", "窯小猊", "守印保鑣・顧大事"],
+                ["/mascot/shuhe-sticker-scroll.svg", "樞小鶴", "報時管家・盯月份"],
+              ].map(([src, name, role]) => (
+                <figure key={name} className="flex flex-col items-center gap-1 text-center">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={src} alt={`${name}，${role}`} width={76} height={76} className="h-16 w-16 object-contain sm:h-[76px] sm:w-[76px]" />
+                  <figcaption className="text-[13px] font-medium">
+                    {name}
+                    <span className="block text-[12px] font-normal text-[var(--text-muted)]">{role}</span>
+                  </figcaption>
+                </figure>
+              ))}
+              <p className="max-w-[180px] pb-2 text-[13.5px] leading-[1.8] text-[var(--text-secondary)]">
+                三靈獸陪你翻年曆，講白話、不嚇人。查完把月份貼出去，朋友一起對。
               </p>
             </div>
             <dl className="mt-10 grid max-w-xl grid-cols-3 gap-px overflow-hidden rounded-lg border border-[var(--border-subtle)] bg-[var(--border-subtle)]">

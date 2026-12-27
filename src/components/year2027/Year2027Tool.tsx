@@ -5,6 +5,7 @@ import Link from "next/link";
 import dynamic from "next/dynamic";
 import type { TaiSuiRelation } from "./Year2027Stage";
 import { buildTopics, Year2027Topics, type TopicCard } from "./Year2027Topics";
+import { MascotBubble, MascotTrioChat, YEAR_MASCOTS, type YearMascotId } from "./Year2027Mascots";
 
 const Year2027TaiSuiRing = dynamic(
   () => import("./Year2027Stage").then((mod) => mod.Year2027TaiSuiRing),
@@ -372,11 +373,15 @@ function CalendarGrid({ months }: { months: MonthItem[] }) {
   );
 }
 
-/** 逐月年曆頁：左日期、右白話，像翻一本屬於你的 2027 年曆 */
+const DUTY_ORDER: YearMascotId[] = ["shuhe", "xuanhu", "yaoni"];
+
+/** 逐月年曆頁：左日期、右白話，三靈獸輪值陪你一頁一頁翻 */
 function MonthCalendar({ months }: { months: MonthItem[] }) {
   return (
     <ol aria-label="逐月年曆" className="mt-6 space-y-0">
-      {months.map((m) => (
+      {months.map((m, i) => {
+        const duty = YEAR_MASCOTS[DUTY_ORDER[i % 3]];
+        return (
         <li key={`${m.solarApprox}-${m.ganZhi}`} className="flex gap-4 border-t border-[var(--border-subtle)] py-5 sm:gap-6">
           <div className="w-16 shrink-0 text-center">
             <p className="font-serif-editorial text-[34px] font-medium leading-none">
@@ -397,10 +402,18 @@ function MonthCalendar({ months }: { months: MonthItem[] }) {
                 {m.hdChannels ? `｜人類圖接通 ${m.hdChannels} 條通道` : ""}
               </span>
             </p>
-            <p className="mt-1.5 text-[15px] leading-[1.9] text-[var(--text-secondary)]">{monthPlain(m)}</p>
+            <div className="mt-2 flex items-start gap-2.5">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={duty.src} alt="" width={40} height={40} loading="lazy" className="h-10 w-10 shrink-0 object-contain" />
+              <p className="text-[15px] leading-[1.9] text-[var(--text-secondary)]">
+                <span className="font-medium text-[var(--accent-brand)]">{duty.name}值日：</span>
+                {monthPlain(m)}
+              </p>
+            </div>
           </div>
         </li>
-      ))}
+        );
+      })}
     </ol>
   );
 }
@@ -420,6 +433,9 @@ export function Year2027Tool() {
   const [riverSeen, setRiverSeen] = useState(false);
   const [copied, setCopied] = useState(false);
   const [decision, setDecision] = useState<string>("換工作");
+  const [focusTopic, setFocusTopic] = useState<string | null>(null);
+  const [shareTone, setShareTone] = useState<"playful" | "serious" | "invite">("playful");
+  const [inviteCopied, setInviteCopied] = useState(false);
 
   useEffect(() => {
     const el = riverRef.current;
@@ -858,13 +874,34 @@ export function Year2027Tool() {
   async function copyShareText() {
     if (!result) return;
     const tm = (fav: string) => result.months.filter((m) => m.favorability === fav).map((m) => m.solarApprox).join("、");
-    const text = `查完了，我 2027 推進月在${tm("旺運") || "日常月居多"}，慢行月在${tm("宜守")} || "無明顯慢行月"}。${yearLabel}，屬${result.zodiac}${result.taiSuiTypes.length ? `，${result.taiSuiTypes.map((t) => t.replace(/（.*）/g, "")).join("、")}` : "，不沖太歲"}。你 2027 哪幾個月推進、哪幾個月慢行？GENSHU 免費查 https://www.genshu.app/2027`;
+    const push = tm("旺運") || "日常月居多";
+    const slow = tm("宜守") || "無明顯慢行月";
+    const tai = result.taiSuiTypes.length
+      ? result.taiSuiTypes.map((t) => t.replace(/（.*）/g, "")).join("、")
+      : "不沖太歲";
+    const text =
+      shareTone === "playful"
+        ? `查完了，我屬${result.zodiac}，2027 是${yearLabel}，${tai}。三靈獸陪我翻年曆：推進月${push}別耍廢，慢行月${slow}別硬衝。你今年哪幾個月推進？https://www.genshu.app/2027`
+        : shareTone === "serious"
+          ? `我的 2027：${yearLabel}，推進月${push}，慢行月${slow}。八字、紫微、占星、人類圖並列看，不給假分數。命盤看的是季節，日子要自己過。https://www.genshu.app/2027`
+          : `2027 你哪幾個月推進、哪幾個月慢行？我屬${result.zodiac}，推進在${push}，慢行在${slow}。查完把你的月份貼出來，我們對一下。https://www.genshu.app/2027`;
     try {
       await navigator.clipboard.writeText(text);
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2400);
     } catch {
       setCopied(false);
+    }
+  }
+
+  async function copyInviteText() {
+    const text = "來查你的 2027 流年年曆：三靈獸陪你看戀愛、金錢、事業六件大事，哪月推進、哪月慢行一格一格標好，免費不用註冊。查完我們對月份。https://www.genshu.app/2027";
+    try {
+      await navigator.clipboard.writeText(text);
+      setInviteCopied(true);
+      window.setTimeout(() => setInviteCopied(false), 2400);
+    } catch {
+      setInviteCopied(false);
     }
   }
 
@@ -930,6 +967,28 @@ export function Year2027Tool() {
         <p className="mt-3 max-w-xl text-[15px] leading-[1.9] text-[var(--text-secondary)]">
           先寫名字，再定生辰，最後翻開年曆。名字會用姓名學真算，只留在這台裝置；出生時間不確定也可以，差別我們會老實標明。查完先給白話結論，術語都收在摺疊裡，想看再打開。
         </p>
+        <MascotTrioChat />
+        <div className="mt-6 border border-[var(--border-subtle)] bg-[var(--bg-card)] px-4 py-4 sm:px-5">
+          <p className="font-serif-editorial text-[17px] font-medium">先投票：2027 你最想先看哪一件？</p>
+          <p className="mt-1 text-[13px] text-[var(--text-muted)]">選一件，查完年曆直接帶你去看那張卡。朋友通常先看戀愛或金錢，你呢？</p>
+          <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="最想先看哪一件大事">
+            {([["love", "戀愛感情"], ["money", "金錢財運"], ["career", "事業工作"], ["health", "健康作息"], ["family", "家庭人際"], ["study", "學習成長"]] as const).map(([key, label]) => (
+              <button
+                key={key}
+                type="button"
+                onClick={() => setFocusTopic(focusTopic === key ? null : key)}
+                aria-pressed={focusTopic === key}
+                className={`min-h-[44px] touch-manipulation select-none rounded-full border px-4 text-[14.5px] transition-transform active:scale-95 ${
+                  focusTopic === key
+                    ? "border-[var(--accent-cinnabar)] bg-[var(--accent-cinnabar)] font-medium text-[var(--bg-page)]"
+                    : "border-[var(--border-subtle)] text-[var(--text-secondary)]"
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        </div>
         <ol aria-label="起盤三步" className="mt-6 flex items-center gap-2">
           {RITUAL_STEPS.map((label, i) => (
             <li key={label} className="flex flex-1 items-center gap-2" aria-current={i === ritualStep ? "step" : undefined}>
@@ -962,7 +1021,7 @@ export function Year2027Tool() {
             </p>
           </div>
           <div className="space-y-5">
-            <label className="flex items-center justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
+            <label className="flex flex-col gap-2 border-b border-[var(--border-subtle)] pb-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
               <span className="text-[15px] text-[var(--text-muted)]">壹・你的名字</span>
               <input
                 type="text"
@@ -972,10 +1031,10 @@ export function Year2027Tool() {
                 placeholder="名字或暱稱，寫在年曆封面"
                 onChange={(e) => setName(e.target.value)}
                 aria-label="你的名字"
-                className="mingli-field min-h-[44px] w-44 rounded-lg px-3 text-base sm:w-56"
+                className="mingli-field min-h-[48px] w-full rounded-lg px-3 text-base sm:w-56"
               />
             </label>
-            <label className="flex items-center justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
+            <label className="flex flex-col gap-2 border-b border-[var(--border-subtle)] pb-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
               <span className="text-[15px] text-[var(--text-muted)]">貳・出生日期</span>
               <input
                 type="date"
@@ -983,20 +1042,20 @@ export function Year2027Tool() {
                 max={new Date().toISOString().slice(0, 10)}
                 onChange={(e) => setDate(e.target.value)}
                 aria-label="出生日期"
-                className="mingli-field min-h-[44px] rounded-lg px-3 text-base"
+                className="mingli-field min-h-[48px] w-full rounded-lg px-3 text-base sm:w-auto"
               />
             </label>
-            <label className="flex items-center justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
+            <label className="flex flex-col gap-2 border-b border-[var(--border-subtle)] pb-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
               <span className="text-[15px] text-[var(--text-muted)]">出生時間（不確定也可以）</span>
               <input
                 type="time"
                 value={time}
                 onChange={(e) => setTime(e.target.value)}
                 aria-label="出生時間，不確定可不填"
-                className="mingli-field min-h-[44px] rounded-lg px-3 text-base"
+                className="mingli-field min-h-[48px] w-full rounded-lg px-3 text-base sm:w-auto"
               />
             </label>
-            <div className="flex items-center justify-between gap-4">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
               <span className="text-[15px] text-[var(--text-muted)]">傳統排盤分男女</span>
               <div className="inline-flex rounded-full border border-[var(--border-subtle)] p-1" role="group" aria-label="傳統排盤分男女">
                 {([["female", "女"], ["male", "男"]] as const).map(([key, label]) => (
@@ -1101,6 +1160,61 @@ export function Year2027Tool() {
                 </div>
               </PlainBlock>
             </div>
+            <div className="mx-auto max-w-xl">
+              <MascotBubble id="xuanhu">
+                嚶嗚，{result.name}今年主題是「{mainPalace?.theme}」。推進月（{favMonths("旺運") || "日常月居多"}）別拿來耍廢，慢行月（{favMonths("宜守") || "無明顯慢行月"}）別硬衝。太歲只是註記，別自己嚇自己。
+              </MascotBubble>
+              <MascotBubble id="yaoni">
+                汪嗚！六件大事我都守好了{focusTopic ? "，你投票的那件我幫你標起來了" : ""}。先看最在意的那件，其他慢慢翻，我陪你。
+              </MascotBubble>
+              <MascotBubble id="shuhe">
+                啾啾！月份我盯著：推進{favMonths("旺運") || "日常月居多"}、慢行{favMonths("宜守") || "無明顯慢行月"}。往下把年曆寫進你的行事曆，我準時提醒。
+              </MascotBubble>
+              <div className="mt-6 border border-[var(--border-subtle)] bg-[var(--bg-card)] px-4 py-4 text-left">
+                <p className="font-serif-editorial text-[16px] font-medium">把你的 2027 貼出去，讓朋友接話</p>
+                <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="分享文案語氣">
+                  {([["playful", "自嘲版"], ["serious", "認真版"], ["invite", "邀朋友版"]] as const).map(([key, label]) => (
+                    <button
+                      key={key}
+                      type="button"
+                      onClick={() => setShareTone(key)}
+                      aria-pressed={shareTone === key}
+                      className={`min-h-[44px] touch-manipulation select-none rounded-full border px-4 text-[14.5px] transition-transform active:scale-95 ${
+                        shareTone === key
+                          ? "border-[var(--accent-brand)] bg-[var(--accent-brand)] font-medium text-[var(--bg-page)]"
+                          : "border-[var(--border-subtle)] text-[var(--text-secondary)]"
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+                <div className="mt-3 grid gap-2 sm:grid-cols-2">
+                  <button
+                    type="button"
+                    onClick={copyShareText}
+                    className="min-h-[50px] rounded-full bg-[var(--text-main)] px-5 text-[15px] font-medium text-[var(--bg-page)]"
+                  >
+                    {copied ? "文案已複製，貼去 Threads" : "複製 Threads 文案"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={downloadShareCard}
+                    className="min-h-[50px] rounded-full border border-[var(--accent-brand)] px-5 text-[15px] font-medium text-[var(--accent-brand)]"
+                  >
+                    下載分享卡
+                  </button>
+                </div>
+                {focusTopic ? (
+                  <a
+                    href={`#topic-${focusTopic}`}
+                    className="mt-3 inline-flex min-h-[44px] items-center text-[15px] font-medium text-[var(--accent-cinnabar)]"
+                  >
+                    先看你投票的那件大事 ↓
+                  </a>
+                ) : null}
+              </div>
+            </div>
             <CalendarGrid months={result.months} />
             <p className="mt-2 text-[12px] text-[var(--text-muted)]">
               朱砂推進月・青瓷日常月・金慢行月（八字流月）｜格內紫微流月主題
@@ -1114,7 +1228,7 @@ export function Year2027Tool() {
                     type="button"
                     onClick={() => setDecision(d)}
                     aria-pressed={decision === d}
-                    className={`min-h-[44px] rounded-full border px-5 text-[15px] ${
+                    className={`min-h-[44px] touch-manipulation select-none rounded-full border px-5 text-[15px] transition-transform active:scale-95 ${
                       decision === d
                         ? "border-[var(--accent-brand)] bg-[var(--accent-brand)] font-medium text-[var(--bg-page)]"
                         : "border-[var(--border-subtle)] text-[var(--text-secondary)]"
@@ -1158,12 +1272,15 @@ export function Year2027Tool() {
             ) : null}
           </section>
 
-          <Year2027Topics topics={result.topics} />
+          <Year2027Topics topics={result.topics} focusTopic={focusTopic} />
 
           {/* 三系統 */}
           <section aria-label="證據：各系統並列" className="space-y-14">
             <article className="relative rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 shadow-[0_20px_50px_-28px_var(--accent-brand)] sm:p-7">
               <ChapterHead mark="壹" eyebrow="八字・流年" title={`流年${result.baziGanZhi}，與你的日主相遇`} />
+              <MascotBubble id="xuanhu" compact>
+                嚶嗚，這章我講。八字看的是你出生那天的氣場，遇上丁未年會變成什麼節奏——先看白話，五行圖是證據。
+              </MascotBubble>
               <p className="font-serif-editorial mt-4 text-[17px] font-medium leading-relaxed">
                 今年氣場：{result.baziFavorability ? `今年對日主${result.dayMaster}是${result.baziFavorability}的年份` : `丁火未土，與日主${result.dayMaster}相遇`}
               </p>
@@ -1208,6 +1325,9 @@ export function Year2027Tool() {
 
             <article className="relative rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 shadow-[0_20px_50px_-28px_var(--accent-brand)] sm:p-7">
               <ChapterHead mark="貳" eyebrow="紫微・十二宮" title={`今年的流年命宮：${result.ziweiPalace}`} />
+              <MascotBubble id="yaoni" compact>
+                汪嗚，十二間房我守門。今年你走進哪一間、四把鑰匙插在哪，我陪你一間一間看，不用背星名。
+              </MascotBubble>
               <p className="font-serif-editorial mt-4 text-[17px] font-medium leading-relaxed">
                 流年命宮行入{result.ziweiPalace}這個宮位，大限同時行{result.ziweiDecadal}；四化是四把鑰匙，流月逐月換門
               </p>
@@ -1291,6 +1411,9 @@ export function Year2027Tool() {
 
             <article className="relative rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 shadow-[0_20px_50px_-28px_var(--accent-brand)] sm:p-7">
               <ChapterHead mark="參" eyebrow="星座占星・詳細章" title="你的三巨頭，與 2027 的天象" />
+              <MascotBubble id="xuanhu" compact>
+                嚶嗚，星軌歸我。太陽是你、月亮是你的心、上升是別人第一眼看到的你——先認自己，再看今年木星開哪扇門、土星在哪打地基。
+              </MascotBubble>
               <p className="font-serif-editorial mt-4 text-[17px] font-medium leading-relaxed">
                 太陽{result.astroBigThree[0]?.sign}、月亮{result.astroBigThree[1]?.sign}、上升{result.astroBigThree[2]?.sign}——先認識自己，再看今年的天象往哪裡推。
               </p>
@@ -1398,6 +1521,9 @@ export function Year2027Tool() {
             </article>
             <article className="relative rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 shadow-[0_20px_50px_-28px_var(--accent-brand)] sm:p-7">
               <ChapterHead mark="肆" eyebrow="人類圖・詳細章" title={`${result.hdType}，今年怎麼用力才順`} />
+              <MascotBubble id="shuhe" compact>
+                啾啾，這章看你做決定的節奏。九個中心哪裡穩定、哪裡容易被牽著跑，我逐月幫你盯接通的日子。
+              </MascotBubble>
               <p className="font-serif-editorial mt-4 text-[17px] font-medium leading-relaxed">
                 {result.hdProfile} {result.hdProfileName}・{result.hdAuthority}・{result.hdDefinition}
               </p>
@@ -1484,6 +1610,9 @@ export function Year2027Tool() {
 
             <article className="relative rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 shadow-[0_20px_50px_-28px_var(--accent-brand)] sm:p-7">
               <ChapterHead mark="伍" eyebrow="姓名學" title={`「${result.name}」寫在年曆封面`} />
+              <MascotBubble id="yaoni" compact>
+                汪嗚，你的名字我蓋好印了。五格三才看的是這張名片的氣質，不是判決——知道怎麼用它就好。
+              </MascotBubble>
               <p className="mt-4 text-[15px] leading-[1.95] text-[var(--text-secondary)]">
                 名字不是裝飾：康熙筆畫五格三才真算，人格{result.nameRenGe}、總格{result.nameZongGe}，三才{result.nameSanCai}。
               </p>
@@ -1510,6 +1639,9 @@ export function Year2027Tool() {
 
             <article className="relative rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 shadow-[0_20px_50px_-28px_var(--accent-brand)] sm:p-7">
               <ChapterHead mark="歲" eyebrow="太歲・其中一項" title={taiSuiPlain.title} />
+              <MascotBubble id="shuhe" compact>
+                啾啾，太歲這一欄我報。值沖刑害破只是提醒變動多一點，安太歲的精神是敬天修心，不是花錢消災。
+              </MascotBubble>
               <p className="mt-4 text-[14px] tracking-wide text-[var(--text-muted)]">
                 {result.name}屬{result.zodiac}（{result.birthYearGanZhi}）
                 {result.taiSuiTypes.length > 1 ? `・同時帶${result.taiSuiTypes.slice(1).map((t) => t.replace(/（.*）/g, "")).join("、")}` : ""}
@@ -1543,6 +1675,9 @@ export function Year2027Tool() {
           <section aria-label="三套系統一起看" className="border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 sm:p-7">
             <p className="text-[12px] font-medium tracking-[0.34em] text-[var(--accent-gold)]">一起看・不強行統一</p>
             <h3 className="font-serif-editorial mt-2 text-[24px] font-medium leading-snug">幾套系統，說的是同一件事嗎？</h3>
+            <MascotBubble id="xuanhu" compact>
+              嚶嗚，圓桌時間。幾套系統角度不同，說法不同很正常；同向點頭的月份，才是真的值得排大事的日子。
+            </MascotBubble>
             <div className="mt-4 space-y-3 text-[15px] leading-[1.95] text-[var(--text-secondary)]">
               <p>
                 {agreeMonths.length
@@ -1564,7 +1699,7 @@ export function Year2027Tool() {
               <p className="text-[12px] font-medium tracking-[0.34em] text-[var(--accent-gold)]">逐月年曆</p>
               <h3 className="font-serif-editorial mt-2 text-[26px] font-medium leading-snug">十二個月，一頁一頁翻</h3>
               <p className="mt-3 text-[14px] leading-relaxed text-[var(--text-muted)]">
-                一頁一月，依節氣流月干支排列，立春換年。朱砂推進月、青瓷日常月、金慢行月；每頁標紫微流月主題、活盤節奏與人類圖接通通道。
+                一頁一月，依節氣流月干支排列，立春換年。朱砂推進月、青瓷日常月、金慢行月；三靈獸輪值陪你翻，每頁標紫微流月主題、活盤節奏與人類圖接通通道。
               </p>
               <MonthCalendar months={result.months} />
               <details className="mt-2">
@@ -1594,17 +1729,10 @@ export function Year2027Tool() {
             </button>
             <button
               type="button"
-              onClick={downloadShareCard}
+              onClick={copyInviteText}
               className="min-h-[54px] w-full rounded-full border border-[var(--accent-brand)] text-[16px] font-medium tracking-[0.1em] text-[var(--accent-brand)]"
             >
-              下載{result.name}的 2027 分享卡
-            </button>
-            <button
-              type="button"
-              onClick={copyShareText}
-              className="min-h-[54px] w-full rounded-full border border-[var(--border-subtle)] text-[16px] font-medium tracking-[0.1em] text-[var(--text-secondary)]"
-            >
-              {copied ? "分享文案已複製" : "複製分享文案（Threads／IG）"}
+              {inviteCopied ? "邀請文案已複製，貼給朋友" : "拉朋友一起查，對月份"}
             </button>
             <nav aria-label="延伸閱讀" className="flex flex-wrap gap-x-6 gap-y-1">
               <Link href="/overview" className="inline-flex min-h-[40px] items-center text-[15px] font-medium text-[var(--accent-brand)]">
@@ -1621,6 +1749,29 @@ export function Year2027Tool() {
               八字、紫微、占星、人類圖、姓名學、活盤、太歲各自怎麼說，都攤開在上面，不強行統一成一個答案。單次深度報告規劃中，免費查詢先看再說。
             </p>
           </section>
+          {/* 手機底部分享列：拇指可達，安全區留白 */}
+          <div
+            className="fixed inset-x-0 bottom-0 z-30 border-t border-[var(--border-subtle)] bg-[var(--bg-card)] px-4 pt-2.5 sm:hidden"
+            style={{ paddingBottom: "max(0.625rem, env(safe-area-inset-bottom))" }}
+          >
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={copyShareText}
+                className="min-h-[50px] touch-manipulation select-none rounded-full bg-[var(--text-main)] text-[15px] font-medium text-[var(--bg-page)] transition-transform active:scale-[0.98]"
+              >
+                {copied ? "已複製，去貼上" : "複製分享文案"}
+              </button>
+              <button
+                type="button"
+                onClick={downloadShareCard}
+                className="min-h-[50px] touch-manipulation select-none rounded-full border border-[var(--accent-brand)] text-[15px] font-medium text-[var(--accent-brand)] transition-transform active:scale-[0.98]"
+              >
+                下載分享卡
+              </button>
+            </div>
+          </div>
+          <div aria-hidden="true" className="h-20 sm:hidden" />
         </div>
       ) : null}
     </div>
