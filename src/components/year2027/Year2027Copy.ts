@@ -66,7 +66,7 @@ export function shareCopy(
   const url = "https://www.genshu.app/2027";
   const variants: Record<typeof tone, string[]> = {
     playful: [
-      `查完了，我屬${v.zodiac}，2027 是${v.yearLabel}，${v.tai}。三靈獸陪我翻年曆：推進月${v.push}別耍廢，慢行月${v.slow}別硬衝。你今年哪幾個月推進？${url}`,
+      `查完了，我屬${v.zodiac}，${v.tai}。安太歲也看水逆：推進月${v.push}別耍廢，慢行月${v.slow}別硬衝。東邊西邊講的不一樣，放在一起看比較不慌。你是哪一派？${url}`,
       `我的 2027 年曆翻完了：屬${v.zodiac}，${v.tai}。大事排${v.push}，${v.slow}先躺平整理。你們的大事排哪個月？${url}`,
     ],
     serious: [
@@ -74,7 +74,7 @@ export function shareCopy(
       `2027 推進在${v.push}，慢行在${v.slow}。多套系統並列、標明來源，先看白話再看依據。看完命盤，關掉頁面，好好生活。${url}`,
     ],
     invite: [
-      `2027 你哪幾個月推進、哪幾個月慢行？我屬${v.zodiac}，推進在${v.push}，慢行在${v.slow}。查完把你的月份貼出來，我們對一下。${url}`,
+      `2027 你是哪一派？安太歲派、水逆派、兩個都怕，還是不信但想看？我屬${v.zodiac}，推進在${v.push}，慢行在${v.slow}。查完貼你的，我們對一下。${url}`,
       `來對月份：我 2027 大事排${v.push}，${v.slow}慢行。你查完貼你的，我們看看誰先推進。${url}`,
     ],
   };

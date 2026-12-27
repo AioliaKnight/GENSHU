@@ -9,8 +9,9 @@ export const metadata: Metadata = buildYear2027Metadata();
 export const dynamic = "force-static";
 
 /**
- * 2027 丁未流年免費查詢《2027 流年年曆》（B 案・宣紙編輯排版）：
- * 把一年排進日子——十二格月曆哪月推進、哪月慢行，逐月一頁白話，
+ * 2027 丁未流年免費查詢《安太歲，也看水逆》（綜合運用：A 門面＋C 雙曆骨架＋B 親戚三題）：
+ * 台灣人去廟裡安太歲、手機裡看水逆——東方八字紫微太歲天赦日，西方星座行運人類圖，
+ * 十二個月雙曆對照哪月推進、哪月慢行，逐月一頁白話，
  * 可下載 ICS 寫進行事曆。六件大事（戀愛金錢事業健康家庭學習）保留，
  * 人類圖與星座占星各有詳細章、與六件大事同權重，不當附錄。
  * 真引擎並列標來源，不給未驗證分數，不焦慮逼單。立春換年明示。
@@ -39,18 +40,18 @@ export default function Year2027Page() {
               202<span className="text-[var(--accent-cinnabar)]">7</span>
             </h1>
             <p className="font-serif-editorial mt-4 text-[34px] font-medium leading-[1.35] sm:text-[48px]">
-              流年年曆
+              安太歲，也看水逆
               <br />
-              十二個月，哪月推進、哪月慢行？
+              今年犯太歲，水逆又來亂？
             </p>
             <p className="mt-5 max-w-xl text-pretty text-[17px] leading-[1.8] text-[var(--text-secondary)]">
-              把一年排進日子——輸入名字與生日，六套系統並列成一本屬於你的 2027 年曆。
+              先別慌。東方看八字、紫微、太歲與天赦日，西方看星座行運與人類圖——戀愛、金錢、事業，兩邊放在一起對照給你看，你自己決定。
             </p>
             <ul className="mt-4 max-w-xl space-y-2 text-[15px] leading-[1.75] text-[var(--text-secondary)]">
               {[
-                ["六件大事", "戀愛、金錢、事業、健康、家庭、學習逐件看"],
-                ["推進・慢行", "十二個月一格一格標好，還能寫進你的行事曆"],
-                ["三靈獸陪讀", "一章一章講白話，沖不沖太歲只是其中一項"],
+                ["東邊怎麼說", "八字紫微看節奏，太歲只是註記，天赦日六天適合重新開始"],
+                ["西邊怎麼說", "星座行運與水逆期間，人類圖看你今年怎麼用力比較順"],
+                ["親戚三題", "薪水多少、結婚了沒、年終領多少——先查好，今年這樣回"],
               ].map(([k, v]) => (
                 <li key={k} className="flex gap-3">
                   <span className="shrink-0 font-medium text-[var(--accent-brand)]">{k}</span>
@@ -81,7 +82,7 @@ export default function Year2027Page() {
                 href="#ritual"
                 className="inline-flex min-h-[52px] items-center rounded-full bg-[var(--text-main)] px-8 text-[16px] font-semibold tracking-wide text-[var(--bg-page)]"
               >
-                免費排我的 2027 年曆
+                免費看我的 2027
               </a>
               <p className="text-[13px] leading-relaxed text-[var(--text-muted)]">
                 九十秒看完・資料不離開裝置・可下載行事曆
@@ -103,13 +104,13 @@ export default function Year2027Page() {
                 </figure>
               ))}
               <p className="max-w-[180px] pb-2 text-[13.5px] leading-[1.8] text-[var(--text-secondary)]">
-                三靈獸陪你翻年曆，講白話、不嚇人。查完把月份貼出去，朋友一起對。
+                三靈獸陪你對雙曆，講白話、不嚇人。查完貼出去問朋友：你是哪一派？
               </p>
             </div>
             <dl className="mt-10 grid max-w-xl grid-cols-3 gap-px overflow-hidden rounded-lg border border-[var(--border-subtle)] bg-[var(--border-subtle)]">
               {[
-                ["流年干支", "丁未・火生土"],
-                ["值年太歲", "繆丙大將軍"],
+                ["犯太歲生肖", "羊・牛・狗・鼠"],
+                ["天赦日", "2027 共六天"],
                 ["立春交棒", "2027/2/4"],
               ].map(([term, value]) => (
                 <div key={term} className="bg-[var(--bg-card)] px-3.5 py-3">
@@ -119,7 +120,7 @@ export default function Year2027Page() {
               ))}
             </dl>
             <p className="mt-5 max-w-xl text-[14px] leading-[1.85] text-[var(--text-secondary)]">
-              推進月適合把大事往前推，慢行月先整理與休息。選一個你今年的決定——換工作、搬家、告白、創業——年曆會告訴你放在哪個月較順勢。
+              尾牙年終還沒領，親戚已經準備問你薪水和結婚了沒。先把 2027 看一遍：哪月適合推進、哪月先慢一點，天赦日重開一件事，水逆期間先整理舊帳。
             </p>
           </div>
         </header>
@@ -132,7 +133,7 @@ export default function Year2027Page() {
         {/* 說清楚三件事 */}
         <section aria-label="2027 丁未年怎麼看" className="mx-auto w-full max-w-3xl px-5 pb-16 pt-16 sm:px-6">
           <p className="text-[13px] font-medium tracking-[0.34em] text-[var(--accent-gold)]">先說清楚</p>
-          <h2 className="font-serif-editorial mt-3 text-[28px] font-semibold leading-snug">丁未年，四件事</h2>
+          <h2 className="font-serif-editorial mt-3 text-[28px] font-semibold leading-snug">安太歲歸安太歲，水逆歸水逆</h2>
           <div className="mt-8 space-y-0">
             {[
               {
@@ -142,8 +143,8 @@ export default function Year2027Page() {
               },
               {
                 mark: "貳",
-                title: "年曆由多套系統並列",
-                body: "這一頁用多套系統看同一年：八字流月定每格顏色、紫微流月看每月主題、星座占星看三巨頭與行運、人類圖看九中心與逐月接通、姓名學把你的名字算進年曆封面、活盤曲線看整年節奏，沖太歲只是其中一項資訊。各系統並列、標明來源，不合成一個假分數，彼此不同就不同，不強行統一。",
+                title: "一本 2027，兩種曆",
+                body: "東方曆看立春、節氣、太歲與天赦日——2027 天赦日共六天（2/28、4/29、5/15、7/14、9/26、12/11），老一輩說適合重新開始；西方曆看行星換座、逆行與相位，水逆那幾週先不要亂簽約。兩種曆攤開對照：兩邊都說順的月份、都說慢一點的月份、說法不一樣的月份，不強行統一，也不合成一個假分數。",
               },
               {
                 mark: "參",
@@ -183,9 +184,9 @@ export default function Year2027Page() {
           <div className="mt-16 flex flex-col items-center text-center">
             <span aria-hidden="true" className="block h-10 w-px bg-[var(--accent-gold-ornament)]" />
             <p className="font-serif-editorial mt-6 text-[22px] font-medium leading-relaxed">
-              看完命盤，關掉頁面，
+              安太歲歸安太歲，水逆歸水逆，
               <br />
-              好好生活。
+              日子還是自己過。
             </p>
             <span
               aria-hidden="true"

@@ -321,9 +321,9 @@ export const CORE_PUBLIC_ROUTES = [
   {
     path: "/2027",
     name: "2027 流年運勢免費查詢",
-    title: "2027 流年運勢・丁未年免費查詢",
+    title: "2027 流年運勢免費查詢｜犯太歲、天赦日、戀愛金錢事業",
     description:
-      "免費查詢 2027 丁未年流年年曆：十二個月哪月推進、哪月慢行，戀愛金錢事業健康家庭學習六件大事，八字、紫微、星座占星、人類圖、姓名學與活盤並列標來源，可下載行事曆。不用註冊、不嚇你，把一年排進日子。",
+      "安太歲，也看水逆：免費查詢 2027 丁未年東西方流年分析。東方八字、紫微、太歲與天赦日六個重來日，西方星座行運、水逆期間與人類圖，戀愛金錢事業六件大事雙曆對照，可下載行事曆。不用註冊、不嚇你。",
     priority: 0.95,
     changeFrequency: "weekly" as const,
   },
@@ -377,7 +377,7 @@ export function buildYear2027Metadata(): Metadata {
   return {
     title: route.title,
     description: route.description,
-    keywords: ["2027運勢", "2027流年", "丁未年", "流年運勢免費查詢", "八字流年", "紫微流年", "生肖運勢2027"],
+    keywords: ["2027運勢", "2027流年", "犯太歲2027", "天赦日2027", "水逆2027", "流年運勢免費查詢", "八字流年", "紫微流年", "生肖運勢2027"],
     alternates: { canonical: route.path, languages: langAlternates(route.path) },
     openGraph: {
       type: "website",

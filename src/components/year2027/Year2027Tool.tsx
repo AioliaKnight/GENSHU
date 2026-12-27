@@ -15,7 +15,7 @@ const Year2027TaiSuiRing = dynamic(
 );
 
 /**
- * 2027 丁未流年免費查詢《2027 流年年曆》（B 案・宣紙編輯排版）：
+ * 2027 丁未流年免費查詢《安太歲，也看水逆》（綜合運用 A 門面＋C 雙曆骨架＋B 親戚三題）：
  * 把一年排進日子——十二格月曆哪月推進、哪月慢行，逐月一頁白話，
  * 可下載 ICS 把推進／慢行月寫進自己的行事曆。六件大事保留，
  * 人類圖與星座占星各有詳細章（九中心／通道／權威、三巨頭／宮位／逆行雷達），
@@ -435,6 +435,7 @@ export function Year2027Tool() {
   const [copied, setCopied] = useState(false);
   const [decision, setDecision] = useState<string>("換工作");
   const [focusTopic, setFocusTopic] = useState<string | null>(null);
+  const [faction, setFaction] = useState<string | null>(null);
   const [shareTone, setShareTone] = useState<"playful" | "serious" | "invite">("playful");
   const [inviteCopied, setInviteCopied] = useState(false);
 
@@ -779,7 +780,10 @@ export function Year2027Tool() {
          `DESCRIPTION:${desc}`, "END:VEVENT"].join("\r\n")
       );
     };
-    pushEvent(2, 4, "立春・丁未年交棒", "2027 流年正式交棒，生肖以立春換年。GENSHU 流年年曆 https://www.genshu.app/2027");
+    pushEvent(2, 4, "立春・丁未年交棒", "2027 流年正式交棒，生肖以立春換年。安太歲也看水逆 https://www.genshu.app/2027");
+    // 天赦日 2027 六天：老一輩說適合重新開始（傳統曆書口徑，不賣不代辦）
+    ([[2,28],[4,29],[5,15],[7,14],[9,26],[12,11]] as const).forEach(([m,d]) =>
+      pushEvent(m, d, "天赦日・適合重新開始", "一年六次准你重來的日子：重開一件事、先跟自己和解。GENSHU 不賣化解商品。"));
     result.months.forEach((m, i) => {
       const month = i + 1;
       if (m.favorability === "旺運") pushEvent(month, 1, `推進月・${m.solarApprox}`, `${monthPlain(m, month - 1)} 節奏參考，不保證結果。`);
@@ -842,7 +846,7 @@ export function Year2027Tool() {
     ctx.fillText("2027", 90, 420);
     ctx.fillStyle = "rgb(20,19,17)";
     ctx.font = "600 66px 'Noto Serif TC', serif";
-    ctx.fillText(`${result.name}的 2027 年曆`, 96, 560);
+    ctx.fillText(`${result.name}・安太歲，也看水逆`, 96, 560);
     ctx.font = "600 54px 'Noto Serif TC', serif";
     ctx.fillStyle = "rgb(223,199,154)";
     ctx.fillText(yearLabel, 96, 660);
@@ -854,7 +858,7 @@ export function Year2027Tool() {
     ctx.font = "600 44px Georgia, serif";
     ctx.fillText("G E N S H U", 96, 1000);
     ctx.font = "36px 'Noto Serif TC', serif";
-    ctx.fillText("十二個月，哪月推進、哪月慢行？", 96, 1070);
+    ctx.fillText("東邊怎麼說，西邊怎麼說，你自己決定", 96, 1070);
     result.months.forEach((m, i) => {
       ctx.fillStyle = m.favorability === "旺運" ? "rgb(220,96,70)" : m.favorability === "宜守" ? "rgb(166,126,62)" : "rgb(58,109,102)";
       ctx.beginPath();
@@ -960,12 +964,25 @@ export function Year2027Tool() {
       <section aria-label="免費查詢 2027 流年" className="pt-14">
         <p className="text-[12px] font-medium tracking-[0.34em] text-[var(--accent-gold)]">起盤</p>
         <h2 className="font-serif-editorial mt-2 text-[28px] font-medium leading-snug">
-          三步，翻開你的 2027 年曆
+          三步，看你的 2027 雙曆
         </h2>
         <p className="mt-3 max-w-xl text-[15px] leading-[1.85] text-[var(--text-secondary)]">
-          寫名字、定生辰、翻開年曆。名字用姓名學真算，只留在這台裝置；出生時間不確定也可以，差別會老實標明。先給白話結論，術語收在摺疊裡。
+          寫名字、定生辰、對雙曆。名字用姓名學真算，只留在這台裝置；出生時間不確定也可以，差別會老實標明。先給白話結論，術語收在摺疊裡。
         </p>
         <MascotTrioChat />
+        <div className="mt-6 border border-[var(--border-subtle)] bg-[var(--bg-card)] px-4 py-4 sm:px-5">
+          <p className="font-serif-editorial text-[17px] font-medium">投票一下：2027 你是哪一派？</p>
+          <p className="mt-1 text-[13px] text-[var(--text-muted)]">去廟裡安太歲，手機裡看水逆——台灣人過年前都在做這兩件事，你呢？</p>
+          <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="2027 你是哪一派">
+            {["安太歲派", "水逆派", "兩個都怕", "都不信，但想看"].map((label) => (
+              <button key={label} type="button" onClick={() => setFaction(faction === label ? null : label)} aria-pressed={faction === label}
+                className={`min-h-[44px] touch-manipulation select-none rounded-full border px-4 text-[14.5px] transition-transform active:scale-95 ${faction === label ? "border-[var(--accent-brand)] bg-[var(--accent-brand)] font-medium text-[var(--bg-page)]" : "border-[var(--border-subtle)] text-[var(--text-secondary)]"}`}>
+                {label}
+              </button>
+            ))}
+          </div>
+          {faction ? <p className="mt-3 text-[14px] text-[var(--text-secondary)]">你是「{faction}」。查完把派別貼出去，看朋友站哪邊。</p> : null}
+        </div>
         <div className="mt-6 border border-[var(--border-subtle)] bg-[var(--bg-card)] px-4 py-4 sm:px-5">
           <p className="font-serif-editorial text-[17px] font-medium">先投票：2027 你最想先看哪一件？</p>
           <p className="mt-1 text-[13px] text-[var(--text-muted)]">選一件，查完年曆直接帶你去看那張卡。朋友通常先看戀愛或金錢，你呢？</p>
@@ -1010,7 +1027,7 @@ export function Year2027Tool() {
               <path d="M0,80 C120,45 240,95 360,65 C460,42 540,70 600,55 L600,120 L0,120 Z" fill="var(--accent-brand)" opacity="0.45" />
               <path d="M40,112 C180,82 320,104 560,78" fill="none" stroke="var(--accent-gold-ornament)" strokeWidth="1.5" />
             </svg>
-            <p className="relative text-[12px] tracking-[0.42em] text-[var(--accent-gold)]">GENSHU・2027 流年年曆</p>
+            <p className="relative text-[12px] tracking-[0.42em] text-[var(--accent-gold)]">GENSHU・安太歲，也看水逆</p>
             <p className="font-serif-editorial relative mt-2 min-h-[44px] text-[34px] font-medium leading-tight tracking-[0.14em]">
               {name.trim() || "你的名字"}
             </p>
@@ -1130,9 +1147,9 @@ export function Year2027Tool() {
       {result ? (
         <div ref={resultRef} className="scroll-mt-24 space-y-16">
           {/* 年曆揭曉：水柱＋活盤金線＋流月宮位，結論一句先行 */}
-          <section aria-label="2027 流年年曆" className="relative text-center">
+          <section aria-label="2027 東西方流年對照" className="relative text-center">
             <p className="text-[12px] font-medium tracking-[0.34em] text-[var(--accent-gold)]">
-              流年年曆・{result.name}的 2027
+              {result.name}的 2027・東西方對照
             </p>
             <h2 className="font-serif-editorial mt-4 text-[34px] font-semibold leading-snug sm:text-[42px]">
               {yearLabel}
@@ -1293,6 +1310,54 @@ export function Year2027Tool() {
                 出生時間未填，以正午估算；紫微命宮、人類圖與占星上升相關判讀僅供參考，補上時間會更準。
               </p>
             ) : null}
+          </section>
+
+          {/* 雙曆骨架：一本 2027，兩種曆 */}
+          <section aria-label="一本 2027，兩種曆" className="mx-auto max-w-xl text-left">
+            <p className="text-[12px] font-medium tracking-[0.34em] text-[var(--accent-gold)]">一本 2027，兩種曆</p>
+            <h2 className="font-serif-editorial mt-2 text-[26px] leading-snug">東邊怎麼說，西邊怎麼說</h2>
+            <div className="mt-5 grid gap-3 sm:grid-cols-2">
+              <div className="border border-[var(--border-subtle)] bg-[var(--bg-card)] px-4 py-4">
+                <p className="font-serif-editorial text-[16px]">東方曆・安太歲這一邊</p>
+                <p className="mt-2 text-[14.5px] leading-[1.85] text-[var(--text-secondary)]">
+                  {result.taiSuiTypes.length ? `你屬${result.zodiac}，今年${result.taiSuiTypes.map((x) => x.replace(/（.*）/g, "")).join("、")}——安太歲歸安太歲，日子自己過。` : `你屬${result.zodiac}，今年不沖太歲，東邊這欄相對平穩。`}
+                </p>
+                <p className="mt-2 text-[14.5px] leading-[1.85] text-[var(--text-secondary)]">
+                  天赦日今年有六天：2/28、4/29、5/15、7/14、9/26、12/11。老一輩說適合重新開始，一年六次准你重來——下載行事曆會一起寫進去。
+                </p>
+              </div>
+              <div className="border border-[var(--border-subtle)] bg-[var(--bg-card)] px-4 py-4">
+                <p className="font-serif-editorial text-[16px]">西方曆・看水逆這一邊</p>
+                <p className="mt-2 text-[14.5px] leading-[1.85] text-[var(--text-secondary)]">
+                  {result.retroWindows.length ? result.retroWindows.map((w) => `${w.planet}逆行 ${w.start}–${w.end}`).join("、") + "。逆行不是倒楣，是回頭整理期：合約多看兩眼，舊帳先清一清。" : "今年逆行窗口已在占星章攤開，翻成回頭整理期看就好。"}
+                </p>
+                <p className="mt-2 text-[14.5px] leading-[1.85] text-[var(--text-secondary)]">
+                  {agreeMonths.length ? `兩邊都說順的月份：${agreeMonths.map((m) => m.solarApprox).join("、")}。` : "今年兩邊同向的月份不明顯，靠節奏慢慢推。"}
+                  {cautionMonths.length ? `兩邊都說慢一點：${cautionMonths.map((m) => m.solarApprox).join("、")}。` : ""}
+                  說法不一樣的月份不強行統一，你自己決定。
+                </p>
+              </div>
+            </div>
+          </section>
+
+          {/* 親戚三題：過年回家小抄 */}
+          <section aria-label="除夕圍爐，親戚就問那三題" className="mx-auto max-w-xl text-left">
+            <p className="text-[12px] font-medium tracking-[0.34em] text-[var(--accent-gold)]">過年回家前先選一個</p>
+            <h2 className="font-serif-editorial mt-2 text-[26px] leading-snug">除夕圍爐，親戚就問那三題</h2>
+            <p className="mt-2 text-[14.5px] leading-[1.85] text-[var(--text-secondary)]">薪水多少？結婚了沒？年終領多少？先查好，今年這樣回——不用委屈自己配合，把話講清楚就好。</p>
+            <div className="mt-5 space-y-3">
+              {([["career", "「薪水多少？工作穩不穩？」"], ["love", "「結婚了沒？有沒有對象？」"], ["money", "「年終領多少？有沒有存錢？」"]] as const).map(([key, q]) => {
+                const topic = result.topics.find((x) => x.key === key);
+                if (!topic) return null;
+                return (
+                  <div key={key} className="border-l-2 border-[var(--accent-cinnabar)] bg-[var(--bg-card)] px-4 py-3.5">
+                    <p className="font-serif-editorial text-[16px] font-medium">{q}</p>
+                    <p className="mt-1.5 text-[14.5px] leading-[1.85] text-[var(--text-secondary)]">今年這樣回：{topic.conclusion}</p>
+                    <a href={`#topic-${key}`} className="mt-1 inline-flex min-h-[40px] items-center text-[14px] font-medium text-[var(--accent-brand)]">看{topic.title}那張卡 ↓</a>
+                  </div>
+                );
+              })}
+            </div>
           </section>
 
           <Year2027Topics topics={result.topics} focusTopic={focusTopic} />
