@@ -239,3 +239,155 @@ export function findZiweiQintianInsights(
   scored.sort((a, b) => b.score - a.score);
   return scored.slice(0, limit).map((s) => s.item);
 }
+
+/**
+ * 紫微四派並列對照專庫：三合派 × 飛星派 × 中州派 × 欽天四化
+ * 對應 DATABASE_ROADMAP 中期目標：四派同盤並列標來源、明示差異註解，不強制統一。
+ */
+export interface ZiweiFourSchoolComparison {
+  id: string;
+  topic: string;
+  sanheView: string;
+  feixingView: string;
+  zhongzhouView: string;
+  qintianView: string;
+  differenceNote: string;
+  eraNote: string;
+}
+
+export const ZIWEI_FOUR_SCHOOL_COMPARE_12_DB: ZiweiFourSchoolComparison[] = [
+  {
+    id: "zw4s-01",
+    topic: "命宮格局與個人底色",
+    sanheView: "以命宮、財帛、官祿、遷移三方四正之主星廟旺、輔煞會照定格局高低。",
+    feixingView: "重視命宮宮干四化飛入何宮，以及生年四化與命宮之交易線互動。",
+    zhongzhouView: "以六十星系雙星組合論本質，區分星系「堅毅／敏感／浮動」三種變調。",
+    qintianView: "先看來因宮落在何處，以生年四化象義界定一生核心劇本與角色定位。",
+    differenceNote: "三合與中州偏重「靜態星情結構」，飛星與欽天偏重「宮干能量流向與觸發條件」。",
+    eraNote: "古法常以仕途門第論貴賤，現代則對應專業影響力、創作自主權與跨界職涯彈性。",
+  },
+  {
+    id: "zw4s-02",
+    topic: "空宮借對宮主星之權重",
+    sanheView: "本宮無主星則全借對宮主星入駐，並視本宮輔煞與廟旺度評估穩定性。",
+    feixingView: "空宮仍保有獨立宮干與飛化軌跡，不因無主星而減弱四化飛宮力道。",
+    zhongzhouView: "借星以「七成力」起算，且特別注重本宮原駐六吉六煞對借星本質的改寫。",
+    qintianView: "空宮重看自化與對宮射入之向心象，無主星反而代表該宮彈性極高、隨境而轉。",
+    differenceNote: "空宮在不同派系裡解讀幅度最大：中州採折減借星，飛星與欽天則直讀宮干四化。",
+    eraNote: "現代社會裡空宮常反映高度跨領域適應力，適合顧問、策劃與多職能整合角色。",
+  },
+  {
+    id: "zw4s-03",
+    topic: "四化口徑分歧（壬干／庚干／癸干）",
+    sanheView: "多沿用《紫微斗數全書》古表（如壬干梁紫府武、庚干陽武同陰）。",
+    feixingView: "台灣北派飛星普遍採「壬梁紫左武、庚陽武陰同」，強調左輔右弼入四化之人事連動。",
+    zhongzhouView: "王亭之中州派採「壬梁紫左武、庚陽武府同」，注重天府化科對財庫信譽之修護。",
+    qintianView: "嚴格鎖定北派四化表配合宮位自化，壬干左輔化科與庚干太陰化科皆為關鍵人際訊號。",
+    differenceNote: "四化表差異直接改變流年與大限落點，實務盤面須先宣告採用口徑並對照驗證。",
+    eraNote: "透明揭露派系口徑差異可讓使用者核對過往大事件，找出最貼合自身的版本。",
+  },
+  {
+    id: "zw4s-04",
+    topic: "大限十年過宮與運勢轉換",
+    sanheView: "看大限三方四正星群強弱，與原局命盤疊合評斷十年整體順逆。",
+    feixingView: "以大限宮干四化飛入原局宮位，觀「大限祿追生年祿、大限忌沖本命忌」之應期。",
+    zhongzhouView: "重看「原局星系」遇「大限流曜（流昌曲魁鉞羊陀）」所觸發的星系轉化軌跡。",
+    qintianView: "以大限踏入來因宮或引動生年四化同象之宮位，定十年核心課題之啟動。",
+    differenceNote: "三合看十年氣候大盤，飛星與欽天專抓具體引爆年份與對應人事宮位。",
+    eraNote: "現代職場每三至五年即面臨技術與產業迭代，結合大限與流年可提前規劃轉型跑道。",
+  },
+  {
+    id: "zw4s-05",
+    topic: "向心自化與離心自化解讀",
+    sanheView: "古法少用自化概念，多以煞星（火星、鈴星、地空、地劫）論突發耗散。",
+    feixingView: "視自化出為「能量外洩、有始無終」，自化入（對宮射入）為「外部拉扯與介入」。",
+    zhongzhouView: "認為須先看原局星系本質是否堅穩，自化僅作輔助變動訊號，不單憑自化斷成敗。",
+    qintianView: "將離心自化視為「變化與破舊立新」，向心自化視為「資源回流與階段收斂」，為論事樞紐。",
+    differenceNote: "欽天派最重自化象義，三合與中州則將自化視為星情之外的次要動態指標。",
+    eraNote: "在快速變動的數位產業中，適度離心自化反而有助敏捷迭代，關鍵在制度化收尾。",
+  },
+  {
+    id: "zw4s-06",
+    topic: "財帛宮與資源累積模式",
+    sanheView: "看武曲、太陰、天府、祿存是否會照，重星曜生財屬性與守成力。",
+    feixingView: "看財帛宮飛祿入命／田宅（聚財）或飛忌沖兄弟／田宅（現金流承壓）。",
+    zhongzhouView: "細分「以技生財（機陰／天同）」、「以權生財（紫府）」與「險中求財（殺破狼）」三路。",
+    qintianView: "以「祿隨忌走」看財帛與田宅、福德的象義連結，鎖定能變現的長期痛點領域。",
+    differenceNote: "三合看賺錢天賦類型，飛星與欽天看現金流進出口與庫位留存率。",
+    eraNote: "當代財富涵蓋薪資、股權、智慧財產與數位訂閱現金流，田宅庫位亦對應長線資產配置。",
+  },
+  {
+    id: "zw4s-07",
+    topic: "官祿宮與職涯轉換策略",
+    sanheView: "視官祿主星判斷適合體制管理（紫府相）、創意輸出（機月同梁）或開創拓荒（殺破狼）。",
+    feixingView: "觀察官祿宮飛化與遷移、交友的互動，判斷適合獨立接案、大平台任職或創業帶隊。",
+    zhongzhouView: "結合「原局官祿星系」與大限流煞，提醒特定年份防組織內耗或誤信不實承諾。",
+    qintianView: "看生年化權／化科是否與官祿同線，界定你在團隊中自然承擔的權責角色。",
+    differenceNote: "四派對職涯方向常有高度共識，差異多落在「何時主動換跑道」的時間觸發點。",
+    eraNote: "古時官祿專指科舉仕途，現代則全面涵蓋專業職、自由工作、自媒體與創業組織。",
+  },
+  {
+    id: "zw4s-08",
+    topic: "夫妻宮與合夥關係張力",
+    sanheView: "看夫妻宮主星特質與桃花／輔煞，分析情感相處風格與理想伴侶氣質。",
+    feixingView: "看夫妻宮與命宮、福德宮之四化交易，觀察誰付出較多、資源是否互補。",
+    zhongzhouView: "強調「夫妻宮須連同福德宮並看」，因內在情緒品質決定婚姻與合夥的長久度。",
+    qintianView: "透過男女星體陰陽配位與來因四化，辨識關係中的核心互動課題與界線需求。",
+    differenceNote: "三合重伴侶個性畫像，中州重福德情緒底座，飛星與欽天重雙方權責與資源流向。",
+    eraNote: "現代親密關係重視平等協商與獨立空間，古書「剋夫剋妻」說法應轉譯為相處節奏磨合。",
+  },
+  {
+    id: "zw4s-09",
+    topic: "疾厄宮與身心修復節奏",
+    sanheView: "以疾厄宮主星五行對應中醫臟腑與體質傾向，提醒長期作息失衡處。",
+    feixingView: "以疾厄宮飛忌入命／遷或受大限化忌沖照，提示高負荷疲勞警戒期。",
+    zhongzhouView: "連同父母宮（遺傳基底）與福德宮（神經壓力）合參，強調情緒與體能互相牽動。",
+    qintianView: "視疾厄宮為「一六共宗」之命宮內在載體，反映潛意識壓力與自我保護機制。",
+    differenceNote: "四派皆能作為生活作息與減壓提醒，實務上須明確區隔為養生參考而非醫療診斷。",
+    eraNote: "現代人多屬神經緊繃、久坐與睡眠債問題，重點在於規律修復與及早就醫檢查。",
+  },
+  {
+    id: "zw4s-10",
+    topic: "田宅宮與不動產／團隊大本營",
+    sanheView: "看田宅宮天府、太陰、武曲、紫微與祿存，評斷置產條件與居家環境安定度。",
+    feixingView: "視田宅宮為「財之庫」，看財帛飛入田宅之祿權科忌以定存蓄與房產買賣時機。",
+    zhongzhouView: "認為田宅不僅指住家，亦反映公司規模、服務機構體質與家族氛圍。",
+    qintianView: "田宅四化與子女宮形成子田線，關聯家庭責任、合夥股權與長期基地建立。",
+    differenceNote: "三合側重居住與家族條件，飛星與中州進一步將田宅延伸為「企業據點與財庫」。",
+    eraNote: "現代資產除實體房地產外，也包含長線指數資產、品牌數位據點與核心團隊穩定度。",
+  },
+  {
+    id: "zw4s-11",
+    topic: "遷移宮與跨區／海外發展",
+    sanheView: "看遷移宮星曜是否強於命宮，以及天馬、天機、太陽等動星會照情況。",
+    feixingView: "看命宮飛化入遷移（主動向外拓展）與遷移飛化入命（外部貴人與市場主動找上門）。",
+    zhongzhouView: "以命遷一線評斷「留守本土 vs 異地發展」之環境適配與出外防範重點。",
+    qintianView: "若來因在遷移或遷移見生年祿權，人生重大機遇多透過跨界平台與遠距網絡促成。",
+    differenceNote: "四派一致將命遷線視為「對外形象與市場舞台」，差別在於動能由內發或由外引。",
+    eraNote: "遠距工作與全球網路讓「出外發展」不再受限於實體遷居，跨境數位業務亦屬遷移舞台。",
+  },
+  {
+    id: "zw4s-12",
+    topic: "福德宮與長期決策品質",
+    sanheView: "以福德宮主星看精神享受、興趣嗜好與面對壓力的內在消化能力。",
+    feixingView: "視福德為「財帛對宮（來財之源）」，福德飛化良性代表思維清晰帶動財源。",
+    zhongzhouView: "極度重視福德宮，認為同一組命宮星系因福德優劣而呈現截然不同的人生氣度。",
+    qintianView: "福德承載前瞻視野與價值信仰，其自化動態直接影響重大轉折時的取捨格局。",
+    differenceNote: "中州與飛星最強調福德對財運與婚姻的底層牽引，三合則多作為精神福氣參考。",
+    eraNote: "在資訊過載時代，福德宮對應專注力品質、審美判斷與情緒穩定度，是最高槓桿的護城河。",
+  },
+];
+
+export function findZiweiFourSchoolComparisons(keyword = "", limit = 4): ZiweiFourSchoolComparison[] {
+  const q = keyword.trim();
+  if (!q) return ZIWEI_FOUR_SCHOOL_COMPARE_12_DB.slice(0, limit);
+  return ZIWEI_FOUR_SCHOOL_COMPARE_12_DB.filter(
+    (row) =>
+      row.topic.includes(q) ||
+      row.sanheView.includes(q) ||
+      row.feixingView.includes(q) ||
+      row.zhongzhouView.includes(q) ||
+      row.qintianView.includes(q) ||
+      row.differenceNote.includes(q)
+  ).slice(0, limit);
+}

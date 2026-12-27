@@ -244,3 +244,191 @@ export function findBaziModernPracticeInsights(
   scored.sort((a, b) => b.score - a.score);
   return scored.slice(0, limit).map((s) => s.item);
 }
+
+/**
+ * 八字五派獨立判詞池與古今時代語境庫（格局 × 調候 × 盲派 × 旺衰 × 神煞）
+ * 對應 DATABASE_ROADMAP 中期目標：依 school 標示流派來源，並附 eraNote 古今語境對照。
+ */
+export type BaziSchoolId = "格局派" | "調候派" | "盲派" | "旺衰派" | "神煞派";
+
+export interface BaziFiveSchoolVerdict {
+  id: string;
+  school: BaziSchoolId;
+  sourceCanon: string;
+  theme: string;
+  keywords: string[];
+  schoolVerdict: string;
+  eraNote: string;
+  actionTip: string;
+}
+
+export const BAZI_FIVE_SCHOOL_VERDICTS_15_DB: BaziFiveSchoolVerdict[] = [
+  {
+    id: "bz5s-01",
+    school: "格局派",
+    sourceCanon: "《子平真詮・論用神成敗》",
+    theme: "月令提綱立格與相神護局",
+    keywords: ["月令", "格局", "相神", "正官", "正印", "成格"],
+    schoolVerdict: "月令當權之神決定人生主賽道，相神護衛得宜則格局清純，順勢專精即能站上領域前段班。",
+    eraNote: "古法重「一格清純」以應單一仕途，現代則對應核心專業定位清晰、避免過早分散副業精力。",
+    actionTip: "先鞏固月令所指向的主軸專長，把 70% 時間放在最能建立門檻的代表作上。",
+  },
+  {
+    id: "bz5s-02",
+    school: "格局派",
+    sourceCanon: "《子平真詮・論傷官》",
+    theme: "傷官佩印與傷官生財兩路",
+    keywords: ["傷官", "佩印", "生財", "創意", "專業"],
+    schoolVerdict: "傷官主才華鋒芒，佩印則以學養與制度約束靈感成名，生財則以產品化將創意轉為現金流。",
+    eraNote: "古書忌「傷官見官」怕觸犯官場尊卑，現代知識經濟與創意產業反而獎勵敢破框、懂商業化的專家。",
+    actionTip: "讓才華對接可驗證的客戶需求（生財）或專業認證背書（佩印），避免純靠口舌爭輸贏。",
+  },
+  {
+    id: "bz5s-03",
+    school: "格局派",
+    sourceCanon: "《子平真詮・論七殺》",
+    theme: "食神制殺與殺印相生",
+    keywords: ["七殺", "食神制殺", "殺印相生", "魄力", "轉化"],
+    schoolVerdict: "七殺代表高壓與外部挑戰，見食神則以技術與策略精準化解，見印星則化壓力為威望與決斷力。",
+    eraNote: "現代對應高張力管理、危機處理、新創拓荒與高競爭市場談判，壓力適度轉化即為領導力。",
+    actionTip: "接下高難度任務時，務必同步配置專業方法論（食神）與信任後盾（印星），切忌孤軍硬扛。",
+  },
+  {
+    id: "bz5s-04",
+    school: "調候派",
+    sourceCanon: "《窮通寶鑑・冬月調候》",
+    theme: "寒木寒水須丙火照暖",
+    keywords: ["調候", "冬月", "亥子丑", "丙火", "暖局"],
+    schoolVerdict: "生於亥子丑冬令氣寒水冷，盤面若得丙丁暖局照拂，內在視野與對外行動力才能真正舒展。",
+    eraNote: "調候對應現代人的心理環境溫度：選對陽光開放的團隊文化、高正向回饋的工作場景格外關鍵。",
+    actionTip: "多與樂觀務實的夥伴共事，並透過日照運動、穩定作息維持身心暖度與主動曝光。",
+  },
+  {
+    id: "bz5s-05",
+    school: "調候派",
+    sourceCanon: "《窮通寶鑑・夏月調候》",
+    theme: "炎夏燥土須壬癸潤澤",
+    keywords: ["調候", "夏月", "巳午未", "壬水", "癸水", "潤局"],
+    schoolVerdict: "生於巳午未火炎土燥之季，見壬癸水潤澤方能冷靜思考、蓄勢生發，避免因急躁過熱而耗損。",
+    eraNote: "現代高強度衝刺產業常令人過度燃燒，夏月盤面尤其需要數據冷檢、冷靜期與定期休假降溫。",
+    actionTip: "重大投資與簽約前強迫自己冷靜 24 小時，用數字清單平衡當下的熱情衝動。",
+  },
+  {
+    id: "bz5s-06",
+    school: "調候派",
+    sourceCanon: "《窮通寶鑑・春秋平調》",
+    theme: "春秋金木交衡與流通",
+    keywords: ["調候", "春月", "秋月", "寅卯", "申酉", "流通"],
+    schoolVerdict: "春木重疏土洩秀、秋金重火煉水淘，四季氣機各有所偏，補足最缺的那一環即可讓才華順暢變現。",
+    eraNote: "對應個人能力組合的短板補強：有創意者補交付流程、有執行力者補品牌敘事，流通即產生溢價。",
+    actionTip: "每季找出工作流程中最卡頓的一處瓶頸，透過工具或合作夥伴補足，讓整體效率倍增。",
+  },
+  {
+    id: "bz5s-07",
+    school: "盲派",
+    sourceCanon: "《盲派做功與賓主體系》",
+    theme: "制用結構與體用效率",
+    keywords: ["盲派", "做功", "制用", "體用", "效率"],
+    schoolVerdict: "盲派重「做功效率」：以主位工具（食傷、印、比劫）有效制伏或合入賓位財官，即為高回報結構。",
+    eraNote: "對應現代商業的「槓桿率」：不比誰工時長，比的是誰能用系統、品牌與產品架構高效換取市場價值。",
+    actionTip: "檢視目前最花時間的工作項目，把重複勞力轉為可複製模板或自動化流程。",
+  },
+  {
+    id: "bz5s-08",
+    school: "盲派",
+    sourceCanon: "《盲派開庫與穿害法》",
+    theme: "四墓庫開闔與資源收斂",
+    keywords: ["盲派", "開庫", "墓庫", "辰戌丑未", "變現"],
+    schoolVerdict: "盤中帶庫代表資源儲藏量可觀，逢合看歸屬、逢沖看啟用，開庫之年常迎來資產躍升或專案收成。",
+    eraNote: "對應長期累積的專業作品庫、投資部位與客戶資料庫，平時低調沉澱、對準市場窗口一次變現。",
+    actionTip: "建立可持續累積的資產庫與作品集，在關鍵流年果斷完成商業定價與收尾。",
+  },
+  {
+    id: "bz5s-09",
+    school: "盲派",
+    sourceCanon: "《盲派象法取用》",
+    theme: "日支夫妻宮與內在資源底座",
+    keywords: ["盲派", "日支", "主位", "伴侶", "根基"],
+    schoolVerdict: "日支緊貼日主，既是親密關係場域也是最直接的貼身資源庫，其合沖動態深刻影響日常穩定感。",
+    eraNote: "古法單從婚姻好壞論日支，現代同時涵蓋居家環境、核心合夥人與個人日常能量補給站。",
+    actionTip: "優先把生活環境與最親近的 1–2 位夥伴關係經營順暢，外在事業自然更有底氣。",
+  },
+  {
+    id: "bz5s-10",
+    school: "旺衰派",
+    sourceCanon: "《滴天髓闡微・體用強弱》",
+    theme: "身強任財官與順勢發揮",
+    keywords: ["旺衰", "身強", "任財官", "食傷", "承載力"],
+    schoolVerdict: "日主得令通根而氣勢飽滿，具備承接大專案與高目標的體力，宜透過食傷輸出與財官目標引導動能。",
+    eraNote: "高能量體質在現代最怕缺乏清晰目標而散耗，主動設定具挑戰性的里程碑反而更能激發狀態。",
+    actionTip: "大膽承接主導權與公開目標，同時透過團隊分工釋放過剩的控制欲。",
+  },
+  {
+    id: "bz5s-11",
+    school: "旺衰派",
+    sourceCanon: "《神峰通考・病藥說》",
+    theme: "身弱藉印比借勢與精準聚焦",
+    keywords: ["旺衰", "身弱", "印星", "比劫", "借勢", "病藥"],
+    schoolVerdict: "日主偏弱時忌多線耗散，善用印星（知識、背書、平台）與比劫（優質夥伴）借力，同樣能走出穩健大局。",
+    eraNote: "現代協作經濟非常友善身弱盤：善用專業團隊、成熟平台與健康作息，就能以小博大。",
+    actionTip: "把資源集中在單一高價值賽道，善用合作分工與工具槓桿，避免單打獨鬥透支體力。",
+  },
+  {
+    id: "bz5s-12",
+    school: "旺衰派",
+    sourceCanon: "《滴天髓・從象與專旺》",
+    theme: "順勢從格與專旺聚焦",
+    keywords: ["從格", "專旺", "順勢", "聚焦", "趨勢"],
+    schoolVerdict: "當全局五行氣勢高度集中一端時，順應強勢氣流發展遠勝逆向硬拉，專注單一領域最易出類拔萃。",
+    eraNote: "對應現代「長板理論」與順應大時代浪潮：選對成長型產業並極致放大天賦長板，勝過補平所有短板。",
+    actionTip: "順著自己最順手且市場需求正旺的趨勢加速，別花力氣去跟不適合自己的賽道較勁。",
+  },
+  {
+    id: "bz5s-13",
+    school: "神煞派",
+    sourceCanon: "《三命通會・論諸神煞》",
+    theme: "天乙貴人與文昌學堂輔助象",
+    keywords: ["神煞", "天乙貴人", "文昌", "學堂", "貴人"],
+    schoolVerdict: "天乙貴人主關鍵時刻得人點撥解圍，文昌學堂主語文表達、系統學習與考證研發之靈巧度。",
+    eraNote: "神煞屬輔助象義，須配合四柱主結構共看；現代對應高信任人脈網絡與持續學習寫作力。",
+    actionTip: "多主動記錄洞見、樂於分享專業，能讓貴人更容易看見你並開啟雙向互助。",
+  },
+  {
+    id: "bz5s-14",
+    school: "神煞派",
+    sourceCanon: "《星平會海・驛馬桃花論》",
+    theme: "驛馬奔騰與咸池桃花人緣",
+    keywords: ["神煞", "驛馬", "桃花", "跨區", "魅力", "社群"],
+    schoolVerdict: "驛馬代表移動力、外勤與跨區資源流動；桃花主審美感、親和力與公眾舞台之自然吸睛度。",
+    eraNote: "古時交通不便把驛馬視為奔波、把桃花視為浮動；現代則是跨境業務、公關品牌與內容影響力的絕佳資產。",
+    actionTip: "把桃花轉化為個人品牌美感與客戶好感度，把驛馬轉化為跨城市／跨國合作機會。",
+  },
+  {
+    id: "bz5s-15",
+    school: "神煞派",
+    sourceCanon: "《三命通會・華蓋將星論》",
+    theme: "華蓋清思與將星統御",
+    keywords: ["神煞", "華蓋", "將星", "哲思", "領導", "美學"],
+    schoolVerdict: "華蓋主獨立哲思、藝術品味與深度專注力；將星主臨場定力、專案統籌與團隊核心向心力。",
+    eraNote: "古書曾說華蓋孤高，但在當代原創設計、研究研發、心理諮商與策略架構領域卻是稀缺深度天賦。",
+    actionTip: "為自己保留固定深度思考與創作時間，並把獨到洞察轉化為團隊易懂的行動藍圖。",
+  },
+];
+
+export function findBaziFiveSchoolVerdicts(
+  school?: BaziSchoolId,
+  keyword = "",
+  limit = 5
+): BaziFiveSchoolVerdict[] {
+  const q = keyword.trim();
+  return BAZI_FIVE_SCHOOL_VERDICTS_15_DB.filter((row) => {
+    if (school && row.school !== school) return false;
+    if (!q) return true;
+    return (
+      row.theme.includes(q) ||
+      row.schoolVerdict.includes(q) ||
+      row.eraNote.includes(q) ||
+      row.keywords.some((k) => k.includes(q))
+    );
+  }).slice(0, limit);
+}

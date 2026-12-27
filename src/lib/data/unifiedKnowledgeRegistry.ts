@@ -99,9 +99,10 @@ import { TAIWEI_GUSUI_20_CANONS, TAIWEI_GUSUI_DEEP_CANONS } from "./ziweiTaiweiG
 import { VALENS_BONATTI_18_CANONS, AGRIPPA_PLANETARY_7_DB } from "./astroValensBonattiCanonDB";
 import { THOTH_POLLACK_22_MAJORS } from "./tarotThothPollackCanonDB";
 import { MEIHUA_QIANZAODU_16_CANONS, MEIHUA_TIYONG_DEEP_CANONS } from "./ichingMeihuaQianzaoduCanonDB";
-import { BAZI_LIANG_MANGPAI_MODERN_20_DB } from "./baziLiangMangpaiModernDB";
-import { ZIWEI_QINTIAN_ZIHUA_MODERN_20_DB } from "./ziweiQintianZihuaModernDB";
-import { ASTRO_MODERN_PSYCH_TRANSIT_20_DB } from "./astroModernPsychTransitDB";
+import { BAZI_LIANG_MANGPAI_MODERN_20_DB, BAZI_FIVE_SCHOOL_VERDICTS_15_DB } from "./baziLiangMangpaiModernDB";
+import { ZIWEI_QINTIAN_ZIHUA_MODERN_20_DB, ZIWEI_FOUR_SCHOOL_COMPARE_12_DB } from "./ziweiQintianZihuaModernDB";
+import { ASTRO_MODERN_PSYCH_TRANSIT_20_DB, ASTRO_THREE_LENSES_12_DB } from "./astroModernPsychTransitDB";
+import { MARSEILLE_TAROT_22_MAJOR_DB } from "./tarotDeepSystemsDB";
 import { TAROT_MODERN_GREER_WEN_20_DB } from "./tarotModernGreerWenDB";
 import { HD_GENEKEYS_MODERN_18_DB } from "./humanDesignGeneKeysModernDB";
 import { FENGSHUI_TAKASHIMA_VEDIC_MODERN_18_DB } from "./fengShuiShenTakashimaVedicModernDB";
@@ -218,8 +219,8 @@ export function getKnowledgeBaseStats(): KnowledgeBaseStats {
     { key: "tarot78", label: "1910 偉特塔羅全牌組（含正逆位）", count: TAROT_78_DECK.length + TAROT_COURT_PIP_RELATION_DB.length, domain: "塔羅" },
     {
       key: "tarot_visual_jung",
-      label: "78 張偉特圖像密碼・實圖三軸互動與榮格雙面原型庫",
-      count: Object.keys(TAROT_78_VISUAL_JUNG_DB).length + Object.keys(RWS_PICTORIAL_78_DB).length + THOTH_POLLACK_22_MAJORS.length + TAROT_MODERN_GREER_WEN_20_DB.length,
+      label: "78 張偉特圖像密碼・實圖三軸互動・馬賽 22 大牌並列視角與榮格雙面原型庫",
+      count: Object.keys(TAROT_78_VISUAL_JUNG_DB).length + Object.keys(RWS_PICTORIAL_78_DB).length + THOTH_POLLACK_22_MAJORS.length + TAROT_MODERN_GREER_WEN_20_DB.length + MARSEILLE_TAROT_22_MAJOR_DB.length,
       domain: "塔羅榮格",
     },
     {
@@ -287,7 +288,7 @@ export function getKnowledgeBaseStats(): KnowledgeBaseStats {
         MANGPAI_FIVE_ZUOGONG_DB.length +
         YUANHAI_QIANLI_12_VERSES.length +
         QIANLI_10_TENGOD_CANONS.length +
-        ZAOHUA_10_DAYMASTER_CANONS.length + BAZI_LIANG_MANGPAI_MODERN_20_DB.length + BAZI_LANJIANG_YUZHAO_24_DB.length + BAZI_TEMPORAL_HARD_RULES.length + TWELVE_LIFE_STAGES_DB.length + TWELVE_STAGE_SEASONAL_PASSAGES_DB.length + WUXING_JINGJI_CORE_DB.length + LANTAI_MIAOXUAN_CORE_DB.length,
+        ZAOHUA_10_DAYMASTER_CANONS.length + BAZI_LIANG_MANGPAI_MODERN_20_DB.length + BAZI_FIVE_SCHOOL_VERDICTS_15_DB.length + BAZI_LANJIANG_YUZHAO_24_DB.length + BAZI_TEMPORAL_HARD_RULES.length + TWELVE_LIFE_STAGES_DB.length + TWELVE_STAGE_SEASONAL_PASSAGES_DB.length + WUXING_JINGJI_CORE_DB.length + LANTAI_MIAOXUAN_CORE_DB.length,
       domain: "八字經典原典",
     },
     {
@@ -315,7 +316,7 @@ export function getKnowledgeBaseStats(): KnowledgeBaseStats {
         Object.keys(ZIWEI_SIHUA_48_DB).length +
         ZIWEI_DUAL_STAR_24_DB.length +
         ZIWEI_SIXTY_STAR_SYSTEMS_DB.length +
-        TAIWEI_GUSUI_20_CANONS.length + TAIWEI_GUSUI_DEEP_CANONS.length + ZIWEI_QINTIAN_ZIHUA_MODERN_20_DB.length + ZIWEI_DOUSHU_GUJI_20_DB.length + Object.keys(ZIWEI_TWELVE_PALACE_CANONS).length + Object.keys(ZIWEI_STAR_CLASSICAL_BASIS_DB).length + Object.keys(SIX_DOMAIN_CANON_DB).length + Object.keys(ZIWEI_STAR_DOMAIN_DEEP_DB).length * 6 + ZIWEI_83_PATTERNS_DB.length + Object.keys(TWENTY_EIGHT_MANSIONS_DB).length,
+        TAIWEI_GUSUI_20_CANONS.length + TAIWEI_GUSUI_DEEP_CANONS.length + ZIWEI_QINTIAN_ZIHUA_MODERN_20_DB.length + ZIWEI_FOUR_SCHOOL_COMPARE_12_DB.length + ZIWEI_DOUSHU_GUJI_20_DB.length + Object.keys(ZIWEI_TWELVE_PALACE_CANONS).length + Object.keys(ZIWEI_STAR_CLASSICAL_BASIS_DB).length + Object.keys(SIX_DOMAIN_CANON_DB).length + Object.keys(ZIWEI_STAR_DOMAIN_DEEP_DB).length * 6 + ZIWEI_83_PATTERNS_DB.length + Object.keys(TWENTY_EIGHT_MANSIONS_DB).length,
       domain: "紫微古賦",
     },
     {
@@ -379,7 +380,7 @@ export function getKnowledgeBaseStats(): KnowledgeBaseStats {
         DOROTHEUS_TRIPLICITY_4_DB.length +
         LILLY_HOUSE_RULER_12_DB.length +
         BONATTI_6_CONSIDERATIONS_DB.length +
-        VALENS_BONATTI_18_CANONS.length + AGRIPPA_PLANETARY_7_DB.length + AGRIPPA_ELEMENTAL_4_DB.length + ASTRO_MODERN_PSYCH_TRANSIT_20_DB.length + HD_GENEKEYS_MODERN_18_DB.length + ASTRO_FIRMICUS_MANILIUS_18_DB.length + ZHANGGUO_XINGZONG_CORE_DB.length + XINGXUE_DACHENG_CORE_DB.length + XINGMING_SUYUAN_CORE_DB.length + XINGMING_ZONGKUO_CORE_DB.length,
+        VALENS_BONATTI_18_CANONS.length + AGRIPPA_PLANETARY_7_DB.length + AGRIPPA_ELEMENTAL_4_DB.length + ASTRO_MODERN_PSYCH_TRANSIT_20_DB.length + ASTRO_THREE_LENSES_12_DB.length + HD_GENEKEYS_MODERN_18_DB.length + ASTRO_FIRMICUS_MANILIUS_18_DB.length + ZHANGGUO_XINGZONG_CORE_DB.length + XINGXUE_DACHENG_CORE_DB.length + XINGMING_SUYUAN_CORE_DB.length + XINGMING_ZONGKUO_CORE_DB.length,
       domain: "星盤與人類圖",
     },
     {
@@ -1997,6 +1998,19 @@ export function searchUnifiedKnowledge(rawQuery: string, limit = 18): UnifiedSea
     }
   }
 
+  for (const bz5 of BAZI_FIVE_SCHOOL_VERDICTS_15_DB) {
+    if (bz5.theme.includes(q) || bz5.school.includes(q) || bz5.schoolVerdict.includes(q) || bz5.eraNote.includes(q) || bz5.keywords.some((k) => k.includes(q)) || q.includes("五派") || q.includes("時代語境")) {
+      hits.push({
+        id: bz5.id,
+        source: `${bz5.school}・${bz5.sourceCanon}`,
+        title: `八字${bz5.school}：${bz5.theme}`,
+        subtitle: bz5.eraNote,
+        snippet: `${bz5.schoolVerdict} ${bz5.actionTip}`,
+        targetTab: "jiazi",
+      });
+    }
+  }
+
   for (const qt of ZIWEI_QINTIAN_ZIHUA_MODERN_20_DB) {
     if (qt.title.includes(q) || qt.sourceBook.includes(q) || qt.coreMechanism.includes(q) || qt.triggerTags.some((k) => k.includes(q)) || q.includes("欽天") || q.includes("來因宮") || q.includes("自化")) {
       hits.push({
@@ -2005,6 +2019,19 @@ export function searchUnifiedKnowledge(rawQuery: string, limit = 18): UnifiedSea
         title: `${qt.category}：${qt.title}`,
         subtitle: qt.modernLifeManifestation,
         snippet: `${qt.coreMechanism} ${qt.practicalStrategy}`,
+        targetTab: "ziwei",
+      });
+    }
+  }
+
+  for (const zw4 of ZIWEI_FOUR_SCHOOL_COMPARE_12_DB) {
+    if (zw4.topic.includes(q) || zw4.sanheView.includes(q) || zw4.feixingView.includes(q) || zw4.zhongzhouView.includes(q) || zw4.qintianView.includes(q) || zw4.differenceNote.includes(q) || q.includes("四派") || q.includes("三合") || q.includes("中州")) {
+      hits.push({
+        id: zw4.id,
+        source: "紫微四派並列對照（三合×飛星×中州×欽天）",
+        title: `紫微四派對照：${zw4.topic}`,
+        subtitle: zw4.eraNote,
+        snippet: `三合：${zw4.sanheView} 飛星：${zw4.feixingView} 中州：${zw4.zhongzhouView} 欽天：${zw4.qintianView} 差異：${zw4.differenceNote}`,
         targetTab: "ziwei",
       });
     }
@@ -2019,6 +2046,32 @@ export function searchUnifiedKnowledge(rawQuery: string, limit = 18): UnifiedSea
         subtitle: ap.modernManifestation,
         snippet: `${ap.psychMechanism} ${ap.growthAction}`,
         targetTab: "numhd",
+      });
+    }
+  }
+
+  for (const a3 of ASTRO_THREE_LENSES_12_DB) {
+    if (a3.topic.toLowerCase().includes(q) || a3.keywords.some((k) => k.toLowerCase().includes(q)) || a3.hellenisticClassical.includes(q) || a3.evolutionaryAstrology.includes(q) || q.includes("演化占星") || q.includes("三視角")) {
+      hits.push({
+        id: a3.id,
+        source: "西洋占星三視角對照（古典×心理×演化）",
+        title: `占星三視角：${a3.topic}`,
+        subtitle: a3.eraNote,
+        snippet: `古典：${a3.hellenisticClassical} 心理：${a3.modernPsychological} 演化：${a3.evolutionaryAstrology} ${a3.practicalIntegration}`,
+        targetTab: "numhd",
+      });
+    }
+  }
+
+  for (const tdm of MARSEILLE_TAROT_22_MAJOR_DB) {
+    if (tdm.zhTitle.includes(q) || tdm.frenchTitle.toLowerCase().includes(q) || tdm.coreReading.includes(q) || tdm.rwsContrastNote.includes(q) || q.includes("馬賽") || q.includes("marseille")) {
+      hits.push({
+        id: tdm.id,
+        source: tdm.school,
+        title: `馬賽塔羅 ${tdm.marseilleRoman} · ${tdm.zhTitle}（${tdm.frenchTitle}）`,
+        subtitle: tdm.rwsContrastNote,
+        snippet: `${tdm.gazeAndGeometry} ${tdm.coreReading} ${tdm.practicalCue}`,
+        targetTab: "tarot78",
       });
     }
   }

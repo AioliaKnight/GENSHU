@@ -240,3 +240,154 @@ export function findAstroModernPsychInsights(
   scored.sort((a, b) => b.score - a.score);
   return scored.slice(0, limit).map((s) => s.item);
 }
+
+/**
+ * 西洋占星三視角並列對照專庫：古典希臘占星 × 現代心理占星 × 演化占星
+ * 對應 DATABASE_ROADMAP 中期目標：三視角並列標來源與古今時代語境（eraNote）。
+ */
+export interface AstroThreeLensesComparison {
+  id: string;
+  topic: string;
+  keywords: string[];
+  hellenisticClassical: string;
+  modernPsychological: string;
+  evolutionaryAstrology: string;
+  eraNote: string;
+  practicalIntegration: string;
+}
+
+export const ASTRO_THREE_LENSES_12_DB: AstroThreeLensesComparison[] = [
+  {
+    id: "a3l-01",
+    topic: "太陽落點與生命核心動能",
+    keywords: ["太陽", "Sun", "自我", "晝夜派", "核心"],
+    hellenisticClassical: "日間盤主光體，重點檢視廟旺失勢、宮位得力與是否受吉星接納，定社會能見度與事業支撐。",
+    modernPsychological: "象徵意識核心、自我認同與想在世界活出的主導原型，需透過具體創造逐步長出自信。",
+    evolutionaryAstrology: "代表此生用來整合靈魂意圖的當下發光載具，連結南北交點主軸以活出真實使命。",
+    eraNote: "古典多從外在地位與父系資源論太陽，現代心理與演化視角更強調自我實現與內在主權。",
+    practicalIntegration: "確認太陽所在宮位領域，每週固定投入時間在能讓你感到坦然發光的核心作品上。",
+  },
+  {
+    id: "a3l-02",
+    topic: "月亮落點與情緒安全底座",
+    keywords: ["月亮", "Moon", "情緒", "安全感", "夜間盤"],
+    hellenisticClassical: "夜間盤主光體，掌管身體節律、日常生活起伏與財富留存，並以新月滿月盈虧判盛衰。",
+    modernPsychological: "反映早期依附模式、情緒反射與身心充電需求，月亮安頓後理性決策才能穩定運作。",
+    evolutionaryAstrology: "承載潛意識情感記憶與慣性安撫策略，透過覺察情緒觸發點逐步走出重複循環。",
+    eraNote: "結合現代神經科學與依附理論，月亮視角成為情緒減壓與日常節律設計的核心指標。",
+    practicalIntegration: "建立符合月亮星座氣質的每日下班儀式，先安撫身心疲勞再回應高張力訊息。",
+  },
+  {
+    id: "a3l-03",
+    topic: "土星相位與長期結構養成",
+    keywords: ["土星", "Saturn", "紀律", "壓力", "結構"],
+    hellenisticClassical: "夜間盤較易顯現阻滯與延遲，日間盤得位則主長久根基、工程實業與時間累積之權威。",
+    modernPsychological: "指向內在嚴苛評審與自卑防禦，經過刻意練習後往往成為個人最紮實的專業護城河。",
+    evolutionaryAstrology: "象徵現實界線的雕塑者，要求把抽象理想落地為負責任的承諾與可持續秩序。",
+    eraNote: "古典將土星列為外在考驗之星，當代則視其為長期複利與成熟專家必經的養成期。",
+    practicalIntegration: "把土星所在宮位當作十年長線修煉場，用穩定可執行的每週習慣取代短期衝刺。",
+  },
+  {
+    id: "a3l-04",
+    topic: "木星相位與資源擴張邊界",
+    keywords: ["木星", "Jupiter", "擴張", "貴人", "機會"],
+    hellenisticClassical: "日間盤第一吉星，落角宮或廟旺處主貴人提攜、名望放大與財務豐厚。",
+    modernPsychological: "代表意義感、探索熱情與樂觀信念，同時提醒過旺時可能低估執行細節與風險上限。",
+    evolutionaryAstrology: "引導個體透過跨文化學習、哲學視野與真誠分享，突破狹隘的恐懼與匱乏敘事。",
+    eraNote: "現代商業環境機會與雜訊並存，木星優勢須搭配篩選標準才能把機會轉成淨利。",
+    practicalIntegration: "善用木星宮位建立跨界連結與教學分享，同時為每個擴張行動設下資源停損線。",
+  },
+  {
+    id: "a3l-05",
+    topic: "火星相位與行動／衝突管理",
+    keywords: ["火星", "Mars", "行動", "衝突", "界線"],
+    hellenisticClassical: "夜間盤得時者主果斷勇氣與開創執行力；日間盤失勢則須防急躁摩擦與意外損耗。",
+    modernPsychological: "象徵健康攻擊性、界線主張與追求欲望的動能，壓抑過久易轉為被動攻擊或內耗。",
+    evolutionaryAstrology: "作為靈魂意願的前鋒執行官，透過每一次主動選擇與試錯來釐清真正渴望的方向。",
+    eraNote: "現代團隊協作強調「對事不對人的界線表達」，火星能量轉向目標推進即可大幅降低人際摩擦。",
+    practicalIntegration: "透過規律體能運動與明確任務截止日疏導火星動能，遇到分歧先對齊共同目標。",
+  },
+  {
+    id: "a3l-06",
+    topic: "金星相位與價值定價／親密關係",
+    keywords: ["金星", "Venus", "關係", "美學", "定價"],
+    hellenisticClassical: "夜間盤第一吉星，掌管人緣和諧、藝術品位、合作締約與順暢收益。",
+    modernPsychological: "反映個人自我價值感、審美偏好與關係裡期待被珍惜的方式，決定定價與互動底氣。",
+    evolutionaryAstrology: "引導個體從依賴他人認可走向穩固的自我傾聽，建立對等且彼此滋養的深度連結。",
+    eraNote: "現代創作者與品牌經濟高度重視美學辨識度與信任感，金星落點直接對應產品品味與定價策略。",
+    practicalIntegration: "清楚定義自身專業的合理定價與合作條件，不為維繫表面和氣而過度讓渡底線。",
+  },
+  {
+    id: "a3l-07",
+    topic: "水星相位與思考、溝通及交易",
+    keywords: ["水星", "Mercury", "溝通", "寫作", "合約"],
+    hellenisticClassical: "掌管商業貿易、文書契據、算數與技能傳播，重視是否受太陽焦傷或處於逆行檢核期。",
+    modernPsychological: "描繪資訊吸收與邏輯組織風格，決定一個人如何學習、說服他人與處理複雜對話。",
+    evolutionaryAstrology: "協助把深層直覺與經驗轉譯為清澈語言，破除舊有認知偏見並開啟彈性思考。",
+    eraNote: "數位與 AI 時代裡，清晰提問、結構化寫作與合約審閱能力已成為水星的核心變現管道。",
+    practicalIntegration: "重要溝通與報價一律保留書面紀錄，並依自身水星節奏安排閱讀與輸出的黃金時段。",
+  },
+  {
+    id: "a3l-08",
+    topic: "南北交點軸線（Rahu / Ketu）",
+    keywords: ["北交點", "南交點", "月交點", "慣性", "成長"],
+    hellenisticClassical: "視北交點為放大增勢點、南交點為收斂減損點，觀察行星合軸對名利消長之影響。",
+    modernPsychological: "南交點對應早已熟練的舒適圈能力，北交點指向略有生疏卻能帶來鮮明活力的新領域。",
+    evolutionaryAstrology: "演化占星核心軸線：以南交點既有底氣為起點，有意識地跨向北交點完成此生平衡整合。",
+    eraNote: "成熟成長同時保留南交點天賦，帶著既有專長升級至北交點的新舞台。",
+    practicalIntegration: "盤點南交點讓你駕輕就熟的舊工具，刻意將其中 20% 時間投入北交點對應的新能力。",
+  },
+  {
+    id: "a3l-09",
+    topic: "冥王星與深度轉化課題",
+    keywords: ["冥王星", "Pluto", "轉化", "權力", "蛻變"],
+    hellenisticClassical: "古典七政體系不含三王星，實務上對應八宮資源重組與火星／土星高強度轉折格局。",
+    modernPsychological: "揭露深層控制焦慮、心理陰影與高強度專注力，適合深度研究、心理洞察與危機翻盤。",
+    evolutionaryAstrology: "代表深層安全感執著與徹底蛻變軸心，透過放下過度掌控長出不可動搖的內在力量。",
+    eraNote: "將冥王星張力導向深度專研、結構改造與資產風控，能避免在人際裡演成權力拔河。",
+    practicalIntegration: "察覺自己對某件事產生強烈焦慮或控制欲時，先拆解可控與不可控項目並建立透明規則。",
+  },
+  {
+    id: "a3l-10",
+    topic: "上升點（ASC）與命主星定位",
+    keywords: ["上升", "ASC", "命主星", "第一宮", "形象"],
+    hellenisticClassical: "上升點與命主星為全盤舵手，命主星飛入之宮位即指出人生最自然投入的核心戰場。",
+    modernPsychological: "代表面對陌生環境時的第一反應面具與行動風格，也是他人對你的第一眼氣場印象。",
+    evolutionaryAstrology: "作為靈魂探索外在世界的介面，幫助個體在嘗試與回饋中逐步校準真實自我定位。",
+    eraNote: "現代個人品牌與職場第一印象高度吻合上升點與命主星落宮，善用它能降低溝通阻力。",
+    practicalIntegration: "把命主星所在宮位視為自我充電與主導發力的核心場域，主動為自己設計合拍舞台。",
+  },
+  {
+    id: "a3l-11",
+    topic: "天頂（MC）與社會志業舞台",
+    keywords: ["天頂", "MC", "十宮", "事業", "志業"],
+    hellenisticClassical: "第十宮為最高顯耀角宮，檢視十宮主與中天附近行星，判社會聲譽、職位高度與公眾交付。",
+    modernPsychological: "象徵渴望對社會留下的可見貢獻與成就感來源，常在三十歲土星回歸前後日益清晰。",
+    evolutionaryAstrology: "指向將內在成長轉譯為公共服務與群體價值的實踐出口，平衡個人抱負與社會責任。",
+    eraNote: "現代職涯不再綁定單一職稱，天頂對應的是你長期累積的個人信譽、代表作與影響力半徑。",
+    practicalIntegration: "定期檢視目前工作是否正在累積你的長期公共代表作，讓每年努力都能疊加成口碑資產。",
+  },
+  {
+    id: "a3l-12",
+    topic: "歲運推進（Annual Profections）與行運疊合",
+    keywords: ["歲運推進", "Profections", "行運", "流年主星", "週期"],
+    hellenisticClassical: "每年依年齡順移一宮找出當年度「歲主星（Lord of the Year）」，精準聚焦該年核心主題與行運觸發。",
+    modernPsychological: "結合外行星行運（土星、木星、三王星），解讀當年度內在心理議題與外在生活事件之同步共振。",
+    evolutionaryAstrology: "將重要行運與交點回歸視為階段成長考題，提醒順應生命節奏做減法或升級。",
+    eraNote: "歲運推進＋現代行運雙軌並看，能把龐雜的流年相位收斂為 1–2 個最值得關注的年度主線。",
+    practicalIntegration: "每年先看當年歲主星落宮與行運土／木重點，把年度三個最大目標對齊當季順風窗口。",
+  },
+];
+
+export function findAstroThreeLenses(keyword = "", limit = 4): AstroThreeLensesComparison[] {
+  const q = keyword.trim().toLowerCase();
+  if (!q) return ASTRO_THREE_LENSES_12_DB.slice(0, limit);
+  return ASTRO_THREE_LENSES_12_DB.filter(
+    (row) =>
+      row.topic.toLowerCase().includes(q) ||
+      row.keywords.some((k) => k.toLowerCase().includes(q)) ||
+      row.hellenisticClassical.includes(q) ||
+      row.modernPsychological.includes(q) ||
+      row.evolutionaryAstrology.includes(q)
+  ).slice(0, limit);
+}
