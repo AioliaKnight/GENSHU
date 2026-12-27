@@ -2,13 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PublicSiteMasthead } from "@/components/layout/PublicSiteMasthead";
 import { Year2027Tool } from "@/components/year2027/Year2027Tool";
+
+import { Year2027Stage } from "@/components/year2027/Year2027Stage";
 import { buildYear2027Metadata } from "@/lib/seoRoutes";
 
 export const metadata: Metadata = buildYear2027Metadata();
 export const dynamic = "force-static";
 
 /**
- * 2027 丁未流年免費查詢導流頁（宣紙晨光・儀式版）：
+ * 2027 丁未流年免費查詢導流頁（宣紙晨光・3D 儀式版）：
  * 四章儀式——入場看地形、寫下出生那一天、三系統逐一點亮、
  * 十二月主河收尾落印。八字、紫微、占星三系統真引擎並列標來源，
  * 不給未驗證分數，不焦慮逼單、不限時、不保證改運。立春換年明示。
@@ -29,6 +31,7 @@ export default function Year2027Page() {
                 "radial-gradient(58% 42% at 72% 22%, var(--accent-cinnabar-bg) 0%, transparent 62%), radial-gradient(70% 55% at 18% 78%, var(--accent-brand-bg) 0%, transparent 65%)",
             }}
           />
+          <Year2027Stage />
           {/* 年輪：緩轉的金環與刻度 */}
           <svg
             aria-hidden="true"

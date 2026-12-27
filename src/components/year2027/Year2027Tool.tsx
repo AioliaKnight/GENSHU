@@ -18,6 +18,7 @@ interface MonthItem {
 }
 
 interface Year2027Result {
+  name: string;
   zodiac: string;
   dayMaster: string;
   baziGanZhi: string;
@@ -108,6 +109,7 @@ function OrbitChart({ jupiterLon, saturnLon }: { jupiterLon: number; saturnLon: 
 }
 
 export function Year2027Tool() {
+  const [name, setName] = useState("");
   const [date, setDate] = useState("");
   const [time, setTime] = useState("");
   const [gender, setGender] = useState<"female" | "male">("female");
@@ -119,11 +121,12 @@ export function Year2027Tool() {
 
   useEffect(() => () => timers.current.forEach((t) => window.clearTimeout(t)), []);
 
+  const validName = name.trim().length >= 1 && name.trim().length <= 24;
   const validDate = /^\d{4}-\d{2}-\d{2}$/.test(date) && !Number.isNaN(Date.parse(date));
   const busy = casting >= 0;
 
   async function runQuery() {
-    if (!validDate || busy) return;
+    if (!validName || !validDate || busy) return;
     setError("");
     setResult(null);
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -169,6 +172,7 @@ export function Year2027Tool() {
 
       const annual = bazi.annualTransit;
       const computed: Year2027Result = {
+        name: name.trim(),
         zodiac: bazi.zodiac,
         dayMaster: `${bazi.dayMaster.gan}${bazi.dayMaster.element}`,
         baziGanZhi: annual?.ganZhi ?? "丁未",
@@ -245,7 +249,7 @@ export function Year2027Tool() {
     ctx.fillText("2027", 90, 430);
     ctx.fillStyle = "rgb(20,19,17)";
     ctx.font = "600 64px 'Noto Serif TC', serif";
-    ctx.fillText("新的一年，先看清地形。", 96, 560);
+    ctx.fillText(`${result.name}，先看清地形。`, 96, 560);
     ctx.font = "44px 'Noto Serif TC', serif";
     ctx.fillStyle = "rgb(58,109,102)";
     ctx.fillText(`丁未年・屬${result.zodiac}・日主${result.dayMaster}`, 96, 680);
@@ -276,19 +280,44 @@ export function Year2027Tool() {
       <section aria-label="免費查詢 2027 流年" className="pt-14">
         <p className="text-[12px] font-medium tracking-[0.34em] text-[var(--accent-gold)]">第二章・起盤</p>
         <h2 className="font-serif-editorial mt-2 text-[28px] font-medium leading-snug">
-          寫下你出生的那一天
+          寫下你的名字與出生那一天
         </h2>
         <p className="mt-3 max-w-xl text-[15px] leading-[1.9] text-[var(--text-secondary)]">
-          就這三格。時間不確定也可以，盤照樣排得出來，差別我們會老實標明。
+          名字會刻在你的 2027 地圖與分享卡上，只留在這台裝置。時間不確定也可以，差別我們會老實標明。
         </p>
 
-        <div className="relative mt-8 border border-[var(--border-subtle)] bg-[var(--bg-card)] px-5 py-6 shadow-[inset_0_0_0_1px_var(--card-inner-sheen)] sm:px-8 sm:py-8">
+        <ol aria-label="儀式進度" className="mt-7 flex items-center gap-2 text-[12px] tracking-[0.18em]">
+          {["入場", "起盤", "地形", "主河"].map((step, i) => {
+            const active = result ? i <= 3 : busy ? i <= 1 : i === 0;
+            return (
+              <li key={step} className="flex flex-1 items-center gap-2">
+                <span className={`grid h-7 w-7 shrink-0 place-items-center rounded-full border text-[12px] ${active ? "border-[var(--accent-cinnabar)] bg-[var(--accent-cinnabar)] text-[var(--seal-paper)]" : "border-[var(--border-subtle)] text-[var(--text-muted)]"}`}>{i + 1}</span>
+                <span className={active ? "text-[var(--text-main)]" : "text-[var(--text-muted)]"}>{step}</span>
+                {i < 3 ? <span aria-hidden="true" className="h-px flex-1 bg-[var(--accent-gold-ornament)] opacity-50" /> : null}
+              </li>
+            );
+          })}
+        </ol>
+        <div className="relative mt-6 border [transform-style:preserve-3d] shadow-[0_24px_60px_-24px_var(--accent-brand)] border-[var(--border-subtle)] bg-[var(--bg-card)] px-5 py-6 shadow-[inset_0_0_0_1px_var(--card-inner-sheen)] sm:px-8 sm:py-8">
           <span aria-hidden="true" className="absolute left-0 top-0 h-5 w-5 border-l-2 border-t-2 border-[var(--accent-gold-ornament)]" />
           <span aria-hidden="true" className="absolute right-0 top-0 h-5 w-5 border-r-2 border-t-2 border-[var(--accent-gold-ornament)]" />
           <span aria-hidden="true" className="absolute bottom-0 left-0 h-5 w-5 border-b-2 border-l-2 border-[var(--accent-gold-ornament)]" />
           <span aria-hidden="true" className="absolute bottom-0 right-0 h-5 w-5 border-b-2 border-r-2 border-[var(--accent-gold-ornament)]" />
 
           <div className="space-y-5">
+            <label className="flex items-center justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
+              <span className="text-[15px] text-[var(--text-muted)]">你的名字</span>
+              <input
+                type="text"
+                value={name}
+                maxLength={24}
+                autoComplete="name"
+                placeholder="刻在地圖上的名字"
+                onChange={(e) => setName(e.target.value)}
+                aria-label="你的名字"
+                className="mingli-field min-h-[44px] w-44 rounded-lg px-3 text-base sm:w-56"
+              />
+            </label>
             <label className="flex items-center justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
               <span className="text-[15px] text-[var(--text-muted)]">出生日期</span>
               <input
@@ -335,7 +364,7 @@ export function Year2027Tool() {
           <button
             type="button"
             onClick={runQuery}
-            disabled={!validDate || busy}
+            disabled={!validName || !validDate || busy}
             className="mt-7 min-h-[56px] w-full rounded-full bg-[var(--text-main)] text-[17px] font-semibold tracking-[0.12em] text-[var(--bg-page)] disabled:opacity-40"
           >
             {busy ? "正在起盤…" : "免費查詢 2027 流年"}
@@ -374,14 +403,14 @@ export function Year2027Tool() {
 
       {result ? (
         <div ref={resultRef} className="scroll-mt-24 space-y-16">
-          {/* 第三章・你的地形 */}
+          {/* 第三章・{result.name}的地形 */}
           <section aria-label="2027 年度總覽" className="relative text-center">
-            <p className="text-[12px] font-medium tracking-[0.34em] text-[var(--accent-gold)]">第三章・你的地形</p>
+            <p className="text-[12px] font-medium tracking-[0.34em] text-[var(--accent-gold)]">第三章・{result.name}的地形</p>
             <p aria-hidden="true" className="font-serif-editorial mt-6 text-[64px] font-semibold leading-none text-[var(--accent-brand)] sm:text-[84px]">
               屬{result.zodiac}
             </p>
             <h2 className="font-serif-editorial mt-4 text-[24px] font-medium leading-snug">
-              丁未年，你的地形長這樣
+              {result.name}，丁未年你的地形長這樣
             </h2>
             {result.baziSummary ? (
               <p className="mx-auto mt-5 max-w-xl text-left text-[15px] leading-[1.95] text-[var(--text-secondary)]">
@@ -397,7 +426,7 @@ export function Year2027Tool() {
           </section>
 
           <section aria-label="三系統並列" className="space-y-14">
-            <article className="relative">
+            <article className="relative rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 shadow-[0_20px_50px_-28px_var(--accent-brand)] transition-transform duration-500 [transform:perspective(900px)_rotateX(1.5deg)] hover:[transform:perspective(900px)_rotateX(0deg)_translateY(-4px)] sm:p-7">
               <ChapterHead mark="壹" eyebrow="八字・流年" title={`流年${result.baziGanZhi}，與你的日主相遇`} />
               <p className="mt-5 text-[14px] tracking-wide text-[var(--text-muted)]">
                 日主{result.dayMaster}・{result.baziTenGods}
@@ -419,7 +448,7 @@ export function Year2027Tool() {
               </div>
             </article>
 
-            <article className="relative">
+            <article className="relative rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 shadow-[0_20px_50px_-28px_var(--accent-brand)] transition-transform duration-500 [transform:perspective(900px)_rotateX(1.5deg)] hover:[transform:perspective(900px)_rotateX(0deg)_translateY(-4px)] sm:p-7">
               <ChapterHead mark="貳" eyebrow="紫微・流年" title={`流年命宮行入${result.ziweiPalace}`} />
               <p className="mt-5 text-[14px] tracking-wide text-[var(--text-muted)]">
                 大限行{result.ziweiDecadal}
@@ -446,9 +475,9 @@ export function Year2027Tool() {
               </ul>
             </article>
 
-            <article className="relative">
+            <article className="relative rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 shadow-[0_20px_50px_-28px_var(--accent-brand)] transition-transform duration-500 [transform:perspective(900px)_rotateX(1.5deg)] hover:[transform:perspective(900px)_rotateX(0deg)_translateY(-4px)] sm:p-7">
               <ChapterHead mark="參" eyebrow="占星・行運" title="木星與土星，今年走在哪裡" />
-              <div className="mt-7">
+              <div className="mt-7 [transform:perspective(800px)_rotateX(12deg)]">
                 <OrbitChart jupiterLon={result.jupiterLon} saturnLon={result.saturnLon} />
                 <p className="mt-2 text-center text-[12px] text-[var(--text-muted)]">2027 年中黃道位置・實算行運</p>
               </div>
@@ -492,7 +521,7 @@ export function Year2027Tool() {
                   }}
                 />
                 {result.months.map((month, i) => (
-                  <li key={`${month.solarApprox}-${month.ganZhi}`} className="relative pb-7 last:pb-1">
+                  <li key={`${month.solarApprox}-${month.ganZhi}`} className="relative pb-7 last:pb-1 [transform:perspective(700px)_rotateX(2deg)]">
                     <span
                       aria-hidden="true"
                       className="absolute -left-10 top-1.5 block rounded-full sm:-left-14"
@@ -525,7 +554,7 @@ export function Year2027Tool() {
               onClick={downloadShareCard}
               className="min-h-[54px] w-full rounded-full border border-[var(--accent-brand)] text-[16px] font-semibold tracking-[0.1em] text-[var(--accent-brand)]"
             >
-              下載我的 2027 分享卡
+              下載{result.name}的 2027 分享卡
             </button>
             <nav aria-label="延伸閱讀" className="flex flex-wrap gap-x-6 gap-y-1">
               <Link href="/overview" className="inline-flex min-h-[40px] items-center text-[15px] font-medium text-[var(--accent-brand)]">
