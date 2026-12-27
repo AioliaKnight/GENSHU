@@ -99,11 +99,11 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `src/lib/engines/baziSiheEngine.ts` | 349 | — | 5 | `src/components/panels/bazi/BaziSiheAuditCard.tsx`, `src/lib/engines/baziEngine.ts`, `src/lib/engines/baziFiveSchoolReasoningEngine.ts`, `src/lib/engines/index.ts` | `src/components/panels/bazi/BaziSiheAuditCard.tsx` | — |
 | `src/lib/engines/bindruneEngine.ts` | 1401 | — | 6 | `scripts/tests/04-editorial-guards.mjs`, `src/components/panels/BindruneStudio.tsx`, `src/components/panels/CrystalBraceletStudio.tsx`, `src/lib/engines/crystalBraceletEngine.ts` | `src/components/panels/BindruneStudio.tsx`, `src/components/panels/CrystalBraceletStudio.tsx` | `scripts/tests/04-editorial-guards.mjs` |
 | `src/lib/engines/bindruneTransliterator.ts` | 123 | — | 1 | `src/lib/engines/bindruneEngine.ts` | — | — |
-| `src/lib/engines/birthInputResolver.ts` | 30 | — | 4 | `src/components/panels/compat/VedicAndHdCompatSection.tsx`, `src/lib/engines/compatibilityEngine.ts`, `src/lib/engines/index.ts`, `src/lib/engines/multiSystemEngine.ts` | `src/components/panels/compat/VedicAndHdCompatSection.tsx` | `scripts/tests/04-editorial-guards.mjs` |
+| `src/lib/engines/birthInputResolver.ts` | 30 | — | 3 | `src/lib/engines/compatibilityEngine.ts`, `src/lib/engines/index.ts`, `src/lib/engines/multiSystemEngine.ts` | — | `scripts/tests/04-editorial-guards.mjs` |
 | `src/lib/engines/classicalConstants.ts` | 155 | — | 11 | `src/lib/engines/astroDeepAnalysisEngine.ts`, `src/lib/engines/astroPatternsEngine.ts`, `src/lib/engines/baziClassicalMechanismEngine.ts`, `src/lib/engines/compatibilityEngine.ts` | — | — |
 | `src/lib/engines/classicalProseComposer.ts` | 1075 | — | 14 | `scripts/tests/04-editorial-guards.mjs`, `src/components/panels/fengshui/LuopanInsightTabs.tsx`, `src/components/panels/QimenStudioPanel.tsx`, `src/components/panels/ziwei/ZiWeiClassicsAndSiHuaSection.tsx` | `src/components/panels/fengshui/LuopanInsightTabs.tsx`, `src/components/panels/QimenStudioPanel.tsx`, `src/components/panels/ziwei/ZiWeiClassicsAndSiHuaSection.tsx` | `scripts/tests/04-editorial-guards.mjs` |
 | `src/lib/engines/companyNamingEngine.ts` | 576 | — | 2 | `src/components/panels/naming/CompanyNamingWorkspace.tsx`, `src/lib/engines/index.ts` | `src/components/panels/naming/CompanyNamingWorkspace.tsx` | — |
-| `src/lib/engines/compatibilityEngine.ts` | 1229 | — | 3 | `scripts/benchmark-copy-diversity.mjs`, `src/lib/engines/index.ts`, `src/lib/engines/multiSystemEngine.ts` | — | `scripts/tests/04-editorial-guards.mjs` |
+| `src/lib/engines/compatibilityEngine.ts` | 934 | — | 3 | `scripts/benchmark-copy-diversity.mjs`, `src/lib/engines/index.ts`, `src/lib/engines/multiSystemEngine.ts` | — | `scripts/tests/04-editorial-guards.mjs` |
 | `src/lib/engines/computationalMetaphysicsEngine.ts` | 2 | shim | 17 | `scripts/tests/02-living-chart.mjs`, `src/components/panels/ActiveInferenceCompassCard.tsx`, `src/components/panels/ForecastAuditLedgerCard.tsx`, `src/components/panels/living-chart/LivingChart3DObservatoryHero.tsx` | `src/components/panels/ActiveInferenceCompassCard.tsx`, `src/components/panels/ForecastAuditLedgerCard.tsx`, `src/components/panels/living-chart/LivingChart3DObservatoryHero.tsx`, `src/components/panels/living-chart/LivingChart3DPrimitives.tsx` | `scripts/tests/02-living-chart.mjs` |
 | `src/lib/engines/crossVerificationEngine.ts` | 1607 | >1500L | 2 | `src/lib/engines/index.ts`, `src/lib/engines/multiSystemEngine.ts` | — | `scripts/tests/04-editorial-guards.mjs` |
 | `src/lib/engines/crossVerificationProvenance.ts` | 78 | — | 2 | `src/lib/engines/crossVerificationEngine.ts`, `src/lib/engines/overallSynthesisEngine.ts` | — | — |
@@ -173,7 +173,7 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `src/lib/engines/tarotDecisionEngine.ts` | 221 | — | 1 | `scripts/tests/01-classic-engines.mjs` | — | `scripts/tests/01-classic-engines.mjs` |
 | `src/lib/engines/tarotEngine.ts` | 1841 | >1500L | 9 | `scripts/benchmark-copy-diversity.mjs`, `scripts/tests/01-classic-engines.mjs`, `src/app/api/tarot/route.ts`, `src/components/panels/tarot/TarotRitualStage.tsx` | `src/app/api/tarot/route.ts`, `src/components/panels/tarot/TarotRitualStage.tsx`, `src/components/panels/TarotDeckPicker.tsx`, `src/components/panels/TarotPanel.tsx` | `scripts/tests/01-classic-engines.mjs` |
 | `src/lib/engines/trueSolarTime.ts` | 355 | — | 11 | `scripts/tests/01-classic-engines.mjs`, `src/components/common/birth-profile/BirthProfileFormSteps.tsx`, `src/components/common/birth-profile/birthProfileHelpers.ts`, `src/components/common/birth-profile/QuickBirthChartBar.tsx` | `src/components/StudioAppClient.tsx` | `scripts/tests/01-classic-engines.mjs` |
-| `src/lib/engines/vedicYogaAndCompatEngine.ts` | 695 | — | 7 | `scripts/tests/01-classic-engines.mjs`, `scripts/tests/03-api-and-routes.mjs`, `src/components/panels/astro/AstroPatternsAndProfectionCard.tsx`, `src/components/panels/compat/VedicAndHdCompatSection.tsx` | `src/components/panels/astro/AstroPatternsAndProfectionCard.tsx`, `src/components/panels/compat/VedicAndHdCompatSection.tsx` | `scripts/tests/01-classic-engines.mjs`, `scripts/tests/03-api-and-routes.mjs` |
+| `src/lib/engines/vedicYogaAndCompatEngine.ts` | 690 | — | 6 | `scripts/tests/01-classic-engines.mjs`, `src/components/panels/astro/AstroPatternsAndProfectionCard.tsx`, `src/components/panels/compat/VedicAndHdCompatSection.tsx`, `src/lib/engines/aiChartExportEngine.ts` | `src/components/panels/astro/AstroPatternsAndProfectionCard.tsx`, `src/components/panels/compat/VedicAndHdCompatSection.tsx` | `scripts/tests/01-classic-engines.mjs` |
 | `src/lib/engines/xuankongAndBazhaiEngine.ts` | 340 | — | 4 | `scripts/tests/01-classic-engines.mjs`, `src/components/home-direction/HomeDirectionTool.tsx`, `src/components/panels/fengshui/XuanKongBaZhaiCard.tsx`, `src/lib/engines/index.ts` | `src/components/panels/fengshui/XuanKongBaZhaiCard.tsx` | `scripts/tests/01-classic-engines.mjs` |
 | `src/lib/engines/yangzhaiGuaEngine.ts` | 135 | — | 3 | `scripts/tests/01-classic-engines.mjs`, `src/components/panels/fengshui/YangzhaiGuaCard.tsx`, `src/lib/engines/index.ts` | `src/components/panels/fengshui/YangzhaiGuaCard.tsx` | `scripts/tests/01-classic-engines.mjs` |
 | `src/lib/engines/ziweiChartPostureEngine.ts` | 368 | — | 2 | `scripts/tests/01-classic-engines.mjs`, `src/components/panels/ziwei/ZiWeiChartPostureCard.tsx` | `src/components/panels/ziwei/ZiWeiChartPostureCard.tsx` | `scripts/tests/01-classic-engines.mjs` |
@@ -190,7 +190,7 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `src/lib/renderers/onboardingMonographRenderer.ts` | 528 | — | 2 | `src/components/onboarding/OnboardingArtCards.tsx`, `src/components/onboarding/RitualOnboardingClient.tsx` | — | `scripts/tests/03-api-and-routes.mjs` |
 | `src/lib/renderers/shareCardRenderer.ts` | 400 | — | 3 | `src/components/common/DestinyShareCardModal.tsx`, `src/lib/engines/index.ts`, `src/lib/engines/shareCardRenderer.ts` | — | `scripts/tests/04-editorial-guards.mjs` |
 
-## 6. Layer · `src/components/panels` (133)
+## 6. Layer · `src/components/panels` (132)
 
 | Module | Lines | Flags | Importers | Key callers | Related routes / panels | Tests |
 | :--- | ---: | :--- | ---: | :--- | :--- | :--- |
@@ -219,10 +219,9 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `src/components/panels/BaziPanel.tsx` | 1645 | >1500L | 1 | `src/components/StudioAppClient.tsx` | `src/components/StudioAppClient.tsx` | `scripts/tests/03-api-and-routes.mjs`, `scripts/tests/04-editorial-guards.mjs` |
 | `src/components/panels/BindruneAtelierPage.tsx` | 91 | — | 1 | `src/components/StudioAppClient.tsx` | `src/components/StudioAppClient.tsx` | — |
 | `src/components/panels/BindruneStudio.tsx` | 1697 | >1500L | 1 | `src/components/panels/BindruneAtelierPage.tsx` | `src/components/panels/BindruneAtelierPage.tsx` | `scripts/tests/04-editorial-guards.mjs` |
-| `src/components/panels/compat/SharedForecastAndCompositeSection.tsx` | 277 | — | 1 | `src/components/panels/CompatibilityStudioPanel.tsx` | `src/components/panels/CompatibilityStudioPanel.tsx` | — |
-| `src/components/panels/compat/VedicAndHdCompatSection.tsx` | 227 | — | 1 | `src/components/panels/CompatibilityStudioPanel.tsx` | `src/components/panels/CompatibilityStudioPanel.tsx` | — |
-| `src/components/panels/CompatibilityStudioPanel.tsx` | 1090 | — | 1 | `src/components/panels/CompatTimingPage.tsx` | `src/components/panels/CompatTimingPage.tsx` | `scripts/tests/04-editorial-guards.mjs` |
-| `src/components/panels/CompatTimingPage.tsx` | 246 | — | 2 | `src/components/panels/CompatibilityStudioPanel.tsx`, `src/components/StudioAppClient.tsx` | `src/components/panels/CompatibilityStudioPanel.tsx`, `src/components/StudioAppClient.tsx` | `scripts/tests/03-api-and-routes.mjs` |
+| `src/components/panels/compat/VedicAndHdCompatSection.tsx` | 195 | — | 1 | `src/components/panels/CompatibilityStudioPanel.tsx` | `src/components/panels/CompatibilityStudioPanel.tsx` | — |
+| `src/components/panels/CompatibilityStudioPanel.tsx` | 962 | — | 1 | `src/components/panels/CompatTimingPage.tsx` | `src/components/panels/CompatTimingPage.tsx` | `scripts/tests/04-editorial-guards.mjs` |
+| `src/components/panels/CompatTimingPage.tsx` | 164 | — | 1 | `src/components/StudioAppClient.tsx` | `src/components/StudioAppClient.tsx` | `scripts/tests/03-api-and-routes.mjs` |
 | `src/components/panels/CrossAndToolsPanel.tsx` | 126 | — | 1 | `src/components/StudioAppClient.tsx` | `src/components/StudioAppClient.tsx` | — |
 | `src/components/panels/CrossVerificationPanel.tsx` | 2079 | >1500L | 1 | `src/components/panels/CrossAndToolsPanel.tsx` | `src/components/panels/CrossAndToolsPanel.tsx` | `scripts/tests/04-editorial-guards.mjs` |
 | `src/components/panels/CrystalAmuletPage.tsx` | 84 | — | 1 | `src/components/StudioAppClient.tsx` | `src/components/StudioAppClient.tsx` | — |
@@ -441,7 +440,7 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `scripts/test-engines.mjs` | 128 | — | 0 | — | — | — |
 | `scripts/tests/01-classic-engines.mjs` | 3609 | >1500L | 0 | — | — | — |
 | `scripts/tests/02-living-chart.mjs` | 1215 | — | 0 | — | — | — |
-| `scripts/tests/03-api-and-routes.mjs` | 692 | — | 0 | — | — | — |
+| `scripts/tests/03-api-and-routes.mjs` | 653 | — | 0 | — | — | — |
 | `scripts/tests/04-editorial-guards.mjs` | 1157 | — | 0 | — | — | — |
 | `scripts/tests/05-golden-and-fuzz.mjs` | 489 | — | 0 | — | — | — |
 | `scripts/tests/06-story-parser.mjs` | 107 | — | 1 | `scripts/tests/03-api-and-routes.mjs` | — | `scripts/tests/03-api-and-routes.mjs` |

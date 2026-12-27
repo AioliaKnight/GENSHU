@@ -3,7 +3,6 @@ import Link from "next/link";
 import { PublicSiteMasthead } from "@/components/layout/PublicSiteMasthead";
 import { Year2027Tool } from "@/components/year2027/Year2027Tool";
 
-import { Year2027Stage } from "@/components/year2027/Year2027Stage";
 import { buildYear2027Metadata } from "@/lib/seoRoutes";
 
 export const metadata: Metadata = buildYear2027Metadata();
@@ -11,8 +10,8 @@ export const dynamic = "force-static";
 
 /**
  * 2027 丁未流年免費查詢導流頁（宣紙晨光・3D 儀式版）：
- * 四章儀式——入場看地形、寫下出生那一天、三系統逐一點亮、
- * 十二月主河收尾落印。八字、紫微、占星三系統真引擎並列標來源，
+ * 太歲環版——先查沖不沖太歲（3D 太歲環揭曉），再攤開三系統
+ * 與十二月主河收尾落印。太歲、八字、紫微、占星真引擎並列標來源，
  * 不給未驗證分數，不焦慮逼單、不限時、不保證改運。立春換年明示。
  */
 export default function Year2027Page() {
@@ -31,7 +30,6 @@ export default function Year2027Page() {
                 "radial-gradient(58% 42% at 72% 22%, var(--accent-cinnabar-bg) 0%, transparent 62%), radial-gradient(70% 55% at 18% 78%, var(--accent-brand-bg) 0%, transparent 65%)",
             }}
           />
-          <Year2027Stage />
           {/* 年輪：緩轉的金環與刻度 */}
           <svg
             aria-hidden="true"
@@ -85,20 +83,48 @@ export default function Year2027Page() {
               先看清地形。
             </p>
             <p className="mt-6 max-w-xl text-[16px] leading-[1.95] text-[var(--text-secondary)]">
-              丁未年的火與土，會落在你命盤的哪一宮？八字、紫微、占星三套系統，
-              同一張桌上攤開給你看——免費查詢，不用註冊，先看再說。
+              今年誰沖太歲？屬羊值太歲、屬牛正沖、屬狗刑破、屬鼠害太歲。
+              輸入名字與生日，先查你的太歲關係，再攤開八字、紫微、占星——免費查詢，不用註冊。
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-3">
               <a
                 href="#ritual"
                 className="inline-flex min-h-[52px] items-center rounded-full bg-[var(--text-main)] px-8 text-[16px] font-semibold tracking-wide text-[var(--bg-page)]"
               >
-                開始看我的 2027
+                免費查我沖太歲嗎
               </a>
               <p className="text-[13px] leading-relaxed text-[var(--text-muted)]">
                 三分鐘看完・資料不離開裝置
               </p>
             </div>
+            <ul aria-label="2027 犯太歲生肖" className="mt-9 flex flex-wrap gap-2.5">
+              {[
+                ["羊", "值太歲"],
+                ["牛", "沖＋刑"],
+                ["狗", "刑＋破"],
+                ["鼠", "害太歲"],
+              ].map(([animal, label]) => (
+                <li key={animal} className="flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] py-1.5 pl-1.5 pr-4">
+                  <span aria-hidden="true" className="font-serif-editorial grid h-8 w-8 place-items-center rounded-full bg-[var(--accent-cinnabar)] text-[15px] font-semibold text-[var(--seal-paper)]">{animal}</span>
+                  <span className="text-[14px] font-medium">{label}</span>
+                </li>
+              ))}
+              <li className="flex items-center rounded-full border border-[var(--border-subtle)] px-4 py-1.5 text-[14px] text-[var(--text-muted)]">
+                其他生肖不沖太歲
+              </li>
+            </ul>
+            <dl className="mt-8 grid max-w-xl grid-cols-3 gap-px overflow-hidden rounded-lg border border-[var(--border-subtle)] bg-[var(--border-subtle)]">
+              {[
+                ["流年干支", "丁未・火生土"],
+                ["值年太歲", "繆丙大將軍"],
+                ["立春交棒", "2027/2/4"],
+              ].map(([term, value]) => (
+                <div key={term} className="bg-[var(--bg-card)] px-3.5 py-3">
+                  <dt className="text-[12px] tracking-[0.18em] text-[var(--text-muted)]">{term}</dt>
+                  <dd className="font-serif-editorial mt-1 text-[15px] font-medium">{value}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
 
           {/* 山稜與河 */}
