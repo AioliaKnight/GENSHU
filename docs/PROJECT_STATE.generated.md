@@ -7,8 +7,8 @@
 
 | Metric | Live Value | Source of Truth |
 | :--- | :--- | :--- |
-| **Package Version / SW Cache** | `12.388.0` (`v12.388`) / `v82` | `package.json` · `public/sw.js` |
-| **SEO Release Timestamp** | `2026-12-26T00:00:00.000Z` | `src/lib/seoRoutes.ts` (`SITE_RELEASE_LASTMOD`) |
+| **Package Version / SW Cache** | `12.389.0` (`v12.389`) / `v82` | `package.json` · `public/sw.js` |
+| **SEO Release Timestamp** | `2026-12-27T00:00:00.000Z` | `src/lib/seoRoutes.ts` (`SITE_RELEASE_LASTMOD`) |
 | **Audited Classical & Narrative DBs** | **108 modules** (`3898.6 KB` / `59,430 lines`) | `src/lib/data/kbManifest.generated.ts` |
 | **Deterministic Engine Modules** | **103 files** | `src/lib/engines/**/*.ts` |
 | **Serverless API Endpoints** | **20 routes** (+ `/auth/callback`) | `src/app/api/**/route.ts` |

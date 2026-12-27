@@ -2,6 +2,10 @@
 
 > Active recent releases (`v12.230`–latest). Older historical releases are preserved in [`docs/archive/CHANGELOG_ARCHIVE.md`](./docs/archive/CHANGELOG_ARCHIVE.md).
 
+## [12.389.0] - 2026-12-27
+### Changed
+- **動畫庫評估進專案（只進一個，不盲加）**：Motion（framer-motion 包裝層、專案已用）、Konva（無編輯器需求）、gifenc（停滯且無 GIF 出口）不引入，理由記入 DEVIATIONS；Anime.js 5.1.0 動態載入活盤星河，主曲線描繪入場、三十天星點依序亮起，減少動態偏好與載入失敗時直接完整顯示。引擎與曲線資料不動。
+
 ## [12.388.0] - 2026-12-27
 ### Changed
 - **十脈典籍百科彈窗手機閱讀重構**（Lee 真機截圖：彈窗難讀難查，上一批百科頁重構未覆蓋此組件）：標題與說明縮為單行；10 個分類等分格子改兩層分類（第一層按閱讀意圖分「術語／古籍書庫／系統圖鑑／資料庫」，系統圖鑑內第二層才展開紫微、64卦、塔羅等 7 系統）；搜尋框放大至 48px、16px 字級、短提示；熱門檢索 9→3；術語分類手機改下拉選單（桌面保留 chip），子篩選觸控拉高至 40px；術語 167 筆全渲染改首批 12 筆分批展開，卡片標題 16px、摘要 14px/1.75 行高，詳解與實戰判讀收合點開讀（搜尋時自動展開），加 content-visibility 捲動效能；切換分類捲動重置回頂。引擎與條目內容不動。

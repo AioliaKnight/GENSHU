@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { Solar } from "lunar-typescript";
 import { ArrowLeft, CheckCircle2, Sparkles } from "lucide-react";
@@ -134,6 +134,50 @@ export function LivingImmersiveJourney({
   const [moodToday, setMoodToday] = useState<{ valence: number; arousal: number } | null>(null);
 
   const safeAnswers: PsychSuiteAnswers = psychAnswers ?? { ocean: {}, jung8: {}, decision: {} };
+  const riverSvgRef = useRef<SVGSVGElement | null>(null);
+
+  // 星河入場：Anime.js 動態載入描繪主曲線、星點依序亮起（僅活盤 chunk 載入）。
+  // 失敗或偏好減少動態時曲線直接完整顯示，不藏內容。
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let cancelled = false;
+    let revert: (() => void) | undefined;
+    import("animejs")
+      .then(({ animate, stagger, svg }) => {
+        const root = riverSvgRef.current;
+        if (cancelled || !root) return;
+        const mainPath = root.querySelector<SVGPathElement>("[data-river-main]");
+        const dots = root.querySelectorAll<SVGCircleElement>("[data-river-dot]");
+        const animations: Array<{ revert: () => void }> = [];
+        if (mainPath) {
+          animations.push(
+            animate(svg.createDrawable(mainPath), {
+              draw: ["0 0", "0 1"],
+              duration: 1400,
+              ease: "inOutQuad",
+            }),
+          );
+        }
+        if (dots.length > 0) {
+          animations.push(
+            animate(dots, {
+              opacity: [0, 1],
+              duration: 420,
+              delay: stagger(36, { start: 240 }),
+              ease: "outQuad",
+            }),
+          );
+        }
+        revert = () => animations.forEach((a) => a.revert());
+      })
+      .catch(() => {
+        /* 動畫載入失敗時保持靜態完整曲線 */
+      });
+    return () => {
+      cancelled = true;
+      revert?.();
+    };
+  }, []);
 
   useEffect(() => {
     setInk(document.documentElement.classList.contains("theme-ink"));
@@ -601,6 +645,7 @@ export function LivingImmersiveJourney({
 
                 <div className="pt-1">
                   <svg
+                    ref={riverSvgRef}
                     viewBox={`0 0 ${W} ${H}`}
                     className="h-auto w-full select-none"
                     role="img"
@@ -624,6 +669,7 @@ export function LivingImmersiveJourney({
                       strokeDasharray="5 5"
                     />
                     <path
+                      data-river-main
                       d={riverPath}
                       fill="none"
                       stroke="url(#living-river-v2-grad)"
@@ -641,6 +687,7 @@ export function LivingImmersiveJourney({
                     />
                     {days.map((d, i) => (
                       <circle
+                        data-river-dot
                         key={d.dateKey}
                         cx={x(i)}
                         cy={y(d.mainRiverPct)}
