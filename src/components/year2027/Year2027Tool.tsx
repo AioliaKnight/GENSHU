@@ -6,8 +6,8 @@ import type { TaiSuiRelation } from "./Year2027Stage";
 import { buildTopics, Year2027Topics, type TopicCard } from "./Year2027Topics";
 import { MascotBubble, MascotTrioChat, YEAR_MASCOTS, type YearMascotId } from "./Year2027Mascots";
 import { Reveal } from "./Year2027Motion";
-import { CASTING_LINES, INVITE_COPY, MONTH_RHYTHM, MONTH_THEME_JOIN, PLAIN_TITLES, pickCopy, shareCopy } from "./Year2027Copy";
-import { copyTextSafe } from "@/lib/clipboard";
+import { INVITE_COPY, MONTH_RHYTHM, MONTH_THEME_JOIN, pickCopy, shareCopy } from "./Year2027Copy";
+import { Year2027Game, type GameQuery } from "./Year2027Game";
 
 
 /**
@@ -447,8 +447,13 @@ export function Year2027Tool() {
   const RITUAL_STEPS = ["寫名字", "定生辰", "翻開年曆"];
   const busy = casting >= 0;
 
-  async function runQuery() {
-    if (!validName || !validDate || busy) return;
+  async function runQuery(q: GameQuery) {
+    if (busy) return;
+    const name = q.name;
+    const date = q.date;
+    const time = q.time;
+    const gender = q.gender;
+    setName(q.name); setDate(q.date); setTime(q.time); setGender(q.gender);
     setError("");
     setResult(null);
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -762,51 +767,28 @@ export function Year2027Tool() {
   function downloadIcs() {
     if (!result) return;
     const pad = (n: number) => String(n).padStart(2, "0");
-    const escapeIcs = (str: string) =>
-      str
-        .replace(/\\/g, "\\\\")
-        .replace(/\r?\n/g, "\\n")
-        .replace(/,/g, "\\,")
-        .replace(/;/g, "\\;");
-    const dtStamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
-    const nextDayStr = (year: number, month: number, day: number) => {
-      const d = new Date(Date.UTC(year, month - 1, day + 1));
-      return `${d.getUTCFullYear()}${pad(d.getUTCMonth() + 1)}${pad(d.getUTCDate())}`;
-    };
     const events: string[] = [];
-    const pushEvent = (year: number, month: number, day: number, title: string, desc: string) => {
+    const pushEvent = (month: number, day: number, title: string, desc: string) => {
       events.push(
-        [
-          "BEGIN:VEVENT",
-          `UID:genshu-${year}-${month}-${day}-${events.length}@genshu.app`,
-          `DTSTAMP:${dtStamp}`,
-          `DTSTART;VALUE=DATE:${year}${pad(month)}${pad(day)}`,
-          `DTEND;VALUE=DATE:${nextDayStr(year, month, day)}`,
-          `SUMMARY:${escapeIcs(title)}`,
-          `DESCRIPTION:${escapeIcs(desc)}`,
-          "END:VEVENT",
-        ].join("\r\n")
+        ["BEGIN:VEVENT", `UID:genshu-2027-${month}-${day}-${events.length}@genshu.app`,
+         `DTSTART;VALUE=DATE:2027${pad(month)}${pad(day)}`, `SUMMARY:${title}`,
+         `DESCRIPTION:${desc}`, "END:VEVENT"].join("\r\n")
       );
     };
-    pushEvent(2027, 2, 4, "立春・丁未年交棒", "2027 流年正式交棒，生肖以立春換年。安太歲也看水逆 https://www.genshu.app/2027");
+    pushEvent(2, 4, "立春・丁未年交棒", "2027 流年正式交棒，生肖以立春換年。安太歲也看水逆 https://www.genshu.app/2027");
     // 天赦日 2027 六天：老一輩說適合重新開始（傳統曆書口徑，不賣不代辦）
     ([[2,28],[4,29],[5,15],[7,14],[9,26],[12,11]] as const).forEach(([m,d]) =>
-      pushEvent(2027, m, d, "天赦日・適合重新開始", "一年六次准你重來的日子：重開一件事、先跟自己和解。GENSHU 不賣化解商品。"));
-    // 八字流月由正月立春（2027-02-04）起至臘月小寒（2028-01-06），對應正確節氣月首日
-    const SOLAR_TERM_STARTS_2027: readonly (readonly [number, number, number])[] = [
-      [2027, 2, 4], [2027, 3, 6], [2027, 4, 5], [2027, 5, 6], [2027, 6, 6], [2027, 7, 7],
-      [2027, 8, 7], [2027, 9, 8], [2027, 10, 8], [2027, 11, 7], [2027, 12, 7], [2028, 1, 6],
-    ];
+      pushEvent(m, d, "天赦日・適合重新開始", "一年六次准你重來的日子：重開一件事、先跟自己和解。GENSHU 不賣化解商品。"));
     result.months.forEach((m, i) => {
-      const [yr, mo, dy] = SOLAR_TERM_STARTS_2027[i] ?? [2027, Math.min(12, i + 1), 1];
-      if (m.favorability === "旺運") pushEvent(yr, mo, dy, `推進月・${m.solarApprox}`, `${monthPlain(m, i)} 節奏參考，不保證結果。`);
-      if (m.favorability === "宜守") pushEvent(yr, mo, dy, `慢行月・${m.solarApprox}`, `${monthPlain(m, i)} 節奏參考，不保證結果。`);
+      const month = i + 1;
+      if (m.favorability === "旺運") pushEvent(month, 1, `推進月・${m.solarApprox}`, `${monthPlain(m, month - 1)} 節奏參考，不保證結果。`);
+      if (m.favorability === "宜守") pushEvent(month, 1, `慢行月・${m.solarApprox}`, `${monthPlain(m, month - 1)} 節奏參考，不保證結果。`);
     });
     result.retroWindows.forEach((w) => {
       const [mm, dd] = w.start.split("/").map(Number);
-      if (mm && dd) pushEvent(2027, mm, dd, `${w.planet}逆行・回頭整理期（至 ${w.end}）`, w.plain);
+      if (mm && dd) pushEvent(mm, dd, `${w.planet}逆行・回頭整理期（至 ${w.end}）`, w.plain);
     });
-    const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//GENSHU//2027 Year Calendar//ZH-TW", "CALSCALE:GREGORIAN", ...events, "END:VCALENDAR"].join("\r\n");
+    const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//GENSHU//2027 Year Calendar//ZH-TW", ...events, "END:VCALENDAR"].join("\r\n");
     const url = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
     const link = document.createElement("a");
     link.download = "genshu-2027-calendar.ics";
@@ -861,12 +843,11 @@ export function Year2027Tool() {
     ctx.font = "600 66px 'Noto Serif TC', serif";
     ctx.fillText(`${result.name}・安太歲，也看水逆`, 96, 560);
     ctx.font = "600 54px 'Noto Serif TC', serif";
-    ctx.fillStyle = "rgb(130,96,45)";
+    ctx.fillStyle = "rgb(223,199,154)";
     ctx.fillText(yearLabel, 96, 660);
     ctx.font = "42px 'Noto Serif TC', serif";
-    ctx.fillStyle = "rgb(33,30,27)";
+    ctx.fillStyle = "rgb(247,242,232)";
     ctx.fillText(`紫微流年命宮行入${result.ziweiPalace}・${result.astroLines[0] ?? ""}`, 96, 760);
-    ctx.fillStyle = "rgb(44,107,99)";
     ctx.fillText(`屬${result.zodiac}・${result.taiSuiTypes.length ? result.taiSuiTypes.map((t) => t.replace(/（.*）/g, "")).join("、") : "今年不沖太歲"}`, 96, 840);
     ctx.fillStyle = "rgb(130,96,45)";
     ctx.font = "600 44px Georgia, serif";
@@ -901,16 +882,24 @@ export function Year2027Tool() {
       : "不沖太歲";
     const seed = result.zodiac.charCodeAt(0) + push.length;
     const text = shareCopy(shareTone, seed, { zodiac: result.zodiac, yearLabel, tai, push, slow });
-    const ok = await copyTextSafe(text);
-    setCopied(ok);
-    if (ok) window.setTimeout(() => setCopied(false), 2400);
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2400);
+    } catch {
+      setCopied(false);
+    }
   }
 
   async function copyInviteText() {
     const text = pickCopy(INVITE_COPY, new Date().getDate());
-    const ok = await copyTextSafe(text);
-    setInviteCopied(ok);
-    if (ok) window.setTimeout(() => setInviteCopied(false), 2400);
+    try {
+      await navigator.clipboard.writeText(text);
+      setInviteCopied(true);
+      window.setTimeout(() => setInviteCopied(false), 2400);
+    } catch {
+      setInviteCopied(false);
+    }
   }
 
   const wangMonths = result?.months.filter((m) => m.favorability === "旺運").length ?? 0;
@@ -952,614 +941,14 @@ export function Year2027Tool() {
       : TAI_SUI_PLAIN["平順"];
 
   return (
-    <div className="space-y-14 [&_p]:text-pretty">
-      {/* 四關輕提示：不搶主角 */}
-      <nav
-        aria-label="閱讀進度"
-        className="sticky top-[68px] z-20 -mx-1 flex items-center justify-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-1.5 shadow-[0_10px_30px_-18px_var(--accent-brand)]"
-      >
-        {STAGES.map((label, i) => (
-          <span key={label} className="flex items-center gap-1">
-            <span
-              aria-current={i === stage ? "step" : undefined}
-              className={`flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[12.5px] transition-colors duration-300 ${
-                i === stage
-                  ? "bg-[var(--accent-brand)] font-medium text-[var(--bg-page)]"
-                  : i < stage
-                    ? "text-[var(--accent-brand)]"
-                    : "text-[var(--text-muted)]"
-              }`}
-            >
-              <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${i <= stage ? "bg-current" : "bg-[var(--border-subtle)]"}`} />
-              {label}
-            </span>
-            {i < STAGES.length - 1 ? <span aria-hidden="true" className="h-px w-3 bg-[var(--border-subtle)]" /> : null}
-          </span>
-        ))}
-      </nav>
-      {/* 起盤：查完收起，一步一步看結果 */}
-      {!result ? (
-      <section aria-label="免費查詢 2027 流年" className="pt-14">
-        <p className="text-[12px] font-medium tracking-[0.34em] text-[var(--accent-gold)]">起盤</p>
-        <h2 className="font-serif-editorial mt-2 text-[28px] font-medium leading-snug">
-          三步，看你的 2027 雙曆
-        </h2>
-        <p className="mt-3 max-w-xl text-[15px] leading-[1.85] text-[var(--text-secondary)]">
-          寫名字、定生辰、對雙曆。名字用姓名學真算，只留在這台裝置；出生時間不確定也可以，差別會老實標明。先給白話結論，術語收在摺疊裡。
-        </p>
-        <MascotTrioChat />
-        <div className="mt-6 border border-[var(--border-subtle)] bg-[var(--bg-card)] px-4 py-4 sm:px-5">
-          <p className="font-serif-editorial text-[17px] font-medium">先投票：2027 你最想先看哪一件？</p>
-          <p className="mt-1 text-[13px] text-[var(--text-muted)]">選一件，查完年曆直接帶你去看那張卡。朋友通常先看戀愛或金錢，你呢？</p>
-          <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="最想先看哪一件大事">
-            {([["love", "戀愛感情"], ["money", "金錢財運"], ["career", "事業工作"], ["health", "健康作息"], ["family", "家庭人際"], ["study", "學習成長"]] as const).map(([key, label]) => (
-              <button
-                key={key}
-                type="button"
-                onClick={() => setFocusTopic(focusTopic === key ? null : key)}
-                aria-pressed={focusTopic === key}
-                className={`min-h-[44px] touch-manipulation select-none rounded-full border px-4 text-[14.5px] transition-transform active:scale-95 ${
-                  focusTopic === key
-                    ? "border-[var(--accent-cinnabar)] bg-[var(--accent-cinnabar)] font-medium text-[var(--bg-page)]"
-                    : "border-[var(--border-subtle)] text-[var(--text-secondary)]"
-                }`}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-        </div>
-        <ol aria-label="起盤三步" className="mt-6 flex items-center gap-2">
-          {RITUAL_STEPS.map((label, i) => (
-            <li key={label} className="flex flex-1 items-center gap-2" aria-current={i === ritualStep ? "step" : undefined}>
-              <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-full border font-serif-editorial text-[15px] transition-[background-color,color,transform] duration-300 ${i === ritualStep ? "scale-110" : "scale-100"} ${i < ritualStep ? "border-[var(--accent-brand)] bg-[var(--accent-brand)] text-[var(--bg-page)]" : i === ritualStep ? "border-[var(--accent-cinnabar)] text-[var(--accent-cinnabar)]" : "border-[var(--border-subtle)] text-[var(--text-muted)]"}`}>
-                {i < ritualStep ? "✓" : ["壹", "貳", "參"][i]}
-              </span>
-              <span className={`text-[14px] ${i === ritualStep ? "font-medium" : "text-[var(--text-muted)]"}`}>{label}</span>
-              {i < 2 ? <span aria-hidden="true" className={`h-px flex-1 ${i < ritualStep ? "bg-[var(--accent-brand)]" : "bg-[var(--border-subtle)]"}`} /> : null}
-            </li>
-          ))}
-        </ol>
-
-        <div className="relative mt-7 border border-[var(--border-subtle)] bg-[var(--bg-card)] px-5 py-6 shadow-[inset_0_0_0_1px_var(--card-inner-sheen)] sm:px-8 sm:py-8">
-          <span aria-hidden="true" className="absolute left-0 top-0 h-5 w-5 border-l-2 border-t-2 border-[var(--accent-gold-ornament)]" />
-          <span aria-hidden="true" className="absolute right-0 top-0 h-5 w-5 border-r-2 border-t-2 border-[var(--accent-gold-ornament)]" />
-          <span aria-hidden="true" className="absolute bottom-0 left-0 h-5 w-5 border-b-2 border-l-2 border-[var(--accent-gold-ornament)]" />
-          <span aria-hidden="true" className="absolute bottom-0 right-0 h-5 w-5 border-b-2 border-r-2 border-[var(--accent-gold-ornament)]" />
-
-          <div aria-live="polite" className="relative mb-7 overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-page)] px-5 py-5 text-center">
-            <svg aria-hidden="true" viewBox="0 0 600 120" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 bottom-0 h-14 w-full opacity-70">
-              <path d="M0,80 C120,45 240,95 360,65 C460,42 540,70 600,55 L600,120 L0,120 Z" fill="var(--accent-brand)" opacity="0.45" />
-              <path d="M40,112 C180,82 320,104 560,78" fill="none" stroke="var(--accent-gold-ornament)" strokeWidth="1.5" />
-            </svg>
-            <p className="relative text-[12px] tracking-[0.42em] text-[var(--accent-gold)]">GENSHU・安太歲，也看水逆</p>
-            <p className="font-serif-editorial relative mt-2 min-h-[44px] text-[34px] font-medium leading-tight tracking-[0.14em]">
-              {name.trim() || "你的名字"}
-            </p>
-            <p className="relative mt-1 text-[13px] opacity-70">
-              {validDate ? `${date.replace(/-/g, " / ")}${time ? `・${time}` : "・時辰未定"}・${gender === "female" ? "女" : "男"}` : "寫下名字與生日，年曆就翻開了"}
-            </p>
-          </div>
-          <div className="space-y-5">
-            <label className="flex flex-col gap-2 border-b border-[var(--border-subtle)] pb-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-              <span className="text-[15px] text-[var(--text-muted)]">壹・你的名字</span>
-              <input
-                type="text"
-                value={name}
-                maxLength={24}
-                autoComplete="name"
-                placeholder="名字或暱稱，寫在年曆封面"
-                onChange={(e) => setName(e.target.value)}
-                aria-label="你的名字"
-                className="mingli-field min-h-[48px] w-full rounded-lg px-3 text-base sm:w-56"
-              />
-            </label>
-            <label className="flex flex-col gap-2 border-b border-[var(--border-subtle)] pb-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-              <span className="text-[15px] text-[var(--text-muted)]">貳・出生日期</span>
-              <input
-                type="date"
-                value={date}
-                max={new Date().toISOString().slice(0, 10)}
-                onChange={(e) => setDate(e.target.value)}
-                aria-label="出生日期"
-                className="mingli-field min-h-[48px] w-full rounded-lg px-3 text-base sm:w-auto"
-              />
-            </label>
-            <label className="flex flex-col gap-2 border-b border-[var(--border-subtle)] pb-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-              <span className="text-[15px] text-[var(--text-muted)]">出生時間（不確定也可以）</span>
-              <input
-                type="time"
-                value={time}
-                onChange={(e) => setTime(e.target.value)}
-                aria-label="出生時間，不確定可不填"
-                className="mingli-field min-h-[48px] w-full rounded-lg px-3 text-base sm:w-auto"
-              />
-            </label>
-            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-              <span className="text-[15px] text-[var(--text-muted)]">傳統排盤分男女</span>
-              <div className="inline-flex rounded-full border border-[var(--border-subtle)] p-1" role="group" aria-label="傳統排盤分男女">
-                {([["female", "女"], ["male", "男"]] as const).map(([key, label]) => (
-                  <button
-                    key={key}
-                    type="button"
-                    onClick={() => setGender(key)}
-                    aria-pressed={gender === key}
-                    className={`min-h-[40px] rounded-full px-5 text-[15px] ${
-                      gender === key
-                        ? "bg-[var(--accent-brand)] font-semibold text-[var(--bg-page)]"
-                        : "text-[var(--text-muted)]"
-                    }`}
-                  >
-                    {label}
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          <button
-            type="button"
-            onClick={runQuery}
-            disabled={!validName || !validDate || busy}
-            className="mt-7 min-h-[56px] w-full touch-manipulation select-none rounded-full bg-[var(--text-main)] text-[17px] font-semibold tracking-[0.12em] text-[var(--bg-page)] transition-[opacity,transform] duration-200 active:scale-[0.985] disabled:opacity-40"
-          >
-            {busy ? "正在起盤…" : ritualStep === 0 ? "先寫下你的名字" : ritualStep === 1 ? "再定下你的生辰" : "參・翻開年曆，免費看"}
-          </button>
-          <p className="mt-4 text-center text-[13px] text-[var(--text-muted)]">
-            不用註冊・資料不離開這台裝置・不同流派標明來源
-          </p>
-          {error ? (
-            <p role="alert" className="mt-3 text-center text-[14px] text-[var(--accent-brand)]">{error}</p>
-          ) : null}
-        </div>
-
-        {busy ? (
-          <div role="status" aria-live="polite" className="mt-10 flex flex-col items-center py-6 text-center">
-            <span aria-hidden="true" className="relative block h-20 w-20">
-              <span className="absolute inset-0 rounded-full border border-[var(--accent-gold-ornament)] opacity-70 motion-safe:animate-[spin_9s_linear_infinite]" style={{ borderStyle: "dashed" }} />
-              <span className="absolute inset-3 rounded-full border border-[var(--accent-brand)] opacity-50" />
-              <span className="absolute left-1/2 top-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[var(--accent-cinnabar)] motion-safe:animate-[pulse_1.6s_ease-in-out_infinite]" />
-            </span>
-            <ul className="mt-7 space-y-2.5">
-              {CASTING_LINES.map((line, i) => (
-                <li
-                  key={line}
-                  className={`font-serif-editorial text-[16px] tracking-[0.14em] transition-[opacity,transform] duration-500 ${i <= casting ? "translate-y-0" : "translate-y-1"} ${
-                    i <= casting ? "text-[var(--text-main)] opacity-100" : "text-[var(--text-muted)] opacity-35"
-                  }`}
-                >
-                  {line}
-                </li>
-              ))}
-            </ul>
-            <span aria-hidden="true" className="mt-6 block h-[3px] w-44 overflow-hidden rounded-full bg-[var(--border-subtle)]">
-              <span
-                className="block h-full origin-left rounded-full bg-[var(--accent-cinnabar)] transition-transform duration-500"
-                style={{ transform: `scaleX(${Math.min(1, (casting + 1) / CASTING_LINES.length)})` }}
-              />
-            </span>
-            <button
-              type="button"
-              onClick={() => pendingReveal.current?.()}
-              className="mt-6 inline-flex min-h-[44px] items-center rounded-full border border-[var(--border-subtle)] px-6 text-[14px] text-[var(--text-muted)]"
-            >
-              跳過，直接看年曆
-            </button>
-          </div>
-        ) : null}
-      </section>
-      ) : null}
-
-      {result ? (
-        <div ref={resultRef} className="scroll-mt-24">
-          <div className="mb-8 text-center" aria-live="polite">
-            <p className="text-[12px] font-medium tracking-[0.34em] text-[var(--accent-gold)]">第 {journey + 1} 步／共 {JOURNEY.length} 步・{JOURNEY[journey].label}</p>
-            <p className="font-serif-editorial mt-2 text-[20px] font-medium">{JOURNEY[journey].scene}</p>
-            <div className="mx-auto mt-4 flex max-w-md gap-1.5" aria-hidden="true">
-              {JOURNEY.map((j, i) => (<span key={j.label} className="h-1 flex-1 rounded-full" style={{ background: i <= journey ? "var(--accent-cinnabar)" : "var(--border-subtle)" }} />))}
-            </div>
-          </div>
-          {journey === 0 ? (
-          <section aria-label="2027 流年總覽" className="relative text-center">
-            <p className="text-[12px] font-medium tracking-[0.34em] text-[var(--accent-gold)]">
-              {result.name}的 2027・東西方對照
-            </p>
-            <h2 className="font-serif-editorial mt-4 text-[34px] font-semibold leading-snug sm:text-[42px]">
-              {yearLabel}
-            </h2>
-            <dl className="mx-auto mt-5 max-w-xl space-y-2.5 text-left">
-              <div className="flex items-baseline gap-3">
-                <dt className="flex shrink-0 items-center gap-1.5 text-[13px] font-medium tracking-[0.14em] text-[var(--accent-cinnabar)]">
-                  <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[var(--accent-cinnabar)]" />推進月
-                </dt>
-                <dd className="font-serif-editorial text-[17px] font-medium leading-snug">{favMonths("旺運") || "日常月居多"}</dd>
-              </div>
-              <div className="flex items-baseline gap-3">
-                <dt className="flex shrink-0 items-center gap-1.5 text-[13px] font-medium tracking-[0.14em] text-[var(--accent-gold)]">
-                  <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[var(--accent-gold)]" />慢行月
-                </dt>
-                <dd className="font-serif-editorial text-[17px] font-medium leading-snug">{favMonths("宜守") || "無明顯慢行月"}</dd>
-              </div>
-            </dl>
-            <div className="mx-auto max-w-xl"><PlainBlock title="白話先說">
-                <p><strong className="font-serif-editorial text-[17px] font-medium text-[var(--text-main)]">{result.name}，今年主題是「{mainPalace?.theme}」。</strong>{mainPalace?.life}</p>
-                <p className="text-[14.5px] text-[var(--text-muted)]">{result.taiSuiTypes.length ? `太歲帶${result.taiSuiTypes.map((t) => t.replace(/（.*）/g, "")).join("、")}，只是提醒變動多一點，不是整年倒楣。` : "今年不沖太歲，適合把長期計畫往前推一格。"}</p>
-              </PlainBlock>
-            </div>
-            <div className="mx-auto max-w-xl">
-              <MascotBubble id="xuanhu">
-                嚶嗚，{result.name}今年主題是「{mainPalace?.theme}」。推進月（{favMonths("旺運") || "日常月居多"}）別拿來耍廢，慢行月（{favMonths("宜守") || "無明顯慢行月"}）別硬衝。太歲只是註記，別自己嚇自己。
-              </MascotBubble>
-              <div className="mt-6 border border-[var(--border-subtle)] bg-[var(--bg-card)] px-4 py-4 text-left">
-                <p className="font-serif-editorial text-[16px] font-medium">把你的 2027 貼出去，讓朋友接話</p>
-                <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="分享文案語氣">
-                  {([["playful", "自嘲版"], ["serious", "認真版"], ["invite", "邀朋友版"]] as const).map(([key, label]) => (
-                    <button
-                      key={key}
-                      type="button"
-                      onClick={() => setShareTone(key)}
-                      aria-pressed={shareTone === key}
-                      className={`min-h-[44px] touch-manipulation select-none rounded-full border px-4 text-[14.5px] transition-transform active:scale-95 ${
-                        shareTone === key
-                          ? "border-[var(--accent-brand)] bg-[var(--accent-brand)] font-medium text-[var(--bg-page)]"
-                          : "border-[var(--border-subtle)] text-[var(--text-secondary)]"
-                      }`}
-                    >
-                      {label}
-                    </button>
-                  ))}
-                </div>
-                <div className="mt-3 grid gap-2 sm:grid-cols-2">
-                  <button
-                    type="button"
-                    onClick={copyShareText}
-                    className="min-h-[50px] rounded-full bg-[var(--text-main)] px-5 text-[15px] font-medium text-[var(--bg-page)]"
-                  >
-                    {copied ? "文案已複製，貼去 Threads" : "複製 Threads 文案"}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={downloadShareCard}
-                    className="min-h-[50px] rounded-full border border-[var(--accent-brand)] px-5 text-[15px] font-medium text-[var(--accent-brand)]"
-                  >
-                    下載分享卡
-                  </button>
-                </div>
-                {focusTopic ? (
-                  <button type="button" onClick={() => goJourney(1)} className="mt-3 inline-flex min-h-[44px] items-center text-[15px] font-medium text-[var(--accent-cinnabar)]">
-                    先看你投票的那件大事 →
-                  </button>
-                ) : null}
-              </div>
-            </div>
-            <CalendarGrid months={result.months} />
-            <p className="mt-2 text-[12px] text-[var(--text-muted)]">
-              朱砂推進月・青瓷日常月・金慢行月（八字流月）｜格內紫微流月主題
-            </p>
-            <div className="mx-auto mt-6 max-w-xl text-left">
-              <p className="font-serif-editorial text-[18px] font-medium">今年的一個決定，放哪個月順勢？</p>
-              <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="選一個決定">
-                {DECISIONS.map((d) => (
-                  <button
-                    key={d}
-                    type="button"
-                    onClick={() => setDecision(d)}
-                    aria-pressed={decision === d}
-                    className={`min-h-[44px] touch-manipulation select-none rounded-full border px-5 text-[15px] transition-transform active:scale-95 ${
-                      decision === d
-                        ? "border-[var(--accent-brand)] bg-[var(--accent-brand)] font-medium text-[var(--bg-page)]"
-                        : "border-[var(--border-subtle)] text-[var(--text-secondary)]"
-                    }`}
-                  >
-                    {d}
-                  </button>
-                ))}
-              </div>
-              <p className="mt-4 text-[15px] leading-[1.85] text-[var(--text-secondary)]">
-                {decisionMonths.length
-                  ? `${decision}放在${decisionMonths.map((m) => m.solarApprox).join("、")}較順勢——八字流月節奏與活盤曲線同向的月份。慢行月先慢下來，把準備做足再推進。月份是節奏參考，不保證結果。`
-                  : `${decision}今年沒有明顯推進月，日常月慢慢推也可以，慢行月先慢下來準備。月份是節奏參考，不保證結果。`}
-                
-              </p>
-            </div>
-            {result.unknownTime ? (
-              <p className="mx-auto mt-4 max-w-xl text-left text-[13px] leading-relaxed text-[var(--text-muted)]">
-                出生時間未填，以正午估算；紫微命宮、人類圖與占星上升相關判讀僅供參考，補上時間會更準。
-              </p>
-            ) : null}
-          </section>
-
-          ) : null}
-          {journey === 1 ? <Year2027Topics topics={result.topics} focusTopic={focusTopic} /> : null}
-
-          {/* 三系統 */}
-          {journey === 3 ? (<>
-          <section aria-label="依據：各系統 2027 並列" className="space-y-14">
-            <article className="relative rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 shadow-[0_20px_50px_-28px_var(--accent-brand)] sm:p-7">
-              <ChapterHead mark="壹" eyebrow="八字・流年" title={`流年${result.baziGanZhi}，與你的日主相遇`} />
-              <MascotBubble id="xuanhu" compact>
-                嚶嗚，這章我講。八字看的是你出生那天的氣場，遇上丁未年會變成什麼節奏——先看白話，五行圖是證據。
-              </MascotBubble>
-              <p className="font-serif-editorial mt-4 text-[17px] font-medium leading-relaxed">
-                今年氣場：{result.baziFavorability ? `今年對日主${result.dayMaster}是${result.baziFavorability}的年份` : `丁火未土，與日主${result.dayMaster}相遇`}
-              </p>
-              <PlainBlock title={PLAIN_TITLES.bazi}>
-                <p>{ELEMENT_PLAIN[result.dayElement] ?? ""}</p>
-                <p className="mt-2">
-                  {result.baziFavorability.includes("喜用")
-                    ? "今年的氣場站在你這邊，適合主動爭取：談升遷、接新案、把想法說出來，被看見的機率比平常高。"
-                    : result.baziFavorability.includes("忌神")
-                      ? "今年的氣場比較考驗你，不適合硬碰硬。守住現金流與健康，把大事拆小步，過了慢行段再加速。"
-                      : "今年氣場中性，好壞多半看你自己的選擇。把節奏排好，推進月發力、慢行月休息，就是最好的用法。"}
-                </p>
-              </PlainBlock>
-              <div className="mt-6">
-                <ElementChart dayElement={result.dayElement} />
-                <p className="mt-1 text-center text-[12px] text-[var(--text-muted)]">
-                  實線相生・虛線相剋・金圈是你的日主{result.dayMaster}
-                </p>
-              </div>
-              <p className="mt-3 text-center text-[13px] text-[var(--text-muted)]">日主{result.dayMaster}・{result.baziTenGods}{result.baziFavorability ? `・${result.baziFavorability}` : ""}</p>
-            </article>
-
-            <article className="relative rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 shadow-[0_20px_50px_-28px_var(--accent-brand)] sm:p-7">
-              <ChapterHead mark="貳" eyebrow="紫微・十二宮" title={`今年的流年命宮：${result.ziweiPalace}`} />
-              <MascotBubble id="yaoni" compact>
-                汪嗚，十二間房我守門。今年你走進哪一間、四把鑰匙插在哪，我陪你一間一間看，不用背星名。
-              </MascotBubble>
-              <p className="font-serif-editorial mt-4 text-[17px] font-medium leading-relaxed">
-                流年命宮行入{result.ziweiPalace}這個宮位，大限同時行{result.ziweiDecadal}；四化是四把鑰匙，流月逐月換門
-              </p>
-              <PlainBlock title={PLAIN_TITLES.ziwei}>
-                <p>紫微把人生分成十二個房間，今年你走進的是「{mainPalace?.theme}」這一間。{mainPalace?.life}</p>
-                <p className="mt-2">四化是四把鑰匙：化祿是資源與機會，化權是主導權，化科是名聲與貴人，化忌是要小心處理的功課。鑰匙插在哪間房，細節收在下方摺疊裡，不用背。</p>
-              </PlainBlock>
-              <div className="mt-6 grid grid-cols-4 gap-1.5" role="img" aria-label={`紫微十二宮格，流年命宮在${result.ziweiPalace}`}>
-                {GRID_BRANCHES.map((branch, i) => {
-                  if (!branch) {
-                    return i === 5 ? (
-                      <div key="center" className="col-span-2 row-span-2 grid place-items-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] px-2 text-center">
-                        <div>
-                          <p className="font-serif-editorial text-[17px] font-medium leading-snug">{result.name}的<br />2027</p>
-                          <p className="mt-1.5 text-[12px] tracking-[0.18em] text-[var(--accent-gold)]">丁未流年</p>
-                        </div>
-                      </div>
-                    ) : null;
-                  }
-                  const palace = result.palaces.find((p) => p.branch === branch);
-                  return (
-                    <div
-                      key={branch}
-                      className={`min-h-[76px] rounded-lg border px-2 py-2 ${
-                        palace?.isYearly
-                          ? "border-[var(--accent-cinnabar)] bg-[var(--accent-cinnabar-bg)]"
-                          : palace?.isDecadal
-                            ? "border-[var(--accent-gold-ornament)]"
-                            : "border-[var(--border-subtle)]"
-                      }`}
-                    >
-                      <p className={`text-[12px] font-medium ${palace?.isYearly ? "text-[var(--accent-cinnabar)]" : "text-[var(--text-muted)]"}`}>
-                        {branch}・{palace?.name ?? ""}
-                      </p>
-                      <p className="font-serif-editorial mt-1 text-[13px] leading-snug">
-                        {palace?.stars.length ? palace.stars.join(" ") : "空宮"}
-                      </p>
-                      {palace?.isYearly ? <p className="mt-1 text-[12px] font-medium text-[var(--accent-cinnabar)]">流年命宮</p> : null}
-                      {palace?.isDecadal && !palace?.isYearly ? <p className="mt-1 text-[12px] text-[var(--accent-gold)]">大限</p> : null}
-                    </div>
-                  );
-                })}
-              </div>
-              <p className="mt-5 text-[14px] tracking-wide text-[var(--text-muted)]">
-                大限行{result.ziweiDecadal}
-                {result.ziweiMutagens.length ? `・流年四化：${result.ziweiMutagens.join("、")}` : ""}
-              </p>
-              <details className="mt-2">
-                <summary className="inline-flex min-h-[40px] cursor-pointer items-center text-[14px] font-medium text-[var(--accent-brand)]">
-                  術語與細節：四化鑰匙與流年星
-                </summary>
-              {result.ziweiMutagens.length ? (
-                <ul aria-label="流年四化" className="mt-2 flex flex-wrap gap-2.5">
-                  {result.ziweiMutagens.map((mutagen) => (
-                    <li key={mutagen} className="rounded-full border border-[var(--accent-gold-ornament)] px-4 py-2 text-[14px] font-medium">
-                      {mutagen}
-                    </li>
-                  ))}
-                </ul>
-              ) : null}
-              <ul className="mt-4 space-y-0">
-                {result.ziweiFlowStars.map((star) => (
-                  <li key={star.name} className="flex gap-4 border-t border-[var(--border-subtle)] py-3.5">
-                    <span className="font-serif-editorial w-28 shrink-0 text-[15px] font-medium">
-                      {star.name}入{star.palaceName}
-                    </span>
-                    <span className="text-[15px] leading-[1.85] text-[var(--text-secondary)]">{star.meaning}</span>
-                  </li>
-                ))}
-              </ul>
-              </details>
-            </article>
-
-            <article className="relative rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 shadow-[0_20px_50px_-28px_var(--accent-brand)] sm:p-7">
-              <ChapterHead mark="參" eyebrow="星座占星・2027 行運" title="2027，行星走到你哪裡？" />
-              <p className="mt-3 text-[13px] text-[var(--text-muted)]">你的星盤：太陽{result.astroBigThree[0]?.sign}・月亮{result.astroBigThree[1]?.sign}・上升{result.astroBigThree[2]?.sign}{result.unknownTime ? "（時間未填，上升與宮位僅供參考）" : ""}。下面只看 2027 這一年。</p>
-              <PlainBlock title="2027・木星開門、土星打地基">
-                <p>木星今年走進你的第{result.jupiterHouse}宮（{HOUSE_PLAIN[result.jupiterHouse]}，{signOf(result.jupiterLon)}座）——這一帶門比較容易開，適合主動爭取。土星在第{result.saturnHouse}宮（{HOUSE_PLAIN[result.saturnHouse]}，{signOf(result.saturnLon)}座）——這一帶認真打地基，慢工出細活。</p>
-                <p className="mt-2">{result.astroLines.join("；")}。</p>
-              </PlainBlock>
-              <div className="mt-5"><OrbitChart jupiterLon={result.jupiterLon} saturnLon={result.saturnLon} />
-              <p className="mt-1 text-center text-[12px] text-[var(--text-muted)]">2027 年中黃道位置・實算行運</p></div>
-              <h4 className="font-serif-editorial mt-6 text-[18px] font-medium">2027 逆行・回頭整理期</h4>
-              {result.retroWindows.length ? (
-                <ul aria-label="2027 逆行窗口" className="mt-2 space-y-0">
-                  {result.retroWindows.map((w) => (
-                    <li key={`${w.planet}-${w.start}`} className="flex gap-4 border-t border-[var(--border-subtle)] py-3">
-                      <span className="font-serif-editorial w-28 shrink-0 text-[15px] font-medium">{w.planet}逆行<span className="block text-[12.5px] font-normal text-[var(--accent-cinnabar)]">{w.start} – {w.end}</span></span>
-                      <span className="text-[14.5px] leading-[1.8] text-[var(--text-secondary)]">{w.plain}</span>
-                    </li>
-                  ))}
-                </ul>
-              ) : <p className="mt-2 text-[15px] text-[var(--text-secondary)]">2027 水金火沒有明顯逆行窗口，照常推進。</p>}
-              {result.astroAspects.length ? (
-                <details className="mt-3"><summary className="inline-flex min-h-[40px] cursor-pointer items-center text-[14px] font-medium text-[var(--accent-brand)]">2027 行運相位細節</summary>
-                  <ul className="mt-2 space-y-0">{result.astroAspects.map((line) => (<li key={line} className="border-t border-[var(--border-subtle)] py-2.5 text-[14.5px] leading-[1.8] text-[var(--text-secondary)]">{line}</li>))}</ul>
-                </details>
-              ) : null}
-            </article>
-            <article className="relative rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 shadow-[0_20px_50px_-28px_var(--accent-brand)] sm:p-7">
-              <ChapterHead mark="肆" eyebrow="人類圖・2027 行運" title={`${result.hdType}，2027 哪幾個月被接通？`} />
-              <p className="mt-3 text-[14.5px] leading-[1.85] text-[var(--text-secondary)]">你是{result.hdType}（{result.hdProfile} {result.hdProfileName}・{result.hdAuthority}）。{HD_PLAIN[result.hdType] ?? ""}順流的感覺是「{result.hdSignature}」，硬撐時先冒出「{result.hdNotSelf}」——連續一週出現，就回頭檢查接了什麼事。{result.unknownTime ? "（時間未填，類型僅供參考）" : ""}</p>
-              <ol aria-label="人類圖 2027 逐月行運" className="mt-4 grid grid-cols-3 gap-1.5 sm:grid-cols-4">
-                {result.hdMonthly.map((m) => (
-                  <li key={m.month} className={`border px-2.5 py-2.5 ${m.channels.length ? "border-[var(--accent-brand)]" : "border-[var(--border-subtle)]"}`}>
-                    <p className="font-serif-editorial text-[15px] font-medium">{m.month}</p>
-                    <p className="mt-1 text-[12.5px] leading-snug text-[var(--text-secondary)]">{m.channels.length ? m.channels.join("、") : "照策略慢行"}</p>
-                  </li>
-                ))}
-              </ol>
-              <p className="mt-2 text-[12.5px] text-[var(--text-muted)]">每月月中取樣：行運接通通道的月份做事較順，沒接通就照自己的策略慢慢來。</p>
-            </article>
-            <article className="relative rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 shadow-[0_20px_50px_-28px_var(--accent-brand)] sm:p-7">
-              <ChapterHead mark="伍" eyebrow="姓名學" title={`「${result.name}」寫在年曆封面`} />
-              
-              <p className="mt-4 text-[15px] leading-[1.85] text-[var(--text-secondary)]">
-                名字不是裝飾：康熙筆畫五格三才真算，人格{result.nameRenGe}、總格{result.nameZongGe}，三才{result.nameSanCai}。
-              </p>
-              
-              <ul aria-label="姓名筆畫五行" className="mt-5 flex flex-wrap gap-2.5">
-                {result.nameChars.map((c, i) => (
-                  <li key={`${c.char}-${i}`} className="rounded-lg border border-[var(--border-subtle)] px-4 py-2.5 text-center">
-                    <span className="font-serif-editorial text-[20px] font-medium">{c.char}</span>
-                    <span className="mt-0.5 block text-[12px] text-[var(--text-muted)]">{c.strokes} 畫・屬{c.element}</span>
-                  </li>
-                ))}
-              </ul>
-              
-            </article>
-
-            <article className="relative rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 shadow-[0_20px_50px_-28px_var(--accent-brand)] sm:p-7">
-              <ChapterHead mark="歲" eyebrow="太歲・其中一項" title={taiSuiPlain.title} />
-              
-              <p className="mt-4 text-[14px] tracking-wide text-[var(--text-muted)]">
-                {result.name}屬{result.zodiac}（{result.birthYearGanZhi}）
-                {result.taiSuiTypes.length > 1 ? `・同時帶${result.taiSuiTypes.slice(1).map((t) => t.replace(/（.*）/g, "")).join("、")}` : ""}
-              </p>
-                            <p className="text-[15px] leading-[1.85] text-[var(--text-secondary)]">{taiSuiPlain.body}</p>
-              <div className="mt-5 grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-[var(--border-subtle)] bg-[var(--border-subtle)]">
-                <div className="bg-[var(--bg-page)] px-4 py-3.5">
-                  <p className="text-[12px] tracking-[0.2em] text-[var(--text-muted)]">2027 值年太歲</p>
-                  <p className="font-serif-editorial mt-1 text-[16px] font-medium">丁未・{result.zhiNianGeneral}</p>
-                </div>
-                <div className="bg-[var(--bg-page)] px-4 py-3.5">
-                  <p className="text-[12px] tracking-[0.2em] text-[var(--text-muted)]">你的本命太歲</p>
-                  <p className="font-serif-editorial mt-1 text-[16px] font-medium">{result.birthYearGanZhi}・{result.benMingGeneral}</p>
-                </div>
-              </div>
-              <p className="mt-4 text-[14.5px] leading-[1.85] text-[var(--text-secondary)]">天赦日 2027 有六天：2/28、4/29、5/15、7/14、9/26、12/11，老一輩說適合重新開始——行事曆下載會一起寫進去。</p><details className="mt-2">
-                <summary className="inline-flex min-h-[40px] cursor-pointer items-center text-[14px] font-medium text-[var(--accent-brand)]">
-                  判斷口徑
-                </summary>
-                <p className="pb-2 text-[13px] leading-relaxed text-[var(--text-muted)]">
-                  道教六十甲子太歲，出生年支（立春換年）與流年未支比對值、沖、刑、害、破五類。安太歲的傳統精神是敬天修心、主動調整，不是花錢消災；這一頁不賣化解商品。
-                </p>
-              </details>
-            </article>
-
-          </section>
-
-          <section aria-label="三套系統一起看" className="border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 sm:p-7">
-            <h3 className="font-serif-editorial text-[22px] font-medium leading-snug">幾套系統，說的是同一件事嗎？</h3>
-            <p className="mt-3 text-[15px] leading-[1.85] text-[var(--text-secondary)]">
-              {agreeMonths.length ? `八字與活盤同向看好：${agreeMonths.map((m) => m.solarApprox).join("、")}，大事排這幾個月。` : "今年沒有兩套同時大聲說好的月份，節奏偏穩，小步推進就好。"}
-              {cautionMonths.length ? `兩套都提醒慢行：${cautionMonths.map((m) => m.solarApprox).join("、")}，簽約與大額支出多看一眼。` : ""}
-              紫微主題「{mainPalace?.theme}」、八字氣場{result.baziFavorability || "中性"}——角度不同，說法不同，不強行統一。
-            </p>
-          </section>
-
-          </>) : null}
-          {/* 逐月年曆頁 */}
-          {journey === 2 && result.months.length ? (
-            <section ref={riverRef} aria-label="十二流月節奏">
-              <p className="text-[12px] font-medium tracking-[0.34em] text-[var(--accent-gold)]">逐月年曆</p>
-              <h3 className="font-serif-editorial mt-2 text-[26px] font-medium leading-snug">十二個月，一頁一頁翻</h3>
-              <p className="mt-3 text-[14px] leading-relaxed text-[var(--text-muted)]">
-                一頁一月，依節氣流月干支排列，立春換年。朱砂推進月、青瓷日常月、金慢行月；三靈獸輪值陪你翻，每頁標紫微流月主題、活盤節奏與人類圖接通通道。
-              </p>
-              <MonthCalendar months={result.months} />
-              
-            </section>
-          ) : null}
-
-          {journey === 4 ? (
-          <section aria-label="分享與延伸" className="space-y-5">
-            <button
-              type="button"
-              onClick={downloadIcs}
-              className="min-h-[54px] w-full rounded-full bg-[var(--accent-brand)] text-[16px] font-medium tracking-[0.1em] text-[var(--bg-page)]"
-            >
-              把推進／慢行月寫進我的行事曆（ICS）
-            </button>
-            <button
-              type="button"
-              onClick={copyInviteText}
-              className="min-h-[54px] w-full rounded-full border border-[var(--accent-brand)] text-[16px] font-medium tracking-[0.1em] text-[var(--accent-brand)]"
-            >
-              {inviteCopied ? "邀請文案已複製，貼給朋友" : "拉朋友一起查，對月份"}
-            </button>
-            <nav aria-label="延伸閱讀" className="flex flex-wrap gap-x-6 gap-y-1">
-              <Link href="/overview" className="inline-flex min-h-[40px] items-center text-[15px] font-medium text-[var(--accent-brand)]">
-                免費排完整命盤
-              </Link>
-              <Link href="/living-chart" className="inline-flex min-h-[40px] items-center text-[15px] font-medium text-[var(--accent-brand)]">
-                把今年走成活盤
-              </Link>
-              <Link href="/home-direction" className="inline-flex min-h-[40px] items-center text-[15px] font-medium text-[var(--accent-brand)]">
-                看看家裡的方位
-              </Link>
-            </nav>
-            <p className="text-[13px] leading-relaxed text-[var(--text-muted)]">
-              八字、紫微、占星、人類圖、姓名學、活盤、太歲各自怎麼說，都攤開在上面，不強行統一成一個答案。單次深度報告規劃中，免費查詢先看再說。
-            </p>
-          </section>
-          ) : null}
-          <nav aria-label="導覽步驟" className="mt-12 flex items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-6">
-            {journey > 0 ? (
-              <button type="button" onClick={() => goJourney(journey - 1)} className="min-h-[50px] rounded-full border border-[var(--border-subtle)] px-6 text-[15px] font-medium">← 上一步</button>
-            ) : (
-              <button type="button" onClick={() => { setResult(null); setJourney(0); }} className="min-h-[50px] rounded-full border border-[var(--border-subtle)] px-6 text-[15px] font-medium">重新查詢</button>
-            )}
-            <span className="text-[13px] text-[var(--text-muted)]">{journey + 1}／{JOURNEY.length}</span>
-            {journey < JOURNEY.length - 1 ? (
-              <button type="button" onClick={() => goJourney(journey + 1)} className="min-h-[50px] rounded-full bg-[var(--text-main)] px-6 text-[15px] font-medium text-[var(--bg-page)]">下一步：{JOURNEY[journey + 1].label} →</button>
-            ) : (
-              <button type="button" onClick={() => { setResult(null); setJourney(0); window.scrollTo({ top: 0, behavior: "smooth" }); }} className="min-h-[50px] rounded-full bg-[var(--text-main)] px-6 text-[15px] font-medium text-[var(--bg-page)]">看完，關掉頁面</button>
-            )}
-          </nav>
-          {/* 手機底部分享列：只在最後一步出現，不遮內容 */}
-          <div
-            className={`${journey === 4 ? "" : "hidden "}fixed inset-x-0 bottom-0 z-30 border-t border-[var(--border-subtle)] bg-[var(--bg-card)] px-4 pt-2.5 sm:hidden`}
-            style={{ paddingBottom: "max(0.625rem, env(safe-area-inset-bottom))" }}
-          >
-            <div className="grid grid-cols-2 gap-2">
-              <button
-                type="button"
-                onClick={copyShareText}
-                className="min-h-[50px] touch-manipulation select-none rounded-full bg-[var(--text-main)] text-[15px] font-medium text-[var(--bg-page)] transition-transform active:scale-[0.98]"
-              >
-                {copied ? "已複製，去貼上" : "複製分享文案"}
-              </button>
-              <button
-                type="button"
-                onClick={downloadShareCard}
-                className="min-h-[50px] touch-manipulation select-none rounded-full border border-[var(--accent-brand)] text-[15px] font-medium text-[var(--accent-brand)] transition-transform active:scale-[0.98]"
-              >
-                下載分享卡
-              </button>
-            </div>
-          </div>
-          {journey === 4 ? <div aria-hidden="true" className="h-20 sm:hidden" /> : null}
-        </div>
-      ) : null}
-    </div>
+    <Year2027Game
+      result={result}
+      casting={casting}
+      error={error}
+      onQuery={runQuery}
+      onReset={() => { setResult(null); setJourney(0); }}
+      onDownloadIcs={downloadIcs}
+      onDownloadCard={downloadShareCard}
+    />
   );
 }

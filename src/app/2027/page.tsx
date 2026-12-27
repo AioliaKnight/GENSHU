@@ -21,48 +21,18 @@ export default function Year2027Page() {
     <div className="relative min-h-dvh overflow-x-clip bg-[var(--bg-page)] text-[var(--text-main)]">
       <PublicSiteMasthead currentPath="/2027" />
       <main id="main-content">
-        {/* 入場：宣紙晨光・編輯年曆 */}
-        <header className="relative overflow-hidden border-b border-[var(--border-subtle)]">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0"
-            style={{
-              background:
-                "radial-gradient(52% 40% at 82% 8%, color-mix(in srgb, var(--accent-cinnabar) 14%, transparent) 0%, transparent 62%), radial-gradient(46% 38% at 8% 88%, color-mix(in srgb, var(--accent-brand) 16%, transparent) 0%, transparent 64%)",
-            }}
-          />
-          <div className="relative mx-auto w-full max-w-3xl px-5 pb-14 pt-12 sm:px-6">
-            <div className="flex items-baseline justify-between gap-4">
-              <p className="text-[13px] font-medium tracking-[0.42em] text-[var(--accent-gold)]">GENSHU</p>
-              <p className="text-[13px] tracking-[0.3em] text-[var(--text-muted)]">丁未年・立春交棒</p>
-            </div>
-            <h1 className="font-serif-editorial mt-4 text-[104px] font-semibold leading-none tracking-tight sm:text-[168px]">
-              202<span className="text-[var(--accent-cinnabar)]">7</span>
-            </h1>
-            <p className="font-serif-editorial mt-4 text-[34px] font-medium leading-[1.35] sm:text-[48px]">
-2027，你的流年怎麼走？
-            </p>
-            <p className="mt-5 max-w-xl text-pretty text-[17px] leading-[1.8] text-[var(--text-secondary)]">
-              輸入生日，九十秒看完：今年主題、哪幾個月順、戀愛金錢事業各自走到哪。八字、紫微、占星、人類圖並列對照，太歲只是其中一欄。
-            </p>
-            
-            {/* 十二格月曆預覽 */}
-            
-            <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-3">
-              <a
-                href="#ritual"
-                className="inline-flex min-h-[52px] items-center rounded-full bg-[var(--text-main)] px-8 text-[16px] font-semibold tracking-wide text-[var(--bg-page)]"
-              >
-                免費看我的 2027
-              </a>
-              <p className="text-[13px] leading-relaxed text-[var(--text-muted)]">
-                免費・不用註冊・可下載行事曆
-              </p>
-            </div>
-            </div>
+        {/* 入場：廟口看星遊戲門面，一句話講完 */}
+        <header className="mx-auto w-full max-w-3xl px-5 pb-5 pt-8 sm:px-6">
+          <p className="text-[13px] font-medium tracking-[0.42em] text-[var(--accent-gold)]">GENSHU・丁未年・立春交棒</p>
+          <h1 className="font-serif-editorial mt-2 text-[40px] font-medium leading-tight sm:text-[52px]">
+            廟口看星，玩你的 202<span className="text-[var(--accent-cinnabar)]">7</span>
+          </h1>
+          <p className="mt-2 max-w-xl text-pretty text-[16px] leading-[1.75] text-[var(--text-secondary)]">
+            跨年夜站在廟口，腳下東方曆、抬頭西方星。選生肖、選你最卡哪件，90 秒走完五關：今年一句話、戀愛金錢事業、十二個月地磚。
+          </p>
         </header>
 
-        {/* 起盤→年曆總覽→六件大事→詳細章→逐月年曆 */}
+        {/* 廟口看星五關遊戲 */}
         <article id="ritual" className="mx-auto w-full max-w-3xl scroll-mt-20 px-5 pb-6 sm:px-6">
           <Year2027Tool />
         </article>
