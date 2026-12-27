@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import { motionDegraded } from "./Year2027Motion";
 
 /**
  * 太歲環：全頁唯一的 3D 讚嘆時刻，放在結果揭曉處。
@@ -101,9 +102,13 @@ export function Year2027TaiSuiRing({
 
     (async () => {
       try {
+        // 效能降級：省流量／低階裝置不載 WebGL，SVG 環呈現同一份資訊
+        const nav = navigator as Navigator & { connection?: { saveData?: boolean }; deviceMemory?: number };
+        if (nav.connection?.saveData || (nav.deviceMemory ?? 8) <= 2) return;
         const THREE = await import("three");
         if (disposed) return;
-        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const reduced = motionDegraded();
+        const smallScreen = window.innerWidth < 640;
         const dark = document.documentElement.classList.contains("theme-ink");
         const celadon = dark ? 0x7fb5ab : 0x3a6d66;
         const gold = 0xa67e3e;
@@ -111,8 +116,8 @@ export function Year2027TaiSuiRing({
         const cinnabar = 0xdc6046;
         const paper = dark ? 0xf7f2e8 : 0x2a2723;
 
-        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: !smallScreen, powerPreference: "low-power" });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, smallScreen ? 1.5 : 1.75));
         renderer.setSize(mount.clientWidth, mount.clientHeight);
         mount.appendChild(renderer.domElement);
         setWebglReady(true);
@@ -139,7 +144,7 @@ export function Year2027TaiSuiRing({
           [RADIUS - 0.55, 0.016, gold, 0.5],
         ] as const) {
           const ring = new THREE.Mesh(
-            new THREE.TorusGeometry(radius, tube, 10, 180),
+            new THREE.TorusGeometry(radius, tube, 8, smallScreen ? 96 : 180),
             new THREE.MeshBasicMaterial({ color, transparent: true, opacity })
           );
           ring.rotation.x = Math.PI / 2;
@@ -172,7 +177,7 @@ export function Year2027TaiSuiRing({
           const isUser = i === userIndex;
           const lift = isTai || isUser ? 0.55 : 0;
           const disc = new THREE.Mesh(
-            new THREE.CylinderGeometry(isTai || isUser ? 0.52 : 0.4, isTai || isUser ? 0.52 : 0.4, 0.12, 40),
+            new THREE.CylinderGeometry(isTai || isUser ? 0.52 : 0.4, isTai || isUser ? 0.52 : 0.4, 0.12, smallScreen ? 24 : 40),
             new THREE.MeshStandardMaterial({
               color: isTai ? cinnabar : isUser ? goldBright : dark ? 0x2c2822 : 0xe2d7c0,
               roughness: 0.32,
@@ -251,7 +256,7 @@ export function Year2027TaiSuiRing({
         }
 
         // 星塵
-        const starCount = 260;
+        const starCount = smallScreen ? 110 : 260;
         const starPos = new Float32Array(starCount * 3);
         for (let i = 0; i < starCount; i += 1) {
           starPos[i * 3] = (Math.sin(i * 127.1) * 0.5 + Math.cos(i * 311.7) * 0.5) * 16;
@@ -279,7 +284,8 @@ export function Year2027TaiSuiRing({
         const onPointer = (event: PointerEvent) => {
           pointerX = (event.clientX / window.innerWidth - 0.5) * 2;
         };
-        window.addEventListener("pointermove", onPointer, { passive: true });
+        const finePointer = window.matchMedia("(pointer: fine)").matches;
+        if (finePointer) window.addEventListener("pointermove", onPointer, { passive: true });
 
         const onResize = () => {
           if (!mount.clientWidth || !mount.clientHeight) return;
@@ -295,10 +301,14 @@ export function Year2027TaiSuiRing({
         io.observe(mount);
 
         let frame = 0;
+        let lastDraw = 0;
         const clock = new THREE.Clock();
-        const render = () => {
+        const render = (now = 0) => {
           frame = requestAnimationFrame(render);
-          if (!visible) return;
+          if (!visible || document.hidden) return;
+          // 手機限 30fps：肉眼無差，省電省熱
+          if (smallScreen && now - lastDraw < 33) return;
+          lastDraw = now;
           const t = clock.getElapsedTime();
           if (!reduced) {
             world.rotation.y = Math.sin(t * 0.16) * 0.34 + pointerX * 0.22;

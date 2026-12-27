@@ -2,6 +2,7 @@
 
 import React from "react";
 import { MascotBubble, type YearMascotId } from "./Year2027Mascots";
+import { Reveal } from "./Year2027Motion";
 
 /**
  * 2027 六件大事：戀愛／金錢／事業／健康／家庭人際／學習成長。
@@ -293,8 +294,10 @@ export function Year2027Topics({ topics, focusTopic }: { topics: TopicCard[]; fo
         </p>
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
-        {topics.map((t) => (
-          <article
+        {topics.map((t, ti) => (
+          <Reveal
+            as="article"
+            delay={(ti % 2) * 90}
             key={t.key}
             id={`topic-${t.key}`}
             className={`scroll-mt-28 border bg-[var(--bg-card)] p-5 text-left ${
@@ -340,7 +343,7 @@ export function Year2027Topics({ topics, focusTopic }: { topics: TopicCard[]; fo
                 ))}
               </ul>
             </details>
-          </article>
+          </Reveal>
         ))}
       </div>
       <p className="text-[12.5px] leading-relaxed text-[var(--text-muted)]">

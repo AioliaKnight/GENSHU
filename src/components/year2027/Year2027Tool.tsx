@@ -6,6 +6,7 @@ import dynamic from "next/dynamic";
 import type { TaiSuiRelation } from "./Year2027Stage";
 import { buildTopics, Year2027Topics, type TopicCard } from "./Year2027Topics";
 import { MascotBubble, MascotTrioChat, YEAR_MASCOTS, type YearMascotId } from "./Year2027Mascots";
+import { Reveal } from "./Year2027Motion";
 
 const Year2027TaiSuiRing = dynamic(
   () => import("./Year2027Stage").then((mod) => mod.Year2027TaiSuiRing),
@@ -231,7 +232,7 @@ function favorColor(favorability: string): string {
 
 function ChapterHead({ mark, eyebrow, title }: { mark: string; eyebrow: string; title: string }) {
   return (
-    <div className="relative">
+    <Reveal className="relative">
       <span
         aria-hidden="true"
         className="font-serif-editorial pointer-events-none absolute -top-7 right-0 select-none text-[92px] font-semibold leading-none text-[var(--accent-brand)] opacity-[0.09]"
@@ -241,7 +242,7 @@ function ChapterHead({ mark, eyebrow, title }: { mark: string; eyebrow: string; 
       <p className="text-[12px] font-medium tracking-[0.34em] text-[var(--accent-gold)]">{eyebrow}</p>
       <h3 className="font-serif-editorial mt-2 text-[24px] font-medium leading-snug">{title}</h3>
       <span aria-hidden="true" className="mt-4 block h-px w-16 bg-[var(--accent-gold-ornament)]" />
-    </div>
+    </Reveal>
   );
 }
 
@@ -351,12 +352,14 @@ function favorLabel(favorability: string): string {
 function CalendarGrid({ months }: { months: MonthItem[] }) {
   return (
     <ol aria-label="2027 流年年曆總覽" className="mx-auto mt-6 grid max-w-xl grid-cols-3 gap-1.5 text-left sm:grid-cols-4">
-      {months.map((m) => (
-        <li
+      {months.map((m, i) => (
+        <Reveal
+          as="li"
           key={`${m.solarApprox}-${m.ganZhi}`}
+          delay={(i % 4) * 70}
           className="border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-3"
-          style={{ borderTop: `3px solid ${favorColor(m.favorability)}` }}
         >
+          <span aria-hidden="true" className="-mx-3 -mt-3 mb-3 block h-[3px]" style={{ background: favorColor(m.favorability) }} />
           <p className="font-serif-editorial text-[19px] font-medium leading-none">
             {m.solarApprox.replace(/[^0-9]/g, "")}
             <span className="ml-0.5 text-[12px] font-medium text-[var(--text-muted)]">月</span>
@@ -367,7 +370,7 @@ function CalendarGrid({ months }: { months: MonthItem[] }) {
           <p className="mt-1 text-[12px] leading-snug text-[var(--text-muted)]">
             {m.ganZhi}・{palacePlain(m.ziweiPalace).theme}
           </p>
-        </li>
+        </Reveal>
       ))}
     </ol>
   );
@@ -382,7 +385,7 @@ function MonthCalendar({ months }: { months: MonthItem[] }) {
       {months.map((m, i) => {
         const duty = YEAR_MASCOTS[DUTY_ORDER[i % 3]];
         return (
-        <li key={`${m.solarApprox}-${m.ganZhi}`} className="flex gap-4 border-t border-[var(--border-subtle)] py-5 sm:gap-6">
+        <Reveal as="li" key={`${m.solarApprox}-${m.ganZhi}`} delay={(i % 3) * 60} className="flex gap-4 border-t border-[var(--border-subtle)] py-5 sm:gap-6">
           <div className="w-16 shrink-0 text-center">
             <p className="font-serif-editorial text-[34px] font-medium leading-none">
               {m.solarApprox.replace(/[^0-9]/g, "")}
@@ -411,7 +414,7 @@ function MonthCalendar({ months }: { months: MonthItem[] }) {
               </p>
             </div>
           </div>
-        </li>
+        </Reveal>
         );
       })}
     </ol>
@@ -943,7 +946,7 @@ export function Year2027Tool() {
           <span key={label} className="flex items-center gap-1">
             <span
               aria-current={i === stage ? "step" : undefined}
-              className={`flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[12.5px] ${
+              className={`flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[12.5px] transition-colors duration-300 ${
                 i === stage
                   ? "bg-[var(--accent-brand)] font-medium text-[var(--bg-page)]"
                   : i < stage
@@ -992,7 +995,7 @@ export function Year2027Tool() {
         <ol aria-label="起盤三步" className="mt-6 flex items-center gap-2">
           {RITUAL_STEPS.map((label, i) => (
             <li key={label} className="flex flex-1 items-center gap-2" aria-current={i === ritualStep ? "step" : undefined}>
-              <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-full border font-serif-editorial text-[15px] ${i < ritualStep ? "border-[var(--accent-brand)] bg-[var(--accent-brand)] text-[var(--bg-page)]" : i === ritualStep ? "border-[var(--accent-cinnabar)] text-[var(--accent-cinnabar)]" : "border-[var(--border-subtle)] text-[var(--text-muted)]"}`}>
+              <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-full border font-serif-editorial text-[15px] transition-[background-color,color,transform] duration-300 ${i === ritualStep ? "scale-110" : "scale-100"} ${i < ritualStep ? "border-[var(--accent-brand)] bg-[var(--accent-brand)] text-[var(--bg-page)]" : i === ritualStep ? "border-[var(--accent-cinnabar)] text-[var(--accent-cinnabar)]" : "border-[var(--border-subtle)] text-[var(--text-muted)]"}`}>
                 {i < ritualStep ? "✓" : ["壹", "貳", "參"][i]}
               </span>
               <span className={`text-[14px] ${i === ritualStep ? "font-medium" : "text-[var(--text-muted)]"}`}>{label}</span>
@@ -1081,7 +1084,7 @@ export function Year2027Tool() {
             type="button"
             onClick={runQuery}
             disabled={!validName || !validDate || busy}
-            className="mt-7 min-h-[56px] w-full rounded-full bg-[var(--text-main)] text-[17px] font-semibold tracking-[0.12em] text-[var(--bg-page)] disabled:opacity-40"
+            className="mt-7 min-h-[56px] w-full touch-manipulation select-none rounded-full bg-[var(--text-main)] text-[17px] font-semibold tracking-[0.12em] text-[var(--bg-page)] transition-[opacity,transform] duration-200 active:scale-[0.985] disabled:opacity-40"
           >
             {busy ? "正在起盤…" : ritualStep === 0 ? "先寫下你的名字" : ritualStep === 1 ? "再定下你的生辰" : "參・翻開年曆，免費看"}
           </button>
@@ -1104,7 +1107,7 @@ export function Year2027Tool() {
               {CASTING_LINES.map((line, i) => (
                 <li
                   key={line}
-                  className={`font-serif-editorial text-[16px] tracking-[0.14em] transition-opacity duration-500 ${
+                  className={`font-serif-editorial text-[16px] tracking-[0.14em] transition-[opacity,transform] duration-500 ${i <= casting ? "translate-y-0" : "translate-y-1"} ${
                     i <= casting ? "text-[var(--text-main)] opacity-100" : "text-[var(--text-muted)] opacity-35"
                   }`}
                 >
@@ -1112,6 +1115,12 @@ export function Year2027Tool() {
                 </li>
               ))}
             </ul>
+            <span aria-hidden="true" className="mt-6 block h-[3px] w-44 overflow-hidden rounded-full bg-[var(--border-subtle)]">
+              <span
+                className="block h-full origin-left rounded-full bg-[var(--accent-cinnabar)] transition-transform duration-500"
+                style={{ transform: `scaleX(${Math.min(1, (casting + 1) / CASTING_LINES.length)})` }}
+              />
+            </span>
             <button
               type="button"
               onClick={() => pendingReveal.current?.()}

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { PopIn, Reveal } from "./Year2027Motion";
 
 /**
  * 2027 流年年曆・三靈獸敘事層（Q 版互動軌，object-contain 不裁切）。
@@ -34,7 +35,7 @@ export function MascotBubble({
 }) {
   const m = YEAR_MASCOTS[id];
   return (
-    <div className={`flex items-start gap-3 text-left ${compact ? "" : "mt-5"}`}>
+    <Reveal className={`flex items-start gap-3 text-left ${compact ? "" : "mt-5"}`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={m.src}
@@ -52,7 +53,7 @@ export function MascotBubble({
           {children}
         </div>
       </div>
-    </div>
+    </Reveal>
   );
 }
 
@@ -107,14 +108,16 @@ export function MascotTrioChat() {
               className="flex min-h-[44px] touch-manipulation select-none flex-col items-center gap-1 rounded-lg px-2 py-1 transition-transform active:scale-95"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={item.src}
-                alt=""
-                width={isActive ? 84 : 62}
-                height={isActive ? 84 : 62}
-                loading="lazy" decoding="async"
-                className={`object-contain transition-all duration-300 ${isActive ? "h-[84px] w-[84px]" : "h-[62px] w-[62px] opacity-70"}`}
-              />
+              <span className="grid h-[84px] w-[84px] place-items-end justify-center">
+                <img
+                  src={item.src}
+                  alt=""
+                  width={84}
+                  height={84}
+                  loading="lazy" decoding="async"
+                  className={`h-[84px] w-[84px] origin-bottom object-contain transition-[opacity,transform] duration-300 motion-safe:animate-none ${isActive ? "scale-100 opacity-100" : "scale-[0.74] opacity-70"}`}
+                />
+              </span>
               <span className={`text-[13px] ${isActive ? "font-medium text-[var(--accent-brand)]" : "text-[var(--text-muted)]"}`}>
                 {item.name}
               </span>
@@ -125,7 +128,7 @@ export function MascotTrioChat() {
       </div>
       <div aria-live="polite" className="relative mx-auto mt-3 max-w-xl rounded-lg rounded-tl-sm border border-[var(--border-subtle)] bg-[var(--bg-page)] px-4 py-3 text-left">
         <p className="text-[12px] font-medium tracking-[0.18em] text-[var(--accent-brand)]">{m.name}說</p>
-        <p className="mt-1 text-[15px] leading-[1.9] text-[var(--text-secondary)]">{TRIO_LINES[active][turn[active]]}</p>
+        <PopIn key={`${active}-${turn[active]}`}><p className="mt-1 text-[15px] leading-[1.9] text-[var(--text-secondary)]">{TRIO_LINES[active][turn[active]]}</p></PopIn>
         <p className="mt-1 text-[12px] text-[var(--text-muted)]">再點{m.name}一次，換一句聽</p>
       </div>
     </div>
