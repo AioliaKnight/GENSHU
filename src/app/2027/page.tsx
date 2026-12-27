@@ -9,10 +9,10 @@ export const metadata: Metadata = buildYear2027Metadata();
 export const dynamic = "force-static";
 
 /**
- * 2027 丁未流年免費查詢（墨金儀式劇場・流年地形主軸）：
- * 主軸是流年地形——八字、紫微、占星三系統匯成一張地形總覽，
- * 沖太歲只是證據區其中一項資訊（真判斷、口徑明示、不賣化解）。
- * 縱向大河走完十二流月，四關輕提示不搶主角。
+ * 2027 丁未流年免費查詢《2027 潮汐表》（墨金儀式劇場・綜合運用）：
+ * 主軸是潮汐——十二個月的水勢，查表知道哪月出海、哪月靠港。
+ * 借紫微的門（流年命宮主門、四化鑰匙、流月門）與八字的風向（五行生剋），
+ * 姓名學是船名、人類圖行運與活盤曲線並列標來源，沖太歲只是其中一項資訊。
  * 真引擎並列標來源，不給未驗證分數，不焦慮逼單。立春換年明示。
  */
 export default function Year2027Page() {
@@ -75,19 +75,19 @@ export default function Year2027Page() {
               202<span className="text-[var(--accent-cinnabar)]">7</span>
             </h1>
             <p className="font-serif-editorial mt-5 text-[36px] font-semibold leading-[1.35] sm:text-[52px]">
-              新的一年，
+              2027，
               <br />
-              先看清地形。
+              你的大潮在哪個月？
             </p>
             <p className="mt-6 max-w-xl text-[16px] leading-[1.95] opacity-80">
-              你的 2027 是高原、河谷，還是慢行的一段路？輸入名字與生日，八字、紫微、占星三套系統攤開同一張流年地形——沖不沖太歲，只是其中一項資訊。免費查詢，不用註冊。
+              你的一年有漲潮退潮。輸入名字與生日，八字流月、紫微流月、人類圖行運與活盤曲線並列成一張潮汐表——哪個月適合出海、哪個月先靠港，一眼看清。沖不沖太歲，只是表上其中一欄。免費查詢，不用註冊。
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-3">
               <a
                 href="#ritual"
                 className="inline-flex min-h-[52px] items-center rounded-full bg-[var(--seal-paper)] px-8 text-[16px] font-semibold tracking-wide text-[rgb(17,16,14)]"
               >
-                免費看我的 2027 地形
+                免費看我的 2027 潮汐表
               </a>
               <p className="text-[13px] leading-relaxed opacity-65">
                 九十秒看完・資料不離開裝置
@@ -106,7 +106,7 @@ export default function Year2027Page() {
               ))}
             </dl>
             <p className="mt-5 text-[13px] leading-relaxed opacity-60">
-              今年犯太歲的生肖：羊值太歲、牛沖刑、狗刑破、鼠害太歲——查詢結果裡會一併標明。
+              大潮月適合推進，緩潮月適合靠港整理。選一個你今年的決定——換工作、搬家、告白、創業——潮汐表會告訴你放在哪個月順水。
             </p>
           </div>
 
@@ -126,7 +126,7 @@ export default function Year2027Page() {
           </p>
         </header>
 
-        {/* 第二至五幕・起盤→地形→證據→主河 */}
+        {/* 第二至五幕・起盤→潮汐→證據→潮汐河 */}
         <article id="ritual" className="mx-auto w-full max-w-3xl scroll-mt-20 px-5 pb-6 sm:px-6">
           <Year2027Tool />
         </article>
@@ -134,7 +134,7 @@ export default function Year2027Page() {
         {/* 說清楚三件事 */}
         <section aria-label="2027 丁未年怎麼看" className="mx-auto w-full max-w-3xl px-5 pb-16 pt-16 sm:px-6">
           <p className="text-[13px] font-medium tracking-[0.34em] text-[var(--accent-gold)]">先說清楚</p>
-          <h2 className="font-serif-editorial mt-3 text-[28px] font-semibold leading-snug">丁未年，三件事</h2>
+          <h2 className="font-serif-editorial mt-3 text-[28px] font-semibold leading-snug">丁未年，四件事</h2>
           <div className="mt-8 space-y-0">
             {[
               {
@@ -144,11 +144,16 @@ export default function Year2027Page() {
               },
               {
                 mark: "貳",
-                title: "地形由三套系統匯成",
-                body: "這一頁用三套系統看同一年：八字看丁未流年與你的日主生剋，紫微看流年命宮行入哪一宮與四化落點，占星看木星、土星行運與本命行星的相位。沖太歲是其中一項資訊，不是全部。三套說法並列、標明來源，彼此不同就不同，不強行統一。",
+                title: "潮汐表由多套系統並列",
+                body: "這一頁用多套系統看同一年：八字流月定水勢、紫微流月看每月哪扇門開、人類圖行運看被接通的開關、活盤曲線看整年節奏，姓名學把你的名字算進船名，沖太歲只是其中一項資訊。各系統並列、標明來源，不合成一個假分數，彼此不同就不同，不強行統一。",
               },
               {
                 mark: "參",
+                title: "白話先行，術語摺疊",
+                body: "查完先看「白話先說」：今年主題是什麼、大潮月做什麼、緩潮月避什麼，一段講完。八字、紫微、占星、人類圖、姓名學每章都有白話翻譯與生活情境，術語與引擎原文收在摺疊裡，想深究再打開，不用先懂命理才看得懂自己的年份。",
+              },
+              {
+                mark: "肆",
                 title: "看完就關掉頁面",
                 body: "查詢不用註冊，出生資料只在你的裝置上計算。結果屬文化與自我探索參考，不保證任何結果，也不取代醫療、法律或投資專業意見。看完之後，關掉頁面，好好生活。",
               },
