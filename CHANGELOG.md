@@ -2,6 +2,10 @@
 
 > Active recent releases (`v12.230`–latest). Older historical releases are preserved in [`docs/archive/CHANGELOG_ARCHIVE.md`](./docs/archive/CHANGELOG_ARCHIVE.md).
 
+## [12.408.0] - 2026-12-28
+### Added
+- **信任頁 `/trust`**：Lee 定案照 v2 實作。核對清單五屏（墨→宣紙交替）：首屏「盤是算出來的，不是編的」＋壹貳參肆目錄錨點＋玄小狐一句；盤怎麼排（108 座典籍、1,788 處自動檢查、6 套測試改版全重跑，誠實邊界明寫自研測試非第三方審計）；話是誰說的（東邊八字／西邊星盤並列標來源、AI 只整理不編干支）；資料去哪了（生日留在裝置、登入同步才上雲、一鍵刪除）；不做什麼（不預測疾病災難、危機專線、slogan＋免費排盤＋印章全頁一枚）。入口先放定價頁頁尾與品牌頁頁尾；seoRoutes 註冊＋WebPage／FAQ 四問 JSON-LD，sitemap 246→247。引擎與典籍零改動。
+
 ## [12.407.0] - 2026-12-28
 ### Removed
 - **刪除 Godot 專案**：Lee 指示。移除 `godot-genshu/` 全專案（16 檔）、`godot:export:web` script 與 `/living-app` 的 Godot runtime 偵測／iframe 切換；《玄樞物語》只保留原生星圖網頁引擎，`public/living-app/astrolabe/` 資產保留。

@@ -318,6 +318,15 @@ export const CORE_PUBLIC_ROUTES = [
     priority: 0.9,
     changeFrequency: "weekly" as const,
   },
+  {
+    path: "/trust",
+    name: "信任與方法",
+    title: "信任與方法・盤怎麼排、資料去哪",
+    description:
+      "盤是算出來的，不是 AI 編的。GENSHU 信任核對清單：108 座典籍與六套自動測試怎麼驗證排盤、東西方說法怎麼並列標來源、生日資料留在你的裝置、我們不預測什麼。三分鐘攤開核對。",
+    priority: 0.86,
+    changeFrequency: "weekly" as const,
+  },
 ] as const;
 
 export function buildPricingMetadata(): Metadata {
@@ -831,7 +840,7 @@ export function buildHomeJsonLd(): Record<string, unknown> {
 }
 
 /** Deterministic release timestamp shared by sitemap & structured data (SSOT) */
-export const SITE_RELEASE_LASTMOD = new Date("2026-12-28T00:00:00.000Z");
+export const SITE_RELEASE_LASTMOD = new Date("2026-12-27T00:00:00.000Z");
 /**
  * Content lastmod tiers (SEO batch C): static content keeps the date its
  * content actually last changed, instead of moving with every release.
@@ -1051,6 +1060,66 @@ export function buildTarotCardJsonLd(input: TarotCardJsonLdInput): Record<string
           { "@type": "ListItem", position: 1, name: SITE_BRAND, item: SITE_URL },
           { "@type": "ListItem", position: 2, name: "GENSHU | TAROT 玄樞塔羅", item: tarotAppUrl },
           { "@type": "ListItem", position: 3, name: `${card.name}（${card.nameEn}）`, item: cardUrl },
+        ],
+      },
+    ],
+  };
+}
+
+
+export function buildTrustMetadata(): Metadata {
+  const route = CORE_PUBLIC_ROUTES[3];
+  return {
+    title: route.title,
+    description: route.description,
+    keywords: ["GENSHU", "玄樞", "信任與方法", "排盤驗證", "資料隱私", "命理方法"],
+    alternates: { canonical: route.path, languages: langAlternates(route.path) },
+    openGraph: {
+      type: "website",
+      locale: "zh_TW",
+      url: `${SITE_URL}${route.path}`,
+      siteName: SITE_BRAND,
+      title: `${route.name}｜${SITE_BRAND}`,
+      description: route.description,
+    },
+    twitter: { card: "summary_large_image", title: `${route.name}｜${SITE_BRAND}`, description: route.description },
+  };
+}
+
+export function buildTrustJsonLd() {
+  const url = `${SITE_URL}/trust`;
+  const faq = [
+    ["GENSHU 的盤是 AI 編的嗎？", "不是。盤由確定性引擎計算，108 座典籍資料庫與六套自動測試在每次改版重跑驗證；AI 只整理結果，不編干支。"],
+    ["東西方說法不一樣怎麼辦？", "並列標明來源，不硬湊成一句。十個系統交叉只亮訊號，不重複計票，由你對照自己的日子判斷。"],
+    ["我的生日資料去哪了？", "預設留在你的裝置上計算，不用註冊就能排；登入同步才上雲，隨時一鍵刪除。不賣資料，零廣告追蹤。"],
+    ["GENSHU 不做什麼？", "不預測疾病、災難、別人的心思，不保證改運賺錢，也不是醫療、諮商、投資或法律建議。"],
+  ] as const;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${url}#webpage`,
+        url,
+        name: "信任與方法｜GENSHU · 玄樞",
+        description: CORE_PUBLIC_ROUTES[3].description,
+        inLanguage: "zh-Hant-TW",
+        isPartOf: { "@id": `${SITE_URL}#website` },
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${url}#faq`,
+        mainEntity: faq.map(([q, a]) => ({
+          "@type": "Question",
+          name: q,
+          acceptedAnswer: { "@type": "Answer", text: a },
+        })),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "GENSHU", item: SITE_URL },
+          { "@type": "ListItem", position: 2, name: "信任與方法", item: url },
         ],
       },
     ],

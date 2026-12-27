@@ -595,6 +595,9 @@ export function BrandPageClient() {
             <Link href="/research" className="hover:text-[var(--text-main)] transition-colors">
               演算與典籍
             </Link>
+            <Link href="/trust" className="hover:text-[var(--text-main)] transition-colors">
+              信任與方法
+            </Link>
             <Link href="/wiki" className="hover:text-[var(--text-main)] transition-colors">
               命理百科
             </Link>

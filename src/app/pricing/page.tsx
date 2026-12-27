@@ -117,6 +117,7 @@ export default function PricingPage() {
           <p>{SUBSCRIPTION_COMPLIANCE_SUMMARY}</p>
           <p className="flex flex-wrap gap-x-4 gap-y-1">
             <Link href="/terms#subscriptions" className="tone-brand hover:underline">訂閱條款</Link>
+            <Link href="/trust" className="tone-brand hover:underline">信任與方法</Link>
             <Link href="/privacy" className="tone-brand hover:underline">隱私權政策</Link>
             <Link href="/support" className="tone-brand hover:underline">支援與回復購買</Link>
             <Link href="/" className="hover:text-[var(--text-main)] hover:underline">回到首頁</Link>
