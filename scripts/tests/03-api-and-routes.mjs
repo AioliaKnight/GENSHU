@@ -311,6 +311,24 @@ export async function run(ctx) {
       const moonUtc8 = computeSiderealMoonLongitude("1994-05-18", "10:30", 8);
       const moonUtcMinus5 = computeSiderealMoonLongitude("1994-05-18", "10:30", -5);
       assert.ok(Math.abs(moonUtc8 - moonUtcMinus5) > 5, "computeSiderealMoonLongitude must respect timezoneOffset");
+
+      // Compatibility prose anti-repetition & 3-year guidance distinctness guard
+      for (const lensId of ["all", "romance", "business"]) {
+        const narr = symAB.lensProfiles?.[lensId]?.narrative || "";
+        assert.ok(narr.length > 40, `${lensId} narrative must be non-empty`);
+        for (let pos = 0; pos <= narr.length - 18; pos++) {
+          const slice = narr.slice(pos, pos + 18);
+          assert.equal(
+            narr.indexOf(slice, pos + 18),
+            -1,
+            `${lensId} narrative must not contain repeated >=18-char phrase: "${slice}"`
+          );
+        }
+      }
+      const yrSkeletons = (symAB.sharedAnnualForecast?.years || []).map((y) =>
+        y.milestoneGuidance.replace(/\d{4}\s*[甲乙丙丁戊己庚辛壬癸][子丑寅卯辰巳午未申酉戌亥]年/g, "<YR>")
+      );
+      assert.equal(new Set(yrSkeletons).size, 3, "3-year sharedAnnualForecast milestoneGuidance must be distinct across consecutive years");
       const a = { name: "甲", date: "1990-05-15", time: "10:30", gender: "male", longitude: 121.56, latitude: 25.03, timezoneOffset: 8 };
       const b = { name: "乙", date: "1992-08-22", time: "14:15", gender: "female", longitude: 121.56, latitude: 25.03, timezoneOffset: 8 };
       const ck = buildCompatCacheKey(a, b);

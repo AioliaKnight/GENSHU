@@ -2,7 +2,11 @@ import { ZIWEI_SIHUA_ZHONGZHOU } from "@/lib/engines/classicalConstants";
 import {
   buildCompatClassicalRationale,
   canonicalElementPairKey,
+  composeCompat5DSummaries,
+  composeCompatActionRuleEndings,
+  composeCompatConvergence,
   composeCompatVerdictVariants,
+  composeSharedAnnualGuidance,
   DAY_MASTER_RELATION_TRAITS_DB,
   ELEMENT_PAIR_ARCHETYPES_DB,
   lookupDayBranchInteraction,
@@ -32,7 +36,7 @@ import { calculateNatalChart } from "./natalChartEngine";
 import { calculateZiWei } from "./ziweiEngine";
 import { calculateHumanDesign } from "./humanDesignEngine";
 import { analyzeHumanDesignComposite } from "../data/humanDesignCompositeDB";
-import { composeCompatLensNarrative } from "./classicalProseComposer";
+import { composeCompatLensProseParts } from "./classicalProseComposer";
 
 const COMPAT_STEMS = ["甲", "乙", "丙", "丁", "戊", "己", "庚", "辛", "壬", "癸"] as const;
 const COMPAT_BRANCHES = ["子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"] as const;
@@ -590,60 +594,64 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
       frictionLongevityDelta
   );
 
+  const compatSeedKey = `${a.dayMaster.gan}${dayZhiA}|${b.dayMaster.gan}${dayZhiB}|${score}|${synAspects[0]?.planetA || ""}`;
+  const dimSummaries = composeCompat5DSummaries({
+    seedKey: compatSeedKey,
+    hasGanCombo,
+    dayGanPair,
+    stemTitleA: stemTraitA.title,
+    stemTitleB: stemTraitB.title,
+    businessRoleA: stemTraitA.businessRole.split(" / ")[0],
+    businessRoleB: stemTraitB.businessRole.split(" / ")[0],
+    relationTag: archetypeEntry.relationTag,
+    venusMarsBonus,
+    branchType: branchDetail.type,
+    branchTag: branchDetail.tag,
+    branchRomance: branchDetail.romance,
+    dayZhiPair,
+    moonSignA: ncA.moonSign,
+    moonSignB: ncB.moonSign,
+    aFeedsB,
+    bFeedsA,
+    aTopEl,
+    bTopEl,
+    careerScore,
+    wealthScore,
+    longevityScore,
+    saturnLongevityBonus,
+    jupiterWealthBonus,
+  });
+
   const fiveDimensions: CompatibilityDimensionScore[] = [
     {
       id: "attraction",
       label: "吸引力與心動默契",
       score: attractionScore,
-      summary: hasGanCombo
-        ? `日干【${dayGanPair}】五合帶動天然磁場，${stemTraitA.title}與${stemTraitB.title}極易互相吸引。`
-        : venusMarsBonus >= 8
-        ? "比較盤金星／火星互動活躍，相處不缺火花與新鮮感，很適合多創造共同體驗。"
-        : `屬於「${archetypeEntry.relationTag}」型吸引，越深聊共同興趣與目標越有化學反應。`,
+      summary: dimSummaries.attraction,
     },
     {
       id: "emotion",
       label: "情緒安全與居家節奏",
       score: emotionScore,
-      summary:
-        branchDetail.type === "六合" || branchDetail.type === "三合"
-          ? `${branchDetail.tag}加分：${branchDetail.romance}`
-          : hasZhiFriction
-          ? `${branchDetail.tag}提醒：${branchDetail.romance}`
-          : `月亮落在${ncA.moonSign}與${ncB.moonSign}，留意雙方壓力大時一個需要傾訴、一個需要安靜的差異。`,
+      summary: dimSummaries.emotion,
     },
     {
       id: "career",
       label: "事業合夥與執行效率",
       score: careerScore,
-      summary:
-        careerScore >= 78
-          ? `由「${stemTraitA.businessRole.split(" / ")[0]}」搭檔「${stemTraitB.businessRole.split(" / ")[0]}」，明確切分前端開拓與後端把關能打出 1+1>2 戰力。`
-          : hasZhiCombo
-          ? `日支成${branchDetail.tag}，合作默契有底，仍建議把決策權限、交付標準與停損點寫清楚，避免把順暢誤當成可以省略覆盤。`
-          : hasZhiFriction
-          ? `日支【${dayZhiPair}】逢${branchDetail.tag}，合作前把決策權限、交付標準與停損點寫清楚最穩妥。`
-          : `雙方工作節奏與風險偏好可能不同（${branchDetail.tag}），合作前把決策權限、交付標準與停損點寫清楚最穩妥。`,
+      summary: dimSummaries.career,
     },
     {
       id: "wealth",
       label: "財務觀念與資源帶旺",
       score: wealthScore,
-      summary:
-        aFeedsB === "補喜用" && bFeedsA === "補喜用"
-          ? `雙向五行互補喜用神（${aTopEl}↔${bTopEl}），屬於少見的雙向帶財配置，共同理財容易滾大資產。`
-          : aFeedsB === "補喜用" || bFeedsA === "補喜用"
-          ? `${aFeedsB === "補喜用" ? "甲方" : "乙方"}的優勢氣場能實質帶旺對方財路，但日常消費與儲蓄帳戶仍建議分層管理。`
-          : `雙方消費偏好與安全感門檻有別，採「共同基金池＋各自零用金」最能避免為錢起心結。`,
+      summary: dimSummaries.wealth,
     },
     {
       id: "longevity",
       label: "長線續航與抗壓韌性",
       score: longevityScore,
-      summary:
-        longevityScore >= 78
-          ? `底層五行、紫微四化與土星承諾結構穩健，熬過初期磨合後越往後走越有信任複利。`
-          : `長跑關鍵不在於完全不吵架，而在於建立固定覆盤與降溫機制，把每次摩擦轉成升級契機。`,
+      summary: dimSummaries.longevity,
     },
   ];
 
@@ -696,12 +704,14 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
       ? `西方七星比較盤 ${westScore} 分：偵測到 ${synAspects.length} 組緊密相位，以「甲${synAspects[0].planetA}×乙${synAspects[0].planetB} ${synAspects[0].type}」主導外顯互動節奏。`
       : `西方七星比較盤 ${westScore} 分：太陽${ncA.sunSign}/${ncB.sunSign}、月亮${ncA.moonSign}/${ncB.moonSign} 呈獨立清爽格局，較少情緒糾纏。`;
 
-  const convergence =
-    alignmentLevel === "高度同頻"
-      ? `東西方兩大系統高度一致看好這段關係（東 ${eastScore} / 西 ${westScore}）：${archetypeEntry.eastWestTheme}`
-      : eastScore >= westScore
-      ? `東方底盤支撐強於西方表層相位（東 ${eastScore} > 西 ${westScore}）：你們屬於「越相處越耐看、日久見真章」的結構，務實相守與長期信任比一時浪漫更可靠。`
-      : `西方吸引與溝通火花強於東方底盤（西 ${westScore} > 東 ${eastScore}）：初次互動特別來電、話題投契，只要把生活作息與金錢邊界補上就能轉成持久佳緣。`;
+  const convergence = composeCompatConvergence({
+    seedKey: compatSeedKey,
+    alignmentLevel,
+    eastScore,
+    westScore,
+    eastWestTheme: archetypeEntry.eastWestTheme,
+    archetypeTitle: archetypeEntry.title,
+  });
 
   const tensionAsp = synAspects.find((s) => s.nature === "張力");
   const contradictionGrowth =
@@ -834,7 +844,6 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
     : baLu
     ? `紫微乙飛甲化祿落入【${baLu.palace}】帶來溫暖支撐，`
     : "";
-  const compatSeedKey = `${a.dayMaster.gan}${dayZhiA}|${b.dayMaster.gan}${dayZhiB}|${score}|${synAspects[0]?.planetA || ""}`;
   const classicalRationale = buildCompatClassicalRationale({
     dayGanRelation,
     branchType: branchDetail.type,
@@ -855,16 +864,48 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
     leadContext: `你們屬於「${archetypeEntry.title}（${a.dayMaster.gan}${a.dayMaster.element}・${stemTraitA.title} × ${b.dayMaster.gan}${b.dayMaster.element}・${stemTraitB.title}）」組合。${ziweiAnchor}${topSynNote}`,
   });
 
-  const attachLensProse = (narrative: string) => {
-    const parts = narrative.split("。").map((s) => s.trim()).filter(Boolean);
-    return {
-      canon: parts[0],
-      citation: "《三命通會》合盤參照",
-      bridge: parts[1] || narrative,
-      action: parts.slice(2).join("。") || parts[parts.length - 1],
-      fallbackText: narrative,
-    };
-  };
+  const sameDayGan = a.dayMaster.gan === b.dayMaster.gan;
+  const pairShortLabel = `${a.dayMaster.gan}${a.dayMaster.element} × ${b.dayMaster.gan}${b.dayMaster.element}・${archetypeEntry.title.split("・")[0]}`;
+  const allProse = composeCompatLensProseParts({
+    fingerprint: `${compatSeedKey}|all`,
+    lens: "all",
+    pairLabel: pairShortLabel,
+    factLine: `${archetypeEntry.chemistryStory}`,
+    detail: sameDayGan
+      ? `甲乙雙方同屬【${a.dayMaster.gan}${a.dayMaster.element}・${stemTraitA.title}】同氣日主，底層思維與行事節奏天然貼近`
+      : `甲方為【${a.dayMaster.gan}${a.dayMaster.element}・${stemTraitA.title}】，乙方為【${b.dayMaster.gan}${b.dayMaster.element}・${stemTraitB.title}】`,
+  });
+  const romanceProse = composeCompatLensProseParts({
+    fingerprint: `${compatSeedKey}|romance`,
+    lens: "romance",
+    pairLabel: pairShortLabel,
+    factLine: sameDayGan
+      ? `雙方同屬【${a.dayMaster.gan}${a.dayMaster.element}】${stemTraitA.romanceRole}，彼此一眼就懂對方的堅持與軟肋，但遇到原則題也容易同時硬碰硬`
+      : `甲方【${a.dayMaster.gan}${a.dayMaster.element}】屬於${stemTraitA.romanceRole}，乙方【${b.dayMaster.gan}${b.dayMaster.element}】屬於${stemTraitB.romanceRole}`,
+    detail: `雙方月亮落在${ncA.moonSign}與${ncB.moonSign}，${branchDetail.romance}`,
+  });
+  const businessProse = composeCompatLensProseParts({
+    fingerprint: `${compatSeedKey}|business`,
+    lens: "business",
+    pairLabel: pairShortLabel,
+    factLine: sameDayGan
+      ? `雙方同具【${a.dayMaster.gan}${a.dayMaster.element}】「${stemTraitA.businessRole}」特質（優勢：${stemTraitA.businessEdge}），合作最關鍵的是主動切出不重疊的負責版圖`
+      : `甲方【${a.dayMaster.gan}${a.dayMaster.element}】適合擔任「${stemTraitA.businessRole}」（優勢：${stemTraitA.businessEdge}），乙方【${b.dayMaster.gan}${b.dayMaster.element}】適合擔任「${stemTraitB.businessRole}」（優勢：${stemTraitB.businessEdge}）`,
+    detail: branchDetail.business,
+  });
+
+  const { romanceRule3, businessRule3 } = composeCompatActionRuleEndings({
+    seedKey: compatSeedKey,
+    dayZhiPair,
+    branchType: branchDetail.type,
+    hasZhiClash,
+    hasZhiFriction,
+    elA: a.dayMaster.element,
+    elB: b.dayMaster.element,
+    businessScore,
+    aFeedsB,
+    bFeedsA,
+  });
 
   const lensProfiles: Record<CompatibilityLensId, CompatibilityLensProfile> = {
     all: {
@@ -874,12 +915,14 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
       grade,
       roleTag: archetypeEntry.relationTag,
       headline: archetypeEntry.title,
-      narrative: composeCompatLensNarrative({
-        fingerprint: `${compatSeedKey}|all`,
-        lens: "all",
-        factLine: `${archetypeEntry.chemistryStory}甲方為【${a.dayMaster.gan}${a.dayMaster.element}・${stemTraitA.title}】，乙方為【${b.dayMaster.gan}${b.dayMaster.element}・${stemTraitB.title}】。`,
-        detail: "",
-      }),
+      narrative: allProse.fullText,
+      classicalProse: {
+        canon: allProse.canon,
+        citation: "《三命通會》合盤參照",
+        bridge: allProse.bridge,
+        action: allProse.action,
+        fallbackText: allProse.fullText,
+      },
       roleSplit: {
         aRole: `${a.dayMaster.gan}${a.dayMaster.element}・${stemTraitA.title}`,
         bRole: `${b.dayMaster.gan}${b.dayMaster.element}・${stemTraitB.title}`,
@@ -908,12 +951,14 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
       grade: gradeFromScore(romanceScore),
       roleTag: `伴侶默契・${branchDetail.type === "六合" ? "夫妻宮六合" : hasZhiFriction ? "節奏磨合型" : archetypeEntry.relationTag}`,
       headline: archetypeEntry.romanceHeadline,
-      narrative: composeCompatLensNarrative({
-        fingerprint: `${compatSeedKey}|romance`,
-        lens: "romance",
-        factLine: `甲方【${a.dayMaster.gan}${a.dayMaster.element}】屬於${stemTraitA.romanceRole}，乙方【${b.dayMaster.gan}${b.dayMaster.element}】屬於${stemTraitB.romanceRole}。`,
-        detail: `雙方月亮落在${ncA.moonSign}與${ncB.moonSign}，${branchDetail.romance}`,
-      }),
+      narrative: romanceProse.fullText,
+      classicalProse: {
+        canon: romanceProse.canon,
+        citation: "《三命通會》× 夫妻宮合參",
+        bridge: romanceProse.bridge,
+        action: romanceProse.action,
+        fallbackText: romanceProse.fullText,
+      },
       roleSplit: {
         aRole: stemTraitA.romanceRole,
         bRole: stemTraitB.romanceRole,
@@ -951,11 +996,7 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
         loveJi
           ? `紫微情感地雷在【${loveJi.palace}】（${loveJi.star}化忌）：遇到這類議題絕不冷戰試探，24 小時內溫和把真實感受講出來就能解套。`
           : `每週保留一次「不聊工作與帳單」的專屬約會夜，讓 ${a.dayMaster.element}×${b.dayMaster.element} 的熱度維持在線。`,
-        hasZhiClash
-          ? `夫妻宮【${dayZhiPair}】帶六沖，約定吵架超過 5 分鐘立刻啟動「20 分鐘冷靜倒數」再回來抱一下講和。`
-          : hasZhiFriction
-          ? `夫妻宮【${dayZhiPair}】帶${branchDetail.type}，約定先把感受講完再下結論，避免細節裂縫累積成冷戰。`
-          : `建立「共同生活公帳＋各自自由零用金」制度，避開日常小錢磨損原本很棒的情感濾鏡。`,
+        romanceRule3,
       ],
       highlights: romanceHighlights,
       cautions: romanceCautions,
@@ -978,12 +1019,14 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
       grade: gradeFromScore(businessScore),
       roleTag: `合夥分工・${aFeedsB === "補喜用" && bFeedsA === "補喜用" ? "雙向帶財" : businessScore >= 78 ? "高戰力拍檔" : "需明確權責"}`,
       headline: archetypeEntry.businessHeadline,
-      narrative: composeCompatLensNarrative({
-        fingerprint: `${compatSeedKey}|business`,
-        lens: "business",
-        factLine: `甲方【${a.dayMaster.gan}${a.dayMaster.element}】天然適合擔任「${stemTraitA.businessRole}」（優勢：${stemTraitA.businessEdge}），乙方【${b.dayMaster.gan}${b.dayMaster.element}】天然適合擔任「${stemTraitB.businessRole}」（優勢：${stemTraitB.businessEdge}）。`,
-        detail: branchDetail.business,
-      }),
+      narrative: businessProse.fullText,
+      classicalProse: {
+        canon: businessProse.canon,
+        citation: "《三命通會》× 財官分工參照",
+        bridge: businessProse.bridge,
+        action: businessProse.action,
+        fallbackText: businessProse.fullText,
+      },
       roleSplit: {
         aRole: `${stemTraitA.businessRole}（${stemTraitA.businessEdge}）`,
         bRole: `${stemTraitB.businessRole}（${stemTraitB.businessEdge}）`,
@@ -1021,7 +1064,7 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
         bizJi
           ? `紫微商業風險點在【${bizJi.palace}】（${bizJi.star}化忌）：涉及此環節的預算、合約與分潤必須全面書面化並設雙簽門檻。`
           : `建立「每月 1 號財報＋現金流警戒線」會議，用客觀數據取代感覺決策，徹底避免合夥心結。`,
-        `開局先簽好「退場估值與股權回購條款」與 90 天試跑期 KPI，先談好怎麼安全拆夥，才能放心一起做大。`,
+        businessRule3,
       ],
       highlights: businessHighlights,
       cautions: businessCautions,
@@ -1039,13 +1082,9 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
     },
   };
 
-  (Object.keys(lensProfiles) as CompatibilityLensId[]).forEach((id) => {
-    lensProfiles[id].classicalProse = attachLensProse(lensProfiles[id].narrative);
-  });
-
   // 10. NEW FEATURE: 3-Year Shared Annual Transit & Dual-Luck Synchrony Forecast
   const baseYear = resolvedA.targetYear || new Date().getFullYear();
-  const sharedYears = [baseYear, baseYear + 1, baseYear + 2].map((yr) => {
+  const sharedYears = [baseYear, baseYear + 1, baseYear + 2].map((yr, yearIdx) => {
     const gz = getYearGanZhi(yr);
     const resA = scorePersonAnnualYear(a, gz.gan, gz.zhi);
     const resB = scorePersonAnnualYear(b, gz.gan, gz.zhi);
@@ -1054,22 +1093,27 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
     const synchronyScore = Math.min(96, Math.max(36, Math.round(avg - gap * 0.25 + 6)));
 
     let phase: "雙雙順風期" | "一攻一守互補期" | "共同承壓磨合期" | "平穩深耕期";
-    let milestoneGuidance: string;
     if (resA.score >= 70 && resB.score >= 70) {
       phase = "雙雙順風期";
-      milestoneGuidance = `${yr} ${gz.ganZhi}年雙方流年同頻走高，極適合推進見家長、置產定居、擴大事業合作或開啟共同長期專案。`;
     } else if (resA.score <= 58 && resB.score <= 58) {
       phase = "共同承壓磨合期";
-      milestoneGuidance = `${yr} ${gz.ganZhi}年兩人同步面對流年節奏調整，重大大額支出與高槓桿承諾宜保守，把重心放在減壓、健康與定期對齊底線。`;
     } else if (gap >= 14) {
       phase = "一攻一守互補期";
-      const leader = resA.score > resB.score ? "甲方" : "乙方";
-      const supporter = resA.score > resB.score ? "乙方" : "甲方";
-      milestoneGuidance = `${yr} ${gz.ganZhi}年由運勢較旺的${leader}扛起對外開拓與推進節奏，${supporter}負責後勤把關與風險控管，能完美發揮互補效應。`;
     } else {
       phase = "平穩深耕期";
-      milestoneGuidance = `${yr} ${gz.ganZhi}年雙人流年起伏溫和，適合穩健累積默契、整理共同財務與逐步落地中長期計畫。`;
     }
+    const leader: "甲方" | "乙方" = resA.score >= resB.score ? "甲方" : "乙方";
+    const supporter: "甲方" | "乙方" = resA.score >= resB.score ? "乙方" : "甲方";
+    const milestoneGuidance = composeSharedAnnualGuidance({
+      seedKey: compatSeedKey,
+      year: yr,
+      ganZhi: gz.ganZhi,
+      yearElement: gz.element,
+      yearIdx,
+      phase,
+      leader,
+      supporter,
+    });
 
     return {
       year: yr,

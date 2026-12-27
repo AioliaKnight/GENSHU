@@ -797,88 +797,114 @@ export function composeTarotNatalAdvice(params: {
   }).text;
 }
 
-export function composeCompatLensNarrative(params: {
+export interface CompatLensProseParts {
+  canon: string;
+  bridge: string;
+  action: string;
+  fullText: string;
+}
+
+export function composeCompatLensProseParts(params: {
   fingerprint: string;
   lens: "all" | "romance" | "business";
+  pairLabel?: string;
   factLine: string;
   detail: string;
-}): string {
+}): CompatLensProseParts {
   const lensSalt = `compat-${params.lens}`;
-  const pairHint = stripTrailingStop(params.factLine).slice(0, 28) || "這對盤";
+  const pairLabel = (params.pairLabel || "這組雙人配置").trim();
+  const lensLabel =
+    params.lens === "romance" ? "伴侶視角" : params.lens === "business" ? "事業合夥視角" : "全維度視角";
+
   const canonPool =
     params.lens === "romance"
       ? [
-          "合盤先看日主互動與夫妻宮節奏，再看雙方月亮如何安放情緒。",
-          "親密關係的古典讀法，是把日主角色與地支合沖分開陳述。",
-          "感情合盤重在節奏是否接得住，完全相同並非相處的前提。",
-          "先核對雙方表達在乎的方式，再談長期相處的公約。",
-          "感情透鏡先讀節奏，再讀{pair}這組現場。",
-          "把月亮與夫妻宮分開陳述，對照{pair}會比較具體。",
-          "親密關係先問彼此能不能接住對方的步調。",
-          "這段感情先核對{pair}，再談長期公約。",
+          `合盤看感情，先對照「${pairLabel}」的日主節奏與夫妻宮默契，再看雙方月亮如何安放情緒。`,
+          `親密關係的古典讀法，會把「${pairLabel}」的日主角色與地支合沖分開檢視，才能看清甜度與磨合點。`,
+          `感情合盤重視彼此步調能否接得住；檢視「${pairLabel}」時，先看兩人的安全感需求，再談長期公約。`,
+          `讀「${pairLabel}」的感情互動，先把表達在乎的方式攤開來看，比單看分數更能對準真實相處。`,
+          `從「${pairLabel}」切入親密關係，重點在觀察兩個人放鬆時的節奏、以及壓力來臨時的安撫訊號。`,
+          `兩人能否越處越安心，關鍵常藏在「${pairLabel}」的日常小節裡：一個給得出，另一個剛好接得住。`,
         ]
       : params.lens === "business"
         ? [
-            "事業合盤先看雙方擅長的位置，再看財帛與官祿能否互補。",
-            "合夥讀法重在分工與拍板權，分數高低只作摘要。",
-            "古典合參把開拓與守成分開，避免兩人搶同一支麥克風。",
-            "商業合作先寫清權責，再談情誼能走多遠。",
-            "事業透鏡先對準{pair}，再拆分工。",
-            "合夥先寫誰拍板、誰收口，對照{pair}。",
-            "財帛與官祿能否互補，要放回{pair}來看。",
-            "先承認雙方擅長的位置不同，再談合作能走多遠。",
+            `事業合盤看「${pairLabel}」，先核對雙方擅長的位置，再看財帛與官祿能量能否互補。`,
+            `合夥讀法重在分工與拍板權，對照「${pairLabel}」的底層性格，就能看清誰適合開拓、誰適合守成。`,
+            `古典合參談合作，講究「各司其職、互不踩線」，從「${pairLabel}」就能看出兩人最省力的協作架構。`,
+            `檢視「${pairLabel}」的商業默契，先把決策權責與現金流守門人訂清楚，情誼與業績才能同步長大。`,
+            `商業拍檔最怕搶同一支麥克風；拆解「${pairLabel}」的強弱象限，自然知道怎麼把資源配到刀口上。`,
+            `從「${pairLabel}」讀事業合夥，重點在把天賦互補轉成可驗收的交付流程，讓信任有制度托底。`,
           ]
         : [
-            "全維度合盤先看日主組合的化學反應，再補紫微與比較盤。",
-            "合盤總評把感情、事業與財務拆開，避免一句話蓋過差異。",
-            "兩人盤面要合看長處與盲點，分數只是節奏的摘要。",
-            "先承認彼此步調，再決定這段關係適合深耕的領域。",
-            "全維度透鏡先讀{pair}，再拆三條生活線。",
-            "這對盤的化學反應要對照{pair}。",
-            "總評先承認差異，再決定深耕哪一個領域。",
-            "把長處與盲點分開寫，對照{pair}比較不容易蓋過細節。",
+            `全維度合盤從「${pairLabel}」出發，結合八字底盤、紫微四化與西洋比較盤，一次看清長處與盲點。`,
+            `合盤總評把「${pairLabel}」的感情、事業與長線韌性拆開並陳，避免單一數字蓋過真實相處細節。`,
+            `兩人盤面要同時看順流與磨合：讀懂「${pairLabel}」的互動節奏，才知道哪些事能自然默契、哪些事要先說白。`,
+            `看「${pairLabel}」的雙人結構，分數只做摘要，真正有價值的是看清彼此在哪些場景能互相放大優勢。`,
+            `東西三脈合看「${pairLabel}」，能把內在氣場補益與外在溝通火花分層呈現，幫關係找到最舒服的距離。`,
+            `先承認「${pairLabel}」各自的天性步調，再決定要把這段緣分深耕在生活、創作還是事業共創上。`,
           ];
-  const lensLabel = params.lens === "romance" ? "感情透鏡" : params.lens === "business" ? "事業透鏡" : "全維度透鏡";
-  const framedFact = composeFramedClauses({
-    fingerprint: params.fingerprint,
-    salt: `${lensSalt}|fact`,
-    fact: `${lensLabel}・${pairHint}`,
-    text: `${params.factLine}${params.detail}`,
-  });
-  return expandDeterministicGrammar("#canon#。#bridge#。#action#。", {
-    fact: stripTrailingStop(framedFact),
-    lens: lensLabel,
-    pair: pairHint,
-    canon: canonPool,
-    bridge: [
-      "{fact}",
-      "換成生活語言：{fact}",
-      "把盤面事實攤開：{fact}",
-      "先記住這組配置的現場：{fact}",
-      "若只看互動現場：{fact}",
-      "兩人實際相處時，比較接近這樣的畫面：{fact}",
-      "{lens}先把事實講完：{fact}",
-      "讀{lens}時，現場比較接近：{fact}",
-    ],
-    action: [
-      "本週安排一次只談分工與界線的短對話，把期待寫成三條。這次對準{lens}。",
-      "先選一件共同小事合作完成，用結果校正彼此的節奏。{lens}只核對這一件。",
-      "遇到摩擦時先暫停五分鐘，再各自說出需要被聽見的那一句。",
-      "把金錢、時間與情緒降溫的規則提前講好，減少猜心。{lens}先寫規則再談感覺。",
-      "各自保留一段不被打擾的時間，再回來對齊共同目標。",
-      "下一次做決定前，先交換彼此的底線與可退讓的範圍。",
-      "{lens}本週只推進一個可勾選的共同動作，其餘先記下來。",
-      "先把{lens}的期待寫成兩欄：必須守住的，以及可以商量的。",
-      "下一次碰面先覆盤一件已完成的小事，再決定{lens}要不要加碼。",
-      "若行程對不上，先改時間而不改承諾，讓{lens}的節奏重新可預期。",
-      "把{lens}最容易卡住的那一句提前講明，避免事後用猜測補空白。",
-      "各自帶一個可驗證的小成果回來，再談{lens}下一週怎麼分工。",
-      "情緒上來時先約定重談時刻，{lens}不在當下逼對方立刻表態。",
-      "把共同目標收成一句話，{lens}只檢查這句有沒有被做到。",
-      "先完成一次短而清楚的對齊，{lens}其餘議題排進下一次。",
-      "今晚只確認彼此明天的第一步，{lens}不一次談完整季計畫。",
-    ],
-  }, `${params.fingerprint}|${lensSalt}|${params.lens}|${pairHint}`);
+
+  const bridgeLeadPool = [
+    "",
+    "回到真實相處現場：",
+    "落到日常互動來看：",
+    "拆開雙方的盤面事實：",
+    "對照兩人的互動慣性：",
+    "放回生活場景檢視：",
+  ];
+
+  const actionPool =
+    params.lens === "romance"
+      ? [
+          "本週留一段不滑手機的專屬聊天時光，輪流說出一件最近覺得被對方照顧到的小事。",
+          "趁心情平靜時先把「吵架冷卻暗號」與安撫方式講好，別等到情緒上頭才靠彼此猜心。",
+          "各自保留每週一段不被打擾的獨處充電時段，回血後再相聚反而更能維持親密感。",
+          "下一次遇到意見分歧時，先複述一次對方真正擔心的點，再一起找兩人都能接受的折衷方案。",
+          "把生活裡最容易起小摩擦的兩件事（作息、花費或家務）寫成簡單共識，減少反覆消耗。",
+          "每個月安排一次跳脫日常路線的小約會，用新鮮共同體驗幫關係持續保溫。",
+        ]
+      : params.lens === "business"
+        ? [
+            "本週安排一次 30 分鐘的權責對齊會議，把「誰最終拍板、誰做風險把關」寫成一頁清單。",
+            "先挑一個 4 週內可驗收的小專案試跑，用實際交付結果校準雙方的溝通與節奏。",
+            "約定每月固定看一次現金流與關鍵指標，讓數字替兩人說話，避免用感覺爭論對錯。",
+            "重大支出或方向調整前先設定「24 小時冷靜覆核期」，讓開拓派與守成派都能完整表達。",
+            "把雙方的核心 KPI 與分潤條件提前白紙黑字化，制度透明反而最能保護長期的合作信任。",
+            "若某項任務進度卡關，先拆解是資源缺口還是分工重疊，立刻重新切分單一負責人。",
+          ]
+        : [
+            `以${lensLabel}為基準，本週先挑選一件共同小事合力完成，用真實體感校準彼此的節奏。`,
+            "先把這段關係裡「必須守住的底線」與「可以彈性的空間」各寫兩條，減少不必要的猜測。",
+            "下一次做重要決定前，採「一方先提方案、另一方補盲點」的雙軌討論，最能發揮互補紅利。",
+            "行程或步調對不上時，優先調整時間安排並清楚告知，讓彼此對承諾始終有安全預期。",
+            "定期做一次輕鬆的月度覆盤：先肯定彼此做得好的地方，再只針對一個待改進細節微調。",
+            "保留七成共同目標與三成各自獨立天地，讓兩個人都在這段關係裡越走越舒展。",
+          ];
+
+  const canon = pickByFingerprint(params.fingerprint, `${lensSalt}|canon`, canonPool);
+  const bridgeLead = pickByFingerprint(params.fingerprint, `${lensSalt}|bridgeLead`, bridgeLeadPool);
+  const cleanFact = stripTrailingStop(params.factLine);
+  const cleanDetail = stripTrailingStop(params.detail);
+  const mergedFact = cleanDetail ? `${cleanFact}。${cleanDetail}` : cleanFact;
+  const bridge = `${bridgeLead}${mergedFact}。`;
+  const action = pickByFingerprint(params.fingerprint, `${lensSalt}|action`, actionPool);
+
+  return {
+    canon,
+    bridge,
+    action,
+    fullText: `${canon}${bridge}${action}`,
+  };
+}
+
+export function composeCompatLensNarrative(params: {
+  fingerprint: string;
+  lens: "all" | "romance" | "business";
+  pairLabel?: string;
+  factLine: string;
+  detail: string;
+}): string {
+  return composeCompatLensProseParts(params).fullText;
 }
 
 export function composeZiweiPalaceThreePart(params: {

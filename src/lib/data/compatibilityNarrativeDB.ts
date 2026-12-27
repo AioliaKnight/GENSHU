@@ -1199,21 +1199,36 @@ export function composeCompatVerdictVariants(params: {
     const high = [
       `${leadContext}三套系統的底層節奏高度契合，只要把各自擅長的事放進清楚分工裡，無論感情長跑或事業共創，都很容易走出 1+1>2 的默契。`,
       `${leadContext}東西方盤面同時亮出高共振訊號，你們相處起來既省力又有互相拉抬的後勁，是很值得長期投入經營的組合。`,
-      `${leadContext}兩人的優勢彼此接得住、步調也相近，把重心放在共同目標與定期複盤，時間越久越能體會這段關係的複利。`,
+      `${leadContext}兩人的優勢彼此接得住、步調也相近，把重心放在共同目標與定期覆盤，時間越久越能體會這段關係的複利。`,
+      `${leadContext}底層五行與外顯溝通難得雙雙對頻，相處時少有內耗拉扯，很適合一起規劃中長期的生活或事業藍圖。`,
+      `${leadContext}雙方在節奏與價值取向上天然靠攏，遇到抉擇時多交換直覺與觀察，往往能比單打獨鬥更快找到漂亮解法。`,
+      `${leadContext}三脈交會給出相當扎實的同頻評分，只要保留一點各自充電的餘裕，這段關係會越走越從容穩健。`,
+      `${leadContext}彼此既有共同語言又能互補盲點，把默契落實在明確的日常節奏裡，就能把好感轉成持久的深厚信任。`,
+      `${leadContext}整體磁場順暢且抗壓性佳，屬於越經過現實考驗越顯默契的長效型組合，非常值得用心深耕。`,
     ];
     const mid = [
       `${leadContext}彼此的長處與盲點剛好交錯互補；相處最聰明的做法是先講清楚金錢、時間與情緒降溫的默契，順著彼此天性合作會非常舒服。`,
       `${leadContext}這是一組很有成長潛力的互補配置：欣賞對方的不同之處、替容易誤會的小地方立好溝通習慣，默契會隨時間明顯升溫。`,
       `${leadContext}兩人各有所長，把規則與期待提前說白、少靠猜心，就能把原本的性格差異轉成最穩的支撐。`,
+      `${leadContext}三脈呈現「有亮點也有磨合題」的真實樣貌；先把分工與生活邊界談妥，你們會在互補中長出很扎實的信任感。`,
+      `${leadContext}雙方節奏略有落差，卻剛好幫彼此補齊原廠視野；願意在平靜時定期對齊需求，相處會越來越順手。`,
+      `${leadContext}這段關係屬於「越講清楚越輕鬆」的類型：與其期待對方自動讀心，直接說出在意的事反而最能拉近距離。`,
+      `${leadContext}底層結構穩中帶張力，把精力聚焦在少數關鍵共識、其餘細節保持彈性，就能穩穩把互補紅利發揮出來。`,
+      `${leadContext}兩人既有互相欣賞的切入點，也有需要調頻的習慣差異；建立固定覆盤與降溫節奏後，整體順暢度會明顯升級。`,
     ];
     const low = [
       `${leadContext}兩人的原生節奏與面對壓力的方式差異較大，這正好是一場跨界互補的修煉——越早建立清楚的邊界與降溫暗號，越能把磨擦轉成彼此的視野延伸。`,
       `${leadContext}彼此看待事情的切入點截然不同，相處時多留一點翻譯與緩衝空間、不急著說服對方照自己的步調走，反而能看見意想不到的互補價值。`,
       `${leadContext}這組配置需要多一點耐心與清楚協議：先顧好各自獨立的空間，再針對共同目標對齊做法，關係就能穩穩安放。`,
+      `${leadContext}雙方在決策速度與情緒消化上各有堅持，先把重要界線寫清楚、小事學會各退一步，能省去大半不必要的消耗。`,
+      `${leadContext}三脈訊號提醒你們步調落差明顯，相處重點放在「先接住情緒、再談分工規則」，放慢節奏反而最容易建立安全感。`,
+      `${leadContext}兩個人像來自不同節奏的世界，若彼此願意保持好奇與尊重、不把差異當成敵意，這段互動能為雙方帶來很大的成長。`,
+      `${leadContext}磨合期會比一般組合更需要刻意經營，但只要守住「不冷戰、不翻舊帳、財務與責任分明」三原則，關係依然能走得清醒自在。`,
+      `${leadContext}這組盤面考驗溝通耐力與邊界感；先從低風險的小事累積合作成功經驗，再決定後續投入的深度最為穩妥。`,
     ];
-    return score >= 82
+    return score >= 80
       ? pickCompatVariant(high, seedKey, 0)
-      : score >= 68
+      : score >= 65
       ? pickCompatVariant(mid, seedKey, 1)
       : pickCompatVariant(low, seedKey, 2);
   }
@@ -1222,18 +1237,30 @@ export function composeCompatVerdictVariants(params: {
     const high = [
       `伴侶視角評分 ${score} 分（${grade}），主軸為「${title}」。${leadContext}屬於很有長跑與成家潛力的溫暖配置，顧好日常的小儀式與傾聽，會越相處越安心。`,
       `伴侶視角評分 ${score} 分（${grade}），呈現「${title}」特質。${leadContext}心動感與踏實感兼具，只要維持真誠分享與偶爾的兩人世界，感情保鮮度會非常亮眼。`,
+      `伴侶視角評分 ${score} 分（${grade}），定位在「${title}」。${leadContext}彼此容易在對方身邊卸下防備，定期創造共同回憶會讓安全感與親密度同步疊加。`,
+      `伴侶視角評分 ${score} 分（${grade}），展現「${title}」韻味。${leadContext}兩人在情感回應上默契極佳，只要別因為太熟悉而省略口頭肯定，就能一路甜得很穩。`,
+      `伴侶視角評分 ${score} 分（${grade}），勾勒出「${title}」互動感。${leadContext}這段感情既有吸引火花又能落地過日子，很適合共同描繪未來的家與生活節奏。`,
+      `伴侶視角評分 ${score} 分（${grade}），落在「${title}」高共振區。${leadContext}你們在低潮時特別能成為彼此的後盾，記得把感謝與偏愛留給對方，福氣會越聚越厚。`,
     ];
     const mid = [
       `伴侶視角評分 ${score} 分（${grade}），主軸為「${title}」。${leadContext}吸引力與生活感都在線，把家務分工與吵架冷靜機制提前談好，就能穩穩把甜度留住。`,
       `伴侶視角評分 ${score} 分（${grade}），屬於「${title}」互動模式。${leadContext}彼此最需要的是在平靜時多交換真實想法，少讓小誤會累積，關係就會越走越順。`,
+      `伴侶視角評分 ${score} 分（${grade}），呈現「${title}」特質。${leadContext}兩人表達愛意的方式略有不同，學會辨認對方專屬的體貼訊號，安全感會立刻提升一階。`,
+      `伴侶視角評分 ${score} 分（${grade}），落在「${title}」互補區。${leadContext}相處偶有步調拉扯，但只要每週保留一次不談雜事的輕鬆約會，感情溫度很快就能回滿。`,
+      `伴侶視角評分 ${score} 分（${grade}），走「${title}」路線。${leadContext}對生活細節多一分體諒、對核心界線多一分坦白，這段關係會在磨合裡越來越耐看。`,
+      `伴侶視角評分 ${score} 分（${grade}），屬於「${title}」升溫型結構。${leadContext}放慢步調確認彼此的情緒開關，少用試探取代溝通，就能把好感穩穩養成默契。`,
     ];
     const low = [
       `伴侶視角評分 ${score} 分（${grade}），主軸為「${title}」。${leadContext}雙方表達在乎與消化壓力的語言不同，學會先翻譯彼此的情緒訊號、少靠猜心，相處會輕鬆很多。`,
       `伴侶視角評分 ${score} 分（${grade}），呈現「${title}」磨合特質。${leadContext}給彼此足夠的呼吸空間與明確界線，先學會尊重差異，感情反而能在清醒中慢慢紮根。`,
+      `伴侶視角評分 ${score} 分（${grade}），落在「${title}」考驗帶。${leadContext}情緒張力來得快時，約定先暫停 20 分鐘再對話，能避免氣話傷到原本珍貴的心意。`,
+      `伴侶視角評分 ${score} 分（${grade}），呈現「${title}」跨頻互動。${leadContext}兩人的依附節奏需要時間校準，把期待拆小、一步步驗證彼此的承接力最為安心。`,
+      `伴侶視角評分 ${score} 分（${grade}），屬於「${title}」深修配置。${leadContext}少把對方的反應過度解讀成否定，直接說出自己需要哪種陪伴，關係就能卸下大半緊繃。`,
+      `伴侶視角評分 ${score} 分（${grade}），呈現「${title}」反差魅力。${leadContext}維持獨立生活圈與財務清晰度，反而能讓兩人在沒有壓力的狀態下欣賞彼此的亮點。`,
     ];
     return score >= 80
       ? pickCompatVariant(high, seedKey, 3)
-      : score >= 68
+      : score >= 65
       ? pickCompatVariant(mid, seedKey, 4)
       : pickCompatVariant(low, seedKey, 5);
   }
@@ -1242,18 +1269,450 @@ export function composeCompatVerdictVariants(params: {
   const high = [
     `事業合夥評分 ${score} 分（${grade}），核心架構為「${title}」。${leadContext}具備很強的商業互補與落地潛力，只要把權責邊界與分潤公式寫清楚，非常適合深度共創。`,
     `事業合夥評分 ${score} 分（${grade}），屬於「${title}」拍檔結構。${leadContext}彼此在開拓與守成上容易形成良性循環，搭配定期財報檢視就能把優勢放大。`,
+    `事業合夥評分 ${score} 分（${grade}），呈現「${title}」高戰力組合。${leadContext}兩人天然能切出清晰的前中後台角色，只要守住單一拍板線，推進速度會相當驚人。`,
+    `事業合夥評分 ${score} 分（${grade}），落在「${title}」強協同帶。${leadContext}資源與判斷力彼此托底，適合鎖定中長期品牌或核心產品線一起做深做大。`,
+    `事業合夥評分 ${score} 分（${grade}），呈現「${title}」黃金搭檔格局。${leadContext}用季度里程碑搭配明確激勵機制，你們很容易在同業中拉開差異化門檻。`,
+    `事業合夥評分 ${score} 分（${grade}），具備「${title}」穩健商戰結構。${leadContext}彼此信任底盤厚實，兼顧創意推進與財務紀律，是難得可長可久的事業夥伴。`,
   ];
   const mid = [
     `事業合夥評分 ${score} 分（${grade}），核心架構為「${title}」。${leadContext}屬於互補型戰友配置，建議先從明確分工的單一專案試跑，確認交付節奏順手再擴大投入。`,
     `事業合夥評分 ${score} 分（${grade}），呈現「${title}」合作格局。${leadContext}只要把最終拍板權與預算上限訂清楚，就能有效避免意見拉鋸、發揮雙方長處。`,
+    `事業合夥評分 ${score} 分（${grade}），屬於「${title}」務實協作型。${leadContext}兩人看風險與看機會的角度互補，建立月度數據覆盤會讓決策品質穩定升級。`,
+    `事業合夥評分 ${score} 分（${grade}），落在「${title}」可塑合作區。${leadContext}先劃分清楚客戶窗口、財務審核與產品交付責任人，合作起來會省去八成溝通成本。`,
+    `事業合夥評分 ${score} 分（${grade}），呈現「${title}」分工互補態勢。${leadContext}把口頭共識轉成簡明合作備忘錄，雙方在專業主場內充分授權，戰力就能穩步釋放。`,
+    `事業合夥評分 ${score} 分（${grade}），定位於「${title}」。${leadContext}前期以輕資產合作測試市場回饋，等現金流跑順再談長期股權綁定，進退都更從容。`,
   ];
   const low = [
     `事業合夥評分 ${score} 分（${grade}），核心架構為「${title}」。${leadContext}雙方商業節奏與風險承受度落差較大，更適合採取專案外包或顧問協作的輕量合作，比直接綁定股權更自在。`,
     `事業合夥評分 ${score} 分（${grade}），呈現「${title}」張力特質。${leadContext}若要合作，務必把驗收標準、資金上限與退場條款白紙黑字先講明，用制度保護情誼。`,
+    `事業合夥評分 ${score} 分（${grade}），落在「${title}」審慎評估帶。${leadContext}兩人對成長速度與資源配置的看法分歧較大，採獨立核算、按件分潤能大幅降低內耗。`,
+    `事業合夥評分 ${score} 分（${grade}），呈現「${title}」跨界磨合結構。${leadContext}適合互相引薦資源或擔任外部智囊，若要共創事業則必須設立第三方財務把關與停損紅線。`,
+    `事業合夥評分 ${score} 分（${grade}），屬於「${title}」高磨合合作盤。${leadContext}切忌混用私人交情與公司帳目，把每個階段的交付物與退出機制寫清，反而能讓合作走得長久。`,
+    `事業合夥評分 ${score} 分（${grade}），呈現「${title}」分流合作象。${leadContext}各自掌管獨立業務線、僅在資源互補處聯名合作，會比綁在同一間公司決策來得雙贏。`,
   ];
   return score >= 80
     ? pickCompatVariant(high, seedKey, 6)
-    : score >= 68
+    : score >= 65
     ? pickCompatVariant(mid, seedKey, 7)
     : pickCompatVariant(low, seedKey, 8);
+}
+
+/**
+ * High-diversity 5-Dimension summaries eliminating repetitive 2-template boilerplate.
+ */
+export function composeCompat5DSummaries(params: {
+  seedKey: string;
+  hasGanCombo: boolean;
+  dayGanPair: string;
+  stemTitleA: string;
+  stemTitleB: string;
+  businessRoleA: string;
+  businessRoleB: string;
+  relationTag: string;
+  venusMarsBonus: number;
+  branchType: DayBranchInteractionDetail["type"];
+  branchTag: string;
+  branchRomance: string;
+  dayZhiPair: string;
+  moonSignA: string;
+  moonSignB: string;
+  aFeedsB: "補喜用" | "偏忌神" | "中性平穩";
+  bFeedsA: "補喜用" | "偏忌神" | "中性平穩";
+  aTopEl: ElementName;
+  bTopEl: ElementName;
+  careerScore: number;
+  wealthScore: number;
+  longevityScore: number;
+  saturnLongevityBonus: number;
+  jupiterWealthBonus: number;
+}): Record<"attraction" | "emotion" | "career" | "wealth" | "longevity", string> {
+  const {
+    seedKey,
+    hasGanCombo,
+    dayGanPair,
+    stemTitleA,
+    stemTitleB,
+    businessRoleA,
+    businessRoleB,
+    relationTag,
+    venusMarsBonus,
+    branchType,
+    branchTag,
+    branchRomance,
+    dayZhiPair,
+    moonSignA,
+    moonSignB,
+    aFeedsB,
+    bFeedsA,
+    aTopEl,
+    bTopEl,
+    careerScore,
+    wealthScore,
+    longevityScore,
+    saturnLongevityBonus,
+    jupiterWealthBonus,
+  } = params;
+
+  const hasZhiCombo = branchType === "六合" || branchType === "三合";
+  const hasZhiFriction = branchType === "六沖" || branchType === "刑" || branchType === "害" || branchType === "破";
+
+  const attraction = hasGanCombo
+    ? pickCompatVariant(
+        [
+          `日干【${dayGanPair}】五合自帶天然引力，${stemTitleA}遇上${stemTitleB}特別容易在初次深談就感受到磁場貼合。`,
+          `天干【${dayGanPair}】成合象，${stemTitleA}與${stemTitleB}的氣質彼此呼應，相處起來很容易自然產生偏愛與默契。`,
+          `【${dayGanPair}】五合讓這段關係自帶話題磁力，${stemTitleA}和${stemTitleB}越是並肩做事，越容易擦出心動火花。`,
+        ],
+        `${seedKey}|attr-combo`
+      )
+    : venusMarsBonus >= 8
+    ? pickCompatVariant(
+        [
+          `比較盤金星與火星互動活躍，兩人不缺化學反應與新鮮感，一起嘗試新體驗最能持續放大吸引力。`,
+          `西洋金火能量交會亮眼，這段互動帶有自然的心動張力，適度安排浪漫儀式會讓彼此一直保持悸動。`,
+          `金星與火星在比較盤點亮火花，就算日常忙碌，只要留出專注的兩人時刻就能迅速重燃好感。`,
+        ],
+        `${seedKey}|attr-vm`
+      )
+    : pickCompatVariant(
+        [
+          `屬於「${relationTag}」型慢熱吸引，${stemTitleA}與${stemTitleB}越深聊價值觀與人生目標，越能看見對方迷人之處。`,
+          `兩人魅力來自「${relationTag}」的氣質互補，在共同解決生活問題或分享興趣時，好感度會穩定升溫。`,
+          `這組「${relationTag}」配置重精神同頻，當${stemTitleA}與${stemTitleB}開始交換真實想法，吸引力會越沉越香。`,
+          `偏向耐看型的「${relationTag}」磁場，相處越自然放鬆，越能感受到彼此身上獨特的吸引魅力。`,
+        ],
+        `${seedKey}|attr-base`
+      );
+
+  const emotion =
+    hasZhiCombo
+      ? pickCompatVariant(
+          [
+            `夫妻宮【${dayZhiPair}】呈${branchTag}：${branchRomance}`,
+            `日支【${dayZhiPair}】成${branchTag}，生活步調天然容易對齊：${branchRomance}`,
+          ],
+          `${seedKey}|emo-combo`
+        )
+      : hasZhiFriction
+      ? pickCompatVariant(
+          [
+            `日支【${dayZhiPair}】逢${branchTag}提醒：${branchRomance}`,
+            `居家節奏受【${dayZhiPair}】${branchTag}牽動：${branchRomance}`,
+          ],
+          `${seedKey}|emo-fric`
+        )
+      : pickCompatVariant(
+          [
+            `月亮落在${moonSignA}與${moonSignB}，留意壓力大時一方傾向傾訴、一方需要安靜沉澱的節奏差。`,
+            `甲月${moonSignA}配乙月${moonSignB}，日常安撫彼此的方式各有偏好，先問「需要陪伴還是建議」最貼心。`,
+            `雙人情緒底色由${moonSignA}與${moonSignB}交織，平時多累積輕鬆對話，遇到低潮時就能迅速接住對方。`,
+            `月亮${moonSignA}與${moonSignB}相處清爽少糾纏，建立穩定的睡前交流或週末儀式，安全感會特別踏實。`,
+          ],
+          `${seedKey}|emo-moon`
+        );
+
+  const career =
+    careerScore >= 78
+      ? pickCompatVariant(
+          [
+            `由「${businessRoleA}」搭檔「${businessRoleB}」，切分前端開拓與後端把關能穩定打出 1+1>2 戰力。`,
+            `「${businessRoleA}」遇上「${businessRoleB}」屬於高互補職能結構，只要各自守好拍板邊界，執行效率極佳。`,
+            `雙方在事業上分屬「${businessRoleA}」與「${businessRoleB}」，搭配清楚的里程碑檢核很容易一起做出代表作。`,
+          ],
+          `${seedKey}|car-hi`
+        )
+      : hasZhiCombo
+      ? pickCompatVariant(
+          [
+            `日支成${branchTag}讓合作溝通有基本默契，仍建議把交付標準、權限與停損點寫白，讓順暢更持久。`,
+            `【${dayZhiPair}】${branchTag}替團隊節奏打底，搭配書面權責分工能把好相處轉化為穩定產出。`,
+          ],
+          `${seedKey}|car-combo`
+        )
+      : hasZhiFriction
+      ? pickCompatVariant(
+          [
+            `日支【${dayZhiPair}】逢${branchTag}，合作前把決策權、預算上限與交付驗收寫成白紙黑字最穩妥。`,
+            `受【${dayZhiPair}】${branchTag}影響，兩人工作步調各異，切出獨立負責模組能避免反覆修改內耗。`,
+          ],
+          `${seedKey}|car-fric`
+        )
+      : pickCompatVariant(
+          [
+            `「${businessRoleA}」與「${businessRoleB}」的風險偏好有別，合作前對齊目標時程與驗收門檻會順手很多。`,
+            `雙方做事節奏各有強項（${branchTag}），採「一人主導推進、一人把關品質」最能減少無謂拉鋸。`,
+            `合作潛力取決於分工清晰度：讓「${businessRoleA}」與「${businessRoleB}」各司其職，彼此授權比盯細節更有效。`,
+          ],
+          `${seedKey}|car-mid`
+        );
+
+  const wealth =
+    aFeedsB === "補喜用" && bFeedsA === "補喜用"
+      ? pickCompatVariant(
+          [
+            `雙向五行互補喜用神（${aTopEl}↔${bTopEl}），屬於少見的雙向帶財配置，共同理財容易滾出複利。`,
+            `甲旺${aTopEl}、乙旺${bTopEl}彼此精準補氣，討論投資與資源配置時往往能互相擋掉盲點、放大收益。`,
+            `五行呈現難得的雙向喜用互補（${aTopEl}×${bTopEl}），只要帳目透明、目標一致，雙方很適合一起累積長期資產。`,
+          ],
+          `${seedKey}|w-both`
+        )
+      : aFeedsB === "補喜用" || bFeedsA === "補喜用"
+      ? pickCompatVariant(
+          [
+            `${aFeedsB === "補喜用" ? "甲方" : "乙方"}的優勢氣場能實質帶旺對方財路，日常消費與儲蓄帳戶採分層管理最省心。`,
+            `${aFeedsB === "補喜用" ? `甲方（旺${aTopEl}）` : `乙方（旺${bTopEl}）`}在財務判斷上常能替另一方點出關鍵機會，重大配置多聽對方意見很加分。`,
+            `單向喜用帶旺結構明顯，建議由被帶旺的一方負責日常執行，帶旺方協助把關方向與長期資產佈局。`,
+          ],
+          `${seedKey}|w-one`
+        )
+      : jupiterWealthBonus >= 5
+      ? pickCompatVariant(
+          [
+            `西洋木星比較盤帶來豐盛擴張助力，兩人容易一起看見賺錢機會，記得同步設好儲蓄比例與開銷上限。`,
+            `木星相位替雙人財運加分（${wealthScore} 分），花錢大方之餘建立共同基金池，更能把好運留成實際資產。`,
+          ],
+          `${seedKey}|w-jup`
+        )
+      : pickCompatVariant(
+          [
+            `雙方消費偏好與安全感門檻有別，採「共同生活基金＋各自自由零用金」最能維持財務和諧。`,
+            `兩人對風險與花錢節奏看法不同，大額支出先設好共同討論門檻，小額開銷彼此尊重最自在。`,
+            `理財風格各有側重，建議一個管短期現金流、一個盯長期儲蓄紀律，把差異轉成財務防火牆。`,
+            `錢的事越透明越少心結：固定每季盤點一次共同開支與儲蓄進度，能讓兩人對未來更有底氣。`,
+          ],
+          `${seedKey}|w-base`
+        );
+
+  const longevity =
+    longevityScore >= 80
+      ? pickCompatVariant(
+          [
+            `底層五行、紫微四化與土星承諾結構相當穩固，熬過初期適應後越往後走越有信任複利。`,
+            `三脈長線支撐力強（${longevityScore} 分），只要守住日常真誠溝通，這段關係非常耐得住時間考驗。`,
+            `雙方具備高度續航底盤，隨著共同經歷累積，彼此的默契與抗壓性會一年比一年厚實。`,
+            `長線結構扎實穩健，把精力放在共同成長與照顧彼此健康，越到中後期越能體會這份緣分的珍貴。`,
+          ],
+          `${seedKey}|long-hi`
+        )
+      : longevityScore >= 66
+      ? pickCompatVariant(
+          [
+            `${saturnLongevityBonus >= 4 ? "土星相位賦予穩定責任感，" : ""}建立固定月度覆盤與情緒降溫機制，就能把每次磨合轉成關係升級的養分。`,
+            `長跑續航力落在穩健區（${longevityScore} 分），定期校準共同目標並保留各自成長空間，關係會越處越穩。`,
+            `雙方具有不錯的修復彈性，遇到分歧時聚焦解決眼前具體問題、不翻舊帳，信任就會持續加溫。`,
+            `這段關係的耐力來自「把期待講清楚、把承諾做到位」，穩定累積小確幸就能走得很遠。`,
+          ],
+          `${seedKey}|long-mid`
+        )
+      : pickCompatVariant(
+          [
+            `長線經營考驗雙方的情緒耐力與界線意識，先講好爭執時的暫停規則，能大幅延長這段關係的續航力。`,
+            `彼此步調落差較明顯（${longevityScore} 分），放慢推進速度、別讓短期壓力壓垮耐心，反而能走出更清醒的長久相處。`,
+            `續航關鍵在於「減少內耗、明確分工」，把各自獨立空間與共同責任切分清楚，關係會輕鬆穩健許多。`,
+            `這組結構需要雙方有意識地經營信任：少用猜測消耗熱情，用固定對話與務實行動慢慢築牢底盤。`,
+          ],
+          `${seedKey}|long-low`
+        );
+
+  return { attraction, emotion, career, wealth, longevity };
+}
+
+/**
+ * Multi-variant East-West convergence synthesizer (breaks the 3-template ceiling).
+ */
+export function composeCompatConvergence(params: {
+  seedKey: string;
+  alignmentLevel: "高度同頻" | "互補交錯" | "張力修煉";
+  eastScore: number;
+  westScore: number;
+  eastWestTheme: string;
+  archetypeTitle: string;
+}): string {
+  const { seedKey, alignmentLevel, eastScore, westScore, eastWestTheme, archetypeTitle } = params;
+
+  if (alignmentLevel === "高度同頻") {
+    return pickCompatVariant(
+      [
+        `東西方兩大體系同步給出高分肯定（東 ${eastScore}／西 ${westScore}），在「${archetypeTitle}」底盤下：${eastWestTheme}`,
+        `八字紫微與西洋比較盤罕見同頻走高（東 ${eastScore}、西 ${westScore}），代表內在節奏與外顯互動一致順流：${eastWestTheme}`,
+        `東西跨脈驗證高度共鳴（東 ${eastScore}／西 ${westScore}），你們在「${archetypeTitle}」軌道上推進特別省力：${eastWestTheme}`,
+        `東盤底氣與西盤化學反應雙雙到位（東 ${eastScore}、西 ${westScore}），屬於表裡一致的長線優質組合：${eastWestTheme}`,
+      ],
+      `${seedKey}|conv-sync`
+    );
+  }
+
+  if (eastScore >= westScore) {
+    return pickCompatVariant(
+      [
+        `東方底盤支撐強於西方表層相位（東 ${eastScore} > 西 ${westScore}）：你們屬於越相處越耐看、日久見真章的結構，務實相守與長期信任比一時浪漫更可靠。`,
+        `東盤後勁明顯領先西盤（東 ${eastScore} vs 西 ${westScore}）：初期或許慢熱含蓄，但一旦建立共同生活或工作節奏，穩健度與抗壓性會非常突出。`,
+        `東方五行與紫微底氣較厚（東 ${eastScore} > 西 ${westScore}）：外在溝通偶爾顯得直接或平淡，內在卻能互相托底，適合用實際行動累積深厚情誼。`,
+        `呈現「內穩外淡」格局（東 ${eastScore} > 西 ${westScore}）：別用第一印象的戲劇化火花低估這段緣分，在「${archetypeTitle}」基礎上越長跑越見真章。`,
+        `東盤結構比西盤更紮實（東 ${eastScore} vs 西 ${westScore}）：兩人適合把重心放在共同目標與務實承諾，偶爾補上一點輕鬆約會或口頭讚美就更圓滿。`,
+      ],
+      `${seedKey}|conv-east`
+    );
+  }
+
+  return pickCompatVariant(
+    [
+      `西方吸引與溝通火花強於東方底盤（西 ${westScore} > 東 ${eastScore}）：初次互動特別來電、話題投契，只要把生活作息與金錢邊界補上就能轉成持久佳緣。`,
+      `西盤化學反應領先東盤（西 ${westScore} vs 東 ${eastScore}）：兩人聊天與精神共鳴來得很快，把這份默契落實到日常分工與儲蓄紀律裡，後勁就會同步補齊。`,
+      `呈現「一見投緣、長跑須立規」的節奏（西 ${westScore} > 東 ${eastScore}）：欣賞彼此的靈感與魅力之餘，提早談好現實分工最能讓好感長久保鮮。`,
+      `西洋比較盤互動亮眼（西 ${westScore} > 東 ${eastScore}），讓「${archetypeTitle}」充滿活力與新鮮感；補上穩定的生活公約與覆盤習慣，就能兼得浪漫與踏實。`,
+      `外顯默契與吸引力走在前面（西 ${westScore} vs 東 ${eastScore}）：多運用你們擅長的溝通優勢提前對齊底線，就能把高來電度穩穩轉化為長期信任。`,
+    ],
+    `${seedKey}|conv-west`
+  );
+}
+
+/**
+ * Multi-variant lens action rule endings eliminating 1/36 identical rule repetition.
+ */
+export function composeCompatActionRuleEndings(params: {
+  seedKey: string;
+  dayZhiPair: string;
+  branchType: DayBranchInteractionDetail["type"];
+  hasZhiClash: boolean;
+  hasZhiFriction: boolean;
+  elA: ElementName;
+  elB: ElementName;
+  businessScore: number;
+  aFeedsB: "補喜用" | "偏忌神" | "中性平穩";
+  bFeedsA: "補喜用" | "偏忌神" | "中性平穩";
+}): { romanceRule3: string; businessRule3: string } {
+  const {
+    seedKey,
+    dayZhiPair,
+    branchType,
+    hasZhiClash,
+    hasZhiFriction,
+    elA,
+    elB,
+    businessScore,
+    aFeedsB,
+    bFeedsA,
+  } = params;
+
+  const romanceRule3 = hasZhiClash
+    ? pickCompatVariant(
+        [
+          `夫妻宮【${dayZhiPair}】帶六沖，約定爭執超過 5 分鐘立刻啟動「20 分鐘冷靜倒數」，降溫後再回來抱一下講和。`,
+          `【${dayZhiPair}】逢沖容易語氣升溫，提前設好「先暫停、今晚睡前必和解」的默契，能保護彼此不被氣話誤傷。`,
+          `面對日支【${dayZhiPair}】對沖，把情緒與事情拆開處理：先確認「我們站在同一邊」，再一起討論怎麼微調做法。`,
+        ],
+        `${seedKey}|rom3-clash`
+      )
+    : hasZhiFriction
+    ? pickCompatVariant(
+        [
+          `夫妻宮【${dayZhiPair}】帶${branchType}，約定先把真實感受講完再下結論，別讓小委屈慢慢累積成冷戰。`,
+          `日支【${dayZhiPair}】逢${branchType}，對家務、時間與花費立下簡明小公約，能幫這段感情省下八成無謂摩擦。`,
+          `留意【${dayZhiPair}】${branchType}帶來的細節拉扯，定期在輕鬆喝茶時聊聊近況，小事早說開最能維持甜度。`,
+        ],
+        `${seedKey}|rom3-fric`
+      )
+    : pickCompatVariant(
+        [
+          `建立「共同生活公帳＋各自自由零用金」制度，避開日常小錢磨損原本很棒的情感濾鏡。`,
+          `每個月輪流策劃一次不重複的約會行程，讓 ${elA}×${elB} 的相處在穩定之外持續保有新鮮感。`,
+          `保留每週一段各自的獨處興趣時間，把想念與新鮮話題帶回彼此身邊，感情會越處越輕盈。`,
+          `睡前習慣分享一件今天感謝對方的具體小事，持續正向回饋會讓兩人安全感越疊越厚。`,
+          `重要假期或財務計畫提前兩週一起討論，用參與感取代單方面決定，默契自然會越走越緊密。`,
+        ],
+        `${seedKey}|rom3-base`
+      );
+
+  const businessRule3 =
+    businessScore >= 78
+      ? pickCompatVariant(
+          [
+            `趁雙方高默契紅利期，立下「季度目標覆盤＋成果分潤梯度」，讓每次突破都能立刻轉化為雙贏激勵。`,
+            `開局同步簽妥股權歸屬與關鍵績效節點（90 天試跑驗證），制度越乾淨，強強聯手越能放心放權。`,
+            `設定「每季一次策略校準日」，一方負責看市場新機會、一方盤點現金流與交付品質，穩步把護城河做深。`,
+            `把智慧財產權、客戶歸屬與長期分紅機制寫進合作章程，用清晰架構護航這組高潛力事業拍檔。`,
+          ],
+          `${seedKey}|biz3-hi`
+        )
+      : aFeedsB === "偏忌神" || bFeedsA === "偏忌神"
+      ? pickCompatVariant(
+          [
+            `五行存在壓力流向，建議先採「專案分潤＋獨立帳本」輕量合作 90 天，驗證交付與財務默契再談長期綁定。`,
+            `合夥前務必白紙黑字載明支出雙簽門檻與退場回購公式，先談好安全煞車，合作才能沒有後顧之憂。`,
+            `切忌口頭承諾或公私帳戶混用：設立每月對帳日與停損紅線，把制度立在人情前面最能保護彼此。`,
+          ],
+          `${seedKey}|biz3-risk`
+        )
+      : pickCompatVariant(
+          [
+            `開局先簽好「90 天試跑 KPI 與股權回購／退場條款」，先談清楚怎麼體面退場，才能安心把事業做大。`,
+            `採「最小可行專案」先行合作，確認雙方的回覆速度、品質標準與抗壓節奏一致後再加碼資源。`,
+            `約定「大額支出雙簽、日常執行單一授權」，既守住現金流安全，又不讓繁瑣審批拖慢推進速度。`,
+            `把合夥分工拆成互不重疊的責任矩陣，每月 1 號用客觀報表對齊進度，徹底避開模糊地帶的心結。`,
+          ],
+          `${seedKey}|biz3-mid`
+        );
+
+  return { romanceRule3, businessRule3 };
+}
+
+/**
+ * Per-year distinct milestone guidance for 3-year shared annual forecast.
+ * Guarantees consecutive years (yearIdx 0/1/2) NEVER collapse into identical sentence skeletons.
+ */
+export function composeSharedAnnualGuidance(params: {
+  seedKey: string;
+  year: number;
+  ganZhi: string;
+  yearElement: ElementName;
+  yearIdx: number;
+  phase: "雙雙順風期" | "一攻一守互補期" | "共同承壓磨合期" | "平穩深耕期";
+  leader: "甲方" | "乙方";
+  supporter: "甲方" | "乙方";
+}): string {
+  const { seedKey, year, ganZhi, yearElement, yearIdx, phase, leader, supporter } = params;
+
+  const elementFocus: Record<ElementName, string> = {
+    木: "開拓新計畫、跨界學習與拓展生活圈",
+    火: "提升能見度、推進感情表態或強化品牌聲量",
+    土: "置產定居、整理長期資產與築牢關係根基",
+    金: "財務結算、立清合約制度與精簡低效消耗",
+    水: "彈性轉型、遠行充電與深化彼此心靈對話",
+  };
+  const elCue = elementFocus[yearElement];
+
+  if (phase === "雙雙順風期") {
+    const pool = [
+      `${year} ${ganZhi}年（${yearElement}氣主導）兩人同步走高，適合乘勢推進${elCue}，把醞釀已久的共同大事落地兌現。`,
+      `${year} ${ganZhi}年雙人運勢並肩上揚，正是見家長、敲定重要承諾或聯手擴大事業規模的黃金窗口，重點可放在${elCue}。`,
+      `${year} ${ganZhi}年流年順風同頻，彼此直覺與外部資源到位，大膽安排年度代表性里程碑並借勢${elCue}，成果格外亮眼。`,
+    ];
+    return pickCompatVariant(pool, `${seedKey}|yr-wind`, yearIdx);
+  }
+
+  if (phase === "共同承壓磨合期") {
+    const pool = [
+      `${year} ${ganZhi}年雙方同步面臨流年考驗，高槓桿投資與大額承諾宜放緩，把心力聚焦在顧健康、留現金與溫和對齊底線。`,
+      `${year} ${ganZhi}年屬於雙人減壓築底年，外部雜音偏多時切忌互相遷怒，先精簡非必要行程並藉${yearElement}年特質練習${elCue}。`,
+      `${year} ${ganZhi}年兩人節奏同受牽動，最適合切換為「低風險守成模式」：守住現有成果、多給彼此喘息空間，平安度過即為大勝。`,
+    ];
+    return pickCompatVariant(pool, `${seedKey}|yr-stress`, yearIdx);
+  }
+
+  if (phase === "一攻一守互補期") {
+    const pool = [
+      `${year} ${ganZhi}年由運勢較旺的${leader}扛起對外開拓與推進節奏，${supporter}專注後勤把關與風險控管，順勢落實${elCue}效果最佳。`,
+      `${year} ${ganZhi}年呈現「${leader}主攻、${supporter}穩盤」的互補結構：讓${leader}出面談資源與拓機會，${supporter}替兩人守住細節與節奏。`,
+      `${year} ${ganZhi}年兩人高低錯峰反而最利分工，重大對外決策多借重${leader}的順風勢能，同時給予${supporter}充分情緒支持與喘息緩衝。`,
+    ];
+    return pickCompatVariant(pool, `${seedKey}|yr-split`, yearIdx);
+  }
+
+  const pool = [
+    `${year} ${ganZhi}年流年起伏溫和，很適合穩健累積默契、盤點共同儲蓄，並沿著「${elCue}」方向按部就班深耕。`,
+    `${year} ${ganZhi}年走平穩蓄力節奏，少了劇烈波折正好用來整理生活細節、建立共同習慣，替下一個高峰年預先鋪路。`,
+    `${year} ${ganZhi}年雙人狀態從容安定，適合把去年的想法轉成可長期運轉的日常制度，在${elCue}上穩穩收穫複利。`,
+  ];
+  return pickCompatVariant(pool, `${seedKey}|yr-steady`, yearIdx);
 }
