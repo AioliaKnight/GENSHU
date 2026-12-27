@@ -49,7 +49,7 @@ export function MascotBubble({
         <p className="text-[12px] font-medium tracking-[0.18em] text-[var(--accent-brand)]">
           {m.name}・{m.role}
         </p>
-        <div className={`mt-1 leading-[1.9] text-[var(--text-secondary)] ${compact ? "text-[14px]" : "text-[15px]"}`}>
+        <div className={`mt-1 max-w-[34em] text-pretty leading-[1.85] text-[var(--text-secondary)] ${compact ? "text-[14px]" : "text-[14.5px]"}`}>
           {children}
         </div>
       </div>
@@ -128,7 +128,7 @@ export function MascotTrioChat() {
       </div>
       <div aria-live="polite" className="relative mx-auto mt-3 max-w-xl rounded-lg rounded-tl-sm border border-[var(--border-subtle)] bg-[var(--bg-page)] px-4 py-3 text-left">
         <p className="text-[12px] font-medium tracking-[0.18em] text-[var(--accent-brand)]">{m.name}說</p>
-        <PopIn key={`${active}-${turn[active]}`}><p className="mt-1 text-[15px] leading-[1.9] text-[var(--text-secondary)]">{TRIO_LINES[active][turn[active]]}</p></PopIn>
+        <PopIn key={`${active}-${turn[active]}`}><p className="mt-1 text-[15px] leading-[1.85] text-[var(--text-secondary)]">{TRIO_LINES[active][turn[active]]}</p></PopIn>
         <p className="mt-1 text-[12px] text-[var(--text-muted)]">再點{m.name}一次，換一句聽</p>
       </div>
     </div>

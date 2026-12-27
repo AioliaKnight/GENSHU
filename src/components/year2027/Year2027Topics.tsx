@@ -288,7 +288,7 @@ export function Year2027Topics({ topics, focusTopic }: { topics: TopicCard[]; fo
         <h3 className="font-serif-editorial mt-2 text-[24px] font-medium leading-snug">
           戀愛、金錢、事業，今年各自走到哪？
         </h3>
-        <p className="mx-auto mt-3 max-w-xl text-left text-[14px] leading-[1.9] text-[var(--text-secondary)]">
+        <p className="mx-auto mt-3 max-w-xl text-left text-[14px] leading-[1.85] text-[var(--text-secondary)]">
           每張卡由一位靈獸陪你看，三套系統並列標來源，不合成一個分數；強度標籤依證據同向程度計算，點開依據看得到為什麼。
           月份是推進與慢行的節奏參考，不保證結果。看完把你最有感的那件貼出去，朋友會接話。
         </p>
@@ -323,12 +323,12 @@ export function Year2027Topics({ topics, focusTopic }: { topics: TopicCard[]; fo
                 </MascotBubble>
               </div>
             ) : null}
-            <p className="mt-3 text-[15px] leading-[1.95] text-[var(--text-secondary)]">{t.conclusion}</p>
-            <p className="mt-3 text-[14px] leading-[1.9] text-[var(--text-secondary)]">
+            <p className="font-serif-editorial mt-3 max-w-[32em] text-pretty text-[17px] font-medium leading-[1.8] text-[var(--text-main)]">{t.conclusion}</p>
+            <p className="mt-3 text-[14px] leading-[1.85] text-[var(--text-secondary)]">
               {t.pushMonths ? <>順勢月份：<span className="font-medium text-[var(--accent-cinnabar)]">{t.pushMonths}</span>。</> : null}
               {t.slowMonths ? <>慢行月份：<span className="font-medium text-[var(--accent-gold)]">{t.slowMonths}</span>。</> : null}
             </p>
-            <p className="mt-2 border-l-2 border-[var(--accent-brand)] pl-3 text-[14px] leading-[1.9] text-[var(--text-secondary)]">
+            <p className="mt-2 border-l-2 border-[var(--accent-brand)] pl-3 text-[14px] leading-[1.85] text-[var(--text-secondary)]">
               {t.action}
             </p>
             <details className="mt-4">

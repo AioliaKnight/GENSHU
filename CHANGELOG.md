@@ -2,6 +2,10 @@
 
 > Active recent releases (`v12.230`–latest). Older historical releases are preserved in [`docs/archive/CHANGELOG_ARCHIVE.md`](./docs/archive/CHANGELOG_ARCHIVE.md).
 
+## [12.400.0] - 2026-12-28
+### Changed
+- **`/2027` 減少文字閱讀疲勞・排版文字樣式重設計**（併入動畫優化批）：掃讀先行、層級拉開、段落切塊、行長收窄。Hero 長段改一句主述＋三列掃讀（六件大事／推進・慢行／三靈獸陪讀）；揭曉推進／慢行月改色點掃讀列＋小字口徑，不再埋在長句裡；「白話先說」切三段（主題大字結論／推進慢行色字／太歲小字註記），PlainBlock 加左色邊與行長上限；六件大事結論升襯線 17px 主色，問題與依據退後一階；章節標題放大加粗、金線縮短加厚；靈獸泡泡與逐月白話收窄行長、全頁 text-pretty 避免孤字斷行、行高 1.95 統一收至 1.85 減少捲動長度。動畫層與效能降級沿 v12.399。引擎零改動、不給假分數、太歲仍其中一項。
+
 ## [12.399.0] - 2026-12-28
 ### Changed
 - **`/2027` 體驗與設計動畫・手機優先效能降級**：新增零依賴動效層 Year2027Motion（只動 transform／opacity 合成層、IntersectionObserver 一次性揭曉、stagger 上限封頂）。十二格年曆逐格浮現、逐月年曆與六件大事卡捲動揭曉、章節標題與靈獸泡泡入場、靈獸聊天換句輕彈、起盤步驟圓圈放大與 casting 進度條（scaleX）、四關 HUD 顏色過渡、主按鈕按壓回饋。修靈獸聊天室切換改寬高造成的 layout thrash，改固定盒 scale。降級：prefers-reduced-motion、省流量、低核心／低記憶體直接顯示不播；3D 太歲環手機 DPR 上限 1.5、關 antialias、星塵與幾何減量、30fps 上限、背景分頁暫停、指標視差只限 fine pointer，省流量／低記憶體不載 WebGL 退 SVG 環同資訊。引擎零改動、不給假分數、太歲仍其中一項。

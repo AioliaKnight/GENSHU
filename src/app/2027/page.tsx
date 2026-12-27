@@ -43,9 +43,21 @@ export default function Year2027Page() {
               <br />
               十二個月，哪月推進、哪月慢行？
             </p>
-            <p className="mt-5 max-w-xl text-[16px] leading-[1.95] text-[var(--text-secondary)]">
-              把一年排進日子。輸入名字與生日，八字、紫微、星座占星、人類圖、姓名學與活盤並列成一本屬於你的 2027 年曆——戀愛、金錢、事業、健康、家庭、學習六件大事逐件看，推進月與慢行月一格一格標好，還能寫進你的行事曆。三靈獸陪你一章一章講白話，沖不沖太歲只是其中一項。免費查詢，不用註冊，查完把推進月貼出去讓朋友接話。
+            <p className="mt-5 max-w-xl text-pretty text-[17px] leading-[1.8] text-[var(--text-secondary)]">
+              把一年排進日子——輸入名字與生日，六套系統並列成一本屬於你的 2027 年曆。
             </p>
+            <ul className="mt-4 max-w-xl space-y-2 text-[15px] leading-[1.75] text-[var(--text-secondary)]">
+              {[
+                ["六件大事", "戀愛、金錢、事業、健康、家庭、學習逐件看"],
+                ["推進・慢行", "十二個月一格一格標好，還能寫進你的行事曆"],
+                ["三靈獸陪讀", "一章一章講白話，沖不沖太歲只是其中一項"],
+              ].map(([k, v]) => (
+                <li key={k} className="flex gap-3">
+                  <span className="shrink-0 font-medium text-[var(--accent-brand)]">{k}</span>
+                  <span>{v}</span>
+                </li>
+              ))}
+            </ul>
             {/* 十二格月曆預覽 */}
             <ol aria-label="2027 十二個月" className="mt-8 grid max-w-xl grid-cols-4 gap-1.5 sm:grid-cols-6">
               {["一", "二", "三", "四", "五", "六", "七", "八", "九", "十", "十一", "十二"].map((m, i) => (
@@ -106,7 +118,7 @@ export default function Year2027Page() {
                 </div>
               ))}
             </dl>
-            <p className="mt-5 max-w-xl text-[14px] leading-[1.9] text-[var(--text-secondary)]">
+            <p className="mt-5 max-w-xl text-[14px] leading-[1.85] text-[var(--text-secondary)]">
               推進月適合把大事往前推，慢行月先整理與休息。選一個你今年的決定——換工作、搬家、告白、創業——年曆會告訴你放在哪個月較順勢。
             </p>
           </div>
@@ -150,7 +162,7 @@ export default function Year2027Page() {
                 </span>
                 <div>
                   <h3 className="font-serif-editorial text-[19px] font-medium">{item.title}</h3>
-                  <p className="mt-2 text-[15px] leading-[1.95] text-[var(--text-secondary)]">{item.body}</p>
+                  <p className="mt-2 max-w-[36em] text-pretty text-[15px] leading-[1.85] text-[var(--text-secondary)]">{item.body}</p>
                 </div>
               </div>
             ))}
