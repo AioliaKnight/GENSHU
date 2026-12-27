@@ -15,4 +15,5 @@ export * from "./neuroSymbolicLabEngine";
 export * from "./nsCmV8DecisionEngine";
 export * from "./nsCmV9FrontierEngine";
 export * from "./predictiveForecastEngine";
+export * from "./rsiSelfTrainingEngine";
 export * from "./livingPalaceStoryEngine";

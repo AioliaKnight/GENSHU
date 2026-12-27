@@ -66,12 +66,12 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `src/lib/utils/dedupeNarrative.ts` | 102 | — | 4 | `src/lib/engines/classicalProseComposer.ts`, `src/lib/engines/narrativeComposerEngine.ts`, `src/lib/engines/overallSynthesisEngine.ts`, `src/lib/verdictUnit.ts` | — | — |
 | `src/lib/utils/earthBranchInteractions.ts` | 174 | — | 2 | `scripts/tests/01-classic-engines.mjs`, `src/lib/data/compatibilityNarrativeDB.ts` | — | `scripts/tests/01-classic-engines.mjs` |
 | `src/lib/utils/ganZhiCore.ts` | 136 | — | 19 | `src/lib/engines/aiChartExportEngine.ts`, `src/lib/engines/baziBenchmarkDomainEngine.ts`, `src/lib/engines/baziClassicsAndRules.ts`, `src/lib/engines/baziInteractionsEngine.ts` | — | — |
-| `src/lib/utils/mathCore.ts` | 53 | — | 37 | `scripts/tests/02-living-chart.mjs`, `src/lib/data/compatibilityNarrativeDB.ts`, `src/lib/data/personalPlaybookDB.ts`, `src/lib/data/studioDeepNarrativeDB.ts` | — | `scripts/tests/02-living-chart.mjs`, `scripts/tests/04-editorial-guards.mjs` |
+| `src/lib/utils/mathCore.ts` | 53 | — | 38 | `scripts/tests/02-living-chart.mjs`, `src/lib/data/compatibilityNarrativeDB.ts`, `src/lib/data/personalPlaybookDB.ts`, `src/lib/data/studioDeepNarrativeDB.ts` | — | `scripts/tests/02-living-chart.mjs`, `scripts/tests/04-editorial-guards.mjs` |
 | `src/lib/utils/organicSvgStroke.ts` | 116 | — | 1 | `src/lib/engines/bindruneEngine.ts` | — | — |
 | `src/lib/utils/primaryTrigger.ts` | 64 | — | 3 | `scripts/tests/01-classic-engines.mjs`, `src/lib/engines/overallSynthesisEngine.ts`, `src/lib/engines/schoolConflictGraphEngine.ts` | — | `scripts/tests/01-classic-engines.mjs` |
 | `src/lib/utils/taipeiTime.ts` | 119 | — | 13 | `scripts/benchmark-copy-diversity.mjs`, `scripts/tests/04-editorial-guards.mjs`, `src/lib/engines/dailyHoroscopeEngine.ts`, `src/lib/engines/dailyTarotEngine.ts` | — | `scripts/tests/04-editorial-guards.mjs` |
 
-## 4. Layer · `src/lib/engines` (105)
+## 4. Layer · `src/lib/engines` (106)
 
 | Module | Lines | Flags | Importers | Key callers | Related routes / panels | Tests |
 | :--- | ---: | :--- | ---: | :--- | :--- | :--- |
@@ -129,11 +129,11 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `src/lib/engines/liuyaoEngine.ts` | 701 | — | 4 | `scripts/tests/01-classic-engines.mjs`, `src/app/api/liuyao/route.ts`, `src/components/panels/iching/LiuYaoYingQiCard.tsx`, `src/lib/engines/index.ts` | `src/app/api/liuyao/route.ts`, `src/components/panels/iching/LiuYaoYingQiCard.tsx` | `scripts/tests/01-classic-engines.mjs` |
 | `src/lib/engines/living-chart/activeInferenceCausalEngine.ts` | 167 | — | 3 | `src/lib/engines/activeInferenceCausalEngine.ts`, `src/lib/engines/living-chart/index.ts`, `src/lib/engines/living-chart/nsCmV8DecisionEngine.ts` | — | `scripts/tests/02-living-chart.mjs`, `scripts/tests/04-editorial-guards.mjs` |
 | `src/lib/engines/living-chart/adaptivePsychometricsEngine.ts` | 315 | — | 2 | `src/lib/engines/adaptivePsychometricsEngine.ts`, `src/lib/engines/living-chart/index.ts` | — | `scripts/tests/02-living-chart.mjs` |
-| `src/lib/engines/living-chart/computationalMetaphysicsEngine.ts` | 1266 | — | 13 | `scripts/tests/02-living-chart.mjs`, `src/app/api/living-story-context/route.ts`, `src/lib/engines/computationalMetaphysicsEngine.ts`, `src/lib/engines/living-chart/activeInferenceCausalEngine.ts` | `src/app/api/living-story-context/route.ts` | `scripts/tests/02-living-chart.mjs` |
+| `src/lib/engines/living-chart/computationalMetaphysicsEngine.ts` | 1266 | — | 14 | `scripts/benchmark-living-rsi.mjs`, `scripts/tests/02-living-chart.mjs`, `src/app/api/living-story-context/route.ts`, `src/lib/engines/computationalMetaphysicsEngine.ts` | `src/app/api/living-story-context/route.ts` | `scripts/tests/02-living-chart.mjs` |
 | `src/lib/engines/living-chart/dailyEmaPulseEngine.ts` | 500 | — | 10 | `scripts/tests/02-living-chart.mjs`, `src/components/panels/living-chart/LivingImmersiveJourney.tsx`, `src/components/panels/living-chart/PureWhite3DForecastStage.tsx`, `src/lib/engines/dailyEmaPulseEngine.ts` | `src/components/panels/living-chart/LivingImmersiveJourney.tsx`, `src/components/panels/living-chart/PureWhite3DForecastStage.tsx` | `scripts/tests/02-living-chart.mjs` |
 | `src/lib/engines/living-chart/forecastAuditLedger.ts` | 203 | — | 4 | `scripts/tests/02-living-chart.mjs`, `src/lib/engines/forecastAuditLedger.ts`, `src/lib/engines/living-chart/index.ts`, `src/lib/engines/living-chart/nsCmV8DecisionEngine.ts` | — | `scripts/tests/02-living-chart.mjs` |
 | `src/lib/engines/living-chart/idiographicDynamicsEngine.ts` | 330 | — | 5 | `scripts/tests/02-living-chart.mjs`, `src/lib/engines/idiographicDynamicsEngine.ts`, `src/lib/engines/living-chart/index.ts`, `src/lib/engines/living-chart/nsCmV8DecisionEngine.ts` | — | `scripts/tests/02-living-chart.mjs` |
-| `src/lib/engines/living-chart/index.ts` | 18 | — | 0 | — | — | — |
+| `src/lib/engines/living-chart/index.ts` | 19 | — | 0 | — | — | — |
 | `src/lib/engines/living-chart/livingChartBackup.ts` | 160 | — | 4 | `src/lib/engines/index.ts`, `src/lib/engines/living-chart/index.ts`, `src/lib/engines/living-chart/livingChartFacade.ts`, `src/lib/engines/livingChartBackup.ts` | — | — |
 | `src/lib/engines/living-chart/livingChartFacade.ts` | 75 | — | 3 | `src/lib/engines/index.ts`, `src/lib/engines/living-chart/index.ts`, `src/lib/engines/livingChartFacade.ts` | — | `scripts/tests/02-living-chart.mjs`, `scripts/tests/04-editorial-guards.mjs` |
 | `src/lib/engines/living-chart/livingChartVernacularEngine.ts` | 173 | — | 4 | `scripts/benchmark-copy-diversity.mjs`, `src/components/panels/living-chart/LivingChartRitualBar.tsx`, `src/components/panels/LivingChartLabPanel.tsx`, `src/lib/engines/living-chart/livingChartFacade.ts` | `src/components/panels/living-chart/LivingChartRitualBar.tsx`, `src/components/panels/LivingChartLabPanel.tsx` | — |
@@ -143,8 +143,9 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `src/lib/engines/living-chart/neuroSymbolicLabEngine.ts` | 1307 | — | 7 | `src/lib/engines/living-chart/activeInferenceCausalEngine.ts`, `src/lib/engines/living-chart/forecastAuditLedger.ts`, `src/lib/engines/living-chart/index.ts`, `src/lib/engines/living-chart/metaphysicalLivingCoreEngine.ts` | — | `scripts/tests/02-living-chart.mjs` |
 | `src/lib/engines/living-chart/nsCmV8DecisionEngine.ts` | 682 | — | 2 | `src/lib/engines/living-chart/index.ts`, `src/lib/engines/nsCmV8DecisionEngine.ts` | — | `scripts/tests/02-living-chart.mjs` |
 | `src/lib/engines/living-chart/nsCmV9FrontierEngine.ts` | 663 | — | 2 | `src/lib/engines/living-chart/index.ts`, `src/lib/engines/nsCmV9FrontierEngine.ts` | — | `scripts/tests/02-living-chart.mjs` |
-| `src/lib/engines/living-chart/predictiveForecastEngine.ts` | 952 | — | 6 | `scripts/tests/02-living-chart.mjs`, `src/app/api/living-story-context/route.ts`, `src/components/panels/living-chart/LivingImmersiveJourney.tsx`, `src/components/panels/living-chart/LivingOneRiverPrototype.tsx` | `src/app/api/living-story-context/route.ts`, `src/components/panels/living-chart/LivingImmersiveJourney.tsx`, `src/components/panels/living-chart/LivingOneRiverPrototype.tsx`, `src/components/panels/living-chart/PureWhite3DForecastStage.tsx` | `scripts/tests/02-living-chart.mjs` |
+| `src/lib/engines/living-chart/predictiveForecastEngine.ts` | 992 | — | 8 | `scripts/benchmark-living-rsi.mjs`, `scripts/tests/02-living-chart.mjs`, `src/app/api/living-story-context/route.ts`, `src/components/panels/living-chart/LivingImmersiveJourney.tsx` | `src/app/api/living-story-context/route.ts`, `src/components/panels/living-chart/LivingImmersiveJourney.tsx`, `src/components/panels/living-chart/LivingOneRiverPrototype.tsx`, `src/components/panels/living-chart/PureWhite3DForecastStage.tsx` | `scripts/tests/02-living-chart.mjs` |
 | `src/lib/engines/living-chart/psychometricLabSuiteEngine.ts` | 1197 | — | 9 | `scripts/tests/02-living-chart.mjs`, `src/app/api/living-story-context/route.ts`, `src/components/panels/living-chart/LivingChartPsychCompletionCeremony.tsx`, `src/components/panels/living-chart/LivingChartPsychModal.tsx` | `src/app/api/living-story-context/route.ts`, `src/components/panels/living-chart/LivingChartPsychCompletionCeremony.tsx`, `src/components/panels/living-chart/LivingChartPsychModal.tsx`, `src/components/panels/living-chart/LivingChartPsychSuiteCard.tsx` | `scripts/tests/02-living-chart.mjs` |
+| `src/lib/engines/living-chart/rsiSelfTrainingEngine.ts` | 461 | — | 4 | `scripts/benchmark-living-rsi.mjs`, `scripts/tests/02-living-chart.mjs`, `src/lib/engines/living-chart/index.ts`, `src/lib/engines/living-chart/predictiveForecastEngine.ts` | — | `scripts/tests/02-living-chart.mjs` |
 | `src/lib/engines/livingChartBackup.ts` | 2 | shim | 0 | — | — | — |
 | `src/lib/engines/livingChartFacade.ts` | 2 | shim | 2 | `scripts/tests/02-living-chart.mjs`, `src/components/panels/LivingChartLabPanel.tsx` | `src/components/panels/LivingChartLabPanel.tsx` | `scripts/tests/02-living-chart.mjs`, `scripts/tests/04-editorial-guards.mjs` |
 | `src/lib/engines/meihuaEngine.ts` | 93 | — | 1 | `src/lib/engines/index.ts` | — | — |
@@ -152,7 +153,7 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `src/lib/engines/metaphysicalLivingCoreEngine.ts` | 2 | shim | 2 | `scripts/tests/02-living-chart.mjs`, `src/components/panels/MetaphysicalLivingCoreCard.tsx` | `src/components/panels/MetaphysicalLivingCoreCard.tsx` | `scripts/tests/02-living-chart.mjs` |
 | `src/lib/engines/metaphysicalV2Modules.ts` | 2 | shim | 0 | — | — | `scripts/tests/02-living-chart.mjs` |
 | `src/lib/engines/monthlyTransitEngine.ts` | 459 | — | 3 | `src/lib/engines/baziEngine.ts`, `src/lib/engines/index.ts`, `src/lib/engines/personalProfileEngine.ts` | — | — |
-| `src/lib/engines/multiSystemEngine.ts` | 423 | — | 12 | `scripts/benchmark-copy-diversity.mjs`, `scripts/test-engines.mjs`, `scripts/tests/01-classic-engines.mjs`, `scripts/tests/02-living-chart.mjs` | `src/app/api/analyze/route.ts`, `src/app/api/compat-timing/route.ts`, `src/app/api/living-story-context/route.ts` | `scripts/tests/01-classic-engines.mjs`, `scripts/tests/02-living-chart.mjs`, `scripts/tests/03-api-and-routes.mjs`, `scripts/tests/04-editorial-guards.mjs`, `scripts/tests/05-golden-and-fuzz.mjs` |
+| `src/lib/engines/multiSystemEngine.ts` | 423 | — | 13 | `scripts/benchmark-copy-diversity.mjs`, `scripts/benchmark-living-rsi.mjs`, `scripts/test-engines.mjs`, `scripts/tests/01-classic-engines.mjs` | `src/app/api/analyze/route.ts`, `src/app/api/compat-timing/route.ts`, `src/app/api/living-story-context/route.ts` | `scripts/tests/01-classic-engines.mjs`, `scripts/tests/02-living-chart.mjs`, `scripts/tests/03-api-and-routes.mjs`, `scripts/tests/04-editorial-guards.mjs`, `scripts/tests/05-golden-and-fuzz.mjs` |
 | `src/lib/engines/nameDiceEngine.ts` | 298 | — | 3 | `scripts/tests/01-classic-engines.mjs`, `src/components/panels/naming/NameDiceRollerCard.tsx`, `src/components/panels/NamingStudioPage.tsx` | `src/components/panels/naming/NameDiceRollerCard.tsx`, `src/components/panels/NamingStudioPage.tsx` | `scripts/tests/01-classic-engines.mjs` |
 | `src/lib/engines/nameologyEngine.ts` | 1003 | — | 8 | `scripts/benchmark-copy-diversity.mjs`, `scripts/tests/01-classic-engines.mjs`, `scripts/tests/04-editorial-guards.mjs`, `src/components/panels/BaziNameologyTab.tsx` | `src/components/panels/BaziNameologyTab.tsx`, `src/components/panels/NamingStudioPage.tsx` | `scripts/tests/01-classic-engines.mjs`, `scripts/tests/04-editorial-guards.mjs` |
 | `src/lib/engines/namePhoneticsEngine.ts` | 382 | — | 4 | `scripts/tests/01-classic-engines.mjs`, `src/components/panels/naming/NamePhoneticsAndRecCard.tsx`, `src/lib/engines/companyNamingEngine.ts`, `src/lib/engines/nameDiceEngine.ts` | `src/components/panels/naming/NamePhoneticsAndRecCard.tsx` | `scripts/tests/01-classic-engines.mjs` |
@@ -416,7 +417,7 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `src/app/api/webhooks/newebpay/route.ts` | 143 | — | 0 | — | `/api/webhooks/newebpay` | — |
 | `src/app/api/webhooks/stripe/route.ts` | 128 | — | 0 | — | `/api/webhooks/stripe` | — |
 
-## 10. Layer · `scripts` (23)
+## 10. Layer · `scripts` (24)
 
 | Module | Lines | Flags | Importers | Key callers | Related routes / panels | Tests |
 | :--- | ---: | :--- | ---: | :--- | :--- | :--- |
@@ -425,6 +426,7 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `scripts/audit-tarot-quiz.mjs` | 146 | — | 0 | — | — | — |
 | `scripts/benchmark-baziqa.mjs` | 202 | — | 0 | — | — | — |
 | `scripts/benchmark-copy-diversity.mjs` | 323 | — | 0 | — | — | `scripts/tests/04-editorial-guards.mjs` |
+| `scripts/benchmark-living-rsi.mjs` | 229 | — | 0 | — | — | — |
 | `scripts/brand-glyphs.mjs` | 48 | — | 1 | `scripts/generate-brand-assets.mjs` | — | — |
 | `scripts/compose-tarot-deck.py` | 263 | — | 0 | — | — | — |
 | `scripts/gen-codebase-map.mjs` | 310 | — | 0 | — | — | — |
@@ -437,7 +439,7 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `scripts/sync-knowledge-db.mjs` | 866 | — | 0 | — | — | — |
 | `scripts/test-engines.mjs` | 128 | — | 0 | — | — | — |
 | `scripts/tests/01-classic-engines.mjs` | 3609 | >1500L | 0 | — | — | — |
-| `scripts/tests/02-living-chart.mjs` | 1173 | — | 0 | — | — | — |
+| `scripts/tests/02-living-chart.mjs` | 1215 | — | 0 | — | — | — |
 | `scripts/tests/03-api-and-routes.mjs` | 619 | — | 0 | — | — | — |
 | `scripts/tests/04-editorial-guards.mjs` | 1157 | — | 0 | — | — | — |
 | `scripts/tests/05-golden-and-fuzz.mjs` | 489 | — | 0 | — | — | — |

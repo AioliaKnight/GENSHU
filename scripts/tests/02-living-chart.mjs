@@ -1166,6 +1166,48 @@ export async function run(ctx) {
         assert.deepEqual(computeXunKongBranches("甲子"), ["戌", "亥"]);
         assert.deepEqual(computeXunKongBranches("甲戌"), ["申", "酉"]);
         assert.deepEqual(computeXunKongBranches("庚午"), ["戌", "亥"]);
+
+        // 11) Level-2 Deterministic RSI Self-Training Meta-Optimizer (cold-start, evolution & zero-overfit gate)
+        const {
+          calibrateProbabilityLogit,
+          runRsiSelfTrainingCycle,
+          DEFAULT_RSI_META_POLICY,
+        } = await import("../../src/lib/engines/living-chart/rsiSelfTrainingEngine.ts");
+        assert.equal(calibrateProbabilityLogit(0.7, 1.0, 0), 0.7, "Identity temperature/bias must preserve probability");
+        assert.ok(calibrateProbabilityLogit(0.85, 1.5, 0) < 0.85, "Temperature > 1 must soften overconfident probabilities");
+        assert.equal(bundle.rsi.status, "observing", "Zero verifications must stay in honest observing mode");
+        assert.equal(bundle.rsi.generation, 0);
+
+        const mkObs = (id, idx, outcomeY, trackProbs) => ({
+          id,
+          recordedAt: `2026-${String(1 + Math.floor(idx / 28)).padStart(2, "0")}-${String(1 + (idx % 28)).padStart(2, "0")}T12:00:00Z`,
+          outcomeY,
+          trackProbs,
+        });
+        // Overconfident stream must evolve T > 1 and slash ECE
+        const overconfObs = Array.from({ length: 24 }, (_, i) => {
+          const high = i % 2 === 0;
+          const hit = high ? (i % 5 !== 0 ? 1 : 0) : (i % 5 === 1 ? 1 : 0);
+          const p = high ? 0.9 : 0.12;
+          return mkObs(`oc_${i}`, i, hit, { bazi: p, astro: p, hd: p, ziwei: p, rhythm: 0.5 });
+        });
+        const overconfRep = runRsiSelfTrainingCycle(overconfObs);
+        assert.equal(overconfRep.status, "evolved");
+        assert.ok(overconfRep.generation >= 1 && overconfRep.activePolicy.temperature > 1.05, "RSI must raise temperature on overconfident stream");
+        assert.ok(overconfRep.activeEval.ece < overconfRep.baselineEval.ece * 0.5, "RSI must sharply reduce ECE on overconfident stream");
+
+        // Truly calibrated stream must remain stable_champion (anti-overfitting gate)
+        const trueCalObs = Array.from({ length: 24 }, (_, i) => {
+          const high = i % 2 === 0;
+          const groupIdx = Math.floor(i / 2) % 4;
+          const hit = high ? (groupIdx < 3 ? 1 : 0) : (groupIdx === 0 ? 1 : 0);
+          const p = high ? 0.75 : 0.25;
+          return mkObs(`tc_${i}`, i, hit, { bazi: p, astro: p, hd: p, ziwei: p, rhythm: p });
+        });
+        const trueCalRep = runRsiSelfTrainingCycle(trueCalObs);
+        assert.equal(trueCalRep.status, "stable_champion", "Well-calibrated stream must not overfit");
+        assert.equal(trueCalRep.generation, 0);
+        assert.deepEqual(trueCalRep.activePolicy, DEFAULT_RSI_META_POLICY);
       }
     }
   });

@@ -48,6 +48,13 @@ import {
   computeMoodWeather,
   type MoodWeatherEntry,
 } from "./dailyEmaPulseEngine";
+import {
+  calibrateProbabilityLogit,
+  DEFAULT_RSI_META_POLICY,
+  runRsiSelfTrainingFromVerifications,
+  type RsiEvolutionReport,
+  type RsiMetaPolicy,
+} from "./rsiSelfTrainingEngine";
 
 export const FORECAST_ENGINE_VERSION = "five-track-calibrated-v3-ziwei-daily-mood";
 export const FORECAST_WEIGHT_RESET_NOTICE =
@@ -152,6 +159,8 @@ export interface StoredVerificationMap {
 
 export interface PredictiveForecastBundle {
   hedge: OnlineHedgeState;
+  /** Level-2 Deterministic RSI Meta-Optimizer evolution report (observing until >= 6 verifications) */
+  rsi: RsiEvolutionReport;
   timeline: ForecastDayPoint[];
   forecasts: FalsifiableForecastCard[];
   peaks: Record<ForecastCategoryId, ForecastDayPoint>;
@@ -521,10 +530,10 @@ function buildRawScoreFn(params: {
       : 0;
 
     const bazi = clamp(
-      50 +
-        10 * col.harmonyCount -
-        12 * col.severityLevel -
-        4 * col.tensionCount +
+      54 +
+        9 * col.harmonyCount -
+        7 * col.severityLevel -
+        3 * col.tensionCount +
         xiYongBias +
         monthBaseBias +
         monthDayCoupling +
@@ -580,17 +589,24 @@ function buildRawScoreFn(params: {
       });
       const dailyPalace = analysis.ziwei.palaces[daily.dailyPalaceIndex];
       const natalLuPalace = analysis.ziwei.siHuaSummary.find((x) => x.mutagen === "祿")?.palace;
+      const natalQuanPalace = analysis.ziwei.siHuaSummary.find((x) => x.mutagen === "權")?.palace;
+      const natalKePalace = analysis.ziwei.siHuaSummary.find((x) => x.mutagen === "科")?.palace;
       const natalJiPalace = analysis.ziwei.siHuaSummary.find((x) => x.mutagen === "忌")?.palace;
       const starPalace = (star: string) =>
         analysis.ziwei.palaces.find((pl) =>
           pl.majorStars.filter((st) => !st.borrowed).concat(pl.minorStars).some((st) => st.name === star)
         )?.name;
+      const lifePalaceName = analysis.ziwei.palaces.find((pl) => pl.name === "命宮")?.name;
       dailyScore = clamp(
         50 +
-          (dailyPalace?.name === natalLuPalace ? 10 : 0) -
+          (dailyPalace?.name === natalLuPalace ? 10 : 0) +
+          (dailyPalace?.name === natalQuanPalace ? 5 : 0) +
+          (dailyPalace?.name === natalKePalace ? 4 : 0) -
           (dailyPalace?.name === natalJiPalace ? 10 : 0) +
-          (starPalace(daily.mutagens[0]) === natalLuPalace ? 6 : 0) -
-          (starPalace(daily.mutagens[3]) === natalJiPalace ? 6 : 0),
+          (starPalace(daily.mutagens[0]) === natalLuPalace || starPalace(daily.mutagens[0]) === lifePalaceName ? 6 : 0) +
+          (starPalace(daily.mutagens[1]) === lifePalaceName ? 3 : 0) +
+          (starPalace(daily.mutagens[2]) === lifePalaceName ? 3 : 0) -
+          (starPalace(daily.mutagens[3]) === natalJiPalace || starPalace(daily.mutagens[3]) === lifePalaceName ? 6 : 0),
         5,
         95
       );
@@ -623,9 +639,17 @@ export function compute30DayHazardTimeline(params: {
   cosinor: CosinorRhythmResult;
   hedge: OnlineHedgeState;
   moodEntries?: MoodWeatherEntry[];
+  rsiPolicy?: RsiMetaPolicy;
   baseDate?: Date;
 }): { timeline: ForecastDayPoint[]; calibration: TrackCalibration[] } {
-  const { analysis, cosinor, hedge, moodEntries = [], baseDate = new Date() } = params;
+  const {
+    analysis,
+    cosinor,
+    hedge,
+    moodEntries = [],
+    rsiPolicy = DEFAULT_RSI_META_POLICY,
+    baseDate = new Date(),
+  } = params;
   // 台北日界：以台北曆日為第 0 天
   const taipeiNow = new Date(baseDate.getTime() + 8 * 3600000);
   const baseUtcMs = Date.UTC(taipeiNow.getUTCFullYear(), taipeiNow.getUTCMonth(), taipeiNow.getUTCDate());
@@ -729,8 +753,12 @@ export function compute30DayHazardTimeline(params: {
 
     const weighted = (vals: Record<ForecastTrackId, number>, w: Record<ForecastTrackId, number>) =>
       TRACK_META.reduce((acc, { id }) => acc + vals[id] * w[id], 0);
-    const breakthroughPct = Math.round(clamp(weighted(trackScores, wBreak), 5, 95));
-    const frictionPct = Math.round(clamp(weighted(inverse, wFriction), 5, 95));
+    const applyRsiCal = (rawPct: number) =>
+      Math.round(
+        calibrateProbabilityLogit(rawPct / 100, rsiPolicy.temperature, rsiPolicy.logitBias) * 100
+      );
+    const breakthroughPct = applyRsiCal(clamp(weighted(trackScores, wBreak), 5, 95));
+    const frictionPct = applyRsiCal(clamp(weighted(inverse, wFriction), 5, 95));
     // 回血：有打卡擬合時以個人節奏為主（50%），未打卡時避免恆 50 平線稀釋四條真實軌；
     // 若有真實二軸心情打卡（>=3 筆），將喚醒疲勞度 (100 - arousal) 以狀態空間指數衰減閉環回饋至近期回血需求。
     const baseRecharge = hasFittedRhythm
@@ -738,7 +766,7 @@ export function compute30DayHazardTimeline(params: {
       : weighted(inverse, wRecharge);
     const horizonDecay = Math.exp(-d / 5);
     const arousalBlendW = hasRealMoodLoop ? 0.3 * horizonDecay : 0;
-    const rechargePct = Math.round(
+    const rechargePct = applyRsiCal(
       clamp(
         (1 - arousalBlendW) * baseRecharge + arousalBlendW * (100 - moodArousalBaselinePct),
         5,
@@ -759,7 +787,7 @@ export function compute30DayHazardTimeline(params: {
         ? 0.2 + 0.2 * horizonDecay
         : 0.35 * horizonDecay
       : 0;
-    const moodPct = Math.round(
+    const moodPct = applyRsiCal(
       clamp((1 - moodBlendW) * baseMood + moodBlendW * projectedMoodSignal, 5, 95)
     );
     // 共振一致性只計活躍真軌，避免未打卡平線 50 人工拉低離散度
@@ -859,13 +887,24 @@ function buildPredictiveForecastBundleUncached(params: {
   moodEntries?: MoodWeatherEntry[];
   baseDate?: Date;
 }): PredictiveForecastBundle {
-  const hedge = computeOnlineHedgeWeights(params.verifications);
+  // Level-2 Recursive Self-Improvement: optimize (eta, gamma, temperature, logitBias)
+  // strictly prequentially once >= 6 real verifications accumulate.
+  const rsi = runRsiSelfTrainingFromVerifications(
+    params.verifications,
+    FORECAST_ENGINE_VERSION
+  );
+  const hedge = computeOnlineHedgeWeights(
+    params.verifications,
+    rsi.activePolicy.learningRate,
+    rsi.activePolicy.discountFactor
+  );
   const { timeline, calibration } = compute30DayHazardTimeline({
     analysis: params.analysis,
     living: params.living,
     cosinor: params.cosinor,
     hedge,
     moodEntries: params.moodEntries,
+    rsiPolicy: rsi.activePolicy,
     baseDate: params.baseDate,
   });
 
@@ -939,6 +978,7 @@ function buildPredictiveForecastBundleUncached(params: {
 
   return {
     hedge,
+    rsi,
     timeline,
     forecasts,
     peaks,
