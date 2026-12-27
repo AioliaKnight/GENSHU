@@ -78,7 +78,7 @@ export function TarotCardInspector({
           })}
         </div>
       )}
-      <AnimatePresence initial={false}>
+      <AnimatePresence mode="wait" initial={false}>
         <m.div
           key={`active-card-${activeCard.cardId}-${activeCard.positionIndex}`}
           initial={{ opacity: 0, y: 10 }}

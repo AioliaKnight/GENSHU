@@ -76,7 +76,7 @@ export function BaziPillarMatrixSection({
         </div>
       </div>
 
-      <AnimatePresence initial={false}>
+      <AnimatePresence mode="wait" initial={false}>
         {pillarViewMode === "classical" ? (
           <m.div
             key="view-classical"

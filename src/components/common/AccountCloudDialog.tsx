@@ -125,7 +125,7 @@ export function AccountCloudDialog({
   const [statusBanner, setStatusBanner] = useState<string | null>(null);
   const importInputRef = useRef<HTMLInputElement | null>(null);
 
-  const fetchCloudMeta = useCallback(async () => {
+  const fetchCloudMeta = useCallback(async (signal?: AbortSignal) => {
     if (!session.authenticated) {
       setCloudMeta(null);
       return;
@@ -134,27 +134,29 @@ export function AccountCloudDialog({
     try {
       if (session.provider === "supabase") {
         const res = await fetchSupabaseVaultMeta("genshu");
-        if (res.ok) setCloudMeta(res.metadata);
+        if (!signal?.aborted && res.ok) setCloudMeta(res.metadata);
         return;
       }
-      const res = await fetch("/api/cloud/backup?metaOnly=1", { cache: "no-store" });
+      const res = await fetch("/api/cloud/backup?metaOnly=1", { cache: "no-store", signal });
+      if (signal?.aborted) return;
       if (res.status === 401) {
         await onRefreshSession();
         setCloudMeta(null);
         return;
       }
       const data = await res.json();
-      if (res.ok && data.ok) {
+      if (!signal?.aborted && res.ok && data.ok) {
         setCloudMeta(data.metadata || null);
       }
     } catch {
-      // non-fatal
+      // non-fatal or aborted
     } finally {
-      setLoadingMeta(false);
+      if (!signal?.aborted) setLoadingMeta(false);
     }
   }, [session.authenticated, session.provider, onRefreshSession]);
 
   useEffect(() => {
+    const controller = new AbortController();
     if (open) {
       setShowEmailForm(false);
       setShowAdvanced(false);
@@ -163,9 +165,10 @@ export function AccountCloudDialog({
       setStatusBanner(null);
       setMagicLinkSentTo(null);
       if (session.authenticated) {
-        void fetchCloudMeta();
+        void fetchCloudMeta(controller.signal);
       }
     }
+    return () => controller.abort();
   }, [open, session.authenticated, fetchCloudMeta]);
 
   const handleGoogleSignIn = async () => {

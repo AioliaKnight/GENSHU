@@ -139,7 +139,7 @@ export function BaziTenGodAndFacetsSection({ bazi }: { bazi: BaziResult }) {
             </div>
 
             <div className="lg:col-span-5">
-              <AnimatePresence initial={false}>
+              <AnimatePresence mode="wait" initial={false}>
                 {activeTenGodCluster && (
                   <m.div
                     key={activeTenGodCluster.key}

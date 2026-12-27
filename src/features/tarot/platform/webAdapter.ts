@@ -158,12 +158,28 @@ export function createTarotPlatformAdapter(): TarotPlatformAdapter {
           return false;
         }
       }
+      const formatted = payload.url ? `${payload.text}\n${payload.url}` : payload.text;
       if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
         try {
-          await navigator.clipboard.writeText(
-            payload.url ? `${payload.text}\n${payload.url}` : payload.text
-          );
+          await navigator.clipboard.writeText(formatted);
           return true;
+        } catch {
+          // Fall through to legacy textarea copy
+        }
+      }
+      if (typeof document !== "undefined") {
+        try {
+          const el = document.createElement("textarea");
+          el.value = formatted;
+          el.setAttribute("readonly", "");
+          el.style.position = "fixed";
+          el.style.top = "-9999px";
+          el.style.opacity = "0";
+          document.body.appendChild(el);
+          el.select();
+          const ok = document.execCommand("copy");
+          document.body.removeChild(el);
+          return ok;
         } catch {
           return false;
         }

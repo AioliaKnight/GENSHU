@@ -284,7 +284,7 @@ export function FortuneKLineChart({
                 const idx = data.findIndex((d) => d.year === selected.year);
                 if (idx >= 0) setModalIdx(idx);
               }}
-              className="w-full text-left surface-elevated rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-transparent hover:border-[var(--accent-gold)] cursor-pointer transition-all"
+              className="w-full min-h-[112px] text-left surface-elevated rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-transparent hover:border-[var(--accent-gold)] cursor-pointer transition-all"
             >
               <div className="space-y-1.5">
                 <div className="flex items-center gap-2 flex-wrap">

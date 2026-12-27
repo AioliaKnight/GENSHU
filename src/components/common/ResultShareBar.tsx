@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { Check, Copy, Share2 } from "lucide-react";
+import { copyTextSafe } from "@/lib/clipboard";
 
 /**
  * 結果結尾的安靜分享列：原生分享＋複製結論。
@@ -20,13 +21,9 @@ export function ResultShareBar({
   const text = conclusion.trim();
 
   const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(`${title}\n${text}`);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1800);
-    } catch {
-      setCopied(false);
-    }
+    const ok = await copyTextSafe(`${title}\n${text}`);
+    setCopied(ok);
+    if (ok) window.setTimeout(() => setCopied(false), 1800);
   };
 
   const share = async () => {

@@ -130,7 +130,7 @@ export function LoginScreenClient() {
   const sessionLoaded = session.loaded;
   const isSupabaseUser = session.provider === "supabase";
 
-  const loadCloudMeta = useCallback(async () => {
+  const loadCloudMeta = useCallback(async (signal?: AbortSignal) => {
     if (!session.authenticated) {
       setCloudMeta(null);
       return;
@@ -138,16 +138,16 @@ export function LoginScreenClient() {
     try {
       if (session.provider === "supabase") {
         const res = await fetchSupabaseVaultMeta("genshu");
-        if (res.ok) setCloudMeta(res.metadata);
+        if (!signal?.aborted && res.ok) setCloudMeta(res.metadata);
         return;
       }
-      const metaRes = await fetch("/api/cloud/backup?metaOnly=1", { cache: "no-store" });
-      if (metaRes.ok) {
+      const metaRes = await fetch("/api/cloud/backup?metaOnly=1", { cache: "no-store", signal });
+      if (!signal?.aborted && metaRes.ok) {
         const metaData = await metaRes.json();
         setCloudMeta(metaData.metadata || null);
       }
     } catch {
-      // non-fatal
+      // non-fatal or aborted
     }
   }, [session.authenticated, session.provider]);
 
@@ -155,7 +155,9 @@ export function LoginScreenClient() {
     setAvatarBroken(false);
     setConfirmDeleteAccount(false);
     setShowMoreOptions(false);
-    void loadCloudMeta();
+    const controller = new AbortController();
+    void loadCloudMeta(controller.signal);
+    return () => controller.abort();
   }, [loadCloudMeta, user?.sub]);
 
   useEffect(() => {

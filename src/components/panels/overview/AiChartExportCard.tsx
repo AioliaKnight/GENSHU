@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import { Check, Code2, Sparkles } from "lucide-react";
+import { copyTextSafe } from "@/lib/clipboard";
 import type { UnifiedAnalysisResponse } from "@/lib/types";
 import {
   buildAiPromptBundle,
@@ -24,9 +25,11 @@ export function AiChartExportCard({
   );
 
   const handleCopy = async () => {
-    await navigator.clipboard.writeText(bundle.markdownPrompt);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1800);
+    const ok = await copyTextSafe(bundle.markdownPrompt);
+    if (ok) {
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    }
   };
 
   return (

@@ -1175,7 +1175,7 @@ export function MasterOverviewPanel({
       </nav>
 
       {/* 3. Animated 4-Tab Content Stage */}
-      <AnimatePresence initial={false}>
+      <AnimatePresence mode="wait" initial={false}>
         {/* TAB 1: Annual 10-System Panorama & Interactive 12-Month Pulse */}
         {overviewTab === "annual" && (
           <m.div

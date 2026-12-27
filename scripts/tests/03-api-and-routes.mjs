@@ -216,6 +216,32 @@ export async function run(ctx) {
         assert.equal(canvasSrc.includes("touch-none"), false, `${canvasFile} must use touch-pan-y instead of touch-none to preserve vertical scroll`);
         assert.ok(canvasSrc.includes("ResizeObserver"), `${canvasFile} must size canvas via ResizeObserver instead of per-frame getBoundingClientRect`);
       }
+
+      // Site-wide AnimatePresence mode="wait", clipboard safety & /2027 ICS/poster contrast guards
+      for (const panelFile of [
+        "src/components/panels/BaziPanel.tsx",
+        "src/components/panels/MasterOverviewPanel.tsx",
+        "src/components/panels/NatalChartPanel.tsx",
+        "src/components/panels/HumanDesignPanel.tsx",
+        "src/components/panels/tarot/TarotCardInspector.tsx",
+      ]) {
+        const src = fs.readFileSync(panelFile, "utf-8");
+        assert.equal(
+          /<AnimatePresence(?![^>]*mode=)/.test(src),
+          false,
+          `${panelFile} must set mode="wait" on AnimatePresence to prevent double-height layout jumps`
+        );
+      }
+      for (const clipFile of [
+        "src/components/common/ResultShareBar.tsx",
+        "src/components/panels/overview/AiChartExportCard.tsx",
+        "src/components/year2027/Year2027Tool.tsx",
+      ]) {
+        const src = fs.readFileSync(clipFile, "utf-8");
+        assert.ok(src.includes("copyTextSafe"), `${clipFile} must use copyTextSafe with legacy fallback`);
+      }
+      const y2027Src = fs.readFileSync("src/components/year2027/Year2027Tool.tsx", "utf-8");
+      assert.ok(y2027Src.includes("SOLAR_TERM_STARTS_2027") && y2027Src.includes("DTEND;VALUE=DATE:"), "Year2027Tool ICS export must map BaZi solar-term months accurately with DTEND");
     }
   });
 

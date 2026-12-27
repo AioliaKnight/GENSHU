@@ -1195,7 +1195,7 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
           </m.div>
 
           {/* Interactive Live Telemetry Pill (Hovered/Focused Channel or Center Status) */}
-          <AnimatePresence initial={false}>
+          <AnimatePresence mode="wait" initial={false}>
             <m.div
               key={
                 activeChannelInspectId
@@ -1207,8 +1207,8 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
               initial={{ opacity: 0, y: 3 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -3 }}
-              transition={{ duration: 0.16 }}
-              className="w-full rounded-xl px-3 py-2 surface-elevated border border-[var(--border-subtle)] flex items-center justify-between gap-2 text-[11.5px]"
+              transition={{ duration: 0.14 }}
+              className="w-full min-h-[42px] rounded-xl px-3 py-2 surface-elevated border border-[var(--border-subtle)] flex items-center justify-between gap-2 text-[11.5px]"
             >
               {activeChannelInspectMeta ? (
                 <>

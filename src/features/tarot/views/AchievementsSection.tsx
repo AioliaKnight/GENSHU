@@ -92,12 +92,35 @@ export function AchievementsSection({
       `記憶翻卡複習：${state.totalSrsReviews} 次（熟練 ${evalCtx.srsMasteredCards} / 78 張）`,
       `連續定心天數：${dailyStreak} 天｜日誌累積：${journal.length} 則`,
     ];
+    const text = lines.join("\n");
+    let ok = false;
     try {
-      await navigator.clipboard.writeText(lines.join("\n"));
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+        ok = true;
+      }
+    } catch {
+      // Fall through to legacy textarea copy
+    }
+    if (!ok && typeof document !== "undefined") {
+      try {
+        const el = document.createElement("textarea");
+        el.value = text;
+        el.setAttribute("readonly", "");
+        el.style.position = "fixed";
+        el.style.top = "-9999px";
+        el.style.opacity = "0";
+        document.body.appendChild(el);
+        el.select();
+        ok = document.execCommand("copy");
+        document.body.removeChild(el);
+      } catch {
+        ok = false;
+      }
+    }
+    if (ok) {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
-    } catch {
-      // ignore clipboard errors
     }
   };
 

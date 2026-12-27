@@ -476,6 +476,13 @@ export function RitualOnboardingClient() {
   const [calibrationStage, setCalibrationStage] = useState(0);
   const [canSkipEarly, setCanSkipEarly] = useState(false);
   const skipWaitResolveRef = useRef<(() => void) | null>(null);
+  const analyzeAbortRef = useRef<AbortController | null>(null);
+
+  useEffect(() => {
+    return () => {
+      analyzeAbortRef.current?.abort();
+    };
+  }, []);
 
   // Birth input state
   const [name, setName] = useState("");
@@ -639,9 +646,13 @@ export function RitualOnboardingClient() {
     });
 
     try {
+      analyzeAbortRef.current?.abort();
+      const controller = new AbortController();
+      analyzeAbortRef.current = controller;
       const fetchPromise = fetch("/api/analyze", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        signal: controller.signal,
         body: JSON.stringify(payload),
       }).then(async (res) => {
         const json = (await res.json()) as UnifiedAnalysisResponse & { error?: string };

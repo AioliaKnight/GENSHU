@@ -88,7 +88,7 @@ export function BaziClassicalBooksCard({ bazi }: { bazi: BaziResult }) {
         })}
       </div>
 
-      <AnimatePresence initial={false}>
+      <AnimatePresence mode="wait" initial={false}>
         <m.div
           key={`bazi-book-${classicalBookTab}`}
           initial={{ opacity: 0, y: 8 }}

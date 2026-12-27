@@ -267,7 +267,9 @@ export function LuopanCompassDial({
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}
-        className={`relative w-full max-w-[336px] sm:max-w-[368px] aspect-square select-none touch-none rounded-full p-2 ${
+        className={`relative w-full max-w-[336px] sm:max-w-[368px] aspect-square select-none ${
+          isLocked ? "touch-pan-y" : "touch-none"
+        } rounded-full p-2 ${
           lockFlashActive ? "luopan-lock-flash" : ""
         } ${isLocked ? "cursor-not-allowed" : isDragging ? "cursor-grabbing" : "cursor-grab"}`}
         aria-label="互動式天機八卦奇門實景羅盤"

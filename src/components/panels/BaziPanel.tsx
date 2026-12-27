@@ -789,7 +789,7 @@ export function BaziPanel({
       </nav>
 
       {/* 3. Animated 4-Tab Master Studio Content */}
-      <AnimatePresence initial={false}>
+      <AnimatePresence mode="wait" initial={false}>
         {studioTab === "natal" && (
           <m.div
             key="tab-natal"

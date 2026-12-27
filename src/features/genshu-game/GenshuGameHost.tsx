@@ -131,10 +131,10 @@ export function GenshuGameHost() {
       setGodotUrl(envUrl);
       return;
     }
-    let cancelled = false;
-    fetch("/living-app/godot/index.html", { method: "HEAD" })
+    const controller = new AbortController();
+    fetch("/living-app/godot/index.html", { method: "HEAD", signal: controller.signal })
       .then((res) => {
-        if (!cancelled && res.ok) {
+        if (!controller.signal.aborted && res.ok) {
           setGodotUrl("/living-app/godot/index.html");
         }
       })
@@ -142,7 +142,7 @@ export function GenshuGameHost() {
         // Godot web build not exported yet; stay in native 2D Astrolabe engine
       });
     return () => {
-      cancelled = true;
+      controller.abort();
     };
   }, []);
 
