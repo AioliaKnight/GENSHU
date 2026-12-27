@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import type { TaiSuiRelation } from "./Year2027Stage";
+import { buildTopics, Year2027Topics, type TopicCard } from "./Year2027Topics";
 
 const Year2027TaiSuiRing = dynamic(
   () => import("./Year2027Stage").then((mod) => mod.Year2027TaiSuiRing),
@@ -80,6 +81,7 @@ interface Year2027Result {
   jupiterLon: number;
   saturnLon: number;
   unknownTime: boolean;
+  topics: TopicCard[];
 }
 
 const SIGNS = ["牡羊", "金牛", "雙子", "巨蟹", "獅子", "處女", "天秤", "天蠍", "射手", "摩羯", "水瓶", "雙魚"];
@@ -623,6 +625,46 @@ export function Year2027Tool() {
                 ? "破"
                 : "平順";
 
+      // 六件大事：戀愛金錢事業健康家庭學習，三系統證據並列
+      const ascIdx = Math.max(0, SIGNS.indexOf((chart.ascendantSign ?? "").replace(/座$/, "")));
+      const topicAstro = (["Venus", "Mars", "Jupiter", "Saturn"] as const).map((body) => {
+        const label = { Venus: "金星", Mars: "火星", Jupiter: "木星", Saturn: "土星" }[body];
+        const lon = natal.getGeocentricLongitude(body, new Date("2027-07-01T12:00:00+08:00"));
+        const signIdx = Math.floor((((lon % 360) + 360) % 360) / 30);
+        const aspects: string[] = [];
+        for (const planet of chart.planets.filter((p) => ["太陽", "月亮", "金星", "火星"].some((n) => p.name.includes(n)))) {
+          let diff = Math.abs(((lon - planet.longitude) % 360 + 360) % 360);
+          if (diff > 180) diff = 360 - diff;
+          for (const aspect of ASPECTS) {
+            const orb = Math.abs(diff - aspect.angle);
+            if (orb <= 5) aspects.push(`行運${label}與本命${planet.name.replace(/℞/g, "")}${aspect.name}（容許度 ${orb.toFixed(1)}°）`);
+          }
+        }
+        return { label, sign: SIGNS[signIdx], house: ((signIdx - ascIdx + 12) % 12) + 1, aspects: aspects.slice(0, 2) };
+      });
+      const topics = buildTopics({
+        gender,
+        annualGanTenGod: annual?.ganTenGod ?? "",
+        annualZhiTenGod: annual?.zhiTenGod ?? "",
+        favorability: annual?.favorability ?? "",
+        spouseTenGod: bazi.pillars[2]?.hiddenStems?.[0]?.tenGod ?? "比肩",
+        shenShaNames: (bazi.shenSha ?? []).map((s: { name: string }) => s.name),
+        months: (annual?.monthlyRhythm ?? []).map((m, i) => ({
+          solarApprox: m.solarApprox,
+          ganTenGod: m.ganTenGod,
+          zhiTenGod: m.zhiTenGod ?? "",
+          shenShaTags: m.shenShaTags ?? [],
+          ziweiPalace: horoscope.months[i]?.palaceName ?? "",
+          favorability: m.favorability,
+          domain: m.domainScores,
+        })),
+        palaces: ziwei.palaces.map((p) => ({ name: p.name, stars: p.majorStars.map((s) => s.name) })),
+        mutagens: ziwei.targetYearInfo.yearlyMutagens,
+        flowStars: horoscope.flowStars.map((s) => ({ name: s.name, palaceName: s.palaceName })),
+        yearlyPalace: ziwei.targetYearInfo.yearlyPalace,
+        astro: topicAstro,
+      });
+
       const computed: Year2027Result = {
         name: name.trim(),
         zodiac: bazi.zodiac,
@@ -684,6 +726,7 @@ export function Year2027Tool() {
         hdStrategy: hdNatal.strategy,
         hdTransitLines,
         unknownTime: !time,
+        topics,
       };
 
       const reveal = () => {
@@ -1084,6 +1127,8 @@ export function Year2027Tool() {
               </p>
             ) : null}
           </section>
+
+          <Year2027Topics topics={result.topics} />
 
           {/* 三系統 */}
           <section aria-label="證據：各系統並列" className="space-y-14">
