@@ -27,7 +27,7 @@ const CEILINGS = {
   hardcodedHex: 2228,
   subFloorType: 7,
   largeRadius: 1883,
-  boldWeight: 4437,
+  boldWeight: 4436,
 };
 
 const BANNED_GOLDS = ["#c9a66b", "#c8b08a", "#c4aa80", "#d8c29d", "#d1b582"];

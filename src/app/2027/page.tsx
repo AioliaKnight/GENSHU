@@ -9,36 +9,40 @@ export const metadata: Metadata = buildYear2027Metadata();
 export const dynamic = "force-static";
 
 /**
- * 2027 丁未流年免費查詢導流頁（宣紙晨光・3D 儀式版）：
- * 太歲環版——先查沖不沖太歲（3D 太歲環揭曉），再攤開三系統
- * 與十二月主河收尾落印。太歲、八字、紫微、占星真引擎並列標來源，
- * 不給未驗證分數，不焦慮逼單、不限時、不保證改運。立春換年明示。
+ * 2027 丁未流年免費查詢（墨金儀式劇場・流年地形主軸）：
+ * 主軸是流年地形——八字、紫微、占星三系統匯成一張地形總覽，
+ * 沖太歲只是證據區其中一項資訊（真判斷、口徑明示、不賣化解）。
+ * 縱向大河走完十二流月，四關輕提示不搶主角。
+ * 真引擎並列標來源，不給未驗證分數，不焦慮逼單。立春換年明示。
  */
 export default function Year2027Page() {
   return (
     <div className="relative min-h-dvh overflow-x-clip bg-[var(--bg-page)] text-[var(--text-main)]">
       <PublicSiteMasthead currentPath="/2027" />
       <main id="main-content">
-        {/* 第一章・入場 */}
-        <header className="relative flex min-h-[calc(100dvh-64px)] flex-col overflow-hidden">
-          {/* 晨光暈染 */}
+        {/* 第一幕・入場：墨底金線，唯一 CTA */}
+        <header
+          className="relative flex min-h-[calc(100dvh-64px)] flex-col overflow-hidden"
+          style={{ background: "rgb(17,16,14)", color: "var(--seal-paper)" }}
+        >
+          {/* 金塵 */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0"
+            className="pointer-events-none absolute inset-0 opacity-70 motion-safe:animate-[pulse_7s_ease-in-out_infinite]"
             style={{
               background:
-                "radial-gradient(58% 42% at 72% 22%, var(--accent-cinnabar-bg) 0%, transparent 62%), radial-gradient(70% 55% at 18% 78%, var(--accent-brand-bg) 0%, transparent 65%)",
+                "radial-gradient(2px 2px at 12% 22%, var(--gold-on-dark) 50%, transparent 51%), radial-gradient(1.5px 1.5px at 78% 14%, var(--gold-on-dark) 50%, transparent 51%), radial-gradient(2px 2px at 64% 38%, var(--gold-on-dark) 50%, transparent 51%), radial-gradient(1.5px 1.5px at 30% 58%, var(--gold-on-dark) 50%, transparent 51%), radial-gradient(2px 2px at 88% 66%, var(--gold-on-dark) 50%, transparent 51%), radial-gradient(1.5px 1.5px at 46% 82%, var(--gold-on-dark) 50%, transparent 51%), radial-gradient(58% 42% at 72% 18%, color-mix(in srgb, var(--seal-cinnabar) 26%, transparent) 0%, transparent 62%)",
             }}
           />
-          {/* 年輪：緩轉的金環與刻度 */}
+          {/* 年輪金環 */}
           <svg
             aria-hidden="true"
             viewBox="0 0 600 600"
-            className="pointer-events-none absolute -right-40 top-6 h-[420px] w-[420px] opacity-70 motion-safe:animate-[spin_140s_linear_infinite] sm:-right-24 sm:h-[560px] sm:w-[560px]"
+            className="pointer-events-none absolute -right-44 top-2 h-[430px] w-[430px] opacity-60 motion-safe:animate-[spin_160s_linear_infinite] sm:-right-24 sm:h-[560px] sm:w-[560px]"
           >
-            <circle cx="300" cy="300" r="286" fill="none" stroke="var(--accent-gold-ornament)" strokeWidth="1" opacity="0.55" />
-            <circle cx="300" cy="300" r="252" fill="none" stroke="var(--accent-gold-ornament)" strokeWidth="1" strokeDasharray="2 10" opacity="0.7" />
-            <circle cx="300" cy="300" r="208" fill="none" stroke="var(--accent-brand)" strokeWidth="1" opacity="0.35" />
+            <circle cx="300" cy="300" r="286" fill="none" stroke="var(--accent-gold-ornament)" strokeWidth="1" opacity="0.6" />
+            <circle cx="300" cy="300" r="252" fill="none" stroke="var(--accent-gold-ornament)" strokeWidth="1" strokeDasharray="2 10" opacity="0.75" />
+            <circle cx="300" cy="300" r="208" fill="none" stroke="var(--gold-on-dark)" strokeWidth="1" opacity="0.35" />
             {Array.from({ length: 12 }, (_, i) => {
               const a = (i * Math.PI) / 6;
               return (
@@ -50,101 +54,79 @@ export default function Year2027Page() {
                   y2={300 + 286 * Math.sin(a)}
                   stroke="var(--accent-gold-ornament)"
                   strokeWidth="1.5"
-                  opacity="0.8"
+                  opacity="0.85"
                 />
               );
             })}
             <circle cx="300" cy="14" r="7" fill="var(--accent-cinnabar)" />
           </svg>
-          {/* 直式題字 */}
           <p
             aria-hidden="true"
-            className="font-serif-editorial absolute right-5 top-24 hidden text-[15px] tracking-[0.5em] text-[var(--text-muted)] [writing-mode:vertical-rl] sm:block"
+            className="font-serif-editorial absolute right-5 top-24 hidden text-[15px] tracking-[0.5em] opacity-60 [writing-mode:vertical-rl] sm:block"
           >
             丁未年・立春交棒
           </p>
 
-          <div className="relative mx-auto flex w-full max-w-3xl flex-1 flex-col justify-center px-5 pb-40 pt-10 sm:px-6">
-            <p className="text-[13px] font-medium tracking-[0.42em] text-[var(--accent-gold)]">
+          <div className="relative mx-auto flex w-full max-w-3xl flex-1 flex-col justify-center px-5 pb-36 pt-10 sm:px-6">
+            <p className="text-[13px] font-medium tracking-[0.42em] text-[var(--gold-on-dark)]">
               GENSHU
             </p>
-            <div className="relative mt-3 inline-block self-start">
-              <span
-                aria-hidden="true"
-                className="absolute -right-9 top-2 h-11 w-11 rounded-full bg-[var(--accent-cinnabar)] motion-safe:animate-[pulse_5s_ease-in-out_infinite] sm:-right-16 sm:top-4 sm:h-16 sm:w-16"
-              />
-              <h1 className="font-serif-editorial text-[112px] font-semibold leading-none tracking-tight text-[var(--accent-brand)] sm:text-[196px]">
-                2027
-              </h1>
-            </div>
+            <h1 className="font-serif-editorial mt-3 text-[112px] font-semibold leading-none tracking-tight sm:text-[196px]">
+              202<span className="text-[var(--accent-cinnabar)]">7</span>
+            </h1>
             <p className="font-serif-editorial mt-5 text-[36px] font-semibold leading-[1.35] sm:text-[52px]">
               新的一年，
               <br />
               先看清地形。
             </p>
-            <p className="mt-6 max-w-xl text-[16px] leading-[1.95] text-[var(--text-secondary)]">
-              今年誰沖太歲？屬羊值太歲、屬牛正沖、屬狗刑破、屬鼠害太歲。
-              輸入名字與生日，先查你的太歲關係，再攤開八字、紫微、占星——免費查詢，不用註冊。
+            <p className="mt-6 max-w-xl text-[16px] leading-[1.95] opacity-80">
+              你的 2027 是高原、河谷，還是慢行的一段路？輸入名字與生日，八字、紫微、占星三套系統攤開同一張流年地形——沖不沖太歲，只是其中一項資訊。免費查詢，不用註冊。
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-3">
               <a
                 href="#ritual"
-                className="inline-flex min-h-[52px] items-center rounded-full bg-[var(--text-main)] px-8 text-[16px] font-semibold tracking-wide text-[var(--bg-page)]"
+                className="inline-flex min-h-[52px] items-center rounded-full bg-[var(--seal-paper)] px-8 text-[16px] font-semibold tracking-wide text-[rgb(17,16,14)]"
               >
-                免費查我沖太歲嗎
+                免費看我的 2027 地形
               </a>
-              <p className="text-[13px] leading-relaxed text-[var(--text-muted)]">
-                三分鐘看完・資料不離開裝置
+              <p className="text-[13px] leading-relaxed opacity-65">
+                九十秒看完・資料不離開裝置
               </p>
             </div>
-            <ul aria-label="2027 犯太歲生肖" className="mt-9 flex flex-wrap gap-2.5">
-              {[
-                ["羊", "值太歲"],
-                ["牛", "沖＋刑"],
-                ["狗", "刑＋破"],
-                ["鼠", "害太歲"],
-              ].map(([animal, label]) => (
-                <li key={animal} className="flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] py-1.5 pl-1.5 pr-4">
-                  <span aria-hidden="true" className="font-serif-editorial grid h-8 w-8 place-items-center rounded-full bg-[var(--accent-cinnabar)] text-[15px] font-semibold text-[var(--seal-paper)]">{animal}</span>
-                  <span className="text-[14px] font-medium">{label}</span>
-                </li>
-              ))}
-              <li className="flex items-center rounded-full border border-[var(--border-subtle)] px-4 py-1.5 text-[14px] text-[var(--text-muted)]">
-                其他生肖不沖太歲
-              </li>
-            </ul>
-            <dl className="mt-8 grid max-w-xl grid-cols-3 gap-px overflow-hidden rounded-lg border border-[var(--border-subtle)] bg-[var(--border-subtle)]">
+            <dl className="mt-10 grid max-w-xl grid-cols-3 gap-px overflow-hidden rounded-lg border border-[var(--accent-gold-ornament)] bg-[var(--accent-gold-ornament)]">
               {[
                 ["流年干支", "丁未・火生土"],
                 ["值年太歲", "繆丙大將軍"],
                 ["立春交棒", "2027/2/4"],
               ].map(([term, value]) => (
-                <div key={term} className="bg-[var(--bg-card)] px-3.5 py-3">
-                  <dt className="text-[12px] tracking-[0.18em] text-[var(--text-muted)]">{term}</dt>
+                <div key={term} className="px-3.5 py-3" style={{ background: "rgb(24,22,19)" }}>
+                  <dt className="text-[12px] tracking-[0.18em] opacity-60">{term}</dt>
                   <dd className="font-serif-editorial mt-1 text-[15px] font-medium">{value}</dd>
                 </div>
               ))}
             </dl>
+            <p className="mt-5 text-[13px] leading-relaxed opacity-60">
+              今年犯太歲的生肖：羊值太歲、牛沖刑、狗刑破、鼠害太歲——查詢結果裡會一併標明。
+            </p>
           </div>
 
-          {/* 山稜與河 */}
+          {/* 墨底山稜與金河 */}
           <svg
             aria-hidden="true"
             viewBox="0 0 1440 260"
             preserveAspectRatio="none"
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-44 w-full sm:h-56"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-40 w-full sm:h-52"
           >
-            <path d="M0,170 C240,80 420,190 720,120 C1020,55 1220,140 1440,90 L1440,260 L0,260 Z" fill="var(--accent-brand)" opacity="0.14" />
-            <path d="M0,205 C260,130 480,225 780,165 C1080,110 1260,180 1440,140 L1440,260 L0,260 Z" fill="var(--accent-brand)" opacity="0.26" />
-            <path d="M0,238 C300,190 560,252 860,215 C1120,185 1300,225 1440,205 L1440,260 L0,260 Z" fill="var(--accent-brand)" opacity="0.42" />
-            <path d="M120,260 C420,215 700,248 1020,222 C1200,208 1340,228 1440,218" fill="none" stroke="var(--accent-gold-ornament)" strokeWidth="1.5" opacity="0.75" />
+            <path d="M0,170 C240,80 420,190 720,120 C1020,55 1220,140 1440,90 L1440,260 L0,260 Z" fill="var(--accent-brand)" opacity="0.32" />
+            <path d="M0,210 C260,135 480,228 780,168 C1080,112 1260,182 1440,142 L1440,260 L0,260 Z" fill="var(--accent-brand)" opacity="0.5" />
+            <path d="M120,260 C420,212 700,246 1020,220 C1200,206 1340,226 1440,216" fill="none" stroke="var(--gold-on-dark)" strokeWidth="1.5" opacity="0.8" />
           </svg>
-          <p aria-hidden="true" className="absolute bottom-5 left-1/2 -translate-x-1/2 text-[12px] tracking-[0.4em] text-[var(--text-muted)]">
-            向下・入場
+          <p aria-hidden="true" className="absolute bottom-5 left-1/2 -translate-x-1/2 text-[12px] tracking-[0.4em] opacity-55">
+            向下・起盤
           </p>
         </header>
 
-        {/* 第二至四章・儀式工具 */}
+        {/* 第二至五幕・起盤→地形→證據→主河 */}
         <article id="ritual" className="mx-auto w-full max-w-3xl scroll-mt-20 px-5 pb-6 sm:px-6">
           <Year2027Tool />
         </article>
@@ -162,8 +144,8 @@ export default function Year2027Page() {
               },
               {
                 mark: "貳",
-                title: "三套系統，同一張桌",
-                body: "這一頁用三套系統看同一年：八字看丁未流年與你的日主生剋，紫微看流年命宮行入哪一宮與四化落點，占星看木星、土星行運與本命行星的相位。三套說法並列、標明來源，彼此不同就不同，不強行統一。",
+                title: "地形由三套系統匯成",
+                body: "這一頁用三套系統看同一年：八字看丁未流年與你的日主生剋，紫微看流年命宮行入哪一宮與四化落點，占星看木星、土星行運與本命行星的相位。沖太歲是其中一項資訊，不是全部。三套說法並列、標明來源，彼此不同就不同，不強行統一。",
               },
               {
                 mark: "參",
@@ -194,7 +176,7 @@ export default function Year2027Page() {
             </Link>
           </nav>
 
-          {/* 收尾落印 */}
+          {/* 收尾落印：全頁一枚 */}
           <div className="mt-16 flex flex-col items-center text-center">
             <span aria-hidden="true" className="block h-10 w-px bg-[var(--accent-gold-ornament)]" />
             <p className="font-serif-editorial mt-6 text-[22px] font-medium leading-relaxed">
