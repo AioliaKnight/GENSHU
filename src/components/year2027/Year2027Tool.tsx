@@ -12,12 +12,12 @@ const Year2027TaiSuiRing = dynamic(
 );
 
 /**
- * 2027 丁未流年免費查詢《2027 潮汐表》（墨金劇場・綜合運用）：
- * 主軸是潮汐——十二個月水勢查表，哪月出海、哪月靠港。
- * 借紫微的門（主門／四化鑰匙／流月門）與八字的風向（五行生剋），
- * 姓名學是船名（五格三才真算），人類圖行運、紫微流月、活盤曲線
- * 逐月並列標來源不合成假分數；沖太歲只是其中一項資訊卡。
- * 四關輕提示（入場→起盤→潮汐→證據）不搶主角，不焦慮逼單。
+ * 2027 丁未流年免費查詢《2027 流年年曆》（B 案・宣紙編輯排版）：
+ * 把一年排進日子——十二格月曆哪月推進、哪月慢行，逐月一頁白話，
+ * 可下載 ICS 把推進／慢行月寫進自己的行事曆。六件大事保留，
+ * 人類圖與星座占星各有詳細章（九中心／通道／權威、三巨頭／宮位／逆行雷達），
+ * 與六件大事同權重，不當附錄。真引擎並列標來源、不給未驗證分數，
+ * 沖太歲只是其中一項資訊卡，不焦慮逼單。
  */
 
 interface MonthItem {
@@ -78,6 +78,22 @@ interface Year2027Result {
   hdAuthority: string;
   hdStrategy: string;
   hdTransitLines: string[];
+  hdSignature: string;
+  hdNotSelf: string;
+  hdProfileName: string;
+  hdProfileExplain: string;
+  hdAuthorityExplain: string;
+  hdTypeGuide: string;
+  hdDefinition: string;
+  hdCenters: { key: string; name: string; defined: boolean; plain: string }[];
+  hdChannels: { id: string; name: string; theme: string }[];
+  hdMonthly: { month: string; channels: string[] }[];
+  astroBigThree: { label: string; sign: string; plain: string }[];
+  astroPlanets: { name: string; sign: string; house: number; role: string; plain: string }[];
+  astroHouses: { house: number; theme: string; planets: string[] }[];
+  jupiterHouse: number;
+  saturnHouse: number;
+  retroWindows: { planet: string; start: string; end: string; plain: string }[];
   jupiterLon: number;
   saturnLon: number;
   unknownTime: boolean;
@@ -92,7 +108,7 @@ const ASPECTS: { angle: number; name: string }[] = [
   { angle: 120, name: "拱相" },
   { angle: 180, name: "沖相" },
 ];
-const CASTING_LINES = ["八字・量十二流月的水勢", "紫微・看每月哪扇門開", "人類圖・行運接通哪些開關", "姓名學・把你的名字刻上船名"];
+const CASTING_LINES = ["八字・排十二流月的節奏", "紫微・看每月主題在哪", "人類圖・行運接通哪些開關", "姓名學・把你的名字寫在年曆封面"];
 const ELEMENTS = ["木", "火", "土", "金", "水"] as const;
 const ELEMENT_COLOR: Record<string, string> = {
   木: "var(--accent-brand)",
@@ -118,7 +134,7 @@ const TAI_SUI_PLAIN: Record<string, { title: string; body: string }> = {
   },
   害太歲: {
     title: "害太歲・人際微耗",
-    body: "今年帶害，耗損多在人際的暗流。少捲入是非、重要訊息留文字紀錄，精力留給真正重要的人。",
+    body: "今年帶害，耗損多在人際的小摩擦。少捲入是非、重要訊息留文字紀錄，精力留給真正重要的人。",
   },
   破太歲: {
     title: "破太歲・細節損耗",
@@ -146,11 +162,11 @@ const PALACE_PLAIN: Record<string, { theme: string; life: string }> = {
   父母宮: { theme: "長輩、文書與靠山", life: "今年與長輩、主管、文件合約有關的事會浮上來。禮數做足、文件看仔細，貴人常藏在長輩那一輩。" },
 };
 const DECISION_PLAIN: Record<string, { push: string; wait: string }> = {
-  換工作: { push: "大潮月適合投履歷、談條件、正式到職，面試官比較容易看見你的好。", wait: "緩潮月先把作品與人脈備好，不要在情緒最低點裸辭。" },
-  搬家: { push: "大潮月適合簽約、入住、整理新家，搬遷的混亂比較快落定。", wait: "緩潮月先看房比價、清掉舊物，合約條款逐條看。" },
-  告白: { push: "大潮月適合把話說出口、約第一次正式見面，對方比較接得住你的真心。", wait: "緩潮月先當朋友相處，別在對方忙亂時逼答案。" },
-  創業: { push: "大潮月適合上線、開賣、談合作，第一批客人比較容易進門。", wait: "緩潮月先做產品與現金流試算，別急著簽長約、租大辦公室。" },
-  簽約: { push: "大潮月適合拍板簽字，條件比較談得下來。", wait: "緩潮月把條款帶回家看一晚，重要合約不當場簽。" },
+  換工作: { push: "推進月適合投履歷、談條件、正式到職，面試官比較容易看見你的好。", wait: "慢行月先把作品與人脈備好，不要在情緒最低點裸辭。" },
+  搬家: { push: "推進月適合簽約、入住、整理新家，搬遷的混亂比較快落定。", wait: "慢行月先看房比價、清掉舊物，合約條款逐條看。" },
+  告白: { push: "推進月適合把話說出口、約第一次正式見面，對方比較接得住你的真心。", wait: "慢行月先當朋友相處，別在對方忙亂時逼答案。" },
+  創業: { push: "推進月適合上線、開賣、談合作，第一批客人比較容易進門。", wait: "慢行月先做產品與現金流試算，別急著簽長約、租大辦公室。" },
+  簽約: { push: "推進月適合拍板簽字，條件比較談得下來。", wait: "慢行月把條款帶回家看一晚，重要合約不當場簽。" },
 };
 const HD_PLAIN: Record<string, string> = {
   生產者: "你適合回應生活丟來的機會，身體有勁再投入，做喜歡的事最有續航力。",
@@ -159,23 +175,39 @@ const HD_PLAIN: Record<string, string> = {
   顯示者: "你適合自己發起、自己開局，先知會身邊的人，阻力會小很多。",
   反映者: "你適合等一個月亮週期再做大決定，環境對了，答案自己會浮出來。",
 };
+const CENTER_PLAIN: Record<string, { name: string; plain: string }> = {
+  head: { name: "頭腦中心", plain: "靈感與疑問的源頭。定義的人自己會冒出問題，開放的人容易被別人的問題牽著跑。" },
+  ajna: { name: "邏輯中心", plain: "思考與整理概念的地方。定義的人有自己固定的想法，開放的人想法彈性、適合多聽多看。" },
+  throat: { name: "喉嚨中心", plain: "說話與行動的出口。定義的人說話有自己固定的方式，開放的人看場合說話、適合先聽再說。" },
+  g: { name: "G 中心（方向與愛）", plain: "方向感與自我認同。定義的人知道自己要去哪，開放的人在對的環境與人身邊方向就清楚。" },
+  heart: { name: "意志中心", plain: "承諾與自我價值。定義的人說到做到，開放的人不必用證明自己來換認可。" },
+  spleen: { name: "直覺中心", plain: "當下的生存直覺與健康感。定義的人直覺穩定，開放的人容易抓著不健康的人事物不放，要練習放手。" },
+  solarPlexus: { name: "情緒中心", plain: "情緒波浪的來源。定義的人情緒有自己的波，重要決定等波平；開放的人容易吸收別人的情緒。" },
+  sacral: { name: "薦骨中心", plain: "生命力與工作續航。定義的人做喜歡的事越做越有勁，開放的人要留休息、別硬撐產量。" },
+  root: { name: "根部中心", plain: "壓力與動力的源頭。定義的人自己會找事做，開放的人容易被外界催促牽著跑，要分清誰的急。" },
+};
+const HOUSE_PLAIN: Record<number, string> = {
+  1: "自己與形象", 2: "收入與價值觀", 3: "學習、溝通與手足", 4: "家與根基",
+  5: "戀愛、玩樂與創作", 6: "工作日常與健康", 7: "伴侶與合作", 8: "共享資源與深層轉化",
+  9: "遠行、進修與信念", 10: "事業與名聲", 11: "朋友、社群與願望", 12: "休息、幕後與內在整理",
+};
 const ELEMENT_PLAIN: Record<string, string> = {
   木: "你的日主屬木，像樹。2027 丁火未土，火會洩木、土會耗木：今年適合把力氣花在少數重要的事，別四處開枝散葉。",
   火: "你的日主屬火，與丁未年同氣。今年火勢旺、表現欲強，適合被看見；留意燥熱與衝動，先睡飽再拍板。",
   土: "你的日主屬土，未土是你的同伴、丁火來生你。今年根基感強，適合置產、定居、把長期計畫落實。",
   金: "你的日主屬金，土來生金、火來鍛金。今年像被打磨：壓力裡出形狀，專業與名聲容易被鍛出來。",
-  水: "你的日主屬水，火土之年水勢受制。今年適合低調蓄力、學習與布局，大動作等大潮月再出手。",
+  水: "你的日主屬水，火土之年節奏受制。今年適合低調蓄力、學習與布局，大動作等推進月再出手。",
 };
 function palacePlain(name: string) {
   return PALACE_PLAIN[name] ?? PALACE_PLAIN[`${name}宮`] ?? { theme: name, life: "今年這個領域會比較有感，留意生活裡對應的人與事，順勢調整就好。" };
 }
 function monthPlain(m: MonthItem): string {
   const base = m.favorability === "旺運"
-    ? "大潮月：適合推進大事，談判、告白、上線都順水。"
+    ? "推進月：適合推進大事，談判、告白、上線都順勢。"
     : m.favorability === "宜守"
-      ? "緩潮月：先靠港整理，重要決定緩一緩。"
-      : "平潮月：照日常節奏走，小步推進即可。";
-  return `${base}這個月紫微門開在${palacePlain(m.ziweiPalace).theme}。`;
+      ? "慢行月：先慢下來整理，重要決定緩一緩。"
+      : "日常月：照日常節奏走，小步推進即可。";
+  return `${base}這個月紫微主題在${palacePlain(m.ziweiPalace).theme}。`;
 }
 function PlainBlock({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -308,182 +340,68 @@ function OrbitChart({ jupiterLon, saturnLon }: { jupiterLon: number; saturnLon: 
 }
 
 
-/** 潮汐表揭曉：十二月水柱依八字流月水勢升降，活盤曲線金線並列，紫微流月門標在柱頂 */
-function TideTable({ months }: { months: MonthItem[] }) {
-  const W = 390;
-  const H = 210;
-  const base = 168;
-  const colW = W / 12;
-  const heightOf = (f: string) => (f === "旺運" ? 118 : f === "宜守" ? 52 : 86);
-  const livingY = (pct: number) => base - Math.max(18, Math.min(150, (pct - 20) * 2.2));
-  const curve = months
-    .map((m, i) => `${i === 0 ? "M" : "L"}${(colW * i + colW / 2).toFixed(1)},${livingY(m.livingPct).toFixed(1)}`)
-    .join(" ");
+const DECISIONS = ["換工作", "搬家", "告白", "創業", "簽約"] as const;
+
+function favorLabel(favorability: string): string {
+  return favorability === "旺運" ? "推進月" : favorability === "宜守" ? "慢行月" : "日常月";
+}
+
+/** 流年年曆總覽：十二格月曆，朱砂推進、青瓷日常、金慢行，一格一月 */
+function CalendarGrid({ months }: { months: MonthItem[] }) {
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="2027 潮汐表：十二月水柱，朱砂大潮、青瓷平潮、金緩潮，金線為活盤曲線" className="mx-auto mt-6 w-full max-w-[440px]">
-      {[0.33, 0.66, 1].map((t) => (
-        <line key={t} x1="0" x2={W} y1={base - 118 * t} y2={base - 118 * t} stroke="var(--border-subtle)" strokeDasharray="2 6" />
+    <ol aria-label="2027 流年年曆總覽" className="mx-auto mt-6 grid max-w-xl grid-cols-3 gap-1.5 text-left sm:grid-cols-4">
+      {months.map((m) => (
+        <li
+          key={`${m.solarApprox}-${m.ganZhi}`}
+          className="border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-3"
+          style={{ borderTop: `3px solid ${favorColor(m.favorability)}` }}
+        >
+          <p className="font-serif-editorial text-[19px] font-medium leading-none">
+            {m.solarApprox.replace(/[^0-9]/g, "")}
+            <span className="ml-0.5 text-[12px] font-medium text-[var(--text-muted)]">月</span>
+          </p>
+          <p className="mt-1.5 text-[12px] tracking-wide" style={{ color: favorColor(m.favorability) }}>
+            {favorLabel(m.favorability)}
+          </p>
+          <p className="mt-1 text-[12px] leading-snug text-[var(--text-muted)]">
+            {m.ganZhi}・{palacePlain(m.ziweiPalace).theme}
+          </p>
+        </li>
       ))}
-      {months.map((m, i) => {
-        const x = colW * i + 5;
-        const h = heightOf(m.favorability);
-        return (
-          <g key={`${m.solarApprox}-${i}`}>
-            <rect x={x} y={base - h} width={colW - 10} height={h} rx="5" fill={favorColor(m.favorability)} opacity={m.favorability === "旺運" ? 0.92 : 0.62} />
-            <path d={`M ${x} ${base - h} q ${(colW - 10) / 4} -5 ${(colW - 10) / 2} 0 q ${(colW - 10) / 4} 5 ${(colW - 10) / 2} 0`} fill="none" stroke="var(--seal-paper)" strokeWidth="1.6" opacity="0.85">
-              <animate attributeName="stroke-dashoffset" from="0" to="-24" dur="3.2s" repeatCount="indefinite" />
-            </path>
-            <text x={colW * i + colW / 2} y={base - h - 10} textAnchor="middle" fontSize="11.5" fontWeight="600" fill="var(--text-main)">
-              {m.ziweiPalace.replace("宮", "")}
-            </text>
-            <text x={colW * i + colW / 2} y={base + 18} textAnchor="middle" fontSize="11.5" fill="var(--text-muted)">
-              {m.solarApprox.replace(/[^0-9]/g, "")}月
-            </text>
-          </g>
-        );
-      })}
-      <path d={curve} fill="none" stroke="var(--accent-gold)" strokeWidth="2.4" strokeLinecap="round" />
-      {months.map((m, i) => (
-        <circle key={`lv-${i}`} cx={colW * i + colW / 2} cy={livingY(m.livingPct)} r="3" fill="var(--accent-gold)" stroke="var(--bg-page)" strokeWidth="1.4" />
-      ))}
-      <line x1="0" x2={W} y1={base} y2={base} stroke="var(--accent-gold-ornament)" strokeWidth="1.4" />
-    </svg>
+    </ol>
   );
 }
 
-const DECISIONS = ["換工作", "搬家", "告白", "創業", "簽約"] as const;
-/** 十二月潮汐河：河岸蘆葦岸石、深淺水色、流線波光、月份浮標，河寬隨節奏 */
-function MonthRiver({ months }: { months: MonthItem[] }) {
-  const rowH = 132;
-  const height = months.length * rowH + 48;
-  const nodeX = (i: number) => 92 + Math.sin(i * 1.02) * 34;
-  const nodeY = (i: number) => 60 + i * rowH;
-  const widthOf = (favorability: string) =>
-    favorability === "旺運" ? 80 : favorability === "宜守" ? 50 : 66;
-  const smoothPath = (offsetX: number) => {
-    const pts = months.map((_, i) => ({ x: nodeX(i) + offsetX, y: nodeY(i) }));
-    const all = [{ x: pts[0].x, y: -30 }, ...pts, { x: pts[pts.length - 1].x, y: height + 30 }];
-    let d = `M ${all[0].x} ${all[0].y}`;
-    for (let i = 0; i < all.length - 1; i += 1) {
-      const p0 = all[Math.max(0, i - 1)];
-      const p1 = all[i];
-      const p2 = all[i + 1];
-      const p3 = all[Math.min(all.length - 1, i + 2)];
-      d += ` C ${p1.x + (p2.x - p0.x) / 6} ${p1.y + (p2.y - p0.y) / 6}, ${p2.x - (p3.x - p1.x) / 6} ${p2.y - (p3.y - p1.y) / 6}, ${p2.x} ${p2.y}`;
-    }
-    return d;
-  };
-  const wrap = (text: string, perLine: number) => {
-    const lines: string[] = [];
-    for (let i = 0; i < text.length; i += perLine) lines.push(text.slice(i, i + perLine));
-    return lines.slice(0, 4);
-  };
+/** 逐月年曆頁：左日期、右白話，像翻一本屬於你的 2027 年曆 */
+function MonthCalendar({ months }: { months: MonthItem[] }) {
   return (
-    <svg
-      viewBox={`0 0 390 ${height}`}
-      role="img"
-      aria-label="十二流月潮汐河：沿河走一年，水寬隨水勢，朱砂大潮、青瓷平潮、金緩潮"
-      className="mt-6 w-full"
-    >
-      <defs>
-        <linearGradient id="river-deep" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stopColor="var(--accent-brand)" stopOpacity="0.5" />
-          <stop offset="50%" stopColor="var(--accent-brand)" stopOpacity="0.9" />
-          <stop offset="100%" stopColor="var(--accent-brand)" stopOpacity="0.45" />
-        </linearGradient>
-      </defs>
-      {/* 河岸沙洲 */}
-      <path d={smoothPath(0)} fill="none" stroke="var(--accent-gold-ornament)" strokeWidth="98" strokeLinecap="round" opacity="0.16" />
-      <path d={smoothPath(-46)} fill="none" stroke="var(--accent-gold-ornament)" strokeWidth="2" strokeDasharray="1 9" opacity="0.8" />
-      <path d={smoothPath(46)} fill="none" stroke="var(--accent-gold-ornament)" strokeWidth="2" strokeDasharray="1 9" opacity="0.8" />
-      {/* 水體：逐段河寬隨節奏，深淺交替 */}
-      {months.map((month, i) => {
-        const y0 = i === 0 ? -24 : nodeY(i - 1);
-        const x0 = i === 0 ? nodeX(0) : nodeX(i - 1);
-        const midX = (x0 + nodeX(i)) / 2 + (i % 2 ? 10 : -10);
-        return (
-          <path
-            key={`water-${i}`}
-            d={`M ${x0} ${y0} Q ${midX} ${(y0 + nodeY(i)) / 2}, ${nodeX(i)} ${nodeY(i)}`}
-            fill="none"
-            stroke={i % 2 ? "var(--accent-brand)" : "url(#river-deep)"}
-            strokeWidth={widthOf(month.favorability)}
-            strokeLinecap="round"
-            opacity={i % 2 ? 0.55 : 0.85}
-          />
-        );
-      })}
-      <path
-        d={`M ${nodeX(months.length - 1)} ${nodeY(months.length - 1)} L ${nodeX(months.length - 1)} ${height + 24}`}
-        fill="none"
-        stroke="var(--accent-brand)"
-        strokeWidth={widthOf(months[months.length - 1].favorability)}
-        strokeLinecap="round"
-        opacity="0.6"
-      />
-      {/* 流線與波光 */}
-      {[-20, 0, 20].map((offset, i) => (
-        <path
-          key={offset}
-          d={smoothPath(offset)}
-          fill="none"
-          stroke="var(--seal-paper)"
-          strokeWidth={i === 1 ? 2.4 : 1.6}
-          strokeDasharray="3 18"
-          strokeLinecap="round"
-          opacity="0.6"
-        >
-          <animate attributeName="stroke-dashoffset" from="0" to="-210" dur={`${5 + i * 1.6}s`} repeatCount="indefinite" />
-        </path>
+    <ol aria-label="逐月年曆" className="mt-6 space-y-0">
+      {months.map((m) => (
+        <li key={`${m.solarApprox}-${m.ganZhi}`} className="flex gap-4 border-t border-[var(--border-subtle)] py-5 sm:gap-6">
+          <div className="w-16 shrink-0 text-center">
+            <p className="font-serif-editorial text-[34px] font-medium leading-none">
+              {m.solarApprox.replace(/[^0-9]/g, "")}
+            </p>
+            <p className="mt-1 text-[12px] tracking-[0.2em] text-[var(--text-muted)]">{m.ganZhi}月</p>
+            <span
+              aria-hidden="true"
+              className="mx-auto mt-2 block h-2 w-2 rounded-full"
+              style={{ background: favorColor(m.favorability) }}
+            />
+          </div>
+          <div className="min-w-0">
+            <p className="font-serif-editorial text-[16px] font-medium">
+              {m.solarApprox}・{favorLabel(m.favorability)}
+              <span className="ml-2 text-[13px] font-normal text-[var(--text-muted)]">
+                紫微流月・{m.ziweiPalace}｜活盤{m.livingLabel}
+                {m.hdChannels ? `｜人類圖接通 ${m.hdChannels} 條通道` : ""}
+              </span>
+            </p>
+            <p className="mt-1.5 text-[15px] leading-[1.9] text-[var(--text-secondary)]">{monthPlain(m)}</p>
+          </div>
+        </li>
       ))}
-      <path d={smoothPath(-9)} fill="none" stroke="var(--gold-on-dark)" strokeWidth="2" strokeDasharray="1 26" strokeLinecap="round" opacity="0.9">
-        <animate attributeName="stroke-dashoffset" from="0" to="-270" dur="7s" repeatCount="indefinite" />
-      </path>
-      {/* 岸邊蘆葦、岸石、沙洲 */}
-      {months.map((_, i) => (
-        <g key={`bank-${i}`}>
-          <g stroke="var(--accent-brand)" strokeWidth="1.6" opacity="0.6" fill="none">
-            <path d={`M ${nodeX(i) - 52} ${nodeY(i) + 30} q -3 -16 -9 -23`} />
-            <path d={`M ${nodeX(i) - 47} ${nodeY(i) + 32} q 0 -17 5 -25`} />
-            <path d={`M ${nodeX(i) + 52} ${nodeY(i) - 34} q 3 -14 8 -20`} />
-          </g>
-          <ellipse cx={nodeX(i) - 30} cy={nodeY(i) + 52} rx="13" ry="5" fill="var(--accent-gold-ornament)" opacity="0.35" />
-          <circle cx={nodeX(i) + 54} cy={nodeY(i) + 36} r="3.5" fill="var(--text-muted)" opacity="0.55" />
-          <circle cx={nodeX(i) + 61} cy={nodeY(i) + 43} r="2.2" fill="var(--text-muted)" opacity="0.4" />
-        </g>
-      ))}
-      {/* 月份浮標與岸邊白話 */}
-      {months.map((month, i) => {
-        const x = nodeX(i);
-        const y = nodeY(i);
-        const r = month.favorability === "旺運" ? 20 : month.favorability === "宜守" ? 14 : 17;
-        return (
-          <g key={`${month.solarApprox}-${month.ganZhi}`}>
-            <line x1={x} y1={y - r - 12} x2={x} y2={y - r} stroke="var(--accent-gold-ornament)" strokeWidth="2" />
-            <circle cx={x} cy={y - r - 14} r="3" fill="var(--accent-cinnabar)" />
-            <circle cx={x} cy={y} r={r + 8} fill="none" stroke="var(--seal-paper)" strokeWidth="1.4" opacity="0.55" />
-            <circle cx={x} cy={y} r={r} fill={favorColor(month.favorability)} stroke="var(--bg-page)" strokeWidth="3" />
-            <text x={x} y={y + 1} textAnchor="middle" dominantBaseline="middle" fontSize="15" fontWeight="600" fill="var(--seal-paper)">
-              {month.ganZhi.slice(1)}
-            </text>
-            <text x="164" y={y - 24} fontSize="17" fontWeight="600" fill="var(--text-main)">
-              {month.solarApprox}
-              <tspan dx="8" fontSize="12.5" fontWeight="400" fill="var(--text-muted)">
-                {month.ganZhi}・{month.favorability}
-              </tspan>
-            </text>
-            {wrap(monthPlain(month), 14).map((line, li) => (
-              <text key={li} x="164" y={y + 2 + li * 21} fontSize="13.5" fill="var(--text-secondary)">
-                {line}
-              </text>
-            ))}
-            <text x="164" y={y + 2 + Math.min(4, Math.ceil(monthPlain(month).length / 14)) * 21} fontSize="12" fill="var(--text-muted)">
-              紫微{month.ziweiMonthLabel}門・{month.ziweiPalace}｜活盤{month.livingLabel}
-            </text>
-          </g>
-        );
-      })}
-    </svg>
+    </ol>
   );
 }
 
@@ -519,7 +437,7 @@ export function Year2027Tool() {
   const validName = name.trim().length >= 1 && name.trim().length <= 24;
   const validDate = /^\d{4}-\d{2}-\d{2}$/.test(date) && !Number.isNaN(Date.parse(date));
   const ritualStep = !validName ? 0 : !validDate ? 1 : 2;
-  const RITUAL_STEPS = ["刻船名", "定生辰", "啟航"];
+  const RITUAL_STEPS = ["寫名字", "定生辰", "翻開年曆"];
   const busy = casting >= 0;
 
   async function runQuery() {
@@ -578,6 +496,10 @@ export function Year2027Tool() {
         const t = hd.calculateHumanDesignTransits(hdNatal, new Date(2027, i, 15, 12, 0, 0));
         return t.ephemeralChannels.length;
       });
+      const hdMonthlyDetail = Array.from({ length: 12 }, (_, i) => {
+        const t = hd.calculateHumanDesignTransits(hdNatal, new Date(2027, i, 15, 12, 0, 0));
+        return { month: `${i + 1}月`, channels: t.ephemeralChannels.map((c) => c.channel.name).slice(0, 3) };
+      });
       const hdTransitLines = [0, 6, 11].map((i) => {
         const t = hd.calculateHumanDesignTransits(hdNatal, new Date(2027, i, 15, 12, 0, 0));
         const sun = t.transitActivations[0];
@@ -606,6 +528,37 @@ export function Year2027Tool() {
             if (orb <= 6) {
               astroAspects.push(`行運${label}與本命${planet.name}${aspect.name}（容許度 ${orb.toFixed(1)}°）`);
             }
+          }
+        }
+      }
+
+      // 2027 逆行雷達：以星曆黃經日速實算水金火逆行窗口，翻成回頭整理期
+      const retroWindows: Year2027Result["retroWindows"] = [];
+      for (const [body, label, domain] of [["Mercury", "水星", "合約、訊息與交通"], ["Venus", "金星", "感情與花錢"], ["Mars", "火星", "行動與脾氣"]] as const) {
+        const speeds: { day: number; retro: boolean }[] = [];
+        for (let day = 0; day < 365; day += 2) {
+          const d1 = new Date(2027, 0, 1 + day, 12, 0, 0);
+          const d2 = new Date(2027, 0, 3 + day, 12, 0, 0);
+          const diff = ((natal.getGeocentricLongitude(body, d2) - natal.getGeocentricLongitude(body, d1) + 540) % 360) - 180;
+          speeds.push({ day, retro: diff < 0 });
+        }
+        let winStart: number | null = null;
+        const fmt = (day: number) => {
+          const d = new Date(2027, 0, 1 + day);
+          return `${d.getMonth() + 1}/${d.getDate()}`;
+        };
+        for (let i = 0; i <= speeds.length; i += 1) {
+          const retro = i < speeds.length && speeds[i].retro;
+          if (retro && winStart === null) winStart = speeds[i].day;
+          if (!retro && winStart !== null) {
+            const endDay = i > 0 ? speeds[i - 1].day + 2 : winStart;
+            retroWindows.push({
+              planet: label,
+              start: fmt(winStart),
+              end: fmt(Math.min(endDay, 364)),
+              plain: `${label}逆行，${domain}適合回頭檢查、重談與整理，不適合硬衝新約。`,
+            });
+            winStart = null;
           }
         }
       }
@@ -696,7 +649,7 @@ export function Year2027Tool() {
             ziweiPalace: zm?.palaceName ?? "",
             ziweiTone: zm?.tone ?? "",
             ziweiVerdict: zm?.verdict ?? "",
-            livingLabel: pct >= 58 ? "漲潮" : pct <= 42 ? "緩潮" : "平潮",
+            livingLabel: pct >= 58 ? "推進" : pct <= 42 ? "慢行" : "日常",
             livingPct: pct,
             hdChannels: hdMonthly[i] ?? 0,
           };
@@ -725,6 +678,47 @@ export function Year2027Tool() {
         hdAuthority: hdNatal.authority,
         hdStrategy: hdNatal.strategy,
         hdTransitLines,
+        hdSignature: hdNatal.signature,
+        hdNotSelf: hdNatal.notSelf,
+        hdProfileName: hdNatal.profileName,
+        hdProfileExplain: hdNatal.profileExplain,
+        hdAuthorityExplain: hdNatal.authorityExplain,
+        hdTypeGuide: hdNatal.typePlainGuide,
+        hdDefinition: hdNatal.definition,
+        hdCenters: Object.entries(CENTER_PLAIN).map(([key, v]) => ({
+          key,
+          name: v.name,
+          defined: hdNatal.definedCenters.includes(key as (typeof hdNatal.definedCenters)[number]),
+          plain: v.plain,
+        })),
+        hdChannels: hdNatal.channels.map((c) => ({ id: c.id, name: c.name, theme: c.theme })),
+        hdMonthly: hdMonthlyDetail,
+        astroBigThree: [
+          { label: "太陽", sign: chart.sunSign, plain: "你想成為誰、生命力放在哪裡。" },
+          { label: "月亮", sign: chart.moonSign, plain: "私下需要什麼才安心，情緒怎麼被照顧。" },
+          { label: "上升", sign: chart.ascendantSign, plain: "別人第一眼看到的你，也是你走進新環境的方式。" },
+        ],
+        astroPlanets: chart.planets.slice(0, 7).map((p) => ({
+          name: p.name.replace(/℞/g, ""),
+          sign: p.sign,
+          house: p.house,
+          role:
+            p.key === "Mercury" ? "怎麼想、怎麼說" :
+            p.key === "Venus" ? "愛與錢的品味" :
+            p.key === "Mars" ? "行動與脾氣" :
+            p.key === "Jupiter" ? "擴張與機會" :
+            p.key === "Saturn" ? "責任與考驗" :
+            p.key === "Sun" ? "核心自我" : "情緒需求",
+          plain: p.plainMeaning,
+        })),
+        astroHouses: Array.from({ length: 12 }, (_, i) => ({
+          house: i + 1,
+          theme: HOUSE_PLAIN[i + 1],
+          planets: chart.planets.filter((p) => p.house === i + 1).map((p) => p.name.replace(/℞/g, "")),
+        })),
+        jupiterHouse: ((Math.floor((((midLons.Jupiter ?? 0) % 360) + 360) % 360 / 30) - ascIdx + 12) % 12) + 1,
+        saturnHouse: ((Math.floor((((midLons.Saturn ?? 0) % 360) + 360) % 360 / 30) - ascIdx + 12) % 12) + 1,
+        retroWindows,
         unknownTime: !time,
         topics,
       };
@@ -756,6 +750,36 @@ export function Year2027Tool() {
     }
   }
 
+  function downloadIcs() {
+    if (!result) return;
+    const pad = (n: number) => String(n).padStart(2, "0");
+    const events: string[] = [];
+    const pushEvent = (month: number, day: number, title: string, desc: string) => {
+      events.push(
+        ["BEGIN:VEVENT", `UID:genshu-2027-${month}-${day}-${events.length}@genshu.app`,
+         `DTSTART;VALUE=DATE:2027${pad(month)}${pad(day)}`, `SUMMARY:${title}`,
+         `DESCRIPTION:${desc}`, "END:VEVENT"].join("\r\n")
+      );
+    };
+    pushEvent(2, 4, "立春・丁未年交棒", "2027 流年正式交棒，生肖以立春換年。GENSHU 流年年曆 https://www.genshu.app/2027");
+    result.months.forEach((m, i) => {
+      const month = i + 1;
+      if (m.favorability === "旺運") pushEvent(month, 1, `推進月・${m.solarApprox}`, `${monthPlain(m)} 節奏參考，不保證結果。`);
+      if (m.favorability === "宜守") pushEvent(month, 1, `慢行月・${m.solarApprox}`, `${monthPlain(m)} 節奏參考，不保證結果。`);
+    });
+    result.retroWindows.forEach((w) => {
+      const [mm, dd] = w.start.split("/").map(Number);
+      if (mm && dd) pushEvent(mm, dd, `${w.planet}逆行・回頭整理期（至 ${w.end}）`, w.plain);
+    });
+    const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//GENSHU//2027 Year Calendar//ZH-TW", ...events, "END:VCALENDAR"].join("\r\n");
+    const url = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
+    const link = document.createElement("a");
+    link.download = "genshu-2027-calendar.ics";
+    link.href = url;
+    link.click();
+    URL.revokeObjectURL(url);
+  }
+
   function downloadShareCard() {
     if (!result) return;
     const canvas = document.createElement("canvas");
@@ -764,7 +788,7 @@ export function Year2027Tool() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
     // 墨金海報
-    ctx.fillStyle = "rgb(17,16,14)";
+    ctx.fillStyle = "rgb(247,242,232)";
     ctx.fillRect(0, 0, 1080, 1350);
     ctx.strokeStyle = "rgb(166,126,62)";
     ctx.lineWidth = 2;
@@ -795,24 +819,30 @@ export function Year2027Tool() {
     ctx.moveTo(60, 1240);
     ctx.bezierCurveTo(360, 1120, 640, 1200, 1020, 1060);
     ctx.stroke();
-    ctx.fillStyle = "rgb(223,199,154)";
+    ctx.fillStyle = "rgb(20,19,17)";
     ctx.font = "600 280px Georgia, serif";
     ctx.fillText("2027", 90, 420);
-    ctx.fillStyle = "rgb(247,242,232)";
+    ctx.fillStyle = "rgb(20,19,17)";
     ctx.font = "600 66px 'Noto Serif TC', serif";
-    ctx.fillText(`${result.name}的潮汐表`, 96, 560);
+    ctx.fillText(`${result.name}的 2027 年曆`, 96, 560);
     ctx.font = "600 54px 'Noto Serif TC', serif";
     ctx.fillStyle = "rgb(223,199,154)";
-    ctx.fillText(tideLabel, 96, 660);
+    ctx.fillText(yearLabel, 96, 660);
     ctx.font = "42px 'Noto Serif TC', serif";
     ctx.fillStyle = "rgb(247,242,232)";
     ctx.fillText(`紫微流年命宮行入${result.ziweiPalace}・${result.astroLines[0] ?? ""}`, 96, 760);
     ctx.fillText(`屬${result.zodiac}・${result.taiSuiTypes.length ? result.taiSuiTypes.map((t) => t.replace(/（.*）/g, "")).join("、") : "今年不沖太歲"}`, 96, 840);
-    ctx.fillStyle = "rgb(223,199,154)";
+    ctx.fillStyle = "rgb(130,96,45)";
     ctx.font = "600 44px Georgia, serif";
     ctx.fillText("G E N S H U", 96, 1000);
     ctx.font = "36px 'Noto Serif TC', serif";
-    ctx.fillText("2027，你的大潮在哪個月？", 96, 1070);
+    ctx.fillText("十二個月，哪月推進、哪月慢行？", 96, 1070);
+    result.months.forEach((m, i) => {
+      ctx.fillStyle = m.favorability === "旺運" ? "rgb(220,96,70)" : m.favorability === "宜守" ? "rgb(166,126,62)" : "rgb(58,109,102)";
+      ctx.beginPath();
+      ctx.arc(120 + i * 62, 950, 16, 0, Math.PI * 2);
+      ctx.fill();
+    });
     ctx.fillStyle = "rgb(178,58,36)";
     ctx.fillRect(920, 1120, 96, 96);
     ctx.fillStyle = "rgb(247,242,232)";
@@ -828,7 +858,7 @@ export function Year2027Tool() {
   async function copyShareText() {
     if (!result) return;
     const tm = (fav: string) => result.months.filter((m) => m.favorability === fav).map((m) => m.solarApprox).join("、");
-    const text = `查完了，我 2027 大潮在${tm("旺運") || "平潮居多"}，緩潮在${tm("宜守")} || "無明顯緩潮月"}。${tideLabel}，屬${result.zodiac}${result.taiSuiTypes.length ? `，${result.taiSuiTypes.map((t) => t.replace(/（.*）/g, "")).join("、")}` : "，不沖太歲"}。你今年的大潮在哪個月？GENSHU 免費查 https://www.genshu.app/2027`;
+    const text = `查完了，我 2027 推進月在${tm("旺運") || "日常月居多"}，慢行月在${tm("宜守")} || "無明顯慢行月"}。${yearLabel}，屬${result.zodiac}${result.taiSuiTypes.length ? `，${result.taiSuiTypes.map((t) => t.replace(/（.*）/g, "")).join("、")}` : "，不沖太歲"}。你 2027 哪幾個月推進、哪幾個月慢行？GENSHU 免費查 https://www.genshu.app/2027`;
     try {
       await navigator.clipboard.writeText(text);
       setCopied(true);
@@ -840,25 +870,25 @@ export function Year2027Tool() {
 
   const wangMonths = result?.months.filter((m) => m.favorability === "旺運").length ?? 0;
   const shouMonths = result?.months.filter((m) => m.favorability === "宜守").length ?? 0;
-  const tideLabel = !result
+  const yearLabel = !result
     ? ""
     : wangMonths >= 4
-      ? "大潮段多的一年"
+      ? "推進月多的一年"
       : shouMonths >= 5
-        ? "緩潮段多的一年"
-        : "潮起潮落的一年";
-  const tideMonths = (fav: string) =>
+        ? "慢行月多的一年"
+        : "推進與慢行交錯的一年";
+  const favMonths = (fav: string) =>
     result?.months.filter((m) => m.favorability === fav).map((m) => m.solarApprox).join("、") ?? "";
   const decisionMonths = result
     ? result.months.filter(
-        (m) => m.favorability === "旺運" || (m.favorability !== "宜守" && m.livingLabel === "漲潮")
+        (m) => m.favorability === "旺運" || (m.favorability !== "宜守" && m.livingLabel === "推進")
       )
     : [];
   const stage = result ? (riverSeen ? 3 : 2) : 1;
-  const STAGES = ["入場", "起盤", "潮汐", "證據"];
+  const STAGES = ["入場", "起盤", "年曆", "詳細章"];
 
-  const agreeMonths = result?.months.filter((m) => m.favorability === "旺運" && m.livingLabel === "漲潮") ?? [];
-  const cautionMonths = result?.months.filter((m) => m.favorability === "宜守" && m.livingLabel === "緩潮") ?? [];
+  const agreeMonths = result?.months.filter((m) => m.favorability === "旺運" && m.livingLabel === "推進") ?? [];
+  const cautionMonths = result?.months.filter((m) => m.favorability === "宜守" && m.livingLabel === "慢行") ?? [];
   const mainPalace = result ? palacePlain(result.ziweiPalace) : null;
   const taiSuiPlain =
     result && result.taiSuiTypes.length
@@ -895,10 +925,10 @@ export function Year2027Tool() {
       <section aria-label="免費查詢 2027 流年" className="pt-14">
         <p className="text-[12px] font-medium tracking-[0.34em] text-[var(--accent-gold)]">起盤</p>
         <h2 className="font-serif-editorial mt-2 text-[28px] font-medium leading-snug">
-          三步，攤開你的潮汐表
+          三步，翻開你的 2027 年曆
         </h2>
         <p className="mt-3 max-w-xl text-[15px] leading-[1.9] text-[var(--text-secondary)]">
-          先刻船名，再定生辰，最後啟航。名字會用姓名學真算，只留在這台裝置；出生時間不確定也可以，差別我們會老實標明。查完先給白話結論，術語都收在摺疊裡，想看再打開。
+          先寫名字，再定生辰，最後翻開年曆。名字會用姓名學真算，只留在這台裝置；出生時間不確定也可以，差別我們會老實標明。查完先給白話結論，術語都收在摺疊裡，想看再打開。
         </p>
         <ol aria-label="起盤三步" className="mt-6 flex items-center gap-2">
           {RITUAL_STEPS.map((label, i) => (
@@ -918,17 +948,17 @@ export function Year2027Tool() {
           <span aria-hidden="true" className="absolute bottom-0 left-0 h-5 w-5 border-b-2 border-l-2 border-[var(--accent-gold-ornament)]" />
           <span aria-hidden="true" className="absolute bottom-0 right-0 h-5 w-5 border-b-2 border-r-2 border-[var(--accent-gold-ornament)]" />
 
-          <div aria-live="polite" className="relative mb-7 overflow-hidden rounded-lg px-5 py-5 text-center" style={{ background: "rgb(17,16,14)", color: "var(--seal-paper)" }}>
+          <div aria-live="polite" className="relative mb-7 overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-page)] px-5 py-5 text-center">
             <svg aria-hidden="true" viewBox="0 0 600 120" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 bottom-0 h-14 w-full opacity-70">
               <path d="M0,80 C120,45 240,95 360,65 C460,42 540,70 600,55 L600,120 L0,120 Z" fill="var(--accent-brand)" opacity="0.45" />
-              <path d="M40,112 C180,82 320,104 560,78" fill="none" stroke="var(--gold-on-dark)" strokeWidth="1.5" />
+              <path d="M40,112 C180,82 320,104 560,78" fill="none" stroke="var(--accent-gold-ornament)" strokeWidth="1.5" />
             </svg>
-            <p className="relative text-[12px] tracking-[0.42em] opacity-60">GENSHU・船名</p>
+            <p className="relative text-[12px] tracking-[0.42em] text-[var(--accent-gold)]">GENSHU・2027 流年年曆</p>
             <p className="font-serif-editorial relative mt-2 min-h-[44px] text-[34px] font-medium leading-tight tracking-[0.14em]">
               {name.trim() || "你的名字"}
             </p>
             <p className="relative mt-1 text-[13px] opacity-70">
-              {validDate ? `${date.replace(/-/g, " / ")}${time ? `・${time}` : "・時辰未定"}・${gender === "female" ? "女" : "男"}` : "寫下名字與生日，船就靠岸了"}
+              {validDate ? `${date.replace(/-/g, " / ")}${time ? `・${time}` : "・時辰未定"}・${gender === "female" ? "女" : "男"}` : "寫下名字與生日，年曆就翻開了"}
             </p>
           </div>
           <div className="space-y-5">
@@ -939,7 +969,7 @@ export function Year2027Tool() {
                 value={name}
                 maxLength={24}
                 autoComplete="name"
-                placeholder="名字或暱稱，刻上船名"
+                placeholder="名字或暱稱，寫在年曆封面"
                 onChange={(e) => setName(e.target.value)}
                 aria-label="你的名字"
                 className="mingli-field min-h-[44px] w-44 rounded-lg px-3 text-base sm:w-56"
@@ -994,7 +1024,7 @@ export function Year2027Tool() {
             disabled={!validName || !validDate || busy}
             className="mt-7 min-h-[56px] w-full rounded-full bg-[var(--text-main)] text-[17px] font-semibold tracking-[0.12em] text-[var(--bg-page)] disabled:opacity-40"
           >
-            {busy ? "正在起盤…" : ritualStep === 0 ? "先刻下你的船名" : ritualStep === 1 ? "再定下你的生辰" : "參・啟航，免費看潮汐表"}
+            {busy ? "正在起盤…" : ritualStep === 0 ? "先寫下你的名字" : ritualStep === 1 ? "再定下你的生辰" : "參・翻開年曆，免費看"}
           </button>
           <p className="mt-4 text-center text-[13px] text-[var(--text-muted)]">
             不用註冊・資料不離開這台裝置・不同流派標明來源
@@ -1028,7 +1058,7 @@ export function Year2027Tool() {
               onClick={() => pendingReveal.current?.()}
               className="mt-6 inline-flex min-h-[44px] items-center rounded-full border border-[var(--border-subtle)] px-6 text-[14px] text-[var(--text-muted)]"
             >
-              跳過，直接看潮汐表
+              跳過，直接看年曆
             </button>
           </div>
         ) : null}
@@ -1036,32 +1066,32 @@ export function Year2027Tool() {
 
       {result ? (
         <div ref={resultRef} className="scroll-mt-24 space-y-16">
-          {/* 潮汐揭曉：水柱＋活盤金線＋流月門，結論一句先行 */}
-          <section aria-label="2027 潮汐表" className="relative text-center">
+          {/* 年曆揭曉：水柱＋活盤金線＋流月宮位，結論一句先行 */}
+          <section aria-label="2027 流年年曆" className="relative text-center">
             <p className="text-[12px] font-medium tracking-[0.34em] text-[var(--accent-gold)]">
-              潮汐表・{result.name}的 2027
+              流年年曆・{result.name}的 2027
             </p>
             <h2 className="font-serif-editorial mt-4 text-[34px] font-semibold leading-snug sm:text-[42px]">
-              {tideLabel}
+              {yearLabel}
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-left text-[15px] leading-[1.95] text-[var(--text-secondary)]">
-              大潮在{tideMonths("旺運") || "平潮居多"}，緩潮在{tideMonths("宜守") || "無明顯緩潮月"}。
-              八字流月定水勢，柱頂是紫微流月門，金線是活盤曲線——三套並列、標明來源，不合成一個分數。
+              推進月在{favMonths("旺運") || "日常月居多"}，慢行月在{favMonths("宜守") || "無明顯慢行月"}。
+              八字流月定每格顏色，格內是紫微流月主題，活盤節奏寫在逐月頁——幾套並列、標明來源，不合成一個分數。
               太歲只是表上其中一欄，證據攤開在下面。
             </p>
             <div className="mx-auto max-w-xl">
               <PlainBlock title="白話先說・不用懂術語">
                 <p>
                   {result.name}，你今年的主題是「{mainPalace?.theme}」。{mainPalace?.life}
-                  大潮月（{tideMonths("旺運") || "今年平潮居多"}）適合把重要的事往前推；
-                  緩潮月（{tideMonths("宜守") || "無明顯緩潮月"}）先整理、休息、把準備做足。
+                  推進月（{favMonths("旺運") || "今年日常月居多"}）適合把重要的事往前推；
+                  慢行月（{favMonths("宜守") || "無明顯慢行月"}）先整理、休息、把準備做足。
                   {result.taiSuiTypes.length ? `太歲方面你帶${result.taiSuiTypes.map((t) => t.replace(/（.*）/g, "")).join("、")}，只是提醒你今年變動或摩擦多一點，不是整年倒楣。` : "今年你不沖太歲，節奏相對平穩，適合把長期計畫往前推一格。"}
                 </p>
                 <div className="mt-4 grid gap-3 sm:grid-cols-3">
                   {[
-                    ["工作與錢", wangMonths ? `大事排在大潮月談，緩潮月只做準備與對帳。` : "今年靠穩定累積，不靠爆發，現金流留緩衝。"],
-                    ["關係與家人", `今年「${mainPalace?.theme}」最有感，重要話在大潮月說，緩潮月少吵架多傾聽。`],
-                    ["身體與節奏", shouMonths ? `緩潮月是身體的靠港期，睡眠與健康檢查排進去。` : "節奏平穩也要留白，別把行事曆塞滿。"],
+                    ["工作與錢", wangMonths ? `大事排在推進月談，慢行月只做準備與對帳。` : "今年靠穩定累積，不靠爆發，現金流留緩衝。"],
+                    ["關係與家人", `今年「${mainPalace?.theme}」最有感，重要話在推進月說，慢行月少吵架多傾聽。`],
+                    ["身體與節奏", shouMonths ? `慢行月是身體的休整期，睡眠與健康檢查排進去。` : "節奏平穩也要留白，別把行事曆塞滿。"],
                   ].map(([t, b]) => (
                     <div key={t} className="border-l-2 border-[var(--accent-brand)] pl-3">
                       <p className="font-serif-editorial text-[15px] font-medium text-[var(--text-main)]">{t}</p>
@@ -1071,12 +1101,12 @@ export function Year2027Tool() {
                 </div>
               </PlainBlock>
             </div>
-            <TideTable months={result.months} />
+            <CalendarGrid months={result.months} />
             <p className="mt-2 text-[12px] text-[var(--text-muted)]">
-              朱砂大潮・青瓷平潮・金緩潮（八字流月）｜金線活盤曲線｜柱頂紫微流月門
+              朱砂推進月・青瓷日常月・金慢行月（八字流月）｜格內紫微流月主題
             </p>
             <div className="mx-auto mt-6 max-w-xl text-left">
-              <p className="font-serif-editorial text-[18px] font-medium">今年的一個決定，放哪個月順水？</p>
+              <p className="font-serif-editorial text-[18px] font-medium">今年的一個決定，放哪個月順勢？</p>
               <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="選一個決定">
                 {DECISIONS.map((d) => (
                   <button
@@ -1096,26 +1126,26 @@ export function Year2027Tool() {
               </div>
               <p className="mt-4 text-[15px] leading-[1.95] text-[var(--text-secondary)]">
                 {decisionMonths.length
-                  ? `${decision}放在${decisionMonths.map((m) => m.solarApprox).join("、")}較順水——八字流月水勢與活盤曲線同向的月份。緩潮月先靠港，把準備做足再出海。月份是節奏參考，不保證結果。`
-                  : `${decision}今年沒有明顯大潮月，平潮月慢慢推也可以，緩潮月先靠港準備。月份是節奏參考，不保證結果。`}
+                  ? `${decision}放在${decisionMonths.map((m) => m.solarApprox).join("、")}較順勢——八字流月節奏與活盤曲線同向的月份。慢行月先慢下來，把準備做足再推進。月份是節奏參考，不保證結果。`
+                  : `${decision}今年沒有明顯推進月，日常月慢慢推也可以，慢行月先慢下來準備。月份是節奏參考，不保證結果。`}
                 {DECISION_PLAIN[decision] ? ` ${DECISION_PLAIN[decision].push}${DECISION_PLAIN[decision].wait}` : ""}
               </p>
             </div>
             <div className="mx-auto mt-6 grid max-w-xl grid-cols-3 gap-px overflow-hidden rounded-lg border border-[var(--border-subtle)] bg-[var(--border-subtle)] text-left">
               <div className="bg-[var(--bg-card)] px-3.5 py-3">
-                <p className="text-[12px] tracking-[0.18em] text-[var(--text-muted)]">八字・風向</p>
+                <p className="text-[12px] tracking-[0.18em] text-[var(--text-muted)]">八字・流年</p>
                 <p className="font-serif-editorial mt-1 text-[14.5px] font-medium leading-snug">
                   {result.baziGanZhi}・日主{result.dayMaster}
                 </p>
               </div>
               <div className="bg-[var(--bg-card)] px-3.5 py-3">
-                <p className="text-[12px] tracking-[0.18em] text-[var(--text-muted)]">紫微・主門</p>
+                <p className="text-[12px] tracking-[0.18em] text-[var(--text-muted)]">紫微・流年命宮</p>
                 <p className="font-serif-editorial mt-1 text-[14.5px] font-medium leading-snug">
                   流年命宮・{result.ziweiPalace}
                 </p>
               </div>
               <div className="bg-[var(--bg-card)] px-3.5 py-3">
-                <p className="text-[12px] tracking-[0.18em] text-[var(--text-muted)]">姓名學・船名</p>
+                <p className="text-[12px] tracking-[0.18em] text-[var(--text-muted)]">姓名學</p>
                 <p className="font-serif-editorial mt-1 text-[14.5px] font-medium leading-snug">
                   人格{result.nameRenGe}
                 </p>
@@ -1133,9 +1163,9 @@ export function Year2027Tool() {
           {/* 三系統 */}
           <section aria-label="證據：各系統並列" className="space-y-14">
             <article className="relative rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 shadow-[0_20px_50px_-28px_var(--accent-brand)] sm:p-7">
-              <ChapterHead mark="壹" eyebrow="八字・風向" title={`流年${result.baziGanZhi}，與你的日主相遇`} />
+              <ChapterHead mark="壹" eyebrow="八字・流年" title={`流年${result.baziGanZhi}，與你的日主相遇`} />
               <p className="font-serif-editorial mt-4 text-[17px] font-medium leading-relaxed">
-                風向：{result.baziFavorability ? `今年對日主${result.dayMaster}是${result.baziFavorability}的年份` : `丁火未土，與日主${result.dayMaster}相遇`}
+                今年氣場：{result.baziFavorability ? `今年對日主${result.dayMaster}是${result.baziFavorability}的年份` : `丁火未土，與日主${result.dayMaster}相遇`}
               </p>
               <PlainBlock title="白話翻譯">
                 <p>{ELEMENT_PLAIN[result.dayElement] ?? ""}</p>
@@ -1143,8 +1173,8 @@ export function Year2027Tool() {
                   {result.baziFavorability.includes("喜用")
                     ? "今年的氣場站在你這邊，適合主動爭取：談升遷、接新案、把想法說出來，被看見的機率比平常高。"
                     : result.baziFavorability.includes("忌神")
-                      ? "今年的氣場比較考驗你，不適合硬碰硬。守住現金流與健康，把大事拆小步，過了緩潮段再加速。"
-                      : "今年氣場中性，好壞多半看你自己的選擇。把節奏排好，大潮月發力、緩潮月休息，就是最好的用法。"}
+                      ? "今年的氣場比較考驗你，不適合硬碰硬。守住現金流與健康，把大事拆小步，過了慢行段再加速。"
+                      : "今年氣場中性，好壞多半看你自己的選擇。把節奏排好，推進月發力、慢行月休息，就是最好的用法。"}
                 </p>
               </PlainBlock>
               <div className="mt-6">
@@ -1177,9 +1207,9 @@ export function Year2027Tool() {
             </article>
 
             <article className="relative rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 shadow-[0_20px_50px_-28px_var(--accent-brand)] sm:p-7">
-              <ChapterHead mark="貳" eyebrow="紫微・十二扇門" title={`今年的主門：${result.ziweiPalace}`} />
+              <ChapterHead mark="貳" eyebrow="紫微・十二宮" title={`今年的流年命宮：${result.ziweiPalace}`} />
               <p className="font-serif-editorial mt-4 text-[17px] font-medium leading-relaxed">
-                流年命宮推開{result.ziweiPalace}這扇門，大限同時行{result.ziweiDecadal}；四化是四把鑰匙，流月逐月換門
+                流年命宮行入{result.ziweiPalace}這個宮位，大限同時行{result.ziweiDecadal}；四化是四把鑰匙，流月逐月換門
               </p>
               <PlainBlock title="白話翻譯">
                 <p>紫微把人生分成十二個房間，今年你走進的是「{mainPalace?.theme}」這一間。{mainPalace?.life}</p>
@@ -1225,7 +1255,7 @@ export function Year2027Tool() {
                 大限行{result.ziweiDecadal}
                 {result.ziweiMutagens.length ? `・流年四化：${result.ziweiMutagens.join("、")}` : ""}
               </p>
-              <ul aria-label="紫微流月門" className="mt-5 grid grid-cols-3 gap-1.5 sm:grid-cols-4">
+              <ul aria-label="紫微流月宮位" className="mt-5 grid grid-cols-3 gap-1.5 sm:grid-cols-4">
                 {result.months.map((m) => (
                   <li key={m.ziweiMonthLabel} className="rounded-lg border border-[var(--border-subtle)] px-2.5 py-2">
                     <p className="text-[12px] text-[var(--text-muted)]">{m.ziweiMonthLabel}門</p>
@@ -1260,34 +1290,105 @@ export function Year2027Tool() {
             </article>
 
             <article className="relative rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 shadow-[0_20px_50px_-28px_var(--accent-brand)] sm:p-7">
-              <ChapterHead mark="參" eyebrow="占星・行運" title="木星與土星，今年走在哪裡" />
+              <ChapterHead mark="參" eyebrow="星座占星・詳細章" title="你的三巨頭，與 2027 的天象" />
               <p className="font-serif-editorial mt-4 text-[17px] font-medium leading-relaxed">
-                天象：{result.astroLines.join("；")}
+                太陽{result.astroBigThree[0]?.sign}、月亮{result.astroBigThree[1]?.sign}、上升{result.astroBigThree[2]?.sign}——先認識自己，再看今年的天象往哪裡推。
               </p>
-              <PlainBlock title="白話翻譯">
-                <p>木星管擴張與好運，走到哪裡，哪裡的門比較容易開；土星管責任與考驗，走到哪裡，哪裡就要認真打地基。今年木星在{signOf(result.jupiterLon)}座、土星在{signOf(result.saturnLon)}座，看看它們有沒有碰到你的本命行星——有碰到，就是今年特別有感的領域，細節收在摺疊裡。</p>
+              <div className="mt-5 grid gap-3 sm:grid-cols-3">
+                {result.astroBigThree.map((b) => (
+                  <div key={b.label} className="border border-[var(--border-subtle)] bg-[var(--bg-page)] px-4 py-4">
+                    <p className="text-[12px] tracking-[0.24em] text-[var(--accent-gold)]">{b.label}</p>
+                    <p className="font-serif-editorial mt-1 text-[20px] font-medium">{b.sign}</p>
+                    <p className="mt-1.5 text-[14px] leading-[1.85] text-[var(--text-secondary)]">{b.plain}</p>
+                  </div>
+                ))}
+              </div>
+              {result.unknownTime ? (
+                <p className="mt-3 text-[13px] leading-relaxed text-[var(--text-muted)]">出生時間未填，上升與宮位以正午估算、僅供參考；太陽月亮星座不受影響。</p>
+              ) : null}
+              <PlainBlock title="白話翻譯・個人行星對應你的大事">
+                <p>水星管你怎麼想怎麼說，金星管愛與錢的品味，火星管行動與脾氣——六件大事裡的戀愛、金錢、事業，占星這一章就是這樣對應的。</p>
+              </PlainBlock>
+              <ul aria-label="個人行星落點" className="mt-5 space-y-0">
+                {result.astroPlanets.map((p) => (
+                  <li key={p.name} className="flex gap-4 border-t border-[var(--border-subtle)] py-3.5">
+                    <span className="font-serif-editorial w-24 shrink-0 text-[15px] font-medium">
+                      {p.name}
+                      <span className="block text-[12.5px] font-normal text-[var(--text-muted)]">{p.role}</span>
+                    </span>
+                    <span className="text-[15px] leading-[1.85] text-[var(--text-secondary)]">
+                      {p.sign}・第{p.house}宮（{HOUSE_PLAIN[p.house]}）。{p.plain}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <PlainBlock title="2027 行運・木星開門、土星打地基">
+                <p>
+                  木星管擴張與機會，今年行經{signOf(result.jupiterLon)}座、走進你的第{result.jupiterHouse}宮（{HOUSE_PLAIN[result.jupiterHouse]}）——這一帶的門比較容易開，適合主動爭取。
+                  土星管責任與考驗，今年在{signOf(result.saturnLon)}座、你的第{result.saturnHouse}宮（{HOUSE_PLAIN[result.saturnHouse]}）——這一帶要認真打地基，慢工出細活，之後會感謝今年的自己。
+                </p>
+                <p className="mt-2">{result.astroLines.join("；")}。</p>
               </PlainBlock>
               <div className="mt-7">
                 <OrbitChart jupiterLon={result.jupiterLon} saturnLon={result.saturnLon} />
                 <p className="mt-2 text-center text-[12px] text-[var(--text-muted)]">2027 年中黃道位置・實算行運</p>
               </div>
-              <div className="mt-6 space-y-2">
-                {result.astroLines.map((line) => (
-                  <p key={line} className="font-serif-editorial text-center text-[17px] font-medium">{line}</p>
+              <h4 className="font-serif-editorial mt-7 text-[18px] font-medium">十二宮地圖・今年的舞台在哪</h4>
+              <ol aria-label="十二宮地圖" className="mt-3 grid grid-cols-3 gap-1.5 sm:grid-cols-4">
+                {result.astroHouses.map((h) => (
+                  <li
+                    key={h.house}
+                    className={`border px-2.5 py-2.5 ${
+                      h.house === result.jupiterHouse
+                        ? "border-[var(--accent-gold-ornament)]"
+                        : h.house === result.saturnHouse
+                          ? "border-[var(--accent-brand)]"
+                          : "border-[var(--border-subtle)]"
+                    }`}
+                  >
+                    <p className="text-[12px] font-medium text-[var(--text-muted)]">第{h.house}宮・{h.theme}</p>
+                    <p className="font-serif-editorial mt-1 text-[13.5px] leading-snug">
+                      {h.planets.length ? h.planets.join(" ") : "—"}
+                    </p>
+                    {h.house === result.jupiterHouse ? <p className="mt-1 text-[12px] font-medium text-[var(--accent-gold)]">木星行運</p> : null}
+                    {h.house === result.saturnHouse ? <p className="mt-1 text-[12px] font-medium text-[var(--accent-brand)]">土星行運</p> : null}
+                  </li>
                 ))}
-              </div>
+              </ol>
+              <h4 className="font-serif-editorial mt-7 text-[18px] font-medium">逆行雷達・回頭整理期</h4>
+              <p className="mt-2 text-[15px] leading-[1.95] text-[var(--text-secondary)]">
+                逆行不是倒楣，是行星在天上看起來往回走的一段時間。適合回頭檢查合約、舊關係、舊計畫，不適合硬衝新約——把這些日期寫進年曆，提醒自己慢一點。
+              </p>
+              {result.retroWindows.length ? (
+                <ul aria-label="2027 逆行窗口" className="mt-3 space-y-0">
+                  {result.retroWindows.map((w) => (
+                    <li key={`${w.planet}-${w.start}`} className="flex gap-4 border-t border-[var(--border-subtle)] py-3.5">
+                      <span className="font-serif-editorial w-28 shrink-0 text-[15px] font-medium">
+                        {w.planet}逆行
+                        <span className="block text-[12.5px] font-normal text-[var(--accent-cinnabar)]">{w.start} – {w.end}</span>
+                      </span>
+                      <span className="text-[15px] leading-[1.85] text-[var(--text-secondary)]">{w.plain}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="mt-3 text-[15px] text-[var(--text-secondary)]">2027 年水金火沒有明顯逆行窗口，照常推進即可。</p>
+              )}
+              <PlainBlock title="生活情境">
+                <p>戀愛看金星與第七宮：{result.astroPlanets.find((p) => p.name.includes("金星"))?.sign ?? ""}的品味，決定你被什麼樣的人吸引。金錢看金星與第二、八宮，事業看第十宮與木土星今年走進的宮位——六件大事的占星依據，都在這一章。</p>
+              </PlainBlock>
               {result.astroAspects.length ? (
                 <details className="mt-4">
                   <summary className="inline-flex min-h-[40px] cursor-pointer items-center text-[14px] font-medium text-[var(--accent-brand)]">
                     術語與細節：行運相位
                   </summary>
-                <ul className="mt-2 space-y-0">
-                  {result.astroAspects.map((line) => (
-                    <li key={line} className="border-t border-[var(--border-subtle)] py-3 text-[15px] leading-[1.85] text-[var(--text-secondary)]">
-                      {line}
-                    </li>
-                  ))}
-                </ul>
+                  <ul className="mt-2 space-y-0">
+                    {result.astroAspects.map((line) => (
+                      <li key={line} className="border-t border-[var(--border-subtle)] py-3 text-[15px] leading-[1.85] text-[var(--text-secondary)]">
+                        {line}
+                      </li>
+                    ))}
+                  </ul>
                 </details>
               ) : (
                 <p className="mt-6 text-[15px] leading-[1.9] text-[var(--text-secondary)]">
@@ -1296,32 +1397,93 @@ export function Year2027Tool() {
               )}
             </article>
             <article className="relative rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 shadow-[0_20px_50px_-28px_var(--accent-brand)] sm:p-7">
-              <ChapterHead mark="肆" eyebrow="人類圖・行運" title={`${result.hdType}，今年被接通的開關`} />
+              <ChapterHead mark="肆" eyebrow="人類圖・詳細章" title={`${result.hdType}，今年怎麼用力才順`} />
               <p className="font-serif-editorial mt-4 text-[17px] font-medium leading-relaxed">
-                {result.hdProfile}・{result.hdAuthority}
+                {result.hdProfile} {result.hdProfileName}・{result.hdAuthority}・{result.hdDefinition}
               </p>
-              <PlainBlock title="白話翻譯">
-                <p>你是{result.hdType}。{HD_PLAIN[result.hdType] ?? ""}做大決定時，聽{result.hdAuthority}的訊號，不要只用腦袋硬想。今年有些月份行運會暫時接通你的通道，那幾個月做事會比較順、靈感比較多。</p>
+              <PlainBlock title="白話翻譯・類型與策略">
+                <p>你是{result.hdType}。{HD_PLAIN[result.hdType] ?? ""}</p>
+                <p className="mt-2">{result.hdTypeGuide}</p>
+                <p className="mt-2">策略：{result.hdStrategy}。今年接案、談合作、做決定前，先照這個節奏走，阻力會小很多。</p>
               </PlainBlock>
-              <p className="mt-3 text-[15px] leading-[1.95] text-[var(--text-secondary)]">
-                策略：{result.hdStrategy}。2027 行運逐月掃過你的閘門，被接通的月份，潮汐河岸邊有標活盤漲緩。
+              <PlainBlock title="做大決定的步驟・內在權威">
+                <p>{result.hdAuthorityExplain}</p>
+                <p className="mt-2">人生角色 {result.hdProfile}（{result.hdProfileName}）：{result.hdProfileExplain}</p>
+              </PlainBlock>
+              <h4 className="font-serif-editorial mt-7 text-[18px] font-medium">九中心・哪裡是你的穩定力量</h4>
+              <p className="mt-2 text-[14px] leading-relaxed text-[var(--text-muted)]">
+                青瓷填滿的是定義中心——你天生穩定、可以依靠的力量；空心的是開放中心——容易受環境影響，也是今年學習與放鬆的地方。
               </p>
-              <details className="mt-2">
-                <summary className="inline-flex min-h-[40px] cursor-pointer items-center text-[14px] font-medium text-[var(--accent-brand)]">
-                  術語與細節：行運閘門與通道
-                </summary>
-              <ul className="mt-2 space-y-0">
-                {result.hdTransitLines.map((line) => (
-                  <li key={line} className="border-t border-[var(--border-subtle)] py-3 text-[15px] leading-[1.85] text-[var(--text-secondary)]">
-                    {line}
+              <ul aria-label="人類圖九中心" className="mt-4 grid gap-2.5 sm:grid-cols-2">
+                {result.hdCenters.map((c) => (
+                  <li key={c.key} className="flex gap-3 border border-[var(--border-subtle)] px-3.5 py-3">
+                    <span
+                      aria-hidden="true"
+                      className="mt-1 h-4 w-4 shrink-0 rounded-[4px] border border-[var(--accent-brand)]"
+                      style={{ background: c.defined ? "var(--accent-brand)" : "transparent" }}
+                    />
+                    <span>
+                      <span className="font-serif-editorial text-[15px] font-medium">
+                        {c.name}
+                        <span className="ml-2 text-[12.5px] font-normal text-[var(--text-muted)]">{c.defined ? "定義・穩定力量" : "開放・學習處"}</span>
+                      </span>
+                      <span className="mt-1 block text-[14px] leading-[1.85] text-[var(--text-secondary)]">{c.plain}</span>
+                    </span>
                   </li>
                 ))}
               </ul>
+              <h4 className="font-serif-editorial mt-7 text-[18px] font-medium">你的通道・天賦怎麼運作</h4>
+              {result.hdChannels.length ? (
+                <ul aria-label="人類圖通道" className="mt-3 space-y-0">
+                  {result.hdChannels.map((c) => (
+                    <li key={c.id} className="flex gap-4 border-t border-[var(--border-subtle)] py-3.5">
+                      <span className="font-serif-editorial w-24 shrink-0 text-[15px] font-medium">{c.id}</span>
+                      <span className="text-[15px] leading-[1.85] text-[var(--text-secondary)]">
+                        <span className="font-medium text-[var(--text-main)]">{c.name}</span>——{c.theme}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="mt-3 text-[15px] leading-[1.9] text-[var(--text-secondary)]">你沒有固定通道，彈性就是你的天賦：在對的環境裡，你能映照出整個團隊的狀態。</p>
+              )}
+              <PlainBlock title="自我檢測・順流與逆流的感覺">
+                <p>順著自己節奏走的時候，你會感覺到「{result.hdSignature}」；硬撐逆著來的時候，會先冒出「{result.hdNotSelf}」。今年把這兩個感覺當儀表板：{result.hdNotSelf}連續出現一週，就回頭檢查是不是接了不適合自己的事。</p>
+              </PlainBlock>
+              <h4 className="font-serif-editorial mt-7 text-[18px] font-medium">2027 逐月行運・哪個月被接通</h4>
+              <p className="mt-2 text-[14px] leading-relaxed text-[var(--text-muted)]">每月月中取樣：行運暫時接通你的通道時，那個月做事比較順、靈感比較多；沒接通的月份，照自己的策略慢慢來。</p>
+              <ol aria-label="人類圖逐月行運" className="mt-3 grid grid-cols-3 gap-1.5 sm:grid-cols-4">
+                {result.hdMonthly.map((m) => (
+                  <li key={m.month} className={`border px-2.5 py-2.5 ${m.channels.length ? "border-[var(--accent-brand)]" : "border-[var(--border-subtle)]"}`}>
+                    <p className="font-serif-editorial text-[15px] font-medium">{m.month}</p>
+                    <p className="mt-1 text-[12.5px] leading-snug text-[var(--text-secondary)]">
+                      {m.channels.length ? m.channels.join("、") : "照策略慢行"}
+                    </p>
+                  </li>
+                ))}
+              </ol>
+              <PlainBlock title="生活情境">
+                <p>工作：{result.hdType === "投射者" ? "等被邀請或被看見再出手，報價與定位先講清楚。" : result.hdType === "顯示者" ? "自己開局前先知會關鍵夥伴，減少無謂阻力。" : result.hdType === "反映者" ? "重大決定等一個月亮週期，環境對了答案自然浮現。" : "身體有回應再投入，做喜歡的事續航力最強。"}關係：被看見與被邀請的品質，比數量重要。身體：{result.hdAuthority.includes("情緒") ? "情緒波平了再拍板，睡眠是你的決策工具。" : result.hdAuthority.includes("薦骨") ? "聽身體第一秒的嗯哼或抗拒，別用腦袋硬說服自己。" : "留白與休息不是偷懶，是你的校準方式。"}</p>
+              </PlainBlock>
+              {result.unknownTime ? (
+                <p className="mt-3 text-[13px] leading-relaxed text-[var(--text-muted)]">出生時間未填，類型與權威以正午估算、可能偏差；補上時間會更準。</p>
+              ) : null}
+              <details className="mt-2">
+                <summary className="inline-flex min-h-[40px] cursor-pointer items-center text-[14px] font-medium text-[var(--accent-brand)]">
+                  術語與細節：行運閘門
+                </summary>
+                <ul className="mt-2 space-y-0">
+                  {result.hdTransitLines.map((line) => (
+                    <li key={line} className="border-t border-[var(--border-subtle)] py-3 text-[15px] leading-[1.85] text-[var(--text-secondary)]">
+                      {line}
+                    </li>
+                  ))}
+                </ul>
               </details>
             </article>
 
             <article className="relative rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 shadow-[0_20px_50px_-28px_var(--accent-brand)] sm:p-7">
-              <ChapterHead mark="伍" eyebrow="姓名學・船名" title={`「${result.name}」刻在船頭`} />
+              <ChapterHead mark="伍" eyebrow="姓名學" title={`「${result.name}」寫在年曆封面`} />
               <p className="mt-4 text-[15px] leading-[1.95] text-[var(--text-secondary)]">
                 名字不是裝飾：康熙筆畫五格三才真算，人格{result.nameRenGe}、總格{result.nameZongGe}，三才{result.nameSanCai}。
               </p>
@@ -1389,22 +1551,22 @@ export function Year2027Tool() {
               </p>
               <p>
                 {cautionMonths.length
-                  ? `兩套都提醒慢行的月份是${cautionMonths.map((m) => m.solarApprox).join("、")}——這幾個月先靠港，簽約與大額支出多看一眼。`
+                  ? `兩套都提醒慢行的月份是${cautionMonths.map((m) => m.solarApprox).join("、")}——這幾個月先慢下來，簽約與大額支出多看一眼。`
                   : "沒有兩套系統同時警告的月份，日常留意即可，不用自己嚇自己。"}
               </p>
-              <p>紫微說今年的主題是「{mainPalace?.theme}」，八字說今年的風向是{result.baziFavorability || "中性"}，太歲只是其中一欄提醒。三套說法不同，是因為看的角度不同——就像天氣預報、潮汐表與航海圖，本來就該一起看。</p>
+              <p>紫微說今年的主題是「{mainPalace?.theme}」，八字說今年的氣場是{result.baziFavorability || "中性"}，太歲只是其中一欄提醒。三套說法不同，是因為看的角度不同——就像年曆、月曆與日記，本來就該一起看。</p>
             </div>
           </section>
 
-          {/* 十二月潮汐河 */}
+          {/* 逐月年曆頁 */}
           {result.months.length ? (
             <section ref={riverRef} aria-label="十二流月節奏">
-              <p className="text-[12px] font-medium tracking-[0.34em] text-[var(--accent-gold)]">潮汐河</p>
-              <h3 className="font-serif-editorial mt-2 text-[26px] font-medium leading-snug">十二個月，沿潮汐河走</h3>
+              <p className="text-[12px] font-medium tracking-[0.34em] text-[var(--accent-gold)]">逐月年曆</p>
+              <h3 className="font-serif-editorial mt-2 text-[26px] font-medium leading-snug">十二個月，一頁一頁翻</h3>
               <p className="mt-3 text-[14px] leading-relaxed text-[var(--text-muted)]">
-                沿河走一年：水寬隨水勢，大潮段水寬、緩潮段水窄。依節氣流月干支排列，立春換年；朱砂大潮、青瓷平潮、金緩潮，岸邊標紫微流月門與活盤漲緩。
+                一頁一月，依節氣流月干支排列，立春換年。朱砂推進月、青瓷日常月、金慢行月；每頁標紫微流月主題、活盤節奏與人類圖接通通道。
               </p>
-              <MonthRiver months={result.months} />
+              <MonthCalendar months={result.months} />
               <details className="mt-2">
                 <summary className="inline-flex min-h-[40px] cursor-pointer items-center text-[14px] font-medium text-[var(--accent-brand)]">
                   術語與細節：逐月引擎判讀原文
@@ -1423,6 +1585,13 @@ export function Year2027Tool() {
           ) : null}
 
           <section aria-label="分享與延伸" className="space-y-5">
+            <button
+              type="button"
+              onClick={downloadIcs}
+              className="min-h-[54px] w-full rounded-full bg-[var(--accent-brand)] text-[16px] font-medium tracking-[0.1em] text-[var(--bg-page)]"
+            >
+              把推進／慢行月寫進我的行事曆（ICS）
+            </button>
             <button
               type="button"
               onClick={downloadShareCard}

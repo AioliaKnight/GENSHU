@@ -6,7 +6,7 @@ import React from "react";
  * 2027 六件大事：戀愛／金錢／事業／健康／家庭人際／學習成長。
  * 結構借 GitHub 命理專案的證據流水線（本命底盤→流年觸發→月份窗口→一個行動），
  * 斷語全為 GENSHU 自寫模板；三系統並列標來源，不合成假分數。
- * 月份窗口取八字流月 domainScores 排序的定性結果（大潮／緩潮），不上畫面分數。
+ * 月份窗口取八字流月 domainScores 排序的定性結果（推進／慢行），不上畫面分數。
  */
 
 export interface TopicMonth {
@@ -162,7 +162,7 @@ export function buildTopics(input: TopicInput): TopicCard[] {
         ? "今年感情不是背景音樂，是主線之一：單身者容易遇到認真的人，有伴者適合談定下來的大事。"
         : "今年感情偏細水長流：把日子過好、把話說清楚，關係自然往前，不用急著證明什麼。",
       strength: strengthOf(ev), pushMonths: dm.push, slowMonths: dm.slow,
-      action: "大潮月把一句真心話說出口；緩潮月先傾聽，不在情緒高點逼答案。",
+      action: "推進月把一句真心話說出口；慢行月先傾聽，不在情緒高點逼答案。",
       evidence: ev,
     });
   }
@@ -184,7 +184,7 @@ export function buildTopics(input: TopicInput): TopicCard[] {
         ? "今年財星被點亮，收入機會比平常多；同時支出也會跟著放大，先定儲蓄規則再花。"
         : "今年不是暴富年，是把錢管好的年：收入來源排整齊、預算留緩衝，帳目清楚心就安。",
       strength: strengthOf(ev), pushMonths: dm.push, slowMonths: dm.slow,
-      action: "大潮月談加薪、接案、定價；緩潮月只對帳與還款，不做大額決定。以上是節奏參考，不構成投資建議。",
+      action: "推進月談加薪、接案、定價；慢行月只對帳與還款，不做大額決定。以上是節奏參考，不構成投資建議。",
       evidence: ev,
     });
   }
@@ -206,7 +206,7 @@ export function buildTopics(input: TopicInput): TopicCard[] {
         ? "今年是扛責上位年：責任變重是訊號，不是懲罰；把代表作做出來，位置自己會來。"
         : "今年事業靠輸出與口碑：少一點內耗，多交一件拿得出手的作品。",
       strength: strengthOf(ev), pushMonths: dm.push, slowMonths: dm.slow,
-      action: "大潮月投履歷、談條件、上線新專案；緩潮月補技能與人脈，不裸辭。",
+      action: "推進月投履歷、談條件、上線新專案；慢行月補技能與人脈，不裸辭。",
       evidence: ev,
     });
   }
@@ -223,7 +223,7 @@ export function buildTopics(input: TopicInput): TopicCard[] {
       key: "health", title: "健康作息", question: "今年，身體要你注意什麼？",
       conclusion: "今年健康的主題是節奏：睡飽、動起來、把健康檢查排進日曆，比任何補品都有效。",
       strength: strengthOf(ev), pushMonths: dm.push, slowMonths: dm.slow,
-      action: "緩潮月排健康檢查與固定睡眠時間；身體不舒服就就醫，命盤不取代醫療。",
+      action: "慢行月排健康檢查與固定睡眠時間；身體不舒服就就醫，命盤不取代醫療。",
       evidence: ev,
     });
   }
@@ -242,7 +242,7 @@ export function buildTopics(input: TopicInput): TopicCard[] {
       key: "family", title: "家庭人際", question: "今年，和家人朋友怎麼相處？",
       conclusion: "今年適合把關係排順序：家人多陪、朋友講清界線、舊人情慢慢還，日子會輕很多。",
       strength: strengthOf(ev), pushMonths: tm.push, slowMonths: tm.slow,
-      action: "大潮月安排家庭聚會與重要拜訪；緩潮月少捲入是非，訊息留文字紀錄。",
+      action: "推進月安排家庭聚會與重要拜訪；慢行月少捲入是非，訊息留文字紀錄。",
       evidence: ev,
     });
   }
@@ -261,7 +261,7 @@ export function buildTopics(input: TopicInput): TopicCard[] {
       key: "study", title: "學習成長", question: "今年，學什麼最划算？",
       conclusion: "今年適合學一件能長期複利的事：語言、專業證照或一門手藝，學完要輸出，不要只收藏課程。",
       strength: strengthOf(ev), pushMonths: tm.push, slowMonths: tm.slow,
-      action: "大潮月報名、考試、發表作品；緩潮月複習整理，把筆記變成自己的話。",
+      action: "推進月報名、考試、發表作品；慢行月複習整理，把筆記變成自己的話。",
       evidence: ev,
     });
   }
@@ -279,7 +279,7 @@ export function Year2027Topics({ topics }: { topics: TopicCard[] }) {
         </h3>
         <p className="mx-auto mt-3 max-w-xl text-left text-[14px] leading-[1.9] text-[var(--text-secondary)]">
           每張卡三套系統並列標來源，不合成一個分數；強度標籤依證據同向程度計算，點開依據看得到為什麼。
-          月份是大潮與緩潮的節奏參考，不保證結果。
+          月份是推進與慢行的節奏參考，不保證結果。
         </p>
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
@@ -292,8 +292,8 @@ export function Year2027Topics({ topics }: { topics: TopicCard[] }) {
             <p className="mt-1 text-[13px] text-[var(--text-muted)]">{t.question}</p>
             <p className="mt-3 text-[15px] leading-[1.95] text-[var(--text-secondary)]">{t.conclusion}</p>
             <p className="mt-3 text-[14px] leading-[1.9] text-[var(--text-secondary)]">
-              {t.pushMonths ? <>順水月份：<span className="font-medium text-[var(--accent-cinnabar)]">{t.pushMonths}</span>。</> : null}
-              {t.slowMonths ? <>緩潮月份：<span className="font-medium text-[var(--accent-gold)]">{t.slowMonths}</span>。</> : null}
+              {t.pushMonths ? <>順勢月份：<span className="font-medium text-[var(--accent-cinnabar)]">{t.pushMonths}</span>。</> : null}
+              {t.slowMonths ? <>慢行月份：<span className="font-medium text-[var(--accent-gold)]">{t.slowMonths}</span>。</> : null}
             </p>
             <p className="mt-2 border-l-2 border-[var(--accent-brand)] pl-3 text-[14px] leading-[1.9] text-[var(--text-secondary)]">
               {t.action}
