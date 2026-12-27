@@ -585,6 +585,42 @@ export interface CompatibilityResult {
     score: number;
     summary: string;
   };
+  timePrecision?: {
+    aUnknownTime: boolean;
+    bUnknownTime: boolean;
+    note?: string;
+  };
+  sharedAnnualForecast?: {
+    baseYear: number;
+    years: {
+      year: number;
+      ganZhi: string;
+      yearElement: ElementName;
+      aScore: number;
+      bScore: number;
+      synchronyScore: number;
+      phase: "雙雙順風期" | "一攻一守互補期" | "共同承壓磨合期" | "平穩深耕期";
+      aTag: string;
+      bTag: string;
+      milestoneGuidance: string;
+    }[];
+    bestWindowYear: number;
+    summary: string;
+  };
+  compositeProfile?: {
+    compositeSunSign: string;
+    compositeMoonSign: string;
+    compositeVenusSign: string;
+    compositeSunTheme: string;
+    compositeMoonTheme: string;
+    compositeVenusTheme: string;
+    jointElements: Record<ElementName, number>;
+    sharedLuckyElement: ElementName;
+    sharedLuckyReason: string;
+    sharedLuckyPalette: string;
+    sharedLuckyDirection: string;
+    sharedLuckyActivity: string;
+  };
   overallAdvice?: string;
 }
 

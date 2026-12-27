@@ -2,7 +2,12 @@
 
 import React, { useMemo, useState } from "react";
 import { VedicAndHdCompatSection } from "@/components/panels/compat/VedicAndHdCompatSection";
+import { SharedForecastAndCompositeSection } from "@/components/panels/compat/SharedForecastAndCompositeSection";
 import { ClassicalProseBlock } from "@/components/common/ClassicalProseBlock";
+import type {
+  CompatPartnerDraft,
+  ComputedCompatSnapshot,
+} from "@/components/panels/CompatTimingPage";
 import type {
   BirthInput,
   CompatibilityLensId,
@@ -12,7 +17,10 @@ import type {
   ZiWeiFlyingSiHuaEntry,
 } from "@/lib/types";
 import {
+  AlertCircle,
+  ArrowLeftRight,
   Briefcase,
+  CalendarRange,
   CheckCircle2,
   Compass,
   Flame,
@@ -26,7 +34,7 @@ import {
   Users,
 } from "lucide-react";
 
-type DeskTab = "playbook" | "east" | "west" | "vedic_hd";
+type DeskTab = "playbook" | "forecast_composite" | "east" | "west" | "vedic_hd";
 
 interface SavedProfileLite {
   id: string;
@@ -40,13 +48,19 @@ interface CompatibilityStudioPanelProps {
   primaryInput: BirthInput;
   data: UnifiedAnalysisResponse;
   savedProfiles: SavedProfileLite[];
+  partnerName: string;
   partnerDate: string;
   partnerTime: string;
   partnerGender: "male" | "female";
-  onUpdatePartner: (next: { date?: string; time?: string; gender?: "male" | "female" }) => void;
+  partnerUnknownTime: boolean;
+  swapped: boolean;
+  computedSnapshot: ComputedCompatSnapshot | null;
+  compatError: string | null;
+  onUpdatePartner: (next: Partial<CompatPartnerDraft>) => void;
+  onToggleSwap: () => void;
   compat: CompatibilityResult | null;
   loadingCompat: boolean;
-  onRunCompat: () => void;
+  onRunCompat: (override?: Partial<CompatPartnerDraft> & { swapped?: boolean }) => void;
 }
 
 const SIHUA_BADGE_STYLES: Record<
@@ -168,19 +182,45 @@ export function CompatibilityStudioPanel({
   primaryInput,
   data,
   savedProfiles,
+  partnerName,
   partnerDate,
   partnerTime,
   partnerGender,
+  partnerUnknownTime,
+  swapped,
+  computedSnapshot,
+  compatError,
   onUpdatePartner,
+  onToggleSwap,
   compat,
   loadingCompat,
   onRunCompat,
 }: CompatibilityStudioPanelProps) {
   const [lens, setLens] = useState<CompatibilityLensId>("all");
   const [deskTab, setDeskTab] = useState<DeskTab>("playbook");
-  const [selectedPartnerName, setSelectedPartnerName] = useState<string>("合盤對象");
 
-  const primaryLabel = primaryInput.name?.trim() || "甲方（本人）";
+  const primaryLabel = primaryInput.name?.trim() || "本人";
+  const activeSnapshot = computedSnapshot;
+  const activeSwapped = activeSnapshot?.swapped ?? swapped;
+  const activePartnerLabel = activeSnapshot?.name || partnerName || "合盤對象";
+  const displayLabelA = activeSwapped ? activePartnerLabel : primaryLabel;
+  const displayLabelB = activeSwapped ? primaryLabel : activePartnerLabel;
+
+  const isStale = Boolean(
+    compat &&
+      computedSnapshot &&
+      (computedSnapshot.date !== partnerDate ||
+        computedSnapshot.gender !== partnerGender ||
+        computedSnapshot.unknownTime !== partnerUnknownTime ||
+        (!partnerUnknownTime && computedSnapshot.time !== partnerTime) ||
+        computedSnapshot.swapped !== swapped)
+  );
+
+  const isSameBirth =
+    primaryInput.date === partnerDate &&
+    (partnerUnknownTime
+      ? Boolean(primaryInput.unknownTime)
+      : (primaryInput.time || "12:00") === (partnerTime || "12:00"));
 
   const activeLens = useMemo<CompatibilityLensProfile | null>(() => {
     if (!compat) return null;
@@ -349,36 +389,54 @@ export function CompatibilityStudioPanel({
             <span className="px-2 py-0.5 rounded-md bg-[var(--accent-gold-bg)] tone-gold font-bold">
               甲方
             </span>
-            <span className="font-semibold text-[var(--text-main)]">{primaryLabel}</span>
+            <span className="font-semibold text-[var(--text-main)]">
+              {swapped ? `${partnerName}（互換視角）` : primaryLabel}
+            </span>
             <span className="text-[var(--text-muted)]">
-              日主 {data.bazi.dayMaster.gan}
-              {data.bazi.dayMaster.element}・喜用 {data.bazi.dayMaster.xiYong.join("、")}
+              {swapped
+                ? `乙方為 ${primaryLabel}（日主 ${data.bazi.dayMaster.gan}${data.bazi.dayMaster.element}）`
+                : `日主 ${data.bazi.dayMaster.gan}${data.bazi.dayMaster.element}・喜用 ${data.bazi.dayMaster.xiYong.join("、")}`}
             </span>
           </div>
-          <span className="text-[11.5px] text-[var(--text-muted)]">
-            配對對象：{selectedPartnerName}（{partnerDate}）
-          </span>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-[11.5px] text-[var(--text-muted)]">
+              對象：{partnerName}（{partnerDate}
+              {partnerUnknownTime ? "・時辰未知" : ` ${partnerTime}`}）
+            </span>
+            <button
+              type="button"
+              onClick={onToggleSwap}
+              className="min-h-[40px] px-2.5 py-1 rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-xs font-medium inline-flex items-center gap-1 cursor-pointer"
+              title="互換甲乙視角，檢視對方眼中的你與反向四化飛宮"
+            >
+              <ArrowLeftRight className="w-3.5 h-3.5 tone-gold" />
+              <span>{swapped ? "恢復我為甲方" : "互換甲乙視角"}</span>
+            </button>
+          </div>
         </div>
 
         {savedProfiles.length > 0 && (
           <div className="flex flex-wrap items-center gap-1.5 text-[11.5px]">
             <span className="text-[var(--text-muted)] font-semibold flex items-center gap-1">
               <Users className="w-3.5 h-3.5" />
-              快速帶入本機命造：
+              一鍵帶入並推演本機命造：
             </span>
             {savedProfiles.slice(0, 6).map((p) => (
               <button
                 key={p.id}
                 type="button"
                 onClick={() => {
-                  setSelectedPartnerName(p.name);
-                  onUpdatePartner({
+                  const nextDraft: Partial<CompatPartnerDraft> = {
+                    name: p.name,
                     date: p.date,
                     time: p.time || "12:00",
                     gender: p.gender,
-                  });
+                    unknownTime: !p.time,
+                  };
+                  onUpdatePartner(nextDraft);
+                  onRunCompat(nextDraft);
                 }}
-                className="px-2.5 py-1 rounded-lg bg-[var(--bg-card)] hover:border-[var(--border-strong)] border border-[var(--border-subtle)] font-semibold cursor-pointer active:scale-95"
+                className="min-h-[40px] px-2.5 py-1 rounded-lg bg-[var(--bg-card)] hover:border-[var(--border-strong)] border border-[var(--border-subtle)] font-semibold cursor-pointer active:scale-95"
               >
                 {p.name}（{p.date}）
               </button>
@@ -388,28 +446,39 @@ export function CompatibilityStudioPanel({
 
         <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 items-end">
           <div className="space-y-1">
-            <label className="text-xs text-[var(--text-muted)]">乙方出生日期（陽曆）</label>
+            <label className="text-xs text-[var(--text-muted)]">對象出生日期（陽曆）</label>
             <input
               type="date"
               value={partnerDate}
               onChange={(e) => {
-                setSelectedPartnerName("自訂對象");
-                onUpdatePartner({ date: e.target.value });
+                onUpdatePartner({ name: "自訂對象", date: e.target.value });
               }}
               className="w-full rounded-xl px-3 py-2 text-sm mingli-field"
             />
           </div>
           <div className="space-y-1">
-            <label className="text-xs text-[var(--text-muted)]">乙方出生時間</label>
+            <div className="flex items-center justify-between gap-2">
+              <label className="text-xs text-[var(--text-muted)]">對象出生時間</label>
+              <label className="inline-flex items-center gap-1 text-xs text-[var(--text-secondary)] cursor-pointer select-none">
+                <input
+                  type="checkbox"
+                  checked={partnerUnknownTime}
+                  onChange={(e) => onUpdatePartner({ unknownTime: e.target.checked })}
+                  className="accent-[var(--accent-gold)]"
+                />
+                <span>時辰未知</span>
+              </label>
+            </div>
             <input
               type="time"
               value={partnerTime}
+              disabled={partnerUnknownTime}
               onChange={(e) => onUpdatePartner({ time: e.target.value })}
-              className="w-full rounded-xl px-3 py-2 text-sm mingli-field"
+              className="w-full rounded-xl px-3 py-2 text-sm mingli-field disabled:opacity-50"
             />
           </div>
           <div className="space-y-1">
-            <label className="text-xs text-[var(--text-muted)]">乙方性別</label>
+            <label className="text-xs text-[var(--text-muted)]">對象性別</label>
             <select
               value={partnerGender}
               onChange={(e) => onUpdatePartner({ gender: e.target.value as "male" | "female" })}
@@ -421,18 +490,65 @@ export function CompatibilityStudioPanel({
           </div>
           <button
             type="button"
-            onClick={onRunCompat}
+            onClick={() => onRunCompat()}
             disabled={loadingCompat}
-            className="py-2.5 px-4 rounded-xl btn-imperial font-bold text-sm cursor-pointer disabled:opacity-50"
+            className="min-h-[42px] py-2.5 px-4 rounded-xl btn-imperial font-bold text-sm cursor-pointer disabled:opacity-50"
           >
-            {loadingCompat ? "三脈合盤推演中..." : "開始三脈深度合盤"}
+            {loadingCompat ? "三脈合盤推演中..." : isStale ? "重新推演最新對象" : "開始三脈深度合盤"}
           </button>
         </div>
+
+        {/* Validation Error / Stale Snapshot / Same Birth Notices */}
+        {compatError && (
+          <div
+            role="alert"
+            className="rounded-lg px-3 py-2.5 pill-cinnabar text-xs flex items-center justify-between gap-2 flex-wrap"
+          >
+            <span className="inline-flex items-center gap-1.5">
+              <AlertCircle className="w-4 h-4 shrink-0" />
+              <span>{compatError}</span>
+            </span>
+            <button
+              type="button"
+              onClick={() => onRunCompat()}
+              className="min-h-[40px] px-2.5 py-1 rounded-lg bg-[var(--bg-card)] text-[var(--text-main)] border border-[var(--border-subtle)] text-xs font-medium cursor-pointer"
+            >
+              重試推演
+            </button>
+          </div>
+        )}
+
+        {isStale && !compatError && (
+          <div className="rounded-lg px-3 py-2 pill-gold text-xs flex items-center justify-between gap-2 flex-wrap">
+            <span>
+              上方對象資料已變更，下方目前顯示的仍是「{activePartnerLabel}（{computedSnapshot?.date}）」的合盤報告。
+            </span>
+            <button
+              type="button"
+              onClick={() => onRunCompat()}
+              className="min-h-[40px] px-2.5 py-1 rounded-lg bg-[var(--bg-card)] text-[var(--text-main)] border border-[var(--border-strong)] text-xs font-medium cursor-pointer"
+            >
+              立即更新報告
+            </button>
+          </div>
+        )}
+
+        {isSameBirth && !compatError && (
+          <div className="rounded-lg px-3 py-2 surface-card border border-[var(--border-subtle)] text-xs text-[var(--text-secondary)]">
+            提醒：目前雙方出生日期與時間相同，結果呈現為「同盤鏡像對照」，可更改上方對象生辰查看真實雙人互動。
+          </div>
+        )}
       </div>
 
       {/* Results Area */}
       {compat && activeLens && (
         <div className="space-y-5">
+          {compat.timePrecision?.note && (
+            <div className="rounded-lg px-3.5 py-2.5 surface-elevated border border-[var(--border-strong)] text-xs text-[var(--text-secondary)] leading-relaxed">
+              <span className="font-medium tone-gold">時辰精度說明：</span>
+              {compat.timePrecision.note}
+            </div>
+          )}
           {/* Lens-Driven Hero Banner */}
           <div className="rounded-xl surface-elevated p-4 sm:p-5 border border-[var(--border-subtle)] space-y-4">
             <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
@@ -523,11 +639,11 @@ export function CompatibilityStudioPanel({
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
                 <div className="rounded-lg surface-elevated px-3 py-2 border border-[var(--border-subtle)]">
-                  <span className="font-bold text-[var(--text-main)]">甲方（{primaryLabel}）：</span>
+                  <span className="font-bold text-[var(--text-main)]">甲方（{displayLabelA}）：</span>
                   <span className="text-[var(--text-secondary)]">{activeLens.roleSplit.aRole}</span>
                 </div>
                 <div className="rounded-lg surface-elevated px-3 py-2 border border-[var(--border-subtle)]">
-                  <span className="font-bold text-[var(--text-main)]">乙方（{selectedPartnerName}）：</span>
+                  <span className="font-bold text-[var(--text-main)]">乙方（{displayLabelB}）：</span>
                   <span className="text-[var(--text-secondary)]">{activeLens.roleSplit.bRole}</span>
                 </div>
               </div>
@@ -606,6 +722,7 @@ export function CompatibilityStudioPanel({
                         : "全維度相處劇本與鐵律",
                     icon: lens === "business" ? Briefcase : Heart,
                   },
+                  { id: "forecast_composite", label: "三年共運 × 組合中點盤", icon: CalendarRange },
                   { id: "east", label: "八字五行 × 紫微四化互飛", icon: Compass },
                   { id: "west", label: "西洋七星比較盤 Synastry", icon: Stars },
                   ...(data.humanDesign ? [{ id: "vedic_hd" as const, label: "吠陀 36 分 × 人類圖合圖", icon: Sparkles }] : []),
@@ -742,6 +859,15 @@ export function CompatibilityStudioPanel({
                   </div>
                 )}
               </div>
+            )}
+
+            {/* TAB 1.5: 3-Year Shared Annual Forecast & Composite Midpoint Archetype */}
+            {deskTab === "forecast_composite" && (
+              <SharedForecastAndCompositeSection
+                compat={compat}
+                labelA={displayLabelA}
+                labelB={displayLabelB}
+              />
             )}
 
             {/* TAB 2: BaZi Element Flow & ZiWei Mutual SiHua */}
@@ -945,14 +1071,16 @@ export function CompatibilityStudioPanel({
             )}
           </div>
 
-          {/* TAB 4: Vedic 36-Point Ashtakoota Guna Milan & Human Design Connection Chart */}
+          {/* TAB 4: Vedic 36-Point Ashtakoota Guna Milan & Human Design Connection Chart (synced to computedSnapshot!) */}
           {deskTab === "vedic_hd" && data.humanDesign && (
             <VedicAndHdCompatSection
               primaryInput={primaryInput}
               primaryHd={data.humanDesign}
-              partnerDate={partnerDate}
-              partnerTime={partnerTime}
-              partnerGender={partnerGender}
+              partnerDate={computedSnapshot?.date ?? partnerDate}
+              partnerTime={computedSnapshot?.time ?? partnerTime}
+              partnerGender={computedSnapshot?.gender ?? partnerGender}
+              partnerUnknownTime={computedSnapshot?.unknownTime ?? partnerUnknownTime}
+              swapped={computedSnapshot?.swapped ?? swapped}
             />
           )}
         </div>

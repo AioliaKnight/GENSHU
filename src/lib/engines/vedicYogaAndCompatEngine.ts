@@ -565,9 +565,13 @@ export function detectVedicYogas(
 }
 
 /**
- * Computes Lahiri Sidereal Moon ecliptic longitude (0..360) for a given YYYY-MM-DD and HH:MM (UTC+8 default).
+ * Computes Lahiri Sidereal Moon ecliptic longitude (0..360) for a given YYYY-MM-DD, HH:MM and timezoneOffset (UTC+8 default).
  */
-export function computeSiderealMoonLongitude(dateStr: string, timeStr = "12:00"): number {
+export function computeSiderealMoonLongitude(
+  dateStr: string,
+  timeStr = "12:00",
+  timezoneOffset = 8
+): number {
   const [y, m, d] = dateStr.split("-").map(Number);
   const [hh, mm] = (timeStr || "12:00").split(":").map(Number);
   const year = Number.isFinite(y) && y > 0 ? y : 1995;
@@ -575,9 +579,10 @@ export function computeSiderealMoonLongitude(dateStr: string, timeStr = "12:00")
   const day = Number.isFinite(d) && d >= 1 && d <= 31 ? d : 15;
   const hour = Number.isFinite(hh) && hh >= 0 && hh <= 23 ? hh : 12;
   const minute = Number.isFinite(mm) && mm >= 0 && mm <= 59 ? mm : 0;
+  const tzOffset = Number.isFinite(timezoneOffset) ? Math.max(-12, Math.min(14, timezoneOffset)) : 8;
 
-  // Convert local UTC+8 to UTC
-  const utcMs = Date.UTC(year, month - 1, day, hour - 8, minute, 0);
+  // Convert local civil time to UTC using caller's timezoneOffset (fractional offsets supported)
+  const utcMs = Date.UTC(year, month - 1, day, hour, minute, 0) - Math.round(tzOffset * 3_600_000);
   const astroTime = Astronomy.MakeTime(new Date(utcMs));
   const moonVec = Astronomy.GeoMoon(astroTime);
   const ecl = Astronomy.Ecliptic(moonVec);

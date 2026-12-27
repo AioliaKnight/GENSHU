@@ -11,6 +11,7 @@ import {
   calculateHumanDesign,
   calculateHumanDesignConnection,
 } from "@/lib/engines/humanDesignEngine";
+import { resolveSolarBirthInput } from "@/lib/engines/birthInputResolver";
 
 export function VedicAndHdCompatSection({
   primaryInput,
@@ -18,29 +19,60 @@ export function VedicAndHdCompatSection({
   partnerDate,
   partnerTime,
   partnerGender,
+  partnerUnknownTime = false,
+  swapped = false,
 }: {
   primaryInput: BirthInput;
   primaryHd: HumanDesignResult;
   partnerDate: string;
   partnerTime: string;
   partnerGender: "male" | "female";
+  partnerUnknownTime?: boolean;
+  swapped?: boolean;
 }) {
+  const resolvedPrimary = useMemo(
+    () => resolveSolarBirthInput(primaryInput).resolved,
+    [primaryInput]
+  );
+
+  const partnerInput = useMemo<BirthInput>(
+    () => ({
+      ...resolvedPrimary,
+      calendarType: "solar",
+      isLeapMonth: false,
+      date: partnerDate,
+      time: partnerUnknownTime ? "12:00" : partnerTime || "12:00",
+      unknownTime: partnerUnknownTime,
+      gender: partnerGender,
+    }),
+    [resolvedPrimary, partnerDate, partnerTime, partnerGender, partnerUnknownTime]
+  );
+
+  const inputA = swapped ? partnerInput : resolvedPrimary;
+  const inputB = swapped ? resolvedPrimary : partnerInput;
+
   const ashtakoota = useMemo(() => {
-    const lonA = computeSiderealMoonLongitude(primaryInput.date, primaryInput.time || "12:00");
-    const lonB = computeSiderealMoonLongitude(partnerDate, partnerTime || "12:00");
+    const tzA = inputA.timezoneOffset ?? 8;
+    const tzB = inputB.timezoneOffset ?? 8;
+    const lonA = computeSiderealMoonLongitude(
+      inputA.date,
+      inputA.unknownTime ? "12:00" : inputA.time || "12:00",
+      tzA
+    );
+    const lonB = computeSiderealMoonLongitude(
+      inputB.date,
+      inputB.unknownTime ? "12:00" : inputB.time || "12:00",
+      tzB
+    );
     return calculateAshtakootaGunaMilan(lonA, lonB);
-  }, [primaryInput.date, primaryInput.time, partnerDate, partnerTime]);
+  }, [inputA, inputB]);
 
   const hdConnection = useMemo(() => {
-    const partnerInput: BirthInput = {
-      ...primaryInput,
-      date: partnerDate,
-      time: partnerTime || "12:00",
-      gender: partnerGender,
-    };
     const partnerHd = calculateHumanDesign(partnerInput);
-    return calculateHumanDesignConnection(primaryHd, partnerHd);
-  }, [primaryInput, primaryHd, partnerDate, partnerTime, partnerGender]);
+    return swapped
+      ? calculateHumanDesignConnection(partnerHd, primaryHd)
+      : calculateHumanDesignConnection(primaryHd, partnerHd);
+  }, [partnerInput, primaryHd, swapped]);
 
   const tierPill =
     ashtakoota.tier === "天作之合"

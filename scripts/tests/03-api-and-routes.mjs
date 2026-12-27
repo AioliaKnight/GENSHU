@@ -269,9 +269,48 @@ export async function run(ctx) {
       const tarotPanelSrc = fs.readFileSync(path.join(process.cwd(), "src/components/panels/TarotPanel.tsx"), "utf8");
       assert.equal(tarotPanelSrc.includes("fetch("), false, "TarotPanel.tsx runs 100% locally and must not invoke fetch()");
 
-      // 5) Compat & Timing LRU caches MISS -> HIT determinism
+      // 5) Compat & Timing LRU caches MISS -> HIT determinism + Symmetry + Timezone + New Forecast/Composite
       sharedCompatCache.clear();
       sharedTimingCache.clear();
+      const compatSymA = { name: "甲", date: "1996-07-04", time: "14:00", gender: "female", longitude: 121.56, timezoneOffset: 8, targetYear: 2026 };
+      const compatSymB = { name: "乙", date: "1985-12-01", time: "03:20", gender: "male", longitude: 121.56, timezoneOffset: 8, targetYear: 2026 };
+      const symAB = calculateCompatibility(compatSymA, compatSymB);
+      const symBA = calculateCompatibility(compatSymB, compatSymA);
+      assert.equal(symAB.score, symBA.score, "calculateCompatibility overall score must be symmetric under A<->B swap");
+      assert.equal(
+        symAB.fiveDimensions?.find((d) => d.id === "career")?.score,
+        symBA.fiveDimensions?.find((d) => d.id === "career")?.score,
+        "calculateCompatibility career 5D score must be symmetric under A<->B swap"
+      );
+      assert.equal(
+        symAB.lensProfiles?.business.score,
+        symBA.lensProfiles?.business.score,
+        "calculateCompatibility business lens score must be symmetric under A<->B swap"
+      );
+      assert.equal(symAB.sharedAnnualForecast?.years.length, 3, "sharedAnnualForecast must emit 3 annual forecast windows");
+      assert.equal(
+        symAB.sharedAnnualForecast?.bestWindowYear,
+        symBA.sharedAnnualForecast?.bestWindowYear,
+        "sharedAnnualForecast bestWindowYear must be symmetric"
+      );
+      assert.equal(
+        symAB.compositeProfile?.compositeSunSign,
+        symBA.compositeProfile?.compositeSunSign,
+        "compositeProfile Sun midpoint sign must be symmetric"
+      );
+      assert.equal(
+        symAB.compositeProfile?.compositeVenusSign,
+        symBA.compositeProfile?.compositeVenusSign,
+        "compositeProfile Venus midpoint sign must be symmetric"
+      );
+      const symUnk = calculateCompatibility(compatSymA, { ...compatSymB, unknownTime: true, time: "12:00" });
+      assert.equal(symUnk.timePrecision?.bUnknownTime, true, "unknownTime must be surfaced in timePrecision");
+      assert.ok(Boolean(symUnk.timePrecision?.note), "unknownTime must include transparent precision advisory note");
+
+      const { computeSiderealMoonLongitude } = await import("../../src/lib/engines/vedicYogaAndCompatEngine.ts");
+      const moonUtc8 = computeSiderealMoonLongitude("1994-05-18", "10:30", 8);
+      const moonUtcMinus5 = computeSiderealMoonLongitude("1994-05-18", "10:30", -5);
+      assert.ok(Math.abs(moonUtc8 - moonUtcMinus5) > 5, "computeSiderealMoonLongitude must respect timezoneOffset");
       const a = { name: "甲", date: "1990-05-15", time: "10:30", gender: "male", longitude: 121.56, latitude: 25.03, timezoneOffset: 8 };
       const b = { name: "乙", date: "1992-08-22", time: "14:15", gender: "female", longitude: 121.56, latitude: 25.03, timezoneOffset: 8 };
       const ck = buildCompatCacheKey(a, b);

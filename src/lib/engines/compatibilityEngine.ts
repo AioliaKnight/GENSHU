@@ -17,9 +17,16 @@ import type {
   CompatibilityLensId,
   CompatibilityLensProfile,
   CompatibilityResult,
+  ElementName,
   ZiWeiFlyingSiHuaEntry,
 } from "../types";
-import { calculateBazi, ELEMENT_CONTROLS, ELEMENT_PRODUCES } from "./baziEngine";
+import {
+  calculateBazi,
+  ELEMENT_CONTROLS,
+  ELEMENT_PRODUCES,
+  GAN_ELEMENT,
+  ZHI_ELEMENT,
+} from "./baziEngine";
 import { resolveSolarBirthInput } from "./birthInputResolver";
 import { calculateNatalChart } from "./natalChartEngine";
 import { calculateZiWei } from "./ziweiEngine";
@@ -27,10 +34,162 @@ import { calculateHumanDesign } from "./humanDesignEngine";
 import { analyzeHumanDesignComposite } from "../data/humanDesignCompositeDB";
 import { composeCompatLensNarrative } from "./classicalProseComposer";
 
-// Compatibility Synastry (Three-System Deep Engine: BaZi + ZiWei 48-Palace Flying SiHua + Western 7-Planet 28-Pair Synastry + 3 Distinct Lenses)
+const COMPAT_STEMS = ["甲", "乙", "丙", "丁", "戊", "己", "庚", "辛", "壬", "癸"] as const;
+const COMPAT_BRANCHES = ["子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"] as const;
+const COMPAT_ZODIAC_SIGNS = [
+  "牡羊座", "金牛座", "雙子座", "巨蟹座", "獅子座", "處女座",
+  "天秤座", "天蠍座", "射手座", "摩羯座", "水瓶座", "雙魚座",
+] as const;
+
+const COMPOSITE_SUN_SIGN_THEMES: Record<string, string> = {
+  牡羊座: "關係充滿開創感與直接行動力，適合一起挑戰新專案或說走就走的旅行。",
+  金牛座: "外顯形象穩重踏實，擅長共同累積生活質感、房產或長期資產。",
+  雙子座: "對外默契來自高頻交流與靈感碰撞，兩人像最佳談話與資訊拍檔。",
+  巨蟹座: "自帶家的溫度與守護感，重視歸屬、飲食日常與彼此情緒後盾。",
+  獅子座: "關係有舞台感與彼此欣賞的驕傲，互相捧場會讓雙方狀態同步發光。",
+  處女座: "注重細節、分工與實務改善，在日常互相把關中建立深厚信任。",
+  天秤座: "講求公平、美感與體面協商，外人眼中特別登對且善於社交協調。",
+  天蠍座: "連結深沉專一、不愛敷衍，共同度過考驗後忠誠度極高。",
+  射手座: "把關係活成成長與遠行，彼此保留視野空間反而越走越近。",
+  摩羯座: "目標導向、重視承諾與社會實績，是標準能一起成事的長跑戰友。",
+  水瓶座: "關係保有獨立靈魂與創新觀點，像知己夥伴般互相尊重界線。",
+  雙魚座: "帶有溫柔共情與浪漫想像，在藝術、心靈與療癒日常裡特別同頻。",
+};
+
+const COMPOSITE_MOON_SIGN_THEMES: Record<string, string> = {
+  牡羊座: "情緒來得快去得也快，有話直說、不隔夜冷戰最能維持安全感。",
+  金牛座: "需要穩定的日常作息、美食與可靠承諾，規律生活就是最好的安撫。",
+  雙子座: "靠聊天紓壓、靠交換觀點確認彼此還在同一個頻道上。",
+  巨蟹座: "關起門來極重溫柔呵護與記憶儀式，彼此成為最安全的避風港。",
+  獅子座: "需要被真誠肯定與用心對待，適時表達感謝與愛意能瞬間回暖。",
+  處女座: "透過幫對方解決小事表達關心，記得多誇獎少挑剔細節。",
+  天秤座: "重視和諧氣氛與雙向體貼，避免積壓委屈、定期和平對齊需求。",
+  天蠍座: "情緒深度高且敏感，完全坦誠與守住邊界是信任的唯一基石。",
+  射手座: "壓抑久了容易悶，一起換個環境散步或運動就能快速重啟好心情。",
+  摩羯座: "內斂務實，不常把脆弱掛嘴邊，用穩定行動兌現承諾最令人安心。",
+  水瓶座: "需要一點呼吸與獨處空間，各自回血後再相聚反而更親密。",
+  雙魚座: "直覺敏銳、容易互相感染情緒，睡前留段安靜放鬆時光特別加分。",
+};
+
+const COMPOSITE_VENUS_SIGN_THEMES: Record<string, string> = {
+  牡羊座: "愛之語言偏向主動出擊與新鮮體驗，偶爾製造小驚喜最加分。",
+  金牛座: "偏好觸覺陪伴、高質感餐桌與實實在在的禮物與時間投入。",
+  雙子座: "喜歡幽默對話、一起看展聽講座，精神互動是最持久的保鮮劑。",
+  巨蟹座: "喜歡一起做飯、佈置居家與照顧彼此起居，越日常越甜蜜。",
+  獅子座: "喜歡儀式感、大方讚美與共享高光時刻，別吝嗇展現偏愛。",
+  處女座: "體貼藏在行程規劃與生活照顧裡，把貼心說出口更易被接住。",
+  天秤座: "喜歡高雅約會、共同挑選美物與溫柔平等的雙向奔赴。",
+  天蠍座: "追求深度專注的兩人世界，一次走心深談勝過十次泛泛應酬。",
+  射手座: "喜歡戶外探索、異國美食與共同學習新事物，越玩越合拍。",
+  摩羯座: "重視長期規劃與共同存下夢想基金，把未來變成可落地的藍圖。",
+  水瓶座: "欣賞彼此獨特性，支持對方怪點子與理想目標最有吸引力。",
+  雙魚座: "適合音樂、電影、海邊散步與無條件傾聽，溫柔流動最動人。",
+};
+
+const SHARED_LUCKY_ELEMENT_META: Record<
+  ElementName,
+  { palette: string; direction: string; activity: string }
+> = {
+  木: {
+    palette: "竹青綠、苔綠與原木亞麻色系",
+    direction: "東方・東南方位",
+    activity: "一起走進森林步道、逛植物市集或在自然光木質咖啡館對齊計畫",
+  },
+  火: {
+    palette: "淡朱砂、珊瑚暖陶與暖燭光色系",
+    direction: "正南方位",
+    activity: "共享熱騰騰料理、暖燈晚餐、看展或運動流汗點燃共同熱情",
+  },
+  土: {
+    palette: "暖赭黃、米杏原陶與大地色系",
+    direction: "本地居中・西南或東北方位",
+    activity: "一起整理居家空間、逛陶器手作市集或規劃穩健儲蓄與置產目標",
+  },
+  金: {
+    palette: "象牙月白、冷銀與俐落極簡金屬色系",
+    direction: "正西・西北方位",
+    activity: "用條列清單覆盤月度目標、做財務斷捨離或欣賞極簡建築與音樂",
+  },
+  水: {
+    palette: "花青藍、煙雨縹藍與深海墨藍色系",
+    direction: "正北方位",
+    activity: "安排海邊／湖畔散步、泡湯放鬆或在靜謐夜裡進行深度對話",
+  },
+};
+
+function circularMidpointDeg(degA: number, degB: number): number {
+  const a = ((degA % 360) + 360) % 360;
+  const b = ((degB % 360) + 360) % 360;
+  let diff = b - a;
+  if (diff > 180) diff -= 360;
+  if (diff < -180) diff += 360;
+  return (((a + diff / 2) % 360) + 360) % 360;
+}
+
+function signFromDeg(deg: number): string {
+  const idx = Math.floor((((deg % 360) + 360) % 360) / 30) % 12;
+  return COMPAT_ZODIAC_SIGNS[idx];
+}
+
+function getYearGanZhi(year: number): { gan: string; zhi: string; ganZhi: string; element: ElementName } {
+  const gan = COMPAT_STEMS[((year - 4) % 10 + 10) % 10];
+  const zhi = COMPAT_BRANCHES[((year - 4) % 12 + 12) % 12];
+  return {
+    gan,
+    zhi,
+    ganZhi: `${gan}${zhi}`,
+    element: GAN_ELEMENT[gan] || "火",
+  };
+}
+
+function scorePersonAnnualYear(bazi: BaziResult, yearGan: string, yearZhi: string): { score: number; tag: string } {
+  const ganEl = GAN_ELEMENT[yearGan];
+  const zhiEl = ZHI_ELEMENT[yearZhi];
+  const dayZhi = bazi.pillars[2]?.zhi || "子";
+  const branchRel = lookupDayBranchInteraction(dayZhi, yearZhi);
+
+  let s = 66;
+  const tags: string[] = [];
+
+  if (ganEl && bazi.dayMaster.xiYong.includes(ganEl)) {
+    s += 12;
+    tags.push("天干得喜用");
+  } else if (ganEl && bazi.dayMaster.jiShen.includes(ganEl)) {
+    s -= 9;
+    tags.push("天干遇考驗");
+  }
+
+  if (zhiEl && bazi.dayMaster.xiYong.includes(zhiEl)) {
+    s += 10;
+    tags.push("地支助旺");
+  } else if (zhiEl && bazi.dayMaster.jiShen.includes(zhiEl)) {
+    s -= 8;
+    tags.push("地支承壓");
+  }
+
+  if (branchRel.type === "六合" || branchRel.type === "三合") {
+    s += 9;
+    tags.push(`日支${branchRel.type}`);
+  } else if (branchRel.type === "六沖") {
+    s -= 12;
+    tags.push("夫妻宮逢沖");
+  } else if (branchRel.type === "刑" || branchRel.type === "害") {
+    s -= 6;
+    tags.push(`日支逢${branchRel.type}`);
+  }
+
+  const clamped = Math.min(96, Math.max(36, Math.round(s)));
+  const tag = tags.slice(0, 2).join("・") || (clamped >= 72 ? "流年順暢" : clamped <= 56 ? "宜穩守蓄力" : "平穩推進");
+  return { score: clamped, tag };
+}
+
+// Compatibility Synastry (Three-System Deep Engine: BaZi + ZiWei 48-Palace Flying SiHua + Western 7-Planet 28-Pair Synastry + 3-Year Shared Transit + Midpoint Composite)
 export function calculateCompatibility(personA: BirthInput, personB: BirthInput): CompatibilityResult {
   const resolvedA = resolveSolarBirthInput(personA).resolved;
   const resolvedB = resolveSolarBirthInput(personB).resolved;
+  const aUnknownTime = Boolean(resolvedA.unknownTime);
+  const bUnknownTime = Boolean(resolvedB.unknownTime);
+  const hasUnknownTime = aUnknownTime || bUnknownTime;
   const a = calculateBazi(resolvedA);
   const b = calculateBazi(resolvedB);
   const hdComposite = analyzeHumanDesignComposite(calculateHumanDesign(resolvedA), calculateHumanDesign(resolvedB));
@@ -246,7 +405,11 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
 
   const flyAB = traceFly(mingA?.heavenlyStem || a.dayMaster.gan, zwB.palaces, "甲方");
   const flyBA = traceFly(mingB?.heavenlyStem || b.dayMaster.gan, zwA.palaces, "乙方");
-  const ziweiScore = Math.min(96, Math.max(28, 68 + flyAB.delta + flyBA.delta));
+  const rawZiweiScore = Math.min(96, Math.max(28, 68 + flyAB.delta + flyBA.delta));
+  // When either birth time is unknown, damp ZiWei palace-stem score 45% toward neutral baseline (68)
+  const ziweiScore = hasUnknownTime
+    ? Math.round(68 + (rawZiweiScore - 68) * 0.55)
+    : rawZiweiScore;
 
   const abLu = flyAB.entries.find((e) => e.siHua === "化祿");
   const baLu = flyBA.entries.find((e) => e.siHua === "化祿");
@@ -257,14 +420,16 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
 
   if (abLu && ["夫妻", "命宮", "福德", "財帛", "官祿"].some((k) => abLu.palace.includes(k))) {
     highlights.push(`紫微甲飛乙化祿（${abLu.star}）落入對方【${abLu.palace}】：${abLu.reading}`);
-  } else if (baLu && ["夫妻", "命宮", "福德", "財帛", "官祿"].some((k) => baLu.palace.includes(k))) {
-    highlights.push(`紫微乙飛甲化祿（${baLu.star}）落入你的【${baLu.palace}】：${baLu.reading}`);
+  }
+  if (baLu && ["夫妻", "命宮", "福德", "財帛", "官祿"].some((k) => baLu.palace.includes(k))) {
+    highlights.push(`紫微乙飛甲化祿（${baLu.star}）落入甲方【${baLu.palace}】：${baLu.reading}`);
   }
 
   if (abJi && ["夫妻", "財帛", "福德", "田宅", "官祿"].some((k) => abJi.palace.includes(k))) {
     cautions.push(`紫微甲飛乙化忌（${abJi.star}）觸動對方【${abJi.palace}】：${abJi.reading}`);
-  } else if (baJi && ["夫妻", "財帛", "福德", "田宅", "官祿"].some((k) => baJi.palace.includes(k))) {
-    cautions.push(`紫微乙飛甲化忌（${baJi.star}）落入你的【${baJi.palace}】：${baJi.reading}`);
+  }
+  if (baJi && ["夫妻", "財帛", "福德", "田宅", "官祿"].some((k) => baJi.palace.includes(k))) {
+    cautions.push(`紫微乙飛甲化忌（${baJi.star}）落入甲方【${baJi.palace}】：${baJi.reading}`);
   }
 
   // 5. Western Synastry (EXPANDED to 7 Core Planets = 28 Pair DB: Sun, Moon, Mercury, Venus, Mars, Jupiter, Saturn)
@@ -299,13 +464,18 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
       for (const ad of aspectDefs) {
         const orb = Math.abs(diff - ad.angle);
         if (orb <= ad.orb) {
-          const isHardFusion =
+          // Classical synastry polarity: Saturn hard-fusions with luminaries/personal planets carry weight/pressure;
+          // Venus-Mars conjunction is classic chemistry (NOT a malefic penalty!).
+          const isSaturnHardFusion =
             ad.name === "合相" &&
-            ((kA === "Mars" || kB === "Mars" || kA === "Saturn" || kB === "Saturn") &&
-              kA !== kB);
+            ((kA === "Saturn" && (kB === "Sun" || kB === "Moon" || kB === "Venus" || kB === "Mars")) ||
+              (kB === "Saturn" && (kA === "Sun" || kA === "Moon" || kA === "Venus" || kA === "Mars")));
+          const effectiveNature: "和諧" | "張力" | "融合" = isSaturnHardFusion ? "張力" : ad.nature;
+          const involvesMoon = kA === "Moon" || kB === "Moon";
+          const timeConfidenceScale = hasUnknownTime && involvesMoon ? 0.5 : 1.0;
           const orbTightBonus = orb <= 2.0 ? 1.25 : 1.0;
-          synScore += (isHardFusion ? -2.5 : ad.delta) * orbTightBonus;
-          const pairDetail = lookupSynastryPairDetail(kA, kB, ad.nature);
+          synScore += (isSaturnHardFusion ? -3.0 : ad.delta) * orbTightBonus * timeConfidenceScale;
+          const pairDetail = lookupSynastryPairDetail(kA, kB, effectiveNature);
           synAspects.push({
             planetA: pA.name,
             planetB: pB.name,
@@ -313,7 +483,7 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
             planetBKey: kB,
             type: ad.name,
             orb: Math.round(orb * 10) / 10,
-            nature: ad.nature,
+            nature: effectiveNature,
             domain: pairDetail.domain,
             meaning: pairDetail.meaning,
           });
@@ -324,22 +494,26 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
             (kA === "Sun" && kB === "Venus") ||
             (kA === "Venus" && kB === "Sun")
           ) {
-            venusMarsBonus += ad.nature === "張力" ? 3 : 8;
+            venusMarsBonus += effectiveNature === "張力" ? 3 : 8;
           }
-          if (kA === "Moon" || kB === "Moon") {
-            moonEmotionBonus += ad.nature === "張力" ? -4 : 6;
+          if (involvesMoon) {
+            moonEmotionBonus += (effectiveNature === "張力" ? -4 : 6) * timeConfidenceScale;
           }
           if (kA === "Mercury" || kB === "Mercury") {
-            mercuryCommBonus += ad.nature === "張力" ? -4 : 6;
+            mercuryCommBonus += effectiveNature === "張力" ? -4 : 6;
           }
           if (kA === "Jupiter" || kB === "Jupiter") {
-            jupiterWealthBonus += ad.nature === "張力" ? -2 : 7;
+            jupiterWealthBonus += effectiveNature === "張力" ? -2 : 7;
           }
           if (kA === "Saturn" || kB === "Saturn") {
-            saturnLongevityBonus += ad.nature === "張力" ? -3 : 6;
+            saturnLongevityBonus += effectiveNature === "張力" ? -3 : 6;
           }
-          if (kA === "Sun" && (kB === "Sun" || kB === "Mars" || kB === "Jupiter" || kB === "Saturn")) {
-            sunCareerBonus += ad.nature === "張力" ? -3 : 6;
+          // Strictly symmetric Sun x {Sun, Mars, Jupiter, Saturn} career momentum
+          const isSunCareerPair =
+            (kA === "Sun" && (kB === "Sun" || kB === "Mars" || kB === "Jupiter" || kB === "Saturn")) ||
+            (kB === "Sun" && (kA === "Mars" || kA === "Jupiter" || kA === "Saturn"));
+          if (isSunCareerPair) {
+            sunCareerBonus += effectiveNature === "張力" ? -3 : 6;
           }
           break;
         }
@@ -473,13 +647,20 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
     },
   ];
 
-  // 7. Concrete 3 Action Rules (All-Dimension Baseline)
+  // 7. Concrete 3 Action Rules (All-Dimension Baseline — symmetric abJi / baJi coverage)
+  const primaryJi = abJi || baJi;
+  const primaryJiLabel = abJi
+    ? `甲飛乙化忌觸發點（乙方【${abJi.palace}】）`
+    : baJi
+    ? `乙飛甲化忌觸發點（甲方【${baJi.palace}】）`
+    : "";
+
   const actionRules: string[] = [
     aFeedsB === "補喜用" || bFeedsA === "補喜用"
       ? `善用五行帶旺流向：重大決定前多聽${aFeedsB === "補喜用" ? `甲方（旺${aTopEl}・${stemTraitA.title}）` : `乙方（旺${bTopEl}・${stemTraitB.title}）`}的直覺與建議，能幫另一方補齊盲點。`
       : `尊重【${a.dayMaster.gan}${a.dayMaster.element}×${b.dayMaster.gan}${b.dayMaster.element}】各自的主場：重要決定採「一方提案、另一方做風險把關」的分工模式。`,
-    abJi
-      ? `留意紫微化忌觸發點（對方【${abJi.palace}】）：在此領域少用猜測與試探，直接把底線與期待講白反而最安心。`
+    primaryJi
+      ? `留意紫微${primaryJiLabel}：在此領域少用猜測與試探，直接把底線與期待講白反而最安心。`
       : `每週保留一次不談帳單與工作進度的純粹相處時光，維持兩人最初的輕鬆默契。`,
     hasZhiClash
       ? `日支【${dayZhiPair}】逢沖必設「情緒冷卻暗號」：起爭執時先各自離場 20 分鐘，等語氣降溫再只針對單一事件找解法。`
@@ -501,7 +682,15 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
       ? "互補交錯"
       : "張力修煉";
 
-  const eastVerdict = `東方八字×紫微綜合 ${eastScore} 分：五行【${a.dayMaster.element}×${b.dayMaster.element}】呈「${archetypeEntry.title}」，${dayZhiRelation}${abLu ? `，且甲飛乙化祿入【${abLu.palace}】` : ""}。`;
+  const eastLuNote =
+    abLu && baLu
+      ? `，且雙向化祿互入【${abLu.palace}／${baLu.palace}】`
+      : abLu
+      ? `，且甲飛乙化祿入【${abLu.palace}】`
+      : baLu
+      ? `，且乙飛甲化祿入【${baLu.palace}】`
+      : "";
+  const eastVerdict = `東方八字×紫微綜合 ${eastScore} 分：五行【${a.dayMaster.element}×${b.dayMaster.element}】呈「${archetypeEntry.title}」，${dayZhiRelation}${eastLuNote}。`;
   const westVerdict =
     synAspects.length > 0
       ? `西方七星比較盤 ${westScore} 分：偵測到 ${synAspects.length} 組緊密相位，以「甲${synAspects[0].planetA}×乙${synAspects[0].planetB} ${synAspects[0].type}」主導外顯互動節奏。`
@@ -516,8 +705,8 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
 
   const tensionAsp = synAspects.find((s) => s.nature === "張力");
   const contradictionGrowth =
-    tensionAsp && abJi
-      ? `核心修煉題：東方紫微化忌觸動【${abJi.palace}】，西方比較盤同步點出【甲${tensionAsp.planetA}×乙${tensionAsp.planetB} ${tensionAsp.type}】張力——這代表雙方最在意也最怕受傷的區域重合，練習「不猜心、不冷戰、直接說需求」就能把阻力翻成深度信任。`
+    tensionAsp && primaryJi
+      ? `核心修煉題：東方紫微${primaryJiLabel}，西方比較盤同步點出【甲${tensionAsp.planetA}×乙${tensionAsp.planetB} ${tensionAsp.type}】張力——這代表雙方最在意也最怕受傷的區域重合，練習「不猜心、不冷戰、直接說需求」就能把阻力翻成深度信任。`
       : hasZhiClash
       ? `核心修煉題：日支【${dayZhiPair}】六沖提醒生活與節奏差異，但這正幫彼此補足原廠盲點——${archetypeEntry.eastWestTheme}`
       : hasZhiFriction
@@ -854,6 +1043,109 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
     lensProfiles[id].classicalProse = attachLensProse(lensProfiles[id].narrative);
   });
 
+  // 10. NEW FEATURE: 3-Year Shared Annual Transit & Dual-Luck Synchrony Forecast
+  const baseYear = resolvedA.targetYear || new Date().getFullYear();
+  const sharedYears = [baseYear, baseYear + 1, baseYear + 2].map((yr) => {
+    const gz = getYearGanZhi(yr);
+    const resA = scorePersonAnnualYear(a, gz.gan, gz.zhi);
+    const resB = scorePersonAnnualYear(b, gz.gan, gz.zhi);
+    const avg = Math.round((resA.score + resB.score) / 2);
+    const gap = Math.abs(resA.score - resB.score);
+    const synchronyScore = Math.min(96, Math.max(36, Math.round(avg - gap * 0.25 + 6)));
+
+    let phase: "雙雙順風期" | "一攻一守互補期" | "共同承壓磨合期" | "平穩深耕期";
+    let milestoneGuidance: string;
+    if (resA.score >= 70 && resB.score >= 70) {
+      phase = "雙雙順風期";
+      milestoneGuidance = `${yr} ${gz.ganZhi}年雙方流年同頻走高，極適合推進見家長、置產定居、擴大事業合作或開啟共同長期專案。`;
+    } else if (resA.score <= 58 && resB.score <= 58) {
+      phase = "共同承壓磨合期";
+      milestoneGuidance = `${yr} ${gz.ganZhi}年兩人同步面對流年節奏調整，重大大額支出與高槓桿承諾宜保守，把重心放在減壓、健康與定期對齊底線。`;
+    } else if (gap >= 14) {
+      phase = "一攻一守互補期";
+      const leader = resA.score > resB.score ? "甲方" : "乙方";
+      const supporter = resA.score > resB.score ? "乙方" : "甲方";
+      milestoneGuidance = `${yr} ${gz.ganZhi}年由運勢較旺的${leader}扛起對外開拓與推進節奏，${supporter}負責後勤把關與風險控管，能完美發揮互補效應。`;
+    } else {
+      phase = "平穩深耕期";
+      milestoneGuidance = `${yr} ${gz.ganZhi}年雙人流年起伏溫和，適合穩健累積默契、整理共同財務與逐步落地中長期計畫。`;
+    }
+
+    return {
+      year: yr,
+      ganZhi: gz.ganZhi,
+      yearElement: gz.element,
+      aScore: resA.score,
+      bScore: resB.score,
+      synchronyScore,
+      phase,
+      aTag: resA.tag,
+      bTag: resB.tag,
+      milestoneGuidance,
+    };
+  });
+  const bestWindow = [...sharedYears].sort((x, y) => y.synchronyScore - x.synchronyScore)[0];
+  const sharedAnnualForecast: NonNullable<CompatibilityResult["sharedAnnualForecast"]> = {
+    baseYear,
+    years: sharedYears,
+    bestWindowYear: bestWindow.year,
+    summary: `未來三年（${baseYear}–${baseYear + 2}）以 ${bestWindow.year} ${bestWindow.ganZhi}年雙人共運同步度最高（${bestWindow.synchronyScore} 分・${bestWindow.phase}），最適合作為共同推進關鍵里程碑的黃金窗口。`,
+  };
+
+  // 11. NEW FEATURE: Composite Midpoint Profile (Western Composite Sun/Moon/Venus + Joint Five-Element Shared Lucky Element)
+  const getPlanetLon = (chart: typeof ncA, key: string): number =>
+    chart.planets.find((p) => p.key.toLowerCase() === key.toLowerCase())?.longitude ?? 0;
+  const compSunSign = signFromDeg(circularMidpointDeg(getPlanetLon(ncA, "Sun"), getPlanetLon(ncB, "Sun")));
+  const compMoonSign = signFromDeg(circularMidpointDeg(getPlanetLon(ncA, "Moon"), getPlanetLon(ncB, "Moon")));
+  const compVenusSign = signFromDeg(circularMidpointDeg(getPlanetLon(ncA, "Venus"), getPlanetLon(ncB, "Venus")));
+
+  const ALL_ELEMENTS: ElementName[] = ["木", "火", "土", "金", "水"];
+  const jointElements = Object.fromEntries(
+    ALL_ELEMENTS.map((el) => [el, Math.round(((a.elements[el]?.pct || 0) + (b.elements[el]?.pct || 0)) / 2)])
+  ) as Record<ElementName, number>;
+
+  const sharedXiOverlap = a.dayMaster.xiYong.filter((el) => b.dayMaster.xiYong.includes(el));
+  const weakestJointEl = [...ALL_ELEMENTS].sort((x, y) => jointElements[x] - jointElements[y])[0];
+  let sharedLuckyElement: ElementName;
+  let sharedLuckyReason: string;
+  if (sharedXiOverlap.length > 0) {
+    sharedLuckyElement = sharedXiOverlap[0];
+    sharedLuckyReason = `【${sharedLuckyElement}】行同時落在甲乙雙方的八字喜用神交集（共同比重 ${jointElements[sharedLuckyElement]}%），一起補這個元素能同步拉抬兩人運勢。`;
+  } else if (ELEMENT_CONTROLS[aTopEl] === bTopEl) {
+    sharedLuckyElement = ELEMENT_PRODUCES[aTopEl];
+    sharedLuckyReason = `雙方最旺氣場呈【${aTopEl}克${bTopEl}】，引入通關用神【${sharedLuckyElement}】行（${aTopEl}生${sharedLuckyElement}、${sharedLuckyElement}生${bTopEl}）可把張力化為順流助力。`;
+  } else if (ELEMENT_CONTROLS[bTopEl] === aTopEl) {
+    sharedLuckyElement = ELEMENT_PRODUCES[bTopEl];
+    sharedLuckyReason = `雙方最旺氣場呈【${bTopEl}克${aTopEl}】，引入通關用神【${sharedLuckyElement}】行（${bTopEl}生${sharedLuckyElement}、${sharedLuckyElement}生${aTopEl}）可自然潤滑互動。`;
+  } else {
+    sharedLuckyElement = weakestJointEl;
+    sharedLuckyReason = `雙人原局五行加總以【${sharedLuckyElement}】行最稀缺（僅 ${jointElements[sharedLuckyElement]}%），共同環境補入此元素最能平衡兩人磁場。`;
+  }
+  const luckyMeta = SHARED_LUCKY_ELEMENT_META[sharedLuckyElement];
+
+  const compositeProfile: NonNullable<CompatibilityResult["compositeProfile"]> = {
+    compositeSunSign: compSunSign,
+    compositeMoonSign: compMoonSign,
+    compositeVenusSign: compVenusSign,
+    compositeSunTheme: COMPOSITE_SUN_SIGN_THEMES[compSunSign] || COMPOSITE_SUN_SIGN_THEMES["天秤座"],
+    compositeMoonTheme: COMPOSITE_MOON_SIGN_THEMES[compMoonSign] || COMPOSITE_MOON_SIGN_THEMES["巨蟹座"],
+    compositeVenusTheme: COMPOSITE_VENUS_SIGN_THEMES[compVenusSign] || COMPOSITE_VENUS_SIGN_THEMES["金牛座"],
+    jointElements,
+    sharedLuckyElement,
+    sharedLuckyReason,
+    sharedLuckyPalette: luckyMeta.palette,
+    sharedLuckyDirection: luckyMeta.direction,
+    sharedLuckyActivity: luckyMeta.activity,
+  };
+
+  const timePrecision: NonNullable<CompatibilityResult["timePrecision"]> = {
+    aUnknownTime,
+    bUnknownTime,
+    note: hasUnknownTime
+      ? `${aUnknownTime && bUnknownTime ? "甲乙雙方" : aUnknownTime ? "甲方" : "乙方"}目前為「時辰未知（三柱模式）」，系統已自動對紫微命宮互飛與月亮相位套用保守折衷權重；八字日柱、五行互補與太陽／金火木土相位仍維持高精度。`
+      : undefined,
+  };
+
   const westernSummary =
     synAspects.length > 0
       ? `跨太陽、月亮、水星、金星、火星、木星、土星共偵測到 ${synAspects.length} 組核心相位，其中「甲${synAspects[0].planetA}×乙${synAspects[0].planetB} ${synAspects[0].type}（容許度 ${synAspects[0].orb}°）」影響力最深——${synAspects[0].meaning}`
@@ -929,6 +1221,9 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
       score: clampedSynScore,
       summary: westernSummary,
     },
+    timePrecision,
+    sharedAnnualForecast,
+    compositeProfile,
     overallAdvice,
   };
 }
