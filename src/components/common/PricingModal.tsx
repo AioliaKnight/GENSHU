@@ -86,7 +86,7 @@ export function PricingModal({
         method: "POST",
         headers: { "Content-Type": "application/json" },
         signal: controller.signal,
-        body: JSON.stringify({ tier, billingCycle: billing, provider: "stripe" }),
+        body: JSON.stringify({ tier, billingCycle: billing, provider: "newebpay" }),
       });
       const data = await res.json();
       if (!res.ok) {

@@ -11,7 +11,7 @@
 | **SEO Release Timestamp** | `2026-12-27T00:00:00.000Z` | `src/lib/seoRoutes.ts` (`SITE_RELEASE_LASTMOD`) |
 | **Audited Classical & Narrative DBs** | **108 modules** (`3898.6 KB` / `59,430 lines`) | `src/lib/data/kbManifest.generated.ts` |
 | **Deterministic Engine Modules** | **103 files** | `src/lib/engines/**/*.ts` |
-| **Serverless API Endpoints** | **20 routes** (+ `/auth/callback`) | `src/app/api/**/route.ts` |
+| **Serverless API Endpoints** | **22 routes** (+ `/auth/callback`) | `src/app/api/**/route.ts` |
 | **MCP JSON-RPC Tools** | **11 tools** | `src/lib/mcp/manifest.ts` (`MCP_TOOLS_MANIFEST`) |
 | **Canonical Studio Modules** | **20 modules** · **20 hall icons** | `src/lib/seoRoutes.ts` (`STUDIO_ROUTES`) · `src/components/brand/GenshuHallIcons.tsx` |
 | **Standalone Child Apps** | **1 PWA** (`/tarot-app`) | `src/lib/seoRoutes.ts` (`STANDALONE_CHILD_APPS`) |
@@ -67,6 +67,8 @@
 - `/api/story/admin/chapters`
 - `/api/supabase/health`
 - `/api/tarot`
+- `/api/webhooks/newebpay`
+- `/api/webhooks/newebpay/return`
 - `/api/webhooks/stripe`
 
 ## 6. Active Agent Skills & Test Suites

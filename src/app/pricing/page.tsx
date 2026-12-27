@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import Link from "next/link";
 import { PublicSiteMasthead } from "@/components/layout/PublicSiteMasthead";
+import { PricingReturnBanner } from "@/components/common/PricingReturnBanner";
 import { PRICING_PLANS } from "@/lib/entitlements";
 import { SUBSCRIPTION_COMPLIANCE_SUMMARY } from "@/lib/legal";
 import { buildPricingMetadata } from "@/lib/seoRoutes";
@@ -17,6 +19,9 @@ export default function PricingPage() {
       <PublicSiteMasthead currentPath="/pricing" />
     <main id="main-content" className="min-h-[100dvh]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-7 space-y-6">
+        <Suspense fallback={null}>
+          <PricingReturnBanner />
+        </Suspense>
         <header className="space-y-3">
           <p className="text-[11.5px] tracking-[0.18em] text-[var(--text-muted)]">GENSHU · 玄樞 — 方案與定價</p>
           <h1 className="font-serif-editorial text-3xl sm:text-4xl font-medium tracking-[0.04em]">

@@ -36,6 +36,9 @@ export async function run(ctx) {
         "src/app/llms.txt/route.ts",
         "src/app/llms-full.txt/route.ts",
         "src/app/api/webhooks/stripe/route.ts",
+        "src/app/api/webhooks/newebpay/route.ts",
+        "src/app/api/webhooks/newebpay/return/route.ts",
+        "src/lib/newebpay.ts",
         "src/app/privacy/page.tsx",
         "src/app/terms/page.tsx",
         "src/app/support/page.tsx",
@@ -44,6 +47,36 @@ export async function run(ctx) {
       ]) {
         assert.ok(fs.existsSync(requiredFile), `Production file must exist: ${requiredFile}`);
       }
+
+      const {
+        encryptNewebPayTradeInfo,
+        computeNewebPayTradeSha,
+        verifyNewebPayTradeSha,
+        decryptNewebPayTradeInfo,
+        validateNewebPayEpgUrl,
+        resolveNewebPayEpgCheckoutUrl,
+        inferGenshuPlanFromAmount,
+      } = await import("../../src/lib/newebpay.ts");
+      const testKey = "12345678901234567890123456789012";
+      const testIv = "1234567890123456";
+      const sampleTradeHex = encryptNewebPayTradeInfo(
+        { Status: "SUCCESS", MerchantID: "MS1853535178", Amt: 2490, TradeNo: "26122700001", MerchantOrderNo: "GENSHU_TEST_1" },
+        testKey,
+        testIv
+      );
+      const sampleSha = computeNewebPayTradeSha(sampleTradeHex, testKey, testIv);
+      assert.equal(verifyNewebPayTradeSha(sampleTradeHex, sampleSha, testKey, testIv), true, "NewebPay TradeSha verification must succeed for authentic payload");
+      assert.equal(verifyNewebPayTradeSha(sampleTradeHex, "0".repeat(64), testKey, testIv), false, "NewebPay TradeSha verification must reject tampered signature");
+      const decTrade = decryptNewebPayTradeInfo(sampleTradeHex, testKey, testIv);
+      assert.equal(decTrade.Status, "SUCCESS", "NewebPay TradeInfo decryption must recover Status");
+      assert.equal(decTrade.Result.Amt, 2490, "NewebPay TradeInfo decryption must recover numeric Amt");
+      assert.equal(validateNewebPayEpgUrl("https://core.newebpay.com/EPG/genshu/abc123"), "https://core.newebpay.com/EPG/genshu/abc123", "NewebPay EPG URL allowlist must accept official core.newebpay.com HTTPS links");
+      assert.equal(validateNewebPayEpgUrl("https://evil.example.com/EPG/genshu"), null, "NewebPay EPG URL allowlist must reject non-NewebPay hosts");
+      const resolvedEpg = resolveNewebPayEpgCheckoutUrl("pro", "yearly", { NEWEBPAY_EPG_URL_PRO_YEARLY: "https://core.newebpay.com/EPG/genshu/pro-y" });
+      assert.equal(resolvedEpg?.checkoutUrl, "https://core.newebpay.com/EPG/genshu/pro-y", "resolveNewebPayEpgCheckoutUrl must resolve configured plan link");
+      assert.equal(inferGenshuPlanFromAmount(299)?.tier, "pro", "inferGenshuPlanFromAmount must map 299 TWD to pro monthly");
+      assert.equal(inferGenshuPlanFromAmount(5990)?.tier, "master", "inferGenshuPlanFromAmount must map 5990 TWD to master yearly");
+      assert.equal(inferGenshuPlanFromAmount(123), null, "inferGenshuPlanFromAmount must reject unrecognized TWD amounts");
 
       const { STUDIO_ROUTES } = await import("../../src/lib/seoRoutes.ts");
       const { DATA_SAFETY_MATRIX, SUBSCRIPTION_COMPLIANCE_SUMMARY, LEGAL_META } = await import("../../src/lib/legal.ts");

@@ -389,7 +389,7 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `src/features/story/lib/storyRepository.ts` | 223 | — | 5 | `src/app/api/story/admin/chapters/route.ts`, `src/app/sitemap.ts`, `src/app/story/[bookSlug]/[chapterSlug]/page.tsx`, `src/app/story/[bookSlug]/page.tsx` | `src/app/api/story/admin/chapters/route.ts`, `src/app/sitemap.ts`, `src/app/story/[bookSlug]/[chapterSlug]/page.tsx`, `src/app/story/[bookSlug]/page.tsx` | — |
 | `src/features/story/types.ts` | 110 | — | 8 | `src/app/api/story/admin/chapters/route.ts`, `src/features/story/components/StoryBookDetailView.tsx`, `src/features/story/components/StoryBookshelfView.tsx`, `src/features/story/components/StoryMarkdown.tsx` | `src/app/api/story/admin/chapters/route.ts` | `scripts/tests/01-classic-engines.mjs`, `scripts/tests/02-living-chart.mjs`, `scripts/tests/04-editorial-guards.mjs` |
 
-## 9. Layer · `src/app/api` (20)
+## 9. Layer · `src/app/api` (22)
 
 | Module | Lines | Flags | Importers | Key callers | Related routes / panels | Tests |
 | :--- | ---: | :--- | ---: | :--- | :--- | :--- |
@@ -399,7 +399,7 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `src/app/api/auth/google/route.ts` | 87 | — | 0 | — | `/api/auth/google` | — |
 | `src/app/api/auth/logout/route.ts` | 42 | — | 0 | — | `/api/auth/logout` | — |
 | `src/app/api/auth/session/route.ts` | 56 | — | 0 | — | `/api/auth/session` | — |
-| `src/app/api/checkout/route.ts` | 74 | — | 0 | — | `/api/checkout` | — |
+| `src/app/api/checkout/route.ts` | 103 | — | 0 | — | `/api/checkout` | — |
 | `src/app/api/cloud/backup/route.ts` | 293 | — | 0 | — | `/api/cloud/backup` | — |
 | `src/app/api/compat-timing/route.ts` | 100 | — | 0 | — | `/api/compat-timing` | — |
 | `src/app/api/health/route.ts` | 45 | — | 0 | — | `/api/health` | — |
@@ -412,6 +412,8 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `src/app/api/story/admin/chapters/route.ts` | 120 | — | 0 | — | `/api/story/admin/chapters` | — |
 | `src/app/api/supabase/health/route.ts` | 56 | — | 0 | — | `/api/supabase/health` | — |
 | `src/app/api/tarot/route.ts` | 86 | — | 0 | — | `/api/tarot` | — |
+| `src/app/api/webhooks/newebpay/return/route.ts` | 80 | — | 0 | — | `/api/webhooks/newebpay/return` | — |
+| `src/app/api/webhooks/newebpay/route.ts` | 143 | — | 0 | — | `/api/webhooks/newebpay` | — |
 | `src/app/api/webhooks/stripe/route.ts` | 128 | — | 0 | — | `/api/webhooks/stripe` | — |
 
 ## 10. Layer · `scripts` (23)
@@ -436,11 +438,11 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `scripts/test-engines.mjs` | 128 | — | 0 | — | — | — |
 | `scripts/tests/01-classic-engines.mjs` | 3609 | >1500L | 0 | — | — | — |
 | `scripts/tests/02-living-chart.mjs` | 957 | — | 0 | — | — | — |
-| `scripts/tests/03-api-and-routes.mjs` | 586 | — | 0 | — | — | — |
+| `scripts/tests/03-api-and-routes.mjs` | 619 | — | 0 | — | — | — |
 | `scripts/tests/04-editorial-guards.mjs` | 1157 | — | 0 | — | — | — |
 | `scripts/tests/05-golden-and-fuzz.mjs` | 489 | — | 0 | — | — | — |
 | `scripts/tests/06-story-parser.mjs` | 107 | — | 1 | `scripts/tests/03-api-and-routes.mjs` | — | `scripts/tests/03-api-and-routes.mjs` |
-| `scripts/verify.mjs` | 31 | — | 0 | — | — | `scripts/tests/04-editorial-guards.mjs` |
+| `scripts/verify.mjs` | 31 | — | 0 | — | — | `scripts/tests/03-api-and-routes.mjs`, `scripts/tests/04-editorial-guards.mjs` |
 
 ## 11. npm scripts reference matrix
 
