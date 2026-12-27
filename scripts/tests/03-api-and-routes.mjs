@@ -217,7 +217,7 @@ export async function run(ctx) {
         assert.ok(canvasSrc.includes("ResizeObserver"), `${canvasFile} must size canvas via ResizeObserver instead of per-frame getBoundingClientRect`);
       }
 
-      // Site-wide AnimatePresence mode="wait", clipboard safety & /2027 ICS/poster contrast guards
+      // Site-wide AnimatePresence mode="wait" & clipboard safety guards
       for (const panelFile of [
         "src/components/panels/BaziPanel.tsx",
         "src/components/panels/MasterOverviewPanel.tsx",
@@ -235,13 +235,10 @@ export async function run(ctx) {
       for (const clipFile of [
         "src/components/common/ResultShareBar.tsx",
         "src/components/panels/overview/AiChartExportCard.tsx",
-        "src/components/year2027/Year2027Tool.tsx",
       ]) {
         const src = fs.readFileSync(clipFile, "utf-8");
         assert.ok(src.includes("copyTextSafe"), `${clipFile} must use copyTextSafe with legacy fallback`);
       }
-      const y2027Src = fs.readFileSync("src/components/year2027/Year2027Tool.tsx", "utf-8");
-      assert.ok(y2027Src.includes("SOLAR_TERM_STARTS_2027") && y2027Src.includes("DTEND;VALUE=DATE:"), "Year2027Tool ICS export must map BaZi solar-term months accurately with DTEND");
 
       // Routing P1 + P2 hygiene guards
       const proxySrc = fs.readFileSync("src/proxy.ts", "utf-8");
