@@ -318,6 +318,15 @@ export const CORE_PUBLIC_ROUTES = [
     priority: 0.9,
     changeFrequency: "weekly" as const,
   },
+  {
+    path: "/2027",
+    name: "2027 流年運勢免費查詢",
+    title: "2027 流年運勢・丁未年免費查詢",
+    description:
+      "免費查詢 2027 丁未年流年：八字流年、紫微流年命宮四化、占星木星土星行運三系統並列標來源，十二流月節奏一次看清。不用註冊、不嚇你，先看清地形再出發。",
+    priority: 0.95,
+    changeFrequency: "weekly" as const,
+  },
 ] as const;
 
 export function buildPricingMetadata(): Metadata {
@@ -350,6 +359,25 @@ export function buildHomeDirectionMetadata(): Metadata {
     title: route.title,
     description: route.description,
     keywords: ["家居方位", "搬家風水", "床位方位", "書桌方位", "入宅看房", "東四命西四命", "財位"],
+    alternates: { canonical: route.path, languages: langAlternates(route.path) },
+    openGraph: {
+      type: "website",
+      locale: "zh_TW",
+      url: `${SITE_URL}${route.path}`,
+      siteName: SITE_BRAND,
+      title: `${route.name}｜${SITE_BRAND}`,
+      description: route.description,
+    },
+    twitter: { card: "summary_large_image", title: `${route.name}｜${SITE_BRAND}`, description: route.description },
+  };
+}
+
+export function buildYear2027Metadata(): Metadata {
+  const route = CORE_PUBLIC_ROUTES[3];
+  return {
+    title: route.title,
+    description: route.description,
+    keywords: ["2027運勢", "2027流年", "丁未年", "流年運勢免費查詢", "八字流年", "紫微流年", "生肖運勢2027"],
     alternates: { canonical: route.path, languages: langAlternates(route.path) },
     openGraph: {
       type: "website",

@@ -2,6 +2,10 @@
 
 > Active recent releases (`v12.230`–latest). Older historical releases are preserved in [`docs/archive/CHANGELOG_ARCHIVE.md`](./docs/archive/CHANGELOG_ARCHIVE.md).
 
+## [12.390.0] - 2026-12-27
+### Added
+- **2027 丁未流年免費查詢導流頁 `/2027`（B 宣紙晨光）**：首屏青瓷大字年份、朱砂日輪與山稜，一句話加出生日期即可免費查詢，不用註冊、資料不離開裝置。結果三系統真引擎並列標來源——八字丁未流年與日主生剋、紫微流年命宮與四化流耀、占星木星土星行運相位——加十二流月節奏與分享卡下載；不給未驗證分數、不焦慮逼單，立春換年口徑明示，進 sitemap 與 SEO 路由註冊。引擎不動。
+
 ## [12.389.0] - 2026-12-27
 ### Changed
 - **動畫庫評估進專案（只進一個，不盲加）**：Motion（framer-motion 包裝層、專案已用）、Konva（無編輯器需求）、gifenc（停滯且無 GIF 出口）不引入，理由記入 DEVIATIONS；Anime.js 5.1.0 動態載入活盤星河，主曲線描繪入場、三十天星點依序亮起，減少動態偏好與載入失敗時直接完整顯示。引擎與曲線資料不動。

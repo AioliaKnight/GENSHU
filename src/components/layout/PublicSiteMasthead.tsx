@@ -21,7 +21,7 @@ import { STORAGE_KEYS, applySavedTheme } from "@/lib/storage";
 export function PublicSiteMasthead({
   currentPath,
 }: {
-  currentPath: "/pricing" | "/research" | "/wiki" | "/tarot-app" | "/home-direction";
+  currentPath: "/pricing" | "/research" | "/wiki" | "/tarot-app" | "/home-direction" | "/2027";
 }) {
   const [isYin, setIsYin] = useState(false);
 
