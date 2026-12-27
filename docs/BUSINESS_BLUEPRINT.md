@@ -1,8 +1,10 @@
 # GENSHU · 玄樞｜完整商業藍圖、全站架構盤點、市場競品與募資計畫書（Business Blueprint v3.1）
 
+> **金流實作狀態（2026-12-28 對齊）**：藍新 NewebPay EPG 快速付款 checkout、AES/SHA256 webhook 與 return handler 已實作進 main（`src/lib/newebpay.ts`、`/api/webhooks/newebpay`、`/api/webhooks/newebpay/return`）；個人會員與商店「GENSHU　玄樞」已建立、收款帳戶已設定，商店審核約 1–2 個工作天、會員信箱未認證，尚無證據已可正式收款；履約冪等與退款規則上線前須再驗。先只賣單次深度報告、免費排盤保留、不做自動續訂。**Paddle／Polar 不推**：兩者對命理／占卜類別有限制或禁止（2026-12-27 研究結論），不可包裝規避；Stripe 不支援台灣商家直接開戶。海外收款待有合規主體再議，下文 Paddle 字樣一律以本段為準。
+
 > **文件定位**：面向創辦人戰略決策、策略合作夥伴與早期投資人（Angel / Pre-Seed / Seed）之機構級商業營運、產品架構與募資計畫書  
 <!-- AUTO-SYNC:BIZ-BASELINE:START -->
-> **對應基準**：GENSHU · 玄樞 `v12.406`（`package.json 12.406.0`｜Next.js 16.5.1 × React 19.1.0 × TypeScript 5.8.3 × Tailwind CSS 4.3.5｜**104 座確定性推演引擎**｜**108 座已稽核古典與白話詞庫模組 3956.1 KB / 60,405 行**｜**125 座介面面板元件**｜**246 個公開 SEO/GEO 路由（含 `/tarot-app` 與 78 張塔羅牌典頁） × 22 個 API 端點**｜**`GENSHU | TAROT` 獨立子品牌 App（`/tarot-app`）**｜**Supabase Auth + PostgreSQL RLS 雲端帳號底座**｜**活盤實驗室動態心理校準儀式**）  
+> **對應基準**：GENSHU · 玄樞 `v12.407`（`package.json 12.407.0`｜Next.js 16.5.1 × React 19.1.0 × TypeScript 5.8.3 × Tailwind CSS 4.3.5｜**104 座確定性推演引擎**｜**108 座已稽核古典與白話詞庫模組 3956.1 KB / 60,405 行**｜**125 座介面面板元件**｜**246 個公開 SEO/GEO 路由（含 `/tarot-app` 與 78 張塔羅牌典頁） × 22 個 API 端點**｜**`GENSHU | TAROT` 獨立子品牌 App（`/tarot-app`）**｜**Supabase Auth + PostgreSQL RLS 雲端帳號底座**｜**活盤實驗室動態心理校準儀式**）  
 <!-- AUTO-SYNC:BIZ-BASELINE:END -->
 > **關聯文件**：[全倉文件總索引 (`docs/README.md`)](./README.md) ｜ [品牌口吻與調性準則 (`BRAND_VOICE_AND_TONE.md`)](./BRAND_VOICE_AND_TONE.md) ｜ [品牌識別指南 (`BRAND_CIS.md`)](../BRAND_CIS.md) ｜ [活盤理論與模型架構 (`LIVING_CHART_THEORY_AND_ARCHITECTURE.md`)](./LIVING_CHART_THEORY_AND_ARCHITECTURE.md) ｜ [12 頁募資簡報講稿 (`PITCH_DECK_SCRIPT.md`)](./PITCH_DECK_SCRIPT.md) ｜ [技術架構總覽 (`ARCHITECTURE.md`)](../ARCHITECTURE.md) ｜ [全平台登入・金流・App 落地規劃 (`PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md`)](./PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md)
 
@@ -250,7 +252,7 @@
 
 ### 6.3 跨三端低抽成金流策略
 - **Web 台灣主力**：藍新金流 / 綠界（信用卡定期定額、LINE Pay、電子發票），手續費僅 **2.2%–2.8%**，優先引導 SEO / GEO 與社群流量於 Web 完成首次轉換。
-- **Web 海外收款**：Paddle / Lemon Squeezy（Merchant of Record 代收代繳全球消費稅，免除跨境稅務負擔）。
+- **Web 海外收款**：暫緩。Paddle／Polar 對命理類別有限制不推（見文首金流狀態），待合規主體再議。
 - **iOS / Android 雙端**：Apple IAP + Google Play Billing 統一經 **RevenueCat** 寫入同一張 `user_entitlements` 權益表，申請 Apple / Google 小型企業計畫將抽成鎖定於 **15%**。
 
 ---

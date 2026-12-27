@@ -35,7 +35,7 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `src/app/globals.css` | 3883 |
 | `src/components/home/AppHomeClient.tsx` | 2053 |
 | `src/components/home/CompanionDockCard.tsx` | 1956 |
-| `src/components/onboarding/RitualOnboardingClient.tsx` | 1549 |
+| `src/components/onboarding/RitualOnboardingClient.tsx` | 1538 |
 | `src/components/panels/BaziPanel.tsx` | 1645 |
 | `src/components/panels/BindruneStudio.tsx` | 1697 |
 | `src/components/panels/CrossVerificationPanel.tsx` | 2079 |
@@ -228,7 +228,7 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `src/components/panels/CrystalAmuletPage.tsx` | 84 | — | 1 | `src/components/StudioAppClient.tsx` | `src/components/StudioAppClient.tsx` | — |
 | `src/components/panels/CrystalBraceletStudio.tsx` | 620 | — | 1 | `src/components/panels/CrystalAmuletPage.tsx` | `src/components/panels/CrystalAmuletPage.tsx` | — |
 | `src/components/panels/DailyPulsePwaWidget.tsx` | 515 | — | 2 | `src/components/panels/LivingChartExperimentalSections.tsx`, `src/components/panels/LivingChartLabPanel.tsx` | `src/components/panels/LivingChartExperimentalSections.tsx`, `src/components/panels/LivingChartLabPanel.tsx` | — |
-| `src/components/panels/fengshui/LuopanCompassDial.tsx` | 845 | — | 1 | `src/components/panels/FengShuiLuopan.tsx` | `src/components/panels/FengShuiLuopan.tsx` | — |
+| `src/components/panels/fengshui/LuopanCompassDial.tsx` | 843 | — | 1 | `src/components/panels/FengShuiLuopan.tsx` | `src/components/panels/FengShuiLuopan.tsx` | — |
 | `src/components/panels/fengshui/luopanGeometry.ts` | 112 | — | 4 | `src/components/panels/fengshui/LuopanCompassDial.tsx`, `src/components/panels/fengshui/LuopanInsightTabs.tsx`, `src/components/panels/fengshui/LuopanSensorModal.tsx`, `src/components/panels/FengShuiLuopan.tsx` | `src/components/panels/fengshui/LuopanCompassDial.tsx`, `src/components/panels/fengshui/LuopanInsightTabs.tsx`, `src/components/panels/fengshui/LuopanSensorModal.tsx`, `src/components/panels/FengShuiLuopan.tsx` | — |
 | `src/components/panels/fengshui/LuopanInsightTabs.tsx` | 664 | — | 1 | `src/components/panels/FengShuiLuopan.tsx` | `src/components/panels/FengShuiLuopan.tsx` | — |
 | `src/components/panels/fengshui/LuopanSensorModal.tsx` | 433 | — | 1 | `src/components/panels/FengShuiLuopan.tsx` | `src/components/panels/FengShuiLuopan.tsx` | — |
@@ -242,7 +242,7 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `src/components/panels/hd/HumanDesignGuideSection.tsx` | 580 | — | 1 | `src/components/panels/HumanDesignPanel.tsx` | `src/components/panels/HumanDesignPanel.tsx` | — |
 | `src/components/panels/hd/HumanDesignTransitCard.tsx` | 141 | — | 1 | `src/components/panels/HumanDesignPanel.tsx` | `src/components/panels/HumanDesignPanel.tsx` | — |
 | `src/components/panels/HecanCounterEvidenceCard.tsx` | 170 | — | 1 | `src/components/panels/CrossVerificationPanel.tsx` | `src/components/panels/CrossVerificationPanel.tsx` | — |
-| `src/components/panels/HumanDesignPanel.tsx` | 1807 | >1500L | 1 | `src/components/StudioAppClient.tsx` | `src/components/StudioAppClient.tsx` | `scripts/tests/03-api-and-routes.mjs`, `scripts/tests/04-editorial-guards.mjs` |
+| `src/components/panels/HumanDesignPanel.tsx` | 1807 | >1500L | 1 | `src/components/StudioAppClient.tsx` | `src/components/StudioAppClient.tsx` | `scripts/tests/04-editorial-guards.mjs` |
 | `src/components/panels/iching/BaguaCompassSvg.tsx` | 336 | — | 3 | `src/components/panels/iching/IchingBaguaCompassTab.tsx`, `src/components/panels/iching/IchingHexagramQueryBar.tsx`, `src/components/panels/IchingBaguaStudioPage.tsx` | `src/components/panels/iching/IchingBaguaCompassTab.tsx`, `src/components/panels/iching/IchingHexagramQueryBar.tsx`, `src/components/panels/IchingBaguaStudioPage.tsx` | `scripts/tests/01-classic-engines.mjs` |
 | `src/components/panels/iching/BronzeCoinCastRitual.tsx` | 402 | — | 1 | `src/components/panels/LiuYaoPanel.tsx` | `src/components/panels/LiuYaoPanel.tsx` | — |
 | `src/components/panels/iching/HeluoLishuStudioTab.tsx` | 646 | — | 1 | `src/components/panels/IchingBaguaStudioPage.tsx` | `src/components/panels/IchingBaguaStudioPage.tsx` | — |
@@ -277,7 +277,7 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `src/components/panels/LivingChartLabPanel.tsx` | 1535 | >1500L | 1 | `src/components/StudioAppClient.tsx` | `src/components/StudioAppClient.tsx` | `scripts/tests/02-living-chart.mjs` |
 | `src/components/panels/LivingChartStartupFeaturesStage.tsx` | 539 | — | 1 | `src/components/panels/LivingChartLabPanel.tsx` | `src/components/panels/LivingChartLabPanel.tsx` | — |
 | `src/components/panels/LivingChartWorkspaceNav.tsx` | 694 | — | 3 | `src/components/panels/living-chart/LivingChart3DObservatoryHero.tsx`, `src/components/panels/living-chart/LivingChartOnboardingGuide.tsx`, `src/components/panels/LivingChartLabPanel.tsx` | `src/components/panels/living-chart/LivingChart3DObservatoryHero.tsx`, `src/components/panels/living-chart/LivingChartOnboardingGuide.tsx`, `src/components/panels/LivingChartLabPanel.tsx` | `scripts/tests/04-editorial-guards.mjs` |
-| `src/components/panels/MasterOverviewPanel.tsx` | 2222 | >1500L | 1 | `src/components/StudioAppClient.tsx` | `src/components/StudioAppClient.tsx` | `scripts/tests/03-api-and-routes.mjs`, `scripts/tests/04-editorial-guards.mjs` |
+| `src/components/panels/MasterOverviewPanel.tsx` | 2222 | >1500L | 1 | `src/components/StudioAppClient.tsx` | `src/components/StudioAppClient.tsx` | `scripts/tests/04-editorial-guards.mjs` |
 | `src/components/panels/MetaphysicalLivingCoreCard.tsx` | 347 | — | 1 | `src/components/panels/LivingChartLabPanel.tsx` | `src/components/panels/LivingChartLabPanel.tsx` | — |
 | `src/components/panels/naming/CompanyNamingWorkspace.tsx` | 735 | — | 1 | `src/components/panels/NamingStudioPage.tsx` | `src/components/panels/NamingStudioPage.tsx` | — |
 | `src/components/panels/naming/NameDiceRollerCard.tsx` | 619 | — | 1 | `src/components/panels/NamingStudioPage.tsx` | `src/components/panels/NamingStudioPage.tsx` | — |
@@ -287,7 +287,7 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `src/components/panels/NatalKabbalahTreeSvg.tsx` | 637 | — | 1 | `src/components/panels/KabbalahStudioPage.tsx` | `src/components/panels/KabbalahStudioPage.tsx` | — |
 | `src/components/panels/NsCmV8IntelligenceCard.tsx` | 599 | — | 1 | `src/components/panels/LivingChartLabPanel.tsx` | `src/components/panels/LivingChartLabPanel.tsx` | — |
 | `src/components/panels/NsCmV9FrontierCard.tsx` | 737 | — | 1 | `src/components/panels/LivingChartLabPanel.tsx` | `src/components/panels/LivingChartLabPanel.tsx` | — |
-| `src/components/panels/overview/AiChartExportCard.tsx` | 90 | — | 0 | — | — | `scripts/tests/03-api-and-routes.mjs` |
+| `src/components/panels/overview/AiChartExportCard.tsx` | 87 | — | 0 | — | — | — |
 | `src/components/panels/overview/DailySkyRitualCard.tsx` | 451 | — | 1 | `src/components/panels/MasterOverviewPanel.tsx` | `src/components/panels/MasterOverviewPanel.tsx` | — |
 | `src/components/panels/overview/HumanManualCard.tsx` | 225 | — | 1 | `src/components/panels/MasterOverviewPanel.tsx` | `src/components/panels/MasterOverviewPanel.tsx` | `scripts/tests/04-editorial-guards.mjs` |
 | `src/components/panels/overview/OverviewModals.tsx` | 248 | — | 1 | `src/components/panels/MasterOverviewPanel.tsx` | `src/components/panels/MasterOverviewPanel.tsx` | — |
@@ -301,7 +301,7 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `src/components/panels/tarot/DailyTarotCard.tsx` | 382 | — | 2 | `src/components/panels/TarotPanel.tsx`, `src/features/tarot/views/TodayView.tsx` | `src/components/panels/TarotPanel.tsx`, `src/features/tarot/views/TodayView.tsx` | `scripts/tests/01-classic-engines.mjs`, `scripts/tests/04-editorial-guards.mjs` |
 | `src/components/panels/tarot/TarotAstroResonanceTab.tsx` | 316 | — | 1 | `src/components/panels/TarotPanel.tsx` | `src/components/panels/TarotPanel.tsx` | `scripts/tests/01-classic-engines.mjs` |
 | `src/components/panels/tarot/TarotCardCatalogPicker.tsx` | 329 | — | 2 | `src/components/panels/tarot/TarotPhysicalDeckModal.tsx`, `src/features/tarot/components/PhysicalReadingLoggerPanel.tsx` | `src/components/panels/tarot/TarotPhysicalDeckModal.tsx`, `src/features/tarot/components/PhysicalReadingLoggerPanel.tsx` | — |
-| `src/components/panels/tarot/TarotCardInspector.tsx` | 569 | — | 1 | `src/components/panels/TarotPanel.tsx` | `src/components/panels/TarotPanel.tsx` | `scripts/tests/03-api-and-routes.mjs` |
+| `src/components/panels/tarot/TarotCardInspector.tsx` | 569 | — | 1 | `src/components/panels/TarotPanel.tsx` | `src/components/panels/TarotPanel.tsx` | — |
 | `src/components/panels/tarot/TarotDeckAtlasModal.tsx` | 439 | — | 1 | `src/components/panels/TarotPanel.tsx` | `src/components/panels/TarotPanel.tsx` | — |
 | `src/components/panels/tarot/TarotFullSpreadReadingCard.tsx` | 209 | — | 1 | `src/components/panels/TarotPanel.tsx` | `src/components/panels/TarotPanel.tsx` | — |
 | `src/components/panels/tarot/tarotHelpers.tsx` | 400 | — | 5 | `src/components/panels/tarot/TarotCardInspector.tsx`, `src/components/panels/tarot/TarotFullSpreadReadingCard.tsx`, `src/components/panels/tarot/TarotReadingTabs.tsx`, `src/components/panels/tarot/TarotRitualStage.tsx` | `src/components/panels/tarot/TarotCardInspector.tsx`, `src/components/panels/tarot/TarotFullSpreadReadingCard.tsx`, `src/components/panels/tarot/TarotReadingTabs.tsx`, `src/components/panels/tarot/TarotRitualStage.tsx` | — |
@@ -359,10 +359,10 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `src/features/tarot/platform/capacitorBridge.ts` | 93 | — | 2 | `src/features/tarot/components/InteractiveCardFan.tsx`, `src/features/tarot/platform/webAdapter.ts` | `src/features/tarot/components/InteractiveCardFan.tsx`, `src/features/tarot/platform/webAdapter.ts` | — |
 | `src/features/tarot/platform/soundscapeEngine.ts` | 711 | — | 6 | `src/features/tarot/app/TarotAppShell.tsx`, `src/features/tarot/app/TarotProvider.tsx`, `src/features/tarot/platform/types.ts`, `src/features/tarot/platform/webAdapter.ts` | `src/features/tarot/app/TarotAppShell.tsx`, `src/features/tarot/app/TarotProvider.tsx`, `src/features/tarot/platform/types.ts`, `src/features/tarot/platform/webAdapter.ts` | — |
 | `src/features/tarot/platform/types.ts` | 99 | — | 5 | `src/features/tarot/app/AppSwitcherMenu.tsx`, `src/features/tarot/app/TarotAppShell.tsx`, `src/features/tarot/app/TarotProvider.tsx`, `src/features/tarot/platform/webAdapter.ts` | `src/features/tarot/app/AppSwitcherMenu.tsx`, `src/features/tarot/app/TarotAppShell.tsx`, `src/features/tarot/app/TarotProvider.tsx`, `src/features/tarot/platform/webAdapter.ts` | `scripts/tests/01-classic-engines.mjs`, `scripts/tests/02-living-chart.mjs`, `scripts/tests/04-editorial-guards.mjs` |
-| `src/features/tarot/platform/webAdapter.ts` | 190 | — | 1 | `src/features/tarot/app/TarotProvider.tsx` | `src/features/tarot/app/TarotProvider.tsx` | — |
+| `src/features/tarot/platform/webAdapter.ts` | 174 | — | 1 | `src/features/tarot/app/TarotProvider.tsx` | `src/features/tarot/app/TarotProvider.tsx` | — |
 | `src/features/tarot/views/AcademyResourcesLab.tsx` | 517 | — | 1 | `src/features/tarot/views/AcademyView.tsx` | `src/features/tarot/views/AcademyView.tsx` | — |
 | `src/features/tarot/views/AcademyView.tsx` | 2493 | >1500L | 1 | `src/features/tarot/app/TarotAppShell.tsx` | `src/features/tarot/app/TarotAppShell.tsx` | — |
-| `src/features/tarot/views/AchievementsSection.tsx` | 502 | — | 1 | `src/features/tarot/views/AcademyView.tsx` | `src/features/tarot/views/AcademyView.tsx` | — |
+| `src/features/tarot/views/AchievementsSection.tsx` | 479 | — | 1 | `src/features/tarot/views/AcademyView.tsx` | `src/features/tarot/views/AcademyView.tsx` | — |
 | `src/features/tarot/views/AtlasView.tsx` | 1633 | >1500L | 1 | `src/features/tarot/app/TarotAppShell.tsx` | `src/features/tarot/app/TarotAppShell.tsx` | — |
 | `src/features/tarot/views/FlashcardLabSection.tsx` | 502 | — | 1 | `src/features/tarot/views/AcademyView.tsx` | `src/features/tarot/views/AcademyView.tsx` | — |
 | `src/features/tarot/views/JournalView.tsx` | 903 | — | 1 | `src/features/tarot/app/TarotAppShell.tsx` | `src/features/tarot/app/TarotAppShell.tsx` | — |
@@ -410,7 +410,7 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `src/app/api/living-story-context/route.ts` | 294 | — | 0 | — | `/api/living-story-context` | — |
 | `src/app/api/mcp/route.ts` | 348 | — | 0 | — | `/api/mcp` | — |
 | `src/app/api/mcp-export/route.ts` | 94 | — | 0 | — | `/api/mcp-export` | — |
-| `src/app/api/push/subscribe/route.ts` | 112 | — | 0 | — | `/api/push/subscribe` | — |
+| `src/app/api/push/subscribe/route.ts` | 83 | — | 0 | — | `/api/push/subscribe` | — |
 | `src/app/api/story/admin/chapters/route.ts` | 120 | — | 0 | — | `/api/story/admin/chapters` | — |
 | `src/app/api/supabase/health/route.ts` | 56 | — | 0 | — | `/api/supabase/health` | — |
 | `src/app/api/tarot/route.ts` | 86 | — | 0 | — | `/api/tarot` | — |
@@ -441,7 +441,7 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `scripts/test-engines.mjs` | 128 | — | 0 | — | — | — |
 | `scripts/tests/01-classic-engines.mjs` | 3609 | >1500L | 0 | — | — | — |
 | `scripts/tests/02-living-chart.mjs` | 1215 | — | 0 | — | — | — |
-| `scripts/tests/03-api-and-routes.mjs` | 758 | — | 0 | — | — | — |
+| `scripts/tests/03-api-and-routes.mjs` | 710 | — | 0 | — | — | — |
 | `scripts/tests/04-editorial-guards.mjs` | 1157 | — | 0 | — | — | — |
 | `scripts/tests/05-golden-and-fuzz.mjs` | 489 | — | 0 | — | — | — |
 | `scripts/tests/06-story-parser.mjs` | 107 | — | 1 | `scripts/tests/03-api-and-routes.mjs` | — | `scripts/tests/03-api-and-routes.mjs` |
@@ -460,7 +460,6 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `npm run docs:check` | 檢查 L0 快照與 AUTO-SYNC 零漂移 | 否 | docs:check / sync:audit |
 | `npm run docs:sync` | 重產 PROJECT_STATE 與 AUTO-SYNC 區塊 | 否 | 文件同步 |
 | `npm run gate` | verify + build + test:e2e | 否 | 視覺／路由批 |
-| `npm run godot:export:web` | mkdir -p public/living-app/godot && godot --headless --path godot-genshu --export-release "Web" ../public/living-app/godot/index.html | 否 | 見 package.json |
 | `npm run kb:audit` | 離線稽核典籍模組與條目 | 否 | verify / verify:fast |
 | `npm run kb:sync` | 線上同步 GitHub 研究目錄與 manifest | 是（GITHUB_TOKEN 或 gh auth） | 詞庫維運 |
 | `npm run lint` | Next.js lint | 否 | 可選 |

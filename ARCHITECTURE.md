@@ -2,7 +2,7 @@
 
 本文件是 **GENSHU · 玄樞**（`https://www.genshu.app/`，GitHub `AioliaKnight/GENSHU`）的系統架構與單向分層權威參考。即時版號、模組數、路由與 API 清單以 [`docs/PROJECT_STATE.generated.md`](./docs/PROJECT_STATE.generated.md) 為準；分層檔案、行數、相容 shim 與 `>1500L` 警示以 [`docs/CODEBASE_MAP.generated.md`](./docs/CODEBASE_MAP.generated.md) 為準。代理開工契約見廠商中立的 [`AGENTS.md`](./AGENTS.md)（Muse／Codex／一般代理）；Gemini 由 [`GEMINI.md`](./GEMINI.md) 轉入；Cursor 由 [`.cursor/rules/genshu-core.mdc`](./.cursor/rules/genshu-core.mdc) 轉入。開發劇本與 20 頁擁有權見 [`docs/AI_DEVELOPER_GUIDE.md`](./docs/AI_DEVELOPER_GUIDE.md)；任務分流見 [`docs/AGENT_ROUTING.md`](./docs/AGENT_ROUTING.md)；品牌規範見 [`BRAND_CIS.md`](./BRAND_CIS.md)。歷史里程碑見 [`CHANGELOG.md`](./CHANGELOG.md)。
 
-頂層資訊架構為三層：`/` 產品介紹 × `/home` APP 首頁 × `/brand` 品牌故事，加上 20 條 SSG 專館、`/wiki`、`/onboarding`、`/tarot-app`（含 78 張靜態牌典頁）、`/login` 與法務頁。
+頂層資訊架構為三層：`/` 產品介紹 × `/home` APP 首頁 × `/brand` 品牌故事，加上 20 條 SSG 專館、`/wiki`、`/onboarding`、`/tarot-app`（含 78 張靜態牌典頁）、`/home-direction` 家居方位、`/story` 小說（`story.genshu.app`）、`/living-app`《玄樞物語》原生網頁卡牌 RPG、`/login` 與法務頁。Godot 專案（`godot-genshu/`）已於 2026-12-28 刪除，`/living-app` 只跑原生星圖引擎。
 
 ---
 
@@ -23,7 +23,7 @@ flowchart TB
     API_KB["GET /api/kb"]
     API_Div["POST /api/tarot · /api/liuyao · /api/compat-timing"]
     API_MCP["GET/POST /api/mcp · POST /api/mcp-export"]
-    API_Ops["health · checkout · auth · backup · push · stripe webhook"]
+    API_Ops["health · checkout · auth · backup · push · newebpay webhook/return"]
   end
 
   subgraph Deterministic["Pure Deterministic Core (04-editorial-guards Layer DAG)"]
@@ -69,6 +69,8 @@ src/lib/data/  ──(純資料，零反向依賴)──▶  src/lib/utils/  ─
 | :--- | :--- |
 | `src/app/` | App Router、動態 OG、母子站 SSOT（`src/lib/seoRoutes.ts` → `sitemap.ts` / `robots.ts` / `llms*.txt`）、`src/proxy.ts` Supabase SSR Session |
 | `src/features/tarot/` | 同源雙殼塔羅子應用（`core/` · `platform/` · `brand/` · `views/` · `components/` · `app/`）；規格見 [`docs/TAROT_APP_ARCHITECTURE.md`](./docs/TAROT_APP_ARCHITECTURE.md) |
+| `src/features/genshu-game/` | `/living-app`《玄樞物語》原生 2D 星圖卡牌 RPG（engine/scenes/theme）；命盤資料經 `/api/living-story-context` 注入；無外部遊戲引擎專案 |
+| `src/app/home-direction/` · `src/app/story/` | 家居方位 SEO 工具頁（命卦＋八宅游年）；小說書架／閱讀器（`story.genshu.app` rewrite 至 `/story`） |
 | `src/components/panels/` | 專館面板；`next/dynamic(..., { ssr: false })` 分割；禁止匯入 `@/app/*` |
 | `src/components/common/` · `layout/` | 共用殼、`SiteMasthead`、互斥 5 格 `MobileBottomNav` |
 | `src/lib/types/` | `core` / `eastern` / `western` / `tarotRunes` / `synthesis`，經 `src/lib/types.ts` 再匯出 |
@@ -92,7 +94,7 @@ src/lib/data/  ──(純資料，零反向依賴)──▶  src/lib/utils/  ─
 | :--- | :--- |
 | 應用框架 | Next.js 16 App Router + Turbopack；React 19；TypeScript `strict`；Node `>= 22` |
 | 確定性核心 | 零外部 LLM。天文曆法與 108 座離線詞庫實算；`lunar-typescript` 輸出先經 `toTraditionalDaoistText()` |
-| 樣式與動效 | Tailwind CSS v4 CIS v7.5 語意變數；Framer Motion 僅 `m` + async `LazyMotion` |
+| 樣式與動效 | Tailwind CSS v4 CIS v7.5 語意變數；Framer Motion 僅 `m` + async `LazyMotion`；Anime.js 5.1.0（`animejs`）動態 import 只進活盤 chunk（星河描繪／星點），reduced-motion 靜止、載入失敗完整顯示；評估紀錄見 `docs/DEVIATIONS.md` |
 | 儲存 | 本機優先 `storage.ts` + `vaultDB.ts`；選用 Supabase Auth + RLS |
 | 探索層 | `/api/mcp` 與 `/llms.txt` 提供確定性事實層，供外部助理引用 |
 | 驗證 | 閘門選擇見 [`AGENTS.md`](./AGENTS.md)；套件矩陣見 [`docs/README.md`](./docs/README.md) |

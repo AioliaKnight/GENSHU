@@ -67,7 +67,7 @@ function sanitizePsychAnswers(raw: unknown): PsychSuiteAnswers {
 /**
  * GET /api/living-story-context
  * Self-documenting read-only contract & 12-palace story room catalog for external game engines
- * (Unity, Godot, Unreal, Ren'Py).
+ * (game clients).
  */
 export async function GET(request: Request) {
   const rl = checkRateLimit(request, {

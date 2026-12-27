@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import "./theme/astrolabeTheme.css";
 import { createStarterDeck, mapElementToTheme } from "./engine/cardCatalog";
 import { buildDailyRunModifier, CAMPAIGN_CHAPTERS } from "./engine/campaignData";
@@ -77,11 +77,6 @@ export function GenshuGameHost() {
   const [loadingChart, setLoadingChart] = useState(false);
   const [chartNotice, setChartNotice] = useState<string | null>(null);
 
-  // Godot 4 Web Runtime Auto-Detection & Bridge
-  const [godotUrl, setGodotUrl] = useState<string | null>(null);
-  const [useGodotRuntime, setUseGodotRuntime] = useState(false);
-  const [godotReady, setGodotReady] = useState(false);
-  const godotIframeRef = useRef<HTMLIFrameElement | null>(null);
 
   const dailyModifier = useMemo(
     () => buildDailyRunModifier(profile.dailyPalace),
@@ -124,81 +119,8 @@ export function GenshuGameHost() {
     }
   }, [save, hydrated]);
 
-  // Probe Godot 4 Web Export availability (env URL or local public/living-app/godot/index.html)
-  useEffect(() => {
-    const envUrl = process.env.NEXT_PUBLIC_GODOT_GAME_URL;
-    if (envUrl) {
-      setGodotUrl(envUrl);
-      return;
-    }
-    const controller = new AbortController();
-    fetch("/living-app/godot/index.html", { method: "HEAD", signal: controller.signal })
-      .then((res) => {
-        if (!controller.signal.aborted && res.ok) {
-          setGodotUrl("/living-app/godot/index.html");
-        }
-      })
-      .catch(() => {
-        // Godot web build not exported yet; stay in native 2D Astrolabe engine
-      });
-    return () => {
-      controller.abort();
-    };
-  }, []);
-
-  const pushContextToGodot = useCallback(
-    (targetProfile: NatalGameProfile, targetTheme: ElementKey) => {
-      const win = godotIframeRef.current?.contentWindow;
-      if (!win) return;
-      win.postMessage(
-        {
-          type: "GENSHU_NATAL_INIT",
-          payload: {
-            playerName: targetProfile.playerName,
-            dayMasterLabel: `${targetProfile.dayMasterGan}${targetProfile.dayMasterElement}`,
-            dayMasterElement: targetProfile.dayMasterElement,
-            soulTarotName: targetProfile.soulTarotName,
-            keyAspectLabel: targetProfile.keyAspectLabel,
-            dailyPalace: targetProfile.dailyPalace,
-          },
-        },
-        "*",
-      );
-      win.postMessage({ type: "GENSHU_SET_THEME", payload: { themeId: targetTheme } }, "*");
-    },
-    [],
-  );
-
-  // Listen to Godot 4 JavaScriptBridge postMessage events
-  useEffect(() => {
-    const onMessage = (ev: MessageEvent) => {
-      const data = ev.data;
-      if (!data || typeof data !== "object" || typeof data.type !== "string") return;
-      if (data.type === "GENSHU_GODOT_READY") {
-        setGodotReady(true);
-        pushContextToGodot(profile, save.activeTheme);
-      } else if (data.type === "GENSHU_CHAPTER_CLEAR" && data.payload) {
-        const chId = Number(data.payload.chapterId || 0);
-        const rec = Boolean(data.payload.reconciled);
-        if (chId > 0) {
-          setSave((prev) => ({
-            ...prev,
-            clearedChapters: prev.clearedChapters.includes(chId) ? prev.clearedChapters : [...prev.clearedChapters, chId],
-            reconciledChapters: rec && !prev.reconciledChapters.includes(chId) ? [...prev.reconciledChapters, chId] : prev.reconciledChapters,
-          }));
-        }
-      }
-    };
-    window.addEventListener("message", onMessage);
-    return () => window.removeEventListener("message", onMessage);
-  }, [profile, save.activeTheme, pushContextToGodot]);
-
   const handleSelectTheme = (theme: ElementKey) => {
     setSave((prev) => ({ ...prev, activeTheme: theme }));
-    godotIframeRef.current?.contentWindow?.postMessage(
-      { type: "GENSHU_SET_THEME", payload: { themeId: theme } },
-      "*",
-    );
   };
 
   const handleCalibrateBirthChart = async (e: React.FormEvent) => {
@@ -246,7 +168,6 @@ export function GenshuGameHost() {
       setProfile(nextProfile);
       window.localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(nextProfile));
       setSave((prev) => ({ ...prev, activeTheme: theme }));
-      pushContextToGodot(nextProfile, theme);
       setChartNotice(`已完成排盤校準：日主 ${nextProfile.dayMasterGan}${nextProfile.dayMasterElement}，自動套用專屬主題並鑄造本命塔羅【${nextProfile.soulTarotName}】金卡。`);
     } catch {
       setChartNotice("離線模式：已套用預設觀星行者命盤參數，仍可完整遊玩 12 章與卡牌構築。");
@@ -405,41 +326,8 @@ export function GenshuGameHost() {
 
   return (
     <div className="ast-root" data-astrolabe-theme={save.activeTheme}>
-      {/* Optional Godot 4 Web Runtime Switcher Banner when Godot Web export is detected */}
-      {godotUrl && (
-        <div
-          className="px-4 py-2 flex items-center justify-between text-xs border-b"
-          style={{ background: "rgba(14 22 40 / 0.96)", borderColor: "var(--ast-brass-soft)" }}
-        >
-          <span style={{ color: "var(--ast-brass)" }}>
-            偵測到 Godot 4 WebAssembly 執行檔（{godotReady ? "JavaScriptBridge 已連線" : "可即時切換"}）
-          </span>
-          <button
-            type="button"
-            onClick={() => setUseGodotRuntime((v) => !v)}
-            className="ast-btn-ghost px-3 py-1 text-xs"
-          >
-            {useGodotRuntime ? "切回原生星圖網頁引擎" : "啟動 Godot 4 Web 引擎"}
-          </button>
-        </div>
-      )}
-
-      {/* Mode 1: Godot 4 WebAssembly Full-Viewport Iframe */}
-      {godotUrl && useGodotRuntime ? (
-        <div className="w-full h-[calc(100dvh-40px)] relative">
-          <iframe
-            ref={godotIframeRef}
-            src={godotUrl}
-            title="GENSHU CHRONICLES Godot 4 Runtime"
-            className="w-full h-full border-0"
-            allow="fullscreen; autoplay"
-            onLoad={() => pushContextToGodot(profile, save.activeTheme)}
-          />
-        </div>
-      ) : (
-        /* Mode 2: Native Original Astrolabe 2D Engine (Immediate Zero-Wait Playability) */
-        <>
-          {scene === "starmap" && (
+      <>
+        {scene === "starmap" && (
             <StarMapScene
               profile={profile}
               save={save}
@@ -497,8 +385,7 @@ export function GenshuGameHost() {
               onBack={() => setScene("starmap")}
             />
           )}
-        </>
-      )}
+      </>
 
       {/* Birth Chart Calibration Modal */}
       {showBirthModal && (

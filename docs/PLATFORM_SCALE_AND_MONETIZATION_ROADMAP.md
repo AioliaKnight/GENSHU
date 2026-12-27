@@ -1,13 +1,15 @@
 # GENSHU · 玄樞｜全平台架構演進、帳號登入、金流訂閱與台灣營運規劃書
 
+> **金流實作狀態（2026-12-28 對齊）**：藍新 NewebPay EPG 快速付款 checkout、AES/SHA256 webhook 與 return handler 已實作進 main（`src/lib/newebpay.ts`、`/api/webhooks/newebpay`、`/api/webhooks/newebpay/return`）；個人會員與商店「GENSHU　玄樞」已建立、收款帳戶已設定，商店審核約 1–2 個工作天、會員信箱未認證，尚無證據已可正式收款；履約冪等與退款規則上線前須再驗。先只賣單次深度報告、免費排盤保留、不做自動續訂。**Paddle／Polar 不推**：兩者對命理／占卜類別有限制或禁止（2026-12-27 研究結論），不可包裝規避；Stripe 不支援台灣商家直接開戶。海外收款待有合規主體再議，下文 Paddle 字樣一律以本段為準。
+
 > **文件狀態**：規劃基準版（已同步至專案正式上線網域 `https://www.genshu.app/` 基準）  
 > **適用範圍**：Web（Next.js App Router PWA）＋ 未來雙系統 App（iOS / Android）之帳號體系、跨平台訂閱制、金流架構、前端演進與台灣營運主體決策參考。  
 > **文件導覽**：[全倉文件總索引 (`docs/README.md`)](./README.md) ｜ [品牌口吻與調性準則 (`BRAND_VOICE_AND_TONE.md`)](./BRAND_VOICE_AND_TONE.md) ｜ [AI 開發者圖譜 (`AI_DEVELOPER_GUIDE.md`)](./AI_DEVELOPER_GUIDE.md) ｜ [商業藍圖 (`BUSINESS_BLUEPRINT.md`)](./BUSINESS_BLUEPRINT.md)
 
 <!-- AUTO-SYNC:ROADMAP-BASELINE:START -->
-## 1. 現行系統基準（v12.406）與待解瓶頸
+## 1. 現行系統基準（v12.407）與待解瓶頸
 
-截至 `v12.406`（`package.json 12.406.0` · SW `v83` · 104 座引擎 · 108 座詞庫 `3956.1 KB / 60,405 行` · 246 個公開路由 · 22 支 API），專案已完成以下關鍵地基：
+截至 `v12.407`（`package.json 12.407.0` · SW `v83` · 104 座引擎 · 108 座詞庫 `3956.1 KB / 60,405 行` · 246 個公開路由 · 22 支 API），專案已完成以下關鍵地基：
 <!-- AUTO-SYNC:ROADMAP-BASELINE:END -->
 
 - **零外部 AI 依賴的確定性架構**：全站已完全移除天機顧問（`/api/consult`、`MasterConsultantModal`）與外部 LLM（`OPENAI_*`）串接；核心排盤與塔羅占卜 100% 離線確定性運算，達成毫秒級推演與零 Token 成本。
@@ -184,7 +186,7 @@ create table public.divination_logs (
 | 管道 | 推薦金流方案 | 實質抽成 | 主力商品定位 | 專案對接端點 |
 | :--- | :--- | :---: | :--- | :--- |
 | **網站（台灣主力）** | 藍新金流 / 綠界（信用卡、定期定額、LINE Pay） | 約 2.2%–2.8% | 月/年繳訂閱、單次深度命書買斷 | `POST /api/checkout` ＋ `/api/webhooks/ecpay`（或 `newebpay`） |
-| **網站（海外收款）** | **Paddle / Lemon Squeezy**（MoR 代收代繳全球稅）或海外主體 Stripe | 約 5% + 固定費（MoR）／約 2.9%（Stripe） | 海外華人訂閱、Apple Pay | `POST /api/checkout` ＋ `/api/webhooks/paddle` |
+| **網站（海外收款）** | 暫緩（Paddle／Polar 命理類別限制不推，見文首）；海外主體 Stripe 待議 | 約 5% + 固定費（MoR）／約 2.9%（Stripe） | 海外華人訂閱、Apple Pay | `POST /api/checkout` ＋ `/api/webhooks/paddle` |
 | **iOS / Android App** | Apple IAP ＋ Google Play Billing（統一由 **RevenueCat** 託管） | **15%**（申請中小企業計畫後，年營收 100 萬美元內適用） | App 內一鍵訂閱 Pro / Master | `/api/webhooks/revenuecat` |
 
 - **實務提醒**：

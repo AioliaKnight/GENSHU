@@ -1,6 +1,6 @@
 {
   "name": "mingli-studio",
-  "version": "12.406.0",
+  "version": "12.407.0",
   "private": true,
   "description": "GENSHU · 玄樞 — 整合八字、紫微斗數、京房六爻、運勢K線、奇門西占、活盤覺察與東西十脈交叉論證的確定性自我覺察平台",
   "scripts": {
@@ -27,8 +27,7 @@
     "design:audit": "node scripts/audit-design-tokens.mjs",
     "verify:fast": "node scripts/verify.mjs --fast",
     "gate": "node scripts/verify.mjs && npm run build && npm run test:e2e",
-    "rag": "node scripts/rag-query.mjs",
-    "godot:export:web": "mkdir -p public/living-app/godot && godot --headless --path godot-genshu --export-release \"Web\" ../public/living-app/godot/index.html"
+    "rag": "node scripts/rag-query.mjs"
   },
   "dependencies": {
     "@opentelemetry/api": "^1.9.1",

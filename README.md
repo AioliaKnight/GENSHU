@@ -4,7 +4,7 @@
 *The Human Operating Manual — East-West Scientific & Classical Synthesis*  
 **正式官網**：[https://www.genshu.app/](https://www.genshu.app/)  
 <!-- AUTO-SYNC:README-BASELINE:START -->
-**目前版本**：`v12.406`（`package.json 12.406.0` · SW `v83` · **104** 座確定性引擎 · **108** 座已稽核原典與敘事詞庫 `3956.1 KB / 60,405 行` · **246** 個公開 SEO/GEO 路由 · **22** 支 API · **132** 題塔羅測驗）
+**目前版本**：`v12.407`（`package.json 12.407.0` · SW `v83` · **104** 座確定性引擎 · **108** 座已稽核原典與敘事詞庫 `3956.1 KB / 60,405 行` · **246** 個公開 SEO/GEO 路由 · **22** 支 API · **132** 題塔羅測驗）
 <!-- AUTO-SYNC:README-BASELINE:END -->
 
 > **品牌核心宗旨**：**「一陽一陰謂之道，去繁存真謂之樞。」** **`GEN`** 代表出生原點與命理新世代（Generation），**`SHU`** 音同「書」（東西方活體百科）而字落「樞」（統籌串聯的核心中樞）。**GENSHU · 玄樞**以零誤差真太陽時與天文星曆實算立骨，整合 **108 座東西方古典原典**（即時規模見 `kbManifest.generated.ts`），讓東方五脈與西方五脈展開**跨文明交互驗證**；並透過**活盤實驗室長期回饋**與 **MCP AI 就緒事實層**，串連命理新世代，持續研發屬於 **AI 世代的新一代現代命理學**。
@@ -32,7 +32,8 @@
 | **03 · 東方五脈** | 華夏古典實證與術數專館 | 子平八字（`/bazi`，含 BaziQA v2.3.0 晚子時雙日柱×邊界三時辰校盤×薄／厚 AI 匯出）、紫微斗數（`/ziwei`）、易經八卦×梅花×河洛理數（`/iching`）、奇門遁甲×大六壬×玄空飛星（`/timing`）、京房六爻（`/liuyao`） |
 | **04 · 西方五脈** | 西洋星曆、原型與神秘學 | VSOP87 天文星盤×七政四餘×ACG（`/natal`）、人類圖×基因天命（`/humandesign`）、78 張實圖偉特塔羅（`/tarot` ＋ 獨立五分頁子品牌 App `/tarot-app` 與 78 張靜態牌典頁 `/tarot-app/cards/[cardId]`，含 132 題 11 模式學院、黃金黎明 36 旬度、3D SRS 翻卡、圖像化逆位九式與 3 軌 AI 無縫療癒配樂）、3D 卡巴拉生命之樹（`/kabbalah`）、古弗薩克盧恩×畢達哥拉斯靈數（`/runes`，含 3×3 十字／奧丁九界／圓形擲石布／古諾斯發音） |
 | **05 · 典籍檢索** | 百科教育與工具總覽 | 全站 108 座古籍原典與 160 條術語百科速查（⌘K）、統一頂部導覽 `SiteMasthead`、活盤 52 題沉浸式儀式與白話張力詞庫、母子站 SSOT SEO×GEO（`src/lib/seoRoutes.ts` 統一同步 28 主子站路由＋78 張塔羅牌典頁至 `sitemap.xml`、`/llms.txt`、`/llms-full.txt`）、全卷工坊總覽（`/tools`） |
-| **06 · 命理小工具** | 高流量造物工坊與電商入口 | 開運水晶手串工坊（`/crystal`）、東西合璧符印鎖屏與微刺青工坊（`/bindrune`）、萬字級康熙五格、反通膨新生兒與公司品牌命名工坊（`/naming`） |
+| **06 · 命理小工具** | 高流量造物工坊與電商入口 | 開運水晶手串工坊（`/crystal`）、東西合璧符印鎖屏與微刺青工坊（`/bindrune`）、萬字級康熙五格、反通膨新生兒與公司品牌命名工坊（`/naming`）、家居方位命卦八宅（`/home-direction`，免費四好方位白話標籤、完整宅盤報告規劃中） |
+| **07 · 子站與遊戲** | 獨立入口、不進二十專館導覽 | 小說《玄樞 起源》（`story.genshu.app`，書架與閱讀器）、《玄樞物語》星圖渾天 2D 命理卡牌 RPG（`/living-app`，原生網頁引擎 `src/features/genshu-game/`，接 `/api/living-story-context` 真命盤資料；Godot 專案已於 2026-12-28 刪除） |
 
 ---
 
@@ -54,7 +55,7 @@
 
 ## 技術規格與品質稽核（CIS v7.5）
 
-- **技術棧**：Next.js `16.5.1`（App Router + Turbopack + Edge SWR Caching）+ React `19.1` + TypeScript `5.8`（`strict: true`）+ Tailwind CSS `4.3`（Oxide）+ Framer Motion `15`（Async `LazyMotion` `domMax` + `strict` 全站 `m.*` 零冗餘打包）+ Recharts `3` + Three.js `0.187` + Radix UI + `astronomy-engine`／`iztro`／`lunar-typescript`／`perfect-freehand`。
+- **技術棧**：Next.js `16.5.1`（App Router + Turbopack + Edge SWR Caching）+ React `19.1` + TypeScript `5.8`（`strict: true`）+ Tailwind CSS `4.3`（Oxide）+ Framer Motion `15`（Async `LazyMotion` `domMax` + `strict` 全站 `m.*` 零冗餘打包）+ Anime.js `5.1.0`（`animejs`，MIT 零依賴，動態 import 只進活盤 chunk 做星河曲線描繪與星點亮起，尊重 `prefers-reduced-motion`；Motion／Konva／gifenc 評估後不引入，理由見 `docs/DEVIATIONS.md`）+ Recharts `3` + Three.js `0.187` + Radix UI + `astronomy-engine`／`iztro`／`lunar-typescript`／`perfect-freehand`。
 - **確定性引擎核心與潔淨分層**：零外部資料庫依賴、零 LLM 幻覺風險；核心分層為 `src/lib/utils/`（`mathCore`／`astroCore`／`ganZhiCore` 單一來源）、`src/lib/engines/`（含 `living-chart/` 計算命理子套件、跨派系衝突仲裁圖譜與四幕敘事整理引擎）、`src/lib/renderers/`（手串與古風印卡渲染層）與 108 座離線古典原典／實戰敘事資料庫（即時統計見 [`kbManifest.generated.ts`](./src/lib/data/kbManifest.generated.ts)）。
 - **雙軌閱讀視角與漸進式降噪介面**：全站同步「生活敘事／雙軌全覽／專業訊號」三段視角切換，兼顧一般讀者的零術語白話年度長信與專業命理師的高信噪比 `SIG-*` 核帳總表，並透過 `ProgressiveDrawer` 宣紙摺頁控制視覺密度。
 - **視覺識別與字型規範（CIS v7.5）**：統一聚焦「**青瓷底（`#3A6D66`）× 白底（`#FFFFFF`/`#F7F2E8`）× 黑底（`#141311` × `#DFC79A`）**」純淨三大官方基底 LOGO（9 件核心 SVG ＋ 1080×1350 三基底分享印卡 ＋ A4 白底列印信頭 ＋ Master 黑金卷宗；`Cinzel` + `Cormorant Garamond` + `Noto Serif TC` + 自託管 `Erilaz` 古盧恩碑文字型，詳見 [`BRAND_CIS.md`](./BRAND_CIS.md) 與 `./BRAND_CIS.md`）。

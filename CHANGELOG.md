@@ -2,6 +2,12 @@
 
 > Active recent releases (`v12.230`–latest). Older historical releases are preserved in [`docs/archive/CHANGELOG_ARCHIVE.md`](./docs/archive/CHANGELOG_ARCHIVE.md).
 
+## [12.407.0] - 2026-12-28
+### Removed
+- **刪除 Godot 專案**：Lee 指示。移除 `godot-genshu/` 全專案（16 檔）、`godot:export:web` script 與 `/living-app` 的 Godot runtime 偵測／iframe 切換；《玄樞物語》只保留原生星圖網頁引擎，`public/living-app/astrolabe/` 資產保留。
+### Fixed
+- **文件四處漂移對齊**：README／ARCHITECTURE／FRONTEND_ROUTES 正文補 `/home-direction`、`/living-app`、`/story` 路由敘事；技術棧補 Anime.js 5.1.0（`animejs`）活盤動畫與不引入 Motion／Konva／gifenc 理由；商業藍圖與平台路線圖補藍新實作狀態（checkout/webhook/return 已進 main、商店審核與信箱認證未完成不宣稱可收款）並同步 Paddle／Polar 命理類別限制不推結論；`SITE_RELEASE_LASTMOD` 更新至 2026-12-28。引擎與典籍零改動。
+
 ## [12.406.0] - 2026-12-28
 ### Removed
 - **刪除 `/2027` 頁面與組件**：Lee 指示刪除。移除 `src/app/2027/` 與 `src/components/year2027/` 全組件、`seoRoutes` 的 /2027 路由註冊與 metadata builder、masthead currentPath 型別；sitemap 不再收錄該路由（247→246）。引擎與典籍零改動。

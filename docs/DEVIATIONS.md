@@ -40,3 +40,5 @@
 - 2026-12-25：UI-1／UI-2 前台露出既有 108 詞庫，不新增詞庫檔。客戶端只吃引擎附上的精簡視圖或既有已匯入查詢結果；`ClassicalProseBlock` 零詞庫匯入。既有字串欄位維持不變，避免打斷引擎與多樣性測試。
 - 2026-12-25：`/wiki` 書案圖恢復原生 `aspect-[16/9]`，完整露出 `wiki-archive-scroll.jpg`，不再沿用先前為首屏搜尋而裁成的 `16/7`／`24/8`。六大專論維持本頁綜論、不另開 slug，以免百科靜態頁數與 sitemap 計數漂移。`soften()` 只改寫整詞恐嚇用語，古典術語複合詞保持原字。
 - 2026-12-27：動畫函式庫評估（Motion／Anime.js／Konva／gifenc）只引入 Anime.js 5.1.0（MIT、零依賴）。Motion 為 framer-motion 15 的包裝層、專案已有 38 檔 LazyMotion 用法，引入只多一層重複；Konva 需再加 react-konva 且無拖曳編輯器需求，既有 canvas 手寫足夠；gifenc 2022 後停滯且站內無 GIF 匯出出口，留沙盒做社群素材。Anime.js 以動態 import 只進活盤 chunk，做星河主曲線描繪入場與星點依序亮起，尊重 prefers-reduced-motion，載入失敗保持靜態完整曲線。
+- 2026-12-28：刪除 Godot 專案 `godot-genshu/`（16 檔）與 `godot:export:web` script、`/living-app` 的 Godot runtime 偵測／iframe 切換。`/living-app` 只保留原生星圖網頁引擎；`public/living-app/astrolabe/` 資產保留。
+- 2026-12-28：金流文件對齊實作。藍新 checkout/webhook/return 已進 main，商店審核與信箱認證未完成前不宣稱可收款；Paddle／Polar 因命理類別限制不推，商業藍圖舊 Paddle 規劃以此為準。
