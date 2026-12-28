@@ -263,7 +263,7 @@ export function CrystalBraceletStudio({
                 setTargetElements(initialTargets);
                 regenerate(initialTargets, wristCm, beadMm, pattern);
               }}
-              className="px-3 py-1.5 rounded-xl btn-imperial text-xs font-bold cursor-pointer inline-flex items-center gap-1.5 shrink-0"
+              className="px-3 py-1.5 rounded-xl btn-imperial text-xs font-semibold cursor-pointer inline-flex items-center gap-1.5 shrink-0"
             >
               <Sparkles className="w-3.5 h-3.5" />
               依我八字喜用（{initialTargets.join("、")}）配串
@@ -273,7 +273,7 @@ export function CrystalBraceletStudio({
 
         {/* Five Element Target Selector */}
         <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-[var(--border-subtle)]">
-          <span className="text-[11.5px] font-bold text-[var(--text-muted)] mr-0.5">
+          <span className="text-[length:var(--type-meta)] font-semibold text-[var(--text-muted)] mr-0.5">
             手串補強五行：
           </span>
           {ALL_FIVE_ELEMENTS.map((el) => {
@@ -285,7 +285,7 @@ export function CrystalBraceletStudio({
                 key={el}
                 type="button"
                 onClick={() => handleToggleElement(el)}
-                className={`px-2.5 py-1 rounded-xl text-xs font-bold cursor-pointer transition-all inline-flex items-center gap-1 border ${
+                className={`px-2.5 py-1 rounded-xl text-xs font-semibold cursor-pointer transition-all inline-flex items-center gap-1 border ${
                   active
                     ? "pill-gold border-[var(--accent-gold)] "
                     : "surface-card border-[var(--border-subtle)] text-[var(--text-muted)]"
@@ -343,7 +343,7 @@ export function CrystalBraceletStudio({
               <button
                 type="button"
                 onClick={() => regenerate(targetElements, wristCm, beadMm, pattern)}
-                className="text-[11.5px] px-2 py-1 rounded-lg surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer inline-flex items-center gap-1"
+                className="text-[length:var(--type-meta)] px-2 py-1 rounded-lg surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer inline-flex items-center gap-1"
               >
                 <RotateCcw className="w-3 h-3" />
                 重排
@@ -375,7 +375,7 @@ export function CrystalBraceletStudio({
           <div className="space-y-2.5 text-xs">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <div className="surface-elevated rounded-xl p-2.5 space-y-1.5">
-                <div className="flex items-center justify-between text-[11.5px]">
+                <div className="flex items-center justify-between text-[length:var(--type-meta)]">
                   <span className="font-bold text-[var(--text-muted)] flex items-center gap-1">
                     <Ruler className="w-3 h-3 tone-gold" /> 淨手圍
                   </span>
@@ -397,7 +397,7 @@ export function CrystalBraceletStudio({
               </div>
 
               <div className="surface-elevated rounded-xl p-2.5 space-y-1.5">
-                <div className="text-[11.5px] font-bold text-[var(--text-muted)]">水晶珠徑（mm）</div>
+                <div className="text-[length:var(--type-meta)] font-semibold text-[var(--text-muted)]">水晶珠徑（mm）</div>
                 <div className="grid grid-cols-3 gap-1">
                   {[6, 8, 10].map((mm) => (
                     <button
@@ -407,7 +407,7 @@ export function CrystalBraceletStudio({
                         setBeadMm(mm);
                         regenerate(targetElements, wristCm, mm, pattern);
                       }}
-                      className={`py-1 rounded-lg text-[11.5px] font-bold cursor-pointer ${
+                      className={`py-1 rounded-lg text-[length:var(--type-meta)] font-semibold cursor-pointer ${
                         beadMm === mm ? "btn-imperial" : "surface-card text-[var(--text-muted)]"
                       }`}
                     >
@@ -420,7 +420,7 @@ export function CrystalBraceletStudio({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <div className="space-y-1">
-                <div className="text-xs font-bold text-[var(--text-muted)] flex items-center gap-1">
+                <div className="text-xs font-semibold text-[var(--text-muted)] flex items-center gap-1">
                   <Layers className="w-3 h-3 tone-gold" /> 排列樣式
                 </div>
                 <div className="grid grid-cols-2 gap-1">
@@ -432,7 +432,7 @@ export function CrystalBraceletStudio({
                         setPattern(p.id);
                         regenerate(targetElements, wristCm, beadMm, p.id);
                       }}
-                      className={`py-1.5 rounded-lg text-xs font-bold cursor-pointer border ${
+                      className={`py-1.5 rounded-lg text-xs font-semibold cursor-pointer border ${
                         pattern === p.id
                           ? "pill-gold border-[var(--accent-gold)]"
                           : "surface-elevated border-[var(--border-subtle)] text-[var(--text-muted)]"
@@ -445,7 +445,7 @@ export function CrystalBraceletStudio({
               </div>
 
               <div className="space-y-1">
-                <div className="text-xs font-bold text-[var(--text-muted)]">金屬隔珠材質</div>
+                <div className="text-xs font-semibold text-[var(--text-muted)]">金屬隔珠材質</div>
                 <div className="grid grid-cols-3 gap-1">
                   {(
                     [
@@ -458,7 +458,7 @@ export function CrystalBraceletStudio({
                       key={id}
                       type="button"
                       onClick={() => setSpacerMetal(id)}
-                      className={`py-1.5 rounded-lg text-xs font-bold cursor-pointer border ${
+                      className={`py-1.5 rounded-lg text-xs font-semibold cursor-pointer border ${
                         spacerMetal === id
                           ? "pill-indigo border-[var(--accent-indigo)]"
                           : "surface-elevated border-[var(--border-subtle)] text-[var(--text-muted)]"
@@ -473,7 +473,7 @@ export function CrystalBraceletStudio({
 
             {/* Nordic Rune Charm Selector */}
             <div className="space-y-1">
-              <div className="text-xs font-bold text-[var(--text-muted)]">
+              <div className="text-xs font-semibold text-[var(--text-muted)]">
                 中西融合・搭配北歐盧恩吊墜（可選）
               </div>
               <div className="flex flex-wrap gap-1">
@@ -482,7 +482,7 @@ export function CrystalBraceletStudio({
                     key={ch.id ?? "none"}
                     type="button"
                     onClick={() => setCharmRuneId(ch.id)}
-                    className={`px-2 py-1 rounded-lg text-xs font-bold cursor-pointer border ${
+                    className={`px-2 py-1 rounded-lg text-xs font-semibold cursor-pointer border ${
                       charmRuneId === ch.id
                         ? "pill-jade border-[var(--accent-jade)]"
                         : "surface-elevated border-[var(--border-subtle)] text-[var(--text-muted)]"
@@ -497,14 +497,14 @@ export function CrystalBraceletStudio({
             <button
               type="button"
               onClick={handleDownloadSpecCard}
-              className="w-full py-2.5 rounded-xl btn-imperial text-xs font-bold cursor-pointer inline-flex items-center justify-center gap-1.5"
+              className="w-full py-2.5 rounded-xl btn-imperial text-xs font-semibold cursor-pointer inline-flex items-center justify-center gap-1.5"
             >
               <Download className="w-4 h-4" />
               下載 1200×1200 水晶訂製規格卡 PNG（可直接給水晶店製作）
             </button>
 
             {flashMsg && (
-              <div className="rounded-xl px-3 py-2 pill-jade text-xs font-bold flex items-center gap-1.5">
+              <div className="rounded-xl px-3 py-2 pill-jade text-xs font-semibold flex items-center gap-1.5">
                 <Check className="w-3.5 h-3.5" />
                 {flashMsg}
               </div>
@@ -529,7 +529,7 @@ export function CrystalBraceletStudio({
                     <MineralBeadSwatch crystal={crystal} size={30} />
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5 flex-wrap">
-                        <span className="text-xs font-bold text-[var(--text-main)]">
+                        <span className="text-xs font-semibold text-[var(--text-main)]">
                           {crystal.nameZh}
                         </span>
                         <span
@@ -546,13 +546,13 @@ export function CrystalBraceletStudio({
                       </p>
                     </div>
                   </div>
-                  <span className="font-mono text-xs font-bold tone-gold shrink-0">
+                  <span className="font-mono text-xs font-semibold tone-gold shrink-0">
                     × {count} 顆
                   </span>
                 </div>
               ))}
             </div>
-            <div className="surface-elevated rounded-xl p-2.5 text-[11.5px] text-[var(--text-main)]/90 leading-relaxed">
+            <div className="surface-elevated rounded-xl p-2.5 text-[13px] text-[var(--text-main)]/90 leading-[1.8]">
               <strong className="tone-jade">✦ 目前選中第 #{selectedBeadIdx + 1} 顆（{focusedCrystal.nameZh}）：</strong>
               {focusedCrystal.wearTip} 點擊下方任一水晶即可即時替換這顆珠子！
             </div>
@@ -561,10 +561,10 @@ export function CrystalBraceletStudio({
           {/* 15 Verified Crystals Interactive Picker */}
           <div className="surface-card rounded-xl p-4 border border-[var(--border-subtle)] space-y-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="font-serif-editorial font-bold text-xs sm:text-sm">
+              <div className="font-serif-editorial font-semibold text-xs sm:text-sm">
                 點擊替換第 #{selectedBeadIdx + 1} 顆水晶（15 種五行 × Liber 777 聖石）
               </div>
-              <div className="flex flex-wrap items-center gap-1 text-[11.5px]">
+              <div className="flex flex-wrap items-center gap-1 text-[length:var(--type-meta)]">
                 {(["全部", "木", "火", "土", "金", "水"] as const).map((f) => (
                   <button
                     key={f}
@@ -598,7 +598,7 @@ export function CrystalBraceletStudio({
                   >
                     <MineralBeadSwatch crystal={c} size={30} />
                     <div className="min-w-0">
-                      <div className="text-[11.5px] font-bold text-[var(--text-main)] truncate">
+                      <div className="text-[11.5px] font-semibold text-[var(--text-main)] truncate">
                         {c.nameZh}
                       </div>
                       <div

@@ -35,7 +35,7 @@ export const MASTHEAD_NAV_ITEM_IDLE =
   "text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card)]";
 
 export const MASTHEAD_ACTION_BTN_CLASS =
-  "min-h-[36px] px-3 py-1.5 rounded-xl surface-card border border-[var(--border-subtle)] hover:border-[var(--border-strong)] inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-main)] transition-colors btn-tactile whitespace-nowrap shrink-0";
+  "min-h-[40px] px-3 py-1.5 rounded-xl surface-card border border-[var(--border-subtle)] hover:border-[var(--border-strong)] inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-main)] transition-colors btn-tactile whitespace-nowrap shrink-0";
 
 export function useHeaderScrolled(threshold = 12): boolean {
   const [isScrolled, setIsScrolled] = useState(false);

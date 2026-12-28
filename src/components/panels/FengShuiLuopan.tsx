@@ -874,7 +874,7 @@ export function FengShuiLuopan({
                   requestMobileCompass();
                 }
               }}
-              className={`min-h-[40px] px-2 py-1.5 rounded-full text-[11.5px] font-bold whitespace-nowrap flex items-center justify-center gap-1.5 cursor-pointer transition-all active:scale-[0.97] ${
+              className={`min-h-[40px] px-2 py-1.5 rounded-full text-[11.5px] font-semibold whitespace-nowrap flex items-center justify-center gap-1.5 cursor-pointer transition-all active:scale-[0.97] ${
                 sensorMode === "live"
                   ? "pill-jade ring-1 ring-[var(--accent-jade)]/45"
                   : sensorMode === "needs_permission" || sensorMode === "sim" || sensorMode === "denied"
@@ -886,7 +886,7 @@ export function FengShuiLuopan({
               {sensorMode === "live" ? signalHealthLabel : sensorMode === "needs_permission" ? "一鍵授權測向" : sensorMode === "sim" ? "恢復實景感測" : sensorMode === "denied" ? "重新授權測向" : "手機實景說明"}
             </button>
             <div className="flex gap-1.5">
-              <button type="button" onClick={toggleLock} aria-label={isLocked ? "解除鎖定" : "鎖定方位"} className={`min-h-[40px] min-w-[40px] px-2 rounded-xl text-xs font-semibold flex items-center justify-center gap-1 cursor-pointer active:scale-[0.97] ${isLocked ? "pill-cinnabar font-bold" : "surface-elevated hover:border-[var(--border-strong)]"}`}>
+              <button type="button" onClick={toggleLock} aria-label={isLocked ? "解除鎖定" : "鎖定方位"} className={`min-h-[40px] min-w-[40px] px-2 rounded-xl text-xs font-semibold flex items-center justify-center gap-1 cursor-pointer active:scale-[0.97] ${isLocked ? "pill-cinnabar font-semibold" : "surface-elevated hover:border-[var(--border-strong)]"}`}>
                 {isLocked ? <Lock className="w-3.5 h-3.5" /> : <Unlock className="w-3.5 h-3.5" />}
                 <span className="hidden sm:inline">{isLocked ? "已鎖定" : "鎖定"}</span>
               </button>

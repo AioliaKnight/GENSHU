@@ -70,11 +70,11 @@ export function LocalDataEraserCard() {
     <div className="surface-elevated rounded-xl p-4 sm:p-5 border border-[var(--border-strong)]/70 space-y-4">
       <div className="space-y-3">
         <div className="space-y-1 min-w-0">
-          <div className="text-xs sm:text-sm font-serif-editorial font-bold text-[var(--text-main)] flex items-center gap-1.5">
+          <div className="text-xs sm:text-sm font-serif-editorial font-semibold text-[var(--text-main)] flex items-center gap-1.5">
             <Trash2 className="w-4 h-4 tone-cinnabar shrink-0" />
             <span>本機資料自助清除工具（立即永久生效）</span>
           </div>
-          <p className="text-xs text-[var(--text-secondary)] leading-relaxed max-w-[62ch]">
+          <p className="text-[13px] text-[var(--text-secondary)] leading-[1.8] max-w-[62ch]">
             此操作將立即清空您目前瀏覽器／裝置內儲存的所有生辰命造、親友檔案清單、塔羅／盧恩／六爻日誌、活盤紀錄與介面設定，且無法復原。
           </p>
         </div>
@@ -97,7 +97,7 @@ export function LocalDataEraserCard() {
               <button
                 type="button"
                 onClick={handleConfirmErase}
-                className="min-h-[40px] px-4 py-2 rounded-xl bg-[var(--accent-cinnabar)] text-[#f7f3eb] text-xs font-bold cursor-pointer touch-manipulation btn-tactile"
+                className="min-h-[40px] px-4 py-2 rounded-xl bg-[var(--accent-cinnabar)] text-[#f7f3eb] text-xs font-semibold cursor-pointer touch-manipulation btn-tactile"
               >
                 確認永久清除全部本機資料
               </button>
@@ -115,7 +115,7 @@ export function LocalDataEraserCard() {
             <button
               type="button"
               onClick={() => setConfirming(true)}
-              className="min-h-[40px] px-4 py-2 rounded-xl surface-card border border-[var(--accent-cinnabar)]/50 hover:border-[var(--accent-cinnabar)] text-xs font-bold tone-cinnabar inline-flex items-center gap-1.5 cursor-pointer touch-manipulation btn-tactile"
+              className="min-h-[40px] px-4 py-2 rounded-xl surface-card border border-[var(--accent-cinnabar)]/50 hover:border-[var(--accent-cinnabar)] text-xs font-semibold tone-cinnabar inline-flex items-center gap-1.5 cursor-pointer touch-manipulation btn-tactile"
             >
               <Trash2 className="w-3.5 h-3.5" />
               <span>一鍵清除本機所有資料</span>
@@ -127,7 +127,7 @@ export function LocalDataEraserCard() {
       {/* Optional Google Cloud Backup & Account Disconnect Deletion (shown when signed in or completed) */}
       {(cloudUserEmail || cloudClearedMsg) && (
         <div className="pt-3.5 border-t border-[var(--border-subtle)] space-y-2.5">
-          <div className="text-xs sm:text-sm font-serif-editorial font-bold text-[var(--text-main)] flex items-center gap-1.5">
+          <div className="text-xs sm:text-sm font-serif-editorial font-semibold text-[var(--text-main)] flex items-center gap-1.5">
             <CloudOff className="w-4 h-4 tone-cinnabar shrink-0" />
             <span>已連結 Google 帳號與雲端備份刪除</span>
           </div>
@@ -141,7 +141,7 @@ export function LocalDataEraserCard() {
             </div>
           ) : (
             <>
-              <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+              <p className="text-[13px] text-[var(--text-secondary)] leading-[1.8]">
                 目前登入帳號：<span className="font-mono text-[var(--text-main)]">{cloudUserEmail}</span>。您可立即永久刪除 Google Drive 專屬隱藏空間中的備份檔，並撤銷帳號授權與登出。
               </p>
               {confirmCloud ? (
@@ -150,7 +150,7 @@ export function LocalDataEraserCard() {
                     type="button"
                     disabled={cloudBusy}
                     onClick={() => void handleConfirmCloudErase()}
-                    className="min-h-[40px] px-4 py-2 rounded-xl bg-[var(--accent-cinnabar)] text-[#f7f3eb] text-xs font-bold cursor-pointer touch-manipulation btn-tactile"
+                    className="min-h-[40px] px-4 py-2 rounded-xl bg-[var(--accent-cinnabar)] text-[#f7f3eb] text-xs font-semibold cursor-pointer touch-manipulation btn-tactile"
                   >
                     {cloudBusy ? "刪除中…" : "確認永久刪除雲端備份並登出"}
                   </button>
@@ -166,7 +166,7 @@ export function LocalDataEraserCard() {
                 <button
                   type="button"
                   onClick={() => setConfirmCloud(true)}
-                  className="min-h-[40px] px-4 py-2 rounded-xl surface-card border border-[var(--accent-cinnabar)]/50 hover:border-[var(--accent-cinnabar)] text-xs font-bold tone-cinnabar inline-flex items-center gap-1.5 cursor-pointer touch-manipulation btn-tactile"
+                  className="min-h-[40px] px-4 py-2 rounded-xl surface-card border border-[var(--accent-cinnabar)]/50 hover:border-[var(--accent-cinnabar)] text-xs font-semibold tone-cinnabar inline-flex items-center gap-1.5 cursor-pointer touch-manipulation btn-tactile"
                 >
                   <CloudOff className="w-3.5 h-3.5" />
                   <span>刪除 Google 雲端備份並中斷連結</span>

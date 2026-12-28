@@ -147,10 +147,10 @@ function DiurnalHorizonArc({ hour, minute }: { hour: number; minute: number }) {
         strokeWidth="1.15"
       />
       {/* East / West Horizon Ticks */}
-      <text x="50" y="61" textAnchor="end" className="fill-[var(--text-muted)] text-[11.5px] font-mono">
+      <text x="50" y="61" textAnchor="end" className="fill-[var(--text-muted)] text-[length:var(--type-meta)] font-mono">
         {isDay ? "卯" : "酉"}
       </text>
-      <text x="170" y="61" textAnchor="start" className="fill-[var(--text-muted)] text-[11.5px] font-mono">
+      <text x="170" y="61" textAnchor="start" className="fill-[var(--text-muted)] text-[length:var(--type-meta)] font-mono">
         {isDay ? "酉" : "卯"}
       </text>
       {/* Orbiting Solar or Lunar Celestial Node */}
@@ -379,8 +379,8 @@ function CelestialCalibrationStage({
             className="space-y-1.5"
           >
             <div className="inline-flex items-center gap-2">
-              <span className="seal-stamp seal-stamp-hanko text-[11.5px]">{stage.seal}</span>
-              <span className="text-xs font-mono tracking-[0.22em] tone-gold font-bold">
+              <span className="seal-stamp seal-stamp-hanko text-[length:var(--type-meta)]">{stage.seal}</span>
+              <span className="text-xs font-mono tracking-[0.22em] tone-gold font-semibold">
                 CALIBRATING · {stage.code} / 04
               </span>
             </div>
@@ -454,7 +454,7 @@ function CelestialCalibrationStage({
               exit={{ opacity: 0 }}
               transition={{ duration: 0.25 }}
               onClick={onSkipEarly}
-              className="text-[11.5px] font-serif-editorial text-[var(--text-muted)] hover:text-[var(--text-main)] underline underline-offset-4 cursor-pointer transition-colors"
+              className="text-[length:var(--type-meta)] font-serif-editorial text-[var(--text-muted)] hover:text-[var(--text-main)] underline underline-offset-4 cursor-pointer transition-colors"
             >
               排盤已就緒・提前揭卷
             </m.button>
@@ -844,7 +844,7 @@ export function RitualOnboardingClient() {
                         disabled={idx > step}
                         onClick={() => jumpToStep(node.step)}
                         aria-label={`第 ${idx + 1} 步：${node.label}`}
-                        className={`relative w-9 h-9 rounded-full font-serif-editorial text-xs font-bold flex items-center justify-center transition-all border touch-manipulation ${
+                        className={`relative w-9 h-9 rounded-full font-serif-editorial text-xs font-semibold flex items-center justify-center transition-all border touch-manipulation ${
                           isActive
                             ? "bg-[var(--accent-brand)] text-[#f8f5ee] border-[var(--accent-brand)] scale-105 cursor-default"
                             : isDone
@@ -923,7 +923,7 @@ export function RitualOnboardingClient() {
                           </m.div>
 
                           <div className="space-y-2">
-                            <div className="inline-flex items-center gap-2 text-xs font-mono tracking-[0.22em] tone-gold font-bold">
+                            <div className="inline-flex items-center gap-2 text-xs font-mono tracking-[0.22em] tone-gold font-semibold">
                               <span>01 / 04 · 立名定儀</span>
                             </div>
                             <h1 className="font-serif-editorial text-2xl sm:text-3xl font-bold tracking-[0.04em] text-[var(--text-main)] leading-snug">
@@ -970,7 +970,7 @@ export function RitualOnboardingClient() {
                                   key={g.id}
                                   type="button"
                                   onClick={() => setGender(g.id)}
-                                  className={`relative min-h-[40px] rounded-lg text-xs font-bold cursor-pointer transition-colors ${
+                                  className={`relative min-h-[40px] rounded-lg text-xs font-semibold cursor-pointer transition-colors ${
                                     active ? "text-[var(--text-main)]" : "text-[var(--text-muted)]"
                                   }`}
                                 >
@@ -1003,7 +1003,7 @@ export function RitualOnboardingClient() {
                         className="space-y-6 text-center"
                       >
                         <div className="space-y-2.5">
-                          <div className="text-xs font-mono tracking-[0.22em] tone-gold font-bold">
+                          <div className="text-xs font-mono tracking-[0.22em] tone-gold font-semibold">
                             02 / 04 · 定日紀年
                           </div>
                           <h1 className="font-serif-editorial text-2xl sm:text-3xl font-bold tracking-[0.04em] text-[var(--text-main)] leading-snug">
@@ -1026,7 +1026,7 @@ export function RitualOnboardingClient() {
                                   key={cal.id}
                                   type="button"
                                   onClick={() => setCalendarType(cal.id)}
-                                  className={`relative min-h-[36px] rounded-lg text-xs font-semibold cursor-pointer ${
+                                  className={`relative min-h-[40px] rounded-lg text-xs font-semibold cursor-pointer ${
                                     active ? "text-[var(--text-main)]" : "text-[var(--text-muted)]"
                                   }`}
                                 >
@@ -1047,7 +1047,7 @@ export function RitualOnboardingClient() {
                             <button
                               type="button"
                               onClick={() => setIsLeapMonth((v) => !v)}
-                              className={`min-h-[36px] px-3 rounded-xl text-xs font-semibold border cursor-pointer transition-colors ${
+                              className={`min-h-[40px] px-3 rounded-xl text-xs font-semibold border cursor-pointer transition-colors ${
                                 isLeapMonth
                                   ? "pill-brand border-[var(--accent-brand)]"
                                   : "surface-card border-[var(--border-subtle)] text-[var(--text-muted)]"
@@ -1067,7 +1067,7 @@ export function RitualOnboardingClient() {
                             <span className="text-[var(--text-muted)] mx-1.5">.</span>
                             {pad2(safeDay)}
                           </div>
-                          <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full surface-card border border-[var(--border-subtle)] text-[11.5px] font-serif-editorial tone-gold">
+                          <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full surface-card border border-[var(--border-subtle)] text-[length:var(--type-meta)] font-serif-editorial tone-gold">
                             <span>{ganzhiYearLabel}</span>
                           </div>
                         </div>
@@ -1075,7 +1075,7 @@ export function RitualOnboardingClient() {
                         {/* Crisp 3-Column Selectors */}
                         <div className="grid grid-cols-3 gap-2.5 text-left">
                           <label className="space-y-1">
-                            <span className="block text-[11.5px] font-mono tracking-[0.14em] text-[var(--text-muted)]">
+                            <span className="block text-[length:var(--type-meta)] font-mono tracking-[0.14em] text-[var(--text-muted)]">
                               年份
                             </span>
                             <select
@@ -1092,7 +1092,7 @@ export function RitualOnboardingClient() {
                           </label>
 
                           <label className="space-y-1">
-                            <span className="block text-[11.5px] font-mono tracking-[0.14em] text-[var(--text-muted)]">
+                            <span className="block text-[length:var(--type-meta)] font-mono tracking-[0.14em] text-[var(--text-muted)]">
                               月份
                             </span>
                             <select
@@ -1109,7 +1109,7 @@ export function RitualOnboardingClient() {
                           </label>
 
                           <label className="space-y-1">
-                            <span className="block text-[11.5px] font-mono tracking-[0.14em] text-[var(--text-muted)]">
+                            <span className="block text-[length:var(--type-meta)] font-mono tracking-[0.14em] text-[var(--text-muted)]">
                               日期
                             </span>
                             <select
@@ -1141,7 +1141,7 @@ export function RitualOnboardingClient() {
                         className="space-y-5 text-center"
                       >
                         <div className="space-y-2">
-                          <div className="text-xs font-mono tracking-[0.22em] tone-gold font-bold">
+                          <div className="text-xs font-mono tracking-[0.22em] tone-gold font-semibold">
                             03 / 04 · 刻時定宮
                           </div>
                           <h1 className="font-serif-editorial text-2xl sm:text-3xl font-bold tracking-[0.04em] text-[var(--text-main)] leading-snug">
@@ -1180,7 +1180,7 @@ export function RitualOnboardingClient() {
 
                             <div className="grid grid-cols-2 gap-3 max-w-[260px] mx-auto text-left">
                               <label className="space-y-1">
-                                <span className="block text-[11.5px] font-mono tracking-[0.14em] text-[var(--text-muted)]">
+                                <span className="block text-[length:var(--type-meta)] font-mono tracking-[0.14em] text-[var(--text-muted)]">
                                   時（24H）
                                 </span>
                                 <select
@@ -1197,7 +1197,7 @@ export function RitualOnboardingClient() {
                               </label>
 
                               <label className="space-y-1">
-                                <span className="block text-[11.5px] font-mono tracking-[0.14em] text-[var(--text-muted)]">
+                                <span className="block text-[length:var(--type-meta)] font-mono tracking-[0.14em] text-[var(--text-muted)]">
                                   分
                                 </span>
                                 <select
@@ -1226,7 +1226,7 @@ export function RitualOnboardingClient() {
                                       setHour(sc.hour);
                                       setMinute(sc.minute);
                                     }}
-                                    className={`min-h-[36px] rounded-lg border text-[11.5px] font-semibold cursor-pointer transition-colors ${
+                                    className={`min-h-[40px] rounded-lg border text-[length:var(--type-meta)] font-semibold cursor-pointer transition-colors ${
                                       isSel
                                         ? "pill-brand border-[var(--accent-brand)]"
                                         : "surface-card border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -1239,7 +1239,7 @@ export function RitualOnboardingClient() {
                             </div>
                           </div>
                         ) : (
-                          <div className="rounded-2xl surface-card border border-[var(--border-subtle)] p-5 text-xs text-[var(--text-secondary)] leading-relaxed">
+                          <div className="rounded-2xl surface-card border border-[var(--border-subtle)] p-5 text-[13px] text-[var(--text-secondary)] leading-[1.8]">
                             系統將自動切換為「三柱實算模式」，精準保留日主、月令與星盤太陽月亮，並標示需時辰項目。
                           </div>
                         )}
@@ -1270,13 +1270,13 @@ export function RitualOnboardingClient() {
                         className="space-y-5 text-center"
                       >
                         <div className="space-y-2.5">
-                          <div className="text-xs font-mono tracking-[0.22em] tone-gold font-bold">
+                          <div className="text-xs font-mono tracking-[0.22em] tone-gold font-semibold">
                             04 / 04 · 尋地校經
                           </div>
                           <h1 className="font-serif-editorial text-2xl sm:text-3xl font-bold tracking-[0.04em] text-[var(--text-main)] leading-snug">
                             你的第一口呼吸，在哪裡？
                           </h1>
-                          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full surface-card border border-[var(--border-subtle)] text-[11.5px] font-mono text-[var(--text-muted)]">
+                          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full surface-card border border-[var(--border-subtle)] text-[length:var(--type-meta)] font-mono text-[var(--text-muted)]">
                             <MapPin className="w-3.5 h-3.5 tone-brand" />
                             <span>
                               {selectedCity.name} · {Math.abs(selectedCity.latitude).toFixed(2)}°
@@ -1342,7 +1342,7 @@ export function RitualOnboardingClient() {
                                   onClick={() => setCityIdx(c.idx)}
                                   className={`min-h-[44px] px-2.5 py-2 rounded-xl border text-xs font-semibold cursor-pointer transition-colors ${
                                     active
-                                      ? "pill-brand border-[var(--accent-brand)] font-bold"
+                                      ? "pill-brand border-[var(--accent-brand)] font-semibold"
                                       : "surface-card border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]"
                                   }`}
                                 >
@@ -1355,7 +1355,7 @@ export function RitualOnboardingClient() {
 
                         {/* Final Inscribed Coordinates Ledger Preview */}
                         <div className="pt-1">
-                          <div className="px-3.5 py-2 rounded-xl surface-elevated border border-[var(--border-subtle)] text-[11.5px] font-mono text-[var(--text-secondary)]">
+                          <div className="px-3.5 py-2 rounded-xl surface-elevated border border-[var(--border-subtle)] text-[length:var(--type-meta)] font-mono text-[var(--text-secondary)]">
                             <span className="tone-gold font-bold mr-1.5">待啟座標</span>
                             {inscribedSummary}
                           </div>
@@ -1390,7 +1390,7 @@ export function RitualOnboardingClient() {
                     <div className="text-center">
                       <Link
                         href={homeHref}
-                        className="inline-flex min-h-[40px] items-center text-[11.5px] text-[var(--text-muted)] hover:text-[var(--text-main)] transition-colors touch-manipulation"
+                        className="inline-flex min-h-[40px] items-center text-[length:var(--type-meta)] text-[var(--text-muted)] hover:text-[var(--text-main)] transition-colors touch-manipulation"
                       >
                         {isAppContext ? "稍後再設定，先瀏覽書房" : "稍後再設定，先瀏覽首頁"}
                       </Link>
@@ -1437,7 +1437,7 @@ export function RitualOnboardingClient() {
                         bubbleAlign="left"
                       />
                       <div className="min-w-0">
-                        <div className="text-xs font-serif-editorial font-bold text-[var(--text-main)] truncate">
+                        <div className="text-xs font-serif-editorial font-semibold text-[var(--text-main)] truncate">
                           專屬天賦字卡已鐫刻完成
                         </div>
                         <div className="text-xs text-[var(--text-muted)] truncate">
@@ -1463,7 +1463,7 @@ export function RitualOnboardingClient() {
                             role="tab"
                             aria-selected={active}
                             onClick={() => setActiveCard(t.id)}
-                            className={`relative min-h-[36px] rounded-[10px] text-xs font-semibold cursor-pointer transition-colors ${
+                            className={`relative min-h-[40px] rounded-[10px] text-xs font-semibold cursor-pointer transition-colors ${
                               active
                                 ? "text-[var(--text-main)]"
                                 : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -1488,7 +1488,7 @@ export function RitualOnboardingClient() {
                         setStep(0);
                         setPhase("wizard");
                       }}
-                      className="min-h-[38px] min-w-[38px] rounded-xl surface-card border border-[var(--border-subtle)] hover:border-[var(--border-strong)] inline-flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer transition-colors"
+                      className="min-h-[40px] min-w-[38px] rounded-xl surface-card border border-[var(--border-subtle)] hover:border-[var(--border-strong)] inline-flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer transition-colors"
                       aria-label="重新調整生辰"
                       title="重新調整生辰"
                     >
@@ -1524,7 +1524,7 @@ export function RitualOnboardingClient() {
                       disabled={exportingPng}
                       whileTap={prefersReduced ? undefined : { scale: 0.97 }}
                       onClick={handleDownloadArtCard}
-                      className="min-h-[44px] px-3.5 py-2.5 rounded-xl surface-card border border-[var(--border-strong)] hover:border-[var(--accent-brand)] text-xs font-bold text-[var(--text-main)] inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                      className="min-h-[44px] px-3.5 py-2.5 rounded-xl surface-card border border-[var(--border-strong)] hover:border-[var(--accent-brand)] text-xs font-semibold text-[var(--text-main)] inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
                     >
                       <Download className="w-3.5 h-3.5 tone-brand" />
                       <span>{exportingPng ? "生成中…" : "存成命格字卡"}</span>

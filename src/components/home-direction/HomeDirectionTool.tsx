@@ -93,7 +93,7 @@ export function HomeDirectionTool() {
         <>
           <section aria-label="你的四個好方位" className="surface-card rounded-lg border border-[var(--border-subtle)] p-5 sm:p-6 space-y-4">
             <div className="space-y-1.5">
-              <span className="inline-flex px-2.5 py-0.5 rounded-full pill-jade text-[11.5px] font-medium">
+              <span className="inline-flex px-2.5 py-0.5 rounded-full pill-jade text-[length:var(--type-meta)] font-medium">
                 {result.group} · 免費速覽
               </span>
               <h2 className="font-serif-editorial text-[22px] font-medium text-[var(--text-main)]">

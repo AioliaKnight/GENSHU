@@ -95,7 +95,7 @@ export function LegalPageShell({
           <>
             <Link
               href="/home"
-              className="min-h-[36px] px-3.5 py-1.5 rounded-xl btn-imperial btn-tactile text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap"
+              className="min-h-[40px] px-3.5 py-1.5 rounded-xl btn-imperial btn-tactile text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap"
             >
               <span>APP 首頁</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -109,7 +109,7 @@ export function LegalPageShell({
         {/* Print-only CIS v7.2 Official White-Ground Letterhead */}
         <div className="hidden print:flex items-center justify-between pb-4 border-b border-black/20">
           <BrandLockup size="md" variant="white" />
-          <div className="text-right text-[11.5px] font-mono text-black/70">
+          <div className="text-right text-[length:var(--type-meta)] font-mono text-black/70">
             <div>{eyebrow}</div>
             <div>生效日期：{LEGAL_META.effectiveDate}</div>
           </div>
@@ -159,7 +159,7 @@ export function LegalPageShell({
             </span>
           </div>
           <div className="flex flex-wrap items-center gap-2.5 sm:pr-12">
-            <div className="inline-flex items-center gap-2 text-[11.5px] font-display-latin font-semibold tracking-[0.16em] uppercase tone-gold">
+            <div className="inline-flex items-center gap-2 text-[length:var(--type-meta)] font-display-latin font-semibold tracking-[0.16em] uppercase tone-gold">
               <span className="w-3.5 h-[1.5px] bg-[var(--accent-brand)]/75 shrink-0" aria-hidden="true" />
               <span className="w-1 h-1 rotate-45 bg-[var(--accent-gold)]/85 shrink-0" aria-hidden="true" />
               <span>{eyebrow}</span>
@@ -169,10 +169,10 @@ export function LegalPageShell({
           <h1 className="font-serif-editorial text-2xl sm:text-[34px] font-bold tracking-[0.03em] leading-[1.28] text-[var(--text-main)]">
             {title}
           </h1>
-          <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-[1.82] max-w-[62ch]">
+          <p className="text-[13.5px] sm:text-sm text-[var(--text-secondary)] leading-[1.8] max-w-[62ch]">
             {subtitle}
           </p>
-          <div className="pt-3 border-t border-[var(--border-subtle)]/80 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[11.5px] font-mono tabular-nums text-[var(--text-muted)]">
+          <div className="pt-3 border-t border-[var(--border-subtle)]/80 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[length:var(--type-meta)] font-mono tabular-nums text-[var(--text-muted)]">
             <span>生效日期：{LEGAL_META.effectiveDate}</span>
             <span>最後更新：{LEGAL_META.lastUpdated}</span>
             <span>適用平台：Web / PWA / iOS / Android</span>
@@ -180,7 +180,7 @@ export function LegalPageShell({
         </section>
 
         {/* Body Content */}
-        <article className="space-y-6 text-xs sm:text-[13.5px] leading-[1.88] text-[var(--text-secondary)]">
+        <article className="space-y-6 text-[13.5px] sm:text-[14.5px] leading-[1.85] text-[var(--text-secondary)]">
           {children}
         </article>
       </main>
@@ -197,29 +197,29 @@ export function LegalPageShell({
             <span>{LEGAL_META.operatorName}</span>
           </div>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-            <Link href="/" className="inline-flex min-h-[38px] items-center hover:text-[var(--text-main)] font-medium">
+            <Link href="/" className="inline-flex min-h-[40px] items-center hover:text-[var(--text-main)] font-medium">
               產品介紹
             </Link>
-            <Link href="/home" className="inline-flex min-h-[38px] items-center hover:text-[var(--text-main)] font-medium">
+            <Link href="/home" className="inline-flex min-h-[40px] items-center hover:text-[var(--text-main)] font-medium">
               APP 首頁
             </Link>
-            <Link href="/trust" className="inline-flex min-h-[38px] items-center hover:text-[var(--text-main)] font-medium">
+            <Link href="/trust" className="inline-flex min-h-[40px] items-center hover:text-[var(--text-main)] font-medium">
               信任與方法
             </Link>
-            <Link href="/brand" className="inline-flex min-h-[38px] items-center hover:text-[var(--text-main)] font-medium">
+            <Link href="/brand" className="inline-flex min-h-[40px] items-center hover:text-[var(--text-main)] font-medium">
               品牌介紹
             </Link>
             <span className="opacity-30 hidden sm:inline" aria-hidden="true">|</span>
-            <Link href="/privacy" className="inline-flex min-h-[38px] items-center hover:text-[var(--text-main)]">
+            <Link href="/privacy" className="inline-flex min-h-[40px] items-center hover:text-[var(--text-main)]">
               隱私權政策
             </Link>
-            <Link href="/terms" className="inline-flex min-h-[38px] items-center hover:text-[var(--text-main)]">
+            <Link href="/terms" className="inline-flex min-h-[40px] items-center hover:text-[var(--text-main)]">
               服務條款
             </Link>
-            <Link href="/support" className="inline-flex min-h-[38px] items-center hover:text-[var(--text-main)]">
+            <Link href="/support" className="inline-flex min-h-[40px] items-center hover:text-[var(--text-main)]">
               支援與資料刪除
             </Link>
-            <a href={`mailto:${LEGAL_META.supportEmail}`} className="inline-flex min-h-[38px] items-center hover:text-[var(--text-main)] font-mono">
+            <a href={`mailto:${LEGAL_META.supportEmail}`} className="inline-flex min-h-[40px] items-center hover:text-[var(--text-main)] font-mono">
               {LEGAL_META.supportEmail}
             </a>
           </div>

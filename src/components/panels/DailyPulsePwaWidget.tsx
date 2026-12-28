@@ -300,13 +300,13 @@ export function DailyPulsePwaWidget({ compact = false }: { compact?: boolean }) 
             <span className="font-semibold text-[var(--accent-brand)]">
               今日專屬小題 #{activeQuestion.daySlot}・{activeQuestion.categoryLabel}
             </span>
-            <span className="rounded-md bg-[var(--accent-brand)]/10 text-[var(--accent-brand)] px-1.5 py-0.5 font-mono text-[11.5px] font-semibold">
+            <span className="rounded-md bg-[var(--accent-brand)]/10 text-[var(--accent-brand)] px-1.5 py-0.5 font-mono text-[length:var(--type-meta)] font-semibold">
               預估降低誤差 -{adaptiveSelection.uncertaintyReductionPct}%
             </span>
           </div>
           <span className="text-[var(--text-muted)]">{activeQuestion.whyItHelps}</span>
         </div>
-        <div className="text-[11.5px] text-[var(--text-muted)] bg-[var(--bg-reading-well)] rounded-lg px-2.5 py-1.5">
+        <div className="text-[length:var(--type-meta)] text-[var(--text-muted)] bg-[var(--bg-reading-well)] rounded-lg px-2.5 py-1.5">
           {adaptiveSelection.selectionReason}
         </div>
 
@@ -336,7 +336,7 @@ export function DailyPulsePwaWidget({ compact = false }: { compact?: boolean }) 
               );
             })}
           </div>
-          <div className="flex justify-between text-[11.5px] text-[var(--text-muted)] px-0.5">
+          <div className="flex justify-between text-[length:var(--type-meta)] text-[var(--text-muted)] px-0.5">
             <span>1・{activeQuestion.lowAnchor}</span>
             <span>5・{activeQuestion.highAnchor}</span>
           </div>
@@ -345,7 +345,7 @@ export function DailyPulsePwaWidget({ compact = false }: { compact?: boolean }) 
         {isCurrentAnswered && peakInsight && (
           <div className="rounded-xl border border-[var(--accent-brand)]/35 bg-[var(--accent-brand-bg)] p-3.5 sm:p-4 space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--accent-brand)]">
+              <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-brand)]">
                 <CheckCircle2 className="h-4 w-4 shrink-0" />
                 <span>{peakInsight.badge}：{peakInsight.headline}</span>
               </div>
@@ -353,7 +353,7 @@ export function DailyPulsePwaWidget({ compact = false }: { compact?: boolean }) 
                 誤差已降 {precision.errorReductionPct}%
               </span>
             </div>
-            <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
+            <p className="text-[13px] leading-[1.8] text-[var(--text-secondary)]">
               {peakInsight.detail}
             </p>
             <div className="tier-meta-row !pt-1.5">
@@ -369,16 +369,16 @@ export function DailyPulsePwaWidget({ compact = false }: { compact?: boolean }) 
       <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-4 sm:p-5 space-y-3">
         <div className="space-y-0.5">
           <h4 className="font-serif-editorial text-sm text-[var(--text-main)]">今天的心情天氣</h4>
-          <p className="text-[11.5px] text-[var(--text-muted)]">拉兩下就好，存進你自己的節奏裡。不是診斷，只是陪你看天氣。</p>
+          <p className="text-[length:var(--type-meta)] text-[var(--text-muted)]">拉兩下就好，存進你自己的節奏裡。不是診斷，只是陪你看天氣。</p>
         </div>
         <div className="space-y-1">
-          <div className="flex justify-between text-[11.5px] text-[var(--text-muted)]"><span>陰天</span><span>晴天</span></div>
+          <div className="flex justify-between text-[length:var(--type-meta)] text-[var(--text-muted)]"><span>陰天</span><span>晴天</span></div>
           <input type="range" min={0} max={100} value={valence} aria-label="心情晴陰"
             onChange={(e) => { setValence(Number(e.target.value)); setMoodSaved(false); }}
             className="w-full h-11 cursor-pointer accent-[var(--accent-brand)]" />
         </div>
         <div className="space-y-1">
-          <div className="flex justify-between text-[11.5px] text-[var(--text-muted)]"><span>想睡</span><span>精神</span></div>
+          <div className="flex justify-between text-[length:var(--type-meta)] text-[var(--text-muted)]"><span>想睡</span><span>精神</span></div>
           <input type="range" min={0} max={100} value={arousal} aria-label="精神程度"
             onChange={(e) => { setArousal(Number(e.target.value)); setMoodSaved(false); }}
             className="w-full h-11 cursor-pointer accent-[var(--accent-brand)]" />
@@ -391,7 +391,7 @@ export function DailyPulsePwaWidget({ compact = false }: { compact?: boolean }) 
           <span className="text-xs text-[var(--text-secondary)]">{moodSummary.weatherLabel}</span>
         </div>
         {moodSummary.supportNote && (
-          <p className="text-xs leading-relaxed text-[var(--text-secondary)]">{moodSummary.supportNote}</p>
+          <p className="text-[13px] leading-[1.8] text-[var(--text-secondary)]">{moodSummary.supportNote}</p>
         )}
       </div>
 
@@ -415,7 +415,7 @@ export function DailyPulsePwaWidget({ compact = false }: { compact?: boolean }) 
             }}
           />
         </div>
-        <div className="grid grid-cols-3 text-[11.5px] text-[var(--text-muted)] pt-0.5">
+        <div className="grid grid-cols-3 text-[length:var(--type-meta)] text-[var(--text-muted)] pt-0.5">
           <span>Day 1・先天底稿 (58%)</span>
           <span className="text-center">Day 7・解鎖個人波峰 (76%)</span>
           <span className="text-right">Day 21・高精準活盤 (92%+)</span>
@@ -442,18 +442,18 @@ export function DailyPulsePwaWidget({ compact = false }: { compact?: boolean }) 
               </span>
               <div className="space-y-0.5">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <span className="font-serif-editorial text-xs font-bold text-[var(--text-main)]">
+                  <span className="font-serif-editorial text-xs font-semibold text-[var(--text-main)]">
                     玄樞每日通知・活盤脈搏與星座晨報同步
                   </span>
                   <span
-                    className={`text-[11.5px] font-bold px-1.5 py-0.5 rounded-[5px] whitespace-nowrap ${
+                    className={`text-[11.5px] font-semibold px-1.5 py-0.5 rounded-[5px] whitespace-nowrap ${
                       reminder.enabled && permStatus === "granted" ? "pill-jade" : "pill-gold"
                     }`}
                   >
                     {reminder.enabled && permStatus === "granted" ? "運行中" : "未開啟"}
                   </span>
                 </div>
-                <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
+                <p className="text-[13px] text-[var(--text-muted)] leading-[1.8]">
                   與 APP 首頁「每日星座運勢・黃曆晨報」共用通知設定。iPhone 請於 Safari 點分享 →「加入主畫面」開啟即可接收推播。
                 </p>
               </div>

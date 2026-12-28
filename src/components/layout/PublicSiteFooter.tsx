@@ -36,7 +36,7 @@ export function PublicSiteFooter({
             <Link
               key={item.href}
               href={item.href}
-              className="inline-flex min-h-[38px] items-center font-medium text-[var(--text-muted)] hover:text-[var(--text-main)] transition-colors"
+              className="inline-flex min-h-[40px] items-center font-medium text-[var(--text-muted)] hover:text-[var(--text-main)] transition-colors"
             >
               {item.label}
             </Link>

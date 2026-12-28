@@ -161,13 +161,13 @@ function ResonanceDualRingGauge({
           />
         </svg>
         <div className="absolute inset-[26%] flex flex-col items-center justify-center text-center pointer-events-none gap-0.5">
-          <span className="text-[11.5px] tracking-[0.02em] text-[var(--text-muted)] font-medium leading-none">
+          <span className="text-[length:var(--type-meta)] tracking-[0.02em] text-[var(--text-muted)] font-medium leading-none">
             綜合順暢度
           </span>
           <span className="text-[22px] font-mono font-bold tone-gold leading-none">
             {resonance}
           </span>
-          <span className="text-[11.5px] tone-jade font-mono font-bold leading-none">
+          <span className="text-[length:var(--type-meta)] tone-jade font-mono font-semibold leading-none">
             默契 {eastWestSync}%
           </span>
         </div>
@@ -233,7 +233,7 @@ function SixDimRadarChart({ dimensions }: { dimensions: CrossVerificationItem[] 
 
   return (
     <div className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] flex flex-col items-center justify-center shrink-0">
-      <div className="text-[11.5px] font-bold text-[var(--text-muted)] mb-1">
+      <div className="text-[length:var(--type-meta)] font-semibold text-[var(--text-muted)] mb-1">
         六大生活領域：東方 vs 西方
       </div>
       <svg
@@ -343,11 +343,11 @@ function DimensionCardV2({
               <h4 className="font-serif-editorial font-bold text-lg tracking-tight">
                 {item.dimension}
               </h4>
-              <span className={`text-[11.5px] px-2.5 py-0.5 rounded-full font-semibold ${badge.pillClass}`}>
+              <span className={`text-[length:var(--type-meta)] px-2.5 py-0.5 rounded-full font-semibold ${badge.pillClass}`}>
                 {badge.label}
               </span>
             </div>
-            <p className="text-[11.5px] text-[var(--text-muted)]">{badge.hint}</p>
+            <p className="text-[length:var(--type-meta)] text-[var(--text-muted)]">{badge.hint}</p>
           </div>
 
           <div className="text-right shrink-0">
@@ -367,7 +367,7 @@ function DimensionCardV2({
               style={{ width: `${wScore}%`, background: barGradient }}
             />
           </div>
-          <div className="flex items-center justify-between text-[11.5px] text-[var(--text-muted)]">
+          <div className="flex items-center justify-between text-[length:var(--type-meta)] text-[var(--text-muted)]">
             <span className="inline-flex items-center gap-1.5">
               <span className="w-2 h-2 rounded-full" style={{ backgroundColor: "var(--accent-jade)" }} />
               外在時勢（東）<strong className="font-mono text-[var(--text-main)]">{eastAvg}</strong>
@@ -398,7 +398,7 @@ function DimensionCardV2({
               className="rounded-xl px-3 py-2.5 surface-elevated border-l-2 space-y-1"
               style={{ borderLeftColor: "var(--accent-jade)" }}
             >
-              <div className="text-[11.5px] font-bold tone-jade">東方觀點（外在時勢）</div>
+              <div className="text-[length:var(--type-meta)] font-semibold tone-jade">東方觀點（外在時勢）</div>
               <p className="text-[var(--text-secondary)]">
                 {item.dialectic.eastLifeScene || item.dialectic.eastThesis}
               </p>
@@ -407,7 +407,7 @@ function DimensionCardV2({
               className="rounded-xl px-3 py-2.5 surface-elevated border-l-2 space-y-1"
               style={{ borderLeftColor: "var(--accent-gold)" }}
             >
-              <div className="text-[11.5px] font-bold tone-gold">西方觀點（內心節奏）</div>
+              <div className="text-[length:var(--type-meta)] font-semibold tone-gold">西方觀點（內心節奏）</div>
               <p className="text-[var(--text-secondary)]">
                 {item.dialectic.westLifeScene || item.dialectic.westThesis}
               </p>
@@ -419,7 +419,7 @@ function DimensionCardV2({
         <div className="space-y-2">
           {(item.plainActionAdvice || item.dialectic?.synthesisProtocol) && (
             <div className="rounded-xl px-3.5 py-2.5 surface-elevated border border-[var(--border-subtle)] space-y-1">
-              <div className="flex items-center gap-1.5 text-[11.5px] font-bold tone-jade">
+              <div className="flex items-center gap-1.5 text-[length:var(--type-meta)] font-semibold tone-jade">
                 <Target className="w-3.5 h-3.5 shrink-0" />
                 <span>可以這樣做</span>
               </div>
@@ -436,7 +436,7 @@ function DimensionCardV2({
               backgroundColor: "var(--bg-card-elevated)",
             }}
           >
-            <div className="flex items-center gap-1.5 text-[11.5px] font-bold tone-cinnabar">
+            <div className="flex items-center gap-1.5 text-[length:var(--type-meta)] font-semibold tone-cinnabar">
               <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
               <span>記得先留意</span>
             </div>
@@ -493,13 +493,13 @@ function DimensionCardV2({
                         <div className="flex items-center justify-between gap-2 flex-wrap">
                           <div className="flex items-center gap-1.5">
                             <span className="font-bold text-[var(--text-main)]">{v.system}</span>
-                            <span className="text-[11.5px] px-1.5 py-0.5 rounded surface-card text-[var(--text-muted)] font-mono">
+                            <span className="text-[length:var(--type-meta)] px-1.5 py-0.5 rounded surface-card text-[var(--text-muted)] font-mono">
                               比重 {v.weight}%
                             </span>
                           </div>
                           <div className="flex items-center gap-1.5">
                             <span
-                              className={`text-[11.5px] px-2 py-0.5 rounded-full font-bold ${
+                              className={`text-[length:var(--type-meta)] px-2 py-0.5 rounded-full font-semibold ${
                                 v.polarity === "利好"
                                   ? "pill-jade"
                                   : v.polarity === "警示"
@@ -512,7 +512,7 @@ function DimensionCardV2({
                             <span className="text-xs text-[var(--text-muted)]">{v.basis}</span>
                           </div>
                         </div>
-                        <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
+                        <p className="text-[13px] text-[var(--text-muted)] leading-[1.8]">
                           {v.finding}
                         </p>
                       </div>
@@ -526,7 +526,7 @@ function DimensionCardV2({
                           <span className="font-bold text-[var(--text-main)]">{ev.system}</span>
                           <span className="text-xs text-[var(--text-muted)]">{ev.basis}</span>
                         </div>
-                        <p className="text-[11.5px] text-[var(--text-muted)]">{ev.finding}</p>
+                        <p className="text-[length:var(--type-meta)] text-[var(--text-muted)]">{ev.finding}</p>
                       </div>
                     ))}
               </div>
@@ -553,7 +553,7 @@ function SystemLeaderboardColumn({
     <div className="surface-card rounded-xl p-5 space-y-4">
       <div className="flex items-baseline justify-between gap-2 pb-2 border-b border-[var(--border-subtle)] flex-wrap">
         <h4 className={`font-serif-editorial font-bold text-base ${accentClass}`}>{title}</h4>
-        <span className="text-[11.5px] text-[var(--text-muted)]">{subtitle}</span>
+        <span className="text-[length:var(--type-meta)] text-[var(--text-muted)]">{subtitle}</span>
       </div>
       <div className="space-y-3">
         {[...systems].sort((a, b) => b.weightPct - a.weightPct).map((sys) => {
@@ -573,14 +573,14 @@ function SystemLeaderboardColumn({
               <div className="flex items-center justify-between gap-2 flex-wrap">
                 <div className="flex items-center gap-1.5 flex-wrap">
                   <span className="font-bold text-sm text-[var(--text-main)]">{sys.name}</span>
-                  <span className={`text-[11.5px] px-1.5 py-0.5 rounded font-semibold ${tier.className}`}>
+                  <span className={`text-[length:var(--type-meta)] px-1.5 py-0.5 rounded font-semibold ${tier.className}`}>
                     {tier.label}
                   </span>
-                  <span className={`text-[11.5px] px-2 py-0.5 rounded-full font-bold ${toneClass}`}>
+                  <span className={`text-[length:var(--type-meta)] px-2 py-0.5 rounded-full font-semibold ${toneClass}`}>
                     {sys.tone}
                   </span>
                 </div>
-                <div className="flex items-center gap-2 text-[11.5px] font-mono">
+                <div className="flex items-center gap-2 text-[length:var(--type-meta)] font-mono">
                   <span className="text-[var(--text-muted)]">佔比 {sys.weightPct}%</span>
                   <span className="font-bold tone-gold">{sys.avgScore} 分</span>
                 </div>
@@ -601,7 +601,7 @@ function SystemLeaderboardColumn({
                 />
               </div>
 
-              <div className="flex items-center justify-between gap-2 text-[11.5px] text-[var(--text-muted)]">
+              <div className="flex items-center justify-between gap-2 text-[length:var(--type-meta)] text-[var(--text-muted)]">
                 <span className="truncate">{sys.headline}</span>
                 {sys.consensusAlignment !== undefined && (
                   <span className="shrink-0 font-mono text-xs px-1.5 py-0.5 rounded surface-card">
@@ -641,14 +641,14 @@ function DeepDialecticDossier({ activeDim }: { activeDim: CrossVerificationItem 
       <div className="rounded-2xl p-5 sm:p-6 surface-elevated border border-[var(--border-accent)] space-y-4">
         <div className="flex items-start justify-between gap-3 flex-wrap pb-3.5 border-b border-[var(--border-subtle)]">
           <div className="space-y-1.5 min-w-0 flex-1">
-            <div className="text-xs font-mono tracking-[0.18em] uppercase tone-brand font-bold">
+            <div className="text-xs font-mono tracking-[0.18em] uppercase tone-brand font-semibold">
               STAGE 01 · COMPLETE CONCLUSION · 完整分析結論
             </div>
             <div className="flex items-center gap-2.5 flex-wrap">
               <h4 className="font-serif-editorial font-bold text-xl sm:text-2xl text-[var(--text-main)] leading-snug">
                 {activeDim.dimension}｜{d?.conclusionTitle || "東西雙鏡總定調"}
               </h4>
-              <span className={`text-[11.5px] px-2.5 py-0.5 rounded-full font-semibold ${plainBadge.pillClass}`}>
+              <span className={`text-[length:var(--type-meta)] px-2.5 py-0.5 rounded-full font-semibold ${plainBadge.pillClass}`}>
                 {plainBadge.label}
               </span>
             </div>
@@ -656,15 +656,15 @@ function DeepDialecticDossier({ activeDim }: { activeDim: CrossVerificationItem 
 
           <div className="flex items-center gap-4 font-mono shrink-0">
             <div className="text-center">
-              <div className="text-[11.5px] text-[var(--text-muted)]">東方均分</div>
+              <div className="text-[length:var(--type-meta)] text-[var(--text-muted)]">東方均分</div>
               <div className="text-lg font-bold tone-jade">{eAvg}</div>
             </div>
             <div className="text-center">
-              <div className="text-[11.5px] text-[var(--text-muted)]">西方均分</div>
+              <div className="text-[length:var(--type-meta)] text-[var(--text-muted)]">西方均分</div>
               <div className="text-lg font-bold tone-gold">{wAvg}</div>
             </div>
             <div className="text-center pl-3 border-l border-[var(--border-subtle)]">
-              <div className="text-[11.5px] text-[var(--text-muted)]">十脈綜合</div>
+              <div className="text-[length:var(--type-meta)] text-[var(--text-muted)]">十脈綜合</div>
               <div className="text-xl font-bold text-[var(--text-main)]">{wScore}</div>
             </div>
           </div>
@@ -690,7 +690,7 @@ function DeepDialecticDossier({ activeDim }: { activeDim: CrossVerificationItem 
                 className="rounded-xl p-4 surface-card border-l-2 space-y-1.5"
                 style={{ borderLeftColor: "var(--accent-jade)" }}
               >
-                <div className="text-[11.5px] font-bold tone-jade">
+                <div className="text-[length:var(--type-meta)] font-semibold tone-jade">
                   東西共通共識（兩邊都看到的優勢）
                 </div>
                 <p className="text-[12.5px] leading-[1.8] text-[var(--text-main)]">
@@ -703,7 +703,7 @@ function DeepDialecticDossier({ activeDim }: { activeDim: CrossVerificationItem 
                 className="rounded-xl p-4 surface-card border-l-2 space-y-1.5"
                 style={{ borderLeftColor: "var(--accent-gold)" }}
               >
-                <div className="text-[11.5px] font-bold tone-gold">
+                <div className="text-[length:var(--type-meta)] font-semibold tone-gold">
                   東西觀點差異（為何兩邊切角不同）
                 </div>
                 <p className="text-[12.5px] leading-[1.8] text-[var(--text-main)]">
@@ -721,7 +721,7 @@ function DeepDialecticDossier({ activeDim }: { activeDim: CrossVerificationItem 
       <div className="space-y-4">
         <div className="px-1 flex items-center justify-between gap-2 flex-wrap">
           <div>
-            <div className="text-xs font-mono tracking-[0.18em] uppercase tone-brand font-bold">
+            <div className="text-xs font-mono tracking-[0.18em] uppercase tone-brand font-semibold">
               STAGE 02 · HOW IT WAS DERIVED · 這個結論如何而來
             </div>
             <h4 className="font-serif-editorial font-bold text-base sm:text-lg text-[var(--text-main)]">
@@ -750,10 +750,10 @@ function DeepDialecticDossier({ activeDim }: { activeDim: CrossVerificationItem 
                 >
                   <div className="space-y-2">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-[11.5px] font-bold tone-brand">
+                      <span className="font-mono text-[length:var(--type-meta)] font-semibold tone-brand">
                         STEP {node.step}
                       </span>
-                      <span className={`text-[11.5px] px-2 py-0.5 rounded-full font-bold ${pillCls}`}>
+                      <span className={`text-[length:var(--type-meta)] px-2 py-0.5 rounded-full font-semibold ${pillCls}`}>
                         {node.campTag}
                       </span>
                     </div>
@@ -764,7 +764,7 @@ function DeepDialecticDossier({ activeDim }: { activeDim: CrossVerificationItem 
                       {node.summary}
                     </p>
                   </div>
-                  <div className="pt-2 border-t border-[var(--border-subtle)]/70 text-[11.5px] font-mono text-[var(--text-muted)]">
+                  <div className="pt-2 border-t border-[var(--border-subtle)]/70 text-[length:var(--type-meta)] font-mono text-[var(--text-muted)]">
                     關鍵依據：{node.keyAnchor}
                   </div>
                 </div>
@@ -774,7 +774,7 @@ function DeepDialecticDossier({ activeDim }: { activeDim: CrossVerificationItem 
         )}
 
         {d?.coherenceNote && (
-          <div className="rounded-xl px-4 py-3 surface-elevated border border-[var(--border-subtle)] text-xs leading-relaxed text-[var(--text-secondary)] flex items-start gap-2">
+          <div className="rounded-xl px-4 py-3 surface-elevated border border-[var(--border-subtle)] text-[13px] leading-[1.8] text-[var(--text-secondary)] flex items-start gap-2">
             <ShieldCheck className="w-4 h-4 tone-jade shrink-0 mt-0.5" />
             <span>
               <strong className="text-[var(--text-main)]">陣營內聚度說明：</strong>
@@ -792,21 +792,21 @@ function DeepDialecticDossier({ activeDim }: { activeDim: CrossVerificationItem 
           >
             <div className="flex items-center justify-between gap-2 flex-wrap pb-2.5 border-b border-[var(--border-subtle)]">
               <div>
-                <div className="text-xs font-mono tracking-[0.14em] uppercase tone-jade font-bold">
+                <div className="text-xs font-mono tracking-[0.14em] uppercase tone-jade font-semibold">
                   EASTERN CAMP · 東方五脈
                 </div>
                 <div className="text-sm font-bold text-[var(--text-main)] mt-0.5">
                   {d?.eastLensTitle || "東方五脈・看外在時勢與格局結構"}
                 </div>
               </div>
-              <span className="text-[11.5px] font-mono px-2.5 py-0.5 rounded-full pill-jade font-bold">
+              <span className="text-[length:var(--type-meta)] font-mono px-2.5 py-0.5 rounded-full pill-jade font-semibold">
                 均分 {eAvg} · 一致度 {d?.eastCoherence ?? 80}%
               </span>
             </div>
 
             {d?.eastMethodology && (
               <div className="rounded-xl px-3.5 py-2.5 surface-card border border-[var(--border-subtle)] space-y-1">
-                <div className="text-[11.5px] font-bold text-[var(--text-muted)]">
+                <div className="text-[length:var(--type-meta)] font-semibold text-[var(--text-muted)]">
                   一、東方怎麼推算這一題（古典依據）
                 </div>
                 <p className="text-[12.5px] leading-[1.75] text-[var(--text-secondary)]">
@@ -816,7 +816,7 @@ function DeepDialecticDossier({ activeDim }: { activeDim: CrossVerificationItem 
             )}
 
             <div className="space-y-1">
-              <div className="text-[11.5px] font-bold tone-jade">二、東方綜合判讀</div>
+              <div className="text-[length:var(--type-meta)] font-semibold tone-jade">二、東方綜合判讀</div>
               <p className="editorial-prose text-[13px] leading-[1.85] text-[var(--text-main)]">
                 {d?.eastThesis || activeDim.consensusVerdict}
               </p>
@@ -824,7 +824,7 @@ function DeepDialecticDossier({ activeDim }: { activeDim: CrossVerificationItem 
 
             {eVotes.length > 0 && (
               <div className="space-y-2">
-                <div className="text-[11.5px] font-bold text-[var(--text-muted)]">
+                <div className="text-[length:var(--type-meta)] font-semibold text-[var(--text-muted)]">
                   三、你的東方實盤證據鏈（{eVotes.length} 系統）
                 </div>
                 <div className="space-y-2">
@@ -835,15 +835,15 @@ function DeepDialecticDossier({ activeDim }: { activeDim: CrossVerificationItem 
                     >
                       <div className="flex items-center justify-between gap-2 flex-wrap">
                         <div className="flex items-center gap-1.5 flex-wrap">
-                          <span className="text-xs font-bold text-[var(--text-main)]">
+                          <span className="text-xs font-semibold text-[var(--text-main)]">
                             {v.system}
                           </span>
-                          <span className="text-[11.5px] font-mono px-1.5 py-0.5 rounded surface-elevated text-[var(--text-muted)]">
+                          <span className="text-[length:var(--type-meta)] font-mono px-1.5 py-0.5 rounded surface-elevated text-[var(--text-muted)]">
                             {v.basis} · 比重 {v.weight}%
                           </span>
                         </div>
                         <span
-                          className={`text-xs font-mono px-2 py-0.5 rounded-full font-bold ${
+                          className={`text-xs font-mono px-2 py-0.5 rounded-full font-semibold ${
                             v.polarity === "利好"
                               ? "pill-jade"
                               : v.polarity === "警示"
@@ -865,7 +865,7 @@ function DeepDialecticDossier({ activeDim }: { activeDim: CrossVerificationItem 
 
             {d?.eastLifeScene && (
               <div className="rounded-xl px-3.5 py-3 surface-card border border-[var(--border-subtle)] space-y-1">
-                <div className="text-[11.5px] font-bold tone-jade">四、落到現實生活的具體體感</div>
+                <div className="text-[length:var(--type-meta)] font-semibold tone-jade">四、落到現實生活的具體體感</div>
                 <p className="text-[12.5px] leading-[1.75] text-[var(--text-main)]">
                   {d.eastLifeScene}
                 </p>
@@ -880,21 +880,21 @@ function DeepDialecticDossier({ activeDim }: { activeDim: CrossVerificationItem 
           >
             <div className="flex items-center justify-between gap-2 flex-wrap pb-2.5 border-b border-[var(--border-subtle)]">
               <div>
-                <div className="text-xs font-mono tracking-[0.14em] uppercase tone-gold font-bold">
+                <div className="text-xs font-mono tracking-[0.14em] uppercase tone-gold font-semibold">
                   WESTERN CAMP · 西方五脈
                 </div>
                 <div className="text-sm font-bold text-[var(--text-main)] mt-0.5">
                   {d?.westLensTitle || "西方五脈・看心理原型與能量節律"}
                 </div>
               </div>
-              <span className="text-[11.5px] font-mono px-2.5 py-0.5 rounded-full pill-gold font-bold">
+              <span className="text-[length:var(--type-meta)] font-mono px-2.5 py-0.5 rounded-full pill-gold font-semibold">
                 均分 {wAvg} · 一致度 {d?.westCoherence ?? 80}%
               </span>
             </div>
 
             {d?.westMethodology && (
               <div className="rounded-xl px-3.5 py-2.5 surface-card border border-[var(--border-subtle)] space-y-1">
-                <div className="text-[11.5px] font-bold text-[var(--text-muted)]">
+                <div className="text-[length:var(--type-meta)] font-semibold text-[var(--text-muted)]">
                   一、西方怎麼推算這一題（星曆與原型依據）
                 </div>
                 <p className="text-[12.5px] leading-[1.75] text-[var(--text-secondary)]">
@@ -904,7 +904,7 @@ function DeepDialecticDossier({ activeDim }: { activeDim: CrossVerificationItem 
             )}
 
             <div className="space-y-1">
-              <div className="text-[11.5px] font-bold tone-gold">二、西方綜合判讀</div>
+              <div className="text-[length:var(--type-meta)] font-semibold tone-gold">二、西方綜合判讀</div>
               <p className="editorial-prose text-[13px] leading-[1.85] text-[var(--text-main)]">
                 {d?.westThesis || activeDim.consensusVerdict}
               </p>
@@ -912,7 +912,7 @@ function DeepDialecticDossier({ activeDim }: { activeDim: CrossVerificationItem 
 
             {wVotes.length > 0 && (
               <div className="space-y-2">
-                <div className="text-[11.5px] font-bold text-[var(--text-muted)]">
+                <div className="text-[length:var(--type-meta)] font-semibold text-[var(--text-muted)]">
                   三、你的西方與跨文化實盤證據鏈（{wVotes.length} 系統）
                 </div>
                 <div className="space-y-2">
@@ -923,15 +923,15 @@ function DeepDialecticDossier({ activeDim }: { activeDim: CrossVerificationItem 
                     >
                       <div className="flex items-center justify-between gap-2 flex-wrap">
                         <div className="flex items-center gap-1.5 flex-wrap">
-                          <span className="text-xs font-bold text-[var(--text-main)]">
+                          <span className="text-xs font-semibold text-[var(--text-main)]">
                             {v.system}
                           </span>
-                          <span className="text-[11.5px] font-mono px-1.5 py-0.5 rounded surface-elevated text-[var(--text-muted)]">
+                          <span className="text-[length:var(--type-meta)] font-mono px-1.5 py-0.5 rounded surface-elevated text-[var(--text-muted)]">
                             {v.basis} · 比重 {v.weight}%
                           </span>
                         </div>
                         <span
-                          className={`text-xs font-mono px-2 py-0.5 rounded-full font-bold ${
+                          className={`text-xs font-mono px-2 py-0.5 rounded-full font-semibold ${
                             v.polarity === "利好"
                               ? "pill-jade"
                               : v.polarity === "警示"
@@ -953,7 +953,7 @@ function DeepDialecticDossier({ activeDim }: { activeDim: CrossVerificationItem 
 
             {d?.westLifeScene && (
               <div className="rounded-xl px-3.5 py-3 surface-card border border-[var(--border-subtle)] space-y-1">
-                <div className="text-[11.5px] font-bold tone-gold">四、落到內在狀態的具體體感</div>
+                <div className="text-[length:var(--type-meta)] font-semibold tone-gold">四、落到內在狀態的具體體感</div>
                 <p className="text-[12.5px] leading-[1.75] text-[var(--text-main)]">
                   {d.westLifeScene}
                 </p>
@@ -970,7 +970,7 @@ function DeepDialecticDossier({ activeDim }: { activeDim: CrossVerificationItem 
         <div className="rounded-2xl p-5 sm:p-6 surface-elevated border border-[var(--border-subtle)] space-y-4">
           <div className="flex items-end justify-between gap-2 flex-wrap">
             <div className="space-y-1">
-              <div className="text-xs font-mono tracking-[0.18em] uppercase tone-brand font-bold">
+              <div className="text-xs font-mono tracking-[0.18em] uppercase tone-brand font-semibold">
                 STAGE 03 · STAGED PROGRESSION · 未來 1–6 個月三階段演變敘述
               </div>
               <h4 className="font-serif-editorial font-bold text-base sm:text-lg text-[var(--text-main)]">
@@ -990,10 +990,10 @@ function DeepDialecticDossier({ activeDim }: { activeDim: CrossVerificationItem 
               >
                 <div className="space-y-2.5">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-[11.5px] font-bold px-2.5 py-0.5 rounded-full pill-gold">
+                    <span className="font-mono text-[length:var(--type-meta)] font-semibold px-2.5 py-0.5 rounded-full pill-gold">
                       0{idx + 1} · {st.phase}
                     </span>
-                    <span className="text-[11.5px] font-mono text-[var(--text-muted)]">
+                    <span className="text-[length:var(--type-meta)] font-mono text-[var(--text-muted)]">
                       {st.horizon}
                     </span>
                   </div>
@@ -1005,7 +1005,7 @@ function DeepDialecticDossier({ activeDim }: { activeDim: CrossVerificationItem 
                   </p>
                 </div>
 
-                <div className="rounded-xl px-3 py-2 surface-elevated border border-[var(--border-subtle)] text-[11.5px] leading-relaxed">
+                <div className="rounded-xl px-3 py-2 surface-elevated border border-[var(--border-subtle)] text-[13px] leading-[1.8]">
                   <span className="font-bold tone-jade">檢核里程碑：</span>
                   <span className="text-[var(--text-main)]">{st.milestone}</span>
                 </div>
@@ -1021,7 +1021,7 @@ function DeepDialecticDossier({ activeDim }: { activeDim: CrossVerificationItem 
       {d && (
         <div className="rounded-2xl p-5 sm:p-6 surface-elevated border border-[var(--border-subtle)] space-y-4">
           <div className="space-y-1">
-            <div className="text-xs font-mono tracking-[0.18em] uppercase tone-brand font-bold">
+            <div className="text-xs font-mono tracking-[0.18em] uppercase tone-brand font-semibold">
               STAGE 04 · RECOMMENDATIONS & GUARDRAILS · 針對此結論的具體建議
             </div>
             <h4 className="font-serif-editorial font-bold text-base sm:text-lg text-[var(--text-main)]">
@@ -1034,7 +1034,7 @@ function DeepDialecticDossier({ activeDim }: { activeDim: CrossVerificationItem 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5">
               {d.immediateMoves && d.immediateMoves.length > 0 && (
                 <div className="lg:col-span-7 rounded-2xl p-4 sm:p-5 surface-card border border-[var(--border-subtle)] space-y-3">
-                  <div className="flex items-center gap-1.5 text-xs font-bold tone-jade">
+                  <div className="flex items-center gap-1.5 text-xs font-semibold tone-jade">
                     <CheckCircle2 className="w-4 h-4 shrink-0" />
                     <span>立刻能落實的 3 項具體建議</span>
                   </div>
@@ -1044,7 +1044,7 @@ function DeepDialecticDossier({ activeDim }: { activeDim: CrossVerificationItem 
                         key={idx}
                         className="flex items-start gap-2.5 text-[12.5px] leading-[1.8] text-[var(--text-main)]"
                       >
-                        <span className="w-5 h-5 rounded-md pill-jade font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                        <span className="w-5 h-5 rounded-md pill-jade font-mono text-xs font-semibold flex items-center justify-center shrink-0 mt-0.5">
                           {idx + 1}
                         </span>
                         <span>{move}</span>
@@ -1059,7 +1059,7 @@ function DeepDialecticDossier({ activeDim }: { activeDim: CrossVerificationItem 
                   className="lg:col-span-5 rounded-2xl p-4 sm:p-5 surface-card border-l-2 space-y-3"
                   style={{ borderLeftColor: "var(--accent-cinnabar)" }}
                 >
-                  <div className="flex items-center gap-1.5 text-xs font-bold tone-cinnabar">
+                  <div className="flex items-center gap-1.5 text-xs font-semibold tone-cinnabar">
                     <AlertTriangle className="w-4 h-4 shrink-0" />
                     <span>這個格局最易踩的 2 個盲點</span>
                   </div>
@@ -1069,7 +1069,7 @@ function DeepDialecticDossier({ activeDim }: { activeDim: CrossVerificationItem 
                         key={idx}
                         className="flex items-start gap-2 text-[12.5px] leading-[1.8] text-[var(--text-secondary)]"
                       >
-                        <span className="font-mono text-[11.5px] font-bold tone-cinnabar shrink-0 mt-0.5">
+                        <span className="font-mono text-[length:var(--type-meta)] font-semibold tone-cinnabar shrink-0 mt-0.5">
                           !
                         </span>
                         <span>{pit}</span>
@@ -1087,7 +1087,7 @@ function DeepDialecticDossier({ activeDim }: { activeDim: CrossVerificationItem 
               className="rounded-xl p-4 surface-card border-l-2 space-y-1.5"
               style={{ borderLeftColor: "var(--accent-jade)" }}
             >
-              <div className="text-[11.5px] font-bold tone-jade">本盤最大加分槓桿（能贏到什麼）</div>
+              <div className="text-[length:var(--type-meta)] font-semibold tone-jade">本盤最大加分槓桿（能贏到什麼）</div>
               <p className="text-[12.5px] leading-[1.8] text-[var(--text-main)]">
                 {d.netBenefitUpside}
               </p>
@@ -1096,7 +1096,7 @@ function DeepDialecticDossier({ activeDim }: { activeDim: CrossVerificationItem 
               className="rounded-xl p-4 surface-card border-l-2 space-y-1.5"
               style={{ borderLeftColor: "var(--accent-cinnabar)" }}
             >
-              <div className="text-[11.5px] font-bold tone-cinnabar">出手前必查煞車線（守住底線）</div>
+              <div className="text-[length:var(--type-meta)] font-semibold tone-cinnabar">出手前必查煞車線（守住底線）</div>
               <p className="text-[12.5px] leading-[1.8] text-[var(--text-main)]">
                 {d.netBenefitCost}
               </p>
@@ -1106,7 +1106,7 @@ function DeepDialecticDossier({ activeDim }: { activeDim: CrossVerificationItem 
           {/* Decision Check Question */}
           {d.decisionCheckQuestion && (
             <div className="rounded-xl px-4 py-3.5 antique-frame space-y-1">
-              <div className="text-xs font-mono tracking-[0.14em] uppercase tone-gold font-bold">
+              <div className="text-xs font-mono tracking-[0.14em] uppercase tone-gold font-semibold">
                 DECISION CHECK · 拍板前問自己這一句
               </div>
               <p className="font-serif-editorial text-sm sm:text-[15px] font-bold text-[var(--text-main)] leading-relaxed">
@@ -1248,7 +1248,7 @@ export function CrossVerificationPanel({
         subtitle="東方五脈 × 西方五脈實盤並排，快速對照共識與行動步調。"
       >
         {data.meta.unknownTimeNotice && (
-          <div className="editorial-callout callout-cinnabar text-xs flex items-start gap-2 leading-relaxed">
+          <div className="editorial-callout callout-cinnabar text-[13px] flex items-start gap-2 leading-[1.8]">
             <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 tone-cinnabar" />
             <span>{data.meta.unknownTimeNotice}</span>
           </div>
@@ -1277,7 +1277,7 @@ export function CrossVerificationPanel({
                 {canonDrawerOpen && (
                   <div className="mt-2 space-y-2">
                     {cv.provenanceCitations.map((row) => (
-                      <div key={row.citationLabel} className="surface-elevated rounded-xl p-3 text-xs leading-relaxed space-y-1">
+                      <div key={row.citationLabel} className="surface-elevated rounded-xl p-3 text-[13px] leading-[1.8] space-y-1">
                         <ClassicalProseBlock
                           canon={row.passage?.originalText}
                           citation={row.citationLabel}
@@ -1300,14 +1300,14 @@ export function CrossVerificationPanel({
                   <Compass className="w-3.5 h-3.5 tone-brand" />
                   外在流年時勢（東方）vs. 內在能量節奏（西方）
                 </span>
-                <span className="font-mono text-[11.5px] tone-jade font-bold">
+                <span className="font-mono text-[length:var(--type-meta)] tone-jade font-semibold">
                   六維東西默契度 {dimSync}%
                 </span>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="space-y-1">
-                  <div className="flex justify-between text-[11.5px]">
+                  <div className="flex justify-between text-[length:var(--type-meta)]">
                     <span className="text-[var(--text-muted)]">東方五脈・看外在舞台與流年風向</span>
                     <strong className="font-mono tone-jade">{eastScore} 分</strong>
                   </div>
@@ -1319,7 +1319,7 @@ export function CrossVerificationPanel({
                   </div>
                 </div>
                 <div className="space-y-1">
-                  <div className="flex justify-between text-[11.5px]">
+                  <div className="flex justify-between text-[length:var(--type-meta)]">
                     <span className="text-[var(--text-muted)]">西方五脈・看心理原型與內在動能</span>
                     <strong className="font-mono tone-gold">{westScore} 分</strong>
                   </div>
@@ -1340,18 +1340,18 @@ export function CrossVerificationPanel({
             {/* 3 Friendly KPI Tiles */}
             <div className="grid grid-cols-3 gap-2.5">
               <div className="surface-elevated rounded-xl px-3 py-2.5 text-center border border-[var(--border-subtle)]">
-                <div className="text-[11.5px] text-[var(--text-muted)]">高默契領域</div>
+                <div className="text-[length:var(--type-meta)] text-[var(--text-muted)]">高默契領域</div>
                 <div className="text-lg font-mono font-bold tone-jade mt-0.5">
                   {strongCount}
                   <span className="text-xs font-normal text-[var(--text-muted)]"> / 6</span>
                 </div>
               </div>
               <div className="surface-elevated rounded-xl px-3 py-2.5 text-center border border-[var(--border-subtle)]">
-                <div className="text-[11.5px] text-[var(--text-muted)]">東西默契度</div>
+                <div className="text-[length:var(--type-meta)] text-[var(--text-muted)]">東西默契度</div>
                 <div className="text-lg font-mono font-bold tone-gold mt-0.5">{dimSync}%</div>
               </div>
               <div className="surface-elevated rounded-xl px-3 py-2.5 text-center border border-[var(--border-subtle)]">
-                <div className="text-[11.5px] text-[var(--text-muted)]">需要多留意</div>
+                <div className="text-[length:var(--type-meta)] text-[var(--text-muted)]">需要多留意</div>
                 <div className="text-lg font-mono font-bold tone-cinnabar mt-0.5">
                   {divergentCount}
                   <span className="text-xs font-normal text-[var(--text-muted)]"> 處</span>
@@ -1382,7 +1382,7 @@ export function CrossVerificationPanel({
               className="rounded-xl p-4 surface-elevated border-l-2 space-y-1.5"
               style={{ borderLeftColor: "var(--accent-jade)" }}
             >
-              <div className="text-[11.5px] font-bold tone-jade tracking-wide">
+              <div className="text-[length:var(--type-meta)] font-semibold tone-jade tracking-wide">
                 今年最順手的主戰場（把時間投在這裡）
               </div>
               <p className="text-[13.5px] leading-relaxed text-[var(--text-main)]">
@@ -1394,7 +1394,7 @@ export function CrossVerificationPanel({
               className="rounded-xl p-4 surface-elevated border-l-2 space-y-1.5"
               style={{ borderLeftColor: "var(--accent-cinnabar)" }}
             >
-              <div className="text-[11.5px] font-bold tone-cinnabar tracking-wide">
+              <div className="text-[length:var(--type-meta)] font-semibold tone-cinnabar tracking-wide">
                 今年最該留意的煞車點（提前預留緩衝）
               </div>
               <p className="text-[13.5px] leading-relaxed text-[var(--text-main)]">
@@ -1406,7 +1406,7 @@ export function CrossVerificationPanel({
 
           {cv.smartArbitration.actionDirectives && cv.smartArbitration.actionDirectives.length > 0 && (
             <div className="space-y-2.5 pt-1">
-              <div className="text-xs font-bold text-[var(--text-muted)] tracking-wide">
+              <div className="text-xs font-semibold text-[var(--text-muted)] tracking-wide">
                 今年最值得先做的 3 件事
               </div>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
@@ -1415,7 +1415,7 @@ export function CrossVerificationPanel({
                     key={idx}
                     className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] flex items-start gap-2.5"
                   >
-                    <span className="w-6 h-6 rounded-full pill-gold font-mono font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                    <span className="w-6 h-6 rounded-full pill-gold font-mono font-semibold text-xs flex items-center justify-center shrink-0 mt-0.5">
                       {idx + 1}
                     </span>
                     <p className="text-[12.5px] leading-relaxed text-[var(--text-main)]">{rule}</p>
@@ -1436,7 +1436,7 @@ export function CrossVerificationPanel({
                 <div className="flex items-center gap-2.5 min-w-0">
                   <BookOpen className="w-4 h-4 tone-gold shrink-0" />
                   <div className="min-w-0">
-                    <div className="text-xs sm:text-sm font-bold text-[var(--text-main)]">
+                    <div className="text-xs sm:text-sm font-semibold text-[var(--text-main)]">
                       展開完整《十脈白話生活全書》（4 章深度總解 ＋ 4 個檢核點）
                     </div>
                     <div className="text-[11.5px] text-[var(--text-muted)] truncate">
@@ -1465,7 +1465,7 @@ export function CrossVerificationPanel({
                   >
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 pt-1">
                       <div className="surface-elevated rounded-xl p-4 border border-[var(--border-subtle)] space-y-2">
-                        <div className="text-xs font-bold tone-gold inline-flex items-center gap-1.5">
+                        <div className="text-xs font-semibold tone-gold inline-flex items-center gap-1.5">
                           <Sparkles className="w-3.5 h-3.5" />
                           一、你的核心底牌（天賦與性格底色）
                         </div>
@@ -1475,7 +1475,7 @@ export function CrossVerificationPanel({
                       </div>
 
                       <div className="surface-elevated rounded-xl p-4 border border-[var(--border-subtle)] space-y-2">
-                        <div className="text-xs font-bold tone-jade inline-flex items-center gap-1.5">
+                        <div className="text-xs font-semibold tone-jade inline-flex items-center gap-1.5">
                           <Briefcase className="w-3.5 h-3.5" />
                           二、事業與財富實戰節奏
                         </div>
@@ -1485,7 +1485,7 @@ export function CrossVerificationPanel({
                       </div>
 
                       <div className="surface-elevated rounded-xl p-4 border border-[var(--border-subtle)] space-y-2">
-                        <div className="text-xs font-bold tone-cinnabar inline-flex items-center gap-1.5">
+                        <div className="text-xs font-semibold tone-cinnabar inline-flex items-center gap-1.5">
                           <Heart className="w-3.5 h-3.5" />
                           三、感情與核心人際邊界
                         </div>
@@ -1495,7 +1495,7 @@ export function CrossVerificationPanel({
                       </div>
 
                       <div className="surface-elevated rounded-xl p-4 border border-[var(--border-subtle)] space-y-2">
-                        <div className="text-xs font-bold tone-indigo inline-flex items-center gap-1.5">
+                        <div className="text-xs font-semibold tone-indigo inline-flex items-center gap-1.5">
                           <Sun className="w-3.5 h-3.5" />
                           四、流年時間軸與身心回血節律
                         </div>
@@ -1510,7 +1510,7 @@ export function CrossVerificationPanel({
                         {cv.userLifeSynthesis.quickCheckpoints.map((cp, idx) => (
                           <div
                             key={idx}
-                            className="rounded-xl px-3.5 py-2.5 surface-elevated border border-[var(--border-subtle)] flex items-start gap-2 text-xs leading-relaxed text-[var(--text-main)]"
+                            className="rounded-xl px-3.5 py-2.5 surface-elevated border border-[var(--border-subtle)] flex items-start gap-2 text-[13px] leading-[1.8] text-[var(--text-main)]"
                           >
                             <CheckCircle2 className="w-3.5 h-3.5 tone-jade shrink-0 mt-0.5" />
                             <span>{cp}</span>
@@ -1559,7 +1559,7 @@ export function CrossVerificationPanel({
                     <span>{t.label}</span>
                     {t.badge && (
                       <span
-                        className={`text-[11.5px] font-mono px-1.5 py-0.5 rounded ${
+                        className={`text-[length:var(--type-meta)] font-mono px-1.5 py-0.5 rounded ${
                           active ? "bg-white/20 text-[var(--btn-primary-text)]" : "tag-neutral"
                         }`}
                       >
@@ -1602,13 +1602,13 @@ export function CrossVerificationPanel({
           <div className="space-y-6">
             <section className="surface-card rounded-xl p-5 sm:p-6 space-y-5">
               <div className="space-y-1">
-                <div className="text-[11.5px] font-mono uppercase tracking-[0.18em] tone-brand font-bold">
+                <div className="text-[length:var(--type-meta)] font-mono uppercase tracking-[0.18em] tone-brand font-semibold">
                   EAST-WEST DEEP VERIFICATION · 東西十脈深度論證工作台
                 </div>
                 <h3 className="font-serif-editorial font-bold text-lg sm:text-xl">
                   點選任一生活領域，完整拆解東西方推算依據、共識差異與三步實戰
                 </h3>
-                <p className="text-xs text-[var(--text-muted)] leading-relaxed">
+                <p className="text-[13px] text-[var(--text-muted)] leading-[1.8]">
                   每個領域皆以四階段結構展開：總定調與共識差異 → 東方五脈實盤證據鏈 × 西方五脈實盤證據鏈 → 淨收益與三步行動節奏。
                 </p>
               </div>
@@ -1638,14 +1638,14 @@ export function CrossVerificationPanel({
                       }`}
                     >
                       <div className="space-y-1">
-                        <div className="font-serif-editorial font-bold text-xs sm:text-[13px] flex items-center justify-between gap-1">
+                        <div className="font-serif-editorial font-semibold text-xs sm:text-[13px] flex items-center justify-between gap-1">
                           <span>{dim.dimension}</span>
                           {idx >= 3 && !hasFeatureAccess(tier, "cross_full_dimensions") && (
-                            <span className="text-[11.5px] font-mono opacity-80">PRO</span>
+                            <span className="text-[length:var(--type-meta)] font-mono opacity-80">PRO</span>
                           )}
                         </div>
                         <span
-                          className={`inline-block text-[11.5px] px-1.5 py-0.5 rounded font-semibold ${
+                          className={`inline-block text-[length:var(--type-meta)] px-1.5 py-0.5 rounded font-semibold ${
                             isActive ? "bg-white/20 text-[var(--btn-primary-text)]" : "tag-neutral"
                           }`}
                         >
@@ -1690,14 +1690,14 @@ export function CrossVerificationPanel({
             {cv.eastWestEpistemology && cv.eastWestEpistemology.length > 0 && (
               <section className="surface-card rounded-xl p-5 sm:p-6 space-y-4">
                 <div className="space-y-1">
-                  <div className="text-[11.5px] font-mono uppercase tracking-[0.18em] tone-brand font-bold inline-flex items-center gap-1.5">
+                  <div className="text-[length:var(--type-meta)] font-mono uppercase tracking-[0.18em] tone-brand font-semibold inline-flex items-center gap-1.5">
                     <HelpCircle className="w-3.5 h-3.5" />
                     STAGE 04 · EAST-WEST METHODOLOGY Q&A
                   </div>
                   <h3 className="font-serif-editorial font-bold text-lg sm:text-xl">
                     東西方命理 6 大底層差異問答（直接套用你的真實命盤）
                   </h3>
-                  <p className="text-xs text-[var(--text-muted)] leading-relaxed">
+                  <p className="text-[13px] text-[var(--text-muted)] leading-[1.8]">
                     點選任何一題展開，從曆法座標、性格天賦、流年觸發到分歧仲裁，一次看懂東方與西方如何互補。
                   </p>
                 </div>
@@ -1717,14 +1717,14 @@ export function CrossVerificationPanel({
                           aria-expanded={isOpen}
                         >
                           <div className="flex items-start gap-3 min-w-0">
-                            <span className="w-7 h-7 rounded-lg pill-gold font-serif-editorial font-bold text-xs leading-none tracking-normal flex items-center justify-center shrink-0 mt-0.5">
+                            <span className="w-7 h-7 rounded-lg pill-gold font-serif-editorial font-semibold text-xs leading-none tracking-normal flex items-center justify-center shrink-0 mt-0.5">
                               {topic.numeral}
                             </span>
                             <div className="space-y-0.5 min-w-0">
                               <h4 className="font-serif-editorial font-bold text-sm sm:text-[15px] text-[var(--text-main)]">
                                 {topic.title}
                               </h4>
-                              <p className="text-[11.5px] text-[var(--text-muted)]">
+                              <p className="text-[length:var(--type-meta)] text-[var(--text-muted)]">
                                 {topic.subtitle}
                               </p>
                             </div>
@@ -1752,7 +1752,7 @@ export function CrossVerificationPanel({
                                     style={{ borderLeftColor: "var(--accent-jade)" }}
                                   >
                                     <div className="flex items-center justify-between gap-2 flex-wrap">
-                                      <span className="text-xs font-bold tone-jade">
+                                      <span className="text-xs font-semibold tone-jade">
                                         {topic.eastViewpoint.label}
                                       </span>
                                       <span className="text-xs text-[var(--text-muted)]">
@@ -1762,7 +1762,7 @@ export function CrossVerificationPanel({
                                     <p className="text-[12.5px] leading-relaxed text-[var(--text-main)]">
                                       {topic.eastViewpoint.corePremise}
                                     </p>
-                                    <div className="rounded-lg px-3 py-2 surface-elevated text-[11.5px] leading-relaxed text-[var(--text-main)]">
+                                    <div className="rounded-lg px-3 py-2 surface-elevated text-[13px] leading-[1.8] text-[var(--text-main)]">
                                       <strong className="tone-jade">對應你的本命盤：</strong>
                                       {topic.eastViewpoint.yourChartAnchor}
                                     </div>
@@ -1773,7 +1773,7 @@ export function CrossVerificationPanel({
                                     style={{ borderLeftColor: "var(--accent-gold)" }}
                                   >
                                     <div className="flex items-center justify-between gap-2 flex-wrap">
-                                      <span className="text-xs font-bold tone-gold">
+                                      <span className="text-xs font-semibold tone-gold">
                                         {topic.westViewpoint.label}
                                       </span>
                                       <span className="text-xs text-[var(--text-muted)]">
@@ -1783,7 +1783,7 @@ export function CrossVerificationPanel({
                                     <p className="text-[12.5px] leading-relaxed text-[var(--text-main)]">
                                       {topic.westViewpoint.corePremise}
                                     </p>
-                                    <div className="rounded-lg px-3 py-2 surface-elevated text-[11.5px] leading-relaxed text-[var(--text-main)]">
+                                    <div className="rounded-lg px-3 py-2 surface-elevated text-[13px] leading-[1.8] text-[var(--text-main)]">
                                       <strong className="tone-gold">對應你的本命盤：</strong>
                                       {topic.westViewpoint.yourChartAnchor}
                                     </div>
@@ -1905,7 +1905,7 @@ export function CrossVerificationPanel({
                   點擊任意分數格，馬上查看該系統的白話解讀與計算依據
                 </p>
               </div>
-              <div className="flex items-center gap-2 text-[11.5px]">
+              <div className="flex items-center gap-2 text-[length:var(--type-meta)]">
                 <span className="px-2 py-0.5 rounded-full pill-jade font-semibold">利好 ≥ 68</span>
                 <span className="px-2 py-0.5 rounded-full pill-gold font-semibold">中性 53–67</span>
                 <span className="px-2 py-0.5 rounded-full pill-cinnabar font-semibold">警示 ≤ 52</span>
@@ -1916,22 +1916,22 @@ export function CrossVerificationPanel({
               <table className="w-full min-w-[780px] border-separate border-spacing-1.5 text-xs">
                 <thead>
                   <tr>
-                    <th className="text-left text-[11.5px] font-semibold text-[var(--text-muted)] px-2 py-1">
+                    <th className="text-left text-[length:var(--type-meta)] font-semibold text-[var(--text-muted)] px-2 py-1">
                       生活領域
                     </th>
                     <th
                       colSpan={5}
-                      className="text-center text-[11.5px] font-bold tone-jade py-1 rounded-lg surface-elevated"
+                      className="text-center text-[length:var(--type-meta)] font-semibold tone-jade py-1 rounded-lg surface-elevated"
                     >
                       東方五脈（外在時勢）
                     </th>
                     <th
                       colSpan={5}
-                      className="text-center text-[11.5px] font-bold tone-gold py-1 rounded-lg surface-elevated"
+                      className="text-center text-[length:var(--type-meta)] font-semibold tone-gold py-1 rounded-lg surface-elevated"
                     >
                       西方五脈（內心節奏）
                     </th>
-                    <th className="text-center text-[11.5px] font-semibold text-[var(--text-muted)] px-2 py-1">
+                    <th className="text-center text-[length:var(--type-meta)] font-semibold text-[var(--text-muted)] px-2 py-1">
                       綜合分
                     </th>
                   </tr>
@@ -1940,7 +1940,7 @@ export function CrossVerificationPanel({
                     {MATRIX_SYSTEMS.map((ms) => (
                       <th
                         key={ms.key}
-                        className="text-center text-[11.5px] font-semibold text-[var(--text-muted)] py-1"
+                        className="text-center text-[length:var(--type-meta)] font-semibold text-[var(--text-muted)] py-1"
                       >
                         {ms.short}
                       </th>
@@ -1955,7 +1955,7 @@ export function CrossVerificationPanel({
                     );
                     return (
                       <tr key={dim.dimension}>
-                        <td className="font-serif-editorial font-bold text-xs px-2 py-2 whitespace-nowrap">
+                        <td className="font-serif-editorial font-semibold text-xs px-2 py-2 whitespace-nowrap">
                           {dim.dimension}
                         </td>
                         {MATRIX_SYSTEMS.map((ms) => {
@@ -1964,7 +1964,7 @@ export function CrossVerificationPanel({
                             return (
                               <td
                                 key={ms.key}
-                                className="text-center text-[11.5px] text-[var(--text-muted)] surface-elevated rounded-xl py-2"
+                                className="text-center text-[length:var(--type-meta)] text-[var(--text-muted)] surface-elevated rounded-xl py-2"
                               >
                                 —
                               </td>
@@ -1982,7 +1982,7 @@ export function CrossVerificationPanel({
                               <button
                                 type="button"
                                 onClick={() => setSelectedCell({ dimension: dim.dimension, vote: v })}
-                                className={`w-full py-2.5 px-1.5 rounded-xl font-mono font-bold text-xs transition-transform hover:scale-[1.04] active:scale-[0.98] cursor-pointer ${cellClass}`}
+                                className={`w-full py-2.5 px-1.5 rounded-xl font-mono font-semibold text-xs transition-transform hover:scale-[1.04] active:scale-[0.98] cursor-pointer ${cellClass}`}
                                 title={`${v.system} · ${v.polarity} ${v.score}（點擊看白話說明）`}
                               >
                                 {v.score}
@@ -1995,7 +1995,7 @@ export function CrossVerificationPanel({
                             {dim.weightedScore ?? dim.confidence}
                           </div>
                           {dim.dispersion !== undefined && (
-                            <div className="text-[11.5px] text-[var(--text-muted)]">
+                            <div className="text-[length:var(--type-meta)] text-[var(--text-muted)]">
                               波動 ±{dim.dispersion}
                             </div>
                           )}
@@ -2057,7 +2057,7 @@ export function CrossVerificationPanel({
             <div className="flex items-center justify-between surface-elevated rounded-xl px-4 py-3 border border-[var(--border-subtle)]">
               <span className="text-xs text-[var(--text-muted)]">本領域評分與訊號</span>
               <span
-                className={`px-3 py-1 rounded-full text-xs font-mono font-bold ${
+                className={`px-3 py-1 rounded-full text-xs font-mono font-semibold ${
                   selectedCell.vote.polarity === "利好"
                     ? "pill-jade"
                     : selectedCell.vote.polarity === "警示"

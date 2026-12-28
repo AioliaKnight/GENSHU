@@ -381,7 +381,7 @@ export function MindSettlingRitualModal({
                   <h2 className="font-serif-editorial text-base font-bold text-[var(--text-main)] leading-tight">
                     書房定心儀式
                   </h2>
-                  <p className="text-[11.5px] text-[var(--text-muted)]">
+                  <p className="text-[length:var(--type-meta)] text-[var(--text-muted)]">
                     {streakCount > 0 ? `已連續定心 ${streakCount} 天` : "用幾十秒把心神帶回當下"}
                   </p>
                 </div>
@@ -429,8 +429,8 @@ export function MindSettlingRitualModal({
                         : "text-[var(--text-secondary)] hover:text-[var(--text-main)]"
                     }`}
                   >
-                    <div className="text-[11.5px] font-serif-editorial leading-tight">{item.label}</div>
-                    <div className={`text-[11.5px] mt-0.5 ${active ? "text-white/85" : "text-[var(--text-muted)]"}`}>
+                    <div className="text-[length:var(--type-meta)] font-serif-editorial leading-tight">{item.label}</div>
+                    <div className={`text-[length:var(--type-meta)] mt-0.5 ${active ? "text-white/85" : "text-[var(--text-muted)]"}`}>
                       {item.sub}
                     </div>
                   </button>
@@ -549,7 +549,7 @@ export function MindSettlingRitualModal({
                       src="/mascot/emblems/cinnabar-seal-hanko.svg"
                       alt="定心落印"
                       className="w-14 h-14 object-contain select-none" loading="lazy" decoding="async" />
-                    <span className="text-xs font-mono font-bold opacity-95 inline-flex items-center gap-0.5">
+                    <span className="text-xs font-mono font-semibold opacity-95 inline-flex items-center gap-0.5">
                       <Check className="w-3 h-3" />
                       已落印
                     </span>
@@ -565,10 +565,10 @@ export function MindSettlingRitualModal({
                       src="/mascot/emblems/wooden-fish-celadon.svg"
                       alt="青瓷靜心木魚"
                       className="w-12 h-12 object-contain pointer-events-none select-none" loading="lazy" decoding="async" />
-                    <span className="text-[11.5px] font-mono tone-brand font-bold">
+                    <span className="text-[length:var(--type-meta)] font-mono tone-brand font-semibold">
                       {tapCount} / {WOODEN_FISH_WORDS.length} 響
                     </span>
-                    <span className="text-[11.5px] text-[var(--text-muted)]">輕敲定心</span>
+                    <span className="text-[length:var(--type-meta)] text-[var(--text-muted)]">輕敲定心</span>
                   </m.button>
                 ) : phase === "idle" ? (
                   <m.button
@@ -581,7 +581,7 @@ export function MindSettlingRitualModal({
                     <span className="font-serif-editorial text-sm font-bold tracking-wider">
                       開始呼吸
                     </span>
-                    <span className="text-[11.5px] opacity-85">{breathCfg.sub}</span>
+                    <span className="text-[length:var(--type-meta)] opacity-85">{breathCfg.sub}</span>
                   </m.button>
                 ) : (
                   <div className="relative z-10 flex flex-col items-center justify-center text-center">
@@ -600,7 +600,7 @@ export function MindSettlingRitualModal({
 
               {/* Phase Guidance Copy */}
               <div className="mt-2 text-center space-y-1 max-w-xs">
-                <p className="text-xs font-medium text-[var(--text-secondary)] leading-relaxed">
+                <p className="text-[13px] font-medium text-[var(--text-secondary)] leading-[1.8]">
                   {phaseHint}
                 </p>
               </div>
@@ -633,7 +633,7 @@ export function MindSettlingRitualModal({
                 className="w-14 h-14 object-contain shrink-0 select-none pointer-events-none"
               />
               <div className="min-w-0 flex-1 space-y-0.5">
-                <div className="flex items-center gap-1.5 text-[11.5px]">
+                <div className="flex items-center gap-1.5 text-[length:var(--type-meta)]">
                   <span className="font-serif-editorial font-bold tone-brand">
                     {companion.nameZh}
                   </span>
@@ -642,7 +642,7 @@ export function MindSettlingRitualModal({
                     {phase === "complete" ? "為你掌燈落印" : "陪你同步呼吸中"}
                   </span>
                 </div>
-                <p className="text-[11.5px] text-[var(--text-secondary)] leading-relaxed">
+                <p className="text-[13px] text-[var(--text-secondary)] leading-[1.8]">
                   {phase === "complete"
                     ? praiseLine
                     : phase === "idle"
@@ -684,7 +684,7 @@ export function MindSettlingRitualModal({
                   <button
                     type="button"
                     onClick={onClose}
-                    className="px-3.5 py-2 rounded-xl btn-imperial text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                    className="px-3.5 py-2 rounded-xl btn-imperial text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
                   >
                     <Flame className="w-3.5 h-3.5" />
                     <span>帶著平靜出發</span>
@@ -699,12 +699,12 @@ export function MindSettlingRitualModal({
                   >
                     重新開始
                   </button>
-                  <span className="text-[11.5px] text-[var(--text-muted)]">
+                  <span className="text-[length:var(--type-meta)] text-[var(--text-muted)]">
                     完成後將自動蓋上今日硃砂定心印
                   </span>
                 </>
               ) : (
-                <div className="w-full flex items-center justify-between text-[11.5px] text-[var(--text-muted)]">
+                <div className="w-full flex items-center justify-between text-[length:var(--type-meta)] text-[var(--text-muted)]">
                   <span>{sealedToday ? "今日已落印（可隨時重複練習）" : "完成儀式即獲得今日定心印與默契值"}</span>
                   <button
                     type="button"

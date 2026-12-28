@@ -149,7 +149,7 @@ export function SettlingAchievementsModal({
                   <h2 className="font-serif-editorial text-base font-bold text-[var(--text-main)] leading-tight">
                     定心打卡與成就錄
                   </h2>
-                  <p className="text-[11.5px] text-[var(--text-muted)] mt-0.5">
+                  <p className="text-[length:var(--type-meta)] text-[var(--text-muted)] mt-0.5">
                     已解鎖 {unlockedCount} / {achievements.length} 枚書房徽章（{completionPct}%）· Lv.{tier.level}{" "}
                     {tier.title}
                   </p>
@@ -169,31 +169,31 @@ export function SettlingAchievementsModal({
             {/* 4-Tile KPI Summary Strip */}
             <div className="grid grid-cols-4 gap-2 px-5 pt-3.5 shrink-0">
               <div className="rounded-xl surface-elevated border border-[var(--border-subtle)] px-2.5 py-2 text-center">
-                <div className="text-[11.5px] text-[var(--text-muted)]">目前連續</div>
+                <div className="text-[length:var(--type-meta)] text-[var(--text-muted)]">目前連續</div>
                 <div className="font-mono text-base font-bold tone-cinnabar leading-tight mt-0.5">
                   {metrics.currentStreak}
-                  <span className="text-[11.5px] font-normal ml-0.5">天</span>
+                  <span className="text-[length:var(--type-meta)] font-normal ml-0.5">天</span>
                 </div>
               </div>
               <div className="rounded-xl surface-elevated border border-[var(--border-subtle)] px-2.5 py-2 text-center">
-                <div className="text-[11.5px] text-[var(--text-muted)]">最佳紀錄</div>
+                <div className="text-[length:var(--type-meta)] text-[var(--text-muted)]">最佳紀錄</div>
                 <div className="font-mono text-base font-bold tone-gold leading-tight mt-0.5">
                   {metrics.bestStreak}
-                  <span className="text-[11.5px] font-normal ml-0.5">天</span>
+                  <span className="text-[length:var(--type-meta)] font-normal ml-0.5">天</span>
                 </div>
               </div>
               <div className="rounded-xl surface-elevated border border-[var(--border-subtle)] px-2.5 py-2 text-center">
-                <div className="text-[11.5px] text-[var(--text-muted)]">累計定心</div>
+                <div className="text-[length:var(--type-meta)] text-[var(--text-muted)]">累計定心</div>
                 <div className="font-mono text-base font-bold tone-brand leading-tight mt-0.5">
                   {metrics.totalSessions}
-                  <span className="text-[11.5px] font-normal ml-0.5">次</span>
+                  <span className="text-[length:var(--type-meta)] font-normal ml-0.5">次</span>
                 </div>
               </div>
               <div className="rounded-xl surface-elevated border border-[var(--border-subtle)] px-2.5 py-2 text-center">
-                <div className="text-[11.5px] text-[var(--text-muted)]">解鎖成就</div>
+                <div className="text-[length:var(--type-meta)] text-[var(--text-muted)]">解鎖成就</div>
                 <div className="font-mono text-base font-bold text-[var(--text-main)] leading-tight mt-0.5">
                   {unlockedCount}
-                  <span className="text-[11.5px] font-normal text-[var(--text-muted)]">
+                  <span className="text-[length:var(--type-meta)] font-normal text-[var(--text-muted)]">
                     /{achievements.length}
                   </span>
                 </div>
@@ -208,7 +208,7 @@ export function SettlingAchievementsModal({
                   onClick={() => setActiveTab("checkin")}
                   className={`rounded-lg py-2 px-3 text-xs font-serif-editorial inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
                     activeTab === "checkin"
-                      ? "bg-[var(--accent-brand)] text-white font-bold"
+                      ? "bg-[var(--accent-brand)] text-white font-semibold"
                       : "text-[var(--text-secondary)] hover:text-[var(--text-main)]"
                   }`}
                 >
@@ -220,7 +220,7 @@ export function SettlingAchievementsModal({
                   onClick={() => setActiveTab("achievements")}
                   className={`rounded-lg py-2 px-3 text-xs font-serif-editorial inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
                     activeTab === "achievements"
-                      ? "bg-[var(--accent-brand)] text-white font-bold"
+                      ? "bg-[var(--accent-brand)] text-white font-semibold"
                       : "text-[var(--text-secondary)] hover:text-[var(--text-main)]"
                   }`}
                 >
@@ -230,7 +230,7 @@ export function SettlingAchievementsModal({
                   </span>
                   {unclaimedSummary.count > 0 && (
                     <span
-                      className={`px-1.5 py-0.5 rounded-full text-[11.5px] font-mono font-bold leading-none ${
+                      className={`px-1.5 py-0.5 rounded-full text-[length:var(--type-meta)] font-mono font-semibold leading-none ${
                         activeTab === "achievements"
                           ? "bg-white/25 text-white"
                           : "bg-[var(--accent-cinnabar)] text-white"
@@ -259,16 +259,16 @@ export function SettlingAchievementsModal({
                           loading="lazy"
                           decoding="async"
                         />
-                        <span className="font-serif-editorial text-xs font-bold text-[var(--text-main)]">
+                        <span className="font-serif-editorial text-xs font-semibold text-[var(--text-main)]">
                           今日互動默契額度（午夜重置）
                         </span>
                       </div>
-                      <span className="text-[11.5px] font-mono tone-brand font-bold">
+                      <span className="text-[length:var(--type-meta)] font-mono tone-brand font-semibold">
                         {dailyQuota.xpEarnedToday} / {effectiveMaxXp} XP
                       </span>
                     </div>
 
-                    <div className="grid grid-cols-3 gap-1.5 text-[11.5px]">
+                    <div className="grid grid-cols-3 gap-1.5 text-[length:var(--type-meta)]">
                       {(
                         [
                           { label: "摸摸頭", used: dailyQuota.pet, max: effectiveLimits.pet },
@@ -302,10 +302,10 @@ export function SettlingAchievementsModal({
                   {/* 14-Day Cinnabar Stamp Calendar */}
                   <div className="rounded-xl surface-elevated border border-[var(--border-subtle)] p-3.5 space-y-2.5">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-serif-editorial text-xs font-bold text-[var(--text-main)]">
+                      <span className="font-serif-editorial text-xs font-semibold text-[var(--text-main)]">
                         近 14 日硃砂定心印曆
                       </span>
-                      <span className="text-[11.5px] text-[var(--text-muted)]">
+                      <span className="text-[length:var(--type-meta)] text-[var(--text-muted)]">
                         累計打卡 {metrics.uniqueDays} 天
                       </span>
                     </div>
@@ -329,7 +329,7 @@ export function SettlingAchievementsModal({
                                 : "bg-[var(--bg-card)] border-[var(--border-subtle)]"
                             }`}
                           >
-                            <span className="text-[11.5px] text-[var(--text-muted)] leading-none">
+                            <span className="text-[length:var(--type-meta)] text-[var(--text-muted)] leading-none">
                               {day.isToday ? "今日" : day.weekdayLabel}
                             </span>
                             {stamped ? (
@@ -341,11 +341,11 @@ export function SettlingAchievementsModal({
                                 decoding="async"
                               />
                             ) : (
-                              <span className="w-6 h-6 rounded-md border border-[var(--border-subtle)]/80 flex items-center justify-center text-[11.5px] font-mono text-[var(--text-muted)]">
+                              <span className="w-6 h-6 rounded-md border border-[var(--border-subtle)]/80 flex items-center justify-center text-[length:var(--type-meta)] font-mono text-[var(--text-muted)]">
                                 {day.dayNum}
                               </span>
                             )}
-                            <span className="text-[11.5px] font-mono leading-none opacity-85">
+                            <span className="text-[length:var(--type-meta)] font-mono leading-none opacity-85">
                               {stamped ? `${day.count}次` : `${day.dayNum}日`}
                             </span>
                           </div>
@@ -357,10 +357,10 @@ export function SettlingAchievementsModal({
                   {/* Recent Check-in Log */}
                   <div className="space-y-2">
                     <div className="flex items-center justify-between">
-                      <h3 className="font-serif-editorial text-xs font-bold text-[var(--text-main)]">
+                      <h3 className="font-serif-editorial text-xs font-semibold text-[var(--text-main)]">
                         最近定心留痕
                       </h3>
-                      <span className="text-[11.5px] text-[var(--text-muted)]">
+                      <span className="text-[length:var(--type-meta)] text-[var(--text-muted)]">
                         僅儲存在本機裝置
                       </span>
                     </div>
@@ -378,7 +378,7 @@ export function SettlingAchievementsModal({
                         <p className="text-xs font-medium text-[var(--text-secondary)]">
                           還沒有留下紀錄，今天呼吸三次就是第一筆
                         </p>
-                        <p className="text-[11.5px] text-[var(--text-muted)]">
+                        <p className="text-[length:var(--type-meta)] text-[var(--text-muted)]">
                           完成一次三息呼吸或九響敲木魚，即可蓋下第一枚硃砂定心印並解鎖徽章。
                         </p>
                       </div>
@@ -400,15 +400,15 @@ export function SettlingAchievementsModal({
                                   decoding="async"
                                 />
                                 <div className="min-w-0">
-                                  <div className="text-xs font-bold text-[var(--text-main)] truncate">
+                                  <div className="text-xs font-semibold text-[var(--text-main)] truncate">
                                     {entry.modeLabel}
                                   </div>
-                                  <div className="text-[11.5px] text-[var(--text-muted)]">
+                                  <div className="text-[length:var(--type-meta)] text-[var(--text-muted)]">
                                     {mascot.nameZh}陪伴 · {entry.dateKey} {formatTimeShort(entry.timestamp)}
                                   </div>
                                 </div>
                               </div>
-                              <span className="px-2 py-0.5 rounded-md pill-cinnabar text-[11.5px] font-serif-editorial font-bold shrink-0">
+                              <span className="px-2 py-0.5 rounded-md pill-cinnabar text-[length:var(--type-meta)] font-serif-editorial font-semibold shrink-0">
                                 已落印
                               </span>
                             </div>
@@ -426,7 +426,7 @@ export function SettlingAchievementsModal({
                       <div className="flex items-center gap-2 min-w-0">
                         <Gift className="w-4 h-4 tone-cinnabar shrink-0" />
                         <div className="min-w-0">
-                          <p className="text-xs font-serif-editorial font-bold text-[var(--text-main)] truncate">
+                          <p className="text-xs font-serif-editorial font-semibold text-[var(--text-main)] truncate">
                             有 {unclaimedSummary.count} 枚成就獎勵待領取（+{unclaimedSummary.totalXp} XP）
                           </p>
                           <p className="text-[11.5px] text-[var(--text-secondary)] truncate">
@@ -437,7 +437,7 @@ export function SettlingAchievementsModal({
                       <button
                         type="button"
                         onClick={onClaimAllAchievementRewards}
-                        className="px-3 py-1.5 rounded-lg bg-[var(--accent-cinnabar)] text-white text-[11.5px] font-serif-editorial font-bold hover:opacity-90 transition-opacity cursor-pointer shrink-0"
+                        className="px-3 py-1.5 rounded-lg bg-[var(--accent-cinnabar)] text-white text-[length:var(--type-meta)] font-serif-editorial font-semibold hover:opacity-90 transition-opacity cursor-pointer shrink-0"
                       >
                         一鍵領取
                       </button>
@@ -462,9 +462,9 @@ export function SettlingAchievementsModal({
                           key={cat.id}
                           type="button"
                           onClick={() => setCategoryFilter(cat.id)}
-                          className={`px-2.5 py-1 rounded-full border text-[11.5px] transition-colors cursor-pointer ${
+                          className={`px-2.5 py-1 rounded-full border text-[length:var(--type-meta)] transition-colors cursor-pointer ${
                             active
-                              ? "pill-brand border-[var(--accent-brand)] font-bold"
+                              ? "pill-brand border-[var(--accent-brand)] font-semibold"
                               : "surface-elevated border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-main)]"
                           }`}
                         >
@@ -516,15 +516,15 @@ export function SettlingAchievementsModal({
                           <div className="min-w-0 flex-1 space-y-1">
                             <div className="flex items-center justify-between gap-2">
                               <div className="flex items-center gap-1.5 min-w-0 flex-wrap">
-                                <span className="font-serif-editorial text-xs font-bold text-[var(--text-main)] truncate">
+                                <span className="font-serif-editorial text-xs font-semibold text-[var(--text-main)] truncate">
                                   {isSecretLocked ? "隱藏奇遇徽章" : item.def.title}
                                 </span>
                                 <span
-                                  className={`text-[11.5px] px-1.5 py-0.5 rounded font-serif-editorial font-bold shrink-0 ${rarityMeta.pillClass}`}
+                                  className={`text-[length:var(--type-meta)] px-1.5 py-0.5 rounded font-serif-editorial font-semibold shrink-0 ${rarityMeta.pillClass}`}
                                 >
                                   {rarityMeta.label}
                                 </span>
-                                <span className="text-[11.5px] px-1.5 py-0.5 rounded bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-muted)] shrink-0">
+                                <span className="text-[length:var(--type-meta)] px-1.5 py-0.5 rounded bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-muted)] shrink-0">
                                   {item.def.categoryLabel}
                                 </span>
                               </div>
@@ -534,24 +534,24 @@ export function SettlingAchievementsModal({
                                   onClick={() =>
                                     onClaimAchievementReward?.(item.def.id, item.def.rewardXp)
                                   }
-                                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[var(--accent-cinnabar)] text-white text-[11.5px] font-mono font-bold hover:opacity-90 transition-opacity cursor-pointer shrink-0"
+                                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[var(--accent-cinnabar)] text-white text-[length:var(--type-meta)] font-mono font-semibold hover:opacity-90 transition-opacity cursor-pointer shrink-0"
                                 >
                                   <Gift className="w-3 h-3" />
                                   <span>+{item.def.rewardXp} XP</span>
                                 </button>
                               ) : item.unlocked ? (
-                                <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md pill-gold text-[11.5px] font-bold shrink-0">
+                                <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md pill-gold text-[length:var(--type-meta)] font-semibold shrink-0">
                                   <Check className="w-2.5 h-2.5" />
                                   {item.claimed ? "已領獎" : "已解鎖"}
                                 </span>
                               ) : (
-                                <span className="text-[11.5px] font-mono text-[var(--text-muted)] shrink-0">
+                                <span className="text-[length:var(--type-meta)] font-mono text-[var(--text-muted)] shrink-0">
                                   {item.progress}/{item.target} {item.def.unit}
                                 </span>
                               )}
                             </div>
 
-                            <p className="text-[11.5px] text-[var(--text-secondary)] leading-snug">
+                            <p className="text-[length:var(--type-meta)] text-[var(--text-secondary)] leading-snug">
                               {isSecretLocked
                                 ? item.def.hiddenHint ?? "在特定時節或機緣下探索書房解鎖。"
                                 : item.def.desc}
@@ -568,7 +568,7 @@ export function SettlingAchievementsModal({
                                   style={{ width: `${item.progressPct}%` }}
                                 />
                               </div>
-                              <span className="text-[11.5px] font-mono text-[var(--text-muted)] shrink-0">
+                              <span className="text-[length:var(--type-meta)] font-mono text-[var(--text-muted)] shrink-0">
                                 +{item.def.rewardXp} XP
                               </span>
                             </div>
@@ -583,7 +583,7 @@ export function SettlingAchievementsModal({
 
             {/* Footer Action Bar */}
             <div className="px-5 py-3.5 border-t border-[var(--border-subtle)]/70 flex items-center justify-between gap-2 shrink-0">
-              <div className="flex items-center gap-1.5 text-[11.5px] text-[var(--text-muted)]">
+              <div className="flex items-center gap-1.5 text-[length:var(--type-meta)] text-[var(--text-muted)]">
                 {metrics.currentStreak > 0 ? (
                   <>
                     <Flame className="w-3.5 h-3.5 tone-cinnabar shrink-0" />
@@ -603,7 +603,7 @@ export function SettlingAchievementsModal({
                   onClose();
                   onStartSettlingRitual();
                 }}
-                className="px-3.5 py-2 rounded-xl btn-imperial text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer shrink-0"
+                className="px-3.5 py-2 rounded-xl btn-imperial text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer shrink-0"
               >
                 <Wind className="w-3.5 h-3.5" />
                 <span>{sealedToday ? "再靜心一次" : "開啟今日定心"}</span>

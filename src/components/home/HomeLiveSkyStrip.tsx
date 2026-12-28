@@ -42,13 +42,13 @@ export function HomeLiveSkyStrip() {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div className="space-y-1 min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 text-xs font-serif-editorial font-bold tone-gold">
+            <span className="inline-flex items-center gap-1.5 text-xs font-serif-editorial font-semibold tone-gold">
               <Moon className="w-3.5 h-3.5" />
               即時月相節拍
             </span>
             {sky ? (
               <>
-                <span className="text-xs px-2.5 py-0.5 rounded-lg pill-indigo font-bold tabular-metrics">
+                <span className="text-xs px-2.5 py-0.5 rounded-lg pill-indigo font-semibold tabular-metrics">
                   {sky.phaseName} {sky.illumPct}% · 月亮在{sky.moonSign}
                 </span>
                 <span className="meta-dot-strip">
@@ -57,10 +57,10 @@ export function HomeLiveSkyStrip() {
                 </span>
               </>
             ) : (
-              <span className="text-[11.5px] text-[var(--text-muted)]">正在推算即時月相與節氣…</span>
+              <span className="text-[length:var(--type-meta)] text-[var(--text-muted)]">正在推算即時月相與節氣…</span>
             )}
           </div>
-          <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
+          <p className="text-[13px] text-[var(--text-muted)] leading-[1.8]">
             一鍵將未來 90 天新滿月與二十四節氣交接匯入 Apple／Google 原生行事曆提醒。
           </p>
         </div>
@@ -68,7 +68,7 @@ export function HomeLiveSkyStrip() {
         <button
           type="button"
           onClick={handleDownloadIcs}
-          className="min-h-[38px] px-3.5 py-1.5 rounded-xl pill-gold border border-[var(--accent-gold)]/45 hover:opacity-90 text-xs font-bold inline-flex items-center gap-1.5 shrink-0 cursor-pointer self-start md:self-center transition-opacity"
+          className="min-h-[40px] px-3.5 py-1.5 rounded-xl pill-gold border border-[var(--accent-gold)]/45 hover:opacity-90 text-xs font-semibold inline-flex items-center gap-1.5 shrink-0 cursor-pointer self-start md:self-center transition-opacity"
         >
           <CalendarPlus className="w-3.5 h-3.5" />
           <span>匯出 90 天天象 .ics</span>

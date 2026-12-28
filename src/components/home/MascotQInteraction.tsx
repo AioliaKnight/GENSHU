@@ -36,7 +36,7 @@ export function MascotQInteraction({ mascot }: { mascot: MascotCharacterSpec }) 
         </span>
       </button>
       <div className="min-w-0">
-        <p className="text-[11.5px] tracking-[0.18em] text-[var(--text-muted)]">
+        <p className="text-[length:var(--type-meta)] tracking-[0.18em] text-[var(--text-muted)]">
           {mascot.nameZh} · 陪你一下
         </p>
         <p
