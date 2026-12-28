@@ -2,6 +2,10 @@
 
 > Active recent releases (`v12.355`–latest). Older historical releases are preserved in [`docs/archive/CHANGELOG_ARCHIVE.md`](./docs/archive/CHANGELOG_ARCHIVE.md).
 
+## [12.413.0] - 2026-12-28
+### Changed
+- **紫微／百科／定價三頁重新設計**（依 Lee 選定示意）：紫微結論先行一句（命宮地支＋主星坐守）、十二宮盤首屏當主角，格局收盤心點開摺疊、四化與流年四化各一行在盤下，天/地/人盤・本命/大限/流年・跳宮・密度・星群聚焦・飛星・看盤要訣與中州派來源說明全收進右上一顆選單（一次一層），刪三排控制與流派文字牆（深度不刪功能）；百科搜尋當主角（placeholder 縮短不切斷）、一排分類＋篩選摺疊（子分類與格局 chips 收起），白話先行、原典第二層摺疊（`ClassicalProseBlock` 新增 `plainFirst`，預設不變）；定價刪手機橫滑比較表，月/年切換＋免費與 Pro 兩卡價格大字、Master 一行摺疊，價格與權益數字全取 `PRICING_PLANS` 未改，免費排盤保留、不逼單。引擎演算法零改動。
+
 ## [12.412.0] - 2026-12-28
 ### Changed
 - **全站文字排版與 UIUX 批次**：逐頁稽核公開頁、20 模組、塔羅 App 後三軌收斂——正文軌 621 處（11.5px/text-xs＋鬆行高段落升 13px/1.8）、標籤軌 2,233 處（11.5px 改 `--type-meta` 12.5px token，宮格/羅盤/星盤/牌陣等 dense 檔案豁免）、小字粗體 1,565 處降 `font-semibold`（全站 font-bold 3,032→1,462，標題/結論/關鍵數字不動）；觸控目標 min-h 36/38px 共 162 處升 40px；法務三頁正文手機 12px 升 13.5px；`/home` 搜尋 input 手機改 16px 防 iOS 聚焦縮放；globals 補 leading/tracking/touch token 與長字換行守衛。引擎與典籍零改動。

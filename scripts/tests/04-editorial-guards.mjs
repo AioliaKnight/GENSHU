@@ -266,7 +266,6 @@ export async function run(ctx) {
         "src/components/panels/PersonalDossierPanel.tsx",
         "src/components/panels/CrossVerificationPanel.tsx",
         "src/components/panels/BaziPanel.tsx",
-        "src/components/panels/ZiWeiGrid.tsx",
         "src/components/panels/NatalChartPanel.tsx",
         "src/components/panels/HumanDesignPanel.tsx",
         "src/components/panels/FortuneKLineChart.tsx",
@@ -282,6 +281,14 @@ export async function run(ctx) {
           `${folioPanel} must embed compact InfoExplainer inside its Folio header instead of duplicating full-width banners`
         );
       }
+
+      // ZiWei v12.413 redesign: conclusion-first header, chart protagonist,
+      // all plate/layer controls folded into one menu, patterns in chart heart.
+      const ziweiGridSrc = fs.readFileSync("src/components/panels/ZiWeiGrid.tsx", "utf-8");
+      assert.ok(ziweiGridSrc.includes("命宮在{ziwei.mingPalaceBranch}"), "ZiWeiGrid must lead with a conclusion sentence");
+      assert.ok(ziweiGridSrc.includes("controlsOpen"), "ZiWeiGrid must fold plate/layer controls into one menu");
+      assert.ok(ziweiGridSrc.includes("patternsOpen"), "ZiWeiGrid must keep patterns folded in the chart heart");
+      assert.equal(nonCompactInfoRe.test(ziweiGridSrc), false, "ZiWeiGrid must keep InfoExplainer compact inside the menu");
 
       // Consolidated Modular Pillar Sub-Components CIS & Zero-Jargon check (emoji scan owned by 04.8)
       const modularSubComponents = [
