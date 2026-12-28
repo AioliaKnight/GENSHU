@@ -32,7 +32,7 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | File | Lines |
 | :--- | ---: |
 | `scripts/tests/01-classic-engines.mjs` | 3609 |
-| `src/app/globals.css` | 3915 |
+| `src/app/globals.css` | 3920 |
 | `src/components/home/AppHomeClient.tsx` | 2053 |
 | `src/components/home/CompanionDockCard.tsx` | 1956 |
 | `src/components/onboarding/RitualOnboardingClient.tsx` | 1549 |
@@ -46,7 +46,7 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `src/components/panels/MasterOverviewPanel.tsx` | 2222 |
 | `src/components/panels/NatalChartPanel.tsx` | 1766 |
 | `src/components/panels/RunesPanel.tsx` | 2107 |
-| `src/components/StudioAppClient.tsx` | 1788 |
+| `src/components/StudioAppClient.tsx` | 1789 |
 | `src/features/tarot/views/AcademyView.tsx` | 2493 |
 | `src/features/tarot/views/AtlasView.tsx` | 1633 |
 | `src/lib/engines/crossVerificationEngine.ts` | 1607 |

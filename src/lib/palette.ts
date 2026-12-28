@@ -17,6 +17,9 @@ export const CANVAS_GOLD_ON_DARK = "#dfc79a";
 export const CANVAS_SEAL_BG = "#b8402f";
 export const CANVAS_SEAL_INK = "#fdf8ef";
 
+/** Browser/PWA theme-color per Taiji face (meta content cannot use CSS var()). */
+export const THEME_COLOR = { yang: "#e8e1d5", yin: "#131210" } as const;
+
 export const GENSHU_PALETTE = {
   yang: {
     canvas: "#e3dcd0",        // 溫潤古宣 Warm Unbleached Archival Xuan Paper (Tier 0 Canvas)
