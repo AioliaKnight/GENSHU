@@ -108,7 +108,7 @@ const SURFACE_PALETTES: Readonly<Record<HallIconSurface, SurfacePalette>> = {
 };
 
 export interface GenshuHallIconProps {
-  /** 專館識別鍵（全站 20 大模組與專館） */
+  /** 工具識別鍵（全站 20 大模組與工具） */
   id: HallIconId;
   /** 像素尺寸，預設 22px */
   size?: number;
@@ -117,12 +117,12 @@ export interface GenshuHallIconProps {
   className?: string;
   /** 若鄰近已有明確文字標籤，設為 true 以避免螢幕閱讀器重複播報 */
   decorative?: boolean;
-  /** 自訂無障礙標籤，預設取用專館中文名稱 */
+  /** 自訂無障礙標籤，預設取用工具中文名稱 */
   title?: string;
 }
 
 /**
- * GENSHU · 玄樞 — 全站 20 大專館青瓷高對比現代藝術幾何圖標系統（Iconography V3）
+ * GENSHU · 玄樞 — 全站 20 個工具青瓷高對比現代藝術幾何圖標系統（Iconography V3）
  *
  * 四層語意結構（24×24 網格）：
  * 1. Layer 1 青瓷幾何色面（wash）：22% 官窯青疊層景深，在陽面宣紙與陰面玄墨皆具鮮明對比
@@ -384,7 +384,7 @@ function createHallIconComponent(
 }
 
 /**
- * 供 NAV_GROUPS、導覽列、CommandPalette 與首頁專館卡片直接掛載的全站 20 館圖標元件表。
+ * 供 NAV_GROUPS、導覽列、CommandPalette 與首頁工具卡片直接掛載的全站 20 館圖標元件表。
  */
 export const HALL_ICON_COMPONENTS: Readonly<
   Record<HallIconId, React.ComponentType<{ className?: string }>>

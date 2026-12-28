@@ -946,7 +946,7 @@ export function AppHomeClient() {
           }
           center={
             <nav
-              aria-label="桌面精選專館導覽"
+              aria-label="桌面精選工具導覽"
               className={`hidden lg:flex ${MASTHEAD_NAV_TRACK_CLASS}`}
             >
               {CORE_STUDIO_QUICK_LINKS.map((navItem) => {
@@ -982,7 +982,7 @@ export function AppHomeClient() {
                 title="快速搜尋功能"
               >
                 <Search className="w-3.5 h-3.5 text-[var(--text-secondary)]" />
-                <span>專館快搜</span>
+                <span>工具快搜</span>
               </m.button>
               <m.button
                 type="button"
@@ -1492,7 +1492,7 @@ export function AppHomeClient() {
                 <span className="font-mono text-xs font-bold tone-gold tracking-[0.14em]">02</span>
                 <span className="w-1 h-1 rotate-45 bg-[var(--accent-gold)]/75 shrink-0" aria-hidden="true" />
                 <h2 className="font-serif-editorial text-[15px] font-bold text-[var(--text-main)] tracking-[0.04em]">
-                  核心專館與書房紀錄
+                  核心工具與書房紀錄
                 </h2>
               </div>
               <Link
@@ -1507,7 +1507,7 @@ export function AppHomeClient() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
             <div className="lg:col-span-7 space-y-5 sm:space-y-6">
           {/* 3. Four-Kiln Signature Grid (2×2 Balanced Flagship Cards) */}
-          <m.section {...fadeUp(0.08)} aria-label="四大專館">
+          <m.section {...fadeUp(0.08)} aria-label="四大工具">
             <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
               {FLAGSHIP_TILES.map((tile) => (
                 <m.div
@@ -1826,7 +1826,7 @@ export function AppHomeClient() {
                 </div>
               ) : (
                 <div className="rounded-xl reading-well border border-[var(--border-subtle)] px-4 py-3 text-xs text-[var(--text-muted)] flex items-center justify-between gap-2">
-                  <span>找不到符合「{studioQuery}」的專館，試試八字、紫微、塔羅或合盤。</span>
+                  <span>找不到符合「{studioQuery}」的工具，試試八字、紫微、塔羅或合盤。</span>
                   <button
                     type="button"
                     onClick={() => setStudioQuery("")}
@@ -1841,7 +1841,7 @@ export function AppHomeClient() {
                 {/* 6-Layer Wrapped Grid (Zero Horizontal Scroll) */}
                 <div
                   role="tablist"
-                  aria-label="專館分類"
+                  aria-label="工具分類"
                   className="flex flex-nowrap items-baseline justify-between gap-x-2 border-b border-[var(--border-subtle)]"
                 >
                   {NAV_GROUPS.map((group) => {

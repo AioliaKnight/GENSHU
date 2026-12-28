@@ -13,7 +13,7 @@
 | 社群套件 | `brand/social/` | 23 件 SVG | 頭像／封面、OG、IG 貼文、限動三基底、頭像框、YouTube／Threads 橫幅、分享印卡 v2 |
 | 圖紋系統 | `brand/pattern/` | 31 件 SVG | 五種無縫 pattern × 三基底、重複 sheet、紋理底圖、分隔線／章節裝飾／角框 |
 | 子品牌 | `brand/subbrand/` | 42 件 SVG | TAROT／BAZI／ZIWEI lockup（橫五色／直三色）、圖標五色、App Icon |
-| 產品應用 | `brand/application/` | 18 件 SVG + HTML | Splash、PWA 安裝卡、郵件簽名、簡報、命書內頁、證書、包裝套件 |
+| 產品應用 | `brand/application/` | 17 件 SVG + 1 HTML（共 18 檔） | Splash、PWA 安裝卡、郵件簽名、簡報、命書內頁、證書、包裝套件 |
 | 印刷套件 | `brand/print/` | 11 件 SVG | CMYK、燙金、說文小篆落款印家族 4 款（2A 雙字方章漢白文 `seal-cinnabar.svg`／2B 雙字方章朱文 `seal-cinnabar-zhuwen.svg`／2C 雙字長方直排 `seal-cinnabar-vertical.svg`／古典四字 `seal-cinnabar-four.svg`）、信頭、名片、命書封面、貼紙 |
 | 網站 VI 輸出 | `public/brand/vi/` | 187 件 | 由腳本自 `brand/` 同步（不含 `print/` 與 `README.md`），勿手改 |
 | 舊相容標誌 | `public/brand/genshu-*.svg` | 14 件 SVG | `src/` 執行期已全數改指 `public/brand/vi/logo/`；舊檔僅保留供外部快取與測試向後相容，不再新增 |

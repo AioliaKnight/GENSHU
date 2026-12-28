@@ -127,7 +127,7 @@ export function WikiCanonExplorer({
           </span>
         </div>
         <p className="text-[14px] leading-[1.82] text-[var(--text-secondary)]">
-          點選書名籤可直接檢索對應古籍，再點一次即可清除；每筆結果皆附上對應專館入口。
+          點選書名籤可直接檢索對應古籍，再點一次即可清除；每筆結果皆附上對應工具入口。
         </p>
         <div className="flex flex-wrap gap-1.5" role="group" aria-label="精選古典書目">
           {WIKI_CANON_FEATURED_CHIPS.map((chip) => {

@@ -716,7 +716,7 @@ export function LandingPageClient() {
               </h2>
             </div>
             <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed max-w-md">
-              可以從獨家「活盤實驗室」看未來 30 天節奏，或從最熟悉的八字、紫微與偉特塔羅出發，隨時切換全部東西方專館。
+              可以從獨家「活盤實驗室」看未來 30 天節奏，或從最熟悉的八字、紫微與偉特塔羅出發，隨時切換全部東西方工具。
             </p>
           </div>
 
@@ -770,7 +770,7 @@ export function LandingPageClient() {
           {/* Zero-Horizontal-Scroll 6-Layer Interactive Atlas */}
           <div className="relative overflow-hidden surface-card rounded-2xl p-5 sm:p-7 border border-[var(--border-subtle)] space-y-6">
             <SongCornerMarks size="sm" />
-            <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="六層專館分類">
+            <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="六層工具分類">
               {NAV_GROUPS.map((grp, idx) => {
                 const active = idx === activeLayerIdx;
                 return (
@@ -1043,11 +1043,11 @@ export function LandingPageClient() {
           <SongColophonRule compact />
         </div>
         <nav
-          aria-label="二十大命理專館索引"
+          aria-label="二十個命理工具索引"
           className="max-w-6xl mx-auto px-4 sm:px-6 mb-5 pb-5 border-b border-[var(--border-subtle)]/70"
         >
           <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-3 gap-y-0.5 text-xs text-[var(--text-muted)]">
-            <span className="font-medium text-[var(--text-secondary)]">二十大專館：</span>
+            <span className="font-medium text-[var(--text-secondary)]">二十個工具：</span>
             {STUDIO_ROUTES.map((route) => (
               <Link
                 key={route.slug}

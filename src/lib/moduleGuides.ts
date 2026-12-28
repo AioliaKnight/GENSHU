@@ -186,7 +186,7 @@ export const MODULE_GUIDES: Record<string, ModuleGuide> = {
       { href: "/ziwei", label: "紫微斗數命盤", note: "換一個角度看人生舞台" },
       { href: "/kline", label: "人生運勢 K 線", note: "大運流年化成四十五年曲線" },
       { href: "/timing", label: "專屬擇吉日曆", note: "依喜用神挑簽約與開業日子" },
-      { href: "/wiki", label: "玄樞百科", note: "十神、格局、神煞白話與八字專館對照" },
+      { href: "/wiki", label: "玄樞百科", note: "十神、格局、神煞白話與八字工具對照" },
     ],
   },
 
@@ -404,7 +404,7 @@ export const MODULE_GUIDES: Record<string, ModuleGuide> = {
       { href: "/bindrune", label: "合成符文工坊", note: "把意圖疊成專屬印記" },
       { href: "/tarot", label: "偉特塔羅占卜", note: "圖像敘事的占卜方式" },
       { href: "/iching", label: "易經八卦・梅花易數", note: "東方的象徵系統對照" },
-      { href: "/wiki", label: "玄樞百科", note: "盧恩與占卜術語白話，並可跳回符文專館" },
+      { href: "/wiki", label: "玄樞百科", note: "盧恩與占卜術語白話，並可跳回符文工具" },
     ],
   },
   liuyao: {
@@ -435,7 +435,7 @@ export const MODULE_GUIDES: Record<string, ModuleGuide> = {
       { href: "/iching", label: "易經八卦・梅花易數", note: "快速起卦看體用生剋" },
       { href: "/tools", label: "奇門・六壬・玄空羅盤", note: "時機與方位的進階推演" },
       { href: "/tarot", label: "偉特塔羅占卜", note: "用牌面補讀心境層面" },
-      { href: "/wiki", label: "玄樞百科", note: "六親六神白話與六爻專館對照" },
+      { href: "/wiki", label: "玄樞百科", note: "六親六神白話與六爻工具對照" },
     ],
   },
   kline: {

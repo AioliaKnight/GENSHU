@@ -2,6 +2,10 @@
 
 > Active recent releases (`v12.355`–latest). Older historical releases are preserved in [`docs/archive/CHANGELOG_ARCHIVE.md`](./docs/archive/CHANGELOG_ARCHIVE.md).
 
+## [12.410.0] - 2026-12-28
+### Fixed
+- **P0 品牌事實一致性**：`/trust` 典籍座數改讀 `KB_MANIFEST.dbFileCount` 單一來源（108→118，未來擴庫自動同步，不再手寫）；品牌資產計數對齊實測（CIS 移除手寫 710+、母檔 196→199 件，`brand/README` 社群 14→23 件，資產索引產品應用改 17 SVG＋1 HTML）；使用者畫面「專館」全站換白話「工具」（首頁／落地／搜尋／新手引導／aria-label／術語提示共 44 處，`src/` 零殘留），與 CIS 禁用內部語言一致。引擎與典籍零改動。
+
 ## [12.408.0] - 2026-12-28
 ### Added
 - **信任頁 `/trust`**：Lee 定案照 v2 實作。核對清單五屏（墨→宣紙交替）：首屏「盤是算出來的，不是編的」＋壹貳參肆目錄錨點＋玄小狐一句；盤怎麼排（108 座典籍、1,788 處自動檢查、6 套測試改版全重跑，誠實邊界明寫自研測試非第三方審計）；話是誰說的（東邊八字／西邊星盤並列標來源、AI 只整理不編干支）；資料去哪了（生日留在裝置、登入同步才上雲、一鍵刪除）；不做什麼（不預測疾病災難、危機專線、slogan＋免費排盤＋印章全頁一枚）。入口先放定價頁頁尾與品牌頁頁尾；seoRoutes 註冊＋WebPage／FAQ 四問 JSON-LD，sitemap 246→247。引擎與典籍零改動。

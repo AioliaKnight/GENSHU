@@ -49,7 +49,7 @@ export const NAMING_CORPUS_META: {
 
 /**
  * 康熙五行 × 風格分類命名精選字庫（240 字・每行 48 字・五行 100% 與 KANGXI_CHAR_DB 實查一致）
- * 涵蓋男用、女用與中性字，供骰子隨機取名與專館選字使用。
+ * 涵蓋男用、女用與中性字，供骰子隨機取名與工具選字使用。
  */
 export const NAMING_CHAR_LEXICON: NamingLexiconChar[] = [
   // === 木行（48 字）===
