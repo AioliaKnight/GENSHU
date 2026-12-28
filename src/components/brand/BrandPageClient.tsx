@@ -515,7 +515,7 @@ export function BrandPageClient() {
                     <Link
                       key={step.href}
                       href={step.href}
-                      className="inline-flex min-h-[36px] items-center text-xs px-3 py-1 rounded-full border border-[var(--border-subtle)] text-[var(--accent-brand)] hover:border-[var(--accent-brand)] transition-colors"
+                      className="inline-flex min-h-[40px] items-center text-xs px-3 py-1 rounded-full border border-[var(--border-subtle)] text-[var(--accent-brand)] hover:border-[var(--accent-brand)] transition-colors"
                     >
                       {step.label}
                     </Link>

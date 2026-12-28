@@ -62,7 +62,7 @@ export default function ResearchPage() {
       />
       <article className="mx-auto w-full max-w-3xl px-4 pb-10 pt-5 sm:px-6 space-y-5">
         <header className="antique-frame archival-corner-frame rounded-2xl p-5 sm:p-6 space-y-3">
-          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full pill-brand text-[11.5px] font-medium tracking-[0.14em]">
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full pill-brand text-[length:var(--type-meta)] font-medium tracking-[0.14em]">
             原創研究與方法 · 2026-12-23 發布
           </span>
           <h1 className="font-serif-editorial text-[28px] font-medium leading-snug tracking-wide sm:text-[34px]">
@@ -80,7 +80,7 @@ export default function ResearchPage() {
             className="surface-card rounded-2xl border border-[var(--border-subtle)] p-5 sm:p-6 space-y-3"
           >
             <div className="flex items-start gap-2.5">
-              <span className="font-mono text-[11.5px] font-medium px-2 py-0.5 rounded-md pill-gold shrink-0 mt-0.5">
+              <span className="font-mono text-[length:var(--type-meta)] font-medium px-2 py-0.5 rounded-md pill-gold shrink-0 mt-0.5">
                 0{idx + 1}
               </span>
               <h2 className="font-serif-editorial text-[19px] font-medium tracking-wide leading-snug text-[var(--text-main)]">

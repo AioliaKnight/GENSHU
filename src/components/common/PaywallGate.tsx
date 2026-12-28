@@ -97,10 +97,10 @@ export function PaywallGate({
                   <h4 className="font-serif-editorial text-base sm:text-lg font-bold tracking-[0.04em] text-[var(--text-main)] leading-snug">
                     {title}
                   </h4>
-                  <p className="text-xs sm:text-[13px] text-[var(--text-secondary)] leading-relaxed max-w-2xl">
+                  <p className="text-[13px] sm:text-[13px] text-[var(--text-secondary)] leading-[1.8] max-w-2xl">
                     {description}
                   </p>
-                  <p className="text-[11.5px] text-[var(--text-muted)]">
+                  <p className="text-[length:var(--type-meta)] text-[var(--text-muted)]">
                     {targetPlan.name}{!enforced ? "・開放體驗期，免費預覽" : ""}・免費功能永久保留，不升級也不會遺失
                   </p>
                 </div>
@@ -110,7 +110,7 @@ export function PaywallGate({
               <div className="shrink-0 sm:text-right pl-12 sm:pl-0">
                 <div className="font-mono text-base sm:text-lg font-bold text-[var(--text-main)]">
                   NT$ {monthlyFromYearly}
-                  <span className="text-[11.5px] font-sans font-normal text-[var(--text-muted)]">
+                  <span className="text-[length:var(--type-meta)] font-sans font-normal text-[var(--text-muted)]">
                     {" "}
                     / 月起
                   </span>
@@ -139,7 +139,7 @@ export function PaywallGate({
 
             {/* Action & Trust Footer */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-0.5">
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11.5px] text-[var(--text-muted)]">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[length:var(--type-meta)] text-[var(--text-muted)]">
                 <span className="inline-flex items-center gap-1">
                   <ShieldCheck className="w-3.5 h-3.5 tone-brand" />
                   生辰本機保存・隨時可取消
@@ -157,7 +157,7 @@ export function PaywallGate({
               <button
                 type="button"
                 onClick={onUpgradeClick}
-                className="shrink-0 min-h-[44px] py-2.5 px-5 rounded-xl btn-imperial font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-2 cursor-pointer touch-manipulation btn-tactile"
+                className="shrink-0 min-h-[44px] py-2.5 px-5 rounded-xl btn-imperial font-semibold text-xs sm:text-sm inline-flex items-center justify-center gap-2 cursor-pointer touch-manipulation btn-tactile"
               >
                 <span>
                   {enforced

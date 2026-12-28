@@ -186,11 +186,11 @@ export default async function TarotCardEncyclopediaPage({
           aria-label="麵包屑導覽"
           className="flex flex-wrap items-center gap-1.5 text-[12.5px] text-[var(--text-muted)]"
         >
-          <Link href="/home" className="inline-flex min-h-[36px] items-center hover:text-[var(--text-main)] transition-colors">
+          <Link href="/home" className="inline-flex min-h-[40px] items-center hover:text-[var(--text-main)] transition-colors">
             GENSHU · 玄樞
           </Link>
           <span aria-hidden="true">/</span>
-          <Link href="/tarot-app?tab=atlas" className="inline-flex min-h-[36px] items-center hover:text-[var(--text-main)] transition-colors">
+          <Link href="/tarot-app?tab=atlas" className="inline-flex min-h-[40px] items-center hover:text-[var(--text-main)] transition-colors">
             玄樞塔羅牌典
           </Link>
           <span aria-hidden="true">/</span>
@@ -220,21 +220,21 @@ export default async function TarotCardEncyclopediaPage({
 
               <div className="grid grid-cols-2 gap-px rounded-xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--border-subtle)] text-[13px]">
                 <div className="bg-[var(--bg-reading-well)] px-3.5 py-2.5">
-                  <div className="text-[11.5px] text-[var(--text-muted)]">元素屬性</div>
+                  <div className="text-[length:var(--type-meta)] text-[var(--text-muted)]">元素屬性</div>
                   <div className="font-semibold text-[var(--text-main)] mt-0.5">{card.element}元素</div>
                 </div>
                 <div className="bg-[var(--bg-reading-well)] px-3.5 py-2.5">
-                  <div className="text-[11.5px] text-[var(--text-muted)]">占星對應</div>
+                  <div className="text-[length:var(--type-meta)] text-[var(--text-muted)]">占星對應</div>
                   <div className="font-semibold text-[var(--text-main)] mt-0.5">{card.astro}</div>
                 </div>
                 <div className="bg-[var(--bg-reading-well)] px-3.5 py-2.5">
-                  <div className="text-[11.5px] text-[var(--text-muted)]">黃金黎明頭銜</div>
+                  <div className="text-[length:var(--type-meta)] text-[var(--text-muted)]">黃金黎明頭銜</div>
                   <div className="font-medium text-[var(--text-main)] mt-0.5">
                     {esoteric?.goldenDawnTitle || card.suitLabel}
                   </div>
                 </div>
                 <div className="bg-[var(--bg-reading-well)] px-3.5 py-2.5">
-                  <div className="text-[11.5px] text-[var(--text-muted)]">卡巴拉脈絡</div>
+                  <div className="text-[length:var(--type-meta)] text-[var(--text-muted)]">卡巴拉脈絡</div>
                   <div className="font-medium text-[var(--text-main)] mt-0.5">
                     {kabbalah ? `${kabbalah.world.zhName} · ${kabbalah.pillarLabel}` : card.roman}
                   </div>
@@ -251,19 +251,19 @@ export default async function TarotCardEncyclopediaPage({
                 <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] p-3.5 space-y-2 text-[13px]">
                   <div className="grid grid-cols-3 gap-2">
                     <div>
-                      <div className="text-[11.5px] text-[var(--text-muted)]">正位是非傾向</div>
+                      <div className="text-[length:var(--type-meta)] text-[var(--text-muted)]">正位是非傾向</div>
                       <div className="font-semibold text-[var(--accent-jade)] mt-0.5">
                         {TAROT_YES_NO_LABEL[yesNo.yesNo]}
                       </div>
                     </div>
                     <div>
-                      <div className="text-[11.5px] text-[var(--text-muted)]">逆位是非傾向</div>
+                      <div className="text-[length:var(--type-meta)] text-[var(--text-muted)]">逆位是非傾向</div>
                       <div className="font-semibold text-[var(--accent-cinnabar)] mt-0.5">
                         {TAROT_YES_NO_LABEL[yesNo.yesNoReversed]}
                       </div>
                     </div>
                     <div>
-                      <div className="text-[11.5px] text-[var(--text-muted)]">時機節奏</div>
+                      <div className="text-[length:var(--type-meta)] text-[var(--text-muted)]">時機節奏</div>
                       <div className="font-semibold text-[var(--text-main)] mt-0.5">{yesNo.timing}</div>
                     </div>
                   </div>

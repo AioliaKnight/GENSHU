@@ -50,7 +50,7 @@ export default function SupportPage() {
       {/* 1. Direct Contact & SLA Cards */}
       <section className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
         <div className="surface-card rounded-2xl p-5 border border-[var(--border-subtle)] space-y-2">
-          <div className="inline-flex items-center gap-1.5 text-xs font-bold tone-brand">
+          <div className="inline-flex items-center gap-1.5 text-xs font-semibold tone-brand">
             <Mail className="w-4 h-4" />
             <span>一般客服與訂單協助</span>
           </div>
@@ -66,7 +66,7 @@ export default function SupportPage() {
         </div>
 
         <div className="surface-card rounded-2xl p-5 border border-[var(--border-subtle)] space-y-2">
-          <div className="inline-flex items-center gap-1.5 text-xs font-bold tone-gold">
+          <div className="inline-flex items-center gap-1.5 text-xs font-semibold tone-gold">
             <ShieldCheck className="w-4 h-4" />
             <span>隱私權與資料刪除窗口</span>
           </div>
@@ -82,7 +82,7 @@ export default function SupportPage() {
         </div>
 
         <div className="surface-card rounded-2xl p-5 border border-[var(--border-subtle)] space-y-2">
-          <div className="inline-flex items-center gap-1.5 text-xs font-bold tone-jade">
+          <div className="inline-flex items-center gap-1.5 text-xs font-semibold tone-jade">
             <RefreshCw className="w-4 h-4" />
             <span>雙平台訂閱與回復購買</span>
           </div>
@@ -118,10 +118,10 @@ export default function SupportPage() {
               key={item.step}
               className="reading-well rounded-xl p-4 border border-[var(--border-subtle)] space-y-1.5"
             >
-              <div className="font-display-latin text-[11.5px] font-bold tracking-[0.14em] tone-gold tabular-nums">
+              <div className="font-display-latin text-[length:var(--type-meta)] font-semibold tracking-[0.14em] tone-gold tabular-nums">
                 STEP {item.step}
               </div>
-              <div className="font-serif-editorial text-xs sm:text-sm font-bold text-[var(--text-main)]">
+              <div className="font-serif-editorial text-xs sm:text-sm font-semibold text-[var(--text-main)]">
                 {item.title}
               </div>
               <p className="text-[13px] sm:text-[13.5px] text-[var(--text-secondary)] leading-[1.78]">{item.detail}</p>
@@ -154,13 +154,13 @@ export default function SupportPage() {
         <div className="pt-2 flex flex-wrap gap-2 text-xs">
           <Link
             href="/privacy"
-            className="min-h-[38px] px-3.5 py-1.5 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] font-semibold text-[var(--text-main)] inline-flex items-center"
+            className="min-h-[40px] px-3.5 py-1.5 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] font-semibold text-[var(--text-main)] inline-flex items-center"
           >
             檢視完整隱私權政策
           </Link>
           <Link
             href="/terms"
-            className="min-h-[38px] px-3.5 py-1.5 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] font-semibold text-[var(--text-main)] inline-flex items-center"
+            className="min-h-[40px] px-3.5 py-1.5 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] font-semibold text-[var(--text-main)] inline-flex items-center"
           >
             檢視服務條款與訂閱規範
           </Link>

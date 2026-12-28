@@ -58,20 +58,20 @@ export function MonthlyDetailModalBody({ item }: { item: MonthlyDetailData }) {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 surface-elevated rounded-xl p-4 border border-[var(--border-subtle)]">
         <div className="space-y-1.5 min-w-0">
           <div className="flex items-center gap-1.5 flex-wrap">
-            <span className={`text-xs px-2.5 py-0.5 rounded-full font-bold ${tonePill}`}>
+            <span className={`text-xs px-2.5 py-0.5 rounded-full font-semibold ${tonePill}`}>
               {item.levelLabel}
             </span>
-            <span className={`text-xs px-2.5 py-0.5 rounded-full font-bold ${EL_PILL[item.element]}`}>
+            <span className={`text-xs px-2.5 py-0.5 rounded-full font-semibold ${EL_PILL[item.element]}`}>
               {item.ganTenGod}
               {item.zhiTenGod ? ` × ${item.zhiTenGod}` : ""}（支{item.element}）
             </span>
             {item.structureTag && (
-              <span className="text-[11.5px] px-2 py-0.5 rounded-full surface-card border border-[var(--border-subtle)] font-semibold text-[var(--text-muted)]">
+              <span className="text-[length:var(--type-meta)] px-2 py-0.5 rounded-full surface-card border border-[var(--border-subtle)] font-semibold text-[var(--text-muted)]">
                 {item.structureTag}
               </span>
             )}
             {item.personalMonthNum !== undefined && (
-              <span className="text-[11.5px] px-2 py-0.5 rounded-full pill-indigo font-bold">
+              <span className="text-[length:var(--type-meta)] px-2 py-0.5 rounded-full pill-indigo font-semibold">
                 靈數 {item.personalMonthNum} 號月
               </span>
             )}
@@ -80,14 +80,14 @@ export function MonthlyDetailModalBody({ item }: { item: MonthlyDetailData }) {
             <div className="text-xs text-[var(--text-muted)]">{item.subHeader}</div>
           )}
           {item.monthlyFlyingStar && (
-            <div className="text-[11.5px] font-semibold tone-gold flex items-center gap-1">
+            <div className="text-[length:var(--type-meta)] font-semibold tone-gold flex items-center gap-1">
               <Compass className="w-3.5 h-3.5 shrink-0" />
               <span>玄空月飛星：{item.monthlyFlyingStar}</span>
             </div>
           )}
         </div>
         <div className="surface-card rounded-xl px-4 py-2 text-left sm:text-center shrink-0 border border-[var(--border-subtle)]">
-          <div className="text-[11.5px] text-[var(--text-muted)]">月度綜合指數</div>
+          <div className="text-[length:var(--type-meta)] text-[var(--text-muted)]">月度綜合指數</div>
           <div className="text-2xl font-mono font-bold tone-cinnabar leading-none mt-0.5">
             {item.score}
             <span className="text-xs font-normal text-[var(--text-muted)]">/100</span>
@@ -105,7 +105,7 @@ export function MonthlyDetailModalBody({ item }: { item: MonthlyDetailData }) {
                 key={lbl}
                 className="surface-elevated rounded-xl px-3 py-2.5 border border-[var(--border-subtle)] space-y-1.5"
               >
-                <div className="flex items-center justify-between text-[11.5px]">
+                <div className="flex items-center justify-between text-[length:var(--type-meta)]">
                   <span className="font-bold text-[var(--text-muted)]">{lbl}</span>
                   <span className="font-mono font-bold" style={{ color: barColor }}>
                     {val}
@@ -126,7 +126,7 @@ export function MonthlyDetailModalBody({ item }: { item: MonthlyDetailData }) {
       {/* ShenSha & Natal Trigger Chips */}
       {((item.shenShaTags && item.shenShaTags.length > 0) ||
         (item.natalTriggers && item.natalTriggers.length > 0)) && (
-        <div className="flex flex-wrap items-center gap-1.5 text-[11.5px]">
+        <div className="flex flex-wrap items-center gap-1.5 text-[length:var(--type-meta)]">
           {(item.shenShaTags || []).map((ss) => {
             const isKong = ss.includes("空");
             return (
@@ -160,7 +160,7 @@ export function MonthlyDetailModalBody({ item }: { item: MonthlyDetailData }) {
 
       {/* Core Monthly Briefing */}
       <div className="surface-elevated rounded-xl p-4 border-l-2 border-[var(--accent-gold)] space-y-1">
-        <div className="text-xs font-bold tone-gold">流月核心盤勢批示</div>
+        <div className="text-xs font-semibold tone-gold">流月核心盤勢批示</div>
         <p className="text-sm leading-[1.85] text-[var(--text-main)]/94">{item.tip}</p>
       </div>
 
@@ -204,7 +204,7 @@ export function MonthlyDetailModalBody({ item }: { item: MonthlyDetailData }) {
       )}
 
       {item.luckyElementTip && (
-        <div className="surface-card rounded-xl px-3.5 py-2.5 border border-[var(--border-subtle)] text-[11.5px] font-semibold tone-indigo">
+        <div className="surface-card rounded-xl px-3.5 py-2.5 border border-[var(--border-subtle)] text-[length:var(--type-meta)] font-semibold tone-indigo">
           ✦ {item.luckyElementTip}
         </div>
       )}

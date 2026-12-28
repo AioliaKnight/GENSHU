@@ -462,7 +462,7 @@ export function GenshuMascotScene({
           aria-hidden="true"
           animate={{ y: [2, -9], opacity: [0, 0.78, 0] }}
           transition={{ duration: 2.9, repeat: Infinity, ease: "easeOut" }}
-          className="pointer-events-none absolute -top-1 right-1 text-[11.5px] font-mono font-bold tone-brand"
+          className="pointer-events-none absolute -top-1 right-1 text-[11.5px] font-mono font-semibold tone-brand"
         >
           z
         </m.span>
@@ -580,12 +580,12 @@ export function MascotTrioGalleryModal({
         <div className="flex items-center justify-between gap-3 px-4 sm:px-5 py-3.5 border-b border-[var(--border-subtle)]">
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <span className="seal-stamp seal-stamp-hanko text-[11.5px]">靈獸</span>
+              <span className="seal-stamp seal-stamp-hanko text-[length:var(--type-meta)]">靈獸</span>
               <h2 className="font-serif-editorial text-sm sm:text-base font-bold text-[var(--text-main)] truncate">
                 玄樞書房三靈獸・動態場景圖鑑
               </h2>
             </div>
-            <p className="text-[11.5px] text-[var(--text-muted)] mt-0.5">
+            <p className="text-[length:var(--type-meta)] text-[var(--text-muted)] mt-0.5">
               點擊任一場景中的靈獸即可觸發互動回饋與專屬宋版伴讀短語
             </p>
           </div>
@@ -624,7 +624,7 @@ export function MascotTrioGalleryModal({
                 key={tab.id}
                 type="button"
                 onClick={() => setFilter(tab.id)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-serif-editorial font-bold cursor-pointer transition-colors ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-serif-editorial font-semibold cursor-pointer transition-colors ${
                   active
                     ? "btn-imperial"
                     : "surface-card border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-main)]"
@@ -652,10 +652,10 @@ export function MascotTrioGalleryModal({
                     bubbleAlign="center"
                   />
                   <div className="space-y-0.5">
-                    <div className="text-xs font-serif-editorial font-bold text-[var(--text-main)]">
+                    <div className="text-xs font-serif-editorial font-semibold text-[var(--text-main)]">
                       {item.title}
                     </div>
-                    <div className="text-[11.5px] font-mono text-[var(--text-muted)]">
+                    <div className="text-[length:var(--type-meta)] font-mono text-[var(--text-muted)]">
                       {char.nameZh} · {item.category}
                     </div>
                   </div>

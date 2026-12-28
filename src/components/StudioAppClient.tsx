@@ -928,7 +928,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                       <span className="font-serif-editorial font-bold text-sm truncate">
                         {form.name || "緣主"}
                       </span>
-                      <span className={`text-xs px-1.5 py-0 rounded font-bold shrink-0 ${PROFILE_TAG_PILL[form.profileTag || "本人"]}`}>
+                      <span className={`text-xs px-1.5 py-0 rounded font-semibold shrink-0 ${PROFILE_TAG_PILL[form.profileTag || "本人"]}`}>
                         {form.profileTag || "本人"}
                       </span>
                     </div>
@@ -969,7 +969,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
 
                 {sidebarQuickProfiles.length >= 2 && (
                   <div className="pt-1.5 border-t border-[var(--border-subtle)]/70 space-y-1">
-                    <div className="text-xs font-bold tracking-[0.08em] text-[var(--text-muted)]">
+                    <div className="text-xs font-semibold tracking-[0.08em] text-[var(--text-muted)]">
                       快速切換命造
                     </div>
                     <div className="flex flex-wrap gap-1">
@@ -1040,7 +1040,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                             {grp.code}
                           </span>
                           <span
-                            className={`text-[length:var(--type-meta)] font-serif-editorial font-bold tracking-[0.1em] truncate ${
+                            className={`text-[length:var(--type-meta)] font-serif-editorial font-semibold tracking-[0.1em] truncate ${
                               isGroupActive ? "text-[var(--text-main)]" : "text-[var(--text-muted)]"
                             }`}
                           >
@@ -1151,7 +1151,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                     解鎖全卷會員
                   </button>
                 ) : (
-                  <div className="text-xs text-center py-1 rounded-lg pill-jade font-bold">
+                  <div className="text-xs text-center py-1 rounded-lg pill-jade font-semibold">
                     ✦ {tierLabel} 權限啟用中
                   </div>
                 )}
@@ -1263,7 +1263,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                           type="button"
                           aria-current={isActive ? "page" : undefined}
                           onClick={() => handleNavigate(item.key)}
-                          className={`min-h-[38px] py-1 px-1.5 rounded-lg font-bold flex items-center justify-center gap-1 cursor-pointer touch-manipulation active:scale-[0.97] transition-colors ${
+                          className={`min-h-[40px] py-1 px-1.5 rounded-lg font-bold flex items-center justify-center gap-1 cursor-pointer touch-manipulation active:scale-[0.97] transition-colors ${
                             isActive
                               ? "btn-imperial text-[var(--btn-primary-text)]"
                               : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -1325,7 +1325,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                   <button
                     type="button"
                     onClick={() => setFormExpanded(true)}
-                    className="tag-slip pill-gold text-xs font-bold cursor-pointer hover:opacity-90 shrink-0"
+                    className="tag-slip pill-gold text-xs font-semibold cursor-pointer hover:opacity-90 shrink-0"
                   >
                     補填時辰提升精準度 →
                   </button>

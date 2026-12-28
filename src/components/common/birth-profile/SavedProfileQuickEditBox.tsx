@@ -42,10 +42,10 @@ export function SavedProfileQuickEditBox({
   const maxBirthYear = getMaxBirthYear();
 
   return (
-    <div className="surface-elevated rounded-xl p-2.5 space-y-2 border border-[var(--accent-gold)]/55 text-[11.5px]">
+    <div className="surface-elevated rounded-xl p-2.5 space-y-2 border border-[var(--accent-gold)]/55 text-[length:var(--type-meta)]">
       <div className="flex items-center justify-between">
         <span className="font-bold tone-gold">手動快改生辰</span>
-        <span className="text-[11.5px] text-[var(--text-muted)]">
+        <span className="text-[length:var(--type-meta)] text-[var(--text-muted)]">
           {profile.calendarType === "lunar" ? "農曆" : "陽曆"}
         </span>
       </div>
@@ -130,14 +130,14 @@ export function SavedProfileQuickEditBox({
           <button
             type="button"
             onClick={() => onSave(profile, isCurrent)}
-            className="px-2.5 py-1 rounded-lg btn-imperial text-xs font-bold cursor-pointer"
+            className="px-2.5 py-1 rounded-lg btn-imperial text-xs font-semibold cursor-pointer"
           >
             儲存
           </button>
         </div>
       </div>
       {quickEditError && (
-        <p className="text-[11.5px] tone-cinnabar font-medium">{quickEditError}</p>
+        <p className="text-[length:var(--type-meta)] tone-cinnabar font-medium">{quickEditError}</p>
       )}
     </div>
   );

@@ -147,6 +147,11 @@
   --type-title: clamp(1.3125rem, 2.4vw, 1.6875rem); /* 21-27px */
   --type-display: clamp(1.875rem, 3.6vw, 2.5rem);   /* 30-40px */
   --measure: 36em;
+  --leading-body: 1.8;
+  --leading-label: 1.5;
+  --leading-dense: 1.32;
+  --tracking-label: 0.04em;
+  --touch-min: 40px;
 
   /* Pure Flat Wabi-Sabi Architecture: Zero Drop Shadows (Depth via Paper Tone & Hairlines) */
   --shadow-card: none;
@@ -3918,3 +3923,8 @@ html.theme-ink .mascot-scene-yang { visibility: hidden; }
   .genshu-breath-outer,
   .genshu-breath-diamond { animation: none; }
 }
+
+/* All-pages typography batch v12.412: long-word wrap guard + touch expansion */
+:where(p, li, dd, figcaption) { overflow-wrap: break-word; }
+.touch-expand { position: relative; }
+.touch-expand::after { content: ""; position: absolute; inset: -6px; }

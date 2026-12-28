@@ -460,7 +460,7 @@ export function LoginScreenClient() {
             <div className="flex items-center gap-2">
               <Link
                 href={homeHref}
-                className="min-h-[36px] px-3 py-1.5 rounded-xl surface-card border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-main)] inline-flex items-center gap-1.5 transition-colors duration-200 btn-tactile"
+                className="min-h-[40px] px-3 py-1.5 rounded-xl surface-card border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-main)] inline-flex items-center gap-1.5 transition-colors duration-200 btn-tactile"
               >
                 <Home className="w-3.5 h-3.5 tone-brand" />
                 <span>{isAppContext ? "首頁" : "返回"}</span>
@@ -513,7 +513,7 @@ export function LoginScreenClient() {
                   <h1 className="font-serif-editorial text-[22px] sm:text-2xl font-bold tracking-[0.04em] text-[var(--text-main)]">
                     {user ? "已登入玄樞書房" : "登入玄樞書房"}
                   </h1>
-                  <p className="text-xs text-[var(--text-muted)] leading-relaxed">
+                  <p className="text-[13px] text-[var(--text-muted)] leading-[1.8]">
                     {user
                       ? "跨裝置同步命盤、占卜日誌與活盤紀錄"
                       : "同步您的命盤與日誌，或直接免登入使用"}
@@ -578,7 +578,7 @@ export function LoginScreenClient() {
                     type="button"
                     disabled={busy !== null}
                     onClick={handleLogout}
-                    className="min-h-[36px] px-2.5 rounded-lg text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card)] inline-flex items-center gap-1 cursor-pointer transition-colors shrink-0"
+                    className="min-h-[40px] px-2.5 rounded-lg text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card)] inline-flex items-center gap-1 cursor-pointer transition-colors shrink-0"
                   >
                     <LogOut className="w-3.5 h-3.5" />
                     <span>{busy === "logout" ? "登出中" : "登出"}</span>
@@ -621,7 +621,7 @@ export function LoginScreenClient() {
                     </button>
                   </div>
                   {cloudMeta?.modifiedTime && (
-                    <p className="text-center text-[11.5px] text-[var(--text-muted)]">
+                    <p className="text-center text-[length:var(--type-meta)] text-[var(--text-muted)]">
                       上次同步：{formatShortTime(cloudMeta.modifiedTime)}
                     </p>
                   )}
@@ -671,14 +671,14 @@ export function LoginScreenClient() {
                               type="button"
                               disabled={busy !== null}
                               onClick={() => setConfirmDeleteAccount(true)}
-                              className="w-full min-h-[38px] px-3 py-1.5 rounded-xl text-xs font-medium tone-cinnabar hover:bg-[var(--accent-cinnabar-bg)]/50 inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                              className="w-full min-h-[40px] px-3 py-1.5 rounded-xl text-xs font-medium tone-cinnabar hover:bg-[var(--accent-cinnabar-bg)]/50 inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
                               <span>永久刪除雲端帳號</span>
                             </button>
                           ) : (
                             <div className="rounded-xl bg-[var(--accent-cinnabar-bg)]/50 border border-[var(--accent-cinnabar)]/30 p-3 space-y-2.5 text-center">
-                              <p className="text-[11.5px] text-[var(--text-secondary)] leading-relaxed">
+                              <p className="text-[13px] text-[var(--text-secondary)] leading-[1.8]">
                                 將永久刪除雲端帳號與所有雲端備份，無法復原。
                               </p>
                               <div className="grid grid-cols-2 gap-2">
@@ -686,7 +686,7 @@ export function LoginScreenClient() {
                                   type="button"
                                   disabled={busy !== null}
                                   onClick={() => setConfirmDeleteAccount(false)}
-                                  className="min-h-[38px] px-3 py-1.5 rounded-lg surface-card border border-[var(--border-subtle)] text-xs font-medium text-[var(--text-secondary)] cursor-pointer"
+                                  className="min-h-[40px] px-3 py-1.5 rounded-lg surface-card border border-[var(--border-subtle)] text-xs font-medium text-[var(--text-secondary)] cursor-pointer"
                                 >
                                   取消
                                 </button>
@@ -694,7 +694,7 @@ export function LoginScreenClient() {
                                   type="button"
                                   disabled={busy !== null}
                                   onClick={handlePermanentAccountDelete}
-                                  className="min-h-[38px] px-3 py-1.5 rounded-lg bg-[var(--accent-cinnabar)] text-[#f7f3eb] text-xs font-bold cursor-pointer"
+                                  className="min-h-[40px] px-3 py-1.5 rounded-lg bg-[var(--accent-cinnabar)] text-[#f7f3eb] text-xs font-semibold cursor-pointer"
                                 >
                                   {busy === "delete_account" ? "刪除中…" : "確認刪除"}
                                 </button>
@@ -775,13 +775,13 @@ export function LoginScreenClient() {
                               <button
                                 type="submit"
                                 disabled={busy !== null}
-                                className="min-h-[44px] px-4 rounded-xl surface-elevated border border-[var(--accent-brand)]/60 hover:bg-[var(--accent-brand-bg)] tone-brand text-xs font-bold cursor-pointer transition-colors shrink-0 disabled:opacity-50"
+                                className="min-h-[44px] px-4 rounded-xl surface-elevated border border-[var(--accent-brand)]/60 hover:bg-[var(--accent-brand-bg)] tone-brand text-xs font-semibold cursor-pointer transition-colors shrink-0 disabled:opacity-50"
                               >
                                 {busy === "magic" ? "寄送中" : "寄送"}
                               </button>
                             </div>
                             {magicLinkSentTo && (
-                              <p role="status" className="text-[11.5px] tone-jade text-center">
+                              <p role="status" className="text-[length:var(--type-meta)] tone-jade text-center">
                                 已寄送登入連結至 {magicLinkSentTo}，請至信箱點擊確認。
                               </p>
                             )}
@@ -791,7 +791,7 @@ export function LoginScreenClient() {
                     )}
                   </div>
                 ) : (
-                  <p className="text-center text-xs text-[var(--text-muted)] leading-relaxed">
+                  <p className="text-center text-[13px] text-[var(--text-muted)] leading-[1.8]">
                     目前為本機優先離線模式，免登入即可直接進入使用。
                   </p>
                 )}
@@ -799,7 +799,7 @@ export function LoginScreenClient() {
                 {/* Minimal Divider */}
                 <div className="flex items-center gap-3" aria-hidden="true">
                   <span className="flex-1 h-px bg-[var(--border-subtle)]" />
-                  <span className="text-[11.5px] text-[var(--text-muted)]">或</span>
+                  <span className="text-[length:var(--type-meta)] text-[var(--text-muted)]">或</span>
                   <span className="flex-1 h-px bg-[var(--border-subtle)]" />
                 </div>
 
@@ -812,7 +812,7 @@ export function LoginScreenClient() {
                   <ArrowRight className="w-4 h-4 tone-brand" />
                 </Link>
 
-                <p className="text-center text-[11.5px] text-[var(--text-muted)]">
+                <p className="text-center text-[length:var(--type-meta)] text-[var(--text-muted)]">
                   本機優先・資料僅本人可見・隨時可刪除
                 </p>
               </div>
@@ -835,17 +835,17 @@ export function LoginScreenClient() {
             <SongColophonRule compact />
           </div>
           <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-0.5 text-xs text-[var(--text-muted)]">
-            <Link href="/terms" className="inline-flex min-h-[38px] items-center hover:text-[var(--text-main)] transition-colors">
+            <Link href="/terms" className="inline-flex min-h-[40px] items-center hover:text-[var(--text-main)] transition-colors">
               服務條款
             </Link>
             <span aria-hidden="true" className="opacity-35">·</span>
-            <Link href="/privacy" className="inline-flex min-h-[38px] items-center hover:text-[var(--text-main)] transition-colors">
+            <Link href="/privacy" className="inline-flex min-h-[40px] items-center hover:text-[var(--text-main)] transition-colors">
               隱私權政策
             </Link>
             <span aria-hidden="true" className="opacity-35">·</span>
             <Link
               href="/support#data-deletion"
-              className="inline-flex min-h-[38px] items-center hover:text-[var(--text-main)] transition-colors"
+              className="inline-flex min-h-[40px] items-center hover:text-[var(--text-main)] transition-colors"
             >
               資料刪除
             </Link>

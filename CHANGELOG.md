@@ -2,6 +2,10 @@
 
 > Active recent releases (`v12.355`–latest). Older historical releases are preserved in [`docs/archive/CHANGELOG_ARCHIVE.md`](./docs/archive/CHANGELOG_ARCHIVE.md).
 
+## [12.412.0] - 2026-12-28
+### Changed
+- **全站文字排版與 UIUX 批次**：逐頁稽核公開頁、20 模組、塔羅 App 後三軌收斂——正文軌 621 處（11.5px/text-xs＋鬆行高段落升 13px/1.8）、標籤軌 2,233 處（11.5px 改 `--type-meta` 12.5px token，宮格/羅盤/星盤/牌陣等 dense 檔案豁免）、小字粗體 1,565 處降 `font-semibold`（全站 font-bold 3,032→1,462，標題/結論/關鍵數字不動）；觸控目標 min-h 36/38px 共 162 處升 40px；法務三頁正文手機 12px 升 13.5px；`/home` 搜尋 input 手機改 16px 防 iOS 聚焦縮放；globals 補 leading/tracking/touch token 與長字換行守衛。引擎與典籍零改動。
+
 ## [12.411.0] - 2026-12-28
 ### Changed
 - **P1 設計系統漂移・首屏三頁（批2）**：`/` 落地、`/home` 主 App、模組首屏（StudioAppClient）三檔收斂——`text-[11.5px]` 60 處全數改 token（內文 11 處升 `--type-body` 14.5px、標籤/kicker/pill 49 處改 `--type-meta` 12.5px）；粗體系 121→102 處（kicker/pill/meta 連結降 `font-medium`，標題/數字/主 CTA 不動）；硬編碼 hex 三檔 13→0（落地青瓷 CTA 面板改 `--panel-celadon*` token、金改 `--gold-on-dark`、模組 theme-color 改 `palette.ts` `THEME_COLOR`，全站淨 2225→2218）；主角圖改 `next/image`（落地渾天儀日/夜 fill＋sizes＋陽面 priority、`/home` 書房地平線 fill＋sizes＋priority，alt 原樣保留）；`design:audit` ratchet 上限同步下修（hex 2228→2218、bold 4436→4402、subFloor 7→0、largeRadius 1883→1869）。視覺資產與版面格局不動，引擎與典籍零改動。

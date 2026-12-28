@@ -55,7 +55,7 @@ export function OnboardingWelcomeBanner({
             <BrandEmblem size={28} variant="seal" />
           </span>
           <div className="min-w-0">
-            <div className="text-xs sm:text-[13px] font-bold text-[var(--text-main)] flex items-center gap-1.5">
+            <div className="text-xs sm:text-[13px] font-semibold text-[var(--text-main)] flex items-center gap-1.5">
               {isDefaultDemo ? (
                 <>
                   <span className="font-serif-editorial whitespace-nowrap">
@@ -92,7 +92,7 @@ export function OnboardingWelcomeBanner({
           {isDefaultDemo && (
             <Link
               href="/onboarding"
-              className="min-h-[40px] px-2.5 sm:px-3 py-1 rounded-lg btn-imperial text-[11.5px] sm:text-xs font-semibold inline-flex items-center gap-1 cursor-pointer touch-manipulation btn-tactile"
+              className="min-h-[40px] px-2.5 sm:px-3 py-1 rounded-lg btn-imperial text-[length:var(--type-meta)] sm:text-xs font-semibold inline-flex items-center gap-1 cursor-pointer touch-manipulation btn-tactile"
             >
               <Sparkles className="w-3.5 h-3.5 shrink-0" />
               <span>開始排盤</span>
@@ -101,7 +101,7 @@ export function OnboardingWelcomeBanner({
           <button
             type="button"
             onClick={onOpenBirthForm}
-            className={`min-h-[40px] px-2.5 sm:px-3 py-1 rounded-lg text-[11.5px] sm:text-xs font-semibold items-center gap-1 cursor-pointer touch-manipulation btn-tactile ${
+            className={`min-h-[40px] px-2.5 sm:px-3 py-1 rounded-lg text-[length:var(--type-meta)] sm:text-xs font-semibold items-center gap-1 cursor-pointer touch-manipulation btn-tactile ${
               isDefaultDemo ? "hidden sm:inline-flex btn-secondary" : "inline-flex btn-imperial"
             }`}
           >
@@ -130,7 +130,7 @@ export function OnboardingWelcomeBanner({
       </div>
 
       {/* Serene 3-Step Journey Micro-Rail (Desktop sm+ only — keeps mobile above-the-fold serene) */}
-      <div className="hidden sm:flex flex-wrap items-center gap-1.5 text-[11.5px] pt-2 pl-1 border-t border-[var(--border-subtle)]/65">
+      <div className="hidden sm:flex flex-wrap items-center gap-1.5 text-[length:var(--type-meta)] pt-2 pl-1 border-t border-[var(--border-subtle)]/65">
         <Link
           href="/onboarding"
           className={`px-2.5 py-1 rounded-md font-semibold inline-flex items-center gap-1 shrink-0 cursor-pointer border transition-colors ${

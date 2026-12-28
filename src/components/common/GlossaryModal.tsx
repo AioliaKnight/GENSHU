@@ -368,7 +368,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                 onClick={() => selectTab(k === "systems" ? lastSystemTab : k)}
                 role="tab"
                 aria-selected={active}
-                className={`min-h-[44px] px-1.5 rounded-xl text-xs sm:text-[13px] font-bold flex items-center justify-center gap-1 cursor-pointer transition-all touch-manipulation min-w-0 ${
+                className={`min-h-[44px] px-1.5 rounded-xl text-xs sm:text-[13px] font-semibold flex items-center justify-center gap-1 cursor-pointer transition-all touch-manipulation min-w-0 ${
                   active
                     ? "btn-imperial"
                     : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)] btn-tactile"
@@ -399,7 +399,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                 onClick={() => selectTab(k)}
                 role="tab"
                 aria-selected={libTab === k}
-                className={`min-h-[40px] px-3 rounded-full text-xs font-bold flex items-center gap-1.5 cursor-pointer touch-manipulation ${
+                className={`min-h-[40px] px-3 rounded-full text-xs font-semibold flex items-center gap-1.5 cursor-pointer touch-manipulation ${
                   libTab === k
                     ? "pill-cinnabar"
                     : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -452,7 +452,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                 key={kw}
                 type="button"
                 onClick={() => setQuery(kw)}
-                className="min-h-[38px] text-xs px-3 rounded-full surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-[var(--text-muted)] hover:text-[var(--text-main)] shrink-0 cursor-pointer transition-colors"
+                className="min-h-[40px] text-xs px-3 rounded-full surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-[var(--text-muted)] hover:text-[var(--text-main)] shrink-0 cursor-pointer transition-colors"
               >
                 {kw}
               </button>
@@ -463,7 +463,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
         {/* Cross-Database Clickable Quick Hits Strip when typing >= 2 chars */}
         {(globalHits.length > 0 || searchingGlobal) && libTab !== "vault" && (
           <div className="rounded-xl p-2.5 surface-elevated border border-[var(--accent-gold)]/45 space-y-1.5">
-            <div className="text-xs font-bold tone-gold flex items-center justify-between">
+            <div className="text-xs font-semibold tone-gold flex items-center justify-between">
               <span>
                 {searchingGlobal
                   ? `✦ 正在跨 ${tableCount} 座典籍資料庫即時檢索…`
@@ -478,7 +478,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                     key={g.tab}
                     type="button"
                     onClick={() => selectTab(g.tab)}
-                    className="text-xs px-2 py-0.5 rounded-full pill-gold font-bold cursor-pointer hover:opacity-90 transition-opacity"
+                    className="text-xs px-2 py-0.5 rounded-full pill-gold font-semibold cursor-pointer hover:opacity-90 transition-opacity"
                   >
                     {g.label} ({g.count})
                   </button>
@@ -492,9 +492,9 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                     key={hit.id}
                     type="button"
                     onClick={() => selectTab(hit.targetTab)}
-                    className="w-full text-left surface-card rounded-lg p-2 text-[11.5px] space-y-0.5 border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] transition-colors cursor-pointer"
+                    className="w-full text-left surface-card rounded-lg p-2 text-[length:var(--type-meta)] space-y-0.5 border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] transition-colors cursor-pointer"
                   >
-                    <div className="text-xs font-bold tone-indigo truncate">{hit.source}</div>
+                    <div className="text-xs font-semibold tone-indigo truncate">{hit.source}</div>
                     <div className="font-bold truncate">{hit.title}</div>
                     <p className="text-xs text-[var(--text-muted)] line-clamp-2 leading-snug">
                       {hit.snippet}
@@ -509,7 +509,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
         {/* Contextual Sub-Filters — Full Wrap, Zero Horizontal Scroll */}
         {libTab === "glossary" && (
           <>
-            <label className="flex sm:hidden items-center gap-2 text-xs font-bold text-[var(--text-muted)]">
+            <label className="flex sm:hidden items-center gap-2 text-xs font-semibold text-[var(--text-muted)]">
               分類
               <select
                 aria-label="術語分類"
@@ -536,7 +536,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                     onClick={() => { setCat(c); setVisibleCount(12); }}
                     className={`min-h-[40px] px-3 rounded-full text-xs font-semibold shrink-0 cursor-pointer ${
                       cat === c
-                        ? "pill-cinnabar font-bold"
+                        ? "pill-cinnabar font-semibold"
                         : "surface-elevated text-[var(--text-muted)]"
                     }`}
                   >
@@ -564,7 +564,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                 onClick={() => setCyclesSub(k)}
                 className={`min-h-[40px] px-3 rounded-full text-xs font-semibold shrink-0 cursor-pointer ${
                   cyclesSub === k
-                    ? "pill-cinnabar font-bold"
+                    ? "pill-cinnabar font-semibold"
                     : "surface-elevated text-[var(--text-muted)]"
                 }`}
               >
@@ -583,7 +583,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                 onClick={() => setTarotSuit(s.id)}
                 className={`min-h-[40px] px-3 rounded-full text-xs font-semibold shrink-0 cursor-pointer ${
                   tarotSuit === s.id
-                    ? "pill-cinnabar font-bold"
+                    ? "pill-cinnabar font-semibold"
                     : "surface-elevated text-[var(--text-muted)]"
                 }`}
               >
@@ -602,7 +602,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                 onClick={() => setRuneAett(a)}
                 className={`min-h-[40px] px-3 rounded-full text-xs font-semibold shrink-0 cursor-pointer ${
                   runeAett === a
-                    ? "pill-cinnabar font-bold"
+                    ? "pill-cinnabar font-semibold"
                     : "surface-elevated text-[var(--text-muted)]"
                 }`}
               >
@@ -621,7 +621,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                 onClick={() => setZiweiTier(t)}
                 className={`min-h-[40px] px-3 rounded-full text-xs font-semibold shrink-0 cursor-pointer ${
                   ziweiTier === t
-                    ? "pill-cinnabar font-bold"
+                    ? "pill-cinnabar font-semibold"
                     : "surface-elevated text-[var(--text-muted)]"
                 }`}
               >
@@ -647,7 +647,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                 onClick={() => setNumHdSub(k)}
                 className={`min-h-[40px] px-3 rounded-full text-xs font-semibold shrink-0 cursor-pointer ${
                   numHdSub === k
-                    ? "pill-cinnabar font-bold"
+                    ? "pill-cinnabar font-semibold"
                     : "surface-elevated text-[var(--text-muted)]"
                 }`}
               >
@@ -663,7 +663,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
             <button
               type="button"
               onClick={() => setRetryTick((n) => n + 1)}
-              className="px-3 py-1.5 rounded-xl pill-gold text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+              className="px-3 py-1.5 rounded-xl pill-gold text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
             >
               <RefreshCw className="w-3.5 h-3.5" />
               重新載入典籍資料
@@ -680,7 +680,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
 
         {/* TAB 1: Glossary */}
         {!sectionLoading && !sectionError && libTab === "glossary" && (
-          <div className="flex items-center justify-between gap-2 text-[11.5px] text-[var(--text-muted)] pb-0.5">
+          <div className="flex items-center justify-between gap-2 text-[length:var(--type-meta)] text-[var(--text-muted)] pb-0.5">
             <span>
               顯示 <strong className="text-[var(--text-main)] font-mono tabular-nums">{filteredGlossary.length}</strong> / {glossaryList.length} 筆術語 · 點「詳解」慢慢讀
             </span>
@@ -691,7 +691,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                   setCat("全部");
                   setQuery("");
                 }}
-                className="text-[11.5px] px-2 py-0.5 rounded-md surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-[var(--text-main)] font-semibold cursor-pointer"
+                className="text-[length:var(--type-meta)] px-2 py-0.5 rounded-md surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-[var(--text-main)] font-semibold cursor-pointer"
               >
                 重設篩選
               </button>
@@ -712,18 +712,18 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                     </h4>
                     <div className="flex items-center gap-1.5 shrink-0">
                       {item.sourceBook && (
-                        <span className="text-[11.5px] px-2 py-1 rounded-full pill-gold font-medium">
+                        <span className="text-[length:var(--type-meta)] px-2 py-1 rounded-full pill-gold font-medium">
                           {item.sourceBook}
                         </span>
                       )}
-                      <span className="text-[11.5px] px-2 py-1 rounded-full surface-card text-[var(--text-muted)]">
+                      <span className="text-[length:var(--type-meta)] px-2 py-1 rounded-full surface-card text-[var(--text-muted)]">
                         {item.category}
                       </span>
                     </div>
                   </div>
                   <p className="text-sm sm:text-[15px] font-semibold leading-[1.75] text-[var(--text-main)]">{item.short}</p>
                   <details open={query.trim().length > 0} className="group">
-                    <summary className="min-h-[40px] flex items-center text-xs font-bold tone-gold cursor-pointer touch-manipulation list-none [&::-webkit-details-marker]:hidden">
+                    <summary className="min-h-[40px] flex items-center text-xs font-semibold tone-gold cursor-pointer touch-manipulation list-none [&::-webkit-details-marker]:hidden">
                       詳解與實戰判讀
                       <span aria-hidden="true" className="ml-1.5 transition-transform group-open:rotate-90">›</span>
                     </summary>

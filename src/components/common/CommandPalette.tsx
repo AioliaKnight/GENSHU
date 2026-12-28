@@ -337,7 +337,7 @@ export function CommandPalette({
             type="button"
             onClick={onClose}
             aria-label="關閉快速跳轉面板"
-            className="min-h-[34px] px-2.5 rounded-lg surface-elevated border border-[var(--border-subtle)] text-[11.5px] font-mono text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer shrink-0"
+            className="min-h-[34px] px-2.5 rounded-lg surface-elevated border border-[var(--border-subtle)] text-[length:var(--type-meta)] font-mono text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer shrink-0"
           >
             Esc
           </button>
@@ -365,7 +365,7 @@ export function CommandPalette({
           ) : (
             groupedSections.map(([groupTitle, entries]) => (
               <div key={groupTitle} className="space-y-1">
-                <div className="px-2.5 py-1 text-xs font-bold tracking-[0.08em] text-[var(--text-muted)] uppercase">
+                <div className="px-2.5 py-1 text-xs font-semibold tracking-[0.08em] text-[var(--text-muted)] uppercase">
                   {groupTitle}
                 </div>
                 {entries.map(({ item, flatIndex }) => {
@@ -396,7 +396,7 @@ export function CommandPalette({
                           <Icon className="w-5 h-5" />
                         </span>
                         <div className="min-w-0">
-                          <div className="text-xs sm:text-[13px] font-bold text-[var(--text-main)] truncate">
+                          <div className="text-xs sm:text-[13px] font-semibold text-[var(--text-main)] truncate">
                             {item.label}
                           </div>
                           <div className="text-[11.5px] text-[var(--text-muted)] truncate">
@@ -407,7 +407,7 @@ export function CommandPalette({
                       <div className="flex items-center gap-1.5 shrink-0">
                         {item.badge && (
                           <span
-                            className={`px-1.5 py-0.5 rounded text-[11.5px] font-mono font-semibold ${
+                            className={`px-1.5 py-0.5 rounded text-[length:var(--type-meta)] font-mono font-semibold ${
                               item.isCurrent ? "pill-jade" : "surface-card border border-[var(--border-subtle)] text-[var(--text-muted)]"
                             }`}
                           >
@@ -425,20 +425,20 @@ export function CommandPalette({
         </div>
 
         {/* Keyboard Legend Footer */}
-        <div className="hidden sm:flex items-center justify-between px-4 py-2 border-t border-[var(--border-subtle)] surface-elevated/60 text-[11.5px] text-[var(--text-muted)] shrink-0">
+        <div className="hidden sm:flex items-center justify-between px-4 py-2 border-t border-[var(--border-subtle)] surface-elevated/60 text-[length:var(--type-meta)] text-[var(--text-muted)] shrink-0">
           <div className="flex items-center gap-3">
             <span className="inline-flex items-center gap-1">
-              <kbd className="px-1.5 py-0.5 rounded surface-card border border-[var(--border-subtle)] font-mono text-[11.5px]">↑↓</kbd>
+              <kbd className="px-1.5 py-0.5 rounded surface-card border border-[var(--border-subtle)] font-mono text-[length:var(--type-meta)]">↑↓</kbd>
               移動
             </span>
             <span className="inline-flex items-center gap-1">
-              <kbd className="px-1.5 py-0.5 rounded surface-card border border-[var(--border-subtle)] font-mono text-[11.5px]">
+              <kbd className="px-1.5 py-0.5 rounded surface-card border border-[var(--border-subtle)] font-mono text-[length:var(--type-meta)]">
                 <CornerDownLeft className="w-2.5 h-2.5 inline" />
               </kbd>
               跳轉／執行
             </span>
             <span className="inline-flex items-center gap-1">
-              <kbd className="px-1.5 py-0.5 rounded surface-card border border-[var(--border-subtle)] font-mono text-[11.5px]">⌘/</kbd>
+              <kbd className="px-1.5 py-0.5 rounded surface-card border border-[var(--border-subtle)] font-mono text-[length:var(--type-meta)]">⌘/</kbd>
               典籍百科
             </span>
           </div>
@@ -450,7 +450,7 @@ export function CommandPalette({
             <span className="opacity-30" aria-hidden="true">|</span>
             <span className="inline-flex items-center gap-1.5">
               <BrandEmblem size={16} variant="celadon-ground" />
-              <span className="font-display-latin text-[11.5px] tracking-[0.14em] text-[var(--text-secondary)]">GENSHU</span>
+              <span className="font-display-latin text-[length:var(--type-meta)] tracking-[0.14em] text-[var(--text-secondary)]">GENSHU</span>
             </span>
           </span>
         </div>

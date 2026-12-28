@@ -327,7 +327,7 @@ export function OnboardingTourDialog({
                           </div>
                           <span
                             aria-hidden="true"
-                            className="absolute -top-1.5 -left-1.5 w-4 h-4 rounded-full bg-[var(--bg-card)] border border-[var(--border-strong)] font-serif-editorial text-[11.5px] font-bold tone-gold flex items-center justify-center"
+                            className="absolute -top-1.5 -left-1.5 w-4 h-4 rounded-full bg-[var(--bg-card)] border border-[var(--border-strong)] font-serif-editorial text-[11.5px] font-semibold tone-gold flex items-center justify-center"
                           >
                             {item.numeral}
                           </span>
@@ -337,9 +337,9 @@ export function OnboardingTourDialog({
                             <span className="font-serif-editorial font-bold text-sm text-[var(--text-main)] group-hover:text-[var(--accent-cinnabar)] transition-colors">
                               {item.question}
                             </span>
-                            <span className={`tag-slip text-[11.5px] ${item.pill}`}>{item.badge}</span>
+                            <span className={`tag-slip text-[length:var(--type-meta)] ${item.pill}`}>{item.badge}</span>
                           </div>
-                          <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
+                          <p className="text-[13px] text-[var(--text-muted)] leading-[1.8]">
                             {item.plainDesc}
                           </p>
                         </div>
@@ -353,7 +353,7 @@ export function OnboardingTourDialog({
               {/* Interactive Jargon Teaser Strip */}
               <div className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-2">
                 <div className="space-y-1.5">
-                  <div className="text-[11.5px] font-bold tone-indigo flex items-center gap-1.5">
+                  <div className="text-[length:var(--type-meta)] font-semibold tone-indigo flex items-center gap-1.5">
                     <HelpCircle className="w-3.5 h-3.5" />
                     白話翻譯
                   </div>
@@ -371,7 +371,7 @@ export function OnboardingTourDialog({
                       onOpenChange(false);
                       onOpenGlossary();
                     }}
-                    className="px-3 py-1.5 rounded-xl surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-[11.5px] font-bold inline-flex items-center gap-1.5 cursor-pointer shrink-0"
+                    className="px-3 py-1.5 rounded-xl surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-[length:var(--type-meta)] font-semibold inline-flex items-center gap-1.5 cursor-pointer shrink-0"
                   >
                     <BookMarked className="w-3.5 h-3.5 tone-gold" />
                     翻閱全部原典百科
@@ -408,7 +408,7 @@ export function OnboardingTourDialog({
                     key={s.step}
                     type="button"
                     onClick={() => setStepIdx(idx)}
-                    className={`py-1.5 px-2 rounded-xl text-xs font-bold transition-all cursor-pointer border ${
+                    className={`py-1.5 px-2 rounded-xl text-xs font-semibold transition-all cursor-pointer border ${
                       idx === stepIdx
                         ? "pill-cinnabar border-[var(--accent-cinnabar)]/40"
                         : idx < stepIdx
@@ -443,8 +443,8 @@ export function OnboardingTourDialog({
                 >
                   <div className="flex items-center justify-between gap-2 flex-wrap">
                     <div className="inline-flex items-center gap-2">
-                      <span className="seal-stamp seal-stamp-hanko text-[11.5px]">{current.seal}</span>
-                      <span className="tag-slip pill-gold text-xs font-bold">{current.badge}</span>
+                      <span className="seal-stamp seal-stamp-hanko text-[length:var(--type-meta)]">{current.seal}</span>
+                      <span className="tag-slip pill-gold text-xs font-semibold">{current.badge}</span>
                     </div>
                     <Icon className="w-4 h-4 tone-cinnabar" />
                   </div>
@@ -463,7 +463,7 @@ export function OnboardingTourDialog({
 
                   {current.showInteractiveDemo && (
                     <div className="pt-2 border-t border-[var(--border-subtle)]/60 flex flex-wrap items-center gap-1.5">
-                      <span className="text-[11.5px] font-bold tone-gold mr-1">立即試點：</span>
+                      <span className="text-[length:var(--type-meta)] font-semibold tone-gold mr-1">立即試點：</span>
                       <TermExplain term="喜用神" variant="chip" />
                       <TermExplain term="三方四正" variant="chip" />
                       <TermExplain term="內在權威" variant="chip" />

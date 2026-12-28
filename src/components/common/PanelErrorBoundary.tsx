@@ -72,19 +72,19 @@ export class PanelErrorBoundary extends React.Component<
           </div>
           <div className="min-w-0 flex-1 space-y-2">
             <div>
-              <span className="pill-brand text-[11.5px] mb-1.5 inline-flex">
+              <span className="pill-brand text-[length:var(--type-meta)] mb-1.5 inline-flex">
                 單頁容錯隔離
               </span>
               <h3 className="font-serif-editorial font-bold text-base text-[var(--text-main)]">
                 「{this.props.panelName}」暫時發生渲染異常
               </h3>
-              <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed mt-1">
+              <p className="text-[13px] sm:text-sm text-[var(--text-secondary)] leading-[1.8] mt-1">
                 其他命盤與功能模組不受影響，你的排盤資料皆完整保留。可先嘗試重新載入本面板，或切換至其他分頁繼續瀏覽。
               </p>
             </div>
 
             {this.state.errorMessage && (
-              <div className="reading-well rounded-xl px-3.5 py-2 text-[11.5px] font-mono text-[var(--text-muted)] break-all">
+              <div className="reading-well rounded-xl px-3.5 py-2 text-[length:var(--type-meta)] font-mono text-[var(--text-muted)] break-all">
                 {this.state.errorMessage}
               </div>
             )}

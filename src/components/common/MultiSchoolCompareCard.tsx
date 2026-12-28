@@ -244,7 +244,7 @@ export function MultiSchoolCompareCard({
               {meta.badge}
             </span>
           </div>
-          <p className="text-xs text-[var(--text-secondary)] leading-relaxed max-w-[68ch]">
+          <p className="text-[13px] text-[var(--text-secondary)] leading-[1.8] max-w-[68ch]">
             {meta.teaser}
           </p>
           <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
@@ -385,7 +385,7 @@ export function MultiSchoolCompareCard({
                   <h4 className="font-serif-editorial font-medium text-sm text-[var(--text-main)]">
                     {item.theme}
                   </h4>
-                  <p className="text-xs leading-relaxed text-[var(--text-main)]/90">
+                  <p className="text-[13px] leading-[1.8] text-[var(--text-main)]/90">
                     {item.schoolVerdict}
                   </p>
                   <div className="surface-card rounded-lg p-2.5 border border-[var(--border-subtle)] space-y-1 text-xs">
@@ -484,7 +484,7 @@ export function MultiSchoolCompareCard({
                     <h4 className="font-serif-editorial font-medium text-sm text-[var(--text-main)]">
                       {item.zhTitle}
                     </h4>
-                    <p className="text-xs leading-relaxed text-[var(--text-main)]/90">
+                    <p className="text-[13px] leading-[1.8] text-[var(--text-main)]/90">
                       {item.coreReading}
                     </p>
                     <div className="surface-card rounded-lg p-2.5 border border-[var(--border-subtle)] space-y-1 text-xs">

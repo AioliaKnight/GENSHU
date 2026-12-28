@@ -58,7 +58,7 @@ export function TaijiThemeToggle({
       </svg>
 
       {!compact && (
-        <span className="hidden sm:inline font-serif-editorial text-[11.5px] font-semibold tracking-[0.14em] leading-none text-[var(--text-main)]">
+        <span className="hidden sm:inline font-serif-editorial text-[length:var(--type-meta)] font-semibold tracking-[0.14em] leading-none text-[var(--text-main)]">
           {isYin ? "陰" : "陽"}
         </span>
       )}
