@@ -834,18 +834,18 @@ export function LoginScreenClient() {
           <div className="max-w-xs mx-auto">
             <SongColophonRule compact />
           </div>
-          <div className="flex flex-wrap items-center justify-center gap-3 text-[11.5px] text-[var(--text-muted)]">
-            <Link href="/terms" className="hover:text-[var(--text-main)] transition-colors">
+          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-0.5 text-xs text-[var(--text-muted)]">
+            <Link href="/terms" className="inline-flex min-h-[38px] items-center hover:text-[var(--text-main)] transition-colors">
               服務條款
             </Link>
             <span aria-hidden="true" className="opacity-35">·</span>
-            <Link href="/privacy" className="hover:text-[var(--text-main)] transition-colors">
+            <Link href="/privacy" className="inline-flex min-h-[38px] items-center hover:text-[var(--text-main)] transition-colors">
               隱私權政策
             </Link>
             <span aria-hidden="true" className="opacity-35">·</span>
             <Link
               href="/support#data-deletion"
-              className="hover:text-[var(--text-main)] transition-colors"
+              className="inline-flex min-h-[38px] items-center hover:text-[var(--text-main)] transition-colors"
             >
               資料刪除
             </Link>

@@ -3,7 +3,7 @@
 > **Purpose**: Developer playbooks and 20-page ownership for AI coding agents and human contributors. System architecture and the Layer DAG live in [`ARCHITECTURE.md`](../ARCHITECTURE.md). Task-to-file routing lives in [`docs/AGENT_ROUTING.md`](./AGENT_ROUTING.md). Live counts live in [`docs/PROJECT_STATE.generated.md`](./PROJECT_STATE.generated.md) and [`docs/CODEBASE_MAP.generated.md`](./CODEBASE_MAP.generated.md).
 > **Companion Specs**: [`docs/README.md`](./README.md) ｜ [`AGENTS.md`](../AGENTS.md) ｜ [`docs/BRAND_VOICE_AND_TONE.md`](./BRAND_VOICE_AND_TONE.md) ｜ [`docs/ALGORITHM_SPEC_ATLAS.md`](./ALGORITHM_SPEC_ATLAS.md) ｜ [`skills/metaphysics-algorithms/SKILL.md`](../skills/metaphysics-algorithms/SKILL.md).
 <!-- AUTO-SYNC:DEV-BASELINE:START -->
-> **Live Baseline (v12.408 · `package.json 12.408.0` · SW `v83`)**: **3-Tier Top-Level Architecture (`/` Product Intro × `/home` APP Home × `/brand` Brand Story) + 6 Layers × 20 Canonical Studio Pages + `/tarot-app` + 78 static `/tarot-app/cards/[cardId]` pages (247 public sitemap URLs), `/login`, `/auth/callback`, `/privacy`, `/terms`, `/support`** ｜ **22 Serverless API Routes + `src/proxy.ts` (Supabase SSR Session Refresh)** ｜ **104 Deterministic Engine Modules & 125 Modular Panel Components** ｜ **108 Audited Knowledge DBs (`kbManifest.generated.ts`: `3956.1 KB / 60,405 lines`)** ｜ **GENSHU \| TAROT Standalone (`src/features/tarot/`, 78 Borderless Cards, 4 AI Audio Tracks, 132q Quiz + 36 Decans)** ｜ **15 Agent Skills & 6 Modular Test Suites + Playwright Smoke Suite (`npm run test:e2e`)**.
+> **Live Baseline (v12.409 · `package.json 12.409.0` · SW `v83`)**: **3-Tier Top-Level Architecture (`/` Product Intro × `/home` APP Home × `/brand` Brand Story) + 6 Layers × 20 Canonical Studio Pages + `/tarot-app` + 78 static `/tarot-app/cards/[cardId]` pages (247 public sitemap URLs), `/login`, `/auth/callback`, `/privacy`, `/terms`, `/support`** ｜ **21 Serverless API Routes + `src/proxy.ts` (Supabase SSR Session Refresh)** ｜ **104 Deterministic Engine Modules & 128 Modular Panel Components** ｜ **118 Audited Knowledge DBs (`kbManifest.generated.ts`: `4216.2 KB / 64,857 lines`)** ｜ **GENSHU \| TAROT Standalone (`src/features/tarot/`, 78 Borderless Cards, 4 AI Audio Tracks, 132q Quiz + 36 Decans)** ｜ **15 Agent Skills & 6 Modular Test Suites + Playwright Smoke Suite (`npm run test:e2e`)**.
 <!-- AUTO-SYNC:DEV-BASELINE:END -->
 > **Single Source of Truth for Dynamic Counts**: Check [`src/lib/data/kbManifest.generated.ts`](../src/lib/data/kbManifest.generated.ts) and L0 snapshots. Do not copy stale counts from prose.
 
@@ -40,15 +40,15 @@ All 20 canonical studio modules render through `src/app/[module]/page.tsx` and `
 | **02 · 論證層** | `kline` | `FortuneKLineChart.tsx` | `baziEngine.ts`, `klineQuantEngine.ts` (MA5/MA10 + Regime/Volatility) | `baziSixtyJiazi.ts`, `annualNarrativeDB.ts`, `actionAndNarrativePlaybookDB.ts` |
 | **02 · 論證層** | `compat` | `CompatibilityStudioPanel.tsx` | `compatibilityEngine.ts`, `vedicYogaAndCompatEngine.ts`, `humanDesignEngine.ts` | `compatibilityNarrativeDB.ts` |
 | **02 · 論證層** | `timing` | `AuspiciousTimingPage.tsx`, `timing/DailyAlmanacDeepCard.tsx` | `multiSystemEngine.ts`, `almanacDeepEngine.ts` | `daoistMetaphysicsDB.ts`, `palaceAndTransitNarrativeDB.ts` |
-| **03 · 東方五脈** | `bazi` | `BaziPanel.tsx` | `baziEngine.ts`, `baziClassicsAndRules.ts`, `baziShenShaEngine.ts`, `baziInteractionsEngine.ts`, `baziSiheEngine.ts`, `trueSolarTime.ts` | `baziClassicalDeepDB.ts`, `baziQiongtongDitiansuiDB.ts`, `sanmingRishi120DB.ts`, `baziShenShaCanonDB.ts`, `baziTwelveStagesDB.ts`, `wuxingDeepDB.ts` |
+| **03 · 東方五脈** | `bazi` | `BaziPanel.tsx` | `baziEngine.ts`, `baziClassicsAndRules.ts`, `baziShenShaEngine.ts`, `baziInteractionsEngine.ts`, `baziSiheEngine.ts`, `trueSolarTime.ts` | `baziClassicalDeepDB.ts`, `baziGejuAndYongShenCasesDB.ts`, `baziQiongtongDitiansuiDB.ts`, `sanmingRishi120DB.ts`, `baziShenShaCanonDB.ts`, `baziTwelveStagesDB.ts`, `wuxingDeepDB.ts` |
 | **03 · 東方五脈** | `ziwei` | `ZiWeiGrid.tsx`, `ziwei/*` | `ziweiEngine.ts`, `ziweiHoroscopeEngine.ts`, `ziweiStressHeatmapEngine.ts` | `ziweiStarsDB.ts`, `ziweiAdjectiveStarsDB.ts`, `ziweiTwelvePalacesDB.ts`, `ziweiSixDomainsDB.ts`, `ziweiClassicsCanonDB.ts`, `ziweiSiHuaFeiXingDB.ts`, `palaceAndTransitNarrativeDB.ts` |
 | **03 · 東方五脈** | `iching` | `IchingBaguaStudioPage.tsx`, `iching/*` (`BaguaCompassSvg`, `IchingBaguaCompassTab`, `IchingHexagramQueryBar`, `IchingHexagramMatrix`, `IchingHexagramDossier`) | `ichingStructureEngine.ts`, `meihuaEngine.ts`, `meihuaTiYongEngine.ts`, `heluoLishuEngine.ts` | `iching64Hexagrams.ts`, `iching384YaoCiDB.ts`, `ichingTenWingsDB.ts`, `ichingClassicsCanonDB.ts`, `heluoLishuCanonDB.ts` |
-| **03 · 東方五脈** | `liuyao` | `LiuYaoPanel.tsx` | `liuyaoEngine.ts` | `iching64Hexagrams.ts`, `iching384YaoCiDB.ts`, `ichingTransformDB.ts` |
-| **03 · 東方五脈** | `tools` | `CrossAndToolsPanel.tsx`, `QimenStudioPanel.tsx`, `FengShuiLuopan.tsx` | `qimenLiveEngine.ts`, `fengShuiAndCyclesEngine.ts`, `xuankongAndBazhaiEngine.ts`, `yangzhaiGuaEngine.ts` | `qimen81PatternsDB.ts`, `qimenCanonDeepDB.ts`, `daliurenCanonDB.ts`, `fengShuiXuanKongDB.ts`, `fengShuiAndCyclesDB.ts` |
-| **04 · 西方五脈** | `natal` | `NatalChartPanel.tsx`, `astro/AstroPatternsAndProfectionCard.tsx` | `natalChartEngine.ts`, `astroDeepAnalysisEngine.ts`, `astroPatternsEngine.ts`, `qizhengAndAcgEngine.ts`, `monthlyTransitEngine.ts`, `vedicYogaAndCompatEngine.ts` | `astroDignitySectDB.ts`, `astroLotsAndHousesDB.ts`, `astroClassicsCanonDB.ts`, `vedicDasha9DB.ts`, `vedicPanchangDB.ts` |
-| **04 · 西方五脈** | `humandesign` | `HumanDesignPanel.tsx`, `hd/HumanDesignTransitCard.tsx` | `humanDesignEngine.ts` | `humanDesignChannelsDB.ts`, `humanDesignBridgingDB.ts`, `geneKeys64DB.ts`, `palaceAndTransitNarrativeDB.ts` |
-| **04 · 西方五脈** | `tarot` | `TarotPanel.tsx`, `tarot/DailyTarotCard.tsx` | `tarotEngine.ts`, `tarotDecisionEngine.ts`, `dailyTarotEngine.ts`, `astroTarotBridgeEngine.ts` | `tarot78DB.ts`, `tarotVisualJungDB.ts`, `actionAndNarrativePlaybookDB.ts` |
-| **04 · 西方五脈** | `kabbalah` | `KabbalahStudioPage.tsx`, `KabbalahTreeVisualizer.tsx` | `natalKabbalahEngine.ts`, `kabbalahShem72Engine.ts`, `kabbalahGematriaEngine.ts` | `kabbalahTreeDB.ts`, `kabbalahGematriaLexiconDB.ts`, `kabbalahPlainGuideDB.ts` |
+| **03 · 東方五脈** | `liuyao` | `LiuYaoPanel.tsx` | `liuyaoEngine.ts` | `iching64Hexagrams.ts`, `iching384YaoCiDB.ts`, `ichingTransformDB.ts`, `liuyaoNajiaCanonDB.ts` |
+| **03 · 東方五脈** | `tools` | `CrossAndToolsPanel.tsx`, `QimenStudioPanel.tsx`, `FengShuiLuopan.tsx` | `qimenLiveEngine.ts`, `fengShuiAndCyclesEngine.ts`, `xuankongAndBazhaiEngine.ts`, `yangzhaiGuaEngine.ts` | `qimen81PatternsDB.ts`, `qimenCanonDeepDB.ts`, `daliurenCanonDB.ts`, `fengShuiXuanKongDB.ts`, `fengShuiYangGongCanonDB.ts`, `fengShuiAndCyclesDB.ts` |
+| **04 · 西方五脈** | `natal` | `NatalChartPanel.tsx`, `astro/AstroPatternsAndProfectionCard.tsx`, `astro/VedicTarabalaCard.tsx`, `astro/ZodiacalReleasingCard.tsx` | `natalChartEngine.ts`, `astroDeepAnalysisEngine.ts`, `astroPatternsEngine.ts`, `qizhengAndAcgEngine.ts`, `monthlyTransitEngine.ts`, `vedicYogaAndCompatEngine.ts` | `astroDignitySectDB.ts`, `astroLotsAndHousesDB.ts`, `astroClassicsCanonDB.ts`, `qizhengSiyuCanonDB.ts`, `hellenisticZodiacalReleasingDB.ts`, `vedicDasha9DB.ts`, `vedicDivisionalShadbalaDB.ts`, `vedicTarabalaMuhurthaDB.ts`, `vedicPanchangDB.ts` |
+| **04 · 西方五脈** | `humandesign` | `HumanDesignPanel.tsx`, `hd/HumanDesignTransitCard.tsx`, `hd/HumanDesignCircuitAndSensitivityCard.tsx` | `humanDesignEngine.ts` | `humanDesignChannelsDB.ts`, `humanDesignBridgingDB.ts`, `humanDesignLinesAndVariablesDB.ts`, `geneKeys64DB.ts`, `palaceAndTransitNarrativeDB.ts` |
+| **04 · 西方五脈** | `tarot` | `TarotPanel.tsx`, `tarot/DailyTarotCard.tsx` | `tarotEngine.ts`, `tarotDecisionEngine.ts`, `dailyTarotEngine.ts`, `astroTarotBridgeEngine.ts` | `tarot78DB.ts`, `tarotCourtAndSpreadArchetypesDB.ts`, `tarotVisualJungDB.ts`, `actionAndNarrativePlaybookDB.ts` |
+| **04 · 西方五脈** | `kabbalah` | `KabbalahStudioPage.tsx`, `kabbalah/KabbalahShem72Card.tsx`, `KabbalahTreeVisualizer.tsx` | `natalKabbalahEngine.ts`, `kabbalahShem72Engine.ts`, `kabbalahGematriaEngine.ts` | `kabbalahTreeDB.ts`, `kabbalahClassicsDeepDB.ts`, `kabbalahGematriaLexiconDB.ts`, `kabbalahPlainGuideDB.ts` |
 | **04 · 西方五脈** | `runes` | `RunesPanel.tsx` | `runesEngine.ts`, `fengShuiAndCyclesEngine.ts` (Numerology) | `runesElderFutharkDB.ts`, `fengShuiAndCyclesDB.ts` |
 | **06 · 造物工坊** | `crystal` | `CrystalAmuletPage.tsx`, `CrystalBraceletStudio.tsx` | `crystalBraceletEngine.ts` | `wuxingDeepDB.ts` |
 | **06 · 造物工坊** | `bindrune` | `BindruneAtelierPage.tsx`, `BindruneStudio.tsx` | `bindruneEngine.ts` | `runesElderFutharkDB.ts` |
@@ -108,9 +108,9 @@ Gate selection is in [`AGENTS.md`](../AGENTS.md). Suite focus:
 Route the task first with [`docs/AGENT_ROUTING.md`](./AGENT_ROUTING.md). Architecture context: [`ARCHITECTURE.md`](../ARCHITECTURE.md).
 
 ### A. Adding a New Knowledge Database Module
-1. Current policy is a **108-module cap**: deepen existing `src/lib/data/*DB.ts` files in place. Do not add a 109th lexicon unless a human explicitly lifts the cap. See playbook F, [`src/lib/data/AGENTS.md`](../src/lib/data/AGENTS.md), and [`docs/DATABASE_ROADMAP.md`](./DATABASE_ROADMAP.md).
-2. If a human authorizes a new module, create `src/lib/data/<domain>DB.ts` as a pure leaf (only `import type` from `../types` or sibling data modules) and export it in `src/lib/data/index.ts`.
-3. Run `node scripts/sync-knowledge-db.mjs --manifest-only && npm run kb:audit`.
+1. The historical 108-module cap was lifted on 2026-12-28 (see [`docs/DEVIATIONS.md`](./DEVIATIONS.md)). Keep modules domain-cohesive: either deepen an existing `src/lib/data/*DB.ts` file or add a dedicated `src/lib/data/<domain>DB.ts` as a pure leaf (only `import type` from `../types` or sibling data modules).
+2. Always export every data module through `src/lib/data/index.ts`, register searchable canons in `src/lib/data/unifiedKnowledgeRegistry.ts`, and add deterministic count guards in `scripts/sync-knowledge-db.mjs`.
+3. Run `node scripts/sync-knowledge-db.mjs --manifest-only && npm run kb:audit && npm run map:sync && npm run docs:sync`.
 
 ### B. Modifying or Adding a Deterministic Engine
 1. Implement pure deterministic logic in `src/lib/engines/<engine>.ts` (no `fetch`, no `window`, no `Math.random()`). Living-chart work goes in `src/lib/engines/living-chart/`; drawing goes in `src/lib/renderers/`. Never edit a compatibility shim listed in the codebase map.
@@ -137,9 +137,9 @@ Route the task first with [`docs/AGENT_ROUTING.md`](./AGENT_ROUTING.md). Archite
 3. 交叉驗證極性 `>= 68` 利好／`<= 52` 警示必須與 `CrossVerificationPanel.tsx` 圖例一致。
 4. 先寫 `plainLanguageDigest`／`plainReason`，再補術語；跑 `npm run verify`。
 
-### F. 詞庫加深
-1. 維持 108 座上限，就地擴充既有 `src/lib/data/*DB.ts`，禁止新增第 109 座。見 [`docs/DATABASE_ROADMAP.md`](./DATABASE_ROADMAP.md) 與 [`src/lib/data/AGENTS.md`](../src/lib/data/AGENTS.md)。
-2. `data/` 保持純資料層；完成後跑 `node scripts/sync-knowledge-db.mjs --manifest-only && npm run kb:audit`。
+### F. 詞庫擴充與整理
+1. 108 座上限已於 2026-12-28 解除；依領域內聚原則擴充既有 `src/lib/data/*DB.ts` 或建立專屬專庫。見 [`docs/DATABASE_ROADMAP.md`](./DATABASE_ROADMAP.md) 與 [`src/lib/data/AGENTS.md`](../src/lib/data/AGENTS.md)。
+2. `data/` 保持純資料層，所有模組須於 `src/lib/data/index.ts` 匯出、可檢索條目接入 `unifiedKnowledgeRegistry.ts`；完成後跑 `node scripts/sync-knowledge-db.mjs --manifest-only && npm run kb:audit`。
 3. 大檔先用腳本過濾，勿整檔載入。
 
 ### G. Supabase／權益

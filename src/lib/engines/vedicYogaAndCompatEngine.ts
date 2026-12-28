@@ -2,6 +2,14 @@ import * as Astronomy from "astronomy-engine";
 import type { NatalChartResult } from "../types";
 import { norm360 } from "../utils/astroCore";
 import { VEDIC_YOGA_BY_ID, type VedicYogaCategory } from "../data/vedicClassicalYogasDB";
+import {
+  VEDIC_CHANDRABALA_12_DB,
+  VEDIC_PANCHANG_HORA_7_DB,
+  VEDIC_TARABALA_9_DB,
+  type VedicChandrabalaEntry,
+  type VedicPlanetaryHoraEntry,
+  type VedicTarabalaEntry,
+} from "../data/vedicTarabalaMuhurthaDB";
 
 /**
  * Vedic Jyotish Classical Yogas & 36-Point Ashtakoota Guna Milan Engine
@@ -692,4 +700,89 @@ export function calculateAshtakootaGunaMilan(
     kootas,
     summary,
   };
+}
+
+export interface DailyTarabalaReading {
+  dateIso: string;
+  weekdayZh: string;
+  transitNakshatraName: string;
+  transitRashiName: string;
+  taraNumber: number; // 1..9
+  taraCycle: 1 | 2 | 3; // Janma / Anujanma / Trijanma cycle
+  tarabala: VedicTarabalaEntry;
+  chandrabala: VedicChandrabalaEntry;
+  dayHora: VedicPlanetaryHoraEntry;
+  combinedScore: number;
+}
+
+const WEEKDAY_ZH = ["週日", "週一", "週二", "週三", "週四", "週五", "週六"] as const;
+const WEEKDAY_HORA_KEY: ReadonlyArray<VedicPlanetaryHoraEntry["planetKey"]> = [
+  "sun", "moon", "mars", "mercury", "jupiter", "venus", "saturn",
+];
+
+function computeLahiriAyanamshaForDate(d: Date): number {
+  const yearFrac = d.getUTCFullYear() + (d.getUTCMonth() + d.getUTCDate() / 30) / 12;
+  return 23.85 + (yearFrac - 2000) * 0.013969;
+}
+
+/**
+ * Deterministic Vedic Tarabala (9-Star Daily Nakshatra Strength) & Chandrabala (12-Rashi Moon Transit)
+ * Powered by live astronomical Moon ecliptic longitude minus Lahiri Ayanamsa.
+ */
+export function calculateDailyTarabalaAndChandrabala(
+  natalMoonSiderealDeg: number,
+  targetDate: Date = new Date(),
+): DailyTarabalaReading {
+  const astroTime = Astronomy.MakeTime(targetDate);
+  const tropicalMoon = Astronomy.EclipticGeoMoon(astroTime).lon;
+  const ayanamsha = computeLahiriAyanamshaForDate(targetDate);
+  const transitSiderealMoon = norm360(tropicalMoon - ayanamsha);
+
+  const natalNorm = norm360(natalMoonSiderealDeg);
+  const natalNak = Math.floor(natalNorm / (360 / 27)) % 27;
+  const transitNak = Math.floor(transitSiderealMoon / (360 / 27)) % 27;
+  const diffNak = (transitNak - natalNak + 27) % 27; // 0..26
+  const taraNumber = (diffNak % 9) + 1; // 1..9
+  const taraCycle = (Math.floor(diffNak / 9) + 1) as 1 | 2 | 3;
+
+  const natalRashi = Math.floor(natalNorm / 30) % 12;
+  const transitRashi = Math.floor(transitSiderealMoon / 30) % 12;
+  const houseFromNatalMoon = ((transitRashi - natalRashi + 12) % 12) + 1;
+
+  const tarabala = VEDIC_TARABALA_9_DB[taraNumber - 1] ?? VEDIC_TARABALA_9_DB[0];
+  const chandrabala = VEDIC_CHANDRABALA_12_DB[houseFromNatalMoon - 1] ?? VEDIC_CHANDRABALA_12_DB[0];
+  const dow = targetDate.getDay();
+  const horaKey = WEEKDAY_HORA_KEY[dow] ?? "sun";
+  const dayHora = VEDIC_PANCHANG_HORA_7_DB.find((h) => h.planetKey === horaKey) ?? VEDIC_PANCHANG_HORA_7_DB[0];
+
+  const chandraBonus = chandrabala.rhythmTier === "旺勢" ? 6 : chandrabala.rhythmTier === "收斂" ? -6 : 0;
+  const combinedScore = Math.max(30, Math.min(98, tarabala.score + chandraBonus));
+  const y = targetDate.getFullYear();
+  const m = String(targetDate.getMonth() + 1).padStart(2, "0");
+  const dd = String(targetDate.getDate()).padStart(2, "0");
+
+  return {
+    dateIso: `${y}-${m}-${dd}`,
+    weekdayZh: WEEKDAY_ZH[dow] ?? "今日",
+    transitNakshatraName: NAKSHATRA_NAMES[transitNak] ?? "婁宿",
+    transitRashiName: RASHI_NAMES[transitRashi] ?? "牡羊座",
+    taraNumber,
+    taraCycle,
+    tarabala,
+    chandrabala,
+    dayHora,
+    combinedScore,
+  };
+}
+
+export function calculate7DayTarabalaForecast(
+  natalMoonSiderealDeg: number,
+  startDate: Date = new Date(),
+): DailyTarabalaReading[] {
+  const days: DailyTarabalaReading[] = [];
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(startDate.getTime() + i * 86_400_000);
+    days.push(calculateDailyTarabalaAndChandrabala(natalMoonSiderealDeg, d));
+  }
+  return days;
 }

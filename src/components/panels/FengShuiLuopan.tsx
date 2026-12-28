@@ -911,8 +911,8 @@ export function FengShuiLuopan({
         </p>
       </div>
 
-      {/* 2. Scenario chips: one row, switch verdict direction + layer */}
-      <div className="grid grid-cols-4 gap-2" role="group" aria-label="實用場景">
+      {/* 2. Scenario chips: 2x2 thumb-friendly grid on mobile, 4-col row on tablet/desktop */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2" role="group" aria-label="實用場景">
         {scenarioCards.map((sc) => {
           const isActive = facingMountain.dir === sc.dir;
           const short = sc.id === "wealth" ? "辦公" : sc.id === "sleep" ? "睡覺" : sc.id === "qimen" ? "出門談事" : "避動土";
@@ -928,13 +928,13 @@ export function FengShuiLuopan({
                 if (sc.id === "qimen") setGridMode("qimen");
                 aimAtDirection(sc.dir, `已轉向【${sc.title}】：${sc.dir}（${sc.badge}）`);
               }}
-              className={`h-[50px] px-1 py-1 text-[12.5px] leading-tight font-medium whitespace-nowrap border transition-all cursor-pointer active:scale-[0.97] ${
+              className={`min-h-[50px] px-2.5 py-1.5 text-[12.5px] leading-tight font-medium whitespace-nowrap border transition-colors cursor-pointer touch-manipulation active:scale-[0.97] ${
                 isActive
                   ? sc.tone === "cinnabar" ? "pill-cinnabar border-[var(--accent-cinnabar)]" : "btn-imperial border-transparent"
                   : "surface-elevated border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-[var(--text-main)]"
               }`}
             >
-              {short}<span className="block text-[11.5px] font-medium opacity-80">{sc.dir}・{scale}</span>
+              {short}<span className="block text-[11.5px] font-medium opacity-80 truncate">{sc.dir}・{scale}</span>
             </button>
           );
         })}

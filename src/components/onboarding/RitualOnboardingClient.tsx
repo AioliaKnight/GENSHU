@@ -844,7 +844,7 @@ export function RitualOnboardingClient() {
                         disabled={idx > step}
                         onClick={() => jumpToStep(node.step)}
                         aria-label={`第 ${idx + 1} 步：${node.label}`}
-                        className={`relative w-7 h-7 rounded-full font-serif-editorial text-[11.5px] font-bold flex items-center justify-center transition-all border ${
+                        className={`relative w-9 h-9 rounded-full font-serif-editorial text-xs font-bold flex items-center justify-center transition-all border touch-manipulation ${
                           isActive
                             ? "bg-[var(--accent-brand)] text-[#f8f5ee] border-[var(--accent-brand)] scale-105 cursor-default"
                             : isDone

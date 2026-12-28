@@ -987,8 +987,25 @@ export function calculateDailyXiaoLiuRen(opts?: {
   const pool = XIAOLIUREN_TIP_MATRIX[p.name][dayEl] || XIAOLIUREN_TIP_MATRIX[p.name]["土"];
   const picked = pickByFingerprint(fingerprint, "xlr-tip-matrix", pool);
   const xi = opts?.favorableElements?.[0];
+  const xiSuffix = xi
+    ? pickByFingerprint(fingerprint, "xlr-xi-tail", [
+        ` 可多借【${xi}】行的人事與環境。`,
+        ` 今日優先貼近【${xi}】行節奏會更順手。`,
+        ` 重要安排可從【${xi}】行資源切入借力。`,
+        ` 遇卡頓時，引入【${xi}】行特質的空間或夥伴最易破題。`,
+        ` 搭配【${xi}】行相關的物件與行動步調，能穩住全天節拍。`,
+        ` 順著【${xi}】行脈絡推進核心任務，省力又踏實。`,
+      ])
+    : "";
   const tip = opts?.dayMaster
-    ? `${opts.dayMaster}日主今日落在「${p.name}」。${picked}${xi ? ` 可多借【${xi}】行的人事與環境。` : ""}`
+    ? pickByFingerprint(fingerprint, "xlr-dm-head", [
+        `${opts.dayMaster}日主今日落在「${p.name}」。${picked}${xiSuffix}`,
+        `今日時盤走到「${p.name}」，對${opts.dayMaster}日主而言：${picked}${xiSuffix}`,
+        `以${opts.dayMaster}日主對照今日「${p.name}」宮位：${picked}${xiSuffix}`,
+        `本日「${p.name}」照臨${opts.dayMaster}日主，重點如下：${picked}${xiSuffix}`,
+        `${opts.dayMaster}日主值日遇「${p.name}」，節奏建議：${picked}${xiSuffix}`,
+        `今日氣場落點在「${p.name}」（${opts.dayMaster}日主）：${picked}${xiSuffix}`,
+      ])
     : picked;
 
   return {

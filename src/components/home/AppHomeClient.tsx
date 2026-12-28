@@ -940,7 +940,7 @@ export function AppHomeClient() {
           maxWidthClass="max-w-6xl"
           zIndexClass="z-30"
           left={
-            <Link href="/home" className="flex items-center min-w-0 shrink-0">
+            <Link href="/home" className="flex min-h-[40px] items-center min-w-0 shrink-0 touch-manipulation">
               <BrandLockup size="md" variant="seal" interactive />
             </Link>
           }
@@ -1074,7 +1074,7 @@ export function AppHomeClient() {
                 <button
                   type="button"
                   onClick={() => setShowCloudDialog(true)}
-                  className="inline-flex items-center gap-1 text-xs text-[var(--text-muted)] hover:text-[var(--text-main)] transition-colors cursor-pointer shrink-0"
+                  className="inline-flex min-h-[38px] items-center gap-1 px-2 -mr-2 rounded-lg text-xs text-[var(--text-muted)] hover:text-[var(--text-main)] transition-colors cursor-pointer shrink-0 touch-manipulation"
                 >
                   {authSession.authenticated ? (
                     <>
@@ -1159,7 +1159,7 @@ export function AppHomeClient() {
                         type="button"
                         onClick={() => setHeroMascotWhisper(null)}
                         aria-label="關閉靈獸對話"
-                        className="relative shrink-0 p-0.5 rounded-md text-[var(--text-muted)] hover:text-[var(--text-main)] transition-colors cursor-pointer"
+                        className="relative shrink-0 min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded-md text-[var(--text-muted)] hover:text-[var(--text-main)] transition-colors cursor-pointer"
                       >
                         <X className="w-3.5 h-3.5" />
                       </button>
@@ -1321,7 +1321,7 @@ export function AppHomeClient() {
                       role="tab"
                       aria-selected={dailyHubTab === "briefing"}
                       onClick={() => setDailyHubTab("briefing")}
-                      className={`relative px-2.5 py-1 rounded-[10px] text-xs font-serif-editorial font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
+                      className={`relative min-h-[38px] px-3 py-1.5 rounded-[10px] text-xs font-serif-editorial font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors touch-manipulation ${
                         dailyHubTab === "briefing"
                           ? "text-[var(--text-main)]"
                           : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -1349,7 +1349,7 @@ export function AppHomeClient() {
                       role="tab"
                       aria-selected={dailyHubTab === "companion"}
                       onClick={() => setDailyHubTab("companion")}
-                      className={`relative px-2.5 py-1 rounded-[10px] text-xs font-serif-editorial font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
+                      className={`relative min-h-[38px] px-3 py-1.5 rounded-[10px] text-xs font-serif-editorial font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors touch-manipulation ${
                         dailyHubTab === "companion"
                           ? "text-[var(--text-main)]"
                           : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -1375,7 +1375,7 @@ export function AppHomeClient() {
                 <button
                   type="button"
                   onClick={() => setShowBothDaily((v) => !v)}
-                  className="text-[11.5px] font-semibold text-[var(--text-muted)] hover:text-[var(--accent-brand)] inline-flex items-center gap-1 px-2 py-1 rounded-lg surface-card border border-[var(--border-subtle)] cursor-pointer transition-colors"
+                  className="min-h-[38px] text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--accent-brand)] inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg surface-card border border-[var(--border-subtle)] cursor-pointer transition-colors touch-manipulation"
                 >
                   <Columns2 className="w-3.5 h-3.5" />
                   <span>{showBothDaily ? "單區聚焦" : "雙區展開"}</span>

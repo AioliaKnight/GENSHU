@@ -42,8 +42,8 @@ export function subscribeDeferredInstallPrompt(
 function syncRuntimeThemeColorMeta(): void {
   if (typeof document === "undefined" || typeof window === "undefined") return;
   const pathname = window.location.pathname || "";
-  // Standalone child apps (/tarot-app, /living-app) own their dedicated viewport themeColor
-  if (pathname.startsWith("/tarot-app") || pathname.startsWith("/living-app")) {
+  // Standalone child app (/tarot-app) owns its dedicated viewport themeColor
+  if (pathname.startsWith("/tarot-app")) {
     const existing = document.querySelector<HTMLMetaElement>(
       'meta[name="theme-color"][data-genshu-runtime="true"]'
     );

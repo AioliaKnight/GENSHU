@@ -90,7 +90,7 @@ export function ZiWeiGridCell({
               <span
                 key={`${ft.mutagen}-${ft.star}`}
                 title={`${ft.isSelf ? "本宮自化" : "宮干飛化"}${ft.mutagen}（${ft.star}）`}
-                className={`inline-flex items-center px-1 py-[0.5px] rounded text-[11px] sm:text-[11px] font-bold leading-tight ${
+                className={`inline-flex items-center px-1 py-[0.5px] rounded text-[11.5px] font-bold leading-tight ${
                   SIHUA_BADGE[ft.mutagen] || "pill-cinnabar"
                 }`}
               >
@@ -214,7 +214,7 @@ export function ZiWeiGridCell({
               return (
                 <span
                   key={adj}
-                  className={`text-[11px] sm:text-[11.5px] ${toneCls} ${
+                  className={`text-[11.5px] ${toneCls} ${
                     idx >= 2 && !hit && densityMode !== "full" ? "hidden sm:inline" : "inline"
                   }`}
                   title={`${meta.name}（${meta.category}・${meta.shortTag}）`}
@@ -224,7 +224,7 @@ export function ZiWeiGridCell({
               );
             })}
             {p.adjectiveStars.length > adjLimit && (
-              <span className="hidden sm:inline text-[11px] text-[var(--text-muted)] opacity-70">
+              <span className="hidden sm:inline text-[11.5px] text-[var(--text-muted)] opacity-70">
                 +{p.adjectiveStars.length - adjLimit}
               </span>
             )}
@@ -400,7 +400,7 @@ export function ZiWeiMobilePalaceCard({
               </span>
             )}
           </span>
-          <span className="text-[11px] font-mono font-bold tone-gold shrink-0">
+          <span className="text-[11.5px] font-mono font-bold tone-gold shrink-0">
             {p.heavenlyStem}
             {p.earthlyBranch}
           </span>
@@ -410,7 +410,7 @@ export function ZiWeiMobilePalaceCard({
           {p.majorStars.map((st) => (
             <span
               key={st.name}
-              className={`inline-flex items-center text-[11px] font-bold px-1.5 py-0.5 rounded ${
+              className={`inline-flex items-center text-[11.5px] font-bold px-1.5 py-0.5 rounded ${
                 st.borrowed
                   ? "border border-dashed border-[var(--accent-cyan)] tone-indigo"
                   : "pill-cinnabar"
@@ -460,7 +460,7 @@ export function ZiWeiMobilePalaceCard({
               return (
                 <span
                   key={adj}
-                  className={`text-[11px] ${
+                  className={`text-[11.5px] ${
                     hit
                       ? `${getAdjectivePillClass(meta.tone)} px-1 rounded font-bold`
                       : meta.category === "煞耗空曜"

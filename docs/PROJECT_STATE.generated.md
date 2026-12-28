@@ -7,11 +7,11 @@
 
 | Metric | Live Value | Source of Truth |
 | :--- | :--- | :--- |
-| **Package Version / SW Cache** | `12.408.0` (`v12.408`) / `v83` | `package.json` · `public/sw.js` |
+| **Package Version / SW Cache** | `12.409.0` (`v12.409`) / `v83` | `package.json` · `public/sw.js` |
 | **SEO Release Timestamp** | `2026-12-27T00:00:00.000Z` | `src/lib/seoRoutes.ts` (`SITE_RELEASE_LASTMOD`) |
-| **Audited Classical & Narrative DBs** | **108 modules** (`3956.1 KB` / `60,405 lines`) | `src/lib/data/kbManifest.generated.ts` |
+| **Audited Classical & Narrative DBs** | **118 modules** (`4216.2 KB` / `64,857 lines`) | `src/lib/data/kbManifest.generated.ts` |
 | **Deterministic Engine Modules** | **104 files** | `src/lib/engines/**/*.ts` |
-| **Serverless API Endpoints** | **22 routes** (+ `/auth/callback`) | `src/app/api/**/route.ts` |
+| **Serverless API Endpoints** | **21 routes** (+ `/auth/callback`) | `src/app/api/**/route.ts` |
 | **MCP JSON-RPC Tools** | **11 tools** | `src/lib/mcp/manifest.ts` (`MCP_TOOLS_MANIFEST`) |
 | **Canonical Studio Modules** | **20 modules** · **20 hall icons** | `src/lib/seoRoutes.ts` (`STUDIO_ROUTES`) · `src/components/brand/GenshuHallIcons.tsx` |
 | **Standalone Child Apps** | **1 PWA** (`/tarot-app`) | `src/lib/seoRoutes.ts` (`STANDALONE_CHILD_APPS`) |
@@ -60,7 +60,6 @@
 - `/api/health`
 - `/api/kb`
 - `/api/liuyao`
-- `/api/living-story-context`
 - `/api/mcp`
 - `/api/mcp-export`
 - `/api/push/subscribe`

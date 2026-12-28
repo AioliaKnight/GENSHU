@@ -1140,15 +1140,15 @@ export function AtlasView() {
           </button>
         </div>
 
-        {/* Row 2: Clean Suit Strip + Live Result Counter */}
-        <div className="flex items-center gap-2">
-          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar flex-1 min-w-0">
+        {/* Row 2: Clean Suit Strip + Live Result Counter (Zero hidden horizontal scroll) */}
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-1.5 flex-1 min-w-0">
             {SUIT_TABS.map((t) => (
               <button
                 key={t.id}
                 type="button"
                 onClick={() => setSuitFilter(t.id)}
-                className={`px-3 py-1.5 rounded-[4px] text-[12.5px] font-medium whitespace-nowrap transition-colors border touch-manipulation shrink-0 ${
+                className={`min-h-[38px] sm:min-h-[34px] px-3 py-1.5 rounded-[4px] text-[12.5px] font-medium whitespace-nowrap transition-colors border touch-manipulation shrink-0 ${
                   suitFilter === t.id
                     ? "bg-[#284664] text-[#f7f2e8] border-[var(--gold-on-dark)]/45"
                     : "bg-[var(--bg-reading-well)] text-[var(--text-secondary)] border-transparent hover:border-[var(--border-subtle)] hover:text-[var(--text-main)]"

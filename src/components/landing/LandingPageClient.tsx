@@ -310,7 +310,7 @@ export function LandingPageClient() {
         maxWidthClass="max-w-6xl"
         zIndexClass="z-40"
         left={
-          <Link href="/" className="flex items-center shrink-0 group">
+          <Link href="/" className="flex min-h-[40px] items-center shrink-0 group touch-manipulation">
             <BrandLockup size="md" variant="seal" interactive />
           </Link>
         }
@@ -1046,13 +1046,13 @@ export function LandingPageClient() {
           aria-label="二十大命理專館索引"
           className="max-w-6xl mx-auto px-4 sm:px-6 mb-5 pb-5 border-b border-[var(--border-subtle)]/70"
         >
-          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-3.5 gap-y-2 text-xs text-[var(--text-muted)]">
+          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-3 gap-y-0.5 text-xs text-[var(--text-muted)]">
             <span className="font-medium text-[var(--text-secondary)]">二十大專館：</span>
             {STUDIO_ROUTES.map((route) => (
               <Link
                 key={route.slug}
                 href={route.path}
-                className="hover:text-[var(--text-main)] transition-colors"
+                className="inline-flex min-h-[36px] items-center hover:text-[var(--text-main)] transition-colors"
               >
                 {route.name}
               </Link>
@@ -1065,45 +1065,48 @@ export function LandingPageClient() {
             <span className="opacity-40">·</span>
             <span>東西方命理與自我覺察書房（僅供文化與生活參考，非醫療、法律或投資建議）</span>
           </div>
-          <div className="flex flex-wrap items-center justify-center gap-4">
-            <Link href="/home" className="hover:text-[var(--text-main)] font-medium">
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-0.5">
+            <Link href="/home" className="inline-flex min-h-[36px] items-center hover:text-[var(--text-main)] font-medium">
               APP 首頁
             </Link>
-            <Link href="/brand" className="hover:text-[var(--text-main)] font-medium">
+            <Link href="/brand" className="inline-flex min-h-[36px] items-center hover:text-[var(--text-main)] font-medium">
               品牌介紹
+            </Link>
+            <Link href="/trust" className="inline-flex min-h-[36px] items-center hover:text-[var(--text-main)] font-medium">
+              信任與方法
             </Link>
             <Link
               href={authUser ? "/login?returnTo=/" : "/login?returnTo=/overview"}
-              className="hover:text-[var(--text-main)] font-medium"
+              className="inline-flex min-h-[36px] items-center hover:text-[var(--text-main)] font-medium"
             >
               {authUser ? "帳號與雲端同步" : "帳號登入"}
             </Link>
-            <Link href="/overview" className="hover:text-[var(--text-main)]">
+            <Link href="/overview" className="inline-flex min-h-[36px] items-center hover:text-[var(--text-main)]">
               個人總覽
             </Link>
-            <Link href="/cross" className="hover:text-[var(--text-main)]">
+            <Link href="/cross" className="inline-flex min-h-[36px] items-center hover:text-[var(--text-main)]">
               東西方對照
             </Link>
-            <Link href="/bazi" className="hover:text-[var(--text-main)]">
+            <Link href="/bazi" className="inline-flex min-h-[36px] items-center hover:text-[var(--text-main)]">
               子平八字
             </Link>
-            <Link href="/ziwei" className="hover:text-[var(--text-main)]">
+            <Link href="/ziwei" className="inline-flex min-h-[36px] items-center hover:text-[var(--text-main)]">
               紫微斗數
             </Link>
-            <Link href="/natal" className="hover:text-[var(--text-main)]">
+            <Link href="/natal" className="inline-flex min-h-[36px] items-center hover:text-[var(--text-main)]">
               西洋星盤
             </Link>
-            <Link href="/tarot" className="hover:text-[var(--text-main)]">
+            <Link href="/tarot" className="inline-flex min-h-[36px] items-center hover:text-[var(--text-main)]">
               偉特塔羅
             </Link>
             <span className="opacity-30 hidden sm:inline" aria-hidden="true">|</span>
-            <Link href="/privacy" className="hover:text-[var(--text-main)] font-medium">
+            <Link href="/privacy" className="inline-flex min-h-[36px] items-center hover:text-[var(--text-main)] font-medium">
               隱私權政策
             </Link>
-            <Link href="/terms" className="hover:text-[var(--text-main)] font-medium">
+            <Link href="/terms" className="inline-flex min-h-[36px] items-center hover:text-[var(--text-main)] font-medium">
               服務條款
             </Link>
-            <Link href="/support" className="hover:text-[var(--text-main)] font-medium">
+            <Link href="/support" className="inline-flex min-h-[36px] items-center hover:text-[var(--text-main)] font-medium">
               支援與資料刪除
             </Link>
           </div>

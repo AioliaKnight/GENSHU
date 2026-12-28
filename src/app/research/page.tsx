@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PublicSiteFooter } from "@/components/layout/PublicSiteFooter";
 import { PublicSiteMasthead } from "@/components/layout/PublicSiteMasthead";
 import { buildResearchJsonLd, buildResearchMetadata } from "@/lib/seoRoutes";
 
@@ -135,6 +136,7 @@ export default function ResearchPage() {
         </nav>
       </article>
     </main>
+    <PublicSiteFooter maxWidthClass="max-w-3xl" />
     </div>
   );
 }

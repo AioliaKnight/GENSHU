@@ -9,7 +9,6 @@ import {
   ChevronDown,
   ChevronUp,
   Compass,
-  FlaskConical,
   GitBranch,
   HeartHandshake,
   Layers,
@@ -18,23 +17,20 @@ import {
   ShieldCheck,
   Sparkles,
   Timer,
-  Wand2,
 } from "lucide-react";
 import type { UnifiedAnalysisResponse } from "@/lib/types";
 import { DailyPulsePwaWidget } from "@/components/panels/DailyPulsePwaWidget";
-import { SolarTermPixelAndInertiaCard } from "@/components/panels/SolarTermPixelAndInertiaCard";
-import { ForecastAuditLedgerCard } from "@/components/panels/ForecastAuditLedgerCard";
-import { computeActiveInferenceCompass } from "@/lib/engines/activeInferenceCausalEngine";
+import { computeActiveInferenceCompass } from "@/lib/engines/living-chart/activeInferenceCausalEngine";
 import {
   computeBayesianLivingChart,
   extractTenSystemPriorVector,
-} from "@/lib/engines/computationalMetaphysicsEngine";
-import type { AxisVector } from "@/lib/engines/computationalMetaphysicsEngine";
+  type AxisVector,
+} from "@/lib/engines/living-chart/computationalMetaphysicsEngine";
 import {
   computeConformalForecastBand,
   computeSixDimKeystoneNetwork,
   recommendContextualBanditAction,
-} from "@/lib/engines/nsCmV8DecisionEngine";
+} from "@/lib/engines/living-chart/nsCmV8DecisionEngine";
 import {
   computeBirthTimeSensitivity,
   computeDempsterShaferFusion,
@@ -44,10 +40,7 @@ import {
   LAB_ENGINE_VERSION,
   SCHWARTZ_VALUE_OPTIONS,
   type SchwartzValueId,
-} from "@/lib/engines/neuroSymbolicLabEngine";
-
-export type LivingChartViewTab = "landing" | "lab" | "theory";
-export type LabStageTab = "checkup" | "wellbeing" | "startup" | "deep";
+} from "@/lib/engines/living-chart/neuroSymbolicLabEngine";
 
 /** Collapsible technical detail box so everyday users stay calm while power users can inspect math & provenance */
 function TechDetailDrawer({
@@ -73,112 +66,6 @@ function TechDetailDrawer({
           {children}
         </div>
       )}
-    </div>
-  );
-}
-
-export function ExperimentalLabBadgeBanner({
-  activeView,
-  onChangeView,
-}: {
-  activeView: LivingChartViewTab;
-  onChangeView: (tab: LivingChartViewTab) => void;
-}) {
-  return (
-    <div className="space-y-4">
-      <div
-        className="rounded-2xl border px-4 py-3.5 sm:px-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
-        style={{
-          background:
-            "linear-gradient(135deg, rgba(60, 110, 103, 0.09), rgba(182, 146, 86, 0.08))",
-          borderColor: "rgba(60, 110, 103, 0.30)",
-        }}
-      >
-        <div className="flex items-start gap-3">
-          <span
-            className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border"
-            style={{
-              backgroundColor: "rgba(60, 110, 103, 0.12)",
-              borderColor: "rgba(60, 110, 103, 0.32)",
-              color: "var(--accent-brand)",
-            }}
-          >
-            <FlaskConical className="h-4 w-4" />
-          </span>
-          <div className="space-y-1">
-            <div className="flex flex-wrap items-center gap-2">
-              <span
-                className="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11.5px] font-semibold tracking-wide"
-                style={{
-                  backgroundColor: "var(--accent-brand)",
-                  color: "var(--btn-primary-text)",
-                }}
-              >
-                活盤互動空間・本機演算
-              </span>
-              <span className="text-[11.5px] text-[var(--text-muted)]">
-                獨立運作・不影響現有經典排盤
-              </span>
-            </div>
-            <p className="text-xs sm:text-sm leading-relaxed text-[var(--text-muted)]">
-              這裡是《GENSHU · 玄樞》的新一代實驗空間，把傳統命理與現代心理學變成更好懂、能隨你生活校準的實用工具。所有設定與紀錄皆留在你的瀏覽器本機，安心試用即可。臉部訊號等進階模組僅屬實驗研究，不作醫療或心理診斷，也不進主流程。
-            </p>
-          </div>
-        </div>
-      </div>
-
-      {/* 3-Tab Friendly Studio Switcher */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-        {[
-          {
-            id: "landing" as const,
-            title: "認識活盤・有什麼不同？",
-            sub: "為什麼需要隨生活更新的命盤",
-            icon: Sparkles,
-          },
-          {
-            id: "lab" as const,
-            title: "開始體驗・互動活盤工具",
-            sub: "4 步驟體驗盤面校準、狀態快測、跨文化世界線與深度微調",
-            icon: Wand2,
-          },
-          {
-            id: "theory" as const,
-            title: "背後原理・理論與科學基礎",
-            sub: "用生活比喻讀懂五大新理論與演算法",
-            icon: BookOpen,
-          },
-        ].map((item) => {
-          const Icon = item.icon;
-          const isActive = activeView === item.id;
-          return (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => onChangeView(item.id)}
-              className="text-left rounded-2xl border px-4 py-3.5 transition-all cursor-pointer"
-              style={{
-                backgroundColor: isActive ? "var(--accent-brand)" : "var(--bg-card-elevated)",
-                borderColor: isActive ? "var(--accent-brand)" : "var(--border-strong)",
-                color: isActive ? "var(--btn-primary-text)" : "var(--text-main)",
-              }}
-            >
-              <div className="flex items-center gap-2 font-semibold text-sm">
-                <Icon className="h-4 w-4 shrink-0" />
-                <span>{item.title}</span>
-              </div>
-              <p
-                className="mt-1 text-xs leading-relaxed"
-                style={{
-                  color: isActive ? "rgba(248, 245, 238, 0.86)" : "var(--text-muted)",
-                }}
-              >
-                {item.sub}
-              </p>
-            </button>
-          );
-        })}
-      </div>
     </div>
   );
 }
@@ -510,7 +397,7 @@ export function LivingChartMarketingLanding({
             {
               tag: "01・每日 15 秒打卡與節氣能量",
               title: "「每天 15 秒打卡，真的能讓模型更準嗎？」",
-              desc: "導入 2PL 費雪資訊自適應挑題，優先補齊盲區維度；搭配 28 天節氣像素牆與連續時間情緒半衰期，把短期疲勞雜訊從長期特質中分離。",
+              desc: "每天自動挑選最能補足你盲區的生活一題；搭配 28 天節氣能量牆與情緒回彈速度，把短期疲勞與長期性格清楚分開。",
             },
             {
               tag: "02・月度趨勢封存與對帳本",
@@ -565,63 +452,6 @@ export function LivingChartMarketingLanding({
           ))}
         </div>
       </section>
-    </div>
-  );
-}
-
-export function LabStageSubNav({
-  stage,
-  onChangeStage,
-}: {
-  stage: LabStageTab;
-  onChangeStage: (s: LabStageTab) => void;
-}) {
-  return (
-    <div className="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)] p-2 flex flex-col sm:flex-row gap-2">
-      {[
-        {
-          id: "checkup" as const,
-          step: "步驟 1",
-          label: "盤面校準（生時・能量流向・衝突天氣）",
-        },
-        {
-          id: "wellbeing" as const,
-          step: "步驟 2",
-          label: "狀態快測（價值觀・倦怠鑑別・微行動）",
-        },
-        {
-          id: "startup" as const,
-          step: "步驟 3",
-          label: "新創探索（跨文化宜居・英雄旅程・世界線・定盤）",
-        },
-        {
-          id: "deep" as const,
-          step: "步驟 4",
-          label: "深度校準（6D 活盤雷達・自適應測驗・決策沙盤）",
-        },
-      ].map((tab) => {
-        const active = stage === tab.id;
-        return (
-          <button
-            key={tab.id}
-            type="button"
-            onClick={() => onChangeStage(tab.id)}
-            className="flex-1 rounded-xl px-3.5 py-2.5 text-left transition cursor-pointer"
-            style={{
-              backgroundColor: active ? "var(--accent-brand)" : "transparent",
-              color: active ? "var(--btn-primary-text)" : "var(--text-main)",
-            }}
-          >
-            <div
-              className="text-[11.5px] font-bold tracking-wider uppercase"
-              style={{ color: active ? "rgba(248,245,238,0.8)" : "var(--accent-gold)" }}
-            >
-              {tab.step}
-            </div>
-            <div className="text-xs sm:text-sm font-semibold mt-0.5">{tab.label}</div>
-          </button>
-        );
-      })}
     </div>
   );
 }
@@ -826,7 +656,7 @@ export function NeuroSymbolicCheckupStage({
         </div>
 
         {baziAudit.fourLayerYongShen.diseases.length > 0 && (
-          <div className="rounded-xl border border-[#b69256]/45 bg-[#b69256]/10 p-4 space-y-2">
+          <div className="rounded-xl border border-[var(--accent-gold)]/45 bg-[var(--accent-gold)]/10 p-4 space-y-2">
             <div className="text-xs font-bold text-[var(--accent-gold)]">
               系統幫你抓到的結構性盲點與解法
             </div>
@@ -843,8 +673,8 @@ export function NeuroSymbolicCheckupStage({
           </div>
         )}
 
-        <TechDetailDrawer label="想看更詳細的五行流通計算依據？點此展開">
-          <div>12 步生剋耦合阻尼收斂殘差：{baziAudit.convergenceResidual}</div>
+        <TechDetailDrawer label="想看更詳細的五行流通依據？點此展開">
+          <div>五行流通平衡收斂指標：{baziAudit.convergenceResidual}</div>
           {baziAudit.provenance.map((p) => (
             <div key={p.id}>
               <code className="text-[var(--accent-brand)]">[{p.ruleCode}]</code> {p.evidencePath}
@@ -879,7 +709,7 @@ export function NeuroSymbolicCheckupStage({
                 {Math.round(zwGraph.topResourcePalace.resourceInterval[1] * 100)}%
               </div>
             </div>
-            <div className="rounded-xl border border-[#b94137]/35 bg-[#b94137]/8 p-3.5 space-y-1">
+            <div className="rounded-xl border border-[var(--accent-cinnabar)]/35 bg-[var(--accent-cinnabar)]/8 p-3.5 space-y-1">
               <div className="text-[11.5px] font-medium text-[var(--text-muted)]">
                 最容易內耗／承壓的領域
               </div>
@@ -994,12 +824,10 @@ export function ModernPsychologyWellbeingStage({
   analysis,
   livingVector,
   onNextStage,
-  hideDailyPulse = false,
 }: {
   analysis: UnifiedAnalysisResponse;
   livingVector: AxisVector;
   onNextStage: () => void;
-  hideDailyPulse?: boolean;
 }) {
   const [honestyHumility, setHonestyHumility] = useState<number>(72);
   const [primaryValue, setPrimaryValue] = useState<SchwartzValueId>("autonomy");
@@ -1032,13 +860,6 @@ export function ModernPsychologyWellbeingStage({
 
   return (
     <div className="space-y-6">
-      {!hideDailyPulse && (
-        <>
-          <DailyPulsePwaWidget />
-          <SolarTermPixelAndInertiaCard />
-          <ForecastAuditLedgerCard analysis={analysis} livingVector={livingVector} />
-        </>
-      )}
       <section id="lab-mod-psych-v4" className="scroll-mt-24 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)] p-5 sm:p-6 space-y-5">
         <div className="space-y-1">
           <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-brand)]">
@@ -1271,72 +1092,27 @@ export function LivingChartTheoryWhitepaper({
   onEnterLab: () => void;
 }) {
   const [category, setCategory] = useState<"all" | "classical" | "psych" | "decision">("all");
-  const [theoryDepth, setTheoryDepth] = useState<"plain" | "architecture">("plain");
 
-  const fourAxioms = [
+  const corePrinciples = [
     {
-      code: "公理 01",
-      title: "先驗有限性公理（Informative Prior）",
-      desc: "出生時空命盤提供高資訊量的初始傾向分佈，資訊熵恆大於零，永不構成宿命定論。",
+      code: "原則 01",
+      title: "命盤是起點，不是宿命劇本",
+      desc: "出生時空命盤提供豐富的初始傾向參考，但永遠保留你的成長空間與自由選擇權。",
     },
     {
-      code: "公理 02",
-      title: "個體非遍歷性公理（N=1 Longitudinal）",
-      desc: "群體統計規律不能直接套用於單一個人，唯有透過長期個體觀測才能收斂出專屬節律。",
+      code: "原則 02",
+      title: "只向你自己的長期紀錄學習",
+      desc: "群體平均不能代表獨特的你，透過每天 15 秒的真實體感累積，才能描繪專屬於你的節律。",
     },
     {
-      code: "公理 03",
-      title: "可證偽校準公理（Pre-Registered Audit）",
-      desc: "預測須於事前封存雜湊指紋，事後以 Brier Score 與 CRPS 檢驗，拒絕事後諸葛。",
+      code: "原則 03",
+      title: "事前封存、事後誠實對帳",
+      desc: "月初先封存具體趨勢觀察，月底由你自己核對準度，拒絕模糊籠統或事後諸葛。",
     },
     {
-      code: "公理 04",
-      title: "反巴納姆與主權公理（Agency Sovereignty）",
-      desc: "跨盤維持顯著個人鑑別力，所有紀錄保留於本機瀏覽器，最終選擇權永遠歸於本人。",
-    },
-  ];
-
-  const eightModules = [
-    { code: "M1", name: "多系統符號編碼與 DS 衝突檢定", formula: "μ₀ = Σ wₘ x₀⁽ᵐ⁾ · 衝突質量 K > 0.35 標記張力區", desc: "將十脈命盤投影至六維行為空間，保留系統分歧不和稀泥。" },
-    { code: "M2", name: "52 題混合心理計量（21 節點 IRT-EAP × MBTI 四題型）", formula: "Iⱼ(θ) = aⱼ² Pⱼ(θ)(1 - Pⱼ(θ))", desc: "15 題五大人格＋24 題 MBTI 榮格四題型＋13 題決策抗壓，雙向貝氏收斂後驗誤差。" },
-    { code: "M3", name: "連續時間貝氏狀態濾波（OU + Kalman）", formula: "zₜ = ẑₜ|ₜ₋₁ + Kₜ(yₜ - ẑₜ|ₜ₋₁)", desc: "處理非等距打卡與情緒回復慣性，兼顧先天底色與近況實測。" },
-    { code: "M4", name: "玄學本體動力學（五行 ODE + Kuramoto）", formula: "Rₜ = | (1/N) Σ exp(iθⱼ(t)) |", desc: "追蹤五行生剋流轉、喜用神偏移與節氣相位共振窗口。" },
-    { code: "M5", name: "線上專家集成權重（Online Hedge）", formula: "wₜ₊₁,ₘ ∝ wₜ,ₘ exp(-η ℓₜ,ₘ) · Regret ≤ √(2T ln M)", desc: "依個人歷史回測損失，自動收斂對你最準的跨體系權重配方。" },
-    { code: "M6", name: "保形誤差帶（ACI）與變點偵測（Page-Hinkley）", formula: "αₜ₊₁ = αₜ + γ(α - 𝟙[yₜ ∉ Ĉₜ])", desc: "動態維護 90% 安全區間，偵測生活結構轉折時加速遺忘舊慣性。" },
-    { code: "M7", name: "個體因果初篩與反事實沙盤（UCB1）", formula: "aₜ = argmax (μ̂ + c √(ln N / (n + 1)))", desc: "識別跨日關鍵習慣並以 Pareto 前緣比較不同行動路線代價。" },
-    { code: "M8", name: "事前凍結帳本、Brier 評分與白話轉譯", formula: "BS = (1/N) Σ (pᵢ - yᵢ)²", desc: "月初封存預測指紋、月底回填校準，並以三階段成熟度誠實揭露。" },
-  ];
-
-  const unifiedCouplings = [
-    {
-      title: "五層嵌套時間尺度共振",
-      engines: "八字大運流年 · 紫微大限流月 · 河洛流月 · 西洋行運 · 奇門時辰",
-      value: "區分十年慢波趨勢與兩小時短波震盪，避免因單日波動誤判大局。",
-    },
-    {
-      title: "不確定性二分：時辰誤差 × 流派競爭",
-      engines: "生時邊界校準 · 八字五派推理 · 流派衝突圖",
-      value: "拆出時辰不確定性（支援貝氏定時辰）與流派分歧（線上權重競爭）。",
-    },
-    {
-      title: "K 線量化波動率與最大回撤理論",
-      engines: "Fortune K-Line (MA5 / MA10 / Max Drawdown)",
-      value: "從單點分數升級為「期望報酬 × 波動回撤」二維進退倉位決策。",
-    },
-    {
-      title: "時空耦合場論 S(t, r)",
-      engines: "ACG 地理占星線 · 九運玄空 · 陽宅三要",
-      value: "時間不可改，空間方位可調；在低谷期以環境與方位做低成本阻尼補償。",
-    },
-    {
-      title: "雙人耦合動力學（Dyadic OU）",
-      engines: "三鏡頭合盤 · 人類圖通道橋接 · 吠陀 Ashtakoota",
-      value: "將單人狀態方程擴展為含合盤耦合矩陣的雙人磁場互動模型。",
-    },
-    {
-      title: "慢變數活盤（體）× 快變數占卜（用）× 97 座原典（證）",
-      engines: "兩路抉擇塔羅 · 六爻應期 · 梅花體用 · 統一原典檢索庫",
-      value: "以單次占卜作為世界線模擬的事件條件輸入，並連結原典出處可追溯。",
+      code: "原則 04",
+      title: "隱私留本機，決定權歸本人",
+      desc: "所有打卡、心測與校準紀錄全數保存在你的裝置瀏覽器，不外傳也不替你做決定。",
     },
   ];
 
@@ -1356,7 +1132,7 @@ export function LivingChartTheoryWhitepaper({
     {
       code: "第 3 層",
       name: "15 秒每日打卡 × 倦怠快篩",
-      plain: "每天只挑最能認識你的一小題，搭配 IPIP 五大與榮格八維情境問答，把「最近太累」跟「長期性格」分開。",
+      plain: "每天只挑最能認識你的一小題，搭配五大人格與認知傾向情境問答，把「最近太累」跟「長期性格」分開。",
       tags: ["每日 15 秒", "心理測驗"],
     },
     {
@@ -1512,7 +1288,7 @@ export function LivingChartTheoryWhitepaper({
       problem:
         "手動拖拉分數滑桿容易受主觀印象偏差影響，且單純靜態命盤無法即時反映你歷經歲月後的真實進化。",
       howItWorks:
-        "整合 52 題結構化心理選擇題（15 題五大人格＋24 題 MBTI 榮格八維四題型＋13 題決策抗壓），全程於本機進行 21 節點 IRT-EAP 與混合 MBTI 運算並直接校準活盤六維後驗。",
+        "整合 52 題生活情境選擇（15 題五大人格＋24 題性格認知傾向＋13 題決策抗壓），全程於本機即時計算並平滑校準你的六大特質權重。",
     },
   ];
 
@@ -1528,48 +1304,32 @@ export function LivingChartTheoryWhitepaper({
 
   return (
     <div className="space-y-6">
-      {/* Intro Hero with Strict 3-Tier Ordering */}
+      {/* Intro Hero — Plain-Language Design Philosophy */}
       <section className="antique-frame rounded-2xl p-6 sm:p-7 space-y-4">
         <div className="space-y-1.5">
           <div className="inline-flex items-center gap-2 text-xs font-semibold text-[var(--accent-brand)]">
             <Compass className="h-4 w-4" />
-            <span>活盤實驗室・設計理念與科學白話說明</span>
+            <span>活盤運作原理與設計理念</span>
           </div>
           <h2 className="font-serif text-2xl font-bold text-[var(--text-main)]">
-            既有千年古典的深度，也有現代科學的克制與誠實
+            既有千年古典的深度，也有現代工具的克制與誠實
           </h2>
           <p className="text-sm leading-relaxed text-[var(--text-muted)] max-w-3xl">
-            我們相信好的命理工具能讓人「越來越清醒、越有選擇權」，同時大方接受真實生活與誤差範圍的檢驗。以下用最直白的生活比喻，帶你認識活盤背後如何從先天命盤一路進化成日常導航。
+            我們相信好的命理工具能讓人「越來越清醒、越有選擇權」，同時大方接受真實生活與波動範圍的檢驗。以下用最直白的生活比喻，帶你認識活盤如何從先天命盤一路成長為日常導航。
           </p>
         </div>
 
-        {/* Depth Switcher: Plain Guide vs. Complete NS-CM v2.0 Model Architecture */}
-        <div className="flex flex-wrap items-center gap-2">
-          {[
-            { id: "plain" as const, label: "白話生活導讀（7 層與 11 原理）" },
-            { id: "architecture" as const, label: "完整理論與模型演算法架構 v2.0（4 公理 · M1–M8 · 6 大引擎耦合）" },
-          ].map((mode) => {
-            const active = theoryDepth === mode.id;
-            return (
-              <button
-                key={mode.id}
-                type="button"
-                onClick={() => setTheoryDepth(mode.id)}
-                className="rounded-xl border px-3.5 py-2 text-xs font-semibold transition cursor-pointer"
-                style={{
-                  borderColor: active ? "var(--accent-gold)" : "var(--border-strong)",
-                  backgroundColor: active ? "var(--accent-brand-bg)" : "var(--bg-card-elevated)",
-                  color: active ? "var(--accent-brand)" : "var(--text-main)",
-                }}
-              >
-                {mode.label}
-              </button>
-            );
-          })}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          {corePrinciples.map((ax) => (
+            <div key={ax.code} className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-4 space-y-1">
+              <span className="text-[11.5px] font-mono font-bold tone-gold">{ax.code}</span>
+              <div className="font-serif text-sm font-bold text-[var(--text-main)]">{ax.title}</div>
+              <p className="text-xs leading-relaxed text-[var(--text-muted)]">{ax.desc}</p>
+            </div>
+          ))}
         </div>
 
-        {/* Row 1: Interactive filter controls */}
-        {theoryDepth === "plain" && (
+        {/* Interactive filter controls */}
         <div className="flex flex-wrap items-center gap-2">
           {filterButtons.map((btn) => {
             const active = category === btn.id;
@@ -1578,7 +1338,7 @@ export function LivingChartTheoryWhitepaper({
                 key={btn.id}
                 type="button"
                 onClick={() => setCategory(btn.id)}
-                className="rounded-full border px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer"
+                className="min-h-[40px] rounded-full border px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer touch-manipulation"
                 style={{
                   borderColor: active ? "var(--accent-brand)" : "var(--border-strong)",
                   backgroundColor: active ? "var(--accent-brand)" : "var(--bg-card-elevated)",
@@ -1590,97 +1350,8 @@ export function LivingChartTheoryWhitepaper({
             );
           })}
         </div>
-        )}
-
-        {/* Row 2: Static semantic pills */}
-        <div className="flex flex-wrap items-center gap-2 text-xs">
-          <span className="tier-tag-static pill-brand font-medium">七層運作架構</span>
-          <span className="tier-tag-static pill-gold font-medium">對應全站 21 項互動工具</span>
-          <span className="tier-tag-static">純本機運算・零雲端追蹤</span>
-        </div>
-
-        {/* Row 3: Internal colophon */}
-        <div className="flex flex-wrap items-center gap-3 text-[11.5px] text-[var(--text-muted)]">
-          <span className="tier-meta-item">獨立運算引擎・絕不影響經典排盤</span>
-        </div>
       </section>
 
-      {theoryDepth === "architecture" && (
-        <div className="space-y-5">
-          {/* 1. Four Axioms */}
-          <section className="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)] p-5 sm:p-6 space-y-4">
-            <div className="space-y-1">
-              <span className="text-xs font-semibold text-[var(--accent-brand)]">
-                一、公理化理論基礎（NS-CM Four Axioms）
-              </span>
-              <h3 className="font-serif text-lg font-bold text-[var(--text-main)]">
-                從靜態宿命論轉向動態可證偽活盤的四條邊界公理
-              </h3>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              {fourAxioms.map((ax) => (
-                <div key={ax.code} className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-4 space-y-1.5">
-                  <span className="text-[11.5px] font-mono font-bold tone-gold">{ax.code}</span>
-                  <div className="font-serif text-sm font-bold text-[var(--text-main)]">{ax.title}</div>
-                  <p className="text-xs leading-relaxed text-[var(--text-muted)]">{ax.desc}</p>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          {/* 2. Eight Core Algorithm Modules M1-M8 */}
-          <section className="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)] p-5 sm:p-6 space-y-4">
-            <div className="space-y-1">
-              <span className="text-xs font-semibold text-[var(--accent-brand)]">
-                二、八大核心演算法模組（M1–M8）與冷啟動成熟度閘門
-              </span>
-              <h3 className="font-serif text-lg font-bold text-[var(--text-main)]">
-                複合狀態空間 S(t, r) = (zₜ, Pₜ, qₜ, wₜ, ψₜ, r) 的數學閉環
-              </h3>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              {eightModules.map((mod) => (
-                <div key={mod.code} className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-4 space-y-1.5">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-xs font-bold tone-brand">{mod.code}</span>
-                    <span className="text-[11.5px] font-mono text-[var(--text-muted)] truncate">{mod.formula}</span>
-                  </div>
-                  <div className="font-serif text-sm font-bold text-[var(--text-main)]">{mod.name}</div>
-                  <p className="text-xs leading-relaxed text-[var(--text-muted)]">{mod.desc}</p>
-                </div>
-              ))}
-            </div>
-            <div className="rounded-xl reading-well p-3.5 text-xs text-[var(--text-muted)] leading-relaxed">
-              <strong className="text-[var(--text-main)]">三階段誠實成熟度治理：</strong>
-              階段一（0–2 天實測）明確標示為先天先驗預覽；階段二（3–6 天或心理作答 ≥ 10 題）啟用 52 題 IRT-EAP 精準度增益與貝氏偏移；階段三（7 天以上實測）全線解鎖 OU 慣性、Cosinor、Online Hedge 個人權重與月度 Brier 回測帳本。
-            </div>
-          </section>
-
-          {/* 3. Six Grand Unified Existing-Engine Couplings */}
-          <section className="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)] p-5 sm:p-6 space-y-4">
-            <div className="space-y-1">
-              <span className="text-xs font-semibold text-[var(--accent-brand)]">
-                三、全站既有引擎反向耦合大一統藍圖（Grand Unified v2.0）
-              </span>
-              <h3 className="font-serif text-lg font-bold text-[var(--text-main)]">
-                整合全站多尺度排盤、K 線波動率、空間方位、雙人合盤與 97 座典籍庫
-              </h3>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-              {unifiedCouplings.map((cp) => (
-                <div key={cp.title} className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-4 space-y-1.5">
-                  <div className="font-serif text-sm font-bold text-[var(--text-main)]">{cp.title}</div>
-                  <div className="text-[11.5px] font-mono tone-gold leading-snug">{cp.engines}</div>
-                  <p className="text-xs leading-relaxed text-[var(--text-muted)]">{cp.value}</p>
-                </div>
-              ))}
-            </div>
-          </section>
-        </div>
-      )}
-
-      {theoryDepth === "plain" && (
-      <>
       {/* Plain-Language 7-Layer Closed-Loop Architecture Blueprint */}
       <section className="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)] p-5 sm:p-6 space-y-4">
         <div className="space-y-1">
@@ -1753,14 +1424,11 @@ export function LivingChartTheoryWhitepaper({
         ))}
       </section>
 
-      </>
-      )}
-
       {/* Clean Privacy & Transparency Note + CTA */}
       <section className="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)] p-5 sm:p-6 space-y-4">
         <div className="space-y-1.5">
           <h3 className="font-serif text-base font-bold text-[var(--text-main)]">
-            本機隱私與確定性運算說明
+            本機隱私與透明運算說明
           </h3>
           <p className="text-xs leading-relaxed text-[var(--text-muted)]">
             為了讓日常使用更安心直覺，所有命理排盤、節律校準與身心趨勢紀錄皆於您的個人裝置端即時完成，不上傳至外部伺服器，亦無黑箱推論，您可以隨時匯出備份或一鍵清除。

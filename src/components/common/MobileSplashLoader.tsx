@@ -43,7 +43,7 @@ export function MobileSplashLoader() {
   // Layer A: Standalone PWA cold-launch Motion VI opening ritual
   useEffect(() => {
     if (typeof window === "undefined") return;
-    if (pathname?.startsWith("/tarot-app") || pathname?.startsWith("/living-app")) return;
+    if (pathname?.startsWith("/tarot-app")) return;
     if (!isStandalonePwa()) return;
 
     const prefersReduced =

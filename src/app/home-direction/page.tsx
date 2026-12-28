@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PublicSiteFooter } from "@/components/layout/PublicSiteFooter";
 import { PublicSiteMasthead } from "@/components/layout/PublicSiteMasthead";
 import { HomeDirectionTool } from "@/components/home-direction/HomeDirectionTool";
 import { buildHomeDirectionMetadata } from "@/lib/seoRoutes";
@@ -55,6 +56,7 @@ export default function HomeDirectionPage() {
           </section>
         </article>
       </main>
+      <PublicSiteFooter maxWidthClass="max-w-3xl" />
     </div>
   );
 }

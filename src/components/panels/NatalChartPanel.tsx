@@ -30,6 +30,8 @@ import { QizhengAcgSection } from "@/components/panels/astro/QizhengAcgSection";
 import { NatalAstrolabeWheelSvg } from "@/components/panels/astro/NatalAstrolabeWheelSvg";
 import { AstroTarotBridgeSection } from "@/components/panels/astro/AstroTarotBridgeSection";
 import { AstroPatternsAndProfectionCard } from "@/components/panels/astro/AstroPatternsAndProfectionCard";
+import { VedicTarabalaCard } from "@/components/panels/astro/VedicTarabalaCard";
+import { ZodiacalReleasingCard } from "@/components/panels/astro/ZodiacalReleasingCard";
 import { MultiSchoolCompareCard } from "@/components/common/MultiSchoolCompareCard";
 import {
   analyzeTarotSpreadOnNatalChart,
@@ -342,8 +344,8 @@ export function NatalChartPanel({
             onOpenTarotBridgeTab={() => setDeskTab("tarot_bridge")}
           />
 
-          {/* Mobile Horizontal Planet Quick-Tap Rail */}
-          <div className="flex lg:hidden items-center gap-1.5 w-full overflow-x-auto pt-1 pb-0.5 no-scrollbar snap-x">
+          {/* Mobile Planet Quick-Tap Grid (Zero Hidden Horizontal Scroll) */}
+          <div className="grid grid-cols-4 sm:grid-cols-5 lg:hidden gap-1.5 w-full pt-1 pb-0.5">
             {chart.planets.map((p) => {
               const active = selectedPlanet.key === p.key;
               return (
@@ -354,13 +356,14 @@ export function NatalChartPanel({
                     setSelectedPlanet(p);
                     setFocusedAspectIdx(null);
                   }}
-                  className={`snap-start shrink-0 px-2.5 py-1.5 rounded-full text-[11.5px] font-bold border transition-all cursor-pointer active:scale-95 ${
+                  className={`min-h-[38px] px-2 py-1.5 rounded-lg text-[11.5px] font-semibold border transition-colors cursor-pointer touch-manipulation active:scale-[0.97] inline-flex items-center justify-center gap-1 min-w-0 ${
                     active
                       ? "btn-imperial border-transparent"
                       : "surface-elevated border-[var(--border-subtle)] text-[var(--text-main)]"
                   }`}
                 >
-                  {p.symbol} {p.name}
+                  <span className="shrink-0">{p.symbol}</span>
+                  <span className="truncate">{p.name}</span>
                 </button>
               );
             })}
@@ -943,6 +946,31 @@ export function NatalChartPanel({
                         </div>
                       )}
 
+                      {(classicalAudit.planetaryJoys.length > 0 || classicalAudit.solarConditions.length > 0) && (
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                          {classicalAudit.planetaryJoys.length > 0 && (
+                            <div className="editorial-callout callout-jade space-y-1">
+                              <strong className="tone-jade block">✦ 古典「行星喜樂宮」（Planetary Joys）</strong>
+                              {classicalAudit.planetaryJoys.map((joy) => (
+                                <p key={joy} className="text-[11.5px] leading-relaxed text-[var(--text-main)]/92">
+                                  {joy}
+                                </p>
+                              ))}
+                            </div>
+                          )}
+                          {classicalAudit.solarConditions.length > 0 && (
+                            <div className="editorial-callout callout-gold space-y-1">
+                              <strong className="tone-gold block">✦ 太陽焦點狀態（日心／灼傷／日光下）</strong>
+                              {classicalAudit.solarConditions.map((sc) => (
+                                <p key={sc} className="text-[11.5px] leading-relaxed text-[var(--text-main)]/92">
+                                  {sc}
+                                </p>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      )}
+
                       {/* Hellenistic Lot of Fortune & Lot of Spirit */}
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
                         {[classicalAudit.lotOfFortune, classicalAudit.lotOfSpirit].map((lot, idx) => (
@@ -1491,6 +1519,27 @@ export function NatalChartPanel({
                         )}
                       </div>
                     )}
+                    {vedicNakshatra && (
+                      <VedicTarabalaCard
+                        siderealMoonDeg={vedicNakshatra.siderealMoonDeg}
+                        natalNakshatraName={`${vedicNakshatra.nameZh} (${vedicNakshatra.nameEn})`}
+                      />
+                    )}
+                    {(() => {
+                      const spiritLot = deep.lots.find((l) => l.key === "spirit");
+                      const fortuneLot = deep.lots.find((l) => l.key === "fortune");
+                      if (!spiritLot || !fortuneLot) return null;
+                      const targetYr = new Date().getFullYear();
+                      const birthYr = targetYr - (annualProfection?.age ?? 30);
+                      return (
+                        <ZodiacalReleasingCard
+                          spiritLongitude={spiritLot.longitude}
+                          fortuneLongitude={fortuneLot.longitude}
+                          birthYear={birthYr}
+                          targetYear={targetYr}
+                        />
+                      );
+                    })()}
                   </div>
                 ) : (
                   <div className="text-center py-8 text-xs text-[var(--text-muted)]">

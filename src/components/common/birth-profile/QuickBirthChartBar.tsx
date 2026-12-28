@@ -355,7 +355,7 @@ export function QuickBirthChartBar({
             <button
               type="button"
               onClick={() => setIsExpanded(true)}
-              className="self-start sm:self-auto px-3.5 py-2 rounded-xl surface-elevated border border-[var(--border-strong)] hover:border-[var(--accent-brand)] text-xs font-semibold text-[var(--text-main)] inline-flex items-center gap-1.5 cursor-pointer transition-colors shrink-0"
+              className="self-start sm:self-auto min-h-[40px] px-3.5 py-2 rounded-xl surface-elevated border border-[var(--border-strong)] hover:border-[var(--accent-brand)] text-xs font-semibold text-[var(--text-main)] inline-flex items-center gap-1.5 cursor-pointer transition-colors shrink-0 touch-manipulation"
             >
               <SlidersHorizontal className="w-3.5 h-3.5 tone-brand" />
               <span>展開單頁快速表單</span>

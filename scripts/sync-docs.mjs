@@ -103,7 +103,6 @@ const engineFiles = listFiles("src/lib/engines", (f) => f.endsWith(".ts") && !f.
 const REMOTE_ORPHAN_PANELS = new Set([
   "tarot/TarotCardCatalogPicker.tsx",
   "WuxingRing.tsx",
-  "living-chart/LivingOneRiverPrototype.tsx",
   "overview/AiChartExportCard.tsx",
 ]);
 const panelFiles = listFiles(

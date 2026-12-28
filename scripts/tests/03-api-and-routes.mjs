@@ -242,7 +242,7 @@ export async function run(ctx) {
 
       // Routing P1 + P2 hygiene guards
       const proxySrc = fs.readFileSync("src/proxy.ts", "utf-8");
-      assert.ok(proxySrc.includes("living-app/manifest\\\\.webmanifest"), "proxy.ts matcher must bypass living-app/manifest.webmanifest");
+      assert.ok(proxySrc.includes("tarot-app/manifest\\\\.webmanifest"), "proxy.ts matcher must bypass tarot-app/manifest.webmanifest");
       const pubMastheadSrc = fs.readFileSync("src/components/layout/PublicSiteMasthead.tsx", "utf-8");
       assert.ok(pubMastheadSrc.includes("MASTHEAD_NAV_ITEM_ACTIVE"), "PublicSiteMasthead must apply active-route styling");
       const nextCfgSrc = fs.readFileSync("next.config.ts", "utf-8");
@@ -257,11 +257,9 @@ export async function run(ctx) {
       assert.ok(swSrc.includes('url.pathname.endsWith("/manifest.webmanifest")'), "sw.js must bypass all root & child manifest.webmanifest routes");
       assert.equal(swSrc.includes("/tarot/card-back.png?v=12185"), false, "sw.js must not prefetch stale 1.8MB card-back.png?v=12185");
       const registrarSrc = fs.readFileSync("src/components/layout/PwaServiceWorkerRegistrar.tsx", "utf-8");
-      assert.ok(registrarSrc.includes('pathname.startsWith("/tarot-app")') && registrarSrc.includes('pathname.startsWith("/living-app")'), "PwaServiceWorkerRegistrar must preserve standalone child app themeColor");
+      assert.ok(registrarSrc.includes('pathname.startsWith("/tarot-app")'), "PwaServiceWorkerRegistrar must preserve standalone child app themeColor");
       const splashSrc = fs.readFileSync("src/components/common/MobileSplashLoader.tsx", "utf-8");
-      assert.ok(splashSrc.includes('pathname?.startsWith("/living-app")'), "MobileSplashLoader must skip /living-app");
-      const livingManifestSrc = fs.readFileSync("src/app/living-app/manifest.webmanifest/route.ts", "utf-8");
-      assert.ok(livingManifestSrc.includes('purpose: "maskable"') && livingManifestSrc.includes("no-store"), "living-app manifest must declare maskable icon & no-store cache headers");
+      assert.ok(splashSrc.includes('pathname?.startsWith("/tarot-app")'), "MobileSplashLoader must skip /tarot-app");
       const pushRouteSrc = fs.readFileSync("src/app/api/push/subscribe/route.ts", "utf-8");
       assert.ok(pushRouteSrc.includes("checkRateLimit") && pushRouteSrc.includes("parseJsonBody"), "/api/push/subscribe must enforce apiGuard rate limiting & body cap");
     }

@@ -1,9 +1,9 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import {
   Activity,
-  Brain,
   CheckCircle2,
   Compass,
   GitBranch,
@@ -15,20 +15,9 @@ import {
   Trash2,
 } from "lucide-react";
 import { LivingChart3DObservatoryHero } from "@/components/panels/living-chart/LivingChart3DObservatoryHero";
-import { Radar3DHologramCanvas, QuantumWave3DCanvas } from "@/components/panels/living-chart/LivingChart3DPrimitives";
-import { PureWhite3DForecastStage } from "@/components/panels/living-chart/PureWhite3DForecastStage";
 import { LivingImmersiveJourney } from "@/components/panels/living-chart/LivingImmersiveJourney";
 import { InteractiveCosmicField } from "@/components/common/InteractiveCosmicField";
-import { LivingChartPsychSuiteCard } from "@/components/panels/living-chart/LivingChartPsychSuiteCard";
 import { LivingChartRitualBar } from "@/components/panels/living-chart/LivingChartRitualBar";
-import {
-  LIVING_ONBOARDING_STORAGE_KEY,
-  LivingChartOnboardingGuide,
-} from "@/components/panels/living-chart/LivingChartOnboardingGuide";
-import {
-  LivingChartPsychModal,
-  PSYCH_MODAL_SNOOZE_SESSION_KEY,
-} from "@/components/panels/living-chart/LivingChartPsychModal";
 import { buildLivingChartVernacularBrief } from "@/lib/engines/living-chart/livingChartVernacularEngine";
 import {
   PSYCH_SUITE_STORAGE_KEY,
@@ -51,40 +40,104 @@ import {
   type EnergyCheckinPoint,
   type MilestoneResonanceEvent,
   type SubSystemId,
-} from "@/lib/engines/computationalMetaphysicsEngine";
-import { LivingChartStartupFeaturesStage } from "@/components/panels/LivingChartStartupFeaturesStage";
-import { DailyPulsePwaWidget } from "@/components/panels/DailyPulsePwaWidget";
-import { SolarTermPixelAndInertiaCard } from "@/components/panels/SolarTermPixelAndInertiaCard";
-import { ForecastAuditLedgerCard } from "@/components/panels/ForecastAuditLedgerCard";
-import { NsCmV8IntelligenceCard } from "@/components/panels/NsCmV8IntelligenceCard";
-import { NsCmV9FrontierCard } from "@/components/panels/NsCmV9FrontierCard";
-import { MetaphysicalLivingCoreCard } from "@/components/panels/MetaphysicalLivingCoreCard";
+} from "@/lib/engines/living-chart/computationalMetaphysicsEngine";
 import {
   exportLivingChartBackupFromBrowser,
   restoreLivingChartBackupToBrowser,
   updateMetaphysicalLivingState,
-} from "@/lib/engines/livingChartFacade";
-import { getLocalDateKey, type DailyEmaEntry } from "@/lib/engines/dailyEmaPulseEngine";
+} from "@/lib/engines/living-chart/livingChartFacade";
+import { getLocalDateKey, type DailyEmaEntry } from "@/lib/engines/living-chart/dailyEmaPulseEngine";
 import {
   LabPillarFooterNav,
-  LivingChartMobileBottomNav,
   LivingChartWorkspaceNav,
   type UnifiedLabTab,
 } from "@/components/panels/LivingChartWorkspaceNav";
-import { computeDempsterShaferFusion } from "@/lib/engines/neuroSymbolicLabEngine";
-import { computeActiveInferenceCompass } from "@/lib/engines/activeInferenceCausalEngine";
-import {
-  LivingChartMarketingLanding,
-  LivingChartTheoryWhitepaper,
-  ModernPsychologyWellbeingStage,
-  NeuroSymbolicCheckupStage,
-} from "@/components/panels/LivingChartExperimentalSections";
+import { computeDempsterShaferFusion } from "@/lib/engines/living-chart/neuroSymbolicLabEngine";
+import { computeActiveInferenceCompass } from "@/lib/engines/living-chart/activeInferenceCausalEngine";
 import {
   ECR_R_MINI_ITEMS,
   evaluateAttachmentMini,
   evaluateCatSession,
   type CatResponseRecord,
-} from "@/lib/engines/adaptivePsychometricsEngine";
+} from "@/lib/engines/living-chart/adaptivePsychometricsEngine";
+
+const LIVING_ONBOARDING_STORAGE_KEY = "genshu_living_onboarding_v1";
+const PSYCH_MODAL_SNOOZE_SESSION_KEY = "genshu_psych_modal_snoozed_v1";
+
+const TabStageFallback = () => (
+  <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6 text-xs text-[var(--text-muted)]">
+    正在載入活盤模組…
+  </div>
+);
+
+const PureWhite3DForecastStage = dynamic(
+  () => import("@/components/panels/living-chart/PureWhite3DForecastStage").then((m) => m.PureWhite3DForecastStage),
+  { ssr: false, loading: TabStageFallback },
+);
+const Radar3DHologramCanvas = dynamic(
+  () => import("@/components/panels/living-chart/LivingChart3DPrimitives").then((m) => m.Radar3DHologramCanvas),
+  { ssr: false },
+);
+const QuantumWave3DCanvas = dynamic(
+  () => import("@/components/panels/living-chart/LivingChart3DPrimitives").then((m) => m.QuantumWave3DCanvas),
+  { ssr: false },
+);
+const LivingChartPsychSuiteCard = dynamic(
+  () => import("@/components/panels/living-chart/LivingChartPsychSuiteCard").then((m) => m.LivingChartPsychSuiteCard),
+  { ssr: false, loading: TabStageFallback },
+);
+const LivingChartOnboardingGuide = dynamic(
+  () => import("@/components/panels/living-chart/LivingChartOnboardingGuide").then((m) => m.LivingChartOnboardingGuide),
+  { ssr: false },
+);
+const LivingChartPsychModal = dynamic(
+  () => import("@/components/panels/living-chart/LivingChartPsychModal").then((m) => m.LivingChartPsychModal),
+  { ssr: false },
+);
+const LivingChartStartupFeaturesStage = dynamic(
+  () => import("@/components/panels/LivingChartStartupFeaturesStage").then((m) => m.LivingChartStartupFeaturesStage),
+  { ssr: false, loading: TabStageFallback },
+);
+const DailyPulsePwaWidget = dynamic(
+  () => import("@/components/panels/DailyPulsePwaWidget").then((m) => m.DailyPulsePwaWidget),
+  { ssr: false, loading: TabStageFallback },
+);
+const SolarTermPixelAndInertiaCard = dynamic(
+  () => import("@/components/panels/SolarTermPixelAndInertiaCard").then((m) => m.SolarTermPixelAndInertiaCard),
+  { ssr: false, loading: TabStageFallback },
+);
+const ForecastAuditLedgerCard = dynamic(
+  () => import("@/components/panels/ForecastAuditLedgerCard").then((m) => m.ForecastAuditLedgerCard),
+  { ssr: false, loading: TabStageFallback },
+);
+const NsCmV8IntelligenceCard = dynamic(
+  () => import("@/components/panels/NsCmV8IntelligenceCard").then((m) => m.NsCmV8IntelligenceCard),
+  { ssr: false, loading: TabStageFallback },
+);
+const NsCmV9FrontierCard = dynamic(
+  () => import("@/components/panels/NsCmV9FrontierCard").then((m) => m.NsCmV9FrontierCard),
+  { ssr: false, loading: TabStageFallback },
+);
+const MetaphysicalLivingCoreCard = dynamic(
+  () => import("@/components/panels/MetaphysicalLivingCoreCard").then((m) => m.MetaphysicalLivingCoreCard),
+  { ssr: false, loading: TabStageFallback },
+);
+const LivingChartMarketingLanding = dynamic(
+  () => import("@/components/panels/LivingChartExperimentalSections").then((m) => m.LivingChartMarketingLanding),
+  { ssr: false, loading: TabStageFallback },
+);
+const LivingChartTheoryWhitepaper = dynamic(
+  () => import("@/components/panels/LivingChartExperimentalSections").then((m) => m.LivingChartTheoryWhitepaper),
+  { ssr: false, loading: TabStageFallback },
+);
+const ModernPsychologyWellbeingStage = dynamic(
+  () => import("@/components/panels/LivingChartExperimentalSections").then((m) => m.ModernPsychologyWellbeingStage),
+  { ssr: false, loading: TabStageFallback },
+);
+const NeuroSymbolicCheckupStage = dynamic(
+  () => import("@/components/panels/LivingChartExperimentalSections").then((m) => m.NeuroSymbolicCheckupStage),
+  { ssr: false, loading: TabStageFallback },
+);
 
 interface LivingChartLabPanelProps {
   analysis: UnifiedAnalysisResponse;
@@ -119,15 +172,7 @@ const SCENARIO_BUTTONS: Array<{ id: DecisionScenarioId; label: string }> = [
   { id: "career_pivot", label: "職涯轉軌" },
   { id: "entrepreneurship", label: "創業啟動" },
   { id: "partnership", label: "合夥關係" },
-  { id: "wealth_leverage", label: "資產槓桿" },
-];
-
-const LIKERT_LABELS: Array<{ val: 1 | 2 | 3 | 4 | 5; label: string }> = [
-  { val: 1, label: "非常不符合" },
-  { val: 2, label: "不太符合" },
-  { val: 3, label: "普通中立" },
-  { val: 4, label: "頗為符合" },
-  { val: 5, label: "非常符合" },
+  { id: "wealth_leverage", label: "資產配置" },
 ];
 
 
@@ -144,9 +189,10 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
   const [showOnboarding, setShowOnboarding] = useState(false);
   const [showPsychModal, setShowPsychModal] = useState(false);
   const [heroPulseSignal, setHeroPulseSignal] = useState(0);
-  const [pulseSubTab, setPulseSubTab] = useState<"daily" | "solar" | "ledger" | "all">("daily");
-  const [checkupSubTab, setCheckupSubTab] = useState<"psych" | "structure" | "wellbeing" | "all">("psych");
-  const [radarSubView, setRadarSubView] = useState<"forecast" | "overview" | "decisions" | "rhythm">("forecast");
+  const [pulseSubTab, setPulseSubTab] = useState<"daily" | "solar" | "ledger">("daily");
+  const [checkupSubTab, setCheckupSubTab] = useState<"psych" | "structure" | "wellbeing">("psych");
+  const [exploreSubTab, setExploreSubTab] = useState<"compass_worldline" | "risk_balance" | "culture_rectify">("compass_worldline");
+  const [radarSubView, setRadarSubView] = useState<"forecast" | "forecast3d" | "overview">("forecast");
   const [backupNotice, setBackupNotice] = useState<string | null>(null);
   const backupInputRef = useRef<HTMLInputElement | null>(null);
 
@@ -210,16 +256,27 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
     }
     if (tab === "pulse") {
       if (anchorId === "lab-mod-solar-pixels") setPulseSubTab("solar");
-      else if (anchorId === "lab-mod-forecast-ledger") setPulseSubTab("ledger");
+      else if (anchorId === "lab-mod-forecast-ledger" || anchorId === "lab-mod-cosinor") setPulseSubTab("ledger");
       else setPulseSubTab("daily");
     }
-    if (tab === "radar") {
+    if (tab === "explore") {
       if (anchorId === "lab-mod-nscm-v8" || anchorId === "lab-mod-nscm-v9") {
-        setRadarSubView("decisions");
-      } else if (anchorId === "lab-mod-cosinor" || anchorId === "lab-mod-scm") {
-        setRadarSubView("rhythm");
-      } else if (anchorId === "lab-mod-metaphysical-core" || anchorId === "lab-mod-radar-6d") {
+        setExploreSubTab("risk_balance");
+      } else if (
+        anchorId === "lab-mod-culture" ||
+        anchorId === "lab-mod-stage-wuyun" ||
+        anchorId === "lab-mod-rectification"
+      ) {
+        setExploreSubTab("culture_rectify");
+      } else {
+        setExploreSubTab("compass_worldline");
+      }
+    }
+    if (tab === "radar") {
+      if (anchorId === "lab-mod-metaphysical-core" || anchorId === "lab-mod-radar-6d") {
         setRadarSubView("overview");
+      } else if (anchorId === "lab-mod-forecast-3d") {
+        setRadarSubView("forecast3d");
       } else {
         setRadarSubView("forecast");
       }
@@ -312,24 +369,6 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
       }
     };
     syncSensors();
-    try {
-      const dismissed = window.localStorage.getItem(LIVING_ONBOARDING_STORAGE_KEY) === "dismissed";
-      const rawEma = window.localStorage.getItem("genshu_daily_ema_entries_v1");
-      const rawPsych = window.localStorage.getItem(PSYCH_SUITE_STORAGE_KEY);
-      const hasEma = Boolean(rawEma && JSON.parse(rawEma)?.length > 0);
-      const parsedPsych = rawPsych ? JSON.parse(rawPsych) : null;
-      const hasPsych = Boolean(
-        parsedPsych &&
-          (Object.keys(parsedPsych.ocean || {}).length > 0 ||
-            Object.keys(parsedPsych.jung8 || {}).length > 0 ||
-            Object.keys(parsedPsych.decision || {}).length > 0),
-      );
-      if (!dismissed && !hasEma && !hasPsych) {
-        setShowOnboarding(true);
-      }
-    } catch {
-      // Ignore storage read errors
-    }
     window.addEventListener("storage", syncSensors);
     window.addEventListener("genshu-sensor-updated", syncSensors);
     return () => {
@@ -439,18 +478,13 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
   const activePriorAxis = prior.axes[selectedAxis];
   const activePostAxis = living.axes[selectedAxis];
 
-  const handleAnswerCat = (choice: 1 | 2 | 3 | 4 | 5) => {
-    if (!catSession.nextItem) return;
-    setCatResponses((prev) => [...prev, { itemId: catSession.nextItem!.id, rawChoice: choice }]);
-  };
-
   const handleAddEvent = (e: React.FormEvent) => {
     e.preventDefault();
     const title = draftTitle.trim();
     if (!title) return;
     const item: MilestoneResonanceEvent = {
       id: `evt_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
-      year: Math.max(1950, Math.min(2035, Number(draftYear) || new Date().getFullYear())),
+      year: Math.max(1950, Math.min(new Date().getFullYear() + 10, Number(draftYear) || new Date().getFullYear())),
       title: title.slice(0, 48),
       domain: draftDomain,
       valence: draftValence,
@@ -558,7 +592,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
   ]);
 
   return (
-    <div className="living-lab-stage relative space-y-4 pb-[calc(9.5rem+env(safe-area-inset-bottom))] md:pb-8 overflow-x-clip">
+    <div className="living-lab-stage relative space-y-4 pb-[calc(5.25rem+env(safe-area-inset-bottom))] md:pb-8 overflow-x-clip">
       <InteractiveCosmicField palette="auto" density={28} className="pointer-events-none fixed inset-0 w-full h-full opacity-40 z-0" />
       <input
         ref={backupInputRef}
@@ -586,7 +620,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
         onSelectTab={handleSelectTab}
         onJumpToPsychSuite={() => handleJumpToModule("checkup", "lab-mod-psych-suite")}
         onJumpToPulse={() => handleSelectTab("pulse")}
-        onOpenOnboarding={() => setShowOnboarding((v) => !v)}
+        onJumpToLedger={() => handleJumpToModule("pulse", "lab-mod-forecast-ledger")}
       />
 
       <div ref={workspaceTopRef} className="scroll-mt-24" />
@@ -652,21 +686,15 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
 
       {activeTab === "pulse" && (
         <div className="space-y-4">
-          <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
-            <div className="space-y-0.5">
-              <div className="font-mono text-[11.5px] font-bold text-[var(--accent-brand)]">
-                02 · 每日驗證與對帳
-              </div>
-              <p className="text-[11.5px] text-[var(--text-muted)]">
-                每天 15 秒記錄真實體感，即時累積 28 天節氣能量牆與月度預測誤差對帳。
-              </p>
-            </div>
+          <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+            <span className="font-mono text-[11.5px] font-bold text-[var(--accent-brand)]">
+              02 · 每日紀錄
+            </span>
             <div className="flex flex-wrap items-center gap-1 p-1 rounded-xl segmented-track">
               {[
                 { id: "daily" as const, label: todayPulseDone ? "今日打卡（已完成）" : "今日 15 秒打卡" },
                 { id: "solar" as const, label: "28 天節氣牆" },
-                { id: "ledger" as const, label: "月度預測對帳" },
-                { id: "all" as const, label: "全部檢視" },
+                { id: "ledger" as const, label: "月度對帳與週期" },
               ].map((t) => {
                 const active = pulseSubTab === t.id;
                 return (
@@ -674,7 +702,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
                     key={t.id}
                     type="button"
                     onClick={() => setPulseSubTab(t.id)}
-                    className={`rounded-lg px-3 py-1 text-xs font-semibold transition-colors cursor-pointer ${
+                    className={`min-h-[40px] rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer touch-manipulation ${
                       active
                         ? "btn-imperial"
                         : "text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card)]"
@@ -687,22 +715,313 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
             </div>
           </div>
 
-          {(pulseSubTab === "daily" || pulseSubTab === "all") && (
-            <div id="lab-mod-daily-ema" className="scroll-mt-24">
+          {pulseSubTab === "daily" && (
+            <div id="lab-mod-daily-ema" className="scroll-mt-24 space-y-3">
               <DailyPulsePwaWidget />
+              {todayPulseDone && (
+                <div className="rounded-2xl border border-[var(--accent-brand)]/35 bg-[var(--accent-brand-bg)]/50 px-4 py-3 flex flex-wrap items-center justify-between gap-2.5">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-brand)]">
+                    <CheckCircle2 className="h-4 w-4 shrink-0" />
+                    <span>今日體感已入帳，想接著檢視累積趨勢或月度對帳嗎？</span>
+                  </span>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setPulseSubTab("solar")}
+                      className="min-h-[40px] rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card)] hover:border-[var(--accent-brand)] px-3 py-1.5 text-xs font-semibold text-[var(--text-main)] transition-colors cursor-pointer touch-manipulation"
+                    >
+                      查看 28 天節氣牆
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setPulseSubTab("ledger")}
+                      className="min-h-[40px] rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card)] hover:border-[var(--accent-brand)] px-3 py-1.5 text-xs font-semibold text-[var(--text-main)] transition-colors cursor-pointer touch-manipulation"
+                    >
+                      檢視月度對帳與週期
+                    </button>
+                  </div>
+                </div>
+              )}
             </div>
           )}
-          {(pulseSubTab === "solar" || pulseSubTab === "all") && (
+          {pulseSubTab === "solar" && (
             <div id="lab-mod-solar-pixels" className="scroll-mt-24">
               <SolarTermPixelAndInertiaCard />
             </div>
           )}
-          {(pulseSubTab === "ledger" || pulseSubTab === "all") && (
-            <div id="lab-mod-forecast-ledger" className="scroll-mt-24">
-              <ForecastAuditLedgerCard
-                analysis={analysis}
-                livingVector={living.posteriorVector}
-              />
+          {pulseSubTab === "ledger" && (
+            <div className="space-y-6">
+              <div id="lab-mod-forecast-ledger" className="scroll-mt-24">
+                <ForecastAuditLedgerCard
+                  analysis={analysis}
+                  livingVector={living.posteriorVector}
+                />
+              </div>
+
+              {/* Milestone Log + Personalized Ten-System Weights */}
+              <section id="lab-mod-cosinor" className="scroll-mt-24 grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div className="lg:col-span-7 antique-frame rounded-2xl p-5 sm:p-6 space-y-4">
+                  <div>
+                    <p className="text-[11.5px] tracking-[0.12em] text-[var(--accent-brand)] font-semibold">
+                      人生里程碑
+                    </p>
+                    <h2 className="text-lg font-serif font-bold text-[var(--text-main)] mt-0.5 flex items-center gap-2">
+                      <History className="w-4 h-4 text-[var(--accent-brand)]" />
+                      重大事件回顧日誌
+                    </h2>
+                  </div>
+
+                  <form onSubmit={handleAddEvent} className="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+                    <input
+                      type="number"
+                      min={1950}
+                      max={new Date().getFullYear() + 10}
+                      value={draftYear}
+                      onChange={(e) => setDraftYear(Number(e.target.value))}
+                      aria-label="事件年份"
+                      className="min-h-[40px] sm:col-span-3 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] px-3 py-2 text-base sm:text-xs text-[var(--text-main)] font-mono"
+                    />
+                    <input
+                      type="text"
+                      value={draftTitle}
+                      onChange={(e) => setDraftTitle(e.target.value)}
+                      placeholder="例如：轉換跑道、創業啟動、重大合作..."
+                      className="min-h-[40px] sm:col-span-9 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] px-3 py-2 text-base sm:text-xs text-[var(--text-main)]"
+                    />
+                    <select
+                      value={draftDomain}
+                      onChange={(e) => setDraftDomain(e.target.value as MilestoneResonanceEvent["domain"])}
+                      aria-label="事件領域"
+                      className="min-h-[40px] sm:col-span-4 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] px-3 py-2 text-base sm:text-xs text-[var(--text-main)]"
+                    >
+                      {Object.entries(DOMAIN_LABELS).map(([k, lbl]) => (
+                        <option key={k} value={k}>
+                          {lbl}
+                        </option>
+                      ))}
+                    </select>
+                    <select
+                      value={draftValence}
+                      onChange={(e) =>
+                        setDraftValence(Number(e.target.value) as MilestoneResonanceEvent["valence"])
+                      }
+                      aria-label="事件順逆強度"
+                      className="min-h-[40px] sm:col-span-4 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] px-3 py-2 text-base sm:text-xs text-[var(--text-main)]"
+                    >
+                      {VALENCE_OPTIONS.map((opt) => (
+                        <option key={opt.value} value={opt.value}>
+                          {opt.label}
+                        </option>
+                      ))}
+                    </select>
+                    <select
+                      value={draftIntensity}
+                      onChange={(e) =>
+                        setDraftIntensity(Number(e.target.value) as MilestoneResonanceEvent["intensity"])
+                      }
+                      aria-label="影響權重"
+                      className="min-h-[40px] sm:col-span-2 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] px-2 py-2 text-base sm:text-xs text-[var(--text-main)]"
+                    >
+                      {[1, 2, 3, 4, 5].map((n) => (
+                        <option key={n} value={n}>
+                          強度 {n}
+                        </option>
+                      ))}
+                    </select>
+                    <button
+                      type="submit"
+                      className="min-h-[40px] sm:col-span-2 inline-flex items-center justify-center gap-1 rounded-lg bg-[var(--accent-brand)] px-3 py-2 text-xs font-semibold text-white hover:opacity-90 cursor-pointer touch-manipulation"
+                    >
+                      <Plus className="w-3.5 h-3.5" />
+                      記錄
+                    </button>
+                  </form>
+
+                  {events.length === 0 ? (
+                    <div className="rounded-xl border border-dashed border-[var(--border-strong)] px-4 py-5 text-center text-xs text-[var(--text-muted)]">
+                      還沒有記下里程碑。畢業、搬家、結婚、轉職，那些日子寫下來，流年對照更有感覺。
+                    </div>
+                  ) : (
+                    <div className="space-y-2 lg:max-h-56 lg:overflow-y-auto lg:pr-1">
+                      {events.map((ev) => (
+                        <div
+                          key={ev.id}
+                          className="flex items-center justify-between gap-3 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] px-3 py-2 text-xs"
+                        >
+                          <div className="min-w-0">
+                            <span className="font-mono font-bold text-[var(--accent-brand)] mr-2">{ev.year}</span>
+                            <span className="font-medium text-[var(--text-main)]">{ev.title}</span>
+                            <span className="ml-2 text-[11.5px] text-[var(--text-muted)]">
+                              {DOMAIN_LABELS[ev.domain]} · {ev.valence > 0 ? `+${ev.valence}` : ev.valence}
+                            </span>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => setEvents((prev) => prev.filter((x) => x.id !== ev.id))}
+                            aria-label={`刪除 ${ev.title}`}
+                            className="min-h-[38px] min-w-[38px] inline-flex items-center justify-center text-[var(--text-muted)] hover:text-red-500 p-1 cursor-pointer"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                <div className="lg:col-span-5 antique-frame rounded-2xl p-5 sm:p-6 space-y-4">
+                  <div>
+                    <p className="text-[11.5px] tracking-[0.12em] text-[var(--accent-brand)] font-semibold">
+                      個人合拍度
+                    </p>
+                    <h2 className="text-lg font-serif font-bold text-[var(--text-main)] mt-0.5 flex items-center gap-2">
+                      <GitBranch className="w-4 h-4 text-[var(--accent-brand)]" />
+                      個人化十脈參考權重
+                    </h2>
+                  </div>
+
+                  <div className="space-y-2.5">
+                    {living.systemWeights.map((sw, idx) => (
+                      <div
+                        key={sw.system}
+                        className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] px-3.5 py-2.5"
+                      >
+                        <div className="flex items-center justify-between text-xs">
+                          <div className="flex items-center gap-2">
+                            <span
+                              className={`inline-flex w-5 h-5 items-center justify-center rounded-full text-[11.5px] font-bold ${
+                                idx < 2
+                                  ? "bg-[var(--accent-brand)] text-white"
+                                  : "bg-[var(--bg-card)] text-[var(--text-muted)]"
+                              }`}
+                            >
+                              {idx + 1}
+                            </span>
+                            <span className="font-semibold text-[var(--text-main)]">{sw.name}</span>
+                            <span className="text-[11.5px] text-[var(--text-muted)]">{sw.tag}</span>
+                          </div>
+                          <span className="font-mono text-[var(--accent-brand)] font-semibold">
+                            {(sw.adaptedWeight * 100).toFixed(1)}%
+                          </span>
+                        </div>
+                        <div className="mt-1.5 flex items-center gap-2">
+                          <div className="flex-1 h-1.5 rounded-full bg-[var(--border-strong)]/30 overflow-hidden">
+                            <div
+                              className="h-full rounded-full bg-[var(--accent-brand)]"
+                              style={{ width: `${Math.min(100, sw.resonancePct)}%` }}
+                            />
+                          </div>
+                          <span className="text-[11.5px] text-[var(--text-muted)] shrink-0">
+                            貼合度 {sw.resonancePct}%
+                          </span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </section>
+
+              {/* 7-Day Energy Rhythm Wave */}
+              <section className="antique-frame rounded-2xl p-5 sm:p-6 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <p className="text-[11.5px] tracking-[0.12em] text-[var(--accent-brand)] font-semibold">
+                      個人精力週期
+                    </p>
+                    <h2 className="text-lg font-serif font-bold text-[var(--text-main)] mt-0.5 flex items-center gap-2">
+                      <Activity className="w-4 h-4 text-[var(--accent-brand)]" />
+                      七日精力起伏波形
+                    </h2>
+                  </div>
+                  {energyCheckins.length < 3 && (
+                    <button
+                      type="button"
+                      onClick={handleLoadSampleCosinor}
+                      className="min-h-[38px] px-3 py-1.5 rounded-lg border border-[var(--border-subtle)] text-xs text-[var(--accent-brand)] hover:border-[var(--accent-brand)] cursor-pointer touch-manipulation"
+                    >
+                      載入 5 日示範波形
+                    </button>
+                  )}
+                </div>
+
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4">
+                  <div className="lg:col-span-6 space-y-3">
+                    <form onSubmit={handleAddCheckin} className="flex flex-wrap items-center gap-2">
+                      <select
+                        value={checkinDay}
+                        onChange={(e) => setCheckinDay(Number(e.target.value))}
+                        aria-label="週期第幾天"
+                        className="min-h-[40px] rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card)] px-2.5 py-1.5 text-base sm:text-xs text-[var(--text-main)]"
+                      >
+                        {[1, 2, 3, 4, 5, 6, 7].map((d) => (
+                          <option key={d} value={d}>
+                            第 {d} 天
+                          </option>
+                        ))}
+                      </select>
+                      <input
+                        type="number"
+                        min={10}
+                        max={100}
+                        value={checkinVal}
+                        onChange={(e) => setCheckinVal(Number(e.target.value))}
+                        aria-label="精力分數"
+                        className="min-h-[40px] w-20 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card)] px-2.5 py-1.5 text-base sm:text-xs text-[var(--text-main)] font-mono"
+                      />
+                      <button
+                        type="submit"
+                        className="min-h-[40px] inline-flex items-center gap-1 rounded-lg bg-[var(--accent-brand)] px-3.5 py-1.5 text-xs font-semibold text-white cursor-pointer touch-manipulation"
+                      >
+                        <Plus className="w-3.5 h-3.5" />
+                        記錄
+                      </button>
+                      {energyCheckins.length > 0 && (
+                        <button
+                          type="button"
+                          onClick={() => setEnergyCheckins([])}
+                          className="min-h-[38px] px-2 text-xs text-[var(--text-muted)] hover:text-red-500 ml-auto cursor-pointer"
+                        >
+                          清空 ({energyCheckins.length})
+                        </button>
+                      )}
+                    </form>
+                    <p className="text-xs text-[var(--text-muted)] leading-relaxed">{cosinor.summary}</p>
+                    {cosinor.status !== "fitted" && (
+                      <div className="space-y-1.5">
+                        <div className="flex justify-between text-[11.5px] text-[var(--text-muted)]">
+                          <span>快速點選當下精力狀態</span>
+                          <span className="font-mono font-bold text-[var(--accent-brand)]">{microEnergy} / 100</span>
+                        </div>
+                        <div className="grid grid-cols-5 gap-1.5">
+                          {[
+                            { val: 25, label: "低谷" },
+                            { val: 45, label: "微疲" },
+                            { val: 65, label: "平穩" },
+                            { val: 82, label: "順流" },
+                            { val: 95, label: "巔峰" },
+                          ].map((opt) => (
+                            <button
+                              key={opt.val}
+                              type="button"
+                              onClick={() => setMicroEnergy(opt.val)}
+                              className={`min-h-[38px] rounded-lg border py-1.5 text-xs font-semibold transition-colors cursor-pointer touch-manipulation ${
+                                Math.abs(microEnergy - opt.val) <= 8
+                                  ? "border-[var(--accent-brand)] bg-[var(--accent-brand)] text-white"
+                                  : "border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] hover:border-[var(--accent-brand)]"
+                              }`}
+                            >
+                              {opt.label}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                  <div className="lg:col-span-6 flex flex-col justify-center">
+                    <QuantumWave3DCanvas cosinor={cosinor} checkins={energyCheckins} />
+                  </div>
+                </div>
+              </section>
             </div>
           )}
           <LabPillarFooterNav currentTab="pulse" onSelectTab={handleSelectTab} />
@@ -711,21 +1030,15 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
 
       {activeTab === "checkup" && (
         <div className="space-y-4">
-          <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
-            <div className="space-y-0.5">
-              <div className="font-mono text-[11.5px] font-bold text-[var(--accent-brand)]">
-                03 · 準度校準與結構診斷
-              </div>
-              <p className="text-[11.5px] text-[var(--text-muted)]">
-                透過情境問答與本命檢核，讓活盤更貼近你的真實狀態。
-              </p>
-            </div>
+          <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+            <span className="font-mono text-[11.5px] font-bold text-[var(--accent-brand)]">
+              03 · 自我校準
+            </span>
             <div className="flex flex-wrap items-center gap-1 p-1 rounded-xl segmented-track">
               {[
-                { id: "psych" as const, label: `心理選擇題 (${psychSuiteEval.irt.answeredTotal}/${psychSuiteEval.irt.totalQuestions})` },
+                { id: "psych" as const, label: `情境心測 (${psychSuiteEval.irt.answeredTotal}/${psychSuiteEval.irt.totalQuestions})` },
                 { id: "structure" as const, label: "生時 × 五行紫微" },
-                { id: "wellbeing" as const, label: "30 秒狀態快篩" },
-                { id: "all" as const, label: "全部檢視" },
+                { id: "wellbeing" as const, label: "狀態與關係快篩" },
               ].map((t) => {
                 const active = checkupSubTab === t.id;
                 return (
@@ -733,7 +1046,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
                     key={t.id}
                     type="button"
                     onClick={() => setCheckupSubTab(t.id)}
-                    className={`rounded-lg px-3 py-1 text-xs font-semibold transition-colors cursor-pointer ${
+                    className={`min-h-[40px] rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer touch-manipulation ${
                       active
                         ? "btn-imperial"
                         : "text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card)]"
@@ -746,7 +1059,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
             </div>
           </div>
 
-          {(checkupSubTab === "psych" || checkupSubTab === "all") && (
+          {checkupSubTab === "psych" && (
             <LivingChartPsychSuiteCard
               analysis={analysis}
               answers={psychSuiteAnswers}
@@ -767,20 +1080,79 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
             />
           )}
 
-          {(checkupSubTab === "structure" || checkupSubTab === "all") && (
+          {checkupSubTab === "structure" && (
             <NeuroSymbolicCheckupStage
               analysis={analysis}
               onNextStage={() => setCheckupSubTab("wellbeing")}
             />
           )}
 
-          {(checkupSubTab === "wellbeing" || checkupSubTab === "all") && (
-            <ModernPsychologyWellbeingStage
-              analysis={analysis}
-              livingVector={living.posteriorVector}
-              hideDailyPulse
-              onNextStage={() => handleSelectTab("explore")}
-            />
+          {checkupSubTab === "wellbeing" && (
+            <div className="space-y-6">
+              <ModernPsychologyWellbeingStage
+                analysis={analysis}
+                livingVector={living.posteriorVector}
+                onNextStage={() => handleSelectTab("explore")}
+              />
+
+              {/* 6-Item Relationship Attachment Quick Check */}
+              <section className="antique-frame rounded-2xl p-5 sm:p-6 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <p className="text-[11.5px] tracking-[0.12em] text-[var(--accent-gold)] font-semibold">
+                      關係模式快篩
+                    </p>
+                    <h3 className="text-base sm:text-lg font-serif font-bold text-[var(--text-main)] mt-0.5 flex items-center gap-2">
+                      <HeartHandshake className="w-4 h-4 text-[var(--accent-gold)]" />
+                      親密關係安全感 6 題快篩
+                    </h3>
+                  </div>
+                  {attachmentResult && (
+                    <span className="rounded-full bg-[var(--accent-gold)]/15 text-[var(--accent-gold)] px-3 py-1 text-xs font-semibold">
+                      {attachmentResult.styleLabel}
+                    </span>
+                  )}
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  {ECR_R_MINI_ITEMS.map((item) => (
+                    <div
+                      key={item.id}
+                      className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-3.5 space-y-2.5"
+                    >
+                      <p className="text-xs text-[var(--text-main)] leading-relaxed">{item.prompt}</p>
+                      <div className="flex items-center gap-1.5">
+                        {([1, 2, 3, 4, 5] as const).map((n) => (
+                          <button
+                            key={n}
+                            type="button"
+                            onClick={() => setAttachmentAnswers((prev) => ({ ...prev, [item.id]: n }))}
+                            className={`min-h-[38px] flex-1 rounded-lg py-1.5 text-xs font-mono border transition-colors cursor-pointer touch-manipulation ${
+                              attachmentAnswers[item.id] === n
+                                ? "border-[var(--accent-brand)] bg-[var(--accent-brand)] text-white font-bold"
+                                : "border-[var(--border-strong)] bg-[var(--bg-card)] text-[var(--text-muted)]"
+                            }`}
+                          >
+                            {n}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                {attachmentResult && (
+                  <div className="rounded-xl border border-[var(--accent-gold)]/30 bg-[var(--accent-gold)]/10 p-4 text-xs space-y-1.5">
+                    <div className="font-semibold text-[var(--text-main)]">
+                      依附焦慮 {attachmentResult.anxietyScore} · 依附迴避 {attachmentResult.avoidanceScore} —{" "}
+                      {attachmentResult.styleLabel}
+                    </div>
+                    <p className="text-[var(--text-muted)] leading-relaxed">{attachmentResult.summary}</p>
+                    <p className="text-[var(--text-main)] font-medium">
+                      相處提醒：{attachmentResult.relationshipGuardrail}
+                    </p>
+                  </div>
+                )}
+              </section>
+            </div>
           )}
 
           <LabPillarFooterNav currentTab="checkup" onSelectTab={handleSelectTab} />
@@ -788,33 +1160,162 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
       )}
 
       {activeTab === "explore" && (
-        <div className="space-y-5">
-          <LivingChartStartupFeaturesStage
-            analysis={analysis}
-            livingVector={living.posteriorVector}
-            onNextStage={() => handleSelectTab("radar")}
-          />
+        <div className="space-y-4">
+          <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+            <span className="font-mono text-[11.5px] font-bold text-[var(--accent-brand)]">
+              04 · 決策路線
+            </span>
+            <div className="flex flex-wrap items-center gap-1 p-1 rounded-xl segmented-track">
+              {[
+                { id: "compass_worldline" as const, label: "行動與平行路線" },
+                { id: "risk_balance" as const, label: "風險護欄與平衡" },
+                { id: "culture_rectify" as const, label: "宜居城市與定盤" },
+              ].map((t) => {
+                const active = exploreSubTab === t.id;
+                return (
+                  <button
+                    key={t.id}
+                    type="button"
+                    onClick={() => setExploreSubTab(t.id)}
+                    className={`min-h-[40px] rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer touch-manipulation ${
+                      active
+                        ? "btn-imperial"
+                        : "text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card)]"
+                    }`}
+                  >
+                    {t.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {exploreSubTab === "compass_worldline" && (
+            <div className="space-y-6">
+              <LivingChartStartupFeaturesStage
+                analysis={analysis}
+                livingVector={living.posteriorVector}
+                focus="compass_worldline"
+                hideHeader
+                onNextStage={() => setExploreSubTab("risk_balance")}
+              />
+
+              {/* Pre-Decision Risk Sandbox (Plain-Language) */}
+              <section id="lab-mod-scm" className="scroll-mt-24 antique-frame rounded-2xl p-5 sm:p-6 space-y-5">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <p className="text-[11.5px] tracking-[0.12em] text-[var(--accent-brand)] font-semibold">
+                      重大決定前模擬
+                    </p>
+                    <h2 className="text-lg font-serif font-bold text-[var(--text-main)] mt-0.5 flex items-center gap-2">
+                      <Compass className="w-4 h-4 text-[var(--accent-brand)]" />
+                      先設好停損界線，再看行動勝率與盲點
+                    </h2>
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {SCENARIO_BUTTONS.map((btn) => (
+                      <button
+                        key={btn.id}
+                        type="button"
+                        onClick={() => setScenario(btn.id)}
+                        className={`min-h-[38px] rounded-full px-3.5 py-1.5 text-xs font-medium border transition-colors cursor-pointer touch-manipulation ${
+                          scenario === btn.id
+                            ? "border-[var(--accent-brand)] bg-[var(--accent-brand)] text-white"
+                            : "border-[var(--border-strong)] bg-[var(--bg-card-elevated)] text-[var(--text-main)]"
+                        }`}
+                      >
+                        {btn.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4">
+                    <div className="text-[11.5px] text-[var(--text-muted)]">當下行動節奏</div>
+                    <div className="text-xl font-serif font-bold text-[var(--accent-brand)] mt-1">
+                      {scmReport.posture}
+                    </div>
+                    <div className="text-xs text-[var(--text-muted)] mt-1">
+                      身心同步度 {scmReport.resonanceIndex}（環境 {scmReport.macroScore} · 精力 {scmReport.microEnergy}）
+                    </div>
+                  </div>
+
+                  <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4">
+                    <div className="text-[11.5px] text-[var(--text-muted)]">先設界線後的穩健提升</div>
+                    <div className="text-xl font-mono font-bold text-[var(--accent-brand)] mt-1">
+                      +{scmReport.ateWithGuardrail} 分
+                    </div>
+                    <div className="text-xs text-[var(--text-muted)] mt-1">
+                      直接行動 {scmReport.expectedOutcomeImpulse} → 設好停損{" "}
+                      <strong className="text-[var(--text-main)]">{scmReport.expectedOutcomeGuarded}</strong>
+                    </div>
+                  </div>
+
+                  <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4">
+                    <div className="text-[11.5px] text-[var(--text-muted)] flex items-center gap-1">
+                      <ShieldAlert className="w-3.5 h-3.5 text-[var(--accent-gold)]" />
+                      外在變局緩衝度
+                    </div>
+                    <div className="text-xl font-mono font-bold text-[var(--accent-gold)] mt-1">
+                      {scmReport.unobservedConfounderFlipThreshold} 分
+                    </div>
+                    <div className="text-xs text-[var(--text-muted)] mt-1">{scmReport.refutationVerdict}</div>
+                  </div>
+                </div>
+
+                <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4 space-y-2.5 text-xs">
+                  <div className="font-bold text-[var(--text-main)] flex items-center gap-1.5">
+                    <Sparkles className="w-3.5 h-3.5 text-[var(--accent-gold)]" />
+                    盲點提醒與保護界線（{scmReport.scenarioTitle} · 盲點機率 {scmReport.blindSpotRiskPct}%）
+                  </div>
+                  <p className="text-[var(--text-muted)] leading-relaxed">{scmReport.refutationSummary}</p>
+                  <p className="text-[var(--text-main)] leading-relaxed">{scmReport.primaryBlindSpot}</p>
+                  <div className="rounded-lg bg-[var(--accent-brand)]/10 border border-[var(--accent-brand)]/25 px-3 py-2 text-[var(--text-main)]">
+                    {scmReport.cbtReframePrompt}
+                  </div>
+                  <ul className="space-y-1 text-[var(--text-muted)] list-disc pl-5 pt-1">
+                    {scmReport.guardrails.map((g, i) => (
+                      <li key={i}>{g}</li>
+                    ))}
+                  </ul>
+                </div>
+              </section>
+            </div>
+          )}
+
+          {exploreSubTab === "risk_balance" && (
+            <div className="space-y-6">
+              <NsCmV8IntelligenceCard analysis={analysis} living={living} />
+              <NsCmV9FrontierCard analysis={analysis} living={living} />
+            </div>
+          )}
+
+          {exploreSubTab === "culture_rectify" && (
+            <LivingChartStartupFeaturesStage
+              analysis={analysis}
+              livingVector={living.posteriorVector}
+              focus="culture_rectify"
+              hideHeader
+              onNextStage={() => handleSelectTab("radar")}
+            />
+          )}
+
           <LabPillarFooterNav currentTab="explore" onSelectTab={handleSelectTab} />
         </div>
       )}
 
       {activeTab === "radar" && (
         <div className="space-y-4">
-          <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
-            <div className="space-y-0.5">
-              <div className="font-mono text-[11.5px] font-bold text-[var(--accent-brand)]">
-                01 · 未來預測與活盤核心
-              </div>
-              <p className="text-[11.5px] text-[var(--text-muted)]">
-                單鍵切換 30 天 3D 預測曲線、命理本體活盤與 6D 雷達、風險護欄或決策沙盤。
-              </p>
-            </div>
+          <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+            <span className="font-mono text-[11.5px] font-bold text-[var(--accent-brand)]">
+              01 · 未來趨勢
+            </span>
             <div className="flex flex-wrap items-center gap-1 p-1 rounded-xl segmented-track">
               {[
-                { id: "forecast" as const, label: "30 天 3D 預測" },
-                { id: "overview" as const, label: "命理活盤與 6D 稜柱" },
-                { id: "decisions" as const, label: "安全誤差與因果" },
-                { id: "rhythm" as const, label: "七日節律與沙盤" },
+                { id: "forecast" as const, label: "今日星河" },
+                { id: "forecast3d" as const, label: "30 天趨勢圖" },
+                { id: "overview" as const, label: "本命與六維" },
               ].map((viewOpt) => {
                 const active = radarSubView === viewOpt.id;
                 return (
@@ -822,7 +1323,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
                     key={viewOpt.id}
                     type="button"
                     onClick={() => setRadarSubView(viewOpt.id)}
-                    className={`rounded-lg px-3 py-1 text-xs font-semibold transition-colors cursor-pointer ${
+                    className={`min-h-[40px] rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer touch-manipulation ${
                       active
                         ? "btn-imperial"
                         : "text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card)]"
@@ -836,700 +1337,221 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
           </div>
 
           {radarSubView === "forecast" && (
-            <div className="space-y-4">
-            <LivingImmersiveJourney
-              analysis={analysis}
-              living={living}
-              cosinor={cosinor}
-              todayPulseDone={todayPulseDone}
-              checkinCount={emaEntries.length}
-              psychAnsweredCount={psychSuiteEval.irt.answeredTotal}
-              psychTotalCount={psychSuiteEval.irt.totalQuestions}
-              psychAnswers={psychSuiteAnswers}
-              psychEval={psychSuiteEval}
-              onChangePsychAnswers={(next) => {
-                handleChangePsychSuite(next);
-                setHeroPulseSignal((n) => n + 1);
-              }}
-              onLightStar={() => handleSelectTab("pulse")}
-              onChat={() => handleJumpToModule("checkup", "lab-mod-psych-suite")}
-            />
-            <PureWhite3DForecastStage
-              analysis={analysis}
-              living={living}
-              cosinor={cosinor}
-              onCalibrated={() => setHeroPulseSignal((n) => n + 1)}
-              onNextStep={() => handleSelectTab("pulse")}
-            />
+            <div id="lab-mod-immersive-river" className="scroll-mt-24 space-y-3">
+              <LivingImmersiveJourney
+                analysis={analysis}
+                living={living}
+                cosinor={cosinor}
+                todayPulseDone={todayPulseDone}
+                checkinCount={emaEntries.length}
+                psychAnsweredCount={psychSuiteEval.irt.answeredTotal}
+                psychTotalCount={psychSuiteEval.irt.totalQuestions}
+                psychAnswers={psychSuiteAnswers}
+                psychEval={psychSuiteEval}
+                onChangePsychAnswers={(next) => {
+                  handleChangePsychSuite(next);
+                  setHeroPulseSignal((n) => n + 1);
+                }}
+                onLightStar={() => handleSelectTab("pulse")}
+                onChat={() => handleJumpToModule("checkup", "lab-mod-psych-suite")}
+              />
+              <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] px-4 py-3 flex flex-wrap items-center justify-between gap-2.5">
+                <span className="text-xs text-[var(--text-secondary)]">
+                  想展開未來 30 天立體趨勢曲線與五源預測對照？
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setRadarSubView("forecast3d")}
+                  className="min-h-[40px] inline-flex items-center gap-1.5 rounded-xl border border-[var(--accent-brand)]/45 bg-[var(--accent-brand-bg)] hover:border-[var(--accent-brand)] px-3.5 py-2 text-xs font-semibold text-[var(--accent-brand)] transition-colors cursor-pointer touch-manipulation"
+                >
+                  <span>切換至 30 天趨勢圖</span>
+                </button>
+              </div>
+            </div>
+          )}
+
+          {radarSubView === "forecast3d" && (
+            <div id="lab-mod-forecast-3d" className="scroll-mt-24">
+              <PureWhite3DForecastStage
+                analysis={analysis}
+                living={living}
+                cosinor={cosinor}
+                onCalibrated={() => setHeroPulseSignal((n) => n + 1)}
+                onNextStep={() => handleSelectTab("pulse")}
+              />
             </div>
           )}
 
           {radarSubView === "overview" && (
             <div className="space-y-6">
               <MetaphysicalLivingCoreCard core={metaphysicalCore} />
-              <div className="space-y-6">
-      {/* Section 1: 6D Unified Vector & Dual Radar */}
-      <section id="lab-mod-radar-6d" className="scroll-mt-24 antique-frame rounded-2xl p-5 sm:p-6 space-y-5">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div>
-            <p className="text-[11.5px] tracking-[0.14em] uppercase text-[var(--accent-brand)] font-semibold">
-              01 · 六大特質雷達對比
-            </p>
-            <h2 className="text-lg sm:text-xl font-serif font-bold text-[var(--text-main)] mt-0.5">
-              先天命盤起點 vs. 校準後現在的你
-            </h2>
-          </div>
-          <div className="flex flex-wrap gap-2 text-xs">
-            <span className="rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] px-2.5 py-1">
-              跨脈共識 <strong className="text-[var(--accent-brand)]">{prior.consensusScore}</strong>
-            </span>
-            <span className="rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] px-2.5 py-1">
-              內在張力 <strong className="text-[var(--accent-gold)]">{prior.innerTensionIndex}</strong>
-            </span>
-          </div>
-        </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-          <div className="lg:col-span-5 space-y-3">
-            <Radar3DHologramCanvas
-              prior={living.priorVector}
-              posterior={living.posteriorVector}
-              selectedAxis={selectedAxis}
-              onSelectAxis={setSelectedAxis}
-            />
-            <div className="flex items-center justify-center gap-5 text-xs text-[var(--text-muted)]">
-              <span className="inline-flex items-center gap-1.5">
-                <span className="w-4 h-0.5 border-t-2 border-dashed border-[var(--accent-gold)]" />
-                天生性格底色
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="w-4 h-0.5 bg-[var(--accent-brand)]" />
-                此刻的你
-              </span>
-            </div>
-          </div>
-
-          <div className="lg:col-span-7 space-y-4">
-            <div className="flex flex-wrap gap-1.5">
-              {BEHAVIOR_AXES.map((ax) => {
-                const active = ax.id === selectedAxis;
-                const d = living.axes[ax.id].natureNurtureDelta;
-                return (
-                  <button
-                    key={ax.id}
-                    type="button"
-                    onClick={() => setSelectedAxis(ax.id)}
-                    className={`rounded-full px-3 py-1.5 text-xs font-medium border transition-colors ${
-                      active
-                        ? "border-[var(--accent-brand)] bg-[var(--accent-brand)] text-white"
-                        : "border-[var(--border-strong)] bg-[var(--bg-card-elevated)] text-[var(--text-main)] hover:border-[var(--accent-brand)]"
-                    }`}
-                  >
-                    {ax.label} {living.posteriorVector[ax.id]}
-                    {Math.abs(d) >= 1 && (
-                      <span className="ml-1 opacity-85">({d > 0 ? `+${d}` : d})</span>
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4 space-y-3">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <div className="text-sm font-bold text-[var(--text-main)]">
-                    {activeAxisMeta.label}（{activeAxisMeta.enLabel}）
+              {/* 6D Character Contrast (Deduplicated — links directly to 03 Psych Suite) */}
+              <section id="lab-mod-radar-6d" className="scroll-mt-24 antique-frame rounded-2xl p-5 sm:p-6 space-y-5">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <p className="text-[11.5px] tracking-[0.12em] text-[var(--accent-brand)] font-semibold">
+                      六大特質對照
+                    </p>
+                    <h2 className="text-lg sm:text-xl font-serif font-bold text-[var(--text-main)] mt-0.5">
+                      天生性格底色 vs. 校準後現在的你
+                    </h2>
                   </div>
-                  <div className="text-[11.5px] text-[var(--text-muted)]">
-                    {activeAxisMeta.oceanLink} · 古典對應：{activeAxisMeta.classicalAnchor}
-                  </div>
-                </div>
-                <div className="text-right">
-                  <div className="text-xs text-[var(--text-muted)]">
-                    命盤底圖 {activePostAxis.priorMean} → 此刻狀態{" "}
-                    <strong className="text-[var(--accent-brand)] text-sm">
-                      {activePostAxis.posteriorMean}
-                    </strong>
-                  </div>
-                  <div className="text-[11.5px] text-[var(--accent-gold)]">
-                    天性／後天落差 Δ = {activePostAxis.natureNurtureDelta >= 0 ? "+" : ""}
-                    {activePostAxis.natureNurtureDelta}
-                  </div>
-                </div>
-              </div>
-
-              <p className="text-xs leading-relaxed text-[var(--text-main)]">
-                {activePostAxis.narrative}
-              </p>
-
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-1">
-                {(Object.keys(SUBSYSTEM_LABELS) as SubSystemId[]).map((sysId) => {
-                  const score = activePriorAxis.perSystem[sysId];
-                  return (
-                    <div
-                      key={sysId}
-                      className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] px-2.5 py-2"
+                  <div className="flex flex-wrap items-center gap-2 text-xs">
+                    <span className="rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] px-2.5 py-1">
+                      跨脈共識 <strong className="text-[var(--accent-brand)]">{prior.consensusScore}</strong>
+                    </span>
+                    <span className="rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] px-2.5 py-1">
+                      內在張力 <strong className="text-[var(--accent-gold)]">{prior.innerTensionIndex}</strong>
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => handleJumpToModule("checkup", "lab-mod-psych-suite")}
+                      className="min-h-[38px] inline-flex items-center gap-1.5 rounded-full border border-[var(--accent-brand)]/40 bg-[var(--accent-brand-bg)] px-3 py-1 text-xs font-semibold text-[var(--accent-brand)] hover:border-[var(--accent-brand)] transition-colors cursor-pointer touch-manipulation"
                     >
-                      <div className="flex items-center justify-between text-[11.5px]">
-                        <span className="font-medium text-[var(--text-main)]">
-                          {SUBSYSTEM_LABELS[sysId].name}
-                        </span>
-                        <span className="font-mono text-[var(--accent-brand)]">{score}</span>
+                      <Sparkles className="h-3.5 w-3.5" />
+                      <span>校準心測 ({psychSuiteEval.irt.answeredTotal}/{psychSuiteEval.irt.totalQuestions})</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                  <div className="lg:col-span-5 space-y-3">
+                    <Radar3DHologramCanvas
+                      prior={living.priorVector}
+                      posterior={living.posteriorVector}
+                      selectedAxis={selectedAxis}
+                      onSelectAxis={setSelectedAxis}
+                    />
+                    <div className="flex items-center justify-center gap-5 text-xs text-[var(--text-muted)]">
+                      <span className="inline-flex items-center gap-1.5">
+                        <span className="w-4 h-0.5 border-t-2 border-dashed border-[var(--accent-gold)]" />
+                        天生性格底色
+                      </span>
+                      <span className="inline-flex items-center gap-1.5">
+                        <span className="w-4 h-0.5 bg-[var(--accent-brand)]" />
+                        此刻的你
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="lg:col-span-7 space-y-4">
+                    <div className="flex flex-wrap gap-1.5">
+                      {BEHAVIOR_AXES.map((ax) => {
+                        const active = ax.id === selectedAxis;
+                        const d = living.axes[ax.id].natureNurtureDelta;
+                        return (
+                          <button
+                            key={ax.id}
+                            type="button"
+                            onClick={() => setSelectedAxis(ax.id)}
+                            className={`min-h-[38px] rounded-full px-3.5 py-1.5 text-xs font-medium border transition-colors cursor-pointer touch-manipulation ${
+                              active
+                                ? "border-[var(--accent-brand)] bg-[var(--accent-brand)] text-white"
+                                : "border-[var(--border-strong)] bg-[var(--bg-card-elevated)] text-[var(--text-main)] hover:border-[var(--accent-brand)]"
+                            }`}
+                          >
+                            {ax.label} {living.posteriorVector[ax.id]}
+                            {Math.abs(d) >= 1 && (
+                              <span className="ml-1 opacity-85">({d > 0 ? `+${d}` : d})</span>
+                            )}
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4 space-y-3">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                          <div className="text-sm font-bold text-[var(--text-main)]">
+                            {activeAxisMeta.label}
+                          </div>
+                          <div className="text-[11.5px] text-[var(--text-muted)]">
+                            古典對應：{activeAxisMeta.classicalAnchor}
+                          </div>
+                        </div>
+                        <div className="text-right">
+                          <div className="text-xs text-[var(--text-muted)]">
+                            天生底色 {activePostAxis.priorMean} → 此刻狀態{" "}
+                            <strong className="text-[var(--accent-brand)] text-sm">
+                              {activePostAxis.posteriorMean}
+                            </strong>
+                          </div>
+                          <div className="text-[11.5px] text-[var(--accent-gold)]">
+                            後天調整幅度 {activePostAxis.natureNurtureDelta >= 0 ? "+" : ""}
+                            {activePostAxis.natureNurtureDelta}
+                          </div>
+                        </div>
                       </div>
-                      <div className="mt-1.5 h-1.5 w-full rounded-full bg-[var(--border-strong)]/30 overflow-hidden">
-                        <div
-                          className="h-full rounded-full bg-[var(--accent-brand)]"
-                          style={{ width: `${Math.min(100, Math.max(8, score))}%` }}
-                        />
+
+                      <p className="text-xs leading-relaxed text-[var(--text-main)]">
+                        {activePostAxis.narrative}
+                      </p>
+
+                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-1">
+                        {(Object.keys(SUBSYSTEM_LABELS) as SubSystemId[]).map((sysId) => {
+                          const score = activePriorAxis.perSystem[sysId];
+                          return (
+                            <div
+                              key={sysId}
+                              className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] px-2.5 py-2"
+                            >
+                              <div className="flex items-center justify-between text-[11.5px]">
+                                <span className="font-medium text-[var(--text-main)]">
+                                  {SUBSYSTEM_LABELS[sysId].name}
+                                </span>
+                                <span className="font-mono text-[var(--accent-brand)]">{score}</span>
+                              </div>
+                              <div className="mt-1.5 h-1.5 w-full rounded-full bg-[var(--border-strong)]/30 overflow-hidden">
+                                <div
+                                  className="h-full rounded-full bg-[var(--accent-brand)]"
+                                  style={{ width: `${Math.min(100, Math.max(8, score))}%` }}
+                                />
+                              </div>
+                            </div>
+                          );
+                        })}
                       </div>
                     </div>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Section 2: Prior-Initialized IRT/CAT Adaptive Testing + Manual Sliders + ECR-R Attachment */}
-      <section id="lab-mod-cat-ecrr" className="scroll-mt-24 antique-frame rounded-2xl p-5 sm:p-6 space-y-5">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div>
-            <p className="text-[11.5px] tracking-[0.14em] uppercase text-[var(--accent-brand)] font-semibold">
-              02 · 精選特質測評與關係安全感
-            </p>
-            <h2 className="text-lg font-serif font-bold text-[var(--text-main)] mt-0.5 flex items-center gap-2">
-              <Brain className="w-4 h-4 text-[var(--accent-brand)]" />
-              精選特質互動校準
-            </h2>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => handleJumpToModule("checkup", "lab-mod-psych-suite")}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--accent-brand)]/40 bg-[var(--accent-brand-bg)] px-3 py-1 text-xs font-semibold text-[var(--accent-brand)] hover:border-[var(--accent-brand)] transition-colors cursor-pointer"
-          >
-            <Sparkles className="h-3.5 w-3.5" />
-            <span>前往三合一心理測驗 ({psychSuiteEval.irt.answeredTotal}/{psychSuiteEval.irt.totalQuestions})</span>
-          </button>
-        </div>
-
-        {true ? (
-          <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4 sm:p-5 space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-              <span className="text-[var(--text-muted)]">
-                作答進度 <strong className="text-[var(--text-main)]">{catSession.totalAnswered} / {catSession.maxItems}</strong> 題 · 推估精準度誤差 <strong className="text-[var(--accent-brand)]">{catSession.meanSe}</strong>
-              </span>
-              {catResponses.length > 0 && (
-                <button
-                  type="button"
-                  onClick={() => setCatResponses([])}
-                  className="text-[11.5px] text-[var(--text-muted)] hover:text-[var(--accent-brand)] underline"
-                >
-                  重新開始測評
-                </button>
-              )}
-            </div>
-
-            <div className="h-1.5 w-full rounded-full bg-[var(--border-strong)]/30 overflow-hidden">
-              <div
-                className="h-full rounded-full bg-[var(--accent-brand)] transition-all"
-                style={{ width: `${Math.min(100, (catSession.totalAnswered / catSession.maxItems) * 100)}%` }}
-              />
-            </div>
-
-            {catSession.isComplete || !catSession.nextItem ? (
-              <div className="rounded-xl border border-[var(--accent-brand)]/30 bg-[var(--accent-brand)]/10 p-4 flex items-start gap-3">
-                <CheckCircle2 className="w-5 h-5 text-[var(--accent-brand)] shrink-0 mt-0.5" />
-                <div className="space-y-1 text-xs">
-                  <div className="font-bold text-[var(--text-main)]">
-                    特質校準已完成（共 {catSession.totalAnswered} 題）
                   </div>
-                  <p className="text-[var(--text-muted)] leading-relaxed">
-                    已依你的回覆更新上方個人狀態圖。
-                  </p>
                 </div>
-              </div>
-            ) : (
-              <div className="space-y-3">
-                <div className="flex flex-wrap items-center gap-2 text-[11.5px]">
-                  <span className="rounded-full bg-[var(--accent-brand)]/15 text-[var(--accent-brand)] px-2.5 py-0.5 font-semibold">
-                    鎖定維度：{BEHAVIOR_AXES.find((a) => a.id === catSession.nextItem!.axis)?.label}
-                  </span>
-                  <span className="rounded-full bg-[var(--bg-card)] border border-[var(--border-strong)] text-[var(--text-muted)] px-2.5 py-0.5 font-mono">
-                    高鑑別度精選題
-                  </span>
-                </div>
-                <p className="text-sm sm:text-base font-medium text-[var(--text-main)] leading-relaxed">
-                  「{catSession.nextItem.prompt}」
-                </p>
-                <div className="grid grid-cols-5 gap-2">
-                  {LIKERT_LABELS.map((opt) => (
-                    <button
-                      key={opt.val}
-                      type="button"
-                      onClick={() => handleAnswerCat(opt.val)}
-                      className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card)] hover:border-[var(--accent-brand)] hover:bg-[var(--accent-brand)]/10 px-2 py-2.5 text-center transition-colors"
-                    >
-                      <div className="text-sm font-mono font-bold text-[var(--accent-brand)]">{opt.val}</div>
-                      <div className="text-[11.5px] text-[var(--text-muted)] mt-0.5">{opt.label}</div>
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
-        ) : null}
-
-        {/* ECR-R 6-Item Attachment Mini-Battery */}
-        <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4 space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="text-sm font-bold text-[var(--text-main)] flex items-center gap-2">
-              <HeartHandshake className="w-4 h-4 text-[var(--accent-gold)]" />
-              親密關係安全感快篩
-            </h3>
-            {attachmentResult && (
-              <span className="rounded-full bg-[var(--accent-gold)]/15 text-[var(--accent-gold)] px-2.5 py-0.5 text-xs font-semibold">
-                {attachmentResult.styleLabel}
-              </span>
-            )}
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            {ECR_R_MINI_ITEMS.map((item) => (
-              <div
-                key={item.id}
-                className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] p-3 space-y-2"
-              >
-                <p className="text-xs text-[var(--text-main)] leading-relaxed">{item.prompt}</p>
-                <div className="flex items-center gap-1.5">
-                  {([1, 2, 3, 4, 5] as const).map((n) => (
-                    <button
-                      key={n}
-                      type="button"
-                      onClick={() => setAttachmentAnswers((prev) => ({ ...prev, [item.id]: n }))}
-                      className={`flex-1 rounded-md py-1 text-[11.5px] font-mono border transition-colors ${
-                        attachmentAnswers[item.id] === n
-                          ? "border-[var(--accent-brand)] bg-[var(--accent-brand)] text-white font-bold"
-                          : "border-[var(--border-strong)] bg-[var(--bg-card-elevated)] text-[var(--text-muted)]"
-                      }`}
-                    >
-                      {n}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-          {attachmentResult && (
-            <div className="rounded-lg border border-[var(--accent-gold)]/30 bg-[var(--accent-gold)]/10 p-3 text-xs space-y-1">
-              <div className="font-semibold text-[var(--text-main)]">
-                依附焦慮 {attachmentResult.anxietyScore} · 依附逃避 {attachmentResult.avoidanceScore} —{" "}
-                {attachmentResult.styleLabel}
-              </div>
-              <p className="text-[var(--text-muted)] leading-relaxed">{attachmentResult.summary}</p>
-              <p className="text-[var(--text-main)] font-medium">
-                關係護欄：{attachmentResult.relationshipGuardrail}
-              </p>
+              </section>
             </div>
           )}
-        </div>
-      </section>
-
-      </div>
-      </div>
-      )}
-
-      {radarSubView === "rhythm" && (
-      <div className="space-y-6">
-      {/* Section 3: Append-Only Milestone Log + Softmax System Weights */}
-      <section id="lab-mod-cosinor" className="scroll-mt-24 grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div className="lg:col-span-7 antique-frame rounded-2xl p-5 sm:p-6 space-y-4">
-          <div>
-            <p className="text-[11.5px] tracking-[0.14em] uppercase text-[var(--accent-brand)] font-semibold">
-              03 · 人生重大里程碑
-            </p>
-            <h2 className="text-lg font-serif font-bold text-[var(--text-main)] mt-0.5 flex items-center gap-2">
-              <History className="w-4 h-4 text-[var(--accent-brand)]" />
-              人生里程碑共振日誌
-            </h2>
-          </div>
-
-          <form onSubmit={handleAddEvent} className="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
-            <input
-              type="number"
-              min={1950}
-              max={2035}
-              value={draftYear}
-              onChange={(e) => setDraftYear(Number(e.target.value))}
-              aria-label="事件年份"
-              className="sm:col-span-3 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] px-3 py-2 text-xs text-[var(--text-main)]"
-            />
-            <input
-              type="text"
-              value={draftTitle}
-              onChange={(e) => setDraftTitle(e.target.value)}
-              placeholder="例如：轉換跑道、創業啟動、重大合作..."
-              className="sm:col-span-9 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] px-3 py-2 text-xs text-[var(--text-main)]"
-            />
-            <select
-              value={draftDomain}
-              onChange={(e) => setDraftDomain(e.target.value as MilestoneResonanceEvent["domain"])}
-              aria-label="事件領域"
-              className="sm:col-span-4 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] px-3 py-2 text-xs text-[var(--text-main)]"
-            >
-              {Object.entries(DOMAIN_LABELS).map(([k, lbl]) => (
-                <option key={k} value={k}>
-                  {lbl}
-                </option>
-              ))}
-            </select>
-            <select
-              value={draftValence}
-              onChange={(e) =>
-                setDraftValence(Number(e.target.value) as MilestoneResonanceEvent["valence"])
-              }
-              aria-label="事件順逆強度"
-              className="sm:col-span-4 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] px-3 py-2 text-xs text-[var(--text-main)]"
-            >
-              {VALENCE_OPTIONS.map((opt) => (
-                <option key={opt.value} value={opt.value}>
-                  {opt.label}
-                </option>
-              ))}
-            </select>
-            <select
-              value={draftIntensity}
-              onChange={(e) =>
-                setDraftIntensity(Number(e.target.value) as MilestoneResonanceEvent["intensity"])
-              }
-              aria-label="影響權重"
-              className="sm:col-span-2 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] px-2 py-2 text-xs text-[var(--text-main)]"
-            >
-              {[1, 2, 3, 4, 5].map((n) => (
-                <option key={n} value={n}>
-                  強度 {n}
-                </option>
-              ))}
-            </select>
-            <button
-              type="submit"
-              className="sm:col-span-2 inline-flex items-center justify-center gap-1 rounded-lg bg-[var(--accent-brand)] px-3 py-2 text-xs font-semibold text-white hover:opacity-90"
-            >
-              <Plus className="w-3.5 h-3.5" />
-              記錄
-            </button>
-          </form>
-
-          {events.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-[var(--border-strong)] px-4 py-5 text-center text-xs text-[var(--text-muted)]">
-              還沒有記下里程碑。畢業、搬家、結婚、轉職，那些日子寫下來，流年對照更有感覺。
-            </div>
-          ) : (
-            <div className="space-y-2 lg:max-h-56 lg:overflow-y-auto lg:pr-1">
-              {events.map((ev) => (
-                <div
-                  key={ev.id}
-                  className="flex items-center justify-between gap-3 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] px-3 py-2 text-xs"
-                >
-                  <div className="min-w-0">
-                    <span className="font-mono font-bold text-[var(--accent-brand)] mr-2">{ev.year}</span>
-                    <span className="font-medium text-[var(--text-main)]">{ev.title}</span>
-                    <span className="ml-2 text-[11.5px] text-[var(--text-muted)]">
-                      {DOMAIN_LABELS[ev.domain]} · {ev.valence > 0 ? `+${ev.valence}` : ev.valence}
-                    </span>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setEvents((prev) => prev.filter((x) => x.id !== ev.id))}
-                    aria-label={`刪除 ${ev.title}`}
-                    className="text-[var(--text-muted)] hover:text-red-500 p-1"
-                  >
-                    <Trash2 className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-
-        <div className="lg:col-span-5 antique-frame rounded-2xl p-5 sm:p-6 space-y-4">
-          <div>
-            <p className="text-[11.5px] tracking-[0.14em] uppercase text-[var(--accent-brand)] font-semibold">
-              04 · 個人化十脈參考權重
-            </p>
-            <h2 className="text-lg font-serif font-bold text-[var(--text-main)] mt-0.5 flex items-center gap-2">
-              <GitBranch className="w-4 h-4 text-[var(--accent-brand)]" />
-              個人化十脈共振權重
-            </h2>
-          </div>
-
-          <div className="space-y-2.5">
-            {living.systemWeights.map((sw, idx) => (
-              <div
-                key={sw.system}
-                className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] px-3.5 py-2.5"
-              >
-                <div className="flex items-center justify-between text-xs">
-                  <div className="flex items-center gap-2">
-                    <span
-                      className={`inline-flex w-5 h-5 items-center justify-center rounded-full text-[11.5px] font-bold ${
-                        idx < 2
-                          ? "bg-[var(--accent-brand)] text-white"
-                          : "bg-[var(--bg-card)] text-[var(--text-muted)]"
-                      }`}
-                    >
-                      {idx + 1}
-                    </span>
-                    <span className="font-semibold text-[var(--text-main)]">{sw.name}</span>
-                    <span className="text-[11.5px] text-[var(--text-muted)]">{sw.tag}</span>
-                  </div>
-                  <span className="font-mono text-[var(--accent-brand)] font-semibold">
-                    {(sw.adaptedWeight * 100).toFixed(1)}%
-                  </span>
-                </div>
-                <div className="mt-1.5 flex items-center gap-2">
-                  <div className="flex-1 h-1.5 rounded-full bg-[var(--border-strong)]/30 overflow-hidden">
-                    <div
-                      className="h-full rounded-full bg-[var(--accent-brand)]"
-                      style={{ width: `${Math.min(100, sw.resonancePct)}%` }}
-                    />
-                  </div>
-                  <span className="text-[11.5px] text-[var(--text-muted)] shrink-0">
-                    共振 {sw.resonancePct}%
-                  </span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Section 4: Cosinor Chronobiology Rhythm + Formal SCM Counterfactual & Refutation Sandbox */}
-      <section id="lab-mod-scm" className="scroll-mt-24 antique-frame rounded-2xl p-5 sm:p-6 space-y-5">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div>
-            <p className="text-[11.5px] tracking-[0.14em] uppercase text-[var(--accent-brand)] font-semibold">
-              05 · 七日精力曲線與決定前模擬
-            </p>
-            <h2 className="text-lg font-serif font-bold text-[var(--text-main)] mt-0.5 flex items-center gap-2">
-              <Compass className="w-4 h-4 text-[var(--accent-brand)]" />
-              七日精力節律 × 重大決定前風險模擬
-            </h2>
-          </div>
-          <div className="flex flex-wrap gap-1.5">
-            {SCENARIO_BUTTONS.map((btn) => (
-              <button
-                key={btn.id}
-                type="button"
-                onClick={() => setScenario(btn.id)}
-                className={`rounded-full px-3 py-1.5 text-xs font-medium border transition-colors ${
-                  scenario === btn.id
-                    ? "border-[var(--accent-brand)] bg-[var(--accent-brand)] text-white"
-                    : "border-[var(--border-strong)] bg-[var(--bg-card-elevated)] text-[var(--text-main)]"
-                }`}
-              >
-                {btn.label}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Cosinor Rhythm Fitter */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4">
-          <div className="lg:col-span-6 space-y-3">
-            <div className="flex items-center justify-between text-xs">
-              <span className="font-bold text-[var(--text-main)] flex items-center gap-1.5">
-                <Activity className="w-3.5 h-3.5 text-[var(--accent-brand)]" />
-                七日精力起伏打卡
-              </span>
-              {energyCheckins.length < 3 && (
-                <button
-                  type="button"
-                  onClick={handleLoadSampleCosinor}
-                  className="text-[11.5px] text-[var(--accent-brand)] hover:underline"
-                >
-                  載入 5 日示範波形
-                </button>
-              )}
-            </div>
-            <form onSubmit={handleAddCheckin} className="flex flex-wrap items-center gap-2">
-              <select
-                value={checkinDay}
-                onChange={(e) => setCheckinDay(Number(e.target.value))}
-                aria-label="週期第幾天"
-                className="rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card)] px-2.5 py-1.5 text-xs text-[var(--text-main)]"
-              >
-                {[1, 2, 3, 4, 5, 6, 7].map((d) => (
-                  <option key={d} value={d}>
-                    週期 Day {d}
-                  </option>
-                ))}
-              </select>
-              <input
-                type="number"
-                min={10}
-                max={100}
-                value={checkinVal}
-                onChange={(e) => setCheckinVal(Number(e.target.value))}
-                aria-label="精力分數"
-                className="w-20 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card)] px-2.5 py-1.5 text-xs text-[var(--text-main)] font-mono"
-              />
-              <button
-                type="submit"
-                className="inline-flex items-center gap-1 rounded-lg bg-[var(--accent-brand)] px-3 py-1.5 text-xs font-semibold text-white"
-              >
-                <Plus className="w-3.5 h-3.5" />
-                打卡
-              </button>
-              {energyCheckins.length > 0 && (
-                <button
-                  type="button"
-                  onClick={() => setEnergyCheckins([])}
-                  className="text-[11.5px] text-[var(--text-muted)] hover:text-red-500 ml-auto"
-                >
-                  清空 ({energyCheckins.length})
-                </button>
-              )}
-            </form>
-            <p className="text-xs text-[var(--text-muted)] leading-relaxed">{cosinor.summary}</p>
-            {cosinor.status !== "fitted" && (
-              <div className="space-y-1.5">
-                <div className="flex justify-between text-[11.5px] text-[var(--text-muted)]">
-                  <span>快速選擇當下精力狀態（免滑桿）</span>
-                  <span className="font-mono font-bold text-[var(--accent-brand)]">{microEnergy} / 100</span>
-                </div>
-                <div className="grid grid-cols-5 gap-1.5">
-                  {[
-                    { val: 25, label: "低谷" },
-                    { val: 45, label: "微疲" },
-                    { val: 65, label: "平穩" },
-                    { val: 82, label: "順流" },
-                    { val: 95, label: "巔峰" },
-                  ].map((opt) => (
-                    <button
-                      key={opt.val}
-                      type="button"
-                      onClick={() => setMicroEnergy(opt.val)}
-                      className={`rounded-lg border py-1.5 text-[11.5px] font-semibold transition-colors cursor-pointer ${
-                        Math.abs(microEnergy - opt.val) <= 8
-                          ? "border-[var(--accent-brand)] bg-[var(--accent-brand)] text-white"
-                          : "border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] hover:border-[var(--accent-brand)]"
-                      }`}
-                    >
-                      {opt.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
-          <div className="lg:col-span-6 flex flex-col justify-center">
-            <QuantumWave3DCanvas cosinor={cosinor} checkins={energyCheckins} />
-          </div>
-        </div>
-
-
-
-        {/* SCM KPI Cards: Posture, ATE Uplift, Refutation Sensitivity */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4">
-            <div className="text-[11.5px] text-[var(--text-muted)]">當下行動節奏</div>
-            <div className="text-xl font-serif font-bold text-[var(--accent-brand)] mt-1">
-              {scmReport.posture}
-            </div>
-            <div className="text-xs text-[var(--text-muted)] mt-1">
-              共振指數 {scmReport.resonanceIndex}（宏觀 {scmReport.macroScore} × 微觀 {scmReport.microEnergy}）
-            </div>
-          </div>
-
-          <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4">
-            <div className="text-[11.5px] text-[var(--text-muted)]">設好界線後的順流幅度</div>
-            <div className="text-xl font-mono font-bold text-[var(--accent-brand)] mt-1">
-              +{scmReport.ateWithGuardrail} 分
-            </div>
-            <div className="text-xs text-[var(--text-muted)] mt-1">
-              衝動期望 {scmReport.expectedOutcomeImpulse} → 護欄期望{" "}
-              <strong className="text-[var(--text-main)]">{scmReport.expectedOutcomeGuarded}</strong>
-            </div>
-          </div>
-
-          <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4">
-            <div className="text-[11.5px] text-[var(--text-muted)] flex items-center gap-1">
-              <ShieldAlert className="w-3.5 h-3.5 text-[var(--accent-gold)]" />
-              變數翻轉警戒線
-            </div>
-            <div className="text-xl font-mono font-bold text-[var(--accent-gold)] mt-1">
-              {scmReport.unobservedConfounderFlipThreshold} 分
-            </div>
-            <div className="text-xs text-[var(--text-muted)] mt-1">{scmReport.refutationVerdict}</div>
-          </div>
-        </div>
-
-        <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4 space-y-2.5 text-xs">
-          <div className="font-bold text-[var(--text-main)] flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-[var(--accent-gold)]" />
-            盲點提醒與保護護欄（{scmReport.scenarioTitle} · 盲點風險 {scmReport.blindSpotRiskPct}%）
-          </div>
-          <p className="text-[var(--text-muted)] leading-relaxed">{scmReport.refutationSummary}</p>
-          <p className="text-[var(--text-main)] leading-relaxed">{scmReport.primaryBlindSpot}</p>
-          <div className="rounded-lg bg-[var(--accent-brand)]/10 border border-[var(--accent-brand)]/25 px-3 py-2 text-[var(--text-main)]">
-            {scmReport.cbtReframePrompt}
-          </div>
-          <ul className="space-y-1 text-[var(--text-muted)] list-disc pl-5 pt-1">
-            {scmReport.guardrails.map((g, i) => (
-              <li key={i}>{g}</li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      </div>
-      )}
-
-      {radarSubView === "decisions" && (
-      <div className="space-y-6">
-      {/* Section 5: Decision Intelligence */}
-      <NsCmV8IntelligenceCard analysis={analysis} living={living} />
-
-      {/* Section 6: NS-CM v9.0 N=1 Temporal Causal Discovery, BSTS CausalImpact, CATE Uplift & Robust Pareto */}
-      <NsCmV9FrontierCard analysis={analysis} living={living} />
-
-      </div>
-      )}
 
           <LabPillarFooterNav currentTab="radar" onSelectTab={handleSelectTab} />
         </div>
       )}
 
-      <LivingChartPsychModal
-        open={showPsychModal}
-        answers={psychSuiteAnswers}
-        evaluation={psychSuiteEval}
-        priorVector={prior.vector}
-        posteriorVector={living.posteriorVector}
-        onChangeAnswers={(next) => {
-          handleChangePsychSuite(next);
-          setHeroPulseSignal((n) => n + 1);
-        }}
-        onClose={() => setShowPsychModal(false)}
-        onSnoozeSession={() => {
-          try {
-            window.sessionStorage.setItem(PSYCH_MODAL_SNOOZE_SESSION_KEY, "1");
-          } catch {
-            // Ignore storage errors
-          }
-          setShowPsychModal(false);
-        }}
-        onOpenFullSuite={() => handleJumpToModule("checkup", "lab-mod-psych-suite")}
-        onGoForecast={() => {
-          setRadarSubView("forecast");
-          handleSelectTab("radar");
-        }}
-        onGoExplore={() => handleSelectTab("explore")}
-        onPulseAstrolabe={() => setHeroPulseSignal((n) => n + 1)}
-      />
-
-      <LivingChartMobileBottomNav activeTab={activeTab} onSelectTab={handleSelectTab} />
+      {showPsychModal && (
+        <LivingChartPsychModal
+          open={showPsychModal}
+          answers={psychSuiteAnswers}
+          evaluation={psychSuiteEval}
+          priorVector={prior.vector}
+          posteriorVector={living.posteriorVector}
+          onChangeAnswers={(next) => {
+            handleChangePsychSuite(next);
+            setHeroPulseSignal((n) => n + 1);
+          }}
+          onClose={() => setShowPsychModal(false)}
+          onSnoozeSession={() => {
+            try {
+              window.sessionStorage.setItem(PSYCH_MODAL_SNOOZE_SESSION_KEY, "1");
+            } catch {
+              // Ignore storage errors
+            }
+            setShowPsychModal(false);
+          }}
+          onOpenFullSuite={() => handleJumpToModule("checkup", "lab-mod-psych-suite")}
+          onGoForecast={() => {
+            setRadarSubView("forecast");
+            handleSelectTab("radar");
+          }}
+          onGoExplore={() => handleSelectTab("explore")}
+          onPulseAstrolabe={() => setHeroPulseSignal((n) => n + 1)}
+        />
+      )}
     </div>
   );
 }

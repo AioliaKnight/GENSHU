@@ -211,11 +211,11 @@ export function DailyBriefingCard({
             transition={{ duration: 0.22, ease: SONG_EASE }}
             className="space-y-3.5"
           >
-            {/* 12-Zodiac Horizontal Tactile Selector Strip */}
+            {/* 12-Zodiac Responsive Grid Selector (Zero Hidden Horizontal Scroll) */}
             <div
               role="radiogroup"
               aria-label="選擇星座檢視今日運勢"
-              className="flex items-center gap-1.5 overflow-x-auto pb-1 -mx-1 px-1 scrollbar-none"
+              className="grid grid-cols-4 sm:grid-cols-6 gap-1.5"
             >
               {ZODIAC_SIGNS.map((z) => {
                 const isSelected = z.id === selectedSignId;
@@ -227,9 +227,9 @@ export function DailyBriefingCard({
                     role="radio"
                     aria-checked={isSelected}
                     onClick={() => onSelectSign(z.id)}
-                    className={`shrink-0 px-2.5 py-1.5 rounded-xl border text-xs font-serif-editorial font-semibold inline-flex items-center gap-1 cursor-pointer transition-colors ${
+                    className={`min-h-[38px] px-2 py-1.5 rounded-lg border text-xs font-serif-editorial font-semibold inline-flex items-center justify-center gap-1 cursor-pointer transition-colors touch-manipulation active:scale-[0.97] ${
                       isSelected
-                        ? "bg-[var(--accent-brand-bg)] border-[var(--accent-brand)] text-[var(--accent-brand)] font-bold"
+                        ? "bg-[var(--accent-brand-bg)] border-[var(--accent-brand)] text-[var(--accent-brand)]"
                         : "surface-elevated border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-main)]"
                     }`}
                   >
@@ -237,7 +237,7 @@ export function DailyBriefingCard({
                       signId={z.id}
                       className={`w-3.5 h-3.5 shrink-0 ${isSelected ? "tone-brand" : "opacity-80"}`}
                     />
-                    <span>{z.shortName}</span>
+                    <span className="truncate">{z.shortName}</span>
                     {isNatal && (
                       <span
                         title="依你的出生日期對應本命太陽星座"
@@ -296,7 +296,7 @@ export function DailyBriefingCard({
                       <Link
                         href="/natal"
                         title={`前往西洋本命星盤檢視 ${safeSign.name} 與行星相位`}
-                        className="inline-flex items-center gap-1 font-serif-editorial font-bold text-sm text-[var(--text-main)] hover:text-[var(--accent-brand)] hover:underline underline-offset-2 transition-colors"
+                        className="inline-flex min-h-[40px] sm:min-h-[32px] items-center gap-1 px-1 -mx-1 rounded-md font-serif-editorial font-semibold text-sm text-[var(--text-main)] hover:text-[var(--accent-brand)] hover:underline underline-offset-2 transition-colors touch-manipulation"
                       >
                         <ZodiacGlyphIcon signId={safeSign.id} className="w-3.5 h-3.5 tone-brand shrink-0" />
                         <span>{safeSign.name}</span>
@@ -307,7 +307,7 @@ export function DailyBriefingCard({
                     </div>
                     <Link
                       href="/natal"
-                      className="inline-flex items-center gap-0.5 text-[11.5px] font-semibold tone-brand hover:underline underline-offset-2 shrink-0"
+                      className="inline-flex min-h-[40px] sm:min-h-[32px] items-center gap-0.5 px-2 -mx-2 rounded-lg text-[11.5px] font-semibold tone-brand hover:underline underline-offset-2 shrink-0 touch-manipulation"
                     >
                       <span>查看本命星盤</span>
                       <ChevronRight className="w-3.5 h-3.5" />

@@ -33,8 +33,11 @@
 | `/api/mcp` | GET/POST | 60／30 | POST 可選 Bearer | JSON-RPC 事實層 |
 | `/api/mcp-export` | POST | 25 | 公開 | 預設 `AiChartExportBundle`；可選 mode |
 | `/api/push/subscribe` | GET/POST | — | 公開 | VAPID 狀態／訂閱確認，路由不落地 |
+| `/api/story/admin/chapters` | GET/POST/DELETE | — | 管理員密鑰 | 《玄樞 起源》故事章節管理 API（後台管理用） |
 | `/api/supabase/health` | GET | — | 公開 | JWKS 與可選 `user_profiles` 探測 |
 | `/api/tarot` | POST | 40 | 公開 | 上限 16 KB |
+| `/api/webhooks/newebpay` | POST | 60 | 藍新 TradeSha | 藍新金流背景通知回調（商店審核完成前不宣稱上線） |
+| `/api/webhooks/newebpay/return` | POST/GET | 60 | 藍新 TradeSha | 藍新金流付款完成導回頁處理 |
 | `/api/webhooks/stripe` | POST | 60 | Stripe-Signature | 原始本文上限 262144 B |
 
 `/auth/callback` 是 Supabase PKCE 交換，不在 `src/app/api/`。

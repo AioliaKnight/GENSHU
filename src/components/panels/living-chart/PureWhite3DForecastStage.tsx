@@ -7,7 +7,7 @@ import type { UnifiedAnalysisResponse } from "@/lib/types";
 import type {
   CosinorRhythmResult,
   BayesianLivingChartResult,
-} from "@/lib/engines/computationalMetaphysicsEngine";
+} from "@/lib/engines/living-chart/computationalMetaphysicsEngine";
 import {
   buildPredictiveForecastBundle,
   FORECAST_ENGINE_VERSION,

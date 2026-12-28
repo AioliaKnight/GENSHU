@@ -40,6 +40,7 @@ import {
   THREE_NEGATIVE_VEILS,
 } from "./kabbalahTreeDB";
 import { SACRED_GEMATRIA_LEXICON, SEFER_YETZIRAH_22_PATHS, SEFER_YETZIRAH_SEPHIROTH_10_DB } from "./kabbalahGematriaLexiconDB";
+import { RAMAK_LETTER_OPERATIONS_8_DB, QLIPHOTH_SHADOW_10_DB, ZOHAR_BAHIR_CANON_12_DB } from "./kabbalahClassicsDeepDB";
 import { SEPHIROTH_YETZIRAH_AGRIPPA_DB } from "./kabbalahPlainGuideDB";
 import { KANGXI_CHAR_DB, NUMEROLOGY_81_DB, SHUOWEN_KANGXI_RADICAL_ETYMOLOGY_DB } from "./kangxiAnd81DB";
 import { SANCAI_125_DB, ZODIAC_RADICAL_RULES } from "./nameologyDeepDB";
@@ -81,19 +82,19 @@ import {
   BIFA_FU_HUNDRED_DB,
   DALIUREN_ZHINAN_CORE_DB,
 } from "./daliurenCanonDB";
-import { VIMSHOTTARI_9_DASHAS_DB, VIMSHOTTARI_ANTARDASHA_GUIDE_DB } from "./vedicDasha9DB";
+import { VIMSHOTTARI_9_DASHAS_DB, VIMSHOTTARI_ANTARDASHA_GUIDE_DB, VEDIC_SHADBALA_ASHTAKAVARGA_12_DB } from "./vedicDasha9DB";
 import { VEDIC_CLASSICAL_YOGAS_22_DB } from "./vedicClassicalYogasDB";
 import { ZIWEI_DUAL_STAR_24_DB } from "./ziweiDualStar24DB";
 import { ZIWEI_SIXTY_STAR_SYSTEMS_DB } from "./ziweiSixtyStarSystemsDB";
 import { MANGPAI_FIVE_ZUOGONG_DB, YUANHAI_QIANLI_12_VERSES } from "./baziMangpaiZuogongCanonDB";
 import { BONATTI_6_CONSIDERATIONS_DB, DOROTHEUS_TRIPLICITY_4_DB, LILLY_HOUSE_RULER_12_DB, LILLY_CONDITION_DB, PTOLEMY_ASHMAND_CONDITION_DB } from "./astroDorotheusLillyCanonDB";
 import { ATMAKARAKA_7_SOUL_LESSONS_DB, JAIMINI_7_KARAKA_ROLES_DB, JAIMINI_KARAKA_PLANET_READINGS_DB } from "./vedicJaiminiKarakasDB";
-import { CLASSICAL_DIGNITY_CANON_DB, SECT_CANON_DB } from "./astroDignitySectDB";
+import { CLASSICAL_DIGNITY_CANON_DB, SECT_CANON_DB, FLATLIB_TRADITIONAL_TECHNIQUES_12_DB } from "./astroDignitySectDB";
 import { TAROT_78_YES_NO_TIMING } from "./tarotYesNoTimingDB";
 import { BINDRUNE_RUNE_POEM_24 } from "./bindruneCatalogDB";
 import { ICHING_TRANSFORM_READINGS_DB } from "./ichingTransformDB";
 import { HUANGJINCE_6_DOMAINS_DB, JIAOSHI_YILIN_16_IMAGES_DB, JIAOSHI_YILIN_CROSS_DB } from "./ichingHuangjinceYilinDB";
-import { XIEJI_12_JIANCHU_DB, XIEJI_CORE_PASSAGES_DB, YANGZHAI_SANYAO_8_DB } from "./fengShuiXiejiSanyaoDB";
+import { XIEJI_12_JIANCHU_DB, XIEJI_CORE_PASSAGES_DB, YANGZHAI_SANYAO_8_DB, TIANYUJING_HANLONG_12_DB } from "./fengShuiXiejiSanyaoDB";
 import { QIANLI_10_TENGOD_CANONS, ZAOHUA_10_DAYMASTER_CANONS } from "./baziQianliZaohuaCanonDB";
 import { TAIWEI_GUSUI_20_CANONS, TAIWEI_GUSUI_DEEP_CANONS } from "./ziweiTaiweiGusuiCanonDB";
 import { VALENS_BONATTI_18_CANONS, AGRIPPA_PLANETARY_7_DB } from "./astroValensBonattiCanonDB";
@@ -137,9 +138,19 @@ import {
   HUOZHULIN_CORE_DB,
   BUFA_XIANGKAO_CORE_DB,
   YIYIN_CORE_DB,
+  JINGSHI_YIZHUAN_12_DB,
 } from "./ichingClassicsCanonDB";
 import { GENE_KEYS_64_DB } from "./geneKeys64DB";
 import { ELDER_FUTHARK_24 } from "./runesElderFutharkDB";
+import { QIZHENG_ELEVEN_STARS_DB, QIZHENG_CANON_RULES_12_DB } from "./qizhengSiyuCanonDB";
+import { YANGGONG_NINE_STAR_DRAGONS_DB, YANGGONG_LANDFORM_RULES_12_DB } from "./fengShuiYangGongCanonDB";
+import { LIUYAO_YONGSHEN_15_DB, LIUYAO_SIX_SPIRITS_12_DB, LIUYAO_IRON_RULES_12_DB } from "./liuyaoNajiaCanonDB";
+import { VEDIC_DIVISIONAL_CHARTS_12_DB, VEDIC_BHAVA_STRENGTH_12_DB } from "./vedicDivisionalShadbalaDB";
+import { VEDIC_TARABALA_9_DB, VEDIC_CHANDRABALA_12_DB, VEDIC_PANCHANG_HORA_7_DB } from "./vedicTarabalaMuhurthaDB";
+import { ZODIACAL_RELEASING_12_SIGNS_DB, ZODIACAL_RELEASING_CONCEPTS_8_DB } from "./hellenisticZodiacalReleasingDB";
+import { HD_TWELVE_PROFILES_DEEP_DB, HD_CIRCUITRY_7_DB, HD_VARIABLES_CORE_8_DB } from "./humanDesignLinesAndVariablesDB";
+import { TAROT_COURT_ARCHETYPES_16_DB, TAROT_ELEMENTAL_DIGNITIES_12_DB } from "./tarotCourtAndSpreadArchetypesDB";
+import { BAZI_TEN_ORTHODOX_PATTERNS_DB, BAZI_SPECIAL_PATTERNS_10_DB } from "./baziGejuAndYongShenCasesDB";
 import { GLOSSARY_LIST } from "../glossary";
 import { PLAIN_TERM_DICTIONARY } from "../plainGuides";
 
@@ -2515,6 +2526,642 @@ export function searchUnifiedKnowledge(rawQuery: string, limit = 18): UnifiedSea
         subtitle: row.shuowenGloss,
         snippet: `${row.kangxiGloss} ${row.namingHint}`,
         targetTab: "glossary",
+      });
+    }
+  }
+
+  for (const row of TIANYUJING_HANLONG_12_DB) {
+    if (
+      row.title.includes(q) ||
+      row.book.includes(q) ||
+      row.classicalQuote.includes(q) ||
+      row.plainInterpretation.includes(q) ||
+      row.modernSpaceTip.includes(q) ||
+      q.includes("天玉經") ||
+      q.includes("撼龍經") ||
+      q.includes("楊筠松") ||
+      q.includes("三卦")
+    ) {
+      hits.push({
+        id: `tyhl-${row.ruleId}`,
+        source: row.citation,
+        title: `${row.book} · ${row.title}`,
+        subtitle: row.classicalQuote,
+        snippet: `${row.plainInterpretation} ${row.modernSpaceTip}`,
+        targetTab: "cycles",
+      });
+    }
+  }
+
+  for (const row of JINGSHI_YIZHUAN_12_DB) {
+    if (
+      row.title.includes(q) ||
+      row.citation.includes(q) ||
+      row.classicalQuote.includes(q) ||
+      row.plainInterpretation.includes(q) ||
+      q.includes("京氏易傳") ||
+      q.includes("京房") ||
+      q.includes("飛伏") ||
+      q.includes("游魂") ||
+      q.includes("歸魂")
+    ) {
+      hits.push({
+        id: `jsyz-${row.ruleId}`,
+        source: row.citation,
+        title: `京氏易傳 · ${row.title}`,
+        subtitle: row.classicalQuote,
+        snippet: row.plainInterpretation,
+        targetTab: "iching",
+      });
+    }
+  }
+
+  for (const row of FLATLIB_TRADITIONAL_TECHNIQUES_12_DB) {
+    if (
+      row.title.toLowerCase().includes(q) ||
+      row.category.includes(q) ||
+      row.plainMeaning.toLowerCase().includes(q) ||
+      row.practicalTip.includes(q) ||
+      q.includes("喜樂宮") ||
+      q.includes("映點") ||
+      q.includes("antiscia") ||
+      q.includes("cazimi") ||
+      q.includes("almuten") ||
+      q.includes("日心") ||
+      q.includes("灼傷")
+    ) {
+      hits.push({
+        id: `trad-${row.ruleId}`,
+        source: row.sourceBook,
+        title: `古典占星 · ${row.title}`,
+        subtitle: row.category,
+        snippet: `${row.plainMeaning} ${row.practicalTip}`,
+        targetTab: "cycles",
+      });
+    }
+  }
+
+  for (const row of VEDIC_SHADBALA_ASHTAKAVARGA_12_DB) {
+    if (
+      row.title.toLowerCase().includes(q) ||
+      row.category.toLowerCase().includes(q) ||
+      row.plainMeaning.toLowerCase().includes(q) ||
+      row.modernTip.includes(q) ||
+      q.includes("shadbala") ||
+      q.includes("ashtakavarga") ||
+      q.includes("六力") ||
+      q.includes("八分點數") ||
+      q.includes("九分盤") ||
+      q.includes("十分盤") ||
+      q.includes("吠陀")
+    ) {
+      hits.push({
+        id: `vdadv-${row.ruleId}`,
+        source: row.citation,
+        title: `吠陀占星 · ${row.title}`,
+        subtitle: row.category,
+        snippet: `${row.plainMeaning} ${row.modernTip}`,
+        targetTab: "cycles",
+      });
+    }
+  }
+
+  for (const row of QIZHENG_ELEVEN_STARS_DB) {
+    if (
+      row.starName.includes(q) ||
+      row.category.includes(q) ||
+      row.classicalQuote.includes(q) ||
+      row.plainInterpretation.includes(q) ||
+      row.modernGuidance.includes(q) ||
+      q.includes("七政") ||
+      q.includes("四餘") ||
+      q.includes("紫氣") ||
+      q.includes("月孛") ||
+      q.includes("羅睺") ||
+      q.includes("計都")
+    ) {
+      hits.push({
+        id: `qzstar-${row.ruleId}`,
+        source: row.citation,
+        title: `七政四餘 · ${row.starName}`,
+        subtitle: `${row.category} · ${row.dignityPalaces}`,
+        snippet: `${row.plainInterpretation} ${row.modernGuidance}`,
+        targetTab: "cycles",
+      });
+    }
+  }
+
+  for (const row of QIZHENG_CANON_RULES_12_DB) {
+    if (
+      row.title.includes(q) ||
+      row.axis.includes(q) ||
+      row.classicalQuote.includes(q) ||
+      row.plainInterpretation.includes(q) ||
+      q.includes("七政四餘") ||
+      q.includes("恩用仇難") ||
+      q.includes("命度") ||
+      q.includes("洞微") ||
+      q.includes("星學大成")
+    ) {
+      hits.push({
+        id: `qzrule-${row.ruleId}`,
+        source: row.citation,
+        title: `七政四餘 · ${row.title}`,
+        subtitle: row.classicalQuote,
+        snippet: `${row.plainInterpretation} ${row.actionTip}`,
+        targetTab: "cycles",
+      });
+    }
+  }
+
+  for (const row of YANGGONG_NINE_STAR_DRAGONS_DB) {
+    if (
+      row.starName.includes(q) ||
+      row.landformShape.includes(q) ||
+      row.classicalQuote.includes(q) ||
+      row.plainInterpretation.includes(q) ||
+      row.modernUrbanMapping.includes(q) ||
+      q.includes("九星行龍") ||
+      q.includes("撼龍經") ||
+      q.includes("楊公")
+    ) {
+      hits.push({
+        id: `ygd-${row.ruleId}`,
+        source: row.citation,
+        title: `楊公九星 · ${row.starName}`,
+        subtitle: row.landformShape,
+        snippet: `${row.plainInterpretation} ${row.spaceTip}`,
+        targetTab: "cycles",
+      });
+    }
+  }
+
+  for (const row of YANGGONG_LANDFORM_RULES_12_DB) {
+    if (
+      row.title.includes(q) ||
+      row.domain.includes(q) ||
+      row.classicalQuote.includes(q) ||
+      row.plainInterpretation.includes(q) ||
+      q.includes("疑龍經") ||
+      q.includes("青囊奧語") ||
+      q.includes("形巒") ||
+      q.includes("水口") ||
+      q.includes("明堂")
+    ) {
+      hits.push({
+        id: `ygr-${row.ruleId}`,
+        source: row.citation,
+        title: `楊公風水 · ${row.title}`,
+        subtitle: row.classicalQuote,
+        snippet: `${row.plainInterpretation} ${row.actionTip}`,
+        targetTab: "cycles",
+      });
+    }
+  }
+
+  for (const row of LIUYAO_YONGSHEN_15_DB) {
+    if (
+      row.relative.includes(q) ||
+      row.domain.includes(q) ||
+      row.classicalQuote.includes(q) ||
+      row.plainInterpretation.includes(q) ||
+      q.includes("六爻") ||
+      q.includes("用神") ||
+      q.includes("六親") ||
+      q.includes("卜筮正宗")
+    ) {
+      hits.push({
+        id: `lyy-${row.ruleId}`,
+        source: row.citation,
+        title: `納甲六爻 · ${row.relative}（${row.domain}）`,
+        subtitle: row.classicalQuote,
+        snippet: `${row.plainInterpretation} ${row.readCheckpoints}`,
+        targetTab: "iching",
+      });
+    }
+  }
+
+  for (const row of LIUYAO_SIX_SPIRITS_12_DB) {
+    if (
+      row.spirit.includes(q) ||
+      row.relative.includes(q) ||
+      row.classicalQuote.includes(q) ||
+      row.plainInterpretation.includes(q) ||
+      q.includes("六神") ||
+      q.includes("青龍") ||
+      q.includes("朱雀") ||
+      q.includes("勾陳") ||
+      q.includes("螣蛇") ||
+      q.includes("白虎") ||
+      q.includes("玄武")
+    ) {
+      hits.push({
+        id: `lys-${row.ruleId}`,
+        source: row.citation,
+        title: `六爻六神 · ${row.spirit}臨${row.relative}`,
+        subtitle: row.classicalQuote,
+        snippet: `${row.plainInterpretation} ${row.actionTip}`,
+        targetTab: "iching",
+      });
+    }
+  }
+
+  for (const row of LIUYAO_IRON_RULES_12_DB) {
+    if (
+      row.title.includes(q) ||
+      row.category.includes(q) ||
+      row.classicalQuote.includes(q) ||
+      row.plainInterpretation.includes(q) ||
+      q.includes("旬空") ||
+      q.includes("月破") ||
+      q.includes("暗動") ||
+      q.includes("進神") ||
+      q.includes("退神") ||
+      q.includes("反吟") ||
+      q.includes("伏吟")
+    ) {
+      hits.push({
+        id: `lyr-${row.ruleId}`,
+        source: row.citation,
+        title: `六爻心法 · ${row.title}`,
+        subtitle: row.classicalQuote,
+        snippet: `${row.plainInterpretation} ${row.actionTip}`,
+        targetTab: "iching",
+      });
+    }
+  }
+
+  for (const row of VEDIC_DIVISIONAL_CHARTS_12_DB) {
+    if (
+      row.vargaCode.toLowerCase().includes(q) ||
+      row.sanskritName.toLowerCase().includes(q) ||
+      row.zhName.includes(q) ||
+      row.lifeDomain.includes(q) ||
+      row.plainInterpretation.includes(q) ||
+      q.includes("分盤") ||
+      q.includes("varga") ||
+      q.includes("navamsha") ||
+      q.includes("dasamsha")
+    ) {
+      hits.push({
+        id: `vdv-${row.ruleId}`,
+        source: row.citation,
+        title: `吠陀分盤 · ${row.vargaCode} ${row.zhName}`,
+        subtitle: `${row.sanskritName} · ${row.lifeDomain}`,
+        snippet: `${row.plainInterpretation} ${row.modernApplication}`,
+        targetTab: "cycles",
+      });
+    }
+  }
+
+  for (const row of VEDIC_BHAVA_STRENGTH_12_DB) {
+    if (
+      row.sanskritName.toLowerCase().includes(q) ||
+      row.zhName.includes(q) ||
+      row.houseClass.toLowerCase().includes(q) ||
+      row.plainInterpretation.includes(q) ||
+      q.includes("bhava") ||
+      q.includes("角宮") ||
+      q.includes("三方宮") ||
+      q.includes("成長宮")
+    ) {
+      hits.push({
+        id: `vdb-${row.ruleId}`,
+        source: row.citation,
+        title: `吠陀十二宮 · ${row.zhName}`,
+        subtitle: `${row.houseClass}（Ashtakavarga 基準 ${row.ashtakavargaThreshold} 分）`,
+        snippet: `${row.plainInterpretation} ${row.actionTip}`,
+        targetTab: "cycles",
+      });
+    }
+  }
+
+  for (const row of TAROT_COURT_ARCHETYPES_16_DB) {
+    if (
+      row.zhName.includes(q) ||
+      row.enName.toLowerCase().includes(q) ||
+      row.doubleElement.toLowerCase().includes(q) ||
+      row.archetypeTitle.includes(q) ||
+      row.coreTrait.includes(q) ||
+      row.shadowLoop.includes(q) ||
+      q.includes("宮廷牌") ||
+      q.includes("侍者") ||
+      q.includes("騎士") ||
+      q.includes("皇后") ||
+      q.includes("國王")
+    ) {
+      hits.push({
+        id: `tcrt-${row.ruleId}`,
+        source: row.citation,
+        title: `塔羅宮廷 · ${row.zhName}（${row.archetypeTitle}）`,
+        subtitle: `${row.enName} · ${row.doubleElement}`,
+        snippet: `${row.coreTrait} ${row.careerAndAction}`,
+        targetTab: "tarot78",
+      });
+    }
+  }
+
+  for (const row of TAROT_ELEMENTAL_DIGNITIES_12_DB) {
+    if (
+      row.pairLabel.includes(q) ||
+      row.interaction.includes(q) ||
+      row.classicalPrinciple.includes(q) ||
+      row.plainReading.includes(q) ||
+      q.includes("元素尊貴") ||
+      q.includes("元素交互")
+    ) {
+      hits.push({
+        id: `tdig-${row.ruleId}`,
+        source: row.citation,
+        title: `塔羅元素尊貴 · ${row.pairLabel}`,
+        subtitle: `${row.interaction} · ${row.classicalPrinciple}`,
+        snippet: `${row.plainReading} ${row.spreadTip}`,
+        targetTab: "tarot78",
+      });
+    }
+  }
+
+  for (const row of BAZI_TEN_ORTHODOX_PATTERNS_DB) {
+    if (
+      row.patternName.includes(q) ||
+      row.tenGod.includes(q) ||
+      row.classicalQuote.includes(q) ||
+      row.successCondition.includes(q) ||
+      row.rescueXiangShen.includes(q) ||
+      q.includes("正格") ||
+      q.includes("相神") ||
+      q.includes("救應") ||
+      q.includes("子平真詮")
+    ) {
+      hits.push({
+        id: `bgo-${row.ruleId}`,
+        source: row.citation,
+        title: `子平十正格 · ${row.patternName}`,
+        subtitle: `成格：${row.successCondition}`,
+        snippet: `救應：${row.rescueXiangShen} 現代對應：${row.modernCareerArchetype}`,
+        targetTab: "jiazi",
+      });
+    }
+  }
+
+  for (const row of BAZI_SPECIAL_PATTERNS_10_DB) {
+    if (
+      row.patternName.includes(q) ||
+      row.category.includes(q) ||
+      row.classicalQuote.includes(q) ||
+      row.plainInterpretation.includes(q) ||
+      q.includes("專旺") ||
+      q.includes("從格") ||
+      q.includes("曲直") ||
+      q.includes("炎上") ||
+      q.includes("稼穡") ||
+      q.includes("從革") ||
+      q.includes("潤下") ||
+      q.includes("通關")
+    ) {
+      hits.push({
+        id: `bgs-${row.ruleId}`,
+        source: row.citation,
+        title: `八字變格與通關 · ${row.patternName}`,
+        subtitle: row.classicalQuote,
+        snippet: `${row.plainInterpretation} 順勢：${row.favorableFlow}`,
+        targetTab: "jiazi",
+      });
+    }
+  }
+
+  for (const row of RAMAK_LETTER_OPERATIONS_8_DB) {
+    if (
+      row.term.toLowerCase().includes(q) ||
+      row.zhTitle.includes(q) ||
+      row.hebrew.includes(q) ||
+      row.plainExplanation.includes(q) ||
+      q.includes("石榴園") ||
+      q.includes("拉馬克") ||
+      q.includes("albam") ||
+      q.includes("atbash") ||
+      q.includes("tzeruf") ||
+      q.includes("notarikon") ||
+      q.includes("pardes") ||
+      q.includes("卡巴拉")
+    ) {
+      hits.push({
+        id: `kbm-${row.ruleId}`,
+        source: row.citation,
+        title: `卡巴拉字法 · ${row.zhTitle}（${row.term}）`,
+        subtitle: `${row.hebrew} · ${row.classicalExample}`,
+        snippet: `${row.plainExplanation} ${row.modernUse}`,
+        targetTab: "glossary",
+      });
+    }
+  }
+
+  for (const row of QLIPHOTH_SHADOW_10_DB) {
+    if (
+      row.sephirahZh.includes(q) ||
+      row.qliphahName.toLowerCase().includes(q) ||
+      row.qliphahZh.includes(q) ||
+      row.shadowPattern.includes(q) ||
+      q.includes("qliphoth") ||
+      q.includes("陰影殼") ||
+      q.includes("殼層") ||
+      q.includes("卡巴拉")
+    ) {
+      hits.push({
+        id: `kbq-${row.ruleId}`,
+        source: row.citation,
+        title: `卡巴拉陰影覺察 · ${row.sephirahZh} × ${row.qliphahZh}`,
+        subtitle: `${row.qliphahName} · ${row.shadowPattern}`,
+        snippet: `日常觸發：${row.dailyTrigger} 修復練習：${row.tikkunGrounding}`,
+        targetTab: "glossary",
+      });
+    }
+  }
+
+  for (const row of ZOHAR_BAHIR_CANON_12_DB) {
+    if (
+      row.book.toLowerCase().includes(q) ||
+      row.title.includes(q) ||
+      row.classicalQuote.includes(q) ||
+      row.plainInterpretation.includes(q) ||
+      q.includes("光輝之書") ||
+      q.includes("zohar") ||
+      q.includes("光明之書") ||
+      q.includes("bahir") ||
+      q.includes("生命之樹") ||
+      q.includes("卡巴拉")
+    ) {
+      hits.push({
+        id: `kbz-${row.ruleId}`,
+        source: row.citation,
+        title: `${row.book} · ${row.title}`,
+        subtitle: row.classicalQuote,
+        snippet: `${row.plainInterpretation} ${row.modernPractice}`,
+        targetTab: "glossary",
+      });
+    }
+  }
+
+  for (const row of VEDIC_TARABALA_9_DB) {
+    if (
+      row.sanskrit.toLowerCase().includes(q) ||
+      row.zhName.includes(q) ||
+      row.plainMeaning.includes(q) ||
+      row.bestFor.includes(q) ||
+      q.includes("tarabala") ||
+      q.includes("九星宿") ||
+      q.includes("擇時") ||
+      q.includes("吠陀")
+    ) {
+      hits.push({
+        id: `vtt-${row.ruleId}`,
+        source: row.citation,
+        title: `吠陀九宿擇時 · 第 ${row.taraNumber} 宿 ${row.zhName}`,
+        subtitle: `${row.sanskrit} · ${row.rhythmTier}（${row.score} 分）`,
+        snippet: `${row.plainMeaning} 宜：${row.bestFor}`,
+        targetTab: "cycles",
+      });
+    }
+  }
+
+  for (const row of VEDIC_CHANDRABALA_12_DB) {
+    if (
+      row.plainMeaning.includes(q) ||
+      row.actionTip.includes(q) ||
+      q.includes("chandrabala") ||
+      q.includes("月宮") ||
+      q.includes("chandrashtama")
+    ) {
+      hits.push({
+        id: `vtc-${row.ruleId}`,
+        source: row.citation,
+        title: `吠陀月位 · 第 ${row.houseFromNatalMoon} 月宮（${row.rhythmTier}）`,
+        subtitle: row.plainMeaning,
+        snippet: row.actionTip,
+        targetTab: "cycles",
+      });
+    }
+  }
+
+  for (const row of VEDIC_PANCHANG_HORA_7_DB) {
+    if (
+      row.zhName.includes(q) ||
+      row.sanskrit.toLowerCase().includes(q) ||
+      row.bestActivities.includes(q) ||
+      q.includes("hora") ||
+      q.includes("行星值時")
+    ) {
+      hits.push({
+        id: `vth-${row.ruleId}`,
+        source: row.citation,
+        title: `印度行星值時 · ${row.zhName}`,
+        subtitle: row.bestActivities,
+        snippet: row.pacingTip,
+        targetTab: "cycles",
+      });
+    }
+  }
+
+  for (const row of ZODIACAL_RELEASING_12_SIGNS_DB) {
+    if (
+      row.signZh.includes(q) ||
+      row.signEn.toLowerCase().includes(q) ||
+      row.spiritChapterTheme.includes(q) ||
+      row.fortuneChapterTheme.includes(q) ||
+      q.includes("黃道解放") ||
+      q.includes("zodiacal releasing") ||
+      q.includes("valens")
+    ) {
+      hits.push({
+        id: `zrs-${row.ruleId}`,
+        source: row.citation,
+        title: `希臘黃道解放運 · ${row.signZh}（${row.minorYears} 年章）`,
+        subtitle: row.spiritChapterTheme,
+        snippet: `${row.fortuneChapterTheme} ${row.actionGuidance}`,
+        targetTab: "cycles",
+      });
+    }
+  }
+
+  for (const row of ZODIACAL_RELEASING_CONCEPTS_8_DB) {
+    if (
+      row.term.toLowerCase().includes(q) ||
+      row.zhTitle.includes(q) ||
+      row.plainInterpretation.includes(q) ||
+      q.includes("解縛") ||
+      q.includes("巔峰角宮") ||
+      q.includes("精神點") ||
+      q.includes("黃道解放")
+    ) {
+      hits.push({
+        id: `zrc-${row.ruleId}`,
+        source: row.citation,
+        title: `希臘解放運心法 · ${row.zhTitle}`,
+        subtitle: `${row.term} · ${row.classicalRule}`,
+        snippet: `${row.plainInterpretation} ${row.modernUse}`,
+        targetTab: "cycles",
+      });
+    }
+  }
+
+  for (const row of HD_TWELVE_PROFILES_DEEP_DB) {
+    if (
+      row.profileCode.includes(q) ||
+      row.zhTitle.includes(q) ||
+      row.workAndStartupEdge.includes(q) ||
+      q.includes("人生角色") ||
+      q.includes("人類圖")
+    ) {
+      hits.push({
+        id: `hdp-${row.ruleId}`,
+        source: "《人類圖全書・十二人生角色實戰》",
+        title: `人類圖角色 · ${row.profileCode} ${row.zhTitle}`,
+        subtitle: row.workAndStartupEdge,
+        snippet: `${row.collaborationStyle} 提醒：${row.watchout}`,
+        targetTab: "numhd",
+      });
+    }
+  }
+
+  for (const row of HD_CIRCUITRY_7_DB) {
+    if (
+      row.zhName.includes(q) ||
+      row.groupZh.includes(q) ||
+      row.coreTheme.includes(q) ||
+      row.workValue.includes(q) ||
+      q.includes("迴路") ||
+      q.includes("家族迴路") ||
+      q.includes("集體迴路") ||
+      q.includes("個體迴路") ||
+      q.includes("人類圖")
+    ) {
+      hits.push({
+        id: `hdc-${row.ruleId}`,
+        source: "《人類圖全書・七大能量迴路》",
+        title: `人類圖迴路 · ${row.zhName}`,
+        subtitle: `${row.groupZh} · ${row.coreTheme}`,
+        snippet: `${row.workValue} 平衡：${row.balanceTip}`,
+        targetTab: "numhd",
+      });
+    }
+  }
+
+  for (const row of HD_VARIABLES_CORE_8_DB) {
+    if (
+      row.arrow.includes(q) ||
+      row.zhTitle.includes(q) ||
+      row.plainMeaning.includes(q) ||
+      q.includes("四箭頭") ||
+      q.includes("phs") ||
+      q.includes("變數")
+    ) {
+      hits.push({
+        id: `hdv-${row.ruleId}`,
+        source: "《人類圖全書・四箭頭生活變數》",
+        title: `人類圖變數 · ${row.arrow}（${row.zhTitle}）`,
+        subtitle: row.tonePair,
+        snippet: `${row.plainMeaning} 日常：${row.dailyHabit}`,
+        targetTab: "numhd",
       });
     }
   }

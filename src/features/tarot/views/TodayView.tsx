@@ -290,13 +290,12 @@ export function TodayView() {
           </div>
         </div>
 
-        {/* Mobile compact ritual controls + Soundscape pills */}
-        <div className="relative">
-        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5 pr-6">
+        {/* Mobile compact ritual controls + Soundscape pills (Zero hidden horizontal scroll) */}
+        <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={handleToggleBreath}
-            className={`sm:hidden inline-flex items-center gap-1.5 px-3 min-h-[36px] rounded-[3px] text-[12.5px] font-medium border whitespace-nowrap shrink-0 transition-colors touch-manipulation ${
+            className={`sm:hidden inline-flex items-center gap-1.5 px-3 min-h-[40px] rounded-[3px] text-[12.5px] font-medium border whitespace-nowrap shrink-0 transition-colors touch-manipulation ${
               breathing
                 ? "bg-[#284664] text-[#f7f2e8] border-[var(--gold-on-dark)]/45"
                 : "bg-[var(--bg-reading-well)] text-[var(--text-secondary)] border-[var(--border-subtle)]"
@@ -314,7 +313,7 @@ export function TodayView() {
                 onClick={() =>
                   active ? toggleAmbient() : selectAmbientTrack(track.id)
                 }
-                className={`inline-flex items-center gap-1.5 px-3 min-h-[36px] rounded-[3px] text-[12.5px] font-medium border whitespace-nowrap transition-colors touch-manipulation shrink-0 ${
+                className={`inline-flex items-center gap-1.5 px-3 min-h-[40px] sm:min-h-[36px] rounded-[3px] text-[12.5px] font-medium border whitespace-nowrap transition-colors touch-manipulation shrink-0 ${
                   active
                     ? "bg-[#284664] text-[#f7f2e8] border-[var(--gold-on-dark)]/45"
                     : "bg-[var(--bg-reading-well)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:border-[var(--border-strong)] hover:text-[var(--text-main)]"
@@ -329,11 +328,6 @@ export function TodayView() {
               </button>
             );
           })}
-        </div>
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-[var(--bg-card)] to-transparent sm:hidden"
-          />
         </div>
 
         {/* Expandable Concentric Breathing Ring (appears only while active) */}

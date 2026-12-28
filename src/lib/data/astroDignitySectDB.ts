@@ -40,6 +40,8 @@ export interface ClassicalAstroDignityReport {
   challengingMalefic: string;
   dignities: PlanetDignityAudit[];
   mutualReceptions: string[];
+  planetaryJoys: string[];
+  solarConditions: string[];
   lotOfFortune: HellenisticLotReadout;
   lotOfSpirit: HellenisticLotReadout;
 }
@@ -288,6 +290,50 @@ export function evaluateClassicalAstroDignities(chart: NatalChartResult): Classi
     "主動志業與長線使命"
   );
 
+  // Classical Planetary Joys (希臘占星七星喜樂宮: Mercury H1, Moon H3, Venus H5, Mars H6, Sun H9, Jupiter H11, Saturn H12)
+  const JOY_HOUSE_MAP: Record<string, { house: number; theme: string }> = {
+    Mercury: { house: 1, theme: "思考表達與個人招牌直接合一，反應敏捷" },
+    Moon: { house: 3, theme: "日常溝通、學習與鄰里人脈帶來安穩滋養" },
+    Venus: { house: 5, theme: "創作美感、戀愛與舞台表現如魚得水" },
+    Mars: { house: 6, theme: "把果決衝勁轉化為日常除錯與攻堅執行力" },
+    Sun: { house: 9, theme: "遠見、出版教學與跨界探索最能點亮個人光彩" },
+    Jupiter: { house: 11, theme: "社群盟友、貴人網絡與長期願景特別容易放大" },
+    Saturn: { house: 12, theme: "幕後沉澱、獨處系統化與長期風控反成隱藏優勢" },
+  };
+  const planetaryJoys: string[] = [];
+  for (const p of classical7) {
+    const joy = JOY_HOUSE_MAP[p.key];
+    if (joy && p.house === joy.house) {
+      planetaryJoys.push(
+        `${p.symbol}${p.name.replace("℞", "")}落第 ${p.house} 宮喜樂位（Planetary Joy）：${joy.theme}。`
+      );
+    }
+  }
+
+  // Classical Solar Conditions (日心 Cazimi <= 0.283° / 灼傷 Combust <= 8.5° / 日光下 Under the Beams <= 15°)
+  const solarConditions: string[] = [];
+  if (sun) {
+    for (const p of classical7) {
+      if (p.key === "Sun") continue;
+      const diff = Math.abs(norm360(p.longitude - sun.longitude));
+      const ang = diff > 180 ? 360 - diff : diff;
+      const cleanName = `${p.symbol}${p.name.replace("℞", "")}`;
+      if (ang <= 0.283) {
+        solarConditions.push(
+          `${cleanName}與太陽呈「日心合相」（Cazimi，距 ${ang.toFixed(2)}°）：罕見焦點加冕，該星特質高度聚焦且自帶光環。`
+        );
+      } else if (ang <= 8.5) {
+        solarConditions.push(
+          `${cleanName}位於太陽灼傷帶（Combust，距 ${ang.toFixed(1)}°）：該星容易被主觀意志蓋過，適合放慢步調、聽見旁人客觀回饋。`
+        );
+      } else if (ang <= 15) {
+        solarConditions.push(
+          `${cleanName}位於日光下（Under the Beams，距 ${ang.toFixed(1)}°）：能量偏向低調醞釀，越不急著張揚越能穩步累積實力。`
+        );
+      }
+    }
+  }
+
   return {
     sect,
     sectSummary,
@@ -295,7 +341,37 @@ export function evaluateClassicalAstroDignities(chart: NatalChartResult): Classi
     challengingMalefic,
     dignities,
     mutualReceptions,
+    planetaryJoys,
+    solarConditions,
     lotOfFortune,
     lotOfSpirit,
   };
 }
+
+export interface TraditionalAstroTechniqueCanon {
+  ruleId: string;
+  category: "喜樂宮" | "日光狀態" | "映點與主宰" | "接納傳光";
+  title: string;
+  sourceBook: string;
+  plainMeaning: string;
+  practicalTip: string;
+}
+
+/**
+ * 古典傳統占星實戰技法 12 條（flatangle/flatlib × William Lilly 1647 × Ptolemy Tetrabiblos）
+ * 補足行星喜樂宮、日心／灼傷、映點 Antiscia、全盤主宰星 Almuten 與傳光集光之古典斷法。
+ */
+export const FLATLIB_TRADITIONAL_TECHNIQUES_12_DB: readonly TraditionalAstroTechniqueCanon[] = [
+  { ruleId: "TRAD-01", category: "喜樂宮", title: "水星喜樂於第一宮", sourceBook: "《Tetrabiblos》× 希臘七星喜樂宮", plainMeaning: "第一宮為舵手位，水星在此兼顧理性與表達，擅長用語言與思路為自己開路。", practicalTip: "多以寫作、簡報或系統整理展現價值，切忌思慮過快忽略傾聽。" },
+  { ruleId: "TRAD-02", category: "喜樂宮", title: "月亮喜樂於第三宮", sourceBook: "《Tetrabiblos》× 希臘七星喜樂宮", plainMeaning: "第三宮主日常往來與學習，月亮落此帶來敏銳人情洞察與親和傳播力。", practicalTip: "透過穩定日常書寫、社群交流與短程走動，最容易累積長期好感。" },
+  { ruleId: "TRAD-03", category: "喜樂宮", title: "金星喜樂於第五宮", sourceBook: "《Tetrabiblos》× 希臘七星喜樂宮", plainMeaning: "第五宮主創造、愉悅與作品，金星在此如回到藝廊主場，審美與魅力自然流露。", practicalTip: "把興趣與美感做成可交付的作品或品牌，收穫比硬拚更持久。" },
+  { ruleId: "TRAD-04", category: "喜樂宮", title: "火星喜樂於第六宮", sourceBook: "《Tetrabiblos》× 希臘七星喜樂宮", plainMeaning: "第六宮主日常攻堅、修繕與紀律，火星充沛的動能在此能精準排解難題。", practicalTip: "替自己設計明確的體能與工作排程，把衝勁導向攻克具體硬骨頭。" },
+  { ruleId: "TRAD-05", category: "喜樂宮", title: "太陽喜樂於第九宮", sourceBook: "《Tetrabiblos》× 希臘七星喜樂宮", plainMeaning: "第九宮為遠方與高維視野，太陽在此象徵以格局、理念與跨界學習照亮方向。", practicalTip: "持續進修、出海交流或分享專業方法論，能快速拉高個人影響力。" },
+  { ruleId: "TRAD-06", category: "喜樂宮", title: "木星喜樂於第十一宮", sourceBook: "《Tetrabiblos》× 希臘七星喜樂宮", plainMeaning: "第十一宮主盟友、社群與願景，木星落此特別容易透過好圈子放大資源。", practicalTip: "主動連結志同道合的夥伴與平台，共創的複利遠勝單打獨鬥。" },
+  { ruleId: "TRAD-07", category: "喜樂宮", title: "土星喜樂於第十二宮", sourceBook: "《Tetrabiblos》× 希臘七星喜樂宮", plainMeaning: "第十二宮主幕後與沉澱，土星擅長在安靜處建構長線底盤並預先化解隱憂。", practicalTip: "保留獨處復盤時間，專心打磨核心結構與備援方案，靜水深流。" },
+  { ruleId: "TRAD-08", category: "日光狀態", title: "日心合相（Cazimi）", sourceBook: "《Christian Astrology・論日心》", plainMeaning: "行星落於太陽中心 17 角分內稱入日心，如獲君王親召，該星天賦獲得罕見強化。", practicalTip: "把該星對應的領域當成一生核心招牌集中打磨，辨識度極高。" },
+  { ruleId: "TRAD-09", category: "日光狀態", title: "灼傷與日光下（Combust & Under Beams）", sourceBook: "《Christian Astrology・論灼傷》", plainMeaning: "行星距太陽過近時容易被主觀光環遮蔽，外人不易看見全貌，也易因過於投入而產生盲點。", practicalTip: "在該星所掌事務上主動引入外部校對或冷靜期，避免一廂情願。" },
+  { ruleId: "TRAD-10", category: "映點與主宰", title: "映點暗合（Antiscia）", sourceBook: "《Christian Astrology》× 古典對稱度數", plainMeaning: "以冬夏至軸（巨蟹／摩羯 0°）鏡像對稱的兩顆行星，即使表面無主要相位，私下仍存在隱性連動。", practicalTip: "留意看似無關卻反覆同時出現的生活線索，常是幕後關鍵推手。" },
+  { ruleId: "TRAD-11", category: "映點與主宰", title: "全盤主宰星（Almuten Figuris）", sourceBook: "Ibn Ezra × 古典五大生命點評分", plainMeaning: "綜合太陽、月亮、上升、福點與產前朔望點之尊貴度總分，找出幕後真正統籌全盤的領航行星。", practicalTip: "面臨人生重大取捨時，優先順應主宰星的節奏與優勢領域行事。" },
+  { ruleId: "TRAD-12", category: "接納傳光", title: "傳光與集光（Translation & Collection of Light）", sourceBook: "《Christian Astrology・論傳光》", plainMeaning: "兩顆原本沒有直接相位的行星，若由第三顆移動較快或較慢的行星牽線連結，事件仍可透過中間人促成。", practicalTip: "合作卡關時不必硬碰硬，尋找雙方都信任的關鍵橋樑角色往往能迅速破冰。" },
+];

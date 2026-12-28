@@ -72,7 +72,7 @@ export function StudioHeader({
         <button
           type="button"
           onClick={onNavigateOverview}
-          className="flex items-center gap-2.5 sm:gap-3 min-w-0 cursor-pointer group text-left"
+          className="flex min-h-[40px] items-center gap-2.5 sm:gap-3 min-w-0 cursor-pointer group text-left touch-manipulation"
         >
           <BrandLockup size="md" variant="seal" interactive />
           <span className="hidden 2xl:inline-block h-5 w-px bg-[var(--border-strong)]/80" />

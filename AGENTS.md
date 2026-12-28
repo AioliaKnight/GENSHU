@@ -23,7 +23,7 @@ This file is the vendor-neutral canonical agent contract for Muse, Gemini, Curso
   - Keep `src/lib/seoRoutes.ts` as SEO/GEO SSOT (`SITE_URL`, `SITE_RELEASE_LASTMOD`, `STUDIO_ROUTES`, `STANDALONE_CHILD_APPS`).
   - Log intentional design-vs-code decisions in [`docs/DEVIATIONS.md`](./docs/DEVIATIONS.md). Run `npm run sync:audit` after docs, SEO, or map changes.
 - **Ask First**: Modifying `supabase/migrations/`; subscription pricing/entitlements (`src/lib/entitlements.ts`); public legal copy (`src/lib/legal.ts`); removing user-facing features or routes; changing Tier 1/2/3 weights (`65%` BaZi+ZiWei / `25%` Western tight aspects `orb <= 2.5°` + Human Design / `10%` auxiliary).
-- **Never**: Commit `.env.local` or secrets; hand-edit `*.generated.ts` / `*.generated.md` or `<!-- AUTO-SYNC:* -->` blocks; introduce external LLM wrappers or `Math.random()` inside chart engines; add a 109th lexicon under `src/lib/data/` (108-module cap); edit a re-export shim instead of the real `living-chart/` or `renderers/` module; alter test-guarded terminology in `BRAND_CIS.md` or `docs/COMPUTATIONAL_METAPHYSICS_ARCHITECTURE.md`; put pictorial emojis, fatalistic `吉凶`/`大凶`, repetitive `不是……而是……` / `並非……而是……` loops, internal CIS/VI specs, Pantone/hex swatches, or library names (`iztro`, `VSOP87`, `v12.xx`) on consumer UI.
+- **Never**: Commit `.env.local` or secrets; hand-edit `*.generated.ts` / `*.generated.md` or `<!-- AUTO-SYNC:* -->` blocks; introduce external LLM wrappers or `Math.random()` inside chart engines; break `src/lib/data/` leaf isolation (must never import `engines/`, `components/`, or `app/`); edit a re-export shim instead of the real `living-chart/` or `renderers/` module; alter test-guarded terminology in `BRAND_CIS.md` or `docs/COMPUTATIONAL_METAPHYSICS_ARCHITECTURE.md`; put pictorial emojis, fatalistic `吉凶`/`大凶`, repetitive `不是……而是……` / `並非……而是……` loops, internal CIS/VI specs, Pantone/hex swatches, or library names (`iztro`, `VSOP87`, `v12.xx`) on consumer UI.
 
 ## Gate selection by change type
 
@@ -35,7 +35,7 @@ This file is the vendor-neutral canonical agent contract for Muse, Gemini, Curso
 | Visual / route / navigation | `npm run gate` (`verify` + `build` + `test:e2e`) and Yang/Yin screenshots |
 | Versioned release | `npm run release` only bumps version + `docs:sync`; push every generated file (`package.json`, `src/lib/seoRoutes.ts`, `docs/PROJECT_STATE.generated.md`, `kbManifest.generated.ts`, every AUTO-SYNC doc). Audits live solely in verify. |
 
-`npm run verify` = `kb:audit` -> `tarot:audit` -> `sync:audit` -> `design:audit` -> `test:engines` (5 suites, 36 tests) -> `tsc --noEmit`.
+`npm run verify` = `kb:audit` -> `tarot:audit` -> `sync:audit` -> `design:audit` -> `test:engines` (5 suites, 37 tests) -> `tsc --noEmit`.
 
 `npm run verify:fast` runs the same audits + `tsc --noEmit` and skips `test:engines`.
 

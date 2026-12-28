@@ -623,23 +623,91 @@ const THREE_HARMONY_GROUPS: { branches: string[]; tag: string; romance: string; 
   },
 ];
 
-const XING_HAI_PO_COPY: Record<
+function pickBranchVariant<T>(seed: string, pool: readonly T[]): T {
+  let h = 2166136261;
+  for (let i = 0; i < seed.length; i++) {
+    h ^= seed.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return pool[(h >>> 0) % pool.length];
+}
+
+const XING_HAI_PO_POOLS: Record<
   "刑" | "害" | "破",
-  { romance: string; business: string }
+  { romance: readonly string[]; business: readonly string[] }
 > = {
   刑: {
-    romance: "私下容易在原則、語氣或舊帳上互相卡住，適合把期待講白，並約定先降溫再談對錯。",
-    business: "合作時條款、面子與主導權容易暗中較勁，事前寫清拍板權與退場條件最能減少內耗。",
+    romance: [
+      "私下容易在原則、語氣或舊帳上互相卡住，把期待講白並約定先降溫再談對錯最省力。",
+      "日支帶刑代表雙方底線都清晰，意見頂撞時別急著爭輸贏，隔一晚重談往往順暢得多。",
+      "親密互動偶爾會卡在面子與細節標準上，把「你在意什麼」先講在前面就能避免誤傷。",
+      "相處中容易因為各自堅持做法而起摩擦，輪流掌握主導權比彼此說服更有效。",
+    ],
+    business: [
+      "合作時條款、面子與主導權容易暗中較勁，事前寫清拍板權與退場條件最能減少內耗。",
+      "雙邊行事標準都很硬，分工若未先劃界線容易互相干涉，立好介面規則反而產出極高。",
+      "專案推進到關鍵節點常出現立場交鋒，把檢核標準數據化就能把摩擦轉成品質把關。",
+      "合夥切忌只靠默契帶過權責，白紙黑字敲定驗收與分工範圍就能穩住長線互信。",
+    ],
   },
   害: {
-    romance: "表面不一定大吵，卻容易因忽略、比較或第三人介入而累積委屈，定期把感受說清楚最有效。",
-    business: "合夥時資訊不對稱或人情請託容易暗耗信任，帳目、分工與對外窗口都要事先對齊。",
+    romance: [
+      "表面不一定大吵，卻容易因忽略、比較或第三人介入而累積委屈，定期把感受說清楚最有效。",
+      "相處時常卡在「以為對方懂、其實沒說透」的落差，多一句直白確認能省下許多猜心。",
+      "關係裡最怕各自把不滿吞回肚子裡，建立每週輕鬆聊聊近況的習慣就能及時排解悶氣。",
+      "互動節奏偶爾容易被外部親友意見干擾，兩人先對齊內部共識再回應外界會安穩許多。",
+    ],
+    business: [
+      "合夥時資訊不對稱或人情請託容易暗耗信任，帳目、分工與對外窗口都要事先對齊。",
+      "專案推進最怕傳話失真與默認前提不同，每次會議留下三行書面結論最能防漏。",
+      "雙方核心目標相容，但容易在細節期待上各自解讀，定期雙週核帳能維持高透明度。",
+      "跨團隊協作宜指定單一對口並公開進度條，避免私下猜測消耗彼此耐心。",
+    ],
   },
   破: {
-    romance: "日常細節與計畫節奏容易出現小裂縫，未必立刻翻臉，但反覆改約最傷安全感。",
-    business: "執行中途容易冒出規格落差或時程錯位，里程碑與驗收標準寫清楚就能把破耗轉成修正。",
+    romance: [
+      "日常細節與計畫節奏容易出現小裂縫，未必立刻翻臉，但反覆改約最傷安全感。",
+      "彼此生活步調時快時慢，臨時變動行程前先打一通簡短招呼，就能大幅減少情緒磨損。",
+      "感情基礎仍在，只是小習慣落差容易在疲累時被放大，留點各自喘息空間反而更親近。",
+      "相處裡別把小事拖成心結，當下用溫和語氣說出偏好，修補成本遠低於事後補救。",
+    ],
+    business: [
+      "執行中途容易冒出規格落差或時程錯位，里程碑與驗收標準寫清楚就能把破耗轉成修正。",
+      "專案進入中段容易因需求微調打亂原定排程，預留一成緩衝檔期能讓交付穩得多。",
+      "雙方對完成度與速度的定義略有出入，啟動前先對齊一版最小可交付清單最務實。",
+      "合作細節偶有返工訊號，把修改次數與變更流程先約好就能保住雙方毛利與心情。",
+    ],
   },
 };
+
+const STEADY_BRANCH_ROMANCE_POOL: readonly string[] = [
+  "私下相處少戲劇化拉扯，屬於細水長流型，主動安排共同體驗能讓感情持續加溫。",
+  "日支互不硬沖，日常互動溫和耐看，靠穩定陪伴與固定小約會就能疊出長久信任。",
+  "兩人相處底色平靜踏實，少了情緒雲霄飛車，反而更容易把生活過成安穩舒服的節奏。",
+  "生活習慣磨合阻力偏低，偶爾刻意製造一點新鮮感或共同旅行，甜度會自然拉高。",
+  "這組地支組合重在平順互補，不必靠激烈試探證明在意，說到做到的日常就是最大加分。",
+  "私下互動步調舒緩、界線感清楚，遇到生活壓力時能成為彼此最安靜可靠的避風港。",
+  "雙方在居家節奏上沒有結構性硬傷，只要維持定期深聊與感謝表達，默契會越走越穩。",
+  "日常氛圍偏溫潤平和，適合一起經營共同興趣或長期生活目標，在平淡中累積深厚情誼。",
+];
+
+const STEADY_BRANCH_BUSINESS_POOL: readonly string[] = [
+  "合作節奏中正平穩、不易情緒內耗，靠書面目標與季度覆盤就能穩步成長。",
+  "雙方工作步調互不搶拍，溝通雜訊偏低，適合把長線專案拆成固定里程碑穩定交付。",
+  "這組地支在合作上呈現低摩擦特性，只要明確分工與驗收節點，續航力會優於多數搭檔。",
+  "共事時情緒起伏小、理性討論空間大，非常適合共同經營需要耐心與信用的長週期項目。",
+  "彼此在資源調度上少見硬碰硬衝突，定期同步市場資訊與進度表就能維持高配合度。",
+  "底層協作結構穩定無劇烈耗損，適合在各自擅長板塊獨立推進，再於關鍵節點匯流對齊。",
+  "合作氣氛務實而有分寸，少有面子之爭，把激勵機制與分工寫清楚便能長久互利。",
+  "日常共事講求穩紮穩打，偶爾引入外部創意或新工具刺激，能讓整體產出再上一個台階。",
+];
+
+const SAME_BRANCH_BUSINESS_POOL: readonly string[] = [
+  "做事慣性與直覺判斷相近、溝通成本低，合作時建議刻意找外部視角補足盲區。",
+  "兩人思考頻道高度重疊、上手極快，但決策前最好指定一人扮演反方檢核假設。",
+  "同支共振讓默契成形很快，分工時刻意切出互補職能可避免雙人同時卡在同一盲點。",
+  "工作節奏幾乎同步、指令理解幾乎零落差，定期引入第三方數據覆盤會讓戰果更紮實。",
+];
 
 export function lookupDayBranchInteraction(zA: string, zB: string): DayBranchInteractionDetail {
   if (!zA || !zB) {
@@ -650,6 +718,7 @@ export function lookupDayBranchInteraction(zA: string, zB: string): DayBranchInt
       business: "底層合作節奏平穩無劇烈耗損，照明確分工推進即可。",
     };
   }
+  const pairSeed = `${zA}|${zB}`;
   const classified = classifyEarthBranchRelation(zA, zB);
   if (classified.kind === "同支") {
     return {
@@ -658,7 +727,7 @@ export function lookupDayBranchInteraction(zA: string, zB: string): DayBranchInt
       romance: classified.selfXing
         ? "生活作息與私下習慣高度相似，很容易懂對方累點；同支又見自刑時，更要避免兩人同時鑽牛角尖、冷處理。"
         : "生活作息與私下習慣高度相似，很容易懂對方累點，只需留意別同時固執冷處理。",
-      business: "做事慣性與直覺判斷相近、溝通成本低，合作時建議刻意找外部視角補足盲區。",
+      business: pickBranchVariant(`${pairSeed}:same-biz`, SAME_BRANCH_BUSINESS_POOL),
     };
   }
   if (classified.kind === "六合") {
@@ -676,12 +745,12 @@ export function lookupDayBranchInteraction(zA: string, zB: string): DayBranchInt
     }
   }
   if (classified.kind === "刑" || classified.kind === "害" || classified.kind === "破") {
-    const copy = XING_HAI_PO_COPY[classified.kind];
+    const pool = XING_HAI_PO_POOLS[classified.kind];
     return {
       type: classified.kind,
       tag: classified.label,
-      romance: copy.romance,
-      business: copy.business,
+      romance: pickBranchVariant(`${pairSeed}:${classified.kind}:rom`, pool.romance),
+      business: pickBranchVariant(`${pairSeed}:${classified.kind}:biz`, pool.business),
     };
   }
   if (classified.kind === "三合") {
@@ -693,8 +762,8 @@ export function lookupDayBranchInteraction(zA: string, zB: string): DayBranchInt
   return {
     type: "平穩",
     tag: `日支【${zA}${zB}】平和並行`,
-    romance: "私下相處少戲劇化拉扯，屬於細水長流型，主動安排共同體驗能讓感情持續加溫。",
-    business: "合作節奏中正平穩、不易情緒內耗，靠書面目標與季度覆盤就能穩步成長。",
+    romance: pickBranchVariant(`${pairSeed}:steady-rom`, STEADY_BRANCH_ROMANCE_POOL),
+    business: pickBranchVariant(`${pairSeed}:steady-biz`, STEADY_BRANCH_BUSINESS_POOL),
   };
 }
 

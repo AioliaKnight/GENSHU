@@ -1,6 +1,5 @@
 import { ImageResponse } from "next/og";
 
-export const runtime = "edge";
 export const alt = "GENSHU | TAROT 玄樞塔羅 — 78 張 1909 偉特塔羅占卜、牌典、學院與復盤日誌";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";

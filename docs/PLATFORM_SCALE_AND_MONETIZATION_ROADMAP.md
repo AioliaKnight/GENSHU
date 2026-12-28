@@ -7,15 +7,15 @@
 > **文件導覽**：[全倉文件總索引 (`docs/README.md`)](./README.md) ｜ [品牌口吻與調性準則 (`BRAND_VOICE_AND_TONE.md`)](./BRAND_VOICE_AND_TONE.md) ｜ [AI 開發者圖譜 (`AI_DEVELOPER_GUIDE.md`)](./AI_DEVELOPER_GUIDE.md) ｜ [商業藍圖 (`BUSINESS_BLUEPRINT.md`)](./BUSINESS_BLUEPRINT.md)
 
 <!-- AUTO-SYNC:ROADMAP-BASELINE:START -->
-## 1. 現行系統基準（v12.408）與待解瓶頸
+## 1. 現行系統基準（v12.409）與待解瓶頸
 
-截至 `v12.408`（`package.json 12.408.0` · SW `v83` · 104 座引擎 · 108 座詞庫 `3956.1 KB / 60,405 行` · 247 個公開路由 · 22 支 API），專案已完成以下關鍵地基：
+截至 `v12.409`（`package.json 12.409.0` · SW `v83` · 104 座引擎 · 118 座詞庫 `4216.2 KB / 64,857 行` · 247 個公開路由 · 21 支 API），專案已完成以下關鍵地基：
 <!-- AUTO-SYNC:ROADMAP-BASELINE:END -->
 
 - **零外部 AI 依賴的確定性架構**：全站已完全移除天機顧問（`/api/consult`、`MasterConsultantModal`）與外部 LLM（`OPENAI_*`）串接；核心排盤與塔羅占卜 100% 離線確定性運算，達成毫秒級推演與零 Token 成本。
 - **正式網域與多路由靜態 SEO 架構**：正式主網域已啟用 **`https://www.genshu.app/`**（`NEXT_PUBLIC_SITE_URL=https://www.genshu.app`；未來垂直子品預留 `tarot.genshu.app` / `bazi.genshu.app` / `ziwei.genshu.app`，OAuth Callback 統一掛載於 `https://www.genshu.app/auth/callback`）。6 層 × 20 個核心專館＋獨立塔羅子品牌 `/tarot-app` 具備獨立 Metadata、Canonical、動態 OG 圖、JSON-LD（`WebPage` + `BreadcrumbList`）與舊版 `/?tab=` 自動升級相容。
 - **Supabase Single GENSHU ID 與 RLS 雲端底座（已完成部署）**：已於正式專案 `GENSHU`（`cuowhzsogsfvrdflxdze`）上線 `user_profiles`（含註冊自動建檔觸發器）、`user_vault_snapshots`、`user_entitlements` 三張嚴格 `auth.uid()` RLS 資料表；前端與 Next.js 16 端已完成 `src/proxy.ts`、`src/lib/supabase/*`、`/auth/callback`、`DELETE /api/account/delete`（Apple 5.1.1(v)）與 `GET /api/supabase/health`。
-- **API 層統一安全防護（`src/lib/apiGuard.ts`）**：18 支 API 路由全面接上 IP 滑動視窗限流（`429` + `Retry-After`）、Payload 容量上限（`413`）、安全 JSON 解析（`400`）、統一 `validateBirthInput` 與錯誤遮蔽；`/api/mcp` 支援選用 `MCP_API_KEY` Bearer 認證，另提供 `/api/mcp-export` 結構化匯出。
+- **API 層統一安全防護（`src/lib/apiGuard.ts`）**：21 支 API 路由全面接上 IP 滑動視窗限流（`429` + `Retry-After`）、Payload 容量上限（`413`）、安全 JSON 解析（`400`）、統一 `validateBirthInput` 與錯誤遮蔽；`/api/mcp` 支援選用 `MCP_API_KEY` Bearer 認證，另提供 `/api/mcp-export` 結構化匯出。
 - **高純度核心資產與已完成之模組化瘦身**：
   - `src/lib/engines/`（確定性引擎座數以 L0 [`docs/PROJECT_STATE.generated.md`](./PROJECT_STATE.generated.md) 為準）與 `src/lib/data/`（已稽核古典原典與實戰敘事庫，即時統計見 `kbManifest.generated.ts` 與 L0）皆為純 TypeScript、零瀏覽器 DOM 依賴（Test #66 強制零跨層違規），可直接抽離為跨平台共用核心。
   - `src/lib/types.ts` 已拆分為 5 個領域模組（`src/lib/types/{core,eastern,western,tarotRunes,synthesis}.ts` + Barrel）；五大 2,000+ 行前端巨型面板（`TarotPanel`、`FengShuiLuopan`、`BaziPanel`、`GlossaryModal`、`BirthProfileForm`）已拆解為 20 個高內聚子元件。
@@ -26,13 +26,13 @@
 1. **狀態與權益全留本機**：命盤檔案、占卜日誌與方案狀態目前僅存於瀏覽器 `IndexedDB / localStorage`（`vaultDB.ts` / `storage.ts`），無法跨裝置漫遊，也無法承接真實付費權限。
 2. **單實例記憶體限流與快取**：`apiGuard` 限流與 `analysisCache` 快取目前存在單一 Node.js 實例記憶體中；未來多實例高併發時需視流量導入分散式儲存（如 Upstash Redis）。
 3. **核心引擎大型單檔後續可選拆解**：前端 7 大 2,000 行級面板已全數拆瘦完成；中長期可視需求按職責拆分 `multiSystemEngine.ts`（~2,428 行）與 `baziEngine.ts`（~2,312 行）。
-4. **工具鏈收尾項目**：`package.json` 內 `@types/three` 仍列於 `dependencies`（可移至 `devDependencies`），並可視團隊規模補齊 `eslint` 靜態規則與深度互動流程 E2E 腳本。
+4. **工具鏈收尾項目**：`@types/three` 已移至 `devDependencies`；後續可視團隊規模補齊 `eslint` 靜態規則與深度互動流程 E2E 腳本。
 
 ## 2. 四階段全平台架構演進藍圖
 
 ### Phase 1｜收費閉環（唯一 P0）＋免費排盤 SEO/GEO 累積＋單一雲端帳號
 
-> **優先序（2026-12-22 決策）**：Phase 1 唯一 P0 是**收費閉環**——後端權益帳本（`user_entitlements` 為唯一真相來源）＋金流 webhook 驗簽（藍新／Paddle）＋冪等入帳。免費排盤核心功能**不收窄**，定位為 SEO/GEO 流量累積引擎：公開路由數以 L0 [`docs/PROJECT_STATE.generated.md`](./PROJECT_STATE.generated.md) 為準，20 專館持續收割自然搜尋，`/llms.txt` 與結構化資料搶佔 AI 回答引用。付費賣解讀深度與事件報告，不賣排盤解鎖。
+> **優先序（2026-12-22 決策）**：Phase 1 唯一 P0 是**收費閉環**——後端權益帳本（`user_entitlements` 為唯一真相來源）＋台灣金流 webhook 驗簽（藍新 NewebPay）＋冪等入帳。免費排盤核心功能**不收窄**，定位為 SEO/GEO 流量累積引擎：公開路由數以 L0 [`docs/PROJECT_STATE.generated.md`](./PROJECT_STATE.generated.md) 為準（現行 247 路由），20 專館持續收割自然搜尋，`/llms.txt` 與結構化資料搶佔 AI 回答引用。付費專注提供解讀深度與事件報告。
 
 **免費排盤 SEO/GEO 累積計畫（Phase 1 並行）**：
 - wiki 條目獨立網址（83 格局、14 主星、12 宮位等卡片由分頁改為可索引、可分享的條目頁，附出處版本與更新日期）。
@@ -63,7 +63,7 @@
   - 新增 `GET /api/me/entitlements`（依據登入 Session 查詢資料庫 `user_entitlements` 回傳真實有效等級與到期日），淘汰前端 `localStorage` 信任制。
   - 於 `src/lib/apiGuard.ts` 擴充 `requireTier("pro" | "master")` 守衛，保護高價值 API 與顧問級命書匯出。
 - **Web 金流串接（低抽成主力變現）**：
-  - 擴充 `src/app/api/checkout/route.ts`，並新增獨立 Webhook 驗簽端點（`/api/webhooks/ecpay` 或 `/api/webhooks/newebpay`，海外另接 `/api/webhooks/paddle` 或 `/api/webhooks/stripe`）。
+  - 已實作藍新 NewebPay EPG 快速付款與獨立 Webhook 驗簽端點（`src/lib/newebpay.ts`、`/api/webhooks/newebpay`、`/api/webhooks/newebpay/return`），待商店審核與信箱認證完成即可於沙箱全流程驗證後切換上線（海外收款待合規主體另議；Paddle／Polar 命理類受限不採用）。
   - 所有金流通知一律經由後端驗證簽章、寫入冪等紀錄表 `billing_events` 後，再單向更新 `user_entitlements`。前端結帳成功頁僅負責輪詢狀態，不直接觸發解鎖。
 - **產品數據與錯誤監控**：接入隱私友善分析（PostHog / Plausible / Vercel Analytics）與 Sentry，追蹤各命理模組停留度與升級提示點擊率。
 
@@ -84,7 +84,7 @@
 
 - **技術路線選擇**：
   - **快速上架方案（Capacitor 混合架構）**：複用現有 Next.js 介面，搭配原生外掛串接 `@revenuecat/purchases-capacitor`、Sign in with Apple、原生推播與觸覺回饋。為符合 Apple 審核條款 4.2（拒絕純網頁套殼），上架前須加入「每日節氣／流日推播提醒」、「桌面今日吉時小工具（Widget）」等原生體驗。
-  - **中長期原生方案（Expo / React Native）**：直接引用 `packages/core`（十脈演算法與 108 座已稽核原典及實戰敘事庫零重寫），以原生元件重製介面與手勢體驗。
+  - **中長期原生方案（Expo / React Native）**：直接引用 `packages/core`（十脈演算法與逾百座已稽核原典及實戰敘事庫零重寫，即時規模見頂部快照），以原生元件重製介面與手勢體驗。
 - **跨平台訂閱匯流（RevenueCat）**：
   - iOS（Apple IAP / StoreKit 2）與 Android（Google Play Billing）統一交由 **RevenueCat** 託管收據驗簽、續訂寬限期、退款與恢復購買。
   - 設定 RevenueCat Webhook 呼叫 `/api/webhooks/revenuecat`，寫入與 Web 金流**同一張 `user_entitlements` 表**，達成 Web / iOS / Android 三端權限即時同步。
@@ -185,14 +185,14 @@ create table public.divination_logs (
 
 | 管道 | 推薦金流方案 | 實質抽成 | 主力商品定位 | 專案對接端點 |
 | :--- | :--- | :---: | :--- | :--- |
-| **網站（台灣主力）** | 藍新金流 / 綠界（信用卡、定期定額、LINE Pay） | 約 2.2%–2.8% | 月/年繳訂閱、單次深度命書買斷 | `POST /api/checkout` ＋ `/api/webhooks/ecpay`（或 `newebpay`） |
-| **網站（海外收款）** | 暫緩（Paddle／Polar 命理類別限制不推，見文首）；海外主體 Stripe 待議 | 約 5% + 固定費（MoR）／約 2.9%（Stripe） | 海外華人訂閱、Apple Pay | `POST /api/checkout` ＋ `/api/webhooks/paddle` |
+| **網站（台灣主力）** | 藍新金流 / 綠界（信用卡、單次報告、後續定期定額與 LINE Pay） | 約 2.2%–2.8% | 單次深度命書先行，後續開放月/年繳訂閱 | `POST /api/checkout` ＋ `/api/webhooks/newebpay` |
+| **網站（海外收款）** | 暫緩（Paddle／Polar 命理類別受限不推；待海外合規主體再評估 Stripe） | 約 2.9%（未來海外 Stripe 基準） | 海外華人與英文用戶訂閱 | 待合規主體確認後啟用 |
 | **iOS / Android App** | Apple IAP ＋ Google Play Billing（統一由 **RevenueCat** 託管） | **15%**（申請中小企業計畫後，年營收 100 萬美元內適用） | App 內一鍵訂閱 Pro / Master | `/api/webhooks/revenuecat` |
 
 - **實務提醒**：
   - Apple Small Business Program 與 Google Play 15% 費率計畫皆須於開發者後台主動申請，可將平台抽成從 30% 降至 15%。
   - RevenueCat 在月追蹤營收 USD $2,500 以內免費（超過收 1%），可大幅降低雙平台訂閱狀態機與退款對帳維護成本。
-  - Stripe 目前未開放台灣本地個人或台灣本地公司直接開戶；若初期無海外公司，海外刷卡優先採用 Paddle 或 Lemon Squeezy（台灣個人與商號皆可申請）。
+  - Stripe 目前未開放台灣本地個人或台灣本地公司直接開戶；Paddle、Polar、Lemon Squeezy 等 MoR 平台對命理／占卜類目設有條款限制或禁售規定，切勿包裝規避，海外收款須待設立合規海外主體後再行對接。
 
 ## 6. 台灣營運主體與稅務起徵點參考（個人 vs 行號 vs 公司）
 
@@ -210,7 +210,7 @@ create table public.divination_logs (
 
 | 比較面向 | 個人身分 | 行號（獨資商號／工作室） | 一人有限公司 |
 | :--- | :--- | :--- | :--- |
-| **開辦與維護成本** | 0 元 | 登記費數千元；免發票者幾乎無記帳費 | 登記約 1–2 萬元；記帳費約 2,000–3,000 元/月 |
+| **開辦與維護成本** | 0 元 | 登記費約 NT$1,000–5,000；免發票記帳 NT$1,000–2,000/月 | 一次性開辦約 NT$1.3–2.7 萬（DIY 約 6K–9K）；借址 2,000–3,500/月＋記帳（含年結攤提）2,700–4,300/月＋電子發票 500–1,200/月 |
 | **法律責任** | 個人承擔 | 負責人負**無限清償責任** | 以出資額為限（**有限責任**） |
 | **App 商店賣家名稱** | 公開顯示**個人護照英文姓名** | 依平台規定（Apple 組織帳號僅接受法人） | 可公開顯示**公司品牌名稱**，且免除 Google Play 14 天封測門檻 |
 | **台灣金流功能** | 藍新／綠界可免費申請個人會員做基本收款，但定期定額與電子發票等進階功能受限 | 具統編，可申請企業會員、信用卡定期定額與電子發票 | 同行號，另利於申請 Apple Pay / LINE Pay 與銀行特約費率 |
@@ -220,3 +220,16 @@ create table public.divination_logs (
 
 1. **個人驗證期（現在）**：先以個人名義開啟 Google Cloud OAuth（免費）與 Supabase 免費方案，完成網站帳號與雲端命盤同步；網站若先試水溫收款，可用藍新／綠界個人會員（單筆或年繳方案）。
 2. **正式商業與雙平台期（月營收逼近 5 萬元或啟動 App 上架）**：直接評估設立「一人有限公司」取得統一編號與免費 D-U-N-S 編號，一次解決台灣金流定期定額、電子發票、Apple Organization 品牌署名與 Google Play 免 14 天封測門檻，避免先開行號後又因上 App 重辦整套帳號與金流合約。
+
+### 6.4 台灣每月固定與變動成本速查（2026 法規基準，完整精算見 `BUSINESS_BLUEPRINT.md` §8.4）
+
+- **一次性開辦費（一人有限公司，不含資本額）**：線上規費 NT$850 ＋ 會計師驗資 NT$3,000–5,000 ＋ 代辦 NT$8,000–18,000（DIY 可省）＋ 大小章／開戶 NT$1,500–3,000 ＝ **約 NT$13,350 – NT$27,150**（台灣商標 3 類官費另計 NT$9,000 起）。
+- **2026 台灣雇主法定人事附加率（基本工資 NT$29,500／時薪 NT$196）**：勞就保雇主 8.75%（級距封頂 NT$45,800 → 約 NT$4,008）＋職災 ~0.15%＋健保雇主 ~4.84%＋勞退 6% ＝ **月薪之 16%–21%**（未計年終）；5 人以下無員工之一人公司負責人不可單獨於公司加勞保，健保全額自付約 NT$1,800–2,368/月。
+
+| 營運階段 | 固定成本月總額（新台幣，已含 AI 訂閱＋Vercel Pro＋Supabase Pro/Team） | 主要構成 | 月損益兩平（以 NT$299 純 Web 淨貢獻 NT$271 計） |
+| :--- | :---: | :--- | :---: |
+| **Stage A｜個人精實驗證期** | **NT$5,600 – NT$15,000 / 月** | Vercel Pro（650–1.3K）＋Supabase Pro（850–2.45K）＋網域信箱（600–1.25K）＋每月 AI 訂閱（3.5–8.5K）＋雜支 | **21 – 56 筆 / 月** |
+| **Stage B｜一人有限公司營運期** | **不含創辦人薪：NT$16,000 – NT$37,200**<br>**含創辦人支薪：NT$56,000 – NT$92,200** | 借址（2–3.5K）＋記帳含年結（2.7–4.3K）＋電子發票（0.5–1.2K）＋Vercel Pro（0.65–1.95K）＋Supabase Pro 高配（2.45–5.75K）＋每月 AI 訂閱（4.5–10K）＋基礎設施與雜支 | 不含薪：**60 – 138 筆 / 月**<br>含薪：**207 – 341 筆 / 月** |
+| **Stage C｜Pre-Seed 3–4 人小團隊** | **NT$344,500 – NT$530,000 / 月** | 團隊薪資含勞健保勞退與年終攤提（26.5–34.5 萬）＋Vercel Pro 多席（2–5K）＋Supabase Pro Large/Team（7.4–22K）＋團隊 AI 訂閱（14–28K）＋借址/空間＋財會＋行銷測試池 | **1,332 – 2,049 筆等值 / 月**（月營收 NT$39.8–61.3 萬） |
+
+- **變動成本速記（隨訂單等比連動）**：AI 推演算力 **0%**（Zero-Token）｜藍新金流 **2.2%–2.8%**｜電子發票超額 **NT$0.5–1/張**｜App IAP **15%**（中小企業計畫）｜營業稅 **5%**（進銷項互抵後實質約 4.0%–4.5%）｜營所稅 **淨利 20%**（擴大書審實質約營收 1.2%–2.0%）｜退款預留 **1.5%–2.5%**。純 Web 綜合變動成本率約 **9.3%**（邊際貢獻率 **~90.7%**）。

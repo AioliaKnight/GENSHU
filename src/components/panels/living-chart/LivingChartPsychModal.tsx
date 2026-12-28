@@ -23,7 +23,7 @@ import {
   type PsychSuiteEvaluation,
   type PsychTestId,
 } from "@/lib/engines/living-chart/psychometricLabSuiteEngine";
-import type { AxisVector } from "@/lib/engines/computationalMetaphysicsEngine";
+import type { AxisVector } from "@/lib/engines/living-chart/computationalMetaphysicsEngine";
 import { LivingChartPsychCompletionCeremony } from "./LivingChartPsychCompletionCeremony";
 
 export const PSYCH_MODAL_SNOOZE_SESSION_KEY = "genshu_psych_modal_snoozed_v1";
@@ -213,9 +213,9 @@ export function LivingChartPsychModal({
             </div>
             <div className="text-xs text-[var(--text-muted)]">
               {phase === "intro"
-                ? "先認識三幕測評與演算法原理，準備好再依自己步調開始作答。"
+                ? "先認識三幕測評方式，準備好再依自己步調開始作答。"
                 : pointer.test === "complete"
-                ? `你已完成全部 ${totalQuestions} 題心理校準，系統已全面更新六維活盤權重。`
+                ? `你已完成全部 ${totalQuestions} 題情境校準，系統已同步更新你的活盤狀態。`
                 : "憑第一直覺作答即可，無對錯之分；進度自動儲存，亦可用鍵盤快選。"}
             </div>
           </div>
@@ -224,7 +224,7 @@ export function LivingChartPsychModal({
             type="button"
             onClick={onClose}
             aria-label="暫時關閉心理校準視窗"
-            className="inline-flex items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] hover:border-[var(--border-strong)] p-2 text-[var(--text-secondary)] hover:text-[var(--text-main)] transition-colors duration-200 cursor-pointer shrink-0"
+            className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] hover:border-[var(--border-strong)] p-2 text-[var(--text-secondary)] hover:text-[var(--text-main)] transition-colors duration-200 cursor-pointer shrink-0 touch-manipulation"
           >
             <X className="w-4 h-4" />
           </button>
@@ -244,14 +244,14 @@ export function LivingChartPsychModal({
             /* ================= CALM INTRODUCTION & METHODOLOGY BRIEFING ================= */
             <div className="space-y-5">
               <div className="space-y-2">
-                <div className="text-[11.5px] font-mono uppercase tracking-[0.16em] tone-brand font-bold">
-                  PSYCHOMETRIC CALIBRATION BRIEFING
+                <div className="text-[11.5px] tracking-[0.14em] tone-brand font-bold">
+                  測前說明
                 </div>
                 <h2 className="font-serif-editorial text-xl sm:text-2xl font-bold text-[var(--text-main)] leading-snug">
-                  為什麼活盤需要心理校準？
+                  為什麼活盤需要情境校準？
                 </h2>
                 <p className="text-xs sm:text-[13px] text-[var(--text-secondary)] leading-relaxed">
-                  十脈本命描繪的是你出廠時的「先天格局底圖」，而真實人生會隨成長環境、工作歷練與壓力習慣產生位移。透過這套 {totalQuestions} 題結構化情境測評，系統會以 **21 節點 IRT-EAP 貝氏演算法** 與 **MBTI × 榮格八維混合引擎**，把你的後天性格與決策步調校準進活盤模型，讓未來 30 天的節奏建議更貼近真實的你。
+                  十脈本命描繪的是你出廠時的「先天性格底圖」，而真實人生會隨成長環境、工作歷練與壓力習慣逐漸調整。透過這套 {totalQuestions} 題生活情境選擇，系統會結合 <strong className="font-semibold text-[var(--text-main)]">五大人格傾向</strong> 與 <strong className="font-semibold text-[var(--text-main)]">性格認知習慣</strong>，把後天真實步調融入活盤，讓未來 30 天的節奏建議更貼近現在的你。
                 </p>
               </div>
 
@@ -262,7 +262,7 @@ export function LivingChartPsychModal({
                     <span>第一幕</span>
                     <span>{OCEAN_ITEMS.length} 題</span>
                   </div>
-                  <div className="text-sm font-bold text-[var(--text-main)]">IPIP 五大人格</div>
+                  <div className="text-sm font-bold text-[var(--text-main)]">五大人格傾向</div>
                   <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
                     量測開放探索、秩序盡責、外向動能、關係宜人與情緒敏銳度，建立性格座標。
                   </p>

@@ -2029,6 +2029,14 @@ a.tag-slip:hover {
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
+  height: 38px;
+  background: transparent;
+  outline: none;
+  touch-action: manipulation;
+}
+
+.luopan-slider::-webkit-slider-runnable-track {
+  width: 100%;
   height: 6px;
   border-radius: 999px;
   background: linear-gradient(
@@ -2039,20 +2047,44 @@ a.tag-slip:hover {
     color-mix(in srgb, var(--accent-gold) 48%, var(--bg-track)) 78%,
     color-mix(in srgb, var(--accent-cyan) 42%, var(--bg-track)) 100%
   );
-  outline: none;
 }
 
 .luopan-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
+  margin-top: -9px;
   border-radius: 999px;
   background: var(--accent-cinnabar);
-  border: 2.5px solid #fcf4e3;
+  border: 2.5px solid var(--bg-card);
   box-shadow: 0 2px 10px rgba(36, 27, 19, 0.36);
   cursor: pointer;
   transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.luopan-slider::-moz-range-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--accent-cyan) 42%, var(--bg-track)) 0%,
+    color-mix(in srgb, var(--accent-jade) 42%, var(--bg-track)) 28%,
+    color-mix(in srgb, var(--accent-cinnabar) 46%, var(--bg-track)) 52%,
+    color-mix(in srgb, var(--accent-gold) 48%, var(--bg-track)) 78%,
+    color-mix(in srgb, var(--accent-cyan) 42%, var(--bg-track)) 100%
+  );
+}
+
+.luopan-slider::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--accent-cinnabar);
+  border: 2.5px solid var(--bg-card);
+  box-shadow: 0 2px 10px rgba(36, 27, 19, 0.36);
+  cursor: pointer;
 }
 
 .luopan-slider::-webkit-slider-thumb:hover,

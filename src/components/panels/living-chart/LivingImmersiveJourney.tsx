@@ -8,7 +8,7 @@ import type { UnifiedAnalysisResponse } from "@/lib/types";
 import type {
   BayesianLivingChartResult,
   CosinorRhythmResult,
-} from "@/lib/engines/computationalMetaphysicsEngine";
+} from "@/lib/engines/living-chart/computationalMetaphysicsEngine";
 import {
   buildPredictiveForecastBundle,
   computeZiWeiDailyTransit,
@@ -43,7 +43,7 @@ import {
  * - 宋窯斜切金線（右下切角幾何、全正立 >= 15.5px 閱讀字級、立繪零遮臉）
  * - 陰陽雙底色一致化（松煙墨硯 / 汝窯素宣）
  * - 統一四分頁：星河 · 十二房（52 題無縫進房心測）· 狀態誌（主角命盤底盤＋五源證據＋記分本）· 收藏冊（54 幅立繪＋節氣印記）
- * - 完整預留 ProtagonistStoryContext，為未來依八字／星座／心測驅動的專屬劇情 RPG 奠定底層結構。
+ * - 結合 ProtagonistStoryContext，以八字／星盤／人類圖與 52 題心測打造十二宮互動問答與節律對照。
  */
 
 type StoryShellTab = "river" | "palaces" | "status" | "collection";

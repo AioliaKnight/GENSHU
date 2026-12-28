@@ -32,7 +32,11 @@ export default function PricingPage() {
           </p>
         </header>
 
-        <div className="overflow-x-auto rounded-[20px] border border-[var(--border-subtle)]">
+        <div className="space-y-1.5">
+          <p className="md:hidden text-xs text-[var(--text-muted)]">
+            左右滑動檢視完整方案比較表 →
+          </p>
+          <div className="overflow-x-auto rounded-[20px] border border-[var(--border-subtle)]">
           <table className="w-full min-w-[640px] text-sm border-collapse bg-[var(--bg-card)]">
             <thead>
               <tr className="border-b border-[var(--border-strong)] text-left">
@@ -66,6 +70,7 @@ export default function PricingPage() {
               ))}
             </tbody>
           </table>
+          </div>
         </div>
 
         <section aria-label="各方案權益" className="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
@@ -113,15 +118,15 @@ export default function PricingPage() {
           ))}
         </section>
 
-        <footer className="space-y-3 text-[11.5px] leading-[1.78] text-[var(--text-muted)]">
+        <footer className="space-y-2.5 text-xs leading-[1.78] text-[var(--text-muted)]">
           <p>{SUBSCRIPTION_COMPLIANCE_SUMMARY}</p>
-          <p className="flex flex-wrap gap-x-4 gap-y-1">
-            <Link href="/terms#subscriptions" className="tone-brand hover:underline">訂閱條款</Link>
-            <Link href="/trust" className="tone-brand hover:underline">信任與方法</Link>
-            <Link href="/privacy" className="tone-brand hover:underline">隱私權政策</Link>
-            <Link href="/support" className="tone-brand hover:underline">支援與回復購買</Link>
-            <Link href="/" className="hover:text-[var(--text-main)] hover:underline">回到首頁</Link>
-          </p>
+          <nav aria-label="定價頁尾連結" className="flex flex-wrap gap-x-4 gap-y-1">
+            <Link href="/terms#subscriptions" className="inline-flex min-h-[38px] items-center tone-brand hover:underline">訂閱條款</Link>
+            <Link href="/trust" className="inline-flex min-h-[38px] items-center tone-brand hover:underline">信任與方法</Link>
+            <Link href="/privacy" className="inline-flex min-h-[38px] items-center tone-brand hover:underline">隱私權政策</Link>
+            <Link href="/support" className="inline-flex min-h-[38px] items-center tone-brand hover:underline">支援與回復購買</Link>
+            <Link href="/" className="inline-flex min-h-[38px] items-center hover:text-[var(--text-main)] hover:underline">回到首頁</Link>
+          </nav>
         </footer>
       </div>
     </main>

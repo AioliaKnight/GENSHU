@@ -194,6 +194,47 @@ const CURATED_REPOS = [
   { repo: "astroahava/astro-sweph", domain: "高精度 Swiss Ephemeris WebAssembly 專業天文星曆計算庫", camp: "西方占星與身心", books: ["Swiss Ephemeris WASM", "High-Precision Planetary Longitudes"] },
   { repo: "master12coder/daiv-ai", domain: "Swiss Ephemeris 印度吠陀占星確定性計算與結構化詮釋引擎", camp: "北歐與印度古占", books: ["Swiss Ephemeris Jyotish", "Structured Vedic Interpretation"] },
   { repo: "OTH-RCODE-SPACE/origincalcu", domain: "跨體系出生座標統合運算引擎（人類圖・基因天命・星盤變數）", camp: "跨體系演算法", books: ["Multi-Tradition Coordinate Mapping", "Human Design & Gene Keys Variables"] },
+  // 2026-12-28 Live-Verified Kanripo Four-Treasury Canons & Multi-Tradition High-Star Repos
+  { repo: "kanripo/KR3g0051", domain: "Kanripo 四庫術數原典：《欽定協紀辨方書》（清・擇吉建除與二十八宿方位總綱）", camp: "東方古法", books: ["欽定協紀辨方書"] },
+  { repo: "kanripo/KR3g0048", domain: "Kanripo 四庫術數原典：《遁甲演義》（明・程道生・含煙波釣叟賦）", camp: "東方古法", books: ["遁甲演義", "煙波釣叟賦"] },
+  { repo: "kanripo/KR3g0031", domain: "Kanripo 四庫術數原典：《六壬大全》（清・含畢法賦）", camp: "東方古法", books: ["六壬大全", "畢法賦"] },
+  { repo: "kanripo/KR3g0041", domain: "Kanripo 四庫術數原典：《星學大成》（明・萬民英・七政四餘）", camp: "東方古法", books: ["星學大成", "七政四餘"] },
+  { repo: "kanripo/KR3g0030", domain: "Kanripo 四庫術數原典：《京氏易傳》（漢・京房・八宮飛伏世應納甲）", camp: "東方古法", books: ["京氏易傳", "京房納甲"] },
+  { repo: "kanripo/KR3g0024", domain: "Kanripo 四庫術數原典：《天玉經》（唐・楊筠松・江東江西與南北三卦玄空理氣）", camp: "東方古法", books: ["天玉經"] },
+  { repo: "kanripo/KR3g0021", domain: "Kanripo 四庫術數原典：《撼龍經》（唐・楊筠松・九星形勢與山龍理氣）", camp: "東方古法", books: ["撼龍經"] },
+  { repo: "kanripo/KR3g0029", domain: "Kanripo 四庫術數原典：《焦氏易林》（漢・焦延壽・六十四卦變占韻語）", camp: "東方古法", books: ["焦氏易林"] },
+  { repo: "youngzs/xuanxue", domain: "玄學・奇門遁甲・八卦與中醫古書 Markdown 結構化檢索典籍庫", camp: "東方古法", books: ["奇門遁甲古籍", "八卦與中醫原典"] },
+  { repo: "stanGSA/ZhiMing", domain: "事實可核驗多代理命理諮詢與確定性排盤逐項校驗 MCP Server", camp: "跨體系演算法", books: ["確定性逐項事實驗證", "多術數 MCP"] },
+  { repo: "weizeW/mingli-skills", domain: "五大命理體系（紫微・八字・六爻・印占・奇門）工程化 Skill 系統", camp: "跨體系演算法", books: ["紫微八字六爻印占奇門"] },
+  { repo: "strawberrynine/ZiWeiDouShu-Master", domain: "希夷古籍融合天紀之紫微四化格局與流年流月實盤分析", camp: "東方古法", books: ["紫微斗數全書", "天紀紫微"] },
+  { repo: "CNWU16/vedic-astro-skills", domain: "印度吠陀占星 Jyotish 排盤與深度分析開源工具套件（★1,087）", camp: "北歐與印度古占", books: ["Brihat Parashara Hora Shastra", "Shadbala", "Ashtakavarga"] },
+  { repo: "VedAstro/VedAstro", domain: "非營利開源吠陀占星古典格局、Dasha 與 Muhurtha 計算平台（★705）", camp: "北歐與印度古占", books: ["BPHS Classical Yogas", "Muhurtha", "Ashtakavarga"] },
+  { repo: "flatangle/flatlib", domain: "古典傳統占星開源函式庫（Essential Dignities・Almuten・Antiscia・Planetary Joys）", camp: "西方占星與身心", books: ["Tetrabiblos", "Christian Astrology", "Antiscia & Planetary Joys"] },
+  { repo: "CruiserOne/Astrolog", domain: "經典開源天文占星計算核心 Astrolog 8.00（多傳統星曆與相位系統）", camp: "西方占星與身心", books: ["Astrolog 8.00 Ephemeris", "Western & Sidereal Traditions"] },
+  { repo: "jyotisham/jyotisha", domain: "印度天文曆法與 Panchanga 節日／星宿開源計算套件", camp: "北歐與印度古占", books: ["Drik Panchanga", "Nakshatra & Tithi"] },
+  // 2026-12-28 Live-Verified Computational Kabbalah, Tree of Life & Gematria Repositories
+  { repo: "timhwang/remez", domain: "拉馬克《石榴園》第三十門計算卡巴拉工具集（Tzeruf／Temurah／Gematria 九制／Notarikon／72 聖名三字母矩陣）", camp: "西方占星與身心", books: ["Pardes Rimmonim Gate 30", "Hebrew Gematria & Temurah", "Shem HaMephorash 72"] },
+  { repo: "timhwang/drash", domain: "可驗證卡巴拉典籍推演與計算語義檢核框架", camp: "西方占星與身心", books: ["Kabbalah Exegesis Verification"] },
+  { repo: "electricmechanism/sefer-yetzirah-kabbalah-semantic-analysis", domain: "《創造之書》10 質點 × 22 希伯來字母加權有向圖與語義活躍度分析", camp: "西方占星與身心", books: ["Sefer Yetzirah Graph Semantics"] },
+  { repo: "ctrlaltjakub/Toth-Tarot-Handbook", domain: "托特塔羅 × 卡巴拉生命之樹 × 占星交叉連結開源百科", camp: "西方占星與身心", books: ["Thoth Tarot", "Tree of Life Correspondences"] },
+  { repo: "occultschool/western-occult-texts-zh", domain: "西方神秘學與卡巴拉典籍繁簡中文開源譯庫（CC BY）", camp: "西方占星與身心", books: ["Western Esoteric Classics ZH"] },
+  { repo: "gadicc/magickly", domain: "TypeScript 赫密士卡巴拉、生命之樹與數秘工具函式庫", camp: "西方占星與身心", books: ["Hermetic Qabalah TS"] },
+  { repo: "dlascelles/Arithmos", domain: "多制 Gematria 數秘計算與大型文本共振掃描工具", camp: "西方占星與身心", books: ["Multi-Cipher Gematria"] },
+  { repo: "cursedhelm/Sefirot", domain: "卡巴拉十質點結構化推理與生命之樹思維鏈模型", camp: "西方占星與身心", books: ["Ten Sephiroth Structured Reasoning"] },
+  { repo: "fayerman-source/72-luminous-names", domain: "卡巴拉七十二聖名（Shem HaMephorash）靜心與冥想典籍庫", camp: "西方占星與身心", books: ["72 Names of God"] },
+  // 2026-12-28 Live-Verified Vedic Panchanga/Tarabala, Human Design & Cross-Tradition Repositories
+  { repo: "kunjara/jyotish", domain: "印度吠陀占星開源計算函式庫（Tarabala・Chandrabala・Panchanga・Ashtakavarga）", camp: "北歐與印度古占", books: ["Muhurtha Chintamani", "BPHS", "Tarabala & Chandrabala"] },
+  { repo: "SanjayPrabhakaran/srijagannatha-panchanga", domain: "古典印度 Panchanga 曆法・Tarabala 九宿擇時與 Hora 行星值時計算工具", camp: "北歐與印度古占", books: ["Sri Jagannatha Panchanga", "Planetary Hora"] },
+  { repo: "PtPrashantTripathi/VedicJyotish", domain: "TypeScript 印度吠陀本命盤、月宿四足與流年預測應用", camp: "北歐與印度古占", books: ["Nakshatra Pada", "Vimshottari Dasha"] },
+  { repo: "VicharaVandana/jyotishyamitra", domain: "Python 印度占星結構化星力與月宿資料運算套件", camp: "北歐與印度古占", books: ["Jyotish Shadbala & Nakshatra"] },
+  { repo: "aryaminus/astro", domain: "跨體系占星 MCP Server 與 Agent Skill（西洋・印度吠陀・中華八字合參）", camp: "跨體系演算法", books: ["Western × Vedic × BaZi MCP"] },
+  { repo: "mengke-wang/human-design-reader", domain: "確定性人類圖排盤與出生時間敏感度邊界檢核 Skill（職涯・創業・關係）", camp: "西方占星與身心", books: ["Human Design Time-Sensitivity Audit", "12 Profiles"] },
+  { repo: "ProsperousHeart/HumanDesign", domain: "開源人類圖 BodyGraph 學習與角色通道解析工具", camp: "西方占星與身心", books: ["Human Design BodyGraph Guide"] },
+  { repo: "MicFell/human_design_engine", domain: "人類圖單盤、雙人合盤與 Penta 團隊動力運算引擎", camp: "西方占星與身心", books: ["Human Design Single, Composite & Penta"] },
+  { repo: "geodetheseeker/human-design-py", domain: "高精度 Python 人類圖 BodyGraph 與迴路系統計算器", camp: "西方占星與身心", books: ["Human Design Circuitry"] },
+  { repo: "evoluteur/motivational-numerology", domain: "經典開源畢達哥拉斯生命靈數藍圖與天賦剖析工具", camp: "西方占星與身心", books: ["Pythagorean Numerology Blueprint"] },
+  { repo: "Nhat-Nguyet/nhatnguyet-lunar-ziwei-bazi-numerology", domain: "跨體系天文曆法・紫微・八字・周易・風水與靈數 TypeScript／Python 引擎", camp: "跨體系演算法", books: ["Lunisolar, ZiWei, BaZi & I Ching"] },
+  { repo: "shizhilya/yuan", domain: "Yuan（元）統一六大命理體系 Agent Skill 運算框架（★228）", camp: "跨體系演算法", books: ["Six-System Unified Metaphysics Skill"] },
 ];
 
 const DISCOVERY_TOPICS = [
@@ -671,6 +712,66 @@ async function auditLocalDatabases() {
     throw new Error(`Expected 12 BaziQA temporal hard rules, found ${bqCount}`);
   }
 
+  const qzTxt = fs.readFileSync(path.join(DATA_DIR, "qizhengSiyuCanonDB.ts"), "utf8");
+  const qzCount = (qzTxt.match(/ruleId:\s*"QZ-[SR]\d+"/g) || []).length;
+  if (qzCount !== 23) {
+    throw new Error(`Expected 23 Qizheng Siyu canons, found ${qzCount}`);
+  }
+
+  const ygTxt = fs.readFileSync(path.join(DATA_DIR, "fengShuiYangGongCanonDB.ts"), "utf8");
+  const ygCount = (ygTxt.match(/ruleId:\s*"YG-[DR]\d+"/g) || []).length;
+  if (ygCount !== 21) {
+    throw new Error(`Expected 21 Yang Gong FengShui canons, found ${ygCount}`);
+  }
+
+  const lyTxt = fs.readFileSync(path.join(DATA_DIR, "liuyaoNajiaCanonDB.ts"), "utf8");
+  const lyCount = (lyTxt.match(/ruleId:\s*"LY-[YSR]\d+"/g) || []).length;
+  if (lyCount !== 39) {
+    throw new Error(`Expected 39 LiuYao NaJia canons, found ${lyCount}`);
+  }
+
+  const vdDivTxt = fs.readFileSync(path.join(DATA_DIR, "vedicDivisionalShadbalaDB.ts"), "utf8");
+  const vdDivCount = (vdDivTxt.match(/ruleId:\s*"VD-[VB]\d+"/g) || []).length;
+  if (vdDivCount !== 24) {
+    throw new Error(`Expected 24 Vedic Divisional/Bhava canons, found ${vdDivCount}`);
+  }
+
+  const tcTxt = fs.readFileSync(path.join(DATA_DIR, "tarotCourtAndSpreadArchetypesDB.ts"), "utf8");
+  const tcCount = (tcTxt.match(/ruleId:\s*"T[CD]-\d+"/g) || []).length;
+  if (tcCount !== 28) {
+    throw new Error(`Expected 28 Tarot Court/Elemental Dignity canons, found ${tcCount}`);
+  }
+
+  const bgTxt = fs.readFileSync(path.join(DATA_DIR, "baziGejuAndYongShenCasesDB.ts"), "utf8");
+  const bgCount = (bgTxt.match(/ruleId:\s*"BG-[OS]\d+"/g) || []).length;
+  if (bgCount !== 20) {
+    throw new Error(`Expected 20 BaZi Orthodox/Special pattern canons, found ${bgCount}`);
+  }
+
+  const kbDeepTxt = fs.readFileSync(path.join(DATA_DIR, "kabbalahClassicsDeepDB.ts"), "utf8");
+  const kbDeepCount = (kbDeepTxt.match(/ruleId:\s*"KB-[MQZ]\d+"/g) || []).length;
+  if (kbDeepCount !== 30) {
+    throw new Error(`Expected 30 Kabbalah deep classics (Ramak/Qliphoth/Zohar-Bahir), found ${kbDeepCount}`);
+  }
+
+  const vtTxt = fs.readFileSync(path.join(DATA_DIR, "vedicTarabalaMuhurthaDB.ts"), "utf8");
+  const vtCount = (vtTxt.match(/ruleId:\s*"VT-[TCH]\d+"/g) || []).length;
+  if (vtCount !== 28) {
+    throw new Error(`Expected 28 Vedic Tarabala/Chandrabala/Hora canons, found ${vtCount}`);
+  }
+
+  const zrTxt = fs.readFileSync(path.join(DATA_DIR, "hellenisticZodiacalReleasingDB.ts"), "utf8");
+  const zrCount = (zrTxt.match(/ruleId:\s*"ZR-[SC]\d+"/g) || []).length;
+  if (zrCount !== 20) {
+    throw new Error(`Expected 20 Hellenistic Zodiacal Releasing canons, found ${zrCount}`);
+  }
+
+  const hdLvTxt = fs.readFileSync(path.join(DATA_DIR, "humanDesignLinesAndVariablesDB.ts"), "utf8");
+  const hdLvCount = (hdLvTxt.match(/ruleId:\s*"HD-[PCV]\d+"/g) || []).length;
+  if (hdLvCount !== 27) {
+    throw new Error(`Expected 27 Human Design Profiles/Circuitry/Variables canons, found ${hdLvCount}`);
+  }
+
   const totalBytes = fileStats.reduce((s, f) => s + f.bytes, 0);
   const totalLines = fileStats.reduce((s, f) => s + f.lines, 0);
 
@@ -725,6 +826,16 @@ async function auditLocalDatabases() {
       doushuGuji20: dzCount,
       firmicusManilius18: fmCount,
       baziqaTemporalRules12: bqCount,
+      qizhengSiyu23: qzCount,
+      yangGongFengShui21: ygCount,
+      liuyaoNajia39: lyCount,
+      vedicDivisionalBhava24: vdDivCount,
+      tarotCourtDignity28: tcCount,
+      baziGejuCases20: bgCount,
+      kabbalahClassicsDeep30: kbDeepCount,
+      vedicTarabalaMuhurtha28: vtCount,
+      hellenisticZodiacalReleasing20: zrCount,
+      hdProfilesCircuitry27: hdLvCount,
     },
     files: fileStats,
   };
@@ -744,7 +855,7 @@ async function main() {
     `✓ Audited ${audit.dbFileCount} classical DB modules (${(audit.totalBytes / 1024).toFixed(1)} KB, ${audit.totalLines.toLocaleString()} lines).`,
   );
   console.log(
-    `✓ Verified classical book counts: 窮通=${audit.verifiedCanons.qiongtong120}, 三命日時=${audit.verifiedCanons.sanmingRishi120}, 滴天髓=${audit.verifiedCanons.ditiansui10}, 八字神煞=${audit.verifiedCanons.baziShenSha24}, 紫微古賦=${audit.verifiedCanons.ziweiClassics}, 紫微飛星四化=${audit.verifiedCanons.ziweiFlyingSiHua48}, 奇門81格=${audit.verifiedCanons.qimen81Patterns}, 大六壬=${audit.verifiedCanons.daliurenGenerals12}+${audit.verifiedCanons.daliurenMethods9}, 周易大象=${audit.verifiedCanons.zhouyiDaxiang64}, 增刪=${audit.verifiedCanons.zengshanRules16}, 黃道旬度=${audit.verifiedCanons.zodiacDecans}, 貝赫尼亞恆星=${audit.verifiedCanons.behenianFixedStars}, 吠陀大運=${audit.verifiedCanons.vedicDasha9}, 基因天命=${audit.verifiedCanons.geneKeys64}, 偉特塔羅=${audit.verifiedCanons.tarot78Cards}, 子平神峰=${audit.verifiedCanons.zipingShenfeng28}, 希臘化點星=${audit.verifiedCanons.hellenisticLotsStars24}, 紫微雙星=${audit.verifiedCanons.ziweiDualStars24}, 吠陀瑜伽=${audit.verifiedCanons.vedicYogas22}, 中州星系=${audit.verifiedCanons.zhongzhouSystems72}, 盲派淵海=${audit.verifiedCanons.mangpaiYuanhai17}, 占星五書飛宮=${audit.verifiedCanons.dorotheusLillyBonatti22}, 傑米尼=${audit.verifiedCanons.jaiminiKarakas14}, 黃金策易林=${audit.verifiedCanons.huangjinceYilin22}, 協紀三要=${audit.verifiedCanons.xiejiSanyao20}, 千里造化=${audit.verifiedCanons.qianliZaohua20}, 太微骨髓=${audit.verifiedCanons.taiweiGusui20}, 瓦倫斯波納蒂=${audit.verifiedCanons.valensBonatti18}, 托特七十八度=${audit.verifiedCanons.thothPollack22}, 梅花乾鑿度=${audit.verifiedCanons.meihuaQianzaodu16}, 梁氏盲派=${audit.verifiedCanons.liangMangpaiModern20}, 欽天中州=${audit.verifiedCanons.qintianZihuaModern20}, 心理行運=${audit.verifiedCanons.astroPsychModern20}, 現代塔羅=${audit.verifiedCanons.tarotGreerWenModern20}, 人類圖黃金路徑=${audit.verifiedCanons.hdGeneKeysModern18}, 沈氏高島吠陀=${audit.verifiedCanons.shenTakashimaVedicModern18}, 攔江玉照=${audit.verifiedCanons.lanjiangYuzhao24}, 斗數準繩=${audit.verifiedCanons.doushuGuji20}, 古典占星八書=${audit.verifiedCanons.firmicusManilius18}, BaziQA時序=${audit.verifiedCanons.baziqaTemporalRules12}`,
+    `✓ Verified classical book counts: 窮通=${audit.verifiedCanons.qiongtong120}, 三命日時=${audit.verifiedCanons.sanmingRishi120}, 滴天髓=${audit.verifiedCanons.ditiansui10}, 八字神煞=${audit.verifiedCanons.baziShenSha24}, 紫微古賦=${audit.verifiedCanons.ziweiClassics}, 紫微飛星四化=${audit.verifiedCanons.ziweiFlyingSiHua48}, 奇門81格=${audit.verifiedCanons.qimen81Patterns}, 大六壬=${audit.verifiedCanons.daliurenGenerals12}+${audit.verifiedCanons.daliurenMethods9}, 周易大象=${audit.verifiedCanons.zhouyiDaxiang64}, 增刪=${audit.verifiedCanons.zengshanRules16}, 黃道旬度=${audit.verifiedCanons.zodiacDecans}, 貝赫尼亞恆星=${audit.verifiedCanons.behenianFixedStars}, 吠陀大運=${audit.verifiedCanons.vedicDasha9}, 基因天命=${audit.verifiedCanons.geneKeys64}, 偉特塔羅=${audit.verifiedCanons.tarot78Cards}, 子平神峰=${audit.verifiedCanons.zipingShenfeng28}, 希臘化點星=${audit.verifiedCanons.hellenisticLotsStars24}, 紫微雙星=${audit.verifiedCanons.ziweiDualStars24}, 吠陀瑜伽=${audit.verifiedCanons.vedicYogas22}, 中州星系=${audit.verifiedCanons.zhongzhouSystems72}, 盲派淵海=${audit.verifiedCanons.mangpaiYuanhai17}, 占星五書飛宮=${audit.verifiedCanons.dorotheusLillyBonatti22}, 傑米尼=${audit.verifiedCanons.jaiminiKarakas14}, 黃金策易林=${audit.verifiedCanons.huangjinceYilin22}, 協紀三要=${audit.verifiedCanons.xiejiSanyao20}, 千里造化=${audit.verifiedCanons.qianliZaohua20}, 太微骨髓=${audit.verifiedCanons.taiweiGusui20}, 瓦倫斯波納蒂=${audit.verifiedCanons.valensBonatti18}, 托特七十八度=${audit.verifiedCanons.thothPollack22}, 梅花乾鑿度=${audit.verifiedCanons.meihuaQianzaodu16}, 梁氏盲派=${audit.verifiedCanons.liangMangpaiModern20}, 欽天中州=${audit.verifiedCanons.qintianZihuaModern20}, 心理行運=${audit.verifiedCanons.astroPsychModern20}, 現代塔羅=${audit.verifiedCanons.tarotGreerWenModern20}, 人類圖黃金路徑=${audit.verifiedCanons.hdGeneKeysModern18}, 沈氏高島吠陀=${audit.verifiedCanons.shenTakashimaVedicModern18}, 攔江玉照=${audit.verifiedCanons.lanjiangYuzhao24}, 斗數準繩=${audit.verifiedCanons.doushuGuji20}, 古典占星八書=${audit.verifiedCanons.firmicusManilius18}, BaziQA時序=${audit.verifiedCanons.baziqaTemporalRules12}, 七政四餘=${audit.verifiedCanons.qizhengSiyu23}, 楊公形巒=${audit.verifiedCanons.yangGongFengShui21}, 納甲六爻=${audit.verifiedCanons.liuyaoNajia39}, 吠陀分盤宮力=${audit.verifiedCanons.vedicDivisionalBhava24}, 塔羅宮廷尊貴=${audit.verifiedCanons.tarotCourtDignity28}, 子平正變格=${audit.verifiedCanons.baziGejuCases20}, 卡巴拉深典=${audit.verifiedCanons.kabbalahClassicsDeep30}, 吠陀九宿擇時=${audit.verifiedCanons.vedicTarabalaMuhurtha28}, 希臘黃道解放=${audit.verifiedCanons.hellenisticZodiacalReleasing20}, 人類圖角色迴路=${audit.verifiedCanons.hdProfilesCircuitry27}`,
   );
 
   if (MODE === "audit") {

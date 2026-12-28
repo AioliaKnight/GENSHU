@@ -118,7 +118,7 @@ export function LegalPageShell({
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--text-main)] transition-colors"
+            className="inline-flex min-h-[40px] items-center gap-1.5 text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--text-main)] transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>返回產品介紹</span>
@@ -196,27 +196,30 @@ export function LegalPageShell({
             <span className="opacity-40">·</span>
             <span>{LEGAL_META.operatorName}</span>
           </div>
-          <div className="flex flex-wrap items-center gap-4">
-            <Link href="/" className="hover:text-[var(--text-main)] font-medium">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <Link href="/" className="inline-flex min-h-[38px] items-center hover:text-[var(--text-main)] font-medium">
               產品介紹
             </Link>
-            <Link href="/home" className="hover:text-[var(--text-main)] font-medium">
+            <Link href="/home" className="inline-flex min-h-[38px] items-center hover:text-[var(--text-main)] font-medium">
               APP 首頁
             </Link>
-            <Link href="/brand" className="hover:text-[var(--text-main)] font-medium">
+            <Link href="/trust" className="inline-flex min-h-[38px] items-center hover:text-[var(--text-main)] font-medium">
+              信任與方法
+            </Link>
+            <Link href="/brand" className="inline-flex min-h-[38px] items-center hover:text-[var(--text-main)] font-medium">
               品牌介紹
             </Link>
             <span className="opacity-30 hidden sm:inline" aria-hidden="true">|</span>
-            <Link href="/privacy" className="hover:text-[var(--text-main)]">
+            <Link href="/privacy" className="inline-flex min-h-[38px] items-center hover:text-[var(--text-main)]">
               隱私權政策
             </Link>
-            <Link href="/terms" className="hover:text-[var(--text-main)]">
+            <Link href="/terms" className="inline-flex min-h-[38px] items-center hover:text-[var(--text-main)]">
               服務條款
             </Link>
-            <Link href="/support" className="hover:text-[var(--text-main)]">
+            <Link href="/support" className="inline-flex min-h-[38px] items-center hover:text-[var(--text-main)]">
               支援與資料刪除
             </Link>
-            <a href={`mailto:${LEGAL_META.supportEmail}`} className="hover:text-[var(--text-main)] font-mono">
+            <a href={`mailto:${LEGAL_META.supportEmail}`} className="inline-flex min-h-[38px] items-center hover:text-[var(--text-main)] font-mono">
               {LEGAL_META.supportEmail}
             </a>
           </div>

@@ -172,7 +172,6 @@ const coreDocsToAudit = [
   "skills/cis-editorial-design/SKILL.md",
   "skills/svg-craft/SKILL.md",
   "skills/metaphysics-algorithms/SKILL.md",
-  "skills/mingli-unified/SKILL.md",
   "skills/geo-mcp-and-pwa/SKILL.md",
   "skills/playwright-e2e-and-tdd/SKILL.md",
   "skills/design-engineering-motion/SKILL.md",
@@ -182,13 +181,13 @@ const coreDocsToAudit = [
   "src/lib/engines/AGENTS.md",
 ];
 const staleDocPatterns = [
-  { re: /107 座|107 classical/, label: "stale 107 DB count (should be 108)" },
+  { re: /107 座|107 classical/, label: "stale 107 DB count (use live manifest count >= 108)" },
   { re: /102 題|112 題|112q|112-question/, label: "stale Tarot quiz count (should be 132)" },
   { re: /12 套專案工作流 Skill|12 套 Skill/, label: "stale 12 Skill count (should be 15)" },
   { re: /4 套模組化測試/, label: "stale 4 test suites count (should be 5)" },
   { re: /九工具|9 tools|nine MCP/, label: "stale MCP tool count (should be 11)" },
   { re: /101 座/, label: "stale 101 engine count (use L0 snapshot)" },
-  { re: /66 classical DB/, label: "stale 66 classical DB count (should be 108)" },
+  { re: /66 classical DB/, label: "stale 66 classical DB count (use live manifest count >= 108)" },
   { re: /all 4 engine\/guard suites/, label: "stale 4 engine/guard suites (should be 5)" },
   { re: /sitemap\.ts` emitting `zh-Hant`, `zh-TW`/, label: "stale sitemap hreflang (zh-Hant + x-default only)" },
 ];
@@ -285,6 +284,15 @@ for (const absMd of walkMarkdown(ROOT)) {
     if (!fs.existsSync(target)) {
       errors.push(`[BROKEN-LINK] ${relMd} -> ${raw}`);
     }
+  }
+}
+
+// 6b. Zero-Orphan Active Doc Guard: every active docs/*.md must be indexed in docs/README.md
+const docsReadmeTxt = readText("docs/README.md");
+for (const entry of fs.readdirSync(path.join(ROOT, "docs"), { withFileTypes: true })) {
+  if (!entry.isFile() || !entry.name.endsWith(".md") || entry.name === "README.md") continue;
+  if (!docsReadmeTxt.includes(entry.name)) {
+    errors.push(`[DOC-ORPHAN] docs/${entry.name} is not indexed in docs/README.md`);
   }
 }
 

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, Layers } from "lucide-react";
+import { PublicSiteFooter } from "@/components/layout/PublicSiteFooter";
 import { PublicSiteMasthead } from "@/components/layout/PublicSiteMasthead";
 import { notFound } from "next/navigation";
 import {
@@ -145,7 +146,7 @@ export default async function TarotCardEncyclopediaPage({
   });
 
   return (
-    <main className="min-h-dvh bg-[var(--bg-page)] text-[var(--text-main)]">
+    <div className="min-h-dvh bg-[var(--bg-page)] text-[var(--text-main)] flex flex-col">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -153,12 +154,13 @@ export default async function TarotCardEncyclopediaPage({
 
       <PublicSiteMasthead currentPath="/tarot-app" />
 
+      <main id="main-content" className="flex-1">
       {/* Quick Return & Draw Subbar */}
       <div className="border-b border-[var(--border-subtle)] bg-[var(--bg-card)]/60">
-        <div className="max-w-6xl mx-auto h-12 px-4 sm:px-6 flex items-center justify-between gap-3">
+        <div className="max-w-6xl mx-auto min-h-[48px] py-1.5 px-4 sm:px-6 flex items-center justify-between gap-3">
           <Link
             href="/tarot-app?tab=atlas"
-            className="inline-flex items-center gap-1.5 px-3 h-9 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card)] text-[13px] font-medium text-[var(--text-main)] hover:border-[var(--accent-starlight)] transition-colors touch-manipulation shrink-0"
+            className="inline-flex items-center gap-1.5 px-3 h-10 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card)] text-[13px] font-medium text-[var(--text-main)] hover:border-[var(--accent-starlight)] transition-colors touch-manipulation shrink-0"
           >
             <ArrowLeft className="w-4 h-4" />
             返回牌典查詢
@@ -170,7 +172,7 @@ export default async function TarotCardEncyclopediaPage({
 
           <Link
             href="/tarot-app?tab=divination"
-            className="inline-flex items-center gap-1.5 px-3.5 h-9 rounded-xl bg-[#284664] text-[#f7f2e8] border border-[#dfc79a]/50 text-[12.5px] font-medium hover:bg-[#315477] transition-colors touch-manipulation shrink-0"
+            className="inline-flex items-center gap-1.5 px-3.5 h-10 rounded-xl bg-[#284664] text-[#f7f2e8] border border-[#dfc79a]/50 text-[12.5px] font-medium hover:bg-[#315477] transition-colors touch-manipulation shrink-0"
           >
             <Layers className="w-3.5 h-3.5" />
             前往抽牌
@@ -182,16 +184,16 @@ export default async function TarotCardEncyclopediaPage({
         {/* Compact Breadcrumb */}
         <nav
           aria-label="麵包屑導覽"
-          className="flex flex-wrap items-center gap-2 text-[12.5px] text-[var(--text-muted)]"
+          className="flex flex-wrap items-center gap-1.5 text-[12.5px] text-[var(--text-muted)]"
         >
-          <Link href="/home" className="hover:text-[var(--text-main)] transition-colors">
+          <Link href="/home" className="inline-flex min-h-[36px] items-center hover:text-[var(--text-main)] transition-colors">
             GENSHU · 玄樞
           </Link>
-          <span>/</span>
-          <Link href="/tarot-app?tab=atlas" className="hover:text-[var(--text-main)] transition-colors">
+          <span aria-hidden="true">/</span>
+          <Link href="/tarot-app?tab=atlas" className="inline-flex min-h-[36px] items-center hover:text-[var(--text-main)] transition-colors">
             玄樞塔羅牌典
           </Link>
-          <span>/</span>
+          <span aria-hidden="true">/</span>
           <span className="text-[var(--text-main)] font-medium">{card.name}</span>
         </nav>
 
@@ -488,6 +490,8 @@ export default async function TarotCardEncyclopediaPage({
           </Link>
         </div>
       </div>
-    </main>
+      </main>
+      <PublicSiteFooter maxWidthClass="max-w-5xl" />
+    </div>
   );
 }

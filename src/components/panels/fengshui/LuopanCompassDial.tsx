@@ -188,7 +188,7 @@ export function LuopanCompassDial({
           <button
             type="button"
             onClick={onToggleMotion}
-            className="p-1.5 rounded-lg surface-card border border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer transition-colors"
+            className="min-h-[40px] min-w-[40px] sm:min-h-[32px] sm:min-w-[32px] p-1.5 rounded-lg surface-card border border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)] inline-flex items-center justify-center cursor-pointer transition-colors touch-manipulation"
             title={motionEnabled ? "暫停羅盤光暈與微浮動效" : "開啟羅盤光暈與微浮動效"}
             aria-label={motionEnabled ? "暫停動效" : "開啟動效"}
           >
@@ -752,8 +752,8 @@ export function LuopanCompassDial({
         </svg>
       </div>
 
-      {/* 8-Direction Quick Snap Bar */}
-      <div className="w-full max-w-[368px] grid grid-cols-8 gap-1 z-10">
+      {/* 8-Direction Quick Snap Bar (4x2 thumb-friendly grid on mobile, 8x1 on desktop) */}
+      <div className="w-full max-w-[368px] grid grid-cols-4 sm:grid-cols-8 gap-1.5 sm:gap-1 z-10">
         {BAGUA_SECTORS.map((sec) => {
           const isAimed = facingMountain.dir === sec.dir;
           return (
@@ -761,7 +761,7 @@ export function LuopanCompassDial({
               key={sec.dir}
               type="button"
               onClick={() => onAimAtDirection(sec.dir)}
-              className={`min-h-[34px] rounded-lg text-[11.5px] font-bold cursor-pointer transition-all active:scale-95 ${
+              className={`min-h-[40px] sm:min-h-[34px] rounded-lg text-[11.5px] font-semibold cursor-pointer transition-colors touch-manipulation active:scale-[0.97] ${
                 isAimed
                   ? "btn-imperial "
                   : "surface-card/90 text-[var(--text-muted)] border border-[var(--border-subtle)] hover:text-[var(--text-main)]"

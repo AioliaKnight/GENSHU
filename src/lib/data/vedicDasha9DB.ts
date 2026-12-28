@@ -177,3 +177,31 @@ export function calculateVimshottariTimeline(params: {
     ),
   };
 }
+
+export interface VedicAdvancedSystemCanon {
+  ruleId: string;
+  category: "六力 Shadbala" | "八分點數 Ashtakavarga" | "宮位分類" | "分盤 Vargas";
+  title: string;
+  citation: string;
+  plainMeaning: string;
+  modernTip: string;
+}
+
+/**
+ * 印度吠陀占星進階實證體系 12 條（CNWU16/vedic-astro-skills × VedAstro × 《Brihat Parashara Hora Shastra》）
+ * 涵蓋 Shadbala 六力、Ashtakavarga 八分點數、四角三方成長宮與 D9/D10 核心分盤判讀原則。
+ */
+export const VEDIC_SHADBALA_ASHTAKAVARGA_12_DB: readonly VedicAdvancedSystemCanon[] = [
+  { ruleId: "VDADV-01", category: "六力 Shadbala", title: "位力（Sthana Bala）", citation: "《BPHS・Shadbala 六力篇》", plainMeaning: "衡量行星落座的尊貴度與分盤支撐，代表這顆星天生有多少籌碼與底氣。", modernTip: "底氣強的領域適合正面亮牌，底氣弱的領域改用團隊分工補強。" },
+  { ruleId: "VDADV-02", category: "六力 Shadbala", title: "向力（Dig Bala・方向力量）", citation: "《BPHS・Shadbala 六力篇》", plainMeaning: "木水強於東（一宮）、日月強於北（四宮）或南（十宮）、土強於西（七宮）、火強於南（十宮），位置對了事半功倍。", modernTip: "把優勢能力擺在對的角色位置（例如分析型坐軍師位、衝鋒型坐前線位），省力很多。" },
+  { ruleId: "VDADV-03", category: "六力 Shadbala", title: "時力（Kala Bala）", citation: "《BPHS・Shadbala 六力篇》", plainMeaning: "依晝夜出生、月相盈虧與年週期計算的時間加成，說明同一顆星在不同時段表現強弱各異。", modernTip: "留意自己一天與一月之中最清醒的黃金時段，把高難度決策排在順流窗。" },
+  { ruleId: "VDADV-04", category: "六力 Shadbala", title: "動力（Chesta Bala・逆行張力）", citation: "《BPHS・Shadbala 六力篇》", plainMeaning: "行星逆行或減速時在吠陀觀點中反而帶來強烈內在驅動與反覆精修之力。", modernTip: "遇到進度放慢或反覆修改時，把握機會把核心細節打磨到無可挑剔。" },
+  { ruleId: "VDADV-05", category: "六力 Shadbala", title: "自然力與視角力（Naisargika & Drik Bala）", citation: "《BPHS・Shadbala 六力篇》", plainMeaning: "結合行星固有亮度與其他行星投射視角的加減分，避免單看單一宮位以偏概全。", modernTip: "評估一項機會時，同時看自身實力與外部盟友支援度，雙重核對最穩妥。" },
+  { ruleId: "VDADV-06", category: "八分點數 Ashtakavarga", title: "總盤點數 28 分順流門檻（Sarvashtakavarga）", citation: "《BPHS・Ashtakavarga 篇》", plainMeaning: "全盤十二宮合計 337 點，單宮達 28 點以上通常代表該領域行運經過時資源與回報較順暢。", modernTip: "流年行運進入高點數領域時適合放大投入；進入低點數領域時改重守成與控管成本。" },
+  { ruleId: "VDADV-07", category: "八分點數 Ashtakavarga", title: "單星八分點數（Bhinna Ashtakavarga）", citation: "《BPHS・Ashtakavarga 篇》", plainMeaning: "每顆行星在各星座擁有 0 至 8 點支撐值，4 點以上代表該星行經此宮時阻力較低。", modernTip: "面對土星或木星換座時，優先確認該宮承接力再決定衝刺或盤整節奏。" },
+  { ruleId: "VDADV-08", category: "宮位分類", title: "四角宮（Kendra：1・4・7・10 宮）", citation: "《BPHS・宮位總論》", plainMeaning: "四角宮如屋宇四根主柱，決定人生可見的行動舞台、居家底盤、合作關係與事業高度。", modernTip: "人生感到飄浮時，先穩住這四根支柱之一（健康、居所、核心關係或主業交付）。" },
+  { ruleId: "VDADV-09", category: "宮位分類", title: "三方福宮（Trikona：1・5・9 宮）", citation: "《BPHS・宮位總論》", plainMeaning: "三方宮代表天賦志業、創造力與長遠視野，當四角宮主與三方宮主產生交會，常成就亮眼格局。", modernTip: "把日常執行（四角）與真正認同的願景（三方）接軌，動力最能持久不竭。" },
+  { ruleId: "VDADV-10", category: "宮位分類", title: "成長宮（Upachaya：3・6・10・11 宮）", citation: "《BPHS・宮位總論》", plainMeaning: "成長宮隨年齡與累積越走越強，早期的磨練與競爭最終都會轉化成扎實戰力與豐厚人脈。", modernTip: "別急著看短期勝負，把紀律與技能放進時間複利裡，後發先至最穩健。" },
+  { ruleId: "VDADV-11", category: "分盤 Vargas", title: "九分盤（Navamsha D9・後半生與伴侶底盤）", citation: "《BPHS・十六分盤篇》", plainMeaning: "D9 是吠陀最重要的核心分盤，用來檢驗本命行星的真實續航力、婚姻默契與中年後格局。", modernTip: "選長期伴侶與事業夥伴時，看重彼此在壓力下的穩定度與價值觀共鳴，勝過一時熱度。" },
+  { ruleId: "VDADV-12", category: "分盤 Vargas", title: "十分盤（Dasamsha D10・事業與社會貢獻）", citation: "《BPHS・十六分盤篇》", plainMeaning: "D10 專論職場定位、專業聲望與長期代表作，揭示你最適合靠哪種方式在社會站穩腳步。", modernTip: "鎖定一項能隨年資越做越精的專業招牌，定期產出可被驗證的成果案例。" },
+];

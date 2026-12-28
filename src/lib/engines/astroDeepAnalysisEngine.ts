@@ -11,6 +11,7 @@ import { computeAngularSeparationDeg } from "@/lib/engines/classicalConstants";
  */
 
 import type { AntisciaPair, HouseSystemMeta, NatalAspect, NatalChartResult, NatalPlanetPosition } from "../types";
+import { ZODIACAL_RELEASING_12_SIGNS_DB, type ZodiacalReleasingSignCanon } from "../data/hellenisticZodiacalReleasingDB";
 import { getZodiacEditorial } from "../data/editorialCommentaryDB";
 import {
   composeAstroChartRulerSummary,
@@ -902,4 +903,123 @@ export function findPairAspect(
         (a.planetA === lblB && a.planetB === lblA)
     ) || null
   );
+}
+
+export interface ZodiacalReleasingChapter {
+  level: "L1" | "L2";
+  signIndex: number;
+  signZh: string;
+  rulerZh: string;
+  startYear: number;
+  endYear: number;
+  startAge: number;
+  endAge: number;
+  isCurrent: boolean;
+  isPeak: boolean;
+  isLoosingOfBond: boolean;
+  canon: ZodiacalReleasingSignCanon;
+}
+
+export interface ZodiacalReleasingTimelineResult {
+  lotType: "spirit" | "fortune";
+  lotLabelZh: string;
+  startSignZh: string;
+  l1Chapters: ZodiacalReleasingChapter[];
+  currentL1: ZodiacalReleasingChapter;
+  l2Chapters: ZodiacalReleasingChapter[];
+  currentL2: ZodiacalReleasingChapter;
+}
+
+/**
+ * Authentic Vettius Valens (Anthologies Book IV) Zodiacal Releasing (L1 & L2) Calculator.
+ * Deterministic time-lord framework from Lot of Spirit (Career/Action) or Lot of Fortune (Body/Resources).
+ */
+export function calculateZodiacalReleasingTimeline(opts: {
+  lotLongitude: number;
+  birthYear: number;
+  targetYear: number;
+  lotType: "spirit" | "fortune";
+}): ZodiacalReleasingTimelineResult {
+  const norm = ((opts.lotLongitude % 360) + 360) % 360;
+  const startSignIdx = Math.floor(norm / 30) % 12;
+  const currentAge = Math.max(0, opts.targetYear - opts.birthYear);
+  const angularOffsets = new Set([0, 3, 6, 9]);
+
+  // Build L1 timeline covering age 0..95
+  const l1Chapters: ZodiacalReleasingChapter[] = [];
+  let cursorAge = 0;
+  for (let step = 0; step < 12 && cursorAge < 95; step++) {
+    const sIdx = (startSignIdx + step) % 12;
+    const canon = ZODIACAL_RELEASING_12_SIGNS_DB[sIdx];
+    const startAge = cursorAge;
+    const endAge = cursorAge + canon.minorYears;
+    const isPeak = angularOffsets.has((sIdx - startSignIdx + 12) % 12);
+    const isCurrent = currentAge >= startAge && currentAge < endAge;
+    l1Chapters.push({
+      level: "L1",
+      signIndex: sIdx,
+      signZh: canon.signZh,
+      rulerZh: canon.rulerZh,
+      startYear: opts.birthYear + startAge,
+      endYear: opts.birthYear + endAge,
+      startAge,
+      endAge,
+      isCurrent,
+      isPeak,
+      isLoosingOfBond: false,
+      canon,
+    });
+    cursorAge = endAge;
+  }
+
+  const currentL1 = l1Chapters.find((c) => c.isCurrent) ?? l1Chapters[l1Chapters.length - 1];
+
+  // Build L2 sub-chapters within current L1 (each minorYear = 1 month = 1/12 year; LB jump after 12 signs!)
+  const l2Chapters: ZodiacalReleasingChapter[] = [];
+  let l2Age = currentL1.startAge;
+  let l2Step = 0;
+  let l2SignCursor = currentL1.signIndex;
+  while (l2Age < currentL1.endAge - 0.01 && l2Step < 24) {
+    let isLB = false;
+    if (l2Step === 12) {
+      // Vettius Valens Loosing of the Bond: jump to opposite (7th) sign from L1 start
+      l2SignCursor = (currentL1.signIndex + 6) % 12;
+      isLB = true;
+    }
+    const canon = ZODIACAL_RELEASING_12_SIGNS_DB[l2SignCursor];
+    const spanYears = canon.minorYears / 12;
+    const startAge = Number(l2Age.toFixed(1));
+    const endAge = Number(Math.min(currentL1.endAge, l2Age + spanYears).toFixed(1));
+    const isPeak = angularOffsets.has((l2SignCursor - startSignIdx + 12) % 12);
+    const isCurrent = currentAge >= startAge && currentAge < endAge;
+    l2Chapters.push({
+      level: "L2",
+      signIndex: l2SignCursor,
+      signZh: canon.signZh,
+      rulerZh: canon.rulerZh,
+      startYear: Math.floor(opts.birthYear + startAge),
+      endYear: Math.ceil(opts.birthYear + endAge),
+      startAge,
+      endAge,
+      isCurrent,
+      isPeak,
+      isLoosingOfBond: isLB,
+      canon,
+    });
+    l2Age += spanYears;
+    l2SignCursor = (l2SignCursor + 1) % 12;
+    l2Step += 1;
+  }
+
+  const currentL2 = l2Chapters.find((c) => c.isCurrent) ?? l2Chapters[l2Chapters.length - 1] ?? currentL1;
+
+  return {
+    lotType: opts.lotType,
+    lotLabelZh: opts.lotType === "spirit" ? "精神點（事業志業軸）" : "福點（現實資源軸）",
+    startSignZh: ZODIACAL_RELEASING_12_SIGNS_DB[startSignIdx].signZh,
+    l1Chapters,
+    currentL1,
+    l2Chapters,
+    currentL2,
+  };
 }

@@ -16,9 +16,9 @@ import type { UnifiedAnalysisResponse } from "@/lib/types";
 import type {
   BehaviorAxisId,
   BayesianLivingChartResult,
-} from "@/lib/engines/computationalMetaphysicsEngine";
-import type { DailyEmaEntry } from "@/lib/engines/dailyEmaPulseEngine";
-import type { FrozenForecastBatch } from "@/lib/engines/forecastAuditLedger";
+} from "@/lib/engines/living-chart/computationalMetaphysicsEngine";
+import type { DailyEmaEntry } from "@/lib/engines/living-chart/dailyEmaPulseEngine";
+import type { FrozenForecastBatch } from "@/lib/engines/living-chart/forecastAuditLedger";
 import {
   BANDIT_STORAGE_KEY,
   computeConformalForecastBand,
@@ -30,7 +30,7 @@ import {
   type BanditArmId,
   type BanditStateStore,
   type SixDimKeystoneNetwork,
-} from "@/lib/engines/nsCmV8DecisionEngine";
+} from "@/lib/engines/living-chart/nsCmV8DecisionEngine";
 
 const EMA_STORAGE_KEY = "genshu_daily_ema_entries_v1";
 const LEDGER_STORAGE_KEY = "genshu_frozen_forecast_ledger_v1";
@@ -266,15 +266,15 @@ export function NsCmV8IntelligenceCard({
       {/* Strict 3-Tier Header */}
       <div className="space-y-3">
         <div>
-          <p className="text-[11.5px] tracking-[0.14em] uppercase text-[var(--accent-brand)] font-semibold">
-            06 · 個人誤差護欄與行動推薦
+          <p className="text-[11.5px] tracking-[0.12em] text-[var(--accent-brand)] font-semibold">
+            風險護欄與行動建議
           </p>
           <h2 className="text-lg sm:text-xl font-serif font-bold text-[var(--text-main)] mt-0.5 flex items-center gap-2">
             <GitFork className="w-4 h-4 text-[var(--accent-brand)]" />
-            誤差有多少？狀態換檔了嗎？今天先做哪一招最有效？
+            波動範圍有多大？狀態換檔了嗎？今天先做哪一招最有效？
           </h2>
           <p className="text-xs text-[var(--text-muted)] mt-1">
-            白話翻譯：幫你畫出 90% 安全誤差範圍、抓出近況是否真的換檔，並記住哪一個 15 分鐘微行動對你最有效。
+            幫你畫出 90% 安全波動範圍、偵測近況是否換檔，並記住哪一個 15 分鐘微行動對你最有感。
           </p>
         </div>
 
@@ -288,7 +288,7 @@ export function NsCmV8IntelligenceCard({
                 key={t.id}
                 type="button"
                 onClick={() => setSubTab(t.id)}
-                className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold border transition-colors cursor-pointer"
+                className="min-h-[40px] inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold border transition-colors cursor-pointer touch-manipulation"
                 style={{
                   borderColor: active ? "var(--accent-brand)" : "var(--border-strong)",
                   backgroundColor: active ? "var(--accent-brand)" : "var(--bg-card-elevated)",
@@ -339,7 +339,7 @@ export function NsCmV8IntelligenceCard({
                 [{conformal.lowerBound}, {conformal.upperBound}]
               </div>
               <div className="text-xs text-[var(--text-muted)] mt-1">
-                點估計 {conformal.pointEstimate} ± {conformal.halfWidth} 分
+                預估落點 {conformal.pointEstimate}（波動 ±{conformal.halfWidth} 分）
               </div>
             </div>
 

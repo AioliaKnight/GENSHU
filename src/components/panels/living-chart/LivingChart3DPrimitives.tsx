@@ -7,7 +7,7 @@ import {
   type BehaviorAxisId,
   type CosinorRhythmResult,
   type EnergyCheckinPoint,
-} from "@/lib/engines/computationalMetaphysicsEngine";
+} from "@/lib/engines/living-chart/computationalMetaphysicsEngine";
 
 /**
  * Pure White Architectural 3D Perspective Glass Card with cursor-tracked pearl sheen.
@@ -156,17 +156,34 @@ export function Radar3DHologramCanvas({
       if (!prefersReduced) {
         spinRef.current += 0.004;
       }
+      const isYin =
+        typeof document !== "undefined" &&
+        document.documentElement.classList.contains("theme-ink");
+      const inkHex = isYin ? "#efeae0" : "#1c1a17";
+      const celadonHex = isYin ? "#87bcb2" : "#3c6e67";
+      const goldHex = isYin ? "#dfc79a" : "#82602d";
+      const inkRingStrong = isYin ? "rgba(239, 234, 224, 0.28)" : "rgba(28, 26, 23, 0.24)";
+      const inkRingSoft = isYin ? "rgba(239, 234, 224, 0.13)" : "rgba(28, 26, 23, 0.10)";
+      const inkTick = isYin ? "rgba(239, 234, 224, 0.20)" : "rgba(28, 26, 23, 0.16)";
+      const goldRing = isYin ? "rgba(223, 199, 154, 0.36)" : "rgba(154, 116, 50, 0.28)";
+      const goldTick = isYin ? "rgba(223, 199, 154, 0.62)" : "rgba(154, 116, 50, 0.55)";
+      const celadonLine = isYin ? "rgba(135, 188, 178, 0.65)" : "rgba(60, 110, 103, 0.55)";
+      const wallFill = isYin ? "rgba(135, 188, 178, 0.12)" : "rgba(60, 110, 103, 0.08)";
+      const crownFill = isYin ? "rgba(27, 25, 22, 0.78)" : "rgba(255, 255, 255, 0.78)";
+      const priorFill = isYin ? "rgba(223, 199, 154, 0.10)" : "rgba(154, 116, 50, 0.08)";
+      const priorStroke = isYin ? "rgba(223, 199, 154, 0.76)" : "rgba(154, 116, 50, 0.72)";
+
       const cx = w / 2;
       const cy = h * 0.56;
       const rx = Math.min(w * 0.36, 130);
       const ry = rx * 0.54;
       const maxPillarH = Math.min(h * 0.34, 92);
 
-      // Soft alabaster studio glow
+      // Soft studio glow adapted to Yang / Yin canvas
       const bg = ctx.createRadialGradient(cx, cy, 8, cx, cy, rx * 1.35);
-      bg.addColorStop(0, "rgba(44, 107, 99, 0.08)");
-      bg.addColorStop(0.65, "rgba(17, 17, 17, 0.02)");
-      bg.addColorStop(1, "rgba(255, 255, 255, 0)");
+      bg.addColorStop(0, isYin ? "rgba(135, 188, 178, 0.10)" : "rgba(60, 110, 103, 0.08)");
+      bg.addColorStop(0.65, isYin ? "rgba(239, 234, 224, 0.02)" : "rgba(28, 26, 23, 0.02)");
+      bg.addColorStop(1, "rgba(0, 0, 0, 0)");
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, w, h);
 
@@ -175,11 +192,7 @@ export function Radar3DHologramCanvas({
         ctx.beginPath();
         ctx.ellipse(cx, cy, rx * lvl, ry * lvl, 0, 0, Math.PI * 2);
         ctx.strokeStyle =
-          lvl === 1
-            ? "rgba(17, 17, 17, 0.24)"
-            : lvl === 0.5
-              ? "rgba(154, 116, 50, 0.28)"
-              : "rgba(17, 17, 17, 0.10)";
+          lvl === 1 ? inkRingStrong : lvl === 0.5 ? goldRing : inkRingSoft;
         ctx.setLineDash(lvl === 0.5 ? [4, 4] : []);
         ctx.lineWidth = lvl === 1 ? 1.2 : 0.9;
         ctx.stroke();
@@ -196,7 +209,7 @@ export function Radar3DHologramCanvas({
         ctx.beginPath();
         ctx.moveTo(x1, y1);
         ctx.lineTo(x2, y2);
-        ctx.strokeStyle = i % 4 === 0 ? "rgba(154, 116, 50, 0.55)" : "rgba(17, 17, 17, 0.16)";
+        ctx.strokeStyle = i % 4 === 0 ? goldTick : inkTick;
         ctx.lineWidth = i % 4 === 0 ? 1.3 : 0.9;
         ctx.stroke();
       }
@@ -209,7 +222,7 @@ export function Radar3DHologramCanvas({
         ctx.beginPath();
         ctx.moveTo(cx, cy);
         ctx.lineTo(cx + Math.cos(ang) * rx, cy + Math.sin(ang) * ry);
-        ctx.strokeStyle = "rgba(17, 17, 17, 0.11)";
+        ctx.strokeStyle = inkRingSoft;
         ctx.lineWidth = 0.9;
         ctx.stroke();
       });
@@ -226,15 +239,15 @@ export function Radar3DHologramCanvas({
       ctx.beginPath();
       priorPts.forEach((pt, idx) => (idx === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y)));
       ctx.closePath();
-      ctx.fillStyle = "rgba(154, 116, 50, 0.08)";
+      ctx.fillStyle = priorFill;
       ctx.fill();
       ctx.setLineDash([4, 3]);
-      ctx.strokeStyle = "rgba(154, 116, 50, 0.72)";
+      ctx.strokeStyle = priorStroke;
       ctx.lineWidth = 1.35;
       ctx.stroke();
       ctx.setLineDash([]);
 
-      // Extruded Pure-White Frosted Forecast 3D Prism
+      // Extruded Dual-Theme Frosted Forecast 3D Prism
       const postBase = BEHAVIOR_AXES.map((ax, idx) => {
         const ratio = posterior[ax.id] / 100;
         return {
@@ -247,7 +260,7 @@ export function Radar3DHologramCanvas({
         };
       });
 
-      // Translucent alabaster vertical walls
+      // Translucent vertical walls
       for (let i = 0; i < postBase.length; i++) {
         const a = postBase[i];
         const b = postBase[(i + 1) % postBase.length];
@@ -257,25 +270,25 @@ export function Radar3DHologramCanvas({
         ctx.lineTo(b.x, b.y - b.elev);
         ctx.lineTo(a.x, a.y - a.elev);
         ctx.closePath();
-        ctx.fillStyle = "rgba(44, 107, 99, 0.08)";
+        ctx.fillStyle = wallFill;
         ctx.fill();
       }
 
-      // Elevated porcelain crown polygon
+      // Elevated porcelain / obsidian crown polygon
       ctx.beginPath();
       postBase.forEach((pt, idx) =>
         idx === 0 ? ctx.moveTo(pt.x, pt.y - pt.elev) : ctx.lineTo(pt.x, pt.y - pt.elev)
       );
       ctx.closePath();
-      ctx.fillStyle = "rgba(255, 255, 255, 0.78)";
+      ctx.fillStyle = crownFill;
       ctx.fill();
-      ctx.strokeStyle = "#111111";
+      ctx.strokeStyle = inkHex;
       ctx.lineWidth = 1.6;
       ctx.stroke();
 
       // Architectural vertical columns, peak nodes & clickable ink labels
       const nextHits: Array<{ id: BehaviorAxisId; x: number; y: number }> = [];
-      ctx.font = "600 11px ui-sans-serif, system-ui, sans-serif";
+      ctx.font = "600 11.5px ui-sans-serif, system-ui, sans-serif";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
 
@@ -286,18 +299,18 @@ export function Radar3DHologramCanvas({
         ctx.beginPath();
         ctx.moveTo(pt.x, pt.y);
         ctx.lineTo(pt.x, topY);
-        ctx.strokeStyle = active ? "#9a7432" : "rgba(44, 107, 99, 0.55)";
+        ctx.strokeStyle = active ? goldHex : celadonLine;
         ctx.lineWidth = active ? 2.1 : 1.2;
         ctx.stroke();
 
         ctx.beginPath();
         ctx.arc(pt.x, topY, active ? 5.2 : 3.6, 0, Math.PI * 2);
-        ctx.fillStyle = active ? "#9a7432" : "#2c6b63";
+        ctx.fillStyle = active ? goldHex : celadonHex;
         ctx.fill();
 
         const lx = cx + Math.cos(angles[idx]) * (rx * 1.2);
         const ly = cy + Math.sin(angles[idx]) * (ry * 1.25) - (angles[idx] < 0 ? 18 : -4);
-        ctx.fillStyle = active ? "#9a7432" : "#111111";
+        ctx.fillStyle = active ? goldHex : inkHex;
         ctx.fillText(`${pt.label} ${pt.val}`, lx, ly);
         nextHits.push({ id: pt.id, x: pt.x, y: topY });
         nextHits.push({ id: pt.id, x: lx, y: ly });
@@ -310,9 +323,17 @@ export function Radar3DHologramCanvas({
     };
 
     render();
+    const themeObs =
+      typeof MutationObserver !== "undefined"
+        ? new MutationObserver(() => {
+            if (prefersReduced) render();
+          })
+        : null;
+    themeObs?.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
     return () => {
       window.cancelAnimationFrame(rafId);
       ro?.disconnect();
+      themeObs?.disconnect();
       window.removeEventListener("resize", syncSize);
     };
   }, [prior, posterior, selectedAxis]);
@@ -407,6 +428,9 @@ export function QuantumWave3DCanvas({
       if (!prefersReduced) {
         phaseShift += 0.016;
       }
+      const isYin =
+        typeof document !== "undefined" &&
+        document.documentElement.classList.contains("theme-ink");
       const padX = 18;
       const padY = 16;
       const plotW = w - padX * 2;
@@ -417,7 +441,14 @@ export function QuantumWave3DCanvas({
         ctx.beginPath();
         ctx.moveTo(padX, y);
         ctx.lineTo(w - padX, y);
-        ctx.strokeStyle = ratio === 0.5 ? "rgba(154, 116, 50, 0.28)" : "rgba(17, 17, 17, 0.09)";
+        ctx.strokeStyle =
+          ratio === 0.5
+            ? isYin
+              ? "rgba(223, 199, 154, 0.34)"
+              : "rgba(154, 116, 50, 0.28)"
+            : isYin
+              ? "rgba(239, 234, 224, 0.12)"
+              : "rgba(28, 26, 23, 0.09)";
         ctx.setLineDash(ratio === 0.5 ? [4, 4] : []);
         ctx.lineWidth = 1;
         ctx.stroke();
@@ -428,11 +459,26 @@ export function QuantumWave3DCanvas({
       const amp = Math.max(6, cosinor.amplitude || 12);
       const mesor = cosinor.mesor || 65;
 
-      // 3 depth-layered alabaster/ink/celadon forecast curves
+      // 3 depth-layered dual-theme forecast curves
       const layers = [
-        { offsetY: -8, color: "rgba(17, 17, 17, 0.16)", speed: 0.65, width: 1.0 },
-        { offsetY: 6, color: "rgba(154, 116, 50, 0.42)", speed: -0.45, width: 1.15 },
-        { offsetY: 0, color: "#111111", speed: 1.0, width: 2.0 },
+        {
+          offsetY: -8,
+          color: isYin ? "rgba(239, 234, 224, 0.20)" : "rgba(28, 26, 23, 0.16)",
+          speed: 0.65,
+          width: 1.0,
+        },
+        {
+          offsetY: 6,
+          color: isYin ? "rgba(223, 199, 154, 0.52)" : "rgba(154, 116, 50, 0.42)",
+          speed: -0.45,
+          width: 1.15,
+        },
+        {
+          offsetY: 0,
+          color: isYin ? "#efeae0" : "#1c1a17",
+          speed: 1.0,
+          width: 2.0,
+        },
       ];
 
       for (const layer of layers) {
@@ -466,7 +512,7 @@ export function QuantumWave3DCanvas({
         const y = padY + (1 - norm) * plotH;
         ctx.beginPath();
         ctx.arc(x, y, 4.2, 0, Math.PI * 2);
-        ctx.fillStyle = "#2c6b63";
+        ctx.fillStyle = isYin ? "#87bcb2" : "#3c6e67";
         ctx.fill();
       }
 
@@ -476,9 +522,17 @@ export function QuantumWave3DCanvas({
     };
 
     render();
+    const themeObs =
+      typeof MutationObserver !== "undefined"
+        ? new MutationObserver(() => {
+            if (prefersReduced) render();
+          })
+        : null;
+    themeObs?.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
     return () => {
       window.cancelAnimationFrame(rafId);
       ro?.disconnect();
+      themeObs?.disconnect();
       window.removeEventListener("resize", syncSize);
     };
   }, [cosinor, checkins]);

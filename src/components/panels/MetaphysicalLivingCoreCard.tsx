@@ -2,7 +2,7 @@
 
 import React from "react";
 import { Activity, Compass, Flame, GitMerge, Scale, ShieldCheck, Sparkles } from "lucide-react";
-import type { MetaphysicalLivingCoreResult } from "@/lib/engines/metaphysicalLivingCoreEngine";
+import type { MetaphysicalLivingCoreResult } from "@/lib/engines/living-chart/metaphysicalLivingCoreEngine";
 
 export function MetaphysicalLivingCoreCard({
   core,

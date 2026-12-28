@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PublicSiteFooter } from "@/components/layout/PublicSiteFooter";
 import { PublicSiteMasthead } from "@/components/layout/PublicSiteMasthead";
 import { buildTrustJsonLd, buildTrustMetadata } from "@/lib/seoRoutes";
 
@@ -78,11 +79,11 @@ export default function TrustPage() {
             <h2 className="mt-3 font-serif-editorial text-[28px] font-medium leading-snug sm:text-[32px]">
               先算對，再談準不準。
             </h2>
-            <div className="mt-9 grid grid-cols-3 gap-4">
+            <div className="mt-9 grid grid-cols-3 gap-3 sm:gap-4">
               {NUMBERS.map((n) => (
-                <div key={n.unit} className="border-t-2 border-[var(--accent-brand)] pt-3">
-                  <p className="font-serif-editorial text-[30px] leading-none sm:text-[38px]">{n.value}</p>
-                  <p className="mt-2 text-[13px] leading-relaxed text-[var(--text-muted)]">{n.unit}</p>
+                <div key={n.unit} className="border-t-2 border-[var(--accent-brand)] pt-3 min-w-0">
+                  <p className="font-serif-editorial text-[26px] leading-none sm:text-[38px] tabular-nums">{n.value}</p>
+                  <p className="mt-2 text-[12.5px] sm:text-[13px] leading-relaxed text-[var(--text-muted)]">{n.unit}</p>
                 </div>
               ))}
             </div>
@@ -188,6 +189,7 @@ export default function TrustPage() {
           </div>
         </section>
       </main>
+      <PublicSiteFooter maxWidthClass="max-w-3xl" />
     </div>
   );
 }

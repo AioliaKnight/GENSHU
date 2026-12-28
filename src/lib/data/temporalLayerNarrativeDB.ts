@@ -294,3 +294,71 @@ export function composeTemporalLayerSynthesis(params: {
     multiYearStrategy: strategy,
   };
 }
+
+export type DailyFlowTone = "surge" | "steady" | "conserve";
+
+export interface DailyTransitVerdictEntry {
+  id: string;
+  element: ElementName;
+  tone: DailyFlowTone;
+  headline: string;
+  body: string;
+  microAction: string;
+}
+
+/**
+ * 流日敘事擴充判詞池（24 組 anti-echo 獨立日常語句，嚴格不與總覽同句）
+ * 依當日五行 × 節奏傾向（推進 surge／平穩 steady／蓄力 conserve）分層取詞。
+ */
+export const DAILY_TRANSIT_POOLS_DB: readonly DailyTransitVerdictEntry[] = [
+  // 木（開展・規劃・成長）
+  { id: "DT-W-S1", element: "木", tone: "surge", headline: "生氣初綻，宜把構想落地成第一步", body: "今日木氣舒展，思緒與連結都比平常輕盈，適合主動開啟對話或定下新專案骨架。", microAction: "挑一件擱置已久的想法，花 20 分鐘寫出可執行的第一版大綱。" },
+  { id: "DT-W-S2", element: "木", tone: "surge", headline: "枝葉向光，主動聯絡易見回音", body: "溝通與協作阻力偏低，提出具體合作方案或請求支援時，對方較容易給出正向回應。", microAction: "發出兩則有明確提議的問候或進度同步訊息。" },
+  { id: "DT-W-M1", element: "木", tone: "steady", headline: "穩步扎根，整理脈絡勝過急擴張", body: "節奏溫和有條理，適合把既有專案修剪枝節、補齊文件與確認時程。", microAction: "為本週最重要的三項待辦排定明確完成順序。" },
+  { id: "DT-W-C1", element: "木", tone: "conserve", headline: "氣旺易分枝，今日重減法不重多線", body: "靈感多但精力有限，同時開太多戰場容易彼此牽扯，先顧好最核心的一條主線。", microAction: "主動取消或延後一項非必要會議，替專注留出空檔。" },
+  { id: "DT-W-C2", element: "木", tone: "conserve", headline: "先鬆土後播種，留點空白給身體", body: "外在催促感稍強，硬趕進度容易失焦，適度散步與伸展能讓思緒重新清晰。", microAction: "午間離螢幕 15 分鐘走動透氣，晚上提早半小時收工。" },
+
+  // 火（展現・決斷・推進）
+  { id: "DT-F-S1", element: "火", tone: "surge", headline: "明快亮場，適合公開發表與拍板", body: "今日表達力與感染力都在高檔，簡報提案、客戶拜訪或品牌曝光特別容易抓住目光。", microAction: "把最重要的溝通或發表排在精力最清明的上午時段。" },
+  { id: "DT-F-S2", element: "火", tone: "surge", headline: "熱度集中，快刀斬亂麻效率高", body: "拖延多日的選擇題今天特別容易看清重點，果斷給出明確答覆能一次省下後續內耗。", microAction: "清理收件匣裡懸而未決的 3 件事，逐一給出明確回覆。" },
+  { id: "DT-F-M1", element: "火", tone: "steady", headline: "溫火慢燉，穩定輸出最累積信任", body: "不需刻意拉高音量，把每個承諾準時交付、細節交代清楚，自然贏得旁人放心。", microAction: "檢視今日交付清單，完成後主動留一份簡短紀錄備查。" },
+  { id: "DT-F-C1", element: "火", tone: "conserve", headline: "火氣偏急，重大回覆先冷卻十分鐘", body: "情緒與語速容易跟著環境加快，遇見不同意見時先停半拍再回覆，可避免無謂誤會。", microAction: "敏感訊息寫完先存草稿，喝杯溫水隔 10 分鐘再檢查寄出。" },
+  { id: "DT-F-C2", element: "火", tone: "conserve", headline: "避免過度消耗，把光亮留給關鍵事", body: "瑣事雜訊偏多，若事事親力親為容易傍晚透支，適度委派或延後次要項目更從容。", microAction: "列出今天「只需做到 80 分即可」的兩件次要任務。" },
+
+  // 土（承載・定錨・收納）
+  { id: "DT-E-S1", element: "土", tone: "surge", headline: "根基穩實，利談長期合約與資產配置", body: "今日判斷務實冷靜，特別適合審閱合約條款、檢視預算與敲定跨季合作框架。", microAction: "盤點一項長期支出或合約細節，確認條件對未來一年有利。" },
+  { id: "DT-E-S2", element: "土", tone: "surge", headline: "厚積收網，把階段成果正式落袋", body: "適合結案驗收、對帳收款與整理成果報告，讓過去幾週的辛苦轉成看得見的里程碑。", microAction: "把近期完成的工作成果整理成一份可重複引用的案例摘要。" },
+  { id: "DT-E-M1", element: "土", tone: "steady", headline: "安穩日課，按部就班即有複利", body: "大局平順少干擾，維持規律飲食、作息與固定產出節奏，就是今天最划算的投資。", microAction: "完成例行核心任務後，把桌面與常用資料夾歸檔清空。" },
+  { id: "DT-E-M2", element: "土", tone: "steady", headline: "居中調和，適合傾聽與對齊共識", body: "你今天的沉穩感能讓團隊安心，在跨方協調裡多問一句「大家最在意什麼」很加分。", microAction: "與重要夥伴簡短對齊下週目標，確保彼此認知一致。" },
+  { id: "DT-E-C1", element: "土", tone: "conserve", headline: "節奏偏慢，切忌因僵持而硬推", body: "外在回饋時間拉長，把等待空檔用來檢查備案與補給體力，比焦急催促更有收穫。", microAction: "整理備份重要檔案，替下一個高峰期先做好準備。" },
+
+  // 金（果斷・秩序・精修）
+  { id: "DT-M-S1", element: "金", tone: "surge", headline: "條理分明，適合定規矩與修整流程", body: "今日邏輯銳利、邊界感清晰，極利於刪減冗餘步驟、談定分工原則與精準除錯。", microAction: "找出一件每週反覆耗時的小流程，設好模板或明確截止規範。" },
+  { id: "DT-M-S2", element: "金", tone: "surge", headline: "俐落收口，專注攻克最硬的一關", body: "抗干擾力佳，適合獨處深度作業，把技術難題、報價精算或關鍵文稿一氣呵成完成。", microAction: "關閉通知 60 分鐘，一口氣拿下今天難度最高的一項任務。" },
+  { id: "DT-M-M1", element: "金", tone: "steady", headline: "精雕細琢，細節品質決定口碑", body: "宜把時間花在複核數據、校對文字與打磨品質，今天的小細心能省去日後大返工。", microAction: "出貨或發送重要文件前，用清單逐項核對數字與日期。" },
+  { id: "DT-M-C1", element: "金", tone: "conserve", headline: "鋒芒略利，溝通留三分人情餘地", body: "標準一高容易語氣偏直，對事嚴謹之餘多給一句具體肯定，合作推進會順暢許多。", microAction: "提出修改意見前，先明確說出對方做得最好的兩個細節。" },
+
+  // 水（流動・洞察・轉化）
+  { id: "DT-WA-S1", element: "水", tone: "surge", headline: "靈感活絡，跨界交流易得意外解法", body: "思維彈性與直覺同步在線，讀一篇不同領域的文章或與異業朋友聊聊，常能激出好點子。", microAction: "花 15 分鐘記錄三個跳脫現有框架的新嘗試方向。" },
+  { id: "DT-WA-S2", element: "水", tone: "surge", headline: "順水行舟，彈性應變反占上風", body: "環境若出現臨時微調，順著新條件快速改寫方案，比固守原計畫更能抓住機會。", microAction: "替今天的主要行程預留 30 分鐘彈性緩衝窗。" },
+  { id: "DT-WA-M1", element: "水", tone: "steady", headline: "靜水深察，適合閱讀研究與復盤", body: "適合安靜吸收資料、觀察趨勢與寫下個人心得，把零散線索沉澱成清楚見解。", microAction: "睡前用三句話記下今天最有感的觀察與明天唯一重點。" },
+  { id: "DT-WA-C1", element: "水", tone: "conserve", headline: "思緒易散，先定錨再回應外界", body: "資訊量過大容易讓人心浮，減少無目的滑動與反覆猜測，把注意力拉回眼前一件小事。", microAction: "關閉非必要推播，先完成一件 10 分鐘內能收尾的具體任務。" },
+  { id: "DT-WA-C2", element: "水", tone: "conserve", headline: "低調蓄能，好睡眠勝過熬夜硬撐", body: "能量偏內收，適合早點結束無效社交、泡杯熱茶或聽段舒緩音樂，把狀態養回滿格。", microAction: "今晚比平常提早 30 分鐘遠離螢幕，讓大腦徹底休息。" },
+];
+
+export function pickDailyTransitNarrative(params: {
+  element: ElementName;
+  tone: DailyFlowTone;
+  seedKey: string;
+}): DailyTransitVerdictEntry {
+  const pool = DAILY_TRANSIT_POOLS_DB.filter(
+    (entry) => entry.element === params.element && entry.tone === params.tone,
+  );
+  const fallbackPool =
+    pool.length > 0
+      ? pool
+      : DAILY_TRANSIT_POOLS_DB.filter((entry) => entry.element === params.element);
+  const active = fallbackPool.length > 0 ? fallbackPool : DAILY_TRANSIT_POOLS_DB;
+  const seed = fnv1a32(`${params.element}|${params.tone}|${params.seedKey}`);
+  return active[seed % active.length];
+}

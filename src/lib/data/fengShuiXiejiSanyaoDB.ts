@@ -404,3 +404,128 @@ export const XIEJI_CORE_PASSAGES_DB: readonly XiejiCorePassage[] = [
   },
 ];
 
+export interface TianyuHanlongEntry {
+  ruleId: string;
+  book: "《天玉經》" | "《撼龍經》";
+  title: string;
+  citation: string;
+  classicalQuote: string;
+  plainInterpretation: string;
+  modernSpaceTip: string;
+}
+
+/**
+ * 唐・楊筠松《天玉經》×《撼龍經》四庫全書原典 12 條（kanripo/KR3g0024 & KR3g0021）
+ * 補足二十四山三卦理氣、雌雄交媾與九星行龍之古典根基，並轉化為現代居家與動線佈局參照。
+ */
+export const TIANYUJING_HANLONG_12_DB: readonly TianyuHanlongEntry[] = [
+  {
+    ruleId: "TYHL-01",
+    book: "《天玉經》",
+    title: "江東一卦八神四個一",
+    citation: "《天玉經・卷一・內傳上》",
+    classicalQuote: "江東一卦從來吉，八神四個一。",
+    plainInterpretation: "二十四山依方位與納氣分為三卦，江東一卦對應東方陽氣初升之序，講究氣口順暢、採光開闊。",
+    modernSpaceTip: "居室東側與東南側宜保持窗明几淨、通風無雜物，利於清晨醒神與新計畫推進。",
+  },
+  {
+    ruleId: "TYHL-02",
+    book: "《天玉經》",
+    title: "江西二卦排龍位",
+    citation: "《天玉經・卷一・內傳上》",
+    classicalQuote: "江西二卦排龍位，八神四個二。",
+    plainInterpretation: "江西一卦對應西方收斂成實之氣，重視收口穩固與資源沉澱，與江東開展形成一動一靜的互補。",
+    modernSpaceTip: "空間西側與西北側適合配置書櫃、收納櫃或主工作桌靠山，幫助專注收尾與成果落袋。",
+  },
+  {
+    ruleId: "TYHL-03",
+    book: "《天玉經》",
+    title: "南北八神共一卦",
+    citation: "《天玉經・卷一・內傳上》",
+    classicalQuote: "南北八神共一卦，端的應無差。",
+    plainInterpretation: "南北子午軸線屬水火既濟之主幹，只要動線與氣場彼此呼應，居所中軸便穩而不亂。",
+    modernSpaceTip: "檢查家中南北向主走道是否筆直對沖或過於陰暗，加設柔光燈與緩衝屏風即可調和氣流。",
+  },
+  {
+    ruleId: "TYHL-04",
+    book: "《天玉經》",
+    title: "二十四龍管三卦",
+    citation: "《天玉經・卷一・內傳上》",
+    classicalQuote: "二十四龍管三卦，莫與時師話，忽然識得便通仙，代代鼓駢闐。",
+    plainInterpretation: "二十四山看似繁複，歸納起來離不開東西南北三卦陰陽交會，讀盤時先抓大局軸線再看細節分金。",
+    modernSpaceTip: "規劃居家與辦公室時，先定好「動區（客廳／會議）」與「靜區（臥室／專注區）」兩大軸，再調單件擺設。",
+  },
+  {
+    ruleId: "TYHL-05",
+    book: "《天玉經》",
+    title: "水上排龍點位裝",
+    citation: "《天玉經・卷二・內傳中》",
+    classicalQuote: "水上排龍點位裝，積粟萬餘倉；正神百步始成龍，水短便遭傷。",
+    plainInterpretation: "古稱「山管人丁水管財」，水勢代表流動與動線，動線過急過短則氣難停駐，曲折舒緩方能聚氣。",
+    modernSpaceTip: "大門玄關若一眼直穿陽台落地窗，可置矮櫃或綠植做視覺緩衝，讓回家節奏先慢下來。",
+  },
+  {
+    ruleId: "TYHL-06",
+    book: "《天玉經》",
+    title: "識得父母三般卦",
+    citation: "《天玉經・卷二・內傳中》",
+    classicalQuote: "識得父母三般卦，便是真神路；北斗七星去打劫，離宮要相合。",
+    plainInterpretation: "三元九運理氣講求天地人三盤相通，讓跨空間的採光、氣流與機能彼此呼應，形成順暢循環。",
+    modernSpaceTip: "客廳、餐桌與書房三處核心生活場域宜維持一致的色溫與整潔度，減少切換場景時的疲勞感。",
+  },
+  {
+    ruleId: "TYHL-07",
+    book: "《天玉經》",
+    title: "陰陽會合雌雄相應",
+    citation: "《天玉經・卷三・內傳下》",
+    classicalQuote: "坎離震兌四生四旺，乾坤艮巽四生四墓，南北東西陰陽會合之情盡於此矣。",
+    plainInterpretation: "四正方位主生發與聚焦，四隅方位主承接與收束，好空間總在開放與包覆之間取得恰當比例。",
+    modernSpaceTip: "工作書桌前宜留開闊視野、背後有實牆依托，即符合前明堂開展、後靠山安穩的陰陽平衡。",
+  },
+  {
+    ruleId: "TYHL-08",
+    book: "《撼龍經》",
+    title: "九星行龍辨形勢",
+    citation: "《撼龍經・卷一・總論九星》",
+    classicalQuote: "須彌山是天地骨，中鎮天地為巨物。如人背脊與項梁，生出四肢龍突兀。",
+    plainInterpretation: "形家風水先觀大勢骨幹：山脈走向如同屋宇的支撐結構，外局穩定比屋內瑣碎擺設更關鍵。",
+    modernSpaceTip: "選屋或租屋時，優先觀察周邊街區採光、噪音、棟距與地形高低，外環境安穩勝過一切開運小物。",
+  },
+  {
+    ruleId: "TYHL-09",
+    book: "《撼龍經》",
+    title: "貪狼生氣如筍拔",
+    citation: "《撼龍經・卷一・貪狼星》",
+    classicalQuote: "貪狼起頂圓而尖，端正清奇如竹筍，木星生氣主文昌與長養。",
+    plainInterpretation: "貪狼屬木，象徵向上生長、清晰文思與生機盎然，對應空間中潔淨挺拔的視覺焦點。",
+    modernSpaceTip: "書房與學習角落適合擺放一盆葉片向上的常綠植物與暖白護眼燈，營造清朗思緒。",
+  },
+  {
+    ruleId: "TYHL-10",
+    book: "《撼龍經》",
+    title: "巨門厚重如方屏",
+    citation: "《撼龍經・卷一・巨門星》",
+    classicalQuote: "巨門端方如玉屏，四面平正土星形，主敦厚誠信與家業穩固。",
+    plainInterpretation: "巨門屬土，象形端正厚實，代表信用、根基與長久承載力，最忌格局尖斜破碎。",
+    modernSpaceTip: "客廳主沙發與餐桌宜選方正穩重線條、避免過多銳角反光，讓居家聚會氛圍踏實安心。",
+  },
+  {
+    ruleId: "TYHL-11",
+    book: "《撼龍經》",
+    title: "武曲圓淨主決斷",
+    citation: "《撼龍經・卷一・武曲星》",
+    classicalQuote: "武曲圓淨如覆鐘，金氣凝肅無偏斜，主果敢執行與財庫有守。",
+    plainInterpretation: "武曲屬金，強調簡潔俐落、邊界清楚，空間越少冗餘堆積，決策與執行越容易收斂聚焦。",
+    modernSpaceTip: "定期清理桌面與財務文件抽屜，讓常用工具歸位固定，能顯著提升日常行動效率。",
+  },
+  {
+    ruleId: "TYHL-12",
+    book: "《撼龍經》",
+    title: "左輔右弼護中宮",
+    citation: "《撼龍經・卷二・輔弼星》",
+    classicalQuote: "輔星如幞頭，弼星平鋪藏草蛇，專為正龍作護衛，使氣不散。",
+    plainInterpretation: "輔弼二星扮演左右護持的角色，提醒好格局需要適度留白與動線緩衝，避免孤峰無依。",
+    modernSpaceTip: "臥室床頭兩側保持對稱留白與柔和床頭燈，比過度塞滿大型櫃體更能帶來安穩睡眠。",
+  },
+];
+

@@ -1166,7 +1166,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                 <button
                   type="button"
                   onClick={() => openBirthStudio("create")}
-                  className="flex items-center gap-2 min-w-0 flex-1 text-left cursor-pointer touch-manipulation group"
+                  className="flex min-h-[40px] items-center gap-2 min-w-0 flex-1 text-left cursor-pointer touch-manipulation group"
                   title="點擊編輯生辰或切換命盤"
                 >
                   <div
@@ -1197,17 +1197,17 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                   <button
                     type="button"
                     onClick={() => openBirthStudio("saved")}
-                    className="h-8 px-2 rounded-lg reading-well border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] text-[11.5px] font-semibold inline-flex items-center justify-center gap-1 cursor-pointer touch-manipulation transition-colors text-[var(--text-main)]"
+                    className="h-10 min-w-[40px] px-2.5 rounded-lg reading-well border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] text-xs font-semibold inline-flex items-center justify-center gap-1 cursor-pointer touch-manipulation transition-colors text-[var(--text-main)]"
                     aria-label="開啟命造收藏庫"
                     title="命造收藏庫"
                   >
-                    <Star className="w-3 h-3 tone-gold" />
+                    <Star className="w-3.5 h-3.5 tone-gold" />
                     <span className="font-mono tabular-nums leading-none">{savedProfiles.length}</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => openBirthStudio("create")}
-                    className="h-8 px-2.5 rounded-lg reading-well border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] text-[11.5px] font-semibold inline-flex items-center justify-center gap-1 cursor-pointer touch-manipulation transition-colors text-[var(--text-main)]"
+                    className="h-10 px-2.5 rounded-lg reading-well border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] text-xs font-semibold inline-flex items-center justify-center gap-1 cursor-pointer touch-manipulation transition-colors text-[var(--text-main)]"
                     aria-label={isDefaultDemo ? "輸入生辰" : "編輯生辰或切換命盤"}
                     title={isDefaultDemo ? "輸入生辰" : "換命盤"}
                   >
@@ -1611,62 +1611,62 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                     （詳情）
                   </button>
                 </div>
-                <div className="flex flex-wrap items-center gap-3 shrink-0 no-print">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 shrink-0 no-print">
                   <button
                     type="button"
                     onClick={() => setShowOnboardingTour(true)}
-                    className="hover:text-[var(--accent-gold)] cursor-pointer font-semibold tone-indigo"
+                    className="inline-flex min-h-[40px] sm:min-h-[32px] items-center px-1.5 -mx-1.5 rounded-md hover:text-[var(--accent-gold)] cursor-pointer font-semibold tone-indigo touch-manipulation"
                   >
                     新手導覽
                   </button>
                   <Link
                     href="/home"
-                    className="hover:text-[var(--accent-gold)] font-semibold text-[var(--text-main)]"
+                    className="inline-flex min-h-[40px] sm:min-h-[32px] items-center px-1.5 -mx-1.5 rounded-md hover:text-[var(--accent-gold)] font-semibold text-[var(--text-main)] touch-manipulation"
                   >
                     APP 首頁
                   </Link>
                   <Link
                     href="/brand"
-                    className="hover:text-[var(--accent-gold)] font-semibold text-[var(--text-main)]"
+                    className="inline-flex min-h-[40px] sm:min-h-[32px] items-center px-1.5 -mx-1.5 rounded-md hover:text-[var(--accent-gold)] font-semibold text-[var(--text-main)] touch-manipulation"
                   >
                     品牌介紹
                   </Link>
                   <button
                     type="button"
                     onClick={() => setLegalTab("faq")}
-                    className="hover:text-[var(--accent-gold)] cursor-pointer"
+                    className="inline-flex min-h-[40px] sm:min-h-[32px] items-center px-1.5 -mx-1.5 rounded-md hover:text-[var(--accent-gold)] cursor-pointer touch-manipulation"
                   >
                     FAQ
                   </button>
                   <Link
                     href="/privacy"
-                    className="hover:text-[var(--accent-gold)]"
+                    className="inline-flex min-h-[40px] sm:min-h-[32px] items-center px-1.5 -mx-1.5 rounded-md hover:text-[var(--accent-gold)] touch-manipulation"
                   >
                     隱私權政策
                   </Link>
                   <Link
                     href="/terms"
-                    className="hover:text-[var(--accent-gold)]"
+                    className="inline-flex min-h-[40px] sm:min-h-[32px] items-center px-1.5 -mx-1.5 rounded-md hover:text-[var(--accent-gold)] touch-manipulation"
                   >
                     服務條款
                   </Link>
                   <Link
                     href="/support"
-                    className="hover:text-[var(--accent-gold)]"
+                    className="inline-flex min-h-[40px] sm:min-h-[32px] items-center px-1.5 -mx-1.5 rounded-md hover:text-[var(--accent-gold)] touch-manipulation"
                   >
                     支援與資料刪除
                   </Link>
                   <button
                     type="button"
                     onClick={() => setShowGlossary(true)}
-                    className="hover:text-[var(--accent-gold)] cursor-pointer"
+                    className="inline-flex min-h-[40px] sm:min-h-[32px] items-center px-1.5 -mx-1.5 rounded-md hover:text-[var(--accent-gold)] cursor-pointer touch-manipulation"
                   >
                     典籍百科
                   </button>
                   <button
                     type="button"
                     onClick={() => setShowPricing(true)}
-                    className="hover:underline cursor-pointer font-bold tone-brand"
+                    className="inline-flex min-h-[40px] sm:min-h-[32px] items-center px-1.5 -mx-1.5 rounded-md hover:underline cursor-pointer font-semibold tone-brand touch-manipulation"
                   >
                     會員方案
                   </button>

@@ -1,6 +1,6 @@
 # 測試與基準（TESTING_AND_BENCHMARKS）
 
-> 閘門選擇以 [`AGENTS.md`](../AGENTS.md) 為準。引擎套件由 `scripts/test-engines.mjs` 串跑。現行 **5 套、36 項**（`01` 14 項、`02` 5 項、`03` 6 項、`04` 8 項、`05` 3 項）。
+> 閘門選擇以 [`AGENTS.md`](../AGENTS.md) 為準。引擎套件由 `scripts/test-engines.mjs` 串跑。現行 **5 套、37 項**（`01` 14 項、`02` 5 項、`03` 7 項、`04` 8 項、`05` 3 項）。
 
 ## 1. 套件目錄 `scripts/tests/`
 
@@ -8,7 +8,7 @@
 | :--- | :--- | :--- |
 | `01-classic-engines.mjs` | 八字、真太陽時、紫微、星盤、人類圖、奇門、六爻、梅花、河洛、姓名、塔羅、盧恩、風水、合盤、交叉驗證、MCP 11 工具（含熱力圖與格局目錄） | `01.1`–`01.12`、`01.40`、`01.42` |
 | `02-living-chart.mjs` | 貝氏活盤、心理測量、EMA、NS-CM、備份 | `02.1`–`02.5` |
-| `03-api-and-routes.mjs` | API schema、`apiGuard`、MCP、20 專館、打包解耦 | `03.1`–`03.6` |
+| `03-api-and-routes.mjs` | API schema、`apiGuard`、MCP、20 專館、打包解耦、Story 解析與管理員認證 | `03.1`–`03.7` |
 | `04-editorial-guards.mjs` | 零繪文字、文案純度、CIS、DAG、古典完備、多樣性、立繪裁切 | `04.1`–`04.8` |
 | `05-golden-and-fuzz.mjs` | 黃金天文曆法、百盤 fuzz、紫微雜曜 | `05.1`–`05.3` |
 

@@ -197,7 +197,7 @@ export function BaziReverseAndRectifyCard({ bazi }: { bazi: BaziResult }) {
           </div>
 
           {rectifyReport && (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 max-h-[420px] overflow-y-auto pr-1">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 lg:max-h-[420px] lg:overflow-y-auto lg:pr-1">
               {[...rectifyReport.candidates]
                 .sort((a, b) => b.totalSignalScore - a.totalSignalScore)
                 .map((c) => (

@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import type { UnifiedAnalysisResponse } from "@/lib/types";
 import { ActiveInferenceCompassCard } from "@/components/panels/ActiveInferenceCompassCard";
-import type { AxisVector } from "@/lib/engines/computationalMetaphysicsEngine";
+import type { AxisVector } from "@/lib/engines/living-chart/computationalMetaphysicsEngine";
 import {
   computeAnthropologicalLifeStage,
   computeBayesianBirthRectification,
@@ -22,7 +22,7 @@ import {
   computeWuYunLiuQiRhythm,
   type BirthRectificationCues,
   type WorldlineDilemmaId,
-} from "@/lib/engines/neuroSymbolicLabEngine";
+} from "@/lib/engines/living-chart/neuroSymbolicLabEngine";
 
 const DILEMMA_OPTIONS: Array<{ id: WorldlineDilemmaId; label: string }> = [
   { id: "career_leap", label: "職涯升遷／跳槽轉軌" },
@@ -31,17 +31,29 @@ const DILEMMA_OPTIONS: Array<{ id: WorldlineDilemmaId; label: string }> = [
   { id: "relocation_reset", label: "換城市生活／遠距重啟" },
 ];
 
+export type ExploreFocus = "compass_worldline" | "culture_rectify";
+
 export function LivingChartStartupFeaturesStage({
   analysis,
   livingVector,
   onNextStage,
+  focus: controlledFocus,
+  onChangeFocus,
+  hideHeader = false,
 }: {
   analysis: UnifiedAnalysisResponse;
   livingVector: AxisVector;
   onNextStage: () => void;
+  focus?: ExploreFocus;
+  onChangeFocus?: (next: ExploreFocus) => void;
+  hideHeader?: boolean;
 }) {
-  type ExploreFocus = "compass_worldline" | "culture_rhythm" | "rectification" | "all";
-  const [focus, setFocus] = useState<ExploreFocus>("compass_worldline");
+  const [internalFocus, setInternalFocus] = useState<ExploreFocus>("compass_worldline");
+  const focus = controlledFocus ?? internalFocus;
+  const setFocus = (next: ExploreFocus) => {
+    setInternalFocus(next);
+    onChangeFocus?.(next);
+  };
   const [dilemma, setDilemma] = useState<WorldlineDilemmaId>("career_leap");
   const [cues, setCues] = useState<BirthRectificationCues>({
     majorChangeBefore30: "unsure",
@@ -75,28 +87,22 @@ export function LivingChartStartupFeaturesStage({
     [analysis, cues],
   );
 
-  const showCurve = focus === "compass_worldline" || focus === "all";
-  const showWorldline = focus === "compass_worldline" || focus === "all";
-  const showCulture = focus === "culture_rhythm" || focus === "all";
-  const showRectification = focus === "rectification" || focus === "all";
+  const showCurve = focus === "compass_worldline";
+  const showWorldline = focus === "compass_worldline";
+  const showCulture = focus === "culture_rectify";
+  const showRectification = focus === "culture_rectify";
 
   return (
     <div className="space-y-4">
-      <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
-        <div className="space-y-0.5">
-          <div className="font-mono text-[11.5px] font-bold text-[var(--accent-brand)]">
-            04 · 路線模擬與決策推演
-          </div>
-          <p className="text-[11.5px] text-[var(--text-muted)]">
-            出手前先比對三條平行策略、宜居文化節奏，或以過往大事反推時辰。
-          </p>
-        </div>
+      {!hideHeader && (
+      <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+        <span className="font-mono text-[11.5px] font-bold text-[var(--accent-brand)]">
+          04 · 決策路線
+        </span>
         <div className="flex flex-wrap items-center gap-1 p-1 rounded-xl segmented-track">
           {[
             { id: "compass_worldline" as ExploreFocus, label: "行動指南 × 平行路線" },
-            { id: "culture_rhythm" as ExploreFocus, label: "宜居城市 × 五運六氣" },
-            { id: "rectification" as ExploreFocus, label: "過往大事定盤" },
-            { id: "all" as ExploreFocus, label: "全部檢視" },
+            { id: "culture_rectify" as ExploreFocus, label: "宜居城市 × 時辰定盤" },
           ].map((tab) => {
             const active = focus === tab.id;
             return (
@@ -104,7 +110,7 @@ export function LivingChartStartupFeaturesStage({
                 key={tab.id}
                 type="button"
                 onClick={() => setFocus(tab.id)}
-                className={`rounded-lg px-3 py-1 text-xs font-semibold transition-colors cursor-pointer ${
+                className={`min-h-[40px] rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer touch-manipulation ${
                   active
                     ? "btn-imperial"
                     : "text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card)]"
@@ -116,6 +122,7 @@ export function LivingChartStartupFeaturesStage({
           })}
         </div>
       </div>
+      )}
 
       {/* Focus 1: Active Inference Compass */}
       {showCurve && (

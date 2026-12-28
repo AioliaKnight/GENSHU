@@ -1,5 +1,11 @@
 import { HD_GATES_DB } from "../data/astroAndHumanDesignDB";
 import {
+  HD_CIRCUITRY_7_DB,
+  HD_TWELVE_PROFILES_DEEP_DB,
+  type HdCircuitryEntry,
+  type HdProfileDeepEntry,
+} from "../data/humanDesignLinesAndVariablesDB";
+import {
   HD_GATE_TRANSIT_ACTION_DB,
   HD_TRANSIENT_CENTER_ALERTS,
 } from "../data/palaceAndTransitNarrativeDB";
@@ -836,5 +842,78 @@ export function calculateHumanDesignConnection(
     channels,
     counts,
     summaryVerdict,
+  };
+}
+
+export interface HdDeepProfileAndSensitivityReport {
+  profileGuide: HdProfileDeepEntry;
+  activeSubCircuits: Array<{
+    circuit: HdCircuitryEntry;
+    matchedChannels: string[];
+  }>;
+  timeSensitivityLevel: "高穩定" | "中度邊界" | "高度敏感";
+  timeSensitivitySummary: string;
+  boundaryFlags: string[];
+}
+
+/**
+ * Deterministic Human Design 12-Profile Practical Playbook, 7-Sub-Circuitry Breakdown
+ * & Birth-Time Boundary Sensitivity Audit.
+ */
+export function analyzeHumanDesignDeepProfileAndSensitivity(
+  hd: HumanDesignResult,
+): HdDeepProfileAndSensitivityReport {
+  const profileGuide =
+    HD_TWELVE_PROFILES_DEEP_DB.find((p) => p.profileCode === hd.profile) ??
+    HD_TWELVE_PROFILES_DEEP_DB[0];
+
+  const activeChanIds = new Set(hd.channels.map((c) => c.id));
+  const activeSubCircuits = HD_CIRCUITRY_7_DB.map((circuit) => {
+    const matchedChannels = circuit.channelIds.filter((cid) => activeChanIds.has(cid));
+    return { circuit, matchedChannels };
+  })
+    .filter((item) => item.matchedChannels.length > 0)
+    .sort((a, b) => b.matchedChannels.length - a.matchedChannels.length);
+
+  // Audit birth-time sensitivity: Moon shifts ~1 line every 1.7h; Sun shifts ~1 line every 22h.
+  const boundaryFlags: string[] = [];
+  const pSun = hd.personality.find((a) => a.planet.includes("太陽"));
+  const pMoon = hd.personality.find((a) => a.planet.includes("月亮"));
+  const dSun = hd.design.find((a) => a.planet.includes("太陽"));
+
+  if (pSun && (pSun.line === 1 || pSun.line === 6)) {
+    boundaryFlags.push(`意識太陽落於閘門 ${pSun.gate}.${pSun.line}（爻線交界區，出生時間誤差數小時可能影響人生角色前碼）`);
+  }
+  if (dSun && (dSun.line === 1 || dSun.line === 6)) {
+    boundaryFlags.push(`設計太陽落於閘門 ${dSun.gate}.${dSun.line}（潛意識交界區，可能影響人生角色後碼）`);
+  }
+  if (pMoon) {
+    boundaryFlags.push(`月亮每約 10 小時切換一個閘門（目前閘門 ${pMoon.gate}.${pMoon.line}），若出生時間不確定宜核對前後兩小時變化`);
+  }
+  if (hd.channels.length <= 1) {
+    boundaryFlags.push(`目前僅接通 ${hd.channels.length} 條完整通道，屬於單一關鍵通道定型盤，建議使用精確出生分鐘校驗類型與權威`);
+  }
+
+  const highRiskCount =
+    (pSun && (pSun.line === 1 || pSun.line === 6) ? 1 : 0) +
+    (dSun && (dSun.line === 1 || dSun.line === 6) ? 1 : 0) +
+    (hd.channels.length <= 1 ? 1 : 0);
+
+  const timeSensitivityLevel: HdDeepProfileAndSensitivityReport["timeSensitivityLevel"] =
+    highRiskCount >= 2 ? "高度敏感" : highRiskCount === 1 ? "中度邊界" : "高穩定";
+
+  const timeSensitivitySummary =
+    timeSensitivityLevel === "高度敏感"
+      ? "你的太陽爻線或通道結構靠近切換邊界，建議以出生證明精確到分秒的時刻核對，以確保類型與人生角色完全準確。"
+      : timeSensitivityLevel === "中度邊界"
+        ? "核心類型與大方向相當穩定，唯部分爻線鄰近交界，若出生時間為估計值可留意相鄰角色的體感對照。"
+        : "主要太陽與通道結構遠離臨界邊界，即便出生時間有十多分鐘誤差，核心類型、策略與人生角色依然高度穩固。";
+
+  return {
+    profileGuide,
+    activeSubCircuits,
+    timeSensitivityLevel,
+    timeSensitivitySummary,
+    boundaryFlags,
   };
 }

@@ -300,7 +300,7 @@ function TarotAppShellInner() {
                   type="button"
                   onClick={() => setAccountDialogOpen(true)}
                   title={`已登入 ${session.user.name} · 管理 Google 帳號與雲端同步`}
-                  className="inline-flex items-center gap-1.5 h-9 pl-1.5 pr-2 sm:pr-2.5 rounded-[3px] border border-[var(--accent-starlight)]/45 bg-[var(--bg-card-elevated)] hover:border-[var(--accent-starlight)] text-[12.5px] font-medium text-[var(--text-main)] transition-colors whitespace-nowrap shrink-0 touch-manipulation"
+                  className="inline-flex items-center gap-1.5 min-h-[40px] sm:min-h-[36px] pl-1.5 pr-2 sm:pr-2.5 rounded-[3px] border border-[var(--accent-starlight)]/45 bg-[var(--bg-card-elevated)] hover:border-[var(--accent-starlight)] text-[12.5px] font-medium text-[var(--text-main)] transition-colors whitespace-nowrap shrink-0 touch-manipulation"
                 >
                   {session.user.picture && !avatarBroken ? (
                     <img
@@ -326,7 +326,7 @@ function TarotAppShellInner() {
                   onClick={() => setAccountDialogOpen(true)}
                   aria-label="登入 Google 帳號"
                   title="登入 Google 帳號與雲端同步"
-                  className="inline-flex items-center justify-center gap-1.5 h-10 sm:h-9 px-2.5 sm:px-3 rounded-[3px] border border-[var(--gold-on-dark)]/50 bg-[#284664] hover:bg-[#315477] text-[12.5px] font-medium text-[#f7f2e8] transition-colors whitespace-nowrap shrink-0 touch-manipulation"
+                  className="inline-flex items-center justify-center gap-1.5 min-h-[40px] min-w-[40px] sm:min-h-[36px] sm:min-w-0 px-2.5 sm:px-3 rounded-[3px] border border-[var(--gold-on-dark)]/50 bg-[#284664] hover:bg-[#315477] text-[12.5px] font-medium text-[#f7f2e8] transition-colors whitespace-nowrap shrink-0 touch-manipulation"
                 >
                   <LogIn className="w-3.5 h-3.5 text-[var(--gold-on-dark)] shrink-0" />
                   <span className="hidden sm:inline">登入</span>
@@ -446,7 +446,7 @@ function TarotAppShellInner() {
               type="button"
               onClick={toggleAmbient}
               aria-label="停止背景聲景"
-              className="w-7 h-7 rounded-[4px] inline-flex items-center justify-center text-[#f7f2e8]/75 hover:text-[#f7f2e8] hover:bg-white/10 shrink-0 touch-manipulation"
+              className="min-w-[40px] min-h-[40px] sm:min-w-[32px] sm:min-h-[32px] rounded-[4px] inline-flex items-center justify-center text-[#f7f2e8]/75 hover:text-[#f7f2e8] hover:bg-white/10 shrink-0 touch-manipulation"
             >
               <X className="w-4 h-4" />
             </button>

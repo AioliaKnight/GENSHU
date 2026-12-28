@@ -46,9 +46,16 @@ export interface GematriaResult {
   digitalRoot: number;
   /** Mispar Siduri (ordinal position 1–22) */
   siduri: number;
+  /** Mispar Milui (full letter-name spelling expansion, e.g. י→יוד=20, ה→הא=6, ו→ואו=13) */
+  milui: number;
   /** Temurah Atbash mirror cipher (א↔ת, ב↔ש, ג↔ר...) */
   atbash: string;
   atbashStandard: number;
+  /** Temurah Albam half-alphabet cipher (א↔ל, ב↔מ... כ↔ת) */
+  albam: string;
+  albamStandard: number;
+  /** Distinct Sefer Yetzirah / Kircher paths (11..32) activated by the letters in this word */
+  activatedPaths: number[];
   breakdown: GematriaBreakdownItem[];
   resonances: SacredGematriaEntry[];
 }
@@ -168,6 +175,20 @@ const LATIN_LEXICON_ALIASES: Record<string, string> = {
   tipheret: "תפארת",
   bereshit: "בראשית",
   etzchaim: "עץחיים",
+  lev: "לב",
+  kavod: "כבוד",
+  adam: "אדם",
+  chaim: "חיים",
+  elohim: "אלהים",
+  hateva: "הטבע",
+  oneg: "ענג",
+  nega: "נגע",
+  ruach: "רוח",
+  berakhah: "ברכה",
+  pardes: "פרדס",
+  neshamah: "נשמה",
+  shema: "שמע",
+  nephesh: "נפש",
 };
 
 /** Fallback phonetic Latin-to-Hebrew converter for arbitrary Latin words */
@@ -233,6 +254,32 @@ function transliterateLatinToHebrew(raw: string): string {
 
 
 
+/** Classical Mispar Milui (full spelling of each Hebrew letter name, MaH / standard Kabbalah form) */
+const LETTER_MILUI_VALUE: Record<string, number> = {
+  א: 111, // אלף
+  ב: 412, // בית
+  ג: 83,  // גימל
+  ד: 434, // דלת
+  ה: 6,   // הא
+  ו: 13,  // ואו
+  ז: 67,  // זין
+  ח: 418, // חית
+  ט: 419, // טית
+  י: 20,  // יוד
+  כ: 100, // כף
+  ל: 74,  // למד
+  מ: 80,  // מם
+  נ: 106, // נון
+  ס: 120, // סמך
+  ע: 130, // עין
+  פ: 81,  // פא
+  צ: 104, // צדי
+  ק: 186, // קוף
+  ר: 510, // ריש
+  ש: 360, // שין
+  ת: 406, // תו
+};
+
 export function getAtbashChar(char: string): string {
   const spec = LETTER_SPECS[char];
   if (!spec) return char;
@@ -241,8 +288,17 @@ export function getAtbashChar(char: string): string {
   return BASE_ALPHABET[BASE_ALPHABET.length - 1 - idx];
 }
 
+export function getAlbamChar(char: string): string {
+  const spec = LETTER_SPECS[char];
+  if (!spec) return char;
+  const idx = BASE_ALPHABET.indexOf(spec.baseChar);
+  if (idx === -1) return char;
+  return BASE_ALPHABET[(idx + 11) % 22];
+}
+
 /**
- * Calculate 4 canonical Hebrew Gematria values + Atbash cipher + sacred resonances.
+ * Calculate canonical Hebrew Gematria values (Hechrechi, Gadol, Katan, Siduri, Milui)
+ * + Temurah ciphers (Atbash & Albam) + Sefer Yetzirah activated paths + sacred resonances.
  * Accepts Hebrew text, Latin transliteration (e.g. "Ahavah", "YHVH", "Tiphareth"), or pure integers.
  */
 export function calculateHebrewGematria(rawInput: string): GematriaResult {
@@ -257,20 +313,30 @@ export function calculateHebrewGematria(rawInput: string): GematriaResult {
   let gadol = 0;
   let katan = 0;
   let siduri = 0;
+  let milui = 0;
   let atbash = "";
   let atbashStandard = 0;
+  let albam = "";
+  let albamStandard = 0;
+  const pathSet = new Set<number>();
 
   for (const ch of workingText) {
     const spec = LETTER_SPECS[ch];
     if (!spec) continue;
     const atCh = getAtbashChar(ch);
     const atSpec = LETTER_SPECS[atCh];
+    const alCh = getAlbamChar(ch);
+    const alSpec = LETTER_SPECS[alCh];
     standard += spec.standard;
     gadol += spec.gadol;
     katan += spec.katan;
     siduri += spec.siduri;
+    milui += LETTER_MILUI_VALUE[spec.baseChar] ?? spec.standard;
     atbash += atCh;
     atbashStandard += atSpec ? atSpec.standard : 0;
+    albam += alCh;
+    albamStandard += alSpec ? alSpec.standard : 0;
+    pathSet.add(spec.siduri + 10); // Kircher / Sefer Yetzirah 22 paths: Aleph=11 .. Tav=32
     breakdown.push({
       char: spec.char,
       name: spec.name,
@@ -297,8 +363,12 @@ export function calculateHebrewGematria(rawInput: string): GematriaResult {
     katan: breakdown.length > 0 ? katan : computeDigitalRoot(effectiveStd),
     digitalRoot: computeDigitalRoot(effectiveStd),
     siduri,
+    milui,
     atbash,
     atbashStandard,
+    albam,
+    albamStandard,
+    activatedPaths: Array.from(pathSet).sort((a, b) => a - b),
     breakdown,
     resonances,
   };

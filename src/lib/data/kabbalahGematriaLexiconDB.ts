@@ -41,6 +41,22 @@ export const SACRED_GEMATRIA_LEXICON: SacredGematriaEntry[] = [
   { hebrew: "תיקון", transliteration: "Tikkun", zhName: "器皿修復", standard: 566, gadol: 1216, category: "盧里亞與路徑", meaning: "盧里亞核心心法：收拾散落光點、把失衡轉化為成長槓桿" },
   { hebrew: "כתר", transliteration: "Kether", zhName: "王冠", standard: 620, gadol: 620, category: "十質點", meaning: "第 1 質點王冠，原初意志與 620 條光柱源頭", linkedSephirahId: "kether" },
   { hebrew: "תפארת", transliteration: "Tiphareth", zhName: "美麗", standard: 1081, gadol: 1081, category: "十質點", meaning: "第 6 質點美麗，太陽心輪樞紐，整棵生命之樹的和諧中心。依據：《Sefer Yetzirah・十質點》", linkedSephirahId: "tiphareth" },
+  { hebrew: "לב", transliteration: "Lev", zhName: "心・32 智慧路徑", standard: 32, gadol: 32, category: "盧里亞與路徑", meaning: "「心」的數值恰為 32，呼應《創造之書》十質點加二十二字母之三十二智慧路徑" },
+  { hebrew: "כבוד", transliteration: "Kavod", zhName: "榮光・份量", standard: 32, gadol: 32, category: "神聖名與心法", meaning: "「榮光與份量」同為 32，與「心 Lev」共振，象徵由心而生的沉穩氣度" },
+  { hebrew: "אדם", transliteration: "Adam", zhName: "人・亞當", standard: 45, gadol: 605, category: "神聖名與心法", meaning: "標準值 45 恰等於四字聖名 Mah 全拼展開（45），象徵人在天地之間的平衡樞紐", linkedSephirahId: "tiphareth" },
+  { hebrew: "חיים", transliteration: "Chaim", zhName: "生命（複數）", standard: 68, gadol: 628, category: "神聖名與心法", meaning: "源於生命（Chai = 18）的複數形式，象徵生機豐沛與長久延續" },
+  { hebrew: "אלהים", transliteration: "Elohim", zhName: "造物法則", standard: 86, gadol: 646, category: "神聖名與心法", meaning: "自然秩序與結構法則之聖名（86），與「自然 HaTeva = 86」完全同值", linkedSephirahId: "binah" },
+  { hebrew: "הטבע", transliteration: "HaTeva", zhName: "自然法則", standard: 86, gadol: 86, category: "盧里亞與路徑", meaning: "「自然」之數秘為 86，與 Elohim 同值，象徵內在靈性與客觀自然規律本為一體" },
+  { hebrew: "ענג", transliteration: "Oneg", zhName: "喜悅・滋養", standard: 123, gadol: 123, category: "盧里亞與路徑", meaning: "拉馬克字母重排（Tzeruf）經典例：與「困擾 Nega = 123」同字母不同序，調整次序即化阻為喜" },
+  { hebrew: "נגע", transliteration: "Nega", zhName: "困擾・磨練", standard: 123, gadol: 123, category: "盧里亞與路徑", meaning: "與「喜悅 Oneg」僅差字母排列順序，提醒先改動日常次序即可轉化壓力" },
+  { hebrew: "רוח", transliteration: "Ruach", zhName: "氣息・心智", standard: 214, gadol: 214, category: "盧里亞與路徑", meaning: "靈魂五層之中樞（形成界心智與呼吸節律），連結情緒與清明判斷", linkedSephirahId: "tiphareth" },
+  { hebrew: "ברכה", transliteration: "Berakhah", zhName: "祝福・湧泉", standard: 227, gadol: 227, category: "神聖名與心法", meaning: "源自「源泉與豐盈」，象徵善意循環帶來的長線滋養", linkedSephirahId: "chesed" },
+  { hebrew: "עץחיים", transliteration: "Etz Chaim", zhName: "生命之樹", standard: 228, gadol: 1598, category: "盧里亞與路徑", meaning: "卡巴拉核心圖譜「生命之樹」，同時亦為盧里亞派代表典籍書名" },
+  { hebrew: "פרדס", transliteration: "PaRDeS", zhName: "四層果園", standard: 344, gadol: 344, category: "盧里亞與路徑", meaning: "字面 Peshat・暗示 Remez・推演 Derash・洞見 Sod 四層解經之縮字總稱" },
+  { hebrew: "נשמה", transliteration: "Neshamah", zhName: "高階靈魂", standard: 395, gadol: 395, category: "盧里亞與路徑", meaning: "創造界之高階直覺與清醒覺知，對應理解與深層洞察", linkedSephirahId: "binah" },
+  { hebrew: "שמע", transliteration: "Shema", zhName: "聆聽・覺察", standard: 410, gadol: 410, category: "神聖名與心法", meaning: "深層聆聽與專注收攝，在紛雜訊號裡分辨核心真相" },
+  { hebrew: "נפש", transliteration: "Nephesh", zhName: "生命動能", standard: 430, gadol: 430, category: "盧里亞與路徑", meaning: "物質界之身體活力與本能節律，對應基礎與王國的日常落實", linkedSephirahId: "malkuth" },
+  { hebrew: "בראשית", transliteration: "Bereshit", zhName: "起初・開端", standard: 913, gadol: 913, category: "神聖名與心法", meaning: "創世首詞「在起初」，象徵萬事萬物從無形構想踏出第一步的臨界點", linkedSephirahId: "kether" },
 ];
 
 export interface SeferYetzirahLetterPath {

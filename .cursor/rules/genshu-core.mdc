@@ -20,6 +20,6 @@ Follow root [`AGENTS.md`](../../AGENTS.md) as the single source of truth. This r
 4. Muse, Codex, and other general agents start from [`AGENTS.md`](../../AGENTS.md). Gemini agents may start from [`GEMINI.md`](../../GEMINI.md), which points at the same contract.
 5. Architecture DAG: [`ARCHITECTURE.md`](../../ARCHITECTURE.md). Playbooks: [`docs/AI_DEVELOPER_GUIDE.md`](../../docs/AI_DEVELOPER_GUIDE.md).
 6. Retrieve first: `npm run rag -- "<keywords>"`. No hit = unrecorded.
-7. Keep the 108-lexicon cap, zero external LLM, and Ask-First paths listed in `AGENTS.md`.
+7. Keep `src/lib/data/` pure-leaf isolation, zero external LLM, and Ask-First paths listed in `AGENTS.md`.
 8. Never hand-edit `*.generated.*` or `<!-- AUTO-SYNC:* -->` blocks.
 9. Pick one gate by change type, as tabulated in `AGENTS.md`.

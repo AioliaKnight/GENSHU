@@ -177,8 +177,8 @@ export function GoldenDawnDecanLab() {
           </button>
         </div>
 
-        {/* Chaldean Planet Filter Strip */}
-        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+        {/* Chaldean Planet Filter Strip (Zero hidden horizontal scroll) */}
+        <div className="flex flex-wrap items-center gap-1.5">
           <span className="text-[12px] text-[var(--text-muted)] shrink-0 mr-1">
             迦勒底守護星高亮：
           </span>
@@ -187,7 +187,7 @@ export function GoldenDawnDecanLab() {
               key={planet}
               type="button"
               onClick={() => setPlanetFilter(planet)}
-              className={`px-2.5 py-1 rounded-[4px] text-[12px] font-medium whitespace-nowrap border transition-colors touch-manipulation shrink-0 ${
+              className={`min-h-[38px] sm:min-h-[32px] px-2.5 py-1 rounded-[4px] text-[12px] font-medium whitespace-nowrap border transition-colors touch-manipulation shrink-0 ${
                 planetFilter === planet
                   ? "bg-[#284664] text-[#f7f2e8] border-[var(--gold-on-dark)]/55"
                   : "bg-[var(--bg-reading-well)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:border-[var(--border-strong)]"

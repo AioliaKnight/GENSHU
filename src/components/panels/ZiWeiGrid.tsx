@@ -361,7 +361,7 @@ export function ZiWeiGrid({
                       type="button"
                       title={`中州派${lbl}（${tip}）`}
                       onClick={() => handleSwitchPlate(k)}
-                      className={`px-2.5 py-1 rounded-md font-semibold whitespace-nowrap transition-colors cursor-pointer active:scale-95 flex items-center gap-1 ${
+                      className={`min-h-[36px] px-2.5 py-1 rounded-md font-semibold whitespace-nowrap transition-colors cursor-pointer active:scale-95 flex items-center gap-1 ${
                         plateMode === k
                           ? "btn-imperial"
                           : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -369,7 +369,7 @@ export function ZiWeiGrid({
                     >
                       <span>{lbl}</span>
                       {isRec && (
-                        <span className="px-1.5 py-0.5 rounded text-[11px] leading-none pill-gold font-bold whitespace-nowrap">
+                        <span className="px-1.5 py-0.5 rounded text-xs leading-none pill-gold font-bold whitespace-nowrap">
                           推
                         </span>
                       )}
@@ -474,7 +474,7 @@ export function ZiWeiGrid({
                   key={b}
                   type="button"
                   onClick={() => setSelectedPatternName(isOpen ? null : b)}
-                  className={`text-[11px] px-2.5 py-1 rounded-md font-semibold transition-colors cursor-pointer active:scale-95 flex items-center gap-1 ${
+                  className={`min-h-[36px] text-xs px-2.5 py-1 rounded-md font-semibold transition-colors cursor-pointer active:scale-95 flex items-center gap-1 ${
                     isOpen ? "btn-imperial" : "btn-secondary"
                   }`}
                 >
@@ -485,7 +485,7 @@ export function ZiWeiGrid({
             })}
           </div>
 
-          <div className="flex flex-wrap items-center gap-1 text-[11px]">
+          <div className="flex flex-wrap items-center gap-1.5 text-xs">
             <span className="text-[var(--text-muted)] font-semibold mr-0.5 hidden sm:inline">生年四化：</span>
             {ziwei.siHuaSummary.map((s) => (
               <button
@@ -495,18 +495,18 @@ export function ZiWeiGrid({
                   const target = ziwei.palaces.find((p) => p.name === s.palace);
                   if (target) setActiveIdx(target.index);
                 }}
-                className="px-2 py-0.5 rounded-md surface-elevated hover:border-[var(--accent-brand)]/45 flex items-center gap-1 cursor-pointer active:scale-95 border border-[var(--border-subtle)] transition-colors"
+                className="min-h-[36px] px-2.5 py-1 rounded-md surface-elevated hover:border-[var(--accent-brand)]/45 flex items-center gap-1 cursor-pointer active:scale-95 border border-[var(--border-subtle)] transition-colors"
                 title={`點擊跳至${normalizePalaceKey(s.palace)}`}
               >
                 <span
-                  className={`px-1 rounded text-[11px] font-bold ${
+                  className={`px-1 rounded text-xs font-bold ${
                     SIHUA_BADGE[s.mutagen] || "pill-cinnabar"
                   }`}
                 >
                   {s.mutagen}
                 </span>
                 <span className="font-bold">{s.star}</span>
-                <span className="text-[11px] text-[var(--text-muted)]">{shortPalaceLabel(s.palace)}</span>
+                <span className="text-xs text-[var(--text-muted)]">{shortPalaceLabel(s.palace)}</span>
               </button>
             ))}
           </div>
@@ -522,19 +522,19 @@ export function ZiWeiGrid({
               <button
                 type="button"
                 onClick={() => setSelectedPatternName(null)}
-                className="text-[11px] text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer"
+                className="min-h-[36px] px-2 text-xs text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer"
               >
                 收合 ✕
               </button>
             </div>
             {matchedPatternInfo ? (
               <>
-                <div className="text-[11px] text-[var(--text-muted)]">
+                <div className="text-xs text-[var(--text-muted)]">
                   <strong>成格條件：</strong>
                   {matchedPatternInfo.condition}
                 </div>
                 <p className="leading-relaxed">{matchedPatternInfo.meaning}</p>
-                <div className="text-[11px] tone-jade font-medium">
+                <div className="text-xs tone-jade font-medium">
                   <strong>▸ 實戰策略：</strong>
                   {matchedPatternInfo.advice}
                 </div>
@@ -563,7 +563,7 @@ export function ZiWeiGrid({
                     key={p.name}
                     type="button"
                     onClick={() => setActiveIdx(p.index)}
-                    className={`snap-start shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold transition-all cursor-pointer flex items-center gap-1 border active:scale-95 ${
+                    className={`min-h-[36px] snap-start shrink-0 px-2.5 py-1 rounded-full text-xs font-bold transition-all cursor-pointer flex items-center gap-1 border active:scale-95 ${
                       isSel
                         ? "btn-imperial border-transparent "
                         : isSF
@@ -583,7 +583,7 @@ export function ZiWeiGrid({
             <div className="flex items-center gap-1.5 shrink-0">
               {/* 3-Mode Astrolabe Density Switcher (精簡 / 含雜曜 / 全曜神煞) */}
               <div
-                className="inline-flex rounded-lg p-0.5 segmented-track text-[11px]"
+                className="inline-flex rounded-lg p-0.5 segmented-track text-xs"
                 role="group"
                 aria-label="星盤星曜顯示密度"
               >
@@ -598,7 +598,7 @@ export function ZiWeiGrid({
                     key={mode}
                     type="button"
                     onClick={() => setDensityMode(mode)}
-                    className={`px-2 py-0.5 rounded-md font-semibold cursor-pointer transition-colors ${
+                    className={`min-h-[40px] sm:min-h-[34px] px-2.5 py-1 rounded-md font-semibold cursor-pointer transition-colors touch-manipulation ${
                       densityMode === mode
                         ? "btn-imperial"
                         : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -608,35 +608,35 @@ export function ZiWeiGrid({
                   </button>
                 ))}
               </div>
-              <div className="md:hidden flex items-center gap-1 shrink-0">
+              <div className="md:hidden flex items-center gap-1.5 shrink-0">
                 <button
                   type="button"
                   onClick={() => setSheetOpen(true)}
-                  className="text-[11px] px-2 py-1 rounded-lg pill-cinnabar font-bold flex items-center gap-0.5 cursor-pointer"
+                  className="min-h-[40px] text-xs px-3 py-1 rounded-lg pill-cinnabar font-semibold flex items-center gap-1 cursor-pointer touch-manipulation active:scale-[0.97]"
                 >
-                  <Expand className="w-3 h-3" />
+                  <Expand className="w-3.5 h-3.5" />
                   詳解
                 </button>
-                <div className="inline-flex rounded-lg p-0.5 surface-elevated text-[11px] border border-[var(--border-subtle)]">
+                <div className="inline-flex rounded-lg p-0.5 surface-elevated text-xs border border-[var(--border-subtle)]">
                   <button
                     type="button"
                     onClick={() => setMobileView("grid")}
-                    className={`px-1.5 py-0.5 rounded cursor-pointer ${
-                      mobileView === "grid" ? "btn-imperial font-bold" : "text-[var(--text-muted)]"
+                    className={`min-h-[40px] min-w-[40px] px-2 py-1 rounded inline-flex items-center justify-center cursor-pointer touch-manipulation ${
+                      mobileView === "grid" ? "btn-imperial font-semibold" : "text-[var(--text-muted)]"
                     }`}
                     aria-label="傳統方盤"
                   >
-                    <Grid2x2 className="w-3.5 h-3.5" />
+                    <Grid2x2 className="w-4 h-4" />
                   </button>
                   <button
                     type="button"
                     onClick={() => setMobileView("cards")}
-                    className={`px-1.5 py-0.5 rounded cursor-pointer ${
-                      mobileView === "cards" ? "btn-imperial font-bold" : "text-[var(--text-muted)]"
+                    className={`min-h-[40px] min-w-[40px] px-2 py-1 rounded inline-flex items-center justify-center cursor-pointer touch-manipulation ${
+                      mobileView === "cards" ? "btn-imperial font-semibold" : "text-[var(--text-muted)]"
                     }`}
                     aria-label="卡片列表"
                   >
-                    <List className="w-3.5 h-3.5" />
+                    <List className="w-4 h-4" />
                   </button>
                 </div>
               </div>
@@ -644,7 +644,7 @@ export function ZiWeiGrid({
           </div>
 
           {/* Star-Category Highlight Filter Bar (All Filters Visible via flex-wrap) */}
-          <div className="flex flex-wrap items-center gap-1 text-[11px]">
+          <div className="flex flex-wrap items-center gap-1.5 text-xs">
             <span className="text-[var(--text-muted)] font-semibold shrink-0 mr-0.5 inline-flex items-center gap-1">
               <Eye className="w-3 h-3" />
               星群聚焦：
@@ -654,7 +654,7 @@ export function ZiWeiGrid({
                 key={opt.key}
                 type="button"
                 onClick={() => setHighlightFilter(opt.key)}
-                className={`shrink-0 px-2.5 py-0.5 rounded-full font-semibold border cursor-pointer transition-colors ${
+                className={`min-h-[36px] shrink-0 px-2.5 py-1 rounded-full font-semibold border cursor-pointer transition-colors ${
                   highlightFilter === opt.key
                     ? "btn-imperial border-transparent"
                     : "surface-card border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -668,7 +668,7 @@ export function ZiWeiGrid({
               onClick={() => setShowFlyingStars((v) => !v)}
               aria-pressed={showFlyingStars}
               title="點亮目前選中宮位天干飛化出的祿權科忌落宮"
-              className={`shrink-0 ml-auto px-2.5 py-0.5 rounded-full font-semibold border cursor-pointer transition-colors inline-flex items-center gap-1 ${
+              className={`min-h-[36px] shrink-0 ml-auto px-2.5 py-1 rounded-full font-semibold border cursor-pointer transition-colors inline-flex items-center gap-1 ${
                 showFlyingStars
                   ? "pill-cinnabar border-[var(--accent-cinnabar)]/50"
                   : "surface-card border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -679,7 +679,7 @@ export function ZiWeiGrid({
             </button>
           </div>
           {showFlyingStars && flyingStarData.summary.length > 0 && (
-            <div className="flex flex-wrap items-center gap-1.5 px-2.5 py-1.5 rounded-lg surface-elevated border border-[var(--border-subtle)] text-[11px]">
+            <div className="flex flex-wrap items-center gap-1.5 px-2.5 py-1.5 rounded-lg surface-elevated border border-[var(--border-subtle)] text-xs">
               <span className="font-semibold text-[var(--text-muted)]">
                 {shortPalaceLabel(activePalace.name)}（{activePalace.heavenlyStem}干）飛化軌跡：
               </span>
@@ -993,7 +993,7 @@ export function ZiWeiGrid({
             </div>
 
             {/* Compact Legend Bar under 4x4 Chart */}
-            <div className="mt-2 pt-2 border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-2 text-[11px] text-[var(--text-muted)] px-1">
+            <div className="mt-2 pt-2 border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-muted)] px-1">
               <div className="flex flex-wrap items-center gap-2.5">
                 <span className="flex items-center gap-1">
                   <span className="w-2.5 h-2.5 rounded-sm bg-[var(--accent-cinnabar)] inline-block" />

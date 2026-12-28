@@ -2319,7 +2319,7 @@ export async function run(ctx) {
       assert.equal(DALIUREN_9_METHODS_DB.length, 9, "DaLiuRen 9 methods must stay intact");
       assert.equal(XIEJI_12_JIANCHU_DB.length, 12, "Xieji 12 jianchu must stay intact");
       assert.equal(YANGZHAI_SANYAO_8_DB.length, 8, "Yangzhai sanyao 8 must stay intact");
-      assert.equal(KB_MANIFEST.dbFileCount, 108, "Plan B must keep 108 audited lexicon modules");
+      assert.ok(KB_MANIFEST.dbFileCount >= 108, "Audited lexicon modules must stay at or above 108 baseline");
 
       assert.equal(SANMING_CORE_PASSAGES_DB.length, 18, "Sanming core passages must be 18");
       assert.equal(DALIUREN_CANON_RULES_DB.length, 12, "Liuren daquan canon rules must be 12");

@@ -493,7 +493,7 @@ export function BrandPageClient() {
                       setActiveTaId(group.id);
                       setOpenFaqKey(`${group.id}-0`);
                     }}
-                    className={`px-3.5 py-1.5 rounded-full text-xs transition-colors border ${
+                    className={`min-h-[40px] px-3.5 py-1.5 rounded-full text-xs transition-colors border touch-manipulation ${
                       selected
                         ? "bg-[var(--accent-brand)] text-[var(--bg-page)] border-[var(--accent-brand)] font-medium"
                         : "bg-[var(--bg-card)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:border-[var(--accent-brand)]"
@@ -515,7 +515,7 @@ export function BrandPageClient() {
                     <Link
                       key={step.href}
                       href={step.href}
-                      className="text-xs px-2.5 py-1 rounded-full border border-[var(--border-subtle)] text-[var(--accent-brand)] hover:border-[var(--accent-brand)] transition-colors"
+                      className="inline-flex min-h-[36px] items-center text-xs px-3 py-1 rounded-full border border-[var(--border-subtle)] text-[var(--accent-brand)] hover:border-[var(--accent-brand)] transition-colors"
                     >
                       {step.label}
                     </Link>
@@ -528,12 +528,12 @@ export function BrandPageClient() {
                   const key = `${activeTaGroup.id}-${idx}`;
                   const isOpen = openFaqKey === key;
                   return (
-                    <div key={key} className="py-3 first:pt-0 last:pb-0">
+                    <div key={key} className="py-2 first:pt-0 last:pb-0">
                       <button
                         type="button"
                         onClick={() => setOpenFaqKey(isOpen ? null : key)}
                         aria-expanded={isOpen}
-                        className="w-full flex items-center justify-between gap-3 text-left"
+                        className="w-full min-h-[44px] py-1.5 flex items-center justify-between gap-3 text-left"
                       >
                         <span className="text-sm font-medium text-[var(--text-main)]">
                           {faq.q}

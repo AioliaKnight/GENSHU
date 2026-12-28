@@ -15,6 +15,7 @@ import {
 } from "@/components/panels/hd/HumanDesignGuideSection";
 import { HumanDesignCenterInspector } from "@/components/panels/hd/HumanDesignCenterInspector";
 import { HumanDesignGatesMatrix } from "@/components/panels/hd/HumanDesignGatesMatrix";
+import { HumanDesignCircuitAndSensitivityCard } from "@/components/panels/hd/HumanDesignCircuitAndSensitivityCard";
 import { HD_TYPE_GUIDES } from "@/lib/data/humanDesignGuideDB";
 import { findHdGeneKeysModernInsights } from "@/lib/data/humanDesignGeneKeysModernDB";
 import { MotionStaggerGrid, MotionStaggerItem } from "@/components/common/MotionPrimitives";
@@ -1802,6 +1803,8 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
 
         {deepTab === "transits" && <HumanDesignTransitCard hd={hd} />}
       </section>
+
+      <HumanDesignCircuitAndSensitivityCard hd={hd} />
     </div>
   );
 }

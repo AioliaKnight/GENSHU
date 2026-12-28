@@ -3,6 +3,8 @@
  * & Multi-System Gematria Resonance Engine (Ordinal / Pythagorean / Tree of Life).
  */
 
+import type { SephirahId } from "@/lib/data/kabbalahTreeDB";
+
 export interface Shem72NameEntry {
   index: number; // 1..72
   hebrew: string;
@@ -11,6 +13,8 @@ export interface Shem72NameEntry {
   startDeg: number;
   endDeg: number;
   sephirah: string;
+  sephirahId: Exclude<SephirahId, "daath">;
+  gematriaStandard: number;
   gift: string;
   keynote: string;
 }
@@ -102,6 +106,28 @@ const SHEM_72_RAW: [string, string, string, string, string][] = [
   ["מום", "Mumiah", "穆米雅", "基礎 Yesod", "圓滿收尾與全新啟幕"],
 ];
 
+const SEPHIRAH_LABEL_TO_ID: Record<string, Exclude<SephirahId, "daath">> = {
+  "王冠 Kether": "kether",
+  "智慧 Chokmah": "chokhmah",
+  "理解 Binah": "binah",
+  "慈悲 Chesed": "chesed",
+  "嚴厲 Geburah": "geburah",
+  "美麗 Tiphareth": "tiphareth",
+  "勝利 Netzach": "netzach",
+  "榮耀 Hod": "hod",
+  "基礎 Yesod": "yesod",
+};
+
+const HEBREW_VAL_EARLY: Record<string, number> = {
+  א: 1, ב: 2, ג: 3, ד: 4, ה: 5, ו: 6, ז: 7, ח: 8, ט: 9,
+  י: 10, כ: 20, ך: 20, ל: 30, מ: 40, ם: 40, נ: 50, ן: 50,
+  ס: 60, ע: 70, פ: 80, ף: 80, צ: 90, ץ: 90, ק: 100, ר: 200, ש: 300, ת: 400,
+};
+
+function calcHebrewSum(hebrew: string): number {
+  return Array.from(hebrew).reduce((sum, ch) => sum + (HEBREW_VAL_EARLY[ch] || 0), 0);
+}
+
 export const SHEM_72_NAMES_DB: Shem72NameEntry[] = SHEM_72_RAW.map(
   ([hebrew, latin, zhName, sephirah, gift], idx) => ({
     index: idx + 1,
@@ -111,10 +137,16 @@ export const SHEM_72_NAMES_DB: Shem72NameEntry[] = SHEM_72_RAW.map(
     startDeg: idx * 5,
     endDeg: (idx + 1) * 5,
     sephirah,
+    sephirahId: SEPHIRAH_LABEL_TO_ID[sephirah] || "kether",
+    gematriaStandard: calcHebrewSum(hebrew),
     gift,
     keynote: `黃道 ${idx * 5}°–${(idx + 1) * 5}° 守護位・隸屬${sephirah}`,
   })
 );
+
+export function lookupShem72BySephirah(sephirahId: SephirahId): Shem72NameEntry[] {
+  return SHEM_72_NAMES_DB.filter((entry) => entry.sephirahId === sephirahId);
+}
 
 const SEPHIRAH_BY_NUM: Record<number, string> = {
   1: "王冠 Kether（靈魂起點）",

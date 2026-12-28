@@ -2,11 +2,11 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import { Activity, CalendarDays, ShieldCheck } from "lucide-react";
-import type { DailyEmaEntry } from "@/lib/engines/dailyEmaPulseEngine";
+import type { DailyEmaEntry } from "@/lib/engines/living-chart/dailyEmaPulseEngine";
 import {
   buildSolarTermPixelGrid,
   computeIdiographicDynamics,
-} from "@/lib/engines/idiographicDynamicsEngine";
+} from "@/lib/engines/living-chart/idiographicDynamicsEngine";
 
 const EMA_STORAGE_KEY = "genshu_daily_ema_entries_v1";
 
@@ -35,10 +35,10 @@ export function SolarTermPixelAndInertiaCard() {
     };
     sync();
     window.addEventListener("storage", sync);
-    const timer = window.setInterval(sync, 2500);
+    window.addEventListener("genshu-sensor-updated", sync);
     return () => {
       window.removeEventListener("storage", sync);
-      window.clearInterval(timer);
+      window.removeEventListener("genshu-sensor-updated", sync);
     };
   }, []);
 

@@ -13,8 +13,8 @@ import type { UnifiedAnalysisResponse } from "@/lib/types";
 import type {
   BayesianLivingChartResult,
   BehaviorAxisId,
-} from "@/lib/engines/computationalMetaphysicsEngine";
-import type { DailyEmaEntry } from "@/lib/engines/dailyEmaPulseEngine";
+} from "@/lib/engines/living-chart/computationalMetaphysicsEngine";
+import type { DailyEmaEntry } from "@/lib/engines/living-chart/dailyEmaPulseEngine";
 import {
   computeRobustParetoWorldlines,
   discoverTemporalCausalGraph,
@@ -23,7 +23,7 @@ import {
   type CausalImpactReport,
   type RobustParetoResult,
   type TemporalCausalDiscoveryResult,
-} from "@/lib/engines/nsCmV9FrontierEngine";
+} from "@/lib/engines/living-chart/nsCmV9FrontierEngine";
 
 const EMA_STORAGE_KEY = "genshu_daily_ema_entries_v1";
 const LIFELINE_STORAGE_KEY = "genshu_lifeline_overlay_v1";
@@ -51,7 +51,7 @@ function TemporalCausalSvg({ graph }: { graph: TemporalCausalDiscoveryResult }) 
       viewBox="0 0 350 272"
       className="w-full max-w-[350px] mx-auto select-none"
       role="img"
-      aria-label="N=1 時間序列滯後因果圖"
+      aria-label="個人前後影響關係圖"
     >
       <defs>
         <marker
@@ -443,15 +443,15 @@ export function NsCmV9FrontierCard({
       {/* Strict 3-Tier Header */}
       <div className="space-y-3">
         <div>
-          <p className="text-[11.5px] tracking-[0.14em] uppercase text-[var(--accent-brand)] font-semibold">
-            07 · 因果牽動與多目標平衡
+          <p className="text-[11.5px] tracking-[0.12em] text-[var(--accent-brand)] font-semibold">
+            前後影響與三項平衡
           </p>
           <h2 className="text-lg sm:text-xl font-serif font-bold text-[var(--text-main)] mt-0.5 flex items-center gap-2">
             <Compass className="w-4 h-4 text-[var(--accent-brand)]" />
             是誰牽動了明天？那次轉折真的有用嗎？怎麼選最不吃虧？
           </h2>
           <p className="text-xs text-[var(--text-muted)] mt-1">
-            白話翻譯：找出「昨天影響今天」的個人因果箭頭、檢驗重大決定前後的真實改變，並在事業、情緒與關係間挑出最穩健的均衡方案。
+            找出「昨天影響今天」的個人連動、檢驗重大決定前後的真實改變，並在事業、情緒與關係間挑出最穩健的平衡方案。
           </p>
         </div>
 
@@ -465,7 +465,7 @@ export function NsCmV9FrontierCard({
                 key={t.id}
                 type="button"
                 onClick={() => setSubTab(t.id)}
-                className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold border transition-colors cursor-pointer"
+                className="min-h-[40px] inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold border transition-colors cursor-pointer touch-manipulation"
                 style={{
                   borderColor: active ? "var(--accent-brand)" : "var(--border-strong)",
                   backgroundColor: active ? "var(--accent-brand)" : "var(--bg-card-elevated)",
@@ -485,7 +485,7 @@ export function NsCmV9FrontierCard({
             最常帶動：{causalGraph.driverLabel} → {causalGraph.receiverLabel}
           </span>
           <span className="tier-tag-static pill-gold font-medium">
-            最佳平衡策略：{paretoResult.kneePoint.label}（保底 {paretoResult.kneePoint.mvarFloor}）
+            最佳平衡策略：{paretoResult.kneePoint.label}（下限 {paretoResult.kneePoint.mvarFloor} 分）
           </span>
           <span className="tier-tag-static">
             最適合你的提升：+{cateResult.optimalStrategy.cateUpliftPts} 分
@@ -636,7 +636,7 @@ export function NsCmV9FrontierCard({
         <div className="space-y-3.5">
           <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] px-4 py-3 text-xs space-y-1">
             <div className="font-semibold text-[var(--text-main)]">
-              專屬你的條件背景：{cateResult.covariateSummary}
+              你目前的狀態背景：{cateResult.covariateSummary}
             </div>
             <p className="text-[var(--text-muted)] leading-relaxed">
               {cateResult.plainExplanation}
@@ -719,7 +719,7 @@ export function NsCmV9FrontierCard({
                       )}
                     </div>
                     <span className="font-mono text-[11.5px] text-[var(--accent-brand)]">
-                      最壞情況保底 {pt.mvarFloor}
+                      最壞情況仍有 {pt.mvarFloor} 分
                     </span>
                   </div>
                   <div className="text-[11.5px] text-[var(--text-muted)]">

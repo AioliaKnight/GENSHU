@@ -91,15 +91,15 @@ export function InteractiveCardFan({
             type="button"
             onClick={handleToggleSound}
             aria-label={soundOn ? "關閉抽牌音效" : "開啟抽牌音效"}
-            className="w-7 h-7 rounded-[4px] border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:border-[var(--gold-on-dark)]/60 inline-flex items-center justify-center touch-manipulation"
+            className="w-10 h-10 sm:w-9 sm:h-9 rounded-[4px] border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:border-[var(--gold-on-dark)]/60 inline-flex items-center justify-center touch-manipulation"
           >
-            {soundOn ? <Volume2 className="w-3.5 h-3.5 text-[var(--gold-on-dark)]" /> : <VolumeX className="w-3.5 h-3.5 text-[var(--text-muted)]" />}
+            {soundOn ? <Volume2 className="w-4 h-4 text-[var(--gold-on-dark)]" /> : <VolumeX className="w-4 h-4 text-[var(--text-muted)]" />}
           </button>
           <button
             type="button"
             onClick={triggerShuffle}
             disabled={disabled || shuffling}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] text-[12px] font-medium border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:border-[var(--gold-on-dark)]/60 disabled:opacity-45 transition-colors touch-manipulation"
+            className="inline-flex min-h-[40px] sm:min-h-[36px] items-center gap-1.5 px-3 py-1.5 rounded-[4px] text-[12px] font-medium border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:border-[var(--gold-on-dark)]/60 disabled:opacity-45 transition-colors touch-manipulation"
           >
             <Shuffle className={`w-3.5 h-3.5 ${shuffling ? "animate-spin" : ""}`} />
             洗牌

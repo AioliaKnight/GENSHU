@@ -3,7 +3,7 @@
 > Read root [`AGENTS.md`](../../../AGENTS.md) and [`docs/PROJECT_STATE.generated.md`](../../../docs/PROJECT_STATE.generated.md) first. This nested contract applies whenever editing `src/lib/data/**`. Engine rules stay in [`src/lib/engines/AGENTS.md`](../engines/AGENTS.md).
 
 ## Always
-- Keep the audited lexicon at a hard **108-module cap**. Deepen existing `*DB.ts` files in place; never add a 109th lexicon. Live count lives in `kbManifest.generated.ts`.
+- Maintain clean domain modularity under `src/lib/data/` (the historical 108-module cap was lifted on 2026-12-28; keep live count synchronized in `kbManifest.generated.ts`, with a `>= 108` audited baseline floor).
 - Keep this folder a pure leaf: `import type` from `../types` or sibling data modules only.
 - Write consumer and narrative copy in Traditional Chinese (`zh-Hant` / `zh-TW`).
 - Wrap every `lunar-typescript` text output with `toTraditionalDaoistText()` (`daoistMetaphysicsDB.ts`) **before** scoring, regex matching, or returning.
@@ -12,8 +12,7 @@
 - Filter files larger than 16 KB with a short script (`skills/context-mode-hygiene/SKILL.md`).
 
 ## Ask First
-- Lifting the 108-module cap or adding a new `*DB.ts` file.
-- Changing `unifiedKnowledgeRegistry.ts` IDs that `/api/kb` or MCP tools already expose.
+- Deleting or renaming an existing `*DB.ts` file or changing `unifiedKnowledgeRegistry.ts` IDs that `/api/kb` or MCP tools already expose.
 
 ## Never
 - Never statically import large `src/lib/data/*` modules inside `"use client"` components; serve them through `/api/analyze` or `/api/kb`.

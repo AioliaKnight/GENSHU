@@ -12,7 +12,7 @@ import {
 import {
   BEHAVIOR_AXES,
   type AxisVector,
-} from "@/lib/engines/computationalMetaphysicsEngine";
+} from "@/lib/engines/living-chart/computationalMetaphysicsEngine";
 import type { PsychSuiteEvaluation } from "@/lib/engines/living-chart/psychometricLabSuiteEngine";
 
 interface LivingChartPsychCompletionCeremonyProps {
@@ -153,7 +153,7 @@ export function LivingChartPsychCompletionCeremony({
                 {evaluation.irt.totalQuestions} 題全維度校準封緘完成
               </span>
               <span className="text-[11.5px] font-mono text-[var(--accent-gold)] font-bold">
-                IRT 清晰度 +{evaluation.irt.precisionGainPct}%
+                校準清晰度 +{evaluation.irt.precisionGainPct}%
               </span>
             </div>
             <h3 className="font-serif-editorial text-lg sm:text-xl font-bold text-[var(--text-main)]">

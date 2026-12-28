@@ -445,7 +445,7 @@ export function JournalView() {
               )}
             </div>
 
-            <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+            <div className="flex flex-wrap items-center gap-1.5">
               {(
                 [
                   { id: "all", label: "全部紀錄" },
@@ -458,7 +458,7 @@ export function JournalView() {
                   key={st.id}
                   type="button"
                   onClick={() => setStatusFilter(st.id)}
-                  className={`px-3 py-1.5 rounded-[3px] text-[12.5px] font-medium whitespace-nowrap border transition-colors touch-manipulation ${
+                  className={`min-h-[40px] sm:min-h-[34px] px-3 py-1.5 rounded-[3px] text-[12.5px] font-medium whitespace-nowrap border transition-colors touch-manipulation ${
                     statusFilter === st.id
                       ? "bg-[#284664] text-[#f7f2e8] border-[var(--gold-on-dark)]/45"
                       : "bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] border-[var(--border-subtle)]"

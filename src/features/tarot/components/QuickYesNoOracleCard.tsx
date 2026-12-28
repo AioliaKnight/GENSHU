@@ -88,7 +88,7 @@ export function QuickYesNoOracleCard() {
           <button
             type="button"
             onClick={handleQuickDraw}
-            className="inline-flex items-center gap-1 px-2.5 h-8 rounded-[4px] border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[12px] text-[var(--text-secondary)] hover:text-[var(--text-main)] touch-manipulation"
+            className="inline-flex items-center gap-1 px-3 min-h-[40px] sm:min-h-[32px] rounded-[4px] border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[12px] text-[var(--text-secondary)] hover:text-[var(--text-main)] touch-manipulation"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             重抽
@@ -102,12 +102,12 @@ export function QuickYesNoOracleCard() {
           value={question}
           onChange={(e) => setQuestion(e.target.value)}
           placeholder="心中默念一個是非問題（例：這週適合主動提出提案嗎？）"
-          className="flex-1 h-10 px-3 rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[16px] sm:text-[14px] text-[var(--text-main)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[#284664]"
+          className="w-full sm:flex-1 min-h-[44px] sm:min-h-[40px] px-3 py-2 rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-[16px] sm:text-[14px] text-[var(--text-main)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[#284664]"
         />
         <button
           type="button"
           onClick={handleQuickDraw}
-          className="inline-flex items-center justify-center gap-1.5 px-4 h-10 rounded-[3px] bg-[#284664] hover:bg-[#315477] text-[#f7f2e8] text-[13px] font-medium shrink-0 transition-colors touch-manipulation"
+          className="inline-flex items-center justify-center gap-1.5 px-4 min-h-[44px] sm:min-h-[40px] rounded-[3px] bg-[#284664] hover:bg-[#315477] text-[#f7f2e8] text-[13px] font-medium shrink-0 transition-colors touch-manipulation"
         >
           <Sparkles className="w-3.5 h-3.5 text-[var(--gold-on-dark)]" />
           直覺抽一張

@@ -586,13 +586,21 @@ export function buildUserLifeSynthesis(params: {
     `若只經營一個窗口，今年選【${params.strongestDim}】。其餘時間用來維持「${params.actionPosture}」的節奏。${pinnacleNote}${wealthTail}`,
     `${params.userName}可以把年度目標收斂成兩件事：走「${params.actionPosture}」，並把成果放進【${params.strongestDim}】。${pinnacleNote}${wealthTail}`,
     `財務與職涯不必分開焦慮。今年定調「${params.actionPosture}」，舞台在【${params.strongestDim}】。${pinnacleNote}${wealthTail}`,
-    `先承認今年不是全面衝刺年。定調是「${params.actionPosture}」，值得加碼的是【${params.strongestDim}】。${pinnacleNote}${wealthTail}`,
+    `先承認今年不求全面衝刺。定調是「${params.actionPosture}」，值得加碼的是【${params.strongestDim}】。${pinnacleNote}${wealthTail}`,
     `把升遷、接案與現金流放在同一張清單：主攻【${params.strongestDim}】，節奏跟著「${params.actionPosture}」。${pinnacleNote}${wealthTail}`,
     `今年事業書的第一頁寫著「${params.actionPosture}」。翻到執行頁，標題是【${params.strongestDim}】。${pinnacleNote}${wealthTail}`,
     `${params.targetYear} 年的代表作適合長在【${params.strongestDim}】。過程中記得維持「${params.actionPosture}」。${pinnacleNote}${wealthTail}`,
     `錢從哪裡來、位置怎麼站，今年都可以回到【${params.strongestDim}】與「${params.actionPosture}」這兩個座標。${pinnacleNote}${wealthTail}`,
     `先把力氣從分散的邀約收回來。今年主場在【${params.strongestDim}】，走法是「${params.actionPosture}」。${pinnacleNote}${wealthTail}`,
     `職涯與進帳的共同答案很短：${params.userName}今年走「${params.actionPosture}」，並深耕【${params.strongestDim}】。${pinnacleNote}${wealthTail}`,
+    `從實績變現來看，【${params.strongestDim}】是今年回報率最高的入口，整體策略採「${params.actionPosture}」。${pinnacleNote}${wealthTail}`,
+    `想讓收入與專業位置同步升級，先守住「${params.actionPosture}」，再集中資源打通【${params.strongestDim}】。${pinnacleNote}${wealthTail}`,
+    `對準【${params.strongestDim}】做深度累積，配合「${params.actionPosture}」的節奏，會比盲目試探更省心。${pinnacleNote}${wealthTail}`,
+    `本年度最誠實的槓桿點落在【${params.strongestDim}】，步調以「${params.actionPosture}」為核心準繩。${pinnacleNote}${wealthTail}`,
+    `少開雜線、多留火力給【${params.strongestDim}】，並用「${params.actionPosture}」來篩選所有新合作。${pinnacleNote}${wealthTail}`,
+    `如果只能留一個職涯主戰場，答案寫在【${params.strongestDim}】，推進節奏依循「${params.actionPosture}」。${pinnacleNote}${wealthTail}`,
+    `事業成長講究順勢而為：今年順風位在【${params.strongestDim}】，操盤策略定為「${params.actionPosture}」。${pinnacleNote}${wealthTail}`,
+    `把時間預算切七成給【${params.strongestDim}】，全程照「${params.actionPosture}」走，年底成果最容易被看見。${pinnacleNote}${wealthTail}`,
   ]);
 
   const loveAndSocialGuide = pickVernacularVariant(seed + ":love", [
@@ -612,6 +620,14 @@ export function buildUserLifeSynthesis(params: {
     `${params.userName}在感情裡最需要的是可預期的回覆節奏。今年用「${params.hdAuthority}」保護【${params.weakestDim}】。`,
     `社交可以少一點表演，多一點核對。重要關係先過「${params.hdAuthority}」，再談要不要把時間交出去。`,
     `今年感情與人際先把【${params.weakestDim}】守穩，並靠近帶【${params.primaryXi}】氣場的少數人。`,
+    `挑對同行者比擴大通訊錄更值錢：多和帶【${params.primaryXi}】氣場的夥伴深聊，重要承諾一律照「${params.hdAuthority}」走。`,
+    `面對情感或合夥邀約，先看對方是否尊重你在【${params.weakestDim}】上的節奏，再用「${params.hdAuthority}」做最後把關。`,
+    `核心關係首重長期誠實度，${params.dayMasterStem}${dm.element}日主今年把心力留給同頻少數人，避開過度拉扯。`,
+    `互動越是重要的對象，越需要先把底線與期待講明白，讓「${params.hdAuthority}」替你在【${params.weakestDim}】守住餘裕。`,
+    `真誠不代表無條件妥協，今年優先篩掉耗神的客套局，把好狀態留給帶【${params.primaryXi}】特質的盟友。`,
+    `遇見需要立刻承諾的關係或合作時先停一拍，核對完【${params.weakestDim}】的承載量再點頭最安心。`,
+    `把時間投資在願意雙向奔赴的人身上，${params.dayMasterStem}${dm.element}配上「${params.hdAuthority}」最不怕孤單，只怕勉強。`,
+    `今年人脈策略走精簡路線：守穩【${params.weakestDim}】界線，只對說話算話、帶【${params.primaryXi}】氣場的對象敞開核心資源。`,
   ]);
 
   const vedicNote =
@@ -621,14 +637,55 @@ export function buildUserLifeSynthesis(params: {
   const profNote = params.profectionHouse
     ? `希臘歲運啟動第 ${params.profectionHouse} 宮（主星 ${params.profectionLord || "年度主星"}）`
     : "西洋行運穩步推進";
+  const sadePart = params.sadeSatiLabel ? `（土星狀態：${params.sadeSatiLabel}）` : "";
+  const mercPart = params.mercuryPhaseLabel ? `，近期水星處於「${params.mercuryPhaseLabel}」` : "";
   const routine = wellness.practicalRoutine.replace(/[。．.]+$/u, "");
-  const annualRhythmAndWellness = `${params.targetYear} 年的時間軸上，${profNote}、${vedicNote}${params.sadeSatiLabel ? `（土星狀態：${params.sadeSatiLabel}）` : ""}${params.mercuryPhaseLabel ? `，近期水星處於「${params.mercuryPhaseLabel}」` : ""}。身心保養方面，今年最該留意【${params.watchElement}】行過勞訊號，日常建議直接落實：${routine}。重要辦公或談判優先借勢利方【${params.auspiciousDirection}】。`;
+  const annualRhythmAndWellness = pickVernacularVariant(seed + ":rhythm-well", [
+    `${params.targetYear} 年的時間軸上，${profNote}、${vedicNote}${sadePart}${mercPart}。身心保養方面，今年最該留意【${params.watchElement}】行過勞訊號，日常建議直接落實：${routine}。重要辦公或談判優先借勢利方【${params.auspiciousDirection}】。`,
+    `把 ${params.targetYear} 年拆成時序來看：${profNote}，同時${vedicNote}${sadePart}${mercPart}。體感調養宜顧好【${params.watchElement}】行節律（${routine}），關鍵行程多朝【${params.auspiciousDirection}】借力。`,
+    `年度行運由${profNote}與${vedicNote}${sadePart}共同定拍${mercPart}。平常記得提前預防【${params.watchElement}】行耗損，落實「${routine}」，辦公與洽談優先選在【${params.auspiciousDirection}】。`,
+    `今年雙線時序交會於${profNote}及${vedicNote}${sadePart}${mercPart}。先把【${params.watchElement}】行回血習慣（${routine}）排進每週固定行事曆，搭配【${params.auspiciousDirection}】方位最穩。`,
+    `從時間軸核對，${vedicNote}${sadePart}搭上${profNote}${mercPart}，提醒你兼顧進度與續航。留意【${params.watchElement}】行疲勞訊號，實行「${routine}」，重要決策借勢【${params.auspiciousDirection}】。`,
+    `今年體能與節奏管理不可分家：${profNote}、${vedicNote}${sadePart}${mercPart}。針對【${params.watchElement}】行落實日常保養（${routine}），工作與會談座位朝向【${params.auspiciousDirection}】更易聚焦。`,
+    `時序面上${profNote}並走${vedicNote}${sadePart}${mercPart}。日常先防【${params.watchElement}】行透支，照著「${routine}」穩住體感，並多利用【${params.auspiciousDirection}】作為利方。`,
+    `${params.targetYear} 年順應${profNote}與${vedicNote}${sadePart}的步調${mercPart}，能省下不少逆風耗力。身心照顧聚焦【${params.watchElement}】行（${routine}），洽談推進優先取【${params.auspiciousDirection}】。`,
+  ]);
 
+  const routineShort = wellness.practicalRoutine.slice(0, 32);
+  const hdVarPart = params.hdVariablesCode ? `（對齊你的四箭頭生活碼 ${params.hdVariablesCode}）` : "";
   const quickCheckpoints = [
-    `放大主場：優先把主力投入「${params.strongestDim}」，善用【${params.primaryXi}】行資源與【${params.auspiciousDirection}】方位借勢。`,
-    `決策濾網：重大簽約、跳槽或合夥前，一律先過人類圖「${params.hdAuthority}」檢核，絕不倉促拍板。`,
-    `風險止損：針對十脈偏弱的「${params.weakestDim}」提前設好停損線與緩衝金，避開人情壓力決策。`,
-    `身心回血：每週固定落實【${params.watchElement}】行回血習慣（${wellness.practicalRoutine.slice(0, 32)}…）${params.hdVariablesCode ? `（對齊你的四箭頭生活碼 ${params.hdVariablesCode}）` : ""}，狀態穩了判斷自然準。`,
+    pickVernacularVariant(seed + ":cp1", [
+      `放大主場：優先把主力投入「${params.strongestDim}」，善用【${params.primaryXi}】行資源與【${params.auspiciousDirection}】方位借勢。`,
+      `集中火力：今年先攻「${params.strongestDim}」，配合【${params.primaryXi}】行脈絡並在【${params.auspiciousDirection}】借力。`,
+      `順風落點：把代表作放進「${params.strongestDim}」，資源調度優先貼近【${params.primaryXi}】行與【${params.auspiciousDirection}】。`,
+      `主軸優先：鎖定「${params.strongestDim}」持續交付，善用【${params.primaryXi}】行優勢並朝【${params.auspiciousDirection}】推進。`,
+      `長板變現：核心時間留給「${params.strongestDim}」，主動連結【${params.primaryXi}】行場景與【${params.auspiciousDirection}】方位。`,
+      `高回報區：先深耕「${params.strongestDim}」這個順風口，搭配【${params.primaryXi}】行資源與【${params.auspiciousDirection}】佈局。`,
+    ]),
+    pickVernacularVariant(seed + ":cp2", [
+      `決策濾網：重大簽約、跳槽或合夥前，一律先過人類圖「${params.hdAuthority}」檢核，絕不倉促拍板。`,
+      `拍板節奏：遇到關鍵選擇先回到「${params.hdAuthority}」確認體感，不因人情催促當場答應。`,
+      `授權把關：所有不可逆承諾都先經過人類圖「${params.hdAuthority}」，寧可多核對一晚也不搶快。`,
+      `內在準繩：大額合作與關係轉折一律以「${params.hdAuthority}」作為最終放行鍵。`,
+      `冷靜過篩：面對高誘因邀約時先啟用「${params.hdAuthority}」停看聽，對頻再出手。`,
+      `啟動條件：確保每項重大決定都通過「${params.hdAuthority}」核對，減少事後反悔成本。`,
+    ]),
+    pickVernacularVariant(seed + ":cp3", [
+      `風險止損：針對十脈偏弱的「${params.weakestDim}」提前設好停損線與緩衝金，避開人情壓力決策。`,
+      `防線預設：把「${params.weakestDim}」列為年度風控重點，先留備援與底線再談擴張。`,
+      `減耗邊界：在「${params.weakestDim}」相關事務上預先寫清上限，不替超出負荷的承諾買單。`,
+      `穩健墊底：面對偏弱的「${params.weakestDim}」宜採取小步試錯，保留退場彈性與現金緩衝。`,
+      `弱區保護：今年少在「${params.weakestDim}」上硬扛面子，把風險控在可承擔範圍內。`,
+      `安全護欄：針對「${params.weakestDim}」建立書面檢核表，避免疲勞或衝動時失守。`,
+    ]),
+    pickVernacularVariant(seed + ":cp4", [
+      `身心回血：每週固定落實【${params.watchElement}】行回血習慣（${routineShort}…）${hdVarPart}，狀態穩了判斷自然準。`,
+      `體感保養：固定排入【${params.watchElement}】行調養（${routineShort}…）${hdVarPart}，守住精力底盤。`,
+      `續航節律：每週檢視【${params.watchElement}】行負荷並執行「${routineShort}…」${hdVarPart}，避免慢性透支。`,
+      `能量補給：優先照顧【${params.watchElement}】行訊號（${routineShort}…）${hdVarPart}，把好體力留給關鍵決策。`,
+      `日常修復：把【${params.watchElement}】行修復清單（${routineShort}…）${hdVarPart}變成固定作息錨點。`,
+      `穩態養氣：落實【${params.watchElement}】行舒壓節奏（${routineShort}…）${hdVarPart}，頭腦清亮自然選對路。`,
+    ]),
   ];
 
   return {

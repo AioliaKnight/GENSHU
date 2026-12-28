@@ -321,13 +321,13 @@ export function AchievementsSection({
             <Award className="w-4 h-4 text-[var(--accent-gold)]" />
             成就勳章殿堂
           </h4>
-          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+          <div className="flex flex-wrap items-center gap-1.5">
             {CATEGORY_FILTERS.map((f) => (
               <button
                 key={f.id}
                 type="button"
                 onClick={() => setCat(f.id)}
-                className={`px-3 py-1.5 rounded-[4px] text-[12px] font-medium whitespace-nowrap border transition-colors touch-manipulation ${
+                className={`min-h-[38px] sm:min-h-[34px] px-3 py-1.5 rounded-[4px] text-[12px] font-medium whitespace-nowrap border transition-colors touch-manipulation ${
                   cat === f.id
                     ? "bg-[#284664] text-[#f7f2e8] border-[var(--gold-on-dark)]/45"
                     : "bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] border-[var(--border-subtle)]"

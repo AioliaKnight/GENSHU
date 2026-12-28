@@ -52,7 +52,7 @@ export function TargetYearSwitcher({
   if (variant === "compact-pill") {
     return (
       <div
-        className={`relative inline-flex items-center justify-center gap-1 h-8 px-2 rounded-lg border transition-colors shrink-0 ${
+        className={`relative inline-flex items-center justify-center gap-1 h-10 px-2.5 rounded-lg border transition-colors shrink-0 touch-manipulation ${
           isCurrentYear
             ? "reading-well border-[var(--border-subtle)] text-[var(--text-main)]"
             : "bg-[var(--accent-brand-bg)] border-[var(--accent-brand)]/35 tone-brand"

@@ -5,7 +5,7 @@ import { ArrowRight, BookOpen, Brain, CheckCircle2, RotateCcw, Sparkles, Target,
 import { Pillar3DOrbBadge, Tilt3DGlassCard } from "./LivingChart3DPrimitives";
 import { PsychConstellationCanvas, type PsychConstellationNode } from "./PsychConstellationCanvas";
 import type { UnifiedAnalysisResponse } from "@/lib/types";
-import type { AxisVector } from "@/lib/engines/computationalMetaphysicsEngine";
+import type { AxisVector } from "@/lib/engines/living-chart/computationalMetaphysicsEngine";
 import { LivingChartPsychCompletionCeremony } from "./LivingChartPsychCompletionCeremony";
 import {
   DECISION_ITEMS,
@@ -81,8 +81,8 @@ export function LivingChartPsychSuiteCard({
   }> = [
     {
       id: "ocean",
-      title: "IPIP 五大人格",
-      subtitle: "15 題行為傾向・讓活盤更貼近真實性格",
+      title: "五大人格傾向",
+      subtitle: "15 題日常行為傾向・讓活盤更貼近真實性格",
       done: evalResult.ocean.completedCount,
       total: evalResult.ocean.totalCount,
       icon: Sparkles,
@@ -241,7 +241,7 @@ export function LivingChartPsychSuiteCard({
             </div>
 
             <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-              這套測評不靠主觀滑桿，而是透過三幕真實生活情境（五大人格 {OCEAN_ITEMS.length} 題 × MBTI 榮格八維 {JUNG8_ITEMS.length} 題 × 決策抗壓 {DECISION_ITEMS.length} 題），以 <strong>21 節點 IRT-EAP 貝氏演算法</strong> 與 <strong>65% 八維餘弦 × 35% 四維極性混合模型</strong> 計算你的後天認知習慣，並自動融合進十脈本命底圖。隨時可中斷，作答 100% 留存本機。
+              這套測評不靠主觀滑桿，而是透過三幕真實生活情境（五大人格 {OCEAN_ITEMS.length} 題 × 性格與認知傾向 {JUNG8_ITEMS.length} 題 × 決策抗壓 {DECISION_ITEMS.length} 題），整理出你的後天思維與行動習慣，並自然融合進十脈本命底圖。隨時可中斷，作答 100% 留存本機。
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
@@ -608,7 +608,7 @@ export function LivingChartPsychSuiteCard({
                 </div>
                 {evalResult.jung8.completedCount > 0 && (
                   <span className="text-[11.5px] font-mono text-[var(--text-muted)]">
-                    軸線一致度 {evalResult.jung8.axisConsistencyPct}% · 領先幅度 +{evalResult.jung8.confidenceMarginPct}%
+                    作答穩定度 {evalResult.jung8.axisConsistencyPct}% · 傾向明確度 +{evalResult.jung8.confidenceMarginPct}%
                   </span>
                 )}
               </div>

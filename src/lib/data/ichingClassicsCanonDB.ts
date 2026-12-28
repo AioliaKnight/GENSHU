@@ -321,3 +321,94 @@ export const YIYIN_CORE_DB: readonly IchingDivinationPassage[] = [
     plainInterpretation: "先找出用神，再生它的叫元神，剋它的叫忌神。斷卦時沿著這條生剋鏈看誰在幫忙、誰在消耗。",
   },
 ];
+
+/**
+ * 漢・京房《京氏易傳》八宮納甲、飛伏世應與六位五行原典 12 條（kanripo/KR3g0030）
+ * 作為六爻納甲與八宮世應推演之最早源頭典據，接軌《增刪卜易》《卜法詳考》。
+ */
+export const JINGSHI_YIZHUAN_12_DB: readonly IchingDivinationPassage[] = [
+  {
+    ruleId: "JSYZ-01",
+    title: "乾坤降五行頒六位",
+    citation: "《京氏易傳・卷上・乾宮》",
+    classicalQuote: "降五行，頒六位，十二辰分六位，升降以時，消息見乎其象。",
+    plainInterpretation: "京房把六爻配上五行與十二地支，使抽象卦象能對應具體月份與時序變化，是後世納甲法的開端。",
+  },
+  {
+    ruleId: "JSYZ-02",
+    title: "八宮世應主客有序",
+    citation: "《京氏易傳・卷上・八宮總例》",
+    classicalQuote: "自初至五世次遞遷，游魂歸魂復反本宮，世為己身，應為彼位。",
+    plainInterpretation: "每一卦依所屬八宮定出世爻與應爻：世爻看自己與立足點，應爻看對方、環境或合作條件。",
+  },
+  {
+    ruleId: "JSYZ-03",
+    title: "飛伏相代觀隱微",
+    citation: "《京氏易傳・卷上・姤卦》",
+    classicalQuote: "與巽為飛伏，元士居世，尊就卑，子孫與父母相代位。",
+    plainInterpretation: "卦面顯現的爻稱飛神，隱藏在本宮純卦底層的稱伏神；當用神不上卦時，須從伏神察看潛在助力。",
+  },
+  {
+    ruleId: "JSYZ-04",
+    title: "水配福德木居寶貝",
+    citation: "《京氏易傳・卷上・乾宮》",
+    classicalQuote: "水配位為福德，木入金鄉居寶貝，土臨內象為父母，火來四上嫌相敵。",
+    plainInterpretation: "以乾金宮為例：子孫水主解憂創意（福德）、妻財木主資源收益（寶貝）、父母土主憑證庇蔭、官鬼火主壓力考核。",
+  },
+  {
+    ruleId: "JSYZ-05",
+    title: "一爻之象多以少貴",
+    citation: "《京氏易傳・卷上・姤卦》",
+    classicalQuote: "只取一爻之象，多以少為貴，九四堅剛在上，陰氣處下。",
+    plainInterpretation: "解卦忌貪多失焦，抓住整卦唯一突出的關鍵變爻或獨陰獨陽之處，往往能一眼看清局勢核心。",
+  },
+  {
+    ruleId: "JSYZ-06",
+    title: "陽極陰生升降有等",
+    citation: "《京氏易傳・卷上・乾至姤》",
+    classicalQuote: "建子起潛龍，建巳至極主亢位，陽極陰生，降入姤卦。",
+    plainInterpretation: "事物推進到高峰必然迎來轉折換氣，順風到頂時提前預留退路與修正空間，最能穩住成果。",
+  },
+  {
+    ruleId: "JSYZ-07",
+    title: "游魂四世變通之機",
+    citation: "《京氏易傳・卷下・游魂例》",
+    classicalQuote: "五世之上變四爻而為游魂，氣游於外，象主遷徙與轉換。",
+    plainInterpretation: "各宮第七卦為游魂卦，象徵舊階段已到盡頭、新定位尚未定型，適合外出探索或階段換軌，不宜死守舊框。",
+  },
+  {
+    ruleId: "JSYZ-08",
+    title: "歸魂三世返本還原",
+    citation: "《京氏易傳・卷下・歸魂例》",
+    classicalQuote: "游魂之次內卦復歸本宮，是為歸魂，氣歸於內，象主安頓與收束。",
+    plainInterpretation: "各宮第八卦為歸魂卦，象徵繞行一圈後回到核心根基，利於整合收網、安家立業與回到本行深耕。",
+  },
+  {
+    ruleId: "JSYZ-09",
+    title: "十二辟卦配月令消息",
+    citation: "《京氏易傳・卷下・消息卦》",
+    classicalQuote: "復臨泰大壯夬乾，姤遯否觀剝坤，十二消息隨月建而遞嬗。",
+    plainInterpretation: "十二消息卦對應一年十二個月的陰陽消長，提醒決策要順應大環境季節與週期，不必在寒冬硬催開花。",
+  },
+  {
+    ruleId: "JSYZ-10",
+    title: "三五為陽二四為陰",
+    citation: "《京氏易傳・卷上・爻位論》",
+    classicalQuote: "三五為陽，二四為陰，初上潛亢，明暗之象陰陽可知。",
+    plainInterpretation: "二爻與五爻居中得正最穩健，初爻尚在萌芽準備、上爻接近尾聲轉折，讀爻時要連同所處階段一起看。",
+  },
+  {
+    ruleId: "JSYZ-11",
+    title: "五星二十八宿配爻候",
+    citation: "《京氏易傳・卷上・積算例》",
+    classicalQuote: "五星從位起太白，井宿從位入辛丑，周而復始，災福之兆生乎五行升降。",
+    plainInterpretation: "京氏易把天文星宿與五行納甲合參，強調天時流轉與人事應對相連，重點在掌握進退時點而非被動等待。",
+  },
+  {
+    ruleId: "JSYZ-12",
+    title: "變動不居周流六虛",
+    citation: "《京氏易傳・卷上・總論》",
+    classicalQuote: "造化分乎有無，故云變動不居，周流六虛，上下無常，剛柔相易。",
+    plainInterpretation: "卦象反映的是當下動態張力，不是一成不變的定案；看懂阻礙與助力所在，行動本身就會改寫下一步。",
+  },
+];

@@ -20,7 +20,7 @@ import {
   selectAdaptiveEmaQuestion,
   type DailyEmaEntry,
   type MoodWeatherEntry,
-} from "@/lib/engines/dailyEmaPulseEngine";
+} from "@/lib/engines/living-chart/dailyEmaPulseEngine";
 import {
   getNotificationPermissionStatus,
   loadDailyReminderSettings,
@@ -159,6 +159,7 @@ export function DailyPulsePwaWidget({ compact = false }: { compact?: boolean }) 
     setEntries(next);
     try {
       window.localStorage.setItem(EMA_STORAGE_KEY, JSON.stringify(next));
+      window.dispatchEvent(new Event("genshu-sensor-updated"));
     } catch {
       // Ignore storage quota errors
     }

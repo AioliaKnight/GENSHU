@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import { BookOpen, ChevronDown, Compass, Sparkles, Wind } from "lucide-react";
 import type { LivingChartVernacularBrief } from "@/lib/engines/living-chart/livingChartVernacularEngine";
 
-export type ActiveRitualTab = "radar" | "pulse" | "checkup" | "explore";
+type ActiveRitualTab = "radar" | "pulse" | "checkup" | "explore";
 
 interface LivingChartRitualBarProps {
   activeTab: ActiveRitualTab;
@@ -20,17 +20,17 @@ export function LivingChartRitualBar({
   brief,
   psychAnsweredCount,
   psychTotalCount,
-  checkinCount,
+  checkinCount: _checkinCount,
   onSelectTab,
 }: LivingChartRitualBarProps) {
   const [breathingActive, setBreathingActive] = useState(false);
   const [breathPhase, setBreathPhase] = useState<"吸氣" | "停留" | "吐氣" | "完成">("吸氣");
-  const [showSignals, setShowSignals] = useState(activeTab === "radar");
+  const [showSignals, setShowSignals] = useState(false);
   const [showMethodology, setShowMethodology] = useState(false);
 
-  // Auto-expand signals on 01 radar; keep compact on secondary tabs so tools appear immediately above the fold
+  // Keep collapsed by default across tab switches so primary content always starts above the fold
   useEffect(() => {
-    setShowSignals(activeTab === "radar");
+    setShowSignals(false);
   }, [activeTab]);
 
   useEffect(() => {
@@ -59,20 +59,15 @@ export function LivingChartRitualBar({
   return (
     <section
       aria-label="活盤此刻脈象與靜心調息"
-      className="relative z-10 antique-frame rounded-2xl px-4 py-3.5 sm:px-5 sm:py-4 space-y-3"
+      className="relative z-10 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-4 py-2.5 sm:px-5 sm:py-3 space-y-3"
     >
-      {/* Sleek Single-Row Ceremonial Header + Breathing Trigger + Expand Toggle */}
+      {/* Sleek Single-Row Ceremonial Whisper + Opt-in Breathing & Expand Toggle */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-2.5">
-        <div className="space-y-1 min-w-0">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className={`text-[11.5px] px-2.5 py-0.5 rounded-full font-bold ${maturityPillClass}`}>
-              {brief.maturityBadge}
-            </span>
-            <span className="text-[11.5px] font-mono text-[var(--text-muted)] tabular-nums">
-              實測 {checkinCount} 天 · 心理校準 {psychAnsweredCount}/{psychTotalCount} 題
-            </span>
-          </div>
-          <p className="text-xs sm:text-sm font-serif-editorial font-semibold text-[var(--text-main)] leading-relaxed">
+        <div className="flex flex-wrap items-center gap-2 min-w-0">
+          <span className={`text-[11.5px] px-2.5 py-0.5 rounded-full font-bold shrink-0 ${maturityPillClass}`}>
+            {brief.maturityBadge}
+          </span>
+          <p className="text-xs sm:text-[13px] font-serif-editorial font-semibold text-[var(--text-main)] leading-snug">
             {brief.ceremonialOpening}
           </p>
         </div>
@@ -81,7 +76,7 @@ export function LivingChartRitualBar({
           <button
             type="button"
             onClick={() => setBreathingActive((v) => !v)}
-            className={`inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-semibold cursor-pointer transition-colors ${
+            className={`min-h-[40px] inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-semibold cursor-pointer transition-colors touch-manipulation ${
               breathingActive
                 ? "bg-[var(--accent-brand-bg)] tone-brand border-[var(--accent-brand)]/50"
                 : "surface-elevated border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-[var(--text-main)]"
@@ -93,16 +88,17 @@ export function LivingChartRitualBar({
                 ? `調息中：${breathPhase}…`
                 : breathPhase === "完成"
                 ? "再調息六秒"
-                : "六秒靜心入局"}
+                : "六秒靜心"}
             </span>
           </button>
 
           <button
             type="button"
+            aria-expanded={showSignals}
             onClick={() => setShowSignals((v) => !v)}
-            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-[11.5px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)] cursor-pointer transition-colors"
+            className="min-h-[40px] inline-flex items-center gap-1 px-3 py-1.5 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)] cursor-pointer transition-colors touch-manipulation"
           >
-            <span>{showSignals ? "收合脈象" : "展開脈象摘要"}</span>
+            <span>{showSignals ? "收合脈象" : "今日脈象摘要"}</span>
             <ChevronDown className={`w-3.5 h-3.5 transition-transform ${showSignals ? "rotate-180" : ""}`} />
           </button>
         </div>
@@ -180,18 +176,18 @@ export function LivingChartRitualBar({
                 <button
                   type="button"
                   onClick={() => onSelectTab("checkup")}
-                  className="text-[11.5px] px-2.5 py-1 rounded-lg btn-imperial font-semibold cursor-pointer"
+                  className="min-h-[38px] text-xs px-3 py-1.5 rounded-lg btn-imperial font-semibold cursor-pointer touch-manipulation"
                 >
-                  去做心理選擇題（{psychAnsweredCount}/{psychTotalCount}）
+                  前往心測校準（{psychAnsweredCount}/{psychTotalCount}）
                 </button>
               )}
               <button
                 type="button"
                 onClick={() => setShowMethodology((v) => !v)}
-                className="inline-flex items-center gap-1 text-[11.5px] px-2.5 py-1 rounded-lg surface-elevated border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-[var(--text-muted)] hover:text-[var(--text-main)] font-medium cursor-pointer"
+                className="min-h-[38px] inline-flex items-center gap-1 text-xs px-3 py-1.5 rounded-lg surface-elevated border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-[var(--text-muted)] hover:text-[var(--text-main)] font-medium cursor-pointer touch-manipulation"
               >
                 <BookOpen className="w-3 h-3" />
-                <span>演算法白話原理</span>
+                <span>活盤如何運作</span>
                 <ChevronDown className={`w-3 h-3 transition-transform ${showMethodology ? "rotate-180" : ""}`} />
               </button>
             </div>

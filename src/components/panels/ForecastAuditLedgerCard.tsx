@@ -3,14 +3,14 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Lock, CheckCircle2, ClipboardCheck, Fingerprint } from "lucide-react";
 import type { UnifiedAnalysisResponse } from "@/lib/types";
-import type { AxisVector } from "@/lib/engines/computationalMetaphysicsEngine";
+import type { AxisVector } from "@/lib/engines/living-chart/computationalMetaphysicsEngine";
 import {
   computeBrierCalibration,
   createFrozenForecastBatch,
   generateMonthlyForecastDraft,
   type ForecastOutcomeScore,
   type FrozenForecastBatch,
-} from "@/lib/engines/forecastAuditLedger";
+} from "@/lib/engines/living-chart/forecastAuditLedger";
 
 const LEDGER_STORAGE_KEY = "genshu_frozen_forecast_ledger_v1";
 
