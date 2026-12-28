@@ -287,7 +287,7 @@ export function SettingsDrawer({
                 GENSHU 帳號同步
               </span>
               {authSession.user && (
-                <span className="text-[11.5px] font-medium text-[var(--accent-jade)]">
+                <span className="text-[length:var(--type-meta)] font-medium text-[var(--accent-jade)]">
                   已連線
                 </span>
               )}
@@ -367,7 +367,7 @@ export function SettingsDrawer({
                     <button
                       type="button"
                       onClick={() => setShowEmailForm(true)}
-                      className="w-full min-h-[38px] rounded-[3px] text-[12.5px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card)] inline-flex items-center justify-center gap-1.5 transition-colors"
+                      className="w-full min-h-[40px] rounded-[3px] text-[12.5px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card)] inline-flex items-center justify-center gap-1.5 transition-colors"
                     >
                       <Mail className="w-3.5 h-3.5 text-[var(--accent-starlight)]" />
                       改用 Email 免密碼登入
@@ -396,7 +396,7 @@ export function SettingsDrawer({
                         </button>
                       </div>
                       {magicSent && (
-                        <p className="text-[11.5px] text-[#3c6e67]">
+                        <p className="text-[length:var(--type-meta)] text-[#3c6e67]">
                           已寄出免密碼登入連結，請至信箱點擊確認。
                         </p>
                       )}
@@ -494,7 +494,7 @@ export function SettingsDrawer({
                         {track.label}
                       </span>
                       {selected && ambientPlaying && (
-                        <span className="text-[11.5px] font-medium text-[var(--accent-starlight)]">
+                        <span className="text-[length:var(--type-meta)] font-medium text-[var(--accent-starlight)]">
                           聆聽中
                         </span>
                       )}
@@ -651,7 +651,7 @@ export function SettingsDrawer({
             )}
 
             {/* Non-Medical / Non-Financial Self-Reflection Disclaimer */}
-            <div className="rounded-[3px] bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-3 text-[11.5px] leading-[1.65] text-[var(--text-muted)] space-y-1">
+            <div className="rounded-[3px] bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-3 text-[13px] leading-[1.8] text-[var(--text-muted)] space-y-1">
               <p className="font-medium text-[var(--text-secondary)]">
                 GENSHU | TAROT · 1909 偉特原典自我覺察與文化學習工具
               </p>

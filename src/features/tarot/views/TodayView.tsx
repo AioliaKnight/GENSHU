@@ -237,14 +237,14 @@ export function TodayView() {
             <LunarGlyph phaseDeg={lunar.phaseDeg} illuminationPct={lunar.illuminationPct} name={lunar.name} />
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-[11.5px] uppercase tracking-[0.2em] font-display-latin text-[var(--accent-starlight)]">
+                <span className="text-[length:var(--type-meta)] uppercase tracking-[0.2em] font-display-latin text-[var(--accent-starlight)]">
                   {sanctuaryTime.periodEn}
                 </span>
-                <span className="text-[11.5px] font-medium text-[var(--text-muted)] tabular-nums">
+                <span className="text-[length:var(--type-meta)] font-medium text-[var(--text-muted)] tabular-nums">
                   {lunar.name} · 月明 {lunar.illuminationPct}%
                 </span>
                 {dailyStreak > 0 && (
-                  <span className="pill-gold text-[11.5px] tabular-nums">
+                  <span className="pill-gold text-[length:var(--type-meta)] tabular-nums">
                     連續靜心 {dailyStreak} 天
                   </span>
                 )}
@@ -262,7 +262,7 @@ export function TodayView() {
             <button
               type="button"
               onClick={handleToggleBreath}
-              className={`inline-flex items-center gap-1.5 px-3 min-h-[38px] rounded-[3px] text-[12.5px] font-medium border transition-colors touch-manipulation ${
+              className={`inline-flex items-center gap-1.5 px-3 min-h-[40px] rounded-[3px] text-[12.5px] font-medium border transition-colors touch-manipulation ${
                 breathing
                   ? "bg-[#284664] text-[#f7f2e8] border-[var(--gold-on-dark)]/45"
                   : "bg-[var(--bg-reading-well)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:border-[var(--border-strong)] hover:text-[var(--text-main)]"
@@ -274,7 +274,7 @@ export function TodayView() {
             <button
               type="button"
               onClick={toggleAmbient}
-              className={`inline-flex items-center gap-1.5 px-3 min-h-[38px] rounded-[3px] text-[12.5px] font-medium border transition-colors touch-manipulation ${
+              className={`inline-flex items-center gap-1.5 px-3 min-h-[40px] rounded-[3px] text-[12.5px] font-medium border transition-colors touch-manipulation ${
                 ambientPlaying
                   ? "bg-[#284664] text-[#f7f2e8] border-[var(--gold-on-dark)]/45"
                   : "bg-[var(--bg-reading-well)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:border-[var(--border-strong)] hover:text-[var(--text-main)]"
@@ -406,7 +406,7 @@ export function TodayView() {
       <section className="surface-card rounded-[3px] p-4 sm:p-5 space-y-4">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
-            <p className="text-[11.5px] uppercase tracking-[0.2em] font-display-latin text-[var(--accent-starlight)]">
+            <p className="text-[length:var(--type-meta)] uppercase tracking-[0.2em] font-display-latin text-[var(--accent-starlight)]">
               START A READING
             </p>
             <h2 className="text-[17px] font-serif-editorial font-semibold text-[var(--text-main)] mt-0.5 leading-snug">
@@ -470,7 +470,7 @@ export function TodayView() {
                     {item.label}
                   </span>
                   <span
-                    className={`text-[11.5px] font-mono ${
+                    className={`text-[length:var(--type-meta)] font-mono ${
                       active ? "text-[#e8d5b3]" : "text-[var(--text-muted)]"
                     }`}
                   >
