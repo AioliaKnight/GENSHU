@@ -99,7 +99,7 @@ export function LivingChartSpiritStrip({ activeTab }: { activeTab: LabPillarTab 
         <button
           type="button"
           onClick={toggleCollapse}
-          className="min-h-[38px] inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--accent-brand)] cursor-pointer transition-colors touch-manipulation"
+          className="min-h-[40px] inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--accent-brand)] cursor-pointer transition-colors touch-manipulation"
         >
           <span>喚出陪伴</span>
           <ChevronUp className="w-3.5 h-3.5" />
@@ -119,14 +119,14 @@ export function LivingChartSpiritStrip({ activeTab }: { activeTab: LabPillarTab 
           whisper={cfg.whisper}
         />
         <div className="min-w-0 space-y-0.5">
-          <div className="flex items-center gap-2 text-[11.5px]">
+          <div className="flex items-center gap-2 text-[length:var(--type-meta)]">
             <span className="font-serif-editorial font-bold text-[var(--text-main)]">
               {charMeta.nameZh}
             </span>
             <span className="text-[var(--text-muted)]">·</span>
             <span className="text-[var(--text-muted)]">{cfg.label}</span>
           </div>
-          <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+          <p className="text-[13px] text-[var(--text-secondary)] leading-[1.8]">
             {cfg.whisper}
           </p>
         </div>
@@ -135,14 +135,14 @@ export function LivingChartSpiritStrip({ activeTab }: { activeTab: LabPillarTab 
       <div className="flex items-center gap-2 shrink-0 self-end sm:self-center">
         <Link
           href="/home#spirit-sanctuary"
-          className="min-h-[38px] inline-flex items-center px-3 py-1.5 rounded-lg text-[11.5px] font-semibold surface-card border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--accent-brand)] hover:text-[var(--accent-brand)] transition-colors touch-manipulation"
+          className="min-h-[40px] inline-flex items-center px-3 py-1.5 rounded-lg text-[length:var(--type-meta)] font-semibold surface-card border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--accent-brand)] hover:text-[var(--accent-brand)] transition-colors touch-manipulation"
         >
           回書房互動
         </Link>
         <button
           type="button"
           onClick={toggleCollapse}
-          className="min-h-[38px] inline-flex items-center gap-0.5 px-2.5 py-1.5 rounded-lg text-[11.5px] text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer transition-colors touch-manipulation"
+          className="min-h-[40px] inline-flex items-center gap-0.5 px-2.5 py-1.5 rounded-lg text-[length:var(--type-meta)] text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer transition-colors touch-manipulation"
           title="暫時收合靈獸陪伴條"
         >
           <span>收合</span>

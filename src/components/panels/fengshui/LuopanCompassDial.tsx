@@ -253,11 +253,11 @@ export function LuopanCompassDial({
           onClick={onRequestMobileCompass}
           className="w-full min-h-[44px] rounded-xl px-3 py-2 bg-[var(--accent-cinnabar)]/9 border border-[var(--accent-cinnabar)]/35 text-left flex items-center justify-between gap-2 cursor-pointer active:scale-[0.99] z-10"
         >
-          <span className="text-[11.5px] font-bold tone-cinnabar flex items-center gap-1.5 min-w-0">
+          <span className="text-[11.5px] font-semibold tone-cinnabar flex items-center gap-1.5 min-w-0">
             <Smartphone className="w-3.5 h-3.5 shrink-0" />
             <span className="truncate">iPhone 實景感測已就緒，點此授權隨身測向</span>
           </span>
-          <span className="px-2.5 py-1 rounded-lg btn-imperial text-[11.5px] font-bold shrink-0">立即開啟</span>
+          <span className="px-2.5 py-1 rounded-lg btn-imperial text-[11.5px] font-semibold shrink-0">立即開啟</span>
         </button>
       )}
       {/* Interactive Horological Brass Luopan Dial */}
@@ -297,7 +297,7 @@ export function LuopanCompassDial({
               onOpenLockedDetailModal();
             }}
             onPointerDown={(ev) => ev.stopPropagation()}
-            className="absolute top-2.5 left-1/2 -translate-x-1/2 z-40 w-max max-w-[96%] px-3 py-1.5 rounded-2xl text-center border border-[var(--border-strong)] backdrop-blur-md flex items-center gap-1.5 text-[11.5px] font-bold cursor-pointer animate-sheet-up hover:scale-[1.02] active:scale-[0.98]"
+            className="absolute top-2.5 left-1/2 -translate-x-1/2 z-40 w-max max-w-[96%] px-3 py-1.5 rounded-2xl text-center border border-[var(--border-strong)] backdrop-blur-md flex items-center gap-1.5 text-[11.5px] font-semibold cursor-pointer animate-sheet-up hover:scale-[1.02] active:scale-[0.98]"
             style={{ backgroundColor: "color-mix(in srgb, var(--bg-card) 94%, transparent)" }}
           >
             <span
@@ -810,7 +810,7 @@ export function LuopanCompassDial({
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-1.5 flex-wrap min-w-0">
               <span
-                className={`text-[11.5px] px-2 py-0.5 rounded-full font-bold shrink-0 ${
+                className={`text-[11.5px] px-2 py-0.5 rounded-full font-semibold shrink-0 ${
                   plainVerdict.tone === "cinnabar"
                     ? "pill-cinnabar"
                     : plainVerdict.tone === "jade"
@@ -824,13 +824,13 @@ export function LuopanCompassDial({
             <button
               type="button"
               onClick={onOpenLockedDetailModal}
-              className="px-2.5 py-1 rounded-lg btn-imperial text-[11.5px] font-bold inline-flex items-center gap-1 cursor-pointer shrink-0 active:scale-[0.97]"
+              className="px-2.5 py-1 rounded-lg btn-imperial text-[11.5px] font-semibold inline-flex items-center gap-1 cursor-pointer shrink-0 active:scale-[0.97]"
             >
               <Maximize2 className="w-3 h-3" />
               詳解彈窗
             </button>
           </div>
-          <p className="text-xs font-bold leading-snug text-[var(--text-main)]">
+          <p className="text-xs font-semibold leading-snug text-[var(--text-main)]">
             {plainVerdict.hudOneLiner}
           </p>
           <div className="flex items-center gap-1.5 flex-wrap text-[11.5px]">

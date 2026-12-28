@@ -148,18 +148,18 @@ export function LivingChartPsychCompletionCeremony({
           </div>
           <div className="space-y-1">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="pill-jade text-[11.5px] px-2.5 py-0.5 rounded-full font-bold inline-flex items-center gap-1">
+              <span className="pill-jade text-[length:var(--type-meta)] px-2.5 py-0.5 rounded-full font-semibold inline-flex items-center gap-1">
                 <Sparkles className="w-3 h-3" />
                 {evaluation.irt.totalQuestions} 題全維度校準封緘完成
               </span>
-              <span className="text-[11.5px] font-mono text-[var(--accent-gold)] font-bold">
+              <span className="text-[length:var(--type-meta)] font-mono text-[var(--accent-gold)] font-semibold">
                 校準清晰度 +{evaluation.irt.precisionGainPct}%
               </span>
             </div>
             <h3 className="font-serif-editorial text-lg sm:text-xl font-bold text-[var(--text-main)]">
               {evaluation.synthesisHeadline}
             </h3>
-            <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+            <p className="text-[13px] text-[var(--text-secondary)] leading-[1.8]">
               {evaluation.synthesisBody}
             </p>
           </div>
@@ -182,7 +182,7 @@ export function LivingChartPsychCompletionCeremony({
       {/* 3-Archetype Triad Summary */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
         <div className="surface-card rounded-xl border border-[var(--border-subtle)] p-3.5 space-y-1">
-          <div className="text-[11.5px] font-mono uppercase tracking-[0.12em] tone-gold font-bold">
+          <div className="text-[length:var(--type-meta)] font-mono uppercase tracking-[0.12em] tone-gold font-semibold">
             第一幕 · 五大人格原型
           </div>
           <div className="font-serif-editorial text-sm font-bold text-[var(--text-main)]">
@@ -194,19 +194,19 @@ export function LivingChartPsychCompletionCeremony({
         </div>
 
         <div className="surface-card rounded-xl border border-[var(--border-subtle)] p-3.5 space-y-1">
-          <div className="text-[11.5px] font-mono uppercase tracking-[0.12em] tone-brand font-bold">
+          <div className="text-[length:var(--type-meta)] font-mono uppercase tracking-[0.12em] tone-brand font-semibold">
             第二幕 · 榮格認知核心
           </div>
           <div className="font-serif-editorial text-sm font-bold text-[var(--text-main)]">
             {evaluation.jung8.topMatches[0]?.code} · {evaluation.jung8.topMatches[0]?.title}
           </div>
-          <p className="text-[11.5px] font-mono text-[var(--text-muted)]">
+          <p className="text-[length:var(--type-meta)] font-mono text-[var(--text-muted)]">
             心智序列：{evaluation.jung8.topMatches[0]?.stack.join(" → ")}
           </p>
         </div>
 
         <div className="surface-card rounded-xl border border-[var(--border-subtle)] p-3.5 space-y-1">
-          <div className="text-[11.5px] font-mono uppercase tracking-[0.12em] tone-jade font-bold">
+          <div className="text-[length:var(--type-meta)] font-mono uppercase tracking-[0.12em] tone-jade font-semibold">
             第三幕 · 決策抗壓原型
           </div>
           <div className="font-serif-editorial text-sm font-bold text-[var(--text-main)]">
@@ -225,7 +225,7 @@ export function LivingChartPsychCompletionCeremony({
             <span className="font-semibold text-[var(--text-main)]">
               本次心理校準對六維活盤的最大修正幅度（本命底圖 → 測後校準）
             </span>
-            <span className="font-mono text-[11.5px] text-[var(--text-muted)]">Top 3 修正維度</span>
+            <span className="font-mono text-[length:var(--type-meta)] text-[var(--text-muted)]">Top 3 修正維度</span>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
             {topDeltas.map((d) => (
@@ -236,14 +236,14 @@ export function LivingChartPsychCompletionCeremony({
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-semibold text-[var(--text-main)]">{d.label}</span>
                   <span
-                    className={`font-mono text-[11.5px] font-bold ${
+                    className={`font-mono text-[length:var(--type-meta)] font-semibold ${
                       d.delta >= 0 ? "tone-brand" : "tone-gold"
                     }`}
                   >
                     {d.delta >= 0 ? `+${d.delta}` : d.delta}
                   </span>
                 </div>
-                <div className="text-[11.5px] font-mono text-[var(--text-muted)]">
+                <div className="text-[length:var(--type-meta)] font-mono text-[var(--text-muted)]">
                   原本底色 {d.before} → 測後 <strong className="text-[var(--text-main)]">{d.after}</strong>
                 </div>
                 <div className="h-1.5 rounded-full bg-[var(--border-subtle)] overflow-hidden">
@@ -261,7 +261,7 @@ export function LivingChartPsychCompletionCeremony({
       {/* Interactive 3-Lens Reflection Cards */}
       <div className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="text-xs font-bold text-[var(--text-main)]">
+          <div className="text-xs font-semibold text-[var(--text-main)]">
             翻閱你的三張專屬校準籤卡（已收存 {anchoredCount}/3 張）
           </div>
           <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-xl segmented-track">
@@ -297,7 +297,7 @@ export function LivingChartPsychCompletionCeremony({
 
         <div className="surface-card rounded-xl border border-[var(--accent-brand)]/35 p-4 space-y-2.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-[11.5px] font-mono uppercase tracking-[0.12em] tone-brand font-bold">
+            <span className="text-[length:var(--type-meta)] font-mono uppercase tracking-[0.12em] tone-brand font-semibold">
               {currentLens.eyebrow}
             </span>
             <button
@@ -309,7 +309,7 @@ export function LivingChartPsychCompletionCeremony({
                 }));
                 onPulseAstrolabe?.();
               }}
-              className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11.5px] font-semibold border transition-colors cursor-pointer ${
+              className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[length:var(--type-meta)] font-semibold border transition-colors cursor-pointer ${
                 anchoredLenses[currentLens.id]
                   ? "border-[var(--accent-jade)]/45 bg-[var(--accent-brand-bg)] tone-jade"
                   : "border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] text-[var(--text-main)] hover:border-[var(--accent-brand)]"
@@ -324,7 +324,7 @@ export function LivingChartPsychCompletionCeremony({
           <p className="font-serif-editorial text-sm sm:text-[15px] font-semibold text-[var(--text-main)] leading-relaxed">
             {currentLens.content}
           </p>
-          <p className="text-xs text-[var(--text-muted)] leading-relaxed">
+          <p className="text-[13px] text-[var(--text-muted)] leading-[1.8]">
             {currentLens.resonance}
           </p>
         </div>

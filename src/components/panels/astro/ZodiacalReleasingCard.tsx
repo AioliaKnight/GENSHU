@@ -36,7 +36,7 @@ export function ZodiacalReleasingCard({
             <Compass className="w-4 h-4 tone-brand shrink-0" />
             希臘古典黃道解放運（Zodiacal Releasing · L1／L2 人生篇章）
           </h4>
-          <p className="text-[11.5px] text-[var(--text-muted)]">
+          <p className="text-[length:var(--type-meta)] text-[var(--text-muted)]">
             依瓦倫斯《占星選集・卷四》以「精神點（事業志業）」與「福點（現實資源）」起運，標示人生大章與角宮巔峰期。
           </p>
         </div>
@@ -52,7 +52,7 @@ export function ZodiacalReleasingCard({
               key={key}
               type="button"
               onClick={() => setLotType(key)}
-              className={`min-h-[38px] px-3 py-1 rounded-md text-xs font-medium cursor-pointer transition-colors ${
+              className={`min-h-[40px] px-3 py-1 rounded-md text-xs font-medium cursor-pointer transition-colors ${
                 lotType === key ? "btn-imperial" : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
               }`}
             >
@@ -71,9 +71,9 @@ export function ZodiacalReleasingCard({
             </span>
             <div className="flex items-center gap-1">
               {timeline.currentL1.isPeak && (
-                <span className="pill-gold text-[11.5px] font-medium">角宮巔峰期</span>
+                <span className="pill-gold text-[length:var(--type-meta)] font-medium">角宮巔峰期</span>
               )}
-              <span className="font-mono text-[11.5px] text-[var(--text-muted)]">
+              <span className="font-mono text-[length:var(--type-meta)] text-[var(--text-muted)]">
                 {timeline.currentL1.startYear}–{timeline.currentL1.endYear}
               </span>
             </div>
@@ -83,7 +83,7 @@ export function ZodiacalReleasingCard({
               ? timeline.currentL1.canon.spiritChapterTheme
               : timeline.currentL1.canon.fortuneChapterTheme}
           </p>
-          <p className="text-[11.5px] tone-brand font-medium">
+          <p className="text-[length:var(--type-meta)] tone-brand font-medium">
             行動建議：{timeline.currentL1.canon.actionGuidance}
           </p>
         </div>
@@ -96,12 +96,12 @@ export function ZodiacalReleasingCard({
             </span>
             <div className="flex items-center gap-1">
               {timeline.currentL2.isPeak && (
-                <span className="pill-jade text-[11.5px] font-medium">高能見窗口</span>
+                <span className="pill-jade text-[length:var(--type-meta)] font-medium">高能見窗口</span>
               )}
               {timeline.currentL2.isLoosingOfBond && (
-                <span className="pill-gold text-[11.5px] font-medium">解縛轉折 LB</span>
+                <span className="pill-gold text-[length:var(--type-meta)] font-medium">解縛轉折 LB</span>
               )}
-              <span className="font-mono text-[11.5px] text-[var(--text-muted)]">
+              <span className="font-mono text-[length:var(--type-meta)] text-[var(--text-muted)]">
                 {timeline.currentL2.startYear}–{timeline.currentL2.endYear}
               </span>
             </div>
@@ -111,7 +111,7 @@ export function ZodiacalReleasingCard({
               ? timeline.currentL2.canon.spiritChapterTheme
               : timeline.currentL2.canon.fortuneChapterTheme}
           </p>
-          <p className="text-[11.5px] text-[var(--text-muted)]">
+          <p className="text-[length:var(--type-meta)] text-[var(--text-muted)]">
             起運星座：{timeline.startSignZh} · {timeline.currentL2.canon.citation}
           </p>
         </div>
@@ -119,7 +119,7 @@ export function ZodiacalReleasingCard({
 
       {/* L1 Life Chapters Timeline Grid */}
       <div className="space-y-1.5">
-        <div className="text-[11.5px] font-medium text-[var(--text-muted)]">
+        <div className="text-[length:var(--type-meta)] font-medium text-[var(--text-muted)]">
           一生 L1 大章節序（起運自 {timeline.startSignZh}，標記角宮巔峰章節）：
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-2">
@@ -134,12 +134,12 @@ export function ZodiacalReleasingCard({
             >
               <div className="flex items-center justify-between gap-1">
                 <span className="font-serif-editorial font-medium text-[var(--text-main)]">{ch.signZh}</span>
-                {ch.isPeak && <span className="text-[11.5px] tone-gold font-medium">巔峰</span>}
+                {ch.isPeak && <span className="text-[length:var(--type-meta)] tone-gold font-medium">巔峰</span>}
               </div>
-              <div className="font-mono text-[11.5px] text-[var(--text-muted)]">
+              <div className="font-mono text-[length:var(--type-meta)] text-[var(--text-muted)]">
                 {ch.startAge}–{ch.endAge} 歲
               </div>
-              <div className="font-mono text-[11.5px] text-[var(--text-secondary)]">
+              <div className="font-mono text-[length:var(--type-meta)] text-[var(--text-secondary)]">
                 {ch.startYear}–{ch.endYear}
               </div>
             </div>

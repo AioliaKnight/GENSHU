@@ -59,7 +59,7 @@ export function KabbalahShem72Card({
             <h3 className="font-serif-editorial font-medium text-base text-[var(--text-main)]">
               本命 72 聖名守護位（Shem HaMephorash）
             </h3>
-            <span className="px-2.5 py-0.5 rounded-full pill-gold text-[11.5px] font-medium">
+            <span className="px-2.5 py-0.5 rounded-full pill-gold text-[length:var(--type-meta)] font-medium">
               第 {shem.index} 位 · {shem.sephirah}
             </span>
           </div>
@@ -73,7 +73,7 @@ export function KabbalahShem72Card({
             <button
               type="button"
               onClick={() => onFocusSephirah(shem.sephirahId)}
-              className="min-h-[38px] px-3 py-1.5 rounded-lg btn-secondary text-xs font-medium flex items-center gap-1.5 cursor-pointer"
+              className="min-h-[40px] px-3 py-1.5 rounded-lg btn-secondary text-xs font-medium flex items-center gap-1.5 cursor-pointer"
             >
               <Compass className="w-3.5 h-3.5" />
               <span>聚焦所屬質點</span>
@@ -83,7 +83,7 @@ export function KabbalahShem72Card({
             <button
               type="button"
               onClick={() => onOpenGematria(shem.hebrew)}
-              className="min-h-[38px] px-3 py-1.5 rounded-lg btn-secondary text-xs font-medium cursor-pointer"
+              className="min-h-[40px] px-3 py-1.5 rounded-lg btn-secondary text-xs font-medium cursor-pointer"
             >
               解碼數秘（{shem.gematriaStandard}）
             </button>
@@ -97,7 +97,7 @@ export function KabbalahShem72Card({
             <span className="font-serif-editorial text-2xl font-medium tone-gold leading-none">
               {shem.hebrew}
             </span>
-            <span className="text-[11.5px] font-mono text-[var(--text-muted)] mt-1">
+            <span className="text-[length:var(--type-meta)] font-mono text-[var(--text-muted)] mt-1">
               #{shem.index}
             </span>
           </div>
@@ -108,7 +108,7 @@ export function KabbalahShem72Card({
             <div className="text-xs text-[var(--text-muted)]">
               {shem.keynote} · 希伯來數秘 {shem.gematriaStandard}
             </div>
-            <div className="text-xs font-medium tone-jade leading-relaxed">
+            <div className="text-[13px] font-medium tone-jade leading-[1.8]">
               靈魂天賦與靜心主旨：{shem.gift}
             </div>
           </div>
@@ -134,7 +134,7 @@ export function KabbalahShem72Card({
                   key={opt.id}
                   type="button"
                   onClick={() => setSephFilter(opt.id)}
-                  className={`min-h-[38px] px-2.5 py-1 rounded-md text-xs font-medium cursor-pointer transition-colors ${
+                  className={`min-h-[40px] px-2.5 py-1 rounded-md text-xs font-medium cursor-pointer transition-colors ${
                     sephFilter === opt.id
                       ? "pill-brand"
                       : "surface-elevated border border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -172,11 +172,11 @@ export function KabbalahShem72Card({
                     <span className="font-serif-editorial font-medium text-sm text-[var(--text-main)]">
                       {item.index}. {item.zhName}（{item.hebrew}）
                     </span>
-                    <span className="font-mono text-[11.5px] text-[var(--text-muted)]">
+                    <span className="font-mono text-[length:var(--type-meta)] text-[var(--text-muted)]">
                       {item.startDeg}°–{item.endDeg}°
                     </span>
                   </div>
-                  <div className="text-[11.5px] text-[var(--text-muted)]">
+                  <div className="text-[length:var(--type-meta)] text-[var(--text-muted)]">
                     {item.latin} · {item.sephirah} · 數秘 {item.gematriaStandard}
                   </div>
                   <p className="text-[12px] text-[var(--text-secondary)] leading-relaxed">{item.gift}</p>
@@ -185,7 +185,7 @@ export function KabbalahShem72Card({
                       <button
                         type="button"
                         onClick={() => onFocusSephirah(item.sephirahId)}
-                        className="text-[11.5px] font-medium tone-brand hover:underline cursor-pointer"
+                        className="text-[length:var(--type-meta)] font-medium tone-brand hover:underline cursor-pointer"
                       >
                         看質點
                       </button>
@@ -194,7 +194,7 @@ export function KabbalahShem72Card({
                       <button
                         type="button"
                         onClick={() => onOpenGematria(item.hebrew)}
-                        className="text-[11.5px] font-medium tone-gold hover:underline cursor-pointer"
+                        className="text-[length:var(--type-meta)] font-medium tone-gold hover:underline cursor-pointer"
                       >
                         查數秘
                       </button>

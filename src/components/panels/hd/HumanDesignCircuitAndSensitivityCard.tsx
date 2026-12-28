@@ -27,11 +27,11 @@ export function HumanDesignCircuitAndSensitivityCard({
             <Briefcase className="w-4 h-4 tone-brand shrink-0" />
             人生角色實戰 × 七大迴路結構 × 時間敏感度核對
           </h4>
-          <p className="text-[11.5px] text-[var(--text-muted)]">
+          <p className="text-[length:var(--type-meta)] text-[var(--text-muted)]">
             拆解 {hd.profile} 雙爻角色在工作與合作中的核心優勢、接通通道所屬子迴路，並自動檢查出生時間邊界敏感度。
           </p>
         </div>
-        <span className={`text-[11.5px] px-2.5 py-0.5 rounded-full font-medium ${badgeTone}`}>
+        <span className={`text-[length:var(--type-meta)] px-2.5 py-0.5 rounded-full font-medium ${badgeTone}`}>
           出生時刻穩定度：{report.timeSensitivityLevel}
         </span>
       </div>
@@ -42,25 +42,25 @@ export function HumanDesignCircuitAndSensitivityCard({
           <span className="font-serif-editorial font-medium text-sm text-[var(--text-main)]">
             人生角色 {report.profileGuide.profileCode} · {report.profileGuide.zhTitle}
           </span>
-          <span className="tag-neutral text-[11.5px] px-2 py-0.5 rounded">
+          <span className="tag-neutral text-[length:var(--type-meta)] px-2 py-0.5 rounded">
             意識 {report.profileGuide.consciousLine} 爻 × 潛意識 {report.profileGuide.unconsciousLine} 爻
           </span>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
           <div className="surface-card rounded-lg p-2.5 border border-[var(--border-subtle)] space-y-1">
-            <div className="text-[11.5px] font-medium tone-brand">事業與開創長板</div>
+            <div className="text-[length:var(--type-meta)] font-medium tone-brand">事業與開創長板</div>
             <p className="text-[12px] text-[var(--text-secondary)] leading-relaxed">
               {report.profileGuide.workAndStartupEdge}
             </p>
           </div>
           <div className="surface-card rounded-lg p-2.5 border border-[var(--border-subtle)] space-y-1">
-            <div className="text-[11.5px] font-medium tone-jade">團隊與合作風格</div>
+            <div className="text-[length:var(--type-meta)] font-medium tone-jade">團隊與合作風格</div>
             <p className="text-[12px] text-[var(--text-secondary)] leading-relaxed">
               {report.profileGuide.collaborationStyle}
             </p>
           </div>
           <div className="surface-card rounded-lg p-2.5 border border-[var(--border-subtle)] space-y-1">
-            <div className="text-[11.5px] font-medium tone-gold">日常防耗提醒</div>
+            <div className="text-[length:var(--type-meta)] font-medium tone-gold">日常防耗提醒</div>
             <p className="text-[12px] text-[var(--text-secondary)] leading-relaxed">
               {report.profileGuide.watchout}
             </p>
@@ -85,14 +85,14 @@ export function HumanDesignCircuitAndSensitivityCard({
                   <span className="font-serif-editorial font-medium text-[var(--text-main)]">
                     {circuit.zhName}
                   </span>
-                  <span className="pill-brand text-[11.5px] font-mono">
+                  <span className="pill-brand text-[length:var(--type-meta)] font-mono">
                     通道 {matchedChannels.join(" / ")}
                   </span>
                 </div>
                 <p className="text-[12px] text-[var(--text-secondary)] leading-relaxed">
                   {circuit.workValue}
                 </p>
-                <p className="text-[11.5px] tone-gold font-medium">
+                <p className="text-[length:var(--type-meta)] tone-gold font-medium">
                   平衡要訣：{circuit.balanceTip}
                 </p>
               </div>
@@ -119,7 +119,7 @@ export function HumanDesignCircuitAndSensitivityCard({
           {report.timeSensitivitySummary}
         </p>
         {report.boundaryFlags.length > 0 && (
-          <ul className="space-y-1 pt-1 text-[11.5px] text-[var(--text-muted)] list-disc pl-4">
+          <ul className="space-y-1 pt-1 text-[length:var(--type-meta)] text-[var(--text-muted)] list-disc pl-4">
             {report.boundaryFlags.map((flag) => (
               <li key={flag}>{flag}</li>
             ))}

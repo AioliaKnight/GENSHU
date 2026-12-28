@@ -80,7 +80,7 @@ export function BaziTenGodAndFacetsSection({ bazi }: { bazi: BaziResult }) {
               <Sparkles className="w-4 h-4 tone-cinnabar" />
               五類十神心性能量分佈（點擊切換深度心性與職涯槓桿）
             </h3>
-            <p className="text-[11.5px] text-[var(--text-muted)] mt-0.5">
+            <p className="text-[length:var(--type-meta)] text-[var(--text-muted)] mt-0.5">
               以四柱透干與地支本中餘氣藏干加權計算，量化你的自我、才華、變現、掌權與貴人驅動力。
             </p>
           </div>
@@ -104,7 +104,7 @@ export function BaziTenGodAndFacetsSection({ bazi }: { bazi: BaziResult }) {
                       <span className="font-bold flex items-center gap-1.5">
                         <span>{cluster.label}</span>
                         <span
-                          className={`text-xs px-1.5 py-0.5 rounded font-bold ${
+                          className={`text-xs px-1.5 py-0.5 rounded font-semibold ${
                             cluster.status === "旺相主導"
                               ? "pill-cinnabar"
                               : cluster.status === "中和適度"
@@ -160,7 +160,7 @@ export function BaziTenGodAndFacetsSection({ bazi }: { bazi: BaziResult }) {
                     <p className="leading-relaxed text-[var(--text-main)]/92">
                       {activeTenGodCluster.trait}
                     </p>
-                    <div className="text-[11.5px] px-2.5 py-1.5 rounded-lg pill-jade leading-relaxed">
+                    <div className="text-[13px] px-2.5 py-1.5 rounded-lg pill-jade leading-[1.8]">
                       <strong>適配職涯與場景：</strong>
                       {activeTenGodCluster.careerCue}
                     </div>
@@ -182,7 +182,7 @@ export function BaziTenGodAndFacetsSection({ bazi }: { bazi: BaziResult }) {
                   <Sparkles className="w-4 h-4 tone-cinnabar" />
                   日支夫妻宮【{bazi.spousePalaceInsight.branch}】伴侶氣質 × 未來良緣窗口
                 </h3>
-                <span className="text-xs px-2.5 py-0.5 rounded-full pill-cinnabar font-bold">
+                <span className="text-xs px-2.5 py-0.5 rounded-full pill-cinnabar font-semibold">
                   {bazi.spousePalaceInsight.archetype}
                 </span>
               </div>
@@ -195,11 +195,11 @@ export function BaziTenGodAndFacetsSection({ bazi }: { bazi: BaziResult }) {
                   <strong className="tone-gold">內在性格：</strong>
                   {bazi.spousePalaceInsight.temperament}
                 </p>
-                <div className="text-[11.5px] px-2.5 py-1.5 rounded-lg pill-jade font-medium">
+                <div className="text-[length:var(--type-meta)] px-2.5 py-1.5 rounded-lg pill-jade font-medium">
                   ▸ 相處密碼：{bazi.spousePalaceInsight.harmonyKey}
                 </div>
                 <div
-                  className={`text-[11.5px] px-2.5 py-1.5 rounded-lg leading-relaxed ${
+                  className={`text-[13px] px-2.5 py-1.5 rounded-lg leading-[1.8] ${
                     spouseCalibration.hasTension ? "pill-ochre" : "pill-indigo"
                   }`}
                 >
@@ -209,17 +209,17 @@ export function BaziTenGodAndFacetsSection({ bazi }: { bazi: BaziResult }) {
               </div>
               {bazi.spousePalaceInsight.windows.length > 0 && (
                 <div className="space-y-1.5">
-                  <div className="text-[11.5px] font-bold text-[var(--text-muted)]">
+                  <div className="text-[length:var(--type-meta)] font-semibold text-[var(--text-muted)]">
                     未來 6 年紅鸞／天喜／夫妻宮合動良緣年份：
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     {bazi.spousePalaceInsight.windows.map((w) => (
-                      <div key={w.year} className="surface-elevated rounded-xl p-2.5 text-[11.5px] space-y-1 border border-[var(--border-subtle)]/70">
+                      <div key={w.year} className="surface-elevated rounded-xl p-2.5 text-[length:var(--type-meta)] space-y-1 border border-[var(--border-subtle)]/70">
                         <div className="flex items-center justify-between gap-1">
-                          <span className="font-serif-editorial font-bold text-xs text-[var(--text-main)]">
+                          <span className="font-serif-editorial font-semibold text-xs text-[var(--text-main)]">
                             {w.year}（{w.ganZhi}）
                           </span>
-                          <span className={`text-xs px-1.5 py-0.5 rounded font-bold ${w.strength === "強良緣窗口" ? "pill-cinnabar" : "pill-gold"}`}>
+                          <span className={`text-xs px-1.5 py-0.5 rounded font-semibold ${w.strength === "強良緣窗口" ? "pill-cinnabar" : "pill-gold"}`}>
                             {w.strength}
                           </span>
                         </div>
@@ -242,7 +242,7 @@ export function BaziTenGodAndFacetsSection({ bazi }: { bazi: BaziResult }) {
                     <Flame className="w-4 h-4 tone-gold" />
                     十神生財賽道與專屬變現模型
                   </h3>
-                  <span className="text-xs px-2.5 py-0.5 rounded-full pill-gold font-bold">
+                  <span className="text-xs px-2.5 py-0.5 rounded-full pill-gold font-semibold">
                     主導十神：{bazi.wealthMonetization.primaryTenGod}
                   </span>
                 </div>
@@ -260,7 +260,7 @@ export function BaziTenGodAndFacetsSection({ bazi }: { bazi: BaziResult }) {
                   </p>
                 </div>
               </div>
-              <div className="surface-elevated rounded-xl p-3 text-xs leading-relaxed text-[var(--text-main)]/90 border border-[var(--border-subtle)]/70">
+              <div className="surface-elevated rounded-xl p-3 text-[13px] leading-[1.8] text-[var(--text-main)]/90 border border-[var(--border-subtle)]/70">
                 <strong className="tone-gold">身強／身弱致富心法：</strong>
                 {bazi.wealthMonetization.strengthNote}
               </div>
@@ -283,7 +283,7 @@ export function BaziTenGodAndFacetsSection({ bazi }: { bazi: BaziResult }) {
               </p>
             </div>
 
-            <div className="inline-flex flex-wrap p-1 rounded-xl segmented-track text-[11.5px] gap-1 self-start md:self-auto">
+            <div className="inline-flex flex-wrap p-1 rounded-xl segmented-track text-[length:var(--type-meta)] gap-1 self-start md:self-auto">
               <button
                 type="button"
                 onClick={() => setFacetFilter("all")}
@@ -331,7 +331,7 @@ export function BaziTenGodAndFacetsSection({ bazi }: { bazi: BaziResult }) {
                   優先補強：{facetStats.bottom.title}（{facetStats.bottom.score}分）
                 </span>
               </div>
-              <span className="text-[11.5px] text-[var(--text-muted)]">
+              <span className="text-[length:var(--type-meta)] text-[var(--text-muted)]">
                 以 68 分（偏順）為優勢與結構提醒分界
               </span>
             </div>
@@ -354,7 +354,7 @@ export function BaziTenGodAndFacetsSection({ bazi }: { bazi: BaziResult }) {
                   <div className="space-y-2.5">
                     <div className="flex items-center justify-between gap-2">
                       <h4 className="font-serif-editorial font-bold text-base">{f.title}</h4>
-                      <span className={`text-xs font-mono font-bold px-2 py-0.5 rounded-md ${scoreBandPillClass(f.score)}`}>
+                      <span className={`text-xs font-mono font-semibold px-2 py-0.5 rounded-md ${scoreBandPillClass(f.score)}`}>
                         {f.score} 分
                       </span>
                     </div>
@@ -369,15 +369,15 @@ export function BaziTenGodAndFacetsSection({ bazi }: { bazi: BaziResult }) {
                         }}
                       />
                     </div>
-                    <span className={`inline-block text-[11.5px] px-2.5 py-0.5 rounded-full font-bold ${scoreBandPillClass(f.score)}`}>
+                    <span className={`inline-block text-[length:var(--type-meta)] px-2.5 py-0.5 rounded-full font-semibold ${scoreBandPillClass(f.score)}`}>
                       {f.badge}
                     </span>
-                    <p className="text-xs sm:text-[13px] leading-[1.8] text-[var(--text-main)]/92">
+                    <p className="text-[13px] sm:text-[13px] leading-[1.8] text-[var(--text-main)]/92">
                       {f.analysis}
                     </p>
 
                     {(f.pros || f.cons) && (
-                      <div className="space-y-1.5 pt-1 text-xs leading-relaxed">
+                      <div className="space-y-1.5 pt-1 text-[13px] leading-[1.8]">
                         {f.pros && (
                           <div className="surface-elevated rounded-lg px-3 py-2 border-l-3 border-[var(--accent-jade)]">
                             <span className="font-bold tone-jade mr-1.5">【好】優勢明牌：</span>
@@ -396,12 +396,12 @@ export function BaziTenGodAndFacetsSection({ bazi }: { bazi: BaziResult }) {
 
                   <div className="space-y-2 pt-2.5 border-t border-[var(--border-subtle)]">
                     {f.verdict && (
-                      <div className="antique-frame rounded-lg px-3 py-2 text-xs font-semibold leading-relaxed text-[var(--text-main)]">
+                      <div className="antique-frame rounded-lg px-3 py-2 text-[13px] font-semibold leading-[1.8] text-[var(--text-main)]">
                         <strong className="tone-cinnabar mr-1">▸ 結論：</strong>
                         {f.verdict.replace(/^直斷：/, "")}
                       </div>
                     )}
-                    <div className="text-xs px-3 py-2 rounded-lg pill-jade leading-relaxed font-medium">
+                    <div className="text-[13px] px-3 py-2 rounded-lg pill-jade leading-[1.8] font-medium">
                       <strong>▸ 實戰建議：</strong>
                       {f.advice}
                     </div>

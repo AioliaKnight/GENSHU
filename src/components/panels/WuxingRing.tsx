@@ -102,7 +102,7 @@ export function WuxingRing({
           弧長＝占比
         </text>
       </svg>
-      <figcaption className="space-y-1 text-xs leading-relaxed text-[var(--text-secondary)]">
+      <figcaption className="space-y-1 text-[13px] leading-[1.8] text-[var(--text-secondary)]">
         {ORDER.map((el) => (
           <div key={el} className="flex items-center gap-2">
             <span className="h-2 w-2 rounded-full" style={{ background: TONE[el] }} aria-hidden="true" />
@@ -111,7 +111,7 @@ export function WuxingRing({
             {xiYong.includes(el) && <span className="tone-gold">喜用</span>}
           </div>
         ))}
-        <p className="pt-1 text-[11.5px] text-[var(--text-muted)]">金箭頭為相生方向，金圈為喜用。</p>
+        <p className="pt-1 text-[length:var(--type-meta)] text-[var(--text-muted)]">金箭頭為相生方向，金圈為喜用。</p>
       </figcaption>
     </figure>
   );

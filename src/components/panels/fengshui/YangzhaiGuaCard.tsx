@@ -34,12 +34,12 @@ export function YangzhaiGuaCard() {
             <h3 className="font-serif-editorial font-bold text-sm sm:text-base">
               易經陽宅・九宮名位卦象解析
             </h3>
-            <p className="text-[11.5px] text-[var(--text-muted)]">
+            <p className="text-[length:var(--type-meta)] text-[var(--text-muted)]">
               重「神」不重「形」：依家庭成員身分 × 臥室／書房方位合成六十四卦
             </p>
           </div>
         </div>
-        <span className={`tag-slip text-[11.5px] font-bold ${statusPill}`}>
+        <span className={`tag-slip text-[length:var(--type-meta)] font-semibold ${statusPill}`}>
           {result.hexagramName} · {result.status}（{result.score}分）
         </span>
       </div>
@@ -77,7 +77,7 @@ export function YangzhaiGuaCard() {
       </div>
 
       <div className="rounded-xl surface-elevated border border-[var(--border-subtle)] p-3.5 space-y-2.5">
-        <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
+        <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
           <Sparkles className="w-3.5 h-3.5 tone-gold" />
           <span>
             {result.directionGua}上 {result.roleGua}下 → 【{result.hexagramName}】
@@ -87,7 +87,7 @@ export function YangzhaiGuaCard() {
         <p className="editorial-prose text-[var(--text-main)]">{result.plainReading}</p>
         <div className="space-y-1.5 pt-1">
           {result.practicalTips.map((tip, i) => (
-            <div key={i} className="flex items-start gap-1.5 text-xs text-[var(--text-muted)] leading-relaxed">
+            <div key={i} className="flex items-start gap-1.5 text-[13px] text-[var(--text-muted)] leading-[1.8]">
               <CheckCircle2 className="w-3.5 h-3.5 tone-jade shrink-0 mt-0.5" />
               <span>{tip}</span>
             </div>

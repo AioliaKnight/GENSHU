@@ -244,11 +244,11 @@ export function BronzeCoinCastRitual({
     <div className="rounded-xl surface-elevated border border-[var(--border-subtle)] p-3.5 sm:p-4 space-y-3.5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <span className="seal-stamp seal-stamp-hanko text-[11.5px]">銅錢</span>
-          <span className="font-serif-editorial text-xs sm:text-[13px] font-bold text-[var(--text-main)]">
+          <span className="seal-stamp seal-stamp-hanko text-[length:var(--type-meta)]">銅錢</span>
+          <span className="font-serif-editorial text-xs sm:text-[13px] font-semibold text-[var(--text-main)]">
             金錢課・三枚開元通寶搖卦台
           </span>
-          <span className="text-xs font-mono tone-gold font-bold">
+          <span className="text-xs font-mono tone-gold font-semibold">
             {currentYaoLabel}
           </span>
         </div>
@@ -257,7 +257,7 @@ export function BronzeCoinCastRitual({
           <button
             type="button"
             onClick={handleReset}
-            className="text-[11.5px] text-[var(--text-muted)] hover:text-[var(--text-main)] inline-flex items-center gap-1 cursor-pointer transition-colors"
+            className="text-[length:var(--type-meta)] text-[var(--text-muted)] hover:text-[var(--text-main)] inline-flex items-center gap-1 cursor-pointer transition-colors"
           >
             <RotateCcw className="w-3 h-3" />
             <span>重置卦台</span>
@@ -284,7 +284,7 @@ export function BronzeCoinCastRitual({
             {activeFaces.map((face, idx) => (
               <div key={idx} className="flex flex-col items-center gap-1">
                 <AntiqueBronzeCoinSvg face={face} spinning={spinning} delay={idx * 0.05} />
-                <span className="text-[11.5px] font-mono text-[var(--text-muted)]">
+                <span className="text-[length:var(--type-meta)] font-mono text-[var(--text-muted)]">
                   {face === 3 ? "字・陽" : "背・陰"}
                 </span>
               </div>
@@ -297,7 +297,7 @@ export function BronzeCoinCastRitual({
               disabled={spinning || autoCasting || loading}
               whileTap={prefersReduced ? undefined : { scale: 0.96 }}
               onClick={handleSingleToss}
-              className="flex-1 min-w-[140px] py-2 px-3.5 rounded-lg btn-imperial text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-55"
+              className="flex-1 min-w-[140px] py-2 px-3.5 rounded-lg btn-imperial text-xs font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-55"
             >
               <Hand className="w-3.5 h-3.5" />
               <span>
@@ -336,7 +336,7 @@ export function BronzeCoinCastRitual({
               const meta = rec ? describeCoinSum(rec.sum) : null;
               return (
                 <div key={pos} className="flex items-center gap-2 h-5">
-                  <span className="w-7 text-[11.5px] font-serif-editorial text-[var(--text-muted)] shrink-0">
+                  <span className="w-7 text-[length:var(--type-meta)] font-serif-editorial text-[var(--text-muted)] shrink-0">
                     {YAO_POSITIONS[pos]}
                   </span>
 
@@ -385,8 +385,8 @@ export function BronzeCoinCastRitual({
                   </div>
 
                   <span
-                    className={`w-12 text-right text-[11.5px] font-mono shrink-0 ${
-                      meta?.isMoving ? "tone-cinnabar font-bold" : "text-[var(--text-muted)]"
+                    className={`w-12 text-right text-[length:var(--type-meta)] font-mono shrink-0 ${
+                      meta?.isMoving ? "tone-cinnabar font-semibold" : "text-[var(--text-muted)]"
                     }`}
                   >
                     {meta ? `${meta.label}${meta.symbol}` : "待搖"}

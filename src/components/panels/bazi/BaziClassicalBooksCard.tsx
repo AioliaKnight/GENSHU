@@ -49,7 +49,7 @@ export function BaziClassicalBooksCard({ bazi }: { bazi: BaziResult }) {
             切換三大古籍視角，檢驗原局氣候調候（月令）、晚運歸宿格局（時柱）與日主本質性情。
           </p>
         </div>
-        <span className="text-[11.5px] px-2.5 py-1 rounded-full pill-gold font-medium shrink-0">
+        <span className="text-[length:var(--type-meta)] px-2.5 py-1 rounded-full pill-gold font-medium shrink-0">
           {classicalBookTab === "sanming" && smEntry ? smEntry.tier : qtAudit.grade}
         </span>
       </div>
@@ -132,7 +132,7 @@ export function BaziClassicalBooksCard({ bazi }: { bazi: BaziResult }) {
                 citation="窮通寶鑑（欄江網）"
                 bridge={`實盤核帳：${qtAudit.verdict}`}
               />
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs leading-relaxed">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-[13px] leading-[1.8]">
                 <div className="reading-well rounded-lg p-3 border border-[var(--border-subtle)]">
                   <span className="font-medium tone-jade">氣候病藥：</span>
                   {qtAudit.entry.climateDiagnosis}
@@ -193,7 +193,7 @@ export function BaziClassicalBooksCard({ bazi }: { bazi: BaziResult }) {
                 bridge={qtAudit.ditiansui.modernTrait}
                 action={qtAudit.ditiansui.careerTalent}
               />
-              <p className="text-xs text-[var(--text-muted)] pt-1 border-t border-[var(--border-subtle)] leading-relaxed">
+              <p className="text-[13px] text-[var(--text-muted)] pt-1 border-t border-[var(--border-subtle)] leading-[1.8]">
                 <span className="font-medium text-[var(--text-secondary)]">古法心訣：</span>
                 {qtAudit.ditiansui.keyPrinciple}
               </p>

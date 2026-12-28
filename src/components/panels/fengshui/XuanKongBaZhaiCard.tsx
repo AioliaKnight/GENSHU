@@ -59,7 +59,7 @@ export function XuanKongBaZhaiCard() {
               <h3 className="font-serif-editorial font-bold text-base sm:text-lg text-[var(--text-main)]">
                 玄空飛星元運宅盤（運盤 × 山星 × 向星）
               </h3>
-              <span className={`px-2.5 py-0.5 rounded-full text-[11.5px] font-bold ${formPill}`}>
+              <span className={`px-2.5 py-0.5 rounded-full text-[length:var(--type-meta)] font-semibold ${formPill}`}>
                 {xuanKong.formation}
               </span>
             </div>
@@ -73,7 +73,7 @@ export function XuanKongBaZhaiCard() {
                   key={p}
                   type="button"
                   onClick={() => setPeriod(p)}
-                  className={`min-h-[38px] px-3 py-1.5 rounded-lg font-bold cursor-pointer touch-manipulation active:scale-[0.98] transition-all ${
+                  className={`min-h-[40px] px-3 py-1.5 rounded-lg font-bold cursor-pointer touch-manipulation active:scale-[0.98] transition-all ${
                     period === p
                       ? "pill-gold"
                       : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -117,17 +117,17 @@ export function XuanKongBaZhaiCard() {
                 key={cell.palaceNum}
                 className={`rounded-xl p-2 sm:p-3 surface-elevated border ${borderCls} space-y-1.5 text-xs min-w-0 flex flex-col justify-between`}
               >
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-[11.5px] sm:text-xs min-w-0">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-[length:var(--type-meta)] sm:text-xs min-w-0">
                   <span className="font-bold text-[var(--text-muted)] truncate">{cell.direction}</span>
                   {(cell.isSitting || cell.isFacing) && (
                     <div className="flex items-center gap-1 shrink-0">
                       {cell.isSitting && (
-                        <span className="px-1.5 py-0.5 rounded pill-indigo font-bold text-[11.5px] leading-none">
+                        <span className="px-1.5 py-0.5 rounded pill-indigo font-semibold text-[length:var(--type-meta)] leading-none">
                           坐山
                         </span>
                       )}
                       {cell.isFacing && (
-                        <span className="px-1.5 py-0.5 rounded pill-gold font-bold text-[11.5px] leading-none">
+                        <span className="px-1.5 py-0.5 rounded pill-gold font-semibold text-[length:var(--type-meta)] leading-none">
                           朝向
                         </span>
                       )}
@@ -136,18 +136,18 @@ export function XuanKongBaZhaiCard() {
                 </div>
 
                 <div className="grid grid-cols-3 text-center items-baseline font-mono pt-0.5 gap-0.5">
-                  <span className="text-xs sm:text-sm font-bold tone-jade" title="山星（人丁／健康）">
+                  <span className="text-xs sm:text-sm font-semibold tone-jade" title="山星（人丁／健康）">
                     山{cell.mountainStar}
                   </span>
-                  <span className="text-[11.5px] sm:text-xs text-[var(--text-muted)]" title="運盤星">
+                  <span className="text-[length:var(--type-meta)] sm:text-xs text-[var(--text-muted)]" title="運盤星">
                     運{cell.baseStar}
                   </span>
-                  <span className="text-xs sm:text-sm font-bold tone-gold" title="向星（財運／事業）">
+                  <span className="text-xs sm:text-sm font-semibold tone-gold" title="向星（財運／事業）">
                     向{cell.waterStar}
                   </span>
                 </div>
 
-                <p className="text-xs sm:text-[11.5px] text-[var(--text-muted)] leading-snug break-words">{cell.verdict}</p>
+                <p className="text-xs sm:text-[length:var(--type-meta)] text-[var(--text-muted)] leading-snug break-words">{cell.verdict}</p>
               </div>
             );
           })}
@@ -163,7 +163,7 @@ export function XuanKongBaZhaiCard() {
               <h4 className="font-serif-editorial font-bold text-sm sm:text-base text-[var(--text-main)]">
                 八宅明鏡・遊年九星室別配對
               </h4>
-              <span className="px-2 py-0.5 rounded-full pill-indigo text-xs font-bold">
+              <span className="px-2 py-0.5 rounded-full pill-indigo text-xs font-semibold">
                 {baZhai.houseGroup}
               </span>
             </div>
@@ -200,15 +200,15 @@ export function XuanKongBaZhaiCard() {
                   {sec.direction}（{sec.trigram}）
                 </span>
                 <span
-                  className={`px-2 py-0.5 rounded-full text-[11.5px] font-bold ${
+                  className={`px-2 py-0.5 rounded-full text-[length:var(--type-meta)] font-semibold ${
                     sec.isAuspicious ? "pill-jade" : "pill-cinnabar"
                   }`}
                 >
                   {sec.starName}
                 </span>
               </div>
-              <div className="text-[11.5px] font-medium tone-gold">{sec.domain}</div>
-              <p className="text-[11.5px] text-[var(--text-muted)] leading-snug">{sec.roomAdvice}</p>
+              <div className="text-[length:var(--type-meta)] font-medium tone-gold">{sec.domain}</div>
+              <p className="text-[length:var(--type-meta)] text-[var(--text-muted)] leading-snug">{sec.roomAdvice}</p>
             </div>
           ))}
         </div>
@@ -219,15 +219,15 @@ export function XuanKongBaZhaiCard() {
               <span className="font-serif-editorial font-bold text-[var(--text-main)]">
                 《協紀辨方書》今日建除值神：{todayOfficer.name}
               </span>
-              <span className={`px-2 py-0.5 rounded-full text-[11.5px] font-bold ${todayOfficer.tier === "黃道吉日" ? "pill-jade" : todayOfficer.tier === "平和可用" ? "pill-gold" : "pill-cinnabar"}`}>
+              <span className={`px-2 py-0.5 rounded-full text-[length:var(--type-meta)] font-semibold ${todayOfficer.tier === "黃道吉日" ? "pill-jade" : todayOfficer.tier === "平和可用" ? "pill-gold" : "pill-cinnabar"}`}>
                 {todayOfficer.tier}
               </span>
             </div>
-            <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">{todayOfficer.classicalQuote}</p>
-            <div className="text-[11.5px] text-[var(--text-main)]/90">
+            <p className="text-[13px] text-[var(--text-muted)] leading-[1.8]">{todayOfficer.classicalQuote}</p>
+            <div className="text-[length:var(--type-meta)] text-[var(--text-main)]/90">
               <strong className="tone-jade">宜：</strong>{todayOfficer.auspiciousFor}
             </div>
-            <div className="text-[11.5px] text-[var(--text-muted)]">
+            <div className="text-[length:var(--type-meta)] text-[var(--text-muted)]">
               <strong className="tone-cinnabar">忌：</strong>{todayOfficer.avoidFor}
             </div>
           </div>
@@ -236,13 +236,13 @@ export function XuanKongBaZhaiCard() {
               <span className="font-serif-editorial font-bold text-[var(--text-main)]">
                 《陽宅三要》門主灶配卦：{sanyaoAudit.starType}
               </span>
-              <span className="px-2 py-0.5 rounded-full text-[11.5px] font-bold pill-indigo">
+              <span className="px-2 py-0.5 rounded-full text-[length:var(--type-meta)] font-semibold pill-indigo">
                 {sanyaoAudit.group}
               </span>
             </div>
-            <div className="text-[11.5px] font-medium tone-gold">{sanyaoAudit.comboName}</div>
-            <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">{sanyaoAudit.classicalVerdict}</p>
-            <div className="text-[11.5px] text-[var(--text-main)]/90">
+            <div className="text-[length:var(--type-meta)] font-medium tone-gold">{sanyaoAudit.comboName}</div>
+            <p className="text-[13px] text-[var(--text-muted)] leading-[1.8]">{sanyaoAudit.classicalVerdict}</p>
+            <div className="text-[length:var(--type-meta)] text-[var(--text-main)]/90">
               <strong className="tone-jade">▸ 空間佈局：</strong>{sanyaoAudit.remedyOrLayoutTip}
             </div>
           </div>
@@ -256,10 +256,10 @@ export function XuanKongBaZhaiCard() {
                 <div key={sh.id} className="surface-elevated rounded-xl p-3.5 space-y-1.5 border border-[var(--border-subtle)]">
                   <div className="flex items-center justify-between gap-2 flex-wrap">
                     <span className="font-serif-editorial font-bold text-[var(--text-main)]">{sh.title}</span>
-                    <span className="px-2 py-0.5 rounded-full text-[11.5px] font-bold pill-gold">{sh.sourceBook}</span>
+                    <span className="px-2 py-0.5 rounded-full text-[length:var(--type-meta)] font-semibold pill-gold">{sh.sourceBook}</span>
                   </div>
-                  <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">{sh.modernApplication}</p>
-                  <div className="text-[11.5px] text-[var(--text-main)]/90">
+                  <p className="text-[13px] text-[var(--text-muted)] leading-[1.8]">{sh.modernApplication}</p>
+                  <div className="text-[length:var(--type-meta)] text-[var(--text-main)]/90">
                     <strong className="tone-jade">▸ 現代調整：</strong>{sh.practicalStep}
                   </div>
                 </div>

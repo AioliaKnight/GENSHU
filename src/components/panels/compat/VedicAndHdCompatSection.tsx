@@ -101,7 +101,7 @@ export function VedicAndHdCompatSection({
               <h3 className="font-serif-editorial font-bold text-base sm:text-lg text-[var(--text-main)]">
                 印度吠陀 36 分八重星宿合盤（Ashtakoota Guna Milan）
               </h3>
-              <span className={`px-2.5 py-0.5 rounded-full text-[11.5px] font-bold ${tierPill}`}>
+              <span className={`px-2.5 py-0.5 rounded-full text-[length:var(--type-meta)] font-semibold ${tierPill}`}>
                 {ashtakoota.totalScore} / 36 分・{ashtakoota.tier}
               </span>
             </div>
@@ -138,7 +138,7 @@ export function VedicAndHdCompatSection({
                     style={{ width: `${pct}%` }}
                   />
                 </div>
-                <p className="text-[11.5px] text-[var(--text-muted)] leading-snug">{k.detail}</p>
+                <p className="text-[length:var(--type-meta)] text-[var(--text-muted)] leading-snug">{k.detail}</p>
               </div>
             );
           })}
@@ -154,7 +154,7 @@ export function VedicAndHdCompatSection({
               <h3 className="font-serif-editorial font-bold text-base sm:text-lg text-[var(--text-main)]">
                 人類圖雙人合圖動力（Connection Chart）
               </h3>
-              <span className="px-2.5 py-0.5 rounded-full pill-gold text-[11.5px] font-bold">
+              <span className="px-2.5 py-0.5 rounded-full pill-gold text-[length:var(--type-meta)] font-semibold">
                 能量中心組合：{hdConnection.definitionFormula}
               </span>
             </div>
@@ -178,12 +178,12 @@ export function VedicAndHdCompatSection({
                 className="rounded-xl p-3 surface-elevated border border-[var(--border-subtle)] space-y-1"
               >
                 <div className="flex items-center justify-between">
-                  <span className={`px-2 py-0.5 rounded text-xs font-bold ${cls}`}>{dyn}</span>
+                  <span className={`px-2 py-0.5 rounded text-xs font-semibold ${cls}`}>{dyn}</span>
                   <span className="font-mono font-bold text-sm text-[var(--text-main)]">
                     {count} 條
                   </span>
                 </div>
-                <p className="text-[11.5px] text-[var(--text-muted)] leading-snug">{desc}</p>
+                <p className="text-[length:var(--type-meta)] text-[var(--text-muted)] leading-snug">{desc}</p>
               </div>
             );
           })}
@@ -200,18 +200,18 @@ export function VedicAndHdCompatSection({
                   <span className="font-serif-editorial font-bold text-sm text-[var(--text-main)] flex items-center gap-1">
                     <Zap className="w-3.5 h-3.5 tone-gold shrink-0" />
                     {ch.channel.name}
-                    <span className="font-mono text-[11.5px] text-[var(--text-muted)]">({ch.channel.id})</span>
+                    <span className="font-mono text-[length:var(--type-meta)] text-[var(--text-muted)]">({ch.channel.id})</span>
                   </span>
                   <span
-                    className={`px-2 py-0.5 rounded-full text-xs font-bold ${dynamicBadge(
+                    className={`px-2 py-0.5 rounded-full text-xs font-semibold ${dynamicBadge(
                       ch.dynamic
                     )}`}
                   >
                     {ch.dynamic}
                   </span>
                 </div>
-                <p className="text-[11.5px] text-[var(--text-main)]/85">{ch.ownerNote}</p>
-                <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">{ch.plainAdvice}</p>
+                <p className="text-[length:var(--type-meta)] text-[var(--text-main)]/85">{ch.ownerNote}</p>
+                <p className="text-[13px] text-[var(--text-muted)] leading-[1.8]">{ch.plainAdvice}</p>
               </div>
             ))}
           </div>

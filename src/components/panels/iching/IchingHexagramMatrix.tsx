@@ -162,7 +162,7 @@ export function IchingHexagramMatrix({
           <button
             type="button"
             onClick={() => setMobileExpanded((v) => !v)}
-            className="lg:hidden inline-flex items-center gap-0.5 px-2 py-1.5 rounded-lg surface-card border border-[var(--border-subtle)] text-xs font-bold text-[var(--text-main)] cursor-pointer shrink-0"
+            className="lg:hidden inline-flex items-center gap-0.5 px-2 py-1.5 rounded-lg surface-card border border-[var(--border-subtle)] text-xs font-semibold text-[var(--text-main)] cursor-pointer shrink-0"
           >
             <span>{mobileExpanded ? "收合" : "全表"}</span>
             <ChevronDown
@@ -271,7 +271,7 @@ export function IchingHexagramMatrix({
                 <div className="text-[22px] sm:text-[24px] leading-tight tone-gold my-0.5">
                   {h.unicode}
                 </div>
-                <div className="text-[11.5px] sm:text-[12.5px] font-serif-editorial font-bold text-[var(--text-main)] truncate">
+                <div className="text-[11.5px] sm:text-[12.5px] font-serif-editorial font-semibold text-[var(--text-main)] truncate">
                   {h.name}
                 </div>
                 <div className="text-[11.5px] sm:text-[11.5px] text-[var(--text-muted)] truncate hidden sm:block">
