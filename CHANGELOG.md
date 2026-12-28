@@ -2,6 +2,10 @@
 
 > Active recent releases (`v12.355`–latest). Older historical releases are preserved in [`docs/archive/CHANGELOG_ARCHIVE.md`](./docs/archive/CHANGELOG_ARCHIVE.md).
 
+## [12.413.0] - 2026-12-29
+### Changed
+- **商業文件優化（藍圖／路線圖／講稿／活盤切分）**：金流狀態對齊實況（藍新身份影像 2026-12-28 曾驗證失敗、會員資料異動同日審核通過，商店審核與正式收款尚無證據不宣稱）；內部文件「專館」同步改「模組」；SKU 由術數四件套改煩惱切分三題（感情時機・玄小狐子時茶館／事業轉折・窯小猊清晨渡口／今年流年・樞小鶴跨年廟口，先上一個試水溫），新增世界聖經模板、情緒貨架、三靈獸分工、量測閘門（留空實測）與紅線清單；移除 Order Bump 導向訂閱；藍圖 §4.4 新增 sajutight 類型世界與 Astralium 可核對資料層對照（借／不借）；路線圖補報告 email 回看連結與 provider enum 不採用註記；講稿 Slide 07／09／10 同步；訂閱階梯加註金流未通前為規劃框架。財務假設維持標明假設，引擎與典籍零改動。
+
 ## [12.412.0] - 2026-12-28
 ### Changed
 - **全站文字排版與 UIUX 批次**：逐頁稽核公開頁、20 模組、塔羅 App 後三軌收斂——正文軌 621 處（11.5px/text-xs＋鬆行高段落升 13px/1.8）、標籤軌 2,233 處（11.5px 改 `--type-meta` 12.5px token，宮格/羅盤/星盤/牌陣等 dense 檔案豁免）、小字粗體 1,565 處降 `font-semibold`（全站 font-bold 3,032→1,462，標題/結論/關鍵數字不動）；觸控目標 min-h 36/38px 共 162 處升 40px；法務三頁正文手機 12px 升 13.5px；`/home` 搜尋 input 手機改 16px 防 iOS 聚焦縮放；globals 補 leading/tracking/touch token 與長字換行守衛。引擎與典籍零改動。

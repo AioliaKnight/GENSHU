@@ -1,19 +1,19 @@
 # GENSHU · 玄樞｜全平台架構演進、帳號登入、金流訂閱與台灣營運規劃書
 
-> **金流實作狀態（2026-12-28 對齊）**：藍新 NewebPay EPG 快速付款 checkout、AES/SHA256 webhook 與 return handler 已實作進 main（`src/lib/newebpay.ts`、`/api/webhooks/newebpay`、`/api/webhooks/newebpay/return`）；個人會員與商店「GENSHU　玄樞」已建立、收款帳戶已設定，商店審核約 1–2 個工作天、會員信箱未認證，尚無證據已可正式收款；履約冪等與退款規則上線前須再驗。先只賣單次深度報告、免費排盤保留、不做自動續訂。**Paddle／Polar 不推**：兩者對命理／占卜類別有限制或禁止（2026-12-27 研究結論），不可包裝規避；Stripe 不支援台灣商家直接開戶。海外收款待有合規主體再議，下文 Paddle 字樣一律以本段為準。
+> **金流實作狀態（2026-12-28 對齊）**：藍新 NewebPay EPG 快速付款 checkout、AES/SHA256 webhook 與 return handler 已實作進 main（`src/lib/newebpay.ts`、`/api/webhooks/newebpay`、`/api/webhooks/newebpay/return`）；個人會員與商店「GENSHU　玄樞」已建立、收款帳戶已設定，2026-12-28 身份影像驗證曾失敗（姓名與證件相符確認）、同日 17:33 會員資料異動審核通過並生效；商店審核與正式收款尚無證據，不可宣稱已可收款；履約冪等與退款規則上線前須再驗。先只賣單次深度報告、免費排盤保留、不做自動續訂。**Paddle／Polar 不推**：兩者對命理／占卜類別有限制或禁止（2026-12-27 研究結論），不可包裝規避；Stripe 不支援台灣商家直接開戶。海外收款待有合規主體再議，下文 Paddle 字樣一律以本段為準。
 
 > **文件狀態**：規劃基準版（已同步至專案正式上線網域 `https://www.genshu.app/` 基準）  
 > **適用範圍**：Web（Next.js App Router PWA）＋ 未來雙系統 App（iOS / Android）之帳號體系、跨平台訂閱制、金流架構、前端演進與台灣營運主體決策參考。  
 > **文件導覽**：[全倉文件總索引 (`docs/README.md`)](./README.md) ｜ [品牌口吻與調性準則 (`BRAND_VOICE_AND_TONE.md`)](./BRAND_VOICE_AND_TONE.md) ｜ [AI 開發者圖譜 (`AI_DEVELOPER_GUIDE.md`)](./AI_DEVELOPER_GUIDE.md) ｜ [商業藍圖 (`BUSINESS_BLUEPRINT.md`)](./BUSINESS_BLUEPRINT.md)
 
 <!-- AUTO-SYNC:ROADMAP-BASELINE:START -->
-## 1. 現行系統基準（v12.412）與待解瓶頸
+## 1. 現行系統基準（v12.413）與待解瓶頸
 
-截至 `v12.412`（`package.json 12.412.0` · SW `v83` · 104 座引擎 · 118 座詞庫 `4216.2 KB / 64,857 行` · 247 個公開路由 · 21 支 API），專案已完成以下關鍵地基：
+截至 `v12.413`（`package.json 12.413.0` · SW `v83` · 104 座引擎 · 118 座詞庫 `4216.2 KB / 64,857 行` · 247 個公開路由 · 21 支 API），專案已完成以下關鍵地基：
 <!-- AUTO-SYNC:ROADMAP-BASELINE:END -->
 
 - **零外部 AI 依賴的確定性架構**：全站已完全移除天機顧問（`/api/consult`、`MasterConsultantModal`）與外部 LLM（`OPENAI_*`）串接；核心排盤與塔羅占卜 100% 離線確定性運算，達成毫秒級推演與零 Token 成本。
-- **正式網域與多路由靜態 SEO 架構**：正式主網域已啟用 **`https://www.genshu.app/`**（`NEXT_PUBLIC_SITE_URL=https://www.genshu.app`；未來垂直子品預留 `tarot.genshu.app` / `bazi.genshu.app` / `ziwei.genshu.app`，OAuth Callback 統一掛載於 `https://www.genshu.app/auth/callback`）。6 層 × 20 個核心專館＋獨立塔羅子品牌 `/tarot-app` 具備獨立 Metadata、Canonical、動態 OG 圖、JSON-LD（`WebPage` + `BreadcrumbList`）與舊版 `/?tab=` 自動升級相容。
+- **正式網域與多路由靜態 SEO 架構**：正式主網域已啟用 **`https://www.genshu.app/`**（`NEXT_PUBLIC_SITE_URL=https://www.genshu.app`；未來垂直子品預留 `tarot.genshu.app` / `bazi.genshu.app` / `ziwei.genshu.app`，OAuth Callback 統一掛載於 `https://www.genshu.app/auth/callback`）。6 層 × 20 個核心模組＋獨立塔羅子品牌 `/tarot-app` 具備獨立 Metadata、Canonical、動態 OG 圖、JSON-LD（`WebPage` + `BreadcrumbList`）與舊版 `/?tab=` 自動升級相容。
 - **Supabase Single GENSHU ID 與 RLS 雲端底座（已完成部署）**：已於正式專案 `GENSHU`（`cuowhzsogsfvrdflxdze`）上線 `user_profiles`（含註冊自動建檔觸發器）、`user_vault_snapshots`、`user_entitlements` 三張嚴格 `auth.uid()` RLS 資料表；前端與 Next.js 16 端已完成 `src/proxy.ts`、`src/lib/supabase/*`、`/auth/callback`、`DELETE /api/account/delete`（Apple 5.1.1(v)）與 `GET /api/supabase/health`。
 - **API 層統一安全防護（`src/lib/apiGuard.ts`）**：21 支 API 路由全面接上 IP 滑動視窗限流（`429` + `Retry-After`）、Payload 容量上限（`413`）、安全 JSON 解析（`400`）、統一 `validateBirthInput` 與錯誤遮蔽；`/api/mcp` 支援選用 `MCP_API_KEY` Bearer 認證，另提供 `/api/mcp-export` 結構化匯出。
 - **高純度核心資產與已完成之模組化瘦身**：
@@ -32,7 +32,7 @@
 
 ### Phase 1｜收費閉環（唯一 P0）＋免費排盤 SEO/GEO 累積＋單一雲端帳號
 
-> **優先序（2026-12-22 決策）**：Phase 1 唯一 P0 是**收費閉環**——後端權益帳本（`user_entitlements` 為唯一真相來源）＋台灣金流 webhook 驗簽（藍新 NewebPay）＋冪等入帳。免費排盤核心功能**不收窄**，定位為 SEO/GEO 流量累積引擎：公開路由數以 L0 [`docs/PROJECT_STATE.generated.md`](./PROJECT_STATE.generated.md) 為準（現行 247 路由），20 專館持續收割自然搜尋，`/llms.txt` 與結構化資料搶佔 AI 回答引用。付費專注提供解讀深度與事件報告。
+> **優先序（2026-12-22 決策）**：Phase 1 唯一 P0 是**收費閉環**——後端權益帳本（`user_entitlements` 為唯一真相來源）＋台灣金流 webhook 驗簽（藍新 NewebPay）＋冪等入帳。免費排盤核心功能**不收窄**，定位為 SEO/GEO 流量累積引擎：公開路由數以 L0 [`docs/PROJECT_STATE.generated.md`](./PROJECT_STATE.generated.md) 為準（現行 247 路由），20 個模組持續收割自然搜尋，`/llms.txt` 與結構化資料搶佔 AI 回答引用。付費專注提供解讀深度與事件報告。
 
 **免費排盤 SEO/GEO 累積計畫（Phase 1 並行）**：
 - wiki 條目獨立網址（83 格局、14 主星、12 宮位等卡片由分頁改為可索引、可分享的條目頁，附出處版本與更新日期）。
@@ -41,7 +41,7 @@
 - `/llms.txt`、`/llms-full.txt` 持續維護：免費排盤入口、流派對照說明與引用格式，讓 AI 回答引擎引用 GENSHU 作為確定性事實層。
 - 衡量：自然搜尋曝光／點擊、GEO 引用回流、免費排盤完成率、免費→單次報告轉換率（實測後填入，不預寫目標值為事實）。
 
-**單次報告四件套（事件驅動破冰）**：年度命書、雙人合盤、擇吉吉日包、姓名報告——高意圖單次商品先行，訂閱賣解讀深度與持續陪跑。課程／觀點對照信為輕收入線：流派對照付費專欄、每週觀點對照信（免費版獲客、付費版深度），成本低且反哺 SEO 權威。
+**煩惱切分單次報告（事件驅動破冰，2026-12-29 更新）**：感情時機（玄小狐子時茶館）／事業轉折（窯小猊清晨渡口）／今年流年（樞小鶴跨年廟口）三題，藍新正式收款通了先上一個 SKU 試水溫量轉換，達閘門再擴；舊四件套（年度命書、雙人合盤、擇吉吉日包、姓名報告）降為次波。章節預告目錄＋第一章免費預覽、報告 email 回看連結、單次買斷無自動續訂。世界聖經模板、情緒貨架與紅線清單見 `BUSINESS_BLUEPRINT.md` §6.4。訂閱賣解讀深度與持續陪跑，金流未通前不假啟用。課程／觀點對照信為輕收入線：流派對照付費專欄、每週觀點對照信（免費版獲客、付費版深度），成本低且反哺 SEO 權威。
 
 **降級與延後**：實體文創降為品牌延伸與送禮 SKU（先驗證單品，不支撐財測 Base）；導師市集媒合延後，先做 Founding Master 工具訂閱與推薦分潤，供給達 50+ 再評估市集；四窯單品與出海改為條件式（台灣付費轉換與 D30 留存達標後啟動），不與收費閉環搶資源。
 
@@ -63,8 +63,9 @@
   - 新增 `GET /api/me/entitlements`（依據登入 Session 查詢資料庫 `user_entitlements` 回傳真實有效等級與到期日），淘汰前端 `localStorage` 信任制。
   - 於 `src/lib/apiGuard.ts` 擴充 `requireTier("pro" | "master")` 守衛，保護高價值 API 與顧問級命書匯出。
 - **Web 金流串接（低抽成主力變現）**：
-  - 已實作藍新 NewebPay EPG 快速付款與獨立 Webhook 驗簽端點（`src/lib/newebpay.ts`、`/api/webhooks/newebpay`、`/api/webhooks/newebpay/return`），待商店審核與信箱認證完成即可於沙箱全流程驗證後切換上線（海外收款待合規主體另議；Paddle／Polar 命理類受限不採用）。
+  - 已實作藍新 NewebPay EPG 快速付款與獨立 Webhook 驗簽端點（`src/lib/newebpay.ts`、`/api/webhooks/newebpay`、`/api/webhooks/newebpay/return`），身份影像曾驗證失敗、會員資料異動 2026-12-28 已審核通過；商店審核通過後於沙箱全流程驗證再切換上線，正式收款尚無證據不宣稱（海外收款待合規主體另議；Paddle／Polar 命理類受限不採用）。
   - 所有金流通知一律經由後端驗證簽章、寫入冪等紀錄表 `billing_events` 後，再單向更新 `user_entitlements`。前端結帳成功頁僅負責輪詢狀態，不直接觸發解鎖。
+- **報告交付與回看**：單次報告付款後以 email 寄送回看連結（連結需登入或簽章驗證、含到期與撤銷機制），站內保留報告庫；不以 email 內文直接寄送出生資料全文。
 - **產品數據與錯誤監控**：接入隱私友善分析（PostHog / Plausible / Vercel Analytics）與 Sentry，追蹤各命理模組停留度與升級提示點擊率。
 
 ### Phase 3｜前端瘦身、工程品質與跨平台核心抽離（核心項目已於 v9.65 完成）
@@ -117,7 +118,7 @@ create table public.user_entitlements (
   product_id text not null check (product_id in ('tarot', 'bazi', 'ziwei', 'flagship')),
   tier text not null check (tier in ('free', 'pro', 'master')) default 'free',
   status text not null check (status in ('active', 'grace_period', 'canceled', 'expired')) default 'active',
-  provider text check (provider in ('ecpay', 'newebpay', 'stripe', 'paddle', 'apple_iap', 'google_play', 'manual')),
+  provider text check (provider in ('ecpay', 'newebpay', 'stripe', 'paddle', 'apple_iap', 'google_play', 'manual')), -- enum 僅預留：paddle 不採用（命理類別受限）、stripe 台灣商家不可直接開戶，海外待合規主體再議
   external_customer_id text,
   external_subscription_id text,
   current_period_end timestamptz,
