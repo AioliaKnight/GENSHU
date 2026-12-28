@@ -183,7 +183,11 @@ export interface SeasonalGreetingResult {
   entry: SeasonalGreetingEntry;
   /** 0 = 當天，>0 = 幾天後到來，<0 = 節氣區間中（距上個節氣天數取負） */
   daysUntil: number;
+  /** 今天的日期（台北），永遠是今天；節點在未來時其日期放 eventDateLabel，
+   *  不可把節日日期當今天顯示（2026-12-29 Lee 真機：12/29 顯示 12/31）。 */
   dateLabel: string;
+  /** 節點本身的日期（daysUntil > 0 時才有值） */
+  eventDateLabel?: string;
   /** 下一個節氣（區間顯示倒數用） */
   nextName?: string;
   nextDays?: number;
@@ -310,7 +314,7 @@ export function resolveSeasonalGreeting(input: Date = new Date()): SeasonalGreet
   const jieDays = daysBetween(now, jieDate);
   const jieEntry = SOLAR_TERM_GREETINGS.find((e) => e.name === toTraditionalDaoistText(nextJie.getName()));
   if (jieEntry && jieDays >= 1 && jieDays <= 3) {
-    candidates.push({ entry: withAlternate(jieEntry, jieDate.getFullYear()), daysUntil: jieDays, dateLabel: `${jieDate.getMonth() + 1} 月 ${jieDate.getDate()} 日` });
+    candidates.push({ entry: withAlternate(jieEntry, jieDate.getFullYear()), daysUntil: jieDays, dateLabel: label, eventDateLabel: `${jieDate.getMonth() + 1} 月 ${jieDate.getDate()} 日` });
   }
   for (const yearOffset of [0, 1]) {
     for (const [lm, ld, name, el, q, tip] of LUNAR_FESTIVAL_ROWS) {
@@ -319,7 +323,7 @@ export function resolveSeasonalGreeting(input: Date = new Date()): SeasonalGreet
         const date = new Date(s.getYear(), s.getMonth() - 1, s.getDay());
         const diff = daysBetween(now, date);
         if (diff >= 1 && diff <= 3) {
-          candidates.push({ entry: entryFromRow("lunarFestival", name, el, q, tip), daysUntil: diff, dateLabel: `${date.getMonth() + 1} 月 ${date.getDate()} 日` });
+          candidates.push({ entry: entryFromRow("lunarFestival", name, el, q, tip), daysUntil: diff, dateLabel: label, eventDateLabel: `${date.getMonth() + 1} 月 ${date.getDate()} 日` });
         }
       } catch { /* 閏月等邊界略過 */ }
     }
@@ -337,7 +341,7 @@ export function resolveSeasonalGreeting(input: Date = new Date()): SeasonalGreet
     ];
     for (const [name, date, el, q, tip] of westDates) {
       const diff = daysBetween(now, date);
-      if (diff >= 1 && diff <= 3) candidates.push({ entry: entryFromRow("holiday", name, el, q, tip), daysUntil: diff, dateLabel: `${date.getMonth() + 1} 月 ${date.getDate()} 日` });
+      if (diff >= 1 && diff <= 3) candidates.push({ entry: entryFromRow("holiday", name, el, q, tip), daysUntil: diff, dateLabel: label, eventDateLabel: `${date.getMonth() + 1} 月 ${date.getDate()} 日` });
     }
   }
   candidates.sort((a, b) => a.daysUntil - b.daysUntil);
