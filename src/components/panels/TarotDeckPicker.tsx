@@ -131,7 +131,7 @@ const ArcCardButton = React.memo(function ArcCardButton({
           className="w-full h-full object-cover"
         />
         {isHovered && !isPicked && (
-          <span className="absolute inset-x-0 bottom-0 bg-[#181714]/90 text-[#ebd6aa] text-xs font-mono font-bold py-0.5 text-center">
+          <span className="absolute inset-x-0 bottom-0 bg-[#181714]/90 text-[#ebd6aa] text-xs font-mono font-semibold py-0.5 text-center">
             #{String(slotIndex + 1).padStart(2, "0")}
           </span>
         )}
@@ -186,7 +186,7 @@ const RibbonCardButton = React.memo(function RibbonCardButton({
           draggable={false}
           className="w-full h-full object-cover"
         />
-        <span className="absolute bottom-1 right-1 text-[11.5px] font-mono font-bold px-1 rounded bg-[#161513]/82 text-[#ebd6aa]">
+        <span className="absolute bottom-1 right-1 text-[11.5px] font-mono font-semibold px-1 rounded bg-[#161513]/82 text-[#ebd6aa]">
           {slotIndex + 1}
         </span>
       </div>
@@ -442,7 +442,7 @@ export function TarotDeckPicker({
           <div className="flex items-center gap-2.5">
             <GenshuMascotScene scene="tarot-shuffle" size={48} interactive={false} active />
             <div className="text-left">
-              <div className="inline-flex items-center gap-1.5 text-[11.5px] font-bold px-2.5 py-0.5 rounded-full pill-gold">
+              <div className="inline-flex items-center gap-1.5 text-[length:var(--type-meta)] font-semibold px-2.5 py-0.5 rounded-full pill-gold">
                 <Shuffle className="w-3 h-3" />
                 {totalDeckCount} 張牌組洗牌中
               </div>
@@ -451,7 +451,7 @@ export function TarotDeckPicker({
               </div>
             </div>
           </div>
-          <p className="text-xs text-[var(--text-muted)] max-w-md leading-relaxed">
+          <p className="text-[13px] text-[var(--text-muted)] max-w-md leading-[1.8]">
             靜心默念：「<strong className="text-[var(--text-main)]">{question}</strong>」
           </p>
         </div>
@@ -478,11 +478,11 @@ export function TarotDeckPicker({
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="space-y-1">
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="px-2.5 py-0.5 rounded-full seal-stamp text-[11.5px] font-bold inline-flex items-center gap-1">
+              <span className="px-2.5 py-0.5 rounded-full seal-stamp text-[length:var(--type-meta)] font-semibold inline-flex items-center gap-1">
                 <Scissors className="w-3 h-3" />
                 三疊切牌
               </span>
-              <span className="text-xs font-mono px-2 py-0.5 rounded-full pill-gold font-bold">
+              <span className="text-xs font-mono px-2 py-0.5 rounded-full pill-gold font-semibold">
                 {totalDeckCount} 張牌組
               </span>
             </div>
@@ -550,7 +550,7 @@ export function TarotDeckPicker({
                   <div className="font-serif-editorial font-bold text-sm group-hover:tone-cinnabar transition-colors">
                     {pile.title}
                   </div>
-                  <div className="text-[11.5px] text-[var(--text-muted)] leading-snug">{pile.sub}</div>
+                  <div className="text-[length:var(--type-meta)] text-[var(--text-muted)] leading-snug">{pile.sub}</div>
                 </div>
               </m.button>
             );
@@ -574,7 +574,7 @@ export function TarotDeckPicker({
 
     return (
       <div className="space-y-1">
-        <div className="flex items-center justify-between px-2 text-[11.5px] font-mono text-[var(--text-muted)]">
+        <div className="flex items-center justify-between px-2 text-[length:var(--type-meta)] font-mono text-[var(--text-muted)]">
           <span>{rowLabel}</span>
           <span>
             #{String(rowSlots[0].slotIndex + 1).padStart(2, "0")} — #
@@ -634,11 +634,11 @@ export function TarotDeckPicker({
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="space-y-1.5 min-w-0 flex-1">
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="px-2.5 py-0.5 rounded-full seal-stamp text-[11.5px] font-bold inline-flex items-center gap-1">
+            <span className="px-2.5 py-0.5 rounded-full seal-stamp text-[length:var(--type-meta)] font-semibold inline-flex items-center gap-1">
               <Hand className="w-3 h-3" />
               抽牌進度 {pickedSlotIndices.length} / {positions.length}
             </span>
-            <span className="px-2.5 py-0.5 rounded-full pill-gold text-[11.5px] font-mono font-bold">
+            <span className="px-2.5 py-0.5 rounded-full pill-gold text-[length:var(--type-meta)] font-mono font-semibold">
               剩餘 {remainingCount} 張
             </span>
             <h3 className="font-serif-editorial font-bold text-base sm:text-lg">
@@ -651,14 +651,14 @@ export function TarotDeckPicker({
               <strong className="tone-cinnabar font-serif-editorial">
                 {nextPosition.label}
               </strong>
-              <span className="text-[11.5px] text-[var(--text-muted)]">
+              <span className="text-[length:var(--type-meta)] text-[var(--text-muted)]">
                 — {nextPosition.role}
               </span>
             </div>
           ) : (
             <div className="flex items-center gap-2 pt-0.5">
               <GenshuMascotScene scene="tarot-drawn" size={38} interactive={false} active />
-              <p className="text-xs tone-jade font-bold inline-flex items-center gap-1.5">
+              <p className="text-xs tone-jade font-semibold inline-flex items-center gap-1.5">
                 <Sparkles className="w-3.5 h-3.5 animate-pulse" />
                 展開牌桌中…
               </p>
@@ -668,7 +668,7 @@ export function TarotDeckPicker({
 
         <div className="flex items-center gap-1.5 flex-wrap shrink-0">
           {/* Desktop View Mode Toggle: Dual-Arc Full Spread vs Continuous Ribbon */}
-          <div className="hidden sm:inline-flex items-center p-0.5 rounded-xl surface-elevated border border-[var(--border-subtle)] text-[11.5px]">
+          <div className="hidden sm:inline-flex items-center p-0.5 rounded-xl surface-elevated border border-[var(--border-subtle)] text-[length:var(--type-meta)]">
             <button
               type="button"
               onClick={() => setLayoutMode("arc")}
@@ -726,7 +726,7 @@ export function TarotDeckPicker({
               playTarotFoley("pick");
               onAutoPickRemaining();
             }}
-            className="text-xs px-3 py-1.5 rounded-xl pill-gold font-bold hover:opacity-90 cursor-pointer active:scale-95 disabled:opacity-50"
+            className="text-xs px-3 py-1.5 rounded-xl pill-gold font-semibold hover:opacity-90 cursor-pointer active:scale-95 disabled:opacity-50"
           >
             自動抽完
           </button>
@@ -744,7 +744,7 @@ export function TarotDeckPicker({
       </div>
 
       {/* Live Hover Telemetry Bar (Desktop) */}
-      <div className="hidden sm:flex items-center justify-between px-3.5 py-1.5 rounded-xl surface-elevated border border-[var(--border-subtle)] text-[11.5px]">
+      <div className="hidden sm:flex items-center justify-between px-3.5 py-1.5 rounded-xl surface-elevated border border-[var(--border-subtle)] text-[length:var(--type-meta)]">
         <span className="text-[var(--text-muted)]">
           輕移選牌 · 共 {totalDeckCount} 張
         </span>
@@ -830,7 +830,7 @@ export function TarotDeckPicker({
       {/* Live Target Spread Slots beneath Deck (Fixed-size slots prevent height-jump flicker) */}
       <div className="pt-3.5 border-t border-[var(--accent-gold)]/25 space-y-2.5">
         <div className="flex flex-col items-center gap-1.5">
-          <div className="text-[11.5px] font-bold text-[var(--text-muted)] text-center">
+          <div className="text-[length:var(--type-meta)] font-semibold text-[var(--text-muted)] text-center">
             已入陣牌位（{pickedSlotIndices.length} / {positions.length}）
           </div>
           <div className="w-full max-w-xs h-1 rounded-full bg-[var(--border-subtle)] overflow-hidden" aria-hidden="true">
@@ -868,7 +868,7 @@ export function TarotDeckPicker({
                   }`}
                 >
                   <span
-                    className={`font-mono text-xs font-bold ${
+                    className={`font-mono text-xs font-semibold ${
                       isNext ? "tone-gold animate-pulse" : "text-[var(--text-muted)]/70"
                     }`}
                   >
@@ -892,7 +892,7 @@ export function TarotDeckPicker({
                           draggable={false}
                           className="w-full h-full object-cover"
                         />
-                        <span className="absolute top-1 right-1 text-xs font-mono font-bold px-1.5 py-0.5 rounded bg-black/75 text-[#ede8df]">
+                        <span className="absolute top-1 right-1 text-xs font-mono font-semibold px-1.5 py-0.5 rounded bg-black/75 text-[#ede8df]">
                           #{String(pickedSlotNum).padStart(2, "0")}
                         </span>
                       </m.div>
@@ -900,7 +900,7 @@ export function TarotDeckPicker({
                   </AnimatePresence>
                 </div>
                 <div
-                  className={`text-[11.5px] font-bold truncate ${
+                  className={`text-[11.5px] font-semibold truncate ${
                     isNext ? "tone-cinnabar" : "text-[var(--text-muted)]"
                   }`}
                 >

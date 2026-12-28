@@ -203,7 +203,7 @@ export function LivingChartMarketingLanding({
             </div>
 
             {/* Row 3: Internal Colophon / Engine Metadata */}
-            <div className="flex flex-wrap gap-x-4 gap-y-1 text-[11.5px] text-[var(--text-muted)]">
+            <div className="flex flex-wrap gap-x-4 gap-y-1 text-[length:var(--type-meta)] text-[var(--text-muted)]">
               <span className="tier-meta-item">純本機運算</span>
               <span className="tier-meta-item">隔離實驗艙（零侵入經典十脈排盤）</span>
               <span className="tier-meta-item">個人隱私絕不上傳</span>
@@ -214,11 +214,11 @@ export function LivingChartMarketingLanding({
           <div className="lg:col-span-5">
             <div className="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-5 space-y-3">
               <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-2.5">
-                <span className="text-xs font-bold text-[var(--accent-brand)] inline-flex items-center gap-1.5">
+                <span className="text-xs font-semibold text-[var(--accent-brand)] inline-flex items-center gap-1.5">
                   <Sparkles className="h-3.5 w-3.5" />
                   你的即時活盤速寫
                 </span>
-                <span className="text-[11.5px] font-mono text-[var(--text-muted)]">
+                <span className="text-[length:var(--type-meta)] font-mono text-[var(--text-muted)]">
                   即時狀態
                 </span>
               </div>
@@ -226,7 +226,7 @@ export function LivingChartMarketingLanding({
               <div className="space-y-2.5">
                 <div className="rounded-xl bg-[var(--bg-reading-well)] p-3 flex items-center justify-between gap-3">
                   <div>
-                    <div className="text-[11.5px] text-[var(--text-muted)]">生時誤差安全度（±30 分）</div>
+                    <div className="text-[length:var(--type-meta)] text-[var(--text-muted)]">生時誤差安全度（±30 分）</div>
                     <div className="text-xs font-semibold text-[var(--text-main)] mt-0.5">
                       {birthSens.grade}・核心格局不受微小誤差動搖
                     </div>
@@ -238,8 +238,8 @@ export function LivingChartMarketingLanding({
 
                 <div className="rounded-xl bg-[var(--bg-reading-well)] p-3 space-y-1">
                   <div className="flex items-center justify-between">
-                    <span className="text-[11.5px] text-[var(--text-muted)]">跨十脈天氣 × 能量流向</span>
-                    <span className="text-xs font-bold" style={{ color: weatherBadge.color }}>
+                    <span className="text-[length:var(--type-meta)] text-[var(--text-muted)]">跨十脈天氣 × 能量流向</span>
+                    <span className="text-xs font-semibold" style={{ color: weatherBadge.color }}>
                       {weatherBadge.label}
                     </span>
                   </div>
@@ -251,24 +251,24 @@ export function LivingChartMarketingLanding({
 
                 <div className="rounded-xl bg-[var(--bg-reading-well)] p-3 flex items-center justify-between gap-3">
                   <div>
-                    <div className="text-[11.5px] text-[var(--text-muted)]">
+                    <div className="text-[length:var(--type-meta)] text-[var(--text-muted)]">
                       90% 安全誤差範圍 × 關鍵帶動特質
                     </div>
                     <div className="text-xs font-semibold text-[var(--text-main)] mt-0.5">
                       關鍵帶動項：{keystoneNet.keystoneNode.label}
                     </div>
                   </div>
-                  <div className="font-mono text-xs font-bold text-[var(--accent-gold)] shrink-0">
+                  <div className="font-mono text-xs font-semibold text-[var(--accent-gold)] shrink-0">
                     [{conformalBand.lowerBound}, {conformalBand.upperBound}]
                   </div>
                 </div>
 
                 <div className="rounded-xl bg-[var(--accent-brand)]/8 border border-[var(--accent-brand)]/25 p-3 space-y-1">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[11.5px] text-[var(--accent-brand)] font-semibold">
+                    <span className="text-[length:var(--type-meta)] text-[var(--accent-brand)] font-semibold">
                       目前步調建議 × 今日首選小行動
                     </span>
-                    <span className="font-mono text-[11.5px] font-bold text-[var(--accent-brand)] shrink-0">
+                    <span className="font-mono text-[length:var(--type-meta)] font-semibold text-[var(--accent-brand)] shrink-0">
                       探索 {aiCompass.epistemicPct}% / 收割 {aiCompass.pragmaticPct}%
                     </span>
                   </div>
@@ -303,17 +303,17 @@ export function LivingChartMarketingLanding({
               className="text-left rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)] hover:border-[var(--accent-brand)] p-4 space-y-2 transition cursor-pointer"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-[11.5px] font-bold text-[var(--accent-brand)]">
+                <span className="font-mono text-[length:var(--type-meta)] font-semibold text-[var(--accent-brand)]">
                   PILLAR {pillar.code}
                 </span>
-                <span className="tier-tag-static text-[11.5px] font-medium">
+                <span className="tier-tag-static text-[length:var(--type-meta)] font-medium">
                   {pillar.count} 模組
                 </span>
               </div>
               <div className="font-serif text-base font-bold text-[var(--text-main)]">
                 {pillar.title}
               </div>
-              <p className="text-xs leading-relaxed text-[var(--text-muted)]">
+              <p className="text-[13px] leading-[1.8] text-[var(--text-muted)]">
                 {pillar.summary}
               </p>
             </button>
@@ -336,8 +336,8 @@ export function LivingChartMarketingLanding({
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] p-5 space-y-2.5">
-            <div className="text-xs font-bold text-[var(--text-muted)]">過去常見的算命體驗</div>
-            <ul className="space-y-2 text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
+            <div className="text-xs font-semibold text-[var(--text-muted)]">過去常見的算命體驗</div>
+            <ul className="space-y-2 text-[13px] sm:text-sm text-[var(--text-muted)] leading-[1.8]">
               <li>• 出生就定終身，給一堆人人適用的模糊好壞標籤</li>
               <li>• 最近提不起勁，容易被說成「流年犯煞」徒增焦慮</li>
               <li>• 只記得大概出生時間，整張盤一錯就全盤失準</li>
@@ -352,10 +352,10 @@ export function LivingChartMarketingLanding({
               backgroundColor: "rgba(60, 110, 103, 0.06)",
             }}
           >
-            <div className="text-xs font-bold text-[var(--accent-brand)]">
+            <div className="text-xs font-semibold text-[var(--accent-brand)]">
               活盤實驗室的新一代體驗
             </div>
-            <ul className="space-y-2 text-xs sm:text-sm text-[var(--text-main)] leading-relaxed">
+            <ul className="space-y-2 text-[13px] sm:text-sm text-[var(--text-main)] leading-[1.8]">
               <li className="flex items-start gap-2">
                 <CheckCircle2 className="h-4 w-4 text-[var(--accent-brand)] shrink-0 mt-0.5" />
                 <span>把命盤當作初始地圖，透過簡短心理測驗隨你成長持續校準</span>
@@ -439,13 +439,13 @@ export function LivingChartMarketingLanding({
               key={card.tag}
               className="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)] p-4 space-y-2"
             >
-              <span className="inline-block text-[11.5px] font-semibold text-[var(--accent-brand)]">
+              <span className="inline-block text-[length:var(--type-meta)] font-semibold text-[var(--accent-brand)]">
                 {card.tag}
               </span>
               <h4 className="font-serif text-sm sm:text-base font-bold text-[var(--text-main)] leading-snug">
                 {card.title}
               </h4>
-              <p className="text-xs leading-relaxed text-[var(--text-muted)]">
+              <p className="text-[13px] leading-[1.8] text-[var(--text-muted)]">
                 {card.desc}
               </p>
             </div>
@@ -493,7 +493,7 @@ export function NeuroSymbolicCheckupStage({
               <span style={{ color: "var(--accent-brand)" }}>{birthSens.overallInvariance}%</span>（
               {birthSens.grade}）
             </h3>
-            <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
+            <p className="text-[13px] sm:text-sm text-[var(--text-muted)] leading-[1.8]">
               點選下方誤差範圍，系統會自動在你的真太陽時（{birthSens.trueSolarTimeText}）前後進行多點測試，誠實告訴你哪些結論不受時間誤差影響。
             </p>
           </div>
@@ -562,12 +562,12 @@ export function NeuroSymbolicCheckupStage({
                   }}
                 />
               </div>
-              <p className="text-xs text-[var(--text-muted)] leading-relaxed">{f.detail}</p>
+              <p className="text-[13px] text-[var(--text-muted)] leading-[1.8]">{f.detail}</p>
             </div>
           ))}
         </div>
 
-        <div className="rounded-xl bg-[var(--accent-brand)]/8 border border-[var(--accent-brand)]/25 px-4 py-3 text-xs sm:text-sm text-[var(--text-main)] leading-relaxed">
+        <div className="rounded-xl bg-[var(--accent-brand)]/8 border border-[var(--accent-brand)]/25 px-4 py-3 text-[13px] sm:text-sm text-[var(--text-main)] leading-[1.8]">
           <strong>白話建議：</strong>
           {birthSens.rectificationHint}
         </div>
@@ -583,7 +583,7 @@ export function NeuroSymbolicCheckupStage({
           <h3 className="font-serif text-xl font-bold text-[var(--text-main)]">
             你的能量疏通關鍵在於「{baziAudit.bottleneckElement}」
           </h3>
-          <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
+          <p className="text-[13px] sm:text-sm text-[var(--text-muted)] leading-[1.8]">
             傳統算法只會靜態數五行有幾個，但真實命盤像活水一樣會互相生助與消耗。下方呈現「原始比例」經過生剋流動後的「真實餘氣」，並將調整方向拆成四個層次，避免一概而論。
           </p>
         </div>
@@ -597,7 +597,7 @@ export function NeuroSymbolicCheckupStage({
               <div className="font-serif text-lg font-bold text-[var(--text-main)]">
                 {row.element}
               </div>
-              <div className="text-[11.5px] text-[var(--text-muted)]">
+              <div className="text-[length:var(--type-meta)] text-[var(--text-muted)]">
                 原始 {row.rawPct}% → 流動後 <strong className="text-[var(--text-main)]">{row.postFlowPct}%</strong>
               </div>
               <div
@@ -608,7 +608,7 @@ export function NeuroSymbolicCheckupStage({
               >
                 {row.deltaPct >= 0 ? `流動增強 +${row.deltaPct}%` : `流動消耗 ${row.deltaPct}%`}
               </div>
-              <span className="inline-block text-[11.5px] px-2.5 py-0.5 rounded-full bg-[var(--bg-track)] text-[var(--text-main)] font-medium">
+              <span className="inline-block text-[length:var(--type-meta)] px-2.5 py-0.5 rounded-full bg-[var(--bg-track)] text-[var(--text-main)] font-medium">
                 {row.role}
               </span>
             </div>
@@ -646,21 +646,21 @@ export function NeuroSymbolicCheckupStage({
                 <span className="text-xs font-semibold text-[var(--text-main)]">
                   {layer.title}
                 </span>
-                <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-[var(--accent-brand)]/12 text-[var(--accent-brand)]">
+                <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-[var(--accent-brand)]/12 text-[var(--accent-brand)]">
                   {layer.highlight}
                 </span>
               </div>
-              <p className="text-xs leading-relaxed text-[var(--text-muted)]">{layer.body}</p>
+              <p className="text-[13px] leading-[1.8] text-[var(--text-muted)]">{layer.body}</p>
             </div>
           ))}
         </div>
 
         {baziAudit.fourLayerYongShen.diseases.length > 0 && (
           <div className="rounded-xl border border-[var(--accent-gold)]/45 bg-[var(--accent-gold)]/10 p-4 space-y-2">
-            <div className="text-xs font-bold text-[var(--accent-gold)]">
+            <div className="text-xs font-semibold text-[var(--accent-gold)]">
               系統幫你抓到的結構性盲點與解法
             </div>
-            <ul className="space-y-1.5 text-xs text-[var(--text-main)] leading-relaxed">
+            <ul className="space-y-1.5 text-[13px] text-[var(--text-main)] leading-[1.8]">
               {baziAudit.fourLayerYongShen.diseases.map((d) => (
                 <li key={d.name}>
                   <strong>
@@ -698,25 +698,25 @@ export function NeuroSymbolicCheckupStage({
 
           <div className="grid grid-cols-2 gap-3">
             <div className="rounded-xl border border-[var(--accent-brand)]/35 bg-[var(--accent-brand)]/8 p-3.5 space-y-1">
-              <div className="text-[11.5px] font-medium text-[var(--text-muted)]">
+              <div className="text-[length:var(--type-meta)] font-medium text-[var(--text-muted)]">
                 最容易聚財／聚資源的領域
               </div>
               <div className="font-serif text-lg font-bold text-[var(--accent-brand)]">
                 {zwGraph.topResourcePalace.palaceName}
               </div>
-              <div className="text-[11.5px] text-[var(--text-muted)]">
+              <div className="text-[length:var(--type-meta)] text-[var(--text-muted)]">
                 正向匯聚強度 {Math.round(zwGraph.topResourcePalace.resourceInterval[0] * 100)}%–
                 {Math.round(zwGraph.topResourcePalace.resourceInterval[1] * 100)}%
               </div>
             </div>
             <div className="rounded-xl border border-[var(--accent-cinnabar)]/35 bg-[var(--accent-cinnabar)]/8 p-3.5 space-y-1">
-              <div className="text-[11.5px] font-medium text-[var(--text-muted)]">
+              <div className="text-[length:var(--type-meta)] font-medium text-[var(--text-muted)]">
                 最容易內耗／承壓的領域
               </div>
               <div className="font-serif text-lg font-bold text-[var(--accent-cinnabar)]">
                 {zwGraph.topPressurePalace.palaceName}
               </div>
-              <div className="text-[11.5px] text-[var(--text-muted)]">
+              <div className="text-[length:var(--type-meta)] text-[var(--text-muted)]">
                 壓力聚焦強度 {Math.round(zwGraph.topPressurePalace.pressureInterval[0] * 100)}%–
                 {Math.round(zwGraph.topPressurePalace.pressureInterval[1] * 100)}%
               </div>
@@ -732,7 +732,7 @@ export function NeuroSymbolicCheckupStage({
                 {zwGraph.multiHopChains.slice(0, 3).map((chain, idx) => (
                   <li
                     key={idx}
-                    className="rounded-xl bg-[var(--bg-card-elevated)] border border-[var(--border-strong)]/55 px-3 py-2 text-xs leading-relaxed text-[var(--text-main)]"
+                    className="rounded-xl bg-[var(--bg-card-elevated)] border border-[var(--border-strong)]/55 px-3 py-2 text-[13px] leading-[1.8] text-[var(--text-main)]"
                   >
                     {chain}
                   </li>
@@ -758,7 +758,7 @@ export function NeuroSymbolicCheckupStage({
             </h4>
           </div>
 
-          <p className="text-xs sm:text-sm leading-relaxed text-[var(--text-muted)]">
+          <p className="text-[13px] sm:text-sm leading-[1.8] text-[var(--text-muted)]">
             {dsFusion.interpretation}
           </p>
 
@@ -869,7 +869,7 @@ export function ModernPsychologyWellbeingStage({
           <h3 className="font-serif text-xl font-bold text-[var(--text-main)]">
             現在的卡關，是「方向沒對齊」、「太累了」還是「老習慣又發作」？
           </h3>
-          <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
+          <p className="text-[13px] sm:text-sm text-[var(--text-muted)] leading-[1.8]">
             輕輕滑動下方三個日常選項，系統會把你的命盤壓力點與現代心理學結合，直接給你「本週最值得先改的一個小習慣」與「今天就能做的 10 分鐘微行動」。
           </p>
         </div>
@@ -982,10 +982,10 @@ export function ModernPsychologyWellbeingStage({
                   對齊度 {psychV4.valueAlignmentPct}%
                 </span>
               </div>
-              <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
+              <p className="text-[13px] sm:text-sm text-[var(--text-muted)] leading-[1.8]">
                 {psychV4.valueDiagnosis}
               </p>
-              <p className="text-xs text-[var(--text-muted)] leading-relaxed pt-1 border-t border-[var(--border-subtle)]">
+              <p className="text-[13px] text-[var(--text-muted)] leading-[1.8] pt-1 border-t border-[var(--border-subtle)]">
                 {psychV4.honestyHumilityNote}
               </p>
             </div>
@@ -1008,7 +1008,7 @@ export function ModernPsychologyWellbeingStage({
                   {psychV4.burnoutClassification}
                 </span>
               </div>
-              <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
+              <p className="text-[13px] sm:text-sm text-[var(--text-muted)] leading-[1.8]">
                 {psychV4.burnoutDiagnosis}
               </p>
             </div>
@@ -1023,7 +1023,7 @@ export function ModernPsychologyWellbeingStage({
               <div className="text-sm font-bold text-[var(--accent-brand)]">
                 {psychV4.leverageNode.title}
               </div>
-              <p className="text-xs text-[var(--text-main)] leading-relaxed">
+              <p className="text-[13px] text-[var(--text-main)] leading-[1.8]">
                 {psychV4.leverageNode.reason}
               </p>
               <div className="pt-2 border-t border-[var(--accent-brand)]/20 space-y-1 text-xs">
@@ -1057,7 +1057,7 @@ export function ModernPsychologyWellbeingStage({
             ) : (
               <ShieldCheck className="h-4 w-4 text-[var(--accent-brand)] shrink-0 mt-0.5" />
             )}
-            <div className="text-xs leading-relaxed text-[var(--text-muted)]">
+            <div className="text-[13px] leading-[1.8] text-[var(--text-muted)]">
               <strong className="text-[var(--text-main)]">
                 {psychV4.safetyAlertTriggered
                   ? "你現在看起來非常疲憊，先暫停分析、好好照顧自己："
@@ -1322,9 +1322,9 @@ export function LivingChartTheoryWhitepaper({
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           {corePrinciples.map((ax) => (
             <div key={ax.code} className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-4 space-y-1">
-              <span className="text-[11.5px] font-mono font-bold tone-gold">{ax.code}</span>
+              <span className="text-[length:var(--type-meta)] font-mono font-semibold tone-gold">{ax.code}</span>
               <div className="font-serif text-sm font-bold text-[var(--text-main)]">{ax.title}</div>
-              <p className="text-xs leading-relaxed text-[var(--text-muted)]">{ax.desc}</p>
+              <p className="text-[13px] leading-[1.8] text-[var(--text-muted)]">{ax.desc}</p>
             </div>
           ))}
         </div>
@@ -1369,12 +1369,12 @@ export function LivingChartTheoryWhitepaper({
               className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4 space-y-2"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-xs font-bold text-[var(--accent-brand)]">
+                <span className="font-mono text-xs font-semibold text-[var(--accent-brand)]">
                   {layer.code}
                 </span>
                 <div className="flex flex-wrap gap-1 justify-end">
                   {layer.tags.map((t) => (
-                    <span key={t} className="tier-tag-static text-[11.5px]">
+                    <span key={t} className="tier-tag-static text-[length:var(--type-meta)]">
                       {t}
                     </span>
                   ))}
@@ -1383,7 +1383,7 @@ export function LivingChartTheoryWhitepaper({
               <div className="font-serif text-sm font-bold text-[var(--text-main)]">
                 {layer.name}
               </div>
-              <p className="text-xs leading-relaxed text-[var(--text-muted)]">
+              <p className="text-[13px] leading-[1.8] text-[var(--text-muted)]">
                 {layer.plain}
               </p>
             </div>
@@ -1399,14 +1399,14 @@ export function LivingChartTheoryWhitepaper({
             className="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)] p-5 sm:p-6 space-y-3"
           >
             <div className="space-y-1">
-              <span className="inline-block text-[11.5px] font-semibold text-[var(--accent-brand)]">
+              <span className="inline-block text-[length:var(--type-meta)] font-semibold text-[var(--accent-brand)]">
                 {p.badge}
               </span>
               <h3 className="font-serif text-lg font-bold text-[var(--text-main)]">
                 {p.humanTitle}
               </h3>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs leading-relaxed">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-[13px] leading-[1.8]">
               <div className="rounded-xl bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)] p-3.5 space-y-1">
                 <div className="font-bold text-[var(--accent-brand)]">生活比喻</div>
                 <p className="text-[var(--text-main)]">{p.metaphor}</p>
@@ -1430,7 +1430,7 @@ export function LivingChartTheoryWhitepaper({
           <h3 className="font-serif text-base font-bold text-[var(--text-main)]">
             本機隱私與透明運算說明
           </h3>
-          <p className="text-xs leading-relaxed text-[var(--text-muted)]">
+          <p className="text-[13px] leading-[1.8] text-[var(--text-muted)]">
             為了讓日常使用更安心直覺，所有命理排盤、節律校準與身心趨勢紀錄皆於您的個人裝置端即時完成，不上傳至外部伺服器，亦無黑箱推論，您可以隨時匯出備份或一鍵清除。
           </p>
         </div>

@@ -37,7 +37,7 @@ export function HecanCounterEvidenceCard({
               {audit.overallConfidence}・{audit.confidenceScore}%
             </span>
           </div>
-          <p className="text-xs text-[var(--text-muted)] leading-relaxed">
+          <p className="text-[13px] text-[var(--text-muted)] leading-[1.8]">
             強制並列兩大東方體系的「雙盤共振」與「顯著反證（例如八字進財強但紫微財帛逢空忌）」，杜絕單盤盲點與報喜不報憂。
           </p>
         </div>
@@ -68,7 +68,7 @@ export function HecanCounterEvidenceCard({
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="font-bold text-[var(--text-main)]">{cf.label}</span>
-                <span className={`tag-slip text-[11.5px] font-bold ${pill}`}>{cf.status}</span>
+                <span className={`tag-slip text-[length:var(--type-meta)] font-semibold ${pill}`}>{cf.status}</span>
               </div>
               <p className="leading-[1.7] text-[var(--text-secondary)]">{cf.detail}</p>
             </div>
@@ -105,7 +105,7 @@ export function HecanCounterEvidenceCard({
                 <span className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
                   {item.domain}
                 </span>
-                <span className={`tag-slip text-[11.5px] font-bold ${pill}`}>
+                <span className={`tag-slip text-[length:var(--type-meta)] font-semibold ${pill}`}>
                   {item.alignment}
                 </span>
               </div>
@@ -157,7 +157,7 @@ export function HecanCounterEvidenceCard({
           <span
             key={qa.rule}
             title={qa.note}
-            className={`tag-slip text-[11.5px] font-semibold ${
+            className={`tag-slip text-[length:var(--type-meta)] font-semibold ${
               qa.passed ? "pill-jade" : "pill-gold"
             }`}
           >

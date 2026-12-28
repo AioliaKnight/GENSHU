@@ -1174,7 +1174,7 @@ export function KabbalahTree3DCanvas({
           <button
             type="button"
             onClick={onFallbackTo2D}
-            className="btn-imperial px-4 py-2 rounded-xl text-xs font-bold cursor-pointer"
+            className="btn-imperial px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer"
           >
             切換至 2D 聖典圖譜
           </button>
@@ -1209,7 +1209,7 @@ export function KabbalahTree3DCanvas({
               ref={(el) => {
                 veilLabelRefs.current[v.id] = el;
               }}
-              className="absolute top-0 left-0 px-2 py-0.5 rounded-full text-xs font-bold backdrop-blur-md border whitespace-nowrap transition-opacity"
+              className="absolute top-0 left-0 px-2 py-0.5 rounded-full text-xs font-semibold backdrop-blur-md border whitespace-nowrap transition-opacity"
               style={{
                 backgroundColor: "rgba(10, 8, 24, 0.75)",
                 borderColor: `${v.strokeColor}88`,
@@ -1284,15 +1284,15 @@ export function KabbalahTree3DCanvas({
               }`}
               style={{ opacity: 0 }}
             >
-              <span className="text-[11.5px] font-mono font-semibold opacity-80">
+              <span className="text-[length:var(--type-meta)] font-mono font-semibold opacity-80">
                 {node.isHidden ? "✦" : node.number}
               </span>
-              <span className="text-[11.5px] font-serif-editorial font-bold">
+              <span className="text-[length:var(--type-meta)] font-serif-editorial font-semibold">
                 {node.zhName}
               </span>
-              <span className="text-[11.5px] font-medium opacity-85">{node.name}</span>
+              <span className="text-[length:var(--type-meta)] font-medium opacity-85">{node.name}</span>
               {hitCount > 0 && (
-                <span className="ml-0.5 inline-flex items-center justify-center min-w-[15px] h-[15px] px-1 rounded-full bg-[#9c3d32] text-[#fbf9f4] text-xs font-bold">
+                <span className="ml-0.5 inline-flex items-center justify-center min-w-[15px] h-[15px] px-1 rounded-full bg-[#9c3d32] text-[#fbf9f4] text-xs font-semibold">
                   {hitCount}
                 </span>
               )}
@@ -1303,7 +1303,7 @@ export function KabbalahTree3DCanvas({
 
       {/* Top-Left Live HUD Badge */}
       <div className="absolute top-3 left-3 z-20 flex flex-wrap items-center gap-1.5 pointer-events-none">
-        <span className="px-2.5 py-1 rounded-md bg-[#141311]/78 backdrop-blur-md border border-[#dfc79a]/35 text-[11.5px] font-semibold text-[#dfc79a] flex items-center gap-1.5">
+        <span className="px-2.5 py-1 rounded-md bg-[#141311]/78 backdrop-blur-md border border-[#dfc79a]/35 text-[length:var(--type-meta)] font-semibold text-[#dfc79a] flex items-center gap-1.5">
           <Compass className="w-3 h-3 text-[#dfc79a]" />
           {qliphothMode
             ? "逆樹陰影 Qliphoth 3D 透視"
