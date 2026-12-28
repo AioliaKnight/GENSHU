@@ -311,7 +311,7 @@ function TarotAppShellInner() {
                       className="w-6 h-6 rounded-full object-cover border border-[var(--border-strong)] shrink-0"
                     />
                   ) : (
-                    <span className="w-6 h-6 rounded-full bg-[#284664] text-[#f7f2e8] text-[11.5px] font-semibold flex items-center justify-center shrink-0">
+                    <span className="w-6 h-6 rounded-full bg-[#284664] text-[#f7f2e8] text-[length:var(--type-meta)] font-semibold flex items-center justify-center shrink-0">
                       {userInitial}
                     </span>
                   )}
@@ -356,7 +356,7 @@ function TarotAppShellInner() {
                   type="button"
                   onClick={() => setActiveTab(item.id)}
                   aria-current={active ? "page" : undefined}
-                  className={`flex flex-col items-center justify-center gap-0.5 min-h-[42px] py-1 rounded-[3px] text-[11.5px] leading-none transition-colors touch-manipulation ${
+                  className={`flex flex-col items-center justify-center gap-0.5 min-h-[42px] py-1 rounded-[3px] text-[length:var(--type-meta)] leading-none transition-colors touch-manipulation ${
                     active
                       ? "bg-[#284664] text-[#f7f2e8] font-semibold border border-[var(--gold-on-dark)]/45"
                       : "bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] font-medium border border-transparent"
@@ -511,7 +511,7 @@ function TarotAppShellInner() {
                   <Icon className="w-[18px] h-[18px]" />
                 </span>
                 <span
-                  className={`text-[11.5px] leading-none ${
+                  className={`text-[length:var(--type-meta)] leading-none ${
                     active ? "font-semibold" : "font-medium"
                   }`}
                 >

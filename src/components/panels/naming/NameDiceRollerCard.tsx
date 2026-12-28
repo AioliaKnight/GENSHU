@@ -232,11 +232,11 @@ export function NameDiceRollerCard({
             <h4 className="font-serif-editorial font-bold text-sm sm:text-base text-[var(--text-main)]">
               命理骰子隨機取名機・古今詩詞命名大典
             </h4>
-            <span className="px-2 py-0.5 rounded-full pill-gold text-xs font-bold">
+            <span className="px-2 py-0.5 rounded-full pill-gold text-xs font-semibold">
               {NAMING_CHAR_LEXICON.length} 精選吉字 × {CLASSICAL_NAME_PAIR_DB.length} 詩詞名典
             </span>
           </div>
-          <p className="text-xs text-[var(--text-muted)] leading-relaxed">
+          <p className="text-[13px] text-[var(--text-muted)] leading-[1.8]">
             鎖定姓氏「<strong className="text-[var(--text-main)]">{surname || "林"}</strong>」、八字喜用（<strong className="tone-jade">{xiYong.join("、")}</strong>）與屬{zodiac}避忌字根，可依詩經、楚辭、唐詩、宋詞、經史子集一鍵擲骰連出 6 組實算吉名。
           </p>
         </div>
@@ -245,7 +245,7 @@ export function NameDiceRollerCard({
           <div className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg surface-elevated border border-[var(--border-subtle)] tone-gold">
             <DieFaceSvg face={batch.diceFaces[0]} rolling={rolling} size={20} />
             <DieFaceSvg face={batch.diceFaces[1]} rolling={rolling} size={20} />
-            <span className="font-mono text-[11.5px] font-bold text-[var(--text-muted)] ml-0.5">
+            <span className="font-mono text-[length:var(--type-meta)] font-semibold text-[var(--text-muted)] ml-0.5">
               {rollCount > 0 ? `第 ${rollCount} 擲` : "待擲"}
             </span>
           </div>
@@ -253,7 +253,7 @@ export function NameDiceRollerCard({
           <button
             type="button"
             onClick={() => handleRollDice(true)}
-            className="min-h-[40px] px-4 py-2 rounded-lg btn-imperial text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer touch-manipulation active:scale-[0.98]"
+            className="min-h-[40px] px-4 py-2 rounded-lg btn-imperial text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer touch-manipulation active:scale-[0.98]"
           >
             <Dices className={`w-4 h-4 ${rolling ? "animate-spin" : ""}`} />
             擲骰隨機取名
@@ -274,7 +274,7 @@ export function NameDiceRollerCard({
       {/* Corpus Source Filter (Zero horizontal-scroll: responsive wrap) */}
       <div className="space-y-1.5 text-xs">
         <div className="flex items-center justify-between gap-2 flex-wrap">
-          <span className="text-[11.5px] font-semibold text-[var(--text-muted)]">典籍來源快篩（連動擲骰與下方名典）</span>
+          <span className="text-[length:var(--type-meta)] font-semibold text-[var(--text-muted)]">典籍來源快篩（連動擲骰與下方名典）</span>
           {corpus !== "all" && (
             <span className="text-xs tone-gold font-semibold">
               已鎖定《{corpus}》典故優先出名
@@ -285,7 +285,7 @@ export function NameDiceRollerCard({
           <button
             type="button"
             onClick={() => setCorpus("all")}
-            className={`min-h-[34px] px-2.5 py-1 rounded-lg text-[11.5px] font-bold cursor-pointer touch-manipulation border transition-colors ${
+            className={`min-h-[34px] px-2.5 py-1 rounded-lg text-[length:var(--type-meta)] font-semibold cursor-pointer touch-manipulation border transition-colors ${
               corpus === "all"
                 ? "btn-imperial border-transparent"
                 : "surface-elevated border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--accent-gold)]"
@@ -301,7 +301,7 @@ export function NameDiceRollerCard({
                 type="button"
                 onClick={() => setCorpus(item.key)}
                 title={item.desc}
-                className={`min-h-[34px] px-2.5 py-1 rounded-lg text-[11.5px] font-bold cursor-pointer touch-manipulation border transition-colors ${
+                className={`min-h-[34px] px-2.5 py-1 rounded-lg text-[length:var(--type-meta)] font-semibold cursor-pointer touch-manipulation border transition-colors ${
                   corpus === item.key
                     ? "btn-imperial border-transparent"
                     : "surface-elevated border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--accent-gold)]"
@@ -317,12 +317,12 @@ export function NameDiceRollerCard({
       {/* Filter Matrix (Zero horizontal-scroll: responsive wrap & grids) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-2.5 text-xs">
         <div className="lg:col-span-6 space-y-1">
-          <div className="text-[11.5px] font-semibold text-[var(--text-muted)]">取名風格偏好</div>
+          <div className="text-[length:var(--type-meta)] font-semibold text-[var(--text-muted)]">取名風格偏好</div>
           <div className="flex flex-wrap gap-1.5">
             <button
               type="button"
               onClick={() => setStyle("all")}
-              className={`min-h-[34px] px-2.5 py-1 rounded-lg text-[11.5px] font-bold cursor-pointer touch-manipulation border transition-colors ${
+              className={`min-h-[34px] px-2.5 py-1 rounded-lg text-[length:var(--type-meta)] font-semibold cursor-pointer touch-manipulation border transition-colors ${
                 style === "all"
                   ? "btn-imperial border-transparent"
                   : "surface-elevated border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--accent-gold)]"
@@ -336,7 +336,7 @@ export function NameDiceRollerCard({
                 type="button"
                 onClick={() => setStyle(item.key)}
                 title={item.desc}
-                className={`min-h-[34px] px-2.5 py-1 rounded-lg text-[11.5px] font-bold cursor-pointer touch-manipulation border transition-colors ${
+                className={`min-h-[34px] px-2.5 py-1 rounded-lg text-[length:var(--type-meta)] font-semibold cursor-pointer touch-manipulation border transition-colors ${
                   style === item.key
                     ? "btn-imperial border-transparent"
                     : "surface-elevated border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--accent-gold)]"
@@ -349,7 +349,7 @@ export function NameDiceRollerCard({
         </div>
 
         <div className="lg:col-span-3 space-y-1">
-          <div className="text-[11.5px] font-semibold text-[var(--text-muted)]">氣質取向</div>
+          <div className="text-[length:var(--type-meta)] font-semibold text-[var(--text-muted)]">氣質取向</div>
           <div className="grid grid-cols-3 rounded-lg p-0.5 segmented-track gap-0.5">
             {(
               [
@@ -362,7 +362,7 @@ export function NameDiceRollerCard({
                 key={k}
                 type="button"
                 onClick={() => setGender(k)}
-                className={`min-h-[32px] py-1 rounded-md text-[11.5px] font-bold cursor-pointer touch-manipulation transition-colors ${
+                className={`min-h-[32px] py-1 rounded-md text-[length:var(--type-meta)] font-semibold cursor-pointer touch-manipulation transition-colors ${
                   gender === k
                     ? "surface-card text-[var(--text-main)]"
                     : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -375,7 +375,7 @@ export function NameDiceRollerCard({
         </div>
 
         <div className="lg:col-span-3 space-y-1">
-          <div className="text-[11.5px] font-semibold text-[var(--text-muted)]">字數與擲骰策略</div>
+          <div className="text-[length:var(--type-meta)] font-semibold text-[var(--text-muted)]">字數與擲骰策略</div>
           <div className="grid grid-cols-2 gap-1.5">
             <div className="grid grid-cols-2 rounded-lg p-0.5 segmented-track">
               {([2, 1] as const).map((len) => (
@@ -383,7 +383,7 @@ export function NameDiceRollerCard({
                   key={len}
                   type="button"
                   onClick={() => setNameLength(len)}
-                  className={`min-h-[32px] py-1 rounded-md text-[11.5px] font-bold cursor-pointer touch-manipulation transition-colors ${
+                  className={`min-h-[32px] py-1 rounded-md text-[length:var(--type-meta)] font-semibold cursor-pointer touch-manipulation transition-colors ${
                     nameLength === len
                       ? "surface-card text-[var(--text-main)]"
                       : "text-[var(--text-muted)]"
@@ -404,7 +404,7 @@ export function NameDiceRollerCard({
                   key={st}
                   type="button"
                   onClick={() => setStrategy(st)}
-                  className={`min-h-[32px] py-1 rounded-md text-[11.5px] font-bold cursor-pointer touch-manipulation transition-colors ${
+                  className={`min-h-[32px] py-1 rounded-md text-[length:var(--type-meta)] font-semibold cursor-pointer touch-manipulation transition-colors ${
                     strategy === st
                       ? "surface-card text-[var(--text-main)]"
                       : "text-[var(--text-muted)]"
@@ -441,12 +441,12 @@ export function NameDiceRollerCard({
                       {item.fullName}
                     </span>
                     {idx === 0 && (
-                      <span className="px-1.5 py-0.5 rounded pill-gold text-[11.5px] font-bold shrink-0">
+                      <span className="px-1.5 py-0.5 rounded pill-gold text-[length:var(--type-meta)] font-semibold shrink-0">
                         本擲首選
                       </span>
                     )}
                   </div>
-                  <span className={`px-2 py-0.5 rounded-md font-mono font-bold text-[11.5px] shrink-0 ${getScorePillClass(item.score)}`}>
+                  <span className={`px-2 py-0.5 rounded-md font-mono font-semibold text-[length:var(--type-meta)] shrink-0 ${getScorePillClass(item.score)}`}>
                     {item.score} 分
                   </span>
                 </div>
@@ -472,8 +472,8 @@ export function NameDiceRollerCard({
                 {/* Per-Character Elements & Meanings */}
                 <div className="space-y-1">
                   {item.charNotes.map((cn, ci) => (
-                    <div key={`${cn.char}-${ci}`} className="flex items-baseline gap-1.5 text-[11.5px]">
-                      <span className={`px-1.5 py-0.5 rounded font-bold text-[11.5px] shrink-0 ${EL_GLAZE_CLASS[cn.element]}`}>
+                    <div key={`${cn.char}-${ci}`} className="flex items-baseline gap-1.5 text-[length:var(--type-meta)]">
+                      <span className={`px-1.5 py-0.5 rounded font-semibold text-[length:var(--type-meta)] shrink-0 ${EL_GLAZE_CLASS[cn.element]}`}>
                         {cn.char}·{cn.element} {cn.strokes}畫
                       </span>
                       <span className="text-[var(--text-secondary)] truncate">{cn.meaning}</span>
@@ -502,7 +502,7 @@ export function NameDiceRollerCard({
                 <button
                   type="button"
                   onClick={() => onApplyName(item.givenName, item.fullName)}
-                  className="flex-1 min-h-[34px] px-2.5 py-1 rounded-lg surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-[11.5px] font-bold text-[var(--text-main)] inline-flex items-center justify-center gap-1 cursor-pointer touch-manipulation"
+                  className="flex-1 min-h-[34px] px-2.5 py-1 rounded-lg surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-[length:var(--type-meta)] font-semibold text-[var(--text-main)] inline-flex items-center justify-center gap-1 cursor-pointer touch-manipulation"
                 >
                   <Sparkles className="w-3 h-3 tone-gold" />
                   套用剖析
@@ -511,7 +511,7 @@ export function NameDiceRollerCard({
                   <button
                     type="button"
                     onClick={() => handleSaveOne(item)}
-                    className={`min-h-[34px] px-2.5 py-1 rounded-lg text-[11.5px] font-bold inline-flex items-center justify-center gap-1 cursor-pointer touch-manipulation transition-colors ${
+                    className={`min-h-[34px] px-2.5 py-1 rounded-lg text-[length:var(--type-meta)] font-semibold inline-flex items-center justify-center gap-1 cursor-pointer touch-manipulation transition-colors ${
                       isSaved
                         ? "pill-jade"
                         : "surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-jade)] text-[var(--text-secondary)]"
@@ -532,13 +532,13 @@ export function NameDiceRollerCard({
         <button
           type="button"
           onClick={() => setShowClassicalDrawer((v) => !v)}
-          className="w-full min-h-[38px] px-3 py-2 rounded-lg surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] flex items-center justify-between gap-2 text-xs font-bold text-[var(--text-main)] cursor-pointer touch-manipulation"
+          className="w-full min-h-[40px] px-3 py-2 rounded-lg surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] flex items-center justify-between gap-2 text-xs font-semibold text-[var(--text-main)] cursor-pointer touch-manipulation"
         >
           <span className="inline-flex items-center gap-1.5 text-left">
             <BookOpen className="w-3.5 h-3.5 tone-gold shrink-0" />
             瀏覽經典詩詞典故名典（符合當前條件且避開屬{zodiac}忌根：共 {classicalCatalog.length} 組）
           </span>
-          <span className="text-[11.5px] text-[var(--text-muted)] shrink-0">
+          <span className="text-[length:var(--type-meta)] text-[var(--text-muted)] shrink-0">
             {showClassicalDrawer ? "收合名典" : "展開搜尋點選"}
           </span>
         </button>
@@ -554,7 +554,7 @@ export function NameDiceRollerCard({
                   value={catalogSearch}
                   onChange={(e) => setCatalogSearch(e.target.value)}
                   placeholder="搜尋名字、詩句、出處或寓意，如：蘇軾、詩經、玉、月"
-                  className="w-full min-h-[36px] pl-8 pr-8 py-1.5 rounded-lg surface-elevated border border-[var(--border-subtle)] focus:border-[var(--accent-gold)] focus:outline-none text-xs text-[var(--text-main)] placeholder:text-[var(--text-muted)]"
+                  className="w-full min-h-[40px] pl-8 pr-8 py-1.5 rounded-lg surface-elevated border border-[var(--border-subtle)] focus:border-[var(--accent-gold)] focus:outline-none text-xs text-[var(--text-main)] placeholder:text-[var(--text-muted)]"
                 />
                 {catalogSearch && (
                   <button
@@ -567,7 +567,7 @@ export function NameDiceRollerCard({
                   </button>
                 )}
               </div>
-              <span className="text-[11.5px] font-mono text-[var(--text-muted)] shrink-0">
+              <span className="text-[length:var(--type-meta)] font-mono text-[var(--text-muted)] shrink-0">
                 顯示 {classicalCatalog.length} / {CLASSICAL_NAME_PAIR_DB.length} 組
               </span>
             </div>
@@ -592,10 +592,10 @@ export function NameDiceRollerCard({
                           {full}
                         </span>
                         <div className="flex items-center gap-1 shrink-0">
-                          <span className="px-1.5 py-0.5 rounded pill-gold text-[11.5px] font-semibold">
+                          <span className="px-1.5 py-0.5 rounded pill-gold text-[length:var(--type-meta)] font-semibold">
                             {pair.corpus}
                           </span>
-                          <span className="px-1.5 py-0.5 rounded pill-indigo text-[11.5px] font-semibold">
+                          <span className="px-1.5 py-0.5 rounded pill-indigo text-[length:var(--type-meta)] font-semibold">
                             {pair.style}
                           </span>
                         </div>

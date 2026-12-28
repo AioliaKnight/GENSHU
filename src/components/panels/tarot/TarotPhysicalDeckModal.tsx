@@ -179,7 +179,7 @@ export function TarotPhysicalDeckModal({
               <button
                 type="button"
                 onClick={handleResetAll}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg surface-elevated border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-[11.5px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)] cursor-pointer transition-colors"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg surface-elevated border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-[length:var(--type-meta)] font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)] cursor-pointer transition-colors"
               >
                 <RotateCcw className="w-3 h-3" />
                 清空重排
@@ -218,11 +218,11 @@ export function TarotPhysicalDeckModal({
             問事題目：<strong className="text-[var(--text-main)]">{questionDisplay}</strong>
           </div>
           <div className="flex items-center gap-1.5 shrink-0">
-            <span className="text-[11.5px] px-2 py-0.5 rounded-full pill-indigo font-medium">
+            <span className="text-[length:var(--type-meta)] px-2 py-0.5 rounded-full pill-indigo font-medium">
               {formationLabel}
             </span>
             {spreadId === "shadow_work" && (
-              <span className="text-[11.5px] px-2 py-0.5 rounded-full pill-gold font-medium">
+              <span className="text-[length:var(--type-meta)] px-2 py-0.5 rounded-full pill-gold font-medium">
                 22 大牌專用
               </span>
             )}
@@ -249,7 +249,7 @@ export function TarotPhysicalDeckModal({
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5 flex-wrap">
-                      <span className="text-[11.5px] font-mono font-medium px-1.5 py-0.5 rounded bg-[var(--accent-cinnabar)] text-white">
+                      <span className="text-[length:var(--type-meta)] font-mono font-medium px-1.5 py-0.5 rounded bg-[var(--accent-cinnabar)] text-white">
                         第 {safeActiveIdx + 1} 位
                       </span>
                       <span className="font-serif-editorial font-medium text-[13.5px] text-[var(--text-main)]">
@@ -257,7 +257,7 @@ export function TarotPhysicalDeckModal({
                       </span>
                       {activeCard && (
                         <span
-                          className={`text-[11.5px] px-2 py-0.5 rounded-full font-medium ${
+                          className={`text-[length:var(--type-meta)] px-2 py-0.5 rounded-full font-medium ${
                             activeSlot.isReversed ? "pill-cinnabar" : "pill-jade"
                           }`}
                         >
@@ -300,7 +300,7 @@ export function TarotPhysicalDeckModal({
                     <button
                       type="button"
                       onClick={() => handleToggleReverse(safeActiveIdx)}
-                      className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11.5px] font-medium cursor-pointer transition-colors ${
+                      className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[length:var(--type-meta)] font-medium cursor-pointer transition-colors ${
                         activeSlot.isReversed ? "pill-cinnabar" : "pill-jade"
                       }`}
                     >
@@ -310,7 +310,7 @@ export function TarotPhysicalDeckModal({
                     <button
                       type="button"
                       onClick={() => handleClearSlot(safeActiveIdx)}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-cinnabar)] text-[11.5px] text-[var(--text-secondary)] hover:tone-cinnabar cursor-pointer transition-colors"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-cinnabar)] text-[length:var(--type-meta)] text-[var(--text-secondary)] hover:tone-cinnabar cursor-pointer transition-colors"
                     >
                       <Trash2 className="w-3 h-3" />
                       移除此位

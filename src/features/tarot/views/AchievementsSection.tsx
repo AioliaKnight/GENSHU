@@ -137,7 +137,7 @@ export function AchievementsSection({
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
             <div className="w-16 h-16 rounded-[3px] bg-[#284664] border border-[var(--gold-on-dark)]/55 text-[var(--gold-on-dark)] flex flex-col items-center justify-center shrink-0">
-              <span className="text-[11.5px] font-display-latin tracking-widest opacity-85">
+              <span className="text-[length:var(--type-meta)] font-display-latin tracking-widest opacity-85">
                 LEVEL
               </span>
               <span className="text-[24px] font-display-latin font-bold leading-none mt-0.5 tabular-nums">
@@ -149,10 +149,10 @@ export function AchievementsSection({
                 <h3 className="text-[18px] font-serif-editorial font-semibold text-[var(--text-main)]">
                   {levelInfo.title}
                 </h3>
-                <span className="pill-gold text-[11.5px] tabular-nums">
+                <span className="pill-gold text-[length:var(--type-meta)] tabular-nums">
                   {unlockedCount} / {ACHIEVEMENT_DEFS.length} 枚勳章
                 </span>
-                <span className="tag-slip text-[11.5px] tabular-nums">
+                <span className="tag-slip text-[length:var(--type-meta)] tabular-nums">
                   精通指數 {masteryScore} / 100
                 </span>
               </div>
@@ -189,7 +189,7 @@ export function AchievementsSection({
         {/* Pinned Showcase Badges */}
         {state.pinnedIds.length > 0 && (
           <div className="flex flex-wrap items-center gap-2 pt-0.5">
-            <span className="text-[11.5px] text-[var(--text-muted)]">置頂展示：</span>
+            <span className="text-[length:var(--type-meta)] text-[var(--text-muted)]">置頂展示：</span>
             {state.pinnedIds.map((pid) => {
               const def = ACHIEVEMENT_DEFS.find((d) => d.id === pid);
               if (!def) return null;
@@ -199,7 +199,7 @@ export function AchievementsSection({
                   type="button"
                   onClick={() => onTogglePin?.(pid)}
                   title="點擊取消置頂"
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#284664] text-[var(--gold-on-dark)] border border-[var(--gold-on-dark)]/55 text-[11.5px] font-medium"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#284664] text-[var(--gold-on-dark)] border border-[var(--gold-on-dark)]/55 text-[length:var(--type-meta)] font-medium"
                 >
                   <Trophy className="w-3 h-3" />
                   {def.title}
@@ -219,7 +219,7 @@ export function AchievementsSection({
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1.5">
             <div className="rounded-[3px] bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] px-3 py-2 flex items-center justify-between">
-              <span className="text-[11.5px] text-[var(--text-muted)] inline-flex items-center gap-1">
+              <span className="text-[length:var(--type-meta)] text-[var(--text-muted)] inline-flex items-center gap-1">
                 <Trophy className="w-3.5 h-3.5 text-[var(--accent-gold)]" />
                 段位考最佳
               </span>
@@ -228,7 +228,7 @@ export function AchievementsSection({
               </span>
             </div>
             <div className="rounded-[3px] bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] px-3 py-2 flex items-center justify-between">
-              <span className="text-[11.5px] text-[var(--text-muted)] inline-flex items-center gap-1">
+              <span className="text-[length:var(--type-meta)] text-[var(--text-muted)] inline-flex items-center gap-1">
                 <Zap className="w-3.5 h-3.5 text-[var(--accent-cinnabar)]" />
                 閃電考最佳
               </span>
@@ -237,7 +237,7 @@ export function AchievementsSection({
               </span>
             </div>
             <div className="rounded-[3px] bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] px-3 py-2 flex items-center justify-between">
-              <span className="text-[11.5px] text-[var(--text-muted)] inline-flex items-center gap-1">
+              <span className="text-[length:var(--type-meta)] text-[var(--text-muted)] inline-flex items-center gap-1">
                 <Sparkles className="w-3.5 h-3.5 text-[var(--accent-jade)]" />
                 翻卡熟練
               </span>
@@ -246,7 +246,7 @@ export function AchievementsSection({
               </span>
             </div>
             <div className="rounded-[3px] bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] px-3 py-2 flex items-center justify-between">
-              <span className="text-[11.5px] text-[var(--text-muted)] inline-flex items-center gap-1">
+              <span className="text-[length:var(--type-meta)] text-[var(--text-muted)] inline-flex items-center gap-1">
                 <Flame className="w-3.5 h-3.5 text-[var(--accent-cinnabar)]" />
                 連續定心
               </span>
@@ -285,7 +285,7 @@ export function AchievementsSection({
                   <div className="text-[13.5px] font-semibold text-[var(--text-main)]">
                     {q.title}
                   </div>
-                  <span className="text-[11.5px] font-mono text-[var(--accent-gold)] shrink-0">
+                  <span className="text-[length:var(--type-meta)] font-mono text-[var(--accent-gold)] shrink-0">
                     +{q.xp} XP
                   </span>
                 </div>
@@ -301,7 +301,7 @@ export function AchievementsSection({
                       style={{ width: `${pct}%` }}
                     />
                   </div>
-                  <div className="text-[11.5px] text-[var(--text-muted)] tabular-nums flex justify-between">
+                  <div className="text-[length:var(--type-meta)] text-[var(--text-muted)] tabular-nums flex justify-between">
                     <span>{q.completed ? "今日已達成" : "進行中"}</span>
                     <span>
                       {q.current} / {q.goal}
@@ -327,7 +327,7 @@ export function AchievementsSection({
                 key={f.id}
                 type="button"
                 onClick={() => setCat(f.id)}
-                className={`min-h-[38px] sm:min-h-[34px] px-3 py-1.5 rounded-[4px] text-[12px] font-medium whitespace-nowrap border transition-colors touch-manipulation ${
+                className={`min-h-[40px] sm:min-h-[34px] px-3 py-1.5 rounded-[4px] text-[12px] font-medium whitespace-nowrap border transition-colors touch-manipulation ${
                   cat === f.id
                     ? "bg-[#284664] text-[#f7f2e8] border-[var(--gold-on-dark)]/45"
                     : "bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] border-[var(--border-subtle)]"
@@ -376,7 +376,7 @@ export function AchievementsSection({
                           {def.title}
                         </span>
                         <span
-                          className={`text-[11.5px] px-1.5 py-0.5 rounded border font-medium ${r.badgeCls}`}
+                          className={`text-[length:var(--type-meta)] px-1.5 py-0.5 rounded border font-medium ${r.badgeCls}`}
                         >
                           {r.label}
                         </span>
@@ -386,7 +386,7 @@ export function AchievementsSection({
                       </p>
                     </div>
                   </div>
-                  <span className="text-[11.5px] font-mono text-[var(--accent-gold)] shrink-0">
+                  <span className="text-[length:var(--type-meta)] font-mono text-[var(--accent-gold)] shrink-0">
                     +{def.xp} XP
                   </span>
                 </div>
@@ -400,7 +400,7 @@ export function AchievementsSection({
                       style={{ width: `${isUnlocked ? 100 : pct}%` }}
                     />
                   </div>
-                  <div className="text-[11.5px] text-[var(--text-muted)] tabular-nums flex justify-between">
+                  <div className="text-[length:var(--type-meta)] text-[var(--text-muted)] tabular-nums flex justify-between">
                     <span className="inline-flex items-center gap-2">
                       <span>
                         {isUnlocked
@@ -411,7 +411,7 @@ export function AchievementsSection({
                         <button
                           type="button"
                           onClick={() => onTogglePin(def.id)}
-                          className={`text-[11.5px] underline-offset-2 hover:underline ${
+                          className={`text-[length:var(--type-meta)] underline-offset-2 hover:underline ${
                             state.pinnedIds.includes(def.id)
                               ? "text-[var(--accent-gold)] font-medium"
                               : "text-[var(--text-muted)]"
@@ -438,7 +438,7 @@ export function AchievementsSection({
           <h4 className="text-[15.5px] font-serif-editorial font-semibold text-[var(--text-main)]">
             78 張牌組熟練度圖譜
           </h4>
-          <div className="flex items-center gap-3 text-[11.5px] text-[var(--text-muted)]">
+          <div className="flex items-center gap-3 text-[length:var(--type-meta)] text-[var(--text-muted)]">
             <span className="inline-flex items-center gap-1">
               <span className="w-2.5 h-2.5 rounded-sm bg-[var(--bg-reading-well)] border border-[var(--border-subtle)]" />
               未接觸
@@ -485,7 +485,7 @@ export function AchievementsSection({
                         type="button"
                         onClick={() => openAtlasCard(card.id)}
                         title={`${card.name}（${box >= 0 && prog?.reviews ? `Box ${box}` : "未接觸"}）`}
-                        className={`px-2 py-1 rounded-md border text-[11.5px] leading-none transition-transform hover:scale-105 touch-manipulation ${cls}`}
+                        className={`px-2 py-1 rounded-md border text-[length:var(--type-meta)] leading-none transition-transform hover:scale-105 touch-manipulation ${cls}`}
                       >
                         {card.name}
                       </button>

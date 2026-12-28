@@ -229,12 +229,12 @@ export function DailySkyRitualCard({
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div className="space-y-1.5 min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 text-xs font-serif-editorial font-bold tone-gold">
+            <span className="inline-flex items-center gap-1.5 text-xs font-serif-editorial font-semibold tone-gold">
               <Moon className="w-3.5 h-3.5" />
               今日天象與定心儀軌
             </span>
             {sky && (
-              <span className="text-xs px-2.5 py-0.5 rounded-lg pill-indigo font-bold tabular-metrics">
+              <span className="text-xs px-2.5 py-0.5 rounded-lg pill-indigo font-semibold tabular-metrics">
                 {sky.phaseName} {sky.illumPct}% · 月亮在{sky.moonSign}
               </span>
             )}
@@ -260,7 +260,7 @@ export function DailySkyRitualCard({
           <button
             type="button"
             onClick={() => setExpanded((v) => !v)}
-            className={`text-[11.5px] px-3 py-1.5 rounded-lg font-bold inline-flex items-center gap-1 cursor-pointer border transition-colors ${
+            className={`text-[length:var(--type-meta)] px-3 py-1.5 rounded-lg font-semibold inline-flex items-center gap-1 cursor-pointer border transition-colors ${
               expanded
                 ? "btn-imperial border-transparent"
                 : "pill-gold border-[var(--accent-gold)]/50 hover:opacity-90"
@@ -273,7 +273,7 @@ export function DailySkyRitualCard({
           <button
             type="button"
             onClick={() => onNavigate("tarot")}
-            className="text-[11.5px] px-2.5 py-1.5 rounded-lg surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] font-semibold cursor-pointer inline-flex items-center gap-1"
+            className="text-[length:var(--type-meta)] px-2.5 py-1.5 rounded-lg surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] font-semibold cursor-pointer inline-flex items-center gap-1"
           >
             <Sparkles className="w-3 h-3 tone-cinnabar" />
             每日塔羅
@@ -281,7 +281,7 @@ export function DailySkyRitualCard({
           <button
             type="button"
             onClick={() => (onOpenRunes ? onOpenRunes() : onNavigate("runes"))}
-            className="text-[11.5px] px-2.5 py-1.5 rounded-lg surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] font-semibold cursor-pointer inline-flex items-center gap-1"
+            className="text-[length:var(--type-meta)] px-2.5 py-1.5 rounded-lg surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] font-semibold cursor-pointer inline-flex items-center gap-1"
           >
             <Compass className="w-3 h-3 tone-gold" />
             盧恩神諭
@@ -289,7 +289,7 @@ export function DailySkyRitualCard({
           <button
             type="button"
             onClick={() => onNavigate("natal")}
-            className="text-[11.5px] px-2.5 py-1.5 rounded-lg surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] font-semibold cursor-pointer inline-flex items-center gap-1"
+            className="text-[length:var(--type-meta)] px-2.5 py-1.5 rounded-lg surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] font-semibold cursor-pointer inline-flex items-center gap-1"
           >
             <Orbit className="w-3 h-3 tone-indigo" />
             即時行運
@@ -297,7 +297,7 @@ export function DailySkyRitualCard({
           <button
             type="button"
             onClick={() => onNavigate("bindrune")}
-            className="text-[11.5px] px-2.5 py-1.5 rounded-lg surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] font-semibold cursor-pointer inline-flex items-center gap-1"
+            className="text-[length:var(--type-meta)] px-2.5 py-1.5 rounded-lg surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] font-semibold cursor-pointer inline-flex items-center gap-1"
           >
             <Wand2 className="w-3 h-3 tone-jade" />
             符印鎖屏
@@ -312,15 +312,15 @@ export function DailySkyRitualCard({
           <div className="lg:col-span-5 surface-elevated rounded-xl p-3.5 sm:p-4 space-y-3 border border-[var(--border-subtle)] flex flex-col justify-between">
             <div className="space-y-1">
               <div className="flex items-center justify-between gap-2">
-                <span className="font-serif-editorial font-bold text-xs sm:text-sm flex items-center gap-1.5">
+                <span className="font-serif-editorial font-semibold text-xs sm:text-sm flex items-center gap-1.5">
                   <Wind className="w-4 h-4 tone-jade" />
                   1 分鐘定心方塊呼吸（4-4-4-4）
                 </span>
-                <span className="text-[11.5px] font-mono text-[var(--text-muted)]">
+                <span className="text-[length:var(--type-meta)] font-mono text-[var(--text-muted)]">
                   {breathSeconds}s / 64s
                 </span>
               </div>
-              <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
+              <p className="text-[13px] text-[var(--text-muted)] leading-[1.8]">
                 在閱讀流年或做重大決定前，先跟隨四拍呼吸把心神拉回當下。
               </p>
             </div>
@@ -332,7 +332,7 @@ export function DailySkyRitualCard({
                   <span className="font-mono text-sm tone-cinnabar ml-2">{breathCycleSec}s</span>
                 )}
               </div>
-              <p className="text-[11.5px] text-[var(--text-muted)]">
+              <p className="text-[length:var(--type-meta)] text-[var(--text-muted)]">
                 {breathActive
                   ? BREATH_PHASES[breathPhaseIdx].cue
                   : `配合今日【${sky?.phaseName || "當下"}】能量，進行 4 輪平穩呼吸。`}
@@ -349,7 +349,7 @@ export function DailySkyRitualCard({
               <button
                 type="button"
                 onClick={() => setBreathActive((v) => !v)}
-                className="flex-1 py-2 px-3 rounded-lg btn-imperial font-bold text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                className="flex-1 py-2 px-3 rounded-lg btn-imperial font-semibold text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 {breathActive ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
                 {breathActive ? "暫停呼吸" : breathSeconds > 0 ? "繼續呼吸" : "開始 1 分鐘定心"}
@@ -374,7 +374,7 @@ export function DailySkyRitualCard({
           <div className="lg:col-span-7 surface-elevated rounded-xl p-3.5 sm:p-4 space-y-3 border border-[var(--border-subtle)]">
             <div className="space-y-1">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-serif-editorial font-bold text-xs sm:text-sm flex items-center gap-1.5">
+                <span className="font-serif-editorial font-semibold text-xs sm:text-sm flex items-center gap-1.5">
                   <BookOpen className="w-4 h-4 tone-gold" />
                   今日覺察手記（僅存於本機瀏覽器）
                 </span>
@@ -384,7 +384,7 @@ export function DailySkyRitualCard({
                   </span>
                 )}
               </div>
-              <p className="text-xs text-[var(--text-main)]/90 leading-relaxed">
+              <p className="text-[13px] text-[var(--text-main)]/90 leading-[1.8]">
                 <strong className="tone-cinnabar">今日提問：</strong>
                 {sky?.journalPrompt || "今天最想專注完成哪一件關鍵小事？"}
               </p>
@@ -392,13 +392,13 @@ export function DailySkyRitualCard({
 
             {/* Mood Check-in Pills */}
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="text-[11.5px] font-semibold text-[var(--text-muted)]">當下狀態：</span>
+              <span className="text-[length:var(--type-meta)] font-semibold text-[var(--text-muted)]">當下狀態：</span>
               {MOOD_OPTIONS.map((m) => (
                 <button
                   key={m.tag}
                   type="button"
                   onClick={() => setActiveMood(m.tag)}
-                  className={`text-[11.5px] px-2.5 py-0.5 rounded-full font-semibold cursor-pointer border transition-colors ${
+                  className={`text-[length:var(--type-meta)] px-2.5 py-0.5 rounded-full font-semibold cursor-pointer border transition-colors ${
                     activeMood === m.tag
                       ? `${m.tone} border-current`
                       : "surface-card border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -414,7 +414,7 @@ export function DailySkyRitualCard({
               value={noteInput}
               onChange={(e) => setNoteInput(e.target.value)}
               placeholder="寫下今天的一個念頭、靈感或給自己的提醒（完全私密，不上傳伺服器）..."
-              className="w-full rounded-lg px-3 py-2 text-xs mingli-field resize-none leading-relaxed"
+              className="w-full rounded-lg px-3 py-2 text-[13px] mingli-field resize-none leading-[1.8]"
             />
 
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -437,7 +437,7 @@ export function DailySkyRitualCard({
               <button
                 type="button"
                 onClick={handleSaveJournal}
-                className="px-3.5 py-1.5 rounded-lg btn-imperial font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer shrink-0"
+                className="px-3.5 py-1.5 rounded-lg btn-imperial font-semibold text-xs inline-flex items-center gap-1.5 cursor-pointer shrink-0"
               >
                 {savedToast ? <Check className="w-3.5 h-3.5" /> : <BookOpen className="w-3.5 h-3.5" />}
                 {savedToast ? "已存於本機" : "儲存今日手記"}

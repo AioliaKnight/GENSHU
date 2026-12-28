@@ -202,19 +202,19 @@ export function FlashcardLabSection({
       {/* SRS Progress Overview */}
       <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
         <div className="surface-card rounded-[3px] p-3 text-center">
-          <div className="text-[11.5px] text-[var(--text-muted)]">今日待複習</div>
+          <div className="text-[length:var(--type-meta)] text-[var(--text-muted)]">今日待複習</div>
           <div className="text-[18px] font-semibold text-[var(--accent-cinnabar)] tabular-nums mt-0.5">
             {summary.dueNow}
           </div>
         </div>
         <div className="surface-card rounded-[3px] p-3 text-center">
-          <div className="text-[11.5px] text-[var(--text-muted)]">已熟練牌面</div>
+          <div className="text-[length:var(--type-meta)] text-[var(--text-muted)]">已熟練牌面</div>
           <div className="text-[18px] font-semibold text-[var(--accent-jade)] tabular-nums mt-0.5">
             {summary.mastered} / 78
           </div>
         </div>
         <div className="surface-card rounded-[3px] p-3 text-center">
-          <div className="text-[11.5px] text-[var(--text-muted)]">本次完成</div>
+          <div className="text-[length:var(--type-meta)] text-[var(--text-muted)]">本次完成</div>
           <div className="text-[18px] font-semibold text-[var(--accent-starlight)] tabular-nums mt-0.5">
             {sessionDone}
           </div>
@@ -304,7 +304,7 @@ export function FlashcardLabSection({
             </div>
 
             {queue.length > 0 && (
-              <span className="text-[11.5px] font-mono text-[var(--text-muted)] tabular-nums">
+              <span className="text-[length:var(--type-meta)] font-mono text-[var(--text-muted)] tabular-nums">
                 {randomOrder ? "隨機洗牌" : "順序排程"} · {(cursor % queue.length) + 1} / {queue.length}
               </span>
             )}
@@ -361,7 +361,7 @@ export function FlashcardLabSection({
                       <div className="font-serif-editorial text-[16px] font-bold text-[#f7f2e8]">
                         {currentCard.roman} · {currentCard.name}
                       </div>
-                      <div className="text-[11.5px] text-[#e8d5b3]">
+                      <div className="text-[length:var(--type-meta)] text-[#e8d5b3]">
                         {isReversedPreview ? "逆位視角" : "正位視角"}
                       </div>
                     </div>
@@ -378,7 +378,7 @@ export function FlashcardLabSection({
                 >
                   <div className="space-y-2.5 overflow-y-auto no-scrollbar">
                     <div>
-                      <div className="text-[11.5px] uppercase tracking-[0.18em] font-display-latin text-[var(--accent-starlight)]">
+                      <div className="text-[length:var(--type-meta)] uppercase tracking-[0.18em] font-display-latin text-[var(--accent-starlight)]">
                         {currentCard.suitLabel} · {currentCard.roman}
                         {isReversedPreview ? " · 逆位" : " · 正位"}
                       </div>
@@ -399,7 +399,7 @@ export function FlashcardLabSection({
                         .map((kw) => (
                           <span
                             key={kw}
-                            className="px-2 py-0.5 rounded bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[11.5px] font-medium text-[var(--text-main)]"
+                            className="px-2 py-0.5 rounded bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[length:var(--type-meta)] font-medium text-[var(--text-main)]"
                           >
                             {kw}
                           </span>
@@ -413,7 +413,7 @@ export function FlashcardLabSection({
                     </p>
                   </div>
 
-                  <div className="pt-2.5 border-t border-[var(--border-subtle)] flex items-center justify-between text-[11.5px] text-[var(--text-muted)]">
+                  <div className="pt-2.5 border-t border-[var(--border-subtle)] flex items-center justify-between text-[length:var(--type-meta)] text-[var(--text-muted)]">
                     <span>記憶盒階：Lv.{currentProgress?.box ?? 0} / 5</span>
                     <span>已複習 {currentProgress?.reviews ?? 0} 次</span>
                   </div>
@@ -447,7 +447,7 @@ export function FlashcardLabSection({
                       className={`rounded-[3px] border px-2.5 py-2.5 text-center transition-colors touch-manipulation ${btn.tone}`}
                     >
                       <div className="text-[13px] font-semibold">{btn.label}</div>
-                      <div className="text-[11.5px] opacity-80 mt-0.5 tabular-nums">
+                      <div className="text-[length:var(--type-meta)] opacity-80 mt-0.5 tabular-nums">
                         {previewIntervalLabel(currentProgress, btn.grade)}
                       </div>
                     </button>

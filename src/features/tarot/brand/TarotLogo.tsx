@@ -74,7 +74,7 @@ export function TarotLogo({
   const iconPx = size === "sm" ? 24 : size === "lg" ? 46 : 36;
   const titleCls =
     size === "sm"
-      ? "text-[11.5px] tracking-[0.04em] sm:text-[12.5px] sm:tracking-[0.18em]"
+      ? "text-[length:var(--type-meta)] tracking-[0.04em] sm:text-[12.5px] sm:tracking-[0.18em]"
       : size === "lg"
       ? "text-[19px] tracking-[0.24em]"
       : "text-[15px] tracking-[0.22em]";
@@ -183,7 +183,7 @@ export function TarotLogo({
         </span>
         {variant === "horizontal" && (
           <span
-            className="mt-1 text-[11.5px] tracking-[0.2em]"
+            className="mt-1 text-[length:var(--type-meta)] tracking-[0.2em]"
             style={{
               color: onDark ? "rgba(247,243,235,0.72)" : "var(--text-muted)",
             }}

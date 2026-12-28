@@ -209,7 +209,7 @@ export function TarotRitualStage({
         <div className="surface-elevated rounded-xl px-3.5 py-3 border border-[var(--border-subtle)] space-y-3 text-xs animate-tab-enter">
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-[11.5px] font-bold text-[var(--text-muted)]">牌組：</span>
+              <span className="text-[length:var(--type-meta)] font-semibold text-[var(--text-muted)]">牌組：</span>
               <div
                 role="group"
                 aria-label="牌組張數切換"
@@ -318,7 +318,7 @@ export function TarotRitualStage({
                 <button
                   type="button"
                   onClick={() => onChangeCustomSeed("")}
-                  className="text-[11.5px] tone-cinnabar font-bold cursor-pointer"
+                  className="text-[length:var(--type-meta)] tone-cinnabar font-semibold cursor-pointer"
                 >
                   清除
                 </button>
@@ -332,7 +332,7 @@ export function TarotRitualStage({
       <div className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="px-2 py-0.5 rounded-full seal-stamp text-xs font-bold">
+            <span className="px-2 py-0.5 rounded-full seal-stamp text-xs font-semibold">
               步驟 1
             </span>
             <span className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
@@ -390,7 +390,7 @@ export function TarotRitualStage({
                 <div className="flex items-center justify-between gap-1.5">
                   <SpreadMiniDiagram count={sp.cardCount} id={sp.id} active={active} />
                   <span
-                    className={`text-[11.5px] font-mono font-bold px-1.5 py-0.5 rounded shrink-0 ${
+                    className={`text-[length:var(--type-meta)] font-mono font-semibold px-1.5 py-0.5 rounded shrink-0 ${
                       active ? "bg-black/25 text-[#fbf9f4]" : "pill-gold"
                     }`}
                   >
@@ -398,7 +398,7 @@ export function TarotRitualStage({
                   </span>
                 </div>
                 <div className="space-y-0.5 min-w-0">
-                  <div className="font-serif-editorial font-bold text-xs sm:text-[13px] truncate">
+                  <div className="font-serif-editorial font-semibold text-xs sm:text-[13px] truncate">
                     {sp.name.split("（")[0]}
                   </div>
                   <div
@@ -423,12 +423,12 @@ export function TarotRitualStage({
                 {activeSpread.name.split("（")[0]}・使用說明
               </span>
               {activeGuide && (
-                <span className="text-[11.5px] px-2 py-0.5 rounded-full pill-gold font-bold">
+                <span className="text-[length:var(--type-meta)] px-2 py-0.5 rounded-full pill-gold font-semibold">
                   {activeGuide.layoutBadge} · 共 {activeSpread.cardCount} 張
                 </span>
               )}
               {activeSpread.id === "shadow_work" && deckMode === "major22" && (
-                <span className="text-[11.5px] px-2 py-0.5 rounded-full pill-indigo font-bold">
+                <span className="text-[length:var(--type-meta)] px-2 py-0.5 rounded-full pill-indigo font-semibold">
                   已自動切換 22 張大阿爾克納
                 </span>
               )}
@@ -437,7 +437,7 @@ export function TarotRitualStage({
               <button
                 type="button"
                 onClick={() => setShowAllSlots((v) => !v)}
-                className="text-[11.5px] font-semibold tone-indigo hover:underline cursor-pointer"
+                className="text-[length:var(--type-meta)] font-semibold tone-indigo hover:underline cursor-pointer"
               >
                 {showAllSlots
                   ? "收合部分牌位"
@@ -447,7 +447,7 @@ export function TarotRitualStage({
           </div>
 
           {activeGuide && (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-[11.5px] leading-relaxed">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-[13px] leading-[1.8]">
               <div className="rounded-lg px-2.5 py-1.5 surface-card border border-[var(--border-subtle)]">
                 <strong className="tone-cinnabar mr-1">什麼時候用：</strong>
                 <span className="text-[var(--text-main)]/90">{activeGuide.bestFor}</span>
@@ -465,11 +465,11 @@ export function TarotRitualStage({
                 key={`${pos.label}-${idx}`}
                 className="flex items-start gap-2 rounded-lg px-2.5 py-1.5 surface-card border border-[var(--border-subtle)]/80"
               >
-                <span className="font-mono font-bold text-xs px-1.5 py-0.5 rounded pill-gold shrink-0 mt-0.5">
+                <span className="font-mono font-semibold text-xs px-1.5 py-0.5 rounded pill-gold shrink-0 mt-0.5">
                   #{idx + 1}
                 </span>
                 <div className="min-w-0">
-                  <div className="font-bold text-[11.5px] text-[var(--text-main)] truncate">
+                  <div className="font-semibold text-[11.5px] text-[var(--text-main)] truncate">
                     {pos.label}
                   </div>
                   <div className="text-xs text-[var(--text-muted)] leading-snug">
@@ -486,7 +486,7 @@ export function TarotRitualStage({
       <div className="space-y-3 pt-1 border-t border-[var(--border-subtle)]/75">
         <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="px-2 py-0.5 rounded-full seal-stamp text-xs font-bold">
+            <span className="px-2 py-0.5 rounded-full seal-stamp text-xs font-semibold">
               步驟 2
             </span>
             <span className="font-serif-editorial font-bold text-sm text-[var(--text-main)] flex items-center gap-1.5">
@@ -496,7 +496,7 @@ export function TarotRitualStage({
           </div>
 
           {/* Question Topic Tabs */}
-          <div className="flex flex-wrap items-center gap-1 p-0.5 rounded-xl segmented-track text-[11.5px]">
+          <div className="flex flex-wrap items-center gap-1 p-0.5 rounded-xl segmented-track text-[length:var(--type-meta)]">
             <button
               type="button"
               onClick={() => setQuestionTab("recommended")}
@@ -532,7 +532,7 @@ export function TarotRitualStage({
         {spreadId === "choice_two" && (
           <div className="rounded-xl p-3.5 surface-elevated border border-[var(--accent-gold)]/45 space-y-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-xs font-bold tone-gold">
+              <span className="text-xs font-semibold tone-gold">
                 抽牌前先鎖定選項 A 與選項 B（避免抽完反悔對調）
               </span>
               <div className="flex flex-wrap gap-1">
@@ -556,7 +556,7 @@ export function TarotRitualStage({
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <label className="space-y-1">
-                <span className="text-[11.5px] font-bold tone-cinnabar block">
+                <span className="text-[length:var(--type-meta)] font-semibold tone-cinnabar block">
                   左翼・選項 A（#2 過程 → #4 結果）
                 </span>
                 <input
@@ -568,7 +568,7 @@ export function TarotRitualStage({
                 />
               </label>
               <label className="space-y-1">
-                <span className="text-[11.5px] font-bold tone-indigo block">
+                <span className="text-[length:var(--type-meta)] font-semibold tone-indigo block">
                   右翼・選項 B（#3 過程 → #5 結果）
                 </span>
                 <input
@@ -627,11 +627,11 @@ export function TarotRitualStage({
           <div className="flex flex-col sm:flex-row sm:items-center gap-2.5">
             <div className="flex-1 min-w-0 space-y-1">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[11.5px] font-bold tone-gold">目前占卜題目</span>
+                <span className="text-[length:var(--type-meta)] font-semibold tone-gold">目前占卜題目</span>
                 <button
                   type="button"
                   onClick={() => setIsCustomEditing((v) => !v)}
-                  className="inline-flex items-center gap-1 text-[11.5px] font-semibold tone-indigo hover:underline cursor-pointer"
+                  className="inline-flex items-center gap-1 text-[length:var(--type-meta)] font-semibold tone-indigo hover:underline cursor-pointer"
                 >
                   <PencilLine className="w-3 h-3" />
                   {isCustomEditing ? "收合編輯" : "自訂或微調題目"}
@@ -678,7 +678,7 @@ export function TarotRitualStage({
                   onChangeQuestion(questionReframe.reframedQuestion);
                   toast.success("已換成更具體的問法");
                 }}
-                className="text-[11.5px] px-2.5 py-1 rounded-lg pill-indigo font-bold cursor-pointer hover:opacity-90 shrink-0"
+                className="text-[length:var(--type-meta)] px-2.5 py-1 rounded-lg pill-indigo font-semibold cursor-pointer hover:opacity-90 shrink-0"
               >
                 改用這句 →
               </button>
@@ -702,7 +702,7 @@ export function TarotRitualStage({
                   setSpreadCategory(SPREAD_CATEGORY_MAP[smartSpreadRec.spreadId] || "all");
                   toast.success(`已切換至「${smartSpreadRec.spreadName.split("（")[0]}」`);
                 }}
-                className="text-[11.5px] px-2.5 py-1 rounded-lg pill-cinnabar font-bold cursor-pointer hover:opacity-90 shrink-0"
+                className="text-[length:var(--type-meta)] px-2.5 py-1 rounded-lg pill-cinnabar font-semibold cursor-pointer hover:opacity-90 shrink-0"
               >
                 切換牌陣 →
               </button>
@@ -713,7 +713,7 @@ export function TarotRitualStage({
 
       {/* 5. Recent Saved Tarot History Pills */}
       {history.length > 0 && (
-        <div className="flex items-center gap-1.5 overflow-x-auto pt-3 border-t border-[var(--border-subtle)] no-scrollbar text-[11.5px]">
+        <div className="flex items-center gap-1.5 overflow-x-auto pt-3 border-t border-[var(--border-subtle)] no-scrollbar text-[length:var(--type-meta)]">
           <span className="text-[var(--text-muted)] shrink-0 flex items-center gap-1 font-semibold">
             <History className="w-3.5 h-3.5 tone-gold" />
             最近紀錄：

@@ -52,7 +52,7 @@ export function ZiWeiMonthlyHoroscopeCard({
           <button
             type="button"
             onClick={() => setSchoolMode("zhongzhou")}
-            className={`min-h-[38px] px-3 py-1.5 rounded-lg font-bold cursor-pointer touch-manipulation active:scale-[0.98] transition-all ${
+            className={`min-h-[40px] px-3 py-1.5 rounded-lg font-bold cursor-pointer touch-manipulation active:scale-[0.98] transition-all ${
               schoolMode === "zhongzhou"
                 ? "pill-gold"
                 : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -63,7 +63,7 @@ export function ZiWeiMonthlyHoroscopeCard({
           <button
             type="button"
             onClick={() => setSchoolMode("quanshu")}
-            className={`min-h-[38px] px-3 py-1.5 rounded-lg font-bold cursor-pointer touch-manipulation active:scale-[0.98] transition-all ${
+            className={`min-h-[40px] px-3 py-1.5 rounded-lg font-bold cursor-pointer touch-manipulation active:scale-[0.98] transition-all ${
               schoolMode === "quanshu"
                 ? "pill-indigo"
                 : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -91,7 +91,7 @@ export function ZiWeiMonthlyHoroscopeCard({
                 }`}
               />
               <span
-                className={`px-1.5 py-0.5 rounded text-[11.5px] font-bold ${
+                className={`px-1.5 py-0.5 rounded text-[length:var(--type-meta)] font-semibold ${
                   schoolMode === "quanshu" ? "pill-indigo" : "pill-gold"
                 }`}
               >
@@ -106,10 +106,10 @@ export function ZiWeiMonthlyHoroscopeCard({
                   .join(" · ")}
               </span>
             </div>
-            <p className="text-[11.5px] text-[var(--text-main)]/85 leading-relaxed">
+            <p className="text-[13px] text-[var(--text-main)]/85 leading-[1.8]">
               {horoscope.schoolComparison.schoolMethodology}
             </p>
-            <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
+            <p className="text-[13px] text-[var(--text-muted)] leading-[1.8]">
               {horoscope.schoolComparison.note}
             </p>
           </div>
@@ -117,7 +117,7 @@ export function ZiWeiMonthlyHoroscopeCard({
 
         {horoscope.schoolComparison.monthlyDiffMonths.length > 0 && (
           <div className="pt-2 border-t border-[var(--border-subtle)]/70 flex items-center gap-1.5 flex-wrap">
-            <span className="text-[11.5px] font-semibold text-[var(--text-muted)]">
+            <span className="text-[length:var(--type-meta)] font-semibold text-[var(--text-muted)]">
               本年流月四化分歧點（點擊跳轉）：
             </span>
             {horoscope.schoolComparison.monthlyDiffMonths.map((item) => {
@@ -137,7 +137,7 @@ export function ZiWeiMonthlyHoroscopeCard({
                     const slot = horoscope.months.find((m) => m.month === item.month);
                     if (slot && onSelectPalace) onSelectPalace(slot.palaceIndex);
                   }}
-                  className={`px-2 py-1 rounded-lg text-[11.5px] font-semibold border transition-all cursor-pointer touch-manipulation ${
+                  className={`px-2 py-1 rounded-lg text-[length:var(--type-meta)] font-semibold border transition-all cursor-pointer touch-manipulation ${
                     isCurrent
                       ? schoolMode === "quanshu"
                         ? "pill-indigo border-[var(--accent-indigo)]"
@@ -171,11 +171,11 @@ export function ZiWeiMonthlyHoroscopeCard({
                 <span className="font-serif-editorial font-bold text-[var(--text-main)]">
                   {fs.name}
                 </span>
-                <span className={`px-1.5 py-0.5 rounded text-[11.5px] font-bold ${pillCls}`}>
+                <span className={`px-1.5 py-0.5 rounded text-[length:var(--type-meta)] font-semibold ${pillCls}`}>
                   {fs.palaceName}（{fs.branch}）
                 </span>
               </div>
-              <p className="text-[11.5px] text-[var(--text-muted)] leading-snug">{fs.meaning}</p>
+              <p className="text-[length:var(--type-meta)] text-[var(--text-muted)] leading-snug">{fs.meaning}</p>
             </div>
           );
         })}
@@ -211,18 +211,18 @@ export function ZiWeiMonthlyHoroscopeCard({
                   : "surface-elevated border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
               }`}
             >
-              <div className="flex items-center justify-between text-[11.5px]">
+              <div className="flex items-center justify-between text-[length:var(--type-meta)]">
                 <span className="font-bold text-[var(--text-main)]">{m.monthLabel}</span>
-                <span className="font-mono text-[11.5px] text-[var(--text-muted)]">
+                <span className="font-mono text-[length:var(--type-meta)] text-[var(--text-muted)]">
                   {m.monthStem}
                   {m.monthBranch}
                 </span>
               </div>
-              <div className="text-[11.5px] font-serif-editorial font-bold tone-gold mt-1 truncate">
+              <div className="text-[11.5px] font-serif-editorial font-semibold tone-gold mt-1 truncate">
                 {m.palaceName}
               </div>
               <div className="mt-1 flex items-center gap-1 flex-wrap">
-                <span className={`px-1.5 py-0.5 rounded text-[11.5px] font-bold ${badgeTone}`}>
+                <span className={`px-1.5 py-0.5 rounded text-[length:var(--type-meta)] font-semibold ${badgeTone}`}>
                   {m.hitsNatalLu && m.hitsNatalJi
                     ? "祿忌同動"
                     : m.hitsNatalLu
@@ -233,7 +233,7 @@ export function ZiWeiMonthlyHoroscopeCard({
                 </span>
                 {m.hasSchoolDiff && (
                   <span
-                    className={`px-1.5 py-0.5 rounded text-[11.5px] font-bold ${
+                    className={`px-1.5 py-0.5 rounded text-[length:var(--type-meta)] font-semibold ${
                       schoolMode === "quanshu" ? "pill-indigo" : "pill-gold"
                     }`}
                   >
@@ -270,7 +270,7 @@ export function ZiWeiMonthlyHoroscopeCard({
               {activeSlot.monthBranch}）流月詳解・命宮落【{activeSlot.palaceName}】
             </span>
             <span
-              className={`px-1.5 py-0.5 rounded text-[11.5px] font-bold ${
+              className={`px-1.5 py-0.5 rounded text-[length:var(--type-meta)] font-semibold ${
                 schoolMode === "quanshu" ? "pill-indigo" : "pill-gold"
               }`}
             >
@@ -294,13 +294,13 @@ export function ZiWeiMonthlyHoroscopeCard({
         </div>
         <p className="leading-relaxed text-[var(--text-main)]/92">{activeSlot.verdict}</p>
         {activeSlot.schoolDiffNote && (
-          <p className="text-[11.5px] leading-relaxed text-[var(--text-main)]/85 pt-1 border-t border-[var(--border-subtle)]/70">
+          <p className="text-[13px] leading-[1.8] text-[var(--text-main)]/85 pt-1 border-t border-[var(--border-subtle)]/70">
             <span className="font-semibold tone-indigo">宗派四化差異：</span>
             {activeSlot.schoolDiffNote}
           </p>
         )}
         {activeSlot.classicalNote && (
-          <p className="text-[11.5px] leading-relaxed text-[var(--text-muted)] pt-1 border-t border-[var(--border-subtle)]/70">
+          <p className="text-[13px] leading-[1.8] text-[var(--text-muted)] pt-1 border-t border-[var(--border-subtle)]/70">
             <span className="font-semibold tone-gold">典籍理法：</span>
             {activeSlot.classicalNote}
           </p>
@@ -309,7 +309,7 @@ export function ZiWeiMonthlyHoroscopeCard({
           <button
             type="button"
             onClick={() => onSelectPalace(activeSlot.palaceIndex)}
-            className="inline-flex items-center gap-1 text-[11.5px] font-bold tone-gold hover:underline cursor-pointer"
+            className="inline-flex items-center gap-1 text-[length:var(--type-meta)] font-semibold tone-gold hover:underline cursor-pointer"
           >
             <Compass className="w-3 h-3" />
             於上方命盤高亮【{activeSlot.palaceName}】

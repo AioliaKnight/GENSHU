@@ -38,7 +38,7 @@ export function TarotFullSpreadReadingCard({
               {fullSpreadReading.spreadArchitectureTitle}
             </h3>
           </div>
-          <span className="text-xs px-2.5 py-0.5 rounded-full pill-gold font-bold">
+          <span className="text-xs px-2.5 py-0.5 rounded-full pill-gold font-semibold">
             全陣 {cards.length} 牌整合解盤
           </span>
         </div>
@@ -60,10 +60,10 @@ export function TarotFullSpreadReadingCard({
                 }`}
               >
                 <div className="flex items-center justify-between gap-2 flex-wrap">
-                  <div className="font-bold text-xs sm:text-[13px] tone-cinnabar">
+                  <div className="font-semibold text-xs sm:text-[13px] tone-cinnabar">
                     {sec.title}
                   </div>
-                  <span className="text-[11.5px] px-2 py-0.5 rounded-full pill-indigo font-bold shrink-0">
+                  <span className="text-[length:var(--type-meta)] px-2 py-0.5 rounded-full pill-indigo font-semibold shrink-0">
                     {sec.badge}
                   </span>
                 </div>
@@ -71,13 +71,13 @@ export function TarotFullSpreadReadingCard({
                   {sec.cardRefs.map((ref) => (
                     <span
                       key={ref}
-                      className="text-[11.5px] px-2 py-0.5 rounded surface-card border border-[var(--border-subtle)] text-[var(--text-secondary)] font-medium"
+                      className="text-[length:var(--type-meta)] px-2 py-0.5 rounded surface-card border border-[var(--border-subtle)] text-[var(--text-secondary)] font-medium"
                     >
                       {ref}
                     </span>
                   ))}
                 </div>
-                <p className="text-xs sm:text-[12.5px] leading-[1.82] text-[var(--text-main)]/92">
+                <p className="text-[13px] sm:text-[12.5px] leading-[1.8] text-[var(--text-main)]/92">
                   {sec.narrative}
                 </p>
               </div>
@@ -85,7 +85,7 @@ export function TarotFullSpreadReadingCard({
           </div>
         )}
 
-        <div className="rounded-xl px-3.5 py-2.5 surface-elevated border-l-3 border-[var(--accent-gold)] text-xs sm:text-[12.5px] leading-[1.8] text-[var(--text-main)]">
+        <div className="rounded-xl px-3.5 py-2.5 surface-elevated border-l-3 border-[var(--accent-gold)] text-[13px] sm:text-[12.5px] leading-[1.8] text-[var(--text-main)]">
           <strong className="tone-gold mr-1">▸ 全陣收束總結：</strong>
           {fullSpreadReading.closingSynthesis}
         </div>
@@ -100,7 +100,7 @@ export function TarotFullSpreadReadingCard({
               全牌陣逐位牌義總覽（{spreadName}）
             </h3>
           </div>
-          <span className="text-[11.5px] text-[var(--text-muted)]">
+          <span className="text-[length:var(--type-meta)] text-[var(--text-muted)]">
             點擊任一牌位可切換上方詳細鑑賞
           </span>
         </div>
@@ -139,17 +139,17 @@ export function TarotFullSpreadReadingCard({
                   <div className="min-w-0 flex-1 space-y-1.5">
                     <div className="flex flex-wrap items-center justify-between gap-1.5">
                       <div className="flex items-center gap-1.5 flex-wrap">
-                        <span className="px-1.5 py-0.5 rounded seal-stamp font-mono text-[11.5px] font-bold">
+                        <span className="px-1.5 py-0.5 rounded seal-stamp font-mono text-[length:var(--type-meta)] font-semibold">
                           #{card.positionIndex}
                         </span>
-                        <span className="font-serif-editorial font-bold text-xs sm:text-sm text-[var(--text-main)]">
+                        <span className="font-serif-editorial font-semibold text-xs sm:text-sm text-[var(--text-main)]">
                           {card.positionLabel}：{card.roman}. {card.name}（
                           {card.isReversed ? "逆位" : "正位"}）
                         </span>
                       </div>
                       <div className="flex items-center gap-1.5 flex-wrap">
                         <span
-                          className={`text-[11.5px] px-1.5 py-0.5 rounded-full font-bold ${EL_PILL[card.element]}`}
+                          className={`text-[length:var(--type-meta)] px-1.5 py-0.5 rounded-full font-semibold ${EL_PILL[card.element]}`}
                         >
                           {card.element}象
                         </span>
@@ -169,24 +169,24 @@ export function TarotFullSpreadReadingCard({
 
                     {pr ? (
                       <>
-                        <div className="text-xs font-bold tone-cinnabar leading-snug">
+                        <div className="text-xs font-semibold tone-cinnabar leading-snug">
                           {pr.positionHeadline}
                         </div>
-                        <p className="text-xs leading-[1.8] text-[var(--text-main)]/92">
+                        <p className="text-[13px] leading-[1.8] text-[var(--text-main)]/92">
                           {pr.contextualMeaning}
                         </p>
                         {pr.axisContextNote && (
-                          <div className="text-[11.5px] text-[var(--text-secondary)] leading-relaxed">
+                          <div className="text-[13px] text-[var(--text-secondary)] leading-[1.8]">
                             <span className="font-semibold tone-indigo">軸線對位：</span>
                             {pr.axisContextNote}
                           </div>
                         )}
-                        <div className="text-[11.5px] tone-jade font-semibold leading-relaxed">
+                        <div className="text-[13px] tone-jade font-semibold leading-[1.8]">
                           ▸ {pr.positionActionTip}
                         </div>
                       </>
                     ) : (
-                      <p className="text-xs leading-[1.8] text-[var(--text-main)]/92">
+                      <p className="text-[13px] leading-[1.8] text-[var(--text-main)]/92">
                         {card.interpretation}
                       </p>
                     )}
@@ -197,7 +197,7 @@ export function TarotFullSpreadReadingCard({
           })}
         </div>
 
-        <div className="pt-1 flex items-center gap-1.5 text-[11.5px] text-[var(--text-muted)]">
+        <div className="pt-1 flex items-center gap-1.5 text-[length:var(--type-meta)] text-[var(--text-muted)]">
           <BookOpen className="w-3.5 h-3.5 shrink-0 tone-gold" />
           <span>
             上方「單牌詳情」可進一步檢視每張牌的偉特原典、視線物品互動與卡巴拉生命之樹路徑。

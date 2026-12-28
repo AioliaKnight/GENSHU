@@ -41,7 +41,7 @@ export function DaLiuRenOracleSection({ activeDate }: { activeDate: Date }) {
             <h3 className="font-serif-editorial font-bold text-base sm:text-lg text-[var(--text-main)]">
               大六壬即時起課・月將加時與三傳十二將
             </h3>
-            <span className={`px-2.5 py-0.5 rounded-full text-[11.5px] font-bold ${tierPillClass}`}>
+            <span className={`px-2.5 py-0.5 rounded-full text-[length:var(--type-meta)] font-semibold ${tierPillClass}`}>
               {oracle.overallTier}
             </span>
           </div>
@@ -54,7 +54,7 @@ export function DaLiuRenOracleSection({ activeDate }: { activeDate: Date }) {
           <button
             type="button"
             onClick={() => setHourShift((n) => n + 1)}
-            className="w-full sm:w-auto min-h-[40px] px-3.5 py-1.5 rounded-xl text-xs font-bold surface-elevated border border-[var(--border-strong)]/60 hover:border-[var(--accent-gold)] inline-flex items-center justify-center gap-1.5 cursor-pointer touch-manipulation active:scale-[0.98] transition-all"
+            className="w-full sm:w-auto min-h-[40px] px-3.5 py-1.5 rounded-xl text-xs font-semibold surface-elevated border border-[var(--border-strong)]/60 hover:border-[var(--accent-gold)] inline-flex items-center justify-center gap-1.5 cursor-pointer touch-manipulation active:scale-[0.98] transition-all"
           >
             <RefreshCw className="w-3.5 h-3.5 tone-gold" />
             切換下一時辰
@@ -88,9 +88,9 @@ export function DaLiuRenOracleSection({ activeDate }: { activeDate: Date }) {
               key={q}
               type="button"
               onClick={() => setQuestion(q)}
-              className={`min-h-[40px] px-3 py-1.5 rounded-lg text-[11.5px] font-medium cursor-pointer touch-manipulation btn-tactile transition-colors border whitespace-normal text-left ${
+              className={`min-h-[40px] px-3 py-1.5 rounded-lg text-[length:var(--type-meta)] font-medium cursor-pointer touch-manipulation btn-tactile transition-colors border whitespace-normal text-left ${
                 question === q
-                  ? "pill-gold border-[var(--accent-gold)] font-bold"
+                  ? "pill-gold border-[var(--accent-gold)] font-semibold"
                   : "surface-elevated border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
               }`}
             >
@@ -134,9 +134,9 @@ export function DaLiuRenOracleSection({ activeDate }: { activeDate: Date }) {
               className="rounded-xl p-3.5 surface-elevated border border-[var(--border-subtle)] space-y-2"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[11.5px] font-bold text-[var(--text-muted)]">{tr.stage}</span>
+                <span className="text-[length:var(--type-meta)] font-semibold text-[var(--text-muted)]">{tr.stage}</span>
                 <span
-                  className={`px-2 py-0.5 rounded text-[11.5px] font-bold ${
+                  className={`px-2 py-0.5 rounded text-[length:var(--type-meta)] font-semibold ${
                     isGood ? "pill-jade" : isWarn ? "pill-cinnabar" : "pill-indigo"
                   }`}
                 >
@@ -151,11 +151,11 @@ export function DaLiuRenOracleSection({ activeDate }: { activeDate: Date }) {
                 <span className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
                   {tr.general.name}
                 </span>
-                <span className="text-[11.5px] text-[var(--text-muted)]">（{tr.general.element}）</span>
+                <span className="text-[length:var(--type-meta)] text-[var(--text-muted)]">（{tr.general.element}）</span>
               </div>
 
-              <div className="text-[11.5px] font-medium tone-indigo">{tr.general.domain}</div>
-              <p className="text-[11.5px] leading-relaxed text-[var(--text-muted)]">
+              <div className="text-[length:var(--type-meta)] font-medium tone-indigo">{tr.general.domain}</div>
+              <p className="text-[13px] leading-[1.8] text-[var(--text-muted)]">
                 {tr.general.modernAdvice}
               </p>
             </div>
@@ -181,12 +181,12 @@ export function DaLiuRenOracleSection({ activeDate }: { activeDate: Date }) {
           <button
             type="button"
             onClick={() => setShowWhy((v) => !v)}
-            className="mt-2 min-h-[40px] text-[11.5px] font-medium tone-gold cursor-pointer"
+            className="mt-2 min-h-[40px] text-[length:var(--type-meta)] font-medium tone-gold cursor-pointer"
           >
             {showWhy ? "收合為什麼這樣說" : "為什麼這樣說"}
           </button>
           {showWhy && (
-            <div className="mt-2 space-y-2 text-[11.5px] leading-relaxed text-[var(--text-muted)]">
+            <div className="mt-2 space-y-2 text-[13px] leading-[1.8] text-[var(--text-muted)]">
               {oracle.fourClassesSummary && <p>{oracle.fourClassesSummary}</p>}
               {oracle.zongmenExplanation && <p>{oracle.zongmenExplanation}</p>}
               {oracle.classicalCitation && (

@@ -355,7 +355,7 @@ export function WikiEncyclopediaClient({
                   }`}
                 >
                   {g.label}
-                  {q ? <span className="ml-1 font-mono text-[11.5px] tabular-nums">{g.id === "canon" && canonSearching ? "…" : g.hits}</span> : null}
+                  {q ? <span className="ml-1 font-mono text-[length:var(--type-meta)] tabular-nums">{g.id === "canon" && canonSearching ? "…" : g.hits}</span> : null}
                 </button>
               ))}
             </div>
@@ -376,7 +376,7 @@ export function WikiEncyclopediaClient({
                     }`}
                   >
                     {item.label.replace(/^\d+\s*/, "")}
-                    {q ? <span className="ml-0.5 font-mono text-[11.5px] tabular-nums">{hitCounts[item.id]}</span> : null}
+                    {q ? <span className="ml-0.5 font-mono text-[length:var(--type-meta)] tabular-nums">{hitCounts[item.id]}</span> : null}
                   </button>
                 ))}
               </div>
@@ -443,7 +443,7 @@ export function WikiEncyclopediaClient({
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div className="flex items-center gap-2 flex-wrap">
-                          <span className="font-mono text-[11.5px] px-1.5 py-0.5 rounded surface-elevated text-[var(--text-muted)]">
+                          <span className="font-mono text-[length:var(--type-meta)] px-1.5 py-0.5 rounded surface-elevated text-[var(--text-muted)]">
                             {p.id}
                           </span>
                           <h2 className="font-serif-editorial font-medium text-base text-[var(--text-main)]">
@@ -594,7 +594,7 @@ export function WikiEncyclopediaClient({
                       <h2 className="font-serif-editorial font-medium text-base text-[var(--text-main)]">
                         {dm.title}（{dm.axisName}）
                       </h2>
-                      <span className="tag-slip pill-indigo text-[11.5px] font-medium">本頁專論</span>
+                      <span className="tag-slip pill-indigo text-[length:var(--type-meta)] font-medium">本頁專論</span>
                     </div>
                     <ClassicalProseBlock
                       canon={dm.verse}
@@ -632,11 +632,11 @@ export function WikiEncyclopediaClient({
                         {m.fullName}
                       </Link>
                     </h2>
-                    <span className="tag-slip text-[11.5px] font-medium pill-jade">
+                    <span className="tag-slip text-[length:var(--type-meta)] font-medium pill-jade">
                       {m.energyLabel}
                     </span>
                   </div>
-                  <div className="text-[11.5px] text-[var(--text-muted)]">{m.group}</div>
+                  <div className="text-[length:var(--type-meta)] text-[var(--text-muted)]">{m.group}</div>
                   <p className="leading-relaxed text-[var(--text-secondary)]">{m.meaning}</p>
                   <p className="leading-relaxed tone-brand font-medium">{m.modernTip}</p>
                   <ClassicalProseBlock

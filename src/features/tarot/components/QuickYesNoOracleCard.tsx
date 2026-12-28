@@ -76,7 +76,7 @@ export function QuickYesNoOracleCard() {
     <section className="surface-card rounded-[3px] p-4 sm:p-5 space-y-3.5">
       <div className="flex items-center justify-between gap-2">
         <div>
-          <div className="flex items-center gap-1.5 text-[11.5px] uppercase tracking-[0.16em] font-display-latin text-[var(--gold-on-dark)] font-semibold">
+          <div className="flex items-center gap-1.5 text-[length:var(--type-meta)] uppercase tracking-[0.16em] font-display-latin text-[var(--gold-on-dark)] font-semibold">
             <Compass className="w-3.5 h-3.5" />
             QUICK YES / NO ORACLE
           </div>
@@ -152,7 +152,7 @@ export function QuickYesNoOracleCard() {
                 {drawn.card.name}
                 {drawn.reversed ? "（逆位）" : "（正位）"}
               </span>
-              <span className="text-[11.5px] text-[var(--text-muted)]">
+              <span className="text-[length:var(--type-meta)] text-[var(--text-muted)]">
                 {meta.timing}
               </span>
             </div>

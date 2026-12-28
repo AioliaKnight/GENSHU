@@ -66,12 +66,12 @@ export function PlainNarrativeCompanionCard({
             <BookOpenText className="w-4 h-4 tone-brand shrink-0" />
             {displayName} 的 {targetYear} 白話摘要
           </h3>
-          <p className="text-[11.5px] text-[var(--text-muted)]">
+          <p className="text-[length:var(--type-meta)] text-[var(--text-muted)]">
             把命盤專有名詞翻成聽得懂的日常節奏，不製造焦慮，只給清楚方向
           </p>
         </div>
         <span
-          className={`tag-slip text-[11.5px] font-semibold self-start sm:self-center shrink-0 ${
+          className={`tag-slip text-[length:var(--type-meta)] font-semibold self-start sm:self-center shrink-0 ${
             digest.pacingCalibration.isDamped ? "pill-gold" : "pill-jade"
           }`}
         >
@@ -81,7 +81,7 @@ export function PlainNarrativeCompanionCard({
 
       {/* 1. One-line Who You Are */}
       <div className="reading-well rounded-xl p-3.5 sm:p-4 space-y-1.5 border border-[var(--border-subtle)] border-l-3 border-l-[var(--accent-gold)]">
-        <div className="text-[11.5px] font-bold tracking-wider uppercase tone-gold flex items-center gap-1.5">
+        <div className="text-[length:var(--type-meta)] font-semibold tracking-wider uppercase tone-gold flex items-center gap-1.5">
           <Sparkles className="w-3.5 h-3.5 shrink-0" />
           天生底色
         </div>
@@ -93,7 +93,7 @@ export function PlainNarrativeCompanionCard({
       {/* 2. 3-Part Plain Narrative of Target Year */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
         <article className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] border-t-2 border-t-[var(--accent-brand)] space-y-1.5">
-          <div className="text-xs font-serif-editorial font-bold tone-brand flex items-center gap-1.5">
+          <div className="text-xs font-serif-editorial font-semibold tone-brand flex items-center gap-1.5">
             <Compass className="w-3.5 h-3.5 shrink-0" />
             01 · 今年整體體感
           </div>
@@ -103,7 +103,7 @@ export function PlainNarrativeCompanionCard({
         </article>
 
         <article className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] border-t-2 border-t-[var(--accent-cinnabar)] space-y-1.5">
-          <div className="text-xs font-serif-editorial font-bold tone-cinnabar flex items-center gap-1.5">
+          <div className="text-xs font-serif-editorial font-semibold tone-cinnabar flex items-center gap-1.5">
             <Activity className="w-3.5 h-3.5 shrink-0" />
             02 · 最容易有感的轉折點
           </div>
@@ -113,7 +113,7 @@ export function PlainNarrativeCompanionCard({
         </article>
 
         <article className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] border-t-2 border-t-[var(--accent-jade)] space-y-1.5">
-          <div className="text-xs font-serif-editorial font-bold tone-jade flex items-center gap-1.5">
+          <div className="text-xs font-serif-editorial font-semibold tone-jade flex items-center gap-1.5">
             <TrendingUp className="w-3.5 h-3.5 shrink-0" />
             03 · 今年最划算的一件事
           </div>
@@ -130,7 +130,7 @@ export function PlainNarrativeCompanionCard({
         }`}
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="font-serif-editorial font-bold text-xs sm:text-[13px] text-[var(--text-main)] flex items-center gap-1.5">
+          <div className="font-serif-editorial font-semibold text-xs sm:text-[13px] text-[var(--text-main)] flex items-center gap-1.5">
             {digest.pacingCalibration.isDamped ? (
               <Gauge className="w-3.5 h-3.5 tone-gold shrink-0" />
             ) : (
@@ -138,7 +138,7 @@ export function PlainNarrativeCompanionCard({
             )}
             節奏校準：{digest.pacingCalibration.headline}
           </div>
-          <span className="font-mono text-[11.5px] font-bold tag-neutral">
+          <span className="font-mono text-[length:var(--type-meta)] font-semibold tag-neutral">
             目前餘裕度 {dampingPct}%
           </span>
         </div>
@@ -156,7 +156,7 @@ export function PlainNarrativeCompanionCard({
         <p className="text-[12.5px] sm:text-[13px] leading-[1.82] text-[var(--text-main)]/92">
           {digest.pacingCalibration.plainAdvice}
         </p>
-        <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
+        <p className="text-[13px] text-[var(--text-muted)] leading-[1.8]">
           {digest.pacingCalibration.tierNote}
         </p>
       </div>
@@ -166,10 +166,10 @@ export function PlainNarrativeCompanionCard({
         <div className="surface-elevated rounded-xl p-3.5 sm:p-4 border border-[var(--border-subtle)] space-y-3">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <div className="text-xs font-serif-editorial font-bold text-[var(--text-main)]">
+              <div className="text-xs font-serif-editorial font-semibold text-[var(--text-main)]">
                 本盤四大關鍵詞・白話翻譯對照
               </div>
-              <p className="text-[11.5px] text-[var(--text-muted)]">
+              <p className="text-[length:var(--type-meta)] text-[var(--text-muted)]">
                 點選任一項目，直接把盤面專有名詞翻譯成日常白話與做法
               </p>
             </div>
@@ -181,7 +181,7 @@ export function PlainNarrativeCompanionCard({
                     key={item.key}
                     type="button"
                     onClick={() => setActiveJargonKey(item.key)}
-                    className={`px-2.5 py-1 rounded-lg text-[11.5px] font-semibold cursor-pointer transition-colors touch-manipulation ${
+                    className={`px-2.5 py-1 rounded-lg text-[length:var(--type-meta)] font-semibold cursor-pointer transition-colors touch-manipulation ${
                       isActive
                         ? "btn-imperial"
                         : "surface-card border border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -199,7 +199,7 @@ export function PlainNarrativeCompanionCard({
               <span className="font-serif-editorial font-bold text-[13px] tone-brand">
                 {activeJargon.label}
               </span>
-              <span className="tag-neutral font-mono text-[11.5px]">
+              <span className="tag-neutral font-mono text-[length:var(--type-meta)]">
                 你的盤面：{activeJargon.yourChartValue}
               </span>
             </div>
@@ -223,16 +223,16 @@ export function PlainNarrativeCompanionCard({
               <span className="font-serif-editorial font-bold text-[var(--text-main)]">
                 近三年轉折高峰：{peakNode.year} {peakNode.ganZhi}
               </span>
-              <span className="text-xs px-1.5 py-0.5 rounded font-mono font-bold pill-gold">
+              <span className="text-xs px-1.5 py-0.5 rounded font-mono font-semibold pill-gold">
                 動能 {peakNode.score} · {peakNode.badge}
               </span>
               {peakNode.year === targetYear && (
-                <span className="text-[11.5px] px-1.5 py-0.5 rounded pill-jade font-bold">
+                <span className="text-[length:var(--type-meta)] px-1.5 py-0.5 rounded pill-jade font-semibold">
                   即為今年
                 </span>
               )}
             </div>
-            <p className="text-[11.5px] leading-relaxed text-[var(--text-secondary)]">
+            <p className="text-[13px] leading-[1.8] text-[var(--text-secondary)]">
               {peakNode.plainSummary}
             </p>
           </div>
@@ -240,7 +240,7 @@ export function PlainNarrativeCompanionCard({
             <button
               type="button"
               onClick={onJumpStrategy}
-              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg btn-secondary text-[11.5px] font-semibold cursor-pointer touch-manipulation shrink-0 self-start sm:self-center"
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg btn-secondary text-[length:var(--type-meta)] font-semibold cursor-pointer touch-manipulation shrink-0 self-start sm:self-center"
             >
               展開完整三年藍圖
               <ArrowRight className="w-3.5 h-3.5" />

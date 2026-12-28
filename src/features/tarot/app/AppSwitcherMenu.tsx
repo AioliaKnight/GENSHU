@@ -110,7 +110,7 @@ export function AppSwitcherMenu({ mode }: AppSwitcherMenuProps) {
                   </div>
                 </div>
               </div>
-              <span className="pill-indigo text-[11.5px] shrink-0">使用中</span>
+              <span className="pill-indigo text-[length:var(--type-meta)] shrink-0">使用中</span>
             </div>
 
             {/* Seamless Mode Switch */}
@@ -170,7 +170,7 @@ export function AppSwitcherMenu({ mode }: AppSwitcherMenuProps) {
 
             {/* Quick Jump to Parent GENSHU Studios */}
             <div className="pt-2.5 border-t border-[var(--border-subtle)]">
-              <div className="px-1 pb-2 text-[11.5px] font-medium tracking-[0.14em] uppercase text-[var(--text-muted)]">
+              <div className="px-1 pb-2 text-[length:var(--type-meta)] font-medium tracking-[0.14em] uppercase text-[var(--text-muted)]">
                 玄樞母站功能直達
               </div>
               <div className="grid grid-cols-2 gap-2">

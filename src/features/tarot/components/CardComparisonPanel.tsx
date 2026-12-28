@@ -100,7 +100,7 @@ export function CardComparisonPanel({
     <section className="surface-card rounded-[3px] border border-[var(--gold-on-dark)]/55 p-4 sm:p-5 space-y-4">
       <div className="flex items-start justify-between gap-2">
         <div>
-          <p className="text-[11.5px] uppercase tracking-[0.2em] font-display-latin text-[var(--accent-starlight)]">
+          <p className="text-[length:var(--type-meta)] uppercase tracking-[0.2em] font-display-latin text-[var(--accent-starlight)]">
             CARD COMPARISON LAB
           </p>
           <h3 className="text-[16.5px] font-serif-editorial font-semibold text-[var(--text-main)] mt-0.5 inline-flex items-center gap-1.5">
@@ -232,12 +232,12 @@ export function CardComparisonPanel({
                     >
                       {col.card.name}
                     </button>
-                    <span className="text-[11.5px] text-[var(--text-muted)]">
+                    <span className="text-[length:var(--type-meta)] text-[var(--text-muted)]">
                       {col.card.astro}
                     </span>
                   </div>
 
-                  <div className="flex flex-wrap gap-1.5 text-[11.5px]">
+                  <div className="flex flex-wrap gap-1.5 text-[length:var(--type-meta)]">
                     <span className="px-2 py-0.5 rounded-md bg-[#284664] text-[#f7f2e8] font-medium">
                       {TAROT_YES_NO_LABEL[polarityKey]}
                     </span>

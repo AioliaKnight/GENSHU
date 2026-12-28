@@ -288,7 +288,7 @@ export function DailyAlmanacDeepCard({
             <h3 className="font-serif-editorial font-bold text-sm sm:text-base text-[var(--text-main)]">
               深度黃曆神煞・財喜方位與個人生肖沖煞（{info.dateStr} · {info.dayGanZhi}日）
             </h3>
-            <span className={`px-2.5 py-0.5 rounded-full text-[11.5px] font-bold ${relPill}`}>
+            <span className={`px-2.5 py-0.5 rounded-full text-[length:var(--type-meta)] font-semibold ${relPill}`}>
               屬{rel.userZodiac}：{rel.status}
             </span>
           </div>
@@ -299,7 +299,7 @@ export function DailyAlmanacDeepCard({
           <button
             type="button"
             onClick={() => exportDailyAlmanacCardPng(info, gods, "celadon")}
-            className="text-[11.5px] px-2.5 py-1.5 rounded-md bg-[#3a6d66] text-[#f8f5ee] hover:bg-[#315f59] border border-[#3a6d66] font-semibold inline-flex items-center gap-1 cursor-pointer transition-colors"
+            className="text-[length:var(--type-meta)] px-2.5 py-1.5 rounded-md bg-[#3a6d66] text-[#f8f5ee] hover:bg-[#315f59] border border-[#3a6d66] font-semibold inline-flex items-center gap-1 cursor-pointer transition-colors"
           >
             <Download className="w-3 h-3 text-[#dfc79a]" />
             青瓷底日曆卡
@@ -307,7 +307,7 @@ export function DailyAlmanacDeepCard({
           <button
             type="button"
             onClick={() => exportDailyAlmanacCardPng(info, gods, "xuan")}
-            className="text-[11.5px] px-2.5 py-1.5 rounded-md btn-secondary font-semibold inline-flex items-center gap-1 cursor-pointer"
+            className="text-[length:var(--type-meta)] px-2.5 py-1.5 rounded-md btn-secondary font-semibold inline-flex items-center gap-1 cursor-pointer"
           >
             <Download className="w-3 h-3 tone-brand" />
             白底宣紙卡
@@ -315,7 +315,7 @@ export function DailyAlmanacDeepCard({
           <button
             type="button"
             onClick={() => exportDailyAlmanacCardPng(info, gods, "obsidian")}
-            className="text-[11.5px] px-2.5 py-1.5 rounded-md btn-obsidian-gold font-semibold inline-flex items-center gap-1 cursor-pointer"
+            className="text-[length:var(--type-meta)] px-2.5 py-1.5 rounded-md btn-obsidian-gold font-semibold inline-flex items-center gap-1 cursor-pointer"
           >
             <Download className="w-3 h-3 text-[#dfc79a]" />
             黑底鎏金卡
@@ -338,17 +338,17 @@ export function DailyAlmanacDeepCard({
             <Sparkles className="w-3.5 h-3.5 tone-gold" />
             {info.xiu28}（{info.xiuLuck}）
           </div>
-          <div className="text-[11.5px] text-[var(--text-muted)]">
+          <div className="text-[length:var(--type-meta)] text-[var(--text-muted)]">
             {gods.mansion.group} · 沖{info.chongDesc} · 煞{info.shaDir}
           </div>
-          <div className="text-[11.5px] tone-brand font-medium leading-snug">
+          <div className="text-[length:var(--type-meta)] tone-brand font-medium leading-snug">
             ▸ {gods.mansion.modernTip}
           </div>
         </div>
 
         <div className="rounded-xl p-3 surface-elevated border border-[var(--border-subtle)] space-y-1">
           <div className="text-xs text-[var(--text-muted)]">彭祖百忌提醒</div>
-          <div className="text-[11.5px] text-[var(--text-main)]/90 leading-relaxed space-y-0.5">
+          <div className="text-[13px] text-[var(--text-main)]/90 leading-[1.8] space-y-0.5">
             <div>{gods.pengzuGan}</div>
             <div>{gods.pengzuZhi}</div>
           </div>
@@ -359,7 +359,7 @@ export function DailyAlmanacDeepCard({
             <ShieldAlert className="w-3 h-3 tone-cinnabar" />
             今日胎神占方
           </div>
-          <div className="text-[11.5px] text-[var(--text-main)]/90 leading-relaxed">
+          <div className="text-[13px] text-[var(--text-main)]/90 leading-[1.8]">
             {info.taiShen}
           </div>
         </div>

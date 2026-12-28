@@ -744,7 +744,7 @@ export function AcademyView() {
       <div className="surface-card rounded-[3px] p-3.5 sm:p-5 space-y-3 sm:space-y-3.5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <p className="text-[11.5px] uppercase tracking-[0.2em] font-display-latin text-[var(--accent-starlight)]">
+            <p className="text-[length:var(--type-meta)] uppercase tracking-[0.2em] font-display-latin text-[var(--accent-starlight)]">
               TAROT ACADEMY
             </p>
             <h2 className="text-[18px] sm:text-[19px] font-serif-editorial font-semibold text-[var(--text-main)] mt-0.5 leading-snug">
@@ -760,7 +760,7 @@ export function AcademyView() {
               <div className="text-[12.5px] font-semibold text-[var(--text-main)] leading-tight">
                 {mastery.title}
               </div>
-              <div className="text-[11.5px] text-[var(--text-muted)] tabular-nums">
+              <div className="text-[length:var(--type-meta)] text-[var(--text-muted)] tabular-nums">
                 累計答對 {quizStats.correct} / {mastery.nextGoal} 題
               </div>
             </div>
@@ -787,14 +787,14 @@ export function AcademyView() {
                 <button
                   type="button"
                   onClick={() => openAtlasCard(todayDecan.cardId)}
-                  className="px-2.5 h-7 rounded-[4px] border border-[var(--border-strong)] bg-[var(--bg-card)] text-[11.5px] font-medium text-[var(--text-main)] hover:border-[var(--accent-starlight)] transition-colors touch-manipulation"
+                  className="px-2.5 h-7 rounded-[4px] border border-[var(--border-strong)] bg-[var(--bg-card)] text-[length:var(--type-meta)] font-medium text-[var(--text-main)] hover:border-[var(--accent-starlight)] transition-colors touch-manipulation"
                 >
                   看牌典
                 </button>
                 <button
                   type="button"
                   onClick={() => setSection("decans")}
-                  className="px-2.5 h-7 rounded-[4px] bg-[#284664] hover:bg-[#315477] text-[#f7f2e8] text-[11.5px] font-medium transition-colors touch-manipulation"
+                  className="px-2.5 h-7 rounded-[4px] bg-[#284664] hover:bg-[#315477] text-[#f7f2e8] text-[length:var(--type-meta)] font-medium transition-colors touch-manipulation"
                 >
                   進入旬度輪
                 </button>
@@ -852,7 +852,7 @@ export function AcademyView() {
                       <div className="text-[15px] font-semibold text-[var(--text-main)]">
                         {p.title}
                       </div>
-                      <span className="tag-slip text-[11.5px] shrink-0">{p.count}</span>
+                      <span className="tag-slip text-[length:var(--type-meta)] shrink-0">{p.count}</span>
                     </div>
                     <div className="text-[12px] text-[var(--accent-starlight)] mt-0.5">
                       {p.element}
@@ -877,7 +877,7 @@ export function AcademyView() {
                   className="rounded-[3px] bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-4 flex flex-col justify-between gap-3"
                 >
                   <div className="space-y-1.5">
-                    <div className="text-[11.5px] font-mono text-[var(--accent-starlight)] tracking-wider">
+                    <div className="text-[length:var(--type-meta)] font-mono text-[var(--accent-starlight)] tracking-wider">
                       {stage.range}
                     </div>
                     <div className="text-[14.5px] font-semibold text-[var(--text-main)]">
@@ -962,7 +962,7 @@ export function AcademyView() {
                     <span className="text-[14.5px] font-semibold text-[var(--text-main)]">
                       {c.rank}
                     </span>
-                    <span className="pill-gold text-[11.5px]">{c.role}</span>
+                    <span className="pill-gold text-[length:var(--type-meta)]">{c.role}</span>
                   </div>
                   <p className="text-[13.5px] leading-[1.7] text-[var(--text-secondary)]">
                     {c.energy}
@@ -1024,7 +1024,7 @@ export function AcademyView() {
                       <h4 className="text-[16px] font-serif-editorial font-semibold text-[var(--text-main)]">
                         {sp.title}
                       </h4>
-                      <span className="pill-gold text-[11.5px]">{sp.countLabel}</span>
+                      <span className="pill-gold text-[length:var(--type-meta)]">{sp.countLabel}</span>
                     </div>
                     <p className="text-[13.5px] leading-[1.75] text-[var(--text-secondary)]">
                       {sp.whenToUse}
@@ -1094,25 +1094,25 @@ export function AcademyView() {
           {/* Stats & Mastery Strip */}
           <div className="grid grid-cols-4 gap-2 sm:gap-3">
             <div className="surface-card rounded-[3px] p-3 text-center">
-              <div className="text-[11.5px] text-[var(--text-muted)]">已練習</div>
+              <div className="text-[length:var(--type-meta)] text-[var(--text-muted)]">已練習</div>
               <div className="text-[17px] font-semibold text-[var(--text-main)] tabular-nums mt-0.5">
                 {quizStats.answered}
               </div>
             </div>
             <div className="surface-card rounded-[3px] p-3 text-center">
-              <div className="text-[11.5px] text-[var(--text-muted)]">正確率</div>
+              <div className="text-[length:var(--type-meta)] text-[var(--text-muted)]">正確率</div>
               <div className="text-[17px] font-semibold text-[var(--accent-jade)] tabular-nums mt-0.5">
                 {accuracyPct}%
               </div>
             </div>
             <div className="surface-card rounded-[3px] p-3 text-center">
-              <div className="text-[11.5px] text-[var(--text-muted)]">目前連對</div>
+              <div className="text-[length:var(--type-meta)] text-[var(--text-muted)]">目前連對</div>
               <div className="text-[17px] font-semibold text-[var(--accent-starlight)] tabular-nums mt-0.5">
                 {quizStats.streak}
               </div>
             </div>
             <div className="surface-card rounded-[3px] p-3 text-center">
-              <div className="text-[11.5px] text-[var(--text-muted)]">最佳紀錄</div>
+              <div className="text-[length:var(--type-meta)] text-[var(--text-muted)]">最佳紀錄</div>
               <div className="text-[17px] font-semibold text-[var(--accent-gold)] tabular-nums mt-0.5">
                 {quizStats.bestStreak}
               </div>
@@ -1129,7 +1129,7 @@ export function AcademyView() {
                       {activeModeMeta.label}
                     </span>
                     {activeBankProgress && (
-                      <span className="text-[11.5px] font-mono text-[var(--accent-starlight)] bg-[var(--bg-card)] border border-[var(--border-subtle)] px-2 py-0.5 rounded-full tabular-nums">
+                      <span className="text-[length:var(--type-meta)] font-mono text-[var(--accent-starlight)] bg-[var(--bg-card)] border border-[var(--border-subtle)] px-2 py-0.5 rounded-full tabular-nums">
                         {randomQuizOrder ? "隨機" : "順序"} · 第 {activeBankProgress.current} / {activeBankProgress.total} 題
                       </span>
                     )}
@@ -1142,7 +1142,7 @@ export function AcademyView() {
                 <button
                   type="button"
                   onClick={() => setModePickerOpen((v) => !v)}
-                  className="sm:hidden inline-flex items-center gap-1 px-2.5 min-h-[36px] rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card)] text-[12px] font-medium text-[var(--text-main)] shrink-0 touch-manipulation"
+                  className="sm:hidden inline-flex items-center gap-1 px-2.5 min-h-[40px] rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-card)] text-[12px] font-medium text-[var(--text-main)] shrink-0 touch-manipulation"
                 >
                   切換模式
                   {modePickerOpen ? (
@@ -1157,7 +1157,7 @@ export function AcademyView() {
               <div className={`${modePickerOpen ? "block" : "hidden"} sm:block space-y-2`}>
                 {QUIZ_MODE_GROUPS.map((group) => (
                   <div key={group.title} className="flex flex-wrap items-center gap-1.5">
-                    <span className="text-[11.5px] font-medium text-[var(--text-muted)] w-14 shrink-0">
+                    <span className="text-[length:var(--type-meta)] font-medium text-[var(--text-muted)] w-14 shrink-0">
                       {group.title}
                     </span>
                     {group.ids.map((id) => {
@@ -1318,7 +1318,7 @@ export function AcademyView() {
                 </div>
 
                 <div className="flex items-center gap-3 ml-auto">
-                  <span className="hidden lg:inline text-[11.5px] text-[var(--text-muted)]">
+                  <span className="hidden lg:inline text-[length:var(--type-meta)] text-[var(--text-muted)]">
                     快捷鍵 1–4 作答 · Enter 下一題
                   </span>
                   {quizStats.answered > 0 && (
@@ -1366,7 +1366,7 @@ export function AcademyView() {
                 <div className="flex-1 w-full space-y-3.5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="pill-gold text-[11.5px]">
+                      <span className="pill-gold text-[length:var(--type-meta)]">
                         {difficulty === "master"
                           ? "大師盲測・同花色高混淆"
                           : difficulty === "advanced"
@@ -1374,7 +1374,7 @@ export function AcademyView() {
                           : "標準入門"}
                       </span>
                       {reviewMistakesOnly && (
-                        <span className="pill-cinnabar text-[11.5px]">錯題強化中</span>
+                        <span className="pill-cinnabar text-[length:var(--type-meta)]">錯題強化中</span>
                       )}
                     </div>
                     {!selectedChoice && (
@@ -1430,7 +1430,7 @@ export function AcademyView() {
                         >
                           <div className="flex items-center gap-2.5 min-w-0">
                             <span
-                              className={`w-6 h-6 rounded-full border text-[11.5px] font-mono font-semibold flex items-center justify-center shrink-0 transition-colors ${badgeCls}`}
+                              className={`w-6 h-6 rounded-full border text-[length:var(--type-meta)] font-mono font-semibold flex items-center justify-center shrink-0 transition-colors ${badgeCls}`}
                             >
                               {OPTION_LETTERS[idx]}
                             </span>
@@ -1531,7 +1531,7 @@ export function AcademyView() {
 
                     <div className="flex-1 min-w-[240px] space-y-2">
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="pill-gold text-[11.5px]">
+                        <span className="pill-gold text-[length:var(--type-meta)]">
                           {comboQuiz.difficulty === "master" ? "大師雙牌推演" : "進階雙牌交互"}
                         </span>
                         {!selectedChoice && (
@@ -1599,7 +1599,7 @@ export function AcademyView() {
                         >
                           <div className="flex items-start gap-2.5">
                             <span
-                              className={`w-6 h-6 mt-0.5 rounded-full border text-[11.5px] font-mono font-semibold flex items-center justify-center shrink-0 transition-colors ${badgeCls}`}
+                              className={`w-6 h-6 mt-0.5 rounded-full border text-[length:var(--type-meta)] font-mono font-semibold flex items-center justify-center shrink-0 transition-colors ${badgeCls}`}
                             >
                               {OPTION_LETTERS[idx]}
                             </span>
@@ -1666,9 +1666,9 @@ export function AcademyView() {
                   <div className="flex-1 w-full space-y-3">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="tag-slip text-[11.5px]">{scenarioQuiz.category}</span>
+                        <span className="tag-slip text-[length:var(--type-meta)]">{scenarioQuiz.category}</span>
                         <span
-                          className={`text-[11.5px] ${
+                          className={`text-[length:var(--type-meta)] ${
                             scenarioQuiz.difficulty === "master" ? "pill-cinnabar" : "pill-gold"
                           }`}
                         >
@@ -1729,7 +1729,7 @@ export function AcademyView() {
                           >
                             <div className="flex items-start gap-2.5">
                               <span
-                                className={`w-6 h-6 mt-0.5 rounded-full border text-[11.5px] font-mono font-semibold flex items-center justify-center shrink-0 transition-colors ${badgeCls}`}
+                                className={`w-6 h-6 mt-0.5 rounded-full border text-[length:var(--type-meta)] font-mono font-semibold flex items-center justify-center shrink-0 transition-colors ${badgeCls}`}
                               >
                                 {OPTION_LETTERS[idx]}
                               </span>
@@ -1790,9 +1790,9 @@ export function AcademyView() {
                   <div className="flex-1 w-full space-y-3">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="pill-indigo text-[11.5px]">{symbolQuiz.category}</span>
+                        <span className="pill-indigo text-[length:var(--type-meta)]">{symbolQuiz.category}</span>
                         <span
-                          className={`text-[11.5px] ${
+                          className={`text-[length:var(--type-meta)] ${
                             symbolQuiz.difficulty === "master" ? "pill-cinnabar" : "pill-gold"
                           }`}
                         >
@@ -1850,7 +1850,7 @@ export function AcademyView() {
                           >
                             <div className="flex items-start gap-2.5">
                               <span
-                                className={`w-6 h-6 mt-0.5 rounded-full border text-[11.5px] font-mono font-semibold flex items-center justify-center shrink-0 transition-colors ${badgeCls}`}
+                                className={`w-6 h-6 mt-0.5 rounded-full border text-[length:var(--type-meta)] font-mono font-semibold flex items-center justify-center shrink-0 transition-colors ${badgeCls}`}
                               >
                                 {OPTION_LETTERS[idx]}
                               </span>
@@ -1924,19 +1924,19 @@ export function AcademyView() {
                               : isCourt
                                 ? "pill-gold"
                                 : "pill-indigo"
-                          } text-[11.5px]`}
+                          } text-[length:var(--type-meta)]`}
                         >
                           {isIntruder ? `找碴避坑 · ${activeQ.category}` : activeQ.category}
                         </span>
                         <span
-                          className={`text-[11.5px] ${
+                          className={`text-[length:var(--type-meta)] ${
                             activeQ.difficulty === "master" ? "pill-cinnabar" : "tag-slip"
                           }`}
                         >
                           {activeQ.difficulty === "master" ? "大師檢定題" : "進階實戰"}
                         </span>
                         {isIntruder && (
-                          <span className="text-[11.5px] text-[#b04038] font-medium">
+                          <span className="text-[length:var(--type-meta)] text-[#b04038] font-medium">
                             請選出 1 句有偏差或過度武斷的解讀
                           </span>
                         )}
@@ -1999,7 +1999,7 @@ export function AcademyView() {
                           >
                             <div className="flex items-start gap-2.5">
                               <span
-                                className={`w-6 h-6 mt-0.5 rounded-full border text-[11.5px] font-mono font-semibold flex items-center justify-center shrink-0 transition-colors ${badgeCls}`}
+                                className={`w-6 h-6 mt-0.5 rounded-full border text-[length:var(--type-meta)] font-mono font-semibold flex items-center justify-center shrink-0 transition-colors ${badgeCls}`}
                               >
                                 {OPTION_LETTERS[idx]}
                               </span>
@@ -2183,7 +2183,7 @@ export function AcademyView() {
                               >
                                 <div className="flex items-start gap-2.5">
                                   <span
-                                    className={`w-6 h-6 mt-0.5 rounded-full border text-[11.5px] font-mono font-semibold flex items-center justify-center shrink-0 transition-colors ${badgeCls}`}
+                                    className={`w-6 h-6 mt-0.5 rounded-full border text-[length:var(--type-meta)] font-mono font-semibold flex items-center justify-center shrink-0 transition-colors ${badgeCls}`}
                                   >
                                     {OPTION_LETTERS[idx]}
                                   </span>
@@ -2349,10 +2349,10 @@ export function AcademyView() {
             </div>
             <div className="min-w-0 flex-1 space-y-1">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[11.5px] uppercase tracking-[0.16em] text-[var(--gold-on-dark)] font-semibold">
+                <span className="text-[length:var(--type-meta)] uppercase tracking-[0.16em] text-[var(--gold-on-dark)] font-semibold">
                   解鎖成就 · {r.label}
                 </span>
-                <span className="text-[11.5px] font-mono text-[var(--gold-on-dark)]">
+                <span className="text-[length:var(--type-meta)] font-mono text-[var(--gold-on-dark)]">
                   +{unlockToast.xp} XP
                 </span>
               </div>
@@ -2438,7 +2438,7 @@ function QuizFeedbackBox({
         </div>
 
         {(status === "correct" || status === "partial") && streak >= 2 && (
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#284664] text-[#f7f2e8] border border-[var(--gold-on-dark)]/45 text-[11.5px] font-semibold tabular-nums">
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#284664] text-[#f7f2e8] border border-[var(--gold-on-dark)]/45 text-[length:var(--type-meta)] font-semibold tabular-nums">
             <Flame className="w-3 h-3 text-[var(--gold-on-dark)]" />
             連對 {streak} 題
           </span>

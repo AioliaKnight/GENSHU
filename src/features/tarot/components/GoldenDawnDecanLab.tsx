@@ -156,7 +156,7 @@ export function GoldenDawnDecanLab() {
       <section className="surface-card rounded-[3px] p-4 sm:p-5 space-y-4">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <p className="text-[11.5px] uppercase tracking-[0.2em] font-display-latin text-[var(--accent-starlight)]">
+            <p className="text-[length:var(--type-meta)] uppercase tracking-[0.2em] font-display-latin text-[var(--accent-starlight)]">
               GOLDEN DAWN · 36 DECANS WHEEL
             </p>
             <h2 className="text-[18px] font-serif-editorial font-semibold text-[var(--text-main)] mt-0.5 inline-flex items-center gap-1.5">
@@ -187,7 +187,7 @@ export function GoldenDawnDecanLab() {
               key={planet}
               type="button"
               onClick={() => setPlanetFilter(planet)}
-              className={`min-h-[38px] sm:min-h-[32px] px-2.5 py-1 rounded-[4px] text-[12px] font-medium whitespace-nowrap border transition-colors touch-manipulation shrink-0 ${
+              className={`min-h-[40px] sm:min-h-[32px] px-2.5 py-1 rounded-[4px] text-[12px] font-medium whitespace-nowrap border transition-colors touch-manipulation shrink-0 ${
                 planetFilter === planet
                   ? "bg-[#284664] text-[#f7f2e8] border-[var(--gold-on-dark)]/55"
                   : "bg-[var(--bg-reading-well)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
@@ -303,7 +303,7 @@ export function GoldenDawnDecanLab() {
                 {decanCard.name} · {activeDecan.ruler}
               </text>
             </svg>
-            <div className="flex flex-wrap items-center justify-center gap-2 mt-2 text-[11.5px] text-[var(--text-muted)]">
+            <div className="flex flex-wrap items-center justify-center gap-2 mt-2 text-[length:var(--type-meta)] text-[var(--text-muted)]">
               <span className="inline-flex items-center gap-1">
                 <span className="w-2.5 h-2.5 rounded-sm bg-[#b04038]" /> 火象
               </span>
@@ -324,17 +324,17 @@ export function GoldenDawnDecanLab() {
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-1.5">
                 <span
-                  className={`px-2 py-0.5 rounded-md text-[11.5px] font-semibold ${
+                  className={`px-2 py-0.5 rounded-md text-[length:var(--type-meta)] font-semibold ${
                     ELEMENT_WHEEL_COLOR[activeDecan.signElement].badge
                   }`}
                 >
                   {activeDecan.sign} {activeDecan.degreeRange}（{activeDecan.modality}
                   {activeDecan.signElement}）
                 </span>
-                <span className="px-2 py-0.5 rounded-md text-[11.5px] font-medium bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">
+                <span className="px-2 py-0.5 rounded-md text-[length:var(--type-meta)] font-medium bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">
                   迦勒底守護：{activeDecan.ruler}
                 </span>
-                <span className="text-[11.5px] text-[var(--text-muted)] tabular-nums">
+                <span className="text-[length:var(--type-meta)] text-[var(--text-muted)] tabular-nums">
                   {activeDecan.dateRange}
                 </span>
               </div>
@@ -362,7 +362,7 @@ export function GoldenDawnDecanLab() {
               </button>
               <div className="min-w-0 flex-1 space-y-2">
                 <div>
-                  <div className="text-[11.5px] font-display-latin tracking-wider text-[var(--gold-on-dark)] font-semibold">
+                  <div className="text-[length:var(--type-meta)] font-display-latin tracking-wider text-[var(--gold-on-dark)] font-semibold">
                     {activeDecan.bookTTitleEn}
                   </div>
                   <h3 className="text-[18px] font-serif-editorial font-semibold text-[var(--text-main)]">
@@ -405,7 +405,7 @@ export function GoldenDawnDecanLab() {
                       className="w-9 aspect-[100/171] rounded object-cover bg-[#0e0d0b] shrink-0"
                     />
                     <div className="min-w-0">
-                      <div className="text-[11.5px] text-[var(--text-muted)]">{link.label}</div>
+                      <div className="text-[length:var(--type-meta)] text-[var(--text-muted)]">{link.label}</div>
                       <div className="text-[13.5px] font-semibold text-[var(--text-main)] truncate">
                         {link.card.name}
                       </div>
@@ -422,7 +422,7 @@ export function GoldenDawnDecanLab() {
       <section className="surface-card rounded-[3px] p-4 sm:p-5 space-y-4">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <p className="text-[11.5px] uppercase tracking-[0.2em] font-display-latin text-[var(--accent-starlight)]">
+            <p className="text-[length:var(--type-meta)] uppercase tracking-[0.2em] font-display-latin text-[var(--accent-starlight)]">
               BOOK T · ELEMENTAL DIGNITIES ENGINE
             </p>
             <h2 className="text-[18px] font-serif-editorial font-semibold text-[var(--text-main)] mt-0.5 inline-flex items-center gap-1.5">
@@ -503,7 +503,7 @@ export function GoldenDawnDecanLab() {
                     type="button"
                     onClick={slot.toggleRev}
                     title="切換正／逆位"
-                    className={`px-2 h-9 rounded-[4px] text-[11.5px] font-medium border inline-flex items-center gap-1 shrink-0 touch-manipulation ${
+                    className={`px-2 h-9 rounded-[4px] text-[length:var(--type-meta)] font-medium border inline-flex items-center gap-1 shrink-0 touch-manipulation ${
                       slot.rev
                         ? "bg-[#b04038]/14 text-[#b04038] border-[#b04038]/40"
                         : "bg-[var(--bg-card)] text-[var(--text-secondary)] border-[var(--border-subtle)]"
@@ -534,14 +534,14 @@ export function GoldenDawnDecanLab() {
                     </div>
                     <div className="flex flex-wrap gap-1">
                       <span
-                        className={`px-1.5 py-0.5 rounded text-[11.5px] font-semibold ${
+                        className={`px-1.5 py-0.5 rounded text-[length:var(--type-meta)] font-semibold ${
                           ELEMENT_WHEEL_COLOR[slot.card.element].badge
                         }`}
                       >
                         {slot.card.element}元素
                       </span>
                       {dec && (
-                        <span className="px-1.5 py-0.5 rounded text-[11.5px] bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-muted)]">
+                        <span className="px-1.5 py-0.5 rounded text-[length:var(--type-meta)] bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-muted)]">
                           {dec.sign} · {dec.ruler}
                         </span>
                       )}

@@ -47,7 +47,7 @@ export function OverviewChapterModal({
               <ChevronLeft className="w-3.5 h-3.5" />
               上一章
             </button>
-            <span className="font-mono text-[11.5px] text-[var(--text-muted)]">
+            <span className="font-mono text-[length:var(--type-meta)] text-[var(--text-muted)]">
               第 {modalChapterIdx + 1} 章 / 共 {chapters.length} 章
             </span>
             <button
@@ -66,14 +66,14 @@ export function OverviewChapterModal({
     >
       {modalChapter && (
         <div className="p-5 space-y-4">
-          <div className="text-xs sm:text-sm font-bold tone-cinnabar bg-[var(--accent-cinnabar-bg)] px-4 py-3 rounded-xl leading-relaxed">
+          <div className="text-[13px] sm:text-sm font-bold tone-cinnabar bg-[var(--accent-cinnabar-bg)] px-4 py-3 rounded-xl leading-[1.8]">
             {modalChapter.headline}
           </div>
           <p className="text-sm sm:text-[15px] leading-[1.95] text-[var(--text-main)]/94">
             {modalChapter.body}
           </p>
           {(modalChapter.brightSide || modalChapter.hardTruth) && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs leading-relaxed">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[13px] leading-[1.8]">
               {modalChapter.brightSide && (
                 <div className="surface-elevated rounded-xl p-3 border-l-2 border-[var(--accent-jade)] space-y-1">
                   <div className="font-bold tone-jade">✦ 優勢明牌（好）</div>
@@ -88,7 +88,7 @@ export function OverviewChapterModal({
               )}
             </div>
           )}
-          <div className="editorial-callout callout-gold text-xs sm:text-[13px] leading-relaxed">
+          <div className="editorial-callout callout-gold text-[13px] sm:text-[13px] leading-[1.8]">
             <strong className="tone-gold">▸ 核心結論：</strong>
             {modalChapter.keyTakeaway}
           </div>

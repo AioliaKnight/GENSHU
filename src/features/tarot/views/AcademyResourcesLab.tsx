@@ -41,7 +41,7 @@ export function RwsSymbolMotifsSection() {
     <section className="surface-card rounded-[3px] p-4 sm:p-5 space-y-3.5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <div className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-[var(--accent-starlight)]">
+          <div className="inline-flex items-center gap-1.5 text-[length:var(--type-meta)] font-semibold text-[var(--accent-starlight)]">
             <Eye className="w-3.5 h-3.5" />
             1909 偉特圖像密碼庫
           </div>
@@ -49,7 +49,7 @@ export function RwsSymbolMotifsSection() {
             八大跨牌高頻象徵符號
           </h3>
         </div>
-        <span className="tag-slip text-[11.5px]">看懂畫作就能免死背</span>
+        <span className="tag-slip text-[length:var(--type-meta)]">看懂畫作就能免死背</span>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -63,7 +63,7 @@ export function RwsSymbolMotifsSection() {
                 <h4 className="text-[14.5px] font-semibold text-[var(--text-main)]">
                   {motif.title}
                 </h4>
-                <span className="text-[11.5px] font-display-latin text-[var(--text-muted)] shrink-0">
+                <span className="text-[length:var(--type-meta)] font-display-latin text-[var(--text-muted)] shrink-0">
                   {motif.enTitle}
                 </span>
               </div>
@@ -161,7 +161,7 @@ export function TarotBirthCardLab() {
     <section className="surface-card rounded-[3px] p-4 sm:p-5 space-y-4">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <div className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-[var(--accent-starlight)]">
+          <div className="inline-flex items-center gap-1.5 text-[length:var(--type-meta)] font-semibold text-[var(--accent-starlight)]">
             <Sparkles className="w-3.5 h-3.5" />
             Mary K. Greer 塔羅生命數推算
           </div>
@@ -174,7 +174,7 @@ export function TarotBirthCardLab() {
         </div>
 
         <label className="flex flex-col gap-1 shrink-0">
-          <span className="text-[11.5px] font-medium text-[var(--text-muted)]">
+          <span className="text-[length:var(--type-meta)] font-medium text-[var(--text-muted)]">
             選擇西曆生日
           </span>
           <input
@@ -216,13 +216,13 @@ export function TarotBirthCardLab() {
                     />
                   </div>
                   <div className="min-w-0 flex-1 space-y-1">
-                    <span className="pill-gold text-[11.5px] inline-block">
+                    <span className="pill-gold text-[length:var(--type-meta)] inline-block">
                       {slot.role}
                     </span>
                     <div className="text-[14.5px] font-serif-editorial font-semibold text-[var(--text-main)] leading-snug">
                       {card.name}
                     </div>
-                    <div className="text-[11.5px] text-[var(--text-muted)]">
+                    <div className="text-[length:var(--type-meta)] text-[var(--text-muted)]">
                       {slot.sub}
                     </div>
                     <p className="text-[12px] leading-[1.6] text-[var(--text-secondary)] line-clamp-2">
@@ -270,7 +270,7 @@ export function AcademyStudyResourcesSection({
       <section className="surface-card rounded-[3px] p-4 sm:p-5 space-y-3.5">
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div>
-            <div className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-[var(--accent-starlight)]">
+            <div className="inline-flex items-center gap-1.5 text-[length:var(--type-meta)] font-semibold text-[var(--accent-starlight)]">
               <Sparkles className="w-3.5 h-3.5" />
               解牌第一順位實戰訓練
             </div>
@@ -305,7 +305,7 @@ export function AcademyStudyResourcesSection({
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           <div className="rounded-[3px] bg-[#b04038]/6 border border-[#b04038]/25 p-3.5 space-y-1.5">
-            <div className="text-[11.5px] font-semibold text-[#b04038]">
+            <div className="text-[length:var(--type-meta)] font-semibold text-[#b04038]">
               較不建議的問法（被動／封閉）
             </div>
             <p className="text-[14px] font-medium text-[var(--text-main)] leading-[1.65]">
@@ -319,10 +319,10 @@ export function AcademyStudyResourcesSection({
           <div className="rounded-[3px] bg-[#3c6e67]/8 border border-[#3c6e67]/35 p-3.5 space-y-2 flex flex-col justify-between">
             <div className="space-y-1.5">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[11.5px] font-semibold text-[#3c6e67]">
+                <span className="text-[length:var(--type-meta)] font-semibold text-[#3c6e67]">
                   推薦改寫（以我為主詞 · 具時間軸）
                 </span>
-                <span className="pill-gold text-[11.5px]">{activeReframe.spreadLabel}</span>
+                <span className="pill-gold text-[length:var(--type-meta)]">{activeReframe.spreadLabel}</span>
               </div>
               <p className="text-[14px] font-semibold text-[var(--text-main)] leading-[1.65]">
                 「{activeReframe.afterQuestion}」
@@ -337,7 +337,7 @@ export function AcademyStudyResourcesSection({
               onClick={() =>
                 launchQuickDivination(activeReframe.spreadId, activeReframe.afterQuestion)
               }
-              className="inline-flex items-center justify-center gap-1.5 px-3.5 min-h-[38px] rounded-[3px] bg-[#284664] text-[#f7f2e8] border border-[var(--gold-on-dark)]/45 text-[12.5px] font-medium hover:bg-[#315477] transition-colors touch-manipulation"
+              className="inline-flex items-center justify-center gap-1.5 px-3.5 min-h-[40px] rounded-[3px] bg-[#284664] text-[#f7f2e8] border border-[var(--gold-on-dark)]/45 text-[12.5px] font-medium hover:bg-[#315477] transition-colors touch-manipulation"
             >
               直接用這個好問題開牌（{activeReframe.spreadLabel}）
               <ArrowRight className="w-3.5 h-3.5" />
@@ -357,7 +357,7 @@ export function AcademyStudyResourcesSection({
               照著這五個步驟讀牌，就算遇到陌生組合也能穩健串起完整脈絡
             </p>
           </div>
-          <span className="pill-gold text-[11.5px] tabular-nums">
+          <span className="pill-gold text-[length:var(--type-meta)] tabular-nums">
             已完成 {checkedSteps.length} / {FIVE_STEP_READING_PROTOCOL.length} 步
           </span>
         </div>
@@ -385,13 +385,13 @@ export function AcademyStudyResourcesSection({
                 </span>
                 <div className="min-w-0 flex-1 space-y-0.5">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-[11.5px] font-mono font-semibold text-[var(--gold-on-dark)] bg-[#284664] px-1.5 py-0.5 rounded">
+                    <span className="text-[length:var(--type-meta)] font-mono font-semibold text-[var(--gold-on-dark)] bg-[#284664] px-1.5 py-0.5 rounded">
                       STEP {item.step}
                     </span>
                     <span className="text-[14px] font-semibold text-[var(--text-main)]">
                       {item.title}
                     </span>
-                    <span className="text-[11.5px] text-[var(--accent-starlight)]">
+                    <span className="text-[length:var(--type-meta)] text-[var(--accent-starlight)]">
                       {item.focus}
                     </span>
                   </div>
@@ -414,7 +414,7 @@ export function AcademyStudyResourcesSection({
               四階塔羅進修路線圖（從入門到認證大師）
             </h3>
           </div>
-          <span className="tag-slip text-[11.5px]">直連學院各實戰模組</span>
+          <span className="tag-slip text-[length:var(--type-meta)]">直連學院各實戰模組</span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -425,10 +425,10 @@ export function AcademyStudyResourcesSection({
             >
               <div className="space-y-2">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[11.5px] font-mono font-semibold text-[var(--gold-on-dark)] bg-[#284664] px-2 py-0.5 rounded">
+                  <span className="text-[length:var(--type-meta)] font-mono font-semibold text-[var(--gold-on-dark)] bg-[#284664] px-2 py-0.5 rounded">
                     {stage.stage}
                   </span>
-                  <span className="text-[11.5px] text-[var(--text-muted)]">
+                  <span className="text-[length:var(--type-meta)] text-[var(--text-muted)]">
                     {stage.duration}
                   </span>
                 </div>
@@ -467,7 +467,7 @@ export function AcademyStudyResourcesSection({
       {/* Curated Classical Bibliography */}
       <section className="surface-card rounded-[3px] p-4 sm:p-5 space-y-4">
         <div>
-          <div className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-[var(--accent-starlight)]">
+          <div className="inline-flex items-center gap-1.5 text-[length:var(--type-meta)] font-semibold text-[var(--accent-starlight)]">
             <Library className="w-3.5 h-3.5" />
             經典原典書目
           </div>
@@ -487,7 +487,7 @@ export function AcademyStudyResourcesSection({
             >
               <div className="space-y-1.5">
                 <div className="flex flex-wrap items-center justify-between gap-1.5">
-                  <span className="text-[11.5px] font-medium px-2 py-0.5 rounded-md pill-gold">
+                  <span className="text-[length:var(--type-meta)] font-medium px-2 py-0.5 rounded-md pill-gold">
                     {res.tier}
                   </span>
                   <span className="inline-flex items-center gap-1 text-[11.5px] text-[var(--text-muted)] truncate max-w-[220px]">

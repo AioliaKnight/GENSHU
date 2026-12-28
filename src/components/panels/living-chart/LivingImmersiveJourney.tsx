@@ -388,7 +388,7 @@ export function LivingImmersiveJourney({
               setActiveRoomId(null);
               setJustSealedNote(null);
             }}
-            className="inline-flex min-h-[38px] items-center gap-1.5 text-sm font-medium text-[var(--text-main)] hover:text-[var(--accent-brand)] cursor-pointer"
+            className="inline-flex min-h-[40px] items-center gap-1.5 text-sm font-medium text-[var(--text-main)] hover:text-[var(--accent-brand)] cursor-pointer"
           >
             <ArrowLeft className="h-4 w-4" />
             <span>返回十二間房</span>
@@ -938,7 +938,7 @@ export function LivingImmersiveJourney({
             })}
           </div>
 
-          <p className="text-xs leading-relaxed text-[var(--text-muted)]">
+          <p className="text-[13px] leading-[1.8] text-[var(--text-muted)]">
             青框為今日流日亮燈房，金框為本月主房；未亮不鎖門、漏天不扣分。52 題心測自然散落在十二間房裡，每次進房聊一兩句即可完成校準。
           </p>
         </div>

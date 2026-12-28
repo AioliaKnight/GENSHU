@@ -202,7 +202,7 @@ export function TarotAstroResonanceTab({
               <button
                 type="button"
                 onClick={onOpenNatal}
-                className="btn-imperial px-3 py-1 rounded-lg text-[11.5px] font-semibold inline-flex items-center gap-1 cursor-pointer"
+                className="btn-imperial px-3 py-1 rounded-lg text-[length:var(--type-meta)] font-semibold inline-flex items-center gap-1 cursor-pointer"
               >
                 <Compass className="w-3 h-3" />
                 於西洋星盤查看投影
@@ -211,7 +211,7 @@ export function TarotAstroResonanceTab({
             )}
           </div>
 
-          <p className="text-xs sm:text-[13px] leading-[1.82] text-[var(--text-secondary)]">
+          <p className="text-[13px] sm:text-[13px] leading-[1.8] text-[var(--text-secondary)]">
             {report
               ? report.synthesisBody
               : "依據金色黎明《Book T》系統，大牌對應 12 星座與十大行星，2–10 數字小牌對應黃道 36 旬度（每旬 10°）。建立或載入本命星盤後，系統即可自動標出此次抽牌所觸發的本命宮位與星體。"}
@@ -219,7 +219,7 @@ export function TarotAstroResonanceTab({
 
           {report && report.activatedHouses.length > 0 && (
             <div className="flex flex-wrap items-center gap-1.5 pt-1">
-              <span className="text-[11.5px] font-semibold text-[var(--text-muted)]">
+              <span className="text-[length:var(--type-meta)] font-semibold text-[var(--text-muted)]">
                 本次點亮宮位：
               </span>
               {report.activatedHouses.slice(0, 4).map((h) => (
@@ -255,28 +255,28 @@ export function TarotAstroResonanceTab({
                     }`} loading="lazy" decoding="async" />
                   <div className="min-w-0 flex-1 space-y-1">
                     <div className="flex items-center justify-between gap-1.5 flex-wrap">
-                      <span className="text-xs font-bold text-[var(--text-main)]">
+                      <span className="text-xs font-semibold text-[var(--text-main)]">
                         {hit.positionTitle} · {hit.card.name}
                         {hit.isReversed ? "（逆位）" : ""}
                       </span>
-                      <span className="pill-cinnabar text-[11.5px] font-mono px-1.5 py-0">
+                      <span className="pill-cinnabar text-[length:var(--type-meta)] font-mono px-1.5 py-0">
                         共振 {hit.resonanceWeight}%
                       </span>
                     </div>
-                    <div className="text-[11.5px] font-semibold tone-gold">
+                    <div className="text-[length:var(--type-meta)] font-semibold tone-gold">
                       {hit.attribution.categoryLabel} · {hit.attribution.astroLabel}
                     </div>
                     {hit.matchedNatalPlanets.length > 0 && (
                       <div className="flex flex-wrap gap-1">
                         {hit.matchedNatalPlanets.map((mp) => (
-                          <span key={mp.key} className="tag-slip text-[11.5px] font-semibold">
+                          <span key={mp.key} className="tag-slip text-[length:var(--type-meta)] font-semibold">
                             {mp.symbol}
                             {mp.name} {mp.sign.slice(0, 2)} {mp.degree}°（{mp.matchLabel}）
                           </span>
                         ))}
                       </div>
                     )}
-                    <p className="text-[11.5px] leading-[1.72] text-[var(--text-secondary)]">
+                    <p className="text-[13px] leading-[1.8] text-[var(--text-secondary)]">
                       {hit.plainInterpretation}
                     </p>
                   </div>
@@ -296,14 +296,14 @@ export function TarotAstroResonanceTab({
                       drawn.isReversed ? "rotate-180" : ""
                     }`} loading="lazy" decoding="async" />
                   <div className="min-w-0 flex-1 space-y-1">
-                    <div className="text-xs font-bold text-[var(--text-main)]">
+                    <div className="text-xs font-semibold text-[var(--text-main)]">
                       {drawn.positionLabel} · {drawn.name}
                       {drawn.isReversed ? "（逆位）" : ""}
                     </div>
-                    <div className="text-[11.5px] font-semibold tone-gold">
+                    <div className="text-[length:var(--type-meta)] font-semibold tone-gold">
                       {attr.categoryLabel} · {attr.astroLabel}
                     </div>
-                    <p className="text-[11.5px] leading-[1.72] text-[var(--text-secondary)]">
+                    <p className="text-[13px] leading-[1.8] text-[var(--text-secondary)]">
                       {attr.goldenDawnNote}
                     </p>
                   </div>

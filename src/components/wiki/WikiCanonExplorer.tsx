@@ -243,7 +243,7 @@ export function WikiCanonExplorer({
                   <h3 className="font-serif-editorial font-medium text-base text-[var(--text-main)]">
                     {entry.term}
                   </h3>
-                  <span className="tag-slip pill-gold text-[11.5px] font-medium">
+                  <span className="tag-slip pill-gold text-[length:var(--type-meta)] font-medium">
                     {entry.category}
                   </span>
                 </div>
