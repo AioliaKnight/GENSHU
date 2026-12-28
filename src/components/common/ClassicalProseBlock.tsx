@@ -12,6 +12,8 @@ export interface ClassicalProseBlockProps {
   /** When true, the classical quote sits in a collapsible drawer so 390px cards stay scannable. */
   collapsibleCanon?: boolean;
   canonDrawerTitle?: string;
+  /** When true, plain bridge/action lead and the canon quote follows (wiki search-first). */
+  plainFirst?: boolean;
   className?: string;
 }
 
@@ -60,6 +62,7 @@ export function ClassicalProseBlock({
   fallbackText,
   collapsibleCanon = false,
   canonDrawerTitle = "原典深讀",
+  plainFirst = false,
   className = "",
 }: ClassicalProseBlockProps) {
   const hasStructured = Boolean(canon || citation || bridge || action);
@@ -71,25 +74,44 @@ export function ClassicalProseBlock({
     <div className={`space-y-2.5 ${className}`}>
       {hasStructured ? (
         <>
-          {(canon || citation) &&
-            (collapsibleCanon ? (
-              <MobileDisclosureSection title={canonDrawerTitle} badge={citation ? formatCitationChip(citation) : undefined}>
-                {quote}
-              </MobileDisclosureSection>
+          {(() => {
+            const canonNode =
+              canon || citation ? (
+                collapsibleCanon ? (
+                  <MobileDisclosureSection title={canonDrawerTitle} badge={citation ? formatCitationChip(citation) : undefined}>
+                    {quote}
+                  </MobileDisclosureSection>
+                ) : (
+                  quote
+                )
+              ) : null;
+            const plainNode = (
+              <>
+                {bridge && (
+                  <p className="editorial-prose text-[13px] sm:text-[14.5px] leading-[1.86] text-[var(--text-secondary)]">
+                    {bridge}
+                  </p>
+                )}
+                {action && (
+                  <div className="editorial-callout callout-jade text-[12.5px] sm:text-[13px] leading-[1.78]">
+                    <strong className="tone-jade">行動提醒：</strong>
+                    {action}
+                  </div>
+                )}
+              </>
+            );
+            return plainFirst ? (
+              <>
+                {plainNode}
+                {canonNode}
+              </>
             ) : (
-              quote
-            ))}
-          {bridge && (
-            <p className="editorial-prose text-[13px] sm:text-[14.5px] leading-[1.86] text-[var(--text-secondary)]">
-              {bridge}
-            </p>
-          )}
-          {action && (
-            <div className="editorial-callout callout-jade text-[12.5px] sm:text-[13px] leading-[1.78]">
-              <strong className="tone-jade">行動提醒：</strong>
-              {action}
-            </div>
-          )}
+              <>
+                {canonNode}
+                {plainNode}
+              </>
+            );
+          })()}
         </>
       ) : (
         <p className="editorial-prose text-[13px] sm:text-[14.5px] leading-[1.86] text-[var(--text-secondary)]">
