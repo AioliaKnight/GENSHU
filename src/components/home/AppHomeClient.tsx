@@ -3,6 +3,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { toast } from "sonner";
@@ -1037,14 +1038,13 @@ export function AppHomeClient() {
             <div className="song-hero-glaze" aria-hidden="true" />
             {/* Bespoke Song-Dynasty Misty Celadon Mountain Horizon Backdrop */}
             <div className="absolute inset-0 pointer-events-none select-none overflow-hidden" aria-hidden="true">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              <Image
                 src="/brand/home-study-horizon.jpg"
                 alt=""
-                loading="eager"
-                fetchPriority="high"
-                decoding="async"
-                className={`w-full h-full object-cover object-right transition-opacity duration-500 ${
+                fill
+                priority
+                sizes="(max-width: 768px) 100vw, 1152px"
+                className={`object-cover object-right transition-opacity duration-500 ${
                   isYin ? "opacity-[0.12] mix-blend-screen" : "opacity-[0.52]"
                 }`}
               />
@@ -1055,7 +1055,7 @@ export function AppHomeClient() {
 
             <div className="relative z-10 space-y-4">
               {/* Top Shichen & Storage Status Pill Row */}
-              <div className="flex items-center justify-between gap-2 text-[11.5px] font-mono tracking-[0.12em] text-[var(--text-muted)]">
+              <div className="flex items-center justify-between gap-2 text-[length:var(--type-meta)] font-mono tracking-[0.12em] text-[var(--text-muted)]">
                 <div className="flex items-center gap-2 min-w-0">
                   <span className="px-2 py-0.5 rounded-md pill-brand font-bold shrink-0">
                     {timeMeta.shichen}
@@ -1171,7 +1171,7 @@ export function AppHomeClient() {
               {/* Quiet Daily One-Liner Divider */}
               {hydrated && dailyBriefing?.headline && (
                 <div className="pt-3 border-t border-[var(--accent-gold)]/25 flex items-baseline gap-2.5">
-                  <span className="inline-flex items-center gap-1.5 text-[11.5px] font-mono tracking-[0.12em] tone-gold font-semibold shrink-0">
+                  <span className="inline-flex items-center gap-1.5 text-[length:var(--type-meta)] font-mono tracking-[0.12em] tone-gold font-medium shrink-0">
                     <span className="w-1.5 h-1.5 rotate-45 bg-[var(--accent-gold)]/80 shrink-0" aria-hidden="true" />
                     <span>{dailyBriefing.focusTag || "今日一句"}</span>
                   </span>
@@ -1204,7 +1204,7 @@ export function AppHomeClient() {
                       <div className="font-bold text-[13.5px] text-[var(--text-main)] truncate">
                         {activeName || "建立你的專屬命盤"}
                       </div>
-                      <div className="text-[11.5px] font-mono text-[var(--text-muted)] truncate mt-0.5">
+                      <div className="text-[length:var(--type-meta)] font-mono text-[var(--text-muted)] truncate mt-0.5">
                         {activeBirthSummary || "輸入出生時間，同步開啟東西方十脈與每日運勢"}
                       </div>
                     </div>
@@ -1235,7 +1235,7 @@ export function AppHomeClient() {
                     <div className="font-serif-editorial font-bold text-xs text-[var(--text-main)] truncate">
                       {sealedToday ? "今日已定心" : "今日定心"}
                     </div>
-                    <div className="text-[11.5px] text-[var(--text-muted)] truncate">
+                    <div className="text-[length:var(--type-meta)] text-[var(--text-muted)] truncate">
                       {hydrated && settlingMetrics.currentStreak > 0
                         ? `連續 ${settlingMetrics.currentStreak} 天`
                         : "1 分鐘靜心"}
@@ -1287,7 +1287,7 @@ export function AppHomeClient() {
                         <div className="font-serif-editorial font-bold text-xs text-[var(--text-main)] group-hover:text-[var(--accent-brand)] transition-colors truncate">
                           {item.title}
                         </div>
-                        <div className="text-[11.5px] text-[var(--text-muted)] truncate">
+                        <div className="text-[length:var(--type-meta)] text-[var(--text-muted)] truncate">
                           {item.sub}
                         </div>
                       </div>
@@ -1337,7 +1337,7 @@ export function AppHomeClient() {
                       <span className="relative z-10 inline-flex items-center gap-1.5">
                         <span>氣運與黃曆</span>
                         {hydrated && (
-                          <span className="text-[11.5px] font-mono tone-gold">
+                          <span className="text-[length:var(--type-meta)] font-mono tone-gold">
                             {dailyBriefing.almanac.dayGanZhi}日
                           </span>
                         )}
@@ -1364,7 +1364,7 @@ export function AppHomeClient() {
                       )}
                       <span className="relative z-10 inline-flex items-center gap-1.5">
                         <span>靈獸陪伴閣</span>
-                        <span className="text-[11.5px] font-mono tone-brand">
+                        <span className="text-[length:var(--type-meta)] font-mono tone-brand">
                           {GENSHU_MASCOT_TRIO[activeMascot].nameZh}
                         </span>
                       </span>
@@ -1497,7 +1497,7 @@ export function AppHomeClient() {
               </div>
               <Link
                 href="/cross"
-                className="text-[11.5px] font-semibold tone-brand hover:underline inline-flex items-center gap-0.5"
+                className="text-[length:var(--type-meta)] font-medium tone-brand hover:underline inline-flex items-center gap-0.5"
               >
                 <span>十脈對照</span>
                 <ChevronRight className="w-3.5 h-3.5" />
@@ -1530,7 +1530,7 @@ export function AppHomeClient() {
                       <div className="font-serif-editorial font-bold text-sm text-[var(--text-main)] group-hover:text-[var(--accent-brand)] transition-colors">
                         {tile.title}
                       </div>
-                      <div className="text-[11.5px] text-[var(--text-muted)] mt-0.5">
+                      <div className="text-[length:var(--type-body)] text-[var(--text-muted)] mt-0.5">
                         {tile.sub}
                       </div>
                     </div>
@@ -1591,7 +1591,7 @@ export function AppHomeClient() {
                         <Icon className="w-3.5 h-3.5 tone-brand" />
                         <span>{tab.label}</span>
                         {tab.count > 0 && (
-                          <span className="font-mono text-[11.5px] text-[var(--text-muted)]">
+                          <span className="font-mono text-[length:var(--type-meta)] text-[var(--text-muted)]">
                             {tab.count}
                           </span>
                         )}
@@ -1606,14 +1606,14 @@ export function AppHomeClient() {
                   {activeForm && (
                     <Link
                       href="/onboarding"
-                      className="text-[11.5px] font-semibold tone-gold hover:underline"
+                      className="text-[length:var(--type-meta)] font-medium tone-gold hover:underline"
                     >
                       新增命造
                     </Link>
                   )}
                   <Link
                     href="/overview"
-                    className="text-[11.5px] font-semibold tone-brand hover:underline"
+                    className="text-[length:var(--type-meta)] font-medium tone-brand hover:underline"
                   >
                     管理
                   </Link>
@@ -1622,7 +1622,7 @@ export function AppHomeClient() {
                 <button
                   type="button"
                   onClick={() => setShowCloudDialog(true)}
-                  className="text-[11.5px] font-semibold tone-brand hover:underline cursor-pointer"
+                  className="text-[length:var(--type-meta)] font-medium tone-brand hover:underline cursor-pointer"
                 >
                   備份
                 </button>
@@ -1732,11 +1732,11 @@ export function AppHomeClient() {
                             <div className="text-xs font-bold text-[var(--text-main)] truncate">
                               {log.title}
                             </div>
-                            <div className="text-[11.5px] text-[var(--text-muted)] truncate">
+                            <div className="text-[length:var(--type-meta)] text-[var(--text-muted)] truncate">
                               {log.question || log.summary}
                             </div>
                           </div>
-                          <span className="text-[11.5px] font-mono text-[var(--text-muted)] shrink-0">
+                          <span className="text-[length:var(--type-meta)] font-mono text-[var(--text-muted)] shrink-0">
                             {log.createdAt}
                           </span>
                         </Link>
@@ -1764,7 +1764,7 @@ export function AppHomeClient() {
               <button
                 type="button"
                 onClick={() => setShowAllLayers((v) => !v)}
-                className="text-[11.5px] font-semibold text-[var(--text-muted)] hover:text-[var(--accent-brand)] inline-flex items-center gap-1 cursor-pointer transition-colors"
+                className="text-[length:var(--type-meta)] font-medium text-[var(--text-muted)] hover:text-[var(--accent-brand)] inline-flex items-center gap-1 cursor-pointer transition-colors"
               >
                 <Grid2x2 className="w-3.5 h-3.5" />
                 <span>{showAllLayers ? "分層收合" : "展開全部"}</span>
@@ -1814,7 +1814,7 @@ export function AppHomeClient() {
                             <div className="text-xs font-bold text-[var(--text-main)] group-hover:text-[var(--accent-brand)] truncate transition-colors">
                               {item.label}
                             </div>
-                            <div className="text-[11.5px] text-[var(--text-muted)] line-clamp-1 mt-0.5">
+                            <div className="text-[length:var(--type-meta)] text-[var(--text-muted)] line-clamp-1 mt-0.5">
                               {item.desc}
                             </div>
                           </div>
@@ -1867,7 +1867,7 @@ export function AppHomeClient() {
                           />
                         )}
                         <span className="relative z-10 inline-flex items-center justify-center gap-1">
-                          <span className="font-mono text-[11.5px] tone-gold">{group.code}</span>
+                          <span className="font-mono text-[length:var(--type-meta)] tone-gold">{group.code}</span>
                           <span>{LAYER_SHORT_LABELS[group.code] ?? group.group.slice(0, 2)}</span>
                         </span>
                       </button>
@@ -1904,7 +1904,7 @@ export function AppHomeClient() {
                                   {item.label}
                                 </span>
                                 {itemIdx === 0 && item.desc && (
-                                  <span className="block text-[11.5px] leading-snug text-[var(--text-muted)] line-clamp-2 mt-0.5">{item.desc}</span>
+                                  <span className="block text-[length:var(--type-body)] leading-snug text-[var(--text-muted)] line-clamp-2 mt-0.5">{item.desc}</span>
                                 )}
                               </span>
                             </div>
@@ -1929,7 +1929,7 @@ export function AppHomeClient() {
                     className="relative overflow-hidden surface-card rounded-2xl p-3.5 border border-[var(--border-subtle)] space-y-2"
                   >
                     <div className="flex items-center gap-2 pb-1.5 border-b border-[var(--border-subtle)]/70">
-                      <span className="font-mono text-[11.5px] font-bold tone-gold">
+                      <span className="font-mono text-[length:var(--type-meta)] font-medium tone-gold">
                         {group.code}
                       </span>
                       <span className="font-serif-editorial font-bold text-xs text-[var(--text-main)]">
@@ -1966,7 +1966,7 @@ export function AppHomeClient() {
           {/* Whisper-Quiet Legal Footer */}
           <footer className="pt-1 space-y-2.5">
             <SongColophonRule compact />
-            <div className="text-[11.5px] text-[var(--text-muted)] flex flex-col sm:flex-row items-center justify-between gap-2.5 text-center sm:text-left">
+            <div className="text-[length:var(--type-body)] text-[var(--text-muted)] flex flex-col sm:flex-row items-center justify-between gap-2.5 text-center sm:text-left">
             <span>僅供自我覺察與文化參考</span>
             <div className="flex flex-wrap items-center justify-center gap-3.5">
               <Link href="/" className="hover:text-[var(--text-main)] transition-colors">

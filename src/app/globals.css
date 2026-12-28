@@ -107,6 +107,11 @@
   --accent-gold-ornament: rgb(166 126 62); /* 古銅鎏金 Antique Gold Ornament (器物裝飾金 3.32:1，僅作細線/框線/飾線，禁作文字) */
   --card-inner-sheen: rgba(255, 255, 255, 0.68);
   --gold-on-dark: #dfc79a;       /* 深底茶金（塔羅星夜靛底專用，勿刪：多處引用） */
+  /* Fixed celadon CTA panel (P1 tokenization): same deep ground in Yang/Yin, never theme-flips */
+  --panel-celadon: #3a6d66;
+  --panel-celadon-deep: #224b45;
+  --panel-celadon-ink: #f8f5ee;
+  --panel-celadon-soft: #d8e7e3;
   --moon-night: color-mix(in srgb, var(--wuxing-water-deep) 72%, black);
   --moon-face-hi: color-mix(in srgb, var(--gold-on-dark) 32%, white);
   --moon-face: color-mix(in srgb, var(--gold-on-dark) 72%, white);

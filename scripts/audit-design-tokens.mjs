@@ -22,12 +22,12 @@ import path from "node:path";
 const ROOT = process.cwd();
 const SRC = path.join(ROOT, "src");
 
-// 2026-12-24 閱讀體驗與設計紀律收斂後實測上限（ratchet 只進不退）
+// 2026-12-28 P1 首屏三頁收斂後實測上限（ratchet 只進不退；hex 2225→2218、bold 4421→4402）
 const CEILINGS = {
-  hardcodedHex: 2228,
-  subFloorType: 7,
-  largeRadius: 1883,
-  boldWeight: 4436,
+  hardcodedHex: 2218,
+  subFloorType: 0,
+  largeRadius: 1869,
+  boldWeight: 4402,
 };
 
 const BANNED_GOLDS = ["#c9a66b", "#c8b08a", "#c4aa80", "#d8c29d", "#d1b582"];

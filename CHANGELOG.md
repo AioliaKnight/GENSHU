@@ -2,6 +2,10 @@
 
 > Active recent releases (`v12.355`–latest). Older historical releases are preserved in [`docs/archive/CHANGELOG_ARCHIVE.md`](./docs/archive/CHANGELOG_ARCHIVE.md).
 
+## [12.411.0] - 2026-12-28
+### Changed
+- **P1 設計系統漂移・首屏三頁（批2）**：`/` 落地、`/home` 主 App、模組首屏（StudioAppClient）三檔收斂——`text-[11.5px]` 60 處全數改 token（內文 11 處升 `--type-body` 14.5px、標籤/kicker/pill 49 處改 `--type-meta` 12.5px）；粗體系 121→102 處（kicker/pill/meta 連結降 `font-medium`，標題/數字/主 CTA 不動）；硬編碼 hex 三檔 13→0（落地青瓷 CTA 面板改 `--panel-celadon*` token、金改 `--gold-on-dark`、模組 theme-color 改 `palette.ts` `THEME_COLOR`，全站淨 2225→2218）；主角圖改 `next/image`（落地渾天儀日/夜 fill＋sizes＋陽面 priority、`/home` 書房地平線 fill＋sizes＋priority，alt 原樣保留）；`design:audit` ratchet 上限同步下修（hex 2228→2218、bold 4436→4402、subFloor 7→0、largeRadius 1883→1869）。視覺資產與版面格局不動，引擎與典籍零改動。
+
 ## [12.410.0] - 2026-12-28
 ### Fixed
 - **P0 品牌事實一致性**：`/trust` 典籍座數改讀 `KB_MANIFEST.dbFileCount` 單一來源（108→118，未來擴庫自動同步，不再手寫）；品牌資產計數對齊實測（CIS 移除手寫 710+、母檔 196→199 件，`brand/README` 社群 14→23 件，資產索引產品應用改 17 SVG＋1 HTML）；使用者畫面「專館」全站換白話「工具」（首頁／落地／搜尋／新手引導／aria-label／術語提示共 44 處，`src/` 零殘留），與 CIS 禁用內部語言一致。引擎與典籍零改動。
