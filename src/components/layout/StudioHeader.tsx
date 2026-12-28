@@ -88,7 +88,7 @@ export function StudioHeader({
       }
       center={
         <nav
-          aria-label="桌機常用專館快速列"
+          aria-label="桌機常用工具快速列"
           className={`hidden xl:flex ${MASTHEAD_NAV_TRACK_CLASS}`}
         >
           {CORE_STUDIO_QUICK_LINKS.map((item) => {
@@ -166,7 +166,7 @@ export function StudioHeader({
             onClick={onOpenCommandPalette}
             className="min-h-[40px] sm:min-h-[36px] min-w-[40px] sm:min-w-0 sm:w-auto text-xs sm:px-3 py-1.5 rounded-xl surface-card hover:border-[var(--border-strong)] flex items-center justify-center gap-1.5 cursor-pointer touch-manipulation font-semibold btn-tactile shrink-0"
             aria-label="開啟全域快速跳轉面板"
-            title={`快速跳轉 ${STUDIO_ROUTES.length} 專館與工作台指令（快捷鍵 ⌘K / Ctrl+K）`}
+            title={`快速跳轉 ${STUDIO_ROUTES.length} 工具與工作台指令（快捷鍵 ⌘K / Ctrl+K）`}
           >
             <Search className="w-4 h-4 sm:w-3.5 sm:h-3.5 text-[var(--text-secondary)]" />
             <span className="hidden md:inline">快速跳轉</span>

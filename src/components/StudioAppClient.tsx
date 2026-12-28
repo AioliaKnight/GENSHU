@@ -43,7 +43,7 @@ import { ConsentGate } from "@/components/common/ConsentGate";
 
 function PanelLoadingSkeleton() {
   return (
-    <div className="antique-frame rounded-xl p-6 space-y-5" role="status" aria-label="正在載入專館與校準星曆">
+    <div className="antique-frame rounded-xl p-6 space-y-5" role="status" aria-label="正在載入工具與校準星曆">
       <div className="flex items-center gap-3.5">
         <div className="relative w-10 h-10 flex items-center justify-center shrink-0">
           <svg viewBox="0 0 48 48" className="w-10 h-10" aria-hidden="true">

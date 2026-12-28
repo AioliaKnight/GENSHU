@@ -3,6 +3,7 @@ import Link from "next/link";
 import { PublicSiteFooter } from "@/components/layout/PublicSiteFooter";
 import { PublicSiteMasthead } from "@/components/layout/PublicSiteMasthead";
 import { buildTrustJsonLd, buildTrustMetadata } from "@/lib/seoRoutes";
+import { KB_MANIFEST } from "@/lib/data/kbManifest.generated";
 
 export const metadata: Metadata = buildTrustMetadata();
 export const dynamic = "force-static";
@@ -20,7 +21,7 @@ const TOC = [
 ] as const;
 
 const NUMBERS = [
-  { value: "108", unit: "座典籍資料庫" },
+  { value: String(KB_MANIFEST.dbFileCount), unit: "座典籍資料庫" },
   { value: "1,788", unit: "處自動檢查" },
   { value: "6", unit: "套測試，改版全重跑" },
 ] as const;

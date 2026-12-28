@@ -13,8 +13,8 @@
 | 品牌識別手冊（本檔） | 色彩、字體、版面、元件、動效、對比與自動守衛 | [`BRAND_CIS.md`](./BRAND_CIS.md) |
 | 品牌故事與定位 | 品牌起源、核心哲學與東西方融合視角 | [`docs/BRAND_STORY.md`](./docs/BRAND_STORY.md) |
 | 品牌語調與文案規範 | 三境語氣光譜、三層口號、禁用句型與零 Emoji 紀律 | [`docs/BRAND_VOICE_AND_TONE.md`](./docs/BRAND_VOICE_AND_TONE.md) |
-| 品牌資產索引 | 全站 710+ 件 VI、靈獸、Hero、塔羅與編採資產盤點 | [`docs/BRAND_ASSET_INDEX.md`](./docs/BRAND_ASSET_INDEX.md) |
-| VI 母檔規範與授權 | 196 件向量母檔命名、安全淨空、最小尺寸與 OFL 授權 | [`brand/README.md`](./brand/README.md) |
+| 品牌資產索引 | 全站 VI、靈獸、Hero、塔羅與編採資產盤點（件數以索引實測為準，不在此手寫） | [`docs/BRAND_ASSET_INDEX.md`](./docs/BRAND_ASSET_INDEX.md) |
+| VI 母檔規範與授權 | 199 件向量母檔命名、安全淨空、最小尺寸與 OFL 授權 | [`brand/README.md`](./brand/README.md) |
 | 三靈獸陪伴與儀式系統 | 玄小狐、樞小鶴、窯小猊角色設定與每日互動節奏 | [`docs/MASCOT_COMPANION_AND_RITUAL_SYSTEM.md`](./docs/MASCOT_COMPANION_AND_RITUAL_SYSTEM.md) |
 | 首頁 Hero 語意清單 | 54 件 `public/hero/` 節氣、節慶、場景與藝廊資產對照 | [`docs/HERO_ASSET_MANIFEST.md`](./docs/HERO_ASSET_MANIFEST.md) |
 
@@ -133,7 +133,7 @@ GENSHU 守住四大支柱——**多派並列、實算透明、溫柔有界、�
   牌角不加乾／坤小印；無障礙以 aria-label 保留。顏色能說的事，不再用字重說。
 - 選單深淺節奏：深墨／深青瓷主角格＋宣紙格交錯，
   禁全米白等分卡。專論格破等分（主角跨欄）。
-- 工具列與面板操作圖示維持 lucide 線性 1.5px、currentColor；零 Emoji；禁彩色填充圖示。二十館導覽與首頁專館入口改走 V3 青瓷幾何圖標 `src/components/brand/GenshuHallIcons.tsx`（見 §9.8），不得另刻一套路由圖標。
+- 工具列與面板操作圖示維持 lucide 線性 1.5px、currentColor；零 Emoji；禁彩色填充圖示。二十工具導覽與首頁工具入口改走 V3 青瓷幾何圖標 `src/components/brand/GenshuHallIcons.tsx`（見 §9.8），不得另刻一套路由圖標。
 - **版心與留白紀律（2026-12-24 定版）**：全站頂部導覽列統一 `max-w-6xl`（`PublicSiteMasthead`／`/home`／法律頁／登入頁切齊）；公開閱讀頁（`/wiki`、`/wiki/[slug]`、`/research`、`/pricing`、`/terms`、`ModuleGuideSection`）須以宋版 `antique-frame`／`surface-card`／`reading-well` 結構排版，禁止無樣式裸文牆與 `pb-24`／`py-16+`／`space-y-12+` 過度留白斷層。
 - **立繪與塔羅原生比例紀律（2026-12-24 定版）**：首頁與活盤立繪採桌機左圖右文分欄＋原生 `4:5` 全幅顯示（禁橫裁與居中窄柱縮圖）；塔羅牌面與實體牌實景陣型桌（`TarotSpreadFormationBoard`）全站統一 `aspect-[100/171]`（禁 `aspect-[2/3]` 裁切）。
 
@@ -243,9 +243,9 @@ GENSHU 守住四大支柱——**多派並列、實算透明、溫柔有界、�
 | 主排盤載入器 | `GenshuChartLoader` | 外環飾金刻度 11s 順旋、內核太極 16s 逆轉，支援 `done` 定樞靜止態 |
 | 輕量與起卦載入 | `GenshuInlineSpinner` / `GenshuBreathLoader` | 16–48px 按鈕星軌微旋與 3.8s 宋版菱圓呼吸過場；全數內建 `prefers-reduced-motion` 無障礙靜止降級 |
 
-### 9.8 二十大專館青瓷高對比現代藝術幾何圖標系統（Iconography V3）
+### 9.8 二十個工具青瓷高對比現代藝術幾何圖標系統（Iconography V3）
 
-全站 20 大模組與命理專館（含總覽、東西論證、人生專論、活盤實驗室）採統一 `24×24` 青瓷高對比現代藝術幾何圖標系統，主骨架 `1.85px–2.0px` 濃墨線搭配 22% 官窯青幾何色面與單點硃砂，封裝於共用元件 `src/components/brand/GenshuHallIcons.tsx`（支援 `surface="auto" | "yang" | "celadon" | "obsidian"` 與路由反查 `getHallIconByRoute()`）：
+全站 20 大模組與命理工具（含總覽、東西論證、人生專論、活盤實驗室）採統一 `24×24` 青瓷高對比現代藝術幾何圖標系統，主骨架 `1.85px–2.0px` 濃墨線搭配 22% 官窯青幾何色面與單點硃砂，封裝於共用元件 `src/components/brand/GenshuHallIcons.tsx`（支援 `surface="auto" | "yang" | "celadon" | "obsidian"` 與路由反查 `getHallIconByRoute()`）：
 
 | 語意圖層 | 造型與線寬規格 | 材質基底對映 | 設計作用 |
 | :--- | :--- | :--- | :--- |

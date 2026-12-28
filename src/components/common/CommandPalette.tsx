@@ -187,7 +187,7 @@ export function CommandPalette({
         id: "action:onboarding",
         group: "快捷指令・工作台操作",
         label: "開啟 1 分鐘新手互動導覽",
-        desc: "依感情、事業、轉職或命名情境快速對應最適專館",
+        desc: "依感情、事業、轉職或命名情境快速對應最適工具",
         keywords: "新手 導覽 教學 場景 怎麼用 onboarding guide".toLowerCase(),
         icon: HelpCircle,
         onSelect: () => {
@@ -320,7 +320,7 @@ export function CommandPalette({
             }
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="輸入專館或指令，如：骰子取名、八卦羅盤、紫微、塔羅、切換深色..."
+            placeholder="輸入工具或指令，如：骰子取名、八卦羅盤、紫微、塔羅、切換深色..."
             className="flex-1 bg-transparent text-sm text-[var(--text-main)] placeholder:text-[var(--text-muted)] focus:outline-none min-w-0"
           />
           {query && (
@@ -356,7 +356,7 @@ export function CommandPalette({
                 <BrandEmblem size={34} variant="outline" className="opacity-80" />
               </div>
               <div className="text-sm font-semibold text-[var(--text-main)]">
-                查無符合「{query}」的專館或快捷指令
+                查無符合「{query}」的工具或快捷指令
               </div>
               <p className="text-xs text-[var(--text-muted)]">
                 試試輸入「八字」「紫微」「易經」「骰子」「塔羅」「合盤」「K線」或「主題」。

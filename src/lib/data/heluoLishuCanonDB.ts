@@ -76,7 +76,7 @@ export const HELUO_LUOSHU_TRIGRAM: Record<1 | 2 | 3 | 4 | 6 | 7 | 8 | 9, BaguaKe
   9: "離",
 };
 
-/** 4. 《河洛理數》核心原典法則庫（供 ⌘K 檢索與專館典籍展示） */
+/** 4. 《河洛理數》核心原典法則庫（供 ⌘K 檢索與工具典籍展示） */
 export const HELUO_CANON_RULES: HeluoCanonRule[] = [
   {
     id: "heluo-01",

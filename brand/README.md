@@ -219,7 +219,7 @@ node scripts/generate-brand-assets.mjs --check   # 檢查資產完整性（形�
 | :--- | :--- | :--- | :--- |
 | 圖紋系統 | `brand/pattern/` | 31 件 | 圓相星軌／太極格／星軌／宋版格紋／青瓷冰裂紋，240 單位無縫平鋪 × 青瓷／宣白／黑金三基底；4×4 重複 sheet；青瓷釉面／黑底金箔／宣紙紋理 1920×1080（同色階漸層僅限紋理，標誌維持純平面）；分隔線／章節裝飾／宋版四角框透明元件 8 件 |
 | 子品牌 | `brand/subbrand/{tarot,bazi,ziwei}/` | 42 件 | TAROT 花青靛 `#284664` 純英文（牌框 × 四芒星）、BAZI 海棠暗朱 `#8F3B35` 英主中輔（四柱刻度）、ZIWEI 紫檀星靛 `#463B57` 英主中輔（北斗軸線）；各含橫式 lockup 五色版、直式三色版、圖標五色版、1024 App Icon，文字轉外框 |
-| 社群延伸 | `brand/social/`（新增） | 14 件 | IG 貼文 1080×1350 四款、限動 1080×1920 三基底、頭像框雙色、YouTube 2560×1440、Threads 1600×900、分享印卡 v2 三基底 |
+| 社群延伸 | `brand/social/` | 23 件 | IG 貼文 1080×1350 四款、限動 1080×1920 三基底、頭像框雙色、YouTube 2560×1440、Threads 1600×900、分享印卡 v2 三基底 |
 | 產品應用 | `brand/application/` | 17 件 SVG + 1 HTML | Splash（iPhone／Android／平板）、PWA 安裝卡／橫幅、電子郵件簽名（SVG 雙基底 + HTML）、簡報封面／內頁／章節 16:9、A4 命書內頁、A4 橫式證書、提袋／禮盒／封口貼／吊牌 |
 | 高畫質 PNG | `brand/png/`（產生檔） | 90 件 | lockup @2x/@3x、圖標 2048、OG／社群 @2x、pattern 960、紋理 3840×2160、子品牌 @2x、印刷 300dpi（A4 2480×3508 等，含 density metadata） |
 

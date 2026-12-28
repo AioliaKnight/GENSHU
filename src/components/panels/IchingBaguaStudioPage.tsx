@@ -550,7 +550,7 @@ export function IchingBaguaStudioPage({
         <div
           className="grid grid-cols-5 sm:grid-cols-3 lg:grid-cols-5 gap-1 p-0.5 sm:p-1 rounded-xl segmented-track text-xs"
           role="tablist"
-          aria-label="周易占卜與六爻專館分頁"
+          aria-label="周易占卜與六爻工具分頁"
         >
           {(
             [
