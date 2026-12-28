@@ -165,13 +165,13 @@ export function TarotSpreadTable({
           {extraTag && (
             <div className="flex justify-center">
               <span
-                className={`text-[11.5px] px-2 py-0.5 rounded-full font-bold leading-none ${extraTag.toneClass}`}
+                className={`text-[11.5px] px-2 py-0.5 rounded-full font-semibold leading-none ${extraTag.toneClass}`}
               >
                 {extraTag.text}
               </span>
             </div>
           )}
-          <div className="text-[11.5px] sm:text-xs font-bold tone-gold tracking-wider truncate">
+          <div className="text-[11.5px] sm:text-xs font-semibold tone-gold tracking-wider truncate">
             {c.positionIndex}. {c.positionLabel}
           </div>
           <div className="text-[11.5px] text-[var(--text-muted)] truncate">
@@ -218,11 +218,11 @@ export function TarotSpreadTable({
               />
 
               <div className="absolute top-1.5 sm:top-2 inset-x-1.5 sm:inset-x-2 flex items-center justify-between gap-1">
-                <span className="text-[11.5px] font-serif-editorial font-bold px-1.5 py-0.5 rounded-md bg-[#181714]/84 text-[#dfd5c3] border border-[#dfc79a]/50">
+                <span className="text-[11.5px] font-serif-editorial font-semibold px-1.5 py-0.5 rounded-md bg-[#181714]/84 text-[#dfd5c3] border border-[#dfc79a]/50">
                   {c.roman}
                 </span>
                 <span
-                  className={`text-[11.5px] font-bold px-1.5 py-0.5 rounded-full ${
+                  className={`text-[11.5px] font-semibold px-1.5 py-0.5 rounded-full ${
                     c.isReversed
                       ? "bg-[var(--accent-cinnabar)]/92 text-[#fbf9f4]"
                       : "bg-[var(--accent-jade)]/92 text-[#fbf9f4]"
@@ -233,7 +233,7 @@ export function TarotSpreadTable({
               </div>
 
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#181714]/96 via-[#181714]/78 to-transparent pt-7 pb-2 px-1.5 text-center">
-                <div className="font-serif-editorial font-bold text-xs sm:text-sm text-[#ece7de] tracking-wider leading-tight truncate">
+                <div className="font-serif-editorial font-semibold text-xs sm:text-sm text-[#ece7de] tracking-wider leading-tight truncate">
                   {c.name}
                 </div>
                 <div className="text-[11.5px] text-[#e8d5b3] truncate mt-0.5">
@@ -280,7 +280,7 @@ export function TarotSpreadTable({
               className={`${cardWidthClass} shrink-0 snap-center space-y-2 text-center animate-tarot-deal`}
             >
               <div className="space-y-0.5">
-                <div className="text-[11.5px] sm:text-xs font-bold tone-cinnabar tracking-wider truncate">
+                <div className="text-[11.5px] sm:text-xs font-semibold tone-cinnabar tracking-wider truncate">
                   ✦ 補牌 #{cl.clarifierIndex}
                 </div>
                 <div className="text-xs text-[var(--text-muted)] truncate">
@@ -312,11 +312,11 @@ export function TarotSpreadTable({
                       decoding="async"
                     />
                     <div className="absolute top-1.5 sm:top-2 inset-x-1.5 sm:inset-x-2 flex items-center justify-between gap-1">
-                      <span className="text-[11.5px] sm:text-xs font-bold px-1.5 py-0.5 rounded-md bg-[#8e241b]/92 text-[#ece7de] border border-[#f2d08b]/60">
+                      <span className="text-[11.5px] sm:text-xs font-semibold px-1.5 py-0.5 rounded-md bg-[#8e241b]/92 text-[#ece7de] border border-[#f2d08b]/60">
                         補牌 · {cl.roman}
                       </span>
                       <span
-                        className={`text-xs sm:text-[11.5px] font-bold px-1.5 py-0.5 rounded-full ${
+                        className={`text-xs sm:text-[11.5px] font-semibold px-1.5 py-0.5 rounded-full ${
                           cl.isReversed
                             ? "bg-[var(--accent-cinnabar)]/92 text-[#fbf9f4]"
                             : "bg-[var(--accent-jade)]/92 text-[#fbf9f4]"
@@ -326,7 +326,7 @@ export function TarotSpreadTable({
                       </span>
                     </div>
                     <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#181714]/96 via-[#181714]/78 to-transparent pt-7 pb-2 px-1.5 text-center">
-                      <div className="font-serif-editorial font-bold text-xs sm:text-sm text-[#ece7de] tracking-wider leading-tight truncate">
+                      <div className="font-serif-editorial font-semibold text-xs sm:text-sm text-[#ece7de] tracking-wider leading-tight truncate">
                         {cl.name}
                       </div>
                       <div className="text-xs sm:text-[11.5px] text-[#e8d5b3] truncate mt-0.5">
@@ -356,7 +356,7 @@ export function TarotSpreadTable({
             className={`${cardWidthClass} shrink-0 snap-center space-y-2 text-center animate-tarot-deal`}
           >
             <div className="space-y-0.5">
-              <div className="text-[11.5px] sm:text-xs font-bold tone-cinnabar tracking-wider truncate">
+              <div className="text-[11.5px] sm:text-xs font-semibold tone-cinnabar tracking-wider truncate">
                 ＋ 補牌建議位
               </div>
               <div className="text-xs text-[var(--text-muted)] truncate">
@@ -374,14 +374,14 @@ export function TarotSpreadTable({
                 <Plus className="w-5 h-5" />
               </div>
               <div className="space-y-1">
-                <div className="font-serif-editorial font-bold text-xs sm:text-[13px] tone-cinnabar">
+                <div className="font-serif-editorial font-semibold text-xs sm:text-[13px] tone-cinnabar">
                   抽一張補牌
                 </div>
                 <div className="text-[11.5px] text-[var(--text-muted)] leading-snug">
                   目標：{currentTargetName}
                 </div>
               </div>
-              <span className="text-xs px-2 py-0.5 rounded-full pill-gold font-bold">
+              <span className="text-xs px-2 py-0.5 rounded-full pill-gold font-semibold">
                 剩餘牌堆直抽 ✦
               </span>
             </button>
@@ -419,7 +419,7 @@ export function TarotSpreadTable({
 
       return (
         <div className="space-y-4">
-          <div className="flex items-center justify-between gap-2 max-w-[760px] mx-auto px-2 text-[11.5px] font-bold">
+          <div className="flex items-center justify-between gap-2 max-w-[760px] mx-auto px-2 text-[11.5px] font-semibold">
             <span className="px-2.5 py-1 rounded-full pill-cinnabar truncate max-w-[46%]">
               ↖ {optATitle}
             </span>
@@ -692,7 +692,7 @@ export function TarotSpreadTable({
                 {renderMainCard(1, smCardW, { text: "上弦推進", toneClass: "pill-jade" })}
               </div>
               <div className="col-start-2 row-start-2 flex flex-col items-center justify-center text-center px-1">
-                <span className="text-[11.5px] font-serif-editorial font-bold tone-gold">
+                <span className="text-[11.5px] font-serif-editorial font-semibold tone-gold">
                   月相循環
                 </span>
                 <span className="text-[11.5px] text-[var(--text-muted)]">
@@ -879,7 +879,7 @@ export function TarotSpreadTable({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
             {/* Left: 6-Card Celtic Cross Nexus (#1-#6) */}
             <div className="lg:col-span-9 space-y-2">
-              <div className="text-[11.5px] font-bold text-[var(--text-muted)] text-center">
+              <div className="text-[11.5px] font-semibold text-[var(--text-muted)] text-center">
                 左側・凱爾特核心十字（#1–#6）
               </div>
               <div className="relative max-w-[660px] mx-auto py-1">
@@ -917,7 +917,7 @@ export function TarotSpreadTable({
 
             {/* Right: Authentic Vertical 1-Column Staff (#10 top -> #7 bottom on desktop) */}
             <div className="lg:col-span-3 space-y-2 lg:border-l lg:border-[var(--border-subtle)]/70 lg:pl-4">
-              <div className="text-[11.5px] font-bold text-[var(--text-muted)] text-center">
+              <div className="text-[11.5px] font-semibold text-[var(--text-muted)] text-center">
                 右側・權杖縱軸（由下而上 #7 ➔ #10）
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-1 gap-2.5 justify-items-center">
@@ -948,7 +948,7 @@ export function TarotSpreadTable({
             <h4 className="font-serif-editorial font-bold text-base sm:text-lg flex items-center gap-2 flex-wrap">
               <span>{result.spreadName}</span>
               {formationBadge && (
-                <span className="text-xs font-sans px-2 py-0.5 rounded-full pill-indigo font-bold">
+                <span className="text-xs font-sans px-2 py-0.5 rounded-full pill-indigo font-semibold">
                   {useAuthenticFormation || !supportsAuthenticFormation
                     ? formationBadge
                     : "橫排檢視"}
@@ -957,12 +957,12 @@ export function TarotSpreadTable({
               {allFlipped && (
                 <>
                   <span
-                    className={`text-[11.5px] font-sans px-2.5 py-0.5 rounded-full font-bold ${tendencyPill}`}
+                    className={`text-[11.5px] font-sans px-2.5 py-0.5 rounded-full font-semibold ${tendencyPill}`}
                   >
                     總勢：{result.overallTendency}
                   </span>
                   {result.energyMotto && (
-                    <span className="text-[11.5px] font-serif-editorial px-2.5 py-0.5 rounded-full seal-stamp font-bold tracking-widest">
+                    <span className="text-[11.5px] font-serif-editorial px-2.5 py-0.5 rounded-full seal-stamp font-semibold tracking-widest">
                       {result.energyMotto}
                     </span>
                   )}
@@ -1007,7 +1007,7 @@ export function TarotSpreadTable({
               <button
                 type="button"
                 onClick={() => onRevealAll(result.cards.length)}
-                className="text-xs px-3.5 py-2 rounded-xl btn-imperial font-bold flex items-center gap-1.5 cursor-pointer active:scale-95"
+                className="text-xs px-3.5 py-2 rounded-xl btn-imperial font-semibold flex items-center gap-1.5 cursor-pointer active:scale-95"
               >
                 <Eye className="w-3.5 h-3.5" />
                 一鍵逐張翻開 ({flippedIndices.length}/{result.cards.length})
@@ -1016,7 +1016,7 @@ export function TarotSpreadTable({
               <button
                 type="button"
                 onClick={onReshuffle}
-                className="text-xs px-3 py-1.5 rounded-xl pill-gold font-bold flex items-center gap-1.5 cursor-pointer active:scale-95"
+                className="text-xs px-3 py-1.5 rounded-xl pill-gold font-semibold flex items-center gap-1.5 cursor-pointer active:scale-95"
               >
                 <RefreshCw className="w-3.5 h-3.5" />
                 再抽一組
@@ -1037,7 +1037,7 @@ export function TarotSpreadTable({
                     key={`jump-${c.positionIndex}`}
                     type="button"
                     onClick={() => onFocusCard(idx)}
-                    className={`shrink-0 px-2.5 py-1 rounded-full text-[11.5px] font-bold transition-all cursor-pointer border active:scale-95 ${
+                    className={`shrink-0 px-2.5 py-1 rounded-full text-[11.5px] font-semibold transition-all cursor-pointer border active:scale-95 ${
                       isSel
                         ? "btn-imperial border-transparent"
                         : flipped
@@ -1058,7 +1058,7 @@ export function TarotSpreadTable({
                     key={`jump-clarifier-${cl.cardId}-${cIdx}`}
                     type="button"
                     onClick={() => onFocusClarifier(cIdx)}
-                    className={`shrink-0 px-2.5 py-1 rounded-full text-[11.5px] font-bold transition-all cursor-pointer border active:scale-95 ${
+                    className={`shrink-0 px-2.5 py-1 rounded-full text-[11.5px] font-semibold transition-all cursor-pointer border active:scale-95 ${
                       isSel ? "btn-imperial border-transparent" : "pill-cinnabar"
                     }`}
                   >
@@ -1145,7 +1145,7 @@ export function TarotSpreadTable({
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                 <div className="flex items-center gap-2 flex-wrap">
                   <span
-                    className={`text-xs px-2 py-0.5 rounded-full font-bold ${
+                    className={`text-xs px-2 py-0.5 rounded-full font-semibold ${
                       result.clarifierRecommendation?.recommended
                         ? "pill-cinnabar"
                         : "pill-jade"
@@ -1157,7 +1157,7 @@ export function TarotSpreadTable({
                     {result.clarifierRecommendation?.reason}
                   </span>
                 </div>
-                <span className="text-xs font-mono font-bold tone-gold shrink-0">
+                <span className="text-xs font-mono font-semibold tone-gold shrink-0">
                   {drawnClarifiers.length >= 1
                     ? "已補 1/1 張（達單張上限）"
                     : "最多限補 1 張（0/1）"}
@@ -1167,13 +1167,13 @@ export function TarotSpreadTable({
               {remainingClarifiers > 0 && (
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pt-1.5 border-t border-[var(--border-subtle)]/70">
                   <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar sm:flex-1 py-0.5">
-                    <span className="text-[11.5px] font-bold text-[var(--text-muted)] shrink-0">
+                    <span className="text-[11.5px] font-semibold text-[var(--text-muted)] shrink-0">
                       補牌目標：
                     </span>
                     <button
                       type="button"
                       onClick={() => onChangeClarifierTarget(0)}
-                      className={`shrink-0 text-[11.5px] px-2.5 py-1 rounded-full font-bold cursor-pointer border transition-colors ${
+                      className={`shrink-0 text-[11.5px] px-2.5 py-1 rounded-full font-semibold cursor-pointer border transition-colors ${
                         clarifierTargetIdx === 0
                           ? "btn-imperial border-transparent"
                           : "surface-card border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -1199,7 +1199,7 @@ export function TarotSpreadTable({
                   <button
                     type="button"
                     onClick={() => onDrawClarifier()}
-                    className="shrink-0 text-xs px-3 py-1.5 rounded-xl btn-imperial font-bold flex items-center gap-1.5 cursor-pointer active:scale-95"
+                    className="shrink-0 text-xs px-3 py-1.5 rounded-xl btn-imperial font-semibold flex items-center gap-1.5 cursor-pointer active:scale-95"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     抽補牌（{currentTargetName}）
@@ -1222,7 +1222,7 @@ export function TarotSpreadTable({
               </h4>
             </div>
             <span
-              className={`text-xs px-3 py-1 rounded-full font-bold ${
+              className={`text-xs px-3 py-1 rounded-full font-semibold ${
                 liveChoiceComparison.verdict === "勢均力敵・建議補牌定調"
                   ? "pill-cinnabar"
                   : "seal-stamp"
@@ -1235,15 +1235,15 @@ export function TarotSpreadTable({
 
           {/* Dual Tug-of-War Bar */}
           <div className="space-y-1.5">
-            <div className="flex items-center justify-between text-xs font-bold">
+            <div className="flex items-center justify-between text-xs font-semibold">
               <span className="tone-cinnabar inline-flex items-center gap-1.5">
-                <span className="inline-flex items-center justify-center w-4 h-4 rounded-full pill-cinnabar text-[11.5px] font-mono font-bold">
+                <span className="inline-flex items-center justify-center w-4 h-4 rounded-full pill-cinnabar text-[11.5px] font-mono font-semibold">
                   A
                 </span>
                 {liveChoiceComparison.optionALabel} · {liveChoiceComparison.optionAScore} 分
               </span>
               <span className="tone-indigo inline-flex items-center gap-1.5">
-                <span className="inline-flex items-center justify-center w-4 h-4 rounded-full pill-indigo text-[11.5px] font-mono font-bold">
+                <span className="inline-flex items-center justify-center w-4 h-4 rounded-full pill-indigo text-[11.5px] font-mono font-semibold">
                   B
                 </span>
                 {liveChoiceComparison.optionBLabel} · {liveChoiceComparison.optionBScore} 分
@@ -1272,7 +1272,7 @@ export function TarotSpreadTable({
             <div className="surface-elevated rounded-xl p-3.5 border border-[var(--accent-cinnabar)]/30 space-y-2">
               <div className="flex items-center justify-between gap-2">
                 <div className="font-serif-editorial font-bold text-sm tone-cinnabar inline-flex items-center gap-1.5">
-                  <span className="inline-flex items-center justify-center w-5 h-5 rounded-full pill-cinnabar text-[11.5px] font-mono font-bold">
+                  <span className="inline-flex items-center justify-center w-5 h-5 rounded-full pill-cinnabar text-[11.5px] font-mono font-semibold">
                     A
                   </span>
                   {liveChoiceComparison.optionALabel}
@@ -1281,7 +1281,7 @@ export function TarotSpreadTable({
                   <button
                     type="button"
                     onClick={() => onDrawClarifier(2)}
-                    className="text-xs px-2 py-0.5 rounded-full pill-cinnabar font-bold cursor-pointer hover:opacity-90 active:scale-95"
+                    className="text-xs px-2 py-0.5 rounded-full pill-cinnabar font-semibold cursor-pointer hover:opacity-90 active:scale-95"
                   >
                     ＋ 補抽選項 A
                   </button>
@@ -1305,7 +1305,7 @@ export function TarotSpreadTable({
             <div className="surface-elevated rounded-xl p-3.5 border border-[var(--accent-indigo)]/30 space-y-2">
               <div className="flex items-center justify-between gap-2">
                 <div className="font-serif-editorial font-bold text-sm tone-indigo inline-flex items-center gap-1.5">
-                  <span className="inline-flex items-center justify-center w-5 h-5 rounded-full pill-indigo text-[11.5px] font-mono font-bold">
+                  <span className="inline-flex items-center justify-center w-5 h-5 rounded-full pill-indigo text-[11.5px] font-mono font-semibold">
                     B
                   </span>
                   {liveChoiceComparison.optionBLabel}
@@ -1314,7 +1314,7 @@ export function TarotSpreadTable({
                   <button
                     type="button"
                     onClick={() => onDrawClarifier(3)}
-                    className="text-xs px-2 py-0.5 rounded-full pill-indigo font-bold cursor-pointer hover:opacity-90 active:scale-95"
+                    className="text-xs px-2 py-0.5 rounded-full pill-indigo font-semibold cursor-pointer hover:opacity-90 active:scale-95"
                   >
                     ＋ 補抽選項 B
                   </button>
@@ -1345,7 +1345,7 @@ export function TarotSpreadTable({
               <button
                 type="button"
                 onClick={() => onDrawClarifier(0)}
-                className="text-xs px-3 py-1.5 rounded-xl pill-gold font-bold cursor-pointer shrink-0 active:scale-95"
+                className="text-xs px-3 py-1.5 rounded-xl pill-gold font-semibold cursor-pointer shrink-0 active:scale-95"
               >
                 抽最終破局補牌 ✦
               </button>

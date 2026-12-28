@@ -131,11 +131,11 @@ export function HumanDesignGatesMatrix({
               <button
                 type="button"
                 onClick={() => onSelectCenter(insp.centerKey)}
-                className="text-xs px-2 py-0.5 rounded-full pill-indigo font-bold cursor-pointer hover:opacity-85"
+                className="text-xs px-2 py-0.5 rounded-full pill-indigo font-semibold cursor-pointer hover:opacity-85"
               >
                 {insp.centerName}
               </button>
-              <span className="text-xs px-2 py-0.5 rounded-full pill-gold font-bold">
+              <span className="text-xs px-2 py-0.5 rounded-full pill-gold font-semibold">
                 《周易・{insp.ichingName}》
               </span>
             </div>
@@ -150,7 +150,7 @@ export function HumanDesignGatesMatrix({
                 >
                   <div className="flex flex-wrap items-center justify-between gap-1.5">
                     <span
-                      className={`font-bold text-[11.5px] ${
+                      className={`font-semibold text-[11.5px] ${
                         act.side === "設計紅星" ? "tone-cinnabar" : "tone-gold"
                       }`}
                     >
@@ -199,7 +199,7 @@ export function HumanDesignGatesMatrix({
                         所屬通道：{ch.channelId} {ch.channelName}（{ch.circuit}・{ch.channelType}）
                       </button>
                       <span
-                        className={`text-[11.5px] px-2 py-0.5 rounded-full font-bold ${
+                        className={`text-[11.5px] px-2 py-0.5 rounded-full font-semibold ${
                           ch.isComplete ? "pill-jade" : "pill-neutral"
                         }`}
                       >
@@ -246,7 +246,7 @@ export function HumanDesignGatesMatrix({
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {/* Design Column */}
         <div className="space-y-2">
-          <div className="flex items-center justify-between text-xs font-bold tone-cinnabar">
+          <div className="flex items-center justify-between text-xs font-semibold tone-cinnabar">
             <span>設計 Design（紅 · 出生前 88° 潛意識身體）</span>
             <span className="text-[11.5px] font-mono text-[var(--text-muted)]">13 星</span>
           </div>
@@ -297,7 +297,7 @@ export function HumanDesignGatesMatrix({
 
         {/* Personality Column */}
         <div className="space-y-2">
-          <div className="flex items-center justify-between text-xs font-bold tone-gold">
+          <div className="flex items-center justify-between text-xs font-semibold tone-gold">
             <span>個性 Personality（黑 · 出生當下意識心智）</span>
             <span className="text-[11.5px] font-mono text-[var(--text-muted)]">13 星</span>
           </div>

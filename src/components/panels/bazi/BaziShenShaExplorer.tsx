@@ -357,7 +357,7 @@ export function BaziShenShaExplorer({
       {annualDynamicHits.length > 0 && (
         <div className="rounded-xl p-3 surface-elevated border border-[var(--border-subtle)] space-y-2">
           <div className="flex items-center justify-between gap-2 flex-wrap">
-            <div className="text-xs font-bold text-[var(--text-main)] flex items-center gap-1.5">
+            <div className="text-xs font-semibold text-[var(--text-main)] flex items-center gap-1.5">
               <CalendarClock className="w-3.5 h-3.5 tone-gold shrink-0" />
               <span>
                 {activeTargetYear} {annualInfo.ganZhi}年・流年動態神煞引動
@@ -376,7 +376,7 @@ export function BaziShenShaExplorer({
                   type="button"
                   onClick={() => handleJumpToAnnualStar(hit.name)}
                   title={`${hit.triggerBasis}：${hit.briefReading}`}
-                  className={`px-2.5 py-1 rounded-lg text-xs font-bold whitespace-nowrap cursor-pointer transition-all border inline-flex items-center gap-1.5 ${
+                  className={`px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer transition-all border inline-flex items-center gap-1.5 ${
                     isSelected
                       ? "surface-card border-[var(--accent-cinnabar)] ring-1 ring-[var(--accent-cinnabar)]/25"
                       : "surface-card border-[var(--border-subtle)] hover:border-[var(--accent-gold)]"
@@ -412,7 +412,7 @@ export function BaziShenShaExplorer({
                 key={f.key}
                 type="button"
                 onClick={() => setDomainFilter(f.key)}
-                className={`px-2.5 py-1 rounded-lg text-xs font-bold whitespace-nowrap cursor-pointer transition-all inline-flex items-center gap-1 ${
+                className={`px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer transition-all inline-flex items-center gap-1 ${
                   active
                     ? "btn-imperial"
                     : "surface-elevated text-[var(--text-muted)] border border-[var(--border-subtle)] hover:text-[var(--text-main)]"
@@ -468,15 +468,15 @@ export function BaziShenShaExplorer({
                   >
                     <div className="flex items-center justify-between gap-1">
                       <div className="min-w-0">
-                        <span className={`text-xs font-bold ${isDay ? "tone-cinnabar" : "text-[var(--text-main)]"}`}>
+                        <span className={`text-xs font-semibold ${isDay ? "tone-cinnabar" : "text-[var(--text-main)]"}`}>
                           {col.label}
                           {col.ganZhi ? `・${col.ganZhi}` : ""}
                         </span>
                         {meta && (
-                          <span className="block text-[11.5px] text-[var(--text-muted)]">{meta.role}</span>
+                          <span className="block text-[length:var(--type-meta)] text-[var(--text-muted)]">{meta.role}</span>
                         )}
                       </div>
-                      <span className="font-mono text-[11.5px] px-1.5 py-0.5 rounded bg-[var(--bg-muted)] text-[var(--text-muted)] shrink-0">
+                      <span className="font-mono text-[length:var(--type-meta)] px-1.5 py-0.5 rounded bg-[var(--bg-muted)] text-[var(--text-muted)] shrink-0">
                         {col.stars.length} 顆
                       </span>
                     </div>
@@ -492,7 +492,7 @@ export function BaziShenShaExplorer({
                               key={`${col.label}-${s.name}`}
                               type="button"
                               onClick={() => handleSelectStar(s.name, col.label)}
-                              className={`px-2.5 py-1 rounded-lg text-xs font-bold whitespace-nowrap cursor-pointer transition-all border inline-flex items-center gap-1.5 active:scale-[0.98] ${
+                              className={`px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer transition-all border inline-flex items-center gap-1.5 active:scale-[0.98] ${
                                 isSel
                                   ? "surface-card border-[var(--accent-cinnabar)] ring-2 ring-[var(--accent-cinnabar)]/20 text-[var(--text-main)]"
                                   : "surface-card border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-[var(--text-main)]"
@@ -522,7 +522,7 @@ export function BaziShenShaExplorer({
                     key={item.name}
                     type="button"
                     onClick={() => handleSelectStar(item.name, null)}
-                    className={`px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer border active:scale-[0.98] inline-flex items-center gap-1.5 ${
+                    className={`px-2.5 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer border active:scale-[0.98] inline-flex items-center gap-1.5 ${
                       isSel
                         ? "surface-card border-[var(--accent-cinnabar)] ring-2 ring-[var(--accent-cinnabar)]/20"
                         : item.isHit
@@ -533,11 +533,11 @@ export function BaziShenShaExplorer({
                     <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${getCategoryDot(item.canon?.category)}`} />
                     <span className="text-[var(--text-main)]">{item.name}</span>
                     {item.pillars.length > 0 ? (
-                      <span className="text-[11.5px] font-mono px-1 py-0.5 rounded bg-[var(--bg-muted)] text-[var(--text-muted)]">
+                      <span className="text-[length:var(--type-meta)] font-mono px-1 py-0.5 rounded bg-[var(--bg-muted)] text-[var(--text-muted)]">
                         {item.pillars.map(shortPillar).join("·")}
                       </span>
                     ) : (
-                      <span className="text-[11.5px] text-[var(--text-muted)]">典籍</span>
+                      <span className="text-[length:var(--type-meta)] text-[var(--text-muted)]">典籍</span>
                     )}
                   </button>
                 );
@@ -584,7 +584,7 @@ export function BaziShenShaExplorer({
                     <span className="tag-metric">{activeCanon.classicalSource}</span>
                   </div>
                   {activeItem.pillars.length > 0 ? (
-                    <div className="text-xs text-[var(--text-muted)] leading-relaxed">
+                    <div className="text-[13px] text-[var(--text-muted)] leading-[1.8]">
                       本盤落柱：
                       <strong className="tone-gold ml-1">{activeItem.pillars.join("、")}</strong>
                       {activeCanon.aliases && activeCanon.aliases.length > 0 && (
@@ -592,7 +592,7 @@ export function BaziShenShaExplorer({
                       )}
                     </div>
                   ) : (
-                    <div className="text-xs text-[var(--text-muted)] leading-relaxed">
+                    <div className="text-[13px] text-[var(--text-muted)] leading-[1.8]">
                       典籍瀏覽模式（本盤原局未命中此星，遇大運／流年逢對應地支時仍可引動）
                     </div>
                   )}
@@ -628,7 +628,7 @@ export function BaziShenShaExplorer({
                         }`}
                       >
                         <div className="flex items-center justify-between gap-2 flex-wrap">
-                          <div className="text-xs font-bold tone-gold">
+                          <div className="text-xs font-semibold tone-gold">
                             ▸ {m.pillar}實盤意涵：{m.meaning}
                           </div>
                           <span className={`tag-slip font-bold ${tagClass}`}>
@@ -638,7 +638,7 @@ export function BaziShenShaExplorer({
                         <p className="text-[13px] text-[var(--text-main)]/92 leading-[1.72]">
                           {contextual.body}
                         </p>
-                        <p className="text-xs text-[var(--text-muted)] leading-[1.65]">
+                        <p className="text-[13px] text-[var(--text-muted)] leading-[1.8]">
                           {getShenShaPillarGuidance(m.pillar)}
                         </p>
                       </div>
@@ -650,11 +650,11 @@ export function BaziShenShaExplorer({
               {/* Annual Dynamic Trigger Note (if this ShenSha is activated in targetYear) */}
               {annualDynamicHits.some((h) => h.name === activeItem.name) && (
                 <div className="rounded-xl px-3.5 py-2.5 surface-card border border-[var(--accent-jade)]/35 space-y-1">
-                  <div className="text-xs font-bold tone-jade flex items-center gap-1.5">
+                  <div className="text-xs font-semibold tone-jade flex items-center gap-1.5">
                     <CalendarClock className="w-3.5 h-3.5 shrink-0" />
                     {activeTargetYear} {annualInfo.ganZhi}流年動態引動
                   </div>
-                  <p className="text-xs text-[var(--text-main)]/90 leading-[1.68]">
+                  <p className="text-[13px] text-[var(--text-main)]/90 leading-[1.8]">
                     {annualDynamicHits.find((h) => h.name === activeItem.name)?.briefReading}
                   </p>
                 </div>
@@ -663,11 +663,11 @@ export function BaziShenShaExplorer({
               {/* Exact Deterministic Rule & Classical Verse */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <div className="rounded-xl px-3.5 py-2.5 surface-card border border-[var(--border-subtle)]/80 space-y-1">
-                  <div className="text-xs font-bold tone-indigo flex items-center gap-1.5">
+                  <div className="text-xs font-semibold tone-indigo flex items-center gap-1.5">
                     <Compass className="w-3.5 h-3.5 shrink-0" />
                     正統起例查法
                   </div>
-                  <p className="text-xs text-[var(--text-main)]/92 leading-[1.68]">
+                  <p className="text-[13px] text-[var(--text-main)]/92 leading-[1.8]">
                     {activeCanon.checkRule}
                   </p>
                 </div>
@@ -679,24 +679,24 @@ export function BaziShenShaExplorer({
               {/* Favorable vs Unfavorable Dialectical Comparison */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <div className="editorial-callout callout-jade space-y-1.5">
-                  <div className="font-bold tone-jade text-xs">✦ 逢喜用旺相（正向顯化）</div>
-                  <p className="text-xs leading-[1.7] text-[var(--text-main)]/92">
+                  <div className="font-semibold tone-jade text-xs">✦ 逢喜用旺相（正向顯化）</div>
+                  <p className="text-[13px] leading-[1.8] text-[var(--text-main)]/92">
                     {activeCanon.whenFavorable}
                   </p>
                 </div>
                 <div className="editorial-callout callout-cinnabar space-y-1.5">
-                  <div className="font-bold tone-cinnabar text-xs flex items-center gap-1.5">
+                  <div className="font-semibold tone-cinnabar text-xs flex items-center gap-1.5">
                     <ShieldAlert className="w-3.5 h-3.5 shrink-0" />
                     逢忌神刑沖（留意盲點）
                   </div>
-                  <p className="text-xs leading-[1.7] text-[var(--text-main)]/92">
+                  <p className="text-[13px] leading-[1.8] text-[var(--text-main)]/92">
                     {activeCanon.whenUnfavorable}
                   </p>
                 </div>
               </div>
 
               {/* Modern Actionable Remedy */}
-              <div className="editorial-callout callout-gold text-xs leading-[1.72]">
+              <div className="editorial-callout callout-gold text-[13px] leading-[1.8]">
                 <strong className="tone-gold">▸ 現代轉化與開運建議：</strong>
                 {activeCanon.modernRemedy}
               </div>

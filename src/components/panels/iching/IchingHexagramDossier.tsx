@@ -116,14 +116,14 @@ export function IchingHexagramDossier({
       <div className="surface-card rounded-xl p-4 sm:p-5 border border-[var(--border-subtle)] space-y-4">
         <div className="flex items-start justify-between gap-4 pb-3.5 border-b border-[var(--border-subtle)]">
           <div className="space-y-1.5 min-w-0 flex-1">
-            <div className="flex items-center gap-2 flex-wrap text-[11.5px]">
+            <div className="flex items-center gap-2 flex-wrap text-[length:var(--type-meta)]">
               <span className="font-mono font-semibold text-[var(--text-muted)] tracking-wider">
                 周易第 {String(activeHex.kingWen).padStart(2, "0")} 卦 · {activeHex.section}
               </span>
-              <span className={`px-2 py-0.5 rounded-full font-bold text-xs ${EL_PILL[activeHex.palaceElement]}`}>
+              <span className={`px-2 py-0.5 rounded-full font-semibold text-xs ${EL_PILL[activeHex.palaceElement]}`}>
                 {activeHex.palace}宮（{activeStructure.jingFang.rankName}・世{activeStructure.jingFang.shiLine}應{activeStructure.jingFang.yingLine}）
               </span>
-              <span className={`px-2 py-0.5 rounded-full font-bold text-xs ${TENDENCY_PILL[activeHex.fortuneTendency]}`}>
+              <span className={`px-2 py-0.5 rounded-full font-semibold text-xs ${TENDENCY_PILL[activeHex.fortuneTendency]}`}>
                 {activeHex.fortuneTendency}
               </span>
             </div>
@@ -141,7 +141,7 @@ export function IchingHexagramDossier({
               <button
                 type="button"
                 onClick={() => onInspectTrigramInCompass?.(activeHex.upperTrigram)}
-                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-[11.5px] font-semibold text-[var(--text-main)] cursor-pointer transition-colors"
+                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-[length:var(--type-meta)] font-semibold text-[var(--text-main)] cursor-pointer transition-colors"
                 title="點擊跳轉至先後天八卦羅盤檢視此上卦《說卦傳》原典"
               >
                 <span className="tone-gold">上卦</span>
@@ -153,7 +153,7 @@ export function IchingHexagramDossier({
               <button
                 type="button"
                 onClick={() => onInspectTrigramInCompass?.(activeHex.lowerTrigram)}
-                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-jade)] text-[11.5px] font-semibold text-[var(--text-main)] cursor-pointer transition-colors"
+                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-jade)] text-[length:var(--type-meta)] font-semibold text-[var(--text-main)] cursor-pointer transition-colors"
                 title="點擊跳轉至先後天八卦羅盤檢視此下卦《說卦傳》原典"
               >
                 <span className="tone-jade">下卦</span>
@@ -174,7 +174,7 @@ export function IchingHexagramDossier({
               <button
                 type="button"
                 onClick={onOpenActiveHexModal}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg btn-imperial text-xs font-bold cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg btn-imperial text-xs font-semibold cursor-pointer"
               >
                 <Maximize2 className="w-3.5 h-3.5" />
                 全六爻沉浸詳讀
@@ -204,7 +204,7 @@ export function IchingHexagramDossier({
 
         {/* Always-Visible 1-Click Moving-Line Strip (初爻～上爻) */}
         <div className="surface-elevated rounded-xl p-2.5 border border-[var(--border-subtle)] space-y-2">
-          <div className="flex flex-wrap items-center justify-between gap-2 text-[11.5px]">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-[length:var(--type-meta)]">
             <div className="flex items-center gap-1.5 font-bold text-[var(--text-main)] flex-wrap">
               <Sparkles className="w-3.5 h-3.5 tone-cinnabar shrink-0" />
               <span>設定變爻：</span>
@@ -246,7 +246,7 @@ export function IchingHexagramDossier({
                   key={`quick-mov-${idx}`}
                   type="button"
                   onClick={() => onToggleMovingAt(idx)}
-                  className={`py-1.5 px-1 rounded-lg border text-[11.5px] font-bold transition-colors cursor-pointer ${
+                  className={`py-1.5 px-1 rounded-lg border text-[length:var(--type-meta)] font-semibold transition-colors cursor-pointer ${
                     isMov
                       ? "bg-[var(--accent-cinnabar-bg)] border-[var(--accent-cinnabar)] tone-cinnabar"
                       : "surface-card border-[var(--border-subtle)] text-[var(--text-muted)] hover:border-[var(--accent-gold)] hover:text-[var(--text-main)]"
@@ -297,7 +297,7 @@ export function IchingHexagramDossier({
         {dossierTab === "classics" && (
           <div className="space-y-4 animate-tab-enter">
             <div className="editorial-callout callout-gold px-4 py-3.5 space-y-1">
-              <div className="text-xs font-bold tracking-[0.12em] tone-gold">
+              <div className="text-xs font-semibold tracking-[0.12em] tone-gold">
                 周易經文・卦辭
               </div>
               <p className="font-serif-editorial text-[15px] text-[var(--text-main)] leading-[1.95] tracking-[0.04em]">
@@ -316,7 +316,7 @@ export function IchingHexagramDossier({
                   key={row.label}
                   className="py-2.5 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-3"
                 >
-                  <span className={`font-serif-editorial font-bold text-xs shrink-0 sm:w-[4.75rem] ${row.tone}`}>
+                  <span className={`font-serif-editorial font-semibold text-xs shrink-0 sm:w-[4.75rem] ${row.tone}`}>
                     {row.label}
                   </span>
                   <p
@@ -340,7 +340,7 @@ export function IchingHexagramDossier({
                     <Compass className="w-3.5 h-3.5" />
                     《說卦傳》上下卦取象連動
                   </span>
-                  <span className={`text-[11.5px] px-2 py-0.5 rounded-full font-bold ${elToneClass}`}>
+                  <span className={`text-[length:var(--type-meta)] px-2 py-0.5 rounded-full font-semibold ${elToneClass}`}>
                     {elInteraction.relationLabel}
                   </span>
                 </div>
@@ -349,7 +349,7 @@ export function IchingHexagramDossier({
                     <button
                       type="button"
                       onClick={() => onOpenShuoGuaModal(activeHex.upperTrigram)}
-                      className="inline-flex items-center gap-1 text-[11.5px] font-semibold text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer"
+                      className="inline-flex items-center gap-1 text-[length:var(--type-meta)] font-semibold text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer"
                     >
                       <ScrollText className="w-3 h-3 tone-gold" />
                       說卦全典
@@ -359,7 +359,7 @@ export function IchingHexagramDossier({
                     <button
                       type="button"
                       onClick={() => onInspectTrigramInCompass(activeHex.upperTrigram)}
-                      className="inline-flex items-center gap-1 text-[11.5px] font-bold tone-cinnabar hover:underline cursor-pointer"
+                      className="inline-flex items-center gap-1 text-[length:var(--type-meta)] font-semibold tone-cinnabar hover:underline cursor-pointer"
                     >
                       在八卦羅盤檢視 →
                     </button>
@@ -385,7 +385,7 @@ export function IchingHexagramDossier({
                         onClick={() => onInspectTrigramInCompass?.(item.entry.key)}
                         className="inline-flex items-center gap-1.5 font-serif-editorial font-bold text-sm text-[var(--text-main)] hover:underline cursor-pointer"
                       >
-                        <span className={`text-xs font-sans font-bold ${item.roleTone}`}>
+                        <span className={`text-xs font-sans font-semibold ${item.roleTone}`}>
                           {item.role}
                         </span>
                         <span className="tone-gold text-base">{item.entry.unicode}</span>
@@ -393,11 +393,11 @@ export function IchingHexagramDossier({
                           {item.entry.key}（{item.entry.nature}）
                         </span>
                       </button>
-                      <span className={`text-[11.5px] px-1.5 py-0.5 rounded-full font-bold ${EL_PILL[item.entry.element]}`}>
+                      <span className={`text-[length:var(--type-meta)] px-1.5 py-0.5 rounded-full font-semibold ${EL_PILL[item.entry.element]}`}>
                         屬{item.entry.element}
                       </span>
                     </div>
-                    <div className="text-[11.5px] text-[var(--text-muted)]">
+                    <div className="text-[length:var(--type-meta)] text-[var(--text-muted)]">
                       {item.sg.virtueCanon} · 先天{item.entry.xiantianDir}({item.entry.xiantianNum}) ／ 後天{item.entry.houtianDir}(洛書{item.entry.houtianLuoshu})
                     </div>
                     <p className="font-serif-editorial text-[12px] tone-cinnabar leading-[1.72]">
@@ -410,7 +410,7 @@ export function IchingHexagramDossier({
                 ))}
               </div>
 
-              <p className="text-[11.5px] text-[var(--text-secondary)] leading-relaxed">
+              <p className="text-[13px] text-[var(--text-secondary)] leading-[1.8]">
                 <strong className="text-[var(--text-main)]">上下卦生剋啟示：</strong>
                 {elInteraction.plainHint}
               </p>
@@ -418,7 +418,7 @@ export function IchingHexagramDossier({
 
             <div className="reading-well-accent p-4 space-y-1.5">
               <div className="flex items-center justify-between gap-2 flex-wrap">
-                <span className="text-[11.5px] font-bold tracking-[0.08em] tone-brand">
+                <span className="text-[length:var(--type-meta)] font-semibold tracking-[0.08em] tone-brand">
                   代表名爻原典
                 </span>
                 <span className="pill-gold text-xs px-2 py-0.5 font-semibold">
@@ -472,18 +472,18 @@ export function IchingHexagramDossier({
                         <div className="font-serif-editorial text-[13px] leading-[1.78] text-[var(--text-main)]">
                           {entry.text}
                         </div>
-                        <div className="font-serif-editorial text-[11.5px] tone-gold leading-[1.65]">
+                        <div className="font-serif-editorial text-[13px] tone-gold leading-[1.8]">
                           《小象》：{entry.xiaoXiang}
                         </div>
                       </div>
                       <div className="flex items-center gap-1.5 shrink-0 pt-0.5">
                         {isSearchHit && (
-                          <span className="pill-gold text-[11.5px] px-1.5 py-0.5 font-semibold">
+                          <span className="pill-gold text-[length:var(--type-meta)] px-1.5 py-0.5 font-semibold">
                             符合
                           </span>
                         )}
                         <span
-                          className={`text-[11.5px] px-1.5 py-0.5 rounded font-semibold ${
+                          className={`text-[length:var(--type-meta)] px-1.5 py-0.5 rounded font-semibold ${
                             isMov
                               ? "pill-cinnabar"
                               : entry.tendency === "吉"
@@ -519,7 +519,7 @@ export function IchingHexagramDossier({
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                 <div className="surface-elevated rounded-xl p-3.5 space-y-1.5">
-                  <div className="font-serif-editorial font-bold tone-cinnabar text-xs">
+                  <div className="font-serif-editorial font-semibold tone-cinnabar text-xs">
                     總體決策
                   </div>
                   <p className="text-[12.5px] leading-[1.78] text-[var(--text-secondary)]">
@@ -527,7 +527,7 @@ export function IchingHexagramDossier({
                   </p>
                 </div>
                 <div className="surface-elevated rounded-xl p-3.5 space-y-1.5">
-                  <div className="font-serif-editorial font-bold tone-gold text-xs">
+                  <div className="font-serif-editorial font-semibold tone-gold text-xs">
                     事業職場
                   </div>
                   <p className="text-[12.5px] leading-[1.78] text-[var(--text-secondary)]">
@@ -535,7 +535,7 @@ export function IchingHexagramDossier({
                   </p>
                 </div>
                 <div className="surface-elevated rounded-xl p-3.5 space-y-1.5">
-                  <div className="font-serif-editorial font-bold tone-jade text-xs">
+                  <div className="font-serif-editorial font-semibold tone-jade text-xs">
                     感情人際
                   </div>
                   <p className="text-[12.5px] leading-[1.78] text-[var(--text-secondary)]">
@@ -565,7 +565,7 @@ export function IchingHexagramDossier({
                 <span className="font-serif-editorial font-bold text-sm tone-gold">
                   錯綜互卦四維視角
                 </span>
-                <span className="text-[11.5px] text-[var(--text-muted)]">
+                <span className="text-[length:var(--type-meta)] text-[var(--text-muted)]">
                   點擊任一卦立即開啟詳讀視窗
                 </span>
               </div>
@@ -584,14 +584,14 @@ export function IchingHexagramDossier({
                           : "surface-elevated border-[var(--border-subtle)] hover:border-[var(--accent-gold)]"
                       }`}
                     >
-                      <div className="text-xs font-bold tone-cinnabar">{tv.role}</div>
+                      <div className="text-xs font-semibold tone-cinnabar">{tv.role}</div>
                       <div className="text-[15px] font-serif-editorial font-bold text-[var(--text-main)] mt-1">
                         {targetHex.unicode} {targetHex.name}
                       </div>
                       <div className="text-xs text-[var(--text-muted)] truncate mt-0.5">
                         {tv.roleTag}
                       </div>
-                      <p className="text-[11.5px] text-[var(--text-secondary)] leading-relaxed mt-1.5">
+                      <p className="text-[13px] text-[var(--text-secondary)] leading-[1.8] mt-1.5">
                         {tv.decisionAdvice}
                       </p>
                     </button>
@@ -612,7 +612,7 @@ export function IchingHexagramDossier({
                 <button
                   type="button"
                   onClick={onSaveCurrentRecord}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg pill-gold text-xs font-bold cursor-pointer hover:opacity-90"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg pill-gold text-xs font-semibold cursor-pointer hover:opacity-90"
                 >
                   <BookmarkPlus className="w-3.5 h-3.5" />
                   紀錄此卦與變爻
@@ -650,7 +650,7 @@ export function IchingHexagramDossier({
                               </span>
                               {rec.movingLines.length > 0 ? (
                                 <>
-                                  <span className="pill-cinnabar text-[11.5px] px-1.5 py-0 font-semibold">
+                                  <span className="pill-cinnabar text-[length:var(--type-meta)] px-1.5 py-0 font-semibold">
                                     第 {rec.movingLines.join("、")} 爻變
                                   </span>
                                   <ArrowRight className="w-3 h-3 text-[var(--text-muted)]" />
@@ -659,7 +659,7 @@ export function IchingHexagramDossier({
                                   </span>
                                 </>
                               ) : (
-                                <span className="tag-neutral text-[11.5px] px-1.5 py-0">靜卦</span>
+                                <span className="tag-neutral text-[length:var(--type-meta)] px-1.5 py-0">靜卦</span>
                               )}
                               <span className="text-xs text-[var(--text-muted)] font-mono ml-auto">
                                 {rec.createdAt}

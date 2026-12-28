@@ -96,7 +96,7 @@ export function LivingChartStartupFeaturesStage({
     <div className="space-y-4">
       {!hideHeader && (
       <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2">
-        <span className="font-mono text-[11.5px] font-bold text-[var(--accent-brand)]">
+        <span className="font-mono text-[length:var(--type-meta)] font-semibold text-[var(--accent-brand)]">
           04 · 決策路線
         </span>
         <div className="flex flex-wrap items-center gap-1 p-1 rounded-xl segmented-track">
@@ -146,7 +146,7 @@ export function LivingChartStartupFeaturesStage({
           <h3 className="font-serif text-xl font-bold text-[var(--text-main)]">
             哪一種城市與工作文化土壤，最能自然放大你的天賦？
           </h3>
-          <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
+          <p className="text-[13px] sm:text-sm text-[var(--text-muted)] leading-[1.8]">
             {culturalMatch.culturalSummary}
           </p>
         </div>
@@ -158,10 +158,10 @@ export function LivingChartStartupFeaturesStage({
               className="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4 space-y-2"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[11.5px] font-bold text-[var(--accent-gold)]">
+                <span className="text-[length:var(--type-meta)] font-semibold text-[var(--accent-gold)]">
                   TOP {idx + 1}・{item.hub.region}
                 </span>
-                <span className="font-mono text-xs font-bold px-2 py-0.5 rounded-full bg-[var(--accent-brand)]/12 text-[var(--accent-brand)]">
+                <span className="font-mono text-xs font-semibold px-2 py-0.5 rounded-full bg-[var(--accent-brand)]/12 text-[var(--accent-brand)]">
                   契合 {item.matchScore}%
                 </span>
               </div>
@@ -171,17 +171,17 @@ export function LivingChartStartupFeaturesStage({
               <div className="text-xs font-medium text-[var(--accent-brand)]">
                 {item.hub.tagline}
               </div>
-              <p className="text-xs text-[var(--text-muted)] leading-relaxed">
+              <p className="text-[13px] text-[var(--text-muted)] leading-[1.8]">
                 {item.hub.idealFitSummary}
               </p>
-              <div className="text-[11.5px] text-[var(--text-muted)] pt-1 border-t border-[var(--border-subtle)]">
+              <div className="text-[length:var(--type-meta)] text-[var(--text-muted)] pt-1 border-t border-[var(--border-subtle)]">
                 留意：{item.hub.watchOut}
               </div>
             </div>
           ))}
         </div>
 
-        <div className="rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] px-4 py-3 text-xs text-[var(--text-muted)] leading-relaxed">
+        <div className="rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] px-4 py-3 text-[13px] text-[var(--text-muted)] leading-[1.8]">
           <strong>文化反差提醒：</strong>若你長期處在偏向「
           <strong className="text-[var(--text-main)]">{culturalMatch.contrastHub.hub.cityName}</strong>
           （{culturalMatch.contrastHub.hub.tagline}）」型態的組織文化（契合度{" "}
@@ -209,10 +209,10 @@ export function LivingChartStartupFeaturesStage({
               {lifeStage.stage.stageTitle}
             </h4>
           </div>
-          <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
+          <p className="text-[13px] sm:text-sm text-[var(--text-muted)] leading-[1.8]">
             {lifeStage.stage.plainSummary}
           </p>
-          <div className="rounded-xl border border-[var(--accent-brand)]/30 bg-[var(--accent-brand)]/7 p-3.5 text-xs text-[var(--text-main)] leading-relaxed">
+          <div className="rounded-xl border border-[var(--accent-brand)]/30 bg-[var(--accent-brand)]/7 p-3.5 text-[13px] text-[var(--text-main)] leading-[1.8]">
             <strong>此階段的關鍵成年禮行動：</strong>
             {lifeStage.stage.keyRiteAction}
           </div>
@@ -226,11 +226,11 @@ export function LivingChartStartupFeaturesStage({
                   key={mf.id}
                   className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-3 space-y-1"
                 >
-                  <div className="text-xs font-bold text-[var(--accent-brand)]">{mf.name}</div>
-                  <div className="text-[11.5px] text-[var(--accent-gold)] font-medium">
+                  <div className="text-xs font-semibold text-[var(--accent-brand)]">{mf.name}</div>
+                  <div className="text-[length:var(--type-meta)] text-[var(--accent-gold)] font-medium">
                     {mf.classicalVirtue}
                   </div>
-                  <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
+                  <p className="text-[13px] text-[var(--text-muted)] leading-[1.8]">
                     {mf.plainDescription}
                   </p>
                 </div>
@@ -253,7 +253,7 @@ export function LivingChartStartupFeaturesStage({
               {wuyun.siTian} ／ {wuyun.zaiQuan}
             </span>
           </div>
-          <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
+          <p className="text-[13px] sm:text-sm text-[var(--text-muted)] leading-[1.8]">
             {wuyun.yearTone}
           </p>
           <div className="rounded-xl bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)] p-3.5 space-y-1.5 text-xs">
@@ -266,10 +266,10 @@ export function LivingChartStartupFeaturesStage({
             </div>
             <p className="text-[var(--text-main)] leading-relaxed">{wuyun.personalSynergyNote}</p>
           </div>
-          <div className="rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-3 space-y-1 text-[11.5px] text-[var(--text-muted)] leading-relaxed">
+          <div className="rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-3 space-y-1 text-[13px] text-[var(--text-muted)] leading-[1.8]">
             <div className="flex items-center justify-between gap-2">
               <span className="font-semibold text-[var(--text-main)]">五運六氣古典口訣註解</span>
-              <span className="font-mono text-[11.5px] text-[var(--accent-brand)] font-semibold">
+              <span className="font-mono text-[length:var(--type-meta)] text-[var(--accent-brand)] font-semibold">
                 {wuyun.ruleProvenanceCode}
               </span>
             </div>
@@ -295,7 +295,7 @@ export function LivingChartStartupFeaturesStage({
             <h3 className="font-serif text-xl font-bold text-[var(--text-main)]">
               如果現在走到人生十字路口，三條平行世界線會怎麼展開？
             </h3>
-            <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
+            <p className="text-[13px] sm:text-sm text-[var(--text-muted)] leading-[1.8]">
               選擇一個你正在思考的現實抉擇，系統會結合你的活盤向量與跨十脈衝突天氣，同步模擬三種策略路線的推進動能與身心代價。
             </p>
           </div>
@@ -334,11 +334,11 @@ export function LivingChartStartupFeaturesStage({
             >
               <div className="space-y-2">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[11.5px] font-mono text-[var(--accent-gold)] font-semibold">
+                  <span className="text-[length:var(--type-meta)] font-mono text-[var(--accent-gold)] font-semibold">
                     {b.hexagramTransition}
                   </span>
                   {b.recommendedTag && (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-[var(--accent-brand)] text-[var(--btn-primary-text)] px-2 py-0.5 text-[11.5px] font-semibold">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-[var(--accent-brand)] text-[var(--btn-primary-text)] px-2 py-0.5 text-[length:var(--type-meta)] font-semibold">
                       <Sparkles className="h-3 w-3" />
                       最平衡路線
                     </span>
@@ -348,7 +348,7 @@ export function LivingChartStartupFeaturesStage({
                   {b.branchName}
                 </h4>
 
-                <div className="space-y-1.5 text-[11.5px]">
+                <div className="space-y-1.5 text-[length:var(--type-meta)]">
                   <div className="flex justify-between">
                     <span className="text-[var(--text-muted)]">推進動能</span>
                     <span className="font-mono font-bold text-[var(--accent-brand)]">
@@ -376,12 +376,12 @@ export function LivingChartStartupFeaturesStage({
                   </div>
                 </div>
 
-                <p className="text-xs text-[var(--text-muted)] leading-relaxed pt-1">
+                <p className="text-[13px] text-[var(--text-muted)] leading-[1.8] pt-1">
                   {b.plainForecast}
                 </p>
               </div>
 
-              <div className="rounded-xl bg-[var(--bg-reading-well)] px-3 py-2 text-[11.5px] text-[var(--text-main)] leading-relaxed">
+              <div className="rounded-xl bg-[var(--bg-reading-well)] px-3 py-2 text-[13px] text-[var(--text-main)] leading-[1.8]">
                 <strong>護欄提醒：</strong>
                 {b.guardrail}
               </div>
@@ -525,12 +525,12 @@ export function LivingChartStartupFeaturesStage({
                     }}
                   />
                 </div>
-                <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
+                <p className="text-[13px] text-[var(--text-muted)] leading-[1.8]">
                   {slot.rationale}
                 </p>
               </div>
             ))}
-            <div className="rounded-xl bg-[var(--accent-brand)]/8 border border-[var(--accent-brand)]/25 px-3.5 py-2.5 text-xs text-[var(--text-main)] leading-relaxed">
+            <div className="rounded-xl bg-[var(--accent-brand)]/8 border border-[var(--accent-brand)]/25 px-3.5 py-2.5 text-[13px] text-[var(--text-main)] leading-[1.8]">
               {rectification.confidenceNote}
             </div>
           </div>

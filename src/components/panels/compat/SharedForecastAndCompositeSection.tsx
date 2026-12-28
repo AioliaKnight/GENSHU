@@ -59,7 +59,7 @@ export function SharedForecastAndCompositeSection({
                   黃金推進年：{forecast.bestWindowYear}
                 </span>
               </div>
-              <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+              <p className="text-[13px] text-[var(--text-secondary)] leading-[1.8]">
                 {forecast.summary}
               </p>
             </div>
@@ -131,7 +131,7 @@ export function SharedForecastAndCompositeSection({
                     <span className="font-mono font-medium tone-gold">{yr.synchronyScore} / 100</span>
                   </div>
 
-                  <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+                  <p className="text-[13px] text-[var(--text-secondary)] leading-[1.8]">
                     {yr.milestoneGuidance}
                   </p>
                 </article>
@@ -154,7 +154,7 @@ export function SharedForecastAndCompositeSection({
                 共同開運元素：{composite.sharedLuckyElement}行
               </span>
             </div>
-            <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+            <p className="text-[13px] text-[var(--text-secondary)] leading-[1.8]">
               以黃道中點法計算「這段關係本身」的太陽、月亮與金星氣質，並結合兩人八字總五行找出最能同步帶旺的共同調候元素。
             </p>
           </div>

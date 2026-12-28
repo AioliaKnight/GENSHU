@@ -91,9 +91,9 @@ export function TripleSpreadQuizPanel({
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center gap-2">
-        <span className="pill-indigo text-[11.5px]">{question.spreadTitle}</span>
+        <span className="pill-indigo text-[length:var(--type-meta)]">{question.spreadTitle}</span>
         <span
-          className={`text-[11.5px] ${
+          className={`text-[length:var(--type-meta)] ${
             question.difficulty === "master" ? "pill-cinnabar" : "pill-gold"
           }`}
         >
@@ -112,7 +112,7 @@ export function TripleSpreadQuizPanel({
           const card = getCard(slot.cardId);
           return (
             <div key={`${slot.cardId}-${i}`} className="text-center space-y-1.5">
-              <div className="text-[11.5px] font-medium text-[var(--accent-starlight)] tracking-wide">
+              <div className="text-[length:var(--type-meta)] font-medium text-[var(--accent-starlight)] tracking-wide">
                 {i + 1}. {slot.position}
               </div>
               <button
@@ -129,7 +129,7 @@ export function TripleSpreadQuizPanel({
                   }`}
                 />
               </button>
-              <div className="text-[11.5px] sm:text-[12.5px] font-semibold text-[var(--text-main)] leading-tight">
+              <div className="text-[length:var(--type-meta)] sm:text-[12.5px] font-semibold text-[var(--text-main)] leading-tight">
                 {card.name}
                 {slot.reversed ? "（逆）" : ""}
               </div>
@@ -186,7 +186,7 @@ export function TripleSpreadQuizPanel({
             >
               <div className="flex items-start gap-2.5">
                 <span
-                  className={`w-6 h-6 mt-0.5 rounded-full border text-[11.5px] font-mono font-semibold flex items-center justify-center shrink-0 transition-colors ${badgeCls}`}
+                  className={`w-6 h-6 mt-0.5 rounded-full border text-[length:var(--type-meta)] font-mono font-semibold flex items-center justify-center shrink-0 transition-colors ${badgeCls}`}
                 >
                   {OPTION_LETTERS[idx]}
                 </span>

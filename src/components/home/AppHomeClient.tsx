@@ -978,7 +978,7 @@ export function AppHomeClient() {
                 type="button"
                 whileTap={prefersReduced ? undefined : { scale: 0.94 }}
                 onClick={handleFocusStudioSearch}
-                className="hidden sm:inline-flex min-h-[38px] min-w-[38px] px-2.5 py-1.5 rounded-xl surface-card border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-xs font-semibold items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                className="hidden sm:inline-flex min-h-[40px] min-w-[38px] px-2.5 py-1.5 rounded-xl surface-card border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-xs font-semibold items-center justify-center gap-1.5 cursor-pointer transition-colors"
                 aria-label="快速搜尋功能"
                 title="快速搜尋功能"
               >
@@ -1074,7 +1074,7 @@ export function AppHomeClient() {
                 <button
                   type="button"
                   onClick={() => setShowCloudDialog(true)}
-                  className="inline-flex min-h-[38px] items-center gap-1 px-2 -mr-2 rounded-lg text-xs text-[var(--text-muted)] hover:text-[var(--text-main)] transition-colors cursor-pointer shrink-0 touch-manipulation"
+                  className="inline-flex min-h-[40px] items-center gap-1 px-2 -mr-2 rounded-lg text-xs text-[var(--text-muted)] hover:text-[var(--text-main)] transition-colors cursor-pointer shrink-0 touch-manipulation"
                 >
                   {authSession.authenticated ? (
                     <>
@@ -1159,7 +1159,7 @@ export function AppHomeClient() {
                         type="button"
                         onClick={() => setHeroMascotWhisper(null)}
                         aria-label="關閉靈獸對話"
-                        className="relative shrink-0 min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded-md text-[var(--text-muted)] hover:text-[var(--text-main)] transition-colors cursor-pointer"
+                        className="relative shrink-0 min-w-[36px] min-h-[40px] inline-flex items-center justify-center rounded-md text-[var(--text-muted)] hover:text-[var(--text-main)] transition-colors cursor-pointer"
                       >
                         <X className="w-3.5 h-3.5" />
                       </button>
@@ -1210,7 +1210,7 @@ export function AppHomeClient() {
                     </div>
                   </div>
 
-                  <span className="min-h-[36px] px-3.5 py-1.5 rounded-lg btn-imperial text-xs font-bold inline-flex items-center gap-1 shrink-0">
+                  <span className="min-h-[40px] px-3.5 py-1.5 rounded-lg btn-imperial text-xs font-semibold inline-flex items-center gap-1 shrink-0">
                     <span>{activeForm ? "十脈總論" : "開始排盤"}</span>
                     <ChevronRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
                   </span>
@@ -1232,7 +1232,7 @@ export function AppHomeClient() {
                     <Sparkles className={`w-4 h-4 ${sealedToday ? "tone-jade" : "tone-cinnabar"}`} />
                   </span>
                   <div className="min-w-0">
-                    <div className="font-serif-editorial font-bold text-xs text-[var(--text-main)] truncate">
+                    <div className="font-serif-editorial font-semibold text-xs text-[var(--text-main)] truncate">
                       {sealedToday ? "今日已定心" : "今日定心"}
                     </div>
                     <div className="text-[length:var(--type-meta)] text-[var(--text-muted)] truncate">
@@ -1284,7 +1284,7 @@ export function AppHomeClient() {
                         </span>
                       )}
                       <div className="min-w-0">
-                        <div className="font-serif-editorial font-bold text-xs text-[var(--text-main)] group-hover:text-[var(--accent-brand)] transition-colors truncate">
+                        <div className="font-serif-editorial font-semibold text-xs text-[var(--text-main)] group-hover:text-[var(--accent-brand)] transition-colors truncate">
                           {item.title}
                         </div>
                         <div className="text-[length:var(--type-meta)] text-[var(--text-muted)] truncate">
@@ -1302,7 +1302,7 @@ export function AppHomeClient() {
           <m.section {...fadeUp(0.04)} id="daily-hub" aria-label="今日中樞" className="scroll-mt-20 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2 px-0.5">
               <div className="flex items-center gap-2">
-                <span className="font-mono text-xs font-bold tone-gold tracking-[0.14em]">01</span>
+                <span className="font-mono text-xs font-semibold tone-gold tracking-[0.14em]">01</span>
                 <span className="w-1 h-1 rotate-45 bg-[var(--accent-gold)]/75 shrink-0" aria-hidden="true" />
                 <h2 className="font-serif-editorial text-[15px] font-bold text-[var(--text-main)] tracking-[0.04em]">
                   今日中樞
@@ -1321,7 +1321,7 @@ export function AppHomeClient() {
                       role="tab"
                       aria-selected={dailyHubTab === "briefing"}
                       onClick={() => setDailyHubTab("briefing")}
-                      className={`relative min-h-[38px] px-3 py-1.5 rounded-[10px] text-xs font-serif-editorial font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors touch-manipulation ${
+                      className={`relative min-h-[40px] px-3 py-1.5 rounded-[10px] text-xs font-serif-editorial font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors touch-manipulation ${
                         dailyHubTab === "briefing"
                           ? "text-[var(--text-main)]"
                           : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -1349,7 +1349,7 @@ export function AppHomeClient() {
                       role="tab"
                       aria-selected={dailyHubTab === "companion"}
                       onClick={() => setDailyHubTab("companion")}
-                      className={`relative min-h-[38px] px-3 py-1.5 rounded-[10px] text-xs font-serif-editorial font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors touch-manipulation ${
+                      className={`relative min-h-[40px] px-3 py-1.5 rounded-[10px] text-xs font-serif-editorial font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors touch-manipulation ${
                         dailyHubTab === "companion"
                           ? "text-[var(--text-main)]"
                           : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -1375,7 +1375,7 @@ export function AppHomeClient() {
                 <button
                   type="button"
                   onClick={() => setShowBothDaily((v) => !v)}
-                  className="min-h-[38px] text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--accent-brand)] inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg surface-card border border-[var(--border-subtle)] cursor-pointer transition-colors touch-manipulation"
+                  className="min-h-[40px] text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--accent-brand)] inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg surface-card border border-[var(--border-subtle)] cursor-pointer transition-colors touch-manipulation"
                 >
                   <Columns2 className="w-3.5 h-3.5" />
                   <span>{showBothDaily ? "單區聚焦" : "雙區展開"}</span>
@@ -1489,7 +1489,7 @@ export function AppHomeClient() {
           <div className="space-y-3">
             <div className="flex items-center justify-between px-0.5">
               <div className="flex items-center gap-2">
-                <span className="font-mono text-xs font-bold tone-gold tracking-[0.14em]">02</span>
+                <span className="font-mono text-xs font-semibold tone-gold tracking-[0.14em]">02</span>
                 <span className="w-1 h-1 rotate-45 bg-[var(--accent-gold)]/75 shrink-0" aria-hidden="true" />
                 <h2 className="font-serif-editorial text-[15px] font-bold text-[var(--text-main)] tracking-[0.04em]">
                   核心工具與書房紀錄
@@ -1647,7 +1647,7 @@ export function AppHomeClient() {
                         <span className="text-xs text-[var(--text-muted)]">
                           還沒有釘選的人，把最常惦記的那位放前面
                         </span>
-                        <span className="text-xs font-bold tone-brand inline-flex items-center gap-0.5 shrink-0">
+                        <span className="text-xs font-semibold tone-brand inline-flex items-center gap-0.5 shrink-0">
                           新增
                           <ChevronRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
                         </span>
@@ -1669,7 +1669,7 @@ export function AppHomeClient() {
                           className="text-left rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] px-3 py-2.5 flex items-center gap-2.5 cursor-pointer transition-colors"
                         >
                           <span
-                            className={`w-8 h-8 rounded-lg flex items-center justify-center font-serif-editorial font-bold text-xs shrink-0 ${
+                            className={`w-8 h-8 rounded-lg flex items-center justify-center font-serif-editorial font-semibold text-xs shrink-0 ${
                               p.gender === "female"
                                 ? "monogram-seal-female"
                                 : "monogram-seal-male"
@@ -1678,7 +1678,7 @@ export function AppHomeClient() {
                             {(p.name || "緣").slice(0, 1)}
                           </span>
                           <div className="min-w-0 flex-1">
-                            <div className="text-xs font-bold text-[var(--text-main)] truncate">
+                            <div className="text-xs font-semibold text-[var(--text-main)] truncate">
                               {p.name}
                             </div>
                             <div className="text-xs font-mono text-[var(--text-muted)] truncate">
@@ -1729,7 +1729,7 @@ export function AppHomeClient() {
                           className="flex items-center justify-between gap-2 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] px-3 py-2.5 transition-colors"
                         >
                           <div className="min-w-0">
-                            <div className="text-xs font-bold text-[var(--text-main)] truncate">
+                            <div className="text-xs font-semibold text-[var(--text-main)] truncate">
                               {log.title}
                             </div>
                             <div className="text-[length:var(--type-meta)] text-[var(--text-muted)] truncate">
@@ -1755,7 +1755,7 @@ export function AppHomeClient() {
           <m.section ref={studioSectionRef} {...fadeUp(0.21)} className="studio-index-panel relative overflow-hidden rounded-[20px] px-3.5 py-4 sm:px-5 sm:py-5 space-y-3.5 scroll-mt-20">
             <div className="flex items-center justify-between px-0.5">
               <div className="flex items-center gap-2">
-                <span className="font-mono text-xs font-bold tone-gold tracking-[0.14em]">03</span>
+                <span className="font-mono text-xs font-semibold tone-gold tracking-[0.14em]">03</span>
                 <span className="w-1 h-1 rotate-45 bg-[var(--accent-gold)]/75 shrink-0" aria-hidden="true" />
                 <h2 className="font-serif-editorial text-[15px] font-bold text-[var(--text-main)] tracking-[0.04em]">
                   想看哪一門，直接進去
@@ -1781,7 +1781,7 @@ export function AppHomeClient() {
                 onChange={(e) => setStudioQuery(e.target.value)}
                 placeholder="搜尋：八字、塔羅、合盤"
                 aria-label="搜尋功能"
-                className="w-full min-h-[40px] pl-9 pr-9 py-2 rounded-xl surface-card border border-[var(--border-subtle)] focus:border-[var(--accent-brand)] focus:outline-none text-xs text-[var(--text-main)] placeholder:text-[var(--text-muted)] transition-colors"
+                className="w-full min-h-[40px] pl-9 pr-9 py-2 rounded-xl surface-card border border-[var(--border-subtle)] focus:border-[var(--accent-brand)] focus:outline-none text-base sm:text-sm text-[var(--text-main)] placeholder:text-[var(--text-muted)] transition-colors"
               />
               {studioQuery && (
                 <button
@@ -1811,7 +1811,7 @@ export function AppHomeClient() {
                             <Icon className="w-4 h-4 tone-brand" />
                           </span>
                           <div className="min-w-0">
-                            <div className="text-xs font-bold text-[var(--text-main)] group-hover:text-[var(--accent-brand)] truncate transition-colors">
+                            <div className="text-xs font-semibold text-[var(--text-main)] group-hover:text-[var(--accent-brand)] truncate transition-colors">
                               {item.label}
                             </div>
                             <div className="text-[length:var(--type-meta)] text-[var(--text-muted)] line-clamp-1 mt-0.5">
@@ -1853,9 +1853,9 @@ export function AppHomeClient() {
                         role="tab"
                         aria-selected={active}
                         onClick={() => setActiveLayerCode(group.code)}
-                        className={`relative min-h-[36px] px-0.5 pt-1.5 pb-2.5 text-[12.5px] whitespace-nowrap cursor-pointer transition-colors ${
+                        className={`relative min-h-[40px] px-0.5 pt-1.5 pb-2.5 text-[12.5px] whitespace-nowrap cursor-pointer transition-colors ${
                           active
-                            ? "font-bold text-[var(--text-main)]"
+                            ? "font-semibold text-[var(--text-main)]"
                             : "font-medium text-[var(--text-muted)] hover:text-[var(--text-main)]"
                         }`}
                       >
@@ -1900,7 +1900,7 @@ export function AppHomeClient() {
                             <div className="flex items-center gap-2.5 min-w-0">
                               <Icon className={`${itemIdx === 0 ? "w-7 h-7" : "w-6 h-6"} tone-brand shrink-0`} />
                               <span className="min-w-0">
-                                <span className={`block font-bold text-[var(--text-main)] group-hover:text-[var(--accent-brand)] truncate transition-colors ${itemIdx === 0 ? "font-serif-editorial text-[15px]" : "text-xs"}`}>
+                                <span className={`block font-semibold text-[var(--text-main)] group-hover:text-[var(--accent-brand)] truncate transition-colors ${itemIdx === 0 ? "font-serif-editorial text-[15px]" : "text-xs"}`}>
                                   {item.label}
                                 </span>
                                 {itemIdx === 0 && item.desc && (
@@ -1932,7 +1932,7 @@ export function AppHomeClient() {
                       <span className="font-mono text-[length:var(--type-meta)] font-medium tone-gold">
                         {group.code}
                       </span>
-                      <span className="font-serif-editorial font-bold text-xs text-[var(--text-main)]">
+                      <span className="font-serif-editorial font-semibold text-xs text-[var(--text-main)]">
                         {LAYER_SHORT_LABELS[group.code] ?? group.group}
                       </span>
                     </div>

@@ -116,7 +116,7 @@ export function StudioHeader({
             href="/home"
             title="前往 GENSHU · 玄樞 APP 首頁"
             aria-label="前往 APP 首頁"
-            className="hidden md:inline-flex min-h-[36px] items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card-elevated)] border border-transparent hover:border-[var(--border-subtle)] transition-colors btn-tactile whitespace-nowrap"
+            className="hidden md:inline-flex min-h-[40px] items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card-elevated)] border border-transparent hover:border-[var(--border-subtle)] transition-colors btn-tactile whitespace-nowrap"
           >
             <Home className="w-3.5 h-3.5 tone-gold shrink-0" />
             <span>APP 首頁</span>
@@ -127,11 +127,11 @@ export function StudioHeader({
             <button
               type="button"
               onClick={() => onOpenBirthStudio("create")}
-              className="min-h-[36px] text-xs px-3 py-1.5 hover:bg-[var(--bg-card-elevated)] flex items-center gap-1.5 cursor-pointer font-semibold transition-colors"
+              className="min-h-[40px] text-xs px-3 py-1.5 hover:bg-[var(--bg-card-elevated)] flex items-center gap-1.5 cursor-pointer font-semibold transition-colors"
               title="生成或編輯目前生辰命造"
             >
               <span
-                className={`w-5 h-5 rounded-md flex items-center justify-center font-serif-editorial text-[11.5px] font-bold shrink-0 ${
+                className={`w-5 h-5 rounded-md flex items-center justify-center font-serif-editorial text-[length:var(--type-meta)] font-semibold shrink-0 ${
                   formGender === "male" ? "monogram-seal-male" : "monogram-seal-female"
                 }`}
               >
@@ -142,7 +142,7 @@ export function StudioHeader({
             <button
               type="button"
               onClick={() => onOpenBirthStudio("saved")}
-              className="min-h-[36px] px-2.5 py-1.5 border-l border-[var(--border-subtle)] hover:bg-[var(--bg-card-elevated)] flex items-center gap-1 text-[11.5px] font-semibold text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer transition-colors"
+              className="min-h-[40px] px-2.5 py-1.5 border-l border-[var(--border-subtle)] hover:bg-[var(--bg-card-elevated)] flex items-center gap-1 text-[length:var(--type-meta)] font-semibold text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer transition-colors"
               title="開啟命造收藏庫快速切換"
               aria-label="開啟命造收藏庫"
             >
@@ -154,7 +154,7 @@ export function StudioHeader({
           <button
             type="button"
             onClick={onOpenOnboardingTour}
-            className="hidden md:flex lg:hidden min-h-[36px] w-9 text-xs rounded-xl surface-card hover:border-[var(--border-strong)] items-center justify-center cursor-pointer font-semibold active:scale-95"
+            className="hidden md:flex lg:hidden min-h-[40px] w-9 text-xs rounded-xl surface-card hover:border-[var(--border-strong)] items-center justify-center cursor-pointer font-semibold active:scale-95"
             aria-label="開啟新手互動導覽與場景快導"
             title="新手 1 分鐘互動導覽與場景快導"
           >
@@ -170,7 +170,7 @@ export function StudioHeader({
           >
             <Search className="w-4 h-4 sm:w-3.5 sm:h-3.5 text-[var(--text-secondary)]" />
             <span className="hidden md:inline">快速跳轉</span>
-            <kbd className="hidden lg:inline-block text-[11.5px] font-mono px-1.5 py-0.5 rounded bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)] text-[var(--text-muted)]">
+            <kbd className="hidden lg:inline-block text-[length:var(--type-meta)] font-mono px-1.5 py-0.5 rounded bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)] text-[var(--text-muted)]">
               ⌘K
             </kbd>
           </button>
@@ -178,13 +178,13 @@ export function StudioHeader({
           <button
             type="button"
             onClick={onOpenGlossary}
-            className="hidden sm:flex min-h-[36px] text-xs px-3 py-1.5 rounded-xl surface-card hover:border-[var(--border-strong)] items-center justify-center gap-1.5 cursor-pointer touch-manipulation font-semibold btn-tactile"
+            className="hidden sm:flex min-h-[40px] text-xs px-3 py-1.5 rounded-xl surface-card hover:border-[var(--border-strong)] items-center justify-center gap-1.5 cursor-pointer touch-manipulation font-semibold btn-tactile"
             aria-label="開啟十脈典籍百科"
             title="十脈典籍百科與資料庫管理（快捷鍵 ⌘/ / Ctrl+/）"
           >
             <BookMarked className="w-4 h-4 sm:w-3.5 sm:h-3.5 text-[var(--text-secondary)]" />
             <span className="hidden sm:inline">典籍百科</span>
-            <kbd className="hidden 2xl:inline-block text-[11.5px] font-mono px-1.5 py-0.5 rounded bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)] text-[var(--text-muted)]">
+            <kbd className="hidden 2xl:inline-block text-[length:var(--type-meta)] font-mono px-1.5 py-0.5 rounded bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)] text-[var(--text-muted)]">
               ⌘/
             </kbd>
           </button>
@@ -209,7 +209,7 @@ export function StudioHeader({
                 decoding="async"
               />
             ) : authUser ? (
-              <span className="w-5 h-5 rounded-full bg-[var(--accent-brand-bg)] tone-brand border border-[var(--accent-brand)]/35 font-serif-editorial text-[11.5px] font-bold leading-none flex items-center justify-center shrink-0">
+              <span className="w-5 h-5 rounded-full bg-[var(--accent-brand-bg)] tone-brand border border-[var(--accent-brand)]/35 font-serif-editorial text-[length:var(--type-meta)] font-semibold leading-none flex items-center justify-center shrink-0">
                 {(authUser.name?.trim() || authUser.email?.trim() || "G").slice(0, 1).toUpperCase()}
               </span>
             ) : (

@@ -191,15 +191,15 @@ function ReversedMethodVisualCard({
             <ReversedEnergyDiagram kind={item.diagram} isReversed={isReversed} />
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-1.5">
-                <span className="text-[11.5px] font-mono font-semibold text-[var(--gold-on-dark)] bg-[#284664] px-1.5 py-0.5 rounded shrink-0">
+                <span className="text-[length:var(--type-meta)] font-mono font-semibold text-[var(--gold-on-dark)] bg-[#284664] px-1.5 py-0.5 rounded shrink-0">
                   {item.num}
                 </span>
-                <span className="tag-slip text-[11.5px] shrink-0">{item.tag}</span>
+                <span className="tag-slip text-[length:var(--type-meta)] shrink-0">{item.tag}</span>
               </div>
               <h4 className="text-[15px] font-serif-editorial font-semibold text-[var(--text-main)] leading-snug mt-1">
                 {item.title}
               </h4>
-              <p className="text-[11.5px] font-display-latin tracking-wider text-[var(--text-muted)]">
+              <p className="text-[length:var(--type-meta)] font-display-latin tracking-wider text-[var(--text-muted)]">
                 {item.enTitle}
               </p>
             </div>
@@ -229,15 +229,15 @@ function ReversedMethodVisualCard({
                   className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                 />
               </div>
-              <span className="text-[11.5px] font-medium text-[var(--accent-gold)] leading-tight">
+              <span className="text-[length:var(--type-meta)] font-medium text-[var(--accent-gold)] leading-tight">
                 {item.precedingCardLabel}
               </span>
             </button>
 
             <div className="flex flex-col items-center gap-1 text-[var(--accent-starlight)]">
-              <span className="text-[11.5px] font-mono text-[var(--text-muted)]">前課</span>
+              <span className="text-[length:var(--type-meta)] font-mono text-[var(--text-muted)]">前課</span>
               <ArrowRight className="w-4 h-4" />
-              <span className="text-[11.5px] font-mono text-[#b04038]">回修</span>
+              <span className="text-[length:var(--type-meta)] font-mono text-[#b04038]">回修</span>
             </div>
 
             {/* Current Reversed Card */}
@@ -256,7 +256,7 @@ function ReversedMethodVisualCard({
                   }`}
                 />
               </button>
-              <span className="text-[11.5px] font-semibold text-[var(--text-main)] leading-tight">
+              <span className="text-[length:var(--type-meta)] font-semibold text-[var(--text-main)] leading-tight">
                 {isReversed ? "XIX 太陽（逆位）" : "XIX 太陽（轉正）"}
               </span>
             </div>
@@ -280,7 +280,7 @@ function ReversedMethodVisualCard({
                 />
               </button>
               <span
-                className={`text-[11.5px] font-semibold px-2 py-0.5 rounded-full ${
+                className={`text-[length:var(--type-meta)] font-semibold px-2 py-0.5 rounded-full ${
                   isReversed
                     ? "bg-[#b04038]/12 text-[#b04038] border border-[#b04038]/30"
                     : "bg-[#3c6e67]/12 text-[#3c6e67] border border-[#3c6e67]/30"
@@ -327,13 +327,13 @@ function ReversedMethodVisualCard({
         {/* Method 08 Multi-Card Visual Switcher */}
         {item.showcaseCards && item.showcaseCards.length > 1 && (
           <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-[var(--border-subtle)]">
-            <span className="text-[11.5px] text-[var(--text-muted)] mr-0.5">切換範例：</span>
+            <span className="text-[length:var(--type-meta)] text-[var(--text-muted)] mr-0.5">切換範例：</span>
             {item.showcaseCards.map((sc, idx) => (
               <button
                 key={sc.cardId}
                 type="button"
                 onClick={() => setShowcaseIdx(idx)}
-                className={`px-2 py-1 rounded-[4px] text-[11.5px] font-medium border transition-colors touch-manipulation ${
+                className={`px-2 py-1 rounded-[4px] text-[length:var(--type-meta)] font-medium border transition-colors touch-manipulation ${
                   showcaseIdx === idx
                     ? "bg-[#284664] text-[#f7f2e8] border-[var(--gold-on-dark)]/45"
                     : "bg-[var(--bg-reading-well)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
@@ -363,7 +363,7 @@ function ReversedMethodVisualCard({
               : "border-[var(--border-subtle)] bg-[var(--bg-card)]/60"
           }`}
         >
-          <div className="text-[11.5px] font-semibold text-[#3c6e67] mb-0.5">正位基準</div>
+          <div className="text-[length:var(--type-meta)] font-semibold text-[#3c6e67] mb-0.5">正位基準</div>
           <p className="text-[var(--text-secondary)]">{item.uprightBaseline}</p>
         </div>
         <div
@@ -373,7 +373,7 @@ function ReversedMethodVisualCard({
               : "border-[var(--border-subtle)] bg-[var(--bg-card)]/60"
           }`}
         >
-          <div className="text-[11.5px] font-semibold text-[#b04038] mb-0.5">逆位轉化</div>
+          <div className="text-[length:var(--type-meta)] font-semibold text-[#b04038] mb-0.5">逆位轉化</div>
           <p className="text-[var(--text-secondary)]">{item.reversedShift}</p>
         </div>
       </div>
@@ -389,7 +389,7 @@ function ReversedMethodVisualCard({
             <HelpCircle className="w-3.5 h-3.5" />
             {showTips ? "收合判讀自問與常見誤區" : "展開判讀自問與常見誤區"}
           </span>
-          <span className="text-[11.5px] text-[var(--text-muted)]">
+          <span className="text-[length:var(--type-meta)] text-[var(--text-muted)]">
             {showTips ? "收合" : "實戰心法"}
           </span>
         </button>
@@ -409,7 +409,7 @@ function ReversedMethodVisualCard({
                 <span className="text-[var(--text-secondary)]">{item.pitfall}</span>
               </div>
             </div>
-            <p className="text-[11.5px] text-[var(--text-muted)]">
+            <p className="text-[length:var(--type-meta)] text-[var(--text-muted)]">
               更多舉例：{item.example}
             </p>
           </div>
@@ -471,7 +471,7 @@ export function ReversedNineVisualSection() {
             <button
               type="button"
               onClick={() => setGlobalReversed((v) => !v)}
-              className="inline-flex items-center gap-1.5 px-3 min-h-[38px] rounded-[3px] bg-[#284664] text-[#f7f2e8] border border-[var(--gold-on-dark)]/45 text-[12.5px] font-medium hover:bg-[#315477] transition-colors touch-manipulation shrink-0"
+              className="inline-flex items-center gap-1.5 px-3 min-h-[40px] rounded-[3px] bg-[#284664] text-[#f7f2e8] border border-[var(--gold-on-dark)]/45 text-[12.5px] font-medium hover:bg-[#315477] transition-colors touch-manipulation shrink-0"
             >
               <RotateCw className="w-3.5 h-3.5 text-[var(--gold-on-dark)]" />
               {globalReversed ? "全部翻回正位對照" : "全部轉為逆位觀察"}
@@ -520,7 +520,7 @@ export function ReversedNineVisualSection() {
       <section className="surface-card rounded-[3px] p-4 sm:p-5 space-y-4">
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div>
-            <div className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-[var(--accent-starlight)]">
+            <div className="inline-flex items-center gap-1.5 text-[length:var(--type-meta)] font-semibold text-[var(--accent-starlight)]">
               <Compass className="w-3.5 h-3.5" />
               單點觀念練習：黃金黎明「元素尊貴」（輔助層）
             </div>
@@ -531,7 +531,7 @@ export function ReversedNineVisualSection() {
               這個互動畫面刻意把「元素尊貴」抽出來單獨練習，幫助你看懂左右鄰牌元素如何支持或牽制中間主牌的推進流暢度。
             </p>
           </div>
-          <span className="pill-gold text-[11.5px] shrink-0">輔助校準層 · 火風友善 · 水土友善</span>
+          <span className="pill-gold text-[length:var(--type-meta)] shrink-0">輔助校準層 · 火風友善 · 水土友善</span>
         </div>
 
         {/* Explicit Pedagogical Boundary Callout + 4-Tier Reading Priority Ladder */}
@@ -560,7 +560,7 @@ export function ReversedNineVisualSection() {
               >
                 <div className="flex items-center justify-between gap-1.5">
                   <span
-                    className={`font-mono text-[11.5px] font-semibold px-1.5 py-0.5 rounded ${
+                    className={`font-mono text-[length:var(--type-meta)] font-semibold px-1.5 py-0.5 rounded ${
                       tier.isCurrentFocus
                         ? "bg-[var(--gold-on-dark)]/25 text-[#f7f2e8]"
                         : "bg-[var(--bg-reading-well)] text-[var(--accent-starlight)]"
@@ -569,7 +569,7 @@ export function ReversedNineVisualSection() {
                     順位 {tier.rank}
                   </span>
                   <span
-                    className={`text-[11.5px] font-medium ${
+                    className={`text-[length:var(--type-meta)] font-medium ${
                       tier.isCurrentFocus ? "text-[#e8d5b3]" : "text-[var(--text-muted)]"
                     }`}
                   >
@@ -580,7 +580,7 @@ export function ReversedNineVisualSection() {
                   {tier.title}
                 </div>
                 <p
-                  className={`text-[11.5px] leading-[1.55] ${
+                  className={`text-[length:var(--type-meta)] leading-[1.55] ${
                     tier.isCurrentFocus ? "text-[#f7f2e8]/85" : "text-[var(--text-secondary)]"
                   }`}
                 >
@@ -593,7 +593,7 @@ export function ReversedNineVisualSection() {
 
         {/* 6 Classic Golden Dawn Triplet Presets */}
         <div className="space-y-1.5">
-          <div className="text-[11.5px] font-medium text-[var(--text-muted)]">
+          <div className="text-[length:var(--type-meta)] font-medium text-[var(--text-muted)]">
             經典三牌劇本一鍵試算：
           </div>
           <div className="flex flex-wrap items-center gap-1.5">
@@ -646,7 +646,7 @@ export function ReversedNineVisualSection() {
                 <span className="text-[12px] font-semibold text-[var(--text-main)]">
                   {slot}
                 </span>
-                <span className="text-[11.5px] text-[var(--text-muted)]">
+                <span className="text-[length:var(--type-meta)] text-[var(--text-muted)]">
                   {DIGNITY_ELEMENTS.find((e) => e.id === val)?.suitLabel}
                 </span>
               </div>
@@ -658,7 +658,7 @@ export function ReversedNineVisualSection() {
                       key={el.id}
                       type="button"
                       onClick={() => set(el.id)}
-                      className={`min-h-[38px] rounded-[4px] text-[12.5px] font-semibold border transition-colors touch-manipulation ${
+                      className={`min-h-[40px] rounded-[4px] text-[12.5px] font-semibold border transition-colors touch-manipulation ${
                         active
                           ? "bg-[#284664] text-[#f7f2e8] border-[var(--gold-on-dark)]/55"
                           : "bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
@@ -680,7 +680,7 @@ export function ReversedNineVisualSection() {
               <Sparkles className="w-4 h-4 text-[var(--accent-gold)] shrink-0" />
               {dignityReport.verdict}
             </div>
-            <div className="flex items-center gap-1.5 text-[11.5px]">
+            <div className="flex items-center gap-1.5 text-[length:var(--type-meta)]">
               <span className="tag-slip">左→中：{dignityReport.leftRelation}</span>
               <span className="tag-slip">右→中：{dignityReport.rightRelation}</span>
             </div>
@@ -705,7 +705,7 @@ export function ReversedNineVisualSection() {
                     className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                   />
                 </div>
-                <span className="text-[11.5px] font-medium text-[var(--text-main)] leading-tight">
+                <span className="text-[length:var(--type-meta)] font-medium text-[var(--text-main)] leading-tight">
                   {idx === 1 ? `主牌 · ${getCardName(cardId)}` : getCardName(cardId)}
                 </span>
               </button>
@@ -737,7 +737,7 @@ export function ReversedNineVisualSection() {
                   key={f.id}
                   type="button"
                   onClick={() => setPairFilter(f.id)}
-                  className={`px-2.5 py-1 rounded-[3px] text-[11.5px] font-medium border transition-colors touch-manipulation ${
+                  className={`px-2.5 py-1 rounded-[3px] text-[length:var(--type-meta)] font-medium border transition-colors touch-manipulation ${
                     pairFilter === f.id
                       ? "bg-[#284664] text-[#f7f2e8] border-[var(--gold-on-dark)]/45"
                       : "bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
@@ -761,7 +761,7 @@ export function ReversedNineVisualSection() {
                       {item.pair}
                     </span>
                     <span
-                      className={`text-[11.5px] font-semibold px-2 py-0.5 rounded-full border ${
+                      className={`text-[length:var(--type-meta)] font-semibold px-2 py-0.5 rounded-full border ${
                         item.category === "friendly"
                           ? "bg-[#3c6e67]/12 text-[#3c6e67] border-[#3c6e67]/35"
                           : item.category === "hostile"
@@ -814,7 +814,7 @@ export function ReversedNineVisualSection() {
       <section className="surface-card rounded-[3px] p-4 sm:p-5 space-y-3.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <div className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-[var(--accent-starlight)]">
+            <div className="inline-flex items-center gap-1.5 text-[length:var(--type-meta)] font-semibold text-[var(--accent-starlight)]">
               <Scale className="w-3.5 h-3.5" />
               全景牌陣掃描心法
             </div>
@@ -845,7 +845,7 @@ export function ReversedNineVisualSection() {
                 <button
                   type="button"
                   onClick={() => openAtlasCard(entry.anchorCardId)}
-                  className="text-[11.5px] text-[var(--accent-starlight)] hover:underline touch-manipulation"
+                  className="text-[length:var(--type-meta)] text-[var(--accent-starlight)] hover:underline touch-manipulation"
                 >
                   看代表王牌
                 </button>
@@ -874,7 +874,7 @@ export function ReversedNineVisualSection() {
       <section className="surface-card rounded-[3px] p-4 sm:p-5 space-y-3.5">
         <div className="flex flex-wrap items-start justify-between gap-2.5">
           <div>
-            <div className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-[var(--accent-starlight)]">
+            <div className="inline-flex items-center gap-1.5 text-[length:var(--type-meta)] font-semibold text-[var(--accent-starlight)]">
               <Crown className="w-3.5 h-3.5" />
               進階雙重元素融合（階級子元素 × 牌組主元素）
             </div>
@@ -892,7 +892,7 @@ export function ReversedNineVisualSection() {
                 key={f.id}
                 type="button"
                 onClick={() => setCourtFilter(f.id)}
-                className={`px-2.5 py-1 rounded-[3px] text-[11.5px] font-medium border transition-colors touch-manipulation ${
+                className={`px-2.5 py-1 rounded-[3px] text-[length:var(--type-meta)] font-medium border transition-colors touch-manipulation ${
                   courtFilter === f.id
                     ? "bg-[#284664] text-[#f7f2e8] border-[var(--gold-on-dark)]/45"
                     : "bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
@@ -925,10 +925,10 @@ export function ReversedNineVisualSection() {
                     {cell.name}
                   </span>
                 </div>
-                <span className="pill-gold text-[11.5px] inline-block">
+                <span className="pill-gold text-[length:var(--type-meta)] inline-block">
                   {cell.fusionLabel}（{cell.rankLabel}·{cell.rankElement}）
                 </span>
-                <p className="text-[11.5px] leading-[1.55] text-[var(--text-secondary)]">
+                <p className="text-[length:var(--type-meta)] leading-[1.55] text-[var(--text-secondary)]">
                   {cell.trait}
                 </p>
               </div>

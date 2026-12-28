@@ -30,7 +30,7 @@ export function NamePhoneticsAndRecCard({
             <h3 className="font-serif-editorial font-bold text-sm sm:text-base text-[var(--text-main)]">
               聲調平仄音律共振・八字喜用推薦用字
             </h3>
-            <span className="px-2.5 py-0.5 rounded-full pill-gold text-[11.5px] font-bold">
+            <span className="px-2.5 py-0.5 rounded-full pill-gold text-[length:var(--type-meta)] font-semibold">
               {result.cadenceLabel} · {result.harmonyScore} 分
             </span>
           </div>
@@ -64,7 +64,7 @@ export function NamePhoneticsAndRecCard({
       {/* BaZi XiYong Curated Auspicious Characters */}
       <div className="space-y-2.5 pt-2 border-t border-[var(--border-subtle)]">
         <div className="flex flex-wrap items-center justify-between gap-1.5">
-          <div className="text-xs font-bold tone-jade flex items-center flex-wrap gap-1.5">
+          <div className="text-xs font-semibold tone-jade flex items-center flex-wrap gap-1.5">
             <Sparkles className="w-3.5 h-3.5 shrink-0" />
             <span>
               依本命八字喜用五行（{xiYong.join("、")}）精選康熙實查開運字庫
@@ -72,7 +72,7 @@ export function NamePhoneticsAndRecCard({
             </span>
           </div>
           {onPickChar && (
-            <span className="text-[11.5px] text-[var(--text-muted)]">
+            <span className="text-[length:var(--type-meta)] text-[var(--text-muted)]">
               點擊任一字卡即可代入上方測試名
             </span>
           )}
@@ -83,7 +83,7 @@ export function NamePhoneticsAndRecCard({
               key={group.element}
               className="rounded-xl p-3 surface-elevated border border-[var(--border-subtle)] space-y-2"
             >
-              <div className="text-xs font-bold tone-gold">
+              <div className="text-xs font-semibold tone-gold">
                 補「{group.element}」氣場精選字（{group.chars.length} 字）
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-xs">
@@ -95,14 +95,14 @@ export function NamePhoneticsAndRecCard({
                           <span>{item.char}</span>
                           {item.zodiacGood && (
                             <span
-                              className="text-[11.5px] px-1 py-0.5 rounded pill-jade font-bold leading-none"
+                              className="text-[length:var(--type-meta)] px-1 py-0.5 rounded pill-jade font-semibold leading-none"
                               title={`生肖屬${result.zodiacFiltered}喜用字根`}
                             >
                               合
                             </span>
                           )}
                         </span>
-                        <span className="font-mono text-[11.5px] text-[var(--text-muted)]">
+                        <span className="font-mono text-[length:var(--type-meta)] text-[var(--text-muted)]">
                           {item.strokes} 畫
                         </span>
                       </div>

@@ -282,7 +282,7 @@ function CardDetailContent({
         <div className="flex-1 w-full space-y-4 min-w-0">
           <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 text-center sm:text-left">
             <div>
-              <p className="text-[11.5px] uppercase tracking-[0.22em] font-display-latin text-[var(--accent-starlight)]">
+              <p className="text-[length:var(--type-meta)] uppercase tracking-[0.22em] font-display-latin text-[var(--accent-starlight)]">
                 {card.suitLabel} · {card.roman}
               </p>
               <h2 className="text-[24px] sm:text-[26px] font-serif-editorial font-bold text-[var(--text-main)] mt-0.5 leading-snug tracking-[0.02em]">
@@ -327,25 +327,25 @@ function CardDetailContent({
           {/* 4-Cell Editorial Metadata Grid */}
           <div className="grid grid-cols-2 gap-px rounded-[3px] overflow-hidden border border-[var(--border-subtle)] bg-[var(--border-subtle)]">
             <div className="bg-[var(--bg-reading-well)] px-3 py-2.5">
-              <div className="text-[11.5px] text-[var(--text-muted)] tracking-wider">元素屬性</div>
+              <div className="text-[length:var(--type-meta)] text-[var(--text-muted)] tracking-wider">元素屬性</div>
               <div className="text-[13.5px] font-semibold text-[var(--text-main)] mt-0.5">
                 {card.element}元素
               </div>
             </div>
             <div className="bg-[var(--bg-reading-well)] px-3 py-2.5">
-              <div className="text-[11.5px] text-[var(--text-muted)] tracking-wider">占星對應</div>
+              <div className="text-[length:var(--type-meta)] text-[var(--text-muted)] tracking-wider">占星對應</div>
               <div className="text-[13.5px] font-semibold text-[var(--text-main)] mt-0.5 truncate">
                 {card.astro}
               </div>
             </div>
             <div className="bg-[var(--bg-reading-well)] px-3 py-2.5">
-              <div className="text-[11.5px] text-[var(--text-muted)] tracking-wider">黃金黎明頭銜</div>
+              <div className="text-[length:var(--type-meta)] text-[var(--text-muted)] tracking-wider">黃金黎明頭銜</div>
               <div className="text-[13px] font-medium text-[var(--text-main)] mt-0.5 truncate">
                 {esoteric?.goldenDawnTitle || card.suitLabel}
               </div>
             </div>
             <div className="bg-[var(--bg-reading-well)] px-3 py-2.5">
-              <div className="text-[11.5px] text-[var(--text-muted)] tracking-wider">卡巴拉脈絡</div>
+              <div className="text-[length:var(--type-meta)] text-[var(--text-muted)] tracking-wider">卡巴拉脈絡</div>
               <div className="text-[13px] font-medium text-[var(--text-main)] mt-0.5 truncate">
                 {kabbalah ? `${kabbalah.world.zhName} · ${kabbalah.pillarLabel}` : card.roman}
               </div>
@@ -371,19 +371,19 @@ function CardDetailContent({
               <div className="rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] p-3.5 space-y-2.5">
                 <div className="grid grid-cols-3 gap-2.5 text-[12px]">
                   <div>
-                    <div className="text-[11.5px] text-[var(--text-muted)]">正位傾向</div>
+                    <div className="text-[length:var(--type-meta)] text-[var(--text-muted)]">正位傾向</div>
                     <div className={`font-semibold mt-0.5 ${polarityTone(yesNoMeta.yesNo)}`}>
                       {TAROT_YES_NO_LABEL[yesNoMeta.yesNo]}
                     </div>
                   </div>
                   <div>
-                    <div className="text-[11.5px] text-[var(--text-muted)]">逆位傾向</div>
+                    <div className="text-[length:var(--type-meta)] text-[var(--text-muted)]">逆位傾向</div>
                     <div className={`font-semibold mt-0.5 ${polarityTone(yesNoMeta.yesNoReversed)}`}>
                       {TAROT_YES_NO_LABEL[yesNoMeta.yesNoReversed]}
                     </div>
                   </div>
                   <div>
-                    <div className="text-[11.5px] text-[var(--text-muted)]">時機節奏</div>
+                    <div className="text-[length:var(--type-meta)] text-[var(--text-muted)]">時機節奏</div>
                     <div className="font-semibold text-[var(--text-main)] mt-0.5 leading-snug">
                       {yesNoMeta.timing}
                     </div>
@@ -423,7 +423,7 @@ function CardDetailContent({
           }`}
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-[11.5px] uppercase tracking-[0.18em] font-display-latin text-[var(--accent-jade)] font-semibold">
+            <span className="text-[length:var(--type-meta)] uppercase tracking-[0.18em] font-display-latin text-[var(--accent-jade)] font-semibold">
               UPRIGHT · 正位核心
             </span>
           </div>
@@ -448,7 +448,7 @@ function CardDetailContent({
           }`}
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-[11.5px] uppercase tracking-[0.18em] font-display-latin text-[var(--accent-cinnabar)] font-semibold">
+            <span className="text-[length:var(--type-meta)] uppercase tracking-[0.18em] font-display-latin text-[var(--accent-cinnabar)] font-semibold">
               REVERSED · 逆位提醒
             </span>
           </div>
@@ -488,7 +488,7 @@ function CardDetailContent({
       {practiceGuide && (
         <div className="rounded-[3px] border border-[var(--gold-on-dark)]/35 bg-[var(--bg-reading-well)] p-4 sm:p-5 space-y-3.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-[11.5px] uppercase tracking-[0.18em] font-display-latin text-[var(--gold-on-dark)] font-semibold">
+            <span className="text-[length:var(--type-meta)] uppercase tracking-[0.18em] font-display-latin text-[var(--gold-on-dark)] font-semibold">
               PRACTICE &amp; SHADOW WORK · 實踐與陰影覺察
             </span>
           </div>
@@ -503,7 +503,7 @@ function CardDetailContent({
                   : "border-[var(--border-subtle)] bg-[var(--bg-card)]/60"
               }`}
             >
-              <div className="text-[11.5px] font-semibold text-[var(--accent-jade)]">
+              <div className="text-[length:var(--type-meta)] font-semibold text-[var(--accent-jade)]">
                 正位落地行動
               </div>
               <p className="text-[13px] leading-[1.7] text-[var(--text-secondary)]">
@@ -517,7 +517,7 @@ function CardDetailContent({
                   : "border-[var(--border-subtle)] bg-[var(--bg-card)]/60"
               }`}
             >
-              <div className="text-[11.5px] font-semibold text-[var(--accent-cinnabar)]">
+              <div className="text-[length:var(--type-meta)] font-semibold text-[var(--accent-cinnabar)]">
                 逆位修復微調
               </div>
               <p className="text-[13px] leading-[1.7] text-[var(--text-secondary)]">
@@ -541,7 +541,7 @@ function CardDetailContent({
                 setNoteSaved(false);
                 toast.success("已帶入下方解牌心得筆記");
               }}
-              className="shrink-0 px-2.5 h-8 rounded-[4px] border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] text-[11.5px] font-medium text-[var(--text-main)] hover:border-[var(--accent-starlight)] transition-colors touch-manipulation"
+              className="shrink-0 px-2.5 h-8 rounded-[4px] border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] text-[length:var(--type-meta)] font-medium text-[var(--text-main)] hover:border-[var(--accent-starlight)] transition-colors touch-manipulation"
             >
               帶入筆記
             </button>
@@ -556,7 +556,7 @@ function CardDetailContent({
             <div className="text-[13.5px] font-serif-editorial font-semibold text-[var(--text-main)]">
               黃金黎明 36 旬度脈絡 · {decanMeta.bookTTitle}
             </div>
-            <span className="text-[11.5px] font-mono text-[var(--accent-starlight)]">
+            <span className="text-[length:var(--type-meta)] font-mono text-[var(--accent-starlight)]">
               {decanMeta.sign} {decanMeta.degreeRange} · {decanMeta.dateRange}
             </span>
           </div>
@@ -655,7 +655,7 @@ function CardDetailContent({
         <div className="flex justify-end">
           <button
             type="submit"
-            className="px-4 min-h-[38px] rounded-[3px] bg-[#284664] text-[#f7f2e8] border border-[var(--gold-on-dark)]/45 text-[12.5px] font-medium hover:bg-[#315477] transition-colors touch-manipulation"
+            className="px-4 min-h-[40px] rounded-[3px] bg-[#284664] text-[#f7f2e8] border border-[var(--gold-on-dark)]/45 text-[12.5px] font-medium hover:bg-[#315477] transition-colors touch-manipulation"
           >
             儲存此牌筆記
           </button>
@@ -686,7 +686,7 @@ function CardDetailContent({
                 key={`${enc.entryId}-${idx}`}
                 className="rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3.5 py-2.5 space-y-1"
               >
-                <div className="flex flex-wrap items-center justify-between gap-1.5 text-[11.5px]">
+                <div className="flex flex-wrap items-center justify-between gap-1.5 text-[length:var(--type-meta)]">
                   <span className="font-mono text-[var(--text-muted)]">
                     {new Date(enc.createdAt).toLocaleDateString("zh-TW")} · {enc.spreadName}
                   </span>
@@ -1094,7 +1094,7 @@ export function AtlasView() {
             <SlidersHorizontal className="w-3.5 h-3.5" />
             <span className="hidden xs:inline">篩選</span>
             {activeAdvancedFilterCount > 0 && (
-              <span className="px-1.5 py-0.2 rounded-full bg-[var(--gold-on-dark)]/25 text-[11.5px] font-semibold tabular-nums">
+              <span className="px-1.5 py-0.2 rounded-full bg-[var(--gold-on-dark)]/25 text-[length:var(--type-meta)] font-semibold tabular-nums">
                 {activeAdvancedFilterCount}
               </span>
             )}
@@ -1114,7 +1114,7 @@ export function AtlasView() {
             <Bookmark className={`w-3.5 h-3.5 ${favoritesOnly ? "fill-current" : ""}`} />
             <span className="hidden sm:inline">收藏</span>
             {favoriteCardIds.length > 0 && (
-              <span className="text-[11.5px] tabular-nums opacity-80">{favoriteCardIds.length}</span>
+              <span className="text-[length:var(--type-meta)] tabular-nums opacity-80">{favoriteCardIds.length}</span>
             )}
           </button>
 
@@ -1148,7 +1148,7 @@ export function AtlasView() {
                 key={t.id}
                 type="button"
                 onClick={() => setSuitFilter(t.id)}
-                className={`min-h-[38px] sm:min-h-[34px] px-3 py-1.5 rounded-[4px] text-[12.5px] font-medium whitespace-nowrap transition-colors border touch-manipulation shrink-0 ${
+                className={`min-h-[40px] sm:min-h-[34px] px-3 py-1.5 rounded-[4px] text-[12.5px] font-medium whitespace-nowrap transition-colors border touch-manipulation shrink-0 ${
                   suitFilter === t.id
                     ? "bg-[#284664] text-[#f7f2e8] border-[var(--gold-on-dark)]/45"
                     : "bg-[var(--bg-reading-well)] text-[var(--text-secondary)] border-transparent hover:border-[var(--border-subtle)] hover:text-[var(--text-main)]"
@@ -1178,7 +1178,7 @@ export function AtlasView() {
         {showSymbolBrowser && (
           <div className="pt-2.5 border-t border-[var(--border-subtle)] space-y-2.5">
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="text-[11.5px] font-semibold text-[var(--text-muted)] mr-1">
+              <span className="text-[length:var(--type-meta)] font-semibold text-[var(--text-muted)] mr-1">
                 四元素：
               </span>
               {ELEMENT_FILTERS.map((el) => (
@@ -1186,7 +1186,7 @@ export function AtlasView() {
                   key={el}
                   type="button"
                   onClick={() => setElementFilter(el)}
-                  className={`px-2.5 py-1 rounded-[4px] text-[11.5px] font-medium border transition-colors touch-manipulation ${
+                  className={`px-2.5 py-1 rounded-[4px] text-[length:var(--type-meta)] font-medium border transition-colors touch-manipulation ${
                     elementFilter === el
                       ? "bg-[#284664] text-[#f7f2e8] border-[var(--gold-on-dark)]/55"
                       : "bg-[var(--bg-reading-well)] text-[var(--text-secondary)] border-[var(--border-subtle)]"
@@ -1198,7 +1198,7 @@ export function AtlasView() {
               <button
                 type="button"
                 onClick={() => setShowCompare((v) => !v)}
-                className={`ml-auto inline-flex items-center gap-1 px-2.5 py-1 rounded-[4px] text-[11.5px] font-medium border transition-colors touch-manipulation ${
+                className={`ml-auto inline-flex items-center gap-1 px-2.5 py-1 rounded-[4px] text-[length:var(--type-meta)] font-medium border transition-colors touch-manipulation ${
                   showCompare
                     ? "border-[var(--gold-on-dark)]/65 bg-[#284664] text-[#f7f2e8]"
                     : "border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-main)]"
@@ -1210,7 +1210,7 @@ export function AtlasView() {
             </div>
 
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="text-[11.5px] font-semibold text-[var(--text-muted)] mr-1">
+              <span className="text-[length:var(--type-meta)] font-semibold text-[var(--text-muted)] mr-1">
                 正位極性：
               </span>
               {POLARITY_FILTERS.map((p) => (
@@ -1218,7 +1218,7 @@ export function AtlasView() {
                   key={p.id}
                   type="button"
                   onClick={() => setPolarityFilter(p.id)}
-                  className={`px-2.5 py-1 rounded-[4px] text-[11.5px] font-medium border transition-colors touch-manipulation ${
+                  className={`px-2.5 py-1 rounded-[4px] text-[length:var(--type-meta)] font-medium border transition-colors touch-manipulation ${
                     polarityFilter === p.id
                       ? "bg-[#284664] text-[#f7f2e8] border-[var(--gold-on-dark)]/55"
                       : "bg-[var(--bg-reading-well)] text-[var(--text-secondary)] border-[var(--border-subtle)]"
@@ -1230,7 +1230,7 @@ export function AtlasView() {
             </div>
 
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="text-[11.5px] font-semibold text-[var(--text-muted)] mr-1">
+              <span className="text-[length:var(--type-meta)] font-semibold text-[var(--text-muted)] mr-1">
                 數字階層：
               </span>
               {RANK_FILTERS.map((r) => (
@@ -1238,7 +1238,7 @@ export function AtlasView() {
                   key={r.id}
                   type="button"
                   onClick={() => setRankFilter(r.id)}
-                  className={`px-2.5 py-1 rounded-[4px] text-[11.5px] font-medium border transition-colors touch-manipulation ${
+                  className={`px-2.5 py-1 rounded-[4px] text-[length:var(--type-meta)] font-medium border transition-colors touch-manipulation ${
                     rankFilter === r.id
                       ? "bg-[#284664] text-[#f7f2e8] border-[var(--gold-on-dark)]/55"
                       : "bg-[var(--bg-reading-well)] text-[var(--text-secondary)] border-[var(--border-subtle)]"
@@ -1250,13 +1250,13 @@ export function AtlasView() {
             </div>
 
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="text-[11.5px] font-semibold text-[var(--text-muted)] mr-1">
+              <span className="text-[length:var(--type-meta)] font-semibold text-[var(--text-muted)] mr-1">
                 共通象徵：
               </span>
               <button
                 type="button"
                 onClick={() => setSymbolMotifId("all")}
-                className={`px-2.5 py-1 rounded-[4px] text-[11.5px] font-medium border transition-colors touch-manipulation ${
+                className={`px-2.5 py-1 rounded-[4px] text-[length:var(--type-meta)] font-medium border transition-colors touch-manipulation ${
                   symbolMotifId === "all"
                     ? "bg-[#284664] text-[#f7f2e8] border-[var(--gold-on-dark)]/55"
                     : "bg-[var(--bg-reading-well)] text-[var(--text-secondary)] border-[var(--border-subtle)]"
@@ -1269,7 +1269,7 @@ export function AtlasView() {
                   key={m.id}
                   type="button"
                   onClick={() => setSymbolMotifId(m.id)}
-                  className={`px-2.5 py-1 rounded-[4px] text-[11.5px] font-medium border transition-colors touch-manipulation ${
+                  className={`px-2.5 py-1 rounded-[4px] text-[length:var(--type-meta)] font-medium border transition-colors touch-manipulation ${
                     symbolMotifId === m.id
                       ? "bg-[#284664] text-[#f7f2e8] border-[var(--gold-on-dark)]/55"
                       : "bg-[var(--bg-reading-well)] text-[var(--text-secondary)] border-[var(--border-subtle)]"
@@ -1508,7 +1508,7 @@ export function AtlasView() {
                 <div className="text-[13.5px] font-serif-editorial font-semibold text-[var(--text-main)] truncate">
                   {activeCard.name}
                 </div>
-                <div className="text-[11.5px] text-[var(--text-muted)] tabular-nums leading-tight">
+                <div className="text-[length:var(--type-meta)] text-[var(--text-muted)] tabular-nums leading-tight">
                   {activeIndexInFiltered >= 0
                     ? `${activeIndexInFiltered + 1} / ${filteredCards.length}`
                     : activeCard.roman}

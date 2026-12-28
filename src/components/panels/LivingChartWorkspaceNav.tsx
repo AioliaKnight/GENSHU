@@ -339,13 +339,13 @@ export function LivingChartWorkspaceNav({
                   onSelectTab(tab.id);
                 }}
                 aria-current={isActive ? "page" : undefined}
-                className={`min-h-[40px] inline-flex items-center justify-center gap-1.5 rounded-lg px-2 sm:px-3.5 py-2 text-[11.5px] sm:text-xs font-semibold transition-colors cursor-pointer touch-manipulation ${
+                className={`min-h-[40px] inline-flex items-center justify-center gap-1.5 rounded-lg px-2 sm:px-3.5 py-2 text-[length:var(--type-meta)] sm:text-xs font-semibold transition-colors cursor-pointer touch-manipulation ${
                   isActive
                     ? "btn-imperial"
                     : "text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card)]"
                 }`}
               >
-                <span className="hidden md:inline font-mono text-[11.5px] opacity-75">
+                <span className="hidden md:inline font-mono text-[length:var(--type-meta)] opacity-75">
                   {tab.code}
                 </span>
                 <Icon className="h-3.5 w-3.5 shrink-0 hidden sm:inline" />
@@ -383,7 +383,7 @@ export function LivingChartWorkspaceNav({
                 setShowBackupDrawer(false);
                 onToggleOnboarding();
               }}
-              className={`min-h-[40px] inline-flex items-center justify-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[11.5px] sm:text-xs font-semibold transition-colors cursor-pointer touch-manipulation ${
+              className={`min-h-[40px] inline-flex items-center justify-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[length:var(--type-meta)] sm:text-xs font-semibold transition-colors cursor-pointer touch-manipulation ${
                 showOnboarding
                   ? "btn-imperial border-transparent"
                   : "border-[var(--accent-gold)]/45 bg-[var(--bg-card-elevated)] text-[var(--text-main)] hover:border-[var(--accent-gold)]"
@@ -400,7 +400,7 @@ export function LivingChartWorkspaceNav({
               setShowBackupDrawer(false);
               setShowDirectory((v) => !v);
             }}
-            className={`min-h-[40px] inline-flex items-center justify-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[11.5px] sm:text-xs font-semibold transition-colors cursor-pointer touch-manipulation ${
+            className={`min-h-[40px] inline-flex items-center justify-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[length:var(--type-meta)] sm:text-xs font-semibold transition-colors cursor-pointer touch-manipulation ${
               showDirectory
                 ? "btn-imperial border-transparent"
                 : "border-[var(--accent-brand)]/40 bg-[var(--accent-brand-bg)] text-[var(--accent-brand)] hover:border-[var(--accent-brand)]"
@@ -422,7 +422,7 @@ export function LivingChartWorkspaceNav({
                 setShowBackupDrawer((v) => !v);
               }}
               aria-label="本機隱私、備份與運作原理"
-              className={`min-h-[40px] min-w-[40px] inline-flex items-center justify-center gap-1 rounded-lg border px-2.5 py-1.5 text-[11.5px] sm:text-xs font-medium transition-colors cursor-pointer touch-manipulation ${
+              className={`min-h-[40px] min-w-[40px] inline-flex items-center justify-center gap-1 rounded-lg border px-2.5 py-1.5 text-[length:var(--type-meta)] sm:text-xs font-medium transition-colors cursor-pointer touch-manipulation ${
                 showBackupDrawer
                   ? "border-[var(--accent-brand)] bg-[var(--accent-brand-bg)] text-[var(--accent-brand)] font-semibold"
                   : "border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-main)]"
@@ -450,7 +450,7 @@ export function LivingChartWorkspaceNav({
               <button
                 type="button"
                 onClick={onExportBackup}
-                className="min-h-[38px] inline-flex items-center gap-1 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] px-3 py-1.5 text-xs font-medium text-[var(--text-main)] hover:border-[var(--accent-brand)] transition-colors cursor-pointer touch-manipulation"
+                className="min-h-[40px] inline-flex items-center gap-1 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] px-3 py-1.5 text-xs font-medium text-[var(--text-main)] hover:border-[var(--accent-brand)] transition-colors cursor-pointer touch-manipulation"
               >
                 <ShieldCheck className="w-3.5 h-3.5 text-[var(--accent-brand)]" />
                 匯出備份
@@ -459,7 +459,7 @@ export function LivingChartWorkspaceNav({
                 <button
                   type="button"
                   onClick={onTriggerImportBackup}
-                  className="min-h-[38px] inline-flex items-center gap-1 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] px-3 py-1.5 text-xs font-medium text-[var(--text-main)] hover:border-[var(--accent-brand)] transition-colors cursor-pointer touch-manipulation"
+                  className="min-h-[40px] inline-flex items-center gap-1 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] px-3 py-1.5 text-xs font-medium text-[var(--text-main)] hover:border-[var(--accent-brand)] transition-colors cursor-pointer touch-manipulation"
                 >
                   <Upload className="w-3.5 h-3.5 text-[var(--accent-gold)]" />
                   匯入還原
@@ -471,7 +471,7 @@ export function LivingChartWorkspaceNav({
                   setShowBackupDrawer(false);
                   onSelectTab("theory");
                 }}
-                className="min-h-[38px] inline-flex items-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--accent-brand)] hover:border-[var(--accent-brand)] transition-colors cursor-pointer touch-manipulation"
+                className="min-h-[40px] inline-flex items-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--accent-brand)] hover:border-[var(--accent-brand)] transition-colors cursor-pointer touch-manipulation"
               >
                 <BookOpen className="w-3.5 h-3.5" />
                 活盤運作原理
@@ -480,7 +480,7 @@ export function LivingChartWorkspaceNav({
                 <button
                   type="button"
                   onClick={onResetAll}
-                  className="min-h-[38px] inline-flex items-center gap-1 rounded-lg border border-[var(--border-strong)] px-3 py-1.5 text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text-main)] hover:border-[var(--accent-brand)] transition-colors cursor-pointer touch-manipulation"
+                  className="min-h-[40px] inline-flex items-center gap-1 rounded-lg border border-[var(--border-strong)] px-3 py-1.5 text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text-main)] hover:border-[var(--accent-brand)] transition-colors cursor-pointer touch-manipulation"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   重設校準
@@ -489,7 +489,7 @@ export function LivingChartWorkspaceNav({
             </div>
           </div>
           {backupNotice && (
-            <div className="rounded-lg border border-[var(--accent-brand)]/35 bg-[var(--accent-brand-bg)] px-3 py-1.5 text-[11.5px] text-[var(--accent-brand)] font-medium">
+            <div className="rounded-lg border border-[var(--accent-brand)]/35 bg-[var(--accent-brand-bg)] px-3 py-1.5 text-[length:var(--type-meta)] text-[var(--accent-brand)] font-medium">
               {backupNotice}
             </div>
           )}
@@ -513,10 +513,10 @@ export function LivingChartWorkspaceNav({
                   }}
                   className="w-full flex items-center justify-between gap-1 border-b border-[var(--border-subtle)] pb-1.5 text-left cursor-pointer group"
                 >
-                  <span className="text-xs font-bold text-[var(--accent-brand)] group-hover:underline">
+                  <span className="text-xs font-semibold text-[var(--accent-brand)] group-hover:underline">
                     {pillar.pillarCode} · {pillar.title}
                   </span>
-                  <span className="text-[11.5px] font-mono text-[var(--text-muted)]">
+                  <span className="text-[length:var(--type-meta)] font-mono text-[var(--text-muted)]">
                     {pillar.modules.length} 模組 →
                   </span>
                 </button>
@@ -529,12 +529,12 @@ export function LivingChartWorkspaceNav({
                           setShowDirectory(false);
                           onJumpToModule(pillar.tab, mod.anchorId);
                         }}
-                        className="w-full text-left rounded-lg px-2 py-1.5 text-[11.5px] hover:bg-[var(--bg-card)] transition-colors flex items-center justify-between gap-2 cursor-pointer"
+                        className="w-full text-left rounded-lg px-2 py-1.5 text-[length:var(--type-meta)] hover:bg-[var(--bg-card)] transition-colors flex items-center justify-between gap-2 cursor-pointer"
                       >
                         <span className="text-[var(--text-main)] font-medium truncate">
                           {mod.title}
                         </span>
-                        <span className="font-mono text-[11.5px] text-[var(--accent-gold)] shrink-0">
+                        <span className="font-mono text-[length:var(--type-meta)] text-[var(--accent-gold)] shrink-0">
                           {mod.badge}
                         </span>
                       </button>
@@ -544,7 +544,7 @@ export function LivingChartWorkspaceNav({
               </div>
             ))}
           </div>
-          <div className="flex flex-wrap items-center justify-between gap-2 text-[11.5px] pt-1 border-t border-[var(--border-subtle)]">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-[length:var(--type-meta)] pt-1 border-t border-[var(--border-subtle)]">
             <span className="text-[var(--text-muted)]">
               想先看活盤實驗室完整功能總覽與設計理念？
             </span>

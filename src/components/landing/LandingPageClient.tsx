@@ -374,7 +374,7 @@ export function LandingPageClient() {
             />
             <Link
               href={hasSavedProfile ? "/overview" : "/onboarding"}
-              className="hidden sm:inline-flex min-h-[36px] btn-imperial btn-tactile px-3.5 sm:px-4 py-1.5 rounded-xl text-xs font-semibold items-center gap-1.5 whitespace-nowrap shrink-0"
+              className="hidden sm:inline-flex min-h-[40px] btn-imperial btn-tactile px-3.5 sm:px-4 py-1.5 rounded-xl text-xs font-semibold items-center gap-1.5 whitespace-nowrap shrink-0"
             >
               <span>{hasSavedProfile ? "回到我的命盤" : "開始排盤"}</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -566,7 +566,7 @@ export function LandingPageClient() {
                   現在最想先看哪一個問題？
                 </h2>
               </div>
-              <p className="text-xs sm:text-sm text-[var(--text-muted)] max-w-md leading-relaxed">
+              <p className="text-[13px] sm:text-sm text-[var(--text-muted)] max-w-md leading-[1.8]">
                 不需要懂任何命理術語。挑一個你此刻最在意的真實問題，直接看白話解析與行動建議。
               </p>
             </div>
@@ -596,7 +596,7 @@ export function LandingPageClient() {
                   <div className="flex items-center gap-5 flex-wrap pt-1">
                     <Link
                       href={sc.primaryHref}
-                      className="text-xs sm:text-[13px] font-bold tone-brand hover:underline underline-offset-4 inline-flex min-h-[40px] items-center gap-1 touch-manipulation"
+                      className="text-xs sm:text-[13px] font-semibold tone-brand hover:underline underline-offset-4 inline-flex min-h-[40px] items-center gap-1 touch-manipulation"
                     >
                       <span>{sc.primaryLabel}</span>
                       <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -637,7 +637,7 @@ export function LandingPageClient() {
                     </span>
                   </div>
                   <h4 className="text-sm font-bold text-[var(--text-main)]">{s.title}</h4>
-                  <p className="text-xs leading-relaxed text-[var(--text-secondary)]">{s.desc}</p>
+                  <p className="text-[13px] leading-[1.8] text-[var(--text-secondary)]">{s.desc}</p>
                 </div>
               ))}
             </div>
@@ -663,7 +663,7 @@ export function LandingPageClient() {
                 <h2 className="font-serif-editorial text-xl sm:text-[28px] font-bold tracking-[0.03em] leading-snug text-[var(--text-main)]">
                   為什麼取名為「玄樞」？
                 </h2>
-                <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-[1.85]">
+                <p className="text-[13px] sm:text-sm text-[var(--text-secondary)] leading-[1.8]">
                   把古老的智慧凝練成現代人看得懂、用得上的生活參考，幫你在變動裡找到屬於自己的中心點——串連東西方十套系統交互驗證，也一步步探索屬於 AI 世代的現代命理學。
                 </p>
               </div>
@@ -700,7 +700,7 @@ export function LandingPageClient() {
                     </span>
                   </div>
                   <div className="text-[length:var(--type-meta)] font-medium tone-brand">{et.source}</div>
-                  <p className="text-xs leading-[1.85] text-[var(--text-secondary)]">
+                  <p className="text-[13px] leading-[1.8] text-[var(--text-secondary)]">
                     {et.meaning}
                   </p>
                 </div>
@@ -723,7 +723,7 @@ export function LandingPageClient() {
                 核心入口與完整功能
               </h2>
             </div>
-            <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed max-w-md">
+            <p className="text-[13px] sm:text-sm text-[var(--text-muted)] leading-[1.8] max-w-md">
               可以從獨家「活盤實驗室」看未來 30 天節奏，或從最熟悉的八字、紫微與偉特塔羅出發，隨時切換全部東西方工具。
             </p>
           </div>
@@ -748,7 +748,7 @@ export function LandingPageClient() {
                         />
                       </span>
                       <div className="min-w-0">
-                        <div className="font-display-latin text-[length:var(--type-meta)] tracking-[0.16em] font-bold text-[var(--text-main)] truncate">
+                        <div className="font-display-latin text-[length:var(--type-meta)] tracking-[0.16em] font-semibold text-[var(--text-main)] truncate">
                           {item.brand}
                         </div>
                         <div className="text-xs font-serif-editorial text-[var(--text-muted)] tracking-[0.08em] mt-0.5">
@@ -763,7 +763,7 @@ export function LandingPageClient() {
                   <h3 className="font-serif-editorial text-base font-bold text-[var(--text-main)] group-hover:tone-brand transition-colors">
                     {item.title}
                   </h3>
-                  <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
+                  <p className="text-[13px] leading-[1.8] text-[var(--text-secondary)]">
                     {item.desc}
                   </p>
                 </div>
@@ -871,7 +871,7 @@ export function LandingPageClient() {
                           </span>
                         )}
                       </div>
-                      <p className="text-xs text-[var(--text-muted)] leading-relaxed">
+                      <p className="text-[13px] text-[var(--text-muted)] leading-[1.8]">
                         {plan.tagline}
                       </p>
                       <div className="pt-1">
@@ -900,7 +900,7 @@ export function LandingPageClient() {
                         {plan.highlights.map((hl) => (
                           <li
                             key={hl}
-                            className="flex items-start gap-2 text-xs text-[var(--text-secondary)] leading-relaxed"
+                            className="flex items-start gap-2 text-[13px] text-[var(--text-secondary)] leading-[1.8]"
                           >
                             <Check className="w-3.5 h-3.5 tone-jade shrink-0 mt-0.5" />
                             <span>{hl}</span>
@@ -995,7 +995,7 @@ export function LandingPageClient() {
               <h2 className="font-serif-editorial text-2xl sm:text-[32px] font-bold tracking-[0.03em] leading-snug text-[var(--panel-celadon-ink)]">
                 準備好翻開你的個人使用說明書了嗎？
               </h2>
-              <p className="text-xs sm:text-sm text-[var(--panel-celadon-soft)] max-w-lg mx-auto leading-relaxed">
+              <p className="text-[13px] sm:text-sm text-[var(--panel-celadon-soft)] max-w-lg mx-auto leading-[1.8]">
                 免註冊、無廣告、資料留存本機。輸入出生時間，以天文曆法實算對照你的東西方本命與年度節奏。
               </p>
               <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
@@ -1060,7 +1060,7 @@ export function LandingPageClient() {
               <Link
                 key={route.slug}
                 href={route.path}
-                className="inline-flex min-h-[36px] items-center hover:text-[var(--text-main)] transition-colors"
+                className="inline-flex min-h-[40px] items-center hover:text-[var(--text-main)] transition-colors"
               >
                 {route.name}
               </Link>
@@ -1074,47 +1074,47 @@ export function LandingPageClient() {
             <span>東西方命理與自我覺察書房（僅供文化與生活參考，非醫療、法律或投資建議）</span>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-0.5">
-            <Link href="/home" className="inline-flex min-h-[36px] items-center hover:text-[var(--text-main)] font-medium">
+            <Link href="/home" className="inline-flex min-h-[40px] items-center hover:text-[var(--text-main)] font-medium">
               APP 首頁
             </Link>
-            <Link href="/brand" className="inline-flex min-h-[36px] items-center hover:text-[var(--text-main)] font-medium">
+            <Link href="/brand" className="inline-flex min-h-[40px] items-center hover:text-[var(--text-main)] font-medium">
               品牌介紹
             </Link>
-            <Link href="/trust" className="inline-flex min-h-[36px] items-center hover:text-[var(--text-main)] font-medium">
+            <Link href="/trust" className="inline-flex min-h-[40px] items-center hover:text-[var(--text-main)] font-medium">
               信任與方法
             </Link>
             <Link
               href={authUser ? "/login?returnTo=/" : "/login?returnTo=/overview"}
-              className="inline-flex min-h-[36px] items-center hover:text-[var(--text-main)] font-medium"
+              className="inline-flex min-h-[40px] items-center hover:text-[var(--text-main)] font-medium"
             >
               {authUser ? "帳號與雲端同步" : "帳號登入"}
             </Link>
-            <Link href="/overview" className="inline-flex min-h-[36px] items-center hover:text-[var(--text-main)]">
+            <Link href="/overview" className="inline-flex min-h-[40px] items-center hover:text-[var(--text-main)]">
               個人總覽
             </Link>
-            <Link href="/cross" className="inline-flex min-h-[36px] items-center hover:text-[var(--text-main)]">
+            <Link href="/cross" className="inline-flex min-h-[40px] items-center hover:text-[var(--text-main)]">
               東西方對照
             </Link>
-            <Link href="/bazi" className="inline-flex min-h-[36px] items-center hover:text-[var(--text-main)]">
+            <Link href="/bazi" className="inline-flex min-h-[40px] items-center hover:text-[var(--text-main)]">
               子平八字
             </Link>
-            <Link href="/ziwei" className="inline-flex min-h-[36px] items-center hover:text-[var(--text-main)]">
+            <Link href="/ziwei" className="inline-flex min-h-[40px] items-center hover:text-[var(--text-main)]">
               紫微斗數
             </Link>
-            <Link href="/natal" className="inline-flex min-h-[36px] items-center hover:text-[var(--text-main)]">
+            <Link href="/natal" className="inline-flex min-h-[40px] items-center hover:text-[var(--text-main)]">
               西洋星盤
             </Link>
-            <Link href="/tarot" className="inline-flex min-h-[36px] items-center hover:text-[var(--text-main)]">
+            <Link href="/tarot" className="inline-flex min-h-[40px] items-center hover:text-[var(--text-main)]">
               偉特塔羅
             </Link>
             <span className="opacity-30 hidden sm:inline" aria-hidden="true">|</span>
-            <Link href="/privacy" className="inline-flex min-h-[36px] items-center hover:text-[var(--text-main)] font-medium">
+            <Link href="/privacy" className="inline-flex min-h-[40px] items-center hover:text-[var(--text-main)] font-medium">
               隱私權政策
             </Link>
-            <Link href="/terms" className="inline-flex min-h-[36px] items-center hover:text-[var(--text-main)] font-medium">
+            <Link href="/terms" className="inline-flex min-h-[40px] items-center hover:text-[var(--text-main)] font-medium">
               服務條款
             </Link>
-            <Link href="/support" className="inline-flex min-h-[36px] items-center hover:text-[var(--text-main)] font-medium">
+            <Link href="/support" className="inline-flex min-h-[40px] items-center hover:text-[var(--text-main)] font-medium">
               支援與資料刪除
             </Link>
           </div>

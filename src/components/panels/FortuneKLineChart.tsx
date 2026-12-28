@@ -100,7 +100,7 @@ export function FortuneKLineChart({
           subtitle={`金框標註為當前設定的「${targetYear} 推算流年」；點擊任一根年份 K 棒展開流年深度解析。`}
           actions={
             <div className="flex flex-wrap items-center gap-1.5">
-              <div className="inline-flex items-center rounded-md surface-elevated border border-[var(--border-subtle)] p-0.5 text-[11.5px]">
+              <div className="inline-flex items-center rounded-md surface-elevated border border-[var(--border-subtle)] p-0.5 text-[length:var(--type-meta)]">
                 {([10, 25, 45] as const).map((sp) => (
                   <button
                     key={sp}
@@ -149,7 +149,7 @@ export function FortuneKLineChart({
           }
         >
 
-          <div className="sm:hidden text-[11.5px] text-[var(--text-muted)] flex items-center justify-between px-0.5">
+          <div className="sm:hidden text-[length:var(--type-meta)] text-[var(--text-muted)] flex items-center justify-between px-0.5">
             <span>45 年波段</span>
             <span className="font-mono tone-gold">← 滑動 →</span>
           </div>
@@ -293,12 +293,12 @@ export function FortuneKLineChart({
                   </span>
                   <span className="text-xs px-2 py-0.5 rounded surface-card">大運：{selected.daYun}</span>
                   {selectedDeep && (
-                    <span className="text-[11.5px] px-2 py-0.5 rounded-full pill-indigo font-bold">
+                    <span className="text-[length:var(--type-meta)] px-2 py-0.5 rounded-full pill-indigo font-semibold">
                       {selectedDeep.patternName}
                     </span>
                   )}
                   {selected.tags.map((t) => (
-                    <span key={t} className="text-[11.5px] px-2 py-0.5 rounded-full pill-gold">
+                    <span key={t} className="text-[length:var(--type-meta)] px-2 py-0.5 rounded-full pill-gold">
                       {t}
                     </span>
                   ))}
@@ -313,7 +313,7 @@ export function FortuneKLineChart({
                   ["收盤", selected.close, true],
                 ].map(([lbl, val, highlight]) => (
                   <div key={lbl as string} className="surface-card rounded-lg px-2.5 py-1.5">
-                    <div className="text-[11.5px] text-[var(--text-muted)]">{lbl as string}</div>
+                    <div className="text-[length:var(--type-meta)] text-[var(--text-muted)]">{lbl as string}</div>
                     <div className={`font-bold ${highlight ? "text-[var(--accent-gold)]" : ""}`}>{val as number}</div>
                   </div>
                 ))}
@@ -327,7 +327,7 @@ export function FortuneKLineChart({
               <button
                 type="button"
                 onClick={() => setBottomView("quant")}
-                className={`min-h-[36px] px-3 py-1 rounded-md font-bold cursor-pointer touch-manipulation transition-colors ${
+                className={`min-h-[40px] px-3 py-1 rounded-md font-bold cursor-pointer touch-manipulation transition-colors ${
                   bottomView === "quant"
                     ? "surface-card text-[var(--text-main)]"
                     : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -338,7 +338,7 @@ export function FortuneKLineChart({
               <button
                 type="button"
                 onClick={() => setBottomView("decade")}
-                className={`min-h-[36px] px-3 py-1 rounded-md font-bold cursor-pointer touch-manipulation transition-colors ${
+                className={`min-h-[40px] px-3 py-1 rounded-md font-bold cursor-pointer touch-manipulation transition-colors ${
                   bottomView === "decade"
                     ? "surface-card text-[var(--text-main)]"
                     : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -353,7 +353,7 @@ export function FortuneKLineChart({
             <div className="space-y-1.5">
           <div className="overflow-x-auto mobile-scroll-x rounded-xl border border-[var(--border-subtle)] surface-elevated">
               <table className="w-full text-left text-xs min-w-[520px]">
-                <thead className="border-b border-[var(--border-subtle)] text-[11.5px] text-[var(--text-muted)]">
+                <thead className="border-b border-[var(--border-subtle)] text-[length:var(--type-meta)] text-[var(--text-muted)]">
                   <tr>
                     <th className="py-2.5 px-3 font-semibold">流年</th>
                     <th className="py-2.5 px-3 font-semibold">大運</th>
@@ -416,7 +416,7 @@ export function FortuneKLineChart({
                   區間量化指標（{visibleData.length} 年）
                 </div>
                 <span
-                  className={`text-[11.5px] px-2 py-0.5 rounded font-bold ${
+                  className={`text-[length:var(--type-meta)] px-2 py-0.5 rounded font-semibold ${
                     quant.regime.regimeTone === "jade"
                       ? "pill-jade"
                       : quant.regime.regimeTone === "cinnabar"
@@ -431,26 +431,26 @@ export function FortuneKLineChart({
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-center">
                 <div className="surface-card rounded-lg p-2">
-                  <div className="text-[11.5px] text-[var(--text-muted)]">均線中樞</div>
+                  <div className="text-[length:var(--type-meta)] text-[var(--text-muted)]">均線中樞</div>
                   <div className="font-mono font-bold tone-gold">{quant.avgScore}</div>
                 </div>
                 <div className="surface-card rounded-lg p-2">
-                  <div className="text-[11.5px] text-[var(--text-muted)]">陽線佔比</div>
+                  <div className="text-[length:var(--type-meta)] text-[var(--text-muted)]">陽線佔比</div>
                   <div className="font-mono font-bold tone-jade">{quant.bullRatioPct}%</div>
                 </div>
                 <div className="surface-card rounded-lg p-2">
-                  <div className="text-[11.5px] text-[var(--text-muted)]">年均振幅</div>
+                  <div className="text-[length:var(--type-meta)] text-[var(--text-muted)]">年均振幅</div>
                   <div className="font-mono font-bold tone-indigo">{quant.volatilityIndex}</div>
                 </div>
                 <div className="surface-card rounded-lg p-2">
-                  <div className="text-[11.5px] text-[var(--text-muted)]">最大回撤</div>
+                  <div className="text-[length:var(--type-meta)] text-[var(--text-muted)]">最大回撤</div>
                   <div className="font-mono font-bold tone-cinnabar">-{quant.maxDrawdown.dropPoints}</div>
                 </div>
               </div>
-              <div className="text-xs text-[var(--text-secondary)] leading-relaxed">
+              <div className="text-[13px] text-[var(--text-secondary)] leading-[1.8]">
                 {quant.regime.regimeSummary} {quant.regime.regimeAction}
               </div>
-              <div className="text-[11.5px] text-[var(--text-muted)]">
+              <div className="text-[length:var(--type-meta)] text-[var(--text-muted)]">
                 最長連陽 {quant.maxBullStreak} 年 · 最大回撤落於 {quant.maxDrawdown.peakYear}–{quant.maxDrawdown.troughYear}。
               </div>
             </div>
@@ -465,13 +465,13 @@ export function FortuneKLineChart({
                     key={yr.year}
                     type="button"
                     onClick={() => setSelected(yr)}
-                    className="min-h-[38px] px-2.5 py-1.5 rounded-lg pill-jade font-bold text-[11.5px] cursor-pointer touch-manipulation active:scale-[0.98]"
+                    className="min-h-[40px] px-2.5 py-1.5 rounded-lg pill-jade font-semibold text-[length:var(--type-meta)] cursor-pointer touch-manipulation active:scale-[0.98]"
                   >
                     {yr.year}（{yr.ganZhi} · {yr.close}分）
                   </button>
                 ))}
               </div>
-              <div className="font-serif-editorial font-bold text-xs tone-cinnabar pt-1">
+              <div className="font-serif-editorial font-semibold text-xs tone-cinnabar pt-1">
                 高波動防禦警戒年
               </div>
               <div className="flex flex-wrap gap-1.5">
@@ -480,7 +480,7 @@ export function FortuneKLineChart({
                     key={yr.year}
                     type="button"
                     onClick={() => setSelected(yr)}
-                    className="min-h-[38px] px-2.5 py-1.5 rounded-lg pill-cinnabar font-bold text-[11.5px] cursor-pointer touch-manipulation active:scale-[0.98]"
+                    className="min-h-[40px] px-2.5 py-1.5 rounded-lg pill-cinnabar font-semibold text-[length:var(--type-meta)] cursor-pointer touch-manipulation active:scale-[0.98]"
                   >
                     {yr.year}（{yr.ganZhi} · 低{yr.low}）
                   </button>
@@ -501,12 +501,12 @@ export function FortuneKLineChart({
                       const hit = data.find((d) => d.year === sig.year);
                       if (hit) setSelected(hit);
                     }}
-                    className="w-full min-h-[38px] text-left rounded-lg px-2.5 py-2 surface-card hover:border-[var(--accent-gold)] border border-transparent cursor-pointer touch-manipulation active:scale-[0.98] transition-all"
+                    className="w-full min-h-[40px] text-left rounded-lg px-2.5 py-2 surface-card hover:border-[var(--accent-gold)] border border-transparent cursor-pointer touch-manipulation active:scale-[0.98] transition-all"
                   >
-                    <div className="flex items-center justify-between gap-1 text-[11.5px]">
+                    <div className="flex items-center justify-between gap-1 text-[length:var(--type-meta)]">
                       <span className="font-bold text-[var(--text-main)]">{sig.label}</span>
                       <span
-                        className={`px-1.5 py-0.5 rounded text-[11.5px] font-bold ${
+                        className={`px-1.5 py-0.5 rounded text-[length:var(--type-meta)] font-semibold ${
                           sig.tone === "jade"
                             ? "pill-jade"
                             : sig.tone === "cinnabar"
@@ -557,7 +557,7 @@ export function FortuneKLineChart({
                 <ChevronLeft className="w-3.5 h-3.5" />
                 前一年
               </button>
-              <span className="font-mono text-[11.5px] text-[var(--text-muted)] shrink-0 px-1">
+              <span className="font-mono text-[length:var(--type-meta)] text-[var(--text-muted)] shrink-0 px-1">
                 {modalPoint?.year}（{modalIdx + 1}/{data.length}）
               </span>
               <button
@@ -586,7 +586,7 @@ export function FortuneKLineChart({
                 ["收盤 Close", modalPoint.close, true],
               ].map(([lbl, val, isClose]) => (
                 <div key={lbl as string} className="surface-elevated rounded-xl py-2.5 px-2 border border-[var(--border-subtle)]">
-                  <div className="text-[11.5px] text-[var(--text-muted)]">{lbl as string}</div>
+                  <div className="text-[length:var(--type-meta)] text-[var(--text-muted)]">{lbl as string}</div>
                   <div className={`text-lg font-bold mt-0.5 ${isClose ? "tone-cinnabar" : ""}`}>
                     {val as number}
                   </div>
@@ -594,11 +594,11 @@ export function FortuneKLineChart({
               ))}
             </div>
             <div className="flex flex-wrap gap-1.5">
-              <span className="text-xs px-2.5 py-0.5 rounded-full pill-indigo font-bold">
+              <span className="text-xs px-2.5 py-0.5 rounded-full pill-indigo font-semibold">
                 大運：{modalPoint.daYun}
               </span>
               {modalPoint.tags.map((t) => (
-                <span key={t} className="text-xs px-2.5 py-0.5 rounded-full pill-gold font-bold">
+                <span key={t} className="text-xs px-2.5 py-0.5 rounded-full pill-gold font-semibold">
                   {t}
                 </span>
               ))}
@@ -607,9 +607,9 @@ export function FortuneKLineChart({
               <div className="space-y-3.5">
                 <div className="surface-elevated rounded-xl p-4 border-l-2 border-[var(--accent-gold)] space-y-2">
                   <div className="flex items-center justify-between gap-2 flex-wrap">
-                    <div className="text-xs font-bold tone-gold">流年 K 棒形態與深度解析</div>
+                    <div className="text-xs font-semibold tone-gold">流年 K 棒形態與深度解析</div>
                     <span
-                      className={`text-[11.5px] px-2.5 py-0.5 rounded-full font-bold ${
+                      className={`text-[length:var(--type-meta)] px-2.5 py-0.5 rounded-full font-semibold ${
                         modalDeep.patternTone === "jade"
                           ? "pill-jade"
                           : modalDeep.patternTone === "gold"
@@ -622,7 +622,7 @@ export function FortuneKLineChart({
                       {modalDeep.patternName}
                     </span>
                   </div>
-                  <p className="text-xs leading-[1.75] text-[var(--text-muted)]">
+                  <p className="text-[13px] leading-[1.8] text-[var(--text-muted)]">
                     {modalDeep.derivationNote}
                   </p>
                   <p className="text-[13.5px] leading-[1.85] text-[var(--text-main)]/94">
@@ -631,15 +631,15 @@ export function FortuneKLineChart({
                 </div>
 
                 <div className="space-y-2">
-                  <div className="text-xs font-bold tone-brand">該年三階段節奏建議</div>
+                  <div className="text-xs font-semibold tone-brand">該年三階段節奏建議</div>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                     {modalDeep.threePhaseRhythm.map((ph) => (
                       <div
                         key={ph.period}
                         className="surface-elevated rounded-xl p-3 border border-[var(--border-subtle)] space-y-1"
                       >
-                        <div className="text-[11.5px] font-bold tone-indigo">{ph.period}</div>
-                        <div className="text-xs font-bold text-[var(--text-main)]">{ph.focus}</div>
+                        <div className="text-[length:var(--type-meta)] font-semibold tone-indigo">{ph.period}</div>
+                        <div className="text-xs font-semibold text-[var(--text-main)]">{ph.focus}</div>
                         <p className="text-[12px] leading-[1.7] text-[var(--text-secondary)]">
                           {ph.guidance}
                         </p>
@@ -663,14 +663,14 @@ export function FortuneKLineChart({
                   </div>
                 </div>
 
-                <div className="surface-card rounded-xl px-3.5 py-2.5 border border-[var(--border-subtle)] text-xs leading-[1.75] text-[var(--text-secondary)]">
+                <div className="surface-card rounded-xl px-3.5 py-2.5 border border-[var(--border-subtle)] text-[13px] leading-[1.8] text-[var(--text-secondary)]">
                   <strong className="text-[var(--text-main)] mr-1">前後年份波段銜接：</strong>
                   {modalDeep.bridgeNote}
                 </div>
               </div>
             ) : (
               <div className="surface-elevated rounded-xl p-4 border-l-2 border-[var(--accent-gold)] space-y-1">
-                <div className="text-xs font-bold tone-gold">流年波段深度解析</div>
+                <div className="text-xs font-semibold tone-gold">流年波段深度解析</div>
                 <p className="text-sm leading-[1.85] text-[var(--text-main)]/94">{modalPoint.highlight}</p>
               </div>
             )}

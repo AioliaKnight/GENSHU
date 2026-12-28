@@ -64,7 +64,7 @@ export function LivingChartRitualBar({
       {/* Sleek Single-Row Ceremonial Whisper + Opt-in Breathing & Expand Toggle */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-2.5">
         <div className="flex flex-wrap items-center gap-2 min-w-0">
-          <span className={`text-[11.5px] px-2.5 py-0.5 rounded-full font-bold shrink-0 ${maturityPillClass}`}>
+          <span className={`text-[length:var(--type-meta)] px-2.5 py-0.5 rounded-full font-semibold shrink-0 ${maturityPillClass}`}>
             {brief.maturityBadge}
           </span>
           <p className="text-xs sm:text-[13px] font-serif-editorial font-semibold text-[var(--text-main)] leading-snug">
@@ -119,7 +119,7 @@ export function LivingChartRitualBar({
                   ? "輕輕停住兩秒，覺察肩膀與胸口的感受……"
                   : "慢慢吐氣放鬆，帶著清明與誠實展開今日推演……"}
               </div>
-              <div className="text-[11.5px] text-[var(--text-muted)] mt-0.5">
+              <div className="text-[length:var(--type-meta)] text-[var(--text-muted)] mt-0.5">
                 儀式完成後將自動關閉，亦可隨時點擊右側略過
               </div>
             </div>
@@ -127,7 +127,7 @@ export function LivingChartRitualBar({
           <button
             type="button"
             onClick={() => setBreathingActive(false)}
-            className="text-[11.5px] px-2.5 py-1 rounded-lg surface-card border border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer shrink-0"
+            className="text-[length:var(--type-meta)] px-2.5 py-1 rounded-lg surface-card border border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer shrink-0"
           >
             略過
           </button>
@@ -143,7 +143,7 @@ export function LivingChartRitualBar({
                 key={sig.id}
                 className="surface-card rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-1"
               >
-                <div className="flex items-center gap-1.5 text-[11.5px] font-semibold">
+                <div className="flex items-center gap-1.5 text-[length:var(--type-meta)] font-semibold">
                   <Sparkles
                     className={`w-3 h-3 shrink-0 ${
                       sig.tone === "brand" ? "tone-brand" : sig.tone === "gold" ? "tone-gold" : "tone-jade"
@@ -157,8 +157,8 @@ export function LivingChartRitualBar({
                     {sig.eyebrow}
                   </span>
                 </div>
-                <div className="text-xs font-serif-editorial font-bold text-[var(--text-main)]">{sig.title}</div>
-                <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">{sig.body}</p>
+                <div className="text-xs font-serif-editorial font-semibold text-[var(--text-main)]">{sig.title}</div>
+                <p className="text-[13px] text-[var(--text-muted)] leading-[1.8]">{sig.body}</p>
               </div>
             ))}
           </div>
@@ -166,7 +166,7 @@ export function LivingChartRitualBar({
           <div className="pt-2 border-t border-[var(--border-subtle)] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
             <div className="flex items-center gap-2 min-w-0 flex-1">
               <Compass className="w-3.5 h-3.5 tone-brand shrink-0" />
-              <span className="text-[11.5px] text-[var(--text-muted)] leading-snug">
+              <span className="text-[length:var(--type-meta)] text-[var(--text-muted)] leading-snug">
                 <strong className="text-[var(--text-main)]">下一步建議：</strong>
                 {brief.nextMilestoneLabel}
               </span>
@@ -176,7 +176,7 @@ export function LivingChartRitualBar({
                 <button
                   type="button"
                   onClick={() => onSelectTab("checkup")}
-                  className="min-h-[38px] text-xs px-3 py-1.5 rounded-lg btn-imperial font-semibold cursor-pointer touch-manipulation"
+                  className="min-h-[40px] text-xs px-3 py-1.5 rounded-lg btn-imperial font-semibold cursor-pointer touch-manipulation"
                 >
                   前往心測校準（{psychAnsweredCount}/{psychTotalCount}）
                 </button>
@@ -184,7 +184,7 @@ export function LivingChartRitualBar({
               <button
                 type="button"
                 onClick={() => setShowMethodology((v) => !v)}
-                className="min-h-[38px] inline-flex items-center gap-1 text-xs px-3 py-1.5 rounded-lg surface-elevated border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-[var(--text-muted)] hover:text-[var(--text-main)] font-medium cursor-pointer touch-manipulation"
+                className="min-h-[40px] inline-flex items-center gap-1 text-xs px-3 py-1.5 rounded-lg surface-elevated border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-[var(--text-muted)] hover:text-[var(--text-main)] font-medium cursor-pointer touch-manipulation"
               >
                 <BookOpen className="w-3 h-3" />
                 <span>活盤如何運作</span>
@@ -195,12 +195,12 @@ export function LivingChartRitualBar({
 
           {showMethodology && (
             <div className="rounded-xl reading-well p-3.5 space-y-2 text-xs">
-              <div className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">{brief.maturityDescription}</div>
+              <div className="text-[13px] text-[var(--text-muted)] leading-[1.8]">{brief.maturityDescription}</div>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
                 {brief.methodologyPlainList.map((m) => (
                   <div key={m.label} className="surface-card rounded-lg p-2.5 border border-[var(--border-subtle)] space-y-0.5">
-                    <div className="font-bold text-[var(--text-main)] text-[11.5px]">{m.label}</div>
-                    <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">{m.plain}</p>
+                    <div className="font-semibold text-[var(--text-main)] text-[length:var(--type-meta)]">{m.label}</div>
+                    <p className="text-[13px] text-[var(--text-muted)] leading-[1.8]">{m.plain}</p>
                   </div>
                 ))}
               </div>

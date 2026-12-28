@@ -97,7 +97,7 @@ export function ForecastAuditLedgerCard({
           <h3 className="font-serif text-lg sm:text-xl font-bold text-[var(--text-main)]">
             先封存預測、月底再打分：用科學數據檢驗模型對你有多準
           </h3>
-          <p className="text-xs text-[var(--text-muted)] leading-relaxed">
+          <p className="text-[13px] text-[var(--text-muted)] leading-[1.8]">
             避免「事後諸葛」與巴納姆效應：點下封存後，系統會替 {monthKey} 的 3 條具體趨勢預測壓上時間戳指紋；月底回來回填真實結果，就會自動算出這個月的預測準確度。
           </p>
         </div>
@@ -130,13 +130,13 @@ export function ForecastAuditLedgerCard({
         </div>
         <div className="flex items-center gap-3 shrink-0 font-mono">
           <div className="text-right">
-            <div className="text-[11.5px] text-[var(--text-muted)]">預測誤差值</div>
+            <div className="text-[length:var(--type-meta)] text-[var(--text-muted)]">預測誤差值</div>
             <div className="text-sm font-bold text-[var(--accent-brand)]">
               {calibration.brierScore !== null ? calibration.brierScore.toFixed(3) : "—"}
             </div>
           </div>
           <div className="text-right">
-            <div className="text-[11.5px] text-[var(--text-muted)]">勝過隨機增益</div>
+            <div className="text-[length:var(--type-meta)] text-[var(--text-muted)]">勝過隨機增益</div>
             <div className="text-sm font-bold text-[var(--text-main)]">
               {calibration.brierSkillScorePct !== null
                 ? `${calibration.brierSkillScorePct >= 0 ? "+" : ""}${calibration.brierSkillScorePct}%`
@@ -154,7 +154,7 @@ export function ForecastAuditLedgerCard({
             className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-4 flex flex-col justify-between gap-3"
           >
             <div className="space-y-2">
-              <div className="flex items-center justify-between gap-2 text-[11.5px]">
+              <div className="flex items-center justify-between gap-2 text-[length:var(--type-meta)]">
                 <span className="font-mono font-bold px-2 py-0.5 rounded-md bg-black/[0.04] text-[var(--accent-brand)]">
                   趨勢驗證
                 </span>
@@ -165,15 +165,15 @@ export function ForecastAuditLedgerCard({
               <div className="font-serif text-sm font-bold text-[var(--text-main)]">
                 {item.domainLabel}
               </div>
-              <p className="text-xs text-[var(--text-main)] leading-relaxed">{item.statement}</p>
-              <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
+              <p className="text-[13px] text-[var(--text-main)] leading-[1.8]">{item.statement}</p>
+              <p className="text-[13px] text-[var(--text-muted)] leading-[1.8]">
                 {item.observableCue}
               </p>
             </div>
 
             {currentBatch ? (
               <div className="pt-2 border-t border-[var(--border-subtle)] space-y-1.5">
-                <div className="text-[11.5px] font-medium text-[var(--text-muted)] flex items-center justify-between">
+                <div className="text-[length:var(--type-meta)] font-medium text-[var(--text-muted)] flex items-center justify-between">
                   <span>實際結果回填：</span>
                   {item.outcome !== null && (
                     <span className="inline-flex items-center gap-1 text-[var(--accent-brand)] font-semibold">
@@ -181,7 +181,7 @@ export function ForecastAuditLedgerCard({
                     </span>
                   )}
                 </div>
-                <div className="grid grid-cols-3 gap-1.5 text-[11.5px]">
+                <div className="grid grid-cols-3 gap-1.5 text-[length:var(--type-meta)]">
                   {[
                     { val: 1 as ForecastOutcomeScore, label: "吻合" },
                     { val: 0.5 as ForecastOutcomeScore, label: "部分" },
@@ -206,7 +206,7 @@ export function ForecastAuditLedgerCard({
                 </div>
               </div>
             ) : (
-              <div className="pt-2 border-t border-[var(--border-subtle)] text-[11.5px] text-[var(--text-muted)]">
+              <div className="pt-2 border-t border-[var(--border-subtle)] text-[length:var(--type-meta)] text-[var(--text-muted)]">
                 封存後即可於月底回來回填實際結果
               </div>
             )}

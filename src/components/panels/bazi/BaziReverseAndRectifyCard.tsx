@@ -65,7 +65,7 @@ export function BaziReverseAndRectifyCard({ bazi }: { bazi: BaziResult }) {
             <Compass className="w-4 h-4 tone-gold shrink-0" />
             四柱反推公曆 × 十二時辰往事定盤器
           </h3>
-          <p className="text-xs text-[var(--text-muted)] leading-relaxed">
+          <p className="text-[13px] text-[var(--text-muted)] leading-[1.8]">
             融合確定性曆法反查與八字×紫微雙盤時辰校驗，支援「已知四柱查公曆」與「未知時辰以重大年份比對 12 時辰」。
           </p>
         </div>
@@ -108,7 +108,7 @@ export function BaziReverseAndRectifyCard({ bazi }: { bazi: BaziResult }) {
               { label: "時柱", val: hourGZ, set: setHourGZ },
             ].map((f) => (
               <label key={f.label} className="space-y-1 block">
-                <span className="text-xs font-bold text-[var(--text-muted)]">{f.label}</span>
+                <span className="text-xs font-semibold text-[var(--text-muted)]">{f.label}</span>
                 <input
                   type="text"
                   maxLength={2}
@@ -157,7 +157,7 @@ export function BaziReverseAndRectifyCard({ bazi }: { bazi: BaziResult }) {
         <div className="space-y-3 text-xs">
           <div className="grid grid-cols-1 sm:grid-cols-4 gap-2.5 items-end">
             <label className="space-y-1 block">
-              <span className="text-xs font-bold text-[var(--text-muted)]">公曆出生日期</span>
+              <span className="text-xs font-semibold text-[var(--text-muted)]">公曆出生日期</span>
               <input
                 type="date"
                 value={rectifyDate}
@@ -166,7 +166,7 @@ export function BaziReverseAndRectifyCard({ bazi }: { bazi: BaziResult }) {
               />
             </label>
             <label className="space-y-1 block">
-              <span className="text-xs font-bold text-[var(--text-muted)]">性別</span>
+              <span className="text-xs font-semibold text-[var(--text-muted)]">性別</span>
               <select
                 value={rectifyGender}
                 onChange={(e) => setRectifyGender(e.target.value === "female" ? "female" : "male")}
@@ -177,7 +177,7 @@ export function BaziReverseAndRectifyCard({ bazi }: { bazi: BaziResult }) {
               </select>
             </label>
             <label className="space-y-1 block">
-              <span className="text-xs font-bold text-[var(--text-muted)]">重大往事年份（逗號分隔）</span>
+              <span className="text-xs font-semibold text-[var(--text-muted)]">重大往事年份（逗號分隔）</span>
               <input
                 type="text"
                 value={eventYearsInput}
@@ -235,7 +235,7 @@ export function BaziReverseAndRectifyCard({ bazi }: { bazi: BaziResult }) {
                     {c.eventSignals.length > 0 && (
                       <div className="pt-1.5 border-t border-[var(--border-subtle)]/60 space-y-1">
                         {c.eventSignals.map((sig) => (
-                          <div key={sig.year} className="text-xs text-[var(--text-secondary)] leading-relaxed">
+                          <div key={sig.year} className="text-[13px] text-[var(--text-secondary)] leading-[1.8]">
                             <strong className="font-mono tone-gold">{sig.year} {sig.yearGanZhi}：</strong>
                             {sig.hourPillarCollision} ｜ 紫微{sig.ziweiYearlyPalace}
                           </div>

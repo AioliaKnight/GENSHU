@@ -296,7 +296,7 @@ export function PwaNotificationCenterModal({
                 {isActive ? "每日推播已啟用" : "每日推播尚未開啟"}
               </span>
               <span
-                className={`text-[11.5px] font-bold px-2 py-0.5 rounded-[5px] whitespace-nowrap ${
+                className={`text-[11.5px] font-semibold px-2 py-0.5 rounded-[5px] whitespace-nowrap ${
                   isActive
                     ? "pill-jade"
                     : permStatus === "denied"
@@ -313,7 +313,7 @@ export function PwaNotificationCenterModal({
                       : "待授權"}
               </span>
             </div>
-            <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
+            <p className="text-[13px] text-[var(--text-muted)] leading-[1.8]">
               {isActive
                 ? `晨報 ${settings.morningTime || "08:00"}・晚間覺察 ${settings.reminderTime}`
                 : "三種就好：晨間今日一句、節氣與節慶印記、記分核對。時間你選，隨時全部關閉。"}
@@ -325,7 +325,7 @@ export function PwaNotificationCenterModal({
           type="button"
           disabled={busy}
           onClick={handleToggleMaster}
-          className={`min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 shrink-0 cursor-pointer transition-colors btn-tactile ${
+          className={`min-h-[40px] px-3.5 py-1.5 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 shrink-0 cursor-pointer transition-colors btn-tactile ${
             isActive
               ? "surface-card border border-[var(--border-strong)] text-[var(--text-secondary)] hover:text-[var(--text-main)]"
               : "btn-imperial"
@@ -348,7 +348,7 @@ export function PwaNotificationCenterModal({
       {/* 2. Live OS Lock-Screen Notification Preview */}
       <div className="space-y-1.5">
         <div className="flex items-center justify-between px-0.5">
-          <span className="text-[11.5px] font-serif-editorial font-bold tracking-[0.06em] text-[var(--text-secondary)]">
+          <span className="text-[length:var(--type-meta)] font-serif-editorial font-semibold tracking-[0.06em] text-[var(--text-secondary)]">
             今日通知樣式預覽
           </span>
           <span className="text-xs font-mono text-[var(--text-muted)]">
@@ -362,10 +362,10 @@ export function PwaNotificationCenterModal({
             </div>
             <div className="min-w-0 flex-1 space-y-1">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[12px] font-serif-editorial font-bold text-[var(--text-main)] truncate">
+                <span className="text-[12px] font-serif-editorial font-semibold text-[var(--text-main)] truncate">
                   {preview.title}
                 </span>
-                <span className="text-[11.5px] font-mono text-[var(--text-muted)] shrink-0">
+                <span className="text-[length:var(--type-meta)] font-mono text-[var(--text-muted)] shrink-0">
                   {settings.morningTime || "08:00"}
                 </span>
               </div>
@@ -379,7 +379,7 @@ export function PwaNotificationCenterModal({
 
       {/* 3. Multi-Channel Topic Subscriptions */}
       <div className="space-y-2">
-        <div className="text-[11.5px] font-serif-editorial font-bold tracking-[0.06em] text-[var(--text-secondary)] px-0.5">
+        <div className="text-[length:var(--type-meta)] font-serif-editorial font-semibold tracking-[0.06em] text-[var(--text-secondary)] px-0.5">
           通知內容頻道（結合 APP 首頁功能）
         </div>
         <div className="space-y-2">
@@ -412,7 +412,7 @@ export function PwaNotificationCenterModal({
                         {item.badge}
                       </span>
                     </div>
-                    <p className="text-[11.5px] text-[var(--text-muted)] leading-snug">
+                    <p className="text-[length:var(--type-meta)] text-[var(--text-muted)] leading-snug">
                       {item.desc}
                     </p>
                   </div>
@@ -437,7 +437,7 @@ export function PwaNotificationCenterModal({
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
         <div className="rounded-xl surface-elevated border border-[var(--border-subtle)] p-3 space-y-2">
           <div className="flex items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5 text-[11.5px] font-serif-editorial font-bold text-[var(--text-main)]">
+            <span className="inline-flex items-center gap-1.5 text-[length:var(--type-meta)] font-serif-editorial font-semibold text-[var(--text-main)]">
               <Clock className="w-3.5 h-3.5 tone-gold" />
               晨報時間（運勢・黃曆）
             </span>
@@ -448,7 +448,7 @@ export function PwaNotificationCenterModal({
                 key={preset}
                 type="button"
                 onClick={() => handleMorningTimeChange(preset)}
-                className={`px-2 py-1 rounded-lg text-[11.5px] font-mono font-semibold border cursor-pointer transition-colors ${
+                className={`px-2 py-1 rounded-lg text-[length:var(--type-meta)] font-mono font-semibold border cursor-pointer transition-colors ${
                   (settings.morningTime || "08:00") === preset
                     ? "bg-[var(--accent-brand-bg)] border-[var(--accent-brand)] tone-brand"
                     : "surface-card border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -462,14 +462,14 @@ export function PwaNotificationCenterModal({
               aria-label="自訂晨報時間"
               value={settings.morningTime || "08:00"}
               onChange={(e) => handleMorningTimeChange(e.target.value)}
-              className="rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card)] px-2 py-0.5 text-[11.5px] font-mono text-[var(--text-main)]"
+              className="rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card)] px-2 py-0.5 text-[length:var(--type-meta)] font-mono text-[var(--text-main)]"
             />
           </div>
         </div>
 
         <div className="rounded-xl surface-elevated border border-[var(--border-subtle)] p-3 space-y-2">
           <div className="flex items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5 text-[11.5px] font-serif-editorial font-bold text-[var(--text-main)]">
+            <span className="inline-flex items-center gap-1.5 text-[length:var(--type-meta)] font-serif-editorial font-semibold text-[var(--text-main)]">
               <Clock className="w-3.5 h-3.5 tone-jade" />
               晚間時間（點星）
             </span>
@@ -480,7 +480,7 @@ export function PwaNotificationCenterModal({
                 key={preset}
                 type="button"
                 onClick={() => handleEveningTimeChange(preset)}
-                className={`px-2 py-1 rounded-lg text-[11.5px] font-mono font-semibold border cursor-pointer transition-colors ${
+                className={`px-2 py-1 rounded-lg text-[length:var(--type-meta)] font-mono font-semibold border cursor-pointer transition-colors ${
                   settings.reminderTime === preset
                     ? "bg-[var(--accent-brand-bg)] border-[var(--accent-brand)] tone-brand"
                     : "surface-card border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -494,7 +494,7 @@ export function PwaNotificationCenterModal({
               aria-label="自訂晚間時間"
               value={settings.reminderTime}
               onChange={(e) => handleEveningTimeChange(e.target.value)}
-              className="rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card)] px-2 py-0.5 text-[11.5px] font-mono text-[var(--text-main)]"
+              className="rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card)] px-2 py-0.5 text-[length:var(--type-meta)] font-mono text-[var(--text-main)]"
             />
           </div>
         </div>
@@ -513,7 +513,7 @@ export function PwaNotificationCenterModal({
       )}
 
       <div className="flex flex-wrap items-center justify-between gap-2.5 pt-2 border-t border-[var(--border-subtle)]">
-        <p className="text-[11.5px] text-[var(--text-muted)] max-w-[280px] leading-snug">
+        <p className="text-[length:var(--type-meta)] text-[var(--text-muted)] max-w-[280px] leading-snug">
           {isAndroid
             ? "Android 若未跳出通知橫幅，請確認「系統設定 → 應用程式通知」與 Chrome 網站通知皆已允許，並關閉省電限制。"
             : "iPhone 請於 Safari 點「分享 → 加入主畫面」後開啟 APP 接收推播。"}
@@ -522,7 +522,7 @@ export function PwaNotificationCenterModal({
           <button
             type="button"
             onClick={handleExportCelestialIcs}
-            className="min-h-[38px] px-3 py-1.5 rounded-xl pill-gold border border-[var(--accent-gold)]/45 hover:opacity-90 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-opacity"
+            className="min-h-[40px] px-3 py-1.5 rounded-xl pill-gold border border-[var(--accent-gold)]/45 hover:opacity-90 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-opacity"
           >
             <CalendarPlus className="w-3.5 h-3.5" />
             <span>匯出 90 天天象 .ics</span>
@@ -531,7 +531,7 @@ export function PwaNotificationCenterModal({
             type="button"
             disabled={busy}
             onClick={handleSendTest}
-            className="min-h-[38px] px-3.5 py-1.5 rounded-xl surface-card border border-[var(--border-strong)] hover:border-[var(--accent-brand)] text-xs font-semibold text-[var(--text-main)] inline-flex items-center gap-1.5 cursor-pointer transition-colors btn-tactile"
+            className="min-h-[40px] px-3.5 py-1.5 rounded-xl surface-card border border-[var(--border-strong)] hover:border-[var(--accent-brand)] text-xs font-semibold text-[var(--text-main)] inline-flex items-center gap-1.5 cursor-pointer transition-colors btn-tactile"
           >
             <Send className="w-3.5 h-3.5 tone-brand" />
             <span>發送今日實測通知</span>

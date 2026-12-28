@@ -65,11 +65,11 @@ export function BaziLuckDrilldownCard({
             <GitBranch className="w-4 h-4 tone-cinnabar" />
             大運 → 流年 → 流月 三層穿透互動推演器
           </h3>
-          <p className="text-xs text-[var(--text-muted)] leading-relaxed">
+          <p className="text-[13px] text-[var(--text-muted)] leading-[1.8]">
             點擊任一十年大運，即時展開該步大運 10 年流年與「歲運並臨／一字雙沖／伏吟／天克地沖／自刑相刑／夫妻宮感應」警訊，再點擊流年穿透十二節氣喜忌流月。
           </p>
         </div>
-        <div className="flex items-center gap-1.5 text-[11.5px] font-semibold">
+        <div className="flex items-center gap-1.5 text-[length:var(--type-meta)] font-semibold">
           <span className="px-2.5 py-1 rounded-full pill-cinnabar">
             大運 {activeDaYun.ganZhi}
           </span>
@@ -112,11 +112,11 @@ export function BaziLuckDrilldownCard({
                 }`}
               >
                 <div className="flex items-center justify-between gap-1">
-                  <span className="text-[11.5px] font-mono text-[var(--text-muted)]">
+                  <span className="text-[length:var(--type-meta)] font-mono text-[var(--text-muted)]">
                     {d.startAge}–{d.endAge}歲
                   </span>
                   {isCurrent && (
-                    <span className="text-[11.5px] px-1.5 py-0.2 rounded pill-cinnabar font-bold">
+                    <span className="text-[length:var(--type-meta)] px-1.5 py-0.2 rounded pill-cinnabar font-semibold">
                       當運
                     </span>
                   )}
@@ -125,11 +125,11 @@ export function BaziLuckDrilldownCard({
                   <span className="font-serif-editorial font-bold text-base text-[var(--text-main)]">
                     {d.ganZhi}
                   </span>
-                  <span className={`text-[11.5px] px-1.5 py-0.5 rounded font-bold ${EL_COLOR[d.element]}`}>
+                  <span className={`text-[length:var(--type-meta)] px-1.5 py-0.5 rounded font-semibold ${EL_COLOR[d.element]}`}>
                     {d.ganTenGod}
                   </span>
                 </div>
-                <div className="flex items-center justify-between mt-1.5 text-[11.5px]">
+                <div className="flex items-center justify-between mt-1.5 text-[length:var(--type-meta)]">
                   <span className="font-mono text-[var(--text-muted)]">
                     {d.startYear}–{d.endYear}
                   </span>
@@ -180,10 +180,10 @@ export function BaziLuckDrilldownCard({
                 }`}
               >
                 <div className="flex items-center justify-between gap-1">
-                  <span className="font-mono text-xs font-bold text-[var(--text-main)]">
+                  <span className="font-mono text-xs font-semibold text-[var(--text-main)]">
                     {ln.year}
                   </span>
-                  <span className="text-[11.5px] text-[var(--text-muted)]">
+                  <span className="text-[length:var(--type-meta)] text-[var(--text-muted)]">
                     {isTargetYear ? "焦點年" : `${ln.age}歲`}
                   </span>
                 </div>
@@ -191,11 +191,11 @@ export function BaziLuckDrilldownCard({
                   <span className="font-serif-editorial text-base font-bold text-[var(--text-main)]">
                     {ln.ganZhi}
                   </span>
-                  <span className="text-[11.5px] px-1.5 py-0.5 rounded surface-card font-semibold">
+                  <span className="text-[length:var(--type-meta)] px-1.5 py-0.5 rounded surface-card font-semibold">
                     {ln.tenGod}
                   </span>
                 </div>
-                <div className="flex items-center justify-between text-[11.5px]">
+                <div className="flex items-center justify-between text-[length:var(--type-meta)]">
                   <span
                     className={`font-bold ${
                       ln.favorability === "喜用順勢"
@@ -214,7 +214,7 @@ export function BaziLuckDrilldownCard({
                     {ln.alerts.slice(0, 2).map((al) => (
                       <span
                         key={al.id}
-                        className={`text-[11.5px] px-1.5 py-0.5 rounded font-bold leading-none ${
+                        className={`text-[length:var(--type-meta)] px-1.5 py-0.5 rounded font-semibold leading-none ${
                           al.level === "高壓警訊"
                             ? "pill-cinnabar"
                             : al.level === "重要變動"
@@ -226,7 +226,7 @@ export function BaziLuckDrilldownCard({
                       </span>
                     ))}
                     {hasHighAlert && ln.alerts.length > 2 && (
-                      <span className="text-[11.5px] text-[var(--text-muted)]">+{ln.alerts.length - 2}</span>
+                      <span className="text-[length:var(--type-meta)] text-[var(--text-muted)]">+{ln.alerts.length - 2}</span>
                     )}
                   </div>
                 )}
@@ -247,7 +247,7 @@ export function BaziLuckDrilldownCard({
               </span>
             </div>
             <span
-              className={`text-xs px-2.5 py-0.5 rounded-full font-bold ${
+              className={`text-xs px-2.5 py-0.5 rounded-full font-semibold ${
                 activeLiuNian.favorability === "喜用順勢"
                   ? "pill-jade"
                   : activeLiuNian.favorability === "承壓修煉"
@@ -260,7 +260,7 @@ export function BaziLuckDrilldownCard({
           </div>
 
           {activeLiuNian.temporalCompositionSummary && (
-            <div className="rounded-lg px-3 py-2 surface-card border border-[var(--border-subtle)] text-[11.5px] leading-relaxed text-[var(--text-main)]/90">
+            <div className="rounded-lg px-3 py-2 surface-card border border-[var(--border-subtle)] text-[13px] leading-[1.8] text-[var(--text-main)]/90">
               <span className="font-bold tone-gold">時間組合主軸：</span>
               {activeLiuNian.temporalCompositionSummary}
             </div>
@@ -281,7 +281,7 @@ export function BaziLuckDrilldownCard({
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-bold text-[var(--text-main)] flex items-center gap-1.5">
+                    <span className="text-xs font-semibold text-[var(--text-main)] flex items-center gap-1.5">
                       <AlertTriangle
                         className={`w-3.5 h-3.5 ${
                           al.level === "高壓警訊"
@@ -294,7 +294,7 @@ export function BaziLuckDrilldownCard({
                       {al.label}
                     </span>
                     <span
-                      className={`text-[11.5px] px-2 py-0.5 rounded-full font-bold ${
+                      className={`text-[length:var(--type-meta)] px-2 py-0.5 rounded-full font-semibold ${
                         al.level === "高壓警訊"
                           ? "pill-cinnabar"
                           : al.level === "重要變動"
@@ -305,10 +305,10 @@ export function BaziLuckDrilldownCard({
                       {al.severityTier ?? al.level}
                     </span>
                   </div>
-                  <p className="text-[11.5px] text-[var(--text-main)]/90 leading-relaxed">
+                  <p className="text-[13px] text-[var(--text-main)]/90 leading-[1.8]">
                     {al.detail}
                   </p>
-                  <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
+                  <p className="text-[13px] text-[var(--text-muted)] leading-[1.8]">
                     <strong className="tone-jade">應對心法：</strong>
                     {al.advice}
                   </p>
@@ -323,7 +323,7 @@ export function BaziLuckDrilldownCard({
 
           {/* 12 Solar-Term LiuYue Matrix */}
           <div className="space-y-2">
-            <div className="text-xs font-bold text-[var(--text-muted)]">
+            <div className="text-xs font-semibold text-[var(--text-muted)]">
               五虎遁月法・十二節氣流月推演（以立春寅月起正月）
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
@@ -333,11 +333,11 @@ export function BaziLuckDrilldownCard({
                   className="surface-card rounded-lg p-3 border border-[var(--border-subtle)]/80 space-y-1.5"
                 >
                   <div className="flex items-center justify-between gap-1">
-                    <span className="text-[11.5px] font-bold text-[var(--text-main)]">
+                    <span className="text-[length:var(--type-meta)] font-semibold text-[var(--text-main)]">
                       {m.lunarLabel}
                     </span>
                     <span
-                      className={`text-[11.5px] px-1.5 py-0.5 rounded font-bold ${
+                      className={`text-[length:var(--type-meta)] px-1.5 py-0.5 rounded font-semibold ${
                         m.favorability === "順遂"
                           ? "pill-jade"
                           : m.favorability === "謹慎"
@@ -353,21 +353,21 @@ export function BaziLuckDrilldownCard({
                       <span className="font-serif-editorial text-sm font-bold text-[var(--text-main)]">
                         {m.ganZhi}
                       </span>
-                      <span className={`text-[11.5px] px-1.5 py-0.5 rounded font-bold ${EL_COLOR[m.ganElement]}`}>
+                      <span className={`text-[length:var(--type-meta)] px-1.5 py-0.5 rounded font-semibold ${EL_COLOR[m.ganElement]}`}>
                         {m.tenGod}
                       </span>
                     </div>
-                    <span className="text-[11.5px] text-[var(--text-muted)]">
+                    <span className="text-[length:var(--type-meta)] text-[var(--text-muted)]">
                       {m.lifeStage}
                     </span>
                   </div>
-                  <div className="text-[11.5px] text-[var(--text-muted)]">{m.jieQiRange}</div>
+                  <div className="text-[length:var(--type-meta)] text-[var(--text-muted)]">{m.jieQiRange}</div>
                   {m.alerts.length > 0 && (
                     <div className="flex flex-wrap gap-1">
                       {m.alerts.map((a) => (
                         <span
                           key={a}
-                          className={`text-[11.5px] px-1.5 py-0.5 rounded font-bold ${
+                          className={`text-[length:var(--type-meta)] px-1.5 py-0.5 rounded font-semibold ${
                             a.includes("合") ? "pill-jade" : "pill-cinnabar"
                           }`}
                         >
@@ -376,7 +376,7 @@ export function BaziLuckDrilldownCard({
                       ))}
                     </div>
                   )}
-                  <p className="text-xs text-[var(--text-main)]/88 leading-relaxed pt-1 border-t border-[var(--border-subtle)]/60">
+                  <p className="text-[13px] text-[var(--text-main)]/88 leading-[1.8] pt-1 border-t border-[var(--border-subtle)]/60">
                     {m.focus}
                   </p>
                 </div>

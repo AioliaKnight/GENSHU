@@ -107,7 +107,7 @@ export function ProSignalTelemetryDeck({
             {title}
           </h3>
         </div>
-        <div className="flex items-center gap-2 text-[11.5px] font-mono text-[var(--text-muted)]">
+        <div className="flex items-center gap-2 text-[length:var(--type-meta)] font-mono text-[var(--text-muted)]">
           <span>流年 {data.meta.targetYear} {ap?.ganZhi || ""}</span>
           <span>·</span>
           <span>真太陽時 {bazi.trueSolar.trueSolarTime}</span>
@@ -122,15 +122,15 @@ export function ProSignalTelemetryDeck({
             className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-2"
           >
             <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-bold text-[var(--text-main)] flex items-center gap-1.5">
+              <span className="text-xs font-semibold text-[var(--text-main)] flex items-center gap-1.5">
                 <Crosshair className="w-3.5 h-3.5 tone-brand shrink-0" />
                 {card.label}
               </span>
             </div>
-            <div className="font-mono text-xs font-bold tone-brand bg-[var(--bg-card)] rounded-lg px-2.5 py-1.5 border border-[var(--border-subtle)]">
+            <div className="font-mono text-xs font-semibold tone-brand bg-[var(--bg-card)] rounded-lg px-2.5 py-1.5 border border-[var(--border-subtle)]">
               {card.primary}
             </div>
-            <ul className="space-y-1 text-[11.5px] leading-[1.65] text-[var(--text-secondary)]">
+            <ul className="space-y-1 text-[13px] leading-[1.8] text-[var(--text-secondary)]">
               {card.metrics.map((m, idx) => (
                 <li key={idx} className="flex items-start gap-1.5">
                   <span className="font-mono tone-indigo shrink-0">›</span>
@@ -157,7 +157,7 @@ export function ProSignalTelemetryDeck({
                 <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
                 流年原局觸發與太歲訊號（{data.meta.targetYear} {ap?.ganZhi || ""}）
               </div>
-              <div className="flex flex-wrap gap-1.5 font-mono text-[11.5px]">
+              <div className="flex flex-wrap gap-1.5 font-mono text-[length:var(--type-meta)]">
                 {ap && (
                   <span className="px-2 py-0.5 rounded pill-gold font-bold">
                     天干{ap.ganTenGod} × 地支{ap.zhiTenGod}
@@ -190,10 +190,10 @@ export function ProSignalTelemetryDeck({
                 {(conflict?.conflicts || []).map((c) => (
                   <div
                     key={c.id}
-                    className="flex items-center justify-between gap-2 text-[11.5px] bg-[var(--bg-elevated)] rounded-md px-2.5 py-1 border border-[var(--border-subtle)]"
+                    className="flex items-center justify-between gap-2 text-[length:var(--type-meta)] bg-[var(--bg-elevated)] rounded-md px-2.5 py-1 border border-[var(--border-subtle)]"
                   >
                     <span className="truncate font-medium text-[var(--text-main)]">
-                      <span className="font-mono text-[11.5px] text-[var(--text-muted)] mr-1.5">
+                      <span className="font-mono text-[length:var(--type-meta)] text-[var(--text-muted)] mr-1.5">
                         [{c.category}]
                       </span>
                       {c.title}
@@ -218,7 +218,7 @@ export function ProSignalTelemetryDeck({
         syncOpen={forceOpen}
       >
         <div className="overflow-x-auto mobile-scroll-x rounded-xl border border-[var(--border-subtle)] surface-card">
-          <table className="w-full text-left text-[11.5px] min-w-[600px]">
+          <table className="w-full text-left text-[length:var(--type-meta)] min-w-[600px]">
             <thead className="border-b border-[var(--border-subtle)] text-xs text-[var(--text-muted)] font-mono">
               <tr>
                 <th className="py-2 px-3">維度</th>
@@ -266,7 +266,7 @@ export function ProSignalTelemetryDeck({
                     </td>
                     <td className="py-2 px-2.5 whitespace-nowrap">
                       <span
-                        className={`px-1.5 py-0.5 rounded text-[11.5px] font-bold ${
+                        className={`px-1.5 py-0.5 rounded text-[length:var(--type-meta)] font-semibold ${
                           dim.signalType === "強共識信號"
                             ? (dim.weightedScore ?? dim.confidence) >= 60
                               ? "pill-jade"

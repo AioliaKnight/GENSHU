@@ -128,7 +128,7 @@ export function DestinyShareCardModal({
           <button
             type="button"
             onClick={() => setAnonymous((v) => !v)}
-            className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer border transition-colors ${
+            className={`px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 cursor-pointer border transition-colors ${
               anonymous
                 ? "pill-jade border-transparent"
                 : "surface-elevated border-[var(--border-subtle)] text-[var(--text-muted)]"
@@ -158,7 +158,7 @@ export function DestinyShareCardModal({
           <button
             type="button"
             onClick={handleDownload}
-            className="min-h-[44px] rounded-xl surface-card border border-[var(--border-strong)] text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
+            className="min-h-[44px] rounded-xl surface-card border border-[var(--border-strong)] text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
           >
             <Download className="w-4 h-4 tone-gold" />
             下載 PNG 圖檔
@@ -166,7 +166,7 @@ export function DestinyShareCardModal({
           <button
             type="button"
             onClick={handleNativeShare}
-            className="min-h-[44px] rounded-xl btn-imperial text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
+            className="min-h-[44px] rounded-xl btn-imperial text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
           >
             <Share2 className="w-4 h-4" />
             立即分享卡片

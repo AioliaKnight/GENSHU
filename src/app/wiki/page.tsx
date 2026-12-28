@@ -91,7 +91,7 @@ export default function WikiPage() {
               點此展開全站 {totalArticleCount} 篇獨立條目快速連結
             </p>
           </div>
-          <span className="text-[11.5px] font-mono px-2.5 py-0.5 rounded-full pill-gold font-medium">
+          <span className="text-[length:var(--type-meta)] font-mono px-2.5 py-0.5 rounded-full pill-gold font-medium">
             {totalArticleCount} 篇獨立條目
           </span>
         </summary>
@@ -106,7 +106,7 @@ export default function WikiPage() {
                 <h3 className="font-serif-editorial text-base font-medium tracking-wide text-[var(--text-main)]">
                   {group.label}
                 </h3>
-                <span className="text-[11.5px] font-mono px-2 py-0.5 rounded-md surface-card border border-[var(--border-subtle)] text-[var(--text-muted)]">
+                <span className="text-[length:var(--type-meta)] font-mono px-2 py-0.5 rounded-md surface-card border border-[var(--border-subtle)] text-[var(--text-muted)]">
                   {group.articles.length} 篇
                 </span>
               </div>

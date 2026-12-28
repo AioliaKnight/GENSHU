@@ -47,7 +47,7 @@ export function AiChartExportCard({
           </p>
         </div>
 
-        <div className="grid grid-cols-3 sm:inline-flex rounded-xl p-1 surface-elevated border border-[var(--border-subtle)] text-[11.5px] w-full sm:w-auto gap-1">
+        <div className="grid grid-cols-3 sm:inline-flex rounded-xl p-1 surface-elevated border border-[var(--border-subtle)] text-[length:var(--type-meta)] w-full sm:w-auto gap-1">
           {(
             [
               ["all", "全體系"],
@@ -59,7 +59,7 @@ export function AiChartExportCard({
               key={k}
               type="button"
               onClick={() => setScope(k)}
-              className={`min-h-[38px] px-2 sm:px-2.5 py-1.5 rounded-lg font-bold cursor-pointer touch-manipulation active:scale-[0.98] transition-all truncate ${
+              className={`min-h-[40px] px-2 sm:px-2.5 py-1.5 rounded-lg font-bold cursor-pointer touch-manipulation active:scale-[0.98] transition-all truncate ${
                 scope === k
                   ? "pill-gold"
                   : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -71,7 +71,7 @@ export function AiChartExportCard({
         </div>
       </div>
 
-      <pre className="select-text rounded-xl p-3 surface-elevated border border-[var(--border-subtle)] text-[11.5px] font-mono text-[var(--text-secondary)] max-h-[180px] overflow-y-auto overscroll-contain whitespace-pre-wrap leading-relaxed">
+      <pre className="select-text rounded-xl p-3 surface-elevated border border-[var(--border-subtle)] text-[13px] font-mono text-[var(--text-secondary)] max-h-[180px] overflow-y-auto overscroll-contain whitespace-pre-wrap leading-[1.8]">
         {bundle.markdownPrompt}
       </pre>
 

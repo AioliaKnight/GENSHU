@@ -72,7 +72,7 @@ export function RetrogradeRadarCard({
               ☿ {mercury.sign} {mercury.degree}° · 第 {personalImpact.natalHouse} 宮
             </span>
             <span
-              className={`tag-slip text-xs font-bold ${
+              className={`tag-slip text-xs font-semibold ${
                 personalImpact.impactLevel === "高度有感"
                   ? "pill-cinnabar"
                   : personalImpact.impactLevel === "中度提醒"
@@ -83,7 +83,7 @@ export function RetrogradeRadarCard({
               對你：{personalImpact.impactLevel}
             </span>
             {personalImpact.isNatalMercuryRetrograde && (
-              <span className="tag-slip pill-indigo text-xs font-bold">
+              <span className="tag-slip pill-indigo text-xs font-semibold">
                 本命水逆體質 ℞
               </span>
             )}
@@ -91,7 +91,7 @@ export function RetrogradeRadarCard({
           <h3 className="font-serif-editorial font-bold text-sm sm:text-base text-[var(--text-main)] flex items-center gap-1.5 pt-0.5">
             <Radio className={`w-4 h-4 shrink-0 ${statusTone.iconClass}`} />
             即時水逆與天象順逆雷達
-            <span className="text-[11.5px] font-mono font-normal text-[var(--text-muted)]">
+            <span className="text-[length:var(--type-meta)] font-mono font-normal text-[var(--text-muted)]">
               （天文星曆實算 · {computedDate}）
             </span>
           </h3>
@@ -101,7 +101,7 @@ export function RetrogradeRadarCard({
         <div className="flex flex-col items-start sm:items-end gap-1 shrink-0">
           {isRetro && mercury.currentWindow ? (
             <div className="surface-elevated rounded-xl px-3 py-1.5 border border-[var(--accent-cinnabar)]/30 space-y-1 min-w-[180px]">
-              <div className="flex items-center justify-between gap-2 text-[11.5px] font-bold">
+              <div className="flex items-center justify-between gap-2 text-[length:var(--type-meta)] font-semibold">
                 <span className="tone-cinnabar">剩餘 {mercury.currentWindow.daysRemaining} 天出逆</span>
                 <span className="font-mono text-[var(--text-muted)]">{mercury.currentWindow.progressPct}%</span>
               </div>
@@ -111,20 +111,20 @@ export function RetrogradeRadarCard({
                   style={{ width: `${mercury.currentWindow.progressPct}%` }}
                 />
               </div>
-              <div className="text-[11.5px] font-mono text-[var(--text-muted)]">
+              <div className="text-[length:var(--type-meta)] font-mono text-[var(--text-muted)]">
                 {mercury.currentWindow.startDate} → {mercury.currentWindow.endDate}
               </div>
             </div>
           ) : mercury.nextWindow ? (
             <div className="surface-elevated rounded-xl px-3 py-1.5 border border-[var(--border-subtle)] text-right">
-              <div className="text-[11.5px] font-bold text-[var(--text-main)]">
+              <div className="text-[length:var(--type-meta)] font-semibold text-[var(--text-main)]">
                 距下次水逆還有{" "}
                 <span className={isShadow ? "tone-gold font-mono" : "tone-jade font-mono"}>
                   {mercury.nextWindow.daysUntilStart}
                 </span>{" "}
                 天
               </div>
-              <div className="text-[11.5px] font-mono text-[var(--text-muted)]">
+              <div className="text-[length:var(--type-meta)] font-mono text-[var(--text-muted)]">
                 {mercury.nextWindow.startDate} 起（{mercury.nextWindow.sign}）
               </div>
             </div>
@@ -134,13 +134,13 @@ export function RetrogradeRadarCard({
 
       {/* Personal Impact Verdict & Hit Planets */}
       <div className={`editorial-callout ${statusTone.callout} space-y-2`}>
-        <p className="text-xs sm:text-[13.5px] leading-[1.85] text-[var(--text-main)]">
+        <p className="text-[13px] sm:text-[13.5px] leading-[1.8] text-[var(--text-main)]">
           {personalImpact.headline}
         </p>
 
         {personalImpact.hitNatalPlanets.length > 0 && (
           <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
-            <span className="text-[11.5px] font-bold text-[var(--text-muted)] inline-flex items-center gap-1">
+            <span className="text-[length:var(--type-meta)] font-semibold text-[var(--text-muted)] inline-flex items-center gap-1">
               <Sparkles className="w-3 h-3 tone-gold" />
               行運水星正引動你的本命星：
             </span>
@@ -160,10 +160,10 @@ export function RetrogradeRadarCard({
             key={idx}
             className="surface-elevated rounded-xl px-3 py-2.5 border border-[var(--border-soft)] flex items-start gap-2"
           >
-            <span className="tag-metric text-[11.5px] px-1.5 py-0.5 pill-indigo shrink-0 mt-0.5">
+            <span className="tag-metric text-[length:var(--type-meta)] px-1.5 py-0.5 pill-indigo shrink-0 mt-0.5">
               0{idx + 1}
             </span>
-            <p className="text-[11.5px] leading-[1.7] text-[var(--text-main)]/90">{tip}</p>
+            <p className="text-[13px] leading-[1.8] text-[var(--text-main)]/90">{tip}</p>
           </div>
         ))}
       </div>
@@ -176,7 +176,7 @@ export function RetrogradeRadarCard({
               <Orbit className="w-3.5 h-3.5 tone-indigo" />
               八大行星即時順逆狀態
             </span>
-            <span className={`tag-slip text-xs font-bold ${retrogradeCount > 0 ? "pill-cinnabar" : "pill-jade"}`}>
+            <span className={`tag-slip text-xs font-semibold ${retrogradeCount > 0 ? "pill-cinnabar" : "pill-jade"}`}>
               目前天象 {retrogradeCount} 顆逆行中
             </span>
             {natalRetrogradePlanets.length > 0 ? (
@@ -194,7 +194,7 @@ export function RetrogradeRadarCard({
           <button
             type="button"
             onClick={() => setShowAllPlanets((v) => !v)}
-            className="text-[11.5px] font-semibold text-[var(--text-muted)] hover:text-[var(--text-main)] inline-flex items-center gap-1 cursor-pointer"
+            className="text-[length:var(--type-meta)] font-semibold text-[var(--text-muted)] hover:text-[var(--text-main)] inline-flex items-center gap-1 cursor-pointer"
           >
             {showAllPlanets ? "收合行星表" : "展開八大行星"}
             {showAllPlanets ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
@@ -215,12 +215,12 @@ export function RetrogradeRadarCard({
                 }`}
               >
                 <div className="flex items-center justify-between gap-1">
-                  <span className="font-bold text-xs text-[var(--text-main)] flex items-center gap-1">
+                  <span className="font-semibold text-xs text-[var(--text-main)] flex items-center gap-1">
                     <span className={p.isRetrograde ? "tone-cinnabar" : "tone-indigo"}>{p.symbol}</span>
                     {p.name}
                   </span>
                   <span
-                    className={`text-xs px-1.5 py-0.5 rounded-full font-bold ${
+                    className={`text-xs px-1.5 py-0.5 rounded-full font-semibold ${
                       p.isRetrograde
                         ? "pill-cinnabar"
                         : p.isStationary
@@ -243,10 +243,10 @@ export function RetrogradeRadarCard({
         )}
 
         {natalRetrogradePlanets.length > 0 && showAllPlanets && (
-          <div className="flex flex-wrap items-center gap-1.5 text-[11.5px] text-[var(--text-muted)] pt-0.5">
+          <div className="flex flex-wrap items-center gap-1.5 text-[length:var(--type-meta)] text-[var(--text-muted)] pt-0.5">
             <span className="font-semibold text-[var(--text-main)]">你的本命逆行行星：</span>
             {natalRetrogradePlanets.map((np) => (
-              <span key={np} className="tag-slip text-[11.5px]">
+              <span key={np} className="tag-slip text-[length:var(--type-meta)]">
                 {np}
               </span>
             ))}

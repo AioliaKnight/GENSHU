@@ -149,7 +149,7 @@ export function DailyTarotCard({
             {reading.dateStr}
           </span>
         </div>
-        <span className="hidden sm:inline font-display-latin text-[11.5px] tracking-[0.16em] uppercase text-[var(--text-muted)]">
+        <span className="hidden sm:inline font-display-latin text-[length:var(--type-meta)] tracking-[0.16em] uppercase text-[var(--text-muted)]">
           Daily Arcana
         </span>
       </div>
@@ -267,7 +267,7 @@ export function DailyTarotCard({
                 </div>
                 <div className="flex items-center justify-center sm:justify-start gap-1.5 flex-wrap">
                   <span
-                    className={`tag-slip text-[12px] font-bold ${
+                    className={`tag-slip text-[12px] font-semibold ${
                       isReversed ? "pill-cinnabar" : "pill-jade"
                     }`}
                   >
@@ -277,7 +277,7 @@ export function DailyTarotCard({
                     {reading.card.element}元素
                   </span>
                   {reading.focusArena && (
-                    <span className="tag-slip pill-gold text-[12px] font-bold">
+                    <span className="tag-slip pill-gold text-[12px] font-semibold">
                       {reading.focusArena}
                     </span>
                   )}
@@ -304,13 +304,13 @@ export function DailyTarotCard({
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 pt-1">
                 <div className="rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-3.5 space-y-1">
-                  <div className="text-[12.5px] font-bold tone-jade">今日一步小行動</div>
+                  <div className="text-[12.5px] font-semibold tone-jade">今日一步小行動</div>
                   <p className="text-[13.5px] text-[var(--text-secondary)] leading-[1.75]">
                     {reading.microAction}
                   </p>
                 </div>
                 <div className="rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-3.5 space-y-1">
-                  <div className="text-[12.5px] font-bold tone-gold">溫柔提醒</div>
+                  <div className="text-[12.5px] font-semibold tone-gold">溫柔提醒</div>
                   <p className="text-[13.5px] text-[var(--text-secondary)] leading-[1.75]">
                     {reading.gentleCaution}
                   </p>

@@ -158,7 +158,7 @@ export default async function WikiArticlePage({
         </nav>
 
         <header id="intro" className="antique-frame archival-corner-frame rounded-2xl p-5 sm:p-6 space-y-3.5 scroll-mt-24">
-          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full pill-brand text-[11.5px] font-medium tracking-[0.14em]">
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full pill-brand text-[length:var(--type-meta)] font-medium tracking-[0.14em]">
             {article.eyebrow}
           </span>
           <h1 className="font-serif-editorial text-[28px] font-medium leading-snug tracking-wide sm:text-[34px]">

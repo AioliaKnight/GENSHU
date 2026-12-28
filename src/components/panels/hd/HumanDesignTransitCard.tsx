@@ -38,7 +38,7 @@ export function HumanDesignTransitCard({ hd }: { hd: HumanDesignResult }) {
     <div className="surface-card rounded-2xl p-4 sm:p-5 border border-[var(--border-subtle)] space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="min-w-0">
-          <span className="text-[11.5px] tracking-[0.18em] uppercase tone-gold font-semibold">
+          <span className="text-[length:var(--type-meta)] tracking-[0.18em] uppercase tone-gold font-semibold">
             LIVE TRANSITS · 流日能量過境
           </span>
           <h4 className="text-base font-bold text-[var(--text-main)] mt-0.5">
@@ -70,7 +70,7 @@ export function HumanDesignTransitCard({ hd }: { hd: HumanDesignResult }) {
         </div>
       </div>
 
-      <div className="editorial-callout callout-gold text-xs leading-relaxed text-[var(--text-main)]">
+      <div className="editorial-callout callout-gold text-[13px] leading-[1.8] text-[var(--text-main)]">
         <strong className="tone-gold">流日核心提示（{transit.dateText}）：</strong>
         {transit.dailyTheme}
       </div>
@@ -87,19 +87,19 @@ export function HumanDesignTransitCard({ hd }: { hd: HumanDesignResult }) {
                 className="surface-elevated rounded-xl p-3 border border-[var(--accent-gold)]/35 space-y-1"
               >
                 <div className="flex flex-wrap items-center justify-between gap-1.5">
-                  <span className="text-xs font-bold text-[var(--text-main)]">
+                  <span className="text-xs font-semibold text-[var(--text-main)]">
                     {item.channel.id} {item.channel.name}
                   </span>
                   <div className="flex items-center gap-1">
                     {item.channel.circuit && (
-                      <span className="tag-slip text-[11.5px]">{item.channel.circuit}</span>
+                      <span className="tag-slip text-[length:var(--type-meta)]">{item.channel.circuit}</span>
                     )}
-                    <span className="tag-slip text-[11.5px] tone-gold">
+                    <span className="tag-slip text-[length:var(--type-meta)] tone-gold">
                       本命 {item.natalGate} × 流日 {item.transitGate}（{item.transitPlanets.join("／")}）
                     </span>
                   </div>
                 </div>
-                <p className="text-xs text-[var(--text-muted)] leading-relaxed">
+                <p className="text-[13px] text-[var(--text-muted)] leading-[1.8]">
                   {item.channel.theme}
                   {item.channel.keynote ? `。${item.channel.keynote}。` : ""}
                 </p>
@@ -117,7 +117,7 @@ export function HumanDesignTransitCard({ hd }: { hd: HumanDesignResult }) {
         <div className="flex flex-wrap items-center gap-1.5 text-xs">
           <span className="text-[var(--text-muted)]">今日暫時被點亮的空白中心：</span>
           {transit.newlyDefinedCenters.map((c) => (
-            <span key={c} className="tag-slip text-[11.5px] tone-cinnabar">
+            <span key={c} className="tag-slip text-[length:var(--type-meta)] tone-cinnabar">
               {CENTER_ZH[c]}
             </span>
           ))}
@@ -125,12 +125,12 @@ export function HumanDesignTransitCard({ hd }: { hd: HumanDesignResult }) {
       )}
 
       <div className="pt-1 border-t border-[var(--border-subtle)]/60">
-        <div className="text-[11.5px] text-[var(--text-muted)] mb-2">
+        <div className="text-[length:var(--type-meta)] text-[var(--text-muted)] mb-2">
           流日行星閘門快覽（太陽・地球・月亮・南北交與主星）
         </div>
         <div className="flex flex-wrap gap-1.5">
           {transit.transitActivations.slice(0, 8).map((a) => (
-            <span key={a.planet} className="tag-slip text-[11.5px] tabular-nums">
+            <span key={a.planet} className="tag-slip text-[length:var(--type-meta)] tabular-nums">
               {a.planet} {a.gate}.{a.line}
             </span>
           ))}

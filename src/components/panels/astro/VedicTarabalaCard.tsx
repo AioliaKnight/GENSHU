@@ -49,12 +49,12 @@ export function VedicTarabalaCard({
             <Sparkles className="w-4 h-4 tone-gold shrink-0" />
             印度吠陀九星宿擇時（Tarabala × Chandrabala 未來 7 日）
           </h4>
-          <p className="text-[11.5px] text-[var(--text-muted)]">
+          <p className="text-[length:var(--type-meta)] text-[var(--text-muted)]">
             以本命月宿【{natalNakshatraName}】為原點，即時對照當日恆星月亮落宿，計算九宿節奏、十二月宮氣勢與行星值時。
           </p>
         </div>
         {bestDay && (
-          <span className="pill-jade text-[11.5px] font-medium">
+          <span className="pill-jade text-[length:var(--type-meta)] font-medium">
             七日最佳推進日：{bestDay.dateIso.slice(5)}（{bestDay.weekdayZh} · {bestDay.tarabala.zhName.split("（")[0]}）
           </span>
         )}
@@ -75,14 +75,14 @@ export function VedicTarabalaCard({
                   : "surface-elevated border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
               }`}
             >
-              <div className="flex items-center justify-between text-[11.5px] font-mono text-[var(--text-muted)]">
+              <div className="flex items-center justify-between text-[length:var(--type-meta)] font-mono text-[var(--text-muted)]">
                 <span>{idx === 0 ? "今日" : day.dateIso.slice(5)}</span>
                 <span>{day.weekdayZh}</span>
               </div>
               <div className="font-serif-editorial font-medium text-xs text-[var(--text-main)] truncate">
                 {day.tarabala.zhName.split("（")[0]}
               </div>
-              <div className="flex items-center justify-between text-[11.5px]">
+              <div className="flex items-center justify-between text-[length:var(--type-meta)]">
                 <span className={`font-medium ${day.combinedScore >= 80 ? "tone-jade" : day.combinedScore >= 60 ? "tone-gold" : "text-[var(--text-muted)]"}`}>
                   {day.combinedScore} 分
                 </span>
@@ -102,11 +102,11 @@ export function VedicTarabalaCard({
               <span className="font-serif-editorial font-medium text-sm text-[var(--text-main)]">
                 {active.dateIso}（{active.weekdayZh}）· 第 {active.taraNumber} 宿「{active.tarabala.zhName}」
               </span>
-              <span className={`text-[11.5px] px-2 py-0.5 rounded-full font-medium ${tierBadgeClass(active.tarabala.rhythmTier)}`}>
+              <span className={`text-[length:var(--type-meta)] px-2 py-0.5 rounded-full font-medium ${tierBadgeClass(active.tarabala.rhythmTier)}`}>
                 {active.tarabala.rhythmTier} · {active.combinedScore} 分
               </span>
             </div>
-            <span className="text-[11.5px] text-[var(--text-muted)]">
+            <span className="text-[length:var(--type-meta)] text-[var(--text-muted)]">
               流日月宿：{active.transitNakshatraName}（{active.transitRashiName}）
             </span>
           </div>
@@ -117,11 +117,11 @@ export function VedicTarabalaCard({
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 pt-1">
             <div className="surface-card rounded-lg p-2.5 border border-[var(--border-subtle)] space-y-1">
-              <div className="text-[11.5px] font-medium tone-jade">適合推進</div>
+              <div className="text-[length:var(--type-meta)] font-medium tone-jade">適合推進</div>
               <p className="text-[12px] text-[var(--text-secondary)] leading-relaxed">{active.tarabala.bestFor}</p>
             </div>
             <div className="surface-card rounded-lg p-2.5 border border-[var(--border-subtle)] space-y-1">
-              <div className="text-[11.5px] font-medium tone-gold">
+              <div className="text-[length:var(--type-meta)] font-medium tone-gold">
                 十二月宮・第 {active.chandrabala.houseFromNatalMoon} 宮（{active.chandrabala.rhythmTier}）
               </div>
               <p className="text-[12px] text-[var(--text-secondary)] leading-relaxed">
@@ -129,7 +129,7 @@ export function VedicTarabalaCard({
               </p>
             </div>
             <div className="surface-card rounded-lg p-2.5 border border-[var(--border-subtle)] space-y-1">
-              <div className="text-[11.5px] font-medium tone-brand flex items-center gap-1">
+              <div className="text-[length:var(--type-meta)] font-medium tone-brand flex items-center gap-1">
                 <Clock className="w-3 h-3" />
                 {active.dayHora.zhName}
               </div>

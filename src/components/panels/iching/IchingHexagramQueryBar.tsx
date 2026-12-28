@@ -152,7 +152,7 @@ export function IchingHexagramQueryBar({
           </div>
         </div>
 
-        <div className="inline-flex p-0.5 rounded-lg segmented-track gap-0.5 text-[11.5px] shrink-0 self-start sm:self-auto">
+        <div className="inline-flex p-0.5 rounded-lg segmented-track gap-0.5 text-[length:var(--type-meta)] shrink-0 self-start sm:self-auto">
           {(["all", "上經", "下經"] as const).map((sec) => (
             <button
               key={sec}
@@ -171,7 +171,7 @@ export function IchingHexagramQueryBar({
       </div>
 
       {/* Row 2: Full-Visibility Wrapped Action & Finder Bar (Zero Off-Screen Tools) */}
-      <div className="flex flex-wrap items-center gap-1.5 text-[11.5px]">
+      <div className="flex flex-wrap items-center gap-1.5 text-[length:var(--type-meta)]">
         <button
           type="button"
           onClick={() => setFinderMode(finderMode === "compass" ? "none" : "compass")}
@@ -219,7 +219,7 @@ export function IchingHexagramQueryBar({
             >
               <span>{item.label}</span>
               {item.activeCount > 0 && (
-                <span className="px-1 rounded-full bg-[var(--accent-brand)] text-white text-[11.5px] leading-tight">
+                <span className="px-1 rounded-full bg-[var(--accent-brand)] text-white text-[length:var(--type-meta)] leading-tight">
                   {item.activeCount}
                 </span>
               )}
@@ -232,7 +232,7 @@ export function IchingHexagramQueryBar({
           <button
             type="button"
             onClick={resetFilters}
-            className="shrink-0 px-2.5 py-1.5 rounded-lg pill-cinnabar text-[11.5px] font-semibold cursor-pointer"
+            className="shrink-0 px-2.5 py-1.5 rounded-lg pill-cinnabar text-[length:var(--type-meta)] font-semibold cursor-pointer"
           >
             重設
           </button>
@@ -293,8 +293,8 @@ export function IchingHexagramQueryBar({
       )}
 
       {parsedTextSixLines && (
-        <div className="flex items-center gap-2 text-[11.5px]">
-          <span className="pill-jade text-xs px-2 py-0.5 font-mono font-bold">
+        <div className="flex items-center gap-2 text-[length:var(--type-meta)]">
+          <span className="pill-jade text-xs px-2 py-0.5 font-mono font-semibold">
             已辨識六爻：{parsedTextSixLines.join("")}（初→上）
           </span>
         </div>
@@ -321,7 +321,7 @@ export function IchingHexagramQueryBar({
 
           <div className="md:col-span-7 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-xs font-bold text-[var(--text-main)]">
+              <span className="text-xs font-semibold text-[var(--text-main)]">
                 兩步直覺組卦：點上卦 → 點下卦，下方詳解即時切換
               </span>
               <div className="inline-flex p-0.5 rounded-lg segmented-track gap-0.5 text-xs">
@@ -357,7 +357,7 @@ export function IchingHexagramQueryBar({
                     : "surface-elevated border-[var(--border-subtle)] hover:border-[var(--accent-gold)]"
                 }`}
               >
-                <div className="text-[11.5px] font-semibold tone-gold">
+                <div className="text-[length:var(--type-meta)] font-semibold tone-gold">
                   {inlineCompassTarget === "upper" ? "● 正在選上卦" : "點此改上卦"}
                 </div>
                 <div className="font-serif-editorial font-bold text-sm text-[var(--text-main)] mt-0.5">
@@ -384,7 +384,7 @@ export function IchingHexagramQueryBar({
                     : "surface-elevated border-[var(--border-subtle)] hover:border-[var(--accent-jade)]"
                 }`}
               >
-                <div className="text-[11.5px] font-semibold tone-jade">
+                <div className="text-[length:var(--type-meta)] font-semibold tone-jade">
                   {inlineCompassTarget === "lower" ? "● 正在選下卦" : "點此改下卦"}
                 </div>
                 <div className="font-serif-editorial font-bold text-sm text-[var(--text-main)] mt-0.5">
@@ -409,7 +409,7 @@ export function IchingHexagramQueryBar({
                     type="button"
                     onClick={() => handleInlineCompassPick(t.key)}
                     title={`設為${inlineCompassTarget === "upper" ? "上" : "下"}卦 → ${previewHex.name}`}
-                    className={`min-h-[38px] rounded-lg border text-[11.5px] font-bold flex items-center justify-center gap-0.5 cursor-pointer transition-colors active:scale-[0.97] ${
+                    className={`min-h-[40px] rounded-lg border text-[length:var(--type-meta)] font-semibold flex items-center justify-center gap-0.5 cursor-pointer transition-colors active:scale-[0.97] ${
                       isTargetCurrent
                         ? inlineCompassTarget === "upper"
                           ? "btn-imperial border-transparent"
@@ -424,7 +424,7 @@ export function IchingHexagramQueryBar({
               })}
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11.5px]">
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[length:var(--type-meta)]">
               <span className="text-[var(--text-secondary)]">
                 目前本卦：
                 <strong className="font-serif-editorial text-[var(--text-main)]">
@@ -447,7 +447,7 @@ export function IchingHexagramQueryBar({
 
       {/* Drawer 1: Thumb-Friendly Grid Upper × Lower Trigram Quick Filter */}
       {finderMode === "trigrams" && (
-        <div className="pt-2.5 border-t border-[var(--border-subtle)]/80 space-y-3 text-[11.5px]">
+        <div className="pt-2.5 border-t border-[var(--border-subtle)]/80 space-y-3 text-[length:var(--type-meta)]">
           <div className="space-y-1.5">
             <div className="flex items-center justify-between">
               <span className="font-semibold text-[var(--text-muted)]">上卦（外境）</span>
@@ -469,14 +469,14 @@ export function IchingHexagramQueryBar({
                   onClick={() =>
                     setUpperQuickFilter(upperQuickFilter === t.key ? "all" : t.key)
                   }
-                  className={`min-h-[36px] px-1.5 py-1 rounded-lg font-bold cursor-pointer border transition-colors ${
+                  className={`min-h-[40px] px-1.5 py-1 rounded-lg font-bold cursor-pointer border transition-colors ${
                     upperQuickFilter === t.key
                       ? "btn-imperial border-transparent"
                       : "surface-elevated border-transparent text-[var(--text-main)] hover:border-[var(--accent-gold)]"
                   }`}
                 >
                   {t.unicode} {t.key}
-                  <span className="text-[11.5px] font-normal opacity-80 ml-0.5">
+                  <span className="text-[length:var(--type-meta)] font-normal opacity-80 ml-0.5">
                     {t.nature}
                   </span>
                 </button>
@@ -522,14 +522,14 @@ export function IchingHexagramQueryBar({
                   onClick={() =>
                     setLowerQuickFilter(lowerQuickFilter === t.key ? "all" : t.key)
                   }
-                  className={`min-h-[36px] px-1.5 py-1 rounded-lg font-bold cursor-pointer border transition-colors ${
+                  className={`min-h-[40px] px-1.5 py-1 rounded-lg font-bold cursor-pointer border transition-colors ${
                     lowerQuickFilter === t.key
                       ? "pill-jade border-[var(--accent-jade)]"
                       : "surface-elevated border-transparent text-[var(--text-main)] hover:border-[var(--accent-gold)]"
                   }`}
                 >
                   {t.unicode} {t.key}
-                  <span className="text-[11.5px] font-normal opacity-80 ml-0.5">
+                  <span className="text-[length:var(--type-meta)] font-normal opacity-80 ml-0.5">
                     {t.nature}
                   </span>
                 </button>
@@ -542,12 +542,12 @@ export function IchingHexagramQueryBar({
       {/* Drawer 3: 6-Line Binary Pattern Finder */}
       {finderMode === "sixline" && (
         <div className="pt-2.5 border-t border-[var(--border-subtle)]/80 space-y-2.5">
-          <div className="flex flex-wrap items-center justify-between gap-2 text-[11.5px]">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-[length:var(--type-meta)]">
             <span className="text-[var(--text-muted)]">
               點按各爻切換「陽／陰／不限」篩選
             </span>
             <div className="flex items-center gap-1.5">
-              <div className="inline-flex p-0.5 rounded-md segmented-track text-[11.5px]">
+              <div className="inline-flex p-0.5 rounded-md segmented-track text-[length:var(--type-meta)]">
                 <button
                   type="button"
                   onClick={() => setSixLineInputOrder("bottom-to-top")}
@@ -604,8 +604,8 @@ export function IchingHexagramQueryBar({
                       : "surface-elevated border-[var(--border-subtle)] text-[var(--text-muted)]"
                   }`}
                 >
-                  <span className="text-[11.5px] font-semibold">{lbl}</span>
-                  <span className="text-xs font-bold">
+                  <span className="text-[length:var(--type-meta)] font-semibold">{lbl}</span>
+                  <span className="text-xs font-semibold">
                     {slot === "1" ? "━━ 陽" : slot === "0" ? "━ ━ 陰" : "不限"}
                   </span>
                 </button>

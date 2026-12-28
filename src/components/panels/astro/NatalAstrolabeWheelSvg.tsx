@@ -1165,7 +1165,7 @@ export function NatalAstrolabeWheelSvg({
               className="w-9 aspect-[100/171] rounded-md object-cover border border-[var(--border-strong)] shrink-0" loading="lazy" decoding="async" />
             <div className="min-w-0 space-y-0.5">
               <div className="flex items-center gap-1.5 flex-wrap">
-                <span className="text-[11.5px] font-bold text-[var(--text-main)]">
+                <span className="text-[11.5px] font-semibold text-[var(--text-main)]">
                   {activeDecanPreview.decan.signZh}第 {activeDecanPreview.decan.decanNum} 旬
                 </span>
                 <span className="tag-slip text-[11.5px] font-mono">
@@ -1179,7 +1179,7 @@ export function NatalAstrolabeWheelSvg({
                   </span>
                 )}
               </div>
-              <div className="text-[11.5px] font-serif-editorial font-bold tone-gold truncate">
+              <div className="text-[11.5px] font-serif-editorial font-semibold tone-gold truncate">
                 {activeDecanPreview.card.name}（{activeDecanPreview.decan.titleZh}）
               </div>
               <div className="text-xs text-[var(--text-muted)] truncate">

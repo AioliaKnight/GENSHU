@@ -55,7 +55,7 @@ export default function TermsOfServicePage() {
         <h2 className="font-serif-editorial text-lg sm:text-xl font-bold text-[var(--text-main)]">
           二、正式條文（版本 {LEGAL_META.termsVersion}）
         </h2>
-        <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+        <p className="text-[13px] text-[var(--text-secondary)] leading-[1.8]">
           生效日期 {LEGAL_META.effectiveDate}，最後修訂 {LEGAL_META.lastUpdated}。{LEGAL_META.operatorNote}
         </p>
         <div className="space-y-2.5">
@@ -88,7 +88,7 @@ export default function TermsOfServicePage() {
                 <span className="font-mono text-xs tone-gold mr-1.5 tabular-nums">0{idx + 1}.</span>
                 {item.title}
               </div>
-              <p className="text-xs text-[var(--text-secondary)] leading-[1.82]">{item.body}</p>
+              <p className="text-[13px] text-[var(--text-secondary)] leading-[1.8]">{item.body}</p>
             </div>
           ))}
         </div>
@@ -106,10 +106,10 @@ export default function TermsOfServicePage() {
             </a>
           </div>
           <div className="flex flex-wrap gap-2">
-            <Link href="/privacy" className="min-h-[38px] px-3.5 py-1.5 rounded-xl surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] font-semibold text-[var(--text-main)] inline-flex items-center">
+            <Link href="/privacy" className="min-h-[40px] px-3.5 py-1.5 rounded-xl surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] font-semibold text-[var(--text-main)] inline-flex items-center">
               閱讀隱私權政策
             </Link>
-            <Link href="/support" className="min-h-[38px] px-3.5 py-1.5 rounded-xl btn-imperial font-semibold inline-flex items-center">
+            <Link href="/support" className="min-h-[40px] px-3.5 py-1.5 rounded-xl btn-imperial font-semibold inline-flex items-center">
               前往支援與資料刪除
             </Link>
           </div>

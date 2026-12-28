@@ -58,7 +58,7 @@ export default function PrivacyPolicyPage() {
               key={item.title}
               className="reading-well rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-1"
             >
-              <div className="font-serif-editorial font-bold text-xs sm:text-sm tone-brand">
+              <div className="font-serif-editorial font-semibold text-xs sm:text-sm tone-brand">
                 {item.title}
               </div>
               <p className="text-[13px] sm:text-[13.5px] text-[var(--text-secondary)] leading-[1.78]">{item.desc}</p>
@@ -180,13 +180,13 @@ export default function PrivacyPolicyPage() {
               key={item.step}
               className="reading-well rounded-xl p-4 border border-[var(--border-subtle)] space-y-1.5"
             >
-              <div className="font-display-latin text-[11.5px] font-bold tracking-[0.14em] tone-gold tabular-nums">
+              <div className="font-display-latin text-[length:var(--type-meta)] font-semibold tracking-[0.14em] tone-gold tabular-nums">
                 STEP {item.step}
               </div>
-              <div className="font-serif-editorial text-xs sm:text-sm font-bold text-[var(--text-main)]">
+              <div className="font-serif-editorial text-xs sm:text-sm font-semibold text-[var(--text-main)]">
                 {item.title}
               </div>
-              <p className="text-xs text-[var(--text-secondary)] leading-relaxed">{item.detail}</p>
+              <p className="text-[13px] text-[var(--text-secondary)] leading-[1.8]">{item.detail}</p>
             </div>
           ))}
         </div>
@@ -234,13 +234,13 @@ export default function PrivacyPolicyPage() {
           <div className="flex flex-wrap gap-2">
             <Link
               href="/terms"
-              className="min-h-[38px] px-3.5 py-1.5 rounded-xl surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] font-semibold text-[var(--text-main)] inline-flex items-center"
+              className="min-h-[40px] px-3.5 py-1.5 rounded-xl surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] font-semibold text-[var(--text-main)] inline-flex items-center"
             >
               閱讀服務條款與訂閱規範
             </Link>
             <Link
               href="/support"
-              className="min-h-[38px] px-3.5 py-1.5 rounded-xl btn-imperial font-semibold inline-flex items-center"
+              className="min-h-[40px] px-3.5 py-1.5 rounded-xl btn-imperial font-semibold inline-flex items-center"
             >
               前往支援中心
             </Link>

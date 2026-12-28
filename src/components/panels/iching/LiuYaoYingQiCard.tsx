@@ -24,11 +24,11 @@ export function LiuYaoYingQiCard({ result }: { result: LiuYaoResult }) {
     <section className="surface-card rounded-xl p-4 sm:p-5 space-y-3 border border-[var(--border-subtle)]">
       <div className="flex items-start justify-between gap-2 flex-wrap">
         <div className="space-y-0.5">
-          <h4 className="text-xs sm:text-sm font-serif-editorial font-bold text-[var(--text-main)] flex items-center gap-1.5">
+          <h4 className="text-xs sm:text-sm font-serif-editorial font-semibold text-[var(--text-main)] flex items-center gap-1.5">
             <CalendarClock className="w-4 h-4 tone-gold" />
             六爻實戰斷事分層（應期・易林・黃金策）
           </h4>
-          <p className="text-[11.5px] text-[var(--text-muted)]">{yingQi.summary}</p>
+          <p className="text-[length:var(--type-meta)] text-[var(--text-muted)]">{yingQi.summary}</p>
         </div>
         <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="六爻斷事分層">
           <button
@@ -36,7 +36,7 @@ export function LiuYaoYingQiCard({ result }: { result: LiuYaoResult }) {
             role="tab"
             aria-selected={activeLayer === "yingqi"}
             onClick={() => setActiveLayer("yingqi")}
-            className={`px-2.5 py-1 rounded-lg text-[11.5px] font-bold cursor-pointer transition-colors ${
+            className={`px-2.5 py-1 rounded-lg text-[length:var(--type-meta)] font-semibold cursor-pointer transition-colors ${
               activeLayer === "yingqi" ? "btn-imperial" : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
             }`}
           >
@@ -47,7 +47,7 @@ export function LiuYaoYingQiCard({ result }: { result: LiuYaoResult }) {
             role="tab"
             aria-selected={activeLayer === "yilin"}
             onClick={() => setActiveLayer("yilin")}
-            className={`px-2.5 py-1 rounded-lg text-[11.5px] font-bold cursor-pointer transition-colors ${
+            className={`px-2.5 py-1 rounded-lg text-[length:var(--type-meta)] font-semibold cursor-pointer transition-colors ${
               activeLayer === "yilin" ? "btn-imperial" : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
             }`}
           >
@@ -58,7 +58,7 @@ export function LiuYaoYingQiCard({ result }: { result: LiuYaoResult }) {
             role="tab"
             aria-selected={activeLayer === "huangjince"}
             onClick={() => setActiveLayer("huangjince")}
-            className={`px-2.5 py-1 rounded-lg text-[11.5px] font-bold cursor-pointer transition-colors ${
+            className={`px-2.5 py-1 rounded-lg text-[length:var(--type-meta)] font-semibold cursor-pointer transition-colors ${
               activeLayer === "huangjince" ? "btn-imperial" : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
             }`}
           >
@@ -79,18 +79,18 @@ export function LiuYaoYingQiCard({ result }: { result: LiuYaoResult }) {
                   {w.dateStr} {w.weekday}
                 </span>
                 <span
-                  className={`px-2 py-0.5 rounded-full text-[11.5px] font-bold ${
+                  className={`px-2 py-0.5 rounded-full text-[length:var(--type-meta)] font-semibold ${
                     w.priority === "高" ? "pill-gold" : "pill-indigo"
                   }`}
                 >
                   {w.triggerType}
                 </span>
               </div>
-              <div className="text-[11.5px] font-semibold tone-gold flex items-center gap-1">
+              <div className="text-[length:var(--type-meta)] font-semibold tone-gold flex items-center gap-1">
                 <Sparkles className="w-3 h-3" />
                 {w.dayGanZhi}日
               </div>
-              <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">{w.reason}</p>
+              <p className="text-[13px] text-[var(--text-muted)] leading-[1.8]">{w.reason}</p>
             </div>
           ))}
         </div>
@@ -101,7 +101,7 @@ export function LiuYaoYingQiCard({ result }: { result: LiuYaoResult }) {
         <div className="surface-elevated rounded-xl p-3 space-y-1">
           <div className="flex items-center justify-between gap-2 flex-wrap">
             <span className="font-serif-editorial font-bold text-[var(--text-main)]">{yilinImage.title}</span>
-            <span className="text-[11.5px] pill-indigo px-2 py-0.5 rounded-full font-bold">焦氏易林象意</span>
+            <span className="text-[length:var(--type-meta)] pill-indigo px-2 py-0.5 rounded-full font-semibold">焦氏易林象意</span>
           </div>
           <ClassicalProseBlock
             canon={yilinImage.yilinVerse}
@@ -125,8 +125,8 @@ export function LiuYaoYingQiCard({ result }: { result: LiuYaoResult }) {
                       {mh.sourceBook}・{mh.title}
                     </span>
                   </div>
-                  <div className="text-[11.5px] tone-indigo italic">「{mh.classicalVerse}」</div>
-                  <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
+                  <div className="text-[length:var(--type-meta)] tone-indigo italic">「{mh.classicalVerse}」</div>
+                  <p className="text-[13px] text-[var(--text-muted)] leading-[1.8]">
                     {mh.vernacularMeaning} {mh.modernGuidance}
                   </p>
                 </div>
@@ -147,10 +147,10 @@ export function LiuYaoYingQiCard({ result }: { result: LiuYaoResult }) {
                 <div key={tk.id} className="surface-elevated rounded-xl p-3 space-y-1 border border-[var(--border-subtle)]/70">
                   <div className="flex items-center justify-between gap-2 flex-wrap">
                     <span className="font-serif-editorial font-bold text-[var(--text-main)]">{tk.title}</span>
-                    <span className="text-[11.5px] font-mono pill-indigo px-2 py-0.5 rounded-full font-bold">{tk.sourceBook}</span>
+                    <span className="text-[length:var(--type-meta)] font-mono pill-indigo px-2 py-0.5 rounded-full font-semibold">{tk.sourceBook}</span>
                   </div>
-                  <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">{tk.modernApplication}</p>
-                  <p className="text-[11.5px] text-[var(--text-main)]/92 leading-relaxed">
+                  <p className="text-[13px] text-[var(--text-muted)] leading-[1.8]">{tk.modernApplication}</p>
+                  <p className="text-[13px] text-[var(--text-main)]/92 leading-[1.8]">
                     <strong className="tone-jade">決策落地：</strong>{tk.practicalStep}
                   </p>
                 </div>
@@ -171,7 +171,7 @@ export function LiuYaoYingQiCard({ result }: { result: LiuYaoResult }) {
                   key={d.ruleId}
                   type="button"
                   onClick={() => setHjcDomainIdx(idx)}
-                  className={`px-2.5 py-1 rounded-lg text-[11.5px] font-bold cursor-pointer transition-colors ${
+                  className={`px-2.5 py-1 rounded-lg text-[length:var(--type-meta)] font-semibold cursor-pointer transition-colors ${
                     hjcDomainIdx === idx ? "btn-imperial" : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
                   }`}
                 >
@@ -181,13 +181,13 @@ export function LiuYaoYingQiCard({ result }: { result: LiuYaoResult }) {
             </div>
           </div>
           <div className="surface-elevated rounded-xl p-3 space-y-1">
-            <div className="text-[11.5px] text-[var(--text-main)]">
+            <div className="text-[length:var(--type-meta)] text-[var(--text-main)]">
               <strong className="tone-gold">用神：</strong>{activeHjc.yongShen}　｜　
               <strong className="tone-jade">原神：</strong>{activeHjc.yuanShen}　｜　
               <strong className="tone-cinnabar">忌神：</strong>{activeHjc.jiShen}
             </div>
-            <div className="text-[11.5px] tone-indigo">{activeHjc.classicalVerse}</div>
-            <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
+            <div className="text-[length:var(--type-meta)] tone-indigo">{activeHjc.classicalVerse}</div>
+            <p className="text-[13px] text-[var(--text-muted)] leading-[1.8]">
               <strong>應期樞紐：</strong>{activeHjc.timingKey} {activeHjc.modernGuidance}
             </p>
           </div>

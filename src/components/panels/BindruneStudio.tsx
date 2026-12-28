@@ -540,7 +540,7 @@ export function BindruneStudio({
             <div className="font-serif-editorial font-bold text-base sm:text-lg flex items-center gap-2">
               <Wand2 className="w-4 h-4 tone-gold shrink-0" />
               東西合璧・符印鎖屏 × 刺青圖騰工坊
-              <span className="font-display text-[11.5px] tracking-[0.18em] uppercase text-[var(--text-muted)] hidden sm:inline">
+              <span className="font-display text-[length:var(--type-meta)] tracking-[0.18em] uppercase text-[var(--text-muted)] hidden sm:inline">
                 East × West Sigil Atelier
               </span>
             </div>
@@ -552,7 +552,7 @@ export function BindruneStudio({
             <button
               type="button"
               onClick={() => applyElementsRecommendation(initialTargets, includeBirthRune)}
-              className="px-3 py-1.5 rounded-xl btn-imperial text-xs font-bold cursor-pointer inline-flex items-center gap-1.5 shrink-0"
+              className="px-3 py-1.5 rounded-xl btn-imperial text-xs font-semibold cursor-pointer inline-flex items-center gap-1.5 shrink-0"
             >
               <Sparkles className="w-3.5 h-3.5" />
               依我八字喜用（{initialTargets.join("、")}）一鍵配符
@@ -563,7 +563,7 @@ export function BindruneStudio({
         {/* Five-Element Target Row */}
         <div className="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-[var(--border-subtle)]">
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-[11.5px] font-bold text-[var(--text-muted)] mr-0.5">
+            <span className="text-[length:var(--type-meta)] font-semibold text-[var(--text-muted)] mr-0.5">
               補益五行（1–3 項）：
             </span>
             {ALL_FIVE_ELEMENTS.map((el) => {
@@ -575,7 +575,7 @@ export function BindruneStudio({
                   key={el}
                   type="button"
                   onClick={() => handleToggleTargetElement(el)}
-                  className={`px-2.5 py-1 rounded-xl text-xs font-bold cursor-pointer transition-all inline-flex items-center gap-1 border ${
+                  className={`px-2.5 py-1 rounded-xl text-xs font-semibold cursor-pointer transition-all inline-flex items-center gap-1 border ${
                     active
                       ? "pill-gold border-[var(--accent-gold)]"
                       : "surface-card border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -587,7 +587,7 @@ export function BindruneStudio({
                   />
                   補{el}
                   {isBaZiNeed && (
-                    <span className="text-[11.5px] px-1 rounded bg-[var(--accent-cinnabar)]/15 tone-cinnabar">
+                    <span className="text-[length:var(--type-meta)] px-1 rounded bg-[var(--accent-cinnabar)]/15 tone-cinnabar">
                       命盤喜補
                     </span>
                   )}
@@ -604,7 +604,7 @@ export function BindruneStudio({
                 setIncludeBirthRune(nextFlag);
                 applyElementsRecommendation(targetElements, nextFlag);
               }}
-              className={`px-2.5 py-1 rounded-xl text-[11.5px] font-bold cursor-pointer border transition-colors ${
+              className={`px-2.5 py-1 rounded-xl text-[length:var(--type-meta)] font-semibold cursor-pointer border transition-colors ${
                 includeBirthRune
                   ? "pill-indigo border-[var(--accent-indigo)]"
                   : "surface-card border-[var(--border-subtle)] text-[var(--text-muted)]"
@@ -626,13 +626,13 @@ export function BindruneStudio({
               <div className="font-serif-editorial font-bold text-sm tone-gold truncate">
                 ✦ {activeTitle}
               </div>
-              <span className="px-2 py-0.5 rounded-md bg-[#1c1b18] border border-[#dfc79a]/35 text-[#dfc79a] font-mono text-xs font-bold tracking-widest shrink-0">
+              <span className="px-2 py-0.5 rounded-md bg-[#1c1b18] border border-[#dfc79a]/35 text-[#dfc79a] font-mono text-xs font-semibold tracking-widest shrink-0">
                 {selectedRuneIds.map((id) => ELDER_FUTHARK_24.find((r) => r.id === id)?.glyph).join("")}
               </span>
             </div>
 
             {/* 6-Mode Preview Backdrop Switcher */}
-            <div className="grid grid-cols-3 sm:grid-cols-6 gap-1 p-1 rounded-xl segmented-track text-[11.5px]">
+            <div className="grid grid-cols-3 sm:grid-cols-6 gap-1 p-1 rounded-xl segmented-track text-[length:var(--type-meta)]">
               {(
                 [
                   ["lockscreen", "鎖屏實景"],
@@ -704,7 +704,7 @@ export function BindruneStudio({
                           : "text-[#f8f3e8]"
                       }`}
                     >
-                      <div className="text-[11.5px] font-medium tracking-widest opacity-80">
+                      <div className="text-[length:var(--type-meta)] font-medium tracking-widest opacity-80">
                         GENSHU · 專屬開運鎖屏
                       </div>
                       <div className="text-[38px] leading-none font-serif-editorial font-semibold tracking-tight mt-0.5 opacity-92">
@@ -852,7 +852,7 @@ export function BindruneStudio({
 
                   {/* Skin Try-On Quick Controls */}
                   <div className="absolute top-3 left-3 right-3 z-10 flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-0.5 bg-black/55 backdrop-blur-md p-1 rounded-xl text-[11.5px]">
+                    <div className="flex items-center gap-0.5 bg-black/55 backdrop-blur-md p-1 rounded-xl text-[length:var(--type-meta)]">
                       {(
                         [
                           ["sm", "微細"],
@@ -875,7 +875,7 @@ export function BindruneStudio({
                       ))}
                     </div>
 
-                    <div className="flex items-center gap-1 bg-black/55 backdrop-blur-md p-1 rounded-xl text-[11.5px]">
+                    <div className="flex items-center gap-1 bg-black/55 backdrop-blur-md p-1 rounded-xl text-[length:var(--type-meta)]">
                       <button
                         type="button"
                         onClick={() => setSkinInkMode("tattoo_black")}
@@ -987,7 +987,7 @@ export function BindruneStudio({
             </div>
 
             {/* Live Spec Telemetry Bar */}
-            <div className="flex flex-wrap items-center justify-between gap-1.5 px-2.5 py-1.5 rounded-lg surface-elevated text-[11.5px] text-[var(--text-muted)]">
+            <div className="flex flex-wrap items-center justify-between gap-1.5 px-2.5 py-1.5 rounded-lg surface-elevated text-[length:var(--type-meta)] text-[var(--text-muted)]">
               <span>
                 構圖 <strong className="text-[var(--text-main)]">{activeLayoutMeta?.label}</strong>
               </span>
@@ -1010,7 +1010,7 @@ export function BindruneStudio({
               <button
                 type="button"
                 onClick={handleDownloadWallpaper}
-                className="col-span-2 px-3 py-2.5 rounded-xl btn-imperial text-xs font-bold cursor-pointer inline-flex items-center justify-center gap-1.5"
+                className="col-span-2 px-3 py-2.5 rounded-xl btn-imperial text-xs font-semibold cursor-pointer inline-flex items-center justify-center gap-1.5"
               >
                 <Smartphone className="w-3.5 h-3.5" />
                 匯出 9:16 手機開運鎖屏桌布（1080×1920）
@@ -1018,7 +1018,7 @@ export function BindruneStudio({
               <button
                 type="button"
                 onClick={() => handleDownloadSvg(true)}
-                className="px-2.5 py-2 rounded-xl pill-gold border border-[var(--accent-gold)]/60 text-xs font-bold cursor-pointer inline-flex items-center justify-center gap-1.5 hover:opacity-90"
+                className="px-2.5 py-2 rounded-xl pill-gold border border-[var(--accent-gold)]/60 text-xs font-semibold cursor-pointer inline-flex items-center justify-center gap-1.5 hover:opacity-90"
               >
                 <Download className="w-3.5 h-3.5" />
                 刺青向量 SVG
@@ -1026,7 +1026,7 @@ export function BindruneStudio({
               <button
                 type="button"
                 onClick={() => handleDownloadPng(true)}
-                className="px-2.5 py-2 rounded-xl pill-indigo border border-[var(--accent-indigo)]/55 text-xs font-bold cursor-pointer inline-flex items-center justify-center gap-1.5 hover:opacity-90"
+                className="px-2.5 py-2 rounded-xl pill-indigo border border-[var(--accent-indigo)]/55 text-xs font-semibold cursor-pointer inline-flex items-center justify-center gap-1.5 hover:opacity-90"
               >
                 <Download className="w-3.5 h-3.5" />
                 透明刺青 PNG
@@ -1034,7 +1034,7 @@ export function BindruneStudio({
               <button
                 type="button"
                 onClick={() => handleDownloadPng(false)}
-                className="col-span-2 px-2.5 py-1.5 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-[11.5px] font-bold cursor-pointer inline-flex items-center justify-center gap-1.5"
+                className="col-span-2 px-2.5 py-1.5 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-[length:var(--type-meta)] font-semibold cursor-pointer inline-flex items-center justify-center gap-1.5"
               >
                 <Download className="w-3.5 h-3.5" />
                 匯出 1200×1200 方形護符 PNG（含材質背景）
@@ -1042,7 +1042,7 @@ export function BindruneStudio({
             </div>
 
             {downloadToast && (
-              <div className="rounded-xl px-3 py-2 pill-jade text-xs font-bold flex items-center gap-1.5">
+              <div className="rounded-xl px-3 py-2 pill-jade text-xs font-semibold flex items-center gap-1.5">
                 <Check className="w-3.5 h-3.5" />
                 {downloadToast}
               </div>
@@ -1068,7 +1068,7 @@ export function BindruneStudio({
                   key={id}
                   type="button"
                   onClick={() => setInspectorTab(id)}
-                  className={`py-2 px-2.5 rounded-lg text-xs font-bold cursor-pointer inline-flex items-center justify-center gap-1.5 transition-all ${
+                  className={`py-2 px-2.5 rounded-lg text-xs font-semibold cursor-pointer inline-flex items-center justify-center gap-1.5 transition-all ${
                     active
                       ? "btn-imperial"
                       : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -1087,7 +1087,7 @@ export function BindruneStudio({
               {/* 6 Architectural Compositions */}
               <div className="surface-card rounded-xl p-4 border border-[var(--border-subtle)] space-y-2.5">
                 <div className="flex items-center justify-between gap-2">
-                  <div className="font-serif-editorial font-bold text-xs sm:text-sm flex items-center gap-1.5">
+                  <div className="font-serif-editorial font-semibold text-xs sm:text-sm flex items-center gap-1.5">
                     <Layers className="w-4 h-4 tone-gold" />
                     六大幾何構圖結構（決定圖騰骨架）
                   </div>
@@ -1110,7 +1110,7 @@ export function BindruneStudio({
                           <LayoutGlyphIcon id={opt.id} />
                         </div>
                         <div className="min-w-0">
-                          <div className="text-xs font-bold truncate">{opt.label}</div>
+                          <div className="text-xs font-semibold truncate">{opt.label}</div>
                           <div className="text-[11.5px] opacity-80 truncate">{opt.desc}</div>
                         </div>
                       </button>
@@ -1122,7 +1122,7 @@ export function BindruneStudio({
               {/* 8 Physical Material Swatches */}
               <div className="surface-card rounded-xl p-4 border border-[var(--border-subtle)] space-y-2.5">
                 <div className="flex items-center justify-between gap-2">
-                  <div className="font-serif-editorial font-bold text-xs sm:text-sm flex items-center gap-1.5">
+                  <div className="font-serif-editorial font-semibold text-xs sm:text-sm flex items-center gap-1.5">
                     <Palette className="w-4 h-4 tone-gold" />
                     八款物理材質色盤（汝窯／剔紅／曜石／宣紙）
                   </div>
@@ -1154,7 +1154,7 @@ export function BindruneStudio({
                           />
                         </span>
                         <div className="min-w-0">
-                          <div className="text-[11.5px] font-bold truncate">{st.label}</div>
+                          <div className="text-[11.5px] font-semibold truncate">{st.label}</div>
                           <div className="text-[11.5px] opacity-75 truncate">{st.note}</div>
                         </div>
                       </button>
@@ -1166,7 +1166,7 @@ export function BindruneStudio({
               {/* Material Relief Craft + Stroke Weight */}
               <div className="surface-card rounded-xl p-4 border border-[var(--border-subtle)] space-y-3">
                 <div className="space-y-2">
-                  <div className="font-serif-editorial font-bold text-xs sm:text-sm flex items-center gap-1.5">
+                  <div className="font-serif-editorial font-semibold text-xs sm:text-sm flex items-center gap-1.5">
                     <Gem className="w-4 h-4 tone-gold" />
                     材質渲染工藝（浮雕受光 × 碑刻陰雕 × 純線稿）
                   </div>
@@ -1187,8 +1187,8 @@ export function BindruneStudio({
                               : "surface-elevated border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
                           }`}
                         >
-                          <div className="text-xs font-bold">{rf.label}</div>
-                          <div className="text-[11.5px] opacity-80 mt-0.5">{rf.desc}</div>
+                          <div className="text-xs font-semibold">{rf.label}</div>
+                          <div className="text-[length:var(--type-meta)] opacity-80 mt-0.5">{rf.desc}</div>
                         </button>
                       );
                     })}
@@ -1197,7 +1197,7 @@ export function BindruneStudio({
 
                 {/* Stroke Weight Slider */}
                 <div className="flex items-center gap-3 surface-elevated rounded-xl px-3.5 py-2.5 text-xs border border-[var(--border-subtle)]">
-                  <span className="text-[11.5px] font-bold text-[var(--text-muted)] shrink-0">
+                  <span className="text-[length:var(--type-meta)] font-semibold text-[var(--text-muted)] shrink-0">
                     線條筆鋒粗細
                   </span>
                   <input
@@ -1209,7 +1209,7 @@ export function BindruneStudio({
                     onChange={(e) => setStrokeWidth(parseFloat(e.target.value))}
                     className="flex-1 accent-[var(--accent-gold)] cursor-pointer"
                   />
-                  <span className="font-mono text-xs font-bold tone-gold w-12 text-right">
+                  <span className="font-mono text-xs font-semibold tone-gold w-12 text-right">
                     {strokeWidth.toFixed(1)}px
                   </span>
                 </div>
@@ -1217,7 +1217,7 @@ export function BindruneStudio({
 
               {/* 7 East × West Outer Frames */}
               <div className="surface-card rounded-xl p-4 border border-[var(--border-subtle)] space-y-2.5">
-                <div className="font-serif-editorial font-bold text-xs sm:text-sm flex items-center gap-1.5">
+                <div className="font-serif-editorial font-semibold text-xs sm:text-sm flex items-center gap-1.5">
                   <Frame className="w-4 h-4 tone-gold" />
                   七款東西方護符外框
                 </div>
@@ -1227,7 +1227,7 @@ export function BindruneStudio({
                       key={fr.id}
                       type="button"
                       onClick={() => setFrame(fr.id)}
-                      className={`px-2.5 py-2 rounded-xl text-[11.5px] font-bold cursor-pointer border transition-colors ${
+                      className={`px-2.5 py-2 rounded-xl text-[length:var(--type-meta)] font-semibold cursor-pointer border transition-colors ${
                         frame === fr.id
                           ? "pill-jade border-[var(--accent-jade)]"
                           : "surface-elevated border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -1252,7 +1252,7 @@ export function BindruneStudio({
                   <button
                     type="button"
                     onClick={() => applyElementsRecommendation(targetElements, includeBirthRune)}
-                    className="text-[11.5px] px-2.5 py-1 rounded-lg surface-elevated border border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer inline-flex items-center gap-1"
+                    className="text-[length:var(--type-meta)] px-2.5 py-1 rounded-lg surface-elevated border border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer inline-flex items-center gap-1"
                   >
                     <RotateCcw className="w-3 h-3" />
                     重配推薦組合
@@ -1271,15 +1271,15 @@ export function BindruneStudio({
                         </span>
                         <div className="min-w-0">
                           <div className="flex items-center gap-1.5 flex-wrap">
-                            <span className="text-xs font-bold text-[var(--text-main)]">
+                            <span className="text-xs font-semibold text-[var(--text-main)]">
                               {rune.nameEn} · {rune.nameZh.split("（")[0]}
                             </span>
                             <span
-                              className={`text-[11.5px] px-1.5 py-0.5 rounded-md font-semibold ${WUXING_SONG_GLAZE[meta.wuxing].pillClass}`}
+                              className={`text-[length:var(--type-meta)] px-1.5 py-0.5 rounded-md font-semibold ${WUXING_SONG_GLAZE[meta.wuxing].pillClass}`}
                             >
                               補{meta.wuxing}
                             </span>
-                            <span className="text-[11.5px] tone-gold font-semibold">
+                            <span className="text-[length:var(--type-meta)] tone-gold font-semibold">
                               {meta.blessingDomain}
                             </span>
                           </div>
@@ -1332,22 +1332,22 @@ export function BindruneStudio({
                   </div>
                 )}
 
-                <div className="reading-well rounded-xl p-3 space-y-1.5 text-[11.5px] leading-relaxed">
+                <div className="reading-well rounded-xl p-3 space-y-1.5 text-[13px] leading-[1.8]">
                   <div>
                     <strong className="tone-gold">中西合璧原理：</strong>
                     <span className="text-[var(--text-main)]/90">{activeRationale}</span>
                   </div>
-                  <div className="text-[11.5px] tone-jade font-medium">{activePlacement}</div>
+                  <div className="text-[length:var(--type-meta)] tone-jade font-medium">{activePlacement}</div>
                 </div>
               </div>
 
               {/* 24 Elder Futhark Custom Rune Picker */}
               <div className="surface-card rounded-xl p-4 border border-[var(--border-subtle)] space-y-2.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="font-serif-editorial font-bold text-xs sm:text-sm">
+                  <div className="font-serif-editorial font-semibold text-xs sm:text-sm">
                     自由疊加 24 古弗薩克符文（最多 4 符）
                   </div>
-                  <div className="flex flex-wrap items-center gap-1 text-[11.5px]">
+                  <div className="flex flex-wrap items-center gap-1 text-[length:var(--type-meta)]">
                     {(["全部", "木", "火", "土", "金", "水"] as const).map((f) => (
                       <button
                         key={f}
@@ -1388,9 +1388,9 @@ export function BindruneStudio({
                           />
                         )}
                         <div className="font-runic text-xl leading-none">{r.glyph}</div>
-                        <div className="text-[11.5px] font-bold truncate mt-1">{r.nameEn}</div>
+                        <div className="text-[11.5px] font-semibold truncate mt-1">{r.nameEn}</div>
                         <div
-                          className="text-[11.5px] font-semibold"
+                          className="text-[length:var(--type-meta)] font-semibold"
                           style={{ color: WUXING_SONG_GLAZE[meta.wuxing].cssVar }}
                         >
                           補{meta.wuxing}
@@ -1408,10 +1408,10 @@ export function BindruneStudio({
             <div className="space-y-3">
               <div className="surface-card rounded-xl p-4 border border-[var(--border-subtle)] space-y-3.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-xs sm:text-sm font-serif-editorial font-bold text-[var(--text-main)]">
+                  <span className="text-xs sm:text-sm font-serif-editorial font-semibold text-[var(--text-main)]">
                     ✦ 鎖屏文字排版、水墨意境與古法朱砂印
                   </span>
-                  <div className="inline-flex rounded-lg p-0.5 segmented-track text-[11.5px]">
+                  <div className="inline-flex rounded-lg p-0.5 segmented-track text-[length:var(--type-meta)]">
                     {(
                       [
                         ["single_line", "極簡單行"],
@@ -1439,7 +1439,7 @@ export function BindruneStudio({
                 </div>
 
                 {/* Ambient Atmosphere + Sigil Scale + Border Filigree */}
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-[11.5px]">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-[length:var(--type-meta)]">
                   <div className="space-y-1">
                     <div className="font-semibold text-[var(--text-muted)]">背景意境</div>
                     <div className="grid grid-cols-3 gap-1">
@@ -1555,7 +1555,7 @@ export function BindruneStudio({
                         : `印章：補${targetElements[0] || "火"}開運`
                     }
                     aria-label="自訂四字朱砂印章"
-                    className="rounded-lg px-3 py-2 text-xs font-serif-editorial font-bold mingli-field"
+                    className="rounded-lg px-3 py-2 text-xs font-serif-editorial font-semibold mingli-field"
                   />
                 </div>
 
@@ -1571,7 +1571,7 @@ export function BindruneStudio({
                             setSingleLineText(mp);
                             setPreviewBackdrop("lockscreen");
                           }}
-                          className={`px-2 py-0.5 rounded-md text-[11.5px] font-semibold cursor-pointer transition-colors ${
+                          className={`px-2 py-0.5 rounded-md text-[length:var(--type-meta)] font-semibold cursor-pointer transition-colors ${
                             singleLineText === mp
                               ? "pill-gold"
                               : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -1588,7 +1588,7 @@ export function BindruneStudio({
                         key={sp}
                         type="button"
                         onClick={() => setCustomSealText(sp)}
-                        className={`px-2 py-0.5 rounded-md text-[11.5px] font-bold cursor-pointer transition-colors ${
+                        className={`px-2 py-0.5 rounded-md text-[length:var(--type-meta)] font-semibold cursor-pointer transition-colors ${
                           customSealText === sp
                             ? "pill-cinnabar"
                             : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -1604,7 +1604,7 @@ export function BindruneStudio({
               {/* Name-to-Elder-Futhark Transliterator */}
               <div className="surface-card rounded-xl p-4 border border-[var(--border-subtle)] space-y-2.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="font-serif-editorial font-bold text-xs sm:text-sm flex items-center gap-1.5">
+                  <div className="font-serif-editorial font-semibold text-xs sm:text-sm flex items-center gap-1.5">
                     <Type className="w-4 h-4 tone-indigo" />
                     英文名／拼音轉北歐古符文刻石（同步刻入鎖屏）
                   </div>
@@ -1612,7 +1612,7 @@ export function BindruneStudio({
                     type="button"
                     onClick={handleFuseNameWithBazi}
                     disabled={nameTranslit.auspiciousUniqueIds.length === 0}
-                    className="px-2.5 py-1 rounded-lg pill-indigo text-[11.5px] font-bold cursor-pointer hover:opacity-90 disabled:opacity-40"
+                    className="px-2.5 py-1 rounded-lg pill-indigo text-[length:var(--type-meta)] font-semibold cursor-pointer hover:opacity-90 disabled:opacity-40"
                   >
                     ✦ 融入組合刺青
                   </button>
@@ -1634,7 +1634,7 @@ export function BindruneStudio({
                     {nameTranslit.items.slice(0, 10).map((it, idx) => (
                       <span
                         key={`${it.rune.id}-${idx}`}
-                        className="text-[11.5px] px-2 py-0.5 rounded-lg surface-elevated border border-[var(--border-subtle)]"
+                        className="text-[length:var(--type-meta)] px-2 py-0.5 rounded-lg surface-elevated border border-[var(--border-subtle)]"
                         title={it.meta.blessingPhrase}
                       >
                         <strong className="tone-gold">{it.rune.glyph}</strong> {it.sourceChars.toUpperCase()}→{it.rune.nameEn}（補{it.meta.wuxing}）
@@ -1650,7 +1650,7 @@ export function BindruneStudio({
           {inspectorTab === "presets" && (
             <div className="surface-card rounded-xl p-4 border border-[var(--border-subtle)] space-y-3">
               <div className="flex items-center justify-between gap-2">
-                <div className="font-serif-editorial font-bold text-xs sm:text-sm flex items-center gap-1.5">
+                <div className="font-serif-editorial font-semibold text-xs sm:text-sm flex items-center gap-1.5">
                   <Sparkles className="w-4 h-4 tone-gold" />
                   十款東西合璧精選符印範本（一鍵套用）
                 </div>
@@ -1664,24 +1664,24 @@ export function BindruneStudio({
                     className="text-left p-3 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] cursor-pointer transition-all space-y-1.5"
                   >
                     <div className="flex items-center justify-between gap-1.5">
-                      <span className="text-xs font-bold text-[var(--text-main)]">{pr.title}</span>
-                      <span className="font-mono text-xs tone-gold font-bold tracking-wider">
+                      <span className="text-xs font-semibold text-[var(--text-main)]">{pr.title}</span>
+                      <span className="font-mono text-xs tone-gold font-semibold tracking-wider">
                         {pr.runeIds.map((id) => ELDER_FUTHARK_24.find((r) => r.id === id)?.glyph).join("")}
                       </span>
                     </div>
-                    <div className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
+                    <div className="text-[13px] text-[var(--text-muted)] leading-[1.8]">
                       {pr.subtitle}
                     </div>
                     <div className="flex flex-wrap items-center gap-1 pt-0.5">
                       {pr.targetElements.map((el) => (
                         <span
                           key={el}
-                          className={`text-[11.5px] px-1.5 py-0.5 rounded font-semibold ${WUXING_SONG_GLAZE[el].pillClass}`}
+                          className={`text-[length:var(--type-meta)] px-1.5 py-0.5 rounded font-semibold ${WUXING_SONG_GLAZE[el].pillClass}`}
                         >
                           補{el}
                         </span>
                       ))}
-                      <span className="text-[11.5px] text-[var(--text-muted)] ml-auto">
+                      <span className="text-[length:var(--type-meta)] text-[var(--text-muted)] ml-auto">
                         {pr.tattooSpot}
                       </span>
                     </div>

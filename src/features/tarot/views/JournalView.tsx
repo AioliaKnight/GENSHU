@@ -351,7 +351,7 @@ export function JournalView() {
       <div className="surface-card rounded-[3px] p-4 sm:p-5 space-y-3.5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="text-[11.5px] uppercase tracking-[0.2em] font-display-latin text-[var(--accent-starlight)]">
+            <p className="text-[length:var(--type-meta)] uppercase tracking-[0.2em] font-display-latin text-[var(--accent-starlight)]">
               PORTABLE TAROT JOURNAL
             </p>
             <h2 className="text-[18px] font-serif-editorial font-semibold text-[var(--text-main)] mt-0.5">
@@ -510,7 +510,7 @@ export function JournalView() {
               <div className="text-[13px] font-semibold text-[var(--text-main)]">
                 牌運能量與四元素（共 {stats.totalCards} 張）
               </div>
-              <div className="flex items-center gap-1.5 text-[11.5px] tabular-nums">
+              <div className="flex items-center gap-1.5 text-[length:var(--type-meta)] tabular-nums">
                 <span className="px-2 py-0.5 rounded-full bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">
                   大牌 {stats.majorPct}% · 小牌 {100 - stats.majorPct}%
                 </span>
@@ -537,7 +537,7 @@ export function JournalView() {
                 );
               })}
             </div>
-            <div className="flex flex-wrap items-center gap-1.5 pt-1 text-[11.5px] text-[var(--text-secondary)] tabular-nums">
+            <div className="flex flex-wrap items-center gap-1.5 pt-1 text-[length:var(--type-meta)] text-[var(--text-secondary)] tabular-nums">
               {(
                 [
                   { id: "major", label: "大牌" },
@@ -566,7 +566,7 @@ export function JournalView() {
                   : "最常抽到的牌面"}
               </div>
               {stats.stalkerCards.length > 0 && (
-                <span className="text-[11.5px] font-medium text-[#b04038] bg-[#b04038]/10 px-2 py-0.5 rounded-full tabular-nums">
+                <span className="text-[length:var(--type-meta)] font-medium text-[#b04038] bg-[#b04038]/10 px-2 py-0.5 rounded-full tabular-nums">
                   {stats.stalkerCards.length} 張反覆提醒
                 </span>
               )}
@@ -595,7 +595,7 @@ export function JournalView() {
                         {info.name}
                       </span>
                       <span
-                        className={`text-[11.5px] font-semibold tabular-nums px-1.5 py-0.5 rounded-md ${
+                        className={`text-[length:var(--type-meta)] font-semibold tabular-nums px-1.5 py-0.5 rounded-md ${
                           isStalker
                             ? "bg-[#284664] text-[#f7f2e8]"
                             : "text-[var(--text-muted)]"
@@ -636,7 +636,7 @@ export function JournalView() {
                       >
                         {pair.bName}
                       </button>
-                      <span className="ml-0.5 text-[11.5px] font-semibold tabular-nums text-[#284664] bg-[var(--gold-on-dark)]/20 px-1.5 py-0.2 rounded">
+                      <span className="ml-0.5 text-[length:var(--type-meta)] font-semibold tabular-nums text-[#284664] bg-[var(--gold-on-dark)]/20 px-1.5 py-0.2 rounded">
                         {pair.count} 次
                       </span>
                     </div>
@@ -654,7 +654,7 @@ export function JournalView() {
               <div className="text-[12.5px] font-semibold text-[var(--text-main)]">
                 近 12 週練習熱度日曆（活躍 {heatmapData.activeDays} 天）
               </div>
-              <div className="flex items-center gap-2 text-[11.5px] text-[var(--text-muted)]">
+              <div className="flex items-center gap-2 text-[length:var(--type-meta)] text-[var(--text-muted)]">
                 {selectedDateKey && (
                   <button
                     type="button"
@@ -750,7 +750,7 @@ export function JournalView() {
                         {new Date(entry.createdAt).toLocaleString("zh-TW")} · {entry.spreadName}
                       </span>
                       {entry.source === "physical" && (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11.5px] font-medium bg-[var(--gold-on-dark)]/18 text-[var(--text-main)] border border-[var(--gold-on-dark)]/40">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[length:var(--type-meta)] font-medium bg-[var(--gold-on-dark)]/18 text-[var(--text-main)] border border-[var(--gold-on-dark)]/40">
                           實體牌{entry.deckName ? ` · ${entry.deckName}` : ""}
                         </span>
                       )}

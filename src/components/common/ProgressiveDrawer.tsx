@@ -53,7 +53,7 @@ export function ProgressiveDrawer({
           {icon && <span className="mt-0.5 shrink-0">{icon}</span>}
           <div className="min-w-0 space-y-0.5">
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="font-serif-editorial text-xs sm:text-[13.5px] font-bold text-[var(--text-main)]">
+              <span className="font-serif-editorial text-xs sm:text-[13.5px] font-semibold text-[var(--text-main)]">
                 {title}
               </span>
               {badge && (
@@ -69,7 +69,7 @@ export function ProgressiveDrawer({
             )}
           </div>
         </div>
-        <span className="inline-flex items-center gap-1 text-[11.5px] font-semibold text-[var(--text-muted)] shrink-0">
+        <span className="inline-flex items-center gap-1 text-[length:var(--type-meta)] font-semibold text-[var(--text-muted)] shrink-0">
           <span className="hidden sm:inline">{open ? "收合" : "展開"}</span>
           <ChevronDown
             className={`w-4 h-4 transition-transform duration-200 ${

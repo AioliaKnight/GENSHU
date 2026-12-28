@@ -466,10 +466,10 @@ export function PersonalDossierPanel({
       {/* 2. Six Comprehensive Personal Life Topics (Personality / Career / Wealth / Love / Health / Social) */}
       <section className="space-y-3.5" aria-label="六大人生專論分類">
         <div className="flex items-center justify-between gap-2 px-0.5">
-          <span className="text-[11.5px] font-bold tracking-wider uppercase text-[var(--text-muted)]">
+          <span className="text-[length:var(--type-meta)] font-semibold tracking-wider uppercase text-[var(--text-muted)]">
             六大人生專論・點選任一領域切換詳解
           </span>
-          <span className="text-[11.5px] font-mono tabular-nums text-[var(--text-muted)]">
+          <span className="text-[length:var(--type-meta)] font-mono tabular-nums text-[var(--text-muted)]">
             {Math.max(1, prof.topics.findIndex((t) => t.key === activeTopicKey) + 1)} / {prof.topics.length}
           </span>
         </div>
@@ -511,7 +511,7 @@ export function PersonalDossierPanel({
                     <Icon className={`w-4 h-4 shrink-0 ${active ? "text-[var(--btn-primary-text)]" : "tone-brand"}`} />
                     {isPeak && (
                       <span
-                        className={`text-[11.5px] font-bold px-1.5 py-0.2 rounded ${
+                        className={`text-[length:var(--type-meta)] font-semibold px-1.5 py-0.2 rounded ${
                           active ? "bg-white/20 text-[var(--btn-primary-text)]" : "pill-jade"
                         }`}
                       >
@@ -520,7 +520,7 @@ export function PersonalDossierPanel({
                     )}
                     {isWeak && (
                       <span
-                        className={`text-[11.5px] font-bold px-1.5 py-0.2 rounded ${
+                        className={`text-[length:var(--type-meta)] font-semibold px-1.5 py-0.2 rounded ${
                           active ? "bg-white/20 text-[var(--btn-primary-text)]" : "pill-cinnabar"
                         }`}
                       >
@@ -621,7 +621,7 @@ export function PersonalDossierPanel({
                 >
                   <span>{tab.label}</span>
                   <span
-                    className={`text-[11.5px] font-mono px-1.5 py-0.5 rounded ${
+                    className={`text-[length:var(--type-meta)] font-mono px-1.5 py-0.5 rounded ${
                       active ? "bg-black/20 text-[var(--btn-primary-text)]" : "surface-card text-[var(--text-muted)]"
                     }`}
                   >
@@ -631,7 +631,7 @@ export function PersonalDossierPanel({
               );
             })}
           </div>
-          <span className="text-[11.5px] text-[var(--text-muted)]">
+          <span className="text-[length:var(--type-meta)] text-[var(--text-muted)]">
             點選分頁快速切換年度行動紅綠燈、旺守流月節點與人生八步大運
           </span>
         </div>
@@ -645,15 +645,15 @@ export function PersonalDossierPanel({
                   <CheckCircle2 className="w-4 h-4" />
                   {data.meta.targetYear} 最值得優先落地的 3 件高回報行動
                 </h3>
-                <span className="text-[11.5px] px-2 py-0.5 rounded-full pill-jade font-bold">立即執行</span>
+                <span className="text-[length:var(--type-meta)] px-2 py-0.5 rounded-full pill-jade font-semibold">立即執行</span>
               </div>
               <div className="space-y-2">
                 {(prof.practicalTopDo || []).map((item, idx) => (
                   <div
                     key={idx}
-                    className="surface-card rounded-xl px-3.5 py-2.5 text-xs leading-relaxed flex items-start gap-2.5 border border-[var(--border-subtle)]"
+                    className="surface-card rounded-xl px-3.5 py-2.5 text-[13px] leading-[1.8] flex items-start gap-2.5 border border-[var(--border-subtle)]"
                   >
-                    <span className="font-mono text-[11.5px] font-bold px-1.5 py-0.5 rounded-md pill-jade shrink-0">
+                    <span className="font-mono text-[length:var(--type-meta)] font-semibold px-1.5 py-0.5 rounded-md pill-jade shrink-0">
                       0{idx + 1}
                     </span>
                     <span className="text-[var(--text-main)]/93">{item}</span>
@@ -668,15 +668,15 @@ export function PersonalDossierPanel({
                   <ShieldAlert className="w-4 h-4" />
                   {data.meta.targetYear} 最容易破財內耗的 3 大必戒紅線
                 </h3>
-                <span className="text-[11.5px] px-2 py-0.5 rounded-full pill-cinnabar font-bold">嚴守底線</span>
+                <span className="text-[length:var(--type-meta)] px-2 py-0.5 rounded-full pill-cinnabar font-semibold">嚴守底線</span>
               </div>
               <div className="space-y-2">
                 {(prof.practicalTopDont || []).map((item, idx) => (
                   <div
                     key={idx}
-                    className="surface-card rounded-xl px-3.5 py-2.5 text-xs leading-relaxed flex items-start gap-2.5 border border-[var(--border-subtle)]"
+                    className="surface-card rounded-xl px-3.5 py-2.5 text-[13px] leading-[1.8] flex items-start gap-2.5 border border-[var(--border-subtle)]"
                   >
-                    <span className="font-mono text-[11.5px] font-bold px-1.5 py-0.5 rounded-md pill-cinnabar shrink-0">
+                    <span className="font-mono text-[length:var(--type-meta)] font-semibold px-1.5 py-0.5 rounded-md pill-cinnabar shrink-0">
                       忌{idx + 1}
                     </span>
                     <span className="text-[var(--text-main)]/93">{item}</span>
@@ -696,7 +696,7 @@ export function PersonalDossierPanel({
                   <CalendarDays className="w-4 h-4 tone-cinnabar" />
                   {data.meta.targetYear} 年關鍵流月節點速覽（點選月份即開詳解彈窗）
                 </h3>
-                <p className="text-[11.5px] text-[var(--text-muted)] mt-0.5">
+                <p className="text-[length:var(--type-meta)] text-[var(--text-muted)] mt-0.5">
                   精選今年最強 3 個進攻月與最須防守的 3 個月份；完整 12 月柱狀圖請見「全盤總論」。
                 </p>
               </div>
@@ -704,7 +704,7 @@ export function PersonalDossierPanel({
                 <button
                   type="button"
                   onClick={() => onNavigate("overview")}
-                  className="text-[11.5px] px-3 py-1.5 rounded-xl surface-elevated font-bold tone-gold hover:border-[var(--border-strong)] inline-flex items-center gap-1 cursor-pointer"
+                  className="text-[length:var(--type-meta)] px-3 py-1.5 rounded-xl surface-elevated font-semibold tone-gold hover:border-[var(--border-strong)] inline-flex items-center gap-1 cursor-pointer"
                 >
                   看 12 月完整脈動圖 <ArrowRight className="w-3 h-3" />
                 </button>
@@ -718,7 +718,7 @@ export function PersonalDossierPanel({
               return (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   <div className="surface-elevated rounded-xl p-3 space-y-2 border border-[var(--border-subtle)]">
-                    <div className="text-[11.5px] font-bold tone-jade">✦ 三大黃金衝刺月（提案・談薪・簽約優先）</div>
+                    <div className="text-[length:var(--type-meta)] font-semibold tone-jade">✦ 三大黃金衝刺月（提案・談薪・簽約優先）</div>
                     <div className="grid grid-cols-3 gap-2">
                       {peakTop3.map(({ m, idx }) => (
                         <button
@@ -728,8 +728,8 @@ export function PersonalDossierPanel({
                           className="surface-card rounded-lg p-2.5 text-left hover:border-[var(--accent-jade)] border border-transparent transition-all cursor-pointer active:scale-[0.98]"
                         >
                           <div className="flex items-center justify-between">
-                            <span className="font-serif-editorial font-bold text-xs">{m.monthLabel}</span>
-                            <span className="font-mono text-xs font-bold tone-jade">{m.score}</span>
+                            <span className="font-serif-editorial font-semibold text-xs">{m.monthLabel}</span>
+                            <span className="font-mono text-xs font-semibold tone-jade">{m.score}</span>
                           </div>
                           <div className="text-[11.5px] text-[var(--text-muted)] truncate mt-0.5">
                             {m.ganZhi} · {m.tenGod}
@@ -740,7 +740,7 @@ export function PersonalDossierPanel({
                   </div>
 
                   <div className="surface-elevated rounded-xl p-3 space-y-2 border border-[var(--border-subtle)]">
-                    <div className="text-[11.5px] font-bold tone-cinnabar flex items-center gap-1">
+                    <div className="text-[length:var(--type-meta)] font-semibold tone-cinnabar flex items-center gap-1">
                       <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
                       三大風控守成月（嚴忌加槓桿與情緒異動）
                     </div>
@@ -753,8 +753,8 @@ export function PersonalDossierPanel({
                           className="surface-card rounded-lg p-2.5 text-left hover:border-[var(--accent-cinnabar)] border border-transparent transition-all cursor-pointer active:scale-[0.98]"
                         >
                           <div className="flex items-center justify-between">
-                            <span className="font-serif-editorial font-bold text-xs">{m.monthLabel}</span>
-                            <span className="font-mono text-xs font-bold tone-cinnabar">{m.score}</span>
+                            <span className="font-serif-editorial font-semibold text-xs">{m.monthLabel}</span>
+                            <span className="font-mono text-xs font-semibold tone-cinnabar">{m.score}</span>
                           </div>
                           <div className="text-[11.5px] text-[var(--text-muted)] truncate mt-0.5">
                             {m.ganZhi} · {m.tenGod}
@@ -827,19 +827,19 @@ export function PersonalDossierPanel({
                             {gd.ganZhi}
                           </span>
                           {isCurrent && (
-                            <span className="text-[11.5px] px-1.5 py-0.5 rounded seal-stamp font-bold">現行</span>
+                            <span className="text-[length:var(--type-meta)] px-1.5 py-0.5 rounded seal-stamp font-semibold">現行</span>
                           )}
                         </div>
-                        <span className={`text-[11.5px] px-2 py-0.5 rounded-full font-bold ${ratingPill}`}>
+                        <span className={`text-[length:var(--type-meta)] px-2 py-0.5 rounded-full font-semibold ${ratingPill}`}>
                           {gd.rating} · {gd.score}
                         </span>
                       </div>
-                      <div className="flex items-center justify-between gap-1 text-[11.5px]">
+                      <div className="flex items-center justify-between gap-1 text-[length:var(--type-meta)]">
                         <span className="font-mono text-[var(--text-muted)]">
                           {gd.ageRange}（{gd.yearRange}）
                         </span>
                         {gd.stageLabel && (
-                          <span className="text-[11.5px] font-bold tone-indigo">{gd.stageLabel}</span>
+                          <span className="text-[length:var(--type-meta)] font-semibold tone-indigo">{gd.stageLabel}</span>
                         )}
                       </div>
                       <div className="h-1.5 rounded-full bar-track overflow-hidden">
@@ -853,7 +853,7 @@ export function PersonalDossierPanel({
                         />
                       </div>
                       {gd.themeTitle && (
-                        <div className="text-[11.5px] font-bold text-[var(--text-main)] leading-snug">
+                        <div className="text-[length:var(--type-meta)] font-semibold text-[var(--text-main)] leading-snug">
                           {gd.themeTitle}
                         </div>
                       )}
@@ -862,7 +862,7 @@ export function PersonalDossierPanel({
                       </p>
                     </div>
 
-                    <div className="pt-1.5 border-t border-[var(--border-subtle)]/70 flex items-center justify-between gap-1 text-[11.5px] w-full">
+                    <div className="pt-1.5 border-t border-[var(--border-subtle)]/70 flex items-center justify-between gap-1 text-[length:var(--type-meta)] w-full">
                       <span className="truncate tone-gold font-semibold">
                         {gd.natalTrigger || gd.ziweiDecadal || "前後五年詳解"}
                       </span>
@@ -905,7 +905,7 @@ export function PersonalDossierPanel({
                 <ChevronLeft className="w-3.5 h-3.5" />
                 上一月
               </button>
-              <span className="font-mono text-[11.5px] text-[var(--text-muted)]">
+              <span className="font-mono text-[length:var(--type-meta)] text-[var(--text-muted)]">
                 {modalMonthIdx + 1} / {prof.monthlyForecast.length}
               </span>
               <button
@@ -990,7 +990,7 @@ export function PersonalDossierPanel({
                 <ChevronLeft className="w-3.5 h-3.5" />
                 上一步大運
               </button>
-              <span className="font-mono text-[11.5px] text-[var(--text-muted)]">
+              <span className="font-mono text-[length:var(--type-meta)] text-[var(--text-muted)]">
                 第 {modalDecadeIdx + 1} 步 / 共 {prof.goldenDecades.length} 步大運
               </span>
               <button
@@ -1015,17 +1015,17 @@ export function PersonalDossierPanel({
               <div className="space-y-1.5 min-w-0">
                 <div className="flex items-center gap-1.5 flex-wrap">
                   {modalDecade.stageLabel && (
-                    <span className="text-[11.5px] px-2 py-0.5 rounded-full pill-indigo font-bold">
+                    <span className="text-[length:var(--type-meta)] px-2 py-0.5 rounded-full pill-indigo font-semibold">
                       {modalDecade.stageLabel}
                     </span>
                   )}
                   {modalDecade.ganTenGod && modalDecade.zhiTenGod && (
-                    <span className="text-[11.5px] px-2 py-0.5 rounded-full pill-gold font-bold">
+                    <span className="text-[length:var(--type-meta)] px-2 py-0.5 rounded-full pill-gold font-semibold">
                       天干{modalDecade.ganTenGod} × 地支{modalDecade.zhiTenGod}
                     </span>
                   )}
                   {modalDecade.natalTrigger && (
-                    <span className="text-[11.5px] px-2 py-0.5 rounded-full surface-card border border-[var(--border-subtle)] font-semibold tone-gold">
+                    <span className="text-[length:var(--type-meta)] px-2 py-0.5 rounded-full surface-card border border-[var(--border-subtle)] font-semibold tone-gold">
                       {modalDecade.natalTrigger}
                     </span>
                   )}
@@ -1037,7 +1037,7 @@ export function PersonalDossierPanel({
                 )}
               </div>
               <div className="surface-card rounded-xl px-3.5 py-2 border border-[var(--border-subtle)] text-left sm:text-right shrink-0">
-                <div className="text-[11.5px] text-[var(--text-muted)]">大運評級</div>
+                <div className="text-[length:var(--type-meta)] text-[var(--text-muted)]">大運評級</div>
                 <div className="font-mono font-bold text-base tone-cinnabar leading-none mt-0.5 whitespace-nowrap">
                   {modalDecade.score} 分 · {modalDecade.rating}
                 </div>
@@ -1077,7 +1077,7 @@ export function PersonalDossierPanel({
                 )}
               </div>
               {modalDecade.caution && (
-                <div className="surface-elevated rounded-xl px-3.5 py-2.5 text-[11.5px] leading-relaxed text-[var(--text-muted)]">
+                <div className="surface-elevated rounded-xl px-3.5 py-2.5 text-[13px] leading-[1.8] text-[var(--text-muted)]">
                   {modalDecade.caution}
                 </div>
               )}
@@ -1149,7 +1149,7 @@ function TopicReadingCard({
 
       {/* Classical & Astronomical Basis Citations */}
       {showProSignals && topic.citations.length > 0 && (
-        <div className="flex flex-wrap items-center gap-1.5 text-[11.5px]">
+        <div className="flex flex-wrap items-center gap-1.5 text-[length:var(--type-meta)]">
           <span className="text-[var(--text-muted)] font-medium mr-0.5">原典依據</span>
           {topic.citations.slice(0, 3).map((c) => (
             <span key={c} className="px-2 py-0.5 rounded surface-elevated border border-[var(--border-subtle)] text-xs text-[var(--text-secondary)]">
@@ -1193,7 +1193,7 @@ function TopicReadingCard({
                 role="tab"
                 aria-selected={active}
                 onClick={() => setSubTab(t.id)}
-                className={`min-h-[38px] sm:min-h-0 px-3 py-1.5 rounded-md font-semibold transition-all cursor-pointer touch-manipulation ${
+                className={`min-h-[40px] sm:min-h-0 px-3 py-1.5 rounded-md font-semibold transition-all cursor-pointer touch-manipulation ${
                   active
                     ? "btn-imperial"
                     : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -1213,7 +1213,7 @@ function TopicReadingCard({
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-[13px]">
               {topic.pros && (
                 <div className="editorial-callout callout-jade space-y-1">
-                  <div className="font-bold tone-jade flex items-center gap-1.5 text-xs tracking-wide">
+                  <div className="font-semibold tone-jade flex items-center gap-1.5 text-xs tracking-wide">
                     <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
                     順風亮點
                   </div>
@@ -1222,7 +1222,7 @@ function TopicReadingCard({
               )}
               {topic.cons && (
                 <div className="editorial-callout callout-cinnabar space-y-1">
-                  <div className="font-bold tone-cinnabar flex items-center gap-1.5 text-xs tracking-wide">
+                  <div className="font-semibold tone-cinnabar flex items-center gap-1.5 text-xs tracking-wide">
                     <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
                     容易內耗的地方
                   </div>
@@ -1257,7 +1257,7 @@ function TopicReadingCard({
                     key={ds.step}
                     className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-1.5"
                   >
-                    <div className="flex items-center gap-1.5 text-xs font-bold text-[var(--text-main)]">
+                    <div className="flex items-center gap-1.5 text-xs font-semibold text-[var(--text-main)]">
                       <span className="font-mono text-xs px-1.5 py-0.5 rounded pill-indigo shrink-0">
                         {ds.step}
                       </span>
@@ -1288,15 +1288,15 @@ function TopicReadingCard({
                   key={st.stage}
                   className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-1.5"
                 >
-                  <div className="flex items-center justify-between gap-2 text-[11.5px]">
-                    <span className="font-serif-editorial font-bold text-[12.5px] tone-brand">
+                  <div className="flex items-center justify-between gap-2 text-[length:var(--type-meta)]">
+                    <span className="font-serif-editorial font-semibold text-[12.5px] tone-brand">
                       {st.stage}
                     </span>
-                    <span className="font-mono px-1.5 py-0.5 rounded surface-card text-[11.5px] text-[var(--text-muted)]">
+                    <span className="font-mono px-1.5 py-0.5 rounded surface-card text-[length:var(--type-meta)] text-[var(--text-muted)]">
                       {st.timeframe}
                     </span>
                   </div>
-                  <div className="text-xs font-bold text-[var(--text-main)]">
+                  <div className="text-xs font-semibold text-[var(--text-main)]">
                     {idx + 1}. {st.focus}
                   </div>
                   <p className="text-[12.5px] leading-[1.72] text-[var(--text-secondary)]">
@@ -1322,11 +1322,11 @@ function TopicReadingCard({
                     情境 {i + 1}：{rc.scene}
                   </div>
                   <div className="rounded-lg bg-[var(--bg-card)] px-3 py-2 border-l-2 border-[var(--accent-cinnabar)] space-y-0.5">
-                    <div className="text-[11.5px] font-bold tone-cinnabar">常不小心落入的慣性</div>
+                    <div className="text-[length:var(--type-meta)] font-semibold tone-cinnabar">常不小心落入的慣性</div>
                     <p className="leading-[1.7] text-[var(--text-secondary)]">{rc.commonTrap}</p>
                   </div>
                   <div className="rounded-lg bg-[var(--bg-card)] px-3 py-2 border-l-2 border-[var(--accent-jade)] space-y-0.5">
-                    <div className="text-[11.5px] font-bold tone-jade">更省力的轉念做法</div>
+                    <div className="text-[length:var(--type-meta)] font-semibold tone-jade">更省力的轉念做法</div>
                     <p className="leading-[1.7] text-[var(--text-main)]/92">{rc.betterMove}</p>
                   </div>
                 </div>
@@ -1348,7 +1348,7 @@ function TopicReadingCard({
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5">
               {topic.practicalScenario && (
                 <div className="lg:col-span-7 editorial-callout callout-gold space-y-1.5">
-                  <div className="text-xs font-bold tone-gold flex items-center gap-1.5 tracking-wide">
+                  <div className="text-xs font-semibold tone-gold flex items-center gap-1.5 tracking-wide">
                     <Compass className="w-3.5 h-3.5" />
                     真實情境行動指南（遇到狀況照這步做）
                   </div>
@@ -1359,7 +1359,7 @@ function TopicReadingCard({
               )}
               {topic.redFlags && topic.redFlags.length > 0 && (
                 <div className="lg:col-span-5 editorial-callout callout-cinnabar space-y-1.5">
-                  <div className="text-xs font-bold tone-cinnabar flex items-center gap-1.5 tracking-wide">
+                  <div className="text-xs font-semibold tone-cinnabar flex items-center gap-1.5 tracking-wide">
                     <AlertTriangle className="w-3.5 h-3.5" />
                     先幫你避開的雷區
                   </div>

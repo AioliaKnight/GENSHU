@@ -114,7 +114,7 @@ export function TarotCardCatalogPicker({
           <button
             type="button"
             onClick={() => setPickReversed(false)}
-            className={`px-2.5 py-1 rounded-[3px] text-[11.5px] font-medium cursor-pointer transition-colors touch-manipulation ${
+            className={`px-2.5 py-1 rounded-[3px] text-[length:var(--type-meta)] font-medium cursor-pointer transition-colors touch-manipulation ${
               !pickReversed
                 ? "pill-jade"
                 : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -125,7 +125,7 @@ export function TarotCardCatalogPicker({
           <button
             type="button"
             onClick={() => setPickReversed(true)}
-            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-[3px] text-[11.5px] font-medium cursor-pointer transition-colors touch-manipulation ${
+            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-[3px] text-[length:var(--type-meta)] font-medium cursor-pointer transition-colors touch-manipulation ${
               pickReversed
                 ? "pill-cinnabar"
                 : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -156,7 +156,7 @@ export function TarotCardCatalogPicker({
             >
               <span>{tab.label}</span>
               <span
-                className={`text-[11.5px] font-mono ${
+                className={`text-[length:var(--type-meta)] font-mono ${
                   active ? "opacity-85" : "text-[var(--text-muted)]"
                 }`}
               >
@@ -177,7 +177,7 @@ export function TarotCardCatalogPicker({
                   key={sub.id}
                   type="button"
                   onClick={() => setMajorSub(sub.id)}
-                  className={`px-2 py-0.5 rounded-full text-[11.5px] border cursor-pointer transition-colors touch-manipulation ${
+                  className={`px-2 py-0.5 rounded-full text-[length:var(--type-meta)] border cursor-pointer transition-colors touch-manipulation ${
                     majorSub === sub.id
                       ? "pill-gold border-[var(--accent-gold)]/55 font-medium"
                       : "surface-card border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -194,7 +194,7 @@ export function TarotCardCatalogPicker({
                   key={sub.id}
                   type="button"
                   onClick={() => setMinorSub(sub.id)}
-                  className={`px-2 py-0.5 rounded-full text-[11.5px] border cursor-pointer transition-colors touch-manipulation ${
+                  className={`px-2 py-0.5 rounded-full text-[length:var(--type-meta)] border cursor-pointer transition-colors touch-manipulation ${
                     minorSub === sub.id
                       ? "pill-gold border-[var(--accent-gold)]/55 font-medium"
                       : "surface-card border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -210,7 +210,7 @@ export function TarotCardCatalogPicker({
                   key={sub.id}
                   type="button"
                   onClick={() => setAllSub(sub.id)}
-                  className={`px-2 py-0.5 rounded-full text-[11.5px] border cursor-pointer transition-colors touch-manipulation ${
+                  className={`px-2 py-0.5 rounded-full text-[length:var(--type-meta)] border cursor-pointer transition-colors touch-manipulation ${
                     allSub === sub.id
                       ? "pill-gold border-[var(--accent-gold)]/55 font-medium"
                       : "surface-card border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -222,13 +222,13 @@ export function TarotCardCatalogPicker({
           </div>
 
           {actionHint && (
-            <span className="text-[11.5px] text-[var(--text-muted)]">{actionHint}</span>
+            <span className="text-[length:var(--type-meta)] text-[var(--text-muted)]">{actionHint}</span>
           )}
         </div>
       )}
 
       {hasQuery && (
-        <div className="flex flex-wrap items-center justify-between gap-2 text-[11.5px] text-[var(--text-muted)]">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-[length:var(--type-meta)] text-[var(--text-muted)]">
           <span>
             找到 <strong className="text-[var(--text-main)]">{totalVisible}</strong> 張符合「{query.trim()}」的牌面
             {suitTab !== "all" && sections.some((s) => s.cards.some((c) => c.suit !== suitTab))
@@ -247,7 +247,7 @@ export function TarotCardCatalogPicker({
               <strong className="text-xs font-serif-editorial text-[var(--text-main)]">
                 {section.label}
               </strong>
-              <span className="text-[11.5px] text-[var(--text-muted)]">{section.subtitle}</span>
+              <span className="text-[length:var(--type-meta)] text-[var(--text-muted)]">{section.subtitle}</span>
             </div>
 
             <div
@@ -283,7 +283,7 @@ export function TarotCardCatalogPicker({
                     />
                     <div className="min-w-0 flex-1 space-y-0.5">
                       <div className="flex items-center gap-1 min-w-0">
-                        <span className="text-[11.5px] font-mono text-[var(--text-muted)] shrink-0">
+                        <span className="text-[length:var(--type-meta)] font-mono text-[var(--text-muted)] shrink-0">
                           {card.roman}
                         </span>
                         <strong className="text-xs text-[var(--text-main)] truncate">
@@ -295,7 +295,7 @@ export function TarotCardCatalogPicker({
                       </div>
                     </div>
                     {badge && (
-                      <span className="shrink-0 text-[11.5px] font-mono px-1.5 py-0.5 rounded-[3px] pill-gold">
+                      <span className="shrink-0 text-[length:var(--type-meta)] font-mono px-1.5 py-0.5 rounded-[3px] pill-gold">
                         {badge}
                       </span>
                     )}

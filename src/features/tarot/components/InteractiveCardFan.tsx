@@ -187,7 +187,7 @@ export function InteractiveCardFan({
                 {isFocused && (
                   <span
                     aria-hidden="true"
-                    className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#161513]/92 via-[#161513]/60 to-transparent py-0.5 text-center text-[11.5px] font-mono font-bold text-[#ebd6aa]"
+                    className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#161513]/92 via-[#161513]/60 to-transparent py-0.5 text-center text-[11.5px] font-mono font-semibold text-[#ebd6aa]"
                   >
                     #{String(idx + 1).padStart(2, "0")}
                   </span>

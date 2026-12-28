@@ -51,11 +51,11 @@ export function ActiveInferenceCompassCard({
           <h3 className="font-serif text-xl font-bold text-[var(--text-main)]">
             {compass.postureTitle}
           </h3>
-          <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
+          <p className="text-[13px] sm:text-sm text-[var(--text-muted)] leading-[1.8]">
             {compass.plainRationale}
           </p>
         </div>
-        <span className="inline-flex items-center rounded-full bg-[var(--accent-brand)]/12 text-[var(--accent-brand)] px-3 py-1 text-xs font-bold shrink-0">
+        <span className="inline-flex items-center rounded-full bg-[var(--accent-brand)]/12 text-[var(--accent-brand)] px-3 py-1 text-xs font-semibold shrink-0">
           {compass.postureBadge}
         </span>
       </div>
@@ -113,11 +113,11 @@ export function ActiveInferenceCompassCard({
       {/* Counterfactual Causal Decomposition & Placebo Refutation */}
       <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-4 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="text-xs font-bold text-[var(--text-main)]">
+          <div className="text-xs font-semibold text-[var(--text-main)]">
             時機拆解：外在環境風向 vs. 自身行動槓桿
           </div>
           <span
-            className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11.5px] font-semibold"
+            className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[length:var(--type-meta)] font-semibold"
             style={{
               backgroundColor: compass.causalDecomposition.placeboPassed
                 ? "rgba(60, 110, 103, 0.12)"
@@ -138,23 +138,23 @@ export function ActiveInferenceCompassCard({
 
         <div className="grid grid-cols-2 gap-3 text-xs">
           <div className="rounded-xl bg-[var(--bg-reading-well)] px-3 py-2.5">
-            <div className="text-[11.5px] text-[var(--text-muted)]">今年大環境影響</div>
+            <div className="text-[length:var(--type-meta)] text-[var(--text-muted)]">今年大環境影響</div>
             <div className="font-mono text-lg font-bold text-[var(--text-main)]">
               {compass.causalDecomposition.environmentTailwindPct}%
             </div>
           </div>
           <div className="rounded-xl bg-[var(--accent-brand)]/8 px-3 py-2.5">
-            <div className="text-[11.5px] text-[var(--accent-brand)]">自身策略槓桿（Treatment）</div>
+            <div className="text-[length:var(--type-meta)] text-[var(--accent-brand)]">自身策略槓桿（Treatment）</div>
             <div className="font-mono text-lg font-bold text-[var(--accent-brand)]">
               {compass.causalDecomposition.personalLeveragePct}%
             </div>
           </div>
         </div>
 
-        <p className="text-xs text-[var(--text-main)] leading-relaxed">
+        <p className="text-[13px] text-[var(--text-main)] leading-[1.8]">
           {compass.causalDecomposition.honestVerdict}
         </p>
-        <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
+        <p className="text-[13px] text-[var(--text-muted)] leading-[1.8]">
           <strong>翻轉臨界點：</strong>
           {compass.causalDecomposition.flipThresholdNote}
         </p>
@@ -175,7 +175,7 @@ export function ActiveInferenceCompassCard({
             {compass.provenanceTags.map((tag) => (
               <div
                 key={tag.code}
-                className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-3 space-y-1 text-[11.5px]"
+                className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-3 space-y-1 text-[length:var(--type-meta)]"
               >
                 <div className="flex items-center justify-between gap-1">
                   <span className="font-mono font-bold text-[var(--accent-brand)]">{tag.code}</span>

@@ -66,7 +66,7 @@ const KabbalahTree3DCanvas = dynamic(
     loading: () => (
       <div className="gallery-stage-dark w-full h-[560px] sm:h-[640px] rounded-xl flex flex-col items-center justify-center gap-2 text-[#e8d5a8]">
         <div className="w-8 h-8 rounded-full border-2 border-[var(--accent-gold)]/30 border-t-[var(--accent-gold)] animate-spin" />
-        <div className="text-xs font-bold">正在啟動 3D 卡巴拉星際光柱⋯</div>
+        <div className="text-xs font-semibold">正在啟動 3D 卡巴拉星際光柱⋯</div>
       </div>
     ),
   },
@@ -288,11 +288,11 @@ export function KabbalahTreeVisualizer({ cards }: KabbalahTreeVisualizerProps) {
               卡巴拉生命之樹 × Liber 777 四界色階 × 盧里亞修復（3D／2D 雙引擎）
             </span>
           </div>
-          <span className={`text-[11.5px] px-2.5 py-0.5 rounded-full font-bold ${phasePillClass}`}>
+          <span className={`text-[length:var(--type-meta)] px-2.5 py-0.5 rounded-full font-semibold ${phasePillClass}`}>
             {report.lurianic.phaseTitle} · {report.lurianic.hebrewTerm}
           </span>
         </div>
-        <p className="text-xs sm:text-[13px] text-[var(--text-main)]/90 leading-relaxed">
+        <p className="text-[13px] sm:text-[13px] text-[var(--text-main)]/90 leading-[1.8]">
           {report.lurianic.summary}
         </p>
         <div className="text-xs text-[var(--text-muted)] flex items-start gap-2 pt-0.5">
@@ -312,7 +312,7 @@ export function KabbalahTreeVisualizer({ cards }: KabbalahTreeVisualizerProps) {
             <button
               type="button"
               onClick={() => setRenderMode("3d")}
-              className={`px-2.5 py-1.5 rounded-lg text-[11.5px] font-bold flex items-center gap-1.5 cursor-pointer transition-all ${
+              className={`px-2.5 py-1.5 rounded-lg text-[length:var(--type-meta)] font-semibold flex items-center gap-1.5 cursor-pointer transition-all ${
                 renderMode === "3d"
                   ? "btn-imperial "
                   : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -324,7 +324,7 @@ export function KabbalahTreeVisualizer({ cards }: KabbalahTreeVisualizerProps) {
             <button
               type="button"
               onClick={() => setRenderMode("2d")}
-              className={`px-2.5 py-1.5 rounded-lg text-[11.5px] font-bold flex items-center gap-1.5 cursor-pointer transition-all ${
+              className={`px-2.5 py-1.5 rounded-lg text-[length:var(--type-meta)] font-semibold flex items-center gap-1.5 cursor-pointer transition-all ${
                 renderMode === "2d"
                   ? "btn-imperial "
                   : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -339,7 +339,7 @@ export function KabbalahTreeVisualizer({ cards }: KabbalahTreeVisualizerProps) {
             <button
               type="button"
               onClick={() => setFlowMode("lightning")}
-              className={`px-2.5 py-1.5 rounded-xl text-[11.5px] font-bold cursor-pointer transition-colors ${
+              className={`px-2.5 py-1.5 rounded-xl text-[length:var(--type-meta)] font-semibold cursor-pointer transition-colors ${
                 flowMode === "lightning"
                   ? "pill-gold border border-[var(--accent-gold)]"
                   : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -350,7 +350,7 @@ export function KabbalahTreeVisualizer({ cards }: KabbalahTreeVisualizerProps) {
             <button
               type="button"
               onClick={() => setFlowMode("serpent")}
-              className={`px-2.5 py-1.5 rounded-xl text-[11.5px] font-bold cursor-pointer transition-colors ${
+              className={`px-2.5 py-1.5 rounded-xl text-[length:var(--type-meta)] font-semibold cursor-pointer transition-colors ${
                 flowMode === "serpent"
                   ? "pill-jade border border-[var(--accent-jade)]"
                   : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -361,7 +361,7 @@ export function KabbalahTreeVisualizer({ cards }: KabbalahTreeVisualizerProps) {
             <button
               type="button"
               onClick={() => setShowThreeVeils((v) => !v)}
-              className={`px-2.5 py-1.5 rounded-xl text-[11.5px] font-bold cursor-pointer inline-flex items-center gap-1 transition-colors ${
+              className={`px-2.5 py-1.5 rounded-xl text-[length:var(--type-meta)] font-semibold cursor-pointer inline-flex items-center gap-1 transition-colors ${
                 showThreeVeils
                   ? "pill-indigo border border-[var(--accent-indigo)]/60"
                   : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -374,7 +374,7 @@ export function KabbalahTreeVisualizer({ cards }: KabbalahTreeVisualizerProps) {
             <button
               type="button"
               onClick={() => setQliphothMode((v) => !v)}
-              className={`px-2.5 py-1.5 rounded-xl text-[11.5px] font-bold cursor-pointer inline-flex items-center gap-1 transition-colors ${
+              className={`px-2.5 py-1.5 rounded-xl text-[length:var(--type-meta)] font-semibold cursor-pointer inline-flex items-center gap-1 transition-colors ${
                 qliphothMode
                   ? "pill-cinnabar border border-[var(--accent-cinnabar)]/60"
                   : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -387,7 +387,7 @@ export function KabbalahTreeVisualizer({ cards }: KabbalahTreeVisualizerProps) {
             <button
               type="button"
               onClick={() => setGematriaModalOpen(true)}
-              className="px-2.5 py-1.5 rounded-xl text-[11.5px] font-bold cursor-pointer inline-flex items-center gap-1 pill-gold border border-[var(--accent-gold)]/70 hover:opacity-90 transition-opacity"
+              className="px-2.5 py-1.5 rounded-xl text-[length:var(--type-meta)] font-semibold cursor-pointer inline-flex items-center gap-1 pill-gold border border-[var(--accent-gold)]/70 hover:opacity-90 transition-opacity"
             >
               <Hash className="w-3 h-3" />
               Gematria 數秘實驗室
@@ -485,7 +485,7 @@ export function KabbalahTreeVisualizer({ cards }: KabbalahTreeVisualizerProps) {
               {/* 2D Active Color Scale Indicator */}
               <div className="flex items-center justify-between gap-2 mb-2 px-1">
                 <span
-                  className={`text-xs px-2.5 py-0.5 rounded-full font-bold ${
+                  className={`text-xs px-2.5 py-0.5 rounded-full font-semibold ${
                     qliphothMode ? "pill-cinnabar" : "pill-gold"
                   }`}
                 >
@@ -493,7 +493,7 @@ export function KabbalahTreeVisualizer({ cards }: KabbalahTreeVisualizerProps) {
                     ? "逆樹陰影 Qliphoth（2D 聖典圖譜）"
                     : `Liber 777 · ${activeScaleMeta.zhLabel}（${activeScaleMeta.worldLabel}）`}
                 </span>
-                <span className="text-[11.5px] text-[var(--text-muted)]">
+                <span className="text-[length:var(--type-meta)] text-[var(--text-muted)]">
                   含 Malkuth 四元素分割與 Empress 星點色階
                 </span>
               </div>
@@ -1063,7 +1063,7 @@ export function KabbalahTreeVisualizer({ cards }: KabbalahTreeVisualizerProps) {
                       <span>
                         {nv.zeroCode} · {nv.name}
                       </span>
-                      <span className="font-mono text-[11.5px]">
+                      <span className="font-mono text-[length:var(--type-meta)]">
                         {nv.hebrew} = {nv.gematria}
                       </span>
                     </div>
@@ -1090,7 +1090,7 @@ export function KabbalahTreeVisualizer({ cards }: KabbalahTreeVisualizerProps) {
           )}
 
           {/* Energy Flow Verdict + Spread Gematria Signature */}
-          <div className="surface-elevated rounded-xl px-3.5 py-2.5 text-[11.5px] space-y-2 border border-[var(--border-subtle)]">
+          <div className="surface-elevated rounded-xl px-3.5 py-2.5 text-[length:var(--type-meta)] space-y-2 border border-[var(--border-subtle)]">
             <div className="flex items-start gap-2">
               <Zap className="w-4 h-4 tone-gold shrink-0 mt-0.5" />
               <div>
@@ -1099,7 +1099,7 @@ export function KabbalahTreeVisualizer({ cards }: KabbalahTreeVisualizerProps) {
               </div>
             </div>
             <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--border-subtle)]/70">
-              <div className="text-[11.5px] text-[var(--text-muted)]">
+              <div className="text-[length:var(--type-meta)] text-[var(--text-muted)]">
                 <strong className="text-[var(--text-main)]">✦ 本局希伯來數秘簽章：</strong>
                 {report.gematriaSignature.litLetters.length > 0 ? (
                   <>
@@ -1128,7 +1128,7 @@ export function KabbalahTreeVisualizer({ cards }: KabbalahTreeVisualizerProps) {
                   }
                   setGematriaModalOpen(true);
                 }}
-                className="text-xs px-2.5 py-1 rounded-lg pill-indigo font-bold cursor-pointer hover:opacity-90 shrink-0"
+                className="text-xs px-2.5 py-1 rounded-lg pill-indigo font-semibold cursor-pointer hover:opacity-90 shrink-0"
               >
                 深入解析數秘 →
               </button>
@@ -1141,7 +1141,7 @@ export function KabbalahTreeVisualizer({ cards }: KabbalahTreeVisualizerProps) {
           {/* Quick-Jump Zero-Scroll Explorer Card */}
           <div className="surface-card rounded-xl p-4 border border-[var(--accent-gold)]/40 space-y-3">
             <div className="flex items-center justify-between gap-2">
-              <div className="font-serif-editorial font-bold text-xs sm:text-sm flex items-center gap-1.5">
+              <div className="font-serif-editorial font-semibold text-xs sm:text-sm flex items-center gap-1.5">
                 <BookOpen className="w-4 h-4 tone-gold" />
                 點選質點／路徑開啟彈窗詳解
               </div>
@@ -1194,7 +1194,7 @@ export function KabbalahTreeVisualizer({ cards }: KabbalahTreeVisualizerProps) {
                           overrideHex={qliphothMode ? "#9c3d32" : undefined}
                         />
                         <div className="min-w-0">
-                          <div className="text-[11.5px] font-bold text-[var(--text-main)] truncate">
+                          <div className="text-[11.5px] font-semibold text-[var(--text-main)] truncate">
                             {s.isHidden ? "✦" : `${s.number}.`} {s.zhName} {s.name}
                           </div>
                           <div className="text-xs text-[var(--text-muted)] truncate">
@@ -1205,7 +1205,7 @@ export function KabbalahTreeVisualizer({ cards }: KabbalahTreeVisualizerProps) {
                         </div>
                       </div>
                       {hit > 0 && (
-                        <span className="text-xs px-1.5 py-0.5 rounded-full pill-cinnabar font-bold shrink-0">
+                        <span className="text-xs px-1.5 py-0.5 rounded-full pill-cinnabar font-semibold shrink-0">
                           {hit}
                         </span>
                       )}
@@ -1231,7 +1231,7 @@ export function KabbalahTreeVisualizer({ cards }: KabbalahTreeVisualizerProps) {
                       <div className="min-w-0 flex items-center gap-1.5">
                         <LiberSwatchDot swatch={p.fourScales[colorScale]} sizeClass="w-2.5 h-2.5" />
                         <div className="min-w-0">
-                          <div className="text-[11.5px] font-bold text-[var(--text-main)] truncate">
+                          <div className="text-[11.5px] font-semibold text-[var(--text-main)] truncate">
                             #{p.majorNumber} {p.tarotZhName} · {p.hebrewLetter}
                           </div>
                           <div className="text-xs text-[var(--text-muted)] truncate">
@@ -1255,17 +1255,17 @@ export function KabbalahTreeVisualizer({ cards }: KabbalahTreeVisualizerProps) {
 
           {/* Four Worlds (Atziluth / Briah / Yetzirah / Assiah) */}
           <div className="surface-card rounded-xl p-4 border border-[var(--border-subtle)] space-y-2.5">
-            <div className="font-serif-editorial font-bold text-xs sm:text-sm flex items-center gap-1.5">
+            <div className="font-serif-editorial font-semibold text-xs sm:text-sm flex items-center gap-1.5">
               <Flame className="w-4 h-4 tone-cinnabar" />
               卡巴拉四世界（Four Worlds · YHVH 顯化層級）
             </div>
             <div className="space-y-2">
               {report.worldCounts.map(({ world, count, pct }) => (
                 <div key={world.key} className="space-y-1">
-                  <div className="flex items-center justify-between text-[11.5px]">
+                  <div className="flex items-center justify-between text-[length:var(--type-meta)]">
                     <span className="font-bold text-[var(--text-main)]">
                       {world.zhName} {world.name}{" "}
-                      <span className="text-[11.5px] font-normal text-[var(--text-muted)]">
+                      <span className="text-[length:var(--type-meta)] font-normal text-[var(--text-muted)]">
                         {world.hebrewLetter} · {world.suitLabel}
                       </span>
                     </span>
@@ -1281,7 +1281,7 @@ export function KabbalahTreeVisualizer({ cards }: KabbalahTreeVisualizerProps) {
                       className="h-full rounded-full bg-[var(--accent-gold)]"
                     />
                   </div>
-                  <div className="text-[11.5px] text-[var(--text-muted)]">{world.practicalLens}</div>
+                  <div className="text-[length:var(--type-meta)] text-[var(--text-muted)]">{world.practicalLens}</div>
                 </div>
               ))}
             </div>
@@ -1289,14 +1289,14 @@ export function KabbalahTreeVisualizer({ cards }: KabbalahTreeVisualizerProps) {
 
           {/* Three Pillars Balance */}
           <div className="surface-card rounded-xl p-4 border border-[var(--border-subtle)] space-y-2">
-            <div className="font-serif-editorial font-bold text-xs sm:text-sm flex items-center gap-1.5">
+            <div className="font-serif-editorial font-semibold text-xs sm:text-sm flex items-center gap-1.5">
               <Layers className="w-4 h-4 tone-indigo" />
               生命之樹三支柱平衡（Three Pillars）
             </div>
             <div className="grid grid-cols-3 gap-2 text-center">
               {report.pillarCounts.map((p) => (
                 <div key={p.key} className="surface-elevated rounded-xl p-2 space-y-0.5">
-                  <div className="text-[11.5px] text-[var(--text-muted)] font-semibold">
+                  <div className="text-[length:var(--type-meta)] text-[var(--text-muted)] font-semibold">
                     {p.label.split("（")[0]}
                   </div>
                   <div className="font-serif-editorial font-bold text-base tone-gold">
@@ -1306,7 +1306,7 @@ export function KabbalahTreeVisualizer({ cards }: KabbalahTreeVisualizerProps) {
                 </div>
               ))}
             </div>
-            <p className="text-[11.5px] leading-relaxed text-[var(--text-main)]/90 pt-0.5">
+            <p className="text-[13px] leading-[1.8] text-[var(--text-main)]/90 pt-0.5">
               {report.dominantPillarVerdict}
             </p>
           </div>
@@ -1340,18 +1340,18 @@ export function KabbalahTreeVisualizer({ cards }: KabbalahTreeVisualizerProps) {
             <button
               type="button"
               onClick={() => handleStepModal(-1)}
-              className="px-3 py-1.5 rounded-xl surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-xs font-bold flex items-center gap-1 cursor-pointer"
+              className="px-3 py-1.5 rounded-xl surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-xs font-semibold flex items-center gap-1 cursor-pointer"
             >
               <ChevronLeft className="w-3.5 h-3.5" />
               {modalTarget?.kind === "path" ? "上一路徑" : "上一質點"}
             </button>
-            <span className="text-[11.5px] font-bold text-[var(--text-muted)]">
+            <span className="text-[length:var(--type-meta)] font-semibold text-[var(--text-muted)]">
               {modalIndexLabel}
             </span>
             <button
               type="button"
               onClick={() => handleStepModal(1)}
-              className="px-3 py-1.5 rounded-xl surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-xs font-bold flex items-center gap-1 cursor-pointer"
+              className="px-3 py-1.5 rounded-xl surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-xs font-semibold flex items-center gap-1 cursor-pointer"
             >
               {modalTarget?.kind === "path" ? "下一路徑" : "下一質點"}
               <ChevronRight className="w-3.5 h-3.5" />
@@ -1368,16 +1368,16 @@ export function KabbalahTreeVisualizer({ cards }: KabbalahTreeVisualizerProps) {
                 className="w-28 sm:w-32 aspect-[100/171] rounded-xl object-cover bg-[#0e0d0b] shrink-0" loading="lazy" decoding="async" />
               <div className="min-w-0 flex-1 space-y-2">
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="text-xs px-2.5 py-0.5 rounded-full pill-cinnabar font-bold">
+                  <span className="text-xs px-2.5 py-0.5 rounded-full pill-cinnabar font-semibold">
                     大阿爾克那 #{inspectedPath.majorNumber} · {inspectedPath.tarotName}
                   </span>
-                  <span className="text-xs px-2.5 py-0.5 rounded-full pill-gold font-bold">
+                  <span className="text-xs px-2.5 py-0.5 rounded-full pill-gold font-semibold">
                     路徑 {inspectedPath.pathNumber}
                   </span>
-                  <span className="text-xs px-2.5 py-0.5 rounded-full pill-indigo font-bold">
+                  <span className="text-xs px-2.5 py-0.5 rounded-full pill-indigo font-semibold">
                     {inspectedPath.letterType}
                   </span>
-                  <span className="text-xs px-2.5 py-0.5 rounded-full surface-elevated border border-[var(--border-subtle)] font-mono font-bold">
+                  <span className="text-xs px-2.5 py-0.5 rounded-full surface-elevated border border-[var(--border-subtle)] font-mono font-semibold">
                     Gematria = {inspectedPath.gematria} · 三角數 {inspectedPath.mysticNumber}
                   </span>
                 </div>
@@ -1393,11 +1393,11 @@ export function KabbalahTreeVisualizer({ cards }: KabbalahTreeVisualizerProps) {
                 </div>
 
                 <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
-                  <span className="text-[11.5px] font-bold text-[var(--text-muted)]">連接質點：</span>
+                  <span className="text-[length:var(--type-meta)] font-semibold text-[var(--text-muted)]">連接質點：</span>
                   <button
                     type="button"
                     onClick={() => setModalTarget({ kind: "sphere", id: inspectedPath.from })}
-                    className="px-2.5 py-1 rounded-lg surface-elevated border border-[var(--accent-gold)]/50 hover:border-[var(--accent-gold)] text-[11.5px] font-bold cursor-pointer inline-flex items-center gap-1"
+                    className="px-2.5 py-1 rounded-lg surface-elevated border border-[var(--accent-gold)]/50 hover:border-[var(--accent-gold)] text-[length:var(--type-meta)] font-semibold cursor-pointer inline-flex items-center gap-1"
                   >
                     {SEPHIROTH_MAP[inspectedPath.from].number}.{" "}
                     {SEPHIROTH_MAP[inspectedPath.from].zhName}{" "}
@@ -1407,7 +1407,7 @@ export function KabbalahTreeVisualizer({ cards }: KabbalahTreeVisualizerProps) {
                   <button
                     type="button"
                     onClick={() => setModalTarget({ kind: "sphere", id: inspectedPath.to })}
-                    className="px-2.5 py-1 rounded-lg surface-elevated border border-[var(--accent-gold)]/50 hover:border-[var(--accent-gold)] text-[11.5px] font-bold cursor-pointer inline-flex items-center gap-1"
+                    className="px-2.5 py-1 rounded-lg surface-elevated border border-[var(--accent-gold)]/50 hover:border-[var(--accent-gold)] text-[length:var(--type-meta)] font-semibold cursor-pointer inline-flex items-center gap-1"
                   >
                     {SEPHIROTH_MAP[inspectedPath.to].number}.{" "}
                     {SEPHIROTH_MAP[inspectedPath.to].zhName}{" "}
@@ -1418,13 +1418,13 @@ export function KabbalahTreeVisualizer({ cards }: KabbalahTreeVisualizerProps) {
             </div>
 
             {report.pathCardMap[inspectedPath.pathNumber] ? (
-              <div className="rounded-xl px-3.5 py-2.5 pill-cinnabar text-xs font-bold">
+              <div className="rounded-xl px-3.5 py-2.5 pill-cinnabar text-xs font-semibold">
                 ✦ 本局牌陣點亮此路徑：{report.pathCardMap[inspectedPath.pathNumber].positionLabel} —{" "}
                 {report.pathCardMap[inspectedPath.pathNumber].name}
                 {report.pathCardMap[inspectedPath.pathNumber].isReversed ? "（逆位）" : "（正位）"}
               </div>
             ) : (
-              <div className="rounded-xl px-3.5 py-2 surface-elevated text-[11.5px] text-[var(--text-muted)]">
+              <div className="rounded-xl px-3.5 py-2 surface-elevated text-[length:var(--type-meta)] text-[var(--text-muted)]">
                 此路徑本局未直接抽中，可作為串聯「{SEPHIROTH_MAP[inspectedPath.from].zhName}」與「
                 {SEPHIROTH_MAP[inspectedPath.to].zhName}」之修煉橋樑參考。
               </div>
@@ -1432,7 +1432,7 @@ export function KabbalahTreeVisualizer({ cards }: KabbalahTreeVisualizerProps) {
 
             {/* Full 4-Scale Liber 777 Grid for Paths (Cols XV–XVIII) */}
             <div className="space-y-1.5">
-              <div className="text-[11.5px] font-bold text-[var(--text-muted)] flex items-center gap-1">
+              <div className="text-[length:var(--type-meta)] font-semibold text-[var(--text-muted)] flex items-center gap-1">
                 <Palette className="w-3.5 h-3.5 tone-gold" />
                 Liber 777 路徑四界色階（Col XV–XVIII）
               </div>
@@ -1458,20 +1458,20 @@ export function KabbalahTreeVisualizer({ cards }: KabbalahTreeVisualizerProps) {
             </div>
 
             <div className="surface-elevated rounded-xl p-3 space-y-1 text-xs">
-              <div className="text-xs font-bold text-[var(--text-muted)] flex items-center gap-1">
+              <div className="text-xs font-semibold text-[var(--text-muted)] flex items-center gap-1">
                 <Gem className="w-3 h-3 tone-gold" />
                 對應寶石 × 聖香（Col XL / XLII）
               </div>
-              <div className="text-[11.5px] font-bold text-[var(--text-main)]">
+              <div className="text-[length:var(--type-meta)] font-semibold text-[var(--text-main)]">
                 {inspectedPath.preciousStone} ｜ {inspectedPath.perfume}
               </div>
             </div>
 
             <div className="surface-elevated rounded-xl p-3.5 space-y-2">
-              <div className="text-xs font-bold tone-gold">
+              <div className="text-xs font-semibold tone-gold">
                 路徑核心啟示 × 靈性潛能（Col XLV：{inspectedPath.magicalPower}）
               </div>
-              <p className="text-xs sm:text-[13px] text-[var(--text-main)] leading-relaxed">
+              <p className="text-[13px] sm:text-[13px] text-[var(--text-main)] leading-[1.8]">
                 {inspectedPath.keyPhrase}
               </p>
               <div className="text-xs text-[var(--text-muted)] italic pt-1 border-t border-[var(--border-subtle)]">
@@ -1489,8 +1489,8 @@ export function KabbalahTreeVisualizer({ cards }: KabbalahTreeVisualizerProps) {
             })()}
 
             <div className="surface-elevated rounded-xl p-3.5 border-l-3 border-[var(--accent-jade)] space-y-1">
-              <div className="text-xs font-bold tone-jade">盧里亞 Tikkun 靈光修復實踐</div>
-              <p className="text-xs sm:text-[13px] text-[var(--text-main)]/95 leading-relaxed">
+              <div className="text-xs font-semibold tone-jade">盧里亞 Tikkun 靈光修復實踐</div>
+              <p className="text-[13px] sm:text-[13px] text-[var(--text-main)]/95 leading-[1.8]">
                 {inspectedPath.lurianicTikkun}
               </p>
             </div>
@@ -1499,22 +1499,22 @@ export function KabbalahTreeVisualizer({ cards }: KabbalahTreeVisualizerProps) {
           <div className="p-5 space-y-4">
             <div className="surface-elevated rounded-xl p-4 space-y-2.5 border border-[var(--border-subtle)]">
               <div className="flex flex-wrap items-center gap-1.5">
-                <span className="text-xs px-2.5 py-0.5 rounded-full pill-gold font-bold">
+                <span className="text-xs px-2.5 py-0.5 rounded-full pill-gold font-semibold">
                   {inspectedSphere.world.toUpperCase()} · {inspectedSphere.tarotGroup}
                 </span>
-                <span className="text-xs px-2 py-0.5 rounded-full surface-card border border-[var(--border-subtle)] font-mono font-bold">
+                <span className="text-xs px-2 py-0.5 rounded-full surface-card border border-[var(--border-subtle)] font-mono font-semibold">
                   {inspectedSphere.hebrew} = {inspectedSphere.hebrewGematria}
                 </span>
                 {inspectedSphere.mysticNumber > 0 && (
-                  <span className="text-xs px-2 py-0.5 rounded-full pill-indigo font-mono font-bold">
+                  <span className="text-xs px-2 py-0.5 rounded-full pill-indigo font-mono font-semibold">
                     神秘三角數 T({inspectedSphere.number}) = {inspectedSphere.mysticNumber}
                   </span>
                 )}
               </div>
-              <p className="text-xs sm:text-[13.5px] text-[var(--text-main)] leading-relaxed font-medium">
+              <p className="text-[13px] sm:text-[13.5px] text-[var(--text-main)] leading-[1.8] font-medium">
                 {inspectedSphere.essence}
               </p>
-              <div className="text-[11.5px] text-[var(--text-muted)] pt-1 border-t border-[var(--border-subtle)]/70">
+              <div className="text-[length:var(--type-meta)] text-[var(--text-muted)] pt-1 border-t border-[var(--border-subtle)]/70">
                 <strong className="tone-gold">✦ 靈性異象（Liber 777 Col XLV）：</strong>
                 {inspectedSphere.spiritualExperience}
               </div>
@@ -1534,7 +1534,7 @@ export function KabbalahTreeVisualizer({ cards }: KabbalahTreeVisualizerProps) {
                 {report.sphereCardMap[inspectedSphere.id]!.map((lbl) => (
                   <span
                     key={lbl}
-                    className="text-[11.5px] px-2.5 py-1 rounded-full pill-cinnabar font-bold"
+                    className="text-[length:var(--type-meta)] px-2.5 py-1 rounded-full pill-cinnabar font-semibold"
                   >
                     ✦ {lbl}
                   </span>
@@ -1544,7 +1544,7 @@ export function KabbalahTreeVisualizer({ cards }: KabbalahTreeVisualizerProps) {
 
             {/* Liber 777 Four Color Scales Grid with Authentic Quartered/Flecked/Rayed Swatches */}
             <div className="space-y-1.5">
-              <div className="text-[11.5px] font-bold text-[var(--text-muted)] flex items-center gap-1">
+              <div className="text-[length:var(--type-meta)] font-semibold text-[var(--text-muted)] flex items-center gap-1">
                 <Palette className="w-3.5 h-3.5 tone-gold" />
                 Liber 777 四世界色階（Col XV–XVIII）
               </div>
@@ -1628,25 +1628,25 @@ export function KabbalahTreeVisualizer({ cards }: KabbalahTreeVisualizerProps) {
             </div>
 
             <div className="surface-elevated rounded-xl p-3.5 border-l-3 border-[var(--accent-jade)] space-y-1">
-              <div className="text-xs font-bold tone-jade">盧里亞卡巴拉註解</div>
-              <p className="text-xs sm:text-[13px] text-[var(--text-main)]/95 leading-relaxed">
+              <div className="text-xs font-semibold tone-jade">盧里亞卡巴拉註解</div>
+              <p className="text-[13px] sm:text-[13px] text-[var(--text-main)]/95 leading-[1.8]">
                 {inspectedSphere.lurianicNote}
               </p>
             </div>
 
             <div className="editorial-callout callout-cinnabar !p-3.5 space-y-1">
-              <div className="text-xs font-bold tone-cinnabar flex items-center gap-1.5">
+              <div className="text-xs font-semibold tone-cinnabar flex items-center gap-1.5">
                 <ShieldAlert className="w-3.5 h-3.5" />
                 逆樹殼層陰影（Qliphoth · Col VIII）：{inspectedSphere.qliphothName}
               </div>
-              <p className="text-xs text-[var(--text-main)]/90 leading-relaxed">
+              <p className="text-[13px] text-[var(--text-main)]/90 leading-[1.8]">
                 {inspectedSphere.qliphothShadow}
               </p>
             </div>
 
             {connectedPathsForSphere.length > 0 && (
               <div className="space-y-2">
-                <div className="text-xs font-bold text-[var(--text-muted)]">
+                <div className="text-xs font-semibold text-[var(--text-muted)]">
                   與此質點相連之希伯來路徑（共 {connectedPathsForSphere.length} 條，點擊切換）：
                 </div>
                 <div className="flex flex-wrap gap-1.5">
@@ -1659,7 +1659,7 @@ export function KabbalahTreeVisualizer({ cards }: KabbalahTreeVisualizerProps) {
                         key={p.pathNumber}
                         type="button"
                         onClick={() => setModalTarget({ kind: "path", pathNumber: p.pathNumber })}
-                        className={`px-2.5 py-1 rounded-xl text-[11.5px] font-bold border cursor-pointer transition-colors hover:border-[var(--accent-gold)] ${
+                        className={`px-2.5 py-1 rounded-xl text-[length:var(--type-meta)] font-semibold border cursor-pointer transition-colors hover:border-[var(--accent-gold)] ${
                           isActive
                             ? "pill-cinnabar border-[var(--accent-cinnabar)]"
                             : "surface-elevated border-[var(--border-subtle)] text-[var(--text-main)]"
@@ -1703,7 +1703,7 @@ export function KabbalahTreeVisualizer({ cards }: KabbalahTreeVisualizerProps) {
                   key={pr.value}
                   type="button"
                   onClick={() => setGematriaInput(pr.value)}
-                  className={`px-2 py-1 rounded-lg text-xs font-bold cursor-pointer transition-colors ${
+                  className={`px-2 py-1 rounded-lg text-xs font-semibold cursor-pointer transition-colors ${
                     gematriaInput === pr.value
                       ? "pill-gold border border-[var(--accent-gold)]"
                       : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -1717,25 +1717,25 @@ export function KabbalahTreeVisualizer({ cards }: KabbalahTreeVisualizerProps) {
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
             <div className="surface-elevated rounded-xl p-2.5 border border-[var(--accent-gold)]/45">
-              <div className="text-[11.5px] text-[var(--text-muted)]">標準值 Hechrachi</div>
+              <div className="text-[length:var(--type-meta)] text-[var(--text-muted)]">標準值 Hechrachi</div>
               <div className="font-mono font-bold text-xl tone-gold">
                 {gematriaResult.standard}
               </div>
             </div>
             <div className="surface-elevated rounded-xl p-2.5 border border-[var(--border-subtle)]">
-              <div className="text-[11.5px] text-[var(--text-muted)]">尾字母大值 Gadol</div>
+              <div className="text-[length:var(--type-meta)] text-[var(--text-muted)]">尾字母大值 Gadol</div>
               <div className="font-mono font-bold text-xl text-[var(--text-main)]">
                 {gematriaResult.gadol}
               </div>
             </div>
             <div className="surface-elevated rounded-xl p-2.5 border border-[var(--border-subtle)]">
-              <div className="text-[11.5px] text-[var(--text-muted)]">縮減值 Katan / 根</div>
+              <div className="text-[length:var(--type-meta)] text-[var(--text-muted)]">縮減值 Katan / 根</div>
               <div className="font-mono font-bold text-xl tone-indigo">
                 {gematriaResult.katan} / {gematriaResult.digitalRoot}
               </div>
             </div>
             <div className="surface-elevated rounded-xl p-2.5 border border-[var(--border-subtle)]">
-              <div className="text-[11.5px] text-[var(--text-muted)]">Atbash 鏡像密文</div>
+              <div className="text-[length:var(--type-meta)] text-[var(--text-muted)]">Atbash 鏡像密文</div>
               <div className="font-mono font-bold text-base tone-jade truncate">
                 {gematriaResult.atbash || "—"}
               </div>
@@ -1749,7 +1749,7 @@ export function KabbalahTreeVisualizer({ cards }: KabbalahTreeVisualizerProps) {
 
           {gematriaResult.breakdown.length > 0 && (
             <div className="space-y-1.5">
-              <div className="text-[11.5px] font-bold text-[var(--text-muted)]">
+              <div className="text-[length:var(--type-meta)] font-semibold text-[var(--text-muted)]">
                 逐字拆解（希伯來由右至左書寫，此處依輸入序顯示）：
               </div>
               <div className="flex flex-wrap gap-1.5">
@@ -1760,7 +1760,7 @@ export function KabbalahTreeVisualizer({ cards }: KabbalahTreeVisualizerProps) {
                   >
                     <div className="font-mono text-base font-bold tone-gold">{b.char}</div>
                     <div className="text-xs text-[var(--text-muted)]">{b.name}</div>
-                    <div className="text-[11.5px] font-mono font-bold text-[var(--text-main)]">
+                    <div className="text-[length:var(--type-meta)] font-mono font-semibold text-[var(--text-main)]">
                       {b.standard}
                       {b.gadol !== b.standard ? ` (${b.gadol})` : ""}
                     </div>
@@ -1772,7 +1772,7 @@ export function KabbalahTreeVisualizer({ cards }: KabbalahTreeVisualizerProps) {
 
           {gematriaResult.resonances.length > 0 && (
             <div className="space-y-2">
-              <div className="text-xs font-bold tone-gold">✦ 聖典數秘共振詞條</div>
+              <div className="text-xs font-semibold tone-gold">✦ 聖典數秘共振詞條</div>
               <div className="space-y-1.5">
                 {gematriaResult.resonances.map((r) => (
                   <div
@@ -1780,11 +1780,11 @@ export function KabbalahTreeVisualizer({ cards }: KabbalahTreeVisualizerProps) {
                     className="surface-elevated rounded-xl p-3 border border-[var(--border-subtle)] flex items-start justify-between gap-2"
                   >
                     <div className="space-y-0.5">
-                      <div className="text-xs font-bold text-[var(--text-main)]">
+                      <div className="text-xs font-semibold text-[var(--text-main)]">
                         {r.hebrew} · {r.transliteration}（{r.zhName}）＝{" "}
                         <span className="font-mono tone-gold">{r.standard}</span>
                       </div>
-                      <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
+                      <p className="text-[13px] text-[var(--text-muted)] leading-[1.8]">
                         {r.meaning}
                       </p>
                     </div>
@@ -1798,7 +1798,7 @@ export function KabbalahTreeVisualizer({ cards }: KabbalahTreeVisualizerProps) {
                             id: r.linkedSephirahId as SephirahId,
                           });
                         }}
-                        className="px-2.5 py-1 rounded-lg pill-indigo text-xs font-bold cursor-pointer shrink-0"
+                        className="px-2.5 py-1 rounded-lg pill-indigo text-xs font-semibold cursor-pointer shrink-0"
                       >
                         看質點 →
                       </button>

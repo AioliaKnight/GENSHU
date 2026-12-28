@@ -44,7 +44,7 @@ export function ProWorkbenchBar({
       <div className="hidden print:flex items-center justify-between gap-4 mb-5 pb-3 border-b border-[#3c6e67]/45">
         <div className="space-y-1">
           <BrandLockup size="md" variant="white" />
-          <div className="text-[11.5px] font-serif-editorial text-[#595249] tracking-[0.08em]">
+          <div className="text-[length:var(--type-meta)] font-serif-editorial text-[#595249] tracking-[0.08em]">
             {studioSignature.trim()
               ? `${studioSignature.trim()} · 專屬命理顧問卷宗`
               : "NATAL MONOGRAPH · REPORT 本命星紀"}
@@ -54,7 +54,7 @@ export function ProWorkbenchBar({
           <div className="font-serif-editorial text-sm font-bold text-[#211e1b]">
             命造：{userName} · {data.meta.targetYear} 流年卷
           </div>
-          <div className="text-[11.5px] font-mono text-[#595249]">
+          <div className="text-[length:var(--type-meta)] font-mono text-[#595249]">
             日柱 {dayPillar} · {data.ziwei.fiveElementsClass} · GENSHU.APP
           </div>
         </div>
@@ -82,7 +82,7 @@ export function ProWorkbenchBar({
             <button
               type="button"
               onClick={() => setExpanded((v) => !v)}
-              className="px-2.5 py-1.5 rounded-md btn-secondary text-[11.5px] font-semibold inline-flex items-center gap-1 cursor-pointer active:scale-95"
+              className="px-2.5 py-1.5 rounded-md btn-secondary text-[length:var(--type-meta)] font-semibold inline-flex items-center gap-1 cursor-pointer active:scale-95"
             >
               <NotebookPen className="w-3.5 h-3.5 tone-brand" />
               筆記／署名
@@ -103,7 +103,7 @@ export function ProWorkbenchBar({
                   <button
                     type="button"
                     onClick={onUpgradeClick}
-                    className="text-[11.5px] tone-cinnabar underline cursor-pointer"
+                    className="text-[length:var(--type-meta)] tone-cinnabar underline cursor-pointer"
                   >
                     升級 Master 生效
                   </button>
@@ -127,7 +127,7 @@ export function ProWorkbenchBar({
                   <NotebookPen className="w-3.5 h-3.5" />
                   「{userName}」專屬論命／覆盤備註（自動依生辰本機保存）
                 </span>
-                <span className="text-[11.5px] text-[var(--text-muted)] font-normal">
+                <span className="text-[length:var(--type-meta)] text-[var(--text-muted)] font-normal">
                   {clientNote.length} 字
                 </span>
               </label>

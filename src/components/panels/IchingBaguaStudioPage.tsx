@@ -527,14 +527,14 @@ export function IchingBaguaStudioPage({
             <h2 className="folio-title">
               東方易占整合工坊
             </h2>
-            <div className="text-[11.5px] text-[var(--text-muted)]">
+            <div className="text-[length:var(--type-meta)] text-[var(--text-muted)]">
               六爻納甲 · 河洛理數 · 梅花易數 · 64 卦全典 · 八卦羅盤
             </div>
           </div>
           <button
             type="button"
             onClick={() => setShowMethodCompare((v) => !v)}
-            className="btn-ghost-utility rounded-lg px-2.5 py-1.5 text-[11.5px] font-semibold inline-flex items-center gap-1 shrink-0 cursor-pointer"
+            className="btn-ghost-utility rounded-lg px-2.5 py-1.5 text-[length:var(--type-meta)] font-semibold inline-flex items-center gap-1 shrink-0 cursor-pointer"
           >
             <HelpCircle className="w-3.5 h-3.5 tone-gold" />
             <span>{showMethodCompare ? "收合五法定位" : "怎麼選？五大體系對照"}</span>
@@ -609,19 +609,19 @@ export function IchingBaguaStudioPage({
                   }`}
                 >
                   <div className="flex items-center justify-between gap-1">
-                    <span className="font-bold text-[12px] text-[var(--text-main)]">
+                    <span className="font-semibold text-[12px] text-[var(--text-main)]">
                       {g.title}
                     </span>
                     {isCurrent && (
-                      <span className="text-[11.5px] font-semibold text-[var(--accent-brand)]">
+                      <span className="text-[length:var(--type-meta)] font-semibold text-[var(--accent-brand)]">
                         檢視中
                       </span>
                     )}
                   </div>
-                  <p className="text-[11.5px] text-[var(--text-secondary)] leading-relaxed">
+                  <p className="text-[13px] text-[var(--text-secondary)] leading-[1.8]">
                     {g.bestFor}
                   </p>
-                  <p className="text-xs text-[var(--text-muted)] leading-relaxed">
+                  <p className="text-[13px] text-[var(--text-muted)] leading-[1.8]">
                     {g.difference}
                   </p>
                 </button>

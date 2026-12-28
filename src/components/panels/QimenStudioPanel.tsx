@@ -275,7 +275,7 @@ export function QimenStudioPanel({ bazi }: { bazi: BaziResult }) {
                   <button
                     type="button"
                     onClick={() => setSelectedPalaceNum(dayPalaceObj.palaceNum)}
-                    className="px-2 py-0.5 rounded-md pill-indigo text-[11.5px] font-bold cursor-pointer"
+                    className="px-2 py-0.5 rounded-md pill-indigo text-[11.5px] font-semibold cursor-pointer"
                   >
                     日干(我)：{dayPalaceObj.palaceName}
                   </button>
@@ -284,7 +284,7 @@ export function QimenStudioPanel({ bazi }: { bazi: BaziResult }) {
                   <button
                     type="button"
                     onClick={() => setSelectedPalaceNum(timePalaceObj.palaceNum)}
-                    className="px-2 py-0.5 rounded-md pill-cinnabar text-[11.5px] font-bold cursor-pointer"
+                    className="px-2 py-0.5 rounded-md pill-cinnabar text-[11.5px] font-semibold cursor-pointer"
                   >
                     時干(事)：{timePalaceObj.palaceName}
                   </button>
@@ -326,7 +326,7 @@ export function QimenStudioPanel({ bazi }: { bazi: BaziResult }) {
                   const nextFocus = analyzeQimenInquiry(board, key);
                   setSelectedPalaceNum(nextFocus.primaryPalaceNum);
                 }}
-                className={`min-h-[38px] px-2.5 py-1.5 rounded-lg text-[11.5px] font-bold cursor-pointer touch-manipulation active:scale-[0.98] transition-all border text-center ${
+                className={`min-h-[40px] px-2.5 py-1.5 rounded-lg text-[11.5px] font-semibold cursor-pointer touch-manipulation active:scale-[0.98] transition-all border text-center ${
                   inquiryTopic === key
                     ? "pill-gold border-[var(--accent-gold)]"
                     : "surface-elevated border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -357,7 +357,7 @@ export function QimenStudioPanel({ bazi }: { bazi: BaziResult }) {
               <button
                 type="button"
                 onClick={() => setSelectedPalaceNum(yongShen.primaryPalaceNum)}
-                className="px-2 py-0.5 rounded-md pill-gold text-xs font-bold cursor-pointer"
+                className="px-2 py-0.5 rounded-md pill-gold text-xs font-semibold cursor-pointer"
               >
                 定位主用神：{yongShen.primaryPalaceName}
               </button>
@@ -365,7 +365,7 @@ export function QimenStudioPanel({ bazi }: { bazi: BaziResult }) {
                 <button
                   type="button"
                   onClick={() => setSelectedPalaceNum(yongShen.secondaryPalaceNum!)}
-                  className="px-2 py-0.5 rounded-md pill-indigo text-xs font-bold cursor-pointer"
+                  className="px-2 py-0.5 rounded-md pill-indigo text-xs font-semibold cursor-pointer"
                 >
                   輔助：{yongShen.secondaryPalaceName}
                 </button>
@@ -414,7 +414,7 @@ export function QimenStudioPanel({ bazi }: { bazi: BaziResult }) {
                         : "surface-elevated/85 border-[var(--border-strong)]/60 hover:border-[var(--accent-gold)]"
                     }`}
                   >
-                    <div className="text-[11.5px] font-bold tone-gold">中五宮（寄坤二）</div>
+                    <div className="text-[11.5px] font-semibold tone-gold">中五宮（寄坤二）</div>
                     <div className="space-y-0.5">
                       <div className="font-serif-editorial font-bold text-sm sm:text-base tone-cinnabar">
                         {board.dunType} {board.juNumber} 局
@@ -450,32 +450,32 @@ export function QimenStudioPanel({ bazi }: { bazi: BaziResult }) {
                     <span className="font-bold tone-indigo truncate">{p.deity}</span>
                     <div className="flex items-center gap-0.5 shrink-0">
                       {yongShen.primaryPalaceNum === p.palaceNum && (
-                        <span className="px-1 rounded pill-gold font-bold text-xs" title={`問事主用神：${yongShen.primarySymbol}`}>
+                        <span className="px-1 rounded pill-gold font-semibold text-xs" title={`問事主用神：${yongShen.primarySymbol}`}>
                           用
                         </span>
                       )}
                       {p.isDayStemPalace && (
-                        <span className="px-1 rounded pill-indigo font-bold text-xs" title="日干落宮（自己）">
+                        <span className="px-1 rounded pill-indigo font-semibold text-xs" title="日干落宮（自己）">
                           日
                         </span>
                       )}
                       {p.isTimeStemPalace && (
-                        <span className="px-1 rounded pill-cinnabar font-bold text-xs" title="時干落宮（所問事）">
+                        <span className="px-1 rounded pill-cinnabar font-semibold text-xs" title="時干落宮（所問事）">
                           時
                         </span>
                       )}
                       {p.isZhiFu && (
-                        <span className="px-1 rounded pill-gold font-bold text-xs" title="值符星落宮">
+                        <span className="px-1 rounded pill-gold font-semibold text-xs" title="值符星落宮">
                           符
                         </span>
                       )}
                       {p.isZhiShi && (
-                        <span className="px-1 rounded pill-jade font-bold text-xs" title="值使門落宮">
+                        <span className="px-1 rounded pill-jade font-semibold text-xs" title="值使門落宮">
                           使
                         </span>
                       )}
                       {p.isHorse && (
-                        <span className="px-1 rounded pill-indigo font-bold text-xs" title="時支驛馬">
+                        <span className="px-1 rounded pill-indigo font-semibold text-xs" title="時支驛馬">
                           馬
                         </span>
                       )}
@@ -490,7 +490,7 @@ export function QimenStudioPanel({ bazi }: { bazi: BaziResult }) {
                   {/* Row 2: Nine Star + Heaven/Carried Stem */}
                   <div className="flex items-center justify-between gap-1 text-[11.5px] pt-1">
                     <span className="text-[var(--text-muted)] font-semibold truncate">{p.star}</span>
-                    <span className="font-mono font-bold text-xs text-[var(--text-main)] shrink-0">
+                    <span className="font-mono font-semibold text-xs text-[var(--text-main)] shrink-0">
                       {p.heavenStem}
                       {p.carriedStem && (
                         <sup className="text-xs tone-gold ml-0.5" title={`天禽寄干：${p.carriedStem}`}>
@@ -509,7 +509,7 @@ export function QimenStudioPanel({ bazi }: { bazi: BaziResult }) {
                     >
                       {p.door}
                     </span>
-                    <span className="font-mono text-xs font-bold text-[var(--text-muted)]">
+                    <span className="font-mono text-xs font-semibold text-[var(--text-muted)]">
                       {p.earthStem}
                     </span>
                   </div>
@@ -523,22 +523,22 @@ export function QimenStudioPanel({ bazi }: { bazi: BaziResult }) {
                       {(p.jiuDun?.length || p.jiXing || p.menPo || p.ruMu) && (
                         <div className="flex items-center gap-0.5 shrink-0">
                           {p.jiuDun?.slice(0, 2).map((d) => (
-                            <span key={d} className="text-[11.5px] px-1 py-[0.5px] rounded pill-jade font-bold leading-tight">
+                            <span key={d} className="text-[11.5px] px-1 py-[0.5px] rounded pill-jade font-semibold leading-tight">
                               {d}
                             </span>
                           ))}
                           {p.jiXing && (
-                            <span className="text-[11.5px] px-1 py-[0.5px] rounded pill-cinnabar font-bold leading-tight">
+                            <span className="text-[11.5px] px-1 py-[0.5px] rounded pill-cinnabar font-semibold leading-tight">
                               擊刑
                             </span>
                           )}
                           {p.menPo && (
-                            <span className="text-[11.5px] px-1 py-[0.5px] rounded pill-cinnabar font-bold leading-tight">
+                            <span className="text-[11.5px] px-1 py-[0.5px] rounded pill-cinnabar font-semibold leading-tight">
                               門迫
                             </span>
                           )}
                           {p.ruMu && (
-                            <span className="text-[11.5px] px-1 py-[0.5px] rounded pill-gold font-bold leading-tight">
+                            <span className="text-[11.5px] px-1 py-[0.5px] rounded pill-gold font-semibold leading-tight">
                               入墓
                             </span>
                           )}
@@ -645,7 +645,7 @@ export function QimenStudioPanel({ bazi }: { bazi: BaziResult }) {
 
           {/* Door × Star × Deity 3-Layer Breakdown */}
           <div className="space-y-1.5 rounded-xl p-3 surface-elevated border border-[var(--border-subtle)]">
-            <div className="text-[11.5px] font-bold tone-gold flex items-center gap-1">
+            <div className="text-[11.5px] font-semibold tone-gold flex items-center gap-1">
               <Sparkles className="w-3.5 h-3.5" />
               門・星・神三層原典解析
             </div>
@@ -680,7 +680,7 @@ export function QimenStudioPanel({ bazi }: { bazi: BaziResult }) {
                   key={k}
                   type="button"
                   onClick={() => setTopic(k)}
-                  className={`min-h-[38px] py-1.5 rounded-lg font-bold inline-flex items-center justify-center gap-1 cursor-pointer touch-manipulation transition-all ${
+                  className={`min-h-[40px] py-1.5 rounded-lg font-bold inline-flex items-center justify-center gap-1 cursor-pointer touch-manipulation transition-all ${
                     topic === k ? "btn-imperial" : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
                   }`}
                 >

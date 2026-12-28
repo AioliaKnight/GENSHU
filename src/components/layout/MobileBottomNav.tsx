@@ -482,14 +482,14 @@ export function MobileBottomNav({
         <div className="min-w-0 flex-1">
           <div className="flex items-center justify-between gap-1">
             <span
-              className={`font-serif-editorial text-[12.5px] font-bold leading-snug tracking-wide truncate ${
+              className={`font-serif-editorial text-[12.5px] font-semibold leading-snug tracking-wide truncate ${
                 active ? "tone-brand" : "text-[var(--text-main)]"
               }`}
             >
               {item.label}
             </span>
             {active && (
-              <span className="text-[11.5px] px-1.5 py-0.5 rounded pill-brand font-bold shrink-0">
+              <span className="text-[length:var(--type-meta)] px-1.5 py-0.5 rounded pill-brand font-semibold shrink-0">
                 閱覽中
               </span>
             )}
@@ -623,10 +623,10 @@ export function MobileBottomNav({
                     <div key={sec.title} className="space-y-2">
                       <div className="flex items-baseline justify-between gap-2 px-0.5">
                         <div className="flex items-center gap-1.5">
-                          <span className="text-[11.5px] font-display-latin font-bold tracking-[0.12em] tone-gold">
+                          <span className="text-[length:var(--type-meta)] font-display-latin font-semibold tracking-[0.12em] tone-gold">
                             {sec.code}
                           </span>
-                          <span className="font-serif-editorial text-xs font-bold tracking-[0.08em] text-[var(--text-main)]">
+                          <span className="font-serif-editorial text-xs font-semibold tracking-[0.08em] text-[var(--text-main)]">
                             {sec.title}
                           </span>
                         </div>
@@ -661,7 +661,7 @@ export function MobileBottomNav({
                         <button
                           type="button"
                           onClick={() => runQuickAction(onOpenTour)}
-                          className="flex-1 reading-well min-h-[54px] py-2.5 px-2 flex flex-col items-center justify-center gap-1 text-[11.5px] font-semibold text-[var(--text-main)] cursor-pointer touch-manipulation active:scale-95"
+                          className="flex-1 reading-well min-h-[54px] py-2.5 px-2 flex flex-col items-center justify-center gap-1 text-[length:var(--type-meta)] font-semibold text-[var(--text-main)] cursor-pointer touch-manipulation active:scale-95"
                         >
                           <HelpCircle className="w-4 h-4 tone-brand" />
                           <span>新手導覽</span>
@@ -671,7 +671,7 @@ export function MobileBottomNav({
                         <button
                           type="button"
                           onClick={() => runQuickAction(onOpenGlossary)}
-                          className="flex-1 reading-well min-h-[54px] py-2.5 px-2 flex flex-col items-center justify-center gap-1 text-[11.5px] font-semibold text-[var(--text-main)] cursor-pointer touch-manipulation active:scale-95"
+                          className="flex-1 reading-well min-h-[54px] py-2.5 px-2 flex flex-col items-center justify-center gap-1 text-[length:var(--type-meta)] font-semibold text-[var(--text-main)] cursor-pointer touch-manipulation active:scale-95"
                         >
                           <BookMarked className="w-4 h-4 tone-gold" />
                           <span>典籍百科</span>
@@ -681,7 +681,7 @@ export function MobileBottomNav({
                         <button
                           type="button"
                           onClick={() => runQuickAction(onToggleTheme)}
-                          className="flex-1 reading-well min-h-[54px] py-2.5 px-2 flex flex-col items-center justify-center gap-1 text-[11.5px] font-semibold text-[var(--text-main)] cursor-pointer touch-manipulation active:scale-95"
+                          className="flex-1 reading-well min-h-[54px] py-2.5 px-2 flex flex-col items-center justify-center gap-1 text-[length:var(--type-meta)] font-semibold text-[var(--text-main)] cursor-pointer touch-manipulation active:scale-95"
                         >
                           {isYin ? (
                             <Sun className="w-4 h-4 tone-gold" />
@@ -698,10 +698,10 @@ export function MobileBottomNav({
                     <div key={grp.id} className="space-y-2">
                       <div className="flex items-baseline justify-between gap-2 px-0.5">
                         <div className="flex items-center gap-1.5">
-                          <span className="text-[11.5px] font-display-latin font-bold tracking-[0.12em] tone-gold">
+                          <span className="text-[length:var(--type-meta)] font-display-latin font-semibold tracking-[0.12em] tone-gold">
                             {grp.code}
                           </span>
-                          <span className="font-serif-editorial text-xs font-bold tracking-[0.08em] text-[var(--text-main)]">
+                          <span className="font-serif-editorial text-xs font-semibold tracking-[0.08em] text-[var(--text-main)]">
                             {grp.group}
                           </span>
                         </div>
@@ -758,7 +758,7 @@ export function MobileBottomNav({
                 }`}
               />
             </span>
-            <span className="relative z-10 font-serif-editorial text-[11.5px] leading-none tracking-[0.06em]">
+            <span className="relative z-10 font-serif-editorial text-[length:var(--type-meta)] leading-none tracking-[0.06em]">
               首頁
             </span>
           </Link>
@@ -799,7 +799,7 @@ export function MobileBottomNav({
                     <ChevronUp className="w-2.5 h-2.5 absolute -top-1.5 -right-2.5 tone-brand" />
                   )}
                 </span>
-                <span className="relative z-10 font-serif-editorial text-[11.5px] leading-none tracking-[0.06em]">
+                <span className="relative z-10 font-serif-editorial text-[length:var(--type-meta)] leading-none tracking-[0.06em]">
                   {shortLabel}
                 </span>
               </button>
@@ -834,7 +834,7 @@ export function MobileBottomNav({
                 <ChevronUp className="w-2.5 h-2.5 absolute -top-1.5 -right-2.5 tone-brand" />
               )}
             </span>
-            <span className="relative z-10 font-serif-editorial text-[11.5px] leading-none tracking-[0.06em]">
+            <span className="relative z-10 font-serif-editorial text-[length:var(--type-meta)] leading-none tracking-[0.06em]">
               全卷工坊
             </span>
           </button>

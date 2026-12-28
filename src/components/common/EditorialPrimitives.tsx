@@ -172,7 +172,7 @@ export function SegmentedTabs<T extends string>({
             tabIndex={active ? 0 : -1}
             onKeyDown={(e) => handleKeyDown(e, idx)}
             onClick={() => onChange(item.key)}
-            className={`min-h-[38px] sm:min-h-[34px] px-3 py-1.5 rounded-md font-semibold inline-flex items-center gap-1.5 cursor-pointer touch-manipulation btn-tactile ${
+            className={`min-h-[40px] sm:min-h-[34px] px-3 py-1.5 rounded-md font-semibold inline-flex items-center gap-1.5 cursor-pointer touch-manipulation btn-tactile ${
               active
                 ? "btn-imperial"
                 : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -218,11 +218,11 @@ export function MobileDisclosureSection({
       open={defaultOpen}
       className={`group surface-elevated rounded-xl border border-[var(--border-subtle)] overflow-hidden ${className}`}
     >
-      <summary className="list-none [&::-webkit-details-marker]:hidden min-h-[44px] px-3.5 py-2.5 flex items-center justify-between gap-2 cursor-pointer touch-manipulation select-none text-xs sm:text-[13px] font-bold text-[var(--text-main)]">
+      <summary className="list-none [&::-webkit-details-marker]:hidden min-h-[44px] px-3.5 py-2.5 flex items-center justify-between gap-2 cursor-pointer touch-manipulation select-none text-xs sm:text-[13px] font-semibold text-[var(--text-main)]">
         <span className="inline-flex items-center gap-2 min-w-0">
           <span className="truncate">{title}</span>
           {badge && (
-            <span className="px-1.5 py-0.5 rounded tier-tag-static text-[11.5px] font-mono shrink-0">
+            <span className="px-1.5 py-0.5 rounded tier-tag-static text-[length:var(--type-meta)] font-mono shrink-0">
               {badge}
             </span>
           )}
@@ -306,7 +306,7 @@ export function SongVermilionChop({
   size?: "sm" | "md";
   className?: string;
 }) {
-  const box = size === "md" ? "w-6 h-6 text-[12px]" : "w-5 h-5 text-[11.5px]";
+  const box = size === "md" ? "w-6 h-6 text-[12px]" : "w-5 h-5 text-[length:var(--type-meta)]";
   return (
     <span
       aria-hidden="true"
@@ -358,7 +358,7 @@ export function SongExhibitionPlate({
         />
         <SongCornerMarks size="sm" />
       </div>
-      <figcaption className="px-4 py-2.5 border-t border-[var(--border-subtle)] bg-[var(--bg-card)]/90 flex flex-wrap items-center justify-between gap-2 text-[11.5px]">
+      <figcaption className="px-4 py-2.5 border-t border-[var(--border-subtle)] bg-[var(--bg-card)]/90 flex flex-wrap items-center justify-between gap-2 text-[length:var(--type-meta)]">
         <span className="font-mono font-semibold tracking-[0.14em] tone-gold uppercase">
           {plateNo}
         </span>
@@ -424,7 +424,7 @@ export function SongFolioRunningLine({
 }) {
   return (
     <div
-      className={`inline-flex items-center gap-2 text-[11.5px] font-serif-editorial font-semibold tracking-[0.16em] tone-gold ${className}`}
+      className={`inline-flex items-center gap-2 text-[length:var(--type-meta)] font-serif-editorial font-semibold tracking-[0.16em] tone-gold ${className}`}
     >
       <span className="w-3.5 h-[1.5px] bg-[var(--accent-brand)]/75 shrink-0" aria-hidden="true" />
       <span className="w-1 h-1 rotate-45 bg-[var(--accent-gold)]/85 shrink-0" aria-hidden="true" />
@@ -538,7 +538,7 @@ export function EmptyGalleryState({
           <h4 className="font-serif-editorial font-bold text-sm sm:text-base text-[var(--text-main)]">
             {title}
           </h4>
-          <p className="text-xs text-[var(--text-muted)] max-w-md mx-auto leading-relaxed">
+          <p className="text-[13px] text-[var(--text-muted)] max-w-md mx-auto leading-[1.8]">
             {description}
           </p>
         </div>
@@ -547,7 +547,7 @@ export function EmptyGalleryState({
             <button
               type="button"
               onClick={onAction}
-              className="min-h-[40px] px-4 py-2 rounded-xl btn-imperial text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer btn-tactile"
+              className="min-h-[40px] px-4 py-2 rounded-xl btn-imperial text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer btn-tactile"
             >
               {actionLabel}
             </button>

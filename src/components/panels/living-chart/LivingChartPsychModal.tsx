@@ -203,11 +203,11 @@ export function LivingChartPsychModal({
         <div className="px-4 py-3.5 sm:px-6 sm:py-4 border-b border-[var(--border-subtle)] bg-[var(--bg-card)] flex items-center justify-between gap-3">
           <div className="space-y-0.5 min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="pill-brand text-[11.5px] px-2.5 py-0.5 rounded-full font-bold inline-flex items-center gap-1">
+              <span className="pill-brand text-[length:var(--type-meta)] px-2.5 py-0.5 rounded-full font-semibold inline-flex items-center gap-1">
                 <Wind className="w-3 h-3" />
                 {actLabel}
               </span>
-              <span className="text-[11.5px] font-mono text-[var(--text-muted)] tabular-nums">
+              <span className="text-[length:var(--type-meta)] font-mono text-[var(--text-muted)] tabular-nums">
                 進度 {answeredTotal} / {totalQuestions} 題（{progressPct}%）· 清晰度 +{evaluation.irt.precisionGainPct}%
               </span>
             </div>
@@ -244,13 +244,13 @@ export function LivingChartPsychModal({
             /* ================= CALM INTRODUCTION & METHODOLOGY BRIEFING ================= */
             <div className="space-y-5">
               <div className="space-y-2">
-                <div className="text-[11.5px] tracking-[0.14em] tone-brand font-bold">
+                <div className="text-[length:var(--type-meta)] tracking-[0.14em] tone-brand font-semibold">
                   測前說明
                 </div>
                 <h2 className="font-serif-editorial text-xl sm:text-2xl font-bold text-[var(--text-main)] leading-snug">
                   為什麼活盤需要情境校準？
                 </h2>
-                <p className="text-xs sm:text-[13px] text-[var(--text-secondary)] leading-relaxed">
+                <p className="text-[13px] sm:text-[13px] text-[var(--text-secondary)] leading-[1.8]">
                   十脈本命描繪的是你出廠時的「先天性格底圖」，而真實人生會隨成長環境、工作歷練與壓力習慣逐漸調整。透過這套 {totalQuestions} 題生活情境選擇，系統會結合 <strong className="font-semibold text-[var(--text-main)]">五大人格傾向</strong> 與 <strong className="font-semibold text-[var(--text-main)]">性格認知習慣</strong>，把後天真實步調融入活盤，讓未來 30 天的節奏建議更貼近現在的你。
                 </p>
               </div>
@@ -258,41 +258,41 @@ export function LivingChartPsychModal({
               {/* 3-Act Structure Overview */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                 <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-3.5 space-y-1.5">
-                  <div className="flex items-center justify-between text-xs font-mono font-bold tone-brand">
+                  <div className="flex items-center justify-between text-xs font-mono font-semibold tone-brand">
                     <span>第一幕</span>
                     <span>{OCEAN_ITEMS.length} 題</span>
                   </div>
                   <div className="text-sm font-bold text-[var(--text-main)]">五大人格傾向</div>
-                  <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
+                  <p className="text-[13px] text-[var(--text-muted)] leading-[1.8]">
                     量測開放探索、秩序盡責、外向動能、關係宜人與情緒敏銳度，建立性格座標。
                   </p>
                 </div>
 
                 <div className="rounded-xl border border-[var(--accent-brand)]/45 bg-[var(--accent-brand-bg)]/55 p-3.5 space-y-1.5">
-                  <div className="flex items-center justify-between text-xs font-mono font-bold tone-brand">
+                  <div className="flex items-center justify-between text-xs font-mono font-semibold tone-brand">
                     <span>第二幕・核心升級</span>
                     <span>{JUNG8_ITEMS.length} 題</span>
                   </div>
                   <div className="text-sm font-bold text-[var(--text-main)]">MBTI × 榮格八維</div>
-                  <p className="text-[11.5px] text-[var(--text-secondary)] leading-relaxed">
+                  <p className="text-[13px] text-[var(--text-secondary)] leading-[1.8]">
                     涵蓋能量節律、感知直覺、思考價值與高壓陰影四大題型，交叉驗證 16 型與認知軸。
                   </p>
                 </div>
 
                 <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-3.5 space-y-1.5">
-                  <div className="flex items-center justify-between text-xs font-mono font-bold tone-gold">
+                  <div className="flex items-center justify-between text-xs font-mono font-semibold tone-gold">
                     <span>第三幕</span>
                     <span>{DECISION_ITEMS.length} 題</span>
                   </div>
                   <div className="text-sm font-bold text-[var(--text-main)]">決策與抗壓原型</div>
-                  <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
+                  <p className="text-[13px] text-[var(--text-muted)] leading-[1.8]">
                     透過職場、資源配置與壓力回彈情境，自動設定你的行動護欄與停損提醒。
                   </p>
                 </div>
               </div>
 
               {/* Practical Reassurance */}
-              <div className="rounded-xl reading-well border border-[var(--border-subtle)] p-3.5 grid grid-cols-1 sm:grid-cols-3 gap-3 text-[11.5px] text-[var(--text-secondary)]">
+              <div className="rounded-xl reading-well border border-[var(--border-subtle)] p-3.5 grid grid-cols-1 sm:grid-cols-3 gap-3 text-[length:var(--type-meta)] text-[var(--text-secondary)]">
                 <div className="flex items-start gap-2">
                   <Clock className="w-3.5 h-3.5 tone-brand mt-0.5 shrink-0" />
                   <span>全程約 3–5 分鐘，支援隨時中斷，下次開啟自動從斷點續答。</span>
@@ -338,8 +338,8 @@ export function LivingChartPsychModal({
                 <div className="rounded-xl border border-[var(--accent-jade)]/45 bg-[var(--accent-brand-bg)] px-4 py-3 flex items-start gap-2.5">
                   <CheckCircle2 className="w-4 h-4 tone-jade shrink-0 mt-0.5" />
                   <div className="space-y-0.5">
-                    <div className="text-xs font-bold text-[var(--text-main)]">{milestoneBanner.title}</div>
-                    <div className="text-[11.5px] text-[var(--text-secondary)]">{milestoneBanner.detail}</div>
+                    <div className="text-xs font-semibold text-[var(--text-main)]">{milestoneBanner.title}</div>
+                    <div className="text-[length:var(--type-meta)] text-[var(--text-secondary)]">{milestoneBanner.detail}</div>
                   </div>
                 </div>
               )}
@@ -371,7 +371,7 @@ export function LivingChartPsychModal({
                             <Sparkles className="w-3.5 h-3.5" />
                             五大人格・第 {pointer.index + 1} / {OCEAN_ITEMS.length} 題（維度 {item.domain}）
                           </span>
-                          <span className="text-[11.5px] font-mono text-[var(--text-muted)]">鍵盤 1–5 快選</span>
+                          <span className="text-[length:var(--type-meta)] font-mono text-[var(--text-muted)]">鍵盤 1–5 快選</span>
                         </div>
                         <h3 className="font-serif-editorial text-lg sm:text-xl font-bold text-[var(--text-main)] leading-relaxed">
                           「{item.prompt}」
@@ -387,7 +387,7 @@ export function LivingChartPsychModal({
                               <div className="font-mono text-base font-bold text-[var(--accent-brand)]">
                                 {opt.val}
                               </div>
-                              <div className="text-[11.5px] text-[var(--text-secondary)] mt-1">
+                              <div className="text-[length:var(--type-meta)] text-[var(--text-secondary)] mt-1">
                                 {opt.label}
                               </div>
                             </button>
@@ -409,11 +409,11 @@ export function LivingChartPsychModal({
                               <Brain className="w-3.5 h-3.5" />
                               MBTI × 榮格八維・第 {pointer.index + 1} / {JUNG8_ITEMS.length} 題
                             </span>
-                            <span className="pill-gold text-[11.5px] px-2 py-0.5 rounded-full font-semibold">
+                            <span className="pill-gold text-[length:var(--type-meta)] px-2 py-0.5 rounded-full font-semibold">
                               {qMeta.badge}
                             </span>
                           </div>
-                          <span className="text-[11.5px] font-mono text-[var(--text-muted)]">鍵盤 A / B 快選</span>
+                          <span className="text-[length:var(--type-meta)] font-mono text-[var(--text-muted)]">鍵盤 A / B 快選</span>
                         </div>
                         <h3 className="font-serif-editorial text-lg sm:text-xl font-bold text-[var(--text-main)] leading-relaxed">
                           {item.prompt}
@@ -432,11 +432,11 @@ export function LivingChartPsychModal({
                                   <span className="text-sm font-bold text-[var(--text-main)]">
                                     {choice}. {opt.label}
                                   </span>
-                                  <span className="rounded-md px-2 py-0.5 font-mono text-[11.5px] font-bold bg-[var(--accent-brand-bg)] tone-brand shrink-0">
+                                  <span className="rounded-md px-2 py-0.5 font-mono text-[length:var(--type-meta)] font-semibold bg-[var(--accent-brand-bg)] tone-brand shrink-0">
                                     {opt.fn} · {opt.pole}
                                   </span>
                                 </div>
-                                <p className="text-xs text-[var(--text-muted)] mt-1 leading-relaxed">
+                                <p className="text-[13px] text-[var(--text-muted)] mt-1 leading-[1.8]">
                                   {opt.sub}
                                 </p>
                               </button>
@@ -457,7 +457,7 @@ export function LivingChartPsychModal({
                             <Target className="w-3.5 h-3.5" />
                             決策與修復・第 {pointer.index + 1} / {DECISION_ITEMS.length} 題
                           </span>
-                          <span className="text-[11.5px] font-mono text-[var(--text-muted)]">鍵盤 1–4 快選</span>
+                          <span className="text-[length:var(--type-meta)] font-mono text-[var(--text-muted)]">鍵盤 1–4 快選</span>
                         </div>
                         <h3 className="font-serif-editorial text-lg sm:text-xl font-bold text-[var(--text-main)] leading-relaxed">
                           {item.prompt}
@@ -470,10 +470,10 @@ export function LivingChartPsychModal({
                               onClick={() => handleSelectDecision(item.id, item.dimension, opt.value)}
                               className="text-left rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card)] hover:border-[var(--accent-brand)] hover:bg-[var(--accent-brand-bg)] p-3.5 transition-colors duration-200 cursor-pointer active:scale-[0.99]"
                             >
-                              <div className="text-xs sm:text-sm font-bold text-[var(--text-main)]">
+                              <div className="text-xs sm:text-sm font-semibold text-[var(--text-main)]">
                                 {opt.value}. {opt.label}
                               </div>
-                              <div className="text-[11.5px] text-[var(--text-muted)] mt-1 leading-relaxed">
+                              <div className="text-[13px] text-[var(--text-muted)] mt-1 leading-[1.8]">
                                 {opt.detail}
                               </div>
                             </button>
@@ -485,7 +485,7 @@ export function LivingChartPsychModal({
 
                   {/* Live Micro Feedback */}
                   {lastFeedback && (
-                    <div className="rounded-xl reading-well px-3.5 py-2 text-[11.5px] text-[var(--text-secondary)] flex items-center gap-2">
+                    <div className="rounded-xl reading-well px-3.5 py-2 text-[length:var(--type-meta)] text-[var(--text-secondary)] flex items-center gap-2">
                       <CheckCircle2 className="w-3.5 h-3.5 tone-brand shrink-0" />
                       <span>{lastFeedback}</span>
                     </div>

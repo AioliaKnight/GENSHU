@@ -94,23 +94,23 @@ export function ZhuXiMovingFocusCard({
       {/* 1. 本局朱熹 0-6 變爻斷卦焦點卡 */}
       <div className="rounded-xl border border-[var(--accent-gold)]/50 bg-[var(--bg-reading-well)] p-3.5 sm:p-4 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-1.5 text-xs font-bold text-[var(--text-main)]">
+          <div className="flex items-center gap-1.5 text-xs font-semibold text-[var(--text-main)]">
             <Sparkles className="w-3.5 h-3.5 tone-gold shrink-0" />
             <span>
               {compact ? "周易本經・朱熹變爻對應斷辭" : "朱熹變占斷卦焦點（依 0～6 變爻自動取辭）"}
             </span>
           </div>
           <div className="flex items-center gap-1.5 flex-wrap">
-            <span className="px-2 py-0.5 rounded-full text-[11.5px] font-bold bg-[var(--accent-brand-bg)] text-[var(--accent-brand)] border border-[var(--accent-brand)]/35">
+            <span className="px-2 py-0.5 rounded-full text-[length:var(--type-meta)] font-semibold bg-[var(--accent-brand-bg)] text-[var(--accent-brand)] border border-[var(--accent-brand)]/35">
               主角：{zhuxiFocus.protagonist}
             </span>
-            <span className="px-2 py-0.5 rounded-full text-[11.5px] font-semibold bg-[var(--bg-card)] text-[var(--text-secondary)] border border-[var(--border-subtle)]">
+            <span className="px-2 py-0.5 rounded-full text-[length:var(--type-meta)] font-semibold bg-[var(--bg-card)] text-[var(--text-secondary)] border border-[var(--border-subtle)]">
               {movingLines.length} 個變爻
             </span>
           </div>
         </div>
 
-        <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+        <p className="text-[13px] text-[var(--text-secondary)] leading-[1.8]">
           {zhuxiFocus.quickRule}
         </p>
 
@@ -128,7 +128,7 @@ export function ZhuXiMovingFocusCard({
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-1.5 flex-wrap">
                   <span
-                    className={`px-1.5 py-0.5 rounded text-xs font-bold ${
+                    className={`px-1.5 py-0.5 rounded text-xs font-semibold ${
                       ref.role === "主看"
                         ? "bg-[var(--accent-cinnabar-bg)] tone-cinnabar"
                         : "bg-[var(--accent-gold-bg)] tone-gold"
@@ -136,11 +136,11 @@ export function ZhuXiMovingFocusCard({
                   >
                     {ref.role}
                   </span>
-                  <span className="text-xs font-bold text-[var(--text-main)]">{ref.label}</span>
+                  <span className="text-xs font-semibold text-[var(--text-main)]">{ref.label}</span>
                 </div>
                 {ref.tendencyTag && (
                   <span
-                    className={`px-1.5 py-0.5 rounded text-[11.5px] font-semibold ${tendencyBadgeClass(
+                    className={`px-1.5 py-0.5 rounded text-[length:var(--type-meta)] font-semibold ${tendencyBadgeClass(
                       ref.tendencyTag
                     )}`}
                   >
@@ -157,7 +157,7 @@ export function ZhuXiMovingFocusCard({
                   const entry = list[ref.lineNumber - 1];
                   if (entry?.xiaoXiang) {
                     return (
-                      <p className="font-serif-editorial text-xs tone-gold leading-relaxed">
+                      <p className="font-serif-editorial text-[13px] tone-gold leading-[1.8]">
                         《小象》：{entry.xiaoXiang}
                       </p>
                     );
@@ -165,7 +165,7 @@ export function ZhuXiMovingFocusCard({
                 }
                 if ((ref.kind === "用九" || ref.kind === "用六") && baseYong?.xiaoXiang) {
                   return (
-                    <p className="font-serif-editorial text-xs tone-gold leading-relaxed">
+                    <p className="font-serif-editorial text-[13px] tone-gold leading-[1.8]">
                       《小象》：{baseYong.xiaoXiang}
                     </p>
                   );
@@ -173,7 +173,7 @@ export function ZhuXiMovingFocusCard({
                 return null;
               })()}
               {ref.plainHint && (
-                <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+                <p className="text-[13px] text-[var(--text-secondary)] leading-[1.8]">
                   {ref.plainHint}
                 </p>
               )}
@@ -183,19 +183,19 @@ export function ZhuXiMovingFocusCard({
           {/* Auxiliary Reference (usually 變卦卦辭) */}
           {zhuxiFocus.auxiliaryRef && (
             <div className="rounded-lg p-2.5 bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)] space-y-1">
-              <div className="flex items-center gap-1.5 flex-wrap text-[11.5px]">
-                <span className="px-1.5 py-0.5 rounded text-[11.5px] font-semibold bg-[var(--bg-card)] text-[var(--text-muted)] border border-[var(--border-subtle)]">
+              <div className="flex items-center gap-1.5 flex-wrap text-[length:var(--type-meta)]">
+                <span className="px-1.5 py-0.5 rounded text-[length:var(--type-meta)] font-semibold bg-[var(--bg-card)] text-[var(--text-muted)] border border-[var(--border-subtle)]">
                   輔助參考
                 </span>
                 <span className="font-semibold text-[var(--text-main)]">
                   {zhuxiFocus.auxiliaryRef.label}
                 </span>
               </div>
-              <p className="font-serif-editorial text-xs sm:text-[13px] text-[var(--text-main)] leading-relaxed">
+              <p className="font-serif-editorial text-[13px] sm:text-[13px] text-[var(--text-main)] leading-[1.8]">
                 {zhuxiFocus.auxiliaryRef.originalText}
               </p>
               {zhuxiFocus.auxiliaryRef.plainHint && (
-                <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
+                <p className="text-[13px] text-[var(--text-muted)] leading-[1.8]">
                   {zhuxiFocus.auxiliaryRef.plainHint}
                 </p>
               )}
@@ -223,11 +223,11 @@ export function ZhuXiMovingFocusCard({
               />
               <div className="min-w-0 space-y-0.5">
                 <div className="flex items-center gap-1.5 flex-wrap">
-                  <span className="text-xs font-bold px-1.5 py-0.5 rounded bg-[var(--accent-brand-bg)] text-[var(--accent-brand)]">
+                  <span className="text-xs font-semibold px-1.5 py-0.5 rounded bg-[var(--accent-brand-bg)] text-[var(--accent-brand)]">
                     本卦
                   </span>
                   {zhuxiFocus.protagonist !== "變卦" && (
-                    <span className="text-[11.5px] font-semibold text-[var(--accent-brand)]">
+                    <span className="text-[length:var(--type-meta)] font-semibold text-[var(--accent-brand)]">
                       本局重心
                     </span>
                   )}
@@ -235,7 +235,7 @@ export function ZhuXiMovingFocusCard({
                 <div className="font-serif-editorial font-bold text-sm sm:text-base text-[var(--text-main)] truncate">
                   {baseHex.unicode} 第 {baseHex.kingWen} 卦・{baseHex.name}
                 </div>
-                <div className="text-[11.5px] text-[var(--text-muted)]">
+                <div className="text-[length:var(--type-meta)] text-[var(--text-muted)]">
                   {baseHex.upperTrigram}上{baseHex.lowerTrigram}下・{baseHex.palace}宮
                 </div>
               </div>
@@ -244,7 +244,7 @@ export function ZhuXiMovingFocusCard({
               <button
                 type="button"
                 onClick={() => onInspectHexagram(baseHex.kingWen)}
-                className="px-2.5 py-1 rounded-lg border border-[var(--border-subtle)] text-[11.5px] font-semibold text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:border-[var(--accent-brand)] cursor-pointer shrink-0"
+                className="px-2.5 py-1 rounded-lg border border-[var(--border-subtle)] text-[length:var(--type-meta)] font-semibold text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:border-[var(--accent-brand)] cursor-pointer shrink-0"
               >
                 詳讀本卦
               </button>
@@ -255,7 +255,7 @@ export function ZhuXiMovingFocusCard({
             <div className="font-serif-editorial font-semibold text-[var(--text-main)]">
               卦辭：{baseHex.guaCi}
             </div>
-            <div className="text-[11.5px] text-[var(--text-secondary)] leading-relaxed">
+            <div className="text-[13px] text-[var(--text-secondary)] leading-[1.8]">
               {baseHex.plainMeaning}
             </div>
           </div>
@@ -263,7 +263,7 @@ export function ZhuXiMovingFocusCard({
           <button
             type="button"
             onClick={() => setShowAllBaseLines((v) => !v)}
-            className="w-full flex items-center justify-between text-[11.5px] font-semibold text-[var(--text-secondary)] hover:text-[var(--text-main)] pt-0.5 cursor-pointer"
+            className="w-full flex items-center justify-between text-[length:var(--type-meta)] font-semibold text-[var(--text-secondary)] hover:text-[var(--text-main)] pt-0.5 cursor-pointer"
           >
             <span className="inline-flex items-center gap-1.5">
               <BookOpen className="w-3.5 h-3.5 text-[var(--accent-brand)]" />
@@ -298,18 +298,18 @@ export function ZhuXiMovingFocusCard({
                           第 {yao.line} 爻
                         </span>
                         {isMov && (
-                          <span className="px-1.5 py-0.5 rounded text-[11.5px] font-bold bg-[var(--accent-cinnabar-bg)] tone-cinnabar">
+                          <span className="px-1.5 py-0.5 rounded text-[length:var(--type-meta)] font-semibold bg-[var(--accent-cinnabar-bg)] tone-cinnabar">
                             變爻 {sym}
                           </span>
                         )}
                         {focusRole && (
-                          <span className="px-1.5 py-0.5 rounded text-[11.5px] font-bold bg-[var(--accent-gold-bg)] tone-gold">
+                          <span className="px-1.5 py-0.5 rounded text-[length:var(--type-meta)] font-semibold bg-[var(--accent-gold-bg)] tone-gold">
                             朱熹{focusRole}
                           </span>
                         )}
                       </div>
                       <span
-                        className={`px-1.5 py-0.5 rounded text-[11.5px] font-medium ${tendencyBadgeClass(
+                        className={`px-1.5 py-0.5 rounded text-[length:var(--type-meta)] font-medium ${tendencyBadgeClass(
                           yao.tendency
                         )}`}
                       >
@@ -331,12 +331,12 @@ export function ZhuXiMovingFocusCard({
                   }`}
                 >
                   <div className="flex items-center gap-1.5 mb-0.5">
-                    <span className="text-xs font-bold tone-gold">{baseYong.title}（六爻全變特例）</span>
+                    <span className="text-xs font-semibold tone-gold">{baseYong.title}（六爻全變特例）</span>
                   </div>
                   <p className="font-serif-editorial text-[12.5px] text-[var(--text-main)]">
                     {baseYong.text}
                   </p>
-                  <p className="text-[11.5px] text-[var(--text-muted)] mt-0.5">{baseYong.plainGuide}</p>
+                  <p className="text-[length:var(--type-meta)] text-[var(--text-muted)] mt-0.5">{baseYong.plainGuide}</p>
                 </div>
               )}
             </div>
@@ -361,18 +361,18 @@ export function ZhuXiMovingFocusCard({
                 />
                 <div className="min-w-0 space-y-0.5">
                   <div className="flex items-center gap-1.5 flex-wrap">
-                    <span className="text-xs font-bold px-1.5 py-0.5 rounded bg-[var(--accent-gold-bg)] tone-gold inline-flex items-center gap-1">
+                    <span className="text-xs font-semibold px-1.5 py-0.5 rounded bg-[var(--accent-gold-bg)] tone-gold inline-flex items-center gap-1">
                       <ArrowRight className="w-3 h-3" />
                       變卦（之卦）
                     </span>
                     {zhuxiFocus.protagonist === "變卦" && (
-                      <span className="text-[11.5px] font-semibold tone-gold">本局重心</span>
+                      <span className="text-[length:var(--type-meta)] font-semibold tone-gold">本局重心</span>
                     )}
                   </div>
                   <div className="font-serif-editorial font-bold text-sm sm:text-base text-[var(--text-main)] truncate">
                     {transformedHex.unicode} 第 {transformedHex.kingWen} 卦・{transformedHex.name}
                   </div>
-                  <div className="text-[11.5px] text-[var(--text-muted)]">
+                  <div className="text-[length:var(--type-meta)] text-[var(--text-muted)]">
                     {transformedHex.upperTrigram}上{transformedHex.lowerTrigram}下・{transformedHex.palace}宮
                   </div>
                 </div>
@@ -381,7 +381,7 @@ export function ZhuXiMovingFocusCard({
                 <button
                   type="button"
                   onClick={() => onInspectHexagram(transformedHex.kingWen)}
-                  className="px-2.5 py-1 rounded-lg border border-[var(--border-subtle)] text-[11.5px] font-semibold text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:border-[var(--accent-gold)] cursor-pointer shrink-0"
+                  className="px-2.5 py-1 rounded-lg border border-[var(--border-subtle)] text-[length:var(--type-meta)] font-semibold text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:border-[var(--accent-gold)] cursor-pointer shrink-0"
                 >
                   詳讀變卦
                 </button>
@@ -392,7 +392,7 @@ export function ZhuXiMovingFocusCard({
               <div className="font-serif-editorial font-semibold text-[var(--text-main)]">
                 卦辭：{transformedHex.guaCi}
               </div>
-              <div className="text-[11.5px] text-[var(--text-secondary)] leading-relaxed">
+              <div className="text-[13px] text-[var(--text-secondary)] leading-[1.8]">
                 {transformedHex.plainMeaning}
               </div>
             </div>
@@ -400,7 +400,7 @@ export function ZhuXiMovingFocusCard({
             <button
               type="button"
               onClick={() => setShowAllChangedLines((v) => !v)}
-              className="w-full flex items-center justify-between text-[11.5px] font-semibold text-[var(--text-secondary)] hover:text-[var(--text-main)] pt-0.5 cursor-pointer"
+              className="w-full flex items-center justify-between text-[length:var(--type-meta)] font-semibold text-[var(--text-secondary)] hover:text-[var(--text-main)] pt-0.5 cursor-pointer"
             >
               <span className="inline-flex items-center gap-1.5">
                 <BookOpen className="w-3.5 h-3.5 tone-gold" />
@@ -435,18 +435,18 @@ export function ZhuXiMovingFocusCard({
                             第 {yao.line} 爻・{title}
                           </span>
                           {isStatic && (movingLines.length === 4 || movingLines.length === 5) && (
-                            <span className="px-1.5 py-0.5 rounded text-[11.5px] font-bold bg-[var(--accent-brand-bg)] text-[var(--accent-brand)]">
+                            <span className="px-1.5 py-0.5 rounded text-[length:var(--type-meta)] font-semibold bg-[var(--accent-brand-bg)] text-[var(--accent-brand)]">
                               不變靜爻
                             </span>
                           )}
                           {focusRole && (
-                            <span className="px-1.5 py-0.5 rounded text-[11.5px] font-bold bg-[var(--accent-gold-bg)] tone-gold">
+                            <span className="px-1.5 py-0.5 rounded text-[length:var(--type-meta)] font-semibold bg-[var(--accent-gold-bg)] tone-gold">
                               朱熹{focusRole}
                             </span>
                           )}
                         </div>
                         <span
-                          className={`px-1.5 py-0.5 rounded text-[11.5px] font-medium ${tendencyBadgeClass(
+                          className={`px-1.5 py-0.5 rounded text-[length:var(--type-meta)] font-medium ${tendencyBadgeClass(
                             yao.tendency
                           )}`}
                         >

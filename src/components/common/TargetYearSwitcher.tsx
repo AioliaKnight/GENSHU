@@ -60,7 +60,7 @@ export function TargetYearSwitcher({
         title={`流年 ${targetYear}（點擊切換年份）`}
       >
         <CalendarDays className="w-3 h-3 tone-brand shrink-0 pointer-events-none" />
-        <span className="text-[11.5px] font-mono font-semibold tabular-nums leading-none pointer-events-none">
+        <span className="text-[length:var(--type-meta)] font-mono font-semibold tabular-nums leading-none pointer-events-none">
           {targetYear}
         </span>
         {loading ? (
@@ -90,7 +90,7 @@ export function TargetYearSwitcher({
   return (
     <div className="pt-2 border-t border-[var(--border-subtle)]/75 space-y-2">
       <div className="flex items-center justify-between gap-1.5">
-        <span className="text-xs font-bold tracking-[0.06em] text-[var(--text-muted)] inline-flex items-center gap-1">
+        <span className="text-xs font-semibold tracking-[0.06em] text-[var(--text-muted)] inline-flex items-center gap-1">
           <CalendarDays className="w-3 h-3 tone-brand shrink-0" />
           <span>流年年份</span>
         </span>
@@ -99,7 +99,7 @@ export function TargetYearSwitcher({
             type="button"
             onClick={() => onChangeYear(currentYear)}
             disabled={loading}
-            className="text-[11.5px] font-semibold tone-brand hover:underline inline-flex items-center gap-0.5 cursor-pointer disabled:opacity-50"
+            className="text-[length:var(--type-meta)] font-semibold tone-brand hover:underline inline-flex items-center gap-0.5 cursor-pointer disabled:opacity-50"
             title={`回到今年 (${currentYear})`}
           >
             <RotateCcw className="w-2.5 h-2.5" />
@@ -122,7 +122,7 @@ export function TargetYearSwitcher({
         </button>
 
         <div className="relative flex-1 min-w-0 h-7 rounded-lg surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] flex items-center justify-center gap-1 transition-colors">
-          <span className="text-[12px] font-mono font-bold tabular-nums text-[var(--text-main)] pointer-events-none">
+          <span className="text-[12px] font-mono font-semibold tabular-nums text-[var(--text-main)] pointer-events-none">
             {targetYear}
           </span>
           {loading ? (

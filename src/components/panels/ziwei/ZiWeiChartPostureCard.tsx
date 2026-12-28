@@ -43,7 +43,7 @@ export function ZiWeiChartPostureCard({
               {posture.archetype.tempoTag}
             </span>
           </div>
-          <p className="text-xs text-[var(--text-muted)] font-serif-editorial leading-relaxed">
+          <p className="text-[13px] text-[var(--text-muted)] font-serif-editorial leading-[1.8]">
             {posture.archetype.classicalBasis}
           </p>
         </div>
@@ -68,7 +68,7 @@ export function ZiWeiChartPostureCard({
       {/* Row 1: Archetype Summary + Strategy & LaiYin / Shen Transition */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 text-xs">
         <div className="lg:col-span-7 rounded-xl p-3.5 surface-elevated border border-[var(--border-subtle)] space-y-2 leading-[1.72]">
-          <div className="font-bold text-xs tone-gold flex items-center gap-1.5">
+          <div className="font-semibold text-xs tone-gold flex items-center gap-1.5">
             <Sparkles className="w-3.5 h-3.5 shrink-0" />
             格局骨架與破局策略
           </div>
@@ -153,9 +153,9 @@ export function ZiWeiChartPostureCard({
                       style={{ width: `${ax.score}%`, backgroundColor: barColor }}
                     />
                   </div>
-                  <span className="font-mono text-xs font-bold text-[var(--text-muted)]">{ax.score}</span>
+                  <span className="font-mono text-xs font-semibold text-[var(--text-muted)]">{ax.score}</span>
                 </div>
-                <p className="text-xs leading-[1.65] text-[var(--text-secondary)]">{ax.summary}</p>
+                <p className="text-[13px] leading-[1.8] text-[var(--text-secondary)]">{ax.summary}</p>
                 <div className="flex items-center gap-1.5 pt-1">
                   <button
                     type="button"
@@ -216,21 +216,21 @@ export function ZiWeiChartPostureCard({
                       >
                         {pat.name}
                       </Link>
-                      <span className={`tag-slip text-[11.5px] font-bold ${stPill}`}>
+                      <span className={`tag-slip text-[length:var(--type-meta)] font-semibold ${stPill}`}>
                         {pat.status}
                       </span>
                     </div>
-                    <span className="text-[11.5px] text-[var(--text-muted)]">{pat.source}</span>
+                    <span className="text-[length:var(--type-meta)] text-[var(--text-muted)]">{pat.source}</span>
                   </div>
                   <p className="text-[12px] leading-relaxed text-[var(--text-secondary)]">
                     「{pat.verse}」
                   </p>
                   {pat.brokenBy.length > 0 && (
-                    <div className="text-[11.5px] tone-cinnabar font-medium">
+                    <div className="text-[length:var(--type-meta)] tone-cinnabar font-medium">
                       破格煞忌：{pat.brokenBy.join("、")}
                     </div>
                   )}
-                  <div className="text-[11.5px] tone-jade leading-relaxed">
+                  <div className="text-[13px] tone-jade leading-[1.8]">
                     救應解方：{pat.remedyGuidance}
                   </div>
                 </div>
@@ -241,7 +241,7 @@ export function ZiWeiChartPostureCard({
       )}
 
             {/* Row 3: Annual Decadal × Yearly Tactical Callout */}
-      <div className="editorial-callout callout-gold space-y-1 text-xs leading-[1.72]">
+      <div className="editorial-callout callout-gold space-y-1 text-[13px] leading-[1.8]">
         <div className="font-bold tone-gold flex items-center gap-1.5">
           <Target className="w-3.5 h-3.5 shrink-0" />
           <span>{posture.annualPosture.headline}</span>

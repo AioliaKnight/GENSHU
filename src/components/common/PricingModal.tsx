@@ -124,7 +124,7 @@ export function PricingModal({
     >
       <div className="p-4 sm:p-5 space-y-5">
         {/* Trust & Brand Assurance Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-2 text-[11.5px] px-3.5 py-2.5 rounded-xl reading-well border border-[var(--border-subtle)]">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-[length:var(--type-meta)] px-3.5 py-2.5 rounded-xl reading-well border border-[var(--border-subtle)]">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[var(--text-muted)]">
             <span className="inline-flex items-center gap-1.5 font-semibold text-[var(--text-main)]">
               <Sparkles className="w-3.5 h-3.5 tone-brand" />
@@ -144,7 +144,7 @@ export function PricingModal({
             <button
               type="button"
               onClick={() => setShowSandboxHint((v) => !v)}
-              className="text-[11.5px] tone-brand font-bold inline-flex items-center gap-1 cursor-pointer hover:underline"
+              className="text-[length:var(--type-meta)] tone-brand font-semibold inline-flex items-center gap-1 cursor-pointer hover:underline"
             >
               <Info className="w-3.5 h-3.5" />
               開放體驗說明
@@ -153,7 +153,7 @@ export function PricingModal({
         </div>
 
         {showSandboxHint && !enforced && (
-          <div className="text-xs text-[var(--text-secondary)] surface-elevated rounded-xl p-3.5 leading-relaxed border border-[var(--accent-brand)]/35">
+          <div className="text-[13px] text-[var(--text-secondary)] surface-elevated rounded-xl p-3.5 leading-[1.8] border border-[var(--accent-brand)]/35">
             開放預覽期間，點擊任一方案即可體驗完整 Pro／Master 功能，不會產生扣款，也可隨時切回免費版。
           </div>
         )}
@@ -179,7 +179,7 @@ export function PricingModal({
             >
               <span>年繳方案</span>
               <span
-                className={`text-[11.5px] px-1.5 py-0.5 rounded-full font-bold ${
+                className={`text-[length:var(--type-meta)] px-1.5 py-0.5 rounded-full font-semibold ${
                   billing === "yearly"
                     ? "bg-[#f7f3eb]/20 text-[#f7f3eb]"
                     : "bg-[var(--accent-brand-bg)] tone-brand"
@@ -246,7 +246,7 @@ export function PricingModal({
                     <div className="min-h-[24px] flex items-center justify-between gap-2">
                       {plan.badge ? (
                         <span
-                          className={`text-xs px-2.5 py-0.5 rounded-md font-bold whitespace-nowrap ${
+                          className={`text-xs px-2.5 py-0.5 rounded-md font-semibold whitespace-nowrap ${
                             isPro
                               ? "bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)]"
                               : "bg-[#dfc79a]/15 text-[#dfc79a] border border-[#dfc79a]/40"
@@ -275,7 +275,7 @@ export function PricingModal({
                     </h4>
                   </div>
                   <p
-                    className={`text-xs leading-relaxed ${
+                    className={`text-[13px] leading-[1.8] ${
                       isMaster ? "text-[#d6cfc3]" : "text-[var(--text-muted)]"
                     }`}
                   >
@@ -303,7 +303,7 @@ export function PricingModal({
                     </div>
                     {plan.monthlyPriceTwd > 0 && (
                       <div
-                        className={`text-[11.5px] mt-0.5 ${
+                        className={`text-[length:var(--type-meta)] mt-0.5 ${
                           isMaster ? "text-[#a8987e]" : "text-[var(--text-muted)]"
                         }`}
                       >
@@ -341,7 +341,7 @@ export function PricingModal({
                   type="button"
                   disabled={processingTier !== null}
                   onClick={() => handleCheckout(plan.tier)}
-                  className={`relative z-10 w-full py-2.5 px-4 rounded-xl text-xs font-bold cursor-pointer transition-colors active:scale-[0.98] ${
+                  className={`relative z-10 w-full py-2.5 px-4 rounded-xl text-xs font-semibold cursor-pointer transition-colors active:scale-[0.98] ${
                     isCurrent
                       ? isMaster
                         ? "bg-[#dfc79a]/20 text-[#dfc79a] border border-[#dfc79a]/50"
@@ -369,7 +369,7 @@ export function PricingModal({
           <button
             type="button"
             onClick={() => setShowCompare((v) => !v)}
-            className="w-full py-2.5 px-3.5 rounded-xl reading-well hover:border-[var(--border-strong)] border border-[var(--border-subtle)] text-xs font-bold flex items-center justify-between cursor-pointer text-[var(--text-main)]"
+            className="w-full py-2.5 px-3.5 rounded-xl reading-well hover:border-[var(--border-strong)] border border-[var(--border-subtle)] text-xs font-semibold flex items-center justify-between cursor-pointer text-[var(--text-main)]"
           >
             <span>查看完整方案權益對照表</span>
             {showCompare ? (
@@ -408,7 +408,7 @@ export function PricingModal({
         </div>
 
         {/* Dual-Platform Store Subscription Disclosure (Apple 3.1.2 & Google Play Billing) */}
-        <div className="rounded-xl reading-well border border-[var(--border-subtle)] p-3.5 text-[11.5px] leading-[1.75] text-[var(--text-muted)] space-y-2">
+        <div className="rounded-xl reading-well border border-[var(--border-subtle)] p-3.5 text-[13px] leading-[1.8] text-[var(--text-muted)] space-y-2">
           <p>{SUBSCRIPTION_COMPLIANCE_SUMMARY}</p>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-semibold">
             <Link href="/terms#subscriptions" onClick={onClose} className="tone-brand hover:underline">

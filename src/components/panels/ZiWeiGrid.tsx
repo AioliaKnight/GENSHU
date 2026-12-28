@@ -361,7 +361,7 @@ export function ZiWeiGrid({
                       type="button"
                       title={`中州派${lbl}（${tip}）`}
                       onClick={() => handleSwitchPlate(k)}
-                      className={`min-h-[36px] px-2.5 py-1 rounded-md font-semibold whitespace-nowrap transition-colors cursor-pointer active:scale-95 flex items-center gap-1 ${
+                      className={`min-h-[40px] px-2.5 py-1 rounded-md font-semibold whitespace-nowrap transition-colors cursor-pointer active:scale-95 flex items-center gap-1 ${
                         plateMode === k
                           ? "btn-imperial"
                           : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -369,7 +369,7 @@ export function ZiWeiGrid({
                     >
                       <span>{lbl}</span>
                       {isRec && (
-                        <span className="px-1.5 py-0.5 rounded text-xs leading-none pill-gold font-bold whitespace-nowrap">
+                        <span className="px-1.5 py-0.5 rounded text-xs leading-none pill-gold font-semibold whitespace-nowrap">
                           推
                         </span>
                       )}
@@ -474,7 +474,7 @@ export function ZiWeiGrid({
                   key={b}
                   type="button"
                   onClick={() => setSelectedPatternName(isOpen ? null : b)}
-                  className={`min-h-[36px] text-xs px-2.5 py-1 rounded-md font-semibold transition-colors cursor-pointer active:scale-95 flex items-center gap-1 ${
+                  className={`min-h-[40px] text-xs px-2.5 py-1 rounded-md font-semibold transition-colors cursor-pointer active:scale-95 flex items-center gap-1 ${
                     isOpen ? "btn-imperial" : "btn-secondary"
                   }`}
                 >
@@ -495,11 +495,11 @@ export function ZiWeiGrid({
                   const target = ziwei.palaces.find((p) => p.name === s.palace);
                   if (target) setActiveIdx(target.index);
                 }}
-                className="min-h-[36px] px-2.5 py-1 rounded-md surface-elevated hover:border-[var(--accent-brand)]/45 flex items-center gap-1 cursor-pointer active:scale-95 border border-[var(--border-subtle)] transition-colors"
+                className="min-h-[40px] px-2.5 py-1 rounded-md surface-elevated hover:border-[var(--accent-brand)]/45 flex items-center gap-1 cursor-pointer active:scale-95 border border-[var(--border-subtle)] transition-colors"
                 title={`點擊跳至${normalizePalaceKey(s.palace)}`}
               >
                 <span
-                  className={`px-1 rounded text-xs font-bold ${
+                  className={`px-1 rounded text-xs font-semibold ${
                     SIHUA_BADGE[s.mutagen] || "pill-cinnabar"
                   }`}
                 >
@@ -522,7 +522,7 @@ export function ZiWeiGrid({
               <button
                 type="button"
                 onClick={() => setSelectedPatternName(null)}
-                className="min-h-[36px] px-2 text-xs text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer"
+                className="min-h-[40px] px-2 text-xs text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer"
               >
                 收合 ✕
               </button>
@@ -563,7 +563,7 @@ export function ZiWeiGrid({
                     key={p.name}
                     type="button"
                     onClick={() => setActiveIdx(p.index)}
-                    className={`min-h-[36px] snap-start shrink-0 px-2.5 py-1 rounded-full text-xs font-bold transition-all cursor-pointer flex items-center gap-1 border active:scale-95 ${
+                    className={`min-h-[40px] snap-start shrink-0 px-2.5 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer flex items-center gap-1 border active:scale-95 ${
                       isSel
                         ? "btn-imperial border-transparent "
                         : isSF
@@ -654,7 +654,7 @@ export function ZiWeiGrid({
                 key={opt.key}
                 type="button"
                 onClick={() => setHighlightFilter(opt.key)}
-                className={`min-h-[36px] shrink-0 px-2.5 py-1 rounded-full font-semibold border cursor-pointer transition-colors ${
+                className={`min-h-[40px] shrink-0 px-2.5 py-1 rounded-full font-semibold border cursor-pointer transition-colors ${
                   highlightFilter === opt.key
                     ? "btn-imperial border-transparent"
                     : "surface-card border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -668,7 +668,7 @@ export function ZiWeiGrid({
               onClick={() => setShowFlyingStars((v) => !v)}
               aria-pressed={showFlyingStars}
               title="點亮目前選中宮位天干飛化出的祿權科忌落宮"
-              className={`min-h-[36px] shrink-0 ml-auto px-2.5 py-1 rounded-full font-semibold border cursor-pointer transition-colors inline-flex items-center gap-1 ${
+              className={`min-h-[40px] shrink-0 ml-auto px-2.5 py-1 rounded-full font-semibold border cursor-pointer transition-colors inline-flex items-center gap-1 ${
                 showFlyingStars
                   ? "pill-cinnabar border-[var(--accent-cinnabar)]/50"
                   : "surface-card border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -832,7 +832,7 @@ export function ZiWeiGrid({
 
                   <div className="flex items-start justify-between gap-1.5">
                     <div className="space-y-0.5 min-w-0">
-                      <div className="text-[11.5px] sm:text-xs tone-gold font-bold flex items-center gap-1 leading-snug">
+                      <div className="text-[11.5px] sm:text-xs tone-gold font-semibold flex items-center gap-1 leading-snug">
                         <Compass className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
                         <span>
                           {plateMode === "earth" ? "地盤" : plateMode === "human" ? "人盤" : "天盤"} · {layerMode === "natal" ? "本命原局" : layerMode === "decadal" ? "大限疊宮" : `${ziwei.targetYearInfo.year}流年`}
@@ -920,7 +920,7 @@ export function ZiWeiGrid({
                             <span>{star}</span>
                             {mut && (
                               <span
-                                className={`px-1 rounded text-[11.5px] font-bold leading-tight ${
+                                className={`px-1 rounded text-[11.5px] font-semibold leading-tight ${
                                   SIHUA_BADGE[mut] || "pill-cinnabar"
                                 }`}
                               >
@@ -937,7 +937,7 @@ export function ZiWeiGrid({
                   <button
                     type="button"
                     onClick={() => setSheetOpen(true)}
-                    className="md:hidden w-full py-1 px-1.5 rounded-md pill-cinnabar text-[11.5px] font-bold text-center cursor-pointer active:scale-95 leading-snug"
+                    className="md:hidden w-full py-1 px-1.5 rounded-md pill-cinnabar text-[11.5px] font-semibold text-center cursor-pointer active:scale-95 leading-snug"
                   >
                     詳看【{shortPalaceLabel(activePalace.name)}】▸
                   </button>

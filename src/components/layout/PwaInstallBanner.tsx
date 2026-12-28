@@ -268,7 +268,7 @@ export function PwaInstallBanner() {
               type="button"
               disabled={applyingUpdate}
               onClick={() => void handleApplyUpdate()}
-              className="min-h-[40px] text-[11.5px] px-3.5 py-1.5 rounded-lg btn-imperial font-bold inline-flex items-center gap-1.5 cursor-pointer touch-manipulation disabled:opacity-75 whitespace-nowrap"
+              className="min-h-[40px] text-[11.5px] px-3.5 py-1.5 rounded-lg btn-imperial font-semibold inline-flex items-center gap-1.5 cursor-pointer touch-manipulation disabled:opacity-75 whitespace-nowrap"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${applyingUpdate ? "animate-spin" : ""}`} />
               {applyingUpdate ? "升級中…" : "立即升級"}
@@ -294,7 +294,7 @@ export function PwaInstallBanner() {
           <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1">
             <BrandEmblem size={32} variant="celadon-ground" className="shrink-0" />
             <div className="min-w-0 flex-1">
-              <div className="text-xs font-bold leading-snug truncate">
+              <div className="text-xs font-semibold leading-snug truncate">
                 {isDesktop
                   ? "安裝「GENSHU · 玄樞」獨立桌面版 App"
                   : isInAppBrowser
@@ -314,7 +314,7 @@ export function PwaInstallBanner() {
             <button
               type="button"
               onClick={handleInstall}
-              className="min-h-[40px] text-[11.5px] px-3 py-1.5 rounded-lg btn-imperial font-bold flex items-center gap-1 cursor-pointer whitespace-nowrap btn-tactile"
+              className="min-h-[40px] text-[11.5px] px-3 py-1.5 rounded-lg btn-imperial font-semibold flex items-center gap-1 cursor-pointer whitespace-nowrap btn-tactile"
             >
               {isInAppBrowser ? (
                 <ExternalLink className="w-3 h-3" />
@@ -351,17 +351,17 @@ export function PwaInstallBanner() {
         icon={<BrandEmblem size={20} variant="celadon-ground" />}
         maxWidthClass="sm:max-w-md"
       >
-        <div className="p-5 space-y-3 text-xs sm:text-[13px] leading-relaxed">
+        <div className="p-5 space-y-3 text-[13px] sm:text-[13px] leading-[1.8]">
           {isInAppBrowser && (
             <div className="flex items-start gap-3 surface-card rounded-xl p-3 border border-[var(--accent-gold)]/45">
-              <span className="font-mono text-xs font-bold px-2 py-0.5 rounded-lg pill-gold shrink-0">
+              <span className="font-mono text-xs font-semibold px-2 py-0.5 rounded-lg pill-gold shrink-0">
                 00
               </span>
               <div>
                 <div className="font-bold text-[var(--text-main)]">
                   先以 Safari 瀏覽器開啟此頁
                 </div>
-                <div className="text-[11.5px] text-[var(--text-muted)] mt-0.5">
+                <div className="text-[length:var(--type-meta)] text-[var(--text-muted)] mt-0.5">
                   您目前位於 App 內建瀏覽器，請點擊右上角或右下角選單並選擇「以預設瀏覽器／Safari 開啟」，再依下方步驟加入主畫面。
                 </div>
               </div>
@@ -388,12 +388,12 @@ export function PwaInstallBanner() {
               key={item.step}
               className="flex items-start gap-3 surface-elevated rounded-xl p-3 border border-[var(--border-subtle)]"
             >
-              <span className="font-mono text-xs font-bold px-2 py-0.5 rounded-lg pill-cinnabar shrink-0">
+              <span className="font-mono text-xs font-semibold px-2 py-0.5 rounded-lg pill-cinnabar shrink-0">
                 {item.step}
               </span>
               <div>
                 <div className="font-bold text-[var(--text-main)]">{item.title}</div>
-                <div className="text-[11.5px] text-[var(--text-muted)] mt-0.5">{item.desc}</div>
+                <div className="text-[length:var(--type-meta)] text-[var(--text-muted)] mt-0.5">{item.desc}</div>
               </div>
             </div>
           ))}

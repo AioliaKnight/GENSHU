@@ -33,11 +33,11 @@ export function BaziYongShenTreeCard({
             <ShieldCheck className="w-4 h-4 tone-cinnabar" />
             五階用神取用邏輯
           </h3>
-          <p className="text-xs text-[var(--text-muted)] leading-relaxed">
+          <p className="text-[13px] text-[var(--text-muted)] leading-[1.8]">
             依古籍優先序逐階裁決：先驗從格，再審寒暖調候，續定扶抑中和，終以格局與病藥通關收斂，杜絕口徑打架。
           </p>
         </div>
-        <span className="text-[11.5px] px-3 py-1 rounded-full pill-gold font-bold whitespace-nowrap">
+        <span className="text-[11.5px] px-3 py-1 rounded-full pill-gold font-semibold whitespace-nowrap">
           {tree.finalFormula}
         </span>
       </div>
@@ -58,25 +58,25 @@ export function BaziYongShenTreeCard({
             }`}
           >
             <div className="flex items-center justify-between gap-1.5">
-              <span className="text-xs font-bold px-2 py-0.5 rounded surface-card border border-[var(--border-subtle)] text-[var(--text-main)]">
+              <span className="text-xs font-semibold px-2 py-0.5 rounded surface-card border border-[var(--border-subtle)] text-[var(--text-main)]">
                 第 {idx + 1} 階
               </span>
-              <span className={`text-[11.5px] px-2 py-0.5 rounded-full font-bold ${STATUS_STYLE[step.status]}`}>
+              <span className={`text-[length:var(--type-meta)] px-2 py-0.5 rounded-full font-semibold ${STATUS_STYLE[step.status]}`}>
                 {step.status}
               </span>
             </div>
             <div>
-              <div className="text-xs font-bold text-[var(--text-main)] leading-snug">
+              <div className="text-xs font-semibold text-[var(--text-main)] leading-snug">
                 {step.title}
               </div>
-              <div className="text-[11.5px] text-[var(--text-muted)] mt-0.5">
+              <div className="text-[length:var(--type-meta)] text-[var(--text-muted)] mt-0.5">
                 {step.classicSource}
               </div>
             </div>
-            <div className="text-[11.5px] font-semibold text-[var(--text-main)]/95 leading-relaxed pt-1 border-t border-[var(--border-subtle)]/60">
+            <div className="text-[13px] font-semibold text-[var(--text-main)]/95 leading-[1.8] pt-1 border-t border-[var(--border-subtle)]/60">
               {step.verdict}
             </div>
-            <p className="text-xs text-[var(--text-muted)] leading-relaxed">
+            <p className="text-[13px] text-[var(--text-muted)] leading-[1.8]">
               {step.rationale}
             </p>
           </div>
@@ -95,17 +95,17 @@ export function BaziYongShenTreeCard({
               主軸 · {tree.lifestyle.targetElement}
             </span>
           </div>
-          <span className="text-[11.5px] px-2 py-0.5 rounded-full surface-card text-[var(--text-muted)] border border-[var(--border-subtle)]">
+          <span className="text-[length:var(--type-meta)] px-2 py-0.5 rounded-full surface-card text-[var(--text-muted)] border border-[var(--border-subtle)]">
             生活節奏參考・非醫囑
           </span>
         </div>
 
-        <div className="text-[11.5px] leading-relaxed p-2.5 rounded-lg surface-card border-l-2 border-[var(--accent-jade)] text-[var(--text-main)]/92">
+        <div className="text-[13px] leading-[1.8] p-2.5 rounded-lg surface-card border-l-2 border-[var(--accent-jade)] text-[var(--text-main)]/92">
           <strong className="tone-jade">判讀提醒：</strong>
           {tree.lifestyle.mythBuster}
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-[11.5px]">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-[length:var(--type-meta)]">
           <div className="surface-card rounded-lg p-2.5 space-y-1 border border-[var(--border-subtle)]/70">
             <div className="font-bold tone-gold flex items-center gap-1">
               <Compass className="w-3.5 h-3.5" />

@@ -119,7 +119,7 @@ export function ZiWeiSixDomainsWorkbench({
                     />
                     {isPeak && (
                       <span
-                        className={`text-[11.5px] font-bold px-1.5 py-0.2 rounded whitespace-nowrap ${
+                        className={`text-[11.5px] font-semibold px-1.5 py-0.2 rounded whitespace-nowrap ${
                           isActive ? "bg-white/20 text-[var(--btn-primary-text)]" : "pill-jade"
                         }`}
                       >
@@ -128,7 +128,7 @@ export function ZiWeiSixDomainsWorkbench({
                     )}
                     {isLow && (
                       <span
-                        className={`text-[11.5px] font-bold px-1.5 py-0.2 rounded whitespace-nowrap ${
+                        className={`text-[11.5px] font-semibold px-1.5 py-0.2 rounded whitespace-nowrap ${
                           isActive ? "bg-white/20 text-[var(--btn-primary-text)]" : "pill-cinnabar"
                         }`}
                       >
@@ -211,7 +211,7 @@ export function ZiWeiSixDomainsWorkbench({
               <button
                 type="button"
                 onClick={() => onJumpToPalaceAndFocus(active.palaceIndex)}
-                className="text-xs px-2.5 py-1 rounded-md surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-cinnabar)]/50 font-bold tone-cinnabar cursor-pointer whitespace-nowrap"
+                className="text-xs px-2.5 py-1 rounded-md surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-cinnabar)]/50 font-semibold tone-cinnabar cursor-pointer whitespace-nowrap"
               >
                 定位{active.palaceName} ▸
               </button>
@@ -310,14 +310,14 @@ export function ZiWeiSixDomainsWorkbench({
           <div className="space-y-3.5">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-[13px]">
               <div className="editorial-callout callout-jade space-y-1">
-                <div className="font-bold tone-jade flex items-center gap-1.5 text-xs">
+                <div className="font-semibold tone-jade flex items-center gap-1.5 text-xs">
                   <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
                   順風優勢
                 </div>
                 <p className="leading-[1.78] text-[var(--text-main)]/92">{active.strength}</p>
               </div>
               <div className="editorial-callout callout-cinnabar space-y-1">
-                <div className="font-bold tone-cinnabar flex items-center gap-1.5 text-xs">
+                <div className="font-semibold tone-cinnabar flex items-center gap-1.5 text-xs">
                   <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
                   潛在盲區與留意
                 </div>
@@ -327,7 +327,7 @@ export function ZiWeiSixDomainsWorkbench({
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 text-[13px]">
               <div className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-1.5">
-                <div className="text-xs font-bold tone-brand tracking-wide">
+                <div className="text-xs font-semibold tone-brand tracking-wide">
                   主星底層運作機制
                 </div>
                 <p className="leading-[1.8] text-[var(--text-main)]/92">
@@ -335,7 +335,7 @@ export function ZiWeiSixDomainsWorkbench({
                 </p>
               </div>
               <div className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-1.5">
-                <div className="text-xs font-bold tone-indigo tracking-wide">
+                <div className="text-xs font-semibold tone-indigo tracking-wide">
                   對宮軸線與三方會照
                 </div>
                 <p className="leading-[1.8] text-[var(--text-main)]/92">
@@ -346,14 +346,14 @@ export function ZiWeiSixDomainsWorkbench({
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 text-[13px]">
               <div className="rounded-xl p-3.5 bg-[var(--accent-jade)]/8 border border-[var(--accent-jade)]/22 space-y-1">
-                <div className="text-xs font-bold tone-jade flex items-center gap-1.5">
+                <div className="text-xs font-semibold tone-jade flex items-center gap-1.5">
                   <Sparkles className="w-3.5 h-3.5 shrink-0" />
                   主星破局槓桿
                 </div>
                 <p className="leading-[1.76] text-[var(--text-main)]/92">{active.starLeverage}</p>
               </div>
               <div className="rounded-xl p-3.5 bg-[var(--accent-cinnabar)]/6 border border-[var(--accent-cinnabar)]/20 space-y-1">
-                <div className="text-xs font-bold tone-cinnabar">
+                <div className="text-xs font-semibold tone-cinnabar">
                   結構盲點警示
                 </div>
                 <p className="leading-[1.76] text-[var(--text-main)]/92">{active.starBlindspot}</p>
@@ -366,7 +366,7 @@ export function ZiWeiSixDomainsWorkbench({
         {subTab === "flying" && (
           <div className="space-y-3.5">
             <div className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-1.5 text-[13px]">
-              <div className="text-xs font-bold tone-cinnabar inline-flex items-center gap-1.5">
+              <div className="text-xs font-semibold tone-cinnabar inline-flex items-center gap-1.5">
                 <Orbit className="w-3.5 h-3.5 shrink-0" />
                 {active.palaceName}飛星四化因果總覽
               </div>
@@ -386,14 +386,14 @@ export function ZiWeiSixDomainsWorkbench({
                   >
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-1.5 flex-wrap">
-                        <span className={`tag-slip text-xs font-bold ${sihuaPillClass(tr.sihua)}`}>
+                        <span className={`tag-slip text-xs font-semibold ${sihuaPillClass(tr.sihua)}`}>
                           {tr.sihua}
                         </span>
-                        <span className="text-xs font-bold text-[var(--text-main)]">
+                        <span className="text-xs font-semibold text-[var(--text-main)]">
                           {tr.star} → {tr.targetPalace}
                         </span>
                         {tr.isSelf && (
-                          <span className="text-[11.5px] px-1.5 py-0.2 rounded pill-gold font-bold">
+                          <span className="text-[length:var(--type-meta)] px-1.5 py-0.2 rounded pill-gold font-semibold">
                             自化
                           </span>
                         )}
@@ -407,7 +407,7 @@ export function ZiWeiSixDomainsWorkbench({
                         沖對宮：{tr.clashPalace}
                       </div>
                     )}
-                    <p className="text-xs leading-[1.7] text-[var(--text-secondary)]">
+                    <p className="text-[13px] leading-[1.8] text-[var(--text-secondary)]">
                       {tr.domainMeaning}
                     </p>
                   </button>
@@ -416,7 +416,7 @@ export function ZiWeiSixDomainsWorkbench({
             )}
 
             <div className="editorial-callout callout-gold text-[13px] space-y-1">
-              <div className="text-xs font-bold tone-gold">
+              <div className="text-xs font-semibold tone-gold">
                 當前大限 × 流年引動共振
               </div>
               <p className="leading-[1.8] text-[var(--text-main)]/92">
@@ -443,7 +443,7 @@ export function ZiWeiSixDomainsWorkbench({
                       {st.ageHint}
                     </span>
                   </div>
-                  <p className="text-xs leading-[1.75] text-[var(--text-secondary)]">
+                  <p className="text-[13px] leading-[1.8] text-[var(--text-secondary)]">
                     {st.guidance}
                   </p>
                 </div>
@@ -451,14 +451,14 @@ export function ZiWeiSixDomainsWorkbench({
             </div>
 
             <div className="space-y-2">
-              <div className="text-xs font-bold tone-gold tracking-wide">
+              <div className="text-xs font-semibold tone-gold tracking-wide">
                 重大決策前必核 3 問
               </div>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
                 {active.decisionChecklist.map((q, i) => (
                   <div
                     key={i}
-                    className="surface-elevated rounded-xl p-3 border border-[var(--border-subtle)] text-xs leading-[1.72] text-[var(--text-main)]/92 flex items-start gap-2"
+                    className="surface-elevated rounded-xl p-3 border border-[var(--border-subtle)] text-[13px] leading-[1.8] text-[var(--text-main)]/92 flex items-start gap-2"
                   >
                     <CheckCircle2 className="w-3.5 h-3.5 tone-jade shrink-0 mt-0.5" />
                     <span>{q}</span>
@@ -468,7 +468,7 @@ export function ZiWeiSixDomainsWorkbench({
             </div>
 
             <div className="editorial-callout callout-jade text-[13px] space-y-1">
-              <div className="text-xs font-bold tone-jade">
+              <div className="text-xs font-semibold tone-jade">
                 本專論最優先行動指令
               </div>
               <p className="leading-[1.78] text-[var(--text-main)]/95 font-medium">

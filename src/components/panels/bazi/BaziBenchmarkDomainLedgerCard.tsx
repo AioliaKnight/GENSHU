@@ -60,7 +60,7 @@ export function BaziBenchmarkDomainLedgerCard({
               {activeYear} {rows[0]?.annualGanZhi || ""}
             </span>
           </div>
-          <p className="text-xs text-[var(--text-muted)] leading-relaxed">
+          <p className="text-[13px] text-[var(--text-muted)] leading-[1.8]">
             依年份與生活領域逐年對照流年重心，區分命盤客觀脈絡與實務行動建議，並附帶可觀察的生活檢核指標。
           </p>
         </div>
@@ -126,7 +126,7 @@ export function BaziBenchmarkDomainLedgerCard({
                   {item.score} 分
                 </span>
               </div>
-              <span className={`text-[11.5px] px-2 py-0.5 rounded-md font-bold ${tierPill(item.confidenceTier)}`}>
+              <span className={`text-[length:var(--type-meta)] px-2 py-0.5 rounded-md font-semibold ${tierPill(item.confidenceTier)}`}>
                 參考把握：{item.confidenceTier}
               </span>
             </div>
@@ -138,11 +138,11 @@ export function BaziBenchmarkDomainLedgerCard({
             {/* Fact Layer */}
             <div className="surface-card rounded-lg p-2.5 border border-[var(--border-subtle)]/80 space-y-1">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[11.5px] font-bold text-[var(--text-muted)]">
+                <span className="text-[length:var(--type-meta)] font-semibold text-[var(--text-muted)]">
                   命盤脈絡與原典依據
                 </span>
               </div>
-              <ul className="space-y-0.5 text-[11.5px] text-[var(--text-secondary)] list-disc pl-4 leading-relaxed">
+              <ul className="space-y-0.5 text-[13px] text-[var(--text-secondary)] list-disc pl-4 leading-[1.8]">
                 {item.factSignals.map((sig, i) => (
                   <li key={i}>{sig}</li>
                 ))}
@@ -150,7 +150,7 @@ export function BaziBenchmarkDomainLedgerCard({
             </div>
 
             {/* Guardrail + Falsifiable Check */}
-            <div className="space-y-1 text-[11.5px] leading-relaxed">
+            <div className="space-y-1 text-[13px] leading-[1.8]">
               <div className="text-[var(--text-main)]/90">
                 <strong className="tone-gold">實務建議：</strong>
                 {item.actionGuardrail}

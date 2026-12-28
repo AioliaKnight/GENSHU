@@ -143,7 +143,7 @@ export function ZiWeiClassicsAndSiHuaSection({
             <ShieldAlert className="w-3.5 h-3.5" />
             飛星四化 × 風險閥
             {ziwei.huaJiAlerts.length > 0 && (
-              <span className="px-1.5 py-0.5 rounded-full text-[11.5px] bg-black/15">
+              <span className="px-1.5 py-0.5 rounded-full text-[length:var(--type-meta)] bg-black/15">
                 {ziwei.huaJiAlerts.length}
               </span>
             )}
@@ -159,7 +159,7 @@ export function ZiWeiClassicsAndSiHuaSection({
           >
             <Sparkles className="w-3.5 h-3.5" />
             全盤雜曜 × 神煞
-            <span className="px-1.5 py-0.5 rounded-full text-[11.5px] bg-black/15 tabular-nums">
+            <span className="px-1.5 py-0.5 rounded-full text-[length:var(--type-meta)] bg-black/15 tabular-nums">
               {chartAdjOverview.totalAdjectiveCount}
             </span>
           </button>
@@ -174,7 +174,7 @@ export function ZiWeiClassicsAndSiHuaSection({
           >
             <BookOpen className="w-3.5 h-3.5" />
             《全書》古賦原典
-            <span className="px-1.5 py-0.5 rounded-full text-[11.5px] bg-black/15">
+            <span className="px-1.5 py-0.5 rounded-full text-[length:var(--type-meta)] bg-black/15">
               {canonMatch.matched.length}
             </span>
           </button>
@@ -199,7 +199,7 @@ export function ZiWeiClassicsAndSiHuaSection({
                 <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-cinnabar)]" />
                 北派飛星四化三代追蹤（點擊卡片直接跳宮）
               </div>
-              <div className="inline-flex rounded-lg p-0.5 surface-elevated border border-[var(--border-subtle)] text-[11.5px]">
+              <div className="inline-flex rounded-lg p-0.5 surface-elevated border border-[var(--border-subtle)] text-[length:var(--type-meta)]">
                 {(
                   [
                     ["ming", "本命宮干飛星"],
@@ -225,7 +225,7 @@ export function ZiWeiClassicsAndSiHuaSection({
 
             {activeFlyingData && (
               <>
-                <div className="text-[11.5px] text-[var(--text-main)]/92 leading-relaxed">
+                <div className="text-[13px] text-[var(--text-main)]/92 leading-[1.8]">
                   {activeFlyingData.summary}
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
@@ -257,18 +257,18 @@ export function ZiWeiClassicsAndSiHuaSection({
                         className={`editorial-callout ${toneCls} text-left space-y-1.5 cursor-pointer hover:border-[var(--border-strong)] transition-all active:scale-[0.99]`}
                       >
                         <div className="flex items-center justify-between gap-1 flex-wrap">
-                          <span className={`tag-slip ${badgeCls} text-[11.5px] font-bold`}>
+                          <span className={`tag-slip ${badgeCls} text-[length:var(--type-meta)] font-semibold`}>
                             {tr.sihua} · {tr.star}
                           </span>
-                          <span className="font-mono text-xs font-bold text-[var(--text-main)]">
+                          <span className="font-mono text-xs font-semibold text-[var(--text-main)]">
                             → {tr.targetPalaceShort}
                             {tr.isSelfTransform ? "（自化）" : tr.clashPalace ? ` 沖${tr.clashPalace}` : ""}
                           </span>
                         </div>
-                        <div className="font-bold text-[11.5px] text-[var(--text-main)] leading-snug">
+                        <div className="font-semibold text-[length:var(--type-meta)] text-[var(--text-main)] leading-snug">
                           {tr.classicalCue}
                         </div>
-                        <p className="text-xs leading-[1.6] text-[var(--text-muted)]">
+                        <p className="text-[13px] leading-[1.8] text-[var(--text-muted)]">
                           {tr.actionTip}
                         </p>
                       </button>
@@ -298,7 +298,7 @@ export function ZiWeiClassicsAndSiHuaSection({
                 <h5 className="font-serif-editorial font-bold text-sm tone-brand">
                   北派飛星・十二宮離心／向心自化與祿忌夾制診斷
                 </h5>
-                <span className="text-[11.5px] font-mono text-[var(--text-muted)]">
+                <span className="text-[length:var(--type-meta)] font-mono text-[var(--text-muted)]">
                   {flyingMaster.summaryLine}
                 </span>
               </div>
@@ -312,11 +312,11 @@ export function ZiWeiClassicsAndSiHuaSection({
                     >
                       <div className="flex items-center justify-between gap-2">
                         <strong className="text-xs text-[var(--text-main)]">{c.palaceName}</strong>
-                        <span className="text-[11.5px] px-2 py-0.5 rounded pill-cinnabar font-bold">
+                        <span className="text-[length:var(--type-meta)] px-2 py-0.5 rounded pill-cinnabar font-semibold">
                           {c.pattern}
                         </span>
                       </div>
-                      <p className="text-[11.5px] leading-relaxed text-[var(--text-secondary)]">
+                      <p className="text-[13px] leading-[1.8] text-[var(--text-secondary)]">
                         {c.reading}
                       </p>
                     </div>
@@ -330,11 +330,11 @@ export function ZiWeiClassicsAndSiHuaSection({
                         <strong className="text-xs text-[var(--text-main)]">
                           雙忌夾{b.palaceName}
                         </strong>
-                        <span className="text-[11.5px] px-2 py-0.5 rounded pill-gold font-bold">
+                        <span className="text-[length:var(--type-meta)] px-2 py-0.5 rounded pill-gold font-semibold">
                           {b.leftPalace} × {b.rightPalace}
                         </span>
                       </div>
-                      <p className="text-[11.5px] leading-relaxed text-[var(--text-secondary)]">
+                      <p className="text-[13px] leading-[1.8] text-[var(--text-secondary)]">
                         {b.reading}
                       </p>
                     </div>
@@ -345,14 +345,14 @@ export function ZiWeiClassicsAndSiHuaSection({
               {flyingMaster.decadalOverlayNote && (
                 <div className="surface-elevated rounded-xl p-3 border border-[var(--border-subtle)] space-y-2.5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-bold text-xs text-[var(--text-main)]">
+                    <span className="font-semibold text-xs text-[var(--text-main)]">
                       本命 × 大限 × 流年 三代疊宮四化交會（BaziQA 厚盤模型）
                     </span>
-                    <span className="text-[11.5px] px-2 py-0.5 rounded pill-indigo font-semibold">
+                    <span className="text-[length:var(--type-meta)] px-2 py-0.5 rounded pill-indigo font-semibold">
                       交會 {flyingMaster.layeredOverlays.length} 處
                     </span>
                   </div>
-                  <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
+                  <p className="text-[13px] text-[var(--text-muted)] leading-[1.8]">
                     {flyingMaster.decadalOverlayNote}
                   </p>
                   {flyingMaster.layeredOverlays.length > 0 ? (
@@ -365,11 +365,11 @@ export function ZiWeiClassicsAndSiHuaSection({
                           className="text-left surface-card hover:border-[var(--accent-brand)]/45 border border-[var(--border-subtle)] rounded-lg p-2.5 space-y-1 cursor-pointer transition-colors"
                         >
                           <div className="flex items-center justify-between gap-1.5">
-                            <span className="font-semibold text-[11.5px] text-[var(--text-main)]">
+                            <span className="font-semibold text-[length:var(--type-meta)] text-[var(--text-main)]">
                               {ov.palaceName}
                             </span>
                             <span
-                              className={`text-[11.5px] px-1.5 py-0.5 rounded font-bold ${
+                              className={`text-[length:var(--type-meta)] px-1.5 py-0.5 rounded font-semibold ${
                                 ov.severity === "高壓疊忌"
                                   ? "pill-cinnabar"
                                   : ov.severity === "祿忌交戰"
@@ -385,14 +385,14 @@ export function ZiWeiClassicsAndSiHuaSection({
                           <div className="text-xs font-medium text-[var(--text-muted)]">
                             {ov.layers.join(" × ")}
                           </div>
-                          <p className="text-[11.5px] leading-relaxed text-[var(--text-secondary)]">
+                          <p className="text-[13px] leading-[1.8] text-[var(--text-secondary)]">
                             {ov.reading}
                           </p>
                         </button>
                       ))}
                     </div>
                   ) : (
-                    <p className="text-[11.5px] text-[var(--text-secondary)]">
+                    <p className="text-[length:var(--type-meta)] text-[var(--text-secondary)]">
                       本年度三代四化未見同宮重疊沖忌，整體運限結構相對平順。
                     </p>
                   )}
@@ -409,11 +409,11 @@ export function ZiWeiClassicsAndSiHuaSection({
                       className="text-left surface-elevated hover:border-[var(--accent-brand)]/45 border border-[var(--border-subtle)] rounded-lg p-2.5 space-y-1 cursor-pointer transition-colors"
                     >
                       <div className="flex items-center justify-between gap-1.5">
-                        <span className="font-semibold text-[11.5px] text-[var(--text-main)]">
+                        <span className="font-semibold text-[length:var(--type-meta)] text-[var(--text-main)]">
                           {sh.palaceName} · {sh.star}
                         </span>
                         <span
-                          className={`text-[11.5px] px-1.5 py-0.5 rounded font-bold ${
+                          className={`text-[length:var(--type-meta)] px-1.5 py-0.5 rounded font-semibold ${
                             sh.mutagen === "忌"
                               ? "pill-cinnabar"
                               : sh.mutagen === "祿"
@@ -426,7 +426,7 @@ export function ZiWeiClassicsAndSiHuaSection({
                           {sh.direction}{sh.mutagen}
                         </span>
                       </div>
-                      <p className="text-[11.5px] leading-relaxed text-[var(--text-secondary)]">
+                      <p className="text-[13px] leading-[1.8] text-[var(--text-secondary)]">
                         {sh.reading}
                       </p>
                     </button>
@@ -445,7 +445,7 @@ export function ZiWeiClassicsAndSiHuaSection({
                   <div key={i} className="surface-elevated rounded-xl p-3 space-y-1">
                     <div className="flex items-center justify-between gap-2">
                       <span
-                        className={`text-xs px-2 py-0.5 rounded font-bold ${
+                        className={`text-xs px-2 py-0.5 rounded font-semibold ${
                           a.level === "高壓" ? "pill-cinnabar" : "pill-ochre"
                         }`}
                       >
@@ -453,7 +453,7 @@ export function ZiWeiClassicsAndSiHuaSection({
                       </span>
                       <span className="text-xs text-[var(--text-muted)]">{a.basis}</span>
                     </div>
-                    <p className="text-xs leading-relaxed">{a.description}</p>
+                    <p className="text-[13px] leading-[1.8]">{a.description}</p>
                   </div>
                 ))}
               </div>
@@ -503,14 +503,14 @@ export function ZiWeiClassicsAndSiHuaSection({
                   北派來因宮：{chartAdjOverview.originalPalace.name}（{chartAdjOverview.originalPalace.stem}
                   {chartAdjOverview.originalPalace.branch}）
                 </strong>
-                <p className="text-[11.5px] text-[var(--text-secondary)]">
+                <p className="text-[length:var(--type-meta)] text-[var(--text-secondary)]">
                   來因宮為生年天干落駐之宮，代表你這一生四化能量（祿權科忌）最深層的起心動念與資源來源場域。
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => onJumpToPalaceAndFocus(chartAdjOverview.originalPalace!.index)}
-                className="px-3 py-1.5 rounded-lg btn-secondary font-bold text-[11.5px] cursor-pointer shrink-0"
+                className="px-3 py-1.5 rounded-lg btn-secondary font-semibold text-[length:var(--type-meta)] cursor-pointer shrink-0"
               >
                 定位來因宮 ▸
               </button>
@@ -519,7 +519,7 @@ export function ZiWeiClassicsAndSiHuaSection({
 
           {chartAdjOverview.activeCombos.length > 0 && (
             <div className="space-y-2">
-              <div className="text-xs font-bold tone-gold">
+              <div className="text-xs font-semibold tone-gold">
                 本盤命中雜曜聯動格局（{chartAdjOverview.activeCombos.length} 組）
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
@@ -536,10 +536,10 @@ export function ZiWeiClassicsAndSiHuaSection({
                         {palaces.join(" ↔ ")}
                       </span>
                     </div>
-                    <p className="text-[11.5px] leading-relaxed text-[var(--text-main)]/92">
+                    <p className="text-[13px] leading-[1.8] text-[var(--text-main)]/92">
                       {combo.summary}
                     </p>
-                    <p className="text-[11.5px] tone-jade">▸ {combo.advice}</p>
+                    <p className="text-[length:var(--type-meta)] tone-jade">▸ {combo.advice}</p>
                   </div>
                 ))}
               </div>
@@ -575,7 +575,7 @@ export function ZiWeiClassicsAndSiHuaSection({
                                 {item.star.name}
                               </strong>
                               <span
-                                className={`tag-slip text-[11.5px] font-bold ${getAdjectivePillClass(item.star.tone)}`}
+                                className={`tag-slip text-[length:var(--type-meta)] font-semibold ${getAdjectivePillClass(item.star.tone)}`}
                               >
                                 {item.star.shortTag}
                               </span>
@@ -584,14 +584,14 @@ export function ZiWeiClassicsAndSiHuaSection({
                               {item.palaceName}({item.branch}) ▸
                             </span>
                           </div>
-                          <p className="text-[11.5px] leading-snug text-[var(--text-secondary)]">
+                          <p className="text-[length:var(--type-meta)] leading-snug text-[var(--text-secondary)]">
                             {item.contextualReading}
                           </p>
                         </button>
                       ))}
                     </div>
                   ) : (
-                    <p className="text-[11.5px] text-[var(--text-muted)]">此分類未落入星曜。</p>
+                    <p className="text-[length:var(--type-meta)] text-[var(--text-muted)]">此分類未落入星曜。</p>
                   )}
                 </div>
               );
@@ -613,7 +613,7 @@ export function ZiWeiClassicsAndSiHuaSection({
                 role="tab"
                 aria-selected={classicLens === "verses"}
                 onClick={() => setClassicLens("verses")}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition-all ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-all ${
                   classicLens === "verses"
                     ? "btn-imperial"
                     : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -626,7 +626,7 @@ export function ZiWeiClassicsAndSiHuaSection({
                 role="tab"
                 aria-selected={classicLens === "dual24"}
                 onClick={() => setClassicLens("dual24")}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition-all ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-all ${
                   classicLens === "dual24"
                     ? "btn-imperial"
                     : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -639,7 +639,7 @@ export function ZiWeiClassicsAndSiHuaSection({
                 role="tab"
                 aria-selected={classicLens === "zhongzhou"}
                 onClick={() => setClassicLens("zhongzhou")}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition-all ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-all ${
                   classicLens === "zhongzhou"
                     ? "btn-imperial"
                     : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -662,7 +662,7 @@ export function ZiWeiClassicsAndSiHuaSection({
                   key={cat}
                   type="button"
                   onClick={() => setClassicFilter(cat)}
-                  className={`px-2.5 py-1 rounded-full text-xs font-bold cursor-pointer transition-all ${
+                  className={`px-2.5 py-1 rounded-full text-xs font-semibold cursor-pointer transition-all ${
                     classicFilter === cat
                       ? "btn-imperial"
                       : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -685,7 +685,7 @@ export function ZiWeiClassicsAndSiHuaSection({
                           {v.name}
                         </span>
                         <span
-                          className={`text-[11.5px] px-2.5 py-0.5 rounded-full font-bold ${
+                          className={`text-[length:var(--type-meta)] px-2.5 py-0.5 rounded-full font-semibold ${
                             v.category === "定貴局"
                               ? "pill-gold"
                               : v.category === "定富局"
@@ -701,16 +701,16 @@ export function ZiWeiClassicsAndSiHuaSection({
                       <blockquote className="text-xs px-3 py-2 rounded-lg surface-elevated border-l-3 border-[var(--accent-gold)] text-[var(--text-main)]/95">
                         「{v.originalVerse}」
                       </blockquote>
-                      <p className="text-xs leading-[1.78] text-[var(--text-main)]/90">
+                      <p className="text-[13px] leading-[1.8] text-[var(--text-main)]/90">
                         {v.plainMeaning}
                       </p>
                     </div>
                     <div className="space-y-1.5 pt-1">
-                      <div className="text-[11.5px] px-3 py-2 rounded-lg surface-elevated leading-relaxed">
+                      <div className="text-[13px] px-3 py-2 rounded-lg surface-elevated leading-[1.8]">
                         <strong className="tone-jade">▸ 現代應用：</strong>
                         {v.modernAdvice}
                       </div>
-                      <div className="text-[11.5px] text-[var(--text-muted)] tracking-wide">
+                      <div className="text-[length:var(--type-meta)] text-[var(--text-muted)] tracking-wide">
                         典籍出處：{v.sourceBook}
                       </div>
                     </div>
@@ -736,11 +736,11 @@ export function ZiWeiClassicsAndSiHuaSection({
                   <h4 className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
                     《紫微斗數全書・諸星問答論》全盤雙星同宮專席
                   </h4>
-                  <p className="text-xs text-[var(--text-muted)] mt-0.5 leading-relaxed">
+                  <p className="text-[13px] text-[var(--text-muted)] mt-0.5 leading-[1.8]">
                     {dualStarAudit.summary}
                   </p>
                 </div>
-                <span className="text-[11.5px] font-mono px-2.5 py-0.5 rounded-full pill-indigo font-bold">
+                <span className="text-[length:var(--type-meta)] font-mono px-2.5 py-0.5 rounded-full pill-indigo font-semibold">
                   命中 {dualStarAudit.totalHits} 組雙星（核心六宮 {dualStarAudit.coreHits.length} 組）
                 </span>
               </div>
@@ -755,14 +755,14 @@ export function ZiWeiClassicsAndSiHuaSection({
                         <span className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
                           {hit.palaceName}（{hit.palaceStem}{hit.palaceBranch}）· {hit.canon.pairKey}
                         </span>
-                        <span className="text-[11.5px] px-2 py-0.5 rounded-full pill-gold font-bold">
+                        <span className="text-[length:var(--type-meta)] px-2 py-0.5 rounded-full pill-gold font-semibold">
                           {hit.canon.patternName}
                         </span>
                       </div>
                       <button
                         type="button"
                         onClick={() => onJumpToPalaceAndFocus(hit.palaceIdx)}
-                        className="text-[11.5px] px-2 py-0.5 rounded-md border border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer transition-colors"
+                        className="text-[length:var(--type-meta)] px-2 py-0.5 rounded-md border border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer transition-colors"
                       >
                         定位宮位
                       </button>
@@ -770,15 +770,15 @@ export function ZiWeiClassicsAndSiHuaSection({
                     <blockquote className="text-xs px-3 py-1.5 rounded-lg surface-elevated border-l-3 border-[var(--accent-gold)] text-[var(--text-main)]/95">
                       「{hit.canon.classicalQuote}」
                     </blockquote>
-                    <p className="text-xs leading-relaxed text-[var(--text-main)]/90">
+                    <p className="text-[13px] leading-[1.8] text-[var(--text-main)]/90">
                       <strong className="tone-indigo">雙星化學：</strong>
                       {hit.canon.chemistry}
                     </p>
-                    <p className="text-xs leading-relaxed text-[var(--text-muted)]">
+                    <p className="text-[13px] leading-[1.8] text-[var(--text-muted)]">
                       <strong className="tone-gold">四化引動：</strong>
                       {hit.canon.sihuaTrigger}
                     </p>
-                    <div className="text-[11.5px] px-3 py-2 rounded-lg surface-elevated leading-relaxed">
+                    <div className="text-[13px] px-3 py-2 rounded-lg surface-elevated leading-[1.8]">
                       <strong className="tone-jade">▸ 現代落地：</strong>
                       {hit.canon.modernGuidance}
                     </div>
@@ -802,11 +802,11 @@ export function ZiWeiClassicsAndSiHuaSection({
                   <h4 className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
                     王亭之《中州派六十星系》本命 × 官祿三階段演化
                   </h4>
-                  <p className="text-xs text-[var(--text-muted)] mt-0.5 leading-relaxed">
+                  <p className="text-[13px] text-[var(--text-muted)] mt-0.5 leading-[1.8]">
                     {zhongzhouAudit.summary}
                   </p>
                 </div>
-                <span className="text-[11.5px] font-mono px-2.5 py-0.5 rounded-full pill-gold font-bold">
+                <span className="text-[length:var(--type-meta)] font-mono px-2.5 py-0.5 rounded-full pill-gold font-semibold">
                   {zhongzhouAudit.lifeSystem.entry.polarity}
                 </span>
               </div>
@@ -822,7 +822,7 @@ export function ZiWeiClassicsAndSiHuaSection({
                         <span className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
                           {hit.palaceName}（{hit.stem}{hit.branch}）· {hit.entry.systemTitle}
                         </span>
-                        <span className="text-[11.5px] px-2 py-0.5 rounded-full pill-indigo font-bold">
+                        <span className="text-[length:var(--type-meta)] px-2 py-0.5 rounded-full pill-indigo font-semibold">
                           {hit.entry.polarity}
                         </span>
                       </div>
@@ -832,11 +832,11 @@ export function ZiWeiClassicsAndSiHuaSection({
                         <div><strong className="tone-indigo">中年轉折：</strong>{hit.entry.midStage}</div>
                         <div><strong className="tone-jade">晚年歸宿：</strong>{hit.entry.lateStage}</div>
                       </div>
-                      <div className="text-[11.5px] text-[var(--text-muted)]">
+                      <div className="text-[length:var(--type-meta)] text-[var(--text-muted)]">
                         <strong className="tone-jade">喜見輔星：</strong>{hit.entry.favoredStars}　｜　
                         <strong className="tone-cinnabar">忌見煞忌：</strong>{hit.entry.cautionStars}
                       </div>
-                      <div className="text-[11.5px] px-3 py-2 rounded-lg surface-elevated leading-relaxed">
+                      <div className="text-[13px] px-3 py-2 rounded-lg surface-elevated leading-[1.8]">
                         <strong className="tone-jade">▸ 中州實戰建議：</strong>{hit.entry.modernAction}
                       </div>
                     </article>
@@ -852,7 +852,7 @@ export function ZiWeiClassicsAndSiHuaSection({
                 const matchedTw = matchTaiweiGusuiCanons(getNames(mingP), getNames(careerP), getNames(wealthP));
                 return matchedTw.length > 0 ? (
                   <div className="space-y-2 pt-2 border-t border-[var(--border-subtle)]">
-                    <div className="text-xs font-serif-editorial font-bold tone-gold">
+                    <div className="text-xs font-serif-editorial font-semibold tone-gold">
                       《紫微斗數全書・太微賦 × 骨髓賦》本命三方格局原典印證（{matchedTw.length} 條）
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
@@ -862,13 +862,13 @@ export function ZiWeiClassicsAndSiHuaSection({
                             <span className="font-bold text-[var(--text-main)]">
                               {tw.patternName}（{tw.sourceBook}）
                             </span>
-                            <span className="text-[11.5px] font-mono pill-gold px-2 py-0.5 rounded-full font-bold">
+                            <span className="text-[length:var(--type-meta)] font-mono pill-gold px-2 py-0.5 rounded-full font-semibold">
                               {tw.polarity}
                             </span>
                           </div>
-                          <div className="text-[11.5px] tone-indigo italic">「{tw.classicalVerse}」</div>
-                          <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">{tw.vernacularMeaning}</p>
-                          <p className="text-[11.5px] text-[var(--text-main)]/92 leading-relaxed">
+                          <div className="text-[length:var(--type-meta)] tone-indigo italic">「{tw.classicalVerse}」</div>
+                          <p className="text-[13px] text-[var(--text-muted)] leading-[1.8]">{tw.vernacularMeaning}</p>
+                          <p className="text-[13px] text-[var(--text-main)]/92 leading-[1.8]">
                             <strong className="tone-jade">實戰策略：</strong>{tw.modernStrategy}
                           </p>
                         </div>
@@ -907,7 +907,7 @@ export function ZiWeiClassicsAndSiHuaSection({
                 const qtList = findZiweiQintianInsights(mingStarNames, sihuaNames, ["命宮", "官祿", "財帛"], 2);
                 return (
                   <div className="space-y-2 pt-2 border-t border-[var(--border-subtle)]">
-                    <div className="text-xs font-serif-editorial font-bold tone-indigo">
+                    <div className="text-xs font-serif-editorial font-semibold tone-indigo">
                       當代實戰派：欽天四化（來因與自化）× 中州深造過宮指引
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
@@ -915,10 +915,10 @@ export function ZiWeiClassicsAndSiHuaSection({
                         <div key={qt.id} className="surface-card rounded-xl p-3 border border-[var(--border-subtle)] space-y-1">
                           <div className="flex items-center justify-between gap-2 flex-wrap">
                             <span className="font-bold text-[var(--text-main)]">{qt.title}</span>
-                            <span className="text-[11.5px] font-mono pill-indigo px-2 py-0.5 rounded-full font-bold">{qt.sourceBook}</span>
+                            <span className="text-[length:var(--type-meta)] font-mono pill-indigo px-2 py-0.5 rounded-full font-semibold">{qt.sourceBook}</span>
                           </div>
-                          <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">{qt.modernLifeManifestation}</p>
-                          <p className="text-[11.5px] text-[var(--text-main)]/92 leading-relaxed">
+                          <p className="text-[13px] text-[var(--text-muted)] leading-[1.8]">{qt.modernLifeManifestation}</p>
+                          <p className="text-[13px] text-[var(--text-main)]/92 leading-[1.8]">
                             <strong className="tone-jade">策略落點：</strong>{qt.practicalStrategy}
                           </p>
                         </div>

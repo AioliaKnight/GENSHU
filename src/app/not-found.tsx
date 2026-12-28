@@ -19,7 +19,7 @@ export default function NotFound() {
             <h1 className="font-serif-editorial text-xl sm:text-2xl font-bold tracking-[0.06em] text-[var(--text-main)]">
               查無此命理章節頁面
             </h1>
-            <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
+            <p className="text-[13px] sm:text-sm text-[var(--text-muted)] leading-[1.8]">
               此處卷軸暫時留白。請從下方入口返回 APP 首頁、原廠總論，或重新瀏覽產品介紹。
             </p>
           </div>

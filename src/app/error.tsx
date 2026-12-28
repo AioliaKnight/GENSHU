@@ -37,12 +37,12 @@ export default function GlobalError({
             <h1 className="font-serif-editorial text-lg sm:text-xl font-bold tracking-[0.05em] text-[var(--text-main)]">
               畫面先停一停
             </h1>
-            <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
+            <p className="text-[13px] sm:text-sm text-[var(--text-muted)] leading-[1.8]">
               {pickWarmCopy("errorRecovery", 1)}
             </p>
           </div>
           {error?.digest && (
-            <div className="text-[11.5px] font-mono text-[var(--text-muted)] surface-elevated rounded-lg px-3 py-1.5 border border-[var(--border-subtle)]">
+            <div className="text-[length:var(--type-meta)] font-mono text-[var(--text-muted)] surface-elevated rounded-lg px-3 py-1.5 border border-[var(--border-subtle)]">
               錯誤碼：{error.digest}
             </div>
           )}
@@ -50,7 +50,7 @@ export default function GlobalError({
             <button
               type="button"
               onClick={() => reset()}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl btn-imperial text-xs sm:text-sm font-bold cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl btn-imperial text-xs sm:text-sm font-semibold cursor-pointer"
             >
               <RefreshCw className="w-3.5 h-3.5" />
               重新推演此頁

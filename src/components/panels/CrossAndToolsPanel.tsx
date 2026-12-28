@@ -108,7 +108,7 @@ export function CompatAndTimingPanel({
                   <div className="mt-3 pt-3 border-t border-[var(--border-subtle)] space-y-2 text-xs">
                     <p className="font-semibold text-[var(--text-muted)]">本命參考・出生時奇門：{data.qimen.dunType}{data.qimen.juNumber}局 · 值使{data.qimen.zhiShiDoor.split("（")[0]} · 本命利方 {data.qimen.auspiciousDirection}</p>
                     <ClassicalProseBlock fallbackText={data.qimen.strategyNote} bridge={data.qimen.strategyNote} citation="《奇門遁甲統宗》" />
-                    <button type="button" onClick={() => setToolsSubTab("qimen_studio")} className="px-3 min-h-[40px] rounded-md btn-secondary text-[11.5px] font-semibold cursor-pointer">開啟完整奇門占決盤 →</button>
+                    <button type="button" onClick={() => setToolsSubTab("qimen_studio")} className="px-3 min-h-[40px] rounded-md btn-secondary text-[length:var(--type-meta)] font-semibold cursor-pointer">開啟完整奇門占決盤 →</button>
                   </div>
                 )}
               />

@@ -123,7 +123,7 @@ export function HumanManualCard({ data, userName, onJumpTab }: HumanManualCardPr
           <button
             type="button"
             onClick={() => onJumpTab("cross")}
-            className="min-h-[38px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md btn-secondary text-xs font-semibold cursor-pointer touch-manipulation self-start sm:self-center shrink-0"
+            className="min-h-[40px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md btn-secondary text-xs font-semibold cursor-pointer touch-manipulation self-start sm:self-center shrink-0"
           >
             <GitCompare className="w-3.5 h-3.5 tone-brand" />
             深入東西十脈映照

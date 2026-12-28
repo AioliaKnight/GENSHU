@@ -145,7 +145,7 @@ function SixDimRadarChart({
               key={ax.key}
               type="button"
               onClick={() => onSelect(ax.key)}
-              className={`px-2 py-1 rounded-md text-[11.5px] font-semibold flex items-center justify-between gap-1 cursor-pointer transition-colors active:scale-95 ${
+              className={`px-2 py-1 rounded-md text-[length:var(--type-meta)] font-semibold flex items-center justify-between gap-1 cursor-pointer transition-colors active:scale-95 ${
                 active
                   ? "btn-imperial"
                   : "surface-card border border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -455,7 +455,7 @@ export function MasterOverviewPanel({
 
               {/* Song-Edition Poetic Couplet Calligraphy Plate */}
               <div className="song-couplet-plate space-y-2">
-                <div className="text-[11.5px] tracking-[0.22em] tone-gold font-semibold flex items-center justify-between gap-2">
+                <div className="text-[length:var(--type-meta)] tracking-[0.22em] tone-gold font-semibold flex items-center justify-between gap-2">
                   <span>典籍判詞 · 命格詩批</span>
                   {ap && <span className="tag-neutral tracking-normal font-sans text-xs">{ap.ganTenGod} × {ap.zhiTenGod}</span>}
                 </div>
@@ -490,7 +490,7 @@ export function MasterOverviewPanel({
                 <button
                   type="button"
                   onClick={() => onNavigate("cross")}
-                  className="text-[11.5px] font-bold tone-cinnabar inline-flex items-center gap-0.5 hover:underline cursor-pointer"
+                  className="text-[length:var(--type-meta)] font-semibold tone-cinnabar inline-flex items-center gap-0.5 hover:underline cursor-pointer"
                 >
                   檢視 6×10 矩陣
                   <ArrowUpRight className="w-3 h-3" />
@@ -498,7 +498,7 @@ export function MasterOverviewPanel({
               </div>
 
               {/* Dual East vs West Progress Split */}
-              <div className="grid grid-cols-2 gap-2.5 text-[11.5px]">
+              <div className="grid grid-cols-2 gap-2.5 text-[length:var(--type-meta)]">
                 <div className="surface-card rounded-lg px-2.5 py-2 space-y-1">
                   <div className="flex items-center justify-between">
                     <span className="text-[var(--text-muted)]">東方五脈均分</span>
@@ -542,7 +542,7 @@ export function MasterOverviewPanel({
                 <h3 className="font-serif-editorial font-bold text-sm tracking-wider">
                   六維盤勢能量雷達
                 </h3>
-                <p className="text-[11.5px] text-[var(--text-muted)]">
+                <p className="text-[length:var(--type-meta)] text-[var(--text-muted)]">
                   與十脈加權驗證 100% 同步・點選看詳解
                 </p>
               </div>
@@ -562,7 +562,7 @@ export function MasterOverviewPanel({
                 <span className="font-bold text-sm font-serif-editorial">{activeAxis.label}</span>
                 <div className="flex items-center gap-1.5">
                   <span
-                    className={`px-2 py-0.5 rounded-full text-[11.5px] font-bold ${
+                    className={`px-2 py-0.5 rounded-full text-[length:var(--type-meta)] font-semibold ${
                       activeAxis.score >= 80
                         ? "pill-jade"
                         : activeAxis.score >= 65
@@ -582,7 +582,7 @@ export function MasterOverviewPanel({
                   </p>
                 )}
                 {(activeAxis.reason || !activeAxis.plainReason) && (
-                  <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
+                  <p className="text-[13px] text-[var(--text-muted)] leading-[1.8]">
                     {activeAxis.plainReason ? `推演依據：${activeAxis.reason}` : activeAxis.reason}
                   </p>
                 )}
@@ -606,7 +606,7 @@ export function MasterOverviewPanel({
                   <button
                     type="button"
                     onClick={() => onNavigate("personal")}
-                    className="inline-flex items-center gap-1 text-[11.5px] font-bold tone-brand hover:underline cursor-pointer shrink-0"
+                    className="inline-flex items-center gap-1 text-[length:var(--type-meta)] font-semibold tone-brand hover:underline cursor-pointer shrink-0"
                   >
                     進入專論深讀
                     <ArrowRight className="w-3 h-3" />
@@ -695,7 +695,7 @@ export function MasterOverviewPanel({
                   <span>{tab.label}</span>
                   {tab.badge && (
                     <span
-                      className={`text-[11.5px] font-mono px-1.5 py-0.5 rounded ${
+                      className={`text-[length:var(--type-meta)] font-mono px-1.5 py-0.5 rounded ${
                         active ? "bg-black/20 text-[var(--btn-primary-text)]" : "surface-card text-[var(--text-muted)]"
                       }`}
                     >
@@ -706,7 +706,7 @@ export function MasterOverviewPanel({
               );
             })}
           </div>
-          <span className="text-[11.5px] text-[var(--text-muted)]">
+          <span className="text-[length:var(--type-meta)] text-[var(--text-muted)]">
             {"依 01 → 05 閱讀路徑逐步展開，白話與原典分層呈現"}
           </span>
         </div>
@@ -743,14 +743,14 @@ export function MasterOverviewPanel({
                 </div>
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 text-[13px]">
                   <div className="editorial-callout callout-jade space-y-1">
-                    <div className="font-serif-editorial font-bold text-xs tone-jade flex items-center gap-1.5">
+                    <div className="font-serif-editorial font-semibold text-xs tone-jade flex items-center gap-1.5">
                       <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
                       核心優勢
                     </div>
                     <p className="editorial-prose-compact">{syn.honestVerdict.brightSide}</p>
                   </div>
                   <div className="editorial-callout callout-cinnabar space-y-1">
-                    <div className="font-serif-editorial font-bold text-xs tone-cinnabar flex items-center gap-1.5">
+                    <div className="font-serif-editorial font-semibold text-xs tone-cinnabar flex items-center gap-1.5">
                       <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
                       需要留意的代價
                     </div>
@@ -820,7 +820,7 @@ export function MasterOverviewPanel({
               <div className="space-y-3.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <div className="text-[11.5px] font-bold tracking-wider uppercase tone-gold">本命 × 十年大運 × 流年・三層時間縱深</div>
+                    <div className="text-[length:var(--type-meta)] font-semibold tracking-wider uppercase tone-gold">本命 × 十年大運 × 流年・三層時間縱深</div>
                     <h3 className="font-serif-editorial text-base font-bold text-[var(--text-main)]">{syn.temporalLayerNarrative.arcTitle}</h3>
                   </div>
                   <span className="tag-verdict pill-gold">{syn.temporalLayerNarrative.arcTag}</span>
@@ -830,8 +830,8 @@ export function MasterOverviewPanel({
                   {syn.temporalLayerNarrative.layers.map((ly) => (
                     <div key={ly.layer} className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-1.5">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-serif-editorial text-xs font-bold text-[var(--text-main)]">{ly.layer}</span>
-                        <span className={`text-[11.5px] px-2 py-0.5 rounded-full font-bold ${
+                        <span className="font-serif-editorial text-xs font-semibold text-[var(--text-main)]">{ly.layer}</span>
+                        <span className={`text-[length:var(--type-meta)] px-2 py-0.5 rounded-full font-semibold ${
                           ly.statusTone === "jade" ? "pill-jade" : ly.statusTone === "cinnabar" ? "pill-cinnabar" : ly.statusTone === "indigo" ? "pill-indigo" : "pill-gold"
                         }`}>{ly.label}</span>
                       </div>
@@ -850,10 +850,10 @@ export function MasterOverviewPanel({
               <div className="pt-4 border-t border-[var(--border-subtle)] space-y-3.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <div className="text-[11.5px] font-bold tracking-wider uppercase tone-brand">{data.meta.targetYear} 年度盤勢 × 喜用五行三階段策論</div>
+                    <div className="text-[length:var(--type-meta)] font-semibold tracking-wider uppercase tone-brand">{data.meta.targetYear} 年度盤勢 × 喜用五行三階段策論</div>
                     <h4 className="font-serif-editorial text-base font-bold text-[var(--text-main)]">{syn.phaseDeepDossier.phaseHeadline}</h4>
                   </div>
-                  <span className="tag-neutral text-[11.5px] font-semibold">{syn.currentPhaseTag} × 喜用{syn.luckyElementsGuide.xiYong[0]}</span>
+                  <span className="tag-neutral text-[length:var(--type-meta)] font-semibold">{syn.currentPhaseTag} × 喜用{syn.luckyElementsGuide.xiYong[0]}</span>
                 </div>
                 <div className="surface-elevated rounded-xl px-4 py-2.5 border border-[var(--border-subtle)] text-[12.5px] leading-[1.75] text-[var(--text-secondary)]">
                   <strong className="text-[var(--text-main)] mr-1">盤勢推導依據：</strong>
@@ -868,21 +868,21 @@ export function MasterOverviewPanel({
                   {syn.phaseDeepDossier.stagedAnnualMilestones.map((m, i) => (
                     <div key={m.stage} className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-1">
                       <div className="flex items-center justify-between gap-1.5">
-                        <span className="font-serif-editorial text-xs font-bold tone-brand">{m.stage}</span>
-                        <span className="text-[11.5px] font-mono px-1.5 py-0.5 rounded surface-card text-[var(--text-muted)]">{m.timeframe}</span>
+                        <span className="font-serif-editorial text-xs font-semibold tone-brand">{m.stage}</span>
+                        <span className="text-[length:var(--type-meta)] font-mono px-1.5 py-0.5 rounded surface-card text-[var(--text-muted)]">{m.timeframe}</span>
                       </div>
-                      <div className="text-xs font-bold text-[var(--text-main)]">{i + 1}. {m.objective}</div>
+                      <div className="text-xs font-semibold text-[var(--text-main)]">{i + 1}. {m.objective}</div>
                       <p className="text-[12px] leading-[1.7] text-[var(--text-secondary)]">{m.deliverable}</p>
                     </div>
                   ))}
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-[12.5px]">
                   <div className="editorial-callout callout-cinnabar space-y-1">
-                    <div className="font-bold tone-cinnabar text-xs">此盤勢最易忽略的盲點</div>
+                    <div className="font-semibold tone-cinnabar text-xs">此盤勢最易忽略的盲點</div>
                     <p className="leading-[1.75] text-[var(--text-main)]/90">{syn.phaseDeepDossier.blindspotAlert}</p>
                   </div>
                   <div className="editorial-callout callout-gold space-y-1">
-                    <div className="font-bold tone-gold text-xs">年度決策羅盤自檢</div>
+                    <div className="font-semibold tone-gold text-xs">年度決策羅盤自檢</div>
                     <p className="leading-[1.75] text-[var(--text-main)]/92 font-medium">「{syn.phaseDeepDossier.annualSelfCheck}」</p>
                   </div>
                 </div>
@@ -915,7 +915,7 @@ export function MasterOverviewPanel({
                     <article key={act.actNumber} className="surface-card rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-1.5">
                       <div className="flex items-center justify-between gap-2 flex-wrap">
                         <div className="flex items-center gap-1.5">
-                          <span className="font-mono text-[11.5px] font-bold px-1.5 py-0.5 rounded pill-brand">{act.actNumber}</span>
+                          <span className="font-mono text-[length:var(--type-meta)] font-semibold px-1.5 py-0.5 rounded pill-brand">{act.actNumber}</span>
                           <h4 className="font-serif-editorial text-[13px] font-bold text-[var(--text-main)]">{act.actTitle}</h4>
                         </div>
                         <span className="text-xs text-[var(--text-muted)]">{act.subtitle}</span>
@@ -969,7 +969,7 @@ export function MasterOverviewPanel({
       <div className="space-y-5">
         {/* 10-System Interactive Panorama Dock (East 5 × West 5) */}
         <div className="space-y-3">
-          <div className="flex items-center justify-between text-[11.5px] text-[var(--text-muted)] flex-wrap gap-2">
+          <div className="flex items-center justify-between text-[length:var(--type-meta)] text-[var(--text-muted)] flex-wrap gap-2">
             <span className="section-kicker">
               <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-brand)]" />
               十脈全息快覽矩陣（點擊任一體系直達專頁詳盤）
@@ -995,7 +995,7 @@ export function MasterOverviewPanel({
                   </span>
                   <span className="tag-neutral px-1.5 py-0 text-xs font-mono">{sys.score}</span>
                 </div>
-                <div className="font-serif-editorial text-[12.5px] font-bold text-[var(--text-main)] truncate group-hover:tone-brand">
+                <div className="font-serif-editorial text-[12.5px] font-semibold text-[var(--text-main)] truncate group-hover:tone-brand">
                   {sys.value}
                 </div>
               </button>
@@ -1025,7 +1025,7 @@ export function MasterOverviewPanel({
 
           return (
             <div className="pt-3 border-t border-[var(--border-subtle)] space-y-2">
-              <div className="flex items-center justify-between text-[11.5px] text-[var(--text-muted)] flex-wrap gap-1.5">
+              <div className="flex items-center justify-between text-[length:var(--type-meta)] text-[var(--text-muted)] flex-wrap gap-1.5">
                 <span className="font-bold tracking-wider flex items-center gap-1.5 tone-gold">
                   <BookOpen className="w-3.5 h-3.5" />
                   古典典籍原典跨脈核帳（點擊直達專頁或彈窗全覽）
@@ -1033,7 +1033,7 @@ export function MasterOverviewPanel({
                 <button
                   type="button"
                   onClick={() => setClassicDossierOpen(true)}
-                  className="px-2.5 py-1 rounded-md btn-secondary text-[11.5px] font-semibold cursor-pointer inline-flex items-center gap-1"
+                  className="px-2.5 py-1 rounded-md btn-secondary text-[length:var(--type-meta)] font-semibold cursor-pointer inline-flex items-center gap-1"
                 >
                   <BookOpen className="w-3 h-3 tone-brand" />
                   彈窗全覽七大古籍批註
@@ -1046,7 +1046,7 @@ export function MasterOverviewPanel({
                     onClick={() => onNavigate("bazi")}
                     className="surface-card card-interactive rounded-xl p-3.5 text-left border border-[var(--border-subtle)] cursor-pointer space-y-1.5"
                   >
-                    <div className="text-xs font-bold tone-cinnabar flex items-center justify-between gap-1">
+                    <div className="text-xs font-semibold tone-cinnabar flex items-center justify-between gap-1">
                       <span>《窮通寶鑑》×《滴天髓》</span>
                       <span className="px-1.5 py-0.5 rounded pill-gold text-xs">{qt.grade.split("・")[0]}</span>
                     </div>
@@ -1065,7 +1065,7 @@ export function MasterOverviewPanel({
                     onClick={() => onNavigate("ziwei")}
                     className="surface-card card-interactive rounded-xl p-3.5 text-left border border-[var(--border-subtle)] cursor-pointer space-y-1.5"
                   >
-                    <div className="text-xs font-bold tone-gold flex items-center justify-between gap-1">
+                    <div className="text-xs font-semibold tone-gold flex items-center justify-between gap-1">
                       <span>《紫微全書・骨髓賦》</span>
                       <span className="px-1.5 py-0.5 rounded pill-jade text-xs">命中 {zw.matched.length} 條</span>
                     </div>
@@ -1084,7 +1084,7 @@ export function MasterOverviewPanel({
                     onClick={() => onNavigate("natal")}
                     className="surface-card card-interactive rounded-xl p-3.5 text-left border border-[var(--border-subtle)] cursor-pointer space-y-1.5"
                   >
-                    <div className="text-xs font-bold tone-indigo flex items-center justify-between gap-1">
+                    <div className="text-xs font-semibold tone-indigo flex items-center justify-between gap-1">
                       <span>古典 36 旬度 × 恆星</span>
                       {astroC.fixedStarHits[0] && (
                         <span className="px-1.5 py-0.5 rounded pill-indigo text-xs">
@@ -1107,7 +1107,7 @@ export function MasterOverviewPanel({
                     onClick={() => onNavigate("humandesign")}
                     className="surface-card card-interactive rounded-xl p-3.5 text-left border border-[var(--border-subtle)] cursor-pointer space-y-1.5"
                   >
-                    <div className="text-xs font-bold tone-jade flex items-center justify-between gap-1">
+                    <div className="text-xs font-semibold tone-jade flex items-center justify-between gap-1">
                       <span>基因天命 64 閘門</span>
                       <span className="px-1.5 py-0.5 rounded pill-jade text-xs">閘門 {gk.gate} · {gk.hexagramZh}卦</span>
                     </div>
@@ -1165,7 +1165,7 @@ export function MasterOverviewPanel({
               <div className="relative z-10 flex items-center gap-2">
                 <IconComp className={`w-4 h-4 shrink-0 ${isActive ? "tone-brand" : "opacity-65"}`} />
                 <div className="min-w-0">
-                  <div className="font-serif-editorial text-xs sm:text-sm font-bold truncate">{t.label}</div>
+                  <div className="font-serif-editorial text-xs sm:text-sm font-semibold truncate">{t.label}</div>
                   <div className="text-[11.5px] text-[var(--text-muted)] truncate hidden sm:block">{t.sub}</div>
                 </div>
               </div>
@@ -1190,7 +1190,7 @@ export function MasterOverviewPanel({
               <section className="surface-card rounded-xl p-5 sm:p-6 space-y-5">
                 <div className="flex flex-wrap items-start justify-between gap-3 pb-3.5 border-b border-[var(--border-subtle)]">
                   <div className="space-y-1">
-                    <div className="text-[11.5px] font-bold tracking-wider tone-cinnabar flex items-center gap-1.5">
+                    <div className="text-[length:var(--type-meta)] font-semibold tracking-wider tone-cinnabar flex items-center gap-1.5">
                       <Flame className="w-3.5 h-3.5" />
                       十脈專屬流年司令台 · 八字太歲 × 紫微四化 × 歲運靈數飛星合參
                     </div>
@@ -1199,11 +1199,11 @@ export function MasterOverviewPanel({
                     </h3>
                   </div>
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="text-xs px-2.5 py-1 rounded-full pill-gold font-bold">
+                    <span className="text-xs px-2.5 py-1 rounded-full pill-gold font-semibold">
                       納音：{ap.naYin}
                     </span>
                     <span
-                      className={`text-xs px-3 py-1 rounded-full font-mono font-bold ${
+                      className={`text-xs px-3 py-1 rounded-full font-mono font-semibold ${
                         ap.annualScore >= 76
                           ? "pill-jade"
                           : ap.annualScore >= 60
@@ -1217,7 +1217,7 @@ export function MasterOverviewPanel({
                 </div>
 
                 {/* Annual Verdict Highlight */}
-                <div className="surface-elevated rounded-xl p-4 border-l-2 border-[var(--accent-gold)] text-xs sm:text-[13.5px] leading-[1.85] text-[var(--text-main)]/94">
+                <div className="surface-elevated rounded-xl p-4 border-l-2 border-[var(--accent-gold)] text-[13px] sm:text-[13.5px] leading-[1.8] text-[var(--text-main)]/94">
                   {ap.annualVerdict}
                 </div>
 
@@ -1225,9 +1225,9 @@ export function MasterOverviewPanel({
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
                   <div className="surface-elevated rounded-xl p-3.5 space-y-1 border border-[var(--border-subtle)]">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold text-[var(--text-muted)]">道教太歲星君</span>
+                      <span className="text-xs font-semibold text-[var(--text-muted)]">道教太歲星君</span>
                       <span
-                        className={`text-[11.5px] px-2 py-0.5 rounded-full font-bold ${
+                        className={`text-[length:var(--type-meta)] px-2 py-0.5 rounded-full font-semibold ${
                           ap.taiSuiTypes.length > 0 ? "pill-cinnabar" : "pill-jade"
                         }`}
                       >
@@ -1237,7 +1237,7 @@ export function MasterOverviewPanel({
                     <div className="font-serif-editorial font-bold text-sm tone-cinnabar">
                       {ap.taiSuiGeneral}
                     </div>
-                    <div className="text-[11.5px] text-[var(--text-muted)]">
+                    <div className="text-[length:var(--type-meta)] text-[var(--text-muted)]">
                       {ap.taiSuiTypes.length > 0
                         ? `引動：${ap.taiSuiTypes.join("・")}`
                         : "今年無犯太歲刑沖，氣場安穩"}
@@ -1246,9 +1246,9 @@ export function MasterOverviewPanel({
 
                   <div className="surface-elevated rounded-xl p-3.5 space-y-1 border border-[var(--border-subtle)]">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold text-[var(--text-muted)]">紫微流年命宮</span>
+                      <span className="text-xs font-semibold text-[var(--text-muted)]">紫微流年命宮</span>
                       <span
-                        className={`text-[11.5px] px-2 py-0.5 rounded-full font-mono font-bold ${
+                        className={`text-[length:var(--type-meta)] px-2 py-0.5 rounded-full font-mono font-semibold ${
                           ap.ziweiPressureScore >= 65 ? "pill-cinnabar" : "pill-jade"
                         }`}
                       >
@@ -1267,8 +1267,8 @@ export function MasterOverviewPanel({
 
                   <div className="surface-elevated rounded-xl p-3.5 space-y-1 border border-[var(--border-subtle)]">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold text-[var(--text-muted)]">希臘歲運 × 流年靈數</span>
-                      <span className="text-[11.5px] px-2 py-0.5 rounded-full pill-indigo font-bold">
+                      <span className="text-xs font-semibold text-[var(--text-muted)]">希臘歲運 × 流年靈數</span>
+                      <span className="text-[length:var(--type-meta)] px-2 py-0.5 rounded-full pill-indigo font-semibold">
                         {ap.personalYearNumber ? `靈數 ${ap.personalYearNumber} 號` : "歲運主軸"}
                       </span>
                     </div>
@@ -1285,10 +1285,10 @@ export function MasterOverviewPanel({
 
                   <div className="surface-elevated rounded-xl p-3.5 space-y-1 border border-[var(--border-subtle)] sm:col-span-2 lg:col-span-3">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-[11.5px] font-bold tone-gold">
+                      <span className="text-[length:var(--type-meta)] font-semibold tone-gold">
                         九宮飛星流年空間佈局：{ap.flyingStarCenter}
                       </span>
-                      <div className="flex flex-wrap items-center gap-2 text-[11.5px]">
+                      <div className="flex flex-wrap items-center gap-2 text-[length:var(--type-meta)]">
                         {ap.topProsperityDir && (
                           <span className="px-2 py-0.5 rounded-full pill-jade font-bold">
                             當旺方：{ap.topProsperityDir.split("（")[0]}
@@ -1308,7 +1308,7 @@ export function MasterOverviewPanel({
                     </div>
                     {ap.natalTriggers.length > 0 && (
                       <div className="flex flex-wrap items-center gap-1.5 pt-1.5 border-t border-[var(--border-subtle)]/70">
-                        <span className="text-xs font-bold text-[var(--text-muted)]">原局流年互動：</span>
+                        <span className="text-xs font-semibold text-[var(--text-muted)]">原局流年互動：</span>
                         {ap.natalTriggers.slice(0, 3).map((tr, i) => (
                           <span
                             key={i}
@@ -1331,14 +1331,14 @@ export function MasterOverviewPanel({
                           <CalendarRange className="w-4 h-4 tone-cinnabar" />
                           {ap.year} 年五虎遁月・十二流月能量脈動（點擊任一月份柱狀看當月專屬打法）
                         </h4>
-                        <p className="text-[11.5px] text-[var(--text-muted)]">
+                        <p className="text-[length:var(--type-meta)] text-[var(--text-muted)]">
                           松石綠＝旺運衝刺（≥78）、古金色＝穩步積累、硃砂紅＝宜守控險（≤58），與八字及個人剖析 100% 同源
                         </p>
                       </div>
                       <button
                         type="button"
                         onClick={() => onNavigate("bazi")}
-                        className="text-[11.5px] font-bold tone-jade hover:underline inline-flex items-center gap-0.5 cursor-pointer"
+                        className="text-[length:var(--type-meta)] font-semibold tone-jade hover:underline inline-flex items-center gap-0.5 cursor-pointer"
                       >
                         前往八字流月詳盤 <ArrowRight className="w-3 h-3" />
                       </button>
@@ -1423,7 +1423,7 @@ export function MasterOverviewPanel({
                             </span>
                             <span className="font-mono tone-jade">{pm.score} 分</span>
                           </div>
-                          <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">{pm.tip}</p>
+                          <p className="text-[13px] text-[var(--text-muted)] leading-[1.8]">{pm.tip}</p>
                         </div>
                       ))}
                     </div>
@@ -1443,7 +1443,7 @@ export function MasterOverviewPanel({
                             </span>
                             <span className="font-mono tone-cinnabar">{cm.score} 分</span>
                           </div>
-                          <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">{cm.tip}</p>
+                          <p className="text-[13px] text-[var(--text-muted)] leading-[1.8]">{cm.tip}</p>
                         </div>
                       ))}
                     </div>
@@ -1456,11 +1456,11 @@ export function MasterOverviewPanel({
             <section className="antique-frame rounded-xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
               <div className="space-y-1.5 flex-1">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <span className="text-xs font-bold tone-indigo">
+                  <span className="text-xs font-semibold tone-indigo">
                     今日小六壬微觀速占 · {data.dailyFortune.lunarDateText}
                   </span>
                   <span
-                    className={`text-xs px-2.5 py-0.5 rounded-full font-bold ${
+                    className={`text-xs px-2.5 py-0.5 rounded-full font-semibold ${
                       data.dailyFortune.score >= 80
                         ? "pill-jade"
                         : data.dailyFortune.score >= 60
@@ -1471,7 +1471,7 @@ export function MasterOverviewPanel({
                     {data.dailyFortune.palace} · {data.dailyFortune.luckLevel}（{data.dailyFortune.score}分）
                   </span>
                 </div>
-                <p className="text-xs leading-relaxed text-[var(--text-main)]/92">
+                <p className="text-[13px] leading-[1.8] text-[var(--text-main)]/92">
                   {data.dailyFortune.meaning} <strong className="tone-gold">{data.dailyFortune.dailyActionTip}</strong>
                 </p>
               </div>
@@ -1479,7 +1479,7 @@ export function MasterOverviewPanel({
                 <button
                   type="button"
                   onClick={() => onNavigate("kline")}
-                  className="text-[11.5px] px-2.5 py-1.5 rounded-lg surface-elevated font-semibold hover:border-[var(--border-strong)] cursor-pointer flex items-center gap-1"
+                  className="text-[length:var(--type-meta)] px-2.5 py-1.5 rounded-lg surface-elevated font-semibold hover:border-[var(--border-strong)] cursor-pointer flex items-center gap-1"
                 >
                   <Layers className="w-3 h-3 tone-gold" />
                   45年運勢K線
@@ -1487,7 +1487,7 @@ export function MasterOverviewPanel({
                 <button
                   type="button"
                   onClick={() => onNavigate("tools")}
-                  className="text-[11.5px] px-2.5 py-1.5 rounded-lg surface-elevated font-semibold hover:border-[var(--border-strong)] cursor-pointer flex items-center gap-1"
+                  className="text-[length:var(--type-meta)] px-2.5 py-1.5 rounded-lg surface-elevated font-semibold hover:border-[var(--border-strong)] cursor-pointer flex items-center gap-1"
                 >
                   <Orbit className="w-3 h-3 tone-indigo" />
                   合盤 / 7日擇吉
@@ -1495,7 +1495,7 @@ export function MasterOverviewPanel({
                 <button
                   type="button"
                   onClick={() => onNavigate("tarot")}
-                  className="text-[11.5px] px-2.5 py-1.5 rounded-lg surface-elevated font-semibold hover:border-[var(--border-strong)] cursor-pointer flex items-center gap-1"
+                  className="text-[length:var(--type-meta)] px-2.5 py-1.5 rounded-lg surface-elevated font-semibold hover:border-[var(--border-strong)] cursor-pointer flex items-center gap-1"
                 >
                   <Wand2 className="w-3 h-3 tone-cinnabar" />
                   偉特塔羅
@@ -1503,7 +1503,7 @@ export function MasterOverviewPanel({
                 <button
                   type="button"
                   onClick={() => onNavigate("liuyao")}
-                  className="text-[11.5px] px-2.5 py-1.5 rounded-lg surface-elevated font-semibold hover:border-[var(--border-strong)] cursor-pointer flex items-center gap-1"
+                  className="text-[length:var(--type-meta)] px-2.5 py-1.5 rounded-lg surface-elevated font-semibold hover:border-[var(--border-strong)] cursor-pointer flex items-center gap-1"
                 >
                   <Fingerprint className="w-3 h-3 tone-jade" />
                   六爻六壬
@@ -1551,7 +1551,7 @@ export function MasterOverviewPanel({
                   {canonDrawerOpen && (
                     <div className="mt-2 space-y-2">
                       {syn.provenanceCitations.map((row) => (
-                        <div key={row.citationLabel} className="surface-elevated rounded-xl p-3 text-xs leading-relaxed space-y-1">
+                        <div key={row.citationLabel} className="surface-elevated rounded-xl p-3 text-[13px] leading-[1.8] space-y-1">
                           <ClassicalProseBlock
                             canon={row.passage?.originalText}
                             citation={row.citationLabel}
@@ -1590,25 +1590,25 @@ export function MasterOverviewPanel({
                             </h4>
                           </div>
                         </div>
-                        <span className="text-xs px-2.5 py-1 rounded-full surface-card border border-[var(--border-subtle)] font-bold tone-gold shrink-0 inline-flex items-center gap-1">
+                        <span className="text-xs px-2.5 py-1 rounded-full surface-card border border-[var(--border-subtle)] font-semibold tone-gold shrink-0 inline-flex items-center gap-1">
                           <BookOpen className="w-3 h-3" />
                           詳解 ↗
                         </span>
                       </div>
-                      <p className="text-xs font-bold tone-cinnabar leading-relaxed line-clamp-2">
+                      <p className="text-xs font-semibold tone-cinnabar leading-relaxed line-clamp-2">
                         {ch.headline}
                       </p>
                       {(ch.brightSide || ch.hardTruth) && (
-                        <div className="space-y-1 text-[11.5px] leading-relaxed">
+                        <div className="space-y-1 text-[13px] leading-[1.8]">
                           {ch.brightSide && (
                             <div className="flex items-start gap-1.5 text-[var(--text-main)]/90 line-clamp-1">
-                              <span className="px-1.5 py-0.5 rounded pill-jade font-bold text-[11.5px] shrink-0">好</span>
+                              <span className="px-1.5 py-0.5 rounded pill-jade font-semibold text-[length:var(--type-meta)] shrink-0">好</span>
                               <span className="truncate">{ch.brightSide}</span>
                             </div>
                           )}
                           {ch.hardTruth && (
                             <div className="flex items-start gap-1.5 text-[var(--text-muted)] line-clamp-1">
-                              <span className="px-1.5 py-0.5 rounded pill-cinnabar font-bold text-[11.5px] shrink-0">壞</span>
+                              <span className="px-1.5 py-0.5 rounded pill-cinnabar font-semibold text-[length:var(--type-meta)] shrink-0">壞</span>
                               <span className="truncate">{ch.hardTruth}</span>
                             </div>
                           )}
@@ -1622,7 +1622,7 @@ export function MasterOverviewPanel({
                       {ch.sources.slice(0, 4).map((src) => (
                         <span
                           key={src}
-                          className="text-[11.5px] px-2 py-0.5 rounded-md pill-gold font-medium"
+                          className="text-[length:var(--type-meta)] px-2 py-0.5 rounded-md pill-gold font-medium"
                         >
                           {src}
                         </span>
@@ -1641,7 +1641,7 @@ export function MasterOverviewPanel({
                     <Swords className="w-4 h-4" />
                     三大天賦王牌（進攻放大項）
                   </h3>
-                  <span className="text-xs px-2 py-0.5 rounded-full pill-jade font-bold">
+                  <span className="text-xs px-2 py-0.5 rounded-full pill-jade font-semibold">
                     高勝率長板
                   </span>
                 </div>
@@ -1649,10 +1649,10 @@ export function MasterOverviewPanel({
                   {syn.coreStrengths.map((st, idx) => (
                     <div key={idx} className="surface-elevated rounded-xl p-3.5 space-y-1">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-xs sm:text-sm font-bold text-[var(--text-main)]">
+                        <span className="text-xs sm:text-sm font-semibold text-[var(--text-main)]">
                           {idx + 1}. {st.title}
                         </span>
-                        <span className="text-[11.5px] px-2 py-0.5 rounded pill-jade shrink-0 font-semibold">
+                        <span className="text-[length:var(--type-meta)] px-2 py-0.5 rounded pill-jade shrink-0 font-semibold">
                           {st.source}
                         </span>
                       </div>
@@ -1668,7 +1668,7 @@ export function MasterOverviewPanel({
                     <ShieldAlert className="w-4 h-4" />
                     三大盲區避雷（防守停損線）
                   </h3>
-                  <span className="text-xs px-2 py-0.5 rounded-full pill-cinnabar font-bold">
+                  <span className="text-xs px-2 py-0.5 rounded-full pill-cinnabar font-semibold">
                     反證風險警示
                   </span>
                 </div>
@@ -1676,10 +1676,10 @@ export function MasterOverviewPanel({
                   {syn.riskGuardrails.map((rk, idx) => (
                     <div key={idx} className="surface-elevated rounded-xl p-3.5 space-y-1">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-xs sm:text-sm font-bold text-[var(--text-main)]">
+                        <span className="text-xs sm:text-sm font-semibold text-[var(--text-main)]">
                           {idx + 1}. {rk.title}
                         </span>
-                        <span className="text-[11.5px] px-2 py-0.5 rounded pill-cinnabar shrink-0 font-semibold">
+                        <span className="text-[length:var(--type-meta)] px-2 py-0.5 rounded pill-cinnabar shrink-0 font-semibold">
                           {rk.source}
                         </span>
                       </div>
@@ -1738,7 +1738,7 @@ export function MasterOverviewPanel({
                         key={k}
                         type="button"
                         onClick={() => setStrategySubTab(k)}
-                        className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors ${
+                        className={`px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors ${
                           strategySubTab === k
                             ? "btn-imperial "
                             : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -1764,7 +1764,7 @@ export function MasterOverviewPanel({
                               {yr.year} · {yr.ganZhi}
                             </span>
                             <span
-                              className={`text-[11.5px] px-2 py-0.5 rounded-full font-bold ${
+                              className={`text-[length:var(--type-meta)] px-2 py-0.5 rounded-full font-semibold ${
                                 yr.posture === "積極擴張"
                                   ? "pill-jade"
                                   : yr.posture === "精準突破"
@@ -1777,7 +1777,7 @@ export function MasterOverviewPanel({
                               {yr.posture}
                             </span>
                           </div>
-                          <div className="flex items-center justify-between text-[11.5px] text-[var(--text-muted)]">
+                          <div className="flex items-center justify-between text-[length:var(--type-meta)] text-[var(--text-muted)]">
                             <span>大運：{yr.daYun}</span>
                             <span className="font-mono font-bold tone-gold">指數 {yr.kClose}</span>
                           </div>
@@ -1796,7 +1796,7 @@ export function MasterOverviewPanel({
                               {yr.annualSignals.map((sig) => (
                                 <span
                                   key={sig}
-                                  className="text-[11.5px] px-1.5 py-0.5 rounded surface-card border border-[var(--border-subtle)] font-semibold text-[var(--text-muted)]"
+                                  className="text-[length:var(--type-meta)] px-1.5 py-0.5 rounded surface-card border border-[var(--border-subtle)] font-semibold text-[var(--text-muted)]"
                                 >
                                   {sig}
                                 </span>
@@ -1820,12 +1820,12 @@ export function MasterOverviewPanel({
                               {yr.plainYearStory}
                             </p>
                           )}
-                          <p className="text-[11.5px] leading-relaxed text-[var(--text-muted)]">
+                          <p className="text-[13px] leading-[1.8] text-[var(--text-muted)]">
                             {yr.plainYearStory ? `進階脈絡：${yr.actionFocus}` : yr.actionFocus}
                           </p>
                         </div>
                         {yr.riskWatch && (
-                          <div className="pt-2 border-t border-[var(--border-subtle)] text-[11.5px] text-[var(--text-muted)] leading-relaxed">
+                          <div className="pt-2 border-t border-[var(--border-subtle)] text-[13px] text-[var(--text-muted)] leading-[1.8]">
                             {yr.riskWatch}
                           </div>
                         )}
@@ -1843,7 +1843,7 @@ export function MasterOverviewPanel({
                       >
                         <div className="flex items-center justify-between gap-1">
                           <span className="font-serif-editorial font-bold text-sm">{q.quarter}</span>
-                          <span className="font-mono text-xs font-bold tone-gold">{q.score}分</span>
+                          <span className="font-mono text-xs font-semibold tone-gold">{q.score}分</span>
                         </div>
                         <div className="flex items-center justify-between gap-1 text-xs">
                           <span className="text-[var(--text-muted)]">{q.months}</span>
@@ -1873,11 +1873,11 @@ export function MasterOverviewPanel({
                             ))}
                           </div>
                         )}
-                        <p className="text-xs leading-relaxed text-[var(--text-main)]/92">
+                        <p className="text-[13px] leading-[1.8] text-[var(--text-main)]/92">
                           <strong className="tone-jade">宜：</strong>
                           {q.bestFor}
                         </p>
-                        <p className="text-[11.5px] leading-relaxed text-[var(--text-muted)]">
+                        <p className="text-[13px] leading-[1.8] text-[var(--text-muted)]">
                           <strong className="tone-cinnabar">避：</strong>
                           {q.avoid}
                         </p>
@@ -1927,7 +1927,7 @@ export function MasterOverviewPanel({
                             <span className="font-serif-editorial font-bold text-sm tone-cinnabar">
                               {p.step}
                             </span>
-                            <span className="text-[11.5px] px-2 py-0.5 rounded-full pill-gold font-semibold">
+                            <span className="text-[length:var(--type-meta)] px-2 py-0.5 rounded-full pill-gold font-semibold">
                               {p.system}
                             </span>
                           </div>
@@ -1935,7 +1935,7 @@ export function MasterOverviewPanel({
                         </div>
                       ))}
                     </div>
-                    <div className="rounded-xl p-3.5 surface-card border border-[var(--border-strong)]/60 text-xs leading-relaxed">
+                    <div className="rounded-xl p-3.5 surface-card border border-[var(--border-strong)]/60 text-[13px] leading-[1.8]">
                       <strong className="tone-gold">✦ 十脈分歧調停心法：</strong>
                       {syn.proStrategicDossier.divergenceArbitration}
                     </div>
@@ -1981,36 +1981,36 @@ export function MasterOverviewPanel({
                     <div className="space-y-2.5">
                       <div className="font-serif-editorial font-bold text-sm pb-2 border-b border-[var(--border-subtle)] flex items-center justify-between">
                         <span>{item.domain}</span>
-                        <span className="text-[11.5px] font-sans px-2 py-0.5 rounded-full pill-gold font-semibold">
+                        <span className="text-[length:var(--type-meta)] font-sans px-2 py-0.5 rounded-full pill-gold font-semibold">
                           {data.meta.targetYear} 實戰綱領
                         </span>
                       </div>
-                      <div className="text-xs leading-relaxed">
-                        <span className="inline-block px-1.5 py-0.5 rounded pill-jade font-bold mr-1.5 text-[11.5px]">
+                      <div className="text-[13px] leading-[1.8]">
+                        <span className="inline-block px-1.5 py-0.5 rounded pill-jade font-semibold mr-1.5 text-[length:var(--type-meta)]">
                           宜
                         </span>
                         {item.doAction}
                       </div>
-                      <div className="text-xs leading-relaxed text-[var(--text-muted)]">
-                        <span className="inline-block px-1.5 py-0.5 rounded pill-cinnabar font-bold mr-1.5 text-[11.5px]">
+                      <div className="text-[13px] leading-[1.8] text-[var(--text-muted)]">
+                        <span className="inline-block px-1.5 py-0.5 rounded pill-cinnabar font-semibold mr-1.5 text-[length:var(--type-meta)]">
                           忌
                         </span>
                         {item.avoidAction}
                       </div>
                       {item.weeklyHabit && (
-                        <div className="surface-card rounded-lg px-3 py-2 text-[11.5px] leading-relaxed border border-[var(--border-subtle)]">
+                        <div className="surface-card rounded-lg px-3 py-2 text-[13px] leading-[1.8] border border-[var(--border-subtle)]">
                           <strong className="tone-jade">▸ 每週微習慣：</strong>
                           {item.weeklyHabit}
                         </div>
                       )}
                       {item.decisionTrigger && (
-                        <div className="surface-card rounded-lg px-3 py-2 text-[11.5px] leading-relaxed border border-[var(--border-subtle)]">
+                        <div className="surface-card rounded-lg px-3 py-2 text-[13px] leading-[1.8] border border-[var(--border-subtle)]">
                           <strong className="tone-gold">▸ 觸發訊號線：</strong>
                           {item.decisionTrigger}
                         </div>
                       )}
                     </div>
-                    <div className="pt-2 border-t border-[var(--border-subtle)] font-serif-editorial text-xs font-bold tone-gold">
+                    <div className="pt-2 border-t border-[var(--border-subtle)] font-serif-editorial text-xs font-semibold tone-gold">
                       「{item.mantra}」
                     </div>
                   </div>
@@ -2061,7 +2061,7 @@ export function MasterOverviewPanel({
                     <button
                       type="button"
                       onClick={() => onNavigate("tarot")}
-                      className="text-[11.5px] font-bold tone-cinnabar hover:underline cursor-pointer"
+                      className="text-[length:var(--type-meta)] font-semibold tone-cinnabar hover:underline cursor-pointer"
                     >
                       塔羅抽牌 →
                     </button>
@@ -2078,7 +2078,7 @@ export function MasterOverviewPanel({
                   <button
                     type="button"
                     onClick={() => onNavigate("cross")}
-                    className="text-[11.5px] px-2.5 py-1 rounded-lg btn-imperial font-bold cursor-pointer"
+                    className="text-[length:var(--type-meta)] px-2.5 py-1 rounded-lg btn-imperial font-semibold cursor-pointer"
                   >
                     6×10 熱力矩陣 →
                   </button>
@@ -2154,7 +2154,7 @@ export function MasterOverviewPanel({
                 <ChevronLeft className="w-3.5 h-3.5" />
                 上一月
               </button>
-              <span className="font-mono text-[11.5px] text-[var(--text-muted)]">
+              <span className="font-mono text-[length:var(--type-meta)] text-[var(--text-muted)]">
                 {modalMonthIdx + 1} / {monthlyRhythm.length}
               </span>
               <button

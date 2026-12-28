@@ -32,11 +32,11 @@ export function BaziSiheAuditCard({ sihe }: BaziSiheAuditCardProps) {
                 （旺衰 × 格局 × 調候 × 流通）
               </span>
             </h4>
-            <span className={`px-2 py-0.5 rounded-full text-xs font-bold ${confStyle}`}>
+            <span className={`px-2 py-0.5 rounded-full text-xs font-semibold ${confStyle}`}>
               共識 {sihe.consensusScore}% · 置信度{sihe.confidence}
             </span>
           </div>
-          <p className="text-[11.5px] text-[var(--text-muted)]">
+          <p className="text-[length:var(--type-meta)] text-[var(--text-muted)]">
             告別「身弱就機械忌食傷」的單維誤判，同時以四大古典派別交叉投票驗證真用神。
           </p>
         </div>
@@ -62,10 +62,10 @@ export function BaziSiheAuditCard({ sihe }: BaziSiheAuditCardProps) {
             className="surface-elevated rounded-xl p-3.5 space-y-1.5 border border-[var(--border-subtle)] border-l-[3px] border-l-[var(--accent-brand)]/65"
           >
             <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-bold text-[var(--text-main)]">
+              <span className="text-xs font-semibold text-[var(--text-main)]">
                 0{idx + 1}. {f.label}
               </span>
-              <span className="text-[11.5px] font-semibold tone-jade">
+              <span className="text-[length:var(--type-meta)] font-semibold tone-jade">
                 偏向：{f.favored.join("・")}
               </span>
             </div>
@@ -92,7 +92,7 @@ export function BaziSiheAuditCard({ sihe }: BaziSiheAuditCardProps) {
           <Sparkles className="w-3.5 h-3.5" />
           壓力五行【{sihe.constructiveReframing.challengeElement}】正向轉化路徑（反宿命論指南）
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-[11.5px] leading-relaxed">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-[13px] leading-[1.8]">
           <div className="reading-well p-3">
             <div className="font-bold text-[var(--text-muted)] mb-0.5">舊派宿命誤區</div>
             <p className="text-[var(--text-muted)]">{sihe.constructiveReframing.oldFatalisticTrap}</p>

@@ -266,7 +266,7 @@ export function NsCmV8IntelligenceCard({
       {/* Strict 3-Tier Header */}
       <div className="space-y-3">
         <div>
-          <p className="text-[11.5px] tracking-[0.12em] text-[var(--accent-brand)] font-semibold">
+          <p className="text-[length:var(--type-meta)] tracking-[0.12em] text-[var(--accent-brand)] font-semibold">
             風險護欄與行動建議
           </p>
           <h2 className="text-lg sm:text-xl font-serif font-bold text-[var(--text-main)] mt-0.5 flex items-center gap-2">
@@ -319,7 +319,7 @@ export function NsCmV8IntelligenceCard({
         </div>
 
         {/* Row 3: Internal metadata / colophon */}
-        <div className="flex flex-wrap items-center gap-3 text-[11.5px] text-[var(--text-muted)]">
+        <div className="flex flex-wrap items-center gap-3 text-[length:var(--type-meta)] text-[var(--text-muted)]">
           <span className="tier-meta-item">純本機運算</span>
           <span className="tier-meta-item">
             隨你的每日打卡即時學習與校準
@@ -332,7 +332,7 @@ export function NsCmV8IntelligenceCard({
         <div className="space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
             <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4">
-              <div className="text-[11.5px] text-[var(--text-muted)]">
+              <div className="text-[length:var(--type-meta)] text-[var(--text-muted)]">
                 {conformal.targetCoveragePct}% 安全預測範圍
               </div>
               <div className="text-xl font-mono font-bold text-[var(--accent-brand)] mt-1">
@@ -344,7 +344,7 @@ export function NsCmV8IntelligenceCard({
             </div>
 
             <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4">
-              <div className="text-[11.5px] text-[var(--text-muted)]">近期預測準確表現</div>
+              <div className="text-[length:var(--type-meta)] text-[var(--text-muted)]">近期預測準確表現</div>
               <div className="text-xl font-mono font-bold text-[var(--text-main)] mt-1">
                 {conformal.empiricalCoveragePct !== null ? `${conformal.empiricalCoveragePct}%` : "累積樣本暖機中"}
               </div>
@@ -354,7 +354,7 @@ export function NsCmV8IntelligenceCard({
             </div>
 
             <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4">
-              <div className="text-[11.5px] text-[var(--text-muted)]">趨勢穩定度判斷</div>
+              <div className="text-[length:var(--type-meta)] text-[var(--text-muted)]">趨勢穩定度判斷</div>
               <div className="text-base font-serif font-bold text-[var(--accent-gold)] mt-1.5">
                 {conformal.statusLabel}
               </div>
@@ -391,7 +391,7 @@ export function NsCmV8IntelligenceCard({
                 }}
               />
             </div>
-            <p className="text-xs leading-relaxed text-[var(--text-muted)]">
+            <p className="text-[13px] leading-[1.8] text-[var(--text-muted)]">
               {conformal.plainSummary}
             </p>
           </div>
@@ -412,13 +412,13 @@ export function NsCmV8IntelligenceCard({
             <button
               type="button"
               onClick={() => setUseDemoShift((v) => !v)}
-              className="rounded-full border border-[var(--border-strong)] px-3 py-1 text-[11.5px] font-semibold text-[var(--accent-brand)] hover:border-[var(--accent-brand)] transition-colors cursor-pointer"
+              className="rounded-full border border-[var(--border-strong)] px-3 py-1 text-[length:var(--type-meta)] font-semibold text-[var(--accent-brand)] hover:border-[var(--accent-brand)] transition-colors cursor-pointer"
             >
               {useDemoShift ? "切回我的真實脈搏紀錄" : "載入 7 日轉折模擬"}
             </button>
           </div>
 
-          <p className="text-xs leading-relaxed text-[var(--text-muted)]">
+          <p className="text-[13px] leading-[1.8] text-[var(--text-muted)]">
             {changepoint.plainExplanation}
           </p>
 
@@ -439,12 +439,12 @@ export function NsCmV8IntelligenceCard({
                   >
                     <div>
                       <div className="font-semibold text-[var(--text-main)]">{shift.label}</div>
-                      <div className="text-[11.5px] text-[var(--text-muted)] mt-0.5">
+                      <div className="text-[length:var(--type-meta)] text-[var(--text-muted)] mt-0.5">
                         區間變化 {shift.delta >= 0 ? `+${shift.delta}` : shift.delta} 分
                       </div>
                     </div>
                     <span
-                      className={`tier-tag-static text-[11.5px] font-medium ${
+                      className={`tier-tag-static text-[length:var(--type-meta)] font-medium ${
                         shift.dayunAligned ? "pill-brand" : "pill-gold"
                       }`}
                     >
@@ -469,7 +469,7 @@ export function NsCmV8IntelligenceCard({
               <button
                 type="button"
                 onClick={handleResetBandit}
-                className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] px-3 py-1 text-[11.5px] text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer"
+                className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] px-3 py-1 text-[length:var(--type-meta)] text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer"
               >
                 <RotateCcw className="w-3 h-3" />
                 重設本機學習 ({bandit.totalFeedbackCount})
@@ -489,7 +489,7 @@ export function NsCmV8IntelligenceCard({
                 <div className="space-y-1 min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
                     <span
-                      className="inline-flex w-5 h-5 items-center justify-center rounded-full text-[11.5px] font-bold"
+                      className="inline-flex w-5 h-5 items-center justify-center rounded-full text-[length:var(--type-meta)] font-semibold"
                       style={{
                         backgroundColor: arm.isTopPick ? "var(--accent-brand)" : "var(--bg-card)",
                         color: arm.isTopPick ? "var(--btn-primary-text)" : "var(--text-muted)",
@@ -501,15 +501,15 @@ export function NsCmV8IntelligenceCard({
                       {arm.title}
                     </span>
                     {arm.isTopPick && (
-                      <span className="tier-tag-static pill-brand text-[11.5px] font-semibold">
+                      <span className="tier-tag-static pill-brand text-[length:var(--type-meta)] font-semibold">
                         今日首選推薦
                       </span>
                     )}
-                    <span className="text-[11.5px] text-[var(--text-muted)]">
+                    <span className="text-[length:var(--type-meta)] text-[var(--text-muted)]">
                       {arm.durationTag} · 過往實測有感率 {arm.posteriorSuccessPct}%
                     </span>
                   </div>
-                  <p className="text-xs text-[var(--text-muted)] leading-relaxed">
+                  <p className="text-[13px] text-[var(--text-muted)] leading-[1.8]">
                     {arm.actionCue}
                   </p>
                 </div>
@@ -518,7 +518,7 @@ export function NsCmV8IntelligenceCard({
                   <button
                     type="button"
                     onClick={() => handleBanditFeedback(arm.armId, true)}
-                    className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card)] px-2.5 py-1.5 text-[11.5px] font-medium text-[var(--accent-brand)] hover:border-[var(--accent-brand)] cursor-pointer"
+                    className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card)] px-2.5 py-1.5 text-[length:var(--type-meta)] font-medium text-[var(--accent-brand)] hover:border-[var(--accent-brand)] cursor-pointer"
                   >
                     <ThumbsUp className="w-3 h-3" />
                     有效{arm.successes > 0 ? ` (${arm.successes})` : ""}
@@ -526,7 +526,7 @@ export function NsCmV8IntelligenceCard({
                   <button
                     type="button"
                     onClick={() => handleBanditFeedback(arm.armId, false)}
-                    className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card)] px-2.5 py-1.5 text-[11.5px] font-medium text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer"
+                    className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card)] px-2.5 py-1.5 text-[length:var(--type-meta)] font-medium text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer"
                   >
                     <ThumbsDown className="w-3 h-3" />
                     無感{arm.trials - arm.successes > 0 ? ` (${arm.trials - arm.successes})` : ""}
@@ -543,7 +543,7 @@ export function NsCmV8IntelligenceCard({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
           <div className="lg:col-span-5">
             <KeystoneNetworkSvg network={network} />
-            <div className="mt-2 flex items-center justify-center gap-4 text-[11.5px] text-[var(--text-muted)]">
+            <div className="mt-2 flex items-center justify-center gap-4 text-[length:var(--type-meta)] text-[var(--text-muted)]">
               <span className="inline-flex items-center gap-1.5">
                 <span className="inline-block w-4 h-0.5 bg-[var(--accent-brand)]" />
                 互相帶動項
@@ -556,7 +556,7 @@ export function NsCmV8IntelligenceCard({
           </div>
 
           <div className="lg:col-span-7 space-y-3">
-            <p className="text-xs leading-relaxed text-[var(--text-main)]">
+            <p className="text-[13px] leading-[1.8] text-[var(--text-main)]">
               {network.plainSummary}
             </p>
 
@@ -573,12 +573,12 @@ export function NsCmV8IntelligenceCard({
                     <span className="font-semibold text-[var(--text-main)]">
                       {node.label}
                     </span>
-                    <span className="font-mono text-[11.5px] text-[var(--accent-brand)] font-bold">
+                    <span className="font-mono text-[length:var(--type-meta)] text-[var(--accent-brand)] font-semibold">
                       {node.expectedInfluence >= 0 ? "+" : ""}
                       {node.expectedInfluence.toFixed(2)}
                     </span>
                   </div>
-                  <div className="text-[11.5px] text-[var(--text-muted)] mt-0.5">
+                  <div className="text-[length:var(--type-meta)] text-[var(--text-muted)] mt-0.5">
                     活盤 {node.score} · 強度 {node.strength.toFixed(2)}
                   </div>
                 </div>

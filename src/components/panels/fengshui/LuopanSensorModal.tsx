@@ -129,12 +129,12 @@ export function LuopanSensorModal({
             </button>
 
             <div className="min-w-0 flex-1 space-y-0.5">
-              <div className="flex items-center gap-1.5 text-[11.5px] min-w-0">
+              <div className="flex items-center gap-1.5 text-[length:var(--type-meta)] min-w-0">
                 <span className="font-mono font-bold text-[var(--text-main)] truncate">
                   {String(Math.round(heading)).padStart(3, "0")}° {facingMountain.dir}·{facingMountain.name}山
                 </span>
                 <span
-                  className={`text-xs px-1.5 py-0.5 rounded-full font-bold shrink-0 ${
+                  className={`text-xs px-1.5 py-0.5 rounded-full font-semibold shrink-0 ${
                     plainVerdict.tone === "cinnabar"
                       ? "pill-cinnabar"
                       : plainVerdict.tone === "jade"
@@ -154,7 +154,7 @@ export function LuopanSensorModal({
               <button
                 type="button"
                 onClick={onOpenLockedDetailModal}
-                className="min-h-[36px] px-2.5 py-1.5 rounded-full sm:rounded-xl btn-imperial text-xs font-bold cursor-pointer active:scale-95"
+                className="min-h-[40px] px-2.5 py-1.5 rounded-full sm:rounded-xl btn-imperial text-xs font-semibold cursor-pointer active:scale-95"
               >
                 詳解
               </button>
@@ -195,7 +195,7 @@ export function LuopanSensorModal({
             <div className="flex items-start justify-between gap-3 flex-wrap">
               <div className="space-y-1">
                 <span
-                  className={`inline-block text-xs px-2 py-0.5 rounded-full font-bold ${
+                  className={`inline-block text-xs px-2 py-0.5 rounded-full font-semibold ${
                     plainVerdict.tone === "cinnabar"
                       ? "pill-cinnabar"
                       : plainVerdict.tone === "jade"
@@ -226,21 +226,21 @@ export function LuopanSensorModal({
           {/* 3-Col Practical Action Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
             <div className="surface-elevated rounded-xl p-3 space-y-1 border border-[var(--border-subtle)]">
-              <div className="font-bold tone-jade flex items-center gap-1 text-[11.5px]">
+              <div className="font-semibold tone-jade flex items-center gap-1 text-[length:var(--type-meta)]">
                 <CheckCircle2 className="w-3.5 h-3.5" />
                 適合做什麼
               </div>
               <p className="leading-relaxed text-[var(--text-main)]/90">{plainVerdict.bestFor}</p>
             </div>
             <div className="surface-elevated rounded-xl p-3 space-y-1 border border-[var(--border-subtle)]">
-              <div className="font-bold tone-cinnabar flex items-center gap-1 text-[11.5px]">
+              <div className="font-semibold tone-cinnabar flex items-center gap-1 text-[length:var(--type-meta)]">
                 <ShieldAlert className="w-3.5 h-3.5" />
                 避坑提醒
               </div>
               <p className="leading-relaxed text-[var(--text-main)]/90">{plainVerdict.avoidAction}</p>
             </div>
             <div className="surface-elevated rounded-xl p-3 space-y-1 border border-[var(--border-subtle)]">
-              <div className="font-bold tone-gold flex items-center gap-1 text-[11.5px]">
+              <div className="font-semibold tone-gold flex items-center gap-1 text-[length:var(--type-meta)]">
                 <Sparkles className="w-3.5 h-3.5" />
                 開運／化煞佈置
               </div>
@@ -256,7 +256,7 @@ export function LuopanSensorModal({
                 <span className="tag-slip pill-gold">{activeStarCombo.tier}</span>
               </div>
               <div className="font-bold text-[var(--text-main)]">{activeStarCombo.title}</div>
-              <p className="text-[11.5px] leading-relaxed text-[var(--text-main)]/90">{activeStarCombo.plainAdvice}</p>
+              <p className="text-[13px] leading-[1.8] text-[var(--text-main)]/90">{activeStarCombo.plainAdvice}</p>
               <p className="text-xs text-[var(--text-muted)] italic">{activeStarCombo.classicalHint}</p>
             </div>
 
@@ -266,7 +266,7 @@ export function LuopanSensorModal({
                 <span className="tag-slip pill-indigo">{degreePrecision.status}</span>
               </div>
               <div className="font-bold text-[var(--text-main)]">{period9Mountain.period9Pattern}</div>
-              <p className="text-[11.5px] leading-relaxed text-[var(--text-main)]/90">{period9Mountain.wealthActivation}</p>
+              <p className="text-[13px] leading-[1.8] text-[var(--text-main)]/90">{period9Mountain.wealthActivation}</p>
               <p className="text-xs text-[var(--text-muted)]">{degreePrecision.actionTip}</p>
             </div>
           </div>
@@ -280,11 +280,11 @@ export function LuopanSensorModal({
                 天{activeQimenPalace.heavenStem} / 地{activeQimenPalace.earthStem} · 本命 {fengShui.kuaName}
               </span>
             </div>
-            <p className="text-[11.5px] leading-relaxed text-[var(--text-main)]/90">
+            <p className="text-[13px] leading-[1.8] text-[var(--text-main)]/90">
               {activeQimenPalace.plainAction}
               {activeQimenPattern81 && `（剋應【${activeQimenPattern81.patternName}】：${activeQimenPattern81.modernDecision}）`}
             </p>
-            <p className="text-[11.5px] text-[var(--text-muted)]">本命契合：{activePalace.personalNote}</p>
+            <p className="text-[length:var(--type-meta)] text-[var(--text-muted)]">本命契合：{activePalace.personalNote}</p>
           </div>
 
           <div className="flex items-center justify-end gap-2 pt-1">
@@ -322,7 +322,7 @@ export function LuopanSensorModal({
             <button
               type="button"
               onClick={() => onModalTabChange("sensor")}
-              className={`min-h-[38px] rounded-xl font-bold cursor-pointer transition-all ${
+              className={`min-h-[40px] rounded-xl font-bold cursor-pointer transition-all ${
                 modalTab === "sensor" ? "btn-imperial" : "surface-elevated text-[var(--text-muted)]"
               }`}
             >
@@ -334,7 +334,7 @@ export function LuopanSensorModal({
             <button
               type="button"
               onClick={() => onModalTabChange("guide")}
-              className={`min-h-[38px] rounded-xl font-bold cursor-pointer transition-all ${
+              className={`min-h-[40px] rounded-xl font-bold cursor-pointer transition-all ${
                 modalTab === "guide" ? "btn-imperial" : "surface-elevated text-[var(--text-muted)]"
               }`}
             >
@@ -373,7 +373,7 @@ export function LuopanSensorModal({
                   </span>
                   <div className="space-y-0.5">
                     <div className="font-bold text-[var(--text-main)]">{item.title}</div>
-                    <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">{item.desc}</p>
+                    <p className="text-[13px] text-[var(--text-muted)] leading-[1.8]">{item.desc}</p>
                   </div>
                 </div>
               ))}
@@ -414,7 +414,7 @@ export function LuopanSensorModal({
                     <CheckCircle2 className="w-3.5 h-3.5 tone-jade shrink-0" />
                     {r.ring}
                   </div>
-                  <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">{r.desc}</p>
+                  <p className="text-[13px] text-[var(--text-muted)] leading-[1.8]">{r.desc}</p>
                 </div>
               ))}
               <button

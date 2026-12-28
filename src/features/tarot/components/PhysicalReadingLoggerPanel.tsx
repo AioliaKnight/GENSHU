@@ -179,7 +179,7 @@ export function PhysicalReadingLoggerPanel({
     >
       <div className="flex items-start justify-between gap-2">
         <div>
-          <p className="text-[11.5px] uppercase tracking-[0.2em] font-display-latin text-[var(--accent-starlight)]">
+          <p className="text-[length:var(--type-meta)] uppercase tracking-[0.2em] font-display-latin text-[var(--accent-starlight)]">
             PHYSICAL DECK LOGGER
           </p>
           <h3 className="text-[16.5px] font-serif-editorial font-medium text-[var(--text-main)] mt-0.5 inline-flex items-center gap-1.5">
@@ -208,7 +208,7 @@ export function PhysicalReadingLoggerPanel({
             選擇實體牌陣型（共 {TAROT_SPREADS.length} 種經典陣型）
           </label>
           {activeSpreadDef && (
-            <span className="text-[11.5px] text-[var(--text-muted)]">
+            <span className="text-[length:var(--type-meta)] text-[var(--text-muted)]">
               {activeSpreadDef.subtitle}
             </span>
           )}
@@ -230,7 +230,7 @@ export function PhysicalReadingLoggerPanel({
                 }`}
               >
                 <span>{sp.name.split("（")[0]}</span>
-                <span className={`text-[11.5px] font-mono ${active ? "opacity-85" : "text-[var(--text-muted)]"}`}>
+                <span className={`text-[length:var(--type-meta)] font-mono ${active ? "opacity-85" : "text-[var(--text-muted)]"}`}>
                   {sp.cardCount}
                 </span>
               </button>
@@ -319,7 +319,7 @@ export function PhysicalReadingLoggerPanel({
               實景牌陣排列 ·{" "}
               <strong className="tone-gold">{SPREAD_FORMATION_LABEL[activeSpreadDef.id]}</strong>
             </span>
-            <span className="text-[11.5px] text-[var(--text-muted)]">
+            <span className="text-[length:var(--type-meta)] text-[var(--text-muted)]">
               點已入位牌面可快速翻轉正逆位或移除
             </span>
           </div>
@@ -363,7 +363,7 @@ export function PhysicalReadingLoggerPanel({
             張）
           </label>
           {nextSlotPreview && (
-            <span className="text-[11.5px] px-2 py-0.5 rounded-[3px] pill-gold">
+            <span className="text-[length:var(--type-meta)] px-2 py-0.5 rounded-[3px] pill-gold">
               下一張將入位：#{pickedCards.length + 1} {nextSlotPreview}
             </span>
           )}
@@ -400,7 +400,7 @@ export function PhysicalReadingLoggerPanel({
                 />
                 <div className="min-w-0 flex-1 space-y-1">
                   <div className="text-[13px] font-medium text-[var(--text-main)] truncate">
-                    <span className="font-mono text-[11.5px] tone-gold mr-1">#{idx + 1}</span>
+                    <span className="font-mono text-[length:var(--type-meta)] tone-gold mr-1">#{idx + 1}</span>
                     <strong>{item.card.name}</strong>
                     {item.reversed ? "（逆位）" : "（正位）"}
                   </div>
@@ -417,7 +417,7 @@ export function PhysicalReadingLoggerPanel({
                     type="button"
                     onClick={() => handleToggleReversed(item.uid)}
                     title="切換正／逆位"
-                    className={`px-2 py-1 rounded-[4px] text-[11.5px] font-medium border inline-flex items-center gap-1 transition-colors cursor-pointer touch-manipulation ${
+                    className={`px-2 py-1 rounded-[4px] text-[length:var(--type-meta)] font-medium border inline-flex items-center gap-1 transition-colors cursor-pointer touch-manipulation ${
                       item.reversed
                         ? "pill-cinnabar border-[var(--accent-cinnabar)]/40"
                         : "bg-[var(--bg-reading-well)] text-[var(--text-secondary)] border-[var(--border-subtle)]"
@@ -430,7 +430,7 @@ export function PhysicalReadingLoggerPanel({
                     type="button"
                     onClick={() => handleRemoveCard(item.uid)}
                     aria-label={`移除 ${item.card.name}`}
-                    className="px-2 py-1 rounded-[4px] text-[11.5px] text-[var(--text-muted)] hover:text-[var(--accent-cinnabar)] inline-flex items-center justify-center cursor-pointer"
+                    className="px-2 py-1 rounded-[4px] text-[length:var(--type-meta)] text-[var(--text-muted)] hover:text-[var(--accent-cinnabar)] inline-flex items-center justify-center cursor-pointer"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>

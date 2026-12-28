@@ -71,7 +71,7 @@ export function MascotHeroCard({
             {greeting?.headline ?? `${userName ? `${userName}，` : ""}早安。`}
           </h2>
           {seasonal && greeting ? (
-            <p className="text-[11.5px] tracking-[0.14em] text-[var(--accent-brand)]">
+            <p className="text-[length:var(--type-meta)] tracking-[0.14em] text-[var(--accent-brand)]">
               {seasonal.dateLabel}
             </p>
           ) : null}

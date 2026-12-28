@@ -82,7 +82,7 @@ export function ZiWeiStressHeatmapSection({
           <h3 className="font-serif-editorial text-lg text-[var(--text-main)]">
             {report.startYear}–{report.startYear + report.spanYears - 1} 流年三忌重疊與空宮借星衰減
           </h3>
-          <p className="text-xs leading-[1.7] text-[var(--text-secondary)]">
+          <p className="text-[13px] leading-[1.8] text-[var(--text-secondary)]">
             依本命忌、大限忌、流年忌三層重疊係數（高危 ≥ {report.thresholds.high}／預警 ≥{" "}
             {report.thresholds.watch}）量化各年壓力窗口，並標註空宮借星的能量折減係數。
           </p>
@@ -256,7 +256,7 @@ export function ZiWeiStressHeatmapSection({
         </div>
 
         {report.borrowedPalaces.length === 0 ? (
-          <p className="text-xs leading-[1.75] text-[var(--text-secondary)]">
+          <p className="text-[13px] leading-[1.8] text-[var(--text-secondary)]">
             本盤十二宮皆有主星坐守，無須對宮借星，各宮主星皆維持 1.00× 完整本位能量。
           </p>
         ) : (
@@ -288,7 +288,7 @@ export function ZiWeiStressHeatmapSection({
                       ? ` ｜ 對宮煞星：${entry.oppositeShaStars.join("、")}`
                       : " ｜ 對宮無六煞干擾"}
                   </p>
-                  <p className="text-xs leading-[1.72] text-[var(--text-muted)]">
+                  <p className="text-[13px] leading-[1.8] text-[var(--text-muted)]">
                     {entry.rationale}
                   </p>
                 </div>

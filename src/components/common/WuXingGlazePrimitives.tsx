@@ -31,7 +31,7 @@ export function WuXingBadge({
   const isAccent = prefix.includes("喜") || prefix.includes("補");
   return (
     <span
-      className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-[6px] text-[11.5px] font-semibold leading-snug tracking-[0.03em] transition-colors ${spec.pillClass} ${className}`}
+      className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-[6px] text-[length:var(--type-meta)] font-semibold leading-snug tracking-[0.03em] transition-colors ${spec.pillClass} ${className}`}
       title={`${element}行 · ${spec.glazeName}（${spec.kilnOrigin}）— ${spec.essence}`}
     >
       <span
@@ -151,11 +151,11 @@ export function WuXingBalanceRibbon({
                   className={`w-1.5 h-1.5 rounded-full shrink-0 ${isXi ? "wuxing-dot-breathe" : ""}`}
                   style={{ backgroundColor: spec.cssVar }}
                 />
-                <span className="font-serif-editorial text-xs font-bold leading-none">
+                <span className="font-serif-editorial text-xs font-semibold leading-none">
                   {el}
                 </span>
                 {isXi && (
-                  <span className="text-[11.5px] font-semibold opacity-90 leading-none">喜</span>
+                  <span className="text-[length:var(--type-meta)] font-semibold opacity-90 leading-none">喜</span>
                 )}
               </div>
               <div className="font-mono text-xs font-semibold mt-1 tabular-nums opacity-90">

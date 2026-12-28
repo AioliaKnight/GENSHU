@@ -23,7 +23,7 @@ export default function PricingPage() {
           <PricingReturnBanner />
         </Suspense>
         <header className="space-y-3">
-          <p className="text-[11.5px] tracking-[0.18em] text-[var(--text-muted)]">GENSHU · 玄樞 — 方案與定價</p>
+          <p className="text-[length:var(--type-meta)] tracking-[0.18em] text-[var(--text-muted)]">GENSHU · 玄樞 — 方案與定價</p>
           <h1 className="font-serif-editorial text-3xl sm:text-4xl font-medium tracking-[0.04em]">
             先免費逛，需要再升級
           </h1>
@@ -53,7 +53,7 @@ export default function PricingPage() {
                   <td className="py-3 px-4 font-medium">
                     {plan.name}
                     {plan.badge && (
-                      <span className="block text-[11.5px] text-[var(--text-muted)] mt-0.5">{plan.badge}</span>
+                      <span className="block text-[length:var(--type-meta)] text-[var(--text-muted)] mt-0.5">{plan.badge}</span>
                     )}
                   </td>
                   <td className="py-3 px-4 font-mono">
@@ -87,7 +87,7 @@ export default function PricingPage() {
                 <div className="flex items-center justify-between gap-2">
                   <h2 className="font-serif-editorial text-lg font-medium text-[var(--text-main)]">{plan.name}</h2>
                   {plan.badge && (
-                    <span className="text-[11.5px] font-medium px-2 py-0.5 rounded-full pill-gold shrink-0">
+                    <span className="text-[length:var(--type-meta)] font-medium px-2 py-0.5 rounded-full pill-gold shrink-0">
                       {plan.badge}
                     </span>
                   )}
@@ -118,14 +118,14 @@ export default function PricingPage() {
           ))}
         </section>
 
-        <footer className="space-y-2.5 text-xs leading-[1.78] text-[var(--text-muted)]">
+        <footer className="space-y-2.5 text-[13px] leading-[1.8] text-[var(--text-muted)]">
           <p>{SUBSCRIPTION_COMPLIANCE_SUMMARY}</p>
           <nav aria-label="定價頁尾連結" className="flex flex-wrap gap-x-4 gap-y-1">
-            <Link href="/terms#subscriptions" className="inline-flex min-h-[38px] items-center tone-brand hover:underline">訂閱條款</Link>
-            <Link href="/trust" className="inline-flex min-h-[38px] items-center tone-brand hover:underline">信任與方法</Link>
-            <Link href="/privacy" className="inline-flex min-h-[38px] items-center tone-brand hover:underline">隱私權政策</Link>
-            <Link href="/support" className="inline-flex min-h-[38px] items-center tone-brand hover:underline">支援與回復購買</Link>
-            <Link href="/" className="inline-flex min-h-[38px] items-center hover:text-[var(--text-main)] hover:underline">回到首頁</Link>
+            <Link href="/terms#subscriptions" className="inline-flex min-h-[40px] items-center tone-brand hover:underline">訂閱條款</Link>
+            <Link href="/trust" className="inline-flex min-h-[40px] items-center tone-brand hover:underline">信任與方法</Link>
+            <Link href="/privacy" className="inline-flex min-h-[40px] items-center tone-brand hover:underline">隱私權政策</Link>
+            <Link href="/support" className="inline-flex min-h-[40px] items-center tone-brand hover:underline">支援與回復購買</Link>
+            <Link href="/" className="inline-flex min-h-[40px] items-center hover:text-[var(--text-main)] hover:underline">回到首頁</Link>
           </nav>
         </footer>
       </div>

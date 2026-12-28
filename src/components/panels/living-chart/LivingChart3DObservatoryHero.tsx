@@ -389,14 +389,14 @@ export function LivingChart3DObservatoryHero({
         className="relative z-10 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2"
       >
         <div className="flex flex-wrap items-center gap-2 min-w-0">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--accent-brand)]/35 bg-[var(--accent-brand-bg)] px-2.5 py-0.5 text-[11.5px] font-semibold text-[var(--accent-brand)]">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--accent-brand)]/35 bg-[var(--accent-brand-bg)] px-2.5 py-0.5 text-[length:var(--type-meta)] font-semibold text-[var(--accent-brand)]">
             <Orbit className="h-3 w-3" />
             <span>{TAB_TITLES[activeTab]}</span>
           </span>
-          <span className="text-xs font-serif-editorial font-bold text-[var(--text-main)] truncate">
+          <span className="text-xs font-serif-editorial font-semibold text-[var(--text-main)] truncate">
             {archetypeHeadline}
           </span>
-          <span className="text-[11.5px] font-mono text-[var(--text-muted)] hidden sm:inline">
+          <span className="text-[length:var(--type-meta)] font-mono text-[var(--text-muted)] hidden sm:inline">
             · {(checkinCount ?? 0) > 0 ? <>記分準度 <strong className="text-[var(--text-main)]">{effectivePrecision}%</strong></> : "尚未開始驗證"}
             {precisionGainPct > 0 ? ` (+${precisionGainPct}%)` : ""} · 實測 {checkinCount} 天 · 心測 {answeredPsychCount}/{totalPsychCount} 題
           </span>
@@ -431,11 +431,11 @@ export function LivingChart3DObservatoryHero({
         {/* Left: Calm Editorial Identity + Interactive Telemetry + Single Primary CTA */}
         <div className="lg:col-span-8 space-y-3">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--accent-brand)]/35 bg-[var(--accent-brand-bg)] px-2.5 py-0.5 text-[11.5px] tracking-[0.12em] text-[var(--accent-brand)] font-semibold">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--accent-brand)]/35 bg-[var(--accent-brand-bg)] px-2.5 py-0.5 text-[length:var(--type-meta)] tracking-[0.12em] text-[var(--accent-brand)] font-semibold">
               <Orbit className="h-3 w-3" />
               玄樞活盤
             </span>
-            <span className="inline-flex items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] px-2.5 py-0.5 text-[11.5px] font-medium text-[var(--text-secondary)]">
+            <span className="inline-flex items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] px-2.5 py-0.5 text-[length:var(--type-meta)] font-medium text-[var(--text-secondary)]">
               <Sparkles className="h-3 w-3 text-[var(--accent-gold)]" />
               {statusLabel}
             </span>
@@ -462,11 +462,11 @@ export function LivingChart3DObservatoryHero({
               onClick={() => (onJumpToLedger ? onJumpToLedger() : onJumpToPulse())}
               className="text-left rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] hover:border-[var(--accent-brand)] px-3 py-2 min-h-[58px] transition-colors cursor-pointer touch-manipulation"
             >
-              <div className="text-[11.5px] text-[var(--text-muted)]">預測記分本</div>
+              <div className="text-[length:var(--type-meta)] text-[var(--text-muted)]">預測記分本</div>
               <div className="font-mono text-sm sm:text-base font-bold text-[var(--accent-brand)] mt-0.5 tabular-nums truncate">
                 {(checkinCount ?? 0) > 0 ? `${effectivePrecision}%` : "待驗證"}
                 {(checkinCount ?? 0) > 0 && precisionGainPct > 0 && (
-                  <span className="text-[11.5px] text-[var(--accent-gold)] ml-1">+{precisionGainPct}%</span>
+                  <span className="text-[length:var(--type-meta)] text-[var(--accent-gold)] ml-1">+{precisionGainPct}%</span>
                 )}
               </div>
             </button>
@@ -475,9 +475,9 @@ export function LivingChart3DObservatoryHero({
               onClick={onJumpToPulse}
               className="text-left rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] hover:border-[var(--accent-brand)] px-3 py-2 min-h-[58px] transition-colors cursor-pointer touch-manipulation"
             >
-              <div className="text-[11.5px] text-[var(--text-muted)]">累積實測</div>
+              <div className="text-[length:var(--type-meta)] text-[var(--text-muted)]">累積實測</div>
               <div className="font-mono text-sm sm:text-base font-bold text-[var(--text-main)] mt-0.5 tabular-nums">
-                {checkinCount} <span className="text-[11.5px] font-normal text-[var(--text-muted)]">天</span>
+                {checkinCount} <span className="text-[length:var(--type-meta)] font-normal text-[var(--text-muted)]">天</span>
               </div>
             </button>
             <button
@@ -485,10 +485,10 @@ export function LivingChart3DObservatoryHero({
               onClick={onJumpToPsychSuite}
               className="text-left rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] hover:border-[var(--accent-brand)] px-3 py-2 min-h-[58px] transition-colors cursor-pointer touch-manipulation"
             >
-              <div className="text-[11.5px] text-[var(--text-muted)]">心理校準</div>
+              <div className="text-[length:var(--type-meta)] text-[var(--text-muted)]">心理校準</div>
               <div className="font-mono text-sm sm:text-base font-bold text-[var(--text-main)] mt-0.5 tabular-nums">
                 {answeredPsychCount}
-                <span className="text-[11.5px] font-normal text-[var(--text-muted)]">/{totalPsychCount}</span>
+                <span className="text-[length:var(--type-meta)] font-normal text-[var(--text-muted)]">/{totalPsychCount}</span>
               </div>
             </button>
           </div>
