@@ -3255,6 +3255,22 @@ export async function run(ctx) {
       assert.deepEqual(festivalCalendar(new Date("2026-12-25T04:00:00Z")).today.map((f) => f.name), ["聖誕節"]);
       assert.ok(festivalCalendar(new Date("2026-10-09T04:00:00Z")).upcoming.some((f) => f.name === "國慶日"), "National holiday included");
       assert.equal(resolveSeasonalGreeting(new Date("2026-12-23T04:00:00Z")).entry.name, "平安夜", "Western holiday enters upcoming greeting");
+      // dateLabel 永遠是今天，節日日期在 eventDateLabel（2026-12-29 Lee 真機：12/29 顯示 12/31）
+      const dec29 = resolveSeasonalGreeting(new Date("2026-12-29T04:00:00Z"));
+      assert.equal(dec29.entry.name, "跨年夜", "Dec 29 upcoming node is New Year's Eve");
+      assert.equal(dec29.daysUntil, 2, "Dec 29 is 2 days before New Year's Eve");
+      assert.equal(dec29.dateLabel, "12 月 29 日", "dateLabel stays today, not the festival date");
+      assert.equal(dec29.eventDateLabel, "12 月 31 日", "Festival date lives in eventDateLabel");
+      const dec30 = resolveSeasonalGreeting(new Date("2026-12-30T04:00:00Z"));
+      assert.equal(dec30.dateLabel, "12 月 30 日", "Dec 30 dateLabel is today");
+      assert.equal(dec30.daysUntil, 1, "Dec 30 is 1 day before New Year's Eve");
+      const dec31 = resolveSeasonalGreeting(new Date("2026-12-31T04:00:00Z"));
+      assert.equal(dec31.daysUntil, 0, "Dec 31 is New Year's Eve itself");
+      assert.equal(dec31.dateLabel, "12 月 31 日", "Festival day dateLabel is that day");
+      const jan3 = resolveSeasonalGreeting(new Date("2027-01-03T04:00:00Z"));
+      assert.equal(jan3.entry.name, "小寒", "Jan 3 upcoming node is Xiaohan term");
+      assert.equal(jan3.dateLabel, "1 月 3 日", "Upcoming term dateLabel stays today");
+      assert.equal(jan3.eventDateLabel, "1 月 5 日", "Upcoming term date in eventDateLabel");
       // 首頁問候共用層：時辰庫單一來源、台北時間判定（UTC 15:00 = 台北 23:00 子時）
       const { SHICHEN_GREETINGS, computeLiveShichenMeta } = await import("../../src/lib/homeGreeting.ts");
       assert.equal(SHICHEN_GREETINGS.length, 12, "Twelve shichen slots");
