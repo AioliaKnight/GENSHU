@@ -2,6 +2,10 @@
 
 > Active recent releases (`v12.355`–latest). Older historical releases are preserved in [`docs/archive/CHANGELOG_ARCHIVE.md`](./docs/archive/CHANGELOG_ARCHIVE.md).
 
+## [12.420.0] - 2026-12-29
+### Fixed
+- **首頁日期顯示錯誤（重新落地）**（Lee 真機：12/29 顯示 12 月 31 日）：`resolveSeasonalGreeting` 即將到來節點（3 天內）把 `dateLabel` 設成節日當天日期，靈獸問候卡將其當今天顯示。修正為 `dateLabel` 永遠是台北今天，節點日期另放 `eventDateLabel`；HERO 倒數本來正確不動。加迴歸測試鎖 12/29→12/31、12/30、12/31、1/3 小寒四種情形。此修復原為 PR #31，但只合併進堆疊分支 `redesign/three-pages`、未進 main，故重新落地（堆疊在《夜間營業》PR #38 之上）。引擎演算法零改動。
+
 ## [12.419.0] - 2026-12-29
 ### Added
 - **《夜間營業》情境世界接入真引擎上架 `/night`**：獨立頁面為多世界情境貨架，先上架《夜間營業》一個世界（子時茶館／清晨渡口／跨年廟口誠實標「即將開門」不可玩、不假裝上架）；一晚一煩惱（感情／工作／金錢／身心）、只走一扇門（深夜食堂＝八字 `calculateBazi`、夜行列車＝紫微 `calculateZiWei`、屋頂溫室＝占星 `calculateNatalChart`，引擎演算法零改動）、五幕對話選擇逐幕回扣判語、登記生辰後才揭曉判語（沒輸入不給判語）、小票＋六章報告（第一章免費、其餘完整版目錄）、天亮收尾；判語與章節由真盤面欄位＋使用者選擇組裝（`src/lib/night/nightReport.ts`），標明流派來源、不給未驗證分數、不跨系統重複計票；生辰只在裝置上計算（登記時才 lazy import 引擎、首屏只載封面一張情境圖），頁面明示不送出不儲存、情境圖 AI 生成標示；付費牆展示今晚報告 NT$399／含活盤 30 天 NT$499 與章節目錄，收款通道審核中未開放、誠實標「即將開放收款」不假解鎖不呼叫未啟用 checkout；每幕明確返回、付款彈窗可返回、選項不切字；`seoRoutes` 新增 `/night` 核心路由（sitemap 247→248）＋ metadata／FAQ JSON-LD。引擎與典籍零改動。

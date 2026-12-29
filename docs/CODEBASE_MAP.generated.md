@@ -31,7 +31,7 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 
 | File | Lines |
 | :--- | ---: |
-| `scripts/tests/01-classic-engines.mjs` | 3609 |
+| `scripts/tests/01-classic-engines.mjs` | 3625 |
 | `src/app/globals.css` | 3930 |
 | `src/components/home/AppHomeClient.tsx` | 2053 |
 | `src/components/home/CompanionDockCard.tsx` | 1956 |
@@ -440,7 +440,7 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `scripts/sync-docs.mjs` | 290 | — | 0 | — | — | — |
 | `scripts/sync-knowledge-db.mjs` | 988 | — | 0 | — | — | — |
 | `scripts/test-engines.mjs` | 128 | — | 0 | — | — | — |
-| `scripts/tests/01-classic-engines.mjs` | 3609 | >1500L | 0 | — | — | — |
+| `scripts/tests/01-classic-engines.mjs` | 3625 | >1500L | 0 | — | — | — |
 | `scripts/tests/02-living-chart.mjs` | 1215 | — | 0 | — | — | — |
 | `scripts/tests/03-api-and-routes.mjs` | 756 | — | 0 | — | — | — |
 | `scripts/tests/04-editorial-guards.mjs` | 1157 | — | 0 | — | — | — |
