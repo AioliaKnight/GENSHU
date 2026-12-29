@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PublicSiteFooter } from "@/components/layout/PublicSiteFooter";
-import { PublicSiteMasthead } from "@/components/layout/PublicSiteMasthead";
 import { NightBusiness } from "@/components/night/NightBusiness";
 import { buildNightJsonLd, buildNightMetadata } from "@/lib/seoRoutes";
 
@@ -16,7 +15,7 @@ const WORLDS = [
   {
     name: "夜間營業",
     worry: "今晚的煩惱",
-    host: "食堂老闆・列車車長・溫室園丁",
+    host: "阿靜・阿嵐・阿星",
     line: "一晚一煩惱，只走一扇門。八字、紫微、占星三扇門，今晚選一扇。",
     status: "now" as const,
   },
@@ -46,30 +45,15 @@ const WORLDS = [
 export default function NightPage() {
   const jsonLd = buildNightJsonLd();
   return (
-    <div className="relative min-h-dvh bg-[var(--bg-page)] text-[var(--text-main)]">
-      <PublicSiteMasthead currentPath="/night" />
-      <main id="main-content" className="mx-auto w-full max-w-3xl px-5 pb-16 pt-10 sm:px-6">
+    <div className="relative min-h-dvh bg-black text-[var(--seal-paper)]">
+      <main id="main-content" className="w-full">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <p className="text-[12px] tracking-[0.3em] text-[var(--accent-brand)]">
-          GENSHU・情境世界
-        </p>
-        <h1 className="mt-3 font-serif-editorial text-[34px] font-medium leading-[1.35] sm:text-[40px]">
-          睡不著的夜晚，
-          <br />
-          先進一扇門。
-        </h1>
-        <p className="mt-4 max-w-xl text-[15px] leading-[1.95] text-[var(--text-secondary)]">
-          每個世界只陪你處理一件煩惱，用真盤面說話，不用焦慮留你。今晚先上架《夜間營業》，其他世界留給下一個雨夜。
-        </p>
+        <NightBusiness />
 
-        <div className="mt-8">
-          <NightBusiness />
-        </div>
-
-        <section aria-label="世界貨架" className="mt-14">
+        <section aria-label="世界貨架" className="mx-auto w-full max-w-3xl px-5 pb-4 pt-14 sm:px-6">
           <h2 className="font-serif-editorial text-[24px] font-medium">世界貨架</h2>
           <div className="mt-5 space-y-3">
             {WORLDS.map((world) => (
@@ -77,32 +61,32 @@ export default function NightPage() {
                 key={world.name}
                 className={`rounded-[20px] border px-5 py-5 ${
                   world.status === "now"
-                    ? "border-[var(--accent-brand)] bg-[var(--bg-card)]"
-                    : "border-[var(--text-muted)]/30 bg-[var(--bg-card)]/60"
+                    ? "border-[var(--gold-on-dark)]/60 bg-white/5"
+                    : "border-[var(--seal-paper)]/15 bg-white/[0.03]"
                 }`}
               >
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <h3 className="font-serif-editorial text-[20px] font-medium">
                     《{world.name}》
-                    <span className="ml-2 text-[13px] font-normal text-[var(--text-muted)]">
+                    <span className="ml-2 text-[13px] font-normal text-[var(--seal-paper)]/60">
                       {world.worry}・{world.host}
                     </span>
                   </h3>
                   <span
                     className={`text-[12.5px] tracking-[0.15em] ${
                       world.status === "now"
-                        ? "text-[var(--accent-brand)]"
-                        : "text-[var(--text-muted)]"
+                        ? "text-[var(--gold-on-dark)]"
+                        : "text-[var(--seal-paper)]/60"
                     }`}
                   >
                     {world.status === "now" ? "今晚營業中" : "即將開門"}
                   </span>
                 </div>
-                <p className="mt-2 text-[14.5px] leading-[1.9] text-[var(--text-secondary)]">
+                <p className="mt-2 text-[14.5px] leading-[1.9] text-[var(--seal-paper)]/80">
                   {world.line}
                 </p>
                 {world.status === "soon" && (
-                  <p className="mt-2 text-[13px] text-[var(--text-muted)]">
+                  <p className="mt-2 text-[13px] text-[var(--seal-paper)]/60">
                     還沒開門，不先收錢、不假裝上架。開門那天，這裡會亮燈。
                   </p>
                 )}
@@ -111,20 +95,20 @@ export default function NightPage() {
           </div>
         </section>
 
-        <section className="mt-12 border-t border-[var(--text-muted)]/30 pt-8">
-          <p className="text-[14.5px] leading-[1.95] text-[var(--text-secondary)]">
+        <section className="mx-auto w-full max-w-3xl border-t border-[var(--seal-paper)]/15 px-5 pb-16 pt-8 sm:px-6">
+          <p className="text-[14.5px] leading-[1.95] text-[var(--seal-paper)]/80">
             盤怎麼排、話是誰說的、資料去哪——先攤開給你核對。
           </p>
           <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
             <Link
               href="/trust"
-              className="inline-flex min-h-[44px] items-center text-[14.5px] font-medium text-[var(--accent-brand)] hover:underline"
+              className="inline-flex min-h-[44px] items-center text-[14.5px] font-medium text-[var(--gold-on-dark)] hover:underline"
             >
               信任與方法 →
             </Link>
             <Link
               href="/overview"
-              className="inline-flex min-h-[44px] items-center text-[14.5px] font-medium text-[var(--accent-brand)] hover:underline"
+              className="inline-flex min-h-[44px] items-center text-[14.5px] font-medium text-[var(--gold-on-dark)] hover:underline"
             >
               免費排完整命盤 →
             </Link>
