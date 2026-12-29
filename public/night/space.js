@@ -1,4 +1,4 @@
-/* 《夜間營業》Space 定版互動原樣搬運；僅改：真引擎橋接、收款誠實不假解鎖、性別 chips、作用域。勿手改文案，改版先改 Space 再搬。 */
+/* 《夜間營業》Space 定版互動原樣搬運；僅改：真引擎橋接、報告先解鎖開放（Lee 2026-12-29 下令，收款開放前免費看）、性別 chips、作用域。勿手改文案，改版先改 Space 再搬。 */
 
 /* =====================================================================
    夜間營業 · 架構地圖（單一狀態機，一條主線）
@@ -474,7 +474,7 @@ if(y<1900||date>$("birthDate").max){err.textContent="這個日期好像不太對
 err.style.display="none";
 var goBtn=$("birthGo");goBtn.disabled=true;var goText=goBtn.textContent;goBtn.textContent="開盤中…";
 calcChartAsync(date,$("birthTime").value,$("birthPlace").value,state.gender).then(function(chart){
-  state.chart=chart;goBtn.disabled=false;goBtn.textContent=goText;chime();afterBirth();
+  state.chart=chart;state.unlocked=true;goBtn.disabled=false;goBtn.textContent=goText;chime();afterBirth();
 }).catch(function(){
   goBtn.disabled=false;goBtn.textContent=goText;
   err.textContent="排盤時出了點狀況，確認日期時間後再試一次。";err.style.display="block";
@@ -507,12 +507,12 @@ $("verdictCard").innerHTML=RBRAND+'<div class="rShop">夜間營業</div><div cla
 +'<p class="verdictBasis">'+verdictBasis(key)+'</p><hr>'
 +'<p class="bridgeLine">判語不是判決，是有人把你看懂了一點。<br>剩下的來龍去脈、今年的節奏與七日小事，'+w.host+'都寫在今晚這一份報告裡。</p><hr>'
 +'<p class="rFoot">這一句，免費送你 · 雨夜裡，留一盞燈給自己</p>';
-$("verdictDeep").textContent=state.unlocked?"翻開今晚報告":"把判語說完 · 啟封今晚報告 NT$399";
+$("verdictDeep").textContent="翻開今晚報告 · 已開放";
 setBg(w.img,w.alt,[50,50,1.02]);show("verdictScreen",{restore:!!opts.restore});
 if(!opts.quiet)chime()}
 $("verdictBack").addEventListener("click",function(){buzz(6);goBirth("verdict")});
 $("verdictDeep").addEventListener("click",function(){buzz(8);
-if(state.unlocked)showReceipt(true);else openPaywall()});
+if(state.chart){state.unlocked=true;openRitual()}else goBirth("verdict")});
 $("verdictReceipt").addEventListener("click",function(){buzz(8);showReceipt()});
 
 /* ---------- 7. 小票／報告與天亮收尾 ---------- */
@@ -529,7 +529,7 @@ $("receiptCard").innerHTML=RBRAND+'<div class="rShop">夜間營業</div><div cla
 +'<p class="rText">'+w.endingText.replace(/\n/g,"<br>")+"</p><hr>"+threadHTML(key)+"<hr>"
 +'<ul class="rList">'+rows+"</ul><hr>"+deepHTML(key)+"<hr>"+(state.live?liveHTML()+"<hr>":"")
 +'<p class="bridgeLine">今晚這一件事，說到這裡。其他兩扇門留給下一個雨夜——<br>櫃檯那邊，燈已經調亮，天快亮了。</p><hr>'
-+'<p class="rFoot">謝謝你今晚來坐坐 · 雨夜再見<br>免費的已經給你了，深的那頁自己決定</p>';
++'<p class="rFoot">謝謝你今晚來坐坐 · 雨夜再見<br>今晚報告已開放，六章都在小票裡，慢慢看</p>';
 $("downloadBtn").style.display=state.unlocked?"":"none";
 $("copyBtn").textContent="複製給自己的話";
 $("receiptBack").textContent=state.verdictRevealed?"← 返回判語":"← 回大廳"}
@@ -557,7 +557,7 @@ if(!state.chart)return '<div class="lockedBox"><div class="lbHead">判語還留�
 '<button class="unlockBtn alt" data-birth="epi">報上生辰 · 聽我的判語</button></div>';
 return '<div class="lockedBox"><div class="lbHead">今晚這一份報告 · 還封著</div>'+
 '<p class="lbTeaser">'+worry().teaser[key]+'<br>判語你已經聽到了，剩下的來龍去脈，都寫在這一頁裡。</p>'+
-'<button class="unlockBtn" data-unlock="1">把判語說完 · 啟封今晚報告 NT$399</button></div>'}
+'<button class="unlockBtn" data-unlock="1">翻開今晚報告 · 已開放</button></div>'}
 function renderEpi(){var names={diner:"深夜食堂",train:"夜行列車",obs:"屋頂溫室"};
 var k=tonightDoor(),w=WORLDS[k];
 var rows="<li><span>"+names[k]+"</span><span>"+cleanTags(k).join(" · ")+"</span></li>";
@@ -694,7 +694,7 @@ if(!state.unlocked){
   '<p class="lbTeaser"><b>'+w.host+'給你的判語：</b>「'+verdictLine(world)+'」<br>'+worry().teaser[world]+'</p>'+
   tocHTML(REPORT_TOC[world])+
   '<p class="blurText" aria-hidden="true">判語的來龍去脈、命盤依據、今年節奏與七日小事，都寫在這一頁裡，照你的命盤與今晚的選擇一句一句寫的。</p>'+
-  '<button class="unlockBtn" data-unlock="1">把判語說完 · 啟封今晚報告 NT$399</button></div>'}
+  '<button class="unlockBtn" data-unlock="1">翻開今晚報告 · 已開放</button></div>'}
 var year=state.chart?state.chart.curYear:new Date().getFullYear();
 return '<div class="deepBox"><div class="lbHead">'+LOCK_SVG+'今晚這一份報告 · 已啟封</div>'+repNavHTML(world)
 +repSec("一",REPORT_TOC[world][0],letterHTML(world))
@@ -704,7 +704,7 @@ return '<div class="deepBox"><div class="lbHead">'+LOCK_SVG+'今晚這一份報�
 +repSec("五",REPORT_TOC[world][4],actionsHTML(world))
 +repSec("六",REPORT_TOC[world][5],'<p class="sealQuote">'+SEAL_QUOTE[world]+'</p><p class="signLine">— '+w.host+' · GENSHU 玄樞 夜間營業 · '+year+' 年雨夜</p>')
 +'<p class="evSrc2">依據：'+SRC_LABEL[world]+'（GENSHU 真引擎計算，生辰只在這台裝置上排盤）。報告是陪你想清楚的燈，不是替你做決定的手。</p>'
-+(!state.live?'<button class="unlockBtn alt" data-unlock="1">加活盤 30 天 · 補差價 NT$100（合計 NT$499）</button>':"")+'</div>'}
++'</div>'}
 function liveHTML(){if(!state.live)return "";
 var c=state.chart,f=FOCUS[state.focus];
 var first=c?("明早第一句，照你的日主"+c.dayMaster+"與「"+f.label+"」走：「先把自己放回中心，今天只做一件小事就好。」")
@@ -821,10 +821,10 @@ $("paywall").classList.remove("show");state.paying=false;
 $("ritualImg").src=imgVariant(w.img);$("ritualImg").alt=w.alt;
 $("ritualTitle").textContent=w.host+"的今晚報告，為你留好了";
 $("ritualText").innerHTML="親筆判語、命盤依據、你今晚親手選的路、接下來一年的天氣、七日小事——<br>"+
-"一煩惱一報告，都寫在這一頁裡。"+(state.live?"<br>活盤也啟動了，明早開始陪你走。":"")+"收款開放後，輕按印章，親手翻開。";
+"一煩惱一報告，都寫在這一頁裡。"+(state.live?"<br>活盤也啟動了，明早開始陪你走。":"")+"今晚先開放，輕按印章，親手翻開。";
 var seal=$("sealBtn");seal.className="";seal.textContent=w.stamp;seal.style.display="";
-$("ritualHint").textContent="收款開放後，輕按印章把這一頁翻開";
-$("ritualGo").className="bigBtn";$("ritualGo").textContent="先回小票查看";
+$("ritualHint").textContent="輕按印章，把這一頁翻開";
+$("ritualGo").className="bigBtn";$("ritualGo").textContent="翻開今晚報告";
 $("ritual").classList.add("show");replaceOverlay("ritual");setOverlayLock(true);
 $("ritualCard").scrollTop=0;
 seal.focus({preventScroll:true})}
@@ -836,15 +836,15 @@ setTimeout(function(){$("receiptCard").focus({preventScroll:true})},60)}
 function requestCloseRitual(dest){closeRitual(dest);consumeOverlayHistory()}
 $("sealBtn").addEventListener("click",function(){if(this.classList.contains("opened"))return;
 this.classList.add("opened");chime();buzz(12);
-$("ritualHint").textContent="印章先落下——收款開放那天，這一頁就是你的了。";
+state.unlocked=true;$("ritualHint").textContent="印章落下——這一頁，今晚就是你的了。";
 var go=$("ritualGo");go.className="bigBtn show";go.focus({preventScroll:true});
 setTimeout(function(){reveal(go)},60)});
-$("ritualGo").addEventListener("click",function(){requestCloseRitual("restore")});
+$("ritualGo").addEventListener("click",function(){state.unlocked=true;requestCloseRitual("deep")});
 $("ritualBack").addEventListener("click",function(){requestCloseRitual("restore")});
 $("ritualX").addEventListener("click",function(){requestCloseRitual("restore")});
 document.addEventListener("click",function(e){
 var t=e.target.closest?e.target.closest("[data-unlock]"):null;
-if(t){openPaywall();return}
+if(t){if(!state.chart){goBirth("receipt");return}state.unlocked=true;openRitual();return}
 var b=e.target.closest?e.target.closest("[data-birth]"):null;
 if(b){goBirth(b.getAttribute("data-birth"));return}
 var rn=e.target.closest?e.target.closest("[data-rep]"):null;
