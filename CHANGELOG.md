@@ -2,6 +2,10 @@
 
 > Active recent releases (`v12.355`–latest). Older historical releases are preserved in [`docs/archive/CHANGELOG_ARCHIVE.md`](./docs/archive/CHANGELOG_ARCHIVE.md).
 
+## [12.423.0] - 2026-12-29
+### Changed
+- **《夜間營業》/night 直接搬運 Space 定版（ye-jian-ying-ye）**（Lee 指出 v12.422 內容與 Space 還是完全不一樣）：不再依流程規格重寫，改把 Space 定版的 markup／CSS／JS 與原場景圖原樣搬進專案（`public/night/space.html`／`space.css`／`space.js`，CSS 以 `.nightSpace` 作用域隔離；場景圖以 SVG 包 WebP 呈現同一原圖），逐幕對照 Space：封面→序章→三門→五幕對話→登記簿→判語→小票六章→付費牆→啟封儀式，文案、排版、字體、動畫與 Space 一致。只改三處接點：判語盤面接既有真引擎（八字 `calculateBazi`／紫微 `calculateZiWei`／占星 `calculateNatalChart`，演算法零改動，未知時辰不顯示時柱／命宮／上升）；登記簿加性別選擇（排盤需要）；收款未開放誠實標「即將開放收款 NT$399」、啟封儀式可看但不假解鎖。刪除舊重寫版 `src/lib/night/nightReport.ts` 與 `public/night/{love,work,money}.svg`。
+
 ## [12.422.0] - 2026-12-29
 ### Changed
 - **《夜間營業》/night 以 Space 定版為準對齊**（Lee 指出上架內容與 Space 完全不一樣）：根因是 PR #38 依流程規格在專案內重寫（米白貨架外殼＋便利商店照片封面＋新文案），未移植 Space 定版、合併前未逐幕並排對照。本版移除體驗前的 masthead／標題／貨架包裹，改全屏雨夜沉浸主線：雨巷封面「只在雨夜開門／雨停之前，先坐一會兒／走進這一夜」→序章選煩惱（城市雨夜圖）→三扇門大廳圖選門（阿靜深夜食堂八字／阿嵐夜行列車紫微／阿星屋頂溫室占星，各有專屬場景圖與門後聲音）→五幕打字對話＋選項蓋「選」印章停頓→登記簿（門檻圖）登記生辰後才給判語→判語揭曉附真盤面依據→小票蓋湯／票／星印章＋六章報告（掌櫃親筆判語／命盤留下的線索／你今晚選的路／接下來一年的天氣／七日小事／封緘・留給下一個雨夜，第一章免費）→付款底部抽屜可返回報告＋親手按「玄樞之印」啟封儀式（收款審核中誠實標即將開放、不假解鎖）→天亮雨停圖收尾；雨幕、主圖慢推、統一緩動、reduced-motion；八張場景圖（封面／城市／大廳／食堂／列車／溫室／門檻／天亮）AI 生成無字、手機首屏只載封面；多世界貨架與信任連結移到體驗之後的深色區，不再擋在沉浸體驗前面。真引擎接入與誠實付費牆保留，引擎演算法零改動。
