@@ -2,6 +2,10 @@
 
 > Active recent releases (`v12.355`–latest). Older historical releases are preserved in [`docs/archive/CHANGELOG_ARCHIVE.md`](./docs/archive/CHANGELOG_ARCHIVE.md).
 
+## [12.419.0] - 2026-12-29
+### Fixed
+- **首頁日期顯示錯誤（重新落地）**（Lee 真機：12/29 顯示 12 月 31 日）：`resolveSeasonalGreeting` 即將到來節點（3 天內）把 `dateLabel` 設成節日當天日期，靈獸問候卡將其當今天顯示。修正為 `dateLabel` 永遠是台北今天，節點日期另放 `eventDateLabel`；HERO 倒數本來正確不動。加迴歸測試鎖 12/29→12/31、12/30、12/31、1/3 小寒四種情形。此修復原為 PR #31，但只合併進堆疊分支 `redesign/three-pages`、未進 main，故以現行 main 重新開 PR 落地。引擎演算法零改動。
+
 ## [12.418.0] - 2026-12-29
 ### Changed
 - **夜間營業流程評估寫入藍圖與開發計劃**：sajutight 式情境互動原型《夜間營業》（三類型世界情緒貨架、台詞對話、第一章免費、NT$299 單次）完成流程優化（五幕刪重複入境幕改四幕、選擇回扣第一章修假個人化、移除預填生日、價格卡改按鈕、分享複製實際判決、貨架進度點、reduced-motion 與 focus 樣式）與評估，寫入商業藍圖 v3.5 §6.4.1（流程對照表、設計強弱、商業決策：先一個世界試水溫、主人身分三靈獸 vs 人物嚮導待定案）與平台路線圖 Phase 1 開發計劃（M0 定案／M1 一世界接真引擎／M2 收費閉環與漏斗埋點／M3 達閘門擴世界）；DEVIATIONS 補決策紀錄。原型不守品牌規範、AI 人物與示範解析，未接真引擎未上線；引擎與典籍零改動。
