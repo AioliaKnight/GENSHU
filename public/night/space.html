@@ -1,0 +1,297 @@
+<!-- 《夜間營業》Space 定版 markup 原樣搬運（圖片改 /night/*.svg、登記簿加性別 chips、收款誠實文案）。 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="genshuMark" viewBox="0 0 48 48">
+<circle cx="24" cy="24" r="14.5" fill="none" stroke="currentColor" stroke-width="2.4"/>
+<ellipse cx="24" cy="24" rx="20" ry="7.4" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".55" transform="rotate(-22 24 24)"/>
+<path d="M24 4.5v4.5M24 39v4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+<circle cx="24" cy="24" r="3.2" fill="currentColor"/>
+<circle cx="35.5" cy="12.5" r="2.4" fill="currentColor"/>
+</symbol>
+</defs></svg>
+<div id="stage">
+  <div id="bgWrap"><img id="bg" src="/night/cover-m.svg" srcset="/night/cover-s.svg 480w, /night/cover-m.svg 828w, /night/cover.svg 1152w" sizes="100vw" fetchpriority="high" decoding="async" alt="雨夜巷子盡頭亮著溫暖燈光的三扇門" /></div>
+  <canvas id="rainFx" aria-hidden="true"></canvas>
+  <div id="tint"></div>
+
+  <header id="topbar">
+    <div id="brand" aria-label="GENSHU 玄樞 · 夜間營業"><svg class="gMark" aria-hidden="true"><use href="#genshuMark"/></svg><span><span class="brandName">GENSHU</span><small>玄樞 · 夜間營業</small></span></div>
+    <div id="topRight">
+      <div id="clock">23:47</div>
+      <button id="soundBtn" aria-label="開啟雨聲" aria-pressed="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path class="wave" d="M15.5 9.5a4 4 0 0 1 0 5M18 7a7.5 7.5 0 0 1 0 10" opacity=".35"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- 1 封面 -->
+  <section class="screen active" id="coverScreen">
+    <div class="coverInner">
+      <div class="coverBrand" aria-label="GENSHU 玄樞"><svg class="gMark" aria-hidden="true"><use href="#genshuMark"/></svg><span class="cbName">GENSHU</span><span class="cbSub">玄樞</span></div>
+      <span class="eyebrow">只在雨夜開門</span>
+      <h1 class="title">夜間營業</h1>
+      <p class="subtitle">雨停之前，先坐一會兒</p>
+      <p class="prologue">回完最後一則訊息，雨還沒停。<br>
+      今晚，帶著<b>最放不下的那一件事</b>進門就好——<br>
+      選一扇門，慢慢聊；走完之後報上生辰，<br>掌櫃照你的命盤，親手給你一句判語。</p>
+      <button class="bigBtn" id="enterBtn">走進這一夜</button>
+      <div class="trustRow" aria-label="體驗說明">
+        <span>一晚一件事</span><span>判語免費 · 照命盤說</span><span>一煩惱一報告</span><span>其他門留未來</span>
+      </div>
+      <p class="coverHint">感情 · 工作 · 金錢 · 身心——只選一件，今晚只走一扇門</p>
+    </div>
+  </section>
+
+  <!-- 2 序章：選煩惱 → 選門（不給判語） -->
+  <section class="screen" id="prologueScreen" aria-label="前導故事">
+    <div class="proInner">
+      <div id="proMeta"><button class="metaBack" id="proMetaBack" aria-label="返回上一頁">← 返回</button><span id="proChapter"></span><span id="proDots"></span><button id="proSkip">跳過序章</button></div>
+      <div class="proCard" id="proCard" tabindex="-1">
+        <p id="proTime"></p>
+        <h2 id="proTitle"></h2>
+        <p id="proText"></p>
+        <div id="proReply" aria-live="polite"></div>
+        <div id="proChoices"></div>
+        <p id="proChangeHint">選錯也沒關係，點另一個就好——掌櫃不催你。</p>
+        <div id="proNextRow"><button class="bigBtn" id="proNext">繼續</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 大廳：換門 / 回訪 -->
+  <section class="screen" id="lobbyScreen">
+    <div class="lobbyInner">
+      <div class="screenBackRow"><button class="backPill" id="lobbyBack">← 返回序章</button></div>
+      <div class="lobbyHead">
+        <h2>今晚一扇門</h2>
+        <p>一晚只說<b class="rule">一件事</b>：食堂看你怎麼撐、列車看你怎麼選、溫室看你怎麼等。<br>
+        推開一扇門慢慢聊，走完、報上生辰，掌櫃才照你的命盤給判語——<b class="rule">不先猜，不亂說。</b><br>
+        店規——<span class="rule">「帶走一樣，也留下一樣。」</span></p>
+        <div id="journey" aria-label="這一夜的進度"><span>選一件事</span><i>→</i><span class="now">選一扇門</span><i>→</i><span>走完對話</span><i>→</i><span>判語與小票</span></div>
+        <p id="worryThread"></p>
+        <div id="chartPills" aria-label="你的命盤摘要"></div>
+      </div>
+      <div class="doors">
+        <button class="door" data-world="diner">
+          <span class="doorBadge" id="badge-diner">八字 · 五行湯方</span>
+          <img src="/night/diner-s.svg" srcset="/night/diner-s.svg 480w, /night/diner-m.svg 828w" sizes="(max-width:760px) calc(100vw - 32px), 33vw" loading="lazy" decoding="async" alt="深夜食堂裡，掌櫃在櫃檯後盛湯" />
+          <span class="recTag" aria-hidden="true">今晚這一扇</span>
+          <span class="doneTag">湯</span>
+          <span class="doorBody">
+            <span class="doorNo">第 一 扇 門</span>
+            <h3>深夜食堂</h3>
+            <p>先吃飽，再談人生。聊那些沒說出口的話，和總是硬撐的習慣。</p>
+            <span class="host">掌櫃 · 阿靜 — 「坐下。今晚，先輪到你。」</span>
+            <span class="doorCta">推門進去 →</span>
+          </span>
+        </button>
+        <button class="door" data-world="train">
+          <span class="doorBadge" id="badge-train">紫微 · 人生站牌</span>
+          <img src="/night/train-s.svg" srcset="/night/train-s.svg 480w, /night/train-m.svg 828w" sizes="(max-width:760px) calc(100vw - 32px), 33vw" loading="lazy" decoding="async" alt="夜行列車車廂，車掌站在窗邊，窗外是月光下的海" />
+          <span class="recTag" aria-hidden="true">今晚這一扇</span>
+          <span class="doneTag">票</span>
+          <span class="doorBody">
+            <span class="doorNo">第 二 扇 門</span>
+            <h3>夜行列車</h3>
+            <p>回看一段關係或一個選擇，也看清自己正在走向哪一站。</p>
+            <span class="host">車掌 · 阿嵐 — 「票拿好，你的人生不用趕別人那班。」</span>
+            <span class="doorCta">推門進去 →</span>
+          </span>
+        </button>
+        <button class="door" data-world="obs">
+          <span class="doorBadge" id="badge-obs">占星 · 星盤種子</span>
+          <img src="/night/obs-s.svg" srcset="/night/obs-s.svg 480w, /night/obs-m.svg 828w" sizes="(max-width:760px) calc(100vw - 32px), 33vw" loading="lazy" decoding="async" alt="屋頂溫室裡的望遠鏡，玻璃穹頂外是銀河" />
+          <span class="recTag" aria-hidden="true">今晚這一扇</span>
+          <span class="doneTag">星</span>
+          <span class="doorBody">
+            <span class="doorNo">第 三 扇 門</span>
+            <h3>屋頂溫室</h3>
+            <p>把願望許給自己。聊節奏、方向，還有那些還沒發芽的想要。</p>
+            <span class="host">守夜人 · 阿星 — 「你的光，不用跟任何人比快。」</span>
+            <span class="doorCta">推門進去 →</span>
+          </span>
+        </button>
+      </div>
+      <div id="lobbyFoot">
+        <button class="bigBtn" id="dawnBtn">今晚這一門走完了 — 走出巷子</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 對話五幕 -->
+  <section class="screen" id="storyScreen">
+    <button id="backBtn">← 回大廳</button>
+    <div class="storyInner">
+      <div id="sceneMeta"><span id="worldName"></span><span class="sceneProg"><span id="sceneCount"></span><span id="dots"></span></span></div>
+      <p id="storyThread"></p>
+      <div id="dialog" tabindex="-1">
+        <div class="dialogHead"><span id="speaker" class="narr">旁白</span><button id="scenePrev" hidden>← 上一幕</button></div>
+        <p id="line" title="點一下看完這一句"></p><span class="srOnly" id="srLine" aria-live="polite"></span>
+        <p id="typeHint">點一下文字，看完這一句</p>
+        <div id="choices"></div>
+        <div id="nextRow"><button id="nextBtn">繼續</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 登記生辰：判語的門檻 -->
+  <section class="screen" id="birthScreen">
+    <div class="birthInner">
+      <div class="screenBackRow"><button class="backPill" id="birthBack">← 返回</button></div>
+      <div class="regCard">
+        <p class="regKicker">登 記 簿 · 判語之前，先報生辰</p>
+        <h2 id="regTitle">這一門走完了，<br>報上生辰吧</h2>
+        <p class="regLead" id="regLead"></p>
+        <p id="birthErr" role="alert">先填出生日期，掌櫃才翻得到你的那一頁。</p>
+        <div class="fieldRow">
+          <div class="field">
+            <label for="birthDate">出生日期 <small>（西元年月日）</small></label>
+            <input type="date" id="birthDate" autocomplete="bday" />
+          </div>
+          <div class="field">
+            <label for="birthTime">出生時間 <small>（不知道可留空）</small></label>
+            <input type="time" id="birthTime" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="birthPlace">出生地</label>
+          <select id="birthPlace">
+            <option value="台北">台北</option><option value="新北">新北</option>
+            <option value="桃園">桃園</option><option value="台中">台中</option>
+            <option value="台南">台南</option><option value="高雄">高雄</option>
+            <option value="其他">其他地區</option>
+          </select>
+        </div>
+        <div class="field">
+          <span class="fieldLabel">今晚的你，比較像哪一種狀態？（可不選）</span>
+          <div class="chips" id="moodChips">
+            <button class="chip" data-mood="tired">有點累</button>
+            <button class="chip" data-mood="stuck">心裡有事</button>
+            <button class="chip" data-mood="decide">正在做決定</button>
+            <button class="chip" data-mood="held">只想安靜一下</button>
+          </div>
+        </div>
+        <div class="field">
+          <span class="fieldLabel">今晚帶進門的那件事（確認一下，可以改）</span>
+          <div class="chips" id="focusChips">
+            <button class="chip on" data-focus="love">感情與關係</button>
+            <button class="chip" data-focus="work">工作與抉擇</button>
+            <button class="chip" data-focus="money">金錢與底氣</button>
+            <button class="chip" data-focus="body">身心與休息</button>
+          </div>
+        </div>
+  <div class="field">
+        <span class="fieldLabel">性別（排大運順逆需要）</span>
+        <div class="chips" id="genderChips">
+          <button class="chip on" data-gender="female">女</button>
+          <button class="chip" data-gender="male">男</button>
+        </div>
+      </div>
+            <div class="regBtns">
+          <button class="bigBtn" id="birthGo">寫進登記簿 · 聽我的判語</button>
+          <button class="skipBtn" id="birthSkip">先不填，判語先留著</button>
+        </div>
+        <p class="regNote">生辰只用來在這一夜排你的盤，不會離開這個頁面。<br>判語免費；今晚這一份報告，要不要翻開，你自己決定。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 判語揭曉（生辰＋選擇之後） -->
+  <section class="screen" id="verdictScreen">
+    <div class="sheetInner">
+      <div class="sheetWrap">
+        <div class="screenBackRow"><button class="backPill" id="verdictBack">← 修改生辰</button></div>
+        <div class="receipt" id="verdictCard" tabindex="-1"></div>
+        <div class="sheetBtns">
+          <button class="bigBtn" id="verdictDeep">把判語說完 · 啟封今晚報告 NT$399</button>
+          <button class="ghostBtn" id="verdictReceipt">先拿免費小票</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 小票 / 報告 -->
+  <section class="screen" id="receiptScreen">
+    <div class="sheetInner">
+      <div class="sheetWrap">
+        <div class="screenBackRow"><button class="backPill" id="receiptBack">← 返回判語</button></div>
+        <div class="receipt" id="receiptCard" tabindex="-1"></div>
+        <div class="sheetBtns">
+          <button class="ghostBtn" id="copyBtn" aria-live="polite">複製給自己的話</button>
+          <button class="ghostBtn" id="downloadBtn" style="display:none">下載完整報告</button>
+          <button class="bigBtn" id="receiptNext">走出巷子 · 看天亮</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 天亮收尾 -->
+  <section class="screen" id="epiScreen">
+    <div class="sheetInner">
+      <div class="sheetWrap">
+        <div class="screenBackRow"><button class="backPill" id="epiBack">← 返回小票</button></div>
+        <p class="epiText">你推開店門走回巷子，雨已經停了。<br>
+        天邊泛起一點魚肚白，手機跳出時間——<b>05:47</b>。<br>
+        一整夜過去了，可是你一點都不累。<br>
+        口袋裡多了一張小票，記著你今晚帶走的，和終於放下的。<br>傘收起來了——這一程，你不用再躲雨了。</p>
+        <div class="receipt" id="epiCard" tabindex="-1"></div>
+        <div class="sheetBtns">
+          <button class="ghostBtn" id="copyEpiBtn" aria-live="polite">複製今晚的小票</button>
+          <button class="ghostBtn" id="downloadEpiBtn" style="display:none">下載完整報告</button>
+          <button class="ghostBtn" id="epiLobbyBtn">回大廳重看</button>
+          <button class="ghostBtn" id="againBtn">再逛一次</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="paywall" role="dialog" aria-modal="true" aria-labelledby="pwTitle">
+    <div class="pwDim" id="pwDim"></div>
+    <div class="paySheet" id="paySheet" tabindex="-1">
+      <div class="pwHead" id="pwHead">
+        <div class="pwGrab" aria-hidden="true"></div>
+        <div class="pwHeadRow">
+          <button class="pwBack" id="pwBack">← 返回查看</button>
+          <div class="pwBrand" aria-label="GENSHU 玄樞"><svg class="gMark" aria-hidden="true"><use href="#genshuMark"/></svg><b>GENSHU</b><span>玄樞</span></div>
+          <button class="pwX" id="pwCloseX" aria-label="關閉，返回上一頁查看">×</button>
+        </div>
+      </div>
+      <div class="pwScroll" id="pwScroll">
+        <div id="pwMain">
+          <h2 id="pwTitle">把那句話，慢慢說完</h2>
+          <p class="pwLead" id="pwLead"></p>
+          <div id="pwPlans" role="radiogroup" aria-label="選擇方案"></div>
+          <p class="pwFree"><b>判語已經免費給你了</b>：今晚的對話、判語與小票都不用付錢。付費買的是掌櫃照你的命盤、把這一件煩惱寫完的<b>一份報告</b>——一次買斷，不訂閱、不倒數、不催你回來。其他門，留給下一個雨夜。<br>還沒決定也沒關係，按左上角「返回」先回去看判語與小票，選項會留在這裡等你。</p>
+        </div>
+        <div id="pwSuccess">
+          <div class="okStamp">留</div>
+          <h3>這一頁，為你留好了</h3>
+          <p id="pwSuccessText"></p>
+          <div class="pwSuccessBtns">
+            <button class="bigBtn" id="pwSuccessGo">看看啟封儀式 →</button>
+            <button class="ghostBtn" id="pwSuccessBack">先返回上一頁查看</button>
+          </div>
+        </div>
+      </div>
+      <div class="pwFoot" id="pwFoot">
+        <p class="pwMethods"><span id="pwSummary"></span><br>藍新金流 · 信用卡 / LINE Pay / 超商代碼 · 收款通道審核中，尚未開放付款，不會扣款</p>
+        <button class="pwPayBtn" id="pwPay">解鎖</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="ritual" role="dialog" aria-modal="true" aria-labelledby="ritualTitle">
+    <div class="ritualDim"></div>
+    <div class="ritualCard" id="ritualCard" tabindex="-1">
+      <button id="ritualX" aria-label="先回小票查看">×</button>
+      <img id="ritualImg" alt="" decoding="async" />
+      <p class="ritualKicker">啟 封 儀 式</p>
+      <h2 id="ritualTitle">那一頁，已經為你留好了</h2>
+      <p id="ritualText"></p>
+      <button id="sealBtn" aria-label="按下印章，啟封報告">封</button>
+      <p class="ritualHint" id="ritualHint">輕按印章，把這一頁翻開</p>
+      <button class="bigBtn" id="ritualGo">翻開今晚報告</button>
+      <button class="skipBtn" id="ritualBack">先回小票查看</button>
+    </div>
+  </div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
