@@ -2,6 +2,10 @@
 
 > Active recent releases (`v12.355`–latest). Older historical releases are preserved in [`docs/archive/CHANGELOG_ARCHIVE.md`](./docs/archive/CHANGELOG_ARCHIVE.md).
 
+## [12.421.0] - 2026-12-29
+### Changed
+- **紫微／百科／定價三頁重新設計（重新落地）**（依 Lee 選定示意）：紫微結論先行一句（命宮地支＋主星坐守）、十二宮盤首屏當主角，格局收盤心點開摺疊、四化與流年四化各一行在盤下，天/地/人盤・本命/大限/流年・跳宮・密度・星群聚焦・飛星・看盤要訣與中州派來源說明全收進右上一顆選單（一次一層），刪三排控制與流派文字牆（深度不刪功能）；百科搜尋當主角（placeholder 縮短不切斷）、一排分類＋篩選摺疊（子分類與格局 chips 收起），白話先行、原典第二層摺疊（`ClassicalProseBlock` 新增 `plainFirst`，預設不變）；定價刪手機橫滑比較表，月/年切換＋免費與 Pro 兩卡價格大字、Master 一行摺疊，價格與權益數字全取 `PRICING_PLANS` 未改，免費排盤保留、不逼單。此重設計原為 PR #30，但只合併進堆疊分支 `fix/typography-all-pages`、未進 main，故以最新 main（v12.420）為基底重新落地；三頁核心檔案自原基底以來 main 未改動，零衝突套用。引擎演算法零改動。
+
 ## [12.420.0] - 2026-12-29
 ### Fixed
 - **首頁日期顯示錯誤（重新落地）**（Lee 真機：12/29 顯示 12 月 31 日）：`resolveSeasonalGreeting` 即將到來節點（3 天內）把 `dateLabel` 設成節日當天日期，靈獸問候卡將其當今天顯示。修正為 `dateLabel` 永遠是台北今天，節點日期另放 `eventDateLabel`；HERO 倒數本來正確不動。加迴歸測試鎖 12/29→12/31、12/30、12/31、1/3 小寒四種情形。此修復原為 PR #31，但只合併進堆疊分支 `redesign/three-pages`、未進 main，故重新落地（堆疊在《夜間營業》PR #38 之上）。引擎演算法零改動。
