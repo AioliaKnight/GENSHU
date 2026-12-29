@@ -7,8 +7,8 @@
 
 | Metric | Live Value | Source of Truth |
 | :--- | :--- | :--- |
-| **Package Version / SW Cache** | `12.418.0` (`v12.418`) / `v83` | `package.json` · `public/sw.js` |
-| **SEO Release Timestamp** | `2026-12-28T00:00:00.000Z` | `src/lib/seoRoutes.ts` (`SITE_RELEASE_LASTMOD`) |
+| **Package Version / SW Cache** | `12.419.0` (`v12.419`) / `v83` | `package.json` · `public/sw.js` |
+| **SEO Release Timestamp** | `2026-12-29T00:00:00.000Z` | `src/lib/seoRoutes.ts` (`SITE_RELEASE_LASTMOD`) |
 | **Audited Classical & Narrative DBs** | **118 modules** (`4216.2 KB` / `64,857 lines`) | `src/lib/data/kbManifest.generated.ts` |
 | **Deterministic Engine Modules** | **104 files** | `src/lib/engines/**/*.ts` |
 | **Serverless API Endpoints** | **21 routes** (+ `/auth/callback`) | `src/app/api/**/route.ts` |
@@ -17,7 +17,7 @@
 | **Standalone Child Apps** | **1 PWA** (`/tarot-app`) | `src/lib/seoRoutes.ts` (`STANDALONE_CHILD_APPS`) |
 | **Static Tarot Card SEO Pages** | **78 pages** (`/tarot-app/cards/[cardId]`) | `src/app/tarot-app/cards/[cardId]/page.tsx` |
 | **Static Wiki Article Pages** | **137 pages** (`/wiki/[slug]`: patterns 83 + stars 14 + palaces 12 + mansions 28) | `src/lib/wikiArticles.ts` |
-| **Total Sitemap Public Routes** | **247 URLs** (core 11 + studio 20 + child 1 + cards 78 + wiki 137) | `src/app/sitemap.ts` |
+| **Total Sitemap Public Routes** | **248 URLs** (core 12 + studio 20 + child 1 + cards 78 + wiki 137) | `src/app/sitemap.ts` |
 | **Tarot Academy Handcrafted Quiz** | **132 questions** · **36 Golden Dawn Decans** | `academyQuizDB.ts` · `goldenDawnDecansDB.ts` |
 | **Curated Static Assets** | **78** Tarot JPGs · **4** AI Audio MP3s · **81** Mascot SVGs · **18** Emblem SVGs | `public/tarot/` · `public/mascot/` |
 | **Agent Skills & Test Suites** | **15 skills** · **5 modular test suites (37 tests) + story helper** | `skills/*/SKILL.md` · `scripts/tests/*.mjs` |
