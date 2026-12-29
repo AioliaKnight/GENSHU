@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Search, X } from "lucide-react";
 import { BrandEmblem, BrandLockup, SongColophonRule } from "@/components/common/BrandEmblem";
 import { ClassicalProseBlock } from "@/components/common/ClassicalProseBlock";
-import { SongCornerMarks, SongExhibitionPlate, SongFolioRunningLine } from "@/components/common/EditorialPrimitives";
+import { SongCornerMarks, SongExhibitionPlate } from "@/components/common/EditorialPrimitives";
 import { PublicSiteMasthead } from "@/components/layout/PublicSiteMasthead";
 import { WikiCanonExplorer } from "@/components/wiki/WikiCanonExplorer";
 import type { KbSearchResponse } from "@/lib/kbApiTypes";
@@ -58,6 +58,7 @@ export function WikiEncyclopediaClient({
   const [patternCat, setPatternCat] = useState<string>("全部");
   const [showAllPatterns, setShowAllPatterns] = useState(false);
   const [showAllMansions, setShowAllMansions] = useState(false);
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const [urlReady, setUrlReady] = useState(false);
 
   // Lifted /api/kb search state so cross-tab hit counts stay accurate regardless of active tab
@@ -267,7 +268,7 @@ export function WikiEncyclopediaClient({
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <Link
                     href="/home"
-                    className="inline-flex min-h-[40px] items-center gap-1.5 text-xs font-medium tone-brand hover:underline touch-manipulation"
+                    className="hidden sm:inline-flex min-h-[40px] items-center gap-1.5 text-xs font-medium tone-brand hover:underline touch-manipulation"
                   >
                     返回玄樞書房
                   </Link>
@@ -287,14 +288,17 @@ export function WikiEncyclopediaClient({
                   </div>
                 </div>
 
-                <div className="space-y-1.5">
-                  <div className="hidden sm:block"><SongFolioRunningLine label="典藏百科 · ARCHIVAL KNOWLEDGE GRAPH" /></div>
-                  <h1 className="font-serif-editorial text-[22px] sm:text-3xl font-medium tracking-[0.04em]">
-                    玄樞百科<span className="hidden sm:inline">・公開典籍知識圖譜</span>
-                  </h1>
-                  <p className="text-[13.5px] sm:text-sm text-[var(--text-secondary)] leading-[1.7]">
-                    查格局、主星、宮位、星宿與術語，白話對照原典。
-                  </p>
+                <div className="flex items-start justify-between gap-3">
+                  <div className="space-y-1.5 min-w-0">
+                    <h1 className="font-serif-editorial text-[26px] sm:text-3xl font-medium tracking-[0.04em] leading-snug">
+                      查一個詞，先懂白話
+                    </h1>
+                    <p className="text-[13.5px] sm:text-sm text-[var(--text-secondary)] leading-[1.7]">
+                      格局、主星、宮位、星宿與術語，對照原典。
+                    </p>
+                  </div>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/mascot/shuhe-front.png" alt="" aria-hidden="true" className="w-14 sm:w-16 shrink-0 select-none pointer-events-none" />
                 </div>
               </div>
 
@@ -319,9 +323,9 @@ export function WikiEncyclopediaClient({
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="搜尋格局、主星、宮位、星宿、術語（如：殺破狼）"
+                placeholder="搜尋：君臣慶會格"
                 aria-label="搜尋百科條目與術語"
-                className="w-full min-h-[44px] pl-9 pr-10 py-2 text-base sm:text-sm rounded-lg surface-card border border-[var(--border-strong)]/60 focus:outline-none focus:border-[var(--accent-brand)]"
+                className="w-full min-h-[52px] pl-10 pr-10 py-2.5 text-base rounded-2xl surface-card border border-[var(--accent-brand)]/60 focus:outline-none focus:border-[var(--accent-brand)]"
               />
               {query ? (
                 <button
@@ -336,7 +340,7 @@ export function WikiEncyclopediaClient({
             </div>
 
             {/* Layer 1: by question */}
-            <div role="tablist" aria-label="百科分類" className="grid grid-cols-3 gap-1.5">
+            <div role="tablist" aria-label="百科分類" className="grid grid-cols-[1fr_1fr_1.25fr_auto] gap-1.5">
               {([
                 { id: "ziwei", label: "紫微條目", target: (tab === "mansions" || tab === "canon" ? "patterns" : tab) as WikiTab, hits: groupHits.ziwei },
                 { id: "mansions", label: "二十八宿", target: "mansions" as WikiTab, hits: groupHits.mansions },
@@ -348,7 +352,7 @@ export function WikiEncyclopediaClient({
                   role="tab"
                   aria-selected={group === g.id}
                   onClick={() => jumpToTab(g.target)}
-                  className={`min-h-[44px] px-2 rounded-lg text-[14px] font-medium cursor-pointer touch-manipulation transition-colors ${
+                  className={`min-h-[44px] px-1.5 rounded-full text-[13.5px] font-medium whitespace-nowrap cursor-pointer touch-manipulation transition-colors ${
                     group === g.id
                       ? "btn-imperial"
                       : "surface-card border border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -358,10 +362,22 @@ export function WikiEncyclopediaClient({
                   {q ? <span className="ml-1 font-mono text-[length:var(--type-meta)] tabular-nums">{g.id === "canon" && canonSearching ? "…" : g.hits}</span> : null}
                 </button>
               ))}
+              <button
+                type="button"
+                aria-expanded={filtersOpen}
+                onClick={() => setFiltersOpen((v) => !v)}
+                className={`min-h-[44px] px-3 rounded-full text-[13.5px] font-medium whitespace-nowrap cursor-pointer touch-manipulation transition-colors ${
+                  filtersOpen || patternCat !== "全部"
+                    ? "btn-imperial"
+                    : "surface-card border border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                }`}
+              >
+                篩選 {filtersOpen ? "▴" : "▾"}
+              </button>
             </div>
 
-            {/* Layer 2: ziwei sub-categories */}
-            {group === "ziwei" && (
+            {/* Layer 2: sub-categories + pattern chips, folded behind 篩選 */}
+            {filtersOpen && group === "ziwei" && (
               <div className="grid grid-cols-4 gap-1.5" role="group" aria-label="紫微條目分類">
                 {WIKI_TABS.filter((t) => t.id !== "mansions" && t.id !== "canon").map((item) => (
                   <button
@@ -377,6 +393,26 @@ export function WikiEncyclopediaClient({
                   >
                     {item.label.replace(/^\d+\s*/, "")}
                     {q ? <span className="ml-0.5 font-mono text-[length:var(--type-meta)] tabular-nums">{hitCounts[item.id]}</span> : null}
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {filtersOpen && tab === "patterns" && (
+              <div className="flex flex-wrap items-center gap-1.5 text-xs" role="group" aria-label="格局分類">
+                {PATTERN_CATEGORIES.map((cat) => (
+                  <button
+                    key={cat}
+                    type="button"
+                    aria-pressed={patternCat === cat}
+                    onClick={() => setPatternCat(cat)}
+                    className={`min-h-[40px] px-3 rounded-full font-medium cursor-pointer touch-manipulation transition-colors ${
+                      patternCat === cat
+                        ? "btn-imperial"
+                        : "surface-card border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--accent-brand)]/45"
+                    }`}
+                  >
+                    {cat}
                   </button>
                 ))}
               </div>
@@ -405,26 +441,9 @@ export function WikiEncyclopediaClient({
               aria-labelledby="wiki-tab-patterns"
               className="space-y-4 scroll-mt-40"
             >
-              <div className="flex flex-wrap items-center gap-1.5 text-xs" role="group" aria-label="格局分類">
-                {PATTERN_CATEGORIES.map((cat) => (
-                  <button
-                    key={cat}
-                    type="button"
-                    aria-pressed={patternCat === cat}
-                    onClick={() => setPatternCat(cat)}
-                    className={`min-h-[40px] px-3 rounded-full font-medium cursor-pointer touch-manipulation transition-colors ${
-                      patternCat === cat
-                        ? "btn-imperial"
-                        : "surface-card border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--accent-brand)]/45"
-                    }`}
-                  >
-                    {cat}
-                  </button>
-                ))}
-                <span className="ml-auto font-mono text-[var(--text-muted)] tabular-nums">
-                  顯示 {visiblePatterns.length} / {filteredPatterns.length} 條
-                </span>
-              </div>
+              <p className="text-xs text-[var(--text-muted)]">
+                {patternCat !== "全部" ? `${patternCat} · ` : ""}顯示 {visiblePatterns.length} / {filteredPatterns.length} 條，白話先行，原典點開看。
+              </p>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
                 {visiblePatterns.map((p) => {
@@ -460,6 +479,8 @@ export function WikiEncyclopediaClient({
                         citation={p.source}
                         bridge={`成格條件：${p.formingSummary}`}
                         action={p.remedyGuidance}
+                        plainFirst
+                        collapsibleCanon
                       />
 
                       <div className="flex items-center justify-between gap-2 pt-1 text-xs text-[var(--text-muted)]">
@@ -518,6 +539,8 @@ export function WikiEncyclopediaClient({
                   <ClassicalProseBlock
                     canon={st.classicalVerse}
                     citation={st.classicalSource}
+                    plainFirst
+                    collapsibleCanon
                   />
                   <div className="space-y-1.5 text-[var(--text-secondary)] leading-[1.8]">
                     <div>
@@ -567,6 +590,8 @@ export function WikiEncyclopediaClient({
                     canon={pal.classicalVerse}
                     citation={pal.classicalSource}
                     bridge={pal.palacePrinciple}
+                    plainFirst
+                    collapsibleCanon
                   />
                 </article>
               ))}
@@ -601,6 +626,8 @@ export function WikiEncyclopediaClient({
                       citation={dm.classicalSource}
                       bridge={dm.heartMethod}
                       action={dm.axisPrinciple}
+                      plainFirst
+                      collapsibleCanon
                     />
                     <Link
                       href="/ziwei"

@@ -328,7 +328,7 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `src/components/panels/ziwei/ZiWeiPalaceInspector.tsx` | 741 | — | 1 | `src/components/panels/ZiWeiGrid.tsx` | `src/components/panels/ZiWeiGrid.tsx` | — |
 | `src/components/panels/ziwei/ZiWeiSixDomainsWorkbench.tsx` | 509 | — | 1 | `src/components/panels/ziwei/ZiWeiClassicsAndSiHuaSection.tsx` | `src/components/panels/ziwei/ZiWeiClassicsAndSiHuaSection.tsx` | — |
 | `src/components/panels/ziwei/ZiWeiStressHeatmapSection.tsx` | 302 | — | 1 | `src/components/panels/ZiWeiGrid.tsx` | `src/components/panels/ZiWeiGrid.tsx` | — |
-| `src/components/panels/ZiWeiGrid.tsx` | 1142 | — | 1 | `src/components/StudioAppClient.tsx` | `src/components/StudioAppClient.tsx` | `scripts/tests/03-api-and-routes.mjs`, `scripts/tests/04-editorial-guards.mjs` |
+| `src/components/panels/ZiWeiGrid.tsx` | 1077 | — | 1 | `src/components/StudioAppClient.tsx` | `src/components/StudioAppClient.tsx` | `scripts/tests/03-api-and-routes.mjs`, `scripts/tests/04-editorial-guards.mjs` |
 
 ## 7. Layer · `src/features/tarot` (39)
 
@@ -443,7 +443,7 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `scripts/tests/01-classic-engines.mjs` | 3625 | >1500L | 0 | — | — | — |
 | `scripts/tests/02-living-chart.mjs` | 1215 | — | 0 | — | — | — |
 | `scripts/tests/03-api-and-routes.mjs` | 756 | — | 0 | — | — | — |
-| `scripts/tests/04-editorial-guards.mjs` | 1157 | — | 0 | — | — | — |
+| `scripts/tests/04-editorial-guards.mjs` | 1164 | — | 0 | — | — | — |
 | `scripts/tests/05-golden-and-fuzz.mjs` | 489 | — | 0 | — | — | — |
 | `scripts/tests/06-story-parser.mjs` | 107 | — | 1 | `scripts/tests/03-api-and-routes.mjs` | — | `scripts/tests/03-api-and-routes.mjs` |
 | `scripts/verify.mjs` | 31 | — | 0 | — | — | `scripts/tests/03-api-and-routes.mjs`, `scripts/tests/04-editorial-guards.mjs` |
