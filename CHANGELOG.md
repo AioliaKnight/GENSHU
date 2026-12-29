@@ -2,6 +2,10 @@
 
 > Active recent releases (`v12.355`–latest). Older historical releases are preserved in [`docs/archive/CHANGELOG_ARCHIVE.md`](./docs/archive/CHANGELOG_ARCHIVE.md).
 
+## [12.418.0] - 2026-12-29
+### Changed
+- **夜間營業流程評估寫入藍圖與開發計劃**：sajutight 式情境互動原型《夜間營業》（三類型世界情緒貨架、台詞對話、第一章免費、NT$299 單次）完成流程優化（五幕刪重複入境幕改四幕、選擇回扣第一章修假個人化、移除預填生日、價格卡改按鈕、分享複製實際判決、貨架進度點、reduced-motion 與 focus 樣式）與評估，寫入商業藍圖 v3.5 §6.4.1（流程對照表、設計強弱、商業決策：先一個世界試水溫、主人身分三靈獸 vs 人物嚮導待定案）與平台路線圖 Phase 1 開發計劃（M0 定案／M1 一世界接真引擎／M2 收費閉環與漏斗埋點／M3 達閘門擴世界）；DEVIATIONS 補決策紀錄。原型不守品牌規範、AI 人物與示範解析，未接真引擎未上線；引擎與典籍零改動。
+
 ## [12.417.0] - 2026-12-29
 ### Changed
 - **內部文件全面稽核修復**：三組唯讀稽核（架構/品牌/其餘文件）對照實作逐項修復——PR 先行規則（先開分支與 PR、不直推 main）寫入 `AGENTS.md`／`CONTRIBUTING.md`／路由與開發指南；`/trust`／`/pricing`／`/research` 與 story 章節層補入路由文件；verify 描述補 `brand:check`（五稽核平行）、E2E 矩陣改 Desktop·Yang／Mobile·Yang 各 39＋Desktop·Yin 抽樣 16；108 典籍殘留改 118、資產標籤改 198 SVG＋1 HTML（401 組成註明含 favicon）、靈獸徽章表補齊 18 組、舊 PNG 標相容保留、不存在的「吉祥物小樞」改三靈獸、「AI 整理」改確定性引擎口徑、「安靜明鏡」退出對外範例；APP_STORE 原生功能（Capacitor／StoreKit／RevenueCat）標規劃未實作、隱私填報對齊 Supabase 現況；SEO sitemap 改 247 與 GSC 狀態對齊；Zero-Token 殘留改述、藍新試水溫加審核前置、塔羅圖尺寸改 900×1539、文件產生器（`scripts/sync-docs.mjs`）補核心路由、測試套數改 5 套＋helper、文件地圖補齊缺漏文件；「專館」內部殘留清零（CIS 禁用清單與歷史紀錄除外）。引擎與典籍零改動。未決：印章總量上限與靈獸立繪比例判準待 Lee 定案，安全邊距／最小尺寸／中文字體四處規範待擇一。
