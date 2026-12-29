@@ -3,7 +3,7 @@
 > **Purpose**: Developer playbooks and 20-page ownership for AI coding agents and human contributors. System architecture and the Layer DAG live in [`ARCHITECTURE.md`](../ARCHITECTURE.md). Task-to-file routing lives in [`docs/AGENT_ROUTING.md`](./AGENT_ROUTING.md). Live counts live in [`docs/PROJECT_STATE.generated.md`](./PROJECT_STATE.generated.md) and [`docs/CODEBASE_MAP.generated.md`](./CODEBASE_MAP.generated.md).
 > **Companion Specs**: [`docs/README.md`](./README.md) ｜ [`AGENTS.md`](../AGENTS.md) ｜ [`docs/BRAND_VOICE_AND_TONE.md`](./BRAND_VOICE_AND_TONE.md) ｜ [`docs/ALGORITHM_SPEC_ATLAS.md`](./ALGORITHM_SPEC_ATLAS.md) ｜ [`skills/metaphysics-algorithms/SKILL.md`](../skills/metaphysics-algorithms/SKILL.md).
 <!-- AUTO-SYNC:DEV-BASELINE:START -->
-> **Live Baseline (v12.416 · `package.json 12.416.0` · SW `v83`)**: **3-Tier Top-Level Architecture (`/` Product Intro × `/home` APP Home × `/brand` Brand Story) + 6 Layers × 20 Canonical Studio Pages + `/tarot-app` + 78 static `/tarot-app/cards/[cardId]` pages (247 public sitemap URLs), `/login`, `/auth/callback`, `/privacy`, `/terms`, `/support`** ｜ **21 Serverless API Routes + `src/proxy.ts` (Supabase SSR Session Refresh)** ｜ **104 Deterministic Engine Modules & 128 Modular Panel Components** ｜ **118 Audited Knowledge DBs (`kbManifest.generated.ts`: `4216.2 KB / 64,857 lines`)** ｜ **GENSHU \| TAROT Standalone (`src/features/tarot/`, 78 Borderless Cards, 4 AI Audio Tracks, 132q Quiz + 36 Decans)** ｜ **15 Agent Skills & 6 Modular Test Suites + Playwright Smoke Suite (`npm run test:e2e`)**.
+> **Live Baseline (v12.417 · `package.json 12.417.0` · SW `v83`)**: **3-Tier Top-Level Architecture (`/` Product Intro × `/home` APP Home × `/brand` Brand Story) + 6 Layers × 20 Canonical Studio Pages + `/tarot-app` + 78 static `/tarot-app/cards/[cardId]` pages (247 public sitemap URLs), `/pricing`, `/research`, `/home-direction`, `/trust`, `/wiki`, `/onboarding`, `/story`, `/login`, `/auth/callback`, `/privacy`, `/terms`, `/support`** ｜ **21 Serverless API Routes + `src/proxy.ts` (Supabase SSR Session Refresh)** ｜ **104 Deterministic Engine Modules & 128 Modular Panel Components** ｜ **118 Audited Knowledge DBs (`kbManifest.generated.ts`: `4216.2 KB / 64,857 lines`)** ｜ **GENSHU \| TAROT Standalone (`src/features/tarot/`, 78 Borderless Cards, 4 AI Audio Tracks, 132q Quiz + 36 Decans)** ｜ **15 Agent Skills & 5 Modular Test Suites (37 tests) + story helper + Playwright Smoke Suite (`npm run test:e2e`)**.
 <!-- AUTO-SYNC:DEV-BASELINE:END -->
 > **Single Source of Truth for Dynamic Counts**: Check [`src/lib/data/kbManifest.generated.ts`](../src/lib/data/kbManifest.generated.ts) and L0 snapshots. Do not copy stale counts from prose.
 
@@ -99,7 +99,7 @@ Gate selection is in [`AGENTS.md`](../AGENTS.md). Suite focus:
 | `scripts/tests/04-editorial-guards.mjs` | CIS tokens, Zero-Emoji, 5-slot dock, Layer DAG, anti-boilerplate |
 | `scripts/tests/05-golden-and-fuzz.mjs` | 12-case astronomical golden benchmark + 100-chart fuzz |
 | `npm run tarot:audit` / `sync:audit` / `docs:check` / `map:check` | Tarot banks, SEO SSOT, AUTO-SYNC docs, codebase map |
-| `npm run test:e2e` | Playwright 20 routes × Desktop/Mobile × Yang/Yin |
+| `npm run test:e2e` | Playwright Desktop·Yang／Mobile·Yang 各 39 routes＋Desktop·Yin 抽樣 16 routes |
 
 ---
 
@@ -128,7 +128,7 @@ Route the task first with [`docs/AGENT_ROUTING.md`](./AGENT_ROUTING.md). Archite
 ### D. UI／手機工效
 1. 先讀 [`skills/mobile-ux-and-a11y/SKILL.md`](../skills/mobile-ux-and-a11y/SKILL.md) 與 [`docs/AGENT_ROUTING.md`](./AGENT_ROUTING.md) 第 4 列。
 2. 觸控目標統一 **`>= 40px`（緊湊網格例外 `>= 38px`）**；CJK 字級地板 `>= 11.5px`；搜尋輸入在手機維持 `text-base`。
-3. 禁止把專館功能選單放進隱藏的 `overflow-x-auto`；手機避免巢狀直向捲動陷阱。
+3. 禁止把工具功能選單放進隱藏的 `overflow-x-auto`；手機避免巢狀直向捲動陷阱。
 4. 視覺批跑 `npm run gate`，並補陽／陰截圖。
 
 ### E. 雙盤文案一致性
@@ -155,7 +155,7 @@ Route the task first with [`docs/AGENT_ROUTING.md`](./AGENT_ROUTING.md). Archite
 ### I. QA／發版
 1. 先 `npm run rag -- "關鍵詞"`。文件批 `npm run verify:fast`；引擎批 `npm run verify`；視覺批 `npm run gate`。
 2. 地圖或架構文件變更加跑 `npm run map:check` 與 `npm run docs:check`。
-3. 只有正式發版才跑 `npm run release`；推送必須帶齊 generated 檔。不要在 release 內重跑 audits。
+3. 只有正式發版才跑 `npm run release`；推功能分支開 PR 時必須帶齊 generated 檔（不直推 main，Lee 2026-12-28）。不要在 release 內重跑 audits。
 
 ---
 

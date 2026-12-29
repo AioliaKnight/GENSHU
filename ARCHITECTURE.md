@@ -2,7 +2,7 @@
 
 本文件是 **GENSHU · 玄樞**（`https://www.genshu.app/`，GitHub `AioliaKnight/GENSHU`）的系統架構與單向分層權威參考。即時版號、模組數、路由與 API 清單以 [`docs/PROJECT_STATE.generated.md`](./docs/PROJECT_STATE.generated.md) 為準；分層檔案、行數、相容 shim 與 `>1500L` 警示以 [`docs/CODEBASE_MAP.generated.md`](./docs/CODEBASE_MAP.generated.md) 為準。代理開工契約見廠商中立的 [`AGENTS.md`](./AGENTS.md)（Muse／Codex／一般代理）；Gemini 由 [`GEMINI.md`](./GEMINI.md) 轉入；Cursor 由 [`.cursor/rules/genshu-core.mdc`](./.cursor/rules/genshu-core.mdc) 轉入。開發劇本與 20 頁擁有權見 [`docs/AI_DEVELOPER_GUIDE.md`](./docs/AI_DEVELOPER_GUIDE.md)；任務分流見 [`docs/AGENT_ROUTING.md`](./docs/AGENT_ROUTING.md)；品牌規範見 [`BRAND_CIS.md`](./BRAND_CIS.md)。歷史里程碑見 [`CHANGELOG.md`](./CHANGELOG.md)。
 
-頂層資訊架構為三層：`/` 產品介紹 × `/home` APP 首頁 × `/brand` 品牌故事，加上 20 條 SSG 專館、`/wiki`、`/onboarding`、`/tarot-app`（含 78 張靜態牌典頁）、`/home-direction` 家居方位、`/story` 小說（`story.genshu.app`）、`/login` 與法務頁。原 `/living-app`《玄樞物語》與 `src/features/genshu-game/` 已於 2026-12-28 移除。
+頂層資訊架構為三層：`/` 產品介紹 × `/home` APP 首頁 × `/brand` 品牌故事，加上 20 條 SSG 工具、`/wiki`、`/onboarding`、`/tarot-app`（含 78 張靜態牌典頁）、`/home-direction` 家居方位、`/pricing` 定價、`/research` 研究、`/trust` 信任頁、`/story` 小說（`story.genshu.app`）、`/login` 與法務頁。原 `/living-app`《玄樞物語》與 `src/features/genshu-game/` 已於 2026-12-28 移除。
 
 ---
 
@@ -70,7 +70,7 @@ src/lib/data/  ──(純資料，零反向依賴)──▶  src/lib/utils/  ─
 | `src/app/` | App Router、動態 OG、母子站 SSOT（`src/lib/seoRoutes.ts` → `sitemap.ts` / `robots.ts` / `llms*.txt`）、`src/proxy.ts` Supabase SSR Session |
 | `src/features/tarot/` | 同源雙殼塔羅子應用（`core/` · `platform/` · `brand/` · `views/` · `components/` · `app/`）；規格見 [`docs/TAROT_APP_ARCHITECTURE.md`](./docs/TAROT_APP_ARCHITECTURE.md) |
 | `src/app/home-direction/` · `src/app/story/` | 家居方位 SEO 工具頁（命卦＋八宅游年）；小說書架／閱讀器（`story.genshu.app` rewrite 至 `/story`） |
-| `src/components/panels/` | 專館面板；`next/dynamic(..., { ssr: false })` 分割；禁止匯入 `@/app/*` |
+| `src/components/panels/` | 工具面板；`next/dynamic(..., { ssr: false })` 分割；禁止匯入 `@/app/*` |
 | `src/components/common/` · `layout/` | 共用殼、`SiteMasthead`、互斥 5 格 `MobileBottomNav` |
 | `src/lib/types/` | `core` / `eastern` / `western` / `tarotRunes` / `synthesis`，經 `src/lib/types.ts` 再匯出 |
 | `src/lib/engines/` | 純確定性引擎；計算玄學收斂於 `living-chart/` |

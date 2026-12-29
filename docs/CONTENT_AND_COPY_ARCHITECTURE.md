@@ -1,6 +1,6 @@
 # 內容與文案架構（CONTENT_AND_COPY_ARCHITECTURE）
 
-> 本頁記錄消費者文案如何從既有 108 詞庫組出，以及語氣、去重與多樣性守衛。不改引擎。語氣全文見 [`docs/BRAND_VOICE_AND_TONE.md`](./BRAND_VOICE_AND_TONE.md)。
+> 本頁記錄消費者文案如何從既有 118 座原典詞庫組出（即時座數見 L0 快照），以及語氣、去重與多樣性守衛。不改引擎。語氣全文見 [`docs/BRAND_VOICE_AND_TONE.md`](./BRAND_VOICE_AND_TONE.md)。
 
 ## 1. 古典散文組裝層
 

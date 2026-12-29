@@ -165,7 +165,7 @@ const markdown = `# GENSHU · 玄樞 — Live Project State Snapshot (Auto-Gener
 | **Total Sitemap Public Routes** | **${totalStaticSitemapRoutes} URLs** (core ${coreRouteCount} + studio ${studioRoutes.length} + child ${childApps.length} + cards ${tarotCards.length} + wiki ${wikiArticleCount}) | \`src/app/sitemap.ts\` |
 | **Tarot Academy Handcrafted Quiz** | **${tarotQuizCount} questions** · **${decanCount} Golden Dawn Decans** | \`academyQuizDB.ts\` · \`goldenDawnDecansDB.ts\` |
 | **Curated Static Assets** | **${tarotCards.length}** Tarot JPGs · **${tarotAudio.length}** AI Audio MP3s · **${mascotSvgs.length}** Mascot SVGs · **${emblemSvgs.length}** Emblem SVGs | \`public/tarot/\` · \`public/mascot/\` |
-| **Agent Skills & Test Suites** | **${skills.length} skills** · **${testSuites.length} modular test suites** | \`skills/*/SKILL.md\` · \`scripts/tests/*.mjs\` |
+| **Agent Skills & Test Suites** | **${skills.length} skills** · **5 modular test suites (37 tests) + story helper** | \`skills/*/SKILL.md\` · \`scripts/tests/*.mjs\` |
 
 ## 2. Mandatory Verification & Release Commands (\`package.json\`)
 
@@ -193,15 +193,15 @@ ${apiRoutes.map((r) => `- \`${r}\``).join("\n")}
 ## 6. Active Agent Skills & Test Suites
 
 - **Skills (${skills.length})**: ${skills.map((s) => `\`${s}\``).join(", ")}
-- **Test Suites (${testSuites.length})**: ${testSuites.map((t) => `\`scripts/tests/${t}\``).join(", ")}
+- **Test Suites (5 run + 1 helper)**: ${testSuites.map((t) => `\`scripts/tests/${t}\``).join(", ")}
 
 ## 7. Five-Layer Documentation Map (L0–L4)
 
 - **L0 · Auto-Generated Live Snapshots (Never Hand-Edit)**: \`docs/PROJECT_STATE.generated.md\`, \`src/lib/data/kbManifest.generated.ts\`
 - **L1 · AI Entry Contracts & Guardrails**: \`AGENTS.md\`, \`GEMINI.md\`, \`.cursor/rules/genshu-core.mdc\`, \`.agent/rules/genshu-core.md\`, \`.agent/CATALOG.md\`, \`docs/AGENT_ROUTING.md\`, \`CONTRIBUTING.md\`, \`docs/README.md\`
-- **L2 · System & Module Architecture**: \`ARCHITECTURE.md\`, \`docs/AI_DEVELOPER_GUIDE.md\`, \`docs/TAROT_APP_ARCHITECTURE.md\`, \`docs/ALGORITHM_SPEC_ATLAS.md\`, \`docs/NARRATIVE_AND_CONFLICT_ARCHITECTURE.md\`, \`docs/MASCOT_COMPANION_AND_RITUAL_SYSTEM.md\`, \`docs/CONTENT_AND_COPY_ARCHITECTURE.md\`, \`docs/SCORING_AND_CROSS_VERIFICATION.md\`, \`docs/API_AND_MCP_CONTRACT.md\`, \`docs/LEXICON_TAXONOMY_108.md\`, \`docs/FRONTEND_ROUTES_AND_PERSISTENCE.md\`, \`docs/TESTING_AND_BENCHMARKS.md\`, \`docs/SCORE_THRESHOLDS.md\`
+- **L2 · System & Module Architecture**: \`ARCHITECTURE.md\`, \`docs/AI_DEVELOPER_GUIDE.md\`, \`docs/TAROT_APP_ARCHITECTURE.md\`, \`docs/ALGORITHM_SPEC_ATLAS.md\`, \`docs/NARRATIVE_AND_CONFLICT_ARCHITECTURE.md\`, \`docs/MASCOT_COMPANION_AND_RITUAL_SYSTEM.md\`, \`docs/CONTENT_AND_COPY_ARCHITECTURE.md\`, \`docs/SCORING_AND_CROSS_VERIFICATION.md\`, \`docs/API_AND_MCP_CONTRACT.md\`, \`docs/LEXICON_TAXONOMY_108.md\`, \`docs/FRONTEND_ROUTES_AND_PERSISTENCE.md\`, \`docs/TESTING_AND_BENCHMARKS.md\`, \`docs/SCORE_THRESHOLDS.md\`, \`docs/DATABASE_ROADMAP.md\`, \`docs/DEVIATIONS.md\`, \`docs/WORKFLOW_AUDIT_RAG.md\`
 - **L3 · Computational & Mathematical Research (Stable)**: \`docs/LIVING_CHART_THEORY_AND_ARCHITECTURE.md\`, \`docs/COMPUTATIONAL_METAPHYSICS_ARCHITECTURE.md\`, \`docs/MODERN_METAPHYSICS_MATHEMATICAL_THEORY.md\`
-- **L4 · Brand, Compliance & Commercialization**: \`BRAND_CIS.md\`, \`docs/BRAND_VOICE_AND_TONE.md\`, \`docs/APP_STORE_COMPLIANCE.md\`, \`docs/BUSINESS_BLUEPRINT.md\`, \`docs/PITCH_DECK_SCRIPT.md\`, \`docs/PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md\`, \`README.md\`
+- **L4 · Brand, Compliance & Commercialization**: \`BRAND_CIS.md\`, \`docs/BRAND_VOICE_AND_TONE.md\`, \`docs/APP_STORE_COMPLIANCE.md\`, \`docs/BUSINESS_BLUEPRINT.md\`, \`docs/PITCH_DECK_SCRIPT.md\`, \`docs/PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md\`, \`docs/BRAND_STORY.md\`, \`docs/BRAND_ASSET_INDEX.md\`, \`docs/HERO_ASSET_MANIFEST.md\`, \`docs/AI_SHORT_VIDEO_BLUEPRINT.md\`, \`docs/SEO_CRAWLER_POLICY_AND_SUBMISSION.md\`, \`docs/LIVING_CHART_FREE_PRO_SPLIT.md\`, \`docs/TAROT_PRINT_SPEC.md\`, \`brand/README.md\`, \`README.md\`
 `;
 
 // 7. Managed AUTO-SYNC Baseline Blocks across Core Living Docs
@@ -209,12 +209,12 @@ const managedBlocks = [
   {
     file: "README.md",
     marker: "README-BASELINE",
-    content: `**目前版本**：\`${shortVer}\`（\`package.json ${pkg.version}\` · SW \`${swVersion}\` · **${engineFiles.length}** 座確定性引擎 · **${kbCount}** 座已稽核原典與敘事詞庫 \`${kbSize} KB / ${kbLines.toLocaleString()} 行\` · **${totalStaticSitemapRoutes}** 個公開 SEO/GEO 路由 · **${apiRoutes.length}** 支 API · **${tarotQuizCount}** 題塔羅測驗）`,
+    content: `**目前版本**：\`${shortVer}\`（\`package.json ${pkg.version}\` · SW \`${swVersion}\` · **${engineFiles.length}** 座確定性引擎 · **${kbCount}** 座已稽核原典與敘事詞庫 \`${kbSize} KB / ${kbLines.toLocaleString()} 行\` · 主站 sitemap **${totalStaticSitemapRoutes}** 個公開 SEO/GEO 路由（story 子站另計） · **${apiRoutes.length}** 支 API · **${tarotQuizCount}** 題塔羅測驗）`,
   },
   {
     file: "docs/AI_DEVELOPER_GUIDE.md",
     marker: "DEV-BASELINE",
-    content: `> **Live Baseline (${shortVer} · \`package.json ${pkg.version}\` · SW \`${swVersion}\`)**: **3-Tier Top-Level Architecture (\`/\` Product Intro × \`/home\` APP Home × \`/brand\` Brand Story) + 6 Layers × ${studioRoutes.length} Canonical Studio Pages + \`/tarot-app\` + ${tarotCards.length} static \`/tarot-app/cards/[cardId]\` pages (${totalStaticSitemapRoutes} public sitemap URLs), \`/login\`, \`/auth/callback\`, \`/privacy\`, \`/terms\`, \`/support\`** ｜ **${apiRoutes.length} Serverless API Routes + \`src/proxy.ts\` (Supabase SSR Session Refresh)** ｜ **${engineFiles.length} Deterministic Engine Modules & ${panelFiles.length} Modular Panel Components** ｜ **${kbCount} Audited Knowledge DBs (\`kbManifest.generated.ts\`: \`${kbSize} KB / ${kbLines.toLocaleString()} lines\`)** ｜ **GENSHU \\| TAROT Standalone (\`src/features/tarot/\`, ${tarotCards.length} Borderless Cards, ${tarotAudio.length} AI Audio Tracks, ${tarotQuizCount}q Quiz + ${decanCount} Decans)** ｜ **${skills.length} Agent Skills & ${testSuites.length} Modular Test Suites + Playwright Smoke Suite (\`npm run test:e2e\`)**.`,
+    content: `> **Live Baseline (${shortVer} · \`package.json ${pkg.version}\` · SW \`${swVersion}\`)**: **3-Tier Top-Level Architecture (\`/\` Product Intro × \`/home\` APP Home × \`/brand\` Brand Story) + 6 Layers × ${studioRoutes.length} Canonical Studio Pages + \`/tarot-app\` + ${tarotCards.length} static \`/tarot-app/cards/[cardId]\` pages (${totalStaticSitemapRoutes} public sitemap URLs), \`/pricing\`, \`/research\`, \`/home-direction\`, \`/trust\`, \`/wiki\`, \`/onboarding\`, \`/story\`, \`/login\`, \`/auth/callback\`, \`/privacy\`, \`/terms\`, \`/support\`** ｜ **${apiRoutes.length} Serverless API Routes + \`src/proxy.ts\` (Supabase SSR Session Refresh)** ｜ **${engineFiles.length} Deterministic Engine Modules & ${panelFiles.length} Modular Panel Components** ｜ **${kbCount} Audited Knowledge DBs (\`kbManifest.generated.ts\`: \`${kbSize} KB / ${kbLines.toLocaleString()} lines\`)** ｜ **GENSHU \\| TAROT Standalone (\`src/features/tarot/\`, ${tarotCards.length} Borderless Cards, ${tarotAudio.length} AI Audio Tracks, ${tarotQuizCount}q Quiz + ${decanCount} Decans)** ｜ **${skills.length} Agent Skills & 5 Modular Test Suites (37 tests) + story helper + Playwright Smoke Suite (\`npm run test:e2e\`)**.`,
   },
   {
     file: "docs/BUSINESS_BLUEPRINT.md",

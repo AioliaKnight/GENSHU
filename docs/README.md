@@ -23,7 +23,7 @@
 | **正式網域、母子站路由與 SEO／GEO 註冊表** | [`src/lib/seoRoutes.ts`](../src/lib/seoRoutes.ts) · [`src/app/sitemap.ts`](../src/app/sitemap.ts) · [`src/app/robots.ts`](../src/app/robots.ts) · [`src/app/llms.txt/route.ts`](../src/app/llms.txt/route.ts) · [`src/app/llms-full.txt/route.ts`](../src/app/llms-full.txt/route.ts) | 唯一主網域 `https://www.genshu.app/`；`SITE_RELEASE_LASTMOD`、`STUDIO_ROUTES`、`STANDALONE_CHILD_APPS` 與 78 張靜態塔羅牌典頁統一由此同步 |
 | **母子站架構與文件防漂移守衛** | [`scripts/audit-architecture-sync.mjs`](../scripts/audit-architecture-sync.mjs) (`npm run sync:audit`) | 併入 `npm run verify`，自動檢核 SSOT 串接、78/78 塔羅實踐庫、36/36 旬度庫、零 Emoji、零開源來源外洩、L0 快照、程式地圖與 4 支 `AUTO-SYNC` 核心文件同步 |
 | **回歸測試與架構守衛** | `npm run verify`（[`scripts/test-engines.mjs`](../scripts/test-engines.mjs)） | 串聯 `kb:audit` → `tarot:audit` → `sync:audit` → `design:audit` → `brand:check` → 5 套領域化測試（`scripts/tests/01–05`，37 項核心測試）→ TypeScript 嚴格檢查 |
-| **實機瀏覽器與雙主題渲染驗證** | `npm run test:e2e`（[`scripts/smoke-e2e.mjs`](../scripts/smoke-e2e.mjs)） | Playwright 實測 20 個 `/[module]` 專館 ＋ `/`・`/home`・`/brand` ＋ `/privacy`・`/terms`・`/support` × Desktop/Mobile × Yang/Yin |
+| **實機瀏覽器與雙主題渲染驗證** | `npm run test:e2e`（[`scripts/smoke-e2e.mjs`](../scripts/smoke-e2e.mjs)） | Playwright 實測 20 個 `/[module]` 工具 ＋ `/`・`/home`・`/brand` ＋ `/privacy`・`/terms`・`/support` × Desktop/Mobile × Yang/Yin |
 | **品牌色彩、三大基底 LOGO、語氣與商品權益** | [`src/lib/palette.ts`](../src/lib/palette.ts) · [`src/components/common/BrandEmblem.tsx`](../src/components/common/BrandEmblem.tsx) · [`src/lib/brand.ts`](../src/lib/brand.ts) · [`docs/BRAND_VOICE_AND_TONE.md`](./BRAND_VOICE_AND_TONE.md) · [`src/lib/entitlements.ts`](../src/lib/entitlements.ts) | CIS v7.5 青瓷底 × 白底 × 黑底三大官方基底 LOGO、全站語氣規範與 Free／Pro／Master 分級權益 |
 | **雙平台法務與合規內容** | [`src/lib/legal.ts`](../src/lib/legal.ts) · [`docs/APP_STORE_COMPLIANCE.md`](./APP_STORE_COMPLIANCE.md) | `/privacy`、`/terms`、`/support` 公開頁、Apple 5.1.1(v) 自助刪除帳號與社群廣告安全詞庫 |
 | **獨立塔羅子站核心與心理測量稽核** | [`src/features/tarot/core/index.ts`](../src/features/tarot/core/index.ts) · [`scripts/audit-tarot-quiz.mjs`](../scripts/audit-tarot-quiz.mjs) (`npm run tarot:audit`) | 78 張 1909 偉特牌組、78/78 是非時機與實踐陰影庫、36 黃金黎明旬度與 132 題原創題庫 |
@@ -61,7 +61,7 @@
 | [`docs/SCORING_AND_CROSS_VERIFICATION.md`](./SCORING_AND_CROSS_VERIFICATION.md) | `[LIVING]` | **L2 評分與交叉驗證**：三引擎職責、十脈權重、極性與分數帶對齊 |
 | [`docs/API_AND_MCP_CONTRACT.md`](./API_AND_MCP_CONTRACT.md) | `[LIVING]` | **L2 API／MCP 契約**：21 路由、十一工具、發現文件與錯誤／限流約定 |
 | [`docs/LEXICON_TAXONOMY_108.md`](./LEXICON_TAXONOMY_108.md) | `[LIVING]` | **L2 詞庫分類**：依傳統分域總覽、稽核指令與開放擴充規則（自 108 座基準解除上限） |
-| [`docs/FRONTEND_ROUTES_AND_PERSISTENCE.md`](./FRONTEND_ROUTES_AND_PERSISTENCE.md) | `[LIVING]` | **L2 前台路由與持久化**：三層 IA、20 專館、IndexedDB／localStorage／雲端邊界 |
+| [`docs/FRONTEND_ROUTES_AND_PERSISTENCE.md`](./FRONTEND_ROUTES_AND_PERSISTENCE.md) | `[LIVING]` | **L2 前台路由與持久化**：三層 IA、20 個工具、IndexedDB／localStorage／雲端邊界 |
 | [`docs/TESTING_AND_BENCHMARKS.md`](./TESTING_AND_BENCHMARKS.md) | `[LIVING]` | **L2 測試與基準**：五套 37 項、黃金案例、E2E 矩陣與閘門選擇 |
 | [`docs/DATABASE_ROADMAP.md`](./DATABASE_ROADMAP.md) | `[LIVING]` | **L2 詞庫擴充與敘事優化路線**：解除 108 座上限後之專庫建設與敘事升級 |
 | [`docs/SEO_CRAWLER_POLICY_AND_SUBMISSION.md`](./SEO_CRAWLER_POLICY_AND_SUBMISSION.md) | `[LIVING]` | **L2 爬蟲政策**：要引用、不要訓練，以及搜尋引擎提交清單 |

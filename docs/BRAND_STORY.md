@@ -1,6 +1,6 @@
 # GENSHU · 玄樞 品牌故事與介紹
 
-> 本文件是品牌故事、介紹與社群文案的單一來源。品牌頁文案同步於 `src/lib/brand.ts`（`brandStory`／`founderLetter`）。語氣原則：溫暖清晰、直言留餘地、不恐嚇、不宿命、不作未驗證宣稱。動態數字（專館數／原典詞庫座數／確定性引擎座數）一律以 `docs/PROJECT_STATE.generated.md` 為準。
+> 本文件是品牌故事、介紹與社群文案的單一來源。品牌頁文案同步於 `src/lib/brand.ts`（`brandStory`／`founderLetter`）。語氣原則：溫暖清晰、直言留餘地、不恐嚇、不宿命、不作未驗證宣稱。動態數字（工具數／原典詞庫座數／確定性引擎座數）一律以 `docs/PROJECT_STATE.generated.md` 為準。
 
 ---
 
@@ -16,7 +16,7 @@
 
 ## 品牌介紹短版（約 150 字）
 
-GENSHU · 玄樞守住四件事：多派並列、實算透明、溫柔有界、回到生活。東西方十套命理系統同頁對照，不同流派標明原典依據、分歧如實保留；排盤依真太陽時與天文曆法免費實算，AI 僅做白話整理而不假裝大師；把壓力星象轉譯為情緒節奏與心理界線，拒絕恐嚇與宿命標籤；看懂自己的季節與地形，就關掉頁面，好好過日子。
+GENSHU · 玄樞守住四件事：多派並列、實算透明、溫柔有界、回到生活。東西方十套命理系統同頁對照，不同流派標明原典依據、分歧如實保留；排盤依真太陽時與天文曆法免費實算，白話整理由確定性詞庫與組裝層完成，站內零外部 LLM而不假裝大師；把壓力星象轉譯為情緒節奏與心理界線，拒絕恐嚇與宿命標籤；看懂自己的季節與地形，就關掉頁面，好好過日子。
 
 ## 品牌四大支柱：多派並列、實算透明、溫柔有界、回到生活
 
@@ -57,7 +57,7 @@ GENSHU · 玄樞守住四件事：多派並列、實算透明、溫柔有界、�
 
 GENSHU · 玄樞的起點，是一個簡單的問題：如果命盤被好好整理、好好解說，人們會不會願意靜下來，認真看自己一次？
 
-我們把答案做成一座線上的安靜好看的閱讀空間。二十座主題閱讀室，東方有八字、紫微、易經、奇門、六壬，西方有星盤、人類圖、卡巴拉、塔羅、盧恩。每座閱讀室只講一件事：先給結論，再給依據，最後留一條可以帶回生活的行動建議。版面取法宋瓷與宣紙，青瓷、墨色、金線，留白多於裝飾。閱讀命盤，應該像讀一本好書一樣安靜。
+我們把答案做成一座線上的安靜好看的閱讀空間。二十個功能，東方有八字、紫微、易經、奇門、六壬，西方有星盤、人類圖、卡巴拉、塔羅、盧恩。每座閱讀室只講一件事：先給結論，再給依據，最後留一條可以帶回生活的行動建議。版面取法宋瓷與宣紙，青瓷、墨色、金線，留白多於裝飾。閱讀命盤，應該像讀一本好書一樣安靜。
 
 ### 為什麼讓不同流派並列
 
@@ -131,7 +131,7 @@ GENSHU · 玄樞的起點，是一個簡單的問題：如果命盤被好好整�
 
 ## English Introduction (~100 words)
 
-GENSHU is a multi-perspective platform for Eastern and Western metaphysics. BaZi, Zi Wei Dou Shu, I Ching, natal astrology, Human Design, Tarot and more stand side by side on one page. Different schools keep their own voices, each labeled with its sources; disagreements stay visible instead of being flattened into a single verdict. Charts are free, computed deterministically from astronomical calendars with true solar time correction, and 108 classical canons are rewritten in plain modern language. No fear, no fatalism — just a quiet, beautiful place to learn to read your own chart.
+GENSHU is a multi-perspective platform for Eastern and Western metaphysics. BaZi, Zi Wei Dou Shu, I Ching, natal astrology, Human Design, Tarot and more stand side by side on one page. Different schools keep their own voices, each labeled with its sources; disagreements stay visible instead of being flattened into a single verdict. Charts are free, computed deterministically from astronomical calendars with true solar time correction, and 118 classical canons are rewritten in plain modern language. No fear, no fatalism — just a quiet, beautiful place to learn to read your own chart.
 
 **One-liner:** Many schools, side by side. Read your own chart.
 
@@ -141,7 +141,7 @@ GENSHU is a multi-perspective platform for Eastern and Western metaphysics. BaZi
 
 | 章 | 標題建議 | 內容骨架 | 對應故事段落 |
 | :--- | :--- | :--- | :--- |
-| 一・緣起 | 安靜好看，像讀一本好書 | 命理體驗之痛（廣告、恐嚇、結論打架）→ 安靜好看的閱讀空間提問 → 二十專館總覽 | 長版第一節 |
+| 一・緣起 | 安靜好看，像讀一本好書 | 命理體驗之痛（廣告、恐嚇、結論打架）→ 安靜好看的閱讀空間提問 → 二十個工具總覽 | 長版第一節 |
 | 二・十脈 | 十套系統，同席對談 | 東方五脈看時機、西方五脈看內在；每脈一句定位＋入口 | 長版第二節 |
 | 三・算法 | 排盤實算，結果始終一致 | 真太陽時、天文曆法、確定性引擎；同盤同結果；免費排盤承諾 | 長版第四節 |
 | 四・並列呈現 | 不同流派並列，標明依據 | 判詞身分證（流派／視角／時間／出處）；共識強化、分歧保留、編輯註解 | 長版第二節 |
@@ -163,10 +163,10 @@ GENSHU · 玄樞｜多派並列 · 實算透明 · 溫柔有界 · 回到生活
 免費排盤 → genshu.app
 
 ### Threads
-GENSHU 玄樞多派並列 · 實算透明 · 溫柔有界 · 回到生活。東西方十套系統並列，不同流派標明出處；AI 輔助整理，不假裝大師。排盤免費實算，看完命盤，關掉頁面，好好生活。genshu.app
+GENSHU 玄樞多派並列 · 實算透明 · 溫柔有界 · 回到生活。東西方十套系統並列，不同流派標明出處；確定性引擎與原典詞庫整理，不假裝大師。排盤免費實算，看完命盤，關掉頁面，好好生活。genshu.app
 
 ### YouTube
-GENSHU · 玄樞多派並列 · 實算透明 · 溫柔有界 · 回到生活。本頻道以短影音對照不同流派的看法：八字五派、紫微四派、東西系統如何看同一件事。排盤依天文曆法實算，原典標明出處，AI 輔助整理不假裝大師；不恐嚇、不宿命。免費排盤：genshu.app
+GENSHU · 玄樞多派並列 · 實算透明 · 溫柔有界 · 回到生活。本頻道以短影音對照不同流派的看法：八字五派、紫微四派、東西系統如何看同一件事。排盤依天文曆法實算，原典標明出處，確定性引擎與原典詞庫整理不假裝大師；不恐嚇、不宿命。免費排盤：genshu.app
 
 ---
 
@@ -176,7 +176,7 @@ GENSHU · 玄樞多派並列 · 實算透明 · 溫柔有界 · 回到生活。�
 - 品牌頁支柱區：四張卡片依序「01・多派並列／02・實算透明／03・溫柔有界／04・回到生活」，各一句話（見四大支柱章節）。
 - 總覽結尾：「今天先看到這裡。把一句話帶走，其餘的交給生活。」
 - 心理邊界提示（總覽／報告頁尾）：「玄樞是自我認識的工具，不取代專業諮商與醫療。」
-- AI 標示（解讀段落）：「本段由 AI 輔助整理，排盤與依據來自確定性引擎與原典庫。」
+- AI 標示（解讀段落）：「本段由 確定性引擎與原典詞庫整理，排盤與依據來自確定性引擎與原典庫。」
 
 ---
 

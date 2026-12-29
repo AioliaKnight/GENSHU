@@ -20,10 +20,10 @@
 ## 二、第一階段：跨派系衝突仲裁圖譜（School Conflict Graph）
 
 ### 模組檔案
-- 知識庫（第 62 座）：`src/lib/data/schoolConflictArbitrationDB.ts`
+- 知識庫（分類見 LEXICON_TAXONOMY_108）：`src/lib/data/schoolConflictArbitrationDB.ts`
 - 偵測與仲裁引擎：`src/lib/engines/schoolConflictGraphEngine.ts`
 
-### 四大衝突維度與 12 組具名規則
+### 四大衝突維度與 12 組具名規則（v11.0 原始口徑；現行 14 組見 §六）
 | 衝突類別 | 規則代碼 | 對撞派系與現象 | 仲裁原則（分層裁決） |
 | :--- | :--- | :--- | :--- |
 | 東方內部衝突 | `EAST_BAZI_WEALTH_VS_ZIWEI_HUAJI` | 八字喜用進財 vs. 紫微財帛／流年化忌 | 八字定進帳引擎、紫微定守成破口，執行先賺後鎖分帳法 |
@@ -50,7 +50,7 @@
 ## 三、第二階段：確定性敘事架構與五大聲線引擎（Narrative Composer）
 
 ### 模組檔案
-- 知識庫（第 63 座）：`src/lib/data/narrativeVoiceAndMetaphorDB.ts`
+- 知識庫（分類見 LEXICON_TAXONOMY_108）：`src/lib/data/narrativeVoiceAndMetaphorDB.ts`
 - 敘事組裝引擎：`src/lib/engines/narrativeComposerEngine.ts`
 
 ### 三大核心機制
@@ -74,7 +74,7 @@
 ## 四、第三階段：本命 × 大運 × 流年三層時間縱深敘事（Temporal Layer Synthesis）
 
 ### 模組檔案
-- 知識庫（第 64 座）：`src/lib/data/temporalLayerNarrativeDB.ts`
+- 知識庫（分類見 LEXICON_TAXONOMY_108）：`src/lib/data/temporalLayerNarrativeDB.ts`
 - 引擎串接：`src/lib/engines/overallSynthesisEngine.ts`
 
 ### 三層疊加矩陣（8 大生命時間原型）

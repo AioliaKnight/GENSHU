@@ -7,7 +7,7 @@
 
 | Metric | Live Value | Source of Truth |
 | :--- | :--- | :--- |
-| **Package Version / SW Cache** | `12.416.0` (`v12.416`) / `v83` | `package.json` · `public/sw.js` |
+| **Package Version / SW Cache** | `12.417.0` (`v12.417`) / `v83` | `package.json` · `public/sw.js` |
 | **SEO Release Timestamp** | `2026-12-28T00:00:00.000Z` | `src/lib/seoRoutes.ts` (`SITE_RELEASE_LASTMOD`) |
 | **Audited Classical & Narrative DBs** | **118 modules** (`4216.2 KB` / `64,857 lines`) | `src/lib/data/kbManifest.generated.ts` |
 | **Deterministic Engine Modules** | **104 files** | `src/lib/engines/**/*.ts` |
@@ -20,7 +20,7 @@
 | **Total Sitemap Public Routes** | **247 URLs** (core 11 + studio 20 + child 1 + cards 78 + wiki 137) | `src/app/sitemap.ts` |
 | **Tarot Academy Handcrafted Quiz** | **132 questions** · **36 Golden Dawn Decans** | `academyQuizDB.ts` · `goldenDawnDecansDB.ts` |
 | **Curated Static Assets** | **78** Tarot JPGs · **4** AI Audio MP3s · **81** Mascot SVGs · **18** Emblem SVGs | `public/tarot/` · `public/mascot/` |
-| **Agent Skills & Test Suites** | **15 skills** · **6 modular test suites** | `skills/*/SKILL.md` · `scripts/tests/*.mjs` |
+| **Agent Skills & Test Suites** | **15 skills** · **5 modular test suites (37 tests) + story helper** | `skills/*/SKILL.md` · `scripts/tests/*.mjs` |
 
 ## 2. Mandatory Verification & Release Commands (`package.json`)
 
@@ -73,12 +73,12 @@
 ## 6. Active Agent Skills & Test Suites
 
 - **Skills (15)**: `cis-editorial-design`, `context-mode-hygiene`, `cross-tradition-dialectics`, `design-engineering-motion`, `geo-mcp-and-pwa`, `i18n-and-offline-storage`, `metaphysics-algorithms`, `mingli-unified`, `mobile-ux-and-a11y`, `monorepo-and-monetization`, `playwright-e2e-and-tdd`, `react-nextjs-perf`, `security-csp-and-a11y`, `surgical-tdd-workflow`, `svg-craft`
-- **Test Suites (6)**: `scripts/tests/01-classic-engines.mjs`, `scripts/tests/02-living-chart.mjs`, `scripts/tests/03-api-and-routes.mjs`, `scripts/tests/04-editorial-guards.mjs`, `scripts/tests/05-golden-and-fuzz.mjs`, `scripts/tests/06-story-parser.mjs`
+- **Test Suites (5 run + 1 helper)**: `scripts/tests/01-classic-engines.mjs`, `scripts/tests/02-living-chart.mjs`, `scripts/tests/03-api-and-routes.mjs`, `scripts/tests/04-editorial-guards.mjs`, `scripts/tests/05-golden-and-fuzz.mjs`, `scripts/tests/06-story-parser.mjs`
 
 ## 7. Five-Layer Documentation Map (L0–L4)
 
 - **L0 · Auto-Generated Live Snapshots (Never Hand-Edit)**: `docs/PROJECT_STATE.generated.md`, `src/lib/data/kbManifest.generated.ts`
 - **L1 · AI Entry Contracts & Guardrails**: `AGENTS.md`, `GEMINI.md`, `.cursor/rules/genshu-core.mdc`, `.agent/rules/genshu-core.md`, `.agent/CATALOG.md`, `docs/AGENT_ROUTING.md`, `CONTRIBUTING.md`, `docs/README.md`
-- **L2 · System & Module Architecture**: `ARCHITECTURE.md`, `docs/AI_DEVELOPER_GUIDE.md`, `docs/TAROT_APP_ARCHITECTURE.md`, `docs/ALGORITHM_SPEC_ATLAS.md`, `docs/NARRATIVE_AND_CONFLICT_ARCHITECTURE.md`, `docs/MASCOT_COMPANION_AND_RITUAL_SYSTEM.md`, `docs/CONTENT_AND_COPY_ARCHITECTURE.md`, `docs/SCORING_AND_CROSS_VERIFICATION.md`, `docs/API_AND_MCP_CONTRACT.md`, `docs/LEXICON_TAXONOMY_108.md`, `docs/FRONTEND_ROUTES_AND_PERSISTENCE.md`, `docs/TESTING_AND_BENCHMARKS.md`, `docs/SCORE_THRESHOLDS.md`
+- **L2 · System & Module Architecture**: `ARCHITECTURE.md`, `docs/AI_DEVELOPER_GUIDE.md`, `docs/TAROT_APP_ARCHITECTURE.md`, `docs/ALGORITHM_SPEC_ATLAS.md`, `docs/NARRATIVE_AND_CONFLICT_ARCHITECTURE.md`, `docs/MASCOT_COMPANION_AND_RITUAL_SYSTEM.md`, `docs/CONTENT_AND_COPY_ARCHITECTURE.md`, `docs/SCORING_AND_CROSS_VERIFICATION.md`, `docs/API_AND_MCP_CONTRACT.md`, `docs/LEXICON_TAXONOMY_108.md`, `docs/FRONTEND_ROUTES_AND_PERSISTENCE.md`, `docs/TESTING_AND_BENCHMARKS.md`, `docs/SCORE_THRESHOLDS.md`, `docs/DATABASE_ROADMAP.md`, `docs/DEVIATIONS.md`, `docs/WORKFLOW_AUDIT_RAG.md`
 - **L3 · Computational & Mathematical Research (Stable)**: `docs/LIVING_CHART_THEORY_AND_ARCHITECTURE.md`, `docs/COMPUTATIONAL_METAPHYSICS_ARCHITECTURE.md`, `docs/MODERN_METAPHYSICS_MATHEMATICAL_THEORY.md`
-- **L4 · Brand, Compliance & Commercialization**: `BRAND_CIS.md`, `docs/BRAND_VOICE_AND_TONE.md`, `docs/APP_STORE_COMPLIANCE.md`, `docs/BUSINESS_BLUEPRINT.md`, `docs/PITCH_DECK_SCRIPT.md`, `docs/PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md`, `README.md`
+- **L4 · Brand, Compliance & Commercialization**: `BRAND_CIS.md`, `docs/BRAND_VOICE_AND_TONE.md`, `docs/APP_STORE_COMPLIANCE.md`, `docs/BUSINESS_BLUEPRINT.md`, `docs/PITCH_DECK_SCRIPT.md`, `docs/PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md`, `docs/BRAND_STORY.md`, `docs/BRAND_ASSET_INDEX.md`, `docs/HERO_ASSET_MANIFEST.md`, `docs/AI_SHORT_VIDEO_BLUEPRINT.md`, `docs/SEO_CRAWLER_POLICY_AND_SUBMISSION.md`, `docs/LIVING_CHART_FREE_PRO_SPLIT.md`, `docs/TAROT_PRINT_SPEC.md`, `brand/README.md`, `README.md`

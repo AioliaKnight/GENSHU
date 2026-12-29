@@ -19,7 +19,7 @@
 | 舊相容標誌 | `public/brand/genshu-*.svg` | 14 件 SVG | `src/` 執行期已全數改指 `public/brand/vi/logo/`；舊檔僅保留供外部快取與測試向後相容，不再新增 |
 | 編採版畫與情境圖 | `public/brand/*.jpg` | 19 件 JPG | 五大命理域日夜雙版（10 件）與首頁／落地頁／書房／典藏／支援情境圖（9 件） |
 | 首頁 Hero 立繪 | `public/hero/` | 54 件 SVG | `4:5` 節氣、節慶、角色場景、墨金與藝廊特輯；完整語意清單見 [`HERO_ASSET_MANIFEST.md`](./HERO_ASSET_MANIFEST.md) |
-| 三靈獸立繪 | `public/mascot/` | 138 件 | 玄小狐／樞小鶴／窯小猊姿勢與狀態圖（不含 `emblems/`） |
+| 三靈獸圖檔（SVG＋舊 PNG 相容保留） | `public/mascot/` | 138 件 | 玄小狐／樞小鶴／窯小猊姿勢與狀態圖（不含 `emblems/`） |
 | 宋窯徽章 | `public/mascot/emblems/` | 18 件 SVG | 宋窯器物徽章與成就印記（與三靈獸合計 156 件） |
 | 塔羅子品牌 | `public/tarot/` | 89 件 | 78 張牌面＋1 張牌背＋6 件 `public/tarot/brand/` 標誌與 PWA 圖示＋4 件 `public/tarot/audio/` 環境音軌；印刷母檔於 `print-masters/tarot/`（300 DPI） |
 
@@ -28,7 +28,7 @@
 ## 產生與自動化守衛
 
 ```bash
-node scripts/generate-brand-assets.mjs           # 產生 199 件 SVG 母檔並同步 public/brand/vi/ 與舊相容檔（合計 401 件）
+node scripts/generate-brand-assets.mjs           # 產生 198 件 SVG＋1 HTML 母檔並同步 public/brand/vi/（187）與舊相容檔（14）及 favicon（合計 401 件）
 node scripts/generate-brand-assets.mjs --png-icons # 重建 public/icon-*.png 與 apple-touch-icon.png
 node scripts/generate-brand-assets.mjs --png     # 額外產出 90 件 PNG（@2x/@3x、300dpi 印刷母檔，不入庫）
 npm run brand:check                              # 檢查 401 件資產零漂移、零舊金殘留（已接入 npm run verify）

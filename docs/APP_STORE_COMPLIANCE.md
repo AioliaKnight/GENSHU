@@ -1,5 +1,7 @@
 # GENSHU · 玄樞 — 雙平台 App 上線合規規範書（Apple App Store × Google Play）
 
+> **狀態（2026-12-29 對齊）**：原生封裝（Capacitor／StoreKit／RevenueCat／WidgetKit／原生推播）**尚未實作**，repo 無 capacitor 設定與相關依賴；下表「實作對照」中涉及原生者一律為**送審前待建清單**，不得宣稱已完成。訂閱揭露在金流未通（藍新商店審核與正式收款尚無證據、先單次不自動續訂）前不啟用。
+>
 > 本文件為 **GENSHU · 玄樞**（含未來垂直單品 `GENSHU · LIVING`、`GENSHU · TAROT`、`GENSHU · BAZI`、`GENSHU · ZIWEI`）送審 **Apple App Store Connect** 與 **Google Play Console** 之單一合規指南。所有法務條款、資料安全表與訂閱揭露文案均單一來源定義於 [`src/lib/legal.ts`](../src/lib/legal.ts)。
 
 ---
@@ -26,17 +28,17 @@
 | **1.5 Developer Info** | 須提供有效且可開啟之支援網址與客服管道 | `/support` 頁面提供客服信箱（2 個工作日回覆）、訂閱管理教學與常見問題 |
 | **2.1 / 2.2 Completeness** | 正式上架版本不得出現 `Beta`、`搶先體驗`、`商業演示模式` 或失效外部付款按鈕 | 全面移除「Beta / 搶先體驗」標記與未開放付款選項；API 訊息不外洩環境變數或內部術語（Test #30 守衛） |
 | **2.3.7 / 4.1 Trademarks** | 中繼資料與介面文案不得暗示未授權之第三方機構或品牌背書（如 `NASA`、`ChatGPT`） | 全站中繼資料、Manifest、OG 卡與 UI 統一改用「VSOP87 高精度天文星曆」與中性說明（Test #30 守衛） |
-| **3.1.1 In-App Purchase** | iOS 內數位訂閱須走 Apple StoreKit（經 RevenueCat），嚴禁導流外部刷卡／加密支付，且須提供「回復購買」按鈕 | `PricingModal.tsx` 與 `PaywallGate.tsx` 移除加密支付與外部金流導流按鈕並內建「回復購買」鍵；iOS 原生封裝啟用 StoreKit / RevenueCat |
+| **3.1.1 In-App Purchase** | iOS 內數位訂閱須走 Apple StoreKit（經 RevenueCat），嚴禁導流外部刷卡／加密支付，且須提供「回復購買」按鈕 | `PricingModal.tsx` 與 `PaywallGate.tsx` 移除加密支付與外部金流導流按鈕並內建「回復購買」鍵；iOS 原生封裝時須啟用 StoreKit / RevenueCat（規劃，未實作） |
 | **3.1.2 Subscriptions** | 購買前與條款頁須清楚標示實際計費總額與週期、折扣準確度、自動續訂（到期前 24 小時扣款）、取消路徑、回復購買與隱私／條款連結 | `PricingModal.tsx`、`PaywallGate.tsx`、`LandingPageClient.tsx` 定價區與 `/terms#subscriptions` 全數顯眼標示年／月實付總額並對齊 `SUBSCRIPTION_COMPLIANCE_SUMMARY` |
-| **4.2 Minimum Functionality** | 不可為單純套殼網頁；具備離線確定性推演、原生觸控體驗與獨立價值 | 逾百座離線原典與白話詞庫（即時座數與容量見 L0 `PROJECT_STATE.generated.md`）、零網路確定性排盤、Capacitor 原生推播／Haptics 觸覺回饋整合 |
+| **4.2 Minimum Functionality** | 不可為單純套殼網頁；具備離線確定性推演、原生觸控體驗與獨立價值 | 逾百座離線原典與白話詞庫（即時座數與容量見 L0 `PROJECT_STATE.generated.md`）、零網路確定性排盤、Capacitor 原生推播／Haptics 為規劃待建（未實作） |
 | **4.3 & 免責聲明** | 命理／占卜類 App 須誠實標示娛樂／自我覺察性質，不得宣稱醫療、心理治療或金融保證 | `/terms`、`CommercialInfoModal` 與全站頁尾明載反宿命論與非醫療／非投資免責聲明（Test #23 守衛） |
-| **4.8 Login Services（iOS 原生上架提醒）** | 若 iOS 原生二進位版本啟用第三方登入（如 Google Sign-In），須同步提供「Sign in with Apple」作為同等選項 | `/login`、`AccountCloudDialog` 與 `SettingsDrawer` 已全面接入 **Supabase Auth** 並列支援 **Google / Sign in with Apple / Email Magic Link**（並保留舊版 Google OAuth 相容）；於 Capacitor 原生環境尚未完成 Apple `.p8` 金鑰設定前自動降級為純離線免登入模式 |
+| **4.8 Login Services（iOS 原生上架提醒）** | 若 iOS 原生二進位版本啟用第三方登入（如 Google Sign-In），須同步提供「Sign in with Apple」作為同等選項 | `/login`、`AccountCloudDialog` 與 `SettingsDrawer` 已接入 **Supabase Auth**（Google / Email Magic Link；Sign in with Apple 前端呼叫端已備，Apple 後台 `.p8` 憑證待設定、未驗證可登入，保留舊版 Google OAuth 相容） |
 | **5.1.1(i)-(v) Privacy & Deletion** | 明確揭露資料蒐集與用途；提供 App 內與公開網頁之資料／帳號刪除機制 | `/privacy` 完整呈現資料明細表；`/login`、`AccountCloudDialog`、`SettingsDrawer` 及 `/privacy#data-deletion` 均內建兩段確認清除本機資料與永久刪除雲端帳號（`DELETE /api/account/delete` 級聯清除 `user_profiles` / `user_vault_snapshots` / `user_entitlements`），另相容舊版 Google 雲端備份刪除與 `privacy@genshu.app` 7 工作日刪除 SLA |
 | **5.1.2 / ATT** | 零跨 App 廣告追蹤、不存取 IDFA | 不引入任何第三方廣告 SDK 或追蹤像素；App Store Privacy 標示 **Data Not Used to Track You** |
 
 ### Apple App Privacy Nutrition Labels 填報基準
 - **Data Used to Track You**：**None（無）**
-- **Data Linked to You**：**None（無）**（現行免註冊本機優先架構；未來啟用雲端帳號同步時，須同步更新為僅勾選 Contact Info Email / User ID 用於 App Functionality）
+- **Data Linked to You**：**Contact Info Email / User ID**（Supabase Auth 與雲端金庫 `user_vault_snapshots`／`user_entitlements` 已上線，Purpose: App Functionality；送審時依實際啟用狀態填報）
 - **Data Not Linked to You**：
   - *Purchases*（僅限已訂閱用戶之匿名交易收據驗證，Purpose: App Functionality）
   - *Diagnostics / Usage*（僅限防濫用瞬時速率計數，不建立個人追蹤檔案）
@@ -47,7 +49,7 @@
 
 | 問卷項目 | 標準填報答案 | 依據與說明 |
 | :--- | :--- | :--- |
-| **應用程式是否收集或分享任何必要使用者資料類型？** | **是（僅限選用 Google 帳號識別、訂閱憑證與基礎安全限流；生辰備份僅存於使用者自有 Google Drive 隱藏空間，本站伺服器不留存）** | 排盤請求僅於記憶體瞬時計算不落盤；啟用 Google 雲端備份時資料直接寫入使用者個人 Google Drive `appDataFolder` |
+| **應用程式是否收集或分享任何必要使用者資料類型？** | **是（僅限選用 Google 帳號識別、訂閱憑證與基礎安全限流；登入後生辰備份存 Supabase 雲端金庫（`user_vault_snapshots`），舊版 Google Drive 備份為相容路徑）** | 排盤請求僅於記憶體瞬時計算不落盤；登入同步寫入 Supabase（RLS 保護）；舊版 Google Drive `appDataFolder` 備份為相容路徑 |
 | **傳輸中是否加密（Encrypted in transit）？** | **是（HTTPS / TLS + HSTS）** | `next.config.ts` 強制 `Strict-Transport-Security` 與全站 HTTPS |
 | **是否提供使用者要求刪除資料的方式？** | **是** | 刪除網址：`https://www.genshu.app/privacy#data-deletion`（本機一鍵清除＋7 工作日內信箱刪除） |
 | **是否與第三方分享資料（Data Shared）？** | **否** | 零廣告聯播網、零資料仲介、零數據出售 |
@@ -61,12 +63,12 @@
 ```bash
 npm run verify   # 驗證 Test #23/#25/#30/#48/#70（含 /privacy /terms /support、無外部金流導流、無 Beta 標記、非醫療聲明、無未授權商標與零開源外洩）
 npm run build    # 確認 /privacy、/terms、/support、/sitemap.xml、/llms.txt 全數靜態建置通過
-npm run test:e2e # 確認 /privacy、/terms、/support 於 Desktop/Mobile × Yang/Yin 皆 HTTP 200、0 橫向溢出、WCAG 2.2 AA 全過
+npm run test:e2e # 確認 /privacy、/terms、/support 於 Desktop·Yang／Mobile·Yang／Desktop·Yin 抽樣皆 HTTP 200、0 橫向溢出、WCAG 2.2 AA 全過
 ```
 
 ---
 
-## 3.5 Apple Guideline 4.2 原生功能核對表（Minimum Functionality Checklist）
+## 5. Apple Guideline 4.2 原生功能核對表（Minimum Functionality Checklist）
 
 為徹底防範 Apple 4.2（拒絕單純 WebView 套殼）審查風險，所有雙端封裝（旗艦與四窯單品）於送審前必須逐項驗證以下原生價值：
 
@@ -78,11 +80,11 @@ npm run test:e2e # 確認 /privacy、/terms、/support 於 Desktop/Mobile × Yan
 
 ---
 
-## 4. 社群廣告與內容投放合規語彙手冊（Meta / TikTok / Google Ads Safe-Copy Playbook）
+## 6. 社群廣告與內容投放合規語彙手冊（Meta / TikTok / Google Ads Safe-Copy Playbook）
 
 針對 Meta（Facebook / Instagram / Threads）、TikTok 與 Google Ads 對「玄學／算命／迷信誇大」關鍵字之自動風控與誤判限流，所有付費廣告素材、影片字幕、商品描述與著陸頁文案一律遵循以下「去宿命、去醫療、去投資保證」語彙規範：
 
-### 4.1 紅綠燈語彙替換對照表
+### 6.1 紅綠燈語彙替換對照表
 
 | 風險分級 | 觸發語彙範例 | 風控誤判原因 | 推薦安全替換詞（綠燈白名單） |
 | :--- | :--- | :--- | :--- |

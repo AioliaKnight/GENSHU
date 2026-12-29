@@ -1,5 +1,6 @@
 # GENSHU · 玄樞活盤實驗室：新一代計算命理學完整理論與模型架構（v2.0）
 
+> **閱讀順序**：現行口徑為五軌校準＋四分類、白話呈現、錢的節奏準備中；下文 M1–M8 為歷史架構對照，勿當現行模組清單。
 ## 一、公理化理論基礎（Axiomatic Foundations）
 
 新一代命理學預測（神經符號計算命理學，Neuro-Symbolic Computational Metaphysics, NS-CM）建立在四條可檢驗公理之上：
