@@ -2,6 +2,10 @@
 
 > Active recent releases (`v12.355`–latest). Older historical releases are preserved in [`docs/archive/CHANGELOG_ARCHIVE.md`](./docs/archive/CHANGELOG_ARCHIVE.md).
 
+## [12.416.0] - 2026-12-29
+### Changed
+- **商業簡報對齊藍圖 v3.4（講稿＋線上簡報）**：`docs/PITCH_DECK_SCRIPT.md` 與 `public/pitch/index.html` 同步更新——市場分層不混加（廣義 USD $8.28B／核心 $1.29B，刪除 $30B+ 與無推導 SAM，SOM 改 Base NT$4,300 萬、含 Upside NT$6,800 萬）；日本 ARPU 倍數撤下改未證實假設先小規模付費測試；「Zero-Token」改述無外部 LLM 費用、毛利標推估待實測；LTV/CAC 更正 Pro 1.43x→2.12x；資產計數對齊 L0（104 引擎／118 典籍／247 路由／21 API、CIS v7.5）；競品補 Ziweigo／命中官網實讀價格、通用 AI 替代、TA 五層與定價甜蜜點推論；移除 Order Bump 與 Paddle 海外收款宣稱；藍新誠實狀態（商店審核與正式收款尚無證據）；募資改先 60–90 天真實收費驗證再路演。財務假設維持標明假設，引擎與典籍零改動。
+
 ## [12.415.0] - 2026-12-29
 ### Changed
 - **商業藍圖 v3.4（競品與 TA 查證更新）**：逐項複核後寫入 §3.1／§4.5／§6.4——財政部 113 年命理服務業稅籍 194 家、銷售額 NT$2.9 億（稅籍口徑不等于總市場、不作 SAM）；Gallup Korea 2026 AI 算命 26%、19–29 歲 46%（韓國樣本不外推台灣，台灣使用率未查證）；Ziweigo（21 法免費、完整報告 NT$50、流年 NT$99、綠界、永久回看、禮物連結）與命中 MingJung（一人獨立、問一題 NT$49、關係盤 NT$129、親批 NT$399、透明度三層）官網實讀；科技紫微網詳批 NT$380–864／白金 NT$3,600／親算 NT$6,000 複核；sajutight 價格更正為渠道價 NT$1,490–1,890（舊下限未查證撤下）；TA 五層與定價甜蜜點 NT$199–399 標推論待驗證；三股擠壓結論與 P0–P2 行動順序。流量／營收／轉換未查證不寫數字。本版同時救回 v3.3（PR #33 合併進已合併的 #32 分支、內容未進 main），自 main 重開一併帶入。財務假設維持標明假設，引擎與典籍零改動。
