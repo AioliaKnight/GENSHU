@@ -48,9 +48,9 @@ export const NIGHT_WORRIES: {
   line: string;
   image: string;
 }[] = [
-  { id: "love", label: "感情", line: "他還沒回，我先睡不著。", image: "/night/love.svg" },
-  { id: "work", label: "工作", line: "明天要面對的，今晚先在腦子裡演完。", image: "/night/work.svg" },
-  { id: "money", label: "金錢", line: "帳還沒算完，心先慌了。", image: "/night/money.svg" },
+  { id: "love", label: "感情", line: "他還沒回，我先睡不著。", image: "/night/city.svg" },
+  { id: "work", label: "工作", line: "明天要面對的，今晚先在腦子裡演完。", image: "/night/city.svg" },
+  { id: "money", label: "金錢", line: "帳還沒算完，心先慌了。", image: "/night/city.svg" },
   { id: "body", label: "身心", line: "身體累了，腦子還不肯關燈。", image: "/night/cover.svg" },
 ];
 
@@ -60,27 +60,35 @@ export const NIGHT_DOORS: {
   host: string;
   system: string;
   line: string;
+  image: string;
+  sound: string;
 }[] = [
   {
     id: "canteen",
     name: "深夜食堂",
-    host: "食堂老闆",
+    host: "阿靜",
     system: "八字四柱",
-    line: "先坐下，吃點熱的。你的日子怎麼排，老闆看干支說話。",
+    line: "先坐下，吃點熱的。你的日子怎麼排，阿靜看干支說話。",
+    image: "/night/love.svg",
+    sound: "湯勺碰著碗沿，雨聲被門關在外面。",
   },
   {
     id: "train",
     name: "夜行列車",
-    host: "列車車長",
+    host: "阿嵐",
     system: "紫微斗數",
-    line: "車還沒到站，座位先給你。十二宮各就各位，車長逐站報給你聽。",
+    line: "車還沒到站，座位先給你。十二宮各就各位，阿嵐逐站報給你聽。",
+    image: "/night/work.svg",
+    sound: "遠處傳來列車進站的聲音，車窗上全是雨。",
   },
   {
     id: "greenhouse",
     name: "屋頂溫室",
-    host: "溫室園丁",
+    host: "阿星",
     system: "西洋占星",
-    line: "上來透透氣，星星還亮著。園丁看行星落在哪一格，慢慢澆水。",
+    line: "上來透透氣，星星還亮著。阿星看行星落在哪一格，慢慢澆水。",
+    image: "/night/money.svg",
+    sound: "樓梯上方有水滴落在葉子上的聲音。",
   },
 ];
 
@@ -124,21 +132,21 @@ export const NIGHT_HOST_LINES: Record<NightDoor, string[]> = {
     "嗯。這句話你等很久了，對吧。",
     "試過了還睡不著，代表問題不在力氣。",
     "好，小事就好。日子是一口一口吃的。",
-    "知道了。老闆不哄人，干支怎麼寫，我怎麼念。",
+    "知道了。阿靜不哄人，干支怎麼寫，我怎麼念。",
   ],
   train: [
     "票先收好，坐穩。今晚卡在哪一站？",
     "這句話，像下一站的廣播，你一直在等。",
     "走過的路我都看得到，別急著下車。",
     "好，天亮前先到下一站就夠了。",
-    "明白。車長報站不報喜，宮位怎麼排，我怎麼說。",
+    "明白。阿嵐報站不報喜，宮位怎麼排，我怎麼說。",
   ],
   greenhouse: [
     "上來吧，風很涼。今晚哪一片葉子最蔫？",
     "這句話像水，你等它很久了。",
     "澆過水還蔫，可能是根的問題，慢慢看。",
     "好，先照顧一小盆就好。",
-    "知道了。園丁不催花開，星星在哪，我說在哪。",
+    "知道了。阿星不催花開，星星在哪，我說在哪。",
   ],
 };
 
@@ -180,14 +188,14 @@ function chaptersFrom(
     .map((d) => d.name)
     .join("與");
   return [
-    { no: "壹", title: "今晚的你", teaser: "盤面底色，先看自己站在哪裡。", body: parts.base },
-    { no: "貳", title: `${worry}的形狀`, teaser: `這件${worry}煩惱，在盤面上長什麼樣子。`, body: parts.shape },
-    { no: "參", title: "時機", teaser: "現在是守、是等，還是可以動了。", body: parts.timing },
-    { no: "肆", title: "他與你", teaser: "關係與資源，誰在幫你、誰在耗你。", body: parts.relation },
-    { no: "伍", title: "天亮前的一件小事", teaser: "不用想通，先做這一件。", body: parts.action },
+    { no: "壹", title: "掌櫃親筆判語", teaser: "先把今晚這一句，寫給你。", body: parts.base },
+    { no: "貳", title: "命盤留下的線索", teaser: `這件${worry}煩惱，在盤面上留下的痕跡。`, body: parts.shape },
+    { no: "參", title: "你今晚選的路", teaser: "你的選擇，和盤面怎麼互相照亮。", body: parts.timing },
+    { no: "肆", title: "接下來一年的天氣", teaser: "四季怎麼走，什麼時候守、什麼時候動。", body: parts.relation },
+    { no: "伍", title: "七日小事", teaser: "不用想通，先做這一件，再慢慢來。", body: parts.action },
     {
       no: "陸",
-      title: "留給下一個雨夜",
+      title: "封緘・留給下一個雨夜",
       teaser: `今晚只走一扇門。${otherDoors}還亮著，下一個雨夜再來。`,
       body: [
         `今晚你選了${NIGHT_DOORS.find((d) => d.id === choice.door)?.name}，只用一套系統看這件事，不混著算。`,
