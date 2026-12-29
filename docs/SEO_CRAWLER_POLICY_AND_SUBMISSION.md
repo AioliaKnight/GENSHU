@@ -41,14 +41,14 @@ GENSHU 希望被 AI 搜尋／問答引擎找到並引用（GEO），但不同意
 - 理由（不用 canonical 指向 `/`）：`/home` 是 PWA 啟動器（manifest `start_url: /home?source=pwa`），與 `/` 是不同畫面、不同功能；canonical 指向 `/` 是錯誤陳述，Google 可能忽略。noindex,follow 精確表達「這頁不要索引、但連結照爬」，且不稀釋首頁搜尋意圖。
 - 不受影響：PWA 入口、manifest、App 內導航、OG 分享卡皆不變；使用者直接開啟 /home 完全正常。
 
-## 3. Search Console／Bing 提交清單（待 Lee 操作）
+## 3. Search Console／Bing 提交清單
 
-狀態：**未提交、未驗證**——目前無帳號存取證據，本文件僅為操作清單，不代表已完成任何提交。
+狀態（2026-12-29 對齊）：Google Search Console 已有資源並於 2026-12-28 發出 robots.txt 封鎖通知（受影響頁清單待查）；sitemap 現行 **247 URL**（以 L0 快照為準，下方 244 為 2026-12-23 歷史數字）。Bing 提交未確認。
 
 ### 提交資訊
 
 - 網站：`https://www.genshu.app/`
-- Sitemap URL：`https://www.genshu.app/sitemap.xml`（244 URL）
+- Sitemap URL：`https://www.genshu.app/sitemap.xml`（現行 247 URL，以 L0 為準）
 - robots.txt：`https://www.genshu.app/robots.txt`（已宣告 sitemap）
 
 ### Google Search Console（待 Lee）
@@ -57,7 +57,7 @@ GENSHU 希望被 AI 搜尋／問答引擎找到並引用（GEO），但不同意
 2. 驗證方式（擇一，需 Lee 動手，鬥鬥無 DNS／帳號權限證據）：
    - DNS TXT 驗證（網域資源必用）：在域名註冊商／DNS 服務商新增 Google 提供的 TXT 紀錄。
    - 或「網址前置字元」資源 `https://www.genshu.app/`，用 HTML 檔案／meta 標籤驗證（此法需改程式部署，選定後交鬥鬥實作）。
-3. 驗證完成後：左側「Sitemap」→ 輸入 `sitemap.xml` → 提交，確認狀態「成功」且讀到約 244 個 URL。
+3. 驗證完成後：左側「Sitemap」→ 輸入 `sitemap.xml` → 提交，確認狀態「成功」且讀到約 247 個 URL（以 L0 為準）。
 4. 「網址檢查」抽查 `/`、`/bazi`、`/wiki` 與一篇 wiki 文章，確認可索引；`/home` 應顯示 noindex（預期行為）。
 5. 之後每月看一次「成效」與「索引建立 > 網頁」，留意「已檢索但未建立索引」是否異常增加。
 

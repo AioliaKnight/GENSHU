@@ -382,7 +382,7 @@ $$
 
 ### 6.2 後續演進路線圖
 
-1. **第一階段（已完成 `v9.14–v11.39`）**：完成 `metaphysicalLivingCoreEngine.ts`、`metaphysicalV2Modules.ts`、`activeInferenceCausalEngine.ts` 與 `forecastAuditLedger.ts`，打通五行氣機、Kuramoto／超圖／KOH 原型與每日打卡／端側鏡頭觀測閉環。
-2. **第二階段（已完成 `v12.33–v12.49`）**：完成零 LLM 多系統事件激發引擎（地支本氣十神 × 大運共振 × 5 年局部 Z 分數自標準化 × 11 維連續證據向量），於 BaziQA 2022–2026 實證驗證並整合至總論「人生底盤五軸」與五步驟閱讀路徑。
+1. **第一階段（已完成 `v9.14–v11.39`）**：完成 `metaphysicalLivingCoreEngine.ts`、`metaphysicalV2Modules.ts`、`activeInferenceCausalEngine.ts` 與 `forecastAuditLedger.ts`，曾原型打通（facial 引擎 v12.351 已移除，現行無鏡頭感測）五行氣機、Kuramoto／超圖／KOH 原型與每日打卡／端側鏡頭觀測閉環。
+2. **第二階段（已完成 `v12.33–v12.49`）**：完成零 LLM 多系統事件激發引擎（地支本氣十神 × 大運共振 × 5 年局部 Z 分數自標準化 × 11 維連續證據向量），於 BaziQA 2022–2026 內部開發集觀察（未公開驗證，資料集與重現腳本待補）並整合至總論「人生底盤五軸」與五步驟閱讀路徑。
 3. **第三階段（演進中：即時空間風土與多人團隊拓撲）**：將 $\mathbf{u}_{\text{geo}}(\phi, \lambda, t)$ 接入即時氣象溫濕度，並於 `/compatibility` 擴充 $N$ 人團隊 KL 散度最小化（$\mathcal{J}(S)$）與角色五行互補配置。
 4. **第四階段（長期研究：零知識匿名群體校準）**：在不收集個人身分的零知識前提下，彙整去識別化 `CRPS` / `BSS` 與 $\delta_{\text{GP}}$ 盲區分佈，透過稀疏符號回歸持續精煉古典規則庫權重。

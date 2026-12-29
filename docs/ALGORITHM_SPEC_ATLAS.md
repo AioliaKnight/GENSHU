@@ -1,7 +1,7 @@
 # GENSHU · 玄樞 — Deterministic Algorithm Specification Atlas
 
 > **Audience**: AI coding agents and core algorithm engineers modifying, auditing, or extending any engine under `src/lib/engines/`.
-> **Design Principle**: Every formula below is **100% deterministic, pure TypeScript, offline-capable, zero-LLM, and guarded by named regression tests** in `scripts/tests/01-05`.
+> **Design Principle**: Every formula below is **100% deterministic, pure TypeScript, offline-capable, zero-LLM, and guarded by named regression tests** in `scripts/tests/01–06（06 為 story helper，由 03 匯入）`.
 > **Related Docs**: [Master Doc Hub (`docs/README.md`)](./README.md) ｜ [Codebase Atlas (`AI_DEVELOPER_GUIDE.md`)](./AI_DEVELOPER_GUIDE.md) ｜ [Algorithm Engineering Skill (`skills/metaphysics-algorithms/SKILL.md`)](../skills/metaphysics-algorithms/SKILL.md)
 
 ---
@@ -132,7 +132,7 @@ BirthInput (raw)
 - **Guard Tests**: Tests #10, #16, #19, #21, #24, #29, #31, #36, #82.
 
 ### 2.10 計算玄學與貝氏活盤 v2.0（Computational Metaphysics / NS-CM v5–v10）
-- **Files**: Categorized under `src/lib/engines/living-chart/` (`index.ts` barrel + 16 modules incl. `livingChartFacade.ts`, `computationalMetaphysicsEngine.ts`, `neuroSymbolicLabEngine.ts`, `metaphysicalLivingCoreEngine.ts`, `nsCmV8DecisionEngine.ts`, `nsCmV9FrontierEngine.ts`, `livingChartBackup.ts`; root paths preserved as 1-line compatibility shims).
+- **Files**: Categorized under `src/lib/engines/living-chart/` (`index.ts` barrel + 18 modules incl. `livingChartFacade.ts`, `computationalMetaphysicsEngine.ts`, `neuroSymbolicLabEngine.ts`, `metaphysicalLivingCoreEngine.ts`, `nsCmV8DecisionEngine.ts`, `nsCmV9FrontierEngine.ts`, `livingChartBackup.ts`; root paths preserved as 1-line compatibility shims).
 - **Core Math**: See [`COMPUTATIONAL_METAPHYSICS_ARCHITECTURE.md`](./COMPUTATIONAL_METAPHYSICS_ARCHITECTURE.md) & [`MODERN_METAPHYSICS_MATHEMATICAL_THEORY.md`](./MODERN_METAPHYSICS_MATHEMATICAL_THEORY.md) for full derivations (6D Prior → Conjugate Normal Posterior, Prior-Initialized IRT/CAT, Cosinor OLS, SCM DoWhy Refutation, Conformal ACI, Page-Hinkley CPD, UCB1 Bandit, PCMCI+, BSTS, DML CATE, Pareto MVaR, Kuramoto Phase Trigger, CRPS+KOH).
 - **Guard Tests**: Suite `02-living-chart.mjs` cases `02.1`–`02.5` (see [`docs/TESTING_AND_BENCHMARKS.md`](./TESTING_AND_BENCHMARKS.md)).
 

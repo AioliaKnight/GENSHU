@@ -127,7 +127,7 @@ public/brand/
 ```
 
 - **來源與輸出分離**：修改一律改 `brand/` 母檔，再跑腳本同步至 `public/brand/vi/`；禁止直接編輯輸出目錄。
-- **舊檔相容**：`public/brand/genshu-{mark,lockup,lockup-stacked}-{celadon,white,gold,yang,yin}.svg` 等既有檔案保留不刪，供既有頁面與外部連結相容；新開發一律引用 `public/brand/vi/` 新路徑。舊檔不再新增，待引用清零後另案移除。
+- **舊檔相容**：`public/brand/genshu-{mark,lockup,lockup-stacked}-{celadon,white,gold,yang,yin}.svg`（stacked 無 yin 版，合計 14 件）等既有檔案保留不刪，供既有頁面與外部連結相容；新開發一律引用 `public/brand/vi/` 新路徑。舊檔不再新增，待引用清零後另案移除。
 - **Binary 不入庫**：PNG 等二進位產物由腳本重建（§10），repo 僅保存 SVG 母檔與文件，避免倉庫膨脹與版本漂移。
 
 ---
@@ -203,7 +203,7 @@ node scripts/generate-brand-assets.mjs --check   # 檢查資產完整性（形�
 
 | 子品牌 | 資產位置 | 內容 | 規範文件 |
 | :--- | :--- | :--- | :--- |
-| 書房三靈獸（玄小狐／樞小鶴／窯小猊） | `public/mascot/` | 三靈獸姿勢圖 PNG（每隻多姿勢，含塔羅動作） | `docs/MASCOT_COMPANION_AND_RITUAL_SYSTEM.md` |
+| 書房三靈獸（玄小狐／樞小鶴／窯小猊） | `public/mascot/` | 三靈獸姿勢圖 SVG（舊 PNG 相容保留、執行期未引用）（每隻多姿勢，含塔羅動作） | `docs/MASCOT_COMPANION_AND_RITUAL_SYSTEM.md` |
 | 宋窯器物徽章／成就徽章 | `public/mascot/emblems/` | 器物徽章與成就印記 SVG | 同上（徽章章節） |
 | 塔羅子品牌 | `public/tarot/`（牌面）、`public/tarot/brand/`（塔羅 logo 與 App 圖示） | 78 張牌面圖、塔羅專屬標誌與圖示 | `docs/TAROT_PRINT_SPEC.md`、`docs/TAROT_APP_ARCHITECTURE.md` |
 | 塔羅印刷母檔 | `print-masters/tarot/` | 300 DPI 印刷母檔（front／back） | `docs/TAROT_PRINT_SPEC.md` |

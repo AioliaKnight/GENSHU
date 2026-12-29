@@ -15,13 +15,17 @@ npm run verify   # 1) kb:audit（離線典籍與敘事庫完整性稽核；即�
                  # 2) tarot:audit（塔羅 78 張是非時機庫與 132 題題庫稽核）
                  # 3) sync:audit（母子站 SSOT、78 張靜態牌典與核心文件防漂移稽核）
                  # 4) design:audit（CIS token 與版面 ratchet）
-                 # 5) test:engines（跨五套模組化回歸、分層邊界與黃金壓測守衛）
-                 # 6) tsc --noEmit（嚴格型別檢查）
+                 # 5) brand:check（品牌資產與 CIS 一致性）
+                 # 6) test:engines（跨五套模組化回歸、分層邊界與黃金壓測守衛）
+                 # 7) tsc --noEmit（嚴格型別檢查）
 npm run build    # Next.js 正式環境編譯與路由打包驗證
-npm run test:e2e # Playwright 全站路由（含 /、/home、/brand 與 20 專館）跨裝置與雙主題煙霧實測
+npm run test:e2e # Playwright Desktop·Yang／Mobile·Yang 各 39 路由＋Desktop·Yin 抽樣 16 路由
 ```
 
 ## 3. Git 分支與 Commit 規範
+
+**PR 先行（Lee 2026-12-28 定案）**：所有更新一律先開功能分支並開 Pull Request，不直接推送 `main`。開 PR 前查遠端 head 與開啟中的 PR、同 repo 工作串行避免互相覆蓋；PR 內容寫清改了什麼與驗證結果（本機 gate／CI／真機分別標明，未驗不宣稱）；合併後才算上線。
+
 採用 [Conventional Commits](https://www.conventionalcommits.org/) 格式：
 
 | Prefix | 適用範圍 | 範例 |

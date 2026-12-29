@@ -33,9 +33,9 @@ This file is the vendor-neutral canonical agent contract for Muse, Gemini, Curso
 | Codebase map / architecture docs | `npm run map:check` + `npm run docs:check` + `npm run sync:audit` |
 | Engine / data / types | `npm run verify` |
 | Visual / route / navigation | `npm run gate` (`verify` + `build` + `test:e2e`) and Yang/Yin screenshots |
-| Versioned release | `npm run release` only bumps version + `docs:sync`; push every generated file (`package.json`, `src/lib/seoRoutes.ts`, `docs/PROJECT_STATE.generated.md`, `kbManifest.generated.ts`, every AUTO-SYNC doc). Audits live solely in verify. |
+| Versioned release | `npm run release` only bumps version + `docs:sync`; commit every generated file to a feature branch and open a PR — never push directly to `main` (Lee, 2026-12-28); before opening a PR check the remote head and open PRs, keep same-repo work serial, and treat a change as live only after merge (`package.json`, `src/lib/seoRoutes.ts`, `docs/PROJECT_STATE.generated.md`, `kbManifest.generated.ts`, every AUTO-SYNC doc). Audits live solely in verify. |
 
-`npm run verify` = `kb:audit` -> `tarot:audit` -> `sync:audit` -> `design:audit` -> `test:engines` (5 suites, 37 tests) -> `tsc --noEmit`.
+`npm run verify` = five audits in parallel (`kb:audit`, `tarot:audit`, `sync:audit`, `design:audit`, `brand:check`) -> `test:engines` (5 suites, 37 tests) -> `tsc --noEmit`.
 
 `npm run verify:fast` runs the same audits + `tsc --noEmit` and skips `test:engines`.
 
@@ -43,7 +43,7 @@ This file is the vendor-neutral canonical agent contract for Muse, Gemini, Curso
 
 `npm run map:sync` regenerates [`docs/CODEBASE_MAP.generated.md`](./docs/CODEBASE_MAP.generated.md); `npm run map:check` fails on drift.
 
-`npm run build` is the Next.js production compile. `npm run test:e2e` is Playwright Desktop/Mobile x Yang/Yin.
+`npm run build` is the Next.js production compile. `npm run test:e2e` is Playwright Desktop·Yang + Mobile·Yang (39 routes each) + Desktop·Yin sample (16 routes).
 
 Offline KB manifest: never hand-edit `src/lib/data/kbManifest.generated.ts`. Run `node scripts/sync-knowledge-db.mjs --manifest-only` (full `npm run kb:sync` needs `GITHUB_TOKEN` or `gh auth`).
 

@@ -2,6 +2,10 @@
 
 > Active recent releases (`v12.355`–latest). Older historical releases are preserved in [`docs/archive/CHANGELOG_ARCHIVE.md`](./docs/archive/CHANGELOG_ARCHIVE.md).
 
+## [12.417.0] - 2026-12-29
+### Changed
+- **內部文件全面稽核修復**：三組唯讀稽核（架構/品牌/其餘文件）對照實作逐項修復——PR 先行規則（先開分支與 PR、不直推 main）寫入 `AGENTS.md`／`CONTRIBUTING.md`／路由與開發指南；`/trust`／`/pricing`／`/research` 與 story 章節層補入路由文件；verify 描述補 `brand:check`（五稽核平行）、E2E 矩陣改 Desktop·Yang／Mobile·Yang 各 39＋Desktop·Yin 抽樣 16；108 典籍殘留改 118、資產標籤改 198 SVG＋1 HTML（401 組成註明含 favicon）、靈獸徽章表補齊 18 組、舊 PNG 標相容保留、不存在的「吉祥物小樞」改三靈獸、「AI 整理」改確定性引擎口徑、「安靜明鏡」退出對外範例；APP_STORE 原生功能（Capacitor／StoreKit／RevenueCat）標規劃未實作、隱私填報對齊 Supabase 現況；SEO sitemap 改 247 與 GSC 狀態對齊；Zero-Token 殘留改述、藍新試水溫加審核前置、塔羅圖尺寸改 900×1539、文件產生器（`scripts/sync-docs.mjs`）補核心路由、測試套數改 5 套＋helper、文件地圖補齊缺漏文件；「專館」內部殘留清零（CIS 禁用清單與歷史紀錄除外）。引擎與典籍零改動。未決：印章總量上限與靈獸立繪比例判準待 Lee 定案，安全邊距／最小尺寸／中文字體四處規範待擇一。
+
 ## [12.416.0] - 2026-12-29
 ### Changed
 - **商業簡報對齊藍圖 v3.4（講稿＋線上簡報）**：`docs/PITCH_DECK_SCRIPT.md` 與 `public/pitch/index.html` 同步更新——市場分層不混加（廣義 USD $8.28B／核心 $1.29B，刪除 $30B+ 與無推導 SAM，SOM 改 Base NT$4,300 萬、含 Upside NT$6,800 萬）；日本 ARPU 倍數撤下改未證實假設先小規模付費測試；「Zero-Token」改述無外部 LLM 費用、毛利標推估待實測；LTV/CAC 更正 Pro 1.43x→2.12x；資產計數對齊 L0（104 引擎／118 典籍／247 路由／21 API、CIS v7.5）；競品補 Ziweigo／命中官網實讀價格、通用 AI 替代、TA 五層與定價甜蜜點推論；移除 Order Bump 與 Paddle 海外收款宣稱；藍新誠實狀態（商店審核與正式收款尚無證據）；募資改先 60–90 天真實收費驗證再路演。財務假設維持標明假設，引擎與典籍零改動。

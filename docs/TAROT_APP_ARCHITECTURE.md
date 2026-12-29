@@ -1,7 +1,8 @@
 # GENSHU | TAROT — 獨立塔羅 APP 與 Capacitor 原生打包架構規格書
 
+> 檔案樹以 L0 `PROJECT_STATE.generated.md` 自動快照為準（core 12 檔含 quiz/ 4 檔、SettingsDrawer 在 views/）；本檔只保留分層原則。
 > **子品牌名稱**：`GENSHU | TAROT`
-> **視覺基準**：`v12.185` 曜石黑 × 鍛面香檳金渾天儀牌背 ＋ `v12.203` 全套 78 張無框重繪滿版 1909 偉特塔羅典藏牌面（`800×1200` `2:3`） ＋ `v12.209` CIS v7.5 官窯深花青靛（`#284664`）× 古茶金（`#c9a66b`）× 宣箋米白（`#f7f2e8`）
+> **視覺基準**：`v12.185` 曜石黑 × 鍛面香檳金渾天儀牌背 ＋ `v12.203` 全套 78 張無框重繪滿版 1909 偉特塔羅典藏牌面（`900×1539` `2:3`） ＋ `v12.209` CIS v7.5 官窯深花青靛（`#284664`）× 古茶金（`#c9a66b`）× 宣箋米白（`#f7f2e8`）
 > **核心原則**：同源雙殼（Single Core, Dual Shell）—— 內嵌於 `AioliaKnight/GENSHU`（GENSHU · 玄樞）主站「塔羅」分頁與 `/tarot`，同時提供純淨獨立入口 `/tarot-app` 與完整 Capacitor（iOS / Android）原生相容架構。
 
 ---
@@ -121,7 +122,7 @@ export default config;
 
 > **即時檔案樹與最新計數**請見自動生成快照 [`docs/PROJECT_STATE.generated.md`](./PROJECT_STATE.generated.md)；**逐版演進歷程**統一歸檔於 [`CHANGELOG.md`](../CHANGELOG.md)，本規格書僅保留現行生效之架構設計。
 
-- **視覺與牌面資產**：78 張無框滿版重繪 1909 偉特牌面（`800×1200` `2:3` `public/tarot/*.jpg`）、客製渾天儀牌背（`card-back.png`）、CIS v7.5 官窯深花青靛（`#284664`）× 古茶金（`#c9a66b`）× 宣箋米白（`#f7f2e8`）雙主題語意變數，以及 4 軌 AI 原聲無縫交叉淡入療癒配樂＋儀式音效（`public/tarot/audio/*.mp3`）。
+- **視覺與牌面資產**：78 張無框滿版重繪 1909 偉特牌面（`900×1539` `2:3` `public/tarot/*.jpg`）、客製渾天儀牌背（`card-back.png`）、CIS v7.5 官窯深花青靛（`#284664`）× 古茶金（`#c9a66b`）× 宣箋米白（`#f7f2e8`）雙主題語意變數，以及 4 軌 AI 原聲無縫交叉淡入療癒配樂＋儀式音效（`public/tarot/audio/*.mp3`）。
 - **純淨獨立體驗與行動端人體工學**：獨立入口 `/tarot-app` 採用 `fixed inset-0 overscroll-none` 與五分頁（今日／占卜／牌典／學院／日誌）；桌面端以 `lg:grid-cols-[1fr_auto_1fr]` 精準置中主導覽；`AtlasView` 在 `< lg` 行動端透過 `createPortal`（`z-[90]` 詳情頁、`z-[95]` 燈箱）提供高對比常駐「返回牌典」頁首與原生 `popstate` 返回手勢，並支援 `?tab=atlas` / `?card=<id>` 深層連結與 `/tarot-app/cards/[cardId]` 常駐「返回牌典查詢」列；透過 `hasParentHost` 確保直客零主站資訊外洩，並完整支援免登入離線使用。
 - **核心知識庫與學院系統**：78/78 是非時機盲點庫（`tarotYesNoTimingDB.ts`）、78/78 每日肯定語與陰影提問庫（`tarotAffirmationShadowDB.ts`）、黃金黎明 36 旬度 Book T（`goldenDawnDecansDB.ts`）、132 題 11 模式零套話認證題庫（`academyQuizDB.ts`，含三階合理給分與 8 維度段位考）、5 箱 3D 翻卡與 24 枚成就勳章。
 - **帳號、雲端同步與雙商店合規**：對接 Supabase Single GENSHU ID（Google / Apple / Email Magic Link）與 PostgreSQL RLS 雲端金庫；OAuth 透過 `genshu_auth_return_to` `SameSite=Lax` Cookie 精準返回 `/tarot-app`；原生 Capacitor 環境自動隱藏網頁 Google OAuth（Apple 4.8），並內建 `/privacy`・`/terms`・`/support` 與兩段確認清除資料（Apple 5.1.1(v)）。

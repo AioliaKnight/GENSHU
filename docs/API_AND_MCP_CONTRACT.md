@@ -24,7 +24,7 @@
 | `/api/auth/google/callback` | GET | 20 | OAuth state | 寫入 `genshu_session` |
 | `/api/auth/logout` | POST | 20 | session cookie | 清除 cookie |
 | `/api/auth/session` | GET | 60 | 讀 cookie | `{ configured, authenticated, user }`，不含 token |
-| `/api/checkout` | POST | 15 | 公開 | 預覽模式；`NEXT_PUBLIC_PAYWALL_MODE=enforced` 時 503 |
+| `/api/checkout` | POST | 15 | 公開 | 預覽模式；`NEXT_PUBLIC_PAYWALL_MODE=enforced` 且無藍新 EPG 連結時 503（有 EPG 連結先回結帳連結） |
 | `/api/cloud/backup` | GET/POST/DELETE | 30／15／10 | Google session | Drive `appDataFolder` 金庫快照，POST 上限 2 MB |
 | `/api/compat-timing` | POST | 30 | 公開 | `compatibility` 或 `timing`，上限 24 KB |
 | `/api/health` | GET | 60 | 公開 | 版號、詞庫數、MCP 摘要 |

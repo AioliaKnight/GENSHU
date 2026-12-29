@@ -7,12 +7,12 @@
 > **文件導覽**：[全倉文件總索引 (`docs/README.md`)](./README.md) ｜ [品牌口吻與調性準則 (`BRAND_VOICE_AND_TONE.md`)](./BRAND_VOICE_AND_TONE.md) ｜ [AI 開發者圖譜 (`AI_DEVELOPER_GUIDE.md`)](./AI_DEVELOPER_GUIDE.md) ｜ [商業藍圖 (`BUSINESS_BLUEPRINT.md`)](./BUSINESS_BLUEPRINT.md)
 
 <!-- AUTO-SYNC:ROADMAP-BASELINE:START -->
-## 1. 現行系統基準（v12.416）與待解瓶頸
+## 1. 現行系統基準（v12.417）與待解瓶頸
 
-截至 `v12.416`（`package.json 12.416.0` · SW `v83` · 104 座引擎 · 118 座詞庫 `4216.2 KB / 64,857 行` · 247 個公開路由 · 21 支 API），專案已完成以下關鍵地基：
+截至 `v12.417`（`package.json 12.417.0` · SW `v83` · 104 座引擎 · 118 座詞庫 `4216.2 KB / 64,857 行` · 247 個公開路由 · 21 支 API），專案已完成以下關鍵地基：
 <!-- AUTO-SYNC:ROADMAP-BASELINE:END -->
 
-- **零外部 AI 依賴的確定性架構**：全站已完全移除天機顧問（`/api/consult`、`MasterConsultantModal`）與外部 LLM（`OPENAI_*`）串接；核心排盤與塔羅占卜 100% 離線確定性運算，達成毫秒級推演與零 Token 成本。
+- **零外部 AI 依賴的確定性架構**：全站已完全移除天機顧問（`/api/consult`、`MasterConsultantModal`）與外部 LLM（`OPENAI_*`）串接；核心排盤與塔羅占卜 100% 離線確定性運算，站內推演不呼叫外部 LLM、邊際 token 成本近零（固定成本見 §6.4）。
 - **正式網域與多路由靜態 SEO 架構**：正式主網域已啟用 **`https://www.genshu.app/`**（`NEXT_PUBLIC_SITE_URL=https://www.genshu.app`；未來垂直子品預留 `tarot.genshu.app` / `bazi.genshu.app` / `ziwei.genshu.app`，OAuth Callback 統一掛載於 `https://www.genshu.app/auth/callback`）。6 層 × 20 個核心模組＋獨立塔羅子品牌 `/tarot-app` 具備獨立 Metadata、Canonical、動態 OG 圖、JSON-LD（`WebPage` + `BreadcrumbList`）與舊版 `/?tab=` 自動升級相容。
 - **Supabase Single GENSHU ID 與 RLS 雲端底座（已完成部署）**：已於正式專案 `GENSHU`（`cuowhzsogsfvrdflxdze`）上線 `user_profiles`（含註冊自動建檔觸發器）、`user_vault_snapshots`、`user_entitlements` 三張嚴格 `auth.uid()` RLS 資料表；前端與 Next.js 16 端已完成 `src/proxy.ts`、`src/lib/supabase/*`、`/auth/callback`、`DELETE /api/account/delete`（Apple 5.1.1(v)）與 `GET /api/supabase/health`。
 - **API 層統一安全防護（`src/lib/apiGuard.ts`）**：21 支 API 路由全面接上 IP 滑動視窗限流（`429` + `Retry-After`）、Payload 容量上限（`413`）、安全 JSON 解析（`400`）、統一 `validateBirthInput` 與錯誤遮蔽；`/api/mcp` 支援選用 `MCP_API_KEY` Bearer 認證，另提供 `/api/mcp-export` 結構化匯出。
@@ -25,7 +25,7 @@
 
 1. **狀態與權益全留本機**：命盤檔案、占卜日誌與方案狀態目前僅存於瀏覽器 `IndexedDB / localStorage`（`vaultDB.ts` / `storage.ts`），無法跨裝置漫遊，也無法承接真實付費權限。
 2. **單實例記憶體限流與快取**：`apiGuard` 限流與 `analysisCache` 快取目前存在單一 Node.js 實例記憶體中；未來多實例高併發時需視流量導入分散式儲存（如 Upstash Redis）。
-3. **核心引擎大型單檔後續可選拆解**：前端 7 大 2,000 行級面板已全數拆瘦完成；中長期可視需求按職責拆分 `multiSystemEngine.ts`（~2,428 行）與 `baziEngine.ts`（~2,312 行）。
+3. **核心引擎大型單檔後續可選拆解**：仍有 2,000+ 行 UI 單檔待拆（MasterOverviewPanel、RunesPanel、CrossVerificationPanel、AppHomeClient）；引擎檔行數以 CODEBASE_MAP.generated.md 為準，勿手寫。
 4. **工具鏈收尾項目**：`@types/three` 已移至 `devDependencies`；後續可視團隊規模補齊 `eslint` 靜態規則與深度互動流程 E2E 腳本。
 
 ## 2. 四階段全平台架構演進藍圖
@@ -60,7 +60,7 @@
 
 - **權益判定後端化**：
   - 保留現有 `src/lib/entitlements.ts` 的 `PlanTier`（`free` / `pro` / `master`）與 `FEATURE_TIER_MAP` 契約。
-  - 新增 `GET /api/me/entitlements`（依據登入 Session 查詢資料庫 `user_entitlements` 回傳真實有效等級與到期日），淘汰前端 `localStorage` 信任制。
+  - 新增 `GET /api/me/entitlements（規劃，未建）`（依據登入 Session 查詢資料庫 `user_entitlements` 回傳真實有效等級與到期日），淘汰前端 `localStorage` 信任制。
   - 於 `src/lib/apiGuard.ts` 擴充 `requireTier("pro" | "master")` 守衛，保護高價值 API 與顧問級命書匯出。
 - **Web 金流串接（低抽成主力變現）**：
   - 已實作藍新 NewebPay EPG 快速付款與獨立 Webhook 驗簽端點（`src/lib/newebpay.ts`、`/api/webhooks/newebpay`、`/api/webhooks/newebpay/return`），身份影像曾驗證失敗、會員資料異動 2026-12-28 已審核通過；商店審核通過後於沙箱全流程驗證再切換上線，正式收款尚無證據不宣稱（海外收款待合規主體另議；Paddle／Polar 命理類受限不採用）。
@@ -72,9 +72,9 @@
 
 - **巨型元件與型別模組化（主要項目已完成）**：
   - [x] `src/lib/types.ts` 已按領域拆分為 `src/lib/types/{core,eastern,western,tarotRunes,synthesis}.ts` + Barrel。
-  - [x] `TarotPanel`、`FengShuiLuopan`、`BaziPanel`、`GlossaryModal`、`BirthProfileForm`、`ZiWeiGrid`、`IchingBaguaStudioPage` 全 7 大巨型面板已拆解為 29 個高內聚子模組（全站零 2,000+ 行 UI 單檔）。
+  - [x] `TarotPanel`、`FengShuiLuopan`、`BaziPanel`、`GlossaryModal`、`BirthProfileForm`、`ZiWeiGrid`、`IchingBaguaStudioPage` 全 7 大巨型面板已拆解為 29 個高內聚子模組（仍有 2,000+ 行 UI 單檔待拆（MasterOverviewPanel、AppHomeClient 等，見品牌稽核 P1））。
 - **前端體積與無障礙優化（主要項目已完成）**：
-  - [x] `AppMotionProvider` 已啟用 `<LazyMotion features={domAnimation}>`，11 個純過場面板完成 `motion.* → m.*` 輕量化遷移；`StudioAppClient` 19 模組切換改用 `startTransition`；全局新增 `color-scheme` 雙主題對齊、`.cv-auto` 與 `#main-content` 無障礙跳轉。
+  - [x] `AppMotionProvider` 已啟用 `<LazyMotion features={domAnimation}>`，11 個純過場面板完成 `motion.* → m.*` 輕量化遷移；`StudioAppClient` 20 模組切換改用 `startTransition`；全局新增 `color-scheme` 雙主題對齊、`.cv-auto` 與 `#main-content` 無障礙跳轉。
   - [x] `@types/three` 已移至 `devDependencies`，確認 `KabbalahTree3DCanvas.tsx` 僅在切入 3D 模式時才動態載入 `three`。
 - **工程品質補齊**：
   - [x] 已建立 `npm run test:e2e`（Playwright 20 路由 × Desktop/Mobile × Yang/Yin 煙霧實測，47 項檢查全綠）並整合至 `.github/workflows/ci.yml`。
@@ -88,7 +88,7 @@
   - **中長期原生方案（Expo / React Native）**：直接引用 `packages/core`（十脈演算法與逾百座已稽核原典及實戰敘事庫零重寫，即時規模見頂部快照），以原生元件重製介面與手勢體驗。
 - **跨平台訂閱匯流（RevenueCat）**：
   - iOS（Apple IAP / StoreKit 2）與 Android（Google Play Billing）統一交由 **RevenueCat** 託管收據驗簽、續訂寬限期、退款與恢復購買。
-  - 設定 RevenueCat Webhook 呼叫 `/api/webhooks/revenuecat`，寫入與 Web 金流**同一張 `user_entitlements` 表**，達成 Web / iOS / Android 三端權限即時同步。
+  - 設定 RevenueCat Webhook 呼叫 `/api/webhooks/revenuecat（規劃，未建）`，寫入與 Web 金流**同一張 `user_entitlements` 表**，達成 Web / iOS / Android 三端權限即時同步。
 
 ### 多產品線發版順序（Unbundle -> Rebundle 雙軌節奏）
 1. **Stage 1｜單一 GENSHU ID 與多 SKU 權益帳本**：先上線 Supabase Auth 與 `(user_id, product_id)` 複合權益表，確保所有單品與完整版共用同一份生辰檔案庫（`user_profiles`）。
@@ -125,7 +125,7 @@ create table public.user_entitlements (
   updated_at timestamptz not null default now(),
   unique (user_id, product_id)
 );
--- 查詢契約：GET /api/me/entitlements 若查得 product_id = 'flagship' 且為 active pro/master，自動向下授權所有單品 App。
+-- 查詢契約：GET /api/me/entitlements（規劃，未建） 若查得 product_id = 'flagship' 且為 active pro/master，自動向下授權所有單品 App。
 
 -- 3. 金流與 IAP Webhook 冪等事件紀錄（防重複入帳與日後對帳）
 create table public.billing_events (
@@ -188,7 +188,7 @@ create table public.divination_logs (
 | :--- | :--- | :---: | :--- | :--- |
 | **網站（台灣主力）** | 藍新金流 / 綠界（信用卡、單次報告、後續定期定額與 LINE Pay） | 約 2.2%–2.8% | 單次深度命書先行，後續開放月/年繳訂閱 | `POST /api/checkout` ＋ `/api/webhooks/newebpay` |
 | **網站（海外收款）** | 暫緩（Paddle／Polar 命理類別受限不推；待海外合規主體再評估 Stripe） | 約 2.9%（未來海外 Stripe 基準） | 海外華人與英文用戶訂閱 | 待合規主體確認後啟用 |
-| **iOS / Android App** | Apple IAP ＋ Google Play Billing（統一由 **RevenueCat** 託管） | **15%**（申請中小企業計畫後，年營收 100 萬美元內適用） | App 內一鍵訂閱 Pro / Master | `/api/webhooks/revenuecat` |
+| **iOS / Android App** | Apple IAP ＋ Google Play Billing（統一由 **RevenueCat** 託管） | **15%**（申請中小企業計畫後，年營收 100 萬美元內適用） | App 內一鍵訂閱 Pro / Master | `/api/webhooks/revenuecat（規劃，未建）` |
 
 - **實務提醒**：
   - Apple Small Business Program 與 Google Play 15% 費率計畫皆須於開發者後台主動申請，可將平台抽成從 30% 降至 15%。
@@ -219,7 +219,7 @@ create table public.divination_logs (
 
 ### 6.3 建議落地順序
 
-1. **個人驗證期（現在）**：先以個人名義開啟 Google Cloud OAuth（免費）與 Supabase 免費方案，完成網站帳號與雲端命盤同步；網站若先試水溫收款，可用藍新／綠界個人會員（單筆或年繳方案）。
+1. **個人驗證期（現在）**：先以個人名義開啟 Google Cloud OAuth（免費）與 Supabase 免費方案，完成網站帳號與雲端命盤同步；網站若先試水溫收款，須待藍新商店審核通過且沙箱全流程驗證後才可用藍新個人會員（綠界未串接，僅為備選）（單筆或年繳方案）。
 2. **正式商業與雙平台期（月營收逼近 5 萬元或啟動 App 上架）**：直接評估設立「一人有限公司」取得統一編號與免費 D-U-N-S 編號，一次解決台灣金流定期定額、電子發票、Apple Organization 品牌署名與 Google Play 免 14 天封測門檻，避免先開行號後又因上 App 重辦整套帳號與金流合約。
 
 ### 6.4 台灣每月固定與變動成本速查（2026 法規基準，完整精算見 `BUSINESS_BLUEPRINT.md` §8.4）
@@ -233,4 +233,4 @@ create table public.divination_logs (
 | **Stage B｜一人有限公司營運期** | **不含創辦人薪：NT$16,000 – NT$37,200**<br>**含創辦人支薪：NT$56,000 – NT$92,200** | 借址（2–3.5K）＋記帳含年結（2.7–4.3K）＋電子發票（0.5–1.2K）＋Vercel Pro（0.65–1.95K）＋Supabase Pro 高配（2.45–5.75K）＋每月 AI 訂閱（4.5–10K）＋基礎設施與雜支 | 不含薪：**60 – 138 筆 / 月**<br>含薪：**207 – 341 筆 / 月** |
 | **Stage C｜Pre-Seed 3–4 人小團隊** | **NT$344,500 – NT$530,000 / 月** | 團隊薪資含勞健保勞退與年終攤提（26.5–34.5 萬）＋Vercel Pro 多席（2–5K）＋Supabase Pro Large/Team（7.4–22K）＋團隊 AI 訂閱（14–28K）＋借址/空間＋財會＋行銷測試池 | **1,332 – 2,049 筆等值 / 月**（月營收 NT$39.8–61.3 萬） |
 
-- **變動成本速記（隨訂單等比連動）**：AI 推演算力 **0%**（Zero-Token）｜藍新金流 **2.2%–2.8%**｜電子發票超額 **NT$0.5–1/張**｜App IAP **15%**（中小企業計畫）｜營業稅 **5%**（進銷項互抵後實質約 4.0%–4.5%）｜營所稅 **淨利 20%**（擴大書審實質約營收 1.2%–2.0%）｜退款預留 **1.5%–2.5%**。純 Web 綜合變動成本率約 **9.3%**（邊際貢獻率 **~90.7%**）。
+- **變動成本速記（隨訂單等比連動）**：AI 推演邊際算力 **近 0%**（站內零外部 LLM；研發 AI 訂閱與雲端固定成本另計）｜藍新金流 **2.2%–2.8%**｜電子發票超額 **NT$0.5–1/張**｜App IAP **15%**（中小企業計畫）｜營業稅 **5%**（進銷項互抵後實質約 4.0%–4.5%）｜營所稅 **淨利 20%**（擴大書審實質約營收 1.2%–2.0%）｜退款預留 **1.5%–2.5%**。純 Web 綜合變動成本率約 **9.3%**（邊際貢獻率 **~90.7%**）。

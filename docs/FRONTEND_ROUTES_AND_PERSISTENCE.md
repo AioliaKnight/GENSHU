@@ -12,7 +12,7 @@
 
 `/home` 不進 sitemap。
 
-## 2. 二十座 SSG 專館
+## 2. 二十座 SSG 工具
 
 `STUDIO_ROUTES` 經 `src/app/[module]/page.tsx` 靜態產生，`dynamicParams = false`，由 `StudioAppClient` 渲染。二十館導覽圖標 SSOT 為 `src/components/brand/GenshuHallIcons.tsx`（`getHallIconByRoute`）。
 
@@ -35,7 +35,7 @@
 | `/privacy`、`/terms`、`/support` | 法務與支援 |
 | `/auth/callback` | Supabase PKCE／magic link |
 | `/home-direction` | 家居方位（命卦＋八宅游年，SEO 入口；工具工坊羅盤區加入口） |
-| `/story`、`/story/[bookSlug]` | 小說《玄樞 起源》書架與閱讀器；`story.genshu.app` rewrite 至此 |
+| `/story`、`/story/[bookSlug]`、`/story/[bookSlug]/[chapterSlug]` | 小說《玄樞 起源》書架與閱讀器；`story.genshu.app` rewrite 至此 |
 
 ## 4. 本機持久化
 
