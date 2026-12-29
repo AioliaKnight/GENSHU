@@ -8,7 +8,7 @@ import type { BirthInput } from "@/lib/types";
  * markup / CSS / JS 在 public/night/space.{html,css,js}，場景圖 public/night/*.svg。
  * 本元件只做兩件事：載入定版體驗、把判語盤面接上既有真引擎
  * （八字 calculateBazi／紫微 calculateZiWei／占星 calculateNatalChart，演算法零改動）。
- * 收款未開放：付費牆誠實標示，不假解鎖（space.js 已改）。
+ * 報告先解鎖開放（Lee 2026-12-29 下令）：登記生辰後六章免費看，收款開放後再接付費牆。
  */
 
 interface NightChartRequest {

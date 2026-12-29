@@ -2,6 +2,10 @@
 
 > Active recent releases (`v12.355`–latest). Older historical releases are preserved in [`docs/archive/CHANGELOG_ARCHIVE.md`](./docs/archive/CHANGELOG_ARCHIVE.md).
 
+## [12.424.0] - 2026-12-29
+### Changed
+- **《夜間營業》報告先解鎖開放**（Lee 下令「先解鎖開放」）：收款通道審核未開放前，今晚這一份報告先免費開放——登記生辰排盤後即解鎖，判語頁「翻開今晚報告 · 已開放」走啟封儀式（親手按印章）翻開六章全文，小票／天亮頁報告已啟封、可複製與下載完整報告；移除 NT$399 付費牆入口與活盤加購按鈕（付費牆程式保留，收款開放後再接回）。沒登記生辰仍不給判語與報告。引擎演算法零改動。
+
 ## [12.423.0] - 2026-12-29
 ### Changed
 - **《夜間營業》/night 直接搬運 Space 定版（ye-jian-ying-ye）**（Lee 指出 v12.422 內容與 Space 還是完全不一樣）：不再依流程規格重寫，改把 Space 定版的 markup／CSS／JS 與原場景圖原樣搬進專案（`public/night/space.html`／`space.css`／`space.js`，CSS 以 `.nightSpace` 作用域隔離；場景圖以 SVG 包 WebP 呈現同一原圖），逐幕對照 Space：封面→序章→三門→五幕對話→登記簿→判語→小票六章→付費牆→啟封儀式，文案、排版、字體、動畫與 Space 一致。只改三處接點：判語盤面接既有真引擎（八字 `calculateBazi`／紫微 `calculateZiWei`／占星 `calculateNatalChart`，演算法零改動，未知時辰不顯示時柱／命宮／上升）；登記簿加性別選擇（排盤需要）；收款未開放誠實標「即將開放收款 NT$399」、啟封儀式可看但不假解鎖。刪除舊重寫版 `src/lib/night/nightReport.ts` 與 `public/night/{love,work,money}.svg`。
