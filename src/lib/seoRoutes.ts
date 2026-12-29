@@ -327,6 +327,15 @@ export const CORE_PUBLIC_ROUTES = [
     priority: 0.86,
     changeFrequency: "weekly" as const,
   },
+  {
+    path: "/night",
+    name: "夜間營業・情境世界",
+    title: "夜間營業・睡不著先進一扇門",
+    description:
+      "一晚一煩惱，只走一扇門：深夜食堂看八字、夜行列車看紫微、屋頂溫室看占星。五幕對話後登記生辰，真盤面判語免費完整交付，生辰只在你的裝置上計算。其他世界即將開門。",
+    priority: 0.88,
+    changeFrequency: "weekly" as const,
+  },
 ] as const;
 
 export function buildPricingMetadata(): Metadata {
@@ -840,7 +849,7 @@ export function buildHomeJsonLd(): Record<string, unknown> {
 }
 
 /** Deterministic release timestamp shared by sitemap & structured data (SSOT) */
-export const SITE_RELEASE_LASTMOD = new Date("2026-12-28T00:00:00.000Z");
+export const SITE_RELEASE_LASTMOD = new Date("2026-12-29T00:00:00.000Z");
 /**
  * Content lastmod tiers (SEO batch C): static content keeps the date its
  * content actually last changed, instead of moving with every release.
@@ -1120,6 +1129,65 @@ export function buildTrustJsonLd() {
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "GENSHU", item: SITE_URL },
           { "@type": "ListItem", position: 2, name: "信任與方法", item: url },
+        ],
+      },
+    ],
+  };
+}
+
+export function buildNightMetadata(): Metadata {
+  const route = CORE_PUBLIC_ROUTES[4];
+  return {
+    title: route.title,
+    description: route.description,
+    keywords: ["GENSHU", "玄樞", "夜間營業", "情境命理", "八字判語", "紫微斗數", "西洋占星", "睡不著"],
+    alternates: { canonical: route.path, languages: langAlternates(route.path) },
+    openGraph: {
+      type: "website",
+      locale: "zh_TW",
+      url: `${SITE_URL}${route.path}`,
+      siteName: SITE_BRAND,
+      title: `${route.name}｜${SITE_BRAND}`,
+      description: route.description,
+    },
+    twitter: { card: "summary_large_image", title: `${route.name}｜${SITE_BRAND}`, description: route.description },
+  };
+}
+
+export function buildNightJsonLd() {
+  const url = `${SITE_URL}/night`;
+  const faq = [
+    ["《夜間營業》怎麼玩？", "一晚選一件煩惱、只走一扇門（深夜食堂八字、夜行列車紫微、屋頂溫室占星），五幕對話後登記生辰，判語由真盤面計算，免費完整交付。"],
+    ["判語是 AI 編的嗎？", "不是。盤由 GENSHU 確定性引擎在你的裝置上計算，判語只整理真盤面欄位與你今晚的選擇，並標明流派來源。"],
+    ["生辰資料去哪了？", "只在這台裝置上計算，不送出、不儲存、不給第三方，不用註冊。"],
+    ["完整六章報告怎麼買？", "今晚報告 NT$399、含活盤 30 天 NT$499；收款通道審核中尚未開放，現在不會扣款，也不會假裝解鎖。"],
+  ] as const;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${url}#webpage`,
+        url,
+        name: "夜間營業・情境世界｜GENSHU · 玄樞",
+        description: CORE_PUBLIC_ROUTES[4].description,
+        inLanguage: "zh-Hant-TW",
+        isPartOf: { "@id": `${SITE_URL}#website` },
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${url}#faq`,
+        mainEntity: faq.map(([q, a]) => ({
+          "@type": "Question",
+          name: q,
+          acceptedAnswer: { "@type": "Answer", text: a },
+        })),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "GENSHU", item: SITE_URL },
+          { "@type": "ListItem", position: 2, name: "夜間營業・情境世界", item: url },
         ],
       },
     ],
