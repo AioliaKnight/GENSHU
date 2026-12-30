@@ -36,6 +36,7 @@
 | `/auth/callback` | Supabase PKCE／magic link |
 | `/home-direction` | 家居方位（命卦＋八宅游年，SEO 入口；工具工坊羅盤區加入口） |
 | `/story`、`/story/[bookSlug]`、`/story/[bookSlug]/[chapterSlug]` | 小說《玄樞 起源》書架與閱讀器；`story.genshu.app` rewrite 至此 |
+| `/night` | 《夜間營業》情境互動（`src/app/night/page.tsx`、`NightBusiness.tsx`、`NightWorldShelf.tsx`、`public/night/{space.html,space.css,space.js,space-data.js,*.webp}`；42 張原生 WebP；透過 `window.__genshuNight{Chart,Bridge,Data}` 橋接 `baziEngine`／`ziweiEngine`／`natalChartEngine` 與 40 城真太陽時） |
 
 ## 4. 本機持久化
 
@@ -50,7 +51,7 @@
 
 `mingli_last_form_v1`、`mingli_saved_profiles_v2`、`mingli_demo_tier_v1`、`mingli_theme_v1`、`mingli_active_tab_v1`、`mingli_workspace_mode_v1`、`mingli_practitioner_sig_v1`、`mingli_client_notes_v1`、`mingli_onboarding_state_v1`、`mingli_compat_partner_v1`、`mingli_liuyao_history_v1`、`mingli_tarot_history_v1`、`mingli_runes_history_v1`。
 
-延伸鍵含 `genshu_reading_lens_v1`、`genshu_daily_ema_entries_v1`、`genshu_frozen_forecast_ledger_v1` 等。讀主題時仍容忍舊鍵 `genshu_theme_mode`。混合層：`src/lib/storage.ts`。
+延伸鍵含 `genshu_reading_lens_v1`、`genshu_daily_ema_entries_v1`、`genshu_frozen_forecast_ledger_v1`、`genshu_night_passport_v1`（《夜間營業》雨夜護照與七日進度）、`genshu_night_wishlist_v1`（世界貨架想看清單）等。讀主題時仍容忍舊鍵 `genshu_theme_mode`。混合層：`src/lib/storage.ts`。
 
 快照 schema：`mingli-studio-vault-v2`／`v3`。活盤備份版本 `genshu-living-backup-v1`。
 

@@ -43,20 +43,16 @@
 
 實作矩陣：
 
-- Desktop·Yang 1440×900：canonical 路由 + `/home` `/brand` `/login` `/onboarding` `/privacy` `/terms` `/support`
-- Mobile·Yang 390×844：同上
-- Desktop·Yin 1440×900：抽樣 12 條路徑
+- Desktop·Yang 1440×900：40 條路徑（26 canonical 路由含 `/night`、`/tarot-app`，加 `/home`、`/brand`、`/login`、`/onboarding`、`/privacy`、`/terms`、`/support`、`/wiki`、`/wiki/*`、`/story`、`/story/*`）
+- Mobile·Yang 390×844：同上 40 條路徑
+- Desktop·Yin 1440×900：抽樣 16 條路徑
+- 核心互動流程：5 條（合計 **101 項**檢查）
 
 檢查 HTTP 200、無 page／console 錯誤、無 hydration 警告、無水平溢位，並含陽陰主題切換。根契約所寫 Desktop／Mobile × Yang／Yin 是產品目標；腳本目前跑上述三組。
 
 ## 5. 閘門
 
-| 變更 | 閘門 |
-| :--- | :--- |
-| 文件／文案 | `npm run verify:fast`；若只動生成快照則 `npm run docs:check` |
-| 程式地圖／架構文件 | `npm run map:check` + `npm run docs:check` + `npm run sync:audit` |
-| 引擎／資料／型別 | `npm run verify` |
-| 視覺／路由／導覽 | `npm run gate`（verify + build + e2e）與陽／陰截圖 |
-| 發版 | `npm run release`（只 bump + `docs:sync`） |
+閘門選擇表以 [`AGENTS.md`](../AGENTS.md) 為單一權威來源（不再雙份重複維護）。
 
-`verify` = `kb:audit` → `tarot:audit` → `sync:audit` → `design:audit` → `test:engines` → `tsc --noEmit`。`verify:fast` 略過 `test:engines`。
+- `npm run verify` = 5 項稽核並行（`kb:audit`、`tarot:audit`、`sync:audit`、`design:audit`、`brand:check`）→ `test:engines` → `tsc --noEmit`。
+- `npm run verify:fast` = 同一組 5 項稽核＋`tsc --noEmit`（略過 `test:engines`）。

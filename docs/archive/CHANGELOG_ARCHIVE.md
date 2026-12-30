@@ -153,7 +153,7 @@
   - **第一期・止血**：信任與呈現止血——範例盤單一常數（`src/lib/sampleChart.ts`，全站一套範例命造、常駐「範例盤」徽章、性別不預選）、指數假精確降級（`src/lib/scoreBands.ts`，60 中性基準＋五分帶定性標籤）、儀式不預演假結果（盧恩等初始狀態為 null，未起卦不呈現結果）、未驗證宣稱與假精確數字清除。
   - **第二期・系統收斂**：設計系統收斂——金單一化（`--gold-on-light #82602d`／`--gold-on-dark #dfc79a`，舊金色票零容忍、淺底禁金作小字）、強調色只留天青＋朱砂、分類色降級為中性墨＋編號、字級階梯 token（caption/meta/body/lead/title/display）、圓角收斂（card 3px／btn 4px）、平面安靜好看的閱讀空間底（移除斜向色塊 glow）；`BRAND_CIS.md` 重寫為現行設計紀律手冊（商業論述移出至 `docs/BUSINESS_BLUEPRINT.md`，每條規範對應自動檢查）；新增 `npm run design:audit`（`scripts/audit-design-tokens.mjs` ratchet 守衛）並納入 `npm run verify`。
   - **第三期・展廳化＋詞庫＋資料庫四項**：(1) 展廳化呈現——結論（展品）先行、證據與原典在後，沉浸閱讀與克制留白全站落地（首頁／品牌／20 專館／塔羅子品牌／登入／法務頁），新增 `/pricing` 方案頁（公開路由 107→108）與 `ResultShareBar` 結果分享列；月相呈現統一走 astronomy-engine 實算（`src/lib/moonPhase.ts`）。(2) VerdictUnit 判詞身分證（`src/lib/verdictUnit.ts`：system/school/lens/timeScope/stance/confidence/source/eraNote/variants）＋全頁去重管線（`dedupeVerdicts`／`src/lib/utils/dedupeNarrative.ts`，總覽字卡已接）——不同流派並列、標明依據、不強制統一。(3) 跨派衝突劇本 14→30 組（`schoolConflictArbitrationDB`，共識／互補模板各 10 組），警示層句庫（塔羅／易經／奇門已掛三館）與分數基準說明句庫（`narrativeDiversificationDB`）。(4) 術語詞典擴至 454 詞（`plainGuides`）＋八字神煞 56 詞 hover，共 510 詞可查；台北時間與喜用神來源等呈現層工具（`src/lib/utils/taipeiTime.ts`、`src/lib/xiYongSource.ts`）統一口徑。
-  - **中期計畫**：資料庫後續（馬賽派塔羅視角、紫微四派對照、八字五派獨立句庫、占星三視角、時代語境庫、流日敘事）見 [`docs/DATABASE_ROADMAP.md`](./docs/DATABASE_ROADMAP.md)；紀律：不新增知識庫座（108 不變）、分歧標來源不強制統一、警示克制不恐嚇。法務營運主體（公司名稱／統編／登記地址）待 Lee 提供，`src/lib/legal.ts` 已標 TODO，未臆測填寫。
+  - **中期計畫**：資料庫後續（馬賽派塔羅視角、紫微四派對照、八字五派獨立句庫、占星三視角、時代語境庫、流日敘事）見 [`docs/DATABASE_ROADMAP.md`](../DATABASE_ROADMAP.md)；紀律：不新增知識庫座（108 不變）、分歧標來源不強制統一、警示克制不恐嚇。法務營運主體（公司名稱／統編／登記地址）待 Lee 提供，`src/lib/legal.ts` 已標 TODO，未臆測填寫。
 
 ## [12.281.0] - 2026-12-22
 ### Added
@@ -306,7 +306,7 @@
 ## [v12.246] — 2026-12-21
 - **導入 `mksglu/context-mode` 上下文工程實務與刻意決策登錄簿（`skills/context-mode-hygiene/SKILL.md`、`docs/DEVIATIONS.md`）**：
   - 新增第 15 套代理 Skill `context-mode-hygiene`（註冊於 `.agent/CATALOG.md`），落實 Think-in-Code 腳本過濾、16 KB 大檔讀取上限、FTS5/BM25 友善的標題分段寫作（`<= 4 KB`），並附註本機可選 `npx -y context-mode` MCP 設定與 ELv2 授權邊界。
-  - 借鏡 `context-mode` 的 `DEVIATIONS.md` 模式，建立 [`docs/DEVIATIONS.md`](./docs/DEVIATIONS.md) 集中記錄刻意設計決策（零 LLM、依賴精簡、移除自訂牌陣與開源顯示、OAuth Cookie 回跳），防止 AI 日後誤改既有決策。
+  - 借鏡 `context-mode` 的 `DEVIATIONS.md` 模式，建立 [`docs/DEVIATIONS.md`](../DEVIATIONS.md) 集中記錄刻意設計決策（零 LLM、依賴精簡、移除自訂牌陣與開源顯示、OAuth Cookie 回跳），防止 AI 日後誤改既有決策。
   - 同步更新 `AGENTS.md`、`.agent/rules/genshu-core.md`、`docs/README.md`、`ARCHITECTURE.md` 與自動快照 `docs/PROJECT_STATE.generated.md`。
 - **版本同步**：`package.json` 升版至 `12.1.236`，Service Worker 升版至 `v82`。
 
@@ -3523,7 +3523,7 @@
 
 ## [2026-12-13] — 全站品牌 CIS v1.2 深度精修（四階素箋標籤 × 五階字級 × 零色票殘影 × 延伸載體全面閉環）
 - **單一礦物色源與五階字體／四階標籤系統（`src/lib/palette.ts` + `globals.css` + `EditorialPrimitives.tsx`）**：建立 `GENSHU_PALETTE` 與 `MINERAL_ELEMENT_SWATCH` 單一色票真源；將全站 `pill-*` 柔化為 6% 礦物輕染與 24% 極細邊框，新增 Tier 0 素箋中性書簽 `.tag-neutral`、清晰獨立的扁平次要按鈕 `.btn-secondary`、底線頁籤 `.tab-underline-bar`，以及五階出版級字體（`.type-display` / `.type-heading` / `.type-body` / `.type-label` / `.type-meta`），並移除重複之 `.editorial-prose` 宣告。
-- **對外品牌載體與 PWA 圖示 100% 閉環**：以 `GENSHU` 礦物古色與扁平圓相太極向量重繪 [shareCardRenderer.ts](src/lib/engines/shareCardRenderer.ts)、[DestinyShareCardModal.tsx](src/components/common/DestinyShareCardModal.tsx)、[PersonalDossierPanel.tsx](src/components/panels/PersonalDossierPanel.tsx) 命格印卡、[reportExporter.ts](src/lib/reportExporter.ts)、[ProWorkbenchBar.tsx](src/components/common/ProWorkbenchBar.tsx)、[OnboardingGuide.tsx](src/components/common/OnboardingGuide.tsx)、[offline.html](public/offline.html) 與全新京都藍染圓相太極 PWA 圖示（`icon-512.png` / `icon-192.png` / `apple-touch-icon.png`）。
+- **對外品牌載體與 PWA 圖示 100% 閉環**：以 `GENSHU` 礦物古色與扁平圓相太極向量重繪 [shareCardRenderer.ts](../../src/lib/engines/shareCardRenderer.ts)、[DestinyShareCardModal.tsx](../../src/components/common/DestinyShareCardModal.tsx)、[PersonalDossierPanel.tsx](../../src/components/panels/PersonalDossierPanel.tsx) 命格印卡、[reportExporter.ts](../../src/lib/reportExporter.ts)、[ProWorkbenchBar.tsx](../../src/components/common/ProWorkbenchBar.tsx)、[OnboardingGuide.tsx](../../src/components/common/OnboardingGuide.tsx)、[offline.html](../../public/offline.html) 與全新京都藍染圓相太極 PWA 圖示（`icon-512.png` / `icon-192.png` / `apple-touch-icon.png`）。
 - **全站 50 檔去陰影、降字重、去盒中盒與零彩虹色票漂移**：首屏 `MasterOverviewPanel` 徹底分離按鈕與狀態標籤、`HumanManualCard` 改採京都 2×2 細線格線消滅盒中盒；全站清除最後 39 處硬編碼 Tailwind 彩虹色票（`BindruneStudio` / `KabbalahTree*`）、移除 133 處殘留 `shadow-*`、收斂 188 處 `font-extrabold` 至清雅 `font-bold`、消除 141 處 `<10px` 微字與 219 處浮腫大圓角；同步擴充 Test #35 鎖定全站 CIS 不變量（`35/35` 全數通過）。
 
 ## [2026-12-13] — `GENSHU · 天機玄樞` 礦物古色扁平 CIS v1.1（《素絹青墨》×《玄青黛夜》）
