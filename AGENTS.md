@@ -6,7 +6,7 @@ This file is the vendor-neutral canonical agent contract for Muse, Gemini, Curso
 
 ## 3-Step Onboarding
 
-1. **L0 Live Snapshot**: Read [`docs/PROJECT_STATE.generated.md`](./docs/PROJECT_STATE.generated.md) and [`docs/CODEBASE_MAP.generated.md`](./docs/CODEBASE_MAP.generated.md). Never guess counts. Never edit the 15 compatibility shims or `>1500L` files listed in the map without a filter script (`skills/context-mode-hygiene/SKILL.md`: no raw dumps >16 KB).
+1. **L0 Live Snapshot**: Read [`docs/PROJECT_STATE.generated.md`](./docs/PROJECT_STATE.generated.md) and [`docs/CODEBASE_MAP.generated.md`](./docs/CODEBASE_MAP.generated.md). Never guess counts. Never edit the 15 compatibility shims or `>1500L` files listed in the map without a filter script (`skills/context-mode-hygiene/SKILL.md`: no raw dumps >48 KB).
 2. **L1 Hard Invariants**: Read this file, then route the task via [`docs/AGENT_ROUTING.md`](./docs/AGENT_ROUTING.md). Nested contracts: [`src/lib/data/AGENTS.md`](./src/lib/data/AGENTS.md), [`src/lib/utils/AGENTS.md`](./src/lib/utils/AGENTS.md), [`src/lib/engines/AGENTS.md`](./src/lib/engines/AGENTS.md), [`src/lib/renderers/AGENTS.md`](./src/lib/renderers/AGENTS.md), [`src/components/AGENTS.md`](./src/components/AGENTS.md), [`src/app/api/AGENTS.md`](./src/app/api/AGENTS.md), [`src/features/tarot/AGENTS.md`](./src/features/tarot/AGENTS.md). Vendor-neutral start: this file (Muse / Codex / general agents). Thin pointers: [`GEMINI.md`](./GEMINI.md) (Gemini), [`.cursor/rules/genshu-core.mdc`](./.cursor/rules/genshu-core.mdc) (Cursor).
 3. **L2 Scoped Spec + Skill**: Load only the matching Skill Bundle from [`.agent/CATALOG.md`](./.agent/CATALOG.md) and one domain spec from [`docs/README.md`](./docs/README.md). Retrieve first: `npm run rag -- "<keywords>"`. No hit = unrecorded; never fabricate from memory.
 
@@ -43,7 +43,7 @@ This file is the vendor-neutral canonical agent contract for Muse, Gemini, Curso
 
 `npm run map:sync` regenerates [`docs/CODEBASE_MAP.generated.md`](./docs/CODEBASE_MAP.generated.md); `npm run map:check` fails on drift.
 
-`npm run build` is the Next.js production compile. `npm run test:e2e` is Playwright Desktop·Yang + Mobile·Yang (39 routes each) + Desktop·Yin sample (16 routes).
+`npm run build` is the Next.js production compile. `npm run test:e2e` is Playwright Desktop·Yang + Mobile·Yang (40 routes each) + Desktop·Yin sample (16 routes) + 5 interactive flows (101 checks total).
 
 Offline KB manifest: never hand-edit `src/lib/data/kbManifest.generated.ts`. Run `node scripts/sync-knowledge-db.mjs --manifest-only` (full `npm run kb:sync` needs `GITHUB_TOKEN` or `gh auth`).
 

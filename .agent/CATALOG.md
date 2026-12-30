@@ -21,7 +21,7 @@
 | `i18n-and-offline-storage` | [`skills/i18n-and-offline-storage/SKILL.md`](../skills/i18n-and-offline-storage/SKILL.md) | i18n & IndexedDB | Planning `en`/`ja` localization (`i18next`/`next-intl`), Dexie.js offline storage, or SW cache versioning |
 | `design-engineering-motion` | [`skills/design-engineering-motion/SKILL.md`](../skills/design-engineering-motion/SKILL.md) | Motion & Craft | Auditing/building transitions (`<= 300ms`), GPU-only transforms, hover isolation, or gesture craft (`emilkowalski/skills`) |
 | `surgical-tdd-workflow` | [`skills/surgical-tdd-workflow/SKILL.md`](../skills/surgical-tdd-workflow/SKILL.md) | Surgical Diff & TDD | Planning multi-file features, minimal diffs, Red/Green TDD, and Skills+Hooks gates (`mattpocock/skills` × `andrej-karpathy-skills`) |
-| `context-mode-hygiene` | [`skills/context-mode-hygiene/SKILL.md`](../skills/context-mode-hygiene/SKILL.md) | Context Engineering | Auditing >16 KB files/DBs, Think-in-Code scripts, FTS5/BM25-friendly docs, `docs/DEVIATIONS.md`, or local `context-mode` MCP |
+| `context-mode-hygiene` | [`skills/context-mode-hygiene/SKILL.md`](../skills/context-mode-hygiene/SKILL.md) | Context Engineering | Auditing >48 KB files/DBs, Think-in-Code scripts, FTS5/BM25-friendly docs, `docs/DEVIATIONS.md`, or local `context-mode` MCP |
 
 ## 2. Role-Based Skill Bundles (Load by Task Type)
 

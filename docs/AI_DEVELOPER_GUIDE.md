@@ -99,7 +99,7 @@ Gate selection is in [`AGENTS.md`](../AGENTS.md). Suite focus:
 | `scripts/tests/04-editorial-guards.mjs` | CIS tokens, Zero-Emoji, 5-slot dock, Layer DAG, anti-boilerplate |
 | `scripts/tests/05-golden-and-fuzz.mjs` | 12-case astronomical golden benchmark + 100-chart fuzz |
 | `npm run tarot:audit` / `sync:audit` / `docs:check` / `map:check` | Tarot banks, SEO SSOT, AUTO-SYNC docs, codebase map |
-| `npm run test:e2e` | Playwright Desktop·Yang／Mobile·Yang 各 39 routes＋Desktop·Yin 抽樣 16 routes |
+| `npm run test:e2e` | Playwright Desktop·Yang／Mobile·Yang 各 40 routes＋Desktop·Yin 抽樣 16 routes＋5 條互動流程（合計 101 項） |
 
 ---
 
