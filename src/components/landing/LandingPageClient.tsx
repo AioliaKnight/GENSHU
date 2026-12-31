@@ -311,7 +311,7 @@ export function LandingPageClient() {
         maxWidthClass="max-w-6xl"
         zIndexClass="z-40"
         left={
-          <Link href="/" className="flex min-h-[40px] items-center shrink-0 group touch-manipulation">
+          <Link href="/" className="genshu-brand-transition flex min-h-[40px] items-center shrink-0 group touch-manipulation">
             <BrandLockup size="md" variant="seal" interactive />
           </Link>
         }

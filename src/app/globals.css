@@ -3651,17 +3651,48 @@ html.theme-ink .mascot-scene-yang { visibility: hidden; }
 .genshu-hero-term-name { white-space: nowrap; flex-shrink: 0; font-family: "LXGW WenKai TC Genshu", var(--font-serif, 'Noto Serif TC', serif); font-size: clamp(20px, 5.4vw, 28px); font-weight: 400; letter-spacing: .28em; filter: url("#genshu-ink-splash-soft"); }
 .genshu-hero-term-line { font-size: 12.5px; letter-spacing: .08em; opacity: .96; }
 
+/* Route-change enter transition (src/app/template.tsx remounts per
+   navigation). One restrained fade on the shared page-duration/settle
+   tokens; no transform on phones, where a transformed ancestor would
+   re-anchor the fixed bottom dock to the wrapper for the whole fade.
+   Desktop adds the same 8px rise as tabEnter. Fill is backwards only, so
+   no transform or opacity is retained after the entrance settles. */
+@keyframes pageEnter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes pageEnterRise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.animate-page-enter {
+  animation: pageEnter var(--dur-page) var(--ease-genshu-settle) backwards;
+}
+@media (min-width: 768px) {
+  .animate-page-enter {
+    animation-name: pageEnterRise;
+  }
+}
+
 /* View Transitions: page continuity, at most one named element (hero wordmark).
    Unsupported browsers simply navigate without animation. */
 @view-transition { navigation: auto; }
 /* No root crossfade: the fixed dock/header live in the root snapshot, so
    fading root makes the navigation vanish on every page change (iOS Safari).
-   Continuity is carried by the single named wordmark only. */
+   Continuity is carried by the single named wordmark only. The landing
+   masthead lockup carries the same name as the /home hero wordmark
+   (.genshu-hero-wordmark) so cross-document navigations can morph between
+   them; the two never coexist in one document. */
+.genshu-brand-transition { view-transition-name: genshu-brand; }
+::view-transition-group(genshu-brand) {
+  animation-duration: var(--dur-page);
+  animation-timing-function: var(--ease-genshu-settle);
+}
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
   /* Movement becomes a short fade; feedback itself stays. */
-  .animate-scroll-reveal, .animate-tab-enter { animation: modal-fade-only var(--dur-menu-exit) ease both; }
+  .animate-scroll-reveal, .animate-tab-enter, .animate-page-enter { animation: modal-fade-only var(--dur-menu-exit) ease both; }
   .btn-tactile:active:not(:disabled) { transform: none; opacity: 0.82; }
 }
 
