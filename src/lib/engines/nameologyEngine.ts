@@ -1,6 +1,7 @@
 import { Solar } from "lunar-typescript";
 import { toTraditionalDaoistText } from "../data/daoistMetaphysicsDB";
 import { composeNameologyAdvice, composeNameologyBaziSummary } from "../data/multiPageNarrativeDB";
+import { composeNameologyVerdictProse } from "./classicalProseComposer";
 import type {
   DailyXiaoLiuRen,
   ElementName,
@@ -508,7 +509,7 @@ export function analyzeNameology(
       : "";
 
   const nameSeed = `${clean}|${sanCai}|${totalScore}|${xiYong.join(",")}`;
-  const baziMatchSummary = composeNameologyBaziSummary({
+  const rawBaziMatchSummary = composeNameologyBaziSummary({
     seed: nameSeed,
     clean,
     isCompound,
@@ -520,6 +521,12 @@ export function analyzeNameology(
     xiYong,
     totalScore,
     verifyNote,
+  });
+  const baziMatchSummary = composeNameologyVerdictProse({
+    seed: nameSeed,
+    score: totalScore,
+    sanCaiLuck: sanCai125.luck,
+    baseSummary: rawBaziMatchSummary,
   });
 
   const formerNote = formerName?.trim()

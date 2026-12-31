@@ -21,6 +21,7 @@ import type {
 
 import { ELDER_FUTHARK_24 } from "../data/runesElderFutharkDB";
 import { mulberry32 } from "../utils/mathCore";
+import { composeRuneVerdictProse } from "./classicalProseComposer";
 export { ELDER_FUTHARK_24 };
 
 // Deterministic xmur3 + mulberry32 CSPRNG (auditable & reproducible like oraclebone)
@@ -358,10 +359,15 @@ function buildRuneSpreadResult(params: {
 
   const lead = drawn[0];
   const finalRune = drawn[drawn.length - 1];
-  const synthesisVerdict =
-    params.spreadId === "single"
-      ? `單符抽得【${lead.rune.glyph} ${lead.rune.nameZh}（${lead.orientation}）】。${aettThemeMap[dominantAett]} ${lead.activePlain}`
-      : `本陣由${aettThemeMap[dominantAett]} 起手為【${lead.rune.glyph} ${lead.rune.nameZh}（${lead.orientation}）】，終局收束於【${finalRune.rune.glyph} ${finalRune.rune.nameZh}（${finalRune.orientation}）】${merkstaveCount > 0 ? `（含 ${merkstaveCount} 枚 Merkstave 逆位提醒先補齊細節風控）` : "（全陣無逆位阻滯，氣流清澈順暢）"}。`;
+  const synthesisVerdict = composeRuneVerdictProse({
+    seed: `${seed}|${params.spreadId}|${lead.rune.id}|${finalRune.rune.id}|${merkstaveCount}`,
+    spreadId: params.spreadId,
+    aettTheme: aettThemeMap[dominantAett],
+    leadLabel: `${lead.rune.glyph} ${lead.rune.nameZh}（${lead.orientation}）`,
+    leadPlain: lead.activePlain,
+    finalLabel: `${finalRune.rune.glyph} ${finalRune.rune.nameZh}（${finalRune.orientation}）`,
+    merkstaveCount,
+  });
 
   const actionChecklist = Array.from(
     new Set(drawn.map((d) => `${d.rune.glyph} ${d.rune.nameEn}：${d.rune.actionAdvice}`))

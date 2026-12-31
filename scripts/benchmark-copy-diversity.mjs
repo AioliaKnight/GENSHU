@@ -50,6 +50,10 @@ const { synthesizePalaceReading } = await import("../src/lib/data/ziweiSynthesis
 const { calculateCompatibility } = await import("../src/lib/engines/compatibilityEngine.ts");
 const { buildLivingChartVernacularBrief } = await import("../src/lib/engines/living-chart/livingChartVernacularEngine.ts");
 const { calculateBazi } = await import("../src/lib/engines/baziEngine.ts");
+const { castRunes } = await import("../src/lib/engines/runesEngine.ts");
+const { analyzeHexagramStructure } = await import("../src/lib/engines/ichingStructureEngine.ts");
+const { detectVedicYogas } = await import("../src/lib/engines/vedicYogaAndCompatEngine.ts");
+const { analyzeZiWeiChartPosture } = await import("../src/lib/engines/ziweiChartPostureEngine.ts");
 
 function charts() {
   const rows = [];
@@ -119,12 +123,47 @@ function collectOnce() {
   const overviewSentences = [];
   const bannedHits = [];
   const suffixHits = { old: 0, anyWindow: 0 };
+  const mechanicalPrefixRe = /不必重講性格全貌|先記住[^，。]{2,20}，再看這句|可核對重點是|會更具體/g;
+  let mechanicalPrefixHits = 0;
+  let longWallParagraphCount = 0;
+  let intraChartEchoTotal = 0;
+  const hdSet = new Set();
+  const runeSet = new Set();
+  const nameSet = new Set();
+  const ichingSet = new Set();
+  const vedicSet = new Set();
+  const ziweiPostureSet = new Set();
   const chartRows = charts();
   const snapshots = [];
 
   for (let i = 0; i < chartRows.length; i++) {
     const input = chartRows[i];
     const res = runUnifiedAnalysis(input);
+    const chBodies = res.masterSynthesis.chapters.map((c) => c.body);
+    const actBodies = (res.masterSynthesis.fourActNarrative?.acts || []).map((a) => a.body);
+    const letterParagraphs = res.masterSynthesis.fourActNarrative?.everydayStory?.paragraphs || [];
+    const pageTexts = [...chBodies, ...actBodies, ...letterParagraphs, res.crossVerification.executiveSummary];
+    const pageCorpus = pageTexts.join("\n");
+    mechanicalPrefixHits += (pageCorpus.match(mechanicalPrefixRe) || []).length;
+    for (const b of [...chBodies, ...actBodies]) {
+      if (b.length > 380) longWallParagraphCount += 1;
+    }
+    const seenOnPage = new Set();
+    for (const s of sentencesOf(pageCorpus)) {
+      const k = s.replace(/[\s，。、；：！？「」『』（）()·・—\-]/g, "");
+      if (k.length >= 14) {
+        if (seenOnPage.has(k)) intraChartEchoTotal += 1;
+        seenOnPage.add(k);
+      }
+    }
+    if (i < 20) {
+      hdSet.add(`${res.humanDesign.typePlainGuide}|${res.humanDesign.authorityExplain}`);
+      runeSet.add(castRunes({ spreadId: "three_time", question: `基準${i}`, seed: `rune-bench-${input.date}-${i}` }).synthesisVerdict);
+      nameSet.add(res.nameology.baziMatchSummary);
+      ichingSet.add(analyzeHexagramStructure((i * 3) % 64 + 1).leadershipLesson);
+      vedicSet.add(detectVedicYogas(res.natalChart, undefined, input.date).summary);
+      ziweiPostureSet.add(analyzeZiWeiChartPosture(res.ziwei).annualPosture.guidance);
+    }
     const corpus = [
       ...res.masterSynthesis.chapters.map((c) => c.body),
       res.masterSynthesis.plainTextBrief,
@@ -285,6 +324,17 @@ function collectOnce() {
       uniqueRatioQimen: ratioOf(qimenSentences),
       uniqueRatioZiwei: ratioOf(ziweiSentences),
       uniqueRatioCompat: ratioOf(compatSentences),
+      intraChartEchoAvg: Number((intraChartEchoTotal / chartRows.length).toFixed(2)),
+      mechanicalPrefixHits,
+      longWallParagraphCount,
+      extended6EnginesUnique: {
+        humanDesign: hdSet.size,
+        runes: runeSet.size,
+        nameology: nameSet.size,
+        iching: ichingSet.size,
+        vedic: vedicSet.size,
+        ziweiPosture: ziweiPostureSet.size,
+      },
       bannedHits: bannedHits.length,
     },
     snapshots,
@@ -316,6 +366,7 @@ if (report.uniqueCompatNarratives < 20) failures.push("Compatibility narratives 
 if (report.uniqueLivingNarratives < 16) failures.push("Living Chart narratives must stay diverse across 40 charts");
 if (!deterministic) failures.push("Re-running the benchmark must produce byte-identical snapshots");
 if (report.bannedHits > 0) failures.push(`Banned phrases found: ${first.bannedHits.slice(0, 8).join(", ")}`);
+if (report.mechanicalPrefixHits > 0) failures.push(`Mechanical wrapper prefixes found: ${report.mechanicalPrefixHits}`);
 
 if (failures.length) {
   for (const line of failures) console.error(line);
