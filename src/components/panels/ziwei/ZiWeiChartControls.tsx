@@ -104,9 +104,9 @@ export function ZiWeiChartControls({
         >
           {(
             [
-              ["natal", "本命原局"],
-              ["decadal", "大限疊宮"],
-              ["yearly", `${ziwei.targetYearInfo.year}流年`],
+              ["natal", "看天生（本命）"],
+              ["decadal", "看十年（大限）"],
+              ["yearly", `看今年（${ziwei.targetYearInfo.year}）`],
             ] as const
           ).map(([k, lbl]) => (
             <button
@@ -118,7 +118,7 @@ export function ZiWeiChartControls({
                 else if (k === "yearly") onSelectPalace(yearlyMingIdx);
                 else onSelectPalace(mingIdx);
               }}
-              className={`min-h-[40px] px-3 rounded-full font-semibold whitespace-nowrap transition-colors cursor-pointer touch-manipulation ${
+              className={`min-h-[40px] px-3 rounded-full font-medium whitespace-nowrap transition-colors cursor-pointer touch-manipulation ${
                 layerMode === k
                   ? "btn-imperial"
                   : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -135,7 +135,7 @@ export function ZiWeiChartControls({
             onClick={onToggleFlyingStars}
             aria-pressed={showFlyingStars}
             title="點亮目前選中宮位天干飛化出的祿權科忌落宮"
-            className={`min-h-[40px] px-3 rounded-full text-xs font-semibold border cursor-pointer touch-manipulation transition-colors inline-flex items-center gap-1 ${
+            className={`min-h-[40px] px-3 rounded-full text-xs font-medium border cursor-pointer touch-manipulation transition-colors inline-flex items-center gap-1 ${
               showFlyingStars
                 ? "pill-cinnabar border-[var(--accent-cinnabar)]/50"
                 : "surface-card border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -150,13 +150,30 @@ export function ZiWeiChartControls({
           <button
             type="button"
             onClick={onOpenSheet}
-            className="md:hidden min-h-[40px] px-3 rounded-full text-xs font-semibold pill-gold inline-flex items-center gap-1 cursor-pointer touch-manipulation"
+            className="md:hidden min-h-[40px] px-3 rounded-full text-xs font-medium pill-gold inline-flex items-center gap-1 cursor-pointer touch-manipulation"
           >
             <Expand className="w-3.5 h-3.5 shrink-0" />
             詳解
           </button>
         </div>
       </div>
+
+      {/* Contextual 1-line plain hint */}
+      {layerMode === "decadal" && (
+        <p className="text-[12.5px] text-[var(--text-muted)] px-1 leading-[1.65]">
+          目前切換到「十年大限」視角，每個宮位都會標上這十年扮演的角色，也可在下方選擇不同十年。
+        </p>
+      )}
+      {layerMode === "yearly" && (
+        <p className="text-[12.5px] text-[var(--text-muted)] px-1 leading-[1.65]">
+          目前切換到「{ziwei.targetYearInfo.year}流年」視角，看看今年的生活重心與機會落在哪些宮位。
+        </p>
+      )}
+      {showFlyingStars && layerMode === "natal" && (
+        <p className="text-[12.5px] text-[var(--text-muted)] px-1 leading-[1.65]">
+          已開啟飛星連線：從目前選中的【{shortPalaceLabel(activePalace.name)}】出發，箭頭會指出祿、權、科、忌四股能量飛往哪裡。
+        </p>
+      )}
 
       {/* INTERACTIVE 10-YEAR DECADAL TIMELINE (always shown when in decadal layer) */}
       {layerMode === "decadal" && (
@@ -263,7 +280,7 @@ export function ZiWeiChartControls({
                       type="button"
                       title={`中州派${lbl}（${tip}）`}
                       onClick={() => onSwitchPlate(k)}
-                      className={`min-h-[40px] px-3.5 rounded-full font-semibold whitespace-nowrap transition-colors cursor-pointer touch-manipulation flex items-center gap-1 ${
+                      className={`min-h-[40px] px-3.5 rounded-full font-medium whitespace-nowrap transition-colors cursor-pointer touch-manipulation flex items-center gap-1 ${
                         plateMode === k
                           ? "btn-imperial"
                           : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -271,7 +288,7 @@ export function ZiWeiChartControls({
                     >
                       <span>{lbl}</span>
                       {isRec && (
-                        <span className="px-1.5 py-0.5 rounded text-xs leading-none pill-gold font-semibold whitespace-nowrap">
+                        <span className="px-1.5 py-0.5 rounded text-xs leading-none pill-gold font-medium whitespace-nowrap">
                           推
                         </span>
                       )}
@@ -291,7 +308,7 @@ export function ZiWeiChartControls({
                 <button
                   type="button"
                   onClick={() => onSwitchPlate("heaven")}
-                  className="min-h-[40px] px-3 rounded-full btn-secondary text-xs font-semibold cursor-pointer touch-manipulation"
+                  className="min-h-[40px] px-3 rounded-full btn-secondary text-xs font-medium cursor-pointer touch-manipulation"
                 >
                   切回天盤
                 </button>
@@ -310,7 +327,7 @@ export function ZiWeiChartControls({
                     key={pal.name}
                     type="button"
                     onClick={() => onSelectPalace(pal.index)}
-                    className={`min-h-[40px] px-3 rounded-full text-xs font-semibold cursor-pointer touch-manipulation flex items-center gap-1 border transition-colors ${
+                    className={`min-h-[40px] px-3 rounded-full text-xs font-medium cursor-pointer touch-manipulation flex items-center gap-1 border transition-colors ${
                       isSel
                         ? "btn-imperial border-transparent"
                         : isSF
@@ -341,7 +358,7 @@ export function ZiWeiChartControls({
               >
                 {(
                   [
-                    ["compact", "精簡"],
+                    ["compact", "精簡（推薦）"],
                     ["standard", "含雜曜"],
                     ["full", "全曜神煞"],
                   ] as const
@@ -350,7 +367,7 @@ export function ZiWeiChartControls({
                     key={mode}
                     type="button"
                     onClick={() => onSetDensityMode(mode)}
-                    className={`min-h-[40px] px-3 rounded-full font-semibold cursor-pointer touch-manipulation transition-colors ${
+                    className={`min-h-[40px] px-3 rounded-full font-medium cursor-pointer touch-manipulation transition-colors ${
                       densityMode === mode
                         ? "btn-imperial"
                         : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -402,7 +419,7 @@ export function ZiWeiChartControls({
                   key={opt.key}
                   type="button"
                   onClick={() => onSetHighlightFilter(opt.key)}
-                  className={`min-h-[40px] px-3 rounded-full font-semibold border cursor-pointer touch-manipulation transition-colors ${
+                  className={`min-h-[40px] px-3 rounded-full font-medium border cursor-pointer touch-manipulation transition-colors ${
                     highlightFilter === opt.key
                       ? "btn-imperial border-transparent"
                       : "surface-card border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"

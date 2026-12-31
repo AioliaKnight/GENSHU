@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
+import Link from "next/link";
 import type { ZiWeiResult } from "@/lib/types";
 import { MotionStaggerGrid, MotionStaggerItem } from "@/components/common/MotionPrimitives";
 import { ClassicalProseBlock } from "@/components/common/ClassicalProseBlock";
@@ -16,6 +17,7 @@ import { buildTaiweiDeepCanonViews } from "@/lib/engines/classicalProseComposer"
 import { findZiweiQintianInsights } from "@/lib/data/ziweiQintianZihuaModernDB";
 import { buildPalaceXingXingFuBrief } from "@/lib/data/ziweiXingXingFuDB";
 import { matchZiWeiXuanWeiCanons } from "@/lib/data/ziweiXuanWeiCanonDB";
+import { evaluateZiWei83Patterns } from "@/lib/data/ziwei83PatternsDB";
 
 export interface ZiWeiClassicsTabProps {
   ziwei: ZiWeiResult;
@@ -32,8 +34,10 @@ export function ZiWeiClassicsTab({
 }: ZiWeiClassicsTabProps) {
   const [classicFilter, setClassicFilter] = useState<string>("全部");
   const [classicLens, setClassicLens] = useState<
-    "verses" | "dual24" | "zhongzhou" | "xuanwei_xing"
-  >("verses");
+    "patterns83" | "verses" | "dual24" | "zhongzhou" | "xuanwei_xing"
+  >("patterns83");
+
+  const matchedPatterns83 = useMemo(() => evaluateZiWei83Patterns(ziwei), [ziwei]);
 
   const dualStarAudit = useMemo(
     () => dualStarAuditProp ?? auditZiweiDualStars(ziwei.palaces),
@@ -84,9 +88,22 @@ export function ZiWeiClassicsTab({
           <button
             type="button"
             role="tab"
+            aria-selected={classicLens === "patterns83"}
+            onClick={() => setClassicLens("patterns83")}
+            className={`min-h-[40px] px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer touch-manipulation transition-all ${
+              classicLens === "patterns83"
+                ? "btn-imperial"
+                : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
+            }`}
+          >
+            古典 83 格局核驗（{matchedPatterns83.length}）
+          </button>
+          <button
+            type="button"
+            role="tab"
             aria-selected={classicLens === "verses"}
             onClick={() => setClassicLens("verses")}
-            className={`min-h-[40px] px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer touch-manipulation transition-all ${
+            className={`min-h-[40px] px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer touch-manipulation transition-all ${
               classicLens === "verses"
                 ? "btn-imperial"
                 : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -99,7 +116,7 @@ export function ZiWeiClassicsTab({
             role="tab"
             aria-selected={classicLens === "dual24"}
             onClick={() => setClassicLens("dual24")}
-            className={`min-h-[40px] px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer touch-manipulation transition-all ${
+            className={`min-h-[40px] px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer touch-manipulation transition-all ${
               classicLens === "dual24"
                 ? "btn-imperial"
                 : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -135,6 +152,81 @@ export function ZiWeiClassicsTab({
           </button>
         </div>
       </div>
+
+      {classicLens === "patterns83" && (
+        <div className="space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span className="text-[var(--text-muted)]">
+              以你的本命原局對照古典 83 格局條件，同步檢查「成格、破格煞忌與現代救應做法」：
+            </span>
+            <Link
+              href="/wiki?tab=patterns"
+              className="inline-flex min-h-[40px] items-center text-xs font-medium tone-brand hover:underline touch-manipulation"
+            >
+              瀏覽完整 83 格百科圖譜 ▸
+            </Link>
+          </div>
+
+          {matchedPatterns83.length > 0 ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+              {matchedPatterns83.map((pat) => {
+                const stPill =
+                  pat.status === "純格成局"
+                    ? "pill-jade"
+                    : pat.status === "險格警訊"
+                    ? "pill-cinnabar"
+                    : pat.status === "帶煞有破" || pat.status === "空劫折損"
+                    ? "pill-gold"
+                    : "pill-indigo";
+                const patternHref = pat.id ? `/wiki/pattern-${pat.id.toLowerCase()}` : "/wiki";
+                return (
+                  <article
+                    key={pat.id}
+                    className="surface-card rounded-lg p-3.5 border border-[var(--border-subtle)] space-y-2"
+                  >
+                    <div className="flex items-center justify-between gap-2 flex-wrap">
+                      <div className="flex items-center gap-1.5 flex-wrap">
+                        <Link
+                          href={patternHref}
+                          className="inline-flex min-h-[40px] items-center font-serif-editorial font-medium text-[14px] text-[var(--text-main)] hover:text-[var(--accent-brand)] touch-manipulation"
+                        >
+                          {pat.name}
+                        </Link>
+                        <span className={`tag-slip text-[length:var(--type-meta)] font-medium ${stPill}`}>
+                          {pat.status}
+                        </span>
+                      </div>
+                      <span className="text-[length:var(--type-meta)] text-[var(--text-muted)]">
+                        {pat.source}
+                      </span>
+                    </div>
+                    <p className="text-[13px] tone-jade leading-[1.8]">
+                      救應解方：{pat.remedyGuidance}
+                    </p>
+                    {pat.brokenBy.length > 0 && (
+                      <div className="text-[12px] tone-cinnabar font-medium">
+                        破格煞忌：{pat.brokenBy.join("、")}
+                      </div>
+                    )}
+                    <details className="pt-1 border-t border-[var(--border-subtle)]/50">
+                      <summary className="text-xs text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer select-none py-1 min-h-[40px] inline-flex items-center">
+                        查看古書原文
+                      </summary>
+                      <p className="text-[12.5px] leading-[1.75] text-[var(--text-muted)] font-serif-editorial pt-1">
+                        「{pat.verse}」
+                      </p>
+                    </details>
+                  </article>
+                );
+              })}
+            </div>
+          ) : (
+            <p className="text-[13px] text-[var(--text-muted)] py-3 leading-[1.75]">
+              此盤不落入極端古典奇格或險格，屬於穩健均衡的結構，建議直接參考「星盤與宮位白話」的主星組合。
+            </p>
+          )}
+        </div>
+      )}
 
       {classicLens === "verses" && (
         <div className="space-y-3">

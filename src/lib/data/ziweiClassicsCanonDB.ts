@@ -25,6 +25,8 @@ export interface ZiWeiClassicVerseEntry {
   forbidStars?: string[];
   /** Optional: all requiredMainStars must co-occupy the exact same palace (同宮) within SanFang */
   requireSamePalace?: boolean;
+  /** Optional: requires 化忌 or 擎羊／天刑 in adjacent/SanFang palaces (e.g. 天相夾忌) */
+  requireJiOrPenalty?: boolean;
   plainMeaning: string;
   modernAdvice: string;
 }
@@ -412,7 +414,7 @@ export const ZIWEI_CLASSICS_36_DB: ZiWeiClassicVerseEntry[] = [
   },
   {
     id: "zw-moon-mood",
-    name: "太陰藏憂・防內耗拖延",
+    name: "太陰藏憂・防多慮拖延",
     category: "骨髓警戒局",
     sourceBook: "《紫微斗數全書・太微賦》",
     originalVerse: "太陰柔靜重情，失輝或逢忌則多愁善感，宜向陽舒展。",
@@ -429,6 +431,7 @@ export const ZIWEI_CLASSICS_36_DB: ZiWeiClassicVerseEntry[] = [
     originalVerse: "天相為印星，逢刑忌夾則受制於人，宜守原則底線。",
     requiredMainStars: ["天相"],
     matchMode: "sanfang_all",
+    requireJiOrPenalty: true,
     plainMeaning: "重形象、重和諧、擅長幫人圓場，但有時會因不好意思拒絕而接下吃虧條件。",
     modernAdvice: "練習溫和而堅定地說「不」，核心原則寫進規範裡，印星威信反而更受尊重。",
   },
@@ -465,19 +468,35 @@ export function matchZiWeiClassicalVerses(palaces: ZiWeiPalaceView[]): {
 
   const cleanStar = (s: string) =>
     (s || "").replace(/[（(].*?[）)]/g, "").replace(/[化祿權科忌].*$/, "").trim();
-  const mingStars = (mingPalace?.majorStars || []).map((st) => cleanStar(st.name));
+  const nativeMingStars = (mingPalace?.majorStars || [])
+    .filter((st) => !st.borrowed)
+    .map((st) => cleanStar(st.name));
+  const mingStars =
+    nativeMingStars.length > 0
+      ? nativeMingStars
+      : (mingPalace?.majorStars || []).map((st) => cleanStar(st.name));
   const sanfangSet = new Set<string>();
+  let hasSanFangJiOrPenalty = false;
   for (const idx of sanfangIndices) {
     const p = palaces[idx];
     if (!p) continue;
-    for (const st of [...(p.majorStars || []), ...(p.minorStars || [])]) {
-      sanfangSet.add(cleanStar(st.name));
+    for (const st of [
+      ...(p.majorStars || []).filter((m) => !m.borrowed),
+      ...(p.minorStars || []),
+    ]) {
+      const cname = cleanStar(st.name);
+      sanfangSet.add(cname);
+      if (st.mutagen === "忌" || cname === "擎羊" || cname === "天刑") {
+        hasSanFangJiOrPenalty = true;
+      }
     }
     for (const adj of p.adjectiveStars || []) {
-      sanfangSet.add(cleanStar(adj));
+      const cname = cleanStar(adj);
+      sanfangSet.add(cname);
+      if (cname === "天刑") hasSanFangJiOrPenalty = true;
     }
   }
-  const mingSet = new Set(mingStars);
+  const mingSet = new Set(nativeMingStars);
 
   const mingBranch = mingPalace?.earthlyBranch || "";
   const matched = ZIWEI_CLASSICS_36_DB.filter((entry) => {
@@ -490,12 +509,15 @@ export function matchZiWeiClassicalVerses(palaces: ZiWeiPalaceView[]): {
     if (entry.requiredAnyStars && !entry.requiredAnyStars.some((s) => sanfangSet.has(s))) {
       return false;
     }
+    if (entry.requireJiOrPenalty && !hasSanFangJiOrPenalty) {
+      return false;
+    }
     if (entry.requireSamePalace) {
       const samePalaceFound = sanfangIndices.some((idx) => {
         const p = palaces[idx];
         if (!p) return false;
         const pStars = new Set([
-          ...(p.majorStars || []).map((st) => cleanStar(st.name)),
+          ...(p.majorStars || []).filter((m) => !m.borrowed).map((st) => cleanStar(st.name)),
           ...(p.minorStars || []).map((st) => cleanStar(st.name)),
         ]);
         return entry.requiredMainStars.every((s) => pStars.has(s));

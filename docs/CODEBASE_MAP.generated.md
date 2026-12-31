@@ -31,7 +31,7 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 
 | File | Lines |
 | :--- | ---: |
-| `scripts/tests/01-classic-engines.mjs` | 3717 |
+| `scripts/tests/01-classic-engines.mjs` | 3846 |
 | `src/app/globals.css` | 3930 |
 | `src/components/home/AppHomeClient.tsx` | 2053 |
 | `src/components/home/CompanionDockCard.tsx` | 1956 |
@@ -176,11 +176,11 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `src/lib/engines/vedicYogaAndCompatEngine.ts` | 788 | — | 8 | `scripts/tests/01-classic-engines.mjs`, `scripts/tests/03-api-and-routes.mjs`, `src/components/panels/astro/AstroPatternsAndProfectionCard.tsx`, `src/components/panels/astro/VedicTarabalaCard.tsx` | `src/components/panels/astro/AstroPatternsAndProfectionCard.tsx`, `src/components/panels/astro/VedicTarabalaCard.tsx`, `src/components/panels/compat/VedicAndHdCompatSection.tsx` | `scripts/tests/01-classic-engines.mjs`, `scripts/tests/03-api-and-routes.mjs` |
 | `src/lib/engines/xuankongAndBazhaiEngine.ts` | 340 | — | 4 | `scripts/tests/01-classic-engines.mjs`, `src/components/home-direction/HomeDirectionTool.tsx`, `src/components/panels/fengshui/XuanKongBaZhaiCard.tsx`, `src/lib/engines/index.ts` | `src/components/panels/fengshui/XuanKongBaZhaiCard.tsx` | `scripts/tests/01-classic-engines.mjs` |
 | `src/lib/engines/yangzhaiGuaEngine.ts` | 135 | — | 3 | `scripts/tests/01-classic-engines.mjs`, `src/components/panels/fengshui/YangzhaiGuaCard.tsx`, `src/lib/engines/index.ts` | `src/components/panels/fengshui/YangzhaiGuaCard.tsx` | `scripts/tests/01-classic-engines.mjs` |
-| `src/lib/engines/ziweiChartPostureEngine.ts` | 374 | — | 2 | `scripts/tests/01-classic-engines.mjs`, `src/components/panels/ziwei/ZiWeiChartPostureCard.tsx` | `src/components/panels/ziwei/ZiWeiChartPostureCard.tsx` | `scripts/tests/01-classic-engines.mjs` |
-| `src/lib/engines/ziweiEngine.ts` | 600 | — | 9 | `scripts/tests/01-classic-engines.mjs`, `scripts/tests/05-golden-and-fuzz.mjs`, `src/components/night/NightBusiness.tsx`, `src/lib/engines/baziMultiYearEventEngine.ts` | — | `scripts/tests/01-classic-engines.mjs`, `scripts/tests/05-golden-and-fuzz.mjs` |
-| `src/lib/engines/ziweiFlyingStarMasterEngine.ts` | 715 | — | 13 | `scripts/tests/01-classic-engines.mjs`, `src/components/panels/ziwei/ZiWeiChartPostureCard.tsx`, `src/components/panels/ziwei/ZiWeiClassicsAndSiHuaSection.tsx`, `src/components/panels/ziwei/ZiWeiFlyingTimingTab.tsx` | `src/components/panels/ziwei/ZiWeiChartPostureCard.tsx`, `src/components/panels/ziwei/ZiWeiClassicsAndSiHuaSection.tsx`, `src/components/panels/ziwei/ZiWeiFlyingTimingTab.tsx`, `src/components/panels/ziwei/ZiWeiPalaceInspector.tsx` | `scripts/tests/01-classic-engines.mjs` |
-| `src/lib/engines/ziweiHoroscopeEngine.ts` | 390 | — | 9 | `scripts/tests/01-classic-engines.mjs`, `scripts/tests/05-golden-and-fuzz.mjs`, `src/components/panels/living-chart/LivingImmersiveJourney.tsx`, `src/components/panels/ziwei/ZiWeiMonthlyHoroscopeCard.tsx` | `src/components/panels/living-chart/LivingImmersiveJourney.tsx`, `src/components/panels/ziwei/ZiWeiMonthlyHoroscopeCard.tsx`, `src/components/panels/ziwei/ZiWeiPalaceInspector.tsx`, `src/components/panels/ziwei/ZiWeiTimingHub.tsx` | `scripts/tests/01-classic-engines.mjs`, `scripts/tests/05-golden-and-fuzz.mjs` |
-| `src/lib/engines/ziweiStressHeatmapEngine.ts` | 190 | — | 4 | `scripts/tests/01-classic-engines.mjs`, `src/components/panels/ziwei/ZiWeiStressHeatmapSection.tsx`, `src/lib/engines/index.ts`, `src/lib/mcp/manifest.ts` | `src/components/panels/ziwei/ZiWeiStressHeatmapSection.tsx` | `scripts/tests/01-classic-engines.mjs` |
+| `src/lib/engines/ziweiChartPostureEngine.ts` | 390 | — | 3 | `scripts/tests/01-classic-engines.mjs`, `src/components/panels/ziwei/ZiWeiChartPostureCard.tsx`, `src/components/panels/ZiWeiGrid.tsx` | `src/components/panels/ziwei/ZiWeiChartPostureCard.tsx`, `src/components/panels/ZiWeiGrid.tsx` | `scripts/tests/01-classic-engines.mjs` |
+| `src/lib/engines/ziweiEngine.ts` | 653 | — | 9 | `scripts/tests/01-classic-engines.mjs`, `scripts/tests/05-golden-and-fuzz.mjs`, `src/components/night/NightBusiness.tsx`, `src/lib/engines/baziMultiYearEventEngine.ts` | — | `scripts/tests/01-classic-engines.mjs`, `scripts/tests/05-golden-and-fuzz.mjs` |
+| `src/lib/engines/ziweiFlyingStarMasterEngine.ts` | 717 | — | 14 | `scripts/tests/01-classic-engines.mjs`, `src/components/panels/ziwei/ZiWeiChartPostureCard.tsx`, `src/components/panels/ziwei/ZiWeiClassicsAndSiHuaSection.tsx`, `src/components/panels/ziwei/ZiWeiFlyingTimingTab.tsx` | `src/components/panels/ziwei/ZiWeiChartPostureCard.tsx`, `src/components/panels/ziwei/ZiWeiClassicsAndSiHuaSection.tsx`, `src/components/panels/ziwei/ZiWeiFlyingTimingTab.tsx`, `src/components/panels/ziwei/ZiWeiPalaceInspector.tsx` | `scripts/tests/01-classic-engines.mjs` |
+| `src/lib/engines/ziweiHoroscopeEngine.ts` | 404 | — | 9 | `scripts/tests/01-classic-engines.mjs`, `scripts/tests/05-golden-and-fuzz.mjs`, `src/components/panels/living-chart/LivingImmersiveJourney.tsx`, `src/components/panels/ziwei/ZiWeiMonthlyHoroscopeCard.tsx` | `src/components/panels/living-chart/LivingImmersiveJourney.tsx`, `src/components/panels/ziwei/ZiWeiMonthlyHoroscopeCard.tsx`, `src/components/panels/ziwei/ZiWeiPalaceInspector.tsx`, `src/components/panels/ziwei/ZiWeiTimingHub.tsx` | `scripts/tests/01-classic-engines.mjs`, `scripts/tests/05-golden-and-fuzz.mjs` |
+| `src/lib/engines/ziweiStressHeatmapEngine.ts` | 195 | — | 4 | `scripts/tests/01-classic-engines.mjs`, `src/components/panels/ziwei/ZiWeiStressHeatmapSection.tsx`, `src/lib/engines/index.ts`, `src/lib/mcp/manifest.ts` | `src/components/panels/ziwei/ZiWeiStressHeatmapSection.tsx` | `scripts/tests/01-classic-engines.mjs` |
 
 ## 5. Layer · `src/lib/renderers` (3)
 
@@ -190,7 +190,7 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `src/lib/renderers/onboardingMonographRenderer.ts` | 528 | — | 2 | `src/components/onboarding/OnboardingArtCards.tsx`, `src/components/onboarding/RitualOnboardingClient.tsx` | — | `scripts/tests/03-api-and-routes.mjs` |
 | `src/lib/renderers/shareCardRenderer.ts` | 400 | — | 3 | `src/components/common/DestinyShareCardModal.tsx`, `src/lib/engines/index.ts`, `src/lib/engines/shareCardRenderer.ts` | — | `scripts/tests/04-editorial-guards.mjs` |
 
-## 6. Layer · `src/components/panels` (141)
+## 6. Layer · `src/components/panels` (145)
 
 | Module | Lines | Flags | Importers | Key callers | Related routes / panels | Tests |
 | :--- | ---: | :--- | ---: | :--- | :--- | :--- |
@@ -322,19 +322,23 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `src/components/panels/WuXingSynergyWheel.tsx` | 1099 | — | 1 | `src/components/panels/BaziPanel.tsx` | `src/components/panels/BaziPanel.tsx` | `scripts/tests/03-api-and-routes.mjs` |
 | `src/components/panels/ziwei/ZiWeiAdjectivesTab.tsx` | 131 | — | 1 | `src/components/panels/ziwei/ZiWeiClassicsAndSiHuaSection.tsx` | `src/components/panels/ziwei/ZiWeiClassicsAndSiHuaSection.tsx` | — |
 | `src/components/panels/ziwei/ZiWeiCenterMedallion.tsx` | 193 | — | 1 | `src/components/panels/ZiWeiGrid.tsx` | `src/components/panels/ZiWeiGrid.tsx` | — |
-| `src/components/panels/ziwei/ZiWeiChartControls.tsx` | 432 | — | 1 | `src/components/panels/ZiWeiGrid.tsx` | `src/components/panels/ZiWeiGrid.tsx` | — |
-| `src/components/panels/ziwei/ZiWeiChartPostureCard.tsx` | 259 | — | 1 | `src/components/panels/ZiWeiGrid.tsx` | `src/components/panels/ZiWeiGrid.tsx` | — |
-| `src/components/panels/ziwei/ZiWeiClassicsAndSiHuaSection.tsx` | 196 | — | 1 | `src/components/panels/ZiWeiGrid.tsx` | `src/components/panels/ZiWeiGrid.tsx` | `scripts/tests/04-editorial-guards.mjs` |
-| `src/components/panels/ziwei/ZiWeiClassicsTab.tsx` | 571 | — | 1 | `src/components/panels/ziwei/ZiWeiClassicsAndSiHuaSection.tsx` | `src/components/panels/ziwei/ZiWeiClassicsAndSiHuaSection.tsx` | — |
+| `src/components/panels/ziwei/ZiWeiChartControls.tsx` | 449 | — | 1 | `src/components/panels/ZiWeiGrid.tsx` | `src/components/panels/ZiWeiGrid.tsx` | — |
+| `src/components/panels/ziwei/ZiWeiChartPostureCard.tsx` | 277 | — | 1 | `src/components/panels/ZiWeiGrid.tsx` | `src/components/panels/ZiWeiGrid.tsx` | — |
+| `src/components/panels/ziwei/ZiWeiClassicsAndSiHuaSection.tsx` | 204 | — | 1 | `src/components/panels/ZiWeiGrid.tsx` | `src/components/panels/ZiWeiGrid.tsx` | `scripts/tests/04-editorial-guards.mjs` |
+| `src/components/panels/ziwei/ZiWeiClassicsTab.tsx` | 663 | — | 1 | `src/components/panels/ziwei/ZiWeiClassicsAndSiHuaSection.tsx` | `src/components/panels/ziwei/ZiWeiClassicsAndSiHuaSection.tsx` | — |
 | `src/components/panels/ziwei/ZiWeiFlyingTimingTab.tsx` | 413 | — | 1 | `src/components/panels/ziwei/ZiWeiClassicsAndSiHuaSection.tsx` | `src/components/panels/ziwei/ZiWeiClassicsAndSiHuaSection.tsx` | — |
-| `src/components/panels/ziwei/ziweiHelpers.ts` | 201 | — | 8 | `src/components/panels/ziwei/ZiWeiAdjectivesTab.tsx`, `src/components/panels/ziwei/ZiWeiCenterMedallion.tsx`, `src/components/panels/ziwei/ZiWeiChartControls.tsx`, `src/components/panels/ziwei/ZiWeiClassicsAndSiHuaSection.tsx` | `src/components/panels/ziwei/ZiWeiAdjectivesTab.tsx`, `src/components/panels/ziwei/ZiWeiCenterMedallion.tsx`, `src/components/panels/ziwei/ZiWeiChartControls.tsx`, `src/components/panels/ziwei/ZiWeiClassicsAndSiHuaSection.tsx` | — |
+| `src/components/panels/ziwei/ziweiHelpers.ts` | 201 | — | 11 | `src/components/panels/ziwei/ZiWeiAdjectivesTab.tsx`, `src/components/panels/ziwei/ZiWeiCenterMedallion.tsx`, `src/components/panels/ziwei/ZiWeiChartControls.tsx`, `src/components/panels/ziwei/ZiWeiClassicsAndSiHuaSection.tsx` | `src/components/panels/ziwei/ZiWeiAdjectivesTab.tsx`, `src/components/panels/ziwei/ZiWeiCenterMedallion.tsx`, `src/components/panels/ziwei/ZiWeiChartControls.tsx`, `src/components/panels/ziwei/ZiWeiClassicsAndSiHuaSection.tsx` | — |
 | `src/components/panels/ziwei/ZiWeiMonthlyHoroscopeCard.tsx` | 362 | — | 1 | `src/components/panels/ziwei/ZiWeiTimingHub.tsx` | `src/components/panels/ziwei/ZiWeiTimingHub.tsx` | — |
+| `src/components/panels/ziwei/ZiWeiPalaceAuraAdjTab.tsx` | 251 | — | 1 | `src/components/panels/ziwei/ZiWeiPalaceInspector.tsx` | `src/components/panels/ziwei/ZiWeiPalaceInspector.tsx` | — |
 | `src/components/panels/ziwei/ZiWeiPalaceCells.tsx` | 509 | — | 1 | `src/components/panels/ZiWeiGrid.tsx` | `src/components/panels/ZiWeiGrid.tsx` | — |
-| `src/components/panels/ziwei/ZiWeiPalaceInspector.tsx` | 1217 | — | 1 | `src/components/panels/ZiWeiGrid.tsx` | `src/components/panels/ZiWeiGrid.tsx` | — |
-| `src/components/panels/ziwei/ZiWeiSixDomainsWorkbench.tsx` | 509 | — | 1 | `src/components/panels/ziwei/ZiWeiClassicsAndSiHuaSection.tsx` | `src/components/panels/ziwei/ZiWeiClassicsAndSiHuaSection.tsx` | — |
+| `src/components/panels/ziwei/ZiWeiPalaceInspector.tsx` | 567 | — | 1 | `src/components/panels/ZiWeiGrid.tsx` | `src/components/panels/ZiWeiGrid.tsx` | — |
+| `src/components/panels/ziwei/ZiWeiPalaceRiskFlyingTab.tsx` | 334 | — | 1 | `src/components/panels/ziwei/ZiWeiPalaceInspector.tsx` | `src/components/panels/ziwei/ZiWeiPalaceInspector.tsx` | — |
+| `src/components/panels/ziwei/ZiWeiPalaceStarsTab.tsx` | 296 | — | 1 | `src/components/panels/ziwei/ZiWeiPalaceInspector.tsx` | `src/components/panels/ziwei/ZiWeiPalaceInspector.tsx` | — |
+| `src/components/panels/ziwei/ziweiPlainDictionary.ts` | 212 | — | 4 | `src/components/panels/ziwei/ZiWeiPalaceInspector.tsx`, `src/components/panels/ziwei/ZiWeiPalaceRiskFlyingTab.tsx`, `src/components/panels/ziwei/ZiWeiPalaceStarsTab.tsx`, `src/components/panels/ZiWeiGrid.tsx` | `src/components/panels/ziwei/ZiWeiPalaceInspector.tsx`, `src/components/panels/ziwei/ZiWeiPalaceRiskFlyingTab.tsx`, `src/components/panels/ziwei/ZiWeiPalaceStarsTab.tsx`, `src/components/panels/ZiWeiGrid.tsx` | — |
+| `src/components/panels/ziwei/ZiWeiSixDomainsWorkbench.tsx` | 509 | — | 2 | `src/components/panels/ziwei/ZiWeiClassicsAndSiHuaSection.tsx`, `src/components/panels/ZiWeiGrid.tsx` | `src/components/panels/ziwei/ZiWeiClassicsAndSiHuaSection.tsx`, `src/components/panels/ZiWeiGrid.tsx` | — |
 | `src/components/panels/ziwei/ZiWeiStressHeatmapSection.tsx` | 302 | — | 1 | `src/components/panels/ziwei/ZiWeiTimingHub.tsx` | `src/components/panels/ziwei/ZiWeiTimingHub.tsx` | — |
 | `src/components/panels/ziwei/ZiWeiTimingHub.tsx` | 89 | — | 1 | `src/components/panels/ZiWeiGrid.tsx` | `src/components/panels/ZiWeiGrid.tsx` | — |
-| `src/components/panels/ZiWeiGrid.tsx` | 833 | — | 1 | `src/components/StudioAppClient.tsx` | `src/components/StudioAppClient.tsx` | `scripts/tests/03-api-and-routes.mjs`, `scripts/tests/04-editorial-guards.mjs` |
+| `src/components/panels/ZiWeiGrid.tsx` | 981 | — | 1 | `src/components/StudioAppClient.tsx` | `src/components/StudioAppClient.tsx` | `scripts/tests/03-api-and-routes.mjs`, `scripts/tests/04-editorial-guards.mjs` |
 
 ## 7. Layer · `src/features/tarot` (39)
 
@@ -446,7 +450,7 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `scripts/sync-docs.mjs` | 290 | — | 0 | — | — | — |
 | `scripts/sync-knowledge-db.mjs` | 988 | — | 0 | — | — | — |
 | `scripts/test-engines.mjs` | 128 | — | 0 | — | — | — |
-| `scripts/tests/01-classic-engines.mjs` | 3717 | >1500L | 0 | — | — | — |
+| `scripts/tests/01-classic-engines.mjs` | 3846 | >1500L | 0 | — | — | — |
 | `scripts/tests/02-living-chart.mjs` | 1215 | — | 0 | — | — | — |
 | `scripts/tests/03-api-and-routes.mjs` | 756 | — | 0 | — | — | — |
 | `scripts/tests/04-editorial-guards.mjs` | 1164 | — | 0 | — | — | — |

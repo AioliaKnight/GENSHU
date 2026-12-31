@@ -551,6 +551,17 @@ export interface ZiWeiResult {
   solarDate: string;
   lunarDate: string;
   chineseDate: string;
+  /** 精確農曆元資料（供虛歲、小限、流年斗君與閏月前後十五分割使用） */
+  lunarMeta?: {
+    lunarYear: number;
+    lunarMonth: number;
+    lunarDay: number;
+    isLeap: boolean;
+    /** 依 fixLeap: true 折算後的有效安星／斗君農曆月（閏月十六日起進次月） */
+    effectiveLunarMonth: number;
+    /** 0=子 .. 11=亥（晚子時 12 歸一為 0） */
+    shichenBranchIndex: number;
+  };
   fiveElementsClass: string;
   soulMaster: string;
   bodyMaster: string;
