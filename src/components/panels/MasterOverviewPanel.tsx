@@ -33,8 +33,12 @@ import { lookupGeneKey } from "@/lib/data/geneKeys64DB";
 import { OverviewChapterModal, OverviewClassicDossierModal } from "@/components/panels/overview/OverviewModals";
 import { EvidenceDrawerBadge } from "@/components/common/EvidenceDrawerBadge";
 import { BrandEmblem, CelestialArchivalBackdrop } from "@/components/common/BrandEmblem";
-import { ArchivalSpecStamp, EditorialTierRail } from "@/components/common/EditorialPrimitives";
-import { SongFolioRunningLine } from "@/components/common/EditorialPrimitives";
+import {
+  ArchivalSpecStamp,
+  EditorialTierRail,
+  SongCornerMarks,
+  SongFolioRunningLine,
+} from "@/components/common/EditorialPrimitives";
 import { ClassicalProseBlock } from "@/components/common/ClassicalProseBlock";
 import { HumanManualCard } from "@/components/panels/overview/HumanManualCard";
 import { PlainNarrativeCompanionCard } from "@/components/panels/overview/PlainNarrativeCompanionCard";
@@ -314,6 +318,7 @@ export function MasterOverviewPanel({
       {/* 1. Grand Imperial Command Hero: Unified Song-Edition Folio Masthead (卷一・玄樞總論) */}
       <section className="relative antique-frame archival-corner-frame rounded-xl p-4 sm:p-6 space-y-5 overflow-hidden">
         <div className="song-hero-glaze" aria-hidden="true" />
+        <SongCornerMarks size="sm" />
         <CelestialArchivalBackdrop />
         <div
           className="hidden sm:flex items-center justify-center absolute top-5 right-5 pointer-events-none select-none song-folio-watermark"

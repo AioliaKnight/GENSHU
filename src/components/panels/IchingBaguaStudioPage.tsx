@@ -1,7 +1,6 @@
 "use client";
 
-import { SongFolioRunningLine } from "@/components/common/EditorialPrimitives";
-import { BrandEmblem, CelestialArchivalBackdrop } from "@/components/common/BrandEmblem";
+import { SongFolioHero } from "@/components/common/EditorialPrimitives";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { readUrlSubTab, scrollPageToTop, syncUrlSubTab } from "@/lib/urlSync";
 import {
@@ -511,30 +510,24 @@ export function IchingBaguaStudioPage({
 
   return (
     <div className="space-y-5 animate-tab-enter">
-      {/* Unified Song-Edition Zhouyi & Divination Studio Masthead (卷七・周易八卦) */}
-      <section className="relative antique-frame archival-corner-frame rounded-xl p-3 sm:p-6 space-y-2.5 sm:space-y-3.5 overflow-hidden">
-        <div className="song-hero-glaze" aria-hidden="true" />
-        <CelestialArchivalBackdrop align="right" motif="sumi" />
-        <div
-          className="hidden sm:flex items-center justify-center absolute top-5 right-5 pointer-events-none select-none song-folio-watermark"
-          aria-hidden="true"
-        >
-          <BrandEmblem size={42} variant="outline" className="!bg-transparent border-[var(--accent-gold)]/35" />
-        </div>
-        <div className="relative z-10 hidden sm:flex flex-wrap items-start justify-between gap-3 sm:pr-12">
-          <div className="space-y-1.5 min-w-0">
-            <SongFolioRunningLine label="卷七・周易八卦" />
-            <h2 className="folio-title">
-              東方易占整合工坊
-            </h2>
-            <div className="text-[length:var(--type-meta)] text-[var(--text-muted)]">
-              六爻納甲 · 河洛理數 · 梅花易數 · 64 卦全典 · 八卦羅盤
-            </div>
-          </div>
+      {/* Unified Song-Edition Zhouyi & Divination Studio Masthead */}
+      <SongFolioHero
+        backdropMotif="iching"
+        eyebrow={
+          activeTab === "liuyao"
+            ? "13 · LIUYAO & DALIUREN FOLIO"
+            : "07 · ZHOUYI & BAGUA FOLIO"
+        }
+        sealLabel={activeTab === "liuyao" ? "卷十三・京房六爻" : "卷七・周易八卦"}
+        title={
+          activeTab === "liuyao" ? "京房六爻 × 大六壬即時占決" : "東方易占整合工坊"
+        }
+        subtitle="六爻納甲 · 大六壬三傳 · 河洛理數 · 梅花易數 · 64 卦全典 · 八卦羅盤"
+        actions={
           <button
             type="button"
             onClick={() => setShowMethodCompare((v) => !v)}
-            className="btn-ghost-utility rounded-lg px-2.5 py-1.5 text-[length:var(--type-meta)] font-semibold inline-flex items-center gap-1 shrink-0 cursor-pointer"
+            className="btn-secondary min-h-[40px] rounded-lg px-3 py-1.5 text-xs font-medium inline-flex items-center gap-1.5 shrink-0 cursor-pointer touch-manipulation"
           >
             <HelpCircle className="w-3.5 h-3.5 tone-gold" />
             <span>{showMethodCompare ? "收合五法定位" : "怎麼選？五大體系對照"}</span>
@@ -544,11 +537,11 @@ export function IchingBaguaStudioPage({
               }`}
             />
           </button>
-        </div>
-
+        }
+      >
         {/* 5 Intent-Driven Zero-Hidden Studio Tabs (All 5 Features Always Visible on Mobile & Desktop) */}
         <div
-          className="grid grid-cols-5 sm:grid-cols-3 lg:grid-cols-5 gap-1 p-0.5 sm:p-1 rounded-xl segmented-track text-xs"
+          className="grid grid-cols-5 sm:grid-cols-3 lg:grid-cols-5 gap-1 p-0.5 sm:p-1 rounded-lg segmented-track text-xs"
           role="tablist"
           aria-label="周易占卜與六爻工具分頁"
         >
@@ -569,13 +562,13 @@ export function IchingBaguaStudioPage({
                 role="tab"
                 aria-selected={active}
                 onClick={() => setActiveTab(k)}
-                className={`min-h-[40px] sm:min-h-[46px] px-1 sm:px-3 py-1.5 sm:py-2 rounded-lg flex flex-col items-center justify-center gap-0.5 cursor-pointer transition-colors text-center ${
+                className={`min-h-[40px] sm:min-h-[46px] px-1 sm:px-3 py-1.5 sm:py-2 rounded-lg flex flex-col items-center justify-center gap-0.5 cursor-pointer transition-colors text-center touch-manipulation ${
                   active
                     ? "btn-imperial"
                     : "text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card)]/60"
                 }`}
               >
-                <span className="font-bold inline-flex items-center gap-1 leading-tight">
+                <span className="font-medium inline-flex items-center gap-1 leading-tight">
                   <Icon className="hidden sm:inline w-3.5 h-3.5 shrink-0" />
                   <span className="sm:hidden">{shortLbl}</span>
                   <span className="hidden sm:inline">{lbl}</span>
@@ -609,11 +602,11 @@ export function IchingBaguaStudioPage({
                   }`}
                 >
                   <div className="flex items-center justify-between gap-1">
-                    <span className="font-semibold text-[12px] text-[var(--text-main)]">
+                    <span className="font-medium text-[12px] text-[var(--text-main)]">
                       {g.title}
                     </span>
                     {isCurrent && (
-                      <span className="text-[length:var(--type-meta)] font-semibold text-[var(--accent-brand)]">
+                      <span className="text-[length:var(--type-meta)] font-medium text-[var(--accent-brand)]">
                         檢視中
                       </span>
                     )}
@@ -629,12 +622,13 @@ export function IchingBaguaStudioPage({
             })}
           </div>
         )}
-      </section>
+      </SongFolioHero>
 
       {/* TAB 0: Jing Fang LiuYao & Da Liu Ren Practical Divination */}
       {activeTab === "liuyao" && (
         <div className="animate-tab-enter">
           <LiuYaoPanel
+            embedded={true}
             pendingCast={localLiuyaoCast ?? pendingLiuyaoCast}
             onConsumePendingCast={() => {
               setLocalLiuyaoCast(null);

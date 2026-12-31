@@ -285,7 +285,7 @@ export function SongCornerMarks({
           br: "bottom-3 right-3 w-3.5 h-3.5",
         };
   return (
-    <div className={`pointer-events-none select-none ${className}`} aria-hidden="true">
+    <div className={`absolute inset-0 pointer-events-none select-none ${className}`} aria-hidden="true">
       <span className={`absolute ${pos.tl} border-t border-l border-[var(--accent-gold)]/45`} />
       <span className={`absolute ${pos.tr} border-t border-r border-[var(--accent-gold)]/45`} />
       <span className={`absolute ${pos.bl} border-b border-l border-[var(--accent-gold)]/45`} />

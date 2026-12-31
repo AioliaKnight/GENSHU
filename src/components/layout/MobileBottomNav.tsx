@@ -389,16 +389,13 @@ export function MobileBottomNav({
       drawerScrollRef.current.scrollTop = 0;
     }
     const prevBodyOverflow = document.body.style.overflow;
-    const prevHtmlOverflow = document.documentElement.style.overflow;
     document.body.style.overflow = "hidden";
-    document.documentElement.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpenDrawer(null);
     };
     window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = prevBodyOverflow;
-      document.documentElement.style.overflow = prevHtmlOverflow;
       window.removeEventListener("keydown", onKey);
     };
   }, [openDrawer]);
@@ -513,7 +510,7 @@ export function MobileBottomNav({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.18 }}
-            className="absolute inset-0 bg-black/52 backdrop-blur-[2px] overscroll-contain"
+            className="absolute inset-0 bg-black/52 backdrop-blur-[2px] overscroll-contain touch-none"
             aria-hidden="true"
           />
           <m.div
@@ -521,13 +518,16 @@ export function MobileBottomNav({
             aria-modal="true"
             aria-label={activeSlot ? `${activeSlot.title} 次級導覽` : "GENSHU · 玄樞六層全站導覽"}
             style={{ y: sheetY }}
+            initial={{ y: "100%" }}
+            animate={{ y: 0 }}
+            transition={{ type: "spring", stiffness: 420, damping: 38 }}
             drag="y"
             dragControls={dragControls}
             dragListener={false}
             dragConstraints={{ top: 0, bottom: 420 }}
             dragElastic={{ top: 0.04, bottom: 0.25 }}
             onDragEnd={handleSheetDragEnd}
-            className="relative z-10 max-h-[82dvh] rounded-t-2xl bg-[var(--bg-card)] border-t border-[var(--border-strong)] flex flex-col overflow-hidden pb-[max(1rem,env(safe-area-inset-bottom))] animate-modal-spring overscroll-contain will-change-transform"
+            className="relative z-10 max-h-[82dvh] rounded-t-2xl bg-[var(--bg-card)] border-t border-[var(--border-strong)] flex flex-col overflow-hidden pb-[max(1rem,env(safe-area-inset-bottom))] overscroll-contain will-change-transform"
           >
             {/* Signature Celadon-Gold Top Hairline */}
             <div className="header-brand-hairline w-full shrink-0" />
@@ -724,7 +724,7 @@ export function MobileBottomNav({
       {/* Bespoke 5-Column Song Archival Bottom Dock — ALL 5 Slots Open Sub-Navigation Drawers */}
       <nav
         aria-label="手機底部導覽列"
-        className="md:hidden fixed left-[max(0.625rem,env(safe-area-inset-left))] right-[max(0.625rem,env(safe-area-inset-right))] bottom-[calc(0.5rem+env(safe-area-inset-bottom))] z-40 rounded-2xl mobile-dock-glass mobile-dock-nav no-print select-none"
+        className="md:hidden fixed left-[max(0.625rem,env(safe-area-inset-left))] right-[max(0.625rem,env(safe-area-inset-right))] bottom-[calc(0.5rem+env(safe-area-inset-bottom))] z-40 rounded-2xl mobile-dock-glass mobile-dock-nav no-print select-none touch-none"
       >
         <div className="grid grid-cols-5 gap-1 px-1.5 py-1">
           {/* 1st Slot: Unified APP Home (/home) across both APP & Standard Studio */}

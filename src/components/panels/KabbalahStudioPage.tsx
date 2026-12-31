@@ -1,7 +1,6 @@
 "use client";
 
-import { SongFolioRunningLine } from "@/components/common/EditorialPrimitives";
-import { BrandEmblem, CelestialArchivalBackdrop } from "@/components/common/BrandEmblem";
+import { SongFolioHero } from "@/components/common/EditorialPrimitives";
 import React, { useEffect, useMemo, useState } from "react";
 import dynamic from "next/dynamic";
 import { scrollPageToTop, syncUrlSubTab } from "@/lib/urlSync";
@@ -236,25 +235,13 @@ export function KabbalahStudioPage({
   return (
     <div className="space-y-5 animate-tab-enter">
       {/* Unified Song-Edition Studio Masthead (卷十・卡巴拉樹) */}
-      <section className="relative antique-frame archival-corner-frame rounded-xl p-4 sm:p-6 space-y-4 overflow-hidden">
-        <div className="song-hero-glaze" aria-hidden="true" />
-        <CelestialArchivalBackdrop align="right" motif="celestial" />
-        <div
-          className="hidden sm:flex items-center justify-center absolute top-5 right-5 pointer-events-none select-none song-folio-watermark"
-          aria-hidden="true"
-        >
-          <BrandEmblem size={42} variant="outline" className="!bg-transparent border-[var(--accent-gold)]/35" />
-        </div>
-        <div className="relative z-10 flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-[var(--border-subtle)]/75 sm:pr-12">
-          <div className="space-y-1.5 min-w-0">
-            <SongFolioRunningLine label="卷十・卡巴拉樹" />
-            <h2 className="folio-title">
-              {userName} 的卡巴拉生命之樹 × Liber 777 四界光譜
-            </h2>
-            <p className="folio-subtitle">
-              一座星圖整合本命星盤與塔羅牌陣投影，支援 2D 典籍星圖與 3D 星際光柱無縫切換，依《Liber 777》四色階與盧里亞器皿修復即時解碼。
-            </p>
-          </div>
+      <SongFolioHero
+        backdropMotif="celestial"
+        eyebrow="10 · KABBALAH TREE FOLIO"
+        sealLabel="卷十・卡巴拉樹"
+        title={`${userName} 的卡巴拉生命之樹 × Liber 777 四界光譜`}
+        subtitle="一座星圖整合本命星盤與塔羅牌陣投影，支援 2D 典籍星圖與 3D 星際光柱無縫切換，依《Liber 777》四色階與盧里亞器皿修復即時解碼。"
+        actions={
           <InfoExplainer
             compact
             label="卡巴拉要訣"
@@ -265,8 +252,19 @@ export function KabbalahStudioPage({
               "塔羅牌陣模式：自動讀取最近一次偉特塔羅抽牌結果，呈現該牌陣點亮的質點、路徑與數秘共振。",
             ]}
           />
-        </div>
-
+        }
+        tags={
+          <>
+            <span className="tier-tag-static pill-brand font-medium">
+              主導質點：{natalProfile.dominantSephirah.sephirah.zhName}
+            </span>
+            <span className="tier-tag-static">
+              {natalProfile.dominantWorld.labelZh.split("（")[0]}（
+              {natalProfile.dominantWorld.pct}%）
+            </span>
+          </>
+        }
+      >
         {/* 4 Clickable Telemetry KPIs */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
           <button
@@ -276,13 +274,13 @@ export function KabbalahStudioPage({
               setProjectionSource("natal");
               handleSelectSephirah(natalProfile.dominantSephirah.sephirah.id);
             }}
-            className="text-left surface-elevated card-interactive rounded-xl p-3 border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] space-y-1 cursor-pointer animate-scroll-reveal stagger-1"
+            className="text-left surface-elevated card-interactive rounded-lg p-3 border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] space-y-1 cursor-pointer animate-scroll-reveal stagger-1"
           >
             <div className="text-xs font-mono text-[var(--text-muted)]">本命主導質點</div>
-            <div className="font-serif-editorial font-bold text-sm sm:text-base text-[var(--text-main)]">
+            <div className="font-serif-editorial font-medium text-sm sm:text-base text-[var(--text-main)]">
               {natalProfile.dominantSephirah.sephirah.number}. {natalProfile.dominantSephirah.sephirah.zhName}
             </div>
-            <div className="text-[11.5px] tone-brand font-semibold truncate">
+            <div className="text-[11.5px] tone-brand font-medium truncate">
               {natalProfile.dominantSephirah.plainRole.split("（")[0]} · {natalProfile.dominantSephirah.activationScore} 分
             </div>
           </button>
@@ -294,20 +292,20 @@ export function KabbalahStudioPage({
               setProjectionSource("natal");
               handleSelectPath(natalProfile.soulPath);
             }}
-            className="text-left surface-elevated card-interactive rounded-xl p-3 border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] space-y-1 cursor-pointer animate-scroll-reveal stagger-2"
+            className="text-left surface-elevated card-interactive rounded-lg p-3 border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] space-y-1 cursor-pointer animate-scroll-reveal stagger-2"
           >
             <div className="text-xs font-mono text-[var(--text-muted)]">本命靈魂路徑</div>
-            <div className="font-serif-editorial font-bold text-sm sm:text-base text-[var(--text-main)]">
+            <div className="font-serif-editorial font-medium text-sm sm:text-base text-[var(--text-main)]">
               第 {natalProfile.soulPath.pathNumber} 路徑 · {natalProfile.soulPath.tarotZhName}
             </div>
-            <div className="text-[length:var(--type-meta)] tone-gold font-semibold">
+            <div className="text-[length:var(--type-meta)] tone-gold font-medium">
               {natalProfile.soulPath.hebrewLetter} {natalProfile.soulPath.letterName}（數秘 {natalProfile.soulPath.gematria}）
             </div>
           </button>
 
-          <div className="surface-elevated rounded-xl p-3 border border-[var(--border-subtle)] space-y-1 animate-scroll-reveal stagger-3">
+          <div className="surface-elevated rounded-lg p-3 border border-[var(--border-subtle)] space-y-1 animate-scroll-reveal stagger-3">
             <div className="text-xs font-mono text-[var(--text-muted)]">主導支柱 × 四界</div>
-            <div className="font-serif-editorial font-bold text-sm sm:text-base text-[var(--text-main)]">
+            <div className="font-serif-editorial font-medium text-sm sm:text-base text-[var(--text-main)]">
               {natalProfile.dominantPillar.labelZh.split("（")[0]}
             </div>
             <div className="text-[length:var(--type-meta)] text-[var(--text-secondary)]">
@@ -315,9 +313,9 @@ export function KabbalahStudioPage({
             </div>
           </div>
 
-          <div className="surface-elevated rounded-xl p-3 border border-[var(--border-subtle)] space-y-1 animate-scroll-reveal stagger-4">
+          <div className="surface-elevated rounded-lg p-3 border border-[var(--border-subtle)] space-y-1 animate-scroll-reveal stagger-4">
             <div className="text-xs font-mono text-[var(--text-muted)]">五重聖面原型</div>
-            <div className="font-serif-editorial font-bold text-sm sm:text-base text-[var(--text-main)]">
+            <div className="font-serif-editorial font-medium text-sm sm:text-base text-[var(--text-main)]">
               {natalProfile.partzuf.nameZh.split("（")[0]}
             </div>
             <div className="text-[length:var(--type-meta)] text-[var(--text-muted)]">
@@ -339,7 +337,7 @@ export function KabbalahStudioPage({
               key={key}
               type="button"
               onClick={() => setSubTab(key)}
-              className={`min-h-[40px] px-3 py-2 rounded-md text-xs sm:text-[13px] font-semibold flex items-center justify-center gap-1.5 touch-manipulation cursor-pointer transition-colors text-center ${
+              className={`min-h-[40px] px-3 py-2 rounded-md text-xs sm:text-[13px] font-medium flex items-center justify-center gap-1.5 touch-manipulation cursor-pointer transition-colors text-center ${
                 subTab === key
                   ? "btn-imperial"
                   : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -350,7 +348,7 @@ export function KabbalahStudioPage({
             </button>
           ))}
         </div>
-      </section>
+      </SongFolioHero>
 
       {/* TAB 1: UNIFIED TREE OF LIFE STAGE (Single 2D/3D × Natal/Tarot Stage + Live Inspector) */}
       {subTab === "tree" && (

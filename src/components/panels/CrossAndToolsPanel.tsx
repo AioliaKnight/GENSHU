@@ -1,6 +1,5 @@
 "use client";
 
-import { BrandEmblem, CelestialArchivalBackdrop } from "@/components/common/BrandEmblem";
 import React, { useState } from "react";
 import { readUrlSubTab, scrollPageToTop, syncUrlSubTab } from "@/lib/urlSync";
 import type {
@@ -14,6 +13,8 @@ import { QimenStudioPanel } from "@/components/panels/QimenStudioPanel";
 import { YangzhaiGuaCard } from "@/components/panels/fengshui/YangzhaiGuaCard";
 import { Compass, Grid3X3 } from "lucide-react";
 import { ClassicalProseBlock } from "@/components/common/ClassicalProseBlock";
+import { SongFolioHero } from "@/components/common/EditorialPrimitives";
+import { InfoExplainer } from "@/components/common/InfoExplainer";
 
 export { CrossVerificationPanel } from "./CrossVerificationPanel";
 
@@ -53,7 +54,7 @@ export function CompatAndTimingPanel({
         <button
           type="button"
           onClick={() => setToolsSubTab("luopan")}
-          className={`flex-1 sm:flex-none px-3.5 py-2 rounded-md text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 cursor-pointer transition-colors ${
+          className={`flex-1 sm:flex-none min-h-[40px] px-3.5 py-2 rounded-md text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5 cursor-pointer transition-colors ${
             toolsSubTab === "luopan"
               ? "btn-imperial"
               : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -65,7 +66,7 @@ export function CompatAndTimingPanel({
         <button
           type="button"
           onClick={() => setToolsSubTab("qimen_studio")}
-          className={`flex-1 sm:flex-none px-3.5 py-2 rounded-md text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 cursor-pointer transition-colors ${
+          className={`flex-1 sm:flex-none min-h-[40px] px-3.5 py-2 rounded-md text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5 cursor-pointer transition-colors ${
             toolsSubTab === "qimen_studio"
               ? "btn-imperial"
               : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -79,16 +80,33 @@ export function CompatAndTimingPanel({
       {toolsSubTab === "luopan" ? (
         <div className="space-y-4 animate-tab-enter">
           {fengShui && (
-            <section className="relative antique-frame archival-corner-frame rounded-xl p-3.5 sm:p-6 space-y-3 overflow-hidden">
-              <div className="song-hero-glaze" aria-hidden="true" />
-              <CelestialArchivalBackdrop align="right" motif="sumi" />
-              <div
-                className="hidden sm:flex items-center justify-center absolute top-5 right-5 pointer-events-none select-none song-folio-watermark"
-                aria-hidden="true"
-              >
-                <BrandEmblem size={42} variant="outline" className="!bg-transparent border-[var(--accent-gold)]/35" />
-              </div>
-              <h2 className="sr-only">二十四山玄空飛星羅盤 × 九運方位</h2>
+            <SongFolioHero
+              backdropMotif="fengshui"
+              eyebrow="17 · FENG SHUI LUOPAN FOLIO"
+              sealLabel="卷十七・風水羅盤"
+              title="二十四山玄空飛星羅盤 × 九運方位"
+              subtitle="整合流年飛星九宮、八宅命卦與本命喜用五行，一指量測居家與辦公吉方。"
+              actions={
+                <InfoExplainer
+                  compact
+                  label="羅盤要訣"
+                  title="如何合參「玄空九宮飛星 × 八宅命卦」？"
+                  summary="先切換或轉動羅盤對準房屋坐向與大門方位，再對照今年九宮飛星與你的本命喜用五行，找出最適合書桌、床位與財位的落點。"
+                  details={[
+                    "九紫當運旺氣與一白、八白吉星方位適合常坐辦公或會客。",
+                    "五黃、二黑流年煞方宜保持整潔安靜，避免動土或堆放雜物。",
+                  ]}
+                />
+              }
+              tags={
+                <>
+                  <span className="tier-tag-static pill-brand font-medium">九運方位</span>
+                  <span className="tier-tag-static">
+                    本命喜用：{data.bazi.dayMaster.xiYong.join("・") || "均衡"}
+                  </span>
+                </>
+              }
+            >
               <FengShuiLuopan
                 fengShui={fengShui}
                 selectedDirection={selectedPalaceDir}
@@ -106,15 +124,14 @@ export function CompatAndTimingPanel({
                 )}
                 proExtra={(
                   <div className="mt-3 pt-3 border-t border-[var(--border-subtle)] space-y-2 text-xs">
-                    <p className="font-semibold text-[var(--text-muted)]">本命參考・出生時奇門：{data.qimen.dunType}{data.qimen.juNumber}局 · 值使{data.qimen.zhiShiDoor.split("（")[0]} · 本命利方 {data.qimen.auspiciousDirection}</p>
+                    <p className="font-medium text-[var(--text-muted)]">本命參考・出生時奇門：{data.qimen.dunType}{data.qimen.juNumber}局 · 值使{data.qimen.zhiShiDoor.split("（")[0]} · 本命利方 {data.qimen.auspiciousDirection}</p>
                     <ClassicalProseBlock fallbackText={data.qimen.strategyNote} bridge={data.qimen.strategyNote} citation="《奇門遁甲統宗》" />
-                    <button type="button" onClick={() => setToolsSubTab("qimen_studio")} className="px-3 min-h-[40px] rounded-md btn-secondary text-[length:var(--type-meta)] font-semibold cursor-pointer">開啟完整奇門占決盤 →</button>
+                    <button type="button" onClick={() => setToolsSubTab("qimen_studio")} className="px-3 min-h-[40px] rounded-md btn-secondary text-[length:var(--type-meta)] font-medium cursor-pointer">開啟完整奇門占決盤 →</button>
                   </div>
                 )}
               />
-            </section>
+            </SongFolioHero>
           )}
-
         </div>
       ) : (
         <div className="animate-tab-enter">

@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { ArrowRight, Compass, Orbit, Sparkles } from "lucide-react";
 import { BEHAVIOR_AXES, type AxisVector } from "@/lib/engines/living-chart/computationalMetaphysicsEngine";
 import type { UnifiedLabTab } from "@/components/panels/LivingChartWorkspaceNav";
+import { SongCornerMarks, SongFolioRunningLine } from "@/components/common/EditorialPrimitives";
 
 interface LivingChart3DObservatoryHeroProps {
   activeTab: UnifiedLabTab;
@@ -423,13 +424,15 @@ export function LivingChart3DObservatoryHero({
   return (
     <section
       aria-label="活盤預測引擎指揮台"
-      className="relative z-10 overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)] px-4 py-4 sm:px-6 sm:py-5"
+      className="relative z-10 overflow-hidden archival-corner-frame rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card)] px-4 py-4 sm:px-6 sm:py-5"
     >
+      <SongCornerMarks size="sm" />
       <div className="lab-holo-beam absolute inset-x-0 top-0 pointer-events-none" aria-hidden="true" />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-5 items-center">
         {/* Left: Calm Editorial Identity + Interactive Telemetry + Single Primary CTA */}
         <div className="lg:col-span-8 space-y-3">
+          <SongFolioRunningLine label="卷四・活盤實驗室" />
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--accent-brand)]/35 bg-[var(--accent-brand-bg)] px-2.5 py-0.5 text-[length:var(--type-meta)] tracking-[0.12em] text-[var(--accent-brand)] font-semibold">
               <Orbit className="h-3 w-3" />
