@@ -38,7 +38,7 @@ export function AstroPatternsAndProfectionCard({
     [chart.planets, chart.aspects]
   );
 
-  const vedicAudit = useMemo(() => detectVedicYogas(chart), [chart]);
+  const vedicAudit = useMemo(() => detectVedicYogas(chart, undefined, birthDateEstimate), [chart, birthDateEstimate]);
   const dorotheusAudit = useMemo(() => auditDorotheusLillyCanon(chart), [chart]);
   const jaiminiAudit = useMemo(() => computeJaiminiCharaKarakas(chart), [chart]);
 

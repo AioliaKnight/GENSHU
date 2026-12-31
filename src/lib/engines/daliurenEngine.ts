@@ -242,13 +242,46 @@ function uniqueClassKeys(classes: DaLiuRenFourClass[]): number {
   return new Set(classes.map((c) => `${c.lower}|${c.upper}`)).size;
 }
 
-function sheHaiDepth(upper: string, plate: Record<string, string>): number {
+/** 地盤地支所寄天干（《六壬大全》涉害深淺法：子卯午酉無寄干，巳寄丙戊、未寄丁己）。 */
+const EARTH_HIDDEN_STEMS: Record<string, readonly string[]> = {
+  子: [],
+  丑: ["癸"],
+  寅: ["甲"],
+  卯: [],
+  辰: ["乙"],
+  巳: ["丙", "戊"],
+  午: [],
+  未: ["丁", "己"],
+  申: ["庚"],
+  酉: [],
+  戌: ["辛"],
+  亥: ["壬"],
+};
+
+function sheHaiDepth(
+  upper: string,
+  plate: Record<string, string>,
+  mode: "下賊上" | "上克下",
+): number {
   const start = earthUnderHeaven(plate, upper);
   const home = upper;
+  const upperEl = branchEl(upper);
   let depth = 0;
   let cursor = start;
   for (let step = 0; step < 12; step++) {
-    if (controls(branchEl(cursor), branchEl(upper))) depth += 1;
+    const cursorEl = branchEl(cursor);
+    const hidden = EARTH_HIDDEN_STEMS[cursor] || [];
+    if (mode === "下賊上") {
+      if (controls(cursorEl, upperEl)) depth += 1;
+      for (const s of hidden) {
+        if (controls(stemEl(s), upperEl)) depth += 1;
+      }
+    } else {
+      if (controls(upperEl, cursorEl)) depth += 1;
+      for (const s of hidden) {
+        if (controls(upperEl, stemEl(s))) depth += 1;
+      }
+    }
     if (cursor === home && step > 0) break;
     cursor = BRANCHES[(branchIndex(cursor) + 1) % 12];
     if (cursor === start) break;
@@ -267,10 +300,11 @@ function pickSheHai(
   plate: Record<string, string>,
   dayStem: string,
   classes: DaLiuRenFourClass[],
+  mode: "下賊上" | "上克下",
 ): DaLiuRenFourClass {
   const scored = candidates.map((c) => ({
     c,
-    depth: sheHaiDepth(c.upper, plate),
+    depth: sheHaiDepth(c.upper, plate, mode),
     meng: mengZhongJiRank(earthUnderHeaven(plate, c.upper)),
   }));
   scored.sort((a, b) => b.depth - a.depth || b.meng - a.meng);
@@ -343,13 +377,15 @@ function resolveNineZongmen(
     const bi = attackers.filter((c) => BRANCH_YANG.has(c.upper) === yangDay);
     if (bi.length === 1) return finish("dlr-biyong", "DLR-BIYONG-ZHIYI", bi[0].upper);
     const pool = bi.length > 1 ? bi : attackers;
-    const picked = pickSheHai(pool, plate, dayStem, classes);
+    const mode = zei.length > 0 ? "下賊上" : "上克下";
+    const picked = pickSheHai(pool, plate, dayStem, classes, mode);
     return finish("dlr-shehai", "DLR-SHEHAI-DEPTH", picked.upper);
   }
 
   if (isFanYin) {
     const horse = YIMA[dayBranch] || "寅";
-    return finish("dlr-fanyin", "DLR-FANYIN-JINGLAN", plate[horse] || horse);
+    // 《六壬大全》無克反吟（井欄射）：初傳日驛馬、中傳支上神、末傳干上神
+    return finish("dlr-fanyin", "DLR-FANYIN-JINGLAN", horse, [horse, classes[2].upper, classes[0].upper]);
   }
 
   if (isFuYin) {
@@ -357,46 +393,53 @@ function resolveNineZongmen(
     return finish("dlr-fuyin", "DLR-FUYIN-ZIREN", trans[0], trans);
   }
 
-  const dayEl = stemEl(dayStem);
-  const remoteKeDay = classes.filter((c) => controls(branchEl(c.upper), dayEl));
-  const dayKeRemote = classes.filter((c) => controls(dayEl, branchEl(c.upper)));
-  if (remoteKeDay.length > 0) {
-    const yangDay = STEM_YANG.has(dayStem);
-    const bi = remoteKeDay.filter((c) => BRANCH_YANG.has(c.upper) === yangDay);
-    const pick = (bi[0] || remoteKeDay[0]).upper;
-    return finish("dlr-yaoke", "DLR-YAOKE-HAOSHI", pick);
-  }
-  if (dayKeRemote.length > 0) {
-    const yangDay = STEM_YANG.has(dayStem);
-    const bi = dayKeRemote.filter((c) => BRANCH_YANG.has(c.upper) === yangDay);
-    const pick = (bi[0] || dayKeRemote[0]).upper;
-    return finish("dlr-yaoke", "DLR-YAOKE-TANSHE", pick);
+  if (!incomplete) {
+    const dayEl = stemEl(dayStem);
+    const remoteKeDay = classes.filter((c) => controls(branchEl(c.upper), dayEl));
+    const dayKeRemote = classes.filter((c) => controls(dayEl, branchEl(c.upper)));
+    if (remoteKeDay.length > 0) {
+      const yangDay = STEM_YANG.has(dayStem);
+      const bi = remoteKeDay.filter((c) => BRANCH_YANG.has(c.upper) === yangDay);
+      const pick = (bi[0] || remoteKeDay[0]).upper;
+      return finish("dlr-yaoke", "DLR-YAOKE-HAOSHI", pick);
+    }
+    if (dayKeRemote.length > 0) {
+      const yangDay = STEM_YANG.has(dayStem);
+      const bi = dayKeRemote.filter((c) => BRANCH_YANG.has(c.upper) === yangDay);
+      const pick = (bi[0] || dayKeRemote[0]).upper;
+      return finish("dlr-yaoke", "DLR-YAOKE-TANSHE", pick);
+    }
   }
 
   if (baZhuan && incomplete) {
     const yangDay = STEM_YANG.has(dayStem);
     const start = yangDay ? classes[0].upper : classes[2].upper;
     const first = BRANCHES[(branchIndex(start) + (yangDay ? 2 : -2) + 12) % 12];
-    return finish("dlr-bazhuan", "DLR-BAZHUAN-WEIBU", first);
+    // 《六壬大全》八專法：中末皆取干上神
+    return finish("dlr-bazhuan", "DLR-BAZHUAN-WEIBU", first, [first, classes[0].upper, classes[0].upper]);
   }
 
   if (incomplete) {
     if (STEM_YANG.has(dayStem)) {
       const heStem = STEM_COMBINE[dayStem] || dayStem;
       const heGong = STEM_JI_GONG[heStem] || "寅";
-      return finish("dlr-bieze", "DLR-BIEZE-GANG", plate[heGong] || heGong);
+      const first = plate[heGong] || heGong;
+      // 《六壬大全》別責法：中末皆取干上神
+      return finish("dlr-bieze", "DLR-BIEZE-GANG", first, [first, classes[0].upper, classes[0].upper]);
     }
     const first = SANHE_NEXT[dayBranch] || dayBranch;
-    return finish("dlr-bieze", "DLR-BIEZE-ROU", first);
+    return finish("dlr-bieze", "DLR-BIEZE-ROU", first, [first, classes[0].upper, classes[0].upper]);
   }
 
   if (STEM_YANG.has(dayStem)) {
+    // 陽日昴星「虎視轉蓬」：初=酉上神、中=支上神、末=干上神
     const first = plate["酉"] || "酉";
-    const trans: [string, string, string] = [first, classes[0].upper, classes[2].upper];
+    const trans: [string, string, string] = [first, classes[2].upper, classes[0].upper];
     return finish("dlr-maoxing", "DLR-MAOXING-HUSHI", first, trans);
   }
+  // 陰日昴星「冬蛇掩目」：初=酉下神、中=干上神、末=支上神
   const youEarth = earthUnderHeaven(plate, "酉");
-  const transYin: [string, string, string] = [youEarth, classes[2].upper, classes[0].upper];
+  const transYin: [string, string, string] = [youEarth, classes[0].upper, classes[2].upper];
   return finish("dlr-maoxing", "DLR-MAOXING-DONGSHE", youEarth, transYin);
 }
 

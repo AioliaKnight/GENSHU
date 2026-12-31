@@ -3927,6 +3927,105 @@ export async function run(ctx) {
     const fuYinFocus = analyzeQimenInquiry(fuYinBoard, "career");
     assert.ok(fuYinFocus.warnings.some((w) => /伏吟|反吟/.test(w)), "YongShen warnings must include 星門反吟/伏吟");
     assert.notEqual(fuYinFocus.tone, "jade", "active structural warnings must not keep a jade positive badge");
+
+    // 2026-12-31 Cross-Engine Classical Benchmarks (XuanKong, DaLiuRen, DST Parity, Qimen JiGong, Vedic Parihara, FengShui LiChun)
+    {
+      const { calculateXuanKongHouseChart } = await import("@/lib/engines/xuankongAndBazhaiEngine");
+      const { castDaLiuRenOracle } = await import("@/lib/engines/daliurenEngine");
+      const { birthInputToUtcDate, calculateNatalChart } = await import("@/lib/engines/natalChartEngine");
+      const { detectVedicYogas, calculateAshtakootaGunaMilan } = await import("@/lib/engines/vedicYogaAndCompatEngine");
+      const { calculateFengShui } = await import("@/lib/engines/fengShuiAndCyclesEngine");
+
+      // 1. Xuan Kong Period 9 子山午向: Star 5 inherits Period Star 9 Yin flight -> 雙星會坐 (9/9 in Palace 1)
+      const xk9 = calculateXuanKongHouseChart(9, "午");
+      const xk9P1 = xk9.palaces.find((p) => p.palaceNum === 1);
+      assert.equal(xk9.formation, "雙星會坐", "Period 9 子山午向 must resolve 雙星會坐");
+      assert.equal(xk9P1?.mountainStar, 9, "Period 9 子山午向 Palace 1 mountain star must be 9");
+      assert.equal(xk9P1?.waterStar, 9, "Period 9 子山午向 Palace 1 water star must be 9");
+
+      // 2. DaLiuRen classical Nine Zongmen transmissions
+      const dlrMao = castDaLiuRenOracle("虎視", new Date("2026-03-05T13:10:00+08:00"));
+      assert.deepEqual(dlrMao.transmissions.map((t) => t.branch), ["丑", "午", "酉"], "陽日昴星虎視轉蓬須為 初=酉上、中=支上、末=干上");
+      const dlrBie = castDaLiuRenOracle("別責", new Date("2026-03-28T13:10:00+08:00"));
+      assert.equal(dlrBie.transmissions[1].branch, dlrBie.fourClasses?.[0].upper, "別責中傳須取干上神");
+      assert.equal(dlrBie.transmissions[2].branch, dlrBie.fourClasses?.[0].upper, "別責末傳須取干上神");
+      const dlrBa = castDaLiuRenOracle("八專", new Date("2026-02-02T17:20:00+08:00"));
+      assert.equal(dlrBa.transmissions[1].branch, dlrBa.fourClasses?.[0].upper, "八專中傳須取干上神");
+      assert.equal(dlrBa.transmissions[2].branch, dlrBa.fourClasses?.[0].upper, "八專末傳須取干上神");
+      const dlrFan = castDaLiuRenOracle("井欄", new Date("2026-03-04T09:10:00+08:00"));
+      assert.deepEqual(dlrFan.transmissions.map((t) => t.branch), ["亥", "未", "丑"], "無克反吟井欄射須為 初=日驛馬、中=支上、末=干上");
+
+      // 3. Historical DST parity in birthInputToUtcDate / calculateNatalChart
+      const shBase = { name: "SH", calendarType: "solar", date: "1988-07-15", time: "10:30", gender: "male", longitude: 121.4737, latitude: 31.2304, timezoneOffset: 8 };
+      const shDstUtc = birthInputToUtcDate(shBase);
+      const shClockUtc = birthInputToUtcDate({ ...shBase, timeConvention: "clock" });
+      assert.equal(shDstUtc.toISOString(), "1988-07-15T01:30:00.000Z", "Shanghai 1988 DST must roll back 1h to 01:30Z");
+      assert.equal(shClockUtc.toISOString(), "1988-07-15T02:30:00.000Z", "Clock convention must bypass DST rollback");
+      const shDstChart = calculateNatalChart(shBase);
+      const shClockChart = calculateNatalChart({ ...shBase, timeConvention: "clock" });
+      assert.notEqual(shDstChart.ascendantDegree, shClockChart.ascendantDegree, "DST rollback must shift natal ASC");
+
+      // 4. Qimen jiGong="yinyang" Yang-Dun attaches 天禽 to 天任 (Palace 8)
+      const qmYY = calculateLiveQimenBoard(new Date("2026-03-15T10:30:00+08:00"), { jiGong: "yinyang" });
+      const hostRen = qmYY.palaces.find((p) => p.star.includes("(禽)"));
+      assert.equal(qmYY.dunType, "陽遁");
+      assert.equal(hostRen?.star, "天任(禽)", "陽遁陰陽寄宮須寄艮八天任");
+      assert.ok(Boolean(hostRen?.carriedStem), "天任(禽) must carry center-5 stem");
+
+      // 5. Vedic epoch-accurate Lahiri & Ashtakoota Nadi Dosha Parihara
+      const v1960 = detectVedicYogas(shDstChart, undefined, "1960-06-15");
+      const v2026 = detectVedicYogas(shDstChart, undefined, "2026-06-15");
+      assert.ok(v1960.ayanamshaDeg < v2026.ayanamshaDeg, "Lahiri ayanamsa must increase with epoch");
+      const nadiExempt = calculateAshtakootaGunaMilan(1, 4).kootas.find((k) => k.key === "nadi");
+      const nadiSamePada = calculateAshtakootaGunaMilan(1, 1).kootas.find((k) => k.key === "nadi");
+      assert.equal(nadiExempt?.score, 8, "Same Nakshatra different Pada must trigger Nadi Dosha Parihara exemption");
+      assert.ok(nadiExempt?.detail.includes("同宿異足免煞"));
+      assert.equal(nadiSamePada?.score, 0, "Identical Nakshatra and Pada must keep Nadi score 0");
+
+      // 6. FengShui BaZhai MingGua exact LiChun boundary (2025-02-03 vs 2025-02-04)
+      const fsPre = calculateFengShui(2025, 2, 3, "male", 2026, 20, 0);
+      const fsPost = calculateFengShui(2025, 2, 4, "male", 2026, 12, 0);
+      assert.notEqual(fsPre.kuaNumber, fsPost.kuaNumber, "2025-02-03 pre-LiChun vs 2025-02-04 post-LiChun must differ in kuaNumber");
+
+      // 7. Compatibility audit: 僕役 vs 交友 lookup, jointElements===100, strict A<->B symmetry, peer outer-planet discount
+      const { lookupZiWeiFlyingNote, lookupZiWeiFlyingLensTips } = await import("@/lib/data/compatibilityNarrativeDB");
+      assert.equal(
+        lookupZiWeiFlyingNote("化祿", "僕役"),
+        lookupZiWeiFlyingNote("化祿", "交友宮"),
+        "lookupZiWeiFlyingNote must normalize iztro 僕役 to 交友宮 instead of falling back to 命宮",
+      );
+      assert.ok(
+        lookupZiWeiFlyingLensTips("化祿", "僕役").businessTip.includes("商業帶財核心位"),
+        "僕役 must classify as a business palace in lookupZiWeiFlyingLensTips",
+      );
+      const { calculateCompatibility } = await import("@/lib/engines/compatibilityEngine");
+      const cmpA = { name: "對稱甲", calendarType: "solar", date: "1992-08-18", time: "09:30", gender: "male", longitude: 121.56, latitude: 25.03, timezoneOffset: 8, targetYear: 2026 };
+      const cmpB = { name: "對稱乙", calendarType: "solar", date: "1995-03-22", time: "18:45", gender: "female", longitude: 121.56, latitude: 25.03, timezoneOffset: 8, targetYear: 2026 };
+      const cAB = calculateCompatibility(cmpA, cmpB);
+      const cBA = calculateCompatibility(cmpB, cmpA);
+      const jointSum = Object.values(cAB.compositeProfile.jointElements).reduce((acc, v) => acc + v, 0);
+      assert.equal(jointSum, 100, `compositeProfile.jointElements must sum to 100, got ${jointSum}`);
+      assert.equal(cAB.score, cBA.score, "Compat overall score must be strictly symmetric");
+      assert.equal(cAB.ziweiMutualSiHua.score, cBA.ziweiMutualSiHua.score, "Compat ziwei score must be strictly symmetric");
+      assert.equal(cAB.westernSynastry.score, cBA.westernSynastry.score, "Compat western synastry score must be strictly symmetric");
+      assert.equal(cAB.lensProfiles.romance.score, cBA.lensProfiles.romance.score, "Compat romance lens must be strictly symmetric");
+      assert.equal(cAB.lensProfiles.business.score, cBA.lensProfiles.business.score, "Compat business lens must be strictly symmetric");
+      assert.equal(cAB.compositeProfile.sharedLuckyElement, cBA.compositeProfile.sharedLuckyElement, "Compat sharedLuckyElement must be strictly symmetric");
+      assert.deepEqual(
+        cAB.fiveDimensions.map((d) => d.score),
+        cBA.fiveDimensions.map((d) => d.score),
+        "Compat 5D scores must be strictly symmetric",
+      );
+      assert.deepEqual(
+        cAB.sharedAnnualForecast.years.map((y) => y.synchronyScore),
+        cBA.sharedAnnualForecast.years.map((y) => y.synchronyScore),
+        "Compat 3-year synchrony scores must be strictly symmetric",
+      );
+      // Same-year peers sharing outer planets should stay well-calibrated (no outer-conjunction spike)
+      const peerB = { ...cmpB, date: "1992-08-29", time: "21:15" };
+      const cPeer = calculateCompatibility(cmpA, peerB);
+      assert.ok(cPeer.westernSynastry.score < 96, `Same-year peer western synastry must not spike to cap (got ${cPeer.westernSynastry.score})`);
+    }
   });
 
 }

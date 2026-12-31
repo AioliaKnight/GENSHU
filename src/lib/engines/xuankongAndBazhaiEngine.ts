@@ -100,6 +100,19 @@ const PALACE_DIR: Record<number, string> = {
 
 const LOSHU_GRID_ORDER = [4, 9, 2, 3, 5, 7, 8, 1, 6] as const;
 
+/**
+ * Classical 《沈氏玄空學》: Star 5 (五黃) has no fixed polarity and inherits
+ * the Period Star's Yin/Yang at the sitting/facing mountain's Yuan Dragon.
+ */
+function isStarYangFlight(
+  star: number,
+  yuanDragon: "地" | "天" | "人",
+  period: XuanKongPeriod
+): boolean {
+  const effectiveStar = star === 5 ? period : star;
+  return STAR_YANG_BY_DRAGON[effectiveStar]?.[yuanDragon] ?? true;
+}
+
 function flyStar(center: number, palaceNum: number, forward: boolean): number {
   const offset = palaceNum - 5;
   const raw = forward ? center + offset : center - offset;
@@ -122,8 +135,8 @@ export function calculateXuanKongHouseChart(
   const mountainCenter = baseAt(sittingMeta.palace);
   const waterCenter = baseAt(facingMeta.palace);
 
-  const mForward = STAR_YANG_BY_DRAGON[mountainCenter]?.[sittingMeta.yuanDragon] ?? true;
-  const wForward = STAR_YANG_BY_DRAGON[waterCenter]?.[facingMeta.yuanDragon] ?? true;
+  const mForward = isStarYangFlight(mountainCenter, sittingMeta.yuanDragon, period);
+  const wForward = isStarYangFlight(waterCenter, facingMeta.yuanDragon, period);
 
   const palaces: XuanKongPalaceCell[] = LOSHU_GRID_ORDER.map((pNum) => {
     const baseStar = baseAt(pNum);

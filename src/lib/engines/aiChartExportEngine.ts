@@ -228,7 +228,7 @@ export function buildAiPromptBundle(
       ext.heluoLishu = "未計算";
     }
     try {
-      const vd = detectVedicYogas(natal);
+      const vd = detectVedicYogas(natal, undefined, reconstructedInput.date);
       const yogas = (vd.yogas || []).slice(0, 4).map((y) => `${y.nameZh}(${y.category})`).join("、");
       ext.vedicAstro = `恆星上升${vd.siderealLagnaSign}・恆星月${vd.siderealMoonSign}｜格局：${yogas || "無顯著偏格"}`;
     } catch {

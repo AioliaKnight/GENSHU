@@ -31,6 +31,7 @@ import {
   GAN_ELEMENT,
   ZHI_ELEMENT,
 } from "./baziEngine";
+import { normalizePctTo100 } from "./baziClassicsAndRules";
 import { resolveSolarBirthInput } from "./birthInputResolver";
 import { calculateNatalChart } from "./natalChartEngine";
 import { calculateZiWei } from "./ziweiEngine";
@@ -152,7 +153,7 @@ function scorePersonAnnualYear(bazi: BaziResult, yearGan: string, yearZhi: strin
   const dayZhi = bazi.pillars[2]?.zhi || "子";
   const branchRel = lookupDayBranchInteraction(dayZhi, yearZhi);
 
-  let s = 66;
+  let s = 60;
   const tags: string[] = [];
 
   if (ganEl && bazi.dayMaster.xiYong.includes(ganEl)) {
@@ -207,39 +208,54 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
   const stemTraitA = DAY_MASTER_RELATION_TRAITS_DB[a.dayMaster.gan] || DAY_MASTER_RELATION_TRAITS_DB["甲"];
   const stemTraitB = DAY_MASTER_RELATION_TRAITS_DB[b.dayMaster.gan] || DAY_MASTER_RELATION_TRAITS_DB["丙"];
 
-  // 1. Five-Element Complementarity
-  let compScore = 57;
+  // 1. Five-Element Complementarity (continuous full-vector supply A->B & B->A)
   const aTopEl = (Object.entries(a.elements).sort((x, y) => y[1].weight - x[1].weight)[0]?.[0]) as BaziResult["dayMaster"]["element"];
   const bTopEl = (Object.entries(b.elements).sort((x, y) => y[1].weight - x[1].weight)[0]?.[0]) as BaziResult["dayMaster"]["element"];
 
-  let aFeedsB: "補喜用" | "偏忌神" | "中性平穩" = "中性平穩";
-  let bFeedsA: "補喜用" | "偏忌神" | "中性平穩" = "中性平穩";
+  const xiPctAtoB = b.dayMaster.xiYong.reduce((sum, el) => sum + (a.elements[el]?.pct || 0), 0);
+  const jiPctAtoB = b.dayMaster.jiShen.reduce((sum, el) => sum + (a.elements[el]?.pct || 0), 0);
+  const netAtoB = xiPctAtoB - jiPctAtoB;
 
-  if (b.dayMaster.xiYong.includes(aTopEl)) {
-    compScore += 17;
-    aFeedsB = "補喜用";
+  const xiPctBtoA = a.dayMaster.xiYong.reduce((sum, el) => sum + (b.elements[el]?.pct || 0), 0);
+  const jiPctBtoA = a.dayMaster.jiShen.reduce((sum, el) => sum + (b.elements[el]?.pct || 0), 0);
+  const netBtoA = xiPctBtoA - jiPctBtoA;
+
+  const aFeedsB: "補喜用" | "偏忌神" | "中性平穩" =
+    netAtoB >= 12 || (b.dayMaster.xiYong.includes(aTopEl) && netAtoB >= 4)
+      ? "補喜用"
+      : netAtoB <= -12 || (b.dayMaster.jiShen.includes(aTopEl) && netAtoB <= -4)
+      ? "偏忌神"
+      : "中性平穩";
+  const bFeedsA: "補喜用" | "偏忌神" | "中性平穩" =
+    netBtoA >= 12 || (a.dayMaster.xiYong.includes(bTopEl) && netBtoA >= 4)
+      ? "補喜用"
+      : netBtoA <= -12 || (a.dayMaster.jiShen.includes(bTopEl) && netBtoA <= -4)
+      ? "偏忌神"
+      : "中性平穩";
+
+  const compScore = Math.round(
+    58 +
+      (netAtoB + netBtoA) * 0.45 +
+      (aFeedsB === "補喜用" && bFeedsA === "補喜用" ? 4 : aFeedsB === "偏忌神" && bFeedsA === "偏忌神" ? -4 : 0)
+  );
+
+  if (aFeedsB === "補喜用") {
     highlights.push(
-      `甲方最旺的【${aTopEl}】氣正好接住乙方喜用神（${b.dayMaster.xiYong.join("、")}），日常相處就能自然幫對方補氣與帶旺決策。`
+      `甲方五行喜用供給率 ${xiPctAtoB}% vs 忌神 ${jiPctAtoB}%（最旺【${aTopEl}】氣），正好接住乙方喜用神（${b.dayMaster.xiYong.join("、")}），日常相處就能自然幫對方補氣與帶旺決策。`
     );
-  } else if (b.dayMaster.jiShen.includes(aTopEl)) {
-    compScore -= 13;
-    aFeedsB = "偏忌神";
+  } else if (aFeedsB === "偏忌神") {
     cautions.push(
-      `甲方最強的【${aTopEl}】氣接近乙方忌神方向，相處久了容易讓乙方感到壓力偏重，保留各自獨處與決策空間很關鍵。`
+      `甲方五行對乙方喜用僅 ${xiPctAtoB}% vs 忌神 ${jiPctAtoB}%（最強【${aTopEl}】氣），相處久了容易讓乙方感到壓力偏重，保留各自獨處與決策空間很關鍵。`
     );
   }
 
-  if (a.dayMaster.xiYong.includes(bTopEl)) {
-    compScore += 17;
-    bFeedsA = "補喜用";
+  if (bFeedsA === "補喜用") {
     highlights.push(
-      `乙方最旺的【${bTopEl}】氣精準補益甲方喜用神（${a.dayMaster.xiYong.join("、")}），對方在關鍵節點能成為你的實質加分器。`
+      `乙方五行喜用供給率 ${xiPctBtoA}% vs 忌神 ${jiPctBtoA}%（最旺【${bTopEl}】氣），精準補益甲方喜用神（${a.dayMaster.xiYong.join("、")}），對方在關鍵節點能成為你的實質加分器。`
     );
-  } else if (a.dayMaster.jiShen.includes(bTopEl)) {
-    compScore -= 13;
-    bFeedsA = "偏忌神";
+  } else if (bFeedsA === "偏忌神") {
     cautions.push(
-      `乙方最旺的【${bTopEl}】氣偏向甲方忌神區間，牽涉大額開銷或長期承諾前建議先用條列共識對齊，別靠臨場默契。`
+      `乙方五行對甲方喜用僅 ${xiPctBtoA}% vs 忌神 ${jiPctBtoA}%（最強【${bTopEl}】氣），牽涉大額開銷或長期承諾前建議先用條列共識對齊，別靠臨場默契。`
     );
   }
 
@@ -266,6 +282,9 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
 
   let dayGanRelation = `日主【${a.dayMaster.gan}${a.dayMaster.element}（${stemTraitA.title}）× ${b.dayMaster.gan}${b.dayMaster.element}（${stemTraitB.title}）】平勢並行`;
   let hasGanCombo = false;
+  const stemClashes =
+    ELEMENT_CONTROLS[a.dayMaster.element] === b.dayMaster.element ||
+    ELEMENT_CONTROLS[b.dayMaster.element] === a.dayMaster.element;
   const hasZhiCombo = branchDetail.type === "六合" || branchDetail.type === "三合";
   const hasZhiClash = branchDetail.type === "六沖";
   const hasZhiFriction =
@@ -327,6 +346,31 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
     dayZhiRelation = `${branchDetail.tag}（習慣相似、需防同時固執）`;
   }
 
+  // Classical Multi-Pillar Hehun signals: 天合地合（鴛鴦合）、日柱天克地沖、月令提綱合沖
+  if (hasGanCombo && branchDetail.type === "六合") {
+    harmonyScore += 5;
+    highlights.unshift(`【天合地合・鴛鴦合】日柱【${dayGanPair}/${dayZhiPair}】干合支合，默契與長線牽絆皆為上格。`);
+  } else if (stemClashes && hasZhiClash) {
+    harmonyScore -= 4;
+    cautions.unshift(`【日柱天克地沖】雙方日柱【${dayGanPair}/${dayZhiPair}】干克支沖，價值觀與生活節奏易正面碰撞，宜早立邊界與降溫公約。`);
+  }
+  const monthZhiA = a.pillars[1]?.zhi;
+  const monthZhiB = b.pillars[1]?.zhi;
+  if (monthZhiA && monthZhiB) {
+    const monthRel = lookupDayBranchInteraction(monthZhiA, monthZhiB);
+    if (monthRel.type === "六合") {
+      harmonyScore += 5;
+      highlights.push(`月令提綱【${monthZhiA}${monthZhiB}】六合：出身節奏與處事氣候容易互相接住。`);
+    } else if (monthRel.type === "三合") {
+      harmonyScore += 3;
+    } else if (monthRel.type === "六沖") {
+      harmonyScore -= 6;
+      cautions.push(`月令提綱【${monthZhiA}${monthZhiB}】六沖：對安全感與生活秩序的預設不同，共事或同居前宜先對齊作息與底線。`);
+    } else if (monthRel.type === "刑") {
+      harmonyScore -= 3;
+    }
+  }
+
   // 3. Archetype from 15 Five-Element Pair DB
   const pairKey = canonicalElementPairKey(a.dayMaster.element, b.dayMaster.element);
   const archetypeEntry = ELEMENT_PAIR_ARCHETYPES_DB[pairKey] || ELEMENT_PAIR_ARCHETYPES_DB["木_火"];
@@ -373,12 +417,12 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
         delta += ["命宮", "夫妻", "福德", "財帛", "官祿"].some((k) => palace.includes(k)) ? 8 : 3;
         if (palace.includes("夫妻") || palace.includes("子女") || palace.includes("命")) hits.love += 9;
         if (palace.includes("財帛") || palace.includes("田宅") || palace.includes("兄弟")) hits.wealth += 9;
-        if (palace.includes("官祿") || palace.includes("遷移") || palace.includes("交友")) hits.career += 9;
+        if (palace.includes("官祿") || palace.includes("遷移") || palace.includes("僕役") || palace.includes("交友")) hits.career += 9;
         if (palace.includes("福德") || palace.includes("疾厄")) hits.emotion += 8;
       } else if (siHua === "化科") {
         delta += ["命宮", "夫妻", "福德", "官祿", "財帛"].some((k) => palace.includes(k)) ? 4 : 1;
         hits.emotion += 4;
-        if (palace.includes("官祿") || palace.includes("遷移") || palace.includes("交友")) hits.career += 5;
+        if (palace.includes("官祿") || palace.includes("遷移") || palace.includes("僕役") || palace.includes("交友")) hits.career += 5;
         if (palace.includes("夫妻") || palace.includes("福德")) hits.love += 5;
       } else if (siHua === "化權") {
         delta += ["官祿", "財帛", "遷移"].some((k) => palace.includes(k))
@@ -390,12 +434,19 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
         if (palace.includes("財帛")) hits.wealth += 4;
         if (palace.includes("夫妻") || palace.includes("福德")) hits.emotion -= 3;
       } else {
-        const isCoreJi = ["命宮", "夫妻", "福德", "財帛", "田宅", "官祿"].some((k) => palace.includes(k));
+        const isCoreJi = ["命宮", "夫妻", "福德", "財帛", "田宅", "官祿", "遷移"].some((k) => palace.includes(k));
         delta -= isCoreJi ? 11 : 5;
         if (palace.includes("夫妻") || palace.includes("福德") || palace.includes("命")) hits.love -= 8;
         if (palace.includes("夫妻") || palace.includes("福德") || palace.includes("田宅") || palace.includes("疾厄")) hits.emotion -= 10;
         if (palace.includes("財帛") || palace.includes("兄弟") || palace.includes("官祿")) hits.wealth -= 9;
         if (palace.includes("官祿") || palace.includes("遷移")) hits.career -= 8;
+        // Opposite-palace clash pressure (沖對宮)
+        if (palace.includes("官祿")) hits.love -= 4; // 官祿忌沖夫妻
+        if (palace.includes("福德")) hits.wealth -= 4; // 福德忌沖財帛
+        if (palace.includes("僕役") || palace.includes("交友")) {
+          hits.career -= 6;
+          hits.wealth -= 5;
+        }
       }
     };
 
@@ -409,10 +460,10 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
 
   const flyAB = traceFly(mingA?.heavenlyStem || a.dayMaster.gan, zwB.palaces, "甲方");
   const flyBA = traceFly(mingB?.heavenlyStem || b.dayMaster.gan, zwA.palaces, "乙方");
-  const rawZiweiScore = Math.min(96, Math.max(28, 68 + flyAB.delta + flyBA.delta));
-  // When either birth time is unknown, damp ZiWei palace-stem score 45% toward neutral baseline (68)
+  const rawZiweiScore = Math.min(96, Math.max(26, 60 + flyAB.delta + flyBA.delta));
+  // When either birth time is unknown, damp ZiWei palace-stem score 45% toward neutral baseline (60)
   const ziweiScore = hasUnknownTime
-    ? Math.round(68 + (rawZiweiScore - 68) * 0.55)
+    ? Math.round(60 + (rawZiweiScore - 60) * 0.55)
     : rawZiweiScore;
 
   const abLu = flyAB.entries.find((e) => e.siHua === "化祿");
@@ -440,8 +491,9 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
   const ncA = calculateNatalChart(resolvedA);
   const ncB = calculateNatalChart(resolvedB);
   const coreKeys = ["Sun", "Moon", "Mercury", "Venus", "Mars", "Jupiter", "Saturn"];
+  const PERSONAL_PLANETS = new Set(["Sun", "Moon", "Mercury", "Venus", "Mars"]);
   const synAspects: NonNullable<CompatibilityResult["westernSynastry"]>["aspects"] = [];
-  let synScore = 65;
+  let synScore = 60;
   let venusMarsBonus = 0;
   let moonEmotionBonus = 0;
   let sunCareerBonus = 0;
@@ -478,7 +530,14 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
           const involvesMoon = kA === "Moon" || kB === "Moon";
           const timeConfidenceScale = hasUnknownTime && involvesMoon ? 0.5 : 1.0;
           const orbTightBonus = orb <= 2.0 ? 1.25 : 1.0;
-          synScore += (isSaturnHardFusion ? -3.0 : ad.delta) * orbTightBonus * timeConfidenceScale;
+          // Discount generational outer-to-outer aspects (e.g. same-year peers' Saturn-Saturn / Jupiter-Jupiter)
+          const pairWeight =
+            PERSONAL_PLANETS.has(kA) && PERSONAL_PLANETS.has(kB)
+              ? 1.15
+              : PERSONAL_PLANETS.has(kA) || PERSONAL_PLANETS.has(kB)
+              ? 0.9
+              : 0.35;
+          synScore += (isSaturnHardFusion ? -3.0 : ad.delta) * orbTightBonus * timeConfidenceScale * pairWeight;
           const pairDetail = lookupSynastryPairDetail(kA, kB, effectiveNature);
           synAspects.push({
             planetA: pA.name,
@@ -523,6 +582,35 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
         }
       }
     }
+  }
+  // Symmetric Ascendant Overlay (Sun/Moon/Venus/Mars conjunct partner's ASC within 4.0°) when both birth times are known
+  if (!hasUnknownTime) {
+    const getAscLon = (nc: typeof ncA): number | null => {
+      const idx = COMPAT_ZODIAC_SIGNS.indexOf(nc.ascendantSign as (typeof COMPAT_ZODIAC_SIGNS)[number]);
+      return idx >= 0 && typeof nc.ascendantDegree === "number" ? idx * 30 + nc.ascendantDegree : null;
+    };
+    const ascOverlayKeys: Array<{ key: string; bonus: number; chem: number }> = [
+      { key: "Sun", bonus: 3.5, chem: 3 },
+      { key: "Moon", bonus: 3.5, chem: 0 },
+      { key: "Venus", bonus: 3.5, chem: 3 },
+      { key: "Mars", bonus: 2.0, chem: 3 },
+    ];
+    const applyAscOverlay = (fromChart: typeof ncA, toChart: typeof ncB) => {
+      const targetAsc = getAscLon(toChart);
+      if (targetAsc === null) return;
+      for (const spec of ascOverlayKeys) {
+        const p = fromChart.planets.find((x) => x.key.toLowerCase() === spec.key.toLowerCase());
+        if (!p) continue;
+        let diff = Math.abs(p.longitude - targetAsc) % 360;
+        if (diff > 180) diff = 360 - diff;
+        if (diff <= 4.0) {
+          synScore += spec.bonus;
+          venusMarsBonus += spec.chem;
+        }
+      }
+    };
+    applyAscOverlay(ncA, ncB);
+    applyAscOverlay(ncB, ncA);
   }
   synAspects.sort((x, y) => x.orb - y.orb);
   const clampedSynScore = Math.min(96, Math.max(26, Math.round(synScore)));
@@ -594,7 +682,7 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
       frictionLongevityDelta
   );
 
-  const compatSeedKey = `${a.dayMaster.gan}${dayZhiA}|${b.dayMaster.gan}${dayZhiB}|${score}|${synAspects[0]?.planetA || ""}`;
+  const compatSeedKey = `${[a.dayMaster.gan + dayZhiA, b.dayMaster.gan + dayZhiB].sort().join("|")}|${score}|${synAspects[0]?.planetA || ""}`;
   const dimSummaries = composeCompat5DSummaries({
     seedKey: compatSeedKey,
     hasGanCombo,
@@ -801,7 +889,7 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
     businessHighlights.push(`地支【${dayZhiPair}】${branchDetail.tag}：${branchDetail.business}`);
   }
   const bizFly = [...flyAB.entries, ...flyBA.entries].find(
-    (e) => (e.siHua === "化祿" || e.siHua === "化權" || e.siHua === "化科") && ["官祿", "財帛", "遷移", "交友", "兄弟"].some((k) => e.palace.includes(k))
+    (e) => (e.siHua === "化祿" || e.siHua === "化權" || e.siHua === "化科") && ["官祿", "財帛", "遷移", "僕役", "交友", "兄弟"].some((k) => e.palace.includes(k))
   );
   if (bizFly) {
     businessHighlights.push(`紫微【${bizFly.siHua}・${bizFly.star}】入【${bizFly.palace}】：${bizFly.businessTip || bizFly.reading}`);
@@ -822,7 +910,7 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
     businessCautions.push(`地支【${dayZhiPair}】${branchDetail.tag}：${branchDetail.business}`);
   }
   const bizJi = [...flyAB.entries, ...flyBA.entries].find(
-    (e) => e.siHua === "化忌" && ["官祿", "財帛", "兄弟", "交友", "遷移"].some((k) => e.palace.includes(k))
+    (e) => e.siHua === "化忌" && ["官祿", "財帛", "兄弟", "僕役", "交友", "遷移"].some((k) => e.palace.includes(k))
   );
   if (bizJi) {
     businessCautions.push(`紫微化忌（${bizJi.star}）落【${bizJi.palace}】：${bizJi.businessTip || bizJi.reading}`);
@@ -1077,7 +1165,7 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
         leadContext: aFeedsB === "補喜用" && bFeedsA === "補喜用" ? "雙向五行互補喜用屬罕見的雙向帶財結構，" : "",
       }),
       priorityDimensionIds: ["career", "wealth", "longevity", "attraction", "emotion"],
-      spotlightPalaces: ["官祿", "財帛", "遷移", "交友", "兄弟"],
+      spotlightPalaces: ["官祿", "財帛", "遷移", "僕役", "交友", "兄弟"],
       spotlightPlanets: ["太陽", "水星", "木星", "土星", "火星"],
     },
   };
@@ -1090,12 +1178,12 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
     const resB = scorePersonAnnualYear(b, gz.gan, gz.zhi);
     const avg = Math.round((resA.score + resB.score) / 2);
     const gap = Math.abs(resA.score - resB.score);
-    const synchronyScore = Math.min(96, Math.max(36, Math.round(avg - gap * 0.25 + 6)));
+    const synchronyScore = Math.min(96, Math.max(30, Math.round(avg - gap * 0.25)));
 
     let phase: "雙雙順風期" | "一攻一守互補期" | "共同承壓磨合期" | "平穩深耕期";
-    if (resA.score >= 70 && resB.score >= 70) {
+    if (resA.score >= 68 && resB.score >= 68) {
       phase = "雙雙順風期";
-    } else if (resA.score <= 58 && resB.score <= 58) {
+    } else if (resA.score <= 54 && resB.score <= 54) {
       phase = "共同承壓磨合期";
     } else if (gap >= 14) {
       phase = "一攻一守互補期";
@@ -1144,11 +1232,14 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
   const compVenusSign = signFromDeg(circularMidpointDeg(getPlanetLon(ncA, "Venus"), getPlanetLon(ncB, "Venus")));
 
   const ALL_ELEMENTS: ElementName[] = ["木", "火", "土", "金", "水"];
-  const jointElements = Object.fromEntries(
-    ALL_ELEMENTS.map((el) => [el, Math.round(((a.elements[el]?.pct || 0) + (b.elements[el]?.pct || 0)) / 2)])
+  const rawJointWeights = Object.fromEntries(
+    ALL_ELEMENTS.map((el) => [el, (a.elements[el]?.pct || 0) + (b.elements[el]?.pct || 0)])
   ) as Record<ElementName, number>;
+  const jointElements = normalizePctTo100(rawJointWeights, ALL_ELEMENTS);
 
-  const sharedXiOverlap = a.dayMaster.xiYong.filter((el) => b.dayMaster.xiYong.includes(el));
+  const sharedXiOverlap = a.dayMaster.xiYong
+    .filter((el) => b.dayMaster.xiYong.includes(el))
+    .sort((x, y) => jointElements[x] - jointElements[y] || ALL_ELEMENTS.indexOf(x) - ALL_ELEMENTS.indexOf(y));
   const weakestJointEl = [...ALL_ELEMENTS].sort((x, y) => jointElements[x] - jointElements[y])[0];
   let sharedLuckyElement: ElementName;
   let sharedLuckyReason: string;

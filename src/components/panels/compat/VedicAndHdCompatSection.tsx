@@ -57,12 +57,14 @@ export function VedicAndHdCompatSection({
     const lonA = computeSiderealMoonLongitude(
       inputA.date,
       inputA.unknownTime ? "12:00" : inputA.time || "12:00",
-      tzA
+      tzA,
+      { longitude: inputA.longitude, latitude: inputA.latitude }
     );
     const lonB = computeSiderealMoonLongitude(
       inputB.date,
       inputB.unknownTime ? "12:00" : inputB.time || "12:00",
-      tzB
+      tzB,
+      { longitude: inputB.longitude, latitude: inputB.latitude }
     );
     return calculateAshtakootaGunaMilan(lonA, lonB);
   }, [inputA, inputB]);

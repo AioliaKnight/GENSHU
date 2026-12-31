@@ -178,6 +178,7 @@ if(currentScreen&&currentScreen!==id&&$(currentScreen))screenScroll[currentScree
 root.querySelectorAll(".screen").forEach(function(x){x.classList.toggle("active",x.id===id)});
 var el=$(id);el.classList.toggle("noAnim",!!opts.restore);
 el.scrollTop=opts.restore?(currentScreen===id?el.scrollTop:(screenScroll[id]||0)):0;
+el.scrollLeft=0;
 currentScreen=id;root.dataset.screen=id;window.scrollTo(0,0)}
 function setClock(t){state.clockText=t;$("clock").textContent=t}
 function reveal(el){if(!el)return;var r=el.getBoundingClientRect(),vh=window.innerHeight;
@@ -737,10 +738,17 @@ function attachReportScrollSpy(){
   secs.forEach(function(s){repSpyObserver.observe(s)});
 }
 
+function scrollReportTo(target){
+  var scroller=$("receiptScreen");
+  if(!scroller||!target)return;
+  var sr=scroller.getBoundingClientRect(),tr=target.getBoundingClientRect();
+  var top=Math.max(0,scroller.scrollTop+tr.top-sr.top-128);
+  scroller.scrollTo({top:top,left:0,behavior:reducedMotion()?"auto":"smooth"});
+}
 function showReceipt(scrollDeep,restore){var w=WORLDS[tonightDoor()];
 renderReceipt();setBg(w.img,w.alt,[50,50,1.02]);show("receiptScreen",{restore:!!restore&&!scrollDeep});
 if(scrollDeep){var d=root.querySelector("#receiptCard .deepBox");
-  if(d)setTimeout(function(){d.scrollIntoView({behavior:reducedMotion()?"auto":"smooth",block:"start"})},80)}}
+  if(d)setTimeout(function(){scrollReportTo(d)},80)}}
 
 $("receiptBack").addEventListener("click",function(){buzz(6);
 if(state.verdictRevealed)showVerdict({restore:true,quiet:true});else goLobby(true)});
@@ -1929,7 +1937,7 @@ if(b){goBirth(b.getAttribute("data-birth"));return}
 var rn=e.target.closest?e.target.closest("[data-rep]"):null;
 if(rn){var nav=rn.closest(".repNav");if(nav)nav.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===rn)});
 var sec=$("repSec"+rn.getAttribute("data-rep"));
-if(sec)sec.scrollIntoView({behavior:reducedMotion()?"auto":"smooth",block:"start"});return}
+if(sec)scrollReportTo(sec);return}
 var dy=e.target.closest?e.target.closest("[data-day]"):null;
 if(dy){var wk=tonightDoor(),dk=wk+"-"+dy.getAttribute("data-day");
 state.checkedDays[dk]=!state.checkedDays[dk];buzz(6);

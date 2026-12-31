@@ -626,6 +626,8 @@ function loadClassicScript(
   });
 }
 
+const NIGHT_ASSET_VER = "v86";
+
 function loadNightSpaceScript(): Promise<void> {
   if (typeof window === "undefined") return Promise.resolve();
   if (window.__genshuNightData && window.__genshuMountNightSpace) {
@@ -635,17 +637,17 @@ function loadNightSpaceScript(): Promise<void> {
 
   scriptPromise = Promise.all([
     loadClassicScript(
-      "/night/space-data.js",
+      `/night/space-data.js?v=${NIGHT_ASSET_VER}`,
       "data-genshu-night-data",
       () => Boolean(window.__genshuNightData)
     ),
     loadClassicScript(
-      "/shared/romance.js",
+      `/shared/romance.js?v=${NIGHT_ASSET_VER}`,
       "data-genshu-romance-script",
       () => Boolean(window.__genshuRomance)
     ),
     loadClassicScript(
-      "/night/space.js",
+      `/night/space.js?v=${NIGHT_ASSET_VER}`,
       "data-genshu-night-script",
       () => Boolean(window.__genshuMountNightSpace)
     ),
@@ -694,8 +696,8 @@ export function NightBusiness({ initialHtml }: { initialHtml: string }) {
 
   return (
     <>
-      <link rel="stylesheet" href="/night/space.css" />
-      <link rel="stylesheet" href="/shared/romance.css" />
+      <link rel="stylesheet" href={`/night/space.css?v=${NIGHT_ASSET_VER}`} />
+      <link rel="stylesheet" href={`/shared/romance.css?v=${NIGHT_ASSET_VER}`} />
       <link
         rel="preload"
         as="image"

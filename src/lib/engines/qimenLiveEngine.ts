@@ -394,7 +394,14 @@ export function calculateLiveQimenBoard(
   const effectiveXunPalace = resolveJiGongPalace(xunPalace, cfg.dun, jiGong);
   const xunRingIdx = RING_ORDER.indexOf(effectiveXunPalace as (typeof RING_ORDER)[number]);
 
-  const zhiFuStar = xunPalace === 5 ? "天禽(寄芮)" : RING_STARS[xunRingIdx];
+  const jiPalace = resolveJiGongPalace(5, cfg.dun, jiGong);
+  const jiStarHost = jiPalace === 8 ? "天任" : "天芮";
+  const zhiFuStar =
+    xunPalace === 5
+      ? jiPalace === 8
+        ? "天禽(寄任)"
+        : "天禽(寄芮)"
+      : RING_STARS[xunRingIdx];
   const zhiShiDoor = RING_DOORS[xunRingIdx];
 
   // 3. Find Earth palace of 時干 (if 甲, use 旬首六儀) -> 值符加時干落宮 (Heaven Plate rotation)
@@ -430,10 +437,10 @@ export function calculateLiveQimenBoard(
     const srcP = RING_ORDER[srcRingIdx];
 
     const starName = RING_STARS[srcRingIdx];
-    starPlate[destP] = starName === "天芮" ? "天芮(禽)" : starName;
+    starPlate[destP] = starName === jiStarHost ? `${starName}(禽)` : starName;
     heavenPlate[destP] = earthPlate[srcP];
-    // 正宗時家轉盤：中五宮地盤奇儀隨天禽寄天芮飛行！
-    if (srcP === 2) {
+    // 正宗時家轉盤：中五宮地盤奇儀隨天禽依寄宮（坤二寄天芮／陽遁艮八寄天任）飛行！
+    if (srcP === jiPalace) {
       carriedPlate[destP] = earthPlate[5];
     }
 

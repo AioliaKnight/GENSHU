@@ -84,10 +84,11 @@
       root.querySelectorAll(".screen").forEach(function (s) {
         var on = s.id === id;
         s.classList.toggle("active", on);
-        if (on) s.scrollTop = 0;
+        if (on) { s.scrollTop = 0; s.scrollLeft = 0; }
       });
       root.setAttribute("data-screen", id);
       state.lastScreen = id;
+      window.scrollTo(0, 0);
     }
 
     function reportSeed(key) {
@@ -476,6 +477,13 @@
     function repSec(no, title, body) {
       var idx = CH_NUM.indexOf(no);
       return '<section class="repSec" id="repSec' + idx + '"><h3 class="repH"><span class="repNo">' + no + '</span>' + esc(title) + '</h3>' + body + '</section>';
+    }
+    function scrollReportTo(target) {
+      var scroller = $("receiptScreen");
+      if (!scroller || !target) return;
+      var sr = scroller.getBoundingClientRect(), tr = target.getBoundingClientRect();
+      var top = Math.max(0, scroller.scrollTop + tr.top - sr.top - 128);
+      scroller.scrollTo({ top: top, left: 0, behavior: reducedMotion() ? "auto" : "smooth" });
     }
     function repNavHTML() {
       var names = ["小紙條", "核心盤面", "X光拆解", "五引擎", "選擇軌跡", "十二月", "七天任務", "紀念章"];
@@ -1139,7 +1147,7 @@
       var repB = e.target.closest("[data-rep]");
       if (repB) {
         var idx = repB.getAttribute("data-rep"), sec = $("repSec" + idx);
-        if (sec) sec.scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "start" });
+        if (sec) scrollReportTo(sec);
         return;
       }
       var mn = e.target.closest(".monthNode");

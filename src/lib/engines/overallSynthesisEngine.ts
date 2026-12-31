@@ -1282,7 +1282,7 @@ export function buildMasterSynthesis(params: {
   });
   const ziweiDualAudit = auditZiweiDualStars(ziwei.palaces);
   const leadDualHit = ziweiDualAudit.lifePalaceDual ?? ziweiDualAudit.careerOrWealthDual;
-  const vedicYogaAudit = detectVedicYogas(natalChart);
+  const vedicYogaAudit = detectVedicYogas(natalChart, undefined, bazi.trueSolar?.civilTime?.slice(0, 10));
   const zhongzhouAudit = auditZhongzhouSixtySystem(ziwei.palaces);
   const mangpaiAudit = auditBaziMangpaiZuogong({
     tenGodSummary: bazi.pillars.map((p) => p.tenGod).join(" "),
