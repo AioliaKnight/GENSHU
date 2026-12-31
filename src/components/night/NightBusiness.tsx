@@ -626,7 +626,7 @@ function loadClassicScript(
   });
 }
 
-const NIGHT_ASSET_VER = "v86";
+const NIGHT_ASSET_VER = "v87";
 
 function loadNightSpaceScript(): Promise<void> {
   if (typeof window === "undefined") return Promise.resolve();

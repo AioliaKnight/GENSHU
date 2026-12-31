@@ -14,6 +14,7 @@ import {
   type ZiWeiFlyingStarMasterReport,
 } from "./ziweiFlyingStarMasterEngine";
 import { formatZiWeiPalaceName } from "../data/ziweiSynthesisDB";
+import { composeZiweiPostureProse } from "./classicalProseComposer";
 
 export interface ZiWeiAxisDiagnostic {
   id: "ming_qian" | "fu_guan" | "cai_fu";
@@ -360,14 +361,20 @@ export function analyzeZiWeiChartPosture(
   }
 
   const headline = `${ziwei.targetYearInfo.year} 流年行至【${ziwei.targetYearInfo.yearlyPalace}】× 大限【${ziwei.targetYearInfo.decadalPalace}】・盤勢定調「${stance}」`;
-  const guidance =
+  const highlightPalaces =
     stance === "順勢擴張"
-      ? `流年壓力值偏低（${pressure}/100）且見【${doubleLuOverlays[0]?.palaceName || ziwei.targetYearInfo.yearlyPalace}】雙祿共振，適合主動推進代表作、談判升遷或拓展新市場。`
+      ? doubleLuOverlays[0]?.palaceName || ziwei.targetYearInfo.yearlyPalace
       : stance === "先守後攻"
-      ? `本年壓力指數偏高（${pressure}/100）${highJiOverlays.length > 0 ? `且【${highJiOverlays.map((o) => o.palaceName).join("、")}】見疊忌考驗` : ""}，重大簽約、借貸與跳槽宜多留緩衝與備案，專注守盤練內功。`
-      : stance === "結構轉型"
-      ? `本年屬「破舊立新」的調整窗口（壓力 ${pressure}/100），適合主動優化既有合作模式與收支結構，忌被動拖延或雙線硬扛。`
-      : `本年氣機平順（壓力 ${pressure}/100），宜沿著全盤強勢軸「${strongestAxis.split("（")[0]}」穩步累積成果，並定期檢核流月節奏。`;
+      ? highJiOverlays.map((o) => o.palaceName).join("、")
+      : "";
+  const guidance = composeZiweiPostureProse({
+    seed: `${ziwei.targetYearInfo.year}|${ziwei.targetYearInfo.yearlyPalace}|${ziwei.targetYearInfo.decadalPalace}|${stance}|${pressure}|${strongestAxis}`,
+    stance,
+    pressure,
+    yearlyPalace: ziwei.targetYearInfo.yearlyPalace,
+    strongestAxis,
+    highlightPalaces,
+  });
 
   const annualPosture = {
     stance,

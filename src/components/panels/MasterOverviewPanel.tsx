@@ -894,6 +894,27 @@ export function MasterOverviewPanel({
               </div>
             )}
 
+            {syn.fourActNarrative?.quickScanCards && syn.fourActNarrative.quickScanCards.length > 0 && (
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                {syn.fourActNarrative.quickScanCards.map((card) => (
+                  <div
+                    key={card.label}
+                    className="surface-card rounded-xl p-3 border border-[var(--border-subtle)] space-y-1"
+                  >
+                    <div className="text-[12px] font-semibold tracking-wider text-[var(--text-muted)]">
+                      {card.label}
+                    </div>
+                    <div className="font-serif-editorial text-[13.5px] font-bold text-[var(--text-main)] leading-snug">
+                      {card.headline}
+                    </div>
+                    <p className="text-[12.5px] leading-[1.68] text-[var(--text-main)]/88">
+                      {card.takeaway}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            )}
+
             {syn.fourActNarrative?.everydayStory && (
               <div className="editorial-callout callout-gold space-y-2">
                 <div className="font-serif-editorial text-sm font-bold tone-gold">
@@ -929,6 +950,21 @@ export function MasterOverviewPanel({
                     </article>
                   ))}
                 </div>
+                {syn.fourActNarrative.classicalNotes && syn.fourActNarrative.classicalNotes.length > 0 && (
+                  <details className="surface-card rounded-xl border border-[var(--border-subtle)] px-3.5 py-2.5">
+                    <summary className="cursor-pointer min-h-[40px] flex items-center text-[13px] font-serif-editorial font-semibold text-[var(--text-main)]">
+                      典籍出處與跨派印證附錄（{syn.fourActNarrative.classicalNotes.length} 則）
+                    </summary>
+                    <div className="mt-2.5 space-y-2 border-t border-[var(--border-subtle)] pt-2.5">
+                      {syn.fourActNarrative.classicalNotes.map((note, idx) => (
+                        <div key={idx} className="text-[12.5px] leading-[1.75] text-[var(--text-main)]/90">
+                          <span className="font-semibold tone-brand mr-1.5">{note.source}</span>
+                          <span>{note.summary}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </details>
+                )}
                 <div className="antique-frame rounded-xl px-4 py-2.5 text-[13px] font-serif-editorial font-semibold text-[var(--text-main)]">
                   <span className="tone-brand mr-1.5">▸ 卷宗收束金句：</span>
                   「{syn.fourActNarrative.closingMotto}」

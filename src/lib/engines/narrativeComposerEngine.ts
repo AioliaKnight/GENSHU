@@ -5,22 +5,41 @@ import type { SchoolConflictReport } from "./schoolConflictGraphEngine";
 import type { TemporalLayerNarrative } from "../data/temporalLayerNarrativeDB";
 import { fnv1a32 } from "../utils/mathCore";
 import { sanitizeJoinPunctuation, stripTrailingStop } from "../utils/dedupeNarrative";
+import {
+  createNarrativeSession,
+  type NarrativeSession,
+  type NarrativeTemperature,
+} from "./narrativeSessionEngine";
 
 /**
- * GENSHU · 玄樞 — 確定性四幕敘事與個人長信整理引擎（v11.29 反套版多變體版）
+ * GENSHU · 玄樞 — 確定性四幕敘事與個人長信整理引擎（NarrativeSession 整合版）
  *
  * 升級要點：
- * 1. 內建 Anti-Echo MotifTracker（跨幕反重複去重器）與獨立偏移索引，確保白話長信與四幕內文零撞句
- * 2. 四幕全面多骨架化：第一幕 4 變體、第二幕 4 骨架、第三幕 3 視角（去除機械化核帳腔）、第四幕 4 節奏劇本
- * 3. 白話年度長信升級為 3 段式生活敘事（專屬標題 × 五行客製心境 × 日常生活切片 × 季節行動收束）
- * 4. 完整接入擴充版 NARRATIVE_VOICE_AND_METAPHOR_DB（120 破題 / 25 標題 / 20 生活切片 / 多組隱喻池）
+ * 1. 接入共用 NarrativeSession（跨總論四章、四幕與白話長信共享去重紀錄與母題額度）
+ * 2. 移除第二幕內部 ruleId 外洩與長段典籍註腳牆，改為獨立結構化 classicalNotes 附錄
+ * 3. 依盤勢溫度（tailwind / balanced / headwind）動態調整開場語氣與 3 張 30 秒速讀卡
+ * 4. 完整接入擴充版 NARRATIVE_VOICE_AND_METAPHOR_DB
  */
+
+export interface QuickScanCard {
+  label: string;
+  headline: string;
+  takeaway: string;
+}
+
+export interface ClassicalAppendixNote {
+  source: string;
+  summary: string;
+}
 
 export interface FourActNarrativeDossier {
   voiceElement: ElementName;
   voiceTitle: string;
   voiceTagline: string;
   architectureVariant: string;
+  temperature?: NarrativeTemperature;
+  quickScanCards?: QuickScanCard[];
+  classicalNotes?: ClassicalAppendixNote[];
   everydayStory: {
     headline: string;
     paragraphs: string[];
@@ -75,6 +94,7 @@ function pickDistinctBySeed<T>(items: T[], seed: number, primaryOffset: number, 
 }
 
 export function composeFourActNarrative(params: {
+  session?: NarrativeSession;
   userName: string;
   chartSignature: string;
   primaryXi: ElementName;
@@ -137,6 +157,11 @@ export function composeFourActNarrative(params: {
   } | null;
 }): FourActNarrativeDossier {
   const seed = computeChartNarrativeSeed(params.chartSignature);
+  const session =
+    params.session ??
+    createNarrativeSession({
+      seed: params.chartSignature,
+    });
   const tracker = createMotifTracker();
   const voice =
     NARRATIVE_VOICE_AND_METAPHOR_DB[params.primaryXi] || NARRATIVE_VOICE_AND_METAPHOR_DB["土"];
@@ -173,18 +198,37 @@ export function composeFourActNarrative(params: {
   const hdSignText = params.hdSignature ? `「${params.hdSignature}」的順流滿足感` : "最省力的順流狀態";
   const hdNotSelfText = params.hdNotSelf ? `「${params.hdNotSelf}」` : "明顯耗電與煩躁";
 
-  // Act 1: 4 Distinct Life Mirror + Temporal Horizon Openers
+  const tempLeadCue = session.temperatureTone("act1-temp", {
+    tailwind: [
+      "今年順風明顯，適合主動挑一個最能累積的代表作推上檯面。",
+      "路況晴朗時踩穩定油門，順勢拿成果的同時記得先存好緩衝。",
+      "趁今年回應快，勇敢把準備已久的提案敲出來。",
+    ],
+    headwind: [
+      "今年容錯空間偏窄，像過減速帶一樣放慢配速就是贏家。",
+      "雨天先收穩底盤與睡眠，不急著衝刺就能少踩大半坑。",
+      "這段時間把力氣留在現金墊與基本功，回暖時自然跑得快。",
+    ],
+    balanced: [
+      "今年節奏不急不緩，適合一邊維持日常輸出、一邊微調跑道。",
+      "像氣候平和的換季期，穩穩把一件長期累積的事做好最實在。",
+      "沒有劇烈順逆風，主動權幾乎全落在你的每週小習慣裡。",
+    ],
+  });
+
+  // Act 1: 4 Distinct Life Mirror + Temporal Horizon Openers (kept crisp & scannable)
   const act1Variant = seed % 4;
   let act1Body: string;
   if (act1Variant === 0) {
-    act1Body = `${act1Opener} 把鏡頭拉遠到本命、十年大運與 ${params.targetYear}（${params.annualGZ}）流年的交會點，你此刻正站在「${params.temporalNarrative.arcTitle}」的關鍵位置上——${params.temporalNarrative.horizonSummary}`;
+    act1Body = `${act1Opener} 放進本命與 ${params.targetYear}（${params.annualGZ}）的交會點來看，你正站在「${params.temporalNarrative.arcTitle}」。${tempLeadCue}`;
   } else if (act1Variant === 1) {
-    act1Body = `${act1Opener} 若只盯著眼前幾週的起伏很容易失焦；放進 ${params.targetYear}（${params.annualGZ}）與十年大運的縱深裡對照，你正處於「${params.temporalNarrative.arcTitle}」：${params.temporalNarrative.horizonSummary}`;
+    act1Body = `${act1Opener} 拉進 ${params.targetYear}（${params.annualGZ}）與十年大運的縱深對照，今年的主調是「${params.temporalNarrative.arcTitle}」。${tempLeadCue}`;
   } else if (act1Variant === 2) {
-    act1Body = `${act1Opener} 把時間軸往前後各推三年來看，${params.targetYear}（${params.annualGZ}）對你而言正是「${params.temporalNarrative.arcTitle}」的展開節點。${params.temporalNarrative.horizonSummary}`;
+    act1Body = `${act1Opener} 把時間軸往前後推三年來看，${params.targetYear}（${params.annualGZ}）正是「${params.temporalNarrative.arcTitle}」的展開節點。${tempLeadCue}`;
   } else {
-    act1Body = `站在 ${params.targetYear}（${params.annualGZ}）的門檻上回望過去幾年的累積，${act1Opener} 從三層時間軸來看，這正是「${params.temporalNarrative.arcTitle}」：${params.temporalNarrative.horizonSummary}`;
+    act1Body = `站在 ${params.targetYear}（${params.annualGZ}）的門檻上回望累積，${act1Opener} 三層時間軸定調為「${params.temporalNarrative.arcTitle}」。${tempLeadCue}`;
   }
+  session.registerText(act1Body);
 
   // Act 2: 4 Distinct Narrative Architectures for Structural Origin
   const act2Arch = (seed >> 1) % 4;
@@ -228,16 +272,20 @@ export function composeFourActNarrative(params: {
     ],
   };
   const classicalFootnote = pickBySeed(classicalAnchorsByElement[params.primaryXi] || classicalAnchorsByElement["土"], seed, 4);
-  const dynamicCanonFragments: string[] = [];
+  const classicalNotes: ClassicalAppendixNote[] = [
+    {
+      source: "五行與星盤總綱",
+      summary: classicalFootnote.replace(/^[（(]|[）)]$/g, "").trim(),
+    },
+  ];
   if (params.zipingShenfengSummary) {
     const z = params.zipingShenfengSummary;
     const rescue = stripTrailingStop(z.rescueMechanism);
     const guard = stripTrailingStop(z.actionGuardrail);
-    const zVariants = [
-      `依《子平真詮》「${z.patternName}」理法，${rescue}。並輔以《神峰通考》「${z.syndromeName.split("（")[0]}」對症護欄：${guard}。`,
-      `若由《神峰通考》病藥觀切入，「${z.syndromeName.split("（")[0]}」提醒你：${guard}。同時對照《子平真詮》「${z.patternName}」，${rescue}。`,
-    ];
-    dynamicCanonFragments.push(pickBySeed(zVariants, seed, 6));
+    classicalNotes.push({
+      source: "《子平真詮》×《神峰通考》",
+      summary: `「${z.patternName}」理法：${rescue}。對症護欄（${z.syndromeName.split("（")[0]}）：${guard}。`,
+    });
   }
   if (params.hellenisticSummary) {
     const h = params.hellenisticSummary;
@@ -245,58 +293,79 @@ export function composeFourActNarrative(params: {
       .filter(Boolean)
       .map((bit) => stripTrailingStop(String(bit)));
     if (westBits.length > 0) {
-      dynamicCanonFragments.push(`西方希臘化原典印證：${westBits.slice(0, 2).join("；")}。`);
+      classicalNotes.push({
+        source: `希臘化占星原典（${h.sectLabel}）`,
+        summary: `${westBits.slice(0, 2).join("；")}。`,
+      });
     }
   }
   if (params.ziweiDualSummary) {
     const zd = params.ziweiDualSummary;
-    dynamicCanonFragments.push(
-      sanitizeJoinPunctuation(`《紫微全書・諸星問答論》雙星對帳：${zd.palaceName}見「${zd.pairKey}（${zd.patternName}）」，${zd.modernGuidance}`)
-    );
+    classicalNotes.push({
+      source: "《紫微全書・諸星問答論》",
+      summary: sanitizeJoinPunctuation(`${zd.palaceName}見「${zd.pairKey}（${zd.patternName}）」：${zd.modernGuidance}`),
+    });
   }
   if (params.vedicYogaSummary && params.vedicYogaSummary.topYogaNames.length > 0) {
     const vy = params.vedicYogaSummary;
-    dynamicCanonFragments.push(
-      sanitizeJoinPunctuation(`印度吠陀《BPHS》恆星制格局印證：本命觸發「${vy.topYogaNames.slice(0, 2).join("、")}」${vy.highlightGuidance ? `。${stripTrailingStop(vy.highlightGuidance)}。` : "。"}`)
-    );
+    classicalNotes.push({
+      source: "印度吠陀《BPHS》恆星制",
+      summary: sanitizeJoinPunctuation(`本命觸發「${vy.topYogaNames.slice(0, 2).join("、")}」${vy.highlightGuidance ? `。${stripTrailingStop(vy.highlightGuidance)}。` : "。"}`),
+    });
   }
   if (params.zhongzhouSixtySummary) {
     const zz = params.zhongzhouSixtySummary;
-    dynamicCanonFragments.push(
-      `王亭之《中州派六十星系》〔${zz.ruleId}〕定錨「${zz.systemTitle}」：${zz.midStage}`
-    );
+    classicalNotes.push({
+      source: "王亭之《中州派六十星系》",
+      summary: `定錨「${zz.systemTitle}」：${zz.midStage}`,
+    });
   }
   if (params.mangpaiZuogongSummary) {
     const mp = params.mangpaiZuogongSummary;
-    dynamicCanonFragments.push(
-      `盲派做功與《千里命稿》變現路徑：主採「${mp.modeName.split("（")[0]}」，${mp.wealthCareerPath}`
-    );
+    classicalNotes.push({
+      source: "盲派做功 ×《千里命稿》",
+      summary: `主採「${mp.modeName.split("（")[0]}」：${mp.wealthCareerPath}`,
+    });
   }
   if (params.dorotheusJaiminiSummary) {
     const dj = params.dorotheusJaiminiSummary;
-    dynamicCanonFragments.push(
-      `古典三分性與傑米尼靈魂星互證：${dj.triplicitySummary} 靈魂核心星（AK）為${dj.akPlanetZh}「${dj.akArchetype}」，事業推手星（AmK）落${dj.amkPlanetZh}。`
-    );
+    classicalNotes.push({
+      source: "古典三分性 × 傑米尼靈魂星",
+      summary: `${dj.triplicitySummary} 靈魂核心星（AK）為${dj.akPlanetZh}「${dj.akArchetype}」，事業推手星（AmK）落${dj.amkPlanetZh}。`,
+    });
   }
-  const enrichedFootnote =
-    dynamicCanonFragments.length > 0
-      ? `${classicalFootnote} ${dynamicCanonFragments.join(" ")}`
-      : classicalFootnote;
-  act2Body = `${act2Body} ${enrichedFootnote}`;
+
+  // Keep Act 2 clean & readable (zero ruleId leaks, zero 7-paragraph footnote wall)
+  const leadCanonBrief = params.zipingShenfengSummary
+    ? ` 古典脈絡上，「${params.zipingShenfengSummary.patternName}」的核心就在善用自身長處並設好節奏邊界。`
+    : params.ziweiDualSummary
+    ? ` 紫微對照上，${params.ziweiDualSummary.palaceName}見「${params.ziweiDualSummary.pairKey}」正好呼應了這套做事慣性。`
+    : "";
+  act2Body = `${act2Body}${leadCanonBrief}`;
+  session.registerText(act2Body);
 
   // Act 3: 3 Distinct Narrative Angles for School Conflict Dialogue (Natural, zero audit-log tone)
   const act3Variant = (seed >> 2) % 3;
   let act3Body: string;
   if (topConflict) {
+    const conflictFeelingAct3 = session.claimMotif(
+      "conflict-feeling",
+      topConflict.realLifeFeeling,
+      [
+        `一邊想加速、一邊又提醒自己留退路的拉扯感`,
+        `同一時間收到兩種節奏訊號的猶豫感`,
+      ],
+      "act3",
+    );
     const secondaryTail = secondaryConflict
-      ? ` 除此之外，盤面上還藏著一組較輕微的拉扯【${secondaryConflict.title}】，今年安排大事時也值得順手留意。`
+      ? ` 另有一組較輕微的課題【${secondaryConflict.title}】，安排大事時順手留意即可。`
       : "";
     if (act3Variant === 0) {
-      act3Body = `${tensionBridge} 今年最核心的內外拉扯圍繞在【${topConflict.title}】：一邊是${topConflict.schoolAName}看見的順風推力，另一邊是${topConflict.schoolBName}亮出的節奏提醒。${topConflict.whyTheyDisagree} 落在真實生活裡，${topConflict.realLifeFeeling} 化解的方式其實很清楚——${topConflict.arbitrationRule}${secondaryTail}`;
+      act3Body = `${tensionBridge} 今年最核心的拉扯落在【${topConflict.title}】：${topConflict.schoolAName}看見順風推力，${topConflict.schoolBName}亮出節奏提醒。${topConflict.whyTheyDisagree} 放在生活裡就像${conflictFeelingAct3}。平衡方法很簡單——${topConflict.arbitrationRule}${secondaryTail}`;
     } else if (act3Variant === 1) {
-      act3Body = `${tensionBridge} 體現在日常感受上，${topConflict.realLifeFeeling} 這股微妙的張力來自【${topConflict.title}】（${topConflict.schoolAName}與${topConflict.schoolBName}給出了不同步的訊號）。${topConflict.whyTheyDisagree} 只要抓準一個平衡準則：${stripTrailingStop(topConflict.arbitrationRule)}，就能讓這兩股力量從互相消耗變成彼此護航。${secondaryTail}`;
+      act3Body = `${tensionBridge} 體現在日常感受上，${conflictFeelingAct3}。這股張力來自【${topConflict.title}】（${topConflict.schoolAName}與${topConflict.schoolBName}看法不同步）。抓準一個原則：${stripTrailingStop(topConflict.arbitrationRule)}，就能把消耗轉成互補。${secondaryTail}`;
     } else {
-      act3Body = `${tensionBridge} 當${topConflict.schoolAName}想推你往前走、${topConflict.schoolBName}卻提醒你先看清腳下，便構成了今年最具代表性的課題【${topConflict.title}】。${topConflict.whyTheyDisagree} 也難怪你偶爾會感到${topConflict.realLifeFeeling} 記住這個實用的拿捏方式：${topConflict.arbitrationRule}${secondaryTail}`;
+      act3Body = `${tensionBridge} 當${topConflict.schoolAName}想推你向前、${topConflict.schoolBName}提醒看清腳下，就構成了【${topConflict.title}】。難怪偶爾會覺得${conflictFeelingAct3}；拿捏方式很直接：${topConflict.arbitrationRule}${secondaryTail}`;
     }
   } else {
     const harmonyVariants = [
@@ -306,32 +375,43 @@ export function composeFourActNarrative(params: {
     ];
     act3Body = pickBySeed(harmonyVariants, seed, 4);
   }
+  session.registerText(act3Body);
 
   // Act 4: 4 Distinct Narrative Architectures for Turning Playbook
+  const act4Strategy = session.claimMotif(
+    "multi-year-strategy",
+    params.temporalNarrative.multiYearStrategy,
+    [
+      "長線繼續把力氣留給最能複利的主業與身體。",
+      "把這一年收下的信用與現金存穩，未來三年會輕鬆很多。",
+    ],
+    "act4",
+  );
   const act4Arch = (seed >> 3) % 4;
   let act4Body: string;
 
   if (act4Arch === 0) {
-    act4Body = `回到 ${params.targetYear} 年的具體節奏，記住喜用【${params.primaryXi}】「${timingPhrase}」的步調：把關鍵提案、談薪、轉型或重要規劃集中安排在【${params.peakMonthsText}】果斷推進；進入【${params.cautionMonthsText}】則提前放慢腳步、顧好合約細節與現金流。${
-      topConflict ? `同時把這套雙軌節奏落進日常：${topConflict.dualTrackAction}` : ""
-    } 把目光放到未來三年，${params.temporalNarrative.multiYearStrategy}`;
+    act4Body = `回到 ${params.targetYear} 年的具體節奏，記住喜用【${params.primaryXi}】「${timingPhrase}」的步調：把關鍵提案、談薪或轉型集中放在【${params.peakMonthsText}】推進；進入【${params.cautionMonthsText}】則提前放慢、顧好合約與現金流。${
+      topConflict ? `日常雙軌做法：${topConflict.dualTrackAction}` : ""
+    } 拉長到三年來看，${act4Strategy}`;
   } else if (act4Arch === 1) {
-    act4Body = `今年最省力的推進方式是「先穩風險、再押旺窗」：先把最容易分心的張力安頓好——${
+    act4Body = `今年最省力的推進法是「先穩風險、再押旺窗」：${
       topConflict
         ? topConflict.dualTrackAction
-        : `提防「${riskPhrase}」，替每個重大決定留出清楚底線與 48 小時冷靜期。`
-    } 接著順著喜用【${params.primaryXi}】「${timingPhrase}」的韻律，在【${params.peakMonthsText}】集中交出年度代表作、在【${params.cautionMonthsText}】穩守基本盤。拉長到跨年視角來看，${params.temporalNarrative.multiYearStrategy}`;
+        : `提防「${riskPhrase}」，重要決定留出 48 小時冷靜期。`
+    } 接著順著【${params.primaryXi}】「${timingPhrase}」的韻律，在【${params.peakMonthsText}】交出代表作、在【${params.cautionMonthsText}】穩守基本盤。${act4Strategy}`;
   } else if (act4Arch === 2) {
-    act4Body = `把 ${params.targetYear} 年拆成三段來過最從容：前段先依【${params.hdAuthorityShort}】篩掉容易讓你陷入${hdNotSelfText}的消耗承諾，穩住【${
+    act4Body = `把 ${params.targetYear} 年拆成三段最從容：先依【${params.hdAuthorityShort}】篩掉讓人${hdNotSelfText}的消耗承諾，穩住【${
       topConflict ? topConflict.shortTermOwner : `喜用${params.primaryXi}生活節律`
-    }】的短期防線；中段瞄準【${params.peakMonthsText}】全力放大主戰場成果，避開在【${params.cautionMonthsText}】硬碰硬；年底再把收穫整理沉澱——${params.temporalNarrative.multiYearStrategy}`;
+    }】；接著瞄準【${params.peakMonthsText}】放大主戰場成果，避開在【${params.cautionMonthsText}】硬碰硬。${act4Strategy}`;
   } else {
-    act4Body = `替你的 ${params.targetYear} 年畫出一張清爽的時間地圖：【${params.peakMonthsText}】是今年風勢最順、回應最快的推進月，適合呼應喜用【${params.primaryXi}】「${timingPhrase}」的特質大步向前；【${params.cautionMonthsText}】則是天然的整理與保養月，少做衝動承諾、多留餘裕給健康與帳目。${
-      topConflict ? `遇到猶豫時刻就回到這句提醒：${topConflict.dualTrackAction}` : ""
-    } 從三年長線來看，${params.temporalNarrative.multiYearStrategy}`;
+    act4Body = `替 ${params.targetYear} 年畫一張清爽的時間地圖：【${params.peakMonthsText}】風勢最順，呼應喜用【${params.primaryXi}】「${timingPhrase}」大步向前；【${params.cautionMonthsText}】則是天然的整理與保養月，少做衝動承諾、多照顧睡眠與帳目。${
+      topConflict ? `猶豫時記得：${topConflict.dualTrackAction}` : ""
+    } ${act4Strategy}`;
   }
+  session.registerText(act4Body);
 
-  // Everyday Plain-Language Personal Letter (3 rich paragraphs, zero boilerplate echo with Act 1)
+  // Everyday Plain-Language Personal Letter (uses session.claimMotif so Act 3/4 don't repeat verbatim)
   const headlineTpl = pickBySeed(voice.everydayHeadlines, seed, 2);
   const headline = headlineTpl
     .replace(/\{name\}/g, params.userName)
@@ -340,6 +420,18 @@ export function composeFourActNarrative(params: {
   const plainMood = pickBySeed(voice.everydayPhaseLeads[params.phaseTag], seed, 1);
   const vignette = pickBySeed(voice.everydayVignettes, seed, 3);
   const letterStyle = (seed >> 4) % 3;
+  const letterConflictEcho = topConflict
+    ? session.claimMotif(
+        "conflict-feeling",
+        topConflict.realLifeFeeling,
+        [
+          "那種心裡一邊想早點搞定、一邊又怕步子邁太快的感覺",
+          "想順著直覺走，卻又偶爾擔心現實條件跟不上的拉扯",
+          "兩個聲音同時在心裡提醒你「要衝」跟「先緩一下」的狀態",
+        ],
+        "letter",
+      )
+    : "";
 
   let letterParagraphs: string[];
   if (letterStyle === 0) {
@@ -347,34 +439,62 @@ export function composeFourActNarrative(params: {
       `${params.userName}，先暫時把所有命理專有名詞放在一旁。只用日常生活的角度來看你的 ${params.targetYear} 年，${plainMood}。${letterOpener}`,
       `${vignette} 當你順著自己舒服的步調走時，很容易體會到${hdSignText}；一旦被外界催促或答應了勉強自己的安排，身體很快就會用${hdNotSelfText}提醒你該停下來喘口氣。`,
       topConflict
-        ? `今年如果偶爾出現心裡拉扯的感覺，多半正是因為${topConflict.realLifeFeeling} 不必急著逼自己二選一，把最關鍵的決定與目標排在【${params.peakMonthsText}】集中發力，遇到【${params.cautionMonthsText}】就大方放慢步調、守住存款與界線。送你今年的一句備忘：「${closingMotto}」`
-        : `好消息是，今年你的外在步調與內心想法相當一致，少了許多無謂的自我拉扯。把重要的工作升級、談薪或生活調整排在【${params.peakMonthsText}】推進，在【${params.cautionMonthsText}】留出時間照顧身心與檢視開支，你會非常踏實地看見一整年的累積。送你今年的一句備忘：「${closingMotto}」`,
+        ? `今年如果偶爾冒出${letterConflictEcho}，不必急著逼自己二選一——順勢窗口多安排關鍵決定，偏慢月份就大方放慢步調、守住存款與界線。送你今年的一句備忘：「${closingMotto}」`
+        : `好消息是，今年你的外在步調與內心想法相當一致，少了許多無謂的自我拉扯。趁順手月份推進重要規劃，偏慢時段留給身心與帳本，年底會非常踏實。送你今年的一句備忘：「${closingMotto}」`,
     ];
   } else if (letterStyle === 1) {
     letterParagraphs = [
       `${letterOpener} 換成最白話的一句話來說，${params.targetYear} 年對 ${params.userName} 而言，${plainMood}。`,
       `${vignette} ${
         topConflict
-          ? `這也能解釋為什麼你近期偶爾會感受到「${topConflict.realLifeFeeling}」——一邊想照著自己的步調走，一邊又感受到外在環境的催促。只要記得在出現${hdNotSelfText}時先暫停半拍、回到${hdSignText}的節奏裡，很多難題自然會鬆開。`
+          ? `這也能解釋為什麼你近期偶爾會感受到${letterConflictEcho}。只要記得在出現${hdNotSelfText}時先暫停半拍、回到${hdSignText}的節奏裡，很多難題自然會鬆開。`
           : `今年你特別容易抓到屬於自己的順手節奏：只要尊重內在感受、避開讓你出現${hdNotSelfText}的無效消耗，就能一路維持${hdSignText}的踏實感。`
       }`,
-      `在時間安排上，【${params.peakMonthsText}】是今年最值得集中火力、主動爭取好機會的黃金月份；走到【${params.cautionMonthsText}】時則刻意替行程留白、守住生活界線與荷包。把這句話收進口袋裡陪你走過 ${params.targetYear}：「${closingMotto}」`,
+      `時間配速上，把火力留給回應最快的推進月，遇到吃緊時段則刻意替行程留白、守住荷包。把這句話收進口袋陪你走過 ${params.targetYear}：「${closingMotto}」`,
     ];
   } else {
     letterParagraphs = [
       `${vignette} 帶著這份對自己的理解走進 ${params.targetYear} 年，${params.userName}，今年最貼近你的節奏寫照是：${plainMood}。`,
-      `${letterOpener} 當你把自己放在對的位置上時，那份${hdSignText}會讓你的效率與魅力自然放大；反過來，如果最近常覺得莫名出現${hdNotSelfText}，往往就是身體在替你按煞車。${
-        topConflict ? `尤其是面對外在與內心的落差時，${topConflict.realLifeFeeling}` : ""
+      `${letterOpener} 當你把自己放在對的位置上時，那份${hdSignText}會讓效率與魅力自然放大；反過來，如果最近常出現${hdNotSelfText}，往往就是身體在替你按煞車。${
+        topConflict ? `尤其是感覺到${letterConflictEcho}的時候。` : ""
       }`,
-      `今年不用每個月都全速奔跑：把最重要的提案、轉變與突破集中在【${params.peakMonthsText}】推進，在【${params.cautionMonthsText}】安心休息、整理財務與沉澱思緒。願這句話陪你穩穩走完今年：「${closingMotto}」`,
+      `今年不用每個月都全速奔跑：順風月份集中推進代表作，平緩月份安心休息、整理財務與沉澱思緒。願這句話陪你穩穩走完今年：「${closingMotto}」`,
     ];
   }
+
+  const quickScanCards: QuickScanCard[] = [
+    {
+      label: "本命底色",
+      headline: `${params.dayMasterLabel}・${params.patternName}`,
+      takeaway: `你的拿手強項在於「${growthPhrase}」，搭上【${params.hdType}】的節律最省力。`,
+    },
+    {
+      label: `${params.targetYear} 節奏`,
+      headline:
+        session.temperature === "tailwind"
+          ? `${params.annualGZ}・順風推進窗`
+          : session.temperature === "headwind"
+          ? `${params.annualGZ}・守穩蓄能窗`
+          : `${params.annualGZ}・穩中微調窗`,
+      takeaway: `重點放在【${params.peakMonthsText}】，遇【${params.cautionMonthsText}】先留緩衝。`,
+    },
+    {
+      label: "48 小時小步",
+      headline: `依「${params.hdAuthorityShort}」過篩`,
+      takeaway: topConflict
+        ? `先做一件顧好「${topConflict.shortTermOwner}」的具體小事，別同時背兩套焦慮。`
+        : `挑一件最貼近喜用【${params.primaryXi}】的小目標先落地，用回饋校準下一步。`,
+    },
+  ];
 
   return {
     voiceElement: voice.element,
     voiceTitle: voice.voiceTitle,
     voiceTagline: voice.voiceTagline,
     architectureVariant: archLabel,
+    temperature: session.temperature,
+    quickScanCards,
+    classicalNotes,
     everydayStory: {
       headline,
       paragraphs: letterParagraphs.map((p) => sanitizeJoinPunctuation(p)),

@@ -395,7 +395,7 @@ function loadClassicScript(src: string, dataAttr: string, isReady: () => boolean
   });
 }
 
-const DREAM_ASSET_VER = "v86";
+const DREAM_ASSET_VER = "v87";
 
 function loadDreamSpaceScripts(): Promise<void> {
   if (typeof window === "undefined") return Promise.resolve();

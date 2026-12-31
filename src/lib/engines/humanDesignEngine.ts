@@ -33,6 +33,7 @@ import type {
   HumanDesignResult,
 } from "../types";
 import { birthInputToUtcDate, getGeocentricLongitude, normalizeDeg } from "./natalChartEngine";
+import { composeHumanDesignReadingProse } from "./classicalProseComposer";
 import { taipeiDateString } from "../utils/taipeiTime";
 
 // Exact official 64-Gate Rave I-Ching Mandala order (Jovian Archive / Ra Uru Hu)
@@ -582,6 +583,15 @@ export function calculateHumanDesign(input: BirthInput): HumanDesignResult {
     dSunGate: dSun.gate,
     dSunTheme: dSunGateInfo?.theme,
   });
+  const hdProse = composeHumanDesignReadingProse({
+    seed: `${type}|${profile}|${authority}|${channels.map((c) => c.id).join(",")}`,
+    type,
+    profile,
+    strategy,
+    authority,
+    baseGuide: enrichedTypeGuide,
+    baseAuthority: enrichedAuthorityExplain,
+  });
   void typePlainGuide;
   void authorityExplain;
 
@@ -592,7 +602,7 @@ export function calculateHumanDesign(input: BirthInput): HumanDesignResult {
     signature,
     notSelf,
     authority,
-    authorityExplain: enrichedAuthorityExplain,
+    authorityExplain: hdProse.authorityGuide,
     profile,
     profileName: profMeta.name,
     profileExplain: enrichedProfileExplain,
@@ -604,7 +614,7 @@ export function calculateHumanDesign(input: BirthInput): HumanDesignResult {
     channels,
     personality,
     design,
-    typePlainGuide: enrichedTypeGuide,
+    typePlainGuide: hdProse.typeGuide,
     variables: computeHDVariables(birthUtc, designUtc),
     splitBridge,
     circuitrySummary,

@@ -139,7 +139,15 @@ export async function run(ctx) {
       const swPwaSrc = fs.readFileSync("public/sw.js", "utf-8");
       assert.ok(swPwaSrc.includes('NO_CACHE_NAV_PATHS = new Set(["/login"])'), "sw.js must never cache /login HTML");
       assert.ok(swPwaSrc.includes("request.url") && swPwaSrc.includes("navigationPreload"), "sw.js must use Safari-safe request.url navigate fetch and enable Navigation Preload");
-      assert.ok(swPwaSrc.includes("activeWindows.length === 0"), "sw.js must only auto-skipWaiting when no controlled windows are active");
+      assert.ok(
+        swPwaSrc.includes("await self.skipWaiting()") && swPwaSrc.includes('cache: "no-cache"'),
+        "sw.js must auto-skipWaiting on deploy and revalidate standalone /night /dream /shared CSS/JS"
+      );
+      const swRegSrc = fs.readFileSync("src/components/layout/PwaServiceWorkerRegistrar.tsx", "utf-8");
+      assert.ok(
+        swRegSrc.includes("SW_EARLY_RELOAD_WINDOW_MS") && swRegSrc.includes("SW_AUTO_RELOAD_GUARD_KEY"),
+        "PwaServiceWorkerRegistrar must guard automatic controllerchange reloads to early-open window with cooldown"
+      );
 
       const compatTool = MCP_TOOLS_MANIFEST.find((t) => t.name === "mingli_compatibility");
       assert.ok(Boolean(compatTool?.description.includes("28-Pair")), "MCP compatibility tool description must reflect 7-planet 28-pair upgrade");

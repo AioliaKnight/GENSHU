@@ -3,6 +3,7 @@ import type { NatalChartResult } from "../types";
 import { norm360 } from "../utils/astroCore";
 import { computeLahiriAyanamsa } from "./fengShuiAndCyclesEngine";
 import { detectHistoricalDst } from "./trueSolarTime";
+import { composeVedicYogaAndCompatProse } from "./classicalProseComposer";
 import { VEDIC_YOGA_BY_ID, type VedicYogaCategory } from "../data/vedicClassicalYogasDB";
 import {
   VEDIC_CHANDRABALA_12_DB,
@@ -568,10 +569,15 @@ export function detectVedicYogas(
   const siderealMoonSign =
     planetSign.moon !== undefined ? RASHI_NAMES[planetSign.moon] : natalChart.moonSign;
 
-  const summary =
-    yogas.length > 0
-      ? `以 Lahiri 恆星制（歲差 ${resolvedAyanamsha}°）換算，上升落${siderealLagnaSign}、月亮落${siderealMoonSign}，共偵測到 ${yogas.length} 組古典吠陀瑜伽格局。`
-      : `以 Lahiri 恆星制（歲差 ${resolvedAyanamsha}°）換算，上升落${siderealLagnaSign}、月亮落${siderealMoonSign}，星體分布均衡，宜結合大運（Mahadasha）週期啟動潛能。`;
+  const summary = composeVedicYogaAndCompatProse({
+    seed: `${siderealLagnaSign}|${siderealMoonSign}|${yogas.map((y) => y.id).join(",")}`,
+    mode: "yoga",
+    count: yogas.length,
+    headlineFacts:
+      yogas.length > 0
+        ? `以 Lahiri 恆星制（歲差 ${resolvedAyanamsha}°）換算，上升落${siderealLagnaSign}、月亮落${siderealMoonSign}，共偵測到 ${yogas.length} 組古典吠陀瑜伽格局`
+        : `以 Lahiri 恆星制（歲差 ${resolvedAyanamsha}°）換算，上升落${siderealLagnaSign}、月亮落${siderealMoonSign}，星體分布均衡，宜結合大運（Mahadasha）週期啟動潛能`,
+  });
 
   return {
     ayanamshaDeg: resolvedAyanamsha,
@@ -725,7 +731,17 @@ export function calculateAshtakootaGunaMilan(
       ? "磨合共進"
       : "考驗較深";
 
-  const summary = `印度吠陀八重星宿合盤（Ashtakoota Guna Milan）實測得 ${totalScore} / 36 分（${tier}）。甲月落${RASHI_NAMES[rashiAIdx]}・${NAKSHATRA_NAMES[nakA]}，乙月落${RASHI_NAMES[rashiBIdx]}・${NAKSHATRA_NAMES[nakB]}。`;
+  const symPair = [
+    `${RASHI_NAMES[rashiAIdx]}-${NAKSHATRA_NAMES[nakA]}`,
+    `${RASHI_NAMES[rashiBIdx]}-${NAKSHATRA_NAMES[nakB]}`,
+  ].sort().join("|");
+  const summary = composeVedicYogaAndCompatProse({
+    seed: `${symPair}|${totalScore}|${tier}`,
+    mode: "compat",
+    score: totalScore,
+    tier,
+    headlineFacts: `甲月落${RASHI_NAMES[rashiAIdx]}・${NAKSHATRA_NAMES[nakA]}，乙月落${RASHI_NAMES[rashiBIdx]}・${NAKSHATRA_NAMES[nakB]}`,
+  });
 
   return {
     totalScore,

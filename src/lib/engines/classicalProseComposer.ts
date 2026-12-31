@@ -55,7 +55,7 @@ export function expandDeterministicGrammar(
   return sanitizeJoinPunctuation(withFacts);
 }
 
-/** 把同一段日主套話依章節／領域槽改寫，避免同一張盤跨段重複原句。 */
+/** 把同一段日主套話依章節／領域槽自然過渡，避免系統拼裝感與跨段撞句。 */
 export function composeDayMasterSectionLead(params: {
   fingerprint: string;
   section: string;
@@ -69,18 +69,18 @@ export function composeDayMasterSectionLead(params: {
     section: params.section,
     frame: [
       `{lead}。`,
-      `{section}這一層先看{stem}：{lead}。`,
-      `落到{section}，{stem}比較容易出現的現場是：{lead}。`,
-      `{stem}在{section}的提醒可以收成一句：{lead}。`,
-      `若只核對{section}，{lead}。`,
-      `{section}不必重講性格全貌，先記住{stem}這條：{lead}。`,
-      `把{stem}放回{section}來看，{lead}。`,
-      `{section}的執行重點跟著{stem}走：{lead}。`,
+      `說到{section}，{lead}。`,
+      `放進{section}的日常裡看，{lead}。`,
+      `對{stem}而言，{lead}。`,
+      `落回{section}現場，{lead}。`,
+      `在{section}這條線上，{lead}。`,
+      `從{stem}的慣性切入，{lead}。`,
+      `{section}裡最值得先看見的是：{lead}。`,
     ],
   }, `${params.fingerprint}|dm-${params.section}`);
 }
 
-/** 把跨盤重複的編輯句嵌進盤面事實，讓同一日主／格局不再共用同一句。 */
+/** 把跨盤重複的編輯句自然嵌入盤面事實，維持閱讀順暢度。 */
 export function composeChartFactSentence(params: {
   fingerprint: string;
   salt: string;
@@ -95,7 +95,7 @@ export function composeChartFactSentence(params: {
   });
 }
 
-/** 逐句嵌入事實槽，避免一段套話在句號切開後仍留下完全相同的後半句。 */
+/** 逐句嵌入事實槽，採用自然編輯語氣而非機械稽核前綴。 */
 export function composeFramedClauses(params: {
   fingerprint: string;
   salt: string;
@@ -116,13 +116,13 @@ export function composeFramedClauses(params: {
           clause,
           frame: [
             "{clause}。",
-            "{fact}：{clause}。",
-            "對照{fact}，{clause}。",
-            "就{fact}來看，{clause}。",
-            "{clause}，對照{fact}會更具體。",
-            "把{fact}放回現場：{clause}。",
-            "{fact}的可核對重點是：{clause}。",
-            "先記住{fact}，再看這句：{clause}。",
+            "以{fact}來看，{clause}。",
+            "落回{fact}的日常，{clause}。",
+            "對{fact}來說，{clause}。",
+            "放在{fact}上觀察，{clause}。",
+            "就{fact}的節奏而言，{clause}。",
+            "{clause}——這在{fact}身上尤其明顯。",
+            "回到{fact}的生活現場：{clause}。",
           ],
         },
         `${params.fingerprint}|${params.salt}|${index}`,
@@ -1248,4 +1248,209 @@ export function buildTaiweiDeepCanonViews(
     bridge: row.plainInterpretation,
     fallbackText: row.title,
   }));
+}
+
+// ============================================================================
+// Unified Vernacular Composers for the 6 Newly Integrated Engines (Proposal 3)
+// ============================================================================
+
+export function composeHumanDesignReadingProse(params: {
+  seed: string;
+  type: string;
+  profile: string;
+  strategy: string;
+  authority: string;
+  baseGuide: string;
+  baseAuthority: string;
+}): { typeGuide: string; authorityGuide: string } {
+  const cleanGuide = stripTrailingStop(params.baseGuide);
+  const cleanAuth = stripTrailingStop(params.baseAuthority);
+  const typeGuide = expandDeterministicGrammar("#frame#", {
+    type: params.type,
+    profile: params.profile,
+    strategy: params.strategy,
+    guide: cleanGuide,
+    frame: [
+      "{guide}。",
+      "把【{type} {profile}】想成專屬的省電模式：{guide}。",
+      "落回日常行程，【{type}】的重點很單純：{guide}。",
+      "順著【{type}】的「{strategy}」走：{guide}。",
+      "生活體感上，【{type} {profile}】就像有自己的呼吸節拍：{guide}。",
+      "不用逼自己活成別人的模板——對【{type}】而言，{guide}。",
+    ],
+  }, `${params.seed}|hd-type-guide`);
+  const authorityGuide = expandDeterministicGrammar("#frame#", {
+    auth: params.authority,
+    guide: cleanAuth,
+    frame: [
+      "{guide}。",
+      "拍板前先問過【{auth}】：{guide}。",
+      "遇上重要選擇時，把【{auth}】當成你的內建煞車與燈號：{guide}。",
+      "翻譯成日常操作，【{auth}】的意思是：{guide}。",
+      "就像試穿衣服看舒不舒服，【{auth}】提醒你：{guide}。",
+      "下次又在腦裡繞圈圈時，回到【{auth}】：{guide}。",
+    ],
+  }, `${params.seed}|hd-auth-guide`);
+  return { typeGuide, authorityGuide };
+}
+
+export function composeRuneVerdictProse(params: {
+  seed: string;
+  spreadId: string;
+  aettTheme: string;
+  leadLabel: string;
+  leadPlain: string;
+  finalLabel: string;
+  merkstaveCount: number;
+}): string {
+  const cleanTheme = stripTrailingStop(params.aettTheme);
+  const cleanLeadPlain = stripTrailingStop(params.leadPlain);
+  const revNote =
+    params.merkstaveCount > 0
+      ? `（含 ${params.merkstaveCount} 枚逆位，像路上的黃燈提醒先補細節與退路）`
+      : "（全陣皆正位，阻礙偏少、順著主軸往前踩就好）";
+  if (params.spreadId === "single") {
+    return expandDeterministicGrammar("#frame#", {
+      lead: params.leadLabel,
+      theme: cleanTheme,
+      plain: cleanLeadPlain,
+      frame: [
+        "單符抽得【{lead}】。{theme}。{plain}。",
+        "掌心翻出【{lead}】，像替此刻拍下一張速寫：{theme}。{plain}。",
+        "今天的主角符文是【{lead}】——{theme}。白話提醒：{plain}。",
+        "從石袋裡拎起【{lead}】，{theme}。落回日常就是：{plain}。",
+      ],
+    }, `${params.seed}|rune-single`);
+  }
+  return expandDeterministicGrammar("#frame#", {
+    lead: params.leadLabel,
+    final: params.finalLabel,
+    theme: cleanTheme,
+    revNote,
+    frame: [
+      "本陣由{theme}：起手【{lead}】，終局收在【{final}】{revNote}。",
+      "這組盧恩像一段短途路線圖——{theme}。從【{lead}】出發，最後落在【{final}】{revNote}。",
+      "把石面連成線來看：{theme}。先認清【{lead}】的現場，再朝【{final}】的出口落子{revNote}。",
+      "整組畫面定調於{theme}：開場是【{lead}】，收尾交給【{final}】{revNote}。",
+    ],
+  }, `${params.seed}|rune-multi`);
+}
+
+export function composeNameologyVerdictProse(params: {
+  seed: string;
+  score: number;
+  sanCaiLuck: string;
+  baseSummary: string;
+}): string {
+  const cleanBase = stripTrailingStop(params.baseSummary);
+  if (params.score >= 78) {
+    return pickByFingerprint(params.seed, "name-high", [
+      `${cleanBase}（氣場相當合拍，像穿了一件剛剛好合身的外套，順手用出個人辨識度即可。）`,
+      `${cleanBase}（三才偏「${params.sanCaiLuck}」，整體與本命喜用呼應良好，平時大方亮出名字與招牌就對了。）`,
+      `${cleanBase}`,
+    ]);
+  }
+  if (params.score >= 60) {
+    return pickByFingerprint(params.seed, "name-mid", [
+      `${cleanBase}（整體算順眼耐看，若對外品牌名或常用暱稱能再補一點喜用氣場，記憶點會更亮。）`,
+      `${cleanBase}（三才落「${params.sanCaiLuck}」，屬於穩穩能用的底盤；日常可搭配配色與英文名微調加分。）`,
+      `${cleanBase}`,
+    ]);
+  }
+  return pickByFingerprint(params.seed, "name-soft", [
+    `${cleanBase}（不必為此焦慮或急著改本名——先從工作代號、品牌字號或日常色彩補入喜用元素，一樣輕鬆轉氣。）`,
+    `${cleanBase}（三才呈現「${params.sanCaiLuck}」提醒留意平衡；對外稱呼與環境視覺稍作補強，就能讓節奏順許多。）`,
+    `${cleanBase}`,
+  ]);
+}
+
+export function composeIchingStructureProse(params: {
+  seed: string;
+  hexName: string;
+  palaceName: string;
+  rankTitle: string;
+  decisionAdvice: string;
+}): string {
+  const cleanAdvice = stripTrailingStop(params.decisionAdvice);
+  return expandDeterministicGrammar("#frame#", {
+    hex: params.hexName,
+    palace: params.palaceName,
+    rank: params.rankTitle,
+    advice: cleanAdvice,
+    frame: [
+      "{advice}。",
+      "把【{hex}】（{palace}・{rank}）放回今天的工作與決策現場：{advice}。",
+      "讀懂【{hex}】所處的「{rank}」位置後，最實用的提醒是：{advice}。",
+      "這卦像一個清楚的路標——{palace}【{hex}】在提醒你：{advice}。",
+      "先收起過度分析，【{hex}】的核心心法其實就這一句：{advice}。",
+    ],
+  }, `${params.seed}|iching-struct`);
+}
+
+export function composeVedicYogaAndCompatProse(params: {
+  seed: string;
+  mode: "yoga" | "compat";
+  score?: number;
+  tier?: string;
+  headlineFacts: string;
+  count?: number;
+}): string {
+  const cleanFacts = stripTrailingStop(params.headlineFacts);
+  if (params.mode === "yoga") {
+    const cnt = params.count ?? 0;
+    if (cnt === 0) {
+      return pickByFingerprint(params.seed, "vedic-yoga-none", [
+        `${cleanFacts}。沒有觸發特殊極端格局其實代表節奏平實可控，像開平路不用閃坑，靠日常累積最踏實。`,
+        `${cleanFacts}。底盤平和反而不易大起大落，把時間花在自己選定的核心專業上一樣走得遠。`,
+      ]);
+    }
+    return pickByFingerprint(params.seed, "vedic-yoga-some", [
+      `${cleanFacts}。這些古典格局就像出廠附贈的工具組，懂得在順風期拿出來用，回報會特別有感。`,
+      `${cleanFacts}。看成是你天生比較拿手的幾個施力點——配合當運週期發揮，省力程度差很多。`,
+      `${cleanFacts}。`,
+    ]);
+  }
+  const s = params.score ?? 0;
+  const tier = params.tier || "平和";
+  return pickByFingerprint(params.seed, "vedic-compat", [
+    `印度吠陀八重星宿合盤（Ashtakoota Guna Milan）實測得 ${s} / 36 分（${tier}）。${cleanFacts}。分數看的是日常磨合成本，真正長久靠彼此說清楚期待與邊界。`,
+    `吠陀八重月宿合參為 ${s} / 36 分（${tier}）：${cleanFacts}。把它想成兩人相處的天氣預報——先看哪裡晴朗、哪裡記得帶傘。`,
+    `八重星宿評量得 ${s} / 36 分（${tier}）。${cleanFacts}。數字只做體檢表，怎麼一起過日子仍由兩人的習慣決定。`,
+  ]);
+}
+
+export function composeZiweiPostureProse(params: {
+  seed: string;
+  stance: "順勢擴張" | "先守後攻" | "結構轉型" | "穩中求進";
+  pressure: number;
+  yearlyPalace: string;
+  strongestAxis: string;
+  highlightPalaces: string;
+}): string {
+  const { stance, pressure, yearlyPalace, strongestAxis, highlightPalaces } = params;
+  const axisShort = strongestAxis.split("（")[0] || strongestAxis;
+  const palaceLabel = highlightPalaces || yearlyPalace;
+  const pools: Record<typeof stance, readonly string[]> = {
+    順勢擴張: [
+      `流年壓力偏低（${pressure}/100）且【${palaceLabel}】見雙祿共振，像天氣晴朗的好路況——適合主動推進代表作、談升遷或拓展新合作。`,
+      `今年【${palaceLabel}】開出雙祿順風（壓力 ${pressure}/100），好機會比平常容易敲開門；記得順手留三成成果進底倉，跑得快也睡得安穩。`,
+      `盤勢輕鬆（壓力 ${pressure}/100），資源正往【${palaceLabel}】集中，大膽把準備已久的方案端上檯面，回應通常會很乾脆。`,
+    ],
+    先守後攻: [
+      `本年壓力指數偏高（${pressure}/100）${highlightPalaces ? `，且【${highlightPalaces}】見疊忌考驗` : ""}；像外面起風下雨，重大簽約、借貸與轉職多留備案與冷靜期最划算。`,
+      `壓力來到 ${pressure}/100${highlightPalaces ? `（重點留意【${highlightPalaces}】）` : ""}，這段時間就像過減速帶——收斂戰線、穩住現金跟睡眠就是最高分的表現。`,
+      `今年【${palaceLabel}】考驗較密（壓力 ${pressure}/100），先把沒必要的耗電外務往後排，專心守住基本盤與核心口碑，等風過了再反彈。`,
+    ],
+    結構轉型: [
+      `本年屬「破舊立新」的調整窗口（壓力 ${pressure}/100），像幫舊房間重新拉動線——主動優化合作與收支結構，比原地硬撐輕鬆得多。`,
+      `流年壓力 ${pressure}/100，【${yearlyPalace}】正在提醒換檔升級：先整理掉拖慢進度的舊模式，保留七成底盤、拿三成試跑新方向。`,
+      `這一年帶著換軌味道（壓力 ${pressure}/100），與其等環境逼著改，不如趁手邊有餘裕親手調整下一站的座位。`,
+    ],
+    穩中求進: [
+      `本年氣機平順（壓力 ${pressure}/100），像溫和不搶戲的晴朗週末——沿著全盤強勢軸「${axisShort}」穩穩累積成果最省力。`,
+      `壓力維持平穩（${pressure}/100），今年不需要跟旁人比誰衝得急，照著「${axisShort}」按部就班存信用與代表作，年底會非常踏實。`,
+      `流年走【${yearlyPalace}】且節奏有序（壓力 ${pressure}/100），把力氣押在「${axisShort}」這條拿手主線上，每一步都不容易白費。`,
+    ],
+  };
+  return pickByFingerprint(params.seed, `zw-posture-${stance}`, pools[stance]);
 }

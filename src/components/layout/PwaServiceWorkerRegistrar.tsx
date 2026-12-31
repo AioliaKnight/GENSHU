@@ -3,6 +3,9 @@
 import { useEffect } from "react";
 
 const CHUNK_RELOAD_GUARD_KEY = "mingli_chunk_reload_at";
+const SW_AUTO_RELOAD_GUARD_KEY = "mingli_sw_auto_reload_at";
+const SW_EARLY_RELOAD_WINDOW_MS = 8_000;
+const SW_RELOAD_GUARD_WINDOW_MS = 30_000;
 const SW_UPDATE_COOLDOWN_MS = 60_000;
 const SW_PERIODIC_CHECK_MS = 30 * 60_000;
 const YANG_THEME_COLOR = "#e3dcd0";
@@ -210,9 +213,31 @@ export function PwaServiceWorkerRegistrar() {
       userRequestedUpgrade = true;
     };
     const onControllerChange = () => {
-      if ((hasController || userRequestedUpgrade) && !reloading) {
+      if (userRequestedUpgrade && !reloading) {
         reloading = true;
         window.location.reload();
+        return;
+      }
+      if (hasController && !reloading) {
+        if (performance.now() < SW_EARLY_RELOAD_WINDOW_MS) {
+          let recentlyReloaded = false;
+          try {
+            const last = Number(sessionStorage.getItem(SW_AUTO_RELOAD_GUARD_KEY) || "0");
+            recentlyReloaded = Number.isFinite(last) && last > 0 && Date.now() - last < SW_RELOAD_GUARD_WINDOW_MS;
+          } catch {
+            recentlyReloaded = false;
+          }
+          if (!recentlyReloaded) {
+            try {
+              sessionStorage.setItem(SW_AUTO_RELOAD_GUARD_KEY, String(Date.now()));
+            } catch {
+              // ignore storage errors
+            }
+            reloading = true;
+            window.location.reload();
+            return;
+          }
+        }
         return;
       }
       hasController = true;
@@ -245,6 +270,13 @@ export function PwaServiceWorkerRegistrar() {
         reg.update().catch(() => {});
         if (reg.waiting) {
           notifyWaitingWorker(reg.waiting);
+          if (performance.now() < SW_EARLY_RELOAD_WINDOW_MS) {
+            try {
+              reg.waiting.postMessage({ type: "SKIP_WAITING" });
+            } catch {
+              // ignore postMessage errors
+            }
+          }
         }
         reg.addEventListener("updatefound", () => {
           const newWorker = reg.installing;

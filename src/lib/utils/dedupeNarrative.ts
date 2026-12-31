@@ -78,9 +78,17 @@ export function countColonsAndDashes(text: string): { colons: number; dashes: nu
   };
 }
 
+function softenExtraPunctuation(text: string, mark: string, keepCount = 1): string {
+  let seen = 0;
+  return text.replace(new RegExp(mark, "g"), (m) => {
+    seen += 1;
+    return seen <= keepCount ? m : "，";
+  });
+}
+
 /**
  * 相鄰段落避免同一開頭詞幹，並抑制冒號／破折號過密。
- * candidates 依序嘗試；都撞車時退回第一句並做輕量節奏修整。
+ * candidates 依序嘗試；都撞車時保留首個冒號／破折號，只將後續多餘符號柔和為逗號。
  */
 export function dedupeAdjacentRhythm(
   previous: string | null | undefined,
@@ -97,6 +105,39 @@ export function dedupeAdjacentRhythm(
     const dashHeavy = prevRhythm.dashes >= 2 && rhythm.dashes >= 2;
     if (!stemClash && !colonHeavy && !dashHeavy) return text;
   }
-  const fallback = sanitizeJoinPunctuation(candidates[0] || "");
-  return fallback.replace(/——/g, "，").replace(/：/g, "，");
+  let fallback = sanitizeJoinPunctuation(candidates[0] || "");
+  if (prevRhythm.colons >= 3 && countColonsAndDashes(fallback).colons >= 3) {
+    fallback = softenExtraPunctuation(fallback, "：", 2);
+  }
+  if (prevRhythm.dashes >= 2 && countColonsAndDashes(fallback).dashes >= 2) {
+    fallback = softenExtraPunctuation(fallback, "——", 1);
+  }
+  return sanitizeJoinPunctuation(fallback);
+}
+
+/**
+ * 過濾單頁跨區塊重複的長句（>= minLen 字），至少保留一句以免段落清空。
+ */
+export function dedupeIntraPageClauses(
+  text: string,
+  used: SentenceUsedSet,
+  minLen = 18,
+): string {
+  const parts = String(text || "")
+    .split(/(?<=[。！？])/u)
+    .map((s) => s.trim())
+    .filter(Boolean);
+  if (parts.length <= 1) {
+    if (parts[0] && normalizeSentence(parts[0]).length >= minLen) {
+      used.claim(parts[0]);
+    }
+    return sanitizeJoinPunctuation(text);
+  }
+  const kept: string[] = [];
+  for (const part of parts) {
+    if (normalizeSentence(part).length < minLen || used.claim(part)) {
+      kept.push(part);
+    }
+  }
+  return sanitizeJoinPunctuation((kept.length > 0 ? kept : [parts[0]]).join(""));
 }

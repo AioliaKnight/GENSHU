@@ -1,4 +1,4 @@
-const CACHE_VERSION = "v86";
+const CACHE_VERSION = "v87";
 const SHELL_CACHE = `mingli-shell-${CACHE_VERSION}`;
 const STATIC_CACHE = `mingli-static-${CACHE_VERSION}`;
 const TAROT_CACHE = `mingli-tarot-${CACHE_VERSION}`;
@@ -61,16 +61,9 @@ self.addEventListener("install", (event) => {
       } catch {
         // non-fatal if an individual asset fails during install
       }
-      // Only auto-activate on first install (or when no controlled window is open).
-      // When an active user tab exists, stay in `waiting` so PwaInstallBanner can offer a clean manual upgrade.
-      try {
-        const activeWindows = await self.clients.matchAll({ type: "window", includeUncontrolled: false });
-        if (activeWindows.length === 0) {
-          await self.skipWaiting();
-        }
-      } catch {
-        await self.skipWaiting();
-      }
+      // Always activate newly deployed SW promptly so open mobile tabs / PWAs
+      // never stay trapped on stale HTML/CSS/JS across deploys.
+      await self.skipWaiting();
     })()
   );
 });
@@ -364,6 +357,37 @@ self.addEventListener("fetch", (event) => {
           return offlinePage || new Response("Offline", { status: 503 });
         }
       })()
+    );
+    return;
+  }
+
+  // 3b. Standalone interactive route assets (/night/, /dream/, /shared/) ->
+  //     Network-First with cache: "no-cache" so mobile PWAs never hold stale CSS/JS.
+  if (
+    /^\/(?:night|dream|shared)\//.test(url.pathname) &&
+    /\.(?:css|js)$/i.test(url.pathname)
+  ) {
+    event.respondWith(
+      fetchWithTimeout(
+        request,
+        { cache: "no-cache", credentials: "same-origin" },
+        8000
+      )
+        .then((fresh) => {
+          if (fresh.ok) {
+            const clone = fresh.clone();
+            caches
+              .open(SHELL_CACHE)
+              .then((c) => c.put(request, clone))
+              .then(() => trimCache(SHELL_CACHE, 30))
+              .catch(() => {});
+          }
+          return fresh;
+        })
+        .catch(async () => {
+          const cached = await caches.match(request);
+          return cached || new Response("", { status: 503 });
+        })
     );
     return;
   }

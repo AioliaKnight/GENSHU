@@ -12,6 +12,7 @@ import {
   getHexagramExtendedCanon,
   type HexagramExtendedCanon,
 } from "../data/iching64ExtendedCanonDB";
+import { composeIchingStructureProse } from "./classicalProseComposer";
 
 /**
  * MingLi Studio · 《周易》象數結構 × 京房八宮世應 × 三錢模擬起卦引擎（v4.6）
@@ -224,7 +225,13 @@ export function analyzeHexagramStructure(kingWenOrBinary: number | string): Hexa
   return {
     hexagram,
     extended,
-    leadershipLesson: daxiang?.leadershipLesson || hexagram.decisionAdvice,
+    leadershipLesson: composeIchingStructureProse({
+      seed: `${hexagram.kingWen}|${hexagram.binary}|${jingFang.palace}|${jingFang.rankName}`,
+      hexName: hexagram.name,
+      palaceName: `${jingFang.palace}宮`,
+      rankTitle: jingFang.rankName,
+      decisionAdvice: daxiang?.leadershipLesson || hexagram.decisionAdvice,
+    }),
     jingFang,
     yangCount,
     yinCount: 6 - yangCount,
