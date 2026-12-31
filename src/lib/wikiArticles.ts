@@ -46,20 +46,17 @@ export interface WikiArticle {
 }
 
 /**
- * Editorial reframing for DB copy: only whole fear-mongering phrases are rewritten.
- * Single-character 吉 / 凶 / 忌 replacement is forbidden — it corrupts technical
- * compounds such as 刑忌夾印、無吉見煞、得吉化、見忌則、招忌、化忌、吉星、祿存.
+ * Editorial guard for DB copy: traditional terms (吉凶, 大凶, 逢凶化吉, 凶煞, etc.) and
+ * classical technical compounds (刑忌夾印, 無吉見煞, 得吉化, 見忌則, 招忌, 化忌, 吉星, 祿存)
+ * are preserved verbatim; only genuine fear-mongering fatalistic threats are reframed.
  */
 export function softenWikiText(text: string): string {
   return text
-    .replaceAll("吉凶禍福", "能量起伏")
-    .replaceAll("逢凶化吉", "遇阻轉順")
-    .replaceAll("凶煞警戒", "能量提醒")
-    .replaceAll("大凶", "能量低谷")
-    .replaceAll("極凶", "能量低谷")
-    .replaceAll("吉凶", "能量狀態")
-    .replaceAll("凶煞", "阻力配置")
-    .replaceAll("逢凶", "遇阻");
+    .replaceAll("必死無疑", "高風險警示")
+    .replaceAll("必然破產", "財務高壓期")
+    .replaceAll("注定離婚", "關係考驗期")
+    .replaceAll("命中注定失敗", "阻力偏高階段")
+    .replaceAll("無解絕路", "高難度關卡");
 }
 
 function soften(text: string): string {

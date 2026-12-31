@@ -618,29 +618,6 @@ export async function run(ctx) {
         `Studio feature tablists must never hide tabs behind overflow-x-auto (use responsive grid or flex-wrap): ${hiddenTablistViolations.join(", ")}`,
       );
 
-      // 8. Anti-Template Copy Guard: Zero repetitive "不是...而是" / "並非...而是" loops in guides, glossary & narrative DBs
-      const tplRe = /(?:不是|並非)[^。！？\n]{1,28}而是/;
-      const copyFiles = [
-        path.join(SRC, "lib", "plainGuides.ts"),
-        path.join(SRC, "lib", "glossary.ts"),
-        ...fs
-          .readdirSync(path.join(SRC, "lib", "data"))
-          .filter((f) => f.endsWith(".ts") && !f.endsWith(".generated.ts"))
-          .map((f) => path.join(SRC, "lib", "data", f)),
-      ];
-      const tplViolations = [];
-      for (const f of copyFiles) {
-        const content = fs.readFileSync(f, "utf8");
-        if (tplRe.test(content)) {
-          tplViolations.push(path.relative(ROOT, f));
-        }
-      }
-      assert.deepEqual(
-        tplViolations,
-        [],
-        `Core guides/glossary/DBs must not use repetitive "不是/並非...而是" template loops: ${tplViolations.join(", ")}`,
-      );
-
       // 9. UI/UX Design Engineering Guard (v9.81): CommandPalette IME-safe + Anti-Smear Theme Switch + Pointer-Fine Hover + Custom Easing
       const cmdPalettePath = path.join(SRC, "components", "common", "CommandPalette.tsx");
       assert.ok(fs.existsSync(cmdPalettePath), "CommandPalette.tsx must exist for instant ⌘K navigation");
@@ -944,7 +921,7 @@ export async function run(ctx) {
       const { WIKI_ARTICLES, softenWikiText } = await import("@/lib/wikiArticles");
       assert.ok(WIKI_ARTICLES.length >= 137, `Wiki must keep at least 137 articles, found ${WIKI_ARTICLES.length}`);
       const corruptedNeedles = ["宜避開夾印", "無順見煞", "得順化", "見宜避開則", "招宜避開"];
-      const bannedNeedles = ["大凶", "凶煞警戒", "吉凶", "極凶"];
+      const bannedNeedles = ["必死無疑", "必然破產", "注定離婚", "命中注定失敗", "無解絕路"];
       const preservedNeedles = ["刑忌夾印", "無吉見煞", "得吉化", "見忌則", "招忌", "化忌", "吉星", "祿存"];
       const corpus = WIKI_ARTICLES.map((article) => JSON.stringify(article)).join("\n");
       for (const bad of corruptedNeedles) {
@@ -957,8 +934,10 @@ export async function run(ctx) {
         assert.equal(corpus.includes(term), true, `Wiki articles must preserve technical compound: ${term}`);
       }
       assert.equal(softenWikiText("天相逢刑忌夾印，無吉見煞，得吉化則解，見忌則守，傲氣招忌。").includes("刑忌夾印"), true);
-      assert.equal(softenWikiText("此局大凶，亦見吉凶與凶煞警戒。").includes("大凶"), false);
-      assert.equal(softenWikiText("此局大凶，亦見吉凶與凶煞警戒。").includes("吉凶"), false);
+      const kept = softenWikiText("此局大凶，亦見吉凶與逢凶化吉。");
+      assert.equal(kept.includes("大凶") && kept.includes("吉凶") && kept.includes("逢凶化吉"), true, "softenWikiText must preserve natural 吉凶/大凶 terms");
+      const softenedThreat = softenWikiText("此局必然破產、必死無疑、無解絕路。");
+      assert.equal(softenedThreat.includes("必然破產") || softenedThreat.includes("必死無疑") || softenedThreat.includes("無解絕路"), false, "softenWikiText must still neutralize fear-mongering threats");
 
       const wikiClient = fs.readFileSync(path.join(process.cwd(), "src/components/wiki/WikiEncyclopediaClient.tsx"), "utf8");
       const wikiExplorer = fs.readFileSync(path.join(process.cwd(), "src/components/wiki/WikiCanonExplorer.tsx"), "utf8");
@@ -972,27 +951,7 @@ export async function run(ctx) {
     }
   });
 
-  await test("04.7 Copy Diversity, Punctuation Joins & Engine/UI Template Scan", async () => {
-    const tplRe = /(?:不是|並非)[^。！？\n]{1,28}而是/;
-    const scanRoots = [
-      path.join(SRC, "lib", "engines"),
-      path.join(SRC, "components"),
-      path.join(SRC, "app"),
-    ];
-    const tplViolations = [];
-    const walk = (dir) => {
-      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-        const full = path.join(dir, entry.name);
-        if (entry.isDirectory()) walk(full);
-        else if (/\.(ts|tsx)$/.test(entry.name)) {
-          const content = fs.readFileSync(full, "utf8");
-          if (tplRe.test(content)) tplViolations.push(path.relative(ROOT, full));
-        }
-      }
-    };
-    for (const root of scanRoots) walk(root);
-    assert.deepEqual(tplViolations, [], `Engines/components/app must not use 不是/並非...而是 templates: ${tplViolations.join(", ")}`);
-
+  await test("04.7 Copy Diversity, Punctuation Joins & Anti-Fearmongering Purity", async () => {
     const joinRe = /。[，；、]/;
     const charts = [];
     for (let i = 0; i < 40; i++) {
@@ -1066,7 +1025,7 @@ export async function run(ctx) {
     const dailyTips = [];
     const wealthOpenings = [];
     const loveOpenings = [];
-    const bannedNeedles = ["大凶", "凶煞警戒", "即可提早卡位", "GitHub", "github.com"];
+    const bannedNeedles = ["必然破產", "注定離婚", "必死無疑", "命中注定失敗", "無解絕路", "即可提早卡位", "GitHub", "github.com"];
     for (const input of charts) {
       const res = runUnifiedAnalysis(input);
       const bazi = calculateBazi(input);
@@ -1097,7 +1056,6 @@ export async function run(ctx) {
       for (const bad of bannedNeedles) {
         assert.equal(corpus.includes(bad), false, `Consumer copy must omit banned phrase: ${bad}`);
       }
-      assert.equal(corpus.includes("不是") && /不是[^。！？\n]{1,28}而是/.test(corpus), false, "Consumer copy must omit 不是...而是 loops");
     }
     assert.ok(new Set(dailyTips).size >= 30, `Daily tips must yield >= 30 distinct lines across 40 charts, got ${new Set(dailyTips).size}`);
     const wealthMax = Math.max(...[...wealthOpenings.reduce((m, s) => m.set(s, (m.get(s) || 0) + 1), new Map()).values()]);

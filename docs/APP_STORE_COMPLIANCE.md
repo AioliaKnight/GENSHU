@@ -110,7 +110,7 @@ npm run test:e2e # 確認 /privacy、/terms、/support 於 Desktop·Yang／Mobil
    - `SettingsDrawer.tsx` 內建「隱私政策（`/privacy`）」「服務條款（`/terms`）」「客服支援（`/support`）」一鍵直達連結、明確非醫療／非投資自我覺察免責聲明，以及**兩段確認「清除本機塔羅資料」工具**（同步清除 `localStorage` 與 Capacitor `Preferences` 內所有 `genshu_tarot_*` 鍵）；若用戶已登入 Supabase 帳號，亦可透過 `DELETE /api/account/delete` 永久級聯刪除雲端帳號與所有 RLS 資料列。
    - `src/lib/legal.ts` 與三個法務頁面已明確將 `GENSHU | TAROT（玄樞塔羅獨立版）` 列為適用產品，確保審核員核對 App 名稱 100% 一致。
 3. **零宿命／零醫療／零外部金流語彙**：
-   - 全塔羅模組全面採用「能量狀態／自我覺察／文化學習」語彙，清除所有「吉凶／大凶」宿命論斷言，無任何外部刷卡或加密貨幣導流。
+   - 全塔羅模組全面採用「能量狀態／自我覺察／文化學習」語彙，避免恐嚇威脅或絕對宿命論斷言（傳統吉凶詞彙若出現亦須以客觀反思語境呈現），無任何外部刷卡或加密貨幣導流。
 
 ### 5.2 商店後台填報基準（V1.0 純離線免費版）
 | 欄位 | Apple App Store Connect | Google Play Console |

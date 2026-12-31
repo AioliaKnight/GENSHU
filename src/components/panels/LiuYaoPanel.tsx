@@ -510,7 +510,7 @@ export function LiuYaoPanel({
               type="text"
               value={question}
               onChange={(e) => setQuestion(e.target.value)}
-              className="w-full rounded-xl px-3.5 py-2.5 text-sm mingli-field"
+              className="w-full rounded-xl px-3.5 py-2.5 text-base sm:text-sm mingli-field"
             />
           </div>
 

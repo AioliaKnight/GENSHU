@@ -18,5 +18,5 @@
 
 ## Never
 - Never call `fetch("/api/tarot")` from `src/features/tarot/` (must run 100% client-side offline).
-- Never use pictorial emojis, fatalistic copy (`吉凶`, `大凶`), technical/system jargon (`JSON`, `CSV`, `.md`, `SRS`, `演算法`, `XP`, `Box 0`), or GitHub open-source attributions/links in user-facing Tarot UI.
+- Never use pictorial emojis, fear-mongering fatalistic threats (`必然破產`, `注定離婚`, `必死無疑`, `無解絕路`; traditional `吉凶` terms are allowed when non-intimidating), technical/system jargon (`JSON`, `CSV`, `.md`, `SRS`, `演算法`, `XP`, `Box 0`), or GitHub open-source attributions/links in user-facing Tarot UI.
 - Never use Chinese `玄樞` on pure Tarot card faces/backs (use Latin-only `GENSHU` per CIS v7.5).

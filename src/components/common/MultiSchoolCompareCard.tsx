@@ -284,7 +284,7 @@ export function MultiSchoolCompareCard({
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={meta.searchPlaceholder}
                 aria-label="篩選流派對照典籍"
-                className="w-full min-h-[40px] pl-9 pr-3 py-2 rounded-lg surface-elevated border border-[var(--border-subtle)] text-xs text-[var(--text-main)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--border-strong)]"
+                className="w-full min-h-[40px] pl-9 pr-3 py-2 rounded-lg surface-elevated border border-[var(--border-subtle)] text-base sm:text-xs text-[var(--text-main)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--border-strong)]"
               />
             </div>
 

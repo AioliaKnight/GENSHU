@@ -20,5 +20,5 @@
 - Never statically import large `src/lib/data/*` modules into `"use client"` components.
 - Never import raw `motion` from `framer-motion`.
 - Never import `@/app/*` from `src/components/*`.
-- Never put pictorial emojis, fatalistic `吉凶` / `大凶`, repetitive `不是……而是……` / `並非……而是……` loops, internal `ruleId` values, CIS hex swatches, or library names on consumer UI.
+- Never put pictorial emojis, fear-mongering fatalistic threats (`必然破產` / `注定離婚` / `必死無疑` / `無解絕路`; `吉凶` / `大凶` are permitted when non-intimidating), internal `ruleId` values, CIS hex swatches, or library names on consumer UI.
 - Never hide studio feature menus behind `overflow-x-auto`.

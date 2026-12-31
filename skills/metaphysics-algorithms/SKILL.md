@@ -30,7 +30,7 @@ metadata:
 5. **Anti-Boilerplate & Anti-Template Prose (Tests #10, #16, #21, #24, #36)**:
    - Never emit double periods (`。。`) or copy-paste generic advice across charts.
    - Anchor narrative variation in concrete chart variables (Day Master, Season/TiaoHou, XiYong/JiShen, ZiWei major stars & SiHua, Sun/Moon/Asc, HD Type/Authority/Open Centers, Active Transit).
-   - Avoid repetitive `不是……而是……` / `並非……而是……` sentence templates.
+   - State favorable and challenging findings plainly (traditional `吉凶` terms are permitted), while strictly avoiding fear-mongering fatalistic threats (`必然破產`, `注定離婚`, `必死無疑`, `無解絕路`).
 6. **先宣告口徑（Convention Declaration）**：
    - 任何涉及流派分歧的引擎（如閏月分割、晚子時日界、四化表、神煞起例）必須在 `src/lib/conventions.ts` 與 MCP `mingli_conventions` 明確揭露現行採用口徑與並列派別，不得隱性寫死。
 7. **敘事與盤面事實一致（Deterministic Fact Consistency）**：

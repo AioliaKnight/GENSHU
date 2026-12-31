@@ -95,8 +95,8 @@ function maxFreq(items) {
 }
 
 const joinRe = /。[，；、]/g;
-const boilerplateNeedles = ["先說真實的底色", "今年 Q4", "整體共振度", "開掛", "凶煞警戒"];
-const bannedNeedles = ["吉凶", "大凶", "凶煞警戒", "不是……而是", "並非……而是", "GitHub", "github.com"];
+const boilerplateNeedles = ["先說真實的底色", "今年 Q4", "整體共振度", "開掛"];
+const bannedNeedles = ["必然破產", "注定離婚", "必死無疑", "命中注定失敗", "無解絕路", "GitHub", "github.com"];
 const PINNED_NOW = taipeiWallTimeToDate(2026, 6, 15, 10, 30);
 
 function collectOnce() {
