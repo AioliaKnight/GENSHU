@@ -26,3 +26,5 @@
 .romance-choice:active{background:#e9f0ec}
 .romance-next{text-align:center;border-style:dashed}
 .romance-foot{margin:14px 0 0;font-size:13.5px;line-height:1.8;color:#5a6a64}
+.romance-qhead{margin:18px 0 10px;font-size:13px;letter-spacing:.24em;color:#3c6e67}
+.romance-quest.is-locked{opacity:.55;cursor:default}

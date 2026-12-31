@@ -218,6 +218,30 @@ async function buildNightChart(req: NightChartRequest) {
 
   const flyingMingRaw = !unknownTime ? ziwei.flyingSiHua?.mingPalace : null;
 
+  /* 命盤觸發支線標籤（第 3 批）：只由真引擎輸出推導，每個標籤附依據與來源流派；
+     無依據不產生標籤，前端支線保持鎖定、不給判語。 */
+  const romanceTags: Array<{ id: string; basis: string; source: string }> = [];
+  const shenShaHit = (names: string[]) =>
+    bazi.shenSha.find((s) => names.some((n) => s.name.includes(n)));
+  const yima = shenShaHit(["驛馬"]);
+  if (yima) romanceTags.push({ id: "yima", basis: `${yima.pillar}帶${yima.name}`, source: "八字神煞" });
+  const taohua = shenShaHit(["桃花", "咸池", "紅鸞", "天喜"]);
+  if (taohua) romanceTags.push({ id: "taohua", basis: `${taohua.pillar}帶${taohua.name}`, source: "八字神煞" });
+  const travelPalace = unknownTime ? null : pickPalace("遷移");
+  if (!yima && travelPalace && travelPalace.stars.length)
+    romanceTags.push({ id: "yima", basis: `遷移宮${travelPalace.branch}宮坐${travelPalace.stars.join("・")}`, source: "紫微斗數" });
+  const lovePalace = unknownTime ? null : pickPalace("夫妻");
+  if (!taohua && lovePalace && lovePalace.stars.length)
+    romanceTags.push({ id: "taohua", basis: `夫妻宮${lovePalace.branch}宮坐${lovePalace.stars.join("・")}`, source: "紫微斗數" });
+  if (bazi.wealthMonetization)
+    romanceTags.push({ id: "wealth", basis: `財星主導十神「${bazi.wealthMonetization.primaryTenGod}」`, source: "八字十神" });
+  const topTenGod = (bazi.tenGodDistribution ?? []).slice().sort((a, b) => b.pct - a.pct)[0];
+  const workPalace = unknownTime ? null : pickPalace("官祿");
+  if (topTenGod && ["正官", "七殺", "偏官"].some((n) => topTenGod.shortName.includes(n)))
+    romanceTags.push({ id: "career", basis: `主導十神「${topTenGod.shortName}」`, source: "八字十神" });
+  else if (workPalace && workPalace.stars.length)
+    romanceTags.push({ id: "career", basis: `官祿宮${workPalace.branch}宮坐${workPalace.stars.join("・")}`, source: "紫微斗數" });
+
   return {
     y, m, d,
     hour: unknownTime ? null : Number(req.time.split(":")[0]),
@@ -467,6 +491,7 @@ async function buildNightChart(req: NightChartRequest) {
     curGz: bazi.annualTransit?.ganZhi ?? ganZhiOfYear(curYear),
     nextGz: [1, 2, 3].map((n) => ganZhiOfYear(curYear + n)),
     nextYears: [curYear + 1, curYear + 2, curYear + 3],
+    romanceTags,
   };
 }
 
