@@ -94,7 +94,7 @@ export function ZiWeiStressHeatmapSection({
               key={span}
               type="button"
               onClick={() => setSpanYears(span)}
-              className={`px-3 py-1 rounded-full text-xs border transition-colors ${
+              className={`min-h-[40px] px-3.5 py-1.5 rounded-full text-xs border transition-colors cursor-pointer touch-manipulation ${
                 spanYears === span
                   ? "bg-[var(--accent-brand)] text-[var(--bg-page)] border-[var(--accent-brand)] font-medium"
                   : "bg-[var(--bg-page)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:border-[var(--accent-brand)]"

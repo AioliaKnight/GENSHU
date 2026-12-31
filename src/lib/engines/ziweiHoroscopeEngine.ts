@@ -174,7 +174,7 @@ export function calculateZiWeiMonthlyHoroscope(
       branch: tuoBranch,
       palaceName: findPalaceByBranch(ziwei.palaces, tuoBranch)?.name || "命宮",
       nature: "煞耀",
-      meaning: "當年容易反覆拖延或內耗之宮，宜以耐心磨細功夫。",
+      meaning: "當年容易反覆拖延或過度消耗心力之宮，宜以耐心磨細功夫。",
     },
     {
       name: "流馬（流年天馬）",

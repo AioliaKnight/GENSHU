@@ -4,17 +4,22 @@ import React, { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import type { BirthInput, ZiWeiPalaceView, ZiWeiPlateType, ZiWeiResult } from "@/lib/types";
 import type { PlanTier } from "@/lib/entitlements";
-import { InfoExplainer } from "@/components/common/InfoExplainer";
-import { ZiWeiMonthlyHoroscopeCard } from "@/components/panels/ziwei/ZiWeiMonthlyHoroscopeCard";
+import { analyzeZiWeiFlyingStarMaster } from "@/lib/engines/ziweiFlyingStarMasterEngine";
+import type { ZiWeiMonthlySlot } from "@/lib/engines/ziweiHoroscopeEngine";
+import { auditZiweiDualStars } from "@/lib/data/ziweiDualStar24DB";
 import { ZiWeiGridCell, ZiWeiMobilePalaceCard } from "@/components/panels/ziwei/ZiWeiPalaceCells";
 import { ZiWeiPalaceInspector } from "@/components/panels/ziwei/ZiWeiPalaceInspector";
 import { ZiWeiClassicsAndSiHuaSection } from "@/components/panels/ziwei/ZiWeiClassicsAndSiHuaSection";
 import { ZiWeiChartPostureCard } from "@/components/panels/ziwei/ZiWeiChartPostureCard";
-import { ZiWeiStressHeatmapSection } from "@/components/panels/ziwei/ZiWeiStressHeatmapSection";
+import {
+  ZiWeiChartControls,
+  type FlyingStarSummaryItem,
+} from "@/components/panels/ziwei/ZiWeiChartControls";
+import { ZiWeiCenterMedallion } from "@/components/panels/ziwei/ZiWeiCenterMedallion";
+import { ZiWeiTimingHub } from "@/components/panels/ziwei/ZiWeiTimingHub";
 import { MultiSchoolCompareCard } from "@/components/common/MultiSchoolCompareCard";
 import {
   BRANCH_ANCHOR,
-  HIGHLIGHT_FILTER_OPTIONS,
   POPULAR_PALACE_ORDER,
   SIHUA_BADGE,
   normalizePalaceKey,
@@ -24,15 +29,8 @@ import {
   type StarHighlightFilter,
 } from "@/components/panels/ziwei/ziweiHelpers";
 import { ZIWEI_PATTERNS_DB } from "@/lib/data/ziweiStarsDB";
-import { TEN_STEM_SIHUA_TABLE } from "@/lib/data/ziweiSiHuaFeiXingDB";
-import {
-  Compass,
-  Expand,
-  Eye,
-  Grid2x2,
-  List,
-  Sparkles,
-} from "lucide-react";
+import { resolveZiWeiStemSiHuaRow } from "@/lib/data/ziweiSiHuaFeiXingDB";
+import { Sparkles } from "lucide-react";
 
 export function ZiWeiGrid({
   ziwei: heavenZiWei,
@@ -50,48 +48,40 @@ export function ZiWeiGrid({
   const zhongzhouPlates = heavenZiWei.zhongzhouPlates;
   const recommendedPlate: ZiWeiPlateType = zhongzhouPlates?.recommendedPlate ?? "heaven";
   const [plateMode, setPlateMode] = useState<ZiWeiPlateType>(recommendedPlate);
-  const [isAutoSelectedPlate, setIsAutoSelectedPlate] = useState<boolean>(recommendedPlate !== "heaven");
+  const [isAutoSelectedPlate, setIsAutoSelectedPlate] = useState<boolean>(
+    recommendedPlate !== "heaven"
+  );
 
   const ziwei: ZiWeiResult = useMemo(() => {
-    if (plateMode === "earth" && zhongzhouPlates?.earth) {
-      return {
-        ...heavenZiWei,
-        fiveElementsClass: zhongzhouPlates.earth.fiveElementsClass,
-        mingPalaceBranch: zhongzhouPlates.earth.mingPalaceBranch,
-        shenPalaceName: zhongzhouPlates.earth.shenPalaceName,
-        palaces: zhongzhouPlates.earth.palaces,
-        emptyPalaces: zhongzhouPlates.earth.emptyPalaces,
-        siHuaSummary: zhongzhouPlates.earth.siHuaSummary,
-        huaJiAlerts: zhongzhouPlates.earth.huaJiAlerts,
-        flyingSiHua: zhongzhouPlates.earth.flyingSiHua,
-        targetYearInfo: zhongzhouPlates.earth.targetYearInfo,
-        patternBadges: zhongzhouPlates.earth.patternBadges,
-        doushuGujiCitations: zhongzhouPlates.earth.doushuGujiCitations ?? heavenZiWei.doushuGujiCitations,
-      };
-    }
-    if (plateMode === "human" && zhongzhouPlates?.human) {
-      return {
-        ...heavenZiWei,
-        fiveElementsClass: zhongzhouPlates.human.fiveElementsClass,
-        mingPalaceBranch: zhongzhouPlates.human.mingPalaceBranch,
-        shenPalaceName: zhongzhouPlates.human.shenPalaceName,
-        palaces: zhongzhouPlates.human.palaces,
-        emptyPalaces: zhongzhouPlates.human.emptyPalaces,
-        siHuaSummary: zhongzhouPlates.human.siHuaSummary,
-        huaJiAlerts: zhongzhouPlates.human.huaJiAlerts,
-        flyingSiHua: zhongzhouPlates.human.flyingSiHua,
-        targetYearInfo: zhongzhouPlates.human.targetYearInfo,
-        patternBadges: zhongzhouPlates.human.patternBadges,
-        doushuGujiCitations: zhongzhouPlates.human.doushuGujiCitations ?? heavenZiWei.doushuGujiCitations,
-      };
-    }
-    return heavenZiWei;
+    const snap =
+      plateMode === "earth"
+        ? zhongzhouPlates?.earth
+        : plateMode === "human"
+        ? zhongzhouPlates?.human
+        : null;
+    if (!snap) return heavenZiWei;
+    return {
+      ...heavenZiWei,
+      fiveElementsClass: snap.fiveElementsClass,
+      mingPalaceBranch: snap.mingPalaceBranch,
+      shenPalaceName: snap.shenPalaceName,
+      palaces: snap.palaces,
+      emptyPalaces: snap.emptyPalaces,
+      siHuaSummary: snap.siHuaSummary,
+      huaJiAlerts: snap.huaJiAlerts,
+      flyingSiHua: snap.flyingSiHua,
+      targetYearInfo: snap.targetYearInfo,
+      patternBadges: snap.patternBadges,
+      doushuGujiCitations: snap.doushuGujiCitations ?? heavenZiWei.doushuGujiCitations,
+    };
   }, [heavenZiWei, plateMode, zhongzhouPlates]);
 
   const mingIdx = ziwei.palaces.find((p) => normalizePalaceKey(p.name) === "命宮")?.index ?? 0;
   const [activeIdx, setActiveIdx] = useState<number>(mingIdx);
   const [mobileView, setMobileView] = useState<"grid" | "cards">("grid");
   const [layerMode, setLayerMode] = useState<LayerMode>("natal");
+  const [decadalOverrideIdx, setDecadalOverrideIdx] = useState<number | null>(null);
+  const [activeMonthSlot, setActiveMonthSlot] = useState<ZiWeiMonthlySlot | null>(null);
   const [selectedPatternName, setSelectedPatternName] = useState<string | null>(null);
   const [densityMode, setDensityMode] = useState<GridDensityMode>("standard");
   const [highlightFilter, setHighlightFilter] = useState<StarHighlightFilter>("all");
@@ -107,19 +97,26 @@ export function ZiWeiGrid({
     setInspectedAdjStar(null);
   }, [activeIdx]);
 
+  // Single top-level memoized heavy analyses (shared across Inspector, Posture, and Workbench)
+  const flyingMaster = useMemo(() => analyzeZiWeiFlyingStarMaster(ziwei), [ziwei]);
+  const dualStarAudit = useMemo(() => auditZiweiDualStars(ziwei.palaces), [ziwei.palaces]);
+
   // Auto-sync to Zhongzhou quarter-hour recommended plate whenever birth chart changes
   const chartIdentityKey = `${heavenZiWei.solarDate}|${heavenZiWei.chineseDate}|${heavenZiWei.mingPalaceBranch}|${recommendedPlate}`;
   useEffect(() => {
     setPlateMode(recommendedPlate);
     setIsAutoSelectedPlate(recommendedPlate !== "heaven");
     setSelectedPatternName(null);
+    setDecadalOverrideIdx(null);
+    setActiveMonthSlot(null);
     const targetPalaces =
       recommendedPlate === "earth" && zhongzhouPlates?.earth
         ? zhongzhouPlates.earth.palaces
         : recommendedPlate === "human" && zhongzhouPlates?.human
         ? zhongzhouPlates.human.palaces
         : heavenZiWei.palaces;
-    const nextMingIdx = targetPalaces.find((p) => normalizePalaceKey(p.name) === "命宮")?.index ?? 0;
+    const nextMingIdx =
+      targetPalaces.find((p) => normalizePalaceKey(p.name) === "命宮")?.index ?? 0;
     setActiveIdx(nextMingIdx);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [chartIdentityKey]);
@@ -128,13 +125,16 @@ export function ZiWeiGrid({
     setPlateMode(nextPlate);
     setIsAutoSelectedPlate(false);
     setSelectedPatternName(null);
+    setDecadalOverrideIdx(null);
+    setActiveMonthSlot(null);
     const targetPalaces =
       nextPlate === "earth" && zhongzhouPlates?.earth
         ? zhongzhouPlates.earth.palaces
         : nextPlate === "human" && zhongzhouPlates?.human
         ? zhongzhouPlates.human.palaces
         : heavenZiWei.palaces;
-    const nextMingIdx = targetPalaces.find((p) => normalizePalaceKey(p.name) === "命宮")?.index ?? 0;
+    const nextMingIdx =
+      targetPalaces.find((p) => normalizePalaceKey(p.name) === "命宮")?.index ?? 0;
     setActiveIdx(nextMingIdx);
   };
 
@@ -161,13 +161,17 @@ export function ZiWeiGrid({
     [ziwei.palaces]
   );
 
-  // Locate Decadal & Yearly Ming Palace indices for authentic 三代疊宮 overlays
-  const decadalMingIdx = useMemo(() => {
+  // Locate Default Decadal & Yearly Ming Palace indices
+  const defaultDecadalMingIdx = useMemo(() => {
     const found = ziwei.palaces.find(
       (p) => normalizePalaceKey(p.name) === normalizePalaceKey(ziwei.targetYearInfo.decadalPalace)
     );
     return found ? found.index : mingIdx;
   }, [ziwei.palaces, ziwei.targetYearInfo.decadalPalace, mingIdx]);
+
+  const decadalMingIdx = decadalOverrideIdx ?? defaultDecadalMingIdx;
+  const activeDecadalOverride =
+    decadalOverrideIdx !== null ? ziwei.palaces[decadalOverrideIdx] ?? null : null;
 
   const yearlyMingIdx = useMemo(() => {
     const found = ziwei.palaces.find(
@@ -176,7 +180,6 @@ export function ZiWeiGrid({
     return found ? found.index : mingIdx;
   }, [ziwei.palaces, ziwei.targetYearInfo.yearlyPalace, mingIdx]);
 
-  // Parse Yearly Mutagens (e.g. "天同化祿" -> { star: "天同", mutagen: "祿" })
   const yearlyMutagenMap = useMemo(() => {
     const m = new Map<string, "祿" | "權" | "科" | "忌">();
     for (const raw of ziwei.targetYearInfo.yearlyMutagens) {
@@ -251,14 +254,17 @@ export function ZiWeiGrid({
     return { aSelf, aOpp, aT1, aT2 };
   }, [ziwei.palaces, sanFangIndices, oppIdx, trine1Idx, trine2Idx]);
 
-  // Interactive Palace-Stem Flying Star overlay (宮干飛星四化即時點亮，inspired by react-iztro)
+  // Interactive Palace-Stem Flying Star overlay respecting active SiHua school
   const flyingStarData = useMemo(() => {
     const empty = {
-      byPalaceIdx: new Map<number, { mutagen: "祿" | "權" | "科" | "忌"; star: string; isSelf: boolean }[]>(),
-      summary: [] as { mutagen: "祿" | "權" | "科" | "忌"; star: string; targetIdx: number; targetName: string; targetBranch: string; isSelf: boolean }[],
+      byPalaceIdx: new Map<
+        number,
+        { mutagen: "祿" | "權" | "科" | "忌"; star: string; isSelf: boolean }[]
+      >(),
+      summary: [] as FlyingStarSummaryItem[],
     };
     if (!showFlyingStars) return empty;
-    const row = TEN_STEM_SIHUA_TABLE[activePalace.heavenlyStem];
+    const row = resolveZiWeiStemSiHuaRow(activePalace.heavenlyStem, ziwei.siHuaSchool);
     if (!row) return empty;
     const pairs: ["祿" | "權" | "科" | "忌", string][] = [
       ["祿", row.化祿],
@@ -273,7 +279,7 @@ export function ZiWeiGrid({
           pal.minorStars.some((s) => s.name === starName)
       );
       if (!target) continue;
-      const isSelf = target.index === activeIdx;
+      const isSelf = target.index === activePalace.index;
       const list = empty.byPalaceIdx.get(target.index) || [];
       list.push({ mutagen, star: starName, isSelf });
       empty.byPalaceIdx.set(target.index, list);
@@ -287,63 +293,74 @@ export function ZiWeiGrid({
       });
     }
     return empty;
-  }, [showFlyingStars, activePalace.heavenlyStem, ziwei.palaces, activeIdx]);
+  }, [showFlyingStars, activePalace, ziwei.palaces, ziwei.siHuaSchool]);
 
-  const renderCell = (p: ZiWeiPalaceView) => (
-    <ZiWeiGridCell
-      key={p.earthlyBranch}
-      palace={p}
-      activeIdx={activeIdx}
-      oppIdx={oppIdx}
-      trine1Idx={trine1Idx}
-      trine2Idx={trine2Idx}
-      decadalMingIdx={decadalMingIdx}
-      yearlyMingIdx={yearlyMingIdx}
-      layerMode={layerMode}
-      densityMode={densityMode}
-      highlightFilter={highlightFilter}
-      yearlyMutagenMap={yearlyMutagenMap}
-      flyingTags={showFlyingStars ? flyingStarData.byPalaceIdx.get(p.index) : undefined}
-      onSelect={setActiveIdx}
-      onFlyFromStem={(idx) => { setActiveIdx(idx); setShowFlyingStars(true); }}
-    />
-  );
+  const renderCell = (p: ZiWeiPalaceView) => {
+    const isMonthlyMing = activeMonthSlot?.palaceIndex === p.index;
+    return (
+      <ZiWeiGridCell
+        key={p.earthlyBranch}
+        palace={p}
+        activeIdx={activeIdx}
+        oppIdx={oppIdx}
+        trine1Idx={trine1Idx}
+        trine2Idx={trine2Idx}
+        decadalMingIdx={decadalMingIdx}
+        yearlyMingIdx={yearlyMingIdx}
+        layerMode={layerMode}
+        densityMode={densityMode}
+        highlightFilter={highlightFilter}
+        yearlyMutagenMap={yearlyMutagenMap}
+        flyingTags={flyingStarData.byPalaceIdx.get(p.index)}
+        isMonthlyMing={isMonthlyMing}
+        monthlyTag={isMonthlyMing && activeMonthSlot ? activeMonthSlot.monthLabel : undefined}
+        onSelect={(idx) => setActiveIdx(idx)}
+        onFlyFromStem={(idx) => {
+          setActiveIdx(idx);
+          setShowFlyingStars(true);
+        }}
+      />
+    );
+  };
 
-  // Semi-circle Radial Gauge math for Center Palace Pressure Score (0..100)
-  const pressure = Math.min(100, Math.max(0, ziwei.targetYearInfo.pressureScore));
-  const gaugeRadius = 38;
-  const gaugeCirc = Math.PI * gaugeRadius;
-  const gaugeOffset = gaugeCirc * (1 - pressure / 100);
-  const gaugeColor =
-    pressure >= 68
-      ? "var(--accent-cinnabar)"
-      : pressure >= 45
-      ? "var(--accent-gold)"
-      : "var(--accent-jade)";
-
+  // Fixed empty Ming Palace check: exclude borrowed stars!
   const mingPalace = ziwei.palaces[mingIdx];
-  const mingStars = mingPalace?.majorStars.map((st) => st.name).join("");
+  const mingNativeStars = mingPalace
+    ? mingPalace.majorStars.filter((st) => !st.borrowed).map((st) => st.name).join("")
+    : "";
+  const mingBorrowedFrom = mingPalace?.borrowedFrom
+    ? normalizePalaceKey(mingPalace.borrowedFrom)
+    : mingPalace
+    ? normalizePalaceKey(ziwei.palaces[(mingPalace.index + 6) % 12]?.name || "遷移宮")
+    : "遷移宮";
   const plateLabel = plateMode === "earth" ? "地盤" : plateMode === "human" ? "人盤" : "天盤";
-  const layerLabel = layerMode === "decadal" ? "大限" : layerMode === "yearly" ? "流年" : "本命";
+  const layerLabel =
+    layerMode === "decadal"
+      ? activeDecadalOverride
+        ? `${activeDecadalOverride.decadalRange[0]}–${activeDecadalOverride.decadalRange[1]}限`
+        : "大限"
+      : layerMode === "yearly"
+      ? `${ziwei.targetYearInfo.year}流年`
+      : "本命";
 
   return (
     <div className="space-y-4">
-      {/* Conclusion first + one menu: chart is the protagonist (v12.413) */}
-      <header className="space-y-2">
+      {/* Conclusion-first header + always-visible layer/flying controls */}
+      <header className="space-y-3">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0 space-y-1">
             <h2 className="font-serif-editorial text-[21px] sm:text-3xl font-medium leading-snug tracking-[0.01em] text-[var(--text-main)]">
-              命宮在{ziwei.mingPalaceBranch}
-              {mingStars ? (
-                <>
-                  ，<span className="tone-gold">{mingStars}坐守</span>
-                </>
+              命宮在{ziwei.mingPalaceBranch}，
+              {mingNativeStars ? (
+                <span className="tone-gold">{mingNativeStars}坐守</span>
               ) : (
-                "，無主星借對宮看"
+                <span className="tone-indigo">無主星（借對宮【{mingBorrowedFrom}】看）</span>
               )}
             </h2>
             <p className="text-[13.5px] leading-[1.7] text-[var(--text-secondary)]">
-              {ziwei.fiveElementsClass} · 命主{ziwei.soulMaster} · 身主{ziwei.bodyMaster} · 身宮{ziwei.shenPalaceName}。先看盤，點任一宮看白話。
+              {ziwei.fiveElementsClass} · 命主{ziwei.soulMaster} · 身主{ziwei.bodyMaster} · 身宮
+              {ziwei.shenPalaceName} ·{" "}
+              {ziwei.siHuaSchool === "quanshu" ? "全書古典四化" : "中州／三合四化"}
             </p>
           </div>
           <button
@@ -356,220 +373,49 @@ export function ZiWeiGrid({
           </button>
         </div>
 
-        {controlsOpen && (
-          <div className="surface-card rounded-2xl border border-[var(--border-subtle)] p-3.5 space-y-3.5 animate-scroll-reveal">
-            {zhongzhouPlates && (
-              <div className="space-y-1.5">
-                <p className="text-xs font-medium text-[var(--text-muted)]">盤別（中州派）</p>
-                <div className="inline-flex rounded-full p-0.5 segmented-track text-xs" role="group" aria-label="中州派天地人盤切換">
-                  {(
-                    [
-                      ["heaven", "天盤", "本命原局"],
-                      ["earth", "地盤", "身宮立命"],
-                      ["human", "人盤", "福德立命"],
-                    ] as const
-                  ).map(([k, lbl, tip]) => {
-                    const isRec = zhongzhouPlates.recommendedPlate === k && k !== "heaven";
-                    return (
-                      <button
-                        key={k}
-                        type="button"
-                        title={`中州派${lbl}（${tip}）`}
-                        onClick={() => handleSwitchPlate(k)}
-                        className={`min-h-[40px] px-3.5 rounded-full font-semibold whitespace-nowrap transition-colors cursor-pointer touch-manipulation flex items-center gap-1 ${
-                          plateMode === k ? "btn-imperial" : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
-                        }`}
-                      >
-                        <span>{lbl}</span>
-                        {isRec && <span className="px-1.5 py-0.5 rounded text-xs leading-none pill-gold font-semibold whitespace-nowrap">推</span>}
-                      </button>
-                    );
-                  })}
-                </div>
-                <p className="text-xs leading-[1.75] text-[var(--text-muted)]">
-                  中州{plateLabel}
-                  {isAutoSelectedPlate && plateMode !== "heaven" ? "（已依刻分自動定盤）" : ""}
-                  {plateMode !== "heaven" ? ` · 命宮 ${heavenZiWei.mingPalaceBranch} → ${ziwei.mingPalaceBranch} · 五行局 ${heavenZiWei.fiveElementsClass} → ${ziwei.fiveElementsClass}` : ""}
-                  。{zhongzhouPlates.recommendationReason}（{zhongzhouPlates.yuanEraNote}）
-                </p>
-                {plateMode !== "heaven" && (
-                  <button type="button" onClick={() => handleSwitchPlate("heaven")} className="min-h-[40px] px-3 rounded-full btn-secondary text-xs font-semibold cursor-pointer touch-manipulation">
-                    切回天盤
-                  </button>
-                )}
-              </div>
-            )}
-
-            <div className="space-y-1.5">
-              <p className="text-xs font-medium text-[var(--text-muted)]">看哪一層（一次一層）</p>
-              <div className="inline-flex rounded-full p-0.5 segmented-track text-xs" role="group" aria-label="本命大限流年切換">
-                {(
-                  [
-                    ["natal", "本命原局"],
-                    ["decadal", "大限疊宮"],
-                    ["yearly", `${ziwei.targetYearInfo.year}流年疊宮`],
-                  ] as const
-                ).map(([k, lbl]) => (
-                  <button
-                    key={k}
-                    type="button"
-                    onClick={() => {
-                      setLayerMode(k);
-                      if (k === "decadal") setActiveIdx(decadalMingIdx);
-                      else if (k === "yearly") setActiveIdx(yearlyMingIdx);
-                      else setActiveIdx(mingIdx);
-                    }}
-                    className={`min-h-[40px] px-3 rounded-full font-semibold whitespace-nowrap transition-colors cursor-pointer touch-manipulation ${
-                      layerMode === k ? "btn-imperial" : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
-                    }`}
-                  >
-                    {lbl}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="space-y-1.5">
-              <p className="text-xs font-medium text-[var(--text-muted)]">跳到宮位</p>
-              <div className="flex flex-wrap items-center gap-1.5">
-                {orderedQuickPalaces.map((pal) => {
-                  const isSel = pal.index === activeIdx;
-                  const isSF = sanFangSet.has(pal.index) && !isSel;
-                  return (
-                    <button
-                      key={pal.name}
-                      type="button"
-                      onClick={() => setActiveIdx(pal.index)}
-                      className={`min-h-[40px] px-3 rounded-full text-xs font-semibold cursor-pointer touch-manipulation flex items-center gap-1 border transition-colors ${
-                        isSel ? "btn-imperial border-transparent" : isSF ? "pill-indigo" : "surface-card border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
-                      }`}
-                    >
-                      <span>{shortPalaceLabel(pal.name)}</span>
-                      {pal.isBodyPalace && <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-cinnabar)] inline-block" title="身宮" />}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2.5">
-              <div className="space-y-1.5">
-                <p className="text-xs font-medium text-[var(--text-muted)]">星曜密度</p>
-                <div className="inline-flex rounded-full p-0.5 segmented-track text-xs" role="group" aria-label="星盤星曜顯示密度">
-                  {(
-                    [
-                      ["compact", "精簡"],
-                      ["standard", "含雜曜"],
-                      ["full", "全曜神煞"],
-                    ] as const
-                  ).map(([mode, lbl]) => (
-                    <button
-                      key={mode}
-                      type="button"
-                      onClick={() => setDensityMode(mode)}
-                      className={`min-h-[40px] px-3 rounded-full font-semibold cursor-pointer touch-manipulation transition-colors ${
-                        densityMode === mode ? "btn-imperial" : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
-                      }`}
-                    >
-                      {lbl}
-                    </button>
-                  ))}
-                </div>
-              </div>
-              <div className="space-y-1.5 md:hidden">
-                <p className="text-xs font-medium text-[var(--text-muted)]">盤面看法</p>
-                <div className="flex items-center gap-1.5">
-                  <div className="inline-flex rounded-full p-0.5 surface-elevated text-xs border border-[var(--border-subtle)]">
-                    <button type="button" onClick={() => setMobileView("grid")} className={`min-h-[40px] min-w-[40px] px-2 rounded-full inline-flex items-center justify-center cursor-pointer touch-manipulation ${mobileView === "grid" ? "btn-imperial font-semibold" : "text-[var(--text-muted)]"}`} aria-label="傳統方盤">
-                      <Grid2x2 className="w-4 h-4" />
-                    </button>
-                    <button type="button" onClick={() => setMobileView("cards")} className={`min-h-[40px] min-w-[40px] px-2 rounded-full inline-flex items-center justify-center cursor-pointer touch-manipulation ${mobileView === "cards" ? "btn-imperial font-semibold" : "text-[var(--text-muted)]"}`} aria-label="卡片列表">
-                      <List className="w-4 h-4" />
-                    </button>
-                  </div>
-                  <button type="button" onClick={() => setSheetOpen(true)} className="min-h-[40px] text-xs px-3 rounded-full pill-cinnabar font-semibold flex items-center gap-1 cursor-pointer touch-manipulation">
-                    <Expand className="w-3.5 h-3.5" /> 詳解
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <div className="space-y-1.5">
-              <p className="text-xs font-medium text-[var(--text-muted)] inline-flex items-center gap-1">
-                <Eye className="w-3 h-3" /> 星群聚焦
-              </p>
-              <div className="flex flex-wrap items-center gap-1.5 text-xs">
-                {HIGHLIGHT_FILTER_OPTIONS.map((opt) => (
-                  <button
-                    key={opt.key}
-                    type="button"
-                    onClick={() => setHighlightFilter(opt.key)}
-                    className={`min-h-[40px] px-3 rounded-full font-semibold border cursor-pointer touch-manipulation transition-colors ${
-                      highlightFilter === opt.key ? "btn-imperial border-transparent" : "surface-card border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
-                    }`}
-                  >
-                    {opt.label}
-                  </button>
-                ))}
-                <button
-                  type="button"
-                  onClick={() => setShowFlyingStars((v) => !v)}
-                  aria-pressed={showFlyingStars}
-                  title="點亮目前選中宮位天干飛化出的祿權科忌落宮"
-                  className={`min-h-[40px] px-3 rounded-full font-semibold border cursor-pointer touch-manipulation transition-colors inline-flex items-center gap-1 ${
-                    showFlyingStars ? "pill-cinnabar border-[var(--accent-cinnabar)]/50" : "surface-card border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
-                  }`}
-                >
-                  <Sparkles className="w-3 h-3" /> 宮干飛星（{activePalace.heavenlyStem}干）
-                </button>
-              </div>
-              {showFlyingStars && flyingStarData.summary.length > 0 && (
-                <div className="flex flex-wrap items-center gap-1.5 text-xs">
-                  <span className="font-semibold text-[var(--text-muted)]">
-                    {shortPalaceLabel(activePalace.name)}（{activePalace.heavenlyStem}干）飛化軌跡：
-                  </span>
-                  {flyingStarData.summary.map((item) => (
-                    <button
-                      key={item.mutagen}
-                      type="button"
-                      onClick={() => setActiveIdx(item.targetIdx)}
-                      className={`inline-flex min-h-[40px] items-center gap-1 px-2.5 rounded-full font-semibold cursor-pointer touch-manipulation ${SIHUA_BADGE[item.mutagen] || "pill-cinnabar"}`}
-                    >
-                      <span>{item.isSelf ? `自化${item.mutagen}` : `飛${item.mutagen}`}</span>
-                      <span className="opacity-85">{item.star}→{item.targetName}</span>
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            <InfoExplainer
-              compact
-              label="看盤要訣"
-              title="「三代疊宮 × 分宮星曜語境 × 飛星四化」紫微看盤導覽"
-              summary="點擊十二宮任一格，即時展開該宮專屬的「分宮星曜解讀 × 雙星化學反應 × 三方夾宮平衡 × 本宮飛星落宮」。"
-              details={[
-                "右上選單可切換「本命原局 / 大限疊宮 / 流年疊宮」，星盤即時疊加限命、流命與流年四化標記；一次只看一層。",
-                "點盤心的格局名展開《紫微斗數全書》成格條件與實戰策論；點盤下「四化」任一顆直接跳轉落宮。",
-                "星盤下方整合「六大人生專論」、「三代飛星四化與化忌風險閥」、「《全書》古賦原典」三大深研工作台。",
-              ]}
-            />
-          </div>
-        )}
+        <ZiWeiChartControls
+          heavenZiWei={heavenZiWei}
+          ziwei={ziwei}
+          plateMode={plateMode}
+          isAutoSelectedPlate={isAutoSelectedPlate}
+          layerMode={layerMode}
+          controlsOpen={controlsOpen}
+          activeIdx={activeIdx}
+          activePalace={activePalace}
+          mingIdx={mingIdx}
+          decadalMingIdx={decadalMingIdx}
+          defaultDecadalMingIdx={defaultDecadalMingIdx}
+          yearlyMingIdx={yearlyMingIdx}
+          decadalOverrideIdx={decadalOverrideIdx}
+          orderedQuickPalaces={orderedQuickPalaces}
+          sanFangSet={sanFangSet}
+          densityMode={densityMode}
+          mobileView={mobileView}
+          highlightFilter={highlightFilter}
+          showFlyingStars={showFlyingStars}
+          flyingStarSummary={flyingStarData.summary}
+          onSwitchPlate={handleSwitchPlate}
+          onSetLayerMode={setLayerMode}
+          onSelectDecadalOverride={setDecadalOverrideIdx}
+          onSelectPalace={setActiveIdx}
+          onSetDensityMode={setDensityMode}
+          onSetMobileView={setMobileView}
+          onOpenSheet={() => setSheetOpen(true)}
+          onSetHighlightFilter={setHighlightFilter}
+          onToggleFlyingStars={() => setShowFlyingStars((v) => !v)}
+        />
       </header>
 
-      {/* PRIMARY MASTER-DETAIL SPLIT WORKBENCH: 4x4 Chart (Left 7 cols) + Live Sticky Palace Decoder (Right 5 cols) */}
+      {/* PRIMARY MASTER-DETAIL SPLIT WORKBENCH */}
       <div id="ziwei-chart-stage" className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
-        {/* LEFT COLUMN (7 cols): Quick-Jump Rail + 4x4 Square Chart */}
+        {/* LEFT COLUMN (7 cols): 4x4 Chart */}
         <div className="xl:col-span-7 space-y-2.5 min-w-0">
-          {/* VIEW A: Zero-Horizontal-Scroll 4x4 Traditional Square Chart */}
           <div
             className={`${
               mobileView === "cards" ? "hidden md:block" : "block"
             } antique-frame rounded-xl p-1.5 sm:p-3`}
           >
             <div className="relative">
-              {/* Animated SanFang SiZheng Vector Overlay strictly inside Center 2x2 Palace (z-30: never occluded by cells or buttons) */}
               {sanFangLines && (
                 <svg
                   viewBox="0 0 100 100"
@@ -659,23 +505,21 @@ export function ZiWeiGrid({
                           />
                         );
                       })}
-                  {showFlyingStars &&
-                    flyingStarData.summary.some((item) => item.isSelf) && (
-                      <circle
-                        cx={sanFangLines.aSelf.x}
-                        cy={sanFangLines.aSelf.y}
-                        r={3.2}
-                        fill="none"
-                        stroke="var(--accent-gold)"
-                        strokeWidth="0.65"
-                        strokeDasharray="1.4 1.0"
-                        strokeOpacity="0.88"
-                      />
-                    )}
+                  {showFlyingStars && flyingStarData.summary.some((item) => item.isSelf) && (
+                    <circle
+                      cx={sanFangLines.aSelf.x}
+                      cy={sanFangLines.aSelf.y}
+                      r={3.2}
+                      fill="none"
+                      stroke="var(--accent-gold)"
+                      strokeWidth="0.65"
+                      strokeDasharray="1.4 1.0"
+                      strokeOpacity="0.88"
+                    />
+                  )}
                 </svg>
               )}
 
-              {/* True 4x4 Classical 12-Palace Grid */}
               <div className="grid grid-cols-[repeat(4,minmax(0,1fr))] gap-1 sm:gap-2">
                 {["巳", "午", "未", "申"].map((br) => {
                   const p = byBranch.get(br);
@@ -684,147 +528,16 @@ export function ZiWeiGrid({
 
                 {byBranch.get("辰") && renderCell(byBranch.get("辰")!)}
 
-                {/* Center 2x2 Palace: Classical Medallion with Radial Pressure Gauge */}
-                <div className="col-span-2 row-span-2 surface-card rounded-lg sm:rounded-xl p-2 sm:p-3.5 flex flex-col justify-between gap-1.5 sm:gap-2 border border-[var(--accent-gold)]/55 relative z-10">
-                  <span className="pointer-events-none absolute top-1 left-1 w-2.5 h-2.5 border-t-2 border-l-2 border-[var(--accent-gold)]/45 rounded-tl-xs" />
-                  <span className="pointer-events-none absolute top-1 right-1 w-2.5 h-2.5 border-t-2 border-r-2 border-[var(--accent-gold)]/45 rounded-tr-xs" />
-                  <span className="pointer-events-none absolute bottom-1 left-1 w-2.5 h-2.5 border-b-2 border-l-2 border-[var(--accent-gold)]/45 rounded-bl-xs" />
-                  <span className="pointer-events-none absolute bottom-1 right-1 w-2.5 h-2.5 border-b-2 border-r-2 border-[var(--accent-gold)]/45 rounded-br-xs" />
-
-                  <div className="flex items-start justify-between gap-1.5">
-                    <div className="space-y-0.5 min-w-0">
-                      <div className="text-[11.5px] sm:text-xs tone-gold font-semibold flex items-center gap-1 leading-snug">
-                        <Compass className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
-                        <span>
-                          {plateMode === "earth" ? "地盤" : plateMode === "human" ? "人盤" : "天盤"} · {layerMode === "natal" ? "本命原局" : layerMode === "decadal" ? "大限疊宮" : `${ziwei.targetYearInfo.year}流年`}
-                        </span>
-                      </div>
-                      <div className="text-[11.5px] text-[var(--text-muted)] leading-snug break-words">
-                        {ziwei.lunarDate}
-                      </div>
-                      <div className="hidden sm:block text-[11.5px] text-[var(--text-muted)] leading-snug break-words">
-                        干支：{ziwei.chineseDate}
-                      </div>
-                      <div className="text-[11.5px] leading-snug pt-0.5 flex flex-wrap gap-x-2 gap-y-0.5">
-                        <span>
-                          大限：<strong className="tone-gold">{ziwei.targetYearInfo.decadalPalace}</strong>
-                        </span>
-                        <span>
-                          流年：<strong className="tone-cinnabar">{ziwei.targetYearInfo.yearlyPalace}</strong>
-                        </span>
-                      </div>
-                    </div>
-
-                    {/* Desktop / Tablet Semi-Circle Pressure Gauge SVG */}
-                    <div className="hidden sm:flex flex-col items-center shrink-0">
-                      <svg viewBox="0 0 96 56" className="w-[84px] h-[50px] select-none" aria-label="流年壓力儀表盤">
-                        <path
-                          d="M 10 48 A 38 38 0 0 1 86 48"
-                          fill="none"
-                          stroke="var(--bg-track)"
-                          strokeWidth="7"
-                          strokeLinecap="round"
-                        />
-                        <path
-                          d="M 10 48 A 38 38 0 0 1 86 48"
-                          fill="none"
-                          stroke={gaugeColor}
-                          strokeWidth="7"
-                          strokeLinecap="round"
-                          strokeDasharray={gaugeCirc}
-                          strokeDashoffset={gaugeOffset}
-                          style={{ transition: "stroke-dashoffset 0.8s cubic-bezier(0.22,1,0.36,1)" }}
-                        />
-                        <text x="48" y="40" textAnchor="middle" fontSize="14" fontFamily="monospace" fontWeight="bold" fill={gaugeColor}>
-                          {pressure}
-                        </text>
-                        <text x="48" y="52" textAnchor="middle" fontSize="8" fill="var(--text-muted)">
-                          流年壓力
-                        </text>
-                      </svg>
-                    </div>
-                  </div>
-
-                  {/* Mobile Compact Pressure Bar */}
-                  <div className="sm:hidden space-y-1">
-                    <div className="flex justify-between items-center text-[11.5px] leading-snug">
-                      <span className="text-[var(--text-muted)]">{ziwei.targetYearInfo.year}壓力</span>
-                      <span className={`font-mono font-bold ${pressure >= 65 ? "tone-cinnabar" : "tone-jade"}`}>
-                        {pressure}/100
-                      </span>
-                    </div>
-                    <div className="h-1.5 rounded-full bar-track overflow-hidden">
-                      <div
-                        className="h-full rounded-full animate-bar-reveal"
-                        style={{ width: `${pressure}%`, backgroundColor: gaugeColor }}
-                      />
-                    </div>
-                  </div>
-
-                  {/* Patterns live in the chart heart; tap to open the drawer below */}
-                  {ziwei.patternBadges.length > 0 && (
-                    <button
-                      type="button"
-                      aria-expanded={patternsOpen}
-                      onClick={() => setPatternsOpen((v) => !v)}
-                      className="w-full min-h-[40px] rounded-lg surface-elevated border border-[var(--accent-gold)]/40 px-2 py-1.5 text-center cursor-pointer touch-manipulation"
-                    >
-                      <span className="block font-serif-editorial text-[13px] sm:text-sm font-medium tone-gold leading-snug">
-                        {ziwei.patternBadges[0]}
-                      </span>
-                      <span className="block text-[11.5px] text-[var(--text-muted)] leading-snug">
-                        共 {ziwei.patternBadges.length} 個格局 · 點開 {patternsOpen ? "▴" : "▾"}
-                      </span>
-                    </button>
-                  )}
-
-                  {/* Mobile Quick Trigger to Open Palace Bottom Sheet */}
-                  <button
-                    type="button"
-                    onClick={() => setSheetOpen(true)}
-                    className="md:hidden w-full py-1 px-1.5 rounded-md pill-cinnabar text-[11.5px] font-semibold text-center cursor-pointer active:scale-95 leading-snug"
-                  >
-                    詳看【{shortPalaceLabel(activePalace.name)}】▸
-                  </button>
-
-                  <div className="hidden md:flex flex-wrap items-center justify-between gap-1 text-[11.5px] leading-snug px-2 py-1 rounded-lg surface-elevated text-[var(--text-muted)]">
-                    <span className="truncate">
-                      身宮 <strong className="tone-gold">{ziwei.shenPalaceName}</strong>
-                      {(() => {
-                        const ly = ziwei.palaces.find((p) => p.isOriginalPalace);
-                        return ly ? (
-                          <span className="ml-1.5 text-[var(--text-muted)]">
-                            ・來因 <strong className="tone-cinnabar">{ly.name}</strong>
-                          </span>
-                        ) : null;
-                      })()}
-                    </span>
-                    <span className="flex items-center gap-2 shrink-0 ml-2">
-                      {(() => {
-                        const ly = ziwei.palaces.find((p) => p.isOriginalPalace);
-                        return ly ? (
-                          <button
-                            type="button"
-                            onClick={() => setActiveIdx(ly.index)}
-                            className="tone-gold font-bold hover:underline cursor-pointer"
-                          >
-                            來因 ▸
-                          </button>
-                        ) : null;
-                      })()}
-                      <button
-                        type="button"
-                        onClick={() => {
-                          const shen = ziwei.palaces.find((p) => p.isBodyPalace);
-                          if (shen) setActiveIdx(shen.index);
-                        }}
-                        className="tone-cinnabar font-bold hover:underline cursor-pointer"
-                      >
-                        身宮 ▸
-                      </button>
-                    </span>
-                  </div>
-                </div>
+                <ZiWeiCenterMedallion
+                  ziwei={ziwei}
+                  plateMode={plateMode}
+                  layerMode={layerMode}
+                  activePalaceName={activePalace.name}
+                  patternsOpen={patternsOpen}
+                  onTogglePatterns={() => setPatternsOpen((v) => !v)}
+                  onOpenSheet={() => setSheetOpen(true)}
+                  onSelectPalace={setActiveIdx}
+                />
 
                 {byBranch.get("酉") && renderCell(byBranch.get("酉")!)}
                 {byBranch.get("卯") && renderCell(byBranch.get("卯")!)}
@@ -837,41 +550,39 @@ export function ZiWeiGrid({
               </div>
             </div>
 
-            {/* Compact Legend Bar under 4x4 Chart */}
-            <div className="mt-2 pt-2 border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-muted)] px-1">
-              <div className="flex flex-wrap items-center gap-2.5">
-                <span className="flex items-center gap-1">
-                  <span className="w-2.5 h-2.5 rounded-sm bg-[var(--accent-cinnabar)] inline-block" />
-                  本宮
-                </span>
-                <span className="flex items-center gap-1">
-                  <span className="w-2.5 h-2.5 rounded-sm border border-dashed border-[var(--accent-gold)] inline-block" />
-                  對宮
-                </span>
-                <span className="flex items-center gap-1">
-                  <span className="w-2.5 h-2.5 rounded-sm bg-[var(--accent-cyan-bg)] border border-[var(--accent-cyan)] inline-block" />
-                  三合
-                </span>
-                <span className="flex items-center gap-1">
-                  <span className="px-1 rounded pill-jade font-bold">祿</span>
-                  <span className="px-1 rounded pill-gold font-bold">權</span>
-                  <span className="px-1 rounded pill-indigo font-bold">科</span>
-                  <span className="px-1 rounded pill-cinnabar font-bold">忌</span>
-                </span>
-                <span className="flex items-center gap-1.5 pl-1 border-l border-[var(--border-subtle)]">
-                  <span className="tone-jade font-bold">■ 吉輔／貴人</span>
-                  <span className="tone-cinnabar font-bold">■ 桃花／六煞</span>
-                  <span className="tone-gold font-bold">■ 才藝</span>
-                  <span className="px-1 rounded pill-gold font-bold">來因</span>
-                </span>
-              </div>
+            {/* Compact Legend Bar */}
+            <div className="mt-2 pt-2 border-t border-[var(--border-subtle)] flex flex-wrap items-center gap-2.5 text-xs text-[var(--text-muted)] px-1">
+              <span className="flex items-center gap-1">
+                <span className="w-2.5 h-2.5 rounded-sm bg-[var(--accent-cinnabar)] inline-block" />
+                本宮
+              </span>
+              <span className="flex items-center gap-1">
+                <span className="w-2.5 h-2.5 rounded-sm border border-dashed border-[var(--accent-gold)] inline-block" />
+                對宮
+              </span>
+              <span className="flex items-center gap-1">
+                <span className="w-2.5 h-2.5 rounded-sm bg-[var(--accent-cyan-bg)] border border-[var(--accent-cyan)] inline-block" />
+                三合
+              </span>
+              <span className="flex items-center gap-1">
+                <span className="px-1 rounded pill-jade font-bold">祿</span>
+                <span className="px-1 rounded pill-gold font-bold">權</span>
+                <span className="px-1 rounded pill-indigo font-bold">科</span>
+                <span className="px-1 rounded pill-cinnabar font-bold">忌</span>
+              </span>
+              <span className="flex items-center gap-1.5 pl-1 border-l border-[var(--border-subtle)]">
+                <span className="tone-jade font-bold">吉輔</span>
+                <span className="tone-cinnabar font-bold">桃花／六煞</span>
+                <span className="tone-gold font-bold">才藝</span>
+                <span className="px-1 rounded pill-gold font-bold">來因</span>
+              </span>
             </div>
           </div>
 
-          {/* SiHua in one line under the chart; pattern drawer folds open here */}
-          <div className="space-y-2.5 pt-1">
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[13px]">
-              <span className="font-serif-editorial font-semibold tone-gold">四化</span>
+          {/* Natal & Yearly SiHua Strip */}
+          <div className="space-y-2 pt-1">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px]">
+              <span className="font-serif-editorial font-semibold tone-gold">本命四化</span>
               {ziwei.siHuaSummary.map((sh) => (
                 <button
                   key={`${sh.mutagen}-${sh.star}`}
@@ -883,14 +594,24 @@ export function ZiWeiGrid({
                   className="inline-flex min-h-[40px] items-center gap-1 cursor-pointer touch-manipulation hover:underline"
                   title={`點擊跳至${normalizePalaceKey(sh.palace)}`}
                 >
-                  <span className={`px-1 rounded text-xs font-semibold ${SIHUA_BADGE[sh.mutagen] || "pill-cinnabar"}`}>{sh.mutagen}</span>
+                  <span
+                    className={`px-1 rounded text-xs font-semibold ${
+                      SIHUA_BADGE[sh.mutagen] || "pill-cinnabar"
+                    }`}
+                  >
+                    {sh.mutagen}
+                  </span>
                   <span className="font-semibold">{sh.star}</span>
-                  <span className="text-xs text-[var(--text-muted)]">·{shortPalaceLabel(sh.palace)}</span>
+                  <span className="text-xs text-[var(--text-muted)]">
+                    ·{shortPalaceLabel(sh.palace)}
+                  </span>
                 </button>
               ))}
             </div>
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[13px]">
-              <span className="font-serif-editorial font-semibold tone-cinnabar">{ziwei.targetYearInfo.year}流年四化</span>
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px]">
+              <span className="font-serif-editorial font-semibold tone-cinnabar">
+                {ziwei.targetYearInfo.year}流年四化
+              </span>
               {ziwei.targetYearInfo.yearlyMutagens.map((raw) => {
                 const match = raw.match(/^(.+?)化([祿權科忌])$/);
                 const star = match?.[1] || raw;
@@ -903,7 +624,15 @@ export function ZiWeiGrid({
                     className="inline-flex min-h-[40px] items-center gap-1 cursor-pointer touch-manipulation hover:underline"
                   >
                     <span className="font-semibold">{star}</span>
-                    {mut && <span className={`px-1 rounded text-xs font-semibold ${SIHUA_BADGE[mut] || "pill-cinnabar"}`}>{mut}</span>}
+                    {mut && (
+                      <span
+                        className={`px-1 rounded text-xs font-semibold ${
+                          SIHUA_BADGE[mut] || "pill-cinnabar"
+                        }`}
+                      >
+                        {mut}
+                      </span>
+                    )}
                   </button>
                 );
               })}
@@ -919,7 +648,9 @@ export function ZiWeiGrid({
                         key={b}
                         type="button"
                         onClick={() => setSelectedPatternName(isOpen ? null : b)}
-                        className={`min-h-[40px] text-xs px-3 rounded-full font-semibold transition-colors cursor-pointer touch-manipulation flex items-center gap-1 ${isOpen ? "btn-imperial" : "btn-secondary"}`}
+                        className={`min-h-[40px] text-xs px-3 rounded-full font-semibold transition-colors cursor-pointer touch-manipulation flex items-center gap-1 ${
+                          isOpen ? "btn-imperial" : "btn-secondary"
+                        }`}
                       >
                         <Sparkles className={`w-3 h-3 ${isOpen ? "" : "tone-brand"}`} />
                         {b}
@@ -930,8 +661,14 @@ export function ZiWeiGrid({
                 {selectedPatternName && (
                   <div className="surface-elevated rounded-xl p-3 border-l-2 border-[var(--accent-brand)] text-xs space-y-1.5">
                     <div className="flex items-center justify-between gap-2">
-                      <strong className="font-serif-editorial text-sm tone-brand">格局詳解：{selectedPatternName}</strong>
-                      <button type="button" onClick={() => setSelectedPatternName(null)} className="min-h-[40px] px-2 text-xs text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer touch-manipulation">
+                      <strong className="font-serif-editorial text-sm tone-brand">
+                        格局詳解：{selectedPatternName}
+                      </strong>
+                      <button
+                        type="button"
+                        onClick={() => setSelectedPatternName(null)}
+                        className="min-h-[40px] px-2 text-xs text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer touch-manipulation"
+                      >
                         收合 ✕
                       </button>
                     </div>
@@ -943,7 +680,7 @@ export function ZiWeiGrid({
                         </div>
                         <p className="leading-relaxed">{matchedPatternInfo.meaning}</p>
                         <div className="text-xs tone-jade font-medium">
-                          <strong>▸ 實戰策略：</strong>
+                          <strong>實戰策略：</strong>
                           {matchedPatternInfo.advice}
                         </div>
                       </>
@@ -958,7 +695,6 @@ export function ZiWeiGrid({
             )}
           </div>
 
-          {/* VIEW B: Mobile 2-Column Large Cards */}
           {mobileView === "cards" && (
             <div className="md:hidden grid grid-cols-2 gap-2.5">
               {ziwei.palaces.map((p) => (
@@ -984,47 +720,63 @@ export function ZiWeiGrid({
           )}
         </div>
 
-        {/* RIGHT COLUMN (5 cols): Sticky Live Contextual Palace Inspector */}
-        <div className="xl:col-span-5 xl:sticky xl:top-20 surface-card rounded-xl p-4 sm:p-5 border border-[var(--accent-gold)]/55 transition-colors duration-200 min-w-0">
-          <div key={`inline-inner-${activePalace.index}`} className="animate-scroll-reveal">
-            <ZiWeiPalaceInspector
-              ziwei={ziwei}
-              activePalace={activePalace}
-              sanFangIndices={sanFangIndices}
-              decadalMingIdx={decadalMingIdx}
-              yearlyMingIdx={yearlyMingIdx}
-              isSheet={false}
-              showAllAdjectives={showAllAdjectives}
-              inspectedAdjStar={inspectedAdjStar}
-              onToggleShowAllAdjectives={() => setShowAllAdjectives((v) => !v)}
-              onInspectAdjStar={setInspectedAdjStar}
-              onSelectPalace={setActiveIdx}
-              onStepPalace={handleStepPalace}
-            />
+        {/* RIGHT COLUMN (5 cols): Sticky Live Palace Inspector */}
+        {!sheetOpen && (
+          <div className="xl:col-span-5 xl:sticky xl:top-20 surface-card rounded-xl p-4 sm:p-5 border border-[var(--accent-gold)]/55 transition-colors duration-200 min-w-0">
+            <div key={`inline-inner-${activePalace.index}`} className="animate-scroll-reveal">
+              <ZiWeiPalaceInspector
+                ziwei={ziwei}
+                activePalace={activePalace}
+                sanFangIndices={sanFangIndices}
+                decadalMingIdx={decadalMingIdx}
+                yearlyMingIdx={yearlyMingIdx}
+                isSheet={false}
+                showAllAdjectives={showAllAdjectives}
+                inspectedAdjStar={inspectedAdjStar}
+                flyingMaster={flyingMaster}
+                dualStarAudit={dualStarAudit}
+                activeMonthSlot={activeMonthSlot}
+                activeDecadalOverride={activeDecadalOverride}
+                onToggleShowAllAdjectives={() => setShowAllAdjectives((v) => !v)}
+                onInspectAdjStar={setInspectedAdjStar}
+                onSelectPalace={setActiveIdx}
+                onStepPalace={handleStepPalace}
+              />
+            </div>
           </div>
-        </div>
+        )}
       </div>
 
-      {/* WHOLE-CHART STRUCTURAL POSTURE & 3-AXIS DIAGNOSTIC SUMMARY */}
-      <ZiWeiChartPostureCard ziwei={ziwei} onSelectPalace={jumpToPalaceAndFocus} />
+      {/* WHOLE-CHART STRUCTURAL POSTURE */}
+      <ZiWeiChartPostureCard
+        ziwei={ziwei}
+        flyingMaster={flyingMaster}
+        onSelectPalace={jumpToPalaceAndFocus}
+      />
 
-      {/* UNIFIED 3-TAB DEEP ZIWEI RESEARCH WORKBENCH (Zero Redundancy, Clean IA) */}
+      {/* LAZY-LOADED 4-TAB DEEP RESEARCH WORKBENCH */}
       <ZiWeiClassicsAndSiHuaSection
         ziwei={ziwei}
         tier={tier}
         mingIdx={mingIdx}
         decadalMingIdx={decadalMingIdx}
+        flyingMaster={flyingMaster}
+        dualStarAudit={dualStarAudit}
         onUpgradeClick={onUpgradeClick}
         onJumpToPalaceAndFocus={jumpToPalaceAndFocus}
       />
 
-      {/* Multi-Year Triple-Ji Overlap Stress Heatmap & Borrowed-Star Decay Diagnostic */}
-      <ZiWeiStressHeatmapSection birthInput={birthInput} targetYear={targetYear} />
+      {/* UNIFIED TIMING HUB (Monthly Horoscope + Multi-Year Stress Heatmap) */}
+      <ZiWeiTimingHub
+        ziwei={ziwei}
+        birthInput={birthInput}
+        targetYear={targetYear}
+        gender={birthInput?.gender ?? "male"}
+        activeMonthNumber={activeMonthSlot?.month ?? null}
+        onSelectPalace={jumpToPalaceAndFocus}
+        onSelectMonthSlot={setActiveMonthSlot}
+      />
 
-      {/* 12-Month Horoscope Timeline, Small Limit, Dynamic Flow Stars & School Comparison */}
-      <ZiWeiMonthlyHoroscopeCard ziwei={ziwei} onSelectPalace={(idx) => setActiveIdx(idx)} />
-
-      {/* Four-School Side-by-Side Comparison Library (Lazy via /api/kb?section=schools&system=ziwei) */}
       <MultiSchoolCompareCard
         system="ziwei"
         highlightKeywords={[
@@ -1033,7 +785,7 @@ export function ZiWeiGrid({
         ]}
       />
 
-      {/* Mobile Native-Style Bottom Sheet Drawer (Portaled directly to document.body) */}
+      {/* Mobile Bottom Sheet Drawer */}
       {mounted &&
         sheetOpen &&
         createPortal(
@@ -1062,6 +814,10 @@ export function ZiWeiGrid({
                 isSheet={true}
                 showAllAdjectives={showAllAdjectives}
                 inspectedAdjStar={inspectedAdjStar}
+                flyingMaster={flyingMaster}
+                dualStarAudit={dualStarAudit}
+                activeMonthSlot={activeMonthSlot}
+                activeDecadalOverride={activeDecadalOverride}
                 onToggleShowAllAdjectives={() => setShowAllAdjectives((v) => !v)}
                 onInspectAdjStar={setInspectedAdjStar}
                 onSelectPalace={setActiveIdx}

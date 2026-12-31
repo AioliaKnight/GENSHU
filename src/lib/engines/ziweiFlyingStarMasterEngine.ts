@@ -4,6 +4,7 @@ import {
   ZIWEI_SIHUA_ZHONGZHOU,
 } from "@/lib/engines/classicalConstants";
 import { STEMS } from "@/lib/utils/ganZhiCore";
+import { findHiddenPartnerPalace } from "@/lib/data/ziweiXuanWeiCanonDB";
 
 export type ZiWeiMutagenKey = "祿" | "權" | "科" | "忌";
 
@@ -41,12 +42,49 @@ export interface ZiWeiLayeredOverlayItem {
   reading: string;
 }
 
+export interface ZiWeiHiddenPartnerInsight {
+  palaceIndex: number;
+  palaceName: string;
+  palaceBranch: string;
+  partnerIndex: number;
+  partnerName: string;
+  partnerBranch: string;
+  relationTag: "科明祿暗" | "明祿暗祿" | "暗合飛祿" | "暗合牽動" | "暗合呼應";
+  note: string;
+}
+
+export interface ZiWeiTwoHopLeg {
+  fromPalaceIndex: number;
+  fromPalaceName: string;
+  mutagen: ZiWeiMutagenKey;
+  star: string;
+  toPalaceIndex: number;
+  toPalaceName: string;
+  clashPalaceName?: string;
+}
+
+export interface ZiWeiTwoHopChainItem {
+  palaceIndex: number;
+  palaceName: string;
+  palaceStem: string;
+  luToJi: {
+    steps: ZiWeiTwoHopLeg[];
+    summary: string;
+  } | null;
+  jiToJi: {
+    steps: ZiWeiTwoHopLeg[];
+    summary: string;
+  } | null;
+}
+
 export interface ZiWeiFlyingStarMasterReport {
   outwardSelfHua: ZiWeiSelfHuaItem[];
   inwardSelfHua: ZiWeiSelfHuaItem[];
   luJiClashes: ZiWeiLuJiClashItem[];
   doubleJiBrackets: ZiWeiDoubleJiBracketItem[];
   layeredOverlays: ZiWeiLayeredOverlayItem[];
+  hiddenPartners: ZiWeiHiddenPartnerInsight[];
+  twoHopChains: ZiWeiTwoHopChainItem[];
   triSquareLines: string[];
   decadalOverlayNote: string;
   summaryLine: string;
@@ -72,7 +110,7 @@ const PALACE_ARENA_MAP: Record<string, PalaceArenaProfile> = {
     outwardLu: "處事隨和開朗、不愛計較小節，但容易答應太多或對自身優勢過於隨緣，宜設定長期核心目標鎖住累積。",
     outwardQuan: "面對壓力時主導欲與抗衡力立刻啟動，執行果決但須防在細節上過度堅持己見。",
     outwardKe: "自帶危機公關與自我修復感，遇到突發狀況能靠體面、邏輯與專業形象穩住局面。",
-    outwardJi: "內在自我要求高且容易反覆檢視決策，常在「想做好」與「怕失誤」之間內耗，宜用清單與截止日定錨。",
+    outwardJi: "內在自我要求高且容易反覆檢視決策，常在「想做好」與「怕失誤」之間反覆消耗心力，宜用清單與截止日定錨。",
     inwardLu: "外出拓展或外部合作主動把機會與好感推向自己，越走進人群越容易收穫實質紅利。",
     inwardQuan: "外部環境與對手期待反推你扛起主導位，越具挑戰的任務越能激發你的掌權實力。",
     inwardKe: "外界口碑與貴人背書持續為個人品牌加分，適合透過公開發表或專業證照建立信任。",
@@ -284,6 +322,8 @@ export function analyzeZiWeiFlyingStarMaster(ziwei: ZiWeiResult): ZiWeiFlyingSta
       luJiClashes: [],
       doubleJiBrackets: [],
       layeredOverlays: [],
+      hiddenPartners: [],
+      twoHopChains: [],
       triSquareLines: [],
       decadalOverlayNote: "十二宮資料尚未完整，暫無大限與流年疊宮分析。",
       summaryLine: "十二宮資料尚未完整，暫無飛星自化診斷。",
@@ -527,7 +567,138 @@ export function analyzeZiWeiFlyingStarMaster(ziwei: ZiWeiResult): ZiWeiFlyingSta
     }
   }
 
-  const summaryLine = `全盤檢出離心自化 ${outwardSelfHua.length} 組、向心自化 ${inwardSelfHua.length} 組、祿忌交戰 ${luJiClashes.length} 處、雙忌夾宮 ${doubleJiBrackets.length} 處，${targetYear} 年三代疊宮交會 ${layeredOverlays.length} 處。`;
+  // 6. Hidden Partner Palaces (六合暗合宮連動：科明祿暗 / 明祿暗祿 / 暗合飛祿 / 暗合牽動)
+  const hiddenPartners: ZiWeiHiddenPartnerInsight[] = palaces.map((p, idx) => {
+    const partner = findHiddenPartnerPalace(palaces, idx) || palaces[(idx + 11) % 12];
+    const pTitle = normalizePalaceTitle(p.name);
+    const partnerTitle = normalizePalaceTitle(partner.name);
+    const pStars = getPalaceStarNames(p);
+    const partnerStars = getPalaceStarNames(partner);
+    const selfHasKe = [...(p.majorStars || []).filter((s) => !s.borrowed), ...(p.minorStars || [])].some(
+      (s) => s.mutagen === "科"
+    );
+    const selfHasLu =
+      pStars.has("祿存") ||
+      [...(p.majorStars || []).filter((s) => !s.borrowed), ...(p.minorStars || [])].some(
+        (s) => s.mutagen === "祿"
+      );
+    const partnerHasLu =
+      partnerStars.has("祿存") ||
+      [...(partner.majorStars || []).filter((s) => !s.borrowed), ...(partner.minorStars || [])].some(
+        (s) => s.mutagen === "祿"
+      );
+    const partnerHasJi = [
+      ...(partner.majorStars || []).filter((s) => !s.borrowed),
+      ...(partner.minorStars || []),
+    ].some((s) => s.mutagen === "忌");
+    const partnerLuStar = TEN_STEM_SIHUA[partner.heavenlyStem]?.[0];
+    const partnerFliesLuIn = Boolean(partnerLuStar && pStars.has(partnerLuStar));
+
+    let relationTag: ZiWeiHiddenPartnerInsight["relationTag"] = "暗合呼應";
+    let note = `${pTitle}與${partnerTitle}（${p.earthlyBranch}${partner.earthlyBranch}六合）暗中牽動，處理表面課題時可順帶檢視${partnerTitle}狀態。`;
+    if (selfHasKe && partnerHasLu) {
+      relationTag = "科明祿暗";
+      note = `構成「科明祿暗」：${pTitle}檯面累積專業口碑，暗合${partnerTitle}藏著實質資源與私下貴人引薦。`;
+    } else if (selfHasLu && partnerHasLu) {
+      relationTag = "明祿暗祿";
+      note = `構成「明祿暗祿」：${pTitle}與暗合${partnerTitle}皆見祿星，明暗雙線彼此補氣，宜同步顧穩兩邊現金與人脈。`;
+    } else if (partnerFliesLuIn) {
+      relationTag = "暗合飛祿";
+      note = `暗合${partnerTitle}（${partner.heavenlyStem}干）暗飛${partnerLuStar}化祿入${pTitle}，常有低調而持續的隱性支援。`;
+    } else if (partnerHasJi) {
+      relationTag = "暗合牽動";
+      note = `暗合${partnerTitle}帶生年化忌，該處的壓力或執念容易在私下影響${pTitle}判斷，提前梳理界線最省力。`;
+    }
+
+    return {
+      palaceIndex: p.index,
+      palaceName: pTitle,
+      palaceBranch: p.earthlyBranch,
+      partnerIndex: partner.index,
+      partnerName: partnerTitle,
+      partnerBranch: partner.earthlyBranch,
+      relationTag,
+      note,
+    };
+  });
+
+  // 7. Liang Ruo-Yu Style 2-Hop Flying-Star Graph Chains (祿轉忌歸藏 × 忌轉忌連鎖，含防環 visited 保護)
+  const buildLeg = (
+    fromP: ZiWeiPalaceView,
+    mutagen: ZiWeiMutagenKey
+  ): ZiWeiTwoHopLeg | null => {
+    const tuple = TEN_STEM_SIHUA[fromP.heavenlyStem];
+    if (!tuple) return null;
+    const mIdx = MUTAGEN_ORDER.indexOf(mutagen);
+    const starName = tuple[mIdx];
+    const targetIdx = findStarPalaceIndex(palaces, starName);
+    if (targetIdx < 0) return null;
+    const targetP = palaces[targetIdx];
+    const clashP = mutagen === "忌" ? palaces[(targetIdx + 6) % 12] : null;
+    return {
+      fromPalaceIndex: fromP.index,
+      fromPalaceName: normalizePalaceTitle(fromP.name),
+      mutagen,
+      star: starName,
+      toPalaceIndex: targetP.index,
+      toPalaceName: normalizePalaceTitle(targetP.name),
+      clashPalaceName: clashP ? normalizePalaceTitle(clashP.name) : undefined,
+    };
+  };
+
+  const twoHopChains: ZiWeiTwoHopChainItem[] = palaces.map((p) => {
+    const pTitle = normalizePalaceTitle(p.name);
+    const luStep1 = buildLeg(p, "祿");
+    let luToJi: ZiWeiTwoHopChainItem["luToJi"] = null;
+    if (luStep1) {
+      const visited = new Set<number>([p.index]);
+      const steps: ZiWeiTwoHopLeg[] = [luStep1];
+      const midP = palaces[luStep1.toPalaceIndex];
+      if (midP && !visited.has(midP.index)) {
+        visited.add(midP.index);
+        const luStep2 = buildLeg(midP, "忌");
+        if (luStep2) steps.push(luStep2);
+      }
+      const last = steps[steps.length - 1];
+      const summary =
+        steps.length === 2
+          ? `${pTitle}的機會由【${luStep1.toPalaceName}】（${luStep1.star}祿）帶動，再經轉化落歸【${last.toPalaceName}】（${last.star}忌${last.clashPalaceName ? `，沖${last.clashPalaceName}` : ""}）；資源多半沉澱於此，亦須留意對宮波動。`
+          : `${pTitle}化祿入本宮【${luStep1.toPalaceName}】（${luStep1.star}自化祿），機會當下顯現宜即時鎖定收成，避免白白發散。`;
+      luToJi = { steps, summary };
+    }
+
+    const jiStep1 = buildLeg(p, "忌");
+    let jiToJi: ZiWeiTwoHopChainItem["jiToJi"] = null;
+    if (jiStep1) {
+      const visited = new Set<number>([p.index]);
+      const steps: ZiWeiTwoHopLeg[] = [jiStep1];
+      const midP = palaces[jiStep1.toPalaceIndex];
+      if (midP && !visited.has(midP.index)) {
+        visited.add(midP.index);
+        const jiStep2 = buildLeg(midP, "忌");
+        if (jiStep2) steps.push(jiStep2);
+      }
+      const last = steps[steps.length - 1];
+      const summary =
+        steps.length === 2
+          ? `${pTitle}若在【${jiStep1.toPalaceName}】（${jiStep1.star}忌）卡住，壓力常連鎖牽動【${last.toPalaceName}】（${last.star}忌${last.clashPalaceName ? `，沖${last.clashPalaceName}` : ""}）；提早穩住第一站就能截斷擴散。`
+          : `${pTitle}化忌返入本宮（${jiStep1.star}自化忌），課題多半由自身高標準或節奏反覆引發，設好停損線即可收斂。`;
+      jiToJi = { steps, summary };
+    }
+
+    return {
+      palaceIndex: p.index,
+      palaceName: pTitle,
+      palaceStem: p.heavenlyStem,
+      luToJi,
+      jiToJi,
+    };
+  });
+
+  const auspiciousHiddenCount = hiddenPartners.filter(
+    (h) => h.relationTag === "科明祿暗" || h.relationTag === "明祿暗祿" || h.relationTag === "暗合飛祿"
+  ).length;
+  const summaryLine = `全盤檢出離心自化 ${outwardSelfHua.length} 組、向心自化 ${inwardSelfHua.length} 組、祿忌交戰 ${luJiClashes.length} 處、雙忌夾宮 ${doubleJiBrackets.length} 處、暗合祿助 ${auspiciousHiddenCount} 處，${targetYear} 年三代疊宮交會 ${layeredOverlays.length} 處。`;
 
   return {
     outwardSelfHua,
@@ -535,6 +706,8 @@ export function analyzeZiWeiFlyingStarMaster(ziwei: ZiWeiResult): ZiWeiFlyingSta
     luJiClashes,
     doubleJiBrackets,
     layeredOverlays,
+    hiddenPartners,
+    twoHopChains,
     triSquareLines,
     decadalOverlayNote,
     summaryLine,

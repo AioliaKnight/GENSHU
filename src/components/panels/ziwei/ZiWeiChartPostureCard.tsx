@@ -4,17 +4,23 @@ import React, { useMemo } from "react";
 import { Compass, Layers, Sparkles, Target } from "lucide-react";
 import type { ZiWeiResult } from "@/lib/types";
 import { analyzeZiWeiChartPosture } from "@/lib/engines/ziweiChartPostureEngine";
+import type { ZiWeiFlyingStarMasterReport } from "@/lib/engines/ziweiFlyingStarMasterEngine";
 import Link from "next/link";
 import { evaluateZiWei83Patterns } from "@/lib/data/ziwei83PatternsDB";
 
 export function ZiWeiChartPostureCard({
   ziwei,
+  flyingMaster,
   onSelectPalace,
 }: {
   ziwei: ZiWeiResult;
+  flyingMaster?: ZiWeiFlyingStarMasterReport;
   onSelectPalace: (palaceIdx: number) => void;
 }) {
-  const posture = useMemo(() => analyzeZiWeiChartPosture(ziwei), [ziwei]);
+  const posture = useMemo(
+    () => analyzeZiWeiChartPosture(ziwei, flyingMaster),
+    [ziwei, flyingMaster]
+  );
   const matchedPatterns83 = useMemo(() => evaluateZiWei83Patterns(ziwei).slice(0, 4), [ziwei]);
 
   const stancePill =
@@ -56,7 +62,7 @@ export function ZiWeiChartPostureCard({
             <button
               type="button"
               onClick={() => onSelectPalace(posture.laiYinPalace!.index)}
-              className="tag-slip pill-cinnabar font-bold cursor-pointer hover:opacity-85 active:scale-95"
+              className="min-h-[40px] px-3 tag-slip pill-cinnabar font-bold cursor-pointer touch-manipulation hover:opacity-85 active:scale-95"
               title="點擊跳轉至欽天四化來因宮"
             >
               來因宮・{posture.laiYinPalace.palaceName}（{posture.laiYinPalace.stemBranch}）
@@ -160,14 +166,14 @@ export function ZiWeiChartPostureCard({
                   <button
                     type="button"
                     onClick={() => onSelectPalace(ax.palaceAIndex)}
-                    className="tag-slip btn-secondary cursor-pointer"
+                    className="min-h-[40px] px-3 tag-slip btn-secondary cursor-pointer touch-manipulation"
                   >
                     看{ax.palaceALabel}
                   </button>
                   <button
                     type="button"
                     onClick={() => onSelectPalace(ax.palaceBIndex)}
-                    className="tag-slip btn-secondary cursor-pointer"
+                    className="min-h-[40px] px-3 tag-slip btn-secondary cursor-pointer touch-manipulation"
                   >
                     看{ax.palaceBLabel}
                   </button>

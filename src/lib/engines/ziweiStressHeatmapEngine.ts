@@ -4,7 +4,7 @@
  * 空宮借星折減 0.70／0.50，並量化本命／大限／流年化忌疊沖；完全復用 calculateZiWei，零重複排盤。
  */
 
-import { calculateZiWei } from "@/lib/engines/ziweiEngine";
+import { calculateZiWei, calculateZiWeiMultiYearSnapshots } from "@/lib/engines/ziweiEngine";
 import type { BirthInput, ZiWeiPalaceView, ZiWeiResult } from "@/lib/types";
 import { round1 } from "@/lib/utils/mathCore";
 import { taipeiDateParts } from "@/lib/utils/taipeiTime";
@@ -97,17 +97,20 @@ export function calculateZiWeiStressHeatmap(
   const baseYear = options?.startYear ?? input.targetYear ?? taipeiDateParts().year;
   const spanYears = Math.min(10, Math.max(1, options?.spanYears ?? 5));
 
+  const years = Array.from({ length: spanYears }, (_, i) => baseYear + i);
+  const { snapshots } = calculateZiWeiMultiYearSnapshots(input, years);
+
   const yearlyHeatmap: YearlyStressCell[] = [];
   let firstChart: ZiWeiResult | null = null;
 
-  for (let i = 0; i < spanYears; i++) {
-    const year = baseYear + i;
-    const chart = calculateZiWei({ ...input, targetYear: year });
+  for (const { year, result: chart } of snapshots) {
     if (!firstChart) firstChart = chart;
 
     const natalJi = chart.siHuaSummary.find((s) => s.mutagen === "忌") || null;
     const yearlyMutagens = chart.targetYearInfo.yearlyMutagens || [];
-    const yearlyJiStar = yearlyMutagens[3] || null;
+    const yearlyJiStar = yearlyMutagens[3]
+      ? yearlyMutagens[3].replace(/化[祿權科忌]$/, "")
+      : null;
     const triggers: string[] = [];
     let overlapIndex = 0.5;
 

@@ -160,8 +160,12 @@ function buildZiWeiPlateSnapshot(
   const decadalIndex = scope.decadal.index;
   const yearlyPalace = palaces[yearlyIndex]?.name || "命宮";
   const decadalPalace = palaces[decadalIndex]?.name || "命宮";
-  const yearlyMutagens = scope.yearly.mutagen || [];
-  const decadalMutagens = scope.decadal.mutagen || [];
+  const decadalStem = palaces[decadalIndex]?.heavenlyStem || scope.decadal.heavenlyStem || "";
+  const schoolTable = resolveSiHuaTable(siHuaSchool);
+  const yearlyMutagens =
+    schoolTable[scope.yearly.heavenlyStem] ?? (scope.yearly.mutagen || []);
+  const decadalMutagens =
+    schoolTable[decadalStem] ?? (scope.decadal.mutagen || []);
 
   const findNativeStarPalace = (starName: string | undefined) =>
     starName
@@ -527,5 +531,70 @@ export function calculateZiWei(input: BirthInput, precomputedTrueSolar?: TrueSol
       human: humanSnap,
     },
     siHuaSchool,
+  };
+}
+
+/**
+ * 輕量跨年天盤快照（單次 TrueSolar + 單次 iztro 天盤實例重用，略過地盤／人盤）
+ * 專供跨年三忌熱力圖掃描使用，將 15–21 次完整星盤運算縮減為 1 次。
+ */
+export function calculateZiWeiMultiYearSnapshots(
+  input: BirthInput,
+  years: number[],
+  precomputedTrueSolar?: TrueSolarTimeResult
+): {
+  fiveElementsClass: string;
+  snapshots: Array<{ year: number; result: ZiWeiResult }>;
+} {
+  const siHuaSchool = input.siHuaSchool === "quanshu" ? "quanshu" : "zhongzhou";
+  const trueSolar =
+    precomputedTrueSolar ??
+    computeTrueSolarTime(
+      input.date,
+      input.time,
+      input.longitude ?? 120.0,
+      input.timezoneOffset ?? 8,
+      input.latitude,
+      input.timeConvention ?? "true_solar"
+    );
+  const { year, month, day } = trueSolar.solarDate;
+  const solarStr = `${year}-${month}-${day}`;
+  const genderLabel = input.gender === "male" ? "男" : "女";
+  // 與天盤相同：fixLeap: true
+  const heavenAstrolabe = astro.bySolar(solarStr, trueSolar.shichenIndex, genderLabel, true, "zh-TW");
+
+  const snapshots = years.map((yr) => {
+    const snap = buildZiWeiPlateSnapshot(
+      heavenAstrolabe,
+      "heaven",
+      yr,
+      trueSolar.shichenIndex,
+      siHuaSchool
+    );
+    const result: ZiWeiResult = {
+      solarDate: heavenAstrolabe.solarDate,
+      lunarDate: heavenAstrolabe.lunarDate,
+      chineseDate: heavenAstrolabe.chineseDate,
+      fiveElementsClass: snap.fiveElementsClass,
+      soulMaster: heavenAstrolabe.soul,
+      bodyMaster: heavenAstrolabe.body,
+      mingPalaceBranch: snap.mingPalaceBranch,
+      shenPalaceName: snap.shenPalaceName,
+      palaces: snap.palaces,
+      emptyPalaces: snap.emptyPalaces,
+      siHuaSummary: snap.siHuaSummary,
+      huaJiAlerts: snap.huaJiAlerts,
+      flyingSiHua: snap.flyingSiHua,
+      targetYearInfo: snap.targetYearInfo,
+      patternBadges: snap.patternBadges,
+      doushuGujiCitations: snap.doushuGujiCitations,
+      siHuaSchool,
+    };
+    return { year: yr, result };
+  });
+
+  return {
+    fiveElementsClass: snapshots[0]?.result.fiveElementsClass ?? heavenAstrolabe.fiveElementsClass,
+    snapshots,
   };
 }

@@ -34,6 +34,8 @@ export interface ZiWeiGridCellProps {
   highlightFilter: StarHighlightFilter;
   yearlyMutagenMap: Map<string, "祿" | "權" | "科" | "忌">;
   flyingTags?: { mutagen: "祿" | "權" | "科" | "忌"; star: string; isSelf: boolean }[];
+  isMonthlyMing?: boolean;
+  monthlyTag?: string;
   onSelect: (index: number) => void;
   onFlyFromStem?: (index: number) => void;
 }
@@ -51,6 +53,8 @@ export function ZiWeiGridCell({
   highlightFilter,
   yearlyMutagenMap,
   flyingTags,
+  isMonthlyMing,
+  monthlyTag,
   onSelect,
   onFlyFromStem,
 }: ZiWeiGridCellProps) {
@@ -67,12 +71,12 @@ export function ZiWeiGridCell({
   const adjLimit = densityMode === "full" ? p.adjectiveStars.length : 5;
 
   return (
-    <button
-      type="button"
-      onClick={() => onSelect(p.index)}
-      className={`relative min-w-0 text-left rounded-lg sm:rounded-xl p-1 sm:p-2 xl:p-2.5 transition-all duration-200 cursor-pointer flex flex-col justify-between min-h-[112px] sm:min-h-[140px] xl:min-h-[150px] border focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-gold)] active:scale-[0.98] ${
+    <div
+      className={`relative min-w-0 rounded-lg sm:rounded-xl transition-all duration-200 flex flex-col justify-between min-h-[112px] sm:min-h-[140px] xl:min-h-[150px] border ${
         isSelected
           ? "bg-[var(--accent-cinnabar-bg)] border-[var(--accent-cinnabar)] palace-active-glow z-10"
+          : isMonthlyMing
+          ? "bg-[var(--accent-jade)]/10 border-[var(--accent-jade)]/80 ring-1 ring-[var(--accent-jade)]/35"
           : isEmphasizedByFilter
           ? "bg-[var(--accent-brand-bg)] border-[var(--accent-brand)] ring-1 ring-[var(--accent-brand)]/35"
           : isOpp
@@ -82,23 +86,33 @@ export function ZiWeiGridCell({
           : "surface-elevated border-[var(--border-subtle)] hover:border-[var(--accent-gold)]/65"
       } ${isDimmedByFilter ? "opacity-50" : "opacity-100"}`}
     >
-      {/* Top Section: Flying-Star Overlay Tags + Major & Minor Stars */}
-      <div className="space-y-0.5 sm:space-y-1 min-w-0">
-        {flyingTags && flyingTags.length > 0 && (
-          <div className="flex flex-wrap gap-0.5 mb-0.5">
-            {flyingTags.map((ft) => (
-              <span
-                key={`${ft.mutagen}-${ft.star}`}
-                title={`${ft.isSelf ? "本宮自化" : "宮干飛化"}${ft.mutagen}（${ft.star}）`}
-                className={`inline-flex items-center px-1 py-[0.5px] rounded text-[11.5px] font-semibold leading-tight ${
-                  SIHUA_BADGE[ft.mutagen] || "pill-cinnabar"
-                }`}
-              >
-                {ft.isSelf ? `自${ft.mutagen}` : `飛${ft.mutagen}`}
-              </span>
-            ))}
-          </div>
-        )}
+      <button
+        type="button"
+        onClick={() => onSelect(p.index)}
+        className="flex-1 w-full text-left p-1 sm:p-2 xl:p-2.5 pb-0 sm:pb-0 xl:pb-0 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent-gold)] rounded-t-lg sm:rounded-t-xl active:scale-[0.99]"
+      >
+        {/* Top Section: Flying-Star Overlay Tags + Monthly Tag + Major & Minor Stars */}
+        <div className="space-y-0.5 sm:space-y-1 min-w-0">
+          {(isMonthlyMing || (flyingTags && flyingTags.length > 0)) && (
+            <div className="flex flex-wrap gap-0.5 mb-0.5">
+              {isMonthlyMing && (
+                <span className="inline-flex items-center px-1 py-[0.5px] rounded text-[11.5px] font-semibold leading-tight pill-jade">
+                  {monthlyTag || "月命"}
+                </span>
+              )}
+              {flyingTags?.map((ft) => (
+                <span
+                  key={`${ft.mutagen}-${ft.star}`}
+                  title={`${ft.isSelf ? "本宮自化" : "宮干飛化"}${ft.mutagen}（${ft.star}）`}
+                  className={`inline-flex items-center px-1 py-[0.5px] rounded text-[11.5px] font-semibold leading-tight ${
+                    SIHUA_BADGE[ft.mutagen] || "pill-cinnabar"
+                  }`}
+                >
+                  {ft.isSelf ? `自${ft.mutagen}` : `飛${ft.mutagen}`}
+                </span>
+              ))}
+            </div>
+          )}
         {/* Major Stars */}
         <div className="flex flex-wrap gap-0.5 sm:gap-1 min-w-0">
           {p.majorStars.map((st) => {
@@ -230,10 +244,11 @@ export function ZiWeiGridCell({
             )}
           </div>
         )}
-      </div>
+        </div>
+      </button>
 
-      {/* Bottom Section: 12-Gods Strip (Full Mode), Age Range, Overlay Badge, Palace Name & Stem-Branch */}
-      <div className="pt-1 sm:pt-1.5 mt-1 sm:mt-1.5 border-t border-[var(--border-subtle)]/80 space-y-1">
+      {/* Bottom Section: 12-Gods Strip (Full Mode), Age Range, Overlay Badge, Palace Name & Stem-Branch button */}
+      <div className="px-1 pb-1 sm:px-2 sm:pb-2 xl:px-2.5 xl:pb-2 pt-1 sm:pt-1.5 mt-1 sm:mt-1.5 border-t border-[var(--border-subtle)]/80 space-y-1">
         {densityMode === "full" && (p.changsheng12 || p.boshi12 || p.suiqian12) && (
           <div className="hidden sm:flex flex-wrap items-center justify-between gap-1 text-[11.5px] text-[var(--text-muted)] leading-snug pb-0.5">
             <span>
@@ -282,7 +297,11 @@ export function ZiWeiGridCell({
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-x-1 gap-y-0.5 leading-snug">
-          <div className="flex flex-wrap items-center gap-0.5 sm:gap-1 min-w-0">
+          <button
+            type="button"
+            onClick={() => onSelect(p.index)}
+            className="flex flex-wrap items-center gap-0.5 sm:gap-1 min-w-0 text-left cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-[var(--accent-gold)] rounded"
+          >
             <span className="text-[11.5px] font-semibold whitespace-nowrap">
               <span className="sm:hidden">{shortPalaceLabel(p.name)}</span>
               <span className="hidden sm:inline">{normalizePalaceKey(p.name)}</span>
@@ -305,34 +324,25 @@ export function ZiWeiGridCell({
                 空
               </span>
             )}
-          </div>
-          <span
-            role="button"
-            tabIndex={0}
+          </button>
+          <button
+            type="button"
             title={`點擊 ${p.heavenlyStem}干 立即點亮此宮飛星四化（祿・權・科・忌）`}
-            onClick={(e) => {
-              e.stopPropagation();
+            aria-label={`${normalizePalaceKey(p.name)} ${p.heavenlyStem}${p.earthlyBranch} 點亮飛星四化`}
+            onClick={() => {
               if (onFlyFromStem) onFlyFromStem(p.index);
               else onSelect(p.index);
             }}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" || e.key === " ") {
-                e.preventDefault();
-                e.stopPropagation();
-                if (onFlyFromStem) onFlyFromStem(p.index);
-                else onSelect(p.index);
-              }
-            }}
-            className={`text-[11.5px] font-mono font-semibold tone-gold shrink-0 px-1 py-[1px] rounded transition-colors hover:bg-[var(--accent-gold-bg)] border border-transparent hover:border-[var(--accent-gold)]/45 cursor-pointer ${
+            className={`text-[11.5px] font-mono font-semibold tone-gold shrink-0 px-1.5 py-[2px] rounded transition-colors hover:bg-[var(--accent-gold-bg)] border border-transparent hover:border-[var(--accent-gold)]/45 cursor-pointer touch-manipulation ${
               isSelected ? "bg-[var(--accent-gold-bg)] border-[var(--accent-gold)]/45" : ""
             }`}
           >
             {p.heavenlyStem}
             {p.earthlyBranch}
-          </span>
+          </button>
         </div>
       </div>
-    </button>
+    </div>
   );
 }
 
