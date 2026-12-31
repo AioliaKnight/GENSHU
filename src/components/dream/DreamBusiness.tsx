@@ -178,6 +178,20 @@ async function buildDreamChart(req: DreamChartRequest) {
   const activeIdx = activeDaYun ? (bazi.daYun?.indexOf(activeDaYun) ?? -1) : -1;
   const nextDaYun = activeIdx >= 0 && bazi.daYun ? (bazi.daYun[activeIdx + 1] ?? null) : null;
 
+  /* 命盤觸發支線標籤（第 3 批）：只由真引擎輸出推導，附依據與來源；無依據不產生。 */
+  const romanceTags: Array<{ id: string; basis: string; source: string }> = [];
+  const shenShaHit = (names: string[]) =>
+    (bazi.shenSha ?? []).find((s) => names.some((n) => s.name.includes(n)));
+  const yima = shenShaHit(["驛馬"]);
+  if (yima) romanceTags.push({ id: "yima", basis: `${yima.pillar}帶${yima.name}`, source: "八字神煞" });
+  const taohua = shenShaHit(["桃花", "咸池", "紅鸞", "天喜"]);
+  if (taohua) romanceTags.push({ id: "taohua", basis: `${taohua.pillar}帶${taohua.name}`, source: "八字神煞" });
+  if (bazi.wealthMonetization)
+    romanceTags.push({ id: "wealth", basis: `財星主導十神「${bazi.wealthMonetization.primaryTenGod}」`, source: "八字十神" });
+  const topTenGod = (bazi.tenGodDistribution ?? []).slice().sort((a, b) => b.pct - a.pct)[0];
+  if (topTenGod && ["正官", "七殺", "偏官"].some((n) => topTenGod.shortName.includes(n)))
+    romanceTags.push({ id: "career", basis: `主導十神「${topTenGod.shortName}」`, source: "八字十神" });
+
   return {
     y, m, d,
     hour: unknownTime ? null : Number(req.time.split(":")[0]),
@@ -265,6 +279,7 @@ async function buildDreamChart(req: DreamChartRequest) {
       keywords: birthRune.rune.uprightKeywords.slice(0, 3),
       plainSummary: calmText(birthRune.plainSummary),
     },
+    romanceTags,
     dreamHexagram: {
       movingLine,
       ruleTitle: calmText(transform.zhuxiRuleTitle),
@@ -298,6 +313,7 @@ interface DreamBridge {
 
 declare global {
   interface Window {
+    __genshuRomance?: Record<string, unknown>;
     __genshuDreamChart?: (req: DreamChartRequest) => Promise<unknown>;
     __genshuDreamBridge?: DreamBridge;
     __genshuDreamData?: Record<string, unknown>;
@@ -385,6 +401,7 @@ function loadDreamSpaceScripts(): Promise<void> {
   if (scriptPromise) return scriptPromise;
   scriptPromise = Promise.all([
     loadClassicScript("/dream/dream-data.js", "data-genshu-dream-data", () => Boolean(window.__genshuDreamData)),
+    loadClassicScript("/shared/romance.js", "data-genshu-romance-script", () => Boolean(window.__genshuRomance)),
     loadClassicScript("/dream/dream.js", "data-genshu-dream-script", () => Boolean(window.__genshuMountDreamSpace)),
   ])
     .then(() => undefined)
@@ -431,6 +448,7 @@ export function DreamBusiness({ initialHtml }: { initialHtml: string }) {
   return (
     <>
       <link rel="stylesheet" href="/dream/dream.css" />
+      <link rel="stylesheet" href="/shared/romance.css" />
       <link rel="preload" as="image" href="/dream/cover-m.webp" media="(max-width: 900px)" fetchPriority="high" />
       <link rel="preload" as="image" href="/dream/cover.webp" media="(min-width: 901px)" fetchPriority="high" />
       <div
